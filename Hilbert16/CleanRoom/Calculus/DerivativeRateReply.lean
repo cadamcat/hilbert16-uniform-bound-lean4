@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedRateReply
+import Hilbert16.CleanRoom.Calculus.TrackedHistories
+import Hilbert16.CleanRoom.Calculus.ClockValues
 /-! # Rate-only differentiated bounds on the overlay
 
 The bounds of a prepared derivative on the same tests keep rate and gap
@@ -21,7 +9,6 @@ compositions can therefore retain a view with no anchor-clock condition.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:46–77,245–313`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.RateFamily
@@ -64,9 +51,5 @@ theorem growth_on_overlay (M : LooseEvaluationMap C Q) (h : (M.prepare R).Refine
     let E' : ∀ i, PacketEvaluation Q (A'.test i) := fun i => M.evaluateOverlay h (E i)
     PacketLabelGrowth (rateFamily A') E' L (M.growthTransport L K) :=
   M.growthOfBase ι R W h (rateFamily A) E L K items grow
-
-#print axioms weaken_eq
-#print axioms exists_bounds_on_overlay
-#print axioms growth_on_overlay
 
 end Hilbert16.CleanRoom.RateFamily

@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PacketFirstLeafBackgroundRoom
+import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
+import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
+import Hilbert16.Separation.Pending.FirstLeafRooms
 import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
-import Hilbert16.CleanRoom.Calculus.ScheduledParentEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledParentLabels
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # The finite choices for a negative label on a scheduled scalar
 
 The first choice is joinless. Each child then reads the same phase
@@ -31,7 +10,6 @@ word and requests labels only beyond the held entering bands.
 Source: `03-separation.tex:115–147,191–205,1053–1115,1211–1255`;
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -184,10 +162,6 @@ theorem exists_negativeLabelSchedule (seed : P.Answer) (ν : Retest.FlagExponent
   obtain ⟨donor⟩ := chooseAt a member
   refine ⟨⟨parent, prefixSchedule, fun c used => Classical.choice (chooseAt c ?_), donor⟩⟩
   exact ⟨used.1, Set.mem_Iio.mpr ((Set.mem_Iio.mp used.2).trans (Set.mem_Iio.mp member.2))⟩
-
-#print axioms exists_phaseSelection
-#print axioms exists_finitePrefixSchedule
-#print axioms exists_negativeLabelSchedule
 
 end ScheduledScalarData.GuardedLater
 

@@ -1,30 +1,10 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeLifted
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBoundedLifted
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.BdPrefactorLifted
+import Hilbert16.AdditiveA.Pending.ChargeBoundedLifted
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRatioOrd
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.InvClockLifted
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.LiftedArgs
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.O1Defs
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.O2Family
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.InvClockLifted
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.OrdLiftedArgs
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.OrdPrefactorLifted
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.GeomArguments
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # The outer retirement of an ordinary inner clock at the actual arguments -/
 
 noncomputable section

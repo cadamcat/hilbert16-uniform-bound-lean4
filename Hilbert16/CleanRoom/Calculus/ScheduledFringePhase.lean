@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleJump
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.RawLogarithms
 /-! # Phase control above the entering collar
 
 The next determination agrees with the current one at the good
@@ -13,7 +9,6 @@ within the prescribed height interval.
 Source: `02-flags.tex:581–630`, `03-separation.tex:556–573,959–1004`,
 `04-calculus.tex:455–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -93,9 +88,6 @@ theorem variation (h : FringePhase G s j q u M) (later : q ≤ l)
     exact le
   exact (abs_sub_le _ (phaseCos G s q l u a) _).trans
     ((add_le_add changeCos changeBand).trans_eq (by ring))
-
-#print axioms base
-#print axioms variation
 
 end FringePhase
 end Hilbert16.CleanRoom.Route

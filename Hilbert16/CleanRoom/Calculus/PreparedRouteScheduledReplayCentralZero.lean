@@ -1,38 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledMonomialTest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCentralWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPhysical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySeparation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleEquation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledMonomialTest
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthGap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # A strict monomial on both sides of the transverse displacement -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -125,9 +95,5 @@ theorem central_zero (formation : ScheduledPreparedFormationOn source)
   refine add.congr' ?_
   filter_upwards [eq] with x h
   rw [← h, sub_div, sub_add_cancel]
-
-#print axioms central_difference
-#print axioms physical_monomial
-#print axioms central_zero
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

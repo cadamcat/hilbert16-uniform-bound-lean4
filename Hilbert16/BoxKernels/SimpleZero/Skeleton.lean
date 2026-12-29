@@ -1,25 +1,11 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.SimpleZero.Covers
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormExists
-import Hilbert16.BoxKernels.SimpleZero.MixExplicit
-import Hilbert16.BoxKernels.SimpleZero.MixFamily
 import Hilbert16.BoxKernels.SimpleZero.MixSmallCover
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.BoxKernels.SimpleZero.Readings
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
+import Hilbert16.BoxKernels.SimpleZero.MixExplicit
 /-!
 # The terminal catalog of a simple-root box with zero time exponent
 

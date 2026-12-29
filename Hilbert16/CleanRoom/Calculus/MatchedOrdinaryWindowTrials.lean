@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
 import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Window trials through the ordinary tests of the same chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,7 +81,5 @@ def WindowFrameTrials.ofMatchedOrdinary {near : Set (ComplexSpace n)} {order : ‚
         realJet e (fun t => g (packetRealSourcePath T t)) u := by
       simpa only [realJet, ‚Üê iteratedDeriv_eq_iterate] using old.iteratedDeriv_eq e
     exact (realJet_comp_eq sourceSmooth trialSmooth outer same e he).symm.trans oldJets.symm
-
-#print axioms WindowFrameTrials.ofMatchedOrdinary
 
 end Hilbert16.CleanRoom

@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Complex.Exponential
 /-!
 # Tools for logarithmic sensitivity estimates
 
@@ -77,20 +73,6 @@ theorem norm_iteratedFDerivWithin_lincomb_le {ι : Type*} (u : Finset ι) (c : �
   have hfun : (fun y => c j * f j y) = c j • f j := by funext y; simp [smul_eq_mul]
   rw [hfun, h, norm_smul, Real.norm_eq_abs]
 
-/-- Components have smaller iterated derivatives. -/
-theorem norm_iteratedFDeriv_component_le {p : ℕ} {f : E → (Fin p → ℝ)} {x : E}
-    {N : WithTop ℕ∞} (hf : ContDiffAt ℝ N f x) {l : ℕ} (hl : l ≤ N) (i : Fin p) :
-    ‖iteratedFDeriv ℝ l (fun y => f y i) x‖ ≤ ‖iteratedFDeriv ℝ l f x‖ := by
-  have h := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin p => ℝ) i).norm_iteratedFDeriv_comp_left hf hl
-  have hp : ‖(ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin p => ℝ) i)‖ ≤ 1 :=
-    norm_proj_le_one i
-  calc ‖iteratedFDeriv ℝ l (fun y => f y i) x‖
-      = ‖iteratedFDeriv ℝ l ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin p => ℝ) i) ∘ f) x‖ :=
-        rfl
-    _ ≤ _ := h
-    _ ≤ 1 * ‖iteratedFDeriv ℝ l f x‖ := mul_le_mul_of_nonneg_right hp (norm_nonneg _)
-    _ = _ := one_mul _
-
 /-- Iterated derivatives of a coordinate projection. -/
 theorem norm_iteratedFDeriv_coord_le {p : ℕ} (i : Fin p) (x : Fin p → ℝ) {l : ℕ}
     (hl : 1 ≤ l) : ‖iteratedFDeriv ℝ l (fun y : Fin p → ℝ => y i) x‖ ≤ 1 := by
@@ -113,11 +95,5 @@ theorem norm_iteratedFDeriv_exp (l : ℕ) (t : ℝ) :
     ‖iteratedFDeriv ℝ l Real.exp t‖ = Real.exp t := by
   rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_eq_iterate, Real.iter_deriv_exp,
     Real.norm_eq_abs, abs_of_pos (Real.exp_pos t)]
-
-theorem exp_mem_half_two {t : ℝ} (ht : |t| ≤ 1 / 4) :
-    1 / 2 ≤ Real.exp t ∧ Real.exp t ≤ 2 := by
-  have h := Real.abs_exp_sub_one_le (le_trans ht (by norm_num))
-  rw [abs_le] at h
-  constructor <;> linarith
 
 end Hilbert16.EliminationNumerics

@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchLimit
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.PreparedSweepsOnFittedBox
 import Hilbert16.CleanRoom.Calculus.PreparedSweepsOnSelectedSlot
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomTrials
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonFar
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedColumnCurves
-import Hilbert16.CleanRoom.Calculus.WideBranchJets
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
 /-! # One neighborhood for the real sweeps of the solved chart
 
 First keep the whole real graph in the square's reading room. The
@@ -35,7 +7,6 @@ ordinary curves and the free path then control the branch at each
 new order, over that same room and with new numerical thresholds.
 Source: `04-calculus.tex:46–77,540–605,663–694,795–869,1077–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,8 +65,5 @@ theorem SheetGraph.commonSweeps (G : SheetGraph X L weight) (read : X.square.Com
   obtain ⟨U, opened, centre, curve⟩ := G.commonCurveJets read
   obtain ⟨zone, op, mem, serves⟩ := G.wideChartCore_sweeps_of_curveJets S.contextData.regime opened centre
   exact ⟨zone, op, mem, fun d => Series.slotSweeps_of_preimage G V' slot (serves d (curve d))⟩
-
-#print axioms SheetGraph.commonCurveJets
-#print axioms SheetGraph.commonSweeps
 
 end Hilbert16.CleanRoom

@@ -1,43 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalRectangleCostInputsClock
 import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeInputsClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleLargeReferenceCosts
-import Hilbert16.Separation.RectangleLaterCutoffLogs
-import Hilbert16.Separation.RectanglePayment
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.StripWeight
 /-! # Paid rectangle sources with a bounded anchor clock
 
 Source: `03-separation.tex:959–1058,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -918,17 +884,5 @@ theorem exists_preceding_rectangle_paid_sources_displayed_clockWithin
         ((le_max_left _ _).trans hslope) hheight hactive)
   exact ⟨hpayment, norm_exp_weight_mul_proxy_source_le_half_cost B hz hpayment,
     norm_exp_weight_mul_proxy_source_le_commonBound B hz hpayment⟩
-
-#print axioms exists_inner_source_cosine_threshold_of_collar_displayed_clockWithin
-#print axioms exists_band_retained_tube_phase_threshold_displayed_clockWithin
-#print axioms exists_later_child_log_reference_threshold_displayed_clockWithin
-#print axioms exists_later_cutoffSource_exponential_reference_bound_displayed_clockWithin
-#print axioms exists_large_reference_cutoffSource_preceding_proxy_bound_displayed_clockWithin
-#print axioms exists_joinSource_preceding_proxy_bound_displayed_clockWithin
-#print axioms exists_early_cutoffSource_preceding_proxy_bound_displayed_clockWithin
-#print axioms exists_small_reference_cutoffSource_reference_bound_displayed_clockWithin
-#print axioms exists_small_reference_cutoffSource_preceding_proxy_bound_displayed_clockWithin
-#print axioms exists_source_preceding_proxy_cost_bound_displayed_clockWithin
-#print axioms exists_preceding_rectangle_paid_sources_displayed_clockWithin
 
 end Hilbert16.CleanRoom

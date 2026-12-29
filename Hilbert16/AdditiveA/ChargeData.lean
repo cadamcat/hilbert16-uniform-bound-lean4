@@ -1,10 +1,5 @@
 import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-!
 # Charge data of an additive passage
 

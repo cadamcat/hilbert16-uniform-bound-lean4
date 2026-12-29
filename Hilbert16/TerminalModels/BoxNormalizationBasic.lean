@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalModels.LaterFrameBasic
 /-! # Renormalized terminal boxes: frames and constants

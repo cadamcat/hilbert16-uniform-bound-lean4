@@ -1,66 +1,17 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.CalculatedArrays
-import Hilbert16.CleanRoom.Calculus.IndexedCutGeometry
-import Hilbert16.CleanRoom.Calculus.IndexedPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPower
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSlot
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledGraphSlots
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedList
-import Hilbert16.CleanRoom.Calculus.SolvedListOfMembers
-import Hilbert16.CleanRoom.Calculus.SolvedMembersOfGraph
-import Hilbert16.CleanRoom.Calculus.SolvedRestricted
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.RawGraph
+import Hilbert16.CleanRoom.Calculus.IndexedPreparedRecorded
+import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
+import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectPower
 /-! # The recorded graph with its sources at all powers
 
 At a cut of the comparison sheet, keep the same central slots and the
 same real projection. Both the unmodified stored list and evaluated
 lists on narrower cuts carry a chart on their first occurrence.
 Source: `04-calculus.tex:197–241,663–694,905–953,1068–1087`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -92,8 +43,6 @@ theorem SourcedGraphSlots.recorded (slots : SourcedGraphSlots choice raw) : Reco
   refine ⟨Z, ?_, laws⟩
   have same : (fun i => (Y (id i)).core) = Z := funext eq
   exact (congrArg (ScheduledPreparedRecorded (Z 0)) same).mp (H.recorded id sources.common)
-
-#print axioms SourcedGraphSlots.recorded
 
 variable (cut : PacketRestriction S.context (raw 0).core)
   (frame : ∀ i, FrameOf (raw 0).core (raw i).core)
@@ -132,7 +81,5 @@ theorem SourcedGraphSlots.of_measured
     evolution close operands
   exact ⟨fun i => ((members).atom lists i).core, slot, served.order, _, fun _ => rfl, sources,
     shared, slots, arrays, backgrounds, ⟨slot.toWideChart⟩, tail⟩
-
-#print axioms SourcedGraphSlots.of_measured
 
 end Hilbert16.CleanRoom.Route

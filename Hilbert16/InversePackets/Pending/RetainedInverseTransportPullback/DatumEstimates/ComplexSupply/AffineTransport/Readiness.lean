@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RequirementMapLeftInverse
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.OrdinaryPacketPackages.Affine.Inverse
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # Finite preparation of requests under an affine change -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates

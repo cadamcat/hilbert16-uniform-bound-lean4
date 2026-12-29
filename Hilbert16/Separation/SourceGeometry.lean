@@ -1,12 +1,5 @@
 import Mathlib.Order.Fin.Basic
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.JoinEnvelope
 /-!
 Supported sources stay below the side of their original band. The inward
@@ -87,24 +80,6 @@ theorem activeSource_below_own_side (Q : CoupledQuantitativeControl G)
     rw [heq]
     exact coupledDomain_below_outer_side (A.test i).geometry hz
 
-/-- The full inward buffer holds at every active source, without requiring
-that the source lie on the named fringe. -/
-theorem activeSource_inward_buffer (Q : CoupledQuantitativeControl G)
-    {i : ι} {sign : Bool} {q : Fin (G.packet i sign).sourceCount} {z : ℂ}
-    (hz : z ∈ coupledDomain (A.test i).geometry sign p)
-    (hnonzero : ((G.packet i sign).source q).value z ≠ 0) :
-    (A.test i).geometry.sideWeight *
-        (∑ l ∈ Finset.univ.filter (((G.packet i sign).sourceBand q) < ·),
-          (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).scale l z).re) +
-      (A.test i).path.scale ((G.packet i sign).sourceBand q) z.re /
-        ((A.test i).geometry.constant * Real.rpow
-          ((A.test i).path.referenceLog ((G.packet i sign).sourceBand q) z.re)
-          ((A.test i).geometry.sidePower + 1)) ≤
-      (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).scale
-        ((G.packet i sign).sourceBand q) z).re :=
-  (A.test i).geometry.inward_buffer sign _ z ((G.packet i sign).source_in_band q hnonzero)
-    (activeSource_below_own_side Q hz hnonzero).le
-
 /-- The first positive dependent child of a permitted cutoff cannot precede
 its original band. -/
 theorem cutoff_leading_at_or_after_band {r j child : Fin m}
@@ -153,11 +128,3 @@ theorem retained_cosine_lower_bound {m k : ℕ} {F : FlagSignature m k} {P : Fre
   exact (mul_le_mul_iff_right₀ (Real.exp_pos f.re)).mp hproduct
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.side_height_strictMono
-#print axioms Hilbert16.Separation.coupledDomain_below_outer_side
-#print axioms Hilbert16.Separation.activeSource_below_own_side
-#print axioms Hilbert16.Separation.activeSource_inward_buffer
-#print axioms Hilbert16.Separation.cutoff_leading_at_or_after_band
-#print axioms Hilbert16.Separation.dependent_real_equation
-#print axioms Hilbert16.Separation.retained_cosine_lower_bound

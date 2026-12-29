@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -22,10 +21,6 @@ private lemma realTaylorSum_zero (N : ℕ) (φ : ℝ → ℂ) : realTaylorSum N 
   · intro r hr hne
     simp [hne]
   · simp
-
-private lemma realJet_succ_eq_deriv (r : ℕ) (φ : ℝ → ℂ) :
-    realJet (r + 1) φ = deriv (realJet r φ) := by
-  simp only [realJet, Function.iterate_succ', Function.comp_apply]
 
 private lemma realJet_succ_eq_derivArg (r : ℕ) (φ : ℝ → ℂ) :
     realJet (r + 1) φ = realJet r (deriv φ) := rfl

@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawTransition
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRaw
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SheetGrowth
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Growth on a finite list of projected old exponents
 
 Choose the old exponents for all derivative orders at once. The
@@ -26,7 +10,6 @@ old estimates. The equations at zero supply the Jacobian inverse
 and the defects of the graph.
 Source: `04-calculus.tex:59–71,95–127,943–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -81,8 +64,5 @@ theorem fixedRing_reciprocal (c0 : 0 < c) (zero : ∀ r, OldItem.raw (.equation 
   exact Bounded.inv (fixedStages clean c t) jac c0 ((eventually_good clean c t 0).mono fun _ hz => hz.1.regular)
 
 end SheetPoint
-
-#print axioms SheetPoint.fixedRing_value
-#print axioms SheetPoint.fixedRing_reciprocal
 
 end Hilbert16.CleanRoom.Series

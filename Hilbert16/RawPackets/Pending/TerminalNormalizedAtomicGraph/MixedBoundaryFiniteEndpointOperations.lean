@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteCall
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteEndpointBox
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteEndpointPath
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryReferenceCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteBoxes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteEndpointReanchor
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteFlowOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
-import Hilbert16.TerminalAnnuli.MixedKernel
 /-! # Both ordinary shifted endpoint operations from one compact selection -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

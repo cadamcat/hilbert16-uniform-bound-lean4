@@ -1,34 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterConfiguration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledParameterDirection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDirect
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
 /-! # The pending parameter on the earlier independent product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -88,8 +62,5 @@ theorem parameter_axis (idx : U.parameter = U.paired.position η) (new : η ∉ 
   exact (congrArg (Fin.castAdd U.input.k) keep).trans (eq.trans idx)
 
 end Independent
-
-#print axioms Independent.parameter_entry
-#print axioms Independent.parameter_axis
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

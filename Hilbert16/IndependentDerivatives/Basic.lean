@@ -1,24 +1,15 @@
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
+import Hilbert16.OwningSymbols.Pending.BackgroundLabelBounds
 import Hilbert16.OwningSymbols.Pending.BackgroundDemandShape
 import Hilbert16.OwningSymbols.Pending.BackgroundDemandSpec
 import Hilbert16.OwningSymbols.Pending.BackgroundEvalWeaken
 import Hilbert16.OwningSymbols.Pending.BackgroundGrowth
 import Hilbert16.OwningSymbols.Pending.BackgroundItemFits
-import Hilbert16.OwningSymbols.Pending.BackgroundLabelBounds
 import Hilbert16.OwningSymbols.Pending.BackgroundTransitions
-import Hilbert16.OwningSymbols.Pending.LeafRoomMono
-import Hilbert16.OwningSymbols.Pending.LeafRoomSpec
 import Hilbert16.OwningSymbols.Pending.OpenBackgroundDemandFloor
 import Hilbert16.OwningSymbols.Pending.RestrictedAtlasFormula
 import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
 import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
 /-!
 # The root label of a packet as a band-zero label
 

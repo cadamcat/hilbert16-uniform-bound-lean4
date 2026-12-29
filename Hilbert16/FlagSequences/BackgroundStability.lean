@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.BackgroundHeightSeparation
-import Hilbert16.FlagSequences.BackgroundTail
 import Hilbert16.FlagSequences.DependentBackgroundGaps
 import Hilbert16.FlagSequences.FreeBackgroundCut
-import Hilbert16.FlagSequences.UniformBackgrounds
 /-!
 # Stability of saturated flags under bounded backgrounds
 
@@ -66,9 +61,6 @@ theorem bounded_background_stability {m k : ℕ} {F : FlagSignature m k}
     (fun M hM i => (background_uniform_hierarchy A V hA M hM i).1)
     (fun M hM i j hij => (background_uniform_hierarchy A V hA M hM i).2 j hij)⟩
 
-#print axioms background_uniform_hierarchy
-#print axioms bounded_background_stability
-
 end Hilbert16.FlagSequences
 
 namespace Hilbert16.Blueprint.Packages
@@ -79,7 +71,5 @@ theorem flag_bounded_background_stability_proof {m k : ℕ} {F : FlagSignature m
     (A : FlagSequence F) (hA : Saturated A) (V : RealBackgroundVariation A) :
     Nonempty (StableBackgroundScales V) :=
   Hilbert16.FlagSequences.bounded_background_stability A hA V
-
-#print axioms flag_bounded_background_stability_proof
 
 end Hilbert16.Blueprint.Packages

@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
+import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.Retest.FlagInsertion
 /-! # Vanishing rows at an unused coordinate of a mixed retest
 
 Every node in the support of a primary clock is dependent. A supported
@@ -18,7 +9,6 @@ clock. The retained dependent logarithms then have zero coefficient
 at each unused coordinate, including the retained ratio logarithm.
 Source: `05-elimination.tex:100–182`, `08-mixed.tex:105–127,1395–1408`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -62,7 +52,5 @@ theorem retest_unbalanced_unused_rows (R : PrimitiveRetest A A')
   · change F'.coefficient new.ratioNode j = 0
     rw [ratio]
     exact retainedRow old.ratioNode old.ratio_dependent (ratio ▸ new.ratio_dependent)
-
-#print axioms retest_unbalanced_unused_rows
 
 end Hilbert16.MixedLayers

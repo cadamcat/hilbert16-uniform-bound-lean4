@@ -1,5 +1,4 @@
 import Hilbert16.BoundaryPassages.Jordan
-import Hilbert16.Challenge
 /-! # The two regions in a straightening chart -/
 
 noncomputable section
@@ -93,7 +92,5 @@ theorem separating_chart_sides {U V C : Set Plane}
     · intro hneg
       exact hN ⟨p, ⟨hp.1, hp.2.1, hneg⟩, rfl⟩
   · exact (hnotVV ⟨hP, hN⟩).elim
-
-#print axioms separating_chart_sides
 
 end Hilbert16.BoundaryPassages

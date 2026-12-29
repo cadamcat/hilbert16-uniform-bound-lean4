@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.InverseClockArgument
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ProportionPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableJetGevreyWide
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedBidisk
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.AnalyticKernels
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.Extraction
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.Motion
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-! # Exponential decay of the conjugate derivative of stable prefixes -/
 
 noncomputable section

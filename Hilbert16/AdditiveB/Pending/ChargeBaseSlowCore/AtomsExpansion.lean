@@ -1,15 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Atoms
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.FringeTerm
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
 /-! # Slow expansions from atoms -/
 
 noncomputable section

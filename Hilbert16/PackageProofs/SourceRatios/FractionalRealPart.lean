@@ -1,8 +1,8 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 # Real part of the inward fractional power
 

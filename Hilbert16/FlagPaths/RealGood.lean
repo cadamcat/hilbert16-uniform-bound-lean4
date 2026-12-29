@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Pending.BackgroundRealPoint
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
 import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
+import Hilbert16.Blueprint.Pending.BackgroundRealPoint
+import Hilbert16.FlagPaths.AffineSum
 /-!
 # Uniform real control of the varied paths
 
@@ -124,10 +115,6 @@ theorem UGrowth.gap_add {i j l : Fin m} (g₁ : UGrowth V (fun q => gapFun V q i
     rw [deriv_gapFun, deriv_gapFun, deriv_gapFun]; ring
   rw [e, gapFun_add q i j l]
   linarith
-
-/-- The smallest node of every varied path is the last node. -/
-theorem smallestNode_eq (q : ℕ) (i : Fin m) (hi : i.val + 1 = m) : (V.path q).smallestNode = i :=
-  Fin.ext (by have := (V.path q).smallest_last; omega)
 
 /-- The rate of the smallest node is `e^u`. -/
 theorem rate_smallest (q : ℕ) {u : ℝ} (hu : (V.path q).start < u) :

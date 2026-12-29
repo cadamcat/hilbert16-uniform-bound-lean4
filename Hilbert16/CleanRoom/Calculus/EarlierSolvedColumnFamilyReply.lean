@@ -1,62 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.EarlierEnteringWindowReply
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReply
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.MemberColumnDemands
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedColumnFamilyReply
-import Hilbert16.CleanRoom.Calculus.SolvedColumnMarks
 import Hilbert16.CleanRoom.Calculus.SolvedColumnReply
-import Hilbert16.CleanRoom.Calculus.SolvedLabelGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.EarlierEnteringWindowReply
+import Hilbert16.CleanRoom.Calculus.SolvedColumnFamilyReply
 import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The old joint reply through the paired sheet columns
 
 The ordinary sheet supplies the graph mark and its defect bounds.
@@ -67,7 +14,6 @@ Source: `03-separation.tex:91–124,149–205`;
 `04-calculus.tex:101–127,223–241,905–977,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -246,8 +192,5 @@ theorem exists_quiet_reads_on_paired_trials_withEarlier (on : law.On a univ)
     exact quiet i (column i) (fun x => (answer x).1) sign j z positive below own
       (fun x => hz ▸ (answer x).2) point s (A.test (source i)) _ s' lift oldInput (congrArg Complex.re scale) mass0 valid
 
-
-#print axioms exists_quiet_reads_from_old_windows
-#print axioms exists_quiet_reads_on_paired_trials_withEarlier
 
 end Hilbert16.CleanRoom.Series

@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialFreeSideDisplacement
 import Hilbert16.ChartRoomContinuation.InitialRoomBufferPower
-import Hilbert16.ChartRoomContinuation.InitialSideComparisonBounds
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The real scale between a free side and the outer room edge -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -105,7 +95,5 @@ theorem initialSetup_scale_comparison_of_side_displacement
     exact (pay.trans_eq eq).trans (div_le_div_of_nonneg_right buffer (by norm_num))
   simp only [scale_re_eq] at absorbed ⊢
   exact initialSide_scale_comparison_of_cosine_loss cosineNonnegative relative cosine absorbed
-
-#print axioms initialSetup_scale_comparison_of_side_displacement
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

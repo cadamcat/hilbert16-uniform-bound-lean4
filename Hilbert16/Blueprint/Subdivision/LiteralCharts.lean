@@ -1,14 +1,10 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Topology.Order.Compact
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Challenge
 import Hilbert16.Graphs.FiniteJetGraphs
 /-!
 # Finite literal chart presentations of prepared scalar pieces
@@ -100,34 +96,6 @@ theorem slot_analytic (j : Fin L.count) (k : Fin (L.aux j)) :
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (L.aux j) => ℝ) k).analyticAt _ |>.comp
     ((L.chart j).graph.branch_analytic x hx)
 
-/-- The part of a chart base where the prepared clock and state are positive. -/
-def posDomain (j : Fin L.count) : Set (Space (L.paramCount + 2)) :=
-  {x | x ∈ (L.chart j).graph.base ∧ 0 < L.slot j (L.clockSlot j) x ∧
-    0 < L.slot j (L.stateSlot j) x}
-
-theorem posDomain_open (j : Fin L.count) : IsOpen (L.posDomain j) := by
-  have hb := (L.chart j).graph.base_open
-  have h1 := ((L.slot_analytic j (L.clockSlot j)).continuousOn).isOpen_inter_preimage hb
-    (isOpen_Ioi (a := (0 : ℝ)))
-  have h2 := ((L.slot_analytic j (L.stateSlot j)).continuousOn).isOpen_inter_preimage hb
-    (isOpen_Ioi (a := (0 : ℝ)))
-  have e : L.posDomain j = ((L.chart j).graph.base ∩ L.slot j (L.clockSlot j) ⁻¹' Ioi 0) ∩
-      ((L.chart j).graph.base ∩ L.slot j (L.stateSlot j) ⁻¹' Ioi 0) := by
-    ext x
-    exact ⟨fun ⟨h0, h1, h2⟩ => ⟨⟨h0, h1⟩, ⟨h0, h2⟩⟩, fun ⟨⟨h0, h1⟩, ⟨_, h2⟩⟩ => ⟨h0, h1, h2⟩⟩
-  rw [e]
-  exact h1.inter h2
-
-/-- Any function analytic on the positive half-line, applied to a positive
-slot, is analytic on the positive part of the chart. Applied to the clock and
-state slots this gives the logarithmic chart (`Real.log`) and the swapped
-power chart (`τ ^ λ`, `u ^ (1 - m)`). -/
-theorem map_analytic (j : Fin L.count) (k : Fin (L.aux j)) {f : ℝ → ℝ}
-    (hf : AnalyticOnNhd ℝ f (Ioi 0))
-    (hk : ∀ x ∈ L.posDomain j, 0 < L.slot j k x) :
-    AnalyticOnNhd ℝ (fun x => f (L.slot j k x)) (L.posDomain j) := fun x hx =>
-  (hf _ (hk x hx)).comp (L.slot_analytic j k x hx.1)
-
 /-- On the piece, the clock slot is the prepared clock. -/
 theorem slot_clock (V : PolynomialVectorField) (hV : V.DegreeLE d) (j : Fin L.count) (z : Plane)
     (hz : Fin.append (A.parameter V) (planeCoordinates z) ∈ P.region)
@@ -143,18 +111,6 @@ theorem slot_state (V : PolynomialVectorField) (hV : V.DegreeLE d) (j : Fin L.co
     L.slot j (L.stateSlot j) (Fin.append (L.param V) (planeCoordinates z)) =
       (P.coordinate (Fin.append (A.parameter V) (planeCoordinates z))).2 :=
   (L.identity V hV j z hz hd).2
-
-/-- Every physical point of the piece lies in the positive part of a chart. -/
-theorem covered_pos (hu : ∀ x ∈ P.region, 0 < (P.coordinate x).2)
-    (V : PolynomialVectorField) (hV : V.DegreeLE d) (z : Plane)
-    (hz : Fin.append (A.parameter V) (planeCoordinates z) ∈ P.region) :
-    ∃ j, Fin.append (L.param V) (planeCoordinates z) ∈ L.posDomain j := by
-  obtain ⟨j, hj⟩ := L.covered V hV z hz
-  refine ⟨j, hj, ?_, ?_⟩
-  · rw [L.slot_clock V hV j z hz hj]
-    exact P.positive_clock _ hz
-  · rw [L.slot_state V hV j z hz hj]
-    exact hu _ hz
 
 end LiteralChartPresentation
 
@@ -1630,10 +1586,6 @@ private theorem reg_mul {D : ℕ} {e₁ e₂ : LiteralExpression D} {z : Space D
     (h₁ : e₁.RegularAt z) (h₂ : e₂.RegularAt z) :
     (e₁.mul e₂).RegularAt z := ⟨h₁, h₂⟩
 
-private theorem reg_inv {D : ℕ} {e : LiteralExpression D} {z : Space D}
-    (h : e.RegularAt z) (hne : e.eval z ≠ 0) :
-    e.inv.RegularAt z := ⟨h, hne⟩
-
 private theorem reg_analytic {D a : ℕ} (op : BoundedAnalyticOperation a)
     (args : Fin a → LiteralExpression D) {z : Space D}
     (hargs : ∀ j, (args j).RegularAt z)
@@ -1659,19 +1611,6 @@ def mono {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
     rw [hcoord _ hz]
     exact L.identity V hV j z (hsub hz) hdom
   covered V hV z hz := L.covered V hV z (hsub hz)
-
-/-- The empty literal chart presentation of a piece with empty region. -/
-def of_empty (P : ScalarIdentityPiece A) (hempty : ∀ x, x ∉ P.region) :
-    LiteralChartPresentation P where
-  paramCount := 0
-  param := fun _ => 0
-  count := 0
-  aux := Fin.elim0
-  chart j := Fin.elim0 j
-  clockSlot j := Fin.elim0 j
-  stateSlot j := Fin.elim0 j
-  identity _ _ j := Fin.elim0 j
-  covered _ _ _ hz := False.elim (hempty _ hz)
 
 /-- Swap the clock and state slots of a literal chart presentation. -/
 def of_swap {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
@@ -2288,105 +2227,6 @@ def of_prepared_center_shift {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ 
         paramLiftIdx_append] using hj
   }
 
-/-- Transform the state coordinate by a prepared moving-center shift:
-`u_new = σ * (u_old - coeff p * τ_old ^ exp * unit (fun r => argCoeff r p * τ_old ^ (argExp r)))`. -/
-def of_state_sub_prepared {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
-    (σ : ℝ) (coeff : Space a → ℝ) (exp : ℚ) {m : ℕ}
-    (argCoeff : Fin m → Space a → ℝ) (argExp : Fin m → ℚ) (unit : Space m → ℝ)
-    {k : ℕ} (op : Fin k → BoundedAnalyticOperation m) (hop_val : ∀ l, (op l).value = unit)
-    (hop_cov : ∀ x ∈ Q.region, ∃ l,
-      (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-        Real.rpow (P.coordinate x).1 (argExp r : ℝ)) ∈
-        Metric.ball (op l).center (op l).radius)
-    (hcoord : ∀ x ∈ Q.region,
-      Q.coordinate x =
-        ((P.coordinate x).1,
-          σ * ((P.coordinate x).2 -
-            coeff (fun i => x (Fin.castAdd 2 i)) * Real.rpow (P.coordinate x).1 (exp : ℝ) *
-              unit (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-                Real.rpow (P.coordinate x).1 (argExp r : ℝ)))))
-    (L : LiteralChartPresentation P) : LiteralChartPresentation Q :=
-  L.of_prepared_center_shift hsub (fun _ => 0) 1 σ coeff exp argCoeff argExp unit op hop_val
-    (fun x hx => by
-      rw [hcoord x hx]
-      exact hop_cov x hx)
-    (fun x hx => by
-      rw [hcoord x hx, sub_zero, one_mul])
-    (fun x hx => by
-      rw [hcoord x hx])
-
-/-- Transform the state coordinate by multiplying by a prepared factor:
-`u_new = u_old * (coeff p * τ_old ^ exp * unit (fun r => argCoeff r p * τ_old ^ (argExp r)))`. -/
-def of_state_mul_prepared {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
-    (coeff : Space a → ℝ) (exp : ℚ) {m : ℕ}
-    (argCoeff : Fin m → Space a → ℝ) (argExp : Fin m → ℚ) (unit : Space m → ℝ)
-    {k : ℕ} (op : Fin k → BoundedAnalyticOperation m) (hop_val : ∀ l, (op l).value = unit)
-    (hop_cov : ∀ x ∈ Q.region, ∃ l,
-      (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-        Real.rpow (P.coordinate x).1 (argExp r : ℝ)) ∈
-        Metric.ball (op l).center (op l).radius)
-    (hcoord : ∀ x ∈ Q.region,
-      Q.coordinate x =
-        ((P.coordinate x).1,
-          (P.coordinate x).2 *
-            (coeff (fun i => x (Fin.castAdd 2 i)) * Real.rpow (P.coordinate x).1 (exp : ℝ) *
-              unit (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-                Real.rpow (P.coordinate x).1 (argExp r : ℝ)))))
-    (L : LiteralChartPresentation P) : LiteralChartPresentation Q where
-  paramCount := L.paramCount + (1 + m)
-  param V := Fin.append (L.param V)
-    (Fin.append (fun _ : Fin 1 => coeff (A.parameter V))
-      (fun r : Fin m => argCoeff r (A.parameter V)))
-  count := L.count * k
-  aux idx := (L.aux (finProdFinEquiv.symm idx).1 + 1) + 1
-  chart idx :=
-    let jl := finProdFinEquiv.symm idx
-    (extendPrepared (L.chart jl.1) (L.clockSlot jl.1) exp argExp (op jl.2)).extendExplicit
-      (.mul
-        (.coordinate (auxVarIdx L.paramCount (1 + m) (L.aux jl.1 + 1)
-          (Fin.castAdd 1 (L.stateSlot jl.1))))
-        (.coordinate (auxVarIdx L.paramCount (1 + m) (L.aux jl.1 + 1)
-          (Fin.natAdd (L.aux jl.1) 0))))
-      (fun z _ => reg_mul (reg_coord _ z) (reg_coord _ z))
-  clockSlot idx := Fin.castAdd 1 (Fin.castAdd 1 (L.clockSlot (finProdFinEquiv.symm idx).1))
-  stateSlot idx := Fin.natAdd (L.aux (finProdFinEquiv.symm idx).1 + 1) 0
-  identity V hV idx z hz hdom := by
-    let jl := finProdFinEquiv.symm idx
-    have hdom1 : Fin.append
-        (Fin.append (L.param V)
-          (Fin.append (fun _ : Fin 1 => coeff (A.parameter V))
-            (fun r : Fin m => argCoeff r (A.parameter V))))
-        (planeCoordinates z) ∈
-        (extendPrepared (L.chart jl.1) (L.clockSlot jl.1) exp argExp (op jl.2)).graph.base := by
-      simpa only [LiteralGraph.extendExplicit_base] using hdom
-    have hdom0 : Fin.append (L.param V) (planeCoordinates z) ∈ (L.chart jl.1).graph.base :=
-      ((extendPrepared_base (L.chart jl.1) (L.clockSlot jl.1) exp argExp (op jl.2)
-        (L.param V) (coeff (A.parameter V)) (fun r => argCoeff r (A.parameter V))
-        (planeCoordinates z)).mp hdom1).1
-    obtain ⟨hc, hs⟩ := L.identity V hV jl.1 z (hsub hz) hdom0
-    rw [hcoord _ hz]
-    have hp : (fun i => Fin.append (A.parameter V) (planeCoordinates z) (Fin.castAdd 2 i)) =
-        A.parameter V := by
-      ext i; simp
-    refine ⟨?_, ?_⟩
-    · simp only [LiteralGraph.extendExplicit_branch_castAdd]
-      rw [extendPrepared_branch_castAdd, hc]
-    · simp only [LiteralGraph.extendExplicit_branch_natAdd, TerminalExpression.eval,
-        auxVarIdx_append]
-      rw [extendPrepared_branch_castAdd, extendPrepared_branch_natAdd, hs, hc, hop_val jl.2, hp]
-  covered V hV z hz := by
-    obtain ⟨j, hj⟩ := L.covered V hV z (hsub hz)
-    obtain ⟨hc, _⟩ := L.identity V hV j z (hsub hz) hj
-    obtain ⟨l, hl⟩ := hop_cov _ hz
-    have hp : (fun i => Fin.append (A.parameter V) (planeCoordinates z) (Fin.castAdd 2 i)) =
-        A.parameter V := by
-      ext i; simp
-    rw [hp] at hl
-    refine ⟨finProdFinEquiv (j, l), ?_⟩
-    dsimp only
-    rw [Equiv.symm_apply_apply, LiteralGraph.extendExplicit_base, extendPrepared_base, hc]
-    exact ⟨hj, P.positive_clock _ (hsub hz), hl⟩
-
 end LiteralChartPresentation
 
 namespace ScalarIdentityPiece.HasLiteralChartAtlas
@@ -2397,10 +2237,6 @@ theorem mono {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
     (hcoord : ∀ x ∈ Q.region, Q.coordinate x = P.coordinate x)
     (h : P.HasLiteralChartAtlas) : Q.HasLiteralChartAtlas :=
   h.map (LiteralChartPresentation.mono hsub hcoord)
-
-theorem of_empty (P : ScalarIdentityPiece A) (hempty : ∀ x, x ∉ P.region) :
-    P.HasLiteralChartAtlas :=
-  ⟨LiteralChartPresentation.of_empty P hempty⟩
 
 theorem of_swap {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
     (hcoord : ∀ x ∈ Q.region, Q.coordinate x = ((P.coordinate x).2, (P.coordinate x).1))
@@ -2460,24 +2296,6 @@ theorem of_state_scaling {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.re
     (h : P.HasLiteralChartAtlas) : Q.HasLiteralChartAtlas :=
   h.map (LiteralChartPresentation.of_state_scaling hsub C q hcoord)
 
-theorem of_clock_prepared {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
-    (coeff : Space a → ℝ) (exp : ℚ) {m : ℕ}
-    (argCoeff : Fin m → Space a → ℝ) (argExp : Fin m → ℚ) (unit : Space m → ℝ)
-    {k : ℕ} (op : Fin k → BoundedAnalyticOperation m) (hop_val : ∀ l, (op l).value = unit)
-    (hop_cov : ∀ x ∈ Q.region, ∃ l,
-      (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-        Real.rpow (P.coordinate x).1 (argExp r : ℝ)) ∈
-        Metric.ball (op l).center (op l).radius)
-    (hcoord : ∀ x ∈ Q.region,
-      Q.coordinate x =
-        (coeff (fun i => x (Fin.castAdd 2 i)) * Real.rpow (P.coordinate x).1 (exp : ℝ) *
-          unit (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-            Real.rpow (P.coordinate x).1 (argExp r : ℝ)),
-          (P.coordinate x).2))
-    (h : P.HasLiteralChartAtlas) : Q.HasLiteralChartAtlas :=
-  h.map (LiteralChartPresentation.of_clock_prepared hsub coeff exp argCoeff argExp unit op
-    hop_val hop_cov hcoord)
-
 theorem of_prepared_center_shift {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
     (clockCenter : Space a → ℝ) (side : ℝ) (σ : ℝ)
     (coeff : Space a → ℝ) (exp : ℚ) {m : ℕ}
@@ -2499,61 +2317,6 @@ theorem of_prepared_center_shift {P Q : ScalarIdentityPiece A} (hsub : Q.region 
   h.map (LiteralChartPresentation.of_prepared_center_shift hsub clockCenter side σ coeff exp
     argCoeff argExp unit op hop_val hop_cov hclock hstate)
 
-theorem of_state_sub_prepared {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
-    (σ : ℝ) (coeff : Space a → ℝ) (exp : ℚ) {m : ℕ}
-    (argCoeff : Fin m → Space a → ℝ) (argExp : Fin m → ℚ) (unit : Space m → ℝ)
-    {k : ℕ} (op : Fin k → BoundedAnalyticOperation m) (hop_val : ∀ l, (op l).value = unit)
-    (hop_cov : ∀ x ∈ Q.region, ∃ l,
-      (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-        Real.rpow (P.coordinate x).1 (argExp r : ℝ)) ∈
-        Metric.ball (op l).center (op l).radius)
-    (hcoord : ∀ x ∈ Q.region,
-      Q.coordinate x =
-        ((P.coordinate x).1,
-          σ * ((P.coordinate x).2 -
-            coeff (fun i => x (Fin.castAdd 2 i)) * Real.rpow (P.coordinate x).1 (exp : ℝ) *
-              unit (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-                Real.rpow (P.coordinate x).1 (argExp r : ℝ)))))
-    (h : P.HasLiteralChartAtlas) : Q.HasLiteralChartAtlas :=
-  h.map (LiteralChartPresentation.of_state_sub_prepared hsub σ coeff exp argCoeff argExp unit op
-    hop_val hop_cov hcoord)
-
-theorem of_state_mul_prepared {P Q : ScalarIdentityPiece A} (hsub : Q.region ⊆ P.region)
-    (coeff : Space a → ℝ) (exp : ℚ) {m : ℕ}
-    (argCoeff : Fin m → Space a → ℝ) (argExp : Fin m → ℚ) (unit : Space m → ℝ)
-    {k : ℕ} (op : Fin k → BoundedAnalyticOperation m) (hop_val : ∀ l, (op l).value = unit)
-    (hop_cov : ∀ x ∈ Q.region, ∃ l,
-      (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-        Real.rpow (P.coordinate x).1 (argExp r : ℝ)) ∈
-        Metric.ball (op l).center (op l).radius)
-    (hcoord : ∀ x ∈ Q.region,
-      Q.coordinate x =
-        ((P.coordinate x).1,
-          (P.coordinate x).2 *
-            (coeff (fun i => x (Fin.castAdd 2 i)) * Real.rpow (P.coordinate x).1 (exp : ℝ) *
-              unit (fun r => argCoeff r (fun i => x (Fin.castAdd 2 i)) *
-                Real.rpow (P.coordinate x).1 (argExp r : ℝ)))))
-    (h : P.HasLiteralChartAtlas) : Q.HasLiteralChartAtlas :=
-  h.map (LiteralChartPresentation.of_state_mul_prepared hsub coeff exp argCoeff argExp unit op
-    hop_val hop_cov hcoord)
-
 end ScalarIdentityPiece.HasLiteralChartAtlas
 
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.to_hasLiteralStateAtlas
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.mono
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_empty
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_swap
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_physical_linear
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_clock_affine
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_clock_sub
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_state_affine
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_state_mul_scaling
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_state_scaling
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_clock_prepared
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_prepared_center_shift
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_state_sub_prepared
-#print axioms ScalarIdentityPiece.HasLiteralChartAtlas.of_state_mul_prepared
-
 end Hilbert16.Blueprint
-
-

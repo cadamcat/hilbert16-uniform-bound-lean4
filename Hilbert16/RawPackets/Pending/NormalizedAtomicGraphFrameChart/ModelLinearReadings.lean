@@ -1,13 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.FlagSequences.ExtensionTransport
 import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Linear readings of independent primitive arguments -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
 import Hilbert16.CleanRoom.Calculus.ScheduledSlabInput
+import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
 /-! # The vertical bounds for a weighted jet
 
 On the left use the actual safe column of the selected response.
@@ -18,7 +9,6 @@ owning scale dominates the fixed exceptional constant of this path.
 Source: `03-separation.tex:149–172,435–499`,
 `04-calculus.tex:561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -88,7 +78,5 @@ theorem JetWeight.vertical (W : JetWeight F node) (B : DifferentiatedPacketBound
   · refine (B.raw_growth i s j 0 w hw z ⟨⟨hz, window⟩, demand⟩).trans ?_
     rw [← mul_add, mul_assoc, add_mul, one_mul]
     exact mul_le_mul_of_nonneg_left (add_le_add scale paid) B.constant_positive.le
-
-#print axioms JetWeight.vertical
 
 end Hilbert16.CleanRoom.Route

@@ -1,10 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.EndpointIntegrals.FlowConstancy
 import Hilbert16.TerminalAnnuli.AnalyticDividedDifference
 /-!
 # Endpoint identities from mismatches vanishing along the actual flow
@@ -154,9 +149,5 @@ theorem tied_of_flow_vanishing {V : PolynomialVectorField} {e : Space 4}
     rw [h5]
     rw [show ((x, rightEndpoint x) : Space 4 × Plane) - (x, hitPoint G x) =
       G.mismatch x • dir from hdiff, map_smul, smul_eq_mul, mul_comm]
-
-#print axioms exists_analyticDividedDifference_at
-#print axioms dividedDifference_diag
-#print axioms tied_of_flow_vanishing
 
 end Hilbert16.TerminalAnnuli

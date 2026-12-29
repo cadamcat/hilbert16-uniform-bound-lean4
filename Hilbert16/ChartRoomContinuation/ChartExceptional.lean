@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ChartEnteringValue
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.TowerCompare
 /-! # The exceptional logarithmic rate on a single selected path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -118,7 +108,5 @@ theorem interpolatedPath_exceptional_moduli
     _ = _ := term.symm
     _ ≤ _ := div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right hsum (Real.exp_pos _).le) (by positivity [hpos j])
-
-#print axioms interpolatedPath_exceptional_moduli
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

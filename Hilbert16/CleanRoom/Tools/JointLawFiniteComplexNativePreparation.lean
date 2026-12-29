@@ -1,36 +1,14 @@
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
+import Hilbert16.CleanRoom.ExponentialSamples
+import Hilbert16.CleanRoom.FactorPayment
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
+import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
+import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
+import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
+import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
 /-! # The finite complex input before a selected native continuation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -55,5 +33,4 @@ def finiteComplexInputPreparation (data : PacketData Out) :
     exact ⟨plannedComplexRetargetingReady_enlarge data R Q W h paid.refines
       (retained.trans joins.symm) paid.buffers paid.safe paid.collar, trivial⟩
 
-#print axioms finiteComplexInputPreparation
 end Hilbert16.CleanRoom.JointGrowth

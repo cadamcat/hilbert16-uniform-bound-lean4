@@ -1,25 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
 import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
 /-! # Joint responses on a smaller product room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -97,7 +80,5 @@ theorem product_jointResponse {Y : Fin s → FrameAtom C} (D : ProductRoom C)
       (hloss e e' ((room e').ofIndex src))
   · intro e req refined
     exact (room e).toLabelGrowth (growth e req (refined.trans (PacketRequest.frameOverlay_mono_left W h)))
-
-#print axioms product_jointResponse
 
 end Hilbert16.CleanRoom.JointGrowth

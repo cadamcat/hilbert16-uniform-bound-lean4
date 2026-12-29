@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The real regular root along the prepared clock -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -109,7 +82,5 @@ theorem root_tends (W : PacketRegimeWitness (Y 0).core) {y : ℕ → Space (n + 
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left
     (step.room.problem.linearization.symm.toContinuousLinearMap.le_opNorm _) zero_le_two
-
-#print axioms root_tends
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft.ScheduledPreparedRegularStep

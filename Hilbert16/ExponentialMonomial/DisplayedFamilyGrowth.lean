@@ -1,29 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.BackgroundBound
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
 import Hilbert16.ExponentialMonomial.DisplayedPointGrowth
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.ScaleModulus
-import Hilbert16.ExponentialMonomial.TaylorGrowth
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Separation.CollarDefects
 /-!
 # Growth of the displayed raws on a controlled family
 
@@ -217,14 +195,6 @@ variable (F) (C : PacketCore Tag F n b) (γ : Space m)
   (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
   (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
 
-/-- Each main occurrence of the displayed overlay is requested in the native source. -/
-theorem displayed_requested_occurrence (R Q : PacketRequest m n k b) {sign : Bool} {α : PacketLabel m}
-    (h : (displayedMergeRequest F C γ scaleCoeff scaleRep R Q).RequestedMainLabel sign α) :
-    (displayedSourceRequest F C γ scaleCoeff scaleRep R).RequestedMainLabel sign α := by
-  rcases h with label | use
-  · exact Or.inl (displayedOutputLabels_subset_sourceLabels F C γ scaleCoeff R label)
-  · exact Or.inr use
-
 /-- A Taylor factor reads the owner and region of the main occurrence
 whose value is being evaluated. Source: 03-separation.tex:91–147;
 04-calculus.tex:95–109,315–354. -/
@@ -287,27 +257,6 @@ theorem displayed_factor_mem {R Q : PacketRequest m n k b}
   · exact displayedFactorRegion_factor E γ sign j α h0 hagree
       (displayedEvaluationOfBase_factorRegion F C γ scaleCoeff scaleRep hRQ E sign _ hd) f hf
 
-/-- A Taylor term's factor is requested in this very band.
-Source: 03-separation.tex:91–147 and 04-calculus.tex:315–354,407–415. -/
-theorem displayed_background_at {R Q : PacketRequest m n k b}
-    (hRQ : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    {T : PacketTest F n b Q} {sign : Bool} {j : Fin m} {α : Space j.val}
-    (hp : (sign, ⟨j.castSucc, α⟩) ∈ displayedOutputLabels F C γ scaleCoeff R)
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign j).belowSide)
-    {f : Fin m × Space j.val}
-    (hf : f ∈ termFactors (displayedTerms C γ sign j α) ∨ f.2 = 0) :
-    T.BackgroundDemandAt Q f.1 sign ⟨j.castSucc, f.2⟩ z := by
-  refine ⟨PacketDomainUse.mk sign ⟨j.castSucc, f.2⟩ (some f.1) j .band, hRQ.2.2.2.1 _
-    (taylorFactorUses_subset_of_label F C γ scaleCoeff scaleRep R hp _ ?_),
-    rfl, rfl, rfl, Or.inl rfl, hz⟩
-  unfold taylorFactorUses
-  rw [dif_pos (show j.castSucc.val < m from j.isLt)]
-  rcases hf with h | h
-  · exact List.mem_append_left _ (List.mem_map.mpr ⟨f,
-      Finset.mem_toList.mpr (mem_termFactors_labelTerms h), rfl⟩)
-  · rw [h]
-    exact List.mem_append_right _ (List.mem_map.mpr ⟨f.1, List.mem_finRange _, rfl⟩)
-
 /-- A factor of a displayed occurrence is available on that occurrence's
 actual region, including an incoming fringe. -/
 theorem displayed_background_at_occurrence {R Q W : PacketRequest m n k b}
@@ -336,36 +285,6 @@ theorem displayed_background_at_occurrence {R Q W : PacketRequest m n k b}
         ⟨f, Finset.mem_toList.mpr (mem_termFactors_labelTerms factor), rfl⟩)
     · rw [zero]
       exact List.mem_append_right _ (List.mem_map.mpr ⟨f.1, List.mem_finRange _, rfl⟩)
-
-#print axioms displayedFactor_of_demand
-#print axioms displayed_background_at_occurrence
-
-/-- Every factor of a displayed label of the source request is a requested
-background label of the source request. -/
-theorem displayedFactor_requested (L : PacketRequest m n k b) {sign : Bool} {j : Fin m}
-    {α : Space j.val}
-    (hp : (sign, ⟨j.castSucc, α⟩) ∈ displayedOutputLabels F C γ scaleCoeff L)
-    {f : Fin m × Space j.val} (hf : f ∈ termFactors (displayedTerms C γ sign j α)) :
-    RequestedBackgroundLabel (displayedSourceRequest F C γ scaleCoeff scaleRep L) sign j f.2 f.1 := by
-  refine ⟨PacketDomainUse.mk sign ⟨j.castSucc, f.2⟩ (some f.1) j PacketRegion.band,
-    taylorFactorUses_subset_of_label F C γ scaleCoeff scaleRep L hp _ ?_, rfl, rfl, rfl, Or.inl rfl⟩
-  unfold taylorFactorUses
-  rw [dif_pos (show (j.castSucc : Fin (m + 1)).val < m from j.isLt)]
-  exact List.mem_append_left _ (List.mem_map.mpr ⟨f, Finset.mem_toList.mpr
-    (mem_termFactors_labelTerms hf), rfl⟩)
-
-/-- Every current background of a displayed label's band is a requested
-background label of the source request. -/
-theorem displayedBackground_requested (L : PacketRequest m n k b) {sign : Bool} {j : Fin m}
-    {α : Space j.val}
-    (hp : (sign, ⟨j.castSucc, α⟩) ∈ displayedOutputLabels F C γ scaleCoeff L)
-    (l : Fin m) :
-    RequestedBackgroundLabel (displayedSourceRequest F C γ scaleCoeff scaleRep L) sign j 0 l := by
-  refine ⟨PacketDomainUse.mk sign ⟨j.castSucc, 0⟩ (some l) j PacketRegion.band,
-    taylorFactorUses_subset_of_label F C γ scaleCoeff scaleRep L hp _ ?_, rfl, rfl, rfl, Or.inl rfl⟩
-  unfold taylorFactorUses
-  rw [dif_pos (show (j.castSucc : Fin (m + 1)).val < m from j.isLt)]
-  exact List.mem_append_right _ (List.mem_map.mpr ⟨l, List.mem_finRange l, rfl⟩)
 
 /-- A requested main occurrence contributes its Taylor factors with the
 same owner and region. Source: 03-separation.tex:91–147;
@@ -399,8 +318,6 @@ theorem displayedFactor_requested_of_occurrence
       exact owns
     exact ⟨use, taylorFactorUses_subset_of_use F C γ scaleCoeff scaleRep R used main _ member,
       rfl, rfl, rfl, ownsFactor⟩
-
-#print axioms displayedFactor_requested_of_occurrence
 
 end
 

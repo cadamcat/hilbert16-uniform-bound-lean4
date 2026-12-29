@@ -1,10 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexRootGraphs
-import Hilbert16.ScalarSubdivision.ComplexRoots
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 import Hilbert16.ScalarSubdivision.RootBranches
+import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.RootFactorization
 /-! # Definable strata for exact denominator factorizations -/
 
@@ -105,8 +100,6 @@ theorem factorizationRelation_definable {n : ℕ}
   simp only [factorizationRelation, mem_setOf_eq, mem_inter_iff, mem_compl_iff,
     MvPolynomial.eval_X, Fin.snoc_last, not_exists, not_not, eval_factorizationPolynomial,
     sub_eq_zero]
-
-#print axioms factorizationRelation_definable
 
 theorem factorization_of_real_evaluations (P : Polynomial ℝ) {q : ℕ}
     (root : Fin q → ℂ) (b : ℝ) (hb : b ≠ 0)
@@ -209,8 +202,5 @@ theorem rootFactorizationBase_definable {n : ℕ}
   convert h using 1
   ext p
   exact rootFactorizationBase_iff_relation G j p
-
-#print axioms factorization_of_real_evaluations
-#print axioms rootFactorizationBase_definable
 
 end Hilbert16.ScalarSubdivision

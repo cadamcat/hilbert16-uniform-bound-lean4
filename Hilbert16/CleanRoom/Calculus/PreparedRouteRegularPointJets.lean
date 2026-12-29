@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationNumerics.Blocks
-import Hilbert16.ImplicitRoots.ImplicitBounds
 import Hilbert16.ImplicitRoots.RealJets
 /-! # Finite jets at the actual regular root -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -66,7 +62,5 @@ theorem prepared_real_root_point_jets {p q : ℕ} (P : RealRegularImplicitProble
     (show ‖H.A‖ ≤ 1 from norm_srcIncl_le) (show ‖H.B‖ ≤ 1 from norm_unkIncl_le)
     (fun x hx => B.inverse_bound x (sub hx)) ambientBounds j hj le y hyU
   exact estimate.trans ((boundSeq_mono _ _ _ _ le).trans (le_add_of_nonneg_right zero_le_one))
-
-#print axioms prepared_real_root_point_jets
 
 end Hilbert16.CleanRoom.Route

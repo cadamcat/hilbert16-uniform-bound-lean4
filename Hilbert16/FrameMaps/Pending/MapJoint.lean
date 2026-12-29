@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FrameMaps.Pending.MapMember
-import Hilbert16.FrameMaps.Pending.NumericalCrossLossTransport
 import Hilbert16.FramePolynomial.Pending.FrameEstimatesOverlay
+import Hilbert16.FrameMaps.Pending.NumericalCrossLossTransport
 import Hilbert16.FramePolynomial.Pending.FrameEstimatesTransport
-import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
 /-! # The map rule for joint frame estimates
 
 Source: 03-separation.tex:93–103,149–204; 04-calculus.tex:95–127,245–313,407–429.
@@ -400,88 +379,5 @@ are the events assembled in mjPool; the same current join weights and common joi
 room are retained. FrameEstimates.transport then selects the requested members,
 preserving their growth and cutoff branches.
 Source: 03-separation.tex:93–103,174–204; 04-calculus.tex:245–313,407–429. -/
-/-- **The map rule for joint frame estimates.** Let `M` be a full map with the factor-transport sidecar from the core
-of one member `c₀` of a jointly estimated tuple to a frame packet `Y`, with growth constant and preparation reading
-only the shape of a request, and `G` the growth constant of `c₀`, of the same kind. Joint frame estimates of the tuple
-on a family weakened to the overlay of the map's preparation of the raised request `M.raised G R` give joint frame
-estimates on the family weakened to `R.frameOverlay O` of every tuple whose members are members of the old tuple or `Y`,
-from seeds with the corresponding lifts, with the old growth constants and `M.growthTransport L (G (M.prepare L))`
-for `Y`, the picked members keeping their re-evaluations' cutoff branches. Source: 03-separation.tex:93–103,149–204; 04-calculus.tex:95–127,245–313,407–429. -/
-theorem frameMapJoint_exists {C P : PacketCore Tag F n b} (Y : FrameAtom C)
-    (M : PreparedPacketEvaluationMap P Y.core) (hM : PreparedScaleLossTransport M)
-    (hMinv : M.GrowthControlInvariant) (G : PacketRequest m n k b → ℝ)
-    (hG : ∀ L L' : PacketRequest m n k b, L.SameGrowthShape L' → G L = G L')
-    (R O : PacketRequest m n k b) (hR₁ : (M.prepare (M.raised G R)).Refines O)
-    (hR : R.Refines O) {κ : Type} (T₀ : ControlledPacketTests F b O κ) {u : ℕ}
-    (Z : Fin u → FrameAtom C)
-    (seed : ∀ x i, PacketEvaluation (Z x).core
-      ((T₀.weaken (PacketRequest.frameOverlay_refines_right hR₁) rfl).test i))
-    (B : FrameEstimates (T₀.weaken (PacketRequest.frameOverlay_refines_right hR₁) rfl) u Z seed
-      (fun _ _ _ _ => True))
-    (c₀ : Fin u) (hc₀ : (Z c₀).core = P) (hGc : B.growthBound c₀ = G)
-    {t : ℕ} (Yt : Fin t → FrameAtom C) (pick : Fin t → Option (Fin u))
-    (seed' : ∀ e i, PacketEvaluation (Yt e).core
-      ((T₀.weaken (PacketRequest.frameOverlay_refines_right hR) rfl).test i))
-    (hpick : ∀ e x, pick e = some x → Yt e = Z x) (hnew : ∀ e, pick e = none → Yt e = Y)
-    (hlift : ∀ e i sign j, (seed' e i).lift sign j =
-      (seed (Option.elim (pick e) c₀ id) i).lift sign j) :
-    ∃ B' : FrameEstimates (T₀.weaken (PacketRequest.frameOverlay_refines_right hR) rfl) t Yt seed'
-        (fun _ _ _ _ => True),
-      (∀ e x, pick e = some x → B'.growthBound e = B.growthBound x) ∧
-        (∀ e, pick e = none → B'.growthBound e = fun L => M.growthTransport L (G (M.prepare L))) ∧
-        ∀ e x, pick e = some x → ∀ i, HEq (fun c => ((B'.evaluation e i).cutoff c).lift)
-          (fun c => ((B.evaluation x i).cutoff c).lift) := by
-  subst hc₀
-  have hRR : R.Refines (M.prepare (M.raised G R)) :=
-    (mjRefines_raise R _).trans (M.refines _)
-  obtain ⟨E', Bn, hlifts, hgN, hout, hc⟩ := mapOverlayMember_exists M hM hMinv G hG R O hR₁ hR T₀
-    (fun i => B.evaluation c₀ i) (B.bounds c₀)
-    (fun L hL => by
-      have h := B.growth c₀ L hL
-      rw [congrFun hGc L] at h
-      exact h)
-  have hY : ∀ e, Yt e = (Fin.cons Y Z : Fin (u + 1) → FrameAtom C) (mjPick pick e) := by
-    intro e
-    unfold mjPick
-    cases h : pick e with
-    | none => exact hnew e h
-    | some x => exact hpick e x h
-  have hlift' : ∀ e i sign j, (seed' e i).lift sign j =
-      (mjLift hR₁ hRR hR T₀ Z Y E' seed (mjPick pick e) i).lift sign j := by
-    intro e i sign j
-    have e1 := hlift e i sign j
-    unfold mjPick
-    cases h : pick e with
-    | none =>
-      rw [h] at e1
-      show (seed' e i).lift sign j = (E' i).lift sign j
-      rw [hlifts i sign j, B.same_lifts c₀ i sign j]
-      exact e1
-    | some x =>
-      rw [h] at e1
-      exact e1
-  obtain ⟨B', hB'⟩ := FrameEstimates.transport
-    (mjPool hR₁ hRR hR T₀ B c₀ E' (fun L => M.growthTransport L (G (M.prepare L))) Bn hgN hout hc)
-    Yt (mjPick pick) hY seed' hlift'
-  refine ⟨B', ?_, ?_, ?_⟩
-  · intro e x hx
-    rw [hB'.1 e]
-    unfold mjPick
-    rw [hx]
-    rfl
-  · intro e hx
-    rw [hB'.1 e]
-    unfold mjPick
-    rw [hx]
-    rfl
-  · -- the picked members keep their cutoff branches
-    intro e x hx i
-    have hmap : mjPick pick e = Fin.succ x := by
-      unfold mjPick
-      rw [hx]
-      rfl
-    have h := hB'.2 e i
-    rw [hmap] at h
-    exact h
 
 end Hilbert16.FrameMaps

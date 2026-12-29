@@ -8,7 +8,6 @@ of large values stays in the current room.
 Source: `03-separation.tex:115–147,435–499,1199–1209`,
 `04-calculus.tex:561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -93,8 +92,5 @@ theorem boundary (cont : ∀ w ∈ B.points, ContinuousAt f w) (bottom : B.Lower
     (show w ∈ B.large f η from ⟨⟨inner, inner'⟩, low, below, lt_of_not_ge small⟩))).elim
 
 end BandSlab
-
-#print axioms BandSlab.closure_large
-#print axioms BandSlab.boundary
 
 end Hilbert16.CleanRoom.Route

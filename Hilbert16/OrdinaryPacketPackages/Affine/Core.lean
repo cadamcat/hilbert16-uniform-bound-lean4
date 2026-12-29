@@ -1,17 +1,4 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Clauses
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # The affine pullback of a packet core
 
@@ -283,9 +270,6 @@ def affineAtlas (b c : Space n) (L : Space n ≃L[ℝ] Space n) (A : PacketAtlas
 theorem affineAtlas_raw (A : PacketAtlas Tag F n b) (sign : Bool) (α : PacketLabel m) :
     (affineAtlas b c L A).raw sign α = affinePull b c L (A.raw sign α) := rfl
 
-theorem affineAtlas_central (A : PacketAtlas Tag F n b) :
-    (affineAtlas b c L A).central = affinePull b c L A.central := rfl
-
 /-- Real representatives at the transported point are representatives of the
 pulled-back lifted function at the original point. -/
 def affineRepresentativeAt {f : LiftedFunction Tag (n + k)} {lift : Tag} {x : Space (n + k)}
@@ -450,21 +434,5 @@ def affineCore (b c : Space n) (L : Space n ≃L[ℝ] Space n) (C : PacketCore T
   transitionDomains_budget t B U h hU := by
     obtain ⟨V, hV, rfl⟩ := List.mem_map.mp hU
     exact List.mem_map_of_mem (C.transitionDomains_budget t B V h hV)
-
-theorem affineCore_realDomain (C : PacketCore Tag F n b) (x : Space (n + k)) :
-    x ∈ (affineCore b c L C).realDomain ↔ affinePacketInput k b c L x ∈ C.realDomain :=
-  Iff.rfl
-
-theorem affineCore_realFunction (C : PacketCore Tag F n b) (x : Space (n + k)) :
-    (affineCore b c L C).realFunction x = C.realFunction (affinePacketInput k b c L x) :=
-  rfl
-
-/-- The transported core satisfies every core clause of the affine transport. -/
-theorem affineCore_clauses {b : Space n} (P : RealPacketField Tag F n b) (c : Space n)
-    (L : Space n ≃L[ℝ] Space n) : AffineCoreClauses P c L (affineCore b c L P.core) :=
-  ⟨rfl, rfl, fun _ => Iff.rfl, rfl, fun _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ => rfl,
-    fun _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl,
-    fun _ _ => rfl, rfl, fun _ => HEq.rfl, fun _ _ _ => rfl, fun _ _ _ _ => rfl,
-    ⟨Equiv.refl _, fun _ => rfl⟩, affineTree_positive_iff P.core.tree⟩
 
 end Hilbert16.OrdinaryPacketPackages

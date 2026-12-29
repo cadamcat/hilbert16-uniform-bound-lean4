@@ -1,9 +1,7 @@
 import Mathlib.Topology.Algebra.Ring.Real
-import Hilbert16.FlagContours.MonoRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
 /-! # A continuous side root allowed at the outer endpoint -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours
@@ -65,7 +63,5 @@ theorem continuous_side_root {S : ℝ} {lo hi : ℝ → ℝ} {F : ℝ → ℝ �
     linarith [(signs u past).2]
   exact ⟨⟨hr.1, under⟩, by
     simpa only [g, min_eq_left under, max_eq_right (sub_nonpos.mpr under), add_zero] using hz⟩
-
-#print axioms continuous_side_root
 
 end Hilbert16.FlagContours

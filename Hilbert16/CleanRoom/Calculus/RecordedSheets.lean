@@ -1,32 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CentreComparison
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FirstBandRealSheet
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
 import Hilbert16.CleanRoom.Calculus.PathRoots
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
+import Hilbert16.CleanRoom.Calculus.FirstBandRealSheet
 import Hilbert16.CleanRoom.Calculus.SelectedTubeSheet
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.TerminalModels.RealFactorCharts
+import Hilbert16.CleanRoom.Calculus.RecordedGraph
 /-! # Tested sheets with recorded values
 
 The strict estimates of a sampled root persist at near inputs with the same curve and the same height, so a
@@ -34,7 +11,6 @@ tested sheet has recorded values on a smaller domain. At a real point the curve 
 can be taken so small that the ball of the record lies in the room of the sheet.
 Source: `04-calculus.tex:95–109,223–241,675–687,825–855,889–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -310,13 +286,6 @@ theorem realSheet_recorded (R : PacketRealImplicitRoom S) (B : RealOrdinaryBranc
   obtain ⟨chosen, recorded, same, _⟩ := recordedSheet_of_near (S := S) sheet
     (S.context.realLift (realOrdinaryGraphInput y (B.value y)), none) lift (fun _ => rfl) near ruled
   exact ⟨chosen, recorded, by rw [same]; exact center⟩
-
-#print axioms CurveSample.near
-#print axioms CurveSample.firstBand_near
-#print axioms CurveSample.path_near
-#print axioms recordedSheet_of_near
-#print axioms testedSheet_single_near
-#print axioms realSheet_recorded
 
 end Sheets
 

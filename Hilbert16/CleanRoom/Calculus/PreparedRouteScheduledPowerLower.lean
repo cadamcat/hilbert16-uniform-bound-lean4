@@ -1,39 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentDivisor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLogarithmicJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPowerTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAccuracy
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.ReciprocalGrowth
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.TrackedRegime
 import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPowerTransfer
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAccuracy
 /-! # Lower and upper bounds on the cut power balls -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -101,8 +71,5 @@ theorem slot_growth (i : Fin (D.d + 1)) (order : ℕ) :
   refine ⟨1, C, one_pos, hC, ?_⟩
   filter_upwards [near.on_balls hs radius jets] with a ha x hx
   exact ⟨(ha x hx).1.contDiffAt, fun j hj => by rw [pow_zero, mul_one]; exact (ha x hx).2 j hj⟩
-
-#print axioms lowerIn
-#print axioms slot_growth
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint.NearSamples

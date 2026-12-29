@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Reading the contours of a geometry at one point of a column
 
 On a column where the logarithms and the gaps are large, the barrier of a band is large below its
@@ -16,7 +8,6 @@ of the good contour lies above the good contour.
 Source: `02-flags.tex:581–697`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -212,7 +203,5 @@ theorem geometry_reads_point (H : PathEstimates P (fun _ _ => D) N 4 start) (G :
       (later_phase (D := fun _ _ => D) hR le_rfl sign (le_refl j) (by rwa [abs_of_nonneg t0]) t0).1
     have cosine := Real.cos_lt_cos_of_nonneg_of_le_pi_div_two nonneg gp.2.le strict
     linarith
-
-#print axioms geometry_reads_point
 
 end Hilbert16.CleanRoom

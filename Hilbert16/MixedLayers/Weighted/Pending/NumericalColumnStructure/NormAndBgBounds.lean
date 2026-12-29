@@ -1,40 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
 import Hilbert16.MixedLayers.Weighted.Pending.TerminalRawJet
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.ExponentialBallJetBound
 import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.NormalizationDomainJet
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
+import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
+import Hilbert16.MixedLayers.Weighted.Pending.Motion
+import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.ExponentialBallJetBound
 /-!
 # Background, normalization and terminal raw jet bounds on weighted chart overlays
 

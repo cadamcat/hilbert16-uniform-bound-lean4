@@ -1,8 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.ContinuousMap.Units
 /-!
 # Holomorphic functions of several variables are analytic
@@ -26,7 +22,6 @@ open scoped Topology
 
 open Set Metric Complex
 open scoped Topology
-
 
 abbrev RadiusCircle (R : ℝ) := {z : ℂ // z ∈ sphere (0 : ℂ) R}
 
@@ -125,16 +120,6 @@ noncomputable def iteratedCauchyFunctional (R : ℝ) (hR : 0 ≤ R) :
     iteratedCauchyFunctional R hR (n+1) f = cauchyFunctional R hR
       ((ContinuousLinearMap.compLeftContinuous ℂ (RadiusCircle R)
         (iteratedCauchyFunctional R hR n)) ((f.comp (joinTorus n)).curry)) := rfl
-
-lemma fin_cons_continuous {X : Type*} [TopologicalSpace X]
-    {n : ℕ} {f : X → ℂ} {g : X → Fin n → ℂ}
-    (hf : Continuous f) (hg : Continuous g) :
-    Continuous (fun x => (Fin.cons (f x) (g x) : Fin (n+1) → ℂ)) := by
-  apply continuous_pi
-  intro j
-  induction j using Fin.cases with
-  | zero => exact hf
-  | succ j => exact (continuous_apply j).comp hg
 
 lemma fin_cons_differentiable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {n : ℕ} {f : E → ℂ} {g : E → Fin n → ℂ}

@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PacketCalculus.RoomCut
 import Hilbert16.OwningSymbols.LeafRoom
 import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.PacketCalculus.RoomCut
 /-!
 # Leaf-room cuts are monotone in the request
 

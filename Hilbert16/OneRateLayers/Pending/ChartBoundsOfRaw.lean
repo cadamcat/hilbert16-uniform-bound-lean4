@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.Retest.FormalArray
 /-!
 # Differentiated bounds of a chart re-evaluation from raw-label bounds
 -/
@@ -918,58 +898,6 @@ private theorem chartGoodSource_exists {J : FlagRawJet A word array E} {hm : 0 <
       numerical := ?_ }
     intro epsilon c H hn
     constructor <;> intro q <;> exact Fin.elim0 q
-
-private lemma chartLiftedDefect_zero_of_jet_formula {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} {g : LiftedFunction (FlagLift F) (n + k)} {D : Set ℂ}
-    (Ev : LiftedEvaluation g D T.input) (H : ComplexSpace n → ℂ) {U : Set (ComplexSpace n)}
-    (hH : AnalyticOnNhd ℂ H U) (hUopen : IsOpen U)
-    (hU : ∀ z ∈ chartPreimage T E.domain, T.ordinary.value z ∈ U)
-    (hjet : ∀ (wd : List (ComplexDerivativeSlot (n + k))) (z : ℂ),
-      z ∈ chartPreimage T E.domain →
-        Ev.jet wd z = complexIndependentJet wd (fun x => H (complexOrdinaryPart x)) (T.input z))
-    {z : ℂ} (hz : z ∈ chartPreimage T E.domain)
-    (w : List (ComplexDerivativeSlot (n + k))) (direction : DefectDirection (n + k)) :
-    liftedDefect Ev w direction z = 0 := by
-  have hsub : ∀ x ∈ chartPreimage T E.domain,
-      complexOrdinaryPart (T.input x) ∈ U := by
-    intro x hx
-    rw [chart_complexOrdinaryPart_input]
-    exact hU x hx
-  have hlin : (fun x => complexIndependentJet w
-      (fun y => H (complexOrdinaryPart y)) (T.input x)) =ᶠ[𝓝 z]
-      (fun x => chartJetFactor H w (T.ordinary.value x)) := by
-    filter_upwards [chartIsOpen_preimage (E := E) (T := T) |>.mem_nhds hz] with x hx
-    rw [chartJetFactor_spec hH hUopen (hsub x hx), chart_complexOrdinaryPart_input]
-  cases direction with
-  | independent s =>
-    change Ev.jet ((s, true) :: w) z - Complex.I * Ev.jet ((s, false) :: w) z = 0
-    rw [hjet _ z hz, hjet _ z hz,
-      chartJetFactor_spec hH hUopen (hsub z hz),
-      chartJetFactor_spec hH hUopen (hsub z hz)]
-    by_cases hs : s.val < n
-    · rw [show s = Fin.castAdd k ⟨s.val, hs⟩ from by ext; simp,
-        chartJetFactor_independent (H := H) (w := w) (j := ⟨s.val, hs⟩)]
-      ring
-    · have hc : s = Fin.natAdd n ⟨s.val - n, by omega⟩ := by
-        ext
-        simp [Fin.natAdd]
-        omega
-      rw [hc, chartJetFactor_free, chartJetFactor_free]
-      simp
-  | path =>
-    change fderiv ℝ (Ev.jet w) z Complex.I - Complex.I * fderiv ℝ (Ev.jet w) z 1 = 0
-    have hnear : Ev.jet w =ᶠ[𝓝 z]
-        (fun x => complexIndependentJet w
-          (fun y => H (complexOrdinaryPart y)) (T.input x)) := by
-      filter_upwards [chartIsOpen_preimage (E := E) (T := T) |>.mem_nhds hz] with x hx
-      exact hjet w x hx
-    rw [hnear.fderiv_eq, hlin.fderiv_eq]
-    have hord : AnalyticAt ℂ (fun x => T.ordinary.value x) z :=
-      T.ordinary.holomorphic z hz.1
-    have hJ : AnalyticAt ℂ (chartJetFactor H w) (T.ordinary.value z) := by
-      have h := chartAnalyticOnNhd_jetFactor hH w (complexOrdinaryPart (T.input z)) (hsub z hz)
-      rwa [chart_complexOrdinaryPart_input] at h
-    exact chartPathDefect_zero_of_analytic (hJ.comp hord)
 
 private lemma chartExceptional_nonneg {P : FreePath F} (i : Fin m) : 0 ≤ P.exceptional i := by
   cases h : P.uncappedAnchor i with

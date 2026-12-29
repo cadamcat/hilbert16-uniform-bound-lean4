@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.UniformNextRealLe
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Separation.FamilyCoupling
 /-!
 # Requested later children are suppressed on the collars of a family, uniformly
 
@@ -907,12 +892,6 @@ private theorem uniform_collar_quarter_lower {R : PacketRequest m n k b} {ι : T
   have hε_le : εlow * P.joinCost p x.2 / 4 ≤ G.epsilon p * P.joinCost p x.2 / 4 := by
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (hε x.1) hJpos_u) (by norm_num)
   exact hε_le.trans hlower
-
-private theorem readyFilter_threshold_ready {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (H : RateThreshold m) (hgate : familyGate A H)
-    (hwithin : ClockWithin A H) :
-    ∀ᶠ x in readyFilter A, H.Ready (A.test x.1).path x.2 :=
-  readyFilter_ready A H hgate hwithin
 
 /-- Requested later children are suppressed on the band-`p` collars with one constant and one
 precision, along `readyFilter`. Source: 03-separation.tex:1065–1102. -/

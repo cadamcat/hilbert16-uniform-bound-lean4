@@ -1,40 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.AtlasPayments
-import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldAnswerReads
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedJoins
-import Hilbert16.CleanRoom.Calculus.SourceFinite
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WindowAtlasReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.PrefixSupport
 /-! # What the old answer pays for one atlas, from the payments of the packets
 
 The packets of all sources and the zero prefixes of the backgrounds are paid on the served trials, each at its own threshold and
 constants. Together they are what the old answer pays for one atlas, at one threshold.
 Source: `03-separation.tex:115–205`; `04-calculus.tex:59–71,95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -101,8 +72,5 @@ theorem exists_window_atlasPaid (X : WindowSheetService G V mark branch J ρ O A
   obtain ⟨H, κ', K', ready, bound, estimates⟩ := exists_window_atlasPaid_at_floor X le equations Hs κ K p
     common K0 positive floor_le paid commonF flat K₀0 p₀0 follows
   exact ⟨H, κ', K', floor, ready, bound, estimates⟩
-
-#print axioms exists_window_atlasPaid_at_floor
-#print axioms exists_window_atlasPaid
 
 end Hilbert16.CleanRoom.Series

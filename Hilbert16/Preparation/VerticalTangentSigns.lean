@@ -1,7 +1,5 @@
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Hilbert16.Preparation.PolynomialSignPartitions
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.VerticalTangentStatement
 /-!
 # Tangent determinant signs on vertical analytic arcs
@@ -91,7 +89,5 @@ theorem vertical_arc_tangent_signs_proof : VerticalArcTangentSigns := by
     exact lt_of_lt_of_eq (hpos t ht) (hdet t ht).symm
 
 example : VerticalArcTangentSigns := vertical_arc_tangent_signs_proof
-
-#print axioms vertical_arc_tangent_signs_proof
 
 end Hilbert16.Preparation

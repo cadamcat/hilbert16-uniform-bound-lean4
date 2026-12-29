@@ -1,9 +1,5 @@
 import Mathlib.Topology.MetricSpace.Thickening
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 /-! # Finite uniform analytic rooms around a compact zero-profile slice -/
 
 noncomputable section
@@ -62,7 +58,5 @@ theorem compact_profile_room_cover {n r : ℕ} (E : BoundedAnalyticField (n + r)
   dsimp only
   rw [heq]
   exact hyv
-
-#print axioms compact_profile_room_cover
 
 end Hilbert16.ScalarSubdivision

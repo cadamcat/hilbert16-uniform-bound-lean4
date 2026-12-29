@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Slice
 import Hilbert16.FlagContours.Uniform
 /-! # Contours from compatible band determinations -/
 
@@ -24,21 +19,5 @@ theorem flag_buffered_contours_of_compatible {m k : ℕ} {F : FlagSignature m k}
   exact ⟨S1, by
     simpa only [PathEstimates.BandCompatible, Hilbert16.FlagContours.BandCompatible,
       Hilbert16.FlagContours.th, Hilbert16.FlagContours.lg] using hS1⟩
-
-/-- Saturation and sufficient common Taylor order give uniform contours
-for the actual controlled variations at all sufficiently late anchors.
-Source: 02-flags.tex:366–553,581–727; 03-separation.tex:91–109. -/
-theorem flag_uniform_contours_of_saturated {m k : ℕ} {F : FlagSignature m k}
-    {A : FlagSequence F} {B : ℝ} {X : ExplicitFlagPaths A B} {J N : ℕ}
-    {V : ControlledPathVariations X J} (U : UniformPathEstimates V N) (hB : 0 < B)
-    (weight power : ℝ) (hweight : 0 < weight) (hpower : 2 ≤ power ∧ power ≤ 4)
-    (epsilonCeiling : Fin m → ℝ) (hepsilon : ∀ j, 0 < epsilonCeiling j)
-    (hA : Saturated A) (hJ : 2 ≤ J) :
-    Nonempty (UniformContourConstruction U weight power epsilonCeiling) :=
-  Hilbert16.FlagContours.uniform_contours_of_saturated
-    U hB weight power hweight hpower epsilonCeiling hepsilon hA hJ
-
-#print axioms flag_buffered_contours_of_compatible
-#print axioms flag_uniform_contours_of_saturated
 
 end Hilbert16.Blueprint

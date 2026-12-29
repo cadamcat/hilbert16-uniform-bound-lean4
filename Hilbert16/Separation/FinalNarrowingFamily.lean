@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
 import Hilbert16.Separation.FinalGraphs
 import Hilbert16.Separation.FinalSideInstantiation
-import Hilbert16.Separation.InwardBandPositivity
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
 /-!
 The common final correction family admits actual angular narrowings on
 its original cuts. The same continuous zero sides and analytic closure
@@ -136,5 +122,3 @@ theorem exists_final_coupled_side_narrowings (G : CoupledFamily A E p ell)
     (A.test i).geometry.sidePower_lower (A.test i).geometry.sidePower_upper
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_final_coupled_side_narrowings

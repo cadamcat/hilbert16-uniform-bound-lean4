@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonCongr
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySlot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootCoordinate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMaps
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTwoMaps
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ReplayPassive
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.SolveFrozen
-import Hilbert16.CleanRoom.Square
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootCoordinate
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonCongr
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedPair
 /-! # The finite loss at one matched solve -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -110,9 +83,6 @@ theorem transfer {B : ℕ → ℕ} {requested j a : ℕ}
     exact (congrArg fU (S.selected_input y)).trans (readU _ hy).symm
   exact ⟨cmp.congr S.after.uncut R.positive (sameW.and sameU),
     growth.congr S.after.uncut R.positive sameU⟩
-
-#print axioms selected_input
-#print axioms transfer
 
 end ScheduledSolvedPair
 end Hilbert16.CleanRoom.Route

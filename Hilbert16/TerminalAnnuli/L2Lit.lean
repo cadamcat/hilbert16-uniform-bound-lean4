@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.LetterSystems
 import Hilbert16.TerminalAnnuli.CompFitEx
-import Hilbert16.TerminalAnnuli.CompLetter
 import Hilbert16.TerminalAnnuli.L2CellBuild
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortFit
-import Hilbert16.TerminalAnnuli.ShortLetter
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Literal systems of the bounded-slope catalog
 
@@ -39,7 +22,5 @@ def l2Literal {ε : ℝ} (N : AnnulusForm P' ε) : L2LiteralSystems (shortAtlas 
     Classical.choice (short_system_exists D M1 Lmax L0 hu i j hL hfit)
   comp := fun D M1 M2 Δ M lib hΔ h1 h2 i j =>
     Classical.choice (comp_system_exists D M1 M2 Δ L0 hu i j M lib hΔ h1 h2)
-
-#print axioms l2Literal
 
 end Hilbert16.TerminalAnnuli

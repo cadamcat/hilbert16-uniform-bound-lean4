@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.SolvedList
 /-! # The finite operands of a listed cleanup
 
@@ -14,7 +7,6 @@ Each equation and the selected scalar contribute exactly the zero-prefix
 transitions read on their own requests.
 Source: `04-calculus.tex:223–241,494–537,839–855,1005–1086`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -89,7 +81,5 @@ theorem positive (K : PacketCore Tag F (n + q) (Fin.append b u))
     exact P.positive r
 
 end CleanupMember
-
-#print axioms CleanupMember.oldIndex_atlas
 
 end Hilbert16.CleanRoom.Series

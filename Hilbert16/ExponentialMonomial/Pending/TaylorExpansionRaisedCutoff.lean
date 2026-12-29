@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.TaylorAdjustedCutoffBudget
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientBelowProduct
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientProductCongruence
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientProductValues
-import Hilbert16.ExponentialMonomial.Pending.TaylorMinExponentLowerBound
 import Hilbert16.ExponentialMonomial.Pending.TaylorPositiveExpansionCoefficients
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
+import Hilbert16.ExponentialMonomial.Pending.TaylorAdjustedCutoffBudget
 noncomputable section
 
 open Classical

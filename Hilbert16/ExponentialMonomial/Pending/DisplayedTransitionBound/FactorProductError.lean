@@ -2,38 +2,9 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.AtlasChildSeries
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.BackgroundLabelRoomRealization
-import Hilbert16.ExponentialMonomial.Pending.BackgroundRoomRealization
-import Hilbert16.ExponentialMonomial.Pending.DisplayedDeepBackgroundChildRequest
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.MasterChildRoom
-import Hilbert16.ExponentialMonomial.Pending.OrdinaryCoefficientRoomZero
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.Retest.FormalArray
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
+import Hilbert16.ExponentialMonomial.Pending.DisplayedDeepBackgroundChildRequest
 /-!
 # Deep factor transition bounds and terminal domain inclusions
 -/
@@ -104,22 +75,6 @@ theorem displayedDeepFactorChild_fringe
     dsimp [deepChildren] at ha; rw [dite_eq_right hα] at ha; rw [h0]
     exact displayedDeepBackgroundChild_fringe C γ scaleCoeff scaleRep h_src A E B t ht f.1 ha
 
-/-- Every deep child of an actual parent factor of `displayedTerms` is requested in `displayedSourceRequest`. -/
-theorem displayedDeepFactorChild_requested
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    {R Q : PacketRequest m n k b} (h_src : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    {ι : Type} (A : ControlledPacketTests F b Q ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (B : DifferentiatedPacketBounds A E) (t : TransitionRequest m) (ht : t ∈ R.transitions)
-    (hnext : t.band.val + 1 < m) (f : Fin m × Space t.band.val)
-    (hf : f ∈ termFactors (displayedTerms C γ t.sign t.band t.prefixValues))
-    {a : ℝ} (ha : a ∈ (deepChildren C γ scaleCoeff scaleRep h_src A E B t ht).kids f.1 f.2) :
-    RequestedBackgroundLabel (displayedSourceRequest F C γ scaleCoeff scaleRep R)
-      t.sign ⟨t.band.val + 1, hnext⟩ (Fin.snoc f.2 a) f.1 :=
-  ⟨_, displayedDeepFactorChild_fringe C γ scaleCoeff scaleRep h_src A E B t ht f hf ha,
-    rfl, rfl, rfl, Or.inr (Or.inl ⟨rfl, rfl⟩)⟩
-
 private theorem terminal_domain_of_sourceUse
     (C : PacketCore Tag F n b) (γ : Space m)
     (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
@@ -179,11 +134,6 @@ theorem displayedDeepFactorChild_terminal_domain
     Q.ordinary.larger ⊆ ((C.backgroundAtlas f.1).coefficient t.sign (castLeaf (PacketLabel.child t.band f.2 a) hm)).domain := by
   have hu := displayedDeepFactorChild_fringe C γ scaleCoeff scaleRep h_src A E B t ht f hf ha
   exact terminal_domain_of_sourceUse C γ scaleCoeff scaleRep h_src f.1 t.sign (PacketLabel.child t.band f.2 a) hm t.band .fringe hu
-
-#print axioms displayedDeepFactorChild_fringe
-#print axioms displayedDeepFactorChild_requested
-#print axioms displayedZeroLeaf_terminal_domain
-#print axioms displayedDeepFactorChild_terminal_domain
 
 /-- Any ordinary coefficient whose domain contains `Q.ordinary.larger` is smooth on
 `ordinaryProjection ⁻¹' Q.ordinary.larger`. -/

@@ -1,29 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Atom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
+import Hilbert16.FrameMaps.Pending.MapRecipe
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FrameMaps.Pending.LibraryCover
+import Hilbert16.FrameMaps.Pending.KeepsJoins
 import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameLiteralPolynomial
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FramePolynomialConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.PolynomialRecipeActual
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationFrame.Family
 /-! # Raw frame residuals retaining their polynomial constructions -/
 
 noncomputable section

@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanNewItemDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
 import Hilbert16.RawPackets.Pending.SourcePlanNewTerminalDomain
-import Hilbert16.Retest.FormalArray
+import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanNewItemDomains
 /-! # Domains of two canonical source plans -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.OrdinaryPacketPackages
 open Hilbert16.Blueprint
@@ -105,7 +90,5 @@ theorem initialSourcePlan_twoCallDomains_exists (C : PacketCore Tag F n b) :
     exact absurd hmem hnot
   · intro U hU
     exact hitem K L U hU
-
-#print axioms initialSourcePlan_twoCallDomains_exists
 
 end Hilbert16.OrdinaryPacketPackages

@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Pending.BandCompatibleConst
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
 import Hilbert16.OneRateLayers.PathSupply.RetainedContours
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RetainedConstants
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.RetainedGeometry
+import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
+import Hilbert16.OneRateLayers.PathSupply.Pending.BandCompatibleConst
 /-! # Continuation of selected tests on the same chart path -/
 
 noncomputable section

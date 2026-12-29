@@ -1,19 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReply
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticWindows
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedReplyRead
+import Hilbert16.CleanRoom.Calculus.ScheduledFullComparison
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmittedLiteralCleanup
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowAtMarks
+import Hilbert16.CleanRoom.Calculus.ScheduledSettledSelection
+import Hilbert16.CleanRoom.Calculus.PlainWindowReadAssembly
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralTrialCover
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralPlainReads
 /-! # Recording a condition on the settled analytic occurrence
 
 The analytic estimate and the additional condition refer to the
@@ -21,7 +18,6 @@ same working controls. At an injective append it suffices to read
 the unique new occurrence in the selected part of the list.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -66,16 +62,5 @@ def TrackedListWindow (c₀ : Fin v) (input : Fin s → Fin v) (H : RegularOpera
 
 variable {V : ServedChart C} {G : Fin v → PacketRequest m n k b → ℝ}
   {c₀ : Fin v} {input : Fin s → Fin v} {H : RegularOperation T coeff} {rm : Room T H.domain}
-
-theorem AnalyticWindows.tracked (windows : AnalyticWindows c₀ input H rm V G) :
-    TrackedWindows c₀ input H rm V G (fun _ => True) := by
-  intro base ask
-  obtain ⟨zone, cap, bound, reserve, reserve0, opened, centre, pos, read⟩ := windows base ask
-  refine ⟨zone, cap, bound, reserve, reserve0, opened, centre, pos, ?_⟩
-  intro O Q joins same words held jet taylor fit
-  obtain ⟨side, angle, low, paid⟩ := read O Q joins same words held jet taylor fit
-  exact ⟨side, angle, low, paid, trivial⟩
-
-#print axioms AnalyticWindows.tracked
 
 end Hilbert16.CleanRoom.PositiveAnalytic

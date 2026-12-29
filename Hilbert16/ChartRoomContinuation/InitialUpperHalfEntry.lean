@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialLogGoodDisplacement
 import Hilbert16.ChartRoomContinuation.InitialWindowCollarBudget
-import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
 /-! # Preserving the upper half of an entering good collar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -103,7 +96,5 @@ theorem initialBand_upper_half_above_new_entry
       displaced.trans (add_le_add_right halfBudget a)
     change (H.room sign j).good u - (H.room sign j).collarWidth u < signedHeight sign z
     linarith only [goodBound, widths, upperHalf]
-
-#print axioms initialBand_upper_half_above_new_entry
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

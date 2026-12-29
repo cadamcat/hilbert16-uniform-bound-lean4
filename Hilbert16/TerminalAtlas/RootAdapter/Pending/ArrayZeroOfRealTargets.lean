@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LeadingTargets
 import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RootTargets.RootRequest
 /-! # The array of a packet vanishing on real targets
 
 The first-leaf limit reads every fixed nearby ordinary input along a
@@ -22,7 +8,6 @@ subsequence of the packet's own free inputs. Eventual vanishing there
 forces its first paired coefficient to be the zero germ.
 Source: `03-separation.tex:222–253,1118–1218`, `04-calculus.tex:607–615`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,7 +57,5 @@ theorem array_isZero_of_real_zero_on_target_tail (D : PacketData C)
   cases sign
   · exact hsign (sides.symm.trans coeff)
   · exact hsign coeff
-
-#print axioms array_isZero_of_real_zero_on_target_tail
 
 end Hilbert16.CleanRoom

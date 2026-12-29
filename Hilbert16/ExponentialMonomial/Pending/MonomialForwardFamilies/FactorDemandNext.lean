@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
 import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorDemandSourceGrowth
-import Hilbert16.PacketCalculus.FormalRateTranslation
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial

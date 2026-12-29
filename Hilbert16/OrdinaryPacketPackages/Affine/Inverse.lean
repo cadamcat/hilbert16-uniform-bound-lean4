@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
 import Hilbert16.OrdinaryPacketPackages.Affine.Defects
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
+import Hilbert16.OrdinaryPacketPackages.Affine.Availability
 /-!
 # Expansions along the inverse change
 

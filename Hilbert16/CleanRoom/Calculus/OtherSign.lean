@@ -1,32 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.CleanRoom.Calculus.SegmentTaylor
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
 import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetDemands
-import Hilbert16.CleanRoom.Calculus.SheetGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedNode
 import Hilbert16.CleanRoom.Calculus.SolvedReads
 import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.RootCore
 /-! # The first band below the real ray
 
 The rooms of the first band of one sign reach below the real ray. There the other sign has positive heights, and its first room
@@ -34,7 +15,6 @@ contains the point. The sheets of both signs are restrictions of the central one
 sheet of the other sign is therefore a read sheet of the first one.
 Source: `02-flags.tex:581–634`; `03-separation.tex:276–277`; `04-calculus.tex:90–109,233–241,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -156,8 +136,5 @@ theorem SheetRead.other_sign (rules : GraphRules G) {sign sign' : Bool} {j : Fin
     | symbol i l im =>
       have := (show i.val < j.val from at')
       omega
-
-#print axioms below_other_sign
-#print axioms SheetRead.other_sign
 
 end Hilbert16.CleanRoom.Series

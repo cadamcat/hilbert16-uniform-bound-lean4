@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 /-! # Common rate floors for the auxiliary contour -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -50,7 +46,5 @@ theorem initialSideSelectionThreshold_exists
         List.mem_map.mpr ⟨(i, j), Finset.mem_toList.mpr hp, rfl⟩
       have value := ready _ (List.mem_append_right _ includes)
       simpa only [gap, RateExpression.eval, neg_one_mul, sub_eq_add_neg] using value
-
-#print axioms initialSideSelectionThreshold_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

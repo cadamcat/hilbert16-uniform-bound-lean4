@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.MovingCenter
 import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Finite rational scalar data through moving-center charts -/
 
 noncomputable section
@@ -67,8 +63,5 @@ def RationalScalarData.movingCenter (R : RationalScalarData P M q)
     simpa only [movingCenterPiece_clockBasePoint, clockBasePoint_eq, Fin.init_snoc, Fin.snoc_last,
       movingCenterPiece, movingCenterCoordinate, signedShear, v, p, τ, u, z]
       using h
-
-#print axioms movingCenterPiece_clockBasePoint
-#print axioms RationalScalarData.movingCenter
 
 end Hilbert16.ScalarSubdivision

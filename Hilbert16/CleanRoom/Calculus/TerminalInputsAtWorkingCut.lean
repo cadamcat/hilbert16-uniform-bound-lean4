@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TailReadiness
-import Hilbert16.CleanRoom.Calculus.TerminalBarrierTail
 import Hilbert16.CleanRoom.Calculus.TerminalCutoffAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.TerminalInputsAt
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
-import Hilbert16.ZeroTargets.TerminalIsolation
-import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-! # Terminal isolation at the working cut
 Source: `03-separation.tex:91–112,435–500,1118–1147,1335–1427`.
 -/
@@ -51,13 +22,6 @@ private theorem uniform_member_property {D : PacketData C} {ell : Space m}
     (hQ : Q (P.source.family.test q)) : Q (P.member q).test :=
   packetTest_property_of_request_heq (P.coupling.selection.request q)
     (P.coupling.selection.tests q) Q hQ
-
-private theorem uniform_family_property {D : PacketData C} {ell : Space m}
-    (P : TerminalWorkingPrefix D (packetLastBand C) ell) (q : ℕ)
-    (Q : ∀ {R : PacketRequest m n k b}, PacketTest F n b R → Prop)
-    (hQ : Q (P.member q).test) : Q (P.source.family.test q) :=
-  packetTest_property_of_request_heq (P.coupling.selection.request q).symm
-    (HEq.symm (P.coupling.selection.tests q)) Q hQ
 
 set_option maxHeartbeats 0 in
 /-- Terminal source inputs of the late members of a uniform terminal family with common bounds, with their left
@@ -711,8 +675,5 @@ theorem exists_terminal_inputs_atWorkingCut (D : PacketData C) {ell : Space m}
     have hleftEdgeField : I.leftEdge ≤ I.fieldLeft := le_max_left _ _
     exact hcut.trans (hanchorLeft.trans hleftEdgeField)
   · exact henvelopeCost
-
-#print axioms terminalInputsMargin
-#print axioms exists_terminal_inputs_atWorkingCut
 
 end Hilbert16.CleanRoom

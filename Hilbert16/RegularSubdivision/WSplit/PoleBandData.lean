@@ -1,34 +1,8 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PolynomialStrata
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.RadiusDefinability
-import Hilbert16.ScalarSubdivision.RegularPoles
 import Hilbert16.ScalarSubdivision.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
+import Hilbert16.ScalarSubdivision.PoleBandData
+import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
 /-! # Complete scalar data on a signed regular pole band -/
 
 noncomputable section
@@ -79,12 +53,6 @@ theorem poleBandCoefficients_definable_w (f : PolyFamily_w (a + 1))
     GloballySubanalyticOn (F.base j.val) (poleBandCoefficients_w f F j i k) := by
   change GloballySubanalyticOn (F.base j.val) (fun v => (poleBandNumerator_w f F j i v).coeff k.val)
   exact poleBandNumerator_definable_w f F j i k.val
-
-theorem poleBand_leading_nonzero_w (F : RegularPolynomialFactorizations_w g)
-    (j : OpenPoleBand_w F) (v : Space (a + 1)) (hv : v ∈ F.base j.val) :
-    (fiberPolynomial_w g v).coeff (F.degree j.val) ≠ 0 := by
-  rw [F.degree_actual j.val v hv]
-  exact Polynomial.leadingCoeff_ne_zero.mpr (F.nonzero j.val v hv)
 
 theorem regularPoleBandCoefficientStrata_w (f : PolyFamily_w (a + 1))
     (F : RegularPolynomialFactorizations_w g) (j : OpenPoleBand_w F)
@@ -157,10 +125,5 @@ theorem poleBandExtraData_definable_w {m : ℕ} (f : PolyFamily_w (a + 1))
           · exact ((regularPoleBandCenters_w F j).single i.1).derivative_definable
           · exact fiberPolynomial_definable_w g (F.baseDefinable j.val) (F.degree j.val)
         · simpa only [Fin.append_right] using hearlier k
-
-#print axioms regularPoleBandCoefficientStrata_w
-#print axioms poleBandNumerator_definable_w
-#print axioms poleBandNumerator_degree_w
-#print axioms poleBandExtraData_definable_w
 
 end Hilbert16.ScalarSubdivision

@@ -1,40 +1,9 @@
 import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningIndex
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTaylorCoefficient
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorFibers
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.OwningExponentWords
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.PolynomialSubstitutionJets
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderComposition
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningBounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTransitionJets
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.Retest.PrefixSupport
 /-! # The owning transition of the analytic output at a point of a test
 
 At a point of an owning band, the members' zero-prefix raws, their next zero-prefix raws and
@@ -46,7 +15,6 @@ Taylor remainder, by the members' differentiated transition remainders and by th
 weighted children.
 Source: `04-calculus.tex:245–313,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -477,7 +445,5 @@ theorem owning_transition_at (H : RegularOperation A B) (rm : Room A H.domain)
     hK hMp hε hcoeff' hboundF hboundG hdiff w hw
   exact owning_jet_le hV H.analytic ch N S hy hu hyU huU hZ hval hxV hK hMc hη hT hNη hcoeff'
     hchild' hhigh w hw hrem' hpoly
-
-#print axioms owning_transition_at
 
 end Hilbert16.CleanRoom.PositiveAnalytic

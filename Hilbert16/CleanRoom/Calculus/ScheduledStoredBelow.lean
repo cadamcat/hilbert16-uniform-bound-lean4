@@ -1,45 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
 import Hilbert16.CleanRoom.Calculus.ScheduledChildInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSlot
-import Hilbert16.CleanRoom.Calculus.ScheduledEquationReads
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledFullComparison
-import Hilbert16.CleanRoom.Calculus.ScheduledNonnegativeChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
 import Hilbert16.CleanRoom.Calculus.ScheduledRebuildHead
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRoute
-import Hilbert16.CleanRoom.Calculus.ScheduledSuccessorWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # The common equation geometry below the initial power
 
 Rebuild the stored occurrences at a strictly smaller side power.
@@ -47,7 +11,6 @@ The same indexed equations then serve both the comparison graph
 and the subsequent window estimates.
 Source: `04-calculus.tex:197–241,663–694,795–869,927–953,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -96,8 +59,5 @@ theorem ScheduledPreparedEvaluationService.Sourced.squareBelow (sources : servic
   apply commonEquationSelections_of_gaps
   intro i
   exact (geometry (idx i) (ready.2.1 (idx i))).1
-
-#print axioms ScheduledSourcedOn.below
-#print axioms ScheduledPreparedEvaluationService.Sourced.squareBelow
 
 end Hilbert16.CleanRoom.Route

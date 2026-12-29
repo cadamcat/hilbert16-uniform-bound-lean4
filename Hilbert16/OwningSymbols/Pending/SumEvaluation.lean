@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandAnalytic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
 import Hilbert16.PacketCalculus.TailWindow
+import Hilbert16.OwningSymbols.SumAtlasDef
 /-!
 # Evaluations of sum tails
 
@@ -228,18 +214,5 @@ theorem sumEvaluation_with_zero {C : PacketCore Tag F n b} {D : PacketData C} {p
     ∃ L : TailEvalOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) E,
       SumEvalSpec L₁ L₂ L ∧ ∀ sign α word z, z ∉ L.domain sign α → (L.raw sign α).jet word z = 0 := by
   exact sumEvaluation_of_commonLift T₁ T₂ R L₁ L₂ (summandLift_agree L₁ L₂)
-
-/-- The retained values on the intersection give the same sum independently
-of the total extension. Source: 04-calculus.tex:93–109,245–268. -/
-theorem sumEvaluation_exists {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-    (T₁ : PacketTailCore C D p π g) (T₂ : PacketTailCore C D p π h)
-    (R : PacketRequest m n k b) {W : PacketRequest m n k b} {T : PacketTest F n b W}
-    {E : PacketEvaluation C T}
-    (L₁ : TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas E)
-    (L₂ : TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas E) :
-    ∃ L : TailEvalOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) E, SumEvalSpec L₁ L₂ L := by
-  obtain ⟨L, hs, _⟩ := sumEvaluation_with_zero T₁ T₂ R L₁ L₂
-  exact ⟨L, hs⟩
 
 end Hilbert16.OwningSymbols

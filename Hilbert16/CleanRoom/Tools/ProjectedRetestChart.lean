@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.RefinementBase
 import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.FlagSequences.FlagOperations
+import Hilbert16.CleanRoom.PrimitiveRoomSlice
 /-! # Projecting a passive extension to the original real room
 
 Restrict the wide chart by the old real product room. Each retained
 scale is then read by the same triangular row as in the original chart.
 Source: `02-flags.tex:94–130`, `04-calculus.tex:1107–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -161,9 +144,5 @@ theorem retest_projected_scales
     apply Real.log_injOn_pos (D.positive t ht s hs _) (C.positive _ ht' _ hs' _)
     rw [D.dependency t ht s hs _ (S.old_dependent i h),C.dependency _ ht' _ hs' i h,
       row,extendScaleCoefficient_sum,sums,backgrounds]
-
-#print axioms retest_projected_chart
-#print axioms slice_of_retest_chart
-#print axioms retest_projected_scales
 
 end Hilbert16.CleanRoom

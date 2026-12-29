@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Controls
-set_option autoImplicit false
 
 noncomputable section
 

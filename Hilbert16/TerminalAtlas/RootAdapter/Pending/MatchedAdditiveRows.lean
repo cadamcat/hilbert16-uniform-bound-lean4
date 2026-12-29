@@ -1,25 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.GeomArguments
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedExponentInsertion
 import Hilbert16.AdditiveA.Pending.RetestClockKind
 import Hilbert16.AdditiveA.Pending.RetestLead
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
-import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedExponentInsertion
 /-! # The rows and argument slots of an additive map on a refined chart
 
 The additive construction reads the two clock rows and the rows of their
@@ -29,7 +11,6 @@ retained nodes, and a slot of an inserted node has the default exponent.
 Source: `06-additive.tex:1209–1300`, `04-calculus.tex:1107–1124`,
 `07-regular.tex:652–665`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -344,9 +325,5 @@ theorem additiveGeomExponent_range (rows : AdditiveRows hmodel A A' node)
       rfl
   · rintro ⟨_, ⟨t, rfl⟩, rfl⟩
     exact ⟨_, additiveGeomExponent_retest rows X t⟩
-
-#print axioms AdditiveRows.of_retest
-#print axioms additiveGeomExponent_retest
-#print axioms additiveGeomExponent_range
 
 end Hilbert16.AdditiveA

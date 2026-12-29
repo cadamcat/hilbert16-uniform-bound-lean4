@@ -1,38 +1,11 @@
 import Hilbert16.AdditiveA.Pending.FlagConstantOne
 import Hilbert16.AdditiveA.Pending.GermSumTransport
+import Hilbert16.Retest.HomogeneousTaylor
 import Hilbert16.AdditiveA.Pending.GrowthTransport
 import Hilbert16.AdditiveA.Pending.InsertionSmul
 import Hilbert16.AdditiveA.Pending.RetestClockKind
 import Hilbert16.AdditiveA.Pending.RetestLead
 import Hilbert16.AdditiveA.Pending.RetestOrdinaryClock
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ExtractedDescent
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.Pending.ExponentInsertNeg
-import Hilbert16.OneRateLayers.Pending.FlagConstantZero
-import Hilbert16.OneRateLayers.Pending.RetestAdd
-import Hilbert16.OneRateLayers.Pending.RetestConstant
-import Hilbert16.OneRateLayers.Pending.RetestMonomial
-import Hilbert16.OneRateLayers.Pending.RetestMul
-import Hilbert16.OneRateLayers.Pending.RetestReindex
-import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.OneRateLayers.RetestGerm
-import Hilbert16.OneRateLayers.RetestTransport
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.HomogeneousTaylor
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Coefficient descent of the additive terminal arrays along retests
 
@@ -193,20 +166,6 @@ theorem retestTransport_formalClockPower_primary (R : PrimitiveRetest A A') (sig
     (analyticAt_ofReal_comp (analyticAt_const.mul (analyticAt_const.add (background_analyticAt D' _))).rexp')
     (fun x hx => by rw [hbg x hx])
 
-/-- The transport of a rational power of a bounded clock. -/
-theorem retestTransport_formalClockPower_ordinary (R : PrimitiveRetest A A') (sign : Bool)
-    (j : Fin 2) {v : BoundedOrdinaryInput D.ordinaryDomain}
-    {v' : BoundedOrdinaryInput D'.ordinaryDomain}
-    (hv : A.clockExpression j = .ordinary v) (hv' : A'.clockExpression j = .ordinary v') (α : ℝ)
-    (hpos : 0 < v.value b) (hpos' : 0 < v'.value b') :
-    retestTransport R.toRetestCoordinates sign (formalClockPower D α (A.clockExpression j)) =
-      formalClockPower D' α (A'.clockExpression j) := by
-  rw [hv, hv']
-  exact retestTransport_flagConstant R.toRetestCoordinates sign
-    (analyticAt_ofReal_comp (analyticAt_const.mul ((analyticAt_log hpos).comp (v.analytic b D.ordinary_contains))).rexp')
-    (analyticAt_ofReal_comp (analyticAt_const.mul ((analyticAt_log hpos').comp (v'.analytic b' D'.ordinary_contains))).rexp')
-    (fun x hx => by rw [retest_ordinary_clock R j hv hv' x hx])
-
 /-- The transport of the formal logarithm of a primary clock. -/
 theorem retestTransport_formalClockLog_primary (R : PrimitiveRetest A A') (sign : Bool)
     (j : Fin 2) {r : Fin A.primaryCount} {r' : Fin A'.primaryCount}
@@ -243,20 +202,6 @@ theorem retestTransport_formalClockLog_primary (R : PrimitiveRetest A A') (sign 
         rw [hlead, hrow, R.exponent_coordinates]
         exact hcl
       rw [retestTransport_formalScale R.toRetestCoordinates sign l hl hl']
-
-/-- The transport of the formal logarithm of a bounded clock. -/
-theorem retestTransport_formalClockLog_ordinary (R : PrimitiveRetest A A') (sign : Bool)
-    (j : Fin 2) {v : BoundedOrdinaryInput D.ordinaryDomain}
-    {v' : BoundedOrdinaryInput D'.ordinaryDomain}
-    (hv : A.clockExpression j = .ordinary v) (hv' : A'.clockExpression j = .ordinary v')
-    (hpos : 0 < v.value b) (hpos' : 0 < v'.value b') :
-    retestTransport R.toRetestCoordinates sign (formalClockLog D (A.clockExpression j)) =
-      formalClockLog D' (A'.clockExpression j) := by
-  rw [hv, hv']
-  exact retestTransport_flagConstant R.toRetestCoordinates sign
-    (analyticAt_ofReal_comp ((analyticAt_log hpos).comp (v.analytic b D.ordinary_contains)))
-    (analyticAt_ofReal_comp ((analyticAt_log hpos').comp (v'.analytic b' D'.ordinary_contains)))
-    (fun x hx => by rw [retest_ordinary_clock R j hv hv' x hx])
 
 /-- The transport of the formal exponential of a bounded clock. -/
 theorem retestTransport_formalGrowth_ordinary (R : PrimitiveRetest A A') (sign : Bool)

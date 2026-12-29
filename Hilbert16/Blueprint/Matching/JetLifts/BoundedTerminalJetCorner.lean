@@ -1,12 +1,8 @@
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
 import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
 import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
+import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
 
 /-!
 # `BoundedTerminalJetCorner`

@@ -1,29 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AllSmallRationalField
 import Hilbert16.ScalarSubdivision.AllSmallScalarFactors
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.AnalyticProfileSmallness
-import Hilbert16.ScalarSubdivision.CompactProfileRooms
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedAllSmallProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.SplitAnalyticField
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Normalized factors with small logarithmic clock derivative
 
 The finite normalized factors of the all-small prepared profiles also have a

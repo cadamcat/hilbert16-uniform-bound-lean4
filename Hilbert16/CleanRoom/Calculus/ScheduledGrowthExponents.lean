@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledGrowthInventory
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixGrowth
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetGrowth
-import Hilbert16.Retest.PrefixSupport
 /-! # The selected exponents of all derivative estimates at a solved label
 
 The finite inventory is chosen once at a label. All derivative
@@ -25,7 +7,6 @@ same exponents. At any earlier depth there are finitely many
 projected exponents over each fixed prefix of the label.
 Source: `04-calculus.tex:59–71,95–127,943–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -80,8 +61,5 @@ theorem growthExponents_bounds :
     (fun r => SheetPoint.fixedRing_equation clean r ((PrefixBudget.raw_mem (hm := hm)).mpr (Or.inl rfl)))
     (f := f) hf
   exact bounds
-
-#print axioms growthExponents_project
-#print axioms growthExponents_bounds
 
 end Hilbert16.CleanRoom.Series

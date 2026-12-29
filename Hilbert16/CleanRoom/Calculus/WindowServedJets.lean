@@ -1,27 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RealColumnControls
-import Hilbert16.CleanRoom.Calculus.ServedJets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
+import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 /-! # Background and real-column reads at served anchor-window trials
 Source: `02-flags.tex:305–364,659–697`; `04-calculus.tex:95–122,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -195,8 +179,5 @@ theorem JointGrowth.WindowServesRequestAt.realColumnAt {mark : (ℂ → Fin k �
     change (C.logarithm (X.sign i) (X.band i) l).value r (T.input ((X.point i).re : ℂ)) = _ at h
     exact ⟨r, tag.trans (((S.seed a).logarithm_lift (X.sign i) (X.band i) l).trans
       (congrFun (congrFun lifts (X.sign i)) (X.band i))), dom, h⟩
-
-#print axioms JointGrowth.WindowServesRequestAt.controlsAt
-#print axioms JointGrowth.WindowServesRequestAt.realColumnAt
 
 end Hilbert16.CleanRoom

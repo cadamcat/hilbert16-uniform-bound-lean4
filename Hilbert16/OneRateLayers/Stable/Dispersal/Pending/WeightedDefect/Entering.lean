@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ReferenceBounds
-import Hilbert16.Separation.CutoffLeading
 /-! # Absorption of the entering exceptional constant -/
 
 noncomputable section

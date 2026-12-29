@@ -1,41 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.MemberFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
 import Hilbert16.CleanRoom.Calculus.ScheduledChildOffering
 import Hilbert16.CleanRoom.Calculus.ScheduledChildSelections
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedJets
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedRemainder
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarAssembly
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledSideAtlas
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The estimates of all original negative children
 
 Induct over the original bands and exponents, simultaneously
@@ -46,7 +17,6 @@ gap supply one rate at the target, independent of the order.
 Source: `03-separation.tex:1053–1115,1207–1255,1335–1374`,
 `04-calculus.tex:34–77,223–231,407–429,494–537,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -113,9 +83,5 @@ theorem SourcedAtPowers.scalarBelow (H : SourcedAtPowers V order Y)
   obtain ⟨_, ⟨here⟩⟩ := H.charts p low high.le
   exact here.scalarGeometry_of_children e positive
     (gapChildren_of_allWords fun d => H.childWords close operands e positive d p low high)
-
-#print axioms ScheduledSourcedChart.liveWordsBelow
-#print axioms SourcedAtPowers.childWords
-#print axioms SourcedAtPowers.scalarBelow
 
 end Hilbert16.CleanRoom.Route

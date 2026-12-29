@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Held item coverage of the polynomial frame request
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:291–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -33,7 +23,5 @@ theorem frameJointRequest_heldItems (A : PacketTuple C s) (p : PacketPolynomial 
     HeldItemsCovered (frameJointRequest A p G G₀ R) (frameJointRequest A p G G₀ Q) := by
   have paid := framePolynomialSource_heldItems C A p kept
   exact ⟨paid.labels, paid.uses, paid.normalizations, paid.transitions, paid.earlierTransitions⟩
-
-#print axioms frameJointRequest_heldItems
 
 end Hilbert16.FramePolynomial

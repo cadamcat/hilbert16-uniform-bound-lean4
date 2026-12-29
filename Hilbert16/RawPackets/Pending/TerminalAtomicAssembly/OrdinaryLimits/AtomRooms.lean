@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
 /-! # Recentered analytic rooms for finite ordinary atoms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers

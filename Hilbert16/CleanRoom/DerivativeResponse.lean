@@ -1,37 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeAdmission
 import Hilbert16.CleanRoom.DerivativeCommon
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.DerivativeRawBounds
 import Hilbert16.CleanRoom.DerivativeResponseBounds
-import Hilbert16.CleanRoom.DerivativeTransitions
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffAdmission
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneResponseInput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
 /-! # The calculated derivative on the accepted source response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -134,7 +105,5 @@ theorem derivative_response
     ⟨fun q j => keeps.1 q j, fun q s j u hu hv => keeps.2 q s j u
       (by rw [(response.family.test q).geometry.common_start]; exact
         ((response.family.test q).commonStart_le_weakenCut input).trans_lt hu) hv⟩⟩
-
-#print axioms derivative_response
 
 end Hilbert16.CleanRoom.Calculation

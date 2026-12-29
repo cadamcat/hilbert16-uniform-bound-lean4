@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Uniform readiness on cofinally selected equal inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -39,7 +34,5 @@ theorem ControlledPacketTests.UniformClockFreeThresholds.onCofinalInputs
   refine ⟨N', fun i late u past => ?_⟩
   rw [anchors i] at past
   exact RateThreshold.ready_congr (same i).2.1 (same i).2.2.2.2.1 (window (index i) (later i late) u past)
-
-#print axioms ControlledPacketTests.UniformClockFreeThresholds.onCofinalInputs
 
 end Hilbert16.Blueprint

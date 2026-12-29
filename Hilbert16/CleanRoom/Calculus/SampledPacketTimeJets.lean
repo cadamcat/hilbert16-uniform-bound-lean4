@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealImplicitPathEquation
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockMixedWeights
-import Hilbert16.CleanRoom.Calculus.RealBackstep
 import Hilbert16.CleanRoom.Calculus.RealTimeInputWeights
-import Hilbert16.CleanRoom.Calculus.RealTimeMixedWeights
-import Hilbert16.ImplicitRoots.Frames
 /-! # Weighted time jets at a real sample of an old packet -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -183,9 +172,5 @@ theorem realTimePacket_frameBounds
     change ‖jet‖ ≤ (timeJetChainCount ((n + k) + q) d * base) * (mixedClockModulus slow).value u
     rw [mul_assoc]
     exact count.trans (mul_le_mul_of_nonneg_right chain factor)
-
-#print axioms timePacketFreeSlots
-#print axioms timeJetChainCount
-#print axioms realTimePacket_frameBounds
 
 end Hilbert16.CleanRoom

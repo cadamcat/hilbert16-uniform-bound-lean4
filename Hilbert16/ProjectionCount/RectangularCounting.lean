@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.Barrier
-import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.ComponentMinima
 import Hilbert16.ProjectionCount.ComponentMultipliers
-import Hilbert16.ProjectionCount.FiberComponentCount
-import Hilbert16.ProjectionCount.LagrangeMultipliers
-import Hilbert16.ProjectionCount.MultiplierClosure
-import Hilbert16.ProjectionCount.MultiplierComponentCount
-import Hilbert16.ProjectionCount.MultiplierExpressions
-import Hilbert16.ProjectionCount.MultiplierRegularity
-import Hilbert16.ProjectionCount.MultiplierSystem
-import Hilbert16.ProjectionCount.MultiplierTilts
-import Hilbert16.ProjectionCount.RectangularTilts
 import Hilbert16.ProjectionCount.SquareCounting
-import Hilbert16.ProjectionCount.SquareFibers
-import Hilbert16.ProjectionCount.SurjectiveLevelChart
+import Hilbert16.ProjectionCount.RectangularTilts
 /-!
 # Uniform component counts for rectangular equation slices
 
@@ -148,7 +134,3 @@ theorem equationSlice_uniformComponentBound {b r n m : ℕ}
   exact (not_le_of_gt (hp N)) (hle.trans (hN (p N)))
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.equationSlice_component_multiplier
-#print axioms Hilbert16.ProjectionCount.equationSlice_components_encard_le_multiplierSolutions
-#print axioms Hilbert16.ProjectionCount.equationSlice_uniformComponentBound

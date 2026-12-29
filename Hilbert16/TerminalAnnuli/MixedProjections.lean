@@ -61,8 +61,4 @@ theorem mixedParam_coord_analytic (e h p : ℕ) (k : Fin p) :
   rw [heq]
   exact ((ContinuousLinearMap.proj _) : Space (1 + (1 + (e + (h + (1 + p))))) →L[ℝ] ℝ).analyticOnNhd univ
 
-#print axioms mixedLength_analytic
-#print axioms mixedLeft_coord_analytic
-#print axioms mixedParam_coord_analytic
-
 end Hilbert16.TerminalAnnuli

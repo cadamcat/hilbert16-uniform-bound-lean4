@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.MultiplicativeProfiles
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 /-! # Divergent distances of multiplicative additive cuts
 
 A fixed multiplicative cut remains far from both original action endpoints.
@@ -12,7 +8,6 @@ subsequence or limiting logarithmic parameter is needed.
 Source: 06-additive.tex:146–168; 10-terminal.tex:517–555; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint

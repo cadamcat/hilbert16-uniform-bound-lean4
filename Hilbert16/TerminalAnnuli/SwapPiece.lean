@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
 /-!
 # Exchanging clock and state of a logarithmic annulus
 
@@ -146,7 +139,5 @@ def swapPiece {ε : ℝ} (N : AnnulusData P ε) (hm : N.statePower = 1) (hc : N.
     have : N.factor.value p (N.profiles.value p (P.coordinate (Fin.append p (planeCoordinates z))).1
       (P.coordinate (Fin.append p (planeCoordinates z))).2) 0 ≠ 0 := by linarith
     field_simp
-
-#print axioms swapPiece
 
 end Hilbert16.TerminalAnnuli

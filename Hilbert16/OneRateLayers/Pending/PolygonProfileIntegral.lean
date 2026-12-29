@@ -1,7 +1,4 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Integral bound of the endpoint layers along the polygon

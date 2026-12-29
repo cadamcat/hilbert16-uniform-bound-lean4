@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredRectanglePayment
 import Hilbert16.CleanRoom.Calculus.NumberWeightedPrecision
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.ComplexCorrectionPackage
-import Hilbert16.Separation.Continuity
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.FixedCutEstimate
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.NonnegativeScale
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.WeightedCorrection
-import Hilbert16.Separation.WeightedDefects
-import Hilbert16.Separation.WeightedGrowth
-import Hilbert16.Separation.WeightedHeights
 /-! # The weighted maximum with measured source heights
 
 The anti-Cauchy–Riemann defect on the full cut has finite area. A
@@ -28,8 +7,6 @@ height bound for the weight against each actual source gives a
 correction with a common constant, independent of the weight and the
 individual decay numbers. Source: 03-separation.tex:807–899,1396–1407.
 -/
-
-set_option autoImplicit false
 
 open Set Filter MeasureTheory Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology BigOperators
@@ -180,8 +157,6 @@ theorem exists_measured_weighted_maximum (Q : CoupledQuantitativeControl G)
   congr 1
   ring
 
-#print axioms exists_measured_weighted_maximum
-
 /-- A measured cost comparison on sources at least as high as the left
 column gives the same gain as the weighted maximum. -/
 theorem exists_measured_value_bound_of_source_ratio
@@ -222,7 +197,5 @@ theorem exists_measured_value_bound_of_source_ratio
   congr 1
   dsimp only [height]
   ring
-
-#print axioms exists_measured_value_bound_of_source_ratio
 
 end Hilbert16.CleanRoom

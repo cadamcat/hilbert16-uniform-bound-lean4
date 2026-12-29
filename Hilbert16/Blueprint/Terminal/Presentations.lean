@@ -1,19 +1,6 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricLetter
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricTemplates
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricWordRepresentation
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
+import Hilbert16.Blueprint.Subdivision.Templates.GeometricTemplates
 /-! # Independent transfer domains and nearby proposed endpoints -/
 
 noncomputable section

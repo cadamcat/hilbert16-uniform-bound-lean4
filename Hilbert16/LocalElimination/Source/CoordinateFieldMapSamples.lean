@@ -1,48 +1,17 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
+import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
+import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ReferenceCoverage
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ComplexExtension.StrongUnit
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 import Hilbert16.LocalElimination.Source.CanonicalMonomialMapSamples
 import Hilbert16.LocalElimination.Source.ScaledOrdinaryMapSamples
-import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.MonomialField
-import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.OrdinaryField
-import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.PolynomialField
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
 /-! # The coordinate fields with their original local map transports -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -257,9 +226,5 @@ theorem polynomialFullRoomField_with_samples {Tag : Type} {m n k : ℕ}
   change Qfield.value x = p.eval (fun i => (leaf i).field.value x)
   exact hv.trans
     (RealPacketPolynomial.polynomialRealEval_eq p (fun i => (leaf i).field.value x))
-
-#print axioms coordinateOrdinaryField_map_with_samples
-#print axioms coordinateMonomialField_map_with_samples
-#print axioms polynomialFullRoomField_with_samples
 
 end Hilbert16.RawPackets

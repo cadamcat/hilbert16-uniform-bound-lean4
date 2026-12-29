@@ -1,49 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularListPrecision
 import Hilbert16.CleanRoom.Calculus.AngularOperandFormationPrecision
-import Hilbert16.CleanRoom.Calculus.AngularOperandPrecisionTransport
-import Hilbert16.CleanRoom.Calculus.AngularPolynomialFormationPrecision
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
 import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
+import Hilbert16.CleanRoom.Calculus.AngularPolynomialFormationPrecision
 /-! # The source floor through a finite root expression -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -138,11 +98,6 @@ theorem polynomial (law : MeasuredSweptList V near order Y) (X : PacketTuple C s
     apply div_le_div_of_nonneg_right _ (by norm_num)
     exact Finset.le_inf' _ _ (fun _ _ => le_rfl)
   | some i => exact (half_lt_self positive).le
-
-#print axioms coordinate
-#print axioms ordinaryAnalytic
-#print axioms monomial
-#print axioms polynomial
 
 end MeasuredSweptList
 end Hilbert16.CleanRoom.JointGrowth

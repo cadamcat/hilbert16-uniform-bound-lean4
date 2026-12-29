@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionOutsideProduct
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorPole
 import Hilbert16.MixedLayers.Pending.PartialFractionCoeff
 import Hilbert16.MixedLayers.Pending.PartialFractions
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorPole
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorPoleOff
 /-!
 # The residues of an exponential convolution in an annular sector

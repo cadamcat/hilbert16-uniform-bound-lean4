@@ -1,14 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.BackgroundStability
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LocalRecovery
-import Hilbert16.Separation.Flags
 /-! # Uniform scale comparison on fixed ordinary rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

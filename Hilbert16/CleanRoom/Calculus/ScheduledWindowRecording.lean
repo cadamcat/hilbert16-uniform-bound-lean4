@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
 /-! # Recording a scheduled reply on its own admitted path
 
 The reference strip, before the reserve is spent, identifies the
@@ -36,7 +8,6 @@ tests need to be registered on the chart.
 Source: `03-separation.tex:91–112,142–147,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -115,8 +86,6 @@ theorem ScheduledScalarData.trackedReply (P : ScheduledScalarData V.carrier C gr
   obtain ⟨E, D, tracked, lift, charges, _⟩ := P.trackedReplyWithCover a T angular taylor low high power seed lifts
   exact ⟨E, D, tracked, lift, charges⟩
 
-#print axioms ScheduledScalarData.trackedReplyWithCover
-
 /-- A measured family together with its own earlier admission. -/
 structure ScheduledWindowCohort (P : ScheduledScalarData V.carrier C growth)
     (near : Set (ComplexSpace n)) (a : P.Answer) (rate : ℝ) where
@@ -174,8 +143,5 @@ def ScheduledWindowRecording (P : ScheduledScalarData V.carrier C growth)
     (record : SelectedHistoryFamily supply rate (P.working a) → Prop) : Prop :=
   ∀ Q : ScheduledWindowCohort P near a rate, ∃ (history : ℕ → supply.History)
     (states : ∀ q, supply.state (history q) = Q.state q), record (Q.select history states)
-
-#print axioms ScheduledScalarData.trackedReply
-#print axioms ScheduledWindowCohort.exact_select
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

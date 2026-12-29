@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Scalar
 import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.ShiftPerturb
-import Hilbert16.MixedLayers.Weighted.Pending.LaterTransition.SameStage
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Small surviving arguments after perturbation -/
 
 noncomputable section

@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Forests
 import Hilbert16.MixedLayers.Pending.EventCoeffVanish
 import Hilbert16.MixedLayers.Pending.PolydiscTaylor
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
 /-!
 # The field expansion on explicit rooms
 -/
@@ -53,12 +44,6 @@ private theorem mixedFieldArgMap_analytic (S : MixedSpec) (state : ℂ)
         ComplexSpace (S.left.count + S.right.count + 1) →L[ℂ] ℂ).analyticAt Y)
   · simp only [Fin.append_right]
     exact analyticAt_const
-
-private theorem mixedFieldArgMap_continuous (S : MixedSpec) (state : ℂ)
-    (η : ComplexSpace S.ordinaryDimension) :
-    Continuous (mixedFieldArgMap S state η) :=
-  continuous_iff_continuousAt.mpr fun Y =>
-    (mixedFieldArgMap_analytic S state η Y (Set.mem_univ Y)).continuousAt
 
 private theorem mixed_append_zero_right (n : ℕ) (y : ComplexSpace n) :
     Fin.append y (0 : ComplexSpace 0) = y := by

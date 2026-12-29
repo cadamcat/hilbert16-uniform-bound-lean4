@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.ZeroNozero.LogPath
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Linearized clock form of a simple-root box with zero time exponent
 

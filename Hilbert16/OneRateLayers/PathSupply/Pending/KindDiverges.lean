@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.OneRateLayers.PathSupply.SeedKinds
 noncomputable section
 

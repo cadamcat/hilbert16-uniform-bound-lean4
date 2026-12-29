@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.EndpointControls
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Action controls after a fixed finite cut
 
 Every fixed cut has the same limiting logarithmic correction and action
@@ -12,7 +6,6 @@ ratio. The two physical endpoint ratios tend to one.
 Source: 10-terminal.tex:530–555; 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels

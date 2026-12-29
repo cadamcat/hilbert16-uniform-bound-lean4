@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphDerivative
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitTriangularRegularity
 /-! # Actual argument projections for a pullback of regular implicit graphs -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs

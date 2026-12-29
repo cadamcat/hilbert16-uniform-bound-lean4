@@ -1,18 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Store
 import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
 /-! # Saturated anchors after a change of ordinary variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -115,7 +106,5 @@ theorem regimeAt_of_free (A : PacketRegimeWitness C) (D : PacketCore S F l c)
   · intro a i
     rw [D.realBackground_identity, Complex.ofReal_re]
     rfl
-
-#print axioms regimeAt_of_free
 
 end Hilbert16.CleanRoom

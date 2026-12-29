@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryPlannedSeeds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ContextualChartSupply
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedResponsePath
 /-! # Continuation from the retained replies of a chart packet
 
@@ -29,7 +11,6 @@ start restriction, bounds and chart backgrounds. The resulting datum
 uses the original plan, histories and growth constants.
 Source: `03-separation.tex:91–112,142–147`, `04-calculus.tex:46–77,95–109,663–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,7 +69,5 @@ theorem selected_frame_path_of_retained_replies (Q : ChartFramePacket input word
     exact ⟨window,inside,background,fun i => i.elim⟩
   exact RoomComplexPathSupply.of_same_controls (D := D) (E := Q.data) rfl rfl HEq.rfl rfl
     (chartFramePacket_contextualPathSupply Q' admission restriction planned copies).val
-
-#print axioms selected_frame_path_of_retained_replies
 
 end Hilbert16.CleanRoom

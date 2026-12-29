@@ -2,42 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledSideAxis
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCharge
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCost
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledSideFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSideThreshold
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSmall
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledSideAxis
+import Hilbert16.CleanRoom.Calculus.ScheduledSideFamily
+import Hilbert16.CleanRoom.Calculus.ScheduledSideThreshold
 /-! # Subexponential growth at the current good collar
 
 The original, unweighted jet is estimated at the current level
@@ -46,7 +14,6 @@ delay is fixed before the cost fraction is prescribed.
 Source: `03-separation.tex:435–499,799–899,1335–1374`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -127,7 +94,5 @@ theorem sideCollar (regime : PacketRegimeWitness C) (read : AtlasFarReads V.char
     div_nonneg (Real.exp_pos _).le (T.geometry.rates_positive s p z.re hz.1.1).le
   have one := Real.one_le_exp_iff.mpr (mul_nonneg tol.le v0)
   exact raw.trans (by linarith [mul_le_mul_of_nonneg_left one nonneg])
-
-#print axioms sideCollar
 
 end Hilbert16.CleanRoom.Route

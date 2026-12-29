@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.GoodPhase
 /-!
 A point of the coupled domain below the real ray, for its own lateral sign, lies

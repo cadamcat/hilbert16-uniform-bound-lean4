@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.LaterWordJoinLoose
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.PreparationRoomFitComp
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PreparationRooms.Kept
-import Hilbert16.PreparationRooms.Pending.Comp
 /-! # Loose prepared evaluation maps -/
 
 noncomputable section
@@ -32,12 +9,6 @@ namespace Hilbert16.Blueprint
 open Set
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-/-- The selected word set agrees on equal input word sets. -/
-theorem PreparationReadsWords.congr {prepare : PacketRequest m n k b → PacketRequest m n k b} (reads : PreparationReadsWords prepare)
-    {R Q : PacketRequest m n k b} (same : R.derivatives = Q.derivatives) :
-    (prepare R).derivatives = (prepare Q).derivatives :=
-  Finset.Subset.antisymm (reads same.subset) (reads same.symm.subset)
 
 /-- A preparation retaining the request controls preserves the derivative words. -/
 theorem PreparationReadsWords.of_controlsSame {prepare : PacketRequest m n k b → PacketRequest m n k b}
@@ -256,23 +227,6 @@ def evaluateTo (M : LooseEvaluationMap C Q) {S W O : PacketRequest m n k b}
     {T : PacketTest F n b O} (E : PacketEvaluation C T) :
     (M.evaluateTo hMO hWO hlabels huses E).lift = E.lift :=
   M.evaluateOverlay_lift hMO E
-
-/-- The identity loose map transports coverage pointwise.
-See 03-separation.tex:91–112 and 04-calculus.tex:46–77,95–109. -/
-theorem coverageTransport_identity (C : PacketCore Tag F n b) :
-    PreparedCoverageTransport (identity C).prepare (identity C).refines (identity C).evaluateOn :=
-  PreparedCoverageTransport.identity C
-
-/-- Coverage transports of loose maps compose.
-See 03-separation.tex:91–112 and 04-calculus.tex:46–77,95–109. -/
-theorem coverageTransport_comp {W : PacketCore Tag F n b} {M : LooseEvaluationMap C Q}
-    {N : LooseEvaluationMap Q W}
-    (hM : PreparedCoverageTransport M.prepare M.refines M.evaluateOn)
-    (hN : PreparedCoverageTransport N.prepare N.refines N.evaluateOn)
-    (words : PreparationReadsWords N.prepare) :
-    PreparedCoverageTransport (M.comp N words).prepare (M.comp N words).refines
-      (M.comp N words).evaluateOn :=
-  PreparedCoverageTransport.comp hM hN
 
 /-- Where the base evaluation covers the base demand, a coverage-transporting loose map covers
 the demand of any weakened test with fewer labels and uses.

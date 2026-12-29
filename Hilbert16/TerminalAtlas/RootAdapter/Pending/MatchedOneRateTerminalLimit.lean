@@ -1,39 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerLeafBridge
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LaterArgumentBounds
-import Hilbert16.OneRateLayers.Pending.LaterTransitionRaw
-import Hilbert16.OneRateLayers.Pending.LayerLeafDegree
-import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
-import Hilbert16.OneRateLayers.Pending.LayerValueAnalytic
-import Hilbert16.OneRateLayers.Pending.PrefixValueSmooth
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LaterTransitionJets.TransitionRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixValueSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableLeafDegree
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableSourcesAssembly
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableValueAnalytic
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableSourcesAssembly
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LaterTransitionJets.TransitionRaw
 /-! # The finite ordinary value of a terminal prefix
 
 At the last cut the inverse-clock truncation is retired. All small
@@ -41,7 +8,6 @@ arguments at the Taylor point are zero and only finitely many inverse
 clock degrees contribute. The prefix sum is the ordinary leaf value.
 Source: `04-calculus.tex:245–277,1107–1124`, `07-regular.tex:478–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -148,8 +114,5 @@ theorem stablePrefixValue_last_eq_leafValue {S : StableSpec} {N : StableFormalNo
         ν x (Fin.append w 0) ordinary
     _ = ∑ᶠ d, degree d := tsum_eq_finsum finite
     _ = _ := rfl
-
-#print axioms layerPrefixValue_last_eq_leafValue
-#print axioms stablePrefixValue_last_eq_leafValue
 
 end Hilbert16.OneRateLayers

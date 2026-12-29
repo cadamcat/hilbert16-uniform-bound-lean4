@@ -1,13 +1,11 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 /-! # The old label at a cut of the refined nodes
 
 A cut of the refined nodes can be a band or the end of the flag. The old
 label at the cut contains the retained entries before it.
 Source: `03-separation.tex:113–118`, `04-calculus.tex:245–268,1107–1124`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -50,7 +48,5 @@ theorem exists_cutContinuation (node : Fin m ↪o Fin M) (j : Fin M) (β : Space
         exact outside ((node.monotone order).trans_lt hi)
   let c : Space d := fun i => β ⟨_,(before ⟨i.val,i.isLt.trans_le bound⟩).mp i.isLt⟩
   exact ⟨⟨⟨d,Nat.lt_succ_iff.mpr bound⟩,c⟩,before,fun _ _ => rfl⟩
-
-#print axioms exists_cutContinuation
 
 end Hilbert16.OneRateLayers

@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
+import Hilbert16.OneRateLayers.ChartDispersal
 /-!
 # Restricting a chart raw jet to a smaller chart extension
 
@@ -859,24 +841,6 @@ def toDifferentiatedBounds (B : DifferentiatedPacketBounds A Ev) :
   background_label_transition l sign j α t ht hα hreq :=
     S.toBackgroundLabelTransition hm hroom (B.background_label_transition l sign j α t ht hα hreq)
   differentiated_background_join := B.differentiated_background_join
-
-/-- The cross control of the copied bounds is that of the old bounds. -/
-theorem crossControl_toNew {B : DifferentiatedPacketBounds A Ev} (h : ChartFrameCrossControl A B) :
-    ChartFrameCrossControl A (S.toDifferentiatedBounds hm hroom B) := by
-  obtain ⟨⟨ℓe, ce, h1, h2⟩, h3⟩ := h
-  refine ⟨⟨ℓe, ce, fun s hs z hz => h1 (S.ofIndex hm hroom s)
-      ((S.ofIndex_joinIndex hm hroom s).symm.trans hs) z (S.ofIndex_active hm hroom s hz),
-    fun s j₀ hs z hz => h2 (S.ofIndex hm hroom s) j₀
-      ((S.ofIndex_joinIndex hm hroom s).symm.trans hs) z (S.ofIndex_active hm hroom s hz)⟩, fun ℓs cs => ?_⟩
-  obtain ⟨ℓ, c, h4, h5⟩ := h3 ℓs cs
-  refine ⟨ℓ, c, fun i sign j z U hz hready hs he => ?_,
-    fun i j₀ z hready hs he => S.joinFactors_toNew hm hroom (h5 i j₀ z hready hs he)⟩
-  obtain ⟨g1, g2, g3, g4⟩ := h4 i sign j z U hz hready hs he
-  refine ⟨g1, fun sign' j' α l hreq w hw demand hd => g2 sign' j' α l hreq w hw demand hd.1, g3,
-    fun r hr hband w hw => ?_⟩
-  change logPlusNorm ((castFormulaEvaluation _ _).jet w z) ≤ _
-  rw [castFormulaEvaluation_jet]
-  exact g4 r hr hband w hw
 
 /-- Safe columns of the old core are safe columns of the restricted core. -/
 theorem safeColumn_toNew {i : ι} {H : RateThreshold m} {K u : ℝ} (h : SafeColumn (Ev i) H K u) :

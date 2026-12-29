@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
+import Hilbert16.CleanRoom.Calculus.StripFamily
 import Hilbert16.CleanRoom.Calculus.ColumnJets
 import Hilbert16.CleanRoom.Calculus.RootChartServed
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A serving of a chart from tests at the single trial points
 
 A test of a request at one trial point, with the free path of the reference member, the ordinary test of the trial,
@@ -25,7 +13,6 @@ constants form a serving of the chart on the selected trials, when the rate and 
 are ready at the points.
 Source: `02-flags.tex:305–336,659–697,729–774`; `04-calculus.tex:36–77,95–127,223–241,705–711,747–786,927–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -149,25 +136,5 @@ theorem FrameServing.exists_ofMembers {C : PacketCore Tag F n b} {mark : (ℂ �
     rw [shape.eval_congr (S a).values]
     rw [threshold] at mem
     exact ready a e mem
-
-/-- Members at the selected trial points with common constants serve the chart on the selected trials, when the rate
-and gap comparisons of the reference family are ready at the points.
-Source: `04-calculus.tex:36–77,95–127,223–241,705–711,747–786,927–939`. -/
-theorem FrameServing.ofMembers {C : PacketCore Tag F n b} {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag}
-    {power : ℝ} {W : PacketRequest m n k b} {near : Set (ComplexSpace n)} {order n₁ : ℕ} {b₁ : Space n₁}
-    {R₁ : PacketRequest m n₁ k b₁} {ι : Type} {A : ControlledPacketTests F b₁ R₁ ι} (X : FrameTrials C near order A)
-    {κ : Type} (index : κ → ι) {weight constant bound : ℝ} {polylog : ℕ} {error : VanishingModulus}
-    (requested : W.minimumSideWeight ≤ weight) (boundPos : 0 < bound)
-    (S : ∀ a, FrameMember C mark power W X (index a) weight constant bound polylog error)
-    (ready : ∀ a, (rateGapThreshold A).Ready (A.test (index a)).path (X.point (index a)).re)
-    (growth : ℝ) (growth_pos : 0 < growth)
-    (grows : ∀ a (r : RepresentativeAt (C.logarithm (X.sign (index a)) (X.band (index a)) (X.band (index a)))
-        (mark (A.test (index a)).path.freeLog (X.sign (index a)) (X.band (index a))) (X.input (index a))),
-      GrowthAt F ((C.logarithm (X.sign (index a)) (X.band (index a)) (X.band (index a))).value r.representative)
-        (X.input (index a)) (X.band (index a)) growth
-        ((A.test (index a)).path.referenceLog (X.band (index a)) (X.point (index a)).re)) :
-    Nonempty (FrameServing C mark power W (X.reindex index)) :=
-  let ⟨Sv, _⟩ := FrameServing.exists_ofMembers X index requested boundPos S ready growth growth_pos grows
-  ⟨Sv⟩
 
 end Hilbert16.CleanRoom

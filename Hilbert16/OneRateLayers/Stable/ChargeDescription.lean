@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 import Hilbert16.OneRateLayers.Stable.Pending.StableMiddleCoefficient
 import Hilbert16.OneRateLayers.Stable.Pending.StableTripleSum
-import Hilbert16.OneRateLayers.Stable.ReducedDefs
-import Hilbert16.OneRateLayers.Stable.ReducedTaylor
 /-!
 # Charge description of a stable passage from its reduced family
 

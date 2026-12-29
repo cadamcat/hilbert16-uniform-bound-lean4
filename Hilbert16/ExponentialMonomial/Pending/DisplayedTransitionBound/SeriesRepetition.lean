@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundSeedOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ExponentialOccurrenceRepeat
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Repetition through original nonnegative truncated products -/
 
 noncomputable section

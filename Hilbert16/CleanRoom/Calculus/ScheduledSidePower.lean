@@ -1,6 +1,5 @@
 import Hilbert16.CleanRoom.Calculus.ScheduledSideGauge
 import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeAngle
 /-! # Paying the boundary cost at the side of a band
 
 Replace each later scale by its analytic approximation. The
@@ -8,7 +7,6 @@ remaining power term is paid by the harmonic majorant of the
 owning scale, with a fixed factor for its unit approximation error.
 Source: `02-flags.tex:581–630`, `03-separation.tex:435–481,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -42,7 +40,5 @@ theorem sidePowerBound {L S : ℂ} {P : ℝ} (power : 2 ≤ P)
   refine le_trans ?_ (mul_le_mul_of_nonneg_left low (by norm_num : (0 : ℝ) ≤ 16))
   rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]
   linarith [mul_le_mul_of_nonneg_left top (norm_nonneg S)]
-
-#print axioms sidePowerBound
 
 end Hilbert16.CleanRoom.Route

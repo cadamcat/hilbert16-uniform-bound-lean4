@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.Pending.FastFiberAnalytic
 import Hilbert16.MixedLayers.Pending.FastFiberOneZero
-import Hilbert16.MixedLayers.Pending.FastFiberStage
-import Hilbert16.MixedLayers.Pending.FastFiberUniformLargeSlope
-import Hilbert16.MixedLayers.Pending.FiberCompositionAnalytic
 import Hilbert16.MixedLayers.Pending.ImbalanceDegreeBound
-import Hilbert16.MixedLayers.Pending.InverseDerivAnalytic
-import Hilbert16.MixedLayers.Pending.OperationAnalytic
-import Hilbert16.MixedLayers.Pending.ProductAnalytic
+import Hilbert16.MixedLayers.Pending.FastFiberAnalytic
+import Hilbert16.MixedLayers.Pending.FastFiberUniformLargeSlope
 /-!
 # Holomorphy of the output fibers in the scalar slot at a large slope
 -/

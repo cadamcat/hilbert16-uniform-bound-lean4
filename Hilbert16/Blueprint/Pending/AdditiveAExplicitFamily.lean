@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitiveRooms
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveALibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveARetestableLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
 import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization2
 /-! # The damped additive library family with explicit rooms -/
 
 noncomputable section

@@ -1,13 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 /-!
 # Uniform bounds of fixed tails on supplied packet families
 
@@ -38,17 +30,6 @@ def TailEvalOn.lossDomain {S : PacketRequest m n k b} {V : PacketAtlas Tag F n b
     (T.geometry.room sign ⟨α.1.val, h⟩).belowSide ∩ L.domain sign α
   else L.domain sign α
 
-/-- The loss domain lies in the tail domain.
-See 03-separation.tex:174–205 and 04-calculus.tex:407–452,456–489. -/
-theorem TailEvalOn.lossDomain_subset {S : PacketRequest m n k b} {V : PacketAtlas Tag F n b}
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    {E : PacketEvaluation C T} (L : TailEvalOn S V E) {sign : Bool} {α : PacketLabel m}
-    (_hα : (sign, α) ∈ S.labels) : L.lossDomain sign α ⊆ L.domain sign α := by
-  unfold TailEvalOn.lossDomain
-  split_ifs with h
-  · exact Set.inter_subset_right
-  · exact subset_rfl
-
 /-- A point lies in the loss domain of a tail label when it lies at or below the side of the
 label's band (band labels) and in the tail domain, as `PacketEvaluation.mem_lossDomain`.
 Source: 03-separation.tex:174–205 and 04-calculus.tex:407–429. -/
@@ -70,79 +51,6 @@ theorem TailEvalOn.mem_room_of_mem_lossDomain {S : PacketRequest m n k b}
   unfold TailEvalOn.lossDomain at hz
   rw [dif_pos h] at hz
   exact hz.1.1
-
-theorem TailEvalOn.mem_domain_of_mem_lossDomain {S : PacketRequest m n k b}
-    {V : PacketAtlas Tag F n b} {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} {E : PacketEvaluation C T} {L : TailEvalOn S V E} {sign : Bool}
-    {α : PacketLabel m} {z : ℂ} (h : ¬ α.1.val < m) (hz : z ∈ L.lossDomain sign α) :
-    z ∈ L.domain sign α := by
-  unfold TailEvalOn.lossDomain at hz
-  rwa [dif_neg h] at hz
-
-/-- Safe-column and entering-collar estimates for a tail's actual
-occurrences at a specified column of the prepared request `S`.
-Source: 03-separation.tex:149–172,1380–1392 and 04-calculus.tex:46–77,101–104. -/
-structure TailSafeColumnOn {D S : PacketRequest m n k b} {V : PacketAtlas Tag F n b}
-    {C : PacketCore Tag F n b} {T : PacketTest F n b S}
-    {E : PacketEvaluation C T} (L : TailEvalOn D V E)
-    (H : RateThreshold m) (K u : ℝ) : Prop where
-  /-- On the chosen column each requested occurrence has the improved growth bound.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  growth : ∀ sign (j : Fin m) α, ∀ word ∈ D.derivatives,
-    ∀ z ∈ T.mainRegion D H sign j α, z.re = u →
-      z ∈ L.domain sign ⟨j.castSucc, α⟩ ∧
-      logPlusNorm ((L.raw sign ⟨j.castSucc, α⟩).jet word z) ≤
-        K * ((T.geometry.determination sign j).scale j z).re
-  /-- The same improvement holds in the entering collar when the exceptional term requires it.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  entering : ∀ sign (j : Fin m) (hj : 0 < j.val) α,
-    T.path.scale j u / Real.rpow (T.path.referenceLog j u) (T.geometry.sidePower + 3) <
-      T.path.enteringExceptional j →
-    ∀ word ∈ D.derivatives, ∀ z,
-    z ∈ (T.geometry.room sign ⟨j.val - 1, by omega⟩).collar →
-    z ∈ (T.geometry.room sign j).belowSide →
-    T.InWindow H z.re →
-    T.MainDemandAt D sign ⟨j.castSucc, α⟩ z →
-    |T.path.referenceLog ⟨j.val - 1, by omega⟩ z.re -
-      T.path.referenceLog ⟨j.val - 1, by omega⟩ u| ≤
-      S.collarWindowConstant * Real.log (2 + T.path.enteringExceptional j) →
-      z ∈ L.domain sign ⟨j.castSucc, α⟩ ∧
-      logPlusNorm ((L.raw sign ⟨j.castSucc, α⟩).jet word z) ≤
-        K * ((T.geometry.determination sign j).scale j z).re
-
-/-- Every ready interval of a jointly prepared request contains one column
-for the packet factors and the finite set of prepared tail occurrences.
-Source: 03-separation.tex:91–112,149–172,1380–1392 and 04-calculus.tex:46–77,101–104. -/
-structure JointTailSafeColumnsOn (S : PacketRequest m n k b)
-    {C : PacketCore Tag F n b} {ι : Type}
-    (A : ControlledPacketTests F b S ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    {σ : Type} [Finite σ] (demand : σ → PacketRequest m n k b) (V : σ → PacketAtlas Tag F n b)
-    (L : ∀ t i, TailEvalOn (demand t) (V t) (E i)) where
-  /-- One comparison list serves all the selected tails on the column.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  columnThreshold : RateThreshold m
-  /-- Each comparison uses a rate or gap of the controlled family.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  columnThreshold_expressions : ∀ e ∈ columnThreshold.comparisons,
-    ∃ t ∈ A.threshold.comparisons, e.1 = t.1
-  /-- One growth constant works for those finitely many tails.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  columnConstant : ℝ
-  /-- The common growth constant can be taken strictly positive.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  columnConstant_positive : 0 < columnConstant
-  /-- The chosen column works simultaneously for the packet and all the selected tails.
-  See 03-separation.tex:149–172 and 04-calculus.tex:59–71,101–109. -/
-  safe_columns : ∀ i a, (A.test i).geometry.commonStart < a →
-    (∀ u ∈ Icc a (a + S.safeIntervalLength), (A.test i).InWindow columnThreshold u) →
-    ((∀ z, (A.test i).InWindow columnThreshold z.re →
-        (A.test i).CoverAt (E i).domain (E i).backgroundRawDomain z) ∧
-      ∀ t sign (j : Fin m) α,
-        (A.test i).mainRegion (demand t) columnThreshold sign j α ⊆
-          (L t i).domain sign ⟨j.castSucc, α⟩) →
-    ∃ u ∈ Icc a (a + S.safeIntervalLength),
-      SafeColumn (E i) columnThreshold columnConstant u ∧
-      ∀ t, TailSafeColumnOn (L t i) columnThreshold columnConstant u
 
 /-- Uniform bounds of a tail on the finite demand `S`, along a family with the
 packet's differentiated bounds `B`. The finite demand sets the paid window.
@@ -231,19 +139,5 @@ structure TailBoundsOn (S : PacketRequest m n k b) (V : PacketAtlas Tag F n b)
     z ∈ (L i).domain sign ⟨l.castSucc, α⟩ →
       logPlusNorm (((L i).raw sign ⟨l.castSucc, α⟩).jet word z) ≤
         lossFactor * (eta * (A.test i).path.joinCost j z.re + c) + lossOffset
-
-/-- The individual estimates and simultaneous safe columns of a finite
-collection are for the same tail evaluations.
-Source: 03-separation.tex:91–112,149–172; 04-calculus.tex:46–77,101–104,291–312. -/
-structure JointTailBoundsOn (S : PacketRequest m n k b)
-    {C : PacketCore Tag F n b} {ι : Type}
-    (A : ControlledPacketTests F b S ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (B : DifferentiatedPacketBounds A E)
-    {σ : Type} [Finite σ] (demand : σ → PacketRequest m n k b) (V : σ → PacketAtlas Tag F n b)
-    (L : ∀ t i, TailEvalOn (demand t) (V t) (E i)) extends JointTailSafeColumnsOn S A E demand V L where
-  /-- Each individual tail retains its estimates with the same evaluations used for the joint
-  columns.
-  See 04-calculus.tex:46–71,101–109,356–402. -/
-  tail : ∀ t, TailBoundsOn (demand t) (V t) A E B (L t)
 
 end Hilbert16.Blueprint

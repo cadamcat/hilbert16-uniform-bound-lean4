@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledJetPrice
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgePrice
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeProximity
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.InnerMaximum
 /-! # The initial bounds for the corrected jet in its own band
 
 Use one price for the raw estimate, the estimate on a safe column
@@ -30,7 +11,6 @@ terminal jet and the errors of both analytic corrections.
 Source: `03-separation.tex:149–172,435–499,1335–1374`,
 `04-calculus.tex:34–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -137,7 +117,5 @@ theorem JetWeight.wedgeRaw (W : JetWeight F p) (O : FlagPacketResponse A seed)
   · rw [before]
     exact window.trans (mul_le_mul_of_nonneg_right wide
       (Real.log_nonneg (by linarith [wedgeLoss_nonneg T j])))
-
-#print axioms JetWeight.wedgeRaw
 
 end Hilbert16.CleanRoom.Route

@@ -1,24 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinAfter
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinReady
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedTrials
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.EnteringRejoinReady
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.GoodPhase
 /-! # The selected terminal geometry at ready starts
 Source: 02-flags.tex:581–619,636–697; 04-calculus.tex:46–77,795–812.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,7 +89,5 @@ theorem exists_terminalRejoinPlan (A : ControlledPacketTests F b R ι) (angular 
     change Real.exp 2 * (A.test i).geometry.error.value t < 1
     exact (mul_le_mul expBound (data i t past).1
       ((A.test i).geometry.error.nonnegative _) (by norm_num : (0 : ℝ) ≤ 9)).trans_lt (by norm_num)
-
-#print axioms exists_terminalRejoinPlan
 
 end Hilbert16.CleanRoom

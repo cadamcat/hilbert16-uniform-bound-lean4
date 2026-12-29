@@ -1,12 +1,4 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
 import Hilbert16.AdditiveA.PassageRoom
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Slow profiles along the passage path -/
 
 noncomputable section

@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Bounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringWindowModulus
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReady
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.SafeColumns.CollarWindow
-import Hilbert16.SafeColumns.Columns
 /-! # The short windows of expensive column reads
 
 The target's large owning scale forces the exceptional cost to be
@@ -20,7 +8,6 @@ readiness has only been imposed at the target.
 Source: `02-flags.tex:842–877`; `03-separation.tex:149–172`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -91,7 +78,5 @@ theorem exists_expensive_column_window (A : ControlledPacketTests F b R ι) (roo
   rw [abs_sub_comm]
   exact ⟨short.trans (min_le_left _ _), short.trans (min_le_right _ _),
     modulus i j positive u z.re hu hv big D1 (short.trans (min_le_right _ _)) win⟩
-
-#print axioms exists_expensive_column_window
 
 end Hilbert16.CleanRoom.Series

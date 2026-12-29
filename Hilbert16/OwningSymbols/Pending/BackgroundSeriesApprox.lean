@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.MonomialFormula
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Separation.CollarDefects
+import Hilbert16.ExponentialMonomial.FringeRooms
+import Hilbert16.OwningSymbols.SymbolDemand
+import Hilbert16.OwningSymbols.BandApprox
 /-!
 # Band approximation of a current background
 
@@ -966,26 +939,5 @@ theorem backgroundSeries_approx_items (C : PacketCore Tag F n b) (D : PacketData
           _ ≤ Kapprox * Real.exp (-(c - η₀) * Y) :=
               mul_le_mul_of_nonneg_right hK (Real.exp_nonneg _)
   }
-
-
-/-- The background series approximates the background exponent; old form. Source: 04-calculus.tex:141–158,314–350. -/
-theorem backgroundSeries_approx (C : PacketCore Tag F n b) (D : PacketData C) (i : Fin m)
-    (hi : i.val + 1 < m) (l : Fin m) :
-    ∀ η₀ : ℝ, 0 < η₀ → ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      (∀ (R : PacketRequest m n k b) c (hc : R.backstep ≤ c) K,
-        need (R.withBackstep c hc) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (W : PacketRequest m n k b),
-        (symbolDemand C i hi R).Refines W →
-        ∀ (ι : Type) (A : ControlledPacketTests F b W ι)
-          (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-          PacketLabelGrowth A E (symbolDemand C i hi R) K → need R K ≤ R.minimumSideWeight →
-          ∀ t ∈ bandTransitions i R,
-            BandApprox A E (fun a sign z => repValue ((C.backgroundAtlas l).raw sign ⟨i.castSucc, 0⟩)
-                ((E a).lift sign i) ((A.test a).input z))
-              (backgroundSeries C D i hi l) (wordBound R + 1) η₀ (t.budget + 1) := by
-  intro η₀ hη₀
-  obtain ⟨need, a, b', -, c⟩ := backgroundSeries_approx_items C D i hi l η₀ hη₀
-  exact ⟨need, a, b', c⟩
 
 end Hilbert16.OwningSymbols

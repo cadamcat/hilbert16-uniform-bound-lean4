@@ -1,20 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.CxSetup
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Vertical control at the last node and at uncapped free nodes
 -/

@@ -1,16 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 /-! # Vertical jets of strip tests
 
 On the inner half of the strip the derivatives of the tests have Cauchy bounds from the common bound of their values,
 so their vertical jets follow the Taylor polynomials of their real references, with one constant for the family.
 Source: `04-calculus.tex:46–57,729–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

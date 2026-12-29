@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialSixthPowerInnerAllowance
-import Hilbert16.ChartRoomContinuation.InitialSixthPowerSideAllowance
 import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Trig
+import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
 /-! # Room allowances at an admissible buffer power -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -163,9 +155,5 @@ theorem initialLevelOne_buffered_inner_allowance
     nlinarith only [ePos]
   change g + e / (4 * L ^ 2) + 1 / (L * (1 + f) ^ n) < a
   linarith only [allowance, gapDiv, collars]
-
-#print axioms initialRoom_rpow_mul_le_buffer
-#print axioms initialLevelTwo_buffered_upper_allowance
-#print axioms initialLevelOne_buffered_inner_allowance
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

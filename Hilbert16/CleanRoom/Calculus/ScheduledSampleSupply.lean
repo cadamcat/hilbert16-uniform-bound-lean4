@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CarriedOnInputs
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
 import Hilbert16.CleanRoom.Calculus.ScheduledAnchorReceipts
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
 import Hilbert16.CleanRoom.Calculus.ScheduledGuardedAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 /-! # The histories of marked samples on the fitted chart
 
 Each lifted sample comes with the native supply on which it is
@@ -28,7 +9,6 @@ background, explicit path rules and power bound of its source.
 Source: `03-separation.tex:91–112,142–147,1211–1299,1335–1354`;
 `04-calculus.tex:34–77,223–241,704–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -76,12 +56,6 @@ theorem recordedCarried (supply : PacketPathSupply Out D)
   rw [path.reference_eq before past, ← path.1, ← path.2.2.1]
   exact references t before
 
-theorem datumCarried : CarriedHistories D (D).pathSupply := by
-  apply B.recordedCarried advance regime prepare order coherence
-  intro h
-  change ScheduledNativeState ctx P at h
-  exact ⟨ctx.availability, B.carried, h.sample, rfl⟩
-
 abbrev sampleSupply : PacketAvailability Out B.fitted :=
   (B.supply advance).withContinuedStates (ScheduledSampleState.Recorded ctx P) samples
 
@@ -98,10 +72,6 @@ theorem sampleCarried : CarriedHistories D (B.sampleSupply advance samples) := b
   rcases i with h | ⟨s, recorded⟩
   · exact ⟨ctx.availability, B.carried, h.sample, rfl⟩
   · exact recorded
-
-#print axioms datumCarried
-#print axioms sampleGrowth
-#print axioms sampleCarried
 
 end ScheduledNativePlan
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

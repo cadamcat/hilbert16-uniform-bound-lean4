@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # A served chart of a frame serves every restriction of the frame
 
@@ -16,7 +7,6 @@ real lift. A restriction of the frame keeps all three, so the chart, its level, 
 restricted frame as well.
 Source: `04-calculus.tex:36–77,223–241,623–652,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -45,7 +35,5 @@ def ServedChart.restrict {D : PacketCore Tag F n b} (V : ServedChart C) (cut : P
   room := V.room
   serves_at_power := V.serves_at_power
   first_mark := V.first_mark
-
-#print axioms ServedChart.restrict
 
 end Hilbert16.CleanRoom

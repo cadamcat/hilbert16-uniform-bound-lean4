@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Elimination.CommonDomains.SourceBlock
 import Hilbert16.Blueprint.Elimination.CommonDomains.UnknownBlock
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `rootTube`

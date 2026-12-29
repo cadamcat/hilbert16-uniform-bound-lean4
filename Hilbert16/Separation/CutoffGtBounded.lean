@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffGtEngine
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GapDynamics
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.Separation.CutoffGtEngine
 /-!
 Bounded-slope source ratios at preceding-fringe targets for cutoff sources
 whose leading child lies beyond the outer index. The window comparison of
@@ -642,5 +622,3 @@ theorem exists_bounded_cutoff_gt_ratio_core (G : CoupledFamily A E p ell)
       _ ≤ _ := Real.exp_le_exp.mpr hexpo
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_bounded_cutoff_gt_ratio_core

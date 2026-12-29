@@ -1,40 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedInputs
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedSource
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointCases
-import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveJointSmall
-import Hilbert16.CleanRoom.Calculus.PositiveJointSource
-import Hilbert16.CleanRoom.Calculus.PositiveReadValues
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveSubseqJoint
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Joint leaf placement on the prepared word answers
 
 The selected lift supplies the same word histories to the contour
@@ -43,7 +10,6 @@ are chosen on that one subsequence.
 Source: `03-separation.tex:91–112,142–172,1211–1299,1335–1427`; `04-calculus.tex:494–605`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -265,8 +231,5 @@ theorem CoreConfiguration.jointSource_preparedBounded (c : CoreConfiguration D c
       (fun y hy => (angle₂ y hy bnd (Or.inr hj)).trans (min_le_right _ _)) (fun i' => hεA i' bnd)
       cos₁ cos₂ tail₁' tail₂' hψ₃ (fun q hq => ⟨(small q hq).1, (small q hq).2.2.1, (small q hq).2.2.2⟩) below
     exact ⟨fun q => ψ₁ (ψ₃ q + M), hψ, Or.inr ⟨bnd, hj, fringe, zero, leaves⟩⟩
-
-#print axioms PreparedBoundedJointAlong.mono
-#print axioms CoreConfiguration.jointSource_preparedBounded
 
 end Hilbert16.CleanRoom

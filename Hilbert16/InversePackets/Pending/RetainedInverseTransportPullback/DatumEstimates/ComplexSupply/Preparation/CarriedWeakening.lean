@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
 /-! # Carried families at a weaker request
 
@@ -15,7 +7,6 @@ tests. The rooms are cut at the later start and the Taylor order may be lower. O
 and the higher real jets pay the omitted Taylor terms.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–57,110–122,745–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -131,8 +122,5 @@ theorem CarriedFamily.weaken {room : Set (Space (n + k))} {background : Space (n
     rw [same i] at past ⊢
     exact h.references i t ((sub_le_sub_left fit.2.2.2.2.2.2.2.2.2.2.1 _).trans_lt past)
   taylor := ordinaryTaylorControl_of_weaken fit same h.taylor
-
-#print axioms ordinaryTaylorControl_of_weaken
-#print axioms CarriedFamily.weaken
 
 end Hilbert16.Blueprint

@@ -1,17 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PreparedAngularGapJets
-import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
-import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
-import Hilbert16.CleanRoom.Calculus.PreparedExceptionalModulus
-import Hilbert16.CleanRoom.Calculus.PreparedNativeAngularEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedNativeLineJets
 import Hilbert16.CleanRoom.Calculus.PreparedNativeNodeAngular
+import Hilbert16.CleanRoom.Calculus.PreparedAngularGapJets
+import Hilbert16.CleanRoom.Calculus.PreparedNativeLineJets
+import Hilbert16.CleanRoom.Calculus.PreparedExceptionalModulus
 /-! # The finite path estimates of a native determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -306,8 +301,5 @@ theorem nativePathEstimates_of_jetBounds (F : FlagSignature m k) (N jetPower rea
       exact (norm_horizontalPhase_le_complexDeriv (analytic j z inDomain)).trans
         (finite.trans (polylogJet_le_exp (real.positive j z.re hz.1).1.le Kpositive.le jetPower))⟩ }
   exact ⟨H, rfl, rfl, rfl, rfl⟩
-
-#print axioms nativeAngularError
-#print axioms nativePathEstimates_of_jetBounds
 
 end Hilbert16.CleanRoom

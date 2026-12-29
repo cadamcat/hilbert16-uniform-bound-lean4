@@ -1,39 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.FarRationalCorrection
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PhysicalRationalIdentity
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedLeadingPrefactor
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedPrefactorData
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
 import Hilbert16.ScalarSubdivision.PreparedRationalScalar
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalCorrectionField
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.PhysicalRationalIdentity
 /-! # Uniform exact scalar formulas on prepared physical far pieces -/
 
 noncomputable section
@@ -119,8 +86,5 @@ theorem PreparedPoleBand.far_rational_scalar_identity
   exact E.rational_scalar_identity P c V r _ G.realIndices G.upperIndices x hx.1
     (ne_of_gt (hpos x hx.1.1)) hr (fun k => (hpole c H hH₃ b x hx k).1) hb.1
     (hscalar x hx.1.1) (hcorr c H hH₁ b r V x hx)
-
-#print axioms PreparedPoleBand.rationalAmplitude_nonzero
-#print axioms PreparedPoleBand.far_rational_scalar_identity
 
 end Hilbert16.ScalarSubdivision

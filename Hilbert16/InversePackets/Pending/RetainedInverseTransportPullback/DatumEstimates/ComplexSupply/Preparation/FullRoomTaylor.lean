@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BackgroundOrder
 import Hilbert16.FlagPaths.TaylorPoly
 /-! # Lower Taylor orders on bounded-height background domains -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Hilbert16.Blueprint

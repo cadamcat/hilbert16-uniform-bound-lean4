@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
 import Hilbert16.CleanRoom.Calculus.RepeatedWindowServing
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowDatumAdmissionPadded
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 /-! # The earlier admission of the second marked trial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,7 +70,5 @@ theorem WindowFrameServing.exists_second_trials_atCommonReserve (S : WindowFrame
   refine ⟨gate, common, κ, pick, Y, reading, admitted, keptFloor, fun i => ?_, inputs, points, cover⟩
   rw [cut i, starts i]
   ring
-
-#print axioms WindowFrameServing.exists_second_trials_atCommonReserve
 
 end Hilbert16.CleanRoom

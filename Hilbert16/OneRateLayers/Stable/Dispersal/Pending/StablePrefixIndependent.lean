@@ -1,32 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.LayerPrefixIndependent
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixDomainOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCentralAnalytic
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCentralOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawLabels
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
+import Hilbert16.OneRateLayers.Pending.LayerPrefixIndependent
 /-!
 # The stable prefix functions do not depend on discarded free inputs
 

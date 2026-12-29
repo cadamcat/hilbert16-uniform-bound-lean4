@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalModels.TerminalTolerance
 /-! # A larger frame still accepts a fitted box
 
@@ -40,7 +33,5 @@ theorem terminalBox_fits_mono {P : ScalarIdentityPiece A} {ε : ℝ}
       intro x hx
       rcases hroot x hx with ⟨hzero, hderiv, hgap, hzero0, hderiv0⟩
       exact ⟨hzero, hmargin.trans hderiv, hgap, hzero0, hmargin.trans hderiv0⟩
-
-#print axioms terminalBox_fits_mono
 
 end Hilbert16.TerminalModels

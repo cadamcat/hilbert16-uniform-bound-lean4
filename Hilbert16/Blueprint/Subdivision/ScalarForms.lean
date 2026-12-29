@@ -1,15 +1,10 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
+import Hilbert16.Preparation.Isolation
 /-!
 # Prepared scalar fields and their physical coordinate charts
 

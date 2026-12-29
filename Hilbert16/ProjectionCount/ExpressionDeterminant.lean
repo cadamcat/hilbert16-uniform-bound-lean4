@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Determinant
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.Barrier
-import Hilbert16.ProjectionCount.ExpressionAnalytic
 /-!
 # Determinants of differential expressions
 
@@ -152,23 +151,4 @@ theorem linearMap_det_ne_zero_iff_bijective {d : ℕ} (A : Space d →L[ℝ] Spa
   · intro hbij hdet
     exact (LinearMap.det_eq_zero_iff_ker_ne_bot.mp hdet) (LinearMap.ker_eq_bot.mpr hbij.1)
 
-/-- Positivity of the square of the determinant expression detects exactly
-the regular points of the square equation map on the slice. -/
-theorem derivativeDeterminantExpression_sq_pos_iff {d : ℕ}
-    (f : Fin d → Expression S extra) (F : Space (a + n + extra) → Space d)
-    (heval : ∀ z i, (f i).eval z = F z i)
-    (φ : Space d → Space (a + n + extra))
-    (C : Space d →L[ℝ] Space (a + n + extra)) (y : Space d)
-    (hF : DifferentiableAt ℝ F (φ y)) (hφ : HasFDerivAt φ C y) :
-    0 < ((derivativeDeterminantExpression f C).eval (φ y)) ^ 2 ↔
-      Function.Bijective (fderiv ℝ (F ∘ φ) y) := by
-  rw [sq_pos_iff, derivativeDeterminantExpression_eval f F heval φ C y hF hφ]
-  exact linearMap_det_ne_zero_iff_bijective _
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.determinantExpression_eval
-#print axioms Hilbert16.ProjectionCount.directionalDerivativeExpression_eval
-#print axioms Hilbert16.ProjectionCount.derivativeDeterminantExpression_regularAt
-#print axioms Hilbert16.ProjectionCount.derivativeDeterminantExpression_eval
-#print axioms Hilbert16.ProjectionCount.derivativeDeterminantExpression_sq_pos_iff

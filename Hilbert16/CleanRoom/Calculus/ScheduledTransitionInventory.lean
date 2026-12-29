@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.ScheduledNestedCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
 import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedNode
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionMask
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ScheduledNestedCuts
 /-! # The projected old factors of the two adjacent sheets
 
 At every depth up to the parent take the union of the inventories
@@ -22,7 +10,6 @@ simultaneously since their exponents agree up to the parent.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:245–306,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -67,8 +54,5 @@ theorem nodeSelection_child (a : ℝ) (ρ : Reading (sourceAtlas symbols A) sign
     (cut r (ofPrefix j.succ (PacketLabel.child j α a).2)) at mem
   rw [child_exponent, cut_add, cut_unit_ge le, add_zero] at mem
   exact Finset.mem_insert_of_mem (Finset.mem_union_right _ mem)
-
-#print axioms nodeSelection_parent
-#print axioms nodeSelection_child
 
 end Hilbert16.CleanRoom.Series

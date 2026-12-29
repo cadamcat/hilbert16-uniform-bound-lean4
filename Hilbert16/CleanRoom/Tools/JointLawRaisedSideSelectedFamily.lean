@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAnchorMargins
 import Hilbert16.CleanRoom.Tools.JointLawSelectedProfileGrowth
 /-! # Raised side contours of a selected forward family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -58,8 +52,5 @@ theorem raisedSides_on_selected_family_with_margins (S : SelectedHistoryFamily V
   exact raisedSides_on_anchor_tail_with_margins (rateGapInput S.family H numerical growth)
     (rateGapInput_uniformForward S.family S.forward numerical growth)
     S.anchors_far weight positive angles raiseWeight spare
-
-#print axioms rateGapInput_uniformForward
-#print axioms raisedSides_on_selected_family_with_margins
 
 end Hilbert16.CleanRoom.JointGrowth

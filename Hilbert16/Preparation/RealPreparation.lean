@@ -2,7 +2,6 @@ import Hilbert16.Preparation.ComplexPreparation
 import Hilbert16.Preparation.RealPolynomialFamily
 import Hilbert16.Preparation.RegularComplexification
 import Hilbert16.Preparation.RegularPreparationDescent
-import Hilbert16.Preparation.Statements
 /-!
 # Real analytic Weierstrass preparation
 

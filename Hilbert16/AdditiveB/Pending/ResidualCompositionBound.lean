@@ -1,14 +1,5 @@
 import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.MajorantComposition
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The composition coefficients are bounded by the scaled composition majorant -/
 
 noncomputable section

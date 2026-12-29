@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `realVectorIndependentJet`

@@ -2,45 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.CentralJetIdentity
 import Hilbert16.MixedLayers.Weighted.Pending.FinalJetIdentity
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomPoleMargin
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomWeightedBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedJetIdentity
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.InitialUses
 import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.ExponentialBallJetBound
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
-import Hilbert16.Retest.FormalArray
 /-!
 # Whole-room affine raw jet bounds for nonterminal labels on weighted chart overlays
 

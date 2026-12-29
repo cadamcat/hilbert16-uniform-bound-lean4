@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.HasseDeriv
 import Hilbert16.ScalarSubdivision.RationalJetNonvanishingGoal
 /-! # Finite-jet nonvanishing for rational functions
 
@@ -91,7 +90,5 @@ theorem rational_jet_nonvanishing : RationalJetNonvanishingStatement := by
     polynomial_zero_of_coeff_zero (Polynomial.taylor z P) hT_deg h_taylor_coeff
   rw [Polynomial.taylor_eq_zero] at hT_zero
   exact hP hT_zero
-
-#print axioms rational_jet_nonvanishing
 
 end Hilbert16.ScalarSubdivision

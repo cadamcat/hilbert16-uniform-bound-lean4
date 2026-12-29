@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
 /-! # Finite input preparation for the planned output angular controls -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -126,24 +115,6 @@ theorem plannedComplexInterpolationReady_retaining_output_exists
       N ≤ Q.jetOrder ∧ N + 2 ≤ Q.taylorOrder :=
   ⟨_, plannedInterpolationRequest_retaining D R N⟩
 
-#print axioms plannedInterpolationRequest_ready
-#print axioms plannedInterpolationRequest_retaining
-#print axioms plannedComplexInterpolationReady_retaining_output_exists
-
-/-- The input plan retains every item in the fixed output plan.
-Source: 03-separation.tex:91–112; 04-calculus.tex:34–77,223–231. -/
-theorem plannedComplexInterpolationReady_refining_output_exists
-    {C : PacketCore Tag F n b} (D : PacketData C)
-    (R : PacketRequest m n k b) (N : ℕ) :
-    ∃ Q : PacketRequest m n k b, plannedComplexInterpolationReady D R Q ∧
-      (D.plan R).working.Refines (D.plan Q).working ∧
-      N ≤ Q.jetOrder ∧ N + 2 ≤ Q.taylorOrder := by
-  obtain ⟨Q, ready, refines, jets, taylor⟩ :=
-    plannedComplexInterpolationReady_retaining_output_exists D R N
-  exact ⟨Q, ready, refines.trans (D.plan Q).refines, jets, taylor⟩
-
-#print axioms plannedComplexInterpolationReady_refining_output_exists
-
 /-- Further input preparation preserves the comparison with the fixed output.
 Source: 03-separation.tex:106–112; 04-calculus.tex:227–231. -/
 theorem plannedComplexInterpolationReady_enlarge {C : PacketCore Tag F n b}
@@ -160,42 +131,6 @@ theorem plannedComplexInterpolationReady_enlarge {C : PacketCore Tag F n b}
     fun p hp => hbuffers p (hbuf p hp), hsafe.trans hsafe', hcollar'.trans hcollar,
     hjet.trans href.2.2.2.2.2.2.2.2.1, htaylor.trans href.2.2.2.2.2.2.2.2.2.1,
     hback.trans href.2.2.2.2.2.2.2.2.2.2.1⟩
-
-/-- Ordinary room narrowing is compatible with the already paid planned
-angular controls. All choices precede the controlled family.
-Source: 03-separation.tex:91–112; 04-calculus.tex:223–231,695–731. -/
-theorem plannedComplexInterpolationReady_request_inside_room {C : PacketCore Tag F n b}
-    (D : PacketData C) (R : PacketRequest m n k b) (O : OrdinaryRoom n b) (N : ℕ) :
-    ∃ Q : PacketRequest m n k b, plannedComplexInterpolationReady D R Q ∧
-      N ≤ Q.jetOrder ∧ N + 2 ≤ Q.taylorOrder ∧
-      Q.ordinaryDomainRequirements = R.ordinaryDomainRequirements ∧
-      Q.ordinary.larger ⊆ O.smaller := by
-  obtain ⟨Q, hQ, hjet, htaylor, _, hrequirements⟩ :=
-    plannedComplexInterpolationReady_exists D R N
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp O.smaller_open _ O.contains_germ
-  let Q' := requestWithRoom Q (ballRoom Q.ordinary (ε / 3) (by positivity))
-  have href : Q.Refines Q' :=
-    ⟨subset_rfl, subset_rfl, subset_rfl, (fun _ h => h), le_rfl, (fun _ => le_rfl),
-      (fun _ h => h), subset_rfl, le_rfl, le_rfl, le_rfl,
-      (fun _ h => h.1), (fun _ h => h.1), (fun _ h => h)⟩
-  refine ⟨Q', plannedComplexInterpolationReady_enlarge D R Q Q' hQ href rfl
-    (fun _ h => h) le_rfl le_rfl, hjet, htaylor, hrequirements, ?_⟩
-  intro x hx
-  exact hball (Metric.ball_subset_ball (by linarith : 2 * (ε / 3) ≤ ε) hx.2)
-
-/-- Ordinary room narrowing is compatible with the already paid planned
-angular controls. All choices precede the controlled family.
-Source: 03-separation.tex:91–112; 04-calculus.tex:223–231,695–731. -/
-theorem plannedComplexInterpolationReady_inside_room {C : PacketCore Tag F n b}
-    (D : PacketData C) (R : PacketRequest m n k b) (O : OrdinaryRoom n b) (N : ℕ) :
-    ∃ Q : PacketRequest m n k b, plannedComplexInterpolationReady D R Q ∧
-      N ≤ Q.jetOrder ∧ N + 2 ≤ Q.taylorOrder ∧
-      Q.ordinaryDomainRequirements = R.ordinaryDomainRequirements ∧
-      (D.plan Q).working.ordinary.larger ⊆ O.smaller := by
-  obtain ⟨Q, hQ, hjet, htaylor, hrequirements, hroom⟩ :=
-    plannedComplexInterpolationReady_request_inside_room D R O N
-  exact ⟨Q, hQ, hjet, htaylor, hrequirements,
-    Subset.trans (D.plan Q).refines.2.2.2.2.2.2.2.2.2.2.2.2.1 hroom⟩
 
 /-- An input request pays the output's full working plan before applying
 its own plan. Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,223–231. -/
@@ -223,44 +158,5 @@ theorem plannedComplexRetargetingReady_enlarge {C : PacketCore Tag F n b} (D : P
     plannedComplexRetargetingReady D R Q' :=
   ⟨plannedComplexInterpolationReady_enlarge D R Q Q' h.1 refines joins buffers safe collar,
     h.2.trans refines⟩
-
-/-- The original finite tests can be weakened to the output working
-request. Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,223–231. -/
-theorem plannedComplexRetargetingReady_working_refines {C : PacketCore Tag F n b}
-    (D : PacketData C) {R Q : PacketRequest m n k b}
-    (h : plannedComplexRetargetingReady D R Q) :
-    (D.plan R).working.Refines (D.plan Q).working :=
-  h.2.trans (D.plan Q).refines
-
-/-- An original input test already satisfies the fixed planned output's
-side-weight and join bounds, including every unretained join.
-Source: 04-calculus.tex:223–231,695–731. -/
-theorem plannedComplexInterpolationReady_input_guards {C : PacketCore Tag F n b}
-    (D : PacketData C) (R Q : PacketRequest m n k b)
-    (h : plannedComplexInterpolationReady D R Q)
-    (T : PacketTest F n b (D.plan Q).working) :
-    (D.plan R).working.minimumSideWeight ≤ T.geometry.sideWeight ∧
-      ∀ j, T.geometry.epsilon j ≤ (D.plan R).working.maximumJoinEpsilon j := by
-  exact ⟨(h.2.1.trans (D.plan Q).refines.2.2.2.2.1).trans T.side_weight_guard,
-    fun j => ((T.join_epsilon_guard j).trans
-      ((D.plan Q).refines.2.2.2.2.2.1 j)).trans (h.2.2.1 j)⟩
-
-/-- Fixed jet and Taylor floors suffice after paying the actual planned
-output angular controls. The planned controls remain a separate requirement;
-finite orders alone do not impose bounds at unretained joins.
-Source: 04-calculus.tex:223–231,695–731. -/
-theorem plannedComplexInterpolationReady_finite_orders {C : PacketCore Tag F n b}
-    (D : PacketData C) :
-    ∃ jet taylor : ℕ, ∀ R Q : PacketRequest m n k b,
-      R.Refines Q → Q.retainedJoins = R.retainedJoins →
-      (∀ p ∈ R.angularBufferPowers, p ∈ Q.angularBufferPowers) →
-      Q.safeIntervalLength ≤ R.safeIntervalLength →
-      R.collarWindowConstant ≤ Q.collarWindowConstant →
-      plannedOutputAngularControls D R Q →
-      jet ≤ Q.jetOrder → taylor ≤ Q.taylorOrder →
-      plannedComplexInterpolationReady D R Q := by
-  exact ⟨D.coherenceOrder, max D.coherenceOrder 1 + 2,
-    fun _ _ href hjoins hbuffers hsafe hcollar hplanned hjet htaylor =>
-      ⟨⟨⟨href, hjoins, hbuffers, hsafe, hcollar, hjet⟩, htaylor⟩, hplanned⟩⟩
 
 end Hilbert16.InversePackets.DatumEstimates

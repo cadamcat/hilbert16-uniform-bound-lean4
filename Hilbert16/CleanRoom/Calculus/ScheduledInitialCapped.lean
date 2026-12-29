@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CappedOldAnswerClass
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
 /-! # Numerical selection in a prepared finite word class -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -83,44 +61,5 @@ theorem ScheduledInitialClass.selectCappedWithReceipt {R Q : PacketRequest m n k
     linarith
   · rw [← sameAsk.derivatives]
     exact pay.2.words
-
-/-- The capped request keeps the announced words and admission reserve
-of its selected answer. -/
-theorem ScheduledInitialClass.selectCapped {R Q : PacketRequest m n k b}
-    (cls : ScheduledInitialClass A R) (same : R.SameBeforeCeiling Q)
-    (cap : Fin m → ℝ) (positive : ∀ j, 0 < cap j)
-    (padding : ℝ) (padding_nonnegative : 0 ≤ padding)
-    (below : ∀ j ∈ Q.retainedJoins, Q.maximumJoinEpsilon j ≤ min (cls.ceiling j) (cap j)) :
-    ∃ a W, A.On a univ ∧ (∀ e, (A.working a).member e = W) ∧ LaterRequestExtension Q W ∧
-      W.retainedJoins = Q.retainedJoins ∧ (∀ j, W.maximumJoinEpsilon j ≤ cap j) ∧
-      Q.backstep + padding < W.backstep ∧ R.derivatives ⊆ W.derivatives ∧
-      cls.room ⊆ W.ordinary.larger ∧ W.jetOrder ≤ cls.orderBound ∧ W.taylorOrder ≤ cls.orderBound ∧
-      cls.model.SameBeforeCeiling W ∧ A.reserve a ≤ cls.reserveBound := by
-  obtain ⟨a, W, on, common, advance, joins, ceilings, clock, words, room, jet, taylor, model, reserve, _⟩ :=
-    cls.selectCappedWithReceipt (Receipt := fun _ => True) same cap positive padding padding_nonnegative
-      (fun T shape _ _ small => by
-      obtain ⟨a, W, on, common, advance, joins, room, jet, taylor, model, reserve⟩ := cls.select T shape small
-      exact ⟨a, W, on, common, advance, joins, room, jet, taylor, model, reserve, trivial⟩)
-      below
-  exact ⟨a, W, on, common, advance, joins, ceilings, clock, words, room, jet, taylor, model, reserve⟩
-
-/-- The capped request keeps the announced precision and side power
-on the same selected answer as its other finite controls. -/
-theorem ScheduledInitialClass.selectCappedAtControls {R Q : PacketRequest m n k b}
-    (cls : ScheduledInitialClass A R) {controls : ScheduledReplyControls V} {family : ScheduledFamilyBounds m} (select : cls.SelectsAt family controls)
-    (same : R.SameBeforeCeiling Q) (cap : Fin m → ℝ) (positive : ∀ j, 0 < cap j)
-    (padding : ℝ) (padding_nonnegative : 0 ≤ padding)
-    (backstep : Q.backstep + padding + 1 = R.backstep) (side : Q.minimumSideWeight = R.minimumSideWeight)
-    (below : ∀ j ∈ Q.retainedJoins, Q.maximumJoinEpsilon j ≤ min (cls.ceiling j) (cap j)) :
-    ∃ a W, A.On a univ ∧ (∀ e, (A.working a).member e = W) ∧ LaterRequestExtension Q W ∧
-      W.retainedJoins = Q.retainedJoins ∧ (∀ j, W.maximumJoinEpsilon j ≤ cap j) ∧
-      Q.backstep + padding < W.backstep ∧ R.derivatives ⊆ W.derivatives ∧
-      cls.room ⊆ W.ordinary.larger ∧ W.jetOrder ≤ cls.orderBound ∧ W.taylorOrder ≤ cls.orderBound ∧
-      cls.model.SameBeforeCeiling W ∧ A.reserve a ≤ cls.reserveBound ∧ A.RepliesAtControls a univ family controls :=
-  cls.selectCappedWithReceipt same cap positive padding padding_nonnegative
-    (fun T before back weight => select T ⟨before, back.trans backstep, weight.trans side⟩) below
-
-#print axioms ScheduledInitialClass.selectCapped
-#print axioms ScheduledInitialClass.selectCappedAtControls
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

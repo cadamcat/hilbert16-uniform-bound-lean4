@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.EliminationCharts.SegmentTaylor
 /-! # The transverse width of a selected nonzero prepared center call -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PreparedCenterLine
@@ -72,7 +60,5 @@ theorem exact_visible_clock (high : 1 < p) (multiple : ∀ e, 1 ≤ e → e ≤ 
     _ ≤ width.value a * (K * |samples (t a)|) := mul_le_mul_of_nonneg_left (paid a) (width.positive a).le
     _ = (K * width.value a) * |samples (t a)| := by ring
     _ ≤ |samples (t a)| := mul_le_of_le_one_left (abs_nonneg _) small.le
-
-#print axioms exact_visible_clock
 
 end Hilbert16.CleanRoom.PreparedCenterLine

@@ -1,13 +1,9 @@
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
 import Hilbert16.MixedLayers.FastLinearNormalization
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.FastSubstitution
 import Hilbert16.MixedLayers.Pending.LiftMul
 import Hilbert16.MixedLayers.Pending.PowAddMonomial
 import Hilbert16.MixedLayers.Pending.SliceLiftMul
 import Hilbert16.MixedLayers.Pending.SliceVcomp
-import Hilbert16.MixedLayers.Pending.VcompC
 /-!
 # Lifting is a ring homomorphism; slices of substitutions
 -/

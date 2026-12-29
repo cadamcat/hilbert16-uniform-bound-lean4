@@ -1,45 +1,8 @@
 import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedRouteGraphMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolvedInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.SolveAnchor
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # Exact hits and scalar readings of scheduled regular graphs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,11 +65,6 @@ theorem eventually_hit (zero : ∀ᶠ a in atTop, ∀ i, (Y (idx i)).value (B.po
     ∀ᶠ a in atTop, (step.scalarMap 0).map (step.regime.point a) = B.point (step.clock a) := by
   filter_upwards [step.hit_of_zero_on_clock, step.strict.tendsto_atTop.eventually zero] with a hit vanish
   exact hit vanish
-
-#print axioms slot_value
-#print axioms equation_zero
-#print axioms hit_of_zero_on_clock
-#print axioms eventually_hit
 
 end JointGrowth.LaterWordsDraft.ScheduledPreparedRegularStep
 
@@ -183,13 +141,6 @@ theorem through_implicit_tail (through : H.Through)
     A.point (H.index (step.clock (s a)))
   rw [tail (s a) (Nat.le_add_left _ _)]
   exact through _
-
-#print axioms graphRecipe_absorb
-#print axioms through_absorb
-#print axioms graphRecipe_subsequence
-#print axioms exactChart
-#print axioms graphRecipe_implicit
-#print axioms through_implicit_tail
 
 end ScheduledPreparedChain
 end Hilbert16.CleanRoom

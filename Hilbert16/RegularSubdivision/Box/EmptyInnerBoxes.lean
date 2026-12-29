@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RegularSubdivision.Box.PreparedInnerSlopeBoxes
 import Hilbert16.RegularSubdivision.Box.PreparedRetentionExclusion
 /-! # Lower-order boxes on empty comparable-slope pieces -/
@@ -39,8 +37,5 @@ theorem exists_lowerOrderBox_of_excluded_retention_reg (F : UniformBoxForm R)
       exact not_bounded_slope_of_zero_or_large_reg (half_pos hα) (hρ x hx)
         ⟨(hbd x hx).1.le, (hbd x hx).2.le⟩
     exact ⟨UniformBoxForm.reorderEmpty_reg F hempty n, rfl, Or.inl rfl⟩
-
-#print axioms UniformBoxForm.reorderEmpty_reg
-#print axioms exists_lowerOrderBox_of_excluded_retention_reg
 
 end Hilbert16.ScalarSubdivision

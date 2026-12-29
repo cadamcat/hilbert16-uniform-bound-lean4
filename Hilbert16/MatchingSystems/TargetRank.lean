@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.WordData.CyclicNext
-import Hilbert16.Blueprint.Matching.WordData.Endpoints
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
 import Hilbert16.Blueprint.Matching.WordData.TargetRegular
-import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
-import Hilbert16.Blueprint.Matching.WordData.WordEndpointPair
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.MatchingSystems.Hyperbolicity
-import Hilbert16.MatchingSystems.LinkVariation
 import Hilbert16.MatchingSystems.WordGeometry
-import Hilbert16.Rotation.Basic
-import Hilbert16.Rotation.PolynomialVariation
 /-!
 # Full row rank of matching words at hyperbolic targets
 
@@ -218,5 +202,3 @@ theorem Hilbert16.Blueprint.Packages.matching_target_rank_proof {d : ℕ}
     (A : Hilbert16.Blueprint.OpenWordAtlas d) : A.TargetRegular := by
   intro V _ j C x hC R
   exact Hilbert16.MatchingSystems.word_target_regular hC R
-
-#print axioms Hilbert16.Blueprint.Packages.matching_target_rank_proof

@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
 import Hilbert16.IndependentDerivatives.SourceControls.LeafTailSide
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Derivative tails whose side needs read only data before the ceiling
 
 The side need of a derivative tail is the largest of the side need of its tail at the tail request, the sum of the side needs of
@@ -37,7 +8,6 @@ the symbols at their requests, and the transition need fixed by the growth shape
 requests which agree before the ceiling, so the derivative tail has a side need before the ceiling when its tail and its symbols do.
 Source: `04-calculus.tex:245–313,356–402,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.IndependentDerivatives
@@ -105,7 +75,5 @@ theorem derivativeSeries_sideBeforeCeiling (hsource : LaterSlotSources C D i hi 
   · exact CoefTail.zero_sideBeforeCeiling
 
 end BandS
-
-#print axioms derivativeSeries_sideBeforeCeiling
 
 end Hilbert16.IndependentDerivatives

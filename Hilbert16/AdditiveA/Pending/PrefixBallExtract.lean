@@ -1,19 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixBallArguments
 import Hilbert16.AdditiveA.Pending.PrefixBallCauchy
 import Hilbert16.AdditiveA.Pending.PrefixBallPointMotion
 import Hilbert16.AdditiveA.Pending.PrefixBallRoomStable
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-!
 # Parameterized extractions of the geometric presentation on small complex balls
 -/

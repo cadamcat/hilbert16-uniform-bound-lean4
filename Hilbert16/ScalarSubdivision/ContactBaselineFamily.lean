@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
 import Hilbert16.ScalarSubdivision.ContactBaselineDomains
 /-! # Compact contact families with separate pole-direction bounds -/
 
@@ -65,9 +59,5 @@ theorem ComplexStrongUnits.exists_full_contact_baseline_family
       (norm_le_pi_norm B (Fin.castAdd (q + q) k)).trans hB)
   · simpa only [Real.norm_eq_abs] using
       (norm_le_pi_norm B (Fin.natAdd n k)).trans hB
-
-#print axioms contactBaselineFamily_isCompact
-#print axioms mem_contactBaselineFamily_iff
-#print axioms ComplexStrongUnits.exists_full_contact_baseline_family
 
 end Hilbert16.ScalarSubdivision

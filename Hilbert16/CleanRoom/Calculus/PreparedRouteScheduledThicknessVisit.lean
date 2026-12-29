@@ -1,74 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRepresents
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixIterated
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebaseFamilies
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSelection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleEquation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleInstances
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessPull
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessSample
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitRecords
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.PrefixSupport
 /-! # Retaining the earlier occurrence after one thickness equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -163,14 +97,5 @@ theorem degree : L.result.n = J.result.n := U.dimension
 
 end Thin
 end Terminal.Visit
-
-#print axioms Terminal.Visit.thin
-#print axioms Terminal.Visit.Thin.grows
-#print axioms Terminal.Visit.Thin.past
-#print axioms Terminal.Visit.Thin.uncut
-#print axioms Terminal.Visit.Thin.graph
-#print axioms Terminal.Visit.Thin.family
-#print axioms Terminal.Visit.Thin.count
-#print axioms Terminal.Visit.Thin.degree
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

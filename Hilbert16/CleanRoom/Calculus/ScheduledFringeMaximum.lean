@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.AbsMax
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeGauge
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalCorrection
-import Hilbert16.Separation.RateDefects
 /-! # A local comparison above a good collar
 
 Apply Cauchy correction to the weighted function on the part
@@ -11,7 +8,6 @@ growth bound on the circular arc pay the boundary of this set.
 Source: `03-separation.tex:337–377,959–1058,1335–1374`,
 `04-calculus.tex:407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -83,7 +79,5 @@ theorem fringeMaximum (nonneg : 0 ≤ K) :
   rw [norm_mul, weight, fringeGauge_center, show c * (1 / 8) = c / 8 by ring] at atPoint
   rw [Real.exp_neg, ← div_eq_mul_inv, le_div_iff₀ (Real.exp_pos _), mul_comm]
   linarith
-
-#print axioms fringeMaximum
 
 end Hilbert16.CleanRoom.Route

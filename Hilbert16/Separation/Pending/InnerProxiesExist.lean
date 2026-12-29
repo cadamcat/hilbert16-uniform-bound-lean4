@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.InnerApproximations
 import Hilbert16.Separation.Pending.InnerCorrections
+import Hilbert16.Separation.Pending.InnerApproximations
 import Hilbert16.Separation.Pending.InnerCoverage
-import Hilbert16.Separation.RootNarrowing
 /-!
 # Holomorphic inner proxies of a coupling
 
@@ -156,5 +145,3 @@ theorem exists_coupled_inner_proxies (G : CoupledFamily A E p ell) (I : InnerPro
         linarith [scaleError.nonnegative z.re]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_coupled_inner_proxies

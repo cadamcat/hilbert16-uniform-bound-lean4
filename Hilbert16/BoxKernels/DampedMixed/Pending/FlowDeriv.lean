@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Preparation.Statements

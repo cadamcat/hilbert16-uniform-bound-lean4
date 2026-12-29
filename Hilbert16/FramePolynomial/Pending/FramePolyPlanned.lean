@@ -1,46 +1,15 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
+import Hilbert16.FramePolynomial.ResponseWindows
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSelectedMembers
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.Pending.CutoffJetAgreement
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint
 import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
 import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.ResponseWindows
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.RequestRooms.AngularRooms
 /-!
 # Planned estimates of the frame polynomial core
 
@@ -330,8 +299,6 @@ theorem frameTestsRetype_admitted {C : PacketCore Tag F n b} {S Q : PacketReques
   intro i
   exact congrArg (frameTestRetype (S := S) (Q := Q)) (earlier.reads i)
 
-#print axioms frameTestsRetype_admitted
-
 /-- A flag evaluation of the polynomial core read as a flag evaluation of the base core on the retyped test:
 the polynomial core keeps the base backgrounds, logarithms and first band, and its context cutoff
 injection recovers the base cutoff rules. -/
@@ -355,37 +322,6 @@ private def liftedReinput {Tg : Type} {d : ℕ} {g : LiftedFunction Tg d} {D : S
     {I I' : ℂ → ComplexSpace d} (h : I = I') (E : LiftedEvaluation g D I) :
     LiftedEvaluation g D I' :=
   h ▸ E
-
-private theorem liftedReinput_lift {Tg : Type} {d : ℕ} {g : LiftedFunction Tg d} {D : Set ℂ}
-    {I I' : ℂ → ComplexSpace d} (h : I = I') (E : LiftedEvaluation g D I) :
-    (liftedReinput h E).lift = E.lift := by
-  subst h
-  rfl
-
-/-- `SameInputs` is transitive (its clauses are equalities of path data and ordinary values). -/
-private theorem sameInputsTrans {R R' R'' : PacketRequest m n k b}
-    {T : PacketTest F n b R} {U : PacketTest F n b R'} {V : PacketTest F n b R''}
-    (h₁ : T.SameInputs U) (h₂ : U.SameInputs V) : T.SameInputs V := by
-  obtain ⟨a₁, a₂, a₃, a₄, a₅, a₆⟩ := h₁
-  obtain ⟨b₁, b₂, b₃, b₄, b₅, b₆⟩ := h₂
-  exact ⟨a₁.trans b₁, a₂.trans b₂, a₃.trans b₃, a₄.trans b₄, a₅.trans b₅, a₆.trans b₆⟩
-
-/-- Two evaluations of one lifted function with the same lift and the same input agree on their jets on
-their common domain (the standard jet agreement of lifted evaluations, through the representatives). -/
-private theorem frameLiftedJetAgree {Tg : Type} {d : ℕ} {g : LiftedFunction Tg d}
-    {D₁ D₂ : Set ℂ} {I₁ I₂ : ℂ → ComplexSpace d}
-    (E₁ : LiftedEvaluation g D₁ I₁) (E₂ : LiftedEvaluation g D₂ I₂)
-    (hL : E₁.lift = E₂.lift) (hI : I₁ = I₂) (z : ℂ) (hz₁ : z ∈ D₁) (hz₂ : z ∈ D₂)
-    (word : List (ComplexDerivativeSlot d)) :
-    E₁.jet word z = E₂.jet word z := by
-  subst hI
-  obtain ⟨W, s, _, hzW, htag, hlocal⟩ := E₁.locally_represented z hz₁
-  let hr : RepresentativeAt g E₁.lift (I₁ z) := ⟨s, (hlocal z ⟨hzW, hz₁⟩).1, htag⟩
-  let hr2 : RepresentativeAt g E₂.lift (I₁ z) := ⟨s, (hlocal z ⟨hzW, hz₁⟩).1, htag.trans hL⟩
-  let hr2' : RepresentativeAt g E₁.lift (I₁ z) := ⟨s, (hlocal z ⟨hzW, hz₁⟩).1, htag⟩
-  have e1 := Hilbert16.PacketCalculus.evaluation_jet_at_representative E₁ hz₁ hr word
-  have e2 := Hilbert16.PacketCalculus.evaluation_jet_at_representative E₂ hz₂ hr2 word
-  exact e1.trans ((Hilbert16.PacketCalculus.representative_jet_eq g hr hr2' word).trans e2.symm)
 
 /-- The rooms the frame polynomial data asks of a family on its plan: the context's rooms of the family read at
 the base request (the family handed to the context's planned response and seeds).

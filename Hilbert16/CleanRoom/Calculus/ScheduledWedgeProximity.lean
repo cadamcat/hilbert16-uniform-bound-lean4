@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGlue
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSeams
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.Pending.StateGlueLocal
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # Proximity of the glued function to the selected piece
 
 A point below the good contour is either on the incoming collar,
@@ -21,7 +10,6 @@ agree as germs of the central jet.
 Source: `03-separation.tex:115–147,270–294,1197–1209`,
 `04-calculus.tex:95–109,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -105,9 +93,5 @@ theorem JetWeight.gluedAxis (W : JetWeight F p) (σ : StateSeams T H p) (E : Pac
     (E.domain_open false _).mem_nhds (read false)] with v h h'
   unfold error jetError
   rw [rootJet_eq E C.firstBand_zero h h' w]
-
-#print axioms glueProximity
-#print axioms realRootPiece
-#print axioms JetWeight.gluedAxis
 
 end Hilbert16.CleanRoom.Route

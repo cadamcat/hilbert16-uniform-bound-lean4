@@ -74,15 +74,4 @@ def explicitArgumentGraph {n q : ℕ} (U : Set (Space n)) (hU : IsOpen U)
       simpa [explicitArgumentEquation, firstBlock_append, lastBlock_append] using hzero
     exact sub_eq_zero.mp hval
 
-/-- An analytic branch on an open base is the branch of a regular graph. -/
-theorem explicit_argument_graph {n q : ℕ} (U : Set (Space n)) (hU : IsOpen U)
-    (branch : Space n → Space q) (hbranch : AnalyticOnNhd ℝ branch U) :
-    ∃ G : RegularGraph n q, G.base = U ∧ ∀ x ∈ U, G.branch x = branch x :=
-  ⟨explicitArgumentGraph U hU branch hbranch, rfl, fun _ _ => rfl⟩
-
-#print axioms firstBlock_append
-#print axioms lastBlock_append
-#print axioms explicitArgumentGraph
-#print axioms explicit_argument_graph
-
 end Hilbert16.BoxKernels

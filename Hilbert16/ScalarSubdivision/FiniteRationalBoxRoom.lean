@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.BoundedStateBinCenters
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
 import Hilbert16.ScalarSubdivision.RecenteredRationalDisks
 import Hilbert16.ScalarSubdivision.RecenteredUniformBoxes
-import Hilbert16.ScalarSubdivision.StateBins
 /-! # Finite physical rational boxes with uniform extra state room -/
 
 noncomputable section
@@ -66,7 +57,5 @@ theorem RationalDiskData.finite_inner_room_subdivision (D : RationalDiskData R �
       linarith [centeredStateBinPiece_state_small P (c k) (μ / 16) hx]
     · exact fun U hU hR => R.centeredBin_definable hU hR _ _
     · exact fun hN x hx => R.centeredBin_numerator_ne hN _ _ hx
-
-#print axioms RationalDiskData.finite_inner_room_subdivision
 
 end Hilbert16.ScalarSubdivision

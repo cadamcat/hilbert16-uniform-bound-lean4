@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledProjectedLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledProjectedLine
 /-! # Displacement when the last physical coordinate agrees -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -55,7 +45,5 @@ theorem scheduled_physical_dist (pass : g.Passive)
     rw [X.free_input x hx, X.free_input y hy]
     exact dist_le_pi_dist _ _ _
 
-
-#print axioms scheduled_physical_dist
 
 end Hilbert16.CleanRoom.Route

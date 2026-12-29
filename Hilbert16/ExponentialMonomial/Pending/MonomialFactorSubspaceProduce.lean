@@ -1,27 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorDemandSourceGrowth
 import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorLabelGrowth
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Subspace anchor production at the fixed factor demand -/
 
 noncomputable section
@@ -139,7 +118,5 @@ theorem monomialSubspaceProduce_factorDemand (C : PacketCore Tag F n b)
         (displayedMergeRequest_refines_left F C γ scaleCoeff scaleRep (history q).request
           (D.availability.state (history q).baseHistory).request (history q).source_refines).1)
       ((hh q).2.2.2.2 _ (hDemand hL))
-
-#print axioms monomialSubspaceProduce_factorDemand
 
 end Hilbert16.ExponentialMonomial

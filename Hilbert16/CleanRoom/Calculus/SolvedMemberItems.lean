@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.SeriesCore
 import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
 import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
 /-! # The old items of a solved member
 
 The old items of a new member are fixed before its items: those which pay its joins, with the old items which the nodes read for them,
@@ -28,7 +13,6 @@ a use the items which cover its label. The old items of finitely many items of t
 contain the labels which the nodes of its bands read.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306,494–537,1009–1093`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -184,9 +168,6 @@ theorem cover_back {c Wi : PacketRequest m n k b} {y : Bool × PacketLabel m}
         exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨a, sourceTerms_subset_ceil _ _ _ _ _ (Finset.mem_toList.mp ha), rfl⟩)
       · obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hy
         exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨a, sourceTerms_subset_ceil _ _ _ _ _ (Finset.mem_toList.mp ha), rfl⟩)
-
-#print axioms cover_main
-#print axioms cover_back
 
 end Core
 

@@ -1,10 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.Pending.BoundsTransfer
 /-!
 # Label growth for agreeing evaluations
@@ -69,7 +63,5 @@ theorem PacketLabelGrowth.transferAgreement {Q : PacketCore Tag F n b}
     exact hG.background_raw_side i sign j α l hα word hw z
       ((A.test i).ownerRegion_weaken_mono hW hS hB.le sign j .fringe hz)
       (hwin i _ hr) (background i hd)
-
-#print axioms PacketLabelGrowth.transferAgreement
 
 end Hilbert16.PacketCalculus

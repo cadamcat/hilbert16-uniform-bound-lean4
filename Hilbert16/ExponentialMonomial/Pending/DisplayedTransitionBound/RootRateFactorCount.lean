@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ActiveRateFactorCount
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ActiveRateOccurrence
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CountedPositiveArgument
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ExponentialPowerOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RootRateArgument
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CountedPositiveArgument
 /-! # Retained source counts for the root rate exponential -/
 
 noncomputable section

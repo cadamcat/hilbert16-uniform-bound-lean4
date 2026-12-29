@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphJets
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.GraphValueJets
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitBranchPartials
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitDerivativeGraph
 /-! # Complete old kernel jets from an actual finite implicit transfer identity -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint

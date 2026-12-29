@@ -1,10 +1,5 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.AdditiveB.Residual
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Residual
 
 /-!
 # `additive_b_residual_transformation`

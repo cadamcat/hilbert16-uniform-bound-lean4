@@ -1,16 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.StepFlow
 import Hilbert16.TerminalAnnuli.StepSolve
 /-!
 # A mixed passage as a composition of short steps
@@ -237,9 +227,5 @@ theorem transfer_eq_stepIter (M : MixedRoom S) (B : StepBox S) (N : ℕ) (hN : 0
     M.kernel.transfer x = stepIter B N x N := by
   have hNr : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   rw [stepIter_eq M B N hN x hx hbig N le_rfl, div_self hNr, M.kernel_transfer]
-
-#print axioms linField_stepPt
-#print axioms stepPt_small
-#print axioms transfer_eq_stepIter
 
 end Hilbert16.TerminalAnnuli

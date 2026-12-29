@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAnalytic
-import Hilbert16.MixedLayers.Rooms
 /-! # Fixed coefficient margins and polynomial clock perturbations -/
 
 noncomputable section

@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.ComplexCorrectionPackage
-import Hilbert16.Separation.Continuity
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.NonnegativeScale
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.WeightedCorrection
-import Hilbert16.Separation.WeightedDefects
-import Hilbert16.Separation.WeightedHeights
+import Hilbert16.Separation.DomainArea
 /-!
 The finite area of the entire angular domain turns the weighted source
 height into a common Cauchy correction bound. The bound is independent
@@ -202,7 +184,3 @@ theorem exists_safe_left_finite_area_correction (Q : CoupledQuantitativeControl 
       _ ≤ K * Real.exp s := mul_le_mul_of_nonneg_right hconstant (Real.exp_pos _).le
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_coupledWeightedSource_le_height_on_safe_cut
-#print axioms Hilbert16.Separation.integrable_coupledWeightedSource_of_finite_area
-#print axioms Hilbert16.Separation.exists_safe_left_finite_area_correction

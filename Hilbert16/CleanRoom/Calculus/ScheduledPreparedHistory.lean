@@ -1,48 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
 import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrictRefl
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawPullback
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.LocalElimination.TestLaws
 /-! # Reached products in a scheduled packet calculation -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 noncomputable section
@@ -64,7 +25,6 @@ def ScheduledPreparedRawLibrary (graph : LiftedImplicitGraph S R₀ branch)
     ScheduledPreparedRecorded (Z 0) Z ∧ SharedFrame Z ∧
       (∀ i, PulledSlot graph (raw i) (Z i)) ∧ WideFrame (Z 0)
 
-
 open Hilbert16.LocalElimination
 
 namespace ScheduledPreparedRawLibrary
@@ -72,37 +32,6 @@ namespace ScheduledPreparedRawLibrary
 variable {Gx : LiftedImplicitGraph S R₀ branch}
   {old : Fin (d + 1 + w) → RealPacketField Tag F (n + q) (Fin.append b u)}
   (h : ScheduledPreparedRawLibrary Gx old)
-
-def cores : Fin (d + 1 + w) → PacketCore Gx.Lift F n b := h.choose
-
-theorem recorded : ScheduledPreparedRecorded (h.cores 0) h.cores :=
-  h.choose_spec.1
-
-theorem complex (i : Fin (d + 1 + w)) : ComplexDatumLaw (h.cores i) :=
-  h.recorded.complex i
-
-/-- The selected context retains the wide frame of the evaluated cut. -/
-theorem frame : WideFrame (h.cores 0) := h.choose_spec.2.2.2
-
-theorem pulled (i : Fin (d + 1 + w)) : Stage.PulledSlot Gx (old i) (h.cores i) :=
-  h.choose_spec.2.2.1 i
-
-/-- The selected cores realize the pulled fields of the evaluated list.
-Source: `04-calculus.tex:197–241,943–953,1068–1105`. -/
-def slots (i : Fin (d + w + 1)) : RealPacketField Gx.Lift F n b :=
-  let j := (Stage.RawLibrary.index d w).symm i
-  realize (h.cores j) (h.complex j) (fun x hx => by
-    rw [((h.pulled j).real x hx).2.1, Complex.ofReal_im])
-
-theorem read (i : Fin (d + 1 + w)) (x : Space (n + k))
-    (hx : x ∈ (h.slots (Stage.RawLibrary.index d w i)).core.realDomain) :
-    (h.slots (Stage.RawLibrary.index d w i)).value x =
-      (old i).value (realOrdinaryGraphInput x (branch.value x)) := by
-  unfold slots at hx ⊢
-  simp only [Equiv.symm_apply_apply] at hx ⊢
-  exact (congrArg Complex.re ((h.pulled i).real x hx).2.1).trans (Complex.ofReal_re _)
-
-#print axioms read
 
 end ScheduledPreparedRawLibrary
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -195,8 +124,6 @@ theorem solverReady (H : ScheduledPreparedChain source free Y B) : Stage.SolverR
   | implicit _ _ _ _ step _ => exact step.ready
   | adjust _ _ _ _ _ ih => exact ih
   | subsequence _ _ _ ih => exact ih
-
-#print axioms solverReady
 
 end ScheduledPreparedChain
 

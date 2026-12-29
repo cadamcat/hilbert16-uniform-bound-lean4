@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
 import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Pending.TerminalValueClosure
 import Hilbert16.Separation.TerminalComparisonPackage
 /-! # Short terminal windows in the last logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.ControlledTerminalFamily
@@ -128,8 +118,5 @@ theorem shortWindow_endDistances {r : ℝ} (r0 : 0 < r) (r1 : r ≤ 1) :
     exact read z hz w hw (by linarith)
   · filter_upwards [sides] with q read z hz right w hw middle
     exact read w hw z hz (by linarith)
-
-#print axioms shortWindow_frontier
-#print axioms shortWindow_endDistances
 
 end Hilbert16.Blueprint.ControlledTerminalFamily

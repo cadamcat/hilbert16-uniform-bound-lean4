@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamWidth
 import Hilbert16.Separation.StateSeams
+import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamWidth
 /-! # The prepared cutoff on the literal graph state's seams -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,7 +47,5 @@ def graphPreparedStateSeams (T : PacketTest F n b R) (H : RateThreshold m) (p : 
     have width : w j z.re ≤ (T.geometry.room sign j).collarWidth z.re :=
       T.geometry.collar_width_lower sign j z.re inside.1.1
     linarith
-
-#print axioms graphPreparedStateSeams
 
 end Hilbert16.CleanRoom

@@ -1,25 +1,8 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundAtlas
-import Hilbert16.OwningSymbols.BackgroundEval
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
 import Hilbert16.OwningSymbols.Pending.BackgroundLabelBounds
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
 /-! # Original sources for a background tail
 
 Source: 03-separation.tex:91–205; 04-calculus.tex:101–158,403–489.

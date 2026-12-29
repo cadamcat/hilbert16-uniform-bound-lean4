@@ -1,9 +1,4 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.Flows.PeriodicCurve
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 
 /-!
 # `periodic_curve`

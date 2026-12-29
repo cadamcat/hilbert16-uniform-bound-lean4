@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Gevrey series truncated by a doubly exponential step

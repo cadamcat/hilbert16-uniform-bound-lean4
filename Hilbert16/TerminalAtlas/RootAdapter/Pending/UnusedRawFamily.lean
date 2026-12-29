@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.VerticalPhase
 import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryArithmetic
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Raw families which do not use a node
 
 At an unused node the raw function of a label is the raw function of its zero
@@ -30,7 +11,6 @@ the germ of the zero child's coefficient. These clauses pass through the finite
 sums and products of the packet calculus.
 Source: `04-calculus.tex:95–109,245–313,1109–1113,1133–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PacketCalculus
@@ -407,8 +387,5 @@ theorem polyOrdinaryTerminalCore_unused (A : PacketTuple C s)
         Λ.value (ordinaryProjection x)
     rw [parent]
     exact read
-
-#print axioms polyRawFamily_unused
-#print axioms polyOrdinaryTerminalCore_unused
 
 end Hilbert16.PacketCalculus

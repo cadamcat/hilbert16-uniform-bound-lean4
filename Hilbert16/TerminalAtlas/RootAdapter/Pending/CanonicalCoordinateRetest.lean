@@ -1,41 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CanonicalLeaves
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.StartComparison
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
 import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Values
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.TransitionAlgebra
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveMonomialTerminal
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # Retesting the ordinary coordinate of a chart recipe -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -112,7 +86,5 @@ theorem rebuild_coordinateAtom (oldField : RealPacketField (FlagLift F) F n b)
     change (x (Fin.castAdd S.freeCount (S.retainedOrdinary i)) : ℂ) =
       ((project (𝕜 := ℝ) S free x (Fin.castAdd k i) : ℝ) : ℂ)
     rw [project, Fin.append_left]
-
-#print axioms rebuild_coordinateAtom
 
 end Hilbert16.CleanRoom.Refinement

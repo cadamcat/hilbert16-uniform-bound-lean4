@@ -75,6 +75,4 @@ theorem analytic_state_coordinate_inverse (f : (Fin n → 𝕜) → 𝕜)
   have hcoord := congrFun hy k
   simpa [replaceState, Function.update_of_ne hk] using hcoord
 
-#print axioms analytic_state_coordinate_inverse
-
 end Hilbert16.TerminalModels

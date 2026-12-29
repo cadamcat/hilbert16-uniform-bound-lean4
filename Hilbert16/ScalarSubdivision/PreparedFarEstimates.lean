@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.FarNumerator
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
 import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRadiusRegularity
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RadiusList
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.FarNumerator
 /-! # Uniform far ratios and dominant terms on prepared physical pieces -/
 
 noncomputable section
@@ -92,8 +73,5 @@ theorem PreparedPoleBand.far_numerator_dominant (E : PreparedPoleBand f F j i ea
       idx (clockBasePoint P x) :=
     Real.rpow_pos_of_pos (abs_pos.mpr (div_ne_zero hl hr)) _
   exact hb c H hHK b x hx hu idx hρ
-
-#print axioms PreparedPoleBand.far_radius_ratios
-#print axioms PreparedPoleBand.far_numerator_dominant
 
 end Hilbert16.ScalarSubdivision

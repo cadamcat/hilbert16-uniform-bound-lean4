@@ -1,9 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.FlagPaths.AffineSum
 /-! # Uniform exponential bounds on a leading link -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -99,8 +97,5 @@ theorem initialPath_leading_link_bounds_exists {m k : ℕ} (F : FlagSignature m 
     initialPath_leading_link_later_bounds_exists F M backgroundCap
   exact ⟨a, b, floor, positive, nonnegative, fun P u late references gaps background i j lead =>
     links P u late i j lead (references j) (gaps j) (background i)⟩
-
-#print axioms initialPath_leading_link_later_bounds_exists
-#print axioms initialPath_leading_link_bounds_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.Blueprint.SourceControlledBounds
 import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 import Hilbert16.Blueprint.FlagCalculus.ReindexedTests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSameGeometry
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSameGeometry
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketDesign.Bridge
 import Hilbert16.RootTargets.RootJoint
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootSupply
 namespace Hilbert16.Blueprint
 
 /-- The root request already fixes the backstep. Restrict its original

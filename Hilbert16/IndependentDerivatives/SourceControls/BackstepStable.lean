@@ -1,20 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.OwningSymbols.Band
 /-! # Extending the backward interval of a fixed packet formula
 
 Source: 03-separation.tex:91–112,1380–1392 and 04-calculus.tex:46–77,95–109,291–313.
@@ -103,30 +89,5 @@ theorem tail_demand_withBackstep {T : PacketTailCore C D p π g} (stable : TailB
   rw [stable.demand R h W.backstep hc h]
   obtain ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,_,h12,h13,h14⟩ := hw
   exact ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,le_rfl,h12,h13,h14⟩
-
-/-- The two evaluations use the same packet lift at every label.
-Source: 04-calculus.tex:95–109,223–241. -/
-theorem tail_label_lifts {W S S' : PacketRequest m n k b} {V : PacketAtlas Tag F n b}
-    {U : PacketTest F n b W} {E : PacketEvaluation C U}
-    (L : TailEvalOn S V E) (L' : TailEvalOn S' V E) (sign : Bool) (α : PacketLabel m) :
-    (L.raw sign α).lift = (L'.raw sign α).lift := by
-  rcases α with ⟨j, a⟩
-  induction j using Fin.lastCases with
-  | last => exact (L.terminal_lift sign a).trans (L'.terminal_lift sign a).symm
-  | cast j => exact (L.lift sign j a).trans (L'.lift sign j a).symm
-
-/-- Equal selected domains give equality of every jet on the domain.
-Source: 04-calculus.tex:95–109,223–241,356–402. -/
-theorem tail_label_jets {W S S' : PacketRequest m n k b} {V : PacketAtlas Tag F n b}
-    {U : PacketTest F n b W} {E : PacketEvaluation C U}
-    (L : TailEvalOn S V E) (L' : TailEvalOn S' V E) (hd : L.domain = L'.domain)
-    (sign : Bool) (α : PacketLabel m) (word : List (ComplexDerivativeSlot (n + k)))
-    (z : ℂ) (hz : z ∈ L.domain sign α) :
-    (L.raw sign α).jet word z = (L'.raw sign α).jet word z := by
-  have hz' : z ∈ L'.domain sign α := hd ▸ hz
-  obtain ⟨W₀, r, _, h₀, hr, hloc⟩ := (L.raw sign α).locally_represented z hz
-  exact ((hloc z ⟨h₀, hz⟩).2 word).trans
-    (evaluation_jet_at_representative (L'.raw sign α) hz'
-      ⟨r, (hloc z ⟨h₀, hz⟩).1, hr.trans (tail_label_lifts L L' sign α)⟩ word).symm
 
 end Hilbert16.IndependentDerivatives

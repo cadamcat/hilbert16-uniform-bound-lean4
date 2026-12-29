@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.PacketCalculus.OutputEstimatesPendingRooms
 /-! # Forward evaluation of an analytic function of the ordinary coordinates
 
 A request is prepared as for an ordinary coordinate, with its ordinary room cut to the ball of the radius of the
@@ -23,7 +9,6 @@ lifts, backgrounds, logarithms, background raws and cutoffs; the raw domains are
 raw jets are those of the function of the ordinary part (`OrdinaryAnalytic.Datum.evaluation`).
 Source: `04-calculus.tex:46–77,93–127,210–285`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -209,9 +194,5 @@ def evaluate (R : PacketRequest m n k b) (T : PacketTest F n b (L.prepare R)) (E
   L.evaluation K inside (L.prepare_refines R) (L.prepare_larger R) E
 
 end Datum
-
-#print axioms Datum.prepare_growthExtension
-#print axioms Datum.evaluation
-#print axioms Datum.overlayEvaluate_coverage
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

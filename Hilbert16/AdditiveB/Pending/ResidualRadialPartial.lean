@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialArguments
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfiles
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The residual slow partial sums on the radial interval -/
 
 noncomputable section

@@ -1,39 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
 import Hilbert16.BoxKernels.PowerNozero.CatalogFacts
-import Hilbert16.BoxKernels.PowerNozero.CatalogParts
-import Hilbert16.BoxKernels.PowerNozero.ClockActual
-import Hilbert16.BoxKernels.PowerNozero.ClockCover
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.ClockPath
-import Hilbert16.BoxKernels.PowerNozero.ClockSet
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.LongPres
-import Hilbert16.BoxKernels.PowerNozero.LongSubarc
-import Hilbert16.BoxKernels.PowerNozero.LongSys
-import Hilbert16.BoxKernels.PowerNozero.MainPath
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.PowerNozero.ShortSubarc
-import Hilbert16.BoxKernels.PowerNozero.ShortSys
-import Hilbert16.BoxKernels.PowerNozero.SpecCover
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.CatalogPack
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # The finite terminal catalog of a nozero box with nonzero time exponent
 
@@ -124,8 +92,6 @@ theorem short_cover (inc0 : ℝ) (C : ClockFlowData N.profiles.count N.factor.or
     rw [hCμ]; rfl
   exact short_terminal_subarc L0 i j N hlam C hCf hCl hμ (op b) (hopv b) V hV curve start finish h
     hbase
-
-#print axioms short_cover
 
 /-- The long letter data of an orientation, a library room and two operations. -/
 def longDataOf (C : ClockFlowData N.profiles.count N.factor.ordinaryCount) (Δ : ℝ) {nops : ℕ}
@@ -393,8 +359,6 @@ theorem long_cover (inc0 : ℝ) (C : ClockFlowData N.profiles.count N.factor.ord
   exact long_terminal_subarc L0 i j N hlam G hfit (LF.thr_pos q σb) (LF.lib q σb) V hV curve start
     finish h hbase
 
-#print axioms long_cover
-
 include L0 in
 /-- A box with nonzero time exponent, a literal chart presentation and a small
 bound on the increment of the power clock `B τ^λ` along every actual subarc has
@@ -487,8 +451,6 @@ theorem power_increment_catalog_core (hε : 0 < ε) (hlam : N.clockPower ≠ 0)
     refine ⟨i, j, σb, ?_, q, bF, bB, rfl⟩
     cases σb <;> simp
 
-#print axioms power_increment_catalog_core
-
 include hm hcen L0 in
 /-- A nozero box with nonzero time exponent, small tolerance and a literal chart
 presentation has a finite terminal catalog. -/
@@ -506,7 +468,5 @@ theorem nozero_power_catalog_core (hε : 0 < ε) (hlam : N.clockPower ≠ 0)
   · intro V curve start finish h t₁ h₁ t₂ h₂
     exact nozero_clock_increment N hlam V h.degree curve start finish (fun s _ => h.solution s)
       h.admissible hm center hcen h₁ h₂
-
-#print axioms nozero_power_catalog_core
 
 end Hilbert16.BoxKernels

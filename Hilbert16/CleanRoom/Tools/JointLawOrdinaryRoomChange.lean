@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
 /-! # The same selected tests in a fitted ordinary room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -148,16 +141,5 @@ abbrev flagOnOrdinaryRoom (A : ControlledPacketTests F b R ι) (O : OrdinaryRoom
 abbrev evaluationOnOrdinaryRoom (A : ControlledPacketTests F b R ι) (O : OrdinaryRoom n b)
     (range : PacketFamilyOrdinaryRange A O) (i : ι) (eval : PacketEvaluation C (A.test i)) :=
   evaluationOnOrdinaryRoomWithJoins A O R.retainedJoins range i eval
-
-#print axioms PacketRequest.Refines.onOrdinaryRoom
-#print axioms packetFamilyOnOrdinaryRoomWithGeometry
-#print axioms PacketFamilyJoinCeilings.on_response
-#print axioms packetFamilyOnOrdinaryRoomWithJoins
-#print axioms flagOnOrdinaryRoomWithJoins
-#print axioms evaluationOnOrdinaryRoomWithJoins
-#print axioms packetFamilyOnOrdinaryRoom
-#print axioms PacketFamilyOrdinaryRange.on_response
-#print axioms flagOnOrdinaryRoom
-#print axioms evaluationOnOrdinaryRoom
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,47 +1,11 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPast
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPhysical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixEquation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationBounds.TaylorAtoms
-import Hilbert16.Retest.PrefixSupport
 /-! # The last vanishing derivative on the two physical inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -113,9 +77,5 @@ theorem at_actual :
     old.eventually h] with y hy heads values
   exact (read_front V _ values.original).symm.trans ((values.value V.widthSlot).symm.trans
     ((heads.1 _).symm.trans (L.equation y hy)))
-
-#print axioms read_front
-#print axioms at_center
-#print axioms at_actual
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

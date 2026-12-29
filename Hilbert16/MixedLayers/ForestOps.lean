@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Forests
-import Hilbert16.MixedLayers.Pending.ForestInsertValid
 import Hilbert16.MixedLayers.Pending.ForestRemoveValid
+import Hilbert16.MixedLayers.Pending.ForestInsertValid
 /-!
 # Insertion and removal of the latest event
 -/

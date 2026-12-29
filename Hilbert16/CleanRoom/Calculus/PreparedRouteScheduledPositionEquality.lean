@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPositionNumber
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Uniqueness of a position from the length of its prefix -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -35,8 +27,6 @@ theorem determined (member : r ∈ E.path) {q : ScheduledPreparedPosition source
     (length.trans (Route.ScheduledPositions.index (E := E) hj))
   subst j
   exact Option.some.inj (hi.symm.trans hj)
-
-#print axioms determined
 
 end ScheduledPreparedPosition
 end Hilbert16.CleanRoom

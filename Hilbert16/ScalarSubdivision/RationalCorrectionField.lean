@@ -1,11 +1,8 @@
 import Mathlib.Analysis.Analytic.ChangeOrigin
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RationalCorrectionArguments
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
 import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
+import Hilbert16.ScalarSubdivision.RationalCorrectionArguments
 /-! # Bounded holomorphic rational corrections in independent arguments -/
 
 noncomputable section
@@ -109,10 +106,5 @@ theorem exists_rationalCorrectionField (E : RealComplexStrongUnits U)
   change (rationalCorrectionFunction E C (complexify x)).im = 0
   have h := congrArg Complex.im (rationalCorrectionFunction_real E C x hx.2.1)
   simpa only [Complex.ofReal_im] using h
-
-#print axioms rationalCorrectionFunction_normalized
-#print axioms rationalCorrectionFunction_real
-#print axioms rationalCorrectionFunction_analyticAt
-#print axioms exists_rationalCorrectionField
 
 end Hilbert16.ScalarSubdivision

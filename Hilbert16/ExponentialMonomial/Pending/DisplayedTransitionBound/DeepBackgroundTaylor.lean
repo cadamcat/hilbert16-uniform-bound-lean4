@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.AtlasChildSeries
 import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundIncrementBounds
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepBackgroundIncrementUniform
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.MasterChildRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
 import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderOrder
-import Hilbert16.ExponentialMonomial.Pending.MixedExponentialRemainderWord
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
 /-! # Taylor approximation of exponential deep background increments -/
 
 noncomputable section

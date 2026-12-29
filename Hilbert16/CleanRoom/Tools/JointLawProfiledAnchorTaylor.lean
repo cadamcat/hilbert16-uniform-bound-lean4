@@ -1,19 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SmallJetWindows
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.CertifiedSourceCutRebase
+import Hilbert16.OrdinaryPacketPackages.Affine.Differentiated
+import Hilbert16.OrdinaryPacketPackages.Pending.ProfiledRoomGrowth
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorGerms
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ProjectedRoom
+import Hilbert16.Blueprint.SmallJetWindows
 import Hilbert16.OrdinaryPacketPackages.Pending.ProfiledOrdinaryFamily
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.RebaseDomainsClause
 /-! # Taylor estimates for the actual profiled anchor tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -242,7 +236,5 @@ theorem profiledAnchor_ordinaryTaylor (I : IndependentAnchorTests T names) (prof
       _ ≤ M * (P₀ * |v| ^ (R.taylorOrder + 1)) := mul_le_mul (size q j) compare (norm_nonneg _) nonneg
       _ = (M * P₀) * |v| ^ (R.taylorOrder + 1) := by rw [mul_assoc]
       _ ≤ _ := mul_le_mul_of_nonneg_right budget (pow_nonneg (abs_nonneg v) _)
-
-#print axioms profiledAnchor_ordinaryTaylor
 
 end Hilbert16.CleanRoom.JointGrowth

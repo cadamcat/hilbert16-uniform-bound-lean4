@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointLaw
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
 /-! # Exact retained history joins of a selected finite plan -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3000000
 noncomputable section
 

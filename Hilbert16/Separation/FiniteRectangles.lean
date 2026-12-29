@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
 import Hilbert16.Separation.RectangleFrontier
 /-!
 Finite real columns bound the actual rectangle pullback and give compact
@@ -112,8 +104,3 @@ theorem exists_dependent_finite_rectangle_geometry (B : CoupledProxyFamily G)
   · exact Or.inr (Or.inr hedge)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_norm_le_of_re_le
-#print axioms Hilbert16.Separation.isBounded_precedingTubeRectangle
-#print axioms Hilbert16.Separation.isCompact_closure_precedingTubeRectangle_component
-#print axioms Hilbert16.Separation.exists_dependent_finite_rectangle_geometry

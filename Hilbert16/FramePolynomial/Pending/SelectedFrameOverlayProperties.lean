@@ -1,24 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Plan
 import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.Blueprint.FrameOverlay
+import Hilbert16.FramePolynomial.Plan
 /-!
 # Certificates and ordinary profiles on a frame overlay
 
 Source: 03-separation.tex:91–112,1335–1354; 04-calculus.tex:34–77,704–790.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial

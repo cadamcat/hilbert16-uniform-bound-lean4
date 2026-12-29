@@ -1,32 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
+import Hilbert16.CleanRoom.Calculus.RealBackstep
 import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FirstBandResidual
-import Hilbert16.CleanRoom.Calculus.HolomorphicRealRoot
-import Hilbert16.CleanRoom.Calculus.OldTubeEquation
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RealPathInput
-import Hilbert16.CleanRoom.Calculus.VerticalAnalyticTaylor
-import Hilbert16.DifferentialClearing.TaylorResidual
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The first equations of a square at a real point of its branch
 
 At the determination of the real chart the first equations of a square have a holomorphic root near every real
@@ -34,7 +11,6 @@ point of the branch. Along a vertical line the Taylor polynomial of the branch t
 axis to its order.
 Source: `04-calculus.tex:93–109,233–241,675–687,825–839,856–887,905–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -266,8 +242,5 @@ theorem firstBand_start {S : CoreSquare P} (rooms : ∀ c, S.context.realDomain 
   change residualCurveJet a (K ∘ g) 0 = 0
   rw [residualCurveJet, ← iteratedDeriv_eq_iterate, ← transfer, zero.iteratedDeriv_eq a]
   simp
-
-#print axioms firstBand_realRoot
-#print axioms firstBand_start
 
 end Hilbert16.CleanRoom.CoreSquare

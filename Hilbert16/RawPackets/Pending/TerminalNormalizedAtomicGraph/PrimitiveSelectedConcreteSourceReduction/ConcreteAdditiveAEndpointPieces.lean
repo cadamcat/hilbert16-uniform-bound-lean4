@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteParameters
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointLargeCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointOrdinaryResidualArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointParameterBox
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieceControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieces
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointStateArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAEndpointComplete
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalModels.StableCoordinates
 /-! # Concrete residual plans on the large endpoint pieces
 
 A finite piece is an ordinary operation. A large piece is the same residual
@@ -34,7 +8,6 @@ Source: 10-terminal.tex:890–945; 11-counting.tex:724–778,838–871;
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -86,13 +59,5 @@ theorem additiveA_endpoint_pieces_with_sources (C : AdditiveACertificate K S) (A
       · exact htail
   choose P hP using h
   exact ⟨P, fun right => (hP right).1, fun right => (hP right).2⟩
-
-theorem additiveA_endpoint_concrete_pieces :
-    type_of% (@additiveA_endpoint_pieces_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)) :=
-  @additiveA_endpoint_pieces_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)
-
-theorem additiveA_endpoint_forward_pieces :
-    type_of% (@additiveA_endpoint_pieces_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)) :=
-  @additiveA_endpoint_pieces_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)
 
 end Hilbert16.RawPackets

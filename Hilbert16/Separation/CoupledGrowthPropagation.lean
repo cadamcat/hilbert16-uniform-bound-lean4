@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.CoupledGrowth.Top.ProxyClosure
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.ForwardDomains
 import Hilbert16.Separation.InnerGrowth
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.Pending.RootCoupledGrowth
-import Hilbert16.Separation.ProxyGrowth
 /-!
 Propagation of the coupled growth bound `log⁺|G| ≤ C Re Z_p + C D_{p-1}`
 through the isolated inner joins, with the side and safe-column
@@ -194,34 +175,4 @@ safe growth at the last inner level, plus one. -/
 def coupledGrowthWidth (o step : ℝ) (levels : ℕ) : ℝ :=
   if levels = 0 then 0 else innerGrowthWidth o step (levels - 1) + innerSafeWidth o step (levels - 1) + 1
 
-/-- The raw coupled growth bound after a fixed backstep whose width is fixed before the family: at a lower rate
-constant `c` of the reference logarithms (on a certified family the rate constant of the datum,
-`SelectedHistoryFamily.rate`) and with the offsets of the inner proxies at most `o` (zero at their producer), the
-backstep is at most `coupledGrowthWidth o (c log 3 + |safe length|) p`, a function of `c`, the coupling depth, `o` and
-the safe length of the request. Every other constant of the family enters thresholds only.
-Source: 03-separation.tex:435–500,1376–1394; 02-flags.tex:501–508. -/
-theorem exists_coupled_raw_growth_within (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) {c : ℝ} (hc : 0 < c) (rate : ReferenceRateBelow A c) {o : ℝ}
-    (offset : ∀ hp : 0 < p.val, (Q.inner_proxies hp).offset ≤ o) :
-    ∃ g : CoupledGrowth G,
-      g.backstep ≤ coupledGrowthWidth o (c * Real.log 3 + |R.safeIntervalLength|) p.val := by
-  by_cases hp : p.val = 0
-  · obtain ⟨g, hg⟩ := exists_coupled_raw_growth_root_within G Q hp
-    refine ⟨g, ?_⟩
-    rw [hg]
-    simp only [coupledGrowthWidth, if_pos hp, le_refl]
-  · have hp' : 0 < p.val := Nat.pos_of_ne_zero hp
-    obtain ⟨H, hH⟩ := coupledInnerGrowth_within_of_proxies G Q hp' hc rate
-    obtain ⟨g, hg⟩ := coupledGrowth_within_of_inner G Q H
-    refine ⟨g, ?_⟩
-    rw [hg]
-    simp only [coupledGrowthWidth, if_neg hp]
-    have h₁ := innerGrowthWidth_mono (step := c * Real.log 3 + |R.safeIntervalLength|) (offset hp') (p.val - 1)
-    have h₂ := innerSafeWidth_mono (step := c * Real.log 3 + |R.safeIntervalLength|) (offset hp') (p.val - 1)
-    linarith
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_coupled_raw_growth
-#print axioms Hilbert16.Separation.exists_coupled_proxy_growth
-#print axioms Hilbert16.Separation.exists_coupled_raw_growth_within

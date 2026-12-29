@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Readings of the linearized clock form along curves
 
@@ -38,10 +35,6 @@ def rateAt (V : PolynomialVectorField) (curve : ℝ → Plane) (s : ℝ) : ℝ :
 /-- The clock length `L` of a subarc. -/
 def lengthOf (V : PolynomialVectorField) (curve : ℝ → Plane) (start finish : ℝ) : ℝ :=
   |Fm.clockAt V curve finish - Fm.clockAt V curve start|
-
-/-- The damped clock `W = c L` of a subarc. -/
-def weightOf (V : PolynomialVectorField) (curve : ℝ → Plane) (start finish : ℝ) : ℝ :=
-  Fm.rateAt V curve start * Fm.lengthOf V curve start finish
 
 /-- The realized profiles `Y_j = b_j exp(r_j θ)` along a curve. -/
 def profAt (V : PolynomialVectorField) (curve : ℝ → Plane) (s : ℝ) : Space N.profiles.count :=

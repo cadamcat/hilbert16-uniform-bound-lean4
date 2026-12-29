@@ -1,63 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterIndependent
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterActive
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterBoundedLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterConfiguration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterDegree
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterExternalRealized
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterFlatUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterIndependent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRealized
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterReduced
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterTarget
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledQuotientPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAmplitude
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDirect
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayExternal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLowerBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The visible change after a deferred lower calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -145,8 +93,5 @@ theorem lift_external (laws : ScheduledPreparedRouteLaws source) (uncut : H.endp
     (congrArg₂ Nat.add nEq kEq).trans size⟩, nz⟩
 
 end Independent
-
-#print axioms Independent.Realized.degree_same
-#print axioms Independent.lift_external
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialDependentPairVerticalJets
-import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentVerticalJets
-import Hilbert16.ChartRoomContinuation.InitialVerticalComparableGap
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentVerticalJets
+import Hilbert16.ChartRoomContinuation.InitialDependentPairVerticalJets
+import Hilbert16.ChartRoomContinuation.InitialVerticalComparableGap
 /-! # The vertical jet bound for each adjacent logarithm gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -81,7 +75,5 @@ theorem initialVerticalAdjacentGap_step_exists {m k : ℕ} {F : FlagSignature m 
       intro l later w hw
       have upper := (abs_le.mp (closeness l later w hw).1).2
       linarith only [upper]
-
-#print axioms initialVerticalAdjacentGap_step_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

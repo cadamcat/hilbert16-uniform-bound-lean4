@@ -1,9 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Differentiated substitution error of the finite colored Taylor polynomial -/
 
 noncomputable section

@@ -68,5 +68,3 @@ theorem norm_le_of_subexponential_of_holomorphic_barrier
     exact hweighted ε hε)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_le_of_subexponential_of_holomorphic_barrier

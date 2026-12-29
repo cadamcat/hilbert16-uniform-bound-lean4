@@ -1,33 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledArguments
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentDivisor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSubstitutionCost
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.RegionFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreAdmissible
 /-! # The finite comparison at a pair of reached positions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -90,7 +65,5 @@ theorem comparison (formation : ScheduledPreparedFormationOn source) (B : ℕ �
     exact (both near hs power).1
   · intro s z p near hs power
     exact (both near hs power).2
-
-#print axioms comparison
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayPair

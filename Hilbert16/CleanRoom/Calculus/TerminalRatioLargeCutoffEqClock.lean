@@ -1,37 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberCutoffEqLarge
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.GapPersistence
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.NumberCutoffEqLarge
 /-! # Source ratios with a fixed clock allowance
 
 The source cost is compared on the same readiness inventory. The real
 floors and the size constraints on the target use only rate and gap
 comparisons. Source: `03-separation.tex:521–795,1335–1427`.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -401,7 +376,5 @@ theorem exists_large_slope_ratio_cutoff_eq_of_window_explicit_clockWithin (G : C
   calc Real.exp (c * g0) * B.x i z = Real.exp (c * g0 + Real.log (B.x i z)) := by
         rw [Real.exp_add, Real.exp_log hxzpos]
     _ ≤ _ := (Real.exp_le_exp.mpr hexpo).trans hcost
-
-#print axioms exists_large_slope_ratio_cutoff_eq_of_window_explicit_clockWithin
 
 end Hilbert16.CleanRoom

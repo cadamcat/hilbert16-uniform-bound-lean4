@@ -1,38 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteFamilyTargets
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseJoinCollars
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
+import Hilbert16.CleanRoom.ExponentialSamples
+import Hilbert16.CleanRoom.FactorPayment
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
+import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
+import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
+import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
 /-! # The finite state of a retained selected packet response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -107,7 +83,5 @@ theorem packetContinuedStateOnSelectedReply
   exact ⟨reached, P.collar_window,
     fun sign j held next => (Hilbert16.CleanRoom.FlagPacketResponse.joinCollar_subset O () sign j next
       (extension.1.2.1 held)).trans (keptCollars sign j held), read, growth⟩
-
-#print axioms packetContinuedStateOnSelectedReply
 
 end Hilbert16.CleanRoom.JointGrowth

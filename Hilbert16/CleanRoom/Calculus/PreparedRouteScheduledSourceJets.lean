@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAccuracy
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.EliminationBounds.TaylorAtoms
 /-! # Full independent derivatives on the source neighborhood -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -81,8 +59,5 @@ theorem center_inputs (axis : Fin D.n) (center : D.b axis = 0) :
       omega
     exact Function.update_of_ne ne _ _
   exact ((near.displaced close (Eventually.of_forall fixed)).tendsto_source hs).eventually hU
-
-#print axioms NoCut.operand_jets
-#print axioms center_inputs
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

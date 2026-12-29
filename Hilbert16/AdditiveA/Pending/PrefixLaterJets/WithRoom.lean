@@ -1,12 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TermTransition
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagTransition
 /-! # A presentation with another room -/
 
 noncomputable section
@@ -59,21 +51,5 @@ theorem paramExtract_presentationWithRoom {E : FlagChartExtension D} (P : FlagPr
   unfold paramExtract
   rw [matchingFinset_presentationWithRoom]
   rfl
-
-theorem presentationWithRoom_degrees {E : FlagChartExtension D} (P : FlagPresentation E)
-    (U : Set ((Fin P.count → ℂ) × ComplexSpace n)) (hU : IsOpen U)
-    (j : ℕ) (hj : j < m) (α : Space j) (c : ℝ) :
-    (presentationWithRoom P U hU).transitionDegree j hj α c = P.transitionDegree j hj α c ∧
-    (presentationWithRoom P U hU).matchDegree j hj.le α = P.matchDegree j hj.le α ∧
-    (presentationWithRoom P U hU).droppedPairs j hj α c (P.transitionDegree j hj α c) =
-      P.droppedPairs j hj α c (P.transitionDegree j hj α c) ∧
-    (∀ β, (presentationWithRoom P U hU).nodeExponent j hj β = P.nodeExponent j hj β) ∧
-    (∀ x, (presentationWithRoom P U hU).pointAt (j + 1) x = P.pointAt (j + 1) x) ∧
-    (∀ t x, (presentationWithRoom P U hU).argument t x = P.argument t x) ∧
-    (∀ t x, (presentationWithRoom P U hU).shifted (j + 1) t x = P.shifted (j + 1) t x) ∧
-    (∀ t, (presentationWithRoom P U hU).Current j t ↔ P.Current j t) ∧
-    (∀ γ β, (presentationWithRoom P U hU).Matches (j + 1) hj γ β ↔ P.Matches (j + 1) hj γ β) :=
-  ⟨rfl, rfl, rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl, fun _ => Iff.rfl,
-    fun _ _ => Iff.rfl⟩
 
 end Hilbert16.AdditiveA

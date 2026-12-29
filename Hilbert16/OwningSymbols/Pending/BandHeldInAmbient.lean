@@ -1,23 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Tails
 /-! # Held band demands in the earlier ambient request
 
 Source: 03-separation.tex:132–147,191–205 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -100,7 +87,5 @@ theorem bandDemand_heldItemsCovered_in_ambient (BA : BandAtlas BD) (RE : BandRoo
             (show i.val < origin.band.val from Fin.le_iff_val_le_val.mp beyond))).elim
   · intro j held t mem earlier
     exact old.2.2.2.2.2.2.1 t (bandDemand_keepsEarlierTransitions BA RE hL hR kept j (joins held) t mem earlier)
-
-#print axioms bandDemand_heldItemsCovered_in_ambient
 
 end Hilbert16.OwningSymbols

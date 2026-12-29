@@ -1,62 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.CalculatedArrays
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.OldAnswerReads
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabelGerms
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SeriesLeafCopies
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedCutRoom
-import Hilbert16.CleanRoom.Calculus.SolvedList
-import Hilbert16.CleanRoom.Calculus.SolvedMarkGerms
-import Hilbert16.CleanRoom.Calculus.SolvedMemberLaws
-import Hilbert16.CleanRoom.Calculus.SolvedMemberReads
-import Hilbert16.CleanRoom.Calculus.SolvedMembersOfGraph
-import Hilbert16.CleanRoom.Calculus.SolvedRegime
-import Hilbert16.CleanRoom.Calculus.SolvedServedBridge
-import Hilbert16.CleanRoom.Calculus.SymbolRawsAtMarks
-import Hilbert16.CleanRoom.Calculus.WideSquare
 import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.GraphArrays
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Store
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.OldAnswerReads
+import Hilbert16.CleanRoom.Calculus.SolvedCutRoom
+import Hilbert16.CleanRoom.Calculus.SymbolRawsAtMarks
 /-! # The solved list of an old list over a restricted frame
 
 An old list may be listed over the served chart of the context restricted to the frame of its first member, whose room
@@ -68,7 +17,6 @@ context: a served chart of the first slot with its service in one neighbourhood 
 estimates and columns of the old answers, and the readings of the graph at the marks.
 Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,210–241,623–694,795–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -147,18 +95,6 @@ theorem frameOfListedOn (listed : ListedOn V' near₀ order₀ fun e => (raw e).
   rw [← h]
   exact FrameOf.ofAtom _
 
-/-- The members of a list with the law of a finite list over a served chart of a frame have the law of the finite list
-of them. -/
-theorem lawOfListedOn (listed : ListedOn V' near₀ order₀ fun e => (raw e).core) :
-    FiniteListLaw V' near₀ order₀ fun e => (frameOfListedOn listed e).atom := by
-  have key (frame : ∀ e, FrameOf C (raw e).core) : FiniteListLaw V' near₀ order₀ fun e => (frame e).atom := by
-    obtain ⟨t, Y, index, same, -, law⟩ := listed
-    have atoms : (fun e => (frame e).atom) = fun e => Y (index e) :=
-      funext fun e => FrameAtom.eq_of_core (same e).symm
-    rw [atoms]
-    exact law.select index
-  exact key (frameOfListedOn listed)
-
 /-- The members of a list with the law of a finite list over a served chart of a frame hold the room of the frame. -/
 theorem roomOfListedOn (listed : ListedOn V' near₀ order₀ fun e => (raw e).core) (e : Fin v) :
     C.realDomain ⊆ (raw e).core.realDomain := by
@@ -234,28 +170,6 @@ def frameCutSlot (e : Fin v) : PacketCore H.graph.Lift F n b :=
   seriesCore H.graph (frameCutRoom H frameCut) H.markPath (raw e).core (clean e) (positive e)
     (frameCutInside H frameCut listed e) (frameCutMarks H frameCut listed e)
 
-/-- The solved slot of a member over the cut room is a pulled slot.
-Source: `04-calculus.tex:210–241,905–953,1068–1105`. -/
-theorem frameCutSlot_slot (e : Fin v) : PulledSlot H.graph (raw e) (frameCutSlot H frameCut listed clean positive e) :=
-  labelCore_slotOn H.graph (frameCutRoom H frameCut) (frameCutRoom_spec H frameCut).1 (frameCutRoom_spec H frameCut).2.1
-    (frameCutRoom_spec H frameCut).2.2.1 (frameCutRoom_spec H frameCut).2.2.2.2.1 H.markPath (raw e)
-    ((frameOfListedOn listed e).background.trans frameCut.background)
-    ((frameOfListedOn listed e).logarithm.trans frameCut.logarithm)
-    (scalarLabels H.graph (raw e).core.toPacketAtlas (clean e) (positive e)) (backgroundLabels H.graph (raw e).core)
-    (fun sign j l => seriesLabels_zero _ _ H.graph ((raw e).core.background_positive l) sign j)
-    (fun l => solvedArray_positive _ _ H.graph.ordinary ((raw e).core.background_positive l))
-    (fun l sign j a h => seriesChildren_nonneg _ _ H.graph.ordinary ((raw e).core.background_positive l) sign j a h)
-    (frameCutInside H frameCut listed e) (frameCutMarks H frameCut listed e) (solvedArray_zero _ _ H.graph.ordinary)
-    fun sign ν below => solvedArray_leading _ _ H.graph.ordinary sign ν below
-
-/-- The arrays of the backgrounds of the first solved slot over the cut room are the calculated ones.
-Source: `04-calculus.tex:233–236,1068–1076`. -/
-theorem frameCutSlot_backgrounds : CalculatedBackgrounds H.graph (frameCutSlot H frameCut listed clean positive 0) :=
-  fun l _ => by
-    change (pureGraphArray (retainedSymbols S.context S.contextData) H.graph.ordinary
-      ((raw 0).core.backgroundAtlas l).tree 0).array = _
-    rw [frameCut.backgroundAtlas]
-
 /-- The solved slots of the members over the cut room are solved members, with the frame of the first slot.
 Source: `04-calculus.tex:210–241,905–1004,1018–1105`. -/
 def frameCutMembers (tag : H.graph.Lift) (direction : Fin (n + k)) :
@@ -287,99 +201,5 @@ def frameCutMembers (tag : H.graph.Lift) (direction : Fin (n + k)) :
   freeDomain := rfl
 
 end Members
-
-/-- **The solved list of an old list over the restricted chart, on the cut room of the graph.** The answers of the old
-list and the readings of the members come from its law over the restricted chart, those of the equations and context
-from the members which carry them, and the regime and the cofinal room from the cut. The readings of the context
-give those of its owning symbols. The served chart of the first slot with its service and one ceiling, the estimates
-and columns of the answers, and the readings of the graph at the marks are inputs.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,210–241,623–694,795–1105`. -/
-theorem restrictedSolvedList_ofCut [NeZero v] {raw : Fin v → RealPacketField Tag F (n + q) (Fin.append b u)}
-    {V : ServedChart S.context} {near₀ : Set (ComplexSpace (n + q))} {order₀ : ℕ}
-    (frameCut : PacketRestriction S.context (raw 0).core)
-    (listed : ListedOn (V.restrict frameCut) near₀ order₀ fun e => (raw e).core) (carries : CarriesEquations P raw)
-    (hasContext : CarriesContext S raw)
-    (clean : Fin v → Bool) (positive : ∀ e, clean e = true → (raw e).core.tree.array.IsPositive)
-    (tag : H.graph.Lift) (direction : Fin (n + k))
-    (V' : ServedChart (frameCutSlot H frameCut listed clean positive 0)) (branch : Space (n + k) → Space q)
-    {near : Set (ComplexSpace n)} (opened : IsOpen near) (contains : (fun j => (b j : ℂ)) ∈ near)
-    (estimates : ∀ (g : Fin v → PacketRequest m (n + q) k (Fin.append b u) → ℝ)
-      (A₀ : ListAnswers (V.restrict frameCut) (fun e => (frameOfListedOn listed e).atom) g),
-        ∃ (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v), SolvedEstimates (frameCut := frameCut) A₀
-          (frameCutMembers H frameCut listed clean positive tag direction) V' branch near g' kept)
-    (columns : ∀ (g : Fin v → PacketRequest m (n + q) k (Fin.append b u) → ℝ)
-      (A₀ : ListAnswers (V.restrict frameCut) (fun e => (frameOfListedOn listed e).atom) g),
-        SolvedColumns (frameCut := frameCut) A₀ V' branch)
-    (service : RoomService V' near) (one : OneCeilingRooms V' near) (order : ℕ)
-    (solved : SolvedReadsAtMarks H.graph V V') : Nonempty (SolvedList H.graph raw) := by
-  have law := lawOfListedOn listed
-  have reads (e : Fin v) : ReadsAtMarks V.carrier V.mark (raw e).core :=
-    readsAtMarks_unrestrict frameCut (law.reads.2 e)
-  have context : ReadsAtMarks V.carrier V.mark S.context := contextRead_of_carries (V := V) hasContext reads
-  obtain ⟨g, -, ⟨A₀⟩⟩ := law.answered
-  obtain ⟨g', kept, est⟩ := estimates g A₀
-  have regime := (frameCutRoom_spec H frameCut).2.2.2.2.2
-  let X := frameCutMembers H frameCut listed clean positive tag direction
-  refine SolvedMembers.solvedList_ofReads (frameCut := frameCut) A₀ X V' branch opened contains est (columns g A₀)
-    est.shape (frameCutSlot_slot H frameCut listed clean positive) (fun _ _ => rfl)
-    (frameCutSlot_backgrounds H frameCut listed clean positive) service one order
-    (fun l => labelAtlas_marksFree _ H.terminal_copies fun sign ν => scalarLabels_leaf_copies
-      ((raw 0).core.backgroundAtlas l) sign H.graph true (fun _ => (raw 0).core.background_positive l) ν)
-    (fun _ => subset_rfl) H.terminal_copies
-    (fun e sign ν => scalarLabels_leaf_copies (raw e).core.toPacketAtlas sign H.graph (clean e) (positive e) ν)
-    solved context (equationsRead_of_carries (V := V) carries reads) (functionsReadAtMarks_symbolRaws V context) reads
-    (fun e => scalarLabels_readAt H.graph (raw e).core (clean e) (positive e))
-    (fun lists e plan => X.coherent_ofSheet H (fun _ _ same => same) lists e order plan) (fun lists => ?_)
-    (fun lists A => regime A)
-  obtain ⟨_, _, witness, _⟩ := regimeAt_erased S.contextData.regime (X.atom lists 0).core (regime _)
-  exact ⟨witness⟩
-
-/-- What the solved list of an old list over the restricted chart asks on the cut room of the graph beside the law of
-the old list: a served chart of the first slot with its service in one neighbourhood and its rooms below one ceiling;
-the estimates and the columns of the old answers and the readings of the graph at the marks.
-Source: `04-calculus.tex:34–77,90–158,210–241,623–694,795–1105`. -/
-def RestrictedSolvedListInputs [NeZero v] {raw : Fin v → RealPacketField Tag F (n + q) (Fin.append b u)}
-    {V : ServedChart S.context} {near₀ : Set (ComplexSpace (n + q))} {order₀ : ℕ}
-    (frameCut : PacketRestriction S.context (raw 0).core)
-    (listed : ListedOn (V.restrict frameCut) near₀ order₀ fun e => (raw e).core) : Prop :=
-  ∃ (clean : Fin v → Bool) (positive : ∀ e, clean e = true → (raw e).core.tree.array.IsPositive)
-    (V' : ServedChart (frameCutSlot H frameCut listed clean positive 0)) (near : Set (ComplexSpace n)) (tag : H.graph.Lift)
-    (direction : Fin (n + k)) (branch : Space (n + k) → Space q),
-    IsOpen near ∧ (fun j => (b j : ℂ)) ∈ near ∧ RoomService V' near ∧ OneCeilingRooms V' near ∧
-    (∀ (g : Fin v → PacketRequest m (n + q) k (Fin.append b u) → ℝ)
-      (A₀ : ListAnswers (V.restrict frameCut) (fun e => (frameOfListedOn listed e).atom) g),
-        ∃ (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v), SolvedEstimates (frameCut := frameCut) A₀
-          (frameCutMembers H frameCut listed clean positive tag direction) V' branch near g' kept) ∧
-    (∀ (g : Fin v → PacketRequest m (n + q) k (Fin.append b u) → ℝ)
-      (A₀ : ListAnswers (V.restrict frameCut) (fun e => (frameOfListedOn listed e).atom) g),
-        SolvedColumns (frameCut := frameCut) A₀ V' branch) ∧
-    SolvedReadsAtMarks H.graph V V'
-
-/-- **The named open of the restricted solve from its inputs.** An old list over the restricted chart which carries the
-equations and context has its solved list on the graph when it has the inputs on the cut room.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,210–241,623–694,795–1105`. -/
-theorem restrictedSolvedList_ofInputs [NeZero v] {raw : Fin v → RealPacketField Tag F (n + q) (Fin.append b u)}
-    {V : ServedChart S.context} {near₀ : Set (ComplexSpace (n + q))} {order₀ : ℕ}
-    (frameCut : PacketRestriction S.context (raw 0).core)
-    (listed : ListedOn (V.restrict frameCut) near₀ order₀ fun e => (raw e).core) (carries : CarriesEquations P raw)
-    (hasContext : CarriesContext S raw)
-    (inputs : RestrictedSolvedListInputs H frameCut listed) : RestrictedSolvedList H frameCut listed := by
-  obtain ⟨clean, positive, V', near, tag, direction, branch, opened, contains, service, one, estimates, columns, solved⟩ := inputs
-  exact restrictedSolvedList_ofCut H frameCut listed carries hasContext clean positive tag direction V' branch opened contains
-    estimates columns service one 0 solved
-
-#print axioms labelCore_slotOn
-#print axioms readsAtMarks_unrestrict
-#print axioms frameOfListedOn
-#print axioms lawOfListedOn
-#print axioms roomOfListedOn
-#print axioms frameCutRoom_spec
-#print axioms frameCutInside
-#print axioms frameCutMarks
-#print axioms frameCutSlot_slot
-#print axioms frameCutSlot_backgrounds
-#print axioms frameCutMembers
-#print axioms restrictedSolvedList_ofCut
-#print axioms restrictedSolvedList_ofInputs
 
 end Hilbert16.CleanRoom.Series

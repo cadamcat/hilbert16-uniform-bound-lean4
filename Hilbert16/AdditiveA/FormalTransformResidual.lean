@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Truncations and residual of the formal fiber change
 

@@ -1,50 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
+import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFiniteFittedReduction
-import Hilbert16.CleanRoom.Calculus.AngularFiniteMarkedRecuts
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularNegativeLabelThroughMarks
-import Hilbert16.CleanRoom.Calculus.AngularScheduledMarkedAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedWordFrame
+import Hilbert16.Separation.WideRectanglePackage
+import Hilbert16.CleanRoom.Calculus.PreparedNegativeRate
 import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
-import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelValues
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.Calculus.SolvedSlotCharts
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowWorkingLabelValue
-import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelRoomChoice
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelValues
 /-! # The finite negative-label calculation at a scheduled list occurrence
 
 The scalar reads the actual cuts of the selected word on its chart.
@@ -52,7 +13,6 @@ The history store uses that scalar with one common angular cap.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:42–77,407–432,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -113,8 +73,6 @@ theorem PreparedListAnswerData.exists_negativeLabelValues_of_scheduledHistory
     P.cutoffs seed ν positive neg joins sign p hp α prefixEq earlier schedule
     recorded neighbourhood roomWithin (pointOrder := need) (Dfix := lag) lead0 servedSeed bounds (@points) power low high
 
-#print axioms PreparedListAnswerData.exists_negativeLabelValues_of_scheduledHistory
-
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
 namespace Hilbert16.CleanRoom.Route
@@ -161,47 +119,5 @@ def ScheduledMarkedNativeHistories (V : ServedChart K) (D : PacketData C) (hm : 
   D.carrier.sidePower ≤ V.power ∧
     ∃ (M : ScheduledWordData V C) (inside : C.realDomain ⊆ K.realDomain),
       M.Selected ∧ ScheduledWordHistories M inside hm D
-
-set_option maxHeartbeats 6500000 in
-/-- The native scheduled reads on the selected occurrence give the
-negative-prefix rate at the marks of its actual response. -/
-theorem negativeRateBelowLastAfter_of_scheduledWords (hm : 0 < m)
-    (M : ScheduledWordData V C) (inside : C.realDomain ⊆ K.realDomain)
-    (side : PreparedMarkedSeedPower V D S) (scheduled : ScheduledWordHistories M inside hm D) :
-    NegativeRateBelowLastAfterWithSourceLosses D S V.mark := by
-  apply negativeRateBelowLastAfter_of_admitted_label_reads hm
-  refine finiteAdmittedLabelReads_of_markedLabelValues hm side ?_
-  intro positive N Dc w label
-  let word := scheduledWordData hm D M w.val
-  let chart := scheduledWordChart M inside hm D w.val
-  have core : (word.atoms word.selected).core = Dc.packet w.val := word.core
-  have regime : PacketRegimeWitness (word.atoms word.selected).core :=
-    core.symm ▸ (retainedWordPacket hm C D w.val).2.regime
-  have positiveWord : (word.atoms word.selected).core.tree.array.IsPositive := core.symm ▸ Dc.positive w.val
-  have reachable : reachableRawPrefix (word.atoms word.selected).core.tree label.sign
-      (Nat.succ_le_of_lt label.band.isLt) label.coefficients := core.symm ▸ label.reachable
-  have store := scheduled w.val label.sign label.band label.nonterminal label.coefficients reachable label.negative
-  obtain ⟨U, jets, sideFloor, cap, lead, angle, weight, decay, openU, memU, cap0, lead0, angle0, decay0, values⟩ :=
-    word.answers.exists_negativeLabelValues_of_scheduledHistory word.shapes word.selected chart rfl rfl rfl regime
-      positiveWord label.sign label.band label.nonterminal label.coefficients store
-      (min V.power 4) (lt_min V.room (by norm_num)) (min_le_left _ _)
-  change WindowNegativeLabelValuesFromWhere V.mark U jets sideFloor cap lead angle weight (min V.power 4) decay
-    label.sign label.band label.coefficients (C := (word.atoms word.selected).core)
-    (NegativeLabelMarkedAdmission (C := (word.atoms word.selected).core) V.power) at values
-  rw [core] at values
-  exact ⟨U, jets, sideFloor, cap, lead, angle, weight, decay, openU, memU, cap0, lead0, angle0, decay0, values⟩
-
-#print axioms negativeRateBelowLastAfter_of_scheduledWords
-
-/-- The native calculations and the side-power bound give the exact
-cutoff-floor estimate for a marked member. -/
-theorem negativeRateBelowLastAfter_of_scheduledNativeHistories (hm : 0 < m)
-    (native : ScheduledMarkedNativeHistories V D hm) :
-    NegativeRateBelowLastAfterWithSourceLosses D S V.mark := by
-  obtain ⟨power, M, inside, _, scheduled⟩ := native
-  exact negativeRateBelowLastAfter_of_scheduledWords hm M inside
-    (PreparedMarkedSeedPower.of_carrier power) scheduled
-
-#print axioms negativeRateBelowLastAfter_of_scheduledNativeHistories
 
 end Hilbert16.CleanRoom.Route

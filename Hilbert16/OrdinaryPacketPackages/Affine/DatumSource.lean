@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-! # The core and datum used by affine packet transport -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -19,8 +14,5 @@ structure AffineDatumSource (Tag : Type) {m k : ℕ} (F : FlagSignature m k)
   data : PacketData core
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-def AffineDatumSource.ofReal (P : RealPacketField Tag F n b) : AffineDatumSource Tag F n b :=
-  ⟨P.core, P.data⟩
 
 end Hilbert16.OrdinaryPacketPackages

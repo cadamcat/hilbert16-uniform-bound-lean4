@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledBandMaximum
 import Hilbert16.CleanRoom.Calculus.ScheduledBandRegion
-import Hilbert16.Separation.RateDefects
 /-! # The single-band comparison between two vertical cuts
 
 The error and the centered logarithm only need regularity in the
@@ -9,7 +8,6 @@ current room. The preceding edge is handled by its local estimate.
 Source: `03-separation.tex:337–377,435–499,1199–1209`,
 `04-calculus.tex:540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -67,8 +65,6 @@ theorem estimate {K η : ℝ} (nonneg : 0 ≤ K) (tol : 0 < η) :
     exact Or.inr (Or.inl ⟨by linarith, ends w point (Or.inl first)⟩)
   · rw [← last]
     exact Or.inr (Or.inr ⟨by linarith, ends w point (Or.inr last)⟩)
-
-#print axioms estimate
 
 end BandSlab
 end Hilbert16.CleanRoom.Route

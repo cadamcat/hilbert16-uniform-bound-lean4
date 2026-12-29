@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialVerticalTaylor
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Closeness to the real value and first rate on a short vertical slice -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -50,7 +46,5 @@ theorem initialVerticalSlice_closeness_exists
       _ = ω.value (Real.log f) * (|w| * Λ) := by ring
       _ ≤ ω.value (Real.log f) * W := mul_le_mul_of_nonneg_left angular (ω.nonnegative _)
       _ ≤ ε := eWidth)
-
-#print axioms initialVerticalSlice_closeness_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

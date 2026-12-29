@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
 import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.SignedClock
+import Hilbert16.RegularSubdivision.Box.BoxRecursion
 /-! # Actual uniform boxes under a change of Euler clock -/
 
 noncomputable section
@@ -81,28 +77,5 @@ def reclockedUniformBox_reg (B : UniformBoxForm P) (c : Space a → ℝ) {σ : �
       simp only [iteratedDeriv_const_mul_field, norm_mul,
         Complex.norm_real, Real.norm_eq_abs, ← Finset.mul_sum, hclock, hstate]
       exact mul_le_mul_of_nonneg_left (B.estimates x (D.subset hx)).2.2 (abs_nonneg _)
-
-/-- An inherited absolute state-disk bound survives every uniformly
-bounded clock multiplier. Source: 09-subdivision.tex:514–541. -/
-theorem reclockedUniformBox_absolute_bound_reg (B : UniformBoxForm P) (c : Space a → ℝ)
-    {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (D : ClockChangeDomain P c σ) {M K : ℝ}
-    (hbound : ∀ x ∈ P.region, ∀ z ∈ Metric.ball (0 : ℂ) (2 * B.radius),
-      ‖B.extension (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 z‖ ≤ M)
-    (hmult : ∀ x ∈ D.region,
-      |σ * ((clockChangePiece P c hσ D).coordinate x).1 / (P.coordinate x).1| ≤ K)
-    {x : Space (a + 2)} (hx : x ∈ D.region) {z : ℂ}
-    (hz : z ∈ Metric.ball (0 : ℂ) (2 * B.radius)) :
-    ‖(reclockedUniformBox_reg B c hσ D).extension
-      (fun j => x (Fin.castAdd 2 j)) ((clockChangePiece P c hσ D).coordinate x).1 z‖ ≤ K * M := by
-  change ‖(σ * ((clockChangePiece P c hσ D).coordinate x).1 /
-      (c _ + σ * ((clockChangePiece P c hσ D).coordinate x).1) : ℝ) *
-      B.extension _ (c _ + σ * ((clockChangePiece P c hσ D).coordinate x).1) z‖ ≤ _
-  rw [clockChangePiece_inverse_clock_reg c hσ D, norm_mul, Complex.norm_real, Real.norm_eq_abs]
-  exact mul_le_mul (hmult x hx) (hbound x (D.subset hx) z hz) (norm_nonneg _)
-    ((abs_nonneg _).trans (hmult x hx))
-
-#print axioms clockChangePiece_inverse_clock_reg
-#print axioms reclockedUniformBox_reg
-#print axioms reclockedUniformBox_absolute_bound_reg
 
 end Hilbert16.ScalarSubdivision

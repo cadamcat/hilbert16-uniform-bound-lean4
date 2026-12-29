@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.UniformChildStep
-import Hilbert16.Separation.Pending.UniformEarlierUpgrades
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 import Hilbert16.Separation.UniformRootFamily
+import Hilbert16.Separation.Pending.UniformEarlierUpgrades
 /-!
 # The uniform first-leaf chain along a controlled family
 
@@ -54,18 +38,6 @@ private theorem samePacketPath_cast_right {R₁ R₂ R₃ : PacketRequest m n k 
   cases hreq
   cases htest
   exact h
-
-private theorem uniformPrefixFamily_request_cast_index {D : PacketData C}
-    {p p' : Fin m} {ell : Space m} (e : p = p') (P : UniformPrefixFamily D p ell) :
-    (e ▸ P).request = P.request := by
-  cases e
-  rfl
-
-private theorem uniformPrefixFamily_request_cast_coeff {D : PacketData C}
-    {p : Fin m} {ell ell' : Space m} (e : ell = ell') (P : UniformPrefixFamily D p ell) :
-    (e ▸ P).request = P.request := by
-  cases e
-  rfl
 
 private theorem uniformPrefixFamily_test_cast_index {D : PacketData C}
     {p p' : Fin m} {ell : Space m} (e : p = p') (P : UniformPrefixFamily D p ell) (q : ℕ) :

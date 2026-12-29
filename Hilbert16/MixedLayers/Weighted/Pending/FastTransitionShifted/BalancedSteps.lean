@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 /-!
 # A nonzero balanced layer index has a positive number of damping steps

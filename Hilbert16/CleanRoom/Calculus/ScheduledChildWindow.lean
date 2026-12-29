@@ -1,45 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralTrialCover
 import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildLiteral
-import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledFrameLead
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
 /-! # A window for the fixed negative children of one operand
 
 The gap request has only the prescribed words and the fixed two
@@ -48,7 +14,6 @@ of the native and frame ceilings. The same serving then covers every
 smaller reading angle, independently of the transition budgets.
 Source: `03-separation.tex:91–147,1335–1354`, `04-calculus.tex:46–77,494–537,839–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -77,9 +42,6 @@ def ChildWindowAt (V : ServedChart C) (K : PacketCore Tag F n b) (N : ℕ) (rate
                 (∀ c ∈ gate.comparisons, ∃ d ∈ A.threshold.comparisons, c.1 = d.1) ∧
                 Cleanup.ZeroSubtreeChildDecay A E ⟨sign, j, 0, 0⟩
                   (sourcePrefixTruncation K.tree sign j 0 0).terms rate M gate
-
-def ChildWindow (V : ServedChart C) (K : PacketCore Tag F n b) (N : ℕ) (rate : ℝ) : Prop :=
-  ∃ (zone : Set (ComplexSpace n)) (cap : Fin m → ℝ), ChildWindowAt V K N rate zone cap
 
 set_option maxHeartbeats 3700000 in
 theorem childWindow_atClass
@@ -159,20 +121,6 @@ theorem childWindow_atClass
     ((le_max_left _ _).trans taylor) high carries.side_power X.box_near inWorking
     (subset.trans words) reply germGate common germs
 
-theorem childWindow_of_selection (windows : ChartWindowService V)
-    {p : ℝ} (low : 2 < p) (high : p < V.power)
-    (background : K.background = C.background) (logarithm : K.logarithm = C.logarithm)
-    (reads : ReadsAtMarks (V.atPower p low high.le).carrier V.mark K)
-    (carried : CarriedOn D V.chart V.power)
-    {seq : FlagSequence F} (sat : Saturated seq)
-    (selected : ChildJetSelection D V.mark N rate) : ChildWindow (V.atPower p low high.le) K N rate := by
-  obtain ⟨model, cap, read⟩ := selected
-  obtain ⟨depth, ceiling, positive, through⟩ := windows.2
-  obtain ⟨near, jets, real, classAt⟩ := through (max model.jetOrder model.taylorOrder)
-  exact ⟨_, _, childWindow_atClass low high background logarithm reads carried sat real
-    model.ordinary.larger_open (model.ordinary.closure_inside (subset_closure model.ordinary.contains_germ))
-    subset_rfl (positive (max model.jetOrder model.taylorOrder)) classAt read⟩
-
 theorem commonChildWindows {near : Set (ComplexSpace n)} (fixed : CommonFrameRooms V near)
     {p : ℝ} (low : 2 < p) (high : p < V.power)
     (background : K.background = C.background) (logarithm : K.logarithm = C.logarithm)
@@ -188,8 +136,5 @@ theorem commonChildWindows {near : Set (ComplexSpace n)} (fixed : CommonFrameRoo
   obtain ⟨model, sub, read⟩ := chooseAt N
   obtain ⟨jets, classAt⟩ := through (max model.jetOrder model.taylorOrder)
   exact childWindow_atClass low high background logarithm reads carried sat real opened inU sub positive classAt read
-
-#print axioms commonChildWindows
-#print axioms childWindow_of_selection
 
 end Hilbert16.CleanRoom.PositiveAnalytic

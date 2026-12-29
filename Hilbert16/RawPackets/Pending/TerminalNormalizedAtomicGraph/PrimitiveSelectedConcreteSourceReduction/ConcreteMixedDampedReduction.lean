@@ -1,48 +1,20 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.DivergentKernelCorner
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBProfileFractions
 import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.MixedForwardCohortSources
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryRegimeSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedCompleteReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointIdentities
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedImplicitRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstPullbackGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFullMiddleCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedInteriorTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastPullbackGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedInfiniteRatioReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointProjection
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedResidualRewriting
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerBoundaryReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointClockBound
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointArguments
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedDampedCalls
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.RawPackets.MixedForwardCohortSources
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelBoundarySubsequence
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableEventualRoom
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedOrdinaryClocks
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFullMiddleCoordinates
 /-! # Damped mixed boundary reduction with a concrete last-transfer plan
 
 The two endpoint rewritings and the prepared source determine the last
@@ -51,7 +23,6 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–87
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs
@@ -130,113 +101,5 @@ theorem mixed_damped_boundary_reduction_with_librarySources
   · intro forward
     exact mixed_damped_middle_rewriting_forwardPlan V Q.swapped (R true).rewriting
       (R false).rewriting hzero forward
-
-theorem mixed_damped_boundary_reduction_with_middle
-    (V : MixedDampedPreparedSource C sequence limit)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (words : Finset (List (Fin a))) (hzero : [] ∈ words)
-    (Q : MixedAuxiliaryRegimeSelection C sequence) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (R : ∀ left : Bool, KernelBoundaryReduction K words
-      (fun n => mixedDampedEndpointArguments C V.cut left (sequence (Q.subsequence n))))
-    (hEnds : ∀ left j, PrimitiveLibraryConcretePlanSources
-      ((R left).rewriting.call j).primitive.library)
-    (hbase : ∀ n, sequence (Q.subsequence (σ n)) ∈
-      (mixedDampedImplicitRewriting C V Q.swapped (R true).rewriting (R false).rewriting hzero).graph.base)
-    (hreg : ∀ j, Nonempty (TerminalCallSequenceRegime
-      (mixedLastTransferCalls C V (R true).rewriting (R false).rewriting j)
-      (fun n => Fin.append (sequence (Q.subsequence (σ n)))
-        ((mixedInteriorTransferGraph C V Q.swapped (R true).rewriting (R false).rewriting hzero).branch
-          (sequence (Q.subsequence (σ n))))))) :
-    ∃ B : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (B.rewriting.call j).primitive.library) ∧
-      (∀ j, Nonempty (TerminalCallSequenceRegime (B.rewriting.call j)
-        (kernelBoundaryGraphSequence B))) ∧
-      (PrimitiveLibraryForwardPlanSources V.source.library →
-        ∃ j, PrimitiveLibraryForwardPlanSources (B.rewriting.call j).primitive.library) :=
-  mixed_damped_boundary_reduction_with_librarySources
-    (fun L => PrimitiveLibraryConcretePlanSources L) V hQ words hzero Q σ hσ R hEnds hbase hreg
-
-theorem mixed_damped_boundary_reduction_concrete
-    (V : MixedDampedPreparedSource C sequence limit)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (words : Finset (List (Fin a))) (hzero : [] ∈ words)
-    (Q : MixedAuxiliaryRegimeSelection C sequence) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (R : ∀ left : Bool, KernelBoundaryReduction K words
-      (fun n => mixedDampedEndpointArguments C V.cut left (sequence (Q.subsequence n))))
-    (hEnds : ∀ left j, PrimitiveLibraryConcretePlanSources
-      ((R left).rewriting.call j).primitive.library)
-    (hbase : ∀ n, sequence (Q.subsequence (σ n)) ∈
-      (mixedDampedImplicitRewriting C V Q.swapped (R true).rewriting (R false).rewriting hzero).graph.base)
-    (hreg : ∀ j, Nonempty (TerminalCallSequenceRegime
-      (mixedLastTransferCalls C V (R true).rewriting (R false).rewriting j)
-      (fun n => Fin.append (sequence (Q.subsequence (σ n)))
-        ((mixedInteriorTransferGraph C V Q.swapped (R true).rewriting (R false).rewriting hzero).branch
-          (sequence (Q.subsequence (σ n))))))) :
-    ∃ B : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (B.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (B.rewriting.call j)
-        (kernelBoundaryGraphSequence B)) := by
-  obtain ⟨B, concrete, regimes, _⟩ :=
-    mixed_damped_boundary_reduction_with_middle V hQ words hzero Q σ hσ R hEnds hbase hreg
-  exact ⟨B, concrete, regimes⟩
-
-theorem mixed_damped_boundary_of_last_data
-    (V : MixedDampedPreparedSource C sequence limit)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (words : Finset (List (Fin a))) (hzero : [] ∈ words)
-    (Q : MixedAuxiliaryRegimeSelection C sequence) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (R : ∀ left : Bool, KernelBoundaryReduction K words
-      (fun n => mixedDampedEndpointArguments C V.cut left (sequence (Q.subsequence n))))
-    (hEnds : ∀ left j, PrimitiveLibraryConcretePlanSources
-      ((R left).rewriting.call j).primitive.library)
-    (hreg : ∀ j, Nonempty (TerminalCallSequenceRegime
-      (mixedLastTransferCalls C V (R true).rewriting (R false).rewriting j)
-      (fun n => Fin.append (sequence (Q.subsequence (σ n)))
-        ((mixedInteriorTransferGraph C V Q.swapped (R true).rewriting (R false).rewriting hzero).branch
-          (sequence (Q.subsequence (σ n)))))))
-    (tail : ∀ n, sequence (Q.subsequence (σ n)) ∈ K.domain ∧
-      mixedReciprocalCut V.cut (C.layout (sequence (Q.subsequence (σ n)))).1
-        (C.layout (sequence (Q.subsequence (σ n)))).2.1 < 1/2 ∧
-      mixedDampedMiddleArguments (S := S) C V.cut (sequence (Q.subsequence (σ n))) ∈
-        V.source.room.kernel.domain ∧ V.EndpointIdentity (sequence (Q.subsequence (σ n))) ∧
-      (let F := mixedFirstTransferGraph C V.cut (R true).rewriting hzero
-       let x := sequence (Q.subsequence (σ n))
-       x ∈ F.base ∧ Fin.append x (F.branch x) ∈ F.ambient ∧
-         F.equation (Fin.append x (F.branch x)) = 0 ∧
-         lastBlockCLM ((2 + a) + (R true).rewriting.extra) 1 (F.branch x) 0 =
-           K.solution x (mixedReciprocalCut V.cut (C.layout x).1 (C.layout x).2.1) ∧
-         terminalImplicitGraphProjection (terminalSlotProjection (mixedFirstArgumentSlots a))
-           (terminalExtensionOldProjection a ((2 + a) + (R true).rewriting.extra) 1
-             (Fin.append x (F.branch x))) = kernelBoundaryGraphSequence (R true) n) ∧
-      (let M := mixedMiddleTransferGraph C V Q.swapped (R true).rewriting hzero
-       let x := sequence (Q.subsequence (σ n))
-       x ∈ M.base ∧ Fin.append x (M.branch x) ∈ M.ambient ∧
-         M.equation (Fin.append x (M.branch x)) = 0 ∧
-         lastBlockCLM ((((2 + a) + (R true).rewriting.extra) + 1) + ((a + 1) + MixedOriginalArity S)) 1
-           (M.branch x) 0 = K.solution x (1 - mixedReciprocalCut V.cut (C.layout x).1 (C.layout x).2.1) ∧
-         terminalExtensionNewProjection a (((2 + a) + (R true).rewriting.extra) + 1)
-           ((a + 1) + MixedOriginalArity S)
-           (terminalExtensionOldProjection a
-             ((((2 + a) + (R true).rewriting.extra) + 1) + ((a + 1) + MixedOriginalArity S)) 1
-             (Fin.append x (M.branch x))) = mixedDampedMiddleAnchor C V.cut Q.swapped x) ∧
-      (let T := mixedInteriorTransferGraph C V Q.swapped (R true).rewriting (R false).rewriting hzero
-       let x := sequence (Q.subsequence (σ n))
-       x ∈ T.base ∧ Fin.append x (T.branch x) ∈ T.ambient ∧
-         T.equation (Fin.append x (T.branch x)) = 0 ∧
-         (mixedInteriorTransferValue C V (R true).rewriting (R false).rewriting).eval
-           (Fin.append x (T.branch x)) = K.transfer x ∧
-         terminalImplicitGraphProjection
-           (terminalSlotProjection (mixedLastArgumentSlots (a := a) (S := S) (R true).rewriting.extra))
-           (terminalExtensionOldProjection a
-             (MixedLastArgumentExtra a S (R true).rewriting.extra + (R false).rewriting.extra) 1
-             (Fin.append x (T.branch x))) = kernelBoundaryGraphSequence (R false) n)) :
-    ∃ B : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (B.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (B.rewriting.call j)
-        (kernelBoundaryGraphSequence B)) :=
-  mixed_damped_boundary_reduction_concrete V hQ words hzero Q σ hσ R hEnds
-    (fun n => (tail n).2.2.2.2.2.2.1) hreg
-
-#print axioms mixed_damped_boundary_reduction_with_middle
 
 end Hilbert16.RawPackets

@@ -1,26 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularLeadingMass
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisplacement
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeScales
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-! # The real equation for a cutoff on the short extension
 
 The mass bound for the differentiated real equation pays
 the displacement of every retained term at once.
 Source: `02-flags.tex:366–407`, `03-separation.tex:959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -83,7 +67,5 @@ theorem fringeMass (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A.t
     T.path.dependent_agreement r z.re (T.geometry.path_start.trans_lt phase.past) dep]
   unfold x y at sum
   linarith only [sum, (abs_le.mp bg).1, (abs_le.mp ref).2]
-
-#print axioms fringeMass
 
 end Hilbert16.CleanRoom.Route

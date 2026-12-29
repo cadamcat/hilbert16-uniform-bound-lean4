@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Exact multiplicities of original finite atlas factor products -/
 
 noncomputable section

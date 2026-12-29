@@ -1,39 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FiniteNumericalEvents
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.InheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointNormalization
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalFactorData
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.OriginalSourceOrigins
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalFactorLoss
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.OriginalSourceOrigins
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Sources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.UniformBounds
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.Pending.FiniteNumericalEvents
 /-! # Numerical loss events on one polynomial source witness
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:407–452.
@@ -401,8 +370,5 @@ theorem frameJointNumericalSourceLossEvent (P : Prep) :
     refine ⟨hc.trans hcK, fun _ => ?_⟩
     have atCut := transfer eta c K heta.le hc hK H hown hcross
     rwa [hke] at atCut
-
-#print axioms frameJointNumericalSourceLossAt
-#print axioms frameJointNumericalSourceLossEvent
 
 end Hilbert16.FramePolynomial

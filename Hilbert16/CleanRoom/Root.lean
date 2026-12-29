@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.FloorEligibility
 /-! # The initial scalar and its retestable finite presentation
 
 Fix the residuals, their monomial shifts and the primitive tables
@@ -23,7 +10,6 @@ at the same time as the scalar on its cofinal sequence.
 Source: `04-calculus.tex:1107–1144`, `05-elimination.tex:1038–1051`,
 `11-counting.tex:838–894,911–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -64,7 +50,5 @@ def RootCertificate (P : RealPacketField Tag F n b) (A : PacketRegimeWitness P.c
       (r : ℕ) (f : Fin r → RootExpression C) (γ : Fin r → Option (Space m))
       (w : Occurrences Tag (RootExpression.assemble f γ)),
       Accepts P A frame.1 ⟨RootExpression.assemble f γ,w⟩
-
-#print axioms RootCertificate
 
 end Hilbert16.CleanRoom

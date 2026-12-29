@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.InnerSidePlacement
 import Hilbert16.CleanRoom.Calculus.KeptChildUpgrade
-import Hilbert16.CleanRoom.Calculus.ZeroLeafDonorReads
-import Hilbert16.CleanRoom.Calculus.ZeroLeafPointValue
 import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingValue
-import Hilbert16.Separation.Pending.UniformTerminalSource
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.PositiveCappedTerminalFamily
 /-! The selected contour room on the cofinal histories.
 Source: 03-separation.tex:91–112,1336–1354; 04-calculus.tex:505–511. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -30,8 +16,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {S : ControlledHistoryFamily D R₀} {S' : ControlledHistoryFamily D R₁}
 
 open private packetTest_geometry_epsilon_eq_of_heq from Hilbert16.Separation.Pending.UniformTerminalSource
-
-
 
 /-- The selected donor's smaller rooms and marked paths give the
 logarithms and the angle bound of its transported child. -/
@@ -84,24 +68,5 @@ theorem EarlierChildUpgrade.reads_of_donor
     rw [(U q).selected.inner_epsilon p (level q), donor q,
       packetTest_geometry_epsilon_eq_of_heq (S'.request q) (S'.tests q) p]
     exact (S'.family.test q).join_epsilon_guard p
-
-#print axioms EarlierChildUpgrade.reads_of_donor
-
-theorem UniformChildUpgrade.reads_of_donor (U : UniformChildUpgrade P c)
-    (paths : ∀ q, SamePacketPath (S.family.test q) (S'.family.test q) ∧
-      (S'.evaluation q).lift = (S.evaluation q).lift)
-    (rooms : ∀ q sign j, ((S'.family.test q).geometry.room sign j).domain ⊆
-      ((S.family.test q).geometry.room sign j).domain) (sign : Bool)
-    (donor : ∀ q, (U.upgrade q).contourHistory = S'.history q)
-    (level : ∀ q, p < (U.upgrade q).contourLevel) :
-    (∀ q, ((U.upgrade q).selected.geometry.room sign p).domain ⊆
-        ((S.family.test q).geometry.room sign p).domain ∧
-      ∀ l, ∀ w ∈ ((U.upgrade q).selected.geometry.room sign p).domain,
-        ((U.upgrade q).selected.geometry.determination sign p).logarithm l w =
-          ((S.family.test q).geometry.determination sign p).logarithm l w) ∧
-    ∀ q, (U.upgrade q).selected.geometry.epsilon p ≤ R₁.maximumJoinEpsilon p :=
-  EarlierChildUpgrade.reads_of_donor U.upgrade paths rooms sign donor level
-
-#print axioms UniformChildUpgrade.reads_of_donor
 
 end Hilbert16.CleanRoom.Cleanup

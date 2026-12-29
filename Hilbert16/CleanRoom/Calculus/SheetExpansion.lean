@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ScaleSeries
 /-! # The transition of a function read on two adjacent sheets
 
 Two sheets over the same inputs differ by a small correction of positive order in the current symbol. The functions
@@ -20,7 +12,6 @@ coefficients, again functions on the old chart read on the outer sheet. The symb
 sheet. All remainders are differentiated and have every order.
 Source: `04-calculus.tex:1009–1093`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -151,8 +142,6 @@ def ring : ScaleRing (I → ComplexSpace d → ℂ) where
     congr 1
     push_cast
     ring
-
-theorem mem_order {M : ℝ} {u : I → ComplexSpace d → ℂ} : u ∈ S.ring.order M ↔ Order H Λ X M u := Iff.rfl
 
 /-- The Taylor tensor of a child, a function on the old chart. Source: `04-calculus.tex:1018–1027`. -/
 def tensor (j : Fin q → Fin e) (κ : I → ComplexSpace e → ℂ) (h : ℕ) (color : Fin h → Fin q) :
@@ -388,9 +377,6 @@ theorem Equations.function_series (E : S.Equations seeds κ ι) {T : Set ℝ} {f
       linarith [hL a ha, le_max_left L B]
     exact ⟨below finT B, K, fun a ha => ((mem_below finT).mp ha).1, fun a h lt => (mem_below finT).mpr ⟨h, lt⟩, enough,
       (le_max_right _ _).trans big, S.function_taylor transition (fun a _ => tube a) B K enough⟩
-
-#print axioms Equations.correction_series
-#print axioms Equations.function_series
 
 end SheetPair
 

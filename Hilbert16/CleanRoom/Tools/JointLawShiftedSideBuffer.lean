@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
 import Hilbert16.CleanRoom.Tools.JointLawSideBarrierAtPaidSide
-import Hilbert16.FlagContours.Band
 /-! # The polynomial buffer inside the shifted side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -41,7 +38,5 @@ theorem shiftedSide_pays_buffer (G : AngularGeometry P) {sign : Bool} {j : Fin m
   rw [barrier_re] at lowerBound
   dsimp only [margin, D] at marginBound
   linarith only [lowerBound, paid, marginBound]
-
-#print axioms shiftedSide_pays_buffer
 
 end Hilbert16.CleanRoom.JointGrowth

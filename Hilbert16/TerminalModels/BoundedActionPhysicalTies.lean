@@ -1,8 +1,5 @@
 import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionInverse
 import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionRoot
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Recovery of the physical bounded-action coordinate and endpoint profiles -/
 
 noncomputable section
@@ -70,8 +67,5 @@ theorem boundedActionEndProfile_physical (q gamma w S r : ℝ) (hq : 0 < q)
   have hden : 1 + S / q ≠ 0 := (add_pos (by norm_num) (div_pos hS hq)).ne'
   field_simp [hq.ne', (add_pos hq hS).ne', hden]
   <;> ring
-
-#print axioms boundedActionTime_physical
-#print axioms boundedActionEndProfile_physical
 
 end Hilbert16.TerminalModels

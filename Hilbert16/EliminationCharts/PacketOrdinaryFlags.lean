@@ -1,11 +1,4 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.OrdinaryPromotion
 /-!
 # Ordinary flags from actual packet anchors
@@ -85,28 +78,6 @@ def packetOrdinaryFlag (C : PacketCore Tag F n b) (A : PacketRegimeWitness C) :
     rw [packetFlagProjection_anchor, A.flag_background q i]
     exact congrArg Complex.re (C.realBackground_identity _ (A.admissible q) i)
 
-/-- The construction keeps the saturated physical flag exactly. -/
-theorem packetOrdinaryFlag_saturated (C : PacketCore Tag F n b) (A : PacketRegimeWitness C) :
-    Saturated (packetOrdinaryFlag C A).sequence := A.flag_saturated
-
-/-- Reindex the actual anchor witness, preserving all original functions
-and domains as well as the selected height comparisons. -/
-def reindexPacketRegime (C : PacketCore Tag F n b) (A : PacketRegimeWitness C)
-    (s : ℕ → ℕ) (hs : StrictMono s) : PacketRegimeWitness C where
-  point := A.point ∘ s
-  admissible := fun q => A.admissible (s q)
-  ordinary_converges := A.ordinary_converges.comp hs.tendsto_atTop
-  flag := A.flag.reindex s hs
-  flag_saturated := A.flag_saturated.reindex s hs
-  flag_scale := fun q i => A.flag_scale (s q) i
-  flag_background := fun q i => A.flag_background (s q) i
-
-/-- The ordinary flag construction commutes with the same exact subsequence. -/
-theorem packetOrdinaryFlag_reindex (C : PacketCore Tag F n b) (A : PacketRegimeWitness C)
-    (s : ℕ → ℕ) (hs : StrictMono s) :
-    packetOrdinaryFlag C (reindexPacketRegime C A s hs) =
-      Hilbert16.FlagSequences.restrictFlag (packetOrdinaryFlag C A) s hs := rfl
-
 /-- A real sequence that is eventually nonzero has an increasing subsequence
 with one fixed sign. Source: `05-elimination.tex:100–143`. -/
 theorem signed_nonzero_subsequence (f : ℕ → ℝ) (hf : ∀ᶠ q in atTop, f q ≠ 0) :
@@ -121,45 +92,5 @@ theorem signed_nonzero_subsequence (f : ℕ → ℝ) (hf : ∀ᶠ q in atTop, f 
     refine ⟨false, s, hs, fun q => ?_⟩
     simpa only [lateralSign, Bool.false_eq_true, ite_false, neg_mul, one_mul] using
       neg_pos.mpr (h q)
-
-/-- All the signed ordinary-promotion inputs come from the actual packet
-anchor sequence after one explicit increasing subsequence. -/
-theorem packet_signed_promotion_inputs (C : PacketCore Tag F n b)
-    (A : PacketRegimeWitness C) (i : Fin n) (hzero : b i = 0)
-    (hne : ∀ᶠ q in atTop, A.point q (Fin.castAdd k i) ≠ 0) :
-    ∃ (sign : Bool) (s : ℕ → ℕ) (hs : StrictMono s),
-      let O := packetOrdinaryFlag C (reindexPacketRegime C A s hs)
-      Saturated O.sequence ∧ Tendsto (fun q => O.ordinary q i) atTop (𝓝 0) ∧
-        ∀ q, 0 < lateralSign sign * O.ordinary q i := by
-  obtain ⟨sign, s, hs, hsign⟩ := signed_nonzero_subsequence
-    (fun q => A.point q (Fin.castAdd k i)) hne
-  have hlim := ((continuous_apply i).tendsto b).comp A.ordinary_converges
-  rw [hzero] at hlim
-  exact ⟨sign, s, hs, A.flag_saturated.reindex s hs,
-    hlim.comp hs.tendsto_atTop, hsign⟩
-
-/-- The ordinary promotion construction consumes actual packet
-data, without an additional ordinary-flag or fixed-sign hypothesis.
-The result is a sequence/flag extension; packet lifting is a further step.
-Source: `05-elimination.tex:100–150`. -/
-theorem packet_ordinary_promotion (C : PacketCore Tag F n b)
-    (A : PacketRegimeWitness C) (i : Fin n) (hzero : b i = 0)
-    (hne : ∀ᶠ q in atTop, A.point q (Fin.castAdd k i) ≠ 0) :
-    ∃ (sign : Bool) (s : ℕ → ℕ) (hs : StrictMono s),
-      Nonempty (OrdinaryPromotion (packetOrdinaryFlag C (reindexPacketRegime C A s hs)) i sign) := by
-  obtain ⟨sign, s, hs, hsat, hlim, hsign⟩ :=
-    packet_signed_promotion_inputs C A i hzero hne
-  exact ⟨sign, s, hs, Packages.flag_ordinary_promotion_proof _ hsat i sign hlim hsign⟩
-
-#print axioms packet_real_free_scale
-#print axioms packetFlagProjection_append
-#print axioms packetFlagProjection_anchor
-#print axioms packetOrdinaryFlag
-#print axioms packetOrdinaryFlag_saturated
-#print axioms reindexPacketRegime
-#print axioms packetOrdinaryFlag_reindex
-#print axioms signed_nonzero_subsequence
-#print axioms packet_signed_promotion_inputs
-#print axioms packet_ordinary_promotion
 
 end Hilbert16.EliminationCharts

@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # General affine changes of independent ordinary inputs -/
 
 noncomputable section
@@ -169,99 +161,5 @@ def LiftedFunction.smoothPullback {Tag : Type} {d e : ℕ}
     (f : LiftedFunction Tag d) : f.smoothPullback id h = f := by
   cases f
   rfl
-
-/-- Literal full-atlas transport under a general invertible affine ordinary
-change, retaining both the original data regime and every separately chosen
-regime. Source: 04-calculus.tex:95–109,210–241,1089–1144;
-05-elimination.tex:710–718. -/
-def AffineOrdinaryPacketTransport {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} (P : RealPacketField Tag F n b) (c : Space n)
-    (L : Space n ≃L[ℝ] Space n) (Q : RealPacketField Tag F n c) : Prop :=
-  let input := affinePacketInput k b c L
-  let pull := fun f : LiftedFunction Tag (n + k) =>
-    f.smoothPullback (complexAffinePacketInput k b c L) (complexAffinePacketInput_smooth b c L)
-  let germ := ComplexOrdinaryGerm.pullback (affineOrdinaryMap b c L)
-    (affineOrdinaryMap_analytic b c L c) (affineOrdinaryMap_base b c L)
-  Q.core.freeDomain = P.core.freeDomain ∧
-  Q.core.ordinaryDomain = affineOrdinaryMap b c L ⁻¹' P.core.ordinaryDomain ∧
-  (∀ x, x ∈ Q.core.realDomain ↔ input x ∈ P.core.realDomain) ∧
-  (∀ x ∈ Q.core.realDomain, Q.value x = P.value (input x)) ∧
-  Q.core.central = pull P.core.central ∧
-  (∀ sign α, Q.core.raw sign α = pull (P.core.raw sign α)) ∧
-  (∀ sign j l, Q.core.background sign j l = pull (P.core.background sign j l)) ∧
-  (∀ sign j l, Q.core.logarithm sign j l = pull (P.core.logarithm sign j l)) ∧
-  (∀ l sign α, (Q.core.backgroundAtlas l).raw sign α =
-    pull ((P.core.backgroundAtlas l).raw sign α)) ∧
-  (∀ sign ν, (Q.core.tree.array sign).coeff ν = germ ((P.core.tree.array sign).coeff ν)) ∧
-  (∀ l sign ν, ((Q.core.backgroundAtlas l).tree.array sign).coeff ν =
-    germ (((P.core.backgroundAtlas l).tree.array sign).coeff ν)) ∧
-  (∀ x ∈ Q.core.realDomain, Q.core.realLift x = P.core.realLift (input x)) ∧
-  (∀ x ∈ Q.core.realDomain, Q.scale x = P.scale (input x)) ∧
-  (∀ a, input (Q.data.regime.point a) = P.data.regime.point a) ∧
-  (∀ A : PacketRegimeWitness P.core, ∃ B : PacketRegimeWitness Q.core,
-    ∀ a, input (B.point a) = A.point a) ∧
-  Q.core.PrimitiveLift = P.core.PrimitiveLift ∧
-  (∀ t, HEq (Q.core.primitiveLift t) (P.core.primitiveLift t)) ∧
-  (∀ sign j α, Q.core.tree.children sign j α = P.core.tree.children sign j α) ∧
-  (∀ l sign j α, (Q.core.backgroundAtlas l).tree.children sign j α =
-    (P.core.backgroundAtlas l).tree.children sign j α) ∧
-  (∃ cutoff : Q.core.Cutoff ≃ P.core.Cutoff, ∀ r,
-    Q.core.cutoff r = pull (P.core.cutoff (cutoff r))) ∧
-  (P.Positive ↔ Q.Positive) ∧
-  (∀ limit : OrdinaryPacketLimit P, ∃ target : OrdinaryPacketLimit Q,
-    target.value = fun t => limit.value (affineOrdinaryMap b c L t)) ∧
-  ∀ h : Q.path_supply.History, ∃ g : P.path_supply.History,
-    ((Q.path_supply.state h).family.test ()).path = ((P.path_supply.state g).family.test ()).path ∧
-    (∀ z, complexAffinePacketInput k b c L (((Q.path_supply.state h).family.test ()).input z) =
-      ((P.path_supply.state g).family.test ()).input z) ∧
-    (∀ sign j, ((Q.path_supply.state h).evaluation ()).lift sign j =
-      ((P.path_supply.state g).evaluation ()).lift sign j)
-
-private theorem affine_germ_identity {n : ℕ} (b : Space n)
-    (f : ComplexOrdinaryGerm b) :
-    ComplexOrdinaryGerm.pullback (id : Space n → Space n) analyticAt_id rfl f = f := by
-  apply Subtype.ext
-  rcases f.property with ⟨g, hg, _⟩
-  change f.val.compTendsto id tendsto_id = f.val
-  rw [← hg]
-  rfl
-
-/-- Identity changes realize every clause of the full transport predicate
-on any actual packet, with all its original histories and limit data. -/
-theorem affine_ordinary_packet_transport_identity {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (P : RealPacketField Tag F n b) :
-    AffineOrdinaryPacketTransport P b (ContinuousLinearEquiv.refl ℝ (Space n)) P := by
-  dsimp only [AffineOrdinaryPacketTransport]
-  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-    fun A => ⟨A, ?_⟩, rfl, fun _ => HEq.rfl, fun _ _ _ => rfl,
-    fun _ _ _ _ => rfl, ⟨Equiv.refl _, ?_⟩, Iff.rfl,
-    fun limit => ⟨limit, ?_⟩, fun h => ⟨h, rfl, ?_, fun _ _ => rfl⟩⟩
-  all_goals intros; simp only [affinePacketInput_identity, complexAffinePacketInput_identity,
-    affineOrdinaryMap_identity, LiftedFunction.smoothPullback_identity,
-    affine_germ_identity, Set.preimage_id]
-  all_goals first | rfl | exact (affine_germ_identity b _).symm
-
-/-- The independent affine change supplies the actual chart map needed by
-ordinary derivative-coordinate constructions. -/
-def AffineOrdinaryPacketTransport.toRealPacketMap {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b c : Space n} {P : RealPacketField Tag F n b}
-    {L : Space n ≃L[ℝ] Space n} {Q : RealPacketField Tag F n c}
-    (H : AffineOrdinaryPacketTransport P c L Q) : RealPacketMap P Q where
-  map := affinePacketInput k b c L
-  analytic := fun x _ => affinePacketInput_analytic b c L x (mem_univ _)
-  admissible := fun x hx => H.2.2.1 x |>.mp hx
-  actual_pullback := H.2.2.2.1
-  oldNode := (OrderIso.refl _).toOrderEmbedding
-  oldFree := Function.Embedding.refl _
-  free_node := fun _ => rfl
-  free_input := fun x _ j => affinePacketInput_free b c L x j
-  current_scale := by
-    rcases H with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hscale, _⟩
-    exact fun x hx i => congrFun (hscale x hx) i
-
-#print axioms complexOrdinaryLinear_real
-#print axioms complexAffinePacketInput_real
-#print axioms affine_ordinary_packet_transport_identity
-#print axioms AffineOrdinaryPacketTransport.toRealPacketMap
 
 end Hilbert16.Blueprint

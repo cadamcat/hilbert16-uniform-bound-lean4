@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.CenterLine
-import Hilbert16.CleanRoom.CenterTerms
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Multiplicity
-import Hilbert16.CleanRoom.TaylorScaling
-import Hilbert16.CleanRoom.VisibleExit
-import Hilbert16.EliminationCharts.SegmentTaylor
 /-! # Exact numerical bounds on a selected physical derivative line -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -155,9 +142,6 @@ theorem exact_center_power_frequently (high : 1 < p) (multiple : ∀ e, 1 ≤ e 
       (Eventually.of_forall fun a => pay (t a))
   obtain ⟨a, hn⟩ := (limit.eventually_ne hc).exists
   exact hn (by rw [zeros, zero_div])
-
-#print axioms transverse_limit
-#print axioms exact_center_power_frequently
 
 end PreparedCenterLine
 

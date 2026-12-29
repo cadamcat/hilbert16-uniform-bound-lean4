@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.PacketData
 
 /-!
 # `eval`

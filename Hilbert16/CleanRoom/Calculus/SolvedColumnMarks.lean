@@ -1,26 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.MatchedFlagScales
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.Calculus.WindowSheetTrialReads
 import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
+import Hilbert16.CleanRoom.Calculus.MatchedFlagScales
+import Hilbert16.CleanRoom.Calculus.WindowSheetTrialReads
+import Hilbert16.CleanRoom.Calculus.WindowServingReads
 /-! # The common scale of a marked column sheet
 
 An ordinary trial at a recorded sheet reads the logarithms of
@@ -30,7 +15,6 @@ Source: `02-flags.tex:352–364`;
 `04-calculus.tex:95–127,905–977,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -108,9 +92,5 @@ theorem scale_eq (s : MarkedColumnSheet Y i sign j z) {W : PacketRequest m (n + 
   exact (scale_eq_of_matched_flags seed (Y.serving.seed s.trial) room room' (input.trans s.input.symm) lift' j).trans s.scale
 
 end MarkedColumnSheet
-
-#print axioms WindowSheetService.exists_marked_column_sheet
-#print axioms MarkedColumnSheet.graphInput_eq
-#print axioms MarkedColumnSheet.scale_eq
 
 end Hilbert16.CleanRoom.Series

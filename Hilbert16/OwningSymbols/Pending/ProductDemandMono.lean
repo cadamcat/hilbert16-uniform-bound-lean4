@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.LeafRoomMono
+import Hilbert16.OwningSymbols.SelectedLeafRoom
+import Hilbert16.OwningSymbols.ProductAtlasDef
 import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.OwningSymbols.Pending.UnionReqMono
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # The demand of a product tail is monotone in the request
 

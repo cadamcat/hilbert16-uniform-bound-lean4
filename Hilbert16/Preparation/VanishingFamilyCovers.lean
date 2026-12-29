@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Tactic.Linarith
 import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
 import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
 /-!
 # Prepared covers for identically vanishing families
 

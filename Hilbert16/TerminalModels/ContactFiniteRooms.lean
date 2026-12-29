@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.TerminalModels.CompactComplexRoom
-import Hilbert16.TerminalModels.CompactComplexRoomStatement
 import Hilbert16.TerminalModels.ContactEulerFields
+import Hilbert16.TerminalModels.CompactComplexRoom
 /-! # Fixed finite complex contact rooms before all geometric widths -/
 
 noncomputable section
@@ -58,7 +55,5 @@ theorem finite_contact_euler_rooms
     refine Fin.lastCases ?_ (fun k => ?_) i
     · simpa only [Fin.snoc_last, dist_zero_right] using hs
     · simpa only [Fin.snoc_castSucc] using hj k.castSucc
-
-#print axioms finite_contact_euler_rooms
 
 end Hilbert16.TerminalModels

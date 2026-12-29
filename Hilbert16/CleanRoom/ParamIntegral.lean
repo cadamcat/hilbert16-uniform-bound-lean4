@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 /-! # Smoothness of integrals over `[0,1]` depending on a parameter -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ParamIntegral
@@ -141,9 +138,5 @@ theorem norm_iteratedFDeriv_integral_le {F : Type} [NormedAddCommGroup F] [Norme
     (f := fun t => iteratedFDeriv ℝ n (fun y => Ψ (y, t)) x) (C := M)
     (fun t ht => hM t (uIoc_subset ht))
   simpa using h
-
-#print axioms hasFDerivAt_integral
-#print axioms integral_smooth
-#print axioms norm_iteratedFDeriv_integral_le
 
 end Hilbert16.CleanRoom.ParamIntegral

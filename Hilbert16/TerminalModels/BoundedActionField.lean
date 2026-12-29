@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.BoundedActionBounds
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
 import Hilbert16.TerminalModels.ScalarDependence
 /-! # Independent normalized fields for the bounded-action alternatives -/
 
@@ -148,15 +146,5 @@ theorem analyticOnNhd_actionNormalizedField {a n : ℕ}
   have hgp := (hg _ hx.1.2).comp (analyticAt_actionProfileArgument reverse r x hx.1.1)
   exact AnalyticAt.pi fun _ =>
     analyticAt_const.mul (((analyticAt_const.mul hS).mul hz).add (hc.mul hgp))
-
-theorem actionProfiles_zero {a n : ℕ} (reverse : Bool) (r : Fin n → ℝ)
-    (p : Space a) (delta M S s z : ℝ) :
-    actionProfiles reverse r (actionParameter p 0 delta M S, s, fun _ => z) = 0 := by
-  funext j
-  simp [actionProfiles]
-
-#print axioms analyticAt_actionProfileArgument
-#print axioms actionFieldDomain_open
-#print axioms analyticOnNhd_actionNormalizedField
 
 end Hilbert16.TerminalModels

@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CutoffGtCosines
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 import Hilbert16.Separation.PointTaylor
 /-!
 Cutoff sources whose leading child lies beyond the outer index, in the regime
@@ -241,5 +230,3 @@ theorem cutoff_gt_small_core (Q : CoupledQuantitativeControl G) (B : CoupledProx
         _ ≤ _ := by rw [mul_assoc]; exact hcost
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cutoff_gt_small_core

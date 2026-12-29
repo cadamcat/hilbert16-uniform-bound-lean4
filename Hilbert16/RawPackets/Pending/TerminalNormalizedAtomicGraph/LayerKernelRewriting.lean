@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitGraphDerivative
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitKernelRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerEndpointComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerEndpointOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGraphExpressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGraphRegularity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerOrdinaryComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerSourceExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripOperation
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
 /-! # Exact finite original layer jets on the same normalized source graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalAnnuli

@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.ProductRestriction.ProductRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedRouteGraphMap
+import Hilbert16.CleanRoom.Calculus.PreparedRouteRegularStep
 import Hilbert16.CleanRoom.Calculus.PreparedRouteMove
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRegularStep
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.MapProperties
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.OrdinaryPull
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Products of scheduled packet lists -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 noncomputable section
@@ -52,8 +23,6 @@ Source: `04-calculus.tex:90–127,223–241`. -/
 theorem ScheduledPreparedRecorded.complex (h : ScheduledPreparedRecorded C X) (i : Fin s) :
     ComplexDatumLaw (X i) :=
   ScheduledRecords.complex h i
-
-#print axioms ScheduledPreparedRecorded.complex
 
 /-- Only the context of a raw product must be positive. Every visible
 slot belongs to its scheduled record on the common domain.
@@ -129,9 +98,6 @@ def scheduledScalarMap : AnchoredPacketMap (Y 0) B (cut.scheduledSlots ready 0) 
   strictMono := strictMono_id
   exact_hit := fun _ => rfl
 
-#print axioms scheduledRawReady
-#print axioms scheduledScalarMap
-
 end PreparedCut
 
 section Regular
@@ -184,8 +150,6 @@ def scalarMap (i : Fin (d + 1)) : RealPacketMap (Z i) (step.slots i) :=
   (step.pulled i).realPacketMap
 
 end ScheduledPreparedRegularStep
-
-#print axioms ScheduledPreparedRegularStep.scalarMap
 
 end Regular
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -253,9 +217,6 @@ def scalarMap (i : Fin (d + 1)) : RealPacketMap (Y i) (step.slots i) where
   free_input := fun x _ j => M.free x j
   current_scale x hx j :=
     (congrFun (Stage.scalar_scale _ x hx).2 j).symm.trans (congrFun ((step.pulled i).2.2.1 x hx).2 j)
-
-#print axioms ready
-#print axioms scalarMap
 
 end ScheduledPreparedMove
 end Hilbert16.CleanRoom.Move

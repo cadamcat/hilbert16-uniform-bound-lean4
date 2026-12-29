@@ -1,38 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.NumericalWeightThreshold
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceExpansions
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TerminalChildren
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TerminalThreshold
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.Pending.PolySourceChildFiniteBounds
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.SourceChildEvaluations
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-!
 # Support growth of actual terminal source expansions
 

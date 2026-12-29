@@ -1,29 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
 import Hilbert16.ExponentialMonomial.DisplayedGrowthNumerical
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BaseTermGrowth
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Uniform next-band base terms at an explicitly paid phase margin -/
 
 noncomputable section
@@ -153,7 +131,5 @@ theorem displayedBaseTerm_fringe_subJetBound_at_margin
     displayedBaseTerm_fringe_subJetBound_at_margin_numerical C γ scaleCoeff scaleRep h_src A E B
       eta heta hside
   exact ⟨H, D, positive, numerical.expressions, bounds⟩
-
-#print axioms displayedBaseTerm_fringe_subJetBound_at_margin_numerical
 
 end Hilbert16.ExponentialMonomial

@@ -1,40 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
+import Hilbert16.CleanRoom.Calculus.TrackedHistories
 import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The served and tracked family at all far real points of strip tests
 
 A room service serves a request along the far real rays of strip tests over a family explicit from its cuts, with the
@@ -43,7 +10,6 @@ over whole paths, explicit from a later column on, and an answer of the request 
 The family is indexed by all far real points, so its controls are fixed before any choice of points.
 Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:78–112,191–205`; `04-calculus.tex:34–77,223–241,663–694,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -324,8 +290,6 @@ theorem exists_servedTrackedWith (S : RoomService V near) {depth : RayDepth V.ch
   exact ⟨far, common, D, B, E, positive, bounds, tracked, numerical, bounded, references,
     anchorsAt, transfer, facts, rules, starts⟩
 
-#print axioms exists_servedTrackedAdmissionWith
-#print axioms PointRays.exists_trackedRays_tests
 /-- A room service with a given depth of its first rooms serves a request along the far real rays of strip tests over a
 family explicit from its cuts, at some number of jets. Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:78–112,191–205`;
 `04-calculus.tex:34–77,223–241,663–694,795–855`. -/
@@ -369,9 +333,6 @@ theorem exists_servedTracked (S : RoomService V near) {depth : RayDepth V.chart}
   obtain ⟨side, lead, gap, lead0', gap0, rest⟩ := tracked a (jets₁ := jets₁) ⟨side₀, lead₀, lead0, families⟩ within
   exact ⟨max jets₂ (2 * jets₁ + 2), side, lead, gap, lead0', gap0, rest⟩
 
-#print axioms exists_servedTrackedWith
-#print axioms exists_servedTracked
-
 end Hilbert16.CleanRoom.JointGrowth
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -381,48 +342,5 @@ open Filter Set Hilbert16.Blueprint
 variable {Tag T₀ : Type} {m n n₀ k : ℕ} {F : FlagSignature m k} {b : Space n} {b₀ : Space n₀}
   {C : PacketCore Tag F n b} {C₀ : PacketCore T₀ F n₀ b₀}
   {V : ServedChart C} {near : Set (ComplexSpace n)} {growth : PacketRequest m n k b → ℝ}
-
-/-- The ray service constructs the selected admission. At a sample with
-the additional clearance, the literal reading keeps the same input there. -/
-theorem exists_servedReservedWith (S : RoomService V near) {depth : RayDepth V.chart}
-    (anchors : PacketRegimeWitness C₀) (P : PreparedScalarAnswers V.carrier C growth) :
-    ∃ jets₂ : ℕ, ∀ (a : P.Answer) {jets₁ : ℕ},
-      ServesRoomsOwn V.chart V.mark V.order V.power near depth jets₁ (P.admission a) →
-      (P.admission a).ordinary.larger ⊆ near →
-      ∃ (side lead gap : ℝ), 0 ≤ lead ∧ 0 ≤ gap ∧ ∀ {R₁ : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b R₁ ι), max jets₂ (2 * jets₁ + 2) ≤ R₁.jetOrder →
-        max jets₂ (2 * jets₁ + 2) ≤ R₁.taylorOrder →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep)) → ∀ step : ℝ, lead < step →
-        ∀ (O : StripTests n b ι) (box : Set (ComplexSpace n)), IsCompact box → box ⊆ (P.admission a).ordinary.larger →
-          (∀ i, MapsTo (O.value i) (interpolationStrip O.width) box) → O.SlowAfter O.start →
-          ∃ far : RateThreshold m, CommonFar A far ∧ ∃ (D : ℝ)
-            (B : ControlledPacketTests F b (P.admission a)
-              (AnchoredPoint V.chart A O far gap ((P.admission a).backstep + step))),
-            0 < D ∧ RaysBounded B side depth D ∧
-            (∀ p, ((P.reading a B).test p).input (p.1.time : ℂ) = (B.test p).input (p.1.time : ℂ)) ∧
-            (∀ p, (B.test p).geometry.commonStart + P.reserve a < p.1.time →
-              ((P.reading a B).test p).geometry.commonStart < p.1.time) ∧
-            ∃ E : ∀ p, PacketEvaluation C ((P.reading a B).test p),
-              Nonempty (DifferentiatedPacketBounds (P.reading a B) E) ∧
-              TrackedMembers V near growth (P.reading a B) E := by
-  obtain ⟨jets, produce⟩ := exists_servedTrackedAdmissionWith S (depth := depth) anchors
-  refine ⟨jets, fun a {jets₁} service within => ?_⟩
-  obtain ⟨side, lead, gap, lead0, gap0, chooseTests⟩ := produce (P.admission a) service within
-  refine ⟨side, lead, gap, lead0, gap0, fun A jet taylorOrder explicitA step leadStep O box compact fit range slow => ?_⟩
-  obtain ⟨far, common, D, B, seed, positive, rays, angular, taylor, explicit, seedLifts, _, bounded,
-    _, _, _, facts, rules, _⟩ := chooseTests A jet taylorOrder explicitA step leadStep O box compact fit range slow
-  have rule (i) := rules i _ (explicitA i.1.member)
-    ((i.1.cut.trans (facts i).2.2.2.1).trans_eq (B.test i).geometry_backstep)
-  have power (i) := (facts i).2.2.2.2.2.2
-  obtain ⟨E, bounds, tracked⟩ := TrackedRays.members_of_reserved P a rays rule explicit angular taylor
-    V.room le_rfl power seed seedLifts
-  refine ⟨far, common, D, B, positive, bounded, fun _ => rfl, fun p late => ?_, E, bounds, tracked⟩
-  rw [(B.test p).geometry_backstep] at late
-  change (B.test p).workingAnchor - ((P.working a).backstep + P.reserve a) + P.reserve a < p.1.time at late
-  rw [((P.reading a B).test p).geometry_backstep]
-  change (B.test p).workingAnchor - (P.working a).backstep < p.1.time
-  linarith
-
-#print axioms exists_servedReservedWith
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

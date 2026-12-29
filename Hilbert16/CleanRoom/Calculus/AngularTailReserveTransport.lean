@@ -1,29 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularReservedSourceFactors
-import Hilbert16.CleanRoom.Calculus.AngularSourceReserve
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.FringeTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SharedTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
 /-! # Source factors from the numerical reserve of the original reply
 
 Each finite tail calculation can read the original reply's reserve.
@@ -32,7 +10,6 @@ original source losses still permit every positive numerical loss level.
 Source: 03-separation.tex:91–112,174–205; 04-calculus.tex:407–429,513–527.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,20 +89,6 @@ theorem fringeTail_truncatedReserveTransport {hm : 0 < m} {g : Bool → LiftedFu
     (fringeTailBoundsRestrict_factor_output (S' := tailRequested ⟨0, hm⟩ 0 R)
       hl hu le_rfl (fun _ h => h) (fun _ h => h) TB hTB).1, htr⟩
 
-/-- Increasing the depth only weakens the fraction retained by a source.
-The selected tail bounds and source identities remain the same. -/
-theorem TailReserveTransport.monoDepth {T : PacketTailCore C D p π g}
-    {d d' : PacketRequest m n k b → ℕ} (h : TailReserveTransport T d) (larger : ∀ R, d R ≤ d' R) :
-    TailReserveTransport T d' := by
-  intro R hR hG W hW ι A E B K growth side
-  obtain ⟨TB, certificate⟩ := h R hR hG W hW ι A E B K growth side
-  have le : B.joinReserve ^ d' R ≤ B.joinReserve ^ d R := by
-    obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (larger R)
-    rw [hj, pow_add]
-    exact mul_le_of_le_one_right (pow_nonneg B.joinReserve_positive.le _) (pow_le_one₀
-      B.joinReserve_positive.le B.joinReserve_lt_one.le)
-  exact ⟨TB, certificate.mono (pow_nonneg B.joinReserve_positive.le _) le⟩
-
 /-- A tail formed by a direct copying of its original sources has depth
 zero. This also applies to the free and zero tails. -/
 theorem tailReserveTransport_of_unit {T : PacketTailCore C D p π g}
@@ -148,11 +111,5 @@ theorem exists_raisedSourceReserve (N : ℕ) {θ : ℝ} (hθ : θ < 1)
     rw [hj, pow_add]
     exact mul_le_of_le_one_right (pow_nonneg r0.le _) (pow_le_one₀ r0.le r1.le)
   exact exactBound.trans (pow_le_pow_left₀ r0.le (B.le_raiseReserve r r1) _)
-
-#print axioms SymbolReserveTransport.of_tail
-#print axioms fringeTail_truncatedReserveTransport
-#print axioms TailReserveTransport.monoDepth
-#print axioms tailReserveTransport_of_unit
-#print axioms exists_raisedSourceReserve
 
 end Hilbert16.CleanRoom

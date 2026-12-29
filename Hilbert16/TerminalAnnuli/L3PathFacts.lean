@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L2PathPack
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Flat
 import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogTransfer
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.L2PathPack
 /-!
 # The straightened law along actual subarcs of a straightening cell
 
@@ -129,7 +113,5 @@ theorem l3_path_facts (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
   refine ⟨W, hWs, hWf, fun ϑ hϑ => ⟨hX ϑ hϑ, hv ϑ hϑ, hlaw ϑ hϑ, ?_⟩⟩
   exact T.flat_realValue_eq _
     (L3Setup.straight_args_mem hs aq βq hβ ha0 ord hord χ ϑ (W ϑ) (hX ϑ hϑ))
-
-#print axioms l3_path_facts
 
 end Hilbert16.TerminalAnnuli

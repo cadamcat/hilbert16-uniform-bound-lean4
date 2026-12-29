@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedStripOperation
-import Hilbert16.TerminalAnnuli.MixedLayout
 /-! # Both mixed endpoint operations retain one previously fixed cut -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

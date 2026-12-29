@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # Monotone signed phases on band slices
 
@@ -63,23 +60,6 @@ theorem ec_phase_strictMonoOn (geometry : AngularGeometry P) {sign : Bool}
     have hpay := mul_lt_mul_of_pos_right herror hpos
     have hle := (abs_le.mp hspeed).1
     nlinarith
-
-theorem ec_phase_nonneg (geometry : AngularGeometry P) {sign : Bool}
-    {j l : Fin m} {u v : ℝ} (hv : atHeight sign u v ∈ (geometry.room sign j).domain)
-    (hjl : j ≤ l) (hvpos : 0 ≤ v) (herror : geometry.error.value u ≤ 1) :
-    0 ≤ ecPhase geometry sign j l u v := by
-  have him := geometry.angular_imaginary sign j l (atHeight sign u v) hjl hv
-  have hstart : (geometry.room sign l).start < u := by
-    have hu : (geometry.room sign j).start < u := by simpa only [ec_atHeight_re] using hv.1
-    rwa [geometry.common_start] at hu ⊢
-  have hrate := geometry.rates_positive sign l u hstart
-  have hpay := mul_le_mul_of_nonneg_right herror (mul_nonneg hvpos hrate.le)
-  rw [ec_atHeight_re, ec_atHeight_im] at him
-  cases sign <;>
-    simp only [lateralSign, Bool.false_eq_true, ↓reduceIte, one_mul, neg_one_mul,
-      abs_neg, abs_of_nonneg hvpos] at him <;>
-    simp only [ecPhase, lateralSign, Bool.false_eq_true, ↓reduceIte, one_mul, neg_one_mul] <;>
-    have hle := (abs_le.mp him).1 <;> have hge := (abs_le.mp him).2 <;> nlinarith
 
 theorem ec_phase_le_owning (geometry : AngularGeometry P) {sign : Bool}
     {j l : Fin m} {u v : ℝ} (hv : atHeight sign u v ∈ (geometry.room sign j).domain)

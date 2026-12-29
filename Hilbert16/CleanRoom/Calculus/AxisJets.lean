@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
 import Hilbert16.CleanRoom.Calculus.GapJets
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Jets of a gap at the real ray
 
 A smooth function whose derivative of some order is bounded by a positive power of the height above a point has that
@@ -10,32 +6,12 @@ derivative zero at the point. Two determinations which agree on the real line ne
 has first derivative zero there have the same derivative at the point.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–77,675–687,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
 
 open Filter Set Hilbert16.Blueprint
 open scoped Topology ContDiff
-
-/-- A derivative of a smooth function which is bounded by a positive power of the height above a point is zero at the
-point. -/
-theorem iteratedDeriv_zero_of_small {f : ℝ → ℂ} {U : Set ℝ} (openU : IsOpen U) (zero : (0 : ℝ) ∈ U)
-    (smooth : ContDiffOn ℝ (⊤ : ℕ∞) f U) (r : ℕ) {C : ℝ} {e : ℕ} (e0 : 0 < e)
-    (bound : ∀ᶠ t in 𝓝[>] (0 : ℝ), ‖iteratedDeriv r f t‖ ≤ C * t ^ e) : iteratedDeriv r f 0 = 0 := by
-  have cont : ContinuousOn (iteratedDeriv r f) U := by
-    have h := smooth.continuousOn_iteratedDerivWithin (m := r) (by exact_mod_cast le_top) openU.uniqueDiffOn
-    exact h.congr fun x hx => (iteratedDerivWithin_of_isOpen openU hx).symm
-  have at0 : ContinuousAt (iteratedDeriv r f) 0 := cont.continuousAt (openU.mem_nhds zero)
-  have lim1 : Tendsto (iteratedDeriv r f) (𝓝[>] (0 : ℝ)) (𝓝 (iteratedDeriv r f 0)) :=
-    at0.tendsto.mono_left nhdsWithin_le_nhds
-  have small : Tendsto (fun t : ℝ => C * t ^ e) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
-    have h : Tendsto (fun t : ℝ => C * t ^ e) (𝓝 0) (𝓝 (C * 0 ^ e)) :=
-      (continuous_const.mul (continuous_pow e)).tendsto 0
-    rw [zero_pow e0.ne', mul_zero] at h
-    exact h.mono_left nhdsWithin_le_nhds
-  have lim2 : Tendsto (iteratedDeriv r f) (𝓝[>] (0 : ℝ)) (𝓝 0) := squeeze_zero_norm' bound small
-  exact tendsto_nhds_unique lim1 lim2
 
 variable {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
 

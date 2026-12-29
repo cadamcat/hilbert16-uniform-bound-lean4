@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DependentPower
 import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.LeafTailItems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.SymbolBandItems
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailAlgebraItems
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
+import Hilbert16.OwningSymbols.SymbolBandItems
 /-! # The retained scales and the retained symbol series read only items
 
 A retained scale coefficient is the congruent product of the retained exponential coefficient and the displayed monomial, and
@@ -39,7 +11,6 @@ the retained symbol series descends from the retained scales by the series algeb
 items of their requests, and only the data before the ceiling, when the later symbols at the slot do.
 Source: `04-calculus.tex:141–158,245–313,314–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -186,9 +157,5 @@ theorem retainedSymbolSeries_keepsNamed (hσ : ∀ q h, (σ q h slot).toPacketTa
   symbolDescent_keepsNamed C D i hi slot σ hsource _ (fun l hl hdep => retainedScaleInput_keepsNamed C D i hi l hl hdep) hσ
 
 end
-
-#print axioms retainedScaleCoef_reads
-#print axioms retainedSymbolSeries_reads
-#print axioms retainedSymbolSeries_keepsNamed
 
 end Hilbert16.RetestCompatibility.DerivativePassive

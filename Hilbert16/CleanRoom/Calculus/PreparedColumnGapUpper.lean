@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedColumnRateUpper
-import Hilbert16.CleanRoom.Calculus.PreparedDependentOrdering
-import Hilbert16.CleanRoom.Calculus.PreparedFreeBoundaryFloor
-import Hilbert16.CleanRoom.Calculus.PreparedLeadingPolylog
-import Hilbert16.CleanRoom.Calculus.PreparedNonadjacentGapBounds
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
-import Hilbert16.CleanRoom.Calculus.PreparedSaturatedBoundary
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Common polylogarithmic upper bounds for the prepared real gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -243,8 +227,5 @@ theorem controlledFamily_preparedGapUpper (anchors : PacketRegimeWitness C)
     controlledFamily_preparedGapUpper_uniform (F := F) anchors hM A.commonBound A.polylogBound
   obtain ⟨H, common, bound⟩ := uniform A le_rfl le_rfl
   exact ⟨K, power, H, Kpos, common, bound⟩
-
-#print axioms controlledFamily_preparedGapUpper_uniform
-#print axioms controlledFamily_preparedGapUpper
 
 end Hilbert16.CleanRoom

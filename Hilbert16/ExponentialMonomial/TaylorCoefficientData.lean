@@ -1,14 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
+import Hilbert16.ExponentialMonomial.TaylorOnPath
 import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
 import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueOne
 import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueSmul
 import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueTruncate
-import Hilbert16.ExponentialMonomial.Pending.TaylorTermValueMul
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Finite evaluated coefficients of the band expansion -/
 
 noncomputable section

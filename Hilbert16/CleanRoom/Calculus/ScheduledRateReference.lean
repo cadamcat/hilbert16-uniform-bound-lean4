@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
 /-! # Rate and gap comparisons on the given reference class
 
 The first vertical comparison supplies ordinary room growth with an
@@ -18,7 +8,6 @@ leaves every quantitative control of the admitted family unchanged.
 Source: `02-flags.tex:338–364`; `03-separation.tex:91–112,142–172`;
 `04-calculus.tex:34–77,223–241,291–313,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -39,7 +28,5 @@ theorem ScheduledFamilyBounds.Contains.rates {K : ScheduledFamilyBounds m} (with
   rw [hard.rates e]
   change _ ↔ e ∈ A.threshold.comparisons.filter (fun d => decide (RateGapExpression d.1)) ∧ _
   simp only [List.mem_filter, decide_eq_true_eq, and_assoc, and_self]
-
-#print axioms ScheduledFamilyBounds.Contains.rates
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

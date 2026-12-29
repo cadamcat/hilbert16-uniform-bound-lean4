@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Order.ToIntervalMod
 import Hilbert16.BoundaryPassages.Jordan
-import Hilbert16.Challenge
 /-! # Isolation of a local arc in a simple periodic curve -/
 
 noncomputable section
@@ -58,8 +57,5 @@ theorem periodic_local_image {z : ℝ → Plane} {T : ℝ} (hT : 0 < T)
   refine ⟨u, ?_, rfl⟩
   by_contra hnu
   exact hw ⟨u, ⟨hu, hnu⟩, rfl⟩
-
-#print axioms periodic_injOn_period
-#print axioms periodic_local_image
 
 end Hilbert16.BoundaryPassages

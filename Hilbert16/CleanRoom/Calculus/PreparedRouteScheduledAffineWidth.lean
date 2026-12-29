@@ -1,42 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Square
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegimeBall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.PlanValues
-import Hilbert16.CleanRoom.ResidualLog
 import Hilbert16.CleanRoom.ResidualPartials
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StartComparison
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # A strict monomial with a bounded affine logarithmic remainder -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -124,24 +91,5 @@ theorem affineWidth_jet (uncut : D.NoCut) (formation : Route.ScheduledPreparedFo
   filter_upwards [room] with a ha x hx
   rw [dist_zero_right]
   exact (ha x hx).2
-
-theorem affineWidth_feedback (uncut : D.NoCut) (formation : Route.ScheduledPreparedFormationOn source)
-    (strict : 0 < ν) :
-    Tendsto (fun x => D.affineWidth ν c u x • fderiv ℝ (Real.log ∘ D.affineWidth ν c u) x)
-      D.sourceFilter (𝓝 0) := by
-  have vanishes : Tendsto (fun x => fderiv ℝ (D.affineWidth ν c u) x) D.sourceFilter (𝓝 0) := by
-    rw [tendsto_zero_iff_norm_tendsto_zero]
-    simpa only [norm_zero, norm_iteratedFDeriv_one] using (D.affineWidth_jet ν c u uncut formation strict 1).norm
-  refine vanishes.congr' ?_
-  filter_upwards [uncut.source_inside] with x hx
-  have positive := D.affineWidth_pos ν c u x
-  have diff := (D.affineWidth_analytic ν c u x hx).differentiableAt
-  have slope := diff.hasFDerivAt.log positive.ne'
-  rw [show fderiv ℝ (Real.log ∘ D.affineWidth ν c u) x = _ from slope.fderiv,
-    smul_smul, mul_inv_cancel₀ positive.ne', one_smul]
-
-#print axioms affineWidth_log_partial
-#print axioms affineWidth_jet
-#print axioms affineWidth_feedback
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

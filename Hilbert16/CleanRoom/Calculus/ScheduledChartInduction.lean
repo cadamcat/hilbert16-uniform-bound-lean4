@@ -1,39 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFiniteMarkedReduction
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.NonnegativeWindowCleanup
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedMarkedAdmission
-import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.ScheduledJointPlans
 import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredRecord
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecordedRoot
+import Hilbert16.CleanRoom.Calculus.ScheduledSweptMember
 import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The common chart of a finite packet calculation -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -98,13 +69,6 @@ variable (H : ScheduledChartInduction V near order L)
 
 include H
 
-/-- Read a finite list, allowing several uses of a single occurrence.
-Source: `04-calculus.tex:191–209,223–241`. -/
-theorem listed (index : Fin s → Fin v) :
-    ScheduledPreparedListedOn V near order (fun i => (L (index i)).core) :=
-  ⟨v, L, index, fun _ => rfl, H.covers,
-    { H.law with answered := ⟨H.growth, H.shape, H.answers, H.short, H.announced⟩ }⟩
-
 /-- Restrict each occurrence of the measured list together with its
 own datum. Source: `04-calculus.tex:223–241,1068–1087`. -/
 theorem recorded (index : Fin s → Fin v) (measured : MeasuredOn V L)
@@ -115,31 +79,6 @@ theorem recorded (index : Fin s → Fin v) (measured : MeasuredOn V L)
       ⟨H.context.regime⟩, measured, H.head⟩
   exact (ScheduledPreparedRecorded.of_law H.covers law (fun e => ⟨H.datum e, data e⟩)).select index
 
-/-- The selected datum, with its own order and growth, is read on
-the given scheduled list using its actual working plans.
-Source: `04-calculus.tex:42–77,223–241,663–713,751–817`. -/
-theorem listedDatum (e : Fin v) : ScheduledListedDatumOn V (H.datum e) := by
-  refine ⟨v, L, e, near, order, H.law, rfl, H.levels e, H.growth, H.answers, H.datum,
-    H.short, H.announced, HEq.rfl, H.shape, H.measured, fun R => ?_⟩
-  obtain ⟨a, common, room, on, same, small, large, pays, working⟩ := H.plans R
-  exact ⟨⟨a, common, room, on, same, small, large, pays, working⟩⟩
-
-/-- The rate applies to the actual controlled reply, at the announced
-cutoff floor. Source: `04-calculus.tex:407–432,505–537`. -/
-theorem negativeRate (values : PreparedNegativePrefixValues) (e : Fin v)
-    (positive : (L e).core.tree.array.IsPositive) :
-    NegativeRateBelowLastAfterWithSourceLosses (H.datum e) (H.paths e) V.mark := by
-  rcases H.cleanup e positive with children | marked | scheduled
-  · exact NegativeRateBelowLastAfter.withSourceLosses (V := V)
-      (negativeRateBelowLastAfter_of_nonnegativeChildren children)
-  · exact values V _ _ ((Nat.zero_le _).trans_lt C.firstBand.isLt) marked
-  · exact scheduled.negativeRate ((Nat.zero_le _).trans_lt C.firstBand.isLt)
-
 end ScheduledChartInduction
-
-#print axioms ScheduledChartInduction.listed
-#print axioms ScheduledChartInduction.recorded
-#print axioms ScheduledChartInduction.listedDatum
-#print axioms ScheduledChartInduction.negativeRate
 
 end Hilbert16.CleanRoom.Route

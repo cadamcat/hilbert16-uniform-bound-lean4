@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
-import Hilbert16.Blueprint.Matching.WordData.TargetRegular
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
 import Hilbert16.MatchingSystems.TargetRank
 
 /-!

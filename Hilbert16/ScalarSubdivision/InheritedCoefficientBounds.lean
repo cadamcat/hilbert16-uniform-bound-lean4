@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.CauchyJetBounds
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
 import Hilbert16.ScalarSubdivision.ScalarJetBounds
+import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 /-! # Taylor coefficient bounds inherited from an absolute analytic disk bound -/
 
 noncomputable section
@@ -53,7 +46,5 @@ theorem leading_coefficient_le_of_absolute (C : RegularCriticalBranch P B n θ)
   field_simp
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.leading_coefficient_le_of_absolute
 
 end Hilbert16.ScalarSubdivision

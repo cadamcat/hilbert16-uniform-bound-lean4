@@ -1,7 +1,5 @@
-import Hilbert16.MixedLayers.CarlemanBasic
-import Hilbert16.MixedLayers.Pending.CarlemanMajorant
-import Hilbert16.MixedLayers.Pending.CarlemanPowers
 import Hilbert16.MixedLayers.Pending.CarlemanSystem
+import Hilbert16.MixedLayers.Pending.CarlemanPowers
 import Hilbert16.MixedLayers.Pending.CarlemanUnique
 /-!
 # Forest sums are the scalar solution

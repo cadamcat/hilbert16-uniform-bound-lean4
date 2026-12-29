@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphCrossLoss
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.OneRateLayers.Pending.CutoffEnteringAffine
-import Hilbert16.OneRateLayers.Pending.EnteringExceptionalLog
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.JoinDecay
 /-! # Entering losses at the fixed graph sources -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -158,17 +146,5 @@ theorem graphRateEnteringCosts_of_source (B : DifferentiatedPacketBounds T E)
       exact (joinLoss src.member src.sign p z (graph_source_join_collar T src isJoin active)
         (fun v mem => ready v (extra v (List.mem_append_right _ mem))) j later).trans
         (add_le_add (le_refl _) ((le_max_right (a + a * K₀) K₁).trans larger))
-
-/-- A rate-and-gap entering event also supplies the frame's ordinary named-threshold
-event. Source: `04-calculus.tex:59–77,407–429`. -/
-theorem GraphRateEnteringCosts.frame {B : DifferentiatedPacketBounds T E}
-    (enter : GraphRateEnteringCosts T B) : NumericalChartFrameEnteringCosts T B := by
-  intro ε positive
-  obtain ⟨K, H, far, event⟩ := enter ε positive
-  exact ⟨max K 0, H, far.expressions, fun c G larger extra =>
-    ⟨(le_max_right K 0).trans larger, event c G ((le_max_left K 0).trans larger) extra⟩⟩
-
-#print axioms graphRateEnteringCosts_of_source
-#print axioms GraphRateEnteringCosts.frame
 
 end Hilbert16.CleanRoom

@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RetainedSourceProduct
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
 import Hilbert16.ExponentialMonomial.DisplayedIndexedSources
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedSourceCoefficients
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.DisplayedSourcePoints
-import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.FormulaBaseSources
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.Blueprint.Pending.RetainedSourceProduct
 /-! # Retained source products on the literal original index type -/
 
 noncomputable section

@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
 import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
 /-! # The item part of an internal estimate on a finite list
 
 The input words used in a Taylor estimate may be longer than the
@@ -28,7 +9,6 @@ The selected path still uses the original word guard.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:34–77,223–241,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -79,9 +59,6 @@ theorem _root_.Hilbert16.Blueprint.HeldItemsCovered.gatherInputs {α : Type} (co
     fun _ _ _ h _ fresh => (fresh h).elim, fun _ _ _ h _ => h⟩
   | cons i rest ih =>
     exact (paid i List.mem_cons_self).joinInputs (ih fun j hj => paid j (List.mem_cons_of_mem _ hj))
-
-#print axioms priorWords_later
-#print axioms HeldItemsCovered.gatherInputs
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
@@ -138,7 +115,5 @@ theorem gatheredInputs (preserves : rule.KeepsHeld)
   · rw [h] at at_x paid
     obtain rfl : y = x := at_x
     exact (kept e present).ofEarlier paid rfl
-
-#print axioms gatheredInputs
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

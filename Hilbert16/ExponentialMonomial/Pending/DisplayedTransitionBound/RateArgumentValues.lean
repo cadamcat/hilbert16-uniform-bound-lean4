@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
 import Hilbert16.ExponentialMonomial.DependentPower
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateArgumentOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateArgumentStructure
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateTranslationExponent
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueOne
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueSmul
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Exact values of formal dependent rate arguments and differences -/
 
 noncomputable section

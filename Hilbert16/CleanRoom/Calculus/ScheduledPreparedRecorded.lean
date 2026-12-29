@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Room
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
 /-! # Lists retained by a finite packet calculation -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -59,10 +50,6 @@ theorem ScheduledPreparedRecorded.recut_all (h : ScheduledPreparedRecorded C X)
 theorem ScheduledPreparedRecorded.affine (L : Space n ≃L[ℝ] Space n) (record : ScheduledPreparedRecorded C X) :
     ScheduledPreparedRecorded (affineCore b c L C) (fun i => affineCore b c L (X i)) :=
   ScheduledRecords.affine L record
-
-#print axioms ScheduledPreparedRecorded.select
-#print axioms ScheduledPreparedRecorded.recut_all
-#print axioms ScheduledPreparedRecorded.affine
 
 end JointGrowth.LaterWordsDraft
 end Hilbert16.CleanRoom

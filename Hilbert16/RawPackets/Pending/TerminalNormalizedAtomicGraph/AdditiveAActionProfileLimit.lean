@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOrderedField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOriginal
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionRoom
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionStableKernel
-import Hilbert16.TerminalModels.BoundedActionTime
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionRealField
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOrderedField
 /-! # The original spare profile radius at the actual limiting action tuple -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels

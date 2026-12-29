@@ -2,8 +2,6 @@ import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import Mathlib.Analysis.Calculus.Taylor
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CoordinateJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 /-! # Taylor remainders on actual complex argument segments -/
 
 noncomputable section

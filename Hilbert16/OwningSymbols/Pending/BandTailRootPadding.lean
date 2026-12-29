@@ -1,23 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The announced roots of a band demand
 
 Source: 04-calculus.tex:101–127,245–268,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -101,8 +91,5 @@ theorem bandDemand_rootPadding_items (BA : BandAtlas BD) (RE : BandRootEstimates
   · simp only [bandDemand, joinReqs_mem_labels, tailRequested_again, parts]
   · simp only [bandDemand, joinReqs_mem_uses, tailRequested_again, parts]
   · simp only [bandDemand, joinReqs_mem_transitions, tailRequested_again, parts]
-
-#print axioms symbolDemand_tailRequested
-#print axioms bandDemand_rootPadding_items
 
 end Hilbert16.OwningSymbols

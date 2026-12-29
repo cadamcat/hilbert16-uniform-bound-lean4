@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartLogSmooth
+import Hilbert16.ChartRoomContinuation.Assembly
 /-! # The real axis of a selected chart determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -96,8 +84,5 @@ theorem interpolatedPath_vertical_derivative_zero (j : Fin m) (u : ℝ) (hu : t.
   simp only [iteratedDeriv_one, Complex.ofReal_zero, mul_zero, add_zero, pow_one] at vertical horizontal
   rw [vertical, ← horizontal, near.deriv_eq, hJet]
   rfl
-
-#print axioms interpolatedPath_logarithm_axis
-#print axioms interpolatedPath_vertical_derivative_zero
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

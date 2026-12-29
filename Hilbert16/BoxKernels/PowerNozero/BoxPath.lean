@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.ChartDynamics
 import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
@@ -181,9 +179,5 @@ theorem box_power_dynamics {P : ScalarIdentityPiece A} {ε : ℝ} (N : TerminalB
     unfold powerClockAlong
     field_simp
     rfl
-
-#print axioms normalized_clock
-#print axioms box_chart_dynamics
-#print axioms box_power_dynamics
 
 end Hilbert16.BoxKernels

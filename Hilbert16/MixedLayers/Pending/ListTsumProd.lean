@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.List.OfFn
 import Hilbert16.MixedLayers.Pending.PiTsumProd
 /-!
 # Geometric sums over words

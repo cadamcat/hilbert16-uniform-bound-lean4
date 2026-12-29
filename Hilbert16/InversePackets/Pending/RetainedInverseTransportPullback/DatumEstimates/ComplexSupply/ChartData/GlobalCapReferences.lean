@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
 import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
 /-! # Real cap estimates from the retained global free formulas -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagPaths
@@ -94,58 +86,5 @@ theorem globalFreeNodeRule_capped_reference_estimates (A : FlagSequence F) (q : 
     capFun_le_left capped.input_pos capped.tuning_pos u,
     capFun_le_right capped.input_pos capped.tuning_pos u,
     fun hrate => capFun_deriv_bounds capped.input_pos capped.tuning_pos smooth hrate⟩
-
-/-- The deficit in the cap's upper relative-rate bound is an explicit
-positive term when the controlling rate exceeds one. All parameters are
-those of the original cap rule. Source: 02-flags.tex:305–320,426–447. -/
-theorem globalFreeNodeRule_capped_reference_deficit (A : FlagSequence F) (q : ℕ)
-    (P : FreePath F) (B : ℝ) (tuning : Fin k → ℝ) (l next child : Fin k)
-    (successor : (F.freeNode next).val = (F.freeNode l).val + 1)
-    (d : Fin m) (owner : CapOwner A (F.freeNode l) d child)
-    (rule : GlobalFreeNodeRule A q P B tuning l) (u : ℝ) (after : P.start < u)
-    (fast : 1 < P.rate (F.freeNode child) u) :
-    let input := capInput (gapAt A q (F.freeNode l) (F.freeNode next))
-      (tuning l * A.scale q (F.freeNode child))
-    let x := expGap input P.anchor u
-    let y := tuning l * Real.exp (P.referenceLog (F.freeNode child) u)
-    let deficit := (P.referenceLog (F.freeNode l) u - P.referenceLog (F.freeNode next) u) *
-      P.rate (F.freeNode child) u - (P.rate (F.freeNode l) u - P.rate (F.freeNode next) u)
-    deficit = x * Real.exp (-(x / y)) * (P.rate (F.freeNode child) u - 1) ∧ 0 < deficit := by
-  dsimp only
-  let input := capInput (gapAt A q (F.freeNode l) (F.freeNode next))
-    (tuning l * A.scale q (F.freeNode child))
-  have capped := rule_capped (globalFreeNodeRule_on_domain rule) successor owner
-  have controls := globalFreeNodeRule_capped_reference_estimates A q P B tuning l next child
-    successor d owner rule u after
-  have smooth : Smooth (P.referenceLog (F.freeNode child)) :=
-    fun n => (P.referenceLog_smooth _).of_le (by exact_mod_cast le_top)
-  have valuePositive : 0 < tuning l * Real.exp (P.referenceLog (F.freeNode child) u) :=
-    capValue_pos capped.tuning_pos u
-  have cancellation : (tuning l * Real.exp (P.referenceLog (F.freeNode child) u)) *
-      (expGap input P.anchor u /
-        (tuning l * Real.exp (P.referenceLog (F.freeNode child) u))) = expGap input P.anchor u := by
-    field_simp [capped.tuning_pos.ne']
-  have identity : (P.referenceLog (F.freeNode l) u - P.referenceLog (F.freeNode next) u) *
-      P.rate (F.freeNode child) u - (P.rate (F.freeNode l) u - P.rate (F.freeNode next) u) =
-      expGap input P.anchor u *
-        Real.exp (-(expGap input P.anchor u /
-          (tuning l * Real.exp (P.referenceLog (F.freeNode child) u)))) *
-        (P.rate (F.freeNode child) u - 1) := by
-    rw [controls.1, controls.2.1]
-    change capFun input P.anchor (tuning l) (P.referenceLog (F.freeNode child)) u *
-      P.rate (F.freeNode child) u -
-      deriv (capFun input P.anchor (tuning l) (P.referenceLog (F.freeNode child))) u = _
-    rw [deriv_capFun (x₀ := input) (a := P.anchor)
-      (show 0 < input from capped.input_pos) capped.tuning_pos smooth]
-    calc
-      _ = ((tuning l * Real.exp (P.referenceLog (F.freeNode child) u)) *
-          (expGap input P.anchor u /
-            (tuning l * Real.exp (P.referenceLog (F.freeNode child) u)))) *
-          Real.exp (-(expGap input P.anchor u /
-            (tuning l * Real.exp (P.referenceLog (F.freeNode child) u)))) *
-          (P.rate (F.freeNode child) u - 1) := by dsimp only [FreePath.rate]; ring
-      _ = _ := by rw [cancellation]
-  exact ⟨identity, identity.symm ▸ mul_pos
-    (mul_pos (expGap_pos capped.input_pos P.anchor u) (Real.exp_pos _)) (sub_pos.mpr fast)⟩
 
 end Hilbert16.InversePackets.DatumEstimates

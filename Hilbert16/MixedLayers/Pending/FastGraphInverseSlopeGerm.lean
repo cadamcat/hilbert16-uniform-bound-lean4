@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.FieldTaylorAnalytic
 import Hilbert16.MixedLayers.Pending.ImbalanceDegreeBound
+import Hilbert16.MixedLayers.FastCoefficientData
+import Hilbert16.MixedLayers.Pending.FieldTaylorAnalytic
 noncomputable section
 
 namespace Hilbert16.MixedLayers

@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelSeed
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledLabelSeed
 /-! # The initial anchor plan at a scheduled occurrence
 
 After choosing the scalar answer and its reserve, take the native
@@ -37,7 +8,6 @@ already chosen join is needed to select this plan.
 Source: `03-separation.tex:91–112,142–147,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -126,9 +96,5 @@ theorem nativeReplies (room : ctx.carrier.room = carrier.room)
   exact carried
 
 end ScheduledAnchorPlan
-
-#print axioms PreparedListAnswerData.cappedAnchorPlan
-#print axioms ScheduledAnchorPlan.ordinary
-#print axioms ScheduledAnchorPlan.nativeReplies
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

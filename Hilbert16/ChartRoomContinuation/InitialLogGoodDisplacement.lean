@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialGoodAngularDisplacement
-import Hilbert16.ChartRoomContinuation.PointwiseLogPerturbation
-import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 import Hilbert16.Separation.GoodPhase
+import Hilbert16.ChartRoomContinuation.PointwiseLogPerturbation
 /-! # Good-contour displacement from the background difference -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -77,7 +70,5 @@ theorem initialBand_good_height_le_of_background_difference
   have logBound' : ‖x‖ ≤ (1 + Real.exp 1 * K) ^ m * P'.rate j u * B := by
     simpa only [real, rate] using logBound
   exact phase.trans (logBound'.trans_eq (by ring))
-
-#print axioms initialBand_good_height_le_of_background_difference
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

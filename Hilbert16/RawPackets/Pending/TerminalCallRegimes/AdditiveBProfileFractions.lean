@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Exact reanchoring of signed additive profiles
 
 The internal amplitudes are values of the original full weighted profiles.
@@ -8,7 +7,6 @@ and the right profile at the end of the local interval.
 Source: 10-terminal.tex:530–555; 11-counting.tex:734–750.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

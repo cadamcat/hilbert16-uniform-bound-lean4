@@ -1,37 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.InitialChartTraceList
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnExtension
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnInitial
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnLater
-import Hilbert16.CleanRoom.Calculus.ScheduledUnreservedClasses
-import Hilbert16.CleanRoom.Calculus.TraceChartCopies
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListExtension
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.TerminalAtlas.InitialChartCore
 /-! # Append measured primitive calls on the common chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -127,8 +99,5 @@ theorem measuredSweptList_initialChart_append {T : Fin v → FrameAtom L} {chart
   refine ReadsAtMarks.of_rawCopies (V := chart) read Z fun sign α _ t' y r => ?_
   obtain ⟨s, tag, domain, value⟩ := copies sign α t' r.representative
   exact ⟨⟨s, domain.symm ▸ r.contains, tag⟩, EventuallyEq.of_eq value.symm⟩
-
-#print axioms MeasuredSweptList.appendSwept
-#print axioms measuredSweptList_initialChart_append
 
 end Hilbert16.CleanRoom.JointGrowth

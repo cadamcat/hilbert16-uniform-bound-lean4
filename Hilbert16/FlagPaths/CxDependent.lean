@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
 import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.CxSetup
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealAffine
-import Hilbert16.FlagPaths.RealBlockEnd
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Vertical control at dependent nodes
 -/
@@ -280,4 +260,3 @@ theorem cgood_dependent (hall : âˆ€ i, Good V S i) (hA : Saturated A) (hJ : 1 â‰
       _ = _ := by ring
 
 end Hilbert16.FlagPaths
-

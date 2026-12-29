@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceRadiusAnti
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceRadiusAnti
 /-! # Monotonicity of finite ordinary function source plans -/
 
 noncomputable section

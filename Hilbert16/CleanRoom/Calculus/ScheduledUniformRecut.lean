@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
+import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReplyTransport
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.Tools.JointLawListRecut
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
 /-! # The common order and precision on a restricted product
 
 First fit the ordinary room to the new real domain. Every later
@@ -30,7 +11,6 @@ both order bounds and the precision at the selected power.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,223–241,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -90,8 +70,5 @@ theorem UniformFloors.recut (measured : S.UniformFloors) :
     obtain ⟨next, selected, floor, size⟩ := serve R joins items jet taylor advance held entries
     let a' := recutSelectedAnswer S context inside nonempty a some on selected.scheduled
     exact ⟨a', selected, floor.recut context inside nonempty (a := a'), size⟩
-
-#print axioms FullFloor.recut
-#print axioms UniformFloors.recut
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

@@ -1,6 +1,5 @@
 import Mathlib.Data.Finset.Sort
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.ScalarElimination
 import Hilbert16.Separation.Flags
 /-!
@@ -139,7 +138,5 @@ def signatureOfFreeSet {m : ℕ} (free : Finset (Fin m)) (c : Fin m → Fin m �
     (c : Fin m → Fin m → ℝ) (ht hl) :
     Set.range (signatureOfFreeSet free c ht hl).freeNode = (free : Set (Fin m)) :=
   Finset.range_orderEmbOfFin free rfl
-
-#print axioms log_relation_leading
 
 end Hilbert16.FlagSequences

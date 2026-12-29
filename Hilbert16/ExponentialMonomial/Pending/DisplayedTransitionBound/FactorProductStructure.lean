@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleProductCoefficients
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorOccurrence
 /-! # Scale product structure of the original finite atlas product -/
 
 noncomputable section

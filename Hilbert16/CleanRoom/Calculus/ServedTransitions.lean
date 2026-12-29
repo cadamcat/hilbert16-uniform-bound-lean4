@@ -1,34 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
+import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedNode
 import Hilbert16.CleanRoom.Calculus.ScheduledTransitionInventory
-import Hilbert16.CleanRoom.Calculus.SeriesCore
 import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.Retest.PrefixSupport
 /-! # The transitions of a solved member at one requested transition
 
 For a solved scalar and one requested transition, with the canonical truncations of the trees, there are finitely many old
@@ -37,7 +15,6 @@ a family are served by adjacent sheets of the graph which meet these demands, th
 labels of the background trees have their transitions of the differentiated bounds, uniformly over the family.
 Source: `03-separation.tex:91–112,132–147,1107–1115`; `04-calculus.tex:46–77,95–109,141–158,280–306,494–537,1005–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -48,20 +25,6 @@ open scoped Topology
 variable {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k} {b : Space n} {u : Space q}
   {P : OrdinaryImplicitProblem Tag F n q b u} {S : RealSquarePacketSystem P}
   {R : PacketRealImplicitRoom S} {B : RealOrdinaryBranch R.problem} {G : LiftedImplicitGraph S R B}
-
-variable (P) in
-/-- One step order below all increments of all nodes. Source: `04-calculus.tex:978–1004`. -/
-theorem exists_common_gain {p : ℝ} (pos : 0 < p) : ∃ gain : ℝ, 0 < gain ∧ gain ≤ p ∧
-    ∀ sign (j : Fin m), ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g := by
-  classical
-  choose g g0 gp low using fun x : Bool × Fin m => exists_gain P x.1 x.2 pos
-  obtain ⟨y, hy, least⟩ := (insert p (Finset.univ.image g)).exists_min_image id ⟨p, Finset.mem_insert_self _ _⟩
-  refine ⟨y, ?_, least p (Finset.mem_insert_self _ _), fun sign j a ha =>
-    (least _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem g (Finset.mem_univ (sign, j))))).trans (low (sign, j) a ha)⟩
-  rcases Finset.mem_insert.mp hy with rfl | h
-  · exact pos
-  · obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp h
-    exact g0 x
 
 theorem ServedPoint.mono {symbols : OwningDerivativeSymbols S.context} {A : PacketAtlas Tag F (n + q) (Fin.append b u)}
     {clean : Bool} {gain c : ℝ} {X X' : Finset (Demand m n k q)} (sub : X ⊆ X') {sign : Bool} {j : Fin m} {lift next : G.Lift}
@@ -108,63 +71,6 @@ theorem matches_cases {t : TransitionRequest m} {sign : Bool} {j : Fin m} {α : 
   obtain ⟨e, h⟩ := h
   have e1 : t.band.castSucc = j.castSucc := congrArg Sigma.fst h
   exact ⟨e, Fin.castSucc_injective _ e1, (Sigma.mk.inj h).2⟩
-
-/-- One requested transition of a solved member, in the three forms of the differentiated bounds, with the canonical
-truncations. The old items are fixed with the transition; after the number of derivatives one finite set of demands at them
-serves every family. The kept old items and the demands come before the item domains of the solved core.
-Source: `03-separation.tex:91–112,132–147,1107–1115`;
-`04-calculus.tex:46–77,95–109,141–158,280–306,494–537,1005–1105`. -/
-theorem served_transitions_lists (logs : ∀ sign j, C.logarithm sign j j = S.context.logarithm sign j j) {gain c : ℝ} (gain0 : 0 < gain)
-    (c0 : 0 < c) (low : ∀ sign (j : Fin m), ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g) (t : TransitionRequest m) :
-    ∃ kept : Finset (OldItem m q), ∀ N : ℕ, ∃ X : Finset (Demand m n k q), (∀ d ∈ X, d.Within kept) ∧
-      ∀ (lists : ItemDomainLists m n b) (W : PacketRequest m n k b), (∀ w ∈ W.derivatives, w.length ≤ N) → ∀ (ι : Type) (A : ControlledPacketTests F b W ι)
-        (E : ∀ i, PacketEvaluation (listedCore (seriesCore G D path C clean hC inside marks) tag direction lists) (A.test i)) (H : RateThreshold m) (K : ℝ), 1 ≤ K →
-        (∀ i, ∀ z ∈ (A.test i).admittedRegion H t.sign t.band .fringe,
-          TransitionServed D path C clean hC inside marks tag direction lists gain c X (E i) z t) →
-        (∃ U : UniformTransition A E t H K,
-          U.truncation = sourcePrefixTruncation ((listedCore (seriesCore G D path C clean hC inside marks) tag direction lists)).tree t.sign t.band t.prefixValues t.budget) ∧
-        (∀ l, t.Matches t.sign t.band 0 → ∃ U : UniformBackgroundTransition A E l t.sign t.band t.budget H K,
-          U.truncation = sourcePrefixTruncation (((listedCore (seriesCore G D path C clean hC inside marks) tag direction lists)).backgroundAtlas l).tree t.sign t.band 0 t.budget) ∧
-        ∀ l, t.prefixValues ≠ 0 → RequestedBackgroundTransition W l t.sign t.band t.prefixValues t →
-          ∃ U : UniformBackgroundLabelTransition A E l t.sign t.band t.prefixValues t.budget H K,
-            U.truncation = sourcePrefixTruncation (((listedCore (seriesCore G D path C clean hC inside marks) tag direction lists)).backgroundAtlas l).tree t.sign t.band t.prefixValues t.budget := by
-  classical
-  obtain ⟨k1, h1⟩ := uniform_transition_lists D path C clean hC inside marks tag direction gain0 c0 logs t (low _ _)
-    (sourcePrefixTruncation (seriesCore G D path C clean hC inside marks).tree t.sign t.band t.prefixValues t.budget) source_terms
-  choose k2 h2 using fun l : Fin m => uniform_background_transition_lists D path C clean hC inside marks tag direction gain0 c0 logs l t.sign t.band
-    t.budget (low _ _) (sourcePrefixTruncation ((seriesCore G D path C clean hC inside marks).backgroundAtlas l).tree t.sign t.band 0 t.budget)
-    (sourcePrefixTruncation_positive _ _ _ _ _) source_terms
-  choose k3 h3 using fun l : Fin m => uniform_label_transition_lists D path C clean hC inside marks tag direction gain0 c0 logs l t.sign t.band
-    t.prefixValues t.budget (low _ _) (sourcePrefixTruncation ((seriesCore G D path C clean hC inside marks).backgroundAtlas l).tree t.sign t.band t.prefixValues t.budget)
-    source_terms
-  refine ⟨k1 ∪ Finset.univ.biUnion fun l : Fin m => k2 l ∪ k3 l, fun N => ?_⟩
-  obtain ⟨X1, w1, h1⟩ := h1 N
-  choose X2 w2 h2 using fun l => h2 l N
-  choose X3 w3 h3 using fun l => h3 l N
-  have t2 (l : Fin m) : k2 l ∪ k3 l ⊆ k1 ∪ Finset.univ.biUnion fun l : Fin m => k2 l ∪ k3 l := fun d hd =>
-    Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨l, Finset.mem_univ _, hd⟩)
-  have s2 (l : Fin m) : X2 l ∪ X3 l ⊆ X1 ∪ Finset.univ.biUnion fun l : Fin m => X2 l ∪ X3 l := fun d hd =>
-    Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨l, Finset.mem_univ _, hd⟩)
-  refine ⟨X1 ∪ Finset.univ.biUnion fun l : Fin m => X2 l ∪ X3 l, fun d hd => ?_, fun lists W words ι A E H K K1 served =>
-    ⟨?_, fun l at' => ?_, fun l nz asked => ?_⟩⟩
-  · rcases Finset.mem_union.mp hd with h | h
-    · exact (w1 d h).mono Finset.subset_union_left
-    · obtain ⟨l, _, h⟩ := Finset.mem_biUnion.mp h
-      rcases Finset.mem_union.mp h with h | h
-      · exact (w2 l d h).mono (Finset.subset_union_left.trans (t2 l))
-      · exact (w3 l d h).mono (Finset.subset_union_right.trans (t2 l))
-  · exact h1 lists W words ι A E H K K1 fun i z hz =>
-      ⟨(served i z hz).parent, (served i z hz).child, by
-        obtain ⟨L, L', germs, point⟩ := (served i z hz).scalar
-        exact ⟨L, L', germs, point.mono Finset.subset_union_left⟩⟩
-  · exact h2 l lists W words ι A E H K K1 fun i z hz =>
-      ⟨(served i z hz).background_child l at', by
-        obtain ⟨L, L', germs, point⟩ := (served i z hz).backgrounds l
-        exact ⟨L, L', germs, point.mono (Finset.subset_union_left.trans (s2 l))⟩⟩
-  · exact h3 l lists W words ι A E H K K1 fun i z hz =>
-      ⟨((served i z hz).label l asked nz).1, ((served i z hz).label l asked nz).2, by
-        obtain ⟨L, L', germs, point⟩ := (served i z hz).backgrounds l
-        exact ⟨L, L', germs, point.mono (Finset.subset_union_right.trans (s2 l))⟩⟩
 
 /-- The integer ceiling of a budget lies below the cutoff of its source truncation. -/
 theorem ceil_lt_cutoff (B : ℝ) : (⌈B⌉₊ : ℝ) < max 0 B + 1 :=
@@ -279,31 +185,5 @@ theorem served_transitions_ceil (logs : ∀ sign j, C.logarithm sign j j = S.con
       ⟨((served i z hz).label l asked nz).1, ((served i z hz).label l asked nz).2, by
         obtain ⟨L, L', germs, point⟩ := (served i z hz).backgrounds l
         exact ⟨L, L', germs, point.mono (Finset.subset_union_right.trans (s2 l))⟩⟩
-
-/-- One requested transition of a solved member, in the three forms of the differentiated bounds, with the canonical
-truncations. The old items are fixed with the transition; after the number of derivatives one finite set of demands at them
-serves every family. Source: `03-separation.tex:91–112,132–147,1107–1115`;
-`04-calculus.tex:46–77,95–109,141–158,280–306,494–537,1005–1105`. -/
-theorem served_transitions (logs : ∀ sign j, C.logarithm sign j j = S.context.logarithm sign j j) {gain c : ℝ} (gain0 : 0 < gain)
-    (c0 : 0 < c) (low : ∀ sign (j : Fin m), ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g) (t : TransitionRequest m) :
-    ∃ kept : Finset (OldItem m q), ∀ N : ℕ, ∃ X : Finset (Demand m n k q), (∀ d ∈ X, d.Within kept) ∧
-      ∀ (W : PacketRequest m n k b), (∀ w ∈ W.derivatives, w.length ≤ N) → ∀ (ι : Type) (A : ControlledPacketTests F b W ι)
-        (E : ∀ i, PacketEvaluation solved (A.test i)) (H : RateThreshold m) (K : ℝ), 1 ≤ K →
-        (∀ i, ∀ z ∈ (A.test i).admittedRegion H t.sign t.band .fringe,
-          TransitionServed D path C clean hC inside marks tag direction lists gain c X (E i) z t) →
-        (∃ U : UniformTransition A E t H K,
-          U.truncation = sourcePrefixTruncation (solved).tree t.sign t.band t.prefixValues t.budget) ∧
-        (∀ l, t.Matches t.sign t.band 0 → ∃ U : UniformBackgroundTransition A E l t.sign t.band t.budget H K,
-          U.truncation = sourcePrefixTruncation ((solved).backgroundAtlas l).tree t.sign t.band 0 t.budget) ∧
-        ∀ l, t.prefixValues ≠ 0 → RequestedBackgroundTransition W l t.sign t.band t.prefixValues t →
-          ∃ U : UniformBackgroundLabelTransition A E l t.sign t.band t.prefixValues t.budget H K,
-            U.truncation = sourcePrefixTruncation ((solved).backgroundAtlas l).tree t.sign t.band t.prefixValues t.budget := by
-  obtain ⟨kept, stage⟩ := served_transitions_lists D path C clean hC inside marks tag direction logs gain0 c0 low t
-  exact ⟨kept, fun N => by obtain ⟨X, within, h⟩ := stage N; exact ⟨X, within, h lists⟩⟩
-
-#print axioms exists_common_gain
-#print axioms served_transitions
-#print axioms served_transitions_lists
-#print axioms served_transitions_ceil
 
 end Hilbert16.CleanRoom.Series

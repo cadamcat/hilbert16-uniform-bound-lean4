@@ -1,18 +1,5 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Pending.SubarcLogBetween
 import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # The coefficient along a subarc with bounded end coefficients
 

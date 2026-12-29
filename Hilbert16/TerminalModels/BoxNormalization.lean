@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.TerminalModels.BoxNormalizationBasic
 import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.Pending.FramedPieceFormMono
 import Hilbert16.TerminalModels.Pending.NozeroBoxScale
 import Hilbert16.TerminalModels.Pending.RescaledBox
 import Hilbert16.TerminalModels.Pending.RootBoxScale
+import Hilbert16.TerminalModels.Pending.FramedPieceFormMono
 import Hilbert16.TerminalModels.TerminalWiden
 /-! # Later frames with globally subanalytic amplitudes
 

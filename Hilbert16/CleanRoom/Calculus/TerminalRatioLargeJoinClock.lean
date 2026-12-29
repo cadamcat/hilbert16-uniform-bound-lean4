@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberGapWindows
-import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.JoinRatios
-import Hilbert16.Separation.JoinSlopeRatios
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
 /-! # Source ratios with a fixed clock allowance
 
 The source cost is compared on the same readiness inventory. The real
 floors and the size constraints on the target use only rate and gap
 comparisons. Source: `03-separation.tex:521–795,1335–1427`.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -372,7 +350,5 @@ theorem exists_large_slope_ratio_join_of_window_of_speed_clockWithin (G : Couple
       _ = G.sourcePrecision / 2 * (Real.exp (J / 4) * Real.exp (J / 4)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hJt' (by positivity)
   exact join_source_ratio_core B ht hmech hz hnz herrz herrBz hfp6 htp hΔ hΦ0 hcond₁ hcond₂
-
-#print axioms exists_large_slope_ratio_join_of_window_of_speed_clockWithin
 
 end Hilbert16.CleanRoom

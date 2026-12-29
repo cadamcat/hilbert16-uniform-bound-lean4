@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedDiskRescale
-import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
 /-! # Prepared disks of explicit free logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,9 +86,5 @@ theorem preparedLogDisk_freeBoundaryTower {L : ℂ → ℂ} {center : ℂ} {f x 
   obtain ⟨lastAnalytic, lastBound⟩ :=
     preparedLogDisk_sq towerOne (sq_nonneg C) (base + 2 + 2 * depth) towerAnalytic towerBound
   exact preparedLogDisk_add_uncapped (one_le_pow₀ towerOne) xNonnegative C4 _ lastAnalytic lastBound
-
-#print axioms explicitFreeIncrement_bound_on_disk
-#print axioms preparedLogDisk_add_uncapped
-#print axioms preparedLogDisk_freeBoundaryTower
 
 end Hilbert16.CleanRoom

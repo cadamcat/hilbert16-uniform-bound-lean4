@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWFieldRoom
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-! # The independent clock chamber of the actual integer mixed source -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

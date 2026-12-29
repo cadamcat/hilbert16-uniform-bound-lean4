@@ -1,17 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedActualMiddle
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedStateSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalEndpointLimits
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedActualOrdinaryRoom
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleFlow
 /-! # Subsequence selection with one fixed damped mixed source -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -45,19 +38,9 @@ def MixedDampedPreparedSource.reindex (V : MixedDampedPreparedSource C sequence 
   middle_damping_large := V.middle_damping_large.comp hσ.tendsto_atTop
   endpoint_regime := V.endpoint_regime.reindex σ hσ
 
-theorem MixedDampedPreparedSource.reindex_source (V : MixedDampedPreparedSource C sequence limit)
-    (σ : ℕ → ℕ) (hσ : StrictMono σ) : (V.reindex σ hσ).source = V.source := rfl
-
-theorem MixedDampedPreparedSource.reindex_cut (V : MixedDampedPreparedSource C sequence limit)
-    (σ : ℕ → ℕ) (hσ : StrictMono σ) : (V.reindex σ hσ).cut = V.cut := rfl
-
 theorem MixedDampedPreparedSource.reindex_state_margins
     (V : MixedDampedPreparedSource C sequence limit) (h : MixedDampedCutStateMargins C V)
     (σ : ℕ → ℕ) (hσ : StrictMono σ) : MixedDampedCutStateMargins C (V.reindex σ hσ) :=
   hσ.tendsto_atTop.eventually h
-
-theorem MixedDampedPreparedSource.reindex_whole_middle
-    (V : MixedDampedPreparedSource C sequence limit) (h : V.WholeMiddle)
-    (σ : ℕ → ℕ) (hσ : StrictMono σ) : (V.reindex σ hσ).WholeMiddle := h
 
 end Hilbert16.RawPackets

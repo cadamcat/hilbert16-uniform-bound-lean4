@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Exponential
 import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEst
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # The contour construction for one finite request
 

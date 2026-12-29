@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.SeamExtension
 import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
+import Hilbert16.Blueprint.CoupledCover
 /-!
 # Local formulas of the gluing by state seams
 

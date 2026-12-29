@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 import Hilbert16.ScalarSubdivision.RealRootMargins
 import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Regular roots on fixed intervals for nearby ordinary and profile data -/
 
 noncomputable section
@@ -84,7 +81,5 @@ theorem local_state_root_chart {n r : ℕ} (E : BoundedAnalyticField (n + r + 1)
   obtain ⟨z, hz, hroot, hmargin, _hdist, huniq⟩ := exists_unique_root_of_derivative_margin hρ (half_pos hc)
     (fun t ht => stateFieldValue_hasDerivAt E y X t (hdom t ht)) hsign hsmall
   exact ⟨hdom, z, hz, hroot, hmargin, huniq⟩
-
-#print axioms local_state_root_chart
 
 end Hilbert16.ScalarSubdivision

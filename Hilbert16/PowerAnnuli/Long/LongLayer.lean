@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.MainPath
-import Hilbert16.BoxKernels.PowerNozero.Pending.RatWeight
 import Hilbert16.PowerAnnuli.Long.LongFactor
+import Hilbert16.BoxKernels.PowerNozero.MainPath
 import Hilbert16.PowerAnnuli.Long.Pending.LongLayerRoom
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
+import Hilbert16.BoxKernels.PowerNozero.Pending.RatWeight
 /-!
 # One-rate layer specs of long power passages
 
@@ -271,9 +264,5 @@ theorem lm_layer_sum {c ρ σ D l₁ l₂ l : ℝ} (hσ : σ * σ = 1) (hD : 0 <
     rw [Real.rpow_eq_pow, Real.rpow_def_of_pos (Real.exp_pos x), Real.log_exp, mul_comm]
   simp only [Real.log_exp, hp] at h
   exact h
-
-#print axioms LongRoom.layerAt
-#print axioms LongRoom.centerSet_isCompact
-#print axioms lm_layer_sum
 
 end Hilbert16.PowerAnnuli

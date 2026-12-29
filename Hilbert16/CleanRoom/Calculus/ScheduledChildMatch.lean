@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.ScheduledChildReference
-import Hilbert16.CleanRoom.Calculus.ScheduledChildTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
 /-! # The same child at the marked trial and at the target
 
 The frame fixes the independent input and the free path marking.
@@ -28,7 +8,6 @@ The actual rate and reference logarithm at the target are unchanged,
 so that the decay estimate also uses the original join cost.
 Source: `03-separation.tex:115–147,1335–1354`, `04-calculus.tex:95–109,494–537,839–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -119,7 +98,5 @@ theorem DeletedChild.JetAt.ofServing
     simp only [Series.nextLift, dite_eq_left d.next, lifts]
   rw [raw, ← cost]
   exact bound a _ trial atPoint.left after
-
-#print axioms DeletedChild.JetAt.ofServing
 
 end Hilbert16.CleanRoom.Route

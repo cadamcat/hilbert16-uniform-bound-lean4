@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.AffineStatePieces
 import Hilbert16.TerminalModels.RescaledRootFields
 /-! # Nozero boxes on state shells around a simple root

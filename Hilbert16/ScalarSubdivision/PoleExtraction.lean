@@ -37,14 +37,6 @@ def poleCorrectionProduct (poles : Fin q → ℂ) (large : Fin q → Bool) (u : 
 def poleReciprocalUnit (poles : Fin q → ℂ) (large : Fin q → Bool) (u : ℂ) : ℂ :=
   ∏ k, (1 - poleRatio (poles k) (large k) u)⁻¹
 
-theorem poleStatePower_le (large : Fin q → Bool) : poleStatePower large ≤ q := by
-  calc
-    poleStatePower large ≤ ∑ _k : Fin q, 1 := by
-      apply Finset.sum_le_sum
-      intro k _
-      cases large k <;> simp [poleStateExponent]
-    _ = q := by simp
-
 theorem poleAmplitude_ne_zero (poles : Fin q → ℂ) (large : Fin q → Bool)
     (hp : ∀ k, large k = false → poles k ≠ 0) : poleAmplitude poles large ≠ 0 := by
   apply Finset.prod_ne_zero_iff.mpr
@@ -68,21 +60,5 @@ theorem poleProduct_factorization (poles : Fin q → ℂ) (large : Fin q → Boo
 theorem poleReciprocalUnit_eq_inv (poles : Fin q → ℂ) (large : Fin q → Bool) (u : ℂ) :
     poleReciprocalUnit poles large u = (poleCorrectionProduct poles large u)⁻¹ := by
   simp [poleReciprocalUnit, poleCorrectionProduct]
-
-theorem poleProduct_inv_factorization (poles : Fin q → ℂ) (large : Fin q → Bool)
-    {u : ℂ} (hu : u ≠ 0) (hp : ∀ k, large k = false → poles k ≠ 0) :
-    (∏ k, (u - poles k))⁻¹ =
-      (poleAmplitude poles large)⁻¹ * u ^ (-(poleStatePower large : ℤ)) *
-        poleReciprocalUnit poles large u := by
-  rw [poleProduct_factorization poles large hu hp, mul_inv, mul_inv,
-    zpow_neg, zpow_natCast, poleReciprocalUnit_eq_inv]
-
-theorem zero_pole_extraction (u : ℂ) :
-    poleBaseFactor 0 true * u ^ poleStateExponent true * (1 - poleRatio 0 true u) = u := by
-  simp [poleBaseFactor, poleStateExponent, poleRatio]
-
-#print axioms poleProduct_factorization
-#print axioms poleProduct_inv_factorization
-#print axioms poleAmplitude_ne_zero
 
 end Hilbert16.ScalarSubdivision

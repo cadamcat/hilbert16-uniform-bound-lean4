@@ -1,46 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LaterTransitionJets.ArgumentBounds
+import Hilbert16.MixedLayers.PolydiscCauchy
+import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalCoefficient
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableValueWide
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitionDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LaterTransitionJets.ArgumentBounds
 /-!
 # Raw functions and degree sums of a stable transition after the leading band
 
@@ -233,15 +198,6 @@ private def t₂ : Fin (m + 3) := ⟨2, by omega⟩
 private theorem t₀_zero : (t₀ : Fin (m + 3)) = 0 := by ext; rfl
 private theorem t₁_one : (t₁ : Fin (m + 3)) = 1 := by ext; rfl
 private theorem t₂_two : (t₂ : Fin (m + 3)) = 2 := by ext; rfl
-
-private theorem stableBandWeight_late (X : StableChargeDescription Φ) (C : StableCertificate K S)
-    (word : List (Fin a)) (A : PrimitiveFlagMap (.stable S C) D) (E : FlagChartExtension D)
-    (j κ d : ℕ) (x : ComplexSpace (n + k)) (hσ : stableInverseIndex A < j) :
-    stableBandWeight X C word A E j κ d x = 1 := by
-  dsimp [stableBandWeight]
-  split_ifs with hj
-  · exfalso; omega
-  · rfl
 
 private theorem stableExponent_two (A : PrimitiveFlagMap (.stable S C) D) :
     stableExponent A t₂ = F.coefficient (stableLeadNode A) := by
@@ -548,14 +504,6 @@ private theorem real_eq_zero_of_all_small_pow_bounds {a B δ : ℝ} {n : ℕ}
       _ ≤ a / 2 := hmul
       _ < a := by linarith
   exact (lt_irrefl a) this
-
-private theorem tsum_eq_sum_range {f : ℕ → ℂ} (Dd : ℕ) (hzero : ∀ d > Dd, f d = 0) :
-    (∑' d : ℕ, f d) = ∑ d ∈ Finset.range (Dd + 1), f d := by
-  apply tsum_eq_sum
-  intro d hd
-  rw [Finset.mem_range, not_lt] at hd
-  apply hzero
-  omega
 
 private theorem extract_eq_zero_of_smallTaylorCoeff_zero
     (P : FlagPresentation E) (j : ℕ) (hj : j ≤ m) (α : Space j)

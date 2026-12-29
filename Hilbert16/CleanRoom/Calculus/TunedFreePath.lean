@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 /-! # Free paths with small tunings
 
 A cap keeps a free gap below a fixed multiple of the leading child of the last dependent node. The
@@ -13,7 +8,6 @@ because of the small multiple, so the property has its own name.
 Source: `02-flags.tex:305–336,793–835`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -66,33 +60,6 @@ theorem TunedFreeRules.of_same_free {P Q : FreePath F} (h : TunedFreeRules P)
   obtain ⟨A, q, B, tuning, rules, small⟩ := h
   exact ⟨A, q, B, tuning, fun l => GlobalFreeNodeRule.of_same_free free anchor marks real (rules l), small⟩
 
-/-- The tunings of a family of explicit paths tend to zero, so its far members are tuned.
-Source: `02-flags.tex:305–322`. -/
-theorem TunedFreeRules.eventually {A : FlagSequence F} {B : ℝ} (X : ExplicitFlagPaths A B)
-    (rules : X.GlobalRules) : ∀ᶠ q in atTop, TunedFreeRules (X.path q) := by
-  have small : ∀ᶠ q in atTop, ∀ l, X.tuning q l ≤ 1 :=
-    eventually_all.mpr fun l => (X.tuning_zero l).eventually (eventually_le_nhds one_pos)
-  exact small.mono fun q bound => ⟨A, X.subsequence q, B, X.tuning q, rules q, bound⟩
-
-/-- When every free node is the smallest scale, no node is capped.
-Source: `02-flags.tex:288–304`. -/
-theorem TunedFreeRules.of_last {P : FreePath F} (A : FlagSequence F)
-    (last : ∀ l, (F.freeNode l).val + 1 = m) (free : ∀ z l, P.freeLog z l = Complex.exp z)
-    (unmarked : ∀ l, P.uncappedAnchor (F.freeNode l) = none) : TunedFreeRules P :=
-  ⟨A, 0, 0, fun _ => 1, fun l => .inl ⟨last l, fun z => ⟨free z l, unmarked l⟩⟩, fun _ => le_rfl⟩
-
-/-- When every free node is the smallest scale and no node carries a mark, the path is explicit from every column after
-its start. Source: `02-flags.tex:288–304,389–392`. -/
-theorem ExplicitPath.of_last {P : FreePath F} (A : FlagSequence F)
-    (last : ∀ l, (F.freeNode l).val + 1 = m) (free : ∀ z l, P.freeLog z l = Complex.exp z)
-    (unmarked : ∀ i, P.uncappedAnchor i = none) {cut : ℝ} (start : P.start < cut) : ExplicitPath P cut :=
-  ⟨A, 0, P.anchor - cut, fun _ => 0, fun l => .inl ⟨last l, fun z => ⟨free z l, unmarked _⟩⟩,
-    fun _ => F.smallTuning_zero,
-    fun i _ => unmarked i, fun l u after forward => by
-      rw [sub_sub_cancel] at forward ⊢
-      simp only [P.free_agreement l cut start, P.free_agreement l u after, free, Complex.exp_ofReal_re]
-      exact Real.exp_le_exp.mpr forward, (sub_sub_cancel _ _).le⟩
-
 /-- The marks of the free nodes of a path. -/
 def freeMarks (P : FreePath F) (i : Fin m) : Option ℝ := by
   classical
@@ -109,10 +76,5 @@ theorem TunedFreeRules.of_freeMarks {P Q : FreePath F} (h : TunedFreeRules P) (f
     (anchor : Q.anchor = P.anchor) (marks : Q.uncappedAnchor = freeMarks P)
     (real : ∀ l, Q.referenceLog (F.freeNode l) = P.referenceLog (F.freeNode l)) : TunedFreeRules Q :=
   h.of_same_free free anchor (fun l => by rw [marks]; simp [freeMarks]) real
-
-#print axioms TunedFreeRules.of_same_free
-#print axioms TunedFreeRules.eventually
-#print axioms TunedFreeRules.of_last
-#print axioms ExplicitPath.of_last
 
 end Hilbert16.CleanRoom

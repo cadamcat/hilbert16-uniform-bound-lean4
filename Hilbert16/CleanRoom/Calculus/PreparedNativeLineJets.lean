@@ -2,10 +2,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskJets
 import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 /-! # The real and vertical jet reads of native analytic paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,10 +93,5 @@ theorem polylogJet_le_exp {f K : ℝ} (one : 1 ≤ f) (nonnegative : 0 ≤ K) (p
       rw [← Real.exp_nat_mul f power, ← Real.exp_add, ← Real.exp_add]
       congr 1
       ring
-
-#print axioms BandDetermination.referenceGapJet_eq_iteratedDeriv
-#print axioms norm_verticalJet_eq_complexJet
-#print axioms norm_horizontalPhase_le_complexDeriv
-#print axioms polylogJet_le_exp
 
 end Hilbert16.CleanRoom

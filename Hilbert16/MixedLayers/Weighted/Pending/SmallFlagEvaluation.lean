@@ -1,44 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastValueJointAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.SmallSlotExponent
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
 import Hilbert16.MixedLayers.Weighted.SmallSlotForm
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.LayerRawDefs
+import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoordinate
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationOrdinary
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Flag evaluations of the small-damping small arguments
 
@@ -1048,33 +1015,6 @@ private theorem smallFlag_theta_ne_zero {A : PrimitiveFlagMap (.mixed S C) D}
   have hval : smallTheta g c z = -1 := by linear_combination hz0
   rw [hval] at hsmall
   norm_num at hsmall
-
-private theorem smallFlag_theta_inverse_eval {A : PrimitiveFlagMap (.mixed S C) D}
-    {E : FlagChartExtension D} (g : MixedUnbalancedGeometry A 0)
-    (Y : MixedChartData A E) (ν : ℝ) (hν : 0 ≤ ν) (c : Fin 2) :
-    (smallBasePres g Y ν hν).flagEvaluation (fun y => (1 + smallTheta g c y.1)⁻¹) =
-      Ring.inverse ((smallBasePres g Y ν hν).flagEvaluation
-        (fun y => 1 + smallTheta g c y.1)) := by
-  let P := smallBasePres g Y ν hν
-  let ρ : ℝ := 1 / (2 * (∑ t : Fin (Fintype.card (FastSlotIndex g)),
-    ‖fastThetaCoeff g c ((fastSlotEquiv g).symm t).1‖ + 1))
-  have hρ : 0 < ρ := by dsimp [ρ]; positivity
-  have hfg : ∃ (ρ' : ℝ) (V : Set (ComplexSpace n)), 0 < ρ' ∧ IsOpen V ∧
-      complexify b ∈ V ∧ ∀ (y : (Fin P.count → ℂ) × ComplexSpace n),
-        y ∈ Metric.ball (0 : Fin P.count → ℂ) ρ' ×ˢ V →
-        (1 + smallTheta g c y.1) * (1 + smallTheta g c y.1)⁻¹ = 1 := by
-    refine ⟨ρ, Set.univ, hρ, isOpen_univ, Set.mem_univ _, ?_⟩
-    intro y hy
-    exact mul_inv_cancel₀ (smallFlag_theta_ne_zero g c (by
-      have hyball : y.1 ∈ Metric.ball (0 : Fin (Fintype.card (FastSlotIndex g)) → ℂ) ρ := hy.1
-      have hdist : dist y.1 0 < ρ := Metric.mem_ball.mp hyball
-      have hy' : ‖y.1‖ < ρ := by
-        simpa [dist_eq_norm] using hdist
-      change ‖y.1‖ < 1 / (2 * (∑ t : Fin (Fintype.card (FastSlotIndex g)),
-        ‖fastThetaCoeff g c ((fastSlotEquiv g).symm t).1‖ + 1))
-      simpa only [ρ] using hy'))
-  exact P.flagEvaluation_inverse (smallFlag_sa_theta g Y ν hν c)
-    (smallFlag_sa_inv_one_add_theta g Y ν hν c) hfg
 
 private theorem smallFlag_formalScale_ratio (i j : Fin m) :
     formalScale D i * Ring.inverse (formalScale D j) =

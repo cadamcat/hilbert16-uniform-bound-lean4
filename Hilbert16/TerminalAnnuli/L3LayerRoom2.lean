@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3Flat
 import Hilbert16.TerminalAnnuli.L3LayerFit
-import Hilbert16.TerminalAnnuli.L3LayerRoom
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
 /-!
 # One-rate rooms of straightening cells with a slow center
 
@@ -270,8 +261,6 @@ theorem layer_room_mem2 (I : LogLayerIdx nL nR S0.card r)
     · simp only [llProfiles0, hi, norm_zero]; exact T.rF_pos
     · simp only [llProfiles0, hi, norm_zero]; exact T.rF_pos
 
-#print axioms layer_room_mem2
-
 /-- One-rate data of a straightening cell with a slow center. -/
 def layerData2 (I : LogLayerIdx nL nR S0.card r)
     (hβI : ∀ j, ((I.β j : ℚ) : ℝ) = T.β j) (hκ : |(I.κ : ℝ)| ≤ 1)
@@ -307,8 +296,6 @@ def layerData2 (I : LogLayerIdx nL nR S0.card r)
   room := fun t z E H η ht hE hH hz hη =>
     T.layer_room_mem2 I hβI hκ hτs o0r ho0r pc Wc esc Amax hA Da sR slack ρη ρX hρη hAmax
       hfast hslow t z E H η ht hE hH hz hη
-
-#print axioms layerData2
 
 end L3Setup
 

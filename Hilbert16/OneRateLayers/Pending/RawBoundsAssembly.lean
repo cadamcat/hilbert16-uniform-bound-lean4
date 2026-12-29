@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.Retest.FormalArray
 /-!
 # Full packet bounds of a chart core from raw-label bounds
 -/
@@ -230,7 +211,6 @@ private lemma jetFactor_spec {H : ComplexSpace n → ℂ} {U : Set (ComplexSpace
       rw [hPv, jetFactor_eq_neg (H := H) (b := b) hlt]
       simp
 
-
 private lemma jetFactor_independent {H : ComplexSpace n → ℂ}
     {w : List (ComplexDerivativeSlot (n + k))} {j : Fin n}
     (y : ComplexSpace n) :
@@ -269,91 +249,6 @@ private lemma pathDefect_zero_of_analytic {f : ℂ → ℂ} {z : ℂ} (h : Analy
   apply sub_eq_zero.mpr
   simpa only [smul_eq_mul, mul_one] using (fderiv ℂ f z).map_smul Complex.I (1 : ℂ)
 
-/-- The independent/path defect of a lifted function whose actual value is an analytic
-function of the ordinary part only. -/
-private lemma liftedDefect_zero_of_analytic_value {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} {g : LiftedFunction (FlagLift F) (n + k)} {D : Set ℂ}
-    (Ev : LiftedEvaluation g D T.input) {H : ComplexSpace n → ℂ} {U : Set (ComplexSpace n)}
-    (hH : AnalyticOnNhd ℂ H U) (hUopen : IsOpen U) (hDopen : IsOpen D)
-    (hval : ∀ r x, g.value r x = H (complexOrdinaryPart x))
-    (hord : ∀ z ∈ D, z ∈ T.ordinary.domain ∧ T.ordinary.value z ∈ R.ordinary.larger)
-    (hsub : R.ordinary.larger ⊆ U)
-    {z : ℂ} (hz : z ∈ D) (word : List (ComplexDerivativeSlot (n + k)))
-    (direction : DefectDirection (n + k)) :
-    liftedDefect Ev word direction z = 0 := by
-  obtain ⟨W, r, hWopen, hzW, htag, hjet⟩ := Ev.locally_represented z hz
-  have hvalr : g.value r = fun x => H (complexOrdinaryPart x) := funext (hval r)
-  have hnear : ∀ᶠ w in 𝓝 z, w ∈ W ∩ D := (hWopen.inter hDopen).mem_nhds ⟨hzW, hz⟩
-  have hjetfun : ∀ w ∈ W ∩ D, ∀ wd,
-      Ev.jet wd w = jetFactor H wd (complexOrdinaryPart (T.input w)) := by
-    intro w hw wd
-    rw [hjet w hw |>.2 wd, hvalr]
-    have hx : complexOrdinaryPart (T.input w) ∈ U := by
-      rw [complexOrdinaryPart_input]; exact hsub (hord w hw.2).2
-    exact (jetFactor_spec hH hUopen hx wd).trans (by rw [complexOrdinaryPart_input w])
-  have hxU : complexOrdinaryPart (T.input z) ∈ U := by
-    rw [complexOrdinaryPart_input]; exact hsub (hord z hz).2
-  cases direction with
-  | independent s =>
-    change Ev.jet ((s, true) :: word) z - Complex.I * Ev.jet ((s, false) :: word) z = 0
-    rw [hjetfun z ⟨hzW, hz⟩, hjetfun z ⟨hzW, hz⟩]
-    by_cases hk : s.val < n
-    · rw [show s = Fin.castAdd k ⟨s.val, hk⟩ from by ext; simp,
-        jetFactor_independent (H := H) (w := word) (j := ⟨s.val, hk⟩)]
-      ring
-    · have hge : n ≤ s.val := by omega
-      have hc : s = Fin.natAdd n ⟨s.val - n, by omega⟩ := by
-        ext; simp [Fin.natAdd]; omega
-      rw [hc, jetFactor_free, jetFactor_free]
-      simp
-  | path =>
-    change fderiv ℝ (Ev.jet word) z Complex.I - Complex.I * fderiv ℝ (Ev.jet word) z 1 = 0
-    have heq : Ev.jet word =ᶠ[𝓝 z]
-        (fun w => jetFactor H word (complexOrdinaryPart (T.input w))) := by
-      filter_upwards [hnear] with w hw
-      exact hjetfun w hw word
-    rw [heq.fderiv_eq]
-    have hord_an : AnalyticAt ℂ (fun w => T.ordinary.value w) z :=
-      T.ordinary.holomorphic z (hord z hz).1
-    have hJ_an : AnalyticAt ℂ (jetFactor H word) (T.ordinary.value z) :=
-      (analyticOnNhd_jetFactor hH word) (T.ordinary.value z) (by
-        rw [← complexOrdinaryPart_input]; exact hxU)
-    have hcomp : AnalyticAt ℂ
-        (fun w => jetFactor H word (complexOrdinaryPart (T.input w))) z := by
-      have : (fun w => jetFactor H word (complexOrdinaryPart (T.input w))) =
-          (fun w => jetFactor H word (T.ordinary.value w)) := by
-        funext w; rw [complexOrdinaryPart_input]
-      rw [this]
-      exact hJ_an.comp hord_an
-    exact pathDefect_zero_of_analytic hcomp
-
-/-- A lifted function with identically zero value has zero defect in every direction. -/
-private lemma liftedDefect_zero_of_value_zero {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} {g : LiftedFunction (FlagLift F) (n + k)} {D : Set ℂ}
-    (Ev : LiftedEvaluation g D T.input) (hDopen : IsOpen D)
-    (hval : ∀ r x, g.value r x = 0)
-    {z : ℂ} (hz : z ∈ D) (word : List (ComplexDerivativeSlot (n + k)))
-    (direction : DefectDirection (n + k)) :
-    liftedDefect Ev word direction z = 0 := by
-  obtain ⟨W, r, hWopen, hzW, htag, hjet⟩ := Ev.locally_represented z hz
-  have hvalr : g.value r = fun _ => (0 : ℂ) := funext (hval r)
-  have hzero : ∀ wd, Ev.jet wd z = 0 := by
-    intro wd
-    rw [hjet z ⟨hzW, hz⟩ |>.2 wd, hvalr]
-    exact congrFun (complexIndependentJet_zero' wd) (T.input z)
-  cases direction with
-  | independent s =>
-    change Ev.jet ((s, true) :: word) z - Complex.I * Ev.jet ((s, false) :: word) z = 0
-    rw [hzero, hzero]; simp
-  | path =>
-    change fderiv ℝ (Ev.jet word) z Complex.I - Complex.I * fderiv ℝ (Ev.jet word) z 1 = 0
-    have heq : Ev.jet word =ᶠ[𝓝 z] (fun _ => (0 : ℂ)) := by
-      filter_upwards [hWopen.inter hDopen |>.mem_nhds ⟨hzW, hz⟩] with w hw
-      rw [hjet w hw |>.2 word, hvalr]
-      exact congrFun (complexIndependentJet_zero' word) (T.input w)
-    rw [heq.fderiv_eq]
-    simpa using pathDefect_zero_of_analytic analyticAt_const
-
 /-- The ordinary chart preimage of a test is open. -/
 private lemma isOpen_chartPreimage {R : PacketRequest m n k b} {T : PacketTest F n b R} :
     IsOpen (chartPreimage T E.domain) :=
@@ -372,28 +267,6 @@ private lemma toCore_background_value (J : FlagRawJet A word array E) (hm : 0 < 
     ((J.toCore hm).background sign j l).value r x = E.background (complexOrdinaryPart x) l := by
   show (if ((0 : Space j.val) = 0) then E.background (complexOrdinaryPart x) l else 0) = _
   simp
-
-/-- The value function of a background raw packet at a label. -/
-private lemma toCore_backgroundRaw_value (J : FlagRawJet A word array E) (hm : 0 < m)
-    (l : Fin m) (sign : Bool) (j : Fin m) (α : Space j.val) (r : FlagLift F)
-    (x : ComplexSpace (n + k)) :
-    (((J.toCore hm).backgroundAtlas l).raw sign ⟨j.castSucc, α⟩).value r x =
-      if α = 0 then E.background (complexOrdinaryPart x) l else 0 :=
-  rfl
-
-private lemma toCore_backgroundRaw_value_any (J : FlagRawJet A word array E) (hm : 0 < m)
-    (l : Fin m) (sign : Bool) (α : PacketLabel m) (r : FlagLift F)
-    (x : ComplexSpace (n + k)) :
-    (((J.toCore hm).backgroundAtlas l).raw sign α).value r x =
-      if α.2 = 0 then E.background (complexOrdinaryPart x) l else 0 := rfl
-
-/-- The ordinary chart preimage lies in the domain of every chart background raw packet. -/
-private lemma chartPreimage_subset_backgroundRawDomain (J : FlagRawJet A word array E) (hm : 0 < m)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    {seed E' : PacketEvaluation (J.toCore hm) T} (hE : ChartReevaluation J hm T seed E')
-    (l : Fin m) (sign : Bool) (α : PacketLabel m) :
-    chartPreimage T E.domain ⊆ E'.backgroundRawDomain l sign α :=
-  hE.backgroundRaw_domain l sign α
 
 /-- The zero defect of a lifted function whose jets are, on the open chart preimage, the jets of
 an analytic function of the ordinary part only. -/
@@ -493,17 +366,6 @@ private lemma backgroundRaw_liftedDefect_zero_ne (J : FlagRawJet A word array E)
       rw [flagBackgroundRaw_value, if_neg hα])
     hz word direction
 
-
-/-- Logarithmic growth is bounded by the logarithm of a uniform norm bound. -/
-private lemma logPlusNorm_le_log_max {z : ℂ} {C : ℝ} (h : ‖z‖ ≤ C) :
-    logPlusNorm z ≤ max 0 (Real.log (max 1 C)) := by
-  have h1 : max 1 ‖z‖ ≤ max 1 C :=
-    max_le (le_max_left _ _) (h.trans (le_max_right _ _))
-  have hpos : (0 : ℝ) < max 1 ‖z‖ := lt_of_lt_of_le one_pos (le_max_left _ _)
-  calc logPlusNorm z = Real.log (max 1 ‖z‖) := rfl
-    _ ≤ Real.log (max 1 C) := Real.log_le_log hpos h1
-    _ ≤ max 0 (Real.log (max 1 C)) := le_max_right _ _
-
 /-- The jets of the re-evaluated chart backgrounds are uniformly bounded on the rooms. -/
 private lemma background_jet_norm_le (J : FlagRawJet A word array E) (hm : 0 < m)
     {R : PacketRequest m n k b} {T : PacketTest F n b R}
@@ -584,32 +446,6 @@ private lemma backgroundRaw_jet_norm_le_any (J : FlagRawJet A word array E) (hm 
       rw [flagBackgroundRaw_value, if_neg hzero]
     rw [hval, complexIndependentJet_zero']
     simpa using hM0
-
-/-- A main demand lies in a room of the test. -/
-private lemma room_of_mainDemand {S R : PacketRequest m n k b} {T : PacketTest F n b R}
-    {sign : Bool} {α : PacketLabel m} {z : ℂ} (h : T.MainDemandAt S sign α z) :
-    ∃ s j, z ∈ (T.geometry.room s j).domain := by
-  rcases h with ⟨j, p, _, _, hz⟩ | ⟨v, _, _, _, _, _, hz⟩
-  · exact ⟨_, _, T.ownerRegion_subset_domain _ _ _ hz⟩
-  · exact ⟨_, _, T.ownerRegion_subset_domain _ _ _ hz⟩
-
-/-- An evaluation covers the demands at the points of its own window.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–109. -/
-private lemma coverAt_of_window {Tag : Type} {Q : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} (Ev : PacketEvaluation Q T) {z : ℂ}
-    (hwin : T.InWindow Ev.coverageThreshold z.re) :
-    T.CoverAt Ev.domain Ev.backgroundRawDomain z := by
-  refine ⟨?_, ?_⟩
-  · intro sign α hdem
-    rcases hdem with ⟨j, p, rfl, hl, hz⟩ | ⟨v, hv, hb, rfl, rfl, ho, hz⟩
-    · exact Ev.requested_band sign j p hl ⟨hz, hwin⟩
-    · have h := Ev.requested_domains v hv ho
-      simp only [hb] at h
-      exact h ⟨hz, hwin⟩
-  · intro v hv l hb ho hz
-    have h := Ev.requested_domains v hv ho
-    simp only [hb] at h
-    exact h ⟨hz, hwin⟩
 
 /-- A raw label requested on the selected window is read on the seed
 domain. Re-evaluating the chart changes no main raw domain.
@@ -694,7 +530,6 @@ private lemma safeColumn_of_rawSafe (J : FlagRawJet A word array E) (hm : 0 < m)
           mul_le_mul_of_nonneg_right (le_add_of_nonneg_left B.constant_positive.le)
             (le_of_lt (lt_of_lt_of_le one_pos hZ))
 
-
 /-- The entry costs of the exceptional entering collars are nonnegative. -/
 private lemma exceptional_nonneg {P : FreePath F} (i : Fin m) : 0 ≤ P.exceptional i := by
   cases h : P.uncappedAnchor i with
@@ -713,23 +548,11 @@ private lemma enteringExceptional_nonneg {P : FreePath F} (j : Fin m) :
   · exact exceptional_nonneg _
   · exact le_rfl
 
-/-- The retained angular buffer has positive real scale. -/
-private lemma angular_scale_re_positive {P : FreePath F} (G : AngularGeometry P) {sign : Bool}
-    {j i : Fin m} {z : ℂ} (hji : j ≤ i) (hz : z ∈ (G.room sign j).domain) :
-    0 < ((G.determination sign j).scale i z).re := by
-  have href := G.reference_positive sign j i z.re hz.1
-  have hpositive : 0 < P.scale i z.re / (1 + P.referenceLog i z.re) ^ G.bufferPower :=
-    div_pos (Real.exp_pos _) (pow_pos (by linarith) _)
-  exact hpositive.trans_le (G.retained_buffer sign j i z hji hz)
-
 /-- The logarithmic size of a uniformly bounded background jet. -/
 private noncomputable def backgroundLogBound (M : ℝ) : ℝ := max 1 (Real.log (max 1 M))
 
 private lemma backgroundLogBound_nonneg (M : ℝ) : 0 ≤ backgroundLogBound M :=
   le_trans zero_le_one (le_max_left _ _)
-
-private lemma one_le_backgroundLogBound (M : ℝ) : 1 ≤ backgroundLogBound M :=
-  le_max_left _ _
 
 private lemma logPlusNorm_le_backgroundLogBound {z : ℂ} {M : ℝ} (h : ‖z‖ ≤ M) :
     logPlusNorm z ≤ backgroundLogBound M := by
@@ -739,7 +562,6 @@ private lemma logPlusNorm_le_backgroundLogBound {z : ℂ} {M : ℝ} (h : ‖z‖
   calc logPlusNorm z = Real.log (max 1 ‖z‖) := rfl
     _ ≤ Real.log (max 1 M) := Real.log_le_log hpos h1
     _ ≤ backgroundLogBound M := le_max_right _ _
-
 
 /-- A source defect proved zero has the empty source decomposition. -/
 private def sourceDecompositionOfZero' {Tag : Type} {C' : PacketCore Tag F n b}
@@ -776,7 +598,6 @@ private lemma room_subset_chartPreimage {R : PacketRequest m n k b} {T : PacketT
     (T.geometry.room sign j).domain ⊆ chartPreimage T E.domain :=
   fun z hz => ⟨(T.room_ordinary_range hz).1,
     hroom (T.room_ordinary_range hz).2⟩
-
 
 /-- The source properties a packet bound needs from every supplied source decomposition. -/
 private structure GoodSource {Tag : Type} {C' : PacketCore Tag F n b}
@@ -1777,29 +1598,6 @@ private theorem rawPacketBoundsRaise_everyColumn {Tag : Type} {C' : PacketCore T
   intro i u hs hr
   exact rawSafeColumnRaise (hB i u hs (rawPacketBoundsRaise_ready_left B H hH hr))
     (fun v hv => rawPacketBoundsRaise_ready_left B H hH hv)
-
-/-- Raw-label bounds of a primitive on a chart re-evaluation give a same-family response with full
-differentiated bounds and every column safe; the chart background packets contribute bounded holomorphic
-jets only. Source: `03-separation.tex:91–205`; `04-calculus.tex:90–158`. -/
-theorem sameFamilyResponse_of_rawBounds (J : FlagRawJet A word array E) (hm : 0 < m)
-    {R : PacketRequest m n k b} {ι : Type} (T : ControlledPacketTests F b R ι)
-    (seed E' : ∀ i, PacketEvaluation (J.toCore hm) (T.test i))
-    (hE : ∀ i, ChartReevaluation J hm (T.test i) (seed i) (E' i))
-    (hroom : R.ordinary.larger ⊆ E.domain)
-    (hjets : ∃ M : ℝ, ∀ l, ∀ w ∈ R.derivatives, ∀ x : ComplexSpace (n + k),
-      complexOrdinaryPart x ∈ R.ordinary.larger →
-        ‖complexIndependentJet w (fun y => E.background (complexOrdinaryPart y) l) x‖ ≤ M)
-    (B : RawPacketBounds T E') (hB : B.EveryColumn)
-    (hseed : ∀ i sign j z, z ∈ ((T.test i).geometry.room sign j).domain →
-      (seed i).coverageThreshold.Ready (T.test i).path z.re) :
-    Nonempty (SameFamilyResponse (J.toCore hm) T seed) := by
-  refine sameFamilyResponse_of_rawBounds_cover J hm T seed E' hE hroom hjets B hB ?_
-  intro i z hwin
-  refine ⟨fun sign α hdem => ?_, fun v hv l hb ho hz => ?_⟩
-  · obtain ⟨s, j, hzr⟩ := room_of_mainDemand hdem
-    exact (coverAt_of_window (seed i) ⟨hwin.1, hseed i s j z hzr⟩).1 sign α hdem
-  · exact (coverAt_of_window (seed i) ⟨hwin.1, hseed i _ _ z
-      ((T.test i).ownerRegion_subset_domain _ _ _ hz)⟩).2 v hv l hb ho hz
 
 /-- Raw-label bounds of a primitive on a chart re-evaluation of a seed that covers the demands on
 the working windows of a threshold whose expressions are those of the family give a same-family

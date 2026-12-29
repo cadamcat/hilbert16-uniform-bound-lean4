@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.WindowDatumAdmissionExact
 import Hilbert16.CleanRoom.Calculus.WindowDatumCleanupReply
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
 /-! # The cleaned analytic probe at its admitted trial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -67,7 +52,5 @@ theorem reading_of_admittedServedWindow
   rw [show (reading.actual.test i).geometry.commonStart =
       (served.actual.test i).geometry.commonStart + Q.reserve from clock i]
   exact (add_le_add le_rfl (le_max_left _ _)).trans_lt (room i)
-
-#print axioms reading_of_admittedServedWindow
 
 end Hilbert16.CleanRoom.PositiveAnalytic

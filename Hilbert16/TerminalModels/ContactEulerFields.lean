@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.ContactAnalyticFields
 import Hilbert16.TerminalModels.ContactClockPowers
 /-! # Independent bounded analytic fields for the contact Euler clock -/
 
@@ -102,9 +100,5 @@ theorem contact_euler_source_identity {n : ℕ} (A lam baseline t : ℝ)
   rw [contactEulerField_real_value _ _ _ _ (by simpa only [Fin.snoc_last] using hpositive),
     Fin.snoc_last, hinput, contact_euler_power_identity A lam baseline t hbase ht]
   ring
-
-#print axioms contactEulerField
-#print axioms contactEulerField_zero_section
-#print axioms contact_euler_source_identity
 
 end Hilbert16.TerminalModels

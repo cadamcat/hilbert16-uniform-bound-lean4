@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.LayerCoordinates
 import Hilbert16.TerminalAnnuli.LayerField
 import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerSolution
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.TerminalAnnuli
 open Hilbert16.Blueprint Hilbert16.TerminalAnnuli

@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
+import Hilbert16.CleanRoom.Calculus.AtlasPayments
 import Hilbert16.CleanRoom.Calculus.RootAtlasPayments
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAtlas
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.OwningArrays
 /-! # The finite old requests at the safe sheet columns
 
 The working old answer contains the requests of the member and
@@ -29,7 +13,6 @@ Source: `03-separation.tex:91–112,149–205`;
 `04-calculus.tex:101–127,223–241,280–313,356–402`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series

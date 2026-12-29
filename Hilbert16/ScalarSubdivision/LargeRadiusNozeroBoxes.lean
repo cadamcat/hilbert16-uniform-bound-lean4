@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchConstantFields
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
 import Hilbert16.ScalarSubdivision.MonomialFieldBounds
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Actual order-zero boxes at large coefficient balance radius -/
 
 noncomputable section
@@ -116,8 +105,5 @@ theorem exists_largeRadiusNozeroBox (C : RegularCriticalBranch P B n θ)
       nlinarith
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.guardedTranslatedExtension_analytic
-#print axioms RegularCriticalBranch.exists_largeRadiusNozeroBox
 
 end Hilbert16.ScalarSubdivision

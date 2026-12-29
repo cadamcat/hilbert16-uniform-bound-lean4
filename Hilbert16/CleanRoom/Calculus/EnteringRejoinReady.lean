@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringSideBuffer
+import Hilbert16.CleanRoom.Calculus.ReadyRay
 import Hilbert16.CleanRoom.Calculus.EnteringSideFloor
 import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.GoodPhase
 /-! # Common numerical conditions before the entering trial cuts
 
 A rate-gap threshold and a lower bound on the abscissa prepare every
@@ -16,7 +10,6 @@ uniform over the original trial family.
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:91–124`;
 `04-calculus.tex:46–77,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,8 +78,5 @@ theorem controlledFamily_rejoin_ready (A : ControlledPacketTests F b R ι) (angu
   obtain ⟨gate, common, U, read⟩ := controlledFamily_rejoin_ready_from A angular rates p ε0
   exact ⟨gate, common, U, fun i s start late ready u hu =>
     read i s start.le ready u hu (start.trans_le hu) (late.trans hu)⟩
-
-#print axioms controlledFamily_rejoin_ready_from
-#print axioms controlledFamily_rejoin_ready
 
 end Hilbert16.CleanRoom

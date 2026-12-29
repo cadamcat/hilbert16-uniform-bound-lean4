@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeLeading
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrier
 /-! # Cutoff logarithms above the fourth power threshold
 
 At a large earlier reference the loss of one speed in the
@@ -17,7 +7,6 @@ leading scale is harmless, since the current speed is eventually
 bounded by the square of its reference logarithm.
 Source: `02-flags.tex:305–336`, `03-separation.tex:959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -86,7 +75,5 @@ theorem fringeLarge (A : ControlledPacketTests F b R ι) (j q : Fin m) :
   have quad : T.path.rate j z.re ≤ f ^ 2 := by linarith [sq _ _ far upper]
   have pay := largeReference pos A.commonBound_positive one ((le_max_right _ _).trans (large j).1) quad huge
   exact sub_le_iff_le_add.mpr ((mul_le_mul_iff_right₀ (mul_pos (Real.exp_pos _) speed)).mp (pay.trans bound))
-
-#print axioms fringeLarge
 
 end Hilbert16.CleanRoom.Route

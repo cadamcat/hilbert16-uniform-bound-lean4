@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleColumn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleDirections
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSinglePack
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleColumn
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleSlope
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # A common inverse bound for the one-coordinate graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -118,9 +99,5 @@ theorem inverse_estimate (pass : p.Passive) (last : z.val+1 = E.n)
   have le := (G.jacobian_bound p z B x).trans b
   refine ⟨inv, bound.trans (mul_le_mul_of_nonneg_right ?_ (inv_nonneg.mpr (Real.exp_pos _).le))⟩
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (add_le_add le_rfl le) (by positivity))
-
-#print axioms jacobian_bound
-#print axioms pointwise
-#print axioms inverse_estimate
 
 end Hilbert16.CleanRoom.Route.ScheduledRatioGraph

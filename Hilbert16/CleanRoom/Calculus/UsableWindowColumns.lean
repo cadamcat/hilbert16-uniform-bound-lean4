@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWindowInputRead
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 /-! # Usable off-ray points on the same column -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -66,8 +59,5 @@ theorem not_real_above_sidePointBefore (T : PacketTest F n b R) {sign : Bool} {j
   intro real
   have zero : signedHeight sign z = 0 := by simp [signedHeight, real]
   exact (not_le_of_gt positive) (high.trans_eq zero)
-
-#print axioms exists_usable_offRay_onColumn
-#print axioms not_real_above_sidePointBefore
 
 end Hilbert16.CleanRoom

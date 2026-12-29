@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Analytic.Constructions
 import Hilbert16.CleanRoom.Tools.NormalizedCurveJets
 /-! # Changing a constant width normalization to the actual analytic width -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,7 +93,5 @@ theorem normalized_width_division (f w : ℕ → ℝ → ℝ) (σ : ℕ → ℝ)
   rw [limitEq] at total
   refine total.congr fun a => ?_
   rw [factor,iteratedDeriv_mul (fSmooth a).contDiffAt (qSmooth a).contDiffAt]
-
-#print axioms normalized_width_division
 
 end Hilbert16.CleanRoom

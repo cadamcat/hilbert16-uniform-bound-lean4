@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.TerminalModels.BoxDataChoice
 import Hilbert16.TerminalModels.ContactChartPieces
+import Hilbert16.TerminalModels.BoxDataChoice
 import Hilbert16.TerminalModels.RootHolomorphicCenter
 /-! # Definability of the factor arguments and values of a terminal box
 

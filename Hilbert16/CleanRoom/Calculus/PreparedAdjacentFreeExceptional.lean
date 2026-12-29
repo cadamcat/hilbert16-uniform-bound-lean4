@@ -1,11 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedAdjacentFreeGap
 import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # The real exceptional offset of two successive free nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -119,8 +116,5 @@ theorem FreePath.adjacentFree_markedRates (P : FreePath F) (A : FlagSequence F) 
     have dep := (links zero).1
     rw [initial, matchNode] at dep
     exact (dep (mem_range_self next)).elim
-
-#print axioms FreePath.uncapped_adjacent_value_rate
-#print axioms FreePath.adjacentFree_markedRates
 
 end Hilbert16.CleanRoom

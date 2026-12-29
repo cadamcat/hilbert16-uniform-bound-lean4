@@ -1,7 +1,5 @@
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Data.Set.Card
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
 import Hilbert16.ProjectionCount.RegularLevelChart
 /-!
 # Discrete fibers of regular square systems
@@ -99,11 +97,6 @@ theorem square_fiber_isDiscrete {a n : ℕ} (S : OpenSystem a n n) (hreg : S.Row
     (p : Space a) : IsDiscrete (S.fiber p) :=
   isDiscrete_of_forall_isIsolated (square_fiber_isIsolated S hreg p)
 
-theorem square_fiber_component_eq_singleton {a n : ℕ} (S : OpenSystem a n n)
-    (hreg : S.RowRegular) (p : Space a) {x : Space n} (hx : x ∈ S.fiber p) :
-    connectedComponentIn (S.fiber p) x = {x} :=
-  connectedComponentIn_eq_singleton_of_isDiscrete (square_fiber_isDiscrete S hreg p) hx
-
 theorem square_fiber_components_encard {a n : ℕ} (S : OpenSystem a n n)
     (hreg : S.RowRegular) (p : Space a) :
     (components (S.fiber p)).encard = (S.fiber p).encard :=
@@ -117,9 +110,3 @@ theorem square_uniformComponentBound_iff {a n : ℕ} (S : OpenSystem a n n)
   simp only [UniformComponentBound, square_fiber_components_encard S hreg]
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.isIsolated_regular_zero
-#print axioms Hilbert16.ProjectionCount.components_encard_eq_of_isDiscrete
-#print axioms Hilbert16.ProjectionCount.square_fiber_isIsolated
-#print axioms Hilbert16.ProjectionCount.square_fiber_components_encard
-#print axioms Hilbert16.ProjectionCount.square_uniformComponentBound_iff

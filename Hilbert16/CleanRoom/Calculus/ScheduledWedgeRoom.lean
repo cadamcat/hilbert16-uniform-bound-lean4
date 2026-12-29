@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.InnerSafeBox
 /-! # Room for a logarithmic box on a late column
 
@@ -10,7 +8,6 @@ lies within the available one-unit interval on its left.
 Source: `02-flags.tex:802–805,905–906`,
 `03-separation.tex:483–499,1380–1393`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -72,7 +69,5 @@ theorem wedgeBoxRoom (A : ControlledPacketTests F b R ι) :
   change 4 * Real.log (2 + D) ≤ deriv (T.path.referenceLog q) v at paid
   rw [slope, le_div_iff₀ (sub_pos.mpr lt)] at paid
   exact (le_mul_of_one_le_right (by linarith : 0 ≤ 4 * Real.log (2 + D)) (by linarith : 1 ≤ u - a)).trans paid
-
-#print axioms wedgeBoxRoom
 
 end Hilbert16.CleanRoom.Route

@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
-import Hilbert16.CleanRoom.Calculus.ScheduledBandCleanup
 import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseFit
-import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseWindows
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # The recorded room and angles of an analytic answer
 
 A later request retaining its words and its earlier joins inherits
@@ -23,7 +10,6 @@ the prescribed room and the ceilings of those joins. Other bands
 can take new budgets, and the side weight is chosen anew.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -92,14 +78,6 @@ theorem inheritedUniform {R Q : PacketRequest m n k b} (paid : Recorded f R)
     rw [caps, costs, analyticBandCeiling_retained _ later hj]
     exact paid.2 j hj
 
-#print axioms inheritedUniform
-
-theorem inheritedOnHeld {R Q : PacketRequest m n k b} (paid : Recorded f R)
-    (later : LaterRequestExtension R Q) (words : WordsKept R Q) (held : R.retainedJoins.Nonempty) :
-    closure Q.ordinary.larger ⊆ room f Q ∧
-      ∀ j ∈ R.retainedJoins, R.maximumJoinEpsilon j ≤ ceiling f Q j :=
-  inherited f paid later (words held)
-
 theorem atControls (O Q : PacketRequest m n k b)
     (held : ∀ j ∈ O.retainedJoins, O.maximumJoinEpsilon j ≤ ceiling f Q j)
     (jet : (f (Q.derivatives.sup List.length)).bound ≤ O.jetOrder)
@@ -112,10 +90,6 @@ theorem atControls (O Q : PacketRequest m n k b)
         PreparedAnalyticOccurrenceFit (V := V) (G := G) c₀ input H rm W Q D.reserve D.reserve0 := by
   obtain ⟨side, angle, pos, all, read⟩ := (f (Q.derivatives.sup List.length)).fit O Q le_rfl held jet taylor inside
   exact ⟨side, angle, pos, ⟨inside, fun j _ => all j⟩, read⟩
-
-#print axioms ceiling_eq
-#print axioms inheritedOnHeld
-#print axioms atControls
 
 end BandwiseFit
 

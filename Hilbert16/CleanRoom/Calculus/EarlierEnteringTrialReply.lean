@@ -1,36 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EarlierRejoinedWindows
-import Hilbert16.CleanRoom.Calculus.EnteringOldReply
-import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedWindows
-import Hilbert16.CleanRoom.Calculus.EnteringTrialReply
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PaidEnteringOldReply
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.SolvedThresholds
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPlaces
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.EarlierRejoinedWindows
+import Hilbert16.CleanRoom.Calculus.EnteringTrialReply
+import Hilbert16.CleanRoom.Calculus.PaidEnteringOldReply
 /-! # The old safe bounds on rejoined frame trials
 
 The old list gives one reply on the rejoined family. Its far thresholds
@@ -39,7 +11,6 @@ A matched safe real input then pays the entering estimate at the complex
 point. Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:95–127,223–241,1077–1086`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -175,9 +146,5 @@ theorem exists_old_safe_reply_on_rejoined_strips_withEarlier
     (fun e i u => SafeColumn (J.evaluation e i) (J.bounds e).threshold (J.bounds e).constant u)
     replyGate commonReply answerReady safe sweepGate commonSweep windows
   exact ⟨J, lifts, growth, gate, common, read⟩
-
-#print axioms readEarlierSafeWindows
-
-#print axioms exists_old_safe_reply_on_rejoined_strips_withEarlier
 
 end Hilbert16.CleanRoom.Series

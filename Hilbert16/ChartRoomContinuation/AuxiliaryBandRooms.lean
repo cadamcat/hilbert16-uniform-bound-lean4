@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.AuxiliaryBandNesting
-import Hilbert16.ChartRoomContinuation.AuxiliaryGoodSmooth
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
 import Hilbert16.FlagContours.Rooms
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
+import Hilbert16.ChartRoomContinuation.AuxiliaryGoodSmooth
+import Hilbert16.ChartRoomContinuation.AuxiliaryBandNesting
 /-! # Signed rooms with increased good-contour cosine levels -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours.Setup
@@ -246,10 +235,5 @@ theorem mem_auxiliaryRoom_next_iff (hc : BandCompatible H T.S0) {S : ℝ} (hS : 
   have nest : T.upr sign i z.re < T.auxiliaryGood sign j z.re - T.cw j z.re :=
     T.auxiliaryUpr_lt_next hc sign i hi late
   linarith [ordered.2.1, ordered.2.2, T.cw_pos j late, T.sw_pos j late]
-
-#print axioms auxiliaryGood_smooth
-#print axioms auxiliaryGood_clearance
-#print axioms mem_auxiliaryRoom
-#print axioms mem_auxiliaryRoom_next_iff
 
 end Hilbert16.FlagContours.Setup

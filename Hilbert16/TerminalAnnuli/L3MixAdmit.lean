@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.ArgsAdmit
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
 import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.LogField
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Admission of straightened mixed passages
 
@@ -98,8 +87,6 @@ theorem l3_args_admit (T : L3Setup k r S0) {aq βq : Fin r → ℚ} {κ : ℚ}
       simpa [l3FastR] using hi'
     linarith [R.right_fast_rate _ (partitionEquiv_inr _ i) hjs s hs.le hsR]
 
-#print axioms l3_args_admit
-
 /-- Admission of straightened backward mixed passages. -/
 theorem l3_args_admit_rev (T : L3Setup k r S0) {aq βq : Fin r → ℚ} {κ : ℚ}
     (R : L3Rates S0 aq βq κ) (hβq : ∀ j, (βq j : ℝ) = T.β j)
@@ -169,7 +156,5 @@ theorem l3_args_admit_rev (T : L3Setup k r S0) {aq βq : Fin r → ℚ} {κ : �
       simpa [l3FastL] using hi'
     simp only [LogSpecData.reverse, l3SpecData, Equiv.trans_apply, Equiv.sumComm_apply, Sum.swap_inl, Sum.swap_inr, Rat.cast_neg]
     linarith [R.left_fast_rate _ (partitionEquiv_inl _ i) hjs s hs.le hsR, R.am_pos]
-
-#print axioms l3_args_admit_rev
 
 end Hilbert16.TerminalAnnuli

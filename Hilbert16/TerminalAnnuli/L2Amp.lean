@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ChartDynamics
 import Hilbert16.TerminalAnnuli.L2Bridge
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Endpoint amplitudes are actual profile values in the logarithmic regime
 
@@ -58,8 +53,5 @@ theorem l2_left_amp_lt (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
   have hb := N.bounds _ hx
   simp only [append_castAdd_param] at hb
   exact hb.1 j
-
-#print axioms l2_left_amp_eq
-#print axioms l2_left_amp_lt
 
 end Hilbert16.TerminalAnnuli

@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
 import Hilbert16.CleanRoom.Calculus.PositiveDerivExpandAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
 /-! # The zero-prefix raws of the derivative packets along a word, at one exponent
 
 The decay chain of `PositiveDerivChain` read at one exponent and at finitely many labels. The first label of a pair of a
@@ -29,7 +16,6 @@ of length at most `L` differs from the jet of the word of the zero-prefix raw of
 only finitely many labels are read. Source: `04-calculus.tex:351–402,494–537`, in particular the finitely many relevant
 terms at a fixed budget, `04-calculus.tex:515–519`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -159,11 +145,6 @@ theorem readLabel_of_coordsLE (Dc : DerivativeChain C hm) {L j d : ℕ} {α : Sp
 
 theorem readLabel_zero (Dc : DerivativeChain C hm) (L : ℕ) {d : ℕ} : Dc.ReadLabel L (0 : Space d) :=
   coordsLE_zero (Dc.readCap_nonneg L 0)
-
-/-- A label with no positive coordinate is read. -/
-theorem readLabel_of_nonpos (Dc : DerivativeChain C hm) (L : ℕ) {d : ℕ} {α : Space d} (h : ∀ i, α i ≤ 0) :
-    Dc.ReadLabel L α :=
-  fun i => (h i).trans (Dc.readCap_nonneg L 0)
 
 /-- The reachable labels read are finitely many. -/
 theorem finite_readLabel_reachable (Dc : DerivativeChain C hm) (L : ℕ) (T : PacketTree m n b) (sign : Bool) {d : ℕ}
@@ -335,15 +316,5 @@ theorem decayAt_word_of (Dc : DerivativeChain C hm) {L : ℕ} {A G : ℝ} {sign 
   exact h'
 
 end DerivativeChain
-
-#print axioms finite_coordsLE_reachable
-#print axioms DerivativeChain.exists_fiberCapStep
-#print axioms DerivativeChain.readCap_anti
-#print axioms DerivativeChain.readCap_nonneg
-#print axioms DerivativeChain.fiber_readCap
-#print axioms DerivativeChain.finite_readLabel_reachable
-#print axioms DerivativeChain.decayAt_negative
-#print axioms DerivativeChain.decayAt_zero_shift
-#print axioms DerivativeChain.decayAt_word_of
 
 end Hilbert16.CleanRoom

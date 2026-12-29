@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
@@ -26,7 +11,6 @@ The numerical replies keep the chart's paths, finite plans and stored
 histories. The resulting uniform datum still reads the same core.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:95–122,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -64,8 +48,5 @@ theorem ChartFrameCohortPlanTrace.numericalDatum {Q : ChartFramePacket A word E'
     RoomComplexPathSupply.of_same_controls (D := Q.data) rfl rfl HEq.rfl rfl path
   exact ⟨continued, starts, rebase, growth,
     fullForwardData_of_numericalReplies Q.data rates numerical⟩
-
-#print axioms ChartFrameCohortPlanTrace.core_unique
-#print axioms ChartFrameCohortPlanTrace.numericalDatum
 
 end Hilbert16.RawPackets

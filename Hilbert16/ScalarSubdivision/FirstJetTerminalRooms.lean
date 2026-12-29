@@ -1,12 +1,4 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.CompactStateTerminalRooms
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateTerminalRooms
 /-! # Finite mixed terminal rooms over compact first-jet baselines -/
 
 noncomputable section
@@ -84,8 +76,5 @@ theorem exists_compactStateTerminalRooms_of_firstJet {n r : ℕ} (E : BoundedAna
       (hX.trans_le (min_le_left _ _))
   exact mem_iUnion.mp (hsub (Metric.mem_thickening_iff.mpr
     ⟨complexify (stateProfileArguments q.1 (0 : Space r) q.2), ⟨q, hq, rfl⟩, hball⟩))
-
-#print axioms exists_stateTerminalRoom_of_firstJet
-#print axioms exists_compactStateTerminalRooms_of_firstJet
 
 end Hilbert16.ScalarSubdivision

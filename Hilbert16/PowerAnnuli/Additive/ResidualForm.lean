@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.PowerAnnuli.Additive.AnnularShift
 import Hilbert16.PowerAnnuli.Additive.Pending.DiagInputProps
 import Hilbert16.PowerAnnuli.Additive.Pending.MaskEuler
 import Hilbert16.PowerAnnuli.Additive.Pending.ResidualField
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
 import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.AnnularDiagonal
 /-!
 # Uniform residual data: assembly
 

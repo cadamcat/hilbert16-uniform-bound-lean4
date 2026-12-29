@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
-import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
-import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
-import Hilbert16.PackageProofs.SourceRatios.BoundedJoinWindows
-import Hilbert16.PackageProofs.SourceRatios.CentralComparisons
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEngine
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtLargePoint
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtRegimes
 import Hilbert16.PackageProofs.SourceRatios.CutoffLtLarge
-import Hilbert16.PackageProofs.SourceRatios.DomainStart
+import Hilbert16.PackageProofs.SourceRatios.CutoffGtLargePoint
 import Hilbert16.PackageProofs.SourceRatios.LargeSlopeLeading
-import Hilbert16.PackageProofs.SourceRatios.OuterRateInputs
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
-import Hilbert16.PackageProofs.SourceRatios.RawTaylorInduction
-import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
-import Hilbert16.PackageProofs.SourceRatios.SourceGaps
-import Hilbert16.PackageProofs.SourceRatios.SourceWindows
-import Hilbert16.PackageProofs.SourceRatios.Targets
 /-!
 # Large slope target ratios for later leading children
 

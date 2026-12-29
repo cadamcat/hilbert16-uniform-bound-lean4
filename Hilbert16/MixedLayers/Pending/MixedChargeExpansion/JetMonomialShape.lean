@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.MonomialBounds
 import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # Rates and clock exponents of comparable recipe jets -/
 
 noncomputable section

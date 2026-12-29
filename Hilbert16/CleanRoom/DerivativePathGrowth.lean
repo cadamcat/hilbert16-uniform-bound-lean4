@@ -1,32 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.DerivativePathSupply
 import Hilbert16.CleanRoom.DerivativePaths
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.DerivativePathSupply
 /-! # Growth in the histories of the derivative interpolant -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -76,7 +51,5 @@ theorem derivativePathSupply_growth :
   rw [bound] at growth
   exact labelGrowth_of_sameShape
     ⟨shape.1.symm,shape.2.1.symm,shape.2.2.1.symm,shape.2.2.2.symm⟩ growth
-
-#print axioms derivativePathSupply_growth
 
 end Hilbert16.CleanRoom.Calculation

@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Individual tracked members of bounded ordinary strips -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,10 +86,6 @@ theorem WindowTrackedFamily.member {A : ControlledPacketTests F b W ι}
   · exact T.taylor.map fun H => ⟨H.constant, H.constant_positive, H.smallJets,
       fun _ => H.real_jet_bound i, fun L _ => H.positive_jet_small L i, fun _ => H.comparison i⟩
   · exact fun L fit => framePolyLabelGrowth_reindex A E (fun _ => i) L _ (T.labels L fit)
-
-#print axioms StripTests.slowAfter_single
-#print axioms TrackedFamily.window
-#print axioms WindowTrackedFamily.member
 
 end JointGrowth
 end Hilbert16.CleanRoom

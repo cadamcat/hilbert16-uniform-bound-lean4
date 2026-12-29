@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.TerminalModels.ConnectorKernels
 import Hilbert16.TerminalModels.ConnectorPresentations
 /-! # Analytic endpoint output coordinates for ordinary connectors -/
 

@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.LocalExponentSupport
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
 import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.PacketCalculus.RawProductFunctions
 /-!
 # Formal coefficients on complete raw product fibers
 
@@ -83,6 +76,3 @@ theorem rawProduct_leaf_coefficient (A B : RawCoefficientFamily Tag m n k b)
     simp only [exponentOfCoordinates_coordinates]
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.exponentOfCoordinates_add
-#print axioms Hilbert16.PacketCalculus.rawProduct_leaf_coefficient

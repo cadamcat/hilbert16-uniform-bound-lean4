@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
 import Hilbert16.CleanRoom.Calculus.OldTransitions
 import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.Retest.PrefixSupport
 /-! # The reads of one place of the graph
 
 At a point of the graph the old raw functions are read by representatives at the erased determinations. When they are
@@ -35,7 +8,6 @@ segment between two adjacent sheets, and old transitions are bounded on the inne
 answered request.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,280–306,943–1017`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -152,9 +124,5 @@ theorem estimates_of_bounds (g : GraphNode G sign j) {N : ℕ} {δ a β p c K : 
   transition := transitions
   inner_regular := inner_regular
   outer_regular := outer_regular
-
-#print axioms sheetServed_of_bounds
-#print axioms transition_read
-#print axioms estimates_of_bounds
 
 end Hilbert16.CleanRoom.Series

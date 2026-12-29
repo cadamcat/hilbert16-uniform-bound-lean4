@@ -1,5 +1,4 @@
 import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.SpecialFunctions.Exp
 /-! # Variation of constants with a decaying linear part -/
 
 noncomputable section

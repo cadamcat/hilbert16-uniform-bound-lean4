@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ZeroTargets.Pending.ReadyConj
 /-
 Zero subtrees: selected paths agree with family paths.
@@ -37,8 +28,6 @@ theorem testPath_eq_of_heq {m n k : ℕ} {F : FlagSignature m k}
     exact eq_of_heq h
   exact eq_of_heq hpath
 
-#print axioms testPath_eq_of_heq
-
 /-- Selected prefix paths equal the family paths. -/
 theorem selectedPath_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
@@ -48,21 +37,6 @@ theorem selectedPath_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     (selection : SelectedCoupledFamily V G) (i : ι) :
     (selection.selected i).test.path = (A.test i).path :=
   testPath_eq_of_heq (selection.request i) (selection.tests i)
-
-#print axioms selectedPath_eq
-
-/-- Selected prefix reference logs equal the family reference logs. -/
-theorem selectedReferenceLog_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
-    {V : PacketPathSupply C D} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (selection : SelectedCoupledFamily V G) (i : ι) (j : Fin m) (u : ℝ) :
-    (selection.selected i).test.path.referenceLog j u
-      = (A.test i).path.referenceLog j u := by
-  rw [selectedPath_eq selection i]
-
-#print axioms selectedReferenceLog_eq
 
 /-- Selected prefix scales equal the family scales. -/
 theorem selectedScale_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
@@ -74,21 +48,6 @@ theorem selectedScale_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     (selection.selected i).test.path.scale j u
       = (A.test i).path.scale j u := by
   rw [selectedPath_eq selection i]
-
-#print axioms selectedScale_eq
-
-/-- Selected prefix rates equal the family rates. -/
-theorem selectedRate_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
-    {V : PacketPathSupply C D} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (selection : SelectedCoupledFamily V G) (i : ι) (j : Fin m) (u : ℝ) :
-    (selection.selected i).test.path.rate j u
-      = (A.test i).path.rate j u := by
-  rw [selectedPath_eq selection i]
-
-#print axioms selectedRate_eq
 
 /-- Isolated child reference logs equal the parent reference logs. -/
 theorem isolationReferenceLog_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
@@ -103,8 +62,6 @@ theorem isolationReferenceLog_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m
     rw [href]
   exact h.symm
 
-#print axioms isolationReferenceLog_eq
-
 /-- Isolated child path scales equal the parent path scales. -/
 theorem isolationPath_scale_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
@@ -117,61 +74,6 @@ theorem isolationPath_scale_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k
   show Real.exp (I.next.test.path.referenceLog j u)
     = Real.exp (G₀.test.path.referenceLog j u)
   rw [href]
-
-#print axioms isolationPath_scale_eq
-
-/-- Heterogeneous coupled-domain membership over equal requests transports. -/
-theorem selectedCoupledDomain_mem_of_heq {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {req₁ req₂ : PacketRequest m n k b} (hreq : req₁ = req₂)
-    {t₁ : PacketTest F n b req₁} {t₂ : PacketTest F n b req₂} (h : HEq t₁ t₂)
-    {p : Fin m} (sign : Bool) (u : ℝ)
-    (hmem : (((u : ℝ)) : ℂ) ∈ coupledDomain t₂.geometry sign p) :
-    (((u : ℝ)) : ℂ) ∈ coupledDomain t₁.geometry sign p := by
-  cases hreq
-  have heq : t₁ = t₂ := eq_of_heq h
-  rw [heq]
-  exact hmem
-
-#print axioms selectedCoupledDomain_mem_of_heq
-
-/-- Family coupled-domain membership transports to selected prefixes. -/
-theorem selectedCoupledDomain_mem {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
-    {V : PacketPathSupply C D} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (selection : SelectedCoupledFamily V G) (i : ι) (sign : Bool) (u : ℝ)
-    (hmem : (((u : ℝ)) : ℂ) ∈ coupledDomain (A.test i).geometry sign p) :
-    (((u : ℝ)) : ℂ) ∈ coupledDomain (selection.selected i).test.geometry sign p := by
-  exact selectedCoupledDomain_mem_of_heq (selection.request i) (selection.tests i)
-    sign u hmem
-
-#print axioms selectedCoupledDomain_mem
-
-/-- Heterogeneous ordinary values over equal requests agree. -/
-theorem selectedOrdinaryValue_eq_of_heq {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {req₁ req₂ : PacketRequest m n k b} (hreq : req₁ = req₂)
-    {t₁ : PacketTest F n b req₁} {t₂ : PacketTest F n b req₂} (h : HEq t₁ t₂)
-    (z : ℂ) :
-    t₁.ordinary.value z = t₂.ordinary.value z := by
-  cases hreq
-  have heq : t₁ = t₂ := eq_of_heq h
-  rw [heq]
-
-#print axioms selectedOrdinaryValue_eq_of_heq
-
-/-- Selected prefix ordinary values equal the family ordinary values. -/
-theorem selectedOrdinaryValue_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
-    {V : PacketPathSupply C D} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (selection : SelectedCoupledFamily V G) (i : ι) (z : ℂ) :
-    (selection.selected i).test.ordinary.value z
-      = (A.test i).ordinary.value z :=
-  selectedOrdinaryValue_eq_of_heq (selection.request i) (selection.tests i) z
-
-#print axioms selectedOrdinaryValue_eq
 
 /-- Threshold expressions agree on paths with equal reference logs and equal
 anchors. -/
@@ -199,22 +101,6 @@ theorem rateExpr_eval_of_sameReferenceLog {m k : ℕ} {F : FlagSignature m k}
       show u - P.anchor = u - Q.anchor
       rw [hanchor]
 
-#print axioms rateExpr_eval_of_sameReferenceLog
-
-/-- Isolated child threshold expressions equal the parent ones. -/
-theorem isolationEval_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
-    {V : PacketPathSupply C D} {p : Fin m} {ell : Space m}
-    {G₀ : SelectedCoupledPrefix V p ell} {c : ℝ}
-    {earlier : EarlierChildrenUpgraded G₀ c} {hp : p.val + 1 < m}
-    (I : ChildIsolation G₀ c earlier hp) (e : RateExpression m) (u : ℝ) :
-    e.eval I.next.test.path u = e.eval G₀.test.path u :=
-  rateExpr_eval_of_sameReferenceLog
-    (by obtain ⟨_, href, _⟩ := I.same_path; exact href.symm)
-    (by obtain ⟨_, _, _, _, hanc, _⟩ := I.same_path; exact hanc.symm) e u
-
-#print axioms isolationEval_eq
-
 /-- Far-threshold comparison expressions diverge on the isolated child path. -/
 theorem childFarComparison_diverges {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -227,8 +113,6 @@ theorem childFarComparison_diverges {Tag : Type} {m n k : ℕ}
   obtain ⟨t, ht, heq⟩ := I.far.expressions e he
   rw [heq]
   exact (V.state I.next.history).family.comparisons_diverge () t ht
-
-#print axioms childFarComparison_diverges
 
 /-- Growth-threshold comparison expressions diverge on the isolated child path. -/
 theorem childGrowthComparison_diverges {Tag : Type} {m n k : ℕ}
@@ -244,8 +128,6 @@ theorem childGrowthComparison_diverges {Tag : Type} {m n k : ℕ}
   rw [heq]
   exact (V.state I.next.history).family.comparisons_diverge () t ht
 
-#print axioms childGrowthComparison_diverges
-
 /-- Far-threshold readiness eventually holds on the isolated child path. -/
 theorem farReady_eventually {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -256,8 +138,6 @@ theorem farReady_eventually {Tag : Type} {m n k : ℕ}
     ∀ᶠ u in atTop, I.far.threshold.Ready I.next.test.path u :=
   eventually_ready_of_pointwise fun _e he =>
     (childFarComparison_diverges I he).eventually (eventually_ge_atTop _)
-
-#print axioms farReady_eventually
 
 /-- Growth-threshold readiness eventually holds on the isolated child path. -/
 theorem growthReady_eventually {Tag : Type} {m n k : ℕ}
@@ -272,8 +152,6 @@ theorem growthReady_eventually {Tag : Type} {m n k : ℕ}
     (childGrowthComparison_diverges I growthNext he).eventually
       (eventually_ge_atTop _)
 
-#print axioms growthReady_eventually
-
 /-- Tests on the same path inputs share their input function. -/
 theorem samePacketPath_input_eq {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} {R R' : PacketRequest m n k b}
@@ -282,8 +160,6 @@ theorem samePacketPath_input_eq {m n k : ℕ} {F : FlagSignature m k}
   obtain ⟨hfree, _, _, _, _, hord⟩ := h
   funext z
   simp only [PacketTest.input, hfree, hord]
-
-#print axioms samePacketPath_input_eq
 
 /-- Readiness transfers across same-path tests under threshold dominance.
 
@@ -308,8 +184,6 @@ theorem samePathReady_of_thresholdDominance {m n k : ℕ} {F : FlagSignature m k
   rw [heq, hag]
   exact le_trans hle hrr
 
-#print axioms samePathReady_of_thresholdDominance
-
 /-- Same-path tests are symmetric (all six identities are equations).
 Source: 03-separation.tex:1065–1116. -/
 theorem samePacketPath_symm {m n k : ℕ} {F : FlagSignature m k}
@@ -318,8 +192,6 @@ theorem samePacketPath_symm {m n k : ℕ} {F : FlagSignature m k}
     (h : SamePacketPath T U) : SamePacketPath U T := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
   exact ⟨h1.symm, h2.symm, h3.symm, h4.symm, h5.symm, h6.symm⟩
-
-#print axioms samePacketPath_symm
 
 /-- Old-threshold readiness from new-threshold readiness on same-path tests.
 
@@ -338,40 +210,5 @@ theorem oldReady_of_samePath {m n k : ℕ} {F : FlagSignature m k}
   intro u hu
   exact samePathReady_of_thresholdDominance U T (samePacketPath_symm hpath)
     Hnew Hold hdom u hu
-
-#print axioms oldReady_of_samePath
-
-/-- Reanchoring preserves the packet path.
-
-The reanchor changes the working anchor and restricts the rooms.
-All six path identities are reflexive.
-Source: 03-separation.tex:1065–1116. -/
-theorem reanchor_samePath {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {R : PacketRequest m n k b}
-    (T : PacketTest F n b R) (a : ℝ) (ha : T.workingAnchor ≤ a) :
-    SamePacketPath T (T.reanchor a ha) := by
-  unfold SamePacketPath
-  rw [PacketTest.reanchor_path]
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms reanchor_samePath
-
-/-- Reanchoring advances the anchor by construction. -/
-theorem reanchor_anchor_le {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {R : PacketRequest m n k b}
-    (T : PacketTest F n b R) (a : ℝ) (ha : T.workingAnchor ≤ a) :
-    T.workingAnchor ≤ (T.reanchor a ha).workingAnchor :=
-  ha
-
-#print axioms reanchor_anchor_le
-
-/-- Reanchoring keeps the angular geometry restricted to the new forward cut. -/
-theorem reanchor_geometry_eq {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {R : PacketRequest m n k b}
-    (T : PacketTest F n b R) (a : ℝ) (ha : T.workingAnchor ≤ a) :
-    (T.reanchor a ha).geometry = T.geometry.restrictStart (a - R.backstep) (T.commonStart_le_cut ha) :=
-  rfl
-
-#print axioms reanchor_geometry_eq
 
 end Hilbert16.ZeroTargets

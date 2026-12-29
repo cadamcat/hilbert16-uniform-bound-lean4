@@ -1,40 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CellTerminalMembership
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalNumeratorNonvanishing
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.Pending.PositiveSignedCellWindow
-import Hilbert16.ScalarSubdivision.PositiveCenterCellSplit
 import Hilbert16.ScalarSubdivision.PositiveCenterSubpieceStep
-import Hilbert16.ScalarSubdivision.PositiveCriticalTerminalFamilies
-import Hilbert16.ScalarSubdivision.PrecutOuterGeometry
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedLargeRadiusDomains
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.SmallScaleInnerOuter
 import Hilbert16.ScalarSubdivision.SmallScalePositivePrecutResponse
-import Hilbert16.ScalarSubdivision.TerminalPieceRestriction
+import Hilbert16.ScalarSubdivision.PositiveCriticalTerminalFamilies
 /-! # Positive jet windows above the small-chart scale -/
 
 noncomputable section
@@ -242,86 +208,5 @@ theorem exists_positive_prepared_jetWindow_terminal_or_rank_all
     exists_positive_jetWindow_of_subdivision F D0 hN0 hroom hbase0 hη₀ hηρ hRdef E
       hδ hηSmall hε cell Dsmall hDsmall
   exact ⟨δ, ηSmall, hδ, hηSmall, η, κ, hη, hηle, hη₀le, hκ, hQ⟩
-
-/-- The prepared small positive response and the large-radius terminal family
-combine on a positive jet window. A cell of vanishing radius stays separate.
-Source: 09-subdivision.tex:467–493,540–583,563–571. -/
-theorem exists_positive_prepared_jetWindow_terminal_or_rank
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    {ρ η₀ : ℝ} (D0 : RationalDiskData R ρ)
-    (hN0 : ∀ x ∈ s.piece.region, R.numerator (clockBasePoint s.piece x) ≠ 0)
-    (hroom : ∀ v ∈ C.center.base, |C.center.center v| < ρ)
-    (hbase0 : C.center.base ⊆ D0.base) (hη₀ : 0 < η₀) (hηρ : η₀ ≤ ρ / 4)
-    (hRdef : R.DefinableOn C.center.base)
-    (cell : OpenClockCell F.partition)
-    (r : Fin (max M q + 1)) (hr : r.val = n + 1)
-    (hn : 0 < n) (hselected : n + 1 ≤ s.box.order)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ ηSmall : ℝ, 0 < δ ∧ 0 < ηSmall ∧
-      ((∀ v ∈ F.partition.cell cell.val, C.radius v = 0) ∨
-        ∃ η κ : ℝ, 0 < η ∧ η ≤ ηSmall ∧ η ≤ η₀ ∧ 0 < κ ∧
-          ∀ (Q : ScalarIdentityPiece A)
-            (hQsub : Q.region ⊆ (positiveCenterCellPiece C F cell).region)
-            (hwindow : ∀ x ∈ Q.region, |(C.positiveCenterPiece.coordinate x).2| < η)
-            (hjets : ∀ x ∈ Q.region, ∀ j : Fin (n + 1), j ≠ 0 →
-              ‖iteratedDeriv j.val (s.box.extension (fun k => x (Fin.castAdd 2 k))
-                (s.piece.coordinate x).1) ((s.piece.coordinate x).2 : ℂ)‖ <
-                  κ * s.box.scale (fun k => x (Fin.castAdd 2 k))
-                    (s.piece.coordinate x).1),
-            ∃ Rsub : ScalarPieceSubdivision Q,
-              ∀ k, terminalScalarPiece (Rsub.piece k) ε ∨
-                ∃ t : ScalarBoxState A, t.piece = Rsub.piece k ∧ t.rank < s.rank) := by
-  obtain ⟨δ, ηSmall, hδ, hηSmall, η, κ, hη, hηle, hη₀le, hκ, hQ⟩ :=
-    exists_positive_prepared_jetWindow_terminal_or_rank_all F D0 hN0 hroom hbase0 hη₀ hηρ
-      hRdef cell r hr hn hselected hε
-  exact ⟨δ, ηSmall, hδ, hηSmall, Or.inr ⟨η, κ, hη, hηle, hη₀le, hκ, hQ⟩⟩
-
-/-- The signed-near positive cell of width `η` is one jet window for the
-prepared response. Lower jets remain a hypothesis on that window.
-Source: 09-subdivision.tex:403–419,467–493,540–583. -/
-theorem exists_positive_signedNear_jetWindow
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    {ρ η₀ : ℝ} (D0 : RationalDiskData R ρ)
-    (hN0 : ∀ x ∈ s.piece.region, R.numerator (clockBasePoint s.piece x) ≠ 0)
-    (hroom : ∀ v ∈ C.center.base, |C.center.center v| < ρ)
-    (hbase0 : C.center.base ⊆ D0.base) (hη₀ : 0 < η₀) (hηρ : η₀ ≤ ρ / 4)
-    (hRdef : R.DefinableOn C.center.base)
-    (cell : OpenClockCell F.partition)
-    (r : Fin (max M q + 1)) (hr : r.val = n + 1)
-    (hn : 0 < n) (hselected : n + 1 ≤ s.box.order)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ ηSmall : ℝ, 0 < δ ∧ 0 < ηSmall ∧
-      ((∀ v ∈ F.partition.cell cell.val, C.radius v = 0) ∨
-        ∃ η κ : ℝ, 0 < η ∧ η ≤ ηSmall ∧ η ≤ η₀ ∧ 0 < κ ∧
-          ∃ Q : ScalarIdentityPiece A,
-            Q.region ⊆ (positiveCenterCellPiece C F cell).region ∧
-            (∀ x ∈ Q.region, |(C.positiveCenterPiece.coordinate x).2| < η) ∧
-            ((∀ x ∈ Q.region, ∀ j : Fin (n + 1), j ≠ 0 →
-              ‖iteratedDeriv j.val (s.box.extension (fun k => x (Fin.castAdd 2 k))
-                (s.piece.coordinate x).1) ((s.piece.coordinate x).2 : ℂ)‖ <
-                  κ * s.box.scale (fun k => x (Fin.castAdd 2 k))
-                    (s.piece.coordinate x).1) →
-              ∃ Rsub : ScalarPieceSubdivision Q,
-                ∀ k, terminalScalarPiece (Rsub.piece k) ε ∨
-                  ∃ t : ScalarBoxState A, t.piece = Rsub.piece k ∧ t.rank < s.rank)) := by
-  obtain ⟨δ, ηSmall, hδ, hηSmall, hbranch⟩ :=
-    exists_positive_prepared_jetWindow_terminal_or_rank F D0 hN0 hroom hbase0
-      hη₀ hηρ hRdef cell r hr hn hselected hε
-  rcases hbranch with hzero | ⟨η, κ, hη, hηle, hη₀le, hκ, hQ⟩
-  · exact ⟨δ, ηSmall, hδ, hηSmall, Or.inl hzero⟩
-  · let N := signedNearCenterPiece s.piece C.center η (stateSign_sign true)
-    let Q := intersectScalarPiece (positiveCenterCellPiece C F cell) N
-    have hpiece := positiveSignedPreparedCell_window C F cell (ν := η₀) hη₀ hη hη₀le
-    dsimp only at hpiece
-    obtain ⟨_hL, hQsub, _hcoord, _hscalar, hstate⟩ := hpiece
-    refine ⟨δ, ηSmall, hδ, hηSmall, Or.inr ⟨η, κ, hη, hηle, hη₀le, hκ, Q, hQsub, hstate, ?_⟩⟩
-    intro hjets
-    exact hQ Q hQsub hstate hjets
-
-#print axioms smallScalePositive_of_smaller_state
-#print axioms positive_halfScale_mem_largeTerminal
-#print axioms exists_positive_jetWindow_of_subdivision
-#print axioms exists_positive_prepared_jetWindow_terminal_or_rank
-#print axioms exists_positive_signedNear_jetWindow
 
 end Hilbert16.ScalarSubdivision

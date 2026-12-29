@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.PreparedNativeFamilyEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedStageGlobalPaths
 import Hilbert16.CleanRoom.Calculus.PrescribedFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
 /-! # Free paths of the explicit construction
 
 The explicit free logarithms follow their rules at every complex argument, with small tunings, from a column before the
@@ -24,7 +7,6 @@ worked domain on. Their path estimates hold at every order, with constants and t
 order. So later finite requests with more derivatives run over the same free path.
 Source: `02-flags.tex:288–407,429–552,793–835`; `03-separation.tex:91–112`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -166,33 +148,6 @@ theorem of_tuned (h : ∃ (S : FlagSequence F) (q : ℕ) (B : ℝ) (tuning : Fin
 
 end ExplicitPath
 
-/-- A path which follows the explicit rules down to a cut follows them from a column after its start at every later
-point after the start: the rules move their column to that point, where the free scales are at least those at the old
-column. So the native jets, which read the rules at a column after the start, run at every such point.
-Source: `02-flags.tex:286–336`. -/
-theorem _root_.Hilbert16.Blueprint.ExplicitRulesTo.pathFrom {P : FreePath F} {cut : ℝ} (h : ExplicitRulesTo P cut)
-    {u : ℝ} (after : P.start < u) (late : cut ≤ u) :
-    ∃ (S : FlagSequence F) (q : ℕ) (B : ℝ) (tuning : Fin k → ℝ),
-      (∀ l, GlobalFreeNodeRule S q P B tuning l) ∧ (∀ l, tuning l ≤ 1) ∧
-        (∀ i, i ∉ range F.freeNode → P.uncappedAnchor i = none) ∧ P.start < P.anchor - B ∧ P.anchor - B ≤ u := by
-  obtain ⟨S, q, B, tuning, rules, small, marks, low, column⟩ := h
-  have moved : P.anchor - (P.anchor - u) = u := sub_sub_cancel _ _
-  refine ⟨S, q, P.anchor - u, tuning, fun l => ?_, fun l => (small l).le_one, marks, by rw [moved]; exact after,
-    moved.le⟩
-  rcases rules l with last | ⟨next, order, free | ⟨d, child, owner, positive, gap, cap, unmarked, rest⟩⟩ | chain
-  · exact Or.inl last
-  · exact Or.inr (Or.inl ⟨next, order, Or.inl free⟩)
-  · refine Or.inr (Or.inl ⟨next, order, Or.inr ⟨d, child, owner, positive, gap, ?_, unmarked, rest⟩⟩)
-    have positiveScale : 0 < P.scale (F.freeNode child) (P.anchor - B) := by
-      unfold FreePath.scale
-      exact Real.exp_pos _
-    have scale : P.scale (F.freeNode child) (P.anchor - B) ≤ P.scale (F.freeNode child) (P.anchor - (P.anchor - u)) := by
-      unfold FreePath.scale
-      rw [moved]
-      exact Real.exp_le_exp.mpr (low child u after (column.trans late))
-    exact (Real.rpow_le_rpow_of_nonpos positiveScale scale (by norm_num)).trans cap
-  · exact Or.inr (Or.inr chain)
-
 /-- Explicit free paths have the path estimates of every order.
 Source: `02-flags.tex:338–407,429–552,793–835`; `04-calculus.tex:46–57`. -/
 theorem StripEstimates.of_explicit (anchors : PacketRegimeWitness C₀) (A : ControlledPacketTests F b₁ R₁ ι)
@@ -210,13 +165,5 @@ theorem StripEstimates.of_explicit (anchors : PacketRegimeWitness C₀) (A : Con
     (fun u => Eventually.of_forall fun t i => real t i) over.value bounded S q B tuning rules
     (fun l => (small l).le_one) marks' low
     (over.start.le.trans ((A.test a).path_backstep.trans late)) (column.trans late) past late ready
-
-#print axioms ExplicitPath.tuned
-#print axioms ExplicitPath.free_marks
-#print axioms ExplicitPath.of_tuned
-#print axioms ExplicitPath.rulesTo
-#print axioms ExplicitPath.of_same
-#print axioms ExplicitRulesTo.pathFrom
-#print axioms StripEstimates.of_explicit
 
 end Hilbert16.CleanRoom

@@ -1,14 +1,11 @@
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.CenterExpansion
-import Hilbert16.CleanRoom.CenterLimit
-import Hilbert16.CleanRoom.Multiplicity
-import Hilbert16.CleanRoom.OrdinaryLimit
 import Hilbert16.CleanRoom.VisibleExit
-import Hilbert16.EliminationCharts.SegmentTaylor
+import Hilbert16.CleanRoom.CenterTerms
+import Hilbert16.CleanRoom.Recursion
+import Hilbert16.CleanRoom.OrdinaryLimit
+import Hilbert16.CleanRoom.Unit
 /-! # The rescaled limit in the original independent ordinary direction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -71,7 +68,5 @@ theorem line_limit {m : ℕ} (hm : 1 < m)
   · exact top.congr fun a => (start a m).symm
   · intro i hi
     exact (lower i hi).congr fun a => by simp only [start]
-
-#print axioms line_limit
 
 end Hilbert16.CleanRoom.VisibleCenter

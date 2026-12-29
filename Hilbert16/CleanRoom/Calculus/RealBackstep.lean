@@ -1,13 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RealTestPath
-import Hilbert16.PacketCalculus.TriangularAnalytic
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
+import Hilbert16.CleanRoom.Square
 /-! # The real path at the prescribed backstep -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,8 +44,5 @@ theorem realTestPath_analyticAt_backstep {m n k : ℕ} {F : FlagSignature m k} {
   have ordinary := (T.room_ordinary_range room).1
   have common : T.geometry.commonStart < v := (T.geometry.common_start true band) ▸ bandStart
   exact realTestPath_analyticAt_of_domains T ordinary (T.path.ray v (T.geometry.path_start.trans_lt common))
-
-#print axioms realTestPath_analyticAt_of_domains
-#print axioms realTestPath_analyticAt_backstep
 
 end Hilbert16.CleanRoom

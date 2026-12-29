@@ -1,32 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodeStep
-import Hilbert16.CleanRoom.Calculus.OldDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlaceReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SheetPoints
 import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.NodeStep
+import Hilbert16.CleanRoom.Calculus.PlaceReads
+import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
 /-! # The bounds of two adjacent sheets pay the demands of a node
 
 At a node let the two sheets have bounded derivatives, let the rate and the old raw functions on the segment between them have
@@ -34,7 +11,6 @@ derivatives below a small power of the own exponential, with defects below a hig
 bounded at their budgets. Then the equations pay the order of the step, and with it all demands of the node are met far out.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,280–306,494–537,889–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -240,21 +216,5 @@ theorem node_pays_closed (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) {c gain p
   · obtain ⟨T, between, smooth, bound⟩ := trans x hx at' hν
     exact ⟨T, between, smooth, fun w hw => (bound w (hw.trans (le_max_left _ _))).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le)⟩
-
-variable (symbols A clean) in
-/-- Finitely many old items fix a budget and the labels of the old transitions and of the old raw functions. Every finite set of demands
-at these items is paid far out by the bounds of the node with a number of derivatives, a power and an order.
-Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306,494–537,889–996`. -/
-theorem node_pays (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) {c gain p : ℝ} (c0 : 0 < c) (gain0 : 0 < gain) (lt : gain < p) (p1 : p ≤ 1)
-    (least : ∀ r, ∀ a ∈ kids symbols A clean sign j (.equation r) 0 (max 0 1 + 1), a = 0 ∨ p ≤ a) (t : Finset (OldItem m q)) :
-    ∃ (β : ℝ) (Z Y : Finset (Source m q × FlagExponent m)), ∀ X : Finset (Demand m n k q), (∀ d ∈ X, d.Within t) →
-      ∃ (N : ℕ) (δ a : ℝ), 0 < δ ∧ 0 ≤ a ∧ ∀ K : ℝ, ∃ far : ℝ, ∀ g : GraphNode G sign j, far ≤ (g.toNode symbols A).scale →
-        NodeReads symbols A clean g J Y N δ a c K → NodeTransitions symbols A clean g Z β N K →
-        NodeTransitions symbols A clean g (equationLabels m q) 1 N K → ∀ d ∈ X, (g.toNode symbols A).Meets clean gain c d := by
-  obtain ⟨β, extra, _, pay⟩ := node_pays_closed symbols A clean J c0 gain0 lt p1 least t
-  exact ⟨β, transitionLabels t, _, pay t (fun _ _ _ h => h)⟩
-
-#print axioms node_pays_closed
-#print axioms node_pays
 
 end Hilbert16.CleanRoom.Series

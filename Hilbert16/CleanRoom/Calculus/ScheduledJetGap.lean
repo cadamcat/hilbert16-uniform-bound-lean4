@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
 /-! # The common weighted gap at an entering or terminal fringe
 
 The retained buffer absorbs the real weight of every fixed
@@ -25,7 +7,6 @@ derivative. The same tolerance can be used at the preceding
 transition and, when needed, at the terminal transition.
 Source: `02-flags.tex:602–630`, `04-calculus.tex:561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -153,11 +134,6 @@ theorem weightedGap (gaps : ZeroPrefixGapsOn Q O (fun i z => lead ≤ familyLead
   obtain ⟨H, common, bound⟩ := W.weightedGapAtPower 0 gaps rates hw tol
   exact ⟨H, common, fun i s j hj z hz ready late => by
     simpa only [zero_mul, neg_zero, Real.exp_zero, mul_one] using bound i s j hj z hz ready late⟩
-
-#print axioms weightedGapBelow
-#print axioms weightedGapAtPower
-#print axioms error_compare
-#print axioms weightedGap
 
 end JetWeight
 end Hilbert16.CleanRoom.Route

@@ -1,38 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointBackgroundTransitions
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointGrowth
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointRawTransitions
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalCompleteSources
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceChildGrowth
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointBackgroundTransitions
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalCompleteSources
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointGrowth
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointRawTransitions
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ThresholdSources
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Quantitative preparation from numerical polynomial sources
 
 Source: 03-separation.tex:149–204; 04-calculus.tex:245–313,407–429.
@@ -141,46 +112,6 @@ def FrameBackgroundTransitionTail : Prop :=
 
 local notation "RawTail" => FrameRawTransitionTail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
 local notation "BgTail" => FrameBackgroundTransitionTail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-
-/-- With no requested transitions, the old common threshold pays both empty
-transition inventories. Source: 04-calculus.tex:46–77,245–313. -/
-theorem frameTransitionTails_of_no_transitions (empty : R.transitions = []) : RawTail ∧ BgTail := by
-  have none (t : TransitionRequest m) (ht : t ∈ R.transitions) : False := by simpa [empty] using ht
-  have paid : PaidByNumericalTail T B.commonThreshold B.commonThreshold :=
-    ⟨⟨[]⟩, fun _ h => by simp at h, fun _ _ baseline _ => baseline⟩
-  refine ⟨⟨B.commonThreshold, 0, le_rfl, B.common_threshold_expressions, fun _ _ h => h, paid, ?_⟩,
-    ⟨B.commonThreshold, 0, le_rfl, B.common_threshold_expressions, fun _ _ h => h, paid, ?_⟩⟩
-  · exact ⟨fun t ht => (none t ht).elim, fun t ht => (none t ht).elim⟩
-  · exact ⟨fun _ _ _ t ht => (none t ht).elim, fun _ _ _ t ht => (none t ht).elim⟩
-
-/-- All canonical raw transitions in one band have a numerical threshold
-once the original joint bounds are ready.
-Source: 04-calculus.tex:46–77,245–313. -/
-theorem frameRawTransitionTail_of_single_band (oneBand : m = 1)
-    (G : Fin s → PacketRequest m n k b → ℝ) (hG : ∀ e, B.growthBound (inp e) = G e)
-    (hside : 4 * (frameSourceChildGrowth A p R
-      (∑ e : Fin s, |G e (polyOrdinarySourceRequest A p (polyTransitionClosure A p R))|) + 1) /
-      polySourceMargin A p R ≤ (X.frameOverlay O).minimumSideWeight) : RawTail := by
-  obtain ⟨H, K, nonnegative, names, baseline, paid, transitions⟩ :=
-    frameJointRawTransitions_with_terminal_tail A p R X O hsrc hXO hRO T Z seed B
-      c₀ hc₀ inp hinp hseed G hG hside
-  exact ⟨H, K, nonnegative, names, baseline, paid oneBand, transitions⟩
-
-/-- All canonical background transitions in one band have a numerical
-threshold once the context's own bounds are ready.
-Source: 04-calculus.tex:46–77,141–158,288–313. -/
-theorem frameBackgroundTransitionTail_of_single_band (oneBand : m = 1)
-    (hbg : (frameBackgroundSourceRequest C
-      (polyOrdinarySourceRequest A p (polyTransitionClosure A p R))).Refines X)
-    (G₀ : PacketRequest m n k b → ℝ) (hG₀ : B.growthBound c₀ = G₀)
-    (hbgside : 4 * (|G₀ (frameBackgroundSourceRequest C
-      (polyOrdinarySourceRequest A p (polyTransitionClosure A p R)))| + 1) /
-      frameBackgroundMargin C (polyOrdinarySourceRequest A p (polyTransitionClosure A p R)) ≤
-        (X.frameOverlay O).minimumSideWeight) : BgTail := by
-  obtain ⟨H, K, nonnegative, names, baseline, paid, transitions⟩ :=
-    frameJointBackgroundTransitions_with_terminal_tail A p R X O hsrc hbg hXO hRO T
-      Z seed B c₀ hc₀ inp hinp hseed G₀ hG₀ hbgside
-  exact ⟨H, K, nonnegative, names, baseline, paid oneBand, transitions⟩
 
 /- Choose the retained numerical complete-source witness once.
 Combine its threshold with the fixed growth, raw-transition and
@@ -374,11 +305,5 @@ theorem frameNumericalJointPreparation_exists
   obtain ⟨P, _⟩ := frameNumericalJointPreparation_with_tail A p R X O hsrc hXO hRO T Z seed B
     c₀ hc₀ inp hinp hseed hbg G hG G₀ hG₀ hside hbgside
   exact ⟨P⟩
-
-#print axioms frameTransitionTails_of_no_transitions
-#print axioms frameRawTransitionTail_of_single_band
-#print axioms frameBackgroundTransitionTail_of_single_band
-#print axioms frameNumericalJointPreparation_of_backgrounds
-#print axioms frameNumericalJointPreparation_with_tail
 
 end Hilbert16.FramePolynomial

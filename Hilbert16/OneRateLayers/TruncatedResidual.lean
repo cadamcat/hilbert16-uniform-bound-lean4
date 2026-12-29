@@ -1,23 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.ChargeVanishingBound
+import Hilbert16.OneRateLayers.ResidualCoefficients
+import Hilbert16.OneRateLayers.Pending.TruncatedResidualAnalytic
 import Hilbert16.OneRateLayers.Pending.ProfileScaling
 import Hilbert16.OneRateLayers.Pending.ProfileStripBound
 import Hilbert16.OneRateLayers.Pending.SliceCoefficient
 import Hilbert16.OneRateLayers.Pending.SliceTaylor
-import Hilbert16.OneRateLayers.Pending.TruncatedResidualAnalytic
-import Hilbert16.OneRateLayers.ReducedSystemDefs
-import Hilbert16.OneRateLayers.ResidualCoefficients
-import Hilbert16.OneRateLayers.ResidualTerms
 /-!
 # The truncated residual on the layer trajectory
 

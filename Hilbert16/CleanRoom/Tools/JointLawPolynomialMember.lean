@@ -1,40 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
 import Hilbert16.CleanRoom.Tools.JointLawContextBackgrounds
 import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialColumn
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FrameMaps.Pending.NumericalCrossLossTransport
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointBackgroundChildren
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # A polynomial over a block of a list with own demands
 
 The context and the inputs of a polynomial are members of an estimated list. The demands of an input contain the
@@ -43,7 +8,6 @@ own demands takes its sources, factors, safe columns and column growth from the 
 of the list are not read.
 Source: `03-separation.tex:91–112,132–205`; `04-calculus.tex:46–77,95–158,245–313,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -247,7 +211,5 @@ theorem polynomialMember_exists (A : PacketTuple C s) (p : PacketPolynomial s) (
         fun word z => (read.cutoff i _ word z).trans ((inputCutoffs e c).2 word z)⟩
   · exact fun t ht => (read.transition t ht ht).trans (cuts.1 t ht)
   · exact fun l sign j t ht matchAt => (read.background l sign j t ht ht matchAt).trans (cuts.2 l sign j t ht matchAt)
-
-#print axioms polynomialMember_exists
 
 end Hilbert16.CleanRoom.JointGrowth

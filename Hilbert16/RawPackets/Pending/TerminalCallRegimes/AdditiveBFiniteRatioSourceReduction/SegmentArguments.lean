@@ -1,19 +1,13 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldIdentity
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldReal
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentPoint
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Original arguments in the independent local additive model
 
 The endpoint amplitudes are values of the original signed profiles, and
 the state is translated by a fixed reference. Source: 10-terminal.tex:530–555,936–945.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels

@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayLeading
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.CleanRoom.Calculus.ArrayLeading
 /-! # The rules over the raw functions of one depth
 
 A subring of arrays which the coefficient rules keep holds the whole recursion. The arrays of the raw functions of a
@@ -27,7 +8,6 @@ Jacobian at the zero prefix as leading determinant. The re-expanded raw function
 sum of the leading coefficients of the re-expanded array of its parent.
 Source: `04-calculus.tex:95–158,356–402,968–977,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -286,8 +266,5 @@ theorem seriesValue_collisions (j : Fin m) (α : Space j.castSucc.val) (a : ℝ)
     (rawRules_inverse_nonneg symbols A sign j.succ j) (parentArray_depth symbols A clean sign j _) a
 
 end Parent
-
-#print axioms closed_coefficient
-#print axioms seriesValue_collisions
 
 end Hilbert16.CleanRoom.Series

@@ -1,15 +1,7 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Flows.AnalyticDependence
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticFlowInverse
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleProfiles
 /-! # A regular analytic base flow about an actual limiting trajectory -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The near-root factor argument of a real point is real
 

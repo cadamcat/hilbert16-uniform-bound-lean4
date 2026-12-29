@@ -1,20 +1,8 @@
-import Hilbert16.AdditiveA.FiberParts
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalLateral
-import Hilbert16.AdditiveA.FormalParts
-import Hilbert16.AdditiveA.FormalSlopeGevrey
 import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.FiberCoeffAnalytic
-import Hilbert16.AdditiveA.Pending.FiberCoeffBound
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.AdditiveA.Pending.FormalSlopeAnalytic
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
 import Hilbert16.AdditiveA.Pending.FormalTransformZero
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalStateSlope
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.FiberCoeffBound
+import Hilbert16.AdditiveA.FormalLateral
+import Hilbert16.AdditiveA.Pending.FiberCoeffAnalytic
 /-! # The formal slow series on given small rooms -/
 
 noncomputable section

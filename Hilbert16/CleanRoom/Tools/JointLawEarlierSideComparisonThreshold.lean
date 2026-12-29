@@ -1,35 +1,14 @@
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ScaleThreshold
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawEarlierSideSlopePayment
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
+import Hilbert16.CleanRoom.ScaleThreshold
+import Hilbert16.CleanRoom.FactorPayment
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
+import Hilbert16.CleanRoom.ExponentialSamples
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
+import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
+import Hilbert16.CleanRoom.Tools.JointLawEarlierSideSlopePayment
 /-! # The common comparison threshold on the original band rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -91,7 +70,5 @@ theorem earlierSideComparison_threshold (A : ControlledPacketTests F b R ι) :
       ((A.buffer_bound i).trans (Nat.le_succ _))
       (((le_max_left _ _).trans (le_max_right _ _)).trans (log j))
       (((le_max_right _ _).trans (le_max_right _ _)).trans (log j))
-
-#print axioms earlierSideComparison_threshold
 
 end Hilbert16.CleanRoom.JointGrowth

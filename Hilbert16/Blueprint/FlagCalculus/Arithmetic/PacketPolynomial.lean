@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 
 /-!
 # `PacketPolynomial`

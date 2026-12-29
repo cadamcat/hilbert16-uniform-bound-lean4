@@ -1,30 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.EvalBasics
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.GeomRoom
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.ThetaInner
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.ThetaOuter
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.UnitLogSeries
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.UnitPowerSeries
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoordinate
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Formal clock functions as flag evaluations on the geometric presentation
 

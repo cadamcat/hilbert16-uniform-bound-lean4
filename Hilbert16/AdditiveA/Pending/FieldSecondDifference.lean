@@ -1,16 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveA.Pending.SlopeLipschitz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAArguments
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Second differences of the field in the state -/
 
 noncomputable section

@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectionRatio
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayEndpoint
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayWidthAgreement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayEndpoint
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectionRatio
 /-! # The current width on the corrected physical chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -72,7 +51,5 @@ theorem corrected_ratio (formation : ScheduledPreparedFormationOn source)
     (pow_le_of_le_one (show 0 ≤ R.trialWidth (Z.index a) from (Real.exp_pos _).le) on (by omega)) pos.le)
 
 end Coordinates
-
-#print axioms Coordinates.corrected_ratio
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

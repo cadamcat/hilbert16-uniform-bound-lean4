@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Compat
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagPaths.RealGood
 import Hilbert16.FlagPaths.RealInduction
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
 /-!
 # The regime uniformly over a tail of anchors
 

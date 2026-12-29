@@ -1,19 +1,5 @@
 import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.RationalResonanceInverse
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowProfileEuler
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordForcing
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordPolynomials
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ZeroConstantPrimitive
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Canonical formal slow primitives
 
@@ -690,54 +676,5 @@ end Hilbert16.AdditivePrimitives
 namespace Hilbert16.Blueprint.Packages
 
 open Hilbert16.Blueprint.Elimination Hilbert16.AdditivePrimitives Polynomial
-
-/-- The uniquely normalized formal primitives of a finite triangular word system,
-constructed by the rational resonance inverse on a common smaller box.
-Source: `06-additive.tex:743–765,791–811`. -/
-theorem additive_formal_slow_primitives_proof {S : SlowProfileList} {p length : ℕ}
-    (A : AdditiveSlowSeries S p length) : Nonempty (FormalSlowPrimitives A) := by
-  have hK : 0 < ∑ d ∈ Finset.range (length + 1), gevreyConst A d := by
-    refine lt_of_lt_of_le zero_lt_one ?_
-    calc (1 : ℝ) ≤ gevreyConst A 0 := one_le_gevreyConst A 0
-      _ ≤ _ := Finset.single_le_sum (f := gevreyConst A)
-          (fun d _ => zero_le_one.trans (one_le_gevreyConst A d)) (by simp)
-  refine ⟨{ profileRadius := A.profileRadius / 2
-            profileRadius_positive := half_pos A.profileRadius_positive
-            profileRadius_smaller := half_lt_self A.profileRadius_positive
-            parameterRadius := A.parameterRadius / 2
-            parameterRadius_positive := half_pos A.parameterRadius_positive
-            parameterRadius_smaller := half_lt_self A.parameterRadius_positive
-            polynomial := formalPolynomial A
-            analytic := ?_
-            empty_word := ?_
-            log_degree := ?_
-            equation := ?_
-            canonical := ?_
-            constant := ∑ d ∈ Finset.range (length + 1), gevreyConst A d
-            constant_positive := hK
-            gevrey := ?_ }⟩
-  · intro i k j l hik _
-    have h : (fun x => (formalPolynomial A i k j x).coeff l) = formalCoef A (k - i) k j l := by
-      funext x; exact formalPolynomial_coeff A hik j x l
-    rw [h]; exact analyticOnNhd_formalCoef A _ _ _ _
-  · intro i j x _
-    simp only [formalPolynomial, le_refl, if_true, Nat.sub_self, zero_add, Finset.range_one,
-      Finset.sum_singleton, formalCoef]
-    split_ifs <;> simp_all
-  · intro i k j x _ _ _ _
-    exact formalPolynomial_natDegree A i k j x
-  · intro e k j l x hek hk hx1 hx2
-    exact formal_equation A e hek hk j l ⟨hx1, hx2⟩
-  · intro e k j μ η hek hk hη
-    exact formal_canonical A e hek hk j μ η hη
-  · intro i k j x hik hk hx1 hx2
-    have h := formalCoef_bound A (k - i) k j (by omega) hk x ⟨hx1, hx2⟩
-    simp_rw [formalPolynomial_coeff A hik]
-    refine h.trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀
-      (zero_le_one.trans (one_le_gevreyConst A _)) ?_ _) (Nat.cast_nonneg _))
-    exact Finset.single_le_sum (f := gevreyConst A)
-      (fun d _ => zero_le_one.trans (one_le_gevreyConst A d)) (Finset.mem_range.mpr (by omega))
-
-#print axioms additive_formal_slow_primitives_proof
 
 end Hilbert16.Blueprint.Packages

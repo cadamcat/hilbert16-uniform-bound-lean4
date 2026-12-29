@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.Comparison
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaMapReverse
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.StoreCompare
 /-! # Monomial occurrences of ambient Taylor polynomials -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -42,7 +34,5 @@ theorem reverse_monomials (i : Fin n) (depth : ℕ) :
     rw [reverseTaylor, Monomials, Monomials, Monomials, monomials_iterate]
     refine union_subset ih (union_subset (union_subset (empty_subset _) ?_) (Subset.refl _))
     exact (monomials_pow _ j).trans (union_subset (empty_subset _) (empty_subset _))
-
-#print axioms reverse_monomials
 
 end Hilbert16.CleanRoom.PacketFormula

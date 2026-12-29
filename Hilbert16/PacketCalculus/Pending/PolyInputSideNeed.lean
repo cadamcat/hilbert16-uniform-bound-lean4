@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Input side demands inside the polynomial source demand -/
 

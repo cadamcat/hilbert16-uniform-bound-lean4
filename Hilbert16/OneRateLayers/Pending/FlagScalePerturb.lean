@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 # Perturbation of the triangular scale system on the later nodes
 -/

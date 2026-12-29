@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-!
@@ -136,17 +132,6 @@ def normalizeOrdinaryRoom {b : Space n} (O : OrdinaryRoom n b) : OrdinaryRoom n 
     slack_positive := (canonicalSlack_spec O.compact_closure O.larger_open O.closure_inside).1
     slack_ball := (canonicalSlack_spec O.compact_closure O.larger_open O.closure_inside).2 }
 
-/-- The two room sets and their slack determine the ordinary room. -/
-theorem ordinaryRoom_eq {b : Space n} {O V : OrdinaryRoom n b}
-    (small : O.smaller = V.smaller) (large : O.larger = V.larger) (slack : O.slack = V.slack) :
-    O = V := by
-  cases O
-  cases V
-  cases small
-  cases large
-  cases slack
-  rfl
-
 /-- Pull an ordinary room back along the affine change. -/
 def affineRoom (b c : Space n) (L : Space n ≃L[ℝ] Space n) (O : OrdinaryRoom n b) :
     OrdinaryRoom n c := by
@@ -185,17 +170,5 @@ def affineRoom (b c : Space n) (L : Space n ≃L[ℝ] Space n) (O : OrdinaryRoom
   · change complexAffineOrdinary b c L (fun j => (c j : ℂ)) ∈ O.smaller
     rw [complexAffineOrdinary_base]
     exact O.contains_germ
-
-/-- The affine inverse restores both nested sets, with slack selected from those sets. -/
-theorem affineRoom_roundtrip (b c : Space n) (L : Space n ≃L[ℝ] Space n) (O : OrdinaryRoom n b) :
-    affineRoom c b L.symm (affineRoom b c L O) = normalizeOrdinaryRoom O := by
-  have sets (U : Set (ComplexSpace n)) :
-      complexAffineOrdinary c b L.symm ⁻¹' (complexAffineOrdinary b c L ⁻¹' U) = U := by
-    ext z
-    simp only [Set.mem_preimage, complexAffineOrdinary_right_inv]
-  apply ordinaryRoom_eq (sets O.smaller) (sets O.larger)
-  exact congrArg₂ canonicalSlack (sets O.smaller) (sets O.larger)
-
-#print axioms affineRoom_roundtrip
 
 end Hilbert16.OrdinaryPacketPackages

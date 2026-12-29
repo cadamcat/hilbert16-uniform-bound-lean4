@@ -1,27 +1,14 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
-import Hilbert16.CleanRoom.Calculus.OriginalComplexColumns
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
+import Hilbert16.Blueprint.FlagCalculus.Cleanup.CleanedTransitionFormula
 import Hilbert16.CleanRoom.Calculus.TerminalJacobianRoom
-import Hilbert16.CleanRoom.Calculus.TerminalPaidGap
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.AngularBandReads
+import Hilbert16.CleanRoom.Calculus.LeadingTargets
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.Calculus.OriginalComplexColumns
+import Hilbert16.CleanRoom.Calculus.RateFamily
+import Hilbert16.Blueprint.Pending.ResponseDeterminations
+import Hilbert16.FramePolynomial.ResponseWindows
 /-! # The limiting ordinary derivatives in the old independent slots -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -120,7 +107,5 @@ theorem terminalUnknownColumns_near (P : OrdinaryImplicitProblem Tag F n q b u) 
     _ ≤ ‖J - D‖ * ‖direction‖ := ContinuousLinearMap.le_opNorm _ _
     _ ≤ ε * 1 := mul_le_mul (by simpa only [norm_sub_rev] using bound) unit (norm_nonneg _) positive.le
     _ = ε := mul_one _
-
-#print axioms terminalUnknownColumns_near
 
 end Hilbert16.CleanRoom

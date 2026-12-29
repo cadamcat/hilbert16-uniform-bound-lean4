@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOrderedField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionResidualSource
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionStableKernel
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionRealField
-import Hilbert16.TerminalModels.ComplexActionTime
-import Hilbert16.TerminalModels.RealFactorCharts
-import Hilbert16.TerminalModels.StableRealField
 /-! # Full original action fields on a fixed initial fast segment -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels

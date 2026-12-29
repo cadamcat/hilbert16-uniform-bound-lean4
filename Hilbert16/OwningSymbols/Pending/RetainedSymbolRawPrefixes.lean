@@ -1,30 +1,12 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.Pending.BandGraftPrefixChildren
-import Hilbert16.OwningSymbols.Pending.FreeSymbolAtlas
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
+import Hilbert16.OwningSymbols.Pending.BandGraftPrefixChildren
 /-! # Raw prefixes before the owning band of a retained symbol
 
 Source: 04-calculus.tex:245–268,315–354,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -53,7 +35,5 @@ theorem retainedOwningTail_children_zero_before (p i : Fin m) (before : i < p)
     rw [retainedOwningTail_dependent C D p slot step free,
       retainedDependent_atlas C D p slot step free later sources]
     exact graftBand_children_subset_prefix BD sign x (Fin.lt_def.mp before)
-
-#print axioms retainedOwningTail_children_zero_before
 
 end Hilbert16.RetestCompatibility.DerivativePassive

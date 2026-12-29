@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BackgroundDecay
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
 /-!
 Uniform decay of actual current logarithm and scale defects on inward
 original bands, including the logarithm preceding the retained scales.
@@ -77,5 +66,3 @@ theorem exists_inward_band_defect_decay_threshold (G : CoupledFamily A E p ell)
   exact ⟨hlog.trans hsum, fun hpr => (hscale hpr).trans hsum⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inward_band_defect_decay_threshold

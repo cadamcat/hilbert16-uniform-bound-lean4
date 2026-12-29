@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAtlas.OrdinaryBackgroundScale
 /-!
 # Prescribed ordinary backgrounds on the same scales

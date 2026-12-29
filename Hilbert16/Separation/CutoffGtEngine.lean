@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.CutoffGtGaps
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.CutoffGtSmall
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.PointTaylor
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceWindows
 /-!
 The pointwise engine for cutoff sources whose leading child lies beyond the
 outer index. In the small regime the second-order real estimate and the
@@ -291,5 +273,3 @@ theorem exists_cutoff_gt_engine (Q : CoupledQuantitativeControl G) (B : CoupledP
       hxbig hΦ0 hΦ
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_cutoff_gt_engine

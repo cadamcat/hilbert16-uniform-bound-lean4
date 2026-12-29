@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.RealRootMargins
 import Hilbert16.ScalarSubdivision.UniformBoxRealJets
+import Hilbert16.ScalarSubdivision.RealRootMargins
 /-! # Uniform nearby critical roots of actual scalar boxes -/
 
 noncomputable section
@@ -97,7 +95,5 @@ theorem UniformBoxForm.critical_root_thresholds (B : UniformBoxForm P) (n : ℕ)
   · intro w hw hwzero
     apply hunique w hw
     exact congrArg Complex.re hwzero
-
-#print axioms UniformBoxForm.critical_root_thresholds
 
 end Hilbert16.ScalarSubdivision

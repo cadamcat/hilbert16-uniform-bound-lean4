@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayMoves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
 /-! # Finite calculations with affine changes and regular ordinary graphs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -138,9 +120,6 @@ theorem replayAt_coveredMove (g : ScheduledPreparedRetention R S)
     | affine => exact g.replayAt_affine (E := H.endpoint) old hv prior
     | passive | «section» => exact False.elim affine
   · exact g.replayAt_ordinaryMove records (H := H) change old hv prior
-
-#print axioms Chronological.graphRecipe
-#print axioms replayAt_coveredMove
 
 end ScheduledPreparedRetention
 end Hilbert16.CleanRoom

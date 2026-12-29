@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixCollision
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRing
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixStep
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The finite prefix inventories of a re-expanded raw function
 
 The equations, the original scalar and the owning symbols all use
@@ -26,7 +7,6 @@ the same lists of projected input exponents. The zero-prefix
 Jacobian is paid independently of the output exponent.
 Source: `04-calculus.tex:245–306,356–402,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series.PrefixBudget
@@ -77,7 +57,5 @@ theorem reexpand (D : PrefixBudget m → Subring Read)
       exact ⟨E, hE, fun ν _ => x ν⟩
   obtain ⟨items, paid⟩ := run inputs (raw .main trivial) p.val (Nat.le_of_lt_succ p.isLt)
   exact ⟨items, fun α => paid (ofPrefix p α)⟩
-
-#print axioms reexpand
 
 end Hilbert16.CleanRoom.Series.PrefixBudget

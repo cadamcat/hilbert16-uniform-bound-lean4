@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
 import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Full signed normalized preparation data independent of state cutoffs -/
 
 noncomputable section
@@ -111,12 +96,5 @@ theorem RationalDiskData.signed_normalized_preparationData_eq
       (R.signedNear C η hσ).numerator (clockBasePoint (signedNearCenterPiece P C η hσ) x) ≠ 0) :
     (D.normalizedData hN).preparationData = R.signedNormalizedPreparationData C σ := by
   rw [D.normalized_preparationData_eq, R.signedNormalizedPreparationData_eq C η hσ]
-
-#print axioms normalizedPolynomialPreparationData_definable
-#print axioms RationalDiskData.normalized_preparationData_eq
-#print axioms RationalScalarData.signedNormalizedPreparationData_eq
-#print axioms RationalScalarData.signedNormalizedPreparationData_definable
-#print axioms RationalScalarData.signedNormalizedPreparationData_restrictTo
-#print axioms RationalDiskData.signed_normalized_preparationData_eq
 
 end Hilbert16.ScalarSubdivision

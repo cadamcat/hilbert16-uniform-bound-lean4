@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
 import Hilbert16.ScalarSubdivision.CompactAnalyticFields
 /-! # Joint rational fields with analytic prepared coefficients -/
@@ -44,7 +41,5 @@ theorem exists_rationalCoefficientField {N : ℕ} (M q : ℕ)
   intro x hx
   change (E.value (complexify x)).re = _
   simp only [hE, hreal x hx]
-
-#print axioms exists_rationalCoefficientField
 
 end Hilbert16.ScalarSubdivision

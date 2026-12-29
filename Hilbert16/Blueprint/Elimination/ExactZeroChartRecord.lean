@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 /-!
 # The exact-mode output record of simultaneous elimination
 
@@ -39,16 +34,6 @@ structure ExactZeroChart {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b :
   chart : AnchoredPacketMap P A field
   ordinary_le : ordinaryCount ≤ n
   zero_data : field.core.tree.array.IsZero
-
-/-- Actual zero hits survive the exact chart map and its subsequence. -/
-theorem ExactZeroChart.anchors_zero {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {P : RealPacketField Tag F n b}
-    {A : PacketRegimeWitness P.core} (E : ExactZeroChart P A)
-    (hzero : ∀ q, P.value (A.point q) = 0) :
-    ∀ q, E.field.value (E.chart.anchors.point q) = 0 := by
-  intro q
-  rw [E.chart.actual_pullback _ (E.chart.anchors.admissible q), E.chart.exact_hit]
-  exact hzero (E.chart.subsequence q)
 
 /-- Pull back an arbitrary proposed isolation neighborhood to the exact
 chart. Its explicit old-free recovery returns a distinct original zero.

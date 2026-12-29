@@ -1,57 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBelow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterActive
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterBoundedLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterConfiguration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCorrectedWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRealized
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterReduced
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalStep
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledQuotientPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebaseFamilies
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAmplitude
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotDirection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotNext
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotSmaller
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotStep
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotTurn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
 /-! # The inherited numerical floor through a smaller-order request -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -110,8 +59,6 @@ theorem next_floor (formation : ScheduledPreparedFormationOn source) (all : Sche
   · exact bound.mono fun _ h => h.trans_eq (abs_of_pos (Real.exp_pos _))
 
 end Center
-
-#print axioms Center.next_floor
 
 end ScheduledDirection
 

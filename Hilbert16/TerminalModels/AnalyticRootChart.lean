@@ -1,6 +1,4 @@
 import Hilbert16.TerminalModels.StateCoordinateInverse
-import Hilbert16.TerminalModels.StateCoordinateLinear
-import Hilbert16.TerminalModels.StateEuler
 /-! # Actual analytic moving roots with independent ordinary arguments -/
 
 noncomputable section
@@ -74,7 +72,5 @@ theorem analytic_moving_root (f : (Fin n → 𝕜) → 𝕜)
       have heq : Function.update x j (root x) = x := by
         rw [← hxroot, Function.update_eq_self]
       simpa only [hx.1, heq] using hx.2
-
-#print axioms analytic_moving_root
 
 end Hilbert16.TerminalModels

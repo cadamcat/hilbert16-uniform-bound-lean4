@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
 import Hilbert16.ScalarSubdivision.TimeContactSubdivision
+import Hilbert16.ScalarSubdivision.PreparedClockData
 /-! # Contact coverage for the nonzero powers of an actual preparation -/
 
 noncomputable section
@@ -37,15 +29,6 @@ theorem preparedTimeIndex_covers (Q : PreparedFamily C data) (j : Fin Q.argument
   have hm : j ∈ preparedTimeIndices Q := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
   refine ⟨(preparedTimeIndices Q).equivFin ⟨j, hm⟩, ?_⟩
   exact congrArg Subtype.val ((preparedTimeIndices Q).equivFin.symm_apply_apply ⟨j, hm⟩)
-
-/-- Zero clock powers remain ordinary parameter arguments. Only the
-nonzero clock powers enter this pure-time profile list. -/
-def PreparedFamily.timeProfiles (Q : PreparedFamily C data) : ScalarProfiles a where
-  count := (preparedTimeIndices Q).card
-  coefficient j := Q.argumentCoefficient (preparedTimeIndex Q j)
-  clockPower j := Q.argumentExponent (preparedTimeIndex Q j)
-  statePower _ := 0
-  nonconstant j := Or.inl (preparedTimeIndex_nonzero Q j)
 
 variable {d : ℕ} {A : PolynomialFieldFamily d a}
 
@@ -94,8 +77,5 @@ theorem preparedContactSubdivision (P : ScalarIdentityPiece A) (hC : GloballySub
       (Q.argumentExponent (preparedTimeIndex Q s)) x < δ at h
     rwa [hsl] at h
   · exact Or.inr ⟨preparedTimeIndex Q l, c, preparedTimeIndex_nonzero Q l, hc, heq⟩
-
-#print axioms PreparedFamily.timeProfiles
-#print axioms preparedContactSubdivision
 
 end Hilbert16.ScalarSubdivision

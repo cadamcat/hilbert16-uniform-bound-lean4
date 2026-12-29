@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalFactorBounds
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.FormalRateTranslation
 import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
-import Hilbert16.Retest.FormalArray
 /-! # Uniform ordinary jets of requested terminal background coefficients -/
 
 noncomputable section

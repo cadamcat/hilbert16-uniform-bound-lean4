@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSidePhase
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlope
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Slice
 /-! # Common numerical margins for the inward side slope -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -174,9 +166,5 @@ theorem raisedSide_slope_threshold (A : ControlledPacketTests F b R ι) {w : ℝ
     obtain ⟨_, derivative, _, negative⟩ := onSegment t (Ioo_subset_Icc_self inside)
     rw [derivative.deriv]
     exact negative
-
-#print axioms raisedSide_later_threshold
-#print axioms raisedSide_derivative_threshold
-#print axioms raisedSide_slope_threshold
 
 end Hilbert16.CleanRoom.JointGrowth

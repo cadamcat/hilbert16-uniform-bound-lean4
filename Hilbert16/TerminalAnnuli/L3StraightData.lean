@@ -1,12 +1,7 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.ComplexLipschitz
-import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Real
-import Hilbert16.TerminalAnnuli.L3Slow
 import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # The straightened state shift of a real-symmetric factor
 
@@ -131,7 +126,5 @@ theorem stateShift_facts (c : ComplexSpace (k + r + 1)) (ρ : ℝ) (hρ : 0 < ρ
       hshiftB hx hy
 
 end
-
-#print axioms stateShift_facts
 
 end Hilbert16.TerminalAnnuli

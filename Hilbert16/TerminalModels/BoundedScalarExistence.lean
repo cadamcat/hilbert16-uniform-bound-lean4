@@ -45,7 +45,4 @@ theorem scalarClamp_lipschitz (a b : ℝ) (hab : a ≤ b) :
   simpa only [one_mul, scalarClamp, Function.comp_def] using!
     (LipschitzWith.subtype_val (Set.Icc a b)).comp (LipschitzWith.projIcc hab)
 
-#print axioms exists_scalar_solution_on_unit_interval
-#print axioms scalarClamp_lipschitz
-
 end Hilbert16.TerminalModels

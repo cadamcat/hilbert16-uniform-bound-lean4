@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.AnalyticSubtraction
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.BiasModulus
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandFunctions
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SubtractiveBarrier
 /-!
 # Inward holomorphic perturbations of the first-band scales
 

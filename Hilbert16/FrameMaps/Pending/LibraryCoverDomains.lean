@@ -1,26 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.FrameMaps.FiniteMapDomainPreparation
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 /-! # Finite frame covers retaining their literal preparation domains
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:280–313,407–429;
 11-counting.tex:838–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FrameMaps
 open Hilbert16.Blueprint Hilbert16.FramePolynomial
@@ -111,47 +97,5 @@ theorem frameLibraryData_cover_with_literalPreparation_and_domainPullbacks_and_r
       exact dif_neg h
     rw [hidx]
     exact ((source e).getLeft (hleft e h)).property
-
-/-- The selected cover retains the preparation and old library metadata. -/
-theorem frameLibraryData_cover_with_literalPreparation_and_domainPullbacks
-    {C : PacketCore Tag F n b} {D : PacketData C} {β : Type}
-    {Src : β → SeededFrameAtom C}
-    {prepare : PacketRequest m n k b → PacketRequest m n k b}
-    {refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R)}
-    {ι : Type} {W : ι → FrameAtom C} (L : FrameLibraryData D Src prepare refines W)
-    (contextIndex : ι) (context_core : (W contextIndex).core = C)
-    (hprepare : PreparationDomainPullbacks C prepare)
-    {s : ℕ} (Y : Fin s → FrameAtom C)
-    (source : ∀ e, {c : ι // (W c).core = (Y e).core} ⊕
-      {M : PreparedPacketEvaluationMap C (Y e).core // PreparedScaleLossTransport M})
-    (sourceDomains : ∀ e
-      (M : {M : PreparedPacketEvaluationMap C (Y e).core // PreparedScaleLossTransport M}),
-      source e = Sum.inr M → PreparationDomainPullbacks C M.val.prepare)
-    (cutoff_values : ∀ e c r t, ((Y e).core.cutoff c).value r = ((Y e).core.cutoff c).value t) :
-    ∃ (r : ℕ) (enum : Fin r ≃ {e : Fin s // (source e).isRight})
-      (prepare' : PacketRequest m n k b → PacketRequest m n k b)
-      (refines' : ∀ R : PacketRequest m n k b, R.Refines (prepare' R)),
-      PreparationDomainPullbacks C prepare' ∧
-      prepare' = frameFiniteMapLibraryPreparation r prepare (fun _ => C)
-        (fun x => (Y (enum x).val).core)
-        (fun x => ((source (enum x).val).getRight (enum x).property).val)
-        (fun _ => L.growthBound contextIndex) ∧
-      (∀ R : PacketRequest m n k b, (prepare R).Refines (prepare' R)) ∧
-      ∃ L' : FrameLibraryData D Src prepare' refines'
-          (Sum.elim W (fun x => Y (enum x).val)),
-        L'.contextSource = L.contextSource ∧
-        L'.contextGrowthBound = L.contextGrowthBound ∧
-        L'.plannedSeeds = L.plannedSeeds ∧
-        (∀ i, L'.growthBound (Sum.inl i) = L.growthBound i ∧
-          (L'.recipe (Sum.inl i)).sourceCount = (L.recipe i).sourceCount ∧
-          HEq (L'.recipe (Sum.inl i)).source (L.recipe i).source) ∧
-        ∃ index : Fin s → ι ⊕ Fin r,
-          ∀ e, (Sum.elim W (fun x => Y (enum x).val) (index e)).core = (Y e).core := by
-  obtain ⟨r, enum, prepare', refines', domains, literal, hrefines, L', context, growth, seeds,
-    hold, _, index, cores⟩ :=
-    frameLibraryData_cover_with_literalPreparation_and_domainPullbacks_and_recipes L contextIndex context_core hprepare Y source
-      sourceDomains cutoff_values
-  exact ⟨r, enum, prepare', refines', domains, literal, hrefines, L', context, growth, seeds,
-    hold, index, cores⟩
 
 end Hilbert16.FrameMaps

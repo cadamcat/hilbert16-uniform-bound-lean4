@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SelectedSuccessorUpgrades
+import Hilbert16.Blueprint.PacketBounds
+import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
+import Hilbert16.Blueprint.FlagCalculus.TargetFamiliesData
 /-!
 # Numerical readiness on the same packet path
 

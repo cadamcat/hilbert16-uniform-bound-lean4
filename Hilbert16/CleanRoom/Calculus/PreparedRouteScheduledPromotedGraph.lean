@@ -1,46 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedPosition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainSteps
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionEquation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainSteps
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedPosition
 /-! # The regular graph of a calibrated promotion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -150,7 +114,5 @@ theorem scheduled_promoted_graph (laws : ScheduledPreparedRouteLaws source)
     have equation := (read.stored_result_value inside).symm.trans (step.equation_zero 0 x hx)
     change (Y w).value (M.map x) + (-sign) * (Y width).value (M.map x) = 0 at equation
     rwa [neg_mul, ← sub_eq_add_neg, sub_eq_zero] at equation
-
-#print axioms scheduled_promoted_graph
 
 end Hilbert16.CleanRoom.Route

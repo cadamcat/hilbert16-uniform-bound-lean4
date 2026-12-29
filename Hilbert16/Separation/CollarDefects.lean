@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 Exact interpolation defects, selected-cutoff losses and uniform damping
 by the actual join precision in the corrections of §3, lines 379–411.
@@ -205,11 +192,3 @@ theorem exists_join_damping_threshold (G : CoupledFamily A E p ell)
   nlinarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.pathDefect_interpolation
-#print axioms Hilbert16.Separation.norm_pathDefect_interpolation_le
-#print axioms Hilbert16.Separation.collar_inward_next
-#print axioms Hilbert16.Separation.combineCoupledFarThreshold_ready
-#print axioms Hilbert16.Separation.join_cutoff_norms
-#print axioms Hilbert16.Separation.join_cutoff_defect_le
-#print axioms Hilbert16.Separation.exists_join_damping_threshold

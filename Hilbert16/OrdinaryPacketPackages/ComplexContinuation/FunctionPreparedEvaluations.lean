@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.ComplexContinuation.FunctionEvaluations
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-! # Ordinary function evaluations on actual prepared source inputs -/
 
 noncomputable section

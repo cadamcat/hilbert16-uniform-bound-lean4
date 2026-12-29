@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetainedAffine
 /-! # The retained affine change with passive coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,8 +87,5 @@ theorem RetainedAffine.inverse {b c : Space n} {L : Space n ≃L[ℝ] Space n}
   · intro j hj
     obtain ⟨base, fixed⟩ := h.2.2 j hj
     exact ⟨base.symm, fun x => (fixed (L'.symm x)).symm.trans (congrFun (L'.apply_symm_apply x) j)⟩
-
-#print axioms RetainedAffine.exists_extension
-#print axioms RetainedAffine.inverse
 
 end Hilbert16.CleanRoom

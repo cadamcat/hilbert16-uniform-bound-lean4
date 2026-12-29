@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.TerminalAtlas.InitialChartCore
 /-! # Passive primitive arguments and slices of a projected free room
 
@@ -12,7 +9,6 @@ positive orthant far along the same reference sequence. On each slice
 the passive primitive arguments are constant on the free fibers.
 Source: `04-calculus.tex:1107–1125`, `05-elimination.tex:84–98`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PrimitiveRooms
@@ -72,8 +68,5 @@ theorem passive_of_projection (A : PrimitiveFlagMap model D) (old : Fin r ↪o F
   rw [eq t ht s hs,eq t ht v hv,show s ∘ old = v ∘ old from funext same]
 
 end Passive
-
-#print axioms passive_of_projection
-#print axioms unit_slice
 
 end Hilbert16.PrimitiveRooms

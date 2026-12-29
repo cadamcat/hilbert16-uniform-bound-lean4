@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
 /-! # The terminal atlas of the limiting ordinary graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,10 +48,5 @@ def terminalImplicitAtlas.representative {Lift : Type} (L : OrdinaryImplicitLimi
     (r : Lift) {y : ComplexSpace (n + k)} (hy : (fun j => y (Fin.castAdd k j)) ∈ L.complexDomain) :
     VectorRepresentativeAt (terminalImplicitAtlas Lift L) r y :=
   ⟨r, (terminalImplicitAtlas_domain Lift L r y).mpr hy, rfl⟩
-
-#print axioms terminalImplicitAtlas
-#print axioms terminalImplicitAtlas_domain
-#print axioms terminalImplicitAtlas_value
-#print axioms terminalImplicitAtlas.representative
 
 end Hilbert16.CleanRoom

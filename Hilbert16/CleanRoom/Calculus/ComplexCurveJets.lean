@@ -1,13 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Controls
 import Hilbert16.CleanRoom.Calculus.CompositeJets
 /-! # Jets of a smooth map along curves of complex inputs
 
 Two curves of complex inputs with the same real jets in every coordinate up to an order have the same jets after a
 map which is smooth in the real sense. Source: `04-calculus.tex:95–127,825–855,940–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -66,9 +62,5 @@ theorem realJet_comp_eq_of_complexJets {p : ℕ} {f f' : ℝ → ComplexSpace p}
     (jets : ∀ a ≤ r, ∀ j, realJet a (fun x => f x j) t = realJet a (fun x => f' x j) t) :
     ∀ a ≤ r, realJet a (fun x => g (f x)) t = realJet a (fun x => g (f' x)) t :=
   realJet_comp_eq_of_iteratedFDeriv smooth smooth' outer (complexCurve_iteratedFDeriv_eq smooth smooth' jets)
-
-#print axioms realJet_comp_eq_of_iteratedFDeriv
-#print axioms complexCurve_iteratedFDeriv_eq
-#print axioms realJet_comp_eq_of_complexJets
 
 end Hilbert16.CleanRoom

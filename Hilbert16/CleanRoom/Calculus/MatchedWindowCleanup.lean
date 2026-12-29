@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.CleanedReads
-import Hilbert16.CleanRoom.Calculus.MatchedCleanedSteps
-import Hilbert16.CleanRoom.Calculus.MatchedFlagScales
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
+import Hilbert16.CleanRoom.Calculus.TrialPointSteps
+import Hilbert16.CleanRoom.Calculus.MatchedFlagScales
 /-! # Cleaned transitions between two served window trials
 
 The ordinary answer and the cleaned angular answer need only agree
@@ -21,7 +11,6 @@ pays the lead from its own cut.
 Source: `04-calculus.tex:42–77,95–109,494–537,839–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -89,31 +78,6 @@ private theorem step_paid_at_of_matched_window
   simp only [sameInput, sameLift, scale] at step
   exact ⟨cut, small, step⟩
 
-/-- The cleaned estimate on the selected angular window pays the same
-marked step on the ordinary window. Rate and gap comparisons are
-read at the matched coordinates. -/
-theorem steps_paid_at_of_matched_windows
-    (S : WindowFrameServing C mark power R X) (U : WindowFrameServing C mark' power' W Y)
-    (pick : ι → κ)
-    (input : ∀ i, Y.input (pick i) = X.input i)
-    (owners : ∀ i, (Y.sign (pick i), Y.band (pick i)) = (X.sign i, X.band i))
-    (lifts : ∀ i, (U.seed (pick i)).lift = (S.seed i).lift)
-    (common : CommonFar U.actual H)
-    (rates : ∀ i e, RateGapExpression e →
-      e.eval (T.test (pick i)).path (Y.point (pick i)).re =
-        e.eval (S.actual.test i).path (X.point i).re)
-    (upper : ∀ i,
-      ((S.actual.test i).geometry.room (X.sign i) (X.band i)).good (X.point i).re < signedHeight (X.sign i) (X.point i) →
-      ((T.test (pick i)).geometry.room (Y.sign (pick i)) (Y.band (pick i))).good (Y.point (pick i)).re -
-          ((T.test (pick i)).geometry.room (Y.sign (pick i)) (Y.band (pick i))).collarWidth (Y.point (pick i)).re <
-        signedHeight (Y.sign (pick i)) (Y.point (pick i)))
-    (paid : StepsPaidAt U.actual Y.point (fun i => (Y.sign i, Y.band i))
-      (fun i => (U.seed i).lift) srcNext log V trim Z d H K) :
-    StepsPaidAt S.actual X.point (fun i => (X.sign i, X.band i))
-      (fun i => (S.seed i).lift) (fun i => srcNext (pick i)) log V trim Z d H K :=
-  fun i => step_paid_at_of_matched_window S U i (pick i) (input i) (owners i) (lifts i)
-    common (rates i) (upper i) paid
-
 /-- Only ready points of the ordinary trials need a matching angular trial.
 On those points the retained next mark is the ordinary trial's next mark. -/
 theorem steps_paid_at_of_matched_window_cover
@@ -150,8 +114,5 @@ theorem steps_paid_at_of_matched_window_cover
     common rates upper paid t ht own clear high ⟨ready.1, ready.2.1, onStep⟩
   simp only [next, terminal, dite_eq_left onGate, lifts] at step ⊢
   exact step
-
-#print axioms steps_paid_at_of_matched_windows
-#print axioms steps_paid_at_of_matched_window_cover
 
 end Hilbert16.CleanRoom.Series

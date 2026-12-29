@@ -1,25 +1,10 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
+import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `FrameLibraryData`

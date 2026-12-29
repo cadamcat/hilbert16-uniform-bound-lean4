@@ -1,39 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.SolvedTrimmedWindows
-import Hilbert16.CleanRoom.Calculus.SolvedWindowCleanupTransfer
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
+import Hilbert16.CleanRoom.Calculus.ChartCarried
+import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
+import Hilbert16.CleanRoom.Calculus.SolvedTrimmedWindows
 import Hilbert16.CleanRoom.Calculus.WindowCommonReservedCleanedSteps
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.SolvedWindowCleanupTransfer
 /-! # The common earlier admission on a recorded sheet -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -106,7 +79,5 @@ theorem WindowSheetService.cleanedWindowSteps_of_common_datum_reserve (Y : Windo
       (short.lifts i).trans (congrArg V.mark (long.free_log i).symm)
     exact atPath.trans (congrArg V.mark (logs.trans (Y.serving.free_log i)))
   · simpa only [V.logarithm] using steps
-
-#print axioms WindowSheetService.cleanedWindowSteps_of_common_datum_reserve
 
 end Hilbert16.CleanRoom.Series

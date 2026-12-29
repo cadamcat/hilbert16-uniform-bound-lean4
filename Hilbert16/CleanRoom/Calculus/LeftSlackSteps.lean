@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Common far thresholds read a whole number of steps before a column
 
 With a left slack below the backstep, a common far threshold is read one step before the columns past the working
@@ -10,7 +6,6 @@ anchors where one more common far threshold is ready. Repeating the step reads i
 the columns which lie that many steps past the working anchors.
 Source: `02-flags.tex:305–336`; `04-calculus.tex:34–77,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -63,8 +58,5 @@ theorem far_ready_before_steps_cut (nonneg : 0 ≤ c) (short : c < R.backstep)
     have shift : u - ((N + 1 : ℕ) : ℝ) * c = u - c - N * c := by push_cast; ring
     rw [shift]
     exact h
-
-#print axioms far_ready_before_steps
-#print axioms far_ready_before_steps_cut
 
 end Hilbert16.CleanRoom.LeftSlack

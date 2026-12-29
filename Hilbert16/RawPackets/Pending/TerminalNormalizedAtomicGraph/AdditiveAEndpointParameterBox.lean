@@ -1,22 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionProfileLimit
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAmplitudeBounds
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveASegmentActionClock
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveASegmentActionFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleClockIdentities
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionStableKernel
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionRealField
-import Hilbert16.TerminalModels.StableRealField
 /-! # The actual endpoint parameter tuples in fixed compact boxes -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalModels

@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffLeading
 import Hilbert16.Separation.DerivativeBudget
-import Hilbert16.Separation.LeadingRates
 /-! # Real value and derivative bounds for a leading dependency -/
 
 noncomputable section

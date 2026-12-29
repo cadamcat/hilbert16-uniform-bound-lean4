@@ -1,34 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
 import Hilbert16.RawPackets.AtomicMapPreparationSources
-import Hilbert16.RawPackets.AtomicOrdinaryLiteralSources
-import Hilbert16.RawPackets.AtomicPolynomialLiteralSources
 import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.RawPackets.AtomicPolynomialLiteralSources
 /-! # Selected mapped cohort atoms with their raw recipes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -96,7 +73,5 @@ theorem exists_selectedMappedCohortAtom_with_recipe (P : AtomicFrameCohort X) (i
       apply keepMappedRecipe P Z source
       rw [core]
       exact .ordinary I
-
-#print axioms exists_selectedMappedCohortAtom_with_recipe
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

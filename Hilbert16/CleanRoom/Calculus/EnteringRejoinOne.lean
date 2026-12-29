@@ -8,7 +8,6 @@ fits between its old lower edge and its buffered side.
 Source: `02-flags.tex:581–619`; `03-separation.tex:115–118`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -180,44 +179,5 @@ theorem AngularGeometry.exists_rejoin_one_with_joins (G : AngularGeometry P) (p 
   · intro sign
     change g sign p = good sign ∧ w sign p = width sign
     simp [g, w]
-
-/-- The good collar and the side receipts after rejoining one band. -/
-theorem AngularGeometry.exists_rejoin_one (G : AngularGeometry P) (p : Fin m) (ε : ℝ) (ε0 : 0 < ε)
-    (good width : Bool → ℝ → ℝ) (continuousGood : ∀ sign, Continuous (good sign))
-    (smoothGood : ∀ sign, ContDiffOn ℝ (⊤ : ℕ∞) (good sign) (Ioi G.commonStart))
-    (continuousWidth : ∀ sign, Continuous (width sign))
-    (order : ∀ sign u, G.commonStart < u →
-      (G.room sign p).good u ≤ good sign u ∧
-      (G.room sign p).good u - (G.room sign p).collarWidth u ≤ good sign u - width sign u ∧
-      good sign u + width sign u < (G.room sign p).side u - (G.room sign p).sideWidth u)
-    (small : ∀ sign u, G.commonStart < u → 0 < width sign u ∧ width sign u < good sign u / 4)
-    (bounds : ∀ sign u, G.commonStart < u → ε / (G.constant * (P.rate p u) ^ 2) ≤ width sign u ∧
-      width sign u ≤ G.constant * ε / (P.rate p u) ^ 2 ∧ width sign u ≤ ε / (4 * (P.rate p u) ^ 2))
-    (angle : ∀ sign u, G.commonStart < u →
-      Real.cos (((G.determination sign p).logarithm p (atHeight sign u (good sign u))).im) = ε / P.rate p u)
-    (phase : ∀ sign u, G.commonStart < u →
-      0 < lateralSign sign * ((G.determination sign p).logarithm p (atHeight sign u (good sign u))).im ∧
-      lateralSign sign * ((G.determination sign p).logarithm p (atHeight sign u (good sign u))).im < Real.pi / 2)
-    (cost : ∀ sign z, z ∈ (G.room sign p).domain → |signedHeight sign z - good sign z.re| < width sign z.re →
-      ((G.determination sign p).scale p z).re ≤ G.constant * ε * P.joinCost p z.re)
-    (laterCost : ∀ sign i z, p < i → z ∈ (G.room sign p).domain → |signedHeight sign z - good sign z.re| < width sign z.re →
-      |((G.determination sign p).scale i z).re| ≤ G.error.value z.re * P.joinCost p z.re) :
-    ∃ H : AngularGeometry P,
-      H.commonStart = G.commonStart ∧ H.determination = G.determination ∧ H.sideWeight = G.sideWeight ∧
-      H.sidePower = G.sidePower ∧ H.epsilon = (fun j => if j = p then ε else G.epsilon j) ∧
-      H.constant = G.constant ∧ H.error = G.error ∧ H.jetOrder = G.jetOrder ∧
-      H.polylogPower = G.polylogPower ∧ H.bufferPower = G.bufferPower ∧
-      (∀ sign j, (H.room sign j).domain ⊆ (G.room sign j).domain) ∧
-      (∀ sign j, (H.room sign j).side = (G.room sign j).side ∧ (H.room sign j).sideWidth = (G.room sign j).sideWidth ∧
-        (H.room sign j).upper = (G.room sign j).upper) ∧
-      (∀ sign j, j.val = 0 → (H.room sign j).lower = (G.room sign j).lower) ∧
-      ∀ sign, (H.room sign p).good = good sign ∧ (H.room sign p).collarWidth = width sign := by
-  obtain ⟨H, a, b, c, d, e, f, g, h, i, j, k, l, o, _, _, q⟩ :=
-    AngularGeometry.exists_rejoin_one_with_joins G p ε ε0 good width continuousGood smoothGood
-      continuousWidth order small bounds angle phase cost laterCost
-  exact ⟨H, a, b, c, d, e, f, g, h, i, j, k, l, o, q⟩
-
-#print axioms AngularGeometry.exists_rejoin_one_with_joins
-#print axioms AngularGeometry.exists_rejoin_one
 
 end Hilbert16.CleanRoom

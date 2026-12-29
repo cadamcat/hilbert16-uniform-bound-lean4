@@ -1,15 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # The geometric exponent monoid is prefix left finite
 -/

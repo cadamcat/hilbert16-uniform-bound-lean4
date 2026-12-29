@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
 import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.ParameterFlow

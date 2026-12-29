@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.IndependentDerivatives.Pending.DerivativeCore
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.IndependentDerivatives.Construction
 /-! # The words in a captured derivative demand -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.IndependentDerivatives
@@ -85,7 +63,5 @@ theorem DerivativeSourceCaptured.prepare_words_mono {D : PacketData C} {S : Owni
   rw [prepared]
   intro R Q subset
   exact Finset.union_subset_union subset (derivLeafDemand_words_mono hm slot S symbols _ _ subset)
-
-#print axioms DerivativeSourceCaptured.prepare_words_mono
 
 end Hilbert16.IndependentDerivatives

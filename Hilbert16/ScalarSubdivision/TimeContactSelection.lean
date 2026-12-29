@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
 import Hilbert16.ScalarSubdivision.TimeContactSubdivision
 /-! # Contact subdivision with zero time powers retained as ordinary data -/
 
@@ -64,8 +57,5 @@ theorem timeContactSubdivision_with_zero_powers (P : ScalarIdentityPiece A)
     change timeArgumentWeight P (b (nonzeroTimeIndex r s)) (r (nonzeroTimeIndex r s)) x < δ at h
     rwa [hsj] at h
   · exact Or.inr ⟨nonzeroTimeIndex r j, c, nonzeroTimeIndex_nonzero r j, hc, heq⟩
-
-#print axioms nonzeroTimeIndex_covers
-#print axioms timeContactSubdivision_with_zero_powers
 
 end Hilbert16.ScalarSubdivision

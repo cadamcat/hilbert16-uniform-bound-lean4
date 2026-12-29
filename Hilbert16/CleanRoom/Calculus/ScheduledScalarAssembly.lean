@@ -1,31 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledGapFromJets
-import Hilbert16.CleanRoom.Calculus.ScheduledGapService
-import Hilbert16.CleanRoom.Calculus.ScheduledNonnegativeChildren
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeAll
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.ScheduledSelectedChildren
 /-! # The common geometry of a positive occurrence
 
 Use the same marked estimates for the ordinary gap readings and
@@ -33,7 +12,6 @@ for the second trials. They can be used at every backstep after
 the common numerical orders and request classes have been chosen.
 Source: `04-calculus.tex:34–77,223–231,494–537,540–605,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -55,7 +33,5 @@ theorem ScheduledSourcedChart.scalarGeometry_of_children (H : ScheduledSourcedCh
     exact ⟨rfl, rfl, rfl⟩
   obtain ⟨r, low, replies⟩ := H.floors.secondTrials H.shape e (H.datum e) carried children
   exact ⟨H.datum e, H.paths e, r, low, H.data e, carried, replies⟩
-
-#print axioms ScheduledSourcedChart.scalarGeometry_of_children
 
 end Hilbert16.CleanRoom.Route

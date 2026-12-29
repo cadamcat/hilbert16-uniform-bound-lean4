@@ -1,57 +1,10 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRepresents
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterSumBound
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFloorOrder
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFloorRank
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLaterWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSelection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitCharge
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitInverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFloorRank
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFloorOrder
 /-! # Realized monomials at an unchanged earlier occurrence -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -135,11 +88,5 @@ theorem below (G : ScheduledLeading E j) (small : FloorNegligible (alongFloor V.
   exact lt.trans_le (pow_le_pow_left₀ (pow_pos pos _).le le M)
 
 end Terminal.Visit
-
-#print axioms Terminal.Visit.moves
-#print axioms Terminal.Visit.slot
-#print axioms Terminal.Visit.earlier_width
-#print axioms Terminal.Visit.price_width
-#print axioms Terminal.Visit.below
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

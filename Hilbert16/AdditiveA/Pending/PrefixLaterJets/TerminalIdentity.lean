@@ -1,19 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.BoundedCase
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.LargeCase
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixTransitionDefs
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # Terminal coefficients as extractions at the last band -/
 
 noncomputable section

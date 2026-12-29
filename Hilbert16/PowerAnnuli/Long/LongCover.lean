@@ -1,26 +1,10 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Long.LongActual
 import Hilbert16.PowerAnnuli.Long.LongFamily
-import Hilbert16.PowerAnnuli.Long.LongLayer
-import Hilbert16.PowerAnnuli.Long.LongMain
+import Hilbert16.PowerAnnuli.Short.ShortCover
 import Hilbert16.PowerAnnuli.Long.Pending.LongAmpBound
 import Hilbert16.PowerAnnuli.Long.Pending.LongCoefBound
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.ShortCompact
-import Hilbert16.PowerAnnuli.Short.ShortCover
-import Hilbert16.PowerAnnuli.Short.ShortRealized
-import Hilbert16.PowerAnnuli.Short.StepActual
-import Hilbert16.PowerAnnuli.Short.StepChain
-import Hilbert16.PowerAnnuli.Short.StepFlow
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Long passages of annuli with time power one
 

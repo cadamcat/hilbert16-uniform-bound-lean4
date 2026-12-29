@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibraryFamilyExplicit
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.ToLibrary
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.Blueprint.Elimination.OneRateLibraries.ToLibrary
 /-!
 # Finite families of explicit stable rooms
 

@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.ClockIntervals
+import Hilbert16.TerminalModels.ConnectorPresentation
+import Hilbert16.TerminalModels.ConnectorSystems
 import Hilbert16.TerminalModels.ConnectorFlowIdentity
 import Hilbert16.TerminalModels.ConnectorHomogeneity
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
-import Hilbert16.TerminalModels.ConnectorPresentation
-import Hilbert16.TerminalModels.ConnectorPresentations
-import Hilbert16.TerminalModels.ConnectorSystems
-import Hilbert16.TerminalModels.EndpointFlows
-import Hilbert16.TerminalModels.FieldCoordinates
 import Hilbert16.TerminalModels.VectorTriangularGraph
 /-! # Ordinary polynomial connector letters and endpoint mismatches -/
 
@@ -181,9 +173,5 @@ theorem connector_tied_endpoint {d : ℕ} (K : PolynomialConnectorKernel d)
     change (_ - _) / r e - _ = (r e)⁻¹ * (_ - (_ + r e * _))
     field_simp [(hr e he).ne']
     ring
-
-#print axioms connectorLetter
-#print axioms connector_flow_endpoint
-#print axioms connector_tied_endpoint
 
 end Hilbert16.TerminalModels

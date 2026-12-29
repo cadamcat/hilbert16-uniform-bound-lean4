@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.CollarGeometry
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathReadiness
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SuccessorOldJoinIdentity
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.UpdatedPieceValues
 import Hilbert16.Separation.SuccessorFamilies
 /-! # Old join comparison at the working cut of the successor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -114,8 +99,5 @@ theorem leaf_successor_old_join_identity_atWorkingCut_explicit
       hp hj.le hj' (successor q).1 (successor q).2.2.1
       ((G.packet q sign).piece j hj.le) ((G.packet q sign).piece j' hj')
       (piece q sign j hj.le) (piece q sign j' hj') z old.1 new.1 old.2 new.2⟩
-
-#print axioms Hilbert16.Blueprint.SelectedHistoryFamily.workingCuts_of_successor_atCollar
-#print axioms leaf_successor_old_join_identity_atWorkingCut_explicit
 
 end Hilbert16.PackageProofs.FirstLeafTargetFamilies

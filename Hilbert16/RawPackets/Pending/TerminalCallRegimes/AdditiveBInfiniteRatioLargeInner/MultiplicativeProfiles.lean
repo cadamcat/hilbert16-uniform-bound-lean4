@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SlowScale
 /-! # Exact signed profiles at fixed multiplicative clock cuts
 
@@ -8,7 +7,6 @@ the physical graph ties and may therefore be differentiated on that domain.
 Source: 06-additive.tex:129–168; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint

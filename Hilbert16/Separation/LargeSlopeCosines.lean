@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InnerSourceCosines
 /-!
 The cosine of a later phase is bounded below by the owning-side cosine plus
@@ -131,5 +130,3 @@ theorem cos_later_ge_min_rate_gap (geometry : AngularGeometry P) {sign : Bool}
     linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cos_later_ge_min_rate_gap

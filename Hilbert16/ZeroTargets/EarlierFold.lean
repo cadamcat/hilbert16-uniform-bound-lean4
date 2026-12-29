@@ -1,9 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.Isolation
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.CoupledPackets
+import Hilbert16.PackageProofs.FiniteChildIsolation.PieceEvaluation
+import Hilbert16.ZeroTargets.AnalyticDepth
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.ChildOldJoinErrors
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Hilbert16.ZeroTargets.FiniteFold
 /-
 Zero subtrees: assembling all earlier upgrades from the single-child step.
@@ -41,7 +40,5 @@ noncomputable def earlierUpgrades_of_step {Tag : Type} {m n k : ℕ} {F : FlagSi
       exact Classical.choice (below c' (hfin.mem_toFinset.mpr hc'S) hlt))
   intro c hc
   exact Classical.choice (hfold c (hfin.mem_toFinset.mpr hc))
-
-#print axioms earlierUpgrades_of_step
 
 end Hilbert16.ZeroTargets

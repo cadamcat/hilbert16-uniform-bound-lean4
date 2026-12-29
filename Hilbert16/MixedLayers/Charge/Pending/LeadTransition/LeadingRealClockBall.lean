@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.ClockMotion
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.EventuallyRealClockValues
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FamilyScaleBounds
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.LeadingMotionBall
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
+import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FamilyScaleBounds
 /-! # Uniform real expansion data on leading-fringe balls -/
 
 noncomputable section

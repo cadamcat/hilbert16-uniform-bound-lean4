@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
 import Hilbert16.PacketCalculus.SourceDemand.PolynomialData
 /-!
 # The polynomial packet
@@ -63,18 +49,5 @@ def polyOrdinaryPolynomialPacket (A : PacketTuple C s)
 end Hilbert16.PacketCalculus
 
 namespace Hilbert16.Blueprint.Packages
-
-/-- Polynomial expressions in packets of one context are packets, with the
-finite convolution of their trees.
-Source: 04-calculus.tex:245–313. -/
-theorem packet_polynomial_calculus_proof
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    (C : PacketCore Tag F n b) (D : PacketData C)
-    (_V : PacketPathSupply C D) {s : ℕ} (A : PacketTuple C s)
-    (evalMap : ∀ i, PreparedPacketEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) :
-    Nonempty (PolynomialPacket A p) :=
-  ⟨Hilbert16.PacketCalculus.polyOrdinaryPolynomialPacket A (fun i => (evalMap i).toLoose) p D
-    (fun i R => (evalMap i).controlsSame R) (fun i => (evalMap i).growthControlInvariant)⟩
 
 end Hilbert16.Blueprint.Packages

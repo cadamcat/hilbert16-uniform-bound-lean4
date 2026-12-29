@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerRule
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # The real free clocks preserve their paid backstep -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -125,7 +120,5 @@ theorem FreePath.monotoneOn_freeReferenceLog {m k : ℕ} {F : FlagSignature m k}
         | succ e ih => rw [Function.iterate_succ_apply']; exact (Real.exp_pos _).le
       rw [(actual s hs).1, (actual t ht).1]
       exact add_le_add (pow_le_pow_left₀ Tnonnegative Tmono 2) (uncapped x xPositive.le)
-
-#print axioms FreePath.monotoneOn_freeReferenceLog
 
 end Hilbert16.CleanRoom

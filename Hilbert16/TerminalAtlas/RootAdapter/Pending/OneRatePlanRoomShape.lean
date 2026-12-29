@@ -1,36 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PlanRoom
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-! # Ordinary coefficient domains of one-rate plans
 
 The working room of each one-rate plan lies in the coefficient domains
 of its full initial source request.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:34–77,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -64,8 +42,5 @@ theorem stableRequestPlan_ordinary_inside_initialSource {S : StableSpec} {N : St
   let P := (buildInitialSourcePlan (stableCore X C fit A word) request).toPlannedPacketRequest
   exact fitPlanRoom_inside P (stablePlanRoom X C fit A word P.working)
     (isOpen_stablePlanRoom X C fit A word P.working) (germ_mem_stablePlanRoom X C fit A word P.working)
-
-#print axioms layerRequestPlan_ordinary_inside_initialSource
-#print axioms stableRequestPlan_ordinary_inside_initialSource
 
 end Hilbert16.OneRateLayers

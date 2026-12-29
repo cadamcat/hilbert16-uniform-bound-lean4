@@ -1,7 +1,5 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 /-!
 # Logarithmic flags and angular working rooms
 
@@ -192,9 +190,6 @@ def fringe {sign : Bool} (B : BandRoom sign) : Set ℂ :=
   {z ∈ B.domain | B.good z.re - B.collarWidth z.re < signedHeight sign z ∧
     signedHeight sign z ≤ B.side z.re}
 
-def nearSide {sign : Bool} (B : BandRoom sign) : Set ℂ :=
-  {z ∈ B.domain | |signedHeight sign z - B.side z.re| < B.sideWidth z.re}
-
 /-- The band proper: the part of the room at or below its own side. Packet
 growth is asserted only here; above the side the room carries only the
 retained polynomial buffer. Source: 03-separation.tex:115–118,149–153. -/
@@ -381,18 +376,5 @@ structure AngularGeometry {m k : ℕ} {F : FlagSignature m k} (P : FreePath F) w
   02-flags.tex:581–634. -/
   first_lower : ∀ j : Fin m, j.val = 0 → ∀ (sign : Bool) (u : ℝ),
     commonStart < u → -(room sign j).lower u ≤ (room (!sign) j).good u
-
-/-- A real pole lattice and its complex sweep, named before safe columns are
-selected. Source: 02-flags.tex:842–877. -/
-structure PoleSweep where
-  value : ℂ → ℂ
-  realValue : ℝ → ℝ
-  offset : ℝ
-  period : ℝ
-  period_positive : 0 < period
-  real_agreement : ∀ u : ℝ, value u = (realValue u : ℂ)
-
-def PoleSweep.Safe (S : PoleSweep) (δ : ℝ) (z : ℂ) : Prop :=
-  ∀ q : ℤ, δ ≤ ‖S.value z - ((S.offset + S.period * q : ℝ) : ℂ)‖
 
 end Hilbert16.Blueprint

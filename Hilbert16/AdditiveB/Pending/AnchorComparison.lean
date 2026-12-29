@@ -1,29 +1,8 @@
-import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.AdditiveB.Pending.AnchorDifference
 import Hilbert16.AdditiveB.Pending.BlockPowerRatio
+import Hilbert16.AdditiveB.Pending.AnchorDifference
 import Hilbert16.AdditiveB.Pending.CompositionConvolution
 import Hilbert16.AdditiveB.Pending.InterpolatedMajorant
 import Hilbert16.AdditiveB.Pending.LinearGrowth
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Exponentially close anchors with summable majorants on one fixed-side tail -/
 
 noncomputable section
@@ -983,70 +962,6 @@ private theorem residualDifferenceBound_nonneg {S : AdditiveBSpec}
       · split_ifs with h
         · exact hcomp
         · exact le_rfl
-
-private theorem residual_anchor_composition_kernel {S : AdditiveBSpec}
-    (T : AdditiveBResidualTransformation S) (W₀ : ℝ) (hW₀ : 1 ≤ W₀)
-    (r : AdditiveBTailRequest S)
-    (hclosed : ∀ μ ν : AdditiveFastIndex S, ν ≤ μ →
-      μ ∈ residualRequestBlock r → ν ∈ residualRequestBlock r) :
-    ∃ a : AdditiveFastIndex S → ℝ,
-      (∀ α, 0 ≤ a α) ∧ a 0 = 0 ∧
-      (∃ ρa, 0 < ρa ∧ Summable (fun α => a α * ρa ^ additiveFastDegree α)) ∧
-      ∀ μ ∈ residualRequestBlock r, ∀ δ : AdditiveFastIndex S → ℝ,
-        (∀ ν, 0 ≤ δ ν) →
-        residualCompositionLinear S (fun α => residualBarrierFieldMajorant T.geometry S W₀ α)
-          (residualAnchorMajorant T W₀) δ μ ≤
-          ∑ ν ∈ Finset.Iio μ, a (μ - ν) * δ ν := by
-  classical
-  let β : AdditiveFastIndex S → ℝ := fun ν =>
-    if ν ∈ residualRequestBlock r then residualAnchorMajorant T W₀ ν else 0
-  have hβ : ∀ ν, 0 ≤ β ν := by
-    intro ν
-    dsimp [β]
-    split_ifs with h
-    · exact residual_anchor_majorant_nonneg T W₀ hW₀ ν
-    · exact le_rfl
-  have hβ0 : β 0 = 0 := by
-    simp [β, residualAnchorMajorant]
-  obtain ⟨ρ₀, hρ₀, hβsum⟩ := residual_anchor_block_majorant_summable T W₀ hW₀ r
-  have hβsum' : Summable (fun ν => β ν * ρ₀ ^ additiveFastDegree ν) := by
-    simpa [β] using hβsum
-  let F : (Fin (S.left.count + S.right.count + 1) → ℕ) → ℝ :=
-    fun α => residualBarrierFieldMajorant T.geometry S W₀ α
-  let A : ℝ := (residualCauchyConstant S / S.profileRadius) *
-    (1 + ∑ j, residualBarrierLoss T.geometry S W₀ j)
-  let Cv : ℝ := residualCauchyConstant S / S.stateRadius
-  have hF : ∀ α, 0 ≤ F α := by
-    intro α
-    exact residual_barrier_field_majorant_nonneg T W₀ hW₀ α
-  have hpure : ∀ α, (∀ j, α (Fin.castSucc j) = 0) → F α = 0 := by
-    intro α hα
-    have hfast : ∀ j : Fin (S.left.count + S.right.count),
-        α (Fin.castAdd 1 j) = 0 := by
-      intro j
-      have heq : Fin.castSucc j = Fin.castAdd 1 j := by
-        apply Fin.ext
-        rfl
-      rw [← heq]
-      exact hα j
-    simp [F, residualBarrierFieldMajorant, residualFieldMajorant, hfast]
-  have hFgeo : ∀ α, F α ≤ S.field.bound * A ^ (∑ j, α (Fin.castSucc j)) *
-      Cv ^ α (Fin.last (S.left.count + S.right.count)) := by
-    intro α
-    simpa [F, A, Cv] using
-      (residual_barrier_field_majorant_le_geometric T W₀ hW₀ α)
-  obtain ⟨a, ha, ha0, ⟨ρa, hρa, hasum⟩, hconv⟩ :=
-    residualCompositionLinear_le_convolution S F hF hpure S.field.bound A Cv hFgeo
-      β hβ hβ0 hρ₀ hβsum'
-  refine ⟨a, ha, ha0, ⟨ρa, hρa, hasum⟩, ?_⟩
-  intro μ hμ δ hδ
-  have hlocal : ∀ ν, ν ≤ μ → residualAnchorMajorant T W₀ ν = β ν := by
-    intro ν hν
-    have hνblock := hclosed μ ν hν hμ
-    simp [β, hνblock]
-  rw [residualCompositionLinear_congr_of_le F
-    (residualAnchorMajorant T W₀) β δ μ hlocal]
-  exact hconv β δ (fun ν => ⟨hβ ν, le_rfl⟩) hδ μ
 
 private theorem residual_realFastPolynomial_coeff_congr_of_le {n : ℕ} (N : ℕ)
     (c c' : (Fin n → ℕ) → ℝ) (m : Fin n →₀ ℕ)

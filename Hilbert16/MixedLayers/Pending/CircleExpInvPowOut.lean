@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Circle integrals not enclosing the pole

@@ -1,11 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.Covers.RootStateRoom
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameRootCore
 import Hilbert16.TerminalModels.Pending.LaterFrameSubdivision
 import Hilbert16.TerminalModels.RootChartSplit
 /-! # Later frames for regular simple-root boxes

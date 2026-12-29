@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TerminalSeamSourcesClock
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.Pending.UniformSeamJoinSources
-import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.UniformFamilies
 /-! # The seam sources at rate thresholds
 
 The loss of the seam tends to zero with the absolute position. A bound on
@@ -256,8 +244,5 @@ theorem exists_uniform_seam_join_sources_clockFree_withRate {R : PacketRequest m
   exact (J.join_error j hj z hz hwindow).trans
     (mul_le_mul hJK (Real.exp_le_exp.mpr
       (mul_le_mul_of_nonneg_right (neg_le_neg hβJ) cost0)) (Real.exp_pos _).le hK.le)
-
-#print axioms exists_uniform_seam_join_sources_clockFree_atRate
-#print axioms exists_uniform_seam_join_sources_clockFree_withRate
 
 end Hilbert16.CleanRoom

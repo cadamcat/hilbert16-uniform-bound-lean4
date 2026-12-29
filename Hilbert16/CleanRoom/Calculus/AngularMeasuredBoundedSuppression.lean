@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredWeightedMaximum
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberBoundedSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalSlopeSuppressionClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedAuxClock
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.SlopeWeights
 /-! # The bounded-slope estimate from measured costs
 
 The weighted maximum on the actual cut uses the individual source
@@ -27,7 +9,6 @@ critical floor and the numerical geometry constants.
 Source: 03-separation.tex:799–958,1380–1407.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -175,7 +156,5 @@ theorem separation_measured_bounded_slope_suppression_clockWithin (G : CoupledFa
     have hcost := bounded_central_weight_mul_barrier_ge_joinCost B ratios hp hcWeight hz hratioPoint
     rw [hweight] at hcost
     exact hbound.trans (exp_weighted_quarter_le' hgrowth hcost)
-
-#print axioms separation_measured_bounded_slope_suppression_clockWithin
 
 end Hilbert16.CleanRoom

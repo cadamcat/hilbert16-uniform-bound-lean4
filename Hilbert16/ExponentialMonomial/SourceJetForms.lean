@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Finite coefficient forms for differentiated source defects -/

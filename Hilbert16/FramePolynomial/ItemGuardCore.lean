@@ -1,26 +1,12 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.ContextBaseGuardCore
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
 import Hilbert16.FramePolynomial.SourceItemCore
 /-! # One layer of fixed item domains on a packet core
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–109,245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus

@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialCommonSideDisplacement
-import Hilbert16.ChartRoomContinuation.InitialExceptionalRoomTransfer
-import Hilbert16.ChartRoomContinuation.InitialFreeOldSideResidual
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.InitialFreeOldSideResidual
 /-! # Distance from the original side to the corrected side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -58,7 +50,5 @@ theorem initialSetup_shifted_side_displacement_le
   exact initialSide_height_error_le (B := fun t => f t + shift)
     ⟨oldLower, le_max_left _ _⟩ ⟨bracket.1, le_max_right _ _⟩ slopePositive secant
     ((abs_add_le _ _).trans (add_le_add residual le_rfl)) equation
-
-#print axioms initialSetup_shifted_side_displacement_le
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

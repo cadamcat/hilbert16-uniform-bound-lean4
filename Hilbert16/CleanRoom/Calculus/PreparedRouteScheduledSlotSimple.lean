@@ -1,46 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPhysicalRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterReady
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebaseFamilies
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotDirection
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotEntry
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotModes
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotTurn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleResponse
 /-! # The first-order visible step for a selected leading term -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -104,8 +65,6 @@ theorem simple_visible (laws : ScheduledPreparedRouteLaws source) (all : Schedul
   rw [clock, Function.comp_apply]
   exact ((congrArg (fun r : ℝ => |r|) h.symm).trans_le cap.2).trans_eq
     (congrArg (fun r : ℝ => |r|) (U.normalized_samples a).symm)
-
-#print axioms simple_visible
 
 end ScheduledDirection
 

@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
 /-! # Real bounds from a separated positive leading term -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -59,8 +58,5 @@ theorem leadingValue_polylogBound {a C f v g s : ℝ} (ha : 0 < a) (Cnonneg : 0 
     _ ≤ (6 * (C * (D * L) ^ (N + 1))) * g :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left speed (by norm_num)) gPos.le
     _ = _ := by rw [mul_pow]; ring
-
-#print axioms leadingValue_speedBounds
-#print axioms leadingValue_polylogBound
 
 end Hilbert16.CleanRoom

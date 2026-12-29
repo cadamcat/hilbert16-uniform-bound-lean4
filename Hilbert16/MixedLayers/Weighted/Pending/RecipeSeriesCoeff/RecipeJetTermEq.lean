@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.Basic
 /-!
 # The terms of the jet of a recipe term
@@ -26,11 +18,6 @@ variable {S : MixedSpec} {a : ℕ} {K : ScalarKernel a}
 private def mixedKernelComplexify (d : ℕ) : Space d →L[ℝ] ComplexSpace d :=
   ContinuousLinearMap.pi fun i =>
     (Complex.ofRealCLM : ℝ →L[ℝ] ℂ).comp (ContinuousLinearMap.proj i)
-
-private theorem mixedKernelComplexify_apply {d : ℕ} (v : Space d) :
-    mixedKernelComplexify d v = complexify v := by
-  ext i
-  simp [mixedKernelComplexify, complexify]
 
 /-- The coefficient point of the bounded arguments as a real-linear function of the mixed
 arguments. -/

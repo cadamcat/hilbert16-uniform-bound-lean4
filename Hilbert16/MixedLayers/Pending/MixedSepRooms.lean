@@ -1,60 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Pending.ContourPieces
+import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.Pending.MixedSepChargePart
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ExactCosts
-import Hilbert16.MixedLayers.Pending.SeparatedEstimatePieces
-import Hilbert16.MixedLayers.Pending.SeparatedRecipeAnalytic
 import Hilbert16.MixedLayers.Pending.SeparatedRecipeSummable
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedEstimate
-import Hilbert16.MixedLayers.SeparatedFlag
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
 /-!
 # Room data and charge expansion of separated comparable passages
 -/
@@ -2501,10 +2448,6 @@ private theorem sepSeries_nonneg (k n : ℕ) : 0 ≤ sepSeries k n := by
   unfold sepSeries
   positivity
 
-private theorem sepSeries_zero (k : ℕ) : sepSeries k 0 = 1 := by
-  unfold sepSeries
-  simp
-
 private theorem sep_series_summable (k : ℕ) : Summable (fun n : ℕ => sepSeries k n) := by
   have hf := summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) k (r := (1 / 8 : ℝ)) (by norm_num)
   have h2 := ((summable_nat_add_iff 1).mpr hf).mul_left (8 : ℝ)
@@ -3686,7 +3629,6 @@ private theorem sep_window (C : MixedCertificate K S) {c₀ : ℝ} (hc₀ : 0 < 
       · simpa [μ, μ0] using hez_gap
       · simpa [μ, μ0] using hrate1
       · exact Or.inr ⟨νi, B, l, e, rfl, hνi, hBslope, hlA, heA, hlpExplicit, hezExplicit, hBabs⟩
-
 
 /-- A power of length at most `N` is at most `(max 1 C) ^ N`. -/
 private theorem sep_norm_pow_le (z : ℂ) {C : ℝ} {n N : ℕ}

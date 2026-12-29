@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteBoundedJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
-import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
-import Hilbert16.CleanRoom.Calculus.NumberColumnTransfer
-import Hilbert16.CleanRoom.Calculus.NumberCutoffEqLarge
-import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLarge
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
 import Hilbert16.CleanRoom.Calculus.NumberRectangleUpgrades
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.NumberStoppedRectangle
-import Hilbert16.CleanRoom.Calculus.NumberZeroUpgrade
-import Hilbert16.Separation.CutoffGtSmall
+import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
+import Hilbert16.Blueprint.FlagCalculus.ProbeFamiliesData
+import Hilbert16.ZeroTargets.PrelimPackage
+import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
 /-! # Lower bounds of the upgrade precision by numbers
 
 The displayed rates are monotone in their inputs: the rectangle amplitude and the stopped rate increase with the source
@@ -30,8 +11,6 @@ increase with the source precision and decrease with the comparison and the sum 
 (`boundedSlopeFactor_anti`, `boundedCentralSlopeFactor_anti`), and the large factor decreases with the comparison
 (`largeSlopeSourceFactor_anti`). A large-slope central suppression holds at every smaller precision
 (`LargeSlopeCentralSuppression.withPrecision`). Source: `03-separation.tex:909–1058,1396–1407`. -/
-
-set_option autoImplicit false
 
 open Set Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -277,12 +256,5 @@ def _root_.Hilbert16.Blueprint.LargeSlopeCentralSuppression.withPrecision (centr
     apply neg_le_neg
     apply Real.exp_le_exp.mpr
     exact mul_le_mul_of_nonneg_right hle (by linarith)
-
-#print axioms stoppedRate_mono
-#print axioms upgradeRate_mono
-#print axioms boundedSlopeFactor_anti
-#print axioms boundedCentralSlopeFactor_anti
-#print axioms largeSlopeSourceFactor_anti
-#print axioms Hilbert16.Blueprint.LargeSlopeCentralSuppression.withPrecision
 
 end Hilbert16.CleanRoom

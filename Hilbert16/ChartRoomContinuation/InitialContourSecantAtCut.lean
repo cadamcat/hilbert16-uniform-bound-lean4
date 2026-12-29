@@ -2,7 +2,6 @@ import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
 import Hilbert16.ChartRoomContinuation.InitialWeakContourBracket
 /-! # Closed contour brackets from a quantitative secant bound -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -50,7 +49,5 @@ theorem initialContourRoot_at_cut_of_secant {cut : ℝ} {F : ℝ → ℝ → ℝ
           (fun v hv => (signs v hv).2)⟩
     · exact signs u after
   exact initialContinuousContourRoot_closed_bracket joint strict closedSigns
-
-#print axioms initialContourRoot_at_cut_of_secant
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

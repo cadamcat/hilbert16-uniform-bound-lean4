@@ -1,23 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
 import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.Retest.PrefixSupport
 /-! # Coverage of the ratio margin of the fringe bands -/
 
 noncomputable section

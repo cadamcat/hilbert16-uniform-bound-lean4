@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketRealizations
 /-! # Fixed zero items of the packet core
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,315–354.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -76,9 +70,5 @@ theorem withZeros_refines_of_paid (C : PacketCore Tag F n b) (R : PacketRequest 
   exact ⟨Finset.union_subset subset_rfl labels, subset_rfl, subset_rfl,
     fun u mem => (List.mem_append.mp mem).elim id (uses u), le_rfl, fun _ => le_rfl,
     fun _ mem => mem, subset_rfl, le_rfl, le_rfl, le_rfl, subset_rfl, subset_rfl, fun _ mem => mem⟩
-
-#print axioms mem_fixedZeroUses
-#print axioms withZeros_refines
-#print axioms withZeros_refines_of_paid
 
 end Hilbert16.Blueprint

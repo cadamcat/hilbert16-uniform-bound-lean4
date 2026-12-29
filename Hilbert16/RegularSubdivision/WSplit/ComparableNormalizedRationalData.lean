@@ -1,55 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.ComparableAnalyticExtensions
-import Hilbert16.RegularSubdivision.WSplit.ComparableCoefficientDefinability
-import Hilbert16.RegularSubdivision.WSplit.ComparableCoefficientNormalization
 import Hilbert16.RegularSubdivision.WSplit.ComparableCompactParameters
-import Hilbert16.RegularSubdivision.WSplit.ComparableMeetingData
-import Hilbert16.RegularSubdivision.WSplit.ComparablePoleFreeBins
-import Hilbert16.RegularSubdivision.WSplit.ComparableRationalPolynomials
-import Hilbert16.RegularSubdivision.WSplit.ComparableStateCharts
 import Hilbert16.RegularSubdivision.WSplit.NormalizedComparableDenominator
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.PreparedFarEstimates
-import Hilbert16.RegularSubdivision.WSplit.PreparedNumerators
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleRadii
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusCuts
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusRegularity
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.ScaledPoleGeometry
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.RegularSubdivision.WSplit.TranslatedPoleProducts
-import Hilbert16.RegularSubdivision.WSplit.ZeroNumerator
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComparableCompactParameters
 import Hilbert16.ScalarSubdivision.ComparableNormalizedRationalData
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedComparableDenominator
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Exact normalized rational data on actual comparable meeting bases -/
 
 noncomputable section
@@ -111,7 +62,5 @@ theorem PreparedPoleBand_w.comparable_bin_normalized_rational
         (inversePolePolynomial (fun k => (E.scaledPole c.val r k v - (center : ℂ))⁻¹)).eval z := by
     rw [← Polynomial.eval_map, hpoly]
   simpa only [complexRational, hden] using hnorm.2.2.2 z
-
-#print axioms PreparedPoleBand_w.comparable_bin_normalized_rational
 
 end Hilbert16.ScalarSubdivision

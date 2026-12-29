@@ -1,33 +1,7 @@
-import Hilbert16.AdditiveB.Pending.ResidualEntryAnalytic
-import Hilbert16.AdditiveB.Pending.ResidualEntryEstimates
 import Hilbert16.AdditiveB.Pending.ResidualRadialPartial
-import Hilbert16.AdditiveB.SlowParts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
+import Hilbert16.AdditiveB.Pending.ResidualEntryAnalytic
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowPartial
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Pending.ResidualEntryEstimates
 /-! # Radial restrictions of the residual entries -/
 
 noncomputable section
@@ -455,4 +429,3 @@ theorem exists_residual_radial_of_formal {S : AdditiveBSpec} {T : AdditiveBResid
   rfl
 
 end Hilbert16.AdditiveB
-

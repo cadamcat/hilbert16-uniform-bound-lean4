@@ -1,72 +1,6 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.BoundedFixedPoint
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.InverseActionDeriv
-import Hilbert16.AdditiveA.Pending.LogDivSector
-import Hilbert16.AdditiveA.Pending.PassageSectorWide
-import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveA.Pending.PrincipalLog
 import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBDriftProduct
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.TransformConstantZero
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
-import Hilbert16.OneRateLayers.Pending.ChargeVanishingBound
-import Hilbert16.OneRateLayers.Pending.CoefficientProduct
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
-import Hilbert16.OneRateLayers.Pending.ParamDerivCoefficient
-import Hilbert16.OneRateLayers.Pending.PolynomialCoefficient
-import Hilbert16.OneRateLayers.Pending.ScaleCoefficient
-import Hilbert16.OneRateLayers.Pending.SeriesCoefficient
-import Hilbert16.OneRateLayers.Pending.TaylorRemainder
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
-import Hilbert16.OneRateLayers.Pending.WeightedVanishing
-import Hilbert16.OneRateLayers.ReducedSystemDefs
-import Hilbert16.OneRateLayers.ResidualCoefficients
-import Hilbert16.OneRateLayers.ResidualSeries
 /-!
 # The truncated residual flow and its Cauchy charge expansion
 
@@ -103,23 +37,6 @@ theorem additiveBDenominator_pos (S : AdditiveBSpec) :
   · exact Finset.prod_pos fun j _ => (S.slow.exponent j).pos
   · exact Finset.prod_pos fun j _ => (S.leftPower j).pos
   · exact Finset.prod_pos fun j _ => (S.rightPower j).pos
-
-private theorem additiveBDenominator_dvd_slow (S : AdditiveBSpec) (j : Fin S.slow.count) :
-    (S.slow.exponent j).den ∣ additiveBDenominator S := by
-  unfold additiveBDenominator
-  exact dvd_mul_of_dvd_left
-    (dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem _ (Finset.mem_univ j)) _) _
-
-private theorem additiveBDenominator_dvd_left (S : AdditiveBSpec) (j : Fin S.left.count) :
-    (S.leftPower j).den ∣ additiveBDenominator S := by
-  unfold additiveBDenominator
-  exact dvd_mul_of_dvd_left
-    (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem _ (Finset.mem_univ j)) _) _
-
-private theorem additiveBDenominator_dvd_right (S : AdditiveBSpec) (j : Fin S.right.count) :
-    (S.rightPower j).den ∣ additiveBDenominator S := by
-  unfold additiveBDenominator
-  exact dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem _ (Finset.mem_univ j)) _
 
 /-- Polydisc radius covering `chargeArguments d q Q` on every lateral clock room. -/
 def additiveBChargeRadius (d : ℕ) : ℝ := 16 * (d : ℝ) + 32
@@ -407,12 +324,6 @@ private lemma two_mul_additiveBChargeAngle0_le_inv512 {S : AdditiveBSpec}
   have h : additiveBChargeAngle0 Pc ≤ 1 / 1024 := min_le_right _ _
   linarith
 
-private lemma additiveBChargeAngle0_le_inv512 {S : AdditiveBSpec}
-    {T : AdditiveBResidualTransformation S} {A : AdditiveBSlowCoefficientLibrary T}
-    {P : AdditiveBCommonPrimitives A} {c' θ : ℝ} (Pc : AdditiveBComplexPassage P c' θ) :
-    additiveBChargeAngle0 Pc ≤ 1 / 512 := by
-  linarith [two_mul_additiveBChargeAngle0_le_inv512 Pc, additiveBChargeAngle0_pos Pc]
-
 /-- Slow profile growth factor along the passage path (`(‖w‖/‖c‖)^r ≤ 3^{|r|}`). -/
 private def roomSlowPathFactor (D : AdditiveBRoomData) : ℝ :=
   1 + ∑ j : Fin D.slow.count, Real.rpow 3 |((D.slow.exponent j : ℚ) : ℝ)|
@@ -527,134 +438,6 @@ private lemma roomFraction_mul_le_local {D : AdditiveBRoomData} {c' : ℝ}
       mul_le_mul_of_nonneg_right hm1 hbr_pos.le
     linarith [show 32 * (1 + max 0 D.boundRatio) * roomFastPathFactor D * c' =
       32 * (c' * roomFastPathFactor D * (1 + max 0 D.boundRatio)) by ring]
-
-private lemma additiveBComplexBounded_add_local {a : ℕ} {K : ScalarKernel a}
-    {S : AdditiveBSpec} (C : AdditiveBCertificate K S) (w v : ComplexSpace a) :
-    additiveBComplexBounded C (w + v) =
-      additiveBComplexBounded C w + additiveBComplexBounded C v := by
-  unfold additiveBComplexBounded
-  have hre : (fun j : Fin a => ((w + v) j).re) =
-      (fun j => (w j).re) + (fun j => (v j).re) := by
-    ext j; simp
-  have him : (fun j : Fin a => ((w + v) j).im) =
-      (fun j => (w j).im) + (fun j => (v j).im) := by
-    ext j; simp
-  rw [hre, him, C.layout.map_add, C.layout.map_add]
-  ext <;> simp [complexify] <;> ring
-
-private lemma additiveBComplexBounded_smul_local {a : ℕ} {K : ScalarKernel a}
-    {S : AdditiveBSpec} (C : AdditiveBCertificate K S) (z : ℂ) (w : ComplexSpace a) :
-    additiveBComplexBounded C (z • w) = z • additiveBComplexBounded C w := by
-  unfold additiveBComplexBounded
-  have hre : (fun j : Fin a => ((z • w) j).re) =
-      z.re • (fun j => (w j).re) - z.im • (fun j => (w j).im) := by
-    ext j; simp [smul_eq_mul]
-  have him : (fun j : Fin a => ((z • w) j).im) =
-      z.im • (fun j => (w j).re) + z.re • (fun j => (w j).im) := by
-    ext j; simp [smul_eq_mul]; ring
-  rw [hre, him, C.layout.map_sub, C.layout.map_smul, C.layout.map_smul,
-    C.layout.map_add, C.layout.map_smul, C.layout.map_smul]
-  ext <;> apply Complex.ext <;>
-    simp [complexify, smul_eq_mul, Complex.mul_re, Complex.mul_im] <;> ring
-
-private lemma additiveBComplexBounded_analytic_local {a : ℕ} {K : ScalarKernel a}
-    {S : AdditiveBSpec} (C : AdditiveBCertificate K S) :
-    AnalyticOnNhd ℂ (additiveBComplexBounded C) Set.univ := by
-  classical
-  let B : ComplexSpace a →ₗ[ℂ] AdditiveBBoundedPoint S :=
-    { toFun := additiveBComplexBounded C
-      map_add' := additiveBComplexBounded_add_local C
-      map_smul' := additiveBComplexBounded_smul_local C }
-  let L : ComplexSpace a →L[ℂ] AdditiveBBoundedPoint S :=
-    ⟨B, B.continuous_of_finiteDimensional⟩
-  change AnalyticOnNhd ℂ B Set.univ
-  exact L.analyticOnNhd _
-
-/-- Points in the wide clock room `(θ₀, s₀, α₀)` and the bounded room of fraction `7/4` map
-under `additiveBComplexBounded C` into the passage domain of `Pc` (box of fraction `2`). -/
-private theorem additiveBChargeBase_mapsTo_lateralDomain {S : AdditiveBSpec}
-    {T : AdditiveBResidualTransformation S} {A : AdditiveBSlowCoefficientLibrary T}
-    {P : AdditiveBCommonPrimitives A} {c' θ : ℝ} (hc' : 0 < c')
-    (Pc : AdditiveBComplexPassage P c' θ) {a : ℕ} {K : ScalarKernel a}
-    (C : AdditiveBCertificate K S) {θ₀ s₀ α₀ : ℝ} (hθ₀ : Pc.threshold ≤ θ₀)
-    (hs₀ : Pc.slope ≤ s₀) (hα₀ : α₀ ≤ Pc.angle) (upper : Bool) :
-    Set.MapsTo
-      (fun p : ℂ × ℂ × ComplexSpace a => (p.1, p.2.1, additiveBComplexBounded C p.2.2))
-      {p | (p.1, p.2.1) ∈ additiveWideClockRoom θ₀ s₀ α₀ upper ∧
-        p.2.2 ∈ additiveBChargeRoom C
-          (7 / 4 * (c' * min (min P.profileRadius A.formal.fastRadius) T.geometry.tilt))
-          (7 / 4 * (c' * P.ordinaryRadius)) (7 / 4 * (c' * P.ordinaryRadius))}
-      (additiveBLateralDomain S Pc.threshold Pc.slope Pc.angle
-        (2 * c' * min (min P.profileRadius A.formal.fastRadius) T.geometry.tilt)
-        (2 * c' * P.ordinaryRadius) (2 * c' * P.ordinaryRadius) upper) := by
-  let m : ℝ := min (min P.profileRadius A.formal.fastRadius) T.geometry.tilt
-  let r : ℝ := c' * m
-  let o : ℝ := c' * P.ordinaryRadius
-  have hm : 0 < m := lt_min (lt_min P.profileRadius_positive A.formal.fastRadius_positive)
-    T.geometry.tilt_positive
-  have hr : 0 < r := mul_pos hc' hm
-  have ho : 0 < o := mul_pos hc' P.ordinaryRadius_positive
-  have hprofileGap : 7 / 4 * r < 2 * c' * m := by
-    calc 7 / 4 * r < 2 * r := by nlinarith [hr]
-      _ = 2 * c' * m := by dsimp [r]; ring
-  have hordinaryGap : 7 / 4 * o < 2 * c' * P.ordinaryRadius := by
-    calc 7 / 4 * o < 2 * o := by nlinarith [ho]
-      _ = 2 * c' * P.ordinaryRadius := by dsimp [o]; ring
-  have hthreshold : 1 < Pc.threshold :=
-    lt_of_le_of_lt (le_max_left 1 T.geometry.threshold) Pc.threshold_large
-  have hPcSlope : 1 < Pc.slope := by linarith [Pc.slope_large, Pc.margin_positive]
-  intro p hp
-  rcases hp with ⟨hclockSrc, hroomSrc⟩
-  rcases hclockSrc with ⟨hthresholdSrc, hratio, hslopeSrc, hangleQSrc, hangleQOuterSrc⟩
-  have hqre : 1 < p.1.re := lt_trans hthreshold (lt_of_le_of_lt hθ₀ hthresholdSrc)
-  have hqpositive : 0 < p.1.re := by linarith
-  have hqnorm : 1 < ‖p.1‖ := lt_of_lt_of_le hqre (Complex.re_le_norm p.1)
-  have hQnorm : 1 < ‖p.2.1‖ := by nlinarith [hratio, hqnorm]
-  have hlog : 0 ≤ Real.log ‖p.2.1‖ := Real.log_nonneg (le_of_lt hQnorm)
-  have hs₀pos : 0 < s₀ := lt_of_lt_of_le (by linarith) hs₀
-  have hrealGap : 0 < (p.2.1 - p.1).re :=
-    lt_of_le_of_lt (mul_nonneg hs₀pos.le hlog) hslopeSrc
-  have hQre : 0 < p.2.1.re := by
-    have heq : p.2.1.re = (p.2.1 - p.1).re + p.1.re := by simp
-    linarith
-  have hclock : (p.1, p.2.1) ∈ additiveWideClockRoom Pc.threshold Pc.slope Pc.angle upper := by
-    refine ⟨lt_of_le_of_lt hθ₀ hthresholdSrc, hratio,
-      lt_of_le_of_lt (mul_le_mul_of_nonneg_right hs₀ hlog) hslopeSrc, ?_, ?_⟩
-    · have hmul := mul_le_mul_of_nonneg_right hα₀ hqpositive.le
-      exact lt_of_le_of_lt (by linarith) hangleQSrc
-    · have hmul := mul_le_mul_of_nonneg_right hα₀ hQre.le
-      exact lt_of_le_of_lt (by linarith) hangleQOuterSrc
-  rcases hroomSrc with ⟨hδ, hχ, he, hd, hz, hη⟩
-  exact ⟨hclock, ⟨lt_trans hδ hprofileGap, lt_trans hχ hprofileGap, lt_trans he hprofileGap,
-    lt_trans hd hprofileGap, lt_trans hz hordinaryGap, lt_trans hη hordinaryGap⟩⟩
-
-/-- On the wide clock room `(θ₀, s₀, α₀)` and the bounded room of fraction `7/4`,
-`additiveBChargeBase Pc C` stays within `S.stateRadius / 2` of `S.stateCenter`. -/
-private theorem additiveBChargeBase_mem_stateRoom {S : AdditiveBSpec}
-    {T : AdditiveBResidualTransformation S} {A : AdditiveBSlowCoefficientLibrary T}
-    {P : AdditiveBCommonPrimitives A} {c' θ : ℝ} (hc' : 0 < c')
-    (Pc : AdditiveBComplexPassage P c' θ) {a : ℕ} {K : ScalarKernel a}
-    (C : AdditiveBCertificate K S) {θ₀ s₀ α₀ : ℝ} (hθ₀ : Pc.threshold ≤ θ₀)
-    (hs₀ : Pc.slope ≤ s₀) (hα₀ : α₀ ≤ Pc.angle) (upper : Bool)
-    {q Q : ℂ} {w : ComplexSpace a}
-    (hqQ : (q, Q) ∈ additiveWideClockRoom θ₀ s₀ α₀ upper)
-    (hw : w ∈ additiveBChargeRoom C
-      (7 / 4 * (c' * min (min P.profileRadius A.formal.fastRadius) T.geometry.tilt))
-      (7 / 4 * (c' * P.ordinaryRadius)) (7 / 4 * (c' * P.ordinaryRadius))) :
-    ‖additiveBChargeBase Pc C q Q w - (S.stateCenter : ℂ)‖ < S.stateRadius / 2 := by
-  have hlat := additiveBChargeBase_mapsTo_lateralDomain hc' Pc C hθ₀ hs₀ hα₀ upper
-    (x := (q, Q, w)) ⟨hqQ, hw⟩
-  have hdom : (q, Q, additiveBComplexBounded C w) ∈ additiveBPassageDomain S
-      Pc.threshold Pc.slope Pc.angle
-      (2 * c' * min (min P.profileRadius A.formal.fastRadius) T.geometry.tilt)
-      (2 * c' * P.ordinaryRadius) (2 * c' * P.ordinaryRadius) := by
-    cases upper with
-    | true => exact Or.inl hlat
-    | false => exact Or.inr hlat
-  have hend := Pc.trajectory_end (q, Q, additiveBComplexBounded C w) hdom
-  have hroom := Pc.trajectory_room (q, Q, additiveBComplexBounded C w) hdom 1
-    ⟨zero_le_one, le_refl 1⟩
-  simpa only [additiveBChargeBase, ← hend] using hroom
 
 private theorem passagePoint_mem_passageDomain_local {S : AdditiveBSpec}
     {T : AdditiveBResidualTransformation S} {A : AdditiveBSlowCoefficientLibrary T}
@@ -7598,12 +7381,6 @@ private lemma norm_fastParts_le_local (S : AdditiveBSpec)
     ‖fastLeftPart_local S Z‖ ≤ ‖Z‖ ∧ ‖fastRightPart_local S Z‖ ≤ ‖Z‖ :=
   ⟨(pi_norm_le_iff_of_nonneg (norm_nonneg Z)).mpr fun _ => norm_le_pi_norm Z _,
     (pi_norm_le_iff_of_nonneg (norm_nonneg Z)).mpr fun _ => norm_le_pi_norm Z _⟩
-
-private lemma finAppend_fastParts_local (S : AdditiveBSpec)
-    (Z : ComplexSpace (S.left.count + S.right.count)) :
-    Fin.append (fastLeftPart_local S Z) (fastRightPart_local S Z) = Z := by
-  funext k
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) k <;> simp [Fin.append_left, Fin.append_right]
 
 private lemma finAppend_fastIndices_local (S : AdditiveBSpec) (μ : AdditiveFastIndex S) :
     Fin.append (fastLeftIndex_local S μ) (fastRightIndex_local S μ) = μ := by

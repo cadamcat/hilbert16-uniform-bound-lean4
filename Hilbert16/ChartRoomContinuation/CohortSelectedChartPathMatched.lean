@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialSelectedChartPathMatched
-import Hilbert16.ChartRoomContinuation.InterpolantRates
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.EntireFreePath
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FreeReferencePath
 /-! # The initial chart path at a selected interpolation column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -110,9 +93,5 @@ theorem selectedChartPath_with_free_exceptional_data
     fun l => (pathWithFreeExceptionalData_uncapped_free P l).trans (congrFun uncapped (F.freeNode l)),
     pathWithFreeExceptionalData_uncapped_dependent P, pathWithFreeExceptionalData_follows P rules,
     fun l => funext (refs l), background, agreement⟩
-
-#print axioms selectedChartPath_at_column
-
-#print axioms selectedChartPath_with_free_exceptional_data
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

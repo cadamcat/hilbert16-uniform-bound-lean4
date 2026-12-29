@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.OverlayBackgroundFit
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
 import Hilbert16.Blueprint.FlagCalculus.SourceTuples
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesOverlay
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthLaterWordJoin
-import Hilbert16.Blueprint.Pending.GrowthTransportShape
-import Hilbert16.Blueprint.Pending.LaterWordJoinSame
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.CertifiedBackground
 import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
-import Hilbert16.PacketCalculus.Pending.PreparationKeepsFittedRoomsOfSplit
+import Hilbert16.Blueprint.Pending.GrowthTransportShape
 /-!
 # Uniform forward anchors of an overlay availability by growth transport
 
@@ -333,93 +306,5 @@ def PacketAvailability.ofPreparedEvaluationMap_uniformForwardAnchors_transport_o
       PacketAvailability.ofPreparedEvaluationMap_forwardFamilies_of_transport_of_fittedRooms V U regime_Q P M
         src src_refines prep_controlsSame src_transitions origins hworking hcomparisons boundsOfBase hMcover hprep hkept hroom hsrc
   }
-
-/-- Uniform forward anchor production for the overlay availability of a
-prepared evaluation map, with output bounds from the base bounds alone and
-output growth from the base growth through `M.growthOfBase`. No growth on arbitrary
-evaluations or arbitrary overlay histories is assumed: growth is needed only on
-the produced families, their histories and the states reached by `V.next`,
-where `U` supplies the base growth.
-Source: 03-separation.tex:78–112,1211–1287; 04-calculus.tex:34–77,245–313,704–794.
-Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
-theorem PacketAvailability.exists_ofPreparedEvaluationMap_uniform_forward_anchors_of_transport_of_fittedRooms
-    {C Q : PacketCore Tag F n b}
-    {plan_C : ∀ R, PlannedPacketRequest C R}
-    {plan_Q : ∀ R, PlannedPacketRequest Q R}
-    (V : PacketAvailability C plan_C)
-    (U : UniformForwardAnchorProduction C plan_C V)
-    (regime_Q : PacketRegimeWitness Q)
-    (P : PacketRestriction C Q)
-    (M : PreparedPacketEvaluationMap C Q)
-    (src : PacketRequest m n k b → PacketRequest m n k b)
-    (src_refines : ∀ R : PacketRequest m n k b, R.Refines (src R))
-    (prep_controlsSame : ∀ R : PacketRequest m n k b, (M.prepare (src R)).ControlsSame R)
-    (src_transitions : ∀ R, PacketRequest.KeepsJoinedTransitions R (src R))
-    (origins : OverlayHistory.ItemReceipt V src (fun R => M.prepare (src R)))
-    (hworking : ∀ R, (plan_Q R).working = (src R).overlay (plan_C (M.prepare (src R))).working)
-    (hcomparisons : ∀ R, (plan_Q R).comparisons = (plan_C (M.prepare (src R))).comparisons)
-    (boundsOfBase : ∀ (ι : Type) {R O : PacketRequest m n k b}
-      (hPO : (M.prepare (src R)).Refines O)
-      (A_base : ControlledPacketTests F b O ι)
-      (E_base : ∀ i, PacketEvaluation C (A_base.test i)),
-      DifferentiatedPacketBounds A_base E_base →
-      Nonempty (DifferentiatedPacketBounds
-        (A_base.weaken (PacketRequest.overlay_refines_right ((M.refines (src R)).trans hPO)) rfl)
-        (fun i => M.evaluateOverlay hPO (E_base i))))
-    (hMcover : PreparedCoverageTransport M.prepare M.refines M.evaluateOn)
-    (hprep : PreparationRoomFit C Q (fun R => M.prepare (src R)))
-    (hkept : PreparationKeepsFittedRooms Q (fun R => M.prepare (src R)))
-    (hroom : PreparationRoomOnly (fun R => M.prepare (src R)))
-    (hsrc : SourceRoomFit Q src (fun R => M.prepare (src R))) :
-    ∃ U' : UniformForwardAnchorProduction Q plan_Q
-        (PacketAvailability.ofPreparedEvaluationMap V P M src src_refines prep_controlsSame src_transitions origins
-          hworking hcomparisons
-          (fun h => (boundsOfBase Unit h.prep_refines (V.state h.baseHistory).family
-            (V.state h.baseHistory).evaluation (V.state h.baseHistory).bounds).some) hMcover),
-      ∀ L, U'.growthBound L = M.growthTransport L (U.growthBound (M.prepare L)) := by
-  exact ⟨PacketAvailability.ofPreparedEvaluationMap_uniformForwardAnchors_transport_of_fittedRooms
-      V U regime_Q P M src src_refines prep_controlsSame src_transitions origins hworking hcomparisons
-        boundsOfBase hMcover hprep hkept hroom hsrc, fun _ => rfl⟩
-
-/-- The room-split form of the fitted-room anchor production.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77.
-Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
-theorem PacketAvailability.exists_ofPreparedEvaluationMap_uniform_forward_anchors_of_transport
-    {C Q : PacketCore Tag F n b}
-    {plan_C : ∀ R, PlannedPacketRequest C R}
-    {plan_Q : ∀ R, PlannedPacketRequest Q R}
-    (V : PacketAvailability C plan_C)
-    (U : UniformForwardAnchorProduction C plan_C V)
-    (regime_Q : PacketRegimeWitness Q)
-    (P : PacketRestriction C Q)
-    (M : PreparedPacketEvaluationMap C Q)
-    (src : PacketRequest m n k b → PacketRequest m n k b)
-    (src_refines : ∀ R : PacketRequest m n k b, R.Refines (src R))
-    (prep_controlsSame : ∀ R : PacketRequest m n k b, (M.prepare (src R)).ControlsSame R)
-    (src_transitions : ∀ R, PacketRequest.KeepsJoinedTransitions R (src R))
-    (origins : OverlayHistory.ItemReceipt V src (fun R => M.prepare (src R)))
-    (hworking : ∀ R, (plan_Q R).working = (src R).overlay (plan_C (M.prepare (src R))).working)
-    (hcomparisons : ∀ R, (plan_Q R).comparisons = (plan_C (M.prepare (src R))).comparisons)
-    (boundsOfBase : ∀ (ι : Type) {R O : PacketRequest m n k b}
-      (hPO : (M.prepare (src R)).Refines O)
-      (A_base : ControlledPacketTests F b O ι)
-      (E_base : ∀ i, PacketEvaluation C (A_base.test i)),
-      DifferentiatedPacketBounds A_base E_base →
-      Nonempty (DifferentiatedPacketBounds
-        (A_base.weaken (PacketRequest.overlay_refines_right ((M.refines (src R)).trans hPO)) rfl)
-        (fun i => M.evaluateOverlay hPO (E_base i))))
-    (hMcover : PreparedCoverageTransport M.prepare M.refines M.evaluateOn)
-    (hprep : PreparationRoomFit C Q (fun R => M.prepare (src R)))
-    (hsplit : PreparationRoomSplit (fun R => M.prepare (src R)))
-    (hsrc : SourceRoomFit Q src (fun R => M.prepare (src R))) :
-    ∃ U' : UniformForwardAnchorProduction Q plan_Q
-        (PacketAvailability.ofPreparedEvaluationMap V P M src src_refines prep_controlsSame src_transitions origins
-          hworking hcomparisons
-          (fun h => (boundsOfBase Unit h.prep_refines (V.state h.baseHistory).family
-            (V.state h.baseHistory).evaluation (V.state h.baseHistory).bounds).some) hMcover),
-      ∀ L, U'.growthBound L = M.growthTransport L (U.growthBound (M.prepare L)) := by
-  exact PacketAvailability.exists_ofPreparedEvaluationMap_uniform_forward_anchors_of_transport_of_fittedRooms
-    V U regime_Q P M src src_refines prep_controlsSame src_transitions origins hworking hcomparisons boundsOfBase hMcover hprep
-    (preparationKeepsFittedRooms_of_split Q (fun R => M.prepare (src R)) hsplit) hsplit.roomOnly hsrc
 
 end Hilbert16.Blueprint

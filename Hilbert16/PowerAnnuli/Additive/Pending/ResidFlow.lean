@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.Pending.ActionDeriv
-import Hilbert16.PowerAnnuli.Additive.Pending.ResidualDeriv
 import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
+import Hilbert16.PowerAnnuli.Additive.Pending.ResidualDeriv
 /-!
 # Residual path: the residual flow in the action clock
 -/

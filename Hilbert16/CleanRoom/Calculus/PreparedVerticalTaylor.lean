@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.CleanRoom.Calculus.ComparisonStripBackgrounds
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 /-! # Vertical Taylor estimates for a prepared determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -44,7 +40,5 @@ theorem holomorphic_verticalTaylor_norm {g : ℂ → ℂ} {U : Set ℂ} (openU :
   · simpa only [show 0 + 1 - 0 = 1 by decide, pow_one, realTaylor, Finset.sum_range_succ,
       Finset.sum_range_zero, zero_add, pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, one_mul,
       show ∀ f : ℝ → ℂ, realJet 0 f = f from fun _ => rfl] using derivative
-
-#print axioms holomorphic_verticalTaylor_norm
 
 end Hilbert16.CleanRoom

@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusRootZone
-import Hilbert16.TerminalModels.AnnulusWeightBin
-import Hilbert16.TerminalModels.AnnulusZoneChart
 import Hilbert16.TerminalModels.AnnulusZoneRootPkg
 /-! # Box data of the resonance zone and the slope at realized points
 

@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
 /-!
 # The lattice gap of the imbalance

@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowLowerOrderCut
 import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WindowLowerOrderCut
 /-! # A literal reading through a lower-order earlier admission -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -157,11 +140,5 @@ theorem _root_.Hilbert16.CleanRoom.WindowFrameServing.exists_sameTrialsFromAdmis
   have sameThreshold := levels.trans threshold.symm
   let reader := work.withSameTrialFamily reading.actual sameTests sameThreshold reading.angular reading.taylor
   exact ⟨admission, reader, carried, literal, sameTests, sameThreshold⟩
-
-#print axioms Hilbert16.Blueprint.PacketRequest.Refines.extend_readingBackstep
-#print axioms Hilbert16.CleanRoom.WindowFrameServing.withSameTrialFamily
-#print axioms Hilbert16.CleanRoom.WindowFrameServing.exists_sameTrialsFromAdmission
-
-#print axioms Hilbert16.CleanRoom.WindowFrameServing.exists_lowerAdmission
 
 end Hilbert16.CleanRoom.JointGrowth

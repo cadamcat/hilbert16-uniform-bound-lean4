@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.RealFactorCharts
 import Hilbert16.TerminalModels.StableScalarExistence
 /-! # Real stable solutions for the actual bounded holomorphic forcing -/
@@ -126,9 +124,5 @@ theorem exists_stable_source_solution (S : StableSpec) (η : Space S.ordinaryDim
   simpa only [div_div, hfour] using exists_stable_scalar_solution (stableForcing S η)
     (S.stateRadius / 2) S.field.bound q (half_pos S.stateRadius_positive) S.field.bound_positive.le
     hqpos.le hforce L hL hbound v₀ (by simpa only [div_div, hfour] using hv₀)
-
-#print axioms stableSlowArgument_room
-#print axioms stableForcing_lipschitz
-#print axioms exists_stable_source_solution
 
 end Hilbert16.TerminalModels

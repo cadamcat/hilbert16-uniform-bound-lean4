@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.ChartFrameCohortSource
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ArgumentRoomReaders
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.CallSourceReaders
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LocalRecovery
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.OrdinaryAtomRooms
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Assembly of the actual atomic chart with per-anchor recovery -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences
@@ -98,24 +78,5 @@ theorem retained_atomic_frame_chart_with_room_law
   · intro q
     filter_upwards [hrecovery q] with x hx hord hfree hsel hzero
     exact hx ⟨hord, hfree⟩ hsel.2 hzero
-
-/-- Assemble the atomic chart from the supplied retained call inputs. -/
-theorem retained_atomic_frame_chart_of_call_inputs
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    (N : NormalizedTerminalAtomicGraph G sequence) (hzero : ∀ q, sequence q ∈ G.zeros)
-    (D : LinearFlagReduction (terminalGraphSequence N.graph)) (E : RetainingExtension D.flag)
-    (C : RealFlagCoordinates E.signature E.ordinaryCount E.flag.ordinaryLimit)
-    (hdependent : ∀ i, E.oldNode i ∉ range E.signature.freeNode)
-    (φ : ℕ → ℕ) (hφ : StrictMono φ)
-    (hhit : ∀ q, retainedAffineMap D E C (C.reference q) = terminalGraphSequence N.graph (φ q))
-    (hinjective : InjOn (retainedAffineMap D E C) C.domain) (retained : Fin E.freeCount)
-    (hatoms : ∀ i, AtomOrdinaryArguments D E C (N.presentation.atom i) C.ordinaryDomain)
-    (hinputs : ∀ j, Nonempty (TerminalCallFlagInput (N.graph.call j) C (retainedAffineMap D E C))) :
-    Nonempty (AtomicFrameChart N.presentation) := by
-  obtain ⟨H, _, _⟩ := retained_atomic_frame_chart_with_room_law N hzero D E C hdependent
-    φ hφ hhit hinjective retained hatoms hinputs
-    (RoomLaw := fun {_m} {_n} {_k} _ _ _ => True) trivial
-  exact ⟨H⟩
 
 end Hilbert16.RawPackets

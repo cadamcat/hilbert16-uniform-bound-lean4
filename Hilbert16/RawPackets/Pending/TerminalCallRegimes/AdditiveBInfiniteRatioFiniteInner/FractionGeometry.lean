@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.EndpointControls
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ProfileGeometry
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ReanchoredPoint
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 /-! # Clock geometry of a fixed original action fraction
 
 For bounded old inner clocks, a fixed fraction has a positive limiting
@@ -13,7 +7,6 @@ ratio to the old outer clock and leaves a growing omitted action tail.
 Source: 10-terminal.tex:517–555; 11-counting.tex:734–750.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint

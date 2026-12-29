@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodePays
-import Hilbert16.CleanRoom.Calculus.NodeServed
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberItems
-import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.Retest.PrefixSupport
 /-! # Entering prefixes of the extra raw factors of a solved member
 
 A change of truncation at a signed band only introduces children of
@@ -32,7 +12,6 @@ parent or by the fixed equation labels.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -81,8 +60,5 @@ theorem MemberSetting.extraPrefix (M : MemberSetting X e) (J : ComplexSpace q �
     simp only [OldItem.rawPrefix, cut_add, cut_unit_ge before, cut_zero, add_zero]
     exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_insert_of_mem
       (Finset.mem_image.mpr ⟨r, Finset.mem_univ _, rfl⟩)))
-
-#print axioms MemberSetting.extraOrigin
-#print axioms MemberSetting.extraPrefix
 
 end Hilbert16.CleanRoom.Series

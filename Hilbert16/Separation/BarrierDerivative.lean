@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Complex.Liouville
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.InwardBias
 /-!
 The inverse-logarithmic derivative factor is uniformly close to one.
 Fixed disks in the bias half-plane control its derivative independently
@@ -156,8 +154,3 @@ theorem signed_im_biased_power_derivative_pos {K : ℝ} {L bias bias' : ℂ} (si
   nlinarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_powerBarrierDerivativeFactor_sub_one_le
-#print axioms Hilbert16.Separation.norm_deriv_bias_le_two
-#print axioms Hilbert16.Separation.hasDerivAt_re_atHeight
-#print axioms Hilbert16.Separation.signed_im_biased_power_derivative_pos

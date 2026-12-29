@@ -1,6 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RealCoordinateBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Full real derivative bounds from finite tuple coordinate jets -/
 
 noncomputable section

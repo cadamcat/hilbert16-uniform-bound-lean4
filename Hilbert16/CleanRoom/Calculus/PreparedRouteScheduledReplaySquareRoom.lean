@@ -1,31 +1,11 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySlice
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayWidthAgreement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySlice
 /-! # Bounds on the physical square around the trial inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -106,11 +86,6 @@ theorem square_room (fixed : C.Frozen) {δ : ℕ → ℝ} (small : Tendsto δ at
       C.includeInputs C.projection (R.pair.comparisonPoint a) C.unit C.projection_bound z (room z hz).1
   exact ⟨fun z hz => (facts z hz).1.contDiffWithinAt,
     fun j hj le z hz => ((facts z hz).2 j le).trans ((room z hz).2 j hj le)⟩
-
-#print axioms projection_bound
-#print axioms discrepancy
-#print axioms nearby
-#print axioms square_room
 
 end Coordinates
 

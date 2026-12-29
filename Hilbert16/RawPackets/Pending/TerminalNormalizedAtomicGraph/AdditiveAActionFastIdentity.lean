@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Flows.LocalAnalyticFlow
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionFastField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionFastFlow
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionIndependent
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOrderedField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOriginal
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionRoom
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionStableKernel
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionRealField
-import Hilbert16.TerminalModels.ComplexActionTime
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionFastFlow
 /-! # The initial fast flow equals the original action trajectory -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels

@@ -1,6 +1,3 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.Rectification
 
 /-!

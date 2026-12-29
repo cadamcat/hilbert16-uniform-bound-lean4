@@ -1,37 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
 import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
 import Hilbert16.CleanRoom.Calculus.PreparedWindowSelectedEquationReads
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameRoom
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
 /-! # The finite frame reservation of a window branch schedule
 Source: 03-separation.tex:91–147,191–205; 04-calculus.tex:34–77,95–122,795–855.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -119,42 +98,5 @@ theorem exists_reservedWindowEquationServices
   · have sameRoom (c : Fin q) := (workingClass c).ordinary
     simp only [eqRoom, equations, firstSame.ordinary, sameRoom]
   · simp only [sideRoom, sides, sideSame.ordinary]
-
-/-- Reserve the equation, first-band and side frame classes before
-choosing their final backsteps. The exact selected working class of each
-native equation supplies its own frame service. -/
-theorem preparedWindowBranchSchedule_of_reservedFrame
-    {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order J : ℕ} (orders : order ≤ J) (order7 : 7 ≤ order)
-    {power weight₀ power₀ outer : ℝ} (weight0 : 0 ≤ weight₀) (strict : outer < power₀)
-    (top : power₀ ≤ 4) (low : 2 ≤ power₀) {depth : RayDepth W.chart}
-    (words paidOrder : ℕ) (angleCap : Fin m → ℝ) (angleCap0 : ∀ j, 0 < angleCap j)
-    (representative : Fin q ⊕ Fin 2 → PacketRequest m (n + q) k (Fin.append b u))
-    (rooms : Fin q ⊕ Fin 2 → Set (ComplexSpace (n + q))) (jets : Fin q ⊕ Fin 2 → ℕ)
-    (opened : ∀ key, IsOpen (rooms key)) (germ : ∀ key, complexify (Fin.append b u) ∈ rooms key)
-    (served : ∀ key, WindowServesRoomsWith W.chart mark order power (rooms key) depth (jets key) (representative key))
-    (firstClass : (representative (.inr 0)).SameBeforeCeiling
-      (jointReadRequest (windowWordRequest m k (Fin.append b u) words paidOrder 0 Finset.univ angleCap0)))
-    (sideClass : (representative (.inr 1)).SameBeforeCeiling (sideRequest (b := Fin.append b u) 0 angleCap0))
-    (leads : Fin q → ℝ) (leads0 : ∀ c, 0 ≤ leads c)
-    (selected : ∀ (β : ℝ) {angles : Fin m → ℝ} (positive : ∀ j, 0 < angles j), (∀ j, angles j ≤ angleCap j) →
-      let Q := windowWordRequest m k (Fin.append b u) words paidOrder β Finset.univ positive
-      ∃ (request : Fin q → PacketRequest m (n + q) k (Fin.append b u)),
-        (∀ c, Q.Refines (request c)) ∧ (∀ c, (representative (.inl c)).SameBeforeCeiling (request c)) ∧
-        (∀ c j, (request c).maximumJoinEpsilon j = angles j) ∧
-        ∀ c, AngularWindowReadWithReserve (S.tuple.core c) W.chart power mark Q (request c) (leads c)) :
-    PreparedWindowBranchSchedule X room B mark J power weight₀ power₀ outer words Finset.univ := by
-  obtain ⟨cap, cap0, span, step, span0, step0, _, _, _, _, selectedAt⟩ :=
-    exists_reservedWindowEquationServices anchors order7 weight0 strict top low words paidOrder angleCap angleCap0
-      representative rooms jets opened germ served firstClass sideClass leads leads0 selected
-  refine preparedWindowBranchSchedule_of_selectedServices X anchors room B orders span0 step0 words paidOrder
-    Finset.univ cap cap0 ?_
-  intro β angles positive below
-  obtain ⟨service, _, _, _, _⟩ := selectedAt β positive below
-  exact ⟨service⟩
-
-#print axioms exists_reservedWindowEquationServices
-#print axioms preparedWindowBranchSchedule_of_reservedFrame
 
 end Hilbert16.CleanRoom

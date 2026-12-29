@@ -1,30 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
 import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
 import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedJets
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarAssembly
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledDeletedJets
 /-! # The remaining directions of a deleted child
 
 The order-zero reading comes from the actual marked history. Every
@@ -33,7 +14,6 @@ raw domain. Thus the remaining estimates concern only nonempty words
 in the independent inputs still present at the child.
 Source: `04-calculus.tex:95–109,494–537,588–592`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -91,17 +71,5 @@ theorem DeletedChild.allWords (value : d.MarkedValue V) (live : d.LiveWords V) :
   intro R W gaps pay inside small jet taylor side asked ι A seed O hard within powers marks rates tests reference
   exact (estimate gaps pay (inside.trans inter_subset_right) (fun j => (small j).trans (min_le_right _ _))
     jet taylor side asked O within powers marks rates tests reference).mono tests (min_le_right _ _) le_rfl
-
-theorem ScheduledSourcedChart.scalarGeometry_of_liveWords {near : ℕ → Set (ComplexSpace n)}
-    {order : ℕ} {Y : Fin v → FrameAtom K}
-    (H : ScheduledSourcedChart V near order Y) (e : Fin v) (positive : (Y e).core.tree.array.IsPositive)
-    (jets : ∀ d : DeletedChild (Y e).core, d.LiveWords V) :
-    ScalarGeometry V (Y e).core :=
-  H.scalarGeometry_of_children e positive (gapChildren_of_allWords fun d =>
-    d.allWords ((H.cleanup e positive).deletedValue positive (H.law.zero_pruned e) d) (jets d))
-
-#print axioms DeletedChild.discardedJet
-#print axioms DeletedChild.allWords
-#print axioms ScheduledSourcedChart.scalarGeometry_of_liveWords
 
 end Hilbert16.CleanRoom.Route

@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Constants of the residual drift
 

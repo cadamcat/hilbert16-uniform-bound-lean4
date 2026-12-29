@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.Analysis.RealCalc
 import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Uniform
-import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.UniformBounds
 /-! # The exceptional log-rate estimate in a retained room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -65,7 +62,5 @@ theorem initialExceptional_upper_exists (B C : ℝ) (cap : 0 ≤ B) (gapCap : 0 
         simpa only [E, expModulus, mul_div_assoc] using small
       _ ≤ _ := mul_le_mul_of_nonneg_left buffer (E.nonnegative u)
   exact bound.trans (add_le_add (le_refl ent) paid)
-
-#print axioms initialExceptional_upper_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 /-!
 # The real packet domain lies in the chart
 -/

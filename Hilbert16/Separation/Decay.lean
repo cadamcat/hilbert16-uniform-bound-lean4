@@ -154,5 +154,3 @@ theorem tendsto_areaCauchyTransform_of_strip_envelope
     _ = ε := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.tendsto_areaCauchyTransform_of_strip_envelope

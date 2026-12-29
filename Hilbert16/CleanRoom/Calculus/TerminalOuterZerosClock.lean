@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterBiasClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterPositivityClock
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.OuterZeros
-import Hilbert16.Separation.Pending.DominatedOuterZeros
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RealBarrier
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.VerticalZeros
 /-! # Zeros of the outer barrier
 
 The positive good contour and negative side trace locate the outer
@@ -33,7 +7,6 @@ zero. The inherited numerical gate keeps its clock allowance.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -550,10 +523,5 @@ theorem exists_inward_coupled_corrections_with_outer_zeros_dominated_clockWithin
     (continuousOn_inwardBiasedCoupledBarrier G hscale (hlog p (Or.inl le_rfl))
       (fun z hz => lt_of_lt_of_le (by norm_num) (hlogLower z hz)))
     hgoodPositive.1 hgerm
-
-#print axioms exists_inward_coupled_corrections_with_vertical_zeros_clockWithin
-#print axioms exists_inward_coupled_corrections_with_vertical_zeros_dominated_clockWithin
-#print axioms exists_inward_coupled_corrections_with_outer_zeros_clockWithin
-#print axioms exists_inward_coupled_corrections_with_outer_zeros_dominated_clockWithin
 
 end Hilbert16.CleanRoom

@@ -2,76 +2,13 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.ExactZeroCharts.CentralLift
 import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.CoveredGrowth
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixRaw
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.Pending.BackgroundBound
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.BelowGoodLaterRatio
-import Hilbert16.OneRateLayers.Pending.BoxNear
-import Hilbert16.OneRateLayers.Pending.ClockSectorOpen
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.LatePointMotion
-import Hilbert16.OneRateLayers.Pending.LatePrefixFinite
-import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
-import Hilbert16.OneRateLayers.Pending.LayerCentralAnalytic
-import Hilbert16.OneRateLayers.Pending.LayerCentralOpen
-import Hilbert16.OneRateLayers.Pending.LayerClockPrimary
-import Hilbert16.OneRateLayers.Pending.LayerJetGevreyWide
-import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
 import Hilbert16.OneRateLayers.Pending.LayerRawValue
-import Hilbert16.OneRateLayers.Pending.LayerValueWide
-import Hilbert16.OneRateLayers.Pending.LeadBandBelowSide
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Pending.ShiftBound
-import Hilbert16.OneRateLayers.Pending.ThetaMotion
-import Hilbert16.OneRateLayers.Pending.WeightedBidisk
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.OneRateLayers.CoveredGrowth
+import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
 /-!
 # Label growth of a layer jet on every controlled family
 -/
@@ -302,7 +239,6 @@ private theorem complexIndependentJet_bound_of_ball {f : ComplexSpace d → ℂ}
     rw [List.length_cons]
     exact hcauchy
 
-
 end Hilbert16.ExactZeroCharts
 end PasteComplexJetCauchy
 
@@ -359,29 +295,6 @@ private lemma analyticOnNhd_layerComplexJet_outer (Φ : LayerComplexPassage B)
           (layerDirection (C.layout (Pi.single j 1)))).comp_analyticOnNhd hderiv
       exact happly
 
-private def jetDelta (B : LayerLibrarySize N) : ℝ :=
-  min (1 / 2 : ℝ) (min (B.amplitude / 2) (min (B.inputRadius / 2) (B.parameterRadius / 2)))
-
-private lemma jetDelta_pos (B : LayerLibrarySize N) : 0 < jetDelta B := by
-  dsimp [jetDelta]
-  have h1 : (0 : ℝ) < 1 / 2 := by norm_num
-  have h2 : 0 < B.amplitude / 2 := by linarith [B.amplitude_positive]
-  have h3 : 0 < B.inputRadius / 2 := by linarith [B.input_positive]
-  have h4 : 0 < B.parameterRadius / 2 := by linarith [B.parameter_positive]
-  exact lt_min h1 (lt_min h2 (lt_min h3 h4))
-
-private lemma jetDelta_le_half (B : LayerLibrarySize N) : jetDelta B ≤ 1 / 2 :=
-  min_le_left _ _
-
-private lemma jetDelta_le_amp (B : LayerLibrarySize N) : jetDelta B ≤ B.amplitude / 2 :=
-  (min_le_right _ _).trans (min_le_left _ _)
-
-private lemma jetDelta_le_input (B : LayerLibrarySize N) : jetDelta B ≤ B.inputRadius / 2 :=
-  (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-
-private lemma jetDelta_le_param (B : LayerLibrarySize N) : jetDelta B ≤ B.parameterRadius / 2 :=
-  (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-
 private def jetDir (C : LayerCertificate K S) (j : Fin a) : ℂ × LayerBoundedPoint S :=
   layerDirection (C.layout (Pi.single j 1))
 
@@ -404,64 +317,6 @@ private lemma one_le_jetBoundV (C : LayerCertificate K S) : 1 ≤ jetBoundV C :=
 
 private lemma jetBoundV_pos (C : LayerCertificate K S) : 0 < jetBoundV C := by
   linarith [one_le_jetBoundV C]
-
-private lemma ball_subset_layerOuterDomain (Φ : LayerComplexPassage B)
-    {q₀ : ℂ} (hq₀ : q₀ ∈ clockSector Φ.sectorThreshold Φ.sectorSlope)
-    {p : ℂ × LayerBoundedPoint S} (hp1 : ‖p.1 - q₀‖ < 1 / 2)
-    (hp2 : p.2 ∈ layerBoundedBox S (3 / 2 * B.amplitude) (3 / 2 * B.inputRadius) (3 / 2 * B.parameterRadius)) :
-    Metric.ball p (jetDelta B) ⊆ layerOuterDomain Φ := by
-  intro p' hp'
-  have hdist : ‖p' - p‖ < jetDelta B := by
-    rw [Metric.mem_ball, dist_eq_norm] at hp'
-    exact hp'
-  have hq_diff : ‖p'.1 - p.1‖ ≤ ‖p' - p‖ := norm_fst_le (p' - p)
-  have hw1_diff : ‖p'.2.1 - p.2.1‖ ≤ ‖p' - p‖ :=
-    (norm_fst_le (p' - p).2).trans (norm_snd_le (p' - p))
-  have hw2_diff : ‖p'.2.2.1 - p.2.2.1‖ ≤ ‖p' - p‖ :=
-    ((norm_fst_le (p' - p).2.2).trans (norm_snd_le (p' - p).2)).trans (norm_snd_le (p' - p))
-  have hw3_diff : ‖p'.2.2.2.1 - p.2.2.2.1‖ ≤ ‖p' - p‖ :=
-    (((norm_fst_le (p' - p).2.2.2).trans (norm_snd_le (p' - p).2.2)).trans
-      (norm_snd_le (p' - p).2)).trans (norm_snd_le (p' - p))
-  have hw4_diff : ‖p'.2.2.2.2 - p.2.2.2.2‖ ≤ ‖p' - p‖ :=
-    (((norm_snd_le (p' - p).2.2.2).trans (norm_snd_le (p' - p).2.2)).trans
-      (norm_snd_le (p' - p).2)).trans (norm_snd_le (p' - p))
-  have hq_ball : p'.1 ∈ Metric.ball q₀ 1 := by
-    rw [Metric.mem_ball, dist_eq_norm]
-    calc ‖p'.1 - q₀‖ = ‖(p'.1 - p.1) + (p.1 - q₀)‖ := by rw [sub_add_sub_cancel]
-    _ ≤ ‖p'.1 - p.1‖ + ‖p.1 - q₀‖ := norm_add_le _ _
-    _ < jetDelta B + 1 / 2 := by linarith
-    _ ≤ 1 / 2 + 1 / 2 := by linarith [jetDelta_le_half B]
-    _ = 1 := by norm_num
-  have hq_sec : p'.1 ∈ clockSector Φ.outerThreshold Φ.outerSlope :=
-    Φ.sector_margin q₀ hq₀ hq_ball
-  rcases hp2 with ⟨hp2_1, hp2_2, hp2_3, hp2_4⟩
-  have hw1 : ‖p'.2.1‖ < 2 * B.amplitude := by
-    calc ‖p'.2.1‖ = ‖p.2.1 + (p'.2.1 - p.2.1)‖ := by rw [add_sub_cancel]
-    _ ≤ ‖p.2.1‖ + ‖p'.2.1 - p.2.1‖ := norm_add_le _ _
-    _ < 3 / 2 * B.amplitude + B.amplitude / 2 := by
-      linarith [jetDelta_le_amp B]
-    _ = 2 * B.amplitude := by ring
-  have hw2 : ‖p'.2.2.1‖ < 2 * B.amplitude := by
-    calc ‖p'.2.2.1‖ = ‖p.2.2.1 + (p'.2.2.1 - p.2.2.1)‖ := by rw [add_sub_cancel]
-    _ ≤ ‖p.2.2.1‖ + ‖p'.2.2.1 - p.2.2.1‖ := norm_add_le _ _
-    _ < 3 / 2 * B.amplitude + B.amplitude / 2 := by
-      linarith [jetDelta_le_amp B]
-    _ = 2 * B.amplitude := by ring
-  have hw3 : ‖p'.2.2.2.1 - (S.base.stateCenter : ℂ)‖ < 2 * B.inputRadius := by
-    calc ‖p'.2.2.2.1 - (S.base.stateCenter : ℂ)‖ =
-        ‖(p'.2.2.2.1 - p.2.2.2.1) + (p.2.2.2.1 - (S.base.stateCenter : ℂ))‖ := by rw [sub_add_sub_cancel]
-    _ ≤ ‖p'.2.2.2.1 - p.2.2.2.1‖ + ‖p.2.2.2.1 - (S.base.stateCenter : ℂ)‖ := norm_add_le _ _
-    _ < B.inputRadius / 2 + 3 / 2 * B.inputRadius := by
-      linarith [jetDelta_le_input B]
-    _ = 2 * B.inputRadius := by ring
-  have hw4 : ‖p'.2.2.2.2 - complexify S.base.parameterCenter‖ < 2 * B.parameterRadius := by
-    calc ‖p'.2.2.2.2 - complexify S.base.parameterCenter‖ =
-        ‖(p'.2.2.2.2 - p.2.2.2.2) + (p.2.2.2.2 - complexify S.base.parameterCenter)‖ := by rw [sub_add_sub_cancel]
-    _ ≤ ‖p'.2.2.2.2 - p.2.2.2.2‖ + ‖p.2.2.2.2 - complexify S.base.parameterCenter‖ := norm_add_le _ _
-    _ < B.parameterRadius / 2 + 3 / 2 * B.parameterRadius := by
-      linarith [jetDelta_le_param B]
-    _ = 2 * B.parameterRadius := by ring
-  exact ⟨hq_sec, hw1, hw2, hw3, hw4⟩
 
 private lemma layerComplexJet_bound_of_ball (Φ : LayerComplexPassage B) (C : LayerCertificate K S)
     {x : ℂ × LayerBoundedPoint S} {R : ℝ}
@@ -601,34 +456,6 @@ private lemma layerComplexJet_bound_of_ball (Φ : LayerComplexPassage B) (C : La
         rw [List.length_cons]
         exact hcauchy.trans (hdiv_rho.le.trans hstep_le)
       exact hfinal
-
-/-- The passage jets of a fixed word are bounded at points whose clock is within `1/2` of the passage sector and whose bounded arguments lie in the box of radii `3/2` times the library radii. -/
-private theorem LayerComplexPassage.exists_jet_bound (Φ : LayerComplexPassage B) (C : LayerCertificate K S)
-    (word : List (Fin a)) :
-    ∃ M : ℝ, ∀ q₀ ∈ clockSector Φ.sectorThreshold Φ.sectorSlope, ∀ p : ℂ × LayerBoundedPoint S,
-      ‖p.1 - q₀‖ < 1 / 2 →
-      p.2 ∈ layerBoundedBox S (3 / 2 * B.amplitude) (3 / 2 * B.inputRadius) (3 / 2 * B.parameterRadius) →
-        ‖layerComplexJet Φ C word p‖ ≤ M := by
-  let δ₀ := jetDelta B
-  have hδ₀ : 0 < δ₀ := jetDelta_pos B
-  let δ := δ₀ / ((word.length : ℝ) + 1)
-  have hδ : 0 < δ := div_pos hδ₀ (by positivity)
-  let M := max 0 Φ.outputBound * (jetBoundV C / δ) ^ word.length
-  use M
-  intro q₀ hq₀ p hp1 hp2
-  have hball : Metric.ball p δ₀ ⊆ layerOuterDomain Φ :=
-    ball_subset_layerOuterDomain Φ hq₀ hp1 hp2
-  have hdist : dist p p < δ₀ - (word.length : ℝ) * δ := by
-    rw [dist_self]
-    have he : δ₀ = ((word.length : ℝ) + 1) * δ := by
-      dsimp [δ]
-      have : ((word.length : ℝ) + 1) ≠ 0 := by positivity
-      rw [mul_comm, div_mul_cancel₀ δ₀ this]
-    have he2 : ((word.length : ℝ) + 1) * δ = (word.length : ℝ) * δ + δ := by ring
-    rw [he, he2]
-    linarith
-  have hp_mem : p ∈ Metric.ball p (δ₀ - (word.length : ℝ) * δ) := Metric.mem_ball.mpr hdist
-  exact layerComplexJet_bound_of_ball Φ C hball word hδ hp_mem
 
 end Hilbert16.OneRateLayers
 end PastePassageJetBound
@@ -925,55 +752,6 @@ namespace Hilbert16.OneRateLayers
 open Set Filter
 
 /- Proof sketch. Choose `T₀ ≥ 1` with `P * L ^ 6 ≤ Real.exp L` for `L ≥ T₀` (`Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero` or `Real.add_pow_le_pow_mul_pow_of_sq_le_sq`-free route: `Real.pow_div_factorial_le_exp`-style bound `L^7/7! ≤ exp L`, so `T₀ := max 1 (P * 7!)` works). For `L ≥ T₀ ≥ 1` and `s ≤ 4`: `Real.rpow L (s + 1) ≤ L ^ 5` (`Real.rpow_le_rpow_of_exponent_le`, `Real.rpow_natCast`), so `G ≥ exp L / (P L^5) ≥ L ≥ 1`. Take `K₀ := |A| + |c|`: `A + c L ≤ (|A| + |c|) L ≤ K₀ G`. -/
-/-- For a buffer `G ≥ e^L / (P L^{s+1})` with `s ≤ 4`, any `A + c L` is at most `K₀ G` once `L` is large. -/
-private theorem exists_log_absorb (A c P : ℝ) (hP : 0 < P) :
-    ∃ T₀ K₀ : ℝ, 1 ≤ T₀ ∧ 0 ≤ K₀ ∧ ∀ L G s : ℝ, T₀ ≤ L → s ≤ 4 →
-      Real.exp L / (P * Real.rpow L (s + 1)) ≤ G → A + c * L ≤ K₀ * G := by
-  refine ⟨max 1 (P * (Nat.factorial 7 : ℝ)), |A| + |c|, le_max_left _ _, by positivity, ?_⟩
-  intro L G s hL hs hG
-  have hL1 : (1 : ℝ) ≤ L := le_trans (le_max_left _ _) hL
-  have hLP : P * (Nat.factorial 7 : ℝ) ≤ L := le_trans (le_max_right _ _) hL
-  have hL0 : 0 < L := by linarith
-  -- `P * L ^ 6 ≤ exp L` for `L ≥ T₀`, from `L ^ 7 / 7! ≤ exp L`.
-  have hexp : P * L ^ 6 ≤ Real.exp L := by
-    have h1 : L ^ 7 / (Nat.factorial 7 : ℝ) ≤ Real.exp L :=
-      Real.pow_div_factorial_le_exp L hL0.le 7
-    have hF : (0 : ℝ) < (Nat.factorial 7 : ℝ) := by
-      exact_mod_cast Nat.factorial_pos 7
-    have h2 : P * L ^ 6 * (Nat.factorial 7 : ℝ) ≤ L ^ 7 := by
-      calc P * L ^ 6 * (Nat.factorial 7 : ℝ)
-          = (P * (Nat.factorial 7 : ℝ)) * L ^ 6 := by ring
-        _ ≤ L * L ^ 6 := mul_le_mul_of_nonneg_right hLP (by positivity)
-        _ = L ^ 7 := by ring
-    have h3 : P * L ^ 6 ≤ L ^ 7 / (Nat.factorial 7 : ℝ) := (le_div_iff₀ hF).mpr h2
-    exact le_trans h3 h1
-  -- `rpow L (s + 1) ≤ L ^ 5` for `s ≤ 4` and `L ≥ 1`.
-  have hr : Real.rpow L (s + 1) ≤ L ^ 5 := by
-    have h := Real.rpow_le_rpow_of_exponent_le hL1 (show s + 1 ≤ (5 : ℝ) by linarith)
-    have h5 : L ^ (5 : ℝ) = L ^ 5 := by
-      rw [show (5 : ℝ) = ((5 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    exact h.trans_eq h5
-  have hQ : 0 < Real.rpow L (s + 1) := Real.rpow_pos_of_pos hL0 _
-  have hPQ : 0 < P * Real.rpow L (s + 1) := mul_pos hP hQ
-  have hG' : Real.exp L ≤ G * (P * Real.rpow L (s + 1)) :=
-    (div_le_iff₀ hPQ).mp hG
-  have hG0 : 0 ≤ G := le_trans (div_nonneg (Real.exp_pos L).le hPQ.le) hG
-  have hGR : G * (P * Real.rpow L (s + 1)) ≤ G * (P * L ^ 5) :=
-    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hr hP.le) hG0
-  have hPL5 : 0 < P * L ^ 5 := mul_pos hP (pow_pos hL0 5)
-  have hLG : L ≤ G := by
-    refine le_of_mul_le_mul_right ?_ hPL5
-    calc L * (P * L ^ 5) = P * L ^ 6 := by ring
-      _ ≤ Real.exp L := hexp
-      _ ≤ G * (P * Real.rpow L (s + 1)) := hG'
-      _ ≤ G * (P * L ^ 5) := hGR
-  have hA : A ≤ |A| * L :=
-    le_trans (le_abs_self A) (le_mul_of_one_le_right (abs_nonneg A) hL1)
-  have hc' : c * L ≤ |c| * L := mul_le_mul_of_nonneg_right (le_abs_self c) hL0.le
-  have hK : 0 ≤ |A| + |c| := by positivity
-  calc A + c * L ≤ |A| * L + |c| * L := add_le_add hA hc'
-    _ = (|A| + |c|) * L := by ring
-    _ ≤ (|A| + |c|) * G := mul_le_mul_of_nonneg_left hLG hK
 
 end Hilbert16.OneRateLayers
 end PasteLogAbsorb

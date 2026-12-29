@@ -1,39 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputCoordinate
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
 import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.ChargeMonotone
-import Hilbert16.MixedLayers.Pending.CompositionCongr
-import Hilbert16.MixedLayers.Pending.FastFiberEquation
-import Hilbert16.MixedLayers.Pending.FastFiberFactor
-import Hilbert16.MixedLayers.Pending.FiberCompositionCongr
-import Hilbert16.MixedLayers.Pending.ProductCongr
+import Hilbert16.MixedLayers.Weighted.Pending.FastChartUniversalFiberOne
 import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail.UnitCongr
 import Hilbert16.MixedLayers.Weighted.Pending.FastChartUniversalConstant
-import Hilbert16.MixedLayers.Weighted.Pending.FastChartUniversalFiberOne
-import Hilbert16.MixedLayers.Weighted.Pending.FastChartUniversalGraph
-import Hilbert16.MixedLayers.Weighted.Pending.FastChartUniversalInput
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 /-!
 # Endpoint terms of a cutoff chart at low charges
 

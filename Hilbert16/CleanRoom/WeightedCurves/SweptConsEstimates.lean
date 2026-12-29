@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.CutoffCrossLoss
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.WeightedCurves.FiniteSweepColumns
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.WeightedCurves.CarriedSweepColumns
 /-! # Joint cutoff estimates at a swept column
 
 The two original estimates keep their evaluations and thresholds. A
@@ -26,7 +10,6 @@ column safe for both is chosen within the ready interval using the
 short windows of their common sweeps.
 Source: `03-separation.tex:149–205`; `04-calculus.tex:101–127,223–241,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -101,7 +84,5 @@ def OwnEstimates.consSwept (B : OwnEstimates W A L) (D : DifferentiatedPacketBou
     exact inter_subset_right
   · rw [GoodSweeps.sets_append]
     exact inter_subset_left
-
-#print axioms OwnEstimates.consSwept
 
 end Hilbert16.CleanRoom.JointGrowth

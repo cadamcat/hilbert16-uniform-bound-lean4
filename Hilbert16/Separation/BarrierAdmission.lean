@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BranchAvoidance
 /-!
 Fixed-cut barrier admission from positive proxy-logarithm real parts.
@@ -63,6 +58,3 @@ theorem diffContOnCl_proxy_barrier_cut_of_log_re_pos (B : CoupledProxyFamily G)
       (closure_mono inter_subset_left hz) (hpos z hz)
   exact ⟨fun z hz => (hdiff z (subset_closure hz)).differentiableWithinAt,
     fun z hz => (hdiff z hz).continuousAt.continuousWithinAt⟩
-
-#print axioms Hilbert16.Separation.differentiableAt_proxy_barrier_of_log_re_pos_of_mem_closure
-#print axioms Hilbert16.Separation.diffContOnCl_proxy_barrier_cut_of_log_re_pos

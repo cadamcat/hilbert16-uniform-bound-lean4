@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.LogBase
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # End weights of subarcs of logarithmic-power annuli
 -/

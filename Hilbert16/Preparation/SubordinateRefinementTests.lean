@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.CompatibleCoverPartitions
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic refinement subordinate to a finite cover
 

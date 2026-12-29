@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveFreeJoint
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveLimitJoint
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointSource
-import Hilbert16.CleanRoom.Calculus.ScheduledPointFree
-import Hilbert16.CleanRoom.Calculus.ScheduledPointGrowth
 import Hilbert16.CleanRoom.Calculus.ScheduledPointLimits
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledPointFree
 /-! # Uniform estimates on a fixed band at the paid points
 
 A sequence violating a bound at successive numerical levels has
@@ -33,7 +8,6 @@ of the delay from the working cut is independent of the tolerance.
 Source: `03-separation.tex:1335–1354,1409–1427`,
 `04-calculus.tex:46–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -103,8 +77,5 @@ theorem PointComparison.uniformFree (comp : PointComparison c Dc far G Lf)
   intro i z seq η positive
   obtain ⟨ψ, strict, small⟩ := comp.free seq ha cert hmem earliest node
   exact ⟨ψ, strict, small weight η positive⟩
-
-#print axioms PointComparison.uniformOrdinary
-#print axioms PointComparison.uniformFree
 
 end Hilbert16.CleanRoom.Route

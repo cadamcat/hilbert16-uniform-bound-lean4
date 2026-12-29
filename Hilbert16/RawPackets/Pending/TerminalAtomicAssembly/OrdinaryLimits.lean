@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.OrdinaryLimits.AtomRooms
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.OrdinaryLimits.Selection
 /-! # Strict limiting rooms for the actual finite ordinary atom tuples -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Filter Hilbert16.Blueprint

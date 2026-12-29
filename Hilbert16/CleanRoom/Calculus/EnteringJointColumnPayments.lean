@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.EnteringRawPayments
 import Hilbert16.CleanRoom.Calculus.EnteringWindowReply
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.OwningSymbols.ColumnPoints
 /-! # The common price of old column reads
 
 One old joint reply supplies every occurrence at a matched column.
@@ -24,7 +11,6 @@ Source: `03-separation.tex:149–205`;
 `04-calculus.tex:101–127,223–241,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -66,7 +52,5 @@ theorem joint_column_raw_payments (J : OwnEstimates R A L)
     (words e) below (ready e) point (tag e) input
   exact ⟨fun e α asked prior => ((each e).1 α asked prior).mono le_rfl (large e) le_rfl,
     fun e l α asked prior => ((each e).2 l α asked prior).mono le_rfl (large e) le_rfl⟩
-
-#print axioms joint_column_raw_payments
 
 end Hilbert16.CleanRoom.Series

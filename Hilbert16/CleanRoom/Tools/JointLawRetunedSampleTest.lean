@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawRetunedFreePath
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
 import Hilbert16.CleanRoom.Tools.JointLawRetunedNativeGeometry
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The shorter native working anchor on the same initial cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -132,7 +124,5 @@ theorem PacketTest.retuneForShorterBackstep (T : PacketTest F n b R)
   · intro sign j
     exact ⟨inside sign j, (rooms sign j).2.2.2.1, (rooms sign j).2.2.2.2.1,
       (rooms sign j).1, (rooms sign j).2.1⟩
-
-#print axioms PacketTest.retuneForShorterBackstep
 
 end Hilbert16.CleanRoom.JointGrowth

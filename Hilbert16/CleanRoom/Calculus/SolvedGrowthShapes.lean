@@ -1,15 +1,6 @@
 import Mathlib.Data.Finset.Powerset
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ShapeRepEq
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # Finite growth requests kept by one solved answer
 
@@ -19,7 +10,6 @@ answer prepare the bounds of all smaller growth requests before the
 family. Source: `03-separation.tex:91–112`;
 `04-calculus.tex:95–109,288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -127,21 +117,5 @@ theorem labelGrowthAt_of_demands {Tag : Type} {F : FlagSignature m k} {C : Packe
     exact pay.background_raw_growth i sign j α l (asked l sign j α need) w (hw hword) z here ready (background i l sign _ z demand)
   · intro i sign j α l need w hword z here ready demand
     exact pay.background_raw_side i sign j α l (asked l sign j α need) w (hw hword) z here ready (background i l sign _ z demand)
-
-/-- The growth estimate at its chosen threshold restricts along
-inclusion of the occurrences and words. -/
-theorem labelGrowth_of_demands {Tag : Type} {F : FlagSignature m k} {C : PacketCore Tag F n b}
-    {R Q L : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {K : ℝ} (demands : Q.GrowthDemandRefines L)
-    (h : PacketLabelGrowth A E L K) : PacketLabelGrowth A E Q K := by
-  obtain ⟨H, numerical, pay⟩ := h
-  exact ⟨H, numerical, labelGrowthAt_of_demands demands pay⟩
-
-#print axioms growthItems_demands
-#print axioms growthItems_sameShape
-#print axioms growthItems_canonical_demands
-#print axioms finite_growthItems_below
-#print axioms exists_growthOrder_bound
-#print axioms labelGrowth_of_demands
 
 end Hilbert16.CleanRoom.Series

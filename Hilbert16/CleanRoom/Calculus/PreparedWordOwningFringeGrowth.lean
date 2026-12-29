@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.PreparedTailOwningFringeGrowth
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WeakenSame
 /-! # Prepared word symbols at the owning fringe -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16
@@ -83,7 +63,5 @@ theorem Blueprint.LooseEvaluationMap.owningSymbol_germ_bound_on_owning_fringe
   have estimate := bound i sign j α label u word z fringe' target
   rw [lifts, geometry] at estimate
   exact estimate
-
-#print axioms Blueprint.LooseEvaluationMap.owningSymbol_germ_bound_on_owning_fringe
 
 end Hilbert16

@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffLeading
-import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
 /-!
 Later leading children of dependent cutoffs on the owning fringe.
 The finite signed tail is absorbed using one common numerical threshold,

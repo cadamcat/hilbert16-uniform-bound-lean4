@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodePays
-import Hilbert16.CleanRoom.Calculus.NodeServed
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SolvedBandPaid
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedMemberBands
-import Hilbert16.CleanRoom.Calculus.SolvedMemberSteps
-import Hilbert16.CleanRoom.Calculus.WindowAtlasReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFringeReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
 import Hilbert16.CleanRoom.Calculus.WindowSolvedMemberSteps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.PrefixSupport
 /-! # The nodes of the bands of one member at an old answer
 
 The node of one band of a member is paid at an old answer when its demands lie in some old items whose nodes are paid, the labels which
@@ -36,7 +8,6 @@ equations at the zero prefix at budget one, and those of the old transitions of 
 paid where the old members ask their transitions.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,280–306,494–537,889–1004,1009–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -126,8 +97,5 @@ theorem reads_of_asked {X : WindowSheetService G V mark branch J ρ O A (N + 1)}
     exact items _ ho y.1 y.2 B rfl atBand read
 
 end WindowSheetService
-
-#print axioms windowBandPaid_of_items
-#print axioms WindowSheetService.reads_of_asked
 
 end Hilbert16.CleanRoom.Series

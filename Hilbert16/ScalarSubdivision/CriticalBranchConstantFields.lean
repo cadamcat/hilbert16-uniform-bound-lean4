@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.ConstantScaleDominance
-import Hilbert16.ScalarSubdivision.ConstantTaylorBounds
-import Hilbert16.ScalarSubdivision.ConstantTaylorFields
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 import Hilbert16.ScalarSubdivision.CriticalBranchOuterFields
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalBranchRemainders
-import Hilbert16.ScalarSubdivision.OuterMonomialMargins
+import Hilbert16.ScalarSubdivision.ConstantTaylorBounds
+import Hilbert16.ScalarSubdivision.ConstantScaleDominance
 /-! # Uniform constant-dominated fields on full critical branches -/
 
 noncomputable section
@@ -97,25 +86,6 @@ theorem exists_largeRadius_constant_field (C : RegularCriticalBranch P B n θ)
   have hm : 0 ≤ (n + 1 : ℝ) * η := mul_nonneg (by positivity) hη.le
   exact hb.trans_lt (by push_cast at hsmall ⊢; nlinarith)
 
-theorem constant_field_actual (C : RegularCriticalBranch P B n θ)
-    {q : Space (a + 1)} {E : ℂ → ℂ}
-    (hfield : ∀ z, C.translatedExtension q z = (C.coefficient 0 q : ℂ) * (1 + E z))
-    {x : Space (a + 2)} (hx : x ∈ P.region) (hqx : clockBasePoint P x = q) :
-    C.positiveCenterPiece.scalar (fun j => x (Fin.castAdd 2 j))
-        (C.positiveCenterPiece.coordinate x) =
-      C.coefficient 0 q * (1 + (E (C.positiveCenterPiece.coordinate x).2).re) := by
-  have hactual := C.translatedExtension_actual hx
-  rw [hqx, hfield] at hactual
-  have hre := congrArg Complex.re hactual
-  simpa only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
-    sub_zero, Complex.add_re, Complex.one_re] using hre.symm
-
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.largeRadius_constant_attained
-#print axioms RegularCriticalBranch.largeRadius_constant_ne_zero
-#print axioms RegularCriticalBranch.largeRadius_coefficient_weight
-#print axioms RegularCriticalBranch.exists_largeRadius_constant_field
-#print axioms RegularCriticalBranch.constant_field_actual
 
 end Hilbert16.ScalarSubdivision

@@ -1,9 +1,4 @@
 import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.CxDerived
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Vertical control of iterated exponential levels
 

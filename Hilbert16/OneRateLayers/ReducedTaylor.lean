@@ -1,20 +1,10 @@
 import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
-import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
-import Hilbert16.OneRateLayers.Pending.ReducedIndexSum
 import Hilbert16.OneRateLayers.Pending.TripleRemainder
+import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
+import Hilbert16.OneRateLayers.Pending.ReducedIndexSum
 import Hilbert16.OneRateLayers.Pending.TripleVanishCharge
 import Hilbert16.OneRateLayers.Pending.TripleVanishOrder
-import Hilbert16.OneRateLayers.TripleCoefficients
 /-!
 # Taylor expansion of the reduced endpoint family
 

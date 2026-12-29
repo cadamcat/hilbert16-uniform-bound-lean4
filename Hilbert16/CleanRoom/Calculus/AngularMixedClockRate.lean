@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.WeightedCurves.OverlayGoodColumns
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.ClockComparison
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.Pending.FlagScalesInput
+import Hilbert16.CleanRoom.WeightedCurves.OverlayGoodColumns
 /-! # The mixed clock comparison before family controls
 
 The positive coefficient of the selected clock and the bound of its
@@ -24,7 +8,6 @@ enter only in the threshold for primary dominance.
 Source: 08-mixed.tex:111–117,1185–1188; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers.MixedWeightedChart.DefectBoundAux
@@ -147,7 +130,5 @@ theorem source_clock_inputs_fixed (X : MixedWeightedChart word A) (j : Fin m) :
       simp at he
     · intro T hcontrol hrooms sign z hz hready node l hsrc
       exact (hc ⟨node, l, hsrc⟩).elim
-
-#print axioms source_clock_inputs_fixed
 
 end Hilbert16.MixedLayers.MixedWeightedChart.DefectBoundAux

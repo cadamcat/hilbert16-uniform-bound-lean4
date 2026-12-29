@@ -1,26 +1,10 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
 import Hilbert16.CleanRoom.Calculus.ScheduledGapProfile
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # Serving the gap readings on a common model
 
 Intersect the ordinary domain of the fixed transitions with the
@@ -31,7 +15,6 @@ then depend on the selected backstep.
 Source: `03-separation.tex:91–147,191–205`,
 `04-calculus.tex:34–77,223–231,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -102,7 +85,5 @@ theorem UniformFloors.commonGaps (full : D.UniformFloors) (e : Fin v)
   exact ⟨working, fit, ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,
     congrFun angles, subset_rfl, reserve, feasible, covers,
     actual.atProfile (Z := Q.withRoom O) jet taylor subset_rfl⟩
-
-#print axioms UniformFloors.commonGaps
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

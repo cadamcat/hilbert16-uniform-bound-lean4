@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphJoinReferenceLoss
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
 /-! # Changes of the retained scales on a collar
 
 The adjacent backgrounds are exponentially close in the join
@@ -18,7 +9,6 @@ logarithm, including the derivative loss of any fixed cutoff.
 Source: `03-separation.tex:270–294,315–411`,
 `04-calculus.tex:34–77,141–158,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -86,7 +76,5 @@ theorem scaleJump (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A.th
       (G.reference_positive s j j z.re collar.1.1).le (clock.ordered (Fin.le_def.mpr (Nat.le_succ _)))
       (absorb i s j z collar.1 rh)
   exact ⟨log.trans paid, (scale nextLe).trans paid⟩
-
-#print axioms scaleJump
 
 end Hilbert16.CleanRoom.Route

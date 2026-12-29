@@ -1,24 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledRationalIdentity
 import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
 /-! # Exact state derivatives of actual prepared normalized rational fields -/
 
 noncomputable section
@@ -78,8 +60,5 @@ theorem preparedScaledSplit_state_derivative_actual {C : Set (Space (a + 1))}
   dsimp only
   have hfun := funext (preparedScaledSplit_state_actual R hC hopen Q E hx)
   rw [hfun, deriv_const_mul_field]
-
-#print axioms preparedScaledSplit_state_actual
-#print axioms preparedScaledSplit_state_derivative_actual
 
 end Hilbert16.ScalarSubdivision

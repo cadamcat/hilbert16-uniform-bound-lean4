@@ -1,44 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.RawBoundsAssembly
-import Hilbert16.OneRateLayers.Pending.TransitionAbsent
-import Hilbert16.OneRateLayers.Pending.TransitionWindow
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.PlanTaylorOrder
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.ScalarBudget2
-import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
+import Hilbert16.OneRateLayers.Pending.TransitionAbsent
 /-!
 # Transitions at absent labels of a stable jet
 

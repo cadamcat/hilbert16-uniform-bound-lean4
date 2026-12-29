@@ -48,22 +48,4 @@ theorem tendsto_logLoss_mul_pow_nhdsGT (N P : ℕ) (hP : 1 ≤ P) :
           gcongr
       _ = 2 ^ N * (|Real.log x| ^ N * x) := by rw [mul_pow]; ring
 
-/-- Sequence form: a positive width tending to zero absorbs a fixed
-logarithmic loss after multiplication by a positive power. -/
-theorem tendsto_logLoss_mul_pow {r : ℕ → ℝ} (hr : Tendsto r atTop (𝓝 0))
-    (hpos : ∀ q, 0 < r q) (N P : ℕ) (hP : 1 ≤ P) :
-    Tendsto (fun q => (1 + |Real.log (r q)|) ^ N * r q ^ P) atTop (𝓝 0) := by
-  have hr' : Tendsto r atTop (𝓝[>] 0) :=
-    tendsto_nhdsWithin_iff.2 ⟨hr, Eventually.of_forall hpos⟩
-  exact (tendsto_logLoss_mul_pow_nhdsGT N P hP).comp hr'
-
-/-- Eventual smallness of a constant multiple of a logarithmic loss times a
-positive power. -/
-theorem eventually_logLoss_mul_pow_le {r : ℕ → ℝ} (hr : Tendsto r atTop (𝓝 0))
-    (hpos : ∀ q, 0 < r q) (N P : ℕ) (hP : 1 ≤ P) (C ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ q in atTop, C * ((1 + |Real.log (r q)|) ^ N * r q ^ P) ≤ ε := by
-  have h := (tendsto_logLoss_mul_pow hr hpos N P hP).const_mul C
-  rw [mul_zero] at h
-  exact (h.eventually (gt_mem_nhds hε)).mono fun q hq => hq.le
-
 end Hilbert16.EliminationNumerics

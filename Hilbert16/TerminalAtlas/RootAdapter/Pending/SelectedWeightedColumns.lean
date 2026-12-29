@@ -1,32 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.ShrinkChartBounds
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RefinedRoot
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.WeightedCurves.WeightedBoundsAtDetuning
-import Hilbert16.CleanRoom.WeightedCurves.WeightedChartCertificate
-import Hilbert16.CleanRoom.WeightedCurves.WeightedCurveSweeps
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 /-! # The short windows on a selected weighted packet
 
 The selected packet keeps the weighted lattice sweeps of the original
@@ -36,7 +10,6 @@ plan after fitting the ordinary room.
 Source: `03-separation.tex:149–172`; `04-calculus.tex:101–127,223–241`;
 `08-mixed.tex:1138–1225`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -99,8 +72,5 @@ theorem selectedWeightedBoundsWithin {δ : ℝ} (positive : 0 < δ)
     funext fun R => funext fun _ => funext (selectedWeightedSweeps_sets chart Z same trace columns R δ)
   rw [good]
   exact transfer Q.core Q.data.plan trace.core trace.plan
-
-#print axioms selectedWeightedSweeps_sets
-#print axioms selectedWeightedBoundsWithin
 
 end Hilbert16.CleanRoom.Refinement

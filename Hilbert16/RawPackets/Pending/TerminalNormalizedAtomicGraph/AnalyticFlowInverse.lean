@@ -1,8 +1,6 @@
 import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.Flows.LocalAnalyticFlow
 /-! # Analytic left inverses of scalar flow maps -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric

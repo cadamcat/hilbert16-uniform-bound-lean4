@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
 import Hilbert16.FlagSequences.FreeSetResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.HeightDecisions
-import Hilbert16.FlagSequences.InsertionHeights
-import Hilbert16.FlagSequences.LogComparisons
 import Hilbert16.FlagSequences.LogarithmicCuts
 /-!
 # Saturating one selected height block
@@ -86,30 +76,6 @@ theorem controlled_dependent_class {m k n : ℕ} {F : FlagSignature m k}
     · simpa only [E.old_scale, Function.comp_def] using hheight
     · simpa only [E.old_scale, Function.comp_def] using hlower
 
-/-- Resolve one actual old block with selected height comparisons, leaving
-all its free logarithms negligible relative to the retained reference.
-Source: 02-flags.tex:132–156. -/
-theorem resolve_height_block {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (hA : HeightSeparated A.sequence) (reference : Fin m) :
-    ∃ E : ResolvedFreeSet A (heightBlockRoots A.sequence reference)
-      (fun q => A.sequence.scale q reference), HeightSeparated E.flag.sequence ∧
-      ∀ j, j ∈ Set.range E.signature.freeNode →
-        SameHeight E.flag.sequence j (E.oldNode reference) →
-        SmallLog (fun q => E.flag.sequence.scale q j)
-          (fun q => E.flag.sequence.scale q (E.oldNode reference)) := by
-  obtain ⟨E⟩ := resolve_free_set A (fun q => A.sequence.scale q reference)
-    (A.sequence.diverges reference) (heightBlockRoots A.sequence reference)
-    (fun i hi _ => heightBound_of_sameHeight (mem_heightBlockRoots.mp hi))
-  obtain ⟨σ, hσ, hselected⟩ := exists_heightSeparated_subsequence E.flag.sequence
-  let D := E.post_restriction σ hσ
-  refine ⟨D, hselected, ?_⟩
-  intro j hj hclass
-  rcases D.free_origin j hj with ⟨i, hi, houtside, hmap⟩ | hsmall
-  · have hsame : SameHeight A.sequence i reference :=
-      (extension_sameHeight_old_iff D.toFlagExtension hA i reference).mp (hmap.symm ▸ hclass)
-    exact (houtside (mem_heightBlockRoots.mpr hsame)).elim
-  · simpa only [D.old_scale, Function.comp_def] using hsmall
-
 /-- Positive old dependent lower comparisons and the resolved free nodes give
 the exact cut for every dependent/free pair in the block.
 Source: 02-flags.tex:150–156. -/
@@ -150,43 +116,5 @@ structure SaturatedBlockExtension {m k n : ℕ} {F : FlagSignature m k}
     j ∈ Set.range signature.freeNode → SameHeight flag.sequence i (oldNode reference) →
     SameHeight flag.sequence i j → i < j ∧
       SmallLog (fun q => flag.sequence.scale q j) (fun q => flag.sequence.scale q i)
-
-/-- A last original scale in the block supplies the lower comparisons for
-all its old dependent scales. The finite root construction then saturates
-the whole block and retains every old free scale in other blocks.
-Source: 02-flags.tex:132–156. -/
-theorem saturate_one_height_block {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (hA : HeightSeparated A.sequence) (reference : Fin m) :
-    ∃ last : Fin m, SameHeight A.sequence last reference ∧
-      Nonempty (SaturatedBlockExtension A last) := by
-  classical
-  let block := heightBlockRoots A.sequence reference
-  have hnonempty : block.Nonempty := by
-    refine ⟨reference, mem_heightBlockRoots.mpr ?_⟩
-    exact ⟨⟨0, Eventually.of_forall (fun _ => le_rfl)⟩,
-      ⟨0, Eventually.of_forall (fun _ => le_rfl)⟩⟩
-  let last := block.max' hnonempty
-  have hlast : SameHeight A.sequence last reference :=
-    mem_heightBlockRoots.mp (block.max'_mem hnonempty)
-  obtain ⟨E, hselected, hfree⟩ := resolve_height_block A hA last
-  have hold : ∀ i, i ∉ Set.range F.freeNode → SameHeight A.sequence i last →
-      LowerLog (fun q => A.sequence.scale q i) (fun q => A.sequence.scale q last) := by
-    intro i _ hi
-    apply lowerLog_of_index_le A.sequence
-    apply block.le_max' i
-    exact mem_heightBlockRoots.mpr (sameHeight_transitive hi hlast)
-  exact ⟨last, hlast, ⟨{
-    toResolvedFreeSet := E
-    height_selected := hselected
-    block_cut := resolved_height_block_cut hA last E hold hfree }⟩⟩
-
-#print axioms heightBlockRoots
-#print axioms mem_heightBlockRoots
-#print axioms sameHeight_transitive
-#print axioms ResolvedFreeSet.post_restriction
-#print axioms controlled_dependent_class
-#print axioms resolve_height_block
-#print axioms resolved_height_block_cut
-#print axioms saturate_one_height_block
 
 end Hilbert16.FlagSequences

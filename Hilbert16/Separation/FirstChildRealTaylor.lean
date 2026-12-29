@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffFringe
 import Hilbert16.Separation.DerivativeBudget
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceGeometry
 /-!
 The first retained child controls every additional rate factor in a
 dependent Taylor budget. Taking real parts removes the imaginary linear
@@ -169,7 +160,3 @@ theorem exists_band_dependent_first_child_real_error_threshold
   exact hreal.trans (by dsimp only [K] at *; nlinarith only [hquadratic, hlinear])
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.dependent_rate_power_sum_le_first_child
-#print axioms Hilbert16.Separation.abs_band_dependent_log_real_error_le_of_scale_bounds
-#print axioms Hilbert16.Separation.exists_band_dependent_first_child_real_error_threshold

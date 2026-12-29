@@ -1,20 +1,7 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ModifiedTargets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.CommonProduct
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
+import Hilbert16.CleanRoom.PolynomialCore
 /-! # A single ordinary box along every admissible free target sequence -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Target
@@ -87,8 +74,5 @@ theorem restricted_box (cut : PacketRestriction C Q) (P : Space (n+k) → Prop)
   have good := hj (q-N) (by omega)
   change P (A.point (q-N+N)) at good
   rwa [Nat.sub_add_cancel (by omega : N ≤ q)] at good
-
-#print axioms uniform_box
-#print axioms restricted_box
 
 end Hilbert16.CleanRoom.Target

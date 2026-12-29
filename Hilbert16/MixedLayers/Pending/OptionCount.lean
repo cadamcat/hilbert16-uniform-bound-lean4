@@ -1,5 +1,4 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.List.Count
 import Mathlib.Data.Fintype.Basic
 /-!
 # Counting entries of words of optional labels

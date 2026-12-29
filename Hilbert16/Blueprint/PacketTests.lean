@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
 /-!
 # Independent realizations and finite packet tests
 
@@ -138,15 +135,6 @@ theorem SublistClosed.union {α : Type} [DecidableEq α] {D E : Finset (List α)
   rcases Finset.mem_union.mp hw with h | h
   · exact Finset.mem_union_left _ (hD w h v hv)
   · exact Finset.mem_union_right _ (hE w h v hv)
-
-/-- Words read letter by letter through a map stay closed under subwords. -/
-theorem SublistClosed.map_letters {α β : Type} {D : Finset (List α)} (hD : SublistClosed D)
-    (f : α → β) (hf : Function.Injective (List.map f)) :
-    SublistClosed (D.map ⟨List.map f, hf⟩) := by
-  intro w hw v hv
-  obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp hw
-  obtain ⟨u', hu', rfl⟩ := List.sublist_map_iff.mp hv
-  exact Finset.mem_map.mpr ⟨u', hD u hu u' hu', rfl⟩
 
 /-- Preimages of closed word sets under a letter map are closed. -/
 theorem SublistClosed.preimage_letters {α β : Type} {D : Finset (List β)} (hD : SublistClosed D)
@@ -473,35 +461,6 @@ def OrdinaryRoomDrift {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     |z.im| ≤ 1 →
     ‖(test i).ordinary.value z - fun l => ((test i).ordinary.real_reference z.re l : ℂ)‖ ≤
       C * |z.im|
-
-/-- A bound of the positive-order ordinary jets by one modulus on the whole ordinary domain gives
-the window bounds of `ControlledPacketTests.positive_jet_small` with that modulus for every
-window length. Source: 04-calculus.tex:46–57,782–786. -/
-theorem positive_jet_small_of_wholeRay {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {R : PacketRequest m n k b} {ι : Type} {test : ι → PacketTest F n b R} {ω : VanishingModulus}
-    (h : ∀ i j a, 0 < a → a ≤ R.jetOrder → ∀ u : ℝ, (u : ℂ) ∈ (test i).ordinary.domain →
-      ‖realJet a (fun v => ((test i).ordinary.real_reference v j : ℂ)) u‖ ≤ ω.value u) :
-    ∀ (L : ℝ) i j a, 0 < a → a ≤ R.jetOrder → ∀ u : ℝ,
-      (u : ℂ) ∈ (test i).ordinary.domain → (test i).workingAnchor - R.backstep ≤ u →
-        |u - (test i).path.anchor| ≤ L →
-        ‖realJet a (fun v => ((test i).ordinary.real_reference v j : ℂ)) u‖ ≤
-          ((fun _ : ℝ => ω) L).value u :=
-  fun _ i j a ha hM u hu _ _ => h i j a ha hM u hu
-
-/-- A bound of the positive-order ordinary jets by one modulus on the forward range gives the
-window bounds of `ControlledPacketTests.positive_jet_small` with that modulus for every window
-length. Source: 04-calculus.tex:46–57,782–786. -/
-theorem positive_jet_small_of_forwardRay {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {R : PacketRequest m n k b} {ι : Type} {test : ι → PacketTest F n b R} {ω : VanishingModulus}
-    (h : ∀ i j a, 0 < a → a ≤ R.jetOrder → ∀ u : ℝ, (u : ℂ) ∈ (test i).ordinary.domain →
-      (test i).workingAnchor - R.backstep ≤ u →
-        ‖realJet a (fun v => ((test i).ordinary.real_reference v j : ℂ)) u‖ ≤ ω.value u) :
-    ∀ (L : ℝ) i j a, 0 < a → a ≤ R.jetOrder → ∀ u : ℝ,
-      (u : ℂ) ∈ (test i).ordinary.domain → (test i).workingAnchor - R.backstep ≤ u →
-        |u - (test i).path.anchor| ≤ L →
-        ‖realJet a (fun v => ((test i).ordinary.real_reference v j : ℂ)) u‖ ≤
-          ((fun _ : ℝ => ω) L).value u :=
-  fun _ i j a ha hM u hu hf _ => h i j a ha hM u hu hf
 
 /-- Full-forward common controls for one request. Taylor comparisons are uniform on the full
 forward domain, small jets on every fixed window about the anchors, while the later return to a

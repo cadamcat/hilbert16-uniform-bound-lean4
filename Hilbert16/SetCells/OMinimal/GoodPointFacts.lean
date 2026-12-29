@@ -1,9 +1,7 @@
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.OMinimal.FiberEnumeration
 import Hilbert16.SetCells.OMinimal.GoodPoints
-import Hilbert16.SetCells.OMinimal.Statements
 /-!
 # Local behavior of fibers at good points
 

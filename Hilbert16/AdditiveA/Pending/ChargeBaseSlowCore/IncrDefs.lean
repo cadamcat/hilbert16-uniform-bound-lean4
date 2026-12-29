@@ -1,13 +1,5 @@
-import Hilbert16.AdditiveA.ChargeSeries
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.PassageExistence
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Split
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The normalized slow increment at the inner point -/
 
 noncomputable section

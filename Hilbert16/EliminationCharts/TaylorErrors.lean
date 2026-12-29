@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.TaylorDerivatives
 /-!
 # Derivatives of the actual reverse Taylor error
@@ -30,23 +27,6 @@ theorem transverseCenterCLM_apply (slot : Fin D) (x : Space D) :
     transverseCenterCLM slot x = transverseCenter slot x := by
   ext i
   by_cases hi : i = slot <;> simp [transverseCenterCLM, transverseCenter, hi]
-
-/-- Centering loses no radius in the supremum norm. -/
-theorem norm_transverseCenter_le (slot : Fin D) (x : Space D) :
-    ‖transverseCenter slot x‖ ≤ ‖x‖ := by
-  apply (pi_norm_le_iff_of_nonneg (norm_nonneg x)).2
-  intro i
-  by_cases hi : i = slot
-  · subst hi
-    simp [transverseCenter]
-  · simpa [transverseCenter, hi] using norm_le_pi_norm x i
-
-/-- The center's operator norm is at most one. -/
-theorem norm_transverseCenterCLM_le (slot : Fin D) :
-    ‖transverseCenterCLM slot‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro x
-  simpa only [one_mul, transverseCenterCLM_apply] using norm_transverseCenter_le slot x
 
 /-- The center deletes just the transverse component of an independent
 coordinate direction. Source: `05-elimination.tex:270–282,307–312`. -/
@@ -117,14 +97,5 @@ theorem ambientJet_reverseTaylorError (slot i : Fin D) (n : ℕ)
   rw [ambientJet_reverseTaylor hf, ambientJet_transverseCenter slot i hc]
   dsimp only [reverseTaylorError]
   ring
-
-#print axioms transverseCenterCLM_apply
-#print axioms norm_transverseCenter_le
-#print axioms norm_transverseCenterCLM_le
-#print axioms transverseCenterCLM_basis
-#print axioms analyticAt_transverseCenter
-#print axioms ambientJet_transverseCenter
-#print axioms analyticAt_reverseTaylorError
-#print axioms ambientJet_reverseTaylorError
 
 end Hilbert16.EliminationCharts

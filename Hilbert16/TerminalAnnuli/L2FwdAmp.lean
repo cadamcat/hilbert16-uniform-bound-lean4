@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.L2Amp
 import Hilbert16.TerminalAnnuli.L2Bridge
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
+import Hilbert16.TerminalAnnuli.L2Amp
 /-!
 # Forward amplitude bounds from actual profiles
 
@@ -49,7 +44,5 @@ theorem l2_fwd_amp_lt (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
     rw [hDβ]
   rw [eA, eB]
   exact lt_of_lt_of_le hprof hcap
-
-#print axioms l2_fwd_amp_lt
 
 end Hilbert16.TerminalAnnuli

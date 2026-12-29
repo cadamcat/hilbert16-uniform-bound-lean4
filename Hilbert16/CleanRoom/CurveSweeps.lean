@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.CurveColumns
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.SafeColumns.Columns
+import Hilbert16.CleanRoom.CurveColumns
 /-! # Real sweeps along slow real curves and their common safe columns
 
 Finitely many real functions of the real inputs of a chart, each with a lattice (offset and positive period) and an
@@ -29,7 +19,6 @@ the owner's sweeps on a window (`FamilyPoleSweeps.SafeAt`, third clause).
 Source: `02-flags.tex:842–917`; `03-separation.tex:149–172`; `04-calculus.tex:101–127`;
 `08-mixed.tex:579–644,1285–1297`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -138,7 +127,5 @@ theorem CurveSweeps.exists_columns {C : PacketCore Tag F n b} {σ : Type} [Finit
     have h := hsafeV q
     rw [hagree _ v hvI] at h
     simpa only [off, per, Equiv.apply_symm_apply] using h
-
-#print axioms CurveSweeps.exists_columns
 
 end Hilbert16.CleanRoom

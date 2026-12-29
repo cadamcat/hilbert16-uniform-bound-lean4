@@ -1,60 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.CalculatedArrays
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledGraphSlots
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredSlots
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeExtensions
-import Hilbert16.CleanRoom.Calculus.ScheduledOwningEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledRegularMeasured
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRoute
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedSlots
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedRegime
-import Hilbert16.CleanRoom.Calculus.UniformDatumLaw
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.GraphAssembly
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
+import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
+import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
+import Hilbert16.CleanRoom.Calculus.ScheduledRegularMeasured
+import Hilbert16.CleanRoom.Calculus.ScheduledOwningEntry
+import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeInputs
+import Hilbert16.CleanRoom.Calculus.ScheduledNativeExtensions
 /-! # The member data of a regular implicit graph
 
 Use the fitted chart of the stored equations on the selected graph.
@@ -64,7 +18,6 @@ the measured list and depend only on the finite growth shape.
 Source: `03-separation.tex:91–112,132–147,191–205,1211–1255`,
 `04-calculus.tex:34–77,223–241,795–869,927–953,1068–1105`. -/
 
-set_option autoImplicit false
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
 
@@ -116,7 +69,5 @@ theorem ScheduledPreparedEvaluationService.Sourced.solvedMemberData (sources : s
   · refine ⟨laws e, (H.data e).2.2.1, H.measured e, fun R Q shape => ?_⟩
     rw [H.measured e]
     exact H.shape e R Q shape
-
-#print axioms ScheduledPreparedEvaluationService.Sourced.solvedMemberData
 
 end Hilbert16.CleanRoom.Route

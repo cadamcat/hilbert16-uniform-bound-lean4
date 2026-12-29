@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Complex.RealDeriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 # Signed phases below the good contours
 

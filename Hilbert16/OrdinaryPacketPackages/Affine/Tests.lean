@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.OrdinaryPacketPackages.Affine.OrdinaryTaylor
 import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftCompare
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthCompare
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.OrdinaryTaylor
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineOrdinaryDeriv
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineOrdinaryDrift
 /-!
@@ -293,7 +283,5 @@ def pullControlled {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacket
       exact hc
     obtain ⟨start, hstart⟩ := A.individual_return _ (hW.preimage hcont) hb i
     exact ⟨start, fun u hu => hstart u hu⟩
-
-#print axioms pullControlled
 
 end Hilbert16.OrdinaryPacketPackages

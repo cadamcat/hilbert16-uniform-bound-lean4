@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.Pending.PolyCoeffFacts
-import Hilbert16.AdditiveA.Pending.PolyMajorant
 /-! # A non-singular majorant recursion -/
 
 noncomputable section

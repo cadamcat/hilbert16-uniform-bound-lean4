@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ContourBase
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighRemainder
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.TreeMajorant
-import Hilbert16.MixedLayers.Rooms
 /-! # A normal majorant for each grouped high-contour term -/
 
 noncomputable section

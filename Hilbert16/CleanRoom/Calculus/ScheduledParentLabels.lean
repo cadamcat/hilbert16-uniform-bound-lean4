@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # The announced parent labels of a scheduled transition
 
 Both lateral labels of the parent are present before the next
@@ -21,7 +9,6 @@ request already paid for these two labels.
 Source: `03-separation.tex:91–112,142–147,1053–1115`;
 `04-calculus.tex:34–77,223–241,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -63,7 +50,5 @@ theorem ScheduledPrefix.parentLabels {seed parent : P.Answer} {ell : Space m} {p
     refine Finset.mem_union.mpr (Or.inr (Finset.mem_union.mpr (Or.inl ?_)))
     change (sign, PacketLabel.child j (prefixCoefficients ell j) (ell j)) ∈ _
     cases sign <;> simp
-
-#print axioms ScheduledPrefix.parentLabels
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

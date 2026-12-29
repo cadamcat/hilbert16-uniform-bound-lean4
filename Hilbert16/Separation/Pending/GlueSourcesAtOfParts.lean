@@ -1,25 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.TerminalIsolation.CoupledPacket
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
 import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.Pending.StateGlueLocal
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.SeamExtension
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-!
 # Sources of a glued value from its parts, with their constants
 
@@ -1037,4 +1018,3 @@ theorem glueSourcesAt_of_parts {R : PacketRequest m n k b} {T : PacketTest F n b
   exact ⟨Src, hcount_bound, h_within⟩
 
 end Hilbert16.Separation
-

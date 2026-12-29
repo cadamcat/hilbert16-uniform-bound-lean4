@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableOperations
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.DefinableOperations
 /-! # Constant state translations retaining exact physical scalar charts -/
 
 noncomputable section
@@ -69,7 +64,5 @@ theorem stateTranslationPiece_scalar (P : ScalarIdentityPiece A) (center t z : â
     (stateTranslationPiece P center).scalar p (t, z) = P.scalar p (t, z + center) := by
   change P.scalar p ((t, z) + (0, center)) = _
   simp only [Prod.mk_add_mk, add_zero]
-
-#print axioms stateTranslationPiece
 
 end Hilbert16.ScalarSubdivision

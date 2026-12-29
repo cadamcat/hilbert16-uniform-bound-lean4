@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedFrameDatum
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawTrackedLift
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Tracked lifts at the chosen answers
 
 At the answer chosen for a request, whose working request keeps its larger room inside the neighbourhood of the service,
@@ -33,7 +9,6 @@ modulus of the controls, explicit from its working starts, with the consecutive 
 powers at most eight.
 Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–112,1211–1299,1335–1392`; `04-calculus.tex:34–77,695–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -55,7 +30,5 @@ theorem trackedLiftThrough_first (P : OwnAnswers V growth) (S : RoomService V ne
   refine ⟨jets, side, θ, Dfix, θ0, fun W jetW taylorW sideW epsW boxes ι A lift' controls inControls carried marks => ?_⟩
   exact lift W jetW taylorW sideW epsW boxes ι A lift' inControls.inAngularRooms ⟨controls.slow, inControls.slow⟩
     inControls.explicit inControls.floor inControls.buffers carried marks
-
-#print axioms trackedLiftThrough_first
 
 end Hilbert16.CleanRoom.JointGrowth

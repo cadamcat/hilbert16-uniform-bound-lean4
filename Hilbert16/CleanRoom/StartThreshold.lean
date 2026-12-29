@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FactorPlan
 /-! # Original comparison thresholds after a restriction of starting times -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.StartThreshold
@@ -60,7 +54,5 @@ theorem keeps (back : ExpressionsKept B A) :
   obtain ⟨t,ht,eq⟩ := listed e he
   obtain ⟨u,hu,eq'⟩ := back t ht
   exact ⟨u,hu,eq.trans eq'⟩
-
-#print axioms family
 
 end Hilbert16.CleanRoom.StartThreshold

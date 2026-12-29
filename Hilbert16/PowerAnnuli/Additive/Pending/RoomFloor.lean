@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
 /-!
 # A uniform floor over the room data of residual additive specs

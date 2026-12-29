@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.Pending.ConvolutionContour
 /-!
 # Peeling the last gap of an exponential convolution

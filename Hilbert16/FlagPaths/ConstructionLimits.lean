@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.Blocks
 import Hilbert16.FlagPaths.Construction
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
 /-!
 # Good indices eventually, and vanishing cap tunings
 

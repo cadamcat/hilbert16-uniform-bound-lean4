@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.Barrier
-import Hilbert16.ProjectionCount.BlockDerivative
 import Hilbert16.ProjectionCount.ComponentMinima
 import Hilbert16.ProjectionCount.FiberComponentCount
 import Hilbert16.ProjectionCount.LagrangeMultipliers
 import Hilbert16.ProjectionCount.MultiplierExpressions
 import Hilbert16.ProjectionCount.MultiplierTilts
-import Hilbert16.ProjectionCount.RetainedProjection
 /-!
 # Multiplier solutions on equation components
 
@@ -209,9 +206,3 @@ theorem square_equationSlice_component_multiplier {b r n : ℕ}
   linarith
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.parameterSliceMap_isClosedEmbedding
-#print axioms Hilbert16.ProjectionCount.parameterSliceLinearMap_single
-#print axioms Hilbert16.ProjectionCount.fderiv_parameterSlice_single
-#print axioms Hilbert16.ProjectionCount.fderiv_slice_tiltedBarrier_single
-#print axioms Hilbert16.ProjectionCount.square_equationSlice_component_multiplier

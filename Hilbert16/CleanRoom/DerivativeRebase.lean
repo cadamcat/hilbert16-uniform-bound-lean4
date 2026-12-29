@@ -2,45 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.Pending.DerivOutputFit
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneAvailability
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardAnchors
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardFrames
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardSourceClosure
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardSourceRebase
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardStates
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardSuccessors
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.FactorPayment
 /-! # Rebase a derivative family inside its original angular domains -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -230,7 +195,5 @@ theorem derivativeDatum_rebase :
         derivState_room_domain D K (derivative_prepared_words C law i) (derivative_prepared_coverage C law i) (S.history q) sign j,
         cast_test_room_domain _ hRbase sign j, src]
       exact fun _ hz => inside₂ q sign j ((S₂.family.test q).weaken_domain_subset hOv hz)
-
-#print axioms derivativeDatum_rebase
 
 end Hilbert16.CleanRoom.Calculation

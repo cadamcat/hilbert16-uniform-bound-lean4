@@ -2,13 +2,10 @@ import Mathlib.Topology.MetricSpace.Sequences
 import Mathlib.Topology.Algebra.Order.Field
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableFastTimeIdentity
-import Hilbert16.TerminalModels.StableCoordinates
 /-! # Bounded analytic initial segments with small stable output -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

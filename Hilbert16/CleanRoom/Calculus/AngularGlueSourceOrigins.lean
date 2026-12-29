@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.TerminalIsolation.CoupledPacket
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.FamilyCoupling
 import Hilbert16.Separation.Pending.GlueSourcesAtOfParts
-import Hilbert16.Separation.Pending.StateGlueLocal
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # The source of each term of a glued packet
 
 Piece terms are multiplied by weights of modulus at most one. A
@@ -26,7 +8,6 @@ and with the same cost. The seam sources are included unchanged.
 Source: 03-separation.tex:174–205,270–294,379–411.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -387,7 +368,5 @@ theorem glueSourcesAt_of_parts_with_origins {R : PacketRequest m n k b} {T : Pac
     change (Q (j_join_fin j) (hj_join j)).source.mechanism.joinIndex = _
     rw [(Q (j_join_fin j) (hj_join j)).mechanism]
     rfl
-
-#print axioms glueSourcesAt_of_parts_with_origins
 
 end Hilbert16.CleanRoom

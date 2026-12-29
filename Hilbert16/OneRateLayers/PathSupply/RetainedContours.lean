@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.CompatibleContourProofs
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.OneRateLayers.PathSupply.GoodUnique
 import Hilbert16.OneRateLayers.PathSupply.Pending.ContourRestrict
+import Hilbert16.OneRateLayers.PathSupply.GoodUnique
 /-!
 # Contours retaining the good contours of finitely many joins
 

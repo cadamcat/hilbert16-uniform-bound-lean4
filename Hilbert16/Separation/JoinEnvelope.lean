@@ -1,15 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 Common numerical thresholds and double-exponential join-source costs.
 These are the join estimates in §3, lines 769–777 and 1357–1374.
@@ -261,13 +253,3 @@ theorem exists_joinSource_double_exponential_threshold (G : CoupledFamily A E p 
     ((mul_le_mul_of_nonneg_right (G.source_cost i sign q) hpositive).trans hcomp)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.enlargeCoupledFarThreshold
-#print axioms Hilbert16.Separation.eventually_ready_coupledFarThreshold
-#print axioms Hilbert16.Separation.exp_le_referenceLog_of_enlarged_ready
-#print axioms Hilbert16.Separation.exists_exp_half_le_scaled_exp_div_of_polylog
-#print axioms Hilbert16.Separation.spare_cost_le_exp_neg_of_double_exponential
-#print axioms Hilbert16.Separation.coupledSourceEnvelope_of_double_exponential
-#print axioms Hilbert16.Separation.exists_joinCost_reference_threshold
-#print axioms Hilbert16.Separation.exists_joinCost_double_exponential_threshold
-#print axioms Hilbert16.Separation.exists_joinSource_double_exponential_threshold

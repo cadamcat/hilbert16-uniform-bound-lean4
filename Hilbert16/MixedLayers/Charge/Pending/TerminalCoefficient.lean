@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.InnerBox
-import Hilbert16.MixedLayers.Charge.Pending.TerminalLeafBall
-import Hilbert16.MixedLayers.Charge.Plan
 import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Charge.Plan
+import Hilbert16.MixedLayers.Charge.Pending.TerminalLeafBall
 /-! # Terminal coefficients of a charge chart on its plan rooms -/
 
 noncomputable section
@@ -401,7 +376,5 @@ theorem MixedChargeChart.coefficient_eq_leafValue (X : MixedChargeChart G c₀ w
       ((X.jet array).coefficient sign (α.terminalExponent h)).value w =
         X.leafValue (α.terminalExponent h) w :=
   X.coefficient_eq_leafValue_of_requested array harray W sign α h (Or.inl hα) hw
-
-#print axioms MixedChargeChart.coefficient_eq_leafValue_of_requested
 
 end Hilbert16.MixedLayers

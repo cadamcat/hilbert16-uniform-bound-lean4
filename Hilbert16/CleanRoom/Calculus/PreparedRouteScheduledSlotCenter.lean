@@ -1,40 +1,10 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNumericalCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotDirection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotModes
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotTurn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRoom
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNumericalCall
 /-! # The lower numerical call at a chosen direction -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -103,9 +73,6 @@ theorem lower_data (graph : H.endpoint.GraphRecipe) (uncut : H.endpoint.NoCut)
     fun a => nonnegative (C.call.selected a), tends.comp C.call.strict.tendsto_atTop⟩
 
 end Center
-
-#print axioms center
-#print axioms Center.lower_data
 
 end ScheduledDirection
 

@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
-import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawNativeRoomProfiledHistories
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
 /-! # The plans and the first histories of a scalar with answered requests
 
 Each finite request takes an answer, in the ordinary room of the context's plan for its anchors. The context's
@@ -35,7 +7,6 @@ independent anchors, their profiles and their histories then give those of the n
 Source: `02-flags.tex:581–630`; `03-separation.tex:91–112,142–172,1131–1166,1211–1287,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241,717–785`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -181,10 +152,6 @@ def states : PolynomialHistoryStates S.plan growth where
     exact ⟨I.anchors, I.bounds, history, exact⟩
   state_growth h := h.measured
 
-#print axioms replies
-#print axioms anchors
-#print axioms states
-
 end AnsweredSetup
 
 end Hilbert16.CleanRoom.JointGrowth
@@ -220,7 +187,5 @@ theorem PreparedScalarAnswers.answerReplies {chart : FamilyCarrier C}
   intro seed
   obtain ⟨O, family, cuts, grows, far, common, targets, losses⟩ := P.reply (first R) ι B angular carried seed
   exact ⟨O, cuts, O.keepsJoins_of_family_eq family, grows, far, common, targets, losses⟩
-
-#print axioms PreparedScalarAnswers.answerReplies
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

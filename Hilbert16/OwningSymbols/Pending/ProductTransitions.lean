@@ -1,56 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.PairedProductDemand
-import Hilbert16.OwningSymbols.Pending.FactorRequests
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.VerticalPhase
-import Hilbert16.PacketCalculus.AmbientJetBounds
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
+import Hilbert16.OwningSymbols.PairedProductDemand
+import Hilbert16.OwningSymbols.NeedCeiling
 /-!
 # Transitions of product tails
 
@@ -113,20 +66,6 @@ private theorem product_norm_le_exp_logPlusNorm (z : ℂ) :
     ‖z‖ ≤ max 1 ‖z‖ := le_max_right _ _
     _ = Real.exp (Real.log (max 1 ‖z‖)) := (Real.exp_log hpos).symm
     _ = Real.exp (logPlusNorm z) := rfl
-
-private theorem product_castLeaf_label_leaf (ν : Space m)
-    (h : (PacketLabel.leaf m ν).1.val = m) : castLeaf (PacketLabel.leaf m ν) h = ν := by
-  have hlast : (PacketLabel.leaf m ν).1.val = m := by simp [PacketLabel.leaf]
-  calc
-    castLeaf (PacketLabel.leaf m ν) h = castLeaf (PacketLabel.leaf m ν) hlast := by
-      congr 1
-    _ = ν := by
-      funext j
-      change ν (Fin.cast hlast j) = ν j
-      have hj : Fin.cast hlast j = j := by
-        apply Fin.ext
-        rfl
-      rw [hj]
 
 private theorem product_later_child_norm_bound
     {Labels S W : PacketRequest m n k b} {ι : Type}
@@ -505,13 +444,6 @@ private lemma product_liftedFunction_domain_cast
   subst h
   rfl
 
-private lemma product_liftedFunction_value_cast
-    {d : ℕ} {f g : LiftedFunction Tag d} (h : f = g) (r : f.Representative)
-    (x : ComplexSpace d) :
-    g.value (h ▸ r) x = f.value r x := by
-  subst h
-  rfl
-
 private noncomputable def product_liftedFunction_rep_cast
     {d : ℕ} {f g : LiftedFunction Tag d} (h : f = g) (r : f.Representative) :
     g.Representative :=
@@ -598,138 +530,6 @@ private theorem product_root_fiber_sum
       (product_fiber_root_unique hN₁ hN₂ sign q.property)))
   · intro hq
     exact False.elim (hq (Finset.mem_univ _))
-
-private theorem product_nonroot_parent_jet_eq
-    {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    (hN₁ : NormalAtlas p π T₁.atlas) (hN₂ : NormalAtlas p π' T₂.atlas)
-    {S₁ S₂ S : PacketRequest m n k b}
-    (L₁ : ∀ i, TailEvalOn S₁ T₁.atlas (E i))
-    (L₂ : ∀ i, TailEvalOn S₂ T₂.atlas (E i))
-    (Lp : ∀ i, TailEvalOn S (productAtlas hN₁ hN₂) (E i))
-    (hEval : ∀ i, ProductEvalSpec hN₁ hN₂ (L₁ i) (L₂ i) (Lp i))
-    (sign : Bool) (j : Fin m) (α : Space j.val)
-    (hne : (⟨j.castSucc, α⟩ : PacketLabel m) ≠ ⟨p.castSucc, π + π'⟩)
-    (word : List (ComplexDerivativeSlot (n + k))) {i : ι} {z : ℂ}
-    (hz : z ∈ (Lp i).domain sign ⟨j.castSucc, α⟩) :
-    ((Lp i).raw sign ⟨j.castSucc, α⟩).jet word z =
-      ∑ q : RawProductIndex T₁.atlas.coefficientFamily T₂.atlas.coefficientFamily
-          sign j.castSucc α,
-        ((wordSplits word).map fun qp =>
-          ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩).jet qp.1 z *
-            ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩).jet qp.2 z).sum := by
-  classical
-  let A₁ := T₁.atlas.coefficientFamily
-  let A₂ := T₂.atlas.coefficientFamily
-  let Index := RawProductIndex A₁ A₂ sign j.castSucc α
-  have hraw : (productAtlas hN₁ hN₂).raw sign ⟨j.castSucc, α⟩ =
-      liftedRawProduct A₁ A₂ sign j.castSucc α :=
-    (productAtlas_spec hN₁ hN₂).2.2 sign j.castSucc α hne
-  let E₀ := (Lp i).raw sign ⟨j.castSucc, α⟩
-  let E₁ : LiftedEvaluation (liftedRawProduct A₁ A₂ sign j.castSucc α)
-      ((Lp i).domain sign ⟨j.castSucc, α⟩) (A.test i).input := hraw ▸ E₀
-  have hjet : E₁.jet = E₀.jet := by
-    exact product_liftedEvaluation_jet_cast hraw E₀
-  have hlift : E₁.lift = E₀.lift := by
-    exact product_liftedEvaluation_lift_cast hraw E₀
-  obtain ⟨U, r, hU, hzU, htag, hlocal⟩ := E₁.locally_represented z hz
-  have hx : (A.test i).input z ∈ (liftedRawProduct A₁ A₂ sign j.castSucc α).domain r :=
-    (hlocal z ⟨hzU, hz⟩).1
-  have hopen : IsOpen (r.domain) := r.domain_open
-  have hrise : r.lift = E₁.lift := htag
-  let f : Index → ComplexSpace (n + k) → ℂ := fun q y =>
-    (A₁.raw sign ⟨j.castSucc, q.val.1⟩).value (r.left q) y *
-      (A₂.raw sign ⟨j.castSucc, q.val.2⟩).value (r.right q) y
-  have hfSmooth : ∀ q : Index, ContDiffOn ℝ (⊤ : ℕ∞) (f q) r.domain := by
-    intro q
-    exact (((A₁.raw sign ⟨j.castSucc, q.val.1⟩).smooth (r.left q)).mono
-      (fun y hy => (r.mem_domain y).mp hy q |>.1)).mul
-      (((A₂.raw sign ⟨j.castSucc, q.val.2⟩).smooth (r.right q)).mono
-        (fun y hy => (r.mem_domain y).mp hy q |>.2))
-  have hsumJet := Hilbert16.PacketCalculus.complexIndependentJet_finsum
-    (Finset.univ : Finset Index) f r.domain hopen
-    (fun q _ u y hy => Hilbert16.PacketCalculus.smooth_jets_differentiable
-      (f q) r.domain hopen (by
-        dsimp [f]
-        exact (((A₁.raw sign ⟨j.castSucc, q.val.1⟩).smooth (r.left q)).mono
-          (fun x hx => (r.mem_domain x).mp hx q |>.1)).mul
-          (((A₂.raw sign ⟨j.castSucc, q.val.2⟩).smooth (r.right q)).mono
-            (fun x hx => (r.mem_domain x).mp hx q |>.2))) u y hy)
-    word ((A.test i).input z) hx
-  have hmul (q : Index) : complexIndependentJet word (f q) ((A.test i).input z) =
-      ((wordSplits word).map fun qp =>
-        complexIndependentJet qp.1
-            ((A₁.raw sign ⟨j.castSucc, q.val.1⟩).value (r.left q)) ((A.test i).input z) *
-          complexIndependentJet qp.2
-            ((A₂.raw sign ⟨j.castSucc, q.val.2⟩).value (r.right q)) ((A.test i).input z)).sum := by
-    dsimp [f]
-    exact Hilbert16.PacketCalculus.complexIndependentJet_mul_all_explicit word
-      ((A₁.raw sign ⟨j.castSucc, q.val.1⟩).value (r.left q))
-      ((A₂.raw sign ⟨j.castSucc, q.val.2⟩).value (r.right q)) r.domain hopen
-      (fun u y hy => Hilbert16.PacketCalculus.smooth_jets_differentiable _ _ hopen
-        (((A₁.raw sign ⟨j.castSucc, q.val.1⟩).smooth (r.left q)).mono
-          (fun x hx => (r.mem_domain x).mp hx q |>.1)) u y hy)
-      (fun u y hy => Hilbert16.PacketCalculus.smooth_jets_differentiable _ _ hopen
-        (((A₂.raw sign ⟨j.castSucc, q.val.2⟩).smooth (r.right q)).mono
-          (fun x hx => (r.mem_domain x).mp hx q |>.2)) u y hy)
-      ((A.test i).input z) hx
-  have htag₁ (q : Index) :
-      (A₁.raw sign ⟨j.castSucc, q.val.1⟩).tag (r.left q) =
-        ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩).lift := by
-    calc
-      _ = r.lift := r.left_lift q
-      _ = E₁.lift := hrise
-      _ = E₀.lift := hlift
-      _ = (E i).lift sign j := (Lp i).lift sign j α
-      _ = ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩).lift :=
-        ((L₁ i).lift sign j q.val.1).symm
-  have htag₂ (q : Index) :
-      (A₂.raw sign ⟨j.castSucc, q.val.2⟩).tag (r.right q) =
-        ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩).lift := by
-    calc
-      _ = r.lift := r.right_lift q
-      _ = E₁.lift := hrise
-      _ = E₀.lift := hlift
-      _ = (E i).lift sign j := (Lp i).lift sign j α
-      _ = ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩).lift :=
-        ((L₂ i).lift sign j q.val.2).symm
-  have hjet₁ (q : Index) (u : List (ComplexDerivativeSlot (n + k))) :
-      complexIndependentJet u
-          ((A₁.raw sign ⟨j.castSucc, q.val.1⟩).value (r.left q)) ((A.test i).input z) =
-        ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩).jet u z := by
-    have hfac := (hEval i).2.1 sign j.castSucc α hne z hz q.val q.property
-    let leftAt : RepresentativeAt (A₁.raw sign ⟨j.castSucc, q.val.1⟩)
-        ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩).lift ((A.test i).input z) :=
-      ⟨r.left q, (r.mem_domain ((A.test i).input z)).mp hx q |>.1, htag₁ q⟩
-    exact (Hilbert16.PacketCalculus.evaluation_jet_at_representative
-      ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩) hfac.1 leftAt u).symm
-  have hjet₂ (q : Index) (u : List (ComplexDerivativeSlot (n + k))) :
-      complexIndependentJet u
-          ((A₂.raw sign ⟨j.castSucc, q.val.2⟩).value (r.right q)) ((A.test i).input z) =
-        ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩).jet u z := by
-    have hfac := (hEval i).2.1 sign j.castSucc α hne z hz q.val q.property
-    let rightAt : RepresentativeAt (A₂.raw sign ⟨j.castSucc, q.val.2⟩)
-        ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩).lift ((A.test i).input z) :=
-      ⟨r.right q, (r.mem_domain ((A.test i).input z)).mp hx q |>.2, htag₂ q⟩
-    exact (Hilbert16.PacketCalculus.evaluation_jet_at_representative
-      ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩) hfac.2 rightAt u).symm
-  have hparent : E₀.jet word z =
-      ∑ q : Index, ((wordSplits word).map fun qp =>
-        ((L₁ i).raw sign ⟨j.castSucc, q.val.1⟩).jet qp.1 z *
-          ((L₂ i).raw sign ⟨j.castSucc, q.val.2⟩).jet qp.2 z).sum := by
-    rw [← hjet]
-    rw [(hlocal z ⟨hzU, hz⟩).2 word]
-    change complexIndependentJet word (r.value) ((A.test i).input z) = _
-    have hident : r.value = fun y => ∑ q : Index, f q y := rfl
-    rw [hident, hsumJet]
-    apply Finset.sum_congr rfl
-    intro q _
-    rw [hmul q]
-    apply congrArg List.sum
-    apply List.map_congr_left
-    intro qp _
-    rw [hjet₁ q qp.1, hjet₂ q qp.2]
-  exact hparent
 
 private theorem product_factor_transition_parent_expansion
     {R : PacketRequest m n k b} {W : PacketRequest m n k b} {ι : Type}
@@ -4969,41 +4769,6 @@ theorem pairedProductTransitions_backstep (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ 
             mul_le_mul_of_nonneg_left hdecay hKtotal_nonneg
     }, rfl⟩
 
-/-- Project the transition estimate for the fixed finite request.
-Source: 04-calculus.tex:245–313. -/
-theorem pairedProductTransitions_with_canonical_exists (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l) :
-    ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (hR : PrefixTailRequest p (π + π') R)
-        {W : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-        (B : DifferentiatedPacketBounds A E)
-        (L₁ : ∀ a, TailEvalOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R))
-          T₁.atlas (E a))
-        (L₂ : ∀ a, TailEvalOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R))
-          T₂.atlas (E a))
-        (Lp : ∀ a, TailEvalOn (tailRequested p (π + π') R) (productAtlas hN₁ hN₂) (E a)),
-        (∀ a, ProductEvalSpec hN₁ hN₂ (L₁ a) (L₂ a) (Lp a)) →
-        ProductFactorTransitionsOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A E L₁ →
-        ProductFactorTransitionsOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A E L₂ →
-        ∀ K : ℝ,
-          TailLabelGrowth (factorRequest T₁.atlas T₂.atlas true R)
-            (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A L₁
-            (T₁.growth (factorRequest T₁.atlas T₂.atlas true R) K) →
-          TailLabelGrowth (factorRequest T₁.atlas T₂.atlas false R)
-            (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A L₂
-            (T₂.growth (factorRequest T₁.atlas T₂.atlas false R) K) →
-          need R K ≤ R.minimumSideWeight →
-          (pairedProductLeafDemand T₁ T₂ hN₁ hN₂ R hR).Refines W →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (tailRequested p (π + π') R).transitions,
-              { tr : TailTransitionOn (tailRequested p (π + π') R)
-                  (productAtlas hN₁ hN₂) A E Lp t H K' //
-                tr.truncation = sourcePrefixTruncation (productAtlas hN₁ hN₂).tree
-                  t.sign t.band t.prefixValues t.budget }) := by
-  obtain ⟨need, raised, _, -, transitions⟩ := pairedProductTransitions_backstep (C := C) T₁ T₂ hN₁ hN₂ hπ hπ'
-  exact ⟨need, raised, transitions⟩
-
 end
 
 section
@@ -5065,41 +4830,6 @@ theorem productTransitions_canonical_backstep (hπ : ∀ l, 0 ≤ π l) (hπ' : 
       ⟨right.threshold, right.threshold_expressions, right.coverage⟩⟩
     K hGrowth₁ hGrowth₂ hside hW
 
-/-- Project the transition estimate for the fixed finite request.
-Source: 04-calculus.tex:245–313. -/
-theorem productTransitions_with_canonical_exists (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l) :
-    ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (hR : PrefixTailRequest p (π + π') R)
-        {W : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-        (B : DifferentiatedPacketBounds A E)
-        (L₁ : ∀ a, TailEvalOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R))
-          T₁.atlas (E a))
-        (L₂ : ∀ a, TailEvalOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R))
-          T₂.atlas (E a))
-        (Lp : ∀ a, TailEvalOn (tailRequested p (π + π') R) (productAtlas hN₁ hN₂) (E a)),
-        (∀ a, ProductEvalSpec hN₁ hN₂ (L₁ a) (L₂ a) (Lp a)) →
-        TailBoundsOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A E B L₁ →
-        TailBoundsOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A E B L₂ →
-        ∀ K : ℝ, PacketLabelGrowth A E (productLeafDemand T₁ T₂ hN₁ hN₂ R hR) K →
-          TailLabelGrowth (factorRequest T₁.atlas T₂.atlas true R)
-            (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A L₁
-            (T₁.growth (factorRequest T₁.atlas T₂.atlas true R) K) →
-          TailLabelGrowth (factorRequest T₁.atlas T₂.atlas false R)
-            (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A L₂
-            (T₂.growth (factorRequest T₁.atlas T₂.atlas false R) K) →
-          need R K ≤ R.minimumSideWeight →
-          (productLeafDemand T₁ T₂ hN₁ hN₂ R hR).Refines W →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (tailRequested p (π + π') R).transitions,
-              { tr : TailTransitionOn (tailRequested p (π + π') R)
-                  (productAtlas hN₁ hN₂) A E Lp t H K' //
-                tr.truncation = sourcePrefixTruncation (productAtlas hN₁ hN₂).tree
-                  t.sign t.band t.prefixValues t.budget }) := by
-  obtain ⟨need, raised, _, -, transitions⟩ := productTransitions_canonical_backstep T₁ T₂ hN₁ hN₂ hπ hπ'
-  exact ⟨need, raised, transitions⟩
-
 /-- The product transition estimate obtained by forgetting only its stored
 canonical truncation identity. Source: 04-calculus.tex:280–313. -/
 theorem productTransitions_backstep (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l) :
@@ -5138,38 +4868,6 @@ theorem productTransitions_backstep (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 �
   obtain ⟨H, hH, K', ⟨tr⟩⟩ := supply R hR A E B L₁ L₂ Lp hEval
     TB₁ TB₂ K hK hG₁ hG₂ hside hW
   exact ⟨H, hH, K', ⟨fun t ht => (tr t ht).val⟩⟩
-
-/-- Project the transition estimate for the fixed finite request.
-Source: 04-calculus.tex:245–313. -/
-theorem productTransitions_exists (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l) :
-    ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (hR : PrefixTailRequest p (π + π') R)
-        {W : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-        (B : DifferentiatedPacketBounds A E)
-        (L₁ : ∀ a, TailEvalOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R))
-          T₁.atlas (E a))
-        (L₂ : ∀ a, TailEvalOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R))
-          T₂.atlas (E a))
-        (Lp : ∀ a, TailEvalOn (tailRequested p (π + π') R) (productAtlas hN₁ hN₂) (E a)),
-        (∀ a, ProductEvalSpec hN₁ hN₂ (L₁ a) (L₂ a) (Lp a)) →
-        TailBoundsOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A E B L₁ →
-        TailBoundsOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A E B L₂ →
-        ∀ K : ℝ, PacketLabelGrowth A E (productLeafDemand T₁ T₂ hN₁ hN₂ R hR) K →
-          TailLabelGrowth (factorRequest T₁.atlas T₂.atlas true R)
-            (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A L₁
-            (T₁.growth (factorRequest T₁.atlas T₂.atlas true R) K) →
-          TailLabelGrowth (factorRequest T₁.atlas T₂.atlas false R)
-            (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A L₂
-            (T₂.growth (factorRequest T₁.atlas T₂.atlas false R) K) →
-          need R K ≤ R.minimumSideWeight →
-          (productLeafDemand T₁ T₂ hN₁ hN₂ R hR).Refines W →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (tailRequested p (π + π') R).transitions,
-              TailTransitionOn (tailRequested p (π + π') R) (productAtlas hN₁ hN₂) A E Lp t H K') := by
-  obtain ⟨need, raised, _, -, transitions⟩ := productTransitions_backstep T₁ T₂ hN₁ hN₂ hπ hπ'
-  exact ⟨need, raised, transitions⟩
 
 end
 

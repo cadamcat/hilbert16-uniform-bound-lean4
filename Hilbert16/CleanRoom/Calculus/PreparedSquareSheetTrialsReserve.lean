@@ -1,39 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.EnteringPreparedTargets
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
-import Hilbert16.CleanRoom.Calculus.PreparedServedTargetsReserve
+import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.CleanRoom.Calculus.SheetWindowTargets
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedServedTargetsReserve
 /-! # The prepared ordinary trials through a square's Taylor ball
 
 One served family reads every target in the prescribed ball over
@@ -44,7 +12,6 @@ Source: `03-separation.tex:91–147`;
 `04-calculus.tex:34–77,795–855,889–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -153,77 +120,5 @@ theorem exists_reserved_square_sheetTrials_onRoom (anchors : PacketRegimeWitness
     exact ⟨e, by simpa only [Function.comp_apply, he] using member,
       (places e).1.trans (by simpa only [he] using side), (places e).2.1.trans (by simpa only [he] using band),
       (places e).2.2.trans (by simpa only [he] using point), hit.trans atInput.symm⟩
-
-/-- First fix the identifying order. For every admitted family and
-each finite Taylor error bound, the prepared targets give one served
-ordinary family, with a trial at each of the marked inputs of the
-square below the side. -/
-theorem exists_reserved_square_sheetTrials (anchors : PacketRegimeWitness C₀)
-    (room₀ : CoreRoom X.square) (branch : RealOrdinaryBranch room₀.problem)
-    (branchJets : X.square.BranchTestJetsIn room₀ branch (J + 2) U jets₂ ρ₀)
-    (shape : LeftSlack.BlockShape F) (orders : order ≤ J) (step0 : 0 ≤ step)
-    {oldReserve : ℝ} (old0 : 0 ≤ oldReserve) (enough : step + oldReserve + 4 ≤ reserve) (less : inner < V.power) (radius0 : 0 < radius) :
-    ∃ demand : ℕ, demand = max jets₂ (J + 2) ∧ ∀ {O : PacketRequest m (n + q) k (Fin.append b u)} {side lead sideFloor : ℝ},
-      (fitBack : O.Refines ((O.raiseSideWeight sideFloor).withBackstep (O.backstep + oldReserve) (le_add_of_nonneg_right old0))) →
-      WindowServesRoomsAt V.chart V.mark order V.power near depth jets
-        ((O.raiseSideWeight sideFloor).withBackstep (O.backstep + oldReserve) (le_add_of_nonneg_right old0)) side lead → lead ≤ step →
-      ball (Blueprint.complexify (Fin.append b u)) radius ⊆
-        ((room ∩ near) ∩ (O.ordinary.larger ∩ ball (Blueprint.complexify (Fin.append b u)) ρ)) ∩
-          {z : ComplexSpace (n + q) | (fun j => (z j).re) ∈ V.chart.ordinaryDomain} →
-      ∀ {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b R ι)
-      (D : PreparedReferenceData A reserve nonnegative),
-      demand ≤ R.jetOrder → demand ≤ R.taylorOrder → jets ≤ R.jetOrder → jets ≤ R.taylorOrder →
-      side ≤ R.minimumSideWeight → (∀ j, 4 * R.maximumJoinEpsilon j ≤ O.maximumJoinEpsilon j) →
-      R.backstep ≤ O.backstep → D.reference.InAngularRooms →
-      (∀ i, (D.reference.test i).geometry.sidePower ≤ inner) →
-      (∀ i, (A.test i).path = (D.reference.test i).path) →
-      (∀ i sign p t,
-        ((A.test i).geometry.room sign p).good t - ((A.test i).geometry.room sign p).collarWidth t =
-        ((D.reference.test i).geometry.room sign p).good t - ((D.reference.test i).geometry.room sign p).collarWidth t) →
-      (∀ i, TunedFreeRules (A.test i).path) → Nonempty (OrdinaryTaylorControl A R.taylorOrder) →
-      ∀ H₀ : RateThreshold m, CommonFar A H₀ →
-      ∀ C : ℝ, 0 ≤ C →
-      ∃ (H : RateThreshold m) (ν : Type) (member : ν → ι) (Y : WindowFrameTrials V.chart room order (A.reindex member))
-        (S : WindowFrameServing V.chart V.mark V.power O Y)
-        (Z : WindowFrameTrials V.chart room order (D.reference.reindex member))
-        (long : WindowFrameServing V.chart V.mark V.power
-          ((O.raiseSideWeight sideFloor).withBackstep (O.backstep + oldReserve) (le_add_of_nonneg_right old0)) Z),
-        CommonFar A H ∧ FloorAfterStarts long.actual ∧ S.actual = long.actual.weaken fitBack rfl ∧
-        (∀ a, Z.sign a = Y.sign a ∧ Z.band a = Y.band a ∧ Z.point a = Y.point a ∧ Z.input a = Y.input a) ∧
-        Z.box ⊆ ball (Blueprint.complexify (Fin.append b u)) radius ∧
-        (∀ a, (long.actual.test a).geometry.commonStart = (S.actual.test a).geometry.commonStart - oldReserve) ∧
-        Y.box ⊆ ball (Blueprint.complexify (Fin.append b u)) ρ ∧
-        (∀ a, Y.point a ∈ usablePacketBand (A.test (member a)) (Y.sign a) (Y.band a) ∧
-          0 < signedHeight (Y.sign a) (Y.point a) ∧ H₀.Ready (A.test (member a)).path (Y.point a).re) ∧
-        (∀ a, Y.tests.reference a (Y.point a).re =
-          Fin.append ((A.test (member a)).ordinary.real_reference (Y.point a).re)
-            (branch.value (packetRealSourcePath (A.test (member a)) (Y.point a).re))) ∧
-        ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z → H.Ready (A.test i).path z.re →
-          BranchColumn V.chart room₀ branch U (A.test i) z.re →
-          Blueprint.complexify (Fin.append ((A.test i).ordinary.real_reference z.re) (branch.value (packetRealSourcePath (A.test i) z.re))) ∈
-            ball (Blueprint.complexify (Fin.append b u)) (radius / 3) →
-          ∀ v : ComplexSpace q, ‖v - branchTaylor branch.value (A.test i) (J + 2) z‖ ≤ C * |z.im| ^ (J + 3) →
-            ∃ a, member a = i ∧ Y.sign a = sign ∧ Y.band a = j ∧ Y.point a = z ∧
-              Y.input a = ordinaryGraphInput ((A.test i).input z) v := by
-  have small : 0 < radius / 3 := by linarith
-  let probe := concentricRoom (Fin.append b u) small
-  have boxed : closure probe.larger ⊆ closedBall (Blueprint.complexify (Fin.append b u)) (2 * (radius / 3)) :=
-    closure_ball_subset_closedBall
-  have inside : closure probe.larger ⊆ ball (Blueprint.complexify (Fin.append b u)) radius :=
-    boxed.trans (closedBall_subset_ball (by linarith))
-  obtain ⟨demand, fixed, choose⟩ := exists_reserved_square_sheetTrials_onRoom
-    (room := room) (near := near) (depth := depth) (jets := jets) (ρ := ρ) (nonnegative := nonnegative)
-    anchors room₀ branch branchJets shape orders step0 old0 enough less probe
-  refine ⟨demand, fixed, ?_⟩
-  intro O side lead sideFloor fitBack service stepLead fit R ι A D orderJ orderT jet taylor weight joins backstep
-    angular powers paths edge tuned control H₀ c₀ C C0
-  obtain ⟨H, ν, member, Y, served, Z, long, common, floor, cut, same, longBox, starts, box, trialAt, column, covers⟩ :=
-    choose fitBack service stepLead (inside.trans fit) A D orderJ orderT jet taylor weight joins backstep
-      angular powers paths edge tuned control H₀ c₀ C C0
-  exact ⟨H, ν, member, Y, served, Z, long, common, floor, cut, same, longBox.trans inside, starts,
-    box, trialAt, column, covers⟩
-
-#print axioms exists_reserved_square_sheetTrials_onRoom
-#print axioms exists_reserved_square_sheetTrials
 
 end Hilbert16.CleanRoom

@@ -1,12 +1,9 @@
-import Hilbert16.OneRateLayers.LayerPresentationDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
 /-! # The retained slots in a one-rate presentation
 
 The clock, leading product and inverse-clock slots keep their numbers.
 The ratio slot of an old node is sent to the ratio slot of its image.
 Source: `04-calculus.tex:1107–1124`, `07-regular.tex:433–459`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.OneRateLayers
 
@@ -98,15 +95,5 @@ theorem oneRateSlot_cases (t : Fin (m + 3)) :
 theorem oneRateSlot_cases_stable (t : Fin (m + 3)) :
     t = 0 ∨ t = 1 ∨ t = 2 ∨ ∃ i : Fin m, t = stableRatioIndex i :=
   oneRateSlot_cases t
-
-#print axioms oneRateRetainedSlots
-#print axioms oneRateRetainedSlots_of_lt
-#print axioms oneRateRetainedSlots_zero
-#print axioms oneRateRetainedSlots_one
-#print axioms oneRateRetainedSlots_two
-#print axioms oneRateRetainedSlots_layerRatioIndex
-#print axioms oneRateRetainedSlots_stableRatioIndex
-#print axioms oneRateSlot_cases
-#print axioms oneRateSlot_cases_stable
 
 end Hilbert16.OneRateLayers

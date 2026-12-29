@@ -1,18 +1,5 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinableComplexProductsGoal
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
 import Hilbert16.ScalarSubdivision.StratifiedPoleBands
 import Hilbert16.ScalarSubdivision.TranslatedPoleProducts
 /-! # Finite denominator prefactors retained before joint preparation -/
@@ -144,20 +131,6 @@ theorem preparedPoleBandWithPrefactors_of_products {m : ℕ}
   preparedPoleBand f F j i _
     (poleBandRetainedData_definable_of_products hProducts F j i earlier hearlier)
 
-theorem poleBandPrefactor_definable
-    (F : RegularPolynomialFactorizations g) (j : OpenPoleBand F)
-    (i : Fin (poleBandCenterCount F j) × Bool) (large : Fin (F.degree j.val) → Bool) :
-    GloballySubanalyticOn (F.base j.val) (fun v => (poleBandPrefactor F j i large v).re) :=
-  poleBandPrefactor_definable_of_products definable_complex_products F j i large
-
-theorem poleBandRetainedData_definable {m : ℕ}
-    (F : RegularPolynomialFactorizations g) (j : OpenPoleBand F)
-    (i : Fin (poleBandCenterCount F j) × Bool) (earlier : Fin m → Space (a + 1) → ℝ)
-    (hearlier : ∀ k, GloballySubanalyticOn (F.base j.val) (earlier k))
-    (k : Fin (poleBandPrefactorCount F j + (1 + m))) :
-    GloballySubanalyticOn (F.base j.val) (poleBandRetainedData F j i earlier k) :=
-  poleBandRetainedData_definable_of_products definable_complex_products F j i earlier hearlier k
-
 theorem preparedPoleBandWithPrefactors {m : ℕ}
     (f : MvPolynomial (Fin (a + 1 + 1)) ℝ)
     (F : RegularPolynomialFactorizations g) (j : OpenPoleBand F)
@@ -165,12 +138,5 @@ theorem preparedPoleBandWithPrefactors {m : ℕ}
     (hearlier : ∀ k, GloballySubanalyticOn (F.base j.val) (earlier k)) :
     Nonempty (PreparedPoleBand f F j i (poleBandRetainedData F j i earlier)) :=
   preparedPoleBandWithPrefactors_of_products definable_complex_products f F j i earlier hearlier
-
-#print axioms poleBandPrefactor_definable_of_products
-#print axioms poleBandRetainedData_denominator
-#print axioms preparedPoleBandWithPrefactors_of_products
-#print axioms poleBandPrefactor_definable
-#print axioms poleBandRetainedData_definable
-#print axioms preparedPoleBandWithPrefactors
 
 end Hilbert16.ScalarSubdivision

@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalJoinClock
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.InnerCollarDefects
-import Hilbert16.Separation.InnerProxyControl
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.Pending.InnerProxiesExist
-import Hilbert16.Separation.SourceGeometry
+import Hilbert16.CleanRoom.Calculus.TerminalJoinClock
+import Hilbert16.Separation.InnerProxyControl
 /-! # Clock bounds in the inner comparison estimates
 
 The growth and join comparisons at intermediate bands use the reference
@@ -341,8 +324,5 @@ theorem exists_inward_cutoff_cost_threshold_inputs_clockWithin (G : CoupledFamil
     have hproduct := (Real.exp_pos (2 * f)).trans_le hbaseline
     exact ((mul_pos_iff_of_pos_left hc).mp hproduct).le
   exact hbaseline.trans ((mul_le_mul_of_nonneg_right hcomparison hbasenonneg).trans hcost)
-
-#print axioms exists_adjacent_logarithm_decay_at_clockWithin
-#print axioms exists_inward_cutoff_cost_threshold_inputs_clockWithin
 
 end Hilbert16.CleanRoom

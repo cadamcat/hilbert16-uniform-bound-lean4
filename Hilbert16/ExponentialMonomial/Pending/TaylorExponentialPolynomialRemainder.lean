@@ -1,13 +1,6 @@
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateValue
-import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialPolynomialCoefficients
 import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialPolynomialValue
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueTruncate
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorPolynomialSeries
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.ExponentialTranslation
+import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialPolynomialCoefficients
+import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateValue
 /-! # The exact discarded polynomial after a larger Taylor order -/
 
 noncomputable section

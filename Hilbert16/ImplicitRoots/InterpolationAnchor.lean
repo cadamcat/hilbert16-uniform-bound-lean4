@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
 import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationJets
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
 /-!
 # Jets of the interpolant at its anchor
 
@@ -41,16 +31,6 @@ theorem iRef_eq_centered (D : OrdinaryInterpolationDatum Q) (c c₀ : ℝ) (coef
     (ev od : Space n) (j : Fin n) :
     (fun t => iRef D c c₀ coeff ev od t j) =
       fun t => iCentered D c c₀ coeff ev od j (t - D.anchor) := rfl
-
-theorem iCentered_contDiff (D : OrdinaryInterpolationDatum Q) (c c₀ : ℝ) (coeff : ℕ → Space n)
-    (ev od : Space n) (j : Fin n) : ContDiff ℝ ⊤ (iCentered D c c₀ coeff ev od j) := by
-  unfold iCentered
-  refine (((contDiff_const.add ((bumpR_contDiff c₀).mul contDiff_const)).add ?_).add
-    (contDiff_const.mul (basisR_contDiff c c₀ _))).add (contDiff_const.mul (basisR_contDiff c c₀ _))
-  refine ContDiff.sum fun a _ => ?_
-  split_ifs
-  · exact contDiff_const
-  · exact contDiff_const.mul (basisR_contDiff c c₀ a)
 
 theorem iteratedDeriv_iCentered (D : OrdinaryInterpolationDatum Q) (c c₀ : ℝ)
     (coeff : ℕ → Space n) (ev od : Space n) (j : Fin n) {k : ℕ} (hk : k ≠ 0) (w : ℝ) :

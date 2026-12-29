@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LayerCoordinates
 import Hilbert16.TerminalAnnuli.LayerDomain
 import Hilbert16.TerminalAnnuli.MixedField
 /-!
@@ -217,10 +214,5 @@ theorem layerField_analytic (hpSlackS : pSlack < S.base.parameterRadius) :
       (f := fun w : LayerPoint S × ℝ × ℝ => layerArgs S w.1 w.2.1 w.2.2) hG hargs))
 
 end LayerStateDomain
-
-#print axioms layerProfiles_norm_le
-#print axioms layerStateDomain_open
-#print axioms layerArgs_mem
-#print axioms layerField_analytic
 
 end Hilbert16.TerminalAnnuli

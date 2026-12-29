@@ -1,27 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.RoomCut
-import Hilbert16.Retest.FormalArray
 /-! # Open floors for derivative demands -/
 
 noncomputable section

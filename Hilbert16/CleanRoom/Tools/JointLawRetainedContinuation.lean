@@ -1,33 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawNativeSampleInput
-import Hilbert16.CleanRoom.Tools.JointLawSampleOccurrence
-import Hilbert16.CleanRoom.Tools.JointLawSampleOnExistingHistory
+import Hilbert16.CleanRoom.Store
 import Hilbert16.CleanRoom.Tools.JointLawSupplyWithExistingHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawNativeSampleInput
 /-! # Complex continuations at the marks of the free paths
 
 The interpolation of an admitted family is made in the fixed angular rooms of one finite request. The new tests are
 evaluated at the marks of their free paths.
 Source: `03-separation.tex:78–112,1211–1218`; `04-calculus.tex:46–52,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -147,8 +127,5 @@ theorem ExistingSampleHistories.accepted_lifts {R Q : PacketRequest m n k b}
       rw [values i] at original
       exact (affine i d M original).2
   exact ⟨L, req, rooms.selected_angular L.request ι L.family admitted (fun i => (L.evaluation i).flag), Or.inr again, kept, zero, affine⟩
-
-#print axioms NativeSampleInput.marked_lifts
-#print axioms ExistingSampleHistories.accepted_lifts
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,34 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRoot
 import Hilbert16.CleanRoom.Calculus.SweptListRule
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawRateBounds
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Source precision on the short columns of a list rule -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -105,8 +82,5 @@ theorem ListRule.shortSourceFloor_extend (rule : ListRule V Y G Z g) (S : ListAn
         exact ⟨B, fun e => ⟨source e, (B.bounds e).joinPrecision_positive.le⟩, short⟩)
       seed lifts _ (fun e => rule.cuts_chosen S a.inner (a.items (index e)) (place (index e)) _ _ _) δ hδ
   exact ⟨namedEstimates J, fun e => (lower (index e)).trans (paid e).1, within.of_rates⟩
-
-#print axioms ListReplyWithinAt.of_rates
-#print axioms ListRule.shortSourceFloor_extend
 
 end Hilbert16.CleanRoom.JointGrowth

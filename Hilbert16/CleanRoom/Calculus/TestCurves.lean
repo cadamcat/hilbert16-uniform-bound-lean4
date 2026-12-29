@@ -1,46 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.BroadTaylorFit
-import Hilbert16.CleanRoom.Calculus.CentreComparison
-import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.LogBranchJets
-import Hilbert16.CleanRoom.Calculus.PathRoots
-import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedNativeLineJets
-import Hilbert16.CleanRoom.Calculus.RealBackstep
 import Hilbert16.CleanRoom.Calculus.RecordedSheets
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TaylorProducts
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.TrialRealColumn
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
+import Hilbert16.CleanRoom.Calculus.BranchScheme
 /-! # The far curves of the tests of a family
 
 The ordinary reference of a test and the real free logarithms of its path form a curve over the far region.
@@ -49,7 +11,6 @@ depends on the flag and the order only. The complex values of the test in the fi
 values of the curve up to the next power of the height.
 Source: `02-flags.tex:288–304,352–407,508–552`; `04-calculus.tex:46–77,95–109,825–855,889–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -434,9 +395,5 @@ theorem exists_testCurves (X : CentreScheme F n q) (anchors : PacketRegimeWitnes
         _ ≤ Real.exp _ * v ^ (X.order + 1) := mul_le_mul_of_nonneg_right paid (by positivity)
         _ < Real.exp _ * v ^ X.order := mul_lt_mul_of_pos_left next (Real.exp_pos _)
         _ = _ := mul_comm _ _
-
-#print axioms controlledFamily_freeTrace_jets
-#print axioms curveCentre_testCurve
-#print axioms exists_testCurves
 
 end Hilbert16.CleanRoom

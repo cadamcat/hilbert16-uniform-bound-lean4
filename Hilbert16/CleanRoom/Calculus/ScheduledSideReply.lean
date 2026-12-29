@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledGapReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledSideRestriction
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Cutoff replies after increasing the side weight
 
 Choose the side weight after the working backstep. Every admitted
@@ -34,7 +7,6 @@ family at the new weight also meets the original request, with the
 same enlarged backstep for its earlier reference.
 Source: `03-separation.tex:91–147,174–205`, `04-calculus.tex:46–77,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -112,8 +84,5 @@ theorem PreparedListAnswerData.gapCutoffsOnSide (shape : ∀ e R Q, R.SameGrowth
   have inside₀ : B₀.InAngularRooms :=
     ⟨params, (le_max_left W.minimumSideWeight w).trans le, rooms⟩
   exact ScalarReplyWithCutoffs.onSide (shape e) paid (reply I B₀ inside₀ pay flags)
-
-#print axioms ScalarReplyWithCutoffs.onSide
-#print axioms PreparedListAnswerData.gapCutoffsOnSide
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

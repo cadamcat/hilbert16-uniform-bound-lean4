@@ -1,21 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.EvalBasics
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.ThetaInner
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.ThetaOuter
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.UnitLogSeries
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.UnitPowerSeries
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagPresentation
 /-!
 # The geometric presentation and the formal clock functions
 
@@ -174,24 +160,6 @@ theorem geom_sa_thetaInner :
 theorem eventually_chartBall :
     ∀ᶠ t in 𝓝 b, t ∈ Metric.ball b (additiveChartExtension G).radius :=
   Metric.ball_mem_nhds b (additiveChartExtension G).radius_positive
-
-theorem chartBg_analyticAt (u : Fin m) :
-    AnalyticAt ℝ (fun t : Space n => (additiveChartExtension G).background (complexify t) u) b :=
-  teAnalyticAt_comp_complexify ((additiveChartExtension G).background_analytic u _
-    ((additiveChartExtension G).ball_domain b
-      (Metric.mem_ball_self (additiveChartExtension G).radius_positive)))
-
-include X in
-theorem chartClock0Ord_analyticAt :
-    AnalyticAt ℝ (fun t : Space n => chartClock0Ord G (complexify t)) b :=
-  teAnalyticAt_comp_complexify (analyticAt_chartClock0Ord G
-    (geomOrd_mem_domains X G (complexify_mem_geomOrd X G)).2.1)
-
-include X in
-theorem chartClock1Ord_analyticAt :
-    AnalyticAt ℝ (fun t : Space n => chartClock1Ord G (complexify t)) b :=
-  teAnalyticAt_comp_complexify (analyticAt_chartClock1Ord G
-    (geomOrd_mem_domains X G (complexify_mem_geomOrd X G)).2.2)
 
 end Room
 

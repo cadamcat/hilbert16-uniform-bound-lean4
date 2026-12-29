@@ -1,46 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.CohortPlannedUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.InitialSourceZeroChild
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerNonterminalUnusedGerm
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerTerminalUnusedGerm
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OneRatePlanRoomShape
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedLayerTreeAbsence
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerTerminalUnusedGerm
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerNonterminalUnusedGerm
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OneRatePlanRoomShape
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
 /-! # Unused zero children on the selected layer plan
 
 At an inserted cut the native support compares absence of the parent
@@ -49,7 +19,6 @@ child of a present parent on its fringe. Its coefficient is read on the fitted
 ordinary room. Restriction retains the same seams on the selected datum.
 Source: `04-calculus.tex:95–109,1107–1137`, `07-regular.tex:478–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -113,5 +82,4 @@ theorem layer_unused_on_retested_plan (X : LayerChargeDescription Φ) (fit : siz
     exact layerCore_unused_terminal_germ X fit R word t.sign j outside last α absent leftAt right
       window requested ordinary
 
-#print axioms layer_unused_on_retested_plan
 end Hilbert16.CleanRoom.Refinement

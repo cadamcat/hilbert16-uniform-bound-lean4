@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.CatalogParts
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.SpecCover
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # Finite families of library rooms over the compact centers
 
@@ -99,7 +93,5 @@ theorem exists_longFamily (hlam : N.clockPower ≠ 0)
   rw [Equiv.symm_apply_apply] at hy
   subst hy
   exact hcx σ
-
-#print axioms exists_longFamily
 
 end Hilbert16.BoxKernels

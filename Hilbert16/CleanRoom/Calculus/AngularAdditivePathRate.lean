@@ -1,39 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.DefectBound
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.EarlyFreeDefect
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.FreeInputDeriv
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.OrdinaryInputDeriv
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.PathDefectChain
-import Hilbert16.AdditiveA.PrefixBands
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAdditiveIndependentRate
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.Retest.PrefixSupport
 /-! # The prescribed additive defect rate along the test path
 
 The independent exponent pays the path chain rule after halving.
@@ -42,7 +7,6 @@ absorbed by raising the comparison threshold.
 Source: 06-additive.tex:1436–1460,1519–1550; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -286,7 +250,5 @@ theorem additivePrefix_weightedDefect_bound_of_labels (hmodel : IsAdditiveModel 
                 ≤ ((n + k + 1 : ℕ) : ℝ) * (K' * ∑ r ∈ cutoffNodes F j,
                     Real.exp (-(c₁ / 2 * ‖S r‖))) := mul_le_mul_of_nonneg_right this hX
               _ = _ := by ring
-
-#print axioms additivePrefix_weightedDefect_bound_of_labels
 
 end Hilbert16.AdditiveA

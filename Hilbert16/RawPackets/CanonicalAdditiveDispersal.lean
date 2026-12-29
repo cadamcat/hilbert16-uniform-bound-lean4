@@ -1,50 +1,8 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeDispersal
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.DispersalPieces
-import Hilbert16.AdditiveA.Pending.ChargePlanBackground
-import Hilbert16.AdditiveA.Pending.ChargePrefixData
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure
-import Hilbert16.AdditiveA.Pending.PrefixCoverage
-import Hilbert16.AdditiveA.Pending.PrefixCoverageChart
+import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.AdditiveA.Pending.PrefixPlanFits
 import Hilbert16.AdditiveA.Pending.PrefixPlanItems
 import Hilbert16.AdditiveA.Pending.PrefixPlanKeeps
-import Hilbert16.AdditiveA.Pending.PrefixRawRetag
-import Hilbert16.AdditiveA.Pending.PrefixRoomKeeps
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlanned
-import Hilbert16.RawPackets.ChartCohortResponses
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.CoveredFamilyChartResponse
 /-! # Additive dispersals with a fixed canonical prefix
 
 The prefix is fixed before the numerical growth bound and all smaller chart
@@ -54,7 +12,6 @@ Source: `06-additive.tex:1209–1748`; `03-separation.tex:91–112`;
 `04-calculus.tex:90–158`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers Hilbert16.AdditiveA

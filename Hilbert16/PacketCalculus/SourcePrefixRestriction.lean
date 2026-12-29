@@ -1,19 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
 import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Restriction of finite polynomial sources to a coupled prefix
 
 Source: 03-separation.tex:132–147,1207–1255; 04-calculus.tex:245–268,280–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -64,7 +55,5 @@ theorem polyRawSourcePrefixes_restrict (A : PacketTuple C s) (sign : Bool) (p : 
     rcases Finset.mem_union.mp selected with left | right
     · exact Finset.mem_union_left _ (hf left)
     · exact Finset.mem_union_right _ (hg right)
-
-#print axioms polyRawSourcePrefixes_restrict
 
 end Hilbert16.PacketCalculus

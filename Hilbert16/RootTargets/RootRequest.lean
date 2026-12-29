@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExactZeroCharts.PacketRequestWitness
 /-
 An empty-join request that asks for both root labels.
@@ -83,9 +76,6 @@ noncomputable def leadingSideWeight (F : FlagSignature m k) : ℝ :=
       if leadingPair F p.1 p.2 then leadingBufferRatio F p.1 p.2 else 0).sum
       (fun x => x)
 
-theorem leadingSideWeight_two_le (F : FlagSignature m k) : 2 ≤ leadingSideWeight F :=
-  le_max_left _ _
-
 /-- A finite request with no retained join and both root labels.
 Its minimum side weight meets every leading pair of the signature.
 The backstep dominates `log 4` plus the safe-interval length, so the
@@ -153,19 +143,6 @@ def rootRequest (D : PacketData C) : PacketRequest m n k b :=
   (emptyJoinRootRequest F b).withBackstep (rootBackstep D)
     (emptyJoinRootRequest_backstep_le D)
 
-/-- The planned root working request clears the reduction length and the safe
-search length: `rateConstant · log 4 + safeIntervalLength ≤ backstep`. -/
-theorem rootRequest_working_gap (D : PacketData C) :
-    D.uniform_forward_anchors.rateConstant * Real.log 4 +
-        (D.plan (rootRequest D)).working.safeIntervalLength ≤
-      (D.plan (rootRequest D)).working.backstep := by
-  have hlen : (D.plan (rootRequest D)).working.safeIntervalLength ≤ 1 :=
-    (D.plan (rootRequest D)).safe_interval
-  have hback : rootBackstep D ≤ (D.plan (rootRequest D)).working.backstep :=
-    (D.plan (rootRequest D)).refines.2.2.2.2.2.2.2.2.2.2.1
-  unfold rootBackstep at hback
-  linarith
-
 /-- The planned root working request also leaves one spare unit before the safe
 search: `rateConstant · log 4 + safeIntervalLength + 1 ≤ backstep`. -/
 theorem rootRequest_working_gap_unit (D : PacketData C) :
@@ -210,35 +187,6 @@ theorem emptyJoinRoot_working_jetOrder (D : PacketData C) :
     2 ≤ (D.plan (rootRequest D)).working.jetOrder :=
   (D.plan (rootRequest D)).refines.2.2.2.2.2.2.2.2.1
 
-/-- Every test on that working request has a second-order angular jet. -/
-theorem emptyJoinRoot_test_second_order {ι : Type} (D : PacketData C)
-    (A : ControlledPacketTests F b (D.plan (rootRequest D)).working ι)
-    (i : ι) : 2 ≤ (A.test i).geometry.jetOrder := by
-  have hjet := emptyJoinRoot_working_jetOrder (C := C) (m := m) (n := n) (k := k) (b := b) D
-  have horder := (A.test i).geometry_order
-  exact le_trans (le_trans hjet (Nat.le_add_right _ _)) horder
-
-/-- The logarithm of four is at most three. -/
-theorem real_log_four_le_three : Real.log 4 ≤ 3 := by
-  have h := Real.add_one_le_exp (Real.log 4)
-  rw [Real.exp_log (by norm_num)] at h
-  linarith
-
-/-- The planned empty-join working request satisfies the numeric weak gap,
-so the single-band reference reduction applies on every refinement. -/
-theorem emptyJoinRoot_working_weak_gap (D : PacketData C) :
-    Real.log 4 + (D.plan (rootRequest D)).working.safeIntervalLength ≤
-      (D.plan (rootRequest D)).working.backstep := by
-  have hlen : (D.plan (rootRequest D)).working.safeIntervalLength ≤ 1 :=
-    (D.plan (rootRequest D)).safe_interval
-  have hback : rootBackstep D ≤ (D.plan (rootRequest D)).working.backstep :=
-    (D.plan (rootRequest D)).refines.2.2.2.2.2.2.2.2.2.2.1
-  have hK := D.uniform_forward_anchors.rateConstant_positive
-  have hl : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
-  have hm : 0 ≤ D.uniform_forward_anchors.rateConstant * Real.log 4 := mul_nonneg hK.le hl
-  unfold rootBackstep at hback
-  linarith [real_log_four_le_three, hlen, hback]
-
 /-- The planned working request meets the leading side weight. -/
 theorem emptyJoinRoot_working_sideWeight (D : PacketData C) :
     leadingSideWeight F ≤
@@ -281,34 +229,5 @@ theorem leading_buffer_of_sideWeight (F : FlagSignature m k) {P : FreePath F}
     hsingle.trans (le_max_right _ _)
   rw [leadingBufferRatio, div_le_iff₀ hpos] at hle
   exact hle.trans (mul_le_mul_of_nonneg_right hW hpos.le)
-
-/-- Every test of the empty-join working request satisfies the leading buffer. -/
-theorem emptyJoinRoot_test_leading_buffer {ι : Type} (D : PacketData C)
-    (A : ControlledPacketTests F b (D.plan (rootRequest D)).working ι)
-    (i : ι) (r child : Fin m) (hfree : r ∉ Set.range F.freeNode) (hlt : r < child)
-    (hpos : 0 < F.coefficient r child)
-    (hzero : ∀ l, l < child → F.coefficient r l = 0) :
-    2 * (1 + ∑ l, |F.coefficient r l|) ≤
-      (A.test i).geometry.sideWeight * F.coefficient r child :=
-  leading_buffer_of_sideWeight F (A.test i).geometry
-    ((emptyJoinRoot_working_sideWeight D).trans (A.test i).side_weight_guard)
-    r child hfree hlt hpos hzero
-
-#print axioms rootLabels_mem
-#print axioms rootDerivativeWords_zeroth
-#print axioms rootDerivativeWords_first
-#print axioms emptyJoinRootRequest_joins
-#print axioms emptyJoinRootRequest_label
-#print axioms emptyJoinRoot_working_joins
-#print axioms emptyJoinRoot_working_label
-#print axioms emptyJoinRoot_working_zeroth
-#print axioms emptyJoinRoot_working_first
-#print axioms emptyJoinRoot_working_jetOrder
-#print axioms emptyJoinRoot_test_second_order
-#print axioms leadingSideWeight_two_le
-#print axioms emptyJoinRootRequest_sideWeight
-#print axioms emptyJoinRoot_working_sideWeight
-#print axioms leading_buffer_of_sideWeight
-#print axioms emptyJoinRoot_test_leading_buffer
 
 end Hilbert16.RootTargets

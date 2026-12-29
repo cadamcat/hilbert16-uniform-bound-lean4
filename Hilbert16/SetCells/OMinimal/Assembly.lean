@@ -1,9 +1,6 @@
 import Hilbert16.Preparation.SetCellConsequences
-import Hilbert16.Preparation.SetCellRefinement
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Basic
 import Hilbert16.SetCells.OMinimal.FunctionStep
-import Hilbert16.SetCells.OMinimal.Statements
+import Hilbert16.SetCells.Basic
 /-!
 # Analytic cell decomposition by induction on the dimension
 

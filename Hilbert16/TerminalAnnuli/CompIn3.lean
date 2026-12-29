@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.CompIn1
 import Hilbert16.TerminalAnnuli.CompIn2
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LBGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.ShortAvoid
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Trimmed logarithmic letters: margins and invariance of the admitted sets
 -/

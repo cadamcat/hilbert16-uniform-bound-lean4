@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
 import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledStateDerivatives
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Prepared unit bounds for normalized state-derivative margins -/
 
 noncomputable section
@@ -82,26 +65,5 @@ theorem preparedScaledSplit_state_derivative_margin {C : Set (Space (a + 1))}
   calc
     ν / E.scaleClockQuotient.bound = (1 / E.scaleClockQuotient.bound) * ν := by ring
     _ ≤ _ := mul_le_mul hm (hmargin x hx) hν (abs_nonneg _)
-
-theorem preparedScaledSplit_state_value_bound {C : Set (Space (a + 1))}
-    (R : ScaledRationalScalarData P M q) (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (Q : PreparedFamily C R.preparationData) (E : RealComplexStrongUnits Q.unit)
-    {x : Space (a + 2)} (hx : x ∈ preparedClockRegion P C) (z : ℝ) :
-    let p := fun j : Fin a => x (Fin.castAdd 2 j)
-    let τ := ((preparedClockPiece P hC hopen Q).coordinate x).1
-    |(rationalStateFunction M q
-      (preparedRationalSplitMap E.scaleClockQuotient Q.side (scaledPreparedPowers R Q)
-        (complexify (stateProfileArguments (preparedScaledOrdinary R Q p)
-          ((preparedScaledProfiles R Q).value p τ 1) z)))).re| ≤
-      E.scaleClockQuotient.bound * |(R.numerator (clockBasePoint P x)).eval z /
-        (R.denominator (clockBasePoint P x)).eval z| := by
-  dsimp only
-  rw [preparedScaledSplit_state_actual R hC hopen Q E hx z, abs_mul]
-  exact mul_le_mul_of_nonneg_right (preparedScaled_unit_multiplier_bounds R hC hopen Q E hx).2 (abs_nonneg _)
-
-#print axioms preparedScaled_unit_multiplier_bounds
-#print axioms preparedScaledSplit_state_derivative_margin
-#print axioms preparedScaledSplit_state_value_bound
 
 end Hilbert16.ScalarSubdivision

@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
-import Hilbert16.ExponentialMonomial.Pending.FormulaSourceSmooth
-import Hilbert16.ExponentialMonomial.Pending.SourceControlBinary
-import Hilbert16.ExponentialMonomial.Pending.SourceControlExponential
-import Hilbert16.ExponentialMonomial.Pending.SourceControlLists
-import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
 import Hilbert16.ExponentialMonomial.Pending.TaylorSourceOriginalValues
 import Hilbert16.ExponentialMonomial.Pending.TriangularSourceControl
-import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaScope
-import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaValue
-import Hilbert16.ExponentialMonomial.SourceFactorEnvelope
-import Hilbert16.ExponentialMonomial.SourceFormulaControl
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
 /-! # Actual Taylor-room control of the finite source formulas -/
 
 noncomputable section

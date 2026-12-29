@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastCentralPassage.Polygon
-import Hilbert16.MixedLayers.Weighted.Pending.FastClockPartsOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastImaginarySegment
-import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonFrozen
-import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonOKOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonPathIndependent
-import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonReal
 import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonSolution
+import Hilbert16.MixedLayers.Weighted.Pending.FastImaginarySegment
 /-!
 # The continued passage is the endpoint of the polygon solution
 -/

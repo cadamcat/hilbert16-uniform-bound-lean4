@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.UniformFamilies
 /-!
 # A gated threshold above two gated thresholds
 

@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
 import Hilbert16.TerminalAnnuli.SwapData
-import Hilbert16.TerminalAnnuli.SwapPiece
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 /-!
 # Exchanging clock and state of an annulus with an integral time power
 
@@ -123,16 +110,6 @@ def exchangedPiece
     unfold stateVelocity exchangedScalar
     rw [fin_append_param]
     field_simp
-
-theorem exchangedPiece_region
-    (hne : ∀ x ∈ P.region, P.scalar (fun j => x (Fin.castAdd 2 j)) (P.coordinate x) ≠ 0)
-    (hpos : ∀ x ∈ P.region, 0 < (P.coordinate x).2) :
-    (exchangedPiece P hne hpos).region = P.region := rfl
-
-theorem exchangedPiece_coordinate
-    (hne : ∀ x ∈ P.region, P.scalar (fun j => x (Fin.castAdd 2 j)) (P.coordinate x) ≠ 0)
-    (hpos : ∀ x ∈ P.region, 0 < (P.coordinate x).2) (x : Space (a + 2)) :
-    (exchangedPiece P hne hpos).coordinate x = ((P.coordinate x).2, (P.coordinate x).1) := rfl
 
 end Piece
 
@@ -353,22 +330,4 @@ theorem dataSwap_fits (N : AnnulusData P ε) (k : ℤ) (hk : N.clockPower = k) (
 
 end Data
 
-/-- Pieces with the same region have the same subarcs, hence the same
-catalogs. -/
-def catalogOfRegionEq {P Q : ScalarIdentityPiece A} (h : Q.region = P.region)
-    (C : TerminalPieceCatalog Q) : TerminalPieceCatalog P where
-  count := C.count
-  letter := C.letter
-  complete V curve start finish hs :=
-    C.complete V curve start finish
-      ⟨hs.degree, hs.solution, hs.ordered, fun t ht => h ▸ hs.admissible t ht⟩
-
-theorem catalog_of_region_eq {P Q : ScalarIdentityPiece A} (h : Q.region = P.region)
-    (hQ : Nonempty (TerminalPieceCatalog Q)) : Nonempty (TerminalPieceCatalog P) :=
-  hQ.map (catalogOfRegionEq h)
-
 end Hilbert16.PowerAnnuli
-
-#print axioms Hilbert16.PowerAnnuli.dataSwap
-#print axioms Hilbert16.PowerAnnuli.dataSwap_fits
-#print axioms Hilbert16.PowerAnnuli.catalog_of_region_eq

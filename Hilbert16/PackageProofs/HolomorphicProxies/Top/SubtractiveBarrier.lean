@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.Convex
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.LogBounds
 /-!
 A small positive-real subtraction from an exponential has a compatible
@@ -90,24 +89,6 @@ theorem subtractiveLogLift_properties {L bias : ℂ}
     rw [add_sub_cancel_left]
     simpa only [hqnorm, mul_div_assoc] using norm_log_le_two_mul_norm_sub_one hq
 
-/-- A continuous small subtraction gives a continuous compatible lift,
-including at points on a boundary of the working domain. -/
-theorem continuousAt_subtractiveLogLift {L bias : ℂ → ℂ} {z : ℂ}
-    (hL : ContinuousAt L z) (hbias : ContinuousAt bias z)
-    (hsmall : ‖bias z‖ / Real.exp (L z).re ≤ 1 / 2) :
-    ContinuousAt (fun w => subtractiveLogLift (L w) (bias w)) z := by
-  have hq : ‖(1 - bias z / Complex.exp (L z)) - 1‖ ≤ (1 : ℝ) / 2 := by
-    have heq : (1 : ℂ) - bias z / Complex.exp (L z) - 1 =
-        -(bias z / Complex.exp (L z)) := by ring
-    rwa [heq, norm_neg, norm_div, Complex.norm_exp]
-  have hslit : 1 - bias z / Complex.exp (L z) ∈ Complex.slitPlane := by
-    have heq : (1 : ℂ) + ((1 - bias z / Complex.exp (L z)) - 1) =
-        1 - bias z / Complex.exp (L z) := by ring
-    rw [← heq]
-    exact Complex.mem_slitPlane_of_norm_lt_one (hq.trans_lt (by norm_num))
-  exact hL.add ((continuousAt_const.sub
-    (hbias.div hL.cexp (Complex.exp_ne_zero _))).clog hslit)
-
 /-- The scale part of the power barrier, before its later-rate sum. -/
 noncomputable def scalePowerBarrier (scale logarithm : ℂ) (K : ℝ) : ℂ :=
   scale - scale / Complex.exp ((K : ℂ) * Complex.log logarithm)
@@ -181,27 +162,4 @@ theorem norm_scalePowerBarrier_subtractive_sub_le {L bias : ℂ} {K : ℝ}
   rw [heq]
   exact (norm_sub_le _ _).trans (by linarith [norm_nonneg bias])
 
-/-- A sector-controlled absolute subtraction decreases the real barrier
-by at least three quarters of its positive real part. The compatible
-logarithm keeps the exact exponential identity. -/
-theorem scalePowerBarrier_subtractive_decrease {L bias : ℂ} {K : ℝ}
-    (hL : 17 ≤ L.re) (hK : 2 ≤ K) (hKupper : K ≤ 4)
-    (hbias : ‖bias‖ ≤ 1) (hsector : ‖bias‖ ≤ 2 * bias.re) :
-    Complex.exp (subtractiveLogLift L bias) = Complex.exp L - bias ∧
-      ‖subtractiveLogLift L bias - L‖ ≤ 2 * ‖bias‖ / Real.exp L.re ∧
-      ‖scalePowerBarrier (Complex.exp L - bias) (subtractiveLogLift L bias) K -
-          scalePowerBarrier (Complex.exp L) L K + bias‖ ≤ ‖bias‖ / 8 ∧
-      (scalePowerBarrier (Complex.exp L - bias) (subtractiveLogLift L bias) K).re ≤
-        (scalePowerBarrier (Complex.exp L) L K).re - (3 / 4 : ℝ) * bias.re := by
-  obtain ⟨hidentity, hlift, hbound⟩ :=
-    scalePowerBarrier_subtractive_control hL hK hKupper hbias
-  refine ⟨hidentity, hlift, hbound, ?_⟩
-  let delta := scalePowerBarrier (Complex.exp L - bias) (subtractiveLogLift L bias) K -
-    scalePowerBarrier (Complex.exp L) L K + bias
-  have hreal := (Complex.re_le_norm delta).trans hbound
-  dsimp only [delta] at hreal
-  simp only [Complex.add_re, Complex.sub_re] at hreal
-  linarith
-
 end Hilbert16.PackageProofs.HolomorphicProxies
-

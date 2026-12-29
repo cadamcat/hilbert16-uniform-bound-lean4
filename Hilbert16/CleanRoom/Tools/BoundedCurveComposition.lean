@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Tools.SinglePartJet
-import Hilbert16.CleanRoom.Tools.StrictCurveComposition
 /-! # The higher-partition remainder for bounded outer derivatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,7 +52,5 @@ theorem bounded_partition_vanishes (f : A → ℝ) (g : ℕ → ℝ → A) (σ :
   rw [algebra,norm_mul,Real.norm_of_nonneg (pow_nonneg (pos a).le _)]
   have op := (D.le_opNorm (normalized a)).trans (mul_le_mul_of_nonneg_right hw (Finset.prod_nonneg fun _ _ => norm_nonneg _))
   simpa only [bound,mul_assoc] using mul_le_mul_of_nonneg_left op (pow_nonneg (pos a).le (part.length-1))
-
-#print axioms bounded_partition_vanishes
 
 end Hilbert16.CleanRoom

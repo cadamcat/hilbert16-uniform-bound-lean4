@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Scalar
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
 /-! # Common sources of normalized residuals and their scalar
@@ -20,7 +10,6 @@ that same scalar. Its source is evaluated from the original context data.
 Source: 04-calculus.tex:245–354,407–429; 11-counting.tex:838–894.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalModels.TerminalRecipe
@@ -140,16 +129,5 @@ structure ScalarNormalizationSourceData {a n m extra : ℕ}
       normalization.scalar j).core)
   preparationTrace : NormalizationPreparationTrace source.raw normalization.normalized
     normalization.scalar inputSource outputSource
-
-/-- Forget the source while retaining exactly the same normalization and recipe. -/
-def ScalarNormalizationSourceData.erase {a n m extra : ℕ}
-    {S : OpenSystem a n m} {G : OpenSystem.Generated S extra}
-    {sequence : ℕ → Space (a + n + extra)} {T : DivergentTerminalGraph G sequence}
-    {source : TerminalRawPacketData T}
-    {inputSource : ContextPacketSource source.context.core source.context.data
-      (fun j => (source.raw j).core)} (N : ScalarNormalizationSourceData source inputSource) :
-    Σ P : Hilbert16.RawPackets.ScalarNormalizationData source,
-      ResidualScalarRecipe source.context source.raw P.normalized P.exponent P.scalar :=
-  ⟨N.normalization, N.recipe⟩
 
 end Hilbert16.TerminalModels.TerminalRecipe

@@ -1,29 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawSourceData
-import Hilbert16.ExponentialMonomial.DisplayedSourceCount
-import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.SourceControls.CanonicalRawSourceOrigins
-import Hilbert16.ExponentialMonomial.SourceControls.Pending.RequestedRawSourceOrigins
 import Hilbert16.ExponentialMonomial.SourceControls.RawSourceInputOrigins
-import Hilbert16.ExponentialMonomial.SourceControls.RawSourceOrigins
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Displayed raw sources with the chosen common precision -/
 
 noncomputable section
@@ -127,8 +102,6 @@ theorem displayedRawSourceInput_with_constants {kappa kappa' : ℝ}
       (Classical.choice (hdata i sign j s alpha ha word hw direction)).origin q
     precision_eq := rfl
     numerical_tail := numerical }⟩
-
-#print axioms displayedRawSourceInput_with_constants
 
 end
 

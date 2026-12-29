@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.BiasModulus
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandBias
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandFunctions
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.GoodBarrierThreshold
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.InwardCorrections
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
+import Hilbert16.PackageProofs.HolomorphicProxies.Top.GoodBarrierThreshold
 /-!
 # Positive first-band corrections
 

@@ -1,19 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.LiteralPolynomialRecipe
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.PolynomialRecipeActual
 /-! # Raw terminal residual data with retained polynomial recipes -/

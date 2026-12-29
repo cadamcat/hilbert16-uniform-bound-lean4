@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
 import Hilbert16.CleanRoom.Calculus.EnteringServedTrials
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
 import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Exact starts for entering trials on the original anchor windows
 
 The old chart serves the trials with the prescribed earlier starts.
@@ -28,7 +12,6 @@ Source: `02-flags.tex:288–336,389–419`;
 `03-separation.tex:91–112,149–172`; `04-calculus.tex:46–77,101–127`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -129,31 +112,6 @@ theorem WindowFrameTrials.entering_frames_of_service
     (fun _ span0 common => controlledFamily_ready_entering_window A shape floor span0 common)
     service span0 step0 stepLead start slow real
 
-/-- Arrange the exact starts and the consecutive floor on the selected
-family. The anchored slow controls are read from a fixed step earlier. -/
-theorem JointGrowth.WindowServesStartsAt.entering_frames
-    (service : JointGrowth.WindowServesStartsAt C mark order power near jets W side lead)
-    (weight : side ≤ R.minimumSideWeight) (joins : ∀ j, 4 * R.maximumJoinEpsilon j ≤ W.maximumJoinEpsilon j)
-    (jet : jets ≤ R.jetOrder) (taylor : jets ≤ R.taylorOrder) (backstep : R.backstep < W.backstep)
-    (rooms : A.InAngularRooms) (explicit : ∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R.backstep))
-    (shape : LeftSlack.BlockShape F) (floor : FloorAfterStarts A) {inner : ℝ} (power' : inner < power)
-    (sidePowers : ∀ i, (A.test i).geometry.sidePower ≤ inner)
-    (X : WindowFrameTrials C near' order A) (fit : X.box ⊆ near) (oldRoom : X.box ⊆ W.ordinary.larger)
-    {span step : ℝ} (span0 : 0 ≤ span) (step0 : 0 ≤ step) (stepLead : lead ≤ step)
-    (start : ∀ i, X.start i = (X.point i).re - span)
-    (slow : X.tests.SlowAbout (fun i => (A.test i).path.anchor) (fun i => X.start i - step))
-    (real : ∀ i t, X.start i - step < t → freePathInput (A.test i).path (X.tests.reference i) t ∈ C.realDomain) :
-    ∃ gate : RateThreshold m, CommonFar A gate ∧
-      ∃ (κ : Type) (pick : κ → ι) (S : WindowFrameServing C mark power W (X.reindex pick)),
-        FloorAfterStarts S.actual ∧
-        (∀ a, (S.actual.test a).geometry.commonStart = X.start (pick a)) ∧
-        (∀ a, (S.actual.test a).path.start ≤ (A.test (pick a)).path.start) ∧
-        ∀ i, (A.test i).geometry.commonStart + (span + step) + 3 < (X.point i).re →
-          gate.Ready (A.test i).path (X.point i).re → i ∈ Set.range pick :=
-  X.entering_frames_of_service shape floor
-    (service A weight joins jet taylor backstep rooms explicit inner power' sidePowers X fit oldRoom)
-    span0 step0 stepLead start slow real
-
 /-- Serve a paired trial from an earlier explicit reference. -/
 theorem JointGrowth.WindowServesStartsAt.entering_frames_explicit
     (service : JointGrowth.WindowServesStartsAt C mark order power near jets W side lead)
@@ -237,10 +195,5 @@ theorem JointGrowth.WindowServesRoomsAt.entering_frames_atAnchor_explicit {depth
   intro κ pick ready
   obtain ⟨S, _, early, starts⟩ := serve κ pick ready
   exact ⟨S, early, starts⟩
-
-#print axioms JointGrowth.WindowServesRoomsAt.entering_frames_atAnchor
-#print axioms JointGrowth.WindowServesStartsAt.entering_frames
-#print axioms JointGrowth.WindowServesStartsAt.entering_frames_explicit
-#print axioms JointGrowth.WindowServesRoomsAt.entering_frames_atAnchor_explicit
 
 end Hilbert16.CleanRoom

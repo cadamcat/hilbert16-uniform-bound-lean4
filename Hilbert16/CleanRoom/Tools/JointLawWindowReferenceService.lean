@@ -1,39 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.EarlierAnchor
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawLiftThinnerFamily
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawTrackedLift
+import Hilbert16.CleanRoom.Calculus.ComparisonGraph
+import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
 import Hilbert16.CleanRoom.Tools.JointLawWindowDepthPositive
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The thin comparison family at the selected frame service -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -102,7 +75,5 @@ theorem exists_windowLiftReference_atService (room : RealNeighbourhood V.chart n
   · rw [(tests i).1]
     rw [(tests i).2.2.2] at late
     exact floor₁ i v late
-
-#print axioms exists_windowLiftReference_atService
 
 end Hilbert16.CleanRoom.JointGrowth

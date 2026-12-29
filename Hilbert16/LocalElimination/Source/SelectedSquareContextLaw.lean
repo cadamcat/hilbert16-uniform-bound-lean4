@@ -1,31 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Tools.RefinedInitialUniform
-import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
 /-! # The initial chart law on the selected residual context -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -86,8 +65,5 @@ theorem selectedSquareContextLaw_of_initial
   rw [core]
   obtain ⟨D,supply,start,rebase,growth,_⟩ := initialChart_uniform_of_roomLifts _ _ _ initial
   exact ⟨D,supply,start,rebase,growth⟩
-
-#print axioms mappedChartFramedRaw_contextCore
-#print axioms selectedSquareContextLaw_of_initial
 
 end Hilbert16.LocalElimination

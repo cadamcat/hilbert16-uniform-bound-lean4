@@ -1,19 +1,8 @@
 import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Pending.Tschirnhaus
 import Hilbert16.SetCells.Pending.TschirnhausOrder
-import Hilbert16.SetCells.Reduced.Affine
-import Hilbert16.SetCells.Reduced.AnalyticDefs
-import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Localize
-import Hilbert16.SetCells.Reduced.Prop2Defs
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
 import Hilbert16.SetCells.Reduced.ReducedOnNN
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
-import Hilbert16.SetCells.Reduced.WritingTools
+import Hilbert16.SetCells.Reduced.Prop2Defs
 /-!
 # Claim C_{d+1} on a Weierstrass box
 

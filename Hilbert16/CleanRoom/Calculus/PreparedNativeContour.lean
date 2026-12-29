@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedContourNativeCompatibility
-import Hilbert16.CleanRoom.Calculus.PreparedContourRegime
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PackageProofs.RetainedContours.Construction.Contour
-import Hilbert16.PackageProofs.RetainedContours.Construction.FirstLower
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-! # The finite contour request on the prepared native path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -165,47 +153,5 @@ theorem preparedNativeContour_with_joins (m : ℕ) {C weight minimum sidePower r
     have same : 1 / (4 * P.rate j u) = 1 / P.rate j u / 4 := by rw [mul_comm, ← div_div]
     rw [same]
     linarith only [good]
-
-/-- The native contour whose joins are the ceilings, cut at one half.
-Source: `02-flags.tex:581–697`; `03-separation.tex:114–120`; `04-calculus.tex:46–77`. -/
-theorem preparedNativeContour_at_start (m : ℕ) {C weight minimum sidePower requested : ℝ}
-    (Cnonnegative : 0 ≤ C) (weightLarge : 2 ≤ weight) (weightRequest : requested ≤ weight)
-    (minimumPositive : 0 < minimum) (minimumSmall : minimum ≤ 1 / 2)
-    (sideLower : 2 ≤ sidePower) (sideUpper : sidePower ≤ 4) (polylog : ℕ)
-    (ceiling : Fin m → ℝ) (minimumLe : ∀ j, minimum ≤ ceiling j) :
-    ∃ floor : ℝ, ∀ {k : ℕ} {F : FlagSignature m k} {P : FreePath F} {D : BandDetermination P}
-      {N : ℕ} {start : ℝ} (H : PathEstimates P (fun _ _ => D) N 4 start),
-      H.constant ≤ C → H.polylogPower ≤ polylog →
-      ∀ (S₀ S : ℝ), start ≤ S₀ → S₀ < S → P.start ≤ S →
-      (∀ r j, 0 < F.coefficient r j → (∀ l, l < j → F.coefficient r l = 0) →
-        2 + (∑ l, |F.coefficient r l|) / F.coefficient r j ≤ weight) →
-      (∀ u, S₀ < u → H.error.value u ≤ 1 / 100) →
-      (∀ u, S₀ < u → ∀ i, floor ≤ P.referenceLog i u) →
-      (∀ u, S₀ < u → ∀ i j, i < j → floor ≤ P.referenceLog i u - P.referenceLog j u) →
-      (∀ u, S < u → ∀ i, 4 ≤ P.rate i u) →
-      ∀ gap : VanishingModulus,
-      (∀ u, S₀ < u → ∀ i j, i < j →
-        2 * Real.exp (-(P.referenceLog i u - P.referenceLog j u)) *
-          (1 + 4 * C * (P.referenceLog i u - P.referenceLog j u) *
-            (1 + Real.log (P.referenceLog i u - P.referenceLog j u)) ^ polylog) ≤ gap.value u) →
-      (∀ u, S < u → (nativeContourError H.error (H.exceptional_error 8) gap).value u < 1 / 4) →
-      ∃ V : ContourConstruction H requested sidePower ceiling,
-        V.geometry.commonStart = S ∧ V.geometry.sideWeight = weight ∧ V.geometry.constant = C + 104 ∧
-        V.geometry.error = nativeContourError H.error (H.exceptional_error 8) gap ∧
-        V.geometry.epsilon = (fun j => min (ceiling j) (1 / 2)) ∧
-        V.geometry.jetOrder = N ∧ V.geometry.polylogPower = polylog ∧ V.geometry.bufferPower = 8 ∧
-        (∀ sign (j : Fin m), j.val = 0 → ∀ u, S < u → (V.geometry.room sign j).lower u ≤ -(1 / (4 * P.rate j u))) ∧
-        ∀ sign j z, z ∈ (V.geometry.room sign j).domain →
-          Hilbert16.OneRateLayers.PathSupply.ChartLogRegion P j z :=
-  preparedNativeContour_with_joins m Cnonnegative weightLarge weightRequest minimumPositive minimumSmall sideLower
-    sideUpper polylog ceiling (fun j => min (ceiling j) (1 / 2))
-    (fun j => ⟨le_min (minimumLe j) minimumSmall, join_of_half minimumPositive minimumSmall (min_le_right _ _)⟩)
-    (fun _ => min_le_left _ _) fun _ => min_eq_left
-
-#print axioms nativeContourError
-#print axioms nativeContour_ceilingFloor
-#print axioms nativeContour_sideWeight
-#print axioms preparedNativeContour_with_joins
-#print axioms preparedNativeContour_at_start
 
 end Hilbert16.CleanRoom

@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.Long.LongLayer
+import Hilbert16.PowerAnnuli.Pending.UnitClockDynamics
 import Hilbert16.PowerAnnuli.Long.LongMain
 import Hilbert16.PowerAnnuli.Long.LongPresentation
 import Hilbert16.PowerAnnuli.Long.LongSystem
-import Hilbert16.PowerAnnuli.Pending.UnitClockDynamics
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.ShortCompact
-import Hilbert16.PowerAnnuli.Short.StepActual
-import Hilbert16.PowerAnnuli.Short.StepChain
-import Hilbert16.PowerAnnuli.Short.StepFlow
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # Trims of actual subarcs as step chains
 
@@ -210,8 +198,5 @@ end LongLetterData
 theorem startStep_clockPar {r k : ℕ} (n : ℕ) (b c : ℝ) (X : Space r) (O : Space k) :
     StepData.startStep (r := r) (k := k) n (clockPar b c X O) = clockPar b (Real.log c / n) X O := by
   simp [StepData.startStep]
-
-#print axioms path_log_total_end
-#print axioms path_log_total
 
 end Hilbert16.PowerAnnuli

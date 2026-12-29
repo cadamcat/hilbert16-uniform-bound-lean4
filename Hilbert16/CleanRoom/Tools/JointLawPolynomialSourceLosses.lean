@@ -1,42 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
+import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
 import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalDifferentiatedBounds
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalJointAssembly
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberConstructors
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberCrossEvent
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSelectedMembers
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSourceEvent
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.UniformBounds
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Rate and gap tails for the actual polynomial sources -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -151,58 +117,5 @@ theorem polynomial_sourceLosses_of_numerical_source (P : Prep)
   · obtain ⟨e, _, he⟩ := List.mem_flatMap.mp individual
     exact rate e d he
   · exact pairRate d common
-
-private theorem original_sourceLosses (P : Prep) (own : FrameRateSourceLosses B) (e : Fin u) :
-    let M := frameJointNumericalOriginalMember A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P e
-    NumericalSourceLossesOn (A := OutTests) M.evaluation M.bounds := by
-  intro M ε positive
-  obtain ⟨c, H, hc, numerical, losses⟩ := own e ε positive
-  have incl : R.Refines X := ((polyTransitionClosure_refines A p R).trans
-    (polyOrdinarySourceRequest_refines A p (polyTransitionClosure A p R))).trans hsrc
-  let outer := PacketRequest.frameOverlay_refines_right hRO
-  let inner := PacketRequest.frameOverlay_mono_left O incl
-  let cut : RateThreshold m := ⟨(B.bounds e).threshold.comparisons ++ H.comparisons⟩
-  have moved := RequestBoundsRestriction.restrictBounds_sourceLossBounds T outer inner rfl rfl rfl rfl
-    (B.bounds e) (H := cut) losses
-  exact ⟨c, H, hc, numerical, ⟨moved.cost_large, moved.cutoff_raw_loss, moved.cutoff_background_raw_loss,
-    moved.cutoff_background_loss, moved.cutoff_rule_loss, moved.cutoff_normalization_loss,
-    moved.cutoff_scale_loss, moved.join_normalization_loss, moved.later_join_normalization_loss,
-    moved.join_factor_loss⟩⟩
-
-private theorem sourceLosses_cast (P : Prep) {y z : FrameAtom C} (h : y = z) {M : Member P y}
-    (losses : NumericalSourceLossesOn (A := OutTests) M.evaluation M.bounds) :
-    let N := FrameJointNumericalMemberData.cast A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P h M
-    NumericalSourceLossesOn (A := OutTests) N.evaluation N.bounds := by
-  cases h
-  exact losses
-
-/-- Every fixed member of the appended frame keeps a rate-and-gap source
-loss tail, on the very bounds that its evaluation uses.
-Source: 03-separation.tex:174–205; 04-calculus.tex:59–72,115–122,407–429. -/
-theorem selectedPolynomialFrame_rateSourceLosses (P : Prep)
-    (own : FrameRateSourceLosses B) (pairs : FrameRatePairLosses B)
-    (G : Fin s → PacketRequest m n k b → ℝ) (G₀ : PacketRequest m n k b → ℝ)
-    (inputGrowth : ∀ e, B.growthBound (inp e) = G e) (contextGrowth : B.growthBound c₀ = G₀)
-    {v : ℕ} (Y : Fin v → FrameAtom C) (pick : Fin v → Option (Fin u))
-    (kept : ∀ e x, pick e = some x → Y e = Z x)
-    (poly : ∀ e, pick e = none → Y e = framePolyAtom A p)
-    (start : ∀ e i, PacketEvaluation (Y e).core ((OutTests).test i))
-    (lifts : ∀ e i sign j, (start e i).lift sign j = (seed c₀ i).lift sign j) :
-    let M := frameJointNumericalSelectedMember A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-      P G G₀ inputGrowth contextGrowth Y pick kept poly
-    FrameRateSourceLosses (frameJointNumericalEstimatesOfMembers A p R X O hsrc hXO hRO T Z seed B
-      c₀ hc₀ inp hinp hseed P Y M start lifts) := by
-  intro M e
-  change NumericalSourceLossesOn (A := OutTests) (M e).evaluation (M e).bounds
-  rcases matchAt : pick e with _ | x
-  · rw [show M e = _ from frameJointNumericalSelectedMember_none A p R X O hsrc hXO hRO T Z seed B
-      c₀ hc₀ inp hinp hseed P G G₀ inputGrowth contextGrowth Y pick kept poly e matchAt]
-    exact sourceLosses_cast P _ (polynomial_sourceLosses_of_numerical_source P own pairs)
-  · rw [show M e = _ from frameJointNumericalSelectedMember_some A p R X O hsrc hXO hRO T Z seed B
-      c₀ hc₀ inp hinp hseed P G G₀ inputGrowth contextGrowth Y pick kept poly e x matchAt]
-    exact sourceLosses_cast P _ (original_sourceLosses P own x)
-
-#print axioms polynomial_sourceLosses_of_numerical_source
-#print axioms selectedPolynomialFrame_rateSourceLosses
 
 end Hilbert16.CleanRoom.JointGrowth

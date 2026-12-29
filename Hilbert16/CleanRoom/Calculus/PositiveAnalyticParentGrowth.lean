@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberCuts
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The growth of the parent letters
 
 At a uniform transition of a packet at a prefix, the parent is its remainder over the cut plus the weighted children of
@@ -22,7 +13,6 @@ nonnegative budget is bounded, and a weighted child `c` which loses at most `ρ`
 growth margin of the members' prefixes is such a `γ` (`PositiveAnalytic.parent_growth_at_margin`).
 Source: `03-separation.tex:132–147`; `04-calculus.tex:285–306,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -173,8 +163,3 @@ theorem parent_growth_at_margin (t : TransitionRequest m) (e : Fin s)
 end Members
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.parent_growth_of_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.parent_growth_on_fringe
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.one_le_parentGrowthMargin
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.parent_growth_at_margin

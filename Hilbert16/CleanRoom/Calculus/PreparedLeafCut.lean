@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveZeroEarlierRooms
 import Hilbert16.CleanRoom.Calculus.PreparedLeafFamilies
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalLeafCut
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedLeaf
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.FirstLeafItemRoom
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
 /-! # A terminal leaf at marked columns beyond the working cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -68,7 +46,5 @@ theorem PreparedTerminalSuccessors.placedLeafAtWorkingCut
   rw [coordinates] at picked
   obtain ⟨N, T, angle, back, each⟩ := picked.leafAt sign j z low
   exact ⟨N, T, angle, back.trans (le_add_of_nonneg_right (P.request a).backstep_nonnegative), each⟩
-
-#print axioms PreparedTerminalSuccessors.placedLeafAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth

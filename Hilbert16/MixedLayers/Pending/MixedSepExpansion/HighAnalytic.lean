@@ -1,19 +1,5 @@
 import Mathlib.Analysis.Analytic.Constructions
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ContourRadius
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighRemainder
 /-! # Analyticity of grouped high-contour tree terms through collisions -/

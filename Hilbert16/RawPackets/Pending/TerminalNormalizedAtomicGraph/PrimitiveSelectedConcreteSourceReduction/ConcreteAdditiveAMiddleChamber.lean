@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleFlowIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleInputSmall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSourceField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalMiddleChamber
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleClockIdentities
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleStrict
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleOpenDomain
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCallRoom
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleSource
 /-! # Concrete plan on the strict middle chamber
 
 The independent chamber is built after the source and the cut. The same
@@ -31,7 +10,6 @@ Source: 10-terminal.tex:316–330,890–945,973–1029;
 11-counting.tex:724–778,838–871; 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -141,73 +119,6 @@ theorem additiveA_original_middle_forward_chamber_controls {a : ℕ} {K : Scalar
   have hy := hn _ (hs.trans (half_lt_self Q.room.amp_pos))
   exact ⟨⟨⟨admitted (σ n), additiveAMiddleArguments_clock_guard C Q A _ _ hy⟩, hy⟩,
     hs, additiveA_middle_flow_identity C Q (admitted (σ n)) A hAone hy⟩
-
-theorem additiveA_original_middle_concrete_chamber_controls {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec}
-    (C : AdditiveACertificate K S)
-    (working : (PrimitiveCertificate.additiveA S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain) (limit : Space a)
-    (converges : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).withoutClocks
-      (sequence n)) atTop (𝓝 limit))
-    (ratio : Tendsto (fun n => (C.layout (sequence n)).2.1 / (C.layout (sequence n)).1)
-      atTop atTop)
-    (selected : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop ∨
-      ∃ q : ℝ, 1 < q ∧ Tendsto (fun n => (C.layout (sequence n)).1) atTop (𝓝 q)) :
-    ∃ (η₀ : Space S.ordinaryDimension) (hη₀ : ‖η₀ - S.parameterCenter‖ ≤ C.parameterSlack)
-      (Q : AdditiveAMiddleSource (additiveARecenteredSpec S η₀ C.parameterSlack C.parameterSlack_small hη₀)),
-      PrimitiveLibraryConcretePlanSources Q.library ∧
-      ∃ (A δ₀ : ℝ) (χ₀ : Space S.slow.count) (v : ℝ) (σ : ℕ → ℕ), StrictMono σ ∧
-        8 < A ∧ Q.room.thr < A * C.threshold ∧
-        |δ₀| < Q.room.amp / 2 ∧ ‖χ₀‖ < Q.room.amp / 2 ∧ |v| ≤ Q.room.amp / 2 ∧
-        Tendsto (fun n => additiveAMiddleInput C A (sequence (σ n))) atTop (𝓝 v) ∧
-        Tendsto (fun n => additiveMiddleDelta A (C.layout (sequence (σ n))).2.2.1) atTop (𝓝 δ₀) ∧
-        Tendsto (fun n => additiveReanchoredSlow S.slow (C.layout (sequence (σ n))).1
-          (C.layout (sequence (σ n))).2.1 (additiveMiddleInner A (C.layout (sequence (σ n))).1)
-          (additiveMiddleOuter A (C.layout (sequence (σ n))).1 (C.layout (sequence (σ n))).2.1
-            (C.layout (sequence (σ n))).2.2.1) (C.layout (sequence (σ n))).2.2.2.1) atTop (𝓝 χ₀) ∧
-        Tendsto (fun n => (C.layout (sequence (σ n))).2.2.2.2.2) atTop (𝓝 η₀) ∧
-        Nonempty (LargeTerminalCallRoom Q.call
-          (fun n => additiveAMiddleArguments C Q A (sequence (σ n)) (additiveAMiddleInput C A (sequence (σ n))))) ∧
-        (∀ᶠ n in atTop, ∀ w : ℝ, |w| < Q.room.amp →
-          additiveAMiddleArguments C Q A (sequence (σ n)) w ∈ Q.room.kernel.domain) ∧
-        IsOpen (additiveAMiddleCommonDomain C Q A) ∧
-        AnalyticOnNhd ℝ (fun x => additiveAMiddleArguments C Q A x (additiveAMiddleInput C A x))
-          (additiveAMiddleCommonDomain C Q A) ∧
-        (∀ x ∈ additiveAMiddleCommonDomain C Q A,
-          Q.room.kernel.transfer (additiveAMiddleArguments C Q A x (additiveAMiddleInput C A x)) =
-            additiveAMiddleOutput C A x) ∧
-        ∀ᶠ n in atTop, sequence (σ n) ∈ additiveAMiddleCommonDomain C Q A ∧
-          |additiveAMiddleInput C A (sequence (σ n))| < Q.room.amp / 2 ∧
-          ∀ t ∈ Icc (0 : ℝ) 1,
-            Q.room.kernel.solution (additiveAMiddleArguments C Q A (sequence (σ n))
-              (additiveAMiddleInput C A (sequence (σ n)))) t = additiveAMiddleState C A (sequence (σ n)) t := by
-  obtain ⟨η₀, hη₀, Q, hQ, ready⟩ :=
-    additiveA_original_middle_forward_chamber_controls C working sequence admitted limit converges ratio selected
-  exact ⟨η₀, hη₀, Q, hQ.concretePlans, ready⟩
-
-def additiveA_remaining_middle_chamber {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec}
-    (C : AdditiveACertificate K S)
-    (working : (PrimitiveCertificate.additiveA S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain) (limit : Space a)
-    (converges : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).withoutClocks
-      (sequence n)) atTop (𝓝 limit))
-    (ratio : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).clock 1 (sequence n) /
-      (PrimitiveCertificate.additiveA S C).clock 0 (sequence n)) atTop atTop)
-    (selected : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).clock 0 (sequence n)) atTop atTop ∨
-      ∃ q : ℝ, 1 < q ∧ Tendsto (fun n => (PrimitiveCertificate.additiveA S C).clock 0 (sequence n))
-        atTop (𝓝 q)) := by
-  have hratio : Tendsto (fun n => (C.layout (sequence n)).2.1 / (C.layout (sequence n)).1)
-      atTop atTop :=
-    ratio.congr' (Filter.Eventually.of_forall fun n => additiveA_layout_clock_ratio C (sequence n))
-  have hselected : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop ∨
-      ∃ q : ℝ, 1 < q ∧ Tendsto (fun n => (C.layout (sequence n)).1) atTop (𝓝 q) := by
-    rcases selected with hlarge | ⟨q, hq, hfinite⟩
-    · exact Or.inl (hlarge.congr' (Filter.Eventually.of_forall fun n =>
-        additiveA_layout_inner_clock C (sequence n)))
-    · exact Or.inr ⟨q, hq, hfinite.congr' (Filter.Eventually.of_forall fun n =>
-        additiveA_layout_inner_clock C (sequence n))⟩
-  exact additiveA_original_middle_concrete_chamber_controls C working sequence admitted limit
-    converges hratio hselected
-
 
 def additiveA_remaining_forward_middle_chamber {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec}
     (C : AdditiveACertificate K S)

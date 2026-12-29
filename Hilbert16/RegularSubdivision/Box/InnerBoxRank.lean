@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
-import Hilbert16.RegularSubdivision.Box.PreparedInnerRationalDisks
 import Hilbert16.RegularSubdivision.Box.PreparedInnerSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
+import Hilbert16.RegularSubdivision.Box.PreparedInnerRationalDisks
 /-! # Strict rank_reg decrease for the actual inner box alternatives -/
 
 noncomputable section
@@ -106,10 +93,5 @@ theorem ScalarBoxState_reg.exists_inner_rank_child_of_alternative_reg (s : Scala
     have := s.order_le
     omega
   exact exists_rank_child_of_inner_alternative_reg s hn horder hs R_child F D_child hdef_core hM hcase
-
-#print axioms exists_rank_child_of_order_drop_reg
-#print axioms exists_rank_child_of_inner_alternative_reg
-#print axioms ScalarBoxState_reg.exists_inner_rank_child_of_order_drop_reg
-#print axioms ScalarBoxState_reg.exists_inner_rank_child_of_alternative_reg
 
 end Hilbert16.ScalarSubdivision

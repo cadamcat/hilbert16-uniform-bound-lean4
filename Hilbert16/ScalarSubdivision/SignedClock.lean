@@ -73,8 +73,4 @@ theorem signedClock_multiplier (c : ℝ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     σ * (signedClock c σ q).1 / q.1 = (q.1 - c) / q.1 := by
   rcases hσ with rfl | rfl <;> simp [signedClock]
 
-#print axioms signedClock_bijective
-#print axioms signedClock_hasFDerivAt
-#print axioms signedClock_field_identity
-
 end Hilbert16.ScalarSubdivision

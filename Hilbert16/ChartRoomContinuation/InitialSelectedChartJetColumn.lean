@@ -1,19 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalColumn
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # The vertical jet induction data of the actual selected chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -67,7 +58,5 @@ theorem initialSelectedChart_jet_column
     backgroundRate := backgroundRate
     backgroundSmooth := fun i j => (slice i).2.2.2.2.1 j
     backgroundJets := fun i j w hw => backgroundJets j w ((slice i).2.1 w hw).2 }
-
-#print axioms initialSelectedChart_jet_column
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

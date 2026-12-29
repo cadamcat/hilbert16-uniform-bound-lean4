@@ -1,9 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LayerCoordinates
 import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LogLayerField
 import Hilbert16.TerminalAnnuli.LogLayerSpec
 import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
@@ -159,7 +155,5 @@ theorem log_layer_recovery (L : LogLayerData nL nR ns r k)
     rw [key, hprof, hΦ0 t ht, hxq, zero_add, hfin]
   rw [hfield]
   ring
-
-#print axioms log_layer_recovery
 
 end Hilbert16.TerminalAnnuli

@@ -1,47 +1,10 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterWidthFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterConditioned
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterFit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterOutput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterSumBound
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterThickness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleExits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteVisibleCenterScales
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Threshold
 /-! # The numerical split at a visible lower center -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -114,9 +77,5 @@ theorem alternatives (formation : ScheduledPreparedFormationOn source) (high : 1
     exact Or.inl ⟨0, R.fit formation Y₀.family Y₀.graph Y₀.uncut high hl Y₀.exponent Y₀.positive id strictMono_id 0 zero⟩
 
 end Output
-
-#print axioms Output.condition_floor
-#print axioms Output.visible_width
-#print axioms Output.alternatives
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

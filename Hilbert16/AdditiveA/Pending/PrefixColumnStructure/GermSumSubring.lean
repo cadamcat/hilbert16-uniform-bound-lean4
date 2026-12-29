@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Coefficient subrings and coefficientwise germ sums -/
 
 noncomputable section

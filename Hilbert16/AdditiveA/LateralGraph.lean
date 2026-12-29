@@ -1,30 +1,12 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveA.Pending.BoundedFixedPoint
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.FieldSchwarz
 import Hilbert16.AdditiveA.Pending.LateralDomainNorm
-import Hilbert16.AdditiveA.Pending.LateralFieldAnalytic
-import Hilbert16.AdditiveA.Pending.LateralFieldRoom
-import Hilbert16.AdditiveA.Pending.LateralKernel
+import Hilbert16.AdditiveA.Pending.BoundedFixedPoint
+import Hilbert16.AdditiveA.Pending.FieldSchwarz
 import Hilbert16.AdditiveA.Pending.LateralPrimitive
-import Hilbert16.AdditiveA.Pending.LateralProfileRoom
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
+import Hilbert16.AdditiveA.Pending.LateralKernel
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.LateralFieldRoom
+import Hilbert16.AdditiveA.Pending.LateralProfileRoom
 /-!
 # The nonlinear lateral graph of the damped additive equation
 

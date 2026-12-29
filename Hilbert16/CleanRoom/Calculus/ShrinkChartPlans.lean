@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 /-! # The plans of a chart dispersal on a smaller chart frame
 
@@ -31,7 +10,6 @@ chart plans pass from the dispersal to its restriction, and every packet which a
 frame with its plan trace has chart plans when the dispersal has the laws.
 Source: `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:34–77,90–158`; `11-counting.tex:838–871`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -94,27 +72,5 @@ theorem ChartFrameCohortPlanTrace.chartPlans {X : ChartDispersal G word array E}
     obtain rfl := eq_of_heq same
     exact laws.restrict trace.shrink
   exact (chartPlans_iff_planLaws Q).mpr (transport Q.core Q.data.plan trace.core trace.plan)
-
-/-- **A chart dispersal with the laws of chart plans and its plan trace leaves packets with chart plans** in every
-chart frame inside its own: for every chart extension inside its own and every open free domain inside its own which
-contains a tail of the free reference inputs, a packet in that chart frame realizing the array with chart plans. -/
-theorem ChartFramedWithCohortPlanTrace.chartPlans {X : ChartDispersal G word array E}
-    (h : ChartFramedWithCohortPlanTrace X) (laws : PlanLaws X.core X.plan) :
-    ∀ E' : FlagChartExtension C, E'.Inside E → ∀ V : Set (Space k), IsOpen V → V ⊆ X.freeDomain →
-      (∀ᶠ q in atTop, (fun j => C.reference q (Fin.natAdd n j)) ∈ V) →
-      ∃ Q : ChartFramePacket G word E' V, Q.core.tree.array = array ∧ (∀ t, Q.core.transitionDomains t = []) ∧
-        (∀ x, Q.core.labelDomains x = []) ∧ (∀ u, Q.core.useDomains u = []) ∧ ChartPlans Q ∧
-        Nonempty (ChartFrameCohortPlanTrace X Q) := by
-  intro E' inside V opened sub reference
-  obtain ⟨Q, harray, htrans, hlabels, huses, ⟨trace⟩⟩ := h E' inside V opened sub reference
-  exact ⟨Q, harray, htrans, hlabels, huses, ChartFrameCohortPlanTrace.chartPlans trace laws, ⟨trace⟩⟩
-
-#print axioms fitChartRequest_sameItems
-#print axioms fitChartRequest_sameListItems
-#print axioms fitChartRequest_sameBeforeCeiling
-#print axioms fitChartRequest_lowerAngles
-#print axioms PlanLaws.restrict
-#print axioms ChartFrameCohortPlanTrace.chartPlans
-#print axioms ChartFramedWithCohortPlanTrace.chartPlans
 
 end Hilbert16.CleanRoom.JointGrowth

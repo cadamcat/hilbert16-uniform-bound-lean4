@@ -6,7 +6,6 @@ term `a_p e^{x_p}` when every later `x_j` lies at least `G` below `x_p`. An expo
 an explicit level, `a e^X - X - M` exceeds any given bound for `a > 0`.
 Source: `02-flags.tex:33–49,389–404`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -57,8 +56,5 @@ theorem exp_beats {a M L X : ℝ} (apos : 0 < a) (large : expLevel a M L ≤ X) 
   have grow : X * (a * X / 2 - 1) ≤ a * Real.exp X - X := by nlinarith
   have one : Q ≤ X * Q := by nlinarith
   linarith [le_abs_self L, le_abs_self M]
-
-#print axioms expSum_near_leading
-#print axioms exp_beats
 
 end Hilbert16.CleanRoom.LeftSlack

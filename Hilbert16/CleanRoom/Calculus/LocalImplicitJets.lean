@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.ImplicitRoots.ComplexGraph
 import Hilbert16.ImplicitRoots.ComplexJets
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.ImplicitBounds
 import Hilbert16.ImplicitRoots.SeamBounds
 /-! # Derivatives of an implicit function at one point
 
@@ -15,7 +8,6 @@ nearby, so the bounds for implicit graphs apply at the point. Two implicit funct
 nearly equal jets.
 Source: `04-calculus.tex:825–869,889–961,971–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -373,9 +365,5 @@ theorem exists_fieldSeam (p q d r : ℕ) (r1 : 1 ≤ r) {M K : ℝ} (M0 : 0 ≤ 
     refine all.trans ?_
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) ε0
-
-#print axioms exists_pointJets
-#print axioms exists_pointSeam
-#print axioms exists_fieldSeam
 
 end Hilbert16.CleanRoom

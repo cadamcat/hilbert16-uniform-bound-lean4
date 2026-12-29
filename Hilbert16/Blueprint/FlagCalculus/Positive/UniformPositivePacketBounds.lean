@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
 import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
+import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
 import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `UniformPositivePacketBounds`

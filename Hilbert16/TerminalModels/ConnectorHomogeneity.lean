@@ -1,7 +1,5 @@
 import Hilbert16.TerminalModels.AffinePolynomials
 import Hilbert16.TerminalModels.ConnectorHomogeneityStatement
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
 /-! # Exact radius weights of normalized connector coefficients -/
 
 noncomputable section
@@ -67,7 +65,5 @@ theorem connector_squared_homogeneity_proof : connectorSquaredHomogeneityClaim :
   rw [normalizedConnector_radius_weight d clock state x y sign r hv q, mul_pow]
   congr 1
   simp only [← pow_mul, Nat.mul_comm]
-
-#print axioms connector_squared_homogeneity_proof
 
 end Hilbert16.TerminalModels

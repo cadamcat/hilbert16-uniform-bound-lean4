@@ -1,30 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
 import Hilbert16.CleanRoom.Calculus.ShrinkChartPlans
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.NumericalControl
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Bounds of a dispersal on a smaller chart frame
 
 The tests of a restricted chart use the older chart on their ordinary
@@ -33,7 +9,6 @@ cutoff sources and safe columns when read on that same range in the
 restricted atlas.
 Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:90–158,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -97,10 +72,5 @@ theorem ChartFrameCohortPlanTrace.plannedChartBounds {V : Set (Space k)} {Q : Ch
     obtain rfl := eq_of_heq same
     exact bounds.onShrink trace.shrink
   exact transport Q.core Q.data.plan trace.core trace.plan
-
-#print axioms PlannedBoundsWithin.onShrink
-#print axioms PlannedBounds.onShrink
-#print axioms PlannedBoundsAll.onShrink
-#print axioms ChartFrameCohortPlanTrace.plannedChartBounds
 
 end Hilbert16.CleanRoom.JointGrowth

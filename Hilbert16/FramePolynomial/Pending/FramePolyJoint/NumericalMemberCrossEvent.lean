@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Pending.FiniteNumericalEvents
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Numerical cross events from fixed source origins
 
 Source: 03-separation.tex:149–204; 04-calculus.tex:407–429.
@@ -292,8 +274,5 @@ theorem frameJointNumericalMember_crossEvent (P : Prep) {y y' : FrameAtom C}
     · intro j hsome z hz hready
       exact numericalJoinLossFactorsAt_mono_const target.bounds.toUniformPacketBounds
         target.bounds.fixedSourceLossData hK src.member src.sign j z (transported.2 j hsome z hz hready)
-
-#print axioms frameJointNumericalMember_crossLossAt
-#print axioms frameJointNumericalMember_crossEvent
 
 end Hilbert16.FramePolynomial

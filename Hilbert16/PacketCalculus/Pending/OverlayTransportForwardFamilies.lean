@@ -1,38 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
 import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
 import Hilbert16.Blueprint.FlagCalculus.SourceTuples
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthLaterWordJoin
 import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.LaterWordJoinRefinesRight
-import Hilbert16.Blueprint.Pending.LaterWordJoinSame
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.Blueprint.Pending.GrowthLaterWordJoin
 import Hilbert16.PacketCalculus.Pending.PreparationKeepsFittedRoomsOfSplit
-import Hilbert16.Retest.FormalArray
 /-! # Forward family clauses of a prepared-evaluation-map overlay with base bounds -/
 
 noncomputable section
@@ -385,16 +355,6 @@ theorem SelectedHistoryFamily.ofEq_eval_lift
   cases h
   rfl
 
-theorem SelectedHistoryFamily.ofEq_history
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {plan : ∀ R, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R R' : PacketRequest m n k b} (h : R = R')
-    (S : SelectedHistoryFamily V rateConstant R) (q : ℕ) :
-    (S.ofEq h).history q = S.history q := by
-  cases h
-  rfl
-
 theorem SelectedHistoryFamily.ofEq_growthAt
     {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {C : PacketCore Tag F n b} {plan : ∀ R, PlannedPacketRequest C R}
@@ -432,30 +392,6 @@ theorem SelectedHistoryFamily.ofEq_transportCertificate
     U.TransportCertificate base rateConstant' growthBound' R'' (S'.ofEq h) := by
   cases h
   exact hcert
-
-theorem SelectedHistoryFamily.ofEq_valueOffsetProfile
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {plan : ∀ R, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R R' : PacketRequest m n k b} (h : R = R')
-    (S : SelectedHistoryFamily V rateConstant R)
-    (x : ℕ → Space n) (center : ℕ → ℝ)
-    (hprof : S.ValueOffsetProfile x center) :
-    (S.ofEq h).ValueOffsetProfile x center := by
-  cases h
-  exact hprof
-
-theorem SelectedHistoryFamily.ofEq_valueOffsetProfile_target
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {plan : ∀ R, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R R' : PacketRequest m n k b} (h : R = R')
-    (S : SelectedHistoryFamily V rateConstant R)
-    (x : ℕ → Space n) (lead : ℕ → ℝ)
-    (hprof : S.ValueOffsetProfile x (fun q => (S.family.test q).workingAnchor + lead q)) :
-    (S.ofEq h).ValueOffsetProfile x (fun q => ((S.ofEq h).family.test q).workingAnchor + lead q) := by
-  cases h
-  exact hprof
 
 theorem SelectedHistoryFamily.ofEq_slowValueOffsetProfile_target
     {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
@@ -979,9 +915,6 @@ def joinWithRoomFull (Q S' R' : PacketRequest m n k b) (O : OrdinaryRoom n b) : 
 theorem joinWithRoomFull_retainedJoins (Q S' R' : PacketRequest m n k b) (O : OrdinaryRoom n b) :
     (joinWithRoomFull Q S' R' O).retainedJoins = S'.retainedJoins := rfl
 
-theorem joinWithRoomFull_ordinary (Q S' R' : PacketRequest m n k b) (O : OrdinaryRoom n b) :
-    (joinWithRoomFull Q S' R' O).ordinary = O := rfl
-
 theorem joinWithRoomFull_refines_right (Q S' R' : PacketRequest m n k b) (O : OrdinaryRoom n b)
     (hsmall : O.smaller ⊆ S'.ordinary.smaller)
     (hlarge : O.larger ⊆ S'.ordinary.larger) :
@@ -1020,48 +953,6 @@ theorem laterRequestExtension_joinWithRoomFull
   · intro U hU
     change U ∈ (laterWordRequestJoin Q S').ordinaryDomainRequirements ++ R'.ordinaryDomainRequirements
     exact List.mem_append_left _ (hreq U hU)
-
-theorem prep_k_double_prime_refines
-    (hsplit : PreparationRoomSplit (fun R => M.prepare (src R)))
-    (K R R' R_base : PacketRequest m n k b)
-    (hR : R = (src K).overlay R_base)
-    (hPK : (M.prepare (src K)).Refines R_base)
-    (hext : LaterRequestExtension R R') :
-    let K'' := R'.withRoom K.ordinary
-    let prepK'' := M.prepare (src K'')
-    let O := R'.ordinary
-    prepK''.Refines (joinWithRoomFull R_base prepK'' R' O) := by
-  intro K'' prepK'' O
-  rcases hsplit with ⟨ρ, hρ⟩
-  have hprep_room : prepK''.ordinary = (M.prepare (src K)).ordinary := by
-    dsimp [prepK'', K'']
-    have h1 : M.prepare (src (R'.withRoom K.ordinary)) = (M.prepare (src R')).withRoom (ρ K.ordinary) :=
-      hρ R' K.ordinary
-    have h2 : M.prepare (src (K.withRoom K.ordinary)) = (M.prepare (src K)).withRoom (ρ K.ordinary) :=
-      hρ K K.ordinary
-    have hK_with : K.withRoom K.ordinary = K := by cases K; rfl
-    rw [hK_with] at h2
-    have hord1 : (M.prepare (src (R'.withRoom K.ordinary))).ordinary = ρ K.ordinary := by rw [h1]; rfl
-    have hord2 : (M.prepare (src K)).ordinary = ρ K.ordinary := by rw [h2]; rfl
-    rw [hord1, hord2]
-  have hPK_small := hPK.2.2.2.2.2.2.2.2.2.2.2.1
-  have hPK_large := hPK.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hext_small := hext.1.2.2.2.2.2.2.2.2.2.2.2.1
-  have hext_large := hext.1.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hR_ord : R.ordinary = R_base.ordinary := by rw [hR]; rfl
-  have hsmall : O.smaller ⊆ prepK''.ordinary.smaller := by
-    rw [hprep_room]
-    intro x hx
-    have h1 := hext_small hx
-    rw [hR_ord] at h1
-    exact hPK_small h1
-  have hlarge : O.larger ⊆ prepK''.ordinary.larger := by
-    rw [hprep_room]
-    intro x hx
-    have h1 := hext_large hx
-    rw [hR_ord] at h1
-    exact hPK_large h1
-  exact joinWithRoomFull_refines_right R_base prepK'' R' O hsmall hlarge
 
 /-- The output plan keeps the transition entries at earlier joins.
 Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
@@ -2010,7 +1901,6 @@ theorem growthAt_overlay_step
   rw [htrans] at hgrow_LK
   exact PacketLabelGrowth.of_sameShape (PacketRequest.SameGrowthShape.symm hshape) hgrow_LK
 
-
 end RebaseHelpers
 
 /-- The family clauses of the overlay availability of a prepared evaluation map whose output
@@ -2433,53 +2323,5 @@ theorem PacketAvailability.ofPreparedEvaluationMap_forwardFamilies_of_transport_
     exact ⟨S', hexact', hfloor', hsucc', hexpr', hthresh', hphase', hcert', hgrowth'⟩
   refine ⟨CertifiedRebaseClause.toCertifiedSuccessorGrowthClause _ _ _ _ rebase_clause,
     probes_clause, aimed_clause, rebase_clause⟩
-
-/-- The room-split form of the fitted-room transport.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77.
-Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
-theorem PacketAvailability.ofPreparedEvaluationMap_forwardFamilies_of_transport
-    {C Q : PacketCore Tag F n b}
-    {plan_C : ∀ R, PlannedPacketRequest C R}
-    {plan_Q : ∀ R, PlannedPacketRequest Q R}
-    (V : PacketAvailability C plan_C)
-    (U : UniformForwardAnchorProduction C plan_C V)
-    (regime_Q : PacketRegimeWitness Q)
-    (P : PacketRestriction C Q)
-    (M : PreparedPacketEvaluationMap C Q)
-    (src : PacketRequest m n k b → PacketRequest m n k b)
-    (src_refines : ∀ R : PacketRequest m n k b, R.Refines (src R))
-    (prep_controlsSame : ∀ R : PacketRequest m n k b, (M.prepare (src R)).ControlsSame R)
-    (src_transitions : ∀ R, PacketRequest.KeepsJoinedTransitions R (src R))
-    (origins : OverlayHistory.ItemReceipt V src (fun R => M.prepare (src R)))
-    (hworking : ∀ R, (plan_Q R).working = (src R).overlay (plan_C (M.prepare (src R))).working)
-    (hcomparisons : ∀ R, (plan_Q R).comparisons = (plan_C (M.prepare (src R))).comparisons)
-    (boundsOfBase : ∀ (ι : Type) {R O : PacketRequest m n k b}
-      (hPO : (M.prepare (src R)).Refines O)
-      (A_base : ControlledPacketTests F b O ι)
-      (E_base : ∀ i, PacketEvaluation C (A_base.test i)),
-      DifferentiatedPacketBounds A_base E_base →
-      Nonempty (DifferentiatedPacketBounds
-        (A_base.weaken (PacketRequest.overlay_refines_right ((M.refines (src R)).trans hPO)) rfl)
-        (fun i => M.evaluateOverlay hPO (E_base i))))
-    (hMcover : PreparedCoverageTransport M.prepare M.refines M.evaluateOn)
-    (hprep : PreparationRoomFit C Q (fun R => M.prepare (src R)))
-    (hsplit : PreparationRoomSplit (fun R => M.prepare (src R)))
-    (hsrc : SourceRoomFit Q src (fun R => M.prepare (src R))) :
-    ForwardFamilyClauses
-      (PacketAvailability.ofPreparedEvaluationMap V P M src src_refines prep_controlsSame src_transitions origins
-        hworking hcomparisons
-        (fun h => (boundsOfBase Unit h.prep_refines (V.state h.baseHistory).family
-          (V.state h.baseHistory).evaluation (V.state h.baseHistory).bounds).some) hMcover)
-      U.rateConstant (fun L => M.growthTransport L (U.growthBound (M.prepare L)))
-      (U.TransportCertificate
-        (V' := PacketAvailability.ofPreparedEvaluationMap V P M src src_refines prep_controlsSame src_transitions origins
-          hworking hcomparisons
-          (fun h => (boundsOfBase Unit h.prep_refines (V.state h.baseHistory).family
-            (V.state h.baseHistory).evaluation (V.state h.baseHistory).bounds).some) hMcover)
-        OverlayHistory.baseHistory U.rateConstant
-        (fun L => M.growthTransport L (U.growthBound (M.prepare L)))) := by
-  exact PacketAvailability.ofPreparedEvaluationMap_forwardFamilies_of_transport_of_fittedRooms
-    V U regime_Q P M src src_refines prep_controlsSame src_transitions origins hworking hcomparisons boundsOfBase hMcover hprep
-    (preparationKeepsFittedRooms_of_split Q (fun R => M.prepare (src R)) hsplit) hsplit.roomOnly hsrc
 
 end Hilbert16.Blueprint

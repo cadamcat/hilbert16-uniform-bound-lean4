@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayUnique
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayUnique
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseSlope
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # Physical displacement controlled by the transverse value -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -109,7 +88,5 @@ theorem control {i : Fin (D.d+1)} (regular : ScheduledTransverse D i) (uncut : D
       have := Fin.val_ne_of_ne diff
       exact ordinary _ (by omega)
     | right b => rw [free, sub_self, abs_zero]; exact hw.le
-
-#print axioms control
 
 end Hilbert16.CleanRoom.Route.ScheduledTransverse

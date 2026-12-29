@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedMultiplier
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.ProductAtlasDef
 import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.JetProduct
+import Hilbert16.OwningSymbols.ProductAtlasDef
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedMultiplier
 /-! # Multipliers in a differentiated convolution
 
 Source: 04-calculus.tex:245–268,356–402,407–429.

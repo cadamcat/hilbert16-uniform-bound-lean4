@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.InterleavedFlags
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.Construction
-import Hilbert16.FlagPaths.ConstructionDefs
 import Hilbert16.FlagPaths.ConstructionLimits
+import Hilbert16.CleanRoom.Calculus.RegularBlocks
+import Hilbert16.CleanRoom.Calculus.InterleavedFlags
 import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
 /-! # Regular sequences through far points
 
 The far region consists of the free scales where the last scale is large, consecutive free scales have
@@ -19,7 +10,6 @@ above a leading child are bounded by a small multiple of its exponential. Any se
 regions with growing levels, together with one selected saturated sequence, extends to a regular sequence.
 Source: `02-flags.tex:33–71,288–350,467–493`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -422,14 +412,6 @@ theorem regularBlocks_farFlags {S : FlagSequence F} (sat : Saturated S) {p : ℕ
       G (if q % 2 = 0 then E (q / 2) else S.scale (q / 2))
     split <;> rfl
 
-/-- Any far points with growing levels lie, in the even places, on one regular sequence.
-Source: `02-flags.tex:33–71,288–350,467–493`. -/
-theorem exists_farSequence {S : FlagSequence F} (sat : Saturated S) {p : ℕ → Space k} {T : ℕ → ℝ}
-    (large : Tendsto T atTop atTop) (far : ∀ q, p q ∈ farFree F (T q)) :
-    ∃ A : FlagSequence F, RegularBlocks A ∧ ∀ q l, A.scale (2 * q) (F.freeNode l) = p q l :=
-  ⟨_, regularBlocks_farFlags sat large far, fun q l => by
-    rw [interleaveFlags_even, farFlags_free]⟩
-
 /-- The free scales of far points are ordered, with gaps as large as wanted.
 Source: `02-flags.tex:33–71`. -/
 theorem farFree_ordered {S : FlagSequence F} (sat : Saturated S) (gap : ℝ) :
@@ -451,12 +433,5 @@ theorem farFree_ordered {S : FlagSequence F} (sat : Saturated S) (gap : ℝ) :
       · exact (pair l r h).mono fun _ ht _ => ht
       · exact Eventually.of_forall fun _ h' => absurd h' h
   exact all.mono fun T h p hp l r lr => h l r lr p hp
-
-#print axioms farFlags
-#print axioms farFlags_free
-#print axioms farFlags_backgroundLimit
-#print axioms regularBlocks_farFlags
-#print axioms exists_farSequence
-#print axioms farFree_ordered
 
 end Hilbert16.CleanRoom

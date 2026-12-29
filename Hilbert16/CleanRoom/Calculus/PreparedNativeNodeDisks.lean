@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
 import Hilbert16.CleanRoom.Calculus.PreparedNativeNodeDiskStep
 /-! # Common complex disks of the prepared native logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -78,7 +75,5 @@ theorem nativeNodeDisks (F : FlagSignature m k) {width M : ℝ} (widthPositive :
       exact addRow P D A q B η rules backstep u i forward domain analytic realBackground bg
         (fun l => (le_max_right _ _).trans (rows l)) (fun l j order => (le_max_right _ _).trans (gaps l j order))
         (lead i) (fun l h => prev l (after l h)) z hz
-
-#print axioms nativeNodeDisks
 
 end Hilbert16.CleanRoom

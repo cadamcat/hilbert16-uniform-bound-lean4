@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledBandGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledBandRegion
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeEdge
-import Hilbert16.Separation.RateDefects
 /-! # Edge estimates from the preceding gap and the final transition
 
 At the bottom edge the jet in the preceding band is continuous.
@@ -12,7 +9,6 @@ or the ordinary terminal transition at the last band.
 Source: `03-separation.tex:115–147,1199–1209`,
 `04-calculus.tex:494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -79,8 +75,5 @@ theorem bandSlab_top (start : G.commonStart < a) {f : ℂ → ℂ}
     have hz := bandSlab_points G s j start pt
     have collar := (G.room s j).collar_positive w.re hz.1.1
     exact last (by omega) w pt.1 ⟨hz.1, by linarith, hz.2⟩
-
-#print axioms bandSlab_bottom
-#print axioms bandSlab_top
 
 end Hilbert16.CleanRoom.Route

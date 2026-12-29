@@ -1,5 +1,4 @@
 import Hilbert16.ScalarSubdivision.AnalyticTaylorRemainders
-import Hilbert16.ScalarSubdivision.CauchyJetBounds
 /-! # Small analytic remainders after inner state scaling -/
 
 noncomputable section
@@ -76,10 +75,5 @@ theorem scaledTaylorRemainder_jet_sum_bound {H : ℂ → ℂ} {R T s K : ℝ} (m
     (scaledTaylorRemainder_analytic m hR hs hroom hH)
     (fun w hw => scaledTaylorRemainder_bound m hs hK hroom hbound hw) hz j
   convert h using 1 <;> ring
-
-#print axioms scaledTaylorRemainder_analytic
-#print axioms scaledTaylorRemainder_bound
-#print axioms scaledRemainderJetConstant_positive
-#print axioms scaledTaylorRemainder_jet_sum_bound
 
 end Hilbert16.ScalarSubdivision

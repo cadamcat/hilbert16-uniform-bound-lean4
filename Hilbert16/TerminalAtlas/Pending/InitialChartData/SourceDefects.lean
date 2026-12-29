@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.SourceDefects
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
+import Hilbert16.Blueprint.FlagCalculus.SourceDefects
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 /-! # Vanishing source defects of the constant chart atlas -/
 
 noncomputable section

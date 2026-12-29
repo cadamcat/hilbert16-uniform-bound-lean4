@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-
 Zero subtrees: member proxy values equal prefix packet values.
 
@@ -36,8 +27,6 @@ theorem member_proxyValue_eq_prefixPacket {Tag : Type} {m n k : ℕ}
   have h1 : B.value i z = (G.packet i sign).value z := B.value_on i sign hq
   rw [h1, ← selection.values i sign]
 
-#print axioms member_proxyValue_eq_prefixPacket
-
 /-- The family proxy value at a real domain point is some prefix packet value. -/
 theorem memberValue_exists_prefixPacket {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -54,7 +43,5 @@ theorem memberValue_exists_prefixPacket {Tag : Type} {m n k : ℕ}
       ∈ coupledDomain (B.narrowing i).geometry sign p := hz
   obtain ⟨sign, hq⟩ := hmem
   exact ⟨sign, member_proxyValue_eq_prefixPacket selection B i sign _ hq⟩
-
-#print axioms memberValue_exists_prefixPacket
 
 end Hilbert16.ZeroTargets

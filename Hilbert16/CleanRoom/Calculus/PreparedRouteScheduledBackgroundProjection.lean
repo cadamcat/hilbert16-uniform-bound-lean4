@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitialInput
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitialProjection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebasedGerms
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StartComparison
-import Hilbert16.CleanRoom.TargetNormalization
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitialInput
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
 /-! # Evaluation of initial background functions on the current ordinary product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -89,8 +73,5 @@ theorem pullback_germ (uncut : D.NoCut) {test : Space I.n → Prop}
   filter_upwards [D.field.core.realDomain_open.mem_nhds domain,
     atX.eventually (isOpen_ball.mem_nhds close)] with y hy here
   exact ⟨hy, good here⟩
-
-#print axioms background
-#print axioms pullback_germ
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint.InitialProjection

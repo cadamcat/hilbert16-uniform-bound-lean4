@@ -1,13 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionIndependent
 import Hilbert16.TerminalModels.BoundedActionStableKernel
-import Hilbert16.TerminalModels.ComplexActionField
 /-! # Actual finite action-ratio parameters selected before a fast cut -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalModels

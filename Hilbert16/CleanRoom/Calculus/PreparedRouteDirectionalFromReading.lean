@@ -1,32 +1,17 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBoundedJetReader
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
-import Hilbert16.CleanRoom.Calculus.RealOrdinaryDerivative
-import Hilbert16.CleanRoom.DerivativeLaw
-import Hilbert16.CleanRoom.DerivativeRule
+import Hilbert16.Blueprint.Elimination.Normalization.TendstoRegimeValue
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
+import Hilbert16.CleanRoom.VisibleExit
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Hilbert16.CleanRoom.Calculus.PreparedRouteChronology
+import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
+import Hilbert16.CleanRoom.ZeroDimensional
 import Hilbert16.CleanRoom.Direction
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
+import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
 /-! # Exact directional coefficients of the actual positive reading -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -93,8 +78,5 @@ theorem selected_directional_jet_tendsto_frozen (law : ComplexDatumLaw Q.core)
     Complex.ofReal_injective (Germ.coe_eq.mp germ).self_of_nhds
   rw [base, repeated_jet an z p] at conv
   exact conv
-
-#print axioms selected_directional_jet_coefficient
-#print axioms selected_directional_jet_tendsto_frozen
 
 end Hilbert16.CleanRoom.Route

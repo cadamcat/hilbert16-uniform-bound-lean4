@@ -2,23 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarReads
 import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
 import Hilbert16.CleanRoom.Calculus.ScheduledSideJet
 import Hilbert16.CleanRoom.Calculus.ScheduledSideRay
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.FormalArray
 /-! # A real bound for the analytic correction on each ray
 
 The actual jet is eventually bounded on the ray. The correction
@@ -27,7 +14,6 @@ for the initial segment.
 Source: `03-separation.tex:435–481,799–899,1335–1374`,
 `04-calculus.tex:46–77,494–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -95,7 +81,5 @@ theorem sideAxis (regime : PacketRegimeWitness C) (read : AtlasFarReads V.chart 
   simp only [JetWeight.error, JetWeight.ordinary, one_mul, jetError] at close
   exact (norm_le_norm_sub_add _ _).trans (add_le_add close
     ((norm_sub_le _ _).trans (add_le_add hu (term T true C.firstBand _ room))))
-
-#print axioms sideAxis
 
 end Hilbert16.CleanRoom.Route

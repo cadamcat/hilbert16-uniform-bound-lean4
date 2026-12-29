@@ -1,14 +1,9 @@
 import Mathlib.Analysis.Analytic.Within
-import Hilbert16.Preparation.AnalyticSlices
 import Hilbert16.Preparation.CellTangentTests
-import Hilbert16.Preparation.DefinableFiberClosure
-import Hilbert16.Preparation.FiberCellFamilies
 import Hilbert16.Preparation.FrontierFiberTopology
 import Hilbert16.Preparation.PlanarCellGeometry
-import Hilbert16.Preparation.Refinement
-import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.SubordinateRefinementTests
+import Hilbert16.Preparation.DefinableFiberClosure
 /-!
 # Uniform boundary fibers from analytic cell refinement
 

@@ -1,18 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.Family
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
 import Hilbert16.PowerAnnuli.Additive.Family
-import Hilbert16.PowerAnnuli.Additive.LetterPres
 import Hilbert16.PowerAnnuli.Additive.Pending.LetterSystem
-import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Residual additive letters
 

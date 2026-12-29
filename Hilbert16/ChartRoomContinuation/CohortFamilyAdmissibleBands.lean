@@ -1,38 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SmallJetWindows
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.ChartRoomContinuation.CohortChartTrials
+import Hilbert16.ChartRoomContinuation.InitialFamilyAdmissibleBands
 import Hilbert16.ChartRoomContinuation.CohortFamilyRoomExceptional
 import Hilbert16.ChartRoomContinuation.CohortVerticalBackgrounds
-import Hilbert16.ChartRoomContinuation.InitialAdmissibleChartBandAtCut
-import Hilbert16.ChartRoomContinuation.InitialAdmissibleChartGeometry
-import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
-import Hilbert16.ChartRoomContinuation.InitialChartBandGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartCutDomain
-import Hilbert16.ChartRoomContinuation.InitialCommonAdmissibleContourSetup
-import Hilbert16.ChartRoomContinuation.InitialFamilyAdmissibleBands
-import Hilbert16.ChartRoomContinuation.InitialFamilySharpRealControls
-import Hilbert16.ChartRoomContinuation.InitialLeastRoomBuffer
-import Hilbert16.ChartRoomContinuation.InitialPastHalfOriginalSide
-import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
-import Hilbert16.ChartRoomContinuation.InitialSideCorrectionEnvelope
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The common band construction at the original side parameters -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -275,7 +249,5 @@ theorem chartFamily_admissible_chart_bands_exists
       have past : S.S0 < u := by rwa [← startEq, ← G.common_start sign j]
       exact upper sign j u past
     }, rfl, startEq.trans setupStart, errorEq, constantEq, polylogEq, orderEq⟩
-
-#print axioms chartFamily_admissible_chart_bands_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,8 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Exponential
 import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
 import Hilbert16.PackageProofs.RetainedContours.Construction.Pointwise
+import Hilbert16.PackageProofs.RetainedContours.Construction.Exponential
 /-!
 # The quantitative regime of the contour construction
 
@@ -42,10 +41,6 @@ theorem plg_nonneg {Pw : ℕ} {x : ℝ} (hx : 1 ≤ x) : 0 ≤ plg Pw x :=
 
 theorem plg_mono_pow {P Q : ℕ} (hPQ : P ≤ Q) {x : ℝ} (hx : 1 ≤ x) : plg P x ≤ plg Q x :=
   pow_le_pow_right₀ (by have := Real.log_nonneg hx; linarith) hPQ
-
-theorem plg_mono {Pw : ℕ} {x y : ℝ} (hx : 1 ≤ x) (hxy : x ≤ y) : plg Pw x ≤ plg Pw y :=
-  pow_le_pow_left₀ (by have := Real.log_nonneg hx; linarith)
-    (by have := Real.log_le_log (by linarith) hxy; linarith) Pw
 
 theorem gapRatio_nonneg {C : ℝ} (hC : 0 ≤ C) {Pw : ℕ} {x : ℝ} (hx : 1 ≤ x) :
     0 ≤ gapRatio C Pw x := by
@@ -154,9 +149,6 @@ theorem ref_le (hR : Regime H C Pw w εmin u) {i l : Fin m} (h : i ≤ l) :
   rcases h.lt_or_eq with h | h
   · exact (hR.ref_lt h).le
   · rw [h]
-
-theorem err_nonneg (_hR : Regime H C Pw w εmin u) : 0 ≤ H.error.value u :=
-  H.error.nonnegative u
 
 theorem rate_lower (hR : Regime H C Pw w εmin u) (i : Fin m) :
     P.referenceLog i u / 2 ≤ P.rate i u :=

@@ -1,17 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Retype
 /-! # Coherence of ordinary function evaluations -/
 

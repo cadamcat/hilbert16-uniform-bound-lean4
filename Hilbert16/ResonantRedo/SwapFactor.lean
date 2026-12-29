@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 import Hilbert16.ScalarSubdivision.RealProfileNormalization
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # The reciprocal factor on the zero state slice
 
 A bounded analytic field close to one at its real argument tuples has a

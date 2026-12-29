@@ -1,36 +1,12 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedLaw
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Calculus.ListedLaw
+import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PreparedNativeRetest
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
 /-! # The prepared tests of the selected root recipe -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -56,18 +32,6 @@ namespace RootCertificate.Recipe
 refined test on every eligible saturation. -/
 def PreparedEligible (recipe : Recipe P A) : Prop :=
   Joint.PreparedEligible (P := P) (A := A) recipe.frame.1 recipe.expression
-
-theorem preparedEligible_recorded (recipe : Recipe P A) (ready : recipe.PreparedEligible) :
-    recipe.RecordedEligible := Joint.PreparedEligible.recorded ready
-
-/-- Installing the uniform datum keeps all prepared tests of the
-explicit recipe, including their refined anchor sequences. -/
-theorem preparedEligible_prepare (recipe : Recipe P A) (law : UniformDatumLaw P.core)
-    (ready : recipe.PreparedEligible) : (recipe.prepare law).PreparedEligible := by
-  intro S free positive eligible
-  obtain ⟨test⟩ := ready S free positive eligible
-  exact ⟨⟨test.tested, test.regime, test.rebuilt, test.offset, test.point_eq, test.scale_eq, test.hit,
-    test.recorded, test.prepared⟩⟩
 
 end RootCertificate.Recipe
 
@@ -105,10 +69,6 @@ def nativePreparedRecipe (f : Fin s → RootExpression C) (γ : Fin s → Option
       occurrences := w
       accepts := Joint.accepts_of_recordedEligible old value ready.prepared.recorded }
   exact ⟨recipe, ready⟩
-
-#print axioms Joint.PreparedEligible.recorded
-#print axioms RootCertificate.Recipe.preparedEligible_prepare
-#print axioms nativePreparedRecipe
 
 end Refinement
 

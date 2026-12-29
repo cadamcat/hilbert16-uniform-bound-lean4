@@ -3,8 +3,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 
 /-!

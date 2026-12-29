@@ -1,54 +1,10 @@
-import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterAdvance
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterHit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterIterated
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDisplacement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredMotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenExtension
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFollowReference
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.FlagSequences.ExponentTransport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFollowReference
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterIterated
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenExtension
 /-! # An earlier active equation on the terminal independent product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -136,12 +92,5 @@ theorem meet : ∀ᶠ a in atTop, S.mark.paired.project (S.projected a) =
 
 end Parent
 end Terminal
-
-#print axioms Terminal.parent
-#print axioms Terminal.Parent.mark
-#print axioms Terminal.Parent.projected
-#print axioms Terminal.Parent.near
-#print axioms Terminal.Parent.error
-#print axioms Terminal.Parent.meet
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

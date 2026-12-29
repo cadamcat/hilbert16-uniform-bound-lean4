@@ -1,45 +1,5 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerBackgroundClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalJoinClock
-import Hilbert16.Separation.BackgroundSensitivity
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Envelope
-import Hilbert16.Separation.ExponentialInterpolation
-import Hilbert16.Separation.InnerCollarDefects
-import Hilbert16.Separation.InnerProxyControl
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LogLift
-import Hilbert16.Separation.Pending.InnerApproximations
-import Hilbert16.Separation.Pending.InnerCorrections
-import Hilbert16.Separation.Pending.InnerCoverage
 import Hilbert16.Separation.Pending.InnerFullGlue
-import Hilbert16.Separation.Pending.InnerLateralGlue
-import Hilbert16.Separation.Pending.InnerProxiesExist
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.UniformDecay
+import Hilbert16.CleanRoom.Calculus.TerminalInnerBackgroundClock
 /-! # The inner holomorphic proxies at a bounded clock
 
 The glued scales and logarithms have exponentially small defects before
@@ -747,8 +707,5 @@ theorem exists_coupled_inner_proxies_clockWithin (G : CoupledFamily A E p ell) (
       _ ≤ error.value z.re := by
         change _ ≤ scaleError.value z.re + logError.value z.re + apxError.value z.re
         linarith [scaleError.nonnegative z.re]
-
-#print axioms exists_inner_corrections_clockWithin
-#print axioms exists_coupled_inner_proxies_clockWithin
 
 end Hilbert16.CleanRoom

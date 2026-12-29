@@ -1,9 +1,6 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CompactScalarLimit
-import Hilbert16.TerminalModels.BoundedScalarExistence
 /-! # Limits of approximate scalar trajectories with a retained state margin -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.TerminalModels

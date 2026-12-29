@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.Comparison
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ReducedValueAnalytic
-import Hilbert16.OneRateLayers.Pending.ReducedValueBound
-import Hilbert16.OneRateLayers.ReducedConstruction
 import Hilbert16.OneRateLayers.ReducedSystem
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # The reduced endpoint family of a layer passage
 

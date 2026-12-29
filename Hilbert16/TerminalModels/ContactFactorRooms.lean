@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.OriginalContactRooms
 /-! # Contact charts as scalar-factor rooms -/
 
@@ -146,11 +144,6 @@ def contactFactorField {o p : ℕ} (q : ℝ) (weight : Fin (o + p + 1) → ℝ)
       (swapLastTwoReal (o + p) x) hmem
     exact hfun.symm ▸ him
 
-theorem contactFactorField_bound {o p : ℕ} (q : ℝ) (weight : Fin (o + p + 1) → ℝ)
-    (g : BoundedAnalyticField (o + p + 1)) :
-    (contactFactorField q weight g).bound = 2 * g.bound := by
-  rfl
-
 theorem contactFactorField_real_value {o p : ℕ} (q : ℝ) (weight : Fin (o + p + 1) → ℝ)
     (g : BoundedAnalyticField (o + p + 1)) (x : Space (o + (p + 1) + 1)) :
     (contactFactorField q weight g).realValue x =
@@ -186,82 +179,5 @@ theorem contactFactorField_chart_room {o p : ℕ} (q : ℝ) (weight : Fin (o + p
     (swapLastTwoCLM_involutive (Fin.snoc chartCenter (0 : ℂ))).symm
   rw [hc, swapLastTwo_dist (n := o + p)]
   exact hz
-
-/-- The original larger room determines finitely many contact centers before
-every later profile tolerance. Exchanging the last two coordinates sends each
-center to the center of a ball of radius twice the common contact room. That
-radius is the scalar-factor radius whose doubled ball is the fourfold contact
-room, and the common bound is twice the original bound.
-Source: 09-subdivision.tex:115–145,384–401; 10-terminal.tex:64–80. -/
-theorem contact_scalar_factor_rooms {o p : ℕ} (q : ℝ) (weight : Fin (o + p + 1) → ℝ)
-    (g : BoundedAnalyticField (o + p + 1)) (center : ComplexSpace (o + p + 1))
-    (radius : ℝ) (hradius : 0 < radius)
-    (hlarger : ball center (2 * radius) ⊆ g.domain) :
-    ∃ (width room : ℝ) (count : ℕ) (chartCenter : Fin count → ComplexSpace (o + p + 1)),
-      0 < width ∧ width ≤ (1 / 2 : ℝ) ∧ 0 < room ∧
-      (∀ j, chartCenter j ∈ closedBall center (3 * radius / 2) ∧
-        ball (Fin.snoc (chartCenter j) (0 : ℂ)) (4 * room) ⊆
-          (contactEulerField q weight g).domain) ∧
-      ∀ x ∈ ball center radius, ∀ s : ℝ, |s| < width →
-        ∃ j, swapLastTwoCLM (o + p)
-            (Fin.snoc (fun k => x k * ((1 + s) ^ (-weight k) : ℝ)) (s : ℂ)) ∈
-          ball (swapLastTwoCLM (o + p) (Fin.snoc (chartCenter j) (0 : ℂ))) (2 * room) := by
-  obtain ⟨width, room, count, chartCenter, hwidth, hhalf, hroom, hcenters, hcover⟩ :=
-    original_contact_uniform_rooms q weight g center radius hradius hlarger
-  refine ⟨width, room, count, chartCenter, hwidth, hhalf, hroom, hcenters, ?_⟩
-  intro x hx s hs
-  obtain ⟨j, hj⟩ := hcover x hx s hs
-  refine ⟨j, ?_⟩
-  rw [mem_ball] at hj ⊢
-  have hdist := swapLastTwo_dist (n := o + p)
-    (Fin.snoc (fun k => x k * ((1 + s) ^ (-weight k) : ℝ)) (s : ℂ))
-    (Fin.snoc (chartCenter j) (0 : ℂ))
-  rw [hdist]
-  exact lt_of_lt_of_le hj (by linarith)
-
-/-- Each contact chart is a scalar factor before any later profile tolerance.
-The factor is assembled in the proof, so later statements can use its radius,
-bound, center, and clock-shifted value without unfolding the analytic field. -/
-theorem exists_contact_scalar_factor {a o p : ℕ} (ordinary : Space a → Space o) (q : ℝ)
-    (weight : Fin (o + p + 1) → ℝ) (g : BoundedAnalyticField (o + p + 1))
-    (chartCenter : ComplexSpace (o + p + 1)) (room : ℝ) (hroom : 0 < room)
-    (hball : ball (Fin.snoc chartCenter (0 : ℂ)) (4 * room) ⊆
-      (contactEulerField q weight g).domain) :
-    ∃ factor : ScalarFactor a (p + 1),
-      factor.ordinaryCount = o ∧
-      factor.radius = 2 * room ∧
-      factor.field.bound = 2 * g.bound ∧
-      HEq factor.center (swapLastTwoCLM (o + p) (Fin.snoc chartCenter (0 : ℂ))) ∧
-      ball factor.center (2 * factor.radius) ⊆ factor.field.domain ∧
-      ∀ (p₀ : Space a) (profiles : Space p) (clock state : ℝ),
-        factor.value p₀ (Fin.snoc profiles clock) state =
-          (contactEulerField q weight g).realValue
-            (contactOrderedArgument (ordinary p₀) profiles state clock) := by
-  let factor : ScalarFactor a (p + 1) :=
-    { ordinaryCount := o
-      ordinary := ordinary
-      center := swapLastTwoCLM (o + p) (Fin.snoc chartCenter (0 : ℂ))
-      radius := 2 * room
-      radius_positive := mul_pos (by norm_num : (0 : ℝ) < 2) hroom
-      field := contactFactorField q weight g
-      larger_room := by
-        intro z hz
-        apply contactFactorField_chart_room q weight g chartCenter room hroom hball
-        change dist z (swapLastTwoCLM (o + p) (Fin.snoc chartCenter (0 : ℂ))) <
-          2 * (2 * room) at hz
-        rw [show (2 : ℝ) * (2 * room) = 4 * room by ring] at hz
-        exact hz }
-  refine ⟨factor, rfl, rfl, rfl, HEq.rfl, factor.larger_room, ?_⟩
-  intro p₀ profiles clock state
-  rw [ScalarFactor.value, ScalarFactor.arguments, factorOrderedArgument_eq_append]
-  exact contactFactorField_argument_value q weight g (ordinary p₀) profiles clock state
-
-#print axioms contactFactorField
-#print axioms contactFactorField_bound
-#print axioms contactFactorField_real_value
-#print axioms contactFactorField_argument_value
-#print axioms contactFactorField_chart_room
-#print axioms contact_scalar_factor_rooms
-#print axioms exists_contact_scalar_factor
 
 end Hilbert16.TerminalModels

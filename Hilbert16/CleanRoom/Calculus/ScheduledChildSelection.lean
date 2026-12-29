@@ -1,39 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
 import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
 import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.Retest.FormalArray
 /-! # The finite gap probes for analytic operands
 
 The word order determines one positive rate for each packet and a
@@ -41,7 +11,6 @@ working class with a bounded reserve. The later transition budgets
 are absent from the probe. Their only cost is at their own angles.
 Source: `03-separation.tex:91–147,1335–1354`, `04-calculus.tex:46–77,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -113,7 +82,5 @@ theorem childJetSelection (forward : ForwardContinuation D S) (full : FullForwar
     late.trans_le paid.2.2.1.2.2.2.2.2.2.2.2.2.2.1, Finset.Subset.rfl,
     childJetReply_of_inputs forward full decay same (fun j _ => (below j).trans (min_le_left _ _))
       (gaps.before kept same) paid⟩
-
-#print axioms childJetSelection
 
 end Hilbert16.CleanRoom

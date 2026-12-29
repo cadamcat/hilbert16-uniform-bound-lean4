@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredCutoffBaseline
-import Hilbert16.CleanRoom.Calculus.NumberCutoffGtEngine
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.CutoffGtSmall
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.PointTaylor
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceWindows
 /-! # The scaled cutoff comparison
 
 The pointwise calculation scales the actual cost and keeps the separate numerical floor for the small case.
 Source: 03-separation.tex:640–700.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology BigOperators
@@ -37,7 +14,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
   {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
   {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-
 
 set_option maxHeartbeats 6000000 in
 theorem exists_cutoff_gt_engine_of_lower_scaled_of_spare (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G)
@@ -323,72 +299,5 @@ theorem exists_cutoff_gt_engine_of_lower_scaled_of_spare (Q : CoupledQuantitativ
     exact base.trans ((mul_le_mul_of_nonneg_right floor_le base0).trans (by
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left cost mul0))
-
-set_option maxHeartbeats 6000000 in
-theorem exists_cutoff_gt_engine_of_lower_scaled (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G)
-    (htaylor : 1 ≤ R.taylorOrder) (e : ℝ) (he : 0 < e) (heps : ∀ i j, j < p → e ≤ (A.test i).geometry.epsilon j) :
-    ∃ (δ T Lmin Smin cS acoef K : ℝ), 0 < δ ∧ 1 ≤ T ∧ 1 ≤ Lmin ∧ 1 ≤ Smin ∧
-      0 < cS ∧ 0 < acoef ∧ 1 < K ∧
-      ∀ (i : ι) (sign : Bool) (q : Fin (G.packet i sign).sourceCount) (rule : C.Cutoff) (r : Fin m)
-        (hrj : r < (G.packet i sign).sourceBand q) (hr : r ∉ Set.range F.freeNode)
-        (hbefore : ∀ l, l < (G.packet i sign).sourceBand q → F.coefficient r l = 0)
-        (cosineNode : Option (Fin m))
-        (hlater : ∀ l, cosineNode = some l → (G.packet i sign).sourceBand q ≤ l),
-        ((G.packet i sign).source q).mechanism = .cutoff rule r hrj hr hbefore cosineNode hlater →
-        ∀ σ : Fin m, 0 < F.coefficient r σ → (∀ l, l < σ → F.coefficient r l = 0) → p < σ →
-        ∀ z, z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        ((G.packet i sign).source q).value z ≠ 0 →
-        (A.test i).geometry.commonStart + Real.exp (-z.re) / 32 < z.re →
-        (∀ v ∈ Icc (z.re - 1) (z.re + 1), (A.test i).geometry.commonStart < v →
-          (A.test i).geometry.error.value v ≤ min δ (1 / 2)) →
-        B.error.value z.re ≤ 1 →
-        (∀ l, Lmin ≤ (A.test i).path.referenceLog l z.re) →
-        (∀ l, Smin ≤ (A.test i).path.rate l z.re) →
-        (∀ c l : Fin m, c < l →
-          T ≤ (A.test i).path.referenceLog c z.re - (A.test i).path.referenceLog l z.re) →
-        ∀ Φ multiplier floor : ℝ, 0 ≤ multiplier → 0 ≤ floor →
-        (¬ (cS * (A.test i).path.referenceLog p z.re ^ 2 <
-            Real.exp ((A.test i).path.referenceLog σ z.re) *
-              (1 + (A.test i).path.referenceLog σ z.re) ^ (2 * Q.polylogPower + 2)) →
-          floor ≤ multiplier * ((G.packet i sign).source q).costLower) →
-        0 ≤ Φ → 2 * (2 + |B.sideWeight| * (m : ℝ)) ≤ B.x i z →
-        (∀ t : Fin m, t < p → Φ * cutoffGtSmallConstant (e / 2) *
-          (1 + ((A.test i).path.rate t z.re - (A.test i).path.rate p z.re)) ≤
-            floor * Real.exp ((A.test i).path.referenceLog t z.re -
-              (A.test i).path.referenceLog p z.re)) →
-        (cS * (A.test i).path.referenceLog p z.re ^ 2 <
-            Real.exp ((A.test i).path.referenceLog σ z.re) *
-              (1 + (A.test i).path.referenceLog σ z.re) ^ (2 * Q.polylogPower + 2) →
-          Φ * B.x i z ≤ multiplier * Real.exp (Real.log G.sourcePrecision +
-            (acoef * (A.test i).path.scale σ z.re /
-                (2 * (A.commonBound + 1) *
-                  (1 + (A.test i).path.referenceLog σ z.re) ^ (Q.bufferPower + 5)) -
-              (R.taylorOrder + 2 : ℝ) * A.commonBound) - 1 -
-            (Q.bufferPower : ℝ) * ((A.test i).path.referenceLog σ z.re + Real.log K)) ∨
-          Φ * B.x i z ≤ multiplier * ((G.packet i sign).source q).cost z) →
-        Φ * B.x i z ≤ multiplier * ((G.packet i sign).source q).cost z := by
-  obtain ⟨δ, T, Lmin, Smin, cS, acoef, K, δ0, T1, L1, S1, cS0, acoef0, K1, paid⟩ :=
-    exists_cutoff_gt_engine_of_lower_scaled_of_spare Q B htaylor e he heps
-  refine ⟨δ, T, Lmin, Smin, cS, acoef, K, δ0, T1, L1, S1, cS0, acoef0, K1, ?_⟩
-  intro i sign q rule r hrj hr hbefore cosineNode hlater hmech σ hσpos hσbefore hpσ z hz hnz
-    start error proxyError logs rates gaps Φ multiplier floor mul0 floor0 hfloor Φ0 big hΦ large
-  refine paid i sign q rule r hrj hr hbefore cosineNode hlater hmech σ hσpos hσbefore hpσ z hz hnz
-    start error proxyError logs rates gaps Φ multiplier floor mul0 floor0 hfloor Φ0 big (fun _ => ?_) large
-  let P := (A.test i).path
-  let j := (G.packet i sign).sourceBand q
-  have hrp := hrj.trans_le ((G.packet i sign).sourceBand_le q)
-  have started := (G.packet i sign).source_in_band q hnz
-  have earlier (t : Fin m) (ht : t < p) : 0 ≤ P.rate t z.re - P.rate p z.re :=
-    sub_nonneg.mpr ((A.test i).geometry.real_rate_order sign j t p z.re started.1 ht).le
-  have separated (l : Fin m) (hrl : r < l) : 0 ≤ P.referenceLog r z.re - P.referenceLog l z.re :=
-    (zero_le_one.trans T1).trans (gaps r l hrl)
-  obtain ⟨outer, inner⟩ := cutoff_gt_small_scaleBounds_of_spare (fun t => P.referenceLog t z.re)
-    (fun t => P.rate t z.re) hrp (half_pos he) Φ0 earlier hΦ
-    (le_mul_of_one_le_right floor0 (by linarith [earlier r hrp])) (fun l hrl _ =>
-      le_mul_of_one_le_right floor0 (by rw [← Real.exp_zero]; exact Real.exp_le_exp.mpr (separated l hrl)))
-  exact ⟨outer, fun l hnode hlp => inner l (hrj.trans_le (hlater l hnode)) hlp⟩
-
-#print axioms exists_cutoff_gt_engine_of_lower_scaled_of_spare
-#print axioms exists_cutoff_gt_engine_of_lower_scaled
 
 end Hilbert16.CleanRoom

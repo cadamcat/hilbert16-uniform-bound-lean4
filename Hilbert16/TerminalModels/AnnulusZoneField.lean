@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnnulusCellBin
-import Hilbert16.TerminalModels.AnnulusMasterField
 import Hilbert16.TerminalModels.AnnulusZoneChart
-import Hilbert16.TerminalModels.AnnulusZoneTools
 /-! # The simple-root factor of the resonance zone
 
 The box factor of the resonance zone is the master field read in the box

@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCalibrated
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDirect
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDirectBoth
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Fresh directions after independent calibration -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -75,8 +56,5 @@ theorem fresh_rows {ξ : Fin (D.n+D.k)} (fresh : ξ ∉ range g.position)
     erw [ScheduledPreparedRetention.position, Fin.addCases_right, select_free] at eq
     rw [row, selectIndex, Fin.addCases_right]
     exact eq
-
-#print axioms unit_direction
-#print axioms fresh_rows
 
 end Hilbert16.CleanRoom.Route.ScheduledCalibratedInput

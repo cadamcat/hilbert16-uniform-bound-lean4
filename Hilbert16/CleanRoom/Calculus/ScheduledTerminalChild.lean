@@ -1,42 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalEarlierCut
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalRead
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalPreciseWorkingChild
-import Hilbert16.CleanRoom.Calculus.TerminalRootClock
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedAdvance
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.ScheduledTerminalRead
 /-! # The root and child couplings on scheduled strips
 
 Each step fixes its displacement with the working request. Earlier
@@ -45,7 +11,6 @@ The selected successor retains a cofinal tail of the actual paths.
 Source: `03-separation.tex:91–112,142–172,1065–1116,1211–1255,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -150,8 +115,5 @@ theorem ScheduledPhaseSelection.childStrip {c : ℝ}
   exact ⟨N, ⟨W, next, coupling, collar, step.issued.certified⟩,
     ⟨rfl, step.issued, step.listed, control, packet⟩, proxies,
     CofinalRoomAdvance.of_successor N step.successor step.rooms, step.angles⟩
-
-#print axioms ScheduledPhaseSelection.startStrip
-#print axioms ScheduledPhaseSelection.childStrip
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

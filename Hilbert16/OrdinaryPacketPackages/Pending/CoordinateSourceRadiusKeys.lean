@@ -1,24 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateMainUses
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceListsNhds
-import Hilbert16.OrdinaryPacketPackages.Pending.SourceCutRadius
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
+import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -46,18 +28,6 @@ theorem useLevel_bandUse (sign : Bool) (i : Fin m) (α : Space i.val) (node : Op
   rw [if_neg]
   rintro ⟨_, other⟩
   exact other rfl
-
-private theorem useLevel_fixedZeroUse (C : PacketCore Tag F n b) {y : PacketDomainUse m}
-    (hy : y ∈ fixedZeroUses C) : useLevel y = 1 := by
-  rcases (mem_fixedZeroUses C y).mp hy with main | ⟨l, i, sign, rfl⟩ | ⟨l, sign, rfl⟩
-  · simp only [fixedZeroMainUses, List.mem_flatMap, List.mem_map] at main
-    obtain ⟨sign, _, i, _, rfl⟩ := main
-    exact useLevel_bandUse sign i 0 none
-  · exact useLevel_bandUse sign i 0 (some l)
-  · unfold useLevel
-    rw [if_neg]
-    rintro ⟨below, _⟩
-    exact Nat.lt_irrefl m below
 
 theorem useLevel_le_two (y : PacketDomainUse m) : useLevel y ≤ 2 := by
   unfold useLevel
@@ -226,8 +196,5 @@ theorem coordinateSourceRadius_newLabel_subset (P : RealPacketField Tag F n b) (
   · exact deep t.sign t.band t.prefixValues (coordinateSourceRadius_le_generated P.core K ht
       (sourceUse_mem_coordinateGeneratedUses P j t (y := sourceParentUse t)
         (Or.inl List.mem_cons_self))) hU
-
-#print axioms coordinateSourceRadius_newUse_subset
-#print axioms coordinateSourceRadius_newLabel_subset
 
 end Hilbert16.OrdinaryPacketPackages

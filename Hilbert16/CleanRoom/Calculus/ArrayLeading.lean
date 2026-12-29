@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.CleanRoom.Calculus.ArrayInverse
 /-! # Maps of coefficients and the leading coefficient of one step
 
 A ring homomorphism acts on arrays through their coefficients and commutes with the weights and the slices. On arrays
@@ -16,7 +8,6 @@ of the depth after a node, the slices at that node are constant, so the leading 
 re-expansion is the finite collision sum of the leading coefficients.
 Source: `04-calculus.tex:1018–1049,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -87,11 +78,6 @@ variable {q : ℕ} (ρ : ArrayRules m q R)
 def coefficientJet : List (Fin q) → R → R
   | [], x => x
   | i :: w, x => ρ.deriv i (coefficientJet w x)
-
-theorem coefficientJet_zero (w : List (Fin q)) : ρ.coefficientJet w 0 = 0 := by
-  induction w with
-  | nil => rfl
-  | cons i w ih => rw [coefficientJet, ih, ρ.deriv_zero]
 
 /-- The leading coefficients of the factors of the recursion. Source: `04-calculus.tex:1018–1049`. -/
 def leadingAtom (j : Fin m) : OwningTaylorAtom q → R
@@ -212,8 +198,6 @@ theorem step_leading {X : CoefficientArray m R} (hX : Depth (j.val + 1) X) (g : 
   · exact (correction_nonneg_leading first deep inverse _ _).2
 
 end Step
-
-#print axioms step_leading
 
 end ArrayRules
 

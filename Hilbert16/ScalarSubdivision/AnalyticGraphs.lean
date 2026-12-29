@@ -1,14 +1,5 @@
 import Mathlib.Order.Interval.Set.Infinite
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-! # Finite analytic graphs in definable relations -/
 
 noncomputable section
@@ -139,9 +130,5 @@ theorem finiteAnalyticGraphs {n : ℕ} {X : Set (Space (n + 1))}
     (hX : GloballySubanalytic X) (hfinite : ∀ p, {t : ℝ | Fin.snoc p t ∈ X}.Finite) :
     Nonempty (FiniteAnalyticGraphs X) :=
   finiteAnalyticGraphs_of_refinement Hilbert16.Blueprint.Packages.analytic_cell_refinement hX hfinite
-
-#print axioms analyticCell_graph_of_finite_fibers
-#print axioms finiteAnalyticGraphs_of_refinement
-#print axioms finiteAnalyticGraphs
 
 end Hilbert16.ScalarSubdivision

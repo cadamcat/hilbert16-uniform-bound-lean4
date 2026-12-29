@@ -1,30 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prepared scalar reply on the common ordinary box
 
 The earlier family is read with the threshold of the working tests.
@@ -34,7 +8,6 @@ at each band and the growth for every smaller finite demand.
 Source: `03-separation.tex:91–147,191–205`,
 `04-calculus.tex:34–77,95–109,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -109,8 +82,5 @@ theorem gapReplyAtTests {cuts : WorkingCuts K W}
       exact ready
     obtain ⟨room, bound⟩ := targets i z read
     exact ⟨fun past => room (congrFun tests i ▸ past), bound⟩
-
-#print axioms PreparedListAnswerData.gapCutoffs
-#print axioms gapReplyAtTests
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

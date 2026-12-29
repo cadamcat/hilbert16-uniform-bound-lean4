@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Owning occurrences at a retained sample -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -56,7 +50,4 @@ theorem PacketAtom.OccursAt.of_incident_bands {a : PacketAtom C} {z : ℂ}
     exact PacketTest.RawSampleOccurrence.of_incident_bands occurrence incident
   | background | logarithm | cutoff => trivial
 
-#print axioms PacketTest.rawSampleOccurrence_iff
-#print axioms PacketTest.RawSampleOccurrence.of_incident_bands
-#print axioms PacketAtom.OccursAt.of_incident_bands
 end Hilbert16.Blueprint

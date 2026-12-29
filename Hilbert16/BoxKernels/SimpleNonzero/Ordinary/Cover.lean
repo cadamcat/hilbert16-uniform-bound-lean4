@@ -1,36 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Cover
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.LetterDef
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Pending.OuterPos
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Pending.ZoneMem
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Room
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Small
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Subarc
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Cover
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleZero.Covers
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.MixSmallCover
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalModels.ComplexActionField
+import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Family
 /-!
 # Ordinary letters cover the bounded-ratio subarcs of bounded length
 

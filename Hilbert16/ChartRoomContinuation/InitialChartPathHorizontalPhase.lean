@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
 import Hilbert16.Blueprint.FlagCalculus.SourceDefects
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalCoordinates
-import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
 /-! # The horizontal phase bound for a holomorphic determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -39,7 +36,5 @@ theorem initialPath_horizontalPhase_of_analytic {m k : ℕ} {F : FlagSignature m
   change ‖fderiv ℝ L z 1 + Complex.I * fderiv ℝ L z Complex.I‖ ≤ _
   rw [zero, norm_zero]
   exact (Real.exp_pos _).le
-
-#print axioms initialPath_horizontalPhase_of_analytic
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

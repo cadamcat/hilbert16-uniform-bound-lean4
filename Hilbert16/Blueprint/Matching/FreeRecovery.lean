@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 /-! # Returning free variations to the original total zero set -/
 
 noncomputable section
@@ -136,9 +125,5 @@ theorem original_nonisolated_of_packet_variation (P : CommonFlagPacketSystem T)
     _ = P.recover q (fun j => P.map (P.anchors.point q) (Fin.castAdd T.added j)) :=
       congrArg (P.recover q) hproject_equal
     _ = _ := hrec.self_of_nhds ha hsel (P.anchors_zero hzero q)
-
-#print axioms CommonFlagPacketSystem.scalar_zero_iff
-#print axioms CommonFlagPacketSystem.anchors_zero
-#print axioms original_nonisolated_of_packet_variation
 
 end Hilbert16.Blueprint

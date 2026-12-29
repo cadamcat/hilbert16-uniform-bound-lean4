@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
 import Hilbert16.CleanRoom.Calculus.PositiveLimitJoint
+import Hilbert16.TerminalAtlas.InitialChartDataOf
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RootGrowth
 import Hilbert16.CleanRoom.Calculus.WordZeroCoefficient
-import Hilbert16.ComplexExtension.StrongUnit
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.Pending.InitialChartData
 /-! # The zero coefficients of the words on a ball about the germ
 
 The jets of an ordinary word of the extension of an analytic function of the ordinary coordinates are the jets of the
@@ -34,7 +16,6 @@ the domains of the zero coefficients of the finitely many words up to a length, 
 ordinary word is the jet of the word of the zero coefficient of the packet.
 Source: `04-calculus.tex:90–109,245–277,356–402,561–571`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -264,10 +245,5 @@ theorem retainedChain_zeroCoefficientJetsOn (hm : 0 < m) (C : PacketCore Tag F n
   have hyU₀ : (fun l => y (Fin.castAdd k l)) ∈ U₀ := hballU₀ hy
   rw [complexIndependentJet_extension_eqOn hU₀open hg w hord hyU₀]
   exact (heq hy).symm
-
-#print axioms complexIndependentJet_extension_eqOn
-#print axioms germ_complexIndependentJet
-#print axioms ordinaryCoefficient_eqOn_of_realGerm'
-#print axioms retainedChain_zeroCoefficientJetsOn
 
 end Hilbert16.CleanRoom

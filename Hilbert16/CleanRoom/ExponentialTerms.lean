@@ -1,34 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BandTerms
-import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.GraftTerms
-import Hilbert16.CleanRoom.LeafTerms
-import Hilbert16.CleanRoom.RawTerms
 import Hilbert16.CleanRoom.SeriesTerms
-import Hilbert16.CleanRoom.TailTerms
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSeries
+import Hilbert16.CleanRoom.LeafTerms
 /-! # Descent through the exponential of a background -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -72,7 +47,5 @@ theorem CoefficientTerms.exponential (p : Fin m) (hp : 0 < p.val) (l : Fin m) :
         (retainedExpCoef_sources C D (nextBand p next) (Nat.succ_pos _) l)) rfl
       (CoefficientTerms.exponential (nextBand p next) (Nat.succ_pos _) l)
 termination_by m - p.val
-
-#print axioms CoefficientTerms.exponential
 
 end Hilbert16.CleanRoom.Calculation

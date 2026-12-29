@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
 import Hilbert16.OwningSymbols.Band
 /-! # Transporting band evaluations while retaining their jets -/
 
@@ -58,20 +52,6 @@ def bandEvalTransport (d : ℕ) (L : TailEvalOn S V E)
       L.requested sign j α hα
   domain_uses := fun u hu hb hg => by
     simpa only [bandEvalDomain, if_pos (huses u hu)] using L.domain_uses u hu hb hg
-
-theorem bandEvalTransport_jet (d : ℕ) (L : TailEvalOn S V E)
-    (hraw : ∀ sign (α : PacketLabel m), α.1.val ≤ d → W.raw sign α = V.raw sign α)
-    (hlabels : ∀ sign (α : PacketLabel m), (sign, α) ∈ S.labels → α.1.val ≤ d)
-    (huses : ∀ u ∈ S.domainUses, u.label.1.val ≤ d)
-    (sign : Bool) (α : PacketLabel m) :
-    ((bandEvalTransport d L hraw hlabels huses).raw sign α).jet = (L.raw sign α).jet := rfl
-
-theorem bandEvalTransport_lift (d : ℕ) (L : TailEvalOn S V E)
-    (hraw : ∀ sign (α : PacketLabel m), α.1.val ≤ d → W.raw sign α = V.raw sign α)
-    (hlabels : ∀ sign (α : PacketLabel m), (sign, α) ∈ S.labels → α.1.val ≤ d)
-    (huses : ∀ u ∈ S.domainUses, u.label.1.val ≤ d)
-    (sign : Bool) (α : PacketLabel m) :
-    ((bandEvalTransport d L hraw hlabels huses).raw sign α).lift = (L.raw sign α).lift := rfl
 
 theorem bandEvalDomain_subset (d : ℕ) (L : TailEvalOn S V E) (sign : Bool)
     (α : PacketLabel m) : bandEvalDomain d L sign α ⊆ L.domain sign α := by

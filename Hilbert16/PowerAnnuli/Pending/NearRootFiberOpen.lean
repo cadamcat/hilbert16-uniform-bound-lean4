@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Fibers of the near-root band are open
 

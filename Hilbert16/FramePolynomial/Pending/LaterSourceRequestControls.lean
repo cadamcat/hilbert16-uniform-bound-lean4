@@ -1,22 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.HeldContextItems
 import Hilbert16.FramePolynomial.LaterSourceRequest
 import Hilbert16.FramePolynomial.RetainedTransitions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-!
 # Controls of later context requests
 
 Source: 03-separation.tex:91–112,1211–1287; 04-calculus.tex:34–77,101–109.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial

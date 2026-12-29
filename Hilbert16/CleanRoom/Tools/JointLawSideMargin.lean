@@ -1,23 +1,11 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideProfile
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideThreshold
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSidePhase
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlope
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # The distance between the sides of two powers
 
 A side of a smaller power lies below the side of a larger power by a fixed power of the real logarithm over the angular
 speed. So the whole room below the new side, with twice its side width, lies below the old side.
 Source: `02-flags.tex:581–634,659–697`; `03-separation.tex:43–54,142–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -331,8 +319,5 @@ theorem side_margin_of_lowerPower {κ : ℝ} (gap : 0 < κ) :
     exact le_of_mul_le_mul_left this speedPos
   change h + 2 * (1 / (c * r * y ^ power)) ≤ s
   linarith
-
-#print axioms sideCorrection_drop
-#print axioms side_margin_of_lowerPower
 
 end Hilbert16.CleanRoom.JointGrowth

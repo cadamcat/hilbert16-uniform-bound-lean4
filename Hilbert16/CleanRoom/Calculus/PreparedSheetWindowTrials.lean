@@ -1,43 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
+import Hilbert16.CleanRoom.Calculus.SheetWindowTargets
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
 import Hilbert16.CleanRoom.Calculus.PreparedTrialFreeRay
-import Hilbert16.CleanRoom.Calculus.SegmentTrials
-import Hilbert16.CleanRoom.Calculus.SheetTrialFamily
-import Hilbert16.CleanRoom.Calculus.SheetWindowTargets
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Prepared sheet trials on the original anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -174,47 +142,5 @@ theorem exists_preparedSquareWindowTrials_withReference {S : RealSquarePacketSys
     · refine Fin.addCases (fun l => ?_) (fun l => ?_) l <;>
         simp only [ordinaryGraphInput, PacketTest.input, Fin.append_left, Fin.append_right]
     · simp only [ordinaryGraphInput, PacketTest.input, Fin.append_right]
-
-/-- A prepared square supplies the same trials over its explicit earlier reference. -/
-theorem exists_preparedSquareWindowTrials {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {order J : ℕ} (orders : order ≤ J) {N₁ : Set (Space n)} {jets₂ : ℕ} {ρ : ℝ}
-    (branch : X.square.BranchTestJetsIn room B (J + 2) N₁ jets₂ ρ)
-    {near : Set (ComplexSpace (n + q))} {radius : ℝ} (radius0 : 0 < radius)
-    (fit : ball (complexify (Fin.append b u)) radius ⊆
-      near ∩ {z : ComplexSpace (n + q) | (fun j => (z j).re) ∈ W.chart.ordinaryDomain})
-    (shape : LeftSlack.BlockShape F) {reserve span step : ℝ}
-    (span0 : 0 < span) (step0 : 0 ≤ step) (enough : span + step + 1 < reserve) :
-    ∃ jets : ℕ, ∀ (R : PacketRequest m n k b) {ι : Type} (A : ControlledPacketTests F b R ι) {nonnegative : 0 ≤ reserve}
-      (earlier : PreparedBeforeData A reserve nonnegative),
-      jets ≤ R.jetOrder → jets ≤ R.taylorOrder → (∀ i, TunedFreeRules (A.test i).path) →
-      Nonempty (OrdinaryTaylorControl A R.taylorOrder) → ∀ E : ℝ, 0 ≤ E →
-      ∃ (far : RateThreshold m) (Index : Type) (member : Index → ι)
-        (Y : WindowFrameTrials W.chart near order (earlier.reference.reindex member)),
-        CommonFar A far ∧
-        (∀ a, (A.test (member a)).workingAnchor - R.backstep ≤ (Y.point a).re) ∧
-        (∀ a, Y.start a = (Y.point a).re - span) ∧
-        (∀ start, Y.tests.SlowAbout (fun a => (A.test (member a)).path.anchor) start) ∧
-        (∀ a, Y.point a ∈ usablePacketBand (A.test (member a)) (Y.sign a) (Y.band a)) ∧
-        (∀ a t, Y.tests.reference a t ∈ W.chart.ordinaryDomain) ∧
-        (∀ a, FreeRay W.chart (earlier.reference.test (member a)).path (Y.start a - step)) ∧
-        (∀ a, Y.tests.reference a (Y.point a).re =
-          Fin.append ((A.test (member a)).ordinary.real_reference (Y.point a).re)
-            (B.value (packetRealSourcePath (A.test (member a)) (Y.point a).re))) ∧
-        ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-          far.Ready (A.test i).path z.re → BranchColumn W.chart room B N₁ (A.test i) z.re →
-          complexify (Fin.append ((A.test i).ordinary.real_reference z.re)
-            (B.value (packetRealSourcePath (A.test i) z.re))) ∈ ball (complexify (Fin.append b u)) (radius / 3) →
-          ∀ v v' : ComplexSpace q,
-            ‖v - branchTaylor B.value (A.test i) (J + 2) z‖ ≤ E * |z.im| ^ (J + 3) →
-            ‖v' - branchTaylor B.value (A.test i) (J + 2) z‖ ≤ E * |z.im| ^ (J + 3) →
-            ∀ t ∈ Icc (0 : ℝ) 1, ∃ a, member a = i ∧ Y.sign a = sign ∧ Y.band a = j ∧ Y.point a = z ∧
-              Y.input a = ordinaryGraphInput ((A.test i).input z) (segmentAt v v' t) := by
-  obtain ⟨jets, read⟩ :=
-    exists_preparedSquareWindowTrials_withReference X anchors room B orders branch radius0 fit shape span0 step0 enough
-  exact ⟨jets, fun R {ι} A {nonnegative} earlier => read R A earlier.toPreparedReferenceData⟩
-
-#print axioms exists_preparedSquareWindowTrials_withReference
-#print axioms exists_preparedSquareWindowTrials
 
 end Hilbert16.CleanRoom

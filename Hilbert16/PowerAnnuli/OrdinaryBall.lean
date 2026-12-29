@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.PowerAnnuli.ClockPowerChange
-import Hilbert16.PowerAnnuli.GeneralSwap
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.SwapData
 /-!
 # A factor room around a whole ball of ordinary values
 
@@ -49,9 +39,6 @@ def ordProj (w : ComplexSpace (k + r + 1)) : ComplexSpace (k + r + 1) :=
 profiles and state lie within `s` of zero. -/
 def ordBallSet (c : ComplexSpace k) (ρ s : ℝ) : Set (ComplexSpace (k + r + 1)) :=
   {w | ‖argOrdC w - c‖ < ρ ∧ ‖argProfC w‖ < s ∧ ‖w (Fin.last _)‖ < s}
-
-theorem ordProj_apply (w : ComplexSpace (k + r + 1)) (i : Fin (k + r + 1)) :
-    ordProj w i = if (i : ℕ) < k then w i else 0 := rfl
 
 theorem argOrdC_ordProj (w : ComplexSpace (k + r + 1)) : argOrdC (ordProj w) = argOrdC w := by
   funext i

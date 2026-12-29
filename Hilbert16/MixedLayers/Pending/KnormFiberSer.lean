@@ -1,7 +1,4 @@
 import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 /-!
 # The joint fiber norm of a fiber series
 -/

@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Sequences
-import Mathlib.Tactic.Linarith
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.ExpressionAnalytic
 /-!
@@ -88,13 +86,6 @@ theorem tiltedBarrier_analytic (S : OpenSystem a n m) (ell : Space (a + n)) :
   exact Finset.analyticAt_fun_sum _ fun j _ =>
     analyticAt_const.mul ((ContinuousLinearMap.proj (R := ℝ) j).analyticAt z)
 
-theorem one_le_barrier (S : OpenSystem a n m) (z : Space (a + n)) :
-    1 ≤ barrier S z := by
-  have hc := Finset.sum_nonneg (s := Finset.univ) (fun j _ => sq_nonneg (z j))
-  have hm := Finset.sum_nonneg (s := Finset.univ) (fun j _ => sq_nonneg ((S.margin j z)⁻¹))
-  unfold barrier
-  linarith
-
 theorem coordinate_sq_le_barrier (S : OpenSystem a n m) (z : Space (a + n))
     (j : Fin (a + n)) : (z j) ^ 2 ≤ barrier S z := by
   have hle := Finset.single_le_sum (fun i (_ : i ∈ Finset.univ) => sq_nonneg (z i))
@@ -163,9 +154,3 @@ theorem tiltedBarrier_sublevel_isCompact (S : OpenSystem a n m)
   exact (barrier_sublevel_bounds S hz.1 hC (hbound z hz.2)).1
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.barrierExpression_regularAt
-#print axioms Hilbert16.ProjectionCount.barrier_analytic
-#print axioms Hilbert16.ProjectionCount.barrier_le_twice_tilted
-#print axioms Hilbert16.ProjectionCount.barrier_sublevel_bounds
-#print axioms Hilbert16.ProjectionCount.tiltedBarrier_sublevel_isCompact

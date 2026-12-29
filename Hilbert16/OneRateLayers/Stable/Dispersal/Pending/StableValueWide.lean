@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.LayerValueWide
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
+import Hilbert16.OneRateLayers.Pending.LayerValueWide
 /-!
 # The stable value is analytic on the wide room
 

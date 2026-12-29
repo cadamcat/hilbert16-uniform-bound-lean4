@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
 import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `TerminalSystem.usedCalls`

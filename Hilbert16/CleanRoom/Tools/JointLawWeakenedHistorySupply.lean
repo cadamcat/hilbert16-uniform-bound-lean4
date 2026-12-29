@@ -1,24 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawNativeLaterDemand
 import Hilbert16.CleanRoom.Tools.JointLawWeakenedHistoryDemand
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomBounds
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.OneRateLayers.PathSupply.Continuation
 /-! # Continued availability of an already paid weaker test -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -151,8 +138,5 @@ theorem statesContinue :
   exact ⟨J.state, ⟨J, rfl⟩, base, collar, window⟩
 
 end WeakenedPacketHistory
-
-#print axioms WeakenedPacketHistory.continuation
-#print axioms WeakenedPacketHistory.statesContinue
 
 end Hilbert16.CleanRoom.JointGrowth

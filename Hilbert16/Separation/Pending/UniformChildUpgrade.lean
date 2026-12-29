@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ChildRequestAt
 import Hilbert16.Separation.Pending.UniformChildStep
+import Hilbert16.ZeroTargets.PrelimPackage
 import Hilbert16.Separation.Pending.UniformMovedColumns
 import Hilbert16.Separation.Pending.UniformUpgradeTransport
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.SourceEnvelopePackage
-import Hilbert16.Separation.SourceRatiosPackage
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.Separation.WeightedMaximumPackage
-import Hilbert16.ZeroTargets.PrelimPackage
-import Hilbert16.ZeroTargets.SubtreePrelim
 /-!
 # The uniform upgrade of one earlier zero child
 

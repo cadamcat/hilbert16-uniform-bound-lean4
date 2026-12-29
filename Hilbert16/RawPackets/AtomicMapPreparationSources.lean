@@ -1,48 +1,13 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.AffineExponentialFinalDomains
 import Hilbert16.RawPackets.Pending.BoundedCallAtomFrame
 import Hilbert16.RawPackets.Pending.CoordinateAtomFinalDomains
 import Hilbert16.RawPackets.Pending.OrdinaryAnalyticAtomFrame
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # Complete preparation sources of mapped atomic fields
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–158,245–354,623–652;
 11-counting.tex:838–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AtomicMapPreparation
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.RawPacketCovers

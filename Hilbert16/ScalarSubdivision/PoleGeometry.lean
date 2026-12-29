@@ -1,7 +1,4 @@
 import Mathlib.Data.Set.Finite.Lemmas
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexRootGraphs
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 import Hilbert16.ScalarSubdivision.RootBranches
 /-! # Nearest poles and pole-free comparison disks -/
 
@@ -15,26 +12,6 @@ theorem real_distance_le_pole_distance (x : ℝ) (pole : ℂ) :
     |x - pole.re| ≤ ‖(x : ℂ) - pole‖ := by
   simpa only [Complex.sub_re, Complex.ofReal_re] using
     Complex.abs_re_le_norm ((x : ℂ) - pole)
-
-/-- A horizontally nearest root branch controls the distance to every
-complex pole, including nonreal poles. Source: 09-subdivision.tex:158–170. -/
-theorem exists_nearest_root_branch {n : ℕ} {f : MvPolynomial (Fin (n + 1)) ℝ}
-    (G : ComplexAnalyticRootGraphs f) (p : Space n) (x : ℝ)
-    (hp : p ∈ polynomialNonzeroBase f) (hne : ∃ j, p ∈ G.base j) :
-    ∃ j, p ∈ G.base j ∧ ∀ pole : ℂ,
-      MvPolynomial.eval₂ Complex.ofRealHom (Fin.snoc (fun i => (p i : ℂ)) pole) f = 0 →
-        |x - (G.value j p).re| ≤ ‖(x : ℂ) - pole‖ := by
-  classical
-  obtain ⟨j, hj, hmin⟩ := Set.exists_min_image {j | p ∈ G.base j}
-    (fun j => |x - G.realPart j p|) (Set.toFinite _) hne
-  refine ⟨j, hj, ?_⟩
-  intro pole hpole
-  obtain ⟨k, hk, hvalue⟩ := G.covers_value p hp pole hpole
-  rw [G.value_re]
-  calc
-    |x - G.realPart j p| ≤ |x - G.realPart k p| := hmin k hk
-    _ = |x - pole.re| := by rw [hvalue, G.value_re]
-    _ ≤ ‖(x : ℂ) - pole‖ := real_distance_le_pole_distance x pole
 
 theorem positive_signed_state_eq_abs (σ x c : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (hu : 0 < σ * (x - c)) : σ * (x - c) = |x - c| := by
@@ -94,8 +71,5 @@ theorem pole_free_larger_disk {x center pole z : ℂ} {r δ : ℝ}
         rw [norm_sub_rev center z]
         ring
   linarith
-
-#print axioms exists_nearest_root_branch
-#print axioms pole_free_larger_disk
 
 end Hilbert16.ScalarSubdivision

@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialMixedChartDomain
 import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The selected chart contains the closed phase bracket at the cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -46,7 +38,5 @@ theorem initialSelectedChart_cut_domain
     exact ht.2.trans_lt ((div_lt_iff₀ positive).mpr (by linarith only [large]))
   have inside : z ∈ ordinary.domain := strip.symm ▸ (zHeight : z ∈ interpolationStrip 1)
   exact ⟨entire.symm ▸ Set.mem_univ _, inside, range inside⟩
-
-#print axioms initialSelectedChart_cut_domain
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.ShortGraph
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Coordinates of short-letter system points
 
@@ -126,19 +121,5 @@ theorem shortPt_update (o' : ℝ) :
           exfalso
           apply ht
           rw [Subsingleton.elim t6 0]
-
-/-- Every system point is a short-letter system point of its blocks. -/
-theorem shortPt_eta (xp : Space (shortPDim L0 hu (k := k) (r := r))) (e : Space 4)
-    (w : Space (((L0.aux i + L0.aux j) + 4) + 1)) :
-    Fin.append xp (Fin.append e w) = shortPt L0 hu i j xp e
-      (blk1 _ _ (blk1 _ _ (blk1 _ 1 w))) (blk2 _ _ (blk1 _ _ (blk1 _ 1 w)))
-      (blk2 _ 4 (blk1 _ 1 w)) (blk2 _ 1 w 0) := by
-  unfold shortPt shortExtra
-  congr 2
-  have h1 : (fun _ : Fin 1 => blk2 (((L0.aux i + L0.aux j) + 4)) 1 w 0) =
-      blk2 (((L0.aux i + L0.aux j) + 4)) 1 w := by
-    funext t
-    rw [Subsingleton.elim t 0]
-  rw [h1, blk_append_eq, blk_append_eq, blk_append_eq]
 
 end Hilbert16.TerminalAnnuli

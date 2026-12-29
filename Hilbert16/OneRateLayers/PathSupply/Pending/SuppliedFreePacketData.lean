@@ -1,40 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRoomsOfEvaluation
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedBackground
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeForwardFamilies
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeSourceIngredients
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeStartRestrictions
-import Hilbert16.OneRateLayers.Pending.RefinesTrans
-import Hilbert16.OneRateLayers.Pending.RegimeTargets
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeRebaseDomains
 /-! # Original chart packet data with retained source histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.ChartDispersal
@@ -257,58 +226,6 @@ private theorem exists_packetData_with_certifiedSourceRetention (X : ChartDisper
     · intro hs
       exact ⟨⟨s, hs⟩, rfl⟩
 
-
-/-- The chart source retains its histories, restrictions, and same-domain
-rebase with its planned responses. Source: 03-separation.tex:78–112;
-04-calculus.tex:34–77,93–158. -/
-theorem exists_packetData_with_completeSourceRetention (X : ChartDispersal A word array E)
-    (W : PacketRegimeWitness X.core) :
-    ∃ D : PacketData X.core, (D.plan = X.plan ∧
-      CertifiedFamilyStartRestrictions D.uniform_forward_anchors ∧
-      CertifiedFamilyRebaseDomains D.uniform_forward_anchors ∧
-      D.uniform_forward_anchors.growthBound = X.growthBound ∧
-      HEq D.familyRooms (fun (R : PacketRequest m n k b) (ι : Type)
-        (T : ControlledPacketTests F b (X.plan R).working ι) =>
-        ∀ i, ChartTestRooms E (T.test i)) ∧
-      HEq D.planned_response (suppliedFreePlannedResponse X) ∧
-      (∀ R ι A hA hr E, (D.planned_response R ι A hA hr E).KeepsJoins) ∧
-      ∀ h, ChartBackgroundEvaluation X.toFlagRawJet X.nodes_pos
-        ((D.availability.state h).evaluation ()) ∧
-        ChartTestRooms E ((D.availability.state h).family.test ()) ∧
-        ∃ R₀, (D.availability.state h).request = (X.plan R₀).working) ∧
-      ∀ s : PacketPathState X.core,
-        (∃ h : D.availability.History, D.availability.state h = s) ↔
-          PlannedFreeStateWithRooms X s := by
-  obtain ⟨D, ⟨plan, start, rebase, metadata⟩, histories, _, _⟩ :=
-    exists_packetData_with_certifiedSourceRetention X W
-  exact ⟨D, ⟨plan, start, rebase.toPlannedRebase.sidePower.domains, metadata⟩, histories⟩
-
-
-/-- Choose the saturated free-state availability and its certificate when the
-original packet datum is built, retaining restrictions and same-domain rebase
-for that literal source. There is one set of constants per finite request;
-return starts may depend on the individual member.
-Source: 02-flags.tex:288–407; 03-separation.tex:78–112,1211–1299,1335–1374;
-04-calculus.tex:34–77,93–158,704–794. -/
-theorem exists_packetData_with_sourceRetention (X : ChartDispersal A word array E)
-    (W : PacketRegimeWitness X.core) :
-    ∃ D : PacketData X.core, D.plan = X.plan ∧
-      CertifiedFamilyStartRestrictions D.uniform_forward_anchors ∧
-      CertifiedFamilyRebaseDomains D.uniform_forward_anchors ∧
-      D.uniform_forward_anchors.growthBound = X.growthBound ∧
-      HEq D.familyRooms (fun (R : PacketRequest m n k b) (ι : Type)
-        (T : ControlledPacketTests F b (X.plan R).working ι) =>
-        ∀ i, ChartTestRooms E (T.test i)) ∧
-      HEq D.planned_response (suppliedFreePlannedResponse X) ∧
-      (∀ R ι A hA hr E, (D.planned_response R ι A hA hr E).KeepsJoins) ∧
-      ∀ h, ChartBackgroundEvaluation X.toFlagRawJet X.nodes_pos
-        ((D.availability.state h).evaluation ()) ∧
-        ChartTestRooms E ((D.availability.state h).family.test ()) ∧
-        ∃ R₀, (D.availability.state h).request = (X.plan R₀).working := by
-  obtain ⟨D, retained, _⟩ := exists_packetData_with_completeSourceRetention X W
-  exact ⟨D, retained⟩
-
-
 /-- The selected original datum, before its source evidence is erased.
 Source: 03-separation.tex:78–112; 04-calculus.tex:34–77,93–158. -/
 def suppliedFreePacketDataOf (X : ChartDispersal A word array E)
@@ -323,30 +240,6 @@ theorem suppliedFreePacketDataOf_sourceRetention (X : ChartDispersal A word arra
     CertifiedFamilyRebaseDomains (suppliedFreePacketDataOf X W).uniform_forward_anchors :=
   ⟨(exists_packetData_with_certifiedSourceRetention X W).choose_spec.1.2.1,
     (exists_packetData_with_certifiedSourceRetention X W).choose_spec.1.2.2.1.toPlannedRebase.sidePower.domains⟩
-
-/-- The chart rebase with retained side powers is available for the
-production installed in the selected packet datum.
-Source: 03-separation.tex:91–112,413–433. -/
-theorem suppliedFreePacketDataOf_rebaseSidePower (X : ChartDispersal A word array E)
-    (W : PacketRegimeWitness X.core) :
-    CertifiedFamilyRebaseSidePower (suppliedFreePacketDataOf X W).uniform_forward_anchors :=
-  (exists_packetData_with_certifiedSourceRetention X W).choose_spec.1.2.2.1.toPlannedRebase.sidePower
-
-/-- The installed production returns its successor at the later plan's
-working request, with the hypotheses to call the installed response.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77. -/
-theorem suppliedFreePacketDataOf_plannedRebase (X : ChartDispersal A word array E)
-    (W : PacketRegimeWitness X.core) :
-    CertifiedPlannedFamilyRebase (suppliedFreePacketDataOf X W) :=
-  (exists_packetData_with_certifiedSourceRetention X W).choose_spec.1.2.2.1.toPlannedRebase
-
-/-- The installed chart production retains the side weight and cosine
-margins on the same reply as the planned response.
-Source: 02-flags.tex:581–633; 03-separation.tex:91–112,1065–1116. -/
-theorem suppliedFreePacketDataOf_plannedRebaseWithMargins (X : ChartDispersal A word array E)
-    (W : PacketRegimeWitness X.core) :
-    CertifiedPlannedFamilyRebaseWithMargins (suppliedFreePacketDataOf X W) :=
-  (exists_packetData_with_certifiedSourceRetention X W).choose_spec.1.2.2.1
 
 /-- The same selected datum retains its chart plan, response rooms, actual
 response and original growth constants through witness selection.
@@ -367,7 +260,6 @@ theorem suppliedFreePacketDataOf_chartMetadata (X : ChartDispersal A word array 
   have h := (exists_packetData_with_certifiedSourceRetention X W).choose_spec.1
   exact ⟨h.1, h.2.2.2⟩
 
-
 /-- A state belongs to the selected availability exactly when it has the
 original chart source, free rules, planned request and chart rooms. This
 property is retained by the same witness selection as the installed response.
@@ -378,18 +270,5 @@ theorem suppliedFreePacketDataOf_history_iff (X : ChartDispersal A word array E)
       (suppliedFreePacketDataOf X W).availability.state h = s) ↔
         PlannedFreeStateWithRooms X s :=
   (exists_packetData_with_certifiedSourceRetention X W).choose_spec.2.1 s
-
-/-- The certificate of the installed forward production reads the growth
-and later-order chart bounds of the given family at its own request.
-Source: 03-separation.tex:91–112,1211–1299,1335–1374. -/
-theorem suppliedFreePacketDataOf_forward_certificate (X : ChartDispersal A word array E)
-    (W : PacketRegimeWitness X.core) :
-    let D := suppliedFreePacketDataOf X W
-    D.uniform_forward_anchors.rateConstant = 2 ∧
-      ∀ (R : PacketRequest m n k b)
-        (S : SelectedHistoryFamily D.availability D.uniform_forward_anchors.rateConstant R),
-        D.uniform_forward_anchors.certified R S ↔
-          S.LabelGrowth D.uniform_forward_anchors.growthBound ∧ ChartFamilyStarts E S.family.test :=
-  (exists_packetData_with_certifiedSourceRetention X W).choose_spec.2.2
 
 end Hilbert16.OneRateLayers.ChartDispersal

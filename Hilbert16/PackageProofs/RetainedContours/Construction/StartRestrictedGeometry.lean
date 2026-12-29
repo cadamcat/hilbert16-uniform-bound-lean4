@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 namespace Hilbert16.PackageProofs.RetainedContours
 
 open Hilbert16.Blueprint

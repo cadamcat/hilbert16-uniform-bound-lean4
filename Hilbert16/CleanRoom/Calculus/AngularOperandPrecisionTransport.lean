@@ -1,35 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 /-! # Transfer selected source precision through a single operand -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 6500000
 noncomputable section
 
@@ -194,8 +169,6 @@ theorem member_exists_with_precision
   obtain ⟨inside, jets⟩ := cutoffs i c
   have domain := (read.cutoffDomain i c).subset
   exact ⟨domain.trans inside, fun word z hz => (read.cutoff i c word z).trans (jets word z (domain hz))⟩
-
-#print axioms member_exists_with_precision
 
 end OperandMap
 

@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # Vertical segments of the selected chart determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -52,9 +50,5 @@ theorem initialVerticalLog_smooth {m k : ℕ} {F : FlagSignature m k}
   have covers : MapsTo line (initialVerticalSegment P j u) D.domain :=
     fun _ hv => inside (initialVerticalSegment_mem_angularRange past hv)
   exact ((D.logarithm_smooth l).of_le (by exact_mod_cast le_top)).comp smooth.contDiffOn covers
-
-#print axioms initialVerticalSegment_subset_of_rate_le
-#print axioms initialVerticalSegment_mem_angularRange
-#print axioms initialVerticalLog_smooth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

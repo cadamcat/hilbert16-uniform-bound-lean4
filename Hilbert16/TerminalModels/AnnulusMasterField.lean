@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnnulusFieldFamily
-import Hilbert16.TerminalModels.ContactClockPowers
 /-! # One raw analytic field for the later annuli of a monomial annulus
 
 Every later annulus of a monomial annulus `A τ^λ z^m F(X)` has a raw factor
@@ -308,8 +304,5 @@ theorem masterField_realValue (F0 : BoundedAnalyticField (k + r + 1)) (e : Fin 4
   rw [h1, h2, h3, h4, contactComplexPower_real _ _ hT', contactComplexPower_real _ _ hW',
     contactComplexPower_real _ _ hT', contactComplexPower_real _ _ hW']
   simp [Complex.mul_re, Complex.add_re, Complex.mul_im, hFr]
-
-#print axioms masterField
-#print axioms masterField_realValue
 
 end Hilbert16.TerminalModels

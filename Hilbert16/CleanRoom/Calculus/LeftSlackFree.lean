@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
 import Hilbert16.CleanRoom.Calculus.LeftSlackGrowth
-import Hilbert16.CleanRoom.Calculus.LeftSlackRules
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
 /-! # The free gaps read a step before a column
 
@@ -16,7 +10,6 @@ least one, and the child grows by a fixed part of itself in between. So every ga
 tuned family is read a step before, with one common far threshold.
 Source: `02-flags.tex:288–336,389–404`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -89,11 +82,6 @@ theorem LeftControlledOn.cases {A : ControlledPacketTests F b R ι} {c : ℝ} {S
   · rcases cover i with h | h
     · exact r₁ i h u late fun e he => ready e (List.mem_append_left _ he)
     · exact r₂ i h u late fun e he => ready e (List.mem_append_right _ he)
-
-/-- Past a column of a member, a step shorter than the backstep stays past the start of its path. -/
-theorem start_lt_sub (A : ControlledPacketTests F b R ι) {c : ℝ} (short : c < R.backstep) {i : ι} {u : ℝ}
-    (late : (A.test i).workingAnchor ≤ u) : (A.test i).path.start < u - c :=
-  lt_of_le_of_lt (A.test i).geometry.path_start (commonStart_lt_sub A short late)
 
 /-- The free node `l` follows the chain rule after `next`. -/
 def ChainAt (P : FreePath F) (l next : Fin k) : Prop :=
@@ -237,11 +225,5 @@ theorem cap_controlledOn (A : ControlledPacketTests F b R ι) {c : ℝ} (nonneg 
       linarith
     simp only [gapOf]
     linarith [le_abs_self L]
-
-#print axioms consecutiveFloor_ready
-#print axioms clock_le_log
-#print axioms LeftControlledOn.cases
-#print axioms chain_controlledOn
-#print axioms cap_controlledOn
 
 end Hilbert16.CleanRoom.LeftSlack

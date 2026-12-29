@@ -50,37 +50,6 @@ variable {B : BandRoom sign} {start : ℝ} {side : ℝ → ℝ}
   {hstart : B.start ≤ start} {hcontinuous : Continuous side}
   {hside : ∀ u, start < u → side u ∈ Ioo (B.good u) (B.side u)}
 
-/-- The inward room retains precisely the original room's later tail;
-the side movement does not change its lower or upper boundary. -/
-theorem inwardRoom_domain :
-    (inwardRoom B start side hstart hcontinuous hside).domain =
-      B.domain ∩ {z : ℂ | start < z.re} := by
-  ext z
-  constructor
-  · rintro ⟨hu, hlower, hupper⟩
-    exact ⟨⟨hstart.trans_lt hu, hlower, hupper⟩, hu⟩
-  · rintro ⟨⟨_, hlower, hupper⟩, hu⟩
-    exact ⟨hu, hlower, hupper⟩
-
-/-- Shrinking the collar preserves all original collar estimates. -/
-theorem inwardRoom_collar_subset :
-    (inwardRoom B start side hstart hcontinuous hside).collar ⊆ B.collar := by
-  rintro z ⟨hz, hcollar⟩
-  refine ⟨(inwardRoom_domain.subset hz).1, ?_⟩
-  exact hcollar.trans_le (min_le_left _ _)
-
-/-- The new owning fringe lies in the original owning fringe. -/
-theorem inwardRoom_fringe_subset :
-    (inwardRoom B start side hstart hcontinuous hside).fringe ⊆ B.fringe := by
-  rintro z ⟨hz, hlower, hupper⟩
-  have hwidth := min_le_left (B.collarWidth z.re) ((side z.re - B.good z.re) / 4)
-  have hsideOld := (hside z.re hz.1).2
-  refine ⟨(inwardRoom_domain.subset hz).1, ?_, ?_⟩
-  · change B.good z.re - min (B.collarWidth z.re) ((side z.re - B.good z.re) / 4) <
-      signedHeight sign z at hlower
-    linarith
-  · exact hupper.trans hsideOld.le
-
 /-- A polynomial gap and an original collar bound give the same form of
 collar bound after narrowing, upon enlarging the common constant. -/
 theorem inwardRoom_collar_lower {u epsilon rate C D C' : ℝ}

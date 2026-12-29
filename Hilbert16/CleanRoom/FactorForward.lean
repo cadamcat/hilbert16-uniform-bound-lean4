@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FactorPlan
-import Hilbert16.CleanRoom.FactorRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 /-! # Forward control at the enlarged derivative requests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -94,8 +80,5 @@ def factorForward :
   certified_growth R S cert :=
     law.choose.uniform_forward_anchors.certified_growth R (originalFamily C law i S) cert
   forward_families := factorClauses C law i
-
-#print axioms factorClauses
-#print axioms factorForward
 
 end Hilbert16.CleanRoom.Calculation

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.Convex
 namespace Hilbert16.PackageProofs.BackgroundSensitivity
 

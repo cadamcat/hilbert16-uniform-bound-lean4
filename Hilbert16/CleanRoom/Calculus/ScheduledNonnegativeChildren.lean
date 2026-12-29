@@ -1,39 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartCarried
+import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
 import Hilbert16.CleanRoom.Calculus.MemberFrame
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChartChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonPrograms
-import Hilbert16.CleanRoom.Calculus.ScheduledFullMarkedRate
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
+import Hilbert16.CleanRoom.Calculus.ScheduledChildList
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonPrograms
+import Hilbert16.CleanRoom.Calculus.ScheduledFullComparison
 /-! # A common child reading on an already cleaned tree
 
 The zeroth order selection supplies a response on the marked paths.
@@ -42,7 +16,6 @@ of that response is empty at every order. Thus neither the domain nor
 the angles nor the reserve change when the requested words grow.
 Source: `04-calculus.tex:494–537,795–817,1006–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -76,9 +49,6 @@ theorem ChildJetSelection.common_of_nonnegative (selection : ChildJetSelection D
   let W := windowWordRequest m k b N 0 back Finset.univ positive
   exact ⟨Q, W, same, fits, exactAngles, late, Finset.Subset.rfl, reply.of_nonnegative clean W⟩
 
-#print axioms ChildJetReply.of_nonnegative
-#print axioms ChildJetSelection.common_of_nonnegative
-
 namespace Route
 
 variable {V : ServedChart C} {near : ℕ → Set (ComplexSpace n)} {order : ℕ}
@@ -95,23 +65,6 @@ theorem ScheduledSourcedChart.fixedChildren (H : ScheduledSourcedChart V near or
   unfold CarriedOn
   rw [H.carriers]
   exact ⟨rfl, rfl, rfl⟩
-
-theorem ScheduledSourcedOn.commonChildren {q : ℕ} {u : Space q}
-    {K : PacketCore Tag F (n + q) (Fin.append b u)} {W : ServedChart K}
-    {area : ℕ → Set (ComplexSpace (n + q))} {X : Fin s → FrameAtom K}
-    (stored : ScheduledSourcedOn W area order (fun i => (X i).core))
-    (clean : ∀ i, (X i).core.tree.array.IsPositive → NonnegativeInnerChildren (X i).core.tree) :
-    Series.HasCommonChildren W X := by
-  obtain ⟨_, members, index, same, ⟨H⟩⟩ := stored
-  intro i positive
-  have pos := clean i positive
-  have eq : (members (index i)).core = (X i).core := same i
-  rw [← eq] at positive pos ⊢
-  obtain ⟨r, low, carried, selected⟩ := H.fixedChildren (index i) positive pos
-  exact ⟨H.datum (index i), H.paths (index i), r, low, H.data (index i), carried, selected⟩
-
-#print axioms ScheduledSourcedChart.fixedChildren
-#print axioms ScheduledSourcedOn.commonChildren
 
 end Route
 end Hilbert16.CleanRoom

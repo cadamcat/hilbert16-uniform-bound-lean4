@@ -5,28 +5,10 @@ import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
 import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.HistoryComparison
-import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OldComparisonJacobian
-import Hilbert16.CleanRoom.Calculus.OldJacobianFromTerminal
-import Hilbert16.CleanRoom.Calculus.OldTubeEquation
-import Hilbert16.CleanRoom.Calculus.OriginalComparisonRoom
 import Hilbert16.CleanRoom.Calculus.OriginalComplexColumns
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
+import Hilbert16.CleanRoom.Calculus.OldJacobianFromTerminal
 import Hilbert16.CleanRoom.Calculus.SelectedTubeSheet
-import Hilbert16.CleanRoom.Calculus.TerminalJacobianColumns
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ImplicitRoots.ComplexTubeRoots
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.OriginalComparisonRoom
 /-! # The tube of a fibre read at one determination
 
 If the equations of a square are represented at one determination on a closed ball of one fibre, with the
@@ -35,7 +17,6 @@ Their unknown derivatives are near the limiting ones, which gives the margin. In
 equations have a single zero.
 Source: `04-calculus.tex:825–855,889–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -176,9 +157,5 @@ theorem squareMargin :
     rw [← dist_eq_norm] at limit near ⊢
     exact (dist_triangle_right _ _ _).trans ((add_le_add limit near).trans_eq (add_halves ε))
   exact margin D (fun j => column j false) (fun j => column j true)
-
-#print axioms fiberTube
-#print axioms fiberTube_single
-#print axioms squareMargin
 
 end Hilbert16.CleanRoom

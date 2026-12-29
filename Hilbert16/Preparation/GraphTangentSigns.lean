@@ -1,10 +1,7 @@
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Tactic.Ring
 import Hilbert16.Preparation.PolynomialSignPartitions
-import Hilbert16.Preparation.Statements
 /-!
 # Tangent determinant signs on analytic graph arcs
 

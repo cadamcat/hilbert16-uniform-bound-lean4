@@ -1,12 +1,7 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additiveBCompositionCoefficient`

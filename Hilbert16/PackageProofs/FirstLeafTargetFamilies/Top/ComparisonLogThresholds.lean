@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonLogRates
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 /-!
 # Finite rate thresholds for triangular sensitivity
 
@@ -39,31 +37,6 @@ def ulog_comparisons (F : FlagSignature m k) (M : ℝ) : List (RateExpression m 
 
 def ulog_threshold (F : FlagSignature m k) (M : ℝ) : RateThreshold m :=
   ⟨ulog_comparisons F M⟩
-
-theorem ulog_clockFree (F : FlagSignature m k) (M : ℝ) : (ulog_threshold F M).ClockFree := by
-  intro e he
-  change e ∈ ulog_comparisons F M at he
-  simp only [ulog_comparisons, List.mem_append] at he
-  rcases he with (h1 | h2) | h3
-  · rw [List.mem_map] at h1
-    obtain ⟨j, -, rfl⟩ := h1
-    simp [RateExpression.ClockFree]
-  · rw [List.mem_flatMap] at h2
-    obtain ⟨i, -, hi⟩ := h2
-    unfold ulog_lead_speed at hi
-    split_ifs at hi with hfree
-    · contradiction
-    · simp only [List.mem_singleton] at hi
-      obtain rfl := hi
-      simp [RateExpression.ClockFree]
-  · rw [List.mem_flatMap] at h3
-    obtain ⟨i, -, hi⟩ := h3
-    unfold ulog_lead_gaps at hi
-    split_ifs at hi with hfree
-    · contradiction
-    · rw [List.mem_map] at hi
-      obtain ⟨l, -, rfl⟩ := hi
-      simp [RateExpression.ClockFree]
 
 theorem ulog_familyGate {R : PacketRequest m n k b} (A : ControlledPacketTests F b R ℕ) (M : ℝ) :
     familyGate A (ulog_threshold F M) := by
@@ -180,45 +153,5 @@ theorem ulog_Kd_nonneg (F : FlagSignature m k) (i : Fin m) : 0 ≤ ulog_Kd F i :
   · have hc : 0 < F.coefficient _ _ := (Classical.choose_spec (F.leading _ h)).2.1
     have hS : 0 ≤ ∑ l, |F.coefficient i l| := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
     positivity
-
-def ulog_K (F : FlagSignature m k) : ℕ → ℝ
-  | 0 => 0
-  | n + 1 =>
-    if hn : n + 1 ≤ m then
-      if ⟨m - (n + 1), by omega⟩ ∈ Set.range F.freeNode then
-        ulog_K F n
-      else
-        ulog_K F n + 1 + Real.exp 1 * ulog_K F n * ulog_Kd F ⟨m - (n + 1), by omega⟩
-    else
-      ulog_K F n
-
-theorem ulog_K_nonneg (F : FlagSignature m k) (n : ℕ) : 0 ≤ ulog_K F n := by
-  induction n with
-  | zero => simp [ulog_K]
-  | succ n ih =>
-    unfold ulog_K
-    split_ifs with hn hfree
-    · exact ih
-    · have := ulog_Kd_nonneg F ⟨m - (n + 1), by omega⟩
-      positivity
-    · exact ih
-
-theorem ulog_K_mono (F : FlagSignature m k) (n : ℕ) :
-    ulog_K F n ≤ ulog_K F (n + 1) := by
-  change ulog_K F n ≤ if hn : n + 1 ≤ m then
-      if ⟨m - (n + 1), by omega⟩ ∈ Set.range F.freeNode then
-        ulog_K F n
-      else
-        ulog_K F n + 1 + Real.exp 1 * ulog_K F n * ulog_Kd F ⟨m - (n + 1), by omega⟩
-    else
-      ulog_K F n
-  split_ifs with hn hfree
-  · rfl
-  · have hK := ulog_K_nonneg F n
-    have hKd := ulog_Kd_nonneg F ⟨m - (n + 1), by omega⟩
-    have : (0 : ℝ) ≤ 1 + Real.exp 1 * ulog_K F n * ulog_Kd F ⟨m - (n + 1), by omega⟩ := by
-      positivity
-    linarith
-  · rfl
 
 end Hilbert16.PackageProofs.FirstLeafTargetFamilies.CollarComparison

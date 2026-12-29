@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedItems
 import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.OwningSymbols.NeedCeiling
 /-! # The initial selector of a scheduled list extension
 
 Fix the closed operand demand with its words and room before choosing
@@ -37,7 +10,6 @@ the very answer used by the extended list.
 Source: `03-separation.tex:91–112,142–172`;
 `04-calculus.tex:34–77,223–241,245–354,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -242,16 +214,5 @@ theorem scheduledInitialWith (R : PacketRequest m n k b) :
   obtain ⟨a, W, on, common, advance, joins, fits, jet, taylor, shaped, reserve, paid⟩ := select Q same under
   exact ⟨a, W, on, common, advance, joins, fits, jet, taylor, shaped, reserve,
     fun h numeric => paid (fun _ => h) (fun _ => numeric)⟩
-
-theorem scheduledInitial (A : ScheduledPreparedListAnswers V Y G) (R : PacketRequest m n k b) :
-    Nonempty (ScheduledInitialClass (rule.extendScheduledData A.toPreparedListAnswerData place) R) := by
-  obtain ⟨need, lift⟩ := rule.scheduledInitialWith A.toPreparedListAnswerData place R
-  obtain ⟨cls⟩ := A.initial need
-  obtain ⟨next, _⟩ := lift cls _ cls.selectsWith_true
-  exact ⟨next⟩
-
-#print axioms scheduledInitialWhen
-#print axioms scheduledInitialWith
-#print axioms scheduledInitial
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

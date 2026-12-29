@@ -1,53 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.Weighted.Pending.FastNeighbourClose.Assembly
 import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 import Hilbert16.MixedLayers.Weighted.Pending.ExtractTransitionRooms
-import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail
 import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastLateArgumentMotion
 import Hilbert16.MixedLayers.Weighted.Pending.FastMechanismCost
 import Hilbert16.MixedLayers.Weighted.Pending.FastNeighbourClose.Arith
-import Hilbert16.MixedLayers.Weighted.Pending.FastNeighbourClose.Assembly
-import Hilbert16.MixedLayers.Weighted.Pending.FastNeighbourClose.ShiftMotion
 import Hilbert16.MixedLayers.Weighted.Pending.FastNoneBandExtract
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioNext
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioNormAt
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioRelativeMotion
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastTrueTruncationDiff
-import Hilbert16.MixedLayers.Weighted.Pending.FastWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
 import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
 /-!
 # Neighbouring bins agree up to the mechanism's cost
@@ -82,16 +42,6 @@ private theorem sourceMechanism_none_band {A : PrimitiveFlagMap (.mixed S C) D}
         intro hj0
         exact hfirst ⟨hlead, Fin.le_iff_val_le_val.mpr hj0, hjratio'⟩
       exact ⟨Fin.lt_iff_val_lt_val.mpr (lt_of_not_ge hnot), hjratio⟩
-
-private theorem sourceMechanism_after_ratio {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) {j : Fin m}
-    (hret : j.val < g.retirementNode.val + 1)
-    (hafter : g.ratioNode.val < j.val) :
-    g.sourceMechanism j.val = some (g.ratioNode, none) := by
-  have hret' : j.val ≤ g.retirementNode.val := by omega
-  have hnot : ¬ j.val ≤ g.ratioNode.val := not_le_of_gt hafter
-  dsimp [MixedUnbalancedGeometry.sourceMechanism, otherMixedClock]
-  simp [hafter, hret', hnot]
 
 private theorem sourceMechanism_leading_band {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 1) {j node other : Fin m}

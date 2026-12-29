@@ -1,20 +1,5 @@
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.Admission
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CutClocks
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.Endpoints
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.MultiplicativeProfiles
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.PhysicalFlow
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.Recenter
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SlowScale
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SourceKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 /-! # The actual central source is the original physical transfer
 
 Exact signed profile identities identify the independent central field.
@@ -22,7 +7,6 @@ Uniqueness in the retained source room then identifies the whole transfer.
 Source: 06-additive.tex:146–168; 10-terminal.tex:890–945,973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.PowerAnnuli

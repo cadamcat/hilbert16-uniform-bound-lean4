@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.BackgroundEvaluation
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.EliminationCharts.PacketPerturbations
 /-!
 # Absorbing free-coordinate perturbations into actual backgrounds
@@ -174,10 +170,3 @@ theorem packetHybridScale_eq_reevaluation (A : PacketRegimeWitness C)
   · exact (flagBackgroundVariation A.flag).dependent q _
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.packet_real_scale_dependency
-#print axioms Hilbert16.EliminationCharts.packetHybridScale_dependency
-#print axioms Hilbert16.EliminationCharts.packetHybridScale_error_tends_zero
-#print axioms Hilbert16.EliminationCharts.packetAdjustedBackground_error_tends_zero
-#print axioms Hilbert16.EliminationCharts.packetAdjustedBackground_eventually_bounded
-#print axioms Hilbert16.EliminationCharts.packetHybridScale_eq_reevaluation

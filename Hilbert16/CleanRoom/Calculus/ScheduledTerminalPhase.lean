@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
 import Hilbert16.CleanRoom.Calculus.PreparedLeafCut
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
 import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledParentEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.TerminalRequestAt
 /-! # Announcing the terminal coefficients on the first strip
 
 The final comparison visits two main collars at the last band.
@@ -35,7 +9,6 @@ and the parents of its transitions come from the preceding step.
 Source: `03-separation.tex:91–112,142–172,1118–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -141,8 +114,5 @@ theorem ScheduledScalarData.GuardedLater.terminalVisit (service : P.GuardedLater
     (by rw [same]; exact ordinary R room)
     (by rw [same]; exact bg.terminalFits R.refines_refl (by rw [room]) p R.ordinary)
   exact ⟨⟨parent, chain, last⟩⟩
-
-#print axioms heldDemandsKept_terminalPhase
-#print axioms ScheduledScalarData.GuardedLater.terminalVisit
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

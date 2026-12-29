@@ -1,18 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TerminalRecouplingClock
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.Pending.UniformGoodSlope
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Phase control at the good contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -325,9 +314,5 @@ theorem uniform_good_slope_on_contours {D : PacketData C} {R : PacketRequest m n
       |deriv ((S.family.test x.1).geometry.room sign j).good x.2| ≤
         Real.exp (c * (S.family.test x.1).path.referenceLog j x.2) :=
   uniform_good_slope_on_contours_on S.family S.geometry phase
-
-#print axioms uniform_good_slope_on_contours_on
-
-#print axioms uniform_good_slope_on_contours
 
 end Hilbert16.Separation

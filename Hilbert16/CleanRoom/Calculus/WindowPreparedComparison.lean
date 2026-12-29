@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonFreeLogIdentity
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedComparisonMixed
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
 import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
-import Hilbert16.CleanRoom.Calculus.RecordedPathComparison
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowComparisonAdmission
 import Hilbert16.CleanRoom.Calculus.WindowPreparedAdmission
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
 /-! # Comparison of the recorded path sheets on prepared windows
 Source: `04-calculus.tex:36–77,223–241,662–694,795–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -123,9 +97,6 @@ theorem windowPathServed_of_schedules (G : SheetGraph X L weight)
     WindowPreparedAdmission.of_weaken reserve0 held fit
   obtain ⟨admitted, earlier⟩ := prepared.readingAndReference
   exact serve ι A admitted earlier
-
-#print axioms windowPathServed_of_schedules
-#print axioms windowComparisonGraphMarked_of_serving
 
 end SheetGraph
 

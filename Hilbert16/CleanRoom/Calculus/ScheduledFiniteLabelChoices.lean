@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFinitePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # The finite requests preceding a retained-word calculation
 
 Each node fixes its cutoff answer independently. The whole finite
@@ -19,7 +9,6 @@ join ceilings before any member is read.
 Source: `03-separation.tex:91–112,142–147,1053–1115`;
 `04-calculus.tex:34–77,223–241,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -208,9 +197,6 @@ theorem label (seed : P.Answer) (ell : Space m) (joinless : (P.working seed).ret
   let select (c : ℝ) := Classical.choice (ScheduledScalarData.InitialFits.phase initial parent (childRequestAt Out R p ell c 1 one_pos)
     (childRequestAt_extension R p ell before c 1 one_pos) rfl)
   exact ⟨⟨parent, steps, fun c _ => select c, select a⟩⟩
-
-#print axioms selectPrefix
-#print axioms label
 
 end ScheduledScalarData.InitialFits
 

@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeLarge
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeMass
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeModerate
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeLarge
 /-! # A common logarithmic loss for earlier cutoff nodes
 
 The moderate case uses the differentiated real mass. In the
@@ -15,7 +7,6 @@ large case the leading child alone already supplies the required
 margin. The resulting loss is independent of the phase margin.
 Source: `03-separation.tex:959–1004`, `04-calculus.tex:455–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -51,7 +42,5 @@ theorem fringeLog (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A.th
     exact (sub_le_sub leq le_rfl).trans (mass i s z M rh phase low width r dep clean)
   refine le_trans ?_ (large i s z M rn phase big low width r dep clean huge)
   linarith [A.commonBound_positive]
-
-#print axioms fringeLog
 
 end Hilbert16.CleanRoom.Route

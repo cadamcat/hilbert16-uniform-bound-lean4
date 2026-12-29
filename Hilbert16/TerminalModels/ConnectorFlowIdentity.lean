@@ -1,11 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.ClockUniqueness
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
 import Hilbert16.TerminalModels.NormalizationAnalytic
-import Hilbert16.TerminalModels.ScalarDependence
 /-! # Physical trajectory identities for polynomial connector transfers -/
 
 noncomputable section
@@ -142,8 +137,5 @@ theorem connector_transfer_eq_physical {d : ℕ} (K : PolynomialConnectorKernel 
   have hend := congrArg Prod.snd heq
   change y b = y₀ + radius * K.kernel.solution p (q b) at hend
   rwa [hq₁, ← K.kernel.transfer_identity p hp] at hend
-
-#print axioms normalizedConnector_physical_field
-#print axioms connector_transfer_eq_physical
 
 end Hilbert16.TerminalModels

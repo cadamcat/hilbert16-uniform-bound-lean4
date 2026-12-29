@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticSources
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticTransition
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-! # Differentiated bounds of an analytic function of the ordinary coordinates from the bounds of the frame
 
 The bounds keep the sources, normalizations, join reserves and safe columns of the frame, and its numerical source
@@ -37,7 +8,6 @@ no sources, the transitions have the canonical truncations of the constant tree,
 those of the frame (`OrdinaryAnalytic.Datum.boundsOfBase_transport`).
 Source: `03-separation.tex:91–205`; `04-calculus.tex:90–158,210–285,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -677,7 +647,5 @@ theorem boundsOfBase_transport (ι : Type)
 
 
 end Datum
-
-#print axioms Datum.boundsOfBase_transport
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

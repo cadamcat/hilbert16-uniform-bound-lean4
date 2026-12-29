@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Ambient packet requests exist at every ordinary germ
 
@@ -88,7 +87,5 @@ theorem packet_request_nonempty (m n k : ℕ) (b : Space n) :
           _ = (4 / 3 : ℝ) := by norm_num
     }
   }⟩
-
-#print axioms packet_request_nonempty
 
 end Hilbert16.ExactZeroCharts

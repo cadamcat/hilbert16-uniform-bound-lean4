@@ -1,19 +1,10 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Pending.BandAtlas
-import Hilbert16.OwningSymbols.Tails
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
 /-! # Children before the owning band of a graft
 
 Source: 03-separation.tex:62–76 and 04-calculus.tex:245–268,356–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -37,7 +28,5 @@ theorem graftBand_children_subset_prefix (BD : BandData C D p hi π g)
   split_ifs
   · exact Set.Subset.rfl
   · exact Set.empty_subset _
-
-#print axioms graftBand_children_subset_prefix
 
 end Hilbert16.RetestCompatibility.DerivativePassive

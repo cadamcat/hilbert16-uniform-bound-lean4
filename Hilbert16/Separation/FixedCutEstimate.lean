@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.FiniteAreaCorrection
-import Hilbert16.Separation.WeightedDefects
 import Hilbert16.Separation.WeightedGrowth
-import Hilbert16.Separation.WeightedHeights
 /-!
 The weighted estimate on a fixed left cut, with its analytic barrier
 condition explicit. The finite-area correction and the unbounded maximum
@@ -204,25 +191,4 @@ theorem nonempty_weightedCoupledEstimate_of_diffContOnCl_barrier
     max_eq_left (mul_nonneg hH.le (L.height_nonnegative i))] at h
   exact h
 
-/-- Slit-plane admission on each fixed-cut closure is a sufficient
-remaining analytic condition for the complete weighted estimate. -/
-theorem nonempty_weightedCoupledEstimate_of_mem_slitPlane
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G)
-    (growth : CoupledProxyGrowth G B) (ratios : CoupledSourceRatios G B)
-    (L : CoupledLeftColumns G B growth) (preliminary : PreliminaryCoupledDecay G B)
-    (hslit : ∀ i, ∀ z ∈ closure (B.domain i ∩ {w : ℂ | L.column i < w.re}),
-      B.logarithm i p z ∈ Complex.slitPlane) :
-    Nonempty (WeightedCoupledEstimate G B L) :=
-  nonempty_weightedCoupledEstimate_of_diffContOnCl_barrier Q B growth ratios L preliminary
-    (fun i => diffContOnCl_proxy_barrier_cut_of_mem_slitPlane B i (L.column i) (hslit i))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.differentiableAt_proxy_barrier_of_mem_slitPlane
-#print axioms Hilbert16.Separation.diffContOnCl_proxy_barrier_cut_of_mem_slitPlane
-#print axioms Hilbert16.Separation.coupled_sourceCount_eq_zero_of_root
-#print axioms Hilbert16.Separation.weightedSourceHeights_eq_singleton_of_root
-#print axioms Hilbert16.Separation.eq_zero_of_all_positive_weight_bounds
-#print axioms Hilbert16.Separation.exp_add_twice_mul_exp_le
-#print axioms Hilbert16.Separation.nonempty_weightedCoupledEstimate_of_diffContOnCl_barrier
-#print axioms Hilbert16.Separation.nonempty_weightedCoupledEstimate_of_mem_slitPlane

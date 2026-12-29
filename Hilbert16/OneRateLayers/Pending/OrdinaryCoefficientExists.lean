@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
 /-!
 # Holomorphic representatives of ordinary coefficient germs

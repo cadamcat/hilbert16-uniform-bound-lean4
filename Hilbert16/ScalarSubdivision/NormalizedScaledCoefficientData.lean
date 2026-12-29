@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CompactRealRationalCoefficients
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.NormalizedRationalCoefficientImages
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
 import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
 /-! # Compact bounded coefficient data of actual positive-scale normalizations -/
 
 noncomputable section
@@ -68,9 +57,5 @@ theorem RationalDiskData.normalizedData_coefficients_bounded (D : RationalDiskDa
   simp only [y, normalizedRationalCoefficientState, stateProfileArguments, Fin.append_left,
     Real.norm_eq_abs] at hk
   exact hk.trans ((hL _ hy).trans (le_max_right _ _))
-
-#print axioms RationalDiskData.normalizedData_coefficientState
-#print axioms RationalDiskData.normalizedData_compact_regular
-#print axioms RationalDiskData.normalizedData_coefficients_bounded
 
 end Hilbert16.ScalarSubdivision

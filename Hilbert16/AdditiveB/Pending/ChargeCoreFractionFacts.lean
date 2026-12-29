@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveB.ChargeBaseFlow
 import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Facts on the room fraction of the slow core (model B)
 -/

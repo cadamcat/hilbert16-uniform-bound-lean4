@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Order.MinMax
 /-!
 # The side inequalities of the cuts at shifted clocks
 -/

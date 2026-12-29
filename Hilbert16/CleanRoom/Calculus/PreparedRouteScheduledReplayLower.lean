@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCoordinates
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInvert
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Lower physical derivatives on the original samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -124,9 +105,5 @@ theorem at_sample (rows : C.lower = B.rows)
     exact zero _ _
 
 end Lower
-
-#print axioms Lower.unit_independent
-#print axioms Lower.extend
-#print axioms Lower.at_sample
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

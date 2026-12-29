@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeBoundary
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFinish
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSafe
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSmall
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.InnerLevels
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeBoundary
 /-! # The uniform comparison on the interior of all retained bands
 
 Choose the left cut a fixed distance behind the point in question.
@@ -39,7 +10,6 @@ word, its weight and the required accuracy.
 Source: `03-separation.tex:435–499,1197–1209,1335–1374`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -105,7 +75,5 @@ theorem JetWeight.interiorFunction (W : JetWeight F p) (regime : PacketRegimeWit
     (rateGapLevelThreshold_log_ge ((O.ready_iff i L z.re).mpr rl) p)⟩
   intro s v fringe hv
   exact edge i s v fringe (first _ hv).2 (after.trans (sub_le_sub hv le_rfl))
-
-#print axioms JetWeight.interiorFunction
 
 end Hilbert16.CleanRoom.Route

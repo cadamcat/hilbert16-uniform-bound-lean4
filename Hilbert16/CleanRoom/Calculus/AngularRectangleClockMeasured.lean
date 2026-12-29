@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularEarlierJoinCost
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredRectanglePayment
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredRectangleTransfer
-import Hilbert16.CleanRoom.Calculus.AngularRectangleClockCases
+import Hilbert16.CleanRoom.Calculus.AngularEarlierJoinCost
 import Hilbert16.CleanRoom.Calculus.AngularRectangleCutoffSpare
-import Hilbert16.CleanRoom.Calculus.AngularRectangleMeasuredCosts
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeInputsClock
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedHeights
 /-! # The measured rectangle and the fixed clock
 
 A fixed precision-cost product is required for the gluing sources.
@@ -32,7 +10,6 @@ the readiness threshold keeps the original clock bound.
 Source: 03-separation.tex:959–1053,1335–1389.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -50,23 +27,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 noncomputable def measuredRectangleAmplitude (σ e ε : ℝ) : ℝ :=
   σ * min (Real.exp (-ε)) (smallReferenceCost 1 e * Real.exp (-ε)) /
     Real.exp (1 + (1 : ℝ) / 4 * (2 + 0 + ε))
-
-/-- A floor on the older set of critical sources also bounds every gluing source. -/
-theorem rectangleCritical_joinSourceFloor {σ : ℝ}
-    (paid : ∀ i sign (hp : 0 < p.val) q z, ((G.packet i sign).source q).value z ≠ 0 →
-      CriticalRectangleSource G hp i sign q z →
-      σ ≤ ((G.packet i sign).source q).precision * ((G.packet i sign).source q).costLower) :
-    JoinSourceFloor G σ := by
-  intro i sign q z active j hj
-  cases hm : ((G.packet i sign).source q).mechanism with
-  | join t ht =>
-    have htp : t < p := ht.trans_le ((G.packet i sign).sourceBand_le q)
-    have hp : 0 < p.val := (Nat.zero_le t.val).trans_lt htp
-    apply paid i sign hp q z active
-    unfold CriticalRectangleSource CriticalRectangleMechanism
-    rw [hm]
-    trivial
-  | cutoff => simp [hm, SourceMechanism.joinIndex] at hj
 
 /-- The measured cost uses a fixed floor at the immediately preceding
 join. The larger costs at earlier joins pay for their own precision. -/
@@ -217,57 +177,6 @@ theorem exists_preceding_proxy_measured_cost_clockWithin_of_precedingJoinFloor
           child coefficient before hpchild z hz hin start ready margin (Ml_le.trans slope) height
           (lt_of_not_ge smallRef) active)
 
-/-- A fixed gluing precision gives a measured cost at every actual source of the preceding rectangle. -/
-theorem exists_preceding_proxy_measured_cost_clockWithin_of_joinFloor
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (base : CoupledFarThreshold G)
-    {v : ℝ} (clock : ClockValuesAtMost base.threshold v)
-    (proxyClock : ClockValuesAtMost B.far.threshold v) (qClock : ClockValuesAtMost Q.far.threshold v)
-    {W ε σ elow : ℝ} (hW : 0 < W) (hε : 0 < ε) (hεW : ε < W)
-    (σ0 : 0 < σ) (elow0 : 0 < elow) (angles : ∀ i j, j < p → elow ≤ (A.test i).geometry.epsilon j)
-    (paid : JoinSourceFloor G σ) :
-    ∃ (d : ℝ), d = σ * min (Real.exp (-ε)) (smallReferenceCost 1 elow * Real.exp (-ε)) ∧ 0 < d ∧
-    ∃ (far : CoupledFarThreshold G) (M : ℝ), ClockValuesAtMost far.threshold v ∧ M = sourceCostSlope m W ε ∧ 0 < M ∧ 64 * W ≤ M ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ (i : ι) (sign : Bool) (hp : 0 < p.val) (q : Fin (G.packet i sign).sourceCount) (z : ℂ),
-        z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        PrecedingTubeAdmissible A p i hp →
-        (B.narrowing i).geometry.commonStart < z.re → far.threshold.Ready (A.test i).path z.re →
-        (A.test i).geometry.commonStart + Real.exp (-z.re) / 32 < z.re →
-        M ≤ precedingSlope (A.test i).path p hp z.re →
-        |z.im| ≤ 2 * W / (A.test i).path.rate (previousLevel p hp) z.re →
-        ((G.packet i sign).source q).value z ≠ 0 →
-        d * precedingProxyCost B hp i z ≤
-          ((G.packet i sign).source q).precision * ((G.packet i sign).source q).cost z :=
-  exists_preceding_proxy_measured_cost_clockWithin_of_precedingJoinFloor Q B base clock proxyClock qClock
-    hW hε hεW σ0 elow0 angles (fun i sign _ q z active => paid i sign q z active _)
-
-/-- A fixed lower rate on the critical sources gives a fixed measured
-cost at every actual source of the preceding rectangle. -/
-theorem exists_preceding_proxy_measured_cost_clockWithin
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (base : CoupledFarThreshold G)
-    {v : ℝ} (clock : ClockValuesAtMost base.threshold v)
-    (proxyClock : ClockValuesAtMost B.far.threshold v) (qClock : ClockValuesAtMost Q.far.threshold v)
-    {W ε σ elow : ℝ} (hW : 0 < W) (hε : 0 < ε) (hεW : ε < W)
-    (σ0 : 0 < σ) (elow0 : 0 < elow) (angles : ∀ i j, j < p → elow ≤ (A.test i).geometry.epsilon j)
-    (paid : ∀ i sign (hp : 0 < p.val) q z, ((G.packet i sign).source q).value z ≠ 0 →
-      CriticalRectangleSource G hp i sign q z →
-      σ ≤ ((G.packet i sign).source q).precision * ((G.packet i sign).source q).costLower) :
-    ∃ (d : ℝ), d = σ * min (Real.exp (-ε)) (smallReferenceCost 1 elow * Real.exp (-ε)) ∧ 0 < d ∧
-    ∃ (far : CoupledFarThreshold G) (M : ℝ), ClockValuesAtMost far.threshold v ∧ M = sourceCostSlope m W ε ∧ 0 < M ∧ 64 * W ≤ M ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ (i : ι) (sign : Bool) (hp : 0 < p.val) (q : Fin (G.packet i sign).sourceCount) (z : ℂ),
-        z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        PrecedingTubeAdmissible A p i hp →
-        (B.narrowing i).geometry.commonStart < z.re → far.threshold.Ready (A.test i).path z.re →
-        (A.test i).geometry.commonStart + Real.exp (-z.re) / 32 < z.re →
-        M ≤ precedingSlope (A.test i).path p hp z.re →
-        |z.im| ≤ 2 * W / (A.test i).path.rate (previousLevel p hp) z.re →
-        ((G.packet i sign).source q).value z ≠ 0 →
-        d * precedingProxyCost B hp i z ≤
-          ((G.packet i sign).source q).precision * ((G.packet i sign).source q).cost z :=
-  exists_preceding_proxy_measured_cost_clockWithin_of_joinFloor Q B base clock proxyClock qClock
-    hW hε hεW σ0 elow0 angles (rectangleCritical_joinSourceFloor paid)
-
 /-- The measured source costs give a positive rectangle amplitude fixed
 by the prescribed product floor and angle. -/
 theorem exists_preceding_rectangle_paid_measured_sources_clockWithin_of_precedingJoinFloor
@@ -338,83 +247,5 @@ theorem exists_preceding_rectangle_paid_measured_sources_clockWithin_of_precedin
     (a * Real.exp X₀ / (A.test i).path.rate (previousLevel p hp) u₀)
     (B.logarithm i (previousLevel p hp) w)
   exact ⟨payment, norm_exp_weight_mul_proxy_source_le_of_local_payment (weight := weight) (q := q) B hz payment⟩
-
-
-/-- The measured source costs give a positive rectangle amplitude fixed
-by the prescribed product floor and angle. -/
-theorem exists_preceding_rectangle_paid_measured_sources_clockWithin_of_joinFloor
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (base : CoupledFarThreshold G)
-    {v : ℝ} (clock : ClockValuesAtMost base.threshold v)
-    (proxyClock : ClockValuesAtMost B.far.threshold v) (qClock : ClockValuesAtMost Q.far.threshold v)
-    {W ε σ elow : ℝ} (hW : 0 < W) (hε : 0 < ε) (hεW : ε < W)
-    (σ0 : 0 < σ) (elow0 : 0 < elow) (angles : ∀ i j, j < p → elow ≤ (A.test i).geometry.epsilon j)
-    (paid : JoinSourceFloor G σ) :
-    ∃ (a : ℝ), a = measuredRectangleAmplitude σ elow ε ∧ 0 < a ∧
-    ∃ (far : CoupledFarThreshold G) (M : ℝ), ClockValuesAtMost far.threshold v ∧
-      M = max (sourceCostSlope m W ε) (admissibleTubeSlope m W ε) ∧ 0 < M ∧ 64 * W ≤ M ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ (i : ι) (sign : Bool) (hp : 0 < p.val) (q : Fin (G.packet i sign).sourceCount)
-        (t u₀ κ : ℝ) (z : ℂ),
-        (A.test i).geometry.commonStart < t → far.threshold.Ready (A.test i).path t →
-        t ≤ u₀ → t ≤ z.re → 0 ≤ κ → κ ≤ 3 / 4 →
-        z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        PrecedingTubeAdmissible A p i hp →
-        (B.narrowing i).geometry.commonStart < z.re → far.threshold.Ready (A.test i).path z.re →
-        (A.test i).geometry.commonStart + Real.exp (-z.re) / 32 < z.re →
-        M ≤ precedingSlope (A.test i).path p hp z.re →
-        |z.im| ≤ 2 * W / (A.test i).path.rate (previousLevel p hp) z.re →
-        let X₀ := (A.test i).path.referenceLog (previousLevel p hp) u₀
-        let weight := stripWeight κ (X₀ - 1)
-          (a * Real.exp X₀ / (A.test i).path.rate (previousLevel p hp) u₀)
-          (B.logarithm i (previousLevel p hp) z)
-        X₀ - 1 ≤ (B.logarithm i (previousLevel p hp) z).re →
-        (((G.packet i sign).source q).value z ≠ 0 →
-          weight.re ≤ ((G.packet i sign).source q).precision / 2 * ((G.packet i sign).source q).cost z) ∧
-        ‖Complex.exp weight * ((G.packet i sign).source q).value z‖ ≤ G.commonBound :=
-  exists_preceding_rectangle_paid_measured_sources_clockWithin_of_precedingJoinFloor Q B base clock proxyClock qClock
-    hW hε hεW σ0 elow0 angles (fun i sign _ q z active => paid i sign q z active _)
-
-/-- The measured source costs give a positive rectangle amplitude fixed
-by the prescribed product floor and angle. -/
-theorem exists_preceding_rectangle_paid_measured_sources_clockWithin
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (base : CoupledFarThreshold G)
-    {v : ℝ} (clock : ClockValuesAtMost base.threshold v)
-    (proxyClock : ClockValuesAtMost B.far.threshold v) (qClock : ClockValuesAtMost Q.far.threshold v)
-    {W ε σ elow : ℝ} (hW : 0 < W) (hε : 0 < ε) (hεW : ε < W)
-    (σ0 : 0 < σ) (elow0 : 0 < elow) (angles : ∀ i j, j < p → elow ≤ (A.test i).geometry.epsilon j)
-    (paid : ∀ i sign (hp : 0 < p.val) q z, ((G.packet i sign).source q).value z ≠ 0 →
-      CriticalRectangleSource G hp i sign q z →
-      σ ≤ ((G.packet i sign).source q).precision * ((G.packet i sign).source q).costLower) :
-    ∃ (a : ℝ), a = measuredRectangleAmplitude σ elow ε ∧ 0 < a ∧
-    ∃ (far : CoupledFarThreshold G) (M : ℝ), ClockValuesAtMost far.threshold v ∧
-      M = max (sourceCostSlope m W ε) (admissibleTubeSlope m W ε) ∧ 0 < M ∧ 64 * W ≤ M ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ (i : ι) (sign : Bool) (hp : 0 < p.val) (q : Fin (G.packet i sign).sourceCount)
-        (t u₀ κ : ℝ) (z : ℂ),
-        (A.test i).geometry.commonStart < t → far.threshold.Ready (A.test i).path t →
-        t ≤ u₀ → t ≤ z.re → 0 ≤ κ → κ ≤ 3 / 4 →
-        z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        PrecedingTubeAdmissible A p i hp →
-        (B.narrowing i).geometry.commonStart < z.re → far.threshold.Ready (A.test i).path z.re →
-        (A.test i).geometry.commonStart + Real.exp (-z.re) / 32 < z.re →
-        M ≤ precedingSlope (A.test i).path p hp z.re →
-        |z.im| ≤ 2 * W / (A.test i).path.rate (previousLevel p hp) z.re →
-        let X₀ := (A.test i).path.referenceLog (previousLevel p hp) u₀
-        let weight := stripWeight κ (X₀ - 1)
-          (a * Real.exp X₀ / (A.test i).path.rate (previousLevel p hp) u₀)
-          (B.logarithm i (previousLevel p hp) z)
-        X₀ - 1 ≤ (B.logarithm i (previousLevel p hp) z).re →
-        (((G.packet i sign).source q).value z ≠ 0 →
-          weight.re ≤ ((G.packet i sign).source q).precision / 2 * ((G.packet i sign).source q).cost z) ∧
-        ‖Complex.exp weight * ((G.packet i sign).source q).value z‖ ≤ G.commonBound :=
-  exists_preceding_rectangle_paid_measured_sources_clockWithin_of_joinFloor Q B base clock proxyClock qClock
-    hW hε hεW σ0 elow0 angles (rectangleCritical_joinSourceFloor paid)
-
-#print axioms exists_preceding_proxy_measured_cost_clockWithin_of_precedingJoinFloor
-#print axioms exists_preceding_rectangle_paid_measured_sources_clockWithin_of_precedingJoinFloor
-#print axioms exists_preceding_proxy_measured_cost_clockWithin_of_joinFloor
-#print axioms exists_preceding_rectangle_paid_measured_sources_clockWithin_of_joinFloor
-#print axioms exists_preceding_proxy_measured_cost_clockWithin
-#print axioms exists_preceding_rectangle_paid_measured_sources_clockWithin
 
 end Hilbert16.CleanRoom

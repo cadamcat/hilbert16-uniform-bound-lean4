@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Complex.Basic
 /-!
 # The polygon angle condition under small shifts of the clocks
 -/

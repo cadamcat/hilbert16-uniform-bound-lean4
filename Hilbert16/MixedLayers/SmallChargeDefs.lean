@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
 import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.Weighted.Pending.GeometricMoments
 /-! # Slow-exponential series and finite inverse-ratio charts -/
 
 noncomputable section

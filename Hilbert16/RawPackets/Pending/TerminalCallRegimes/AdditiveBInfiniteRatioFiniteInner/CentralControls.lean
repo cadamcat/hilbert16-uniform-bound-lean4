@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ReanchoredTransfer
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ReanchoringProfiles
 /-! # Small independent controls on a fixed central fraction
 
 The fraction is fixed before the endpoint cut. A bounded old inner clock
@@ -11,7 +9,6 @@ Source: 06-additive.tex:146–168; 10-terminal.tex:973–1029;
 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint

@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
 /-! # The surviving coefficients of the prepared even center sum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -47,7 +46,5 @@ theorem prepared_center_surviving_coefficient
   have ep := powers j (Finset.mem_range.mp hj)
   rw [zero, Nat.mul_zero] at ep
   omega
-
-#print axioms prepared_center_surviving_coefficient
 
 end Hilbert16.CleanRoom.Route

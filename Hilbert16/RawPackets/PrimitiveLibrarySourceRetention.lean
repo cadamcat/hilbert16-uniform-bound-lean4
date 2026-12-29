@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.Blueprint.RetestCoordinates
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
 /-! # Retained path sources on a primitive library's actual packets
 
@@ -15,7 +10,6 @@ and rebasing within the original room domains.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.OneRateLayers.PathSupply

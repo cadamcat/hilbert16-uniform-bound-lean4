@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BandScalePhase
-import Hilbert16.MixedLayers.Weighted.Pending.FringeHeight
-import Hilbert16.MixedLayers.Weighted.Pending.LogSpeedScale
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
 import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.PlanRoom
 /-!
 # Whole-room meromorphic pole margins on weighted chart overlays
 

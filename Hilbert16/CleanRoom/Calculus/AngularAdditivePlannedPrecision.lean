@@ -1,64 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.ChargeAbsentRoomGrowth
-import Hilbert16.AdditiveA.Pending.ChargePlanBackground
-import Hilbert16.AdditiveA.Pending.ChargeRootRoomGrowth
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.OverlayPlan
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RawBoundsWithThreshold
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RestrictRawRooms
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.TransitionsAtPlan
-import Hilbert16.AdditiveA.Pending.PrefixCoverage
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.AdditiveA.PrefixBands
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NumericalEnteringCostsOfCutoff
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AdditiveChartLeaf
-import Hilbert16.CleanRoom.Calculus.AngularAdditivePathRate
 import Hilbert16.CleanRoom.Calculus.AngularAdditiveSources
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredChartReply
 import Hilbert16.CleanRoom.Calculus.AngularRawBoundsPrecision
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.RawSafeEveryWindow
-import Hilbert16.OneRateLayers.Pending.RoomGrowthCover
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredChartReply
 /-! # The prescribed rates of planned additive replies
 
 The family on the frame overlay has the planned labels and derivative
@@ -68,7 +11,6 @@ Source: 06-additive.tex:1436–1587; 03-separation.tex:91–112,149–204;
 04-calculus.tex:90–158,455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -297,77 +239,5 @@ theorem additive_plannedBounds_atItems (hmodel : IsAdditiveModel model) (X : Add
         (((additivePrefixJet hmodel X G word pd).toCore hm).backgroundAtlas l).tree sign j 0 t.budget),
       hcut_sources, ⟨numericalChartFrameEnteringCosts_of_cutoff Tf Db hcut_sources, hscale Db hDb_ready⟩, hsafe hB⟩
   exact main T (T.weaken_self _).symm flag
-
-/-- Read the finite inventory at a single prescribed request. -/
-theorem additive_plannedBounds_with_precision (hmodel : IsAdditiveModel model) (X : AdditiveChargeData K model)
-    (G : PrimitiveFlagMap model D) (word : List (Fin a)) (Rq : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧ ∀ (O : PacketRequest m n k b)
-    (hO : (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working.Refines
-      (O.withItems (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working))
-    {ι : Type} (A : ControlledPacketTests F b O ι)
-    (rooms : ∀ i, ChartTestRooms (additiveChartExtension G)
-      ((A.withItems (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working).test i))
-    (flag : ∀ i, PacketFlagEvaluation
-      ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-        (additiveMap_nodes_pos hmodel G))
-      ((A.withItems (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working).test i)),
-    ∃ (Ev : ∀ i, PacketEvaluation
-        ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-          (additiveMap_nodes_pos hmodel G))
-        ((A.withItems (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working).test i))
-      (Db : DifferentiatedPacketBounds
-        (A.withItems (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working) Ev),
-      Db.sourcePrecision = precision ∧ Db.joinPrecision = 1 ∧
-      (∀ i, (Ev i).lift = (flag i).lift) ∧
-      (∀ i, ChartFrameBackgroundEvaluation (additiveChartExtension G)
-        (flagChartRegular (additiveChartExtension G)) (Ev i)) ∧
-      (∀ t ht, (Db.transition t ht).truncation =
-        sourcePrefixTruncation ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-          (additiveMap_nodes_pos hmodel G)).tree t.sign t.band t.prefixValues t.budget) ∧
-      (∀ l sign j t ht matchAt, (Db.background_transition l sign j t ht matchAt).truncation =
-        sourcePrefixTruncation (((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-          (additiveMap_nodes_pos hmodel G)).backgroundAtlas l).tree sign j 0 t.budget) ∧
-      (∀ src : PacketSourceIndex Db.toUniformPacketBounds, src.term.mechanism.joinIndex = none) ∧
-      NumericalChartFrameCrossControl
-        (A.withItems (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working) Db ∧
-      ∀ i u, (A.test i).path.start < u → Db.threshold.Ready (A.test i).path u →
-        SafeColumn (Ev i) Db.threshold Db.constant u := by
-  let W := (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word) Rq).working
-  obtain ⟨precision, positive, serve⟩ :=
-    additive_plannedBounds_atItems hmodel X G word (requestedMainLabels W) (W.derivatives.sup List.length)
-  exact ⟨precision, positive, serve Rq Finset.Subset.rfl le_rfl⟩
-
-#print axioms additive_plannedBounds_atItems
-
-/-- The additive chart reads the measured reply at the exact core and plan. -/
-theorem additive_chartBoundsAtPrecision (hmodel : IsAdditiveModel model) (X : AdditiveChargeData K model)
-    (G : PrimitiveFlagMap model D) (word : List (Fin a))
-    {V : Set (Space k)} (U : ChartFramePacket G word (additiveChartExtension G) V)
-    (hcore : U.core = (additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-      (additiveMap_nodes_pos hmodel G))
-    (hplan : HEq U.data.plan (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word)))
-    (Good : PacketRequest m n k b → (Bool → Fin m → FlagLift F) → Option (Fin m) → Set (Space (n + k)))
-    (width : PacketRequest m n k b → ℝ) (Rq : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧ PlannedChartBoundsAtPrecision U Good width Rq precision 1 := by
-  obtain ⟨precision, hprecision, read⟩ := additive_plannedBounds_with_precision hmodel X G word Rq
-  have transport : ∀ (core : PacketCore (FlagLift F) F n b)
-      (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R),
-      core = (additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-        (additiveMap_nodes_pos hmodel G) →
-      HEq plan (additivePrefixPlan hmodel X G word (additivePrefixData_mk hmodel X G word)) →
-      PlannedBoundsWithinAtPrecision (additiveChartExtension G) U.regular core plan Good width Rq precision 1 := by
-    rintro core plan rfl same
-    obtain rfl := eq_of_heq same
-    intro O refines ι A _ rooms seed
-    obtain ⟨Ev, Db, rate, join, lift, frame, truncations, backgrounds, cutoffs, control, safe⟩ :=
-      read O refines A rooms seed
-    exact ⟨Ev, Db, rate, join, lift, frame, truncations, backgrounds, cutoffs, control,
-      fun i u after ready _ =>
-        safe i u (((A.test i).path_backstep.trans_eq (A.test i).geometry_backstep.symm).trans_lt after) ready⟩
-  exact ⟨precision, hprecision, transport U.core U.data.plan hcore hplan⟩
-
-#print axioms additive_columnRawBounds_atRate
-#print axioms additive_plannedBounds_with_precision
-#print axioms additive_chartBoundsAtPrecision
 
 end Hilbert16.CleanRoom.JointGrowth

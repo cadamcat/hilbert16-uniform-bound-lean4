@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.MixedLayers.Pending.ConvolutionClustered
-import Hilbert16.MixedLayers.Pending.HighEstimatePieces
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.CircleResidues
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ExactCosts
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallResidueDefs
 /-! # Grouped slope residues of a whole collision cluster -/
 
 noncomputable section

@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.Blueprint.Controls
 /-! # The constant inner factor -/
 
 noncomputable section

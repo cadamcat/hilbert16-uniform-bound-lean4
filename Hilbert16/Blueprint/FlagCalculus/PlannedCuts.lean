@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Planned truncations of a controlled response -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.InversePackets.DatumEstimates
 

@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.Blueprint.Controls
 /-!
 # Links of outer series and inner factors to actual parts of a charge coefficient
 

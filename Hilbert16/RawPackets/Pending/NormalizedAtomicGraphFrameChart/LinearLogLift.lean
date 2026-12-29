@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogInsertion
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 /-! # Linear backgrounds and faithful projections along exact refinements -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
-import Hilbert16.CleanRoom.Calculus.OtherSign
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SolvedNode
 import Hilbert16.CleanRoom.Calculus.WindowServedBandReads
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 /-! # Root reads at the marks of the free path
 
 The first sheets of the two signs have a shared germ. The central scalar
@@ -25,7 +8,6 @@ actual flag evaluation and transferred to the path mark at the point
 where its germs agree.
 Source: `04-calculus.tex:90–109,141–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -77,8 +59,5 @@ theorem root_background_at_mark {K : PacketCore G.Lift F n b} {C : PacketCore Ta
   refine ⟨⟨atMark.representative.scalar, ?_, atMark.representative.same_lift.trans (congrArg G.erase atMark.same_lift)⟩⟩
   rw [← sameInput.eq_of_nhds]
   exact atMark.contains.2
-
-#print axioms windowRootAtlas_read_of_first_marks
-#print axioms root_background_at_mark
 
 end Hilbert16.CleanRoom.Series

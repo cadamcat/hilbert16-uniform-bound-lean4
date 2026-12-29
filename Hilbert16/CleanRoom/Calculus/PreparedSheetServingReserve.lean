@@ -1,31 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
 import Hilbert16.CleanRoom.Calculus.EnteringServedTrials
 import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedSheetServing
 import Hilbert16.CleanRoom.Calculus.ReadingWindowFrames
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The longer old answer for a sheet trial
 
 The longer serving starts before the reading cut by the reserve of the
@@ -34,7 +14,6 @@ change in the target value or the chosen free path.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:34–77,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -193,8 +172,5 @@ theorem WindowServesRoomsAt.reading_frames_reserved {depth : RayDepth C} {reserv
     exact WindowFrameTrials.reading_input _ (fun x => paths (pick x)) (fun x => usable (pick x)) after a
   · intro i ready
     exact covers i (by rwa [← paths i])
-
-#print axioms WindowServesRoomsAt.serve_atStarts
-#print axioms WindowServesRoomsAt.reading_frames_reserved
 
 end Hilbert16.CleanRoom

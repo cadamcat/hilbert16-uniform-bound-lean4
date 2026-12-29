@@ -1,47 +1,17 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.ChartRoomContinuation.InitialChartContinuationFromAdmissibleBands
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Atoms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
 import Hilbert16.LocalElimination.Source.ScalarNormalizationWithSamples
-import Hilbert16.LocalElimination.Source.SelectedSquareContextLaw
-import Hilbert16.LocalElimination.Source.SelectedSquareInitialContext
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.InitialPolynomialUniform
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
+import Hilbert16.LocalElimination.Source.SelectedSquareInitialContext
 /-! # The uniform datum of the original bounded square
 
 Use the captured map reads of the selected square operands on the
 literal initial datum of their common chart.
 Source: `04-calculus.tex:95–122,223–241,245–354`, `11-counting.tex:864–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas.RootAdapter
@@ -87,7 +57,5 @@ theorem selectedSquare_uniformScalar
     (mappedChartFramedRaw_contextCore H bounded room) tuple maps (sumSquaresPoly T.equationCount)
     (fun j => (selected.property.2 j).some.2.property)
     (fun j => (selected.property.2 j).some.2.val)
-
-#print axioms selectedSquare_uniformScalar
 
 end Hilbert16.TerminalAtlas.RootAdapter

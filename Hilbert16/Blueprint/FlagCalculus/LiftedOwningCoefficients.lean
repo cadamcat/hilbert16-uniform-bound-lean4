@@ -1,32 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AmbientAtomGerms
-import Hilbert16.Blueprint.FlagCalculus.AmbientOwningCoefficients
-import Hilbert16.Blueprint.FlagCalculus.AmbientUnits.AmbientOuterTaylorUnit
+import Hilbert16.Blueprint.FlagCalculus.RawCoefficientGerms
 import Hilbert16.Blueprint.FlagCalculus.AmbientUnits.ContDiffOnOwningPolynomial
-import Hilbert16.Blueprint.FlagCalculus.CanonicalCoefficientGerms
-import Hilbert16.Blueprint.FlagCalculus.CoefficientAtomSupport
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFactory
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorSystem.FiniteOuterTaylorSystem
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorSystem.FiniteOwningCoefficientField
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorTensors
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Blueprint.FlagCalculus.OwningTruncations
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientGerms
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.Retest.ImplicitCorrection
-import Hilbert16.Retest.ImplicitFiber
-import Hilbert16.Retest.ImplicitReplay
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Lifted actual implicit coefficient functions
 
@@ -45,47 +20,9 @@ open scoped Topology
 variable {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k} {b : Space n}
   {root : Space q} {P : OrdinaryImplicitProblem Tag F n q b root}
 
-/-- One solved comparison room representing the coefficient at the requested
-exponent. Its original raw truncation covers that exponent, while its
-unknown state remains an independent ambient input.
-Source: 04-calculus.tex:1033–1048,1089–1105. -/
-structure OwningCoefficientRoom (P : OrdinaryImplicitProblem Tag F n q b root)
-    (sign : Bool) (band : Fin m) (a : ℝ) where
-  budget : ℝ
-  adequate : a ≤ budget
-  selected : FiniteOwningTruncations P sign band budget
-  field : FiniteOwningCoefficientField P sign band
-  selected_terms : field.terms = selected.terms
-  taylor : FiniteOuterTaylorSystem field
-  unit : AmbientOuterTaylorUnit taylor
-
 namespace OwningCoefficientRoom
 
 variable {sign : Bool} {band : Fin m} {a : ℝ}
-
-/-- Every representative uses the full original seed support below the
-requested coefficient; no atom agreement is supplied separately. -/
-theorem seeds_full (R : OwningCoefficientRoom P sign band a)
-    (g : Retest.FlagExponent 1) (hg : g ≤ owningExponent a) :
-    g ∈ (finiteOwningSeeds R.field.terms R.field.positive).support ↔
-      g ∈ (fullOwningSeeds P sign band).support := by
-  have hab : owningExponent a ≤ owningExponent R.budget := by
-    change toLex (a, PUnit.unit) ≤ toLex (R.budget, PUnit.unit)
-    exact Prod.Lex.toLex_mono ⟨R.adequate, le_rfl⟩
-  have h := R.selected.full_seeds_congr_below g (hg.trans hab)
-  simpa only [FiniteOwningTruncations.seeds, R.selected_terms] using h
-
-/-- The actual coefficient functions agree on every genuine common
-room with the same retained primitive determination. -/
-theorem overlap (R T : OwningCoefficientRoom P sign band a)
-    (lift : R.field.lift = T.field.lift) (i : Fin q) :
-    Set.EqOn (fun z => R.unit.ambient.coefficient a z i)
-      (fun z => T.unit.ambient.coefficient a z i)
-      (R.field.outer.tube ∩ T.field.outer.tube) := by
-  intro z hz
-  exact R.unit.ambient.coefficient_overlap T.unit.ambient lift
-    (fun g hg => (R.seeds_full g hg).trans (T.seeds_full g hg).symm)
-    a le_rfl i z hz
 
 end OwningCoefficientRoom
 
@@ -205,89 +142,6 @@ theorem value_eq (hl : R.lift = T.lift) (i : Fin q) :
 
 end OwningCoefficientWindow
 
-/-- A solved comparison tube gives such a window, using precisely its
-actual old representatives and its inverse linear part.
-Source: `04-calculus.tex:839–855,889–925,1018–1048`. -/
-def OwningCoefficientRoom.toWindow (R : OwningCoefficientRoom P s j a) : OwningCoefficientWindow P s j a where
-  lift := R.field.lift
-  room := R.field.outer.tube
-  opened := R.field.outer.tube_open
-  child := R.field.coefficient
-  actual := by
-    intro v hv z hz i
-    apply R.field.actual v _ z.1 z.2 hz i
-    rcases hv with rfl | ⟨⟨positive, l, child⟩, le⟩
-    · exact Finset.mem_insert_self _ _
-    rw [R.selected_terms]
-    exact Finset.mem_insert_of_mem
-      (R.selected.retains_below_budget l child positive (le.trans R.adequate))
-  atom := R.unit.ambient.atomValue
-  tensor := by intros; rfl
-  inverse := by
-    intro z hz
-    let A := R.unit.ambient
-    let lift (v : ComplexSpace q) : Fin q → (ComplexSpace (n + k) × ComplexSpace q) → ℂ :=
-      fun i _ => v i
-    have act (w : Fin q → (ComplexSpace (n + k) × ComplexSpace q) → ℂ) :
-        owningLinearTerm (fun t => A.atomValue t z) (fun i => w i z) =
-          fun i => A.equation.jacobian w i z := by
-      funext i
-      exact (A.jacobian_value w z hz i).symm
-    have inv (w : Fin q → (ComplexSpace (n + k) × ComplexSpace q) → ℂ) :
-        owningInverseTerm (fun t => A.atomValue t z) (fun i => w i z) =
-          fun i => A.equation.jacobian.symm w i z := by
-      funext i
-      exact (A.inverse_apply w z i).symm
-    constructor
-    · intro v
-      exact (congrArg (owningInverseTerm (fun t => A.atomValue t z)) (act (lift v))).trans
-        ((inv _).trans (by rw [LinearEquiv.symm_apply_apply]))
-    · intro v
-      exact (congrArg (owningLinearTerm (fun t => A.atomValue t z)) (inv (lift v))).trans
-        ((act _).trans (by rw [LinearEquiv.apply_symm_apply]))
-  smooth := R.unit.smooth
-
-/-- On solved inputs the regular formula is the original coefficient.
-Source: `04-calculus.tex:1006–1048`. -/
-theorem OwningCoefficientRoom.toWindow_value (R : OwningCoefficientRoom P s j a) (i : Fin q)
-    (z : ComplexSpace (n + k) × ComplexSpace q) (hz : z ∈ R.field.outer.tube) :
-    (OwningCoefficientRoom.toWindow R).value i z = R.unit.ambient.coefficient a z i := by
-  have seeds : finiteOwningSeeds R.field.terms R.field.positive = R.selected.seeds := by
-    simp [FiniteOwningTruncations.seeds, R.selected_terms]
-  have eq := R.unit.ambient.coefficient_polynomial a i z hz
-  have le : owningExponent a ≤ owningExponent R.budget := by
-    change toLex (a, PUnit.unit) ≤ toLex (R.budget, PUnit.unit)
-    exact Prod.Lex.toLex_mono ⟨R.adequate, le_rfl⟩
-  rw [seeds, R.selected.coefficient_polynomial_full (owningExponent a) le i] at eq
-  exact eq.symm
-
-/-- The finite polynomial is zero off the strictly positive seed
-semigroup. This is independent of every Jacobian and coefficient value.
-Source: `04-calculus.tex:1032–1048,1091–1105`. -/
-theorem owningCoefficientPolynomial_zero (S : PositiveImplicitSeeds 1) (g : Retest.FlagExponent 1)
-    (out : g ∉ implicitPositiveClosure S) (i : Fin q) :
-    owningCoefficientPolynomial S g i = 0 := by
-  classical
-  have empty : (finite_positiveImplicitFiber (implicitSeedGeometry S) g).toFinset = ∅ := by
-    apply Finset.eq_empty_iff_forall_notMem.mpr
-    intro t ht
-    rw [Set.Finite.mem_toFinset, positiveImplicitFiber_eq,
-      Retest.implicitCoefficientFiber_eq_empty_of_not_mem S.positive out] at ht
-    exact ht
-  unfold owningCoefficientPolynomial
-  cases Retest.implicitReplayDepth S.prefixLeftFinite S.positive g with
-  | zero => rfl
-  | succ d =>
-    rw [owningPolynomialReplay]
-    simp only [owningPolynomialStep, empty, Finset.sum_empty]
-
-/-- The independent polynomial vanishes outside the positive closure.
-Source: `04-calculus.tex:1032–1048,1091–1105`. -/
-theorem OwningCoefficientWindow.value_zero (R : OwningCoefficientWindow P s j a)
-    (out : owningExponent a ∉ implicitPositiveClosure (fullOwningSeeds P s j))
-    (i : Fin q) (z : ComplexSpace (n + k) × ComplexSpace q) : R.value i z = 0 := by
-  simp only [OwningCoefficientWindow.value, owningCoefficientPolynomial_zero _ _ out, map_zero]
-
 end Independent
 
 /-- The coefficient function on independent regular windows.
@@ -303,31 +157,5 @@ def liftedOwningCoefficient (P : OrdinaryImplicitProblem Tag F n q b root)
     (owningCoefficientPolynomial (fullOwningSeeds P sign band) (owningExponent a) i)).comp_continuousLinearMap
       ((ordinaryGraphEquiv n k q).symm.toContinuousLinearMap.restrictScalars ℝ)
   overlap := fun R T hl _ hz => R.value_eq T hl i hz
-
-/-- Evaluate the finite polynomial before graph substitution.
-Source: `04-calculus.tex:1018–1048,1068–1087`. -/
-theorem liftedOwningCoefficient_value {sign : Bool} {band : Fin m} {a : ℝ}
-    (R : OwningCoefficientWindow P sign band a) (i : Fin q)
-    (y : ComplexSpace (n + k)) (x : ComplexSpace q) :
-    (liftedOwningCoefficient P sign band a i).value R (ordinaryGraphInput y x) =
-      R.value i (y, x) := by
-  change R.value i (ordinaryGraphPair (ordinaryGraphInput y x)) = _
-  rw [ordinaryGraphPair_input]
-
-/-- Membership in the original open window is unchanged by the graph
-coordinate permutation. Source: `04-calculus.tex:95–109,1018–1048`. -/
-theorem liftedOwningCoefficient_room {sign : Bool} {band : Fin m} {a : ℝ}
-    (R : OwningCoefficientWindow P sign band a) (i : Fin q)
-    (y : ComplexSpace (n + k)) (x : ComplexSpace q) :
-    ordinaryGraphInput y x ∈ (liftedOwningCoefficient P sign band a i).domain R ↔
-      (y, x) ∈ R.room := by
-  change ordinaryGraphPair (ordinaryGraphInput y x) ∈ R.room ↔ _
-  rw [ordinaryGraphPair_input]
-
-#print axioms OwningCoefficientRoom.seeds_full
-#print axioms OwningCoefficientRoom.overlap
-#print axioms liftedOwningCoefficient
-#print axioms liftedOwningCoefficient_value
-#print axioms liftedOwningCoefficient_room
 
 end Hilbert16.Blueprint

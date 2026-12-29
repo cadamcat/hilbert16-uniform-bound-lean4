@@ -1,23 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextBaseGuardCore
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.GeneratedSourceRequest
 import Hilbert16.FramePolynomial.ItemGuardCore
-import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 /-! # Polynomial cores with fixed guards and completed source lists
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–109,245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus Hilbert16.OrdinaryPacketPackages

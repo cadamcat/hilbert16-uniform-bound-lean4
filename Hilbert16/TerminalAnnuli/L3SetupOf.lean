@@ -2,10 +2,6 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Inverse
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3StraightData
 /-!
 # Straightening cells from their data
 
@@ -48,7 +44,5 @@ def l3SetupOf (F : BoundedAnalyticField (k + r + 1)) (c : ComplexSpace (k + r + 
     Ψ_analytic := (Classical.choose_spec h).1
     Ψ_inv := (Classical.choose_spec h).2.1
     Ψ_unique := (Classical.choose_spec h).2.2 }
-
-#print axioms l3SetupOf
 
 end Hilbert16.TerminalAnnuli

@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
 import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.FringeLeftHeights
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LeftHeights
-import Hilbert16.Separation.SlopeWeights
+import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
+import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
 /-! # Readiness of the left columns and bounded-slope weights
 
 Source: `03-separation.tex:799–943,1380–1407`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -192,9 +178,5 @@ theorem exists_bounded_weight_floor_clockWithin (Q : CoupledQuantitativeControl 
     _ ≤ D * ((c / D) * (Real.exp (precedingGap (A.test i).path p hp z.re) /
         precedingGapSpeed (A.test i).path p hp z.re)) := mul_le_mul_of_nonneg_left hnum hD.le
     _ = _ := by field_simp [hD.ne', hspeed.ne']
-
-#print axioms exists_central_left_height_fraction_clockWithin
-#print axioms exists_bounded_fringe_left_height_fraction_clockWithin
-#print axioms exists_bounded_weight_floor_clockWithin
 
 end Hilbert16.CleanRoom

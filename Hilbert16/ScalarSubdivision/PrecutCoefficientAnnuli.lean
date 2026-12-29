@@ -1,52 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.AnnulusRoomSubdivision
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientAmplitude
-import Hilbert16.ScalarSubdivision.CoefficientContactFields
-import Hilbert16.ScalarSubdivision.CoefficientIndexWeights
-import Hilbert16.ScalarSubdivision.CoefficientMonomialIdentity
-import Hilbert16.ScalarSubdivision.CoefficientProfileRegularity
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
 import Hilbert16.ScalarSubdivision.PrecutScalarFactorTransport
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
+import Hilbert16.ScalarSubdivision.CoefficientAmplitude
+import Hilbert16.ScalarSubdivision.AnnulusRoomSubdivision
+import Hilbert16.ScalarSubdivision.CoefficientProfileRegularity
 import Hilbert16.ScalarSubdivision.PreparedCoefficientContactScalar
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.SplitAnalyticField
 /-! # Annulus subdivisions from a scalar room fixed before displacement -/
 
 noncomputable section
@@ -56,32 +12,6 @@ namespace Hilbert16.ScalarSubdivision
 open Set Hilbert16.Blueprint
 open Hilbert16.Preparation (argumentCube GloballySubanalytic GloballySubanalyticOn PreparedFamily
   parameterBase)
-
-/-- Exponent values, not the exponent function, select the ordinary block. -/
-theorem splitArgumentMap_exponent_congr {K : Type*} {n m : ℕ} {r s : Fin n → ℚ}
-    (hrs : ∀ j, r j = s j) (z : Fin (n + (n + m)) → K) :
-    splitArgumentMap r z = splitArgumentMap s z := by
-  funext j
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) j
-  · by_cases hz : r j = 0
-    · have hs : s j = 0 := (hrs j).symm.trans hz
-      simp only [splitArgumentMap, reconstructPureArguments, Fin.append_left, hz, hs, ↓reduceIte]
-    · have hs : ¬ s j = 0 := fun hs0 => hz ((hrs j).trans hs0)
-      simp only [splitArgumentMap, reconstructPureArguments, Fin.append_left, hz, hs, ↓reduceIte]
-  · simp only [splitArgumentMap, Fin.append_right]
-
-/-- Only zero-exponent coordinates of the ordinary block are read. -/
-theorem splitArgumentMap_left_congr {K : Type*} {n m : ℕ} (r : Fin n → ℚ)
-    {y y' : Fin n → K} (hy : ∀ j, r j = 0 → y j = y' j) (tail : Fin (n + m) → K) :
-    splitArgumentMap r (Fin.append y tail) = splitArgumentMap r (Fin.append y' tail) := by
-  funext j
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) j
-  · by_cases h : r j = 0
-    · have hyj : y j = y' j := hy j h
-      simp only [splitArgumentMap, reconstructPureArguments, Fin.append_left, h, hyj, ↓reduceIte]
-    · simp only [splitArgumentMap, reconstructPureArguments, Fin.append_left, Fin.append_right, h,
-        ↓reduceIte]
-  · simp only [splitArgumentMap, Fin.append_right]
 
 /-- A unit slot reads the ordinary coordinate or the matching pure-time slot. -/
 theorem splitArgumentMap_castAdd {K : Type*} {n m : ℕ} (r : Fin n → ℚ)
@@ -203,21 +133,6 @@ theorem correctionInput_formula_re
   rw [coefficientRationalFunction_real E (scaledCoefficientCorrectionData M q r)
       (preparedCoefficientCorrectionInput R Q r p τ u) hdom, Complex.ofReal_re, hunit, hnum, hden]
 
-/-- Real part of a rational correction determined by its three argument blocks.
-Source: 09-subdivision.tex:384–401. -/
-theorem correction_re_of_arguments {s n N q : ℕ} {U : Fin s → Space n → ℝ}
-    (E : RealComplexStrongUnits U) (C : CoefficientRationalData s N q)
-    (z : Space (n + (N + q))) (Y : Space n) (num : Space N) (den : Space q)
-    (hY : complexify Y ∈ E.domain) (hunit : coefficientUnitArguments z = Y)
-    (hnum : coefficientNumeratorArguments z = num)
-    (hden : coefficientDenominatorArguments z = den) :
-    (coefficientRationalFunction E C (complexify z)).re =
-      coefficientRationalFormula C (fun k => U k Y) num den := by
-  have hdom : complexify (coefficientUnitArguments z) ∈ E.domain := by
-    rw [hunit]
-    exact hY
-  rw [coefficientRationalFunction_real E C z hdom, Complex.ofReal_re, hunit, hnum, hden]
-
 /-- A scalar room fixed on abstract exponents equals the rational formula
 on the reconstructed real argument. Source: 09-subdivision.tex:384–401,467–477. -/
 theorem coefficientScalarRoom_real_formula {a s n N q : ℕ} {U : Fin s → Space n → ℝ}
@@ -273,22 +188,6 @@ variable (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center
       ((R.restrictTo hsub hcoord hscalar).signedNear C.center η₀ (stateSign_sign b)).numerator
         (clockBasePoint (signedNearCenterPiece Q C.center η₀ (stateSign_sign b)) x) ≠ 0)
 
-/-- Zero-exponent coordinates of the signed projection and of every later
-actual disk are the same ordinary arguments.
-Source: 09-subdivision.tex:115–146,433–470. -/
-theorem precut_signed_ordinary_coordinate
-    (c : Fin F.partition.count) (p : Space a) (j : Fin (F.prepared c).argumentCount) :
-    ordinaryPureData (F.signedNormalizedProjection c b).argumentCoefficient
-        (F.signedNormalizedProjection c b).argumentExponent p j =
-      ordinaryPureData
-        (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).argumentCoefficient
-        (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).argumentExponent p j := by
-  simp only [ordinaryPureData]
-  rw [← FullCriticalPreparation.actualSignedNormalizedProjection_argumentExponent_eq
-      F hsub hcoord hscalar η₀ b D hN c j,
-    ← FullCriticalPreparation.actualSignedNormalizedProjection_argumentCoefficient_eq
-      F hsub hcoord hscalar η₀ b D hN c j]
-
 /-- Later actual disks keep the full preparation's argument count.
 Source: 09-subdivision.tex:433–470. -/
 theorem precut_actual_argumentCount (c : Fin F.partition.count) :
@@ -299,33 +198,6 @@ theorem precut_actual_argumentCount (c : Fin F.partition.count) :
 Source: 09-subdivision.tex:433–470. -/
 theorem precut_signed_argumentCount (c : Fin F.partition.count) :
     (F.signedNormalizedProjection c b).argumentCount = (F.prepared c).argumentCount := rfl
-
-/-- The later actual family reconstructs its own coefficient input.
-Source: 09-subdivision.tex:384–401,433–470. -/
-theorem precut_actual_correction_split
-    (cell : OpenClockCell F.partition) (r : Fin (max M q + 1)) (p : Space a) (τ u : ℝ) :
-    let N := F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN cell.val
-    let Rn := D.normalizedData hN
-    splitArgumentMap N.argumentExponent
-        (Fin.append (ordinaryPureData N.argumentCoefficient N.argumentExponent p)
-          ((preparedCoefficientCorrectionProfiles Rn N r).value p τ u)) =
-      preparedCoefficientCorrectionInput Rn N r p τ u := by
-  intro N Rn
-  exact preparedCoefficientCorrectionInput_split Rn N r p τ u
-
-/-- Unit arguments of the later actual input are the original prepared arguments.
-Source: 09-subdivision.tex:384–401,433–470. -/
-theorem precut_actual_unitCoordinate
-    (cell : OpenClockCell F.partition) (r : Fin (max M q + 1)) (p : Space a) (τ u : ℝ)
-    (j : Fin (F.prepared cell.val).argumentCount) :
-    let N := F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN cell.val
-    let Rn := D.normalizedData hN
-    coefficientUnitArguments (preparedCoefficientCorrectionInput Rn N r p τ u) j =
-      preparationArguments (F.prepared cell.val) p τ j := by
-  intro N Rn
-  rw [congr_fun (coefficientUnitArguments_correctionInput Rn N r p τ u) j,
-    congr_fun (FullCriticalPreparation.actualSignedNormalizedProjection_arguments
-      F hsub hcoord hscalar η₀ b D hN cell.val p τ) j]
 
 /-- One signed unit coordinate equals the original prepared argument.
 The actual coefficient input is not mentioned.
@@ -853,89 +725,5 @@ theorem precut_room_contact_scalar
     exact hrhs
   exact preparedCoefficientContact_scalar_identity Rn N units r T hbaseline η p hbase hθ u
     (preparedCoefficientAmplitude Rn N r p) (preparedCoefficientClockPower Rn N r : ℝ) r.val hscalar
-
-/-- One kernel stored on the actual contact exponents replaces the
-contact correction. Source: 09-subdivision.tex:130–146,467–477. -/
-theorem precut_kernel_contact_scalar
-    (cell : OpenClockCell F.partition)
-    (E : RealComplexStrongUnits (F.prepared cell.val).unit)
-    (r : Fin (max M q + 1))
-    (baseline : Space a → ℝ) {B : Set (Space a)}
-    (hbaseline : GloballySubanalyticOn B baseline) (η : ℝ)
-    {x : Space (a + 2)} {θ : ℝ} (hθ : 0 < θ) :
-    let L := signedNearCenterPiece Q C.center η₀ (stateSign_sign b)
-    let Rn := D.normalizedData hN
-    let N := F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN cell.val
-    let T := preparedClockPiece L (F.partition.definableCell cell.val) cell.property N
-    let p := fun j : Fin a => x (Fin.castAdd 2 j)
-    let u := (L.coordinate x).2
-    let τ := baseline p + θ
-    x ∈ preparedClockRegion L (F.partition.cell cell.val) →
-    0 < baseline p →
-    (T.coordinate x).1 = τ →
-    (Rn.numerator (clockBasePoint L x)).coeff r.val ≠ 0 →
-    (Rn.denominator (clockBasePoint L x)).coeff 0 ≠ 0 →
-    ∀ {S0 : Set (Space N.argumentCount)} {ε0 δ0 : ℝ}
-      (room : CoefficientKernelRoom
-        (F.actualSignedNormalizedProjection_units hsub hcoord hscalar η₀ b D hN cell.val E)
-        (scaledCoefficientCorrectionData (max M q) q r)
-        (preparedCoefficientClockPower Rn N r : ℝ)
-        (fun k => (N.argumentExponent k : ℝ))
-        (fun k => ((preparedCoefficientMixedProfiles Rn N r).clockPower k : ℝ))
-        (coefficientContactStateWeight (max M q) q r) S0 ε0 δ0)
-      (k : Fin room.count),
-      preparedCoefficientContactBaseline Rn N baseline p ∈ S0 →
-      (contactClockPiece T hbaseline η).scalar p (θ, u) =
-        (preparedCoefficientAmplitude Rn N r p *
-            Real.rpow (baseline p) ((preparedCoefficientClockPower Rn N r : ℝ) - 1)) *
-          θ * u ^ (r.val : ℤ) *
-          room.normalization (preparedCoefficientContactBaseline Rn N baseline p) *
-          (room.kernels k).value (preparedCoefficientContactBaseline Rn N baseline p)
-            ((preparedCoefficientContactProfiles Rn N r baseline).value p θ u) 0 := by
-  intro L Rn N T p u τ hx hbase hclock hlead hden S0 ε0 δ0 room k hy
-  have hcontact := precut_room_contact_scalar F hsub hcoord hscalar η₀ b D hN cell E r baseline
-    hbaseline η hθ hx hbase hclock hlead hden
-  simp only [preparedCoefficientContactInput] at hcontact
-  have hre := room.representation k (preparedCoefficientContactBaseline Rn N baseline p) hy
-    ((preparedCoefficientContactProfiles Rn N r baseline).value p θ u)
-  dsimp only [p, u] at hre
-  rw [hre] at hcontact
-  exact hcontact.trans (by ring)
-
-#print axioms splitArgumentMap_exponent_congr
-#print axioms splitArgumentMap_left_congr
-#print axioms splitArgumentMap_castAdd
-#print axioms splitArgumentMap_natAdd
-#print axioms coefficientNumeratorArguments_correctionInput
-#print axioms coefficientDenominatorArguments_correctionInput
-#print axioms correctionProfiles_pureTime_coordinate
-#print axioms coefficientUnitArguments_correctionInput
-#print axioms preparedClockPiece_region_eq
-#print axioms preparedClockPiece_state_eq
-#print axioms precut_signed_ordinary_coordinate
-#print axioms precut_actual_argumentCount
-#print axioms precut_signed_argumentCount
-#print axioms precut_actual_correction_split
-#print axioms precut_actual_unitCoordinate
-#print axioms precut_signed_split_unitCoordinate
-#print axioms correctionProfiles_value_append
-#print axioms splitArgumentMap_numeratorCoordinate
-#print axioms splitArgumentMap_denominatorCoordinate
-#print axioms correctionInput_formula_re
-#print axioms correction_re_of_arguments
-#print axioms coefficientScalarRoom_real_formula
-#print axioms precut_signed_split_numeratorCoordinate
-#print axioms precut_signed_split_denominatorCoordinate
-#print axioms precut_actual_correction_formula
-#print axioms precut_signed_split_unitArguments
-#print axioms precut_signed_split_numeratorArguments
-#print axioms precut_signed_split_denominatorArguments
-#print axioms precut_signed_room_formula
-#print axioms precut_room_clock_scalar
-#print axioms precut_room_annulus_subdivision
-#print axioms precut_room_stateWeight
-#print axioms precut_contact_stateWeight
-#print axioms precut_room_contact_scalar
-#print axioms precut_kernel_contact_scalar
 
 end Hilbert16.ScalarSubdivision

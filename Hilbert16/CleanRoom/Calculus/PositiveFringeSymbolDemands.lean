@@ -1,47 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeJetsParts
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
 import Hilbert16.CleanRoom.Calculus.PositiveWordRepresentatives
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeJetsParts
 import Hilbert16.CleanRoom.Calculus.WordSymbolBounds
-import Hilbert16.CleanRoom.Calculus.WordSymbolDemands
-import Hilbert16.CleanRoom.Calculus.WordSymbolGrowth
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSide
 /-! # Finite symbol demands for the preceding fringe
 
 The finitely many labels of the mixed products of the retained derivative words
@@ -50,7 +12,6 @@ side weights are chosen from those requests. At the forward targets on the
 preceding fringes the symbol jets grow at any prescribed positive exponent of the preceding scale.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:245–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -241,10 +202,5 @@ theorem fringeSymbolGrowth_of_retained (hm : 0 < m) (C : PacketCore Tag F n b) (
         c.Asked → c.Demands E → CommonFar c.A c.A.threshold →
           c.FringeSymbolGrowth (retainedChain hm C D positive) 1 :=
   fringeSymbolGrowth_of_retained_at_rate hm C D continuation positive d one_pos
-
-#print axioms exists_fringeSymbolReads_at_rate
-#print axioms fringeSymbolGrowth_of_retained_at_rate
-#print axioms mem_fringeSymbolLabels
-#print axioms fringeSymbolGrowth_of_retained
 
 end Hilbert16.CleanRoom.JointGrowth

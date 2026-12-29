@@ -1,11 +1,5 @@
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.PassagePath
 import Hilbert16.AdditiveA.Pending.SlowIntegral
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Passage rooms
 

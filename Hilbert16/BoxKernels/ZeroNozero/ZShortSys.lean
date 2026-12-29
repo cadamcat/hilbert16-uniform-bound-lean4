@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
 import Hilbert16.BoxKernels.PowerNozero.ShortSys
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
 import Hilbert16.BoxKernels.ZeroNozero.ZShortPres
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortLetter
-import Hilbert16.TerminalAnnuli.ShortTower
 /-!
 # Short logarithmic-clock letters of nozero boxes: letter systems
 
@@ -266,8 +245,5 @@ def zShortLetter {ε : ℝ} (N : TerminalBoxForm P ε)
   presentation := zShortPresentation L0 i j N.profiles.clockPower C op
   certificate := .ordinary zeroExtension
   expressionSystem := zshSystem L0 i j N.profiles.clockPower op C
-
-#print axioms zshSystem
-#print axioms zShortLetter
 
 end Hilbert16.BoxKernels

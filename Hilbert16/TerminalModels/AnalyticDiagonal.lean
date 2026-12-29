@@ -1,8 +1,6 @@
 import Mathlib.Analysis.RCLike.Basic
 import Hilbert16.TerminalModels.CoordinateEuler
 import Hilbert16.TerminalModels.DiagonalWords
-import Hilbert16.TerminalModels.MultilinearCoordinates
-import Hilbert16.TerminalModels.SeriesMultipliers
 /-! # Analytic rational diagonal primitives and resonant remainders -/
 
 noncomputable section
@@ -122,8 +120,5 @@ theorem analytic_diagonal_resonance_euler_coefficients
   intro k hk
   rw [diagonal_resonance_multiplier_euler]
   ring
-
-#print axioms analyticDiagonalPrimitiveSeries_radius_pos
-#print axioms analytic_diagonal_coefficient_identity
 
 end Hilbert16.TerminalModels

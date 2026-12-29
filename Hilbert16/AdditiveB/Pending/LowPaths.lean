@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # Gentle paths from either vertex to the low part of the polygon -/
 
 noncomputable section

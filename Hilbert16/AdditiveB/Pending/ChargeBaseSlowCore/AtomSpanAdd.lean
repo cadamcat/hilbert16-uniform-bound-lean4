@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Atoms
-import Hilbert16.Blueprint.Controls
 /-! # Sums of atomic quantities -/
 
 noncomputable section

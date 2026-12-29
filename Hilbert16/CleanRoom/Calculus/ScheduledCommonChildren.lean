@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
 import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledFrameLead
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceTrialOrder
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # Common second trials for the deleted children of a solved list
 
 Fix the ordinary domain and ceilings once. For each requested word
@@ -26,7 +10,6 @@ physical leads before the old backstep and side weights are supplied.
 Only the gap transitions enter this reading.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:34–77,494–537,795–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -114,7 +97,5 @@ theorem commonChildPlans (high : V.order ≤ order) (opened : IsOpen near) (cent
     (bounded i).trans (Finset.single_le_sum (fun j _ => credit0 j) (Finset.mem_univ i)), ordinary,
     (le_abs_self _).trans (Finset.single_le_sum (fun j _ => abs_nonneg (side j)) (Finset.mem_univ i)),
     paid i, fun _ hw => all i (Hilbert16.OrdinaryPacketPackages.mem_wordsUpTo.mpr hw), read i⟩
-
-#print axioms commonChildPlans
 
 end Hilbert16.CleanRoom.Series

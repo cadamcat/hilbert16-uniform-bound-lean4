@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.BandApprox
+import Hilbert16.OwningSymbols.SymbolBand
 import Hilbert16.OwningSymbols.Pending.SymbolScaleGerms
 import Hilbert16.OwningSymbols.Pending.SymbolScaleJetGrowth
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # The band approximation of an owning symbol at nonpositive cutoffs
 

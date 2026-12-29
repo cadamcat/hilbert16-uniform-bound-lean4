@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.ComplexPassage
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.TripleCoefficients
 /-!
 # Charge descriptions and reduced endpoint families of a layer passage

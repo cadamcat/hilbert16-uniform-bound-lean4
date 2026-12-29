@@ -1,46 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReserve
 import Hilbert16.CleanRoom.Calculus.AngularEarlierExponentialReserve
-import Hilbert16.CleanRoom.Calculus.AngularExpBackgroundReserve
-import Hilbert16.CleanRoom.Calculus.AngularMonomialReserve
-import Hilbert16.CleanRoom.Calculus.AngularProductReserveTransport
-import Hilbert16.CleanRoom.Calculus.AngularSeriesReserve
 import Hilbert16.CleanRoom.Calculus.AngularSeriesReserveOperators
-import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledSeriesTransport
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.ScaleProduct
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
+import Hilbert16.CleanRoom.Calculus.AngularMonomialReserve
 /-! # The source reserve of the original later scales
 
 The background exponential descends through the same earlier band grafts.
@@ -49,7 +10,6 @@ monomial, followed by its original change of root formula.
 Source: 04-calculus.tex:315–354,356–402,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -141,10 +101,5 @@ theorem retainedScaleSeries_hasReserve (C : PacketCore Tag F n b) (D : PacketDat
     TailSeriesHasReserve (retainedScaleSeries C D i hi l hl hdep) :=
   tailSeriesLater_hasReserve _ (retainedScaleCoef_hasReserve C D (nextBand i hi) l
     (Nat.succ_pos _) (Nat.succ_le_succ (Fin.le_iff_val_le_val.mp hl)) hdep)
-
-#print axioms retainedExpStep_hasReserve
-#print axioms retainedExpCoef_hasReserve
-#print axioms retainedScaleCoef_hasReserve
-#print axioms retainedScaleSeries_hasReserve
 
 end Hilbert16.CleanRoom

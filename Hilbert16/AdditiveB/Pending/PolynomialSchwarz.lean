@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Algebra.Polynomial.Div
 /-! # Polynomials vanishing to a given order at the origin -/
 
 noncomputable section

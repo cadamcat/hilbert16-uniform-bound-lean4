@@ -1,39 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.WeightedCurves.SweepColumn
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
 import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.FastBall
 import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
+import Hilbert16.CleanRoom.WeightedCurves.SweepColumn
 import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.MixedLayers.Weighted.SweepColumnDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
 import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
-import Hilbert16.Retest.PrefixSupport
 /-! # Pole sweeps of the fast chart along real columns
 
 The real lattice sweeps of the fast chart (`fastPreChart_pole_sweeps`) read a controlled test only on the real ray
@@ -91,18 +62,6 @@ private theorem sweep_curvature_of_exp (c : ℝ) (hc : 0 < c) (f : ℝ → ℝ) 
       ≤ Cs * deriv f u ^ 2 * (c * Real.exp (f u)) :=
         mul_le_mul_of_nonneg_right hk (mul_pos hc hE).le
     _ = Cs * (c * Real.exp (f u) * deriv f u ^ 2) := by ring
-
-/-- Cauchy's estimate for the second derivative of a complex function on a disc: if `f` is holomorphic on the
-closed disc of radius `R` about `c` and bounded by `C` on its boundary circle, then `|f''(c)| ≤ 2 C / R²`. -/
-private theorem cauchy_second_deriv_le {f : ℂ → ℂ} {c : ℂ} {R C : ℝ} (hR : 0 < R)
-    (hf : DifferentiableOn ℂ f (Metric.closedBall c R)) (hC : ∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ C) :
-    ‖deriv (deriv f) c‖ ≤ 2 * C / R ^ 2 := by
-  have hd : DiffContOnCl ℂ f (Metric.ball c R) := hf.diffContOnCl_ball subset_rfl
-  have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 2 hR hd hC
-  have h2 : iteratedDeriv 2 f c = deriv (deriv f) c := by
-    rw [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ, iteratedDeriv_one]
-  rw [h2] at h
-  simpa [Nat.factorial] using h
 
 open scoped Topology
 
@@ -983,12 +942,6 @@ private theorem poleSweep_inverse_not_early {A : PrimitiveFlagMap (.mixed S C) D
     Fin.lt_iff_val_lt_val.mp g.ratio_lt_retirement
   omega
 
-/-- Correction coefficients are real. -/
-private theorem poleSweep_theta_im {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (c : Fin 2) (s : FastSlot m) :
-    (fastThetaCoeff g c s).im = 0 := by
-  cases s <;> simp [fastThetaCoeff] <;> split_ifs <;> simp
-
 /-- On the real column the ordinary value is the complexification of the real reference. -/
 private theorem poleSweep_ordinary_complexify {E : FlagChartExtension D} {box : Set (ComplexSpace n)}
     {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
@@ -1305,15 +1258,6 @@ private theorem poleSweep_value_re {A : PrimitiveFlagMap (.mixed S C) D}
   rw [hNR, hDR, hUR]
   simp only [Complex.ofReal_re, ← Complex.ofReal_div, ← Complex.ofReal_mul]
   ring
-
-/-- The first two derivatives of each ordinary coordinate along the real column are at most `|M|`. -/
-private theorem poleSweep_ordinary_coord_jet_le {E : FlagChartExtension D} {box : Set (ComplexSpace n)}
-    {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
-    {T : SweepColumn F n} (hT : SweepColumnControlled E box M pw εm O T) (hm : 0 < m) {u : ℝ}
-    (huO : u ∈ O) (i : Fin n) :
-    ‖deriv (fun v : ℝ => T.value v i) u‖ ≤ |M| ∧
-      ‖deriv (deriv (fun v : ℝ => T.value v i)) u‖ ≤ |M| := by
-  exact hT.jets u huO i
 
 /-- Cauchy bounds for the first two derivatives of an affine slice of a holomorphic function. -/
 private theorem poleSweep_affine_slice_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
@@ -1846,49 +1790,6 @@ private theorem poleSweep_unit_re_eq {A : PrimitiveFlagMap (.mixed S C) D}
     simp [Complex.ofReal_sub]
   rw [← hdiff, ← Complex.ofReal_exp]
   simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, c]
-
-/-- A real shift is at most the exponential of the negative of any lower bound of its exponent sum. -/
-private theorem poleSweep_shift_norm_le {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ)
-    (ν : ℝ) (hν : 0 ≤ ν) {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
-    {T : SweepColumn F n}
-    (hT : SweepColumnControlled ((fastExtension D).restrict κ.radius κ.radius_pos) κ.box M pw εm O T)
-    (hm : 0 < m) {u : ℝ} (huO : u ∈ O) (νrow : Space m) {σ : ℝ}
-    (hsum : σ ≤ ∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u)) :
-    ‖flagShiftFrom (fastExtension D) 0 νrow (T.input u)‖ ≤ Real.exp (-σ) := by
-  have hu : T.geometry.commonStart < u := hT.after u huO
-  rw [poleSweep_shift_ofReal g Φ κ ν hν hT hm huO νrow, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos (Real.exp_pos _)]
-  exact Real.exp_le_exp.mpr (neg_le_neg hsum)
-
-/-- After a uniform gap past its first index, a positive lex shift is at most the exponential of
-half its leading term. -/
-private theorem poleSweep_lexShift_norm_le {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ)
-    (ν : ℝ) (hν : 0 ≤ ν) {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
-    {T : SweepColumn F n}
-    (hT : SweepColumnControlled ((fastExtension D).restrict κ.radius κ.radius_pos) κ.box M pw εm O T)
-    (hm : 0 < m) {u : ℝ} (huO : u ∈ O) (νrow : Space m)
-    (hpos : 0 < exponentOfCoordinates m νrow) {G : ℝ}
-    (hgap : ∀ l : Fin m, flagFirstIndex νrow < l.val →
-      G ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u -
-        T.path.referenceLog l u)
-    (htail : Real.exp (-G) * (∑ l : Fin m, if flagFirstIndex νrow < l.val then |νrow l| else 0) ≤
-      νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) :
-    ‖flagShiftFrom (fastExtension D) 0 νrow (T.input u)‖ ≤
-      Real.exp (-(νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) *
-        Real.exp (T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u)) := by
-  have hu : T.geometry.commonStart < u := hT.after u huO
-  have hf : flagFirstIndex νrow < m := flagFirstIndex_lt_of_pos hpos
-  let f : Fin m := ⟨flagFirstIndex νrow, hf⟩
-  have hposf : 0 < νrow f := flagFirstIndex_pos hpos
-  have hzero : ∀ l : Fin m, l < f → νrow l = 0 := by
-    intro l hl
-    exact flagFirstIndex_zero_of_lt l.isLt (by simpa [f, Fin.lt_def] using hl)
-  have hsum := poleSweep_shiftSum_lower (ν := νrow) (f := f) hposf hzero htail
-    (ρ := fun l => T.path.referenceLog l u)
-    (fun l hl => hgap l (by simpa [f, Fin.lt_def] using hl))
-  simpa [f, neg_mul] using poleSweep_shift_norm_le g Φ κ ν hν hT hm huO νrow hsum
 
 /-- A reference rate is at most the logarithmic majorant of any larger logarithm. -/
 private theorem poleSweep_rate_by_larger_log {E : FlagChartExtension D} {box : Set (ComplexSpace n)}
@@ -5901,7 +5802,5 @@ theorem fastColumn_pole_sweeps (h : S.damped = true) {A : PrimitiveFlagMap (.mix
         refine ⟨?_, hXv, hV, ?_⟩
         · exact hx_eq
         · exact hcurv
-
-#print axioms fastColumn_pole_sweeps
 
 end Hilbert16.MixedLayers

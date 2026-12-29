@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Hilbert16.Blueprint.Controls
 import Hilbert16.MixedLayers.SmallNormalDefs
 noncomputable section
 

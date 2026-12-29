@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BackgroundAnchor
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 /-! # A single finite request for the background derivatives
 
 Use the family selected through a tail of the given regime. All
@@ -23,7 +8,6 @@ coordinate directions, including the free ones, are tested together.
 Source: `04-calculus.tex:46–77,141–158,197–205,704–794`,
 `05-elimination.tex:120–131`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Background
@@ -67,8 +51,5 @@ theorem subsequence_bound (law : ComplexDatumLaw C)
   rw [show T.firstBand = C.firstBand from Fin.ext (T.firstBand_zero.trans C.firstBand_zero.symm)] at room
   exact (bound q true C.firstBand i _ ((D.plan R).refines.2.2.1 (paid color)) _
     (real_below _ room) ready).trans (le_max_left K 0)
-
-#print axioms finite_request
-#print axioms subsequence_bound
 
 end Hilbert16.CleanRoom.Background

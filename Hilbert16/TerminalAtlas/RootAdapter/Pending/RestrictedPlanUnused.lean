@@ -1,20 +1,6 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
 /-! # Unused seams on a restricted chart plan
 
@@ -23,7 +9,6 @@ restricted evaluation keeps its main raw domains and marks. The
 restricted chart's frame supplies the background seams.
 Source: `04-calculus.tex:90–158,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.ChartDispersal
@@ -48,7 +33,5 @@ theorem unused_of_restrictPlan (X : ChartDispersal A word array E)
   apply Unused.of_frame_and_raw node frame Ev
   intro t used inserted z admitted parent child
   exact (unused (E'.fitChartRequest R) (S.toOld X.nodes_pos Ev) t used inserted z admitted).1 parent child
-
-#print axioms unused_of_restrictPlan
 
 end Hilbert16.OneRateLayers.ChartDispersal

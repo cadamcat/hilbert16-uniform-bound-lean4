@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
+import Hilbert16.PackageProofs.PathEstimates.Construction.Blocks
+import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
+import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Uniform
+import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
+import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Shift
+import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
+import Hilbert16.PackageProofs.RetainedContours.Construction.StartRestrictedGeometry
+import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
+import Mathlib.Data.NNReal.Basic
 /-!
 # Height blocks, leading children and cap ownership
 
@@ -168,14 +172,6 @@ theorem sameHeight_leading {d j : Fin m} (h : LeadingChild F d j) : SameHeight A
 
 variable {A}
 
-/-- A free node and a later dependent node have different heights. -/
-theorem not_sameHeight_free_dependent (hA : Saturated A) {l n : Fin m}
-    (hl : l ∈ Set.range F.freeNode) (hn : n ∉ Set.range F.freeNode) (hln : l < n) :
-    ¬ SameHeight A l n := by
-  intro h
-  have := (hA.2 n l hn hl (sameHeight_symm A h)).1
-  exact absurd hln (not_lt.2 this.le)
-
 /-- In a saturated sequence, a dependent node followed by a free node is the
 last dependent node of its block. -/
 theorem last_dependent (hA : Saturated A) {d : Fin m} (_hd : d ∉ Set.range F.freeNode)
@@ -219,10 +215,5 @@ theorem capOwner_unique {i d d' : Fin m} {c c' : Fin k} (h : CapOwner A i d c)
   have hd : d = d' := le_antisymm h2 h1
   subst hd
   exact ⟨rfl, F.freeNode.injective (leadingChild_unique h.2.1 h'.2.1)⟩
-
-/-- A cap owner's node lies before its own position in the block. -/
-theorem CapOwner.owner_lt (hA : Saturated A) {i d : Fin m} {c : Fin k}
-    (h : CapOwner A i d c) (hi : i ∈ Set.range F.freeNode) : d < i :=
-  (hA.2 d i h.2.1.1 hi h.1).1
 
 end Hilbert16.FlagPaths

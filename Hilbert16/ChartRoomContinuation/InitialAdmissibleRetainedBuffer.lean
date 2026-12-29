@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ChartRoomContinuation.InitialLaterGoodContour
 import Hilbert16.ChartRoomContinuation.InitialRoomBufferPower
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The retained polynomial buffer in the chart rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -144,7 +132,5 @@ theorem initialSetup_retained_admissible_power
   calc
     _ = (Real.exp f * (49 / 50)) * q := by dsimp only [q]; ring
     _ ≤ _ := mul_le_mul exponential cosine (by dsimp only [q]; positivity) (Real.exp_pos _).le
-
-#print axioms initialSetup_retained_admissible_power
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

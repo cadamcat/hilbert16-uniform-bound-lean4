@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalModels.CompactOperationCoverStatement
-import Hilbert16.TerminalModels.ConstantStateIdentities
 noncomputable section
 
 namespace Hilbert16.TerminalModels
@@ -40,7 +37,5 @@ theorem compact_analytic_operation_cover_proof : compactAnalyticOperationCoverCl
       exact hxi
     refine ⟨t.equivFin ⟨i, hit⟩, ?_⟩
     simpa [op] using hball
-
-#print axioms compact_analytic_operation_cover_proof
 
 end Hilbert16.TerminalModels

@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.CleanRoom.SchurBlockInverse
 /-! # Inverse of the full derivative after transverse compensation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -55,7 +53,5 @@ theorem scheduled_compensated_inverse (Y : E × ℝ →L[ℝ] E) (W : E × ℝ �
   exact (completedBlockJacobian_inverse_norm regular ne).trans
     (max_le_max (mul_le_mul_of_nonneg_left (add_le_add le_rfl
       (mul_le_mul_of_nonneg_left bound (norm_nonneg _))) (norm_nonneg _)) bound)
-
-#print axioms scheduled_compensated_inverse
 
 end Hilbert16.CleanRoom.Route

@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.BandZones
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.SlackPowers
 /-! # One rate for the slacks of the bands
 
 For given constants of two nested geometries and a high power of the height, one rate threshold makes the power at
@@ -10,7 +6,6 @@ most one on the region of each band, at most the square of an eighth of the lowe
 the narrower geometry, and at most the square of an eighth of the upper slack above its side.
 Source: `02-flags.tex:581–697,729–774`; `03-separation.tex:114–147,276–277`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

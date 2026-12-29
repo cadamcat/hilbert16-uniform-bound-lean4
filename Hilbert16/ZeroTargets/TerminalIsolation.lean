@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.FlagCalculus.Terminal
 /-
 Zero subtrees: per-exponent terminal-isolation source record and constructor.
 
@@ -35,26 +20,6 @@ namespace Hilbert16.ZeroTargets
 open Set Filter
 open scoped Topology
 open Hilbert16.Blueprint
-
-/-- Every request extends itself. -/
-theorem laterRequestExtension_refl {m n k : ℕ} {b : Space n}
-    (R : PacketRequest m n k b) : LaterRequestExtension R R := by
-  refine ⟨⟨Finset.Subset.rfl, Finset.Subset.rfl, Finset.Subset.rfl, fun _ h => h,
-    le_rfl, fun _ => le_rfl, fun t h => h, Finset.Subset.rfl, le_rfl,
-    le_rfl, le_rfl, subset_rfl, subset_rfl, fun _ h => h⟩, fun _ _ => le_rfl,
-    fun _ h => h, le_rfl, le_rfl, ?_, fun _ ht _ => ht⟩
-  intro r h1 h2
-  exact (h2 h1).elim
-
-#print axioms laterRequestExtension_refl
-
-/-- Every test shares its path with itself. -/
-theorem samePacketPath_refl {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {R : PacketRequest m n k b} (T : PacketTest F n b R) :
-    SamePacketPath T T :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms samePacketPath_refl
 
 /-- The normalized two-sided values agree from the control overlap. -/
 theorem terminalOverlap_of_control {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
@@ -78,8 +43,6 @@ theorem terminalOverlap_of_control {Tag : Type} {m n k : ℕ} {F : FlagSignature
   have hval : (G.packet i true).value z = (G.packet i false).value z :=
     Q.value_overlap i ⟨hcT, hcF⟩
   rw [hvalue true z, hvalue false z, hval]
-
-#print axioms terminalOverlap_of_control
 
 /-- Per-exponent source inputs for the final finite transition.
 Source: 03-separation.tex:435-500,1065-1147,1226-1238. -/
@@ -146,59 +109,6 @@ structure TerminalIsolationSource {Tag : Type} {m n k : ℕ} {F : FlagSignature 
     fderiv ℝ (value sign) z Complex.I - Complex.I * fderiv ℝ (value sign) z 1 =
       ∑ q, (source sign q).value z
 
-/-- The terminal-isolation type from its per-exponent source inputs. -/
-noncomputable def terminalIsolation_of_source {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {D : PacketData C} {V : PacketPathSupply C D} {p : Fin m} {ell : Space m}
-    {G : SelectedCoupledPrefix V p ell} {a : ℝ} {last : p.val + 1 = m}
-    {earlier : EarlierTerminalZero G a}
-    (src : TerminalIsolationSource G a last earlier) :
-    TerminalIsolation G a last earlier where
-  next := G
-  extension := laterRequestExtension_refl _
-  same_path := samePacketPath_refl _
-  anchor := le_rfl
-  lifts := rfl
-  joins := fun _ _ _ => ⟨rfl, fun _ _ _ => rfl⟩
-  lastFree := src.lastFree
-  last_free := src.last_free
-  narrowing := src.narrowing
-  domain_open := src.domain_open
-  normalizer := src.normalizer
-  normalizer_formula := src.normalizer_formula
-  normalizer_holomorphic := src.normalizer_holomorphic
-  value := src.value
-  value_formula := src.value_formula
-  smooth := src.smooth
-  overlap := terminalOverlap_of_control G.control () src.narrowing
-    src.normalizer src.value src.value_formula
-  far := G.control.far
-  left := src.left
-  left_after_start := src.left_after_start
-  ready_forward := src.ready_forward
-  value_preserved := fun _ _ _ _ => rfl
-  ray_covered := src.ray_covered
-  boundary_covered := src.boundary_covered
-  coefficient_room := src.coefficient_room
-  earlier_room := src.earlier_room
-  constant := src.constant
-  constant_positive := src.constant_positive
-  precision := src.precision
-  precision_positive := src.precision_positive
-  bounded := src.bounded
-  evaluation := src.evaluation
-  isolation := src.isolation
-  boundary_error := src.boundary_error
-  source := src.source
-  source_value := src.source_value
-  source_mechanism := src.source_mechanism
-  source_cost := src.source_cost
-  source_precision := src.source_precision
-  source_prefactor := src.source_prefactor
-  exact_defect := src.exact_defect
-
-#print axioms terminalIsolation_of_source
-
 /-- Earlier terminal zeros from the coupled subtree zero. -/
 theorem earlierTerminalZero_of_subtreeZero {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -220,23 +130,6 @@ theorem earlierTerminalZero_of_subtreeZero {Tag : Type} {m n k : ℕ}
   rw [Function.update_of_ne hne]
   rfl
 
-#print axioms earlierTerminalZero_of_subtreeZero
-
-/-- Per-order terminal exponents with earlier zeros from the top zero.
-
-Source: 03-separation.tex:1226-1238 (a new exponent `a > N` per requested
-order; the whole-prefix zero subtree covers every earlier child). -/
-theorem terminalEarlierZero_package {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {D : PacketData C} {V : PacketPathSupply C D} {p : Fin m} {ell : Space m}
-    (G : SelectedCoupledPrefix V p ell)
-    (zero : CoupledSubtreeZero C p ell) (N : ℝ) :
-    ∃ a : ℝ, N ≤ a ∧ EarlierTerminalZero G a :=
-  ⟨N + 1, le_add_of_nonneg_right zero_le_one,
-    earlierTerminalZero_of_subtreeZero G _ zero⟩
-
-#print axioms terminalEarlierZero_package
-
 /-- The terminal level is always a free node: a non-free node would need a
 strictly later node with nonzero coefficient, impossible at the maximum.
 Source: 02-flags.tex:33–49. -/
@@ -249,16 +142,5 @@ theorem terminalLevel_free {m k : ℕ} (F : FlagSignature m k)
   have hj := j.isLt
   rw [Fin.lt_def] at hlt
   omega
-
-#print axioms terminalLevel_free
-
-/-- Inhabitation of the terminal-isolation type on actual data
-(with its ray-forced nonempty carrier). -/
-def terminalIsolationWitnessStatement : Prop :=
-  ∃ (Tag : Type) (m n k : ℕ) (F : FlagSignature m k) (b : Space n)
-    (C : PacketCore Tag F n b) (D : PacketData C) (V : PacketPathSupply C D)
-    (p : Fin m) (ell : Space m) (G : SelectedCoupledPrefix V p ell)
-    (a : ℝ) (last : p.val + 1 = m) (earlier : EarlierTerminalZero G a),
-    Nonempty (TerminalIsolation G a last earlier)
 
 end Hilbert16.ZeroTargets

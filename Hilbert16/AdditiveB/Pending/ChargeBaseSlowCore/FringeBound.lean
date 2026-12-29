@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
 /-! # Gevrey bound of the fringe coefficients of a slow expansion -/
 
 noncomputable section

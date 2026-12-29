@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.CenterSignSubdivision
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.MovingCenter
 import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestCharts
 /-! # Signed near-center charts and their actual center graph frontiers -/
 
 noncomputable section
@@ -68,23 +60,5 @@ def nearCenterSignSubdivision (P : ScalarIdentityPiece A) (C : ClockBandCenter a
     have hb : clockBasePoint (nearCenterClockPiece P C η) (Fin.append p (planeCoordinates z)) ∈
         C.base := hz.1.2
     exact (centerSignSubdivision (nearCenterClockPiece P C η) C).dense p ⟨hz, hb⟩
-
-theorem near_center_graph_frontier (P : ScalarIdentityPiece A) (C : ClockBandCenter a)
-    (η : ℝ) (p : Space a) (z : Plane)
-    (hz : Fin.append p (planeCoordinates z) ∈ (nearCenterClockPiece P C η).region)
-    (hcenter : (P.coordinate (Fin.append p (planeCoordinates z))).2 =
-      C.center (clockBasePoint P (Fin.append p (planeCoordinates z)))) :
-    ∃ j, z ∈ frontier {w : Plane | Fin.append p (planeCoordinates w) ∈
-      ((nearCenterSignSubdivision P C η).piece j).region} := by
-  have hb : clockBasePoint (nearCenterClockPiece P C η) (Fin.append p (planeCoordinates z)) ∈
-      C.base := hz.1.2
-  exact center_graph_frontier (nearCenterClockPiece P C η) C p z ⟨hz, hb⟩ hcenter
-
-#print axioms signedNearCenterPiece_coordinate
-#print axioms signedNearCenterPiece_clockBasePoint
-#print axioms signedNearCenterPiece_state_bounds
-#print axioms signedNearCenterPiece_scalar
-#print axioms nearCenterSignSubdivision
-#print axioms near_center_graph_frontier
 
 end Hilbert16.ScalarSubdivision

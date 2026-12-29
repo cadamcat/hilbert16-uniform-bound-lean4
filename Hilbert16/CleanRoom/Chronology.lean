@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreAnchors
-import Hilbert16.CleanRoom.Transport
 /-!
 # Chronological prefixes
 
@@ -29,7 +7,6 @@ later inputs back to each position by composing the computed step
 maps. These maps retain the trial unknowns before a regular solve.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -129,8 +106,5 @@ def indexAt (D E : Endpoint source) (h : D.Earlier E) : ℕ → ℕ :=
   if eq : D = E then id else (h.resolve_left eq).choose.index
 
 end Endpoint
-
-#print axioms StageHistory.path
-#print axioms Endpoint.inputAt
 
 end Hilbert16.CleanRoom

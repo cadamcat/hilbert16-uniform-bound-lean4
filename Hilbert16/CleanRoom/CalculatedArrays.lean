@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Graph
 import Hilbert16.CleanRoom.GraphArrays
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The coefficient rules of a regular solution
 
 The conclusion of the calculus performs every formal operation by finite
@@ -21,7 +10,6 @@ one solution the rule says which coefficient arrays its outputs have.
 Source: `04-calculus.tex:233–236,1018–1049,1068–1076,1090–1099`.
 -/
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
@@ -73,8 +61,5 @@ calculus states this for its regular implicit solution.
 Source: `04-calculus.tex:233–236,1018–1049,1068–1076,1090–1099`. -/
 def Solution.CalculatedArrays (J : Solution Y indices ready reg) : Prop :=
   CalculatedOn J.2.2.1 J.2.2.2.val
-
-#print axioms CalculatedOn
-#print axioms Solution.CalculatedArrays
 
 end Hilbert16.CleanRoom.Stage

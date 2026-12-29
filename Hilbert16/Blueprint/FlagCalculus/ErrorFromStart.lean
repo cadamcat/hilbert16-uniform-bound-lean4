@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Geometry errors read from the common start
 
 Every clause of an angular geometry reads its error at a point past a room start, hence past the
@@ -83,24 +80,6 @@ def AngularGeometry.errorFromStart (G : AngularGeometry P) : AngularGeometry P :
       rw [G.error.fromStart_of_le (G.commonStart_le_of_mem_room hz)]
       exact G.exceptional_speed_bound sign j h z hz }
 
-theorem AngularGeometry.errorFromStart_room (G : AngularGeometry P) :
-    G.errorFromStart.room = G.room := rfl
-
-theorem AngularGeometry.errorFromStart_commonStart (G : AngularGeometry P) :
-    G.errorFromStart.commonStart = G.commonStart := rfl
-
-theorem AngularGeometry.errorFromStart_determination (G : AngularGeometry P) :
-    G.errorFromStart.determination = G.determination := rfl
-
-theorem AngularGeometry.errorFromStart_constant (G : AngularGeometry P) :
-    G.errorFromStart.constant = G.constant := rfl
-
-theorem AngularGeometry.errorFromStart_bufferPower (G : AngularGeometry P) :
-    G.errorFromStart.bufferPower = G.bufferPower := rfl
-
-theorem AngularGeometry.errorFromStart_polylogPower (G : AngularGeometry P) :
-    G.errorFromStart.polylogPower = G.polylogPower := rfl
-
 theorem AngularGeometry.errorFromStart_error_le (G : AngularGeometry P) (ε : VanishingModulus)
     (h : ∀ u, G.commonStart ≤ u → G.error.value u ≤ ε.value u) (u : ℝ) :
     G.errorFromStart.error.value u ≤ ε.value u :=
@@ -119,9 +98,6 @@ theorem PacketTest.errorFromStart_path (T : PacketTest F n b R) :
 theorem PacketTest.errorFromStart_ordinary (T : PacketTest F n b R) :
     T.errorFromStart.ordinary = T.ordinary := rfl
 
-theorem PacketTest.errorFromStart_workingAnchor (T : PacketTest F n b R) :
-    T.errorFromStart.workingAnchor = T.workingAnchor := rfl
-
 theorem PacketTest.errorFromStart_input (T : PacketTest F n b R) :
     T.errorFromStart.input = T.input := rfl
 
@@ -135,13 +111,6 @@ theorem PacketTest.errorFromStart_error_le (T : PacketTest F n b R) (ε : Vanish
     T.errorFromStart.geometry.error.value u ≤ ε.value u :=
   T.geometry.errorFromStart_error_le ε h u
 
-/-- Control (positive): the bound transfers for a test whose error is only bounded from the
-common start, and the error is unchanged there. -/
-theorem PacketTest.errorFromStart_error_of_le (T : PacketTest F n b R) {u : ℝ}
-    (hu : T.geometry.commonStart ≤ u) :
-    T.errorFromStart.geometry.error.value u = T.geometry.error.value u :=
-  T.geometry.error.fromStart_of_le hu
-
 /-- For a controlled family, the members with their errors set to zero before the common start
 have errors bounded everywhere by the common modulus. -/
 theorem ControlledPacketTests.errorFromStart_error_le {ι : Type}
@@ -149,11 +118,5 @@ theorem ControlledPacketTests.errorFromStart_error_le {ι : Type}
     (A.test i).errorFromStart.geometry.error.value u ≤ A.geometry_error.value u :=
   (A.test i).errorFromStart_error_le A.geometry_error
     (fun v hv => A.geometry_error_bound i v (by rw [← (A.test i).geometry_backstep]; exact hv)) u
-
-#print axioms VanishingModulus.fromStart_le
-#print axioms AngularGeometry.errorFromStart
-#print axioms PacketTest.errorFromStart_error_le
-#print axioms PacketTest.errorFromStart_error_of_le
-#print axioms ControlledPacketTests.errorFromStart_error_le
 
 end Hilbert16.Blueprint

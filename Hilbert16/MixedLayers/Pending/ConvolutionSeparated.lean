@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionOutsideProduct
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.MixedLayers.Pending.CircleExpInvPow
 import Hilbert16.MixedLayers.Pending.ConvolutionContour
-import Hilbert16.MixedLayers.Pending.NormalizedCircle
 import Hilbert16.MixedLayers.Pending.PartialFractionCoeff
+import Hilbert16.MixedLayers.Pending.CircleExpInvPow
 import Hilbert16.MixedLayers.Pending.PartialFractions
 /-!
 # The separated residue formula

@@ -1,16 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Summability of charge families
 -/

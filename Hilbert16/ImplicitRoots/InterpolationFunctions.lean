@@ -1,16 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBump
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
 import Hilbert16.ImplicitRoots.InterpolationTerms
-import Hilbert16.ImplicitRoots.StripTanh
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
 /-!
 # The finite-bump interpolants
 

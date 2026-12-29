@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalModels.AffineStatePieces
-import Hilbert16.TerminalModels.RescaledRootFields
 import Hilbert16.TerminalModels.RootShellBoxes
+import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
 /-! # Shell boxes fit a fixed analytic frame
 
 A shell box reuses the profiles, clock power and argument counts of its

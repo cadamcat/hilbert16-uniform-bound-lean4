@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactBins
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
 import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Contact arguments with an independent state coordinate -/
 
@@ -103,10 +98,5 @@ theorem stateContactArgumentMap_profiles {a n : ℕ} (b : Fin n → Space a → 
       Fin.append_left, Fin.append_right, Real.rpow_eq_pow]
     rw [contact_clock_factorization ht, Real.mul_rpow ht.le hp.le, mul_assoc]
   · simp only [stateContactRealMap, stateContactArguments, Fin.append_right]
-
-#print axioms stateContactArgumentMap_analytic
-#print axioms stateContactArgumentMap_complexify
-#print axioms stateContactArgumentMap_zero
-#print axioms stateContactArgumentMap_profiles
 
 end Hilbert16.ScalarSubdivision

@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealTower
 import Hilbert16.FlagPaths.Rules
+import Hilbert16.FlagPaths.RealCap
+import Hilbert16.FlagPaths.RealTower
 import Hilbert16.FlagPaths.Tail
 /-!
 # Real formulas of the selected paths
@@ -44,8 +38,6 @@ def startOf (q : ℕ) : ℝ := (V.path q).anchor - B
 def anchorOf (q : ℕ) : ℝ := (V.path q).anchor
 
 theorem anchorOf_eq (q : ℕ) : anchorOf V q = (X.path q).anchor := V.same_anchor q
-
-theorem startOf_eq (q : ℕ) : startOf V q = anchorOf V q - B := rfl
 
 theorem tendsto_anchorOf : Tendsto (anchorOf V) atTop atTop := by
   have : anchorOf V = fun q => (X.path q).anchor := funext (anchorOf_eq V)

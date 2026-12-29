@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Room
 import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BarrierReGeOne
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BarrierSlope
 /-! # The side of a later contour setup lies less than half a side width above an earlier side -/

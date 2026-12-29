@@ -1,46 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMixedClockRate
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.AtPoint
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.ChartInputs
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.EnteringBudget
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.FiniteRequests
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LossAbsorption
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.NeighbourJets
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.PathBudget
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.PoleInputs
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.WeightBudget
-import Hilbert16.MixedLayers.Weighted.Pending.FarBins
-import Hilbert16.MixedLayers.Weighted.Pending.PlanChartControlled
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.RetainedScales
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.Separation.JoinEnvelope
 /-! # The prescribed rate of a mixed cutoff label
 
 The finite jet order and the fixed clock comparison select a
@@ -49,7 +7,6 @@ paid by the ratio of the current scale to the cutoff cost.
 Source: 08-mixed.tex:707–768,1041–1071,1185–1222; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers.MixedWeightedChart.DefectBoundAux
@@ -253,7 +210,5 @@ theorem source_label_fixed (X : MixedWeightedChart word A) (array : PairedArray 
     (εδ := Ds * η) (εW := Cb * η) (N := N) (M := Q)
     hP (lt_of_lt_of_le zero_lt_one hW₁) hδ hU hlogδ' hlogW hpay
   exact hpoly.trans (habsorb.trans (mul_le_mul_of_nonneg_right hPref (Real.exp_pos _).le))
-
-#print axioms source_label_fixed
 
 end Hilbert16.MixedLayers.MixedWeightedChart.DefectBoundAux

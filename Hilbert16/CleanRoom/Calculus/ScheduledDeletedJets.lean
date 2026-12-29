@@ -1,35 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
 import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledGapAssembly
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledGapService
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Synchronizing the estimates of the deleted jets
 
 Only finitely many original children occur. For each of them
@@ -39,7 +14,6 @@ physical delays can then be chosen on each finite set of words.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,494–537,839–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -128,8 +102,5 @@ theorem gapChildren_of_allWords (child : ∀ d : DeletedChild C, d.AllWords V) :
       hw O within powers marks rates tests ⟨reserve, nonneg,
         (shift (Set.mem_range_self t)).trans ((le_max_right _ _).trans enough), B, same, angular, held⟩
   exact readJet.mono tests (rateLe d (mem_univ _)) ((shift (Set.mem_range_self t)).trans (le_max_right _ _))
-
-#print axioms target_of_deletedJets
-#print axioms gapChildren_of_allWords
 
 end Hilbert16.CleanRoom.Route

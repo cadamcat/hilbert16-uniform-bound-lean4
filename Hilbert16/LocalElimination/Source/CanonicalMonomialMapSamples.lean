@@ -1,38 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCoherence
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedRegime
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.MonomialOutputBounds
-import Hilbert16.ExponentialMonomial.Pending.DisplayedPlannedEstimates
-import Hilbert16.ExponentialMonomial.TaylorFormal
 import Hilbert16.FrameMaps.Pending.DisplayedMapScaleAssembly
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.DisplayedMapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.PacketCalculus.FormalRateTranslation
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.CanonicalMonomialSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # A canonical monomial source with its local sample transport -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalModels.TerminalRecipe
@@ -94,8 +69,5 @@ def canonicalMonomialSourceWithSamples (P : RealPacketField Tag F n b) (γ : Spa
   let M := selected.choose
   have data := selected.choose_spec
   exact ⟨⟨M,data.1,data.2.1,canonicalMonomialConstruction P γ M data.2.1⟩,data.2.2.2⟩
-
-#print axioms exists_monomialPacket_with_samples
-#print axioms canonicalMonomialSourceWithSamples
 
 end Hilbert16.TerminalModels.TerminalRecipe

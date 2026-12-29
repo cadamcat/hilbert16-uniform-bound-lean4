@@ -1,44 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.ReservedWindowContinuation
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedSuccessor
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.Calculus.WindowTrackedLater
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ReservedWindowContinuation
 /-! # The later family of a prepared bounded history -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -155,36 +121,5 @@ theorem PreparedScalarAnswers.windowHistories_rebase
   P.windowHistories_rebase_of_reference first paid joins service regime within below window backgrounds
     (fun R S => ∃ a : P.Answer, P.working a = R ∧ WindowTrackedFamily V near growth S.family S.evaluation)
     (fun _ _ h => h) (fun a _ held _ _ _ _ => ⟨a, rfl, held⟩)
-
-set_option maxHeartbeats 4800000 in
-/-- The selected rebase retains its actual admitted reference, with
-its angular rooms and carried tests. The working tests are its literal
-restriction throughout the rebase.
-Source: `03-separation.tex:91–112,142–172,1211–1287,1335–1392`;
-`04-calculus.tex:42–77,95–158,223–241`. -/
-theorem PreparedScalarAnswers.windowHistories_rebase_withReference
-    (P : PreparedScalarAnswers V.carrier C growth)
-    (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
-    (joins : ∀ R, (P.working (first R)).retainedJoins = R.retainedJoins)
-    (service : RoomService V near) (regime : PacketRegimeWitness C)
-    (within : ∀ R, (P.working (first R)).ordinary.larger ⊆ near)
-    (below : ∀ a, service.Below (P.admission a))
-    (window : ∀ (T : ℕ) (W : PacketRequest m n k b), W.jetOrder ≤ T → W.taylorOrder ≤ T →
-      (∀ j, W.maximumJoinEpsilon j ≤ service.ceiling T j) →
-      ∃ (depth : RayDepth V.chart) (jets : ℕ), WindowServesRoomsWith V.chart V.mark V.order V.power near depth jets W)
-    (backgrounds : WindowBackgroundsIn V.chart near V.order) :
-    let H := P.windowHistoryStates first paid joins service regime within below
-    RebaseWithRoomInclusions H.availability 2 growth
-      (fun R S => ∃ a : P.Answer, P.working a = R ∧ WindowTrackedFamily V near growth S.family S.evaluation ∧
-        ∃ B : ControlledPacketTests F b (P.admission a) ℕ,
-          HEq S.family (P.reading a B) ∧ B.InAngularRooms ∧ V.carrier.Carries B) True := by
-  apply P.windowHistories_rebase_of_reference first paid joins service regime within below window backgrounds
-  · rintro _ _ ⟨a, read, tracked, _⟩
-    exact ⟨a, read, tracked⟩
-  · intro a _ tracked B literal angular carried
-    exact ⟨a, rfl, tracked, B, heq_of_eq literal, angular, carried⟩
-
-#print axioms PreparedScalarAnswers.windowHistories_rebase
-#print axioms PreparedScalarAnswers.windowHistories_rebase_withReference
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

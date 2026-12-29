@@ -1,18 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.ChartFlagSampleGerms
 import Hilbert16.ChartRoomContinuation.PayloadSampleBackgrounds
-import Hilbert16.ChartRoomContinuation.SampleRawGerms
 /-! # The finite atoms of a selected sample in a common frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -74,7 +65,5 @@ theorem chartSample_evaluation_of_rawGerms {regular : FlagChartRegular E}
       refine ⟨bands sign j inside, fun r s => ?_⟩
       exact chartSample_logarithmGerm logarithm Ev V' input free sign j l inside
         (bands sign j inside) r s
-
-#print axioms chartSample_evaluation_of_rawGerms
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

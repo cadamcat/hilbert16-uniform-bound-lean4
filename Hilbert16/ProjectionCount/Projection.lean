@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
-import Hilbert16.ProjectionCount.BlockDerivative
+import Hilbert16.Blueprint.Kernels
 import Hilbert16.ProjectionCount.FiberComponentCount
 import Hilbert16.ProjectionCount.RectangularCounting
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-!
 # Uniform component bounds for regular open analytic systems
 
@@ -91,8 +85,3 @@ theorem Hilbert16.Blueprint.Packages.projection_count_proof {a n m : ℕ}
     (hrank : S.RowRegular) (hzero : S.AbsoluteZeroClosure) :
     S.UniformComponentBound :=
   Hilbert16.ProjectionCount.uniformComponentBound S hrank hzero
-
-#print axioms Hilbert16.ProjectionCount.components_encard_image_homeomorph
-#print axioms Hilbert16.ProjectionCount.equationSlice_zero_free_image
-#print axioms Hilbert16.ProjectionCount.uniformComponentBound
-#print axioms Hilbert16.Blueprint.Packages.projection_count_proof

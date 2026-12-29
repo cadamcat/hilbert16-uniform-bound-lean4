@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ActualSourceFormulas
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.RawEvaluation
 /-! # Canonical ordinary background jets at retained flag lifts -/
 
@@ -103,13 +93,6 @@ theorem canonicalEvaluation_backgroundRaw {R : PacketRequest m n k b}
   · simp only [hα, ite_true]
   · simp only [hα, ite_false]
     exact congrFun (complexIndependentJet_zero word) (T.input z)
-
-/-- The selected raw domains are the entire input plane. -/
-theorem canonicalEvaluation_domain {R : PacketRequest m n k b}
-    (T : PacketTest F n b R) (hchart : R.ordinary.larger ⊆ E.domain)
-    (seed : PacketFlagEvaluation (initialChartCore C hm E V hV hVsub) T)
-    (sign : Bool) (α : PacketLabel m) :
-    (canonicalEvaluation T hchart seed).domain sign α = univ := rfl
 
 /-- Every background raw label is defined over every band in the fitted chart. -/
 theorem canonicalEvaluation_backgroundRaw_domain {R : PacketRequest m n k b}

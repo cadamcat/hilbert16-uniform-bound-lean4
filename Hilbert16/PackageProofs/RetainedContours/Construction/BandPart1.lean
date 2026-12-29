@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Pointwise
 import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # Real parts of band scales at one point of a working room
 

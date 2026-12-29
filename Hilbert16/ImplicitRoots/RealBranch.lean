@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ImplicitRoots.Contraction
 /-!
 # The real regular implicit branch
@@ -179,7 +176,5 @@ theorem real_regular_implicit_branch_proof {p q : ℕ} (P : RealRegularImplicitP
     actual_jacobian := fun y hy => (realJacobian_spec P hy).1.symm
     inverse_bound := fun y hy => (realJacobian_spec P hy).2
     first_derivative := fun y hy => (realRoot_local P hy).2 }⟩
-
-#print axioms Hilbert16.Blueprint.Packages.real_regular_implicit_branch_proof
 
 end Hilbert16.Blueprint.Packages

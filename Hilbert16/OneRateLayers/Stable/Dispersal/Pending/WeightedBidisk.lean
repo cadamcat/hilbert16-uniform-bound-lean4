@@ -1,36 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.AnalyticStepBound
-import Hilbert16.OneRateLayers.Pending.AnalyticStepDecay
-import Hilbert16.OneRateLayers.Pending.AnalyticStepHolo
-import Hilbert16.OneRateLayers.Pending.AnalyticStepReal
-import Hilbert16.OneRateLayers.Pending.BackgroundBound
-import Hilbert16.OneRateLayers.Pending.ConjAnalytic
-import Hilbert16.OneRateLayers.Pending.CpowHalfNormSq
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.OneRateLayers.Pending.GevreyWeightedSum
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.ShiftBound
-import Hilbert16.OneRateLayers.Pending.SqrtNear
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
 import Hilbert16.OneRateLayers.Pending.WeightedBidisk
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.BoxNear
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.InverseClockArgument
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LatePointMotion
@@ -38,16 +7,9 @@ import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LeadScaleMotionRel
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ProportionPos
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictClockBound
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableJetGevreyWide
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ThetaMotion
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ThetaMotionPoly
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedTaylorBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # Weighted prefix functions are diagonal restrictions on small bidisks
 

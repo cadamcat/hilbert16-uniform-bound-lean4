@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.Pending.DerivPlannedEstimates
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ForwardResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneResponseInput
-import Hilbert16.PacketCalculus.PolyAssemblyBase
 /-! # Derivative responses with their full source evaluations
 
 The derivative response is evaluated from the selected response of the
@@ -26,7 +8,6 @@ the forward evaluation is applied.
 Source: 03-separation.tex:78–112; 04-calculus.tex:95–127,223–241,356–402.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 noncomputable section
 
@@ -164,29 +145,5 @@ def derivativeMonotoneForwardResponse (D : PacketData C) (K : DerivativeConstruc
           (congrFun (congrFun (M.evaluateOverlay_lift hPO (Rsp.evaluation i)) sign) j).trans
             ((Rsp.lifts i sign j).trans
               (congrFun (congrFun (show (E₀ i).lift = (E i).lift from rfl) sign) j)) }
-
-/-- The literal source family and full source evaluation of the response.
-The identity includes ordinary domains and total real references through the
-whole family, rather than only values of the ordinary functions.
-The selected evaluation preserves coverage at the original seed points,
-03-separation.tex:91–147 and 04-calculus.tex:95–109,356–402. -/
-theorem derivativeMonotoneForwardResponse_source
-    (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (hcover : PreparedCoverageTransport K.evaluationMap.prepare K.evaluationMap.refines
-      K.evaluationMap.evaluateOn)
-    (hcut : DerivativeCutoffSources K)
-    (select : DerivBoundsSelection K) (R : PacketRequest m n k b) (ι : Type)
-    (A : ControlledPacketTests F b (derivativeMonotonePlan D K R).working ι)
-    (h : A.Covers (derivativeMonotonePlan D K R).comparisons) (hr : derivativeMonotoneFamilyRooms D K R ι A)
-    (E : ∀ i, PacketFlagEvaluation K.core (A.test i)) :
-    let source := derivativeMonotoneBaseResponse D K R ι A h hr E
-    let output := derivativeMonotoneForwardResponse D K hcover hcut select R ι A h hr E
-    output.family = source.family.weaken
-      (PacketRequest.overlay_refines_right
-        ((K.evaluationMap.refines _).trans (derivativeMonotoneForward_refines D K R))) rfl ∧
-      HEq output.evaluation
-        (fun i => K.evaluationMap.evaluateOverlay (derivativeMonotoneForward_refines D K R)
-          (source.evaluation i)) := by
-  exact ⟨rfl, HEq.rfl⟩
 
 end Hilbert16.InversePackets.DatumEstimates

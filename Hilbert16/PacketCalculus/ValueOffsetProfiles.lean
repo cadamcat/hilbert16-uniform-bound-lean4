@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.Blueprint.PacketData
 /-! # Value-offset profiles of families of packet tests
 
 `SelectedHistoryFamily.ValueOffsetProfile` read on a family of packet tests, before the family
@@ -59,8 +51,6 @@ theorem valueOffsetProfile_of_tests {Tag : Type} {m n k : ℕ} {F : FlagSignatur
   unfold SelectedHistoryFamily.ValueOffsetProfile
   rw [hfam]
   exact h
-
-#print axioms valueOffsetProfile_of_tests
 
 /-- `SelectedHistoryFamily.SlowValueOffsetProfile`, stated on a family of packet tests.
 Source: 04-calculus.tex:704–790 (725–727, 751–752, 773, 782–784); 02-flags.tex:288–336,429–487;
@@ -114,7 +104,5 @@ theorem TestsSlowValueOffsetProfile.toTestsValueOffsetProfile {m n k : ℕ}
     (h : TestsSlowValueOffsetProfile I x center) : TestsValueOffsetProfile I x center := by
   obtain ⟨φ, h1, h2, h3, h4, h5, h6, -⟩ := h
   exact ⟨φ, h1, h2, h3, h4, h5, h6⟩
-
-#print axioms slowValueOffsetProfile_of_tests
 
 end Hilbert16.PacketCalculus

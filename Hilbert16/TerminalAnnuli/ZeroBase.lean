@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LayerKernel
 /-!
 # The zero regular base flow
@@ -67,8 +66,5 @@ theorem zeroBase_field (p : ℕ) (sc sR slack : ℝ) (hsR : 0 < sR) (hslack : 0 
     (pc : Space p) (pR : ℝ) (hpR : 0 < pR) (w : Space (1 + 1 + p)) :
     (zeroBase p sc sR slack hsR hslack pc pR hpR).field.realValue w = 0 :=
   zeroField_realValue _ w
-
-#print axioms zeroBase
-#print axioms zeroBase_field
 
 end Hilbert16.TerminalAnnuli

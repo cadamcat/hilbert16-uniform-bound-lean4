@@ -1,11 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.FlowExtension
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
 /-!
 # The rectified layer field of a flow extension
 

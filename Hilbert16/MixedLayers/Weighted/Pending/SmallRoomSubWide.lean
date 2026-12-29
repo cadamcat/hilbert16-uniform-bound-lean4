@@ -1,25 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.PoleDefs
 import Hilbert16.MixedLayers.Weighted.SmallPresentation
 noncomputable section
 

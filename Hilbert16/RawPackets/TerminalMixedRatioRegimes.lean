@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Selected mixed ratios and further terminal subsequences
@@ -11,7 +9,6 @@ adjoined. Later subsequences retain that same coordinate and independent
 room. Source: 11-counting.tex:724–750,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -91,16 +88,5 @@ def LargeTerminalCallRoom.reindex {d : ℕ} {P : PrimitiveCall d} {z : ℕ → S
     obtain ⟨ε, hε, hmargin⟩ := room.margin i
     exact ⟨ε, hε, hφ.tendsto_atTop.eventually hmargin⟩
   regime := room.regime.reindex φ hφ
-
-/-- Retain either the original ordinary extension or the same independent
-large-call room along a further subsequence.
-Source: 11-counting.tex:724–750,838–871. -/
-def TerminalCallSequenceRegime.reindex {d : ℕ} {P : PrimitiveCall d} {z : ℕ → Space d}
-    (R : TerminalCallSequenceRegime P z) (φ : ℕ → ℕ) (hφ : StrictMono φ) :
-    TerminalCallSequenceRegime P (z ∘ φ) := by
-  cases R with
-  | ordinary limit radius hp hc extension ha hi =>
-    exact .ordinary limit radius hp (hc.comp hφ.tendsto_atTop) extension ha hi
-  | large room => exact .large (room.reindex φ hφ)
 
 end Hilbert16.RawPackets

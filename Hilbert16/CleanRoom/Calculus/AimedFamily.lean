@@ -1,38 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
 import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.GaussianStrips
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
 import Hilbert16.CleanRoom.Calculus.RegularFamily
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.FarPoints
 import Hilbert16.CleanRoom.Calculus.TrackedFirst
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.FlagPaths.PathConstruction
-import Hilbert16.FlagPaths.Pending.ExplicitGlobalRules
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Shift
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Tracked tests through given real points
 
 The explicit paths of a regular sequence pass through the scales of a given sequence, at their anchors or at a later point
@@ -43,7 +13,6 @@ determinations at the given points are the real determinations of the chart.
 Source: `02-flags.tex:288–407,429–487,581–697`; `03-separation.tex:78–112,1131–1166,1211–1299,1335–1381`;
 `04-calculus.tex:34–77,223–241,663–694,704–794`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -336,10 +305,5 @@ theorem exists_aimedTests {V : ServedChart C} {near : Set (ComplexSpace n)} (S :
         (fun q l => A.scale (P.index (q + N)) (F.freeNode l)) (fun q => lead (q + N))) :=
   exists_aimedTests_of_service (V := V) S.neighbourhood (S.slow V.order) (S.slow 1) regime W within
     (S.servesStartsLed bound W jet taylor below)
-
-#print axioms AimedPaths.exists_atAnchors
-#print axioms AimedPaths.exists_far
-#print axioms exists_aimedTests_of_service
-#print axioms exists_aimedTests
 
 end Hilbert16.CleanRoom.JointGrowth

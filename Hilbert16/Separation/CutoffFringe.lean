@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceGeometry
 /-!
 Later leading children of dependent cutoffs on the owning fringe.
 The finite signed tail is absorbed using one common numerical threshold,
@@ -173,35 +164,4 @@ theorem cutoff_log_ge_later_fringe {i : ι} {sign : Bool} {j r child : Fin m} {z
   change _ ≤ ∑ l, F.coefficient r l * x l + ((geometry.determination sign j).background z r).re
   linarith
 
-/-- One permitted threshold gives the later-leading cutoff log estimate for
-every actual source on its original fringe, uniformly over the family. -/
-theorem exists_cutoff_fringe_log_threshold (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ far : CoupledFarThreshold G,
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i sign (q : Fin (G.packet i sign).sourceCount) (r child : Fin m) z,
-        z ∈ ((A.test i).geometry.room sign ((G.packet i sign).sourceBand q)).fringe →
-        far.threshold.Ready (A.test i).path z.re → r ∉ Set.range F.freeNode →
-        (G.packet i sign).sourceBand q < child → 0 < F.coefficient r child →
-        (∀ l, l < child → F.coefficient r l = 0) →
-        F.coefficient r child / 2 *
-            ((A.test i).path.scale child z.re /
-              (1 + (A.test i).path.referenceLog child z.re) ^ (A.test i).geometry.bufferPower) -
-          (R.taylorOrder + 2 : ℝ) * A.commonBound ≤
-          (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).logarithm r z).re := by
-  obtain ⟨δ, hδ, hcoeff⟩ := exists_coefficient_tail_tolerance F.coefficient
-  obtain ⟨far, hbase, hfar⟩ := exists_coupled_threshold_error_and_height Q.far hδ
-  refine ⟨far, hbase, ?_⟩
-  intro i sign q r child z hz hready hr hjchild hpositive hbefore
-  obtain ⟨herror, hheight⟩ := hfar i z.re hready ((A.test i).geometry.commonStart_lt_of_mem_room hz.1)
-  have hsum : 0 ≤ ∑ l, |F.coefficient r l| := Finset.sum_nonneg fun l _ => abs_nonneg _
-  exact cutoff_log_ge_later_fringe hz (hheight sign _ z rfl hz.1) hr hjchild hpositive hbefore
-    ((mul_le_mul_of_nonneg_right herror hsum).trans (hcoeff r child hpositive))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.affine_sum_ge_half_leading
-#print axioms Hilbert16.Separation.exists_coefficient_tail_tolerance
-#print axioms Hilbert16.Separation.exists_coupled_threshold_error_and_height
-#print axioms Hilbert16.Separation.cutoff_log_ge_later_fringe
-#print axioms Hilbert16.Separation.exists_cutoff_fringe_log_threshold

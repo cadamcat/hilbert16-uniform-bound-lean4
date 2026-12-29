@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.TerminalGraphAnchors
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Recovery through the local zero germs of an enlarged graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

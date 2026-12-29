@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 import Hilbert16.ScalarSubdivision.PhysicalRealPoleFactors
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedEarlierData
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
+import Hilbert16.ScalarSubdivision.PolePrefactorData
 import Hilbert16.ScalarSubdivision.PreparedPoleFactors
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact prepared real denominator and old-clock data -/
 
 noncomputable section
@@ -127,9 +103,5 @@ theorem PreparedPoleBand.far_retained_denominator
   intro hz
   apply hn
   rw [← heq, hc, hz, Complex.ofReal_zero]
-
-#print axioms PreparedPoleBand.denominator_representation
-#print axioms PreparedPoleBand.oldClock_representation
-#print axioms PreparedPoleBand.far_retained_denominator
 
 end Hilbert16.ScalarSubdivision

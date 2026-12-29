@@ -1,37 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolDemands
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
 import Hilbert16.CleanRoom.Calculus.ScheduledFreeSymbol
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledMixedGrowth
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The mixed comparison on points with a paid entering cost
 
 At the inner edge the fringe estimate applies by continuity. In
@@ -40,7 +11,6 @@ of the owning scale and a constant. Only a dependent symbol with
 an earlier owner can require this comparison.
 Source: `03-separation.tex:149–172`, `04-calculus.tex:356–402,494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -100,7 +70,5 @@ theorem scheduledPaidBandGrowth (D : PacketData C) (S : RoomComplexPathSupply C 
   · exact hq.1.trans (Real.exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_left cheap G0]))
   · exact (freeSymbol_after (retainedWordPacket hm C D w).2 slot (free l earlier) earlier sign pr.val.2
       _ _ u).trans (Real.one_le_exp (add_nonneg G0 (mul_nonneg (mul_nonneg zero_le_two G0) Z0)))
-
-#print axioms scheduledPaidBandGrowth
 
 end Hilbert16.CleanRoom.Route

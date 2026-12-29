@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Angular controls of anchor-relative rooms -/
 
 noncomputable section

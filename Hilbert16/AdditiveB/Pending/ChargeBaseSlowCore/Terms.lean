@@ -1,7 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
 import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.Blueprint.Controls
 /-!
 # Terms of the slow expansion of one residual charge coefficient
 

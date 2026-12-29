@@ -1,27 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.PreparedRootPaddingTransfer
 import Hilbert16.OwningSymbols.Pending.RetainedDerivativeDemandLaws
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # Held demands of a derivative tail
 
 Source: 04-calculus.tex:101–127,245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -47,7 +31,5 @@ theorem derivativeTailCoreOf_heldWithZeros (T : PacketTailCore C D p π g)
     (derivativeTailCoreOf T slot (fun q h => (symbols q h).toSymbol) reachable control).HeldWithZeros :=
   PacketTailCore.heldWithZeros_of_derivLeafDemand T slot symbols _ (fun _ _ => rfl)
     tail held padded preserves zero
-
-#print axioms derivativeTailCoreOf_heldWithZeros
 
 end Hilbert16.OwningSymbols

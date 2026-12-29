@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
 import Hilbert16.OrdinaryPacketPackages.Affine.Growth
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.PacketCalculus.LiftedDerivatives
 /-!
 # Defects after an affine change of ordinary inputs
 

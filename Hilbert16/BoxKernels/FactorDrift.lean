@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.ArgumentDrift
 import Hilbert16.BoxKernels.ShortFactorRoom
 /-!
 # Factor arguments under a uniform coordinate drift
@@ -40,22 +35,5 @@ theorem factor_argument_drift_le {a r : ℕ} (f : ScalarFactor a r) (p : Space a
     · intro q
       rw [Fin.append_right, Fin.append_right]
       exact hX q
-
-/-- A profile and chart state that stay within `δ ≤ radius` of an initial
-factor read remain in the doubled factor ball. -/
-theorem factor_argument_path_mem_double_ball {a r : ℕ} (f : ScalarFactor a r)
-    (p : Space a) (X : ℝ → Space r) (Z : ℝ → ℝ) (δ : ℝ) (hδ : 0 ≤ δ)
-    (hroom : δ ≤ f.radius)
-    (hinit : complexify (f.arguments p (X 0) (Z 0)) ∈ ball f.center f.radius)
-    (hX : ∀ s ∈ Icc (0 : ℝ) 1, ∀ j, |X s j - X 0 j| ≤ δ)
-    (hZ : ∀ s ∈ Icc (0 : ℝ) 1, |Z s - Z 0| ≤ δ) :
-    ∀ s ∈ Icc (0 : ℝ) 1,
-      complexify (f.arguments p (X s) (Z s)) ∈ ball f.center (2 * f.radius) := by
-  refine coordinate_drift_mem_double_ball hδ hroom hinit ?_
-  intro s hs j
-  exact factor_argument_drift_le f p (X 0) (X s) (Z 0) (Z s) δ hδ (hX s hs) (hZ s hs) j
-
-#print axioms factor_argument_drift_le
-#print axioms factor_argument_path_mem_double_ball
 
 end Hilbert16.BoxKernels

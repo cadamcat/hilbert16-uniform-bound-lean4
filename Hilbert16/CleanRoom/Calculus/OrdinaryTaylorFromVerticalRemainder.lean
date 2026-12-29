@@ -1,15 +1,9 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagContours.Slice
 import Hilbert16.FlagPaths.TaylorPoly
 /-! # Ordinary Taylor values from differentiated vertical remainders -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -175,7 +169,4 @@ theorem ordinaryTaylorAt_of_vertical_remainder (A : ControlledPacketTests F b R 
   exact (ordinaryValueTaylorBound_of_vertical_remainder A K nonneg remainder i sign band j u v inside).trans
     (mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_nonneg (abs_nonneg _) _))
 
-#print axioms ordinaryValueTaylorBound_of_vertical_remainder
-#print axioms ordinaryTaylorAt_of_vertical_remainder
-#print axioms signedSegment_covered_by_bands
 end Hilbert16.CleanRoom

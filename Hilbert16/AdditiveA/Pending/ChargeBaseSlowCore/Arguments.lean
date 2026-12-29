@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
 /-! # The small arguments of a clock pair of the wide clock room -/
 
 noncomputable section

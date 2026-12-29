@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Analytic dependence of products of finite fast polynomials
 -/

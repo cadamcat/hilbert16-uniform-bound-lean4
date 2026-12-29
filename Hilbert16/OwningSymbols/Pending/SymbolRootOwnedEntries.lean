@@ -1,26 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandUseOrigins
 import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-! # Held entering prefixes of a symbol's band demand
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:101–127,141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -92,8 +77,6 @@ theorem symbolDemand_keepsOwnedEntryPrefixes (C : PacketCore Tag F n b) (i : Fin
       exact (fresh (Or.inr (List.mem_flatMap.mpr
         ⟨origin, keepsTransition origin picked deeper, hit⟩))).elim
 
-#print axioms symbolDemand_keepsOwnedEntryPrefixes
-
 /-- The band-root generators use their own band. An earlier use is
 an input use kept at its original owner and region. -/
 theorem symbolDemand_earlierUsesFrom (C : PacketCore Tag F n b) (i : Fin m)
@@ -135,8 +118,5 @@ theorem bandTailCoreOf_heldWithZeros_of_symbolDemand
     rw [rootDemand R hR]
     exact symbolDemand_earlierUsesFrom C i hi R
   · exact children
-
-#print axioms symbolDemand_earlierUsesFrom
-#print axioms bandTailCoreOf_heldWithZeros_of_symbolDemand
 
 end Hilbert16.OwningSymbols

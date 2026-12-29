@@ -1,15 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.RootCoupledGrowth
-import Hilbert16.Separation.SourceGeometry
 /-!
 The coupled growth bound past the first band, reduced to the replaced inner
 bands.
@@ -205,6 +195,3 @@ theorem coupledGrowth_of_inner (G : CoupledFamily A E p ell)
   exact ⟨g⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.coupledGrowth_of_inner
-#print axioms Hilbert16.Separation.coupledGrowth_within_of_inner

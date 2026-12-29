@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockContinuity
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Actual open outer monomial domains in the prepared clock -/
 
 noncomputable section
@@ -90,29 +74,5 @@ theorem preparedOuterRegion_fiber_open (H δ : ℝ) (p : Space a) :
   ext z
   change (_ ∧ _ ∧ _ ∧ _) ↔ ((_ ∧ _) ∧ (_ ∧ _)) ∧ (_ ∧ _)
   tauto
-
-def preparedOuterPiece (H δ : ℝ) : ScalarIdentityPiece A :=
-  restrictScalarPiece (preparedClockPiece P hV hopen Q) (preparedOuterRegion P Q i H δ)
-    (fun _ hx => hx.1) (preparedOuterRegion_fiber_open P hV hopen Q i H δ)
-    (preparedOuterRegion_definable P hV hopen Q i H δ)
-
-theorem preparedOuterPiece_state (H δ : ℝ) (x : Space (a + 2)) :
-    ((preparedOuterPiece P hV hopen Q i H δ).coordinate x).2 = (P.coordinate x).2 := rfl
-
-/-- The outer chart changes only the clock, retaining its complete
-Euler multiplier in the actual physical scalar identity.
-Source: 09-subdivision.tex:433–477. -/
-theorem preparedOuterPiece_scalar_actual (H δ : ℝ) (x : Space (a + 2)) :
-    let p := fun j : Fin a => x (Fin.castAdd 2 j)
-    let T := preparedOuterPiece P hV hopen Q i H δ
-    T.scalar p (T.coordinate x) = preparedEulerMultiplier P Q x * P.scalar p (P.coordinate x) := by
-  exact clockChangePiece_scalar P Q.center Q.sideSign (preparedClockDomain P hV hopen Q)
-    (fun j => x (Fin.castAdd 2 j)) (P.coordinate x)
-
-#print axioms preparedScaleValue_definable
-#print axioms preparedOuterRegion_definable
-#print axioms preparedOuterRegion_fiber_open
-#print axioms preparedOuterPiece
-#print axioms preparedOuterPiece_scalar_actual
 
 end Hilbert16.ScalarSubdivision

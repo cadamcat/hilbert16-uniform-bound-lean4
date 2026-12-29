@@ -1,10 +1,4 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartSeries
 import Hilbert16.MixedLayers.FastFormalOperatorDefs
 noncomputable section
 

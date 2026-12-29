@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Regime
 /-! # A common vanishing modulus for the gap ratios of a family of paths -/
 
 noncomputable section

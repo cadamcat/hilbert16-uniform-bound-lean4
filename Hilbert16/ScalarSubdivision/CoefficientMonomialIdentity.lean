@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.FarLeadingFactors
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionValues
-import Hilbert16.ScalarSubdivision.PreparedLeadingPrefactor
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
 import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionValues
+import Hilbert16.ScalarSubdivision.FarLeadingFactors
 /-! # Exact prepared scalar monomials with coefficient-based rational factors -/
 
 noncomputable section
@@ -140,9 +127,5 @@ theorem preparedCoefficientMonomial_scalar_identity (R : ScaledRationalScalarDat
       dsimp only [preparedCoefficientAmplitude, preparedCoefficientClockPower, p, τ, T, u, Y, v, cn, cd]
       simp only [zpow_natCast]
       ring
-
-#print axioms scaled_monomial_clock_factorization
-#print axioms ScaledRationalScalarData.scalar_coefficient_factorization
-#print axioms preparedCoefficientMonomial_scalar_identity
 
 end Hilbert16.ScalarSubdivision

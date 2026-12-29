@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
 import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.CatalogPack
+import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.PowerAnnuli.ClassCovers
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
 /-!
 # Finite refinements of an annulus by subanalytic cuts
 
@@ -110,17 +101,6 @@ theorem CutCatalogs.of_region_eq {P Q : ScalarIdentityPiece A} (h : Q.region = P
   obtain ⟨letters, hl⟩ := hcov l
   exact ⟨letters, fun V curve start finish hs hc => hl V curve start finish
     ⟨hs.degree, hs.solution, hs.ordered, fun t ht => h ▸ hs.admissible t ht⟩ hc⟩
-
-/-- A piece with a catalog has the trivial cut catalog. -/
-theorem CutCatalogs.of_catalog {P : ScalarIdentityPiece A}
-    (h : Nonempty (TerminalPieceCatalog P)) : CutCatalogs P := by
-  obtain ⟨C⟩ := h
-  refine ⟨1, fun _ => univ, fun _ p => by simpa using P.region_fiber_open p,
-    fun _ => by simpa using P.region_definable, fun p z hz => ?_, fun _ => ?_⟩
-  · exact mem_iUnion.mpr ⟨0, subset_closure (by simpa using hz)⟩
-  · refine ⟨List.ofFn C.letter, fun V curve start finish hs _ => ?_⟩
-    obtain ⟨j, hj⟩ := C.complete V curve start finish hs
-    exact ⟨C.letter j, List.mem_ofFn.mpr ⟨j, rfl⟩, hj⟩
 
 /-- Cut catalogs of an annulus give a terminal split: the refined pieces are
 the cuts, with the restricted annulus form and the catalogs of the cuts.

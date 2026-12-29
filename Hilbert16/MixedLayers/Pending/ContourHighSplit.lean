@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableDomain
 import Hilbert16.MixedLayers.Pending.ContourPieces
-import Hilbert16.MixedLayers.Pending.DetuningSplit
 import Hilbert16.MixedLayers.Pending.HighEstimatePieces
-import Hilbert16.MixedLayers.Pending.SeparatedEstimatePieces
 import Hilbert16.MixedLayers.SeparatedEstimate
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.MixedLayers.Pending.DetuningSplit
 /-!
 # The high-residue estimate under the split detuning bound
 -/

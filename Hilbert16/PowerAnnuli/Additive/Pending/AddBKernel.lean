@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.Additive.BKernel.Pending.Kernel
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.AdditiveBWorkingRoom
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 import Hilbert16.RawPackets.Pending.TerminalSourceRooms.AdditiveBKernelWithSource
+import Hilbert16.RawPackets.AdditiveBWorkingRoom
 /-!
 # The residual additive kernel of a spec
 

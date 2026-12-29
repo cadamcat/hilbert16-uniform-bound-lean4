@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ForestCosts
-import Hilbert16.MixedLayers.ForestOps
-import Hilbert16.MixedLayers.Forests
+import Hilbert16.MixedLayers.Pending.ForestWeightInsert
 import Hilbert16.MixedLayers.Pending.ConvolutionAppend
 import Hilbert16.MixedLayers.Pending.ConvolutionShift
 import Hilbert16.MixedLayers.Pending.ForestCostInsert
 import Hilbert16.MixedLayers.Pending.ForestCostLast
-import Hilbert16.MixedLayers.Pending.ForestWeightInsert
 /-!
 # The latest-event recursion of forest values
 

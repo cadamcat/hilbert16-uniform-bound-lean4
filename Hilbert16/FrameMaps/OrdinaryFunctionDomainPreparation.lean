@@ -1,45 +1,14 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionPacket
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FrameMaps.Pending.ScaledOrdinaryFunction
-import Hilbert16.FramePolynomial.OrdinaryPreparationDomainPullbacks
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Data
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Limit
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Map
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Packet
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Planned
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Projection
+import Hilbert16.FramePolynomial.OrdinaryPreparationDomainPullbacks
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.TailData
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Limit
 /-! # Ordinary function fields retaining their actual preparation domains
 
 Source: 03-separation.tex:91–112,174–204; 04-calculus.tex:46–77,95–158,623–652.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FrameMaps
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination

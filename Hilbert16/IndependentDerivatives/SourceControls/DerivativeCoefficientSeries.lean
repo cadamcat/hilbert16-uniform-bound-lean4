@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ZeroTailTransport
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # Background derivative series with certified actual coefficients
 
 Source: 03-separation.tex:62–76,174–204; 04-calculus.tex:141–158,356–402,403–489.

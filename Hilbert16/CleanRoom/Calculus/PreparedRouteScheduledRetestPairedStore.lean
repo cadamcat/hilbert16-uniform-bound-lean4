@@ -1,42 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetainedFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetainedStore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAppend
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestStore
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetainedFormula
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAppend
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZeroLimits
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Retest
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Chronology of the two literal stores in an exact retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -103,8 +73,6 @@ theorem afterPairedStores_chronological {s : ℕ → ℕ} {compare : SlotCompari
   change Tendsto id (𝓝 (new.storedMap.anchors.point a)) (𝓝 (D.anchors.point (new.storedMap.subsequence a)))
   rw [← exactHit]
   exact tendsto_id
-
-#print axioms afterPairedStores_chronological
 
 /-- The two actual stores have a common anchored product on one
 smaller ordinary ball. Their matched scalar values and history clocks
@@ -195,121 +163,6 @@ theorem afterPairedStores_sameStage_of_slots {s : ℕ → ℕ}
         have form := Route.ScheduledPreparedRetention.afterStore_formula_value E D p valid' new newPos f
         exact (form atPoint.target).symm.trans ((R.formula_germ near f).self_of_nhds)
 
-/-- The two recuts preserve all earlier signed arrays. For the appended
-slot the signed transport is the result of the matched calculation.
-Source: `04-calculus.tex:223–241,1121–1133`. -/
-theorem afterPairedStores_sameStage {s : ℕ → ℕ}
-    (same : p.SameStage (old.storedMap.subsequence ∘ s))
-    (arrays : p.RetainsArray (old.stored (Fin.last (E.d+1))).core.tree.array
-      (new.stored (Fin.last (D.d+1))).core.tree.array) :
-    (p.afterPairedStores f valid old oldPos valid' new newPos).SameStage (s ∘ new.storedMap.subsequence) := by
-  refine p.afterPairedStores_sameStage_of_slots f valid old oldPos valid' new newPos same ?_
-  intro j
-  induction j using Fin.lastCases with
-  | cast j =>
-    change Fin (E.d+1) at j
-    change p.RetainsArray (old.stored j.castSucc).core.tree.array
-      (new.stored (Retention.appendSlots p.slot j.castSucc)).core.tree.array
-    rw [Retention.appendSlots_cast, old.stored_old_tree j, new.stored_old_tree (p.slot j)]
-    exact same.arrays j
-  | last =>
-    change p.RetainsArray (old.stored (Fin.last (E.d+1))).core.tree.array
-      (new.stored (Retention.appendSlots p.slot (Fin.last (E.d+1)))).core.tree.array
-    rw [Retention.appendSlots_last]
-    exact arrays
-
-#print axioms afterPairedStores_sameStage
-
-/-- Recompute the same admissible formula on the tested chart and use
-its actual store. Its signed result arrays are compared for this chosen
-read, and the old slot names, real product and chronology follow.
-Source: `04-calculus.tex:197–241,1121–1133`; `05-elimination.tex:254–269`. -/
-theorem reach_retested_store
-    {s : ℕ → ℕ} (prior : p.Chronological (old.storedMap.subsequence ∘ s))
-    (formation : Route.ScheduledPreparedFormationOn source) :
-    let valid' := prior.1.admissible f valid
-    ∃ (new : ScheduledPreparedState.Reading D.slots D.anchors (value D.slots (p.raise f)))
-      (newPos : (new.next.fields new.slot).Positive),
-      p.RetainsArray (old.stored (Fin.last (E.d+1))).core.tree.array
-        (new.stored (Fin.last (D.d+1))).core.tree.array →
-        let out := p.afterPairedStores f valid old oldPos valid' new newPos
-        p.sameInsertion out ∧ out.Chronological (s ∘ new.storedMap.subsequence) := by
-  intro valid'
-  obtain ⟨new, newPos⟩ := prior.1.exists_retested_positive_read formation f valid old oldPos
-  refine ⟨new, newPos, fun arrays => ?_⟩
-  exact ⟨⟨HEq.rfl, HEq.rfl, prior.2.1, rfl⟩,
-    p.afterPairedStores_chronological f valid old oldPos valid' new newPos prior
-      (p.afterPairedStores_sameStage f valid old oldPos valid' new newPos prior.1 arrays)⟩
-
-#print axioms reach_retested_store
-
-/-- The contexts of the two literal stores are recuts, so their
-retained dependent background arrays are those of the earlier pair.
-Source: `04-calculus.tex:223–241,1121–1133`. -/
-theorem afterPairedStores_backgrounds (background : p.BackgroundArrays) :
-    (p.afterPairedStores f valid old oldPos valid' new newPos).BackgroundArrays := by
-  intro i dependent
-  have oldCut : PacketRestriction (E.slots 0).core (old.stored 0).core :=
-    old.stored_zero.symm ▸ old.next.context
-  have newCut : PacketRestriction (D.slots 0).core (new.stored 0).core :=
-    new.stored_zero.symm ▸ new.next.context
-  change p.RetainsArray ((old.stored 0).core.backgroundAtlas i).tree.array
-    ((new.stored 0).core.backgroundAtlas (p.node i)).tree.array
-  rw [oldCut.backgroundAtlas, newCut.backgroundAtlas]
-  exact background i dependent
-
-#print axioms afterPairedStores_backgrounds
-
-include oldPos newPos in
-/-- The selected stored results have the same ordinary limiting germ
-under the retained projection. Both lateral coefficients at exponent zero
-are determined by that germ on the matched physical product.
-Source: `04-calculus.tex:197–209,561–586,1121–1133`. -/
-theorem retested_store_zero_coeff {sub : ℕ → ℕ} (same : p.SameStage sub)
-    (sign : Bool) :
-    ((new.stored (Fin.last (D.d+1))).core.tree.array sign).coeff 0 =
-      p.coefficientPullback (((old.stored (Fin.last (E.d+1))).core.tree.array sign).coeff 0) := by
-  obtain ⟨U⟩ := old.ordinary_limit oldPos
-  obtain ⟨W⟩ := new.ordinary_limit newPos
-  obtain ⟨rU, hrU, hU⟩ :=
-    OrdinaryPacketLimit.uniform_of_restriction (A := E.anchors) U old.restriction old.value_on_result
-  obtain ⟨rW, hrW, hW⟩ :=
-    OrdinaryPacketLimit.uniform_of_restriction (A := D.anchors) W new.restriction new.value_on_result
-  have limits := same.matched_ordinary_limits f hrU hrW hU hW
-  rw [old.stored_last, new.stored_last, U.zero_coefficient sign, W.zero_coefficient sign]
-  apply Subtype.ext
-  change ((fun t : Space D.n => (W.value t : ℂ)) : Germ (𝓝 D.b) ℂ) =
-    ((fun t : Space D.n => (U.value (t ∘ p.ordinary) : ℂ)) : Germ (𝓝 D.b) ℂ)
-  exact Germ.coe_eq.mpr (limits.mono fun _ eq => congrArg Complex.ofReal eq)
-
-#print axioms retested_store_zero_coeff
-
-/-- The selected old slots retain their previous zero coefficients, and
-the appended slot's two coefficients are the matched ordinary limits.
-Source: `04-calculus.tex:197–209,561–586,1121–1133`. -/
-theorem afterPairedStores_zero_coefficients {sub : ℕ → ℕ} (same : p.SameStage sub)
-    (j : Fin (E.d+1+1)) (sign : Bool) :
-    let out := p.afterPairedStores f valid old oldPos valid' new newPos
-    ((new.stored (out.slot j)).core.tree.array sign).coeff 0 =
-      out.coefficientPullback (((old.stored j).core.tree.array sign).coeff 0) := by
-  dsimp only
-  induction j using Fin.lastCases with
-  | cast j =>
-    change Fin (E.d+1) at j
-    change ((new.stored (Retention.appendSlots p.slot j.castSucc)).core.tree.array sign).coeff 0 =
-      p.coefficientPullback (((old.stored j.castSucc).core.tree.array sign).coeff 0)
-    rw [Retention.appendSlots_cast, old.stored_old_tree j, new.stored_old_tree (p.slot j)]
-    have pair := (same.arrays j).1 sign 0
-    rw [show raiseExponent p.node 0 = 0 from (raiseExponentAdd p.node).map_zero] at pair
-    exact pair
-  | last =>
-    change ((new.stored (Retention.appendSlots p.slot (Fin.last (E.d+1)))).core.tree.array sign).coeff 0 =
-      p.coefficientPullback (((old.stored (Fin.last (E.d+1))).core.tree.array sign).coeff 0)
-    rw [Retention.appendSlots_last]
-    exact p.retested_store_zero_coeff f old oldPos new newPos same sign
-
-#print axioms afterPairedStores_zero_coefficients
-
 /-- The actual paired stores enter the next limiting square with
 matched zero coefficients, a shared real product and the selected hit clock.
 Source: `04-calculus.tex:197–220,223–241,1121–1133`. -/
@@ -320,8 +173,6 @@ theorem afterPairedStores_sameStage_zero {s : ℕ → ℕ} {before : Fin (E.d+1)
   have physical := p.afterPairedStores_sameStage_of_slots f valid old oldPos valid' new newPos
     same (compare := fun _ => True) (fun _ => trivial)
   exact ⟨physical.strict, physical.anchors, physical.clock, physical.common, physical.zero_coefficients⟩
-
-#print axioms afterPairedStores_sameStage_zero
 
 /-- A reached positive store can be repeated after any matched
 physical stage, carrying its exact clocks and ordinary limiting germs.
@@ -339,8 +190,6 @@ theorem reach_retested_store_from_common {s : ℕ → ℕ} {before : Fin (E.d + 
   exact ⟨new, newPos, ⟨HEq.rfl, HEq.rfl, passive, rfl⟩,
     p.afterPairedStores_sameStage_zero f valid old oldPos valid' new newPos prior⟩
 
-#print axioms reach_retested_store_from_common
-
 /-- Appending the actual store preserves the matched ordinary limits
 at every earlier recipe position and at the new positive slot.
 Source: `04-calculus.tex:197–209,223–241,1121–1133`. -/
@@ -356,7 +205,5 @@ theorem reach_retested_store_chronological_zero {s : ℕ → ℕ}
   obtain ⟨new, pos', insertion, stage⟩ :=
     p.reach_retested_store_from_common f valid old oldPos prior.1 prior.2.1 formation
   exact ⟨new, pos', insertion, p.afterPairedStores_chronological f valid old oldPos valid' new pos' prior stage⟩
-
-#print axioms reach_retested_store_chronological_zero
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

@@ -1,16 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.TubeGeometry
 import Hilbert16.Separation.UncappedFreeTube
 /-!
 The uncapped adjacent-free recursion gives arbitrary coordinate accuracy
@@ -107,6 +94,3 @@ theorem exists_uncapped_preceding_free_tube_geometry (B : CoupledProxyFamily G)
   exact abs_phase_gt_of_tube_wall (rate_pos_of_proxy_mem B (previousLevel p hp) hz) hεW hwall hphase
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_uncapped_preceding_free_tube_approximation
-#print axioms Hilbert16.Separation.exists_uncapped_preceding_free_tube_geometry

@@ -1,41 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.CompIn1
-import Hilbert16.TerminalAnnuli.CompIn4
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LGAvoid
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MG1
-import Hilbert16.TerminalAnnuli.MG3
-import Hilbert16.TerminalAnnuli.MM1
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
 import Hilbert16.TerminalAnnuli.MM2
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.RoomMargins
-import Hilbert16.TerminalAnnuli.ShortAvoid
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
+import Hilbert16.TerminalAnnuli.CompIn4
 /-!
 # Trimmed mixed letters: block invariance and the kernel row
 

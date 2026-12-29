@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
+import Hilbert16.CleanRoom.Calculus.ChartFrameServed
 /-! # Real affine images of ordinary strip tests
 
 An affine change, a passive projection and a zero section of the ordinary coordinates are all real
@@ -14,7 +11,6 @@ with a base bound and all jet bounds multiplied by the size of the matrix.
 Source: `04-calculus.tex:46–57,705–711,747–786,1089–1137`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -60,9 +56,6 @@ theorem complex_star (z : ComplexSpace l) : M.complex (fun j => star (z j)) = fu
 
 theorem complex_continuous : Continuous M.complex := by
   unfold complex; fun_prop
-
-theorem real_continuous : Continuous M.real := by
-  unfold real; fun_prop
 
 theorem row_bound (i : Fin n) {v : Fin l → ℂ} {r : ℝ} (hr : ∀ j, ‖v j‖ ≤ r) (r0 : 0 ≤ r) :
     ‖∑ j, (M.matrix i j : ℂ) * v j‖ ≤ M.size * r := by
@@ -191,17 +184,6 @@ def image (M : OrdinaryImage b c) : StripTests n b ι where
     · rw [Complex.norm_real]; exact norm_le_pi_norm M.base j
     · rw [norm_zero]; exact norm_nonneg _
 
-/-- The image keeps small jets near the anchors. -/
-theorem SlowAbout.image {O : StripTests l c ι} {anchor start : ι → ℝ} (h : O.SlowAbout anchor start)
-    (M : OrdinaryImage b c) : (O.image M).SlowAbout anchor start := by
-  intro L a positive
-  obtain ⟨small, bound⟩ := h L a positive
-  refine ⟨⟨fun u => M.size * small.value u, fun u => mul_nonneg M.size_nonneg (small.nonnegative u), by
-    simpa only [mul_zero] using small.tends_zero.const_mul M.size⟩, fun i j u past near => ?_⟩
-  change ‖realJet a (fun w => ((M.real (O.reference i w) j : ℝ) : ℂ)) u‖ ≤ _
-  rw [M.realJet_image (O.reference_smooth i) j a u, if_neg positive.ne', zero_add]
-  exact M.row_bound j (fun i' => bound i i' u past near) (small.nonnegative u)
-
 theorem SlowAfter.image {O : StripTests l c ι} {start : ι → ℝ} (h : O.SlowAfter start) (M : OrdinaryImage b c) :
     (O.image M).SlowAfter start := by
   intro a positive
@@ -213,9 +195,5 @@ theorem SlowAfter.image {O : StripTests l c ι} {start : ι → ℝ} (h : O.Slow
   exact M.row_bound j (fun i' => bound i i' u past) (small.nonnegative u)
 
 end StripTests
-
-#print axioms StripTests.image
-#print axioms StripTests.SlowAbout.image
-#print axioms StripTests.SlowAfter.image
 
 end Hilbert16.CleanRoom

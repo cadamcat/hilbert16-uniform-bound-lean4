@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledBaselineMargins
 import Hilbert16.ScalarSubdivision.PreparedScaledCoefficientValues
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
 import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
 /-! # Regular prepared baselines from actual compact normalized coefficients -/
 
 noncomputable section
@@ -67,7 +48,5 @@ theorem preparedScaled_regular_baseline {C : Set (Space (a + 1))}
       rw [preparedScaledSplit_denominator_actual R hC hopen Q E hx]
       exact hm x hx.1)
   exact ⟨δ, hδ, hK, hKU, fun v hv => norm_pos_iff.mp ((half_pos hη).trans_le (hmargin v hv))⟩
-
-#print axioms preparedScaled_regular_baseline
 
 end Hilbert16.ScalarSubdivision

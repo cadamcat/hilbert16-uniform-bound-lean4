@@ -1,28 +1,12 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.SuccessorFamilies
 import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
+import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
 /-! # The earlier-child fold on a common prepared tail
 
 Source: `03-separation.tex:1065–1116,1211–1287,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors
@@ -162,9 +146,5 @@ theorem earlierFoldAtWorkingCut (answer : P.Answer) (clock a : ℝ)
         WorkingPrefixTail S Q N ∧ P.WorkingPrefixAt answer clock Q ∧
         ∀ c (hc : c ∈ earlierChildSet C p ell a), max (clockValue (U c hc).far) (U c hc).lead ≤ bound := by
   exact earlierFoldOn (P.WorkingPrefixAt answer clock) (fun state tail => WorkingPrefixAt.on_tail P state tail) a step
-
-#print axioms earlierFoldOn
-#print axioms WorkingPrefixAt.on_tail
-#print axioms earlierFoldAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors

@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.Systems
+import Hilbert16.ExponentialMonomial.TaylorOnPath
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundSeedOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PowerBoundaryAlgebra
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Individual power occurrences in finite positive exponentials -/
 
 noncomputable section

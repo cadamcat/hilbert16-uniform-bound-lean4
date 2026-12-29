@@ -1,41 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
-import Hilbert16.CleanRoom.Calculus.CoreSquare
+import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
+import Hilbert16.CleanRoom.Calculus.SheetWindowTargets
 import Hilbert16.CleanRoom.Calculus.PreparedServedColumnTrials
+import Hilbert16.CleanRoom.Calculus.SolvedSheetPlacement
+import Hilbert16.CleanRoom.Calculus.SolvedColumnMarks
 import Hilbert16.CleanRoom.Calculus.PreparedSheetColumnSelection
 import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SheetWindowTargets
-import Hilbert16.CleanRoom.Calculus.SolvedColumnMarks
-import Hilbert16.CleanRoom.Calculus.SolvedSheetPlacement
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The prepared targets of the actual column sheets
 
 The high Taylor ball of the recorded roots gives the trial targets.
@@ -45,7 +18,6 @@ Source: `03-separation.tex:91–124,149–172`;
 `04-calculus.tex:101–127,795–855,905–977,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -152,45 +124,5 @@ theorem SheetGraph.exists_prepared_native_column_targets_on (G : SheetGraph X L 
       rw [same]
       simp only [ordinaryGraphInput, PacketTest.input, Fin.append_left, Fin.append_right]
     exact ⟨⟨a, refers⟩, member, side, band, pt⟩
-
-/-- Select the actual marked roots from their common Taylor ball.
-The same ordinary curve and Taylor jets may be used for any
-matched old column through one of these targets. -/
-theorem SheetGraph.exists_prepared_native_column_targets (G : SheetGraph X L weight)
-    (anchors : PacketRegimeWitness C₀)
-    (branch : X.square.BranchTestJetsIn G.room G.wide (J + 2) U branchJets ρ₀)
-    (σ : G.SheetRoom) (fam : G.RoomFamily σ A) (fit : RoomBox σ R U)
-    {branchValue : Space (n + k) → Space q}
-    (native : WindowSheetService G.graph V (fun φ sign j => pathMark G.old S.context.firstBand φ sign j)
-      branchValue (limitJacobian P) ρT O A (d + 1))
-    (sheets : RoomFamilySheets S σ.realDomain V.chart G.room G.wide G.centre G.old G.tag U A
-      weight G.sidePower (J + 3) broad (d + 1) ρ broadRadius C p 0) (orderRoot : broad < J + 3) (C0 : 0 ≤ C)
-    (marked : ∃ H : RateThreshold m, CommonFar A H ∧
-      ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z → H.Ready (A.test i).path z.re →
-        Nonempty (MarkedColumnSheet native i sign j z))
-    (jet : max branchJets (J + 2) ≤ R.jetOrder) (taylor : max branchJets (J + 2) ≤ R.taylorOrder)
-    {radius : ℝ} {Hwide : RateThreshold m} (commonWide : CommonFar A Hwide)
-    (readRoom : ∀ i (z : ℂ) sign j, z ∈ usablePacketBand (A.test i) sign j →
-      0 < signedHeight sign z → Hwide.Ready (A.test i).path z.re →
-      Blueprint.complexify (Fin.append ((A.test i).ordinary.real_reference z.re)
-        (G.wide.value (packetRealSourcePath (A.test i) z.re))) ∈ ball (Blueprint.complexify (Fin.append b u)) (radius / 3)) :
-    ∃ M E : ℝ, 0 < M ∧ 0 ≤ E ∧
-      ∀ height : ℝ, 0 < height → ∀ more : RateThreshold m, CommonFar A more →
-      ∃ (H : RateThreshold m) (κ : Type) (data : TargetData V.chart (order + 3) J M E
-        {y | Blueprint.complexify y ∈ ball (Blueprint.complexify (Fin.append b u)) (radius / 3)} A κ)
-        (sheet : ∀ a, MarkedColumnSheet native (data.member a) (data.sign a) (data.band a) (data.point a)),
-        CommonFar A H ∧ data.Slow ∧ (∀ a, |(data.point a).im| ≤ height) ∧
-        (∀ a, more.Ready (A.test (data.member a)).path (data.point a).re) ∧
-        (∀ a t, data.curve a t = compositeOldReference (A.test (data.member a)) G.wide.value t) ∧
-        (∀ a, Fin.append (data.target a) (fun l => Complex.exp ((A.test (data.member a)).path.freeLog (data.point a) l)) =
-          (G.graph.atDepth (data.sign a) (data.band a).castSucc).graphInput (sheet a).sheet.representative
-            ((A.test (data.member a)).input (data.point a))) ∧
-        ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z → H.Ready (A.test i).path z.re →
-          ∃ a : κ, data.member a = i ∧ data.sign a = sign ∧ data.band a = j ∧ data.point a = z :=
-  G.exists_prepared_native_column_targets_on anchors branch σ fam fit native sheets orderRoot C0 marked
-    jet taylor commonWide readRoom
-
-#print axioms SheetGraph.exists_prepared_native_column_targets_on
-#print axioms SheetGraph.exists_prepared_native_column_targets
 
 end Hilbert16.CleanRoom

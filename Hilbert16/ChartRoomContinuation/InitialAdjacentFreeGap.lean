@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
 import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
 import Hilbert16.ChartRoomContinuation.InitialExceptionalLogGap
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
 /-! # The gap between consecutive free nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -74,7 +66,5 @@ theorem initialPath_adjacent_free_gap
       have h := initialExceptional_log_gap (B := 0) positive.le nextOne inputPositive.le
         (by norm_num) clock (by simpa only [zero_mul, zero_add, expGap] using gap.le)
       simpa only [add_zero, Real.log_one, one_mul] using h
-
-#print axioms initialPath_adjacent_free_gap
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

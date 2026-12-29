@@ -1,33 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularCappedScalarLater
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularPreparedNativeWindowDatum
 import Hilbert16.CleanRoom.Calculus.AngularScheduledWindowFit
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarSelection
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.AngularPreparedNativeWindowDatum
+import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
+import Hilbert16.CleanRoom.Calculus.AngularCappedScalarLater
 /-! # Native histories for the fitted negative-label schedule
 
 The history data concern one literal finite list calculation in its
@@ -36,7 +13,6 @@ and working cuts. Source: 03-separation.tex:91–112,142–147,1211–1287;
 04-calculus.tex:42–77,504–537,795–817.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft

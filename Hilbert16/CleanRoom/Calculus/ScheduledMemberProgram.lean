@@ -1,80 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FittedNativeMemberReply
 import Hilbert16.CleanRoom.Calculus.FittedPreparedMemberScheduleAtCompactCaller
-import Hilbert16.CleanRoom.Calculus.FittedReservedMemberPay
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.ListedCleanupMember
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedColumnRoom
-import Hilbert16.CleanRoom.Calculus.PreparedMemberCarrier
-import Hilbert16.CleanRoom.Calculus.PreparedOldMemberFrames
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSheetsFromNative
-import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonChildren
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonRoot
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberCeilings
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonChildren
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberPayment
 import Hilbert16.CleanRoom.Calculus.ScheduledOldLead
-import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialCleanup
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialImage
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common domain of one member of a solved list
 
 Fix the sheet and real branch domains, the old frame room and the
@@ -83,7 +12,6 @@ ball in their intersection. The angle at a band then pays the
 price of just the transitions selected at that band.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,494–537,795–869,971–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -277,7 +205,5 @@ theorem commonMemberProgram (short : law.ShortWindows) (oldMark : Gx.old = V.mar
     intro trialPower precision
     exact ⟨reserve, side, enough, bounded trivial, fun c controls clock collar ι A angular carried admitted =>
       serve c controls clock collar ι A angular carried admitted trialPower precision⟩
-
-#print axioms commonMemberProgram
 
 end Hilbert16.CleanRoom.Series

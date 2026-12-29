@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # Points kept in the rooms of a later geometry, read through the phase of a wider one
 
 A point `z` of band `j` of a given geometry `O` lies in the room of band `j` of a second geometry `S`. A third geometry
@@ -14,7 +13,6 @@ vertical line through `z` in the rooms of `S`, where the band phase of `S` is st
 Nothing is asked of `X` beyond its contours at the line: the positions of `z` against `X` follow from `S`.
 Source: `03-separation.tex:106–112,244–251,1065–1102,1128–1147`; `02-flags.tex:581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.KeptRoomPoints
@@ -427,98 +425,10 @@ theorem mem_room_zero {P'' : FreePath F} (X : AngularGeometry P'') (sign : Bool)
   have swj := (X.room sign j).side_positive u hst
   exact ⟨low, by linarith [ord.2.1, ord.2.2]⟩
 
-/-- The kept point, `j > 0`: a point of the room of band `j` of `O` at or below its good contour, at a nonnegative height,
-in the room of band `j` of `S`, lies in the room of band `j` of a later geometry `X`, strictly above its collar of band
-`j - 1` and strictly below its good contour of band `j`. Read of `X`: its rooms of bands `j - 1` and `j` inside those
-of `S` with the band logarithms of `S` at its good points, its rates those of `S`, its angle at band `j` over the rate
-below that of `O` and at band `j - 1` at least `51 / 20` times that of `O`, with the cosine of `O`'s side phase at most
-half its angle over the rate. -/
-theorem mem_room_of_source {P P' P'' : FreePath F} (O : AngularGeometry P) (S : AngularGeometry P')
-    (X : AngularGeometry P'') (sign : Bool) (j : Fin m) (hj : 0 < j.val) {u h : ℝ}
-    (hzO : atHeight sign u h ∈ (O.room sign j).domain) (belowO : h ≤ (O.room sign j).good u) (h0 : 0 ≤ h)
-    (hzS : atHeight sign u h ∈ (S.room sign j).domain)
-    (sameZ : (O.determination sign j).logarithm j (atHeight sign u h) =
-      (S.determination sign j).logarithm j (atHeight sign u h))
-    (sameZ' : atHeight sign u h ∈ (O.room sign ⟨j.val - 1, by omega⟩).domain →
-      atHeight sign u h ∈ (S.room sign ⟨j.val - 1, by omega⟩).domain →
-      (O.determination sign ⟨j.val - 1, by omega⟩).logarithm ⟨j.val - 1, by omega⟩ (atHeight sign u h) =
-        (S.determination sign ⟨j.val - 1, by omega⟩).logarithm ⟨j.val - 1, by omega⟩ (atHeight sign u h))
-    (sideS : (O.room sign ⟨j.val - 1, by omega⟩).upper u ≤ h →
-      (S.room sign ⟨j.val - 1, by omega⟩).lower u < (O.room sign ⟨j.val - 1, by omega⟩).side u)
-    (sameW : (O.room sign ⟨j.val - 1, by omega⟩).upper u ≤ h →
-      atHeight sign u ((O.room sign ⟨j.val - 1, by omega⟩).side u) ∈ (S.room sign ⟨j.val - 1, by omega⟩).domain →
-      (O.determination sign ⟨j.val - 1, by omega⟩).logarithm ⟨j.val - 1, by omega⟩
-          (atHeight sign u ((O.room sign ⟨j.val - 1, by omega⟩).side u)) =
-        (S.determination sign ⟨j.val - 1, by omega⟩).logarithm ⟨j.val - 1, by omega⟩
-          (atHeight sign u ((O.room sign ⟨j.val - 1, by omega⟩).side u)))
-    (hstX : X.commonStart < u)
-    (roomsXS : ∀ l : Fin m, l = j ∨ l.val + 1 = j.val → (X.room sign l).domain ⊆ (S.room sign l).domain)
-    (sameG : ∀ l : Fin m, l = j ∨ l.val + 1 = j.val →
-      (X.determination sign l).logarithm l (atHeight sign u ((X.room sign l).good u)) =
-        (S.determination sign l).logarithm l (atHeight sign u ((X.room sign l).good u)))
-    (rateOS : ∀ l : Fin m, P'.rate l u = P.rate l u) (rateXS : ∀ l : Fin m, P''.rate l u = P'.rate l u)
-    (angle : X.epsilon j / P.rate j u < O.epsilon j / P.rate j u)
-    (ratio : 51 / 20 * (O.epsilon ⟨j.val - 1, by omega⟩ / P.rate ⟨j.val - 1, by omega⟩ u) ≤
-      X.epsilon ⟨j.val - 1, by omega⟩ / P.rate ⟨j.val - 1, by omega⟩ u)
-    (sideCos : P.rate ⟨j.val - 1, by omega⟩ u *
-      Real.cos (ecPhase O sign ⟨j.val - 1, by omega⟩ ⟨j.val - 1, by omega⟩ u
-        ((O.room sign ⟨j.val - 1, by omega⟩).side u)) ≤ X.epsilon ⟨j.val - 1, by omega⟩ / 2)
-    (errO : O.error.value u ≤ 1 / 10) (errS : S.error.value u ≤ 1 / 10) :
-    atHeight sign u h ∈ (X.room sign j).domain ∧
-      (X.room sign ⟨j.val - 1, by omega⟩).good u + (X.room sign ⟨j.val - 1, by omega⟩).collarWidth u < h ∧
-      h < (X.room sign j).good u := by
-  have hi : (⟨j.val - 1, by omega⟩ : Fin m).val + 1 = j.val := by simp only; omega
-  obtain ⟨hstOj, hhO⟩ := slice_of_mem hzO
-  have hstO : O.commonStart < u := by rw [← O.common_start sign j]; exact hstOj
-  have lowO : (O.room sign ⟨j.val - 1, by omega⟩).good u - (O.room sign ⟨j.val - 1, by omega⟩).collarWidth u < h := by
-    have entering := O.entering_boundary sign j hj u hstO
-    rw [← entering]
-    exact hhO.1
-  have hstXj : (X.room sign j).start < u := by rw [X.common_start sign j]; exact hstX
-  have hstXi : (X.room sign ⟨j.val - 1, by omega⟩).start < u := by rw [X.common_start]; exact hstX
-  have low := good_add_collar_lt_of_source O S X sign j hj lowO hstO h0 hzS sameZ' sideS sameW hstXi
-    (roomsXS _ (Or.inr hi)) (sameG _ (Or.inr hi)) (rateOS _) (rateXS _) ratio sideCos errO errS
-  have up := lt_good_of_wider O S X sign j hzO belowO h0 hzS sameZ hstXj
-    (roomsXS j (Or.inl rfl) (ec_good_height_mem_band (X.room sign j) hstXj)) (sameG j (Or.inl rfl))
-    (by rw [rateXS j, rateOS j]; exact angle) (by linarith) (by linarith)
-  exact ⟨mem_room_of_between X sign j hj hstX low up, low, up⟩
-
 /-- The lower edge of the room of the first band lies below the real ray. -/
 theorem lower_zero_neg {P'' : FreePath F} (X : AngularGeometry P'') (sign : Bool) (j : Fin m) (hj : j.val = 0)
     {u : ℝ} (hst : (X.room sign j).start < u) : (X.room sign j).lower u < 0 := by
   have h := (X.root_ray j hj sign u hst).2.1
   simpa [signedHeight] using h
-
-/-- The kept point, `j = 0`: a point of the room of the first band of `O` at or below its good contour, at a nonnegative
-height, in the room of `S`, lies in the room of the first band of a later geometry `X`, strictly below its good contour,
-when `X`'s room lies in `S`'s with the band logarithm of `S` at its good point and its angle over the rate is below
-`O`'s. -/
-theorem mem_room_zero_of_source {P P' P'' : FreePath F} (O : AngularGeometry P) (S : AngularGeometry P')
-    (X : AngularGeometry P'') (sign : Bool) (j : Fin m) (hj : j.val = 0) {u h : ℝ}
-    (hzO : atHeight sign u h ∈ (O.room sign j).domain) (belowO : h ≤ (O.room sign j).good u) (h0 : 0 ≤ h)
-    (hzS : atHeight sign u h ∈ (S.room sign j).domain)
-    (sameZ : (O.determination sign j).logarithm j (atHeight sign u h) =
-      (S.determination sign j).logarithm j (atHeight sign u h))
-    (hstX : (X.room sign j).start < u) (roomsXS : (X.room sign j).domain ⊆ (S.room sign j).domain)
-    (sameG : (X.determination sign j).logarithm j (atHeight sign u ((X.room sign j).good u)) =
-      (S.determination sign j).logarithm j (atHeight sign u ((X.room sign j).good u)))
-    (angle : X.epsilon j / P''.rate j u < O.epsilon j / P.rate j u)
-    (errO : O.error.value u < 1) (errS : S.error.value u < 1) :
-    atHeight sign u h ∈ (X.room sign j).domain ∧ h < (X.room sign j).good u := by
-  have up := lt_good_of_wider O S X sign j hzO belowO h0 hzS sameZ hstX
-    (roomsXS (ec_good_height_mem_band (X.room sign j) hstX)) sameG angle errO errS
-  exact ⟨mem_room_zero X sign j hstX ((lower_zero_neg X sign j hj hstX).trans_le h0) up, up⟩
-
-#print axioms cos_le_of_near_good
-#print axioms add_lt_of_cos_le_half
-#print axioms lt_good_of_wider
-#print axioms good_add_collar_lt_of_wider
-#print axioms cos_le_of_fringe
-#print axioms good_add_collar_lt_of_source
-#print axioms mem_room_of_between
-#print axioms mem_room_zero
-#print axioms mem_room_of_source
-#print axioms lower_zero_neg
-#print axioms mem_room_zero_of_source
 
 end Hilbert16.CleanRoom.KeptRoomPoints

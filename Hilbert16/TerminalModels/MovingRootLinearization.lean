@@ -1,7 +1,6 @@
 import Hilbert16.TerminalModels.AnalyticRootChart
-import Hilbert16.TerminalModels.MovingRootCoordinates
 import Hilbert16.TerminalModels.RootLinearization
-import Hilbert16.TerminalModels.StateEuler
+import Hilbert16.TerminalModels.MovingRootCoordinates
 /-! # Exact linearization in the original moving-root coordinates -/
 
 noncomputable section
@@ -121,7 +120,5 @@ theorem analytic_moving_root_linearization (f : (Fin n → ℝ) → ℝ)
   · intro hxroot
     rw [hdx]
     exact hlinx.2.2 (by rw [hSstate, hxroot, sub_self])
-
-#print axioms analytic_moving_root_linearization
 
 end Hilbert16.TerminalModels

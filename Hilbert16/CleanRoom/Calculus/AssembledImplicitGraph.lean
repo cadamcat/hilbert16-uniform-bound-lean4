@@ -1,28 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BandSheetAtlas
-import Hilbert16.CleanRoom.Calculus.CoherentBandAtlas
 import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.RealGraphSource
 import Hilbert16.CleanRoom.Calculus.TerminalImplicitAtlas
+import Hilbert16.CleanRoom.Calculus.RealGraphSource
 /-! # The lifted graph assembled from the continued band sheets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -120,7 +101,5 @@ def liftedImplicitGraphFromSheets (L : OrdinaryImplicitLimit P) (products : Grap
   · intro sign y hy hw
     rw [bandDepth]
     exact atReal sign y hy hw
-
-#print axioms liftedImplicitGraphFromSheets
 
 end Hilbert16.CleanRoom

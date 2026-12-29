@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # An inverse on the slice fixing a specified parameter -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -84,7 +76,5 @@ theorem scheduled_held_inverse {q N : ℕ} (position : Fin (E.n+E.k) → Fin N)
       exact norm_nonneg _
     · exact norm_le_pi_norm d i
 
-
-#print axioms scheduled_held_inverse
 
 end Hilbert16.CleanRoom.Route

@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledOneMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySlot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSelectedBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTwoMaps
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.FreeInputs
-import Hilbert16.CleanRoom.MapProperties
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Free coordinates through an ordinary substitution -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -130,11 +101,5 @@ theorem selected (R : ScheduledReplayPair D E)
     exact (dist_le_pi_dist y (D.anchors.point (old.clock j)) _).trans_lt (mem_ball.mp oldBall.1)
   · intro i
     exact (newEq (D.oldFree i)).symm.trans ((oldBall.2 i).trans (oldEq _).symm)
-
-#print axioms uncut
-#print axioms sends
-#print axioms slot_value
-#print axioms maps
-#print axioms selected
 
 end Hilbert16.CleanRoom.Route.ScheduledMoves

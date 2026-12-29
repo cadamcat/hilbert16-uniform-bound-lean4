@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.InnerBarrier
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.OuterZeros
-import Hilbert16.Separation.RawLogGluing
 import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.InnerBarrier
+import Hilbert16.Separation.OuterZeros
 /-!
 Actual selected join interpolation is absolutely close to the next-band
 scales and logarithms. The common below-good barrier estimate therefore
@@ -218,9 +205,3 @@ theorem exists_fullCoupled_inner_barrier_positive_threshold (base : CoupledFarTh
     hscaleError hlogError).1
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_interpolation_sub_right_le
-#print axioms Hilbert16.Separation.collar_below_next_good
-#print axioms Hilbert16.Separation.exists_adjacent_band_absolute_decay
-#print axioms Hilbert16.Separation.exists_fullRaw_inner_band_approximation
-#print axioms Hilbert16.Separation.exists_fullCoupled_inner_barrier_positive_threshold

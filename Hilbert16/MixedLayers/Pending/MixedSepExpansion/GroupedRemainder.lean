@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.FreeTerm
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighNormalDomain
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighRemainder
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalSum
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.FreeTerm
 /-! # The analytic grouped remainder and its uniform exponential bound -/
 
 noncomputable section

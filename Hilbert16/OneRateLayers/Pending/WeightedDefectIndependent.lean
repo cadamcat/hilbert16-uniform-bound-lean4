@@ -1,73 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.AnalyticStep
+import Hilbert16.OneRateLayers.Pending.AnalyticStepBound
 import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.LayerTransitionDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.AnalyticStepBound
-import Hilbert16.OneRateLayers.Pending.AnalyticStepDecay
-import Hilbert16.OneRateLayers.Pending.AnalyticStepHolo
-import Hilbert16.OneRateLayers.Pending.AnalyticStepReal
-import Hilbert16.OneRateLayers.Pending.BackgroundBound
-import Hilbert16.OneRateLayers.Pending.BoxNear
-import Hilbert16.OneRateLayers.Pending.ConjAnalytic
-import Hilbert16.OneRateLayers.Pending.CpowHalfNormSq
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.OneRateLayers.Pending.GevreyWeightedSum
-import Hilbert16.OneRateLayers.Pending.InverseClockArgument
-import Hilbert16.OneRateLayers.Pending.LatePointMotion
-import Hilbert16.OneRateLayers.Pending.LayerJetGevreyWide
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.LayerRawValue
-import Hilbert16.OneRateLayers.Pending.LeadScaleMotionRel
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus
-import Hilbert16.OneRateLayers.Pending.ProportionPos
-import Hilbert16.OneRateLayers.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Pending.ShiftBound
-import Hilbert16.OneRateLayers.Pending.SqrtNear
-import Hilbert16.OneRateLayers.Pending.ThetaMotionPoly
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
 import Hilbert16.OneRateLayers.Pending.WeightedBidisk
+import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus
 import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent.RoomInputs
-import Hilbert16.OneRateLayers.Pending.WeightedTaylorBound
-import Hilbert16.Retest.FormalArray
 /-!
 # Independent anti-Cauchy–Riemann defects of the weighted prefix functions
 -/
@@ -491,116 +430,6 @@ private lemma norm_deriv_analyticStepC_le_cosh_exp {w : ℂ} (hw : |w.im| ≤ Re
           mul_le_mul_of_nonneg_left hexpneg (by positivity)
     exact hnorm.trans hfin
 
-/-- Abstract core of the derivative estimate: the derivative at the centre of a series
-`∑ ψ(v(p + s w) - k) E_k` along a line `s ↦ p + s w` is bounded by `∑ β_k C_k`, where `|E_k| ≤ β_k`
-and `C_k` bounds the derivatives of the `k`-th summand on the disc of radius `R₁`. -/
-private theorem abstract_series_line_deriv_bound {d : ℕ}
-    (v : ComplexSpace d × ComplexSpace d → ℂ) (E : ℕ → ComplexSpace d → ℂ) (β C : ℕ → ℝ)
-    (p w : ComplexSpace d × ComplexSpace d) {R₁ : ℝ} (hR₁ : 0 < R₁)
-    (hβ : Summable β) (hβ0 : ∀ k : ℕ, 0 ≤ β k) (hCβ : Summable (fun k : ℕ => β k * C k))
-    (hEb : ∀ k : ℕ, ‖E k p.1‖ ≤ β k)
-    (hg : ∀ k : ℕ, ∀ t : ℂ, ‖t‖ < R₁ →
-      DifferentiableAt ℂ (fun s : ℂ => analyticStepC (v (p + s • w) - (k : ℂ))) t)
-    (hvim : ∀ t : ℂ, ‖t‖ < R₁ → |(v (p + t • w)).im| ≤ Real.pi / 4)
-    (hC : ∀ k : ℕ, ∀ t : ℂ, ‖t‖ < R₁ →
-      ‖deriv (fun s : ℂ => analyticStepC (v (p + s • w) - (k : ℂ))) t‖ ≤ C k)
-    (hFd : DifferentiableOn ℂ
-      (fun s : ℂ => ∑' k : ℕ, analyticStepC (v (p + s • w) - (k : ℂ)) * E k p.1)
-      (Metric.ball (0 : ℂ) R₁)) :
-    ‖deriv (fun s : ℂ => ∑' k : ℕ, analyticStepC (v (p + s • w) - (k : ℂ)) * E k p.1) 0‖ ≤
-      ∑' k : ℕ, β k * C k := by
-  -- Each summand is bounded by `2 β_k` on the disc.
-  have hterm_bound : ∀ k : ℕ, ∀ t : ℂ, ‖t‖ < R₁ →
-      ‖analyticStepC (v (p + t • w) - (k : ℂ)) * E k p.1‖ ≤ 2 * β k := by
-    intro k t ht
-    have him : |(v (p + t • w) - (k : ℂ)).im| ≤ Real.pi / 4 := by
-      simpa using hvim t ht
-    rw [norm_mul]
-    exact mul_le_mul (norm_analyticStepC_le him) (hEb k) (norm_nonneg _) (by norm_num)
-  set R := R₁ / 2 with hRdef
-  have hRpos : 0 < R := by positivity
-  have hRlt : R < R₁ := by linarith
-  -- Lipschitz bound for each summand along the disc.
-  have hstep : ∀ k : ℕ, ∀ z : ℂ, ‖z‖ ≤ R →
-      ‖analyticStepC (v (p + z • w) - (k : ℂ)) - analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ))‖ ≤
-        C k * ‖z‖ := by
-    intro k z hz
-    have hzin : z ∈ Metric.ball (0 : ℂ) R₁ := by
-      rw [Metric.mem_ball, dist_zero_right]
-      linarith
-    have h0in : (0 : ℂ) ∈ Metric.ball (0 : ℂ) R₁ := by
-      rw [Metric.mem_ball, dist_zero_right, norm_zero]
-      exact hR₁
-    have key := Convex.norm_image_sub_le_of_norm_deriv_le
-      (f := fun s : ℂ => analyticStepC (v (p + s • w) - (k : ℂ)))
-      (s := Metric.ball (0 : ℂ) R₁) (C := C k)
-      (fun t ht => hg k t (by simpa [dist_zero_right] using ht))
-      (fun t ht => hC k t (by simpa [dist_zero_right] using ht))
-      (convex_ball _ _) h0in hzin
-    simpa using key
-  -- Difference of the series at `z` and at `0`.
-  have hdiff_series : ∀ z : ℂ, ‖z‖ ≤ R →
-      ‖(∑' k : ℕ, analyticStepC (v (p + z • w) - (k : ℂ)) * E k p.1) -
-          (∑' k : ℕ, analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ)) * E k p.1)‖ ≤
-        (∑' k : ℕ, β k * C k) * ‖z‖ := by
-    intro z hz
-    have hzin : z ∈ Metric.ball (0 : ℂ) R₁ := by
-      rw [Metric.mem_ball, dist_zero_right]
-      linarith
-    have h0in : (0 : ℂ) ∈ Metric.ball (0 : ℂ) R₁ := by
-      rw [Metric.mem_ball, dist_zero_right, norm_zero]
-      exact hR₁
-    have hs_z : Summable (fun k : ℕ => analyticStepC (v (p + z • w) - (k : ℂ)) * E k p.1) :=
-      Summable.of_norm_bounded (hβ.mul_left 2)
-        (fun k => hterm_bound k z (by simpa [dist_zero_right] using hzin))
-    have hs_0 : Summable (fun k : ℕ =>
-        analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ)) * E k p.1) :=
-      Summable.of_norm_bounded (hβ.mul_left 2)
-        (fun k => hterm_bound k 0 (by simpa [dist_zero_right] using h0in))
-    have hdiff_pt : ∀ k : ℕ,
-        ‖analyticStepC (v (p + z • w) - (k : ℂ)) * E k p.1 -
-            analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ)) * E k p.1‖ ≤
-          β k * C k * ‖z‖ := by
-      intro k
-      rw [← sub_mul, norm_mul]
-      have h1 := hstep k z hz
-      have h2 := hEb k
-      have hCnn : 0 ≤ C k := (norm_nonneg _).trans (hC k 0 (by simpa using hR₁))
-      calc ‖analyticStepC (v (p + z • w) - (k : ℂ)) - analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ))‖ *
-            ‖E k p.1‖ ≤ (C k * ‖z‖) * β k :=
-          mul_le_mul h1 h2 (norm_nonneg _) (mul_nonneg hCnn (norm_nonneg _))
-        _ = β k * C k * ‖z‖ := by ring
-    have hsum_norm : Summable (fun k : ℕ => β k * C k * ‖z‖) := hCβ.mul_right _
-    rw [← Summable.tsum_sub hs_z hs_0]
-    calc ‖∑' k : ℕ, (analyticStepC (v (p + z • w) - (k : ℂ)) * E k p.1 -
-            analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ)) * E k p.1)‖
-        ≤ ∑' k : ℕ, β k * C k * ‖z‖ :=
-          (norm_tsum_le_tsum_norm (Summable.of_nonneg_of_le (fun k => norm_nonneg _) hdiff_pt
-            hsum_norm)).trans (Summable.tsum_le_tsum (fun k => hdiff_pt k)
-              (Summable.of_nonneg_of_le (fun k => norm_nonneg _) hdiff_pt hsum_norm) hsum_norm)
-      _ = (∑' k : ℕ, β k * C k) * ‖z‖ := by rw [tsum_mul_right]
-  -- Cauchy estimate for the difference on the disc of radius `R`.
-  have hcl : closure (Metric.ball (0 : ℂ) R) ⊆ Metric.ball (0 : ℂ) R₁ :=
-    (Metric.closure_ball_subset_closedBall).trans (Metric.closedBall_subset_ball hRlt)
-  have hdiffCont : DiffContOnCl ℂ (fun s : ℂ =>
-      (∑' k : ℕ, analyticStepC (v (p + s • w) - (k : ℂ)) * E k p.1) -
-        (∑' k : ℕ, analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ)) * E k p.1))
-      (Metric.ball (0 : ℂ) R) := by
-    have hball : Metric.ball (0 : ℂ) R ⊆ Metric.ball (0 : ℂ) R₁ := Metric.ball_subset_ball hRlt.le
-    exact ⟨(hFd.mono hball).sub_const _, (hFd.continuousOn.mono hcl).sub continuousOn_const⟩
-  have hbound : ∀ z ∈ Metric.sphere (0 : ℂ) R,
-      ‖(∑' k : ℕ, analyticStepC (v (p + z • w) - (k : ℂ)) * E k p.1) -
-          (∑' k : ℕ, analyticStepC (v (p + (0 : ℂ) • w) - (k : ℂ)) * E k p.1)‖ ≤
-        (∑' k : ℕ, β k * C k) * R := by
-    intro z hz
-    have hz' : ‖z‖ = R := by simpa using hz
-    have h := hdiff_series z hz'.le
-    rw [hz'] at h
-    exact h
-  have hc := Complex.norm_deriv_le_of_forall_mem_sphere_norm_le hRpos hdiffCont hbound
-  rw [deriv_sub_const] at hc
-  rwa [mul_div_assoc, div_self hRpos.ne', mul_one] at hc
-
 /-! ### Independent defects of a diagonal restriction -/
 
 section DiagonalDefect
@@ -610,8 +439,6 @@ variable {d : ℕ}
 /-- The real-linear embedding `v ↦ (v, v̄)` of a diagonal restriction. -/
 private def diagPairL : ComplexSpace d →L[ℝ] (ComplexSpace d × ComplexSpace d) :=
   (ContinuousLinearMap.id ℝ (ComplexSpace d)).prod ((starL' ℝ).toContinuousLinearMap)
-
-private theorem diagPairL_apply (v : ComplexSpace d) : diagPairL v = (v, star v) := rfl
 
 private theorem dist_diagPair (x y : ComplexSpace d) :
     dist (x, star x) (y, star y) = dist x y := by
@@ -816,7 +643,6 @@ private theorem inputDefect_jet_bound_polarized {d : ℕ} {f : ComplexSpace d �
   rw [hcomm]
   exact hb
 
-
 /-! ### Gevrey-weighted tail of the derivative of the step profile
 
 Estimates for series `∑ (1+d)^N G^{d+1} d! (2/Λ)^d w_d` whose weights are bounded by the derivative of the
@@ -1009,7 +835,6 @@ private lemma poly_absorb (N : ℕ) {θ : ℝ} (hθ : 0 < θ) {a : ℝ} (ha : 0 
     _ = ((N.factorial : ℝ) / θ ^ N) * Real.exp (2 * θ) * Real.exp (-(θ * a)) := by
         rw [hexp]; ring
 
-
 /-- The derivative weight is even in its argument. -/
 private lemma weight_abs (s : ℝ) :
     Real.cosh s * Real.exp (-|Real.sinh s|) = Real.cosh |s| * Real.exp (-Real.sinh |s|) := by
@@ -1173,7 +998,6 @@ private lemma regimeB2 (N : ℕ) {G p η Λ a w M₀ : ℝ} (d : ℕ) (hG : 0 < 
     _ = 250 * G * Real.exp M₀ * Real.exp (-(d : ℝ)) := by
         rw [Real.exp_sub, Real.exp_neg]; ring
 
-
 /-- The summand of the Gevrey-weighted series. -/
 private noncomputable def tailTerm (N : ℕ) (G Λ : ℝ) (w : ℕ → ℝ) (d : ℕ) : ℝ :=
   (1 + (d : ℝ)) ^ N * G ^ (d + 1) * (d.factorial : ℝ) * (2 / Λ) ^ d * w d
@@ -1235,7 +1059,6 @@ private lemma b2_tail (N : ℕ) {a : ℝ} (ha : 0 ≤ a) (k n : ℕ) (hn1 : a < 
   rw [h1, h2]
   apply mul_le_mul_of_nonneg_right _ (by positivity)
   exact Real.exp_le_exp.mpr (by linarith)
-
 
 private lemma tailTerm_nonneg (N : ℕ) {G Λ : ℝ} {w : ℕ → ℝ} (hG : 0 < G) (hΛ : 0 < Λ)
     (hw0 : ∀ d, 0 ≤ w d) (d : ℕ) : 0 ≤ tailTerm N G Λ w d := by
@@ -1635,7 +1458,6 @@ private lemma star_line_deriv_bound {d : ℕ} {Z : ComplexSpace d → ℂ} {x₀
   exact ⟨hdt, hcb⟩
 
 end IndepDeriv
-
 
 namespace IndepDeriv
 
@@ -2962,7 +2784,6 @@ theorem layerPrefixWeighted_bidisk (X : LayerChargeDescription Φ) (C : LayerCer
         layerBoundedBox_mono (by linarith [B.amplitude_positive]) (by linarith [B.input_positive])
           (by linarith [B.parameter_positive]) hbox, by linarith [hθ38]⟩
 
-
   -- the holomorphic extension
   set Zi : ComplexSpace (n + k) → ℂ := fun x => flagScales (layerBaseExtension D) x i with hZidef
   have hZi0 : ‖Zi x₀‖ = Z₀ := rfl
@@ -3355,7 +3176,6 @@ theorem layerPrefixWeighted_bidisk (X : LayerChargeDescription Φ) (C : LayerCer
 
 end IndepBidisk
 
-
 /- Proof sketch of the analytic core (`layer_independentDefect_input_bound`). Write the polarized prefix as
 `G p = ∑' d, ψ(v(p) - d) e_d(p.1)` with `v := p_κ A₀ (sq)`, the extractions `e_d` holomorphic in `p.1` alone and
 `ψ` the holomorphic step profile; only the weight `ψ(v - d)` depends on `p.2`.
@@ -3376,7 +3196,6 @@ at `δ = c₀ / (2 * max(C, K))`, and intersect that threshold with the decay th
 test inputs: they are bounded by a constant times an exponential of minus a multiple of the modulus of the leading
 scale, uniformly over the family, with every requested independent derivative.
 Source: `07-regular.tex:511–526`. -/
-
 
 private theorem layer_independentDefect_input_bound (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
     (hC : B.Compatible C) (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))

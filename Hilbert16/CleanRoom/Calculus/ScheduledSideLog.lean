@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.InnerSidePlacement
 import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.Pending.UniformCollarClears
 /-! # The angular coordinate on the full side domain
 
 At nonnegative signed height the original phase lies in its own
@@ -12,7 +8,6 @@ quadrant. The unit correction may cross the real ray, but the
 change in the argument at such a point is small.
 Source: `02-flags.tex:581–630`, `03-separation.tex:315–411,855–886`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -78,8 +73,5 @@ theorem sideArgument (le : j ≤ p) (hit : z ∈ (T.geometry.room s j).domain)
     exact ⟨fun _ => by linarith, fun hz => by linarith [minus hz]⟩
   rw [abs_of_neg h, abs_of_neg (Complex.arg_neg_iff.mp h)] at arg
   exact ⟨fun hz => by linarith [plus hz], fun _ => by linarith⟩
-
-#print axioms scaleImaginary
-#print axioms sideArgument
 
 end Hilbert16.CleanRoom.Route

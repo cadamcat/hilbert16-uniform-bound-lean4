@@ -1,11 +1,19 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.TransitionGrowth
+import Hilbert16.PacketCalculus.EvaluationWindow
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
 import Hilbert16.ExponentialMonomial.MonomialEstimates
+import Hilbert16.CleanRoom.Room
+import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
+import Hilbert16.CleanRoom.AnalyticProduct
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.TupleJetBounds
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTaylorCoefficient
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.TerminalWordSupports
+import Hilbert16.CleanRoom.Calculus.RetestPositive
+import Hilbert16.CleanRoom.FormalChildren
+import Hilbert16.CleanRoom.LabelBandDomains
+import Hilbert16.CleanRoom.TransferAlgebra
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
 /-! # A single scale threshold on all owning rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -48,18 +56,5 @@ theorem room_later_scale_threshold (tests : ControlledPacketTests F b R ι) (D :
         (by positivity) (by linarith)
     _ = (1+x) ^ p := (pow_succ' _ _).symm
     _ ≤ Real.exp x := one_add_pow_le_exp_of_ge p (by linarith) ((le_max_right _ _).trans large)
-
-/-- Read the same bound at the owner of the retained room. -/
-theorem room_scale_threshold (tests : ControlledPacketTests F b R ι) (D : ℝ) :
-    ∃ H : RateThreshold m,
-      (∀ e ∈ H.comparisons, ∃ t ∈ tests.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i sign j z, z ∈ ((tests.test i).geometry.room sign j).domain →
-        H.Ready (tests.test i).path z.re →
-        D ≤ (((tests.test i).geometry.determination sign j).scale j z).re := by
-  obtain ⟨H, names, bounds⟩ := room_later_scale_threshold tests D
-  exact ⟨H, names, fun i sign j z => bounds i sign j j z le_rfl⟩
-
-#print axioms room_later_scale_threshold
-#print axioms room_scale_threshold
 
 end Hilbert16.CleanRoom.Calculation

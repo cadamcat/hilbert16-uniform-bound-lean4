@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 /-!
 # Logarithmic maximum principle on a window with lateral angles and end barriers
 

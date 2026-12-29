@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeTerms
 import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
+import Hilbert16.CleanRoom.DerivativeTerms
 /-! # Finite operands for the algebra of coefficient tails -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -115,10 +93,6 @@ theorem sum (xs : List (CoefTail C D p π)) (terms : ∀ u ∈ xs, CoefficientTe
   | nil => exact zero C D p π
   | cons u xs ih =>
     exact (terms u (List.mem_cons_self ..)).add (ih fun v hv => terms v (List.mem_cons_of_mem u hv))
-
-#print axioms const
-#print axioms mul
-#print axioms sum
 
 end CoefficientTerms
 end Hilbert16.CleanRoom.Calculation

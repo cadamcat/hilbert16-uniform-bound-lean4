@@ -1,28 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ParentAndChildrenJets
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalIncrementSmooth
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalPositiveExpansion
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # The actual terminal positive multiplier on current representatives -/
 
 noncomputable section

@@ -1,9 +1,4 @@
 import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientBelowProduct
-import Hilbert16.ExponentialMonomial.Pending.TaylorTermValueMul
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 noncomputable section
 
 open Classical

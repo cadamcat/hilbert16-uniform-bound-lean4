@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWFieldRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerMiddleProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
 /-! # A bounded shifted-clock source at the actual old interior center -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -43,26 +26,6 @@ structure MixedBoundaryFiniteSource (D : MixedBoundaryClockData C sequence) (lim
   parameters_limit : Tendsto (fun n => D.parameters (sequence (D.subsequence n))) atTop
     (𝓝 (mixedBoundedWParameter D.spec second (C.layout limit).2.2.1
       (C.layout limit).2.2.2.1 (C.layout limit).2.2.2.2.2))
-
-/-- The actual finite shifted-clock branch supplies its source and
-canonical library on the same old interior-center subsequence. No
-normalized kernel certificate is required.
-Source: 10-terminal.tex:846–945,973–1029; 11-counting.tex:724–778. -/
-theorem mixed_boundary_finite_source_exists (D : MixedBoundaryClockData C sequence)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (limit : Space a) (converges : Tendsto
-      (fun n => (PrimitiveCertificate.mixed S C).withoutClocks (sequence n)) atTop (𝓝 limit))
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (W : ℝ) (finite : Tendsto (fun n => (D.arguments (sequence (D.subsequence n))).2.1) atTop (𝓝 W)) :
-    Nonempty (MixedBoundaryFiniteSource D limit) := by
-  obtain ⟨V⟩ := mixed_undamped_original_interior_center C D.undamped working (sequence ∘ D.subsequence)
-    (fun n => admitted _) (large.comp D.strictMono.tendsto_atTop)
-  obtain ⟨R⟩ := D.finite_field_room admitted limit converges W finite V.center V.center_room
-  obtain ⟨N⟩ := mixed_charge_normalization_exists D.spec
-  obtain ⟨Q⟩ := mixed_integer_source_exists R N
-  obtain ⟨hW,hparams,_⟩ := D.finite_coefficients admitted limit converges W finite
-  exact ⟨⟨W,hW,finite,V,R,N,Q,hparams⟩⟩
 
 namespace MixedBoundaryFiniteSource
 

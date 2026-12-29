@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedFreeRealRate
-import Hilbert16.CleanRoom.Calculus.PreparedRealLowerRate
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The common lower logarithmic rate on a prepared column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -84,7 +72,5 @@ theorem controlledFamily_preparedRateLower (anchors : PacketRegimeWitness C)
     have rateLower : F.coefficient i c * (P.scale c t * P.rate c t) / 4 ≤ P.rate i t := by
       linarith only [base, row.2.2.1]
     exact leadingValue_half_le_speed positive speed row.1.2.2 rateLower
-
-#print axioms controlledFamily_preparedRateLower
 
 end Hilbert16.CleanRoom

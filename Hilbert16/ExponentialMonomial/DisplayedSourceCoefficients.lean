@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
 import Hilbert16.ExponentialMonomial.DisplayedSourcePoints
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FormulaBaseSources
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
 import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.ExponentialMonomial.FormulaBaseSources
 /-! # Global coefficient functions from common actual point data -/
 
 noncomputable section
@@ -54,8 +42,6 @@ theorem displayedSourcePaidRegion_of_source {h : (displayedSourceRequest F C γ 
   let refines := displayedMergeRequest_refines_right F C γ σ ρ R Q h
   exact ⟨⟨T.ownerRegion_weaken_subset refines sign j .band used.1.1, used.1.2.1, ready⟩,
     PacketTest.mainDemandAt_mono (T.ownerRegion_weaken_subset refines) used.2⟩
-
-#print axioms displayedSourcePaidRegion_of_source
 
 end PaidRegion
 

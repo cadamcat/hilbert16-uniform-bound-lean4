@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ColumnJets
 import Hilbert16.CleanRoom.Calculus.ColumnResidual
 import Hilbert16.CleanRoom.Calculus.GraphComparisonVerticalJets
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 import Hilbert16.CleanRoom.Calculus.VerticalTrialTaylor
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # The vertical curves of the tests of a family
 
 Over one real column the input of a test and the Taylor polynomial of the branch form a vertical curve. The
@@ -24,7 +9,6 @@ derivatives of its ordinary part are bounded for the whole family, and those of 
 their logarithms.
 Source: `04-calculus.tex:46–57,101–109,588–605,825–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -159,7 +143,5 @@ theorem exists_testColumnCurve (A : ControlledPacketTests F b R ι) {N : ℕ} (j
       (zero_lt_one.trans (G.reference_positive sign j _ t past)).le
     refine h.trans ((Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (A.geometry_bound i) log)).trans ?_)
     exact le_mul_of_one_le_left (Real.exp_pos _).le (by linarith)
-
-#print axioms exists_testColumnCurve
 
 end Hilbert16.CleanRoom

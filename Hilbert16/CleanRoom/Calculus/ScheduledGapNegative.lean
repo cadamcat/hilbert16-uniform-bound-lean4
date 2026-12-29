@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedGaps
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeLast
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeWeight
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
 import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
 import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
 import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalNegativeJet
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.Retest.FormalArray
 /-! # The sum of the negative terms in the gap transitions
 
 On the last band the negative terminal germs are zero. On every
@@ -30,7 +13,6 @@ in the truncations of this response.
 Source: `03-separation.tex:91–147`,
 `04-calculus.tex:34–77,494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -135,9 +117,5 @@ theorem GapDomains.negative (domains : GapDomains K U)
     (tests : O.family.test = A.test) (children : TargetChildJets O R rate lead) :
     NegativeChildrenSmallAfter P R (fun t => t ∈ R.transitions) O lead := by
   exact domains.negativeOn (on := fun i z => lead ≤ familyLead A i z) positive inside budget words pos small tests children
-
-#print axioms GapDomains.negativeOn
-#print axioms GapDomains.lastJet
-#print axioms GapDomains.negative
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

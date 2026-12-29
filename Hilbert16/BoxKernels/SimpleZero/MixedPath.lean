@@ -1,19 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.DampedMixed.Domain
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
 import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixedSpec
 import Hilbert16.BoxKernels.SimpleZero.Readings
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Damped mixed passages along actual paths of a linearized box
 
@@ -38,10 +30,6 @@ variable {N : TerminalBoxForm P ε}
 theorem argOrd_boxArg (p : Space a) (y : Plane) :
     argOrd (boxArg N p y) = N.factor.ordinary p := by
   funext i; simp [argOrd, boxArg, ScalarFactor.arguments]
-
-theorem argProf_boxArg (p : Space a) (y : Plane) :
-    argProf (boxArg N p y) = N.profiles.value p y.1 1 := by
-  funext j; simp [argProf, boxArg, ScalarFactor.arguments]
 
 theorem fieldComap_realValue {m n : ℕ} (F : BoundedAnalyticField n)
     (T : ComplexSpace m →L[ℂ] ComplexSpace n)

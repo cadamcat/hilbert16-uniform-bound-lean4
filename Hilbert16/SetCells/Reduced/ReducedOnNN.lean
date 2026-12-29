@@ -1,9 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.Affine
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.ReducedOn
-import Hilbert16.SetCells.Reduced.Writing
 /-!
 # Writings with nonnegative exponent of the distance
 
@@ -62,10 +57,6 @@ theorem ReducedOnNN.of_cover {S : Set (Space (n + 1))} {h : Space (n + 1) → �
 theorem ReducedOnNN.of_writing {S : Set (Space (n + 1))} (hS : RSet (R (n + 1)) S)
     {h : Space (n + 1) → ℝ} (W : Writing (R n) S h) (hW : 0 ≤ W.r) : ReducedOnNN S h :=
   ⟨1, fun _ => S, fun _ => hS, fun _ hz => ⟨0, hz⟩, fun _ => ⟨W, hW⟩⟩
-
-theorem ReducedOnNN.empty {h : Space (n + 1) → ℝ} : ReducedOnNN (∅ : Set (Space (n + 1))) h :=
-  ⟨0, Fin.elim0, fun l => Fin.elim0 l, fun z hz => absurd hz (notMem_empty z),
-    fun l => Fin.elim0 l⟩
 
 /-- Multiplying a writing by a reduced function of the first coordinates. -/
 def Writing.mulBase {P : (Space n → ℝ) → Prop} (hP : ReducedAlgebra P) {C : Set (Space (n + 1))}

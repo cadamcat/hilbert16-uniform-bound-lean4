@@ -1,53 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CanonicalFamilyOrigin
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutFamilyOrigin
-import Hilbert16.FramePolynomial.CutRequestFamilyCertificate
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.GuardedCore
-import Hilbert16.FramePolynomial.History
-import Hilbert16.FramePolynomial.PayloadAimedFamilies
-import Hilbert16.FramePolynomial.PayloadCore
 import Hilbert16.FramePolynomial.PayloadRequestAvailability
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Atoms
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Responses
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.RequestAvailability
-import Hilbert16.FramePolynomial.RequestHistory
-import Hilbert16.FramePolynomial.SelectedHistory
-import Hilbert16.FramePolynomial.SelectedSourceGuard
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.CutRequestFamilyCertificate
+import Hilbert16.FramePolynomial.PayloadAimedFamilies
 /-! # Strong cut origins on polynomial payload families
 
 Source: 03-separation.tex:78–112,1335–1354;
 04-calculus.tex:34–77,95–127,288–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus Set Filter
@@ -108,39 +67,5 @@ def framePolyCutPayloadFamilyCertified (R : PacketRequest m n k b)
   ∃ S : SelectedHistoryFamily Vraw D.uniform_forward_anchors.rateConstant R,
     framePolyCutRequestFamilyCertified D hstates Src prepare refines W L prepareWords A index hindex p R S ∧
     S' = copyFamily S
-
-/-- The retained whole request family gives the literal copied evaluation
-and common differentiated bound, identical histories, exact payload members
-and the original request-level growth. The raw common origin remains the
-same witness retained in its strong certificate.
-Source: 03-separation.tex:91–112,1335–1354; 04-calculus.tex:34–77,95–127,288–313. -/
-theorem framePolyCutPayloadFamilyCertified_properties (R : PacketRequest m n k b)
-    (S' : SelectedHistoryFamily V D.uniform_forward_anchors.rateConstant R)
-    (hcert : framePolyCutPayloadFamilyCertified D hstates Src prepare refines W L prepareWords
-      A index hindex p Z R S') :
-    ∃ S : SelectedHistoryFamily Vraw D.uniform_forward_anchors.rateConstant R,
-      framePolyCutRequestFamilyCertified D hstates Src prepare refines W L prepareWords A index hindex p R S ∧
-      S' = copyFamily S ∧ HEq S'.family S.family ∧
-      HEq S'.evaluation (fun q => framePolyPayloadEvaluation A p Z
-        (framePolyGuardedEvaluation A p (S.evaluation q))) ∧
-      HEq S'.bounds (PayloadPlannedEstimates.payloadDifferentiatedBounds A p Z S.bounds) ∧
-      (∀ q, S'.history q = S.history q) ∧ S'.Exact ∧ S'.LabelGrowth g := by
-  obtain ⟨S, hraw, rfl⟩ := hcert
-  obtain ⟨family, evaluation, bounds, history, exact, growth⟩ :=
-    framePolyPayloadFamilyOfRequest_copy D hstates Src prepare refines W L
-      A index hindex p Z Q g joint.2.1 joint.2.2.1
-      (frameJointRequest_transitions A p (fun e => L.growthBound (index e)) L.contextGrowthBound)
-      (framePolyCanonicalCut_readsWords A p (fun e => L.growthBound (index e))
-        L.contextGrowthBound prepareWords)
-      (frameJointRequest_cutPlannedSourceGuard D A p prepare g
-        (fun e => L.growthBound (index e)) L.contextGrowthBound)
-      (frameJointRequest_cutSourceGuard D A p prepare g
-        (fun e => L.growthBound (index e)) L.contextGrowthBound) joint.2.2.2 S
-  have hraw_copy := hraw
-  obtain ⟨K, O, S₀, hsource, horigin, hlabel⟩ := hraw_copy
-  obtain ⟨hPO, hRO, E₀, hE₀, H, hR, hjoins, hfam, heval, hbounds,
-    selected, hinput, hworking, hcontext, hselectedstate, himage, hstate⟩ := horigin
-  exact ⟨S, hraw, rfl, family, evaluation, bounds, history,
-    exact fun q => ⟨_, hstate q⟩, growth g hlabel⟩
 
 end Hilbert16.FramePolynomial

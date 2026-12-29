@@ -1,49 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthTransportShape
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardAimed
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Inputs
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolyPlannedEstimates
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolyBounds
-import Hilbert16.PacketCalculus.PolyRawInput
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.SourceDemand.CanonicalRequests
-import Hilbert16.PacketCalculus.SourceDemand.CapSensitivity
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsGrowthExtension
-import Hilbert16.PacketCalculus.SourceDemand.Pending.UniformCapsGrowthExtension
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialRequests
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialSeeds
 /-! # Controlled responses for a captured polynomial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial
@@ -160,9 +120,6 @@ theorem response_bounds (g : HasGrowth X maps p law R O) (cuts : PlannedCuts (so
   intro l s j t ht matchAt
   exact cuts.2 l s j t ((to_source X maps p law R).2.2.2.2.2.2.1 t ht) matchAt
 
-#print axioms response_growth
-#print axioms response_bounds
-
 end Response
 
 /-- The chart's own continuation supplies the selected family,
@@ -238,9 +195,5 @@ theorem controlled (R Q : PacketRequest m n k b) (h : ready X maps p law R Q)
         ((O.family.test a).commonStart_le_weakenCut weak).trans_lt hu) hv⟩
   exact ⟨out,⟨O.family,O.evaluation,accepted,rfl,HEq.rfl⟩,kept,taylorOut,ordinary,anchors,
     ⟨main,background⟩,response_growth X maps p law reads Q O g,keepsOut⟩
-
-#print axioms controlled
-
-#print axioms admission
 
 end Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial

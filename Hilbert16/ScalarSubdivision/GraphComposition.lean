@@ -55,7 +55,4 @@ theorem analyticOn_snoc_comp {n : ℕ} {B : Set (Space n)}
   intro p hp
   simpa only [mem_setOf_eq, Fin.init_snoc, Fin.snoc_last, and_true] using hp
 
-#print axioms globallySubanalyticOn_snoc_comp
-#print axioms analyticOn_snoc_comp
-
 end Hilbert16.ScalarSubdivision

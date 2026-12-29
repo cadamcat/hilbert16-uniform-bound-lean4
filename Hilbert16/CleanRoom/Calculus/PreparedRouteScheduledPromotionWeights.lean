@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
 /-! # The retained logarithmic remainder of the promotion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -94,9 +77,5 @@ theorem retained_scale (a : ℕ) (j : Fin E.m) :
       E.field.scale (E.anchors.point (R.clock (R.selected a))) j := by
   rw [R.scaleIndex_old]
   exact R.samples.scale a j
-
-#print axioms remainder_weights
-#print axioms scaleIndex_old
-#print axioms retained_scale
 
 end Hilbert16.CleanRoom.Route.ScheduledPromotionReplay

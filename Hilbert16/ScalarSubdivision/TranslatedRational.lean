@@ -1,6 +1,4 @@
 import Mathlib.Algebra.Polynomial.Eval.Degree
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.MovingCenter
 /-! # Rational state fields after moving-center translation -/
 
@@ -61,9 +59,5 @@ theorem movingCenterScalar_rational {d a : ℕ} {A : PolynomialFieldFamily d a}
   change σ * P.scalar p (τ, c p τ + σ * u) - σ * τ * deriv (c p) τ = _
   rw [hR]
   exact translatedRational_identity N D _ _ _ _ _ hD
-
-#print axioms natDegree_translatedNumerator_le
-#print axioms translatedRational_identity
-#print axioms movingCenterScalar_rational
 
 end Hilbert16.ScalarSubdivision

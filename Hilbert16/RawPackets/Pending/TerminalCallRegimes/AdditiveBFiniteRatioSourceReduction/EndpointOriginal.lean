@@ -1,30 +1,12 @@
 import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.EndpointField
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.EndpointSource
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldReal
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.OriginalTube
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentPoint
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentTransfer
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFlowFractions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBProfileFractions
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Exact original source and derivative on fixed action strips
 
 The independent ordinary field evaluates the original signed source and
 the original flow state. Source: 10-terminal.tex:521–555,890–945.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels Hilbert16.TerminalAnnuli

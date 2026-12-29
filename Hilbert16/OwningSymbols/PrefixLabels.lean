@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-!
 # Labels under a prefix and the demand of a background tail
 
@@ -151,55 +147,5 @@ theorem backgroundDemand_heldDemandsKept (l p : Fin m) (π : Space p.val)
           ⟨(t.sign, ⟨t.band.castSucc, t.prefixValues⟩),
             Finset.mem_toList.mpr (Finset.mem_union_left _ announced),
             by simp [labelBackgroundUse, t.band.isLt, transitionBackgroundUse]⟩))
-
-/-- Repeating the same background preparation preserves the selected items. -/
-theorem backgroundDemand_items_idempotent (l p : Fin m) (π : Space p.val)
-    (R : PacketRequest m n k b) :
-    let W := backgroundDemand l p π R
-    (backgroundDemand l p π W).labels = W.labels ∧
-      (backgroundDemand l p π W).domainUses = W.domainUses := by
-  classical
-  intro W
-  have labels : (tailRequested p π W).labels = W.labels := by
-    change (R.labels ∪ _) ∪ _ = R.labels ∪ _
-    rw [Finset.union_assoc, Finset.union_self]
-  refine ⟨labels, ?_⟩
-  have mainUses : (W.domainUses.filter fun u => decide (u.backgroundNode = none)) =
-      (R.domainUses.filter fun u => decide (u.backgroundNode = none)) := by
-    have empty : (((backgroundGeneratedUses l p π R).filter fun u => decide (u ∉ R.domainUses)).filter
-        fun u => decide (u.backgroundNode = none)) = [] := by
-      apply List.eq_nil_iff_forall_not_mem.mpr
-      intro u present
-      obtain ⟨selected, main⟩ := List.mem_filter.mp present
-      obtain ⟨added, _⟩ := List.mem_filter.mp selected
-      have isMain : u.backgroundNode = none := of_decide_eq_true main
-      simp only [backgroundGeneratedUses, List.mem_append] at added
-      rcases added with (listed | copy) | parent
-      · obtain ⟨x, _, value⟩ := List.mem_filterMap.mp listed
-        unfold labelBackgroundUse at value
-        split at value
-        · cases value
-          cases isMain
-        · contradiction
-      · obtain ⟨v, _, rfl⟩ := List.mem_map.mp copy
-        cases isMain
-      · obtain ⟨t, _, rfl⟩ := List.mem_map.mp parent
-        cases isMain
-    change (R.domainUses ++ _).filter _ = _
-    rw [List.filter_append, empty, List.append_nil]
-  have generated : backgroundGeneratedUses l p π W = backgroundGeneratedUses l p π R := by
-    unfold backgroundGeneratedUses
-    rw [labels, mainUses]
-    rfl
-  have paid : ((backgroundGeneratedUses l p π W).filter fun u => decide (u ∉ W.domainUses)) = [] := by
-    apply List.eq_nil_iff_forall_not_mem.mpr
-    intro u mem
-    simp only [List.mem_filter, decide_eq_true_eq, generated] at mem
-    exact mem.2 ((mem_backgroundDemand_uses l p π R u).mpr (Or.inr mem.1))
-  change W.domainUses ++ _ = W.domainUses
-  rw [paid, List.append_nil]
-
-#print axioms backgroundDemand_heldDemandsKept
-#print axioms backgroundDemand_items_idempotent
 
 end Hilbert16.OwningSymbols

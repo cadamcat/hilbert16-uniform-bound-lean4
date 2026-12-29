@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestMoveArrays
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPairedMove
-import Hilbert16.CleanRoom.Calculus.RetestAffineChoice
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
 /-! # The retained affine transformation on the selected samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -79,8 +58,5 @@ theorem replayAt_affine_pair (g : ScheduledPreparedRetention R S)
     rw [affine_point new]
     exact (affinePacketInput_ordinary (k := D.k) c' D.b L'.symm (D.anchors.point (new.clock a)) i).trans
       (lift.inverse.fixed (packetOrdinaryInput (D.anchors.point (new.clock a))) i (prior.2.1.fresh small))
-
-#print axioms project_affine
-#print axioms replayAt_affine_pair
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

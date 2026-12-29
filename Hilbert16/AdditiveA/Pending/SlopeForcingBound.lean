@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.Pending.CompositionCoeff
-import Hilbert16.AdditiveA.Pending.PolyMajorant
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Majorant of the formal slope coefficients -/
 
 noncomputable section

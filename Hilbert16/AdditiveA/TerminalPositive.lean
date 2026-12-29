@@ -1,4 +1,3 @@
-import Hilbert16.AdditiveA.Pending.ExponentLeading
 import Hilbert16.AdditiveA.Pending.FlagExponentPositive
 import Hilbert16.AdditiveA.Pending.LateConstant
 import Hilbert16.AdditiveA.Pending.LateGermSum
@@ -7,18 +6,6 @@ import Hilbert16.AdditiveA.Pending.LateMul
 import Hilbert16.AdditiveA.Pending.LeadOrder
 import Hilbert16.AdditiveA.Pending.PowSummable
 import Hilbert16.AdditiveA.Pending.UnitPartSupport
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.Pending.FlagConstantZero
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Positivity and lateness of the formal clock functions
 
@@ -112,10 +99,6 @@ theorem ArrayLate.pow {i : Fin m} {x : FlagArray m n b} (hx : ArrayLate i x) (j 
   induction j with
   | zero => rw [pow_zero]; exact ArrayLate.one i
   | succ j ih => rw [pow_succ]; exact ih.mul hx
-
-theorem ArrayLate.prod {i : Fin m} {ι : Type*} (s : Finset ι) {f : ι → FlagArray m n b}
-    (hf : ∀ j, ArrayLate i (f j)) : ArrayLate i (∏ j ∈ s, f j) :=
-  Finset.prod_induction _ _ (fun _ _ => ArrayLate.mul) (ArrayLate.one i) fun j _ => hf j
 
 theorem ArrayLate.sum {i : Fin m} {ι : Type*} (s : Finset ι) {f : ι → FlagArray m n b}
     (hf : ∀ j ∈ s, ArrayLate i (f j)) : ArrayLate i (∑ j ∈ s, f j) :=

@@ -1,29 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveReadAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveReadCases
 import Hilbert16.CleanRoom.Calculus.PositiveReadFixed
-import Hilbert16.CleanRoom.Calculus.PositiveReadFree
-import Hilbert16.CleanRoom.Calculus.PositiveReadFreeAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveReadValues
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveSubseqJoint
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The decay after a free derivative with the growth exponent fixed by the words
 
 The decay after a free derivative inside the contours along sequences (`insideFreeSequences_of_joint`) with the growth
@@ -32,7 +7,6 @@ of the symbol jets read at an exponent `G` fixed before the sequences: the leaf 
 bound of the words, at both bands of the two cases; the representatives are read as before.
 Source: `03-separation.tex:149–156,1409–1427`; `04-calculus.tex:494–537,575–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -114,36 +88,6 @@ theorem CoreConfiguration.exists_subseq_freeDecay_of_cases_withOn (c : CoreConfi
         _ hK weight hη'
     exact freeDecay_next_of_gapOn gaps hmem hj hjn weight (fun q => i (ψ q)) (fun q => z (ψ q))
       (fun q => fringe (ψ q)) (fun q => inside (ψ q)) (fun far' common => hψ.tendsto_atTop.eventually (targets far' common)) readyψ decB η hη
-
-
-theorem CoreConfiguration.exists_subseq_freeDecay_of_cases_with (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O)
-    {word : List (ComplexDerivativeSlot (n + k))} (hmem : word ∈ c.request'.derivatives) {sign : Bool}
-    {bnd j node : Fin m} (hj : bnd.val + 1 = j.val) (hjn : j ≤ node) {a : ℝ} (ha : 0 < a) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (usable : ∀ q, z q ∈ usablePacketBand (c.O.family.test (i q)) sign j)
-    (fringe : ∀ q, z q ∈ ((c.O.family.test (i q)).geometry.room sign bnd).fringe)
-    (target : ∀ q, ForwardTarget c.A far (i q) (z q))
-    (targets : ∀ far' : RateThreshold m, CommonFar c.A far' →
-      ∀ᶠ q in atTop, ForwardTarget c.A far' (i q) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (errO : ∀ᶠ q in atTop, (c.O.family.test (i q)).geometry.error.value (z q).re ≤ 1 / 10)
-    (repsJ : BandRepresentatives c Dc sign j i z) {G : ℝ} (hG : 0 ≤ G)
-    (growthJ : BandFiberGrowthWith c Dc G sign j j i z)
-    (repsB : BandRepresentatives c Dc sign bnd i z) (growthB : BandFiberGrowthWith c Dc G sign bnd bnd i z)
-    (source : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ((FreeLeafPlaced c Dc word node a sign j (fun q => i (ψ q)) (fun q => z (ψ q)) ∧
-        PrefixLeavesPlaced c Dc (wordBound c.request') (a + ((wordBound c.request' : ℝ) + 1) * G) sign j j
-          (fun q => i (ψ q)) (fun q => z (ψ q))) ∨
-      (FreeLeafPlaced c Dc word node a sign bnd (fun q => i (ψ q)) (fun q => z (ψ q)) ∧
-        PrefixLeavesPlaced c Dc (wordBound c.request') (a + ((wordBound c.request' : ℝ) + 1) * G) sign bnd bnd
-          (fun q => i (ψ q)) (fun q => z (ψ q))))) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ (weight η : ℝ), 0 < η → ∀ᶠ q in atTop,
-      Real.exp (weight * (c.O.family.test (i (ψ q))).path.referenceLog node (z (ψ q)).re) *
-        ‖((c.O.evaluation (i (ψ q))).raw sign ⟨j.castSucc, 0⟩).jet word (z (ψ q))‖ ≤ η :=
-  c.exists_subseq_freeDecay_of_cases_withOn Dc branches cover (gaps.on (fun _ _ => True)) hmem hj hjn ha i z usable fringe (fun _ => trivial) target targets ready errO repsJ hG growthJ repsB growthB source
 
 /-- Along a sequence of inside points of one side and a band at or before the node of the earliest free index of a
 word, ready at the levels `q`, along one subsequence the word jets of the zero-prefix raws of the response beat every
@@ -234,24 +178,6 @@ theorem CoreConfiguration.exists_subseq_inside_free_joint_withOn (c : CoreConfig
       exact offFringe q)
     exact ⟨fun q => ψ₀ (ψ q), hψ₀.comp hψ, small⟩
 
-
-theorem CoreConfiguration.exists_subseq_inside_free_joint_with (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G) {a : ℝ}
-    (source : JointFreeSourceAt c Dc far a (a + ((wordBound c.request' : ℝ) + 1) * G) Lf) (ha : 0 < a)
-    {word : List (ComplexDerivativeSlot (n + k))} (hmem : word ∈ c.request'.derivatives) {l : Fin k}
-    (earliest : EarliestFreeDerivative (F := F) word l) (sign : Bool) (j : Fin m) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (inside : ∀ q, j ≤ F.freeNode l ∧ InsidePoint c.O far (i q, sign, j) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (lead : ∀ q : ℕ, Lf ≤ familyLead c.A (i q) (z q)) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ (weight η : ℝ), 0 < η → ∀ᶠ q in atTop,
-      Real.exp (weight * (c.O.family.test (i (ψ q))).path.referenceLog (F.freeNode l) (z (ψ q)).re) *
-        ‖((c.O.evaluation (i (ψ q))).raw sign ⟨j.castSucc, 0⟩).jet word (z (ψ q))‖ ≤ η :=
-  c.exists_subseq_inside_free_joint_withOn Dc branches cover (gaps.on (fun _ _ => True)) (fun _ _ _ => trivial) reps hG growth source ha hmem earliest sign j i z inside ready lead
-
 /-- The decay after a free derivative inside the contours along sequences, from a joint source of placed leaves with
 the representatives, the growth at an exponent `G` at usable target points and the gaps of the response.
 Source: `04-calculus.tex:577–605`. -/
@@ -305,7 +231,6 @@ theorem CoreConfiguration.insideFreeSequences_of_subseq (c : CoreConfiguration D
   filter_upwards [Filter.eventually_all.2 hall] with q hq
   exact hq _ rfl
 
-
 /-- Use the placed joint leaves along each fixed band of the sequence. -/
 theorem CoreConfiguration.insideFreeSequences_of_joint_withOn (c : CoreConfiguration D continuation room words)
     (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m} (common : CommonFar c.A far)
@@ -317,21 +242,5 @@ theorem CoreConfiguration.insideFreeSequences_of_joint_withOn (c : CoreConfigura
     (source : JointFreeSourceAt c Dc far a (a + ((wordBound c.request' : ℝ) + 1) * G) Lf) (ha : 0 < a) :
     InsideFreeSequences c.request' c.O Lf :=
   c.insideFreeSequences_of_subseq common (fun _ hword _ => c.exists_subseq_inside_free_joint_withOn Dc branches cover gaps past reps hG growth source ha hword)
-
-
-theorem CoreConfiguration.insideFreeSequences_of_joint_with (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m} (common : CommonFar c.A far)
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G) {a : ℝ}
-    (source : JointFreeSourceAt c Dc far a (a + ((wordBound c.request' : ℝ) + 1) * G) Lf) (ha : 0 < a) :
-    InsideFreeSequences c.request' c.O Lf :=
-  c.insideFreeSequences_of_joint_withOn Dc branches common cover (gaps.on (fun _ _ => True)) (fun _ _ _ => trivial) reps hG growth source ha
-
-#print axioms JointFreeSourceAt
-#print axioms CoreConfiguration.exists_subseq_freeDecay_of_cases_with
-#print axioms CoreConfiguration.exists_subseq_inside_free_joint_with
-#print axioms CoreConfiguration.insideFreeSequences_of_joint_with
 
 end Hilbert16.CleanRoom

@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.TerminalEarlierCollarClock
 import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.Separation.Pending.UniformCollarClears
-import Hilbert16.Separation.Pending.UniformEarlierCollarPlacement
-import Hilbert16.Separation.Pending.UniformGoodsUnderSides
-import Hilbert16.Separation.Pending.UniformLogSensitivity
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Placement on the next working window
 Source: `03-separation.tex:91–112,1065–1116,1243–1256,1378–1380`.
 -/
@@ -238,7 +221,5 @@ theorem earlier_collar_placement_atWorkingCut {D : PacketData C} {p : Fin m} {el
     exact ⟨⟨hstartG, hdomL, hdomU⟩, hfrL, hbelow.le⟩
   · rw [hre]
     simpa [hv] using habove
-
-#print axioms earlier_collar_placement_atWorkingCut
 
 end Hilbert16.CleanRoom

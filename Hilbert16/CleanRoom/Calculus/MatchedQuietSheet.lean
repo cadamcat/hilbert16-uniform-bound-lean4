@@ -1,38 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
+import Hilbert16.CleanRoom.Calculus.AtlasPayments
 import Hilbert16.CleanRoom.Calculus.EnteringJointColumnPayments
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PaidBounds
 import Hilbert16.CleanRoom.Calculus.QuietSheetColumn
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.RootAtlasPayments
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedLabelGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAtlas
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.Retest.PrefixSupport
 /-! # The common old reply at a matched safe column
 
 A safe column of the selected old reply bounds the old member,
@@ -42,7 +11,6 @@ Source: `03-separation.tex:149–205`;
 `04-calculus.tex:101–127,223–241,905–977,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -129,7 +97,5 @@ theorem quietSheet_of_matched_column (J : OwnEstimates W A L)
     intro bound
     rw [← input] at bound ⊢
     exact (symbols p r im ν hsrc at' label bound).mono le_rfl (limit K le_rfl) le_rfl
-
-#print axioms quietSheet_of_matched_column
 
 end Hilbert16.CleanRoom.Series

@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.ScalarSubdivision.SignedClock
-import Hilbert16.ScalarSubdivision.SignedShear
 import Hilbert16.TerminalModels.AnnulusMasterFamily
+import Hilbert16.ScalarSubdivision.ResonantWeighting
 /-! # Relative clock and relative state charts on a subregion
 
 On an open definable part of a piece where the clock exceeds a definable
@@ -58,8 +48,6 @@ variable (P : ScalarIdentityPiece A) (U : Set (Space (a + 2))) (hU : U ⊆ P.reg
     (hdef : GloballySubanalytic U) (c : Space a → ℝ) (hc : GloballySubanalyticOn univ c)
     (hpos : ∀ x ∈ U, c (fun i => x (Fin.castAdd 2 i)) < (P.coordinate x).1)
 
-theorem relClockPiece_region : (relClockPiece P U hU hopen hdef c hc hpos).region = U := rfl
-
 theorem relClockPiece_coordinate (x : Space (a + 2)) :
     (relClockPiece P U hU hopen hdef c hc hpos).coordinate x =
       ((P.coordinate x).1 - c (fun i => x (Fin.castAdd 2 i)), (P.coordinate x).2) := by
@@ -97,8 +85,6 @@ variable (P : ScalarIdentityPiece A) (U : Set (Space (a + 2))) (hU : U ⊆ P.reg
     (hdef : GloballySubanalytic U) (c : Space a → ℝ) (hc : GloballySubanalyticOn univ c)
     (hpos : ∀ x ∈ U, c (fun i => x (Fin.castAdd 2 i)) < (P.coordinate x).2)
 
-theorem relStatePiece_region : (relStatePiece P U hU hopen hdef c hc hpos).region = U := rfl
-
 theorem relStatePiece_coordinate (x : Space (a + 2)) :
     (relStatePiece P U hU hopen hdef c hc hpos).coordinate x =
       ((P.coordinate x).1, (P.coordinate x).2 - c (fun i => x (Fin.castAdd 2 i))) := by
@@ -135,8 +121,5 @@ theorem relStatePiece_hasLiteralChartAtlas (P : ScalarIdentityPiece A)
     (relStatePiece P U hU hopen hdef c hc hpos).HasLiteralChartAtlas :=
   hatlas.of_state_affine hU c 1
     (fun x _ => by rw [relStatePiece_coordinate P U hU hopen hdef c hc hpos x, div_one])
-
-#print axioms relClockPiece_scalar
-#print axioms relStatePiece_scalar
 
 end Hilbert16.TerminalModels

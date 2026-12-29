@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialDependentLogFloors
 import Hilbert16.FlagPaths.TowerCompare
 /-! # A lower bound from a dependent node to its free successor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -59,7 +56,5 @@ theorem initialDependentFree_log_floor_exists
   change target ≤ (∑ l, c l * Real.exp (P.referenceLog l u)) +
     P.referenceBackground u i - P.referenceLog j u
   linarith only [value, freeBound]
-
-#print axioms initialDependentFree_log_floor_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

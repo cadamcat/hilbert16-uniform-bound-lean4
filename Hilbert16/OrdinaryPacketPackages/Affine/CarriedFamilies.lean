@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
 /-! # Carried families under an affine change of the ordinary inputs
 
 The free path, the angular rooms and the backgrounds of a carried family stay. Its ordinary inputs and their
 Taylor controls are changed by one fixed affine map.
 Source: `04-calculus.tex:34–77,185–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -59,7 +47,5 @@ theorem FamilyCarrier.Carries.push {V : FamilyCarrier C} {c : Space n} {L : Spac
       rfl
   obtain ⟨inside, equal⟩ := h.references i t past
   exact ⟨input ▸ inside, equal.trans (congrArg V.background input)⟩
-
-#print axioms FamilyCarrier.Carries.push
 
 end Hilbert16.Blueprint

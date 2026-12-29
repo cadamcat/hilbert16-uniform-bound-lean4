@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.ReflectedUniformBoxes
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScalarStateJets
-import Hilbert16.ScalarSubdivision.StateReflection
 /-! # Actual scalar coordinate domains and jets under state reflection -/
 
 noncomputable section
@@ -76,10 +69,5 @@ theorem scalarCoordinateDomain_reflection (P : ScalarIdentityPiece A)
     change stateReflection (P.coordinate (Fin.append (Fin.init q) (planeCoordinates z))) = _
     rw [heq]
     simp only [stateReflection, neg_neg]
-
-#print axioms scalarStateJet_reflection
-#print axioms scalarStateJet_reflection_abs
-#print axioms scalarJetSum_reflection
-#print axioms scalarCoordinateDomain_reflection
 
 end Hilbert16.ScalarSubdivision

@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.CleanedTransitionOn
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
+import Hilbert16.CleanRoom.Calculus.CleanedTransitionOn
 /-! # The angle of a deleted child at a sheet trial
 
 Use the original differentiated transition at the sheet point. The
@@ -24,7 +9,6 @@ band. The number of additional words can affect the far threshold
 and the constant. The exponential cost depends only on the transition.
 Source: `03-separation.tex:132–147`, `04-calculus.tex:407–432,494–537,839–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -121,8 +105,5 @@ theorem cleanedStepAtTrial (B : DifferentiatedPacketBounds A E)
     (terms := terms) eval (mem_singleton _) ((E i).raw_lift _ _ _) ((E i).logarithm_lift _ _ _)
     (fun a _ => raw_nextLift (E i) _ _ _ a) fringe.1 (fun w hw =>
       estimates i _ ⟨fringe, target.1, ready⟩ ⟨initial, rfl, owned, clear, high, target.2.1⟩ w (words w hw) hw)
-
-#print axioms deletionCap_pos
-#print axioms cleanedStepAtTrial
 
 end Hilbert16.CleanRoom.Series

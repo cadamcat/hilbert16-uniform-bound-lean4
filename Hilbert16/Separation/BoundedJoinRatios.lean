@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GapDynamics
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.JoinRatios
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
 import Hilbert16.Separation.TargetComparisons
+import Hilbert16.Separation.GapDynamics
 /-!
 Selected-join sources in the bounded-slope regimes. A target with bounded
 slope confines a backward source to a window on which the outer gap speed and
@@ -1461,7 +1443,3 @@ theorem exists_bounded_slope_ratio_join_of_window (G : CoupledFamily A E p ell)
   exact join_source_ratio_core B ht hmech hz hnz herrz herrBz hfp6 htp hΔZ hΦ0 hcond₁ hcond₂
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.gap_sub_log_speed_window
-#print axioms Hilbert16.Separation.exists_bounded_central_slope_ratio_join_of_window
-#print axioms Hilbert16.Separation.exists_bounded_slope_ratio_join_of_window

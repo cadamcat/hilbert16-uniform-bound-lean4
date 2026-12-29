@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
 import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
 /-!
 # Polynomial real rates and affine join bounds

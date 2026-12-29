@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 /-!
 # Joint lifted graph functions
 
@@ -70,15 +66,6 @@ structure LocalLiftedVectorInclusion (G H : LiftedVectorFunction Tag d q) where
       IsOpen W ∧ y ∈ W ∧ W ⊆ G.domain r ∧ W ⊆ H.domain s ∧
       H.tag s = G.tag r ∧ Set.EqOn (G.value r) (H.value s) W
 
-/-- Joint graph identity supplies every scalar independent germ. -/
-theorem LocalLiftedVectorInclusion.coordinate {G H : LiftedVectorFunction Tag d q}
-    (I : LocalLiftedVectorInclusion G H) (i : Fin q) :
-    LocalLiftedInclusion (G.coordinate i) (H.coordinate i) := {
-  represented := by
-    intro r y hy
-    obtain ⟨W, s, hW, hyp, hG, hH, htag, heq⟩ := I.represented r y hy
-    exact ⟨W, s, hW, hyp, hG, hH, htag, fun _ hz => congrFun (heq hz) i⟩ }
-
 /-- The comparison transports a joint representative and its actual
 germ, before any derivative, path or graph substitution. -/
 theorem LocalLiftedVectorInclusion.sample {G H : LiftedVectorFunction Tag d q}
@@ -90,11 +77,5 @@ theorem LocalLiftedVectorInclusion.sample {G H : LiftedVectorFunction Tag d q}
   refine ⟨⟨s, hdomain hy, htag.trans r.same_lift⟩, heq hy, ?_⟩
   filter_upwards [hW.mem_nhds hy] with z hz
   exact heq hz
-
-#print axioms LiftedVectorFunction.coordinate
-#print axioms VectorRepresentativeAt.coordinate
-#print axioms VectorRepresentativeAt.coordinate_value
-#print axioms LocalLiftedVectorInclusion.coordinate
-#print axioms LocalLiftedVectorInclusion.sample
 
 end Hilbert16.Blueprint

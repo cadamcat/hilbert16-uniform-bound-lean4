@@ -1,41 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.SeededPayloadGrowthContinuation
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.PayloadAnchorLaws
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadFromSeededFamily
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
-import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.PayloadControlPlanFit
-import Hilbert16.FramePolynomial.Plan
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.Histories
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.PayloadReady
+import Hilbert16.ChartRoomContinuation.SeededPayloadGrowthContinuation
 /-! # Complete histories on a supplied framed polynomial family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -157,7 +128,5 @@ theorem framePolyPayload_growthHistories_of_seededFamily
       lift_agrees.trans ((lifts ()).trans (stateLifts i))⟩
   choose history spec using member
   exact ⟨V, history, growth, spec⟩
-
-#print axioms framePolyPayload_growthHistories_of_seededFamily
 
 end Hilbert16.FramePolynomial

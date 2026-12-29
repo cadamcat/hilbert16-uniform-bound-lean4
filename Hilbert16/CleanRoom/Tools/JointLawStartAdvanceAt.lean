@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Starting a family at prescribed cuts before the ready columns of a threshold
 
 A family in the angular rooms starts again at prescribed later cuts on the same paths, with its angular parameters, its
@@ -20,7 +8,6 @@ family is a start advance of the original one, so a response of the restarted fa
 original one.
 Source: `03-separation.tex:91–112,142–147`; `04-calculus.tex:34–77,95–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -82,7 +69,5 @@ theorem exists_flagStartAdvance {N : ℕ} (A : ControlledPacketTests F b R ι) (
   rw [(B.tests i).start]
   change s i + R.backstep - R.backstep = s i
   ring
-
-#print axioms exists_flagStartAdvance
 
 end Hilbert16.CleanRoom.JointGrowth

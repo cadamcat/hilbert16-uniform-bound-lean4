@@ -1,36 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
 import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLeadingDivision
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
 /-! # The width of a visible lower scalar tending to zero -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -112,8 +84,5 @@ theorem scheduled_center_ratio (s w h : ℕ → ℝ) (q : ℕ) (positive : 0 < q
   obtain ⟨c, _, t, strict, tends⟩ := (isCompact_closedBall (0 : ℝ) (max 1 M)).tendsto_subseq
     (fun a => late (skip a) (Nat.le_add_left _ _))
   exact ⟨skip ∘ t, c, grows.comp strict, tends⟩
-
-#print axioms scheduled_center_unit
-#print axioms scheduled_center_ratio
 
 end Hilbert16.CleanRoom.Route

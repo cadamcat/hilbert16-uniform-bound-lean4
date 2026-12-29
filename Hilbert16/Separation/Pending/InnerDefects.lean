@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.InnerBackgroundDecay
-import Hilbert16.Separation.InnerCollarDefects
-import Hilbert16.Separation.InnerProxyData
 import Hilbert16.Separation.Pending.InnerFullGlue
-import Hilbert16.Separation.Pending.InnerLateralGlue
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.InnerCollarDefects
 /-!
 # Defects of the level-`q` gluing
 
@@ -155,5 +137,3 @@ theorem exists_inner_defect_decay (G : CoupledFamily A E p ell) (I : InnerProxyI
         (hproduct hgapLog)).trans_eq hfinal).trans hmono⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inner_defect_decay

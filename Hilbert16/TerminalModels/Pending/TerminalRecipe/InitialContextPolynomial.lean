@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalAtlas.InitialChartField
-import Hilbert16.TerminalAtlas.InitialChartFieldOf
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstantConstruction
+import Hilbert16.TerminalAtlas.InitialChartFieldOf
 /-! # The literal initial chart as a constant polynomial -/
 
 noncomputable section

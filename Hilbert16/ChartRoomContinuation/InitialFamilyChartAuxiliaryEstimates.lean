@@ -1,38 +1,18 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
 import Hilbert16.ChartRoomContinuation.InitialChartBandGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalCoordinates
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialExceptionalLargeSpeed
-import Hilbert16.ChartRoomContinuation.InitialFamilyMixedGapModulus
-import Hilbert16.ChartRoomContinuation.InitialFamilyRealColumn
-import Hilbert16.ChartRoomContinuation.InitialFamilyRealDivergence
 import Hilbert16.ChartRoomContinuation.InitialIndividualExceptionalFromColumns
-import Hilbert16.ChartRoomContinuation.InitialPathEstimatesFromVertical
-import Hilbert16.ChartRoomContinuation.InitialSampleBackgroundBounds
+import Hilbert16.ChartRoomContinuation.InitialVerticalControls
 import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
 import Hilbert16.ChartRoomContinuation.InitialSelectedChartJetColumn
-import Hilbert16.ChartRoomContinuation.InitialVerticalBackgrounds
-import Hilbert16.ChartRoomContinuation.InitialVerticalControls
-import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartCap
+import Hilbert16.ChartRoomContinuation.InitialFamilyMixedGapModulus
+import Hilbert16.ChartRoomContinuation.InitialPathEstimatesFromVertical
+import Hilbert16.ChartRoomContinuation.InitialExceptionalLargeSpeed
+import Hilbert16.ChartRoomContinuation.InitialFamilyRealDivergence
 /-! # Uniform path estimates on the selected forward chart ranges -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -237,7 +217,5 @@ theorem initialFamily_selected_chart_auxiliary_estimates_exists
     linarith only [ω.nonnegative u]
   · exact fun j u hu => logLe.trans ((le_max_right _ _).trans ((realData u hu).node j).1)
   · exact fun j l u hu jl => logLe.trans ((le_max_right _ _).trans ((realData u hu).gap j l jl).1)
-
-#print axioms initialFamily_selected_chart_auxiliary_estimates_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

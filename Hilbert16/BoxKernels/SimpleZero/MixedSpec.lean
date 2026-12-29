@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Damped mixed specs of a linearized zero-exponent simple-root box
 

@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.RealBackstep
 /-! # Two tests on one free path at one column
 
 Two tests on the same free path whose real backgrounds are those of one chart along their real inputs, and whose ordinary
@@ -13,7 +8,6 @@ real references have the same jets at a column, have real backgrounds with the s
 and the rates at the column read the values and the first derivatives of the backgrounds only, so they agree as well.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–57,663–709,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -137,8 +131,5 @@ theorem referenceBackground_jets_eq (C : PacketCore Tag F n b) (T : PacketTest F
     · simp only [packetRealSourcePath, Fin.append_right, free]
   exact (realJet_comp_eq (g := fun x : Space (n + k) => (C.realBackgroundFunction x l : ℂ))
     curveU.contDiffAt curveT.contDiffAt outer coordinates a ha).symm
-
-#print axioms FreePath.log_rate_eq_at
-#print axioms referenceBackground_jets_eq
 
 end Hilbert16.CleanRoom.JointGrowth

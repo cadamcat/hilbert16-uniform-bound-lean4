@@ -1,96 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
-import Hilbert16.CleanRoom.Calculus.DerivativeListItems
 import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RetainedTailHeld
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundReachable
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundTail
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.PrefixTail
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.Pending.TailZero
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
+import Hilbert16.CleanRoom.Calculus.DerivativeListItems
 /-! # The retained owning symbols read the items of a list, whatever the room
 
 The demands of the tails of the calculus read the labels, the uses, the transitions, the normalizations and the named
@@ -104,7 +13,6 @@ Two choices of the construction are named premises here: the root estimates chos
 the graft of its series reads the items of a list (`graftedDependent_listItemsRead`).
 Source: `03-separation.tex:91–112,1107–1116`; `04-calculus.tex:34–77,141–158,245–313,315–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -862,10 +770,5 @@ theorem retainedKeptPrepare_listItems (C : PacketCore Tag F n b) (D : PacketData
         (retainedSymbols_derivativeTailHeld C D slot)).evaluationMap.prepare R') :=
   rootPrepare_listItems hm (derivativeFringeTail_listItemsRead C D hm (retainedSymbols C D) slot hsource
     fun q => retainedSymbols_listItemsRead C D dependent q slot) h
-
-#print axioms derivativeFringeTail_listItemsRead
-#print axioms retainedKeptPrepare_listItems
-#print axioms Hilbert16.RetestCompatibility.DerivativePassive.retainedSymbols_listItemsRead
-#print axioms Hilbert16.RetestCompatibility.DerivativePassive.graftedDependent_listItemsRead
 
 end Hilbert16.CleanRoom.JointGrowth

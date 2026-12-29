@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoherentBandAtlas
 /-! # The old sheet determinations of a band atlas -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -36,7 +28,5 @@ theorem coherentBandAtlas_sheetAt (agree : ∀ i j, mark i = mark j →
       S.graph =ᶠ[𝓝 y] (coherentBandAtlas sheets mark agree).value i := by
   let S : TestedSheet P sign band y := { sheets i with contains := hy }
   exact ⟨S, primitive i, first i, Filter.EventuallyEq.rfl⟩
-
-#print axioms coherentBandAtlas_sheetAt
 
 end Hilbert16.CleanRoom

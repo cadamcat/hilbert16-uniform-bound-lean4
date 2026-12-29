@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientMonomialIdentity
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedZeroPatterns
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.CoefficientMonomialIdentity
 /-! # Nonzero ordinary amplitudes of prepared coefficient monomials -/
 
 noncomputable section
@@ -47,7 +39,5 @@ theorem preparedCoefficientAmplitude_nonzero (R : ScaledRationalScalarData P M q
   have hside : Q.side ≠ 0 := by rcases Q.sideSign with h | h <;> rw [h] <;> norm_num
   exact div_ne_zero (div_ne_zero (mul_ne_zero hside (mul_ne_zero (hc _ hLdata) (hc _ hNdata)))
     (hc _ hDdata)) (hc _ hTdata)
-
-#print axioms preparedCoefficientAmplitude_nonzero
 
 end Hilbert16.ScalarSubdivision

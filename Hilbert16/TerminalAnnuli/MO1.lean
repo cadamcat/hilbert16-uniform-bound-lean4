@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.GenOLetter
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MG1
 import Hilbert16.TerminalAnnuli.MG3
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
+import Hilbert16.TerminalAnnuli.LayerMargins
 /-!
 # Mixed-trimmed one-rate letters: tie expressions
 

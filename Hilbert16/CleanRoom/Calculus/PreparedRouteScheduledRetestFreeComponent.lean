@@ -1,23 +1,7 @@
 import Mathlib.Topology.Connected.LocallyConnected
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StartComparison
 /-! # Continuation of the paired readings on the common free domain -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -149,9 +133,5 @@ theorem correctionRoom_of_component {sub : ℕ → ℕ} {compare : Fin (E.d + 1)
   exact fun x hx hV => p.atPoint_on_preconnected_of_germ
     (product_preconnected (convex_ball D.b r).isPreconnected connected)
     ⟨near, initial⟩ target original germ x ⟨hx, hV⟩
-
-#print axioms atPoint_on_preconnected_of_germ
-#print axioms SameStage.atPoint_near_anchors
-#print axioms correctionRoom_of_component
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

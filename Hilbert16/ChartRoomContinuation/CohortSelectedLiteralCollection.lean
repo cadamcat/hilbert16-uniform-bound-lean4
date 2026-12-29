@@ -1,45 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.ChartRoomContinuation.CohortSelectedLiteralAtoms
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicMapPreparationSources
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # Simultaneous selection of cohort atoms and their raw recipes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -142,7 +110,5 @@ theorem exists_selectedCohortAtoms_with_recipes (sources : AtomicFrameCohortConc
         Or.inr ⟨Z, rfl, source⟩, recipe⟩
   choose Y receipt source recipe using chooseAtom
   exact ⟨Y, fun i => ⟨receipt i, source i⟩, recipe⟩
-
-#print axioms exists_selectedCohortAtoms_with_recipes
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

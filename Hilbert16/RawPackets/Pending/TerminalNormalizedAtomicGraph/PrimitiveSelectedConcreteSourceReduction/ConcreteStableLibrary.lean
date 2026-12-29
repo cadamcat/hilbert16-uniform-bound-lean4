@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.StableRoom.Kernel
+import Hilbert16.TerminalAtlas.PrimaryClock.Pending.CompatibleRoom
 import Hilbert16.OneRateStable.Package
 import Hilbert16.RawPackets.OneRateLibraryConcretePlanSources
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.PrimitiveLibrarySourceRetention
-import Hilbert16.TerminalAtlas.PrimaryClock.Pending.CompatibleRoom
-import Hilbert16.TerminalAtlas.PrimaryClock.StableSourceData
 /-! # Stable libraries with the original concrete plan retained
 
 The same early input fraction precedes every stable specification. Each
@@ -25,7 +10,6 @@ Source: 07-regular.tex:41–45,205–219,305–332,398–416;
 10-terminal.tex:973–1029; 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
@@ -60,20 +44,6 @@ theorem stable_library_family_explicit_with_forwardPlanSources :
         mul_le_mul_of_nonneg_left hmin hk
     _ ≤ B.inputRadius := hBi
 
-theorem stable_library_family_explicit_with_concretePlanSources :
-    ∃ κ : StableRoomData → ℝ, (∀ D, 0 < κ D) ∧
-      ∀ S : StableSpec, ∃ N : StableFormalNormalization S, ∃ B : StableLibrarySize N,
-        κ (stableRoomData S) * S.stateRadius ≤ B.inputRadius ∧
-        ∀ (a : ℕ) (K : ScalarKernel a) (C : StableCertificate K S),
-          B.Compatible C → ∃ L : EveryColumnPrimitiveLibrary (.stable S C),
-            PrimitiveLibraryConcretePlanSources L.library := by
-  obtain ⟨κ, hκ, h⟩ := stable_library_family_explicit_with_forwardPlanSources
-  refine ⟨κ, hκ, fun S => ?_⟩
-  obtain ⟨N, B, bound, hB⟩ := h S
-  refine ⟨N, B, bound, fun a K C compatible => ?_⟩
-  obtain ⟨L, forward⟩ := hB a K C compatible
-  exact ⟨L, forward.concretePlans⟩
-
 /-- The residual field's numerical room and its selected library keep the
 concrete plan. The cohort record is the same library, projected afterwards.
 Source: 07-regular.tex:41–45,305–332; 04-calculus.tex:95–158. -/
@@ -85,13 +55,5 @@ theorem stable_residual_source_with_forwardPlanSources
   let M := Classical.choice (Hilbert16.TerminalAtlas.PrimaryClock.compatibleRoom_exists B)
   obtain ⟨L, hL⟩ := hlib _ M.room.kernel M.room.certificate M.compatible
   exact ⟨⟨M.room, L.library, hL.forwardCohorts.cohortSources⟩, hL⟩
-
-theorem stable_residual_source_with_concretePlanSources
-    {S : StableSpec} {η : Space S.ordinaryDimension} (b : StableResidualField S η) :
-    ∃ Q : StableResidualSource b, PrimitiveLibraryConcretePlanSources Q.library := by
-  obtain ⟨Q, forward⟩ := stable_residual_source_with_forwardPlanSources b
-  exact ⟨Q, forward.concretePlans⟩
-
-#print axioms stable_residual_source_with_forwardPlanSources
 
 end Hilbert16.RawPackets

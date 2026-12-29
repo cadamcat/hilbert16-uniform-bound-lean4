@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleEquation
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleEquation
 /-! # The vanishing of the scalar equation at a marked solve -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,7 +78,5 @@ theorem ScheduledPreparedChain.suffix_equation (H : ScheduledPreparedChain sourc
       (AnchoredPacketMap.identity _ H.endpoint.anchors).toRealPacketMap ?_
     rintro _ ⟨_, _, _, eq⟩
     contradiction
-
-#print axioms ScheduledPreparedChain.suffix_equation
 
 end Hilbert16.CleanRoom

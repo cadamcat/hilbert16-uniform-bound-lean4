@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.InterpolatedContinuedMarks
-import Hilbert16.ChartRoomContinuation.InterpolatedMemberChartRange
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # Flag evaluations at a common continued chart mark -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -103,7 +85,5 @@ theorem chartFrame_flagEvaluation_of_continuedMark (Q : ChartFramePacket A word 
         (funext (rooms.1 sign j z hz)) l).symm
     obtain ⟨r, hr⟩ := (logarithm sign j l).sample_representative hz
     exact (hr []).trans (value r)
-
-#print axioms chartFrame_flagEvaluation_of_continuedMark
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

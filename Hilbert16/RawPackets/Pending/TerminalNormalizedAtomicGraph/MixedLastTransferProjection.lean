@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallRegimes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCalls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphPullback
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelRewritingValueGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastPullbackGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastPullbackRegimes
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Literal endpoint and middle coordinates in the full transfer graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -62,12 +38,6 @@ theorem mixedLastTransferGraph_inner (swapped : Bool) (Rfirst Rlast : KernelJetR
     mixedLastPullbackGraph,terminalImplicitGraphPullback_inner,
     mixedLastArgumentSlots_actual C V swapped Rfirst hzero hx hcut]
   rfl
-
-theorem mixedLastTransferCalls_sources (Rfirst Rlast : KernelJetRewriting K words)
-    (old : ∀ j, PrimitiveLibraryChartCohortSources (mixedLastArgumentCalls C V Rfirst j).primitive.library)
-    (inner : ∀ j, PrimitiveLibraryChartCohortSources (Rlast.call j).primitive.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (mixedLastTransferCalls C V Rfirst Rlast j).primitive.library :=
-  mixedLastPullbackCalls_sources C V Rfirst Rlast old inner
 
 theorem mixedLastTransferCalls_regimes (swapped : Bool) (Rfirst Rlast : KernelJetRewriting K words)
     (hzero : [] ∈ words) (point : ℕ → Space a)

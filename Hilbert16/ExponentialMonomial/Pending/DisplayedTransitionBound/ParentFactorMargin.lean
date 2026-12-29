@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SelectedBackgroundChildGrowth
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TermComplexity
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
 /-! # Shared growth margins for all factors of one parent term -/
 
 noncomputable section
@@ -75,7 +62,5 @@ theorem displayedParentFactorChildren_fringe_growth
   exact hbound idx t.sign t.band hnext f.1 (Fin.snoc f.2 a)
     (displayedDeepFactorChild_fringe C γ scaleCoeff scaleRep h_src A E B t ht f
       (mem_termFactors hτ hf) ha) word hw z hz hB hReady
-
-#print axioms displayedParentFactorChildren_fringe_growth
 
 end Hilbert16.ExponentialMonomial

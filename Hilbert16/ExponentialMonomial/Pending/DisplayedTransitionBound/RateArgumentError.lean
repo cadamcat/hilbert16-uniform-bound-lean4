@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.BackgroundIncrementValue
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepExpansionSupport
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepSeriesRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PolynomialArgumentError
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveRoomExponent
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateArgumentOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateArgumentValues
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.AmbientRateTranslation
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PolynomialArgumentError
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepSeriesRoom
 /-! # The triangular argument error is the sum of later rate errors -/
 
 noncomputable section

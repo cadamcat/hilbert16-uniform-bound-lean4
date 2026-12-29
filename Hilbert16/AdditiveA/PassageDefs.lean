@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Principal form of the complex damped additive equation
 

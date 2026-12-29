@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 /-! # A nonzero differential has a nonzero coordinate jet -/
 

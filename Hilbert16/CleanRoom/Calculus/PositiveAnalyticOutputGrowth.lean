@@ -1,26 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceFamilies
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.Retest.PrefixSupport
 /-! # Growth of the output raws on the weakened family
 
 For each requested pair, a threshold and a constant at which the output's raw of that pair grows on
@@ -31,7 +10,6 @@ the output reads only the members' labels which they cover. The pairs are finite
 threshold and one constant serve all.
 Source: `03-separation.tex:149–172`, `04-calculus.tex:59–71,101–109,288–306,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -412,11 +390,5 @@ theorem output_side_growth
   hP _ (mem_requestedPairs_of_mainDemand hd) sign j α rfl i word hw z hz hd
 
 end Fields
-
-#print axioms rawGrowthAt_exists
-#print axioms sideGrowthAt_exists
-#print axioms output_growth_exists
-#print axioms output_raw_growth
-#print axioms output_side_growth
 
 end Hilbert16.CleanRoom.PositiveAnalytic

@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
 import Hilbert16.CleanRoom.Operations
 import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The real formula value of an analytic step -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PacketFormula
@@ -54,7 +40,5 @@ theorem analyticStep_value_and_positive
   apply Complex.ext
   · rw [Complex.ofReal_re]
   · rw [Complex.ofReal_im, realValue]
-
-#print axioms analyticStep_value_and_positive
 
 end Hilbert16.CleanRoom.PacketFormula

@@ -1,32 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Normed.Operator.Mul
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.BandApproxAdd
 import Hilbert16.OwningSymbols.Pending.BandApproxCongr
 import Hilbert16.OwningSymbols.Pending.BandApproxMul
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.AmbientJetBounds
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-!
 # Finite geometric solution of a band linear equation
 
@@ -104,10 +81,6 @@ private theorem emptyThreshold_family : FamilyThreshold A emptyThreshold := by
   intro e he
   simp [emptyThreshold] at he
 
-private theorem emptyThreshold_ready {P : FreePath F} {u : ℝ} : emptyThreshold.Ready P u := by
-  intro e he
-  simp [emptyThreshold] at he
-
 private def repConst {d : ℕ} (κ : ℂ) (t : Tag) (x : ComplexSpace d) :
     RepresentativeAt (liftedConstant Tag d κ) t x where
   representative := t
@@ -156,12 +129,6 @@ private def pairFold (s₁ s₂ : TailSeries C D i hi) (sign : Bool) (ps : List 
 private theorem pairFold_nil (s₁ s₂ : TailSeries C D i hi) (sign : Bool) :
     pairFold s₁ s₂ sign [] = liftedConstant Tag (n + k) 0 := by
   simp [pairFold]
-
-private theorem pairFold_cons (s₁ s₂ : TailSeries C D i hi) (sign : Bool) (q : ℝ × ℝ)
-    (ps : List (ℝ × ℝ)) :
-    pairFold s₁ s₂ sign (q :: ps) =
-      liftedAdd (pairLift s₁ s₂ sign q) (pairFold s₁ s₂ sign ps) := by
-  simp [pairFold, List.map_cons, List.foldr_cons]
 
 private theorem mul_coef_fn (s₁ s₂ : TailSeries C D i hi)
     (control : s₁.ProductControl s₂) (a : ℝ) (sign : Bool) :
@@ -269,14 +236,6 @@ private theorem bandWeight_zero {sign : Bool} {lift : Tag} {x : ComplexSpace (n 
   funext t
   unfold bandWeight
   rw [Complex.ofReal_zero, neg_zero, zero_mul, Complex.exp_zero]
-
-private theorem representative_value_eventuallyEq {d : ℕ} (g : LiftedFunction Tag d)
-    {lift : Tag} {x : ComplexSpace d} (r s : RepresentativeAt g lift x) :
-    g.value r.representative =ᶠ[nhds x] g.value s.representative := by
-  filter_upwards [(g.domain_open r.representative).mem_nhds r.contains,
-    (g.domain_open s.representative).mem_nhds s.contains] with y hyr hys
-  exact g.overlap r.representative s.representative
-    (r.same_lift.trans s.same_lift.symm) ⟨hyr, hys⟩
 
 private theorem bandApprox_loss_mono {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
     {s : TailSeries C D i hi} {N N' : ℕ} {η η' c c' : ℝ}
@@ -412,38 +371,6 @@ private theorem neumann_algebra {X b a r : ℂ} (P : ℕ) (h : X - b * X = a + r
       _ = b ^ P * (X - a) + ∑ n ∈ Finset.range P, b ^ n * r := by ring
       _ = b ^ P * (b * X + r) + ∑ n ∈ Finset.range P, b ^ n * r := by rw [h1]
       _ = b ^ (P + 1) * X + (∑ n ∈ Finset.range P, b ^ n * r + b ^ P * r) := by ring
-
-private theorem support_mul_comm (x y : TailSeries C D i hi)
-    (control : x.ProductControl y) (reverse : y.ProductControl x) :
-    (x.mul y control).support = (y.mul x reverse).support := by
-  ext a
-  simp only [TailSeries.mul, Set.mem_image2]
-  constructor
-  · rintro ⟨a₁, h₁, a₂, h₂, rfl⟩
-    exact ⟨a₂, h₂, a₁, h₁, add_comm _ _⟩
-  · rintro ⟨a₁, h₁, a₂, h₂, rfl⟩
-    exact ⟨a₂, h₂, a₁, h₁, add_comm _ _⟩
-
-private theorem CoefAgree.refl (s : TailSeries C D i hi) (c : ℝ) : s.CoefAgree s c :=
-  ⟨fun _ _ => Iff.rfl, fun _ _ _ _ _ _ =>
-    ⟨fun r => ⟨r, EventuallyEq.rfl⟩, fun r => ⟨r, EventuallyEq.rfl⟩⟩⟩
-
-private theorem CoefAgree.trans {s s' s'' : TailSeries C D i hi} {c : ℝ}
-    (h₁ : s.CoefAgree s' c) (h₂ : s'.CoefAgree s'' c) : s.CoefAgree s'' c := by
-  refine ⟨?_, ?_⟩
-  · intro a ha
-    exact (h₂.1 a ha).trans (h₁.1 a ha)
-  · intro a ha hlt sign t x
-    have ha' : a ∈ s'.support := (h₁.1 a hlt).2 ha
-    refine ⟨?_, ?_⟩
-    · intro r
-      obtain ⟨r', hg⟩ := (h₁.2 a ha hlt sign t x).1 r
-      obtain ⟨r'', hg'⟩ := (h₂.2 a ha' hlt sign t x).1 r'
-      exact ⟨r'', hg'.trans hg⟩
-    · intro r''
-      obtain ⟨r', hg⟩ := (h₂.2 a ha' hlt sign t x).2 r''
-      obtain ⟨r, hg'⟩ := (h₁.2 a ha hlt sign t x).2 r'
-      exact ⟨r, hg.trans hg'⟩
 
 private theorem listSum_coef_fn (xs : List (TailSeries C D i hi)) (a : ℝ) (sign : Bool) :
     ((TailSeries.listSum C D i hi xs).coef a).fn sign =

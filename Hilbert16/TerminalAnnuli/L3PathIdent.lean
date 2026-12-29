@@ -1,10 +1,6 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.L3PathCalc
 import Hilbert16.TerminalAnnuli.L3SlowStraight
+import Hilbert16.TerminalAnnuli.L3PathCalc
 import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # The straightened state along actual logarithmic paths
 
@@ -81,8 +77,5 @@ theorem straight_state_hasDerivAt {U : Set (ComplexSpace (k + s))} (o : Space k)
   simp only [Complex.real_smul, mul_zero, sub_zero]
   field_simp
   ring
-
-#print axioms straight_path_derivs
-#print axioms straight_state_hasDerivAt
 
 end Hilbert16.TerminalAnnuli

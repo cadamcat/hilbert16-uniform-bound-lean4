@@ -1,47 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.NativePreparedSolvedAnswerAssembly
 import Hilbert16.CleanRoom.Calculus.PreparedCentralWorkingBuilder
-import Hilbert16.CleanRoom.Calculus.PreparedFittedInitial
-import Hilbert16.CleanRoom.Calculus.PreparedFittedSolvedAnswer
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledInitialCapped
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedInitialFitted
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
 /-! # The initial fitted solve with scheduled derivative words -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -57,50 +23,6 @@ variable {Tag : Type} {m n k q v : ℕ} {F : FlagSignature m k} {b : Space n} {u
   (law : PreparedListAnswers (V.restrict frameCut) old g) {G : LiftedImplicitGraph S R B}
   {C' : PacketCore G.Lift F n b} (X : SolvedMembers G old C') (V' : ServedChart C')
   (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v)
-
-/-- The native fitted construction reads the old list at the derivative
-class of this solved request, including the words reserved for its
-finite continuations. The old working-class selection pays both sets
-before the new retained angles are chosen.
-Source: `03-separation.tex:133–147,191–205`;
-`04-calculus.tex:34–77,827–869,1011–1050,1086–1093`. -/
-theorem selectedNativeFittedInitial_of_scheduledSelection [NeZero v]
-    (oldInitial : ∀ Q, Nonempty (ScheduledInitialClass law.answerData Q))
-    (marginOf : ∀ {near}, PreparedFittedSolvedAnswer law X V' g' kept near → ℝ)
-    (build : NativeFittedCentralInitialConstructionAt law X V' g' kept marginOf)
-    (R : PacketRequest m n k b)
-    (reserved : Finset (List (ComplexDerivativeSlot ((n + q) + k)))) (closed : SublistClosed reserved) :
-    ∃ (ceiling : Fin m → ℝ), (∀ j, 0 < ceiling j) ∧
-      ∃ (room : Set (ComplexSpace n)), IsOpen room ∧ Blueprint.complexify b ∈ room ∧
-        ∃ (bound : ℕ) (model : PacketRequest m n k b),
-          ∀ Q : PacketRequest m n k b, R.SameBeforeCeiling Q →
-            (∀ j ∈ Q.retainedJoins, Q.maximumJoinEpsilon j ≤ ceiling j) →
-            ∃ (a : SelectedNativeFittedAnswer law X V' g' kept) (W : PacketRequest m n k b),
-              univ ⊆ a.2.part ∧ (∀ e, a.2.working.member e = W) ∧ LaterRequestExtension Q W ∧
-              W.retainedJoins = Q.retainedJoins ∧ room ⊆ W.ordinary.larger ∧
-              W.jetOrder ≤ bound ∧ W.taylorOrder ≤ bound ∧ model.SameBeforeCeiling W ∧
-              a.2.working.controls.backstep = Q.backstep ∧
-              Q.backstep + marginOf a.2 < (law.working a.2.old).controls.backstep ∧
-              (law.working a.2.old).controls.safeIntervalLength ≤ 1 ∧
-              (law.working a.2.old).controls.retainedJoins = Q.retainedJoins ∧
-              (∀ j ∈ Q.retainedJoins, (law.working a.2.old).controls.maximumJoinEpsilon j = 4 * Q.maximumJoinEpsilon j) ∧
-              ∀ x, reserved ⊆ ((law.working a.2.old).member x).derivatives := by
-  let lists := solvedLists (X.withOperandRoot true) kept
-  let items := fun _ : Fin v => closeDemands (fun i => ((X.withOperandRoot true).atom lists i).core) R
-  apply solved_initialFitted_of_scheduledSelection (V := V) (frameCut := frameCut) X law.answerData
-    oldInitial true (kept := kept) lists (Answer := SelectedNativeFittedAnswer law X V' g' kept)
-    (fun a => a.2.old) (fun a => a.2.working) (fun a => a.2.part) (fun a => marginOf a.2) R reserved closed
-  obtain ⟨need, level, powers, holds, pay⟩ := build items
-  refine ⟨need, level, powers, holds, fun B model => ?_⟩
-  obtain ⟨near, jets, cap, reserve, opened, germ, cap0, reserve0, solve⟩ := pay B model
-  refine ⟨near, jets, cap, reserve, opened, germ, cap0, fun j => (cap0 j).le, reserve0, ?_⟩
-  intro a₀ on contains orderJ orderT cls safe capped
-  obtain ⟨side, later⟩ := solve a₀ on contains orderJ orderT cls safe capped
-  refine ⟨side, fun c follows clock closed ordinary fits roomIn onU joins asked => ?_⟩
-  obtain ⟨a, proofs⟩ := later c follows clock closed ordinary fits roomIn onU joins asked
-  exact ⟨⟨⟨near, opened, germ⟩, a⟩, proofs⟩
-
-#print axioms selectedNativeFittedInitial_of_scheduledSelection
 
 section Precise
 
@@ -237,8 +159,6 @@ theorem selectedNativeFittedInitial_atControls [NeZero v]
     select Q same small
   exact ⟨a.val, W, on, common, advance, joins, cover, jet, taylor, before, clock, margin, safe, oldJoins,
     angles, words, a.property.1.1, a.property.2.2.1, paysFloor a⟩
-
-#print axioms selectedNativeFittedInitial_atControls
 
 end Precise
 

@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
 import Hilbert16.PowerAnnuli.EngineCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.LogBase
 import Hilbert16.PowerAnnuli.LogLargeCovers
 import Hilbert16.PowerAnnuli.Pending.LogStateRatio
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.CatalogPack
 /-!
 # Regimes of the logarithmic-power annulus
 
@@ -82,39 +69,5 @@ theorem unit_log_large_cover (F : TerminalAnalyticFrame) :
         CoversClass P (fun V curve start finish =>
           C ≤ weightAt N V (curve start) ∧ C ≤ weightAt N V (curve finish)) :=
   log_large_cover F
-
-/-- Covers of finitely many classes exhausting the subarcs give a catalog. -/
-theorem catalog_of_three_classes {P : ScalarIdentityPiece A}
-    {c₁ c₂ c₃ : PolynomialVectorField → (ℝ → Plane) → ℝ → ℝ → Prop}
-    (h₁ : CoversClass P c₁) (h₂ : CoversClass P c₂) (h₃ : CoversClass P c₃)
-    (hall : ∀ V curve start finish, ScalarSubarc P V curve start finish →
-      c₁ V curve start finish ∨ c₂ V curve start finish ∨ c₃ V curve start finish) :
-    Nonempty (TerminalPieceCatalog P) := by
-  obtain ⟨l₁, k₁⟩ := h₁
-  obtain ⟨l₂, k₂⟩ := h₂
-  obtain ⟨l₃, k₃⟩ := h₃
-  refine catalog_of_covering (l₁ ++ l₂ ++ l₃) fun V curve start finish hs => ?_
-  rcases hall V curve start finish hs with h | h | h
-  · obtain ⟨L, hL, hr⟩ := k₁ V curve start finish hs h
-    exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₂ V curve start finish hs h
-    exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₃ V curve start finish hs h
-    exact ⟨L, by simp [hL], hr⟩
-
-/-- Every subarc is bounded, large or crossing. -/
-theorem log_weight_trichotomy {C : ℝ} (hC : 0 ≤ C) (wL wR : ℝ) :
-    (wL ≤ 2 * C ∧ wR ≤ 2 * C) ∨ (C ≤ wL ∧ C ≤ wR) ∨
-      ((wL < C ∧ 2 * C < wR) ∨ (wR < C ∧ 2 * C < wL)) := by
-  by_cases h1 : wL ≤ 2 * C ∧ wR ≤ 2 * C
-  · exact Or.inl h1
-  by_cases h2 : C ≤ wL ∧ C ≤ wR
-  · exact Or.inr (Or.inl h2)
-  right; right
-  rcases not_and_or.mp h1 with h1 | h1 <;> rcases not_and_or.mp h2 with h2 | h2
-  · exact (h2 (by linarith)).elim
-  · exact Or.inr ⟨lt_of_not_ge h2, lt_of_not_ge h1⟩
-  · exact Or.inl ⟨lt_of_not_ge h2, lt_of_not_ge h1⟩
-  · exact (h2 (by linarith)).elim
 
 end Hilbert16.PowerAnnuli

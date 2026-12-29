@@ -1,16 +1,11 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeWalk
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
 /-! # Real scales on a vertical segment
 
 The real and imaginary displacements of a retained logarithm
 control its real scale with the reference exponential as multiplier.
 Source: `02-flags.tex:355–360,389–404`, `03-separation.tex:959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -53,8 +48,5 @@ theorem FringePhase.heightCost (h : FringePhase G s j q u M) (ctrl : G.constant 
   refine width.trans (add_le_add (bd.trans (div_le_div_of_nonneg_right ctrl r.le)) ?_)
   rw [div_le_div_iff₀ (by positivity) r]
   nlinarith [mul_le_mul_of_nonneg_right large r.le]
-
-#print axioms realScale_difference
-#print axioms FringePhase.heightCost
 
 end Hilbert16.CleanRoom.Route

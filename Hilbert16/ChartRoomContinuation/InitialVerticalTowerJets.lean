@@ -1,13 +1,6 @@
 import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxTower
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets for the tower at a free-to-dependent boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -106,7 +99,5 @@ theorem initialVerticalTower_jets_exists {K W : ℝ} (cap : 0 ≤ K) (width : 0 
   · funext w
     dsimp [v]
     rw [pow_two]
-
-#print axioms initialVerticalTower_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

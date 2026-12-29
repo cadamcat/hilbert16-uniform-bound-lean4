@@ -25,16 +25,4 @@ theorem PreparedFamily.datum_zero_iff {a N : ℕ} {C : Set (Space (a + 1))}
   rw [Q.representation i z hz]
   simp only [mul_eq_zero, ne_of_gt hpow, ne_of_gt hunit, or_false]
 
-theorem PreparedFamily.datum_zero_or_nonzero {a N : ℕ} {C : Set (Space (a + 1))}
-    {f : Fin N → Space (a + 1) → ℝ} (Q : PreparedFamily C f) (i : Fin N) :
-    (∀ z ∈ C, f i z = 0) ∨ (∀ z ∈ C, f i z ≠ 0) := by
-  have hbase (z : Space (a + 1)) (hz : z ∈ C) : Fin.init z ∈ parameterBase C :=
-    ⟨z (Fin.last a), by simpa only [Fin.snoc_init_self] using hz⟩
-  rcases Q.coefficientZero i with h | h
-  · exact Or.inl (fun z hz => (PreparedFamily.datum_zero_iff Q i z hz).mpr (h _ (hbase z hz)))
-  · exact Or.inr (fun z hz => mt (PreparedFamily.datum_zero_iff Q i z hz).mp (h _ (hbase z hz)))
-
-#print axioms PreparedFamily.datum_zero_iff
-#print axioms PreparedFamily.datum_zero_or_nonzero
-
 end Hilbert16.ScalarSubdivision

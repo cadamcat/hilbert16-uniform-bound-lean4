@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGrowth
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.Pending.CoshBarrier
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # The short logarithmic box about a safe column
 
 A bound on the lateral boundary within the box and a weaker
@@ -16,7 +7,6 @@ uniform because the logarithmic radius grows with the exceptional
 constant of the path.
 Source: `03-separation.tex:483–499,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -120,8 +110,5 @@ theorem WedgeCoordinate.box (h : WedgeCoordinate T q a S) (past : T.geometry.com
     front center (h.height z (subset_closure hit))
   rw [zero_add] at estimate
   exact estimate.trans (Real.exp_le_exp.mpr (boxPayment nonneg loss))
-
-#print axioms boxPayment
-#print axioms WedgeCoordinate.box
 
 end Hilbert16.CleanRoom.Route

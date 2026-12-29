@@ -1,21 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
 import Hilbert16.CleanRoom.Tools.UnitResidualExpansion
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.FreeNodeCounts
-import Hilbert16.FlagSequences.FreeScaleInsertion
-import Hilbert16.FlagSequences.HeightDecisions
-import Hilbert16.FlagSequences.InitialPromotion
-import Hilbert16.FlagSequences.OrdinaryRemoval
-import Hilbert16.FlagSequences.PromotionLog
-import Hilbert16.FlagSequences.PromotionResidual
-import Hilbert16.FlagSequences.PromotionSelection
-import Hilbert16.FlagSequences.ScalarElimination
-import Hilbert16.PackageProofs.FiniteSaturation.ExactTransport
-import Hilbert16.Separation.Flags
 /-! # The initial normalized residual of a scalar promotion
 
 The scalar promotion adds either one ordinary residual read by its
@@ -23,7 +8,6 @@ coordinate projection or one positive free residual with a unit
 modulus coefficient. Source: `02-flags.tex:159–188`,
 `05-elimination.tex:103–117,138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -258,9 +242,5 @@ theorem heightSelected_initial_normalized_promotion {m k n : ℕ} {F : FlagSigna
       · exact initialPromotion_unbounded_shape A coordinate sign hsign hzero D hp hd cut hcut hbefore hafter unit
   obtain ⟨σ,hσ,hselected⟩ := exists_heightSeparated_subsequence E.flag.sequence
   exact ⟨E.reindex σ hσ,hselected,shape⟩
-
-#print axioms initialPromotion_bounded_shape
-#print axioms initialPromotion_unbounded_shape
-#print axioms heightSelected_initial_normalized_promotion
 
 end Hilbert16.FlagSequences

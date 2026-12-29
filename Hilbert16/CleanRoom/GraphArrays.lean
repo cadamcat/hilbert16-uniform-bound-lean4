@@ -1,28 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.LiftedOwningCoefficients
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
 import Hilbert16.Blueprint.FlagCalculus.RawTaylorFibers
-import Hilbert16.Blueprint.FlagCalculus.RawTaylorSupport
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
 import Hilbert16.CleanRoom.OwningArrays
+import Hilbert16.Blueprint.FlagCalculus.RawTaylorSupport
 import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The finite coefficient recursion of a regular substitution
 
 At each owning exponent the corrections of the solved graph are finite
@@ -32,7 +14,6 @@ corrections give the array of its pullback on the graph, one owning depth
 after another. Source: `04-calculus.tex:1018–1049,1068–1076,1090–1104`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -92,13 +73,6 @@ def formalOwningCorrectionArray (a : ℝ) (i : Fin q) : ZeroPrefix :=
   MvPolynomial.eval₂Hom (formalOwningScalarArrayHom (n := n) (q := q) (b := b) (u := u) j)
     (formalOwningAtomArray symbols sign j) (owningCoefficientPolynomial (fullOwningSeeds P sign j) (owningExponent a) i)
 
-theorem formalOwningCorrectionArray_absent (a : ℝ) (i : Fin q)
-    (absent : owningExponent a ∉ implicitPositiveClosure (fullOwningSeeds P sign j)) :
-    (formalOwningCorrectionArray symbols sign j a i).val = 0 := by
-  unfold formalOwningCorrectionArray
-  rw [owningCoefficientPolynomial_zero _ _ absent,map_zero]
-  rfl
-
 end Corrections
 
 section RawTaylor
@@ -121,23 +95,6 @@ exponent, with the original finite collision set. -/
 def pureRawTaylorArray (a : ℝ) : Array :=
   ∑ c ∈ rawOwningTaylorFiber T (fullOwningSeeds P sign j) sign j 0 a,
     pureRawTaylorWeight symbols T j sign c
-
-/-- An absent raw child or increment outside the positive seed closure
-makes the entire corresponding pure Taylor weight zero. -/
-theorem pureRawTaylorWeight_absent (c : FlagExponent 1 × List (FlagExponent 1))
-    (absent : (ofLex c.1).1 ∉ T.children sign j 0 ∨
-      ∃ g ∈ c.2, g ∉ implicitPositiveClosure (fullOwningSeeds P sign j)) :
-    pureRawTaylorWeight symbols T j sign c = 0 := by
-  unfold pureRawTaylorWeight
-  apply Finset.sum_eq_zero
-  intro color _
-  rcases absent with child | ⟨g,hg,zero⟩
-  · rw [owningSliceArray_absent T sign j _ child,unknownArrayJet_zero,mul_zero,zero_mul]
-  · obtain ⟨t,read⟩ := List.mem_iff_get.mp hg
-    have factor : (formalOwningCorrectionArray symbols sign j (ofLex (c.2.get t)).1 (color t)).val = 0 := by
-      rw [read]
-      exact formalOwningCorrectionArray_absent symbols sign j _ _ zero
-    rw [Finset.prod_eq_zero (Finset.mem_univ t) factor,mul_zero]
 
 theorem pureRawTaylorArray_absent (a : ℝ)
     (absent : a ∉ rawOwningTaylorChildren T (fullOwningSeeds P sign j) sign j 0) :
@@ -258,9 +215,5 @@ theorem pureGraphArray_graft (T : PacketTree m (n+q) (Fin.append b u)) (j : Fin 
   simp only [dif_neg notLast]
   rw [laterGraftArray_coeff]
   rfl
-
-#print axioms pureGraphArray
-#print axioms pureGraphArray_terminal
-#print axioms pureGraphArray_graft
 
 end Hilbert16.Blueprint

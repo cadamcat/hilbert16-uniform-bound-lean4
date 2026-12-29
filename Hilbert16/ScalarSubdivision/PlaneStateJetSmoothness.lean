@@ -40,6 +40,4 @@ theorem planeStateJet_contDiffOn {U : Set Plane} (hU : IsOpen U) {f : Plane → 
     rw [heq] at hder
     exact hder.contDiffWithinAt
 
-#print axioms planeStateJet_contDiffOn
-
 end Hilbert16.ScalarSubdivision

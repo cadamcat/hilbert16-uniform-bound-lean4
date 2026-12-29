@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
 
 /-!
 # `ComplexRootSeamEstimate`

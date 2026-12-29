@@ -58,4 +58,3 @@ theorem norm_le_of_norm_deriv_le_add {f F : ℝ → ℂ} {a b K β : ℝ} (hab :
   exact hgb.trans (gronwallBound_le_add_mul_exp ‖f a‖ hK hβ)
 
 end Hilbert16.AdditiveA
-

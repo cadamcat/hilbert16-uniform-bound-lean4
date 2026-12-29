@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphSeedReference
 import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The real background at a marked angular seed
 
 The first mark identifies the actual real background of the served
@@ -19,7 +10,6 @@ Source: 02-flags.tex:305–336,352–364;
 04-calculus.tex:42–77,95–109,675–687,795–811.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,7 +71,5 @@ theorem ServedChart.carries_of_markedFreeRay (V : ServedChart K)
     rw [mark i]
     exact V.first_mark T.path.freeLog true _ inside
   exact ⟨inside, seed_referenceBackground_of_real_mark seed' past inside first⟩
-
-#print axioms ServedChart.carries_of_markedFreeRay
 
 end Hilbert16.CleanRoom

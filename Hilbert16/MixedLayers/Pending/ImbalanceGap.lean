@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastRoomGap
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
 /-!
 # Nonzero imbalances are at least the lattice gap
 -/

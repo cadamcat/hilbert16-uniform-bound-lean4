@@ -1,30 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.InnerBarrierMaximum
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodSlab
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.RateDefects
-import Hilbert16.ZeroTargets.Pending.TerminalInputsBasic
 import Hilbert16.ZeroTargets.Pending.TerminalInputsCollarBound
-import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
-import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-!
 # The terminal value on the inner good domain
 

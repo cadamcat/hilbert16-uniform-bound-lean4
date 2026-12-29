@@ -18,8 +18,6 @@ open scoped Topology
 /-- The `n`-th exponential level of `h`. -/
 def levelFun (n : ℕ) (h : ℝ → ℝ) (t : ℝ) : ℝ := (Real.exp^[n]) (h t)
 
-theorem levelFun_zero (h : ℝ → ℝ) : levelFun 0 h = h := rfl
-
 theorem levelFun_succ (n : ℕ) (h : ℝ → ℝ) :
     levelFun (n + 1) h = fun t => Real.exp (levelFun n h t) := by
   funext t; exact Function.iterate_succ_apply' _ _ _

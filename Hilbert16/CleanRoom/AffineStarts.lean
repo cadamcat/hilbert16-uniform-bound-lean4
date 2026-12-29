@@ -1,37 +1,17 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffinePull
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Data
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineForwardFamilies
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceRetention
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
+import Hilbert16.Blueprint.Pending.PacketStartRestriction
+import Hilbert16.CleanRoom.AffinePullGeometry
+import Hilbert16.CleanRoom.Tools.JointLawAffineForward
+import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanNewUse
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.DerivativeTransport.AdmissionOverlay
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanRefines
+import Hilbert16.OrdinaryPacketPackages.Pending.PreparedSourceRoomRetention
+import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanKeepsRooms
+import Hilbert16.PacketCalculus.Pending.OverlayTransportAnchors
 /-! # Prescribed starts under a change of the independent ordinary inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation.Affine
@@ -71,12 +51,6 @@ private theorem restrictionPull (c : Space n) (L : Space n ≃L[ℝ] Space n)
 
 variable (P : RealPacketField Tag F n b) (law : ComplexDatumLaw P.core)
   (c : Space n) (L : Space n ≃L[ℝ] Space n)
-
-/-- Use the selected histories of the calculated operand. The
-request and the prescribed start are pulled back together.
-Source: `03-separation.tex:91–112`, `04-calculus.tex:46–77,95–127`. -/
-def datum : PacketData (affineCore b c L P.core) :=
-  pullData b c L (prepare P law)
 
 theorem datum_starts (X : AffineDatumSource Tag F n b)
     (cuts : CertifiedFamilyStartRestrictions X.data.uniform_forward_anchors) :
@@ -170,9 +144,6 @@ theorem datum_starts (X : AffineDatumSource Tag F n b)
   · intro D hD
     exact Q.growth D _ (hgrowth D hD)
 
-theorem starts : CertifiedFamilyStartRestrictions (datum P law c L).uniform_forward_anchors :=
-  datum_starts c L (AffineDatumSource.ofReal (prepare P law)) law.choose_spec.2.1
-
 /-- Every old growth request on a pulled history is read at the
 push of that request. The push of the pulled request is covered
 by the original state, also on the original ordinary domains.
@@ -186,13 +157,5 @@ theorem datum_growth (X : AffineDatumSource Tag F n b)
   have cut : R.Refines (pullRequest b c L S.request) := h
   exact pullLabelGrowth b c L (growth history (pushRequest b c L R)
     ((pushRequest_refines cut).trans (push_pull_refines S.request)))
-
-theorem growth : AvailabilityLabelGrowth (datum P law c L).availability
-    (datum P law c L).uniform_forward_anchors.growthBound :=
-  datum_growth c L (AffineDatumSource.ofReal (prepare P law)) law.choose_spec.2.2.2
-
-#print axioms datum
-#print axioms starts
-#print axioms growth
 
 end Hilbert16.CleanRoom.Calculation.Affine

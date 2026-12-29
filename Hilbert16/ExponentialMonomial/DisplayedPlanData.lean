@@ -1,25 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.SourceMargins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.OrdinaryPacketPackages.Pending.PlannedBackgroundTerms
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.RoomCut
 /-!
 # Finite request plans for the displayed exponential monomial
 
@@ -131,14 +112,6 @@ theorem displayedSourceRequest_controlsSame {Tag : Type} (F : FlagSignature m k)
     (displayedSourceRequest F C γ scaleCoeff scaleRep R).ControlsSame R :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem displayedSourceRequest_raiseSideWeight {Tag : Type} (F : FlagSignature m k)
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    (R : PacketRequest m n k b) (W : ℝ) :
-    displayedSourceRequest F C γ scaleCoeff scaleRep (R.raiseSideWeight W) =
-      (displayedSourceRequest F C γ scaleCoeff scaleRep R).raiseSideWeight W := rfl
-
 section SourceMembership
 
 variable {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n b) (γ : Space m)
@@ -155,13 +128,6 @@ theorem mem_sourceUses_of_base {u : PacketDomainUse m}
 theorem parent_mem_outputLabels {t : TransitionRequest m} (ht : t ∈ R.transitions) :
     (t.sign, ⟨t.band.castSucc, t.prefixValues⟩) ∈ displayedOutputLabels F C γ scaleCoeff R :=
   Finset.mem_union_right _ (List.mem_toFinset.mpr (List.mem_map.mpr ⟨t, ht, rfl⟩))
-
-/-- The native source also lists each selected transition parent. -/
-theorem parent_mem_sourceLabels {t : TransitionRequest m} (ht : t ∈ R.transitions) :
-    (t.sign, ⟨t.band.castSucc, t.prefixValues⟩) ∈
-      (displayedSourceRequest F C γ scaleCoeff scaleRep R).labels :=
-  displayedOutputLabels_subset_sourceLabels F C γ scaleCoeff R
-    (parent_mem_outputLabels F C γ scaleCoeff R ht)
 
 theorem child_mem_baseUses {t : TransitionRequest m} (ht : t ∈ R.transitions) {a : ℝ}
     (ha : a ∈ (sourcePrefixTruncation (displayedPacketTree F C γ scaleCoeff) t.sign t.band
@@ -192,17 +158,6 @@ theorem backgroundChild_mem_baseUses {t : TransitionRequest m} (ht : t ∈ R.tra
   exact List.mem_append_left _ (List.mem_flatMap.mpr ⟨l, List.mem_finRange l,
     List.mem_map.mpr ⟨a, Finset.mem_toList.mpr ha, rfl⟩⟩)
 
-theorem zeroPrefix_mem_baseUses (sign : Bool) (j : Fin m) :
-    (PacketDomainUse.mk (sign) (⟨j.castSucc, 0⟩) (none) (j) (PacketRegion.band) : PacketDomainUse m) ∈ displayedBaseUses F C γ scaleCoeff R := by
-  refine List.mem_append_right _ (List.mem_flatMap.mpr ⟨sign, ?_,
-    List.mem_map.mpr ⟨j, List.mem_finRange j, rfl⟩⟩)
-  cases sign <;> simp
-
-theorem ownBand_mem {us : List (PacketDomainUse m)} {u : PacketDomainUse m} (hu : u ∈ us)
-    (h : u.label.1.val < m) :
-    (PacketDomainUse.mk (u.sign) (u.label) (u.backgroundNode) (⟨u.label.1.val, h⟩) (PacketRegion.band) : PacketDomainUse m) ∈ ownBandUses us :=
-  List.mem_flatMap.mpr ⟨u, hu, by simp [h]⟩
-
 theorem ownBand_own {us : List (PacketDomainUse m)} {u : PacketDomainUse m}
     (hu : u ∈ ownBandUses us) : u.owner.val = u.label.1.val ∧ u.region = .band := by
   obtain ⟨v, _, hv⟩ := List.mem_flatMap.mp hu
@@ -212,16 +167,6 @@ theorem ownBand_own {us : List (PacketDomainUse m)} {u : PacketDomainUse m}
     exact ⟨rfl, rfl⟩
   · cases hv
 
-/-- An own-band use is its own own-band use. -/
-theorem ownBand_eq_self {u : PacketDomainUse m} (hown : u.owner.val = u.label.1.val)
-    (hreg : u.region = .band) (h : u.label.1.val < m) :
-    (PacketDomainUse.mk (u.sign) (u.label) (u.backgroundNode) (⟨u.label.1.val, h⟩) (PacketRegion.band) : PacketDomainUse m) = u := by
-  cases u
-  simp only at hown hreg ⊢
-  subst hreg
-  rw [PacketDomainUse.mk.injEq]
-  exact ⟨rfl, rfl, rfl, Fin.ext hown.symm, rfl⟩
-
 end SourceMembership
 
 section Monotone
@@ -229,23 +174,6 @@ section Monotone
 variable {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n b) (γ : Space m)
   (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
   (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-
-theorem displayedTerminalUsesDomain_anti {us vs : List (PacketDomainUse m)}
-    (h : ∀ u ∈ us, u ∈ vs) :
-    displayedTerminalUsesDomain F C γ scaleCoeff scaleRep vs ⊆
-      displayedTerminalUsesDomain F C γ scaleCoeff scaleRep us := by
-  induction us with
-  | nil => exact fun _ _ => Set.mem_univ _
-  | cons u us ih =>
-    intro z hz
-    exact ⟨displayedTerminalUsesDomain_subset_of_mem F C γ scaleCoeff scaleRep
-      (h u List.mem_cons_self) hz, ih (fun v hv => h v (List.mem_cons_of_mem _ hv)) hz⟩
-
-theorem ownBandUses_mono {us vs : List (PacketDomainUse m)} (h : ∀ u ∈ us, u ∈ vs) :
-    ∀ u ∈ ownBandUses us, u ∈ ownBandUses vs := by
-  intro u hu
-  obtain ⟨v, hv, hu⟩ := List.mem_flatMap.mp hu
-  exact List.mem_flatMap.mpr ⟨v, h v hv, hu⟩
 
 variable {L R : PacketRequest m n k b}
 
@@ -314,17 +242,6 @@ theorem displayedSourceUses_mono (h : L.Refines R) :
         exact List.mem_append_right _ (List.mem_flatMap.mpr
           ⟨v, displayedMainUses_mono F C γ scaleCoeff h v hv, used⟩)
     · exact List.mem_append_right _ terminal
-
-theorem displayedRoomSet_anti (h : L.Refines R) :
-    displayedRoomSet F C γ scaleCoeff scaleRep R ⊆ displayedRoomSet F C γ scaleCoeff scaleRep L :=
-  fun _ hz => ⟨⟨hz.1.1, displayedTerminalUsesDomain_anti F C γ scaleCoeff scaleRep
-    (fun v hv => by
-      rcases List.mem_append.mp hv with hv | hv
-      · exact List.mem_append_left _ (displayedSourceUses_mono F C γ scaleCoeff h v hv)
-      · obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hv
-        exact List.mem_append_right _ (List.mem_map.mpr ⟨x, Finset.mem_toList.mpr
-          (displayedOutputLabels_mono F C γ scaleCoeff h (Finset.mem_toList.mp hx)), rfl⟩))
-    hz.1.2⟩, h.2.2.2.2.2.2.2.2.2.2.2.2.1 hz.2⟩
 
 /-- A finite minimum decreases when its generated-use list grows. The list
 inclusions are `displayedSourceUses_mono` and `displayedSourceLabels_mono`;
@@ -412,8 +329,6 @@ def displayedGrowthTransport {Tag : Type} (F : FlagSignature m k) (C : PacketCor
   (|K| + 3) * displayedRequestConst F C γ
     (displayedFactorKeys R.labels R.domainUses).toFinset R.derivatives + |K| + 1
 
-
-
 /-- The extra labels from domain uses cannot reduce the original
 finite growth allowance. Source: 03-separation.tex:132–147 and
 04-calculus.tex:291–306,315–346. -/
@@ -483,7 +398,6 @@ def displayedFringeSideNeed {Tag : Type} {m n k : ℕ} (F : FlagSignature m k)
     (displayedSourceChildRequest F C γ scaleCoeff R) K + 1) /
       displayedSourceMargin F C γ scaleCoeff R
 
-
 /-- The side weight absorbing outer-label growth at the finite positive
 source-exponent margins.
 Source: 04-calculus.tex:288–306; 03-separation.tex:142–147. -/
@@ -540,7 +454,6 @@ def displayedMergeRequest {Tag : Type} (F : FlagSignature m k)
     labels := displayedOutputLabels F C γ scaleCoeff R
     derivatives := (displayedSourceRequest F C γ scaleCoeff scaleRep R).derivatives
     derivatives_sublist := (displayedSourceRequest F C γ scaleCoeff scaleRep R).derivatives_sublist }
-
 
 end
 

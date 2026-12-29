@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedOperands
-import Hilbert16.CleanRoom.Calculus.ScheduledAtomStore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedAppend
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedStore
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Store
 /-! # The finite operands of an analytic expression on the selected chart
 
 Read the zero coefficients at the selected occurrences and fit the
@@ -41,8 +12,6 @@ ordinary and free arguments on their common product. A single tail
 of the original anchors gives its regime. The old chart is restricted
 to that product before the analytic operation is evaluated.
 Source: `04-calculus.tex:197–241,407–432,557–615,623–652`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -94,7 +63,5 @@ theorem Sourced.analyticOperands (sources : S.Sourced V order)
     ⟨input.count, input.members, input.index, input.member_eq, stored⟩
   exact ⟨ordinary, free, within, regime, A, coeff, H, rm, input.power, input.low, input.high, input.near,
     original.recut (within 0) within nonempty regime (close _) (operands _), props⟩
-
-#print axioms Sourced.analyticOperands
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState

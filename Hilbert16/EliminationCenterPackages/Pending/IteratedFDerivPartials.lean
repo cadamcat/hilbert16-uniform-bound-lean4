@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.SegmentTaylor
 /-!
 # Full jets bounded by the jets of the first partial derivatives

@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitiveRooms
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBLibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBRetestableLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation2
 /-! # The residual additive library family with explicit rooms -/
 
 noncomputable section

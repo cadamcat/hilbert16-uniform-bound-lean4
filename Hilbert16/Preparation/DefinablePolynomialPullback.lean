@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.Statements
 /-!
 # Polynomial pullback of definable functions
 

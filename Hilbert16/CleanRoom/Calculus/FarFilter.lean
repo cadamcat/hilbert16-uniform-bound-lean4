@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarPaths
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The far filter of a controlled family
 
 The finitely many band logarithms and logarithm gaps of a flag at one level form one list of rate and gap expressions
@@ -15,7 +13,6 @@ filter every band logarithm and every logarithm gap of the path of the member di
 logarithm of the smallest node of every path reads (`farFilter_log`, `farFilter_gap`, `farFilter_time`).
 Source: `03-separation.tex:92–98`; `04-calculus.tex:46–55,59–72`; `07-regular.tex:598–603`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -130,16 +127,5 @@ theorem farFilter_time (A : ControlledPacketTests F b R ι) (far₀ : RateThresh
 theorem farFilter_start (A : ControlledPacketTests F b R ι) (far₀ : RateThreshold m) (O : Set (Space n)) :
     ∀ᶠ x in farFilter A far₀ O, (A.test x.1).path.start < x.2.1 :=
   (farFilter_mem_sets A far₀ O 0).mono fun x hx => (A.test x.1).path_backstep.trans_lt hx.2.1
-
-#print axioms commonFar_farList
-#print axioms farList_log
-#print axioms farList_gap
-#print axioms farList_mono
-#print axioms mem_farFilter
-#print axioms eventually_farFilter
-#print axioms farFilter_log
-#print axioms farFilter_gap
-#print axioms farFilter_time
-#print axioms farFilter_start
 
 end Hilbert16.CleanRoom

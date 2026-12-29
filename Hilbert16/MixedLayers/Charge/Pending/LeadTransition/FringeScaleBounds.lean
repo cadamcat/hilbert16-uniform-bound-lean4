@@ -1,6 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.PhaseRange
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.VerticalRoom
 /-! # Leading fringe scale bounds from the original angular controls -/
 
 noncomputable section

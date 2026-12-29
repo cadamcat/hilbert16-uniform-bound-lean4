@@ -1,12 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SmoothJetNorm
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorFibers
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.WeightedProductJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 /-! # Estimates for the pieces of the owning transition
 
@@ -16,7 +8,6 @@ fiber beyond the retained exponents is exponentially small. With the Taylor rema
 polynomial change this bounds every requested derivative of the owning transition remainder.
 Source: `04-calculus.tex:291–306,632–647`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -149,12 +140,6 @@ def fiberConstant (children : Fin s → Finset ℝ) (N r : ℕ) (K M : ℝ) : �
     ((Fintype.card (FiniteTaylorIndex children N) : ℝ) *
       ((2 : ℝ) ^ r * K * (max 1 ((2 : ℝ) ^ r * M)) ^ N))
 
-theorem fiberConstant_nonneg (children : Fin s → Finset ℝ) (N r : ℕ) {K M : ℝ} (hK : 0 ≤ K) :
-    0 ≤ fiberConstant children N r K M := by
-  unfold fiberConstant
-  have : 0 ≤ max 1 ((2 : ℝ) ^ r * M) := le_trans zero_le_one (le_max_left _ _)
-  positivity
-
 /-- **The owning estimate at one point.** Suppose that the Taylor remainder is bounded by
 `e^{-budget T}`, that the increments with and without the input remainders differ by at most
 `ε` in every requested derivative, and that each weighted child loses at most `η` of its
@@ -232,9 +217,5 @@ theorem owning_jet_le (hV : IsOpen V) (hf : AnalyticOnNhd ℂ f U)
         fiberConstant children N r K M * Real.exp (-budget * T) :=
         add_le_add ((norm_add_le _ _).trans (add_le_add hrem hpoly)) hsum
     _ = _ := by ring
-
-#print axioms weightedFiber_eq
-#print axioms weightedFiber_jet_le
-#print axioms owning_jet_le
 
 end Hilbert16.CleanRoom.PositiveAnalytic

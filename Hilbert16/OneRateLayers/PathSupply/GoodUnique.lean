@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Slice
 /-!
 # Good contours are determined by their margins
 

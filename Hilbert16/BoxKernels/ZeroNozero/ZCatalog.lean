@@ -1,44 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.BaseLayer.BaseRoom
-import Hilbert16.BoxKernels.PowerNozero.Catalog
-import Hilbert16.BoxKernels.PowerNozero.CatalogParts
-import Hilbert16.BoxKernels.PowerNozero.ClockActual
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.LongSubarc
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.PowerNozero.SpecCover
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.ZeroNozero.LogActual
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
-import Hilbert16.BoxKernels.ZeroNozero.LogSet
 import Hilbert16.BoxKernels.ZeroNozero.ZCatalogFacts
-import Hilbert16.BoxKernels.ZeroNozero.ZFamily
-import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
-import Hilbert16.BoxKernels.ZeroNozero.ZLongPres
-import Hilbert16.BoxKernels.ZeroNozero.ZLongSubarc
-import Hilbert16.BoxKernels.ZeroNozero.ZLongSys
-import Hilbert16.BoxKernels.ZeroNozero.ZMainPath
-import Hilbert16.BoxKernels.ZeroNozero.ZShortPres
-import Hilbert16.BoxKernels.ZeroNozero.ZShortSubarc
-import Hilbert16.BoxKernels.ZeroNozero.ZShortSys
-import Hilbert16.BoxKernels.ZeroNozero.ZSpecCover
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.CatalogPack
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.BoxKernels.PowerNozero.Catalog
 /-!
 # The finite terminal catalog of a nozero box with zero time exponent
 
@@ -491,8 +457,5 @@ theorem nozero_zero_catalog_core (hε : 0 < ε) (hlam : N.clockPower = 0)
     simp only [longList, List.mem_flatMap, List.mem_map, List.mem_finRange, true_and]
     refine ⟨i, j, σb, ?_, q, bF, bB, rfl⟩
     cases σb <;> simp
-
-#print axioms zlong_cover
-#print axioms nozero_zero_catalog_core
 
 end Hilbert16.BoxKernels

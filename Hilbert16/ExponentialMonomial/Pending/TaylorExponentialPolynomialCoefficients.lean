@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientBelowProduct
 import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientBelowProductTruncate
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientProductCongruence
 import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialCoefficientPadding
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
 import Hilbert16.ExponentialMonomial.TaylorPolynomialSeries
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Analytic Taylor orders preserve the formal coefficients -/
 
 noncomputable section

@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSmooth
-import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
 import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
+import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
+import Hilbert16.MixedLayers.Weighted.Pending.Motion
 /-! # Holomorphic logarithms of the bin modulus -/
 
 noncomputable section
@@ -82,13 +71,6 @@ theorem analyticAt_complexOrdinaryPart
   intro j
   exact (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin (n + k) => ℂ)
     (Fin.castAdd k j)).analyticAt x
-
-theorem analyticAt_complexFreePart
-    (x : ComplexSpace (n + k)) : AnalyticAt ℂ complexFreePart x := by
-  apply analyticAt_pi_iff.mpr
-  intro j
-  exact (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin (n + k) => ℂ)
-    (Fin.natAdd n j)).analyticAt x
 
 theorem analyticAt_flagScales (E : FlagChartExtension D)
     (x : ComplexSpace (n + k)) (hx : complexOrdinaryPart x ∈ E.domain) :

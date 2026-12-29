@@ -1,49 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterConfiguration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterTarget
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledModerateLine
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterConfiguration
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledModerateSource
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInventory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Shift
-import Hilbert16.CleanRoom.Square
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # Calibration of the earlier denominator estimates -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -125,7 +84,5 @@ theorem moderate (formation : ScheduledPreparedFormationOn source) (uncut : E.No
   exact ha
 
 end Independent
-
-#print axioms Independent.moderate
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

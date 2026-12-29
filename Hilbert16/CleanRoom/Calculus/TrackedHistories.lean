@@ -1,46 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedLater
 import Hilbert16.CleanRoom.Calculus.TrackedReceding
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Histories of tracked tests
 
 A finite state of the scalar of a served chart is one tracked test at an answered request, with the estimates of the
@@ -49,7 +8,6 @@ its own path, and the answer gives the estimates.
 Source: `02-flags.tex:288–364,581–634`; `03-separation.tex:78–112,142–172,187–205,1107–1115,1211–1287`;
 `04-calculus.tex:34–77,95–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -314,10 +272,6 @@ theorem continues (S : RoomService V near) (anchors : PacketRegimeWitness C₀) 
 
 end TrackedState
 
-#print axioms TrackedRays.reply
-#print axioms Tracked.reply
-#print axioms TrackedState.continues
-
 end Hilbert16.CleanRoom.JointGrowth
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -371,45 +325,6 @@ theorem Tracked.reply_of_reserved (P : PreparedScalarAnswers V.carrier C growth)
     (fun i => (power i).trans_le high) seed lifts
   exact ⟨Y, family, ⟨⟨O, box, family.symm ▸ read⟩, family.symm ▸ readAngular, family.symm ▸ readTaylor, own,
     ⟨p, low, high, fun i => (Y.side_power i).trans (power i)⟩, grows⟩, far⟩
-
-/-- Read tracked rays on the literal request when each path has its own marked continuation. -/
-theorem TrackedRays.members_of_reserved (P : PreparedScalarAnswers V.carrier C growth) (a : P.Answer)
-    {B : ControlledPacketTests F b (P.admission a) ι} {O : StripTests n b ι} (T : TrackedRays V near B O box)
-    (rules : ∀ i, ExplicitRulesTo (B.test i).path ((B.test i).workingAnchor - (P.admission a).backstep))
-    (explicit : ∀ i, ∃ t, ExplicitPath (B.test i).path t)
-    (angular : B.InAngularRooms) (taylor : Nonempty (OrdinaryTaylorControl B (P.admission a).taylorOrder))
-    {p : ℝ} (low : 2 < p) (high : p ≤ V.power) (power : ∀ i, (B.test i).geometry.sidePower = p)
-    (seed : ∀ i, PacketFlagEvaluation C (B.test i))
-    (lifts : ∀ i, (seed i).lift = V.mark (B.test i).path.freeLog) :
-    let A := P.reading a B
-    ∃ E : ∀ i, PacketEvaluation C (A.test i), Nonempty (DifferentiatedPacketBounds A E) ∧
-      TrackedMembers V near growth A E := by
-  let fit := refines_replyReference (P.working a) (P.reserve_nonnegative a)
-  let A := P.reading a B
-  have later (i : ι) : (B.test i).workingAnchor - (P.admission a).backstep ≤
-      (A.test i).workingAnchor - (P.working a).backstep :=
-    sub_le_sub_left fit.2.2.2.2.2.2.2.2.2.2.1 _
-  have read : TrackedRays V near A O box := T.of_later (fun _ => rfl) T.ordinary later
-  have readRules (i : ι) : ExplicitRulesTo (A.test i).path ((A.test i).workingAnchor - (P.working a).backstep) :=
-    (rules i).mono (later i)
-  have readAngular : A.InAngularRooms :=
-    ControlledPacketTests.InAngularRooms.of_refines fit (fun _ => rfl) angular
-  have readTaylor : Nonempty (OrdinaryTaylorControl A (P.working a).taylorOrder) :=
-    ordinaryTaylorControl_of_weaken fit (fun _ => rfl) taylor
-  obtain ⟨Y, family, own, grows, _⟩ := TrackedRays.reply_of_reserved P a T rules angular taylor
-    (fun i => (power i).trans_le high) (fun i => weakenFlag (seed i) fit) lifts
-  have held : TrackedMembers V near growth Y.family Y.evaluation :=
-    ⟨⟨O, box, family.symm ▸ read⟩, family.symm ▸ explicit, family.symm ▸ readRules,
-      family.symm ▸ readAngular, family.symm ▸ readTaylor, own,
-      ⟨p, low, high, fun i => (Y.side_power i).trans (power i)⟩, grows⟩
-  have moved : ∀ (A' : ControlledPacketTests F b (P.working a) ι) (_ : Y.family = A'),
-      ∃ E : ∀ i, PacketEvaluation C (A'.test i), Nonempty (DifferentiatedPacketBounds A' E) ∧
-        TrackedMembers V near growth A' E := by
-    rintro _ rfl
-    exact ⟨Y.evaluation, ⟨Y.bounds⟩, held⟩
-  exact moved A family
-
-#print axioms TrackedRays.members_of_reserved
 
 /-- A reached history stores the literal reading and its bounds at the selected answer. -/
 structure PreparedTrackedState (near : Set (ComplexSpace n)) (P : PreparedScalarAnswers V.carrier C growth) where
@@ -533,13 +448,6 @@ theorem continues (S : RoomService V near) (anchors : PacketRegimeWitness C₀) 
     rw [first.collars sign j] at old
     exact old.1
 
-
-#print axioms continues
-
 end PreparedTrackedState
-
-#print axioms TrackedRays.reply_of_reserved
-#print axioms Tracked.reply_of_reserved
-#print axioms PreparedTrackedState.ofMember
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -62,6 +62,4 @@ theorem finite_relative_closed_cover_frontiers {X : Type u} {ι : Type v}
   obtain ⟨i, hi⟩ := finite_relative_closed_cover_interiors hU R hR hcover hx
   exact ⟨i, by simpa only [closure_eq_self_union_frontier, mem_union] using hi⟩
 
-#print axioms finite_relative_closed_cover_frontiers
-
 end Hilbert16.ScalarSubdivision

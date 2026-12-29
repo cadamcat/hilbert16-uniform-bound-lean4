@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledEntryRestriction
-import Hilbert16.CleanRoom.Calculus.ScheduledRawAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolParent
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolParentEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.ExponentialMonomial.DisplayedItems
 /-! # The finite reservations for the retained symbol demands
 
 A listed label pays the symbols at its own depth. The fixed demand
@@ -28,7 +12,6 @@ requests contain no transitions.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -89,14 +72,6 @@ def withSymbolZeros {N : ℕ} {c : Space N} (K : PacketCore Tag F N c)
     (L : PacketRequest m N k c) : PacketRequest m N k c :=
   { withZeroLabels L with domainUses := L.domainUses ++ symbolZeroUses K }
 
-theorem mem_symbolZeroUses {N : ℕ} {c : Space N} (K : PacketCore Tag F N c) (u : PacketDomainUse m) :
-    u ∈ symbolZeroUses K ↔ u ∈ ExponentialMonomial.zeroPrefixUses m ∨
-      (∃ (l j : Fin m) (sign : Bool), (⟨sign, ⟨j.castSucc, 0⟩, some l, j, .band⟩ : PacketDomainUse m) = u) ∨
-      ∃ (l : Fin m) (sign : Bool), (⟨sign, PacketLabel.leaf m 0, some l, K.firstBand, .band⟩ : PacketDomainUse m) = u := by
-  have both (sign : Bool) : sign ∈ [true, false] := by cases sign <;> simp
-  simp only [symbolZeroUses, List.mem_append, List.mem_flatMap, List.mem_finRange, List.mem_map, both, true_and,
-    or_assoc]
-
 open Classical in
 def symbolRootSet : ItemSet m :=
   let fixed := symbolParentSet symbols C clean ∅ 0
@@ -134,10 +109,5 @@ theorem symbol_reserve {N : ℕ} {c : Space N} {Q : PacketRequest m N k c}
     rcases Finset.mem_union.mp mem with given | zero
     · exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨a, Finset.mem_univ _, given⟩)
     · exact Finset.mem_union_right _ zero
-
-#print axioms mem_symbolZeroUses
-#print axioms symbolParentDemand_free
-#print axioms symbolParentDemand_before
-#print axioms symbol_reserve
 
 end Hilbert16.CleanRoom.Series

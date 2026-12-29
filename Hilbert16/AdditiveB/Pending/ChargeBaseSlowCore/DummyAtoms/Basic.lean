@@ -1,25 +1,8 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanAdd
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanMul
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Atoms
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanAdd
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.BoxMono
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Basic closure, radius, room and prefactor lemmas for dummy-charge atoms
 
@@ -173,10 +156,6 @@ theorem fastMonomial_norm_le {k : ℕ} {E : ComplexSpace k} {R : ℝ} (hR : 0 �
 
 /-! ### 3. Common-denominator rational powers and `chargePrefactor` algebra -/
 
-theorem additiveAChargeRadius_eq_additiveBChargeRadius (d : ℕ) :
-    additiveAChargeRadius d = additiveBChargeRadius d :=
-  rfl
-
 theorem additiveBDenominator_dvd_slow (S : AdditiveBSpec) (j : Fin S.slow.count) :
     (S.slow.exponent j).den ∣ additiveBDenominator S := by
   unfold additiveBDenominator
@@ -271,51 +250,6 @@ theorem wideClockRoom_clocks_ne_zero {θ₀ s₀ α₀ : ℝ} (hθ₀ : 1 ≤ θ
   exact ⟨norm_pos_iff.mp (by linarith), norm_pos_iff.mp (by linarith), ⟨hqQ.1, hqQ.2.2.2.1⟩⟩
 
 /-! ### 4. Automatic `infinite_mem` from `inner_mem` -/
-
-/-- If `I.inner R q z w` lies in the closed ball `closedBall c ρ` on the valid inner domain,
-then `I.innerInfinite 0 q w` also lies in `closedBall c ρ` (taking `z = 0` and `R → +∞` in
-`I.inner_infinite 1`). -/
-theorem innerInfinite_zero_mem_of_inner_mem {a : ℕ} {d : ℕ} (hd : 0 < d) {r θ₀ α₀ : ℝ}
-    (hr : 0 < r) {room : Set (ComplexSpace a)} {upper : Bool}
-    (I : SlowChargeInner d r θ₀ α₀ room upper) (c : ℂ) (ρ : ℝ)
-    (hmem : ∀ (R : ℝ) (q z : ℂ) (w : ComplexSpace a),
-      q ∈ additiveInnerRoom θ₀ α₀ upper → ‖q‖ < 2 * R → ‖z‖ < 2 * r → w ∈ room →
-        ‖z‖ ^ d * R < 128 * ‖q‖ → ‖I.inner R q z w - c‖ ≤ ρ)
-    (q : ℂ) (w : ComplexSpace a) (hq : q ∈ additiveInnerRoom θ₀ α₀ upper) (hw : w ∈ room) :
-    ‖I.innerInfinite 0 q w - c‖ ≤ ρ := by
-  obtain ⟨C, hC_pos, hinf⟩ := I.inner_infinite 1
-  have hq_pos : 0 < ‖q‖ := norm_pos_iff.mpr (additiveInnerRoom_ne_zero_pub hq)
-  by_contra hlt
-  rw [not_le] at hlt
-  set ε : ℝ := (‖I.innerInfinite 0 q w - c‖ - ρ) / 2 with hε_def
-  have hε : 0 < ε := by rw [hε_def]; linarith
-  set R : ℝ := max ‖q‖ (C / ε + 1)
-  have hR_pos : 0 < R := lt_of_lt_of_le hq_pos (le_max_left _ _)
-  have hqR : ‖q‖ < 2 * R := by
-    have hle : ‖q‖ ≤ R := le_max_left _ _
-    linarith
-  have hz_r : ‖(0 : ℂ)‖ < r := by simpa only [norm_zero] using hr
-  have hz_2r : ‖(0 : ℂ)‖ < 2 * r := by simpa only [norm_zero] using (by linarith : 0 < 2 * r)
-  have hz_cap : ‖(0 : ℂ)‖ ^ d * R < 128 * ‖q‖ := by
-    rw [norm_zero, zero_pow hd.ne', zero_mul]
-    positivity
-  have h1 := hmem R q 0 w hq hqR hz_2r hw hz_cap
-  have h2 := hinf R q 0 w hq hqR hz_r hw hz_cap
-  simp only [Finset.range_one, Finset.sum_singleton, pow_zero, mul_one, norm_zero, pow_one,
-    zero_add] at h2
-  have hCR : C * R⁻¹ < ε := by
-    have hR_gt : C / ε < R := by
-      have : C / ε + 1 ≤ R := le_max_right _ _
-      linarith
-    have hmul : C < R * ε := (div_lt_iff₀ hε).mp hR_gt
-    calc C * R⁻¹ = C / R := div_eq_mul_inv C R
-      _ < ε := (div_lt_iff₀ hR_pos).mpr (by linarith)
-  have htri : ‖I.innerInfinite 0 q w - c‖ ≤
-      ‖I.inner R q 0 w - c‖ + ‖I.inner R q 0 w - I.innerInfinite 0 q w‖ := by
-    calc ‖I.innerInfinite 0 q w - c‖
-        = ‖(I.inner R q 0 w - c) - (I.inner R q 0 w - I.innerInfinite 0 q w)‖ := by ring_nf
-      _ ≤ ‖I.inner R q 0 w - c‖ + ‖I.inner R q 0 w - I.innerInfinite 0 q w‖ := norm_sub_le _ _
-  linarith [hε_def]
 
 /-! ### 5. Algebraic closure of `IsAtomic` -/
 

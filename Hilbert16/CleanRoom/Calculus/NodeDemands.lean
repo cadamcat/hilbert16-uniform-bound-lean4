@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.RawTransition
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SeriesTransition
-import Hilbert16.CleanRoom.Calculus.SheetExpansion
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.PrefixSupport
 /-! # The transitions of the re-expanded raw functions from finitely many old estimates
 
 A point of a node carries two adjacent sheets over one input, the rate of the current symbol, and readings of the old
@@ -32,7 +12,6 @@ finitely many old items, and then for every number of derivatives finitely many 
 uniformly in the points; the constants of the old estimates are absorbed by the distance, which is asked last.
 Source: `04-calculus.tex:46–77,95–109,291–306,494–537,1005–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -316,56 +295,6 @@ theorem transition_demands_below (α : Space j.castSucc.val) {cutoff : ℝ} {G :
   obtain ⟨D, within, pays⟩ := exists_of_stage clean ((h N).small deeper)
   exact ⟨D, fun d hd => (within d hd).2, pays⟩
 
-/-- For every budget there are finitely many old labels and transitions, and then for every number of derivatives finitely many
-demands at them on the old raw functions, the equations and the owning symbols, which pay the transition of a re-expanded raw
-function at every point which meets them. Source: `03-separation.tex:1107–1115`; `04-calculus.tex:46–77,291–306,1060–1105`. -/
-theorem transition_demands (α : Space j.castSucc.val) {B cutoff : ℝ} (deeper : B < cutoff) {G : Finset ℝ}
-    (complete : ∀ a < cutoff, seriesValue symbols A clean sign j.succ (PacketLabel.child j α a).2 ≠ 0 → a ∈ G) :
-    ∃ t : Finset (OldItem m q), ∀ N : ℕ, ∃ D : Finset (Demand m n k q), (∀ d ∈ D, d.Within t) ∧
-      ∀ z : NodePoint symbols A sign j, z.Exact → (∀ d ∈ D, z.Meets clean gain c d) →
-        ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N →
-          Small (fun y => seriesValue symbols A clean sign j.castSucc α z.here (z.inner y) -
-            ∑ a ∈ G, Complex.exp (-(a : ℂ) * z.rate (z.inner y)) *
-              seriesValue symbols A clean sign j.succ (PacketLabel.child j α a).2 z.next (z.outer y)) z.point w B z.scale := by
-  obtain ⟨t, h⟩ := transition_demands_below clean gain0 c0 low α complete
-  exact ⟨t, h B deeper⟩
-
-/-- Finitely many labels and transitions, and then finitely many demands at them, bound a re-expanded raw function of the next
-depth, with a given number of derivatives, on the outer sheet by every positive power.
-Source: `04-calculus.tex:95–109,1018–1049`. -/
-theorem raw_demands (α : Space j.succ.val) {ε : ℝ} (pos : 0 < ε) :
-    ∃ t : Finset (OldItem m q), ∀ N : ℕ, ∃ D : Finset (Demand m n k q), (∀ d ∈ D, d.Within t) ∧
-      ∀ z : NodePoint symbols A sign j, z.Exact → (∀ d ∈ D, z.Meets clean gain c d) →
-        ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N →
-          Small (fun y => seriesValue symbols A clean sign j.succ α z.next (z.outer y)) z.point w (-ε) z.scale := by
-  obtain ⟨t, h⟩ := (demandFamily (A := A) clean gain0 c0 low).series_outer α
-  refine ⟨t, fun N => ?_⟩
-  obtain ⟨D, within, pays⟩ := exists_of_stage clean ((h N).small (neg_lt_zero.mpr pos))
-  exact ⟨D, fun d hd => (within d hd).2, pays⟩
-
 end Requests
-
-variable (P sign j) in
-/-- A step of some order has one below all increments of the node. Source: `04-calculus.tex:978–1004`. -/
-theorem exists_gain {p : ℝ} (pos : 0 < p) :
-    ∃ gain : ℝ, 0 < gain ∧ gain ≤ p ∧ ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g := by
-  classical
-  let T := (closureValues_finite (fullOwningSeeds P sign j) p).toFinset
-  obtain ⟨g, hg, least⟩ := (insert p T).exists_min_image id ⟨p, Finset.mem_insert_self _ _⟩
-  have le (x : ℝ) (hx : x ∈ closureValues (fullOwningSeeds P sign j)) : g ≤ x := by
-    rcases le_total x p with h | h
-    · exact least x (Finset.mem_insert_of_mem ((closureValues_finite _ p).mem_toFinset.mpr ⟨hx, h⟩))
-    · exact (least p (Finset.mem_insert_self _ _)).trans h
-  refine ⟨g, ?_, least p (Finset.mem_insert_self _ _), le⟩
-  rcases Finset.mem_insert.mp hg with rfl | h
-  · exact pos
-  · exact closureValues_pos _ ((closureValues_finite _ p).mem_toFinset.mp h).1
-
-#print axioms exists_of_stage
-#print axioms demandFamily
-#print axioms transition_demands_below
-#print axioms transition_demands
-#print axioms raw_demands
-#print axioms exists_gain
 
 end Hilbert16.CleanRoom.Series

@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A common ordinary room over a bounded range of Taylor orders
 
 Each allowed order supplies a room and an angle ceiling. A finite
@@ -23,7 +11,6 @@ calculation can choose their common room before its test strips.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,223–241,663–694,795–869`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -88,7 +75,6 @@ theorem exists_windowServesThroughOrders
     intro n₁ b₁ R₁ ι A sides joins hj ht angular explicit inner low powers near' trial fit larger starts
     exact serve' A sides joins hj ht angular explicit inner low powers trial (fit.trans (roomSubset order)) larger starts
 
-
 /-- At bounded orders, a fixed jet bound for each Taylor order gives
 one bound for the window services of the request class at each
 admitted power. -/
@@ -137,50 +123,5 @@ theorem exists_windowServesThroughOrders_forPowers (admitted : ℝ → Prop)
         (∀ j, Q.maximumJoinEpsilon j ≤ cap j) →
           WindowServesRoomsWith K mark J p near depth jets Q := by
   exact exists_windowServesThroughOrders_forPowers_fin admitted fun order => perOrder order.val
-
-/-- At bounded orders, a fixed jet bound for each Taylor order gives
-one bound for all the window services of the request class. -/
-theorem exists_windowServesThroughOrders_atUniformJets
-    (perOrder : ∀ order : ℕ, ∃ (cap : Fin m → ℝ) (near : Set (ComplexSpace n)) (jets : ℕ),
-      (∀ j, 0 < cap j) ∧ RealNeighbourhood K near ∧ WindowBackgroundsIn K near J ∧
-      ∀ Q : PacketRequest m n k b, Q.jetOrder ≤ jetOrder → Q.taylorOrder = order →
-        (∀ j, Q.maximumJoinEpsilon j ≤ cap j) →
-          WindowServesRoomsWith K mark J power near depth jets Q) :
-    ∃ (cap : Fin m → ℝ) (near : Set (ComplexSpace n)) (jets : ℕ),
-      (∀ j, 0 < cap j) ∧ RealNeighbourhood K near ∧ WindowBackgroundsIn K near J ∧
-      ∀ Q : PacketRequest m n k b, Q.jetOrder ≤ jetOrder → Q.taylorOrder ≤ bound →
-        (∀ j, Q.maximumJoinEpsilon j ≤ cap j) →
-          WindowServesRoomsWith K mark J power near depth jets Q := by
-  obtain ⟨cap, near, jets, positive, room, backgrounds, serve⟩ :=
-    exists_windowServesThroughOrders_forPowers (admitted := fun p => p = power) (depth := depth)
-      (jetOrder := jetOrder) (bound := bound) fun order => by
-        obtain ⟨cap, near, jets, positive, room, backgrounds, read⟩ := perOrder order
-        exact ⟨cap, near, jets, positive, room, backgrounds, fun _ same => same.symm ▸ read⟩
-  exact ⟨cap, near, jets, positive, room, backgrounds, serve power rfl⟩
-
-/-- Uniform window service from the finite class of Taylor orders. -/
-theorem exists_windowServesThroughOrders_withUniformJets
-    (perOrder : ∀ order : Fin (bound + 1), ∃ (cap : Fin m → ℝ) (near : Set (ComplexSpace n)) (jets : ℕ),
-      (∀ j, 0 < cap j) ∧ RealNeighbourhood K near ∧ WindowBackgroundsIn K near J ∧
-      ∀ Q : PacketRequest m n k b, Q.jetOrder ≤ jetOrder → Q.taylorOrder = order.val →
-        (∀ j, Q.maximumJoinEpsilon j ≤ cap j) →
-          WindowServesRoomsWith K mark J power near depth jets Q) :
-    ∃ (cap : Fin m → ℝ) (near : Set (ComplexSpace n)) (jets : ℕ),
-      (∀ j, 0 < cap j) ∧ RealNeighbourhood K near ∧ WindowBackgroundsIn K near J ∧
-      ∀ Q : PacketRequest m n k b, Q.jetOrder ≤ jetOrder → Q.taylorOrder ≤ bound →
-        (∀ j, Q.maximumJoinEpsilon j ≤ cap j) →
-          WindowServesRoomsWith K mark J power near depth jets Q := by
-  obtain ⟨cap, near, jets, positive, room, backgrounds, serve⟩ :=
-    exists_windowServesThroughOrders_forPowers_fin (admitted := fun p => p = power) (depth := depth)
-      (jetOrder := jetOrder) (bound := bound) fun order => by
-        obtain ⟨cap, near, jets, positive, room, backgrounds, read⟩ := perOrder order
-        exact ⟨cap, near, jets, positive, room, backgrounds, fun _ same => same.symm ▸ read⟩
-  exact ⟨cap, near, jets, positive, room, backgrounds, serve power rfl⟩
-
-#print axioms exists_windowServesThroughOrders_withUniformJets
-#print axioms exists_windowServesThroughOrders_forPowers
-#print axioms WindowServesRoomsWith.restrict_room_raise_jets
-#print axioms exists_windowServesThroughOrders_atUniformJets
-#print axioms exists_windowServesThroughOrders
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ContactRationalField
 import Hilbert16.ScalarSubdivision.ProfileFactorKernels
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
-import Hilbert16.ScalarSubdivision.ScalarFactorPullback
+import Hilbert16.ScalarSubdivision.ContactRationalField
 import Hilbert16.ScalarSubdivision.SplitAnalyticField
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # Fixed normalized rational contact kernels on compact baseline families -/
 
 noncomputable section
@@ -73,7 +61,5 @@ theorem exists_contactScalarKernels {s n N q : ℕ} {U : Fin s → Space n → �
     exact (normalizedField_factorization_at_baseline F G hG y X
       (hbase y hy).1 (hbase y hy).2.1).trans
         (congrArg (fun z => fieldProfileValue F y 0 * z) (hv k y X 0).symm)
-
-#print axioms exists_contactScalarKernels
 
 end Hilbert16.ScalarSubdivision

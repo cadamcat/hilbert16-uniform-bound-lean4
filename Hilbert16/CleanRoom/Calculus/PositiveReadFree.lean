@@ -1,38 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveFreeLeaf
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePremise
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveReadCases
-import Hilbert16.CleanRoom.Calculus.PositiveReadPlace
 import Hilbert16.CleanRoom.Calculus.PositiveReadSequence
-import Hilbert16.CleanRoom.Calculus.PositiveReadValues
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveZeroPackets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.CleanRoom.Calculus.PositiveReadCases
 /-! # The decay after a free derivative along one sequence, read in one band
 
 The leaf of the earliest free index of a word has one exponent `a > 0` at the node of the index (a dummy exponent below
@@ -45,7 +12,6 @@ of the packet of the word, and the deleted terms are measured at the band's own 
 `Re Z_r ≥ exp f_r / (1 + f_r) ^ N` and `f_r ≥ f_node ≥ 0` for `b ≤ r ≤ node` at ready points
 (`weightedDecay_of_bound`, `weightedDecay_of_two`). Source: `03-separation.tex:1409–1427`; `04-calculus.tex:494–537,575–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -202,39 +168,6 @@ theorem CoreConfiguration.absorb_facts (c : CoreConfiguration D continuation roo
   rw [hscale]
   exact div_le_div_of_nonneg_left (Real.exp_pos _).le (pow_pos (by linarith) _) hpowle
 
-/-- A bound `K exp (-a Re Z_r)` with `a > 0` at points of the room of a band `b ≤ r ≤ node`, ready at the levels `q`,
-beats every weight `exp (w f_node)`: at ready points `f_r ≥ f_node ≥ 0`, and the retained buffer gives
-`Re Z_r ≥ exp f_r / (1 + f_r) ^ N`. -/
-theorem CoreConfiguration.weightedDecay_of_bound_at (c : CoreConfiguration D continuation room words) {sign : Bool}
-    {b r node : Fin m} (hbr : b ≤ r) (hrn : r ≤ node) {a : ℝ} (ha : 0 < a) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (roomO : ∀ q, z q ∈ ((c.O.family.test (i q)).geometry.room sign b).domain)
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re) (Y : ℕ → ℂ)
-    (bound : ∃ K : ℝ, ∀ᶠ q in atTop, ‖Y q‖ ≤
-      K * Real.exp (-a * (((c.O.family.test (i q)).geometry.determination sign b).scale r (z q)).re))
-    (weight : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∀ᶠ q in atTop, Real.exp (weight * (c.O.family.test (i q)).path.referenceLog node (z q).re) * ‖Y q‖ ≤ η := by
-  obtain ⟨K, hK⟩ := bound
-  obtain ⟨F₀, absorb⟩ := exists_log_absorb c.O.family.bufferBound K weight ha hη
-  filter_upwards [hK, tendsto_natCast_atTop_atTop.eventually_ge_atTop F₀] with q hq hF
-  obtain ⟨logr, hgf, hg0, hS⟩ := c.absorb_facts hbr hrn (i q) (z q) q (roomO q) (ready q)
-  calc Real.exp (weight * (c.O.family.test (i q)).path.referenceLog node (z q).re) * ‖Y q‖ ≤
-        Real.exp (weight * (c.O.family.test (i q)).path.referenceLog node (z q).re) *
-          (K * Real.exp (-a * (((c.O.family.test (i q)).geometry.determination sign b).scale r (z q)).re)) :=
-        mul_le_mul_of_nonneg_left hq (Real.exp_pos _).le
-    _ ≤ η := absorb _ _ _ (hF.trans logr) hgf hg0 hS
-
-/-- A bound `K exp (-a Re Z_node)` with `a > 0` at points of the room of a band at or before the node, ready at the
-levels `q`, beats every weight `exp (w f_node)`. -/
-theorem CoreConfiguration.weightedDecay_of_bound (c : CoreConfiguration D continuation room words) {sign : Bool}
-    {b node : Fin m} (hbn : b ≤ node) {a : ℝ} (ha : 0 < a) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (roomO : ∀ q, z q ∈ ((c.O.family.test (i q)).geometry.room sign b).domain)
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re) (Y : ℕ → ℂ)
-    (bound : ∃ K : ℝ, ∀ᶠ q in atTop, ‖Y q‖ ≤
-      K * Real.exp (-a * (((c.O.family.test (i q)).geometry.determination sign b).scale node (z q)).re))
-    (weight : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∀ᶠ q in atTop, Real.exp (weight * (c.O.family.test (i q)).path.referenceLog node (z q).re) * ‖Y q‖ ≤ η :=
-  c.weightedDecay_of_bound_at hbn le_rfl ha i z roomO ready Y bound weight hη
-
 /-- A bound `M exp (-a Re Z_node) + K exp (-a Re Z_b)` with `a > 0` at points of the room of a band `b` at or before
 the node, ready at the levels `q`, beats every weight `exp (w f_node)`. -/
 theorem CoreConfiguration.weightedDecay_of_two (c : CoreConfiguration D continuation room words) {sign : Bool}
@@ -258,11 +191,5 @@ theorem CoreConfiguration.weightedDecay_of_two (c : CoreConfiguration D continua
   have e₃ := mul_le_mul_of_nonneg_left hq hE
   rw [mul_add] at e₃
   linarith
-
-#print axioms CoreConfiguration.freeBound_along_of_placed
-#print axioms CoreConfiguration.absorb_facts
-#print axioms CoreConfiguration.weightedDecay_of_bound_at
-#print axioms CoreConfiguration.weightedDecay_of_bound
-#print axioms CoreConfiguration.weightedDecay_of_two
 
 end Hilbert16.CleanRoom

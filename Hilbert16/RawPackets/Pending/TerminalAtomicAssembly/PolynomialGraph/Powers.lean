@@ -1,11 +1,8 @@
 import Mathlib.Algebra.Ring.GeomSum
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Polynomials
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Rescaling
 /-! # Positive rational powers and polynomial root equations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers

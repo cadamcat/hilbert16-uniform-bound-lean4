@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.L2Admit
 import Hilbert16.TerminalAnnuli.L2Bridge
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
+import Hilbert16.TerminalAnnuli.ClockBounds
 /-!
 # Displacement of nearby actual passages at half margin
 
@@ -72,7 +66,5 @@ theorem l2_displacement_le (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P �
     (fun j => ((N.profiles.statePower j : ℚ) : ℝ))
     (annulusChi N p) W Fv A0 (m / 2) ε₀ K θa θb (l2LeftSet C N A0c)
     hm2 hK hW hF hFK hρL hρR hsmall hs hst ht
-
-#print axioms l2_displacement_le
 
 end Hilbert16.TerminalAnnuli

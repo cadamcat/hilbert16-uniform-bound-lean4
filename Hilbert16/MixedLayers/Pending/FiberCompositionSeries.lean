@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.CompositionCongr
 import Hilbert16.MixedLayers.Pending.CompositionSeries
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
+import Hilbert16.MixedLayers.FastJointSeries
 /-!
 # Fiber compositions are joint power series substitutions
 -/

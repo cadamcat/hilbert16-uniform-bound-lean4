@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The real directional derivative of an actual central representative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -104,10 +95,5 @@ theorem derivativeRealField_value (P : RealPacketField Tag F n b)
     (derivativeRealField P J).value x = fderiv ℝ P.value x (Pi.single j 1) := by
   change (J.core.realFunction x).re = _
   rw [derivativePacket_realValue P J hx, Complex.ofReal_re]
-
-#print axioms derivativeRealField
-#print axioms derivativePacket_realValue
-#print axioms realDirectionalJet_of_germ
-#print axioms realCentralJet_actual
 
 end Hilbert16.CleanRoom

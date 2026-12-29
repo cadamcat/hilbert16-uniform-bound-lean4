@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BackgroundRealJet
-import Hilbert16.CleanRoom.RealInputs
 import Hilbert16.EliminationCharts.PacketRestrictionComposition
 /-! # First-band jet bounds at the selected real anchors
 
@@ -17,7 +9,6 @@ jet constant and its own rate thresholds.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:46–77,95–109,
 141–158,197–205,704–794`, `05-elimination.tex:120–131`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Background
@@ -77,9 +68,5 @@ theorem sampled_jet (I : IndependentAnchorTests T rates) (q : ℕ)
   intro color
   rw [← input]
   exact (congrArg (fun z : ℂ => ‖z‖) (eq (List.ofFn color))).symm.le.trans (jets color)
-
-#print axioms anchor_ready
-#print axioms real_below
-#print axioms sampled_jet
 
 end Hilbert16.CleanRoom.Background

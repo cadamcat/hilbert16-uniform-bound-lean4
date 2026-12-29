@@ -1,72 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularNativeMarkedData
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.PreparedSelectedList
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedMarkedRead
 import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRoot
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptMember
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledUnreservedClasses
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.TerminalAtlas.InitialChartCore
+import Hilbert16.CleanRoom.Calculus.ScheduledFixedMarkedRead
 /-! # The initial chart induction at a measured positive scalar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -118,18 +56,7 @@ theorem MeasuredSweptList.sourcedScalarInduction
     rw [Subsingleton.elim e 0]
     exact joinless
 
-theorem MeasuredSweptList.scalarInduction
-    (law : MeasuredSweptList V near order (fun _ : Fin 1 => FrameAtom.context C))
-    (positive : C.tree.array.IsPositive) :
-    Nonempty (ScheduledChartInduction V (fun _ => near) order (fun _ : Fin 1 => FrameAtom.context C)) := by
-  obtain ⟨H⟩ := law.sourcedScalarInduction positive
-  exact ⟨H.toScheduledChartInduction⟩
-
-#print axioms MeasuredSweptList.sourcedScalarInduction
-#print axioms MeasuredSweptList.scalarInduction
-
 end Hilbert16.CleanRoom.JointGrowth
-
 
 namespace Hilbert16.CleanRoom.Route
 
@@ -147,21 +74,6 @@ variable {D : RealFlagCoordinates F n b} {E : FlagChartExtension D} {free : Set 
 local notation "base" => initialChartCore D hm E free opened inside
 local notation "atoms" => (fun _ : Fin 1 => FrameAtom.context base)
 
-/-- The initial ordinary chart has coherence order zero. Its sole
-occurrence has only the zero child, so no deletion is required.
-Source: `04-calculus.tex:90–139,141–158,662–673`. -/
-theorem scheduledChartInduction_initialChart (frame : RootFrame D base)
-    (anchors : PacketRegimeWitness base) :
-    ∃ (chart : ServedChart base) (room : Set (ComplexSpace n)),
-      Nonempty (ScheduledChartInduction chart (fun _ => room) 0 atoms) := by
-  obtain ⟨chart, room, law⟩ := measuredSweptList_initialChart frame anchors
-  refine ⟨chart, room, law.scalarInduction ?_⟩
-  intro sign ν hν
-  change (Retest.CoefficientArray.constantHom m (ComplexOrdinaryGerm b) 1).coeff ν = 0
-  rw [Retest.CoefficientArray.coeff_constantHom, if_neg (ne_of_lt hν)]
-
 end Initial
-
-#print axioms scheduledChartInduction_initialChart
 
 end Hilbert16.CleanRoom.Route

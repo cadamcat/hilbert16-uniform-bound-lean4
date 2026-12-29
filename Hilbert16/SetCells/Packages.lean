@@ -1,11 +1,8 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Kernels
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
 import Hilbert16.SetCells.OMinimal.Decomposition
@@ -37,9 +34,5 @@ every planar parameter fiber. Source: 09-subdivision.tex:57–67, 670–681. -/
 theorem boundary_fiber_finiteness_proof : Preparation.UniformBoundaryFiberFiniteness :=
   OMinimal.uniformBoundaryFiberFiniteness_of_oMinimal Reduced.oMinimalLine_of_reduced
     Reduced.genericAnalyticity_of_reduced
-
-#print axioms Hilbert16.Blueprint.Packages.analytic_cell_refinement_proof
-
-#print axioms Hilbert16.Blueprint.Packages.boundary_fiber_finiteness_proof
 
 end Hilbert16.Blueprint.Packages

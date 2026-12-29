@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.RetargetedResponseGrowth
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputFamily
 /-! # Coverage on a retained request on the same input paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -43,7 +35,5 @@ theorem PacketFamilyCoverage.retainedInput
     exact (cover i z oldWindow).weaken refines
   rw [evaluation i]
   exact move (congrFun tests i).symm ready
-
-#print axioms PacketFamilyCoverage.retainedInput
 
 end Hilbert16.Blueprint

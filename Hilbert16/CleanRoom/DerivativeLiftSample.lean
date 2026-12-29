@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.DerivativeAdmission
-import Hilbert16.CleanRoom.DerivativeConstruction
 import Hilbert16.CleanRoom.DerivativeCoverage
-import Hilbert16.CleanRoom.FactorAtoms
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RetainedLiftEvaluation
-import Hilbert16.LocalElimination.TestLaws
 /-! # The entire derivative atom list at a matched target -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -78,7 +56,5 @@ theorem continued_atom
     le (L.evaluation q) (E q) old a coverage (L.domains q _ base) input (L.jets q)
     (paid a).2.1 (L.germs q _ base)
   exact ⟨result.1 fun _ _ _ _ => inside,result.2⟩
-
-#print axioms continued_atom
 
 end Hilbert16.CleanRoom.Calculation

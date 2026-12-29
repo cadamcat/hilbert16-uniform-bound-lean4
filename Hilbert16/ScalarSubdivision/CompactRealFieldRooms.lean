@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.CompactProfileRooms
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 /-! # Finite uniform complex rooms around compact real argument sets -/
 
 noncomputable section
@@ -50,7 +47,5 @@ theorem compact_real_field_room_cover {N : ℕ} (E : BoundedAnalyticField N)
   dsimp only
   rw [heq]
   exact hyv
-
-#print axioms compact_real_field_room_cover
 
 end Hilbert16.ScalarSubdivision

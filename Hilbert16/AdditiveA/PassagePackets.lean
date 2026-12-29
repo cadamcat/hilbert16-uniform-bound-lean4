@@ -1,33 +1,7 @@
 import Hilbert16.AdditiveA.ChargeDataExists
-import Hilbert16.AdditiveA.ChargeDispersal
-import Hilbert16.AdditiveA.PassageExistence
-import Hilbert16.AdditiveA.Pending.ChargeTerminalAdmissible
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.AdditiveA.TerminalRegular
-import Hilbert16.AdditiveA.TerminalRetest
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.LocalElimination.Source.ForwardConcreteCohort
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartFrame
 import Hilbert16.RawPackets.AdditiveACanonicalConcretePlanSources
-import Hilbert16.RawPackets.ChartFrameRawSource
 import Hilbert16.RawPackets.PrimitiveControlledFamilyEstimates
+import Hilbert16.AdditiveA.TerminalRetest
 /-!
 # Retestable packets of the damped additive passage
 

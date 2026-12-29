@@ -1,33 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledActiveSquare
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPhysicalRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalStep
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLowerBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleActive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
 /-! # Conditioning at a retained equation after a physical change -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -86,7 +60,5 @@ theorem continue_square
       (inv_anti₀ (pow_pos (pow_pos pos _) _) (pow_le_pow_left₀ (pow_pos pos _).le gap _)) hL.le)
   rw [pow_add, pow_mul, mul_inv, mul_mul_mul_comm K L]
   exact ⟨pos, X.square Z (by positivity) v.2.1 bound u.2⟩
-
-#print axioms continue_square
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

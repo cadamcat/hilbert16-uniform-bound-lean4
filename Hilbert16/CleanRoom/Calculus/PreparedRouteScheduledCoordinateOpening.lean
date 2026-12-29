@@ -1,39 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExplicitCoordinate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveRatio
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # An independent transverse input at the selected physical points -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -141,15 +113,5 @@ theorem coordinate (a : ℕ) :
   exact U.samples.scalar _ _
 
 end ScheduledCoordinateOpening
-
-#print axioms ScheduledCurrentRetest.open_coordinate
-#print axioms ScheduledCoordinateOpening.dimension
-#print axioms ScheduledCoordinateOpening.index
-#print axioms ScheduledCoordinateOpening.uncut
-#print axioms ScheduledCoordinateOpening.through
-#print axioms ScheduledCoordinateOpening.prior
-#print axioms ScheduledCoordinateOpening.hit
-#print axioms ScheduledCoordinateOpening.blocks
-#print axioms ScheduledCoordinateOpening.coordinate
 
 end Hilbert16.CleanRoom.Route

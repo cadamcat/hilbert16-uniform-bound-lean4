@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.IndependentDerivatives.SourceControls.SourceRetention
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BandApprox
 import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
+import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
 /-! # The reserve of a supported background exponential
 
 The exponential rule spends a fraction of the ordinary source precision
@@ -33,7 +10,6 @@ transition estimates.
 Source: 03-separation.tex:174–205; 04-calculus.tex:315–354,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -730,8 +706,5 @@ theorem expBackgroundLastTailCoreOf_reserveTransport (C : PacketCore Tag F n b)
   obtain ⟨TB, measured⟩ := lastExpBounds_with_reserve C p hp0 hlast l R hR W hW ι A E B K hK
   rw [← pow_one B.joinReserve] at measured
   exact ⟨TB, measured⟩
-
-#print axioms exponentialBandSources_atReserve
-#print axioms expBackgroundLastTailCoreOf_reserveTransport
 
 end Hilbert16.OwningSymbols

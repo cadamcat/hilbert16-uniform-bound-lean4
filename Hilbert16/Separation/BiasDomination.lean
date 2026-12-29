@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RootNarrowing
 /-!
 Domination of the inward bias over the geometry error and the correction
 errors of the retained scales, by a fixed numerical factor. At a zero of the

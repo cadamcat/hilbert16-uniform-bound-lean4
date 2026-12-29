@@ -3,7 +3,6 @@ import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealClasses
 /-! # Real jets of sums of adjacent logarithm gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -67,7 +66,5 @@ theorem initialGap_jets_from_adjacent {m k : ℕ} {F : FlagSignature m k}
         _ = B * (gap i e u + gap e j u) * plog p (gap i j u) := by ring
         _ = B * gap i j u * plog p (gap i j u) := by
           exact congrArg (fun g => B * g * plog p (gap i j u)) (congrFun sum u).symm
-
-#print axioms initialGap_jets_from_adjacent
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

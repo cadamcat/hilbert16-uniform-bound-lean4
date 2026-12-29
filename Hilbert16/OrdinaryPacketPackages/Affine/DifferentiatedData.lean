@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Bounds
-import Hilbert16.OrdinaryPacketPackages.Affine.Coefficients
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Formulas
-import Hilbert16.OrdinaryPacketPackages.Affine.Growth
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Sources
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
 /-!
 # Differentiated packet bounds under an affine ordinary change
 
@@ -186,14 +169,6 @@ def oldIndex {U : UniformPacketBounds A E}
     direction := dirOf x.1.1.1
     index := x.2 }
 
-theorem oldIndex_precision {U : UniformPacketBounds A E}
-    (s : PacketSourceIndex (pullUniformBounds b c L U)) :
-    s.term.precision = (oldIndex b c L s).term.precision := rfl
-
-theorem oldIndex_costLower {U : UniformPacketBounds A E}
-    (s : PacketSourceIndex (pullUniformBounds b c L U)) :
-    s.term.costLower = (oldIndex b c L s).term.costLower := rfl
-
 theorem oldIndex_joinIndex {U : UniformPacketBounds A E}
     (s : PacketSourceIndex (pullUniformBounds b c L U)) :
     s.term.mechanism.joinIndex = (oldIndex b c L s).term.mechanism.joinIndex :=
@@ -247,14 +222,6 @@ theorem oldIndex_active {U : UniformPacketBounds A E}
   rw [oldAtom_sourceRegion] at hr
   exact ⟨⟨⟨hr.1.1, hr.1.2.1, (withLogFloor_ready hr.1.2.2).1⟩, hr.2⟩,
     right_ne_zero_of_mul hz.2⟩
-
-theorem cost_loss_nonneg {U : UniformPacketBounds A E}
-    (s : PacketSourceIndex (pullUniformBounds b c L U)) {z : ℂ} (hz : z ∈ s.active)
-    (V : VanishingModulus) {K : ℝ} (hK : 0 ≤ K) : 0 ≤ V.value z.re * s.term.cost z + K := by
-  have := s.term.cost_positive z (Hilbert16.Blueprint.PacketSourceIndex.mem_room_of_mem_active hz) (Hilbert16.Blueprint.PacketSourceIndex.ready_of_mem_active hz) hz.2
-  have := V.nonnegative z.re
-  positivity
-
 
 /-- Pulled normalization and join data fixed before every numerical loss
 level on the pulled source list. -/

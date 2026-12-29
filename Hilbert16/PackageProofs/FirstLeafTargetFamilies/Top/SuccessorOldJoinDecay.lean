@@ -1,23 +1,12 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.ChildUpgradeTransport.Identities
+import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SuccessorOldJoinIdentity
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.AdjacentLaterScales
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.EnteringExceptionalCollar
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.JoinSourceDecay
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.OldJoinAbsorption
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.OldPieceGrowth
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathReadiness
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SuccessorOldJoinIdentity
-import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.CollarDefects
-import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
 /-!
 # Uniform old-join decay on the actual successor family
 

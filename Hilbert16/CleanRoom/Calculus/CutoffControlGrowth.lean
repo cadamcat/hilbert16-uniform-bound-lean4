@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CutoffCrossLoss
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
 import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.GraphFactorRegions
-import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
 /-! # Cutoff control from growth alone
 
 When the requested terminal coefficients and the retained backgrounds are bounded, every loss factor of a scalar at a
@@ -20,7 +7,6 @@ point at or below a side is affine in any bound of the scales of the rooms there
 grow with these, the normalizations are exponentials of the scales. No formula of the scalar is used.
 Source: `03-separation.tex:149–158,174–191`; `04-calculus.tex:95–109,407–415`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -104,7 +90,5 @@ theorem cutoffFactorControl_of_growth {K : PacketCore Tag F n b} {E : ∀ i, Pac
       (fun l hl => scale sign q.band l hl room) w (Finset.le_sup (f := List.length) hw)
     refine bound.trans ?_
     nlinarith [abs_nonneg M, abs_nonneg B₀]
-
-#print axioms cutoffFactorControl_of_growth
 
 end Hilbert16.CleanRoom.ScaleLoss

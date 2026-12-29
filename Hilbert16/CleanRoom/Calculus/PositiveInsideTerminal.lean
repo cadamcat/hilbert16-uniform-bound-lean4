@@ -1,15 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCoupledZero
 import Hilbert16.CleanRoom.Calculus.PositiveInsidePoint
 /-! # The terminal limit read inside one band
 
@@ -19,7 +7,6 @@ zero-prefix raw of that band, up to the gap of the previous band on its collar. 
 zero-prefix raw of the band converges to the terminal coefficient. This carries the terminal limit to every band.
 Source: `03-separation.tex:270–294,1288–1299,1409–1427`; `04-calculus.tex:561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -35,8 +22,6 @@ theorem terminalIsolation_value_eq_coupled {D : PacketData C} {V : PacketPathSup
     I.value sign z = (I.next.coupled.packet () sign).value z := by
   rw [I.value_formula, I.normalizer_formula]
   simp only [Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-
-#print axioms terminalIsolation_value_eq_coupled
 
 /-- At a point of the room of a band at or below the inner edge of its own collar, the terminal value of the zero leaf
 is the zero-prefix raw of the band up to `δ`, when on the collar of the previous band the two adjacent zero-prefix raws
@@ -83,8 +68,6 @@ theorem norm_terminal_value_sub_raw_le {D : PacketData C} {V : PacketPathSupply 
     rw [pieceJet ⟨i + 1, hjv⟩ hj room raw] at h
     exact h
 
-#print axioms norm_terminal_value_sub_raw_le
-
 /-- Along anchored points of the inner terminal domains in the room of a band at or below the inner edge of its own
 collar, the zero-prefix raws of that band on the selected evaluations converge to the terminal coefficient, when the
 gaps to the previous band on its collar tend to zero. Source: `03-separation.tex:1288–1299,1409–1427`;
@@ -119,7 +102,5 @@ theorem tendsto_raw_of_terminal_in_band {D : PacketData C} {V : PacketPathSupply
     (T.coefficient true t)
   rw [norm_sub_rev _ (T.value q (z q))] at tri
   linarith
-
-#print axioms tendsto_raw_of_terminal_in_band
 
 end Hilbert16.CleanRoom

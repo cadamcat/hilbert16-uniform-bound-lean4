@@ -1,21 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.ChargeSeriesNorm
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.LargePrefactorUnitBound
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P1Defs
 import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
 /-! # The inner replacement of the finite-anchor kernels with the extraction of `h_Q` -/
 
 noncomputable section

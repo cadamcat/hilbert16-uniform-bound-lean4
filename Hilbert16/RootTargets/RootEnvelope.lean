@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootFamily
 /-
 An empty source family has a trivial integrable envelope.
 
@@ -44,7 +35,5 @@ def rootSourceEnvelope
   spare_cost := by
     intro _i _sign q
     exact nomatch q
-
-#print axioms rootSourceEnvelope
 
 end Hilbert16.RootTargets

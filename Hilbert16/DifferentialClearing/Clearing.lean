@@ -1,13 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.Clearing.AnalyticQuotientData
-import Hilbert16.Blueprint.Matching.Clearing.ClearedAnalyticGraphSystem
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.Clearing.DerivativeOrder
 import Hilbert16.Blueprint.Matching.Clearing.LiftedGeneratorJets
+import Hilbert16.Blueprint.Matching.Clearing.ClearedAnalyticGraphSystem
 import Hilbert16.Blueprint.Matching.ExpressionRegularity
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Graphs.FiniteJetGraphs
 /-!
 # Finite analytic clearing of differential expressions
@@ -761,7 +755,5 @@ theorem cleared_finite_differential_closure_proof {a n m extra k : ℕ}
     refine ⟨?_, ?_⟩
     · simpa only [hpoint] using hdomain'
     · simpa only [← hpoint] using hgraphEq
-
-#print axioms cleared_finite_differential_closure_proof
 
 end Hilbert16.Blueprint.Packages

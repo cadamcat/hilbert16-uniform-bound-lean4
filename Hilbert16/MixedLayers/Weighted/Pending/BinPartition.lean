@@ -1,4 +1,3 @@
-import Hilbert16.MixedLayers.Weighted.Bins
 import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSupport
 /-!
 # Facts on the dyadic partition of unity

@@ -1,25 +1,7 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyEndpoint
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyRecursion
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyRegular
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyTaylor
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.MonomialFlow
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.NilpotentTransfer
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.TransferDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The charge coefficient of a dummy-charge flow through a fundamental matrix -/
 
 noncomputable section

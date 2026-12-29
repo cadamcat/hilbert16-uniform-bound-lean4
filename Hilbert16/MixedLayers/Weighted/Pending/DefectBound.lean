@@ -1,49 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.CentralLift
+import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
 import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightFar
-import Hilbert16.MixedLayers.Weighted.Pending.CentralJetIdentity
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.Assemble
-import Hilbert16.MixedLayers.Weighted.Pending.FarBins
-import Hilbert16.MixedLayers.Weighted.Pending.FinalJetIdentity
 import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
-import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Pending.PlanChartControlled
-import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightPartition
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedJetIdentity
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.Retest.FormalArray
+import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.Assemble
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.SourceDefects
+import Hilbert16.MixedLayers.Weighted.Pending.FinalJetIdentity
 /-! # Defects of bin-weighted extractions -/
 
 noncomputable section
@@ -68,14 +29,6 @@ private theorem liftedFunction_analytic_transport {Tag : Type} {d : ℕ}
   intro r
   cases hgh
   exact hh r
-
-/-- The representatives of `holomorphicLiftedFunction` are holomorphic. -/
-private theorem holomorphicLifted_analytic {Tag : Type} {d : ℕ} {U : Set (ComplexSpace d)}
-    {F : ComplexSpace d → ℂ} (hopen : IsOpen U) (hF : AnalyticOnNhd ℂ F U) :
-    ∀ r, AnalyticOnNhd ℂ
-      ((ExactZeroCharts.holomorphicLiftedFunction Tag d U F hopen hF).value r)
-      ((ExactZeroCharts.holomorphicLiftedFunction Tag d U F hopen hF).domain r) :=
-  fun _ => hF
 
 /-- The prefix raw function of a label that is central, on a band without bins, or of a
 negative charge has holomorphic representatives. -/
@@ -197,59 +150,6 @@ end MixedWeightedChart
 namespace MixedWeightedChart
 
 variable (X : MixedWeightedChart word A) (array : PairedArray m n b)
-
-/-- On the annulus `p` the bin-weighted value is the extraction of the bin below plus the two
-adjacent bin differences, weighted by the tail sums of the partition. -/
-private theorem weightedValue_eq_diff (ν : ℝ) (hν : 0 ≤ ν) (s : Bool) (j : ℕ) (hj : j ≤ m)
-    (α : Space j) (p : ℤ) {x : ComplexSpace (n + k)} (hx : x ∈ X.binAnnulus p)
-    (h₁ : x ∈ (X.rawPres ν hν s (p - 1)).extractDomain j)
-    (h₂ : x ∈ (X.rawPres ν hν s p).extractDomain j)
-    (h₃ : x ∈ (X.rawPres ν hν s (p + 1)).extractDomain j) :
-    X.weightedValue ν hν s j hj α x =
-      (X.rawPres ν hν s (p - 1)).extract j hj α x +
-        (((X.weight p x : ℝ) : ℂ) + ((X.weight (p + 1) x : ℝ) : ℂ)) *
-            ((X.rawPres ν hν s p).extract j hj α x -
-              (X.rawPres ν hν s (p - 1)).extract j hj α x) +
-          ((X.weight (p + 1) x : ℝ) : ℂ) *
-            ((X.rawPres ν hν s (p + 1)).extract j hj α x -
-              (X.rawPres ν hν s p).extract j hj α x) := by
-  classical
-  have hmem : binModulus X.extension X.binNode x ∈ binOpen p := hx.2
-  have hpos : 0 < binModulus X.extension X.binNode x :=
-    lt_trans (zpow_pos (by norm_num : (0 : ℝ) < 2) _) hmem.1
-  have hsum : ∑ᶠ q : ℤ, X.weight q x = 1 := X.finsum_weight hpos
-  have hsupp : Function.support (fun q : ℤ => X.weight q x) ⊆ ({p - 1, p, p + 1} : Finset ℤ) := by
-    intro q hq
-    by_contra hq'
-    simp only [Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hq'
-    have hfar : q < p - 1 ∨ p + 1 < q := by omega
-    exact hq (by simpa [MixedWeightedChart.weight] using binWeight_eq_zero_of_far hmem hfar)
-  have hsum3 : ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), X.weight q x = 1 := by
-    rw [← finsum_eq_sum_of_support_subset (fun q : ℤ => X.weight q x) hsupp]
-    exact hsum
-  rw [X.weightedValue_eq_sum ν hν s j hj α p hx]
-  rw [Finset.sum_insert (by
-        simp only [Finset.mem_insert, Finset.mem_singleton]
-        omega),
-      Finset.sum_insert (by
-        simp only [Finset.mem_insert, Finset.mem_singleton]
-        omega),
-      Finset.sum_singleton] at hsum3 ⊢
-  have hψ : ((X.weight (p - 1) x : ℝ) : ℂ)
-      = 1 - ((X.weight p x : ℝ) : ℂ) - ((X.weight (p + 1) x : ℝ) : ℂ) := by
-    have hcast : (1 : ℂ) = ((X.weight (p - 1) x : ℝ) : ℂ) + ((X.weight p x : ℝ) : ℂ) +
-        ((X.weight (p + 1) x : ℝ) : ℂ) := by
-      have h : ((X.weight (p - 1) x + X.weight p x + X.weight (p + 1) x : ℝ) : ℂ) = 1 := by
-        rw [show X.weight (p - 1) x + X.weight p x + X.weight (p + 1) x = 1 from by
-          rw [← hsum3]; ring]
-        norm_num
-      rw [← h]
-      push_cast
-      ring
-    rw [hcast]
-    ring
-  rw [hψ]
-  ring
 
 /-- The anti-Cauchy–Riemann defect of a requested raw label that is not a weighted band of
 nonnegative charge vanishes identically on its domain in the band room: the raw function has holomorphic

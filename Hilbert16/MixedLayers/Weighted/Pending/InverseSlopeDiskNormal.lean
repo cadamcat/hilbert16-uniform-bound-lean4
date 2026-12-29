@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCoefficientData
 import Hilbert16.MixedLayers.FastInverseSlopeDisk
-import Hilbert16.MixedLayers.FastInverseSlopeNormal
 import Hilbert16.MixedLayers.Pending.InverseSlopeNormalCriterion
 noncomputable section
 

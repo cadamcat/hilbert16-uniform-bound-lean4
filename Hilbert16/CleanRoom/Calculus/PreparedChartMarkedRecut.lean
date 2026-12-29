@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.RestrictionTransport.EvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.RestrictionTransport.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.RestrictionTransport.ResponseInputs
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
+import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 /-! # The marked continuation of a restricted frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -126,8 +102,5 @@ theorem RetainedContinuation.on_product (D : ProductRoom C) {P : PacketData C}
   obtain ⟨V, marked⟩ := continued.continued
   exact ⟨fun R ι A rooms => continued.angular (D.cut R) ι A rooms,
     continued.histories, productMarkedSupply D P regime V marked, marked.on_product D P regime⟩
-
-#print axioms MarkedSamples.on_product
-#print axioms RetainedContinuation.on_product
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestReselection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSelectedCopy
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Exact physical readings at the selected samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -93,10 +77,5 @@ theorem reselect_exact {compare : SlotComparison source}
     change J.rootMap.map (D.anchors.point (t a)) = E.chain.rootMap.map (p.project (D.anchors.point (t a)))
     rw [chart]
     exact read.map
-
-#print axioms ExactSamples.through
-#print axioms ExactSamples.scalar
-#print axioms ExactSamples.scale
-#print axioms reselect_exact
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

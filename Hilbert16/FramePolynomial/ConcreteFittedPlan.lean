@@ -1,27 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Pending.ClearedFitLeafComponents
 import Hilbert16.FramePolynomial.Pending.ConcreteFixedRoomKeeps
 import Hilbert16.FramePolynomial.Pending.FittedDispersalRealDomain
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ConcreteChartDispersalFixedRooms
 /-! # Concrete plans on fitted ordinary rooms
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.OneRateLayers Hilbert16.RawPackets

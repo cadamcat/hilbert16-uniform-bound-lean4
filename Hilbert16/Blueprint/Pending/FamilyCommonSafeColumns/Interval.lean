@@ -1,7 +1,5 @@
 import Hilbert16.MixedLayers.Weighted.Pending.WindowPeriodCounting
-import Hilbert16.SafeColumns.CollarWindow
 import Hilbert16.SafeColumns.Collars
-import Hilbert16.SafeColumns.Lattice
 /-! # Sweep stability on a finite interval -/
 
 noncomputable section

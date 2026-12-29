@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
 import Hilbert16.Separation.SuccessorFamilies
 /-!
 # The packet clauses consumed by the first-leaf families

@@ -1,14 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.ActualDisplacement
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.FactorLipschitz
 import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.FactorLipschitz
 /-!
 # Annulus bounds along actual paths in logarithmic clock time
 
@@ -76,8 +71,5 @@ theorem annulus_bounds_at (P : ScalarIdentityPiece A) {ε : ℝ} (N : AnnulusFor
         (P.coordinate (Fin.append (A.parameter V) (planeCoordinates z))).1
         (P.coordinate (Fin.append (A.parameter V) (planeCoordinates z))).2) (Pi.single j 1))
   linarith
-
-#print axioms traj_profiles_eq
-#print axioms annulus_bounds_at
 
 end Hilbert16.TerminalAnnuli

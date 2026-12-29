@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.EndpointIntegrals.EndpointIdentities
 import Hilbert16.TerminalAnnuli.L2Charts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Chart values at subarc ends are logarithmic chart values
 
@@ -78,7 +69,5 @@ theorem subarc_chart_values (C : LogChartAtlas P)
     rw [hrightPt, hidR1, hθR]
   · show C.state j (rightPt _) = _
     rw [hrightPt, hidR2, hvR]
-
-#print axioms subarc_chart_values
 
 end Hilbert16.TerminalAnnuli

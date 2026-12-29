@@ -1,22 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Division
-import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Endpoint
 import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Leading
+import Hilbert16.CleanRoom.Shift
+import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
 /-! # The real determination and normalization at actual targets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -92,10 +82,6 @@ theorem normalized (ν : Retest.FlagExponent m) (a : ℕ) :
 theorem normalized_real (ν : Retest.FlagExponent m) (a : ℕ) :
     (Q.normalizedValue ν a).im = 0 := by
   rw [normalized (P := P) Q, Complex.ofReal_im]
-
-#print axioms nearby
-#print axioms dependent
-#print axioms normalized_real
 
 end Target
 end Hilbert16.CleanRoom

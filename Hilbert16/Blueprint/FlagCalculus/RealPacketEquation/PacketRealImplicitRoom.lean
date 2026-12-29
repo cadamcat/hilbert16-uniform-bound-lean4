@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 
 /-!
 # `PacketRealImplicitRoom`

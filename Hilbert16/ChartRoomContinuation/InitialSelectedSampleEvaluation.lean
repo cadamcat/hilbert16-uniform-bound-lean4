@@ -1,23 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialSampleAtomGerms
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.FlagEvaluation
 /-! # Evaluation of the initial chart atoms on selected packet tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -81,7 +69,5 @@ theorem initialSelectedSample_evaluation
     | logarithm sign j l => exact retained sign j oldDomain
     | cutoff c => exact Empty.elim c
   exact ⟨newDomain, initialSampleAtom_same_germ E hm old next a z oldDomain newDomain input free⟩
-
-#print axioms initialSelectedSample_evaluation
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

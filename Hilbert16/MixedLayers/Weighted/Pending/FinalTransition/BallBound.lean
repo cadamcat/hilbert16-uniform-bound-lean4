@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransitionShared
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.BallControls
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Scalar
-import Hilbert16.MixedLayers.Weighted.Pending.LaterTransition.SameStage
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
 import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagTransition
+import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.BallControls
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransitionShared
 /-! # Holomorphic final remainders on motion balls -/
 
 noncomputable section
@@ -28,11 +14,6 @@ def widePres (X : MixedWeightedChart word A) (ν : ℝ) (hν : 0 ≤ ν) (p : �
     FlagPresentation X.baseExtension :=
   (X.basePres ν hν).withRoomValue (X.wideRoom ν hν true p) (X.wideRoom_open ν hν true p)
     (X.value ν hν true p) (X.wide_analytic ν hν true p)
-
-/-- The wide presentation has exactly the same extraction functions as the original presentation. -/
-theorem wide_extract (X : MixedWeightedChart word A) (ν : ℝ) (hν : 0 ≤ ν) (p : ℤ)
-    (j : ℕ) (hj : j ≤ m) (α : Space j) :
-    (widePres X ν hν p).extract j hj α = (X.pres ν hν true p).extract j hj α := rfl
 
 /-- Uniform zero-section polydiscs control both the value and analyticity of a transition remainder. -/
 theorem ball_bound (X : MixedWeightedChart word A) (ν : ℝ) (hν : 0 ≤ ν) (p : ℤ)

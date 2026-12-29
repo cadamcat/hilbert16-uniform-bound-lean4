@@ -26,44 +26,6 @@ private lemma leaf_sum_eq {ι : Type} {arity : ι → ℕ} {inputs : Bool}
     have hstart : V.start = 0 := V.start_inputs (Bool.eq_false_iff.2 h)
     rw [hstart, mul_zero, zero_pow (Nat.succ_ne_zero k)]
 
-private lemma norm_sum_le_rho {ι : Type} {arity : ι → ℕ} {inputs : Bool}
-    {X : ℕ → Type} {D : LatestEventSplit ι arity inputs X} (V : LatestEventValues D)
-    {ℓ : ℝ → ℝ} (hℓ : ContinuousOn ℓ (Icc 0 1)) {ρ : ℝ} (hρ : 0 < ρ)
-    (hq : RateBound arity V.rate ℓ ρ) (hsmall : ‖V.start‖ + ∫ s in (0 : ℝ)..1, ℓ s ≤ ρ)
-    (m : ℕ) {s : ℝ} (hs : s ∈ Icc 0 1) :
-    ‖V.sum m s‖ ≤ ρ ^ m := by
-  obtain ⟨hsum, hle⟩ := V.norm_sum_le hℓ hρ hq hsmall m s hs
-  have hℓ0 : ∀ u ∈ Icc (0 : ℝ) 1, 0 ≤ ℓ u := fun u hu =>
-    (tsum_nonneg fun e => by positivity).trans (hq u hu).2
-  have hZ0 : 0 ≤ ‖V.start‖ + ∫ u in (0 : ℝ)..s, ℓ u := by
-    have : 0 ≤ ∫ u in (0 : ℝ)..s, ℓ u := intervalIntegral.integral_nonneg hs.1
-      (fun u hu => hℓ0 u ⟨hu.1, hu.2.trans hs.2⟩)
-    positivity
-  have hZle : ‖V.start‖ + ∫ u in (0 : ℝ)..s, ℓ u ≤ ρ := by
-    refine le_trans ?_ hsmall
-    gcongr
-    apply intervalIntegral.integral_mono_interval le_rfl hs.1 hs.2
-    · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with u hu
-      exact hℓ0 u ⟨hu.1.le, hu.2⟩
-    · exact (hℓ.mono (Icc_subset_Icc le_rfl le_rfl)).intervalIntegrable_of_Icc zero_le_one
-  calc ‖V.sum m s‖ ≤ ∑' F : X m, ‖V.value m F s‖ := norm_tsum_le_tsum_norm hsum
-    _ ≤ _ := hle
-    _ ≤ ρ ^ m := pow_le_pow_left₀ hZ0 hZle m
-
-private lemma summable_rate_sum {ι : Type} {arity : ι → ℕ} {inputs : Bool}
-    {X : ℕ → Type} {D : LatestEventSplit ι arity inputs X} (V : LatestEventValues D)
-    {ℓ : ℝ → ℝ} (hℓ : ContinuousOn ℓ (Icc 0 1)) {ρ : ℝ} (hρ : 0 < ρ)
-    (hq : RateBound arity V.rate ℓ ρ) (hsmall : ‖V.start‖ + ∫ s in (0 : ℝ)..1, ℓ s ≤ ρ)
-    (k : ℕ) {s : ℝ} (hs : s ∈ Icc 0 1) :
-    Summable (fun e : ι => V.rate e s * V.sum (k + arity e) s) := by
-  obtain ⟨hsum, -⟩ := hq s hs
-  refine Summable.of_norm_bounded (hsum.mul_left (ρ ^ k)) (fun e => ?_)
-  rw [norm_mul]
-  calc ‖V.rate e s‖ * ‖V.sum (k + arity e) s‖
-      ≤ ‖V.rate e s‖ * (ρ ^ k * ρ ^ arity e) := by
-        rw [← pow_add]; exact mul_le_mul_of_nonneg_left (norm_sum_le_rho V hℓ hρ hq hsmall (k + arity e) hs) (norm_nonneg _)
-    _ = ρ ^ k * (‖V.rate e s‖ * ρ ^ arity e) := by ring
-
 private lemma summable_norm_event {ι : Type} {arity : ι → ℕ} {inputs : Bool}
     {X : ℕ → Type} {D : LatestEventSplit ι arity inputs X} (V : LatestEventValues D)
     {ℓ : ℝ → ℝ} (hℓ : ContinuousOn ℓ (Icc 0 1)) {ρ : ℝ} (hρ : 0 < ρ)
@@ -171,19 +133,6 @@ private lemma norm_exp_damping_le_one {ι : Type} {arity : ι → ℕ} {inputs :
     have h3 : 0 ≤ t - s := sub_nonneg.2 hst
     exact mul_nonneg (mul_nonneg h1 h2) h3
   exact (Real.exp_le_exp.2 harg).trans (by simp)
-
-private lemma norm_eventTerm_le {ι : Type} {arity : ι → ℕ} {inputs : Bool}
-    {X : ℕ → Type} {D : LatestEventSplit ι arity inputs X} (V : LatestEventValues D)
-    (k : ℕ) {t s : ℝ} (hst : s ≤ t)
-    (p : ((_ : Fin (k + 1)) × (e : ι) × X (k + arity e))) :
-    ‖eventTerm V k t p s‖ ≤ ‖V.rate p.2.1 s‖ * ‖V.value (k + arity p.2.1) p.2.2 s‖ := by
-  dsimp [eventTerm]
-  rw [norm_mul, norm_mul]
-  have h1 := norm_exp_damping_le_one V k hst
-  calc ‖(Real.exp (-(((k : ℝ) + 1) * V.damping * (t - s))) : ℂ)‖ * (‖V.rate p.2.1 s‖ * ‖V.value (k + arity p.2.1) p.2.2 s‖)
-      ≤ 1 * (‖V.rate p.2.1 s‖ * ‖V.value (k + arity p.2.1) p.2.2 s‖) :=
-        mul_le_mul_of_nonneg_right h1 (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-    _ = ‖V.rate p.2.1 s‖ * ‖V.value (k + arity p.2.1) p.2.2 s‖ := one_mul _
 
 private lemma tsum_eventTerm_eq {ι : Type} {arity : ι → ℕ} {inputs : Bool}
     {X : ℕ → Type} {D : LatestEventSplit ι arity inputs X} (V : LatestEventValues D)

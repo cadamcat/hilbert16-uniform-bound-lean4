@@ -1,27 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.NativeRetainedResponseStates
 import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketPlanTrace
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.RawPackets.JointFrameAdmission
 /-! # Retained replies on the selected primitive room
 
@@ -30,7 +10,6 @@ choose one frame packet with its entire retained response receipt on
 that restriction. The plan and admission are those of that packet.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:95–122,1107–1125`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -62,7 +41,5 @@ theorem ChartFrameCohortPlanTrace.exists_retained_on_same_room
   exact ⟨R,retainedTrace,coefficients,
     chartRoomEquivalence_transport core plan rooms (fun _ _ _ => Iff.rfl),
     datumGrowth.trans growth.symm,responses⟩
-
-#print axioms ChartFrameCohortPlanTrace.exists_retained_on_same_room
 
 end Hilbert16.RawPackets

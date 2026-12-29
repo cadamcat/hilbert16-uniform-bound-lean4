@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.Pending.FringeDeterminationBudget
-import Hilbert16.ExponentialMonomial.Pending.RateGapBudgetSmall
 import Hilbert16.ExponentialMonomial.ScaleModulus
+import Hilbert16.ExponentialMonomial.Pending.FringeDeterminationBudget
 import Hilbert16.ExponentialMonomial.ScaleModulusNumerical
+import Hilbert16.ExponentialMonomial.Pending.RateGapBudgetSmall
 /-! # Uniform comparison of adjacent determinations on an owning fringe -/
 
 noncomputable section
@@ -138,7 +130,5 @@ theorem fringe_determination_scales_close {Tag : Type} {m n k : ℕ}
               ((A.test i).geometry.determination sign ⟨j.val + 1, hj⟩).scale l z‖ ≤ 1 := by
   obtain ⟨H, numerical, estimate⟩ := fringe_determination_scales_close_numerical B
   exact ⟨H, numerical.expressions, estimate⟩
-
-#print axioms fringe_determination_scales_close_numerical
 
 end Hilbert16.ExponentialMonomial

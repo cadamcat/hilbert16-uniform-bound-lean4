@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Mathlib.Analysis.Complex.Schwarz
 import Hilbert16.PowerAnnuli.Additive.BKernel.Pending.ProfileBounds
-import Hilbert16.TerminalAnnuli.ScalarExistence
 /-!
 # The state domain of the residual additive passage on vector states
 

@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.BoxStateRestriction
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
 import Hilbert16.ScalarSubdivision.TerminalBoxRestriction
+import Hilbert16.ScalarSubdivision.BoxStateRestriction
 /-! # Terminal and rank responses on open physical subpieces -/
 
 noncomputable section
@@ -94,9 +86,5 @@ theorem ScalarPieceSubdivision.exists_restrict_terminal_or_rank
         (fun _ hx => by rw [hl] at hx; rw [ht]; exact hx.2)
         (by rw [hl, ht]; rfl) (by rw [hl, ht]; rfl)).rank < s.rank
       exact (ScalarBoxState.restrictTo_rank t _ _ _ _).trans_lt hr
-
-#print axioms AnnulusForm.restrictTo
-#print axioms terminalScalarPiece_restrictTo
-#print axioms ScalarPieceSubdivision.exists_restrict_terminal_or_rank
 
 end Hilbert16.ScalarSubdivision

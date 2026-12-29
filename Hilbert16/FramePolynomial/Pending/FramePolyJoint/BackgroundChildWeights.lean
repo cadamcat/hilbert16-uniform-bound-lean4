@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.ExponentialMonomial.MonomialEstimates
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.NumericalWeightThreshold
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundChildGrowth
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-!
 # Uniform weighted background children at their canonical budgets
 
@@ -194,26 +179,5 @@ theorem frameBackgroundChildren_weighted_bound_with_terminal_tail
         mul_le_mul_of_nonneg_left hexp hfactor
       _ ≤ D * Real.exp (-t.budget * S) :=
         mul_le_mul_of_nonneg_right ((hfinite l sign j t ht).2 a ha word hw) (Real.exp_nonneg _)
-
-include hprep hK hgrowth in
-/-- Every retained background child has a uniform weighted bound above the requested budget. -/
-theorem frameBackgroundChildren_weighted_bound
-    (Bctx : DifferentiatedPacketBounds T E)
-    (hside : 4 * (K + 1) / frameBackgroundMargin C R ≤ X.minimumSideWeight) :
-    ∃ (H : RateThreshold m) (D : ℝ), 1 ≤ D ∧
-      (∀ e ∈ H.comparisons, ∃ u ∈ T.threshold.comparisons, e.1 = u.1) ∧
-      ∀ (l : Fin m) (sign : Bool) (j : Fin m) (t : TransitionRequest m),
-        t ∈ R.transitions → t.Matches sign j 0 → ∀ a ∈
-          (sourcePrefixTruncation (C.backgroundAtlas l).tree sign j 0 t.budget).terms,
-          t.budget < a → ∀ i (word : List (ComplexDerivativeSlot (n + k))),
-            word ∈ R.derivatives → ∀ z ∈ ((T.test i).geometry.room sign j).fringe,
-              (T.test i).InWindow Bctx.threshold z.re → H.Ready (T.test i).path z.re →
-              ‖((wordSplits word).map fun uv => transitionWeightJet (E i) sign j a uv.1 z *
-                ((E i).backgroundRaw l sign (PacketLabel.child j 0 a)).jet uv.2 z).sum‖ ≤
-                D * Real.exp (-t.budget *
-                  (((T.test i).geometry.determination sign j).scale j z).re) := by
-  obtain ⟨H, D, hD, hprov, _, bound⟩ :=
-    frameBackgroundChildren_weighted_bound_with_terminal_tail R X hprep T E K hK hgrowth Bctx hside
-  exact ⟨H, D, hD, hprov, bound⟩
 
 end Hilbert16.FramePolynomial

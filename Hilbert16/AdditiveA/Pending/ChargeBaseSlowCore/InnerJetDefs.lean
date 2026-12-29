@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Profile Taylor coefficients of the inner entries and their infinite-anchor limits -/
 
 noncomputable section

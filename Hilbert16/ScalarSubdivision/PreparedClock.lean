@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PreparedUnitBounds
+import Hilbert16.ScalarSubdivision.ClockChange
 /-! # Prepared powers in the actual positive Euler clock -/
 
 noncomputable section
@@ -124,9 +118,5 @@ theorem preparedClockPiece_representation (P : ScalarIdentityPiece A)
   rw [preparedClockPiece_clock P hC hopen Q x hx]
   simpa only [clockBasePoint_eq, Fin.snoc_last, Fin.init_snoc] using
     Q.representation i (clockBasePoint P x) hx.2
-
-#print axioms PreparedFamily.clock_multiplier_bounds
-#print axioms preparedClockPiece
-#print axioms preparedClockPiece_representation
 
 end Hilbert16.ScalarSubdivision

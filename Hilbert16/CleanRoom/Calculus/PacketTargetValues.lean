@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 noncomputable section
 
 namespace Hilbert16.Blueprint.Elimination
@@ -34,7 +29,5 @@ theorem PacketTargets.value_zero_of_centralValue_zero
     rw [← P.actual (T.point q) hx, ← heq]
     exact h0
   exact_mod_cast hPv
-
-#print axioms PacketTargets.value_zero_of_centralValue_zero
 
 end Hilbert16.Blueprint.Elimination

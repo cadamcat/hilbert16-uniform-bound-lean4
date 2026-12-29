@@ -1,6 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderDerivativeBounds
-import Hilbert16.Blueprint.Controls
 /-! # Vanishing and power bounds for differentiated Taylor remainders -/
 
 noncomputable section

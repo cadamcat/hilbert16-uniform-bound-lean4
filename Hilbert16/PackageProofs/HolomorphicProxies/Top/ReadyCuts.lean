@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
 /-!
 # Ready cuts retaining the backstep window
@@ -90,22 +83,5 @@ theorem exists_coupled_ready_cuts_window (base : CoupledFarThreshold G) (cutFloo
     intro a ha hr
     have := csInf_le hbdd ⟨ha, hr⟩
     linarith
-
-/-- Common numerical readiness permits cuts above any fixed real floor.
-For eligible members a cut is exactly one spare unit before the backstep,
-and its later start lies less than one unit past the window start. -/
-theorem exists_coupled_ready_cuts (base : CoupledFarThreshold G) (cutFloor : ℝ) :
-    ∃ far : CoupledFarThreshold G,
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ cut start : ℝ,
-        cutFloor ≤ cut ∧ (A.test i).geometry.commonStart < start ∧ cut < start ∧
-        (∀ u, cut ≤ u → far.threshold.Ready (A.test i).path u) ∧
-        ((A.test i).BackstepEligible far.threshold →
-          cut = (A.test i).workingAnchor - R.backstep - 1 ∧
-          start < (A.test i).workingAnchor - R.backstep + 1) := by
-  obtain ⟨far, hbase, hcuts⟩ := exists_coupled_ready_cuts_window base cutFloor
-  refine ⟨far, hbase, fun i => ?_⟩
-  obtain ⟨cut, start, h₁, h₂, h₃, h₄, h₅, -⟩ := hcuts i
-  exact ⟨cut, start, h₁, h₂, h₃, h₄, h₅⟩
 
 end Hilbert16.PackageProofs.HolomorphicProxies

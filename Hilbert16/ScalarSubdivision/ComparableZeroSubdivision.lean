@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CenteredRationalBins
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ComparableCoefficientDefinability
-import Hilbert16.ScalarSubdivision.ComparableRationalPolynomials
-import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 import Hilbert16.ScalarSubdivision.ZeroRationalSubdivision
+import Hilbert16.ScalarSubdivision.CenteredRationalBins
 /-! # Separate zero rescaled numerators in actual comparable bins -/
 
 noncomputable section
@@ -69,7 +51,5 @@ theorem PreparedPoleBand.comparable_zero_or_nonzero_subdivision
     (fun v _ => E.centeredComparableNumerator_degree c.val r center v) hbase
     (fun x hx => centeredStateBinPiece_rational_at S (E.comparableNumerator c.val r)
       (E.comparableDenominator c.val r) hrat center δ x hx)
-
-#print axioms PreparedPoleBand.comparable_zero_or_nonzero_subdivision
 
 end Hilbert16.ScalarSubdivision

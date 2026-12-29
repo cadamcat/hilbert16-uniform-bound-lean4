@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
 import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
+import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
+import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
 /-! # Exact prepared normalized coefficients with the scale-to-clock unit -/
 
 noncomputable section
@@ -135,9 +121,5 @@ theorem preparedScaledRationalCoefficientMap_actual {C : Set (Space (a + 1))}
   rw [← Finset.mul_sum,
     ← RationalScalarData.eval_eq_sum_coeff _ (R.numerator_degree _),
     ← RationalScalarData.eval_eq_sum_coeff _ (R.denominator_degree _), mul_div_assoc]
-
-#print axioms preparedScaledRationalCoefficientMap_state_coefficients_actual
-#print axioms preparedScaledRationalCoefficientMap_coefficients_actual
-#print axioms preparedScaledRationalCoefficientMap_actual
 
 end Hilbert16.ScalarSubdivision

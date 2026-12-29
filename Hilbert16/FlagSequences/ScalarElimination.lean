@@ -233,7 +233,4 @@ theorem scalar_elimination {m : ℕ} (scale : ℕ → Space m) (f : ℕ → ℝ)
       exact ⟨ScalarExpansion.ofEscapingRatio scale f hpositive hdiverges hhierarchy
         φ hφ c hc hp hd⟩
 
-#print axioms scalar_subsequence
-#print axioms scalar_elimination
-
 end Hilbert16.FlagSequences

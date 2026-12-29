@@ -1,6 +1,5 @@
 import Mathlib.Data.Set.Finite.Lattice
 import Hilbert16.Preparation.Cells
-import Hilbert16.Preparation.Statements
 /-!
 # Isolated zeros in a finite analytic cell partition
 

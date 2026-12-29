@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.SourceRatios.BoundedJoinWindows
 import Hilbert16.PackageProofs.SourceRatios.PolyAffineGrowth
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
 /-!
 # Polynomial bounds for preceding gaps at bounded slopes
 

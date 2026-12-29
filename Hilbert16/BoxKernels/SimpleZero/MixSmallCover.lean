@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.DampedMixed.Passage
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleZero.Covers
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixFamily
-import Hilbert16.BoxKernels.SimpleZero.MixLetter
-import Hilbert16.BoxKernels.SimpleZero.MixRep
+import Hilbert16.BoxKernels.SimpleZero.Covers
 import Hilbert16.BoxKernels.SimpleZero.MixSmall
-import Hilbert16.BoxKernels.SimpleZero.MixTerminal
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.BoxKernels.SimpleZero.Readings
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Damped mixed letters cover the subarcs with small readings
 
@@ -230,37 +217,5 @@ theorem mixed_small_cover_of_family (Fm : SimpleZeroForm N)
   exact SubarcCover.of_finite (smallLetter Fm hκ Fa c ρ hρ hball L0)
     fun V curve start finish h hc =>
       small_letter_subarc Fm hκ Fa c ρ hρ hball L0 hK hcov hδ V curve start finish h hc.1 hc.2.1 hc.2.2
-
-/-- Damped mixed letters cover every subarc of positive clock length whose
-realized profiles and linear states at both ends are below a fixed size.
-Source: 10-terminal.tex:220–252. -/
-theorem simple_zero_mixed_small_cover (Fm : SimpleZeroForm N)
-    (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) :
-    ∃ δ > 0, SubarcCover P (fun V curve start finish =>
-      Fin.append (A.parameter V) (planeCoordinates (curve start)) ∈ Fm.supp ∧
-        Fm.SmallEnds δ V curve start finish) := by
-  obtain ⟨F1⟩ := exists_mixFamily Fm 1
-  obtain ⟨F2⟩ := exists_mixFamily Fm (-1)
-  obtain ⟨δ1, hδ1, hδ1'⟩ := exists_pos_lower (fun q => min (F1.M q).amp (F1.M q).inRad)
-    (fun q => lt_min (F1.M q).amp_pos (F1.M q).inRad_pos)
-  obtain ⟨δ2, hδ2, hδ2'⟩ := exists_pos_lower (fun q => min (F2.M q).amp (F2.M q).inRad)
-    (fun q => lt_min (F2.M q).amp_pos (F2.M q).inRad_pos)
-  refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
-  have h1 := mixed_small_cover_of_family Fm L0 (by norm_num) F1 (δ := min δ1 δ2)
-    (fun q => ⟨(min_le_left _ _).trans ((hδ1' q).trans (min_le_left _ _)),
-      (min_le_left _ _).trans ((hδ1' q).trans (min_le_right _ _))⟩)
-  have h2 := mixed_small_cover_of_family Fm L0 (by norm_num) F2 (δ := min δ1 δ2)
-    (fun q => ⟨(min_le_right _ _).trans ((hδ2' q).trans (min_le_left _ _)),
-      (min_le_right _ _).trans ((hδ2' q).trans (min_le_right _ _))⟩)
-  refine (h1.union h2).mono ?_
-  intro V curve start finish h hs
-  have hst : start ∈ Icc start finish := left_mem_Icc.mpr h.ordered.le
-  obtain ⟨K, -, hKdom, hK⟩ := Fm.phys_dom
-  have hw := hKdom (hK _ hs.1)
-  rw [append_castAdd_param] at hw
-  have hb0 := Fm.bbar_ne _ hw
-  rcases lt_or_gt_of_ne hb0 with hneg | hpos
-  · exact Or.inl ⟨hs.1, by simp only [one_mul]; exact hneg, hs.2⟩
-  · exact Or.inr ⟨hs.1, by simp only [neg_mul, one_mul, neg_lt_zero]; exact hpos, hs.2⟩
 
 end Hilbert16.BoxKernels

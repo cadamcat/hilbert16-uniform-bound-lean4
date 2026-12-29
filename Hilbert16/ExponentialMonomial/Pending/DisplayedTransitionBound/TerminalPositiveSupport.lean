@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
 /-! # The terminal positive expansion has no later-rate contribution -/
 
 noncomputable section

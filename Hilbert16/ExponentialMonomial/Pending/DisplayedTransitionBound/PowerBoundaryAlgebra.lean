@@ -1,15 +1,5 @@
 import Hilbert16.ExponentialMonomial.Pending.TaylorDegreeGap
-import Hilbert16.ExponentialMonomial.Pending.TaylorPositiveMinExponent
 import Hilbert16.ExponentialMonomial.Pending.TaylorPowerMinExponentBound
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueOne
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueSmul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueTruncate
-import Hilbert16.ExponentialMonomial.Pending.TaylorTermValueMul
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Fixed multiplication boundaries of positive exponential series -/
 
 noncomputable section
@@ -88,16 +78,5 @@ theorem TaylorSeries.expTrunc_value_padded (v : TermValuation m d) (Z : ℂ)
     exact range_sum_eq_finset J _
   rw [hexp]
   simp [f, powTrunc, value_one, add_comm]
-
-/-- The exact error at a power propagates by multiplying the aggregate
-increment and adding only the next truncated multiplication boundary. -/
-theorem TaylorSeries.powTrunc_error_step (v : TermValuation m d) (Z : ℂ)
-    (M : ℝ) (X : TaylorSeries m d) (n : ℕ) :
-    value v Z X ^ (n + 1) - value v Z (powTrunc M X (n + 1)) =
-      (value v Z X ^ n - value v Z (powTrunc M X n)) * value v Z X +
-        (value v Z (mul (powTrunc M X n) X) -
-          value v Z (truncate M (mul (powTrunc M X n) X))) := by
-  simp only [powTrunc, mulTrunc, value_mul, pow_succ]
-  ring
 
 end Hilbert16.ExponentialMonomial

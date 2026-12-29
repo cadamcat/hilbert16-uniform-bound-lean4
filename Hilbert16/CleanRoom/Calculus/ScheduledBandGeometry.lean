@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledBandRegion
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeEdge
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.Separation.RateDefects
 /-! # The single-band domain in the given determination
 
 For a nonfinal band take the lower edge of the next room as
@@ -13,7 +10,6 @@ compares with the ordinary terminal coefficient.
 Source: `03-separation.tex:115–147,1199–1209`,
 `04-calculus.tex:494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -104,11 +100,5 @@ theorem centeredLog_defect (w : ℂ) :
     pathDefect (centeredLog G s j) w = pathDefect ((G.determination s j).logarithm j) w := by
   unfold pathDefect centeredLog
   rw [fderiv_sub_const]
-
-#print axioms bandSlab_upper
-#print axioms bandSlab_points
-#print axioms bandSlab_contains
-#print axioms centeredLog_angle
-#print axioms centeredLog_defect
 
 end Hilbert16.CleanRoom.Route

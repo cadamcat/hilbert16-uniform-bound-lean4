@@ -1,8 +1,5 @@
 import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationDecay
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.ImplicitRoots.StripTanh
 /-!
 # Uniform decay of interpolant derivatives far from the anchor
 

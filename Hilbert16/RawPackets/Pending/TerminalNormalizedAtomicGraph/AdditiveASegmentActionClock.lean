@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.LocalProfiles
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAPhysicalSegmentField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleProfiles
-import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionInverse
-import Hilbert16.TerminalModels.BoundedActionPhysicalField
-import Hilbert16.TerminalModels.BoundedActionPhysicalTies
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Exact action clocks on physical additive subintervals -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -80,17 +72,5 @@ theorem additiveASegmentActionPoint_endpoints (S : AdditiveASpec) (q δ lo hi : 
   rcases S.sign_choice with hs | hs <;>
     simp [additiveASegmentActionPoint, actionPhysicalClock, additiveAActionReverse,
       actionClock, hs, hzero, hone, show (1 : ℝ) ≠ -1 by norm_num]
-
-/-- The segment action is an exact difference of old actions. Reanchoring
-subtracts the old logarithmic constant and keeps the same damping product.
-Source: 10-terminal.tex:319–347,890–945. -/
-theorem additiveASegmentActionLength_difference (q δ lo hi : ℝ)
-    (hq : 0 < q) (hlo : 0 < lo) (hhi : 0 < hi) :
-    additiveASegmentActionLength q δ lo hi = action q δ hi - action q δ lo := by
-  have hlog : Real.log (hi / lo) = Real.log (hi / q) - Real.log (lo / q) := by
-    rw [Real.log_div hhi.ne' hlo.ne', Real.log_div hhi.ne' hq.ne', Real.log_div hlo.ne' hq.ne']
-    ring
-  simp only [additiveASegmentActionLength, additiveAction, action, hlog]
-  ring
 
 end Hilbert16.RawPackets

@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.ScalarGraphSources
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PulledCore
 import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The pull of functions on the old chart given by label
 
 The raws of a solved core at a nonzero prefix are not the old raws at the same label: they are functions on the old
@@ -39,7 +12,6 @@ old one. An old atlas, with its tree pulled back along the ordinary limit, is on
 core.
 Source: `04-calculus.tex:90–158,210–241,905–1004,1009–1058,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -68,19 +40,6 @@ structure LabelFunctions (G : LiftedImplicitGraph S R B) (A : PacketAtlas Tag F 
     x ∈ (raw sign (PacketLabel.child j α a)).domain r → (raw sign (PacketLabel.child j α a)).value r x = 0
 
 variable (G : LiftedImplicitGraph S R B)
-
-/-- The raws of an old atlas by label, with its tree pulled back along the ordinary limit. -/
-def atlasLabels (A : PacketAtlas Tag F (n + q) (Fin.append b u)) : LabelFunctions G A where
-  raw := A.raw
-  raw_independent := A.raw_independent
-  root _ := rfl
-  tree := pulledTree G.ordinary A.tree
-  coefficient sign ν := pulledCoefficient G.ordinary (A.coefficient sign ν)
-  terminal_identity sign ν r w t hw hord ht := by
-    have h := A.terminal_identity sign ν r w hw (by rw [hord]; exact ht.2)
-    rw [h, hord]
-    rfl
-  absent_raw sign j α a ha r x hx := A.absent_raw sign j α a ha r x hx
 
 /-- Functions on the old chart given by label, pulled back along the sheets of the graph, each label along the sheet
 of its depth. Source: `04-calculus.tex:90–109,905–922,998–1004,1068–1093`. -/
@@ -155,16 +114,6 @@ theorem labelAtlas_raw_of_ne {A : PacketAtlas Tag F (n + q) (Fin.append b u)} (�
     {α : PacketLabel m} (h : α.1 ≠ Fin.last m) :
     (labelAtlas G Φ).raw sign α = (G.atDepth sign α.1).pullback G.erase (Φ.raw sign α) :=
   liftedCut_eq_self _ (leafRoom_open (fun sign ν => (Φ.coefficient sign ν).domain_open) sign α) (leafRoom_of_ne _ _ h)
-
-/-- The pulled atlas of an old atlas is the pull of its raws by label. -/
-theorem labelAtlas_atlas (A : PacketAtlas Tag F (n + q) (Fin.append b u)) :
-    labelAtlas G (atlasLabels G A) = pulledAtlas G A := rfl
-
-/-- The background trees of an old core pulled back along the ordinary limit stay positive. -/
-theorem atlasLabels_positive (C : PacketCore Tag F (n + q) (Fin.append b u)) (l : Fin m) :
-    (atlasLabels G (C.backgroundAtlas l)).tree.array.IsPositive := fun sign ν hν => by
-  change G.ordinary.pullback (((C.backgroundAtlas l).tree.array sign).coeff ν) = 0
-  rw [C.background_positive l sign ν hν, map_zero]
 
 variable (D : PullRoom G)
 
@@ -286,60 +235,5 @@ def labelCore {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n + 
   Cutoff := C.Cutoff
   cutoff c := G.central.pullback G.erase (C.cutoff c)
   cutoff_real c := LiftedVectorFunction.pullback_cutoff _ _ _ (C.cutoff_real c)
-
-/-- The pulled core on a room is the pull of the raws of the old core by label. -/
-theorem labelCore_atlas {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n + q) (Fin.append b u))
-    (inside : ∀ y ∈ D.realDomain, realOrdinaryGraphInput y (D.value y) ∈ C.realDomain)
-    (marks : ∀ y ∈ D.realDomain, C.realLift (realOrdinaryGraphInput y (D.value y)) = G.erase (D.realLift y)) :
-    labelCore G D path C (atlasLabels G C.toPacketAtlas) (fun l => atlasLabels G (C.backgroundAtlas l))
-      (fun _ _ _ => rfl) (atlasLabels_positive G C) C.background_nonnegative_children inside marks =
-      pulledCoreOn G D path C inside marks := rfl
-
-/-- A pull by label of an old scalar which restricts the context, on the room of the graph, is a pulled slot when its
-tree starts as the old one. Source: `04-calculus.tex:210–241,905–953,1068–1105`. -/
-theorem labelCore_slot {Mark : Type} (path : G.Lift → Mark) (Q : RealPacketField Tag F (n + q) (Fin.append b u))
-    (restrict : PacketRestriction S.context Q.core) (Φ : LabelFunctions G Q.core.toPacketAtlas)
-    (Ψ : ∀ l, LabelFunctions G (Q.core.backgroundAtlas l))
-    (zero : ∀ sign (j l : Fin m), (Ψ l).raw sign ⟨j.castSucc, 0⟩ = (Q.core.backgroundAtlas l).raw sign ⟨j.castSucc, 0⟩)
-    (positive : ∀ l, (Ψ l).tree.array.IsPositive)
-    (nonnegative : ∀ l sign (j : Fin m) a, a ∈ (Ψ l).tree.children sign j 0 → 0 ≤ a)
-    (inside : ∀ y ∈ G.realDomain, realOrdinaryGraphInput y (B.value y) ∈ Q.core.realDomain)
-    (zeroTree : Q.core.tree.array.IsZero → Φ.tree.array.IsZero)
-    (leading : ∀ sign ν, (∀ μ, μ < ν → (Q.core.tree.array sign).coeff μ = 0) →
-      (∀ μ, μ < ν → (Φ.tree.array sign).coeff μ = 0) ∧
-        (Φ.tree.array sign).coeff ν = G.ordinary.pullback ((Q.core.tree.array sign).coeff ν)) :
-    PulledSlot G Q (labelCore G (graphPullRoom G) path Q.core Φ Ψ zero positive nonnegative inside fun y hy => by
-      rw [restrict.lift]; exact (G.real_lift y hy.1 hy.2).symm) where
-  central := LocalLiftedInclusion.self _
-  background sign band l := by
-    show LocalLiftedInclusion ((G.atDepth sign band.castSucc).pullback G.erase (Q.core.background sign band l)) _
-    rw [restrict.background]
-    exact LocalLiftedInclusion.self _
-  logarithm sign band l := by
-    show LocalLiftedInclusion ((G.atDepth sign band.castSucc).pullback G.erase (Q.core.logarithm sign band l)) _
-    rw [restrict.logarithm]
-    exact LocalLiftedInclusion.self _
-  lift := rfl
-  room := subset_rfl
-  cofinal O := by
-    obtain ⟨O', fit, targets⟩ := G.cofinal O
-    exact ⟨O', fit, fun t => targets t⟩
-  forget := ⟨Prod.fst, fun _ => rfl⟩
-  real y hy := by
-    have hx := inside y hy
-    refine ⟨hx, ?_, ?_⟩
-    · change Q.core.realFunction (realOrdinaryGraphInput y (B.value y)) = _
-      rw [← Q.core.realFunction_identity _ hx, Q.actual]
-    · change Q.core.realScaleFunction (realOrdinaryGraphInput y (B.value y)) = _
-      funext i
-      rw [RealPacketField.scale, dif_pos hx]
-      exact Q.core.realScale_identity _ hx i
-  zero := zeroTree
-  leading := leading
-
-#print axioms labelAtlas
-#print axioms labelCore
-#print axioms labelCore_atlas
-#print axioms labelCore_slot
 
 end Hilbert16.CleanRoom.Stage

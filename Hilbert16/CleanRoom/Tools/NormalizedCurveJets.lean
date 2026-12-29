@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Algebra.BigOperators.Field
 /-! # The chain rule for a normalized transverse Taylor jet -/
 
-set_option autoImplicit false
 noncomputable section
 
 open Filter Set Function
@@ -85,8 +82,5 @@ theorem normalized_iteratedDeriv_comp
     · simp
   rw [limEq] at total
   exact total.congr fun a => (exactJet a).symm
-
-#print axioms orderedFinpartition_eq_atomic_of_singletons
-#print axioms normalized_iteratedDeriv_comp
 
 end Hilbert16.CleanRoom

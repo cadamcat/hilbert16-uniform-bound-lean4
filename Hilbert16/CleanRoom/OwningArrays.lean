@@ -1,21 +1,9 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Pending.BandAtlas
 import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-! # Coefficient arrays of one owning child
 
 The coefficient arrays of an old packet tree are read at one owning exponent,
@@ -24,7 +12,6 @@ These are finite operations on the arrays alone.
 Source: `04-calculus.tex:78–93,356–402,1018–1049`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -506,8 +493,5 @@ theorem unknownArrayJet_zeroBefore (sign : Bool) (word : List (Fin q)) (X : Arra
     exact (Ring).mul_mem (constantHom_mem_zeroBeforeArray depth _) ((Ring).sub_mem
       (unknownSlotArrayDerivative_zeroBefore S depth i false sign _ ih)
       ((Ring).mul_mem (constantHom_mem_zeroBeforeArray depth _) (unknownSlotArrayDerivative_zeroBefore S depth i true sign _ ih)))
-
-#print axioms owningSliceArray_series
-#print axioms unknownArrayJet_zeroBefore
 
 end Hilbert16.Blueprint

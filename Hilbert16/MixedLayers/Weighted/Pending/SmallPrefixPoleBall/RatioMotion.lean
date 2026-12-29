@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallMotionInverseUnitMotion
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallMotionLateMotion
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.OneRateLayers.FlagPresentation
 /-!
 # The small-damping retained ratio moves by a small relative amount on small balls
 -/

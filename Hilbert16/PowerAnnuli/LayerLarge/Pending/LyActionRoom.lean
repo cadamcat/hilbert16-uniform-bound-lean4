@@ -1,7 +1,5 @@
 import Hilbert16.TerminalModels.ComplexActionInverse
 import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
-import Hilbert16.TerminalModels.ComplexActionUniqueness
 /-!
 # The holomorphic action coordinate on the residual layer room: `ly_action_room`
 -/

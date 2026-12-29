@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.WeightedMaximumPackage
 /-
 Zero subtrees: exact root value from preliminary decay.
 
@@ -39,7 +31,5 @@ theorem root_value_zero_of_preliminary {Tag : Type} {m n k : ℕ} {F : FlagSigna
   let W := (Blueprint.Packages.separation_weighted_maximum_proof G Q S B growth ratios L
     preliminary).some
   exact W.root_zero root i z hz after_left beyond_height
-
-#print axioms root_value_zero_of_preliminary
 
 end Hilbert16.ZeroTargets

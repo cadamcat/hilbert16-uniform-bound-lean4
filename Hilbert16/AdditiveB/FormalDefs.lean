@@ -1,16 +1,12 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
+import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
+import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The formal slow recursion of the residual coefficients
 

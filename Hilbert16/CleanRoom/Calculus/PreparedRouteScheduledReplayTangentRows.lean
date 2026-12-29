@@ -1,39 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayIdentify
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixMotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayIdentify
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInvert
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPhysical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseDifferential
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Reading physical rows of the completed derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -135,11 +104,6 @@ theorem tangent_rows (member : p ∈ E.path) :
     have diff := (axis.hasFDerivAt.comp x (R.complete.analytic x hx).differentiableAt.hasFDerivAt).fderiv
     exact last.trans (congrArg (fun A : Space (R.result.n+R.result.k) →L[ℝ] ℝ =>
       A (C.includeInputs v)) diff.symm)
-
-#print axioms frozen_indices
-#print axioms tangent_eq
-#print axioms tangent_frozen
-#print axioms tangent_rows
 
 end Coordinates
 

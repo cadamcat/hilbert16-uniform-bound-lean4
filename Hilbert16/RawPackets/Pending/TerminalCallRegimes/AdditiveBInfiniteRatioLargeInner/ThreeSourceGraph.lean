@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.BoundaryCoordinates
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CompositionArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CompositionDomains
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.RightSourceGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SegmentArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.StateArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionRooms
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.RegularGraphExtension
 /-! # One admitted graph for the full five-piece transfer
 
 The final ordinary ball restricts the independent ambient. All three
@@ -20,7 +6,6 @@ source domains and finite equations remain valid throughout that ambient.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Graphs Hilbert16.PowerAnnuli
@@ -109,9 +94,5 @@ theorem largeInnerThreeSourceGraph_value {x : Space a}
       (Fin.append x ((largeInnerThreeSourceGraph C c T w A B Pl Pc Pr hc hT).branch x)) =
         fivePieceTransfer C c T w A B Pl.kernel.transfer Pc.kernel.transfer Pr.kernel.transfer x :=
   largeInnerFinalSourceExpression_value C c T w A B Pl Pc Pr hc hT hx
-
-theorem largeInnerThreeSourceGraph_base :
-    (largeInnerThreeSourceGraph C c T w A B Pl Pc Pr hc hT).base =
-      fivePieceDomain C c T w A B Pl.kernel Pc.kernel Pr.kernel := rfl
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Finite source plans before any test or trial target -/
 
 noncomputable section
@@ -635,17 +624,5 @@ theorem initialSourcePlan {Tag : Type} {F : FlagSignature m k}
   obtain ⟨P⟩ := initialSourcePlanData C R
   exact ⟨P.toPlannedPacketRequest, P.retained_joins, P.ordinary_range, P.ordinary_source,
     P.normBound, P.normBound_positive, P.ordinary_bound⟩
-
-#print axioms sourcePrefixTruncation
-#print axioms sourcePrefixTruncation_positive
-#print axioms buildInitialSourcePlan
-#print axioms buildInitialSourcePlan_fixedZeroUse
-#print axioms buildInitialSourcePlan_withZeros_refines
-#print axioms buildInitialSourcePlan_mainBandUse
-#print axioms buildInitialSourcePlan_heldDemandsKept
-#print axioms buildInitialSourcePlan_items_idempotent
-#print axioms buildInitialSourcePlan_laterExtension
-#print axioms initialSourcePlanData
-#print axioms initialSourcePlan
 
 end Hilbert16.Blueprint

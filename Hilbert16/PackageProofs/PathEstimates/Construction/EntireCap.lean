@@ -1,7 +1,5 @@
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
 import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapLarge
 import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapSmall
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-!
 # Jets of the entire cap
 

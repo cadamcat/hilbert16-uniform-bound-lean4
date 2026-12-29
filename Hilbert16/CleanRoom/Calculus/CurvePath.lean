@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
-import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
 /-! # A path over a member with the real backgrounds of a curve
 
 The real backgrounds of a chart along a curve are given beyond some column only. Beyond any later column they
@@ -17,7 +6,6 @@ are the real background of a path over the same free logarithms. Its Taylor exte
 whole plane.
 Source: `02-flags.tex:289–364,389–407`; `04-calculus.tex:36–57,663–694,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -65,7 +53,6 @@ section Curve
 variable {old : FreePath F} {rules : FollowsFreeRules old} {g : ℝ → Space m} {smooth : ContDiff ℝ ∞ g}
 
 theorem curvePath_domain : (curvePath old rules g smooth).domain = univ := rfl
-theorem curvePath_background : (curvePath old rules g smooth).referenceBackground = g := rfl
 
 theorem curvePath_tuned (tuned : TunedFreeRules old) : TunedFreeRules (curvePath old rules g smooth) :=
   FreePath.freeMarked_tuned (P := FreePath.withReferenceBackground (FreePath.entireContinuation old rules) g smooth)
@@ -97,8 +84,5 @@ theorem curvePath_beyond {M s : ℝ} {J : ℕ} (one : 1 ≤ J)
   jets t past i r _ small := bound t past i r small
 
 end Curve
-
-#print axioms exists_smooth_extension
-#print axioms curvePath_beyond
 
 end Hilbert16.CleanRoom

@@ -1,30 +1,14 @@
 import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic.Linarith
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.ChronologicalReplayDomains.RegularReplay.Blocks
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Real packet fields and retained chart maps
 
@@ -136,29 +120,6 @@ structure AnchoredPacketMap (P : RealPacketField Tag F n b)
 def RealPacketField.Positive (P : RealPacketField Tag F n b) : Prop :=
   P.core.tree.array.IsPositive
 
-/-- The old free input is an explicit coordinate of every mapped point. -/
-theorem RealPacketMap.free_recovery {P : RealPacketField Tag F n b}
-    {Tag' : Type} {m' k' n' : ℕ} {F' : FlagSignature m' k'} {b' : Space n'}
-    {Q : RealPacketField Tag' F' n' b'} (M : RealPacketMap P Q)
-    {x : Space (n' + k')} (hx : x ∈ Q.core.realDomain) :
-    P.freeInput (M.map x) = fun j => Q.freeInput x (M.oldFree j) := by
-  funext j
-  exact M.free_input x hx j
-
-/-- Varying a retained old free input gives a different original tuple.
-Source: `05-elimination.tex:1106–1114`. -/
-theorem RealPacketMap.map_ne_of_oldFree_ne {P : RealPacketField Tag F n b}
-    {Tag' : Type} {m' k' n' : ℕ} {F' : FlagSignature m' k'} {b' : Space n'}
-    {Q : RealPacketField Tag' F' n' b'} (M : RealPacketMap P Q)
-    {x y : Space (n' + k')} (hx : x ∈ Q.core.realDomain) (hy : y ∈ Q.core.realDomain)
-    (j : Fin k) (h : Q.freeInput x (M.oldFree j) ≠ Q.freeInput y (M.oldFree j)) :
-    M.map x ≠ M.map y := by
-  intro heq
-  apply h
-  change x (Fin.natAdd n' (M.oldFree j)) = y (Fin.natAdd n' (M.oldFree j))
-  have hf := congrArg (fun z => z (Fin.natAdd n j)) heq
-  simpa only [M.free_input x hx j, M.free_input y hy j] using hf
-
 /-- The identity chart retains every original free input, current scale
 and specified anchor. Source: `05-elimination.tex:5–10,84–98,623–626`. -/
 def AnchoredPacketMap.identity {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
@@ -221,11 +182,4 @@ def AnchoredPacketMap.comp {P : RealPacketField Tag F n b}
     change M₁.map (M₂.map (M₂.anchors.point q)) = A.point (M₁.subsequence (M₂.subsequence q))
     rw [M₂.exact_hit q, M₁.exact_hit (M₂.subsequence q)]
 
-#print axioms RealPacketMap.free_recovery
-#print axioms RealPacketMap.map_ne_of_oldFree_ne
-#print axioms AnchoredPacketMap.identity
-#print axioms RealPacketMap.comp
-#print axioms AnchoredPacketMap.comp
-
 end Hilbert16.Blueprint.Elimination
-

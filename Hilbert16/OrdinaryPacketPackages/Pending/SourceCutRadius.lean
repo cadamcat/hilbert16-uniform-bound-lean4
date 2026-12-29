@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Cut radii about the germ point
 
 A neighbourhood `V` of the germ point contains the closed ball about the germ of twice its cut
@@ -103,12 +101,5 @@ theorem listCutRadius_le_one (b : Space n) (L : List (Set (ComplexSpace n))) :
 theorem listCutRadius_le {b : Space n} {L : List (Set (ComplexSpace n))}
     {V : Set (ComplexSpace n)} (h : V ∈ L) : listCutRadius b L ≤ cutRadius b V :=
   minRadius_le (List.mem_map.mpr ⟨V, h, rfl⟩)
-
-/-- A list containing every set of another has the smaller least cut radius. -/
-theorem listCutRadius_anti {b : Space n} {L L' : List (Set (ComplexSpace n))}
-    (h : ∀ V ∈ L, V ∈ L') : listCutRadius b L' ≤ listCutRadius b L :=
-  minRadius_anti fun r hr => by
-    obtain ⟨V, hV, rfl⟩ := List.mem_map.mp hr
-    exact List.mem_map.mpr ⟨V, h V hV, rfl⟩
 
 end Hilbert16.OrdinaryPacketPackages

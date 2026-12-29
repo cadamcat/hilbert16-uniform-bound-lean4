@@ -1,43 +1,9 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPastLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessPull
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessRecords
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessTrack
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessVisit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitFlat
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitRecords
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessTrack
 /-! # Powers of the realized width at the first-order exit -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -122,10 +88,5 @@ theorem Thin.negligible (small : FloorNegligible (alongFloor V.width J.past.cloc
     (pow_pos (L.records.positive b) _).le)
 
 end Terminal.Visit
-
-#print axioms Terminal.Visit.cost_lower
-#print axioms Terminal.Visit.lower_monomial
-#print axioms Terminal.Visit.Thin.recover
-#print axioms Terminal.Visit.Thin.negligible
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

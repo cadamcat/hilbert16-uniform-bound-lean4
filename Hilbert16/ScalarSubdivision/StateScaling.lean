@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.StateScalingGeometry
 /-! # Actual physical scalar charts with a moving state scale -/
 
@@ -116,16 +112,5 @@ def stateScalingPiece (P : ScalarIdentityPiece A) (s : Space a → ℝ → ℝ)
       hclock.symm hfield
     rw [(stateScaling_hasFDerivAt (D.scale_analytic p z hz).differentiableAt hs).fderiv] at h
     exact h
-
-theorem stateScalingPiece_scalar (P : ScalarIdentityPiece A) (s : Space a → ℝ → ℝ)
-    (D : StateScalingDomain P s) (p : Space a) (q : Plane) (hs : s p q.1 ≠ 0) :
-    (stateScalingPiece P s D).scalar p (stateScaling (s p) q) =
-      P.scalar p q / s p q.1 - q.1 * deriv (s p) q.1 / s p q.1 * (q.2 / s p q.1) := by
-  change stateScalingScalar P s p (stateScaling (s p) q) = _
-  rw [stateScalingScalar, stateScaling_leftInverse _ _ hs]
-  rfl
-
-#print axioms stateScalingPiece
-#print axioms stateScalingPiece_scalar
 
 end Hilbert16.ScalarSubdivision

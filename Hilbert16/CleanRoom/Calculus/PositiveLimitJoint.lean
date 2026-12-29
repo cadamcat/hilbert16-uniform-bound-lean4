@@ -1,65 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedSource
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveFreeFixed
-import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveInsideLimit
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePremise
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveInsideTerminal
-import Hilbert16.CleanRoom.Calculus.PositiveInsideWords
-import Hilbert16.CleanRoom.Calculus.PositiveJointCases
 import Hilbert16.CleanRoom.Calculus.PositiveJointFixed
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveJointSource
-import Hilbert16.CleanRoom.Calculus.PositiveReadAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveReadCases
-import Hilbert16.CleanRoom.Calculus.PositiveReadFixed
-import Hilbert16.CleanRoom.Calculus.PositiveReadFree
-import Hilbert16.CleanRoom.Calculus.PositiveReadPlace
-import Hilbert16.CleanRoom.Calculus.PositiveReadSequence
-import Hilbert16.CleanRoom.Calculus.PositiveReadValues
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PositiveZeroPackets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBoundedWindows
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.ExponentialMonomial.Pending.OrdinaryCoefficientRoomZero
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveFreeFixed
 /-! # The limits inside the contours on the joint route
 
 Along a sequence of inside points the joint source places, along a subsequence, the zero leaf of the packet of a word
@@ -74,7 +16,6 @@ in case B the gap of the response carries the limit to the band of the points. E
 subsequence, the limits hold along the whole sequence.
 Source: `03-separation.tex:1128–1209,1288–1299,1335–1354,1409–1427`; `04-calculus.tex:494–537,561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -121,20 +62,6 @@ theorem CoreConfiguration.eventually_jet_eq_of_placedUsing {mode : TerminalStrip
   filter_upwards [errO] with q herr
   exact (c.supplyClauses_of_placed Dc cover word (T.isolated q) (usable q) (target q) herr
     (SourcePointClauses.of_eq (μ' := 0) (by funext l; rfl) (per q).2.1)).2.2.2.2.1
-
-theorem CoreConfiguration.eventually_jet_eq_of_placed (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (word : List (ComplexDerivativeSlot (n + k))) {sign : Bool} {b : Fin m} (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (usable : ∀ q, z q ∈ usablePacketBand (c.O.family.test (i q)) sign b)
-    (target : ∀ q, ForwardTarget c.A far (i q) (z q))
-    (errO : ∀ᶠ q in atTop, (c.O.family.test (i q)).geometry.error.value (z q).re ≤ 1 / 10)
-    (placed : LeafPlacedAt c Dc (word, 0, 0) sign b i z) :
-    ∀ᶠ q in atTop, ((c.O.evaluation (i q)).raw sign ⟨b.castSucc, 0⟩).jet word (z q) =
-      germJet (C.raw sign ⟨b.castSucc, 0⟩) ((c.O.evaluation (i q)).lift sign b) ((c.O.family.test (i q)).input (z q))
-        word :=
-  c.eventually_jet_eq_of_placedUsing (mode := .slow) Dc cover word i z usable target errO placed
 
 /-- Along usable target points of a band with small errors eventually, the zero leaf of the packet of an ordinary word
 placed and carried by selected tests gives, along a subsequence, the convergence of the zero-prefix value of the band of
@@ -224,24 +151,6 @@ theorem CoreConfiguration.exists_subseq_zero_limitUsing {mode : TerminalStripMod
       ((Dc.packet word).coefficient true 0).value ((T'.isolated q).next.test.ordinary.value (z (σ q)))‖ = _
   rw [cl.2.2.2.1, hjet]
 
-theorem CoreConfiguration.exists_subseq_zero_limit (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    {Lc : ℕ} {V : Set (ComplexSpace n)} (coeffs : ZeroCoefficientJetsOn Dc Lc V) (inV : room ⊆ V)
-    {word : List (ComplexDerivativeSlot (n + k))} (hlen : word.length ≤ Lc)
-    (ordinary : OrdinaryDerivativeWord word) {sign : Bool} {b : Fin m} (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (usable : ∀ q, z q ∈ usablePacketBand (c.O.family.test (i q)) sign b)
-    (target : ∀ q, ForwardTarget c.A far (i q) (z q))
-    (errO : ∀ᶠ q in atTop, (c.O.family.test (i q)).geometry.error.value (z q).re ≤ 1 / 10)
-    (zero : LeafPlacedAt c Dc (word, 0, 0) sign b i z) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      Tendsto (fun q => ‖germJet ((Dc.packet word).raw sign ⟨b.castSucc, 0⟩) ((c.O.evaluation (i (σ q))).lift sign b)
-          ((c.O.family.test (i (σ q))).input (z (σ q))) [] -
-        complexIndependentJet word (ordinaryCoefficientExtension (C.coefficient true 0).value)
-          ((c.O.family.test (i (σ q))).input (z (σ q)))‖) atTop (𝓝 0) :=
-  c.exists_subseq_zero_limitUsing (mode := .slow) Dc cover coeffs inV hlen ordinary i z usable target errO zero
-
 /-- At the points of a band ready at the levels `q`, an exponentially small term `M exp (-p Re Z_bb)` tends to zero. -/
 theorem CoreConfiguration.tendsto_exp_scale (c : CoreConfiguration D continuation room words) {sign : Bool} {b : Fin m}
     (i : ℕ → c.ι) (z : ℕ → ℂ) (roomO : ∀ q, z q ∈ ((c.O.family.test (i q)).geometry.room sign b).domain)
@@ -291,8 +200,6 @@ theorem CoreConfiguration.zeroCoefficient_jet_eq_zero (c : CoreConfiguration D c
     filter_upwards [openProjection.mem_nhds hit] with x hp
     exact (toTrue _ hp).symm.trans (zero hp)
   exact complexIndependentJet_eq_zero_of_eventually same word
-
-#print axioms CoreConfiguration.zeroCoefficient_jet_eq_zero
 
 /-- Along usable target points of a band ready at the levels `q`, with representatives and the growth at `G`, a placed
 zero leaf carried by selected tests and placed prefixed leaves at `(L + 1) G + 1` along a subsequence give, along a further
@@ -378,30 +285,6 @@ theorem CoreConfiguration.exists_subseq_limit_of_placedUsing {mode : TerminalStr
     _ ≤ ‖Y - W‖ + ‖Y - X‖ := norm_sub_le _ _
     _ = ‖Y - X‖ + ‖Y - W‖ := add_comm _ _
 
-theorem CoreConfiguration.exists_subseq_limit_of_placed (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    {Lc : ℕ} {V : Set (ComplexSpace n)} (coeffs : ZeroCoefficientJetsOn Dc Lc V) (hLc : wordBound c.request' ≤ Lc)
-    (inV : room ⊆ V) {word : List (ComplexDerivativeSlot (n + k))}
-    (hword : word.length ≤ wordBound c.request') (ordinary : OrdinaryDerivativeWord word) {sign : Bool} {b : Fin m}
-    (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (usable : ∀ q, z q ∈ usablePacketBand (c.O.family.test (i q)) sign b)
-    (target : ∀ q, ForwardTarget c.A far (i q) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (errO : ∀ᶠ q in atTop, (c.O.family.test (i q)).geometry.error.value (z q).re ≤ 1 / 10)
-    (reps : BandRepresentatives c Dc sign b i z) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandFiberGrowthWith c Dc G sign b b i z) {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
-    (zero : LeafPlacedAt c Dc (word, 0, 0) sign b (fun q => i (ψ q)) (fun q => z (ψ q)))
-    (leaves : PrefixLeavesPlaced c Dc (wordBound c.request') (((wordBound c.request' : ℝ) + 1) * G + 1) sign b b
-      (fun q => i (ψ q)) (fun q => z (ψ q))) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      Tendsto (fun q => ‖((c.O.evaluation (i (ψ (σ q)))).raw sign ⟨b.castSucc, 0⟩).jet word (z (ψ (σ q))) -
-        complexIndependentJet word (ordinaryCoefficientExtension (C.coefficient true 0).value)
-          ((c.O.family.test (i (ψ (σ q)))).input (z (ψ (σ q))))‖) atTop (𝓝 0) :=
-  c.exists_subseq_limit_of_placedUsing (mode := .slow) Dc branches cover coeffs hLc inV hword ordinary
-    i z usable target ready errO reps hG growth hψ zero leaves
-
 /-- Along target points of the fringe of a band `bnd` before the band `j = bnd + 1`, ready at the levels `q`, a limit of
 the jets of a word of the zero-prefix raw of `bnd` is a limit of those of `j`, by the gap of the response. -/
 theorem CoreConfiguration.tendsto_next_of_gapOn (c : CoreConfiguration D continuation room words)
@@ -431,102 +314,6 @@ theorem CoreConfiguration.tendsto_next_of_gapOn (c : CoreConfiguration D continu
   calc ‖Y - W q‖ = ‖(X - W q) - (X - Y)‖ := by congr 1; ring
     _ ≤ ‖X - W q‖ + ‖X - Y‖ := norm_sub_le _ _
     _ = ‖X - Y‖ + ‖X - W q‖ := add_comm _ _
-
-
-theorem CoreConfiguration.tendsto_next_of_gap (c : CoreConfiguration D continuation room words)
-    (gaps : ZeroPrefixGaps c.request' c.O) {word : List (ComplexDerivativeSlot (n + k))}
-    (hword : word ∈ c.request'.derivatives) {sign : Bool} {bnd j : Fin m} (hj : bnd.val + 1 = j.val)
-    (i : ℕ → c.ι) (z : ℕ → ℂ) (W : ℕ → ℂ)
-    (fringe : ∀ q, z q ∈ ((c.O.family.test (i q)).geometry.room sign bnd).fringe)
-    (target : ∀ far : RateThreshold m, CommonFar c.A far →
-      ∀ᶠ q in atTop, ForwardTarget c.A far (i q) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (limit : Tendsto (fun q => ‖((c.O.evaluation (i q)).raw sign ⟨bnd.castSucc, 0⟩).jet word (z q) - W q‖) atTop
-      (𝓝 0)) :
-    Tendsto (fun q => ‖((c.O.evaluation (i q)).raw sign ⟨j.castSucc, 0⟩).jet word (z q) - W q‖) atTop (𝓝 0) :=
-  c.tendsto_next_of_gapOn (gaps.on (fun _ _ => True)) hword hj i z W fringe (fun _ => trivial) target ready limit
-
-/-- Along a sequence of inside points of one side and band, ready at the levels `q`, the jets of an ordinary word of the
-zero-prefix raws of the response converge together with the jets of the word of the zero coefficient along a
-subsequence, from the joint transport into a box, the terminal families at the read leaves of the exponent
-`(L + 1) G + 1`, the representatives, the growth at `G`, the gaps and the zero coefficients of the chain. -/
-theorem CoreConfiguration.exists_subseq_inside_limit_jointUsing {mode : TerminalStripMode} (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G) {Lw : ℕ} {V : Set (ComplexSpace n)} (coeffs : ZeroCoefficientJetsOn Dc Lw V)
-    (hLc : wordBound c.request' ≤ Lw) (inV : room ⊆ V) {box : Set (ComplexSpace n)}
-    (cert : JointCertifiedAlongUsing mode c Dc (wordBound c.request') box Lf Lc)
-    (hterm : ∀ x ∈ ReadLeaves Dc (wordBound c.request') {((0 : Space m), (0 : ℝ))}
-        {((wordBound c.request' : ℝ) + 1) * G + 1},
-      ∀ R₀ : PacketRequest m n k b, R₀.retainedJoins = ∅ → R₀.ordinary.larger ⊆ box →
-      TerminalAlongCertifiedAtUsing mode (Dc.data x.1) R₀ (lastBand hm) (Nat.sub_add_cancel hm) x.2.1 x.2.2 Lc)
-    {word : List (ComplexDerivativeSlot (n + k))} (hmem : word ∈ c.request'.derivatives)
-    (ordinary : OrdinaryDerivativeWord word) (sign : Bool) (j : Fin m) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (inside : ∀ q, InsidePoint c.O far (i q, sign, j) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (lead : ∀ q : ℕ, Lf ≤ familyLead c.A (i q) (z q)) :
-    ∃ χ : ℕ → ℕ, StrictMono χ ∧
-      Tendsto (fun q => ‖((c.O.evaluation (i (χ q))).raw sign ⟨j.castSucc, 0⟩).jet word (z (χ q)) -
-        complexIndependentJet word (ordinaryCoefficientExtension (C.coefficient true 0).value)
-          ((c.O.family.test (i (χ q))).input (z (χ q)))‖) atTop (𝓝 0) := by
-  set L := wordBound c.request'
-  set A : ℝ := ((L : ℝ) + 1) * G + 1 with hA
-  have hword : word.length ≤ L := length_le_wordBound hmem
-  obtain ⟨errO, targets⟩ := c.eventually_err_and_targets i z inside ready
-  have target : ∀ q, ForwardTarget c.A far (i q) (z q) := fun q => (inside q).2.2.1
-  obtain ⟨ψ, hψ, cases⟩ := c.jointSource_generalUsing (mode := mode) Dc cert (fun x hx => hx.1) hterm sign j i z inside ready lead
-    (word, 0, 0) id A A (bandLeaves_subset_readLeaves hword (Set.mem_singleton _) (Set.mem_singleton A))
-    (fun _ _ => bandLeaves_subset_readLeaves hword (Set.mem_singleton _) (Set.mem_singleton A))
-  rcases cases with ⟨zero, leaves⟩ | ⟨bnd, hb, fr, zero, leaves⟩
-  · -- case A: band `j`
-    have repsJ := reps sign j i z (fun q => ⟨(inside q).1, target q⟩) ready
-    have growthJ := growth sign j i z (fun q => ⟨(inside q).1, target q⟩) ready
-    obtain ⟨σ, hσ, lim⟩ := c.exists_subseq_limit_of_placedUsing (mode := mode) Dc branches cover coeffs hLc inV hword ordinary i z
-      (fun q => (inside q).1) target ready errO repsJ hG growthJ hψ zero leaves
-    exact ⟨fun q => ψ (σ q), hψ.comp hσ, lim⟩
-  · -- case B: the band before, then the gap
-    have usableB : ∀ q, z (ψ q) ∈ usablePacketBand (c.O.family.test (i (ψ q))) sign bnd := fun q =>
-      ⟨(fr q).1, (fr q).2.2⟩
-    have readyψ : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i (ψ q))).path (z (ψ q)).re := fun q =>
-      rateGapLevelThreshold_ready_mono (by exact_mod_cast hψ.id_le q) (ready (ψ q))
-    have repsB := reps sign bnd (fun q => i (ψ q)) (fun q => z (ψ q)) (fun q => ⟨usableB q, target (ψ q)⟩) readyψ
-    have growthB := growth sign bnd (fun q => i (ψ q)) (fun q => z (ψ q)) (fun q => ⟨usableB q, target (ψ q)⟩)
-      readyψ
-    obtain ⟨σ, hσ, lim⟩ := c.exists_subseq_limit_of_placedUsing (mode := mode) Dc branches cover coeffs hLc inV hword ordinary
-      (fun q => i (ψ q)) (fun q => z (ψ q)) usableB (fun q => target (ψ q)) readyψ (hψ.tendsto_atTop.eventually errO)
-      repsB hG growthB (ψ := id) strictMono_id zero leaves
-    refine ⟨fun q => ψ (σ q), hψ.comp hσ, ?_⟩
-    exact c.tendsto_next_of_gap gaps hmem hb (fun q => i (ψ (σ q))) (fun q => z (ψ (σ q)))
-      (fun q => complexIndependentJet word (ordinaryCoefficientExtension (C.coefficient true 0).value)
-        ((c.O.family.test (i (ψ (σ q)))).input (z (ψ (σ q)))))
-      (fun q => fr (σ q)) (fun far' common => (hψ.comp hσ).tendsto_atTop.eventually (targets far' common))
-      (fun q => rateGapLevelThreshold_ready_mono (by exact_mod_cast (hψ.comp hσ).id_le q) (ready (ψ (σ q)))) lim
-
-theorem CoreConfiguration.exists_subseq_inside_limit_joint (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G) {Lw : ℕ} {V : Set (ComplexSpace n)} (coeffs : ZeroCoefficientJetsOn Dc Lw V)
-    (hLc : wordBound c.request' ≤ Lw) (inV : room ⊆ V) {box : Set (ComplexSpace n)}
-    (cert : JointCertifiedAlong c Dc (wordBound c.request') box Lf Lc)
-    (hterm : ∀ x ∈ ReadLeaves Dc (wordBound c.request') {((0 : Space m), (0 : ℝ))}
-        {((wordBound c.request' : ℝ) + 1) * G + 1},
-      ∀ R₀ : PacketRequest m n k b, R₀.retainedJoins = ∅ → R₀.ordinary.larger ⊆ box →
-      TerminalAlongCertifiedAt (Dc.data x.1) R₀ (lastBand hm) (Nat.sub_add_cancel hm) x.2.1 x.2.2 Lc)
-    {word : List (ComplexDerivativeSlot (n + k))} (hmem : word ∈ c.request'.derivatives)
-    (ordinary : OrdinaryDerivativeWord word) (sign : Bool) (j : Fin m) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (inside : ∀ q, InsidePoint c.O far (i q, sign, j) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (lead : ∀ q : ℕ, Lf ≤ familyLead c.A (i q) (z q)) :
-    ∃ χ : ℕ → ℕ, StrictMono χ ∧
-      Tendsto (fun q => ‖((c.O.evaluation (i (χ q))).raw sign ⟨j.castSucc, 0⟩).jet word (z (χ q)) -
-        complexIndependentJet word (ordinaryCoefficientExtension (C.coefficient true 0).value)
-          ((c.O.family.test (i (χ q))).input (z (χ q)))‖) atTop (𝓝 0) :=
-  c.exists_subseq_inside_limit_jointUsing (mode := .slow) Dc branches cover gaps reps hG growth coeffs hLc inV
-    cert hterm hmem ordinary sign j i z inside ready lead
 
 /-- The limits inside the contours along sequences from limits along subsequences of every sequence of one side and
 band. -/
@@ -583,55 +370,5 @@ theorem insideLimitSequences_of_subseq {R : PacketRequest m n k b} {ι : Type} {
       exact absurd h hq
   filter_upwards [Filter.eventually_all.2 hall] with q hq
   exact hq _ rfl
-
-/-- The limits inside the contours along sequences on the joint route. -/
-theorem CoreConfiguration.insideLimitSequences_of_fixedPremisesUsing {mode : TerminalStripMode} (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m} (common : CommonFar c.A far)
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G) {Lw : ℕ} {V : Set (ComplexSpace n)} (coeffs : ZeroCoefficientJetsOn Dc Lw V)
-    (hLc : wordBound c.request' ≤ Lw) (inV : room ⊆ V) {box : Set (ComplexSpace n)}
-    (cert : JointCertifiedAlongUsing mode c Dc (wordBound c.request') box Lf Lc)
-    (hterm : ∀ x ∈ ReadLeaves Dc (wordBound c.request') {((0 : Space m), (0 : ℝ))}
-        {((wordBound c.request' : ℝ) + 1) * G + 1},
-      ∀ R₀ : PacketRequest m n k b, R₀.retainedJoins = ∅ → R₀.ordinary.larger ⊆ box →
-      TerminalAlongCertifiedAtUsing mode (Dc.data x.1) R₀ (lastBand hm) (Nat.sub_add_cancel hm) x.2.1 x.2.2 Lc) :
-    InsideLimitSequences c.request' c.O Lf :=
-  insideLimitSequences_of_subseq common fun _ hmem ordinary sign j i z inside ready lead =>
-    c.exists_subseq_inside_limit_jointUsing (mode := mode) Dc branches cover gaps reps hG growth coeffs hLc inV cert hterm hmem ordinary
-      sign j i z inside ready lead
-
-theorem CoreConfiguration.insideLimitSequences_of_fixedPremises (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m} (common : CommonFar c.A far)
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G) {Lw : ℕ} {V : Set (ComplexSpace n)} (coeffs : ZeroCoefficientJetsOn Dc Lw V)
-    (hLc : wordBound c.request' ≤ Lw) (inV : room ⊆ V) {box : Set (ComplexSpace n)}
-    (cert : JointCertifiedAlong c Dc (wordBound c.request') box Lf Lc)
-    (hterm : ∀ x ∈ ReadLeaves Dc (wordBound c.request') {((0 : Space m), (0 : ℝ))}
-        {((wordBound c.request' : ℝ) + 1) * G + 1},
-      ∀ R₀ : PacketRequest m n k b, R₀.retainedJoins = ∅ → R₀.ordinary.larger ⊆ box →
-      TerminalAlongCertifiedAt (Dc.data x.1) R₀ (lastBand hm) (Nat.sub_add_cancel hm) x.2.1 x.2.2 Lc) :
-    InsideLimitSequences c.request' c.O Lf :=
-  c.insideLimitSequences_of_fixedPremisesUsing (mode := .slow) Dc branches common cover gaps reps hG growth coeffs
-    hLc inV cert hterm
-
-#print axioms ZeroCoefficientJetsOn
-#print axioms tendsto_zero_of_eventually_le
-#print axioms CoreConfiguration.eventually_jet_eq_of_placedUsing
-#print axioms CoreConfiguration.eventually_jet_eq_of_placed
-#print axioms CoreConfiguration.exists_subseq_zero_limitUsing
-#print axioms CoreConfiguration.exists_subseq_zero_limit
-#print axioms CoreConfiguration.tendsto_exp_scale
-#print axioms CoreConfiguration.exists_subseq_limit_of_placedUsing
-#print axioms CoreConfiguration.exists_subseq_limit_of_placed
-#print axioms CoreConfiguration.tendsto_next_of_gap
-#print axioms CoreConfiguration.exists_subseq_inside_limit_jointUsing
-#print axioms CoreConfiguration.exists_subseq_inside_limit_joint
-#print axioms insideLimitSequences_of_subseq
-#print axioms CoreConfiguration.insideLimitSequences_of_fixedPremisesUsing
-#print axioms CoreConfiguration.insideLimitSequences_of_fixedPremises
 
 end Hilbert16.CleanRoom

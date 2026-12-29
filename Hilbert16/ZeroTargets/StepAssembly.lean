@@ -1,29 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.ZeroTargets.SiblingPass
 import Hilbert16.ZeroTargets.Basic
+import Hilbert16.ZeroTargets.Pending.LinkInputs
 import Hilbert16.ZeroTargets.ChildTransport
-import Hilbert16.ZeroTargets.ChildZero
 import Hilbert16.ZeroTargets.DepthInduction
-import Hilbert16.ZeroTargets.DetGap
-import Hilbert16.ZeroTargets.GrowthTransfer
 import Hilbert16.ZeroTargets.LeftColumns
 import Hilbert16.ZeroTargets.MemberValue
-import Hilbert16.ZeroTargets.Pending.DecayConvert
-import Hilbert16.ZeroTargets.Pending.LinkInputs
-import Hilbert16.ZeroTargets.RoomRay
-import Hilbert16.ZeroTargets.SelectedTest
-import Hilbert16.ZeroTargets.SiblingPass
 /-
 Zero subtrees: per-sign preliminary bound from isolation.
 
@@ -98,8 +79,6 @@ theorem packetPrelim_of_isolation {Tag : Type} {m n k : ℕ}
   refine ⟨M, max sq sr, hM, fun u hu => ?_⟩
   exact decay_of_detBound hM.le hN.le hlink hconvFAM u hu
 
-#print axioms packetPrelim_of_isolation
-
 /-- Family preliminary decay at one member from isolation. -/
 theorem familyPrelim_of_isolation {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -163,8 +142,6 @@ theorem familyPrelim_of_isolation {Tag : Type} {m n k : ℕ}
             mul_le_mul_of_nonneg_right (le_max_right _ _)
               (Real.exp_pos _).le
 
-#print axioms familyPrelim_of_isolation
-
 /-- One sign of preliminary decay in family currency from prefix decay.
 
 The per-sign bound comes from the terminal bridge applied to the
@@ -190,8 +167,6 @@ theorem packetPrelim_of_terminal {Tag : Type} {m n k : ℕ}
   refine ⟨M, st, hM, fun u hu => ?_⟩
   have h := hb u hu
   rwa [selectedScale_eq selection i p u] at h
-
-#print axioms packetPrelim_of_terminal
 
 /-- Family preliminary decay at one member from terminal prefix decay.
 
@@ -239,131 +214,5 @@ theorem familyPrelim_of_terminal {Tag : Type} {m n k : ℕ}
         _ ≤ max M₀ M₁ * Real.exp (-N * (A.test i).path.scale p u) :=
             mul_le_mul_of_nonneg_right (le_max_right _ _)
               (Real.exp_pos _).le
-
-#print axioms familyPrelim_of_terminal
-
-/-- Depth-induction step from sibling passing and geometric inputs. -/
-theorem stepPrelim_of_geometry {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {D : PacketData C} {V : PacketPathSupply C D}
-    (isolateAll : ∀ {p₂ : Fin m} {ell₂ : Space m}
-      {G₂ : SelectedCoupledPrefix V p₂ ell₂} {a₂ : ℝ} {hp₂ : p₂.val + 1 < m}
-      (ec₂ : EarlierChildrenUpgraded G₂ a₂), ChildIsolation G₂ a₂ ec₂ hp₂)
-    (getLData : ∀ {p₂ : Fin m} {ell₂ : Space m}
-      {G₂ : SelectedCoupledPrefix V p₂ ell₂} {a₂ : ℝ} {hp₂ : p₂.val + 1 < m}
-      {ec₂ : EarlierChildrenUpgraded G₂ a₂}
-      (I₂ : ChildIsolation G₂ a₂ ec₂ hp₂)
-      (B₂ : CoupledProxyFamily I₂.next.coupled)
-      (gr₂ : CoupledProxyGrowth I₂.next.coupled B₂),
-      ArrangedLeftData gr₂)
-    (getTData : ∀ {p₂ : Fin m} {ell₂ : Space m}
-      {G₂ : SelectedCoupledPrefix V p₂ ell₂} {a₂ : ℝ} {hp₂ : p₂.val + 1 < m}
-      {ec₂ : EarlierChildrenUpgraded G₂ a₂}
-      (I₂ : ChildIsolation G₂ a₂ ec₂ hp₂)
-      (B₂ : CoupledProxyFamily I₂.next.coupled)
-      (upg : PrecedingTransitionUpgrade I₂.next.coupled B₂)
-      (zeroC : ZeroSubtree C.tree
-        (PacketLabel.child p₂ (prefixCoefficients ell₂ p₂) a₂)),
-      ChildUpgradeTransportSource I₂ B₂ upg zeroC)
-    (d : ℕ)
-    (IH : ∀ (p' : Fin m), m - p'.val = d →
-      ∀ (R' : PacketRequest m n k b) (ι' : Type)
-        (A' : ControlledPacketTests F b R' ι')
-        (E' : ∀ i, PacketEvaluation C (A'.test i)) (ell' : Space m)
-        (G' : CoupledFamily A' E' p' ell')
-        (_selection' : SelectedCoupledFamily V G')
-        (_Q' : CoupledQuantitativeControl G')
-        (B' : CoupledProxyFamily G') (_zero' : CoupledSubtreeZero C p' ell'),
-      PreliminaryCoupledDecay G' B')
-    (p : Fin m) (hd : m - p.val = d + 1) (hp : p.val + 1 < m)
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {ell : Space m}
-    {G : CoupledFamily A E p ell}
-    (selection : SelectedCoupledFamily V G) (_Q : CoupledQuantitativeControl G)
-    (B : CoupledProxyFamily G) (zero : CoupledSubtreeZero C p ell) :
-    PreliminaryCoupledDecay G B := by
-  intro i N hN
-  set a := N * Real.exp 1 + 1 with ha
-  have haNa : N * Real.exp 1 < a := by
-    rw [ha]
-    exact lt_add_one _
-  have earlierC : EarlierChildrenUpgraded (selection.selected i) a :=
-    finiteSiblingPass (hp := hp) zero
-      (fun c _ ec => isolateAll ec)
-      (fun c _ ec I₂ B₂ gr₂ =>
-        coupledLeftColumns_of_arranged (getLData I₂ B₂ gr₂) (Nat.succ_pos _))
-      (siblingPrelim_of_depthIH d hd hp IH zero)
-      (fun c _ ec I₂ B₂ upg => childUpgrade_of_transport I₂ B₂ upg
-        (childZero_of_subtreeZero zero c)
-        (getTData I₂ B₂ upg (childZero_of_subtreeZero zero c)))
-  have Ifin : ChildIsolation (selection.selected i) a _ hp :=
-    isolateAll (hp₂ := hp) earlierC
-  have growthNext : CoupledGrowth Ifin.next.coupled :=
-    childGrowth_of_control Ifin
-  have hpl : p ≤ (⟨p.val + 1, hp⟩ : Fin m) := by
-    show p.val ≤ p.val + 1
-    omega
-  exact familyPrelim_of_isolation selection B i rfl Ifin growthNext
-    (firstBand_le_any p) (C.firstBand_zero) hN haNa
-    (fun s => coupledDomain_ray_eventually _ s _ _
-      (firstBand_le_any _) C.firstBand_zero)
-    (fun s => coupledDomain_ray_eventually _ s _ _
-      (le_trans (firstBand_le_any _) hpl) C.firstBand_zero)
-    (farReady_eventually Ifin)
-    (growthReady_eventually Ifin growthNext)
-    (fun s => roomRay_eventually _ s _ C.firstBand_zero)
-    (error_le_one_eventually _)
-    (fun s => roomRay_eventually _ s _ C.firstBand_zero)
-    (error_le_one_eventually _)
-
-#print axioms stepPrelim_of_geometry
-
-/-- Preliminary decay conditional on sibling passing, geometry and terminal inputs. -/
-theorem prelimDecay_conditional {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    (D : PacketData C) (V : PacketPathSupply C D)
-    (isolateAll : ∀ {p₂ : Fin m} {ell₂ : Space m}
-      {G₂ : SelectedCoupledPrefix V p₂ ell₂} {a₂ : ℝ} {hp₂ : p₂.val + 1 < m}
-      (ec₂ : EarlierChildrenUpgraded G₂ a₂), ChildIsolation G₂ a₂ ec₂ hp₂)
-    (getLData : ∀ {p₂ : Fin m} {ell₂ : Space m}
-      {G₂ : SelectedCoupledPrefix V p₂ ell₂} {a₂ : ℝ} {hp₂ : p₂.val + 1 < m}
-      {ec₂ : EarlierChildrenUpgraded G₂ a₂}
-      (I₂ : ChildIsolation G₂ a₂ ec₂ hp₂)
-      (B₂ : CoupledProxyFamily I₂.next.coupled)
-      (gr₂ : CoupledProxyGrowth I₂.next.coupled B₂),
-      ArrangedLeftData gr₂)
-    (getTData : ∀ {p₂ : Fin m} {ell₂ : Space m}
-      {G₂ : SelectedCoupledPrefix V p₂ ell₂} {a₂ : ℝ} {hp₂ : p₂.val + 1 < m}
-      {ec₂ : EarlierChildrenUpgraded G₂ a₂}
-      (I₂ : ChildIsolation G₂ a₂ ec₂ hp₂)
-      (B₂ : CoupledProxyFamily I₂.next.coupled)
-      (upg : PrecedingTransitionUpgrade I₂.next.coupled B₂)
-      (zeroC : ZeroSubtree C.tree
-        (PacketLabel.child p₂ (prefixCoefficients ell₂ p₂) a₂)),
-      ChildUpgradeTransportSource I₂ B₂ upg zeroC)
-    (terminal : ∀ (p : Fin m), p.val + 1 = m →
-      ∀ (R' : PacketRequest m n k b) (ι' : Type)
-        (A' : ControlledPacketTests F b R' ι')
-        (E' : ∀ i, PacketEvaluation C (A'.test i)) (ell' : Space m)
-        (G' : CoupledFamily A' E' p ell')
-        (_selection' : SelectedCoupledFamily V G')
-        (_Q' : CoupledQuantitativeControl G')
-        (B' : CoupledProxyFamily G') (_zero' : CoupledSubtreeZero C p ell'),
-      PreliminaryCoupledDecay G' B')
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
-    {G : CoupledFamily A E p ell}
-    (selection : SelectedCoupledFamily V G) (Q : CoupledQuantitativeControl G)
-    (B : CoupledProxyFamily G) (zero : CoupledSubtreeZero C p ell) :
-    PreliminaryCoupledDecay G B := by
-  exact preliminary_of_depth terminal
-    (fun d IH p hd hp R' ι' A' E' ell' G' sel' Q' B' z' =>
-      stepPrelim_of_geometry isolateAll getLData getTData
-        d IH p hd hp sel' Q' B' z')
-    selection Q B zero
-
-#print axioms prelimDecay_conditional
 
 end Hilbert16.ZeroTargets

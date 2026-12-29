@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComplexRecipe
+import Hilbert16.MixedLayers.SeparatedComplexRecipe
 import Hilbert16.MixedLayers.Pending.TreeCountable
 import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -150,13 +129,6 @@ private theorem exponentUnitWeight_add {R : Type*} [CommRing R] {m : ℕ}
   apply Hilbert16.Retest.CoefficientArray.ext
   funext e
   simp [exponentUnitWeight, mul_add]
-
-private theorem exponentUnitWeight_one {R : Type*} [CommRing R] {m : ℕ}
-    (U : Multiplicative (Hilbert16.Retest.FlagExponent m) →* Rˣ) :
-    exponentUnitWeight U (1 : Hilbert16.Retest.CoefficientArray m R) = 1 := by
-  apply Hilbert16.Retest.CoefficientArray.ext
-  funext e
-  by_cases he : e = 0 <;> simp [exponentUnitWeight, he]
 
 private theorem exponentUnitWeight_mul {R : Type*} [CommRing R] {m : ℕ}
     (U : Multiplicative (Hilbert16.Retest.FlagExponent m) →* Rˣ)

@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawAffineResponse
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
 /-! # Pulled bounds on a given family of the affine change
 
 A family of the new point pushes to a family of the old point, and the old bounds on the pushed family pull back to
@@ -29,7 +8,6 @@ family only through its tests and threshold, so they are read again on the given
 which is the given family.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -78,9 +56,6 @@ theorem affineOrdinaryTest_roundtrip {N : ℕ} (T : OrdinaryTest n c N) :
 theorem pull_push_test {W : PacketRequest m n k b} (T : PacketTest F n c (pullRequest b c L W)) :
     pullPacketTest b c L (pushPacketTest b c L T) = T :=
   packetTest_ext rfl (affineOrdinaryTest_roundtrip L T.ordinary) rfl HEq.rfl
-
-theorem pullRequest_withItems (Q S : PacketRequest m n k b) :
-    pullRequest b c L (Q.withItems S) = (pullRequest b c L Q).withItems (pullRequest b c L S) := rfl
 
 /-! ### A family with other tests equal to its own -/
 
@@ -211,9 +186,5 @@ def retypeBounds (B : DifferentiatedPacketBounds (pullControlled b c L ((pushCon
     differentiated_background_join := B.differentiated_background_join }
 
 end RetypeBounds
-
-#print axioms pull_push_test
-#print axioms withTests_eq
-#print axioms retypeBounds
 
 end Hilbert16.CleanRoom.AffineListed

@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-! # Holomorphic functions of two variables that are small along a logarithmic curve -/
 
 noncomputable section

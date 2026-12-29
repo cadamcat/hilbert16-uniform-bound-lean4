@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableRescaling
 import Hilbert16.ScalarSubdivision.RationalClockCoefficientDefinability
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RescaledRational
 import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.DefinableRescaling
 /-! # Rational scalar data of a weighted piece
 
 Rational weighting `U = u / τ^α` changes only the base coefficients of a

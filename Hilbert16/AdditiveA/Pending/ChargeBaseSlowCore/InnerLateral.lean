@@ -1,26 +1,6 @@
-import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageRoom
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerEntryAnalytic
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerEntryAnchor
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerEntryBound
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerEntryFormal
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerEntryInfinite
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerEntryLink
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Inner factors of the lateral entries at the inner endpoint -/
 
 noncomputable section

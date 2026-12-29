@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.FlagSequences.FlagOperations
+import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 /-! # Restoring the retained background functions on an eligible extension -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -93,9 +87,6 @@ theorem retainedCopy_eligible (legal : FloorPlan.eligible W g) :
     refine ⟨f, an, ?_, trivial⟩
     filter_upwards [eq] with x test z hz
     exact (retainedCopy_fresh legal i fresh _).trans (test z hz.1)
-
-#print axioms retainedCopy_retained
-#print axioms retainedCopy_eligible
 
 end PreparedRetainedFlagChart
 end Hilbert16.CleanRoom.Route

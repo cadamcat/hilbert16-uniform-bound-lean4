@@ -1,8 +1,5 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 
 /-!
 # `stableFormalPolynomial`

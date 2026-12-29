@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Positive exponent margins for finite source truncations -/
 
 noncomputable section

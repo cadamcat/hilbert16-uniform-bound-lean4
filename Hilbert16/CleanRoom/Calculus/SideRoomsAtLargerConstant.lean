@@ -1,9 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
 /-! # Side rooms at a larger common geometry constant -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -178,8 +176,5 @@ theorem AngularGeometry.enlargeConstant_with_side_rooms (G : AngularGeometry P)
           (G.constant / M) * ((G.room sign j).upper u - (G.room sign j).side u)) := by
   obtain ⟨B, _, kept⟩ := AngularGeometry.enlargeConstant_retainingSide G M larger
   exact ⟨B, kept⟩
-
-#print axioms AngularGeometry.enlargeConstant_retainingSide
-#print axioms AngularGeometry.enlargeConstant_with_side_rooms
 
 end Hilbert16.OneRateLayers.PathSupply

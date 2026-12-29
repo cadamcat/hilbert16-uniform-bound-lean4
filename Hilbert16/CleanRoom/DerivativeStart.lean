@@ -1,32 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.DerivativeFamily
 import Hilbert16.CleanRoom.DerivativeSelected
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
 import Hilbert16.CleanRoom.ThresholdSelected
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneAvailability
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardAnchors
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 /-! # Prescribed starts for the retained derivative families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -110,7 +85,5 @@ theorem derivativeDatum_starts :
   · intro q
     exact (derivative_mark_eq C law i S' U' image' q).trans
       ((marks q).trans (derivative_mark_eq C law i S U image q).symm)
-
-#print axioms derivativeDatum_starts
 
 end Hilbert16.CleanRoom.Calculation

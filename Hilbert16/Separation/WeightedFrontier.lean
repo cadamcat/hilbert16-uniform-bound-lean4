@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.WeightedRealBounds
 /-!
 The safe column and the actual proxy sides give the boundary estimate
@@ -101,9 +93,3 @@ theorem norm_coupledWeightedValue_le_on_cut_frontier (B : CoupledProxyFamily G)
     _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hx hH)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.left_le_re_of_mem_proxy_cut_closure
-#print axioms Hilbert16.Separation.mem_proxy_frontier_of_mem_cut_frontier
-#print axioms Hilbert16.Separation.logPlusNorm_proxy_value_le_on_cut_frontier
-#print axioms Hilbert16.Separation.proxy_scale_re_nonneg_on_cut_frontier
-#print axioms Hilbert16.Separation.norm_coupledWeightedValue_le_on_cut_frontier

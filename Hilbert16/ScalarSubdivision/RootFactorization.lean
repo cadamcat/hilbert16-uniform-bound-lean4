@@ -1,8 +1,4 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexRootGraphs
-import Hilbert16.ScalarSubdivision.ComplexRoots
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 import Hilbert16.ScalarSubdivision.RootBranches
 /-! # Exact polynomial factorizations using analytic root branches -/
 
@@ -79,12 +75,6 @@ theorem rootFactorizationBase_cover {n : ℕ} {f : MvPolynomial (Fin (n + 1)) �
   · rintro ⟨j, hj⟩
     exact hj.1
 
-theorem rootFactorizationBase_branch_analytic {n : ℕ}
-    {f : MvPolynomial (Fin (n + 1)) ℝ} (G : ComplexAnalyticRootGraphs f)
-    (j : RootFactorizationIndex G) (i : Fin j.1.val) :
-    AnalyticOn ℝ (G.value (j.2 i)) (rootFactorizationBase G j) :=
-  (G.value_analytic (j.2 i)).mono (fun _ hp => hp.2.2.1 i)
-
 theorem rootFactorizationBase_eval {n : ℕ} {f : MvPolynomial (Fin (n + 1)) ℝ}
     (G : ComplexAnalyticRootGraphs f) (j : RootFactorizationIndex G)
     (p : Space n) (hp : p ∈ rootFactorizationBase G j) (z : ℂ) :
@@ -94,9 +84,5 @@ theorem rootFactorizationBase_eval {n : ℕ} {f : MvPolynomial (Fin (n + 1)) ℝ
   simp only [Polynomial.eval_mul, Polynomial.eval_C]
   congr 1
   exact (map_prod (Polynomial.evalRingHom z) _ _).trans (by simp)
-
-#print axioms exists_rootBranch_factorization
-#print axioms rootFactorizationBase_cover
-#print axioms rootFactorizationBase_eval
 
 end Hilbert16.ScalarSubdivision

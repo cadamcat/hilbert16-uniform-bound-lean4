@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
+import Hilbert16.PowerAnnuli.Additive.ResidualBase
 import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
 import Hilbert16.PowerAnnuli.Additive.Pending.AddBKernel
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
 import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The residual additive point of an actual passage
 

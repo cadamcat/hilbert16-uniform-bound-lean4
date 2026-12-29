@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.TerminalRawJet
-import Hilbert16.MixedLayers.Charge.Plan
 import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.MixedLayers.Charge.Pending.TerminalRawJet
 /-! # Terminal jet bounds on retained frame overlays -/
 
 noncomputable section
@@ -88,25 +72,5 @@ theorem MixedChargeChart.terminal_requested_logBound_on_overlay (X : MixedCharge
     rw [hpoint.2 w]
     exact hraw sign α hlast hlabel w hw r (Te.input z) hpoint.1 hord
   exact terminalOverlay_logPlusNorm_of_norm_le hnorm
-
-/-- Transfer the terminal representative bound for listed labels. -/
-theorem MixedChargeChart.terminal_logBound_on_overlay (X : MixedChargeChart G c₀ word A)
-    (array : PairedArray m n b) (harray : array = X.array)
-    (R O : PacketRequest m n k b) (hO : (X.plan array R).working.Refines O)
-    {ι : Type} (T : ControlledPacketTests F b O ι)
-    (Ev : ∀ i, PacketEvaluation ((X.jet array).toCore X.nodes_pos)
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i))
-    (hdom : ∀ i sign α z, z ∈ (Ev i).domain sign α →
-      ∃ (sign' : Bool) (j : Fin m), j.val ≤ α.1.val ∧
-        z ∈ ((T.test i).geometry.room sign' j).domain) :
-    ∃ Kt : ℝ, ∀ i sign α, α.1 = Fin.last m →
-      (sign, α) ∈ ((X.plan array R).working.frameOverlay O).labels →
-      ∀ w ∈ ((X.plan array R).working.frameOverlay O).derivatives,
-      ∀ z, z ∈ (Ev i).domain sign α →
-        logPlusNorm (((Ev i).raw sign α).jet w z) ≤ Kt := by
-  obtain ⟨K, bound⟩ := X.terminal_requested_logBound_on_overlay array harray R O hO T Ev hdom
-  exact ⟨K, fun i sign label terminal listed => bound i sign label terminal (Or.inl listed)⟩
-
-#print axioms MixedChargeChart.terminal_requested_logBound_on_overlay
 
 end Hilbert16.MixedLayers

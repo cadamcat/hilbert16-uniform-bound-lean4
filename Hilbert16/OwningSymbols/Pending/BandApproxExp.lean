@@ -1,39 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.ExponentialMonomial.Pending.ExpJetFormLength
-import Hilbert16.ExponentialMonomial.Pending.ExpJetFormShape
-import Hilbert16.ExponentialMonomial.Pending.JetBoundAdd
-import Hilbert16.ExponentialMonomial.Pending.JetBoundConst
-import Hilbert16.ExponentialMonomial.Pending.JetBoundMul
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
+import Hilbert16.OwningSymbols.Pending.BandApproxMul
 import Hilbert16.OwningSymbols.Pending.BandApproxAdd
 import Hilbert16.OwningSymbols.Pending.BandApproxCongr
-import Hilbert16.OwningSymbols.Pending.BandApproxMul
 import Hilbert16.OwningSymbols.Pending.BandApproxScale
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.AmbientJetBounds
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-!
 # Exponentials of band approximations of positive order
 
@@ -62,13 +31,6 @@ private theorem repOf_fn_eq {d : ℕ} {f g : LiftedFunction Tag d} (h : f = g)
   subst h
   exact ⟨r, rfl⟩
 
-private theorem nonempty_repOf_fn_eq {d : ℕ} {f g : LiftedFunction Tag d} (h : f = g)
-    {t : Tag} {x : ComplexSpace d} (hf : Nonempty (RepresentativeAt f t x)) :
-    Nonempty (RepresentativeAt g t x) := by
-  obtain ⟨r⟩ := hf
-  obtain ⟨s, _⟩ := repOf_fn_eq h r
-  exact ⟨s⟩
-
 private theorem rep_liftedConstant {d : ℕ} (c0 : ℂ) (t : Tag) (x : ComplexSpace d) :
     Nonempty (RepresentativeAt (liftedConstant Tag d c0) t x) :=
   ⟨⟨t, Set.mem_univ x, rfl⟩⟩
@@ -76,12 +38,6 @@ private theorem rep_liftedConstant {d : ℕ} (c0 : ℂ) (t : Tag) (x : ComplexSp
 private theorem rep_liftedAdd {d : ℕ} {F G : LiftedFunction Tag d} {t : Tag}
     {x : ComplexSpace d} (rF : RepresentativeAt F t x) (rG : RepresentativeAt G t x) :
     Nonempty (RepresentativeAt (liftedAdd F G) t x) :=
-  ⟨⟨⟨t, rF.representative, rG.representative, rF.same_lift, rG.same_lift⟩,
-    ⟨rF.contains, rG.contains⟩, rfl⟩⟩
-
-private theorem rep_liftedMul {d : ℕ} {F G : LiftedFunction Tag d} {t : Tag}
-    {x : ComplexSpace d} (rF : RepresentativeAt F t x) (rG : RepresentativeAt G t x) :
-    Nonempty (RepresentativeAt (liftedMul F G) t x) :=
   ⟨⟨⟨t, rF.representative, rG.representative, rF.same_lift, rG.same_lift⟩,
     ⟨rF.contains, rG.contains⟩, rfl⟩⟩
 
@@ -97,38 +53,8 @@ private def addRepAt {d : ℕ} {F G : LiftedFunction Tag d} {lift : Tag} {x : Co
   contains := ⟨rF.contains, rG.contains⟩
   same_lift := rfl
 
-private def mulRepAt {d : ℕ} {F G : LiftedFunction Tag d} {lift : Tag} {x : ComplexSpace d}
-    (rF : RepresentativeAt F lift x) (rG : RepresentativeAt G lift x) :
-    RepresentativeAt (liftedMul F G) lift x where
-  representative :=
-    { lift := lift
-      repF := rF.representative
-      repG := rG.representative
-      coherentF := rF.same_lift
-      coherentG := rG.same_lift }
-  contains := ⟨rF.contains, rG.contains⟩
-  same_lift := rfl
-
-private theorem addRepAt_value {d : ℕ} {F G : LiftedFunction Tag d} {lift : Tag}
-    {x : ComplexSpace d} (rF : RepresentativeAt F lift x) (rG : RepresentativeAt G lift x)
-    (y : ComplexSpace d) :
-    (liftedAdd F G).value (addRepAt rF rG).representative y =
-      F.value rF.representative y + G.value rG.representative y := rfl
-
-private theorem mulRepAt_value {d : ℕ} {F G : LiftedFunction Tag d} {lift : Tag}
-    {x : ComplexSpace d} (rF : RepresentativeAt F lift x) (rG : RepresentativeAt G lift x)
-    (y : ComplexSpace d) :
-    (liftedMul F G).value (mulRepAt rF rG).representative y =
-      F.value rF.representative y * G.value rG.representative y := rfl
-
 private theorem coefTail_add_fn {p : Fin m} {π : Space p.val} (x y : CoefTail C D p π) :
     (x.add y).fn = fun sign => liftedAdd (x.fn sign) (y.fn sign) := rfl
-
-private theorem coefTail_mul_fn {p : Fin m} {π π' : Space p.val}
-    (x : CoefTail C D p π) (y : CoefTail C D p π')
-    (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l)
-    (control : IndependentDerivatives.TailProductControl x.tail y.tail) :
-    (x.mul y hπ hπ' control).fn = fun sign => liftedMul (x.fn sign) (y.fn sign) := rfl
 
 private theorem coefTail_zero_fn {p : Fin m} {π : Space p.val} :
     (CoefTail.zero C D p π).fn = fun _ => liftedConstant Tag (n + k) 0 := rfl
@@ -146,44 +72,6 @@ private theorem coefTail_sum_fn {p : Fin m} {π : Space p.val}
   | cons z zs ih =>
     simp only [CoefTail.sum, List.foldr_cons, List.map_cons, coefTail_add_fn] at ih ⊢
     rw [ih]
-
-/-- Every jet of the value of any representative of a constant lifted
-function is bounded by the norm of the constant. -/
-private theorem jetBound_of_liftedConstant {d : ℕ} (c0 : ℂ) (t : Tag) (x : ComplexSpace d)
-    (N : ℕ) (r : RepresentativeAt (liftedConstant Tag d c0) t x) :
-    JetBound ((liftedConstant Tag d c0).value r.representative) x N ‖c0‖ :=
-  jetBound_const c0 x N
-
-/-- Jets of the value of any representative of a lifted sum are bounded by
-the sum of the factor bounds: the value is pointwise the sum on the
-representative's domain. -/
-private theorem jetBound_of_liftedAdd {d : ℕ} {F G : LiftedFunction Tag d} {t : Tag}
-    {x : ComplexSpace d} {N : ℕ} {A B : ℝ}
-    (hF : ∀ r : RepresentativeAt F t x, JetBound (F.value r.representative) x N A)
-    (hG : ∀ r : RepresentativeAt G t x, JetBound (G.value r.representative) x N B)
-    (r : RepresentativeAt (liftedAdd F G) t x) :
-    JetBound ((liftedAdd F G).value r.representative) x N (A + B) :=
-  jetBound_add ((liftedAdd F G).domain_open r.representative)
-    ((F.smooth r.representative.repF).mono Set.inter_subset_left)
-    ((G.smooth r.representative.repG).mono Set.inter_subset_right)
-    r.contains
-    (hF ⟨r.representative.repF, r.contains.1, r.representative.coherentF.trans r.same_lift⟩)
-    (hG ⟨r.representative.repG, r.contains.2, r.representative.coherentG.trans r.same_lift⟩)
-
-/-- Jets of the value of any representative of a lifted product are bounded
-by `2^N` times the product of the factor bounds. -/
-private theorem jetBound_of_liftedMul {d : ℕ} {F G : LiftedFunction Tag d} {t : Tag}
-    {x : ComplexSpace d} {N : ℕ} {A B : ℝ}
-    (hF : ∀ r : RepresentativeAt F t x, JetBound (F.value r.representative) x N A)
-    (hG : ∀ r : RepresentativeAt G t x, JetBound (G.value r.representative) x N B)
-    (r : RepresentativeAt (liftedMul F G) t x) :
-    JetBound ((liftedMul F G).value r.representative) x N ((2 : ℝ) ^ N * A * B) :=
-  jetBound_mul ((liftedMul F G).domain_open r.representative)
-    ((F.smooth r.representative.repF).mono Set.inter_subset_left)
-    ((G.smooth r.representative.repG).mono Set.inter_subset_right)
-    r.contains
-    (hF ⟨r.representative.repF, r.contains.1, r.representative.coherentF.trans r.same_lift⟩)
-    (hG ⟨r.representative.repG, r.contains.2, r.representative.coherentG.trans r.same_lift⟩)
 
 /-- Two representatives of one lifted function at one lift and point agree as
 germs. -/
@@ -229,34 +117,6 @@ private theorem emptyThreshold_family : FamilyThreshold A emptyThreshold := by
   intro e he
   simp [emptyThreshold] at he
 
-private theorem emptyThreshold_ready {P : FreePath F} {u : ℝ} : emptyThreshold.Ready P u := by
-  intro e he
-  simp [emptyThreshold] at he
-
-private def concatThreshold (Hs : List (RateThreshold m)) : RateThreshold m :=
-  ⟨Hs.flatMap (·.comparisons)⟩
-
-private theorem concatThreshold_family (Hs : List (RateThreshold m))
-    (h : ∀ H ∈ Hs, FamilyThreshold A H) :
-    FamilyThreshold A (concatThreshold Hs) := by
-  intro e he
-  obtain ⟨H, hH, he⟩ := List.mem_flatMap.mp he
-  exact h H hH e he
-
-private theorem concatThreshold_ready (Hs : List (RateThreshold m)) {P : FreePath F} {u : ℝ}
-    (h : (concatThreshold Hs).Ready P u) {H : RateThreshold m} (hH : H ∈ Hs) :
-    H.Ready P u := by
-  intro e he
-  exact h e (List.mem_flatMap.mpr ⟨H, hH, he⟩)
-
-private theorem sum_nonneg_list {l : List ℝ} (h : ∀ x ∈ l, 0 ≤ x) : 0 ≤ l.sum := by
-  induction l with
-  | nil => simp
-  | cons a l ih =>
-    simp only [List.sum_cons]
-    exact add_nonneg (h a List.mem_cons_self)
-      (ih fun x hx => h x (List.mem_cons_of_mem a hx))
-
 private theorem expRate_mono_const {G α β Y : ℝ} (hG : 0 ≤ G) (hα : α ≤ β) (hY : 0 ≤ Y) :
     G * Real.exp (α * Y) ≤ G * Real.exp (β * Y) :=
   mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hα hY)) hG
@@ -289,63 +149,6 @@ private theorem BandApprox.mono' {g : ι → Bool → ℂ → ComplexSpace (n + 
       (JetBound.of_le hN hj)
 
 /-! ### Coefficient growth read off one approximation -/
-
-open Classical in
-private def exponentGrowth
-    {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
-    {s : TailSeries C D i hi} {N : ℕ} {η cmax : ℝ}
-    (h : BandApprox A E g s N η cmax) (a : ℝ) : ℝ :=
-  if ha : a ∈ s.support ∧ a < cmax then (h.coef_growth a ha.1 ha.2).choose else 0
-
-open Classical in
-private def exponentThreshold
-    {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
-    {s : TailSeries C D i hi} {N : ℕ} {η cmax : ℝ}
-    (h : BandApprox A E g s N η cmax) (a : ℝ) : RateThreshold m :=
-  if ha : a ∈ s.support ∧ a < cmax then (h.coef_growth a ha.1 ha.2).choose_spec.choose
-  else emptyThreshold
-
-private theorem exponentThreshold_family
-    {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
-    {s : TailSeries C D i hi} {N : ℕ} {η cmax : ℝ}
-    (h : BandApprox A E g s N η cmax) (a : ℝ) :
-    FamilyThreshold A (exponentThreshold h a) := by
-  unfold exponentThreshold
-  split_ifs with ha
-  · exact (h.coef_growth a ha.1 ha.2).choose_spec.choose_spec.1
-  · exact emptyThreshold_family
-
-private theorem exponentGrowth_jet
-    {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
-    {s : TailSeries C D i hi} {N : ℕ} {η cmax : ℝ}
-    (h : BandApprox A E g s N η cmax) {a : ℝ} (ha : a ∈ s.support) (hlt : a < cmax)
-    {mem : ι} {sign : Bool} {z : ℂ}
-    (hz : z ∈ bandFringe A E mem sign i)
-    (hr : (exponentThreshold h a).Ready (A.test mem).path z.re)
-    (r : RepresentativeAt ((s.coef a).fn sign) ((E mem).lift sign ⟨i.val + 1, hi⟩)
-      ((A.test mem).input z)) :
-    JetBound (((s.coef a).fn sign).value r.representative) ((A.test mem).input z) N
-      (exponentGrowth h a * Real.exp (η *
-        (((A.test mem).geometry.determination sign i).scale i z).re)) := by
-  have hcond : a ∈ s.support ∧ a < cmax := ⟨ha, hlt⟩
-  rw [show exponentGrowth h a = (h.coef_growth a ha hlt).choose by
-    unfold exponentGrowth; rw [dif_pos hcond]]
-  rw [show (exponentThreshold h a).Ready (A.test mem).path z.re ↔
-      ((h.coef_growth a ha hlt).choose_spec.choose).Ready (A.test mem).path z.re from
-    by unfold exponentThreshold; rw [dif_pos hcond]] at hr
-  exact (h.coef_growth a ha hlt).choose_spec.choose_spec.2 mem sign z hz hr r
-
-private theorem exponentGrowth_nonneg
-    {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
-    {s : TailSeries C D i hi} {N : ℕ} {η cmax : ℝ}
-    (h : BandApprox A E g s N η cmax) {a : ℝ} (ha : a ∈ s.support) (hlt : a < cmax)
-    {mem : ι} {sign : Bool} {z : ℂ}
-    (hz : z ∈ bandFringe A E mem sign i)
-    (hr : (exponentThreshold h a).Ready (A.test mem).path z.re) :
-    0 ≤ exponentGrowth h a := by
-  obtain ⟨r⟩ := h.reps a ha hlt mem sign z hz
-  have hnn := (exponentGrowth_jet h ha hlt hz hr r).nonneg
-  exact (mul_nonneg_iff_of_pos_right (Real.exp_pos _)).1 hnn
 
 /-! ### Approximation data read off one approximation -/
 
@@ -390,15 +193,6 @@ private theorem terms_eq_empty_of_nonpos (s : TailSeries C D i hi) {c₀ : ℝ} 
   intro a ha
   obtain ⟨hs, hlt⟩ := (TailSeries.mem_terms s c₀ a).mp ha
   linarith [s.nonneg a hs]
-
-private theorem terms_sum_zero_of_nonpos (s : TailSeries C D i hi) {c₀ : ℝ} (hc₀ : c₀ ≤ 0)
-    {M : Type} [AddCommMonoid M] (f : {x // x ∈ s.terms c₀} → M) :
-    ∑ x ∈ (s.terms c₀).attach, f x = 0 := by
-  refine Finset.sum_eq_zero ?_
-  intro x _
-  exfalso
-  have hmem := (TailSeries.mem_terms s c₀ x.1).mp x.2
-  linarith [s.nonneg x.1 hmem.1]
 
 private theorem terms_sum_zero_of_empty (s : TailSeries C D i hi) {c₀ : ℝ} (hT : s.terms c₀ = ∅)
     {M : Type} [AddCommMonoid M] (f : {x // x ∈ s.terms c₀} → M) :
@@ -1034,281 +828,11 @@ private theorem bandApprox_zero {N : ℕ} {η c : ℝ} :
 
 /-! ### Representatives and germs of coefficient sums -/
 
-/-- Pointwise evaluation of a finite list sum of functions. -/
-private theorem listSum_apply {X : Type} (l : List (X → ℂ)) (y : X) :
-    (l.sum) y = (l.map (fun f => f y)).sum := by
-  induction l with
-  | nil => rfl
-  | cons f rest ih =>
-    rw [List.sum_cons, List.map_cons, Pi.add_apply, List.sum_cons]
-    exact congrArg (f y + ·) ih
-
-/-- A representative of a sum of coefficient tails with prescribed value: the
-fold of the summand representatives. -/
-private theorem exists_sumCoef_value {p : Fin m} {π : Space p.val}
-    (xs : List (CoefTail C D p π)) (sign : Bool) {t : Tag} {x : ComplexSpace (n + k)}
-    (v : CoefTail C D p π → ComplexSpace (n + k) → ℂ)
-    (hv : ∀ z ∈ xs, ∃ r : RepresentativeAt (z.fn sign) t x,
-      (z.fn sign).value r.representative = v z) :
-    ∃ r : RepresentativeAt ((CoefTail.sum xs).fn sign) t x,
-      ∀ y, ((CoefTail.sum xs).fn sign).value r.representative y = (xs.map v).sum y := by
-  induction xs with
-  | nil =>
-    obtain ⟨r0⟩ := rep_liftedConstant 0 t x
-    obtain ⟨s, hs⟩ := repOf_fn_eq
-      (show (liftedConstant Tag (n + k) 0) =
-          (CoefTail.sum ([] : List (CoefTail C D p π))).fn sign from by
-        rw [coefTail_sum_fn, List.map_nil, List.foldr_nil]) r0
-    refine ⟨s, fun y => ?_⟩
-    rw [hs]
-    trans (0 : ℂ)
-    · rfl
-    · rw [listSum_apply]
-      simp
-  | cons z zs ih =>
-    obtain ⟨rz, hvz⟩ := hv z (List.mem_cons_self ..)
-    obtain ⟨rt, hvt⟩ := ih (fun w hw => hv w (by simp [hw]))
-    let ra := addRepAt rz rt
-    have hra : ∀ y, (liftedAdd (z.fn sign) ((CoefTail.sum zs).fn sign)).value
-        ra.representative y = v z y + (zs.map v).sum y := by
-      intro y
-      rw [addRepAt_value, congrFun hvz y, hvt y]
-    obtain ⟨s, hs⟩ := repOf_fn_eq
-      (show (liftedAdd (z.fn sign) ((CoefTail.sum zs).fn sign)) =
-          (CoefTail.sum (z :: zs)).fn sign from by
-        rw [coefTail_sum_fn (z :: zs) sign, coefTail_sum_fn zs sign, List.map_cons,
-          List.foldr_cons]) ra
-    refine ⟨s, fun y => ?_⟩
-    rw [congrFun hs y, hra y, listSum_apply (zs.map v) y,
-      listSum_apply ((z :: zs).map v) y, List.map_cons, List.map_cons, List.sum_cons]
-
-/-- The value of any representative of a zero-tail coefficient vanishes. -/
-private theorem zeroCoef_value {p : Fin m} {π : Space p.val} (sign : Bool) {t : Tag}
-    {x : ComplexSpace (n + k)}
-    (r : RepresentativeAt ((CoefTail.zero C D p π).fn sign) t x) :
-    ((CoefTail.zero C D p π).fn sign).value r.representative = fun _ => (0 : ℂ) := by
-  funext y
-  rfl
-
-/-- A finite list sum vanishes when every summand does. -/
-private theorem listSum_eq_zero_of_zero {M : Type} [AddCommMonoid M] (l : List M)
-    (h : ∀ z ∈ l, z = 0) : l.sum = 0 := by
-  induction l with
-  | nil => rfl
-  | cons z rest ih =>
-    rw [List.sum_cons, h z (List.mem_cons_self ..),
-      ih (fun w hw => h w (List.mem_cons_of_mem _ hw)), add_zero]
-
-/-- Beyond a prefix of `k` summands that are zero tails, the full sum and the
-prefix sum have mutually matching germs. -/
-private theorem sumCoef_germ_prefix {p : Fin m} {π : Space p.val}
-    (l : List (CoefTail C D p π)) (KK : ℕ) (hk : KK ≤ l.length)
-    (sign : Bool) (t : Tag) (x : ComplexSpace (n + k))
-    (v : CoefTail C D p π → ComplexSpace (n + k) → ℂ)
-    (hv : ∀ z ∈ l, ∃ r : RepresentativeAt (z.fn sign) t x,
-      (z.fn sign).value r.representative = v z)
-    (hzero : ∀ z ∈ l.drop KK, ∀ r : RepresentativeAt (z.fn sign) t x,
-      (z.fn sign).value r.representative = fun _ => (0 : ℂ)) :
-    ∃ rE : RepresentativeAt ((CoefTail.sum (l.take KK)).fn sign) t x,
-      (∀ r : RepresentativeAt ((CoefTail.sum l).fn sign) t x,
-        ((CoefTail.sum l).fn sign).value r.representative =ᶠ[nhds x]
-          ((CoefTail.sum (l.take KK)).fn sign).value rE.representative) ∧
-      (∀ r' : RepresentativeAt ((CoefTail.sum (l.take KK)).fn sign) t x,
-        ∃ rF : RepresentativeAt ((CoefTail.sum l).fn sign) t x,
-          ((CoefTail.sum l).fn sign).value rF.representative =ᶠ[nhds x]
-            ((CoefTail.sum (l.take KK)).fn sign).value r'.representative) := by
-  classical
-  obtain ⟨rFull, hFull⟩ := exists_sumCoef_value l sign v hv
-  have hvk : ∀ z ∈ l.take KK, ∃ r : RepresentativeAt (z.fn sign) t x,
-      (z.fn sign).value r.representative = v z := fun z hz => hv z (List.take_subset KK l hz)
-  obtain ⟨rTake, hTake⟩ := exists_sumCoef_value (l.take KK) sign v hvk
-  have hmap : (l.map v) = ((l.take KK).map v) ++ ((l.drop KK).map v) := by
-    conv_lhs => rw [← List.take_append_drop KK l]
-    rw [List.map_append]
-  have hzero_sum : ((l.drop KK).map v).sum = 0 := by
-    refine listSum_eq_zero_of_zero _ ?_
-    intro z0 hz0
-    obtain ⟨z0m, hz0m, rfl⟩ := List.mem_map.mp hz0
-    obtain ⟨rz0, hvz0⟩ := hv z0m (List.drop_subset _ _ hz0m)
-    funext w
-    rw [← hvz0]
-    exact congrFun (hzero z0m hz0m rz0) w
-  have hsum : (l.map v).sum = ((l.take KK).map v).sum := by
-    rw [hmap, List.sum_append, hzero_sum, add_zero]
-  have hFullFn : ((CoefTail.sum l).fn sign).value rFull.representative = (l.map v).sum :=
-    funext hFull
-  have hTakeFn : ((CoefTail.sum (l.take KK)).fn sign).value rTake.representative =
-      ((l.take KK).map v).sum := funext hTake
-  refine ⟨rTake, ?_, ?_⟩
-  · intro r
-    exact (representative_value_eventuallyEq _ r rFull).trans
-      (((Filter.EventuallyEq.of_eq hFullFn).trans (Filter.EventuallyEq.of_eq hsum)).trans
-        (Filter.EventuallyEq.of_eq hTakeFn).symm)
-  · intro r'
-    refine ⟨rFull, ?_⟩
-    exact (((representative_value_eventuallyEq _ r' rTake).trans
-      ((Filter.EventuallyEq.of_eq hTakeFn).trans (Filter.EventuallyEq.of_eq hsum.symm))).trans
-      (Filter.EventuallyEq.of_eq hFullFn.symm)).symm
-
 end Powers
 
 section FiniteSum
 
 /-! ### Representatives of power coefficients -/
-
-private theorem pair_mem_of_list {x y : TailSeries C D i hi} {a : ℝ} {q : ℝ × ℝ}
-    (hq : q ∈ (TailSeries.pairs_finite x y a).toFinset.toList) :
-    q.1 ∈ x.support ∧ q.2 ∈ y.support ∧ q.1 + q.2 = a := by
-  have hfin : q ∈ (TailSeries.pairs_finite x y a).toFinset :=
-    Finset.mem_toList.mp hq
-  have hset : q ∈ TailSeries.pairs x y a :=
-    (Set.Finite.mem_toFinset (TailSeries.pairs_finite x y a)).mp hfin
-  simpa [TailSeries.pairs] using hset
-
-/-- A representative of a finite sum of coefficient tails exists when every
-summand has one. -/
-private theorem sumCoef_rep {p : Fin m} {π : Space p.val} (xs : List (CoefTail C D p π))
-    (sign : Bool) (t : Tag) (x : ComplexSpace (n + k))
-    (h : ∀ z ∈ xs, Nonempty (RepresentativeAt (z.fn sign) t x)) :
-    Nonempty (RepresentativeAt ((CoefTail.sum xs).fn sign) t x) := by
-  induction xs with
-  | nil =>
-    obtain ⟨r0⟩ := rep_liftedConstant 0 t x
-    obtain ⟨s0, _⟩ := repOf_fn_eq
-      (show (liftedConstant Tag (n + k) 0) =
-          (CoefTail.sum ([] : List (CoefTail C D p π))).fn sign from by
-        rw [coefTail_sum_fn, List.map_nil, List.foldr_nil]) r0
-    exact ⟨s0⟩
-  | cons z zs ih =>
-    obtain ⟨rz⟩ := h z (List.mem_cons_self ..)
-    obtain ⟨rt⟩ := ih (fun w hw => h w (List.mem_cons_of_mem _ hw))
-    obtain ⟨s0, _⟩ := repOf_fn_eq
-      (show (liftedAdd (z.fn sign) ((CoefTail.sum zs).fn sign)) =
-          (CoefTail.sum (z :: zs)).fn sign from by
-        rw [coefTail_sum_fn (z :: zs) sign, coefTail_sum_fn zs sign, List.map_cons,
-          List.foldr_cons])
-      (addRepAt rz rt)
-    exact ⟨s0⟩
-
-/-- The coefficient function of a product of series is the fold of the
-lifted products over the pair list. -/
-private theorem mulCoef_fn (x y : TailSeries C D i hi)
-    (control : x.ProductControl y) (a : ℝ) (sign : Bool) :
-    ((x.mul y control).coef a).fn sign =
-      ((TailSeries.pairs_finite x y a).toFinset.toList.attach.map fun q =>
-        liftedMul ((x.coef q.1.1).fn sign) ((y.coef q.1.2).fn sign)).foldr liftedAdd
-          (liftedConstant Tag (n + k) 0) := by
-  have hcoef : (x.mul y control).coef a = CoefTail.sum
-      ((TailSeries.pairs_finite x y a).toFinset.toList.attach.map fun q =>
-        ((x.coef q.1.1).mul (y.coef q.1.2)
-          (childPrefix_nonneg i (x.nonneg _ (pair_mem_of_list q.2).1))
-          (childPrefix_nonneg i (y.nonneg _ (pair_mem_of_list q.2).2.1))
-          (control _ (pair_mem_of_list q.2).1 _ (pair_mem_of_list q.2).2.1)).cast
-          (by rw [childPrefix_add, (pair_mem_of_list q.2).2.2])) := rfl
-  rw [hcoef, coefTail_sum_fn]
-  refine congrArg (List.foldr liftedAdd (liftedConstant Tag (n + k) 0)) ?_
-  rw [List.map_map]
-  refine List.map_congr_left fun q _ => ?_
-  simp only [Function.comp_apply, CoefTail.cast_fn, coefTail_mul_fn]
-
-/-- Representatives exist for every coefficient of every power of `s` below
-the maximal cutoff. -/
-private theorem powCoef_rep {g : ι → Bool → ℂ → ComplexSpace (n + k) → ℂ}
-    {s : TailSeries C D i hi} {N : ℕ} {η c : ℝ} (h : BandApprox A E g s N η c)
-    (pay : ∀ n, s.PowerControl n) : ∀ (n : ℕ) (a : ℝ), a < c → ∀ (mem : ι) (sign : Bool) (z : ℂ),
-      z ∈ bandFringe A E mem sign i →
-      Nonempty (RepresentativeAt (((TailSeries.pow s n (pay n)).coef a).fn sign)
-        ((E mem).lift sign ⟨i.val + 1, hi⟩) ((A.test mem).input z)) := by
-  intro n
-  induction n with
-  | zero =>
-    intro a ha mem sign z hz
-    by_cases h0 : a = 0
-    · have hfn : ((TailSeries.pow s 0 (pay 0)).coef a).fn sign = liftedConstant Tag (n + k) 1 := by
-        have hbeta : (TailSeries.pow s 0 (pay 0)).coef a =
-            (if h : a = 0 then (CoefTail.const C D ⟨i.val + 1, hi⟩ 0 1).cast
-                (by rw [h, childPrefix_zero])
-              else CoefTail.zero C D ⟨i.val + 1, hi⟩ (childPrefix i a)) := rfl
-        rw [hbeta, dif_pos h0, CoefTail.cast_fn, coefTail_const_fn]
-      obtain ⟨r⟩ := rep_liftedConstant 1 ((E mem).lift sign ⟨i.val + 1, hi⟩)
-        ((A.test mem).input z)
-      obtain ⟨s0, _⟩ := repOf_fn_eq hfn.symm r
-      exact ⟨s0⟩
-    · have hfn : ((TailSeries.pow s 0 (pay 0)).coef a).fn sign = liftedConstant Tag (n + k) 0 := by
-        have hbeta : (TailSeries.pow s 0 (pay 0)).coef a =
-            (if h : a = 0 then (CoefTail.const C D ⟨i.val + 1, hi⟩ 0 1).cast
-                (by rw [h, childPrefix_zero])
-              else CoefTail.zero C D ⟨i.val + 1, hi⟩ (childPrefix i a)) := rfl
-        rw [hbeta, dif_neg h0, coefTail_zero_fn]
-      obtain ⟨r⟩ := rep_liftedConstant 0 ((E mem).lift sign ⟨i.val + 1, hi⟩)
-        ((A.test mem).input z)
-      obtain ⟨s0, _⟩ := repOf_fn_eq hfn.symm r
-      exact ⟨s0⟩
-  | succ n ih =>
-    intro a ha mem sign z hz
-    have hok : ∀ q ∈ (TailSeries.pairs_finite (TailSeries.pow s n (pay n)) s a).toFinset.toList.attach,
-        Nonempty (RepresentativeAt
-          (liftedMul (((TailSeries.pow s n (pay n)).coef q.1.1).fn sign) ((s.coef q.1.2).fn sign))
-          ((E mem).lift sign ⟨i.val + 1, hi⟩) ((A.test mem).input z)) := by
-      intro q hq
-      have hp := pair_mem_of_list q.2
-      have hnn1 : 0 ≤ q.1.1 := (TailSeries.pow s n (pay n)).nonneg q.1.1 hp.1
-      have hnn2 : 0 ≤ q.1.2 := s.nonneg q.1.2 hp.2.1
-      have hq1le : q.1.1 ≤ a := by linarith
-      have hq2le : q.1.2 ≤ a := by linarith
-      obtain ⟨r1⟩ := ih q.1.1 (by linarith) mem sign z hz
-      obtain ⟨r2⟩ := h.reps q.1.2 hp.2.1 (by linarith) mem sign z hz
-      exact ⟨mulRepAt r1 r2⟩
-    let ps : List (CoefTail C D ⟨i.val + 1, hi⟩ (childPrefix i a)) :=
-      (TailSeries.pairs_finite (TailSeries.pow s n (pay n)) s a).toFinset.toList.attach.map fun q =>
-        (((TailSeries.pow s n (pay n)).coef q.1.1).mul (s.coef q.1.2)
-          (childPrefix_nonneg i ((TailSeries.pow s n (pay n)).nonneg q.1.1
-            (pair_mem_of_list q.2).1))
-          (childPrefix_nonneg i (s.nonneg q.1.2 (pair_mem_of_list q.2).2.1))
-          ((show (s.pow n (pay n)).ProductControl s from (pay (n+1)).2 (pay n))
-            q.1.1 (pair_mem_of_list q.2).1 q.1.2 (pair_mem_of_list q.2).2.1)).cast
-          (by rw [childPrefix_add, (pair_mem_of_list q.2).2.2])
-    have hps : ∀ z0 ∈ ps, Nonempty (RepresentativeAt (z0.fn sign)
-        ((E mem).lift sign ⟨i.val + 1, hi⟩) ((A.test mem).input z)) := by
-      intro z0 hz0
-      obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hz0
-      obtain ⟨r0⟩ := hok q hq
-      have hfn : (liftedMul (((TailSeries.pow s n (pay n)).coef q.1.1).fn sign)
-            ((s.coef q.1.2).fn sign)) =
-          ((((TailSeries.pow s n (pay n)).coef q.1.1).mul (s.coef q.1.2)
-              (childPrefix_nonneg i ((TailSeries.pow s n (pay n)).nonneg q.1.1
-                (pair_mem_of_list q.2).1))
-              (childPrefix_nonneg i (s.nonneg q.1.2 (pair_mem_of_list q.2).2.1))
-              ((show (s.pow n (pay n)).ProductControl s from (pay (n+1)).2 (pay n))
-                q.1.1 (pair_mem_of_list q.2).1 q.1.2 (pair_mem_of_list q.2).2.1)).cast
-            (by rw [childPrefix_add, (pair_mem_of_list q.2).2.2])).fn sign := by
-        rw [CoefTail.cast_fn, coefTail_mul_fn]
-      exact nonempty_repOf_fn_eq hfn ⟨r0⟩
-    obtain ⟨r⟩ := sumCoef_rep ps sign ((E mem).lift sign ⟨i.val + 1, hi⟩)
-      ((A.test mem).input z) hps
-    obtain ⟨s0, _⟩ := repOf_fn_eq
-      (show (CoefTail.sum ps).fn sign =
-          ((TailSeries.pow s (n + 1) (pay (n + 1))).coef a).fn sign from by
-        have hpsfn : (ps.map fun z0 => z0.fn sign) =
-            ((TailSeries.pairs_finite (TailSeries.pow s n (pay n)) s a).toFinset.toList.attach.map
-              fun q => liftedMul (((TailSeries.pow s n (pay n)).coef q.1.1).fn sign)
-                ((s.coef q.1.2).fn sign)) := by
-          show (((TailSeries.pairs_finite (TailSeries.pow s n (pay n)) s a).toFinset.toList.attach.map
-              fun q => (((TailSeries.pow s n (pay n)).coef q.1.1).mul (s.coef q.1.2)
-                (childPrefix_nonneg i ((TailSeries.pow s n (pay n)).nonneg q.1.1
-                  (pair_mem_of_list q.2).1))
-                (childPrefix_nonneg i (s.nonneg q.1.2 (pair_mem_of_list q.2).2.1))
-                ((show (s.pow n (pay n)).ProductControl s from (pay (n+1)).2 (pay n))
-                  q.1.1 (pair_mem_of_list q.2).1 q.1.2 (pair_mem_of_list q.2).2.1)).cast
-                (by rw [childPrefix_add, (pair_mem_of_list q.2).2.2])).map
-            (fun z0 => z0.fn sign)) = _
-          rw [List.map_map]
-          refine List.map_congr_left fun q _ => ?_
-          simp only [Function.comp_apply, CoefTail.cast_fn, coefTail_mul_fn]
-        have hpow : TailSeries.pow s (n + 1) (pay (n + 1)) = TailSeries.mul (TailSeries.pow s n (pay n)) s ((pay (n+1)).2 (pay n)) := rfl
-        rw [hpow, mulCoef_fn (TailSeries.pow s n (pay n)) s ((pay (n+1)).2 (pay n)) a sign, coefTail_sum_fn ps sign, hpsfn])
-      r
-    exact ⟨s0⟩
 
 end FiniteSum
 
@@ -1345,70 +869,6 @@ private theorem repComplete_add {x y : TailSeries C D i hi} (hx : x.RepComplete)
   obtain ⟨rx⟩ := hx a hsup.1 sign t x0
   obtain ⟨ry⟩ := hy a hsup.2 sign t x0
   exact rep_liftedAdd rx ry
-
-/-- Coefficients of a finite list sum outside the support have representatives. -/
-private theorem repComplete_listSum (xs : List (TailSeries C D i hi))
-    (h : ∀ x ∈ xs, x.RepComplete) : (TailSeries.listSum C D i hi xs).RepComplete := by
-  induction xs with
-  | nil => exact repComplete_zero
-  | cons x xs ih =>
-    refine repComplete_add ?_ (ih fun w hw => h w (List.mem_cons_of_mem _ hw))
-    exact h x (List.mem_cons_self ..)
-
-/-- The map over the attach of an empty list is empty. -/
-private theorem attach_map_eq_nil.{u,v} {α : Type u} {β : Type v} {l : List α}
-    (f : {x // x ∈ l} → β) (hl : l = []) : l.attach.map f = [] := by
-  subst hl
-  rfl
-
-/-- Coefficients of powers of `s` outside their supports have representatives. -/
-private theorem repComplete_pow {s : TailSeries C D i hi} (pay : ∀ n, s.PowerControl n) (n : ℕ) :
-    (TailSeries.pow s n (pay n)).RepComplete := by
-  cases n with
-  | zero =>
-    intro a ha sign t x0
-    have h0 : ¬(a = 0) := fun h0 => ha (Set.mem_singleton_iff.mpr h0)
-    have hcoef : (TailSeries.pow s 0 (pay 0)).coef a = CoefTail.zero C D ⟨i.val + 1, hi⟩
-        (childPrefix i a) := by
-      have hbeta : (TailSeries.pow s 0 (pay 0)).coef a =
-          (if h : a = 0 then (CoefTail.const C D ⟨i.val + 1, hi⟩ 0 1).cast
-              (by rw [h, childPrefix_zero])
-            else CoefTail.zero C D ⟨i.val + 1, hi⟩ (childPrefix i a)) := rfl
-      rw [hbeta, dif_neg h0]
-    rw [hcoef, coefTail_zero_fn]
-    exact rep_liftedConstant 0 t x0
-  | succ j =>
-    intro a ha sign t x0
-    have hfn : (((TailSeries.pow s (j + 1) (pay (j + 1))).coef a).fn sign) =
-        liftedConstant Tag (n + k) 0 := by
-      show (CoefTail.sum
-        ((TailSeries.pairs_finite (TailSeries.pow s j (pay j)) s a).toFinset.toList.attach.map
-          fun q => (((TailSeries.pow s j (pay j)).coef q.1.1).mul (s.coef q.1.2)
-            (childPrefix_nonneg i ((TailSeries.pow s j (pay j)).nonneg q.1.1
-              (pair_mem_of_list q.2).1))
-            (childPrefix_nonneg i (s.nonneg q.1.2 (pair_mem_of_list q.2).2.1))
-            ((show (s.pow j (pay j)).ProductControl s from (pay (j+1)).2 (pay j))
-              q.1.1 (pair_mem_of_list q.2).1 q.1.2 (pair_mem_of_list q.2).2.1)).cast
-            (by rw [childPrefix_add, (pair_mem_of_list q.2).2.2]))).fn sign =
-        liftedConstant Tag (n + k) 0
-      have hnil : ((TailSeries.pairs_finite (TailSeries.pow s j (pay j)) s a).toFinset.toList) = [] := by
-        refine Finset.toList_eq_nil.mpr ?_
-        refine Finset.eq_empty_iff_forall_notMem.mpr ?_
-        intro q hq
-        have hp := pair_mem_of_list (Finset.mem_toList.mpr hq)
-        exact ha (Set.mem_image2.mpr ⟨q.1, hp.1, q.2, hp.2.1, hp.2.2⟩)
-      have hmapnil : ((TailSeries.pairs_finite (TailSeries.pow s j (pay j)) s a).toFinset.toList.attach.map
-          fun q => (((TailSeries.pow s j (pay j)).coef q.1.1).mul (s.coef q.1.2)
-            (childPrefix_nonneg i ((TailSeries.pow s j (pay j)).nonneg q.1.1
-              (pair_mem_of_list q.2).1))
-            (childPrefix_nonneg i (s.nonneg q.1.2 (pair_mem_of_list q.2).2.1))
-            ((show (s.pow j (pay j)).ProductControl s from (pay (j+1)).2 (pay j))
-              q.1.1 (pair_mem_of_list q.2).1 q.1.2 (pair_mem_of_list q.2).2.1)).cast
-            (by rw [childPrefix_add, (pair_mem_of_list q.2).2.2])) = [] :=
-        attach_map_eq_nil (β := CoefTail C D ⟨i.val + 1, hi⟩ (childPrefix i a)) _ hnil
-      rw [hmapnil, coefTail_sum_fn, List.map_nil, List.foldr_nil]
-    obtain ⟨r⟩ := rep_liftedConstant 0 t x0
-    exact ⟨(repOf_fn_eq hfn.symm r).choose⟩
 
 /-! ### The finite sum of scaled powers as one approximation -/
 
@@ -2304,7 +1764,6 @@ private theorem coefAgree_sumSeries {s : TailSeries C D i hi} (pay : ∀ n, s.Po
         (hrF.symm.trans (hrC.symm.trans (hrB'.symm.trans (hrB.symm.trans hrL.symm))))⟩
 
 end PrefixAgree
-
 
 /- Proof sketch. Let `δ_s` be the chosen lower bound of the positive support and `P` the number of terms
 below. The jets of `g` are at most a constant times `e^{-(min c δ_s - η) Y}`

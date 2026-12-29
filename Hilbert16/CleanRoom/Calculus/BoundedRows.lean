@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.PackageProofs.PathEstimates.Construction.Blocks
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Propagation
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
 /-! # Row bounds of a path with bounded real backgrounds
 
 On a path whose real backgrounds are bounded, a dependent real logarithm is at least three quarters of the leading
@@ -12,7 +7,6 @@ term of its row, as soon as the gaps between the logarithms and the logarithms t
 the flag and of the bound. The row bounds of the triangular system follow.
 Source: `02-flags.tex:288–336,409–505`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -168,8 +162,5 @@ theorem exists_rowFloor (F : FlagSignature m k) : ∃ X : ℝ, ∀ (P : FreePath
           apply Real.log_le_log (by positivity)
           apply mul_le_mul_of_nonneg_right _ (by linarith)
           linarith
-
-#print axioms leading_le_of_bounded
-#print axioms exists_rowFloor
 
 end Hilbert16.CleanRoom

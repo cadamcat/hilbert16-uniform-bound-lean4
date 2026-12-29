@@ -1,25 +1,6 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorForwardStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ChartHorizontalPhase
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonControlledContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonGeometryConstruction
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonGeometryData
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonOrdinaryContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonTestGeometry
 /-! # Uniform same-path families after a common geometric shift -/
 
 noncomputable section
@@ -189,58 +170,6 @@ theorem commonContinuationFamily_exists_sidePower (hm : 0 < m)
       rw [D.geometry_start x] at hu
       exact S.rate x.2 j u (by linarith),
     hcontrols, hphase, hfamily, D.geometry_sidePower⟩
-
-/-- Every certified family admits controlled tests at all sufficiently large
-common shifts for a fixed later request, retaining its full chart controls.
-Source: 03-separation.tex:1211 to 1299. -/
-theorem commonContinuationFamily_exists (hm : 0 < m)
-    (S : SelectedHistoryFamily Av 2 R)
-    (heps : ∀ q j, (S.family.test q).geometry.epsilon j ≤ 1 / 2)
-    (hrooms0 : ∀ q, ChartTestRooms E (S.family.test q))
-    (W : PacketRequest m n k b) (hlater : LaterRequestExtension R W)
-    (hval : ∀ q sign j z, z ∈ ((S.family.test q).geometry.room sign j).domain →
-      (S.family.test q).ordinary.value z ∈ W.ordinary.larger)
-    (hstarts : ChartFamilyStarts E S.family.test) :
-    ∃ baseShift : ℝ, 0 ≤ baseShift ∧
-      W.backstep ≤ R.backstep + baseShift ∧
-      ∃ Tf : ControlledPacketTests F b W
-          ({shift : ℝ // baseShift ≤ shift} × ℕ),
-        Tf.threshold.comparisons = S.family.threshold.comparisons ++
-          [(RateExpression.sinceAnchor, (0 : ℝ))] ∧
-        (∀ x, (Tf.test x).path = (S.family.test x.2).path) ∧
-        (∀ x, (Tf.test x).ordinary.value = (S.family.test x.2).ordinary.value) ∧
-        (∀ x, (Tf.test x).workingAnchor = (S.family.test x.2).workingAnchor + x.1.val) ∧
-        (∀ x, (Tf.test x).geometry.commonStart =
-          (S.family.test x.2).workingAnchor + x.1.val - W.backstep) ∧
-        (∀ x, ChartTestRooms E (Tf.test x)) ∧
-        (∀ x sign j z, z ∈ ((Tf.test x).geometry.room sign j).domain →
-          ChartLogRegion (Tf.test x).path j z) ∧
-        (∀ x, ∃ Cx : ChartPathContext E (Tf.test x).path (Tf.test x).ordinary.value,
-          ∀ sign j, (Tf.test x).geometry.determination sign j =
-            chartDetermination E (Tf.test x).path (Tf.test x).ordinary.value Cx.region
-              Cx.region_open Cx.analytic) ∧
-        (∀ x j, (Tf.test x).geometry.epsilon j ≤ 1 / 2) ∧
-        (∀ x sign j, j ∈ R.retainedJoins →
-          (Tf.test x).geometry.epsilon j = (S.family.test x.2).geometry.epsilon j ∧
-          (∀ u, ((Tf.test x).geometry.room sign j).start < u →
-            ((S.family.test x.2).geometry.room sign j).start < u →
-            ((Tf.test x).geometry.room sign j).good u =
-              ((S.family.test x.2).geometry.room sign j).good u) ∧
-          (∀ z, z ∈ ((Tf.test x).geometry.room sign j).collar →
-            ((S.family.test x.2).geometry.room sign j).start < z.re →
-            z ∈ ((S.family.test x.2).geometry.room sign j).collar)) ∧
-        (∀ x (j : Fin m) u, (Tf.test x).geometry.commonStart < u →
-          (Tf.test x).path.referenceLog j u ≤ 2 * (Tf.test x).path.rate j u) ∧
-        (∀ shift : {shift : ℝ // baseShift ≤ shift},
-          Nonempty (UniformFamilyControls (Tf.reindex (fun q => (shift, q))))) ∧
-        (∀ shift : {shift : ℝ // baseShift ≤ shift},
-          UniformHorizontalPhase (Tf.reindex (fun q => (shift, q)))) ∧
-        ChartFamilyStarts E Tf.test := by
-  obtain ⟨shift, nonnegative, backstep, Tf, threshold, path, ordinary, anchor, start, rooms,
-    logarithm, context, angle, retained, rate, controls, phase, starts, _⟩ :=
-    commonContinuationFamily_exists_sidePower hm S heps hrooms0 W hlater hval hstarts
-  exact ⟨shift, nonnegative, backstep, Tf, threshold, path, ordinary, anchor, start, rooms,
-    logarithm, context, angle, retained, rate, controls, phase, starts⟩
 
 /-- The common shifted family remains in the corresponding old angular rooms.
 Source: `03-separation.tex:91–112,413–433`; `04-calculus.tex:46–77`. -/

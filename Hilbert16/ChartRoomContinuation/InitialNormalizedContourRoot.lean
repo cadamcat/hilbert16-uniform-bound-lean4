@@ -2,7 +2,6 @@ import Mathlib.Topology.Algebra.Ring.Real
 import Hilbert16.ChartRoomContinuation.InitialClosedContourRoots
 /-! # Closed-endpoint extension of a normalized contour equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -72,8 +71,5 @@ theorem initialNormalizedContourRoot_at_cut {S : ℝ} {F : ℝ → ℝ → ℝ} 
   obtain ⟨inside, equation⟩ := root u past
   exact ⟨inside, equation, fun t ht he =>
     (strict u past).injOn ht ⟨inside.1.le, inside.2.le⟩ (he.trans equation.symm)⟩
-
-#print axioms initialContinuousAt_le_at_right_endpoint
-#print axioms initialNormalizedContourRoot_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

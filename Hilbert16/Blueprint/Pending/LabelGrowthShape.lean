@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 /-! # Label growth reads only the shape of the smaller request -/
 
 noncomputable section

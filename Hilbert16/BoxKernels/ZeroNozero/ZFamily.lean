@@ -1,16 +1,10 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.BaseLayer.BaseKernel
-import Hilbert16.BoxKernels.BaseLayer.BaseRoom
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.SpecCover
-import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
 import Hilbert16.BoxKernels.ZeroNozero.ZMainPath
 import Hilbert16.BoxKernels.ZeroNozero.ZSpecCover
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
 /-!
 # Finite families of small-base library rooms over the compact centers
 
@@ -97,8 +91,5 @@ theorem zMainPoint_mem_domain (L : ZLayerData N.profiles.count N.factor.ordinary
     erw [zMainPoint_input]; exact hz
   · show ‖layerParam _ _ _ _ - L.spec.base.parameterCenter‖ < M.pSlack
     erw [zMainPoint_param]; exact hp
-
-#print axioms exists_zLongFamily
-#print axioms zMainPoint_mem_domain
 
 end Hilbert16.BoxKernels

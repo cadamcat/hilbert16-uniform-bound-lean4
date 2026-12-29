@@ -1,41 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.TerminalAnnuli.ArgsFrom
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
 import Hilbert16.TerminalAnnuli.CompArgs
-import Hilbert16.TerminalAnnuli.CompIn1
-import Hilbert16.TerminalAnnuli.CompIn2
-import Hilbert16.TerminalAnnuli.CompIn3
-import Hilbert16.TerminalAnnuli.CompIn4
-import Hilbert16.TerminalAnnuli.CompIn5
-import Hilbert16.TerminalAnnuli.CompIn6
 import Hilbert16.TerminalAnnuli.CompIn7
-import Hilbert16.TerminalAnnuli.CompLetter
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.LBData
-import Hilbert16.TerminalAnnuli.LBGraph
-import Hilbert16.TerminalAnnuli.LBLetter
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.Passages
-import Hilbert16.TerminalAnnuli.RoomMargins
-import Hilbert16.TerminalAnnuli.ShortAct
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Terminal letter systems of trimmed logarithmic letters
 
@@ -159,7 +127,5 @@ def compSystem (hfit : CompFit D M1 M2 Δ Bf Nf Rf Bb Nb Rb R') (hΔ : 0 < Δ) :
     TerminalLetterSystem (compPresentation (shortAtlas L0 hu) i j D M1 M2 Δ M) :=
   lbSystem L0 hu i j 1 (cNa nL nR k)
     (compInput L0 hu i j D M1 M2 M lib Δ Bf Nf Rf hRf Bb Nb Rb hRb R' hR' hfit hΔ)
-
-#print axioms compSystem
 
 end Hilbert16.TerminalAnnuli

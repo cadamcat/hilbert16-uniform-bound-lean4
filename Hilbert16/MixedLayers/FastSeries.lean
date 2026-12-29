@@ -1,9 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.MvPowerSeries.Derivative
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 /-!
 # Fast coefficient arrays as formal power series
 

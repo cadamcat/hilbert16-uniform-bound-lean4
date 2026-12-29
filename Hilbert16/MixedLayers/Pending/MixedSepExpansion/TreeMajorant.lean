@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ContourBase
 import Hilbert16.MixedLayers.Pending.SmallWeightRoomNorm
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeEventCountLeFastDegree
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeWeightScale
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SmallNormalDefs
 import Hilbert16.MixedLayers.TreeTermBound
 /-! # A summable contour majorant on the comparable coefficient box -/
 
@@ -71,16 +58,5 @@ theorem weight_mul_contour_le {S : MixedSpec} (G : MixedTreeCoefficients S)
       dsimp [lam]
       linarith
     _ = _ := mul_one _
-
-theorem weight_mul_contour_summable {S : MixedSpec} (G : MixedTreeCoefficients S)
-    (x : MixedCoefficientPoint S)
-    (hx : x ∈ mixedCoefficientBox S (2 * (mixedTreeSize G).amplitude)
-      (2 * (mixedTreeSize G).inputRadius) (2 * (mixedTreeSize G).parameterRadius)) :
-    Summable (fun T : OrderedMixedTree S => ‖T.weight x‖ *
-      (mixedContourBase (mixedRoomData S) ^ (T.eventCount + 1) / (T.eventCount.factorial : ℝ))) := by
-  have hKpos : 0 < mixedContourBase (mixedRoomData S) :=
-    lt_of_lt_of_le zero_lt_one (one_le_mixedContourBase _)
-  exact (G.summable.mul_left _).of_nonneg_of_le (fun T => by positivity)
-    (fun T => weight_mul_contour_le G T x hx)
 
 end Hilbert16.MixedLayers.MixedSepExpansion

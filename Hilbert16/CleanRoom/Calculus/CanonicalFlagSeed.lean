@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.FrameSeed
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.CleanRoom.FlagSeeds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
+import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
 /-! # One lift of the initial chart for each free logarithm
 
 The free logarithms of the initial chart in a later band are read through a free path, but only its
@@ -25,7 +12,6 @@ the same determination to all paths with one free logarithm.
 Source: `02-flags.tex:289–336,389–392`; `04-calculus.tex:95–109,223–231,927–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.RootFrame
@@ -185,19 +171,5 @@ def SuppliesCanonically (K : PacketCore (FlagLift F) F n b) (E : FlagChartExtens
     (∀ sign j z, z ∈ (t.geometry.room sign j).domain → ChartLogRegion t.path j z) →
     ∃ e : PacketFlagEvaluation K t, e.lift = rootMark F t.path.freeLog ∧
       ∀ sign, ∀ x ∈ K.realDomain, e.lift sign K.firstBand = K.realLift x
-
-theorem suppliesCanonically {K : PacketCore (FlagLift F) F n b} (h : RootFrame C K) :
-    ∃ E : FlagChartExtension C, SuppliesCanonically K E := by
-  obtain ⟨_, E, reg, logs, atlas, mark⟩ := h
-  refine ⟨E, ?_⟩
-  intro W t rules rooms inside hlog
-  obtain ⟨e, lift⟩ := canonicalSeed K reg (eq_of_heq logs) (eq_of_heq atlas) t rules rooms inside hlog
-  refine ⟨e, lift, ?_⟩
-  intro sign x hx
-  rw [lift, eq_of_heq (mark x hx)]
-  simp [rootMark, K.firstBand_zero]
-
-#print axioms canonicalSeed
-#print axioms suppliesCanonically
 
 end Hilbert16.CleanRoom.RootFrame

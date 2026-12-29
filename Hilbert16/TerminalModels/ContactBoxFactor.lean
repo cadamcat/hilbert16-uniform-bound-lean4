@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactCharts
 import Hilbert16.TerminalModels.ContactBoxScalar
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.ContactFactorRooms
 /-! # One scalar factor for the contact chart of a terminal box
 
@@ -102,75 +96,5 @@ theorem contactOrdered_box_baseline {a o : ℕ} (X : ScalarProfiles a) (ordinary
   rw [contactOrdered_zero_profiles]
   congr 1
   exact boxContact_scaled_eq_snoc X ordinary coefficient z baseline
-
-/-- A supplied contact center packages the Euler field as one scalar factor.
-Its radius and bound are fixed by that center, and on every contact bin the
-changed scalar is the new amplitude times the new clock times the factor. -/
-theorem contactClock_box_factor {P : ScalarIdentityPiece A} {ε : ℝ}
-    (N : TerminalBoxForm P ε) {B : Set (Space a)} {c : Space a → ℝ}
-    (hc : GloballySubanalyticOn B c) (hcpos : ∀ p ∈ B, 0 < c p) (ρ : ℝ)
-    (chartCenter : ComplexSpace (N.factor.ordinaryCount + N.profiles.count + 1))
-    (room : ℝ) (hroom : 0 < room)
-    (hball : ball (Fin.snoc chartCenter (0 : ℂ)) (4 * room) ⊆
-      (contactEulerField ((N.clockPower : ℝ) - 1)
-        (boxContactWeight (o := N.factor.ordinaryCount) N.profiles)
-        N.factor.field).domain) :
-    ∃ factor : ScalarFactor a 1,
-      factor.radius = 2 * room ∧
-      factor.field.bound = 2 * N.factor.field.bound ∧
-      ∀ x ∈ contactBinRegion P B c ρ,
-        let Q := contactClockPiece P hc ρ
-        let p := fun i : Fin a => x (Fin.castAdd 2 i)
-        let baseline := c p
-        let θ := (Q.coordinate x).1
-        let z := (Q.coordinate x).2
-        Q.scalar p (θ, z) =
-          (N.amplitude p * baseline ^ ((N.clockPower : ℝ) - 1)) * θ *
-            factor.value p (fun _ : Fin 1 => θ / baseline) z := by
-  obtain ⟨factor, _, hradius, hbound, _, _, hvalue⟩ :=
-    exists_contact_scalar_factor (p := 0)
-      (fun (p₀ : Space a) (k : Fin (N.factor.ordinaryCount + N.profiles.count)) =>
-        boxContactBase N.profiles (N.factor.ordinary p₀)
-          (fun j => N.profiles.coefficient j p₀) 0 k.castSucc *
-          (c p₀) ^ (boxContactWeight (o := N.factor.ordinaryCount) N.profiles
-            k.castSucc))
-      ((N.clockPower : ℝ) - 1)
-      (boxContactWeight (o := N.factor.ordinaryCount) N.profiles)
-      N.factor.field chartCenter room hroom hball
-  refine ⟨factor, hradius, hbound, ?_⟩
-  intro x hx Q p baseline θ z
-  have heuler := contactClock_box_euler N hc hcpos ρ x hx
-  dsimp only at heuler
-  have hQ : contactClockPiece P hc ρ = Q := by
-    dsimp only [Q]
-  have hp : (fun i : Fin a => x (Fin.castAdd 2 i)) = p := by
-    dsimp only [p]
-  have hbase : c (fun i : Fin a => x (Fin.castAdd 2 i)) = baseline := by
-    dsimp only [baseline, p]
-  have hθ : (Q.coordinate x).1 = θ := by
-    dsimp only [θ]
-  have hz : (Q.coordinate x).2 = z := by
-    dsimp only [z]
-  rw [hQ, hp, hbase, hθ, hz] at heuler
-  rw [heuler, ← snoc_elim0 (θ / baseline)]
-  have hcp : c p = baseline := by
-    dsimp only [baseline]
-  have hvalue' := hvalue p (Fin.elim0 : Fin 0 → ℝ) (θ / baseline) z
-  rw [hcp] at hvalue'
-  rw [hvalue']
-  rw [← contactOrdered_box_baseline N.profiles (N.factor.ordinary p)
-    (fun j => N.profiles.coefficient j p) z baseline (θ / baseline)]
-
-#print axioms boxContact_last_index
-#print axioms boxCastSucc_eq_castAdd
-#print axioms boxContactBase_castSucc
-#print axioms boxContactBase_last
-#print axioms boxContactWeight_last
-#print axioms boxContact_scaled_eq_snoc
-#print axioms snoc_elim0
-#print axioms fin_cast_add_zero
-#print axioms contactOrdered_zero_profiles
-#print axioms contactOrdered_box_baseline
-#print axioms contactClock_box_factor
 
 end Hilbert16.TerminalModels

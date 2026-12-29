@@ -1,38 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
-import Hilbert16.CleanRoom.Calculus.ReservedWindowContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPhase
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowAdvance
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.Calculus.WindowTrackedLater
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectSupply
 /-! # Common displacement of the native families on a solved chart
 
 Choose the next scalar with its phase word and the original ordinary
@@ -42,7 +10,6 @@ restriction of the old rooms.
 Source: `03-separation.tex:91–147,191–205,1211–1287,1335–1392`,
 `04-calculus.tex:34–77,199–241,704–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan
@@ -137,7 +104,5 @@ theorem guardedRebase (R : PacketRequest m n k b) (old : SelectedHistoryFamily (
   obtain ⟨_, state⟩ := exactZ q
   rw [state]
   exact framePolyLabelGrowth_reindex _ _ _ _ _ grows
-
-#print axioms guardedRebase
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan

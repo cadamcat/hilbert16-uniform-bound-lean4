@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnnulusZoneField
-import Hilbert16.TerminalModels.RootShellLower
 /-! # Seed zeros and the slope of the resonant rate
 
 A real function with derivative bounded below on an interval and small at its

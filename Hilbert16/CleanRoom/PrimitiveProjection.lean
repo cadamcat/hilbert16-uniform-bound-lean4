@@ -1,42 +1,11 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TaylorRetest
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.FormulaSyntax
+import Hilbert16.CleanRoom.PrimitiveTable
 import Hilbert16.CleanRoom.ListedLawDefs.Recorded
 import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.PrimitiveRealization
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.CleanRoom.RetestSelection
 /-! # The passive insertion diagram at one primitive occurrence -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -186,9 +155,6 @@ theorem signed_extraction (insertion : Retest.FlagInsertion m M) (sub : ℕ → 
 def Possible : Prop :=
   ∃ (ok : (passiveZero D law).isSome) (e : Retest.FlagInsertion m M) (sub : ℕ → ℕ),
     Fits A A' node free ord π law ok e sub
-
-#print axioms diagram
-#print axioms signed_extraction
 
 end PrimitiveProjection
 end Hilbert16.CleanRoom

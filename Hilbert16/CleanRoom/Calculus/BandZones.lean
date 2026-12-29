@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
 import Hilbert16.CleanRoom.Calculus.SlackPowers
 /-! # Heights in the zones of a band
 
@@ -10,7 +7,6 @@ edge of the narrower geometry it is at most a constant over the rate of the band
 narrower geometry at most a constant over the rate of the band.
 Source: `02-flags.tex:581–697,729–774`; `03-separation.tex:114–147,276–277`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -24,42 +20,6 @@ private theorem zone_re_atHeight (sign : Bool) (u t : ℝ) : (atHeight sign u t)
 
 private theorem zone_signedHeight_atHeight (sign : Bool) (u t : ℝ) : signedHeight sign (atHeight sign u t) = t := by
   cases sign <;> simp [signedHeight, atHeight, lateralSign]
-
-/-- The depth of the first band below the real ray: half the lower slack of the first band of a geometry. -/
-def slackFloor (G₂ : AngularGeometry P) (sign : Bool) (u : ℝ) : ℝ :=
-  if h : 0 < m then lowerSlack G₂ ⟨0, h⟩ u / 2 else 1
-
-theorem slackFloor_pos (G₂ : AngularGeometry P) (sign : Bool) (u : ℝ) : 0 < slackFloor G₂ sign u := by
-  unfold slackFloor
-  split_ifs with h
-  · exact half_pos (costSlack_pos _)
-  · exact one_pos
-
-theorem slackFloor_continuous (G₂ : AngularGeometry P) (sign : Bool) : Continuous (slackFloor G₂ sign) := by
-  by_cases h : 0 < m
-  · have eq : slackFloor G₂ sign = fun u => lowerSlack G₂ ⟨0, h⟩ u / 2 := by
-      funext u
-      unfold slackFloor
-      rw [dif_pos h]
-    rw [eq]
-    exact (lowerSlack_continuous G₂ _).div_const 2
-  · have eq : slackFloor G₂ sign = fun _ => 1 := by
-      funext u
-      unfold slackFloor
-      rw [dif_neg h]
-    rw [eq]
-    exact continuous_const
-
-theorem slackFloor_eq (G₂ : AngularGeometry P) {j : Fin m} (zero : j.val = 0) (sign : Bool) (u : ℝ) :
-    slackFloor G₂ sign u = lowerSlack G₂ j u / 2 := by
-  have hm : 0 < m := lt_of_le_of_lt (Nat.zero_le _) j.isLt
-  have hj : (⟨0, hm⟩ : Fin m) = j := Fin.ext zero.symm
-  unfold slackFloor
-  rw [dif_pos hm, hj]
-
-theorem slackFloor_le (G₂ : AngularGeometry P) (sign : Bool) (j : Fin m) (zero : j.val = 0) (u : ℝ) :
-    slackFloor G₂ sign u ≤ lowerSlack G₂ j u / 2 :=
-  (slackFloor_eq G₂ zero sign u).le
 
 theorem lowerBand_of_zero {j : Fin m} (zero : j.val = 0) : lowerBand j = j := Fin.ext (by simp [lowerBand, zero])
 

@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 import Hilbert16.CleanRoom.Tools.JointLawSampleCutoffSeeds
-import Hilbert16.CleanRoom.Tools.JointLawSampleLocalRawDomains
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # An evaluation which reads the atoms of another test at one point
 
 Two tests with the same independent input at a point read the same local functions there, when the functions of the
@@ -21,7 +8,6 @@ bands in use have the same germs at the marks of both tests. The raw functions o
 their band. The terminal raw functions are ordinary coefficients, which are read at any mark.
 Source: `03-separation.tex:78–112`; `04-calculus.tex:90–158,223–241,695–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -216,10 +202,5 @@ theorem band_of_occurrence {a : PacketAtom C} {E : PacketEvaluation C T} {z : �
     obtain ⟨rfl, rfl⟩ := uses
     exact held
   | cutoff c => exact uses.elim
-
-#print axioms evaluationAtSample
-#print axioms evaluationAtSample_germ
-#print axioms evaluationAtSample_reads
-#print axioms band_of_occurrence
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,33 +1,11 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GapPersistence
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterLeadingCutoffs
 import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 /-! # The large-slope cutoff ratio at the outer index, with its exponent displayed
 
 The large-slope ratio of cutoff sources whose leading child is the outer index
 (`exists_large_slope_ratio_cutoff_eq_of_window`) with its exponent displayed: `acoef ρ / (4 c (Σ |a| + 1))`, `c` the
 central comparison and `acoef` a given common lower bound of the positive coefficients of the signature
 (`exists_large_slope_ratio_cutoff_eq_of_window_explicit`). Source: `03-separation.tex:544–548, 632–712`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -400,7 +378,5 @@ theorem exists_large_slope_ratio_cutoff_eq_of_window_explicit (G : CoupledFamily
   calc Real.exp (c * g0) * B.x i z = Real.exp (c * g0 + Real.log (B.x i z)) := by
         rw [Real.exp_add, Real.exp_log hxzpos]
     _ ≤ _ := (Real.exp_le_exp.mpr hexpo).trans hcost
-
-#print axioms exists_large_slope_ratio_cutoff_eq_of_window_explicit
 
 end Hilbert16.CleanRoom

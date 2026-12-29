@@ -1,18 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 import Hilbert16.CleanRoom.Calculus.ControlledFamilySum
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Evaluation over a disjoint union of reference families
 Source: 04-calculus.tex:36–77,795–812,839–855.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -116,9 +110,5 @@ def GraphEvaluationFamily.reindexOn (V : GraphEvaluationFamily oldSource oldFree
   ready i z target := V.ready (index i) z (by
     unfold ChartTarget ForwardTarget at target ⊢
     simpa only [threshold, tests i] using target)
-
-#print axioms GraphEvaluationFamily.appendFar
-#print axioms GraphEvaluationFamily.sum
-#print axioms GraphEvaluationFamily.reindexOn
 
 end Hilbert16.CleanRoom

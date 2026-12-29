@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.PassageDefs
 import Hilbert16.AdditiveA.Pending.FieldSchwarz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Lipschitz bounds of the principal equation in the state -/
 
 noncomputable section

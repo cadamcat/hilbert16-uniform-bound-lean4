@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedNode
-import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.SourceFinite
-import Hilbert16.Retest.PrefixSupport
 /-! # Announcing the projected transition factors at a solved label
 
 For each label we include the projections of all old factors of the
@@ -28,7 +10,6 @@ finite and is closed under passage to every earlier prefix.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -97,9 +78,5 @@ theorem exists_transition_label_items (A : PacketAtlas Tag F (n + q) (Fin.append
     refine ⟨N', grow.mono (Finset.biUnion_subset.mpr fun y hy => ?_) le_rfl⟩
     intro o ho
     exact Finset.mem_biUnion.mpr ⟨y, hy, Finset.mem_union_left _ ho⟩
-
-#print axioms MemberTransitionPrefixes.finite
-#print axioms transitionFactors_prefix
-#print axioms exists_transition_label_items
 
 end Hilbert16.CleanRoom.Series

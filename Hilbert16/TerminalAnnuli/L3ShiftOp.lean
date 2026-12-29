@@ -1,20 +1,8 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Factor
 import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.RealOps
 /-!
 # The straightened-state shift as one bounded analytic operation
@@ -112,8 +100,5 @@ theorem l3state_eq (j : Fin C.count)
     l3state T j x = C.state j (cpt x) + (shiftOp T).value (shiftReal C T j x) := by
   rw [shiftOp_value]
   rfl
-
-#print axioms shiftOp
-#print axioms l3state_eq
 
 end Hilbert16.TerminalAnnuli

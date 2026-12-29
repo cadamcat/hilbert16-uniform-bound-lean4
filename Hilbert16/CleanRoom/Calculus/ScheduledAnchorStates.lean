@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
 /-! # Bounded histories on a scheduled answer
 
 Each state keeps its occurrence, its native path and its ordinary
@@ -32,7 +9,6 @@ actual reserve, with the same side bound for every member.
 Source: `03-separation.tex:91–112,142–147,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -72,8 +48,6 @@ theorem HeldAngleFit.later {R N : PacketRequest m n k b} (fit : HeldAngleFit R N
   intro j hj
   have old : j ∈ R.retainedJoins := joins ▸ hj
   exact le_min (le_min le_rfl ((fit j old).trans (advance.2.1 j old))) (held j old)
-
-#print axioms HeldAngleFit.later
 
 /-- The member and its native history carry the same contours and
 marks. Both the room and the side power are paid on the native chart. -/
@@ -149,8 +123,5 @@ theorem anchors (R : PacketRequest m n k b) (T : PacketTargets Out (B.fitted R).
   exact ⟨I, history, fun q => (states q).trans (I.exact_state q), linked⟩
 
 end ScheduledNativePlan
-
-#print axioms ScheduledNativePlan.stored
-#print axioms ScheduledNativePlan.anchors
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

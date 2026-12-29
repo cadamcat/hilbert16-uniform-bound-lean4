@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledGrowthExponents
 import Hilbert16.CleanRoom.Calculus.ScheduledNestedCuts
+import Hilbert16.CleanRoom.Calculus.ScheduledGrowthExponents
 import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.SourceFinite
-import Hilbert16.Retest.PrefixSupport
 /-! # Announcing old factors with a solved parent label
 
 For each signed parent prefix take all the projected factors of all
@@ -19,7 +13,6 @@ announced at that depth.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:245–306,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -100,8 +93,5 @@ theorem finiteFactors_of_exponents
   obtain ⟨s, ν, same, mem⟩ := covers p α eq o active
   exact Finset.mem_biUnion.mpr ⟨s, Finset.mem_univ _,
     Finset.mem_image.mpr ⟨ν, Finset.mem_biUnion.mpr ⟨p, Finset.mem_univ _, mem⟩, same.symm⟩⟩
-
-#print axioms FiniteFactors.prefix
-#print axioms finiteFactors_of_exponents
 
 end Hilbert16.CleanRoom.Series

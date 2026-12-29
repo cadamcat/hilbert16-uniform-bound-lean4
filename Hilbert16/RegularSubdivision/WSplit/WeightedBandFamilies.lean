@@ -1,37 +1,10 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Init.InitialScalarCover
-import Hilbert16.RegularSubdivision.Init.Tags
+import Hilbert16.RegularSubdivision.WSplit.Pending.WeightedBandGeometry
+import Hilbert16.RegularSubdivision.WSplit.PoleBandData
 import Hilbert16.RegularSubdivision.WSplit.Pending.PreparedCellBaseOpen
 import Hilbert16.RegularSubdivision.WSplit.Pending.WeightedBandDenominator
-import Hilbert16.RegularSubdivision.WSplit.Pending.WeightedBandGeometry
 import Hilbert16.RegularSubdivision.WSplit.Pending.WeightedPoleAnalytic
 import Hilbert16.RegularSubdivision.WSplit.Pending.WeightedPoleDefinable
 import Hilbert16.RegularSubdivision.WSplit.Pending.WeightedPoleSign
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.WeightedBandData
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Band data of a weighted pole-band piece
 
 On the base points of one prepared cell in the prepared clock, the weighted

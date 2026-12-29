@@ -1,21 +1,13 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelBoundarySubsequence
 import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
 import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Concrete plan sources through finite successive kernel refinement
 
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint
@@ -59,24 +51,6 @@ private theorem finite_kernel_boundary_reductions_of_hereditary_with_sources
       change old.subsequence ∘ R.subsequence = τ ∘ R.subsequence
       rw [hindex]
 
-theorem finite_concrete_kernel_boundary_reductions_of_hereditary
-    {ι : Type u} (arity : ι → ℕ) (kernel : ∀ j, ScalarKernel (arity j))
-    (words : ∀ j, Finset (List (Fin (arity j))))
-    (sequence : ∀ j, ℕ → Space (arity j)) (used : Finset ι)
-    (supply : ∀ j ∈ used, ∀ σ : ℕ → ℕ, StrictMono σ →
-      ∃ R : KernelBoundaryReduction (kernel j) (words j) (sequence j ∘ σ),
-        (∀ i, PrimitiveLibraryConcretePlanSources (R.rewriting.call i).primitive.library) ∧
-        ∀ i, Nonempty (TerminalCallSequenceRegime (R.rewriting.call i)
-          (kernelBoundaryGraphSequence R))) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ j ∈ used,
-      ∃ R : KernelBoundaryReduction (kernel j) (words j) (sequence j),
-        R.subsequence = σ ∧
-        (∀ i, PrimitiveLibraryConcretePlanSources (R.rewriting.call i).primitive.library) ∧
-        ∀ i, Nonempty (TerminalCallSequenceRegime (R.rewriting.call i)
-          (kernelBoundaryGraphSequence R)) :=
-  finite_kernel_boundary_reductions_of_hereditary_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)
-    arity kernel words sequence used supply
-
 /-- The common strict selection retains each call's forward source. -/
 theorem finite_forward_kernel_boundary_reductions_of_hereditary
     {ι : Type u} (arity : ι → ℕ) (kernel : ∀ j, ScalarKernel (arity j))
@@ -95,7 +69,5 @@ theorem finite_forward_kernel_boundary_reductions_of_hereditary
           (kernelBoundaryGraphSequence R)) :=
   finite_kernel_boundary_reductions_of_hereditary_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)
     arity kernel words sequence used supply
-
-#print axioms finite_forward_kernel_boundary_reductions_of_hereditary
 
 end Hilbert16.RawPackets

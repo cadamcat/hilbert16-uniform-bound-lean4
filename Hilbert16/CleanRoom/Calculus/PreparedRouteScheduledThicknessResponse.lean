@@ -1,49 +1,6 @@
-import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPhysicalRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledParameterPhysical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessPrice
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessPull
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessRecords
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessSample
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessTrack
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitRecords
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.Retest.PrefixSupport
 /-! # The inverse column on the first-order deferred chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -146,8 +103,5 @@ theorem response (formation : ScheduledPreparedFormationOn source)
 
 
 end Terminal.Visit.Thin
-
-#print axioms Terminal.Visit.Thin.conditioned
-#print axioms Terminal.Visit.Thin.response
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

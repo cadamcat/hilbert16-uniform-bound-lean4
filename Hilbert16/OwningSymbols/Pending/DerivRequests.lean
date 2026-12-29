@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
 import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.OwningSymbols.DerivDefs
 /-!
 # Requests of derivative tails
 
@@ -62,15 +51,6 @@ private theorem underPrefix_coord {p : Fin m} {π : Space p.val} {d : Fin (m + 1
 private theorem filter_holds {α : Type} {p : α → Prop} [DecidablePred p] {l : List α} {a : α}
     (h : a ∈ l.filter fun x => p x) : p a := by
   simpa only [decide_eq_true_eq] using (List.mem_filter.mp h).2
-
-private theorem transitionLabel_level (W : PacketAtlas Tag F n b) {t : TransitionRequest m}
-    {sign : Bool} {α : PacketLabel m} (h : (sign, α) ∈ transitionLabels W t) :
-    t.band.val ≤ α.1.val := by
-  rcases (mem_transitionLabels W t (sign, α)).mp h with h | ⟨_, _, _, h⟩
-  · obtain ⟨_, rfl⟩ := Prod.mk.inj h
-    exact le_rfl
-  · obtain ⟨_, rfl⟩ := Prod.mk.inj h
-    exact Nat.le_succ _
 
 private theorem transitionChildUses_guarded (W : PacketAtlas Tag F n b) {t : TransitionRequest m}
     {u : PacketDomainUse m} (hu : u ∈ transitionChildUses W t) :

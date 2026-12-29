@@ -1,21 +1,12 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundReachable
 import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Pending.HeldRequestLeafLaws
 import Hilbert16.OwningSymbols.Pending.SeriesHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.TailHeldWithZerosAdapters
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
+import Hilbert16.OwningSymbols.Pending.HeldRequestLeafLaws
 /-! # Held demands of background coefficient series
 
 Source: 03-separation.tex:91–112,132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -34,7 +25,5 @@ theorem backgroundSeries_heldWithZeros (node : Fin m) :
   split
   · exact (backgroundReachableTailCoreOf_heldRequestLaws node).withFixedZeros
   · exact CoefTail.zero_heldWithZeros
-
-#print axioms backgroundSeries_heldWithZeros
 
 end Hilbert16.OwningSymbols

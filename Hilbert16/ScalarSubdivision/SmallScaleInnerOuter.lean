@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PhysicalScalarSmoothness
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockContinuity
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
 import Hilbert16.ScalarSubdivision.PreparedInnerOuterCoverage
-import Hilbert16.ScalarSubdivision.PreparedOuterDomains
-import Hilbert16.ScalarSubdivision.PreparedPureScales
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.PhysicalScalarSmoothness
 /-! # Outer and inner pieces of a small positive prepared chart -/
 
 noncomputable section
@@ -90,27 +72,6 @@ def smallScalePositivePiece (hV : GloballySubanalytic V)
     (smallScalePositiveRegion_fiber_open P hV hopen Q i δ η)
     (smallScalePositiveRegion_definable P hV hopen Q i δ η)
 
-/-- A nonnegative scale below `δ` lies in the far outer chart or in the
-inner chart of radius `2H`. Equality with the far threshold is inner.
-Source: 09-subdivision.tex:467–493,566–573. -/
-theorem smallScale_outer_or_inner (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    {H δ η : ℝ} (hH : 0 < H)
-    (hnonneg : ∀ x ∈ preparedClockRegion P V, 0 ≤ preparedScaleValue P Q i x)
-    {x : Space (a + 2)} (hx : x ∈ smallScalePositiveRegion P Q i δ η) :
-    x ∈ preparedOuterRegion P Q i H η ∨
-      x ∈ preparedInnerCoreRegion P hV hopen Q i hne δ (2 * H) := by
-  have hstate : 0 < (P.coordinate x).2 := hx.2.1
-  have hroom : (P.coordinate x).2 < η := hx.2.2.1
-  have hsmall : preparedScaleValue P Q i x < δ := hx.2.2.2
-  by_cases hz : preparedScaleValue P Q i x = 0
-  · exact Or.inl (prepared_outer_of_zero_scale Q i hx.1 hstate hroom hz)
-  · have hpos : 0 < preparedScaleValue P Q i x :=
-      lt_of_le_of_ne (hnonneg x hx.1) (fun h => hz h.symm)
-    exact prepared_outer_or_inner hV hopen Q i hne hH hx.1 hstate hroom hpos hsmall
-
 def smallScaleOuterPiece (hV : GloballySubanalytic V)
     (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
     (Q : PreparedFamily V f) (i : Fin N) {H : ℝ} (δ η : ℝ) : ScalarIdentityPiece A :=
@@ -121,20 +82,6 @@ def smallScaleOuterPiece (hV : GloballySubanalytic V)
       (preparedOuterRegion_fiber_open P hV hopen Q i H η p))
     ((smallScalePositivePiece P hV hopen Q i δ η).region_definable.inter
       (preparedOuterRegion_definable P hV hopen Q i H η))
-
-def smallScaleInnerPiece (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    (H δ η : ℝ) : ScalarIdentityPiece A :=
-  restrictScalarPiece (smallScalePositivePiece P hV hopen Q i δ η)
-    ((smallScalePositivePiece P hV hopen Q i δ η).region ∩
-      preparedInnerCoreRegion P hV hopen Q i hne δ (2 * H))
-    (fun _ hx => hx.1)
-    (fun p => ((smallScalePositivePiece P hV hopen Q i δ η).region_fiber_open p).inter
-      (preparedInnerCoreRegion_fiber_open P hV hopen Q i hne δ (2 * H) p))
-    ((smallScalePositivePiece P hV hopen Q i δ η).region_definable.inter
-      (preparedInnerCoreRegion_definable P hV hopen Q i hne δ (2 * H)))
 
 /-- The part of the small positive chart already inside the strict inner
 core of radius `H`. This is the chart a rank response can accept. The
@@ -309,64 +256,6 @@ def smallScaleStrictInnerOuterSubdivision (hV : GloballySubanalytic V)
           P hV hopen Q i hne p z hz hpos heq⟩
       · exact mem_iUnion.mpr ⟨0, subset_closure ⟨hz, ⟨hz.1, hz.2.1, hgt, hz.2.2.1⟩⟩⟩
 
-theorem smallScaleStrictInnerOuterSubdivision_piece_outer (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    (H δ η : ℝ)
-    (hnonneg : ∀ x ∈ preparedClockRegion P V, 0 ≤ preparedScaleValue P Q i x) :
-    (smallScaleStrictInnerOuterSubdivision P hV hopen Q i hne H δ η hnonneg).piece
-        (0 : Fin 2) =
-      smallScaleOuterPiece P hV hopen Q i (H := H) δ η := rfl
-
-theorem smallScaleStrictInnerOuterSubdivision_piece_inner (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    (H δ η : ℝ)
-    (hnonneg : ∀ x ∈ preparedClockRegion P V, 0 ≤ preparedScaleValue P Q i x) :
-    (smallScaleStrictInnerOuterSubdivision P hV hopen Q i hne H δ η hnonneg).piece
-        (1 : Fin 2) =
-      smallScaleStrictInnerPiece P hV hopen Q i hne H δ η := rfl
-
-/-- The far outer chart and the doubled inner chart cover every small
-positive point, including the far threshold. Both charts keep the
-original coordinate and scalar. Source: 09-subdivision.tex:467–493,566–573. -/
-def smallScaleInnerOuterSubdivision (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    (H δ η : ℝ) (hH : 0 < H)
-    (hnonneg : ∀ x ∈ preparedClockRegion P V, 0 ≤ preparedScaleValue P Q i x) :
-    ScalarPieceSubdivision (smallScalePositivePiece P hV hopen Q i δ η) where
-  count := 2
-  piece := ![smallScaleOuterPiece P hV hopen Q i (H := H) δ η,
-    smallScaleInnerPiece P hV hopen Q i hne H δ η]
-  subset j x hx := by
-    fin_cases j <;> exact hx.1
-  dense p z hz := by
-    rcases smallScale_outer_or_inner P hV hopen Q i hne hH hnonneg hz with ho | hi
-    · exact mem_iUnion.mpr ⟨0, subset_closure ⟨hz, ho⟩⟩
-    · exact mem_iUnion.mpr ⟨1, subset_closure ⟨hz, hi⟩⟩
-
-theorem smallScaleInnerOuterSubdivision_piece_outer (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    (H δ η : ℝ) (hH : 0 < H)
-    (hnonneg : ∀ x ∈ preparedClockRegion P V, 0 ≤ preparedScaleValue P Q i x) :
-    (smallScaleInnerOuterSubdivision P hV hopen Q i hne H δ η hH hnonneg).piece (0 : Fin 2) =
-      smallScaleOuterPiece P hV hopen Q i (H := H) δ η := rfl
-
-theorem smallScaleInnerOuterSubdivision_piece_inner (hV : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase V, Q.coefficient i p ≠ 0)
-    (H δ η : ℝ) (hH : 0 < H)
-    (hnonneg : ∀ x ∈ preparedClockRegion P V, 0 ≤ preparedScaleValue P Q i x) :
-    (smallScaleInnerOuterSubdivision P hV hopen Q i hne H δ η hH hnonneg).piece (1 : Fin 2) =
-      smallScaleInnerPiece P hV hopen Q i hne H δ η := rfl
-
 /-- A scale bound on the branch radius puts the far child strictly inside
 the outer tube, and the state remains below any later cutoff.
 Source: 09-subdivision.tex:487–495,540–571. -/
@@ -396,19 +285,5 @@ theorem smallScaleOuterPiece_radius_tube (hV : GloballySubanalytic V)
     mul_lt_mul_of_pos_left hfar hhalf
   refine ⟨hroom.trans_le hη, (hradius x hclock).trans_lt ?_⟩
   exact hle.trans_lt (hrewrite.symm ▸ hlt)
-
-#print axioms smallScalePositiveRegion_definable
-#print axioms smallScalePositiveRegion_fiber_open
-#print axioms smallScale_outer_or_inner
-#print axioms smallScaleInnerOuterSubdivision
-#print axioms smallScaleInnerOuterSubdivision_piece_outer
-#print axioms smallScaleInnerOuterSubdivision_piece_inner
-#print axioms smallScaleOuterPiece_radius_tube
-#print axioms smallScaleStrictInnerPiece_subset_core
-#print axioms smallScale_strict_of_below
-#print axioms smallScale_threshold_mem_strict_closure
-#print axioms smallScaleStrictInnerOuterSubdivision
-#print axioms smallScaleStrictInnerOuterSubdivision_piece_outer
-#print axioms smallScaleStrictInnerOuterSubdivision_piece_inner
 
 end Hilbert16.ScalarSubdivision

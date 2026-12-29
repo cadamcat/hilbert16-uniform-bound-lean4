@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.UniformFamilies
 /-!
 # One logarithm-sensitivity constant for two families of geometries on the same paths
 

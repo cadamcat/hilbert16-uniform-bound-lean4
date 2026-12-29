@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.History
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-!
 # Common determinations for the initial evaluation of a trial
 
@@ -15,7 +10,6 @@ has its own cutoffs. Use a cutoff at the selected determination on
 the open preimage of its actual representatives.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -55,46 +49,6 @@ theorem along_jet (g : LiftedFunction Tag d) (input : ℂ → ComplexSpace d) (t
     (along g input t).jet word z =
       complexIndependentJet word (g.value r.representative) (input z) :=
   evaluation_jet_at_representative (along g input t) (mem_domain cont r) r word
-
-private def copy {g h : LiftedFunction Tag d} {input : ℂ → ComplexSpace d} {D : Set ℂ}
-    (eq : g = h) (e : LiftedEvaluation g D input) : LiftedEvaluation h D input :=
-  ⟨e.lift, e.jet, by subst h; exact e.locally_represented⟩
-
-/-- Transfer the initial flag seed on the same independent trial
-inputs. The cutoff evaluation is taken from the target scalar, at
-the chosen cutoff lifts. No assertion about unrequested raw labels
-is involved. Source: `04-calculus.tex:90–122,223–241,839–855`. -/
-def transfer (h : PacketRestriction C K) (e : PacketFlagEvaluation C T)
-    (marks : K.Cutoff → Tag) : PacketFlagEvaluation K T where
-  lift := e.lift
-  root_lifts := by
-    have eq : K.firstBand = C.firstBand := Fin.ext (K.firstBand_zero.trans C.firstBand_zero.symm)
-    rw [eq]
-    exact e.root_lifts
-  background sign j i := copy (congrArg (fun f => f sign j i) h.background.symm)
-    (e.background sign j i)
-  logarithm sign j i := copy (congrArg (fun f => f sign j i) h.logarithm.symm)
-    (e.logarithm sign j i)
-  background_lift := e.background_lift
-  logarithm_lift := e.logarithm_lift
-  background_identity := e.background_identity
-  logarithm_identity := e.logarithm_identity
-  cutoffDomain c := domain (K.cutoff c) T.input (marks c)
-  cutoff c := along (K.cutoff c) T.input (marks c)
-
-theorem transfer_lift (h : PacketRestriction C K) (e : PacketFlagEvaluation C T)
-    (marks : K.Cutoff → Tag) : (transfer h e marks).lift = e.lift := rfl
-
-theorem transfer_cutoff (h : PacketRestriction C K) (e : PacketFlagEvaluation C T)
-    (marks : K.Cutoff → Tag) (c : K.Cutoff) {z : ℂ} (cont : ContinuousAt T.input z)
-    (r : RepresentativeAt (K.cutoff c) (marks c) (T.input z)) :
-    z ∈ (transfer h e marks).cutoffDomain c ∧
-    ∀ word, ((transfer h e marks).cutoff c).jet word z =
-      complexIndependentJet word ((K.cutoff c).value r.representative) (T.input z) :=
-  ⟨mem_domain cont r, along_jet _ _ _ cont r⟩
-
-#print axioms transfer
-#print axioms transfer_cutoff
 
 end Seed
 end Hilbert16.CleanRoom

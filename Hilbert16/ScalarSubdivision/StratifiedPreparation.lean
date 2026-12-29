@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Interfaces.SimultaneousPreparation
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
+import Hilbert16.ScalarSubdivision.CoefficientStrata
 /-! # Simultaneous preparation retaining the coefficient strata -/
 
 noncomputable section
@@ -107,9 +103,5 @@ theorem StratifiedPreparation.pure_comparison
   exact ⟨(mul_le_mul_of_nonneg_right
     (inv_anti₀ (lt_of_lt_of_le zero_lt_one (hK k)) (hKM k)) hs).trans h.1,
     h.2.trans (mul_le_mul_of_nonneg_right (hKM k) hs)⟩
-
-#print axioms stratifiedPreparation_of_preparation
-#print axioms stratifiedPreparation
-#print axioms StratifiedPreparation.pure_comparison
 
 end Hilbert16.ScalarSubdivision

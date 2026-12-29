@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Analytic.Linear
 import Hilbert16.Preparation.AnalyticDividedDifference
-import Hilbert16.Preparation.Statements
 /-!
 # Division by a coordinate
 

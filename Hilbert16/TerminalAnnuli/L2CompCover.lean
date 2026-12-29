@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
+import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.TerminalAnnuli.CompArgs
-import Hilbert16.TerminalAnnuli.CompLetter
 import Hilbert16.TerminalAnnuli.CompSubarc
 import Hilbert16.TerminalAnnuli.L2LogBase
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Trimmed-letter covering of long increasing subarcs
 
@@ -145,7 +130,5 @@ theorem comp_cover (C : LogChartAtlas P) (i j : Fin C.count)
     ⟨⟨⟨hchartL, hchartR⟩, hfwdL, hbwdL⟩, hmainL, hcheckL⟩
   exact comp_terminal_subarc C i j N hm hc D M1 M2 Δ hΔ M hDa hDβ hDF lib sys
     V curve start finish h hκ hκ' hbase
-
-#print axioms comp_cover
 
 end Hilbert16.TerminalAnnuli

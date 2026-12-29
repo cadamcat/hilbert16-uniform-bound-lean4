@@ -1,29 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DerivativeBudget
-import Hilbert16.Separation.FreeScaleDisks
-import Hilbert16.Separation.FreeScaleTaylor
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LeadingRates
-import Hilbert16.Separation.ProxyScaleTaylor
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.ReciprocalDisks
-import Hilbert16.Separation.RemainderOscillation
 /-! # Taylor estimates for the preceding rectangle coordinates
 
 Source: `03-separation.tex:91–112,957–1004,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -445,14 +425,5 @@ theorem exists_proxy_dependent_quadratic_taylor_threshold_clockWithin (B : Coupl
     ((rawScaleTaylorError A).nonnegative z.re) hfirst hsecond (fun l hl =>
       hscale i l z (by change p.val ≤ l.val; change r.val < l.val at hl; omega)
         hz (hscaleReady i z.re hready) hmargin hheight)
-
-#print axioms exists_dependent_leading_rate_threshold_clockWithin
-#print axioms exists_dependent_derivative_budget_threshold_clockWithin
-#print axioms exists_dependent_rate_power_budget_threshold_clockWithin
-#print axioms exists_free_exp_own_rate_derivative_threshold_clockWithin
-#print axioms exists_free_exp_quadratic_taylor_threshold_clockWithin
-#print axioms exists_band_scale_quadratic_taylor_threshold_clockWithin
-#print axioms exists_proxy_scale_quadratic_taylor_threshold_clockWithin
-#print axioms exists_proxy_dependent_quadratic_taylor_threshold_clockWithin
 
 end Hilbert16.CleanRoom

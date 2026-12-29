@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
 import Hilbert16.MixedLayers.FastFormalRecurrenceDefs
-import Hilbert16.MixedLayers.FastSeries
 /-! # The positive-state inverse near infinite slope -/
 
 noncomputable section

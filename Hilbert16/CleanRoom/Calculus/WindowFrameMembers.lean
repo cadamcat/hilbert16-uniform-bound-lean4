@@ -1,32 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CurvePath
 import Hilbert16.CleanRoom.Calculus.FrameMembers
-import Hilbert16.CleanRoom.Calculus.MemberRestart
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.ReferenceValuesAt
-import Hilbert16.CleanRoom.Calculus.RootChartServed
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialReadiness
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomTrials
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.MemberRestart
 /-! # Members of a family of anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -222,19 +198,6 @@ def WindowFrameMember.ofEarlier {C : PacketCore Tag F n b} {mark : (ℂ → Fin 
     lift := M.lift
     real_lift := M.real_lift }
 
-theorem WindowFrameMember.ofEarlier_test {C : PacketCore Tag F n b} {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag}
-    {power : ℝ} {W : PacketRequest m n k b} {near : Set (ComplexSpace n)} {order n₁ : ℕ} {b₁ : Space n₁}
-    {R₁ : PacketRequest m n₁ k b₁} {ι : Type} {A : ControlledPacketTests F b₁ R₁ ι} {Y : WindowFrameTrials C near order A}
-    {start : ι → ℝ} {early : ∀ i, start i ≤ Y.start i} {after : ∀ i, (A.test i).workingAnchor - R₁.backstep ≤ start i}
-    {slow : Y.tests.SlowAbout (fun i => (A.test i).path.anchor) start}
-    {real : ∀ i (t : ℝ), start i < t → freePathInput (A.test i).path (Y.tests.reference i) t ∈ C.realDomain}
-    {i : ι} {weight constant bound : ℝ} {polylog : ℕ} {error : VanishingModulus}
-    (M : WindowFrameMember C mark power W (Y.earlier start early after slow real) i weight constant bound polylog error)
-    (late : Y.start i ≤ M.test.geometry.commonStart) :
-    (M.ofEarlier late).test.geometry.commonStart = M.test.geometry.commonStart ∧
-      (M.ofEarlier late).test.path = M.test.path :=
-  ⟨rfl, rfl⟩
-
 /-- A member on reindexed trials is a member on the trials at its index. -/
 def WindowFrameMember.ofReindex {Tag' : Type} {C : PacketCore Tag' F n b} {mark' : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag'}
     {power : ℝ} {W' : PacketRequest m n k b} {near : Set (ComplexSpace n)} {order n₁ : ℕ} {b₁ : Space n₁}
@@ -283,8 +246,5 @@ theorem WindowFrameTrials.curve_values {C : PacketCore Tag F n b} {near : Set (C
       rw [congrFun (Hilbert16.ImplicitRoots.realJet_ofReal 1 _) (Y.point i).re,
         congrFun (Hilbert16.ImplicitRoots.realJet_ofReal 1 _) (Y.point i).re] at h
       simpa only [Complex.ofReal_inj, iteratedDeriv_one] using h)
-
-#print axioms WindowFrameServing.exists_ofMembers
-#print axioms WindowFrameTrials.curve_values
 
 end Hilbert16.CleanRoom

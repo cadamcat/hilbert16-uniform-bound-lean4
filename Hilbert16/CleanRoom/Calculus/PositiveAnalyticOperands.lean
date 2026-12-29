@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.TendstoRegimeValue
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BoundedCriterion
-import Hilbert16.CleanRoom.Calculus.CanonicalList
-import Hilbert16.CleanRoom.Calculus.CanonicalPositive
-import Hilbert16.CleanRoom.Calculus.LeadingTargets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FormulaState
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.OrdinaryLimit
 import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.CanonicalPositive
 /-! # The operands of an analytic operation are positive
 
 An argument of an analytic operation is bounded on an ordinary ball along the regime
@@ -38,7 +10,6 @@ operands at their slots are positive, as the analytic step asks of its inputs an
 the last band (`PacketFormula.analytic_operands_positive`).
 Source: `04-calculus.tex:197–209,557–615,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -103,49 +74,6 @@ theorem analytic_operand_positive_on_tail {C : PacketCore Tag F n b}
   have inside : C.realDomain ⊆ X.core.realDomain := same ▸ room
   exact positive_of_frameAtom_bound atom X same.symm inside datum current shifted agree
 
-/-- Positivity of an analytic operand uses the datum and room of its selected slot.
-Source: `04-calculus.tex:197–209,557–615,623–652`. -/
-theorem analytic_operand_positive_at_slot (P : (CurrentState.initial Y B).Change) {s : ℕ} {g : ComplexSpace s → ℂ}
-    {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain)
-    (i : Fin s) (atom : FrameAtom (P.next.cores 0)) (same : atom.core = P.next.cores (atSlot i))
-    (room : (P.next.cores 0).realDomain ⊆ atom.core.realDomain)
-    (datum : PacketData (P.next.cores (atSlot i))) : (P.next.field (atSlot i)).Positive := by
-  obtain ⟨-, -, -, -, bounded, -⟩ := wf
-  exact analytic_operand_positive_on_tail P.next.regime P.points (P.next.field (atSlot i)) atom same
-    room datum (bounded i) (hv i)
-
-/-- **The operands of an analytic operation are positive.** At a change of the stage whose fields are listed on the
-context, the fields at the slots of the arguments of an admitted analytic operation, with the values of the
-arguments on their real rooms, are positive. -/
-theorem analytic_operands_positive (P : (CurrentState.initial Y B).Change)
-    (listed : JointGrowth.Listed (P.next.cores 0) P.next.cores) {s : ℕ} {g : ComplexSpace s → ℂ}
-    {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain)
-    (i : Fin s) : (P.next.field (atSlot i)).Positive := by
-  obtain ⟨_, Z, index, same, room, D, -, -⟩ := listed
-  exact analytic_operand_positive_at_slot P wf atSlot hv i (Z (index (atSlot i))) (same (atSlot i))
-    (room (index (atSlot i))) (same (atSlot i) ▸ D (index (atSlot i)))
-
-/-- The tuple read by the analytic rule selects the same cores as the formula slots. Its members
-have positive trees, as required for their terminal transition estimates. -/
-theorem analytic_jointOperands_positive (P : (CurrentState.initial Y B).Change)
-    {t s : ℕ} {Z : Fin t → FrameAtom (P.next.cores 0)} (joint : JointGrowth.JointLaw (P.next.cores 0) Z)
-    (index : Fin (P.next.count + 1) → Fin t) (same : ∀ i, (Z (index i)).core = P.next.cores i)
-    (rooms : ∀ i, (P.next.cores 0).realDomain ⊆ (Z i).core.realDomain)
-    {g : ComplexSpace s → ℂ} {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain) :
-    let operands := CanonicalList.jointOperands joint (index ∘ atSlot)
-    operands.core = P.next.cores ∘ atSlot ∧ ∀ e, (operands.core e).tree.array.IsPositive := by
-  refine ⟨funext fun e => same (atSlot e), fun e => ?_⟩
-  have listed : JointGrowth.Listed (P.next.cores 0) P.next.cores := ⟨t, Z, index, same, rooms, joint⟩
-  change (Z (index (atSlot e))).core.tree.array.IsPositive
-  rw [same (atSlot e)]
-  exact analytic_operands_positive P listed wf atSlot hv e
-
 /-- Along the selected tail the limits of the positive operands agree
 with the zero coefficients at the original base.
 Source `04-calculus.tex:197–209,557–615,623–652`. -/
@@ -186,41 +114,6 @@ theorem analytic_operand_limits_mem_on_tail {s t : ℕ}
       rw [← anchors q, hv i (inside (current.admissible q))]
   exact (funext agrees).symm ▸ inU
 
-/-- The zero coefficients of the positive operands give the limiting tuple
-using their complex data and the regime of the common frame.
-Source: `04-calculus.tex:197–209,557–615,623–652`. -/
-theorem analytic_operand_limits_mem_of_data (P : (CurrentState.initial Y B).Change) {s : ℕ} {g : ComplexSpace s → ℂ}
-    {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain)
-    (atoms : Fin s → FrameAtom (P.next.cores 0)) (same : ∀ i, (atoms i).core = P.next.cores (atSlot i))
-    (room : ∀ i, (P.next.cores 0).realDomain ⊆ (atoms i).core.realDomain)
-    (laws : ∀ i, ComplexDatumLaw (P.next.cores (atSlot i))) (positive : ∀ i, (P.next.field (atSlot i)).Positive) :
-    (fun i => ((P.next.cores (atSlot i)).coefficient true 0).value (fun j => (b j : ℂ))) ∈ U := by
-  exact analytic_operand_limits_mem_on_tail P.next.field P.next.regime P.points wf atSlot hv atoms same room laws positive
-
-/-- The limiting tuple in the formation condition is the tuple of the actual zero coefficients at the selected
-argument slots. The regime of the common frame reads each positive argument on its own packet. -/
-theorem analytic_operand_limits_mem (P : (CurrentState.initial Y B).Change)
-    (listed : JointGrowth.Listed (P.next.cores 0) P.next.cores) {s : ℕ} {g : ComplexSpace s → ℂ}
-    {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain) :
-    (fun i => ((P.next.cores (atSlot i)).coefficient true 0).value (fun j => (b j : ℂ))) ∈ U := by
-  have positive := analytic_operands_positive P listed wf atSlot hv
-  have laws (i : Fin s) := listed.complex (atSlot i)
-  obtain ⟨_, Z, index, same, room, _⟩ := listed
-  exact analytic_operand_limits_mem_of_data P wf atSlot hv (fun i => Z (index (atSlot i)))
-    (fun i => same (atSlot i)) (fun i => room (index (atSlot i))) laws positive
-
 end PacketFormula
 
 end Hilbert16.CleanRoom
-
-#print axioms Hilbert16.CleanRoom.positive_of_frameAtom_bound
-#print axioms Hilbert16.CleanRoom.PacketFormula.analytic_operands_positive
-#print axioms Hilbert16.CleanRoom.PacketFormula.analytic_jointOperands_positive
-#print axioms Hilbert16.CleanRoom.PacketFormula.analytic_operand_limits_mem
-
-#print axioms Hilbert16.CleanRoom.PacketFormula.analytic_operand_positive_on_tail
-#print axioms Hilbert16.CleanRoom.PacketFormula.analytic_operand_limits_mem_on_tail

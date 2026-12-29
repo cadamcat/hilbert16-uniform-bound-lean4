@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalModels.AffinePolynomials
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorLetters
-import Hilbert16.TerminalModels.ConnectorNormalization
 import Hilbert16.TerminalModels.ConnectorPresentations
-import Hilbert16.TerminalModels.FieldCoordinates
+import Hilbert16.TerminalModels.ConnectorLetters
 /-! # Small connector coefficients at a nonsingular event -/
 
 noncomputable section
@@ -145,9 +138,5 @@ theorem exists_connector_argument_room {d : ℕ} (K : PolynomialConnectorKernel 
       constructor <;> linarith only [hf₁, hf₂]
   have hresult := @hinside (start, finish) hball
   exact hresult
-
-#print axioms normalizedConnector_continuousAt
-#print axioms connectorArguments_continuousAt
-#print axioms exists_connector_argument_room
 
 end Hilbert16.TerminalModels

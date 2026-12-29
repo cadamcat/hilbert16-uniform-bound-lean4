@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.Construction
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.ConstructionLimits
 import Hilbert16.FlagPaths.ConstructionPackage
-import Hilbert16.FlagPaths.RealGood
 /-!
 # The path-construction package
 
@@ -58,10 +50,6 @@ def explicitFlagPaths (A : FlagSequence F) (hA : Saturated A) (hm : 0 < m) (B : 
         exact tendsto_const_nhds
     rules := fun q l => rule_at hB hs (hr q) l }
 
-theorem exists_explicitFlagPaths (A : FlagSequence F) (hA : Saturated A) (hm : 0 < m) (B : ℝ)
-    (hB : 0 ≤ B) : Nonempty (ExplicitFlagPaths A B) :=
-  ⟨explicitFlagPaths A hA hm B hB⟩
-
 /-- The explicit paths are defined on the whole half-plane right of their start. -/
 theorem explicitFlagPaths_domain (A : FlagSequence F) (hA : Saturated A) (hm : 0 < m) (B : ℝ)
     (hB : 0 ≤ B) (q : ℕ) :
@@ -73,12 +61,5 @@ theorem explicitFlagPaths_domain (A : FlagSequence F) (hA : Saturated A) (hm : 0
 end Hilbert16.FlagPaths
 
 namespace Hilbert16.Blueprint.Packages
-
-theorem flag_path_construction_proof {m k : ℕ} {F : FlagSignature m k}
-    (A : FlagSequence F) (hA : Saturated A) (hm : 0 < m) (B : ℝ) (hB : 0 ≤ B) :
-    Nonempty (ExplicitFlagPaths A B) :=
-  Hilbert16.FlagPaths.exists_explicitFlagPaths A hA hm B hB
-
-#print axioms Hilbert16.Blueprint.Packages.flag_path_construction_proof
 
 end Hilbert16.Blueprint.Packages

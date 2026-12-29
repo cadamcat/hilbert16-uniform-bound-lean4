@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Compiler
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Families
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.GraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Polynomials
+import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Compiler
 /-! # Finite terminal expressions have polynomial atom graphs -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint

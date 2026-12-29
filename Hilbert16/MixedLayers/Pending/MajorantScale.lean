@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.TreeMajorant
 /-!
 # Scaling the amplitude room of an ordered-tree majorant

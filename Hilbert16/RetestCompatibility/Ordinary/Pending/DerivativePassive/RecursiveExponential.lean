@@ -1,27 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.LastBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
+import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
+import Hilbert16.OwningSymbols.ExpBackgroundDefs
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
+import Hilbert16.IndependentDerivatives.SourceControls.LastBackstep
 /-! # A descending choice of background exponential tails -/
 
 noncomputable section
@@ -71,11 +56,6 @@ def retainedExpCoef (C : PacketCore Tag F n b) (D : PacketData C)
     (p : Fin m) (hp0 : 0 < p.val) (l : Fin m) : CoefTail C D p 0 :=
   ⟨_, (retainedExpTail C D p hp0 l).val, (retainedExpTail C D p hp0 l).property⟩
 
-theorem retainedExpCoef_fn (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp0 : 0 < p.val) (l : Fin m) :
-    (retainedExpCoef C D p hp0 l).fn =
-      fun sign => liftedExp (C.background sign p l) := rfl
-
 /-- Each selected coefficient retains the source comparison of its own tail.
 Source: 04-calculus.tex:356–402,407–429. -/
 theorem retainedExpCoef_sources (C : PacketCore Tag F n b) (D : PacketData C)
@@ -116,34 +96,6 @@ theorem retainedExpCoef_step_tail (C : PacketCore Tag F n b) (D : PacketData C)
   change (retainedExpWithSources C D p hp0 l).val = _
   rw [retainedExpWithSources.eq_def, dif_neg hn]
   <;> rfl
-
-/-- At the last band the chosen exponential has the finite leaf formula. -/
-theorem retainedExpCoef_last (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp0 : 0 < p.val) (hlast : p.val + 1 = m) (l : Fin m)
-    (sign : Bool) (ν : Retest.FlagExponent m) :
-    ((retainedExpCoef C D p hp0 l).tail.atlas.tree.array sign).coeff ν =
-      if ∀ q : Fin m, q ≠ p → exponentCoordinates m ν q = 0 then
-        lastExpCoefficient C p l sign (exponentCoordinates m ν p) else 0 := by
-  rw [retainedExpCoef_last_atlas C D p hp0 hlast l]
-  exact (retainedLastExpTail_exists C D p hp0 hlast l).choose_spec.2.2 sign ν
-
-/-- At an earlier band the chosen exponential retains the exact product and
-power-sum recipe from the recursively chosen next band. -/
-theorem retainedExpCoef_step (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp0 : 0 < p.val) (hp : p.val + 1 < m) (l : Fin m)
-    (sign : Bool) (ν : Retest.FlagExponent m) :
-    ((retainedExpCoef C D p hp0 l).tail.atlas.tree.array sign).coeff ν =
-      if ∀ (q : Fin m) (_ : q.val < p.val), exponentCoordinates m ν q = 0 then
-        ((((retainedExpSeries C D p hp l
-          (retainedExpCoef C D (nextBand p hp) (Nat.succ_pos _) l)
-          (expBackgroundProductControl_of_source C D p hp l _
-            (retainedExpCoef_sources C D (nextBand p hp) (Nat.succ_pos _) l))).coef
-          (exponentCoordinates m ν p)).tail.atlas.tree.array sign).coeff ν)
-      else 0 := by
-  rw [retainedExpCoef_step_tail C D p hp0 hp l]
-  exact retainedExpStep_array C D p hp hp0 l _
-    (expBackgroundProductControl_of_source C D p hp l _
-      (retainedExpCoef_sources C D (nextBand p hp) (Nat.succ_pos _) l)) rfl sign ν
 
 /-- Every retained exponential coefficient reads only the items of its requests, and only their data before the ceiling.
 Source: 04-calculus.tex:141–158,315–354. -/

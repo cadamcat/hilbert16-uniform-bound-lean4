@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.InnerBarrier
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # Absorbing the small entering exceptional term
 
 On the entire earlier wedge a later scale keeps a cosine margin
@@ -18,7 +9,6 @@ makes the real part of that scale dominate the threshold for the
 safe entering estimate.
 Source: `02-flags.tex:581–630`, `03-separation.tex:435–499,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -103,7 +93,5 @@ theorem absorptionThreshold (A : ControlledPacketTests F b R ι) (angular : A.In
   exact absorptionPrice c0 K0 (T.geometry.rates_positive s p z.re (by rwa [T.geometry.common_start]))
     one (by linarith [T.geometry.sidePower_lower]) ((le_max_right _ _).trans (high p).1) speed
     (by unfold x at *; linarith) angle
-
-#print axioms absorptionThreshold
 
 end Hilbert16.CleanRoom.Route

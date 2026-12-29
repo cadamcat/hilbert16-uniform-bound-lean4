@@ -136,19 +136,4 @@ theorem append_isClosedEmbedding {a n : ℕ} (p : Space a) :
     exact isClosed_singleton.preimage continuous_fst
   exact (appendCoordinates a n).toHomeomorph.isClosedEmbedding.comp hp
 
-/-- Every geometric component of a parameter fiber contains a minimum. -/
-theorem tiltedBarrier_fiber_component_minimum
-    {a n m : ℕ} (S : OpenSystem a n m) (p : Space a) (ell : Space (a + n))
-    {C : Set (Space n)} (hC : C ∈ components (S.fiber p)) :
-    ∃ x ∈ C, IsMinOn (fun z => tiltedBarrier S ell (Fin.append p z)) C x := by
-  obtain ⟨x, hx, rfl⟩ := hC
-  exact tiltedBarrier_minimum_on_equation_slice_component S ell
-    (fun z => Fin.append p z) (append_isClosedEmbedding p) hx
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.isCompact_sublevel_of_relatively_closed
-#print axioms Hilbert16.ProjectionCount.exists_isMinOn_of_compact_sublevels
-#print axioms Hilbert16.ProjectionCount.connectedComponentIn_relatively_closed
-#print axioms Hilbert16.ProjectionCount.tiltedBarrier_minimum_on_equation_slice_component
-#print axioms Hilbert16.ProjectionCount.tiltedBarrier_fiber_component_minimum

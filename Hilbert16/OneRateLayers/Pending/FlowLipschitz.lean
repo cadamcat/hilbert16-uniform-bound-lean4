@@ -1,10 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Lipschitz bound of the endpoint base-flow operation
 -/

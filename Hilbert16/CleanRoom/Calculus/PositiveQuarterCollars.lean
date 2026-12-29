@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveSidePlacement
-import Hilbert16.FlagContours.Slice
 /-! # A collar below the collar of a quarter angle
 
 Two geometries whose band logarithms agree with that of a third one at their good points of one band, with the same
@@ -12,7 +10,6 @@ good heights differ by at least `(3 / 4) ε / ((1 + e) Λ²)`, while the two col
 contour minus collar of the second. Source: `02-flags.tex:581–634` (goods and collars of the angles);
 `03-separation.tex:1065–1102,1128–1147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -170,8 +167,5 @@ theorem collar_lt_collar_of_quarter {P P₁ P₂ : FreePath F} (T : AngularGeome
       exact this)
     hΛ (T.error.nonnegative u) herrT (X'.epsilon_positive l) angle (hIoo _ hgX) (hIoo _ hgX')
     hcX ⟨hpX0, hpXπ⟩ hcX' ⟨hpX'0, hpX'π⟩ hwX hwX'
-
-#print axioms collar_lt_collar_of_cos
-#print axioms collar_lt_collar_of_quarter
 
 end Hilbert16.CleanRoom

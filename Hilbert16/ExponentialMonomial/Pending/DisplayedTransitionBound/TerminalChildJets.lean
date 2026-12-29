@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildUses
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ParentAndChildrenJets
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalCoefficientBounds
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Retest.FormalArray
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildUses
 /-! # Compact ordinary jet bounds for actual terminal deep children -/
 
 noncomputable section
@@ -98,7 +74,5 @@ theorem displayedTerminalDeepChildren_jets_uniform
       (castLeaf (PacketLabel.leaf m 0) rfl)).value (ordinaryProjection y)) x word D at hh
     rw [castLeaf_leaf] at hh
     exact hh
-
-#print axioms displayedTerminalDeepChildren_jets_uniform
 
 end Hilbert16.ExponentialMonomial

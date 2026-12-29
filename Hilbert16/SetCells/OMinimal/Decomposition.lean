@@ -1,9 +1,5 @@
-import Hilbert16.Preparation.SetCellConsequences
-import Hilbert16.Preparation.SetCellRefinement
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.OMinimal.Assembly
 import Hilbert16.SetCells.OMinimal.Finiteness
-import Hilbert16.SetCells.OMinimal.Statements
 /-!
 # Analytic cell decomposition from o-minimality and generic analyticity
 

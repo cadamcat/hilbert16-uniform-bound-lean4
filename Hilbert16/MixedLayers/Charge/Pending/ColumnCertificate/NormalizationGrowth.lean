@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.CauchyLogBound
 import Hilbert16.MixedLayers.Charge.Pending.Motion
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
+import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.CauchyLogBound
 /-! # Logarithmic growth of ambient normalization jets -/
 
 noncomputable section

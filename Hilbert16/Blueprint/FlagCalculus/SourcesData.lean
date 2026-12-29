@@ -1,15 +1,8 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
+import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
 /-!
 # Supported coupled sources and holomorphic rates
 
@@ -297,14 +290,6 @@ theorem ControlledPacketTests.forward_onset_of_far (A : ControlledPacketTests F 
   have hw := (A.test i).geometry_backstep
   linarith [H.le_largestValue he, le_max_right T 0]
 
-/-- The forward readiness of a control as a distance after the common start. -/
-theorem CoupledQuantitativeControl.forward_ready_onset {G : CoupledFamily A E p ell}
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (H : RateThreshold m)
-    (hH : ∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) :
-    ∃ s : ℝ, 0 ≤ s ∧ ∀ i u, (A.test i).geometry.commonStart + s ≤ u →
-      H.Ready (A.test i).path u :=
-  A.forward_onset_of_far H (Q.forward_ready hp H hH)
-
 /-- Finitely many controlled packet tests satisfy `forward_ready` for any
 threshold whose comparison expressions belong to `A.threshold`: one far position serves them all. -/
 theorem CoupledQuantitativeControl.forward_ready_far_of_finite [Finite ι]
@@ -550,7 +535,6 @@ theorem cut_window (B : CoupledProxyFamily G) (i : ι) {left : ℝ}
       fullCoupledDomain (B.narrowing i).geometry p ∩
         {z | (A.test i).workingAnchor - R.backstep < z.re} :=
   fun _ hz => ⟨hz.1, lt_of_le_of_lt hleft hz.2⟩
-
 
 /-- Eligible members cover their backstep window from one unit past its start: the window
 at the working anchor starts at the common start. The margin premise is kept for readers

@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FactorDrift
 import Hilbert16.BoxKernels.PowerFactorSlice
-import Hilbert16.BoxKernels.ShortFactorRoom
+import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
 /-!
 # Origin drift into the doubled factor ball
 
@@ -91,5 +85,3 @@ theorem origin_doubled_mem_of_near
   simpa [powerFactorSlice, mem_ball] using hle
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.origin_doubled_mem_of_near

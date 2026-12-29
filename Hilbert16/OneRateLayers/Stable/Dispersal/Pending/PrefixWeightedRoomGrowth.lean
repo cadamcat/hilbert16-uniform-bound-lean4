@@ -1,55 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.Pending.BackgroundBound
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
-import Hilbert16.OneRateLayers.Pending.LogAbsorb
-import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
-import Hilbert16.OneRateLayers.Pending.PrefixWeightedRoomGrowth
-import Hilbert16.OneRateLayers.Pending.RatioDominanceBelowSide
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
+import Hilbert16.OneRateLayers.ChartResponse
 import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
+import Hilbert16.OneRateLayers.Pending.InitialUses
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixJetIdentity
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExponentPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedBidisk
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.Pending.PrefixWeightedRoomGrowth
 /-!
 # Raw growth of the weighted prefix labels of a stable jet on whole bands
 
@@ -67,7 +22,6 @@ variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordi
   {S : StableSpec} {N : StableFormalNormalization S}
   {B : StableLibrarySize N} {Φ : StableComplexPassage B} {a : ℕ} {K : ScalarKernel a}
   {C : StableCertificate K S} {E : FlagChartExtension D}
-
 
 /- Proof sketch. As `stable_prefixLateRoomGrowth_of_ball` (Pending/PrefixLateRoomGrowth.lean, whose sketch applies step by step), with `stablePrefixWeighted_bidisk` in place of `stablePrefixLate_ball` and `complexIndependentJet_bound_of_polarization` (radius `r`, `δ := r / (Nw + 1)`, factor `(2 (Nw + 1) / r)^Nw`) in place of the Cauchy estimate on balls. The new inputs are the lower bound of the leading scale and the bound of the late small arguments at the test input (`W` may be enlarged by the constant `K₁` of `presentation_argument_small`-type bounds: a late argument has first index `f ≥ j` and below the side of band `j` its later scales are dominated by `Re Z_f` (`chart_ratio_dominance_belowSide`, plan side weight `stablePresentationSideWeight`), so its modulus is at most a constant). Let `i := stableLeadNode A`, `σ := stableInverseIndex A`, `K_B` from `exists_background_ball_bound (stableBaseExtension D)` on `ball (complexify b) (stableChartRadius A)` (doubled ball inside the chart data: `ball_stableChartRadius`), and `η := Real.exp (-K_B)`. At a test input `x₀ = (T.test i').input z` (`z` below the side of room `j`, ready): `i` is dependent (`(stablePrimary A).primary_logs`), so `Z_i = exp (∑_l F_il Z_l + B_i)` with `F_il ≠ 0` only for `l ≥ σ` (first index). If `σ = m` the sum is empty and `‖Z_i‖ ≥ exp (-K_B)`. Otherwise put `σ' : Fin m := ⟨σ, _⟩`; the scales at `x₀` are the band determination's (`chartBackground_of_evaluation`, `flagScales_input_eq_scale`), `Re Z_l > 0` for `l ≥ j` (`retained_buffer`), and `chart_ratio_dominance_belowSide σ' Kd hKd T.geometry_error` with `Kd := (∑ l, |F.coefficient i l|) / F.coefficient i σ'` (its side-weight hypothesis is `dependency_dominance` of the test's geometry, `F.leading`; `0 < j.val` since `lead < j`; `j ≤ σ'`) gives `Kd Re Z_l ≤ Re Z_σ'` for `l > σ'`, hence `∑_l F_il Re Z_l ≥ F_iσ' Re Z_σ' - ∑_{l > σ'} |F_il| Re Z_l ≥ 0` and again `‖Z_i x₀‖ ≥ exp (-K_B) = η`. Add the threshold of `chart_ratio_dominance_belowSide` (its expressions are chart comparisons: logarithm or gap expressions, which are family comparisons by `T.logarithm_comparisons`, `T.gap_comparisons`) to `H₀`. -/
 
@@ -98,14 +52,6 @@ private theorem le_foldr_max_base {α : Type*} (l : List α) (f : α → ℝ) (a
   | cons y ys ih =>
       rw [List.foldr_cons]
       exact ih.trans (le_max_right _ _)
-
-private theorem foldr_min_base_le {α : Type*} (l : List α) (f : α → ℝ) (a : ℝ) :
-    l.foldr (fun y acc => min (f y) acc) a ≤ a := by
-  induction l with
-  | nil => exact le_rfl
-  | cons y ys ih =>
-      rw [List.foldr_cons]
-      exact (min_le_right _ _).trans ih
 
 private theorem foldr_max_nonneg {α : Type*} (l : List α) (f : α → ℝ) {a : ℝ}
     (ha : 0 ≤ a) : 0 ≤ l.foldr (fun y acc => max (f y) acc) a :=

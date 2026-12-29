@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationAnchor
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationDecay
-import Hilbert16.ImplicitRoots.InterpolationFunctions
 import Hilbert16.ImplicitRoots.InterpolationTarget
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
+import Hilbert16.ImplicitRoots.InterpolationDecay
 /-!
 # Ordinary interpolation with fixed lower jets
 
@@ -651,7 +631,5 @@ theorem ordinary_fixed_jet_interpolation_proof {n : ℕ} {b : Space n}
      constant := iConst Q
      constant_positive := iConst_pos Q
      interpolate := fun D _ hc₀ hc₀c hh hamp => iInterpolant Q D hc₀ hc₀c hh hamp }⟩
-
-#print axioms Hilbert16.Blueprint.Packages.ordinary_fixed_jet_interpolation_proof
 
 end Hilbert16.Blueprint.Packages

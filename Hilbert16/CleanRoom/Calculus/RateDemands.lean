@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.JetFiltration
 import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.OldTransitions
@@ -14,7 +10,6 @@ the backgrounds. When the sizes of the scales and the derivatives of the backgro
 scale, so have all derivatives of the scales, with a finite form for a fixed number of derivatives.
 Source: `02-flags.tex:33–71`; `04-calculus.tex:95–109,356–390`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -162,8 +157,5 @@ theorem rate_payment (C : PacketCore Tag F n b) (sign : Bool) (j : Fin m) (N : �
   obtain ⟨r, hr⟩ := eventually_antitone anti (order.small (neg_lt_zero.mpr pos))
   exact ⟨1 / ((r : ℝ) + 1), by positivity, r, fun t x scale L' B' far size jets w hw =>
     hr ⟨t, x, scale, L', B'⟩ ⟨far, size, jets⟩ w hw⟩
-
-#print axioms scales_order
-#print axioms rate_payment
 
 end Hilbert16.CleanRoom.Series

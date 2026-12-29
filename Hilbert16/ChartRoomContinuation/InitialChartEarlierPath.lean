@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogReal
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
 import Hilbert16.ChartRoomContinuation.InitialFreeCalibration
 import Hilbert16.ChartRoomContinuation.ReferenceRates
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
-import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogReal
-import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogSmoothReal
-import Hilbert16.OneRateLayers.Pending.FlagLogDependent
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
 /-! # Triangular references on an earlier real range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -94,7 +85,5 @@ theorem initialChartPath_extend_real_range {m k : ℕ} {F : FlagSignature m k}
     exact ⟨logs.closure (Q.referenceLog_smooth j).continuous (P.referenceLog_smooth j).continuous mem,
       rates.closure ((Q.referenceLog_smooth j).continuous_deriv (by simp))
         ((P.referenceLog_smooth j).continuous_deriv (by simp)) mem⟩
-
-#print axioms initialChartPath_extend_real_range
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

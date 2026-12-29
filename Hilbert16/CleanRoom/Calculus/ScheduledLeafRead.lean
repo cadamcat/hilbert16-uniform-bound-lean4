@@ -1,38 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.MemberFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedWordCoherence
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledJointPlacements
-import Hilbert16.CleanRoom.Calculus.ScheduledJointTerminal
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalFit
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalInventory
-import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.Calculus.ScheduledWordInventory
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The finite terminal readings of a positive occurrence
 
 The derivative words are selected together on the reached chart.
@@ -41,7 +14,6 @@ and at the marks of the original occurrence.
 Source: `03-separation.tex:91–112,142–172,1335–1354`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -94,7 +66,5 @@ theorem ScheduledSourcedChart.jointLeafRead (H : ScheduledSourcedChart V near or
     rw [H.carriers]
     exact ⟨rfl, rfl, rfl⟩
   exact jointLeafRead_of_fitted (retainedChain hm C D positive) L leaves fitted within real bg taylor carried
-
-#print axioms ScheduledSourcedChart.jointLeafRead
 
 end Hilbert16.CleanRoom.Route

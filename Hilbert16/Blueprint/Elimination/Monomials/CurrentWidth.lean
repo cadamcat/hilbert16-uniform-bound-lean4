@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Elimination.Monomials.BoundedBackgroundJets
 import Hilbert16.Blueprint.Elimination.Monomials.CurrentScaleChart
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Elimination.Monomials.BoundedBackgroundJets
 
 /-!
 # `CurrentWidth`

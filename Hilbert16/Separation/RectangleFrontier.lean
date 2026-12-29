@@ -1,16 +1,5 @@
 import Mathlib.Topology.Connected.LocallyConnected
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CoupledSlices
 import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.ReadinessClosure
 import Hilbert16.Separation.RectangleComponent
 /-!
 Closed-column admission controls the entire closure of a preceding
@@ -186,8 +175,3 @@ theorem exists_dependent_preceding_rectangle_closure_frontier (B : CoupledProxyF
     (fun w hw => (hclosed w hw).1.1) (fun w hw => (hclosed w hw).2) a hz
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.isOpen_precedingTubeRectangle
-#print axioms Hilbert16.Separation.closure_precedingTubeRectangle_bounds
-#print axioms Hilbert16.Separation.frontier_precedingTubeRectangle_component_edges
-#print axioms Hilbert16.Separation.exists_dependent_preceding_rectangle_closure_frontier

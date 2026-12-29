@@ -1,16 +1,11 @@
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
+import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
 /-! # The common prefix of a selected child request
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -38,7 +33,5 @@ theorem childReq_underPrefix (i : Fin m) (π : Space i.val) (a : ℝ) (R : Packe
   · intro t asked
     have inside : transInChild i π a t := of_decide_eq_true (List.mem_filter.mp asked).2
     exact underPrefix_of_inChild inside
-
-#print axioms childReq_underPrefix
 
 end Hilbert16.OwningSymbols

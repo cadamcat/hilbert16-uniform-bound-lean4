@@ -1,6 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Factors
-import Hilbert16.Blueprint.Controls
 /-!
 # Outer and inner factors of one damped charge coefficient, separately
 

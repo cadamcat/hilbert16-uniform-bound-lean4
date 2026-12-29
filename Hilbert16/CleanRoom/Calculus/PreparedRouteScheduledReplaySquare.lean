@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPlan
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRegular
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySlot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayState
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedSpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.ReplayPassive
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
 /-! # Replaying the selected regular square on an arbitrary receiving chart -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -119,8 +98,6 @@ theorem solve :
       rw [Fin.append_right]
       exact base
   exact solve_split (HU := HU) (HW := H) used laws idx regular old R t ht tick ready
-
-#print axioms solve
 
 end ScheduledCanReplay
 end Hilbert16.CleanRoom.Route

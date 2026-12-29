@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveA.SlowCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additive_a_slow_coefficients`

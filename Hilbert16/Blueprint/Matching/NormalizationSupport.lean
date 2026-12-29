@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # One finite support shift for both terminal residual signs -/
 
 noncomputable section
@@ -48,8 +42,5 @@ theorem shifted_series_positive {m n : ℕ} {b : Space n}
     simpa [add_comm] using add_le_add_left hδa (-δ)
   have hνzero : 0 ≤ ν := by rw [← hst]; exact add_nonneg hszero htzero
   exact (not_le_of_gt hν) hνzero
-
-#print axioms PairedArray.common_lower_bound
-#print axioms shifted_series_positive
 
 end Hilbert16.Blueprint

@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # The ordinary count in a positive directional case -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -33,7 +26,5 @@ theorem ScheduledLeading.Order.positive_dimension {j : Fin (D.d+1)} {G : Schedul
     omega
   rw [zero] at ne
   exact ne (ContinuousMultilinearMap.map_coord_zero _ (⟨0, pos⟩ : Fin p) rfl)
-
-#print axioms ScheduledLeading.Order.positive_dimension
 
 end Hilbert16.CleanRoom.Route

@@ -1,10 +1,8 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
+import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 /-! # The initial jets of the vertical Taylor candidate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,7 +46,5 @@ theorem realTaylor_signedJet (N a : ℕ) (order : a ≤ N)
       · simp [Nat.ne_of_gt (Nat.sub_pos_of_lt greater)]
     simp [root]
   · simp [order]
-
-#print axioms realTaylor_signedJet
 
 end Hilbert16.CleanRoom

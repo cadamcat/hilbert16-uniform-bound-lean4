@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 /-! # Nonempty real targets in every finite ordinary request -/
 
 noncomputable section
@@ -91,7 +86,5 @@ theorem PacketRegimeWitness.targets_nonempty {Tag : Type} {m n k : ℕ}
     flag_scale := fun q i => W.flag_scale (q + N) i
     flag_background := fun q i => W.flag_background (q + N) i
   }⟩
-
-#print axioms PacketRegimeWitness.targets_nonempty
 
 end Hilbert16.Blueprint

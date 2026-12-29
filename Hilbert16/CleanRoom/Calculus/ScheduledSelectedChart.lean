@@ -1,48 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledContextSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointFit
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledJointPlans
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSourceRead
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledMarkedNativeHistories
 import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
 import Hilbert16.CleanRoom.Calculus.ScheduledSelectedMember
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.Calculus.ScheduledWorkingPlans
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.ScheduledLocalSourceRead
 /-! # The common chart of a scheduled list on a native context
 
 Select the initial answers before using any tests. The marked paths
@@ -52,7 +14,6 @@ actual occurrence of this list.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255`;
 `04-calculus.tex:34–77,223–241,407–432,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -123,7 +84,5 @@ theorem scheduledChart_of_selected
     have side : (D e).carrier.sidePower ≤ V.power := by rw [carriers]; exact le_rfl
     exact ScheduledMarkedNativeHistories.of_localSources hm M ⟨answers, rfl, short, floors.announces⟩
       (law.inside e) side law.windows order (law.coherent e) (sources e) (histories hm)
-
-#print axioms scheduledChart_of_selected
 
 end Hilbert16.CleanRoom.Route

@@ -1,12 +1,7 @@
 import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.ResidualIntegratingFactor
 import Hilbert16.AdditiveB.Pending.ResidualLegIntegral
 import Hilbert16.AdditiveB.Pending.ResidualLogSegment
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The zero-data inverse at points of the decaying vertex ball outside the polygon -/
 
 noncomputable section
@@ -57,13 +52,6 @@ private lemma leg_integral_ratio_bound (a : ℝ) (ha : 0 < a) (ρ : ℝ) (hρ : 
     rw [hcomm] at h1
     rw [mul_comm a] at h1
     exact (le_div_iff₀ ha).mpr h1
-
-private lemma leg_integral_const_bound (C : ℝ) (hC : 0 ≤ C) (ρ : ℝ) (hρ16 : ρ ≤ 1 / 16) :
-    ρ * ∫ _τ in (0 : ℝ)..1, C ≤ C / 16 := by
-  have hint : (∫ _τ in (0 : ℝ)..1, C) = C := by simp
-  rw [hint]
-  calc ρ * C ≤ (1 / 16) * C := mul_le_mul_of_nonneg_right hρ16 hC
-    _ = C / 16 := by ring
 
 private lemma continuousOn_exp_phi_mul_f (G : AdditiveLateralGeometry) (upper : Bool) (q R : ℝ)
     (hq : G.threshold < q) (hR : 4 * q < R) (Δ : ℤ) (κ : ℝ) (γ : ℂ) (f : ℂ → ℂ)

@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestHistories
-import Hilbert16.CleanRoom.RetestRooms
 import Hilbert16.CleanRoom.RetestSelection
 /-! # A datum with identity transitions at the unused nodes
 
@@ -12,7 +7,6 @@ The refined flag asks the primitive assumption anew, and the inserted nodes
 contribute identity transitions, on the histories and on the planned replies.
 Source: `04-calculus.tex:95–122,1107–1137`, `05-elimination.tex:1038–1051`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -35,7 +29,5 @@ retest at every regime. Source: `04-calculus.tex:46–77,1109–1125`. -/
 theorem SeamReplay.selection {node : Fin m ↪o Fin M} {K : PacketCore T F' N b'} {D : PacketData K}
     (seams : SeamReplay node D) (B : PacketRegimeWitness K) : RetestSelection node B D :=
   ⟨RetestAnchorFamily.ofRegime D B,fun h _ => seams.1 h,seams.2⟩
-
-#print axioms SeamReplay.selection
 
 end Hilbert16.CleanRoom.Refinement

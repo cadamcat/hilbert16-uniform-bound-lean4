@@ -1,41 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteDerivativeCoordinate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalFromFormation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalFromReading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.PacketFormula
+import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalFromFormation
 import Hilbert16.CleanRoom.RegularSlot
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The regular derivative equation on a scheduled graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -116,8 +84,5 @@ theorem ScheduledPreparedRouteLaws.derivative_section (laws : ScheduledPreparedR
     (analyticAt_ambientJet an (List.replicate p (Fin.last n))) rule zero slope
   obtain ⟨step⟩ := laws.solves J (fun _ : Fin 1 => Fin.last (d + 1)) regular
   exact ⟨⟨read, positive, regular, step⟩⟩
-
-#print axioms ScheduledPreparedFormationOn.directional_slot
-#print axioms ScheduledPreparedRouteLaws.derivative_section
 
 end Hilbert16.CleanRoom.Route

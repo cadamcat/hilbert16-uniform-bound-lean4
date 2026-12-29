@@ -1,62 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalFromReading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWeights
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRatios
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleInstances
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleValues
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthGraph
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The two numerical exits at a regular derivative coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -115,27 +62,5 @@ theorem ScheduledCurrentRetest.first_visible (current : ScheduledCurrentRetest D
     fun z last _ B => G.sample_inverse laws.formation uncut prior transverse transverse.small
       visible.nonzero z last B⟩
   rcases G.degree with ⟨_, _⟩ | ⟨_, _⟩ <;> omega
-
-/-- After any eligible realization with the prescribed physical
-samples, insert the thickness of order one more than the field
-tolerance. No part of this choice depends on record accuracy.
-Source: `05-elimination.tex:636–658,710–729,870–898`. -/
-theorem ScheduledCurrentRetest.first_realized {g : ScheduledPreparedRetention D E} {s : ℕ → ℕ}
-    (current : ScheduledCurrentRetest E) (laws : ScheduledPreparedRouteLaws source)
-    (whole : g.Chronological s (fun _ _ h => h.LeadingComparison)) (samples : g.ExactSamples s)
-    (transverse : ScheduledTransverse D i) (small : FloorNegligible δ (scheduledSamples D i))
-    {ν : FlagExponent E.m} (pos : 0 < ν)
-    (moderate : ∃ K : ℕ, ∀ᶠ a in atTop, δ.value (s a) ^ K ≤ E.field.monomial ν (E.anchors.point a))
-    (M : ℕ) : Nonempty (ScheduledThicknessOpening E (g.slot i) ((M+1) • ν) 0) := by
-  have regular := transverse.retained g whole.2.1 (whole.1.arrays i).limits
-  refine current.first_thickness laws regular (δ := alongFloor δ s whole.1.strict) ?_ pos moderate M
-  intro N
-  filter_upwards [whole.1.strict.tendsto_atTop.eventually (small N)] with a h
-  rw [scheduledSamples, samples.scalar]
-  exact h
-
-#print axioms ScheduledTransverse.small
-#print axioms ScheduledCurrentRetest.first_visible
-#print axioms ScheduledCurrentRetest.first_realized
 
 end Hilbert16.CleanRoom.Route

@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.SourceEnvelope.Top.BelowGoodRatio
 import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffFringe
-import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
+import Hilbert16.PackageProofs.SourceEnvelope.Top.BelowGoodRatio
 /-!
 Uniform exponential absorption of gap-speed losses and a common numerical
 threshold for later real-part tails below good, as used in §3,

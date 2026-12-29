@@ -1,20 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.List
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ArrayTransport
-import Hilbert16.Retest.ArrayTransportAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.FiniteJet
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.JetProduct
-import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
 import Hilbert16.Retest.TaylorAlgebra
-import Hilbert16.Retest.TaylorExtraction
-import Hilbert16.Retest.TaylorWordProduct
 /-!
 # Taylor evaluation of ordinary coefficient germs
 
@@ -258,15 +243,5 @@ theorem taylorGermRingHom_coordinate (φ : OrdinaryChartMap c d)
         simp [hg, hz]
 
 end OrdinaryChartMap
-
-#print axioms CoefficientArray.constantHom
-#print axioms coefficientWords_zero
-#print axioms ChartGerm.coordinateDerivative_coordinate
-#print axioms OrdinaryChartMap.taylorGermRingHom
-#print axioms OrdinaryChartMap.taylorGermRingHom_coeff
-#print axioms OrdinaryChartMap.support_taylorGermRingHom_subset
-#print axioms OrdinaryChartMap.taylorGermRingHom_coeff_zero
-#print axioms OrdinaryChartMap.taylorJet_coordinate
-#print axioms OrdinaryChartMap.taylorGermRingHom_coordinate
 
 end Hilbert16.Retest

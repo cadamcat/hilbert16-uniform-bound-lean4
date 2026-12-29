@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.Pending.LayerClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedPrimaryLeadingNode
 /-! # The retained leading nodes of one-rate presentations
@@ -15,7 +8,6 @@ The leading node and leading coefficient of each presentation are those
 of its actual primary clock row.
 Source: `04-calculus.tex:1107–1124`, `07-regular.tex:433–459`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -39,8 +31,5 @@ theorem stableLeading_retest {S : StableSpec} {C : StableCertificate K S}
     (R : PrimitiveRetest A A') : stableLeadNode A' = R.oldNode (stableLeadNode A) ∧
       stableLeadCoeff A' = stableLeadCoeff A :=
   retest_primary_leading R 0 (stable_clock_primary A).choose_spec (stable_clock_primary A').choose_spec
-
-#print axioms layerLeading_retest
-#print axioms stableLeading_retest
 
 end Hilbert16.OneRateLayers

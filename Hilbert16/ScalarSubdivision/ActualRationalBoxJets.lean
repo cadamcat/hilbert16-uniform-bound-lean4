@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.RealHolomorphicJets
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
 import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScalarStateJets
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # State jets shared by actual rational fields and scalar boxes -/
 
 noncomputable section
@@ -78,9 +69,5 @@ theorem ScaledRationalScalarData.box_jet_norm_eq
   rw [← boxRealJet_abs_eq_norm B hx k
     (by linarith [(B.estimates x hx).1, B.radius_positive]), R.boxRealJet_eq B hx k,
     abs_mul, abs_of_pos (R.scale_positive x hx)]
-
-#print axioms ScaledRationalScalarData.box_extension_real_near
-#print axioms ScaledRationalScalarData.boxRealJet_eq
-#print axioms ScaledRationalScalarData.box_jet_norm_eq
 
 end Hilbert16.ScalarSubdivision

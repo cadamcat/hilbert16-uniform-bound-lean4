@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeMaximum
 /-! # The part of a disc beyond the entering join
@@ -9,7 +8,6 @@ a separate regularity assumption on the collar width.
 Source: `03-separation.tex:115–147,959–1058`,
 `04-calculus.tex:407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -71,9 +69,5 @@ theorem fringeDisc_shape (cont : Continuous a)
   rw [signedHeight, Complex.sub_im, mul_sub]
   unfold signedHeight at above cut
   linarith
-
-#print axioms fringeFloor_eq
-#print axioms fringeDisc_frontier
-#print axioms fringeDisc_shape
 
 end Hilbert16.CleanRoom.Route

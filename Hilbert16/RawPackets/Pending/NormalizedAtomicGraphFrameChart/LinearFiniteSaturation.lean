@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FreeSetResolution
-import Hilbert16.FlagSequences.HeightBlockResolution
-import Hilbert16.FlagSequences.HeightDecisions
 import Hilbert16.FlagSequences.SaturationProgress
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearHeightBlock
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogLift
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 /-! # Finite saturation retaining linear backgrounds and inverse data -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

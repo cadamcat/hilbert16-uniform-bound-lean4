@@ -1,6 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
 /-! # Norm bounds for convergent charge series -/
 
 noncomputable section

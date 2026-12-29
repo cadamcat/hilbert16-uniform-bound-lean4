@@ -1,46 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeAdmission
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.DerivativeControlled
-import Hilbert16.CleanRoom.DerivativeGrowth
+import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
 import Hilbert16.CleanRoom.DerivativeInterpolation
-import Hilbert16.CleanRoom.DerivativePathSupply
-import Hilbert16.CleanRoom.DerivativeReadiness
-import Hilbert16.CleanRoom.DerivativeRebase
 import Hilbert16.CleanRoom.DerivativeRule
 import Hilbert16.CleanRoom.DerivativeStart
-import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.FactorAtoms
-import Hilbert16.CleanRoom.FactorContinuation
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.FormulaResult
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.Root
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardAimed
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.DerivativeControlled
+import Hilbert16.CleanRoom.DerivativeRebase
 /-! # Independent differentiation on the calculated operand -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -138,10 +103,6 @@ theorem complexDerivative_law : ComplexDatumLaw (complexDerivative C law i) := b
 theorem derivative_law (j : Fin (n+k)) : ComplexDatumLaw (derivative C law j) :=
   complexDerivative_law C law (j,false)
 
-#print axioms derivativeContinuation
-#print axioms complexDerivative_law
-#print axioms derivative_law
-
 end Calculation
 
 namespace StageHistory
@@ -153,26 +114,6 @@ variable {P : RealPacketField T F n b} {A : PacketRegimeWitness P.core}
   {B : PacketRegimeWitness (Y 0).core}
   (H : StageHistory source Y B)
   (f : PacketFormula (d + 1) N M K) (ok : (H.packet f).isSome)
-
-/-- The existence of the actual ordinary derivative after a successful operand calculation. -/
-def PacketDerivative (_ : (H.packet f).isSome) (j : Fin N) : Prop :=
-  (H.packet (.deriv j f)).isSome
-
-/-- The existence of the actual free derivative after a successful operand calculation. -/
-def PacketFreeDerivative (_ : (H.packet f).isSome) (j : Fin K) : Prop :=
-  (H.packet (.freeDeriv j f)).isSome
-
-/-- The ordinary derivative criterion based on the separate datum of the operand. -/
-def OrdinaryDerivativeCriterion (ok : (H.packet f).isSome) (j : Fin N) : Prop :=
-  (H.packet (.deriv j f)).isSome ↔
-    ComplexDatumLaw (Calculation.derivative ((H.packet f).get ok).core
-      (H.packet_result f (Option.some_get ok).symm).complex (Fin.castAdd K j))
-
-/-- The free derivative criterion based on the separate datum of the operand. -/
-def FreeDerivativeCriterion (ok : (H.packet f).isSome) (j : Fin K) : Prop :=
-  (H.packet (.freeDeriv j f)).isSome ↔
-    ComplexDatumLaw (Calculation.derivative ((H.packet f).get ok).core
-      (H.packet_result f (Option.some_get ok).symm).complex (Fin.natAdd N j))
 
 end StageHistory
 end Hilbert16.CleanRoom

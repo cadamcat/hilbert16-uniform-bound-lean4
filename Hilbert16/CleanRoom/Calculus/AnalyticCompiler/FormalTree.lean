@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.FormalArray
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # A successive-prefix tree for analytic substitution coefficients -/
 
 noncomputable section
@@ -68,18 +60,10 @@ def analyticPacketTree (H : RegularOperation A B) : PacketTree m n b where
     by_contra hν
     exact ha (Or.inl (mem_supportChildren ν hν j))
 
-/-- The tree retains the exact analytic coefficient array. -/
-theorem analyticPacketTree_array (H : RegularOperation A B) :
-    (analyticPacketTree H).array = analyticFormalArray H := rfl
-
 /-- Every zero-prefix transition has an actual zero child, independently
 of whether its terminal coefficient germ vanishes. -/
 theorem analyticPacketTree_zero_child (H : RegularOperation A B)
     (sign : Bool) (j : Fin m) (α : Space j.val) :
     0 ∈ (analyticPacketTree H).children sign j α := Or.inr rfl
-
-/-- Strict-positive substitution makes the constructed tree positive. -/
-theorem analyticPacketTree_positive (H : RegularOperation A B) :
-    (analyticPacketTree H).array.IsPositive := analyticFormalArray_positive H
 
 end Hilbert16.AnalyticOperations.OrdinaryData

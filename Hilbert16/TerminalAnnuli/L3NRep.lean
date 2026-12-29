@@ -1,40 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.AnnulusData
+import Hilbert16.TerminalAnnuli.LayerRoom
 import Hilbert16.TerminalAnnuli.GenLayerArgs
 import Hilbert16.TerminalAnnuli.GenN
-import Hilbert16.TerminalAnnuli.GenNSubarc
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Flat
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3MxBase
 import Hilbert16.TerminalAnnuli.L3NBase
-import Hilbert16.TerminalAnnuli.L3NZero
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.L3ZeroCommon
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerTrims
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.GenNSubarc
 /-!
 # Representation of long small-slope subarcs by chained mixed letters
 
@@ -146,7 +118,5 @@ theorem l3_n_rep (hm : N.statePower = 1) (hc : N.clockPower = 0) (hε : ε < N.f
     rw [PD.phat, abs_mul, hκa, one_mul, abs_of_pos PD.s_pos]
   · show (κ : ℝ) * _ = |_|
     rw [PD.phat, abs_mul, hκa, one_mul, abs_of_pos PD.s_pos, ← mul_assoc, hκ2, one_mul]
-
-#print axioms l3_n_rep
 
 end Hilbert16.TerminalAnnuli

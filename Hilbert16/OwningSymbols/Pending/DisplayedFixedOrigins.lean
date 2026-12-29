@@ -1,22 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedEarlierReservations
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Origins of earlier reads of a displayed subtree
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,315–354.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.ExponentialMonomial
 
@@ -77,9 +66,5 @@ theorem displayedSourceLabels_terminalOrigin {x : Bool × PacketLabel m}
     unfold displayedNativeFactorLabels at member
     rw [dite_eq_right (not_lt_of_ge sourceTerminal.ge)] at member
     exact (Finset.notMem_empty _ member).elim
-
-#print axioms displayedSourceLabels_earlierReserved
-#print axioms displayedSourceUses_earlierOrigin
-#print axioms displayedSourceLabels_terminalOrigin
 
 end Hilbert16.ExponentialMonomial

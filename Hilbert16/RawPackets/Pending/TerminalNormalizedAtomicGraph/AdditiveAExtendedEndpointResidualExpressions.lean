@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointStateArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointArgumentComponents
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointStateExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
 /-! # Actual residual source arguments on the single endpoint graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -85,21 +77,5 @@ theorem additiveAExtendedEndpointResidualExpressions_regular (A : ℝ) (hA : 1 <
         exact additiveAExtendedEndpointSlowExpressions_regular C P A hA right hz l
       · simp only [Fin.append_right]
         exact ⟨trivial, additiveAExtendedEndpointClockExpression_regular C P A hA right hz, hT⟩
-
-theorem additiveAExtendedEndpointResidualExpressions_branch_regular (A : ℝ) (hA : 1 < A)
-    (right : Bool) (D : ℝ)
-    (op : BoundedAnalyticOperation ((S.ordinaryDimension + S.slow.count + 2) + 1 + 1))
-    (v : TerminalExpression P) {x : Space a} (hx : x ∈ additiveAMiddleCutDomain C A)
-    (hv : v.RegularAt (Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x)))
-    (hop : additiveAEndpointFastStateArguments C A right
-      (x, v.eval (Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x))) ∈
-        Metric.ball op.center op.radius) :
-    ∀ j, (additiveAExtendedEndpointResidualExpressions C P A right D op v j).RegularAt
-      (Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x)) :=
-  additiveAExtendedEndpointResidualExpressions_regular C P A hA right D op v
-    ((additiveAExtendedEndpointGraph C A hA).tied x hx).1 hv (by
-      rw [additiveAExtendedEndpointClockExpression_eval C P A hA right hx]
-      exact (additiveAEndpointActionLength_positive C A hA right hx).ne') (by
-        rwa [additiveAExtendedEndpointFastExpressions_eval C P A hA right v hx])
 
 end Hilbert16.RawPackets

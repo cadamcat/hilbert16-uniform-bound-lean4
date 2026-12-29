@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
 /-!
 # The value of a Taylor raw as a series value
 

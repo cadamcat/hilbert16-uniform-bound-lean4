@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.PreparedWindowTracking
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedAims
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectAims
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectState
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartHistories
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.OneRateLayers.PathSupply.Continuation
 /-! # The tracked path supply of a scheduled window
 
 The selected real targets have exactly the anchor inputs and lifts of
@@ -31,7 +8,6 @@ this supply, including the families on smaller ordinary neighborhoods.
 Source: `03-separation.tex:91–147,191–205,1131–1166,1335–1354`,
 `04-calculus.tex:34–77,199–241,704–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -109,11 +85,6 @@ theorem records {area : Set (ComplexSpace n)} (sub : area ⊆ near) (a : P.Answe
 
 theorem aims : P.windowReading.Aims V near growth (B.supply advance) :=
   P.recordedAims fun _ Q => ⟨DirectWindowState.ofCohort Q, fun _ => rfl⟩
-
-#print axioms through
-#print axioms states
-#print axioms records
-#print axioms aims
 
 end DirectWindowPlan
 

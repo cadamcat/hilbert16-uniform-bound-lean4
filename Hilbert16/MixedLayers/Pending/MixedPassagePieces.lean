@@ -1,28 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.Pending.ComparableDomainMargin
-import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.TreeTermBound
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ClockSectorOpen
+import Hilbert16.MixedLayers.Pending.ComparableDomainMargin
 /-!
 # Pieces of the continued comparable passage
 -/
@@ -150,10 +129,6 @@ private noncomputable def circleIntegralCLM (R : ℝ) (hR : 0 ≤ R) :
     intro f
     exact circleIntegral.norm_integral_le_of_norm_le_const hR (fun z hz => by
       simpa only [circleExtend, dite_eq_left hz] using f.norm_coe_le_norm ⟨z, hz⟩))
-
-private theorem circleIntegralCLM_apply {R : ℝ} (hR : 0 ≤ R)
-    (f : C(RadiusCircle R, ℂ)) :
-    circleIntegralCLM R hR f = ∮ z in C(0, R), circleExtend f z := rfl
 
 private noncomputable def cauchyFunctional (R : ℝ) (hR : 0 ≤ R) :
     C(RadiusCircle R, ℂ) →L[ℂ] ℂ :=

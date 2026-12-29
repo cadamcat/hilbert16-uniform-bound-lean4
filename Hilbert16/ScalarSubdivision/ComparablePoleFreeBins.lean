@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
 import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
 import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Finite actual comparable bins with uniform larger pole-free disks -/
 
 noncomputable section
@@ -85,7 +67,5 @@ theorem PreparedPoleBand.comparable_poleFree_bins
         z - (E.scaledPole c.val r l v - (center : ℂ)) := by ring
     rw [heq] at h
     exact h
-
-#print axioms PreparedPoleBand.comparable_poleFree_bins
 
 end Hilbert16.ScalarSubdivision

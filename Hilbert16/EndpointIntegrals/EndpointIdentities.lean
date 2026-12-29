@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.EndpointIntegrals.FlowConstancy
 /-!
 # Endpoint identities and mismatch decomposition

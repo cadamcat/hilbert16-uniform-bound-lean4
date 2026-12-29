@@ -1,36 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
 import Hilbert16.CleanRoom.Calculus.DerivativeListRule
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RetainedDependentListItems
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
-import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledMatchingClosure
 import Hilbert16.CleanRoom.Calculus.ScheduledOperandItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformTransfers
 import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The finite scheduled service through the retained words
 
 Each differentiation appends its actual operand on the original
@@ -40,7 +14,6 @@ prepared items and domains, all finite words inherit the service.
 Source: `03-separation.tex:91–112,142–172,191–205`;
 `04-calculus.tex:34–77,223–241,291–313,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -93,22 +66,6 @@ theorem selected_word (M : ScheduledWordData V K) (selected : M.Selected)
   | cons slot w ih =>
     exact (scheduledWordData hm D M w).selected_appendRetained ih.1 ih.2 operands
       (retainedWordPacket hm K D w).2 hm slot
-
-theorem guarded_word (M : ScheduledWordData V K) (selected : M.Selected)
-    (floors : M.answers.UniformFloors)
-    (operands : DerivativeRule.PreparedOperands C)
-    (D : PacketData K) (hm : 0 < m) (w : List (ComplexDerivativeSlot (n + k))) :
-    let word := scheduledWordData hm D M w
-    (word.answers.scheduledScalar word.shapes word.selected).GuardedLater := by
-  intro word
-  obtain ⟨S, same, _⟩ := (M.selected_word selected floors operands D hm w).1
-  have readable : S.toPreparedListAnswerData = word.answers := same
-  rw [← readable]
-  exact S.scalarLater word.shapes word.selected
-
-#print axioms selected_appendRetained
-#print axioms selected_word
-#print axioms guarded_word
 
 end ScheduledWordData
 

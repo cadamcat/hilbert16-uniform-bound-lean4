@@ -1,49 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.InitialChartTraceList
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnAppend
-import Hilbert16.CleanRoom.Calculus.TraceChartCopies
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootSyntax
 import Hilbert16.CleanRoom.Tools.PassivePrimitiveRebuild
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ConcreteRawRetagging
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.InitialSweptTraceList
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredOriginalBounds
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveTraceRecord
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReadyPrimitiveMember
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeList
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.TracedLeafRetest
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeList
 /-! # Retested native occurrences in a common swept list
 
 Every chosen occurrence retains its traced core, its old coefficient
@@ -51,7 +14,6 @@ table and its own good windows. A finite list of these members uses
 the union of their sweeps on the common chart.
 Source: `04-calculus.tex:95–127,223–241,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -167,8 +129,5 @@ theorem sweptExtension_family {u v : ℕ}
         rw [lastOut, lastMember]
         exact selected₂
       | cast i => simpa only [Fin.snoc_castSucc] using selected₁ i
-
-#print axioms sweptExtension_retestedPrimitive
-#print axioms sweptExtension_family
 
 end Hilbert16.CleanRoom.Refinement

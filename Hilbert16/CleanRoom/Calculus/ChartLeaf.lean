@@ -1,42 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # A packet in a chart frame as one more member of a list
 
 A primitive packet in the chart frame of a chart extension, read as a scalar over a frame with this chart frame, has its
@@ -54,7 +23,6 @@ The law of a list over the frame passes to the list with the packet appended.
 Source: `03-separation.tex:91–112,132–205,1146–1162`; `04-calculus.tex:34–77,90–158,223–241,407–432`;
 `07-regular.tex:511–641`; `11-counting.tex:838–871`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -374,32 +342,5 @@ theorem ChartPlans.ownPlans {U : ChartFramePacket G word E V} (plans : ChartPlan
       R₀ O J chosen later A angular seed lifts
   exact ⟨Ev, D, lift, cutoff, trunc, back, grows, names, sources, control,
     fun i x after ready => safe i x after ready ⟨mem_univ _, fun _ _ _ _ _ _ => mem_univ _⟩⟩
-
-/-- The law of a list over a frame passes to the list with a packet of its chart frame appended, given the two named
-premises of the packet, its marks and reads, the coherence of its plans, its real room in that of the frame and its
-zero prefixes pruned.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,223–241,407–432`;
-`11-counting.tex:838–894`. -/
-theorem ListedLaw.appendChart {K : PacketCore (FlagLift F) F n b} {v : ℕ} {Y : Fin v → FrameAtom K}
-    (law : ListedLaw K Y) (U : ChartFramePacket G word E V) (plans : ChartPlans U) (bounds : PlannedChartBounds U)
-    (Z : FrameAtom K) (hZ : Z.core = U.core) (marks : TerminalMarksFree Z.core.toPacketAtlas)
-    (reads : ∀ W : ServedChart K, ReadsAtMarks W.carrier W.mark Z.core)
-    (coherent : ∀ (order : ℕ) (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest Z.core R),
-      PacketCoherence Z.core order plan)
-    (inside : Z.core.realDomain ⊆ K.realDomain) (pruned : ZeroPrefixPruned Z.core) :
-    ListedLaw K (Fin.snoc (α := fun _ => FrameAtom K) Y Z) :=
-  law.appendOwn Z marks reads coherent
-    (fun W => ⟨U.growthBound, U.growthBound_sameShape, plans.ownPlans bounds W Z hZ⟩) inside pruned
-
-#print axioms PlannedBoundsAll.toPlannedBoundsWithin
-#print axioms PlannedBoundsAll.toPlannedBounds
-#print axioms plannedBounds_univ_iff
-#print axioms chartPlan_later
-#print axioms chart_cutoff_jet_eq
-#print axioms chartTestRooms_of_frame
-#print axioms ChartFramePacket.replyWithin
-#print axioms ChartPlans.exists_ownPlanRequests
-#print axioms ChartPlans.ownPlans
-#print axioms ListedLaw.appendChart
 
 end Hilbert16.CleanRoom.JointGrowth

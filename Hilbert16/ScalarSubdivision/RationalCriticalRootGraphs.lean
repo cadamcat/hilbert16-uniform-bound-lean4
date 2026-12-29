@@ -1,12 +1,4 @@
 import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.PolynomialFamilyEvaluation
-import Hilbert16.ScalarSubdivision.RealRationalJetNumerators
 import Hilbert16.ScalarSubdivision.RealRationalJetRegularity
 /-! # All real regular critical roots of finite rational coefficient families -/
 
@@ -104,32 +96,5 @@ theorem rationalCriticalRootSet_finite_fibers {n : ℕ} (C : Set (Space n))
     intro t ht
     change (realRationalJetNumerator (N v) (D v) k).eval t = 0
     simpa only [Fin.init_snoc, Fin.snoc_last] using ht.2.2.1
-
-theorem rationalCriticalRootGraphs_of_refinement (hRefine : AnalyticCellRefinement)
-    {n M q : ℕ} {C : Set (Space n)} {N D : Space n → Polynomial ℝ}
-    (hC : GloballySubanalytic C) (hN : DefinablePolynomialFamily C N)
-    (hD : DefinablePolynomialFamily C D)
-    (hdegN : ∀ v, (N v).natDegree ≤ M) (hdegD : ∀ v, (D v).natDegree ≤ q) (k : ℕ) :
-    Nonempty (FiniteAnalyticGraphs (rationalCriticalRootSet C N D k)) :=
-  finiteAnalyticGraphs_of_refinement hRefine
-    (rationalCriticalRootSet_definable hC hN hD hdegN hdegD k)
-    (rationalCriticalRootSet_finite_fibers C N D k)
-
-/-- Every real regular critical root is represented by one of finitely
-many analytic definable branches fixed before all lower-jet cutoffs.
-Source: 09-subdivision.tex:403–419,433–465. -/
-theorem rationalCriticalRootGraphs {n M q : ℕ} {C : Set (Space n)}
-    {N D : Space n → Polynomial ℝ} (hC : GloballySubanalytic C)
-    (hN : DefinablePolynomialFamily C N) (hD : DefinablePolynomialFamily C D)
-    (hdegN : ∀ v, (N v).natDegree ≤ M) (hdegD : ∀ v, (D v).natDegree ≤ q) (k : ℕ) :
-    Nonempty (FiniteAnalyticGraphs (rationalCriticalRootSet C N D k)) :=
-  rationalCriticalRootGraphs_of_refinement Hilbert16.Blueprint.Packages.analytic_cell_refinement
-    hC hN hD hdegN hdegD k
-
-#print axioms rationalCriticalRootSet_mem_iff
-#print axioms rationalCriticalRootSet_definable
-#print axioms rationalCriticalRootSet_finite_fibers
-#print axioms rationalCriticalRootGraphs_of_refinement
-#print axioms rationalCriticalRootGraphs
 
 end Hilbert16.ScalarSubdivision

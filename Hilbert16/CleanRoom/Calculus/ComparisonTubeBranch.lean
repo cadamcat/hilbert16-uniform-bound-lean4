@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.Center
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
-import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.TestSheets
 import Hilbert16.CleanRoom.Calculus.TubeRootWith
+import Hilbert16.CleanRoom.Calculus.SolvedBandJets
 /-! # The real reference of a comparison tube
 
 A tube for the wide branch gives the same contracted sheet on the cut chart,
@@ -26,7 +7,6 @@ using the germ of the cut branch as the real reference of its working trial.
 Source: `04-calculus.tex:675–687,825–925`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,7 +74,5 @@ theorem TubeRootWith.toComparison {f : Space (n + k) → Space q} {J : Space q �
     exact (real v).trans (congrArg (fun A : Space q →L[ℝ] Space q => fun l => (A v l : ℂ)) linear)
   · change reference' (T.input z) = _
     simp only [reference', if_pos rfl]
-
-#print axioms TubeRootWith.toComparison
 
 end Hilbert16.CleanRoom

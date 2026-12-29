@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.Schwarz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Forests
 /-!
 # The field is small when its fast profiles are small

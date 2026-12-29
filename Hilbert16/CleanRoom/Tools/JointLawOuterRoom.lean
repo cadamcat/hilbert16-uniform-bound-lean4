@@ -1,14 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # An ordinary room around a compact convex set
 
 The thickenings of a compact convex set holding the ordinary point form an ordinary room whose smaller part contains the
 set, and whose larger part lies in any open set containing the set, for small thickenings.
 Source: `04-calculus.tex:46–50`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -60,8 +57,5 @@ theorem exists_outerRoom {K U : Set (ComplexSpace n)} (compact : IsCompact K) (c
   change thickening (3 * (ε / 3)) K ⊆ U
   rw [show 3 * (ε / 3) = ε by ring]
   exact thick
-
-#print axioms outerRoom
-#print axioms exists_outerRoom
 
 end Hilbert16.CleanRoom.JointGrowth

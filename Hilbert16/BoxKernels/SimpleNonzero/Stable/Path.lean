@@ -1,32 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
 import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Pending.DomainGood
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Pending.ForcingActual
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ReparamIcc
-import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionRealField
-import Hilbert16.TerminalModels.ScalarKernelUniqueness
-import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableRealField
 /-!
 # Stable passages along actual paths of a root branch
 

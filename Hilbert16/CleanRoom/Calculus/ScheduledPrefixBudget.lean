@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixCollision
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRing
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRun
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Finite lists of projected exponents in the formal solution
 
 Give each depth an independent finite set of old exponents. A raw
@@ -17,7 +8,6 @@ can be chosen from its own prefix alone.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:245–306,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -79,10 +69,6 @@ theorem run {ρ : ArrayRules m q R} {v : R} {X : CoefficientArray m R} {D : Pref
   obtain ⟨F, large, paid⟩ := input.run previously ⟨E, hE, fun ν _ => x ν⟩ d (by omega)
   obtain ⟨items, use⟩ := realize large
   exact ⟨items, fun ν => paid ν _ (use ν)⟩
-
-#print axioms finite
-#print axioms realize
-#print axioms run
 
 end PrefixBudget
 

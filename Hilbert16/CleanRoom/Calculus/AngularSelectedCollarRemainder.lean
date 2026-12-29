@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
 import Hilbert16.CleanRoom.Calculus.AngularIsolationWithRemainder
 import Hilbert16.CleanRoom.Calculus.AngularSelectedEarlierTerms
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.OwningSymbols.Pending.JoinCostThreshold
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The fresh seam with selected earlier children
 
 Use the selected older collars for the same-band earlier terms.
@@ -27,7 +11,6 @@ estimate at an earlier band. Source: 03-separation.tex:959–1115,1335–1427;
 04-calculus.tex:504–534.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -133,32 +116,5 @@ theorem new_join_error_atNamedContours_of_selectedAndOther
         (hK.trans_le (le_max_left _ _)).le)
   · exact (unlisted bounds forward sign t child different ht gap budget z collar time domain).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le)
-
-/-- Pay the selected seam under a nested request refinement. -/
-theorem new_join_error_atWorkingCut_of_selectedAndOther
-    (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m) (keys : Finset ℝ)
-    (earlier : ∀ c ∈ keys, c < a) (U : ∀ c ∈ keys, WorkingChildUpgrade P c)
-    {W : PacketRequest m n k b} (S : ControlledHistoryFamily D W)
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (hrefines : (childRequestAt C P.request p ell a requestAngle requestAnglePos).Refines W)
-    {shift : ℝ} (successor : P.source.Successor shift S) (expressions : ExpressionsKept P.source.family S.family)
-    (ε δ κ earlierClock : ℝ) (δ0 : 0 < δ) (κ0 : 0 < κ)
-    (epsilon : S.geometry.epsilon p ≤ ε)
-    (hsmall : ∀ c (hc : c ∈ keys),
-      2 * ε ≤ (U c hc).epsilon ∧ 4 * (a - c) * ε ≤ (U c hc).precision)
-    (advance : ∀ c (hc : c ∈ keys), W.backstep + (U c hc).lead ≤ shift)
-    (hκ : ∀ c (hc : c ∈ keys), κ ≤ (5 / 8) * (U c hc).precision)
-    (clocks : ∀ c (hc : c ∈ keys), ClockValuesAtMost (U c hc).far earlierClock)
-    (boundsClock : ClockValuesAtMost S.bounds.threshold 0)
-    (familyClock : ClockValuesAtMost S.family.threshold 0)
-    (other : OtherCollarTerms S p ell a δ κ keys) :
-    WorkingCutNewJoinError S p ell a hp δ κ (max (max 0 0) earlierClock) := by
-  exact new_join_error_atNamedContours_of_selectedAndOther P a hp keys earlier U S requestAnglePos
-    (childRequestAtNamed_refinesExceptAngles hrefines.exceptAngles)
-    successor expressions ε δ κ earlierClock δ0 κ0 epsilon hsmall advance hκ clocks boundsClock familyClock
-    (unnamedLaterTermsVanish_of_fullChild S p ell a δ δ0 hrefines.exceptAngles) other
-
-#print axioms new_join_error_atNamedContours_of_selectedAndOther
-#print axioms new_join_error_atWorkingCut_of_selectedAndOther
 
 end Hilbert16.CleanRoom

@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FarFamily
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.InterleavedFlags
-import Hilbert16.CleanRoom.Calculus.RecedingPaths
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
+import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.RegularFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.FlagSequences.HeightDecisions
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.RecedingPaths
 /-! # Controlled families through far points after their anchors
 
 Along a subsequence, any far points with growing levels are attained by one controlled family of tuned paths a
@@ -29,7 +11,6 @@ sequence; their late members form the family. The paths stay in every fixed far 
 common threshold is ready there, for all late members.
 Source: `02-flags.tex:17–71,288–350,429–493`; `03-separation.tex:911–919,959–980`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -109,7 +90,5 @@ theorem exists_recedingFarFamily {S : FlagSequence F} (sat : Saturated S) (hm : 
   · obtain ⟨H, common, inside⟩ := controlledFamily_farFree sat B tunedB nonneg
     filter_upwards [readyB H common] with q hq u past
     exact inside q u past (hq u past)
-
-#print axioms exists_recedingFarFamily
 
 end Hilbert16.CleanRoom

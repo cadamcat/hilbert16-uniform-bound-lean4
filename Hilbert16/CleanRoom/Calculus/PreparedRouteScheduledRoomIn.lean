@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthGraph
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.Root
 /-! # Room with only the original free coordinates fixed -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -68,22 +46,6 @@ namespace Route.ScheduledPromotionReplay
 variable {E : ScheduledPreparedEndpoint source} {r : ℕ} {O : OrdinaryFlag E.F r} {w : ℕ → ℝ}
   {R : ScheduledPromotionReplay E O w} {i : Fin (E.d + 1)}
   {U : R.Calibrated} (G : U.Solution i)
-
-/-- Both products of the transverse replacement admit the inserted
-free directions in addition to the ordinary inputs. This includes
-a replacement by a free residual. No bounds on the inverse are needed
-for these domain inclusions.
-Source: `05-elimination.tex:103–135,439–477,495–506,725–729`. -/
-theorem Calibrated.Solution.rooms (uncut : E.NoCut) (ρ : ℕ → ℝ) :
-    RoomIn R.result.anchors.point ρ 0 (frozenSlice R.result.oldFree R.result.anchors.point)
-      R.result.field.core.realDomain ∧
-    RoomIn G.result.anchors.point ρ 0 (frozenSlice G.result.oldFree G.result.anchors.point)
-      G.result.field.core.realDomain :=
-  ⟨(R.history.noCut uncut).room ρ, (G.uncut (R.history.noCut uncut)).room ρ⟩
-
-#print axioms FreeRoomAt.room
-#print axioms ScheduledPreparedEndpoint.NoCut.room
-#print axioms Calibrated.Solution.rooms
 
 end Route.ScheduledPromotionReplay
 

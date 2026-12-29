@@ -1,34 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Raw
 import Hilbert16.OwningSymbols.Pending.DisplayedBoundsLoss
+import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
+import Hilbert16.OwningSymbols.Pending.DisplayedPrepareTail
 import Hilbert16.OwningSymbols.Pending.DisplayedPrepareItemFits
 import Hilbert16.OwningSymbols.Pending.DisplayedPrepareMono
-import Hilbert16.OwningSymbols.Pending.DisplayedPrepareTail
 import Hilbert16.OwningSymbols.Pending.DisplayedRawFormula
 import Hilbert16.OwningSymbols.Pending.OpenDisplayedPrepareFloor
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-!
 # Tails of the later monomials
 
@@ -96,21 +73,5 @@ theorem displayedDomainsStable (C : PacketCore Tag F n b) (γ : Space m)
   unfold displayedCoveredDomain displayedLabelRoom
   simp only [rooms]
   rfl
-
-/-- A band-`p` monomial with exponents vanishing before `p` is a tail at band `p`.
-Source: 04-calculus.tex:315–354. -/
-theorem laterMonomialTail_exists (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
-    (hp : 0 < p.val) (γ : Space m) (hγ : ∀ j : Fin m, j.val < p.val → γ j = 0) :
-    ∃ T : PacketTailCore C D p 0 (fun sign => bandMonomial C sign p γ), T.KeepsOrders := by
-  obtain ⟨scaleCoeff, scaleRep, -⟩ := monomialScaleData C γ
-  exact preparedSubtreeTail_exists C D (displayedPreparedEvaluationMap F C γ scaleCoeff scaleRep)
-    (displayedDomainsStable C γ scaleCoeff scaleRep) p hp 0 (displayedPrepare_guarded C γ scaleCoeff scaleRep)
-    (fun sign α hα hm => displayedRaw_formula_under C γ scaleCoeff scaleRep p hp sign α hα hm)
-    rfl (displayedBounds_linearLoss C γ scaleCoeff scaleRep)
-    (displayedPrepare_mono C γ scaleCoeff scaleRep)
-    (displayedPrepare_itemFits C γ scaleCoeff scaleRep p)
-    (displayedPrepare_open_floor C C.labelDomains_open C.useDomains_open
-      C.transitionDomains_open γ scaleCoeff scaleRep p)
-    (fun sign => displayedRaw_onPath C γ scaleCoeff scaleRep p hp hγ sign)
 
 end Hilbert16.OwningSymbols

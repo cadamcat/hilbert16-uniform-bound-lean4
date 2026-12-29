@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.FiniteSumCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.SumTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ZeroTailTransport
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
 /-! # Retained source factors of a literal finite coefficient sum
 
 Source: 03-separation.tex:174–205; 04-calculus.tex:245–313,403–489.

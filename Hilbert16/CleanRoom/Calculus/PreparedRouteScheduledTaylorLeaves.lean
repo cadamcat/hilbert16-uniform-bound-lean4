@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorOperand
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FlagModerate
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.MonomialBounded
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Shift
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.PrefixSupport
 /-! # The fields and powers needed to start replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -98,9 +71,6 @@ def operand : Index U used → ScheduledTaylorOperand D ν
   | .inl j => .slot D ν (L.slot j)
   | .inr γ => (ScheduledTaylorOperand.power D ν (L.power γ) (L.moderate γ γ.property)).choose
 
-theorem slot_read (i : Fin (U.d+1)) :
-    (L.operand (.inl i)).target = (D.slots (L.slot i)).value := rfl
-
 theorem power_read (γ : ↥used) :
     (L.operand (.inr γ)).target = monomialValue D.field (L.power γ) :=
   (ScheduledTaylorOperand.power D ν _ (L.moderate γ γ.property)).choose_spec.1
@@ -111,14 +81,6 @@ theorem safe (i : Index U used) : ∀ γ ∈ (L.operand i).base.Monomials,
   | inl j => exact fun γ h => (notMem_empty _ h).elim
   | inr γ => exact (ScheduledTaylorOperand.power D ν _ (L.moderate γ γ.property)).choose_spec.2
 
-#print axioms safe
-
-#print axioms slot_read
-#print axioms power_read
-
 end ScheduledTaylorLeaves
-
-#print axioms ScheduledTaylorOperand.slot
-#print axioms ScheduledTaylorOperand.power
 
 end Hilbert16.CleanRoom.Route

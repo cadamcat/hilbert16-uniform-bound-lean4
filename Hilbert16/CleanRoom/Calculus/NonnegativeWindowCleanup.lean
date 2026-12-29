@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
 import Hilbert16.CleanRoom.Calculus.PreparedNegativeRate
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Prepared cleanup with nonnegative raw children -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -49,7 +26,5 @@ theorem negativeRateBelowLastAfter_of_nonnegativeChildren
   have child := (((D.plan c.Q).truncation (p q).t (p q).ht).exact_terms a).mp ha
   have member : a ∈ C.tree.children (p q).t.sign (p q).t.band 0 := (p q).zero ▸ child.1
   exact (not_lt_of_ge (children (p q).t.sign (p q).t.band (earlier q) a member)) negative
-
-#print axioms negativeRateBelowLastAfter_of_nonnegativeChildren
 
 end Hilbert16.CleanRoom

@@ -1,9 +1,4 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Basic
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Data
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 /-!
 # Additive action step: `rateEuler_shift_eq`
 -/

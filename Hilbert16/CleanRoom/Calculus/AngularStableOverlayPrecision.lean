@@ -1,47 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NumericalEnteringCostsOfCutoff
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRawBoundsPrecision
-import Hilbert16.CleanRoom.Calculus.AngularStableDefectRate
-import Hilbert16.CleanRoom.Calculus.AngularStableSources
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.RawSafeEveryWindow
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate.ColumnControls
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.CleanRoom.Calculus.AngularRawBoundsPrecision
+import Hilbert16.CleanRoom.Calculus.AngularStableSources
 /-! # The source precision of the stable chart column estimates
 
 The stable chart plan can change its column controls without changing the
@@ -52,7 +11,6 @@ Source: 07-regular.tex:511–641; 03-separation.tex:91–112,149–204;
 04-calculus.tex:90–158,455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -171,32 +129,6 @@ theorem stable_overlayRawBounds_atLabels (X : StableChargeDescription Φ)
   exact ⟨bounds, precisionEq.trans rawPrecision, hbounds hevery, by simpa only [hthreshold] using hretained,
     fun t ht => (htrunc t ht).trans (htr t _)⟩
 
-/-- Specialize the common rate to the working labels of one request. -/
-theorem stable_overlayRawBounds_with_precision (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (R' : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧ ∀ (O : PacketRequest m n k b)
-    (hO : (stableRequestPlan X C hC A word R').working.Refines O)
-    (ι : Type) (T : ControlledPacketTests F b O ι)
-    (hT : T.Covers (stableRequestPlan X C hC A word R').comparisons)
-    (hrooms : ∀ i, ChartTestRooms (stableChartExtension A) (T.test i))
-    (seed E' : ∀ i, PacketEvaluation (stableCore X C hC A word)
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i))
-    (hE : ∀ i, ChartReevaluation (stableJet X C hC A word) (stableMap_nodes_pos A)
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i) (seed i) (E' i))
-    (window : PacketFamilyCoverage (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) seed)
-    (Hextra : RateThreshold m)
-    (_hHextra : ∀ e ∈ Hextra.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1),
-    ∃ bounds : RawPacketBounds (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) E',
-      bounds.sourcePrecision = precision ∧ bounds.EveryColumn ∧ (∀ e ∈ Hextra.comparisons, e ∈ bounds.threshold.comparisons) ∧
-      ∀ t ht, (bounds.transition t ht).truncation = sourcePrefixTruncation (stableCore X C hC A word).tree t.sign t.band t.prefixValues t.budget := by
-  obtain ⟨precision, positive, serve⟩ :=
-    stable_overlayRawBounds_atLabels X C hC A word (requestedMainLabels (stableRequestPlan X C hC A word R').working)
-  exact ⟨precision, positive, serve R' Finset.Subset.rfl⟩
-
-#print axioms stable_overlayRawBounds_atLabels
-
 /-- The differentiated stable column bounds keep both rates on the same overlay. -/
 theorem stable_overlayColumnBounds_atLabels (X : StableChargeDescription Φ)
     (C : StableCertificate K S) (hC : B.Compatible C)
@@ -276,43 +208,5 @@ theorem stable_overlayColumnBounds_atLabels (X : StableChargeDescription Φ)
   exact ⟨bounds, sourceEq.trans rawPrecision, joinEq, ⟨numericalChartFrameEnteringCosts_of_cutoff T' bounds hcut, hscale hready⟩,
     hcut, hsafe hevery, fun t ht => (transitionTrunc t ht).trans (rawTrunc t ht),
     fun l sign j t ht matchAt => backgroundTrunc l sign j t ht matchAt⟩
-
-/-- Specialize the common rate to the working labels of one request. -/
-theorem stable_overlayColumnBounds_with_precision (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (R' : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧ ∀ (O : PacketRequest m n k b)
-    (hO : (stableRequestPlan X C hC A word R').working.Refines O)
-    (ι : Type) (T : ControlledPacketTests F b O ι)
-    (hT : T.Covers (stableRequestPlan X C hC A word R').comparisons)
-    (hrooms : ∀ i, ChartTestRooms (stableChartExtension A) (T.test i))
-    (seed E' : ∀ i, PacketEvaluation (stableCore X C hC A word)
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i))
-    (hE : ∀ i, ChartReevaluation (stableJet X C hC A word) (stableMap_nodes_pos A)
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i) (seed i) (E' i))
-    (window : PacketFamilyCoverage (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) seed)
-    (hdom : ∀ i sign α z, z ∈ (E' i).domain sign α →
-      ∃ (sign' : Bool) (j : Fin m), j.val ≤ α.1.val ∧
-        z ∈ ((T.test i).geometry.room sign' j).domain),
-    ∃ bounds : DifferentiatedPacketBounds
-        (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) E',
-      bounds.sourcePrecision = precision ∧ bounds.joinPrecision = 1 ∧
-      NumericalChartFrameCrossControl (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) bounds ∧
-      (∀ s : PacketSourceIndex bounds.toUniformPacketBounds,
-        s.term.mechanism.joinIndex = none) ∧
-      (∀ i u, (T.test i).path.start < u → bounds.threshold.Ready (T.test i).path u →
-        SafeColumn (E' i) bounds.threshold bounds.constant u) ∧
-      (∀ t ht, (bounds.transition t ht).truncation = sourcePrefixTruncation (stableCore X C hC A word).tree t.sign t.band t.prefixValues t.budget) ∧
-      ∀ l sign j t ht matchAt, (bounds.background_transition l sign j t ht matchAt).truncation =
-        sourcePrefixTruncation ((stableCore X C hC A word).backgroundAtlas l).tree sign j 0 t.budget := by
-  obtain ⟨precision, positive, serve⟩ :=
-    stable_overlayColumnBounds_atLabels X C hC A word (requestedMainLabels (stableRequestPlan X C hC A word R').working)
-  exact ⟨precision, positive, serve R' Finset.Subset.rfl⟩
-
-#print axioms stable_overlayColumnBounds_atLabels
-
-#print axioms stable_overlayRawBounds_with_precision
-#print axioms stable_overlayColumnBounds_with_precision
 
 end Hilbert16.OneRateLayers

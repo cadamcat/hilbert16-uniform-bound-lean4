@@ -1,11 +1,5 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
 import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-!
 # Arguments, domain and path of the complex residual additive passage
 

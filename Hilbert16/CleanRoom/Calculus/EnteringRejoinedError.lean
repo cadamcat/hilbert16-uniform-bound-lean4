@@ -7,7 +7,6 @@ factor from moving outward on the same determination. Enlarging the
 vanishing modulus makes this reserve available throughout the old rooms.
 Source: `02-flags.tex:581–619,636–697`; `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -43,7 +42,5 @@ def AngularGeometry.withLargerError (G : AngularGeometry P) (error : VanishingMo
       (mul_le_mul_of_nonneg_right (bound z.re) (div_nonneg (Real.exp_pos _).le (rate hz.1).le))
     exceptional_speed_bound := fun sign j hj z hz => (G.exceptional_speed_bound sign j hj z hz).trans
       (add_le_add le_rfl (mul_le_mul_of_nonneg_right (bound z.re) (scale_re_pos_on_band G le_rfl hz).le)) }
-
-#print axioms AngularGeometry.withLargerError
 
 end Hilbert16.CleanRoom

@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ArgsAdmit
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.L2Admit
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2Sign
 import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.TerminalAnnuli.L2Sign
 /-!
 # Admission of nearby actual passages in the bounded-slope regime
 
@@ -93,7 +84,5 @@ theorem l2_args_mem_domain (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P �
     linarith
   exact argsFrom_mem_domain D M ord A0 χ θL vL θR hL hκ'D hA0 hslope
     hleft hright hE hH hη
-
-#print axioms l2_args_mem_domain
 
 end Hilbert16.TerminalAnnuli

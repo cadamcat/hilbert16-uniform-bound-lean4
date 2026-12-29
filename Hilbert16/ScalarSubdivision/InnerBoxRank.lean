@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
 import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.PreparedInnerRationalDisks
 import Hilbert16.ScalarSubdivision.PreparedInnerSlopeBoxes
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
+import Hilbert16.ScalarSubdivision.PreparedInnerRationalDisks
 /-! # Strict rank decrease for the actual inner box alternatives -/
 
 noncomputable section
@@ -106,10 +94,5 @@ theorem ScalarBoxState.exists_inner_rank_child_of_alternative (s : ScalarBoxStat
     have := s.order_le
     omega
   exact exists_rank_child_of_inner_alternative s hn horder hs R_child F D_child hdef_core hM hcase
-
-#print axioms exists_rank_child_of_order_drop
-#print axioms exists_rank_child_of_inner_alternative
-#print axioms ScalarBoxState.exists_inner_rank_child_of_order_drop
-#print axioms ScalarBoxState.exists_inner_rank_child_of_alternative
 
 end Hilbert16.ScalarSubdivision

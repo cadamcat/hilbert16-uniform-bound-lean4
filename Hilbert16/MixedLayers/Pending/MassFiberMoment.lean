@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.Weighted.Pending.GeometricMoments
 noncomputable section
 
 namespace Hilbert16.MixedLayers

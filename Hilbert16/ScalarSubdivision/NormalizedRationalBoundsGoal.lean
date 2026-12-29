@@ -1,6 +1,5 @@
 import Hilbert16.ScalarSubdivision.ComplexProductBounds
 import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
-import Hilbert16.ScalarSubdivision.ReciprocalCorrections
 /-! # Bounded normalized rational coefficient families -/
 
 noncomputable section

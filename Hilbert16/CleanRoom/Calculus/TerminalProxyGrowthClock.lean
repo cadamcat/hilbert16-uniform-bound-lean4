@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyGrowth
+import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
 /-! # Growth of the chosen holomorphic proxy
 
 The outer raw growth and safe columns give growth on the analytic
@@ -23,7 +7,6 @@ proxy, with a threshold that keeps the original clock allowance.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -276,9 +259,5 @@ theorem exists_coupled_proxy_growth_clockWithin (G : CoupledFamily A E p ell)
   obtain ⟨far, Cs, hCs, sideClock, side⟩ := exists_coupled_proxy_side_growth_clockWithin G Q B raw hp
     proxyClock rawClock
   exact coupledProxyGrowth_of_raw_clockWithin Q B raw hp far proxyClock sideClock rawClock hCs side
-
-#print axioms exists_coupled_proxy_side_growth_clockWithin
-#print axioms coupledProxyGrowth_of_raw_clockWithin
-#print axioms exists_coupled_proxy_growth_clockWithin
 
 end Hilbert16.CleanRoom

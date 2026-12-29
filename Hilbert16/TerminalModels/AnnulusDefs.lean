@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnnulusFramed
 import Hilbert16.TerminalModels.AnnulusSmallPart
 /-! # Basic quantities of a monomial annulus

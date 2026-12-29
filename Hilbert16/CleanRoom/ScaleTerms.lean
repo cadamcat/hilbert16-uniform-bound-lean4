@@ -1,33 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BandTerms
-import Hilbert16.CleanRoom.DerivativeTerms
 import Hilbert16.CleanRoom.ExponentialTerms
 import Hilbert16.CleanRoom.MonomialTerms
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.SeriesTerms
-import Hilbert16.CleanRoom.TailTerms
-import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
 /-! # The retained scale as a product of two determined tails -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -87,8 +62,5 @@ theorem SeriesTerms.scale_series (C : PacketCore T F n b) (D : PacketData C)
   SeriesTerms.later (i := i) (hi := hi)
     (CoefficientTerms.scale C D (nextBand i hi) l (Nat.succ_pos _)
       (Nat.succ_le_succ (Fin.le_iff_val_le_val.mp hl)) hd)
-
-#print axioms CoefficientTerms.scale
-#print axioms SeriesTerms.scale_series
 
 end Hilbert16.CleanRoom.Calculation

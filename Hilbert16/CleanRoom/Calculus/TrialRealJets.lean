@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedNonadjacentGapBounds
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 import Hilbert16.CleanRoom.Calculus.TrialRealColumn
-import Hilbert16.PackageProofs.PathEstimates.Construction.AffineSum
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxAffine
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealClasses
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealPaths
 /-! # The real jets of the reference with a new background
 
 The free logarithms and their gaps keep their finite real jets. The rows of the dependent nodes
@@ -18,7 +8,6 @@ exponent for all paths and backgrounds.
 Source: `02-flags.tex:366–387,409–505`; `04-calculus.tex:46–57`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -261,7 +250,5 @@ theorem trialReference_jets (F : FlagSignature m k) {K M : ℝ} (hK : 1 ≤ K) (
     funext t; ring
   rw [split, iteratedDeriv_fun_add (((sm P i).sub (sm P l)).contDiffAt r u) (((sm P l).sub (sm P j)).contDiffAt r u)]
   exact abs_add_le _ _
-
-#print axioms trialReference_jets
 
 end Hilbert16.CleanRoom

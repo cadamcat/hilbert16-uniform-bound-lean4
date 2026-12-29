@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.LocalElimination.Source.NormalizedGraphChamber
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRealChart
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.NormalizedChambers
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.OrdinaryAtomRooms
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.OrdinaryLimits
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.RealChartRestriction
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # One independent room for all normalized arguments and chambers -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences Hilbert16.LocalElimination
@@ -154,75 +136,5 @@ theorem normalized_graph_common_argument_room_with_forwardFreeSet
   commonArgumentRoomWith N D E C hhit
     (ForwardFreeSet E.signature E.flag.ordinaryLimit)
     (normalizedGraph_maximalChamber_with_forwardFreeSet N D E C full hdependent hlogs hhit)
-
-/-- Read the restricted chart's selected room law on a core. -/
-theorem normalized_graph_common_argument_room_with_forward
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    (N : NormalizedTerminalAtomicGraph G sequence)
-    (D : LinearFlagReduction (terminalGraphSequence N.graph)) (E : RetainingExtension D.flag)
-    (C : RealFlagCoordinates E.signature E.ordinaryCount E.flag.ordinaryLimit)
-    (hdependent : ∀ i, E.oldNode i ∉ range E.signature.freeNode)
-    (hlogs : ∀ i j, E.signature.coefficient (E.oldNode i) j ≠ 0 →
-      j ∉ range E.signature.freeNode)
-    (full : C.freeDomain = positiveFreeDomain E.freeCount)
-    (hhit : ∀ q, retainedAffineMap D E C (C.reference q) =
-      terminalGraphSequence N.graph (D.subsequence (E.subsequence q))) :
-    ∃ (σ : ℕ → ℕ) (hσ : StrictMono σ),
-      ∃ C' : RealFlagCoordinates E.signature E.ordinaryCount E.flag.ordinaryLimit,
-        C'.domain ⊆ C.domain ∧ C'.scale = C.scale ∧ C'.background = C.background ∧
-        C'.flag = C.flag.reindex σ hσ ∧
-        (∀ q, C'.reference q = C.reference (σ q)) ∧
-        (∀ q, retainedAffineMap D E C' (C'.reference q) =
-          terminalGraphSequence N.graph (D.subsequence (E.subsequence (σ q)))) ∧
-        (∀ j, CallOrdinaryArguments D E C' (N.calls j) C'.ordinaryDomain) ∧
-        (∀ i, AtomOrdinaryArguments D E C' (N.presentation.atom i) C'.ordinaryDomain) ∧
-        (∀ x ∈ C'.domain, ∀ j, ∀ i : Fin (callChamberCount (N.calls j)),
-            callChamberLower (N.calls j) i <
-              callChamberLinear (N.calls j) i (retainedAffineMap D E C' x)) ∧
-        ∀ {Tag : Type} (K : PacketCore Tag E.signature E.ordinaryCount E.flag.ordinaryLimit),
-          K.freeDomain = C'.freeDomain → RootForwardFreeRoom K := by
-  obtain ⟨σ, hσ, C', domain, scale, background, flag, reference, hit, calls, atoms, chambers, forward⟩ :=
-    normalized_graph_common_argument_room_with_forwardFreeSet N D E C hdependent hlogs full hhit
-  refine ⟨σ, hσ, C', domain, scale, background, flag, reference, hit, calls, atoms, chambers, ?_⟩
-  intro Tag K room
-  change ForwardFreeSet _ _ K.freeDomain
-  rwa [room]
-
-/-- A tail restriction of the same saturated chart admits all actual finite
-argument balls and clock chambers throughout its independent product domain.
-The scale and background functions, argument factors and reference hits are
-retained together. Source: 02-flags.tex:197–259; 11-counting.tex:838–871. -/
-theorem normalized_graph_common_argument_room
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    (N : NormalizedTerminalAtomicGraph G sequence)
-    (D : LinearFlagReduction (terminalGraphSequence N.graph)) (E : RetainingExtension D.flag)
-    (C : RealFlagCoordinates E.signature E.ordinaryCount E.flag.ordinaryLimit)
-    (hdependent : ∀ i, E.oldNode i ∉ range E.signature.freeNode)
-    (hlogs : ∀ i j, E.signature.coefficient (E.oldNode i) j ≠ 0 →
-      j ∉ range E.signature.freeNode)
-    (hhit : ∀ q, retainedAffineMap D E C (C.reference q) =
-      terminalGraphSequence N.graph (D.subsequence (E.subsequence q))) :
-    ∃ (σ : ℕ → ℕ) (hσ : StrictMono σ),
-      ∃ C' : RealFlagCoordinates E.signature E.ordinaryCount E.flag.ordinaryLimit,
-        C'.domain ⊆ C.domain ∧ C'.scale = C.scale ∧ C'.background = C.background ∧
-        C'.flag = C.flag.reindex σ hσ ∧
-        (∀ q, C'.reference q = C.reference (σ q)) ∧
-        (∀ q, retainedAffineMap D E C' (C'.reference q) =
-          terminalGraphSequence N.graph (D.subsequence (E.subsequence (σ q)))) ∧
-        (∀ j, CallOrdinaryArguments D E C' (N.calls j) C'.ordinaryDomain) ∧
-        (∀ i, AtomOrdinaryArguments D E C' (N.presentation.atom i) C'.ordinaryDomain) ∧
-        ∀ x ∈ C'.domain, ∀ j, ∀ i : Fin (callChamberCount (N.calls j)),
-          callChamberLower (N.calls j) i <
-            callChamberLinear (N.calls j) i (retainedAffineMap D E C' x) := by
-  obtain ⟨σ, hσ, C', hdomain, hscale, hbg, hflag, href, hhit', hcalls, hatoms, hchambers, _⟩ :=
-    commonArgumentRoomWith N D E C hhit (fun _ => True) fun O hopen hb => by
-      obtain ⟨r, hpos, hinside, U, hUopen, hUsub, hcovered, hchambers⟩ :=
-        normalized_graph_clock_chamber_room N D E C hdependent hlogs hhit O hopen hb
-      exact ⟨r, hpos, hinside, U, hUopen, hUsub, hcovered, hchambers, trivial⟩
-  exact ⟨σ, hσ, C', hdomain, hscale, hbg, hflag, href, hhit', hcalls, hatoms, hchambers⟩
-
-#print axioms normalized_graph_common_argument_room_with_forwardFreeSet
 
 end Hilbert16.RawPackets

@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.Pending.CompositionCongrStrict
 import Hilbert16.MixedLayers.Pending.FastTriangularFix
+import Hilbert16.MixedLayers.Pending.CompositionCongrStrict
 /-!
 # The output graph solves its triangular equation
 -/

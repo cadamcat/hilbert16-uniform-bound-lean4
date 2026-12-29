@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ParentAndChildrenJets
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalDeepCompactRoom
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalSeriesSmooth
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalTermOrdinary
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Retest.FormalArray
 /-! # Terminal base terms have bounded ordinary coefficient jets -/
 
 noncomputable section

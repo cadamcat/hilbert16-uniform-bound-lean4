@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinaryQuotientBound
 import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.StrictSegment
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.CleanRoom.TrackingChange
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.LocalElimination.TestLaws
 /-! # The prepared ordinary Taylor bound before restricting the variations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -168,7 +155,5 @@ theorem prepared_ordinary_taylor_bound_tracks (law : ComplexDatumLaw Q.core)
     (fun q _ hq t ht => qBound q hq t ht)
     (GLip.trans (mul_le_mul_of_nonneg_left err hK.le))
     (FLip.trans (mul_le_mul_of_nonneg_left err hK.le))
-
-#print axioms prepared_ordinary_taylor_bound_tracks
 
 end Hilbert16.CleanRoom.Route

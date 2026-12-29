@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteReverseReplayAccuracy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.EliminationCharts.TaylorErrors
 /-! # Differentiated Taylor comparison with the current width -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -77,8 +55,5 @@ theorem NoCut.taylor_accuracy (uncut : D.NoCut)
   obtain ⟨a, holds⟩ := (compare (z ∘ t) (s ∘ t) ρ (current.tracks (hs.comp ht))
     ((inputs.comp ht.tendsto_atTop).eventually uncut.source_inside) (Eventually.of_forall size)).exists
   exact (bad a).1 (fun _ => holds)
-
-#print axioms NearSamples.tracks
-#print axioms NoCut.taylor_accuracy
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

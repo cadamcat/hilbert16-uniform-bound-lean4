@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LGGraph
 import Hilbert16.TerminalAnnuli.LGLetter
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
 /-!
 # Expressions not reading the explicit tie blocks, over a general letter base
 
@@ -31,12 +26,6 @@ theorem lgP_ne_B (s : Fin p) (q : Fin nb) : lgP L0 i j p nb na s ≠ lgB L0 i j 
 
 theorem lgP_ne_S2 (s : Fin p) (q : Fin (na + 1)) : lgP L0 i j p nb na s ≠ lgS2 L0 i j p nb na q := by
   intro h; have := congrArg Fin.val h; simp [lgP, lgS2] at this; omega
-
-theorem lgE_ne_B (s : Fin 4) (q : Fin nb) : lgE L0 i j p nb na s ≠ lgB L0 i j p nb na q := by
-  intro h; have := congrArg Fin.val h; simp [lgE, lgB] at this; omega
-
-theorem lgE_ne_S2 (s : Fin 4) (q : Fin (na + 1)) : lgE L0 i j p nb na s ≠ lgS2 L0 i j p nb na q := by
-  intro h; have := congrArg Fin.val h; simp [lgE, lgS2] at this; omega
 
 theorem lgTieI_ne_B (t : Fin 4) (q : Fin nb) : lgTieI L0 i j p nb na t ≠ lgB L0 i j p nb na q := by
   intro h; have := congrArg Fin.val h; simp [lgTieI, lgB] at this; omega
@@ -126,7 +115,5 @@ theorem lg_eval_s2_irrel (E : TerminalExpression Qc)
     apply lgPt_off_s2
     intro q hq
     exact ht (Finset.mem_image.mpr ⟨q, Finset.mem_univ _, hq.symm⟩)
-
-#print axioms lg_eval_blocks_irrel
 
 end Hilbert16.TerminalAnnuli

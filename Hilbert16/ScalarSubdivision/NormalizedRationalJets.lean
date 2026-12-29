@@ -1,10 +1,4 @@
 import Hilbert16.ScalarSubdivision.CompactRationalJets
-import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
-import Hilbert16.ScalarSubdivision.NormalizedCoefficientCompactness
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
-import Hilbert16.ScalarSubdivision.RationalJetContinuity
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
 /-! # Uniform jets for arbitrary normalized real rational numerators -/
 
 noncomputable section
@@ -33,7 +27,5 @@ theorem normalized_real_rational_jet_lower_bound (hformula : RationalJetFormulaS
     rw [finiteCoefficientPolynomial_reconstruct P hdegree]
   have h := hbound x hx
   simpa only [hP, Polynomial.eval_map] using h
-
-#print axioms normalized_real_rational_jet_lower_bound
 
 end Hilbert16.ScalarSubdivision

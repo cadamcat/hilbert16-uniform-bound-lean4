@@ -1,35 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenLayerPathZero
-import Hilbert16.TerminalAnnuli.GenLayerSubarc
-import Hilbert16.TerminalAnnuli.GenMixedSubarc
-import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
+import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
+import Hilbert16.TerminalAnnuli.ArgsFrom
+import Hilbert16.TerminalAnnuli.GenLayerPathZero
 import Hilbert16.TerminalAnnuli.ShortLetter
+import Hilbert16.TerminalAnnuli.GenMixedSubarc
 /-!
 # Short mixed letters over generalized atlases
 
@@ -285,9 +261,5 @@ theorem gen_mixed_short_subarc
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, hw0, smul_zero,
     sub_zero, ContinuousLinearMap.zero_apply] at hval
   exact hwne hval
-
-#print axioms gMxPresentation
-#print axioms gMx_zero_on_path
-#print axioms gen_mixed_short_subarc
 
 end Hilbert16.TerminalAnnuli

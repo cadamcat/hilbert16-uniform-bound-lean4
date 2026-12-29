@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.FirstBandDepth
-import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.OrdinaryStripDrift
 import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.FirstBandDepth
+import Hilbert16.CleanRoom.Calculus.OrdinaryStripDrift
 /-! # A tube of the first band of a provisional test
 
 The first room of a provisional test reaches below the real ray to a quarter of the good height of its wider geometry,
@@ -27,7 +12,6 @@ so it drifts linearly. Hence every point above a far column within these heights
 strip and within the depth of the real input up to the drift lies in the first band of both signs.
 Source: `02-flags.tex:581–634`; `03-separation.tex:276–277`; `04-calculus.tex:46–52,675–687,905–922`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,9 +31,6 @@ theorem exists_ordinaryBound {b : Space n} (O : OrdinaryRoom n b) : ∃ B : ℝ,
 
 /-- A bound of the norms on the larger ordinary box of a request. -/
 def ordinaryBound {b : Space n} (O : OrdinaryRoom n b) : ℝ := Classical.choose (exists_ordinaryBound O)
-
-theorem ordinaryBound_nonneg {b : Space n} (O : OrdinaryRoom n b) : 0 ≤ ordinaryBound O :=
-  (Classical.choose_spec (exists_ordinaryBound O)).1
 
 theorem norm_le_ordinaryBound {b : Space n} (O : OrdinaryRoom n b) : ∀ y ∈ O.larger, ‖y‖ ≤ ordinaryBound O :=
   (Classical.choose_spec (exists_ordinaryBound O)).2
@@ -110,29 +91,6 @@ namespace SheetGraph
 variable {P : OrdinaryImplicitProblem Tag F n q b u} {S : RealSquarePacketSystem P} {W : WideChart S.context}
   {X : WideSquare S W} {L : OrdinaryImplicitLimit P} {weight : ℝ} (G : SheetGraph X L weight)
 
-/-- A point above a far column of a provisional test on a strip with bounded values, within the first rooms of both
-signs, a quarter of the width and the depth of its real input up to the drift, lies in the first band of both signs.
-Source: `03-separation.tex:276–277`; `04-calculus.tex:46–52,675–687,905–922`. -/
-theorem firstBandRoom_of_provisional
-    (Pm : ProvisionalMember c R old rules O g smooth N e M p₂ p₁ thin error lower time)
-    {width B : ℝ} (w0 : 0 < width) (strip : O.domain = interpolationStrip width)
-    (bounded : ∀ z ∈ interpolationStrip width, ‖O.value z‖ ≤ B) {t v : ℝ} (late : Pm.wide.commonStart < t)
-    (narrowV : |v| ≤ width / 4)
-    (rooms : ∀ sign, |v| < min ((Pm.wide.room sign S.context.firstBand).good t / 4)
-      (1 / max ((curvePath old rules g smooth).rate S.context.firstBand t) (1 / Pm.wide.constant)))
-    (deep : |v| < G.firstBandDepth Pm.test.path.freeLog t (packetRealSourcePath Pm.test t) / max 1 (2 * B / width)) :
-    (t : ℂ) + Complex.I * (v : ℂ) ∈ G.firstBandRoom Pm.test := by
-  have drift := OrdinaryTest.drift_of_strip O w0 strip bounded t v narrowV
-  refine G.firstBandRoom_of_depth Pm.test (le_max_left _ _) ?_ ?_ (fun sign => ?_) deep
-  · rw [Pm.test_ordinary]
-    exact drift.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (abs_nonneg _))
-  · rw [Pm.test_ordinary, strip]
-    show |((t : ℂ) + Complex.I * (v : ℂ)).im| < width
-    have : ((t : ℂ) + Complex.I * (v : ℂ)).im = v := by simp
-    rw [this]
-    linarith
-  · exact Pm.first_room sign S.context.firstBand_zero late (rooms sign)
-
 /-- A point above a far column of a provisional test, within the first rooms of both signs, a quarter of the thin strip
 of its ordinary test and the depth of its real input up to the drift on that strip, lies in the first band of both
 signs. Source: `03-separation.tex:276–277`; `04-calculus.tex:46–52,675–687,905–922`. -/
@@ -165,11 +123,5 @@ theorem firstBandRoom_of_member
     linarith
 
 end SheetGraph
-
-#print axioms ProvisionalMember.first_room
-#print axioms SheetGraph.firstBandRoom_of_provisional
-#print axioms SheetGraph.firstBandRoom_of_member
-#print axioms ProvisionalMember.thin_pos
-#print axioms norm_le_ordinaryBound
 
 end Hilbert16.CleanRoom

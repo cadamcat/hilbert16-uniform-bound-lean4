@@ -1,28 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.CleanRoom.Calculus.OldDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.Retest.PrefixSupport
 /-! # The transitions of the old list pay the demands
 
 An old transition is estimated with a truncation of the tree of its source. The terms which are read are those whose
@@ -31,7 +12,6 @@ scalar, where the negative terms are deleted. In any representatives of the old 
 inner sheet, the estimate of the read terms pays the demand of the transition.
 Source: `04-calculus.tex:95–109,280–306,356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -222,54 +202,5 @@ theorem representative_remainder (g : GraphNode G sign j) (s : Source m q) (α :
   refine congrArg₂ (· - ·) e0.symm (Finset.sum_congr rfl fun a _ => ?_)
   rw [child_label, e2]
   exact congrArg (_ * ·) (e1 a).symm
-
-variable (symbols A) in
-/-- For every old transition there are finitely many labels of the next depth, and then finitely many demands on the sheets, the
-rate and the raw functions at these labels and one distance, such that the estimate of its read terms, in any representatives at
-the inner sheet, pays the demands of the node for this transition. Source: `04-calculus.tex:95–109,280–306,494–537`. -/
-theorem transition_payment {gain : ℝ} (c : ℝ) (gain0 : 0 < gain) {s : Source m q} (hs : Source.At (j.val + 1) s)
-    (α : Space j.castSucc.val) (B : ℝ) : ∃ t : Finset (OldItem m q), ∀ {M : ℝ}, M < B → ∀ (N : ℕ) (K : ℝ),
-    ∃ (D : Finset (Demand m n k q)) (far : ℝ), (∀ d ∈ D, d.Primitive ∧ d.Within t) ∧ ∀ g : GraphNode G sign j, g.Solves symbols A →
-      (∀ d ∈ D, (g.toNode symbols A).Meets clean gain c d) → far ≤ (g.toNode symbols A).scale →
-      ∀ (T : PrefixTruncation (sourceAtlas symbols A s).tree sign j α B), (∀ a ∈ T.terms, a < max 0 B + 1) →
-        ∀ (parent : RepresentativeAt ((sourceAtlas symbols A s).raw sign ⟨j.castSucc, α⟩) (G.erase g.lift)
-            ((g.toNode symbols A).inner g.point))
-          (child : ∀ a : readTerms clean s α T.terms, RepresentativeAt ((sourceAtlas symbols A s).raw sign (PacketLabel.child j α a.val))
-            (G.erase g.nextLift) ((g.toNode symbols A).inner g.point))
-          (log : RepresentativeAt (S.context.logarithm sign j j) (G.erase g.lift) ((g.toNode symbols A).inner g.point)),
-        (∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ N →
-          ‖complexIndependentJet w (fun y => ((sourceAtlas symbols A s).raw sign ⟨j.castSucc, α⟩).value parent.representative y -
-            ∑ a : readTerms clean s α T.terms,
-              Complex.exp (-(a.val : ℂ) * Complex.exp ((S.context.logarithm sign j j).value log.representative y)) *
-                ((sourceAtlas symbols A s).raw sign (PacketLabel.child j α a.val)).value (child a).representative y)
-            ((g.toNode symbols A).inner g.point)‖ ≤ K * Real.exp (-B * (g.toNode symbols A).scale)) →
-        ∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ N →
-          (g.toNode symbols A).Meets clean gain c (.transition s (ofPrefix j.castSucc α) B w M) := by
-  classical
-  obtain ⟨t, _, stage⟩ := truncation_demands symbols A clean c gain0 hs (ofPrefix j.castSucc α) B (max 0 B + 1)
-  refine ⟨t, fun {M} lt N K => ?_⟩
-  obtain ⟨D, primitive, hD⟩ := stage (M := M) (M' := (M + B) / 2) (by linarith) (by linarith) N
-  obtain ⟨far, hfar⟩ := exists_far K (M := (M + B) / 2) (B := B) (by linarith)
-  refine ⟨D, far, primitive, fun g solves meets distance T small parent child log bound w hw _ _ reached => ?_⟩
-  refine hD (g.toNode symbols A) solves.exact meets _ (read_between clean reached T small _) (fun w hw => ?_) w hw
-  have near := representative_remainder (symbols := symbols) (A := A) g s α (readTerms clean s α T.terms) parent child log rfl
-  refine ⟨?_, ?_⟩
-  · refine ContDiffAt.congr_of_eventuallyEq ?_ near.symm
-    refine ContDiffAt.sub ?_ (ContDiffAt.sum fun a _ => ContDiffAt.mul ?_ ?_)
-    · exact (((sourceAtlas symbols A s).raw sign ⟨j.castSucc, α⟩).smooth _).contDiffAt
-        ((((sourceAtlas symbols A s).raw sign ⟨j.castSucc, α⟩).domain_open _).mem_nhds parent.contains)
-    · refine SmoothAt.cexp (contDiffAt_const.mul (SmoothAt.cexp ?_))
-      exact ((S.context.logarithm sign j j).smooth _).contDiffAt (((S.context.logarithm sign j j).domain_open _).mem_nhds log.contains)
-    · exact (((sourceAtlas symbols A s).raw sign (PacketLabel.child j α a.val)).smooth _).contDiffAt
-        ((((sourceAtlas symbols A s).raw sign (PacketLabel.child j α a.val)).domain_open _).mem_nhds (child a).contains)
-  · have := (bound w hw).trans (hfar _ distance)
-    rw [(jet_germ w near).eq_of_nhds] at this
-    exact this
-
-#print axioms read_between
-#print axioms readTerms_nonzero
-#print axioms readTerms_zero
-#print axioms representative_remainder
-#print axioms transition_payment
 
 end Hilbert16.CleanRoom.Series

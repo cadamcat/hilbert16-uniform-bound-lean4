@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Pending.ProfileNorm
 /-!
 # The kernel field of a mixed certificate in complex form

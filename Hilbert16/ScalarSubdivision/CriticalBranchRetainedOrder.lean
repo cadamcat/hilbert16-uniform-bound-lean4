@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerBounds
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerData
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalBranchRemainders
-import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
 import Hilbert16.ScalarSubdivision.MonicTopJets
-import Hilbert16.ScalarSubdivision.ScaledTaylorRemainders
 /-! # Retained-order inner jets and absolute slope bounds -/
 
 noncomputable section
@@ -20,13 +10,6 @@ open Set Hilbert16.Blueprint
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
   {B : UniformBoxForm P} {n : ℕ} {θ : ℝ}
-
-theorem leading_scale_le_of_slope_lower {L γ α Γ : ℝ}
-    (hL : L ≠ 0) (hα : 0 < α) (hslope : α ≤ |γ / L|) (hγ : |γ| ≤ Γ) :
-    |L| ≤ Γ / α := by
-  rw [abs_div] at hslope
-  have h := (le_div_iff₀ (abs_pos.mpr hL)).mp hslope
-  exact (le_div_iff₀ hα).mpr (by nlinarith)
 
 namespace RegularCriticalBranch
 
@@ -86,8 +69,5 @@ theorem retained_order_inner_bounds (C : RegularCriticalBranch P B n θ) (hn : 0
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hmargin (abs_nonneg (C.innerLeading q h s))
 
 end RegularCriticalBranch
-
-#print axioms leading_scale_le_of_slope_lower
-#print axioms RegularCriticalBranch.retained_order_inner_bounds
 
 end Hilbert16.ScalarSubdivision

@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
 import Hilbert16.ChartRoomContinuation.InitialPhaseLevelsAtCut
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The phase bracket at the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -126,9 +117,5 @@ theorem initialSetup_cut_contours_ordered
   have strict := initialSetup_intermediate_levels_at_cut T j
   rw [← loTarget, ← hiTarget, eq] at strict
   exact (lt_irrefl _ strict)
-
-#print axioms initialSetup_intermediate_levels_at_cut
-#print axioms initialSetup_cut_slit
-#print axioms initialSetup_cut_contours_ordered
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

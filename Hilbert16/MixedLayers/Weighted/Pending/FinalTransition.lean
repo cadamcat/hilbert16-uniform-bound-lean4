@@ -1,38 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransitionShared
-import Hilbert16.MixedLayers.Weighted.Pending.ExtractTransitionRooms
 import Hilbert16.MixedLayers.Weighted.Pending.FarBins
+import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Positive
 import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Negative
 import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Outside
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Positive
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.RawParent
-import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
-import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Pending.TerminalCoefficient
-import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightPartition
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.TransitionDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.LogAbsorb
 /-!
 # Transitions on the bands without bins
 -/

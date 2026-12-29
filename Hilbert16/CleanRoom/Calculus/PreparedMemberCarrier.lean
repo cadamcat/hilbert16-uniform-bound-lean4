@@ -1,26 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.PreparedSheetSelectionReserve
-import Hilbert16.CleanRoom.Calculus.RoomFamily
+import Hilbert16.CleanRoom.Calculus.TestSheets
+import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
+import Hilbert16.CleanRoom.Calculus.PreparedSheetService
+import Hilbert16.CleanRoom.Calculus.PreparedSquareSheetTrialsReserve
 import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.BranchLimit
 /-! # The carried family at a prepared solved answer
 
 The restricted slot carries the wide real backgrounds at each of
@@ -28,7 +14,6 @@ its real parameters. Its test families can therefore be used in the
 wide sheet room with the same free paths, Taylor data and power.
 Source: `04-calculus.tex:42–77,675–687,795–855`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -76,8 +61,5 @@ theorem exists_preparedMemberRoomBox {U : Set (Space n)} (opened : IsOpen U) (in
     have inside := fit hx
     change real (Blueprint.complexify x) ∈ U ∩ G.box at inside
     simpa [real, Blueprint.complexify, SheetGraph.wideSheetRoom] using inside
-
-#print axioms preparedMemberFamily_of_roomSlot
-#print axioms exists_preparedMemberRoomBox
 
 end Hilbert16.CleanRoom.Series

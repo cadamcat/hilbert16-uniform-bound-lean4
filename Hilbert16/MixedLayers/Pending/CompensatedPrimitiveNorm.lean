@@ -1,6 +1,4 @@
 import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.SnormCMul
 noncomputable section
 

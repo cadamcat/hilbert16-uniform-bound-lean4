@@ -1,5 +1,4 @@
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Derivatives of augmented equation maps
@@ -137,7 +136,3 @@ theorem augmented_derivative_bijective_iff {r n : ℕ}
   exact hprod
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.bijective_triangular_iff
-#print axioms Hilbert16.ProjectionCount.product_augmented_derivative_bijective_iff
-#print axioms Hilbert16.ProjectionCount.augmented_derivative_bijective_iff

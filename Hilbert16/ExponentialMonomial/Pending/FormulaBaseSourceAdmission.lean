@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.FormulaBaseSources
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
 import Hilbert16.ExponentialMonomial.Pending.ExponentialSourceFormSpec
-import Hilbert16.ExponentialMonomial.SourceJetForms
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Finite source terms are admitted by the original base request -/
 
 noncomputable section

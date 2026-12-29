@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 namespace Hilbert16.Blueprint
 
 /-- Extract the one positive radius from room. For each supplied realized

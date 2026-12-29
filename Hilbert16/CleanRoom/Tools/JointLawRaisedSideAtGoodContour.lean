@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Trig
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # The raised-weight barrier at the retained good contour -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -229,11 +222,5 @@ theorem raisedSide_good_threshold (A : ControlledPacketTests F b R ι) {w eps : 
   have cost : 0 < (A.test i).path.joinCost j u := div_pos (Real.exp_pos _) ((A.test i).geometry.rates_positive sign j u past)
   exact (mul_pos (div_pos ((A.test i).geometry.epsilon_positive j) (by norm_num)) cost).trans_le
     (bounds i sign j u late past ready)
-
-#print axioms raisedSide_good_barrier_lower_at_power
-#print axioms raisedSide_good_barrier_lower
-#print axioms raisedSide_good_threshold_payments
-#print axioms raisedSide_good_threshold_lower
-#print axioms raisedSide_good_threshold
 
 end Hilbert16.CleanRoom.JointGrowth

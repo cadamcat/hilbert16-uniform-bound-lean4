@@ -1,118 +1,43 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.SmallWeightRoomNorm
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeEventCountLeFastDegree
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeWeightScale
-import Hilbert16.MixedLayers.Pending.UnbalancedMechanism
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.RetainedMeromorphic
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallActualComponents
-import Hilbert16.MixedLayers.SmallActualDefs
-import Hilbert16.MixedLayers.SmallActualNormal
-import Hilbert16.MixedLayers.SmallActualSumDefs
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallCentralPassage.Expansion
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallChargeFunctions
-import Hilbert16.MixedLayers.SmallChartConstruction
-import Hilbert16.MixedLayers.SmallCoefficientBounds
-import Hilbert16.MixedLayers.SmallCostDefs
+import Hilbert16.MixedLayers.Weighted.Pending.SmallPrefixPoleBall
+import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleCrossing
 import Hilbert16.MixedLayers.SmallCostGeometry
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallNormalConvergence
-import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.SmallOptimalReplacement
-import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.SmallResidueDefs
-import Hilbert16.MixedLayers.SmallResidues
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.CostControl
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallArrayBefore
-import Hilbert16.MixedLayers.Weighted.Pending.SmallBinChildBall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallBinIndependent
-import Hilbert16.MixedLayers.Weighted.Pending.SmallBinTransitionEstimate
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralAnalytic
+import Hilbert16.MixedLayers.RetainedMeromorphic
+import Hilbert16.MixedLayers.SmallChargeFunctions
+import Hilbert16.MixedLayers.Weighted.Pending.SmallNeighbourClose
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralBall
+import Hilbert16.MixedLayers.SmallResidues
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralCover
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralIndependent
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralOpen
+import Hilbert16.MixedLayers.Weighted.CostControl
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralReal
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralRealMem
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralReference
+import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleFamily
+import Hilbert16.MixedLayers.Weighted.Pending.SmallBinChildBall
+import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleCollar
+import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleComplexShift
+import Hilbert16.MixedLayers.Weighted.Pending.SmallStageClose
+import Hilbert16.MixedLayers.Weighted.Pending.SmallArrayBefore
+import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralData
+import Hilbert16.MixedLayers.Weighted.Pending.SmallConstantsExist
+import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalAgree
+import Hilbert16.MixedLayers.Weighted.Pending.SmallBinIndependent
 import Hilbert16.MixedLayers.Weighted.Pending.SmallChargeSlot
 import Hilbert16.MixedLayers.Weighted.Pending.SmallClockLead
 import Hilbert16.MixedLayers.Weighted.Pending.SmallExponentBefore
-import Hilbert16.MixedLayers.Weighted.Pending.SmallExtractSmall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalAgree
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalBall
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalBinSnoc
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalLaterBound
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTerminalLeaf
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalSmall
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalZeroSectionBound
 import Hilbert16.MixedLayers.Weighted.Pending.SmallLeadChild
 import Hilbert16.MixedLayers.Weighted.Pending.SmallMonoidFinite
-import Hilbert16.MixedLayers.Weighted.Pending.SmallNeighbourClose
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPassageBox
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleCoefficients
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleCoefficientsReal
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleCollar
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleComplexShift
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleCrossing
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleDetuning
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleFactorsReal
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleFamily
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleInverseFirst
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleInverseLate
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleInverseValue
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleUnitNeZero
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPrefixBall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPrefixPoleBall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioInitial
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioRegular
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioShape
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallStageClose
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTerminalLeaf
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallValueZero
-import Hilbert16.MixedLayers.Weighted.Pending.SmallWideRoomOpen
 import Hilbert16.MixedLayers.Weighted.Pending.SourceCosineClock
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.PreChart
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-! # The small-slope chart as a formula of its constants
 
 The weighted chart of small slope is a definite record: it is computed
@@ -120,7 +45,6 @@ from the primary geometry, the tree coefficients, the constants of the
 cutoffs and one continued passage. A retest reads these formulas again.
 Source: `08-mixed.tex:519–770,1138–1225,1366–1423`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -317,5 +241,4 @@ def smallSourceChart (P : MixedSmallPassage G) (g : MixedUnbalancedGeometry A 0)
     (compatible : (mixedTreeSize G).Compatible C) : MixedWeightedChart word A :=
   (smallSourcePreChart P g I κ word compatible).toChart
 
-#print axioms smallSourceChart
 end Hilbert16.MixedLayers

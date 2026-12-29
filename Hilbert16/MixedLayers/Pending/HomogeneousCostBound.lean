@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.TreeSomeCount
 import Hilbert16.MixedLayers.SmallCostDefs
+import Hilbert16.MixedLayers.Pending.TreeSomeCount
 noncomputable section
 
 namespace Hilbert16.MixedLayers

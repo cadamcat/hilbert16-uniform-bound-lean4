@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
 import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPrefixBall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
 /-!
 # Elementary facts for the small-damping stage comparison
 
@@ -148,63 +125,6 @@ theorem smallBinS_quotient_perturb {a a' u u' b b' c c' : ℂ} {η : ℝ} (hη :
   have hfin : 2 * η * ‖a‖ * (4 * ‖b‖) / (‖u‖ * ‖c‖) + 2 * η * ‖a‖ * ‖b‖ / (‖u‖ * ‖c‖) * 4 =
       16 * η * (‖a‖ * ‖b‖ / (‖u‖ * ‖c‖)) := by ring
   linarith
-
-/-- Transfer of the margins of the inverse ratio: within `‖h₀‖/8` of a point `h₀` with imaginary part above
-`3‖h₀‖/4` and real part at least `-‖h₀‖/4`, the inverse ratio keeps imaginary part above half its size, real part
-above minus half its size, and size within `[7/8, 9/8]` of `‖h₀‖`. -/
-theorem smallBinS_transfer {h₀ h : ℂ} (htr : 3 * ‖h₀‖ / 4 < |h₀.im|) (hre : -‖h₀‖ / 4 ≤ h₀.re)
-    (hh : ‖h - h₀‖ ≤ ‖h₀‖ / 8) :
-    ‖h‖ / 2 < |h.im| ∧ -‖h‖ / 2 < h.re ∧ 7 / 8 * ‖h₀‖ ≤ ‖h‖ ∧ ‖h‖ ≤ 9 / 8 * ‖h₀‖ ∧ h ≠ 0 := by
-  have him0 : |h₀.im| ≤ ‖h₀‖ := Complex.abs_im_le_norm h₀
-  have hpos : 0 < ‖h₀‖ := by linarith
-  have hnorm1 : ‖h‖ ≤ ‖h₀‖ + ‖h - h₀‖ := by
-    have := norm_le_norm_add_norm_sub' h h₀
-    linarith [norm_sub_rev h h₀]
-  have hnorm2 : ‖h₀‖ ≤ ‖h‖ + ‖h - h₀‖ := by
-    have := norm_le_norm_add_norm_sub' h₀ h
-    linarith [norm_sub_rev h h₀]
-  have him : |h.im - h₀.im| ≤ ‖h - h₀‖ := by
-    rw [← Complex.sub_im]
-    exact Complex.abs_im_le_norm _
-  have hrel : |h.re - h₀.re| ≤ ‖h - h₀‖ := by
-    rw [← Complex.sub_re]
-    exact Complex.abs_re_le_norm _
-  have himlow : |h₀.im| - ‖h - h₀‖ ≤ |h.im| := by
-    have := abs_sub_abs_le_abs_sub h₀.im h.im
-    rw [abs_sub_comm] at this
-    linarith
-  have hrelow := (abs_le.mp hrel).1
-  have hlow : 7 / 8 * ‖h₀‖ ≤ ‖h‖ := by linarith
-  refine ⟨by linarith, by linarith, hlow, by linarith, ?_⟩
-  intro h0
-  rw [h0, norm_zero] at hlow
-  linarith
-
-/-- A non-real ratio is admissible for the small pole lattices. -/
-theorem smallBinS_admissible_of_im (S : MixedSpec) (ν : ℝ) {z : ℂ} (hz : z.im ≠ 0) :
-    (smallPoleLattices S ν).Admissible z := by
-  refine ⟨|z.im|, abs_pos.mpr hz, ?_⟩
-  intro i q
-  have hmul : (1 : ℝ) ≤ (smallPoleLattices S ν).multiple i := by
-    simp [smallPoleLattices]
-  have him : ((((smallPoleLattices S ν).multiple i : ℝ) : ℂ) * z -
-      (((smallPoleLattices S ν).offset i + (smallPoleLattices S ν).period i * q : ℝ) : ℂ)).im =
-      (smallPoleLattices S ν).multiple i * z.im := by
-    simp [Complex.mul_im]
-  calc |z.im| ≤ (smallPoleLattices S ν).multiple i * |z.im| :=
-        le_mul_of_one_le_left (abs_nonneg _) hmul
-    _ = |(smallPoleLattices S ν).multiple i * z.im| := by
-        rw [abs_mul, abs_of_pos (show (0 : ℝ) < (smallPoleLattices S ν).multiple i by linarith)]
-    _ ≤ _ := by
-        rw [← him]
-        exact Complex.abs_im_le_norm _
-
-/-- The ordinary part of a difference is at most the difference. -/
-theorem smallBinS_ordinary_norm_sub_le (x x₀ : ComplexSpace (n + k)) :
-    ‖complexOrdinaryPart x - complexOrdinaryPart x₀‖ ≤ ‖x - x₀‖ := by
-  refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun j => ?_
-  change ‖x (Fin.castAdd k j) - x₀ (Fin.castAdd k j)‖ ≤ ‖x - x₀‖
-  exact norm_le_pi_norm (x - x₀) (Fin.castAdd k j)
 
 /-- The ratio unit on the doubled closed chart ball: its modulus lies in `[(L₀/L₁) e^{-3B}, (L₀/L₁) e^{3B}]`, and it is
 at least `4096` times the charge-cutoff fraction. Source: `08-mixed.tex:525–553`. -/

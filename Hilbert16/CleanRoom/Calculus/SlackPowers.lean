@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
 /-! # Powers of small heights against the slacks of the bands
 
@@ -7,7 +6,6 @@ which grows like a lower power of the rate. The costs of the collar and of the s
 of its rate.
 Source: `02-flags.tex:581–697,729–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -15,11 +13,6 @@ namespace Hilbert16.CleanRoom
 open Hilbert16.Blueprint
 
 variable {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-
-theorem costSlack_anti {x y : ℝ} (h : |x| ≤ |y|) : costSlack y ≤ costSlack x := by
-  unfold costSlack
-  have x0 : 0 < 2 * (1 + |x|) := by have := abs_nonneg x; linarith
-  exact one_div_le_one_div_of_le x0 (by linarith)
 
 theorem costSlack_lt_one (x : ℝ) : costSlack x < 1 := (costSlack_le x).trans_lt (by norm_num)
 

@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.ShortGraph
-import Hilbert16.TerminalAnnuli.ShortIdx
 import Hilbert16.TerminalAnnuli.ShortSys
+import Hilbert16.TerminalAnnuli.ShortIdx
 import Hilbert16.TerminalAnnuli.StepAct
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepOp
 /-!
 # Short-letter graph points
 
@@ -60,10 +43,6 @@ def bJ : Space (L0.aux j) := (L0.chart j).graph.branch (piR L0 hu (k := k) (r :=
 def lgv : Space 4 := fun t =>
   stageInv (some (shortCoef L0 hu t))
     (shortTie L0 hu i j t (Fin.append x (Fin.append (bI L0 hu i x) (bJ L0 hu j x))))
-
-theorem chartsProd_branch :
-    (chartsProd L0 hu i j (k := k) (r := r)).branch x =
-      Fin.append (bI L0 hu i x) (bJ L0 hu j x) := rfl
 
 theorem shortStage1_branch :
     (shortStage1 L0 hu i j (k := k) (r := r)).branch x =

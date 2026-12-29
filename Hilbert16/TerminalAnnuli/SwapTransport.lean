@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.LitAtlas
 import Hilbert16.TerminalAnnuli.LitAtlasEq
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.LogLitAssembly
-import Hilbert16.TerminalAnnuli.SwapData
-import Hilbert16.TerminalAnnuli.SwapPiece
 /-!
 # Swapped witnesses reuse the original literal presentation
 
@@ -52,8 +45,6 @@ def swapWitness (L0 : LiteralChartPresentation P) {ε : ℝ}
     have hzP : Fin.append (A.parameter V) (planeCoordinates z) ∈ P.region := hz
     exact L0.covered_pos ND.positive_state V hV z hzP
 
-#print axioms swapWitness
-
 /-- The exchanged atlas is the literal atlas of the swapped witness. -/
 theorem swapAtlas_eq (L0 : LiteralChartPresentation P) {ε : ℝ}
     (N : AnnulusForm P ε) (hε : ε < N.factor.radius / 4) (hε0 : 0 ≤ ε)
@@ -76,8 +67,6 @@ theorem swapAtlas_eq (L0 : LiteralChartPresentation P) {ε : ℝ}
   · funext j x
     simp only [Rat.cast_one, one_mul, eBaseA, eSwapB]
 
-#print axioms swapAtlas_eq
-
 /-- The reversed exchanged atlas is the literal atlas of the negated swapped witness. -/
 theorem swapAtlas_neg_eq (L0 : LiteralChartPresentation P) {ε : ℝ}
     (N : AnnulusForm P ε) (hε : ε < N.factor.radius / 4) (hε0 : 0 ≤ ε)
@@ -99,7 +88,5 @@ theorem swapAtlas_neg_eq (L0 : LiteralChartPresentation P) {ε : ℝ}
     simp only [Rat.cast_one, Rat.cast_neg, one_mul, neg_mul, eBaseB, eSwapA]
   · funext j x
     simp only [Rat.cast_one, one_mul, eBaseA, eSwapB]
-
-#print axioms swapAtlas_neg_eq
 
 end Hilbert16.TerminalAnnuli

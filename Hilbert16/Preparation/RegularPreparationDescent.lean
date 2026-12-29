@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.RealPreparationDescent
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.UnitFactorNormalization
 /-!
 # Real preparation from a regular complex factorization

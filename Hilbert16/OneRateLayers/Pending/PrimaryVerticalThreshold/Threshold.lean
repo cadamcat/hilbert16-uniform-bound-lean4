@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.Pending.PrimaryVerticalThreshold.Margin
 import Hilbert16.OneRateLayers.Pending.PrimaryVerticalThreshold.Point
 /-!
 # A supported threshold for the primary vertical derivative

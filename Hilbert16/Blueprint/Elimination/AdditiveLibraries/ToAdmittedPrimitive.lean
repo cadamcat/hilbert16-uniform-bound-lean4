@@ -1,7 +1,6 @@
 import Mathlib.Algebra.MvPolynomial.Eval
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!

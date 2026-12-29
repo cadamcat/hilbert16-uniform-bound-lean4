@@ -1,63 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchWindowJets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.GraphGrowth
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PatchedDetermination
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PulledTagValue
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.RoomSolvedJets
-import Hilbert16.CleanRoom.Calculus.RoomTaylorClause
-import Hilbert16.CleanRoom.Calculus.RoomWindowGaps
-import Hilbert16.CleanRoom.Calculus.SelectedRoomWindowReads
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TaylorJetGap
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TubeRootWith
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.PacketCalculus.TriangularAnalytic
+import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
+import Hilbert16.CleanRoom.Calculus.RoomSolvedJets
+import Hilbert16.CleanRoom.Calculus.RoomWindowGaps
+import Hilbert16.CleanRoom.Calculus.BranchWindowJets
 /-! # Vertical jets of solved determinations on the selected sheet family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -372,7 +319,5 @@ theorem roomWindowJetRead_of_sheets (σ : G.SheetRoom)
   exact close l p hp
 
 end SheetGraph
-
-#print axioms SheetGraph.roomWindowJetRead_of_sheets
 
 end Hilbert16.CleanRoom

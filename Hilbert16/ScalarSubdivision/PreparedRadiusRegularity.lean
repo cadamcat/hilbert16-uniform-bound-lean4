@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 /-! # Regularity of pure radius scales on physical fibers -/
 
 noncomputable section
@@ -97,9 +81,5 @@ theorem PreparedPoleBand.radiusScale_positive (E : PreparedPoleBand f F j i earl
   obtain ⟨K, hK, hb⟩ := E.radius_comparison P
   exact (mul_pos_iff_of_pos_left (lt_of_lt_of_le zero_lt_one hK)).mp
     (hr.trans_le (hb c r x hx).2)
-
-#print axioms PreparedPoleBand.radiusScale_definable
-#print axioms PreparedPoleBand.radiusScale_continuous
-#print axioms PreparedPoleBand.radiusScale_positive
 
 end Hilbert16.ScalarSubdivision

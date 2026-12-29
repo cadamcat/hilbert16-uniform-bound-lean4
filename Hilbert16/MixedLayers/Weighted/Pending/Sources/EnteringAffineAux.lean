@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.EnteringExceptionalLog
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.OneRateLayers.Pending.EnteringGuardBand
 /-! # Scalar estimates for entering-exceptional allowances -/
 

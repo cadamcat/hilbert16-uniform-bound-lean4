@@ -1,19 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RealBackstep
 import Hilbert16.CleanRoom.Calculus.RealIndependentJets
 import Hilbert16.CleanRoom.Calculus.RealPathFrameWeights
 import Hilbert16.CleanRoom.Calculus.RealTimeMixedWeights
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.RealJets
+import Hilbert16.CleanRoom.Calculus.RealBackstep
 /-! # The factors of the actual time–unknown input map -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -106,8 +100,5 @@ theorem realTimePacketInput_weights (A : ControlledPacketTests F b R ι) (i : ι
         (Fin.le_iff_val_le_val.mpr (by rw [first]; exact Nat.zero_le _)) inside (high.trans order)
   · intro l
     simpa only [weight, Fin.addCases_right] using realTimeInput_unknown_le_one low atTime word l
-
-#print axioms realTimeInput_source_le
-#print axioms realTimePacketInput_weights
 
 end Hilbert16.CleanRoom

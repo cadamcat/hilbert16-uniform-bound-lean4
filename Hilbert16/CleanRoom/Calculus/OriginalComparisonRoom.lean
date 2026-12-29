@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.HistoryComparison
-import Hilbert16.CleanRoom.Calculus.OldTubeEquation
 import Hilbert16.CleanRoom.Calculus.RetainedBandPath
 /-! # The old comparison equation on an open product tube -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -124,8 +117,5 @@ theorem originalComparisonRoom (openU : IsOpen U) (y : ComplexSpace (n + k)) (hy
     simp [E, first, h]
   · intro w z hw hz hord hfree x hx
     exact ⟨⟨hz, hx.2⟩, originalComparisonEquation_retained P convexU covered hw hz hx.2 hord hfree⟩
-
-#print axioms originalComparisonEquation_retained
-#print axioms originalComparisonRoom
 
 end Hilbert16.CleanRoom

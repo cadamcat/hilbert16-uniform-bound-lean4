@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Canonical source responses retaining the original evaluations -/
 
 noncomputable section
@@ -45,21 +39,5 @@ def sourceResponseOfBounds (B : DifferentiatedPacketBounds A E) : PacketResponse
     intro i u hu _ sign
     exact (A.test i).root_ray_of_cut_lt C.firstBand C.firstBand_zero sign hu
   lifts := fun _ _ _ => rfl
-
-/-- The source response retains terminal as well as inner raw-label lifts;
-this is stronger than the generic response's inner-band lift field. -/
-theorem sourceResponseOfBounds_raw_lift (B : DifferentiatedPacketBounds A E)
-    (i : ι) (sign : Bool) (α : PacketLabel m) :
-    (((sourceResponseOfBounds B).evaluation i).raw sign α).lift = ((E i).raw sign α).lift := rfl
-
-/-- Every original independent jet and its entire actual source domain are
-retained by the canonical response. -/
-theorem sourceResponseOfBounds_original (B : DifferentiatedPacketBounds A E) (i : ι) :
-    (sourceResponseOfBounds B).evaluation i = E i ∧
-    (sourceResponseOfBounds B).family.test i = A.test i := ⟨rfl, rfl⟩
-
-#print axioms sourceResponseOfBounds
-#print axioms sourceResponseOfBounds_raw_lift
-#print axioms sourceResponseOfBounds_original
 
 end Hilbert16.Blueprint

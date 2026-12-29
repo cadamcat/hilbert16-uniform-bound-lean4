@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionPhysicalField
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # The original damped additive trajectory in independent action time -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -90,20 +85,5 @@ theorem additiveAActionState_derivative {x : Space a} (hx : x ∈ K.domain) {s :
   dsimp only [additiveAActionRemainder, additiveAActionPoint]
   field_simp [hspan]
   <;> ring
-
-/-- The explicit normalized field separates its independent large damping
-clock from its bounded forcing and ratio coordinates. -/
-theorem additiveAActionIndependentField_damping
-    (η : Space S.ordinaryDimension) (χ : Space S.slow.count) (δ M T s v : ℝ) :
-    additiveAActionIndependentField S (actionParameter η χ δ M T, s, fun _ => v) 0 =
-      -T * v - S.sign * boundedActionForcingCoefficient ((δ, M), actionClock (additiveAActionReverse S) s) *
-        additiveAActionRemainder S (η,
-          actionProfiles (additiveAActionReverse S) (fun j => (S.slow.exponent j : ℝ))
-            (actionParameter η χ δ M T, s, fun _ => v), v) := by
-  simp only [additiveAActionIndependentField, actionNormalizedField, additiveAActionOrientation,
-    actionControl_parameter, Matrix.cons_val_two, actionProfileArgument,
-    actionOrdinary_parameter, actionTimeArgument, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.vecHead, Matrix.vecTail, Matrix.cons_val_succ, Function.comp_apply]
-  rcases S.sign_choice with h | h <;> rw [h] <;> ring
 
 end Hilbert16.RawPackets

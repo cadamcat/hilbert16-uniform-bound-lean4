@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceListsBudget
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceListsNhds
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.SourceCutRadius
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.Retest.FormalArray
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -120,51 +96,5 @@ theorem coordinateSourceRadius_dist_lt_of_items
         exact List.mem_append_right _ (List.mem_flatMap.mpr
           ⟨y, member, List.mem_append_right _ (List.mem_singleton_self _)⟩)
       exact newBall (keyRadius_pos C _ y) (labelFit x (Finset.mem_toList.mp announced) kept _ ball)
-
-private theorem coordinateSourceRadius_dist_lt
-    (P : RealPacketField Tag F n b) (j : Fin n) (K L O : PacketRequest m n k b)
-    (hfit : OrdinaryRoomFits (coordinateCore P j) (K.overlay O) L)
-    {z : ComplexSpace n} (hz_room : z ∈ closure O.ordinary.larger)
-    {c : ℝ} (hc : 0 < c) (h1c : 1 ≤ c)
-    (hz_dist : dist z (fun j => (b j : ℂ)) < c * coordinateSourceRadius P.core K) :
-    dist z (fun j => (b j : ℂ)) < c * coordinateSourceRadius P.core L := by
-  exact coordinateSourceRadius_dist_lt_of_items P.core K L
-    (fun t ht hn U mem => hfit.2.2 U (Or.inl ⟨t, ht, hn, mem⟩) hz_room)
-    (fun x hx hn U mem => hfit.2.2 U (Or.inr (Or.inl ⟨x, hx, hn, mem⟩)) hz_room)
-    (fun u hu hn U mem => hfit.2.2 U (Or.inr (Or.inr ⟨u, hu, hn, mem⟩)) hz_room)
-    hc h1c hz_dist
-
-/-- The fitted source plan of the coordinate core keeps a fitted comparison room when the later
-request has the same ordinary room: the floor is the same, old keys keep their balls, and the fit
-puts the comparison room in the ball of every key the later request adds.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77. -/
-theorem coordinatePreplan_keepsFittedRooms (P : RealPacketField Tag F n b) (j : Fin n) :
-    PreparationKeepsFittedRooms (coordinateCore P j)
-      (fun R => (coordinatePreplan P j R).working) := by
-  intro K L O _hKL hord hfit hO
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hO_smaller, hO_larger, -⟩ := hO
-  constructor
-  · intro z hz
-    have hzK := hO_smaller hz
-    dsimp only [coordinatePreplan, fittedSourcePlan, InitialSourcePlan.withRoom,
-      InitialSourcePlan.toPlannedPacketRequest, PacketRequest.withRoom, ballRoom] at hzK ⊢
-    rw [mem_inter_iff, Metric.mem_ball] at hzK ⊢
-    rw [← hord]
-    refine ⟨hzK.1, ?_⟩
-    have hz_room : z ∈ closure O.ordinary.larger :=
-      subset_closure (O.ordinary.closure_inside (subset_closure hz))
-    have hdist := coordinateSourceRadius_dist_lt P j K L O hfit hz_room
-      zero_lt_one le_rfl (by simpa only [one_mul] using hzK.2)
-    simpa only [one_mul] using hdist
-  · intro z hz
-    have hzK := hO_larger hz
-    dsimp only [coordinatePreplan, fittedSourcePlan, InitialSourcePlan.withRoom,
-      InitialSourcePlan.toPlannedPacketRequest, PacketRequest.withRoom, ballRoom] at hzK ⊢
-    rw [mem_inter_iff, Metric.mem_ball] at hzK ⊢
-    rw [← hord]
-    refine ⟨hzK.1, ?_⟩
-    have hz_room : z ∈ closure O.ordinary.larger := subset_closure hz
-    exact coordinateSourceRadius_dist_lt P j K L O hfit hz_room
-      (by norm_num) (by norm_num) hzK.2
 
 end Hilbert16.OrdinaryPacketPackages

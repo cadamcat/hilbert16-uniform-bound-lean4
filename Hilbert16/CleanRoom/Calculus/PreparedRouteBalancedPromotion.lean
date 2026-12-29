@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
 import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 import Hilbert16.CleanRoom.Calculus.PreparedRoutePromotionRoot
-import Hilbert16.CleanRoom.Calculus.PreparedRoutePromotionRootRead
-import Hilbert16.CleanRoom.Calculus.PreparedRouteSignedFloor
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.SelectedFloor
-import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteRetestStart
 /-! # The single degree of a signed promotion at the root -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -57,33 +42,6 @@ theorem prepared_chain_root_promotion_exists (index : ℕ → ℕ) (grows : Stri
     rfl, ν, positive, c, r, ?_⟩, balance, ⟨chain.overOriginal⟩⟩
   exact fun a => (reads (S.subsequence a)).trans (congrArg (lateralSign sign * ·) (exactWidth a))
 
-/-- The numerical root promotion with its exact dimension balance.
-Source: `05-elimination.tex:103–118,233–239`. -/
-theorem prepared_balanced_root_promotion_exists (index : ℕ → ℕ) (grows : StrictMono index)
-    (v : ℕ → ℝ) (zero : Tendsto v atTop (𝓝 0)) (ne : ∀ᶠ a in atTop, v a ≠ 0) :
-    ∃ R : PreparedRootPromotion (P := P) (A := A) index v,
-      R.extension.ordinaryCount + R.extension.freeCount = n + k + 1 := by
-  obtain ⟨R, balance, _⟩ := prepared_chain_root_promotion_exists (P := P) (A := A) index grows v zero ne
-  exact ⟨R, balance⟩
-
 variable {index : ℕ → ℕ} {v : ℕ → ℝ} (R : PreparedRootPromotion (P := P) (A := A) index v)
-
-/-- The single replacement is either one bounded ordinary residual or
-one restored free scale. Every old ordinary and free coordinate is
-retained before solving the physical transverse equation.
-Source: `05-elimination.tex:103–118,138–155`. -/
-theorem PreparedRootPromotion.replacement_degree
-    (balance : R.extension.ordinaryCount + R.extension.freeCount = n + k + 1) :
-    (R.extension.ordinaryCount = n + 1 ∧ R.extension.freeCount = k) ∨
-    (R.extension.ordinaryCount = n ∧ R.extension.freeCount = k + 1) := by
-  have ordinary : n ≤ R.extension.ordinaryCount := by
-    simpa using Fintype.card_le_of_injective R.extension.retainedOrdinary R.extension.retainedOrdinary.injective
-  have free : k ≤ R.extension.freeCount := by
-    simpa using Fintype.card_le_of_injective R.free R.free.injective
-  omega
-
-#print axioms prepared_chain_root_promotion_exists
-#print axioms prepared_balanced_root_promotion_exists
-#print axioms PreparedRootPromotion.replacement_degree
 
 end Hilbert16.CleanRoom.Route

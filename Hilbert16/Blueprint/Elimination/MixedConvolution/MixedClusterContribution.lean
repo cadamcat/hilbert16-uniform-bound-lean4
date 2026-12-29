@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
 import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `mixedClusterContribution`

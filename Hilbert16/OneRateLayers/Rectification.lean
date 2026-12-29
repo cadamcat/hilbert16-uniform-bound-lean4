@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerRectificationStatement
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.FlowExtension
 import Hilbert16.OneRateLayers.Pending.RectifiedField
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerRectificationStatement
 /-!
 # Rectification of one-rate layer fields
 
@@ -21,7 +19,5 @@ theorem one_rate_layer_rectification_proof :
   intro S
   obtain ⟨E⟩ := Hilbert16.OneRateLayers.exists_layerFlowExtension S
   exact E.nonempty_rectification
-
-#print axioms Hilbert16.Blueprint.Packages.one_rate_layer_rectification_proof
 
 end Hilbert16.Blueprint.Packages

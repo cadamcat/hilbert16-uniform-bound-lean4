@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Kernel
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.OuterEndSpec
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 /-!
 # Analytic room for nested damped additive passages
 
@@ -19,8 +9,6 @@ The fixed action-ratio guard needs a smaller ratio region when taking closure.
 The forcing tube is centered at the full profiles at real normalized time.
 Source: 06-additive.tex:28–61,129–170; 10-terminal.tex:973–1029.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 

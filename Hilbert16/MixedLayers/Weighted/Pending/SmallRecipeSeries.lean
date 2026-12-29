@@ -1,27 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.Pending.FastJetCauchy
 import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff
-import Hilbert16.MixedLayers.Weighted.Pending.SmallFlagEvaluation
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotForm
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.FormalArray
 /-!
 # Flag evaluations of the word jets of the small-damping stage-true values
 

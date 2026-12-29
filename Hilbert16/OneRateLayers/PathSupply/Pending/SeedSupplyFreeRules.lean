@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ExplicitRulesVariation
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagPaths.Pending.ExplicitGlobalRules
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.Seeds
+import Hilbert16.Blueprint.Pending.ExplicitRulesVariation
 /-! # Free-node provenance on the uncut chart supply paths -/
 
 noncomputable section

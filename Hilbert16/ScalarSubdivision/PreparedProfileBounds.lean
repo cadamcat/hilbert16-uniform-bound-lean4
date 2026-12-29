@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.FarNumerator
 import Hilbert16.ScalarSubdivision.FarProfileBounds
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PhysicalNumeratorCuts
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.PreparedNumerators
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Uniform pure numerator profile bounds across all prepared cells -/
 
 noncomputable section
@@ -114,9 +90,5 @@ theorem PreparedPoleBand.far_numerator_profiles_small
     exact hdom
   exact (hb c r x hx.1.1 k).trans_lt
     (mul_lt_mul_of_pos_left hratio (sq_pos_of_pos (zero_lt_one.trans_le hK)))
-
-#print axioms StratifiedPreparation.unit_bounds
-#print axioms PreparedPoleBand.numerator_profiles_bound
-#print axioms PreparedPoleBand.far_numerator_profiles_small
 
 end Hilbert16.ScalarSubdivision

@@ -1,11 +1,8 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Exponential divided differences on a narrow cone
 -/

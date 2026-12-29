@@ -1,27 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.PacketCalculus.LocalExponentSupport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.RefinementBase
+import Hilbert16.MixedLayers.Weighted.RawJet
 /-! # The unused support of a retested weighted chart
 
 The terminal comparison controls the support of the actual array.
@@ -30,7 +11,6 @@ it vanishes on the argument exponents generating that monoid.
 Source: `03-separation.tex:62–76`, `04-calculus.tex:1107–1137`,
 `08-mixed.tex:1138–1183,1381–1423`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -70,7 +50,5 @@ theorem MixedWeightedChart.retest_support_unused (X : MixedWeightedChart word A)
   · by_contra nonzero
     exact active (terminal.2 sign ν j inserted nonzero)
   · simpa only [exponentCoordinates_ofCoordinates] using monoidUnused _ monoid
-
-#print axioms MixedWeightedChart.retest_support_unused
 
 end Hilbert16.MixedLayers

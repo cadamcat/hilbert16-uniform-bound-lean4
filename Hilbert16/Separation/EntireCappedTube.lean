@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CappedFreeTube
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.EntireCapDefs
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.Pending.EntireCapTubeBound
-import Hilbert16.Separation.TubeGeometry
 /-!
 Preceding tubes for the capped adjacent-free rule with the entire cap
 `y (1 - exp (-x / y))`. The tube accuracy is the same as for the parallel
@@ -149,6 +135,3 @@ theorem exists_entire_capped_preceding_free_tube_geometry (B : CoupledProxyFamil
   exact abs_phase_gt_of_tube_wall (rate_pos_of_proxy_mem B (previousLevel p hp) hz) hεW hwall hphase
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_entire_capped_preceding_free_tube_approximation
-#print axioms Hilbert16.Separation.exists_entire_capped_preceding_free_tube_geometry

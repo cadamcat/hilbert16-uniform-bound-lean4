@@ -1,9 +1,4 @@
 import Hilbert16.PackageProofs.PathEstimates.Construction.CxAffine
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxDerived
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealPaths
-import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-!
 # Vertical control of iterated exponential levels
 
@@ -45,15 +40,6 @@ theorem VSm.cexp_iterate {g : ℝ → ℂ} {U : Set ℝ} (hg : VSm g U) (n : ℕ
     have : (fun w => (Complex.exp^[n + 1]) (g w)) = fun w => Complex.exp ((Complex.exp^[n]) (g w)) :=
       funext fun w => Function.iterate_succ_apply' _ _ _
     rw [this]; exact ih.cexp
-
-theorem analyticAt_cexp_iterate {h : ℂ → ℂ} {z : ℂ} (hh : AnalyticAt ℂ h z) (n : ℕ) :
-    AnalyticAt ℂ (fun z => (Complex.exp^[n]) (h z)) z := by
-  induction n with
-  | zero => simpa using hh
-  | succ n ih =>
-    have : (fun z => (Complex.exp^[n + 1]) (h z)) = fun z => Complex.exp ((Complex.exp^[n]) (h z)) :=
-      funext fun z => Function.iterate_succ_apply' _ _ _
-    rw [this]; exact analyticAt_cexp.comp ih
 
 variable {S : ℕ}
 

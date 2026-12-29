@@ -129,9 +129,3 @@ theorem norm_sq_exp_iterate_linear_remainder_le {w : ℂ} {x L v K : ℝ}
     (expTowerLogSpeed_nonneg hx hL depth) (by positivity) hsmall hTaylor
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.expTowerLogSpeed_mul_value
-#print axioms Hilbert16.Separation.expTowerLogSpeed_nonneg
-#print axioms Hilbert16.Separation.expTowerLogSpeed_monotone
-#print axioms Hilbert16.Separation.norm_exp_iterate_linear_remainder_le
-#print axioms Hilbert16.Separation.norm_sq_exp_iterate_linear_remainder_le

@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositivePointPlacement
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # Above a collar, read at the side of a given geometry
 
 At the side of a band of a given geometry the phase lies in `[0, π / 2)`, and far out the rate times its cosine is
@@ -12,7 +8,6 @@ line, puts the side point strictly above its good contour plus collar. Only the 
 and no ratio between the two angles is used: the angle of the second geometry may be any positive number fixed before
 the points go far out. Source: `03-separation.tex:44–50,106–112,244–251`; `02-flags.tex:581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,7 +88,5 @@ theorem above_collar_of_side {P P' : FreePath F} (O : AngularGeometry P) (S : An
       exact this)
     hΛS (S.error.nonnegative u) herrS hεS hgS hhS hcosS hphaseS
     ⟨by rw [hthS]; exact h0, by rw [hthS]; linarith [Real.pi_pos]⟩ hchS hwS
-
-#print axioms above_collar_of_side
 
 end Hilbert16.CleanRoom

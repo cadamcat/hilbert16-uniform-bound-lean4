@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
 /-! # Identity normalization of formally zero residuals -/
 
 namespace Hilbert16.Blueprint
@@ -28,8 +22,5 @@ theorem RealPacketField.zero_array_identity_normalization {Tag : Type} {m n k : 
   have hcoordinates : exponentCoordinates m (0 : Retest.FlagExponent m) = 0 := by
     simpa only [exponentOfCoordinates_zero] using exponentCoordinates_ofCoordinates m (0 : Space m)
   simp [RealPacketField.monomial, hcoordinates]
-
-#print axioms PairedArray.IsZero.positive
-#print axioms RealPacketField.zero_array_identity_normalization
 
 end Hilbert16.Blueprint

@@ -1,14 +1,7 @@
 import Mathlib.Algebra.Order.Floor.Ring
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
 import Hilbert16.Preparation.DefinableReciprocal
 import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.DerivativeDefinability
 import Hilbert16.Preparation.DistinctCenterRecenterCovers
-import Hilbert16.Preparation.Statements
 /-!
 # Step 1: Upgrading `DefinableReducedWriting` to `CloseReducedWriting`
 

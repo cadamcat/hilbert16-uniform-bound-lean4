@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorChildren
 import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # The displayed term lists agree with their formal Taylor labels -/
 
 noncomputable section

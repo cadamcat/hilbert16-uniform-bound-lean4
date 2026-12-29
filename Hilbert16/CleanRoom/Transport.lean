@@ -1,19 +1,5 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Pulling a fixed stage back along an ordinary input map
 
@@ -22,7 +8,6 @@ The new operands keep a common room, the same actual lift on the
 independent coordinates and the ordinary pullbacks of the old germs.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -88,8 +73,6 @@ theorem localPullback_smooth (π : ComplexSpace (l + k) → ComplexSpace (n + k)
   · intro t x u
     exact ⟨⟨u.representative,u.contains,u.same_lift⟩, EventuallyEq.rfl⟩
 
-#print axioms localPullback_smooth
-
 def ordinaryGerms (φ : Space l → Space n) (old : PairedArray m n b)
     (new : PairedArray m l c) : Prop :=
   ∀ sign ν, let f := ((old sign).coeff ν : Germ (𝓝 b) ℂ)
@@ -128,13 +111,5 @@ def pull (c : Space l) (φ : Space l → Space n) (π : Space (l + k) → Space 
     (complexInput : ComplexSpace (l + k) → ComplexSpace (n + k)) :
     Option (Pullback Y c φ π complexInput) :=
   if ready : Nonempty (Pullback Y c φ π complexInput) then some ready.some else none
-
-def pulled {c : Space l} {φ : Space l → Space n} {π : Space (l + k) → Space (n + k)}
-    {complexInput : ComplexSpace (l + k) → ComplexSpace (n + k)}
-    (ok : (pull Y c φ π complexInput).isSome) :=
-  fields ((pull Y c φ π complexInput).get ok).val ((pull Y c φ π complexInput).get ok).property.1
-
-#print axioms ready_fields
-#print axioms pull
 
 end Hilbert16.CleanRoom.Stage

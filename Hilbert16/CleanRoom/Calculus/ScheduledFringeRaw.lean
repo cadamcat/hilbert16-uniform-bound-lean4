@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeGate
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeScale
 import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.Separation.GoodPhase
 /-! # The next-band jet above the entering collar
 
 Request the label on its whole band. This gives a smooth raw
@@ -21,7 +8,6 @@ jet on the part of the transfer disc above the join, with both
 its regular and exceptional growth paid by the previous cost.
 Source: `03-separation.tex:115–172,1053–1115`, `04-calculus.tex:95–109,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -79,8 +65,5 @@ theorem fringeRaw (B : DifferentiatedPacketBounds A E) (i : ι) (α : Space q.va
     (one_pos.trans_le (le_max_left 1 ‖f z‖))).mp ?_)
   exact growth.trans ((add_le_add (mul_le_mul_of_nonneg_left small B.constant_positive.le)
     (mul_le_mul_of_nonneg_left level.loss B.constant_positive.le)).trans_eq (by ring))
-
-#print axioms FringeLevel.room
-#print axioms fringeRaw
 
 end Hilbert16.CleanRoom.Route

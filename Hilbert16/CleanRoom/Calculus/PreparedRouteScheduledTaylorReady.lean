@@ -1,41 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCarried
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonCongr
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayState
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAlignment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLeaves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorOperand
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.PrefixSupport
 /-! # The input bounds for the chronological replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -96,8 +61,6 @@ def ready (formation : ScheduledPreparedFormationOn source)
     have same := A₀.powers γ h
     exact ⟨close.congr good strict (same.mono fun _ eq => ⟨EventuallyEq.rfl, eq⟩),
       grow.congr good strict same⟩
-
-#print axioms ready
 
 end ScheduledTaylorAlignment
 end Hilbert16.CleanRoom.Route

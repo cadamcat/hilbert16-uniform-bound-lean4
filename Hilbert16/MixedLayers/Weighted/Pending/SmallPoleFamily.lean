@@ -1,46 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.PoleAngularFree
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioCorrections
 import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioRegular
 import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioShape
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioUnitShape
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
+import Hilbert16.MixedLayers.Weighted.Pending.PoleAngularFree
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -49,24 +9,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.On
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
-
-private theorem smallPreChart_regular_of_room {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (G : MixedTreeCoefficients S) (κ : MixedSmallConstants g G)
-    (ν : ℝ) (hν : 0 ≤ ν) (j : ℕ) (p : ℤ) (x : ComplexSpace (n + k))
-    (hx : (smallPresRoom G g (fastChartData A) κ.cutoff κ.slot ν false p)
-      ((smallBasePres g (fastChartData A) ν hν).pointAt j x)) :
-    (fastPoleRatio g (fastExtension D)).Regular
-      ((smallBasePres g (fastChartData A) ν hν).pointAt j x) := by
-  have hy := hx
-  simp only [smallPresRoom] at hy
-  rcases hy with ⟨_, hy⟩
-  rcases hy with ⟨_, hy⟩
-  rcases hy with ⟨_, hy⟩
-  rcases hy with ⟨_, hy⟩
-  rcases hy with ⟨hden, hy⟩
-  rcases hy with ⟨hstage, _⟩
-  obtain ⟨hinv, _, _, _, _⟩ := hstage trivial
-  exact ⟨hinv, hden⟩
 
 private theorem smallPole_flagScaleVector_fixed (F : FlagSignature m k) (B : ComplexSpace m)
     (X : ComplexSpace k) :

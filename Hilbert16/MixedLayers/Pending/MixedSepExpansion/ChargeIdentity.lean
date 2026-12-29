@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ClusterSum
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ContourExpansion
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.IndexSums
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.Nonpositive
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RecipeConvergence
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedEstimate
 /-! # Charge functions equal the grouped analytic contour sums -/
 
 noncomputable section

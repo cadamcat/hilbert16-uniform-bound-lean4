@@ -1,27 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.SourceMargins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.SolvedBackgroundDomains
 import Hilbert16.ExponentialMonomial.Core
 import Hilbert16.ExponentialMonomial.DisplayedAtlas
-import Hilbert16.ExponentialMonomial.DisplayedTail
 import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.OrdinaryPacketPackages.Pending.PlannedBackgroundTerms
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.FormalRateTranslation
 import Hilbert16.PacketCalculus.RoomCut
-import Hilbert16.Retest.FormalArray
 /-!
 # Items of the displayed source request
 
@@ -117,28 +100,6 @@ def displayedTerminalUsesDomain {Tag : Type} (F : FlagSignature m k)
   | u :: us =>
       displayedTerminalUseDomain F C γ scaleCoeff scaleRep u ∩
         displayedTerminalUsesDomain F C γ scaleCoeff scaleRep us
-
-theorem displayedTerminalUsesDomain_open {Tag : Type} (F : FlagSignature m k)
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    (us : List (PacketDomainUse m)) :
-    IsOpen (displayedTerminalUsesDomain F C γ scaleCoeff scaleRep us) := by
-  induction us with
-  | nil => exact isOpen_univ
-  | cons u us ih =>
-      exact (displayedTerminalUseDomain_open F C γ scaleCoeff scaleRep u).inter ih
-
-theorem contains_germ_displayedTerminalUsesDomain {Tag : Type} (F : FlagSignature m k)
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    (us : List (PacketDomainUse m)) :
-    (fun j => (b j : ℂ)) ∈ displayedTerminalUsesDomain F C γ scaleCoeff scaleRep us := by
-  induction us with
-  | nil => exact Set.mem_univ _
-  | cons u us ih =>
-      exact ⟨contains_germ_displayedTerminalUseDomain F C γ scaleCoeff scaleRep u, ih⟩
 
 theorem displayedTerminalUsesDomain_subset_of_mem {Tag : Type} (F : FlagSignature m k)
     (C : PacketCore Tag F n b) (γ : Space m)
@@ -308,8 +269,6 @@ theorem displayedNativeFactorLabel_mem {sign : Bool} {j : Fin m} {α : Space j.v
   unfold displayedNativeFactorLabels
   rw [dite_eq_left (show j.castSucc.val < m from j.isLt)]
   exact Finset.mem_image.mpr ⟨f, factor, rfl⟩
-
-#print axioms displayedNativeFactorLabel_mem
 
 end NativeFactorLabels
 
@@ -501,25 +460,6 @@ def displayedRoomSet {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F 
     Metric.ball (fun j => (b j : ℂ)) 1 ∩
     displayedTerminalUsesDomain F C γ scaleCoeff scaleRep (displayedRoomUses F C γ scaleCoeff R) ∩
     R.ordinary.larger
-
-theorem displayedRoomSet_open {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n b)
-    (γ : Space m) (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    (R : PacketRequest m n k b) : IsOpen (displayedRoomSet F C γ scaleCoeff scaleRep R) := by
-  have hreal : Continuous (fun z : ComplexSpace n => fun j => (z j).re) :=
-    continuous_pi fun j => Complex.continuous_re.comp (continuous_apply j)
-  exact (((C.ordinaryDomain_open.preimage hreal).inter Metric.isOpen_ball).inter
-    (displayedTerminalUsesDomain_open F C γ scaleCoeff scaleRep _)).inter R.ordinary.larger_open
-
-theorem germ_mem_displayedRoomSet {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n b)
-    (γ : Space m) (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    (R : PacketRequest m n k b) :
-    (fun j => (b j : ℂ)) ∈ displayedRoomSet F C γ scaleCoeff scaleRep R := by
-  refine ⟨⟨⟨?_, Metric.mem_ball_self one_pos⟩,
-    contains_germ_displayedTerminalUsesDomain F C γ scaleCoeff scaleRep _⟩,
-    (Set.Subset.trans subset_closure R.ordinary.closure_inside) R.ordinary.contains_germ⟩
-  simpa only [Set.mem_preimage, Complex.ofReal_re] using C.ordinary_contains
 
 /-- The request room cut by fixed per-generated-use radii. -/
 def displayedSourceRoom {Tag : Type} (F : FlagSignature m k)
@@ -762,7 +702,6 @@ theorem displayedSourceRoom_larger_subset_terminal {Tag : Type} (F : FlagSignatu
   fun _ hz => displayedTerminalUsesDomain_append_left F C γ scaleCoeff scaleRep _ _
     (displayedSourceRoom_larger_subset F C γ scaleCoeff scaleRep R hz).1.2
 
-
 /-! ### Item lists of the displayed core
 
 For each item of a request, the base domains that the displayed preparation uses through the base
@@ -894,8 +833,6 @@ def displayedUseLists {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F
     (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
     (u : PacketDomainUse m) : List (Set (ComplexSpace n)) :=
   displayedMainUseDomains F C γ scaleCoeff scaleRep u
-
-#print axioms taylorFactorUsesAt_sameOwner
 
 end
 

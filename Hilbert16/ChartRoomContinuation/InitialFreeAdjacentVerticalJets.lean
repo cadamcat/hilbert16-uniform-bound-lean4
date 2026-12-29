@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialCappedVerticalJets
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentVerticalRules
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.VertCalc
 /-! # Second vertical jets at consecutive free nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -126,7 +117,5 @@ theorem initialFreeAdjacent_vertical_jets_exists {J K : ℝ} (realCap : 0 ≤ J)
   · have compare : G ≤ C := le_add_of_nonneg_left verticalCap
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right compare (zero_le_one.trans gapOne))
       (plog_nonneg gapOne _)
-
-#print axioms initialFreeAdjacent_vertical_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

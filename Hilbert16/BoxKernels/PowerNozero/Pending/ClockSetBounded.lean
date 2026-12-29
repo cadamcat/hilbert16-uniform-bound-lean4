@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.ClockSet
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Boundedness of power-clock passage argument sets
 

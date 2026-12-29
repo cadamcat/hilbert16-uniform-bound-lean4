@@ -1,48 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenMixedShort
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LGBase
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MxB1
 import Hilbert16.TerminalAnnuli.MxB2
-import Hilbert16.TerminalAnnuli.MxB3
 import Hilbert16.TerminalAnnuli.MxB4
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.MxBOp
-import Hilbert16.TerminalAnnuli.ShortAdm
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Straightened short letters: system points over admitted base points
 
@@ -232,8 +195,5 @@ theorem mb_out (hfit : MxFit N D M1 Lmax R B Nst)
   rw [show (mbIt L0 hu i j N Z D R hR B Nst).eval _ = _ from hit, h0, h1, h2, mb_lg0, mb_lg2]
   unfold gMxMismatch gLen
   ring
-
-#print axioms mbZA_ext
-#print axioms mb_out
 
 end Hilbert16.TerminalAnnuli

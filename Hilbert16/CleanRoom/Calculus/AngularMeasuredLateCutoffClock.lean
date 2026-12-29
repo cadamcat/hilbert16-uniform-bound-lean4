@@ -1,38 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredCutoffBaseline
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredCutoffEngine
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.CutoffGtSmall
-import Hilbert16.Separation.GapDynamics
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredCutoffEngine
 /-! # Source ratios with a fixed clock allowance
 
 The source cost is compared on the same readiness inventory. The real
 floors and the size constraints on the target use only rate and gap
 comparisons. Source: `03-separation.tex:521–795,1335–1427`.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -728,55 +702,5 @@ theorem exists_bounded_cutoff_gt_ratio_core_clockWithin_of_spare (G : CoupledFam
           (Q.bufferPower : ℝ) * ((A.test i).path.referenceLog child z.re + Real.log Kl)) := by
         rw [Real.exp_add, Real.exp_log hd₀]
       _ ≤ _ := mul_le_mul_of_nonneg_right (multiplier_floor i sourceSign q) (Real.exp_pos _).le
-
-set_option maxHeartbeats 80000000 in
-/-- Bounded-slope ratio at preceding-fringe targets for cutoff sources whose leading child lies beyond the outer index,
-with a factor which reads no constant of the members' geometries: `boundedCutoffGtFactor`,
-`σ e^{-2(high D + 1)} / (4 (Σ ε + 2) K)`, `K = cutoffGtSmallConstant (e / 2)` the gap constant of the small regime for a
-common lower bound `e` of the angles.
-Source: `03-separation.tex:574–616, 640–700`. -/
-theorem exists_bounded_cutoff_gt_ratio_core_measured_clockWithin (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G)
-    (far : CoupledFarThreshold G) {v : ℝ}
-    (farClock : ClockValuesAtMost far.threshold v) (e : ℝ) (he : 0 < e) (heps : ∀ i j, j < p → e ≤ (A.test i).geometry.epsilon j)
-    {d d₀ : ℝ} (hd : 0 < d) (hd₀ : 0 < d₀)
-    (multiplier : ∀ i sign, Fin (G.packet i sign).sourceCount → ℝ)
-    (multiplier_floor : ∀ i sign q, d₀ ≤ multiplier i sign q) :
-    ∀ ρ high compc : ℝ, 0 < ρ → 0 < high → 0 < compc →
-      ∃ H : CoupledFarThreshold G, ClockValuesAtMost H.threshold v ∧
-        (∀ i u, H.threshold.Ready (A.test i).path u → far.threshold.Ready (A.test i).path u) ∧
-        ∀ i (hp : 0 < p.val) a, (∃ sign, a ∈ coupledDomain (B.narrowing i).geometry sign p) →
-          H.threshold.Ready (A.test i).path a.re →
-          precedingSlope (A.test i).path p hp a.re ≤ high →
-          (A.test i).path.scale p a.re * precedingSlope (A.test i).path p hp a.re /
-              (1 + precedingSlope (A.test i).path p hp a.re) / compc ≤ B.x i a →
-          ∀ sourceSign q z, z ∈ coupledDomain (B.narrowing i).geometry sourceSign p →
-            (A.test i).geometry.commonStart + 1 ≤ z.re →
-            ((G.packet i sourceSign).source q).value z ≠ 0 → ρ * B.x i a ≤ B.x i z →
-            ∀ (rule : C.Cutoff) (r : Fin m) (hrj : r < (G.packet i sourceSign).sourceBand q)
-            (hr : r ∉ Set.range F.freeNode)
-            (hbefore : ∀ l, l < (G.packet i sourceSign).sourceBand q → F.coefficient r l = 0)
-            (cosineNode : Option (Fin m))
-            (hlater : ∀ l, cosineNode = some l → (G.packet i sourceSign).sourceBand q ≤ l),
-            ((G.packet i sourceSign).source q).mechanism =
-              .cutoff rule r hrj hr hbefore cosineNode hlater →
-            ∀ child : Fin m, 0 < F.coefficient r child →
-              (∀ l, l < child → F.coefficient r l = 0) → p < child →
-            d ≤ multiplier i sourceSign q * ((G.packet i sourceSign).source q).costLower →
-            boundedCutoffGtFactor d compc B.comparison ρ high (∑ j, Q.epsilon j) e *
-              Real.exp (precedingGap (A.test i).path p hp a.re) /
-              precedingGapSpeed (A.test i).path p hp a.re * B.x i z ≤
-                multiplier i sourceSign q * ((G.packet i sourceSign).source q).cost z := by
-  intro ρ high compc ρ0 high0 comp0
-  obtain ⟨H, clock, ready, estimates⟩ := exists_bounded_cutoff_gt_ratio_core_clockWithin_of_spare G Q B
-    far farClock e he heps hd hd₀ multiplier multiplier_floor ρ high compc ρ0 high0 comp0
-  refine ⟨H, clock, ready, ?_⟩
-  intro i hp a ha paid slope comparison sourceSign q z hz start active barrier rule r hrj hr hbefore
-    cosineNode hlater hmech child positive leading late _
-  exact estimates i hp a ha paid slope comparison sourceSign q z hz start active barrier rule r hrj hr hbefore
-    cosineNode hlater hmech child positive leading late
-
-#print axioms exists_bounded_cutoff_gt_ratio_core_clockWithin_of_spare
-#print axioms exists_bounded_cutoff_gt_ratio_core_measured_clockWithin
 
 end Hilbert16.CleanRoom

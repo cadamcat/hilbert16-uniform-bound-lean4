@@ -1,7 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.ZeroNumerator
 /-! # Positive finite coefficient scales for polynomial normalization -/
 
@@ -13,10 +10,6 @@ open Set Hilbert16.Preparation
 
 def polynomialCoefficientScale (M : ℕ) (P : Polynomial ℝ) : ℝ :=
   ∑ k : Fin (M + 1), |P.coeff k.val|
-
-theorem polynomialCoefficientScale_nonnegative (M : ℕ) (P : Polynomial ℝ) :
-    0 ≤ polynomialCoefficientScale M P :=
-  Finset.sum_nonneg (fun _ _ => abs_nonneg _)
 
 theorem abs_coeff_le_polynomialCoefficientScale (M : ℕ) (P : Polynomial ℝ) (k : Fin (M + 1)) :
     |P.coeff k.val| ≤ polynomialCoefficientScale M P := by
@@ -45,12 +38,6 @@ theorem coefficientNormalizedPolynomial_scale {M : ℕ} (P : Polynomial ℝ)
     abs_of_pos (polynomialCoefficientScale_positive P hdegree hP)]
   exact inv_mul_cancel₀ (ne_of_gt (polynomialCoefficientScale_positive P hdegree hP))
 
-theorem coefficientNormalizedPolynomial_coeff_le {M : ℕ} (P : Polynomial ℝ)
-    (hdegree : P.natDegree ≤ M) (hP : P ≠ 0) (k : Fin (M + 1)) :
-    |(coefficientNormalizedPolynomial M P).coeff k.val| ≤ 1 := by
-  have h := abs_coeff_le_polynomialCoefficientScale M (coefficientNormalizedPolynomial M P) k
-  rwa [coefficientNormalizedPolynomial_scale P hdegree hP] at h
-
 theorem polynomialCoefficientScale_definable {n : ℕ} {B : Set (Space n)}
     (hB : GloballySubanalytic B) {P : Space n → Polynomial ℝ}
     (hP : DefinablePolynomialFamily B P) (M : ℕ) :
@@ -64,9 +51,5 @@ theorem coefficientNormalizedPolynomial_definable {n : ℕ} {B : Set (Space n)}
     DefinablePolynomialFamily B (fun v => coefficientNormalizedPolynomial M (P v)) :=
   (DefinablePolynomialFamily.C hB
     (globallySubanalyticOn_inv (polynomialCoefficientScale_definable hB hP M))).mul hB hP
-
-#print axioms polynomialCoefficientScale_positive
-#print axioms coefficientNormalizedPolynomial_scale
-#print axioms coefficientNormalizedPolynomial_definable
 
 end Hilbert16.ScalarSubdivision

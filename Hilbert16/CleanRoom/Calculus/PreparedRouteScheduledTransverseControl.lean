@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseGap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseSlope
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # The transverse derivative controls the missing ordinary entry -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -64,7 +44,5 @@ theorem ScheduledTransverse.derivative_control {w : Fin (D.d+1)} (reg : Schedule
     have : k.val ≠ j.val := fun same => ne (eq.trans (congrArg (Fin.castAdd _) (Fin.ext same)))
     omega
 
-
-#print axioms ScheduledTransverse.derivative_control
 
 end Hilbert16.CleanRoom.Route

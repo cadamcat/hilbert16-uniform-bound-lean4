@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawNativeLaterDemand
 /-! # The ceilings of previously selected polynomial joins -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

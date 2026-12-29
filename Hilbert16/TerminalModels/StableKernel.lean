@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalModels.AnalyticKernels
-import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableFlow
 import Hilbert16.TerminalModels.StableMargins
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.TerminalModels.StableFlow
 /-! # Actual stable kernels with finite margins and a uniform state tube -/
 
 noncomputable section
@@ -96,15 +90,5 @@ theorem stableKernel_state_room (S : StableSpec) : UniformKernelStateRoom (stabl
       ‖Fin.tail (Fin.init x) - S.parameterCenter‖ < S.parameterRadius / 2 at hx
     linarith only [hx.2.2, S.parameterRadius_positive]
   exact ⟨stableSlowArgument_room S _ hη t z ht hzstate, hzstate⟩
-
-theorem stable_kernel (S : StableSpec) :
-    ∃ K : ScalarKernel (S.ordinaryDimension + 1 + 1),
-      Nonempty (StableCertificate K S) ∧ UniformKernelStateRoom K :=
-  ⟨stableKernel S, ⟨stableCertificate S⟩, stableKernel_state_room S⟩
-
-#print axioms stableKernel
-#print axioms stableCertificate
-#print axioms stableKernel_state_room
-#print axioms stable_kernel
 
 end Hilbert16.TerminalModels

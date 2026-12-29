@@ -1,19 +1,6 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ChargeSeries
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.PassageExistence
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageRoom
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.ChargeSeries
 /-!
 # Definitions for the charge description of the continued damped passage
 

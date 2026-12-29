@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.DependentBlockEndLimits
 import Hilbert16.ChartRoomContinuation.DependentDifferenceLimits
-import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
-import Hilbert16.FlagPaths.Blocks
 /-! # Real growth at dependent chart nodes and gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -75,9 +65,5 @@ theorem interpolatedPath_dependent_free_gap_half_growth
       t.path.rate d u - t.path.rate e u := by
   obtain ⟨value, rate⟩ := interpolatedPath_dependent_free_gap_limits E t I rules child order run
   exact half_growth_of_scale_limits child.2.2.1 (t.geometry.rate_diverges j) value rate
-
-#print axioms interpolatedPath_dependent_half_growth
-#print axioms interpolatedPath_dependent_gap_half_growth
-#print axioms interpolatedPath_dependent_free_gap_half_growth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Retest.FormalArray
 import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.SupportAlgebra
 /-!
 # Packet coefficient trees

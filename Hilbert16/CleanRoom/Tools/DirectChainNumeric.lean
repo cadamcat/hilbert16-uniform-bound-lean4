@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ResidualPartials
-import Hilbert16.CleanRoom.Tools.ResidualGraphOrder
 import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
 /-! # A normalized chain with the retained scale derivatives fixed
 
@@ -11,7 +8,6 @@ or by an affine ordinary background. At scale values at least one,
 every fresh scale derivative has magnitude at least one.
 Source: `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -94,8 +90,5 @@ theorem ResidualGraph.fresh_partial_lower (graph : ResidualGraph F S last) {z d 
         rw [(graph.2.2 i l dep kept).2 no,zero_mul]
       rw [rows i dep,sum,zero_add,abs_mul,abs_of_nonneg (by linarith [scale i])]
       exact one_le_mul_of_one_le_of_one_le (scale i) (background i fresh dep max)
-
-#print axioms nextAdded.exists
-#print axioms ResidualGraph.fresh_partial_lower
 
 end Hilbert16.FlagSequences

@@ -3,21 +3,10 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.RateDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.ServedTransitions
 import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.RateDemands
 /-! # The sheets of the graph pay the demands
 
 The real derivative of the equations in the unknowns is within one half of an isomorphism. Its complex linear part differs
@@ -26,7 +15,6 @@ depends on the isomorphism alone. Bounded derivatives of the outer sheet and exp
 difference of two sheets pay the remaining demands on the sheets.
 Source: `04-calculus.tex:210–220,839–869,889–925,943–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -254,8 +242,5 @@ theorem exists_regular (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) : ∃ c > 0
     rw [(slotD_congr (near r) _).eq_of_nhds, (slotD_congr (near r) _).eq_of_nhds]
   rw [← e]
   exact anti r l
-
-#print axioms det_lower
-#print axioms exists_regular
 
 end Hilbert16.CleanRoom.Series

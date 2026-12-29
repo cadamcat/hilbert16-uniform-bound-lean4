@@ -1,25 +1,10 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.Preparation.DefinableComposition
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DefinableReducedWritings
 import Hilbert16.Preparation.DistinctCenterRecenterCovers
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableTuples
+import Hilbert16.Preparation.DefinableReducedWritings
 import Hilbert16.TerminalModels.AnnulusZoneRootPkg
-import Hilbert16.TerminalModels.BoxDataChoice
-import Hilbert16.TerminalModels.ContactChartPieces
-import Hilbert16.TerminalModels.LaterFrameRootAssembly
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.Pending.DefinableChoiceLast
-import Hilbert16.TerminalModels.Pending.HolomorphicLipschitz
-import Hilbert16.TerminalModels.RootChartCover
 /-! # Prepared simple-root boxes from small values and slopes
 
 Let a piece carry pure-time profiles and a bounded analytic factor with room
@@ -403,7 +388,5 @@ theorem exists_seed_root_box (profiles : ScalarProfiles a) {n : ℕ}
     zeroRoot_definable := by
       have : (fun p => root p 0) = t₀ := by funext p; simp [root]
       rw [this]; exact ht₀def }⟩
-
-#print axioms exists_seed_root_box
 
 end Hilbert16.TerminalModels

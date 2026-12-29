@@ -3,45 +3,8 @@ import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.GermTransfer
-import Hilbert16.CleanRoom.Calculus.MarkEvaluation
 import Hilbert16.CleanRoom.Calculus.MemberPoints
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.SolvedBandBounds
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedJoins
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TerminalJets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The estimates of a solved member from read sheets and served nodes
 
 The sheets of the graph are read on the bands, and two adjacent sheets serve the requested transitions and the small transition
@@ -49,7 +12,6 @@ of every background on the owning fringes. Then the evaluated solved member has 
 the canonical truncations of its trees.
 Source: `03-separation.tex:78–205`; `04-calculus.tex:46–158,280–306,494–537,905–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -170,21 +132,6 @@ theorem BandEstimates.memberWithPrecisions {E : ∀ i, PacketEvaluation solved (
     have hp : p' ≤ β := min_le_right _ _
     nlinarith [mul_le_mul_of_nonneg_right hp positive]
 
-/-- The solved member bounds at a common precision for bands and collars. -/
-theorem BandEstimates.member {E : ∀ i, PacketEvaluation solved (A.test i)} {H : RateThreshold m} {c p β M : ℝ}
-    (bands : BandEstimates D path C clean hC inside marks tag direction lists E H c p) (rooms : A.InAngularRooms) (p0 : 0 < p) (c0 : 0 < c)
-    (β0 : 0 < β) (words : List (ComplexDerivativeSlot (n + k)) → Prop) (nil : words []) (all : ∀ w ∈ W.derivatives, words w)
-    (joins : ∀ i l sign (j : Fin m) (h : j.val + 1 < m) z, z ∈ ((A.test i).geometry.room sign j).fringe → H.Ready (A.test i).path z.re →
-      ∀ w, words w → ‖((E i).background sign j l).jet w z - ((E i).background sign ⟨j.val + 1, h⟩ l).jet w z‖ ≤
-        Real.exp (-β * (((A.test i).geometry.determination sign j).scale j z).re))
-    (terminal : TerminalBounded E M) :
-    ∃ L c' p', c ≤ c' ∧ 1 ≤ c' ∧ 0 < p' ∧ MemberBounds E ⟨H.comparisons ++ (farThreshold m L).comparisons⟩ c' p' := by
-  obtain ⟨L, c', joinPrecision, grows, one, joinPositive, bounds⟩ :=
-    BandEstimates.memberWithPrecisions D path C clean hC inside marks tag direction lists
-      bands rooms p0 c0 β0 words nil all joins terminal
-  refine ⟨L, c', min (min p β) joinPrecision, grows, one, lt_min (lt_min p0 β0) joinPositive, ?_⟩
-  exact bounds.monoWithPrecisions (fun _ _ h => h) (zero_le_one.trans one) le_rfl (min_le_left _ _) (min_le_right _ _)
-
 /-- The transitions of an evaluated solved member with the canonical truncations. The old items of a transition are fixed with it.
 The kept old items and the demands come before the item domains of the solved core.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–158,280–306,494–537,1005–1105`. -/
@@ -268,40 +215,6 @@ theorem exists_member_transitions_lists (logs : ∀ sign j, C.logarithm sign j j
     obtain ⟨U, _⟩ := (hX t lists W words ι A _ H' c' (one.trans le) (served t ht H' weaker)).2.2 l nz asked
     exact ⟨U⟩
 
-/-- The transitions of an evaluated solved member with the canonical truncations. The old items of a transition are fixed with it.
-Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–158,280–306,494–537,1005–1105`. -/
-theorem exists_member_transitions (logs : ∀ sign j, C.logarithm sign j j = S.context.logarithm sign j j) {gain c : ℝ} (gain0 : 0 < gain)
-    (c0 : 0 < c) (low : ∀ sign (j : Fin m), ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g) :
-    ∃ kept : TransitionRequest m → Finset (OldItem m q), ∀ N : ℕ, ∃ X : TransitionRequest m → Finset (Demand m n k q),
-      (∀ t, ∀ d ∈ X t, d.Within (kept t)) ∧
-      ∀ (W : PacketRequest m n k b), (∀ w ∈ W.derivatives, w.length ≤ N) → ∀ (ι : Type) (A : ControlledPacketTests F b W ι)
-        {Y Y' : Finset (Bool × PacketLabel m)}, TransitionLabels D path C clean hC inside marks tag direction lists W Y Y' →
-        ∀ {t t' : Finset (OldItem m q)} {N' : ℕ} {C₀ : ℝ} (cover : ∀ y ∈ Y, coverItems (contextSymbols S) C.toPacketAtlas clean hC y.1 y.2 ⊆ t)
-        (cover' : ∀ l, ∀ y ∈ Y', coverItems (contextSymbols S) (C.backgroundAtlas l) true (fun _ => C.background_positive l) y.1 y.2 ⊆ t')
-        (seed : ∀ i, PacketFlagEvaluation solved (A.test i)) (last : ι → Bool → G.Lift) {H H₀ : RateThreshold m} (common : CommonFar A H)
-        (marked : ∀ i (z : ℂ), (A.test i).InWindow H z.re → MarkedAt solved (A.test i) (seed i).lift (last i) z)
-        {size mass size' mass' : ι → Bool → Fin m → ℂ → ℝ}, (∀ i u, H₀.Ready (A.test i).path u → H.Ready (A.test i).path u) →
-        ∀ (pmark : ι → Bool → Fin m → G.Lift), (∀ i sign (j : Fin m) z, z ∈ ((A.test i).geometry.room sign j).belowSide →
-          H.Ready (A.test i).path z.re → SameGerms solved sign j ((seed i).lift sign j) (pmark i sign j) ((A.test i).input z) ∧
-            SameGerms solved sign j (pmark i sign j) ((seed i).lift sign j) ((A.test i).input z)) →
-        BandsRead C.toPacketAtlas clean A pmark t N' H c C₀ size mass →
-        (∀ l, BandsRead (C.backgroundAtlas l) true A pmark t' N' H c C₀ size' mass') →
-        (∀ i, TerminalCovered D path C clean hC inside marks tag direction lists (A.test i) (last i) Y Y' H) →
-        (∀ t ∈ W.transitions, FringeServed C clean A pmark last H gain c (X t) t.sign t.band) →
-        ∀ (cuts : WorkingCuts solved W),
-          (∀ t ht, cuts.truncation t ht = sourcePrefixTruncation (solved).tree t.sign t.band t.prefixValues t.budget) →
-          (∀ l sign j t ht matchAt, cuts.backgroundTruncation l sign j t ht matchAt =
-            sourcePrefixTruncation ((solved).backgroundAtlas l).tree sign j 0 t.budget) →
-          ∀ c₁, 1 ≤ c₁ → PointTransitions A (solvedEvaluation D path C clean hC inside marks tag direction lists seed last common marked)
-            H₀ c₁ cuts := by
-  obtain ⟨kept, -, stage⟩ := exists_member_transitions_lists D path C clean hC inside marks tag direction logs gain0 c0 low
-  exact ⟨kept, fun N => by obtain ⟨X, within, h⟩ := stage N; exact ⟨X, within, h lists⟩⟩
-
 end Core
-
-#print axioms BandEstimates.memberWithPrecisions
-#print axioms BandEstimates.member
-#print axioms exists_member_transitions
-#print axioms exists_member_transitions_lists
 
 end Hilbert16.CleanRoom.Series

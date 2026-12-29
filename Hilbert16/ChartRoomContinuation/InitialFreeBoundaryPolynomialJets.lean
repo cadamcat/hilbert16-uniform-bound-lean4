@@ -1,14 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryTowerData
 import Hilbert16.ChartRoomContinuation.InitialVerticalTowerPolynomial
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Finite vertical jets of the actual free boundary logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -88,7 +83,5 @@ theorem initialFreeBoundary_vertical_polynomial_exists {m k : ℕ} (F : FlagSign
       ((pow_le_pow_right₀ (by linarith only [ROne]) polyLe).trans
         (pow_le_pow_left₀ (by linarith only [ROne]) (by linarith only [ROne]) _)) CNonnegative
     _ = _ := by rw [mul_pow, mul_assoc]
-
-#print axioms initialFreeBoundary_vertical_polynomial_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

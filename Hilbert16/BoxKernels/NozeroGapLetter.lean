@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystemWitness
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.ExplicitGraph
-import Hilbert16.BoxKernels.NozeroSubarcGerm
+import Hilbert16.Rotation.ParameterFlow
+import Hilbert16.TerminalModels.ConstantStateEndpoints
 import Hilbert16.BoxKernels.OrdinaryLiteral
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalModels.EndpointFirstIntegral
-import Hilbert16.TerminalModels.LiteralArithmetic
 /-!
 # An ordinary letter for one scalar chart gap
 
@@ -338,64 +325,5 @@ def gapLetter (e : Space 4) (ρ : ℝ) (hρ : 0 < ρ) (φ : Space 4 → ℝ)
 @[simp] theorem gapLetter_mismatch (e : Space 4) (ρ : ℝ) (hρ : 0 < ρ)
     (φ : Space 4 → ℝ) (hφ : AnalyticOnNhd ℝ φ (ball e (2 * ρ))) :
     (gapLetter e ρ hρ φ hφ).presentation.physicalMismatch = φ := rfl
-
-theorem append_zero_left (p : Space 0) (x : Space 4) : Fin.append p x = x := by
-  ext i
-  fin_cases i <;> simp [Fin.append, Fin.addCases]
-
-/-- Every scalar subarc is a terminal subarc of an ordinary letter whose
-mismatch is the transverse chart gap.
-Source: 09-subdivision.tex:78–105; 10-terminal.tex:764–844. -/
-theorem exists_scalar_subarc_terminal_subarc
-    {d a : ℕ} {A : PolynomialFieldFamily d a} (P : ScalarIdentityPiece A)
-    (V : PolynomialVectorField) (curve : ℝ → Plane) (start finish : ℝ)
-    (subarc : ScalarSubarc P V curve start finish) :
-    ∃ L : TerminalLetter, Nonempty (TerminalSubarc L V curve start finish) := by
-  obtain ⟨G, hduration, hfollows, clock, room, hopen, he, hsub, factor, hfactor, hnonzero,
-      hchart⟩ := exists_scalar_subarc_hit_factor P V curve start finish subarc
-  let e := endpointPair (curve start) (curve finish)
-  let φ : Space 4 → ℝ := fun x =>
-    chartRead P (A.parameter V) clock (rightEndpoint x) -
-      chartRead P (A.parameter V) clock (G.flow x (G.time x))
-  have hmis : AnalyticOnNhd ℝ G.mismatch room :=
-    (endpoint_mismatch_analytic G).mono hsub
-  have hprod : AnalyticOnNhd ℝ (fun x => factor x * G.mismatch x) room :=
-    hfactor.mul hmis
-  have hφroom : AnalyticOnNhd ℝ φ room :=
-    AnalyticOnNhd.congr hopen hprod fun x hx => (hchart x hx).symm
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hopen e he
-  have hρ : 0 < ε / 2 := half_pos hε
-  let ρ : ℝ := ε / 2
-  have htwo : 2 * ρ = ε := by ring
-  have hinner : ball e (2 * ρ) ⊆ room := by simpa [ρ, htwo] using hball
-  have hhalf : ball e ρ ⊆ ball e (2 * ρ) := ball_subset_ball (by linarith : ρ ≤ 2 * ρ)
-  have hφ : AnalyticOnNhd ℝ φ (ball e (2 * ρ)) := hφroom.mono hinner
-  let L := gapLetter e ρ hρ φ hφ
-  refine ⟨L, ⟨{
-    flow := G
-    duration := hduration
-    follows := hfollows
-    tied := {
-      room := ball e ρ
-      room_open := isOpen_ball
-      contains := mem_ball_self hρ
-      flow_room := fun x hx => hsub (hinner (hhalf hx))
-      argument_room := fun x hx => by
-        unfold L
-        simp only [gapLetter, gapPresentation, gapArgumentGraph, explicitArgumentGraph]
-        rw [append_zero_left]
-        exact hx
-      factor := factor
-      factor_analytic := hfactor.mono fun x hx => hinner (hhalf hx)
-      factor_nonzero := fun x hx => hnonzero x (hinner (hhalf hx))
-      identity := fun x hx => by
-        have hxroom : x ∈ room := hinner (hhalf hx)
-        unfold L
-        simp only [gapLetter]
-        rw [append_zero_left]
-        exact hchart x hxroom } }⟩⟩
-
-#print axioms gapLetter
-#print axioms exists_scalar_subarc_terminal_subarc
 
 end Hilbert16.BoxKernels

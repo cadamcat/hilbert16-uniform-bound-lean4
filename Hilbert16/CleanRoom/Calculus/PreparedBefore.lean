@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.GraphRayRates
 import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.GraphRayRates
 /-! # The prepared interval before a working cut
 Source: `02-flags.tex:288–322,502–508`; `04-calculus.tex:34–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,17 +53,5 @@ def PreparedBeforeData.ofRestriction {reserve : ℝ} (nonnegative : 0 ≤ reserv
       rw [sub_sub]
       exact explicit i
     floor := floor
-
-theorem preparedBefore_of_restriction {reserve : ℝ} (nonnegative : 0 ≤ reserve)
-    {Q : PacketRequest m n k b} (long : Q = R.withBackstep (R.backstep + reserve) (le_add_of_nonneg_right nonnegative))
-    (B : ControlledPacketTests F b Q ι) (fit : R.Refines Q) (order : R.taylorOrder = Q.taylorOrder)
-    (angular : B.InAngularRooms)
-    (explicit : ∀ i, ExplicitRulesTo (B.test i).path ((B.test i).workingAnchor - Q.backstep))
-    (floor : FloorAfterStarts B) : PreparedBefore (B.weaken fit order) reserve := by
-  subst Q
-  exact ⟨nonnegative, ⟨PreparedBeforeData.ofRestriction nonnegative B fit order angular explicit floor⟩⟩
-
-#print axioms preparedBefore_of_restriction
-#print axioms PreparedBeforeData.rateAgreement
 
 end Hilbert16.CleanRoom

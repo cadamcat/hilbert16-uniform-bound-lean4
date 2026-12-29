@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.SmallFieldFlow
 import Hilbert16.PowerAnnuli.Short.ShortCompact
-import Hilbert16.PowerAnnuli.Short.StepChain
-import Hilbert16.PowerAnnuli.Short.StepFlow
 /-!
 # Reversed chains of a normalized power passage
 

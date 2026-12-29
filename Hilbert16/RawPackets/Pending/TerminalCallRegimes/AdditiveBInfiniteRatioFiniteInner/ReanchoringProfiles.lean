@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CenterSource
 /-! # Exact residual additive profiles after changing the initial clock
 
@@ -9,7 +8,6 @@ Source: 06-additive.tex:62–86; 10-terminal.tex:530–555,890–945;
 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Hilbert16.Blueprint

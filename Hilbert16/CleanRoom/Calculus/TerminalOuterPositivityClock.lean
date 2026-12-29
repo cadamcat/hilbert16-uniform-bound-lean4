@@ -1,27 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterBandClock
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.FringeLeftHeights
-import Hilbert16.Separation.InnerBarrier
-import Hilbert16.Separation.InnerPositivity
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
 /-! # Outer barrier positivity on the retained contours
 
 The absolute comparisons through the inner collars and the positivity
@@ -29,7 +6,6 @@ of each pure band give a common gate without increasing the clock.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -315,10 +291,5 @@ theorem exists_fullCoupled_inner_barrier_positive_threshold_clockWithin (base : 
       _ ≤ _ := add_le_add hlog (hlogBand p (Or.inl le_rfl))
   exact (hpositive i sign j z scale L W K hjp hband hheight hjgood hfar hW hWupper hK
     hscaleError hlogError).1
-
-#print axioms exists_adjacent_band_absolute_decay_clockWithin
-#print axioms exists_fullRaw_inner_band_approximation_clockWithin
-#print axioms exists_belowGood_barrier_positive_threshold_clockWithin
-#print axioms exists_fullCoupled_inner_barrier_positive_threshold_clockWithin
 
 end Hilbert16.CleanRoom

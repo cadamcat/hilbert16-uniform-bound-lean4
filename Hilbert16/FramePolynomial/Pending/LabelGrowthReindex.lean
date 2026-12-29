@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial

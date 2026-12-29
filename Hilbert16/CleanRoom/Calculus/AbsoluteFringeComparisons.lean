@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCollarPhases
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterPacket
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceEscape
 import Hilbert16.Separation.TargetComparisons
+import Hilbert16.CleanRoom.Calculus.AbsoluteCollarPhases
 /-! # Target comparisons on the preceding fringe, by numbers
 
 Above the owning good contour a later cosine is at most eight times the relative rate gap
@@ -29,8 +8,6 @@ Above the owning good contour a later cosine is at most eight times the relative
 barrier is comparable with `Re Z_p` and with `e^{f_p} r/(1+r)` from a comparison which is a number
 (`exists_proxy_fringe_comparisons_absolute`); the constants of the members' geometries enter only the thresholds.
 Source: `03-separation.tex:529–534, 556–573`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -532,8 +509,5 @@ theorem exists_proxy_fringe_comparisons_absolute (Q : CoupledQuantitativeControl
   · calc B.x i a ≤ 4 * (B.scale i p a).re := by linarith
       _ ≤ comparison * (B.scale i p a).re :=
           mul_le_mul_of_nonneg_right hc3 (by linarith)
-
-#print axioms later_cos_bounds_above_good_absolute
-#print axioms exists_proxy_fringe_comparisons_absolute
 
 end Hilbert16.CleanRoom

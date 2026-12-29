@@ -1,79 +1,7 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterEndpointArgs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanAdd
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanMul
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.BoxMono
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.Basic
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.CauchyEval
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.InitialAtoms
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.PureLeftState
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterEndpointArgs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.WordTransfer
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.OuterDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerWorking
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualOuterSlot
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.TransferDefs
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowProfileEuler
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordForcing
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Endpoint polynomial atoms and outer anchor-normalized word atoms
 
@@ -2943,15 +2871,6 @@ theorem segment_quadrature_bound_on_segment {z₀ z₁ : ℂ} {E E' : ℂ → �
     _ ≤ ‖E z₀‖ + ‖g s - E z₀‖ := norm_add_le _ _
     _ ≤ ‖E z₀‖ + M * ‖z₁ - z₀‖ := add_le_add le_rfl (hmvt.trans hle)
 
-/-- Mean-value quadrature bound along `[z₀, z₁]` for a holomorphic error function `E : ℂ → ℂ`. -/
-theorem segment_quadrature_bound {z₀ z₁ : ℂ} {E E' : ℂ → ℂ} {M : ℝ} (hM : 0 ≤ M)
-    (hder : ∀ t ∈ Icc (0 : ℝ) 1,
-      HasDerivAt E (E' (z₀ + (t : ℂ) * (z₁ - z₀))) (z₀ + (t : ℂ) * (z₁ - z₀)))
-    (hbd : ∀ t ∈ Icc (0 : ℝ) 1, ‖E' (z₀ + (t : ℂ) * (z₁ - z₀))‖ ≤ M) :
-    ‖E z₁‖ ≤ ‖E z₀‖ + M * ‖z₁ - z₀‖ := by
-  have h1 := segment_quadrature_bound_on_segment hM hder hbd 1 ⟨zero_le_one, le_rfl⟩
-  simpa using h1
-
 /-- Evaluation bound for a polynomial of degree `≤ D` from a coefficient-sum bound. -/
 theorem eval_norm_le_sum_coeff_mul_pow (P : ℂ[X]) (D : ℕ) (hdeg : P.natDegree ≤ D) (Δ : ℂ) :
     ‖P.eval Δ‖ ≤ (∑ l ∈ Finset.range (D + 1), ‖P.coeff l‖) * (1 + ‖Δ‖) ^ D := by
@@ -2987,7 +2906,6 @@ theorem norm_exp_rat_log_le_pow (c : ℚ) {z : ℂ} {M : ℝ} (hz1 : 1 ≤ ‖z�
       ≤ Real.exp ((⌈|((c : ℚ) : ℝ)|⌉₊ : ℝ) * Real.log M) := Real.exp_le_exp.mpr hprod
     _ = M ^ ⌈|((c : ℚ) : ℝ)|⌉₊ := by
         rw [Real.exp_nat_mul, Real.exp_log (lt_of_lt_of_le zero_lt_one hM1)]
-
 
 /-! ### 5. Anchor tail comparison, backward quadrature induction, and `isAtomic_wordFundamental_outer` -/
 

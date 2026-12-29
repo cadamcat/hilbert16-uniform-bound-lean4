@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleFloor
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Returning a power to a stage with the same scale coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -51,7 +39,5 @@ theorem scheduled_returned_power {r l : ℕ} (e : Fin r ↪o Fin D.m) (keep : �
   · apply le_of_pow_le_pow_left₀ (show 2*l ≠ 0 by omega) actual.le
     rw [prepared_centerRoot_power _ _ hl, scheduled_monomial_power, scheduled_monomial_power]
 
-
-#print axioms scheduled_returned_power
 
 end Hilbert16.CleanRoom.Route

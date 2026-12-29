@@ -2,7 +2,6 @@ import Hilbert16.CleanRoom.CenterExpansion
 import Hilbert16.CleanRoom.Tools.OrdinaryTaylorBound
 /-! # The uniform bound using the regular derivative coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -62,8 +61,5 @@ theorem normalized_regular_taylor_bound {f : ℝ → ℝ} {U : Set ℝ}
   · have eq : q=p-1 := by omega
     rw [eq,zero,abs_zero]
     positivity
-
-#print axioms regular_displacement_bound
-#print axioms normalized_regular_taylor_bound
 
 end Hilbert16.CleanRoom.VisibleCenter

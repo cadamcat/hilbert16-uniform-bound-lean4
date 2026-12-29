@@ -1,33 +1,11 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.Preparation.DefinableComposition
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.TerminalModels.ContactBoxForm
-import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
-import Hilbert16.TerminalModels.ContactChartPieces
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.ContactRootFactor
-import Hilbert16.TerminalModels.ContactRootGeometry
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.Pending.ContactOrdinaryDefinability
-import Hilbert16.TerminalModels.RescaledRootFields
-import Hilbert16.TerminalModels.RootChartCover
 import Hilbert16.TerminalModels.RootChartFinishers
-import Hilbert16.TerminalModels.RootChartPieces
-import Hilbert16.TerminalModels.RootHolomorphicCenter
-import Hilbert16.TerminalModels.RootShellBoxes
-import Hilbert16.TerminalModels.RootSmallCharts
-import Hilbert16.TerminalModels.RpowLipschitz
+import Hilbert16.TerminalModels.ContactRootGeometry
+import Hilbert16.TerminalModels.Pending.ContactOrdinaryDefinability
 /-! # Small root charts on contact charts of a root chart piece
 
 On a contact chart of a root chart piece, the contact factor is the Euler
@@ -186,12 +164,6 @@ theorem contact_chart_point {B : Set (Space a)} {c : Space a → ℝ}
     rfl
   rw [e]
   exact hch
-
-theorem norm_jointArgs_zero_le {m : ℕ} (w : ℂ) : ‖jointArgs (0 : ComplexSpace m) w‖ ≤ ‖w‖ :=
-  (pi_norm_le_iff_of_nonneg (norm_nonneg w)).2 fun i => by
-    refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-    · simp [jointArgs, Fin.append_left]
-    · simp [jointArgs, Fin.append_right]
 
 theorem dist_jointArgs_le_max {m : ℕ} (β β' : ComplexSpace m) (z z' : ℂ) :
     dist (jointArgs β z) (jointArgs β' z') ≤ max (dist β β') (dist z z') := by

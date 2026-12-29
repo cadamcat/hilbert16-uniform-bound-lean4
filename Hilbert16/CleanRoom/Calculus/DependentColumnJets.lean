@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.FreeColumnDescent
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxAffine
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # Two vertical jets of a whole band determination at one column
 
 The dependent logarithms of a determination are affine exponential sums of later logarithms and
@@ -18,7 +10,6 @@ smooth composition with an implicit graph.
 Source: `02-flags.tex:338–364,389–424,495–552`; `04-calculus.tex:46–57,839–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -453,8 +444,5 @@ theorem bandTrace_jets (F : FlagSignature m k) {C M : ℝ} (hC : 1 ≤ C) (hM : 
   · dsimp only [q]; omega
   · have lt := Fin.lt_def.mp h
     exact allGaps (j'.val - i.val - 1) i j' kept (by omega)
-
-#print axioms affine_vertical_jets
-#print axioms bandTrace_jets
 
 end Hilbert16.CleanRoom

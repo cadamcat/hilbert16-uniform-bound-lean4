@@ -1,18 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Held items of a preparation
 
 Source: 03-separation.tex:132–147,191–205;
 04-calculus.tex:141–158,280–304.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -40,13 +32,6 @@ def PreparationKeepsHeld (C : PacketCore Tag F n b)
     (prepare : PacketRequest m n k b → PacketRequest m n k b) : Prop :=
   ∀ {L R}, ListsFixedZeros C L → HeldDemandsKept L R →
     HeldPreparationItems (prepare L) (prepare R)
-
-/-- All cores on one flag use the same fixed zero items. -/
-theorem withZeros_eq_of_core (C D : PacketCore Tag F n b) (R : PacketRequest m n k b) :
-    withZeros C R = withZeros D R := by
-  have band : C.firstBand = D.firstBand :=
-    Fin.ext (C.firstBand_zero.trans D.firstBand_zero.symm)
-  simp only [withZeros, fixedZeroUses, fixedZeroTerminalBackgroundUses, band]
 
 namespace HeldPreparationItems
 
@@ -150,9 +135,5 @@ theorem of_core {prepare : PacketRequest m n k b → PacketRequest m n k b}
   fun zeros kept => law (zeros.of_core C) kept
 
 end PreparationKeepsHeld
-
-#print axioms PreparationKeepsHeld.of_withZeros
-#print axioms PreparationKeepsHeld.comp
-#print axioms PreparationKeepsHeld.of_core
 
 end Hilbert16.Blueprint

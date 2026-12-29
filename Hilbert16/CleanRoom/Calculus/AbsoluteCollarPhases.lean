@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.CollarPhases
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
 /-! # Later cosines on the collars without the constant of the geometry
 
 On a room whose error is at most `1 / 2`, a nonnegative height times the rate of the band is below `π`: up to the good
@@ -12,8 +8,6 @@ contour the band phase is below `π / 2` (`good_phase`), from there to the top o
 of the owning collar upward is at most six times `(ε_j + Λ_j - Λ_l)/Λ_j`
 (`later_cos_le_from_lower_collar_absolute`), a number in place of `2 + 2 C` with `C` the constant of the geometry.
 Source: `02-flags.tex:581–600,636–655`; `03-separation.tex:617–630`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 
@@ -164,8 +158,5 @@ theorem later_cos_le_from_lower_collar_absolute (geometry : AngularGeometry P) {
   exact (Real.sin_le (by linarith)).trans hupper
 
 end Phase
-
-#print axioms room_height_mul_rate_lt_pi
-#print axioms later_cos_le_from_lower_collar_absolute
 
 end Hilbert16.CleanRoom

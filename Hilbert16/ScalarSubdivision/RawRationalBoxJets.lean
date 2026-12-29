@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Raw rational state jets on full clock-domain fibers -/
 
 noncomputable section
@@ -45,7 +34,5 @@ theorem RationalDiskData.boxRealJet_eq_raw_on_clockDomain (D : RationalDiskData 
     exact congrArg Complex.re h
   rw [hfun, iteratedDeriv_const_mul_field]
   exact D.normalized_boxRealJet_eq_on_clockDomain hN B hv hs k
-
-#print axioms RationalDiskData.boxRealJet_eq_raw_on_clockDomain
 
 end Hilbert16.ScalarSubdivision

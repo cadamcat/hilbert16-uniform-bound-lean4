@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Complex.Basic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TailDefs
 /-!
 # Summing the tail bounds of the trees against the tree majorant

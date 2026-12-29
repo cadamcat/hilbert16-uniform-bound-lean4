@@ -1,45 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.FastAdmissibility
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.ComparableAdmissible
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Pending.RegimeFacts
-import Hilbert16.MixedLayers.Pending.SeparatedAdmissible
-import Hilbert16.MixedLayers.Pending.SmallAdmissible
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.MixedLayers.FastAdmissibility
+import Hilbert16.MixedLayers.Pending.ComparableAdmissible
+import Hilbert16.MixedLayers.Pending.SmallAdmissible
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.RawPackets.MixedChartFrameConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 import Hilbert16.RawPackets.UndampedMixedOrder
+import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 /-! # Canonical mixed recipes with concrete plan sources
 
 Flag-independent recipes retain admissibility, packet construction and chart
@@ -49,7 +16,6 @@ All input fractions and the order of choices are preserved.
 Source: `08-mixed.tex:209–1423,1491–1570`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

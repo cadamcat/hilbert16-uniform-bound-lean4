@@ -1,25 +1,6 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3Flat
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3Links
-import Hilbert16.TerminalAnnuli.L3PathCalc
-import Hilbert16.TerminalAnnuli.L3PathODE
 import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3Recover
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.TerminalAnnuli.L3Flat
+import Hilbert16.TerminalAnnuli.L3Links
 /-!
 # Pointwise bounds for small original profiles
 
@@ -215,11 +196,6 @@ theorem straight_args_mem {ε : ℝ} (hs : T.PathSmall ε) (aq βq : Fin r → �
   rw [hz]
   refine l3_args_mem T _ ?_ _ (fun j => straighten_small hs ord hord _ hX j)
   rw [mem_ball, dist_eq_norm] at hord; exact hord
-
-#print axioms args_mem
-#print axioms straighten_small
-#print axioms straighten_traj
-#print axioms straight_args_mem
 
 end L3Setup
 

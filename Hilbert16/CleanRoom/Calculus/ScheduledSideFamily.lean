@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCharge
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGrowth
 import Hilbert16.CleanRoom.Calculus.ScheduledSideJet
-import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
 import Hilbert16.CleanRoom.Calculus.ScheduledSideSmall
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeRaw
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSafe
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSmall
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The uniform side bound on a controlled family
 
 Use one common threshold for the analytic correction, scale
@@ -38,7 +11,6 @@ of a real bound for each corrected function remains to be checked.
 Source: `03-separation.tex:435–499,799–899,1335–1374`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -95,7 +67,5 @@ theorem JetWeight.sideFamily (W : JetWeight F p) (regime : PacketRegimeWitness C
   exact (band i p le_rfl v ((T.geometry.room _ _).fringe_subset_belowSide fringe)
     (rl _ ha).2 (g v) (S p v) (by linarith [sc.large v hv p le_rfl])
     (sc.near p le_rfl v hv p le_rfl fringe.1 top) (close p le_rfl v ha fringe.1 top)).side fringe
-
-#print axioms JetWeight.sideFamily
 
 end Hilbert16.CleanRoom.Route

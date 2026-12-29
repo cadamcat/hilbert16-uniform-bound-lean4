@@ -1,8 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.Monad
-import Mathlib.Algebra.MvPolynomial.Rename
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.Statements
 /-!
 # Definable predicates
 
@@ -33,48 +30,11 @@ theorem coord {n : ℕ} (i : Fin n) : IsPoly (fun x : Space n => x i) :=
 theorem const {n : ℕ} (c : ℝ) : IsPoly (fun _ : Space n => c) :=
   ⟨MvPolynomial.C c, fun x => by simp⟩
 
-theorem add {n : ℕ} {f g : Space n → ℝ} (hf : IsPoly f) (hg : IsPoly g) :
-    IsPoly (fun x => f x + g x) := by
-  obtain ⟨p, hp⟩ := hf
-  obtain ⟨q, hq⟩ := hg
-  exact ⟨p + q, fun x => by simp [hp, hq]⟩
-
-theorem mul {n : ℕ} {f g : Space n → ℝ} (hf : IsPoly f) (hg : IsPoly g) :
-    IsPoly (fun x => f x * g x) := by
-  obtain ⟨p, hp⟩ := hf
-  obtain ⟨q, hq⟩ := hg
-  exact ⟨p * q, fun x => by simp [hp, hq]⟩
-
-theorem neg {n : ℕ} {f : Space n → ℝ} (hf : IsPoly f) : IsPoly (fun x => -f x) := by
-  obtain ⟨p, hp⟩ := hf
-  exact ⟨-p, fun x => by simp [hp]⟩
-
 theorem sub {n : ℕ} {f g : Space n → ℝ} (hf : IsPoly f) (hg : IsPoly g) :
     IsPoly (fun x => f x - g x) := by
   obtain ⟨p, hp⟩ := hf
   obtain ⟨q, hq⟩ := hg
   exact ⟨p - q, fun x => by simp [hp, hq]⟩
-
-theorem pow {n : ℕ} {f : Space n → ℝ} (hf : IsPoly f) (k : ℕ) :
-    IsPoly (fun x => f x ^ k) := by
-  obtain ⟨p, hp⟩ := hf
-  exact ⟨p ^ k, fun x => by simp [hp]⟩
-
-theorem congr {n : ℕ} {f g : Space n → ℝ} (hf : IsPoly f) (h : ∀ x, f x = g x) :
-    IsPoly g := by
-  obtain ⟨p, hp⟩ := hf
-  exact ⟨p, fun x => (h x).symm.trans (hp x)⟩
-
-/-- Precomposition with a polynomial map keeps a function polynomial. -/
-theorem comp {m n : ℕ} {f : Space m → ℝ} (hf : IsPoly f) {F : Fin m → Space n → ℝ}
-    (hF : ∀ j, IsPoly (F j)) : IsPoly (fun x => f (fun j => F j x)) := by
-  obtain ⟨p, hp⟩ := hf
-  choose q hq using hF
-  refine ⟨MvPolynomial.bind₁ q p, fun x => ?_⟩
-  show f (fun j => F j x) = _
-  have h1 : (fun j => F j x) = fun j => MvPolynomial.eval x (q j) := funext fun j => hq j x
-  rw [hp, h1]
-  exact (MvPolynomial.eval₂Hom_bind₁ (RingHom.id ℝ) x q p).symm
 
 end IsPoly
 
@@ -124,10 +84,6 @@ theorem or {n : ℕ} {P Q : Space n → Prop} (hP : Def P) (hQ : Def Q) :
 theorem imp {n : ℕ} {P Q : Space n → Prop} (hP : Def P) (hQ : Def Q) :
     Def (fun x => P x → Q x) :=
   (hP.not.or hQ).congr (fun x => by tauto)
-
-theorem iff {n : ℕ} {P Q : Space n → Prop} (hP : Def P) (hQ : Def Q) :
-    Def (fun x => P x ↔ Q x) :=
-  ((hP.imp hQ).and (hQ.imp hP)).congr (fun x => by tauto)
 
 /-- Existential quantification over one more real variable. -/
 theorem exists' {n : ℕ} {P : Space n → ℝ → Prop}
@@ -195,10 +151,6 @@ theorem eq {n : ℕ} {f g : Space n → ℝ} (hf : IsPoly f) (hg : IsPoly g) :
   ((le hf hg).and (le hg hf)).congr (fun x => ⟨fun h => le_antisymm h.1 h.2,
     fun h => ⟨h.le, h.ge⟩⟩)
 
-theorem ne {n : ℕ} {f g : Space n → ℝ} (hf : IsPoly f) (hg : IsPoly g) :
-    Def (fun x => f x ≠ g x) :=
-  (eq hf hg).not
-
 /-- Membership of a polynomial substitution in a definable set is definable. -/
 theorem mem {n m : ℕ} {S : Set (Space m)} (hS : GloballySubanalytic S)
     {F : Fin m → Space n → ℝ} (hF : ∀ j, IsPoly (F j)) :
@@ -221,40 +173,6 @@ theorem graph {n : ℕ} {B : Set (Space n)} {f : Space n → ℝ}
     (hf : GloballySubanalyticOn B f) :
     Def (fun z : Space (n + 1) => Fin.init z ∈ B ∧ z (Fin.last n) = f (Fin.init z)) :=
   hf
-
-/-- A definable function on a definable domain may be substituted at a
-polynomial point inside a definable predicate. -/
-theorem comp_fun {n m : ℕ} {B : Set (Space m)} {f : Space m → ℝ}
-    (hf : GloballySubanalyticOn B f) {F : Fin m → Space n → ℝ} (hF : ∀ j, IsPoly (F j))
-    {P : Space n → ℝ → Prop}
-    (hP : Def (fun z : Space (n + 1) => P (Fin.init z) (z (Fin.last n)))) :
-    Def (fun x => (fun j => F j x) ∈ B ∧ P x (f (fun j => F j x))) := by
-  have hG : Def (fun z : Space (n + 1) =>
-      (fun j => (fun j : Fin (m + 1) =>
-        (Fin.snoc (fun j => F j (Fin.init z)) (z (Fin.last n)) : Space (m + 1)) j) j) ∈
-        {w : Space (m + 1) | Fin.init w ∈ B ∧ w (Fin.last m) = f (Fin.init w)}) := by
-    refine mem hf (F := fun j z => (Fin.snoc (fun j => F j (Fin.init z)) (z (Fin.last n)) :
-      Space (m + 1)) j) ?_
-    intro j
-    refine Fin.lastCases ?_ (fun i => ?_) j
-    · simpa only [Fin.snoc_last] using IsPoly.coord (Fin.last n)
-    · simp only [Fin.snoc_castSucc]
-      obtain ⟨p, hp⟩ := hF i
-      refine ⟨MvPolynomial.rename Fin.castSucc p, fun z => ?_⟩
-      rw [MvPolynomial.eval_rename]
-      exact hp (Fin.init z)
-  have h := exists' (P := fun x t => ((fun j => F j x) ∈ B ∧ t = f (fun j => F j x)) ∧ P x t)
-    (by
-      refine (hG.and hP).congr ?_
-      intro z
-      simp only [mem_ofPred_eq, Fin.init_snoc, Fin.snoc_last])
-  refine h.congr ?_
-  intro x
-  constructor
-  · rintro ⟨t, ⟨hB, rfl⟩, hP⟩
-    exact ⟨hB, hP⟩
-  · rintro ⟨hB, hP⟩
-    exact ⟨_, ⟨hB, rfl⟩, hP⟩
 
 /-- Membership of a point with polynomial coordinates and one more
 polynomial last coordinate in a definable set is definable. -/

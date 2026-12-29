@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
 /-!
 # Holomorphic chart backgrounds exist

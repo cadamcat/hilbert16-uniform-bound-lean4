@@ -1,51 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.ExponentialMonomial.DependentPower
 import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.IndependentDerivatives.SourceControls.LeafTailSide
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.BandTailSide
 import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.SymbolBandSide
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSeriesItems
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
+import Hilbert16.OwningSymbols.SymbolBandSide
+import Hilbert16.OwningSymbols.BandTailSide
 /-! # The retained exponentials and the retained symbol series have side needs before the ceiling
 
 The terminal exponential needs no side weight; an earlier exponential is a band tail whose root estimates need the side weight
@@ -55,7 +16,6 @@ from the retained scales by the series algebra. So all of them have side needs w
 the later symbols at the slot do.
 Source: `04-calculus.tex:141–158,245–313,314–402,407–429,458–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -177,8 +137,5 @@ theorem retainedSymbolSeries_sideBeforeCeiling (hσ : ∀ q h, (σ q h slot).toP
     (fun l hl hdep => retainedScaleInput_sideBeforeCeiling C D i hi l hl hdep) hσ
 
 end
-
-#print axioms retainedExpCoef_sideBeforeCeiling
-#print axioms retainedSymbolSeries_sideBeforeCeiling
 
 end Hilbert16.RetestCompatibility.DerivativePassive

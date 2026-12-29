@@ -1,50 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.DivergentKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWFieldRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWOriginalLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWRates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointCompositionDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointCompositionIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFastCenteredField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerActualCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerActualComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerActualMiddleFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerBoundaryReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerEndpointOperations
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerGraphExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerGraphRewriting
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerGraphRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSourceExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedSmallExponential
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedStripOperation
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedIntegerSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.MixedLayout
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerBoundaryReduction
 /-! # Bounded-second-clock mixed reduction with a concrete plan
 
 The full composition keeps the integer source. Its graph call uses that
@@ -53,7 +13,6 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–87
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli
@@ -128,29 +87,6 @@ private theorem mixed_integer_actual_boundary_reduction_with_librarySources
     change Nonempty (TerminalCallSequenceRegime (mixedIntegerGraphCall V.source) z)
     exact ⟨.large graphRoom⟩
 
-theorem mixed_integer_actual_boundary_reduction_concrete
-    (V : MixedIntegerActualCall C N sequence ξ)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (full : V.FullComposition) (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) :=
-  mixed_integer_actual_boundary_reduction_with_librarySources
-    (fun L => PrimitiveLibraryConcretePlanSources L) V hQ full words
-
-theorem mixed_integer_composed_boundary_reduction_concrete
-    (V : MixedIntegerActualCall C N sequence ξ)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (whole : V.WholeMiddle) (endpoints : V.EndpointOperations)
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) :=
-  mixed_integer_actual_boundary_reduction_concrete V hQ
-    (mixed_integer_actual_full_composition V whole endpoints) words
-
 theorem mixed_finite_second_clock_forward_reduction
     (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
     (admitted : ∀ n, sequence n ∈ K.domain) (ordinaryLimit : Space a)
@@ -175,23 +111,5 @@ theorem mixed_finite_second_clock_forward_reduction
   exact mixed_integer_actual_boundary_reduction_with_librarySources
     (fun L => PrimitiveLibraryForwardPlanSources L) V hQ
     (mixed_integer_actual_full_composition V whole endpoints) words
-
-theorem mixed_finite_second_clock_concrete_reduction
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (admitted : ∀ n, sequence n ∈ K.domain) (ordinaryLimit : Space a)
-    (ordinaryConverges : Tendsto (fun n => (PrimitiveCertificate.mixed S C).withoutClocks
-      (sequence n)) atTop (𝓝 ordinaryLimit))
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (W : ℝ) (finite : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop (𝓝 W))
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) := by
-  obtain ⟨R, forward, regimes⟩ := mixed_finite_second_clock_forward_reduction
-    working admitted ordinaryLimit ordinaryConverges large W finite words
-  exact ⟨R, fun j => (forward j).concretePlans, regimes⟩
-
-#print axioms mixed_finite_second_clock_forward_reduction
 
 end Hilbert16.RawPackets

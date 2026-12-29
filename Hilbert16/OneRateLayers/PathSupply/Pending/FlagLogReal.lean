@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply

@@ -1,66 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.ExponentCoordinates
+import Hilbert16.MixedLayers.Weighted.Pending.TransitionSideWeight
+import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
 import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.ExactZeroCharts.CentralLift
 import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.InnerBox
-import Hilbert16.MixedLayers.Weighted.Pending.BinCover
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightFar
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSupport
 import Hilbert16.MixedLayers.Weighted.Pending.ExtractTransitionRooms
 import Hilbert16.MixedLayers.Weighted.Pending.FarBins
-import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
 import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Pending.TransitionSideWeight
-import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightPartition
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedDomainOpen
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueSmooth
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.TransitionDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
 import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
 import Hilbert16.OneRateLayers.Pending.LogAbsorb
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The leading transition of a weighted charge chart
 -/
@@ -147,74 +96,6 @@ private theorem leadRaw_child_bin (X : MixedWeightedChart word A) (array : Paire
   unfold MixedWeightedChart.rawFun
   rw [if_neg h0, if_neg hpres, dif_neg hlast', if_neg hle, dif_pos hν', if_pos hb']
   rfl
-
-/-- On a bin annulus the transition is the sum over the three bins meeting it of the bin weight times the
-central value minus the bin-weighted children. -/
-private theorem leadTransition_annulus (X : MixedWeightedChart word A) (array : PairedArray m n b)
-    (t : TransitionRequest m) (terms : Finset ℝ) (hj : t.band = X.lead)
-    (hpres : ¬ labelAbsent (X.jet array).tree t.sign ⟨t.band.castSucc, t.prefixValues⟩)
-    (hkids : ∀ c ∈ terms, ¬ labelAbsent (X.jet array).tree t.sign
-      (PacketLabel.child t.band t.prefixValues c))
-    (hb : t.band.val + 1 < X.binLimit) {x : ComplexSpace (n + k)} {p : ℤ}
-    (hx : x ∈ X.binAnnulus p) :
-    X.transitionFun array t terms x =
-      ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), (X.weight q x : ℂ) *
-        (X.centralValue x - ∑ c ∈ terms,
-          if hν : 0 ≤ X.charge (Fin.snoc t.prefixValues c) then
-            Complex.exp (-(c : ℂ) * flagScales X.extension x t.band) *
-              (X.rawPres _ hν (bandStage X.binNode (t.band.val + 1)) q).extract (t.band.val + 1)
-                (lt_of_lt_of_le hb X.binLimit_le).le (Fin.snoc t.prefixValues c) x
-          else 0) := by
-  classical
-  have hmod : binModulus X.extension X.binNode x ∈ binOpen p := hx.2
-  have hpos : 0 < binModulus X.extension X.binNode x := by
-    have h1 : (0 : ℝ) < (2 : ℝ) ^ (p - 1) := by positivity
-    exact lt_trans h1 hmod.1
-  have hsum : ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), X.weight q x = 1 := by
-    rw [← X.finsum_weight hpos]
-    symm
-    apply finsum_eq_sum_of_support_subset
-    intro q hq
-    rw [Function.mem_support] at hq
-    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
-    by_contra hcon
-    apply hq
-    unfold MixedWeightedChart.weight
-    apply binWeight_eq_zero_of_far hmod
-    omega
-  have hsumC : ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), (X.weight q x : ℂ) = 1 := by
-    exact_mod_cast hsum
-  have hcenter : ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), (X.weight q x : ℂ) * X.centralValue x =
-      X.centralValue x := by
-    rw [← Finset.sum_mul, hsumC, one_mul]
-  have hlead : t.band.val ≤ X.lead.val := by rw [hj]
-  have hlead2 : X.lead.val ≤ t.band.val := by rw [hj]
-  have hα : (⟨t.band.castSucc, t.prefixValues⟩ : PacketLabel m).1.val ≤ X.lead.val := by
-    simp only [Fin.coe_castSucc]
-    exact hlead
-  have hkid : ∀ c ∈ terms, Complex.exp (-(c : ℂ) * flagScales X.extension x t.band) *
-      X.rawFun array t.sign (PacketLabel.child t.band t.prefixValues c) x =
-      ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), (X.weight q x : ℂ) *
-        (if hν : 0 ≤ X.charge (Fin.snoc t.prefixValues c) then
-            Complex.exp (-(c : ℂ) * flagScales X.extension x t.band) *
-              (X.rawPres _ hν (bandStage X.binNode (t.band.val + 1)) q).extract (t.band.val + 1)
-                (lt_of_lt_of_le hb X.binLimit_le).le (Fin.snoc t.prefixValues c) x
-          else 0) := by
-    intro c hc
-    by_cases hν : 0 ≤ X.charge (Fin.snoc t.prefixValues c)
-    · simp only [hν, ↓reduceDIte]
-      rw [leadRaw_child_bin X array t.sign t.band t.prefixValues c hlead2 hb hν (hkids c hc),
-        X.weightedValue_eq_sum _ hν _ _ _ _ p hx, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro q _
-      ring
-    · simp only [hν, ↓reduceDIte, mul_zero, Finset.sum_const_zero]
-      rw [leadRaw_child_neg X array t.sign t.band t.prefixValues c hlead2
-        (lt_of_lt_of_le hb X.binLimit_le) hν x, mul_zero]
-  unfold MixedWeightedChart.transitionFun
-  rw [leadRaw_central X array t.sign _ hα hpres, Finset.sum_congr rfl hkid, Finset.sum_comm]
-  simp only [mul_sub, Finset.mul_sum, Finset.sum_sub_distrib]
-  rw [hcenter]
 
 /-- The exponent encoding of coordinates is additive. -/
 private theorem leadExp_add (q : ℕ) (x y : Space q) :
@@ -436,34 +317,6 @@ private theorem leadChildSum (X : MixedWeightedChart word A) (array : PairedArra
       rfl
   · rw [dif_neg hν]
     simp [Set.indicator_apply, hν]
-
-/-- On an annulus point, where the children's band-`(lead+1)` extractions lie in the three bins meeting the
-annulus, the transition is the sum over those bins of the bin weight times the bracket: the central value
-minus the finite charge sum below the cutoff. -/
-private theorem leadTransition_bracket (X : MixedWeightedChart word A) (array : PairedArray m n b)
-    (harray : array = X.array) (t : TransitionRequest m) (terms : Finset ℝ) (cut : ℝ)
-    (hj : t.band = X.lead)
-    (hpres : ¬ labelAbsent (X.jet array).tree t.sign ⟨t.band.castSucc, t.prefixValues⟩)
-    (hkids : ∀ c ∈ terms, ¬ labelAbsent (X.jet array).tree t.sign
-      (PacketLabel.child t.band t.prefixValues c))
-    (hterms : ∀ c, c ∈ terms ↔ c ∈ (X.jet array).tree.children t.sign t.band t.prefixValues ∧ c < cut)
-    (hb : t.band.val + 1 < X.binLimit) {x : ComplexSpace (n + k)} {p : ℤ}
-    (hx : x ∈ X.binAnnulus p)
-    (hmem : ∀ q ∈ ({p - 1, p, p + 1} : Finset ℤ), ∀ c ∈ terms,
-      ∀ hν : 0 ≤ X.charge (Fin.snoc t.prefixValues c : Space (t.band.val + 1)),
-        x ∈ (X.pres _ hν false q).extractDomain (t.band.val + 1)) :
-    X.transitionFun array t terms x =
-      ∑ q ∈ ({p - 1, p, p + 1} : Finset ℤ), (X.weight q x : ℂ) *
-        (X.centralValue x - ∑ᶠ ν ∈ {ν : ℝ | ν ∈ X.chargeSet ∧ ν < cut / X.leadCoeff},
-          (if hν : 0 ≤ ν then (X.pres ν hν false q).chargePart x else 0)) := by
-  classical
-  have hpre0 : t.prefixValues = 0 :=
-    leadPre_eq_zero X array harray t.sign t.band hj t.prefixValues hpres
-  rw [leadTransition_annulus X array t terms hj hpres hkids hb hx]
-  apply Finset.sum_congr rfl
-  intro q hq
-  rw [leadChildSum X array harray t.band hj t.prefixValues hpre0 hb t.sign cut terms hterms q x
-    (hmem q hq)]
 
 /-- The jets of a bin weight are bounded uniformly over the words of length at most `L`. -/
 private theorem leadWeightJet_uniform (X : MixedWeightedChart word A) (L : ℕ) :
@@ -1071,7 +924,6 @@ private theorem leadJet_finset_sum {d : ℕ} {U : Set (ComplexSpace d)} (hU : Is
       ∑ p ∈ insert a S, complexIndependentJet word (F p) y
     rw [h2', Finset.sum_insert ha]
 
-
 private theorem leadBackground_lipschitz (X : MixedWeightedChart word A)
     (l : Fin m) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ u v : ComplexSpace n,
@@ -1139,15 +991,6 @@ private theorem leadBackground_lipschitz (X : MixedWeightedChart word A)
   have hu' : u ∈ Metric.ball center (2 * radius) := by simpa [center, radius] using hu
   have hv' : v ∈ Metric.ball center (2 * radius) := by simpa [center, radius] using hv
   exact hconv.norm_image_sub_le_of_norm_fderiv_le hdiff hrestrictBound hv' hu'
-
-private theorem leadFlag_flagScaleStep_free (F : FlagSignature m k) (B : ComplexSpace m)
-    (X : ComplexSpace k) (L : Fin m → ℂ) (l : Fin k) :
-    flagScaleStep F B X L (F.freeNode l) = X l := by
-  have hmem : F.freeNode l ∈ Set.range F.freeNode := ⟨l, rfl⟩
-  rw [flagScaleStep, dif_pos hmem]
-  congr 1
-  apply F.freeNode.injective
-  exact Classical.choose_spec hmem
 
 private theorem leadFlag_flagScaleStep_iterate_stable (F : FlagSignature m k) (B : ComplexSpace m)
     (X : ComplexSpace k) :
@@ -1417,23 +1260,6 @@ private theorem leadProduct_jet_bound (w : List (ComplexDerivativeSlot (n + k)))
       (∀ v : List (ComplexDerivativeSlot (n + k)), v.length ≤ w.length → ‖complexIndependentJet v g x₀‖ ≤ Mg) →
       ‖complexIndependentJet w (fun x => f x * g x) x₀‖ ≤ B * Mf * Mg :=
   MixedWeightedChart.jet_mul_bound w
-
-/-- At the test input of a child of the leading fringe, the child's band-`(lead+1)` extraction domain holds on the
-three bins whose dyadic range contains the bin modulus of the input (unrestricted presentation). -/
-private theorem leadChild_mem_bins' (X : MixedWeightedChart word A) (array : PairedArray m n b)
-    (R' : PacketRequest m n k b) {ι : Type}
-    (T : ControlledPacketTests F b (X.plan array R').working ι)
-    (E' : ∀ i, PacketEvaluation ((X.jet array).toCore X.nodes_pos) (T.test i))
-    (t : TransitionRequest m) (ht : t ∈ (X.plan array R').working.transitions)
-    (hj : t.band = X.lead) (hb : t.band.val + 1 < X.binLimit)
-    (i : ι) (z : ℂ) (hz : z ∈ ((T.test i).geometry.room t.sign t.band).fringe)
-    (paid : ∀ a ∈ ((X.plan array R').truncation t ht).terms,
-      z ∈ (E' i).domain t.sign (PacketLabel.child t.band t.prefixValues a))
-    (a : ℝ) (ha : a ∈ ((X.plan array R').truncation t ht).terms)
-    (hν : 0 ≤ X.charge (Fin.snoc t.prefixValues a : Space (t.band.val + 1))) (q : ℤ)
-    (hq : binModulus X.extension X.binNode ((T.test i).input z) ∈ Set.Icc ((2:ℝ)^(q-1)) ((2:ℝ)^(q+1))) :
-    (T.test i).input z ∈ (X.pres _ hν false q).extractDomain (t.band.val + 1) :=
-  leadRawPres_sub X _ hν false q _ (leadChild_raw_mem X array R' T E' t ht hj hb i z hz paid a ha hν q hq)
 
 /-- Near the test input of a child of the leading transition, the transition is a finite sum over the bins whose
 dyadic range contains the bin modulus of the input, of the bin weight times the bracket. -/

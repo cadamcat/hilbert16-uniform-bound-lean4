@@ -1,13 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetainedPath
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.CleanRoom.Calculus.UniformForwardData
+import Hilbert16.CleanRoom.PrimitiveTable
+import Hilbert16.CleanRoom.RetestSelection
 /-! # The requests which pay for an individual sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -37,39 +34,5 @@ def Paid (sign : Bool) (α : PacketLabel m) (z : ℂ) : Prop :=
     u.label = α ∧ owned u ∧ z ∈ region t u
 
 variable {T : Type} {C : PacketCore T F n b}
-
-/-- The selected region and the main packet demand name exactly the
-same occurrences. Source: 03-separation.tex:91–147 and 04-calculus.tex:95–134. -/
-theorem paid_iff_mainDemandAt {sign : Bool} {α : PacketLabel m} {z : ℂ} :
-    Paid t sign α z ↔ t.MainDemandAt R sign α z := by
-  constructor
-  · rintro (⟨hit,j,same,inside⟩ | use)
-    · rcases α with ⟨a,β⟩
-      change a = j.castSucc at same
-      subst a
-      exact Or.inl ⟨j,β,rfl,hit,inside⟩
-    · exact Or.inr use
-  · rintro (⟨j,_,rfl,hit,inside⟩ | use)
-    · exact Or.inl ⟨hit,j,rfl,inside⟩
-    · exact Or.inr use
-
-/-- At a covered point, the requested main label has its raw evaluation.
-Source: 03-separation.tex:91–147 and 04-calculus.tex:46–77,95–134. -/
-theorem Paid.domain (E : PacketEvaluation C t) {sign : Bool} {α : PacketLabel m}
-    {z : ℂ} (h : Paid t sign α z) (cover : t.CoverAt E.domain E.backgroundRawDomain z) :
-    z ∈ E.domain sign α :=
-  cover.1 sign α ((paid_iff_mainDemandAt t).mp h)
-
-/-- The chosen representative at the point carries the same determination
-and agrees with the evaluation there. Source: 04-calculus.tex:95–134,223–241. -/
-theorem Paid.representative (E : PacketEvaluation C t) {sign : Bool} {α : PacketLabel m}
-    {z : ℂ} (h : Paid t sign α z) (cover : t.CoverAt E.domain E.backgroundRawDomain z) :
-    ∃ r : RepresentativeAt (C.raw sign α) (E.raw sign α).lift (t.input z),
-      (E.raw sign α).jet [] z = r.value := by
-  obtain ⟨r,jets⟩ := (E.raw sign α).sample_representative (h.domain t E cover)
-  exact ⟨r,jets []⟩
-
-#print axioms Paid.domain
-#print axioms Paid.representative
 
 end Hilbert16.CleanRoom.Refinement

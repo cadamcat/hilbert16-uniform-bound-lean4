@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
 import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Retained collars on a whole selected family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -121,7 +110,5 @@ theorem prepareRetainedFamilyRooms_with_readback (old : ι → PacketTest F n b 
     have wide := ((old i).geometry.room sign j).side_positive z.re oldPast
     exact ⟨⟨oldPast, by linarith [ordered.1, heights.1],
       by linarith [ordered.2.1, ordered.2.2, heights.2]⟩, insideWidth⟩
-
-#print axioms prepareRetainedFamilyRooms_with_readback
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
 /-! # The common exceptional-cost modulus -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -122,10 +121,5 @@ theorem exceptional_offset_speed_lower {u anchor x rate C : ℝ} (xNonnegative :
   have pay : (2 + x) / C ≤ x := (div_le_iff₀ CPositive).mpr (by
     nlinarith only [xLarge, mul_le_mul_of_nonneg_right CLarge xNonnegative])
   exact (mul_le_mul_of_nonneg_right pay (Real.exp_pos _).le).trans speed
-
-#print axioms preparedExceptionalModulus
-#print axioms preparedExceptionalModulus_pays
-#print axioms log_rate_le_exceptional_add_log
-#print axioms exceptional_offset_speed_lower
 
 end Hilbert16.CleanRoom

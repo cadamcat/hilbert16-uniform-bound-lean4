@@ -1,24 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.EvaluationGeometryRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.NormalizeTailRooms
-import Hilbert16.ChartRoomContinuation.RootTailFamily
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.ChartRoomContinuation.TailGeometryIntersection
 import Hilbert16.ChartRoomContinuation.TailLabelGrowth
+import Hilbert16.Blueprint.Pending.EvaluationGeometryRestriction
+import Hilbert16.ChartRoomContinuation.RootTailRoom
 /-! # Exact frame response growth on all retained owner regions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -267,7 +255,5 @@ theorem FlagPacketResponse.exists_ownerTailFamily
         rw [det]
         exact congrArg Complex.exp (O.family_logarithm i sign j z hz))
       refines covered growth
-
-#print axioms FlagPacketResponse.exists_ownerTailFamily
 
 end Hilbert16.OneRateLayers.PathSupply

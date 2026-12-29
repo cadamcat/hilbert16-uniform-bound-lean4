@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 /-!
 # The layer charges are whole multiples of the common step

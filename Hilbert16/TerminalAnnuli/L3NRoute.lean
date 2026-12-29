@@ -1,48 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.GenN
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3GridM
-import Hilbert16.TerminalAnnuli.L3GridO
-import Hilbert16.TerminalAnnuli.L3LayerFit
-import Hilbert16.TerminalAnnuli.L3MCell
-import Hilbert16.TerminalAnnuli.L3MxBase
+import Hilbert16.TerminalAnnuli.L3RouteSingle
 import Hilbert16.TerminalAnnuli.L3NRep
 import Hilbert16.TerminalAnnuli.L3NTuple
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3RouteSingle
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerTrims
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Routing a long small-slope subarc to a chained mixed letter
 
@@ -316,7 +279,5 @@ theorem l3_n_route (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     i j _ PD hordC hsgn hamp1 hamp2 hmax1 hmax2 hpc1 hpc2 (lt_of_lt_of_le hord B.rad_cap1)
     (lt_of_lt_of_le hord B.rad_cap2) (hampL BU hΔU) (hampL BO hΔO) hampM hmaxM
     (lt_of_lt_of_le hnorm B.rad_cap) hrU' hrO' hηU hηO hlong
-
-#print axioms l3_n_route
 
 end Hilbert16.TerminalAnnuli

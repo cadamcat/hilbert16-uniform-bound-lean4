@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.Pending.HolomorphicLipschitz
 /-! # Factors rescaled by the distance from a simple root
 
@@ -32,18 +31,6 @@ def argsProfile {k n : ℕ} (u : ComplexSpace (k + n + 1)) : ComplexSpace n :=
 
 /-- The state of factor arguments. -/
 def argsState {k n : ℕ} (u : ComplexSpace (k + n + 1)) : ℂ := u (Fin.last (k + n))
-
-theorem factorArgs_split {k n : ℕ} (u : ComplexSpace (k + n + 1)) :
-    factorArgs (argsBase u) (argsProfile u) (argsState u) = u := by
-  funext i
-  refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-  · refine Fin.addCases (fun i => ?_) (fun j => ?_) i
-    · simp [factorArgs, argsBase, Fin.append_left]
-    · simp [factorArgs, argsProfile, Fin.append_left, Fin.append_right]
-  · have hi : i = 0 := Subsingleton.elim _ _
-    subst hi
-    simp only [factorArgs, Fin.append_right, argsState]
-    rfl
 
 theorem norm_factorArgs_le {k n : ℕ} (β : ComplexSpace k) (Y : ComplexSpace n) (z : ℂ)
     {M : ℝ} (hβ : ‖β‖ ≤ M) (hY : ‖Y‖ ≤ M) (hz : ‖z‖ ≤ M) :
@@ -105,7 +92,6 @@ theorem argsState_mem_ball {k n : ℕ} {u c : ComplexSpace (k + n + 1)} {r : ℝ
     (hu : u ∈ ball c r) : argsState u ∈ ball (argsState c) r :=
   (dist_le_pi_dist u c _).trans_lt hu
 
-
 @[simp] theorem argsBase_factorArgs {k n : ℕ} (β : ComplexSpace k) (Y : ComplexSpace n) (z : ℂ) :
     argsBase (factorArgs β Y z) = β := by
   funext i
@@ -155,7 +141,6 @@ theorem shellArgs_near {k n : ℕ} {R0 : ComplexSpace k → ℂ} {c₀ : Complex
     rw [Complex.norm_real, Real.norm_eq_abs] at h1
     rw [dist_eq_norm] at hs
     linarith
-
 
 theorem argsBase_analytic {k n : ℕ} (u : ComplexSpace (k + n + 1)) :
     AnalyticAt ℂ (@argsBase k n) u :=
@@ -280,6 +265,5 @@ def rescaledRootField {k n : ℕ} (F : BoundedAnalyticField (k + n + 1))
     have hF := F.real_values y hv
     change (F.value (shellArgs R0 σ (fun j => (x j : ℂ))) / (σ : ℂ)).im = 0
     rw [hy, Complex.div_ofReal_im, hF, zero_div]
-
 
 end Hilbert16.TerminalModels

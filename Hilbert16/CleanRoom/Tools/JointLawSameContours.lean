@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # The good contours of two angular geometries on one path
 
 Two finite requests can be served on one free path by two angular geometries. At the common heights their
@@ -10,7 +7,6 @@ the phase is strictly increasing. So the contours are ordered as the angles are,
 its contour. The entering boundary of a band lies below the old side, so the old contour lies in the new room.
 Source: `02-flags.tex:581–634,672–697`; `03-separation.tex:91–112,191–205,1080–1115`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -118,8 +114,5 @@ theorem good_eq (h : SamePhasesAt old new sign u) (angles : ∀ j, new.epsilon j
   exact lt_irrefl _ climbs
 
 end SamePhasesAt
-
-#print axioms SamePhasesAt.good_le
-#print axioms SamePhasesAt.good_eq
 
 end Hilbert16.CleanRoom.JointGrowth

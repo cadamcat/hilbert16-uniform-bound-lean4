@@ -2,7 +2,6 @@ import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.RegularComplexExtension
 /-! # Real directional derivatives of a holomorphic real extension -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.ComplexExtension

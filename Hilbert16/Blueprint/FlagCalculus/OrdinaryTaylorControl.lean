@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 /-! # Finite ordinary jet and complex Taylor controls -/
 
 namespace Hilbert16.Blueprint

@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.EmptyEstimate
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.LowChargeCalculus
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.Nonpositive
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.PositiveEstimate
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
 import Hilbert16.MixedLayers.SeparatedComplexRecipe
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.EmptyEstimate
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.PositiveEstimate
 /-!
 # Charge expansion of separated comparable passages
 -/

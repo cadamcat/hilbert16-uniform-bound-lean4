@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.Pending.DerivOutputFit
-import Hilbert16.LocalElimination.TestLaws
 import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.DerivativeConstruction
+import Hilbert16.CleanRoom.Tools.JointLawListRule
 /-! # The independent derivative of a member of a list
 
 The independent derivative of a member in one slot keeps the frame of the member: its background atlas, backgrounds,
@@ -34,7 +12,6 @@ only domains which the demands already list. The growth of its columns at one po
 slot keep it too, is a premise of its own (`DerivativeColumnGrowthWithSymbols`).
 Source: `03-separation.tex:91–98,1108–1116,1146–1162`; `04-calculus.tex:34–77,95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -107,9 +84,5 @@ def derivativeClosure (K : DerivativeConstruction Q S slot) : DemandClosure K.co
   next_closed R room := closedDemands_plan K.core R room
   children closed := closed.children
   next_fits closed fit := sourceNext_fits K closed fit
-
-#print axioms derivativeAtom
-#print axioms sourceNext_fits
-#print axioms derivativeClosure
 
 end Hilbert16.CleanRoom.JointGrowth

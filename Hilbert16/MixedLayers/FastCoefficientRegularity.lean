@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastAdmissibilityDefs
-import Hilbert16.MixedLayers.FastCoefficientData
 import Hilbert16.MixedLayers.FastCoefficientMajorant
 import Hilbert16.MixedLayers.FastCoefficientNormal
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.FastAdmissibilityDefs
 /-! # Ordinary analyticity of the full-chart coefficients -/
 
 noncomputable section

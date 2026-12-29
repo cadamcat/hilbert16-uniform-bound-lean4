@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LitSystem
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.ShortAct
 import Hilbert16.TerminalAnnuli.ShortAdm
-import Hilbert16.TerminalAnnuli.ShortAvoid
 import Hilbert16.TerminalAnnuli.ShortData
-import Hilbert16.TerminalAnnuli.ShortDom
-import Hilbert16.TerminalAnnuli.ShortGraph
-import Hilbert16.TerminalAnnuli.ShortIdx
-import Hilbert16.TerminalAnnuli.ShortLetter
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Terminal letter systems of short logarithmic letters
 
@@ -219,7 +191,5 @@ def shortData (hfit : ShortStepFit D M1 Lmax B R N) :
 def shortSystem (hfit : ShortStepFit D M1 Lmax B R N) :
     TerminalLetterSystem (shortPresentation (shortAtlas L0 hu) i j D M1 Lmax) :=
   (shortData L0 hu i j D M1 Lmax B R hR N hfit).toSystem
-
-#print axioms shortSystem
 
 end Hilbert16.TerminalAnnuli

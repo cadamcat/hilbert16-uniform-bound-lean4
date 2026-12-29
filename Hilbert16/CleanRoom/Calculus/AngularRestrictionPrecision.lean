@@ -1,25 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FrameEstimatesOverlay
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
 /-! # Keep the source and join rates at smaller finite demands -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 6500000
 noncomputable section
 
@@ -152,8 +135,6 @@ theorem restrict_with_precision (M : ListMember B cut y S g) (small : (W.control
       M'.bounds.sourcePrecision = M.bounds.sourcePrecision ∧ M'.bounds.joinPrecision = M.bounds.joinPrecision := by
   obtain ⟨E, D, reads, sourceRate, joinRate⟩ := restrictsTo_items_with_precision A small M.evaluation M.bounds
   exact ⟨restrict_read M small reads, reads, sourceRate, joinRate⟩
-
-#print axioms restrict_with_precision
 
 end ListMember
 

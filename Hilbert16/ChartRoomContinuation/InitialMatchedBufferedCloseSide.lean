@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialMatchedSideBarrier
-import Hilbert16.ChartRoomContinuation.InitialMatchedSideRadius
 import Hilbert16.ChartRoomContinuation.InitialOldAboveSideDeficit
-import Hilbert16.ChartRoomContinuation.InitialOldBarrierSlope
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
+import Hilbert16.ChartRoomContinuation.InitialMatchedSideRadius
 /-! # The buffered upper edge near the original side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -182,7 +170,5 @@ theorem initialMatchedChart_below_buffered_upper_close_side
   exact initialMatchedChart_height_lt_side_add_of_barrier E T rooms inside error ordinary
     value freeLog rate S det late barrier positive budget
 
-
-#print axioms initialMatchedChart_below_buffered_upper_close_side
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

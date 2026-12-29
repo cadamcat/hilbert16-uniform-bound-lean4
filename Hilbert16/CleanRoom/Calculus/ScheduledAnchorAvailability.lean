@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedCarriedNativeTargets
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
+import Hilbert16.CleanRoom.Calculus.CarriedOnInputs
 import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
 /-! # Availability of the bounded initial and probe states
 
 Use the old native certificates through the actual history projection.
@@ -27,7 +8,6 @@ The same initial plans supply the affine probes and aimed targets.
 Source: `03-separation.tex:91–112,142–147,1211–1299,1335–1354`;
 `04-calculus.tex:34–77,223–241,704–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -102,10 +82,6 @@ theorem probes (U : Set (ComplexSpace n)) (compact : IsCompact U) (area : U ∈ 
   let stored : ScheduledNativeState ctx P :=
     ⟨h, a, request.trans working.symm, HeldAngleFit.of_controls (ControlFit.of_refines fit), joins, power, box⟩
   exact ⟨stored, rfl, rfl⟩
-
-#print axioms states
-#print axioms aimed
-#print axioms probes
 
 end ScheduledNativePlan
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,6 +1,4 @@
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
 import Hilbert16.ScalarSubdivision.OuterTaylorBounds
-import Hilbert16.ScalarSubdivision.OuterTaylorFields
 /-! # Logarithmic derivative bounds on outer monomial regions -/
 
 noncomputable section
@@ -67,8 +65,5 @@ theorem outerTaylorCorrection_jet_bounds {m : ℕ} (leading : ℝ) (lower : Fin 
     field_simp
   have hzmem : z ∈ Metric.closedBall z (‖z‖ / 4) := Metric.mem_closedBall_self (by positivity)
   linarith [hb z hzmem]
-
-#print axioms outer_cauchy_room
-#print axioms outerTaylorCorrection_jet_bounds
 
 end Hilbert16.ScalarSubdivision

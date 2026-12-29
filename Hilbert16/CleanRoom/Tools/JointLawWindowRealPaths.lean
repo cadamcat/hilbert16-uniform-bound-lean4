@@ -1,30 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawBoundedWindowRoomRays
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
+import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
 import Hilbert16.CleanRoom.Tools.JointLawWindowPathReply
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawBoundedWindowRoomRays
 /-! # The real-column family on its entire free rays -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -125,7 +108,5 @@ theorem _root_.Hilbert16.CleanRoom.PointRays.exists_windowTrackedPath {R₁ : Pa
     · intro a sign j l u v hz late
       rw [test a] at hz late ⊢
       exact H.comparison a sign j l u v hz late
-
-#print axioms PointRays.exists_windowTrackedPath
 
 end Hilbert16.CleanRoom.JointGrowth

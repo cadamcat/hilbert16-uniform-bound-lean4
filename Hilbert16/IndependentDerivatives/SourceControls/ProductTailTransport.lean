@@ -1,32 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.NormalTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.MultiplierControl
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.FactorRequests
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
 import Hilbert16.OwningSymbols.TailAlgebra
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
 import Hilbert16.OwningSymbols.TailDemandWords
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # Source factors on literal products of coefficient tails
 
 Source: 03-separation.tex:174–205; 04-calculus.tex:245–313,403–489.
@@ -123,30 +99,5 @@ open Hilbert16.Blueprint Hilbert16.IndependentDerivatives Hilbert16.PacketCalcul
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
   {π π' : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-
-theorem normalTailCoreOf_readsWords {T : PacketTailCore C D p π g} (words : TailDemandReadsWords T) :
-    TailDemandReadsWords (normalTailCoreOf T) :=
-  words
-
-theorem normalProductTailCoreOf_readsWords (T₁ : PacketTailCore C D p π g) (T₂ : PacketTailCore C D p π' h)
-    (n₁ : NormalAtlas p π T₁.atlas) (n₂ : NormalAtlas p π' T₂.atlas)
-    (nonneg₁ : ∀ l, 0 ≤ π l) (nonneg₂ : ∀ l, 0 ≤ π' l)
-    (control : NormalProductControl T₁ T₂ n₁ n₂)
-    (first : TailDemandReadsWords T₁) (second : TailDemandReadsWords T₂) :
-    TailDemandReadsWords (normalProductTailCoreOf T₁ T₂ n₁ n₂ nonneg₁ nonneg₂ control) := by
-  intro R Q r q subset
-  have firstWords : (leftDemand T₁ T₂ n₁ n₂ R r).derivatives ⊆
-      (leftDemand T₁ T₂ n₁ n₂ Q q).derivatives := by
-    unfold leftDemand
-    exact first _ _ subset
-  have secondWords : (rightDemand T₁ T₂ n₁ n₂ R r).derivatives ⊆
-      (rightDemand T₁ T₂ n₁ n₂ Q q).derivatives := by
-    unfold rightDemand
-    exact second _ _ subset
-  change (R.derivatives ∪ (leftDemand T₁ T₂ n₁ n₂ R r).derivatives) ∪
-      (rightDemand T₁ T₂ n₁ n₂ R r).derivatives ⊆
-    (Q.derivatives ∪ (leftDemand T₁ T₂ n₁ n₂ Q q).derivatives) ∪
-      (rightDemand T₁ T₂ n₁ n₂ Q q).derivatives
-  exact Finset.union_subset_union (Finset.union_subset_union subset firstWords) secondWords
 
 end Hilbert16.OwningSymbols

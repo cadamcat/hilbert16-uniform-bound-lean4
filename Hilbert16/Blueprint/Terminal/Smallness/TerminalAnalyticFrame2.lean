@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular3
-import Hilbert16.Blueprint.Subdivision.Covers.ResonanceSubdivision
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FramedScalarCover
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalModels.AnalyticFrame
 
 /-!

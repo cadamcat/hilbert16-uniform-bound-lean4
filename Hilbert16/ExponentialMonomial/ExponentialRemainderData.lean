@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.PacketCalculus.ExponentialTranslation
 /-! # Finite independent-jet formulas for the exponential Taylor defect -/
 
 noncomputable section

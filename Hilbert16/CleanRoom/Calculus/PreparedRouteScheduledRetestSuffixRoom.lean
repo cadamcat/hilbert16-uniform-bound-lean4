@@ -1,19 +1,9 @@
 import Mathlib.Analysis.Analytic.Uniqueness
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # The common analytic room of the earlier matched positions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -82,7 +72,5 @@ theorem position_read_on_common_box
   have on := newMap.eqOn_of_preconnected_of_eventuallyEq oldMap connected
     (mem _ hasOrdinary (mem_ball_self hε)) germ
   exact ⟨ε, hε, fun x ord free => on (mem x (mem_ball.mpr ord) (mem_ball.mpr free))⟩
-
-#print axioms position_read_on_common_box
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

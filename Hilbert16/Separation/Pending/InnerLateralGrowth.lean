@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ClockValue
 import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledPieceGrowth
-import Hilbert16.Separation.Pending.CoupledValueNearBand
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
 /-!
 On the good contour of an inner band `q` the coupled function is the band
 `q + 1` formula up to the join error, so its growth is that of the child,
@@ -447,18 +433,5 @@ theorem inner_lateral_growth_within (G : CoupledFamily A E p ell)
       _ = K * (M.scale i r z).re + K *
             (1 + (A.test i).path.exceptional q) := by ring
   simpa [r] using hmain
-
-/-- `inner_lateral_growth_within` without the bound of its width. -/
-theorem inner_lateral_growth (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (q : Fin m) (hq : q < p) :
-    ∃ (K s : ℝ) (Hl : RateThreshold m), 0 < K ∧ 0 ≤ s ∧
-      (∀ e ∈ Hl.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧ ∀ i sign z,
-      (A.test i).workingAnchor - R.backstep + s ≤ z.re → Hl.Ready (A.test i).path z.re →
-      signedHeight sign z = ((A.test i).geometry.room sign q).good z.re →
-      logPlusNorm (fullCoupledValue G i z) ≤
-        K * ((Q.inner_proxies hp).scale i (innerNext p q hq) z).re +
-          K * (1 + (A.test i).path.exceptional q) := by
-  obtain ⟨K, s, Hl, hK, hs, -, hHl, h⟩ := inner_lateral_growth_within G Q hp q hq
-  exact ⟨K, s, Hl, hK, hs, hHl, h⟩
 
 end Hilbert16.Separation

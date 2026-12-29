@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Factors
-import Hilbert16.CleanRoom.FlagLogBound
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StartComparison
-import Hilbert16.EliminationNumerics.MonomialAnchors
 /-! # The scale block of a moderate monomial at the current inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -75,8 +59,5 @@ theorem NearSamples.moderate_scales (near : D.NearSamples s z) (strict : StrictM
   rw [div_mul_eq_mul_div, le_div_iff₀ hp]
   exact ((dominates i le).trans limit).trans
     (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) (Nat.cast_nonneg _))
-
-#print axioms NoCut.dominant_row
-#print axioms NearSamples.moderate_scales
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

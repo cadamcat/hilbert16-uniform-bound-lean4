@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `realPacketOrdinaryJet`

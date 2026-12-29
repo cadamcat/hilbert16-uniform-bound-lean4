@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GapPersistence
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.SourceWindows
-import Hilbert16.Separation.TargetComparisons
 /-!
 Source ratios for cutoff sources whose leading child is the outer index.
 At bounded target slopes the polynomial side buffer of the leading child
@@ -866,11 +845,3 @@ theorem exists_large_slope_ratio_cutoff_eq_of_window (G : CoupledFamily A E p el
     _ ≤ _ := (Real.exp_le_exp.mpr hexpo).trans hcost
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cutoff_cost_ge_of_log_lower
-#print axioms Hilbert16.Separation.exists_exp_div_pow_ge_poly_affine
-#print axioms Hilbert16.Separation.precedingGap_le_poly_of_drop
-#print axioms Hilbert16.Separation.exists_bounded_cutoff_eq_ratio_core
-#print axioms Hilbert16.Separation.referenceLog_dependent_le_outer_scale
-#print axioms Hilbert16.Separation.exists_joinCost_ge_affine
-#print axioms Hilbert16.Separation.exists_large_slope_ratio_cutoff_eq_of_window

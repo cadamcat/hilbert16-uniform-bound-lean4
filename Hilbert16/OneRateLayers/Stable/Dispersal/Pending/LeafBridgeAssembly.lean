@@ -1,59 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoordinate
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationOrdinary
-import Hilbert16.OneRateLayers.Pending.LayerEvaluation
-import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
-import Hilbert16.OneRateLayers.Pending.LeafBridgeAssembly
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ChartDataRoomGerm
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ChartDataRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxRoomGerm
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExponentPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableFactorAnalytic
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableValueAnalytic
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableValueWide
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WideRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
 import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRoomOpen
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
+import Hilbert16.OneRateLayers.Pending.LeafBridgeAssembly
 /-!
 # The terminal coefficients of the extracted stable array
 
@@ -100,8 +48,6 @@ private theorem sba_count_neZero (X : StableChargeDescription Φ) (C : StableCer
     omega⟩
 
 attribute [local instance] sba_count_neZero
-
-private theorem sba_lit_zero : (0 : Fin (m + 3)).val = 0 := rfl
 
 private theorem sba_lit_one : (1 : Fin (m + 3)).val = 1 := by simp
 
@@ -408,15 +354,6 @@ private theorem sba_stableTripleJetCoefficient_eval (X : StableChargeDescription
     stableTripleJetCoefficient C word X.coefficient κ ℓ d
       (stableBoundedArguments C (A.boundedArguments t))
   rw [sba_stableBoundedPoint_real_early Y ht]
-
-private theorem sba_stableBoundedPoint_real {C : StableCertificate K S}
-    {A : PrimitiveFlagMap (.stable S C) D} {E : FlagChartExtension D}
-    (Y : StableChartData A E) {t : Space n} (ht : t ∈ Metric.ball b E.radius) :
-    stableBoundedPointAt Y (complexify t) = stableBoundedArguments C (A.boundedArguments t) := by
-  have hfun : (fun j : Fin a => (Y.bounded j).value (complexify t)) =
-      complexify (A.boundedArguments t) := funext fun j => (Y.bounded j).real_agreement t ht
-  unfold stableBoundedPointAt
-  rw [hfun, sba_stableComplexLayout_real]
 
 private theorem sba_germ_one : ordinaryGermAt b (fun _ => (1 : ℂ)) = 1 := by
   unfold ordinaryGermAt
@@ -2119,26 +2056,7 @@ private theorem sbb_smallTaylor_pow_zero {p : ℕ} (i : Fin p) (d : ℕ)
   unfold smallTaylorCoeff
   rw [← (iteratedFDerivWithin_of_isOpen (multiIndexList β).length hUo) hxU, hiter', zero_div]
 
-
 /-! ### The three formal arrays of the stable substitution -/
-
-private theorem sbb_clock_primary {C : StableCertificate K S} {A : PrimitiveFlagMap (.stable S C) D} :
-    A.clockExpression 0 = .primary (stable_clock_primary A).choose :=
-  (stable_clock_primary A).choose_spec
-
-private theorem sbb_formalDecay_eq {C : StableCertificate K S} {A : PrimitiveFlagMap (.stable S C) D} :
-    formalDecay D (A.clockExpression 0) =
-      flagMonomial m (stablePrimary A).coefficient *
-        flagConstant m (fun t => ((Real.exp (-(stablePrimary A).ordinary.value t) : ℝ) : ℂ)) := by
-  rw [sbb_clock_primary]
-  rfl
-
-private theorem sbb_formalClock_eq {C : StableCertificate K S} {A : PrimitiveFlagMap (.stable S C) D} :
-    formalClock D (A.clockExpression 0) =
-      (∑ j, flagConstant m (fun _ => ((stablePrimary A).coefficient j : ℂ)) * formalScale D j) +
-        flagConstant m (fun t => (((stablePrimary A).ordinary.value t : ℝ) : ℂ)) := by
-  rw [sbb_clock_primary]
-  rfl
 
 /-- The endpoint damping is supported in the exponent monoid of the presentation. -/
 private theorem sbb_decay_support (X : StableChargeDescription Φ) (C : StableCertificate K S)
@@ -2240,19 +2158,6 @@ private theorem sbb_theta_analyticAt {C : StableCertificate K S} {A : PrimitiveF
       Y.clock.value z.2 * z.1 2) y
   exact hratio.add hcorrection
 
-/-- The germ point lies in the room of a compatible certificate. -/
-private theorem sbb_mem_room {C : StableCertificate K S} {A : PrimitiveFlagMap (.stable S C) D}
-    (hC : B.Compatible C) :
-    ((0 : Fin (m + 3) → ℂ), complexify b) ∈ stableRoom (B := B) (stableChartData A) := by
-  have hbox := germ_mem_stableBoxRoom (B := B) (C := C) (A := A) hC (stableChartData A)
-  have hmargin : 0 ≤ stableBoxMargin B A := by
-    unfold stableBoxMargin
-    exact le_max_left _ _
-  refine ⟨hbox.1, ?_, ?_⟩
-  · exact stableBoundedBox_mono (by linarith [B.input_positive, hmargin])
-      (by linarith [B.parameter_positive, hmargin]) hbox.2
-  · simp [stableTheta]
-
 /-- The germ point lies in the wide room of a compatible certificate. -/
 private theorem sbb_mem_wideRoom {C : StableCertificate K S} {A : PrimitiveFlagMap (.stable S C) D}
     (hC : B.Compatible C) :
@@ -2276,47 +2181,6 @@ private theorem sbb_unit_ne {C : StableCertificate K S} {A : PrimitiveFlagMap (.
   have h2 := hy.2.2
   rw [h1, norm_neg, norm_one] at h2
   norm_num at h2
-
-/-- The monomial `ζ^p Q^q y^r` as a function of the small arguments and the ordinary inputs is
-analytic on the wide room. -/
-private theorem sbb_monomial_analytic {C : StableCertificate K S} {A : PrimitiveFlagMap (.stable S C) D}
-    {E : FlagChartExtension D} (Y : StableChartData A E) (p q r : ℕ) :
-    AnalyticOnNhd ℂ (fun y : (Fin (m + 3) → ℂ) × ComplexSpace n =>
-      (y.1 0) ^ p * ((stableLeadCoeff A : ℂ) * y.1 1 * (1 + stableTheta Y y)) ^ q *
-        (y.1 2 * (1 + stableTheta Y y)⁻¹) ^ r) (stableWideRoom (B := B) Y) := by
-  intro y hy
-  have htheta := sbb_theta_analyticAt Y y hy.1
-  have hsmall : AnalyticAt ℂ (fun z : (Fin (m + 3) → ℂ) × ComplexSpace n => z.1) y :=
-    analyticAt_fst
-  have hcoord : ∀ i : Fin (m + 3), AnalyticAt ℂ
-      (fun z : (Fin (m + 3) → ℂ) × ComplexSpace n => z.1 i) y :=
-    fun i => (analyticAt_pi_iff.mp hsmall) i
-  have hunit : AnalyticAt ℂ (fun z => 1 + stableTheta Y z) y := analyticAt_const.add htheta
-  have hinv : AnalyticAt ℂ (fun z => (1 + stableTheta Y z)⁻¹) y :=
-    hunit.inv (sbb_unit_ne Y hy)
-  exact (((hcoord 0).pow p).mul
-    (((analyticAt_const.mul (hcoord 1)).mul hunit).pow q)).mul (((hcoord 2).mul hinv).pow r)
-
-/-- The remaining factor of the monomial after the inverse-clock power is split off is analytic. -/
-private theorem sbb_lateFactor_analytic {C : StableCertificate K S}
-    {A : PrimitiveFlagMap (.stable S C) D} {E : FlagChartExtension D}
-    (Y : StableChartData A E) (p q r : ℕ) :
-    AnalyticOnNhd ℂ (fun y : (Fin (m + 3) → ℂ) × ComplexSpace n =>
-      (y.1 0) ^ p * ((stableLeadCoeff A : ℂ) * y.1 1 * (1 + stableTheta Y y)) ^ q *
-        ((1 + stableTheta Y y)⁻¹) ^ r) (stableWideRoom (B := B) Y) := by
-  intro y hy
-  have htheta := sbb_theta_analyticAt Y y hy.1
-  have hsmall : AnalyticAt ℂ (fun z : (Fin (m + 3) → ℂ) × ComplexSpace n => z.1) y :=
-    analyticAt_fst
-  have hcoord : ∀ i : Fin (m + 3), AnalyticAt ℂ
-      (fun z : (Fin (m + 3) → ℂ) × ComplexSpace n => z.1 i) y :=
-    fun i => (analyticAt_pi_iff.mp hsmall) i
-  have hunit : AnalyticAt ℂ (fun z : (Fin (m + 3) → ℂ) × ComplexSpace n =>
-      1 + stableTheta Y z) y := analyticAt_const.add htheta
-  have hinv : AnalyticAt ℂ (fun z => (1 + stableTheta Y z)⁻¹) y :=
-    hunit.inv (sbb_unit_ne Y hy)
-  exact (((hcoord 0).pow p).mul
-    (((analyticAt_const.mul (hcoord 1)).mul hunit).pow q)).mul (hinv.pow r)
 
 open Classical in
 /-- The coefficients of the flag evaluation of the stable presentation are the germs of the
@@ -2611,52 +2475,6 @@ private theorem sbb_coeff_const_mul (g : Space n → ℂ) (Z : FlagArray m n b) 
   rw [Retest.CoefficientArray.coeff_single_mul, sub_zero]
 
 /-! ### Finite sums of flag evaluations -/
-
-private theorem sbb_analyticOnNhd_sum {ι : Type*} {V : Type*} [NormedAddCommGroup V]
-    [NormedSpace ℂ V] (s : Finset ι) (g : ι → V → ℂ) (Ω : Set V)
-    (h : ∀ i ∈ s, AnalyticOnNhd ℂ (g i) Ω) :
-    AnalyticOnNhd ℂ (fun y => ∑ i ∈ s, g i y) Ω := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (analyticOnNhd_const : AnalyticOnNhd ℂ (fun _ : V => (0 : ℂ)) Ω)
-  | insert a s ha ih =>
-    have h1 : AnalyticOnNhd ℂ (g a) Ω := h a (Finset.mem_insert_self _ _)
-    have h2 : AnalyticOnNhd ℂ (fun y => ∑ i ∈ s, g i y) Ω :=
-      ih (fun i hi => h i (Finset.mem_insert_of_mem hi))
-    have h3 : AnalyticOnNhd ℂ (fun y => g a y + ∑ i ∈ s, g i y) Ω := h1.add h2
-    simpa only [Finset.sum_insert ha] using h3
-
-private theorem sbb_flagEvaluation_zero {C : RealFlagCoordinates F n b} {E : FlagChartExtension C}
-    (P : FlagPresentation E) : P.flagEvaluation (fun _ => (0 : ℂ)) = 0 := by
-  have h := P.flagEvaluation_ordinary (V := Set.univ) (h := fun _ : ComplexSpace n => (0 : ℂ))
-    isOpen_univ (Set.mem_univ _) analyticOnNhd_const
-  have hc : flagConstant (b := b) m (fun _ : Space n => (0 : ℂ)) = 0 := by
-    unfold flagConstant
-    rw [sbb_germ_zero, map_zero]
-  simpa [hc] using h
-
-private theorem sbb_eval_sum {ι : Type*} {C : RealFlagCoordinates F n b} {E : FlagChartExtension C}
-    (P : FlagPresentation E) (Ω : Set ((Fin P.count → ℂ) × ComplexSpace n)) (hΩ : IsOpen Ω)
-    (h0 : ((0 : Fin P.count → ℂ), complexify b) ∈ Ω) (s : Finset ι)
-    (g : ι → (Fin P.count → ℂ) × ComplexSpace n → ℂ)
-    (hg : ∀ i ∈ s, AnalyticOnNhd ℂ (g i) Ω) :
-    P.flagEvaluation (fun y => ∑ i ∈ s, g i y) = ∑ i ∈ s, P.flagEvaluation (g i) := by
-  classical
-  have hSA : ∀ f : (Fin P.count → ℂ) × ComplexSpace n → ℂ, AnalyticOnNhd ℂ f Ω →
-      P.SmallAnalytic f := fun f hf => sbb_smallAnalytic_of_open P hΩ h0 hf
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact sbb_flagEvaluation_zero P
-  | insert a s ha ih =>
-    have h1 : AnalyticOnNhd ℂ (g a) Ω := hg a (Finset.mem_insert_self _ _)
-    have h2 : ∀ i ∈ s, AnalyticOnNhd ℂ (g i) Ω := fun i hi => hg i (Finset.mem_insert_of_mem hi)
-    have h2' : AnalyticOnNhd ℂ (fun y => ∑ i ∈ s, g i y) Ω := sbb_analyticOnNhd_sum s g Ω h2
-    have hsplit : (fun y => ∑ i ∈ insert a s, g i y) =
-        fun y => g a y + ∑ i ∈ s, g i y := by
-      funext y
-      rw [Finset.sum_insert ha]
-    rw [hsplit, P.flagEvaluation_add (hSA _ h1) (hSA _ h2'), ih h2, Finset.sum_insert ha]
 
 /-! ### Reduction of the triple series to a finite double sum -/
 
@@ -3059,7 +2877,6 @@ private theorem sbb_terminalExtraction_analyticAt (X : StableChargeDescription �
   have hExtractEq : P.extract m le_rfl ν =
       (stablePresentation X C word Y (stableCharge A ν) dd).extract m le_rfl ν := rfl
   simpa [hExtractEq] using hFinal
-
 
 set_option maxHeartbeats 1000000
 /-- The coefficient of the extracted stable array at an exponent tuple is the

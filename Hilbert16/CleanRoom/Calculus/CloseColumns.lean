@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
-import Hilbert16.CleanRoom.Calculus.ColumnGeometry
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PatchedDetermination
-import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
 import Hilbert16.CleanRoom.Calculus.SetupNesting
-import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
 /-! # Column estimates for determinations close to a regular one on the bands
 
 Determinations are given on the bands of a geometry, close to a regular determination of the plane. Near each column
@@ -25,7 +8,6 @@ given determinations are close to it at its contours, the working rooms of the c
 determinations agree with the given ones.
 Source: `02-flags.tex:352–407,581–697,729–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -461,7 +443,5 @@ theorem exists_closedColumns : ∃ κ : ℝ, 1 ≤ κ ∧ ∀ {m k : ℕ} {F : F
     exact ⟨inside, agree⟩
   filter_upwards [eventually_all.2 fun sign => eventually_all.2 fun j => each sign j] with u h sign j
   exact h sign j
-
-#print axioms exists_closedColumns
 
 end Hilbert16.CleanRoom

@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JoinReserve
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Restriction
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JoinReserve
 /-!
 # Retained frame members at a common join reserve
 
@@ -37,14 +28,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 def retainedBounds :
     DifferentiatedPacketBounds (A.weaken hSO htS) (fun i => (E i).weaken hSQ) :=
   boundsRaiseJoinReserve (restrictBounds A hSO hSQ hcw hsil hback htS B) reserve hle hres1
-
-/-- The retained member keeps its original threshold, growth constant, numerical source data and own weight. -/
-theorem retainedBounds_data :
-    (retainedBounds A hSO hSQ hcw hsil hback htS B reserve hle hres1).threshold = B.threshold ∧
-    (retainedBounds A hSO hSQ hcw hsil hback htS B reserve hle hres1).constant = B.constant ∧
-    (retainedBounds A hSO hSQ hcw hsil hback htS B reserve hle hres1).joinWeight = B.joinWeight ∧
-    (retainedBounds A hSO hSQ hcw hsil hback htS B reserve hle hres1).joinReserve = reserve :=
-  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Every retained source is an actual original source. -/
 def retainedIndex

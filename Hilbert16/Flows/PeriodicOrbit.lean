@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
 /-! # Minimal periods for planar polynomial flows -/
 

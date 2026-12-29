@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 /-! # The automatically restricted products of the preceding positions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -65,7 +43,5 @@ theorem ScheduledPreparedChain.earlier_uncut (H : ScheduledPreparedChain source 
   | absorb H _ _ _ _ ih | move H _ _ ih | narrow H _ _ _ _ ih | implicit H _ _ _ _ ih
   | adjust H _ _ _ _ ih | subsequence H _ _ ih =>
     exact ScheduledPreparedPosition.earlier_uncut_append (E := H.endpoint) ih uncut
-
-#print axioms ScheduledPreparedChain.earlier_uncut
 
 end Hilbert16.CleanRoom

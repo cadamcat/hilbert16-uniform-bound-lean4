@@ -1,19 +1,13 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.BalancedProjectionNorm
+import Hilbert16.MixedLayers.Pending.StateZeroDerivativeProduct
 import Hilbert16.MixedLayers.Pending.CompensatedDerivativeProduct
+import Hilbert16.MixedLayers.Pending.OffPrimitiveNorm
+import Hilbert16.MixedLayers.Pending.DegreeWeightRadiusLoss
+import Hilbert16.MixedLayers.Pending.BalancedProjectionNorm
 import Hilbert16.MixedLayers.Pending.CompensatedPrimitiveNorm
 import Hilbert16.MixedLayers.Pending.CompensatedPrimitiveSpec
-import Hilbert16.MixedLayers.Pending.DegreeWeightRadiusLoss
 import Hilbert16.MixedLayers.Pending.DiagonalPrimitiveSpec
 import Hilbert16.MixedLayers.Pending.ImbalanceDegreeBound
-import Hilbert16.MixedLayers.Pending.OffPrimitiveNorm
 import Hilbert16.MixedLayers.Pending.SnormDiagonalRadiusLoss
-import Hilbert16.MixedLayers.Pending.StateZeroDerivativeProduct
 /-! # Bounds for finite inverse-slope coefficient operations -/
 
 noncomputable section

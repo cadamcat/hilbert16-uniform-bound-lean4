@@ -1,34 +1,5 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.CompArgs
-import Hilbert16.TerminalAnnuli.CompIn1
-import Hilbert16.TerminalAnnuli.CompIn2
 import Hilbert16.TerminalAnnuli.CompIn5
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.ShortAdm
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepAct
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Trimmed logarithmic letters: admission of graph points
 

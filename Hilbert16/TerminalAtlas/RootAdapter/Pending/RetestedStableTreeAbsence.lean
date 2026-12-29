@@ -1,38 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedStablePresentationMonoid
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedExponentInsertion
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedSupportContinuation
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedTreeSupport
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedStablePresentationMonoid
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedSupportContinuation
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedExponentInsertion
 /-! # The stable support tree at an inserted node
 
 The formal array support and the presentation monoid transport by the same
@@ -40,7 +13,6 @@ zero extension. So a label of the refined tree and its zero child at an
 inserted node are present together, including the terminal label.
 Source: `03-separation.tex:62–76,113–118`, `04-calculus.tex:1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -102,8 +74,5 @@ theorem stableTree_retest_unused_zero_child (X : StableChargeDescription Φ) (fi
     exact member
   obtain ⟨γ, _, rfl⟩ := transported
   exact extendScaleCoefficient_new S.oldNode γ j inserted
-
-#print axioms stableTree_retest_support_image
-#print axioms stableTree_retest_unused_zero_child
 
 end Hilbert16.CleanRoom.Refinement

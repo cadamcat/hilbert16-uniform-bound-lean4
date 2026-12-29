@@ -1,41 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
 import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.PreparedWindowHistoryClass
-import Hilbert16.CleanRoom.Calculus.PreparedWindowLater
-import Hilbert16.CleanRoom.Calculus.PreparedWindowRays
 import Hilbert16.CleanRoom.Calculus.PreparedWindowSuccessorReply
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorClass
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowTrackedLater
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
 /-! # The prepared class of a bounded scalar successor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.OwnAnswers
@@ -152,7 +120,5 @@ theorem exists_window_successor_class_beyond (a : P.answers.Answer) (R' : Packet
   · intro i j new
     rw [sameAngle i j, if_neg new]
     exact min_le_right _ _
-
-#print axioms exists_window_successor_class_beyond
 
 end Hilbert16.CleanRoom.JointGrowth.OwnAnswers

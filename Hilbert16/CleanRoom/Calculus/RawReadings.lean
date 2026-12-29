@@ -2,27 +2,10 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.ChartRing
 import Hilbert16.CleanRoom.Calculus.FilledAtlas
 import Hilbert16.CleanRoom.Calculus.FormalRules
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.FormalChildren
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-! # The raw functions of one depth as arrays over functions
 
 A reading of a finite or infinite family of atlases at a sign and a depth chooses, with one common tag, a
@@ -33,7 +16,6 @@ and of the equations, and the pointwise reciprocal of the Jacobian of the equati
 re-expanded raw functions of the old chart.
 Source: `04-calculus.tex:95–109,356–402,968–977,1018–1049,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -333,8 +315,5 @@ def seriesValue (α : Space p.val) : Readings (sourceAtlas symbols A) sign p :=
   (seriesArray symbols A clean sign p (ofPrefix p α)).coeff 0
 
 end Series
-
-#print axioms reachable_finite
-#print axioms seriesValue
 
 end Hilbert16.CleanRoom.Series

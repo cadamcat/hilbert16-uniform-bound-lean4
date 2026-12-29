@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
 import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.KeptRoomPoints
 import Hilbert16.CleanRoom.Calculus.PositiveCertifiedKeep
 import Hilbert16.CleanRoom.Calculus.PositiveQuarterCollars
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # The rooms of the narrowings in the two cases of a point
 
 A point `z` of band `j` of a member is read on the terminal isolations of finitely many leaves, all with next tests on
@@ -26,7 +16,6 @@ first one, `z` lies strictly below its good contour minus collar of band `j - 1`
 and clear of that collar (`source_room_of_quarter`).
 Source: `03-separation.tex:106–112,244–251,1065–1147`; `02-flags.tex:581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -159,8 +148,5 @@ theorem source_room_of_quarter {C₁ C₂ : PacketCore Tag F n b} {D₁ : Packet
     have room := mem_room_of_between N' sign l hl0 startN' lowN' up
     rw [hz] at room
     exact room
-
-#print axioms source_room_of_above
-#print axioms source_room_of_quarter
 
 end Hilbert16.CleanRoom

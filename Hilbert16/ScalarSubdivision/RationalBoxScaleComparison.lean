@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ActualRationalBoxJets
 import Hilbert16.ScalarSubdivision.BoxHigherJetBounds
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Comparison of coefficient normalization and actual scalar box scales -/
 
 noncomputable section
@@ -83,8 +78,5 @@ theorem ScaledRationalScalarData.firstJet_lower_bound_of_order_le_one
     _ ≤ _ := (B.estimates x hx).2.2
     _ ≤ _ := hsub
     _ = _ := heq
-
-#print axioms ScaledRationalScalarData.boxScale_lower_bound
-#print axioms ScaledRationalScalarData.firstJet_lower_bound_of_order_le_one
 
 end Hilbert16.ScalarSubdivision

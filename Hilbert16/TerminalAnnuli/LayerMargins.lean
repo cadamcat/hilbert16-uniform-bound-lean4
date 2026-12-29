@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.LayerCoordinates
 import Hilbert16.TerminalAnnuli.LayerField
 import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitExpr
 import Hilbert16.TerminalAnnuli.RoomMargins
 /-!
 # Admission margins of one-rate layer rooms
@@ -137,7 +132,5 @@ theorem lroomM_iff (z : Space Dm) :
     · exact (hH j).mpr (hnH.mp h2 j) b
     · exact hZ.mpr h3 b
     · exact (hP s).mpr (hnP.mp h4 s) b
-
-#print axioms lroomM_iff
 
 end Hilbert16.TerminalAnnuli

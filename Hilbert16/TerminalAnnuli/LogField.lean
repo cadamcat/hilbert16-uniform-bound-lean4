@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedSchwarz
 /-!
 # The bounded mixed field of a logarithmic annulus
@@ -240,9 +239,5 @@ theorem logField_value (σ : Fin nL ⊕ Fin nR ≃ Fin r) (β : Fin r → ℚ)
           (fun _ : Fin 1 => (0 : ℂ)))) := by
   simp only [logField, logArgs, logArgs0, wLeft_append, wRight_append, wState_append,
     wOrd_append, wAmp_append]
-
-#print axioms logField
-#print axioms logField_zero
-#print axioms logField_value
 
 end Hilbert16.TerminalAnnuli

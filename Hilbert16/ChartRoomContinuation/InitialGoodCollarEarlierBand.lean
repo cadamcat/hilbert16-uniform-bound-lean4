@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialGoodCollarPhase
 import Hilbert16.ChartRoomContinuation.SampleLogarithms
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
 import Hilbert16.Separation.InnerSourceCosines
+import Hilbert16.ChartRoomContinuation.InitialGoodCollarPhase
 /-! # Separation of a good collar from the earlier rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -93,7 +83,5 @@ theorem initialGoodCollar_excludes_earlier_band
   have long := mul_le_mul_of_nonneg_right phaseLower pos.le
   have iTop := mul_lt_mul_of_pos_right phaseI pos
   nlinarith only [h, short, long, iTop]
-
-#print axioms initialGoodCollar_excludes_earlier_band
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

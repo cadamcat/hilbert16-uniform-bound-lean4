@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.LogTransfer
 import Hilbert16.TerminalAnnuli.MixedAdmitted
-import Hilbert16.TerminalAnnuli.MixedKernel
 /-!
 # Finite logarithmic chart atlases and endpoint arguments
 
@@ -110,9 +107,5 @@ theorem rightPlaneL_apply (e : Space 4) :
   funext i; fin_cases i <;> rfl
 
 end Blocks
-
-#print axioms LogChartAtlas.neg
-#print axioms blk_append_eq
-#print axioms leftPlaneL_apply
 
 end Hilbert16.TerminalAnnuli

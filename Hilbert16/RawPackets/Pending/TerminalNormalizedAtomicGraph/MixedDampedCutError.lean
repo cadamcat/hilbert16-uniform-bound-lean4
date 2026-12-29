@@ -1,7 +1,6 @@
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
 /-! # Uniform two-ended errors at a reciprocal-clock cut -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -12,16 +11,6 @@ def mixedDampedCutError (r D σ A : ℝ) : ℝ :=
 
 def mixedDampedClockError (r D σ L W : ℝ) : ℝ :=
   r*Real.exp (-W/4)+D*(Real.exp (-σ*L/4)+Real.exp (-σ*L/2))
-
-theorem mixedDampedCutError_nonneg (r D σ A : ℝ) (hr : 0 ≤ r) (hD : 0 ≤ D) :
-    0 ≤ mixedDampedCutError r D σ A := by
-  unfold mixedDampedCutError
-  positivity
-
-theorem mixedDampedClockError_nonneg (r D σ L W : ℝ) (hr : 0 ≤ r) (hD : 0 ≤ D) :
-    0 ≤ mixedDampedClockError r D σ L W := by
-  unfold mixedDampedClockError
-  positivity
 
 /-- Both cut-state estimates split into a fixed-cut error and an error
 vanishing with the original clocks. The split is uniform over all ratios.

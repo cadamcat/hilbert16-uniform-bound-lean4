@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.CohortSelectedChartPathMatched
-import Hilbert16.ChartRoomContinuation.InitialChartEarlierPath
 import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
 /-! # The selected initial chart path at the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -71,7 +57,5 @@ theorem selectedChartPath_at_cut
     have matchAt := matched j
     rw [column] at matchAt
     exact ⟨matchAt.1.trans value.symm, matchAt.2.trans rate.symm⟩
-
-#print axioms selectedChartPath_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

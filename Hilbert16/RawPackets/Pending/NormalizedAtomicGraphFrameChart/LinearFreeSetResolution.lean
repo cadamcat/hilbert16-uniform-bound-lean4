@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FreeNodeResolution
-import Hilbert16.FlagSequences.FreeSetResolution
-import Hilbert16.FlagSequences.HeightBounds
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearFreeNodeResolution
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogLift
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
+import Hilbert16.FlagSequences.FreeSetResolution
 /-! # Faithful resolution of a finite set of logarithmic roots -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

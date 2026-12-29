@@ -1,40 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
 import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularPrescribedChildCoupling
-import Hilbert16.CleanRoom.Calculus.AngularWorkingPrefixState
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalRootClock
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Recorded successors on the exact scheduled contours
 
 The finite choices precede the numerical contours. Each estimate
@@ -43,7 +8,6 @@ certified histories of the same calculation.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -231,8 +195,5 @@ theorem exists_coupledCutoffChild_of_scheduledSuccessors
   let T : TerminalWorkingPrefix D ⟨p.val + 1, hp⟩ (Function.update ell p a) :=
     ⟨P.working answer, S, coupling, window', certified⟩
   exact ⟨N, T, rfl, exact, CofinalRoomAdvance.of_successor N successor rooms, controlClock, packetClock, proxies, seam, strips, observed, numeric, listed, clock⟩
-
-#print axioms exists_coupledRoot_of_scheduledSuccessors
-#print axioms exists_coupledCutoffChild_of_scheduledSuccessors
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.ChargeLifted
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The fringe term against the infinite-anchor profile term in a lifted logarithm -/
 
 noncomputable section

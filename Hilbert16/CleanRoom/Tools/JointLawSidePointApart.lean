@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawTrackedLiftPoints
 /-! # The side point before a band is apart from a point above that band
@@ -14,7 +10,6 @@ of the buffer power, the side point is apart from the point at that power as soo
 before is large against the separation, the bound of the constants and the bound of the buffer power.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -128,7 +123,5 @@ theorem sidePointBefore_apart (T : PacketTest F n b R) {sign : Bool} {j : Fin m}
       = (sep * c₀ ^ (2 * B + 4) * 2 ^ B) * L ^ B := by ring
     _ ≤ L * L ^ B := mul_le_mul_of_nonneg_right bound (by positivity)
     _ = L ^ (B + 1) := by ring
-
-#print axioms sidePointBefore_apart
 
 end Hilbert16.CleanRoom

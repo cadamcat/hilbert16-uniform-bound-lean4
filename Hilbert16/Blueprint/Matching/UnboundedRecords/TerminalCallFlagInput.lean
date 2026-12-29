@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Matching.ContextSources
 
 /-!
 # `TerminalCallFlagInput`

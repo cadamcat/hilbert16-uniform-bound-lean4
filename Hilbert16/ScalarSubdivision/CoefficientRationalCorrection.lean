@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Analytic.ChangeOrigin
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
 import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # Independent rational corrections from polynomial coefficient ratios -/
 
@@ -70,8 +68,5 @@ theorem coefficientRationalFunction_real {s n N q : ℕ} {U : Fin s → Space n 
   exact (coefficientRationalFormula_map Complex.ofRealHom C
     (fun k => U k (coefficientUnitArguments x))
     (coefficientNumeratorArguments x) (coefficientDenominatorArguments x)).symm
-
-#print axioms coefficientRationalFormula_map
-#print axioms coefficientRationalFunction_real
 
 end Hilbert16.ScalarSubdivision

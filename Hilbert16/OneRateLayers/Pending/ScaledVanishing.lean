@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
 import Hilbert16.MixedLayers.Pending.PolydiscTaylor
 import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # Vanishing in the left and right charge directions
 -/

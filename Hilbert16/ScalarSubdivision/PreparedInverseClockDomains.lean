@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 import Hilbert16.ScalarSubdivision.PreparedInverseClockDefinability
 import Hilbert16.ScalarSubdivision.ReclockedRationalData
 /-! # Actual inverse domains of prepared clocks -/
@@ -57,8 +50,5 @@ theorem PreparedFamily.previousClockBase_center_definable
       (fun v => Q.center (Fin.init v)) := by
   exact PreparedFamily.originalClockPoint_center_definable Q
     (PreparedFamily.previousClockBase_preimage_definable Q hC) (fun _ hv => hv)
-
-#print axioms PreparedFamily.previousClockBase_preimage_definable
-#print axioms PreparedFamily.previousClockBase_center_definable
 
 end Hilbert16.ScalarSubdivision

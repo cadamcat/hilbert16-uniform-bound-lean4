@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.LocalInverse
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Local graphs at regular zeros
 
@@ -105,6 +103,3 @@ theorem exists_regular_zero_level_chart {r n : ℕ} {U : Set (Space (r + n))}
   exact ⟨hsource, congrArg Prod.fst hmap, congrArg Prod.snd hmap⟩
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.exists_smooth_local_equiv_at
-#print axioms Hilbert16.ProjectionCount.exists_regular_zero_level_chart

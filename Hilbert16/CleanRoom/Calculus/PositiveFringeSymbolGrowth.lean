@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
+import Hilbert16.ExponentialMonomial.ExpLinear
 import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveChildren
 import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Growth of a tail jet on the preceding fringe
 
 A requested tail atom is represented by its evaluation at the lift of its band.
@@ -22,7 +10,6 @@ including the entering exceptional term, is absorbed by the scale of the precedi
 the side weight pays the growth coefficient.
 Source: `03-separation.tex:142–172`; `04-calculus.tex:291–309,513–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,24 +82,5 @@ theorem tail_germJet_bound_on_preceding_fringe_at_rate (X : TailBoundsOn S V A E
   rw [← hgerm]
   have estimate := Hilbert16.ExponentialMonomial.norm_le_exp_of_logPlusNorm hnext
   simpa only [Real.exp_add, mul_comm] using estimate
-
-/-- The unit exponent specializes the same fringe estimate. -/
-theorem tail_germJet_bound_on_preceding_fringe (X : TailBoundsOn S V A E B L)
-    (backstep : S.backstep = R.backstep) (labels : Q.labels ⊆ S.labels) (rates : CommonFar A A.threshold)
-    {K : ℝ} (growth : TailLabelGrowth Q S V A L K) (side : 2 * (K + 1) ≤ R.minimumSideWeight) :
-    ∃ H : RateThreshold m, CommonFar A H ∧
-      ∀ i sign (j : Fin m) (hj : j.val + 1 < m) (α : Space (j.val + 1)),
-        (sign, (⟨(⟨j.val + 1, hj⟩ : Fin m).castSucc, α⟩ : PacketLabel m)) ∈ Q.labels →
-        ∀ w ∈ Q.derivatives, ∀ z, z ∈ ((A.test i).geometry.room sign j).fringe →
-        (A.test i).InWindow H z.re →
-        ‖germJet (V.raw sign ⟨(⟨j.val + 1, hj⟩ : Fin m).castSucc, α⟩)
-          ((E i).lift sign ⟨j.val + 1, hj⟩) ((A.test i).input z) w‖ ≤
-          Real.exp (max K 0) * Real.exp ((((A.test i).geometry.determination sign j).scale j z).re) := by
-  simpa only [one_mul] using
-    tail_germJet_bound_on_preceding_fringe_at_rate X backstep labels rates growth one_pos
-      (by simpa only [div_one] using side)
-
-#print axioms tail_germJet_bound_on_preceding_fringe_at_rate
-#print axioms tail_germJet_bound_on_preceding_fringe
 
 end Hilbert16.CleanRoom

@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.TerminalAnnuli.L2Admit
 import Hilbert16.TerminalAnnuli.L2ReverseFields
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 /-!
 # Reverse rate separation transfer
 
@@ -81,8 +74,5 @@ theorem l2_rev_right_side (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε
   rw [reverse_lower, hDlower, eidx]
   simp only [reverse_a, reverse_β, hDa, hDβ, Rat.cast_neg]
   linarith
-
-#print axioms l2_rev_left_side
-#print axioms l2_rev_right_side
 
 end Hilbert16.TerminalAnnuli

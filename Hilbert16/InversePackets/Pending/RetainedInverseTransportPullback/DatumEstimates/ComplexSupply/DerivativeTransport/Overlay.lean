@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Pointwise reading of overlay tests at the base request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -75,14 +68,5 @@ def datumOverlayFamily {S' Q' : PacketRequest m n k b} {ι : Type}
   ordinary_derivative_taylor := A.ordinary_derivative_taylor
   ordinary_room_growth := let ⟨K, hK⟩ := A.ordinary_room_growth; ⟨K, fun i => hK i⟩
   ordinary_room_drift := let ⟨C, hC⟩ := A.ordinary_room_drift; ⟨C, fun i => hC i⟩
-
-
-/-- The same ordinary functions, angular rooms, anchors, backstep and Taylor
-order carry the original Taylor controls to the base family without changing
-its constant or vanishing modulus. Source: 04-calculus.tex:46–57,356–402. -/
-def datumOverlayTaylorControl {S Q : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b (S.overlay Q) ι)
-    (H : OrdinaryTaylorControl A (S.overlay Q).taylorOrder) :
-    OrdinaryTaylorControl (datumOverlayFamily A) Q.taylorOrder := H
 
 end Hilbert16.InversePackets.DatumEstimates

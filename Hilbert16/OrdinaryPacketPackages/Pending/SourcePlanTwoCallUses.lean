@@ -1,12 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
 /-! # New uses of two canonical source plans -/
 
@@ -55,8 +46,5 @@ theorem initialSourcePlan_newLabel_from_new_item (C : PacketCore Tag F n b)
   · exact Or.inl ⟨listed, fun old => fresh (Or.inl (Or.inl old))⟩
   · exact (fresh (Or.inl (Or.inr zero))).elim
   · exact Or.inr ⟨t, transition, fun old => fresh (Or.inr ⟨t, old, parent⟩), parent⟩
-
-#print axioms initialSourcePlan_newUse_from_new_item
-#print axioms initialSourcePlan_newLabel_from_new_item
 
 end Hilbert16.OrdinaryPacketPackages

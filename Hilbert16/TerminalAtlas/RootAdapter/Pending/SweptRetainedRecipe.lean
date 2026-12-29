@@ -1,40 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CanonicalList
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeLeavesOnChart
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeList
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptRetestLeaves
 /-! # The swept retest of a recipe from its selected primitive members -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -150,7 +118,5 @@ theorem sweptRetestedMember_from_primitives
       | cast i => simpa only [next, Fin.snoc_castSucc] using rooms i
     refine ⟨u' + 1, next, Fin.last u', extended.trans (CanonicalList.Extends.snoc U Z), appended, rooms', ?_⟩
     simpa only [next, Fin.snoc_last] using computed
-
-#print axioms sweptRetestedMember_from_primitives
 
 end Hilbert16.CleanRoom.Refinement

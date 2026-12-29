@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
 import Hilbert16.ScalarSubdivision.CriticalBranchLargeSlope
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.GuardedInnerExtensions
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # Actual first-order inner boxes in the large-slope regime -/
 
 noncomputable section
@@ -107,7 +97,5 @@ theorem exists_largeSlopeInnerBox (C : RegularCriticalBranch P B n θ)
       exact h.trans hsingle
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_largeSlopeInnerBox
 
 end Hilbert16.ScalarSubdivision

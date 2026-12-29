@@ -1,25 +1,7 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Pending.AddDominant
 import Hilbert16.SetCells.Pending.TaylorSplit
-import Hilbert16.SetCells.Reduced.AddStep
-import Hilbert16.SetCells.Reduced.Affine
-import Hilbert16.SetCells.Reduced.AnalyticDefs
-import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.CommonCenter
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Localize
-import Hilbert16.SetCells.Reduced.Prop2
-import Hilbert16.SetCells.Reduced.Prop2Defs
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Recenter
-import Hilbert16.SetCells.Reduced.ReducedOn
 import Hilbert16.SetCells.Reduced.ReducedOnNN
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
-import Hilbert16.SetCells.Reduced.WritingTools
+import Hilbert16.SetCells.Reduced.Prop2
 /-!
 # Proposition 1 of Lion–Rolin
 
@@ -56,25 +38,6 @@ noncomputable def prop1Args {N : ℕ} (φ : Fin N → Space n → ℝ) (b : Spac
 @[simp] theorem unsnoc2_last {N : ℕ} (x : Space N) (y w : ℝ) :
     unsnoc2 x y w (Fin.last (N + 1)) = w := by
   simp [unsnoc2]
-
-theorem unsnoc2_eta {N : ℕ} (v : Space (N + 2)) :
-    unsnoc2 (fun i => v (Fin.castSucc (Fin.castSucc i))) (v (Fin.castSucc (Fin.last N)))
-      (v (Fin.last (N + 1))) = v := by
-  funext j
-  refine Fin.lastCases ?_ (fun j => ?_) j
-  · simp
-  · refine Fin.lastCases ?_ (fun i => ?_) j
-    · simp
-    · simp
-
-theorem unsnoc2_sub {N : ℕ} (x x' : Space N) (y y' w w' : ℝ) :
-    unsnoc2 x y w - unsnoc2 x' y' w' = unsnoc2 (x - x') (y - y') (w - w') := by
-  funext j
-  refine Fin.lastCases ?_ (fun j => ?_) j
-  · simp
-  · refine Fin.lastCases ?_ (fun i => ?_) j
-    · simp
-    · simp
 
 theorem continuous_unsnoc2 {N : ℕ} : Continuous (fun p : Space N × ℝ × ℝ =>
     unsnoc2 p.1 p.2.1 p.2.2) := by

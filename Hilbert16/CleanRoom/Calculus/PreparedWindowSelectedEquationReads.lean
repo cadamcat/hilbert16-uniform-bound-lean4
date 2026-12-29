@@ -1,39 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedBandReads
 import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
 import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
-import Hilbert16.CleanRoom.Calculus.SelectedBoundedBandReads
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowBandReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.Calculus.WindowSideReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The finite scheduled equation and inside-side services
 Source: 03-separation.tex:91–147,191–205; 04-calculus.tex:34–77,95–122,795–855.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -44,25 +18,6 @@ open Hilbert16.InversePackets.DatumEstimates
 variable {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k} {b : Space n} {u : Space q}
   {P : OrdinaryImplicitProblem Tag F n q b u} {S : RealSquarePacketSystem P}
   {W : WideChart S.context} {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-
-/-- Read the weighted jets and the owning seam of the same selected
-bounded angular reply, at its fixed physical lead. -/
-theorem angularAdmittedWindowReads_of_selectedReply
-    {C K : PacketCore Tag F n b} {R V : PacketRequest m n k b} {lead : ℝ}
-    (answer : ∀ {ι : Type} (A : ControlledPacketTests F b V ι)
-      (seed : ∀ i, PacketFlagEvaluation K (A.test i)) {hard : FamilyControls m},
-      A.WithinWindowControls hard → ChartCarries C power A → (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-      (∀ e ∈ A.threshold.comparisons, RateGapExpression e.1) →
-      ∃ O : FlagPacketResponse A seed, O.KeepsJoins ∧ TargetAngularPacketBoundsAfter R lead O (some lead)) :
-    AngularAdmittedWindowReadsLed K C power mark R V lead := by
-  intro ι A seed hard within _ carries marks rates
-  obtain ⟨O, keeps, bounds⟩ := answer A seed within carries marks rates
-  obtain ⟨M, p, M0, p0, read⟩ := bandReads_of_selectedAngularBoundsUsing (fixed := true) keeps bounds
-  refine ⟨M, p, M0, p0, fun weight ε hε => ?_⟩
-  obtain ⟨far, _, _, common, estimate⟩ := read weight ε hε
-  refine ⟨far, common, fun i sign j z clear past target => ?_⟩
-  have after : (A.test i).workingAnchor - (V.backstep - lead) < z.re := by linarith
-  exact estimate i sign j z clear after ⟨after.le, target.2.1, target.2.2⟩
 
 /-- Read the stored bounded response well past the literal restriction
 of the admitted reference. -/
@@ -162,9 +117,5 @@ theorem preparedWindowBranchServices_of_selectedReads (Q : PacketRequest m (n + 
     sideLeadFits := le_max_right _ _
     equationSpan := (le_max_left _ _).trans_lt (lt_add_one _)
     sideSpan := (le_max_right _ _).trans_lt (lt_add_one _) }, rfl, rfl, rfl, rfl⟩
-
-#print axioms preparedWindowBranchServices_of_selectedReads
-#print axioms angularAdmittedWindowReads_of_selectedReply
-#print axioms angularPreparedWindowReads_of_selectedReply
 
 end Hilbert16.CleanRoom

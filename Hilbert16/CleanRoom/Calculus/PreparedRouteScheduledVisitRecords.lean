@@ -1,55 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPhysicalRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledIdentityHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledParameterPhysical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledParameterSquare
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveEntry
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixIterated
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestIdentity
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
 /-! # Exact records at an immediate deferred exit -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -139,10 +91,5 @@ theorem derivative {q : ℕ} (S : Rows V q) (a : ℕ) :
   exact (pow_pos (J.records.positive b) _).le
 
 end Terminal.Visit
-
-#print axioms Terminal.Visit.records
-#print axioms Terminal.Visit.accurate
-#print axioms Terminal.Visit.observe_constant
-#print axioms Terminal.Visit.derivative
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

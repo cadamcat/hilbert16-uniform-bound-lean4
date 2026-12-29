@@ -1,27 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FiniteAreaCorrection
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.PackageProofs.WeightedMaximum.NonnegativeScale
+import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Hilbert16.Separation.ComplexCorrectionPackage
 import Hilbert16.PackageProofs.WeightedMaximum.SourceHeights
-import Hilbert16.PackageProofs.WeightedMaximum.WeightedDefect
-import Hilbert16.Separation.Cauchy
+import Hilbert16.PackageProofs.WeightedMaximum.BandAngles
+import Hilbert16.PackageProofs.WeightedMaximum.NamedPieces
 
 /-!
 # `Hilbert16.Blueprint.FlagCalculus.WeightedMaximum`, part 1
@@ -134,71 +117,3 @@ structure WeightedCoupledEstimate (G : CoupledFamily A E p ell) (B : CoupledProx
     sSup (leftProxyHeights B i (L.column i)) < B.x i z → B.value i z = 0
 
 namespace Packages
-
-/-- Correct the weighted supported sources with a spare negative half-cost,
-prove boundedness separately for each weight, and remove the arbitrary
-preliminary real constants by the full-domain maximum principle.
-Source: 03-separation.tex:799–899,1396–1407. -/
-theorem separation_weighted_maximum (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (S : CoupledSourceEnvelope G)
-    (B : CoupledProxyFamily G) (growth : CoupledProxyGrowth G B)
-    (ratios : CoupledSourceRatios G B) (L : CoupledLeftColumns G B growth)
-    (preliminary : PreliminaryCoupledDecay G B) :
-    Nonempty (WeightedCoupledEstimate G B L) := by
-  obtain ⟨K, hK, hcorrection⟩ := Hilbert16.PackageProofs.WeightedMaximum.exists_finite_area_correction Q B ratios
-  have hscale (i : ι) (z : ℂ) (hz : z ∈ B.domain i ∩ {w : ℂ | L.column i < w.re}) :
-      0 ≤ (B.scale i p z).re := by
-    apply Hilbert16.PackageProofs.WeightedMaximum.proxy_scale_re_nonneg_on_cut_closure B growth i (L.column i)
-      (L.commonStart_backstep i) (L.ready_forward i) ?_ (subset_closure hz)
-    intro w hw
-    exact Hilbert16.PackageProofs.WeightedMaximum.proxy_scale_re_nonneg_on_cut_frontier B growth i (L.column i)
-      (L.commonStart_backstep i) (L.ready_forward i) (L.safe_growth i) (L.frontier i) hw
-  have hactual (i : ι) (H : ℝ) (hH : 0 < H) :=
-    hcorrection i (L.column i) H growth.constant hH growth.constant_positive.le
-      (L.barrier_regular i).1 (L.backstep i) (hscale i)
-  let additive := Real.log (1 + 2 * K)
-  have hadditive : 0 ≤ additive := Real.log_nonneg (by linarith)
-  have hbound (i : ι) (H : ℝ) (hH : 0 < H) (z : ℂ)
-      (hz : z ∈ B.domain i) (hleft : L.column i < z.re) :
-      ‖B.value i z‖ ≤ Real.exp (additive + growth.constant * (B.scale i p z).re +
-        max (H * sSup (leftProxyHeights B i (L.column i)))
-          (sSup (weightedSourceHeights B i (L.column i) H G.sourcePrecision)) - H * B.x i z) := by
-    apply Hilbert16.PackageProofs.WeightedMaximum.norm_proxy_value_le_of_weighted_bound B i H growth.constant K
-      (sSup (leftProxyHeights B i (L.column i)))
-      (sSup (weightedSourceHeights B i (L.column i) H G.sourcePrecision)) hK.le
-    apply Hilbert16.PackageProofs.WeightedMaximum.weightedValue_le_of_fixed_cut_data Q B growth ratios i (L.column i) H
-      (sSup (leftProxyHeights B i (L.column i)))
-      (K * Real.exp (sSup (weightedSourceHeights B i (L.column i) H G.sourcePrecision)))
-      hH (L.height_nonnegative i) (mul_nonneg hK.le (Real.exp_pos _).le)
-      (L.commonStart_backstep i) (L.ready_forward i) (L.barrier_regular i)
-      (L.safe_growth i) (L.frontier i) ?_ (preliminary i) (hactual i H hH).2.2 ⟨hz, hleft⟩
-    intro w hw hcolumn
-    exact le_csSup (L.heights_bounded i) (show B.x i w ∈ leftProxyHeights B i (L.column i) from
-      ⟨w, hw, hcolumn, rfl⟩)
-  refine ⟨{
-    growthCoefficient := growth.constant
-    growthCoefficient_positive := growth.constant_positive
-    additiveConstant := additive
-    additiveConstant_nonnegative := hadditive
-    precision := G.sourcePrecision
-    precision_positive := G.sourcePrecision_positive
-    precision_le := le_rfl
-    correctionConstant := K
-    correctionConstant_positive := hK
-    source_heights_bounded := fun i H hH =>
-      Hilbert16.PackageProofs.WeightedMaximum.sourceHeightSet_bddAbove B ratios i (L.column i) H G.sourcePrecision hH G.sourcePrecision_positive
-    source_integrable := fun i H hH => (hactual i H hH).1
-    correction_bound := fun i H hH => (hactual i H hH).2.2
-    corrected_holomorphic := fun i H hH => (hactual i H hH).2.1
-    bound := hbound
-    root_zero := ?_
-  }⟩
-  intro hp i z hz hleft hgap
-  apply Hilbert16.PackageProofs.WeightedMaximum.eq_zero_of_all_positive_weight_bounds hgap
-  intro H hH
-  have h := hbound i H hH z hz hleft
-  have hroot : weightedSourceHeights B i (L.column i) H G.sourcePrecision = {0} :=
-    Hilbert16.PackageProofs.WeightedMaximum.sourceHeightSet_eq_singleton_of_root B hp i (L.column i) H G.sourcePrecision
-  rw [hroot, csSup_singleton,
-    max_eq_left (mul_nonneg hH.le (L.height_nonnegative i))] at h
-  exact h

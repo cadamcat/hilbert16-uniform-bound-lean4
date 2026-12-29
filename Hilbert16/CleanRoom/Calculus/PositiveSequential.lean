@@ -1,8 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveLiftedJets
 import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
+import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
+import Hilbert16.CleanRoom.Calculus.PositiveAngularAssembly
 /-! # Uniform constants from sequences of points
 
 There are finitely many rate and gap expressions, so the thresholds which put all of them at one level `q` are cofinal
@@ -12,7 +11,6 @@ bound with constants tending to infinity contradicts it. This is how the constan
 for one family through a sequence of points, become constants for all members and points.
 Source: `03-separation.tex:1335–1354`; `04-calculus.tex:46–77,540–558`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -83,26 +81,5 @@ theorem exists_level_ready {H : RateThreshold m} (rateGap : ∀ e ∈ H.comparis
   have := ready (e.1, q) (List.mem_map.mpr ⟨e.1, mem_allRateGapExpressions (rateGap e he), rfl⟩)
   change q ≤ e.1.eval P u at this
   linarith
-
-/-- A bound monotone in its constant which holds, with some constant, eventually along every sequence of admitted points
-ready at the levels `q` holds with one constant at every admitted point ready at one level.
-Source: `03-separation.tex:1335–1354`; `04-calculus.tex:540–558`. -/
-theorem uniform_of_sequences {ι : Type} (path : ι → FreePath F) (admitted : ι → ℂ → Prop)
-    (good : ℝ → ι → ℂ → Prop) (mono : ∀ K K' i z, K ≤ K' → good K i z → good K' i z)
-    (sequences : ∀ (i : ℕ → ι) (z : ℕ → ℂ), (∀ q, admitted (i q) (z q)) →
-      (∀ q : ℕ, (rateGapLevelThreshold m q).Ready (path (i q)) (z q).re) →
-      ∃ K : ℝ, ∀ᶠ q in atTop, good K (i q) (z q)) :
-    ∃ (K : ℝ) (q₀ : ℕ), ∀ i z, admitted i z → (rateGapLevelThreshold m q₀).Ready (path i) z.re → good K i z := by
-  by_contra none
-  push_neg at none
-  choose i z hadm hready hbad using fun q : ℕ => none q q
-  obtain ⟨K, eventually⟩ := sequences i z hadm hready
-  obtain ⟨q, hq, hgood⟩ := (eventually.and (eventually_ge_atTop ⌈K⌉₊)).exists
-  exact hbad q (mono K q (i q) (z q) ((Nat.le_ceil K).trans (by exact_mod_cast hgood)) hq)
-
-#print axioms mem_allRateGapExpressions
-#print axioms rateGapLevelThreshold_commonFar
-#print axioms exists_level_ready
-#print axioms uniform_of_sequences
 
 end Hilbert16.CleanRoom

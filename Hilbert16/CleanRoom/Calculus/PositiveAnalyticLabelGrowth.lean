@@ -1,31 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFactorTransport
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticJetBounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFactorTransport
 /-! # The growth of the output's labels at a smaller request
 
 The growth of an output raw is a fixed multiple of the growth of the members' letters once the scale exceeds one
@@ -35,7 +9,6 @@ smaller than the output's, where the members' and the frame's labels at a reques
 reads `Q` and `Kg` only (`PositiveAnalytic.output_labelGrowth`).
 Source: `03-separation.tex:93–103,149–172`; `04-calculus.tex:59–71,101–109,288–306,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -539,10 +512,3 @@ theorem output_labelGrowth (members : ∀ e, PacketLabelGrowth fam (fun i => Em 
 end Labels
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.raw_growth_family_upTo
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.mainDemandAt_of_refines
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.mainDemandAt_of_sourceRequest
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.labelRawGrowthAt_exists
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.labelSideGrowthAt_exists
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.output_labelGrowth

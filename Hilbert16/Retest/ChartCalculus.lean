@@ -79,16 +79,6 @@ theorem coordinateDerivative_zero (i : Fin c.dimension) : coordinateDerivative i
 
 end ChartGerm
 
-/-- A derivative label keeps its ambient chart even when its result is later
-pulled back to a graph. -/
-structure TaggedDerivative (Context : Type u) where
-  chart : OrdinaryChart Context
-  slot : Fin chart.dimension
-
-/-- Evaluate the derivative in the chart named by its label. -/
-def TaggedDerivative.apply (D : TaggedDerivative Context) :
-    ChartGerm D.chart → ChartGerm D.chart := ChartGerm.coordinateDerivative D.slot
-
 /-- An analytic map from source independent coordinates to target ambient
 coordinates, with the selected ordinary points identified. -/
 structure OrdinaryChartMap (c d : OrdinaryChart Context) where
@@ -107,69 +97,6 @@ def pullback (φ : OrdinaryChartMap c d) : ChartGerm d →+* ChartGerm c where
   map_one' := ChartGerm.ext (map_one _)
   map_add' f g := ChartGerm.ext (map_add _ f.germ g.germ)
   map_mul' f g := ChartGerm.ext (map_mul _ f.germ g.germ)
-
-/-- The actual coordinate Jacobian entry as an analytic source-chart germ. -/
-def jacobian (φ : OrdinaryChartMap c d) (i : Fin c.dimension) (j : Fin d.dimension) :
-    ChartGerm c :=
-  ChartGerm.ofFun (fun z => (fderiv ℝ φ.toFun z (Pi.single i 1)) j)
-    ((((ContinuousLinearMap.proj j : (Fin d.dimension → ℝ) →L[ℝ] ℝ)).analyticAt _).comp
-      ((((ContinuousLinearMap.apply ℝ (Fin d.dimension → ℝ) (Pi.single i 1) :
-        ((Fin c.dimension → ℝ) →L[ℝ] (Fin d.dimension → ℝ)) →L[ℝ]
-          (Fin d.dimension → ℝ))).analyticAt _).comp
-        φ.analytic.fderiv))
-
-private theorem finite_coordinate_decomposition {n : ℕ}
-    (L : (Fin n → ℝ) →L[ℝ] ℝ) (v : Fin n → ℝ) :
-    L v = ∑ j, v j * L (Pi.single j 1) := by
-  have hv : v = ∑ j, v j • Pi.single j (1 : ℝ) := by
-    ext k
-    simp [Pi.single_apply]
-  calc
-    L v = L (∑ j, v j • Pi.single j (1 : ℝ)) := congrArg L hv
-    _ = ∑ j, v j * L (Pi.single j 1) := by simp
-
-/-- Differentiating a pullback uses the finite Jacobian sum. Target partials
-are formed in their original ambient chart before being pulled back. -/
-theorem coordinateDerivative_pullback (φ : OrdinaryChartMap c d) (i : Fin c.dimension)
-    (f : ChartGerm d) :
-    ChartGerm.coordinateDerivative i (φ.pullback f) =
-      ∑ j : Fin d.dimension, φ.jacobian i j * φ.pullback (ChartGerm.coordinateDerivative j f) := by
-  let g := OrdinaryGerm.representative f.germ
-  have hg : AnalyticAt ℝ g d.point := OrdinaryGerm.analytic_representative f.germ
-  have hf : f = ChartGerm.ofFun g hg := by
-    apply ChartGerm.ext
-    exact (OrdinaryGerm.ofFun_representative f.germ).symm
-  rw [hf]
-  apply ChartGerm.germHom_injective c
-  simp only [map_sum, map_mul]
-  change ((fun z => fderiv ℝ (g ∘ φ.toFun) z (Pi.single i 1)) : Germ (𝓝 c.point) ℝ) =
-    ∑ j : Fin d.dimension,
-      ((fun z => (fderiv ℝ φ.toFun z (Pi.single i 1)) j *
-        fderiv ℝ g (φ.toFun z) (Pi.single j 1)) : Germ (𝓝 c.point) ℝ)
-  rw [← Germ.coe_sum]
-  apply Germ.coe_eq.mpr
-  have ht : Tendsto φ.toFun (𝓝 c.point) (𝓝 d.point) :=
-    φ.map_point ▸ φ.analytic.continuousAt
-  filter_upwards [φ.analytic.eventually_analyticAt,
-    ht.eventually hg.eventually_analyticAt] with z hz hgz
-  rw [fderiv_comp z hgz.differentiableAt hz.differentiableAt]
-  simpa only [ContinuousLinearMap.comp_apply, Finset.sum_apply] using
-    finite_coordinate_decomposition (fderiv ℝ g (φ.toFun z))
-      (fderiv ℝ φ.toFun z (Pi.single i 1))
-
-/-- A retained ambient derivative equation remains the same equation after
-graph pullback; it is not replaced by a tangent derivative. -/
-theorem pullback_derivative_equation (φ : OrdinaryChartMap c d)
-    (D : TaggedDerivative Context) (hD : D.chart = d)
-    (f a : ChartGerm D.chart) (h : D.apply f = a) :
-    φ.pullback (hD ▸ D.apply f) = φ.pullback (hD ▸ a) := by
-  cases h
-  rfl
-
-#print axioms pullback
-#print axioms jacobian
-#print axioms coordinateDerivative_pullback
-#print axioms pullback_derivative_equation
 
 end OrdinaryChartMap
 end Hilbert16.Retest

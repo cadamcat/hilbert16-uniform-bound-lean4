@@ -1,43 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.PointStrips
+import Hilbert16.CleanRoom.Calculus.TargetTrials
+import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.PreparedTrialFreeRay
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowTrials
-import Hilbert16.CleanRoom.Calculus.PreparedTrialFreeRay
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawOuterRoom
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
 /-! # A common trial cover on the explicit earlier reference -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -223,34 +196,6 @@ theorem exists_literalWindowTrialData_inRoom
   exact ⟨LiteralWindowTrialData.of_matching T P O rfl (fit.trans inter_subset_right)
     (fun a z hz => subset_closure (range a hz)) slow after before ray target
     (fun a e le j => (jets a e (le.trans orders) j).trans (read a e j).symm)⟩
-
-/-- Interpolate one prepared family of targets from any starts after its
-prepared cuts for which the real free rays fit the chart.
-Source: `02-flags.tex:729–772`, `04-calculus.tex:48–57,663–673,695–786`. -/
-theorem exists_literalWindowTrialData
-    {near : Set (ComplexSpace n)} {radius : ℝ} (radius0 : 0 < radius)
-    (fit : ball (Blueprint.complexify b) radius ⊆
-      near ∩ {z : ComplexSpace n | (fun j => (z j).re) ∈ C.ordinaryDomain})
-    (orders : order ≤ J) (M0 : 0 < M) (E0 : 0 ≤ E) :
-    ∃ (box : Set (ComplexSpace n)) (least : ℝ),
-      IsCompact box ∧ box ⊆ near ∧ 0 < least ∧
-      ∀ {κ : Type} (T : TargetData C order J M E N A κ)
-        (P : AnalyticLiteralReference A reserve nonnegative) (lower : κ → ℝ),
-        (∀ a, Blueprint.complexify (T.curve a (T.point a).re) ∈ ball (Blueprint.complexify b) (radius / 3)) →
-        (∀ a, |(T.point a).im| ≤ least) → T.Slow →
-        (∀ a, (P.reference.test (T.member a)).geometry.commonStart ≤ lower a) →
-        (∀ a, lower a < (T.point a).re) →
-        (∀ a, FreeRay C (P.reference.test (T.member a)).path (lower a)) →
-        Nonempty (LiteralWindowTrialData T P box lower) := by
-  have small : 0 < radius / 3 := div_pos radius0 (by norm_num)
-  let trial := concentricRoom b small
-  have boxed : closure trial.larger ⊆ closedBall (Blueprint.complexify b) (2 * (radius / 3)) :=
-    closure_ball_subset_closedBall
-  exact exists_literalWindowTrialData_inRoom (A := A) (reserve := reserve) (nonnegative := nonnegative)
-    (N := N) trial (boxed.trans ((closedBall_subset_ball (by linarith)).trans fit)) orders M0 E0
-
-#print axioms exists_literalWindowTrialData_inRoom
-#print axioms exists_literalWindowTrialData
 
 end Hilbert16.CleanRoom.PositiveAnalytic
 
@@ -442,91 +387,5 @@ theorem literalTrialCover_inRoom
     ?_, start, V.slowFrom _, ordinary, servesRay, fun a => (V.input a).2⟩
   intro i sign₀ j z window upward inBand
   exact ⟨⟨⟨i, sign₀, j, z⟩, window, upward, inBand⟩, rfl, rfl, rfl, rfl⟩
-
-/-- At a prescribed chart radius, interpolate the upward usable targets on the
-earlier prepared paths when their real reference values lie within one third of
-that radius from the germ.
-Source: `04-calculus.tex:42–77,494–537,540–605,675–709,795–855`. -/
-theorem literalTrialCover_atRadius
-    {near room : Set (ComplexSpace n)} {radius : ℝ} (radius0 : 0 < radius)
-    (fitRadius : ball (Blueprint.complexify b) radius ⊆
-      (near ∩ room) ∩ {z | (fun j => (z j).re) ∈ D.ordinaryDomain}) {order : ℕ}
-    {S : FlagSequence F} (sat : Saturated S) {level : ℝ} (level0 : 0 ≤ level)
-    (region : farFree F level ⊆ D.freeDomain) :
-    let N := Blueprint.complexify ⁻¹' ball (Blueprint.complexify b) (radius / 3)
-    ∀ {span step reserve : ℝ} (reserve0 : 0 ≤ reserve),
-      0 < span → 0 ≤ step → span + step + 1 < reserve →
-    ∀ (J : ℕ), order ≤ J → ∀ {O : PacketRequest m n k b} {ι : Type} (fam : ControlledPacketTests F b O ι),
-      (O.ordinary.larger ⊆ {x | (fun j => (x j).re) ∈ N}) →
-      FrameReferences D fam → OrdinaryTaylorControl fam (J + 2) →
-      ∀ (P : AnalyticLiteralReference fam reserve reserve0),
-        ∃ (base : RateThreshold m) (κ : Type) (member : κ → ι)
-          (X : WindowFrameTrials D (near ∩ room) order (P.reference.reindex member)),
-          CommonFar fam base ∧ X.box ⊆ room ∧
-          (∀ i sign j z, (fam.test i).InWindow base z.re → 0 < signedHeight sign z →
-            z ∈ usablePacketBand (fam.test i) sign j →
-            ∃ a : κ, member a = i ∧ X.point a = z ∧ X.sign a = sign ∧ X.band a = j) ∧
-          (∀ a, X.start a = (X.point a).re - span) ∧
-          X.tests.SlowAbout (fun a => (P.reference.test (member a)).path.anchor) (fun a => X.start a - step) ∧
-          (∀ a u, X.start a - step < u → X.tests.reference a u ∈ D.ordinaryDomain) ∧
-          (∀ a, FreeRay D (P.reference.test (member a)).path (X.start a - step)) ∧
-          (∀ a, X.input a = (fam.test (member a)).input (X.point a)) := by
-  intro N span step reserve reserve0 span0 step0 enough J orders O ι fam fit
-  have small : 0 < radius / 3 := div_pos radius0 (by norm_num)
-  let trial := concentricRoom b small
-  have boxed : closure trial.larger ⊆ closedBall (Blueprint.complexify b) (2 * (radius / 3)) :=
-    closure_ball_subset_closedBall
-  refine literalTrialCover_inRoom (D := D) (order := order) trial
-    (boxed.trans ((closedBall_subset_ball (by linarith)).trans fitRadius)) sat level0 region
-    reserve0 span0 step0 enough J orders fam ?_
-  intro x hx
-  change x ∈ N
-  simpa only [Set.mem_ofPred_eq, Blueprint.complexify, Complex.ofReal_re] using fit hx
-
-/-- Choose the trial neighbourhood and interpolate all upward usable targets
-on the earlier prepared paths. The original tests determine the full
-trial inputs. The same trial cover serves the zero-prefix window and the
-cleaned transitions.
-Source: `04-calculus.tex:42–77,494–537,540–605,675–709,795–855`. -/
-theorem exists_literalTrialCover
-    {near room : Set (ComplexSpace n)} (openNear : IsOpen near) (inNear : Blueprint.complexify b ∈ near)
-    (openRoom : IsOpen room) (inRoom : Blueprint.complexify b ∈ room) {order : ℕ}
-    {S : FlagSequence F} (sat : Saturated S) {level : ℝ} (level0 : 0 ≤ level)
-    (region : farFree F level ⊆ D.freeDomain) :
-    ∃ N : Set (Space n), IsOpen N ∧ b ∈ N ∧
-      ∀ {span step reserve : ℝ} (reserve0 : 0 ≤ reserve),
-        0 < span → 0 ≤ step → span + step + 1 < reserve →
-      ∀ (J : ℕ), order ≤ J → ∀ {O : PacketRequest m n k b} {ι : Type} (fam : ControlledPacketTests F b O ι),
-        (O.ordinary.larger ⊆ {x | (fun j => (x j).re) ∈ N}) →
-        FrameReferences D fam → OrdinaryTaylorControl fam (J + 2) →
-        ∀ (P : AnalyticLiteralReference fam reserve reserve0),
-          ∃ (base : RateThreshold m) (κ : Type) (member : κ → ι)
-            (X : WindowFrameTrials D (near ∩ room) order (P.reference.reindex member)),
-            CommonFar fam base ∧ X.box ⊆ room ∧
-            (∀ i sign j z, (fam.test i).InWindow base z.re → 0 < signedHeight sign z →
-              z ∈ usablePacketBand (fam.test i) sign j →
-              ∃ a : κ, member a = i ∧ X.point a = z ∧ X.sign a = sign ∧ X.band a = j) ∧
-            (∀ a, X.start a = (X.point a).re - span) ∧
-            X.tests.SlowAbout (fun a => (P.reference.test (member a)).path.anchor) (fun a => X.start a - step) ∧
-            (∀ a u, X.start a - step < u → X.tests.reference a u ∈ D.ordinaryDomain) ∧
-            (∀ a, FreeRay D (P.reference.test (member a)).path (X.start a - step)) ∧
-            (∀ a, X.input a = (fam.test (member a)).input (X.point a)) := by
-  let realRoom : Set (ComplexSpace n) := {z | (fun j => (z j).re) ∈ D.ordinaryDomain}
-  have openReal : IsOpen realRoom :=
-    D.ordinaryDomain_open.preimage (continuous_pi fun j => Complex.continuous_re.comp (continuous_apply j))
-  have inReal : Blueprint.complexify b ∈ realRoom := by
-    simpa [realRoom, Blueprint.complexify] using D.ordinary_contains
-  obtain ⟨radius, radius0, fitRadius⟩ :=
-    Metric.isOpen_iff.mp ((openNear.inter openRoom).inter openReal) _ ⟨⟨inNear, inRoom⟩, inReal⟩
-  let N := Blueprint.complexify ⁻¹' ball (Blueprint.complexify b) (radius / 3)
-  have openN : IsOpen N :=
-    isOpen_ball.preimage (continuous_pi fun j => Complex.continuous_ofReal.comp (continuous_apply j))
-  refine ⟨N, openN, mem_ball_self (div_pos radius0 (by norm_num)), ?_⟩
-  exact literalTrialCover_atRadius (D := D) (order := order) radius0 fitRadius sat level0 region
-
-#print axioms exists_literalTrialRoom_of_compact
-#print axioms literalTrialCover_inRoom
-#print axioms literalTrialCover_atRadius
-#print axioms exists_literalTrialCover
 
 end Hilbert16.CleanRoom.PositiveAnalytic

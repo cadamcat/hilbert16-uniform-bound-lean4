@@ -1,24 +1,8 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeRoomFacts
+import Hilbert16.AdditiveB.Pending.ChargeBaseAnalytic
 import Hilbert16.AdditiveB.Pending.WordJetAnalytic
 import Hilbert16.AdditiveB.Pending.WordJetBound
 import Hilbert16.AdditiveB.Pending.WordJetReal
-import Hilbert16.AdditiveB.TerminalData
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Rooms and word jets of the residual charge data -/
 
 noncomputable section

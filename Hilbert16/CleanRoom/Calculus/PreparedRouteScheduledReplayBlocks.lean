@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentDivisor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordPower
 /-! # Retained derivative blocks before transverse inversion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -98,8 +82,5 @@ theorem inverse_records (member : p ∈ E.path) (positive : 1 ≤ order)
     R.block_difference member positive J unit l records, small] with x h g hx
   intro ρ Y Z P Q A K eq inv bound direct gap
   exact scheduled_record_column_power Y Z P Q A eq (Real.exp_pos _) hx N accuracy inv bound direct h g gap
-
-#print axioms block_difference
-#print axioms inverse_records
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.LaterArgumentBounds
 /-! # Exact extraction across an unused flag coordinate
 
@@ -12,7 +8,6 @@ starts no small argument. Its zero extension therefore leaves the
 Taylor point, matching multi-indices and shift factors unchanged.
 Source: `04-calculus.tex:245–268,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -73,7 +68,5 @@ theorem FlagPresentation.extract_snoc_zero_of_unused (P : FlagPresentation E)
     simp only [FlagPresentation.extractDomain, Set.mem_ofPred_eq, samePoint]
   · funext x
     simp only [FlagPresentation.extract, sameMatches, samePoint, sameShifted]
-
-#print axioms FlagPresentation.extract_snoc_zero_of_unused
 
 end Hilbert16.OneRateLayers

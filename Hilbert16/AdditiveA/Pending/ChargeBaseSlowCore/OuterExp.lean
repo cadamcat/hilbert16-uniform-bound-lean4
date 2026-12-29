@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.Blueprint.Controls
 /-! # Exponentials of outer series -/
 
 noncomputable section
@@ -11,8 +7,6 @@ namespace Hilbert16.AdditiveA
 
 open Set Finset Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 open scoped BigOperators ContDiff
-
-
 
 /-- The truncated polynomial `c * ∑_{i < N} a i * t ^ i`. -/
 def oePoly (c : ℂ) (a : ℕ → ℂ) (N : ℕ) (t : ℂ) : ℂ :=
@@ -64,7 +58,6 @@ lemma iteratedDeriv_oePoly (c : ℂ) (a : ℕ → ℂ) (N k : ℕ) :
         intro h; subst h; exact hk (Finset.mem_range.mp hi)
       simp [this]
     rw [Finset.sum_eq_zero this, mul_zero]
-
 
 lemma differentiable_oePoly (c : ℂ) (a : ℕ → ℂ) (N : ℕ) :
     Differentiable ℂ (oePoly c a N) :=
@@ -141,15 +134,6 @@ lemma norm_exp_sub_exp_le {x y : ℂ} {L : ℝ} (hx : ‖x‖ ≤ L) (hy : ‖y�
         mul_le_mul h3 h5 (norm_nonneg _) (Real.exp_pos _).le
     _ = ‖x - y‖ * Real.exp (3 * L) := by
         rw [show 3 * L = L + 2 * L by ring, Real.exp_add]; ring
-
-lemma norm_oePoly_le (c : ℂ) (a : ℕ → ℂ) (B : ℕ → ℝ) (N : ℕ) (ha : ∀ i, ‖a i‖ ≤ B i)
-    (t : ℂ) : ‖oePoly c a N t‖ ≤ ‖c‖ * ∑ i ∈ Finset.range N, B i * ‖t‖ ^ i := by
-  unfold oePoly
-  rw [norm_mul]
-  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-  rw [norm_mul, norm_pow]
-  exact mul_le_mul_of_nonneg_right (ha i) (by positivity)
 
 lemma norm_oeDer_sub_le (c : ℂ) (a b : ℕ → ℂ) (N m : ℕ) (hm : m < N) {ρ L ε : ℝ}
     (hρ : 0 < ρ) (ha : ∀ t : ℂ, ‖t‖ = ρ → ‖oePoly c a N t‖ ≤ L)
@@ -242,9 +226,6 @@ lemma VanishTo.sum {M : ℕ} {ι : Type*} (S : Finset ι) (f : ι → ℂ → �
     funext t; simp [Finset.sum_apply]
   rw [hfun, iteratedDeriv_sum (fun i hi => contDiffAt_of_inf (contDiff_of_differentiable (hfd i hi)) k 0)]
   exact Finset.sum_eq_zero fun i hi => hf i hi k hk
-
-lemma VanishTo.mono {M M' : ℕ} {g : ℂ → ℂ} (h : M' ≤ M) (hg : VanishTo M g) :
-    VanishTo M' g := fun k hk => hg k (lt_of_lt_of_le hk h)
 
 lemma VanishTo.pow_of_le (α : ℂ) {M N : ℕ} (h : M ≤ N) :
     VanishTo M (fun t : ℂ => α * t ^ N) := by
@@ -352,7 +333,6 @@ lemma vanishTo_oeDer_sub (c : ℂ) {a b : ℕ → ℂ → ℂ} (ha : ∀ i, Diff
     have d1 : Differentiable ℂ (fun s => a (i + 1) s) := ha (i + 1)
     exact (((differentiable_const _).mul ((differentiable_const _).mul (d1.const_mul _))).mul (hD _)).sub
       (((differentiable_const _).mul ((differentiable_const _).mul ((hb (i + 1)).const_mul _))).mul (hE _))
-
 
 /-- Derivatives at `0` of `t ↦ exp (c * g t)` for a smooth `g`, in terms of the Taylor coefficients of `g`. -/
 lemma iteratedDeriv_exp_smul (c : ℂ) (g : ℂ → ℂ) (hg : Differentiable ℂ g) (m : ℕ) :
@@ -463,7 +443,6 @@ lemma analyticAt_iteratedDeriv_oeDer {E : Type*} [NormedAddCommGroup E] [NormedS
       (Finset.analyticAt_fun_sum _ fun l _ => ((analyticAt_const.mul (hcoef (i + 1) l)).mul
         (ih (m - i) (by omega) (k - l))))
 
-
 /-- A finite geometric-factorial sum: `∑_{l<N} l! x^l ≤ 2` when `N x ≤ 1/2`. -/
 lemma sum_fact_mul_pow_le {x : ℝ} (hx : 0 ≤ x) (N : ℕ) (hN : (N : ℝ) * x ≤ 1 / 2) :
     ∑ l ∈ Finset.range N, (l.factorial : ℝ) * x ^ l ≤ 2 := by
@@ -532,7 +511,6 @@ lemma taylor_tail_le {F : ℂ → ℂ} (hF : Differentiable ℂ F) {x : ℂ} {ρ
   calc ‖F x - ∑ k ∈ Finset.range J, (k.factorial : ℂ)⁻¹ * iteratedDeriv k F 0 * x ^ k‖
       ≤ M * (1 / 2) ^ J * 2 := hbound
     _ = 2 * M * (1 / 2) ^ J := by ring
-
 
 /-- The exponent bound `L = 4 |c| G` used for all exponential estimates. -/
 def oeL (c : ℂ) (G : ℝ) : ℝ := 4 * ‖c‖ * G
@@ -681,7 +659,6 @@ lemma oeOuter_norm_le {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace 
         rw [hρdef, one_div_pow]
         field_simp
 
-
 lemma oePoly_sub (c : ℂ) (a b : ℕ → ℂ) (N : ℕ) (t : ℂ) :
     oePoly c a N t - oePoly c b N t = oePoly c (fun i => a i - b i) N t := by
   unfold oePoly
@@ -762,7 +739,6 @@ lemma iteratedDeriv_oeA_eq {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexS
   rw [h2] at h1
   exact sub_eq_zero.mp h1
 
-
 /-- The exponential of the truncated outer sum has the new outer coefficients as Taylor coefficients,
 up to the tail at `x = Q⁻¹`: the core of the link. -/
 lemma oe_exp_taylor_tail {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
@@ -815,7 +791,6 @@ lemma oe_exp_taylor_tail {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpa
     unfold oePoly; rfl
   rw [hexp, ← hsum]
   exact htail
-
 
 lemma oe_outer_analytic {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
     (O : SlowChargeOuter r θ₀ α₀ room upper) (c : ℂ) (j : ℕ) :
@@ -944,7 +919,6 @@ lemma oeFormal_norm_le {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace
         rw [hRdef, one_div_pow]
         field_simp
 
-
 lemma oeA_norm_le {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
     (O : SlowChargeOuter r θ₀ α₀ room upper) (c : ℂ) (j N : ℕ) (ζ : Fin 5 → ℂ) (w : ComplexSpace a)
     (hζ : ζ ∈ Metric.ball 0 O.formalRadius) (hw : w ∈ room) (s : ℂ) {R : ℝ} (hs : ‖s‖ = R)
@@ -1041,7 +1015,6 @@ lemma oePhi_outer_sub_le {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpa
         rw [hρdef, one_div_pow]; field_simp
     _ = Real.exp (3 * oeL c G) * (‖c‖ * (K * Real.exp (-(d * ‖q‖)) * (2 * G))) *
         (2 * G * ((j : ℝ) + 1)) ^ j := rfl
-
 
 lemma oePhi_eq {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
     (O : SlowChargeOuter r θ₀ α₀ room upper) (N : ℕ) (ζ : Fin 5 → ℂ) (w : ComplexSpace a)
@@ -1157,7 +1130,6 @@ lemma oe_formal_bound {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace 
         exact pow_le_pow_left₀ (by positivity) hT (j + k)
     _ = oeGp c O.gevrey ^ (j + k + 1) * (j.factorial : ℝ) * (k.factorial : ℝ) := by ring
 
-
 lemma ball_two_subset_formal {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
     (O : SlowChargeOuter r θ₀ α₀ room upper) {ζ : Fin 5 → ℂ} (h : ζ ∈ Metric.ball 0 (2 * r)) :
     ζ ∈ Metric.ball 0 O.formalRadius := by
@@ -1165,7 +1137,6 @@ lemma ball_two_subset_formal {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (Comple
   have h0 := norm_nonneg ζ
   have hr : 0 < r := by linarith
   linarith [O.formalRadius_gt]
-
 
 lemma half_pow_le_exp_neg (J : ℕ) (x : ℝ) (hx : x ≤ (J : ℝ)) (hx0 : 0 ≤ x) :
     (1 / 2 : ℝ) ^ J ≤ Real.exp (-(Real.log 2 * x)) := by
@@ -1326,7 +1297,6 @@ lemma oe_outer_formal {a : ℕ} {r θ₀ α₀ : ℝ} {room : Set (ComplexSpace 
           apply mul_le_mul_of_nonneg_right _ hE'0
           exact mul_le_mul hCst' hXG hX0 (by linarith)
       _ = Cst * oeGp c O.gevrey ^ (j + 1) * (j.factorial : ℝ) * E' := by ring
-
 
 lemma oe_link {a : ℕ} {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
     (hargs : ∀ q Q : ℂ, (q, Q) ∈ additiveWideClockRoom θ₀ s₀ α₀ upper →

@@ -1,38 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LGAvoid
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.MG1
-import Hilbert16.TerminalAnnuli.MG2
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MxB1
-import Hilbert16.TerminalAnnuli.MxB2
 import Hilbert16.TerminalAnnuli.MxB3
+import Hilbert16.TerminalAnnuli.MG2
 import Hilbert16.TerminalAnnuli.MxB5
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.MxBOp
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Straightened letters with further ties: operation balls
 

@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
 import Hilbert16.Blueprint.Terminal.Smallness.FramedScalarCover
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.TerminalModels.LaterFrameBasic
 /-! # Framed covers assembled from framed piece subdivisions -/
 

@@ -1,54 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.FlagCalculus.PathEstimateWitness
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Tools.PrimitiveRateThreshold
+import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
+import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.FramePolynomial.Pending.CanonicalFramePolyPath.Design.ConstructedTransportInputs
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFramePacketConstruction
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.RootAdapter.JointInput
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedFrameSquare
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
+import Hilbert16.TerminalAtlas.RootAdapter.JointInput
 /-! # Exact original frame occurrences in the compiled normalization
 
 The original native index or mapped recipe determines each atom's
@@ -56,7 +17,6 @@ syntax and occurrence. The recorded field and chart identities carry
 those very choices to the compiled raw packets and scalar.
 Source: `04-calculus.tex:90–122,185–354`, `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -159,8 +119,4 @@ theorem LargeFrame.exists_original_sources {raw : ChartFramedRawData T} (large :
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,hm,hk,hn,hF,hb,hcoords,htag,ctx,fields,_⟩ := stored
   exact ⟨D,X,C,P,sources,Y,same,selection,hm,hk,hn,hF,hb,hcoords,htag,ctx,fields⟩
 
-#print axioms exact_scalar_on_original_frame
-#print axioms exact_atoms_of_metadata
-#print axioms exact_frame_square_of_metadata
-#print axioms LargeFrame.exists_original_sources
 end Hilbert16.TerminalAtlas.RootAdapter

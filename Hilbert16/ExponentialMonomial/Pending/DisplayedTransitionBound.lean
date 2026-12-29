@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.SourceGapMargin
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteFamilyTargets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
 import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalTransition
+import Hilbert16.ExponentialMonomial.MonomialSkeleton
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TransitionUniform
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-!
 # Transition remainders of the displayed monomial
 -/
@@ -45,7 +27,6 @@ variable (F) (C : PacketCore Tag F n b) (γ : Space m)
   (E_base : ∀ i, PacketEvaluation C (A_base.test i))
   (B_base : DifferentiatedPacketBounds A_base E_base)
   (K : ℝ)
-
 
 /- Task sheet. Source: 04-calculus.tex:245–354 (finite coefficient rules, rate difference
 (calculus-rate-difference), later shift (calculus-later-shift), dependent powers), 141–158
@@ -120,89 +101,6 @@ theorem displayedTransitionBound_exists (_hG : PacketLabelGrowth A_base E_base
   obtain ⟨H, D, _, hH, hbound⟩ := displayedTransitions_error_uniform
     C γ scaleCoeff scaleRep h_src A_base E_base B_base K _hG _hside
   exact ⟨H, D, hH, hbound⟩
-
-/-- On a finite family the fixed displayed transition estimates hold
-after a common numerical threshold, including when the original family
-lists additional comparisons.
-Source: 04-calculus.tex:46–77,288–354. -/
-theorem displayedNumericalTransitions_of_finite_family [Finite ι]
-    (growth : PacketLabelGrowth A_base E_base (displayedSourceRequest F C γ scaleCoeff scaleRep R) K)
-    (side : displayedSideNeed F C γ scaleCoeff R K ≤ Q.minimumSideWeight) :
-    DisplayedNumericalTransitions F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base := by
-  obtain ⟨H, D, names, estimates⟩ :=
-    displayedTransitionBound_exists F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base K growth side
-  obtain ⟨tail, numeric, ready⟩ := forwardThreshold_of_eventually_ready A_base
-    (finiteFamily_eventually_ready A_base names)
-  refine ⟨tail, D, numeric, fun t ht i word hw z hz baseline cut => ?_⟩
-  exact estimates t ht i word hw z hz baseline
-    (ready i z.re ((A_base.test i).path_backstep.trans baseline.1)
-      ((RateThreshold.ready_append B_base.threshold tail).mp cut).2)
-
-/-- At every band of a numerical response family, the fixed planned growth
-and the side weight give the differentiated displayed transition estimate.
-The existing baseline remains in force on the entire backward window.
-Source: 04-calculus.tex:46–77,288–354. -/
-theorem displayedNumericalTransitions_of_rate_family
-    (rates : CommonFar A_base A_base.threshold)
-    (growth : PacketLabelGrowth A_base E_base (displayedSourceRequest F C γ scaleCoeff scaleRep R) K)
-    (side : displayedSideNeed F C γ scaleCoeff R K ≤ Q.minimumSideWeight) :
-    DisplayedNumericalTransitions F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base := by
-  obtain ⟨H, D, names, estimates⟩ :=
-    displayedTransitionBound_exists F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base K growth side
-  refine ⟨H, D, ?_, ?_⟩
-  · intro e he
-    obtain ⟨d, hd, same⟩ := names e he
-    rw [same]
-    exact rates d hd
-  · intro t ht i word hw z hz baseline ready
-    exact estimates t ht i word hw z hz baseline
-      ((RateThreshold.ready_append B_base.threshold H).mp ready).2
-
-/-- The terminal estimates already have a numerical tail. Combine them
-with numerical estimates of just the nonterminal transitions of the same
-plan, retaining the actual base response throughout.
-Source: 04-calculus.tex:46–77,288–354. -/
-theorem displayedNumericalTransitions_of_nonterminal
-    (nonterminal : ∀ t ∈ R.transitions, t.band.val + 1 < m →
-      ∃ (H : RateThreshold m) (D : ℝ), 0 ≤ D ∧ CommonFar A_base H ∧
-        DisplayedTransitionEstimateAt F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base t H D) :
-    DisplayedNumericalTransitions F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base := by
-  have localBound (q : {t // t ∈ R.transitions}) :
-      ∃ (H : RateThreshold m) (D : ℝ), 0 ≤ D ∧ CommonFar A_base H ∧
-        DisplayedTransitionEstimateAt F C γ scaleCoeff scaleRep h_src ι A_base E_base B_base q.1 H D := by
-    obtain ⟨t, ht⟩ := q
-    by_cases next : t.band.val + 1 < m
-    · exact nonterminal t ht next
-    · have terminal : t.band.val + 1 = m := by have := t.band.isLt; omega
-      obtain ⟨H, D, nonnegative, numeric, estimate⟩ :=
-        displayedTerminalTransition_error_uniform C γ scaleCoeff scaleRep h_src A_base E_base B_base
-          t ht terminal
-      refine ⟨H, D, nonnegative, numeric, fun i word hw z hz base ready => ?_⟩
-      apply (estimate i word hw z hz base ready).trans
-      have phase := fringe_diagonal_real_nonneg i t.sign t.band hz
-      exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith)) nonnegative
-  choose cuts constants nonnegative numeric estimates using localBound
-  let total : RateThreshold m := ⟨R.transitions.attach.flatMap fun q => (cuts q).comparisons⟩
-  let bound := (R.transitions.attach.map constants).sum
-  refine ⟨total, bound, ?_, ?_⟩
-  · intro e he
-    obtain ⟨q, _, present⟩ := List.mem_flatMap.mp he
-    exact numeric q e present
-  · intro t ht i word hw z hz base ready
-    let q : {t // t ∈ R.transitions} := ⟨t, ht⟩
-    have qMem := List.mem_attach R.transitions q
-    have readyAt : (cuts q).Ready (A_base.test i).path z.re :=
-      fun e he => ready e (List.mem_append_right _ (List.mem_flatMap.mpr ⟨q, qMem, he⟩))
-    have leBound : constants q ≤ bound :=
-      List.single_le_sum (fun c hc => by
-        obtain ⟨p, _, rfl⟩ := List.mem_map.mp hc
-        exact nonnegative p) _ (List.mem_map.mpr ⟨q, qMem, rfl⟩)
-    exact (estimates q i word hw z hz base readyAt).trans
-      (mul_le_mul_of_nonneg_right leBound (Real.exp_nonneg _))
-
-#print axioms displayedNumericalTransitions_of_finite_family
-#print axioms displayedNumericalTransitions_of_rate_family
-#print axioms displayedNumericalTransitions_of_nonterminal
 
 end RawInputLeaves
 

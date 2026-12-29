@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawNativeSampleInput
 import Hilbert16.CleanRoom.Tools.JointLawNativeSampleReadback
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Interpolation at the visible anchors on a shorter native reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -40,5 +34,4 @@ def NativeSampleReadback.sampleInput (S : NativeSampleReadback V q A seed) :
   inside := S.inside
   marks := S.marks
 
-#print axioms NativeSampleReadback.sampleInput
 end Hilbert16.CleanRoom.JointGrowth

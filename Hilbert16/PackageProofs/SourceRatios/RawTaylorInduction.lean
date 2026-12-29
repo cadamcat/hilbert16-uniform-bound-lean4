@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
 import Hilbert16.PackageProofs.SourceRatios.DerivativeBudgets
 import Hilbert16.PackageProofs.SourceRatios.RawTaylorLinear
-import Hilbert16.PackageProofs.SourceRatios.RealRateIdentities
 /-!
 # Taylor bounds through finite triangular induction
 

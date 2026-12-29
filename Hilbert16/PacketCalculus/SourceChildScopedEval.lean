@@ -1,33 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.RawProductFunctions
 import Hilbert16.PacketCalculus.SourceOperandFringe
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Nonterminal child evaluation on its parent's fringe
 
 Source: 03-separation.tex:91–147; 04-calculus.tex:95–109,245–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -110,15 +86,6 @@ theorem polySubFringeScopedEval_lift (q : PacketPolynomial s) (α : Space (t.ban
     (PolyFringeOperandRequested A p W t hj) (polyFringeInputEvaluation A evalMap p W Q hMO E t hj)
     (polyFringeInputEvaluation_lift A evalMap p W Q hMO E t hj) q α source).2
 
-/-- The selected constant has the same jet on the fringe operand domain. -/
-theorem polySubFringeScopedEval_constant_jet_eq (c : ℂ) (α : Space (t.band.val + 1))
-    (hα : ∀ β ∈ polyRawSourcePrefixes A t.sign (.constant c)
-        (⟨t.band.val + 1, hj⟩ : Fin m).castSucc α,
-      PolyFringeOperandRequested A p W t hj β)
-    (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    (polySubFringeScopedEval A evalMap p W Q hMO E t hj (.constant c) α hα).jet word z =
-      (if word = [] then (if α = 0 then c else 0) else 0) := rfl
-
 /-- An input child is the original prepared representative restricted to
 the fringe operand domain. -/
 theorem polySubFringeScopedEval_input_jet_eq (e : Fin s) (α : Space (t.band.val + 1))
@@ -178,9 +145,5 @@ theorem polySubFringeScopedEval_mul_jet_eq (f g : PacketPolynomial s) (α : Spac
     word z hz
 
 end Child
-
-#print axioms source_child_prefixes_on_fringe
-#print axioms polySubFringeScopedEval_lift
-#print axioms polySubFringeScopedEval_mul_jet_eq
 
 end Hilbert16.PacketCalculus

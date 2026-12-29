@@ -1,63 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.InnerBox
-import Hilbert16.MixedLayers.Charge.Pending.Motion
 import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.Raw
-import Hilbert16.MixedLayers.Charge.RawJet
+import Hilbert16.OneRateLayers.InitialPlanUses
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
+import Hilbert16.MixedLayers.Charge.Pending.Motion
 import Hilbert16.MixedLayers.Charge.TransitionDefs
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
 import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundAnalyticAtMixedCentralOuter
 import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundExistsJetBound
-import Hilbert16.MixedLayers.Pending.MixedRawFacts
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.InitialPlanUses
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
 import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.InverseClockArgument
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
 import Hilbert16.OneRateLayers.Pending.LogAbsorb
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.WeightedBidisk
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Transitions of a charge chart after the leading node
 -/
@@ -71,7 +21,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.On
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
   {G : MixedTreeCoefficients S} {c₀ : ℝ} {word : List (Fin a)} {A : PrimitiveFlagMap (.mixed S C) D}
-
 
 /- Proof sketch (larger, assembly; model `layer_laterTransition_jets` cases (c), (d), OneRateLayers/Pending/
 LaterTransitionJets.lean, without weights). `i := mixedLeadNode A < j := t.band`, `α := t.prefixValues`,
@@ -1370,14 +1319,6 @@ private theorem later_exp_neg_mul_norm (a : ℝ) (z : ℂ) :
   rw [Complex.mul_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im]
   ring
 
-/-- The real part of a real linear combination of complex scales. -/
-private theorem later_sum_re (ν : Fin m → ℝ) (Z : Fin m → ℂ) :
-    (∑ l : Fin m, (ν l : ℂ) * Z l).re = ∑ l : Fin m, ν l * (Z l).re := by
-  rw [Complex.re_sum]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
-  simp
-
 /-- A shift monomial from node `j` has modulus `exp` of the negative weighted real parts. -/
 private theorem later_shift_norm {E : FlagChartExtension D} (j : ℕ) (ν : Space m)
     (x : ComplexSpace (n + k)) :
@@ -1619,14 +1560,6 @@ private theorem later_flagFirstIndex_lt {q : ℕ} {ν : Space q}
       exact hex ⟨l.val, l.isLt, hne⟩
     rw [hzero, exponentOfCoordinates_zero] at hpos
     exact (lt_irrefl _ hpos).elim
-
-/-- The absolute value of a real zero is zero. -/
-private theorem later_abs_eq_zero {a : ℝ} (h : a = 0) : |a| = 0 := by
-  simp [h]
-
-/-- A zero real factor kills a product. -/
-private theorem later_mul_eq_zero_left {a b : ℝ} (h : a = 0) : a * b = 0 := by
-  simp [h]
 
 /-- The tail mass after the first index is the first coordinate times the ratio sum. -/
 private theorem later_tail_abs (ν : Space m) (hpos : 0 < exponentOfCoordinates m ν) :

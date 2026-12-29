@@ -2,9 +2,6 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.Holomorphy
 import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 /-!
 # Jets of parametric integrals
 

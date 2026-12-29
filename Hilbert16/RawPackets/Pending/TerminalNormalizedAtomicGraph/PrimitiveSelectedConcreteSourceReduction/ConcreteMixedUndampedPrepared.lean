@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalProfileDecay
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedSlopeData
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedMiddle
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
 /-! # Undamped mixed sources with concrete plan sources
 
 The interior center and slope are already chosen. The canonical undamped
@@ -23,7 +8,6 @@ Source: 08-mixed.tex:18–39,54–65; 10-terminal.tex:890–945,973–1029;
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -89,21 +73,5 @@ theorem mixed_undamped_prepare_source_forwardPlan {sequence : ℕ → Space a}
   · exact hA₀A.trans (hb.2.1.trans (mul_le_mul_of_nonneg_left ht.1 (positive n).1.le))
   · exact hA₀A.trans (hb.2.1.trans (mul_le_mul_of_nonneg_left
       (by linarith only [ht.2]) (positive n).1.le))
-
-theorem mixed_undamped_prepare_source_concrete {sequence : ℕ → Space a}
-    (V : MixedUndampedInteriorCenter C sequence) (admitted : ∀ n, sequence n ∈ K.domain)
-    (limit : Space a) (converges : Tendsto
-      (fun n => (PrimitiveCertificate.mixed S C).withoutClocks (sequence n)) atTop (𝓝 limit))
-    (largeL : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (largeW : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop atTop)
-    (r : ℝ) (rates : MixedUndampedSlopeData S r)
-    (ratio : Tendsto (fun n => (C.layout (sequence n)).2.1 / (C.layout (sequence n)).1) atTop (𝓝 r)) :
-    ∃ U : MixedUndampedPreparedSource C V limit r rates,
-      PrimitiveLibraryConcretePlanSources U.source.library := by
-  obtain ⟨prepared, source⟩ :=
-    mixed_undamped_prepare_source_forwardPlan C V admitted limit converges largeL largeW r rates ratio
-  exact ⟨prepared, source.concretePlans⟩
-
-#print axioms mixed_undamped_prepare_source_forwardPlan
 
 end Hilbert16.RawPackets

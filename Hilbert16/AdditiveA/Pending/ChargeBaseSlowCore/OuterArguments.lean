@@ -1,9 +1,4 @@
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassagePath
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FiberInverse
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The outer endpoint in the small arguments
 

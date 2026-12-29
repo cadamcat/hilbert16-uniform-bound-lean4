@@ -1,27 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.Pending.TailZero
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailAlgebraItems
 import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
+import Hilbert16.OwningSymbols.TailAlgebraItems
 /-! # Coefficient tails and tail series whose side needs read only data before the ceiling
 
 The zero and constant tails need no side weight, the sum and product tails need the side weights of their summands or factors at
@@ -30,7 +9,6 @@ these by casts, sums and products. So all of them have side needs which read onl
 of the angles, when their parts do.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:157–158,245–313,315–354,407–429,458–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -199,8 +177,5 @@ theorem exp_sideBeforeCeiling {x : TailSeries C D i hi} {hx : x.Positive} {contr
 end TailSeries
 
 end SeriesS
-
-#print axioms productTailCoreOf_sideBeforeCeiling
-#print axioms TailSeries.exp_sideBeforeCeiling
 
 end Hilbert16.OwningSymbols

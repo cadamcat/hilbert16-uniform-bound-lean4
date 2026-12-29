@@ -1,12 +1,11 @@
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Elimination.AbsoluteClosure
-import Hilbert16.Blueprint.FiniteSelection
 import Hilbert16.Blueprint.Interfaces.FiniteSelectionRotation
-import Hilbert16.Blueprint.Interfaces.FiniteSelectionScaling
-import Hilbert16.Blueprint.Interfaces.MatchingCount
 import Hilbert16.Blueprint.Interfaces.ProjectionCount
 import Hilbert16.Blueprint.Matching.Assembly.MatchingSystems
-import Hilbert16.Challenge
+import Hilbert16.Blueprint.Interfaces.FiniteSelectionScaling
+import Hilbert16.Blueprint.Interfaces.MatchingCount
+import Hilbert16.Blueprint.FiniteSelection
 /-! # Assembly of the uniform bound from the matching and dynamical packages -/
 
 noncomputable section

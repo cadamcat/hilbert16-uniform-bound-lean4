@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Bounded ordinary rooms inside the original source request -/
 
 noncomputable section
@@ -77,8 +75,5 @@ theorem OrdinaryRoom.bounded_refinement {n : ℕ} {b : Space n} (R : OrdinaryRoo
   obtain ⟨Q, hQ, _, K, hK, hbound⟩ :=
     R.bounded_refinement_within univ isOpen_univ (mem_univ _)
   exact ⟨Q, hQ, K, hK, hbound⟩
-
-#print axioms OrdinaryRoom.bounded_refinement_within
-#print axioms OrdinaryRoom.bounded_refinement
 
 end Hilbert16.Blueprint

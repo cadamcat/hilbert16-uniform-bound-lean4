@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringOldReply
-import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedWindows
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.SolvedThresholds
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPlaces
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
 /-! # The old safe bounds on rejoined frame trials
 
 The old list gives one reply on the rejoined family. Its far thresholds
@@ -34,7 +9,6 @@ A matched safe real input then pays the entering estimate at the complex
 point. Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:95–127,223–241,1077–1086`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -122,34 +96,5 @@ theorem exists_old_safe_reply_on_rejoined_strips
   have atZ : ForwardTarget D.family replyGate i z :=
     ⟨(past z.re zv).le, (haveH z.re zv).2.2.1, (haveH z.re zv).1⟩
   exact ⟨safeU, atZ.1, J.bounds_ready e i z.re (answerReady i z atZ)⟩
-
-theorem exists_old_safe_reply_at_trial_points
-    (S : FrameServing V.chart mark power (law.working a).controls X) (D : RejoinedTrialData S.actual)
-    (angular : D.family.InAngularRooms) (carried : V.carrier.Carries S.actual)
-    (shape : LeftSlack.BlockShape F) (floor : FloorAfterStarts S.actual)
-    {w : ℕ} (index : Fin (w + 1) → Fin v) (on : law.On a (range index)) {δ : ℝ} (δ0 : 0 < δ)
-    (jet : (law.good a).sweeps.order ≤ (law.working a).controls.jetOrder)
-    (taylor : (law.good a).sweeps.order ≤ (law.working a).controls.taylorOrder)
-    (box : X.box ⊆ (law.good a).sweeps.near) :
-    ∃ J : OwnEstimates ((law.working a).select index) D.family (fun e => L (index e)),
-      (∀ e i, (J.evaluation e i).lift = (S.seed i).lift) ∧
-      (∀ e Q, Q.Refines ((law.working a).member (index e)) →
-        PacketLabelGrowth (D.family.withItems ((law.working a).items (index e))) (J.evaluation e) Q (g (index e) Q)) ∧
-      ∃ gate : RateThreshold m, CommonFar A gate ∧
-        ∀ i (u : ℝ), (D.geometry i).commonStart + 3 * (law.working a).controls.safeIntervalLength + 3 < (X.point i).re →
-          |u - (X.point i).re| ≤ (law.working a).controls.safeIntervalLength →
-          gate.Ready (A.test i).path (X.point i).re →
-          packetRealSourcePath (D.family.test i) u ∈ (law.good a).sets δ none →
-          ∀ e, SafeColumn (J.evaluation e i) (J.bounds e).threshold (J.bounds e).constant u ∧
-            ((D.family.test i).workingAnchor - (law.working a).controls.backstep ≤ (X.point i).re ∧
-              (J.bounds e).threshold.Ready (D.family.test i).path (X.point i).re) := by
-  obtain ⟨J, lifts, growth, gate, common, read⟩ :=
-    exists_old_safe_reply_on_rejoined_strips law D X.tests X.point X.box_compact X.range S.ordinary S.references
-      S.seed angular carried shape floor index on δ0 jet taylor box
-  refine ⟨J, lifts, growth, gate, common, fun i u start near ready good => ?_⟩
-  exact read i u start near ((S.ready_iff common i).mpr ready) good
-
-#print axioms exists_old_safe_reply_on_rejoined_strips
-#print axioms exists_old_safe_reply_at_trial_points
 
 end Hilbert16.CleanRoom.Series

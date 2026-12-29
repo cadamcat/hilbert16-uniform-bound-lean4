@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.CertifiedBackgroundTransport
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedForwardFamilies
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
+import Hilbert16.Blueprint.FlagCalculus.CertifiedBackgroundTransport
 /-!
 # Packet data of a restricted core: anchor production, regime and data
 -/
@@ -93,26 +78,6 @@ def restrictedForward {V : PacketAvailability C plan} (U : UniformForwardAnchorP
     obtain ⟨h1, h2, h3, h4⟩ := hh q
     exact ⟨h1, h2, h3, fun L hL => D.toLabelGrowth (h4 L (D.growthExtension_cut hL))⟩
 
-/-- The tail of a regime sequence inside the product room is a regime witness of
-the restricted core. -/
-theorem exists_regime (A : PacketRegimeWitness C)
-    (htail : ∀ᶠ q in atTop, (fun j => A.point q (Fin.natAdd n j)) ∈ D.free) :
-    Nonempty (PacketRegimeWitness D.core) := by
-  have hord : ∀ᶠ q in atTop, (fun j => A.point q (Fin.castAdd k j)) ∈ D.ordinary :=
-    A.ordinary_converges.eventually (D.ordinary_open.mem_nhds D.ordinary_contains)
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (hord.and htail)
-  have hmem : ∀ q, A.point (q + N) ∈ D.real := fun q => hN (q + N) (by omega)
-  have htend : Tendsto (fun q : ℕ => q + N) atTop atTop :=
-    tendsto_atTop.mpr fun Q => eventually_atTop.mpr ⟨Q, fun q hq => by omega⟩
-  exact ⟨{
-    point := fun q => A.point (q + N)
-    admissible := hmem
-    ordinary_converges := A.ordinary_converges.comp htend
-    flag := A.flag.tail N
-    flag_saturated := A.flag_saturated.tail N
-    flag_scale := fun q i => A.flag_scale (q + N) i
-    flag_background := fun q i => A.flag_background (q + N) i }⟩
-
 /-- Full packet data of the restricted core. -/
 def restrictedData (P : PacketData C) (W : PacketRegimeWitness D.core) : PacketData D.core where
   regime := W
@@ -162,38 +127,6 @@ def restrictedData (P : PacketData C) (W : PacketRegimeWitness D.core) : PacketD
   planned_growth := fun R ι A hA hr E L hL =>
     D.toLabelGrowth (P.planned_growth (D.cut R) ι A hA hr (fun i => D.ofFlagEval (E i)) L
       (D.growthExtension_cut hL))
-
-/-- Planned estimates of the old data restrict. -/
-theorem restrictedPlanned {P : PacketData C} (W : PacketRegimeWitness D.core)
-    (h : PlannedPacketEstimates P) : Nonempty (PlannedPacketEstimates (D.restrictedData P W)) := by
-  refine ⟨{
-    response := fun R ι A hA E => ?_
-    transition := fun R ι A hA E t ht => ?_
-    background := fun R ι A hA E l sign j t ht => ?_ }⟩
-  · let Rs := h.response (D.cut R) ι A hA (fun i => D.ofFlagEval (E i))
-    exact {
-      family := Rs.family
-      evaluation := fun i => D.toEval (Rs.evaluation i)
-      bounds := D.toDifferentiatedBounds Rs.bounds
-      same_inputs := Rs.same_inputs
-      domain_subset := Rs.domain_subset
-      side_weight := Rs.side_weight
-      side_power := Rs.side_power
-      epsilon := Rs.epsilon
-      contours := Rs.contours
-      side_defining := Rs.side_defining
-      cutoff_overlap := Rs.cutoff_overlap
-      threshold := Rs.threshold
-      threshold_expressions := Rs.threshold_expressions
-      seed_coverage := Rs.seed_coverage
-      retained_threshold_expressions := Rs.retained_threshold_expressions
-      family_threshold_expressions := Rs.family_threshold_expressions
-      family_ready := Rs.family_ready
-      family_logarithm := Rs.family_logarithm
-      full_forward_ray := Rs.full_forward_ray
-      lifts := Rs.lifts }
-  · exact h.transition (D.cut R) ι A hA (fun i => D.ofFlagEval (E i)) t ht
-  · exact h.background (D.cut R) ι A hA (fun i => D.ofFlagEval (E i)) l sign j t ht
 
 end ProductRoom
 

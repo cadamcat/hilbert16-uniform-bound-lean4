@@ -1,17 +1,5 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolationFamily
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationFamily
+import Hilbert16.Blueprint.Pending.CompleteInterpolationAllScales
 import Hilbert16.ImplicitRoots.InterpolationScheme
 /-! # Actual ordinary interpolants through arbitrary real anchors -/
 
@@ -126,28 +114,5 @@ def realAnchorInterpolationFamilyInput {n : ℕ}
     {ι : Type} (anchor : ι → ℝ) (x : ι → Space n)
     (hx : ∀ i, (fun j => (x i j : ℂ)) ∈ room.smaller) (hunit : ∀ i, ‖x i‖ ≤ 1) (i : ι) :
     ((realAnchorInterpolationFamilyInput S anchor x hx hunit).datum i).anchor = anchor i := rfl
-
-/-- Actual fixed-formula interpolants and their common controls are chosen
-for every real anchor family. No trial germ, root or packet data is assumed.
-The fixed strip also bounds the scheme scale by one.
-Source: 04-calculus.tex:704–786. -/
-theorem real_anchor_interpolation {n : ℕ} (room : OrdinaryRoom n (0 : Space n))
-    (N : ℕ) (backstep : ℝ) (hback : 0 ≤ backstep) :
-    ∃ S : OrdinaryInterpolationScheme (realAnchorInterpolationRequest room N backstep hback),
-      S.scale ≤ 1 ∧ ∀ (ι : Type) (anchor : ι → ℝ) (x : ι → Space n)
-        (hx : ∀ i, (fun j => (x i j : ℂ)) ∈ room.smaller) (hunit : ∀ i, ‖x i‖ ≤ 1),
-        Nonempty (ControlledOrdinaryInterpolants
-          (realAnchorInterpolationFamilyInput S anchor x hx hunit)) := by
-  obtain ⟨S⟩ := Packages.ordinary_fixed_jet_interpolation_proof
-    (realAnchorInterpolationRequest room N backstep hback)
-  refine ⟨S, ?_, fun _ anchor x hx hunit =>
-    Packages.ordinary_interpolation_controlled_family_proof
-      S (realAnchorInterpolationFamilyInput S anchor x hx hunit)⟩
-  have hp := S.pole_margin
-  change 2 * S.scale * 1 < Real.pi / 4 at hp
-  linarith [Real.pi_lt_four]
-
-#print axioms realAnchorInterpolationFamilyInput
-#print axioms real_anchor_interpolation
 
 end Hilbert16.Blueprint

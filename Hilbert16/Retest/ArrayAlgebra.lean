@@ -1,9 +1,7 @@
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Algebra.Ring.TransferInstance
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
 import Hilbert16.Retest.InsertionTransport
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.Retest.FormalArray
 import Hilbert16.Retest.SupportAlgebra
 /-!
 # Algebra of successive-prefix coefficient arrays
@@ -159,44 +157,5 @@ end CoefficientArray
 same unchanged-coefficient ring embedding. -/
 instance CoefficientArray.instCommRing [CommRing R] : CommRing (CoefficientArray n R) :=
   (CoefficientArray.seriesEquiv n R).commRing
-
-/-- Insertion acts by the existing array refinement, now as an actual ring
-homomorphism. Its laws follow from the proved formal series embedding. -/
-def FlagInsertion.arrayRingHom [Ring R] (e : FlagInsertion m n) :
-    CoefficientArray m R →+* CoefficientArray n R where
-  toFun a := a.refine e
-  map_zero' := by
-    apply CoefficientArray.toHahnSeries_injective
-    simp only [CoefficientArray.toHahnSeries_refine, CoefficientArray.toHahnSeries_zero, map_zero]
-  map_one' := by
-    apply CoefficientArray.toHahnSeries_injective
-    simp only [CoefficientArray.toHahnSeries_refine, CoefficientArray.toHahnSeries_one, map_one]
-  map_add' a b := by
-    apply CoefficientArray.toHahnSeries_injective
-    simp only [CoefficientArray.toHahnSeries_refine, CoefficientArray.toHahnSeries_add, map_add]
-  map_mul' a b := by
-    apply CoefficientArray.toHahnSeries_injective
-    simp only [CoefficientArray.toHahnSeries_refine, CoefficientArray.toHahnSeries_mul, map_mul]
-
-/-- No coefficient identity is lost under an unused-level insertion. -/
-theorem FlagInsertion.arrayRingHom_injective [Ring R] (e : FlagInsertion m n) :
-    Function.Injective (e.arrayRingHom : CoefficientArray m R → CoefficientArray n R) := by
-  intro a b h
-  apply CoefficientArray.ext
-  funext g
-  have hg := congrArg (fun v : CoefficientArray n R => v.coeff (e.map g)) h
-  change (a.refine e).coeff (e.map g) = (b.refine e).coeff (e.map g) at hg
-  simpa only [CoefficientArray.coeff_refine_map] using hg
-
-#print axioms prefixSeriesSubring
-#print axioms CoefficientArray.instRing
-#print axioms CoefficientArray.instCommRing
-#print axioms CoefficientArray.seriesRingEquiv
-#print axioms CoefficientArray.toHahnSeriesHom
-#print axioms CoefficientArray.coeff_mul
-#print axioms CoefficientArray.support_mul_subset
-#print axioms CoefficientArray.toHahnSeries_refine
-#print axioms FlagInsertion.arrayRingHom
-#print axioms FlagInsertion.arrayRingHom_injective
 
 end Hilbert16.Retest

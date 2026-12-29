@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.AngularControlTransport
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.FiniteCapControl
 import Hilbert16.ZeroTargets.MovedChildWindow
+import Hilbert16.FlagPaths.FiniteCapControl
 /-!
 Zero subtrees: the coupling of an isolated child on its moved test.
 Source: 03-separation.tex:106–112,1243–1256.
@@ -63,14 +46,6 @@ private lemma geometry_coupledClosedInterior_eq {P1 P2 : FreePath F} (hpath : P1
 private lemma geometry_sideWeight_eq {P1 P2 : FreePath F} (hpath : P1 = P2)
     {G1 : AngularGeometry P1} {G2 : AngularGeometry P2} (hgeometry : HEq G1 G2) :
     G1.sideWeight = G2.sideWeight := by
-  subst hpath
-  cases hgeometry
-  rfl
-
-private lemma geometry_field_eq {P1 P2 : FreePath F} (hpath : P1 = P2)
-    {G1 : AngularGeometry P1} {G2 : AngularGeometry P2} (hgeometry : HEq G1 G2)
-    {α : Sort _} (f : ∀ {P : FreePath F}, AngularGeometry P → α) :
-    f G1 = f G2 := by
   subst hpath
   cases hgeometry
   rfl

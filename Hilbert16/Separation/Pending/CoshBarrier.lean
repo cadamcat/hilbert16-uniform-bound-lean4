@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 /-!
 The hyperbolic-cosine barrier of a logarithmic box. In a coordinate `L` whose
 imaginary part stays in `[-π/2, π/2]`, the real part of

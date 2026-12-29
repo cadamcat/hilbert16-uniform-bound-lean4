@@ -2,18 +2,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRaw
-import Hilbert16.Retest.PrefixSupport
 /-! # The old labels of a re-expanded scalar along a fixed prefix
 
 The coefficient chosen at the zero prefix and the finite Jacobian
@@ -22,7 +12,6 @@ finite selection for the raw recursion.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -85,7 +74,5 @@ theorem series_reads_withPrefixes :
   · exact Finset.mem_union_left _ (Finset.mem_image_of_mem _ already)
   · subst γ
     exact Finset.mem_union_right _ (extra r positive)
-
-#print axioms series_reads_withPrefixes
 
 end Hilbert16.CleanRoom.Series

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.SheetDerivatives
 import Hilbert16.CleanRoom.Calculus.SheetReads
 /-! # The horizontal derivative along a sheet
 
@@ -13,7 +11,6 @@ sheet applied to the derivative of the input and to its rotation. A first deriva
 derivatives are bounded is bounded on every vector by the components which the sheet reads.
 Source: `04-calculus.tex:22–31,407–447,944–963`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -24,25 +21,6 @@ open scoped Topology
 section Split
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
-
-/-- The horizontal derivative along a curve is that along a holomorphic curve with the same value and the same vertical
-derivative, plus the derivative in the anti-holomorphic direction of the curve. Source: `04-calculus.tex:22–31,407–447`. -/
-theorem horizontal_split {h : V → ℂ} {Ψ T : ℂ → V} {z : ℂ} (hh : DifferentiableAt ℝ h (Ψ z))
-    (hΨ : DifferentiableAt ℝ Ψ z) (hT : DifferentiableAt ℝ T z) (same : T z = Ψ z)
-    (vertical : fderiv ℝ Ψ z Complex.I = fderiv ℝ T z Complex.I)
-    (holo : fderiv ℝ T z Complex.I = Complex.I • fderiv ℝ T z 1) :
-    fderiv ℝ (fun w => h (Ψ w)) z 1 = fderiv ℝ (fun w => h (T w)) z 1 +
-      fderiv ℝ h (Ψ z) (fderiv ℝ Ψ z 1 + Complex.I • fderiv ℝ Ψ z Complex.I) := by
-  have e1 : fderiv ℝ (fun w => h (Ψ w)) z = (fderiv ℝ h (Ψ z)).comp (fderiv ℝ Ψ z) :=
-    (hh.hasFDerivAt.comp z hΨ.hasFDerivAt).fderiv
-  have hh' : DifferentiableAt ℝ h (T z) := by rw [same]; exact hh
-  have e2 : fderiv ℝ (fun w => h (T w)) z = (fderiv ℝ h (T z)).comp (fderiv ℝ T z) :=
-    (hh'.hasFDerivAt.comp z hT.hasFDerivAt).fderiv
-  have flat : fderiv ℝ T z 1 = -(Complex.I • fderiv ℝ T z Complex.I) := by
-    rw [holo, smul_smul, Complex.I_mul_I, neg_one_smul, neg_neg]
-  rw [e1, e2, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, same, ← map_add, flat, vertical]
-  congr 1
-  abel
 
 end Split
 
@@ -66,10 +44,6 @@ theorem ordinaryGraphInput_smul (c : ℂ) (y : ComplexSpace (n + k)) (x : Comple
       simp only [ordinaryGraphInput, Fin.append_left, Fin.append_right, Pi.smul_apply]
   · simp only [ordinaryGraphInput, Fin.append_right, Pi.smul_apply]
 
-theorem ordinaryGraphInput_zero : ordinaryGraphInput (0 : ComplexSpace (n + k)) (0 : ComplexSpace q) = 0 := by
-  have h := ordinaryGraphInput_smul (n := n) (k := k) (q := q) 0 0 0
-  rwa [zero_smul, zero_smul, zero_smul] at h
-
 /-- The graph input as a real linear map of the input and the unknown. -/
 def graphInputLinear (n k q : ℕ) : (ComplexSpace (n + k) × ComplexSpace q) →ₗ[ℝ] ComplexSpace ((n + q) + k) where
   toFun v := ordinaryGraphInput v.1 v.2
@@ -81,33 +55,6 @@ def graphInputLinear (n k q : ℕ) : (ComplexSpace (n + k) × ComplexSpace q) �
 /-- The graph input as a continuous real linear map of the input and the unknown. -/
 def graphInputCLM (n k q : ℕ) : (ComplexSpace (n + k) × ComplexSpace q) →L[ℝ] ComplexSpace ((n + q) + k) :=
   LinearMap.toContinuousLinearMap (graphInputLinear n k q)
-
-theorem graphInputCLM_apply (v : ComplexSpace (n + k) × ComplexSpace q) :
-    graphInputCLM n k q v = ordinaryGraphInput v.1 v.2 := rfl
-
-/-- The derivative of the graph input along a holomorphic input and a sheet: its anti-holomorphic direction lies in the
-unknown and is the derivative of the sheet applied to the derivative of the input and to its rotation.
-Source: `04-calculus.tex:944–963`. -/
-theorem graphInput_antiholomorphic {y : ℂ → ComplexSpace (n + k)} {φ : ComplexSpace (n + k) → ComplexSpace q} {z : ℂ}
-    (hy : DifferentiableAt ℝ y z) (hφ : DifferentiableAt ℝ φ (y z))
-    (holo : fderiv ℝ y z Complex.I = Complex.I • fderiv ℝ y z 1) :
-    DifferentiableAt ℝ (fun w => ordinaryGraphInput (y w) (φ (y w))) z ∧
-      fderiv ℝ (fun w => ordinaryGraphInput (y w) (φ (y w))) z 1 +
-          Complex.I • fderiv ℝ (fun w => ordinaryGraphInput (y w) (φ (y w))) z Complex.I =
-        ordinaryGraphInput 0 (fderiv ℝ φ (y z) (fderiv ℝ y z 1) +
-          Complex.I • fderiv ℝ φ (y z) (Complex.I • fderiv ℝ y z 1)) := by
-  have hφy : HasFDerivAt (fun w => φ (y w)) ((fderiv ℝ φ (y z)).comp (fderiv ℝ y z)) z :=
-    hφ.hasFDerivAt.comp z hy.hasFDerivAt
-  have pair : HasFDerivAt (fun w => (y w, φ (y w))) ((fderiv ℝ y z).prod ((fderiv ℝ φ (y z)).comp (fderiv ℝ y z))) z :=
-    hy.hasFDerivAt.prodMk hφy
-  have whole : HasFDerivAt (fun w => ordinaryGraphInput (y w) (φ (y w)))
-      ((graphInputCLM n k q).comp ((fderiv ℝ y z).prod ((fderiv ℝ φ (y z)).comp (fderiv ℝ y z)))) z :=
-    (graphInputCLM n k q).hasFDerivAt.comp z pair
-  refine ⟨whole.differentiableAt, ?_⟩
-  rw [whole.fderiv]
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply, graphInputCLM_apply]
-  rw [← ordinaryGraphInput_smul, ← ordinaryGraphInput_add, holo, smul_smul, Complex.I_mul_I, neg_one_smul,
-    add_neg_cancel]
 
 end GraphInput
 
@@ -178,9 +125,5 @@ theorem fderiv_le_of_single {φ : ComplexSpace p → ComplexSpace q} {y : Comple
     _ ≤ _ := Finset.sum_le_sum fun c _ => each c
 
 end Directions
-
-#print axioms horizontal_split
-#print axioms graphInput_antiholomorphic
-#print axioms fderiv_le_of_single
 
 end Hilbert16.CleanRoom

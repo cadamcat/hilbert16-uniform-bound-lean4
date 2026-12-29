@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveALibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixedPath
 /-!
 # Finite families of explicit damped additive rooms

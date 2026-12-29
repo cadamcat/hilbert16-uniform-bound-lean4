@@ -1,13 +1,6 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.Order.IntermediateValue
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
-import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
 import Hilbert16.BoundaryPassages.Crossings
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
+import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
 /-! # Invariance of connected tangential arcs -/
 
 noncomputable section
@@ -141,9 +134,5 @@ theorem tangent_arc_subset_periodic_orbit (V : PolynomialVectorField)
   rw [hCeq]
   exact scalar_speed_range_subset hz A.interval_open A.interval_connected hμ hderiv ht₀
     (hγx.trans hs₀.symm)
-
-#print axioms scalar_speed_unique_near
-#print axioms scalar_speed_range_subset
-#print axioms tangent_arc_subset_periodic_orbit
 
 end Hilbert16.BoundaryPassages

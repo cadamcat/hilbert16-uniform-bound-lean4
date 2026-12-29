@@ -1,32 +1,10 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Normed.Group.Indicator
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Order.Fin.Basic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Maximum
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.RootLogarithms
+import Hilbert16.Separation.JoinEnvelope
 /-!
 # Cutoff Envelope
 
@@ -41,33 +19,6 @@ open scoped Topology BigOperators
 namespace Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction
 
 section
-
-/-- A fixed finite array has a common positive lower bound for its positive
-entries, including when it has no positive entries. -/
-theorem exists_positive_coefficient_lower {m : ℕ} (a : Fin m → Fin m → ℝ) :
-    ∃ c : ℝ, 0 < c ∧ ∀ r child, 0 < a r child → c ≤ a r child := by
-  classical
-  let f : Fin m × Fin m → ℝ := fun t => if 0 < a t.1 t.2 then a t.1 t.2 else 1
-  have hf (t : Fin m × Fin m) : 0 < f t := by
-    dsimp only [f]
-    split_ifs with h
-    · exact h
-    · exact zero_lt_one
-  have hfinite (s : Finset (Fin m × Fin m)) :
-      ∃ c : ℝ, 0 < c ∧ ∀ t ∈ s, c ≤ f t := by
-    induction s using Finset.induction_on with
-    | empty => exact ⟨1, zero_lt_one, by simp⟩
-    | @insert t s _ ih =>
-      obtain ⟨c, hc, hb⟩ := ih
-      refine ⟨min (f t) c, lt_min (hf t) hc, ?_⟩
-      intro v hv
-      rcases Finset.mem_insert.mp hv with rfl | hv
-      · exact min_le_left _ _
-      · exact (min_le_right _ _).trans (hb v hv)
-  obtain ⟨c, hc, hb⟩ := hfinite Finset.univ
-  refine ⟨c, hc, ?_⟩
-  intro r child hpositive
-  simpa only [f, hpositive, ite_true] using hb (r, child) (Finset.mem_univ _)
 
 end
 

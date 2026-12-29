@@ -1,4 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 /-!
 # Decay inside a sector of opening less than `π`

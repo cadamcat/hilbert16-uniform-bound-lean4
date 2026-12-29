@@ -1,5 +1,4 @@
 import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Literal Taylor occurrences below a common cutoff -/
 
 noncomputable section
@@ -38,10 +37,6 @@ theorem refl (N : ℝ) (X : TaylorSeries m d) : MembersEqBelow N X X :=
 
 theorem symm {N : ℝ} {X Y : TaylorSeries m d} (h : MembersEqBelow N X Y) :
     MembersEqBelow N Y X := fun p hp => (h p hp).symm
-
-theorem mono {N M : ℝ} {X Y : TaylorSeries m d} (h : MembersEqBelow M X Y)
-    (hNM : N ≤ M) : MembersEqBelow N X Y :=
-  fun p hp => h p (lt_of_lt_of_le hp hNM)
 
 theorem append {N : ℝ} {X X' Y Y' : TaylorSeries m d}
     (hX : MembersEqBelow N X X') (hY : MembersEqBelow N Y Y') :

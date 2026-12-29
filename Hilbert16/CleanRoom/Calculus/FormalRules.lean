@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
 import Hilbert16.Blueprint.FlagCalculus.RawTaylorFibers
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.GraphArrays
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The formal graph array is the recursion over ordinary germs
 
 Over the ring of ordinary germs, with the arrays of the equations and of the derivative symbols of the frame, the
@@ -30,7 +10,6 @@ recursion of the coefficient rules is the formal graph array: its coefficient at
 after one step at each node, pulled back along the ordinary limit.
 Source: `04-calculus.tex:1018–1049,1068–1076,1090–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -194,7 +173,5 @@ theorem pureGraphArray_run (T : PacketTree m (n + q) (Fin.append b u)) (ν : Spa
       exact (formalRules symbols sign).run_congr (s + 1) r _ fun l h1 _ =>
         Function.update_of_ne (fun e => by rw [e] at h1; simp at h1) _ _
   exact general m T 0 (by omega) ν fun l hl => (Nat.not_lt_zero _ hl).elim
-
-#print axioms pureGraphArray_run
 
 end Hilbert16.CleanRoom.Series

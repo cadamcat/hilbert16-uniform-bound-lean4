@@ -2,7 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
 /-! # A common decay bound for angular Taylor remainders -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,8 +111,5 @@ theorem angularRemainder_of_polylog {f gap speed gapSpeed bandSpeed K width erro
   · have paid := mul_le_mul_of_nonneg_left polylog (mul_nonneg Knonneg fNonneg)
     have square := mul_le_mul_of_nonneg_left rateSquare (mul_nonneg Knonneg errorNonneg)
     linarith only [paid, square]
-
-#print axioms polylog_over_scale_le_of_clock
-#print axioms angularRemainder_of_polylog
 
 end Hilbert16.CleanRoom

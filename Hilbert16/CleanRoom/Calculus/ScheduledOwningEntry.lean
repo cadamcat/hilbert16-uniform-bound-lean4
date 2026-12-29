@@ -2,29 +2,8 @@ import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ScheduledRetainedEntry
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolFixed
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolGuard
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.RetainedOwningHeldWithZeros
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # Entering prefixes at the selected unknown-coordinate slots
 
 The symbol requests contain no domain uses. The main prefix condition
@@ -32,7 +11,6 @@ therefore follows from the listed labels and transitions alone.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:141–158,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -63,7 +41,5 @@ theorem contextSymbols_keepsEntry (S : RealSquarePacketSystem P) : SymbolKeepsEn
   intro j joined
   have hj : j ∈ L.retainedJoins := (T.demand_loose L left).retainedJoins ▸ joined
   exact receipts.entries left right uses kept.wordsItems items j hj (main j hj) (kept.entries j hj)
-
-#print axioms contextSymbols_keepsEntry
 
 end Hilbert16.CleanRoom.Series

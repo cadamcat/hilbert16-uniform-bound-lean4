@@ -115,8 +115,4 @@ theorem rationalCorrectionFormula_analyticAt {m : ℕ} (C : RationalCorrectionDa
         norm_num)
   exact hnum.mul (hreal.mul hupper)
 
-#print axioms rationalCorrectionFormula_zero
-#print axioms rationalCorrectionFormula_map
-#print axioms rationalCorrectionFormula_analyticAt
-
 end Hilbert16.ScalarSubdivision

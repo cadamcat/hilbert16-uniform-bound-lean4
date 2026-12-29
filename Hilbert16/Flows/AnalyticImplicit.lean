@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Analytic.Inverse
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain
 /-!

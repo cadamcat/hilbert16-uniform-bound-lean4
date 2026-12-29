@@ -1,39 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCorrected
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDisplacement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayIdentify
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInvert
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareHit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayIdentify
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTrialInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayWidthAgreement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthRatio
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCorrected
 /-! # Exact placement of the calibrated replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -146,8 +116,6 @@ theorem placement (member : p ∈ E.path) (orderPos : 1 ≤ order) (fixed : C.Fr
   refine le_trans ((dist_triangle _ (R.trial a) _).trans ?_) (mul_le_mul_of_nonneg_right hk (by positivity))
   exact combine_errors hp unit actual ((div_le_iff₀ hp).mp compare) ha.le
     (by positivity : 0 ≤ 2*B*L) nonneg (by omega : t ≤ target) h.2.2.1 mismatch ref
-
-#print axioms placement
 
 end Coordinates
 

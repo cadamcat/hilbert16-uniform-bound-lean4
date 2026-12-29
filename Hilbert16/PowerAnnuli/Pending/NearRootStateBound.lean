@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The diagonal state of the near-root band is near one
 

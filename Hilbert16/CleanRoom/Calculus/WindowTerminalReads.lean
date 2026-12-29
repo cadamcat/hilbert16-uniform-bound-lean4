@@ -1,68 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.FringeReads
-import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodePays
-import Hilbert16.CleanRoom.Calculus.OldDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.OldTransitions
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlaceReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SegmentTrials
-import Hilbert16.CleanRoom.Calculus.SheetGrowth
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SheetWindowReads
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
 import Hilbert16.CleanRoom.Calculus.TerminalReads
-import Hilbert16.CleanRoom.Calculus.TestComparison
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowFringeReads
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.Calculus.WindowTrialSheetReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The node of the last band
 
 At the last band the outer sheet is the terminal one: the ordinary limit of the graph, read at every determination. Its derivatives are
@@ -71,7 +8,6 @@ raw functions of the terminal depth are ordinary coefficients, bounded and holom
 Jacobian when the segment stays near the ordinary point.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,90–127,210–241,675–687,889–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -329,9 +265,5 @@ theorem exists_terminal_reads (X : WindowSheetService G V mark branch J ρ O A (
     exact move x rfl parent child log (fun w hw => bound w (hw.trans le)) innerPoint.symm
 
 end WindowSheetService
-
-#print axioms WindowSheetService.trial_ordinary_in_request
-#print axioms WindowSheetService.exists_terminalReadRoom
-#print axioms WindowSheetService.exists_terminal_reads
 
 end Hilbert16.CleanRoom.Series

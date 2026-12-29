@@ -1,41 +1,8 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SourcesAtPlan
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.TransitionsAtPlan
-import Hilbert16.AdditiveA.Pending.PrefixCoverage
-import Hilbert16.AdditiveA.Pending.PrefixCoverageChart
 import Hilbert16.AdditiveA.Pending.PrefixPacketGrowth
-import Hilbert16.AdditiveA.Pending.PrefixRawRetag
-import Hilbert16.AdditiveA.Pending.PrefixRoomGrowth
+import Hilbert16.AdditiveA.Pending.PrefixCoverageChart
 import Hilbert16.AdditiveA.Pending.PrefixRoomKeeps
-import Hilbert16.AdditiveA.Pending.PrefixSources
-import Hilbert16.AdditiveA.Pending.PrefixTransitionAfter
-import Hilbert16.AdditiveA.Pending.PrefixTransitionLead
-import Hilbert16.AdditiveA.Pending.PrefixZeroChild
-import Hilbert16.AdditiveA.Pending.RawSourceLossEventOfModulus
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
 import Hilbert16.OneRateLayers.CoveredGrowth
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
 /-!
 # Prefix data of an additive charge dispersal
 -/
@@ -201,29 +168,5 @@ theorem additivePrefix_sources (hmodel : IsAdditiveModel model)
         Nonempty (RawSourceBounds T E' H K
           (fun i sign r _ => chartNormalization (E' i) sign r)) :=
   additivePrefix_columnSources hmodel X G word
-
-/-- An additive charge datum has, on every admitted flag substitution and for every ambient
-derivative word, prefix data of its dispersal with the estimates of the prefix data: the
-two-clock retirement (outer anchor at `p₀`, optimal `Q⁻¹` order at `σ(i)`, optimal `q⁻¹` order at
-`σ(l)`) and the controlled-family dispersal. Source: `06-additive.tex:1209–1748`;
-`07-regular.tex:433–641`. -/
-theorem exists_additivePrefixData (hmodel : IsAdditiveModel model) (X : AdditiveChargeData K model)
-    (G : PrimitiveFlagMap model D) (word : List (Fin a)) :
-    ∃ pd : AdditivePrefixData F n b, AdditivePrefixEstimates hmodel X G word pd := by
-  refine ⟨additivePrefixData_mk hmodel X G word, ?_⟩
-  exact
-    { cutoff_domain := fun _ _ => rfl
-      cutoff_tag := fun _ t => ⟨t, rfl⟩
-      cutoff_value := fun _ _ _ => rfl
-      room_closure := closure_additivePrefixOrdRoom X G
-      raw_domain_retag := additivePrefix_raw_domain_retag hmodel X G word
-      roomGrowth := additivePrefix_roomGrowth hmodel X G word
-      transitions := additivePrefix_transitions hmodel X G word
-      sources := additivePrefix_sources hmodel X G word
-      growth := additivePrefix_growth hmodel X G word
-      coverage := additivePrefix_coverage hmodel X G word
-      coverage_chart := additivePrefix_coverage_chart hmodel X G word
-      columnStructure := additivePrefix_columnStructure hmodel X G word
-      prefix_room_keeps := additivePrefix_room_keeps hmodel X G word }
 
 end Hilbert16.AdditiveA

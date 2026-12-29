@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Complex.Basic
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-!
 # Taylor coefficients of the primitive along rays

@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledEntryGuard
 /-! # The requests for a regular analytic coefficient on a held band
 
 A Taylor factor has the same owner, region and prefix depth as
@@ -18,7 +9,6 @@ zero or a factor of the announced entering prefix.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:245–306,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -91,8 +81,5 @@ theorem sourceRequest_entries (entries : HeldEntryPrefixes R Q) :
     rcases uses u used absent owned later with zero | present
     · exact Or.inl (sourcePrefixes_zero (sourcePrefixes_atDepth letter le) zero)
     · exact Or.inr (Finset.mem_union_right _ (sourceLabels_atDepth letter le present))
-
-#print axioms sourceRequest_keeps
-#print axioms sourceRequest_entries
 
 end Hilbert16.CleanRoom.PositiveAnalytic

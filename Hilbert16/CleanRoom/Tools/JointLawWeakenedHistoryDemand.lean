@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawRetainReachedInventory
 import Hilbert16.CleanRoom.Tools.JointLawRetainedCeilingMask
 /-! # The visible demand of a weakened continued history -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -93,7 +86,5 @@ theorem weakenedHistoryDemand_pays
     split
     next held => exact later.2.1 j held
     next _ => exact e' j
-
-#print axioms weakenedHistoryDemand_pays
 
 end Hilbert16.CleanRoom.JointGrowth

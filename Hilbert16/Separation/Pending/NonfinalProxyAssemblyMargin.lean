@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.InwardDefining
-import Hilbert16.Separation.InwardSideInstantiation
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.NarrowedDomains
 import Hilbert16.Separation.Pending.NonfinalProxyAssembly
-import Hilbert16.Separation.Pending.ReadyCutsMargin
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TransverseZeroGraphs
-import Hilbert16.Separation.VerticalZeros
 /-!
 Assembly of a holomorphic proxy family at a positive retained index from
 vertical-slice derivative control that is only available half a unit past
@@ -399,4 +379,3 @@ theorem exists_coupled_proxy_family_of_vertical_barrier_deriv_margin
       · linarith [hs.2] }⟩
 
 end Hilbert16.Separation
-

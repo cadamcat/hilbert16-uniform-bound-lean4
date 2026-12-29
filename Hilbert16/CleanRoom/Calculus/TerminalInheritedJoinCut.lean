@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalInheritedJoinClock
-import Hilbert16.PackageProofs.ChildUpgradeTransport.Identities
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.CollarGeometry
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathPieceValues
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathReadiness
 /-! # Inherited joins on the successor's working window
 
 The successor rooms lie inside the original rooms. Every point on a
@@ -105,7 +89,5 @@ theorem leaf_terminal_old_join_decay_atWorkingCut
     apply mul_le_mul (G.join_constant q sign) _ (Real.exp_pos _).le G.commonBound_positive.le
     exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
       (neg_le_neg (G.join_precision q sign)) hcost)
-
-#print axioms leaf_terminal_old_join_decay_atWorkingCut
 
 end Hilbert16.CleanRoom

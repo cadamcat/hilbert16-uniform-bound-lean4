@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.AxisGaps
-import Hilbert16.CleanRoom.Calculus.AxisJets
 import Hilbert16.CleanRoom.Calculus.BandSlack
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
 import Hilbert16.CleanRoom.Calculus.FirstBandSlack
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
 /-! # Close bands from a bound of the gaps by a power of the height
 
 Determinations whose gap jets to a Taylor determination are bounded by one power of the height, above the real ray
@@ -18,7 +9,6 @@ a depth of three times a slack of its own; at the real ray the gaps vanish to fi
 Source: `02-flags.tex:352–407,581–697,729–774`; `03-separation.tex:114–147,276–277`;
 `04-calculus.tex:46–77,675–687,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -53,15 +43,6 @@ theorem firstSlack_le_one (G₂ : AngularGeometry P) {σ : ℝ → ℝ} {Cg : �
   · exact (σSize u).trans (min_le_left _ _)
   · exact (costSlack_le _).trans (by norm_num)
 
-theorem firstSlack_le (G₂ : AngularGeometry P) {σ : ℝ → ℝ}
-    (σSlack : ∀ (j : Fin m), j.val = 0 → ∀ u, σ u ≤ lowerSlack G₂ j u / 2) (j : Fin m) (u : ℝ) :
-    firstSlack G₂ σ j u ≤ lowerSlack G₂ j u := by
-  unfold firstSlack
-  split_ifs with h
-  · have pos : 0 < lowerSlack G₂ j u := costSlack_pos _
-    linarith [σSlack j h u]
-  · exact le_rfl
-
 private theorem re_atHeight' (sign : Bool) (u t : ℝ) : (atHeight sign u t).re = u := by simp [atHeight]
 
 private theorem im_atHeight' (sign : Bool) (u t : ℝ) : (atHeight sign u t).im = lateralSign sign * t := by
@@ -69,9 +50,6 @@ private theorem im_atHeight' (sign : Bool) (u t : ℝ) : (atHeight sign u t).im 
 
 private theorem signedHeight_atHeight' (sign : Bool) (u t : ℝ) : signedHeight sign (atHeight sign u t) = t := by
   cases sign <;> simp [signedHeight, atHeight, lateralSign]
-
-private theorem abs_im_atHeight (sign : Bool) (u t : ℝ) : |(atHeight sign u t).im| = |t| := by
-  rw [im_atHeight', abs_mul, lateralSign_abs, one_mul]
 
 theorem nestLow_first {G G₂ : AngularGeometry P} {σ : ℝ → ℝ} {sign : Bool} {j : Fin m} (zero : j.val = 0) (u : ℝ) :
     nestLow G (fun _ => σ) (firstSlack G₂ σ) sign j u = -(3 * σ u) := by

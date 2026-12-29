@@ -51,6 +51,4 @@ theorem exists_analyticDividedDifference {f : E → ℝ}
     exact ((hq d).2 z.1 z.2).symm
   exact hdiff'.unique hfactor
 
-#print axioms exists_analyticDividedDifference
-
 end Hilbert16.TerminalAnnuli

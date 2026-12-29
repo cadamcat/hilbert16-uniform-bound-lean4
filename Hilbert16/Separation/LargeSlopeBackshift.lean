@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.GapDynamics
 /-!
 The angular backshift for a later leading child. Decreasing the outer
@@ -159,6 +157,3 @@ theorem exists_backshift_point (geometry : AngularGeometry P) (horder : 2 ≤ ge
     linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.referenceLog_sub_ge_of_window
-#print axioms Hilbert16.Separation.exists_backshift_point

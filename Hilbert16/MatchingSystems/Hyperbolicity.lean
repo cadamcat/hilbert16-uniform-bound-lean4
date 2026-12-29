@@ -1,9 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
 import Hilbert16.MatchingSystems.LinkVariation
-import Hilbert16.Rotation.PolynomialVariation
 /-!
 # The multiplier of a simple periodic witness
 

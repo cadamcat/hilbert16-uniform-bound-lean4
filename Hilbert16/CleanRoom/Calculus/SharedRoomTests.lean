@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSubRooms
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSubRooms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.SharedAngularRooms
-import Hilbert16.FlagPaths.FamilyCapControl
 /-! # Controlled tests on shared angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -202,10 +192,5 @@ theorem ControlledPacketTests.onSubgeometry
     (fun i u past => ?_) powers K constant N buffers
   rw [errors i]
   exact A.geometry_error_bound i u ((A.test i).geometry_backstep ▸ (later i).trans past)
-
-#print axioms ControlledPacketTests.onSubgeometry_at_same_input_values
-#print axioms ControlledPacketTests.onSubgeometry_with_side_guard
-#print axioms ControlledPacketTests.onSubgeometry_with_error
-#print axioms ControlledPacketTests.onSubgeometry
 
 end Hilbert16.CleanRoom

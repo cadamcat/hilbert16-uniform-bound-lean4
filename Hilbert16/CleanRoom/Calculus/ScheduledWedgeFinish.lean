@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeInside
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgePrice
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeMaximum
 /-! # The last comparison of a weighted jet
 
 An ordinary derivative runs to the last band. For a free word
@@ -34,7 +10,6 @@ is the first band the two-barrier estimate finishes the comparison.
 Source: `03-separation.tex:435–481,1197–1209`,
 `04-calculus.tex:494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -76,40 +51,5 @@ theorem JetWeight.weightedLast (W : JetWeight F node) (stop : LastJetAt (n := n)
     exact bound
   rw [nextZeroPrefixJet, dite_eq_right earlier] at bound
   exact bound
-
-set_option maxHeartbeats 1700000 in
-theorem JetWeight.wedgeCost (W : JetWeight F node) (regime : PacketRegimeWitness C)
-    (rates : CommonFar A A.threshold)
-    (explicit : ∀ i, ExplicitRulesTo (A.test i).path ((A.test i).workingAnchor - R.backstep))
-    (short : R.safeIntervalLength ≤ 1) (first : node.val = 0)
-    (stop : LastJetAt (n := n) F w node)
-    (hw : w ∈ Q.derivatives) (words : Q.derivatives ⊆ R.derivatives)
-    (labels : ∀ s, (s, (⟨node.castSucc, 0⟩ : PacketLabel m)) ∈ R.labels)
-    (coeff : closure R.ordinary.larger ⊆ (C.coefficient true 0).domain)
-    (presence : ZeroPrefixPresence O) (lead0 : 0 ≤ lead)
-    (gaps : ZeroPrefixGapsOn Q O (fun i z => lead ≤ familyLead A i z)) (tol : 0 < η) :
-    ∃ gate : RateThreshold m, CommonFar A gate ∧
-      ∀ i s z, z ∈ ((O.family.test i).geometry.room s node).belowSide →
-        z ∉ ((O.family.test i).geometry.room s node).fringe → 0 ≤ signedHeight s z →
-        gate.Ready (A.test i).path z.re → lead + 2 * bandDelay ≤ familyLead A i z →
-        W.cost (O.evaluation i) s node w z ≤ η := by
-  let δ := η / Real.exp |W.power| / Real.exp 1
-  have δ0 : 0 < δ := by unfold δ; positivity
-  obtain ⟨N, named, edge⟩ := W.weightedLast stop presence gaps rates hw δ0
-  obtain ⟨G, common, bound⟩ := W.wedgeInside regime O rates explicit short first
-    (words hw) labels coeff δ0 lead0 named edge
-  obtain ⟨L, cl, time⟩ := bandClockThreshold O.family 0
-  refine ⟨⟨G.comparisons ++ L.comparisons⟩, common.append cl, ?_⟩
-  intro i s z hit inside up ready late
-  obtain ⟨go, clock⟩ := (RateThreshold.ready_append G L).mp ready
-  have accurate := time i z.re ((O.family.test i).geometry.commonStart_lt_of_mem_room hit.1)
-    ((O.ready_iff i _ _).mpr clock)
-  refine (W.error_compare _ w le_rfl hit.1 accurate.accurate.le).2.trans
-    ((mul_le_mul_of_nonneg_left (bound i s z hit inside up go late) (Real.exp_pos _).le).trans ?_)
-  unfold δ
-  rw [mul_div_cancel₀ _ (Real.exp_pos _).ne', mul_div_cancel₀ _ (Real.exp_pos _).ne']
-
-#print axioms JetWeight.weightedLast
-#print axioms JetWeight.wedgeCost
 
 end Hilbert16.CleanRoom.Route

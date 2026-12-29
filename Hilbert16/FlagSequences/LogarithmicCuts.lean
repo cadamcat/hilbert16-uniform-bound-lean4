@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagSequences.FreeNodeResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.LogComparisons
 /-!
 # Dependent and free logarithmic cuts
 
@@ -83,10 +80,5 @@ theorem reference_logarithmic_cut {m k : ℕ} {F : FlagSignature m k}
     i < j ∧ SmallLog (fun q => A.scale q j) (fun q => A.scale q i) := by
   have hsmall := smallLog_of_lowerLog hfree hdependent (A.diverges j) (A.diverges i) hT
   exact ⟨smallLog_implies_after hsmall, hsmall⟩
-
-#print axioms smallLog_of_lowerLog
-#print axioms lowerLog_of_index_le
-#print axioms smallLog_implies_after
-#print axioms reference_logarithmic_cut
 
 end Hilbert16.FlagSequences

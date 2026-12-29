@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Atlas.Box.CriticalCells
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
+import Hilbert16.RegularSubdivision.Box.SelectedInnerRankFamilies
 import Hilbert16.RegularSubdivision.Box.BoxStateRestriction
 import Hilbert16.RegularSubdivision.Box.FixedCriticalInnerFamilies
-import Hilbert16.RegularSubdivision.Box.InnerBoxRank
-import Hilbert16.RegularSubdivision.Box.PreparedInnerSlopeBoxes
-import Hilbert16.RegularSubdivision.Box.PreparedSmallSlopeFamily
-import Hilbert16.RegularSubdivision.Box.SelectedInnerRankFamilies
-import Hilbert16.RegularSubdivision.Box.SmallScaleInnerRank
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.SmallScaleInnerOuter
 /-! # Literal chart atlases on the strict inner pieces of a small positive chart
 
 Every lower-rank child of the inner core keeps the prepared state chart of the

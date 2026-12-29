@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 import Hilbert16.Separation.InwardReplacementRooms
-import Hilbert16.Separation.InwardRooms
 /-!
 An arbitrary retained side can be replaced by an inward corrected side
 while preserving a complete angular geometry. Raising the next entering
@@ -197,6 +194,3 @@ noncomputable def inwardSideNarrowing {geometry : AngularGeometry P}
       exact hstop.trans_le (inwardReplacementRoom_side_le D.toInwardRoomData sign p hcommon)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.inwardSideGeometry
-#print axioms Hilbert16.Separation.inwardSideNarrowing

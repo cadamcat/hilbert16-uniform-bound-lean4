@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Window trials read on a shorter reference interval
 
 The strips can be prepared on a longer reference interval. At the
@@ -19,7 +12,6 @@ Source: `02-flags.tex:288–322,366–387`; `03-separation.tex:91–147`;
 `04-calculus.tex:34–77,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -109,8 +101,5 @@ def WindowFrameServing.reading {W : PacketRequest m n k b}
         (X.input i) (X.band i) S.growth ((A.test i).path.referenceLog (X.band i) (X.point i).re)
     rw [paths i]
     exact S.grows i
-
-#print axioms WindowFrameTrials.reading
-#print axioms WindowFrameServing.reading
 
 end Hilbert16.CleanRoom

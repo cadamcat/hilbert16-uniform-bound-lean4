@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawAngularStartReadback
 import Hilbert16.CleanRoom.Tools.JointLawExactCertifiedStart
-import Hilbert16.CleanRoom.Tools.JointLawReplyStartTransfer
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 /-! # Certified successors from one fixed reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -96,5 +86,4 @@ theorem selectedSuccessors_from_fixed_reply_with_certificate
     exact ⟨t, threshold.symm ▸ member, same⟩
   · exact threshold.symm ▸ clock
 
-#print axioms selectedSuccessors_from_fixed_reply_with_certificate
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.PlaceReads
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SheetDemands
 import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PlaceReads
+import Hilbert16.CleanRoom.Calculus.SheetDemands
 /-! # The raw functions of the solved core are defined over a served sheet
 
 A label of the solved core reads finitely many old raw functions, at labels which are read. When at the point of a sheet
@@ -29,7 +9,6 @@ these old raw functions have representatives with the erased determination, and 
 there, the raw function of the label has a representative over the input, with the determination of the sheet.
 Source: `03-separation.tex:91–98`; `04-calculus.tex:46–57,95–109,905–1004,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -181,8 +160,5 @@ theorem solvedRaw_covered {sign : Bool} {x : PacketLabel m} {L : G.Lift} {y : Co
     Nonempty (RepresentativeAt ((G.atDepth sign x.1).pullback G.erase (labelRaw symbols A clean hA sign x)) L y) := by
   obtain ⟨s, old, regular⟩ := h
   exact pullback_covered s (labelRaw_covered symbols A clean hA sign x old regular)
-
-#print axioms labelRaw_covered
-#print axioms solvedRaw_covered
 
 end Hilbert16.CleanRoom.Series

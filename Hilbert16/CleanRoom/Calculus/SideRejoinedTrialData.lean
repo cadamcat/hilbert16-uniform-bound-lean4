@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinAfter
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedTrials
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.GoodPhase
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,7 +58,5 @@ theorem exists_sideRejoined_trials_at_cuts (A : ControlledPacketTests F b R ι) 
   obtain ⟨D, rooms, sides, _, _, _, collar⟩ := exists_rejoined_trials_from A angular p ε0 angleSmall s S start
     (fun i => (cut i).le) (fun i => Or.inl (cut i)) error fast side bufferSmall
   exact ⟨⟨D, sides⟩, rooms, collar⟩
-
-#print axioms exists_sideRejoined_trials_at_cuts
 
 end Hilbert16.CleanRoom

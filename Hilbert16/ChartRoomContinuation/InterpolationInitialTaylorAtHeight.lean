@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
 import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Taylor estimates for a finite initial formula at a prescribed height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -57,7 +47,5 @@ theorem interpolationInitial_taylor_at_height
   simp_rw [jets] at bound
   rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs] at bound
   simpa only [realTaylor, formula] using bound
-
-#print axioms interpolationInitial_taylor_at_height
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,8 +1,5 @@
-import Hilbert16.AdditiveA.LateralParts
 import Hilbert16.AdditiveB.ResidualRecursion
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Arithmetic of the residual room choice -/
 
 noncomputable section

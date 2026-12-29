@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.UnbalancedGeometryDefs
 import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.FiniteDecay
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.WeightJets
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-! # Common neighbouring-bin estimates for a finite jet order -/
 
 noncomputable section

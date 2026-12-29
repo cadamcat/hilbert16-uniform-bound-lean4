@@ -1,38 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
 import Hilbert16.CleanRoom.Calculus.RealBackstep
 import Hilbert16.CleanRoom.Calculus.ReplyKeepsJoins
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
 import Hilbert16.CleanRoom.Tools.JointLawStartAdvanceAt
 import Hilbert16.CleanRoom.Tools.JointLawThinnerRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.Family
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Differentiated
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Evaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.LabelGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Uniform
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Replies with late starts and thin first rooms
 
 A common far threshold of a family has a column on each member, at or after its cut, past which the threshold is ready,
@@ -43,7 +15,6 @@ a further threshold is ready, the first rooms reach below the real ray only to a
 of the depth of the chart.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–147,276–277`; `04-calculus.tex:46–77,95–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -210,9 +181,5 @@ theorem exists_thinReply {chart : FamilyCarrier C} {plan : ∀ R : PacketRequest
     (packetRealSourcePath (A.test i) (max u (τ i)))) / (1 + Real.exp u)) ≤ _ at h
   rw [max_eq_left τle] at h
   exact h
-
-#print axioms exists_slackColumns
-#print axioms depth_continuousOn
-#print axioms exists_thinReply
 
 end Hilbert16.CleanRoom.JointGrowth

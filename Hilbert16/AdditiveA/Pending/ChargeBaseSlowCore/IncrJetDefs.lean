@@ -1,9 +1,4 @@
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Profile Taylor coefficients of the slow increment and their infinite-anchor limits -/
 
 noncomputable section

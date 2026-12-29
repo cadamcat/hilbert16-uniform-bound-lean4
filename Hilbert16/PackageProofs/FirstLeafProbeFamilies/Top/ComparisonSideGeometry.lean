@@ -1,9 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonTails
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # Side barrier and owning scale estimates
 
@@ -19,17 +15,9 @@ variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {P : FreePath F}
 theorem ec_atHeight_re (sign : Bool) (u v : ℝ) : (atHeight sign u v).re = u := by
   simp [atHeight]
 
-theorem ec_atHeight_im (sign : Bool) (u v : ℝ) :
-    (atHeight sign u v).im = lateralSign sign * v := by
-  simp [atHeight]
-
 theorem ec_signedHeight_atHeight (sign : Bool) (u v : ℝ) :
     signedHeight sign (atHeight sign u v) = v := by
   cases sign <;> simp [signedHeight, atHeight, lateralSign]
-
-theorem ec_atHeight_signedHeight (sign : Bool) (z : ℂ) :
-    atHeight sign z.re (signedHeight sign z) = z := by
-  cases sign <;> apply Complex.ext <;> simp [signedHeight, atHeight, lateralSign]
 
 theorem ec_atHeight_mem_band_iff {sign : Bool} (room : BandRoom sign) (u v : ℝ) :
     atHeight sign u v ∈ room.domain ↔
@@ -43,8 +31,6 @@ theorem ec_side_height_mem_band {sign : Bool} (room : BandRoom sign) {u : ℝ}
   have hc := room.collar_positive u hu
   have hs := room.side_positive u hu
   exact ⟨hu, by linarith, by linarith⟩
-
-
 
 /-- Signed imaginary part of one logarithm along a vertical slice. -/
 def ecPhase (geometry : AngularGeometry P) (sign : Bool) (j l : Fin m)

@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Frame
 import Hilbert16.TerminalAnnuli.L3FrameCell
-import Hilbert16.TerminalAnnuli.L3LayerFit
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.ZeroBase
 /-!
 # Cell data of straightened letters for annuli fitting a frame
 
@@ -95,8 +79,5 @@ def l3FrameCellData (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
   L := idxData (l3aq C N) (zeroClock N) (zeroClock_iff C N) N.profiles.statePower
   hτs := fun _ => rfl
   hLβ := rfl
-
-#print axioms idxData
-#print axioms l3FrameCellData
 
 end Hilbert16.TerminalAnnuli

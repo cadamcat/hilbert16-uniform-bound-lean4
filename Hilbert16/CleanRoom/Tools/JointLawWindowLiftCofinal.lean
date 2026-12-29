@@ -1,26 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WorkingCutLag
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawDepthPositive
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftSample
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
+import Hilbert16.CleanRoom.Calculus.WorkingCutLag
 /-! # The common cofinal restriction of the ready two-point family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -128,7 +114,5 @@ theorem WindowLiftReference.select_readyWindows {s : ℝ} {s0 : 0 < s} {depth : 
   · filter_upwards [(tendsto_add_atTop_nat N).eventually (allReady H' common')] with q ready
     rw [(facts q).1]
     exact ready
-
-#print axioms WindowLiftReference.select_readyWindows
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.FreeScaleInsertion
 /-!
 # Removing an analytically recoverable ordinary coordinate
@@ -124,10 +121,5 @@ def otherOrdinaryEquiv {n : ℕ} (coordinate : Fin (n + 1)) :
     (i : {i : Fin (n + 1) // i ≠ coordinate}) :
     coordinate.succAbove (otherOrdinaryEquiv coordinate i) = i.val :=
   congrArg Subtype.val ((otherOrdinaryEquiv coordinate).symm_apply_apply i)
-
-#print axioms ordinaryReconstruction_analytic
-#print axioms ordinaryReconstruction_exact
-#print axioms removeOrdinary
-#print axioms otherOrdinaryEquiv
 
 end Hilbert16.FlagSequences

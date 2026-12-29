@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ProductSeries
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.ProductHasSum
 import Hilbert16.MixedLayers.Weighted.Pending.FastCoefficientPowerCf
+import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.ProductHasSum
 /-!
 # Sums of coefficient powers
 

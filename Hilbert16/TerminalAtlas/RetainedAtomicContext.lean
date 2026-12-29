@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartRestriction
 import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
+import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
+import Hilbert16.OneRateLayers.ChartRestriction
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.TerminalAtlas.InitialChartField
 import Hilbert16.TerminalAtlas.InitialChartFieldOf
 /-!
 # The initial atomic context with its selected chart frame
@@ -65,18 +57,5 @@ def RetainedAtomicContext.ofExtension (H : AtomicFrameChart A)
     H.roomFree_open H.roomFree_subset
     (H.covered.mono fun _ hq => hq.2)
   ordinary_room := hroom
-
-/-- Choose an ordinary ball inside the common room, restrict the chart
-extension to that ball, and construct the full initial field there.
-Source: 04-calculus.tex:90–158; 11-counting.tex:838–871. -/
-def retainedAtomicContext (H : AtomicFrameChart A) : RetainedAtomicContext H := by
-  let room := Metric.isOpen_iff.mp H.roomOrdinary_open H.point H.roomOrdinary_contains
-  let ε : ℝ := room.choose
-  have hε : 0 < ε := room.choose_spec.1
-  let E := (nonempty_flagChartExtension H.coordinates).some.restrict ε hε
-  exact RetainedAtomicContext.ofExtension H E
-    (fun _ ht => room.choose_spec.2
-      (Metric.ball_subset_ball
-        ((min_le_right _ _).trans (half_le_self hε.le)) ht))
 
 end Hilbert16.TerminalAtlas

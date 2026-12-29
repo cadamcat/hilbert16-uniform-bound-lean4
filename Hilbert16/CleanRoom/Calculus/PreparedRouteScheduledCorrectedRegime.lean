@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRoomIn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSignedRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWordZero
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationCharts.PacketPerturbationRegimes
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonWords
+import Hilbert16.CleanRoom.Calculus.PreparedRoutePhysicalJetLimits
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
 /-! # Selecting a regime for corrected inputs of an ordinary recipe -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -61,7 +45,5 @@ theorem NoCut.corrected_regime (uncut : E.NoCut) {t : ℕ → ℕ} (ht : StrictM
   obtain ⟨w, hw, W, hits⟩ := packet_perturbation_regime
     (reindex E.anchors (t ∘ v) (ht.comp hv)) (x ∘ v) (fun a => (covered a).1) close
   exact ⟨v ∘ w, hv.comp hw, fun a => (covered (w a)).2, W, funext hits⟩
-
-#print axioms NoCut.corrected_regime
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

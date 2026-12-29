@@ -1,18 +1,7 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.OwningSymbols.Band
+import Hilbert16.OwningSymbols.TailItems
 import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.Tails
 /-! # Band tails whose demands read only items
 
 The demand of a band tail joins the request of its root, the demand of its root estimates and the demands of its child tails at
@@ -20,7 +9,6 @@ the child requests. The child keys and the child requests read only the labels, 
 the band tail reads only items, or only the data before the ceiling, when its root estimates and its child tails do.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:34–77,141–158,315–354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -126,9 +114,5 @@ Source: `04-calculus.tex:141–158,291–313`. -/
 theorem symbolDemand_sameBeforeCeiling (C : PacketCore Tag F n b) (i : Fin m) (hi : i.val + 1 < m) {R R' : PacketRequest m n k b}
     (h : R.SameBeforeCeiling R') : (symbolDemand C i hi R).SameBeforeCeiling (symbolDemand C i hi R') := by
   cases R; cases R'; cases h; dsimp only at *; subst_vars; constructor <;> rfl
-
-#print axioms bandTailCoreOf_readsItems
-#print axioms bandTailCoreOf_readsBeforeCeiling
-#print axioms bandTailCoreOf_keepsNamed
 
 end Hilbert16.OwningSymbols

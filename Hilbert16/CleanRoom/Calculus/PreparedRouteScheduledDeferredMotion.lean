@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixForward
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixMotion
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotNegligible
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # Motion of earlier records at the inherited numerical floor -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -72,9 +58,5 @@ theorem scheduled_negligible_prefix (ok : E.NoCut) {s : ℕ → ℕ} (strict : S
   rw [← dist_eq_norm, ← dist_eq_norm]
   exact (h _ ⟨near, fixed⟩ _ mem).2.1
 
-
-#print axioms scheduled_negligible_bound
-#print axioms scheduled_negligible_add
-#print axioms scheduled_negligible_prefix
 
 end Hilbert16.CleanRoom.Route

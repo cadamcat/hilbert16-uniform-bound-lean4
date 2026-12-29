@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleZero.FormProof.RootHyp
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
 /-!
 # Boundedness of realized ordinary blocks and states
 -/

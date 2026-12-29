@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.FiberInteriors
 /-! # Open physical coordinate images and real scalar extensions -/
 
@@ -56,9 +53,5 @@ theorem UniformBoxForm.extension_real_near {P : ScalarIdentityPiece A}
   let z : Plane := (x (Fin.natAdd a 0), x (Fin.natAdd a 1))
   have heq : Fin.append p (planeCoordinates z) = x := physicalTuple_reconstruction x
   simpa only [heq] using UniformBoxForm.extension_real_near_actual B p z (by rwa [heq])
-
-#print axioms ScalarIdentityPiece.coordinate_image_mem_nhds
-#print axioms UniformBoxForm.extension_real_near_actual
-#print axioms UniformBoxForm.extension_real_near
 
 end Hilbert16.ScalarSubdivision

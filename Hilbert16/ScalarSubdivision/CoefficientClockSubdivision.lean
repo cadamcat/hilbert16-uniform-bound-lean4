@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDensity
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableComposition
 import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.RegularClockBands
+import Hilbert16.ScalarSubdivision.CoefficientStrata
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Coefficient strata as physical refinements with the current clock -/
 
@@ -71,8 +62,5 @@ theorem exists_coefficientClockSubdivision {q : ℕ} {B : Set (Space (a + 1))}
     simp only [piece, e.symm_apply_apply]
     exact ⟨hz, hj⟩
   · exact isClosed_iUnion_of_finite (fun _ => isClosed_closure)
-
-#print axioms clockCellRestriction
-#print axioms exists_coefficientClockSubdivision
 
 end Hilbert16.ScalarSubdivision

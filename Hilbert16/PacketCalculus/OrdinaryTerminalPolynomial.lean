@@ -2,65 +2,13 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagCalculus.SourceResponses
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.ExponentialOrdinary
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
-import Hilbert16.OrdinaryPacketPackages.Pending.PlannedBackgroundTerms
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.PacketCalculus.OrdinaryArithmetic
-import Hilbert16.PacketCalculus.OutputEstimatesPendingRooms
-import Hilbert16.PacketCalculus.Pending.PolyItemListsNhds
-import Hilbert16.PacketCalculus.Pending.PolyItemListsOpen
 import Hilbert16.PacketCalculus.Pending.PolyTransitionListsBudget
-import Hilbert16.PacketCalculus.Pending.RawSourcePrefixes
-import Hilbert16.PacketCalculus.Pending.SourceCoverageDomain
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.RaisedOverlay
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.PacketCalculus.Pending.PolyItemListsNhds
+import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
+import Hilbert16.PacketCalculus.Pending.PolyItemListsOpen
 /-!
 # Ordinary terminal functions of a polynomial packet
 
@@ -285,15 +233,6 @@ theorem polyTerminalUsesDomain_subset_of_mem (A : PacketTuple C s) (p : PacketPo
       · exact Set.inter_subset_left
       · exact Set.Subset.trans Set.inter_subset_right (ih hmem)
 
-theorem polyTerminalUsesDomain_anti (A : PacketTuple C s) (p : PacketPolynomial s)
-    {us vs : List (PacketDomainUse m)} (h : ∀ u ∈ us, u ∈ vs) :
-    polyTerminalUsesDomain A p vs ⊆ polyTerminalUsesDomain A p us := by
-  induction us with
-  | nil => exact fun _ _ => Set.mem_univ _
-  | cons u us ih =>
-      exact fun z hz => ⟨polyTerminalUsesDomain_subset_of_mem A p (h u (List.mem_cons_self ..)) hz,
-        ih (fun v hv => h v (List.mem_cons_of_mem _ hv)) hz⟩
-
 /-- The last-band leaves of every recursive source transition of a request,
 each with the sub-expression whose ordinary coefficient it reads: the
 children of the canonical truncation at every recursive factor prefix and
@@ -317,71 +256,10 @@ theorem polyRecursiveTerminalLeaves_mono (A : PacketTuple C s) (p : PacketPolyno
   obtain ⟨t, ht, hx⟩ := List.mem_flatMap.mp hx
   exact List.mem_flatMap.mpr ⟨t, h t ht, hx⟩
 
-/-- Finite intersection of the ordinary coefficient domains of sub-expression
-leaves. Source: 04-calculus.tex:46–49,95–109. -/
-def polyLeafCoefficientDomain (A : PacketTuple C s) :
-    List (PacketPolynomial s × Bool × Space m) → Set (ComplexSpace n)
-  | [] => Set.univ
-  | x :: xs => (polyTerminalCoefficient A x.1 x.2.1 x.2.2).domain ∩
-      polyLeafCoefficientDomain A xs
-
-theorem polyLeafCoefficientDomain_open (A : PacketTuple C s)
-    (xs : List (PacketPolynomial s × Bool × Space m)) :
-    IsOpen (polyLeafCoefficientDomain A xs) := by
-  induction xs with
-  | nil => exact isOpen_univ
-  | cons x xs ih => exact (polyTerminalCoefficient A x.1 x.2.1 x.2.2).domain_open.inter ih
-
-theorem contains_germ_polyLeafCoefficientDomain (A : PacketTuple C s)
-    (xs : List (PacketPolynomial s × Bool × Space m)) :
-    (fun j => (b j : ℂ)) ∈ polyLeafCoefficientDomain A xs := by
-  induction xs with
-  | nil => exact Set.mem_univ _
-  | cons x xs ih => exact ⟨(polyTerminalCoefficient A x.1 x.2.1 x.2.2).contains_germ, ih⟩
-
-theorem polyLeafCoefficientDomain_subset_of_mem (A : PacketTuple C s)
-    {x : PacketPolynomial s × Bool × Space m} {xs : List (PacketPolynomial s × Bool × Space m)}
-    (hx : x ∈ xs) :
-    polyLeafCoefficientDomain A xs ⊆ (polyTerminalCoefficient A x.1 x.2.1 x.2.2).domain := by
-  induction xs with
-  | nil => cases hx
-  | cons y ys ih =>
-      rcases List.mem_cons.mp hx with rfl | hmem
-      · exact Set.inter_subset_left
-      · exact Set.Subset.trans Set.inter_subset_right (ih hmem)
-
-theorem polyLeafCoefficientDomain_anti (A : PacketTuple C s)
-    {xs ys : List (PacketPolynomial s × Bool × Space m)} (h : ∀ x ∈ xs, x ∈ ys) :
-    polyLeafCoefficientDomain A ys ⊆ polyLeafCoefficientDomain A xs := by
-  induction xs with
-  | nil => exact fun _ _ => Set.mem_univ _
-  | cons x xs ih =>
-      exact fun z hz => ⟨polyLeafCoefficientDomain_subset_of_mem A (h x (List.mem_cons_self ..)) hz,
-        ih (fun v hv => h v (List.mem_cons_of_mem _ hv)) hz⟩
-
 /-- The uses and the requested labels of a request. -/
 def polyTerminalSources (C : PacketCore Tag F n b) (R : PacketRequest m n k b) :
     List (PacketDomainUse m) :=
   R.domainUses ++ R.labels.toList.map (polyLabelUse C)
-
-/-- The ordinary set of a request inside all finite terminal coefficient
-domains of its uses, of its requested leaf labels, and of the last-band leaves
-of all its recursive source transitions.
-Source: 04-calculus.tex:46–49,95–109,280–304. -/
-def polyOrdinarySourceSet (A : PacketTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b) : Set (ComplexSpace n) :=
-  R.ordinary.smaller ∩ (polyTerminalUsesDomain A p (polyTerminalSources C R) ∩
-    polyLeafCoefficientDomain A (polyRecursiveTerminalLeaves A p R))
-
-theorem polyOrdinarySourceSet_open (A : PacketTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b) : IsOpen (polyOrdinarySourceSet A p R) :=
-  R.ordinary.smaller_open.inter ((polyTerminalUsesDomain_open A p _).inter
-    (polyLeafCoefficientDomain_open A _))
-
-theorem germ_mem_polyOrdinarySourceSet (A : PacketTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b) : (fun j => (b j : ℂ)) ∈ polyOrdinarySourceSet A p R :=
-  ⟨R.ordinary.contains_germ, contains_germ_polyTerminalUsesDomain A p _,
-    contains_germ_polyLeafCoefficientDomain A _⟩
 
 /-- The finitely many open domains that the source room of `R` is cut by: the terminal-use
 domains of its uses and requested labels, and the coefficient domains of the last-band leaves of
@@ -604,15 +482,6 @@ theorem polySourceTransitions_mono (A : PacketTuple C s) (p : PacketPolynomial s
   intro t ht
   obtain ⟨u, hu, ht⟩ := List.mem_flatMap.mp ht
   exact List.mem_flatMap.mpr ⟨u, h u hu, ht⟩
-
-theorem polySourceTransitionLabels_mono (A : PacketTuple C s) (p : PacketPolynomial s)
-    {L R : PacketRequest m n k b} (h : ∀ t ∈ L.transitions, t ∈ R.transitions) :
-    polySourceTransitionLabels A p L ⊆ polySourceTransitionLabels A p R := by
-  classical
-  intro x hx
-  simp only [polySourceTransitionLabels, Finset.mem_biUnion, List.mem_toFinset] at hx ⊢
-  obtain ⟨t, ht, rest⟩ := hx
-  exact ⟨t, h t ht, rest⟩
 
 theorem polySourceDomainUses_mono (A : PacketTuple C s) (p : PacketPolynomial s)
     {us vs : List (PacketDomainUse m)} (h : ∀ u ∈ us, u ∈ vs) :
@@ -941,8 +810,6 @@ theorem polyOrdinaryOccurrence (A : PacketTuple C s) (p : PacketPolynomial s)
   polyOrdinaryOccurrence_of_terminalDomains A p W h
     (hroomS.trans (polyOrdinarySourceRoom_larger_subset_terminal A p W)) E source bands reads used
 
-#print axioms polyOrdinaryOccurrence_of_terminalDomains
-
 /-- The same coverage argument applies with the numerical controls of a larger
 base request. Only the listed demands and the ordinary room enter the proof.
 Source: 04-calculus.tex:95–109,245–313. -/
@@ -1083,17 +950,11 @@ theorem polyTransitionClosure_heldItemsCovered (A : PacketTuple C s) (p : Packet
   · intro j held t asked before fresh
     exact Finset.mem_union_left _ (kept.transitions j held t asked before fresh)
 
-#print axioms polyTransitionClosure_heldItemsCovered
-
 theorem polyTransitionClosure_refines (A : PacketTuple C s) (p : PacketPolynomial s)
     (R : PacketRequest m n k b) : R.Refines (polyTransitionClosure A p R) :=
   ⟨Finset.subset_union_left, Subset.rfl, Subset.rfl, fun _ hu => List.mem_append_left _ hu,
     le_rfl, fun _ => le_rfl, fun _ h => h, Subset.rfl, le_rfl, le_rfl, le_rfl, Subset.rfl,
     Subset.rfl, fun _ h => h⟩
-
-theorem polyTransitionClosure_controlsSame (A : PacketTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b) : (polyTransitionClosure A p R).ControlsSame R :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem polyTransitionClosure_raiseSideWeight (A : PacketTuple C s) (p : PacketPolynomial s)
     (R : PacketRequest m n k b) (W : ℝ) :
@@ -1178,139 +1039,6 @@ def polyOrdinaryEvaluationMap (A : LooseSourceTuple C s) (p : PacketPolynomial s
       (polyTransitionClosure A.toPacketTuple p R))).controlsLoose.trans
       (.of_controlsSame ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩)
 
-/-- An ordinary terminal representative of `polyOrdinaryTerminalCore A p` can
-take any retained tag without changing its domain or its independent jets.
-Source: 04-calculus.tex:90–109,245–313. -/
-def polyOrdinaryLeafEvaluationWithLift (A : PacketTuple C s) (p : PacketPolynomial s)
-    (sign : Bool) (α : PacketLabel m) (h : α.1.val = m)
-    {D : Set ℂ} {input : ℂ → ComplexSpace (n + k)}
-    (E : LiftedEvaluation ((polyOrdinaryTerminalCore A p).raw sign α) D input)
-    (L : Tag) :
-    LiftedEvaluation ((polyOrdinaryTerminalCore A p).raw sign α) D input where
-  lift := L
-  jet := E.jet
-  locally_represented := by
-    intro z hz
-    obtain ⟨W, r, hopen, hzW, _, hlocal⟩ := E.locally_represented z hz
-    have hraw : (polyOrdinaryTerminalCore A p).raw sign α =
-        ordinaryLifted Tag k (polyTerminalCoefficient A p sign (castLeaf α h)) := by
-      change polyOrdinaryTerminalRaw A p sign α = _
-      exact dif_pos h
-    have hrep : ∀ r : ((polyOrdinaryTerminalCore A p).raw sign α).Representative,
-        ∃ s : ((polyOrdinaryTerminalCore A p).raw sign α).Representative,
-          ((polyOrdinaryTerminalCore A p).raw sign α).tag s = L ∧
-          ((polyOrdinaryTerminalCore A p).raw sign α).domain s =
-            ((polyOrdinaryTerminalCore A p).raw sign α).domain r ∧
-          ((polyOrdinaryTerminalCore A p).raw sign α).value s =
-            ((polyOrdinaryTerminalCore A p).raw sign α).value r := by
-      rw [hraw]
-      intro _
-      exact ⟨L, rfl, rfl, rfl⟩
-    obtain ⟨s, htag, hdomain, hvalue⟩ := hrep r
-    refine ⟨W, s, hopen, hzW, htag, ?_⟩
-    intro w hw
-    rw [hdomain, hvalue]
-    exact hlocal w hw
-
-/-- Replace only terminal tags of a `polyOrdinaryTerminalCore A p` evaluation;
-all band lifts and all source jets are retained.
-Source: 04-calculus.tex:90–109,245–313. -/
-def polyOrdinaryEvaluationWithTerminalLifts (A : PacketTuple C s) (p : PacketPolynomial s)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation (polyOrdinaryTerminalCore A p) T)
-    (L : Bool → PacketLabel m → Tag)
-    (hterminal : ∀ sign (ν : Space m), L sign (PacketLabel.leaf m ν) = E.terminalLift sign) :
-    PacketEvaluation (polyOrdinaryTerminalCore A p) T :=
-  { E with
-    raw := fun sign α => if h : α.1.val = m then
-      polyOrdinaryLeafEvaluationWithLift A p sign α h (E.raw sign α) (L sign α)
-      else E.raw sign α
-    raw_lift := by
-      intro sign j a
-      dsimp only
-      simp only [Fin.val_castSucc, dif_neg (Nat.ne_of_lt j.isLt)]
-      exact E.raw_lift sign j a
-    raw_terminal_lift := by
-      intro sign ν
-      have hm : (PacketLabel.leaf m ν).1.val = m := Fin.val_last m
-      simp only [dif_pos hm]
-      exact hterminal sign ν }
-
-/-- The chosen terminal lift is retained literally.
-Source: 04-calculus.tex:90–109,245–313. -/
-theorem polyOrdinaryEvaluationWithTerminalLifts_leaf (A : PacketTuple C s) (p : PacketPolynomial s)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation (polyOrdinaryTerminalCore A p) T)
-    (L : Bool → PacketLabel m → Tag)
-    (hterminal : ∀ sign (ν : Space m), L sign (PacketLabel.leaf m ν) = E.terminalLift sign)
-    (sign : Bool) (α : PacketLabel m)
-    (h : α.1.val = m) :
-    ((polyOrdinaryEvaluationWithTerminalLifts A p E L hterminal).raw sign α).lift = L sign α := by
-  simp only [polyOrdinaryEvaluationWithTerminalLifts, h, dite_true]
-  rfl
-
-/-- Bounds after retaining terminal tags give a response to the original
-seed: the band's lifts and cutoff evaluations have not changed.
-Source: 04-calculus.tex:245–313. -/
-def polyOrdinaryResponseWithTerminalLifts (A : PacketTuple C s) (p : PacketPolynomial s)
-    {R : PacketRequest m n k b} {ι : Type} (Atests : ControlledPacketTests F b R ι)
-    (E : ∀ i, PacketEvaluation (polyOrdinaryTerminalCore A p) (Atests.test i))
-    (L : ι → Bool → PacketLabel m → Tag)
-    (hterminal : ∀ i sign (ν : Space m), L i sign (PacketLabel.leaf m ν) = (E i).terminalLift sign)
-    (B : DifferentiatedPacketBounds Atests
-      (fun i => polyOrdinaryEvaluationWithTerminalLifts A p (E i) (L i) (hterminal i))) :
-    PacketResponse Atests E :=
-  { sourceResponseOfBounds B with
-    cutoff_overlap := fun _ _ _ _ _ _ => rfl
-    lifts := fun _ _ _ => rfl }
-
-/-- Compatible enlargement for `polyOrdinaryTerminalCore A p` from
-differentiated bounds on the terminal-lift-retained evaluation.
-Source: 04-calculus.tex:245–313. -/
-theorem polyOrdinaryCompatibleExtensionOfBounds (A : PacketTuple C s) (p : PacketPolynomial s)
-    {R R' : PacketRequest m n k b} {ι : Type}
-    (Atests : ControlledPacketTests F b R ι)
-    (E : ∀ i, PacketEvaluation (polyOrdinaryTerminalCore A p) (Atests.test i))
-    (Atests' : ControlledPacketTests F b R' ι)
-    (E' : ∀ i, PacketEvaluation (polyOrdinaryTerminalCore A p) (Atests'.test i))
-    (hl : ∀ i sign j, (E i).lift sign j = (E' i).lift sign j)
-    (ht : ∀ i, (E i).terminalLift = (E' i).terminalLift)
-    (hj : ∀ i sign j, j ∈ R.retainedJoins →
-      (Atests'.test i).geometry.epsilon j = (Atests.test i).geometry.epsilon j ∧
-      (∀ u, ((Atests'.test i).geometry.room sign j).start < u →
-        ((Atests.test i).geometry.room sign j).start < u →
-        ((Atests'.test i).geometry.room sign j).good u =
-          ((Atests.test i).geometry.room sign j).good u) ∧
-      ((Atests'.test i).geometry.room sign j).collar ⊆
-        ((Atests.test i).geometry.room sign j).collar)
-    (B : DifferentiatedPacketBounds Atests'
-      (fun i => polyOrdinaryEvaluationWithTerminalLifts A p (E' i)
-        (fun sign α => ((E i).raw sign α).lift)
-        (fun sign ν => ((E i).raw_terminal_lift sign ν).trans (congrFun (ht i) sign)))) :
-    Nonempty (CompatiblePacketEnlargement Atests E Atests' E') := by
-  let hresp : PacketResponse Atests' E' :=
-    polyOrdinaryResponseWithTerminalLifts A p Atests' E'
-      (fun i sign α => ((E i).raw sign α).lift)
-      (fun i sign ν => ((E i).raw_terminal_lift sign ν).trans (congrFun (ht i) sign)) B
-  refine ⟨hresp, ?_, ?_, ?_⟩
-  · intro i sign α hmem
-    clear hmem
-    rcases α with ⟨d, a⟩
-    revert a
-    refine Fin.lastCases ?_ (fun j => ?_) d
-    · intro a
-      exact polyOrdinaryEvaluationWithTerminalLifts_leaf A p (E' i)
-        (fun sign α => ((E i).raw sign α).lift)
-        (fun sign ν => ((E i).raw_terminal_lift sign ν).trans (congrFun (ht i) sign))
-        sign ⟨Fin.last m, a⟩ rfl
-    · intro a
-      rw [(hresp.evaluation i).raw_lift sign j a, (E i).raw_lift sign j a]
-      exact (hl i sign j).symm
-  · intro i sign j hjmem
-    exact ⟨(hj i sign j hjmem).1, (hj i sign j hjmem).2.1⟩
-  · intro i sign j hjmem
-    exact (hj i sign j hjmem).2.2
-
 /-- Working ordinary room for `polyOrdinaryTerminalCore A p`, shrunk inside
 both the legacy working ordinary room and all finite terminal coefficient
 domains of `polyPlanAllUses A p D R`.
@@ -1330,16 +1058,6 @@ theorem polyOrdinaryWorkingRoom_larger_subset_working
     (polyTerminalUsesDomain A p (polyPlanAllUses A p D R))
     (polyTerminalUsesDomain_open A p (polyPlanAllUses A p D R))
     (contains_germ_polyTerminalUsesDomain A p (polyPlanAllUses A p D R))).choose_spec.1
-
-theorem polyOrdinaryWorkingRoom_larger_subset_terminal
-    (A : PacketTuple C s) (p : PacketPolynomial s)
-    (D : PacketData C) (R : PacketRequest m n k b) :
-    (polyOrdinaryWorkingRoom A p D R).larger ⊆
-      polyTerminalUsesDomain A p (polyPlanAllUses A p D R) :=
-  ((polyWorkingOrdinary A D R).bounded_refinement_within
-    (polyTerminalUsesDomain A p (polyPlanAllUses A p D R))
-    (polyTerminalUsesDomain_open A p (polyPlanAllUses A p D R))
-    (contains_germ_polyTerminalUsesDomain A p (polyPlanAllUses A p D R))).choose_spec.2.1
 
 /-- Working request for `polyOrdinaryTerminalCore A p`: identical to
 `(polyPlan A p D R).working` except that its ordinary room is shrunk inside
@@ -1383,16 +1101,6 @@ def polyOrdinaryPlan (A : PacketTuple C s) (p : PacketPolynomial s)
   backgroundTruncation_terms := (polyPlan A p D R).backgroundTruncation_terms
   background_child_use := (polyPlan A p D R).background_child_use
 
-theorem polyOrdinaryPlanRefinesInput (A : PacketTuple C s) (p : PacketPolynomial s)
-    (D : PacketData C) (R : PacketRequest m n k b) (i : Fin s) :
-    ((A.data i).plan R).working.Refines (polyOrdinaryPlan A p D R).working :=
-  (polyPlanRefinesInput A p D R i).trans (polyOrdinaryWorking_refines_polyPlan A p D R)
-
-theorem polyOrdinaryPlanRefinesAmbient (A : PacketTuple C s) (p : PacketPolynomial s)
-    (D : PacketData C) (R : PacketRequest m n k b) :
-    (D.plan R).working.Refines (polyOrdinaryPlan A p D R).working :=
-  (polyPlanRefinesAmbient A p D R).trans (polyOrdinaryWorking_refines_polyPlan A p D R)
-
 /-- Regime witness for `polyOrdinaryTerminalCore A p`, inherited from `polyRegime`.
 Source: 04-calculus.tex:245–313. -/
 def polyOrdinaryRegime (A : PacketTuple C s) (p : PacketPolynomial s)
@@ -1414,34 +1122,6 @@ theorem polyOrdinaryPlan_ordinaryRoom (A : PacketTuple C s) (p : PacketPolynomia
   apply polyOrdinaryRoom A p D R t
   exact (polyOrdinaryWorkingRoom_larger_subset_working A p D R).trans
     (OrdinaryRoom.smaller_subset_larger _) ht
-
-/-- Coherence for `polyOrdinaryTerminalCore A p` and `polyOrdinaryPlan A p D`.
-Source: 04-calculus.tex:223–231,245–313. -/
-theorem polyOrdinaryCoherence (A : PacketTuple C s) (p : PacketPolynomial s)
-    (D : PacketData C) :
-    PacketCoherence (polyOrdinaryTerminalCore A p) (polyCoherenceOrder A p D)
-      (polyOrdinaryPlan A p D) := by
-  refine ⟨fun R R' ι ι' Atests Atests' E E' _ _ => ?_,
-    fun R R' ι ι' Atests Atests' E E' _ _ => ?_⟩
-  refine ⟨⟨[]⟩, ⟨[]⟩, (fun _ h => by cases h), (fun _ h => by cases h),
-    fun i i' z a _ _ _ _ hjet hlift _ _ _ _ r r' => ?_⟩
-  have htag : (a.evaluation (E i)).lift = (a.evaluation (E' i')).lift := hlift
-  have hinput : (Atests.test i).input z = (Atests'.test i').input z := by
-    simp only [PacketTest.input, hjet.1, hjet.2.1]
-  revert r'
-  rw [← htag, ← hinput]
-  intro r'
-  exact RepresentativeAt.same_germ r r'
-  -- The flag atoms: the same argument.
-  refine ⟨⟨[]⟩, ⟨[]⟩, (fun _ h => by cases h), (fun _ h => by cases h),
-    fun i i' z a _ _ _ _ hjet hlift _ _ _ _ r r' => ?_⟩
-  have htag : (a.evaluation (E i)).lift = (a.evaluation (E' i')).lift := hlift
-  have hinput : (Atests.test i).input z = (Atests'.test i').input z := by
-    simp only [PacketTest.input, hjet.1, hjet.2.1]
-  revert r'
-  rw [← htag, ← hinput]
-  intro r'
-  exact RepresentativeAt.same_germ r r'
 
 /-- Central operation for `polyOrdinaryTerminalCore A p`.
 Source: 04-calculus.tex:245–313. -/
@@ -1523,12 +1203,6 @@ def polyControlPlan (A : PacketTuple C s) (p : PacketPolynomial s)
   backgroundTruncation_terms := (polyPlan A p D (withZeros C R)).backgroundTruncation_terms
   background_child_use := (polyPlan A p D (withZeros C R)).background_child_use
 
-theorem polyControlPlan_parent_requested (A : PacketTuple C s) (p : PacketPolynomial s)
-    (D : PacketData C) (R : PacketRequest m n k b) (t : TransitionRequest m)
-    (ht : t ∈ (polyControlPlan A p D R).working.transitions) :
-    (t.sign, ⟨t.band.castSucc, t.prefixValues⟩) ∈ (polyControlPlan A p D R).working.labels :=
-  Finset.mem_union_right _ (List.mem_toFinset.mpr (List.mem_map_of_mem ht))
-
 theorem polyPrepared_controlsLoose (A : PacketTuple C s)
     (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
     (p : PacketPolynomial s) (D : PacketData C) (R : PacketRequest m n k b) :
@@ -1564,24 +1238,6 @@ theorem polyOrdinaryEvaluationMap_raiseSideWeight (A : LooseSourceTuple C s)
       (polyTransitionClosure A.toPacketTuple p (R.raiseSideWeight W)))).request = _
   rw [polyTransitionClosure_raiseSideWeight, polyOrdinarySourceRequest_raiseSideWeight]
   exact commonSourcePreparation_raiseSideWeight A _ W
-
-/-- The size of a polynomial: one more than the norms of its constants,
-counted with multiplicity through sums and products. -/
-def polySize : PacketPolynomial s → ℝ
-  | .constant c => ‖c‖ + 1
-  | .input _ => 1
-  | .add f g => polySize f + polySize g
-  | .mul f g => polySize f * polySize g
-
-/-- The degree of a polynomial expression. -/
-def polyDegree : PacketPolynomial s → ℕ
-  | .constant _ => 0
-  | .input _ => 1
-  | .add f g => max (polyDegree f) (polyDegree g)
-  | .mul f g => polyDegree f + polyDegree g
-
-/-- The longest derivative word of a request. -/
-def polyMaxWordLength (R : PacketRequest m n k b) : ℕ := R.derivatives.sup List.length
 
 /-- The growth constant of polynomial raws whose inputs grow at `C_in`, on a
 region where the current scale is at least `c`. -/
@@ -1654,7 +1310,6 @@ def polyFringeSideNeed {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b :
     (R : PacketRequest m n k b) (K : ℝ) : ℝ :=
   4 * (polySourceChildGrowth A p R K + 1) / polySourceMargin A.toPacketTuple p R
 
-
 /-- The side weight absorbing outer-label growth at the finite positive
 source-exponent margins, together with the side weights the input transports need.
 Source: 04-calculus.tex:288–306; 03-separation.tex:142–147. -/
@@ -1726,66 +1381,4 @@ def polyPreparedPlan (A : PacketTuple C s)
           (h_ref.2.2.2.2.2.2.1 t ht) hmt
           (P_C.backgroundTruncation_terms l sign j t _ hmt) ha) }
 
-theorem polyPreparedPlan_ordinaryRoom (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) (D : PacketData C) (R : PacketRequest m n k b) (t : Space n)
-    (ht : (fun j => (t j : ℂ)) ∈ (polyPreparedPlan A evalMap p D R).working.ordinary.larger) :
-    t ∈ (polyOrdinaryTerminalCore A p).ordinaryDomain := by
-  let M := polyOrdinaryEvaluationMap { A with evaluationMap := evalMap } p
-  let P₀ := polyControlPlan A p D R
-  let P_C := D.plan (polyBaseRequest A evalMap p D R)
-  have h_ref : P₀.working.Refines P_C.working :=
-    (M.refines P₀.working).trans
-      ((polyPrepared_growthExtension_base A evalMap p D R).refines.trans P_C.refines)
-  rcases h_ref with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h_large, _⟩
-  exact polyOrdinaryPlan_ordinaryRoom A p D (withZeros C R) t (h_large (show _ ∈ P_C.working.ordinary.larger from ht))
-
-theorem polyPreparedCoherence (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) (D : PacketData C) :
-    PacketCoherence (polyOrdinaryTerminalCore A p) (polyCoherenceOrder A p D)
-      (polyPreparedPlan A evalMap p D) := by
-  refine ⟨fun R R' ι ι' Atests Atests' E E' _ _ => ?_,
-    fun R R' ι ι' Atests Atests' E E' _ _ => ?_⟩
-  refine ⟨⟨[]⟩, ⟨[]⟩, (fun _ h => by cases h), (fun _ h => by cases h),
-    fun i i' z a _ _ _ _ hjet hlift _ _ _ _ r r' => ?_⟩
-  have htag : (a.evaluation (E i)).lift = (a.evaluation (E' i')).lift := hlift
-  have hinput : (Atests.test i).input z = (Atests'.test i').input z := by
-    simp only [PacketTest.input, hjet.1, hjet.2.1]
-  revert r'
-  rw [← htag, ← hinput]
-  intro r'
-  exact RepresentativeAt.same_germ r r'
-  -- The flag atoms: the same argument.
-  refine ⟨⟨[]⟩, ⟨[]⟩, (fun _ h => by cases h), (fun _ h => by cases h),
-    fun i i' z a _ _ _ _ hjet hlift _ _ _ _ r r' => ?_⟩
-  have htag : (a.evaluation (E i)).lift = (a.evaluation (E' i')).lift := hlift
-  have hinput : (Atests.test i).input z = (Atests'.test i').input z := by
-    simp only [PacketTest.input, hjet.1, hjet.2.1]
-  revert r'
-  rw [← htag, ← hinput]
-  intro r'
-  exact RepresentativeAt.same_germ r r'
-
-#print axioms polyOrdinaryTerminalAtlas
-#print axioms polyOrdinaryTerminalCore
-#print axioms polyOrdinaryTerminalAt
-#print axioms polyOrdinarySourceRequest_refines
-#print axioms polyOrdinaryEvaluationOfPreparedBandSources
-#print axioms polyOrdinaryEvaluationOfSourceTuple
-#print axioms polyOrdinaryEvaluationMap
-#print axioms polyOrdinaryEvaluationWithTerminalLifts
-#print axioms polyOrdinaryResponseWithTerminalLifts
-#print axioms polyOrdinaryCompatibleExtensionOfBounds
-#print axioms polyOrdinaryPlan
-#print axioms polyOrdinaryCoherence
-#print axioms polyOrdinaryCentralOperation
-#print axioms polyControlWorking_controlsSame
-#print axioms listsFixedZeros_polyControlWorking
-#print axioms polyControlPlan
-#print axioms polyPreparedPlan
-#print axioms polyPreparedPlan_ordinaryRoom
-#print axioms polyPreparedCoherence
-
 end Hilbert16.PacketCalculus
-

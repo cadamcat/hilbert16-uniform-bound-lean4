@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveExponentialTaylor
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveRoomExponent
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateTranslationExponent
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleJetUniform
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.AmbientRateTranslation
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Uniform analytic Taylor approximations for dependent rate differences -/
 
 noncomputable section

@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
 import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 /-! # The prepared rules on the reading ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,8 +50,5 @@ theorem PreparedBeforeData.readingRules {A : ControlledPacketTests F b R ι}
     have after : (A.test i).workingAnchor - R.backstep < t := by rwa [← (A.test i).geometry_backstep]
     have ready := P.floor i t (by rw [P.cut]; linarith)
     exact (ready e held).trans_eq (P.rateAgreement i e.1 after.le)
-
-#print axioms ExplicitPath.of_same_before_cut
-#print axioms PreparedBeforeData.readingRules
 
 end Hilbert16.CleanRoom

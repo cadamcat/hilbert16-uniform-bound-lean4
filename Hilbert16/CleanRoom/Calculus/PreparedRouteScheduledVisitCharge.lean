@@ -1,46 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledActiveSquare
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterFlatUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPhysicalRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterReady
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainSteps
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLowerBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestIdentity
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleActive
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleExits
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledVisitRecords
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # Charging the same denominators on the passive chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -122,9 +84,5 @@ theorem answer {μ : FlagExponent I.position.before.m} {M k' N q : ℕ} (a : ℕ
   exact flat
 
 end Terminal.Visit
-
-#print axioms Terminal.Visit.power
-#print axioms Terminal.Visit.paid
-#print axioms Terminal.Visit.answer
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

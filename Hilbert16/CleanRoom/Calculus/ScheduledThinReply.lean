@@ -1,43 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.ReplyKeepsJoins
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledThinShift
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.CleanRoom.Tools.JointLawThinReplies
-import Hilbert16.CleanRoom.Tools.JointLawUniformLeftSlack
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The thin response on a reserved working family
 
 The chosen column pays the threshold for positive depth and for left
@@ -47,7 +12,6 @@ joins, the actual reserve and all the working bounds.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–147,276–277`;
 `04-calculus.tex:34–77,95–127,223–241,663–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan
@@ -163,8 +127,5 @@ theorem thinReply (Q : PacketRequest m n k b)
     change _ ≤ (O.family.test i).workingAnchor
     exact (sub_le_iff_le_add.mp (after i)).trans_eq ((anchorY i).symm.trans
       (congrArg (fun Z => (ControlledPacketTests.test Z i).workingAnchor) family.symm))
-
-#print axioms depthExtension
-#print axioms thinReply
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan

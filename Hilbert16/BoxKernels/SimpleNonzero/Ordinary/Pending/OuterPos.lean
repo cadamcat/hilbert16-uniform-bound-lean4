@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Path
-import Hilbert16.Challenge
 noncomputable section
 
 namespace Hilbert16.BoxKernels

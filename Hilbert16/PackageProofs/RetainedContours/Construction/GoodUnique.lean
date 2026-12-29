@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # Good contours are determined by their margins
 
@@ -71,38 +69,5 @@ theorem good_contour_facts (G : AngularGeometry P) (hd : ∀ sign j, G.determina
   refine ⟨ht, ?_, hphase.1, hphase.2, by rw [hcos]; exact heq⟩
   rw [lt_div_iff₀ hΛ]
   linarith [hphase.2]
-
-/-- Two angular geometries with the determinations of a finite request and the
-same margin on a band have the same good contour on that band sufficiently far
-out. Source: `02-flags.tex:581–634`; `03-separation.tex:106–109`. -/
-theorem good_eventually_eq (H : PathEstimates P D N width start) (hwidth : 4 ≤ width)
-    (G₁ G₂ : AngularGeometry P) (h₁ : ∀ sign j, G₁.determination sign j = D sign j)
-    (h₂ : ∀ sign j, G₂.determination sign j = D sign j) (sign : Bool) (j : Fin m)
-    (hε : G₁.epsilon j = G₂.epsilon j) :
-    ∀ᶠ u in atTop, (G₁.room sign j).good u = (G₂.room sign j).good u := by
-  have e₁ : ∀ᶠ u in atTop, G₁.error.value u < 1 / 2 :=
-    (tendsto_order.1 G₁.error.tends_zero).2 _ (by norm_num)
-  have e₂ : ∀ᶠ u in atTop, G₂.error.value u < 1 / 2 :=
-    (tendsto_order.1 G₂.error.tends_zero).2 _ (by norm_num)
-  have eH : ∀ᶠ u in atTop, H.error.value u < 1 :=
-    (tendsto_order.1 H.error.tends_zero).2 _ (by norm_num)
-  filter_upwards [e₁, e₂, eH, eventually_gt_atTop start, eventually_gt_atTop G₁.commonStart,
-    eventually_gt_atTop G₂.commonStart] with u he₁ he₂ heH hs hs₁ hs₂
-  obtain ⟨a₁, b₁, c₁, d₁, f₁⟩ := good_contour_facts G₁ h₁ sign j hs₁ he₁.le
-  obtain ⟨a₂, b₂, c₂, d₂, f₂⟩ := good_contour_facts G₂ h₂ sign j hs₂ he₂.le
-  have hΛ : 0 < P.rate j u := (H.positive j u hs).2
-  have hw : Real.pi / P.rate j u < width / P.rate j u :=
-    div_lt_div_of_pos_right (by linarith [Real.pi_lt_four]) hΛ
-  have hpos : 0 < width / P.rate j u := div_pos (by linarith) hΛ
-  have hmono := th_strictMonoOn H sign (le_refl j) hs heH
-  have mem₁ : (G₁.room sign j).good u ∈ Ioo (-(width / P.rate j u)) (width / P.rate j u) :=
-    ⟨by linarith, by linarith⟩
-  have mem₂ : (G₂.room sign j).good u ∈ Ioo (-(width / P.rate j u)) (width / P.rate j u) :=
-    ⟨by linarith, by linarith⟩
-  have hth : th (D sign j) sign j u ((G₁.room sign j).good u) =
-      th (D sign j) sign j u ((G₂.room sign j).good u) :=
-    Real.injOn_cos ⟨c₁.le, by linarith [Real.pi_pos]⟩ ⟨c₂.le, by linarith [Real.pi_pos]⟩
-      (by rw [f₁, f₂, hε])
-  exact hmono.injOn mem₁ mem₂ hth
 
 end Hilbert16.PackageProofs.RetainedContours

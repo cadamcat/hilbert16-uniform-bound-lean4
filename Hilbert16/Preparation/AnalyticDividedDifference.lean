@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.DividedDifferenceSeries
-import Hilbert16.Preparation.Statements
 /-!
 # Jointly analytic divided differences
 

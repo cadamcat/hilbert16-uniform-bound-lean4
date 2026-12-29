@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedCutProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalEndpointLimits
 /-! # Enlarging a reciprocal cut while retaining its actual source -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -44,15 +37,5 @@ def MixedDampedPreparedSource.recut (V : MixedDampedPreparedSource C sequence li
   intro x hx
   have h := mixed_damped_reciprocal_cut_profiles C hdamp A hA₀.le hx
   exact ⟨h.1.trans_lt hsmall,h.2.trans_lt hsmall⟩
-
-theorem MixedDampedPreparedSource.recut_source (V : MixedDampedPreparedSource C sequence limit)
-    (hdamp : S.damped = true) (admitted : ∀ n, sequence n ∈ K.domain)
-    (largeL : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (largeW : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop atTop)
-    (ratio : (∃ r : ℝ, 0 ≤ r ∧ Tendsto
-      (fun n => (C.layout (sequence n)).2.1/(C.layout (sequence n)).1) atTop (𝓝 r)) ∨
-      Tendsto (fun n => (C.layout (sequence n)).2.1/(C.layout (sequence n)).1) atTop atTop)
-    (A : ℝ) (hA : V.cut ≤ A) :
-    (V.recut hdamp admitted largeL largeW ratio A hA).source = V.source := rfl
 
 end Hilbert16.RawPackets

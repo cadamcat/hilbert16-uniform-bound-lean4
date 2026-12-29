@@ -1,18 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
 import Hilbert16.MixedLayers.Pending.FastUnitConstants
 /-!
 # The constant coefficient of the linear fiber

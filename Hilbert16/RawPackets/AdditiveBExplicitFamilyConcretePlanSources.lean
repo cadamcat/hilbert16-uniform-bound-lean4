@@ -1,22 +1,8 @@
 import Hilbert16.AdditiveB.CommonRooms
 import Hilbert16.AdditiveB.Residual
 import Hilbert16.AdditiveB.SlowCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBLibrarySize
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Pending.AdditiveBExplicitFamily
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.RawPackets.AdditiveBLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
 /-! # Residual additive library families retaining chart sources
 
 The original explicit room bounds precede every residual specification.
@@ -24,8 +10,6 @@ Each compatible certificate receives a library together with chart sources
 on that same library's selected arrays.
 Source: `06-additive.tex:11–15,410–430,1160–1169`; `10-terminal.tex:76–80`.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -250,23 +234,5 @@ theorem additive_b_library_family_explicit_with_forwardPlanSources :
         _ ≤ κ₄ D * P.ordinaryRadius :=
           mul_le_mul_of_nonneg_left hordinaryLower (le_of_lt hk₄D)
         _ ≤ B.parameterRadius := hBparameter
-
-theorem additive_b_library_family_explicit_with_concretePlanSources :
-    ∃ κ : AdditiveBRoomData → ℝ, (∀ D, 0 < κ D) ∧ ∀ S : AdditiveBSpec,
-      ∃ (T : AdditiveBResidualTransformation S) (A : AdditiveBSlowCoefficientLibrary T)
-        (P : AdditiveBCommonPrimitives A) (B : AdditiveBLibrarySize P),
-        κ (additiveBRoomData S) *
-            (min 1 (S.parameterRadius / S.stateRadius) * min 1 S.profileRadius) ≤ B.amplitude ∧
-        κ (additiveBRoomData S) * min S.parameterRadius S.stateRadius ≤ B.inputRadius ∧
-        κ (additiveBRoomData S) * min S.parameterRadius S.stateRadius ≤ B.parameterRadius ∧
-        ∀ (a : ℕ) (K : ScalarKernel a) (C : AdditiveBCertificate K S), B.Compatible C →
-          ∃ L : RetestablePrimitiveLibrary (.additiveB S C), PrimitiveLibraryConcretePlanSources L := by
-  obtain ⟨κ, hκ, family⟩ := additive_b_library_family_explicit_with_forwardPlanSources
-  refine ⟨κ, hκ, fun S => ?_⟩
-  obtain ⟨T, A, P, B, ha, hi, hp, libs⟩ := family S
-  exact ⟨T, A, P, B, ha, hi, hp, fun a K C hC =>
-    (libs a K C hC).imp fun _ h => h.concretePlans⟩
-
-#print axioms additive_b_library_family_explicit_with_forwardPlanSources
 
 end Hilbert16.RawPackets

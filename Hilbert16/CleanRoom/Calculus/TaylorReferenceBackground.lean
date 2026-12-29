@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 /-! # Taylor backgrounds on the prescribed comparison domain -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -141,8 +138,5 @@ def BandDetermination.ofReferenceTaylor (P : FreePath F) (N : ℕ) {D : Set ℂ}
     free_identity := fun z _ l => complexBackgroundLog_free P b l z
     dependency_identity := fun z _ i dependent => complexBackgroundLog_dependency P b dependent z
   }
-
-#print axioms ControlledBackground.ofReferenceTaylor
-#print axioms BandDetermination.ofReferenceTaylor
 
 end Hilbert16.CleanRoom

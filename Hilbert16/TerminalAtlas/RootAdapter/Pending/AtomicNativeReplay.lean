@@ -1,29 +1,18 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
 import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.AtomicNativeOccurrence
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeOriginReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
 /-! # The replay of the completed original call
 
 The native origin belongs to the literal atomic call. Its replay
 on the common refined chart uses that call's original carried table.
 Source: `04-calculus.tex:95–127,1107–1137`, `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -42,7 +31,5 @@ theorem AtomicCallConcretePlanSource.completeOccurrence_replay (Q : AtomicCallCo
     (forward : PrimitiveLibraryForwardPlanSources (T.call Q.call).primitive.library) :
     NativeRecipeReplay Q.completeOccurrence :=
   NativeDispersalReplay.atOccurrence (nativeDispersalReplay_of_origin Q.origin) _ forward _ Q.completeOccurrence_table
-
-#print axioms AtomicCallConcretePlanSource.completeOccurrence_replay
 
 end Hilbert16.RawPackets

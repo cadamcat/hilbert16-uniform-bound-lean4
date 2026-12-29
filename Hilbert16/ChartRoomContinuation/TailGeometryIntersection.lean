@@ -1,11 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ChartRoomContinuation.TailRoomIntersection
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CutInside
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.RetainedConstants
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CutInside
 /-! # Retaining the angular geometry of an interpolated test on a far tail -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -150,7 +147,5 @@ theorem AngularGeometry.exists_tailIntersection {m k : ℕ} {F : FlagSignature m
   · rw [itsRooms]
     intro sign j z late
     exact BandRoom.tailIntersection_regions _ _ _ _ _ (side sign j) late
-
-#print axioms AngularGeometry.exists_tailIntersection
 
 end Hilbert16.OneRateLayers.PathSupply

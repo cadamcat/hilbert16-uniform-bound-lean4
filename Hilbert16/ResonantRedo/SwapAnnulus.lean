@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ResonantRedo.LinearAnnulusChoice
 import Hilbert16.ResonantRedo.RegularRedo
 import Hilbert16.ResonantRedo.SwapChart
 import Hilbert16.ResonantRedo.SwapFactor
-import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
 import Hilbert16.ScalarSubdivision.AnnulusRoomSubdivision
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # A linear annulus of large amplitude with clock and state exchanged
 
 On a linear zero-time annulus `E = A₀ u F(X)` the state is a new clock and the

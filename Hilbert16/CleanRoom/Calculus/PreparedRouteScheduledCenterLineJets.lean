@@ -1,45 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterSides
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterTarget
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFiberCurve
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFrontLimits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayHeldJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPhysical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Tools.PhysicalCurveDirections
-import Hilbert16.Retest.PrefixSupport
 /-! # The physical line derivatives in the old variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -158,9 +122,5 @@ theorem upper_jets (one : extra = 1) (first : j.val = 0) (align : j.val = a.val)
     L.held_jets j a R.member one first align] with x an hx jets q hq h
   exact curve_component _ _ an (L.held_analytic j a _ hx) _ _ (upper_rows (R := R) L j a
     (by omega) hx) q (pow_pos (Real.exp_pos _) _).le (jets q hq h)
-
-#print axioms upper_smooth
-#print axioms upper_rows
-#print axioms upper_jets
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

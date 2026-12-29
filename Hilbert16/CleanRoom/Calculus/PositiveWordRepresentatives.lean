@@ -1,40 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
 import Hilbert16.CleanRoom.Calculus.PositiveJointWiring
-import Hilbert16.CleanRoom.Calculus.PositiveReadCases
-import Hilbert16.CleanRoom.Calculus.PositiveReadFixed
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WordSymbolDemands
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The representatives of the packets of the words, fixed by the words
 
 A family of the packet whose request contains the preparation along a word of a request `r` carries an evaluation of the
@@ -53,7 +23,6 @@ the word, refines it, and the representatives read by the decay are those of the
 which the response covers (`retainedChain_repsFixedByWords`).
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,95–127,245–313,356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -194,12 +163,5 @@ theorem retainedChain_repsFixedByWords (hm : 0 < m) (C : PacketCore Tag F n b) (
     simp only [PacketTest.input, (same (i q)).2.2.1, (same (i q)).1]
   rw [lifts (i q), hinput] at rep
   exact ⟨rep⟩
-
-#print axioms nonempty_representativeAt_of_cover
-#print axioms exists_wordEvaluation_cover
-#print axioms labelsRequest
-#print axioms wordReadLabels
-#print axioms wordReadLabels_finite
-#print axioms retainedChain_repsFixedByWords
 
 end Hilbert16.CleanRoom.JointGrowth

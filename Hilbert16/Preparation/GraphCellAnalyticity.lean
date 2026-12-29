@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.CellBases
 import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic functions carried by graph cells
 

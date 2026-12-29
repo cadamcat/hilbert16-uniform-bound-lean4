@@ -1,8 +1,5 @@
 import Mathlib.Algebra.Order.Antidiag.Pi
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
 import Hilbert16.MixedLayers.SeparatedRecipe
 /-! # Retained rational coefficients of small damping -/
 

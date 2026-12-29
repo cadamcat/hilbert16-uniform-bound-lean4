@@ -1,47 +1,8 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffineAnswers
-import Hilbert16.CleanRoom.AffineReply
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineShort
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineAnswers
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineFamily
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedLaterOnCoveredRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineFamily
 /-! # Announced precision on a retained affine chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -157,8 +118,5 @@ theorem affine_announcesControls (S : ScheduledPreparedListAnswers V Y G)
       jets taylor (fun e he => later_lift L (W₀ := (S.working a).member e) (advance e he))
     exact ⟨next, affine_laterSelected L S.toPreparedListAnswerData short chosen, newJet, newTaylor,
       affine_repliesAtControls (c := c) (family := family) L S.toPreparedListAnswerData short reply⟩
-
-#print axioms affine_repliesAtControls
-#print axioms affine_announcesControls
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft

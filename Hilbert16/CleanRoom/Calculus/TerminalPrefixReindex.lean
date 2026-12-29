@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TerminalRecouplingClock
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
 import Hilbert16.RootTargets.RootReindex
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
 /-! # Cofinal restriction of a uniform coupled prefix -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -87,39 +75,5 @@ def reindexCoupledControl (Q : CoupledQuantitativeControl G) (index : κ → ι)
       logarithm_approximation := fun i => hlog_approx (index i) }
 
 variable {D : PacketData C}
-
-/-- The exact histories on a cofinal subset still carry the same coupled
-prefix, including the clock values of its far threshold. -/
-theorem exists_uniform_prefix_on_cofinal (P : UniformPrefixFamily D p ell) (exact : P.source.Exact)
-    (index : ℕ → ℕ) (cofinal : Tendsto index atTop atTop)
-    (certified : D.uniform_forward_anchors.certified P.request (P.source.reindexCofinal index cofinal)) :
-    ∃ Q : UniformPrefixFamily D p ell, Q.request = P.request ∧
-      HEq Q.source (P.source.reindexCofinal index cofinal) ∧
-      Q.coupling.control.far.threshold = P.coupling.control.far.threshold ∧
-      Q.coupling.coupled.bounds.threshold = P.coupling.coupled.bounds.threshold := by
-  let S := P.source.reindexCofinal index cofinal
-  let coupled := reindexCoupled P.coupling.coupled index
-  let control := reindexCoupledControl P.coupling.control index
-  have below : ∀ j ∈ P.request.retainedJoins, j < p := by
-    intro j hj
-    have state : (D.pathSupply.state (P.member 0).history).request = P.request := by
-      rw [P.coupling.history 0, P.source.request 0]
-    rw [← state] at hj
-    exact (P.member 0).no_later_joins j hj
-  obtain ⟨onTail, sameCoupled, sameControl⟩ :=
-    exists_uniform_coupling_on_control S (P.source.reindexCofinal_exact index cofinal exact)
-      coupled control below
-  obtain ⟨offset, bound⟩ := P.anchor_offset
-  refine ⟨⟨P.request, S, onTail, P.window, P.clock, ⟨offset, fun q => bound (index q)⟩, certified⟩,
-    rfl, HEq.rfl, ?_, ?_⟩
-  · have threshold {G₁ G₂ : CoupledFamily S.family S.evaluation p ell}
-        (Q₁ : CoupledQuantitativeControl G₁) (Q₂ : CoupledQuantitativeControl G₂)
-        (eq : G₁ = G₂) (same : HEq Q₁ Q₂) : Q₁.far.threshold = Q₂.far.threshold := by
-      cases eq
-      rw [eq_of_heq same]
-    exact threshold onTail.control control sameCoupled sameControl
-  · exact congrArg (fun G => G.bounds.threshold) sameCoupled
-
-#print axioms exists_uniform_prefix_on_cofinal
 
 end Hilbert16.CleanRoom

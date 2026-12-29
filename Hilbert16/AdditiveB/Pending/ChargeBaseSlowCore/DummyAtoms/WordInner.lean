@@ -1,76 +1,7 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralLogCongr
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterEndpointArgs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveA.Pending.StarPrimitive
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomInner
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanMul
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.BoxMono
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.Basic
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.PureLeftState
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterEndpointArgs
+import Hilbert16.AdditiveB.ComparisonDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.WordOuter
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.WordTransfer
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParam
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParamComp
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualAnchorWide
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualCongr
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Inner word fundamental matrix entries as parametric inner families and atoms
 
@@ -202,19 +133,6 @@ theorem passagePrincipalPolygon_mono_q (G : AdditiveLateralGeometry) (upper : Bo
   have hobs : G.obstacle * q₁ ≤ G.obstacle * q₂ :=
     mul_le_mul_of_nonneg_left hq G.obstacle_positive.le
   exact ⟨⟨h1, h2, h3, by linarith only [h4, hobs]⟩, hside⟩
-
-theorem passagePrincipalPolygon_mono_R (G : AdditiveLateralGeometry) (upper : Bool)
-    {q₀ R₁ R₂ : ℝ} (hR : R₁ ≤ R₂) :
-    passagePrincipalPolygon G upper q₀ R₁ ⊆ passagePrincipalPolygon G upper q₀ R₂ := by
-  intro p hp
-  rcases hp with ⟨⟨h1, h2, h3, h4⟩, hside⟩
-  have hf_pos : 0 < G.factor := lt_trans (by norm_num) G.factor_large
-  have hs_pos : 0 < G.slope := lt_trans (by norm_num) G.slope_large
-  have hfR : G.factor * R₁ ≤ G.factor * R₂ := mul_le_mul_of_nonneg_left hR hf_pos.le
-  have hsl : G.slope * (G.factor * R₁ - |p.re|) ≤ G.slope * (G.factor * R₂ - |p.re|) :=
-    mul_le_mul_of_nonneg_left (by linarith only [hfR]) hs_pos.le
-  exact ⟨⟨by linarith only [h1, hfR], by linarith only [h2, hfR],
-    by linarith only [h3, hsl], h4⟩, hside⟩
 
 /-- Power-decay radial quadrature: if `‖E'(t)‖ ≤ M * t ^ (p - 1)` on `[a₀, b₀]` with `0 < a₀ ≤ b₀`
 and `p ≤ -2`, then `‖E b₀ - E a₀‖ ≤ M * a₀ ^ p`. -/
@@ -725,7 +643,6 @@ theorem inner_arc_segment_geometry (G : AdditiveLateralGeometry) (upper : Bool)
   have hball := inner_ball_polygon G upper hq_th h4qR hz_pos hz_2R0 hmarg_z
   have hmem_poly := hball (Metric.mem_ball_self (mul_pos (half_pos G.padding_positive) hz_pos))
   exact ⟨hz_re, hz_lo, hz_hi, ⟨hmem_poly, Or.inl hz_re⟩, hball⟩
-
 
 private lemma clog_div_two_eq {q : ℂ} (hq : q ≠ 0) :
     Complex.log (q / 2) = Complex.log q - Complex.log 2 := by
@@ -2245,7 +2162,6 @@ theorem wordInner_analytic
     have hq_re := (additiveInnerRoom_slit (by linarith only [hθ3]) hp.1).1
     have hq_pos : 0 < ‖p.1‖ := hq_re.trans_le (Complex.re_le_norm p.1)
     linarith only [hq_pos, hp.2.1, hR]
-
 
 /-! ### 3b. Lateral bounds, contour working points, and truncation comparison -/
 

@@ -1,15 +1,6 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
 /-! # Actual representatives of completed raw Taylor coefficients -/
 
 noncomputable section

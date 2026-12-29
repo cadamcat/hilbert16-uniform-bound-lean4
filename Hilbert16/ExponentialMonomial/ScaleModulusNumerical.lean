@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.ExponentialMonomial.ScaleModulus
 /-! # Rate and gap comparisons for the scale modulus -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -31,7 +27,5 @@ theorem scaleModulusThreshold_commonFar (A : ControlledPacketTests F b R ι) :
       exact Or.inr (Or.inr (Or.inl ⟨j, l, ordered, rfl⟩))
     · rw [ite_eq_right ordered] at pair
       cases pair
-
-#print axioms scaleModulusThreshold_commonFar
 
 end Hilbert16.ExponentialMonomial

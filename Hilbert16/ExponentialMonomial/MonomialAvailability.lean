@@ -1,83 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
 import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedNextItems
-import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FactorGrowthOnBand
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.BackgroundLabelRoomRealization
-import Hilbert16.ExponentialMonomial.Pending.BackgroundPositiveRoomJet
-import Hilbert16.ExponentialMonomial.Pending.BackgroundRoomRealization
-import Hilbert16.ExponentialMonomial.Pending.DisplayedChildrenCommonRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedDeepBackgroundChildRequest
-import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorDemandSourceGrowth
-import Hilbert16.ExponentialMonomial.Pending.DisplayedFiniteSourceExpansion
-import Hilbert16.ExponentialMonomial.Pending.DisplayedLeafRoomJets
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Pending.DisplayedNonrootCommonJets
-import Hilbert16.ExponentialMonomial.Pending.DisplayedNormalizationJet
-import Hilbert16.ExponentialMonomial.Pending.DisplayedRawJoinLoss
-import Hilbert16.ExponentialMonomial.Pending.DisplayedRawSourceAssembly
-import Hilbert16.ExponentialMonomial.Pending.DisplayedRawSourceInput
-import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceLossEvent
-import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceMargin
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTerminalTermJets
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound
-import Hilbert16.ExponentialMonomial.Pending.ExpJetFormLength
-import Hilbert16.ExponentialMonomial.Pending.ExpJetFormShape
-import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderTermBound
-import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderWordFormula
-import Hilbert16.ExponentialMonomial.Pending.JetBoundAdd
-import Hilbert16.ExponentialMonomial.Pending.JetBoundConst
-import Hilbert16.ExponentialMonomial.Pending.JetBoundConstMul
-import Hilbert16.ExponentialMonomial.Pending.JetBoundExp
-import Hilbert16.ExponentialMonomial.Pending.JetBoundMul
-import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialPolynomialRemainder
-import Hilbert16.ExponentialMonomial.Pending.TaylorPrefixExpansionRegroup
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueOne
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueSmul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueTruncate
-import Hilbert16.ExponentialMonomial.Pending.TaylorTermValueMul
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.ScaleJetSystemData
+import Hilbert16.ExponentialMonomial.FactorGrowthOnBand
+import Hilbert16.ExponentialMonomial.Pending.DisplayedRawSourceInput
+import Hilbert16.ExponentialMonomial.DisplayedNextItems
+import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorDemandSourceGrowth
+import Hilbert16.ExponentialMonomial.Pending.DisplayedRawJoinLoss
 /-!
 # Output bounds of the displayed monomial from the base bounds
 -/
@@ -101,7 +28,6 @@ variable (F) (C : PacketCore Tag F n b) (γ : Space m)
   (E_base : ∀ i, PacketEvaluation C (A_base.test i))
   (B_base : DifferentiatedPacketBounds A_base E_base)
   (K : ℝ)
-
 
 /-- Growth of the displayed labels of every growth extension `L` from growth of
 the base labels of its source request: the Taylor terms of each label are
@@ -412,48 +338,6 @@ theorem monomialIndependentTests (C : PacketCore Tag F n b) (D : PacketData C)
     (displayedBaseTargets F C D γ scaleCoeff scaleRep R targets)
   exact ⟨displayedIndependentAnchorTestsOfBase F C D γ scaleCoeff scaleRep R targets I_C⟩
 
-/-- Unit-indexed test family wrapping one member of an indexed family. -/
-def displayedUnitFamily {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (q : ι) :
-    ControlledPacketTests F b R Unit where
-  test := fun _ => A.test q
-  ordinary_forward_strip := fun _ => A.ordinary_forward_strip q
-  ordinary_room_width := fun _ => A.ordinary_room_width q
-  anchorFloor := A.anchorFloor
-  anchor_floor := fun _ => A.anchor_floor q
-  startFloor := A.startFloor
-  start_floor := fun _ => A.start_floor q
-  polylogBound := A.polylogBound
-  polylog_bound := fun _ => A.polylog_bound q
-  bufferBound := A.bufferBound
-  buffer_bound := fun _ => A.buffer_bound q
-  free_rules := fun _ => A.free_rules q
-  cap_control := A.cap_control.reindex (fun _ => q) (fun _ => rfl) (fun _ => le_rfl)
-  commonBound := A.commonBound
-  commonBound_positive := A.commonBound_positive
-  smallJets := A.smallJets
-  threshold := A.threshold
-  logarithm_comparisons := A.logarithm_comparisons
-  speed_comparisons := A.speed_comparisons
-  gap_comparisons := A.gap_comparisons
-  speed_gap_comparisons := A.speed_gap_comparisons
-  comparisons_diverge := fun _ => A.comparisons_diverge q
-  ordinary_jet_bound := fun _ => A.ordinary_jet_bound q
-  positive_jet_small := fun L _ => A.positive_jet_small L q
-  backgroundControl := fun _ => A.backgroundControl q
-  background_domain := fun _ => A.background_domain q
-  background_value := fun _ => A.background_value q
-  background_reference := fun _ => A.background_reference q
-  background_bound := fun _ => A.background_bound q
-  geometry_bound := fun _ => A.geometry_bound q
-  geometry_error := A.geometry_error
-  geometry_error_bound := fun _ => A.geometry_error_bound q
-  individual_return := fun W hW hWb _ => A.individual_return W hW hWb q
-  ordinary_derivative_taylor := A.ordinary_derivative_taylor.restrict (fun _ => q)
-    (fun _ => rfl) (fun _ => rfl) (fun _ _ _ => Set.Subset.rfl) le_rfl
-  ordinary_room_growth := let ⟨K, hK⟩ := A.ordinary_room_growth; ⟨K, fun _ => hK q⟩
-  ordinary_room_drift := let ⟨C, hC⟩ := A.ordinary_room_drift; ⟨C, fun _ => hC q⟩
-
 /-- Selected history state for the displayed monomial plan: a base history
 refining the source request, together with the growth of the source labels on
 the base state at the base growth bound and the side weight absorbing it.
@@ -553,31 +437,6 @@ theorem displayedSource_growthExtension_next (C : PacketCore Tag F n b)
   ⟨(displayedNextBaseRequest_refines_right Q _).trans
       (PacketRequest.growthExtension_raiseSideWeight _ _).refines,
     rfl, Finset.subset_union_right, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-/-- A displayed continuation at a held join only reads native words
-already present on its original path. -/
-theorem displayedNextRequest_wordsKept_of_refines {C : PacketCore Tag F n b}
-    {D : PacketData C} {γ : Space m}
-    {scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b}
-    {scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i)}
-    {Q R R' : PacketRequest m n k b}
-    (refines : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    (words : WordsKept (displayedMergeRequest F C γ scaleCoeff scaleRep R Q) R') :
-    WordsKept Q (displayedNextRequest C D γ scaleCoeff scaleRep Q R') := by
-  intro held
-  change Q.derivatives ∪ (displayedSourceRequest F C γ scaleCoeff scaleRep R').derivatives ⊆ Q.derivatives
-  refine Finset.union_subset Finset.Subset.rfl ?_
-  rw [(displayedSourceRequest_controlsSame F C γ scaleCoeff scaleRep R').derivatives]
-  exact (words held).trans refines.2.2.1
-
-theorem displayedNextRequest_wordsKept {C : PacketCore Tag F n b} {D : PacketData C} {γ : Space m}
-    {scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b}
-    {scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i)}
-    (h : DisplayedHistory C D γ scaleCoeff scaleRep) {R' : PacketRequest m n k b}
-    (words : WordsKept h.workingRequest R') :
-    WordsKept (D.availability.state h.baseHistory).request
-      (displayedNextRequest C D γ scaleCoeff scaleRep (D.availability.state h.baseHistory).request R') :=
-  displayedNextRequest_wordsKept_of_refines h.source_refines words
 
 /-- At the actual next native request, the old source pays the output
 extension's held demands. Source: 03-separation.tex:132–147,191–205;

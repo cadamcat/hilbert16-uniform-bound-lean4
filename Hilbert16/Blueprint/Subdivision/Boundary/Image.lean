@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Challenge
 
 /-!
 # `RegularBoundaryArc.image`

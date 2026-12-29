@@ -1,13 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerFamily
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParam
-import Hilbert16.Blueprint.Controls
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
 /-! # Substituting an inner factor into a parametric inner family -/
 
 noncomputable section

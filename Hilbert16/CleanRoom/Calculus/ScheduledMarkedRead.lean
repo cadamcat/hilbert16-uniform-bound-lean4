@@ -1,27 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartCarried
 import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledJointPlans
 import Hilbert16.CleanRoom.Calculus.ScheduledMarkedNativeHistories
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.ScheduledJointPlans
 /-! # Negative-prefix estimates at marked scheduled members
 
 All eight conditions refer to the selected datum and continuation.
@@ -29,8 +13,6 @@ The common plan reads the actual answer of the scheduled list and
 the negative-label calculation follows its recorded word occurrences.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,407–432,494–537`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.Route
 
@@ -72,17 +54,5 @@ def ScheduledMarkedRead {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : 
   PreparedRetainedReplyInputsInReservedClasses D continuation ∧
     MarkedSamples V.mark continuation.rooms continuation.evaluations continuation.ready ∧
     (∀ hm : 0 < m, ScheduledMarkedNativeHistories V D hm)
-
-/-- The selected marked replies give the finite negative-prefix rate,
-with the cutoff floor read on the actual response. -/
-theorem ScheduledMarkedRead.negativeRate {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C K : PacketCore Tag F n b} {V : ServedChart K}
-    {D : PacketData C} {S : RoomComplexPathSupply C D}
-    (marked : ScheduledMarkedRead V D S) (hm : 0 < m) :
-    NegativeRateBelowLastAfterWithSourceLosses D S V.mark := by
-  obtain ⟨_, _, _, _, _, _, _, native⟩ := marked
-  exact negativeRateBelowLastAfter_of_scheduledNativeHistories hm (native hm)
-
-#print axioms ScheduledMarkedRead.negativeRate
 
 end Hilbert16.CleanRoom.Route

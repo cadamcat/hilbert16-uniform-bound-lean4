@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Reevaluating the actual triangular flag relations -/
 
 noncomputable section
@@ -80,9 +78,5 @@ theorem RealBackgroundVariation.unique_scales {m k : ℕ} {F : FlagSignature m k
           ((congrArg Real.exp heq).trans (Real.exp_log (V.positive q background i)))
   funext i
   exact aux (m - i.val) i rfl
-
-#print axioms reevaluatedFlagScale_positive
-#print axioms FlagSequence.backgroundVariation
-#print axioms RealBackgroundVariation.unique_scales
 
 end Hilbert16.Blueprint

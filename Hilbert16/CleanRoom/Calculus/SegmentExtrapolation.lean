@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Analysis.SpecificLimits.Normed
 /-! # An entire function small on a segment is small near it
 
 An entire function bounded on a circle is near its Taylor polynomial inside, with the geometric tail of the Cauchy
@@ -10,7 +7,6 @@ bounds of its coefficients. A polynomial is the interpolation of its values at e
 and the Lagrange basis at a point near the segment has a factorial bound. So an entire function which is very small
 at many points of a short segment, and bounded on a larger circle, is small near the segment. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -428,15 +424,5 @@ theorem norm_le_of_segment_small {f : ℂ → ℂ} (hf : Differentiable ℂ f) {
     nlinarith
   obtain ⟨K, hK⟩ := exists_points H0 (by linarith) κ0 κ1 thick small T0 T1 B0 large
   exact (norm_le_of_segment_pow hf hω bound line hx H0 half K).trans hK
-
-#print axioms prod_erase_abs_sub
-#print axioms sum_inv_factorial_mul
-#print axioms sum_norm_basis_le
-#print axioms norm_cauchyPowerSeries_le_of_bound
-#print axioms hasSum_taylor
-#print axioms norm_sub_taylor_le
-#print axioms norm_le_of_segment
-#print axioms norm_le_of_segment_pow
-#print axioms norm_le_of_segment_small
 
 end Hilbert16.CleanRoom

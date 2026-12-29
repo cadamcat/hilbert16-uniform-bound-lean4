@@ -1,33 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Terminal coefficients of the polynomials on a passive chart
 
 Zero insertion and ordinary pullback preserve the signed formal
 polynomials on the selected operand cores.
 Source: `04-calculus.tex:245–285,1107–1137`, `11-counting.tex:872–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -183,8 +162,5 @@ theorem Terminal.positive_of_old
     change passiveCoefficientPullback base ((old.tree.array sign).coeff μ) = 0
     rw [positive sign μ oldNeg,map_zero]
   · exact passiveSeries_new _ _ kept
-
-#print axioms terminal_of_joint_polynomials
-#print axioms Terminal.positive_of_old
 
 end Hilbert16.CleanRoom.Refinement

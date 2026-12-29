@@ -1,25 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketBounds
+import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
 import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
 import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.TailConst
 import Hilbert16.OwningSymbols.Pending.TailZero
-import Hilbert16.OwningSymbols.ProductTails
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumTails
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-!
 # Finite algebra of packet tails
 
@@ -61,30 +47,6 @@ theorem CoefTail.cast_array {C : PacketCore Tag F n b} {D : PacketData C} {p : F
     (x.cast h).tail.atlas.tree.array = x.tail.atlas.tree.array := by
   subst h; rfl
 
-/-- The sum of two tails under the same prefix is a tail, with the sum of the
-trees. Source: 04-calculus.tex:245–313. -/
-theorem tailAdd_exists {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-    (T₁ : PacketTailCore C D p π g) (T₂ : PacketTailCore C D p π h) :
-    ∃ T : PacketTailCore C D p π (fun sign => liftedAdd (g sign) (h sign)),
-      T.atlas.tree.array = T₁.atlas.tree.array + T₂.atlas.tree.array ∧
-        (T₁.KeepsOrders → T₂.KeepsOrders → T.KeepsOrders) :=
-  tailAdd_of_tools T₁ T₂
-
-/-- The product of tails under the prefixes `π` and `π'` is a tail under
-`π + π'`, with the product of the trees, for nonnegative prefixes (so that a zero
-coordinate of `π + π'` is zero in both). Extra transition depth pays the raw growth
-of the factors. Source: 04-calculus.tex:245–313,407–429. -/
-theorem tailMul_exists {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π π' : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-    (T₁ : PacketTailCore C D p π g) (T₂ : PacketTailCore C D p π' h)
-    (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l)
-    (control : IndependentDerivatives.TailProductControl T₁ T₂) :
-    ∃ T : PacketTailCore C D p (π + π') (fun sign => liftedMul (g sign) (h sign)),
-      T.atlas.tree.array = T₁.atlas.tree.array * T₂.atlas.tree.array ∧
-        (T₁.KeepsOrders → T₂.KeepsOrders → T.KeepsOrders) :=
-  tailMul_of_normalization T₁ T₂ hπ hπ' control
-
 /-- The zero coefficient tail. -/
 def CoefTail.zero (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
     (π : Space p.val) : CoefTail C D p π :=
@@ -93,10 +55,6 @@ def CoefTail.zero (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
 theorem CoefTail.zero_array (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
     (π : Space p.val) : (CoefTail.zero C D p π).tail.atlas.tree.array = 0 :=
   zeroTailCoreOf_array C D p π
-
-theorem CoefTail.zero_value (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
-    (π : Space p.val) (sign : Bool) (r) (x : ComplexSpace (n + k)) :
-    ((CoefTail.zero C D p π).fn sign).value r x = 0 := rfl
 
 /-- A constant coefficient tail. -/
 def CoefTail.const (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)

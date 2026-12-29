@@ -73,6 +73,4 @@ theorem lipschitz_of_bounded_ball {E : Type*} [NormedAddCommGroup E] [NormedSpac
       _ = (4 * M / R) * (R / 2) := by field_simp; ring
       _ ≤ (4 * M / R) * ‖x - y‖ := mul_le_mul_of_nonneg_left hbig (by positivity)
 
-#print axioms lipschitz_of_bounded_ball
-
 end Hilbert16.TerminalAnnuli

@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
 /-! # Holomorphic extension preserving a regular direction on a compact set -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.ComplexExtension

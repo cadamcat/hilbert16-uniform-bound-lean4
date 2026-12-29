@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The eligible saturated start of a prepared history -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -46,21 +32,6 @@ variable {RootTag Tag : Type} {m₀ n₀ k₀ m n k : ℕ} {F₀ : FlagSignature
 
 def anchorMap : PreparedRetestOrigin P A free X → AnchoredPacketMap P A X
   | .ofTest _ test => test.anchorMap
-
-theorem oldFree (origin : PreparedRetestOrigin P A free X) :
-    origin.anchorMap.oldFree = free.toEmbedding := by
-  cases origin
-  rfl
-
-theorem ready (origin : PreparedRetestOrigin P A free X)
-    (later : PacketRequest m n k b → PacketRequest m n k b → Prop) :
-    PreparedRawReady later (fun _ : Fin 1 => X) := by
-  cases origin with
-  | ofTest _ test => exact test.ready later
-
-#print axioms PreparedRetestOrigin.anchorMap
-#print axioms PreparedRetestOrigin.oldFree
-#print axioms PreparedRetestOrigin.ready
 
 end PreparedRetestOrigin
 end Hilbert16.CleanRoom

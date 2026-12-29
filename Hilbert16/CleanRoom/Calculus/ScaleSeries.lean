@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFactory
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.FlagCalculus.ImplicitPolynomialRefinement
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorTensors
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.ImplicitCorrection
-import Hilbert16.Retest.ImplicitFiber
-import Hilbert16.Retest.ImplicitReplay
-import Hilbert16.Retest.PrefixSupport
 /-! # Expansions in one extracted symbol
 
 In a commutative ring with a decreasing filtration by real orders, let `symbol a` have order `a`. A finite sum of
@@ -19,7 +8,6 @@ coefficients, which are the polynomials of the implicit recursion. An element wh
 correction, up to every order, has the coefficients of the finite Taylor collisions.
 Source: `04-calculus.tex:245–277,1018–1062,1086–1093`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -94,8 +82,6 @@ theorem prod_sub_mem {h : ℕ} {f g : Fin h → A} {c B : ℝ} (hf : ∀ t, f t 
 
 /-- The first entry of a one-scale exponent. -/
 abbrev head (g : Retest.FlagExponent 1) : ℝ := (ofLex g).1
-
-theorem head_add (g h : Retest.FlagExponent 1) : head (g + h) = head g + head h := rfl
 
 theorem owningExponent_head' (g : Retest.FlagExponent 1) : owningExponent (head g) = g := owningExponent_head g
 
@@ -586,10 +572,6 @@ theorem substitution_series (S : PositiveImplicitSeeds 1) (d : ℝ → Fin q →
   have all := (Q.order B).add_mem ((Q.order B).add_mem expansion second) third
   convert all using 1
   ring
-
-#print axioms taylorSum_regroup
-#print axioms implicit_series
-#print axioms substitution_series
 
 end ScaleRing
 

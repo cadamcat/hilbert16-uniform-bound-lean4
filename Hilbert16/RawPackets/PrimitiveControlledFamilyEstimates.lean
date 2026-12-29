@@ -1,55 +1,17 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
+import Hilbert16.RawPackets.JointFrameLists
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameRealized
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryPlannedSeeds
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.JointFrameRegisteredData
 import Hilbert16.EliminationCenterPackages.Pending.NativeRetainedResponseStates
 import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketPlanTrace
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ConcreteRawRetagging
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.PlannedCuts
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ChartFrameRawSource
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.FrameCohortResponseInstallation
 import Hilbert16.RawPackets.JointCohortFramePacket
+import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketPlanTrace
 import Hilbert16.RawPackets.JointFrameAdmission
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.JointFrameLists
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
 /-! # Forward family estimates of primitive chart packets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination.PrimitiveSource
@@ -169,7 +131,5 @@ theorem primitiveArrayControlledFamilyEstimates_of_concretePlan
     PrimitiveArrayControlledFamilyEstimates A word array := by
   obtain ⟨_, _, origin, _⟩ := source
   exact primitiveArrayControlledFamilyEstimates_of_origin origin
-
-#print axioms primitiveArrayControlledFamilyEstimates_of_origin
 
 end Hilbert16.LocalElimination.PrimitiveSource

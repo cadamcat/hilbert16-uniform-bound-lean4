@@ -1,23 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
 import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Inputs of the old chart at a real branch over a free path
 
 The input of the old chart at a real branch over a free path is the free input of the composite reference, and it is
 smooth where the real source path of a test is analytic.
 Source: `04-calculus.tex:46–77,663–694,795–855,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -51,7 +43,5 @@ theorem freePathInput_contDiffAt {n₁ p : ℕ} {b₁ : Space n₁} {R₁ : Pack
     have analytic : AnalyticAt ℝ (fun s : ℝ => (Complex.exp (T.path.freeLog s e)).re) t := by
       simpa only [packetRealSourcePath, Fin.append_right] using read
     simpa only [freePathInput, Fin.append_right] using analytic.contDiffAt
-
-#print axioms freePathInput_graph
 
 end Hilbert16.CleanRoom

@@ -1,7 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 /-!
 # Hyperbolic tangents on horizontal strips
 

@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalScalarJets
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockContinuity
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
+import Hilbert16.ScalarSubdivision.PhysicalScalarJets
+import Hilbert16.ScalarSubdivision.DefinableBoxScales
 /-! # Preparation of the actual definable scale of a uniform box -/
 
 noncomputable section
@@ -64,10 +54,5 @@ theorem preparedBoxScale_continuousOn (P : ScalarIdentityPiece A) (B : UniformBo
       {z | Fin.append p (planeCoordinates z) ∈ preparedClockRegion P C} := by
   simpa only [boxScalePreparationData, physicalBoxScale, clockBasePoint_eq,
     Fin.init_snoc, Fin.snoc_last] using preparedClockDatum_continuous P hC hopen Q 0 p
-
-#print axioms physicalBoxScale_definable
-#print axioms physicalBoxScale_positive
-#print axioms physicalBoxScale_le_jetSum
-#print axioms preparedBoxScale_continuousOn
 
 end Hilbert16.ScalarSubdivision

@@ -1,17 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
 import Hilbert16.CleanRoom.Calculus.PatchedDetermination
 import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 /-! # Taylor determinations on the prepared reading ray
 Source: 02-flags.tex:352–364; 04-calculus.tex:46–77,795–812.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,8 +47,5 @@ theorem PreparedBeforeData.taylorDetermination_barrier {A : ControlledPacketTest
     (taylorDetermination P.reference i).barrier l weight power z =
       (taylorDetermination A i).barrier l weight power z := by
   simp only [BandDetermination.barrier, BandDetermination.scale, P.taylorDetermination_logarithm past]
-
-#print axioms PreparedBeforeData.taylorDetermination_logarithm
-#print axioms PreparedBeforeData.taylorDetermination_barrier
 
 end Hilbert16.CleanRoom

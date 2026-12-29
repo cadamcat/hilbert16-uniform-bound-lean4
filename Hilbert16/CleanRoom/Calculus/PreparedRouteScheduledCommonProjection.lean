@@ -1,39 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCoordinates
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonPull
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitialInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveInputs
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledProjectedWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWeights
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSelection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthProjection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonScales
 /-! # Copying a promotion at the corresponding earlier equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -113,7 +82,5 @@ theorem projection (prior : ScheduledRebasedStart R.extension R.result)
   exact ⟨⟨scheduledCast U.scales, scheduledCast U.size, scheduledCast U.count, send, agree⟩,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, rfl, rfl⟩
 
-
-#print axioms projection
 
 end Hilbert16.CleanRoom.Route.ScheduledSameChart

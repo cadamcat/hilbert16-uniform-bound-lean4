@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
 import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
 /-! # Full evaluations of covered chart-frame tests -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers
@@ -273,24 +256,5 @@ theorem chartFramePacket_evaluation (Q : ChartFramePacket A word E V)
   · intro l sign α word' z hz
     obtain ⟨r, jet⟩ := (backgroundRaw l sign α).sample_representative hz
     exact (jet word').trans (backgroundJet l sign α word' z r)
-
-/-- The covered evaluation construction specializes to an all-free flag.
-Source: 04-calculus.tex:90–173,223–241,704–713. -/
-theorem chartFramePacket_allFree_evaluation (Q : ChartFramePacket A word E V)
-    {W : PacketRequest m n k b} (t : PacketTest F n b W)
-    (rules : FollowsFreeRules t.path) (allfree : ∀ j, j ∈ Set.range F.freeNode)
-    (rooms : ChartTestRooms E t)
-    (range : ∀ sign j z, z ∈ (t.geometry.room sign j).domain → t.ordinary.value z ∈ E.domain)
-    (hlog : ∀ sign j z, z ∈ (t.geometry.room sign j).domain → ChartLogRegion t.path j z)
-    (H : RateThreshold m) (hcov : ChartRawCovered Q.core.toPacketAtlas t H)
-    (hready : ∀ sign j z, z ∈ (t.geometry.room sign j).domain → H.Ready t.path z.re) :
-    ∃ Ev : PacketEvaluation Q.core t,
-      Ev.domain = (fun sign α => {z | z ∈ chartRawDomain t sign α ∧
-        Nonempty (RepresentativeAt (Q.core.raw sign α) (chartDepthLift t.path α.1) (t.input z))}) ∧
-      Ev.backgroundRawDomain = (fun _ _ _ => chartFramePreimage t E.domain) ∧
-      Ev.terminalLift = (fun _ => some t.path) ∧
-      Ev.lift = (fun _ j => flagBandLift t.path j) ∧
-      ChartFrameBackgroundEvaluation E Q.regular Ev := by
-  exact chartFramePacket_evaluation Q t rules rooms range hlog H hcov hready
 
 end Hilbert16.InversePackets.DatumEstimates

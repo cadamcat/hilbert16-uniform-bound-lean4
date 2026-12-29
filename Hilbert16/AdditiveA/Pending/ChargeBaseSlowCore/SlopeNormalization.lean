@@ -1,32 +1,5 @@
-import Hilbert16.AdditiveA.ChargeBaseDefs
-import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageExistence
-import Hilbert16.AdditiveA.PassageRoom
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Split
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.LateralFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
 /-! # The normalization of the slope primitive at the anchor -/
 
 noncomputable section

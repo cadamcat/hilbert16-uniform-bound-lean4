@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalBranchRemainders
 import Hilbert16.ScalarSubdivision.OuterMonomialMargins
-import Hilbert16.ScalarSubdivision.OuterTaylorFields
-import Hilbert16.ScalarSubdivision.OuterTaylorJets
 /-! # Outer monomial fields of full actual critical branches -/
 
 noncomputable section
@@ -57,28 +48,6 @@ theorem exists_outer_monomial_field (C : RegularCriticalBranch P B n θ)
     have hM := C.remainderConstant_positive
     exact hb.trans_lt (by nlinarith)
 
-/-- A monomial identity for the translated extension is an identity of
-the actual moving-center scalar chart. Source: 09-subdivision.tex:407–419. -/
-theorem monomial_field_actual (C : RegularCriticalBranch P B n θ)
-    {q : Space (a + 1)} {E : ℂ → ℂ}
-    (hfield : ∀ z, z ≠ 0 → C.translatedExtension q z =
-      (C.coefficient (n + 1) q : ℂ) * z ^ (n + 1) * (1 + E z))
-    {x : Space (a + 2)} (hx : x ∈ P.region) (hqx : clockBasePoint P x = q)
-    (hr : (C.positiveCenterPiece.coordinate x).2 ≠ 0) :
-    C.positiveCenterPiece.scalar (fun j => x (Fin.castAdd 2 j))
-        (C.positiveCenterPiece.coordinate x) =
-      C.coefficient (n + 1) q * (C.positiveCenterPiece.coordinate x).2 ^ (n + 1) *
-        (1 + (E (C.positiveCenterPiece.coordinate x).2).re) := by
-  have hactual := C.translatedExtension_actual hx
-  rw [hqx, hfield _ (by exact_mod_cast hr)] at hactual
-  have hre := congrArg Complex.re hactual
-  simpa only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-    ← Complex.ofReal_pow, mul_zero, zero_mul, sub_zero, Complex.add_re,
-    Complex.one_re, Complex.add_im, Complex.one_im, zero_add] using hre.symm
-
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_outer_monomial_field
-#print axioms RegularCriticalBranch.monomial_field_actual
 
 end Hilbert16.ScalarSubdivision

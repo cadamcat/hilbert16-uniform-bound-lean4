@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarRay
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.FarRay
+import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
 /-! # The real free ray of an earlier prepared trial
 Source: `02-flags.tex:288–322,502–508`; `04-calculus.tex:34–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -65,23 +51,6 @@ private theorem freeRay_before_workingCut_using (D : PacketCore Tag F n b)
   rw [← equal]
   exact region (ray s (before.trans late))
 
-theorem freeRay_before_workingCut_of_prepared (D : PacketCore Tag F n b)
-    (A : ControlledPacketTests F b₁ R₁ ι) (B : ControlledPacketTests F b₂ R₂ ι)
-    {S : FlagSequence F} (sat : Saturated S) (shape : LeftSlack.BlockShape F)
-    {step level : ℝ} (nonneg : 0 ≤ step) (level0 : 0 ≤ level) (short : step < R₂.backstep)
-    (region : farFree F level ⊆ D.freeDomain)
-    (room : ∀ i, (B.test i).geometry.commonStart + step + LeftSlack.margin R₂ step <
-      (A.test i).workingAnchor - R₁.backstep)
-    (floor : FloorAfterStarts B) (tuned : ∀ i, TunedFreeRules (B.test i).path)
-    (free : ∀ i, (B.test i).path.freeLog = (A.test i).path.freeLog)
-    (same : ∀ i (e : RateExpression m), RateGapExpression e →
-      EqOn (e.eval (B.test i).path) (e.eval (A.test i).path) (Ici ((A.test i).workingAnchor - R₁.backstep))) :
-    ∃ gate : RateThreshold m, CommonFar A gate ∧ ∀ i t,
-      (A.test i).workingAnchor - R₁.backstep ≤ t → gate.Ready (A.test i).path t →
-      FreeRay D (A.test i).path (t - step)
-  := freeRay_before_workingCut_using D A B sat nonneg level0 short region room
-    (ready_before_workingCut_of_prepared A B shape nonneg short room floor same) tuned free
-
 /-- The selected explicit family's free rays begin before its reading
 columns, at the same fixed lead. -/
 theorem freeRay_before_workingCut_of_explicit (D : PacketCore Tag F n b)
@@ -100,8 +69,5 @@ theorem freeRay_before_workingCut_of_explicit (D : PacketCore Tag F n b)
       FreeRay D (A.test i).path (t - step)
   := freeRay_before_workingCut_using D A B sat nonneg level0 short region room
     (ready_before_workingCut_of_explicit A B shape nonneg short room explicit same) (fun i => (explicit i).tuned) free
-
-#print axioms freeRay_before_workingCut_of_prepared
-#print axioms freeRay_before_workingCut_of_explicit
 
 end Hilbert16.CleanRoom

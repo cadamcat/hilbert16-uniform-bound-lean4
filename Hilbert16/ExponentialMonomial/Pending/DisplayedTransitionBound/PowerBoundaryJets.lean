@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PowerBoundaryAlgebra
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorGrowth
-import Hilbert16.PacketCalculus.ExponentialTranslation
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PowerBoundaryAlgebra
 /-! # Propagation of finitely many power cutoff errors -/
 
 noncomputable section

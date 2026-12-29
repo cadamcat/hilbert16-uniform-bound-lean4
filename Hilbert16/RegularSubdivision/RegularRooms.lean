@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.RealRootMargins
-import Hilbert16.ScalarSubdivision.StateArgumentBalls
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 import Hilbert16.ScalarSubdivision.StateRootRooms
-import Hilbert16.ScalarSubdivision.StateRootSelection
-import Hilbert16.ScalarSubdivision.StateScalarFactors
-import Hilbert16.ScalarSubdivision.StateTerminalRooms
 import Hilbert16.ScalarSubdivision.TerminalRoomSubdivision
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
 /-! # Argument rooms with a state room for the simple root
 
 A regular baseline root fixes a state interval on which the state

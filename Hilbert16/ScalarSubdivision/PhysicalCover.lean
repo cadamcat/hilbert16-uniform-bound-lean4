@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.FiberFrontiers
 import Hilbert16.ScalarSubdivision.PhysicalCharts
+import Hilbert16.ScalarSubdivision.FiberFrontiers
 /-! # The scalar cover before pole normalization -/
 
 noncomputable section
@@ -46,7 +37,5 @@ def physicalCover {d a : ℕ} (A : PolynomialFieldFamily d a) : ScalarCover A wh
       fin_cases j
       · exact Or.inl hj
       · exact Or.inr hj
-
-#print axioms physicalCover
 
 end Hilbert16.ScalarSubdivision

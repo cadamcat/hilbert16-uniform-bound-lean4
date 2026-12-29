@@ -1,10 +1,8 @@
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.BigOperators.Fin
 import Hilbert16.Preparation.ComplexWeierstrassDivision
-import Hilbert16.Preparation.LocalComplexification
-import Hilbert16.Preparation.RealSlice
 import Hilbert16.Preparation.RegularComplexification
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.RealSlice
 /-!
 # Real analytic Weierstrass division
 

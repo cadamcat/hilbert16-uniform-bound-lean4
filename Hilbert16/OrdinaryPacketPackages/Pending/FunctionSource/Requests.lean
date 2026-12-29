@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePrepareShape
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRequestFacts
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePrepareShape
 /-! # Preparing finite ordinary function requests inside a fixed compact room -/
 
 noncomputable section
@@ -52,15 +42,6 @@ theorem Input.closedBall_subset (A : Input n b) :
 by the fixed argument ball. -/
 def Input.prepare (A : Input n b) (R : PacketRequest m n k b) : PacketRequest m n k b :=
   requestWithRoom (coordinateSource R) (ballRoom R.ordinary A.radius A.radius_pos)
-
-/-- Cutting the ordinary room into the argument ball keeps the paid coordinate items. -/
-theorem Input.prepare_heldItemsCovered (A : Input n b) {R Q : PacketRequest m n k b}
-    (kept : HeldItemsCovered R Q) : HeldItemsCovered (A.prepare R) (A.prepare Q) := by
-  obtain ⟨labels, uses, normalizations, transitions, earlierTransitions⟩ :=
-    coordinateSource_heldItemsCovered kept
-  exact ⟨labels, uses, normalizations, transitions, earlierTransitions⟩
-
-#print axioms Input.prepare_heldItemsCovered
 
 theorem Input.refines (A : Input n b) (R : PacketRequest m n k b) :
     R.Refines (A.prepare R) := by

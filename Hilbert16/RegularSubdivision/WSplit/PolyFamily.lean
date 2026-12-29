@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 /-! # Polynomial families with definable coefficients
 
 The pole split uses a numerator and a denominator only through their fibers:

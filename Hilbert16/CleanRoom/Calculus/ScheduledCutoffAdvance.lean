@@ -1,46 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredDonorUpgrade
-import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularWorkingPrefixState
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
 import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeOnTail
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.SubtreePrelim
 /-! # The next prefix and the earlier-child donor on a retained contour
 
 The finite choices precede the numerical contours. Each estimate
@@ -49,7 +8,6 @@ certified histories of the same calculation.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -233,8 +191,5 @@ theorem exists_nestedCutoffDonor_of_scheduledContinuation
   · obtain ⟨history, level, weightRead, powerRead⟩ := read i
     refine ⟨history, by rw [level]; exact Nat.lt_succ_self p.val, weightRead.trans ((numeric (i + M)).2.1), ?_⟩
     rw [powerRead, (numeric (i + M)).1]
-
-#print axioms exists_nestedCutoffAdvance_of_scheduledContinuation
-#print axioms exists_nestedCutoffDonor_of_scheduledContinuation
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRetainedSourceFloor
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedOriginFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.SymbolSourceOrigins
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
+import Hilbert16.CleanRoom.Calculus.AngularSourceReserve
 /-! # Exact retained symbol sources at the available reserve
 
 The supported symbol source uses the reserve of the original estimate
@@ -19,7 +9,6 @@ for its multiplication loss. Source: 03-separation.tex:174–205;
 04-calculus.tex:407–429,513–527.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,7 +56,5 @@ theorem retainedOrigins_reserve_factors {S : PacketRequest m n k b}
       exact mul_le_mul_of_nonneg_right h_res s.term.precision_positive.le
     · rw [hs_costLower]
       exact mul_le_of_le_one_left s.term.costLower_positive.le B.joinReserve_lt_one.le
-
-#print axioms retainedOrigins_reserve_factors
 
 end Hilbert16.CleanRoom

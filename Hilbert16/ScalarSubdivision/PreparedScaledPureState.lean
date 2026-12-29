@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
 import Hilbert16.ScalarSubdivision.PreparedScaledContactInput
 import Hilbert16.ScalarSubdivision.PreparedScaledMonomialBounds
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalIdentity
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
 /-! # Compact paired pure-time coefficient and state data -/
 
 noncomputable section
@@ -97,9 +81,5 @@ theorem preparedScaledPureState_unit_domain {C : Set (Space (a + 1))}
   refine ⟨Y v, hlim hv, ?_⟩
   funext k
   simp only [Y, complexify, preparedRationalUnitArguments, Fin.append_left]
-
-#print axioms preparedScaledPureState_input
-#print axioms preparedScaledPureState_isCompact
-#print axioms preparedScaledPureState_unit_domain
 
 end Hilbert16.ScalarSubdivision

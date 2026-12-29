@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # Retaining a sample in a root room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -228,76 +222,5 @@ theorem _root_.Hilbert16.Blueprint.AngularGeometry.exists_rootTailGeometry_towar
     change (rooms sign firstBand).lower z.re < signedHeight sign z at lower
     simp only [rooms, ite_eq_left rfl, root, rootRoomWithTailLower, tailLower_eq_after _ _ late] at lower
     exact ⟨⟨after, (le_max_right _ _).trans_lt lower, below.trans_lt upper⟩, below⟩
-
-/-- The two root rooms can be restricted past a prescribed column
-so that their tails below the retained sides lie in the narrowed response. The
-restriction keeps the real ray, the original contours, all higher rooms, and all room points up
-through the prescribed column. Source: `03-separation.tex:91–118,276–277`,
-`04-calculus.tex:46–77,108–122`. -/
-theorem FlagPacketResponse.exists_rootTailGeometry_all
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {ι : Type} {A : ControlledPacketTests F b R ι}
-    {seed : ∀ i, PacketFlagEvaluation C (A.test i)} (O : FlagPacketResponse A seed)
-    (i : ι) (sampleColumn : ℝ) :
-    let G := (A.test i).geometry
-    ∃ G' : AngularGeometry (A.test i).path, ∃ U : ℝ,
-      G'.commonStart = G.commonStart ∧ G'.determination = G.determination ∧
-      G'.sideWeight = G.sideWeight ∧ G'.sidePower = G.sidePower ∧ G'.epsilon = G.epsilon ∧
-      G'.constant = G.constant ∧ G'.error = G.error ∧ G'.jetOrder = G.jetOrder ∧
-      G'.polylogPower = G.polylogPower ∧ G'.bufferPower = G.bufferPower ∧
-      sampleColumn ≤ U ∧
-      (∀ sign j, (G'.room sign j).good = (G.room sign j).good ∧
-        (G'.room sign j).side = (G.room sign j).side ∧
-        (G'.room sign j).collarWidth = (G.room sign j).collarWidth ∧
-        (G'.room sign j).sideWidth = (G.room sign j).sideWidth ∧
-        (G'.room sign j).upper = (G.room sign j).upper ∧
-        (∀ u, (G.room sign j).lower u ≤ (G'.room sign j).lower u) ∧
-        (G'.room sign j).domain ⊆ (G.room sign j).domain) ∧
-      (∀ sign j z, z.re ≤ U → z ∈ (G.room sign j).domain → z ∈ (G'.room sign j).domain) ∧
-      (∀ sign (j : Fin m), 0 < j.val → G'.room sign j = G.room sign j) ∧
-      ∀ sign z, U + 1 ≤ z.re → z ∈ (G'.room sign C.firstBand).belowSide →
-        z ∈ ((O.family.test i).geometry.room sign C.firstBand).belowSide := by
-  exact (A.test i).geometry.exists_rootTailGeometry_towards (O.family.test i).geometry
-    C.firstBand C.firstBand_zero sampleColumn (O.family.test i).geometry.commonStart le_rfl
-    (fun sign u hu old => (O.contours i sign C.firstBand u
-      (((O.family.test i).geometry.common_start sign C.firstBand).symm ▸ hu) old).2)
-
-/-- For one scale, the two root rooms can be restricted past a prescribed column
-so that their tails below the retained sides lie in the narrowed response. The
-restriction keeps the real ray, the original contours and all room points up
-through the prescribed column. Source: `03-separation.tex:91–118,276–277`,
-`04-calculus.tex:46–77,108–122`. -/
-theorem FlagPacketResponse.exists_rootTailGeometry
-    {Tag : Type} {n k : ℕ} {F : FlagSignature 1 k} {b : Space n}
-    {C : PacketCore Tag F n b} {R : PacketRequest 1 n k b}
-    {ι : Type} {A : ControlledPacketTests F b R ι}
-    {seed : ∀ i, PacketFlagEvaluation C (A.test i)} (O : FlagPacketResponse A seed)
-    (i : ι) (sampleColumn : ℝ) :
-    let G := (A.test i).geometry
-    ∃ G' : AngularGeometry (A.test i).path, ∃ U : ℝ,
-      G'.commonStart = G.commonStart ∧ G'.determination = G.determination ∧
-      G'.sideWeight = G.sideWeight ∧ G'.sidePower = G.sidePower ∧ G'.epsilon = G.epsilon ∧
-      G'.constant = G.constant ∧ G'.error = G.error ∧ G'.jetOrder = G.jetOrder ∧
-      G'.polylogPower = G.polylogPower ∧ G'.bufferPower = G.bufferPower ∧
-      sampleColumn ≤ U ∧
-      (∀ sign j, (G'.room sign j).good = (G.room sign j).good ∧
-        (G'.room sign j).side = (G.room sign j).side ∧
-        (G'.room sign j).collarWidth = (G.room sign j).collarWidth ∧
-        (G'.room sign j).sideWidth = (G.room sign j).sideWidth ∧
-        (G'.room sign j).upper = (G.room sign j).upper ∧
-        (∀ u, (G.room sign j).lower u ≤ (G'.room sign j).lower u) ∧
-        (G'.room sign j).domain ⊆ (G.room sign j).domain) ∧
-      (∀ sign j z, z.re ≤ U → z ∈ (G.room sign j).domain → z ∈ (G'.room sign j).domain) ∧
-      ∀ sign z, U + 1 ≤ z.re → z ∈ (G'.room sign C.firstBand).belowSide →
-        z ∈ ((O.family.test i).geometry.room sign C.firstBand).belowSide := by
-  obtain ⟨G, U, start, det, weight, power, angles, constant, error, order, logPower, buffer,
-    sample, rooms, early, _, tail⟩ := FlagPacketResponse.exists_rootTailGeometry_all O i sampleColumn
-  exact ⟨G, U, start, det, weight, power, angles, constant, error, order, logPower, buffer,
-    sample, rooms, early, tail⟩
-
-#print axioms AngularGeometry.exists_rootTailGeometry_towards
-#print axioms FlagPacketResponse.exists_rootTailGeometry_all
-#print axioms FlagPacketResponse.exists_rootTailGeometry
 
 end Hilbert16.OneRateLayers

@@ -1,50 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Pending.MixedLeafBridge
-import Hilbert16.MixedLayers.Pending.MixedSepRooms
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.Base
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ClockUnits
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.DetuningUnits
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ExponentialMonomial
-import Hilbert16.MixedLayers.Pending.SeparatedFlagFactsAnalyticOnNhdMixedSepFactor
-import Hilbert16.MixedLayers.Pending.SeparatedFlagFactsMixedSepExponentPositive
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
 import Hilbert16.MixedLayers.SeparatedFlag
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ExponentialMonomial
+import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.DetuningUnits
 noncomputable section
 
 namespace Hilbert16.MixedLayers.SeparatedFieldsLeaf
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.OneRateLayers
 open scoped Topology
-
 
 private abbrev small_of_open := @(existing% Hilbert16.MixedLayers.mlb_smallAnalytic_of_open from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
 private abbrev prod_nhd := @(existing% Hilbert16.MixedLayers.mlb_prod_nhd from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
@@ -76,9 +39,6 @@ abbrev leafPresentation (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν 
   value := mixedSepChargeValue X.baseData
     (MixedComplexRecipe.jet C word (mixedSeparatedComplexRecipe S c₀)) c₀ ν (X.baseRooms.size ν) (X.baseRooms.enc ν)
   analytic := X.baseRooms.analytic ν hν
-
-theorem leafPresentation_eq (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν : 0 ≤ ν) :
-    leafPresentation X ν hν = X.baseRooms.presentation ν hν := rfl
 
 abbrev clockUnitL {E : FlagChartExtension D} (Y : MixedChartData A E) (Q : ℕ)
     (y : (Fin (Q + 2 * m + 2) → ℂ) × ComplexSpace n) : ℂ :=

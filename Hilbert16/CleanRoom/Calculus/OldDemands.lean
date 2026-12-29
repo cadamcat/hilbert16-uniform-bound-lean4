@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetExpansion
-import Hilbert16.CleanRoom.Calculus.SolvedNode
 import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.PrefixSupport
 /-! # The estimates of the old raw functions pay the demands
 
 At a point of a test the jets of an evaluated old raw function are the jets of the reading with all representatives of
@@ -27,7 +12,6 @@ one differs from the one with the children below the budget by finitely many ter
 paid by the raw functions of the next depth.
 Source: `03-separation.tex:115–147,174–205`; `04-calculus.tex:95–127,280–306,356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -96,38 +80,6 @@ section Evaluated
 
 variable {Tag : Type} {m k N : ℕ} {F : FlagSignature m k} {b : Space N} {σ : Type} {At : σ → PacketAtlas Tag F N b}
   {sign : Bool} {p : Fin (m + 1)} {s : σ} {α : Space p.val} {D : Set ℂ} {input : ℂ → ComplexSpace (N + k)}
-
-/-- The jets of an evaluated raw function are those of the reading. Source: `04-calculus.tex:95–109`. -/
-theorem reading_jet (e : LiftedEvaluation ((At s).raw sign ⟨p, α⟩) D input) {z : ℂ} (hz : z ∈ D)
-    (w : List (ComplexDerivativeSlot (N + k))) :
-    SmoothAt (Reading.value s α (.full (At := At) (sign := sign) e.lift)) (input z) ∧
-      complexIndependentJet w (Reading.value s α (.full (At := At) (sign := sign) e.lift)) (input z) = e.jet w z := by
-  obtain ⟨W, r, _, zW, tag, read⟩ := e.locally_represented z hz
-  obtain ⟨dom, jet⟩ := read z ⟨zW, hz⟩
-  have near := Reading.value_full (At := At) (sign := sign) (s := s) (α := α) ⟨r, dom, tag⟩
-  exact ⟨Reading.value_smooth (Reading.mem_full (At := At) ⟨r, dom, tag⟩), ((jet_germ w near).eq_of_nhds).trans (jet w).symm⟩
-
-/-- An estimate of an evaluated raw function is one of the reading. -/
-theorem reading_small (e : LiftedEvaluation ((At s).raw sign ⟨p, α⟩) D input) {z : ℂ} (hz : z ∈ D)
-    {w : List (ComplexDerivativeSlot (N + k))} {M scale : ℝ} (bound : ‖e.jet w z‖ ≤ Real.exp (-M * scale)) :
-    Small (Reading.value s α (.full (At := At) (sign := sign) e.lift)) (input z) w M scale :=
-  ⟨(reading_jet e hz w).1, by rw [(reading_jet e hz w).2]; exact bound⟩
-
-/-- An estimate of a defect in one independent coordinate is one of the anti-Cauchy–Riemann derivative of the reading.
-Source: `03-separation.tex:174–205`; `04-calculus.tex:101–127`. -/
-theorem reading_anti (e : LiftedEvaluation ((At s).raw sign ⟨p, α⟩) D input) {z : ℂ} (hz : z ∈ D) (c : Fin (N + k))
-    {w : List (ComplexDerivativeSlot (N + k))} {M scale : ℝ}
-    (bound : ‖liftedDefect e w (.independent c) z‖ ≤ Real.exp (-M * scale)) :
-    Small (wirtBar c (Reading.value s α (.full (At := At) (sign := sign) e.lift))) (input z) w M scale := by
-  have smooth := (reading_jet e hz w).1
-  refine ⟨smooth.wirtBar c, ?_⟩
-  rw [jet_wirtBar smooth w c, (reading_jet e hz _).2, (reading_jet e hz _).2]
-  change ‖Complex.I / 2 * liftedDefect e w (.independent c) z‖ ≤ _
-  have half : ‖Complex.I / 2‖ = 1 / 2 := by
-    rw [norm_div, Complex.norm_I]
-    norm_num
-  rw [norm_mul, half]
-  linarith [norm_nonneg (liftedDefect e w (.independent c) z)]
 
 end Evaluated
 
@@ -267,9 +219,5 @@ theorem truncation_demands {gain : ℝ} (c : ℝ) (gain0 : 0 < gain) {s : Source
     Reading.value s (prefixOf j.castSucc ν) z.here x - ∑ a ∈ kids symbols A clean sign j s ν B, term a z x
   rw [split]
   ring
-
-#print axioms reading_small
-#print axioms reading_anti
-#print axioms truncation_demands
 
 end Hilbert16.CleanRoom.Series

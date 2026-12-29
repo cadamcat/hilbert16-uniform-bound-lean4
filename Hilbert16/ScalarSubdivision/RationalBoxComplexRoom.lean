@@ -1,15 +1,6 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
 import Hilbert16.ScalarSubdivision.RawRationalBoxJets
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
+import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 /-! # Equality of actual rational and box fields on complex state rooms -/
 
 noncomputable section
@@ -68,8 +59,5 @@ theorem RationalDiskData.box_extension_eq_on_complex_room (D : RationalDiskData 
   · simpa only [iteratedDeriv_zero, Complex.ofReal_im] using
       UniformBoxForm.jet_im_zero_onClockDomain B hv 0
         (hs.trans_le (by linarith [min_le_right ρ B.radius]))
-
-#print axioms holomorphic_eq_on_real_diameter
-#print axioms RationalDiskData.box_extension_eq_on_complex_room
 
 end Hilbert16.ScalarSubdivision

@@ -1,44 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularWorkingPrefixState
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
 import Hilbert16.CleanRoom.Calculus.ScheduledChildContour
-import Hilbert16.CleanRoom.Calculus.ScheduledCutoffAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingEarlierNumbers
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Read the finite prefix using the selected scalar replies
 
 The finite choices precede the numerical contours. Each estimate
@@ -47,7 +7,6 @@ certified histories of the same calculation.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -264,9 +223,5 @@ theorem exists_workingPrefix_of_scheduledData
     obtain ⟨N, Q, prepared, reached⟩ := enter S certified tracked controls rates
     obtain ⟨M, Q', settled, moved⟩ := advance Q prepared
     exact ⟨M + N, Q', settled, reached.trans moved⟩
-
-#print axioms exists_workingRoot_of_scheduledSelection
-#print axioms exists_workingAdvance_of_scheduledSelections
-#print axioms exists_workingPrefix_of_scheduledData
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

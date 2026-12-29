@@ -1,9 +1,4 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.CharPathDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # A characteristic path from an inner endpoint to the zero-data vertex of the fiber change -/
 
 noncomputable section
@@ -37,23 +32,11 @@ private lemma charPathLength_three (P : Fin 5 → ℂ) (s : ℝ) :
   rw [Fin.sum_univ_four]
   norm_num
 
-private lemma re_ofReal_add_mul_I (x y : ℝ) :
-    ((x : ℂ) + (y : ℂ) * Complex.I).re = x := by
-  simp
-
-private lemma im_ofReal_add_mul_I (x y : ℝ) :
-    ((x : ℂ) + (y : ℂ) * Complex.I).im = y := by
-  simp
-
 private lemma norm_le_abs_re_add_abs_im (z : ℂ) : ‖z‖ ≤ |z.re| + |z.im| := by
   have hz : z = (z.re : ℂ) + (z.im : ℂ) * Complex.I := (Complex.re_add_im z).symm
   nth_rw 1 [hz]
   refine (norm_add_le _ _).trans ?_
   simp only [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_I, mul_one, le_rfl]
-
-private lemma if_upper_eq_mul (upper : Bool) (y : ℝ) :
-    (if upper then y else -y) = (if upper then (1 : ℝ) else -1) * y := by
-  cases upper <;> simp
 
 private def pathNeg (w : ℂ) (V : ℝ) : Fin 5 → ℂ :=
   ![w, (V / 2 : ℝ) + (w.im : ℝ) * Complex.I,

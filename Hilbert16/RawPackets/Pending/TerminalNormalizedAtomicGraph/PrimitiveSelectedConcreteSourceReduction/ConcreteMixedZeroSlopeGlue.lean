@@ -1,35 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedActualCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedActualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedSlopeData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeActualSecondaryCalls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeEndpointData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeEndpointSeriesData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeFullComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryCallData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryCallRooms
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryOperationData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedZeroSlope
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeEndpointClocks
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedZeroSlopeReduction
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.MixedKernel
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedFullGraphControls
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedZeroSlope
 /-! # Zero-slope reduction from a prepared source
 
 The secondary calls, operations and open composition are built on the
@@ -37,7 +12,6 @@ endpoint data. The boundary reduction keeps the concrete plans.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -81,19 +55,5 @@ theorem zero_slope_boundary_from_prepared_forward
         (kernelBoundaryGraphSequence B)) :=
   zero_slope_boundary_from_prepared_with_librarySources
     (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h) U hQ admitted working hdamp words
-
-theorem zero_slope_boundary_from_prepared
-    (U : MixedUndampedPreparedSource C V limit 0 rates)
-    (hQ : PrimitiveLibraryConcretePlanSources U.source.library)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (hdamp : S.damped = false) (words : Finset (List (Fin a))) :
-    ∃ B : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (B.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (B.rewriting.call j)
-        (kernelBoundaryGraphSequence B)) :=
-  zero_slope_boundary_from_prepared_with_librarySources
-    (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.concretePlans)
-    U hQ admitted working hdamp words
 
 end Hilbert16.RawPackets

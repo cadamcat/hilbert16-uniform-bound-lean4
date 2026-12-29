@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.NormalizedPowerShift
-import Hilbert16.MixedLayers.Pending.PolynomialGeometricLoss
-import Hilbert16.MixedLayers.Pending.ReciprocalJetDerivative
-import Hilbert16.MixedLayers.Pending.ReciprocalJetNorm
-import Hilbert16.MixedLayers.Pending.SmallInnerJetBound
+import Hilbert16.MixedLayers.SmallCoefficientBounds
 import Hilbert16.MixedLayers.Pending.SmallMarginComponent
 import Hilbert16.MixedLayers.Pending.SmallMarginProduct
 import Hilbert16.MixedLayers.Pending.SmallRatioRadiusOne
@@ -17,12 +10,6 @@ import Hilbert16.MixedLayers.Pending.SmallRegularizedRetained
 import Hilbert16.MixedLayers.Pending.SmallResidueOrders
 import Hilbert16.MixedLayers.Pending.SmallTransverseMargin
 import Hilbert16.MixedLayers.Pending.TransverseAffine
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallActualDefs
-import Hilbert16.MixedLayers.SmallCoefficientBounds
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallResidueDefs
 /-! # Actual regularized components and their formal coefficients -/
 
 noncomputable section

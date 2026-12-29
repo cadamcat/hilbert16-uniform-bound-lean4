@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 /-! # A common ordinary room and angular ceiling for the reserved frame classes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -59,7 +51,5 @@ theorem exists_reservedWindowFrameStarts {Key : Type} (keys : Finset Key)
   have service : WindowServesRoomsAt C mark order power near depth (orders key) W side lead :=
     paid.raiseLead le_rfl subset
   exact ⟨side, service.startsAt⟩
-
-#print axioms exists_reservedWindowFrameStarts
 
 end Hilbert16.CleanRoom.JointGrowth

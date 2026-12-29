@@ -1,13 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.AnalyticDependence
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteProfiles
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalModels.StableRealField
 /-! # Analytic independent mixed fields through zero-length corners -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalAnnuli

@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.LBGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ShortAct
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Letter systems with explicit argument and output ties
 

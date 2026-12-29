@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ChartLogarithmAxis
-import Hilbert16.FlagPaths.CxDerived
-import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # Vertical slices of a selected chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -128,9 +111,5 @@ theorem interpolatedPath_vertical_close {N : ℕ} (hN : 2 ≤ N) {i : Fin m}
       _ = (16 * K * G.constant ^ 2) * plog p (f u) := by ring
       _ ≤ _ := bound _ large
   exact le_of_mul_le_mul_right estimate (zero_lt_one.trans_le lf)
-
-#print axioms interpolatedPath_slices_thin
-#print axioms interpolatedPath_slice_smooth
-#print axioms interpolatedPath_vertical_close
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

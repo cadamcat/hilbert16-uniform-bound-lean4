@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
 import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryFamily
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
 import Hilbert16.TerminalAnnuli.Pending.MixedWorkingRoom
 /-!
 # Admitted undamped mixed primitives
@@ -139,10 +131,5 @@ def MixedRoom.admitted {S : MixedSpec} (M : MixedRoom S) (hdamp : S.damped = fal
   library := L
   state_room := M.stateRoom
   working_room := M.workingRoom_bounds hdamp
-
-#print axioms MixedRoom.exists_le
-#print axioms MixedRoom.exists_amp_between
-#print axioms mixed_room_library
-#print axioms MixedRoom.admitted
 
 end Hilbert16.TerminalAnnuli

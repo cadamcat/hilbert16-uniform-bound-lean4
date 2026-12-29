@@ -1,19 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedConstants
+import Hilbert16.OwningSymbols.TailSeries
 /-! # Constant coefficient tails with a fixed formal array -/
 
 noncomputable section
@@ -28,18 +15,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 def retainedConstCoef (C : PacketCore Tag F n b) (D : PacketData C)
     (p : Fin m) (π : Space p.val) (c : ℂ) : CoefTail C D p π :=
   ⟨_, retainedConstTail C D p π c, retainedConstTail_keeps C D p π c⟩
-
-theorem retainedConstCoef_fn (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (π : Space p.val) (c : ℂ) :
-    (retainedConstCoef C D p π c).fn = (CoefTail.const C D p π c).fn := rfl
-
-theorem retainedConstCoef_array (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (π : Space p.val) (c : ℂ) (sign : Bool) :
-    ((retainedConstCoef C D p π c).tail.atlas.tree.array sign).toHahnSeries =
-      HahnSeries.single
-        (exponentOfCoordinates m (fun j => if h : j.val < p.val then π ⟨j.val, h⟩ else 0))
-        (ComplexOrdinaryGerm.ofFun (fun _ : Space n => c) analyticAt_const) :=
-  retainedConstTail_array C D p π c sign
 
 /-- Equality of coefficient functions is preserved by finite tail sums. -/
 theorem coefSum_fn_congr {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}

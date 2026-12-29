@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NumberCutoffGtEngine
-import Hilbert16.Separation.CutoffGtCosines
-import Hilbert16.Separation.CutoffGtSmall
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 /-! # The small-reference cutoff baseline
 
 The gap and cosine comparisons pay the underlying cutoff baseline.
 The precision and the leading cost multiplier can then be read from
 the actual term. Source: 03-separation.tex:640–668.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology BigOperators
@@ -231,57 +217,5 @@ theorem cutoff_gt_small_baseline_of_scales (Q : CoupledQuantitativeControl G) (B
             Real.cos ((((A.test i).geometry.determination sign j).logarithm l z).im) :=
             mul_le_mul_of_nonneg_right hσbase hκnn
         _ = _ := mul_assoc _ _ _
-
-set_option maxHeartbeats 6000000 in
-/-- The gap comparison gives the geometric cutoff baseline. -/
-theorem cutoff_gt_small_baseline (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G)
-    {i : ι} {sign : Bool} {q : Fin (G.packet i sign).sourceCount} {rule : C.Cutoff} {r : Fin m}
-    {hrj : r < (G.packet i sign).sourceBand q} {hr : r ∉ Set.range F.freeNode}
-    {hbefore : ∀ l, l < (G.packet i sign).sourceBand q → F.coefficient r l = 0}
-    {cosineNode : Option (Fin m)}
-    {hlater : ∀ l, cosineNode = some l → (G.packet i sign).sourceBand q ≤ l}
-    (hmech : ((G.packet i sign).source q).mechanism = .cutoff rule r hrj hr hbefore cosineNode hlater)
-    {z : ℂ} (hz : z ∈ coupledDomain (B.narrowing i).geometry sign p)
-    (hnz : ((G.packet i sign).source q).value z ≠ 0)
-    (herr : (A.test i).geometry.error.value z.re ≤ 1 / 2)
-    (herrB : B.error.value z.re ≤ 1) (hfp : 6 ≤ (A.test i).path.referenceLog p z.re)
-    (horder : Antitone (fun t => (A.test i).path.referenceLog t z.re))
-    (hrate1 : ∀ l, 1 ≤ (A.test i).path.rate l z.re)
-    (hΔ : ∀ (j' : Fin m) (hj' : j' < p),
-      z ∈ ((A.test i).geometry.room sign j').collar →
-      ‖((A.test i).geometry.determination sign
-          ⟨j'.val + 1, Nat.lt_of_le_of_lt (Nat.succ_le_of_lt hj') p.isLt⟩).scale p z -
-        ((A.test i).geometry.determination sign j').scale p z‖ ≤ 1)
-    (hreal : (A.test i).path.referenceLog r z.re - 1 ≤
-      (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).logarithm r z).re)
-    {c₀ : ℝ} (hc₀ : 0 < c₀)
-    (hown : ∀ l, cosineNode = some l → l < p →
-      c₀ / (A.test i).path.rate ((G.packet i sign).sourceBand q) z.re ≤
-        Real.cos ((((A.test i).geometry.determination sign
-          ((G.packet i sign).sourceBand q)).logarithm ((G.packet i sign).sourceBand q) z).im))
-    (hxbig : 2 * (2 + |B.sideWeight| * (m : ℝ)) ≤ B.x i z)
-    {Φ σ : ℝ} (hΦ0 : 0 ≤ Φ) (hσ : 0 ≤ σ)
-    (hΦ : ∀ t : Fin m, t < p → Φ * cutoffGtSmallConstant c₀ *
-      (1 + ((A.test i).path.rate t z.re - (A.test i).path.rate p z.re)) ≤
-        σ * Real.exp ((A.test i).path.referenceLog t z.re -
-          (A.test i).path.referenceLog p z.re)) :
-    Φ * B.x i z ≤ σ *
-      (SourceMechanism.cutoff rule r hrj hr hbefore cosineNode hlater).baseline sign (A.test i) z := by
-  let P := (A.test i).path
-  have started := (G.packet i sign).source_in_band q hnz
-  let j := (G.packet i sign).sourceBand q
-  have hrp := hrj.trans_le ((G.packet i sign).sourceBand_le q)
-  have nonneg (t : Fin m) (ht : t < p) : 0 ≤ P.rate t z.re - P.rate p z.re :=
-    sub_nonneg.mpr ((A.test i).geometry.real_rate_order sign j t p z.re started.1 ht).le
-  obtain ⟨outer, inner⟩ := cutoff_gt_small_scaleBounds_of_spare (fun t => P.referenceLog t z.re)
-    (fun t => P.rate t z.re) hrp hc₀ hΦ0 nonneg hΦ
-    (le_mul_of_one_le_right hσ (by linarith [nonneg r hrp])) (fun l hrl _ =>
-      le_mul_of_one_le_right hσ (Real.one_le_exp (sub_nonneg.mpr (horder hrl.le))))
-  exact cutoff_gt_small_baseline_of_scales Q B hmech hz hnz herr herrB hfp hrate1 hΔ hreal hc₀ hown hxbig hΦ0 hσ
-    outer (fun l here hp => inner l (hrj.trans_le (hlater l here)) hp)
-
-#print axioms cutoff_gt_small_scaleBounds_of_spare
-#print axioms cutoff_gt_small_baseline_of_scales
-#print axioms cutoff_gt_small_baseline
 
 end Hilbert16.CleanRoom

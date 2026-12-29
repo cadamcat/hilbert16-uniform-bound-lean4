@@ -1,13 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryCoefficientZero
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.ExponentialOrdinary
-import Hilbert16.ExponentialMonomial.Pending.OrdinaryCoefficientRoomZero
 import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.PacketCalculus.OutputEstimates
+import Hilbert16.ExponentialMonomial.Pending.OrdinaryCoefficientRoomZero
 /-! # Zero-germ normalization preserves every ambient jet on the ordinary room. -/
 
 noncomputable section

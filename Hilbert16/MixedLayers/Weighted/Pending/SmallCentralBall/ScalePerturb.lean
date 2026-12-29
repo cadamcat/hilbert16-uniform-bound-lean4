@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.MixedLayers.SmallCentralPassage.Defs
 /-!
 # Perturbation of triangular flag scale vectors

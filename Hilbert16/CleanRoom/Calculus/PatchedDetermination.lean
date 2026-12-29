@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ColumnPatch
-import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Determinations with a corrected background
 
 The logarithms of a band determination are functions of the free logarithms and of the background at the same point. A
@@ -11,7 +6,6 @@ compactly supported correction of the background which vanishes to the first ord
 data of a trial background, and its defect vanishes on the real ray.
 Source: `02-flags.tex:352–364,389–407`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -131,9 +125,5 @@ theorem TrialBackground.patched {D D' : BandDetermination P} {E : ℂ → Comple
     have dD := ((vertical smooth i).differentiable (by simp) 0).hasDerivAt
     rw [split i, (dD.add dE).deriv, add_zero]
     exact old.first i
-
-#print axioms logarithm_eq_of_background
-#print axioms patched_defect
-#print axioms TrialBackground.patched
 
 end Hilbert16.CleanRoom

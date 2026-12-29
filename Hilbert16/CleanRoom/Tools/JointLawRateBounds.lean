@@ -1,23 +1,11 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FrameRateLosses
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Bounds on the rate and gap inequalities of a family
 
 The bounds of a scalar on a controlled family with its rate and gap comparisons only are bounds on the family with its
 full list of comparisons: the tests, evaluations, sources, thresholds and truncations are unchanged.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -131,10 +119,5 @@ end Bounds
 theorem rates_append {far : RateThreshold m} (numerical : CommonFar (Base) far) :
     CommonFar A ⟨(Base).threshold.comparisons ++ far.comparisons⟩ :=
   (rateGapInput_rates A rates growth).append numerical
-
-#print axioms namedBounds
-#print axioms namedLossBounds
-#print axioms namedGrowth
-#print axioms rates_append
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.CleanRoom.Calculus.ArrayExpansion
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The coefficient rules keep expansions
 
 A derivation of a filtered ring acts on the current symbol by its logarithmic derivative. When this derivative expands
@@ -15,7 +7,6 @@ expansion. The slices at earlier nodes keep expansions. When the leading coeffic
 invertible, its inverse expands in every inverse of the expansion.
 Source: `04-calculus.tex:356–402,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -24,13 +15,6 @@ open Filter Set Hilbert16.Blueprint
 open Hilbert16.Retest (CoefficientArray FlagExponent PrefixLeftFinite)
 
 variable {m : ℕ} {A : Type*} [CommRing A] {Q : ScaleRing A} {p : Fin m}
-
-/-- The pairs of an array and its expansion. -/
-def expansions (Q : ScaleRing A) (p : Fin m) : AddSubgroup (CoefficientArray m A × CoefficientArray m A) where
-  carrier := {X | Expands Q p X.1 X.2}
-  zero_mem' := zero_expands
-  add_mem' h k := Expands.add h k
-  neg_mem' h := Expands.neg h
 
 theorem Expands.sum {ι : Type*} (S : Finset ι) {X X' : ι → CoefficientArray m A} (h : ∀ i ∈ S, Expands Q p (X i) (X' i)) :
     Expands Q p (∑ i ∈ S, X i) (∑ i ∈ S, X' i) := by
@@ -291,8 +275,5 @@ theorem Expands.slice {j : Fin m} (hj : j.val < p.val) (a : ℝ) {X X' : Coeffic
       rw [headSlice_apply, ite_eq_right h, Finset.sum_eq_zero fun g _ => ?_, sub_zero]
       · exact (Q.order B).zero_mem
       · rw [headSlice_apply, shift, ite_eq_right h, mul_zero]
-
-#print axioms Expands.rule_deriv
-#print axioms Expands.slice
 
 end Hilbert16.CleanRoom.Series

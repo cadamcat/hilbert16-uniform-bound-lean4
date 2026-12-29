@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.Retest.FormalArray
 /-! # Ordinary fits under local source preparation
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.OrdinaryPacketPackages Set
@@ -214,7 +196,5 @@ theorem frameSourceItemCore_plan_fit (C : PacketCore Tag F n b)
             exact List.mem_flatMap.mpr ⟨y, useOfTransition.elim (List.mem_append_left _)
               (List.mem_append_right _), hUz⟩
           exact hfit.2.2 U (Or.inl ⟨t, transition, absent, List.mem_append_right _ inTransition⟩)
-
-#print axioms frameSourceItemCore_plan_fit
 
 end Hilbert16.FramePolynomial

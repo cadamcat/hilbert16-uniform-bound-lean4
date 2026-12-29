@@ -1,25 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
 import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.Pending.ChildRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
 /-! # Prefixes of a band demand and its selected child demands
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -78,9 +64,5 @@ theorem bandDemand_underPrefix (BA : BandAtlas BD) (RE : BandRootEstimates BA)
     rcases (joinReqs_mem_transitions _ _ _).mp asked with original | ⟨P, selected, mem⟩
     · exact base.transitions t original
     · exact (parts P selected).transitions t mem
-
-#print axioms RequestUnderPrefix.childReq
-#print axioms BandParentEntries.of_childPreservation
-#print axioms bandDemand_underPrefix
 
 end Hilbert16.OwningSymbols

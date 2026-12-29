@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorGerms
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BackgroundLowerOrder
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorGerms
+import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
 /-! # Controlled families on retained inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -66,43 +54,6 @@ def retainedInputEvaluation {Tag : Type} {Core : PacketCore Tag F n b}
     {T : PacketTest F n b Q} (old : PacketEvaluation Core T) (h : R.Refines Q) :
     PacketEvaluation Core (retainedInputTest T h) :=
   { old.weaken h with requested_domains := (old.weaken h).requested_domains }
-
-/-- Retargeting keeps each atom's lift and preserves domain membership
-past the new cut. Only the background and logarithm atoms use the
-restricted bands as their domains.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,223–241. -/
-theorem retainedInputEvaluation_atom {Tag : Type} {Core : PacketCore Tag F n b}
-    {T : PacketTest F n b Q} (old : PacketEvaluation Core T) (h : R.Refines Q)
-    (a : PacketAtom Core) :
-    (∀ z : ℂ, T.workingAnchor - R.backstep < z.re →
-      (z ∈ a.domain (retainedInputEvaluation old h) ↔ z ∈ a.domain old)) ∧
-    (a.evaluation (retainedInputEvaluation old h)).lift = (a.evaluation old).lift := by
-  cases a with
-  | raw | backgroundRaw | cutoff => exact ⟨fun _ _ => Iff.rfl, rfl⟩
-  | background sign j _ | logarithm sign j _ =>
-    exact ⟨fun _ past => ⟨fun hz => T.weaken_domain_subset h hz,
-      fun hz => T.mem_weaken_domain h hz past⟩, rfl⟩
-
-/-- The retained ordinary germ at a real sample anchor gives the same
-finite jets on the retargeted test. Source: 04-calculus.tex:223–231. -/
-theorem retainedInputTest_jetEquivalent (T : PacketTest F n b Q) (h : R.Refines Q)
-    (r : ℕ) (z : ℂ) (hz : (z.re : ℂ) ∈ T.ordinary.domain) :
-    TestsJetEquivalent r T (retainedInputTest T h) z :=
-  ⟨rfl, rfl, fun a _ j => canonicalReference_germ T.ordinary j z.re hz a⟩
-
-/-- A real affine constraint on the original ordinary function holds for
-the retained test's total real reference. Source: 04-calculus.tex:34–42. -/
-theorem retainedInputTest_affine (T : PacketTest F n b Q) (h : R.Refines Q)
-    {p : ℕ} (M : Fin p → Fin n → ℝ)
-    (value : ∀ z, OrdinaryConstraint b M (T.ordinary.value z)) (u : ℝ) :
-    OrdinaryConstraint b M (fun j => ((retainedInputTest T h).ordinary.real_reference u j : ℂ)) := by
-  intro e
-  change ∑ j, (M e j : ℂ) * (((T.ordinary.value u j).re : ℂ) - (b j : ℂ)) = 0
-  have real := congrArg Complex.re (value u e)
-  apply Complex.ext
-  · simpa only [Complex.re_sum, Complex.mul_re, Complex.sub_re, Complex.ofReal_re,
-      Complex.ofReal_im, zero_mul, sub_zero] using real
-  · simp [Complex.im_sum, Complex.mul_im]
 
 private theorem angularHeight_le {ι : Type} (A : ControlledPacketTests F b Q ι)
     (i : ι) (sign : Bool) (j : Fin m) {z : ℂ}
@@ -265,10 +216,5 @@ theorem exists_retainedInputFamily {ι : Type} (A : ControlledPacketTests F b Q 
           rw [O.real_agreement w hw]
           simp) }
   exact ⟨B, K, hK, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms exists_retainedInputFamily
-#print axioms retainedInputEvaluation
-#print axioms retainedInputTest_jetEquivalent
-#print axioms retainedInputTest_affine
 
 end Hilbert16.LocalElimination

@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
 import Hilbert16.Blueprint.FlagCalculus.LiftedOwningCoefficients
-import Hilbert16.Blueprint.FlagCalculus.OwningFiniteSums
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 /-!
 # Actual packet tails of the implicit coefficient functions
 
@@ -25,18 +18,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k} {b : Space n}
   {root : Space q} {P : OrdinaryImplicitProblem Tag F n q b root}
-
-/-- A local lifted comparison transports an actual representative and
-its entire germ at the original independent point. -/
-theorem LocalLiftedInclusion.sample {d : ℕ} {f g : LiftedFunction Tag d}
-    (I : LocalLiftedInclusion f g) {lift : Tag} {x : ComplexSpace d}
-    (r : RepresentativeAt f lift x) :
-    ∃ s : RepresentativeAt g lift x, r.value = s.value ∧
-      f.value r.representative =ᶠ[𝓝 x] g.value s.representative := by
-  obtain ⟨W, s, hW, hx, _, hdomain, htag, heq⟩ := I.represented r.representative x r.contains
-  refine ⟨⟨s, hdomain hx, htag.trans r.same_lift⟩, heq hx, ?_⟩
-  filter_upwards [hW.mem_nhds hx] with y hy
-  exact heq hy
 
 /-- Every independent real or imaginary coordinate derivative is an
 identity of local germs before a path or graph is substituted. -/

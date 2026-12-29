@@ -1,27 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedNativeExceptionalRates
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TrialRealColumn
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.TaylorPoly
 /-! # The path estimates of a member with its own real background
 
 A member of a controlled tuned family keeps its free path, its marks and its real background. The Taylor
@@ -29,7 +7,6 @@ polynomials of the real background give a smooth determination over the whole fo
 threshold this determination has the estimates which the contour construction reads, in every jet order of the
 member. Source: `02-flags.tex:338–364,366–407,495–552,793–835`; `04-calculus.tex:46–77,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -328,10 +305,5 @@ theorem controlledFamily_ownPathEstimates (anchors : PacketRegimeWitness C)
         (by rw [old.geometry.common_start, old.geometry_backstep]; exact cutAt u hu) (constant.trans_lt large)
       exact (div_le_div_of_nonneg_left (by positivity) old.geometry.constant_positive constant).trans g) Kd0
   exact ⟨E, c1, c2, c3, c4⟩
-
-#print axioms controlledFamily_ownPathEstimates
-#print axioms realTaylor_defect
-#print axioms taylorDetermination_trial
-#print axioms taylorDetermination_defect
 
 end Hilbert16.CleanRoom

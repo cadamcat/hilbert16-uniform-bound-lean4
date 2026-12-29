@@ -1,27 +1,12 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.NormalSeriesFiniteDim
-import Hilbert16.MixedLayers.Pending.NormalSeriesPi
+import Hilbert16.MixedLayers.Pending.SmallActualMajorant
+import Hilbert16.MixedLayers.SmallActualComponents
+import Hilbert16.MixedLayers.SmallNormalConvergence
 import Hilbert16.MixedLayers.Pending.SmallActualCoefficientSum
 import Hilbert16.MixedLayers.Pending.SmallActualDiskAnalytic
-import Hilbert16.MixedLayers.Pending.SmallActualMajorant
 import Hilbert16.MixedLayers.Pending.SmallActualMassFiber
 import Hilbert16.MixedLayers.Pending.SmallActualTermAnalytic
 import Hilbert16.MixedLayers.Pending.SmallActualWeightBound
-import Hilbert16.MixedLayers.SmallActualComponents
-import Hilbert16.MixedLayers.SmallActualDefs
-import Hilbert16.MixedLayers.SmallActualSumDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallNormalConvergence
-import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.SmallResidueDefs
 /-! # Actual normal sums and their original formal coefficients -/
 
 noncomputable section

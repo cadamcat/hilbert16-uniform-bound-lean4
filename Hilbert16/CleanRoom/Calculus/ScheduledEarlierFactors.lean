@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledParentReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedBandPaid
-import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.Retest.PrefixSupport
 /-! # Earlier raw labels of a projected inventory
 
 A raw factor which is read on a band has no coordinates after it.
@@ -28,7 +10,6 @@ factor on any earlier band on which that item is read.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -98,8 +79,5 @@ theorem of_transition {x : Bool × PacketLabel m} {t : TransitionRequest m}
   h.transition x t ext
 
 end OldItemsOf.AnnouncesPrefixes
-
-#print axioms ProjectsInto.raw
-#print axioms ProjectsInto.label
 
 end Hilbert16.CleanRoom.Series

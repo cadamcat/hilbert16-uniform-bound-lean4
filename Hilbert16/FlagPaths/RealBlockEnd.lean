@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealClasses
 import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.Tail
 /-!
 # Real control across the end of a saturated block
 

@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # Finite physical annulus subdivisions from normalized analytic rooms -/
 
 noncomputable section
@@ -128,8 +120,5 @@ theorem exists_annulusRoom_subdivision (P : ScalarIdentityPiece A) (ε : ℝ)
       And.intro (hsmall x (D.subset k hx)).1 (And.intro (hr x hx) ((hsmall x (D.subset k hx)).2.2 l))
   · intro x hx
     simpa only [hc, hs] using hidentity l x (D.subset k hx)
-
-#print axioms finite_factorRoom_subdivision
-#print axioms exists_annulusRoom_subdivision
 
 end Hilbert16.ScalarSubdivision

@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.HistoryResidual
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 /-! # The angular intervals of a vertical residual -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -131,7 +128,5 @@ theorem exists_verticalResidualCuts {m k : ℕ} {F : FlagSignature m k} {P : Fre
       by simpa only [atHeight_re, signedHeight_atHeight] using hi⟩
   · rw [atSide]
     exact ⟨(left last).2.2.le, targetHigh⟩
-
-#print axioms exists_verticalResidualCuts
 
 end Hilbert16.CleanRoom

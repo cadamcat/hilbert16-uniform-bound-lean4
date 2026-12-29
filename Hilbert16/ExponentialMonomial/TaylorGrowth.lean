@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorRoomPoint
 import Hilbert16.ExponentialMonomial.TaylorTermJets
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.TaylorRoomPoint
 /-!
 # Exponentially linear jet bounds of Taylor terms
 

@@ -1,31 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrow
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrowChronology
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPairedStore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
 /-! # Retaining inserted samples through restrictions and positive stores -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -86,8 +63,5 @@ theorem replayAt_store (formation : Route.ScheduledPreparedFormationOn source)
       change new.storedMap.anchors.point a (Fin.natAdd D.n i) = _
       rw [eq]
       exact (keep.2 (s a)).2.2 i j same fresh
-
-#print axioms replayAt_narrow
-#print axioms replayAt_store
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

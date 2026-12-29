@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.FinalDerivative
 import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
+import Hilbert16.Separation.FinalDerivative
 /-!
 One permitted numerical threshold supplies the logarithmic, speed,
 angular-error and real-coordinate floors for the outer derivative estimate.
@@ -58,5 +50,3 @@ theorem exists_coupled_outer_derivative_threshold (base : CoupledFarThreshold G)
   exact (le_max_right _ _).trans hspeed
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_coupled_outer_derivative_threshold

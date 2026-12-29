@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackSteps
 import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.LeftSlackSteps
 /-! # Common far thresholds on later real rays
 
 Large logarithms and gaps increase along the ray. The rate bounds then
@@ -12,7 +8,6 @@ Source: 02-flags.tex:352–364,389–419;
 03-separation.tex:91–112; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,7 +83,5 @@ theorem exists_commonFar_onForwardRays (A : ControlledPacketTests F b W ι)
   · exact rate j
   · simpa only [RateExpression.eval, neg_one_mul, ← sub_eq_add_neg] using (le_max_left L (A.commonBound * L)).trans (gaps j l order)
   · simpa only [RateExpression.eval, neg_one_mul, ← sub_eq_add_neg] using speedGap j l order
-
-#print axioms exists_commonFar_onForwardRays
 
 end Hilbert16.CleanRoom

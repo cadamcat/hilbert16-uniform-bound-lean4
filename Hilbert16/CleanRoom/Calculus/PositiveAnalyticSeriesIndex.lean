@@ -1,20 +1,6 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenter
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # Completed Taylor coefficients as coefficients of letter series
 
 A completed colored Taylor word at a prefix is the same as a colored letter sequence of the
@@ -23,7 +9,6 @@ completed raw Taylor coefficient is therefore the coefficient at the prefix of t
 polynomial of the operation at the zero-prefix tuple, applied to the members' letter series.
 Source: `04-calculus.tex:243–285,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -203,8 +188,5 @@ theorem completed_value_eq_coeff {sign : Bool} {d : Fin (m + 1)} {μ : Space d.v
   intro ν _
   unfold sequenceTerm
   split_ifs <;> ring
-
-#print axioms sum_completedIndex_eq
-#print axioms completed_value_eq_coeff
 
 end Hilbert16.CleanRoom.PositiveAnalytic

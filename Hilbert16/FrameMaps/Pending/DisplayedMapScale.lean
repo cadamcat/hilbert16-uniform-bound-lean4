@@ -1,39 +1,9 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.BackgroundBound
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPointGrowth
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
 import Hilbert16.ExponentialMonomial.ExpLinear
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.ExponentialMonomial.MonomialAnchorTests
 import Hilbert16.ExponentialMonomial.MonomialOutputBounds
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.TaylorGrowth
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.MonomialFormula
+import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
 /-! # The displayed monomial map transports the factor bounds at every modulus
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:288–354,407–429.
@@ -116,13 +86,6 @@ private theorem normalization_jet_eq_of_lift (F : FlagSignature m k) (C : Packet
   have hjet_eq := (complexIndependentJet_eventuallyEq hloc word).self_of_nhds
   rw [hM_jet word, hN_jet word, hin]
   exact hjet_eq
-
-/-- The vanishing modulus `K (ℓ + ℓ')` with a nonnegative multiplier. -/
-private def scaledSumModulus (K : ℝ) (hK : 0 ≤ K) (L L' : VanishingModulus) : VanishingModulus where
-  value u := K * (L.value u + L'.value u)
-  nonnegative u := mul_nonneg hK (add_nonneg (L.nonnegative u) (L'.nonnegative u))
-  tends_zero := by
-    simpa using (L.tends_zero.add L'.tends_zero).const_mul K
 
 /-- The nonterminal estimate at a single displayed label. The request
 constant dominates the Taylor constant for the label and the word.

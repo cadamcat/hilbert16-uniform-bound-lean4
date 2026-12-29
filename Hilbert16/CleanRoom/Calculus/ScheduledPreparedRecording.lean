@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPreparedNativeWindowDatum
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordValues
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledSourceLayer
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
 /-! # The recorded strip of a prepared frame
 
 At an allowed cap the frame records every admitted family of the
@@ -32,7 +8,6 @@ marks and differentiated bounds, including on smaller strip boxes.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup.PreparedWindowWordFrame
@@ -90,8 +65,5 @@ theorem recordsChosen {B : ScheduledScalarData P.chart.carrier C growth} {x : B.
     exact ⟨t, saved.trans state⟩
   choose h state using existsHistory
   exact ⟨h, state, (P.certify _ _).mpr ⟨a, same, tracked⟩⟩
-
-#print axioms datumCarried
-#print axioms recordsChosen
 
 end Hilbert16.CleanRoom.Cleanup.PreparedWindowWordFrame

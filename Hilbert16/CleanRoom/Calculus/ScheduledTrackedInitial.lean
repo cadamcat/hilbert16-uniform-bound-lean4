@@ -1,32 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledFloors
 import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedWindows
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 /-! # Initial selection with the analytic reservation attached
 
 Record the outcome of the window comparison on the chosen active
@@ -34,7 +13,6 @@ occurrence. The common precision and finite order bound are the same
 ones used on the earlier operands.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -81,7 +59,5 @@ theorem scheduledTrackedInitial (floors : S.UniformFloors)
   subst r
   exact (scheduledAnalyticData_floor c₀ input H rm free (settled) place isContext isInput ordinary
     marks backgrounds positive a univ).tracked record
-
-#print axioms scheduledTrackedInitial
 
 end Hilbert16.CleanRoom.PositiveAnalytic

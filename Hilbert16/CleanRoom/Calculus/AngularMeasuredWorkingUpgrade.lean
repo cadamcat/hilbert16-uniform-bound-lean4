@@ -1,39 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredShiftedUpgrade
-import Hilbert16.CleanRoom.Calculus.AngularWorkingEarlierGain
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberSpeedPremise
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.TerminalGapSpeed
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterShapeClock
-import Hilbert16.CleanRoom.Calculus.TerminalRawGrowthClock
-import Hilbert16.CleanRoom.Calculus.TerminalRecouplingClock
-import Hilbert16.CleanRoom.Calculus.TerminalTailShiftClock
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeOnTail
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ProxyAnchorProduct.CouplingReindex
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.ShiftedCopies
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.AngularWorkingEarlierGain
 /-! # The measured upgrade on a selected working tail
 
 Reindexing the selected prefix preserves its source terms and the
@@ -42,7 +10,6 @@ clock and margin on the reindexed family.
 Source: 03-separation.tex:321–500,799–930,1335–1427.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -171,7 +138,5 @@ theorem exists_working_measured_upgrade_on_tail (P : TerminalWorkingPrefix D p e
     exact add_le_add_right (add_le_add_right growthWidth shift) _
   obtain ⟨B', U', nar, comp, prec, length, cap, sides'⟩ := sameG.symm ▸ result
   exact ⟨N, Q, B', U', tail, nar, comp, prec, length, cap, sides'⟩
-
-#print axioms exists_working_measured_upgrade_on_tail
 
 end Hilbert16.CleanRoom

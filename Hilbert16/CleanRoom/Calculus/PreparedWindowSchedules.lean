@@ -1,31 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
 import Hilbert16.CleanRoom.Calculus.PreparedWindowBranchReadPlan
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBandReads
-import Hilbert16.CleanRoom.Calculus.WindowSideReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Selected native services for the two sheet word sets
 Source: 03-separation.tex:91–147,191–205; 04-calculus.tex:34–77,795–855.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,7 +66,5 @@ theorem preparedWindowBranchSchedule_of_selectedServices
     (windowWordRequest m k (Fin.append b u) words paidOrder β held positive) span0 step0 enough services.equationReads
     services.equationOpen services.equationBase services.equationAngles services.sideReads services.sideOpen
     services.sideBase services.sideFits services.equationBackFits services.sideLeadFits services.equationSpan services.sideSpan
-
-#print axioms preparedWindowBranchSchedule_of_selectedServices
 
 end Hilbert16.CleanRoom

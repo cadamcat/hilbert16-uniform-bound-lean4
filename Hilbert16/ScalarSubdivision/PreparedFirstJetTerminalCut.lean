@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.FiniteTerminalUnions
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.PreparedRationalSelectors
 import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SelectedPreparedScaledNozeroCut
+import Hilbert16.ScalarSubdivision.FiniteTerminalUnions
 import Hilbert16.ScalarSubdivision.SelectedPreparedScaledTerminalCut
+import Hilbert16.ScalarSubdivision.SelectedPreparedScaledNozeroCut
+import Hilbert16.ScalarSubdivision.PreparedRationalSelectors
 /-! # Terminal cuts covering both normalized first-jet alternatives -/
 
 noncomputable section
@@ -107,7 +93,5 @@ theorem exists_preparedFirstJetTerminalCut {C : Set (Space (a + 1))}
       exact Eq.mpr (congrArg (fun U : Set (Space (a + 2)) => x ∈ U) hS) ⟨0, hx₀⟩
     · have hx₁ := hcover₁ x ⟨h₁, hx.2⟩ (hsmall.trans_le (min_le_right _ _))
       exact Eq.mpr (congrArg (fun U : Set (Space (a + 2)) => x ∈ U) hS) ⟨1, hx₁⟩
-
-#print axioms exists_preparedFirstJetTerminalCut
 
 end Hilbert16.ScalarSubdivision

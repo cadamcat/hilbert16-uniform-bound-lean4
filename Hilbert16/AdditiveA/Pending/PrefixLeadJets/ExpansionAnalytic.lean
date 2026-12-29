@@ -1,10 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeArgumentsRatio
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.ChargeArgumentsRatio
 /-! # Holomorphy of the finite charge expansion on the clock room -/
 
 noncomputable section

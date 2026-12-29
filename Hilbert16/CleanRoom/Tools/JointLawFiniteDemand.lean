@@ -1,16 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.JointLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.OwningSymbols.FiniteRequestUnion
+import Hilbert16.CleanRoom.JointLaw
 import Hilbert16.OwningSymbols.RequestUnion
+import Hilbert16.CleanRoom.Calculus.RequestCeiling
 /-! # Finite unions of requests with their geometric controls -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -75,8 +69,5 @@ theorem appendFiniteDemand_sameBeforeCeiling {R R' : PacketRequest m n k b} (h :
   induction hL with
   | nil => exact h
   | cons head _ tail => exact sameBeforeCeiling_unionWithBuffers head tail
-
-#print axioms appendFiniteDemand_pays
-#print axioms appendFiniteDemand_sameBeforeCeiling
 
 end Hilbert16.CleanRoom.JointGrowth

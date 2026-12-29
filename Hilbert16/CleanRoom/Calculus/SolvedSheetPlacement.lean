@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.EnteringTubeJacobian
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetService
 import Hilbert16.CleanRoom.Calculus.SolvedSheetWitness
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TubeRootWith
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The common placement of the solved sheets
 
 One numerical threshold makes every root of the family lie within
@@ -32,7 +11,6 @@ therefore give the derivative bound on their whole segment.
 Source: `04-calculus.tex:825–855,889–977,1060–1084`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,7 +71,5 @@ theorem SheetGraph.exists_read_native_sheet (G : SheetGraph X L weight)
   have ⟨one, small⟩ := lower i sign j z pt.usable.1 ((RateThreshold.ready_append H₁ H₂).mp pt.ready).2
   obtain ⟨rep, jets, cert⟩ := root i sign j z p₁
   refine ⟨rep, jets, cert.close, tubeRoot_inside_taylor cert order C0 one small, fun v inside => equationsClose_of_tubeRoot cert inside⟩
-
-#print axioms SheetGraph.exists_read_native_sheet
 
 end Hilbert16.CleanRoom

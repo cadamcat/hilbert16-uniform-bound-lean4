@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
 /-!
 # Finite letter families for subarc classes
 

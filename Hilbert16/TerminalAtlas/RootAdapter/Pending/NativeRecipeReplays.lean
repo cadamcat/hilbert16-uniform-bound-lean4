@@ -1,49 +1,16 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
 import Hilbert16.MixedLayers.Weighted.ColumnSweeps
 import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalAtlas.RootAdapter.Leaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerReadyRecipeReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerRecipeTable
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecordedReplayLeafSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
+import Hilbert16.TerminalAtlas.RootAdapter.Leaves
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.FixedRecipeReplays
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerReplayLeaf
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.TracedLeafRetest
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedReplay
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
 /-! # Native replies of the retained primitive occurrences
 
 For each eligible refinement the carried table supplies a replay at
@@ -51,7 +18,6 @@ the projected arguments. The trace of that replay carries either ready
 bounds or its own short good windows into the common chart selection.
 Source: `04-calculus.tex:95–127,1107–1137`, `11-counting.tex:881–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -127,30 +93,5 @@ theorem NativeDispersalReplay.weighted {spec : MixedSpec} {cert : MixedCertifica
     | small G fit order => exact smallReplay_withColumns G fit input word order
   obtain ⟨X, sweeps, rooms, seams, raw⟩ := swept eligible maps scales sub strict references replay arguments
   exact ⟨X.array, X.extension, X.dispersal X.array rfl, rooms, seams, raw, SweptReplayBounds.of_weighted X sweeps⟩
-
-/-- Layer replays use their exact table and ready bounds. -/
-theorem NativeRecipeReplay.layer {spec : LayerSpec} {rect : LayerRectification spec}
-    {norm : LayerFormalNormalization rect} {size : LayerLibrarySize norm} {Φ : LayerComplexPassage size}
-    {cert : LayerCertificate kernel spec} {input : PrimitiveFlagMap (.layer spec cert) C}
-    (X : LayerChargeDescription Φ) (fit : size.Compatible cert)
-    (w : PrimitiveOccurrence (.layer spec cert) input word) (same : w.table = layerRecipeTable X) :
-    NativeRecipeReplay w := by
-  intro P B S free eligible D maps scales sub strict references replay arguments _
-  obtain ⟨E, Y, rooms, plan, raw, ready, pruned⟩ :=
-    layer_readyRecipeReplay X fit w same eligible maps scales sub strict references replay arguments
-  exact ⟨E, Y, rooms, plan, raw, SweptReplayBounds.of_ready ready pruned⟩
-
-/-- The two weighted branches use the selected library's table and
-the native sweep evidence. -/
-theorem NativeRecipeReplay.weighted {spec : MixedSpec} {cert : MixedCertificate kernel spec}
-    {input : PrimitiveFlagMap (.mixed spec cert) C} (weighted : MixedWeightedCompatible input)
-    (library : RetestablePrimitiveLibrary (.mixed spec cert)) (source : PrimitiveLibraryForwardPlanSources library)
-    (w : PrimitiveOccurrence (.mixed spec cert) input word) (same : w.table = table library) : NativeRecipeReplay w :=
-  NativeDispersalReplay.atOccurrence (NativeDispersalReplay.weighted weighted) library source w same
-
-#print axioms NativeDispersalReplay.atOccurrence
-#print axioms NativeDispersalReplay.weighted
-#print axioms NativeRecipeReplay.layer
-#print axioms NativeRecipeReplay.weighted
 
 end Hilbert16.CleanRoom.Refinement

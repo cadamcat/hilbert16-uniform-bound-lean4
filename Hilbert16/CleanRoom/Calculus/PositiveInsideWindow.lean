@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
-import Hilbert16.Separation.Pending.ConvergentRealSubsequence
-import Hilbert16.Separation.Pending.FirstLeafExtractedWindow
-import Hilbert16.Separation.Pending.TerminalCauchyWindowsExist
-import Hilbert16.Separation.Pending.TerminalDomainBounds
-import Hilbert16.Separation.SuccessorFamilies
 import Hilbert16.Separation.TerminalComparisonPackage
+import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
+import Hilbert16.Separation.Pending.FirstLeafExtractedWindow
+import Hilbert16.Separation.Pending.ConvergentRealSubsequence
 /-! # The ordinary window of a terminal family carried by slow tests
 
 A terminal family whose next tests are on the paths of tests slow on a strip past their working anchors, with anchors
@@ -25,7 +15,6 @@ the variation on every window about the anchors inside them), and hence the term
 tests of a family of selected histories slow on strips are slow, and slowness passes to reindexings.
 Source: `03-separation.tex:1128–1209,1288–1299,1410–1427`; `04-calculus.tex:704–790`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -40,13 +29,6 @@ def SlowTests {R₀ : PacketRequest m n k b} (Tt : ℕ → PacketTest F n b R₀
   ∃ (width : ℝ) (slope : ℕ → ℝ), 0 < width ∧ Tendsto slope atTop (𝓝 0) ∧
     ∀ q (z : ℂ), (Tt q).workingAnchor ≤ z.re → |z.im| < width →
       z ∈ (Tt q).ordinary.domain ∧ ‖deriv (Tt q).ordinary.value z‖ ≤ slope q
-
-/-- The tests of a family of selected histories slow on strips are slow. -/
-theorem SlowTests.of_slowStrips {Tag' : Type} {C' : PacketCore Tag' F n b} {D' : PacketData C'}
-    {R₀ : PacketRequest m n k b} {S : ControlledHistoryFamily D' R₀} (h : S.SlowStrips) :
-    SlowTests (fun q => S.family.test q) := by
-  obtain ⟨width, slope, hwidth, hslope, hs⟩ := h 0 R₀.backstep_nonnegative
-  exact ⟨width, slope, hwidth, hslope, fun q z hz him => hs q z (by linarith) him⟩
 
 /-- Slowness passes to reindexings. -/
 theorem SlowTests.comp {R₀ : PacketRequest m n k b} {Tt : ℕ → PacketTest F n b R₀} (h : SlowTests Tt)
@@ -236,13 +218,5 @@ theorem SlowCarried.exists_window {C' : PacketCore Tag F n b} {D' : PacketData C
       anchor_limit width₀ (fun q => slope₀ (σ q)) hwidth₀ (hslope₀.comp hσ.tendsto_atTop) strip
   obtain ⟨B'⟩ := exists_terminalCauchyWindows T'
   exact ⟨σ, hσ, t, window, Hilbert16.Blueprint.Packages.separation_terminal_window_limits_proof T' B' t window⟩
-
-#print axioms SlowTests
-#print axioms SlowTests.of_slowStrips
-#print axioms SlowTests.comp
-#print axioms SlowCarried
-#print axioms SlowCarried.reindex
-#print axioms terminal_ordinary_window_of_backstep_strip
-#print axioms SlowCarried.exists_window
 
 end Hilbert16.CleanRoom

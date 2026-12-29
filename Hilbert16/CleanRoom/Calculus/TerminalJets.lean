@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
 import Hilbert16.CleanRoom.Calculus.RawTerminal
 import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.Retest.FormalArray
 /-! # Terminal coefficients are bounded on a fitting ordinary room
 
 The derivatives of a terminal coefficient in the independent inputs are smooth functions of the ordinary coordinates on its
@@ -18,7 +9,6 @@ domain. When the closure of the ordinary room of a request lies in the domains o
 are bounded there, by one constant for all families.
 Source: `03-separation.tex:91–98`; `04-calculus.tex:46–77,95–109,407–415`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -100,8 +90,5 @@ theorem exists_terminal_bound (K : PacketCore Tag F n b) (W : PacketRequest m n 
     (Finset.single_le_sum (f := M) (fun y _ => M0 y) hY)
   rw [ordinary]
   exact subset_closure ((A.test i).room_ordinary_range room).2
-
-#print axioms ordinary_jets
-#print axioms exists_terminal_bound
 
 end Hilbert16.CleanRoom.ScaleLoss

@@ -1,23 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.LocalAnalyticFlow
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
 import Hilbert16.OneRateLayers.Pending.BaseFlowLayerDeriv
+import Hilbert16.OneRateLayers.Pending.PolygonArgsAnalytic
+import Hilbert16.OneRateLayers.Pending.RectFieldLipschitz
 import Hilbert16.OneRateLayers.Pending.ClockSectorOpen
 import Hilbert16.OneRateLayers.Pending.FlowStateBound
 import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
 import Hilbert16.OneRateLayers.Pending.LayerSegmentState
-import Hilbert16.OneRateLayers.Pending.PolygonArgsAnalytic
 import Hilbert16.OneRateLayers.Pending.PolygonArgsContinuous
 import Hilbert16.OneRateLayers.Pending.PolygonProfileBound
 import Hilbert16.OneRateLayers.Pending.PolygonProfileIntegral
@@ -26,9 +17,6 @@ import Hilbert16.OneRateLayers.Pending.RealClockSector
 import Hilbert16.OneRateLayers.Pending.RealClockSectorInner
 import Hilbert16.OneRateLayers.Pending.RealFieldAnalytic
 import Hilbert16.OneRateLayers.Pending.RealFieldDomainMem
-import Hilbert16.OneRateLayers.Pending.RectFieldLipschitz
-import Hilbert16.OneRateLayers.Pending.RectFieldReal
-import Hilbert16.OneRateLayers.Pending.RectFieldSchwarz
 import Hilbert16.OneRateLayers.Pending.SectorMargin
 /-!
 # Holomorphic continuation of the actual layer passage

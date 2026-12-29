@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedLipschitz
-import Hilbert16.TerminalAnnuli.MixedSchwarz
 import Hilbert16.TerminalAnnuli.MixedVariation
 import Hilbert16.TerminalAnnuli.ScalarExistence
 /-!
@@ -174,11 +167,5 @@ theorem mixed_solution_variation (hamp : 0 < amp) (hamp2 : amp < S.profileRadius
         (mixedField_abs_le_fast S amp inRad pSlack maxSlope hamp hamp2 hpS x hx t ⟨ht.1, ht.2.trans hb1⟩ w hw))
 
 end Solution
-
-#print axioms undampedMixedDomain_facts
-#print axioms mixedArgs_mem_domain
-#print axioms mixedField_abs_le_bound
-#print axioms mixedField_abs_le_fast
-#print axioms mixed_solution_variation
 
 end Hilbert16.TerminalAnnuli

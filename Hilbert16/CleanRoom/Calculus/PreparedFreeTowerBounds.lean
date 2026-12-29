@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 /-! # Real domination across a free-to-dependent boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -117,9 +116,5 @@ theorem freeBoundaryTower_gap_lower {C z v T x : ℝ} (hC : 0 ≤ C)
     nlinarith only [mul_le_mul_of_nonneg_right yOne wNonneg]
   exact ⟨by linarith only [target, offset, fBound, yLower, ySq],
     by linarith only [target, offset, sBound, zLeW, wScale, sq_nonneg z]⟩
-
-#print axioms freeBoundaryTower_hasDerivAt
-#print axioms freeBoundaryTower_dominates_chain
-#print axioms freeBoundaryTower_gap_lower
 
 end Hilbert16.CleanRoom

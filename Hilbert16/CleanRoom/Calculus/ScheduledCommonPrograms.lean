@@ -2,53 +2,14 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartCarried
 import Hilbert16.CleanRoom.Calculus.ListedCleanupMember
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedCentralTrialData
 import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.PreparedSweepsOnSelectedSlot
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFar
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonRoot
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonSweeps
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberClass
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberProgram
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialPrices
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedListConstants
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceTrialOrder
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonSweeps
 /-! # Common comparison classes on a regular square
 
 The old chart serves the primary sheet at the smaller power and the
@@ -56,7 +17,6 @@ deleted children at the previous power. Intersect the ordinary boxes
 before choosing the orders of either reading.
 Source: `04-calculus.tex:34–77,223–231,494–537,795–869,927–939,971–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -134,7 +94,5 @@ theorem commonPrograms (weight0 : 0 ≤ weight)
   exact ⟨A, fun B => ⟨U, openU, inU, inter_subset_left, sweeps B⟩, fun schedule e Wi d =>
     (program e).atClass (V := V.atPower p low high) (high := less) (X := X) A.opened A.centre (fun _ h => mem_iInter.mp h.2 e)
       (base0 e) (pos e) (image e) ctx (M e) A.cost Wi d (fun _ => le_rfl) schedule⟩
-
-#print axioms commonPrograms
 
 end Hilbert16.CleanRoom.Series

@@ -1,41 +1,12 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.RawPackets.JointFrameCore
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.BaseFrameLibrary
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.RoomRetention
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.Source.PassiveFixedCohort
-import Hilbert16.LocalElimination.Source.ReplayedFrameLibrary
-import Hilbert16.LocalElimination.Source.ReplayedNativePreparation
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalFixedRooms
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.ConcreteFramePlanWords
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
 import Hilbert16.RawPackets.Pending.AtomicResidualPacketData.PreparationFits
-import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
+import Hilbert16.LocalElimination.Source.ReplayedNativePreparation
+import Hilbert16.RawPackets.ConcreteFramePlanWords
 /-! # The guarded native library on the selected common replay room
 
 The fixed dispersal traces determine the joint carrier and the literal
@@ -43,7 +14,6 @@ native preparation. Each member retains its actual packet on the same
 ordinary and free rooms, including the unit free slice.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:95–127,1107–1137`, `11-counting.tex:864–894`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -95,7 +65,5 @@ theorem exists_guardedReplayedCohort
     rw [exactWords K, exactWords K']
     exact subset
   exact ⟨E,V,Q,R,Y,prepare,refines,arrayEq,member,sliced,states,domains,fits,keeps,words,library⟩
-
-#print axioms exists_guardedReplayedCohort
 
 end Hilbert16.CleanRoom

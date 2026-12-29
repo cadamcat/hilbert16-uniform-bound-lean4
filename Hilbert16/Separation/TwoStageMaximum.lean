@@ -1,5 +1,4 @@
 import Hilbert16.Separation.AngularMaximum
-import Hilbert16.Separation.ExponentialBarrier
 /-!
 Two-stage maximum principle on upper and lower parts of an unbounded domain.
 The first stage uses a finite bound on the original real locus; the full-domain
@@ -155,7 +154,3 @@ theorem norm_le_of_real_locus_bound
     hboundCl hfront hz
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.closure_positive_part_subset
-#print axioms Hilbert16.Separation.frontier_positive_part_subset
-#print axioms Hilbert16.Separation.norm_le_of_real_locus_bound

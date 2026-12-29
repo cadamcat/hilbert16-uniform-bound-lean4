@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootJets
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootSelection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedLimit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.GraphInsert
-import Hilbert16.CleanRoom.ReplayPassive
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootJets
 /-! # Derivative bounds of the two branches on a common product -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -88,7 +63,5 @@ theorem branch_controls (order : ℕ) :
     fun x hx => (JU.branch.analytic _ hx).contDiffAt.contDiffWithinAt
   exact (norm_iteratedFDeriv_comp_clm_le π (select_norm _ _) JU.room.problem.source_open
     smooth prior.1 hj).trans ((prior.2 j pos hj).trans (le_max_right _ _))
-
-#print axioms branch_controls
 
 end Hilbert16.CleanRoom.Route.ScheduledRoots

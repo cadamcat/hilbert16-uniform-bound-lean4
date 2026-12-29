@@ -1,27 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
 /-! # The common entering prefixes of a band and its coefficient tails
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -164,35 +148,5 @@ theorem BandParentEntries.childKeepsEntryIn {RE : BandRootEstimates BA} (P : Ban
     change (t.sign, labelAtDepth ⟨t.band.castSucc, t.prefixValues⟩ (j.val + 1) deeper.le) ∈ _
     rw [labelAtDepth_congr _ entry.symm (he := depth.le)]
     exact old.1 (P.keepsEntry hL kept join entry (P.childTransition a R t asked depth))
-
-/-- At the entering band, the common parent list pays the labels, uses and
-transitions coming from a selected child. A terminal label is already paid
-by the held-item condition. -/
-theorem BandParentEntries.childKeepsEntry {RE : BandRootEstimates BA} (P : BandParentEntries RE)
-    {L R : PacketRequest m n k b} (hL : PrefixTailRequest i π L) (hR : PrefixTailRequest i π R)
-    (kept : HeldItemsCovered L R)
-    (covered : HeldItemsCovered (bandDemand BA RE L hL) (bandDemand BA RE R hR))
-    {j : Fin m} (join : j ∈ L.retainedJoins) (entry : i.val = j.val + 1)
-    {a : ℝ} (active : a ∈ bandChildKeys i R) :
-    let base := bandDemand BA RE L hL
-    let child := childDemand BD a R
-    (∀ x ∈ child.labels, x ∉ base.labels → ∀ deeper : j.val + 1 < x.2.1.val,
-      (x.1, enteringPrefix j x.2 deeper) ∈ base.labels) ∧
-    (∀ u ∈ child.domainUses, u ∉ base.domainUses → u.Owned → j < u.owner →
-      let entryLabel := labelAtDepth u.label (min u.label.1.val (j.val + 1)) (min_le_left _ _)
-      entryLabel.2 = 0 ∨ (u.sign, entryLabel) ∈ base.labels) ∧
-    (∀ t ∈ child.transitions, t ∉ base.transitions → ∀ deeper : j.val + 1 < t.band.val,
-      (t.sign, enteringPrefix j ⟨t.band.castSucc, t.prefixValues⟩ deeper) ∈ base.labels) := by
-  have oldJoin : j ∈ (bandDemand BA RE L hL).retainedJoins :=
-    (bandDemand_loose BA RE L hL).retainedJoins.symm ▸ join
-  have included : childDemand BD a R ∈ demandParts BA RE R hR :=
-    List.mem_cons_of_mem _ (List.mem_map_of_mem active)
-  have part := joinReqs_refines_part (tailRequested i π R) _ included
-  exact P.childKeepsEntryIn hL kept (PacketRequest.refines_refl _) join entry
-    (fun l asked atLeaf => covered.labels j oldJoin l (part.1 asked) (Or.inr atLeaf))
-
-#print axioms BandParentEntries.of_underPrefix
-#print axioms BandParentEntries.keepsEntry
-#print axioms BandParentEntries.childKeepsEntry
 
 end Hilbert16.OwningSymbols

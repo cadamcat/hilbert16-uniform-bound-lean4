@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Pending.RootRoomBaseline
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 /-!
 # Simple-root data of a framed terminal box
@@ -69,6 +66,3 @@ theorem exists_framed_simple_root
   exact ⟨root, hpoint, radius, hradius, hbase⟩
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.deriv_ne_zero_of_regular_margin
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root

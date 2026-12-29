@@ -1,5 +1,4 @@
 import Hilbert16.TerminalModels.AnalyticStateFactor
-import Hilbert16.TerminalModels.StateEuler
 /-! # Analytic divided differences at independently moving states -/
 
 noncomputable section
@@ -62,7 +61,5 @@ theorem analytic_state_difference {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c v :
       (Pi.single (Fin.last n) 1) = _
     rw [(hdfJ.sub hdfI).fderiv]
     simp [J, P, ContinuousLinearMap.comp_apply]
-
-#print axioms analytic_state_difference
 
 end Hilbert16.TerminalModels

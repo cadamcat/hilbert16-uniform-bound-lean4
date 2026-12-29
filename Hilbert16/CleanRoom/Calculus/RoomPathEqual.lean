@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.EntireFreePath
-import Hilbert16.CleanRoom.Calculus.NearPathsEqual
 import Hilbert16.CleanRoom.Calculus.SegmentExtrapolation
 import Hilbert16.CleanRoom.Calculus.SheetRules
+import Hilbert16.CleanRoom.Calculus.NearPathsEqual
 /-! # Explicit free paths which stay extremely near at complex times are equal
 
 The free nodes are compared from the last one, as at real times, now at complex times of a band where the time has a
@@ -13,7 +10,6 @@ then agree up to multiples of `2 π i`, and their real parts agree, which reads 
 they agree without multiples, which reads the caps.
 Source: `02-flags.tex:288–336`; `04-calculus.tex:223–241,927–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -37,34 +33,6 @@ theorem exists_int_near_of_exp {x : ℂ} {δ : ℝ} (h : ‖Complex.exp x - 1‖
     exact hN
   rw [read]
   exact (Complex.norm_log_one_add_half_le_self (h.trans small)).trans (by linarith only [h])
-
-/-- The second-order expansion of a capped gap in the inverse cap. -/
-theorem capTerm_expand {c t : ℝ} (hc : 0 < c) (ht : 0 < t) {w E : ℂ} (hE : E ≠ 0)
-    (small : ‖(c : ℂ) * w / ((t : ℂ) * E)‖ ≤ 1) :
-    ‖(t : ℂ) * E * (1 - Complex.exp (-((c : ℂ) * w / ((t : ℂ) * E)))) -
-        ((c : ℂ) * w - (c : ℂ) ^ 2 * w ^ 2 / (2 * ((t : ℂ) * E)))‖ ≤
-      t * ‖E‖ * ‖(c : ℂ) * w / ((t : ℂ) * E)‖ ^ 3 := by
-  set σ : ℂ := (c : ℂ) * w / ((t : ℂ) * E) with hσ
-  have tne : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht.ne'
-  have tE : (t : ℂ) * E ≠ 0 := mul_ne_zero tne hE
-  have bound := Complex.exp_bound (x := -σ) (by rwa [norm_neg]) (n := 3) (by norm_num)
-  have sum : ∑ i ∈ Finset.range 3, (-σ) ^ i / (i.factorial : ℂ) = 1 - σ + σ ^ 2 / 2 := by
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial]
-    push_cast
-    ring
-  rw [sum, norm_neg] at bound
-  have form : (t : ℂ) * E * (1 - Complex.exp (-σ)) - ((c : ℂ) * w - (c : ℂ) ^ 2 * w ^ 2 / (2 * ((t : ℂ) * E))) =
-      -((t : ℂ) * E) * (Complex.exp (-σ) - (1 - σ + σ ^ 2 / 2)) := by
-    rw [hσ]
-    field_simp
-    ring
-  rw [form, norm_mul, norm_neg, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht]
-  have const : ((Nat.succ 3 : ℕ) : ℝ) * ((Nat.factorial 3 : ℕ) * (3 : ℕ) : ℝ)⁻¹ ≤ 1 := by norm_num [Nat.factorial]
-  calc t * ‖E‖ * ‖Complex.exp (-σ) - (1 - σ + σ ^ 2 / 2)‖
-      ≤ t * ‖E‖ * (‖σ‖ ^ 3 * (((Nat.succ 3 : ℕ) : ℝ) * ((Nat.factorial 3 : ℕ) * (3 : ℕ) : ℝ)⁻¹)) :=
-        mul_le_mul_of_nonneg_left bound (by positivity)
-    _ ≤ t * ‖E‖ * (‖σ‖ ^ 3 * 1) := by gcongr
-    _ = t * ‖E‖ * ‖σ‖ ^ 3 := by ring
 
 /-- The tolerance of the marks beats twice the bound of the logarithms. -/
 theorem tolerance_tiny {S : ℝ} (hS : 0 ≤ S) :
@@ -96,7 +64,6 @@ theorem tolerance_tiny {S : ℝ} (hS : 0 ≤ S) :
           mul_assoc (3 * (1 + S)), one, mul_one]
     _ ≤ Real.exp (Real.exp t) * Real.exp (-Real.exp t) * Real.exp (-(2 * S)) := by gcongr
     _ = Real.exp (-(2 * S)) := by rw [one', one_mul]
-
 
 /-! ## The rules of the free nodes (as at real times) -/
 
@@ -182,7 +149,6 @@ private theorem last_freeLog {P : FreePath F} (rules : FollowsFreeRules P) {l : 
     omega
   · have := (chain 0).isLt
     omega
-
 
 /-! ## One node at real times (as for the whole path) -/
 
@@ -1175,21 +1141,5 @@ theorem freeLog_eq_of_segments {P Q : FreePath F} (rulesP : FollowsFreeRules P) 
   calc ‖Q.freeLog u l - P.freeLog u l‖ = ‖D u‖ := rfl
     _ ≤ T := Du
     _ ≤ Real.exp (-(P.referenceLog (F.freeNode j) u)) := Real.exp_le_exp.mpr (by linarith)
-
-#print axioms tolerance_half
-#print axioms exists_int_on_segment
-#print axioms norm_gapTerm_le
-#print axioms exists_double_exp_large
-#print axioms node_size
-#print axioms norm_le_ballSize
-#print axioms ballSize_le_pathSize
-#print axioms freeLog_eq_of_segments
-#print axioms node_eq_of_real
-#print axioms norm_le_pathSize
-#print axioms room_point_close
-
-#print axioms exists_int_near_of_exp
-#print axioms capTerm_expand
-#print axioms tolerance_tiny
 
 end Hilbert16.CleanRoom

@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 /-! # Summable majorants for a Laurent series with bounded negative support -/
 
 noncomputable section

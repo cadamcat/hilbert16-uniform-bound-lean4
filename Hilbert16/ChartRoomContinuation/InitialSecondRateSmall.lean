@@ -3,7 +3,6 @@ import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.Uniform
 /-! # A common modulus for the second real rate estimate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -44,7 +43,5 @@ theorem initialSecondRateSmall_exists {B : ℝ} (nonnegative : 0 ≤ B) (p N : �
     (by simp) (plog_nonneg one p) poly
   rw [derivative]
   exact (jets 2 (by norm_num) order).trans bound
-
-#print axioms initialSecondRateSmall_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

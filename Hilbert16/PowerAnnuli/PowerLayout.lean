@@ -1,7 +1,22 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PowerAnnuli.PowerSpecData
 import Hilbert16.TerminalAnnuli.MixedCoordinates
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Topology.ContinuousMap.Ordered
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import Mathlib.Analysis.Complex.Schwarz
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.LinearAlgebra.AffineSpace.Ordered
+import Mathlib.Analysis.Analytic.IteratedFDeriv
+import Mathlib.Analysis.SpecialFunctions.Stirling
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
+import Hilbert16.BoundaryPassages.PassageGeometry
+import Hilbert16.TerminalAnnuli.CatalogPack
+import Hilbert16.TerminalAnnuli.PathBounds
+import Hilbert16.ScalarSubdivision.RealHolomorphicJets
 /-!
 # The additive layout equivalence
 
@@ -660,20 +675,3 @@ theorem layParam_analytic (s e h p : ℕ) (t : Set _) :
   exact h13
 
 end Hilbert16.PowerAnnuli
-
-#print axioms Hilbert16.PowerAnnuli.additiveLayoutLin
-#print axioms Hilbert16.PowerAnnuli.additiveLayout
-#print axioms Hilbert16.PowerAnnuli.additiveLayout_outer
-#print axioms Hilbert16.PowerAnnuli.additiveLayout_action
-#print axioms Hilbert16.PowerAnnuli.additiveLayout_slow
-#print axioms Hilbert16.PowerAnnuli.additiveLayout_left
-#print axioms Hilbert16.PowerAnnuli.additiveLayout_right
-#print axioms Hilbert16.PowerAnnuli.additiveLayout_state
-#print axioms Hilbert16.PowerAnnuli.layClock_analytic
-#print axioms Hilbert16.PowerAnnuli.layOuter_analytic
-#print axioms Hilbert16.PowerAnnuli.layAction_analytic
-#print axioms Hilbert16.PowerAnnuli.laySlow_analytic
-#print axioms Hilbert16.PowerAnnuli.layLeft_analytic
-#print axioms Hilbert16.PowerAnnuli.layRight_analytic
-#print axioms Hilbert16.PowerAnnuli.layState_analytic
-#print axioms Hilbert16.PowerAnnuli.layParam_analytic

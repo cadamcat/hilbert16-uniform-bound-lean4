@@ -1,32 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleTransport
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.FlagContours.Buffered
 import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
-import Hilbert16.OneRateLayers.PathSupply.PathStart
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCutReal
-import Hilbert16.OneRateLayers.PathSupply.Pending.SeedOrdinaryTest
-import Hilbert16.OneRateLayers.PathSupply.Pending.SeedSupplyFreeRules
-import Hilbert16.OneRateLayers.PathSupply.Pending.SmallestFree
 import Hilbert16.OneRateLayers.PathSupply.SeedFamilyData
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedPaths
+import Hilbert16.OneRateLayers.PathSupply.Pending.SeedSupplyFreeRules
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedVariations
+import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
 /-! # Selected seed tests in the bare chart frame -/
 
 noncomputable section

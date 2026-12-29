@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSelectedEquationReads
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonBranches
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.Calculus.WindowServiceTrialOrder
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The common geometry for the two branch readings
 
 Use the old frame at its identifying order. For each word order take
@@ -39,7 +11,6 @@ a common lead through the equation and side requests and read them on
 the fixed ordinary room. Their working backsteps are chosen last.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:46–77,795–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -125,7 +96,5 @@ theorem commonBranchServices (G : SheetGraph X L weight)
     exact fun x hx => ⟨⟨hx.2, hx.1.2⟩, mem_iInter.mpr fun c => ⟨fit c hx.1.1, hx.1.2⟩⟩
   · rw [sideRoom]
     exact fun x hx => ⟨hx.2, hx.1.2⟩
-
-#print axioms commonBranchServices
 
 end Hilbert16.CleanRoom.SheetGraph

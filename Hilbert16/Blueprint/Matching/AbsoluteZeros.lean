@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Interfaces.AnalyticExtensionNoAccumulation
 import Hilbert16.Blueprint.Interfaces.LocalAnalyticFiniteness
-import Hilbert16.Blueprint.Interfaces.RegularGraphRecovery
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Interfaces.RegularGraphRecovery
 /-! # Sequential resolutions of retained matching zeros -/
 
 noncomputable section
@@ -101,8 +98,5 @@ theorem absolute_zero_of_terminal_resolution {a n m : ℕ} (S : OpenSystem a n m
       R.analytic R.domain_open hlift (fun q => R.isolated q (hiso (R.subsequence q))) R.converges
   · obtain ⟨q, hq⟩ := hbad
     exact hq (hiso q)
-
-#print axioms AnalyticZeroGraphResolution.isolated
-#print axioms absolute_zero_of_terminal_resolution
 
 end Hilbert16.Blueprint

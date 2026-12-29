@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
+import Hilbert16.ChartRoomContinuation.InitialMixedChartDomain
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalCoordinates
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialMixedChartDomain
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # The real references and background on a selected vertical slice -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -71,7 +61,5 @@ theorem initialSelectedChart_vertical_column
     exact bg.comp line.contDiffOn pointInside
   · intro j dependent w hw
     exact D.dependency_identity (point w) (pointInside w hw) j dependent
-
-#print axioms initialSelectedChart_vertical_column
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

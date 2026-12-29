@@ -1,36 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveBoundedReplies
-import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveBoundedReplies
+import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
 /-! # Selected angular replies at the retained angles -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,18 +33,6 @@ def SelectedBoundedPreparedRepliesWith (D : PacketData C) (S : RoomComplexPathSu
             cut = sourceCleanupCut C request ∧
             RepliesAfterUsing .bounded D S mark Q request cut lead
 
-/-- The selected replies have one open ordinary room before the later request. -/
-def SelectedBoundedPreparedReplies (D : PacketData C) (S : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  SelectedBoundedPreparedRepliesWith D S mark id (fun room _ W => room ⊆ W.ordinary.larger)
-
-/-- The selected replies retain their actual working request class before the
-later angles, side weights and backstep are chosen. -/
-def SelectedBoundedPreparedRepliesInClasses (D : PacketData C) (S : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  SelectedBoundedPreparedRepliesWith D S mark (fun (W : PacketRequest m n k b) => W.ordinary.larger)
-    (fun key _ W => key.SameBeforeCeiling W)
-
 /-- Each working class supplies a bound for the admission distance of
 its actual prepared requests. -/
 def SelectedBoundedPreparedRepliesInReservedClasses (D : PacketData C) (S : RoomComplexPathSupply C D)
@@ -80,20 +40,6 @@ def SelectedBoundedPreparedRepliesInReservedClasses (D : PacketData C) (S : Room
   SelectedBoundedPreparedRepliesWith D S mark
     (fun (key : PacketRequest m n k b × ℝ) => key.1.ordinary.larger)
     (fun key Q W => key.1.SameBeforeCeiling W ∧ D.familyReserve Q ≤ max key.2 0)
-
-/-- A reserve cap can be forgotten when only the working class is read. -/
-theorem SelectedBoundedPreparedRepliesInReservedClasses.toClasses {D : PacketData C}
-    {S : RoomComplexPathSupply C D} {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (native : SelectedBoundedPreparedRepliesInReservedClasses D S mark) :
-    SelectedBoundedPreparedRepliesInClasses D S mark := by
-  intro request germ gaps asked
-  obtain ⟨J, lead, lead0, chooseClass⟩ := native request germ gaps asked
-  refine ⟨J, lead, lead0, fun words keeps uses jets taylor => ?_⟩
-  obtain ⟨key, limit, cap, opened, contains, pos, answer⟩ := chooseClass words keeps uses jets taylor
-  refine ⟨key.1, limit, cap, opened, contains, pos, fun R before below => ?_⟩
-  obtain ⟨demand, Q, cut, into, ready, working, held, jet, taylor, same, exactCut, reply⟩ :=
-    answer R before below
-  exact ⟨demand, Q, cut, into, ready, working, held, jet, taylor, same.1, exactCut, reply⟩
 
 /-- Choose the actual working request before choosing the carried family. The auxiliary
 preparation demand may have wider angles, and the estimates use the original retained angles. -/
@@ -129,17 +75,6 @@ private theorem selectedBoundedPreparedRepliesWith_of_replies {D : PacketData C}
       transitions domain eqOn labels usesQ
   exact ⟨demand, Q, cut, refines, ready, working, equal, jetQ, taylorQ, fitsKey, cutEq, respond⟩
 
-/-- Select bounded angular and cleaned replies in the prepared working class. -/
-theorem selectedBoundedPreparedRepliesInClasses_of_replies {D : PacketData C} {S : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (replies : PositiveAngularRepliesBounded D S mark)
-    (forward : ForwardContinuation D S) (certified : CertifiedBoundedThrough D mark)
-    (rebase : Hilbert16.FramePolynomial.RebaseWithRoomInclusions D.availability D.uniform_forward_anchors.rateConstant
-      D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True)
-    (positive : C.tree.array.IsPositive) (pruned : ZeroPrefixPruned C)
-    (prepared : PreparedRetainedReplyInputsInClasses D S) : SelectedBoundedPreparedRepliesInClasses D S mark :=
-  selectedBoundedPreparedRepliesWith_of_replies replies forward certified rebase positive pruned prepared
-
 /-- Select bounded replies with a reserve cap from the same prepared
 class that supplies the working room and exact retained angles. -/
 theorem selectedBoundedPreparedRepliesInReservedClasses_of_replies {D : PacketData C} {S : RoomComplexPathSupply C D}
@@ -151,20 +86,5 @@ theorem selectedBoundedPreparedRepliesInReservedClasses_of_replies {D : PacketDa
     (positive : C.tree.array.IsPositive) (pruned : ZeroPrefixPruned C)
     (prepared : PreparedRetainedReplyInputsInReservedClasses D S) : SelectedBoundedPreparedRepliesInReservedClasses D S mark :=
   selectedBoundedPreparedRepliesWith_of_replies replies forward certified rebase positive pruned prepared
-
-theorem selectedBoundedPreparedReplies_of_replies {D : PacketData C} {S : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (replies : PositiveAngularRepliesBounded D S mark)
-    (forward : ForwardContinuation D S) (certified : CertifiedBoundedThrough D mark)
-    (rebase : Hilbert16.FramePolynomial.RebaseWithRoomInclusions D.availability D.uniform_forward_anchors.rateConstant
-      D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True)
-    (positive : C.tree.array.IsPositive) (pruned : ZeroPrefixPruned C)
-    (prepared : PreparedRetainedReplyInputsByClass D S) : SelectedBoundedPreparedReplies D S mark :=
-  selectedBoundedPreparedRepliesWith_of_replies replies forward certified rebase positive pruned prepared
-
-#print axioms selectedBoundedPreparedRepliesInClasses_of_replies
-#print axioms selectedBoundedPreparedRepliesInReservedClasses_of_replies
-#print axioms SelectedBoundedPreparedRepliesInReservedClasses.toClasses
-#print axioms selectedBoundedPreparedReplies_of_replies
 
 end Hilbert16.CleanRoom

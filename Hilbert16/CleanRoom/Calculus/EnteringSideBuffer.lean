@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.Separation.Pending.UniformSideRateCos
 /-! # The polynomial side buffer is smaller than the collar scale
 
@@ -13,7 +8,6 @@ two, the side width times the squared rate tends to zero uniformly.
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:115–124`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -73,7 +67,5 @@ theorem controlledFamily_side_width_small (A : ControlledPacketTests F b R ι) (
       div_le_div_of_nonneg_left (by positivity) (sq_pos_of_pos f0) base
     _ = 2 * ((1 + Real.log f) ^ N / f) := by field_simp [f0.ne']
     _ ≤ δ := by linarith only [big]
-
-#print axioms controlledFamily_side_width_small
 
 end Hilbert16.CleanRoom

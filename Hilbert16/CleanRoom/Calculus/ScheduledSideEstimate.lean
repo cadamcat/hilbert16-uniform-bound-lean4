@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCharge
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
 import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSideMaximum
-import Hilbert16.CleanRoom.Calculus.ScheduledSidePayment
 /-! # A two-stage estimate for the corrected jet
 
 Use the analytic divisor through both sides. At a later target
@@ -15,7 +8,6 @@ The exceptional constant in the growth estimate disappears.
 Source: `03-separation.tex:435–481,799–899,1335–1374`,
 `04-calculus.tex:494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -76,7 +68,5 @@ theorem SideGeometry.estimate (h : SideGeometry T p a S)
     rw [Complex.re_ofReal_mul]
     exact (edge w cl s eq).trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left paid nonneg))
   simpa only [f, A, Complex.re_ofReal_mul] using bound
-
-#print axioms SideGeometry.estimate
 
 end Hilbert16.CleanRoom.Route

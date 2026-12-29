@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledNestedCuts
 import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
 import Hilbert16.CleanRoom.Calculus.SolvedBandPaid
-import Hilbert16.Retest.PrefixSupport
 /-! # Announcements for projected raw items
 
 At each nonterminal band list the signed prefix of a raw factor.
@@ -23,7 +12,6 @@ the band of the signed prefix as their owner.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -90,10 +78,5 @@ theorem mem_factorLabels_of_projected {r : ℕ} (h : OldItem.raw src (cut r ν) 
     (sign, (⟨j.castSucc, prefixOf j.castSucc ν⟩ : PacketLabel m)) ∈ factorLabels T src := by
   have mem := mem_factorLabels h sign j
   rwa [prefixOf_cut_later j le] at mem
-
-#print axioms mem_factorLabels_of_projected
-#print axioms prefixOf_cut_later
-#print axioms mem_factorLabels_iff
-#print axioms itemLabels_subset_factorLabels
 
 end Hilbert16.CleanRoom.Series

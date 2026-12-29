@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthDefect
 import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthDefect
 /-! # Early coordinates contribute no path-defect term -/
 
 noncomputable section

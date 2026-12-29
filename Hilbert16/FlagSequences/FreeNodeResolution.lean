@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.InsertionHeights
-import Hilbert16.FlagSequences.LogComparisons
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-!
 # Resolving one finite-height free residual chain
 
@@ -118,48 +109,6 @@ def ResolvedFreeNode.descend_insertion {m k n : ℕ} {F : FlagSignature m k}
       exact (congrArg D.oldNode hi).trans hmap
     · exact Or.inr hsmall
 
-/-- Resolve one free scale of finite height by actual logarithm insertions.
-The recursion follows the at-most-one new residual and strictly lowers its
-height. All other old free coordinates remain free.
-Source: 02-flags.tex:120–156. -/
-theorem resolve_free_node (N : ℕ) :
-    ∀ {m k n : ℕ} {F : FlagSignature m k} (A : OrdinaryFlag F n)
-      (selected : Fin k) (T : ℕ → ℝ), Tendsto T atTop atTop →
-      HeightBound (fun q => A.sequence.scale q (F.freeNode selected)) T N →
-      Nonempty (ResolvedFreeNode A selected T) := by
-  induction N using Nat.strong_induction_on with
-  | h N ih =>
-    intro m k n F A selected T hT hheight
-    obtain ⟨σ, hσ, hsmall | hlower⟩ := select_log_comparison
-      (A.sequence.diverges (F.freeNode selected)) hT
-    · exact ⟨ResolvedFreeNode.prepend_restriction A selected T σ hσ
-        (ResolvedFreeNode.stop (restrictFlag A σ hσ) selected (T ∘ σ) hsmall)⟩
-    · let B := restrictFlag A σ hσ
-      have hTB : Tendsto (T ∘ σ) atTop atTop := hT.comp hσ.tendsto_atTop
-      have hheightB : HeightBound (fun q => B.sequence.scale q (F.freeNode selected)) (T ∘ σ) N :=
-        hheight.subsequence σ hσ
-      obtain ⟨I⟩ := logarithmInsertionFree B selected
-      cases N with
-      | zero =>
-        exact ⟨ResolvedFreeNode.prepend_restriction A selected T σ hσ
-          (ResolvedFreeNode.finish_insertion I hTB hlower hheightB
-            (fun j hj => insertion_residual_smallLog I.toLogarithmInsertion hTB hheightB j hj))⟩
-      | succ N =>
-        by_cases hnew : ∃ j, j ∉ Set.range I.oldNode
-        · obtain ⟨fresh, hfresh⟩ := hnew
-          obtain ⟨child, hchild⟩ := I.new_free fresh hfresh
-          have hchildHeight : HeightBound (fun q => I.flag.sequence.scale q (I.signature.freeNode child))
-              ((T ∘ σ) ∘ I.subsequence) N := by
-            rw [hchild]
-            exact insertion_residual_height I.toLogarithmInsertion hTB hheightB fresh hfresh
-          obtain ⟨D⟩ := ih N (Nat.lt_succ_self N) I.flag child ((T ∘ σ) ∘ I.subsequence)
-            (hTB.comp I.strictMono.tendsto_atTop) hchildHeight
-          exact ⟨ResolvedFreeNode.prepend_restriction A selected T σ hσ
-            (ResolvedFreeNode.descend_insertion I hTB hlower hheightB fresh hfresh child hchild D)⟩
-        · exact ⟨ResolvedFreeNode.prepend_restriction A selected T σ hσ
-            (ResolvedFreeNode.finish_insertion I hTB hlower hheightB
-              (fun j hj => (hnew ⟨j, hj⟩).elim))⟩
-
 /-- Resolving one chain preserves every old free node already satisfying the
 reference cut, including the selected root itself. -/
 theorem ResolvedFreeNode.preserves_small {m k n : ℕ} {F : FlagSignature m k}
@@ -171,12 +120,5 @@ theorem ResolvedFreeNode.preserves_small {m k n : ℕ} {F : FlagSignature m k}
   · subst i
     exact E.selected_free_if_small hsmall
   · exact E.old_free i hi hsame
-
-#print axioms ResolvedFreeNode.preserves_small
-#print axioms ResolvedFreeNode.stop
-#print axioms ResolvedFreeNode.prepend_restriction
-#print axioms ResolvedFreeNode.finish_insertion
-#print axioms ResolvedFreeNode.descend_insertion
-#print axioms resolve_free_node
 
 end Hilbert16.FlagSequences

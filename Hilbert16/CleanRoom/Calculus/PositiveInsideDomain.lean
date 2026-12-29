@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.Terminal
 import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
 /-! # Points inside a band lie in the inner terminal domain
 
 Past the common start the good contours of one geometry are ordered with their collars: the outer edge of the collar of
@@ -10,7 +8,6 @@ inner edge of its own collar, or below the last good contour in the last band, l
 last good contour, and in the inner terminal domain of a narrowing.
 Source: `02-flags.tex:581–634`; `03-separation.tex:270–294,1288–1299`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,8 +69,5 @@ theorem mem_terminal_of_band {P : FreePath F} (G : AngularGeometry P) (sign : Bo
     have ord := (G.room sign j).ordered z.re hj'
     have hsw := (G.room sign j).side_positive z.re hj'
     linarith [ord.2.1]
-
-#print axioms good_add_collar_lt_of_lt
-#print axioms mem_terminal_of_band
 
 end Hilbert16.CleanRoom

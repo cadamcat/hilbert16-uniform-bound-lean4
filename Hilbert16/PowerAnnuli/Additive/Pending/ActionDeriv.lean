@@ -1,24 +1,8 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ComplexifyPath
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.CoordDerivReal
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.FderivDirection
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ComplexifyPath
 import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.CoordDerivReal
 import Hilbert16.PowerAnnuli.Pending.LogPowerDynamics
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalModels.RealFactorCharts
 /-!
 # Residual path: `action_deriv`
 -/

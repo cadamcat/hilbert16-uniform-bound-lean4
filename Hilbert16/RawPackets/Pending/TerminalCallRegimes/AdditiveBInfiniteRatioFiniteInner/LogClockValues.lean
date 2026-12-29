@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentPoint
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ClockAnalytic
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CutLogTail
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 /-! # The positive clocks retained by the action cut graph
 
 The old clocks, physical cuts and new central action endpoint are kept
@@ -14,7 +10,6 @@ as literal positive quantities on the original independent open base.
 Source: 10-terminal.tex:890–945; 11-counting.tex:724–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Graphs

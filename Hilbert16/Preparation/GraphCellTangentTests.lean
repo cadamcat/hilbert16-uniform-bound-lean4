@@ -1,8 +1,6 @@
 import Hilbert16.Preparation.CellFibers
-import Hilbert16.Preparation.DerivativeDefinabilityStatement
 import Hilbert16.Preparation.GraphTangentTests
 import Hilbert16.Preparation.ScalarCellTopology
-import Hilbert16.Preparation.Statements
 /-!
 # Tangent tests on all fibers of analytic graph cells
 

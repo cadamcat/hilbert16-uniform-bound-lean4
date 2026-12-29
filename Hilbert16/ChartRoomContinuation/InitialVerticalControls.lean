@@ -1,16 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialFreeInputJetsOfChart
+import Hilbert16.ChartRoomContinuation.InitialVerticalLogGapJets
 import Hilbert16.ChartRoomContinuation.InitialFreeVerticalPolynomial
 import Hilbert16.ChartRoomContinuation.InitialVerticalAngularErrors
-import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.ChartRoomContinuation.InitialVerticalLogGapJets
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # The common vertical and free-input controls of selected columns -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -69,7 +62,5 @@ theorem initialVerticalControls_exists {m k : ℕ} {F : FlagSignature m k}
   intro j a r w ja rN hw
   exact jet P D u J M p fraction column (fun l => jetLe.trans (logs l)) polynomial real
     j a r w ja (rN.trans (le_max_right _ _)) hw
-
-#print axioms initialVerticalControls_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

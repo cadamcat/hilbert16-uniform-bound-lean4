@@ -1,7 +1,6 @@
 import Mathlib.Topology.Order.IntermediateValue
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
 import Hilbert16.PackageProofs.SourceRatios.FringeComparisons
 /-!
 # Retained phases and reciprocal cosine margins
@@ -61,73 +60,6 @@ theorem signedPhase_lt_pi_div_two (geometry : AngularGeometry P) {sign : Bool}
     change 0 < Real.cos (f t) at hpositive
     rw [heq, Real.cos_pi_div_two] at hpositive
     exact (lt_irrefl 0) hpositive
-
-/-- The side-width reserve forces a reciprocal-rate owning cosine below
-the inner stop, even when the point lies above its good contour. -/
-theorem owning_cosine_ge_of_side_margin (geometry : AngularGeometry P) {sign : Bool}
-    {j : Fin m} {z : ℂ} {M : ℝ} (hz : z ∈ (geometry.room sign j).domain)
-    (hheight : 0 ≤ signedHeight sign z) (herror : geometry.error.value z.re ≤ 1 / 2)
-    (hM : 0 < M)
-    (hwidth : geometry.epsilon j / (M * P.rate j z.re ^ 2) ≤ (geometry.room sign j).sideWidth z.re)
-    (hstop : signedHeight sign z ≤ (geometry.room sign j).side z.re -
-      (geometry.room sign j).sideWidth z.re) :
-    geometry.epsilon j / (Real.pi * M * P.rate j z.re) ≤
-      Real.cos (((geometry.determination sign j).logarithm j z).im) := by
-  let u := z.re
-  let v := signedHeight sign z
-  let b := (geometry.room sign j).side u
-  let L := P.rate j u
-  let f := Hilbert16.PackageProofs.HolomorphicProxies.signedPhase geometry sign j j u
-  have hL : 0 < L := geometry.rates_positive sign j u hz.1
-  have herr : geometry.error.value u < 1 := lt_of_le_of_lt herror (by norm_num)
-  have hv : atHeight sign u v ∈ (geometry.room sign j).domain := by
-    simpa only [u, v, Hilbert16.PackageProofs.HolomorphicProxies.atHeight_signedHeight] using hz
-  have horder := (geometry.room sign j).ordered u hz.1
-  have hside := (geometry.room sign j).side_positive u hz.1
-  have hvb : v < b := by dsimp only [v, b, u]; linarith only [hstop, hside]
-  have hmem (t : ℝ) (ht : t ∈ Icc v b) :
-      atHeight sign u t ∈ (geometry.room sign j).domain := by
-    apply (Hilbert16.PackageProofs.HolomorphicProxies.atHeight_mem_band_iff _ _ _).mpr
-    have hvlow := ((Hilbert16.PackageProofs.HolomorphicProxies.atHeight_mem_band_iff _ _ _).mp hv).2.1
-    exact ⟨hz.1, hvlow.trans_le ht.1, ht.2.trans_lt (by dsimp only [b]; linarith only [horder, hside])⟩
-  have hderiv (t : ℝ) (ht : t ∈ Icc v b) := Hilbert16.PackageProofs.HolomorphicProxies.hasDerivAt_signedPhase geometry (l := j) (hmem t ht)
-  have hcont : ContinuousOn f (Icc v b) := fun t ht => (hderiv t ht).continuousAt.continuousWithinAt
-  have hdiff : DifferentiableOn ℝ f (Ioo v b) := fun t ht =>
-    (hderiv t (Ioo_subset_Icc_self ht)).differentiableAt.differentiableWithinAt
-  obtain ⟨t, ht, hslope⟩ := exists_deriv_eq_slope f hvb hcont hdiff
-  have hspeed := geometry.angular_speed sign j j (atHeight sign u t) le_rfl
-    (hmem t (Ioo_subset_Icc_self ht))
-  rw [Hilbert16.PackageProofs.HolomorphicProxies.atHeight_re] at hspeed
-  have hlower : L / 2 ≤ deriv f t := by
-    rw [(hderiv t (Ioo_subset_Icc_self ht)).deriv]
-    have hpay := mul_le_mul_of_nonneg_right herror hL.le
-    have h := (abs_le.mp hspeed).1
-    dsimp only [L, u] at *
-    linarith only [h, hpay]
-  have hgrowth := (le_div_iff₀ (sub_pos.mpr hvb)).mp (hlower.trans_eq hslope)
-  have hfV := Hilbert16.PackageProofs.HolomorphicProxies.signedPhase_nonnegative geometry hv le_rfl hheight (herror.trans (by norm_num))
-  have hfB := signedPhase_lt_pi_div_two geometry (hmem b (right_mem_Icc.mpr hvb.le)) le_rfl herr
-  have hmargin : L / 2 * (geometry.room sign j).sideWidth u ≤ Real.pi / 2 - f v := by
-    have hpay := mul_le_mul_of_nonneg_left hstop (half_pos hL).le
-    dsimp only [v, b, u, f] at *
-    linarith only [hgrowth, hfB, hpay]
-  have hsin := Real.mul_le_sin
-    (show 0 ≤ Real.pi / 2 - f v by linarith only [hmargin, mul_nonneg (half_pos hL).le hside.le])
-    (show Real.pi / 2 - f v ≤ Real.pi / 2 by linarith only [hfV])
-  rw [Real.sin_pi_div_two_sub] at hsin
-  have hscaled := mul_le_mul_of_nonneg_left hmargin
-    (div_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos).le
-  have hcos : L * (geometry.room sign j).sideWidth u / Real.pi ≤ Real.cos (f v) := by
-    calc
-      _ = 2 / Real.pi * (L / 2 * (geometry.room sign j).sideWidth u) := by ring
-      _ ≤ _ := hscaled.trans hsin
-  have hprod := (div_le_iff₀ Real.pi_pos).mp hcos
-  have hprodScaled := mul_le_mul_of_nonneg_left hprod (mul_pos hM hL).le
-  have hwidthMul := (div_le_iff₀ (mul_pos hM (sq_pos_of_pos hL))).mp hwidth
-  have hresult : geometry.epsilon j / (Real.pi * M * L) ≤ Real.cos (f v) := by
-    apply (div_le_iff₀ (mul_pos (mul_pos Real.pi_pos hM) hL)).mpr
-    nlinarith only [hprodScaled, hwidthMul]
-  simpa only [f, cos_signedPhase, u, v, L, Hilbert16.PackageProofs.HolomorphicProxies.atHeight_signedHeight] using hresult
 
 /-- Comparable owning and retained rates transfer the owning margin;
 widely separated rates instead make the retained phase uniformly central. -/

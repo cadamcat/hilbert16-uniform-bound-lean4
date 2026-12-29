@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LaterWordJoinLoose
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
 import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Properties
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.Retest.FormalArray
 /-! # Room-restored later requests -/
 
 noncomputable section

@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
 import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.GoodUnique
 /-! # Good contours of a later contour setup lie above those of an earlier geometry -/
 

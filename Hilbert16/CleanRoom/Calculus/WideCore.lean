@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Room
 import Hilbert16.TerminalModels.RealFactorCharts
 /-! # A scalar on another real room of its frame
 
@@ -16,7 +10,6 @@ every point of a product room inside the real room of a chart, the atlas with th
 packet on this product room.
 Source: `04-calculus.tex:46–77,90–158,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -134,10 +127,6 @@ theorem wideCore_agrees {K : PacketCore Tag F n b} (own : K.toPacketAtlas = atla
   rw [← K.realFunction_identity x hK]
   exact (wideCore_value hx ⟨(K.realCentral x hK).representative, (K.realCentral x hK).contains,
     (K.realCentral x hK).same_lift.trans lift⟩)
-
-#print axioms wideCore
-#print axioms wideCore_value
-#print axioms wideCore_agrees
 
 end Wide
 

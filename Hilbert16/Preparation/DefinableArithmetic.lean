@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.DefinableFunctions
 import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.Statements
 /-!
 # Arithmetic of definable scalar functions
 

@@ -1,19 +1,10 @@
 import Hilbert16.ChartRoomContinuation.InitialCappedLargeVertical
+import Hilbert16.ChartRoomContinuation.InitialCappedSmallVertical
+import Hilbert16.FlagPaths.CxCapped
 import Hilbert16.ChartRoomContinuation.InitialCappedSectorRate
 import Hilbert16.ChartRoomContinuation.InitialCappedSmallRatio
-import Hilbert16.ChartRoomContinuation.InitialCappedSmallVertical
-import Hilbert16.FlagPaths.CxCapAux
-import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-! # Second vertical jets of the capped free gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -213,7 +204,5 @@ theorem initialCapped_vertical_jets_exists {J K W : ℝ} (realCap : 0 ≤ J)
     exact mul_le_mul (mul_le_mul_of_nonneg_right (le_max_left _ _) (zero_le_one.trans gapOne))
       (plog_mono_pow gapOne (le_max_left _ _)) (plog_nonneg gapOne _) (by
         exact mul_nonneg (largeNonnegative.trans (le_max_right _ _)) (zero_le_one.trans gapOne))
-
-#print axioms initialCapped_vertical_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,78 +1,14 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FrameMaps.FiniteMapDomainPreparation
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.FinitePayloadLibraryData
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.PayloadCommonProduction
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadLawSupplier
-import Hilbert16.FramePolynomial.PayloadPacketOfData
-import Hilbert16.FramePolynomial.Pending.CanonicalFramePolyPath.Design.ConstructedTransportInputs
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.AtomicResidualContextSupply
 import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
-import Hilbert16.RawPackets.AtomicFramePacketConstruction
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicResidualRawCompilation
-import Hilbert16.RawPackets.ConcreteChartFramedRawSelection
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.AtomicResidualPacketData.NativeControls
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.AtomicRoomTransport
+import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.MapRoomTransport
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.PolynomialRoomTransport
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportDef
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Recipe
-import Hilbert16.TerminalAtlas.RootAdapter.JointInput
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalAtomicUniformSupplier
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalLargeContextUniform
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalScalarTerminalShape
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedOriginalUniformSquare
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalScalarTerminalShape
 /-! # The uniform original scalar with its terminal representatives
 
 The literal atomic library supplies the controlled families through the
@@ -80,7 +16,6 @@ residuals, inverse monomials and square sum. Select the normalization
 with the uniform datum law and terminal raws on that square.
 Source: `04-calculus.tex:95–122,223–241,245–354`, `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -175,7 +110,5 @@ theorem exists_uniform_large_candidate (H : AtomicFrameChart A)
   refine ⟨raw,N,⟨laws.forward,complex,.inl largeFrame⟩,largeFrame.uniform_original_context,law,?_⟩
   rw [exactCore]
   exact terminal_raw_of_framePolyPayloadCore N.recipe.squares.tuple (sumSquaresPoly T.equationCount) Z
-
-#print axioms exists_uniform_large_candidate
 
 end Hilbert16.TerminalAtlas.RootAdapter

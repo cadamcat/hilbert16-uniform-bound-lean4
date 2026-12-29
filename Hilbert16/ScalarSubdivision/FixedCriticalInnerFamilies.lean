@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
 import Hilbert16.ScalarSubdivision.PreparedInnerDrop
-import Hilbert16.ScalarSubdivision.PreparedInnerDropFamilies
-import Hilbert16.ScalarSubdivision.PreparedInnerFamilies
-import Hilbert16.ScalarSubdivision.PreparedInnerSlopeBoxes
-import Hilbert16.ScalarSubdivision.PreparedInnerSubdivision
-import Hilbert16.ScalarSubdivision.PreparedPureScales
+import Hilbert16.ScalarSubdivision.FullCriticalPreparations
 import Hilbert16.ScalarSubdivision.PreparedSmallSlopeFamily
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
+import Hilbert16.ScalarSubdivision.PreparedInnerSubdivision
 /-! # Actual inner families in a previously fixed full critical preparation -/
 
 noncomputable section
@@ -99,8 +82,5 @@ theorem FullCriticalPreparation.inner_orderDrop_family (F : FullCriticalPreparat
     exact Or.inr ⟨hne, hboxes earlier (F.partition.cell c.val) hV
       (F.partition.definableCell c.val) c.property (F.prepared c.val) hne
       ⟨c.val, rfl⟩ (F.radius_bounds c.val)⟩
-
-#print axioms FullCriticalPreparation.inner_box_family
-#print axioms FullCriticalPreparation.inner_orderDrop_family
 
 end Hilbert16.ScalarSubdivision

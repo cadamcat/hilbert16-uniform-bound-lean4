@@ -2,10 +2,8 @@ import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Analytic.Constructions
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.PreparedUnitBounds
+import Hilbert16.Blueprint.PrimitiveModels
 /-! # Uniform bounds for finite nonvanishing holomorphic families -/
 
 noncomputable section
@@ -55,8 +53,5 @@ theorem finite_complex_units_bounded {n N : ℕ} {S W : Set (ComplexSpace n)}
       simpa only [T, Fin.append_left] using norm_le_pi_norm (T z) (Fin.castAdd N i)).trans ht
   · exact (show ‖(U i z)⁻¹‖ ≤ ‖T z‖ by
       simpa only [T, Fin.append_right] using norm_le_pi_norm (T z) (Fin.natAdd N i)).trans ht
-
-#print axioms complex_argumentCube_isCompact
-#print axioms finite_complex_units_bounded
 
 end Hilbert16.ScalarSubdivision

@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
 import Hilbert16.MixedLayers.FastGraphBound
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.CompositionSeries
-import Hilbert16.MixedLayers.Pending.FastGraphFix
-import Hilbert16.MixedLayers.Pending.FieldRowNorm
 import Hilbert16.MixedLayers.Pending.ImbalanceDegreeBound
 import Hilbert16.MixedLayers.Pending.SnormCoeff
-import Hilbert16.MixedLayers.Pending.SnormLeCoeff
-import Hilbert16.MixedLayers.Pending.SnormVcompStrict
 noncomputable section
 
 namespace Hilbert16.MixedLayers

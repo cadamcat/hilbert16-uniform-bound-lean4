@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.PathEstimates
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
 import Hilbert16.OneRateLayers.PathSupply.PathStart
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedControlledGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedTestGeometry
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.FamilyCommonStarts
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.FamilyOrderData
 /-! # Later-order controls on the actual aimed tests -/
 
 noncomputable section

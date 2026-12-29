@@ -1,7 +1,3 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.Writing
 import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Recentering prepared writings
@@ -83,11 +79,6 @@ noncomputable def Writing.recenter (hP : ReducedAlgebra P) {C : Set (Space (n + 
     (hne : ∀ z ∈ C, z (Fin.last n) ≠ θ' (Fin.init z)) : Writing P C f :=
   W.pullback hP id (fun _ => rfl) (fun _ hz => hz) hθ' F (Or.inl hne)
 
-theorem Writing.recenter_θ (hP : ReducedAlgebra P) {C : Set (Space (n + 1))}
-    {f : Space (n + 1) → ℝ} (W : Writing P C f) {θ' : Space n → ℝ} (hθ' : P θ')
-    (F : DistFactor P C (fun z => dist₁ W.θ z) θ')
-    (hne : ∀ z ∈ C, z (Fin.last n) ≠ θ' (Fin.init z)) : (W.recenter hP hθ' F hne).θ = θ' := rfl
-
 /-- On a graph, a writing collapses to zero exponents around any center. -/
 noncomputable def Writing.collapse (hP : ReducedAlgebra P) {C : Set (Space (n + 1))}
     {f : Space (n + 1) → ℝ} (W : Writing P C f) {φ : Space n → ℝ} (hφ : P φ)
@@ -155,10 +146,5 @@ noncomputable def Writing.collapse (hP : ReducedAlgebra P) {C : Set (Space (n + 
         rw [hpow z hz _ (Or.inr ⟨j, rfl⟩)]
       rw [hargs]
       simp }
-
-theorem Writing.collapse_θ (hP : ReducedAlgebra P) {C : Set (Space (n + 1))}
-    {f : Space (n + 1) → ℝ} (W : Writing P C f) {φ : Space n → ℝ} (hφ : P φ)
-    (hgraph : ∀ z ∈ C, z (Fin.last n) = φ (Fin.init z)) {θ' : Space n → ℝ} (hθ' : P θ') :
-    (W.collapse hP hφ hgraph hθ').θ = θ' := rfl
 
 end Hilbert16.SetCells.Reduced

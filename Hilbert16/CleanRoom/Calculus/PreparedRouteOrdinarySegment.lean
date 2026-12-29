@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
 import Hilbert16.CleanRoom.Calculus.PreparedRoutePhysicalJetLimits
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.RegimeNear
-import Hilbert16.CleanRoom.RoomNear
 import Hilbert16.CleanRoom.StrictSegment
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.EliminationCharts.FullReplayJets
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.EliminationCharts.TaylorDerivatives
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Uniform prepared jet estimates on the actual ordinary segments -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -137,9 +114,5 @@ theorem selected_positive_uniform_segment {R : RealPacketField Tag F n b} {B : P
   exact mul_le_mul_of_nonneg_right
     ((pow_le_pow_left₀ (Nat.cast_nonneg (n+k)) (le_add_of_nonneg_right zero_le_one) q).trans
       (pow_le_pow_right₀ hd hq)) hK.le
-
-#print axioms selected_independent_jet_common_limit
-#print axioms tendsto_of_common_prepared_limit
-#print axioms selected_positive_uniform_segment
 
 end Hilbert16.CleanRoom.Route

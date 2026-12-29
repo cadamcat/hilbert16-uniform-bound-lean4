@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Pending.UniformChildUpgradeOfMembers
 import Hilbert16.Separation.Pending.UniformMemberTransportFar
+import Hilbert16.Separation.Pending.UniformChildUpgradeOfMembers
 import Hilbert16.Separation.Pending.UniformMemberUpgrade
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.SelectedTest
 /-!
 # Transport of a family upgrade to every member, with common constants
 
@@ -374,24 +359,5 @@ theorem exists_uniform_upgrade_transport_withDonor {D : PacketData C} {p : Fin m
   refine ⟨Uchild, fun q => ?_⟩
   rw [hUchild q]
   exact ⟨hcontour q, hUlevel q⟩
-
-/-- A family upgrade of the next family of a uniform child transition gives uniform earlier-child
-upgrades. Source: 03-separation.tex:901 to 907, 1045–1058, 1065–1116, 1243–1256, 1336–1427. -/
-theorem exists_uniform_upgrade_transport {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : UniformPrefixFamily D p ell) (c : ℝ) (hp : p.val + 1 < m)
-    (below : UniformEarlierUpgrades P c)
-    (P' : UniformPrefixFamily D ⟨p.val + 1, hp⟩ (Function.update ell p c))
-    (I : ∀ q, ChildIsolation (P.member q) c (below.upgrades q) hp)
-    (hnext : ∀ q, (I q).next = P'.member q)
-    (B : CoupledProxyFamily P'.coupling.coupled)
-    (hB : ProxyNarrowingControls B)
-    (hnarrow : ∃ K T : ℝ, ∀ q,
-      (B.narrowing q).geometry.commonStart ≤ max ((P'.source.family.test q).workingAnchor + K) T)
-    (upgrade : PrecedingTransitionUpgrade P'.coupling.coupled B)
-    (zero : ZeroSubtree C.tree (PacketLabel.child p (prefixCoefficients ell p) c)) :
-    Nonempty (UniformChildUpgrade P c) := by
-  obtain ⟨Uchild, _⟩ :=
-    exists_uniform_upgrade_transport_withDonor P c hp below P' I hnext B hB hnarrow upgrade zero
-  exact ⟨Uchild⟩
 
 end Hilbert16.Separation

@@ -1,31 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Subarc
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Actual
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.LetterDef
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Pending.InputDeriv
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Room
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Subarc
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.BoxKernels.SimpleZero.MixRep
-import Hilbert16.BoxKernels.SimpleZero.MixSubarc
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.GenericSubarc
+import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Actual
+import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Pending.InputDeriv
 /-!
 # Actual subarcs represented by ordinary letters
 

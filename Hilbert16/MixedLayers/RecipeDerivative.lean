@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.TerminalRecipe
 /-!
 # Ambient derivatives of mixed terminal recipes

@@ -1,47 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.IndependentDerivatives.SourceControls.FactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.OrdinaryCongruenceTransport
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesFactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandFactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
 import Hilbert16.OwningSymbols.Pending.ScaleProduct
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
+import Hilbert16.OwningSymbols.ExpBackgroundDefs
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
+import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandFactorsBeforeCeiling
 /-! # Source factors of the retained scale series
 
 The background exponential has a fixed root factor, both at the last
@@ -50,7 +12,6 @@ combines this exponential with the displayed monomial, and passes its
 factor through the scale identity on the same determination.
 Source: `04-calculus.tex:141–158,315–402,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -140,9 +101,5 @@ theorem retainedSymbolSeries_factorsBeforeCeiling (C : PacketCore Tag F n b) (D 
     (retainedSymbolSeries C D i hi slot σ sources).FactorsBeforeCeiling :=
   symbolDescent_factorsBeforeCeiling C D i hi slot σ sources (retainedScaleInput C D i hi)
     (retainedScaleSeries_factorsBeforeCeiling C D i hi) fixed
-
-#print axioms retainedExpCoef_factorsBeforeCeiling
-#print axioms retainedScaleCoef_factorsBeforeCeiling
-#print axioms retainedSymbolSeries_factorsBeforeCeiling
 
 end Hilbert16.RetestCompatibility.DerivativePassive

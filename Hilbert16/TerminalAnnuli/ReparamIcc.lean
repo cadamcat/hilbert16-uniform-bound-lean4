@@ -130,7 +130,4 @@ theorem clock_reparam_Icc {θ v θ' G : ℝ → ℝ} {α β : ℝ} (hαβ : α <
     rw [heqθ hs, clampTime_of_mem hs] at h
     exact h
 
-#print axioms linExt_hasDerivAt
-#print axioms clock_reparam_Icc
-
 end Hilbert16.TerminalAnnuli

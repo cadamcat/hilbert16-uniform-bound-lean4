@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepIdentity
 import Hilbert16.TerminalAnnuli.StepOp
-import Hilbert16.TerminalAnnuli.StepSolve
 import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Step iterations over expression room arguments
@@ -529,34 +520,6 @@ theorem iterExprX_eval (B : StepBox S) (G : StepBundle P S) (R : ℝ)
           (stepPt N (bundleRoom G z) k (stepIter B N (bundleRoom G z) k))
           from rfl]
 
-theorem iterExprX_regular (B : StepBox S) (G : StepBundle P S) (R : ℝ)
-    (hR : 0 < R) (N : ℕ) (hN : (N : ℝ) ≠ 0) (z : Space D) (k : ℕ)
-    (hG : BundleReg G z)
-    (hRb : ∀ l, l ≤ k → (∀ j, (fun _ : Fin 1 =>
-        ((rateLeftX (P := P) G N l j)).eval z) ∈
-        Metric.ball (expOp R hR).center (expOp R hR).radius) ∧
-      (∀ j, (fun _ : Fin 1 => ((rateRightX (P := P) G N l j)).eval z) ∈
-        Metric.ball (expOp R hR).center (expOp R hR).radius))
-    (hball : ∀ j, j ≤ k → B.scale (stepPt N (bundleRoom G z) j
-      (((iterExprX (P := P) B G R hR N j)).eval z)) ∈
-      Metric.ball B.op.center B.op.radius) :
-    ((iterExprX (P := P) B G R hR N k)).RegularAt z := by
-  induction k with
-  | zero =>
-      simp only [iterExprX]
-      exact hG.input
-  | succ k ih =>
-      have e1 : (iterExprX (P := P) B G R hR N (k + 1))
-          = stepNextX (P := P) B G R hR N k
-            (iterExprX (P := P) B G R hR N k) := rfl
-      rw [e1]
-      exact stepNextX_regular B G R hR N k hN _ z hG
-        (ih (fun l hl => hRb l (le_trans hl (Nat.le_succ _)))
-          (fun j hj => hball j (le_trans hj (Nat.le_succ _))))
-        (fun j => ((hRb k (Nat.le_succ k)).1 j))
-        (fun j => ((hRb k (Nat.le_succ k)).2 j))
-        (hball k (Nat.le_succ k))
-
 /-! ## Rate margins -/
 
 def mRateLNeg (G : StepBundle P S) (R : ℝ) (N k : ℕ)
@@ -945,10 +908,5 @@ theorem iterTransferX (B : StepBox S) (G : StepBundle P S) (R : ℝ)
   rw [heval, hRoom, stepIter_eq M B N hN x hx hbig N le_rfl]
   exact (stepIter_eq M B N hN x hx hbig N le_rfl).symm.trans
     (transfer_eq_stepIter M B N hN x hx hbig).symm
-
-#print axioms iterExprX_eval
-#print axioms iterExprX_regular
-#print axioms substBallX
-#print axioms iterTransferX
 
 end Hilbert16.TerminalAnnuli

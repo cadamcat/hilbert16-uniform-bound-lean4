@@ -1,5 +1,5 @@
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
 import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
+import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
 /-! # Compact inner coefficients from the actual balance radius -/
 
 noncomputable section
@@ -68,10 +68,5 @@ theorem normalizedLowerCoefficients_mem_centered {n : ℕ} (leading : ℝ)
   · obtain ⟨j, hj⟩ := normalizedLowerCoefficients_positive_lower leading lower hs hK hlower hpos
     exact hj.trans (Finset.single_le_sum (fun k _ => abs_nonneg
       (normalizedLowerCoefficients leading lower s k)) (Finset.mem_univ j))
-
-#print axioms normalizedLowerCoefficients_abs
-#print axioms normalizedLowerCoefficients_bound
-#print axioms normalizedLowerCoefficients_positive_lower
-#print axioms normalizedLowerCoefficients_mem_centered
 
 end Hilbert16.ScalarSubdivision

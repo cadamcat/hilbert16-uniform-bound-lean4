@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
-import Hilbert16.Blueprint.Systems
 /-! # Vertical drift of a family with a forward strip and bounded ordinary derivatives -/
 
 noncomputable section

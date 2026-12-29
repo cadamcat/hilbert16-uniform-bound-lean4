@@ -1,36 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFresh
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleDirections
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthRatio
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.PrefixSupport
 /-! # The linearized equation of a scalar replacement -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -111,10 +81,5 @@ theorem slope_direct {u : Fin (E.d+1)} (G : ScheduledRatioGraph D (p.slot u) ν 
   filter_upwards [(G.inputs uncut).eventually zero, (G.inputs uncut).eventually direct] with x h h'
   rw [slope, sub_apply, h, zero_sub, abs_neg]
   exact h'
-
-#print axioms slope_zero
-#print axioms slope_bounded
-#print axioms forward_bounded
-#print axioms slope_direct
 
 end Hilbert16.CleanRoom.Route.ScheduledRatioGraph

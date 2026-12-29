@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RegularSubdivision.RegularRooms
-import Hilbert16.ScalarSubdivision.LocalStateRootCharts
-import Hilbert16.ScalarSubdivision.StateArgumentBalls
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateRootSelection
 /-! # Nonvanishing and regular-root terminal argument rooms
 
 The rooms of the regular box induction are the regular rooms, whose

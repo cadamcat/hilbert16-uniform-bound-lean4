@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayExtendColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayExtendColumns
 /-! # Assigning the new tangent to the added coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -115,9 +99,5 @@ theorem lift_free (member : p ∈ E.path) (i : Fin D.k) (fresh : i ∉ range X.f
   have eq := R.complete.oldFree.injective h.choose_spec
   rw [liftDirections, R.pair.unselected _ _ _ _ outside]
   simp only [incoming, Fin.append_right, h, dite_true, eq]
-
-#print axioms incoming_norm
-#print axioms lift_extra
-#print axioms lift_free
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

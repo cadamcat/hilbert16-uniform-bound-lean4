@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.Retest.JetProduct
 /-!
 # Positional product rules for smooth independent jets
 
@@ -144,9 +142,3 @@ theorem independentJet_sub {f g : ComplexSpace d → ℂ} {U : Set (ComplexSpace
     rfl
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.fderiv_listSum_apply
-#print axioms Hilbert16.PacketCalculus.derivativePartitions_sublist
-#print axioms Hilbert16.PacketCalculus.independentJet_mul
-#print axioms Hilbert16.PacketCalculus.independentJet_add
-#print axioms Hilbert16.PacketCalculus.independentJet_sub

@@ -2,43 +2,12 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
 import Hilbert16.MixedLayers.Weighted.TransitionDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.LogAbsorb
 import Hilbert16.OneRateLayers.Pending.TransitionWindow
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.ScalarBudget2
-import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
+import Hilbert16.MixedLayers.Weighted.Pending.Motion
+import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
+import Hilbert16.OneRateLayers.Pending.LogAbsorb
 /-!
 # Transitions of a charge chart at absent labels and before the leading node
 -/

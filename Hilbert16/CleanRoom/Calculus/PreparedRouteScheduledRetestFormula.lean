@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.DifferentiatedFormulas
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedBounds
-import Hilbert16.CleanRoom.RetainedCoordinates
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.FlagSequences.ExponentTransport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
 /-! # Formula germs and bounds on the selected prepared retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -111,7 +95,6 @@ theorem formula_germ {x : Space (D.n + D.k)} (h : ∀ᶠ z in 𝓝 x, p.AtPoint 
     exact congrArg (fun v : ComplexSpace s => (G v).re)
       (funext fun i => congrArg Complex.ofReal (hz i))
 
-
 variable {p} {sub : ℕ → ℕ}
 
 namespace SameStage
@@ -145,11 +128,6 @@ theorem germs (h : p.SameStage sub compare) :
   filter_upwards [coincides, D.anchors.ordinary_converges.eventually (ball_mem_nhds _ hr)]
     with a ha hc
   exact ha (D.anchors.point a) hc rfl
-
-theorem values (h : p.SameStage sub compare) (f : PacketFormula (E.d + 1) E.n E.m E.k) :
-    ∀ᶠ a in atTop, ∀ᶠ y in 𝓝 (D.anchors.point a),
-      PacketFormula.value D.slots (p.raise f) y = PacketFormula.value E.slots f (p.project y) :=
-  h.germs.mono fun _ ha => p.formula_germ ha f
 
 private theorem projected_dist (p : ScheduledPreparedRetention E D) (t : Space D.n) :
     dist (t ∘ p.ordinary) E.b ≤ dist t D.b := by
@@ -266,10 +244,5 @@ theorem admissible (h : p.SameStage sub compare) (f : PacketFormula (E.d + 1) E.
     exact congrArg Complex.ofReal eq.symm
 
 end SameStage
-
-#print axioms formula_germ
-#print axioms SameStage.matched_ordinary_limits
-#print axioms SameStage.bound
-#print axioms SameStage.admissible
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

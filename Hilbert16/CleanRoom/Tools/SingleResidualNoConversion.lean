@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Tools.AffineInsertionShape
 import Hilbert16.CleanRoom.Tools.SingleResidualTrace
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-! Once the ordinary residual is introduced, there are no remaining
 unprotected free nodes. The rest of the saturation is a selection
 and introduces no additional ordinary or scale slots. Source:
 `02-flags.tex:159–188`, `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences.SingleResidualTrace
@@ -33,7 +27,5 @@ theorem noConversion {E : RetainingExtension A} {start : Option (Fin k)}
     obtain ⟨middle,nodes,ordinary⟩ := ihBefore h
     obtain ⟨last,nodes',ordinary'⟩ := ihAfter middle
     exact ⟨last,nodes'.comp nodes,ordinary'.comp ordinary⟩
-
-#print axioms noConversion
 
 end Hilbert16.FlagSequences.SingleResidualTrace

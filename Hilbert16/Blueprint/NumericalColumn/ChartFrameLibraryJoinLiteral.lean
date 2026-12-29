@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryJoin
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.Blueprint
 

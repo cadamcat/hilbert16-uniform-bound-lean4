@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.Pending.InnerGoodImBound
 import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
 /-!
 # The free-logarithm barrier on a family with common forward readiness

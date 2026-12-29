@@ -1,27 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NumberCutoffGtEngine
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.CutoffGtBounded
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.CutoffGtSmall
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GapDynamics
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
 /-! # The bounded-slope cutoff ratio beyond the outer index with a factor free of the geometry constants
 
 The ratio of a cutoff source whose leading child lies beyond the outer index to a preceding-fringe target of bounded
@@ -30,8 +8,6 @@ slope (`exists_bounded_cutoff_gt_ratio_core`) with a factor which reads no const
 most `C K e^{Δ/2}`, is at most the preceding gap speed times `e^{Δ/2}` once the preceding gap at the source is at least
 `C² K`, a level of the threshold. The gap constant of the small regime reads the angles only.
 Source: `03-separation.tex:574–616, 640–700`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -677,7 +653,5 @@ theorem exists_bounded_cutoff_gt_ratio_core_absolute (G : CoupledFamily A E p el
       _ = Real.exp (Real.log (c' * B.comparison) + g0 + fp) := by
           rw [Real.exp_add, Real.exp_add, Real.exp_log hpos2]; ring
       _ ≤ _ := Real.exp_le_exp.mpr hexpo
-
-#print axioms exists_bounded_cutoff_gt_ratio_core_absolute
 
 end Hilbert16.CleanRoom

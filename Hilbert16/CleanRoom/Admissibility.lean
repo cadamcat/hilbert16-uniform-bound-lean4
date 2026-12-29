@@ -1,29 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.Chronology
 import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.Factors
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.MonomialProducts
-import Hilbert16.CleanRoom.PassiveChanges
-import Hilbert16.CleanRoom.PrefixBounds
-import Hilbert16.CleanRoom.Retest
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Segment
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoredFactors
-import Hilbert16.CleanRoom.StructuralList
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Admissible widths, promotions and completed segments
 
@@ -33,7 +8,6 @@ All differentiations of its logarithm here hold the other independent
 inputs fixed.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -57,14 +31,6 @@ def Width.Regular (U : Endpoint source) (w : StageWidth U) : Prop :=
   ∃ c : ℝ, 0 < c ∧ Tendsto (U.history.value w.unit ∘ U.anchors.point) atTop (𝓝 c)
 
 def Width.current (U : Endpoint source) (w : StageWidth U) := U.history.value w.formula
-
-/-- An eventual floor uses only a bounded log remainder as its unit.
-Source: `05-elimination.tex:598–605`. -/
-def Width.logRemainder (U : Endpoint source) (w : StageWidth U) : Prop :=
-  w.unit = .const 1 ∨ ∃ (c : ℝ) (a : Space U.n), w.unit = .logUnit c a
-
-def Segment.position (C : Segment X I E) (i : ℕ) : Endpoint source :=
-  E.atStep (C.boundary i)
 
 /-- The residual in the coordinates before consuming the last
 ordinary input. Source: `05-elimination.tex:103–118`. -/
@@ -147,60 +113,6 @@ def LogSensitivity (U : Endpoint source) (w : StageWidth U)
   ∃ K : ℝ, 0 < K ∧ ∃ N : ℕ, ∀ᶠ a in atTop,
     let x := U.anchors.point a
     margin ≤ |direct x| ∧ |direct x| ≤ K * (1 + |L x|) ^ N
-
-/-- A correction is read from the current chart. Test the unit before
-using it in the relative correction. Source: `05-elimination.tex:295–308`. -/
-def Correction (U : Endpoint source) {d n m k : ℕ}
-    (v : Option (PacketFormula d n m k)) : Prop :=
-  match v with
-  | none => True
-  | some f =>
-    ∃ g : PacketFormula (U.d + 1) U.n U.m U.k, HEq g f ∧
-      Stage.wellFormed U.slots U.anchors g ∧
-      ∃ ok : (U.history.packet g).isSome,
-        let Z := (U.history.packet g).get ok
-        Z.Positive ∧ ∀ sign, (Z.core.tree.array sign).coeff 0 = 1
-
-/-- The declarations in the list are tested on their actual preceding
-stage. A residual remains an independent input up to its
-promotion. Trace its position through each preceding change,
-including permutations of the ordinary coordinates. A scaling
-records the center exponent of which the scale is the stated power.
-At structural index zero the residual and feedback tests use the
-independent physical coordinates of the insertion. At later positions
-check the corrected width on its stage and trace the added residual
-through the preceding changes. A retained row can coexist with a
-change in the other arguments of a partial derivative.
-Source: `05-elimination.tex:51–55,100–118,137–146,254–262,295–332,750–766,917–926`. -/
-def Segment.validChange (C : Segment X I E) (i : ℕ) (change : Change I.m I.k) : Prop :=
-  let U := C.stage i
-  match change with
-  | .thickness _ _ t =>
-      ∃ w : StageWidth U, HEq w t.width ∧ w.Regular U
-  | .scaling (n := n) d _ _ ν strict l _ v =>
-      let raw : Width d (n + 1) I.m I.k := ⟨ν, strict, .const 1⟩
-      Correction U v ∧ ∃ (w : StageWidth U), HEq w (raw.corrected v) ∧ w.Regular U ∧
-        CenterScale U w.exponent l
-  | .promotion (n := d) count _ p v =>
-      Correction U v ∧ ∃ (w : StageWidth U) (ξ z : Fin (U.n + U.k)),
-        HEq w (p.width.corrected (d := count) v) ∧
-        HEq ξ p.directSlot ∧ HEq z (Fin.castAdd I.k (Fin.last d)) ∧
-        w.Regular U ∧
-        (C.structuralIndex i = 0 →
-          ResidualChain p C.retention U w ξ True ∧
-          LogSensitivity U w ξ z (if v.isSome then 1 / 2 else 1)) ∧
-        ∃ j ∉ range C.retention.position, Change.preserves (C.changes.take i)
-          (InputPlace.ofIndex j) (InputPlace.ofIndex ξ)
-  | _ => True
-
-/-- Full dimension includes a square invertible block at the hits,
-not merely a count of the variables. Each promotion consumes one
-residual. Source: `05-elimination.tex:84–98,100–115,627–635`. -/
-def Layout.Regular {C : Segment X I E} (L : Layout C e r) : Prop :=
-  C.Hits ∧ C.noRestriction ∧
-  (∀ i c, C.changes[i]? = some c → C.validChange i c) ∧
-  r = (C.changes.filter (fun c => match c with | .promotion .. => true | _ => false)).length ∧
-  ∀ᶠ a in atTop, (fderiv ℝ (L.square a) (L.anchor a)).IsInvertible
 
 /-- Only divisors in the unit of the prescribed expression are
 tested here. Account for the exterior monomial and its triangular

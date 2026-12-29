@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledThinFamily
 import Hilbert16.CleanRoom.Calculus.ScheduledThinReadback
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ThinnerRooms
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.CleanRoom.Tools.JointLawThinnerRooms
 import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Thinning a family at its prescribed column
 
 The reference is narrowed before its working anchor is moved. Its
@@ -29,7 +12,6 @@ retained determination is read back on the original tests.
 Source: `03-separation.tex:91–147,191–205,276–277`,
 `04-calculus.tex:34–77,95–127,223–241,663–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -103,7 +85,5 @@ theorem thinAtColumn (A : ControlledPacketTests F b R ι) (positive : 0 ≤ cred
     refine T.first pos i sign j zero u ((start i).trans_lt ?_)
     change s i + R.backstep - (R.backstep + credit) < u
     linarith
-
-#print axioms thinAtColumn
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

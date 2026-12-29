@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
 import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.FiniteRequestUnion
 /-! # Held coverage in finite request unions
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:291–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -75,31 +65,6 @@ theorem heldItemsCovered_unionReq {P S Q T : PacketRequest m n k b}
     exact (List.mem_append.mp selected).elim
       (fun lhs => payLeft.earlierTransitions j joined t lhs earlier)
       (fun rhs => payRight.earlierTransitions j joined t rhs earlier)
-
-/-- Every member of a finite fold reads its actual prepared request at the
-same join indices as the original request. -/
-theorem heldItemsCovered_foldr_unionReq {ι : Type}
-    {R Q : PacketRequest m n k b} (P : ι → PacketRequest m n k b → PacketRequest m n k b)
-    (joins : ∀ i, (P i R).retainedJoins = R.retainedJoins)
-    (part : ∀ i, HeldItemsCovered (P i R) (P i Q)) (kept : HeldItemsCovered R Q) (l : List ι) :
-    HeldItemsCovered (l.foldr (fun i acc => unionReq (P i R) acc) R)
-      (l.foldr (fun i acc => unionReq (P i Q) acc) Q) := by
-  have step (xs : List ι) :
-      (xs.foldr (fun i acc => unionReq (P i R) acc) R).retainedJoins = R.retainedJoins ∧
-        HeldItemsCovered (xs.foldr (fun i acc => unionReq (P i R) acc) R)
-          (xs.foldr (fun i acc => unionReq (P i Q) acc) Q) := by
-    induction xs with
-    | nil => exact ⟨rfl, kept⟩
-    | cons i xs ih =>
-      simp only [List.foldr_cons]
-      refine ⟨?_, heldItemsCovered_unionReq ((joins i).trans ih.1.symm) (part i) ih.2⟩
-      change (P i R).retainedJoins ∪ _ = R.retainedJoins
-      rw [joins i, ih.1, Finset.union_self]
-  exact (step l).2
-
-#print axioms heldItemsCovered_foldr_unionReq
-#print axioms heldItemsCovered_refine_left
-#print axioms heldItemsCovered_unionReq
 
 /-- Fixed zero items can be carried through refinement of the earlier request. -/
 theorem withZeros_mono {Tag : Type} {F : FlagSignature m k}
@@ -190,8 +155,5 @@ theorem _root_.Hilbert16.Blueprint.PreparationKeepsHeld.unionReq {Tag : Type} {F
     PreparationKeepsHeld C (fun R => unionReq (M R) (N R)) :=
   fun {L _} zeros kept => heldPreparationItems_unionReq_of_paid
     ((leftJoins L).trans (rightJoins L).symm) (left zeros kept) (right zeros kept)
-
-#print axioms heldPreparationItems_unionReq
-#print axioms Hilbert16.Blueprint.PreparationKeepsHeld.unionReq
 
 end Hilbert16.OwningSymbols

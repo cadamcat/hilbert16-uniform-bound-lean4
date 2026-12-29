@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedNativeSampleCut
 import Hilbert16.CleanRoom.Tools.JointLawResponseGeometryOrder
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
 import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleDeterminations
 import Hilbert16.CleanRoom.Tools.JointLawSampleGeometryOnOriginalPath
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Visible high-order tests for a shorter native sample response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -169,7 +156,5 @@ theorem AdmittedNativeSampleCutReply.visibleSource (S : AdmittedNativeSampleCutR
     cutoffLift := fun i c => alignedInputEvaluation_lift (originalInput i) ((seed i).cutoff c) Set.Subset.rfl
     cutoffJets := fun i c word =>
       congrFun (alignedInputEvaluation_jet (originalInput i) ((seed i).cutoff c) Set.Subset.rfl) word }⟩
-
-#print axioms AdmittedNativeSampleCutReply.visibleSource
 
 end Hilbert16.CleanRoom.JointGrowth

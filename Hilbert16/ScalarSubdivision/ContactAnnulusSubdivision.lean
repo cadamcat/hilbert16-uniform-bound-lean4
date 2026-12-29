@@ -1,48 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnnulusRoomSubdivision
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ContactCharts
+import Hilbert16.ScalarSubdivision.PreparedContactFactors
+import Hilbert16.ScalarSubdivision.FarPreparedScalar
 import Hilbert16.ScalarSubdivision.ContactClockScalar
 import Hilbert16.ScalarSubdivision.ContactProfileRegularity
-import Hilbert16.ScalarSubdivision.ContactRationalField
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.FarPreparedScalar
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedContactFactors
-import Hilbert16.ScalarSubdivision.PreparedContactInput
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedPrefactorData
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
-import Hilbert16.ScalarSubdivision.PreparedRationalScalar
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ScalarFactorPullback
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Actual normalized annuli on prepared rational contact charts -/
 
 noncomputable section
@@ -197,7 +157,5 @@ theorem PreparedPoleBand.contact_far_subdivision
   · have h := (hpoint x hx).2.2 (hsmall x hx)
     simp only [hcoordinates]
     exact h
-
-#print axioms PreparedPoleBand.contact_far_subdivision
 
 end Hilbert16.ScalarSubdivision

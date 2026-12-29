@@ -1,7 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Asymptotics.Ring
 import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.OneRateLayers.PassageSetup
 /-! # Polynomial clock bounds imply any fixed logarithmic sector -/
 
 noncomputable section

@@ -1,14 +1,8 @@
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Topology.Neighborhoods
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FactorStateSliceAnalytic
 import Hilbert16.BoxKernels.FramedSimpleRootSlice
 import Hilbert16.TerminalModels.MovingRootLinearization
-import Hilbert16.TerminalModels.StateEuler
 /-!
 # Prepared framed simple-root linearizer
 
@@ -101,5 +95,3 @@ theorem exists_framed_simple_root_linearizer_prepared
     exact hid
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root_linearizer_prepared

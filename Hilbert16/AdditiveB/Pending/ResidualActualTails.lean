@@ -1,33 +1,8 @@
 import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Complex.Liouville
+import Hilbert16.AdditiveB.Pending.DerivDoubledBall
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import Hilbert16.AdditiveB.FormalParts
-import Hilbert16.AdditiveB.Pending.DerivDoubledBall
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Actual
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # State derivatives of the actual fixed-side tails -/
 
 noncomputable section

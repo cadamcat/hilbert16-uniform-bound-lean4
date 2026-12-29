@@ -2,7 +2,6 @@ import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.Fin.Tuple.Basic
 /-!
 # Analytic preparation and finiteness requirements
 

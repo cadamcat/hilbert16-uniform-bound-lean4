@@ -1,48 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RootRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ActualRoom
 import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.LogBranchJets
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RealSide
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.RecordedSheets
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.WideCore
 import Hilbert16.CleanRoom.Calculus.WideRecordedSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
+import Hilbert16.CleanRoom.Calculus.ActualRoom
+import Hilbert16.CleanRoom.Calculus.RealSide
 /-! # The graph of the recorded sheets of a square
 
 A square whose chart is served over a far region has a wide real branch, a recording scheme for it, and a real room
@@ -50,7 +13,6 @@ inside the room of the square. The recorded sheets at the path marks form a lift
 branch is recorded at the same mark over the whole wide room as well. All of this is fixed before any request.
 Source: `04-calculus.tex:46–77,95–109,223–241,540–605,675–687,825–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -364,33 +326,11 @@ theorem exists_sheetGraph_at (X : WideSquare S W) (L : OrdinaryImplicitLimit P) 
   rw [lift] at recorded
   exact ⟨sheet, recorded, value⟩
 
-/-- A square with a wide frame has a graph of recorded sheets.
-Source: `04-calculus.tex:46–77,95–109,223–241,540–605,675–687,825–939,998–1004`. -/
-theorem exists_sheetGraph (X : WideSquare S W) (L : OrdinaryImplicitLimit P) {weight : ℝ} (weight0 : 0 ≤ weight) :
-    Nonempty (SheetGraph X L weight) := by
-  obtain ⟨old, order₀, power, power2, serve₀, firstOld⟩ := W.served
-  obtain ⟨G, -⟩ := exists_sheetGraph_at X L weight0 power2 (serve₀ power power2 le_rfl) firstOld
-  exact ⟨G⟩
-
-/-- A square over a served chart has a graph of recorded sheets at the power of the service of the chart.
-Source: `04-calculus.tex:46–77,95–109,223–241,540–605,675–687,825–939,998–1004`. -/
-theorem exists_sheetGraph_served {V : ServedChart S.context} (X : WideSquare S V.toWideChart) (L : OrdinaryImplicitLimit P)
-    {weight : ℝ} (weight0 : 0 ≤ weight) : ∃ G : SheetGraph X L weight, G.power = V.power := by
-  obtain ⟨G, power, -⟩ := exists_sheetGraph_at X L weight0 V.room V.serves V.first_mark
-  exact ⟨G, power⟩
-
 /-- A square over a served chart has a graph of recorded sheets with the marks, the power and at least the order of the
 service of the chart. Source: `04-calculus.tex:46–77,95–109,223–241,540–605,675–687,825–939,998–1004`. -/
 theorem exists_sheetGraph_marked {V : ServedChart S.context} (X : WideSquare S V.toWideChart)
     (L : OrdinaryImplicitLimit P) {weight : ℝ} (weight0 : 0 ≤ weight) :
     ∃ G : SheetGraph X L weight, G.power = V.power ∧ G.old = V.mark ∧ V.order ≤ G.order :=
   exists_sheetGraph_at X L weight0 V.room V.serves V.first_mark
-
-#print axioms WideSquare.realLift_constant
-#print axioms SheetGraph.first_tag
-#print axioms exists_sheetGraph_at
-#print axioms exists_sheetGraph
-#print axioms exists_sheetGraph_served
-#print axioms exists_sheetGraph_marked
 
 end Hilbert16.CleanRoom

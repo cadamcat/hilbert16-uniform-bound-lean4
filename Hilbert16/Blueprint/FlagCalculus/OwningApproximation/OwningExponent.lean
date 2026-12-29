@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Retest.PrefixSupport
 
 /-!
 # `owningExponent`

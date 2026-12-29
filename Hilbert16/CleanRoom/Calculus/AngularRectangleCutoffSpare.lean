@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRectangleClockCases
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalRectangleCostInputsClock
-import Hilbert16.CleanRoom.Calculus.TerminalRectangleCostsClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PrecedingTubeAdmissible
 /-! # Cutoff costs far out on a dependent preceding rectangle
 
 The cutoff baseline pays any fixed multiple of the preceding coordinate.
@@ -27,7 +7,6 @@ the preceding node provides the spare. At the outer source, the rate in
 the denominator provides it. Source: 03-separation.tex:776–786,959–998.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -268,8 +247,5 @@ theorem exists_small_reference_cutoffSource_arbitrary_proxy_cost_clockWithin
         (A.test i).path.rate (previousLevel p hp) z.re :=
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hexp hd₀.le) hrate.le
     _ ≤ _ := hsource
-
-#print axioms exists_small_reference_cutoffSource_arbitrary_real_cost_clockWithin
-#print axioms exists_small_reference_cutoffSource_arbitrary_proxy_cost_clockWithin
 
 end Hilbert16.CleanRoom

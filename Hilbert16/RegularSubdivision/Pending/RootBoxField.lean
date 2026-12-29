@@ -1,13 +1,9 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Preparation.DefinablePolynomialFamilies
 import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.RegularRoomSubdivision
-import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.TerminalModels.BoxDataChoice
 /-! # Factor fields cut off outside their doubled ball
 

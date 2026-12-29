@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.Flows.PeriodicExtension
-import Hilbert16.Rotation.Basic
+import Hilbert16.Rotation.OrbitWitness
 import Hilbert16.Rotation.ChartStateVariation
 import Hilbert16.Rotation.Multiplier
-import Hilbert16.Rotation.OrbitWitness
-import Hilbert16.Rotation.ReturnChart
-import Hilbert16.Rotation.Section
-import Hilbert16.Rotation.SectionDeterminant
 /-!
 # Hyperbolic periodic orbits from simple return zeros
 

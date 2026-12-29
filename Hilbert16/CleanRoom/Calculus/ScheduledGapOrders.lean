@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledPrivateOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The common ordinary room and retained angles of gap estimates
 
 Select the gap transitions at every band before increasing the words.
@@ -30,7 +12,6 @@ reference and the actual cuts of the selected answer.
 Source: `03-separation.tex:91–147,191–205`,
 `04-calculus.tex:34–77,223–231,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -116,7 +97,5 @@ theorem UniformFloors.gapOrders (full : D.UniformFloors) (e : Fin v)
   exact ⟨⟨Finset.subset_union_left.trans items.labels, controls.joins, words e (mem_univ _), items.uses, controls.side,
     fun l => (congrFun exactAngle l).le, items.transitions, items.normalizations, jet, taylor, clock,
     controls.smaller, controls.larger, items.named⟩, exactAngle⟩
-
-#print axioms UniformFloors.gapOrders
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

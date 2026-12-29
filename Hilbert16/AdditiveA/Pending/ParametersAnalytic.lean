@@ -1,8 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Analyticity of the passage parameters -/
 
 noncomputable section

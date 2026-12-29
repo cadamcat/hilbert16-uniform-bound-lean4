@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BandTerms
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # Transport of a Taylor coefficient on the current room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,8 +73,6 @@ theorem HasTerms.taylor (C : PacketCore T F n b) (sign : Bool) (j : Fin m)
     exact ⟨S,hs,tag,scales.and (h.background_germs R inside mark S hs tag)⟩
   · intro f
     exact paid (some f.1.1,f.1.2) (List.mem_map.mpr ⟨f.1,Finset.mem_toList.mpr f.2,rfl⟩)
-
-#print axioms HasTerms.taylor
 
 end Calculation
 end Hilbert16.CleanRoom

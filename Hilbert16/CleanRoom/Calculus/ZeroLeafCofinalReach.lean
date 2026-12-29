@@ -1,16 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteCalculation
-import Hilbert16.CleanRoom.Calculus.ReservedWindowCalculationEdge
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
+import Hilbert16.CleanRoom.Calculus.ClockValues
+import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.PreparedWindowSuccessorReply
+import Hilbert16.CleanRoom.Calculus.ReservedWindowContinuation
 /-!
 # Cofinal successors of a certified family
 
@@ -19,8 +12,6 @@ chosen tail, while taking smaller rooms. Along successive advances the
 offsets and the discarded finite heads add.
 Source: 03-separation.tex:91–112,1211–1287,1336–1392.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.Cleanup
 
@@ -117,26 +108,4 @@ theorem CofinalRoomAdvance.working_parent_and_child
   refine ⟨advance.on_working_prefix_tail parentTail, ?_⟩
   simpa only [Nat.add_assoc] using (advance.trans child).on_working_prefix_tail childTail
 
-/-- A realized continuation in nested rooms advances the original test
-family on its literal paths and lifts. -/
-theorem CofinalRoomAdvance.of_calculationStep {R W : PacketRequest m n k b}
-    {old : ControlledHistoryFamily D R} {next : ControlledHistoryFamily D W}
-    (step : CalculationStep old next)
-    (room : ∀ i sign j, ((next.family.test i).geometry.room sign j).domain ⊆
-      ((old.family.test i).geometry.room sign j).domain) :
-    ∃ shift : ℝ, 0 ≤ shift ∧ CofinalRoomAdvance old next 0 shift := by
-  obtain ⟨shift, positive, _, moved⟩ := step.moves
-  refine ⟨shift, positive, ⟨?_, ?_, ?_, ?_⟩⟩
-  · intro i
-    simpa only [Nat.add_zero] using (moved i).1
-  · intro i
-    simpa only [Nat.add_zero] using (moved i).2.2.1
-  · intro i
-    simpa only [Nat.add_zero] using (moved i).2.1
-  · intro i sign j
-    simpa only [Nat.add_zero] using room i sign j
-
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.CofinalRoomAdvance.trans
-#print axioms Hilbert16.CleanRoom.Cleanup.CofinalRoomAdvance.of_calculationStep

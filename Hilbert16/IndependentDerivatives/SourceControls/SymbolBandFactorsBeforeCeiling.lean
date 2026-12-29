@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.FactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
 import Hilbert16.IndependentDerivatives.SourceControls.SeriesFactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
 /-! # Source factors of the dependent owning-symbol series
 
 The descending scales and the affine derivative equation preserve the
 positive factors of their later scales and derivative coefficients. So
 does the final product with the geometric series of the slope.
 Source: `04-calculus.tex:141–158,315–402,407–432`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.OwningSymbols
 
@@ -103,9 +86,5 @@ theorem symbolDescent_factorsBeforeCeiling (later : LaterScaleSeries C D i hi)
   generalize_proofs
   exact TailSeries.scale_factorsBeforeCeiling _ (TailSeries.mul_factorsBeforeCeiling (control := by assumption) affine.1
     (TailSeries.geom_factorsBeforeCeiling (hx := by assumption) (control := by assumption) affine.2))
-
-#print axioms scaleDescent_factorsBeforeCeiling
-#print axioms affineDescent_factorsBeforeCeiling
-#print axioms symbolDescent_factorsBeforeCeiling
 
 end Hilbert16.OwningSymbols

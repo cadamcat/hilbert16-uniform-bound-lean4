@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
 /-! # The same numerical tuning on an earlier reading window -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -28,12 +19,6 @@ def PathCalibrationAt (P : FreePath F) (cut column : ℝ) (tuning : Fin k → �
     (∀ i, i ∉ Set.range F.freeNode → P.uncappedAnchor i = none) ∧
     (∀ (l : Fin k) (u : ℝ), P.start < u → column ≤ u →
       P.referenceLog (F.freeNode l) column ≤ P.referenceLog (F.freeNode l) u) ∧ column ≤ cut
-
-/-- Every explicit path has a numerical calibration down to its cut. -/
-theorem exists_pathCalibrationAt {P : FreePath F} {cut : ℝ} (h : ExplicitRulesTo P cut) :
-    ∃ column tuning, PathCalibrationAt P cut column tuning := by
-  obtain ⟨A, q, B, tuning, rules, small, marks, rising, reached⟩ := h
-  exact ⟨P.anchor - B, tuning, A, q, B, rfl, rules, small, marks, rising, reached⟩
 
 /-- The same free rules still hold with the same numerical tuning and
 at the same calibration column when read about another admissible anchor.
@@ -64,9 +49,5 @@ theorem PathCalibrationAt.testAtEarlier (T : PacketTest F n b R) {s column : ℝ
   dsimp only
   rw [testAtEarlier_cut]
   exact ⟨h.earlier (earlierAnchor_late T s0), rfl, rfl, earlierAnchor_near T s0⟩
-
-#print axioms exists_pathCalibrationAt
-#print axioms PathCalibrationAt.earlier
-#print axioms PathCalibrationAt.testAtEarlier
 
 end Hilbert16.CleanRoom

@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepRequests
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.Pending.DerivDemandSpec
-import Hilbert16.OwningSymbols.Pending.DerivEvalWeaken
 import Hilbert16.OwningSymbols.Pending.DerivEvaluation
-import Hilbert16.OwningSymbols.Pending.DerivOccurrences
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.DerivTransitions
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
+import Hilbert16.IndependentDerivatives.SourceControls.BackstepRequests
 /-! # Derivative requests on a longer backward interval
 
 Source: 03-separation.tex:91–112,1380–1392 and 04-calculus.tex:46–77,245–313,356–402.

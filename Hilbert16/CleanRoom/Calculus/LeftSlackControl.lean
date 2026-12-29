@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Quantities read a fixed step before a column
 
@@ -13,7 +10,6 @@ logarithms is read a step before, every logarithm, speed, gap and speed gap is, 
 `c` before every column past the working anchors where one more common far threshold is ready.
 Source: `02-flags.tex:305–336,389–404`; `04-calculus.tex:34–77,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -106,12 +102,6 @@ theorem LeftControlled.congr {f g : FreePath F → ℝ → ℝ} (hg : LeftContro
     LeftControlled A c f :=
   hg.mono fun i u late => (same i u late).le
 
-/-- Past a column of a member, a step shorter than the backstep stays past the common start. -/
-theorem commonStart_lt_sub (A : ControlledPacketTests F b R ι) (short : c < R.backstep) {i : ι} {u : ℝ}
-    (late : (A.test i).workingAnchor ≤ u) : (A.test i).geometry.commonStart < u - c := by
-  rw [(A.test i).geometry_backstep]
-  linarith
-
 /-- The last node is the clock, read a step before with the factor `e^{-c}`. -/
 theorem clock_controlled (short : c < R.backstep) (last : Fin m) (isLast : last.val + 1 = m) :
     LeftControlled A c fun P v => P.referenceLog last v := by
@@ -132,7 +122,6 @@ theorem clock_controlled (short : c < R.backstep) (last : Fin m) (isLast : last.
     rw [← node, (A.test i).path.smallest_log (u - c) (by linarith), Real.exp_sub]
     rw [le_div_iff₀ (Real.exp_pos c)]
     exact (mul_le_mul_of_nonneg_right (le_abs_self L) (Real.exp_pos c).le).trans here
-
 
 /-- The logarithm of a node. -/
 def logOf (j : Fin m) : FreePath F → ℝ → ℝ := fun P v => P.referenceLog j v
@@ -260,7 +249,6 @@ theorem far_ready_before (far : RateThreshold m) (common : CommonFar A far) :
 
 end Gaps
 
-
 section Tail
 
 variable (short : c < R.backstep) (t₀ : ℕ)
@@ -305,20 +293,5 @@ theorem gap_controlled_from (i j : Fin m) (from_ : t₀ ≤ i.val) (lt : i < j) 
       ring
 
 end Tail
-
-#print axioms LeftControlled.add
-#print axioms LeftControlled.mono
-#print axioms clock_controlled
-#print axioms log_controlled
-#print axioms gap_controlled
-#print axioms speed_controlled
-#print axioms speedGap_controlled
-#print axioms rateGap_controlled
-#print axioms past_of_anchor
-#print axioms past_of_cut
-#print axioms far_ready_before_cut
-#print axioms far_ready_before
-#print axioms log_controlled_from
-#print axioms gap_controlled_from
 
 end Hilbert16.CleanRoom.LeftSlack

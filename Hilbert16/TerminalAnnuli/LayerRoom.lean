@@ -1,13 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.ODEDependence
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerDomain
-import Hilbert16.TerminalAnnuli.LayerField
 import Hilbert16.TerminalAnnuli.LayerSolution
 import Hilbert16.TerminalAnnuli.MixedUnique
-import Hilbert16.TerminalAnnuli.ScalarExistence
 /-!
 # Zero-base one-rate passages: existence, uniqueness, analytic transfer
 
@@ -340,9 +334,5 @@ theorem transfer_analytic : AnalyticOnNhd ℝ (fun x => M.solution x 1) M.domain
   exact han.congr hloc
 
 end LayerRoom
-
-#print axioms LayerRoom.exists_solution
-#print axioms LayerRoom.actual_unique
-#print axioms LayerRoom.transfer_analytic
 
 end Hilbert16.TerminalAnnuli

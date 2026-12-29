@@ -1,34 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JoinReserve
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointGrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalDifferentiatedBounds
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalFactorData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalFactorLoss
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.OriginalSourceOrigins
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalDifferentiatedBounds
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedJoint
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedMembers
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointGrowthTransport
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
 /-! # Original and polynomial numerical frame members
 
 Source: 03-separation.tex:149–204; 04-calculus.tex:407–429.

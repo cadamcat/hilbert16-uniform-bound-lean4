@@ -1,29 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedCalculation
-import Hilbert16.CleanRoom.DisplayedMonomialCore
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Values
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The leaves of the canonical list of a presentation
 
 The canonical list of a presentation is formed on the frame by the rules of the law of a list. Its leaves realize the
@@ -32,7 +9,6 @@ the coordinate as central value (`coordinateCore_built`), and the monomial of a 
 monomial (`monomialAtom_built`).
 Source: `04-calculus.tex:185–209,315–354`; `11-counting.tex:853–879`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,9 +43,5 @@ theorem coordinateCore_built (C : RealFlagCoordinates F n b) (P : RealPacketFiel
 theorem monomialAtom_built (C : RealFlagCoordinates F n b) {K : PacketCore Tag F n b} (X : FrameAtom K)
     (γ : Space m) : (RootExpression.monomial γ : RootExpression C).built (JointGrowth.monomialAtom X γ).core :=
   ⟨X.core, (Calculation.current_core_spec X.core γ).1⟩
-
-#print axioms coordinateCore_ordinary
-#print axioms coordinateCore_built
-#print axioms monomialAtom_built
 
 end Hilbert16.CleanRoom

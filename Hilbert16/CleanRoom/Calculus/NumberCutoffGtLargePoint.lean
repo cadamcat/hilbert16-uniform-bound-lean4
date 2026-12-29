@@ -1,32 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffGtCosines
 import Hilbert16.Separation.CutoffGtLargePoint
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
-import Hilbert16.Separation.LargeSlopeCosines
-import Hilbert16.Separation.LargeSlopeLog
-import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.SourceWindows
 /-! # The large point of a cutoff beyond the outer index, for a given coefficient bound
 
 The pointwise constants of cutoff sources whose leading child lies beyond the outer index, in the regime of a large
 leading child (`exists_cutoff_gt_large_point`), with the common lower bound of the positive coefficients of the
 signature given in advance (`exists_cutoff_gt_large_point_of_coefficient`): a number of the signature, chosen before
 the family. Source: `03-separation.tex:676–688, 718–760`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology BigOperators
@@ -186,7 +164,5 @@ theorem exists_cutoff_gt_large_point_of_coefficient (Q : CoupledQuantitativeCont
   have hready := (B.far).packet_ready i z.re (B.ready i z ⟨sign, hz⟩)
   exact point_cutoff_cost_ge_of_log Q hK hsec hmech hσbefore hzo hready hnz herrz horderz
     (by linarith)
-
-#print axioms exists_cutoff_gt_large_point_of_coefficient
 
 end Hilbert16.CleanRoom

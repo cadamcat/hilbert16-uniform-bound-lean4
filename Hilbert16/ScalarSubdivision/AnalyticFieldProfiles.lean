@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticProfileSmallness
 import Hilbert16.ScalarSubdivision.ComplexUnitBounds
+import Hilbert16.ScalarSubdivision.AnalyticProfileSmallness
 import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # Real profile calculus for bounded holomorphic fields -/
 
@@ -57,8 +55,5 @@ theorem boundedField_profile_smallness {n r : ℕ} (E : BoundedAnalyticField (n 
     exact AnalyticAt.comp (f := fun v : Space n × Space r => Fin.append v.1 v.2) (x := q)
       (boundedField_realValue_analytic E _ hq) (appendPair_real_analytic n r q)
   exact analytic_profile_correction_small (fieldProfileValue E) s hS hW hF hSD hzero hε
-
-#print axioms boundedField_realValue_analytic
-#print axioms boundedField_profile_smallness
 
 end Hilbert16.ScalarSubdivision

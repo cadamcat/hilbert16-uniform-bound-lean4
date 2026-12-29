@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Restricting raw evaluation domains to retained rooms -/
 
 noncomputable section
@@ -106,17 +100,5 @@ theorem PacketEvaluation.exists_raw_domains_in_retained_rooms_window {Tag : Type
       exact room_subset_retainedRoomUnion T v.sign v.owner hle (T.ownerRegion_subset_domain _ _ _ hz)
   · intro sign α z hz
     exact (mem_retainedRoomUnion T).1 hz.2
-
-/-- Forget the terminal lift and preservation of coverage after restriction.
-Source: 03-separation.tex:91–147 and 04-calculus.tex:95–109,141–158. -/
-theorem PacketEvaluation.exists_raw_domains_in_retained_rooms {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} (E : PacketEvaluation C T) :
-    ∃ E' : PacketEvaluation C T, E'.lift = E.lift ∧
-      ∀ sign α z, z ∈ E'.domain sign α →
-        ∃ (sign' : Bool) (j : Fin m), j.val ≤ α.1.val ∧
-          z ∈ (T.geometry.room sign' j).domain := by
-  obtain ⟨E', same, _, _, rooms⟩ := E.exists_raw_domains_in_retained_rooms_window
-  exact ⟨E', same, rooms⟩
 
 end Hilbert16.Blueprint

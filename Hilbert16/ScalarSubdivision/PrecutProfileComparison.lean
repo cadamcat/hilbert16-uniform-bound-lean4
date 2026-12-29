@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientProfileBounds
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FarProfileBounds
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
 import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
+import Hilbert16.ScalarSubdivision.CoefficientProfileBounds
 /-! # Profile comparison from unit bounds fixed before displacement -/
 
 noncomputable section
@@ -81,49 +52,9 @@ theorem preparedCoefficientMixedProfiles_bound_of_units
     simpa only [preparedDenominatorCoefficientProfiles, numeratorProfiles,
       actualCoefficientMixedRatios, ScalarProfiles.value, Fin.append_right] using h
 
-/-- The ratio tolerance is the profile tolerance divided by the square of
-the unit bound. It is fixed once those two data are fixed.
-Source: 09-subdivision.tex:243–261,467–477. -/
-theorem preparedCoefficientMixedProfiles_small_of_units
-    (R : ScaledRationalScalarData P M q)
-    (hV : GloballySubanalytic V) (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V R.preparationData) {K : ℝ} (hK : 1 ≤ K)
-    (hb : ∀ i y, y ∈ argumentCube Q.argumentCount → K⁻¹ ≤ Q.unit i y ∧ Q.unit i y ≤ K)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ μ : ℝ, 0 < μ ∧ ∀ (r : Fin (M + 1)) (x : Space (a + 2)), x ∈ preparedClockRegion P V →
-      (∀ k, |actualCoefficientMixedRatios R r x k| < μ) →
-      ∀ k, |(preparedCoefficientMixedProfiles R Q r).value (fun j => x (Fin.castAdd 2 j))
-        ((preparedClockPiece P hV hopen Q).coordinate x).1 (P.coordinate x).2 k| < ε := by
-  have hbound := preparedCoefficientMixedProfiles_bound_of_units R hV hopen Q hK hb
-  have hKsq : 0 < K ^ 2 := sq_pos_of_pos (zero_lt_one.trans_le hK)
-  refine ⟨ε / K ^ 2, div_pos hε hKsq, fun r x hx hsmall k => ?_⟩
-  have heq : K ^ 2 * (ε / K ^ 2) = ε := by field_simp
-  exact (hbound r x hx k).trans_lt ((mul_lt_mul_of_pos_left (hsmall k) hKsq).trans_eq heq)
-
 variable {m n : ℕ} {Q : ScalarIdentityPiece A} {B : UniformBoxForm P} {θ : ℝ}
     {C : RegularCriticalBranch P B n θ} {R : RationalScalarData P M q}
     {earlier : Fin m → Space (a + 1) → ℝ}
-
-theorem FullCriticalPreparation.signedNormalizedProjection_unit_eq_prepared
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    (c : Fin F.partition.count) (b : Bool) (k : Fin (signedNormalizationCount M q)) :
-    (F.signedNormalizedProjection c b).unit k =
-      (F.prepared c).unit (normalizedSignedSlot n m M q b k) := rfl
-
-/-- Unit bounds of the full cell restrict to the signed projection.
-No later disk is used. Source: 09-subdivision.tex:69–76,563–571. -/
-theorem FullCriticalPreparation.signedNormalizedProjection_unit_bound
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    (c : Fin F.partition.count) (b : Bool) {K : ℝ} (hK : 1 ≤ K)
-    (hb : ∀ i y, y ∈ argumentCube (F.prepared c).argumentCount →
-      K⁻¹ ≤ (F.prepared c).unit i y ∧ (F.prepared c).unit i y ≤ K)
-    (k : Fin (signedNormalizationCount M q))
-    (y : Space (F.signedNormalizedProjection c b).argumentCount)
-    (hy : y ∈ argumentCube (F.signedNormalizedProjection c b).argumentCount) :
-    K⁻¹ ≤ (F.signedNormalizedProjection c b).unit k y ∧
-      (F.signedNormalizedProjection c b).unit k y ≤ K := by
-  rw [F.signedNormalizedProjection_unit_eq_prepared c b k]
-  exact hb (normalizedSignedSlot n m M q b k) y hy
 
 /-- The same full-cell unit bound restricts to every later actual
 projection. Source: 09-subdivision.tex:69–76,563–571. -/
@@ -190,12 +121,5 @@ theorem FullCriticalPreparation.exists_precut_mixed_profile_tolerance
     (F.partition.definableCell c.val) c.property N hK hunit r x hx k
   have heq : K ^ 2 * (ε / K ^ 2) = ε := by field_simp
   exact hbound.trans_lt ((mul_lt_mul_of_pos_left (hsmall k) hKsq).trans_eq heq)
-
-#print axioms preparedCoefficientMixedProfiles_bound_of_units
-#print axioms preparedCoefficientMixedProfiles_small_of_units
-#print axioms FullCriticalPreparation.signedNormalizedProjection_unit_eq_prepared
-#print axioms FullCriticalPreparation.signedNormalizedProjection_unit_bound
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_unit_bound
-#print axioms FullCriticalPreparation.exists_precut_mixed_profile_tolerance
 
 end Hilbert16.ScalarSubdivision

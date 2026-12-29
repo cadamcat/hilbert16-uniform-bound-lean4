@@ -34,7 +34,4 @@ theorem constantTaylorCorrection_analyticAt (c : ℕ → ℝ) (m : ℕ) {H : ℂ
   exact (Finset.analyticAt_fun_sum _ (fun k _ => analyticAt_const.mul (analyticAt_id.pow _))).add
     ((analyticAt_const.mul (analyticAt_id.pow _)).mul hH)
 
-#print axioms constant_taylor_field_identity
-#print axioms constantTaylorCorrection_analyticAt
-
 end Hilbert16.ScalarSubdivision

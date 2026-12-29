@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
 import Hilbert16.PackageProofs.SourceRatios.GapDynamics
-import Hilbert16.PackageProofs.SourceRatios.SourceWindows
 /-!
 # Bounded-slope real window estimates
 

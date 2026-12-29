@@ -1,14 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.HistoryComparison
 /-! # Gluing the original raw functions on a comparison tube -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -140,8 +134,5 @@ theorem originalComparisonEquation_first_analytic {sign : Bool} {band : Fin m} {
     exact rawAtMark_value R
   have equality := (C.root_identity sign mark (placed w) R S).symm.trans actual.symm
   simpa only [RepresentativeAt.value, S, Function.comp_apply, placed, C] using equality
-
-#print axioms originalComparisonEquation_smooth
-#print axioms originalComparisonEquation_first_analytic
 
 end Hilbert16.CleanRoom

@@ -1,41 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.EvaluationGrowth
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.RootChartServed
-import Hilbert16.CleanRoom.Calculus.RootGrowth
 import Hilbert16.CleanRoom.Calculus.ServedMember
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.StripHardConstants
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The initial chart serves trials with small jets on the anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -376,7 +346,5 @@ theorem RootFrame.windowServed_inOneRoomAtPowers {K : PacketCore (FlagLift F) F 
   refine ⟨far, common, D, D0, fun κ index ready => ?_⟩
   obtain ⟨S, rooms, -, path, start⟩ := members κ index fun a => (ready a).ready
   exact ⟨S, rooms, path, fun step le a leads => start a (by linarith [leads.1]) leads.2.2.1⟩
-
-#print axioms RootFrame.windowServed_inOneRoomAtPowers
 
 end Hilbert16.CleanRoom

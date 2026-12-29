@@ -1,32 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthCorrectionClock
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthLevelsClock
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthMaximumClock
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.InnerFinal
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledPieceGrowth
-import Hilbert16.Separation.Pending.CoupledValueNearBand
-import Hilbert16.Separation.Pending.InnerLastRegion
-import Hilbert16.Separation.Pending.InnerRateApproximation
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.Pending.RootCoupledGrowth
-import Hilbert16.Separation.SourceGeometry
 /-! # The raw coupled growth with a numerical clock allowance
 
 The safe columns and the inner growth estimates carry the clock budgets
@@ -654,9 +626,5 @@ theorem coupledGrowth_within_of_inner_clockWithin (G : CoupledFamily A E p ell)
       have h1 := outer_scale_re_nonneg (A.test i).geometry sign p hint.1
       nlinarith
     · exact hinner sign z hz hre hint hready'
-
-#print axioms coupledInnerGrowth_within_of_last_clockWithin
-#print axioms exists_coupled_raw_growth_root_within_clockWithin
-#print axioms coupledGrowth_within_of_inner_clockWithin
 
 end Hilbert16.CleanRoom

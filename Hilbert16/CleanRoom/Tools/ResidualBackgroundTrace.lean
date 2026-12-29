@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Tools.AffineInsertionShape
 import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
-import Hilbert16.CleanRoom.Tools.SingleResidualTrace
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-! # Exact backgrounds along the normalized residual chain
 
 At each nonterminal conversion the new logarithmic background is
@@ -13,7 +6,6 @@ zero. If the chain terminates in an ordinary residual, only the
 last converted logarithmic row reads that ordinary coordinate.
 Source: `02-flags.tex:159–188`, `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -143,7 +135,5 @@ theorem preservesBackground {E : RetainingExtension A} {start : Option (Fin k)}
     simpa only [Set.image_image] using h'
 
 end SingleResidualTrace
-
-#print axioms SingleResidualTrace.preservesBackground
 
 end Hilbert16.FlagSequences

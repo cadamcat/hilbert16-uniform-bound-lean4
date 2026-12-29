@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularControlTransport
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.StartRestrictedGeometry
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSubRooms
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSubRooms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.FamilyCapControl
 /-! # Later angular starts for packet data -/
 
 noncomputable section

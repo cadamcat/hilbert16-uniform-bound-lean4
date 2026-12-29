@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticChildGrowth
 /-! # The narrowing of the owning fringe
 
@@ -16,7 +10,6 @@ is at least `2K/η` and the own scale exceeds a multiple of the closeness and th
 (`PositiveAnalytic.child_loss_le`, `PositiveAnalytic.child_raw_loss_on_fringe`).
 Source: `02-flags.tex:581–634,735–767`; `03-separation.tex:114–132`; `04-calculus.tex:141–158,288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -126,9 +119,3 @@ theorem child_raw_loss_on_fringe (P : PacketLabelGrowthAt A E L H K) (hK : 0 ≤
     (child_loss_le (A.test i).geometry sign j h hz.1 hK hclose hside hfar)
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.scale_re_pos_of_room
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.next_scale_re_le_side
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.child_scale_re_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.child_loss_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.child_raw_loss_on_fringe

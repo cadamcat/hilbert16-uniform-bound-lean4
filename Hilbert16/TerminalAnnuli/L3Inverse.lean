@@ -1,13 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain
-import Mathlib.Analysis.Analytic.Inverse
 import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.Algebra.Module.Equiv
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 /-!

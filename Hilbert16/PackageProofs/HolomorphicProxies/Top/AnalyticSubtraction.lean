@@ -72,25 +72,6 @@ theorem subtractiveLogLift_re_pos {L bias : ℂ}
   simp only [Complex.sub_re] at h
   linarith
 
-/-- The biased power barrier is analytic wherever the original analytic
-logarithm has a positive floor and the analytic bias is small. -/
-theorem analyticAt_scalePowerBarrier_subtractive {L bias : ℂ → ℂ} {z : ℂ} (K : ℝ)
-    (hL : AnalyticAt ℂ L z) (hbias : AnalyticAt ℂ bias z)
-    (hfloor : 3 ≤ (L z).re) (hsmall : ‖bias z‖ ≤ 1) :
-    AnalyticAt ℂ (fun w => scalePowerBarrier (Complex.exp (L w) - bias w)
-      (subtractiveLogLift (L w) (bias w)) K) z := by
-  have hrelative : ‖bias z‖ / Real.exp (L z).re ≤ (1 : ℝ) / 2 := by
-    rw [div_le_iff₀ (Real.exp_pos _)]
-    linarith [Real.add_one_le_exp (L z).re]
-  have hlift := analyticAt_subtractiveLogLift hL hbias hrelative
-  have hslit := Complex.mem_slitPlane_iff.mpr
-    (Or.inl (subtractiveLogLift_re_pos hfloor hsmall))
-  have hden : AnalyticAt ℂ (fun w => Complex.exp
-      ((K : ℂ) * Complex.log (subtractiveLogLift (L w) (bias w)))) z :=
-    (analyticAt_const.mul (hlift.clog hslit)).cexp
-  have hscale := hL.cexp.sub hbias
-  exact hscale.sub (hscale.div hden (Complex.exp_ne_zero _))
-
 /-- The derivative separates into the actual biased scale derivative
 and a uniformly small inverse-logarithmic multiplier. -/
 theorem hasDerivAt_scalePowerBarrier_subtractive {L bias : ℂ → ℂ} {z L' bias' : ℂ}

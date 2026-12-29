@@ -1,13 +1,15 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PassiveJoint
-import Hilbert16.OrdinaryPacketPackages.Passive.Core
+import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
+import Hilbert16.CleanRoom.SectionRequests
+import Hilbert16.CleanRoom.SectionCoherence
+import Hilbert16.CleanRoom.DisplayedMonomialCore
+import Hilbert16.EliminationCharts.PacketPerturbationRegimes
+import Hilbert16.CleanRoom.Calculus.ListedRecuts
+import Hilbert16.CleanRoom.Calculus.RecordedCalculation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine
+import Hilbert16.CleanRoom.BackgroundNeighborhood
+import Hilbert16.CleanRoom.FreeInputs
+import Hilbert16.CleanRoom.PassivePull
+import Hilbert16.CleanRoom.RegimeGraph
 /-! # The passive extension of a chart
 
 The passive extension of a core reads only the core: it is the literal pullback along the projection forgetting the
@@ -15,7 +17,6 @@ added ordinary inputs. Here it is taken of any core, so that a chart of the fram
 passive extension; at the core of a field it is the passive extension of the field.
 Source: `04-calculus.tex:34–42,95–109,141–158,210–241,1089–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PassiveLaw
@@ -220,11 +221,5 @@ def passiveChart {m n k : ℕ} {Tag : Type} {F : FlagSignature m k}
     obtain ⟨U₀, hU₀, rfl⟩ := List.mem_map.mp hU
     exact List.mem_map.mpr
       ⟨U₀, K.transitionDomains_budget t B U₀ hB hU₀, rfl⟩
-
-theorem passiveCore_eq_chart {m n k : ℕ} {Tag : Type} {F : FlagSignature m k} {b : Space n}
-    (P : RealPacketField Tag F n b) (q : ℕ) (r : Space q) : passiveCore P q r = passiveChart P.core q r := rfl
-
-#print axioms passiveChart
-#print axioms passiveCore_eq_chart
 
 end Hilbert16.CleanRoom.PassiveLaw

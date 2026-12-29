@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartVerticalNode
-import Hilbert16.ChartRoomContinuation.DependentFreeGapJets
-import Hilbert16.ChartRoomContinuation.DependentGapVertical
-import Hilbert16.ChartRoomContinuation.DependentLogVertical
-import Hilbert16.ChartRoomContinuation.FreeAdjacentVertical
-import Hilbert16.ChartRoomContinuation.FreeDependentBoundaryLimits
-import Hilbert16.ChartRoomContinuation.InterpolatedRealBounds
 import Hilbert16.ChartRoomContinuation.InterpolatedVerticalNodes
+import Hilbert16.ChartRoomContinuation.InterpolatedRealBounds
 import Hilbert16.ChartRoomContinuation.VerticalGapTransfers
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # Vertical jets of gaps on a mixed chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -91,7 +69,5 @@ theorem interpolatedPath_verticalGaps_of_interleaved
         exact interpolatedPath_verticalGap_add E I ij jl (adjacent i j rfl)
           (ih (l.val - j.val) (by dsimp [j]; omega) j l jl rfl)
   exact fun i l order => all _ i l order rfl
-
-#print axioms interpolatedPath_verticalGaps_of_interleaved
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

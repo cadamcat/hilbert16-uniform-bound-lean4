@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.InterpolantStrips
 import Hilbert16.CleanRoom.Calculus.JetStrips
 import Hilbert16.CleanRoom.Calculus.VerticalJetCorrection
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 /-! # Strip tests with entire corrections
 
 An entire correction which is real on the real line and decays like a Gaussian about a centre, on the strip of
@@ -15,7 +8,6 @@ width two, has all its derivatives bounded on the unit strip by the estimates of
 to a family of strip tests of width at most one it gives strip tests again.
 Source: `04-calculus.tex:695–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -52,7 +44,6 @@ theorem norm_iteratedDeriv_le_gauss {f : ℂ → ℂ} (hf : Differentiable ℂ f
   have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k one_pos hf.diffContOnCl hC
   simp only [one_pow, div_one] at h
   rwa [mul_assoc]
-
 
 /-- An entire function which commutes with conjugation is real on the real line. -/
 theorem im_ofReal_eq_zero {f : ℂ → ℂ} (real : ∀ z, f (star z) = star (f z)) (t : ℝ) : (f t).im = 0 := by
@@ -142,8 +133,6 @@ namespace StripCorrections
 
 variable {r : ℕ} {κ : Type} (ψ : StripCorrections r κ)
 
-theorem bound_nonneg (a : κ) : 0 ≤ ψ.bound := (ψ.size_nonneg a).trans (ψ.size_le a)
-
 /-- The derivatives of a correction on the unit strip. -/
 theorem iteratedDeriv_le (a : κ) (j : Fin r) (k : ℕ) {z : ℂ} (hz : |z.im| ≤ 1) :
     ‖iteratedDeriv k (fun w => ψ.value a w j) z‖ ≤
@@ -185,10 +174,6 @@ theorem tendsto_realJet (a : κ) (j : Fin r) (k : ℕ) :
   exact squeeze_zero_norm (fun t => ψ.realJet_le a j k t) g
 
 end StripCorrections
-
-#print axioms correctedTest
-#print axioms StripCorrections.tendsto_realJet
-
 
 namespace StripCorrections
 
@@ -300,7 +285,6 @@ theorem correctedStrips_realJet (O : StripTests r c κ) (ψ : StripCorrections r
   rw [O.test_reference] at e
   exact e
 
-
 /-- Corrections which are small on the windows about the anchors keep slow strip tests slow. Far from its centre a
 correction is flat; near it the centre is close to the anchor. Source: `04-calculus.tex:46–57,751–786`. -/
 theorem slowAbout_correctedStrips {O : StripTests r c κ} {ψ : StripCorrections r κ} (narrow : O.width ≤ 1)
@@ -383,7 +367,6 @@ theorem slowAbout_correctedStrips {O : StripTests r c κ} {ψ : StripCorrections
   have h := h₂ (a, j) u
   simp only [F, if_pos (show O.start a ≤ u ∧ |u - anchor a| ≤ L from ⟨start, close⟩)] at h
   exact (ψ.realJet_le a j k u).trans h
-
 
 private theorem abs_le_abs_of_uIcc_zero {t v : ℝ} (ht : t ∈ uIcc 0 v) : |t| ≤ |v| := by
   rcases Set.mem_uIcc.mp ht with ⟨h0, h1⟩ | ⟨h0, h1⟩
@@ -507,13 +490,5 @@ theorem slowAfter_correctedStrips {O : StripTests r c κ} {ψ : StripCorrections
     by simpa using m₁.tends_zero.add m₂.tends_zero⟩, fun a j u past => ?_⟩
   rw [correctedStrips_realJet]
   exact (norm_add_le _ _).trans (add_le_add (h₁ a j u past) ((ψ.realJet_le a j k u).trans (h₂ (a, j) u)))
-
-#print axioms realJet_ofReal_of_differentiable
-#print axioms norm_iteratedDeriv_le_gauss
-#print axioms correctedStrips
-#print axioms correctedStrips_realJet
-#print axioms slowAbout_correctedStrips
-#print axioms slowAfter_correctedStrips
-#print axioms stripTests_verticalTaylor
 
 end Hilbert16.CleanRoom

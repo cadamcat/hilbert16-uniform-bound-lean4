@@ -1,13 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
 import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.OldJoins.Identities1
 /-!
 # Retained join identities and bounds
@@ -53,39 +43,6 @@ theorem lifted_empty_jet_eq
       simpa only [complexIndependentJet] using hlocal₁.2 []
     _ = g.value r₂ (input₁ z) := hvalue
     _ = E₂.jet [] z := hjet₂.symm
-
-theorem eventually_ready_list {P : FreePath F} (l : List (RateExpression m × ℝ)) :
-    (∀ e ∈ l, Tendsto (fun u => e.1.eval P u) atTop atTop) →
-    ∃ U₀ : ℝ, ∀ u, U₀ ≤ u → ∀ e ∈ l, e.2 ≤ e.1.eval P u := by
-  induction l with
-  | nil =>
-      intro _
-      exact ⟨0, fun _ _ _ he => by simp at he⟩
-  | cons e l ih =>
-      intro hdiv
-      obtain ⟨U₁, hU₁⟩ := eventually_atTop.mp
-        ((hdiv e (by simp)).eventually (eventually_ge_atTop e.2))
-      obtain ⟨U₂, hU₂⟩ := ih (fun e' he' => hdiv e' (by simp [he']))
-      refine ⟨max U₁ U₂, fun u hu e' he' => ?_⟩
-      rcases List.mem_cons.mp he' with rfl | hmem
-      · exact hU₁ u (le_trans (le_max_left _ _) hu)
-      · exact hU₂ u (le_trans (le_max_right _ _) hu) e' hmem
-
-theorem eventually_ready_threshold {P : FreePath F} (H : RateThreshold m)
-    (hdiv : ∀ e ∈ H.comparisons, Tendsto (fun u => e.1.eval P u) atTop atTop) :
-    ∃ U₀ : ℝ, ∀ u, U₀ ≤ u → H.Ready P u := by
-  obtain ⟨U₀, hU₀⟩ := eventually_ready_list H.comparisons hdiv
-  exact ⟨U₀, fun u hu e he => hU₀ u hu e he⟩
-
-theorem eventually_ready_of_family {R : PacketRequest m n k b}
-    {A : ControlledPacketTests F b R Unit} (H : RateThreshold m)
-    (hexpr : ∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) :
-    ∀ᶠ u in atTop, H.Ready (A.test ()).path u := by
-  obtain ⟨U₀, hU₀⟩ := eventually_ready_threshold H (fun e he => by
-    obtain ⟨t, ht, hte⟩ := hexpr e he
-    rw [hte]
-    exact A.comparisons_diverge () t ht)
-  exact eventually_atTop.2 ⟨U₀, fun u hu => hU₀ u hu⟩
 
 private def hasNoDerivatives : PacketFormula C → Prop
   | .constant _ => True
@@ -233,6 +190,5 @@ theorem coupledFormula_atom_shape (sign : Bool) (j p : Fin m) (ell : Space m)
   rcases ha with hraw | hlog
   · exact Or.inl hraw
   · exact Or.inr (normalization_atom_mem sign j _ hlog)
-
 
 end Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.OldJoins

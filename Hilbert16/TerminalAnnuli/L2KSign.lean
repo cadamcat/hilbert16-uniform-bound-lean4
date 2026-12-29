@@ -27,6 +27,4 @@ theorem ksign_eq (kap : ℚ) (A0c : ℝ) (hA0c : A0c ≠ 0)
     have h : (kap : ℝ) * |A0c| = 1 * |A0c| := by rw [habs] at hkap ⊢; linarith
     exact mul_right_cancel₀ hne h
 
-#print axioms ksign_eq
-
 end Hilbert16.TerminalAnnuli

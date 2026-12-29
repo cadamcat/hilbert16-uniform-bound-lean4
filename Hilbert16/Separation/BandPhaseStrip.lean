@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.OuterPhase
 /-!
 Positive retained buffers keep every lifted logarithm in the same
@@ -76,29 +75,4 @@ theorem abs_logarithm_im_lt_pi_div_two_on_band (geometry : AngularGeometry P)
   cases sign <;>
     simpa [phase, signedPhase, lateralSign, u, atHeight_signedHeight] using hphase
 
-/-- The angular approximation fixes the sign of the physical imaginary
-part on either half-plane, independently of its lateral description. -/
-theorem band_logarithm_im_same_half_plane (geometry : AngularGeometry P)
-    {sign : Bool} {j r : Fin m} {z : ℂ} (hjr : j ≤ r)
-    (hz : z ∈ (geometry.room sign j).domain) (herror : geometry.error.value z.re ≤ 1) :
-    (0 ≤ z.im → 0 ≤ ((geometry.determination sign j).logarithm r z).im) ∧
-      (z.im ≤ 0 → ((geometry.determination sign j).logarithm r z).im ≤ 0) := by
-  have hangular := abs_le.mp (geometry.angular_imaginary sign j r z hjr hz)
-  have hstart : (geometry.room sign r).start < z.re := by
-    rw [geometry.common_start]
-    simpa only [geometry.common_start] using hz.1
-  have hrate := geometry.rates_positive sign r z.re hstart
-  constructor
-  · intro him
-    have hpaid := mul_le_mul_of_nonneg_right herror (mul_nonneg him hrate.le)
-    rw [abs_of_nonneg him] at hangular
-    nlinarith
-  · intro him
-    have hpaid := mul_le_mul_of_nonneg_right herror (mul_nonneg (neg_nonneg.mpr him) hrate.le)
-    rw [abs_of_nonpos him] at hangular
-    nlinarith
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.abs_logarithm_im_lt_pi_div_two_on_band
-#print axioms Hilbert16.Separation.band_logarithm_im_same_half_plane

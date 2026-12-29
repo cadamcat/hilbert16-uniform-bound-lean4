@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.AnalyticTaylorRemainders
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
 /-! # Exact uniformly bounded Taylor remainders at actual critical centers -/
 
 noncomputable section
@@ -101,10 +95,5 @@ theorem exists_bounded_remainder (C : RegularCriticalBranch P B n θ)
         positivity
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.taylorSum_corrected
-#print axioms RegularCriticalBranch.scale_div_leading_bound
-#print axioms RegularCriticalBranch.remainderConstant_positive
-#print axioms RegularCriticalBranch.exists_bounded_remainder
 
 end Hilbert16.ScalarSubdivision

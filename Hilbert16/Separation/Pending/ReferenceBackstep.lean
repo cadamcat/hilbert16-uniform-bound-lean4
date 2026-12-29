@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 A fixed backstep multiplies every reference logarithm by a fixed factor,
 uniformly over a controlled family. Source: 02-flags.tex (path lemma);

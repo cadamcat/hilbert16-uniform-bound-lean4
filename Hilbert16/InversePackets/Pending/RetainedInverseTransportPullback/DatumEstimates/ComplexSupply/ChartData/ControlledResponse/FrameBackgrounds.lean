@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.Blueprint.FlagChartFrame
 /-! # Full chart-frame background evaluations on smaller rooms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers

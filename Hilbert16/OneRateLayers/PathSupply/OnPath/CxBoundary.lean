@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxSetup
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxTower
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxValues
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBoundary
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBoundaryChain
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
 /-!
 # Vertical control at free nodes followed by a dependent node
 

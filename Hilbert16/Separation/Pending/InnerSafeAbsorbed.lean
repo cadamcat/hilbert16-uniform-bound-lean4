@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
 import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
-import Hilbert16.Separation.Pending.InnerLateralGrowth
+import Hilbert16.Separation.InnerMaximum
 /-!
 On a column where the exceptional constant `D_q` is at most
 `Z_{q+1}(u) / f_{q+1}(u)^{K+3}`, it is absorbed by the next rate: far out, `D_q`
@@ -704,21 +691,5 @@ theorem innerLevel_exceptional_absorbed_within (G : CoupledFamily A E p ell)
     rw [hrealEq] at hrawBound
     linarith [hrawBound, happroxLower, hMerror]
   simpa [M, r] using hresult
-
-/-- `innerLevel_exceptional_absorbed_within` without the bound of its width. -/
-theorem innerLevel_exceptional_absorbed (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (q : Fin m) (hq : q < p) :
-    ∃ (s : ℝ) (Hz : RateThreshold m), 0 ≤ s ∧
-      (∀ e ∈ Hz.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i u, (A.test i).geometry.commonStart + s ≤ u → Hz.Ready (A.test i).path u →
-      (A.test i).path.exceptional q ≤
-        (A.test i).path.scale (innerNext p q hq) u /
-          Real.rpow ((A.test i).path.referenceLog (innerNext p q hq) u)
-            ((A.test i).geometry.sidePower + 3) →
-      ∀ z ∈ innerGoodDomain (A.test i).geometry q, z.re = u →
-        (A.test i).path.exceptional q ≤
-          ((Q.inner_proxies hp).scale i (innerNext p q hq) z).re := by
-  obtain ⟨s, Hz, hs, -, hHz, h⟩ := innerLevel_exceptional_absorbed_within G Q hp q hq
-  exact ⟨s, Hz, hs, hHz, h⟩
 
 end Hilbert16.Separation

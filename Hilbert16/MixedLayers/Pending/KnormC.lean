@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.SnormCMul
 import Hilbert16.MixedLayers.Pending.SnormOne
 /-!

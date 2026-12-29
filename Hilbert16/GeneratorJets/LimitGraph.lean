@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedGeneratorJetLift
 import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.GeneratorJets.Assembly
-import Hilbert16.GeneratorJets.Compiler
-import Hilbert16.GeneratorJets.CoreDefs
-import Hilbert16.GeneratorJets.GraphCombinators
-import Hilbert16.GeneratorJets.SplitStatements
 /-!
 # Limit-analytic graph data for bounded terminal generator jets
 
@@ -1092,20 +1085,6 @@ noncomputable def limitGraphData : AssemblyGraphData E G C where
 theorem limitGraphStatement_proof : limitGraphStatement E G C :=
   ⟨limitGraphData E G C⟩
 
-/-- Coordinate support of a terminal expression: every ambient coordinate its
-evaluation can depend on. Primitive nodes contribute their call slots;
-affine nodes are over-approximated (remapped separately). -/
-def coordSupport {D calls : ℕ} {P : Fin calls → Blueprint.PrimitiveCall D} :
-    Blueprint.TerminalExpression P → Finset (Fin D)
-  | .constant _ => ∅
-  | .coordinate j => {j}
-  | .primitive k _ => Finset.univ.image (P k).slot
-  | .affineExponential _ _ => Finset.univ
-  | .rationalPower j _ => {j}
-  | .add f g | .mul f g => coordSupport f ∪ coordSupport g
-  | .inv f => coordSupport f
-  | .analytic _ _ args => Finset.univ.biUnion fun j => coordSupport (args j)
-
 /-- The assembly statement from limit-analytic graph data. -/
 theorem assemblyStatement_proof : assemblyStatement E G C := by
   obtain ⟨L⟩ := limitGraphStatement_proof E G C
@@ -1125,7 +1104,5 @@ theorem bounded_terminal_generator_jets_proof {a n m extra : ℕ}
   obtain ⟨D⟩ :=
     Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.compilerStatement_proof E G C
   exact (Hilbert16.GeneratorJets.assemblyStatement_proof E G C) D
-
-#print axioms bounded_terminal_generator_jets_proof
 
 end Hilbert16.Blueprint.Packages

@@ -1,13 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialBoundaryLinkBounds
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryGap
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Rules
+import Hilbert16.ChartRoomContinuation.InitialBoundaryLinkBounds
 /-! # Uniform estimates for the free-to-dependent boundary rule -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -57,7 +53,5 @@ theorem initialPath_boundary_supply_exists {m k : ℕ} (F : FlagSignature m k)
     (chain r.castSucc) (chain r.succ) (boundary.links r)
   exact boundaryBound idx boundary adjacent late floorReady (references _).2 (references j).2
     (rates j).1 (rates j).2.1 (clock j) (rates _).2.2 links
-
-#print axioms initialPath_boundary_supply_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

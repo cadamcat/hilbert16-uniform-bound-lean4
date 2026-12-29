@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Transitivity of request refinement
 -/

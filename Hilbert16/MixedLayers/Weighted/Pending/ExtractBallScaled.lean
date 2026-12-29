@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
 import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
+import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.OneRateLayers.Pending.ShiftBound
 /-!
 # Extractions bounded by a scaled multiple of fixed coefficient bounds, uniformly in the room and value

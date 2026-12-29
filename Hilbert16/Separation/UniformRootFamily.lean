@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Separation.FirstLeafRootRequest
 import Hilbert16.Separation.Pending.UniformRootCoupling
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The uniform first-band prefixes of a controlled family
 

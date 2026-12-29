@@ -1,62 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.IndexedCutGeometry
-import Hilbert16.CleanRoom.Calculus.IndexedPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScheduledAllActive
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectSlot
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListPower
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformPower
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedList
-import Hilbert16.CleanRoom.Calculus.SolvedListOfMembers
-import Hilbert16.CleanRoom.Calculus.SolvedMembersOfGraph
-import Hilbert16.CleanRoom.Calculus.SolvedRestricted
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The same central slots at every smaller power
 
 The old initial and later selections work at smaller powers on the
@@ -64,7 +12,6 @@ same fitted rooms. Build the histories at the power in use while
 keeping the comparison order and the full list of occurrences fixed.
 Source: `04-calculus.tex:197–241,663–694,795–869,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -98,9 +45,6 @@ theorem EntryContinuations.atPower (h : D.EntryContinuations) (low : 2 < p) (hig
   intro R joins items jet taylor advance held entry
   obtain ⟨next, selected, floor, bounded⟩ := select R joins items jet taylor advance held entry
   exact ⟨next, selected, floor.atPower low high, bounded⟩
-
-#print axioms MeasuredFirst.atPower
-#print axioms EntryContinuations.atPower
 
 end JointGrowth.ReserveDraft.PreparedListAnswerData
 
@@ -157,8 +101,6 @@ theorem sourcedAtPowers_atCut
     (D.allActive.atPower low high) (shortAll.atPower low high) (full.atPower low high) base close operands
   rw [level] at output
   exact ⟨_, output⟩
-
-#print axioms sourcedAtPowers_atCut
 
 end Route
 end Hilbert16.CleanRoom

@@ -1,10 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.InverseGraph
+import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.History
+import Hilbert16.ImplicitRoots.Defects
+import Hilbert16.CleanRoom.Calculus.HistoryResidual
 /-! # A common vanishing bound for the old angular heights -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,7 +60,5 @@ theorem comparisonHeightModulus (tests : ControlledPacketTests F b R ι) :
     _ ≤ H.value z.re := by
       exact mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ pos.le (tests.geometry_bound i) _) (Real.exp_nonneg _)
-
-#print axioms comparisonHeightModulus
 
 end Hilbert16.CleanRoom

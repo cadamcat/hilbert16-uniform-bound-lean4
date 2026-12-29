@@ -1,65 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
 import Hilbert16.MixedLayers.Charge.Coverage
-import Hilbert16.MixedLayers.Charge.Growth
-import Hilbert16.MixedLayers.Charge.InnerBox
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate
-import Hilbert16.MixedLayers.Charge.Pending.CoverageChart
 import Hilbert16.MixedLayers.Charge.Pending.FamilyGrowth
+import Hilbert16.MixedLayers.Charge.Pending.CoverageChart
 import Hilbert16.MixedLayers.Charge.Pending.PlanFits
 import Hilbert16.MixedLayers.Charge.Pending.PlanItems
-import Hilbert16.MixedLayers.Charge.Pending.PlanKeeps
-import Hilbert16.MixedLayers.Charge.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Charge.Pending.Sources
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.Transitions
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LiftCoherence
-import Hilbert16.OneRateLayers.Pending.RawBoundsPlanned
-import Hilbert16.OneRateLayers.Pending.RawSafeEveryWindow
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlanned
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.RawPlanning
-import Hilbert16.PacketCalculus.CanonicalRoom
 /-!
 # The flag dispersal of a charge chart
 
@@ -236,14 +180,6 @@ def dispersal (harray : array = X.array) : ChartDispersal A word array X.extensi
     exact hcov T.errorFromStart hrooms hM hbuf hpoly (T.errorFromStart_error_le _ herr)
   coverage_chart := X.coverage_chart array
 
-/-- Packets of a charge chart with its terminal array. -/
-theorem exists_construction :
-    ∃ P : PrimitivePacketConstruction A word, P.core.tree.array = X.array := by
-  obtain ⟨P, hP⟩ := (X.dispersal X.array rfl).exists_construction
-  exact ⟨P, hP⟩
-
 end MixedChargeChart
 
 end Hilbert16.MixedLayers
-
-#print axioms Hilbert16.MixedLayers.MixedChargeChart.dispersal

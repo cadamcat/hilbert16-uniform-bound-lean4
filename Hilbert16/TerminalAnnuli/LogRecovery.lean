@@ -1,10 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LogField
 import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Logarithmic trajectories are undamped mixed passages
@@ -130,7 +125,5 @@ theorem log_recovery (D : LogSpecData nL nR r k) (ord : Space k) (A₀ : ℝ)
     ring
   rw [hfield]
   ring
-
-#print axioms log_recovery
 
 end Hilbert16.TerminalAnnuli

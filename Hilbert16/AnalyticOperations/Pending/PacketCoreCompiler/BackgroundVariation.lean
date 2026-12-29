@@ -1,12 +1,7 @@
 import Mathlib.Topology.Compactness.Compact
 import Hilbert16.AnalyticOperations.LiftedComposition
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.Retest.CoefficientFiber
 /-! # Actual triangular reevaluation at fixed free scales -/
 
 noncomputable section
@@ -93,16 +88,5 @@ def packetBackgroundVariation (A : FlagSequence F) : RealBackgroundVariation A w
   free_fixed q β := triangularScale_free _ β
   dependent q β i hi := by
     rw [triangularScale_dependent _ β i hi, Real.log_exp]
-
-/-- At the original backgrounds this construction recovers every original
-scale, including dependent nodes. -/
-theorem packetBackgroundVariation_original (A : FlagSequence F) (q : ℕ) :
-    (packetBackgroundVariation A).scale q (A.background q) = A.scale q := by
-  symm
-  apply triangularScale_unique
-  · intro l
-    rfl
-  · intro i hi
-    rw [← A.exact_dependency q i hi, Real.exp_log (A.positive q i)]
 
 end Hilbert16.AnalyticOperations

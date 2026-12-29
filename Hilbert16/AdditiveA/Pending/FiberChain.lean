@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # Monotone chains away from a vertex, outside its vertex disk -/
 
 noncomputable section
@@ -56,18 +52,6 @@ private lemma lateral_mul_eq_abs_of_nonneg {e x : ℝ}
   · rw [he] at h ⊢
     have hx : 0 ≤ x := by simpa using h
     rw [abs_of_nonneg hx]
-    ring
-
-private lemma lateral_neg_mul_eq_abs_of_neg {e x : ℝ}
-    (he : e = -1 ∨ e = 1) (h : e * x < 0) : -e * x = |x| := by
-  rcases he with he | he
-  · rw [he] at h ⊢
-    have hx : 0 < x := by linarith
-    rw [abs_of_nonneg (le_of_lt hx)]
-    ring
-  · rw [he] at h ⊢
-    have hx : x < 0 := by linarith
-    rw [abs_of_nonpos (le_of_lt hx)]
     ring
 
 private lemma lateral_eps_sq {e : ℝ} (he : e = -1 ∨ e = 1) : e * e = 1 := by

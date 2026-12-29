@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialEntryThreshold
 import Hilbert16.ChartRoomContinuation.InitialSixthPowerThreshold
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 /-! # A common threshold for the initial chart band comparisons -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -94,7 +86,5 @@ theorem initialBandComparisonThreshold_exists
     exact (le_div_iff₀ factorPositive).mpr (by
       rw [mul_comm]
       exact (le_div_iff₀ (Real.exp_pos _)).mp h)
-
-#print axioms initialBandComparisonThreshold_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 /-!
 # Independent-jet congruence (helper)
 
@@ -43,7 +42,5 @@ theorem independentJet_congr_of_eventuallyEq {n : ℕ}
     (h : f =ᶠ[𝓝 x] g) :
     independentJet word f x = independentJet word g x :=
   (independentJet_eventuallyEq_of_eventuallyEq word h).self_of_nhds
-
-#print axioms independentJet_congr_of_eventuallyEq
 
 end Hilbert16.PacketDesign

@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Reading the contours of determinations which depend on the band
 
 The readings of a point in the rooms of a geometry, for a geometry whose bands have their own determinations: the
 own band is read with its determination, a passed band with the determination of that band.
 Source: `02-flags.tex:581–697`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -279,9 +270,5 @@ theorem TrialReads.usable_bands {Q : FreePath F} {D : Bool → Fin m → BandDet
   · have order := (G.room sign j).ordered z.re inside
     have side := (G.room sign j).side_positive z.re inside
     linarith [order.2.2]
-
-#print axioms barrier_large_below_window_bands
-#print axioms geometry_reads_point_bands
-#print axioms TrialReads.usable_bands
 
 end Hilbert16.CleanRoom

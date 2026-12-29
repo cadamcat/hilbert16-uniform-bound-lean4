@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCompletion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayReadout
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixSlot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAlignment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorExecution
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLeaves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLineAfter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # The original scalar after the transverse replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -65,8 +42,6 @@ theorem keeps (i : Fin (D.d+1)) :
   refine (X.batch.oldValues i inside).trans ?_
   change _ = (D.slots i).value ((X.batch.composite X.graph).map (X.span.pull.map x))
   rw [X.batch.composite_map]
-
-#print axioms keeps
 
 end ScheduledTaylorExecution
 end Hilbert16.CleanRoom.Route

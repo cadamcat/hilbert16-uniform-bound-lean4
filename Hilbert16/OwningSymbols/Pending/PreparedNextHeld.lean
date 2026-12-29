@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
+import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.OwningSymbols.Pending.HeldEntryPrefixesJoin
 /-! # The next native request of a prepared evaluation
 
@@ -22,7 +9,6 @@ which are paid at the held joins.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,280–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -50,20 +36,6 @@ theorem HeldPreparationItems.joinNext {P Q S : PacketRequest m n k b}
   ⟨heldItemsCovered_laterWordRequestJoin_of_items labels uses transitions norms joins paid.1,
     heldOwnedEntryPrefixes_iff.mp (heldOwnedEntryPrefixes_laterWordRequestJoin_of_items labels uses
       transitions joins (heldOwnedEntryPrefixes_iff.mpr paid.2))⟩
-
-/-- A native request which contains the fixed zero items pays the padded
-earlier preparation as well. -/
-theorem HeldPreparationItems.next {P Q S : PacketRequest m n k b}
-    (paid : HeldPreparationItems (withZeros C P) S)
-    (labels : P.labels ⊆ Q.labels) (uses : ∀ u ∈ P.domainUses, u ∈ Q.domainUses)
-    (transitions : ∀ t ∈ P.transitions, t ∈ Q.transitions)
-    (norms : P.normalizations ⊆ Q.normalizations) (joins : Q.retainedJoins = P.retainedJoins)
-    (zeroLabels : fixedZeroLabels m ⊆ Q.labels) (zeroUses : ∀ u ∈ fixedZeroUses C, u ∈ Q.domainUses) :
-    HeldPreparationItems Q (laterWordRequestJoin Q S) := by
-  classical
-  exact paid.joinNext
-    (fun x mem => (Finset.mem_union.mp mem).elim (fun old => labels old) (fun zero => zeroLabels zero))
-    (fun u mem => (List.mem_append.mp mem).elim (uses u) (zeroUses u)) transitions norms joins
 
 /-- The native request behind a preparation continues with the later
 preparation. The earlier request may be read in any room and at any side
@@ -94,8 +66,5 @@ theorem LooseEvaluationMap.nextHeld (M : LooseEvaluationMap C E)
   preparedNext_held paid (M.growthControlInvariant _ _ shape).2
     (joins.trans (M.controlsLoose old).retainedJoins.symm)
     ((M.controlsLoose old).normalizations.subset.trans norms) (M.prepare_held zeros kept)
-
-#print axioms HeldPreparationItems.next
-#print axioms LooseEvaluationMap.nextHeld
 
 end Hilbert16.Blueprint

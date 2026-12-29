@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Bounds
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Interval
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.MixedLayers.Weighted.Pending.WindowPeriodCounting
-import Hilbert16.SafeColumns.CollarWindow
-import Hilbert16.SafeColumns.Collars
-import Hilbert16.SafeColumns.Columns
 /-! # Common safe columns of finitely many real sweeps along a ready interval
 
 The real-line core of the safe columns along slow real curves. Finitely many real functions on a ready interval of a
@@ -25,7 +18,6 @@ function moves on it by at most half the detuning (`collar_change_owner`, the ar
 `FamilyCommonSafeColumns.collar_change` with the owner and the constant given).
 Source: `02-flags.tex:842–917`; `03-separation.tex:149–172`; `08-mixed.tex:579–644,1285–1297`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CurveColumns
@@ -287,8 +279,5 @@ theorem exists_common_columns {m n k : ℕ} {F : FlagSignature m k} {b : Space n
   have h2 := abs_sub_le (x c u) (x c v) (offset c + period c * q)
   rw [abs_sub_comm (x c u) (x c v)] at h2
   linarith
-
-#print axioms collar_change_owner
-#print axioms exists_common_columns
 
 end Hilbert16.CleanRoom.CurveColumns

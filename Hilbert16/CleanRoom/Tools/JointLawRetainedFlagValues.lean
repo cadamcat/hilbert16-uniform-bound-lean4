@@ -1,13 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.FramePolynomial.ResponseWindows
+import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
+import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
+import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Pending.ResponseDeterminations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.PositiveBounds.OuterFringeGrowth
 /-! # Flag determinations on the actual retained response rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -41,7 +39,5 @@ theorem PacketFlagEvaluation.logarithmValue_eq_of_matched
   rw [← E.logarithm_identity sign j l z first, ← E'.logarithm_identity sign j l z second]
   apply liftedJetValue_eq_of_function_eq same _ _ _ first second point
   rwa [E.logarithm_lift, E'.logarithm_lift]
-
-#print axioms PacketFlagEvaluation.logarithmValue_eq_of_matched
 
 end Hilbert16.Blueprint

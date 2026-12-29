@@ -1,38 +1,12 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.WeightedCurves.ChartColumns
-import Hilbert16.MixedLayers.ChartExistence
-import Hilbert16.MixedLayers.Comparable
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableInstance
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Separated
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedExistence
 import Hilbert16.MixedLayers.SeparatedInstance
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.WeightedCompatible
+import Hilbert16.MixedLayers.ChartExistence
+import Hilbert16.MixedLayers.Charge.Dispersal
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
+import Hilbert16.MixedLayers.ComparableInstance
+import Hilbert16.MixedLayers.SeparatedExistence
+import Hilbert16.MixedLayers.Pending.SeparatedAdmissible
 /-! # Concrete plan sources for mixed regime arrays
 
 The actual charge or weighted chart retains its original dispersal and

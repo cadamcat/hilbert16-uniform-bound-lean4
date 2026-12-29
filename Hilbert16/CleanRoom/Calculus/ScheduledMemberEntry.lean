@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierPayments
 import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledParentReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
 /-! # The request of one solved member at an entering band
 
 For a new label or transition, the earlier label at the entering
@@ -28,7 +12,6 @@ suffice for all the old main and equation items.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -106,8 +89,5 @@ theorem MemberKept.atEntry_of_projections (paid : (kept).ReservedAt x W Q)
     have le : ∀ a ∈ [(t.sign, t.band)], r ≤ a.2.val := by simpa using later
     exact (paid.factors mem eq).oldCovered includes le (fun onCtx =>
       tails (later.trans_lt t.band.isLt) onCtx z mem eq _ includes _ le)
-
-#print axioms MemberKept.ReservedAt.factors
-#print axioms MemberKept.atEntry_of_projections
 
 end Hilbert16.CleanRoom.Series

@@ -1,10 +1,6 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.CauchyCenterDerivatives
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.DoubleBinJetBound
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RealPartBallDerivatives
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
 /-! # Logarithmic jet growth for two bin coordinates -/
 
 noncomputable section

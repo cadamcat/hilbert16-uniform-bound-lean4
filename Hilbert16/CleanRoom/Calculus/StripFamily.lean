@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorDisks
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftStrip
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.PreparedNativeOrdinaryFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 /-! # Strip tests over controlled rooms form a controlled family
 
 Packet tests whose ordinary parts are strip tests form a controlled family with Taylor control, once
@@ -23,7 +11,6 @@ anchors. The bounds of the ordinary parts come from the common strip.
 Source: `04-calculus.tex:46–77,705–711,747–786`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -374,10 +361,5 @@ theorem exists_stripFamily (O : StripTests n b ι) (T : ι → PacketTest F n b 
   obtain ⟨A, tests, threshold, taylor, -⟩ := exists_stripFamily_bounds O T ordinary slow width H shape complete floor
     rules cap boundPositive error geometry B background small near
   exact ⟨A, tests, threshold, taylor⟩
-
-#print axioms StripTests.taylorControl
-#print axioms capControl_of_free
-#print axioms exists_stripFamily_bounds
-#print axioms exists_stripFamily
 
 end Hilbert16.CleanRoom

@@ -1,32 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BandTerms
-import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.RawTerms
 import Hilbert16.CleanRoom.SeriesTerms
-import Hilbert16.CleanRoom.TailTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.OwningSymbols.BackgroundAtlas
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
+import Hilbert16.CleanRoom.BandTerms
 /-! # Background coefficients and grafting at a selected band -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -91,8 +67,5 @@ theorem SeriesTerms.graft {root : Bool → LiftedFunction T (n+k)}
     (BD : BandData C D i hi 0 root) (head : ∀ sign, HasTerms C sign i.castSucc (root sign)) :
     AtlasTerms C (graftBand (seriesBandData BD s)).atlas :=
   AtlasTerms.graft _ head hs
-
-#print axioms SeriesTerms.graft
-#print axioms SeriesTerms.background
 
 end Hilbert16.CleanRoom.Calculation

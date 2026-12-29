@@ -1,30 +1,8 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # The marks, the germs and the pruning of the analytic output
 
 A representative of a raw function of the output is a choice of representatives of the members' zero-prefix raws, with
@@ -41,7 +19,6 @@ pruned at its zero prefixes (`PositiveAnalytic.analytic_zeroPrefixPruned`). So o
 its reply is open (`PositiveAnalytic.analyticLeaves_of_reply`).
 Source: `04-calculus.tex:90–109,185–241,245–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -105,12 +82,6 @@ theorem analytic_terminalMarksFree (marks : ∀ e, TerminalMarksFree (A.core e).
   obtain ⟨r', tag, domain, value⟩ := CompletedRawTaylorRepresentative.retag
     (d := Fin.last m) (μ := ν) r t (fun i x => marks i sign 0 x t) (fun p q x => marks _ sign _ x t)
   exact ⟨r', tag, domain H.domain, value H.value⟩
-
-/-- The marks of the output from the law of a list whose members are the members of the operation. -/
-theorem analytic_marks_of_law {v : ℕ} {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ}
-    {Y : Fin v → FrameAtom C} (law : FiniteListLaw V near order Y) {input : Fin s → Fin v}
-    (isInput : ∀ e, (Y (input e)).core = A.core e) : TerminalMarksFree (core H rm).toPacketAtlas :=
-  analytic_terminalMarksFree H rm fun e => isInput e ▸ law.marks (input e)
 
 /-! ### The germs of the output -/
 
@@ -189,24 +160,4 @@ theorem analytic_zeroPrefixPruned : ZeroPrefixPruned (core H rm) := by
   intro sign j _ _ i
   exact Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree_zero_child H sign _ _
 
-/-- **The leaves of the analytic rule from its reply.** The marks come from the law of the list, the germs from the
-frame's and the members', the pruning from the output tree; only the reply is left. -/
-theorem analyticLeaves_of_reply {v : ℕ} {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ}
-    {Y : Fin v → FrameAtom C} (law : FiniteListLaw V near order Y) (c₀ : Fin v) (input : Fin s → Fin v)
-    (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (input e)).core = A.core e) (free : rm.free = C.freeDomain)
-    (reply : ∀ G : Fin v → PacketRequest m n k b → ℝ, (∀ e P Q, P.SameGrowthShape Q → G e P = G e Q) →
-      ∃ g : PacketRequest m n k b → ℝ, (∀ P Q, P.SameGrowthShape Q → g P = g Q) ∧
-        ∃ limits : AnalyticContourLimits m n k b,
-          AnalyticReplyAtOperandSeeds H rm c₀ input V limits isContext isInput free G g) :
-    AnalyticLeaves H rm c₀ input V isContext isInput free :=
-  ⟨reply, analytic_marks_of_law H rm law isInput, analytic_germs H rm, analytic_zeroPrefixPruned H rm⟩
-
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.CompletedRawTaylorRepresentative.retag
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analytic_terminalMarksFree
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analytic_marks_of_law
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.completedRaw_sameGermAt
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analytic_germs
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analytic_zeroPrefixPruned
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticLeaves_of_reply

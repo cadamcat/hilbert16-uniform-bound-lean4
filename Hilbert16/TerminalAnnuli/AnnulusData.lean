@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalAnnuli.ChartDynamics
 import Hilbert16.TerminalAnnuli.L3Cell
 import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
 /-!
 # Logarithmic annulus data with local factor rooms
 
@@ -241,8 +234,5 @@ theorem formData_fits {ε : ℝ} (N : AnnulusForm P ε) (hε : ε < N.factor.rad
   refine ⟨h1, ⟨h2a, h2b, ?_⟩, h3, h4⟩
   show F.room / 4 ≤ N.factor.radius / 4
   linarith
-
-#print axioms formData
-#print axioms formData_fits
 
 end Hilbert16.TerminalAnnuli

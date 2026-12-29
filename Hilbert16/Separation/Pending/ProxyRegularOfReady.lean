@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BarrierAdmission
-import Hilbert16.Separation.BranchAvoidance
 import Hilbert16.Separation.Pending.ProxyBarrierRegular
 /-!
 # Regular proxy barrier on cuts where one far threshold is ready

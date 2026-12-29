@@ -1,26 +1,12 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
 import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.MixedLayers.Pending.TreeWeightBound
+import Hilbert16.MixedLayers.TreeIdentification
+import Hilbert16.MixedLayers.TreeGeometric
 import Hilbert16.MixedLayers.Pending.ConvolutionNormBound
 import Hilbert16.MixedLayers.Pending.DistanceProduct
 import Hilbert16.MixedLayers.Pending.GapActionBound
 import Hilbert16.MixedLayers.Pending.MajorantScale
-import Hilbert16.MixedLayers.Pending.TreeWeightBound
-import Hilbert16.MixedLayers.RoomPos
-import Hilbert16.MixedLayers.TreeGeometric
-import Hilbert16.MixedLayers.TreeIdentification
-import Hilbert16.MixedLayers.TreeMajorant
 /-!
 # Convergence and identification of the ordered-tree expansion
 

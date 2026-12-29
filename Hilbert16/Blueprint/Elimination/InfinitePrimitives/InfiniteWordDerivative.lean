@@ -1,13 +1,11 @@
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
 import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteSlowJets
 import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteWordJets
 import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `infiniteWordDerivative`

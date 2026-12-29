@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.RootResponseGrowth
-import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
+import Hilbert16.Blueprint.FlagChartFrame
 /-! # Growth on retained angular tails of a planned response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -173,7 +160,5 @@ theorem FlagPacketResponse.labelGrowth_on_owner_tail
     have inside := ownerTail sign j .fringe late hz
     rw [bg l sign j α word hwin demand, ← scale sign j inside.1]
     exact estimate.background_raw_side i sign j α l requested word hw z inside win (background late demand)
-
-#print axioms FlagPacketResponse.labelGrowth_on_owner_tail
 
 end Hilbert16.OneRateLayers

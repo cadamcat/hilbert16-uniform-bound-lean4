@@ -1,36 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionPacket
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.OrdinarySourceAnalyticDomain
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalAtlas.RootAdapter.Expressions
-import Hilbert16.TerminalAtlas.RootAdapter.Leaves
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ConstructedScalarOccurrences
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.OrdinarySourceAnalyticDomain
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # The selected original mapped recipe before any chart extension
 
 The ordinary germ, displayed monomial or polynomial is fixed on the
@@ -38,7 +13,6 @@ starting chart, together with the actual old operand occurrence.
 Every later replay uses this same choice.
 Source: `04-calculus.tex:185–241,245–354,1107–1137`, `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -124,9 +98,5 @@ theorem exists_selectedMappedRecipe (C : RealFlagCoordinates F n b)
   choose f w children using factor
   exact ⟨.polynomial p f,⟨fun i => (X i).core,w⟩,
     ⟨.polynomial X p recipe f w (fun i => (children i).some)⟩⟩
-
-#print axioms SelectedMappedRecipe.realizes
-#print axioms exists_selectedMappedOrdinary
-#print axioms exists_selectedMappedRecipe
 
 end Hilbert16.CleanRoom.Joint

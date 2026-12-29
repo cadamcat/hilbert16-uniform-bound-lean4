@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.ScaleTerms
-import Hilbert16.CleanRoom.SymbolTerms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.SymbolTerms
+import Hilbert16.CleanRoom.ScaleTerms
 /-! # Finite operands for the selected independent derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -57,8 +42,5 @@ Source: `04-calculus.tex:95–109,245–268,356–402`. -/
 theorem selected_derivative_terms (law : ComplexDatumLaw C) (i : ComplexDerivativeSlot (n+k)) :
     AtlasTerms C (complexDerivative C law i).toPacketAtlas :=
   derivative_terms C law i fun j => AtlasTerms.owning_tail C law.choose j i
-
-#print axioms AtlasTerms.owning_tail
-#print axioms selected_derivative_terms
 
 end Hilbert16.CleanRoom.Calculation

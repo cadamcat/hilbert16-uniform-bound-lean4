@@ -1,85 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparableFlag
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.Pending.ComparableAdmissible
-import Hilbert16.MixedLayers.Pending.ComparableFactorAnalytic
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Pending.ContourPieces
 import Hilbert16.MixedLayers.Pending.MixedChargeRoomsBound
+import Hilbert16.MixedLayers.Pending.ComparableAdmissible
+import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
 import Hilbert16.MixedLayers.Pending.MixedPlanFacts
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeEventCountLeFastDegree
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeWeightScale
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedEstimate
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoordinate
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationOrdinary
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.SeriesUniqueness
-import Hilbert16.OneRateLayers.Pending.SmallTaylorCauchy
-import Hilbert16.OneRateLayers.Pending.SmallTaylorExpansion
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Terminal coefficients of a comparable mixed jet
 
@@ -253,31 +179,6 @@ private theorem mlb_flagConstant_congr {g₁ g₂ : Space n → ℂ} (h : g₁ =
     (flagConstant m g₁ : FlagArray m n b) = flagConstant m g₂ := by
   unfold flagConstant
   rw [mlb_germ_congr h]
-
-/-- Sketch (b), slot zero: at a positive charge the clock-zero slot `Q₀` of the charge presentation
-is the formal exponential `exp (-ν q₀)` of the first clock at that charge (`mixedExponent`,
-`mixedFactor`, and the chart's real agreement of the first clock). -/
-private theorem mlb_slot_zero (X : MixedComparableChart G c₀ word A) (ν : ℝ) (hν : 0 ≤ ν)
-    (hpos : ν ≠ 0) :
-    (formalDecayRate D (A.clockExpression 0) ν : FlagArray m n b) =
-      (X.rooms.presentation ν hν).flagEvaluation (fun y => y.1 ⟨0, Nat.succ_pos _⟩) := by
-  rw [mlb_formalDecayRate_eq, FlagPresentation.flagEvaluation_coordinate, mlb_clockCoefficients_first]
-  have hexp : (X.rooms.presentation ν hν).exponent ⟨0, Nat.succ_pos _⟩ =
-      ν • (mixedPrimary A).coefficient := by
-    simp [MixedChargeRooms.presentation, mixedChargePresentation, mixedExponent, hpos]
-  have hagree : ∀ᶠ s in nhds b, (X.data.clock 0).value (complexify s) =
-      (clockOrdinaryPart (A.clockExpression 0) s : ℂ) :=
-    Filter.eventually_of_mem (Metric.ball_mem_nhds b X.extension.radius_positive)
-      (fun s hs => (X.data.clock 0).real_agreement s hs)
-  have hfac : (fun s : Space n => (X.rooms.presentation ν hν).factor ⟨0, Nat.succ_pos _⟩ (complexify s)) =ᶠ[nhds b]
-      (fun s : Space n => (Real.exp (-(ν * clockOrdinaryPart (A.clockExpression 0) s)) : ℂ)) := by
-    filter_upwards [hagree] with s hs
-    simp only [MixedChargeRooms.presentation, mixedChargePresentation, mixedFactor, hpos, if_true,
-      Nat.zero_le, if_pos, Nat.cast_zero, zero_mul, zero_sub]
-    rw [hs]
-    push_cast
-    simp [Complex.exp_neg]
-  rw [hexp, mlb_flagConstant_congr hfac]
 
 /-- The ordinary part of a clock is analytic at the base point (the domain contains `b`). -/
 private theorem mlb_analyticAt_clockOrdinaryPart {r : ℕ} {primary : Fin r → PrimaryCombination D}
@@ -1369,15 +1270,6 @@ private lemma cmpBox4_subset {S : MixedSpec} (G : MixedTreeCoefficients S) :
     linarith
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-private theorem cmp_norm_complexify {q : ℕ} (v : Space q) : ‖complexify v‖ = ‖v‖ := by
-  apply le_antisymm
-  · apply (pi_norm_le_iff_of_nonneg (norm_nonneg v)).mpr
-    intro j
-    simpa only [complexify, Complex.norm_real] using norm_le_pi_norm v j
-  · apply (pi_norm_le_iff_of_nonneg (norm_nonneg (complexify v))).mpr
-    intro j
-    simpa only [complexify, Complex.norm_real] using norm_le_pi_norm (complexify v) j
-
 /-! ## The weight bound on the four-fraction box -/
 
 /-- On the box of four input-room fractions the tree weight is at most its majorant divided by
@@ -1624,53 +1516,6 @@ private lemma cmpStateCLM_apply (S : MixedSpec) (z : MixedCoefficientPoint S × 
   rcases z with ⟨x, _oL, _oW⟩
   simp [cmpStateCLM, cmpStateProj_apply, ContinuousLinearMap.comp_apply]
 
-/-- Complexification of a real coordinate space. -/
-private def cmpComplexify (d : ℕ) : Space d →L[ℝ] ComplexSpace d :=
-  ContinuousLinearMap.pi fun i =>
-    (Complex.ofRealCLM : ℝ →L[ℝ] ℂ).comp (ContinuousLinearMap.proj i)
-
-/-- The coefficient point of a mixed layout argument, as a real-linear map. -/
-private def cmpKernelPointMap (S : MixedSpec) :
-    MixedArguments S.left.count S.right.count S.ordinaryDimension →L[ℝ]
-      MixedCoefficientPoint S := by
-  let E := Space S.left.count
-  let H := Space S.right.count
-  let P := Space S.ordinaryDimension
-  let Tail := E × H × ℝ × P
-  let TailH := H × ℝ × P
-  let TailP := ℝ × P
-  let tailClock : MixedArguments S.left.count S.right.count S.ordinaryDimension →L[ℝ]
-      (ℝ × Tail) := ContinuousLinearMap.snd ℝ ℝ (ℝ × Tail)
-  let tail : MixedArguments S.left.count S.right.count S.ordinaryDimension →L[ℝ] Tail :=
-    (ContinuousLinearMap.snd ℝ ℝ Tail).comp tailClock
-  let left : _ →L[ℝ] E := (ContinuousLinearMap.fst ℝ E (H × ℝ × P)).comp tail
-  let tailH : _ →L[ℝ] TailH := (ContinuousLinearMap.snd ℝ E TailH).comp tail
-  let right : _ →L[ℝ] H := (ContinuousLinearMap.fst ℝ H TailP).comp tailH
-  let tailP : _ →L[ℝ] TailP := (ContinuousLinearMap.snd ℝ H TailP).comp tailH
-  let state : _ →L[ℝ] ℝ := (ContinuousLinearMap.fst ℝ ℝ P).comp tailP
-  let parameters : _ →L[ℝ] P := (ContinuousLinearMap.snd ℝ ℝ P).comp tailP
-  exact ContinuousLinearMap.prod (cmpComplexify S.left.count |>.comp left)
-    (ContinuousLinearMap.prod (cmpComplexify S.right.count |>.comp right)
-      (ContinuousLinearMap.prod (Complex.ofRealCLM.comp state)
-        (cmpComplexify S.ordinaryDimension |>.comp parameters)))
-
-private theorem cmpKernelPointMap_apply {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (x : Space a) :
-    cmpKernelPointMap S (C.layout x) = mixedKernelPoint C x := by
-  rcases h : C.layout x with ⟨L, W, e, d, z, η⟩
-  simp [cmpKernelPointMap, cmpComplexify, mixedKernelPoint,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply, h]
-  exact ⟨rfl, ⟨rfl, rfl⟩⟩
-
-private def cmpKernelPointCLM {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) : Space a →L[ℝ] MixedCoefficientPoint S :=
-  (cmpKernelPointMap S).comp C.layout.toContinuousLinearMap
-
-private theorem cmpKernelPointCLM_apply {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (x : Space a) :
-    cmpKernelPointCLM C x = mixedKernelPoint C x := by
-  simp [cmpKernelPointCLM, cmpKernelPointMap_apply]
-
 /-- The detuning `o_W - c₀ o_L` of a coefficient point and the two clock remainders. -/
 private def cmpDetuneCLM (S : MixedSpec) (c₀ : ℝ) :
     MixedCoefficientPoint S × ℂ × ℂ →L[ℂ] MixedCoefficientPoint S × ℂ :=
@@ -1686,22 +1531,6 @@ private lemma cmpDetuneCLM_apply (S : MixedSpec) (c₀ : ℝ)
   rcases z with ⟨_x, _oL, _oW⟩
   simp [cmpDetuneCLM, ContinuousLinearMap.prod_apply, ContinuousLinearMap.sub_apply,
     ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul]
-
-/-- The kernel point, the two clock remainders, as a real-linear map. -/
-private def cmpJointPointCLM {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) : Space a × ℝ × ℝ →L[ℝ] MixedCoefficientPoint S × ℂ × ℂ :=
-  ((cmpKernelPointCLM C).comp (ContinuousLinearMap.fst ℝ (Space a) (ℝ × ℝ))).prod
-    ((Complex.ofRealCLM.comp ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp
-        (ContinuousLinearMap.snd ℝ (Space a) (ℝ × ℝ)))).prod
-      (Complex.ofRealCLM.comp ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp
-        (ContinuousLinearMap.snd ℝ (Space a) (ℝ × ℝ)))))
-
-private lemma cmpJointPointCLM_apply {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (x : Space a × ℝ × ℝ) :
-    cmpJointPointCLM C x = (mixedKernelPoint C x.1, (x.2.1 : ℂ), (x.2.2 : ℂ)) := by
-  rcases x with ⟨xb, oL, oW⟩
-  simp [cmpJointPointCLM, cmpKernelPointCLM_apply, ContinuousLinearMap.prod_apply,
-    ContinuousLinearMap.comp_apply]
 
 /-! ## Derivative slices of a holomorphic function of three variables -/
 
@@ -3276,7 +3105,6 @@ private theorem mlb_term_coeff_flag (X : MixedComparableChart G c₀ word A)
         funext fun y => mlb_chargeSummand_zero _ _ _ _ _ p y hgood
       simp only [hR, mlb_flagEval_zero, Hilbert16.Retest.CoefficientArray.coeff_zero]
       rfl
-
 
 private def mlb_polydiscTaylorIndexEquiv (n : ℕ) :
     (Σ m : ℕ, Fin n → ℕ) ≃ (Fin (n + 1) → ℕ) where

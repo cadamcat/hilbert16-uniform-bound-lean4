@@ -1,13 +1,4 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 /-! # The complete atlas of the original chart dispersal
@@ -16,7 +7,6 @@ Restricting the real chart and its plan preserves the packet atlas,
 including the terminal coefficient components and the raw functions.
 Source: `04-calculus.tex:95–122,1107–1124`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -34,5 +24,4 @@ theorem ChartFrameCohortPlanTrace.atlas_eq_source
     (trace : ChartFrameCohortPlanTrace X Q) : Q.core.toPacketAtlas = X.toFlagRawJet.toPacketAtlas := by
   exact congrArg (fun core : PacketCore (FlagLift F) F n b => core.toPacketAtlas) trace.core
 
-#print axioms ChartFrameCohortPlanTrace.atlas_eq_source
 end Hilbert16.RawPackets

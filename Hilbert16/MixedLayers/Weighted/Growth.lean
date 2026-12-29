@@ -1,32 +1,15 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.MixedLayers.Weighted.WindowSafety
+import Hilbert16.OneRateLayers.RawPlanning
 import Hilbert16.MixedLayers.Weighted.Pending.AbsentGrowth
 import Hilbert16.MixedLayers.Weighted.Pending.CentralGrowth
 import Hilbert16.MixedLayers.Weighted.Pending.FinalGrowth
 import Hilbert16.MixedLayers.Weighted.Pending.WeightedBandGrowth
 import Hilbert16.MixedLayers.Weighted.Pending.WeightedFringeGrowth
 import Hilbert16.MixedLayers.Weighted.Pending.WeightedGrowth
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.WindowSafety
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
 import Hilbert16.OneRateLayers.Pending.RoomGrowthCover
 import Hilbert16.OneRateLayers.Pending.RoomGrowthOnWindows
 import Hilbert16.OneRateLayers.Pending.WindowGrowthCover
-import Hilbert16.OneRateLayers.RawPlanning
 /-!
 # Raw growth of a weighted charge chart
 

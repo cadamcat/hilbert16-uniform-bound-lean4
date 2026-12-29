@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 /-!
 # Norm of a difference
 -/

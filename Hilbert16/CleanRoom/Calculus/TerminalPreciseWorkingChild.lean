@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Coupling the selected child on a working tail
 
 The selected reply supplies the phase estimate on its good contours.
@@ -34,7 +10,6 @@ working cut and the numerical data of the child.
 Source: `03-separation.tex:91–112,270–294,1065–1136,1211–1287,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -132,7 +107,5 @@ theorem TerminalWorkingPrefix.couple_selected_successor
   · change coupling.coupled.sourcePrecision = _
     have same : B.coupling.coupled.sourcePrecision = P.coupling.coupled.sourcePrecision := precision
     rw [hG, rateEq, same]
-
-#print axioms TerminalWorkingPrefix.couple_selected_successor
 
 end Hilbert16.CleanRoom

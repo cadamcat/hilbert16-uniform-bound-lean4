@@ -1,15 +1,12 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeTransfer
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeHeight
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeRates
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeTransfer
 /-! # The short horizontal interval for transferring a collar estimate
 
 A radius of fixed size in units of the inverse squared speed gives
 both the room below the target and an upper height bound on the disc.
 Source: `02-flags.tex:305–336,581–634`, `03-separation.tex:959–1058`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -69,10 +66,6 @@ theorem discHeight (h : FringeColumn G s j z) (near : ‖v - z‖ ≤ fringeRadi
     rw [fringeRadius, ← mul_div_assoc, div_le_div_iff₀ (sq_pos_of_pos p) (sq_pos_of_pos q)]
     nlinarith [pow_le_pow_left₀ q.le high 2, sq_nonneg (P.rate j z.re)]
   linarith [h.height hu]
-
-#print axioms height
-#print axioms room
-#print axioms discHeight
 
 end FringeColumn
 end Hilbert16.CleanRoom.Route

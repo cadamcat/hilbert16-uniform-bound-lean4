@@ -1,72 +1,16 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExactZeroCharts.CentralLift
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.AdditiveRawBranches
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PrimitiveRawBranches
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Raw
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
 import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.RawPacketCovers.AtomicCompiler
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PrimitiveRawBranches
+import Hilbert16.RawPackets.JointFrameCore
+import Hilbert16.MixedLayers.Charge.RawJet
+import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
 import Hilbert16.RawPackets.AtomicFrameCohort
 import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.Retest.FormalArray
 /-! # Raw representative copies on selected chart frames -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.OneRateLayers Hilbert16.MixedLayers
@@ -154,27 +98,6 @@ theorem ConcreteChartDispersalOrigin.raw_representative_copies
         g.tag s = t ∧ g.domain s = g.domain r ∧ g.value s = g.value r :=
   fun sign α => (origin.raw_representations sign α).2
 
-/-- The selected concrete chart preserves the common representative
-domain and value of each original raw formula.
-Source: 03-separation.tex:91–112; 04-calculus.tex:93–122. -/
-theorem ChartFrameCohortPlanTrace.raw_representative_domains_and_values
-    {X : ChartDispersal A word array E} {Q : ChartFramePacket A word E' V}
-    (trace : ChartFrameCohortPlanTrace X Q) (origin : ConcreteChartDispersalOrigin X) :
-    ∀ sign α, let g := Q.core.raw sign α
-      ∀ r s : g.Representative, g.domain r = g.domain s ∧ g.value r = g.value s := by
-  rw [trace.core]
-  exact fun sign α => (origin.raw_representations sign α).1
-
-/-- The raw formulas transported from the concrete chart to the selected
-frame have the same values at every representative.
-Source: 03-separation.tex:91–112; 04-calculus.tex:93–122. -/
-theorem ChartFrameCohortPlanTrace.raw_representative_values
-    {X : ChartDispersal A word array E} {Q : ChartFramePacket A word E' V}
-    (trace : ChartFrameCohortPlanTrace X Q) (origin : ConcreteChartDispersalOrigin X) :
-    ∀ sign α, let g := Q.core.raw sign α
-      ∀ r s : g.Representative, g.value r = g.value s :=
-  fun sign α r s => (trace.raw_representative_domains_and_values origin sign α r s).2
-
 /-- Restricting the chart keeps the selected packet's original raw atlas.
 Source: 03-separation.tex:91–112; 04-calculus.tex:93–122. -/
 theorem ChartFrameCohortPlanTrace.raw_representative_copies
@@ -208,8 +131,3 @@ theorem AtomicFrameCohortConcretePlanSources.raw_representative_copies
     (sources.original sources.base_index).origin
 
 end Hilbert16.RawPackets
-
-#print axioms Hilbert16.RawPackets.ConcreteChartDispersalOrigin.raw_representative_copies
-#print axioms Hilbert16.RawPackets.ChartFrameCohortPlanTrace.raw_representative_domains_and_values
-#print axioms Hilbert16.RawPackets.ChartFrameCohortPlanTrace.raw_representative_values
-#print axioms Hilbert16.RawPackets.AtomicFrameCohortConcretePlanSources.raw_representative_copies

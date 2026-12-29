@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.AnalyticSlices
 import Hilbert16.Preparation.DefinableSlices
-import Hilbert16.Preparation.Statements
 /-!
 # Fibers of analytic cylindrical cells
 

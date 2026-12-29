@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.WideBranchRays
-import Hilbert16.CleanRoom.Calculus.WideReads
 import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # One ordinary neighborhood for the real branch
 
 The real square is read on a fixed neighborhood. The radius in
@@ -26,7 +11,6 @@ All higher branch jets and the pulled back backgrounds are read
 on this same smaller neighborhood.
 Source: `04-calculus.tex:46–77,540–605,663–694,795–869,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -74,8 +58,5 @@ theorem CommonPointReads.backgrounds (fixed : S.CommonPointReads)
   obtain ⟨jets, read⟩ := points J
   exact windowBackground_at S room B Z source freeInside backgrounds J (old J)
     compact₂ fit₂ strips radius ρFit (all J jets read) nearRoom inter_subset_left fun _ hx => hx.2.1
-
-#print axioms CommonPointReads.branch
-#print axioms CommonPointReads.backgrounds
 
 end Hilbert16.CleanRoom.CoreSquare

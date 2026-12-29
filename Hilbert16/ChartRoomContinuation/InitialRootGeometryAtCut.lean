@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialGeometryAtCut
 import Hilbert16.ChartRoomContinuation.InitialRootWedge
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.FirstLower
-import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryBounds
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The root band at the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -262,7 +246,5 @@ theorem initialRootExtendedGeometry_at_cut
   · exact fun sign j u late root => rootLower sign j late root
   · intro sign j u late
     exact ⟨(agrees sign j u late).2.1, (agrees sign j u late).2.2.2.1⟩
-
-#print axioms initialRootExtendedGeometry_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

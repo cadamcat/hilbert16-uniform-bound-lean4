@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.CenterExpansion
-import Hilbert16.CleanRoom.CenterLine
-import Hilbert16.CleanRoom.TaylorSlope
-import Hilbert16.EliminationCharts.SegmentTaylor
 /-! # Comparison of the physical displacement and the derivative coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PreparedCenterLine
@@ -77,8 +66,5 @@ theorem step_bound (high : 1 < p) :
       (by rw [add_comm]; exact sub_le_iff_le_add.mp (diff.trans estimate)))
   rw [eq, abs_mul, ← div_eq_inv_mul, le_div_iff₀ pos, mul_comm _ r]
   exact mul_le_mul_of_nonneg_right le (abs_nonneg _)
-
-#print axioms transverse_error
-#print axioms step_bound
 
 end Hilbert16.CleanRoom.PreparedCenterLine

@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Cleanup.CleanedTransitionFormula
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.CleanedReads
-import Hilbert16.CleanRoom.Calculus.OldReads
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Canonical cleaned steps on a selected bounded angular reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -79,7 +63,5 @@ theorem cleanedSteps_of_boundedReply
     (((O.evaluation i).raw_lift _ _ _).trans (lift _)) (((O.evaluation i).logarithm_lift _ _ _).trans (lift _))
     (fun a _ => next a) fringe.1 (fun w hw => bound w (words w hw) z region)
   simpa only [PacketAtom.function, input, scale] using step
-
-#print axioms cleanedSteps_of_boundedReply
 
 end Hilbert16.CleanRoom.Series

@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-!
 # Taylor terms of an exponential monomial at successive bands
 
@@ -70,9 +68,6 @@ variable {d : ℕ}
 
 /-- The series `1`. -/
 def one : TaylorSeries m d := [(0, TaylorTerm.one)]
-
-/-- A single monomial `W^e · τ`. -/
-def single (e : ℝ) (τ : TaylorTerm m d) : TaylorSeries m d := [(e, τ)]
 
 /-- Formal product, all pairs. -/
 def mul (x y : TaylorSeries m d) : TaylorSeries m d :=

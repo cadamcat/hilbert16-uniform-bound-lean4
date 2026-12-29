@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalLowerCoefficientThresholds
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.LargeScaleRadius
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 import Hilbert16.ScalarSubdivision.TerminalChildStep
+import Hilbert16.ScalarSubdivision.LargeScaleRadius
+import Hilbert16.ScalarSubdivision.CriticalLowerCoefficientThresholds
+import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 /-! # Large-scale cell points inside a signed-near terminal piece -/
 
 noncomputable section
@@ -144,9 +126,5 @@ theorem exists_terminal_on_intersection
       ∀ l, terminalScalarPiece (E.piece l) ε :=
   exists_terminal_of_terminal_subdivision ε D hD (intersectScalarPiece T Q)
     (fun _ hx => hx.2)
-
-#print axioms positiveCenter_smallState_mem_signedNear
-#print axioms largeScale_signedNear_mem_terminal
-#print axioms exists_terminal_on_intersection
 
 end Hilbert16.ScalarSubdivision

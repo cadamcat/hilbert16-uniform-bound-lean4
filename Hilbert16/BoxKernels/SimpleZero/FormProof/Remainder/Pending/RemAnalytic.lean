@@ -1,6 +1,3 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Defs
 /-!

@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Lowering the Taylor order of a controlled background on a horizontal strip -/
 

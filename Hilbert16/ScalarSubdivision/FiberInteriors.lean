@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.FiberFrontiers
 /-! # Definable interiors in the physical fibers -/
 
@@ -53,8 +49,5 @@ theorem physicalFiberInterior_fiber_open {a : ℕ} (S : Set (Space (a + 2)))
     IsOpen {z : Plane | Fin.append p (planeCoordinates z) ∈ physicalFiberInterior S} := by
   simpa only [mem_physicalFiberInterior_iff, setOf_mem_eq] using
     (isOpen_interior : IsOpen (interior {z : Plane | Fin.append p (planeCoordinates z) ∈ S}))
-
-#print axioms physicalFiberInterior_subset
-#print axioms globallySubanalytic_physicalFiberInterior
 
 end Hilbert16.ScalarSubdivision

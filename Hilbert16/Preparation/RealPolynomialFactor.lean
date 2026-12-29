@@ -1,8 +1,7 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Normed.Module.Convex
-import Hilbert16.Preparation.ComplexificationUniqueness
 import Hilbert16.Preparation.PolynomialFactorUniqueness
+import Hilbert16.Preparation.ComplexificationUniqueness
 /-!
 # Reality of prepared polynomial factors
 

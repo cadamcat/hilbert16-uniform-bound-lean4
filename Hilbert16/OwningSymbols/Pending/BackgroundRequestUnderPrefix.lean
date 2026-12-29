@@ -1,18 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
 import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
 /-! # Prefixes of requests in a selected background tail
 
 Source: 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -55,14 +47,5 @@ theorem backgroundDemand_underPrefix (node : Fin m)
       exact input.uses v (List.mem_filter.mp paid).1
     · obtain ⟨t, paid, rfl⟩ := List.mem_map.mp parent
       exact input.transitions t paid
-
-theorem backgroundRoomDemand_underPrefix (V : PacketAtlas Tag F n b) (node : Fin m)
-    {i p : Fin m} {π : Space i.val} {ρ : Space p.val} {R : PacketRequest m n k b}
-    (input : RequestUnderPrefix i π R) (root : UnderPrefix i π (⟨p.castSucc, ρ⟩ : PacketLabel m)) :
-    RequestUnderPrefix i π (backgroundRoomDemand V node p ρ R) := by
-  obtain ⟨labels, uses, transitions⟩ := backgroundDemand_underPrefix node input root
-  exact ⟨labels, uses, transitions⟩
-
-#print axioms backgroundRoomDemand_underPrefix
 
 end Hilbert16.OwningSymbols

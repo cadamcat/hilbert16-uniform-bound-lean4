@@ -1,27 +1,6 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AtlasDomains
+import Hilbert16.CleanRoom.PaidSamples
 import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Retesting the starting chart on an enlarged saturated flag
 
@@ -30,7 +9,6 @@ old lateral determinations, inserts unused levels before substitution,
 and reads the old ordinary germs through the coordinate projection.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -43,25 +21,7 @@ open Hilbert16.LocalElimination Hilbert16.EliminationCharts Hilbert16.FlagSequen
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {P : RealPacketField Tag F n b} {A : PacketRegimeWitness P.core}
 
-/-- The selected sequence and the actual independent input laws of a
-starting chart. Its frame is fixed before the choice of later tests.
-Source: `04-calculus.tex:93–122,141–173,1107–1125`. -/
-def FramedAt (K : PacketCore Tag F n b) (B : PacketRegimeWitness K) : Prop :=
-  ∃ (C : RealFlagCoordinates F n b) (s : ℕ → ℕ),
-    StrictMono s ∧ (∀ q, B.point q = C.reference (s q)) ∧ RootFrame C K ∧
-    K.realDomain ⊆ C.domain ∧
-    ∀ x ∈ K.realDomain, K.realScaleFunction x = C.scale x ∧
-      K.realBackgroundFunction x = C.background (packetOrdinaryInput x)
-
 namespace Refinement
-
-/-- Compare the selected lifts of both signs wherever the old and new
-germs coexist. Source: `04-calculus.tex:95–109,1107–1117`. -/
-def Lateral {T : Type} {N : ℕ} (π : ComplexSpace N → ComplexSpace (n + k)) (erase : T → Tag)
-    (old : Bool → LiftedFunction Tag (n + k)) (new : Bool → LiftedFunction T N) : Prop :=
-  ∀ sign t x (u : RepresentativeAt (new sign) t x)
-    (v : RepresentativeAt (old sign) (erase t) (π x)),
-    (new sign).value u.representative =ᶠ[𝓝 x] ((old sign).value v.representative ∘ π)
 
 variable (S : FlagSaturation (packetOrdinaryFlag P.core A))
   (free : Fin k ↪o Fin S.freeCount)

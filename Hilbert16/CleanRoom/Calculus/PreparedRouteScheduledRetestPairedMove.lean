@@ -1,35 +1,8 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAppendRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZeroLimits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FreeInputs
-import Hilbert16.CleanRoom.MapProperties
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.CleanRoom.WidthSlots
 /-! # A common product through paired changes of ordinary variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -179,12 +152,6 @@ theorem replayAt_move {R S : ScheduledPreparedEndpoint source} (g : ScheduledPre
     exact (passive a i l₀ rfl small).trans ((keep.2 (new.clock a)).2.1 l₀ j eq small)
   · intro i j eq fresh
     exact (congrFun (moved_free new a) i).trans ((keep.2 (new.clock a)).2.2 i j eq fresh)
-
-#print axioms Move.ordinary_input_eq
-#print axioms moved_free
-#print axioms matched_move
-#print axioms chronological_move_of_stage
-#print axioms replayAt_move
 
 end ScheduledPreparedRetention
 end Hilbert16.CleanRoom

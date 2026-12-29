@@ -1,38 +1,9 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
-import Hilbert16.OrdinaryPacketPackages.Affine.CarriedFamilies
-import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Targets
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineAnchorProfile
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineForwardFamilies
+import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
+import Hilbert16.OrdinaryPacketPackages.Affine.CarriedFamilies
+import Hilbert16.OrdinaryPacketPackages.Pending.AffineAnchorProfile
+import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineGrowthShape
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineRebase
-import Hilbert16.RequestRooms.AngularRooms
 /-!
 # Packet data of the transported core
 
@@ -185,8 +156,6 @@ theorem pushFamilyAdmission {C : PacketCore Tag F n b} {carrier : FamilyCarrier 
   · intro i
     exact congrArg (pushPacketTest b c L (W := W)) (early.reads i)
 
-#print axioms pushFamilyAdmission
-
 /-- The packet data of the transported core. -/
 def pullDatum (P : AffineDatumSource Tag F n b) : PacketData (affineCore b c L P.core) where
   regime := pushRegime b c L P.data.regime
@@ -220,30 +189,5 @@ def pullDatum (P : AffineDatumSource Tag F n b) : PacketData (affineCore b c L P
   familyRooms_angular R ι A admission E :=
     P.data.familyRooms_angular (pushRequest b c L R) ι (pushControlled b c L A)
       (pushFamilyAdmission b c L admission) (fun i => pushFlagEvaluation b c L (E i))
-
-/-- Planned estimates of the old data carried to the transported data: the planned response fields
-of `pullDatum` with the given estimates in place of the old data's planned responses (the old
-estimates hold on every old family, so on the pushed ones).
-Source: 04-calculus.tex:46–77,228–231. -/
-def pullPlannedEstimates (P : AffineDatumSource Tag F n b) (E₀ : PlannedPacketEstimates P.data) :
-    PlannedPacketEstimates (pullDatum b c L P) where
-  response R ι A hcov E :=
-    pullResponse b c L (E₀.response (pushRequest b c L R) ι (pushControlled b c L A)
-      hcov (fun i => pushFlagEvaluation b c L (E i)))
-  transition R ι A hcov E t ht :=
-    congrArg (affineTruncation b c L) (E₀.transition (pushRequest b c L R) ι
-      (pushControlled b c L A) hcov (fun i => pushFlagEvaluation b c L (E i)) t ht)
-  background R ι A hcov E l sign j t ht matchAt :=
-    congrArg (affineTruncation b c L) (E₀.background (pushRequest b c L R) ι
-      (pushControlled b c L A) hcov (fun i => pushFlagEvaluation b c L (E i)) l sign j t ht matchAt)
-
-/-- Uniform forward production of a transported real packet field. -/
-def pullUniformForward (P : RealPacketField Tag F n b) :=
-  pullDatumUniformForward b c L (AffineDatumSource.ofReal P)
-
-/-- The selected datum of a transported real packet field. -/
-def pullData (P : RealPacketField Tag F n b) : PacketData (affineCore b c L P.core) :=
-  pullDatum b c L (AffineDatumSource.ofReal P)
-
 
 end Hilbert16.OrdinaryPacketPackages

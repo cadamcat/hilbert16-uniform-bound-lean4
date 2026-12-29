@@ -26,9 +26,6 @@ variable {S : ℕ} {U : Set ℝ}
 theorem VSm.contDiffAt {g : ℝ → ℂ} (hg : VSm g U) (hU : IsOpen U) {w : ℝ} (hw : w ∈ U) (n : ℕ) :
     ContDiffAt ℝ n g w := (hg n).contDiffAt (hU.mem_nhds hw)
 
-theorem VSm.add {g h : ℝ → ℂ} (hg : VSm g U) (hh : VSm h U) : VSm (fun w => g w + h w) U :=
-  fun n => (hg n).add (hh n)
-
 theorem VSm.sub {g h : ℝ → ℂ} (hg : VSm g U) (hh : VSm h U) : VSm (fun w => g w - h w) U :=
   fun n => (hg n).sub (hh n)
 
@@ -68,12 +65,6 @@ theorem VJ.const_mul {M : ℝ} {g : ℝ → ℂ} (hU : IsOpen U) (hg : VJ S M g 
   intro w hw r h1 h2
   rw [iteratedDeriv_const_mul c (hgs.contDiffAt hU hw r), norm_mul]
   exact mul_le_mul_of_nonneg_left (hg w hw r h1 h2) (norm_nonneg _)
-
-theorem VJ.const_add {M : ℝ} {g : ℝ → ℂ} (hU : IsOpen U) (hg : VJ S M g U) (hgs : VSm g U)
-    (c : ℂ) : VJ S M (fun w => c + g w) U := by
-  intro w hw r h1 h2
-  rw [iteratedDeriv_const_add (by omega) c]
-  exact hg w hw r h1 h2
 
 theorem VJ.cexp {M R : ℝ} {h : ℝ → ℂ} (hU : IsOpen U) (hh : VJ S M h U) (hhs : VSm h U)
     (hM : 0 ≤ M) (hR : ∀ w ∈ U, (h w).re ≤ R) :
@@ -119,20 +110,6 @@ theorem VJ.mul {M₁ M₂ A₁ A₂ : ℝ} {g h : ℝ → ℂ} (hU : IsOpen U) (
     exact_mod_cast Nat.sum_range_choose r
   rw [hchoose]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) h2) (by positivity)
-
-theorem VJ.inv {M A : ℝ} {H : ℝ → ℂ} (hU : IsOpen U) (hHs : VSm H U)
-    (hne : ∀ w ∈ U, H w ≠ 0) (hM0 : 0 ≤ M)
-    (hrel : ∀ w ∈ U, ∀ t, 1 ≤ t → t ≤ S → ‖iteratedDeriv t H w‖ ≤ M * ‖H w‖)
-    (hA : ∀ w ∈ U, ‖H w‖⁻¹ ≤ A) :
-    VJ S (A * ((S.factorial : ℝ) * 4 ^ S * (1 + M) ^ S)) (fun w => (H w)⁻¹) U := by
-  intro w hw r h1 h2
-  have hb := norm_iteratedDeriv_inv_le (𝕜 := ℝ) hU hHs hne hw r hM0
-    (fun t ht1 htr => hrel w hw t ht1 (htr.trans h2))
-  refine hb.trans (mul_le_mul (hA w hw) ?_ (by positivity)
-    ((inv_nonneg.2 (norm_nonneg _)).trans (hA w hw)))
-  apply mul_le_mul _ (pow_le_pow_right₀ (by linarith) h2) (by positivity) (by positivity)
-  exact mul_le_mul (by exact_mod_cast Nat.factorial_le h2) (pow_le_pow_right₀ (by norm_num) h2)
-    (by positivity) (by positivity)
 
 theorem VJ.zero (U : Set ℝ) : VJ S 0 (fun _ => (0 : ℂ)) U := by
   intro w _ r h1 _

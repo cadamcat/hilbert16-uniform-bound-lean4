@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.VcompC
 import Hilbert16.MixedLayers.Pending.VcompMul
-import Hilbert16.MixedLayers.Pending.VcompTrunc
 /-!
 # Geometric series of a unit
 -/

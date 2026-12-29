@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.MixedTransfer
 /-!
 # Every actual mixed solution is the chosen passage
@@ -99,8 +94,5 @@ theorem actual_unique (x : MixedPoint S) (hx : x ∈ M.domain) (y : ℝ → ℝ)
   exact M.solution_unique x hx y hy0 hroom hy
 
 end MixedRoom
-
-#print axioms stays_below
-#print axioms MixedRoom.actual_unique
 
 end Hilbert16.TerminalAnnuli

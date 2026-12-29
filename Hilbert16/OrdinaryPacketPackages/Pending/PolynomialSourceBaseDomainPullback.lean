@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
-import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.Pending.PolySourceItemOrigins
-import Hilbert16.PacketCalculus.Pending.PolyTransitionListsBudget
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.SourceRequirements
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.OrdinaryPacketPackages
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -160,7 +146,5 @@ theorem polynomialSourceStep_pullbackBaseDomains_exists
         hnu (mem_polySourceStep_uses.mpr (Or.inr (Or.inr ⟨t, hmem, hut⟩)))
       exact Or.inl ⟨t, ht, hnt, List.mem_append_right _ (List.mem_append_right _
         (List.mem_flatMap.mpr ⟨u, hut, hUu⟩))⟩
-
-#print axioms polynomialSourceStep_pullbackBaseDomains_exists
 
 end Hilbert16.OrdinaryPacketPackages

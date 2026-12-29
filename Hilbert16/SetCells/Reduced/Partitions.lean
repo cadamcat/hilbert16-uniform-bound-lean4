@@ -1,11 +1,7 @@
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Order.Fin.Basic
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
 import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Writing
 /-!
 # Deciding covers by cylinders
 

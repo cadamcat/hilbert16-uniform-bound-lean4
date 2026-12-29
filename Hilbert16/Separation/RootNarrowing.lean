@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 import Hilbert16.Separation.RawLogarithms
 /-!
 Narrowing the negative boundary of each root room preserves its selected
@@ -326,12 +323,3 @@ theorem real_mem_rootClipped_coupledDomain (geometry : AngularGeometry P)
       Complex.ofReal_re] using hpositive
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.rootClippedRoom_collar
-#print axioms Hilbert16.Separation.rootClippedRoom_fringe
-#print axioms Hilbert16.Separation.rootClippedNarrowing
-#print axioms Hilbert16.Separation.root_quarter_lt_nonroot_lower
-#print axioms Hilbert16.Separation.mem_root_interior_of_height_lt_quarter
-#print axioms Hilbert16.Separation.rootClipped_coupled_height_lower
-#print axioms Hilbert16.Separation.rootClipped_overlap_in_root_interiors
-#print axioms Hilbert16.Separation.real_mem_rootClipped_coupledDomain

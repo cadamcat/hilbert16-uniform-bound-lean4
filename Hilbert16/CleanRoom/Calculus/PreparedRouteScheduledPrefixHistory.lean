@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPositionNumber
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Retaining every pair of earlier calculation prefixes -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -114,11 +105,6 @@ theorem earlier_of_matches {compare : SlotComparison source} {skip : ℕ}
     rintro i j ⟨g, s, same, ins, step, clock, more, input⟩
     exact ⟨g, s, ⟨same.strict, same.anchors, same.clock, same.common, fun _ => True.intro⟩,
       ins, step, clock, more k, input⟩
-
-#print axioms forall₂_index
-#print axioms depth_full
-#print axioms EarlierPairs.open_layer
-#print axioms earlier_of_matches
 
 end ScheduledPreparedRetention
 

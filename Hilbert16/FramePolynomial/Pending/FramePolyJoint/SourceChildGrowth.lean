@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FringeEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SubexpressionGrowth
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TransitionEvaluations
 import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 import Hilbert16.PacketCalculus.Pending.PolySourceMargin
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.SourceChildEvaluations
-import Hilbert16.PacketCalculus.SourceOperandFringe
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Growth of the actual recursive source children
 
@@ -232,7 +210,5 @@ theorem frameSourceChildren_own_growth :
     have hcoeff := (frameSourceChildGrowth_spec A p R Cin).2 t ht q α M hq
     exact hscoped.trans (add_le_add (mul_le_mul_of_nonneg_right hcoeff hscale)
       (mul_le_mul_of_nonneg_right hcoeff henter))
-
-#print axioms frameSourceChildren_own_growth
 
 end Hilbert16.FramePolynomial

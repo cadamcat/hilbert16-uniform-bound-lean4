@@ -1,20 +1,6 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.PacketCalculus.Pending.SourceCoverageDomain
-import Hilbert16.Retest.PrefixSupport
 /-! # The evaluation of the analytic output on a test
 
 On one test the output is evaluated from the evaluations of the frame and of the members along the same independent
@@ -26,7 +12,6 @@ the members lies in the domain of the operation (`PositiveAnalytic.rawCoverage_o
 members must cover for a request are those of `PositiveAnalytic.sourceRequest`.
 Source: `04-calculus.tex:90–127,223–241,245–285,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -210,32 +195,5 @@ def evaluation {R : PacketRequest m n k b} (T : PacketTest F n b R) (E : PacketE
       exact frame ⟨hz.1, hz.2.1, fun e he => hz.2.2 e (List.mem_append_right _ he)⟩
   cutoffDomain := Sum.elim E.cutoffDomain (fun c => (members c.1).cutoffDomain c.2)
   cutoff := Sum.rec (fun c => E.cutoff c) (fun c => (members c.1).cutoff c.2)
-
-theorem evaluation_lift {R : PacketRequest m n k b} (T : PacketTest F n b R) (E : PacketEvaluation C T)
-    (members : ∀ i, PacketEvaluation (A.core i) T) (window : RateThreshold m)
-    (ready : ∀ᶠ u in atTop, window.Ready T.path u)
-    (covers : ∀ sign α z, T.InWindow window z.re → T.MainDemandAt R sign α z →
-      z ∈ outputDomain H T E members sign α) :
-    (evaluation H room T E members window ready covers).lift = E.lift := rfl
-
-/-- The raw jets of the output at a covered point are the jets of the composite at the members' representatives.
-Source: `04-calculus.tex:95–127,245–285`. -/
-theorem evaluation_jet {R : PacketRequest m n k b} (T : PacketTest F n b R) (E : PacketEvaluation C T)
-    (members : ∀ i, PacketEvaluation (A.core i) T) (window : RateThreshold m)
-    (ready : ∀ᶠ u in atTop, window.Ready T.path u)
-    (covers : ∀ sign α z, T.InWindow window z.re → T.MainDemandAt R sign α z →
-      z ∈ outputDomain H T E members sign α)
-    {sign : Bool} {α : PacketLabel m} {z : ℂ} (hz : z ∈ outputDomain H T E members sign α)
-    (r : RepresentativeAt (raw H sign α) (depthLift E sign α.1) (T.input z))
-    (word : List (ComplexDerivativeSlot (n + k))) :
-    ((evaluation H room T E members window ready covers).raw sign α).jet word z =
-      complexIndependentJet word ((raw H sign α).value r.representative) (T.input z) :=
-  LiftedFunction.evaluationOfPointCoverage_jet (raw H sign α) _ (outputDomain_open H T E members sign α) T.input
-    (T.input_continuousOn.mono fun _ hz => hz.1.1) _ (fun _ hz => hz.1.2) hz r word
-
-#print axioms sourceRequest_refines
-#print axioms rawCoverage_of_members
-#print axioms membersCover_of_evaluations
-#print axioms evaluation
 
 end Hilbert16.CleanRoom.PositiveAnalytic

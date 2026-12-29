@@ -1,9 +1,6 @@
 import Mathlib.Topology.Compactness.Compact
-import Mathlib.Data.Fintype.EquivFin
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinableRestriction
 import Hilbert16.Preparation.LocalAnalyticDefinability
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic functions on definable subsets of compact sets
 
@@ -66,11 +63,5 @@ theorem IsCompact.globallySubanalyticOn_subset_of_analyticOnNhd {n : ℕ}
     z (Fin.last n) = f (Fin.init z)}
   rw [hgraph]
   exact GloballySubanalytic.iUnion hGdef
-
-/-- A function analytic near a compact definable set is definable on that set. -/
-theorem IsCompact.globallySubanalyticOn_of_analyticOnNhd {n : ℕ}
-    {K : Set (Space n)} (hK : IsCompact K) (hKdef : GloballySubanalytic K)
-    {f : Space n → ℝ} (hf : AnalyticOnNhd ℝ f K) : GloballySubanalyticOn K f :=
-  IsCompact.globallySubanalyticOn_subset_of_analyticOnNhd hK (Subset.refl K) hKdef hf
 
 end Hilbert16.Preparation

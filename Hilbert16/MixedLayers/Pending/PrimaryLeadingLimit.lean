@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.UnbalancedGeometryDefs
 /-! # Leading asymptotics of a primary combination -/
 

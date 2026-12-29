@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.Pending.UniformSideRateCos
-import Hilbert16.Separation.UniformFamilies
 /-! # The uniform cosine floor for moving a good contour
 
 For an angular family whose comparisons are in rates and gaps, the
@@ -13,7 +8,6 @@ uniform side estimate gives a threshold using those same comparisons.
 The argument selects a sequence from any failure of common readiness.
 Source: `02-flags.tex:581–619,672–690`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,7 +66,5 @@ theorem controlledFamily_side_cos_floor (A : ControlledPacketTests F b R ι)
     exact False.elim (by simpa [RateExpression.ClockFree] using impossible)
   exact (not_lt_of_ge (passed r (u r) (starts r) own tested (sign r) (j r)
     (by rw [(B.test r).geometry.common_start]; exact starts r))) (defeats r)
-
-#print axioms controlledFamily_side_cos_floor
 
 end Hilbert16.CleanRoom

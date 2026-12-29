@@ -1,21 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.MainPath
 import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
+import Hilbert16.BoxKernels.PowerNozero.MainPath
 /-!
 # Long trimmed one-rate letters of nozero boxes: presentations
 
@@ -291,7 +280,5 @@ def longPresentation : TerminalPresentation (lpDim L0 r k + 4)
   tied_identity := fun _ _ => rfl
 
 end LongData
-
-#print axioms LongData.longPresentation
 
 end Hilbert16.BoxKernels

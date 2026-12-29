@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # All the rate and gap comparisons at one level
 
@@ -9,7 +7,6 @@ rates and gaps whose levels are at most that level is ready wherever it is. So c
 of rates and gaps.
 Source: `04-calculus.tex:59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -73,11 +70,5 @@ theorem _root_.Hilbert16.Blueprint.RateThreshold.exists_rateGapLevel {H : RateTh
     ∃ L : ℕ, ∀ (P : FreePath F) (u : ℝ), (rateGapLevel m L).Ready P u → H.Ready P u := by
   obtain ⟨L, low⟩ := H.exists_level
   exact ⟨L, fun _ _ ready => Hilbert16.Blueprint.RateThreshold.ready_of_rateGapLevel shape low ready⟩
-
-#print axioms rateGapLevel_rateGap
-#print axioms mem_rateGapLevel
-#print axioms Hilbert16.Blueprint.RateThreshold.ready_of_rateGapLevel
-#print axioms Hilbert16.Blueprint.RateThreshold.exists_level
-#print axioms Hilbert16.Blueprint.RateThreshold.exists_rateGapLevel
 
 end Hilbert16.CleanRoom

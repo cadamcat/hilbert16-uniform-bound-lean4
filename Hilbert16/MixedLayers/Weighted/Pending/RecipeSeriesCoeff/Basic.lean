@@ -1,28 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.FastSlotForm
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.Retest.ArrayAlgebra
 /-!
 # Clock classes of word jets of recipe series
 

@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ConjSymm
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.DiagonalSplitting
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.Linearizer
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.Remainder
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.RootBranch
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ConjSymm
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.DiagonalSplitting
 /-!
 # Uniform linearization: assembly
 

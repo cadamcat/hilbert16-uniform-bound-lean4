@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.PolynomialCertifiedRebaseDomains
 import Hilbert16.EliminationCenterPackages.Pending.PolynomialCertifiedStartRestrictions
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.ForwardGrowth
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.PacketCalculus.PolynomialNextRequest
 /-! # Certified histories of a captured polynomial datum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -47,7 +32,5 @@ theorem polynomialData_forwardReceipts {Tag : Type} {m n k s : ℕ}
   let old := D.availability.state history.baseHistory
   exact polynomialForward_labelGrowth A maps p D history.prep_refines old.family old.evaluation
     (growth history.baseHistory) L sub
-
-#print axioms polynomialData_forwardReceipts
 
 end Hilbert16.InversePackets.DatumEstimates

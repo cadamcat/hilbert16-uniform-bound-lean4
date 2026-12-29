@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.Comparison
 import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.FormulaSyntax
+import Hilbert16.CleanRoom.Comparison
 /-! # Evaluation of the finite reverse Taylor formulas -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PacketFormula
@@ -68,8 +61,5 @@ theorem admissible_reverseTaylor (h : Admissible a b inputs scales f) (J : ℕ) 
   | succ J ih =>
     exact ⟨ih, ⟨trivial, admissible_pow (.mul (.const (-1)) (.ordinary w))
       ⟨trivial,trivial⟩ J⟩, admissible_iterate_deriv f w h J⟩
-
-#print axioms eval_reverseTaylor
-#print axioms admissible_reverseTaylor
 
 end Hilbert16.CleanRoom.PacketFormula

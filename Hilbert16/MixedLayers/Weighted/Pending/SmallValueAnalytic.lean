@@ -1,54 +1,8 @@
 import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ContourBase
 import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Pending.MixedPassagePieces
-import Hilbert16.MixedLayers.Pending.SmallWeightRoomNorm
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallActualDefs
-import Hilbert16.MixedLayers.SmallActualSumDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
 import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.SmallResidueDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastJetParamAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotShiftZero
+import Hilbert16.MixedLayers.FastValueAnalytic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -249,21 +203,6 @@ private theorem smallPoleLattices_separated_close {S : MixedSpec} (ν : ℝ) {z 
     linarith
   have htarget : δ / 2 ≤ ‖(d : ℂ) * z' - (q : ℂ)‖ := by linarith
   simpa [smallPoleLattices, d] using htarget
-
-private theorem smallPoleLattices_admissible_isOpen {S : MixedSpec} (ν : ℝ) :
-    IsOpen {z : ℂ | (smallPoleLattices S ν).Admissible z} := by
-  apply Metric.isOpen_iff.mpr
-  intro z hz
-  rcases hz with ⟨δ, hδ, hsep⟩
-  let N := mixedRetainedLatticeBound S ν
-  have hN : 0 < N := by dsimp [N, mixedRetainedLatticeBound]; omega
-  have hNr : 0 < (N : ℝ) := by exact_mod_cast hN
-  refine ⟨δ / (2 * (N : ℝ)), div_pos hδ (by positivity), ?_⟩
-  intro z' hz'
-  refine ⟨δ / 2, half_pos hδ, ?_⟩
-  have hzclose : ‖z' - z‖ < δ / (2 * (mixedRetainedLatticeBound S ν : ℝ)) := by
-    simpa [N, Metric.mem_ball, dist_eq_norm] using hz'
-  exact smallPoleLattices_separated_close ν hδ hsep hzclose
 
 private theorem smallValue_analyticAt_mixedComplexLayout (y : ComplexSpace a) :
     AnalyticAt ℂ (mixedComplexLayout C) y := by

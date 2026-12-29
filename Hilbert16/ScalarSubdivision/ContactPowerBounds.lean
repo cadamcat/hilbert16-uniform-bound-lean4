@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactBins
 import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 /-! # Fixed bounds for contact powers before choosing narrower bins -/
 
 noncomputable section
@@ -80,9 +75,5 @@ theorem contact_baseline_coefficients_bound {N : ℕ} (r : Fin N → ℝ) :
     rw [contact_clock_factorization ht, Real.mul_rpow ht.le hbase.le, mul_assoc]
   exact abs_le_mul_abs_of_unit_lower (zero_lt_one.trans_le hK)
     (Real.rpow_pos_of_pos hbase _) (hb j _ ⟨hypos.le, hy⟩).1 hrep
-
-#print axioms contact_powers_common_bound
-#print axioms contactMixedProfiles_bound
-#print axioms contact_baseline_coefficients_bound
 
 end Hilbert16.ScalarSubdivision

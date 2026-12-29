@@ -1,52 +1,11 @@
-import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.FormalDefs
-import Hilbert16.AdditiveB.FormalParts
-import Hilbert16.AdditiveB.LateralDefs
-import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.AdditiveB.Pending.BlockPowerRatio
-import Hilbert16.AdditiveB.Pending.CompositionConvolution
 import Hilbert16.AdditiveB.Pending.FormalArgumentsRoom
-import Hilbert16.AdditiveB.Pending.FormalDefectBound
-import Hilbert16.AdditiveB.Pending.InterpolatedMajorant
-import Hilbert16.AdditiveB.Pending.LinearGrowth
-import Hilbert16.AdditiveB.Pending.PartialComposition
+import Hilbert16.AdditiveB.FormalParts
+import Hilbert16.AdditiveB.Pending.CompositionConvolution
 import Hilbert16.AdditiveB.Pending.PartialDefect
 import Hilbert16.AdditiveB.Pending.SquareDifference
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBDriftProduct
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Pending.BlockPowerRatio
+import Hilbert16.AdditiveB.Pending.InterpolatedMajorant
+import Hilbert16.AdditiveB.Pending.LinearGrowth
 /-! # The actual coefficients against the optimal formal truncation -/
 
 noncomputable section
@@ -100,131 +59,6 @@ private lemma partialComparisonFormalMajorant_nonneg {S : AdditiveBSpec}
       split_ifs
       · exact F.formalMajorant_nonnegative kind (.right _) d j _
       · exact le_rfl
-
-private lemma partialComparisonFormalMajorant_summable {S : AdditiveBSpec}
-    (F : ResidualFormalSeries S) (r : AdditiveBTailRequest S) (kind : Bool) (d j : ℕ) :
-    Summable (fun μ : AdditiveFastIndex S =>
-      partialComparisonFormalMajorant F r kind d j μ *
-        F.fastRadius ^ additiveFastDegree μ) := by
-  classical
-  cases r with
-  | left m =>
-      let g : (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ) → ℝ := fun p =>
-        if p.1 ≤ m then
-          F.formalMajorant kind (.left p.1) d j p.2 *
-            F.fastRadius ^ (additiveFastDegree p.1 + additiveFastDegree p.2)
-        else 0
-      have hg_nonneg (p : (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ)) : 0 ≤ g p := by
-        simp only [g]
-        split_ifs
-        · exact mul_nonneg (F.formalMajorant_nonnegative kind (.left p.1) d j p.2)
-            (pow_nonneg F.fastRadius_positive.le _)
-        · exact le_rfl
-      have hg : Summable g := by
-        rw [summable_prod_of_nonneg hg_nonneg]
-        constructor
-        · intro l
-          by_cases hl : l ≤ m
-          · have hrow := (F.formal_summable kind (.left l) d j).mul_left
-              (F.fastRadius ^ additiveFastDegree l)
-            apply hrow.congr
-            intro n
-            simp only [g, if_pos hl]
-            rw [pow_add]
-            ring_nf
-            rfl
-          · have hzero : (fun n : Fin S.right.count → ℕ => g (l, n)) = 0 := by
-              funext n
-              simp [g, hl]
-            rw [hzero]
-            exact summable_zero
-        · let bounded : Set (Fin S.left.count → ℕ) := {l | l ≤ m}
-          have hbounded : bounded.Finite :=
-            Set.Finite.pi' fun i => Set.finite_le_nat (m i)
-          apply summable_of_ne_finset_zero (s := hbounded.toFinset)
-          intro l hl
-          have hnot : ¬ l ≤ m := by
-            intro hle
-            apply hl
-            exact hbounded.mem_toFinset.mpr (Pi.le_def.mp hle)
-          simp [g, hnot]
-      let H : AdditiveFastIndex S → ℝ := fun μ =>
-        partialComparisonFormalMajorant F (.left m) kind d j μ *
-          F.fastRadius ^ additiveFastDegree μ
-      have hpair : Summable (fun p : (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ) =>
-          H (Fin.append p.1 p.2)) := by
-        have hEq : (fun p : (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ) =>
-            H (Fin.append p.1 p.2)) = g := by
-          funext p
-          have hleft := partialComparison_leftPart_append p.1 p.2
-          have hright := partialComparison_rightPart_append p.1 p.2
-          dsimp only [H, g, partialComparisonFormalMajorant]
-          rw [hleft, hright, partialComparison_degree_append]
-          by_cases hp : p.1 ≤ m <;> simp [hp]
-        rw [hEq]
-        exact hg
-      exact ((Fin.appendEquiv S.left.count S.right.count).summable_iff (f := H)).mp hpair
-  | right n =>
-      let g : (Fin S.right.count → ℕ) × (Fin S.left.count → ℕ) → ℝ := fun p =>
-        if p.1 ≤ n then
-          F.formalMajorant kind (.right p.1) d j p.2 *
-            F.fastRadius ^ (additiveFastDegree p.2 + additiveFastDegree p.1)
-        else 0
-      have hg_nonneg (p : (Fin S.right.count → ℕ) × (Fin S.left.count → ℕ)) : 0 ≤ g p := by
-        simp only [g]
-        split_ifs
-        · exact mul_nonneg (F.formalMajorant_nonnegative kind (.right p.1) d j p.2)
-            (pow_nonneg F.fastRadius_positive.le _)
-        · exact le_rfl
-      have hg : Summable g := by
-        rw [summable_prod_of_nonneg hg_nonneg]
-        constructor
-        · intro n'
-          by_cases hn : n' ≤ n
-          · have hcol := (F.formal_summable kind (.right n') d j).mul_left
-              (F.fastRadius ^ additiveFastDegree n')
-            apply hcol.congr
-            intro l
-            simp only [g, if_pos hn]
-            rw [pow_add]
-            ring_nf
-            rfl
-          · have hzero : (fun l : Fin S.left.count → ℕ => g (n', l)) = 0 := by
-              funext l
-              simp [g, hn]
-            rw [hzero]
-            exact summable_zero
-        · let bounded : Set (Fin S.right.count → ℕ) := {n' | n' ≤ n}
-          have hbounded : bounded.Finite :=
-            Set.Finite.pi' fun j => Set.finite_le_nat (n j)
-          apply summable_of_ne_finset_zero (s := hbounded.toFinset)
-          intro n' hn'
-          have hnot : ¬ n' ≤ n := by
-            intro hle
-            apply hn'
-            exact hbounded.mem_toFinset.mpr (Pi.le_def.mp hle)
-          simp [g, hnot]
-      let H : AdditiveFastIndex S → ℝ := fun μ =>
-        partialComparisonFormalMajorant F (.right n) kind d j μ *
-          F.fastRadius ^ additiveFastDegree μ
-      have hpair : Summable (fun p : (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ) =>
-          H (Fin.append p.1 p.2)) := by
-        have hswap : Summable (fun p : (Fin S.right.count → ℕ) × (Fin S.left.count → ℕ) =>
-            H (Fin.append p.2 p.1)) := by
-          have hEq : (fun p : (Fin S.right.count → ℕ) × (Fin S.left.count → ℕ) =>
-              H (Fin.append p.2 p.1)) = g := by
-            funext p
-            have hleft := partialComparison_leftPart_append p.2 p.1
-            have hright := partialComparison_rightPart_append p.2 p.1
-            dsimp only [H, g, partialComparisonFormalMajorant]
-            rw [hleft, hright, partialComparison_degree_append]
-            by_cases hp : p.1 ≤ n <;> simp [hp]
-          rw [hEq]
-          exact hg
-        exact (Equiv.prodComm (Fin S.left.count → ℕ) (Fin S.right.count → ℕ)).summable_iff
-          (f := fun p : (Fin S.right.count → ℕ) × (Fin S.left.count → ℕ) =>
-            H (Fin.append p.2 p.1)) |>.mpr hswap
-      exact ((Fin.appendEquiv S.left.count S.right.count).summable_iff (f := H)).mp hpair
 
 private lemma partialComparisonLeftBlockFinite {S : AdditiveBSpec}
     (m : Fin S.left.count → ℕ) : {l : Fin S.left.count → ℕ | l ≤ m}.Finite :=
@@ -955,18 +789,6 @@ private lemma partialComparisonTruncationEnvelope_summable {S : AdditiveBSpec}
       partialComparisonTruncationEnvelope F r W μ * (F.fastRadius / 2) ^ additiveFastDegree μ) := by
   exact partialComparisonFastEnvelope_summable
     (partialComparisonEnvelopeConstant_nonneg F r W hW) F.fastRadius_positive
-
-private lemma partialComparison_geom_sum_le_two {t : ℝ} (ht0 : 0 ≤ t)
-    (ht1 : t ≤ 1 / 2) (N : ℕ) :
-    ∑ j ∈ Finset.range N, t ^ j ≤ 2 := by
-  have hlt : t < 1 := lt_of_le_of_lt ht1 (by norm_num)
-  have hsum := (summable_geometric_of_lt_one ht0 hlt).sum_le_tsum (Finset.range N)
-    (fun j _ => pow_nonneg ht0 j)
-  rw [tsum_geometric_of_lt_one ht0 hlt] at hsum
-  have hinv : (1 - t)⁻¹ ≤ (1 / 2 : ℝ)⁻¹ :=
-    (inv_le_inv₀ (by linarith) (by norm_num)).2 (by linarith)
-  have htwo : (1 - t)⁻¹ ≤ 2 := by simpa using hinv
-  exact hsum.trans htwo
 
 private lemma partialComparison_norm_sub_le_twoP {w σ : ℂ} {P : ℝ}
     (hσ : σ ∈ residualSquare w P) : ‖σ - w‖ ≤ 2 * P := by
@@ -3231,67 +3053,6 @@ private lemma partialComparisonWeightedFormalMajorant_nonneg {S : AdditiveBSpec}
   · unfold partialComparisonOrderWeight
     exact pow_nonneg (div_nonneg (by norm_num) (mul_nonneg hWpos.le (by positivity))) _
   · exact partialComparisonFormalModeMajorant_nonneg F r j ν
-
-private lemma partialComparison_requestMajorant_summable {S : AdditiveBSpec}
-    (T : AdditiveBResidualTransformation S) (r : AdditiveBTailRequest S)
-    {f₀ : ℝ} (hf₀ : 0 < f₀) (hf₀T : f₀ ≤ T.fastRadius) :
-    Summable (fun ν : Fin r.dimension → ℕ =>
-      T.majorant (residualLeftPart (r.index ν)) (residualRightPart (r.index ν)) *
-        f₀ ^ additiveFastDegree (r.index ν)) := by
-  classical
-  cases r with
-  | left m =>
-      change Summable (fun ν : Fin S.right.count → ℕ =>
-        T.majorant (residualLeftPart (Fin.append m ν))
-          (residualRightPart (Fin.append m ν)) * f₀ ^ additiveFastDegree (Fin.append m ν))
-      let g : (Fin S.right.count → ℕ) → ℝ := fun ν =>
-        f₀ ^ additiveFastDegree ν * T.majorant m ν
-      have hg0 : ∀ ν, 0 ≤ g ν := by
-        intro ν
-        exact mul_nonneg (pow_nonneg hf₀.le _) (T.majorant_nonnegative m ν)
-      have hgle : ∀ ν,
-          g ν ≤ T.fastRadius ^ additiveFastDegree ν * T.majorant m ν := by
-        intro ν
-        exact mul_le_mul_of_nonneg_right
-          (pow_le_pow_left₀ hf₀.le hf₀T _) (T.majorant_nonnegative m ν)
-      have hgsum : Summable g :=
-        Summable.of_nonneg_of_le hg0 hgle (T.rows_summable m)
-      have hscaled := hgsum.mul_left (f₀ ^ additiveFastDegree m)
-      have hEq : (fun ν : Fin S.right.count → ℕ =>
-          T.majorant (residualLeftPart (Fin.append m ν))
-            (residualRightPart (Fin.append m ν)) * f₀ ^ additiveFastDegree (Fin.append m ν)) =
-          fun ν => f₀ ^ additiveFastDegree m * g ν := by
-        funext ν
-        rw [partialComparison_leftPart_append, partialComparison_rightPart_append,
-          partialComparison_degree_append]
-        simp [g, pow_add, mul_assoc, mul_left_comm, mul_comm]
-      exact hscaled.congr (fun ν => congrFun hEq.symm ν)
-  | right n =>
-      change Summable (fun ν : Fin S.left.count → ℕ =>
-        T.majorant (residualLeftPart (Fin.append ν n))
-          (residualRightPart (Fin.append ν n)) * f₀ ^ additiveFastDegree (Fin.append ν n))
-      let g : (Fin S.left.count → ℕ) → ℝ := fun ν =>
-        f₀ ^ additiveFastDegree ν * T.majorant ν n
-      have hg0 : ∀ ν, 0 ≤ g ν := by
-        intro ν
-        exact mul_nonneg (pow_nonneg hf₀.le _) (T.majorant_nonnegative ν n)
-      have hgle : ∀ ν,
-          g ν ≤ T.fastRadius ^ additiveFastDegree ν * T.majorant ν n := by
-        intro ν
-        exact mul_le_mul_of_nonneg_right
-          (pow_le_pow_left₀ hf₀.le hf₀T _) (T.majorant_nonnegative ν n)
-      have hgsum : Summable g :=
-        Summable.of_nonneg_of_le hg0 hgle (T.columns_summable n)
-      have hscaled := hgsum.mul_left (f₀ ^ additiveFastDegree n)
-      have hEq : (fun ν : Fin S.left.count → ℕ =>
-          T.majorant (residualLeftPart (Fin.append ν n))
-            (residualRightPart (Fin.append ν n)) * f₀ ^ additiveFastDegree (Fin.append ν n)) =
-          fun ν => f₀ ^ additiveFastDegree n * g ν := by
-        funext ν
-        rw [partialComparison_leftPart_append, partialComparison_rightPart_append,
-          partialComparison_degree_append]
-        simp [g, pow_add, add_comm, mul_assoc, mul_left_comm, mul_comm]
-      exact hscaled.congr (fun ν => congrFun hEq.symm ν)
 
 private lemma partialComparison_requestMajorant_summable_free {S : AdditiveBSpec}
     (T : AdditiveBResidualTransformation S) (r : AdditiveBTailRequest S)

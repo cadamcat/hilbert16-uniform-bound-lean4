@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.TestedSheets
 /-!
 # Actual lifted scalar functions on an implicit graph
 
@@ -141,12 +136,5 @@ theorem LiftedVectorFunction.pullback_holomorphic
     ((ordinaryGraphEquiv n k q).toContinuousLinearMap.analyticOnNhd Set.univ).comp
       (analyticOnNhd_id.prod (hg r.graph)) (fun _ _ => Set.mem_univ _)
   exact (hf r.scalar).comp (hinput.mono inter_subset_left) (fun _ hy => hy.2)
-
-#print axioms LiftedVectorFunction.graphInput_smooth
-#print axioms LiftedVectorFunction.pullback
-#print axioms VectorRepresentativeAt.pullback
-#print axioms LiftedVectorFunction.pullback_independent
-#print axioms LiftedVectorFunction.pullback_cutoff
-#print axioms LiftedVectorFunction.pullback_holomorphic
 
 end Hilbert16.Blueprint

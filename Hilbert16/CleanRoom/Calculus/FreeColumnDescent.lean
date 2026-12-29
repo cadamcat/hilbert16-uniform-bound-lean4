@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.CapGapColumn
 import Hilbert16.CleanRoom.Calculus.FreeColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxFree
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxTower
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealClasses
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealPaths
-import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # The descent through the free rules at one column
 
 The two vertical jets of all free logarithms and of the gaps between adjacent free nodes are
@@ -20,7 +8,6 @@ bounded on their angular segments, with constants fixed before the path and the 
 Source: `02-flags.tex:288–336,389–404,426–552`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -409,7 +396,5 @@ theorem freeColumn_jets (F : FlagSignature m k) {C : ℝ} (hC : 1 ≤ C) (p : �
         have dep := (links zero).1
         rw [initial, matchNode] at dep
         exact (dep (mem_range_self l')).elim
-
-#print axioms freeColumn_jets
 
 end Hilbert16.CleanRoom

@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
 /-
 Zero subtrees: the whole zero subtree gives every child zero subtree.
 
@@ -30,7 +23,5 @@ theorem childZero_of_subtreeZero {Tag : Type} {m n k : ℕ} {F : FlagSignature m
   have h := hmatch (Fin.castSucc i)
   simp only [PacketLabel.child, Fin.snoc_castSucc] at h
   exact h
-
-#print axioms childZero_of_subtreeZero
 
 end Hilbert16.ZeroTargets

@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandAnalytic
 import Hilbert16.PacketCalculus.LiftedDerivatives
@@ -30,12 +26,6 @@ variable {n k : ℕ}
 abbrev affineInputLinear (k : ℕ) (L : Space n ≃L[ℝ] Space n) :
     ComplexSpace (n + k) →L[ℂ] ComplexSpace (n + k) :=
   ordinaryBlockLinear k (complexOrdinaryLinear L.toContinuousLinearMap)
-
-theorem complexAffinePacketInput_eq (b c : Space n) (L : Space n ≃L[ℝ] Space n)
-    (z : ComplexSpace (n + k)) :
-    complexAffinePacketInput k b c L z =
-      Fin.append (fun i => ((b - L c) i : ℂ)) 0 + affineInputLinear k L z :=
-  rfl
 
 /-- The real basis direction of a derivative slot. -/
 def slotDir (s : ComplexDerivativeSlot (n + k)) : ComplexSpace (n + k) :=

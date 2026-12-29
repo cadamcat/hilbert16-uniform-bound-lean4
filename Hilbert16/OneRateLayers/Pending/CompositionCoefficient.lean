@@ -1,13 +1,7 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.FormalBasics
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 import Hilbert16.OneRateLayers.Pending.PolynomialCoefficient
 import Hilbert16.OneRateLayers.Pending.TaylorRemainder
+import Hilbert16.OneRateLayers.FormalBasics
 import Hilbert16.OneRateLayers.Pending.WeightedVanishing
 /-!
 # Taylor coefficients of a substitution in the last variable

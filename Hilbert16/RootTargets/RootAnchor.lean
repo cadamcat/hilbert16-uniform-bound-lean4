@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.RootTargets.RootFamily
-import Hilbert16.RootTargets.RootFormula
 import Hilbert16.RootTargets.RootOverlap
-import Hilbert16.RootTargets.RootPacket
+import Hilbert16.Blueprint.SeparationResults
+import Hilbert16.RootTargets.RootFamily
 /-
 The raw root jet at a real anchor is the target's central value.
 
@@ -122,11 +109,5 @@ theorem root_proxy_anchor_eq_actual
           (((A.test i).workingAnchor : ℝ) : ℂ) := rootValue_eq (E i) hdom
   rw [← hjet, ← hpacket]
   exact (proxy.value_on i true hmem).symm
-
-#print axioms root_raw_lift_eq_band
-#print axioms root_jet_eq_central
-#print axioms root_anchor_jet_eq_central
-#print axioms root_anchor_jet_eq_actual
-#print axioms root_proxy_anchor_eq_actual
 
 end Hilbert16.RootTargets

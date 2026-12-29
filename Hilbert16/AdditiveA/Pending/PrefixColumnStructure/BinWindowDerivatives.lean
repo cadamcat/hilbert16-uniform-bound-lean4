@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinBumpDerivatives
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
 /-! # Iterated derivatives of bin sums on a fixed window -/
 
 noncomputable section

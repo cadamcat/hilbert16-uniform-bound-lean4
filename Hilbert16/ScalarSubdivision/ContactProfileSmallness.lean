@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ContactPowerBounds
-import Hilbert16.ScalarSubdivision.ContactProfiles
 /-! # Uniform smallness of the complete contact profile tuple -/
 
 noncomputable section
@@ -40,7 +37,5 @@ theorem contactProfiles_uniform_small {a : ℕ} (X : ScalarProfiles a)
       _ ≤ K * |X.value p (baseline p + θ) u j| := hb baseline hs p θ ht hθ hy u j
       _ < K * (δ / K) := mul_lt_mul_of_pos_left (hX j) hKpos
       _ = δ := by field_simp
-
-#print axioms contactProfiles_uniform_small
 
 end Hilbert16.ScalarSubdivision

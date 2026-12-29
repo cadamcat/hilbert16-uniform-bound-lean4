@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ChildCollarChoice
 import Hilbert16.Separation.Pending.ChildCoupledPrefix
 import Hilbert16.Separation.Pending.ChildIsolationAssembly
-import Hilbert16.Separation.Pending.ChildIsolationEstimate
 import Hilbert16.Separation.Pending.ChildRealIdentity
-import Hilbert16.Separation.Pending.EarlierCollarPlacement
 /-!
 The finite child isolation from the later coupled prefix, the isolation
 estimate on its collar and the placement of that collar beyond the earlier

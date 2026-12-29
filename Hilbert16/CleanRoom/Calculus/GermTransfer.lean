@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 import Hilbert16.CleanRoom.Calculus.FormulaGerms
 import Hilbert16.CleanRoom.Calculus.MarkEvaluation
 import Hilbert16.CleanRoom.Calculus.MarkReads
 import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PointBounds
 import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # Reading at one determination what is known at another
 
 Where a function has at a point the same germs at two determinations, an evaluation at the first one has an evaluation at the second
@@ -22,7 +12,6 @@ one with the same jets at the point, so bounds at the point pass from the second
 same germs at the bands of two determinations, the requested occurrences which are defined at the first are defined at the second.
 Source: `04-calculus.tex:90–109,223–241,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -134,9 +123,5 @@ theorem backgroundRawRep_of_germs {C : PacketCore Tag F n b} {mark mark' : Bool 
     exact ⟨r⟩
 
 end Marked
-
-#print axioms exists_relift
-#print axioms PointBound.of_jets
-#print axioms MarkedAt.of_germs
 
 end Hilbert16.CleanRoom.Series

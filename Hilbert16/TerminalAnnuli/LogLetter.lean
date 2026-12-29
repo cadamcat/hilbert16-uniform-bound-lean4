@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.TerminalAnnuli.LogArgs
 import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
 /-!
 # Logarithmic mixed letters
 
@@ -87,23 +75,5 @@ def logPresentation :
     (logOutput_analytic i j hy.1).sub
       ((M.transfer_analytic _ hy.2).comp (logArgsOf_analytic i j D hy.1))
   tied_identity := fun _ _ => rfl
-
-theorem logPresentation_base :
-    (logPresentation C i j D M).arguments.base = logBase i j D M := rfl
-
-/-- A logarithmic mixed letter, given its library and finite expression system. -/
-def logLetter (lib : RetestablePrimitiveLibrary (.mixed D.spec (M.certificate rfl)))
-    (sys : TerminalLetterSystem (logPresentation C i j D M))
-    (ord : Space a → Space k) (A₀ : Space a → ℝ) (χ : Space a → Space r) : TerminalLetter where
-  parameterCount := logParamCount C (k := k) (r := r)
-  argumentCount := 1 + (1 + (nL + (nR + (1 + (k + 1)))))
-  parameter := logLetterParam C ord A₀ χ
-  presentation := logPresentation C i j D M
-  certificate := .primitive (.mixed D.spec (M.certificate rfl)) lib M.stateRoom
-  expressionSystem := sys
-
-#print axioms explicitGraph
-#print axioms logPresentation
-#print axioms logLetter
 
 end Hilbert16.TerminalAnnuli

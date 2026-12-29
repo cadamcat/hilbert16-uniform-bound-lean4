@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.ChartFrameSelectedSample
 /-! # Flag germs at matching inputs on a common chart frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -93,8 +84,5 @@ theorem chartSample_backgroundGerm {regular : FlagChartRegular E}
   rw [core.background_raw_identity, frame]
   intro r s
   rfl
-
-#print axioms chartSample_logarithmGerm
-#print axioms chartSample_backgroundGerm
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

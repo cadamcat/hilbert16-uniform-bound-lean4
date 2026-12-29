@@ -1,19 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
 import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedPoints
-import Hilbert16.CleanRoom.Calculus.TerminalBoundedWindows
+import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.TerminalLocalLimits
 /-! # Terminal comparison for a family carried by bounded certified strips -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,7 +40,5 @@ theorem terminalLocalLimits_of_boundedTestStrips (T : ControlledTerminalFamily V
     exact ⟨((test q).ordinary.holomorphic z domain).differentiableAt, bound⟩
   have window := terminalLocalOrdinaryWindow_of_boundedStrip T t room anchorLimit width0 M0 bounded
   exact ⟨window, terminalLocal_window_limits T B t window⟩
-
-#print axioms terminalLocalLimits_of_boundedTestStrips
 
 end Hilbert16.CleanRoom

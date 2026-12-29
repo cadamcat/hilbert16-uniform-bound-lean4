@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparablePresentation
+import Hilbert16.MixedLayers.TerminalRecipe
 import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
 import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.Retest.PrefixSupport
 noncomputable section
 
 namespace Hilbert16.MixedLayers

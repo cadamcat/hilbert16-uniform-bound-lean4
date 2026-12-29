@@ -1,16 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Tools.AffineInsertionShape
 import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
-import Hilbert16.CleanRoom.Tools.SingleResidualTrace
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-! A new free child is introduced after its parent. The first
 residual scale therefore remains the largest of all newly inserted
 scales throughout the actual saturation. Source:
 `02-flags.tex:159–188`, `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -79,7 +72,5 @@ theorem preservesFirst {E : RetainingExtension A} {start : Option (Fin k)}
     exact h
 
 end SingleResidualTrace
-
-#print axioms SingleResidualTrace.preservesFirst
 
 end Hilbert16.FlagSequences

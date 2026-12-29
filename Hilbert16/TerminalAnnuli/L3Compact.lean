@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Cell
 import Hilbert16.TerminalAnnuli.L3CellFacts
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Ordinary centers for the small-slope cover
 
@@ -146,7 +135,5 @@ theorem l3_closure_facts {ε : ℝ} (N : AnnulusData P ε) (q : Space N.factor.o
   have h1 := closure_mono himg hmem
   rw [closure_singleton] at h1
   exact h1
-
-#print axioms l3_closure_facts
 
 end Hilbert16.TerminalAnnuli

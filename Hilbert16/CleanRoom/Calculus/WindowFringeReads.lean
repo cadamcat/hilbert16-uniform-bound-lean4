@@ -1,57 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.FringeReads
-import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodePays
-import Hilbert16.CleanRoom.Calculus.NodeSizes
-import Hilbert16.CleanRoom.Calculus.OldDemands
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.OldTransitions
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlaceReads
-import Hilbert16.CleanRoom.Calculus.RateDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SegmentTrials
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SheetWindowReads
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestComparison
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
 import Hilbert16.CleanRoom.Calculus.WindowTrialSheetReads
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.PrefixSupport
 /-! # The bounds of two adjacent sheets over a fringe
 
 Over a far point of a fringe the served old trials run through the inner sheet and through all points of the segment to the outer
@@ -60,7 +8,6 @@ exponential. On the segment the old raw functions of the next band are bounded i
 the band, and their defects lie below any power of its inverse exponential.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,223–241,839–869,889–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -355,9 +302,5 @@ theorem exists_fringe_reads (X : WindowSheetService G V mark branch J ρ O A (N 
     exact move x rfl parent child log (fun w hw => bound w (hw.trans le)) innerPoint.symm
 
 end WindowSheetService
-
-#print axioms WindowSheetService.exists_rate
-#print axioms WindowSheetService.exists_next_raws
-#print axioms WindowSheetService.exists_fringe_reads
 
 end Hilbert16.CleanRoom.Series

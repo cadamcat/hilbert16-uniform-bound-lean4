@@ -1,55 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.LocalElimination.Source.ForwardCohortRoom
-import Hilbert16.LocalElimination.Source.ForwardConcreteCohort
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.Source.WeightedForwardCohorts
-import Hilbert16.MixedLayers.ChartExistence
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableInstance
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.FastAdmissibility
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.ComparableAdmissible
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Pending.RegimeFacts
-import Hilbert16.MixedLayers.Pending.SeparatedAdmissible
-import Hilbert16.MixedLayers.Pending.SmallAdmissible
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedExistence
-import Hilbert16.MixedLayers.SeparatedInstance
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalDescent
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.RawPackets.ChartFrameCohortSource
-import Hilbert16.RawPackets.MixedLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveControlledFamilyEstimates
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.UndampedMixedOrder
+import Hilbert16.LocalElimination.Source.WeightedForwardCohorts
+import Hilbert16.MixedLayers.Libraries
 /-! # Forward free rooms on the canonical mixed library arrays -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -58,15 +13,6 @@ open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.MixedLaye
 open Hilbert16.LocalElimination
 
 variable {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-
-/-- A regime recipe is admissible and has a common-frame cohort on its
-canonical array, including the forward law of the cohort's own free room.
-Source: 04-calculus.tex:90–158; 08-mixed.tex:209–1225. -/
-def MixedRegimeForwardCohorts (C : MixedCertificate K S)
-    (word : List (Fin a)) (reg : MixedRegime) : Prop :=
-  ∃ R : MixedTerminalRecipe a, ∀ (m n k : ℕ) (F : FlagSignature m k) (b : Space n)
-    (D : RealFlagCoordinates F n b) (A : PrimitiveFlagMap (.mixed S C) D), mixedRegime A = reg →
-      MixedRecipeAdmissible R A ∧ ForwardFreeRoomCohort A word (mixedTerminalArray (fun _ => R) A)
 
 /-- One admissible recipe supplies both the concrete plan and forward law of
 its canonical array. Source: 04-calculus.tex:90–158; 08-mixed.tex:209–1225. -/
@@ -198,26 +144,5 @@ theorem mixed_damped_library_with_forwardPlanSources (damped : S.damped = true)
   · exact small_forwardPlanSources G Q C (mixedDampedSize_compatible hC) word reg order
   · exact comparable_forwardPlanSources G Q C (mixedDampedSize_compatible hC) word reg order
   · exact fast_forwardPlanSources damped G Q Φ C hC word reg order
-
-/-- Project the forward cohort of the selected undamped library. -/
-theorem mixed_undamped_library_with_forwardCohorts (undamped : S.damped = false)
-    (G : MixedTreeCoefficients S) (Q : MixedClusterCalculus)
-    (C : MixedCertificate K S) (hC : (mixedTreeSize G).Compatible C) :
-    ∃ L : RetestablePrimitiveLibrary (.mixed S C), PrimitiveLibraryForwardCohorts L := by
-  obtain ⟨L, source⟩ := mixed_undamped_library_with_forwardPlanSources undamped G Q C hC
-  exact ⟨L, source.forwardCohorts⟩
-
-/-- Project the forward cohort of the selected damped library. -/
-theorem mixed_damped_library_with_forwardCohorts (damped : S.damped = true)
-    (G : MixedTreeCoefficients S) (Q : MixedClusterCalculus) (Φ : MixedFastChartLibrary S)
-    (C : MixedCertificate K S) (hC : (mixedDampedSize G Φ).Compatible C) :
-    ∃ L : RetestablePrimitiveLibrary (.mixed S C), PrimitiveLibraryForwardCohorts L := by
-  obtain ⟨L, source⟩ := mixed_damped_library_with_forwardPlanSources damped G Q Φ C hC
-  exact ⟨L, source.forwardCohorts⟩
-
-#print axioms mixed_undamped_library_with_forwardPlanSources
-#print axioms mixed_damped_library_with_forwardPlanSources
-#print axioms mixed_undamped_library_with_forwardCohorts
-#print axioms mixed_damped_library_with_forwardCohorts
 
 end Hilbert16.RawPackets

@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ChartLeaf
 /-! # Fitted requests with the ordinary jets of the sweeps
 
 The finite request sets the floor of the ordinary Taylor order. Its
@@ -22,7 +8,6 @@ angles, side parameters and ordinary room are still those of the
 fitted request. A chart packet may use its own open sweep box.
 Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:101–109,199–202,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -86,8 +71,5 @@ def OwnPlanRequests.withBox (own : OwnPlanRequests Z) (O : Set (ComplexSpace n))
     box_germ := ⟨own.box_germ, center⟩
     box_ordinary := fun t h => own.box_ordinary t h.1
     background_fits := fun R S inside => own.background_fits R S (inside.trans inter_subset_left) }
-
-#print axioms OwnPlanRequests.withTaylorFloor
-#print axioms OwnPlanRequests.withBox
 
 end Hilbert16.CleanRoom.JointGrowth

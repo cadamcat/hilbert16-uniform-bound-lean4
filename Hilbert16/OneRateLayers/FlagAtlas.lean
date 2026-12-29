@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Flag atlases and flag dispersals
 
@@ -48,9 +36,6 @@ def pairedPacketTree {m n : ℕ} {b : Space n} (A : PairedArray m n b) : PacketT
     intro sign ν j hmiss
     by_contra hne
     exact hmiss ⟨ν, hne, rfl, rfl⟩
-
-theorem pairedPacketTree_array {m n : ℕ} {b : Space n} (A : PairedArray m n b) :
-    (pairedPacketTree A).array = A := rfl
 
 /-- The raw coefficient tree of a paired array whose children are taken from
 the support of the array together with a prefix-left-finite set of exponents:
@@ -115,22 +100,5 @@ structure FlagAtlas {a m n k : ℕ} {K : ScalarKernel a} {F : FlagSignature m k}
   reference_covered : ∀ᶠ q in atTop, C.reference q ∈ core.realDomain
   actual_jet : ∀ x hx, (core.realCentral x hx).value =
     (independentJet word K.transfer (A.arguments x) : ℂ)
-
-/-- A flag dispersal: a raw atlas with its finite request plans, the coherence
-of its fixed local determinations, safe-column responses on every controlled
-family, and label growth at constants depending on the smaller request only.
-Source: `03-separation.tex:62–205`; `04-calculus.tex:34–158,223–241,288–304`. -/
-structure FlagDispersal {a m n k : ℕ} {K : ScalarKernel a} {F : FlagSignature m k} {b : Space n}
-    {model : PrimitiveCertificate K} {C : RealFlagCoordinates F n b}
-    (A : PrimitiveFlagMap model C) (word : List (Fin a)) (array : PairedArray m n b)
-    extends FlagAtlas A word array where
-  plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R
-  ordinary_room : ∀ R t, (fun j => (t j : ℂ)) ∈ (plan R).working.ordinary.larger →
-    t ∈ core.ordinaryDomain
-  coherenceOrder : ℕ
-  coherence : PacketCoherence core coherenceOrder plan
-  responses : SafeResponses core plan
-  growthBound : PacketRequest m n k b → ℝ
-  growth : UniformAnchorLabelGrowth core plan growthBound
 
 end Hilbert16.OneRateLayers

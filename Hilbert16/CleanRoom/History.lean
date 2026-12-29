@@ -1,31 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.FormulaResult
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
 import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Origin
+import Hilbert16.CleanRoom.RawGraph
+import Hilbert16.CleanRoom.Move
 import Hilbert16.CleanRoom.StoreAnchors
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.LocalElimination.TestLaws
 /-!
 # Chronological history of a chart on independent variables
 
@@ -35,7 +14,6 @@ the next change. Regular equations name slots while all the unknown
 coordinates are still independent.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -174,40 +152,13 @@ def start {X : RealPacketField Tag F n b} {W : PacketRegimeWitness X.core}
     (O : Origin source X W) : StageHistory source (d := 0) (fun _ => X) W :=
   ⟨O.oldFree, .start O rfl⟩
 
-def adjust (H : StageHistory source Y B) (offset : ℕ → Space (n + k))
-    (small : Tendsto offset atTop (𝓝 0))
-    (fixed : ∀ a i, offset a (Fin.natAdd n (H.oldFree i)) = 0)
-    (ok : RegimeAt (Y 0).core (fun a => B.point a + offset a)) :
-    StageHistory source Y ok.choose :=
-  ⟨H.oldFree, .adjust H.chain offset small fixed ok⟩
-
 theorem ready (H : StageHistory source Y B) : Stage.Ready Y := H.chain.ready
-
-theorem laws (H : StageHistory source Y B) (i : Fin (d + 1)) : ComplexDatumLaw (Y i).core :=
-  H.ready.law i
-
-theorem positive (H : StageHistory source Y B) (i : Fin (d + 1)) : (Y i).Positive :=
-  H.ready.2.1 i
-
-theorem compatible (H : StageHistory source Y B) : Compatible (Y 0).core (fun i => (Y i).core) :=
-  H.ready.2.2.1
-
-theorem slot_domain (H : StageHistory source Y B) (i : Fin (d + 1)) :
-    (Y i).core.realDomain = (Y 0).core.realDomain := H.ready.2.2.2 i
 
 def packet (_ : StageHistory source Y B) (f : PacketFormula (d + 1) n m k) :=
   f.interpret Y B
 
 def value (_ : StageHistory source Y B) (f : PacketFormula (d + 1) n m k) :=
   f.value Y
-
-theorem packet_result (H : StageHistory source Y B) (f : PacketFormula (d + 1) n m k)
-    {R : RealPacketField Tag F n b} (ok : H.packet f = some R) :
-    Result (fun i => (Y i).core) B (H.value f) R :=
-  PacketFormula.result Y B H.ready.1 H.compatible H.slot_domain (fun i _ => H.positive i) f ok
-
-#print axioms ready
-#print axioms packet_result
 
 end StageHistory
 end Hilbert16.CleanRoom

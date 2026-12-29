@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A later physical cut of an angular family
 
 The free paths, determinations, ordinary functions and Taylor data
@@ -23,7 +9,6 @@ Source: 03-separation.tex:91–112,1236–1297;
 04-calculus.tex:40–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -146,8 +131,5 @@ theorem ControlledPacketTests.WithinWindowControls.reanchor {K : FamilyControls 
         comparison := fun i sign j l u v hv hf =>
           T.comparison i sign j l u v (sub i sign j hv) ((cut i).trans hf) }
     exact ⟨T', size, small⟩
-
-#print axioms ControlledPacketTests.reanchor
-#print axioms ControlledPacketTests.WithinWindowControls.reanchor
 
 end Hilbert16.Blueprint

@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledContextSelection
 import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledJointPlans
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
 /-! # The common ordinary room and the literal stored cuts
 
 The choice of a native room is shared by all members of the list.
@@ -32,7 +11,6 @@ before any member of a test family is chosen.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -92,9 +70,5 @@ theorem jointPlan (data : ∀ e, PacketData (L e).core) (plans : ∀ e, (data e)
     fit.exceptAngles.larger, (plannedRequest_pays _).trans a.native, fun e => ?_⟩, rfl⟩
   rw [plans]
   exact S.fitted_eq shape inside carrier carried select e R
-
-#print axioms sharedReference_eq
-#print axioms contextFit
-#print axioms jointPlan
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

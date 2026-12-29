@@ -1,32 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
+import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.PolyOccurrenceCoverage
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
 /-!
 # Differentiated bounds of the polynomial packet from its base
 
@@ -67,23 +45,6 @@ theorem polyIsNonRawFormula_backgroundLabelTransition (A : PacketTuple C s)
   intro f hf
   rcases List.mem_map.mp hf with ⟨a, _, rfl⟩
   exact ⟨⟨trivial, trivial⟩, trivial⟩
-
-/-- The polynomial evaluation before forgetting the transition closure. -/
-abbrev polyClosureEvaluation (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i)) (p : PacketPolynomial s)
-    {R Q : PacketRequest m n k b} (h : (polyPrepReq A evalMap p R).Refines Q)
-    {T : PacketTest F n b Q} (E : PacketEvaluation C T) :=
-  let Rc := polyTransitionClosure A p R
-  let S := polyOrdinarySourceRequest A p Rc
-  let prep := commonSourcePreparation { A with evaluationMap := evalMap } S
-  let hSQ := prep.refines.trans h
-  let hOS := PacketRequest.overlay_refines_right hSQ
-  polyOrdinaryEvaluationOn A p Rc
-    (PacketRequest.overlay_mono_left Q (polyOrdinarySourceRequest_refines A p Rc))
-    Set.Subset.rfl (fun _ hx => hx) Set.Subset.rfl (fun _ hx => hx) hSQ.2.2.2.2.2.2.2.2.2.2.2.2.1
-    (T.weaken hOS) (E.weaken hOS)
-    (fun i => (evalMap i).evaluateOn S Q ((prep.source i).trans h) T E)
-    (fun i => (evalMap i).evaluateOn_lift S Q ((prep.source i).trans h) T E)
 
 /-- Parents of the requested transitions lie in the polynomial domains. -/
 theorem polyEvalOfBase_parent_domain (A : PacketTuple C s)

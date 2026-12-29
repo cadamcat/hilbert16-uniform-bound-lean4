@@ -1,7 +1,6 @@
 import Mathlib.Analysis.ODE.ExistUnique
 /-! # Scalar damping with an increasing forcing primitive -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set

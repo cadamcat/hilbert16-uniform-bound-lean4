@@ -1,21 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeColumn
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeColumns
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
 import Hilbert16.CleanRoom.Calculus.ScheduledFringePrices
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRates
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeTransfer
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.RateDefects
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeColumns
 /-! # Propagation of an isolated derivative estimate to the fringe
 
 The collar estimate is used only one unit to the left of the
@@ -23,7 +8,6 @@ tested point. The loss of rate is a fixed numerical factor,
 independent of the requested derivative order.
 Source: `03-separation.tex:959–1058,1335–1374`, `04-calculus.tex:407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -76,7 +60,5 @@ theorem fringePropagation (B : DifferentiatedPacketBounds A E) (rates : CommonFa
     exact Real.exp_le_exp.mpr (by linarith [mul_le_mul_of_nonneg_left above pos.le])
   exact mul_le_mul_of_nonneg_right
     (Real.exp_le_exp.mpr (by linarith [mul_le_mul_of_nonneg_left below pos.le])) (by positivity)
-
-#print axioms fringePropagation
 
 end Hilbert16.CleanRoom.Route

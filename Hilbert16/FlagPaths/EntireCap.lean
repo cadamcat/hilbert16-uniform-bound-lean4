@@ -1,7 +1,6 @@
 import Hilbert16.FlagPaths.EntireCapDefs
 import Hilbert16.FlagPaths.Pending.EntireCapLarge
 import Hilbert16.FlagPaths.Pending.EntireCapSmall
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Jets of the entire cap
 

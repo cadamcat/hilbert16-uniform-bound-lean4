@@ -1,7 +1,6 @@
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ScalarInteriorDisplacement
 /-! # Diameter of a passage after deleting its fast endpoint layers -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set

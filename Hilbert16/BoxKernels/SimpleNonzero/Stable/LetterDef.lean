@@ -1,18 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Pending.LetterSystem
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.BoxKernels.StableRoom.Kernel
+import Hilbert16.BoxKernels.SimpleNonzero.Stable.Pending.LetterSystem
 /-!
 # Stable letters
 

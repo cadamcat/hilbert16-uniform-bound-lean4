@@ -1,35 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.PassageExistence
+import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
 import Hilbert16.MixedLayers.Pending.RegimeFacts
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerChartDataExists
 /-!
 # Pieces of a comparable chart choice
 -/
@@ -224,31 +199,6 @@ private lemma mixedRegime_ratio_slopeLimit {reg : MixedRegime} (hreg : reg.order
   refine ⟨hregRatio.trans hslope.symm, ?_⟩
   rw [hregRatio]
   exact div_pos hc1pos hc0pos
-
-/-- With proportional clock coefficients, the complex detuning `W - c₀ L` at any complex point is the
-difference of the ordinary parts of the two clocks. -/
-private lemma mixedDetuning_complex {A : PrimitiveFlagMap (.mixed S C) D} {E : FlagChartExtension D}
-    (Y : MixedChartData A E) {c₀ : ℝ}
-    (hprop : clockCoefficients (A.clockExpression 1) = c₀ • clockCoefficients (A.clockExpression 0))
-    (x : ComplexSpace (n + k)) :
-    flagComplexClock E (A.clockExpression 1) (Y.clock 1) x -
-        (c₀ : ℂ) * flagComplexClock E (A.clockExpression 0) (Y.clock 0) x =
-      (Y.clock 1).value (complexOrdinaryPart x) - (c₀ : ℂ) * (Y.clock 0).value (complexOrdinaryPart x) := by
-  have hcoef : ∀ l, clockCoefficients (A.clockExpression 1) l =
-      c₀ * clockCoefficients (A.clockExpression 0) l := by
-    intro l
-    have h := congrFun hprop l
-    simpa [Pi.smul_apply, smul_eq_mul] using h
-  have hsum : ∑ l, ((clockCoefficients (A.clockExpression 1) l : ℝ) : ℂ) * flagScales E x l =
-      (c₀ : ℂ) * ∑ l, ((clockCoefficients (A.clockExpression 0) l : ℝ) : ℂ) * flagScales E x l := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    rw [hcoef l]
-    push_cast
-    ring
-  unfold flagComplexClock
-  rw [hsum]
-  ring
 
 /- Proof sketch. Comparable regime (`hreg`): the leading nodes of the clocks coincide and `reg.ratio > 0`
 (`mixedRegime_ratio_pos`). Damped (`S.damped = true`): `S.damped_rates` gives zero slopes and positive intercepts, so

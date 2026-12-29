@@ -2,12 +2,6 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The first exponent of a re-expanded array
 
 When all coefficients of an array below an exponent vanish, the same holds for its re-expansion, and the two have the
@@ -15,7 +9,6 @@ same coefficient at that exponent: the increments have positive exponents, so th
 increments. In particular the re-expansion of a nonnegative array is nonnegative and keeps the coefficient at zero.
 Source: `04-calculus.tex:233–236,1033–1049,1068–1076,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -199,9 +192,6 @@ theorem run_nonneg {X : CoefficientArray m R} (hX : ∀ ν, X.coeff ν ≠ 0 →
     exact absurd (hX μ nz) (not_le.mpr hμ)
   rw [zero_add] at key
   exact ⟨fun μ h lt => key.1 μ (first μ) h lt, key.2⟩
-
-#print axioms run_leading
-#print axioms run_nonneg
 
 end ArrayRules
 

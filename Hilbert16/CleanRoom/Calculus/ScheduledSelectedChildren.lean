@@ -1,47 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
 import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGapAssembly
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledGapProfile
-import Hilbert16.CleanRoom.Calculus.ScheduledGapReply
+import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
+import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
 import Hilbert16.CleanRoom.Calculus.ScheduledGapService
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledSideReserve
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common second trials at the scalar gap cuts
 
 Select the gap transitions on all bands before the derivative
@@ -51,7 +13,6 @@ and on the reserve is needed to place the second trials.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,494–537,839–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -128,8 +89,5 @@ theorem UniformFloors.secondTrials (full : D.UniformFloors)
   exact ⟨Q, R, ⟨rfl, jet.trans (le_max_left _ _), taylor.trans (le_max_right _ _)⟩,
     le_rfl, congrFun fixed, late.trans_le (refines_iff.mp pay).1.backstep, Finset.Subset.rfl,
     decay.reply carried reply⟩
-
-#print axioms GapChildrenAt.reply
-#print axioms UniformFloors.secondTrials
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

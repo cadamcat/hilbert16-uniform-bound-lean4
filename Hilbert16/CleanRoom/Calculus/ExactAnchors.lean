@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Tests with prescribed working anchors
 
 A controlled test reads the working anchor and the backstep of its request through the start of its rooms only. So the
@@ -23,7 +9,6 @@ long as this anchor does not lie before the anchor of the path. Tests with a lon
 working anchors, with the prescribed backstep before them.
 Source: `02-flags.tex:288–291`; `03-separation.tex:91–112`; `04-calculus.tex:36–57`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -182,8 +167,5 @@ theorem Tracked.exists_atAnchors {s : ℝ} {positive : 0 < s}
   · refine ⟨(D.tests i).path, ?_, (D.tests i).epsilon, (D.tests i).sidePower, (same i).1⟩
     change (D₀.test i).geometry.commonStart + W.backstep = a i
     rw [start i, sub_add_cancel]
-
-#print axioms testsAtBackstep
-#print axioms Tracked.exists_atAnchors
 
 end Hilbert16.CleanRoom.JointGrowth

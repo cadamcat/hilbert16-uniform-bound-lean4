@@ -1,52 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCoherence
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedRegime
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.MonomialOutputBounds
-import Hilbert16.ExponentialMonomial.MonomialPacket
-import Hilbert16.ExponentialMonomial.Pending.DisplayedPlannedEstimates
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.FrameMaps.FiniteMapDomainPreparation
 import Hilbert16.FrameMaps.Pending.DisplayedMapScaleAssembly
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
+import Hilbert16.FrameMaps.FiniteMapDomainPreparation
 import Hilbert16.FramePolynomial.PayloadLawSupplier
-import Hilbert16.FramePolynomial.PreparationDomainPullbacks
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationFrame.Tuple
 /-! # Canonical monomials on one retained residual library
 
@@ -54,7 +13,6 @@ Source: 03-separation.tex:91–112; 04-calculus.tex:245–354,407–429;
 11-counting.tex:871–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
@@ -117,25 +75,6 @@ theorem canonicalMonomial_with_sourcePreparation_and_formula (C : PacketCore Tag
     (fun sign => displayedCore_formal F C γ scaleCoeff scaleRep sign)⟩, rfl, rfl, HEq.rfl,
     displayedMap_scaleTransport C γ scaleCoeff scaleRep, (fun h c r s => h c r s),
     scaleCoeff, scaleRep, formula, rfl, HEq.rfl, rfl, HEq.rfl⟩
-
-/-- The canonical monomial retains the original preparation certificate. -/
-theorem canonicalMonomial_with_sourcePreparation (C : PacketCore Tag F n b) (D : PacketData C) (γ : Space m) :
-    ∃ M : MonomialPacket C γ, M.core.realDomain = C.realDomain ∧
-      M.formalUnit = taylorUnit C γ ∧
-      HEq M.path_supply M.data.pathSupply ∧
-      PreparedScaleLossTransport M.evaluationMap ∧
-      ((∀ c r s, (C.cutoff c).value r = (C.cutoff c).value s) →
-        ∀ c r s, (M.core.cutoff c).value r = (M.core.cutoff c).value s) ∧
-      ∃ (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-        (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i)),
-        M.core = displayedCore F C γ scaleCoeff scaleRep ∧
-        HEq M.evaluationMap (displayedPreparedEvaluationMap F C γ scaleCoeff scaleRep) ∧
-        M.evaluationMap.prepare = displayedSourceRequest F C γ scaleCoeff scaleRep ∧
-        HEq M.data.regime (displayedRegime F C γ scaleCoeff scaleRep D.regime) := by
-  obtain ⟨M, room, unit, paths, transport, cutoff, coeff, rep, _, core, map, prepare, regime⟩ :=
-    canonicalMonomial_with_sourcePreparation_and_formula C D γ
-  exact ⟨M, room, unit, paths, transport, cutoff, coeff, rep, core, map, prepare, regime⟩
-
 
 /-- A selected monomial inherits the whole frame of its original residual. -/
 def residualMonomialAtom {a n m extra : ℕ} {S : OpenSystem a n m}

@@ -1,9 +1,5 @@
 import Mathlib.Topology.Order.Compact
-import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
-import Hilbert16.ScalarSubdivision.NormalizedCoefficientCompactness
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
 import Hilbert16.ScalarSubdivision.RationalJetContinuity
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
 import Hilbert16.ScalarSubdivision.RationalJetNonvanishing
 /-! # Positive finite rational jet bounds on compact coefficient sets -/
 
@@ -108,10 +104,5 @@ theorem normalized_rational_jet_lower_bound (hformula : RationalJetFormulaStatem
     rw [norm_mul]
     exact mul_le_mul ((norm_le_pi_norm _ k).trans hu) hz (norm_nonneg _) hB
   nlinarith
-
-#print axioms rationalJets_continuousOn
-#print axioms compact_rational_jet_lower_bound
-#print axioms normalized_rational_jet_lower_bound_of_regular
-#print axioms normalized_rational_jet_lower_bound
 
 end Hilbert16.ScalarSubdivision

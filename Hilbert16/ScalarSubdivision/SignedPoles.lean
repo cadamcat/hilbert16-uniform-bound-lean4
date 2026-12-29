@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 import Hilbert16.ScalarSubdivision.RegularPoles
+import Hilbert16.ScalarSubdivision.PoleSignPatterns
 /-! # Regular pole factorizations with fixed half-plane index sets -/
 
 noncomputable section
@@ -72,8 +67,5 @@ theorem signedPolynomialFactorizations {n : ℕ} (f : MvPolynomial (Fin (n + 1))
   obtain ⟨F⟩ := regularPolynomialFactorizations f
   exact signedPolynomialFactorizations_of_refinement
     Hilbert16.Blueprint.Packages.analytic_cell_refinement F
-
-#print axioms signedPolynomialFactorizations_of_refinement
-#print axioms signedPolynomialFactorizations
 
 end Hilbert16.ScalarSubdivision

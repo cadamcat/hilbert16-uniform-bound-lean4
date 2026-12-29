@@ -1,13 +1,8 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.List
 import Hilbert16.Retest.ChartCalculus
 import Hilbert16.Retest.FiniteJet
-import Hilbert16.Retest.FormalArray
 import Hilbert16.Retest.JetProduct
 import Hilbert16.Retest.JetSymmetry
-import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorExtraction
 /-!
 # Finite coordinate contractions in Taylor products
 
@@ -191,13 +186,5 @@ theorem taylorJet_mul (φ : OrdinaryChartMap c d)
   ac_rfl
 
 end OrdinaryChartMap
-
-#print axioms ChartGerm.iteratedJet_coordinateDerivative
-#print axioms OrdinaryChartMap.unnormalizedTaylorJet
-#print axioms OrdinaryChartMap.unnormalizedTaylorJet_mul
-#print axioms OrdinaryChartMap.unnormalizedTaylorJet_eq_sum
-#print axioms OrdinaryChartMap.taylorJet_eq_normalization_mul
-#print axioms OrdinaryChartMap.unnormalizedTaylorJet_eq_factorial_mul
-#print axioms OrdinaryChartMap.taylorJet_mul
 
 end Hilbert16.Retest

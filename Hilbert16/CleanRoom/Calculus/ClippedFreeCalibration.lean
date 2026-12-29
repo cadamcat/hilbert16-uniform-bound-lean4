@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.PathCalibrationWindow
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
 import Hilbert16.CleanRoom.Calculus.ServedPathCalibration
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 /-! # Calibration when only the free functions of the clipped path are retained -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -55,7 +41,5 @@ theorem CertifiedPathWindow.of_clippedFreeData (T : PacketTest F n b W) (U : Pac
     · exact low l v past after
     · have eq : v = column := le_antisymm ((le_of_not_gt past).trans started) after
       rw [eq]
-
-#print axioms CertifiedPathWindow.of_clippedFreeData
 
 end Hilbert16.CleanRoom

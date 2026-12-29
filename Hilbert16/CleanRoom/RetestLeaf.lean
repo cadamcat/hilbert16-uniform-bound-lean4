@@ -1,31 +1,11 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Canonical
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Realization
 import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Canonical
 /-! # The common primitive library before any added substitution
 
 The certificate selects one presentation together with its tests.
 Its charts, operands and primitive occurrences are fixed throughout.
 Source: `04-calculus.tex:1107–1144`, `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.RootCertificate
@@ -83,23 +63,6 @@ def expression (w : Recipe P A) : Presented Tag w.chart :=
 def RecordedEligible (w : Recipe P A) : Prop :=
   Joint.RecordedEligible (P := P) (A := A) w.frame.1 w.expression
 
-/-- Installing a uniform datum leaves the recipe, anchors and tests intact. -/
-def prepare (w : Recipe P A) (law : UniformDatumLaw P.core) : Recipe (prepareUniform P law) A where
-  chart := w.chart
-  clock := w.clock
-  identity := ⟨w.identity.domain, w.identity.scales, w.identity.backgrounds, w.identity.covered⟩
-  clock_strict := w.clock_strict
-  reference := w.reference
-  frame := w.frame
-  count := w.count
-  terms := w.terms
-  shifts := w.shifts
-  occurrences := w.occurrences
-  accepts := w.accepts
-
-theorem recordedEligible_prepare (w : Recipe P A) (law : UniformDatumLaw P.core)
-    (recorded : w.RecordedEligible) : (w.prepare law).RecordedEligible := recorded
-
 /-- A recipe with its accepted tests supplies the root certificate on a
 field with the uniform root laws. -/
 theorem certificate (w : Recipe P A) (uniform : UniformRootLaws P.core) : RootCertificate P A :=
@@ -139,49 +102,10 @@ def selection : Recipe (prepareUniform P h.1.uniform) A :=
     recorded.choose
   else h.weakSelection
 
-/-- In the absence of a witness with recorded retests, use the direct
-selection from the root certificate. -/
-theorem selection_eq_weak
-    (none : ¬∃ w : Recipe (prepareUniform P h.1.uniform) A, w.RecordedEligible) :
-    h.selection = h.weakSelection := by
-  classical
-  exact dite_eq_right none
-
-/-- The selected recipe has recorded retests as soon as one recipe does. -/
-theorem selection_recorded
-    (ready : ∃ w : Recipe (prepareUniform P h.1.uniform) A, w.RecordedEligible) :
-    h.selection.RecordedEligible := by
-  classical
-  rw [selection, dite_eq_left ready]
-  exact ready.choose_spec
-
 def chart : RealFlagCoordinates F n b := h.selection.chart
 
 theorem frame : RootFrame h.chart P.core := h.selection.frame
 
 def expression : Presented Tag h.chart := h.selection.expression
-
-theorem accepts : Accepts P A h.frame.1 h.expression := h.selection.accepts
-
-/-- The reference clock belongs to the chart of the selected expression. -/
-theorem expression_references :
-    ∃ s : ℕ → ℕ, StrictMono s ∧ ∀ q, A.point q = h.chart.reference (s q) :=
-  ⟨h.selection.clock, h.selection.clock_strict, h.selection.reference⟩
-
-theorem assembled : h.expression.1.realizes (prepareUniform P h.1.uniform) :=
-  ⟨h.accepts.1.built,h.accepts.2.1⟩
-
-include h in
-theorem flag_tag : Tag = FlagLift F := h.frame.1
-
-#print axioms Joint.accepts_of_recordedEligible
-#print axioms Recipe.recordedEligible_prepare
-#print axioms Recipe.certificate
-#print axioms selection_eq_weak
-#print axioms selection_recorded
-#print axioms expression_references
-#print axioms accepts
-#print axioms assembled
-#print axioms flag_tag
 
 end Hilbert16.CleanRoom.RootCertificate

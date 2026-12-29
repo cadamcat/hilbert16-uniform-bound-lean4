@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeRateReply
 import Hilbert16.CleanRoom.Calculus.RateFamily
 import Hilbert16.CleanRoom.Calculus.ReservedWindowRateReply
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.DerivativeRateReply
 /-! # The retained comparisons of the literal reading -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -64,7 +46,5 @@ theorem WindowTrackedPath.exists_evaluation_atAdmission
   exact ⟨E, D, ⟨tracked.strips, tracked.explicit, tracked.angular, tracked.taylor, tracked.lifts,
     tracked.power, fun L paid => RateFamily.growth (tracked.labels L paid)⟩,
     same, tracked.labels, rates D.threshold_expressions⟩
-
-#print axioms WindowTrackedPath.exists_evaluation_atAdmission
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

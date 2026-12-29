@@ -1,41 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentCalibration
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDisplacedRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveEntry
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebaseFamilies
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # Transporting the promotion to the retained terminal equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -58,7 +27,6 @@ variable {T Tag : Type} {m₀ k₀ n₀ m n k d : ℕ} {F₀ : FlagSignature m�
 
 open Hilbert16.FlagSequences
 
-
 namespace Terminal.Promotion
 
 variable {T₀ : Terminal V} (Q : T₀.Promotion)
@@ -76,9 +44,6 @@ theorem graphRecipe : Q.endpoint.GraphRecipe :=
 
 theorem family (all : ScheduledRebaseFamilies source) : ScheduledRetestFamily Q.endpoint :=
   all (Q.start.of_initial (Y := Q.endpoint) (Q.actual.initial.trans Q.initial))
-
-theorem input_clock : Q.endpoint.chain.index = T₀.last.chain.index ∘ Q.base.index :=
-  (funext Q.hit.clock).trans Q.base.clock
 
 theorem input_samples (a : ℕ) :
     Q.retention.project (Q.endpoint.anchors.point a) = T₀.last.anchors.point (Q.base.index a) :=
@@ -98,19 +63,11 @@ theorem dimension : Q.endpoint.n + Q.endpoint.k = T₀.last.n + T₀.last.k + 1 
   change Q.chart.n + Q.chart.k = _
   omega
 
-theorem earlier : Nonempty Q.Earlier :=
-  Q.position.insertion Q.matched (Q.base.uncut T₀.uncut) Q.extra
-
 variable {Q} (I : Q.Earlier)
 
 theorem previous_entry (x : Space (Q.endpoint.n+Q.endpoint.k)) (hx : x ∈ Q.endpoint.field.core.realDomain) :
     I.position.input x I.parameter = x Q.parameter :=
   scheduled_passive_entry Q.matched Q.graphRecipe Q.extra I.member I.name x hx
-
-theorem previous_tangent (x : Space (Q.endpoint.n+Q.endpoint.k)) (hx : x ∈ Q.endpoint.field.core.realDomain)
-    (v : Space (Q.endpoint.n+Q.endpoint.k)) :
-    fderiv ℝ I.position.input x v I.parameter = v Q.parameter :=
-  scheduled_passive_derivative Q.matched Q.graphRecipe Q.extra I.member I.name x hx v
 
 theorem calibrated_value (a : ℕ) :
     I.position.input (Q.endpoint.anchors.point a) I.parameter =
@@ -124,17 +81,5 @@ theorem calibrated_inputs : ∀ᶠ a in atTop,
   exact h.self_of_nhds.trans (congrArg T₀.mark.position.input (Q.input_samples a))
 
 end Terminal.Promotion
-
-#print axioms Terminal.Promotion.uncut
-#print axioms Terminal.Promotion.graphRecipe
-#print axioms Terminal.Promotion.family
-#print axioms Terminal.Promotion.input_clock
-#print axioms Terminal.Promotion.input_samples
-#print axioms Terminal.Promotion.dimension
-#print axioms Terminal.Promotion.earlier
-#print axioms Terminal.Promotion.previous_entry
-#print axioms Terminal.Promotion.previous_tangent
-#print axioms Terminal.Promotion.calibrated_value
-#print axioms Terminal.Promotion.calibrated_inputs
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

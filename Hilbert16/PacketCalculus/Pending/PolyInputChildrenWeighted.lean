@@ -1,33 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.Pending.PolySourceChildFiniteBounds
 import Hilbert16.PacketCalculus.Pending.PolySourceChildrenWeighted
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.SourceChildEvaluations
-import Hilbert16.PacketCalculus.SourceChildScopedEval
-import Hilbert16.PacketCalculus.SourceOperandFringe
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.PacketCalculus.Pending.PolySourceChildFiniteBounds
 /-! # Weighted children of the actual prepared input evaluations -/
 
 noncomputable section

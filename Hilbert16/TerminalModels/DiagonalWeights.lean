@@ -4,7 +4,6 @@ import Mathlib.Data.Finset.Image
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 /-! # Uniform lattice bounds for rational diagonal weights -/
 
 noncomputable section
@@ -84,8 +83,5 @@ theorem diagonal_inverse_bound {n : ℕ} (r : Fin n → ℚ) (lam : ℚ) :
   · simpa [hν] using (inv_pos.mpr hc).le
   · rw [abs_inv]
     exact inv_anti₀ hc (hgap ν hν)
-
-#print axioms diagonal_weight_gap
-#print axioms diagonal_inverse_bound
 
 end Hilbert16.TerminalModels

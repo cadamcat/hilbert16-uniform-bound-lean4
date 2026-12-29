@@ -1,44 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
+import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
+import Hilbert16.CleanRoom.Tools.JointLawWeakenedHistorySupply
+import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
+import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
 import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
 import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
-import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
 import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 import Hilbert16.CleanRoom.Tools.JointLawContinuedStateOnReply
 import Hilbert16.CleanRoom.Tools.JointLawControlDemand
 import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSourceRoomReadback
-import Hilbert16.CleanRoom.Tools.JointLawWeakenedHistorySupply
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Histories on the answered requests of a scalar
 
 A history of the new scalar is a finite state at one of its answered requests together with a history of the
@@ -49,7 +19,6 @@ the answer are read on the continued path.
 Source: `03-separation.tex:91–112,142–172,187–205,1107–1115,1211–1287`;
 `04-calculus.tex:34–77,95–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -222,8 +191,6 @@ theorem AnsweredHistory.continues (same : SameFrame C Out) (carried : CarriedHis
     origin := state.of_context_readback pathN anchorN startN liftN anglesN (fun sign j u _ => goodN sign j u)
     measured := grown }
   exact ⟨reached, base, keeps, collar⟩
-
-#print axioms AnsweredHistory.continues
 
 end Hilbert16.CleanRoom.JointGrowth
 
@@ -425,8 +392,5 @@ theorem PreparedAnsweredHistory.continues (same : SameFrame C Out) (carried : Ca
       R.collarWindowConstant ≤ reached.state.request.collarWindowConstant := by
   obtain ⟨reached, base, collars, window, _⟩ := h.continues_with_sidePower same carried R later
   exact ⟨reached, base, collars, window⟩
-
-#print axioms PreparedAnsweredHistory.continues_with_sidePower
-#print axioms PreparedAnsweredHistory.continues
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialCommonContourSetup
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 /-! # Common contour parameters with the original side power -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -32,7 +28,5 @@ theorem initialCommon_admissibleContourSetup_exists
   obtain ⟨S, hC, hP, hw, _, hε, hθ, hs⟩ := build H wide Cbound pbound ε angle s starts errors refs gaps
   let S' : Setup H := { S with K := K, hK2 := KLower, hK4 := KUpper }
   exact ⟨S', hC, hP, hw, rfl, hε, hθ, hs⟩
-
-#print axioms initialCommon_admissibleContourSetup_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

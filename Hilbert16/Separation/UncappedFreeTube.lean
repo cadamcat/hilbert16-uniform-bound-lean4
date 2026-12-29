@@ -1,14 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RawScaleTaylor
 import Hilbert16.Separation.TubeGeometry
 /-!
 An uncapped adjacent free gap is an exact real exponential. Its wide-tube
@@ -212,9 +201,3 @@ theorem norm_uncapped_preceding_free_linear_remainder (B : CoupledProxyFamily G)
   nlinarith only [hnorm, hproxy, hretained, hgapBound, hquad, hgeometry]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.uncapped_free_reference_and_rate
-#print axioms Hilbert16.Separation.norm_uncapped_gap_linear_remainder
-#print axioms Hilbert16.Separation.norm_retained_free_linear_remainder
-#print axioms Hilbert16.Separation.uncappedFreeTubeError
-#print axioms Hilbert16.Separation.norm_uncapped_preceding_free_linear_remainder

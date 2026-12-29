@@ -1,6 +1,5 @@
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Decay
-import Hilbert16.Separation.Envelope
 /-!
 Common decay bounds for all area Cauchy transforms dominated by one
 exponential strip envelope. Splitting at half the evaluation point's real
@@ -140,6 +139,3 @@ theorem exists_areaCauchyTransform_common_decay_modulus
     · exact ((hglobal lo hi ub M a hwidth hM hmeas henv).2 z).2
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_areaCauchyTransform_split_bound
-#print axioms Hilbert16.Separation.exists_areaCauchyTransform_common_decay_modulus

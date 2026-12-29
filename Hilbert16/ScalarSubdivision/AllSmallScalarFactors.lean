@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AllSmallRationalField
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedAllSmallProfiles
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
 import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
+import Hilbert16.ScalarSubdivision.PreparedAllSmallProfiles
 import Hilbert16.ScalarSubdivision.ScalarFactorRooms
-import Hilbert16.ScalarSubdivision.SplitAnalyticField
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Exact normalized factors on actual prepared profile tuples -/
 
 noncomputable section
@@ -117,8 +94,5 @@ theorem PreparedPoleBand.exists_allSmallScalarFactors (E : PreparedPoleBand f F 
         ((E.allSmallProfiles c r large).value p τ u) (hbase _ hp).1 (hbase _ hp).2.1).trans
           (congrArg (fun z => fieldProfileValue B (E.allSmallOrdinary c p) 0 * z)
             (hv k p ((E.allSmallProfiles c r large).value p τ u) 0).symm))
-
-#print axioms PreparedPoleBand.allSmallField_value
-#print axioms PreparedPoleBand.exists_allSmallScalarFactors
 
 end Hilbert16.ScalarSubdivision

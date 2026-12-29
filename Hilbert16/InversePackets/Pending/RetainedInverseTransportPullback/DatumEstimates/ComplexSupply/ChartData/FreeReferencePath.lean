@@ -1,25 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.InterpolantPath
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundGlobal
-import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogReal
-import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogSmoothReal
-import Hilbert16.OneRateLayers.Pending.FlagLogDependent
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
+import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.OneRateLayers.PathSupply.ChartPath
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.RealReferences
 /-! # Global free references of the interpolated chart paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -110,23 +97,6 @@ theorem exists_chartPath_with_global_background (E : FlagChartExtension C)
   · simp
   · simp only [Complex.ofReal_im]; exact (hreal u l).symm
 
-/-- The chart backgrounds agree with the ordinary function along the
-forward ray of the retained free references. -/
-theorem exists_chartPath_with_free_references (E : FlagChartExtension C)
-    (P₀ : FreePath F) (f : ℂ → ComplexSpace n)
-    {s : ℝ} (hs : P₀.start ≤ s) (hsa : s < P₀.anchor)
-    (hf : ∀ u : ℝ, f u ∈ E.domain ∧ AnalyticAt ℂ f u)
-    (hreal : ∀ u : ℝ, ∀ l, (E.background (f u) l).im = 0) :
-    ∃ P : FreePath F, P.domain = P₀.domain ∧ P.start = s ∧ P.anchor = P₀.anchor ∧
-      P.freeLog = P₀.freeLog ∧ P.uncappedAnchor = P₀.uncappedAnchor ∧
-      P.smallestNode = P₀.smallestNode ∧
-      (∀ l u, P.referenceLog (F.freeNode l) u = P₀.referenceLog (F.freeNode l) u) ∧
-      ∀ u, s < u → ∀ l,
-        (P.referenceBackground u l : ℂ) = E.background (f u) l := by
-  obtain ⟨P, hd, hs, ha, hfree, he, hm, href, hbg⟩ :=
-    exists_chartPath_with_global_background E P₀ f hs hsa hf hreal
-  exact ⟨P, hd, hs, ha, hfree, he, hm, href, fun u _ l => hbg u l⟩
-
 /-- The free formulas and every cap test are unchanged when the whole free
 logarithms, their total real references, anchor and exceptional data agree.
 The original flag sequence, selected index, backstep and tunings are retained.
@@ -155,58 +125,5 @@ theorem followsFreeRules_of_retained_free_data (old next : FreePath F)
   exact ⟨seq, q, B, tuning, fun l =>
     globalFreeNodeRule_of_retained_free_data seq q old next B tuning l
       freeLog anchor uncapped references (h l)⟩
-
-/-- The selected interpolant supplies the chart background at every
-real coordinate and retains the full free-node certificate.
-Source: 02-flags.tex:288–364; 04-calculus.tex:695–794. -/
-theorem chartInterpolant_path_with_global_background {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {A : PrimitiveFlagMap model C}
-    {word : List (Fin a)} {E : FlagChartExtension C} {V : Set (Space k)}
-    (P : ChartFramePacket A word E V) (T : PacketRequest m n k b)
-    {Q : OrdinaryInterpolationRequest n b}
-    (room : Q.room = (P.data.plan T).working.ordinary)
-    {D : OrdinaryInterpolationDatum Q} {c c₀ M : ℝ}
-    (I : LowerJetInterpolant Q D c c₀ M) (old : FreePath F) (rules : FollowsFreeRules old) :
-    ∃ next : FreePath F, next.domain = old.domain ∧ next.start = old.start ∧
-      next.anchor = old.anchor ∧ next.freeLog = old.freeLog ∧
-      next.uncappedAnchor = old.uncappedAnchor ∧ next.smallestNode = old.smallestNode ∧
-      (∀ l u, next.referenceLog (F.freeNode l) u = old.referenceLog (F.freeNode l) u) ∧
-      FollowsFreeRules next ∧
-      ∀ u l,
-        (next.referenceBackground u l : ℂ) = E.background (I.test.value u) l := by
-  have hf : ∀ u : ℝ, I.test.value u ∈ E.domain ∧ AnalyticAt ℂ I.test.value u := by
-    intro u
-    have h := chartInterpolant_real_source P T room I u
-    exact ⟨h.2.1, h.2.2.1⟩
-  have hreal : ∀ u : ℝ, ∀ l, (E.background (I.test.value u) l).im = 0 :=
-    fun u => (chartInterpolant_real_source P T room I u).2.2.2
-  obtain ⟨next, hd, hs, ha, hl, hu, hm, href, hbg⟩ :=
-    exists_chartPath_with_global_background E old I.test.value le_rfl old.anchor_after_start hf hreal
-  exact ⟨next, hd, hs, ha, hl, hu, hm, href,
-    followsFreeRules_of_retained_free_data old next hl ha hu href rules, hbg⟩
-
-/-- The selected interpolant supplies a chart path retaining all real free
-references and the original free-node certificate, rather than assuming
-new path or cap-control services.
-Source: 02-flags.tex:288–364; 04-calculus.tex:695–794. -/
-theorem chartInterpolant_path_with_free_rules {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {A : PrimitiveFlagMap model C}
-    {word : List (Fin a)} {E : FlagChartExtension C} {V : Set (Space k)}
-    (P : ChartFramePacket A word E V) (T : PacketRequest m n k b)
-    {Q : OrdinaryInterpolationRequest n b}
-    (room : Q.room = (P.data.plan T).working.ordinary)
-    {D : OrdinaryInterpolationDatum Q} {c c₀ M : ℝ}
-    (I : LowerJetInterpolant Q D c c₀ M) (old : FreePath F) (rules : FollowsFreeRules old) :
-    ∃ next : FreePath F, next.domain = old.domain ∧ next.start = old.start ∧
-      next.anchor = old.anchor ∧ next.freeLog = old.freeLog ∧
-      next.uncappedAnchor = old.uncappedAnchor ∧ next.smallestNode = old.smallestNode ∧
-      (∀ l u, next.referenceLog (F.freeNode l) u = old.referenceLog (F.freeNode l) u) ∧
-      FollowsFreeRules next ∧
-      ∀ u, old.start < u → ∀ l,
-        (next.referenceBackground u l : ℂ) = E.background (I.test.value u) l := by
-  obtain ⟨next, domain, start, anchor, free, uncapped, smallest, reference, certificate, background⟩ :=
-    chartInterpolant_path_with_global_background P T room I old rules
-  exact ⟨next, domain, start, anchor, free, uncapped, smallest, reference, certificate,
-    fun u _ l => background u l⟩
 
 end Hilbert16.InversePackets.DatumEstimates

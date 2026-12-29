@@ -1,33 +1,12 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedHeldItems
-import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.ArithmeticOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
 import Hilbert16.OwningSymbols.Pending.TaylorFactorPrefixes
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.ExponentialMonomial.DisplayedHeldItems
 /-! # Entering labels of the displayed source
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -367,10 +346,5 @@ theorem displayedSourceRequest_keepsOwnedEntryPrefixesAt (joined : j ∈ L.retai
       (fun old => fresh (List.mem_append_left _ old)) owned later
   · intro t used fresh deeper
     exact displayedSourceTransitions_keepsEnteringPrefixes C γ scale scaleRep input used fresh deeper
-
-#print axioms displayedSourceLabels_keepsEnteringPrefixes
-#print axioms displayedSourceTransitions_keepsEnteringPrefixes
-#print axioms displayedSourceUses_keepsEnteringPrefixes
-#print axioms displayedSourceRequest_keepsOwnedEntryPrefixesAt
 
 end Hilbert16.ExponentialMonomial

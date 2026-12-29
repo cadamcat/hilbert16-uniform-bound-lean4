@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PlaneStateJetSmoothness
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarCoordinateSmoothness
 import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScalarStateJets
+import Hilbert16.ScalarSubdivision.ScalarCoordinateSmoothness
 /-! # Definable continuous state jets on actual physical fibers -/
 
 noncomputable section
@@ -68,10 +61,5 @@ theorem physicalScalarJet_abs_eq_norm (P : ScalarIdentityPiece A) (B : UniformBo
       ‖iteratedDeriv k (B.extension (fun j => x (Fin.castAdd 2 j))
         (P.coordinate x).1) ((P.coordinate x).2 : ℂ)‖ :=
   scalarStateJet_abs_eq_norm P B hx k
-
-#print axioms physicalScalarJet_definable
-#print axioms scalarStateJet_append
-#print axioms physicalScalarJet_continuousOn
-#print axioms physicalScalarJet_abs_eq_norm
 
 end Hilbert16.ScalarSubdivision

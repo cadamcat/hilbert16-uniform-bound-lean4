@@ -2,40 +2,12 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.Calculus.FarRegion
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.FarRegion
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The law of a finite list
 
 One statement for everything which the calculus carries about a finite list of scalars over one frame.
@@ -52,23 +24,11 @@ smaller request alone. The germs of every member are determined by finitely many
 Source: `03-separation.tex:78–205,1107–1115,1146–1162,1211–1254`;
 `04-calculus.tex:34–77,90–158,223–241,280–313,407–429,663–713,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
 
 variable {m n k : ℕ} {b : Space n}
-
-/-- A request with the items of a request with the same items is itself. -/
-theorem PacketRequest.withItems_eq_self {Q S : PacketRequest m n k b} (labels : S.labels = Q.labels)
-    (uses : S.domainUses = Q.domainUses) (words : S.derivatives = Q.derivatives) (transitions : S.transitions = Q.transitions)
-    (normalizations : S.normalizations = Q.normalizations)
-    (named : S.ordinaryDomainRequirements = Q.ordinaryDomainRequirements) : Q.withItems S = Q := by
-  cases Q
-  cases S
-  dsimp only at labels uses words transitions normalizations named
-  subst labels uses words transitions normalizations named
-  rfl
 
 theorem PacketRequest.SameItems.refl (R : PacketRequest m n k b) : R.SameItems R := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
@@ -117,18 +77,9 @@ namespace ListRequest
 /-- One request for all members. -/
 def common (v : ℕ) (W : PacketRequest m n k b) : ListRequest m n k v b := ⟨W, fun _ => W⟩
 
-theorem member_common (W : PacketRequest m n k b) (e : Fin v) : (common v W).member e = W := rfl
-
 end ListRequest
 
 /-! ### Joint estimates at the demands of each member -/
-
-theorem crossLossBetween_iff {K K' : PacketCore Tag F n b} {Q : PacketRequest m n k b} {A : ControlledPacketTests F b Q ι}
-    {E : ∀ i, PacketEvaluation K (A.test i)} {E' : ∀ i, PacketEvaluation K' (A.test i)}
-    (B : DifferentiatedPacketBounds A E) (B' : DifferentiatedPacketBounds A E')
-    (src : PacketSourceIndex B'.toUniformPacketBounds) (H : RateThreshold m) (ε c w : ℝ) :
-    CrossLossBetween (Q := Q) (S := Q) (S' := Q) (A := A) (E := E) (E' := E') B B' src H ε c w ↔
-      NumericalCrossLossAt B.toUniformPacketBounds B.fixedSourceLossData src H ε c w := Iff.rfl
 
 /-! ### Background labels of the demands -/
 
@@ -190,10 +141,6 @@ theorem later_withRoom (R : PacketRequest m n k b) {room : OrdinaryRoom n b} (sm
     le_rfl, smaller, larger, fun _ h => h⟩, fun _ _ => le_rfl, fun _ h => h, le_rfl, le_rfl,
     fun _ here new => (new here).elim, fun _ here _ => here⟩
 
-theorem _root_.Hilbert16.Blueprint.PacketRequest.sameItems_lowerAngles (R : PacketRequest m n k b)
-    (ceiling : Fin m → ℝ) (positive : ∀ j, 0 < ceiling j) : R.SameItems (R.lowerAngles ceiling positive) :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
 theorem _root_.Hilbert16.Blueprint.PacketRequest.sameBeforeCeiling_lowerAngles (R : PacketRequest m n k b)
     (ceiling : Fin m → ℝ) (positive : ∀ j, 0 < ceiling j) : R.SameBeforeCeiling (R.lowerAngles ceiling positive) :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
@@ -241,129 +188,6 @@ structure FrameDatum (V : ServedChart C) (context : PacketData C) : Prop where
   agree : ∀ R : PacketRequest m n k b, ∃ W₀ : PacketRequest m n k b, ∀ R', R.SameBeforeCeiling R' →
     W₀.SameBeforeCeiling (context.plan R').working
 
-/-- A reply on good sets holds on smaller good sets. -/
-theorem ListReply.anti {W : ListRequest m n k v b} {A : ControlledPacketTests F b W.controls ι}
-    {L : Fin v → FrameAtom C} {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin v → PacketRequest m n k b → ℝ}
-    {Good Good' : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (reply : ListReply W A L cuts seed G Good) (sub : ∀ l o, Good' l o ⊆ Good l o) :
-    ListReply W A L cuts seed G Good' := by
-  obtain ⟨J, lifts, cutoffs, truncations, backgrounds, growth, far, common, ready, good⟩ := reply
-  exact ⟨J, lifts, cutoffs, truncations, backgrounds, growth, far, common, ready,
-    fun e i u start target windows => good e i u start target (windows.mono (sub _))⟩
-
-/-- **The columns of the answers.** Every slow real curve in the neighbourhood of the sweeps of an answer meets its
-good sets, band by band, at every detuning up to one fixed with the answer and at every length.
-Source: `03-separation.tex:149–172`; `04-calculus.tex:101–127`. -/
-theorem ListAnswers.columns {V : ServedChart C} {L : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ}
-    (S : ListAnswers V L G) (a : S.Answer) :
-    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ, δ ≤ δ₀ → ∀ length : ℝ, 0 < length →
-      MeetsCurves V.chart (fun _ => (S.good a).sets δ) (S.good a).sweeps.near (S.good a).sweeps.order length
-        (S.working a).controls.collarWindowConstant := by
-  obtain ⟨δ₀, pos, meets⟩ := (S.good a).meetsCurves
-  exact ⟨δ₀, pos, fun δ hδ length hlen => meets δ hδ _ subset_rfl length _ hlen
-    (S.working a).controls.collarWindowConstant_positive.le⟩
-
 /-! ### Parts of a list -/
-
-/-- The answered requests of a list answer every part of it, in any order.
-Source: `03-separation.tex:91–112,1211–1254`. -/
-def ListAnswers.select {V : ServedChart C} {L : Fin v → FrameAtom C}
-    {G : Fin v → PacketRequest m n k b → ℝ} (S : ListAnswers V L G) {u : ℕ} (index : Fin u ↪ Fin v) :
-    ListAnswers V (fun e => L (index e)) fun e => G (index e) where
-  Answer := S.Answer
-  working a := (S.working a).select index
-  On a P := S.On a (index '' P)
-  on_subset a P P' sub on := S.on_subset a _ _ (image_mono sub) on
-  cuts a e on := S.cuts a (index e) (by simpa only [image_singleton] using on)
-  cuts_canonical a e on := S.cuts_canonical a (index e) _
-  ordinary a e on := S.ordinary a (index e) (by simpa only [image_singleton] using on)
-  fits a e on := S.fits a (index e) (by simpa only [image_singleton] using on)
-  initial R := by
-    obtain ⟨ceiling, positive, serveAll⟩ := S.initial R
-    refine ⟨ceiling, positive, fun Rw alikeW => ?_⟩
-    obtain ⟨room, opened, inside, bound, W₀, serve⟩ := serveAll Rw alikeW
-    refine ⟨room, opened, inside, bound, W₀, fun R' alike below => ?_⟩
-    obtain ⟨a, W, on, same, later, joins, fits⟩ := serve R' alike below
-    exact ⟨a, W, S.on_subset a _ _ (subset_univ _) on, fun e => same (index e), later, joins, fits⟩
-  later a P R some on extension := by
-    classical
-    let old : ListRequest m n k v b :=
-      ⟨R.controls, fun l => if h : ∃ e, index e = l then R.items h.choose else (S.working a).items l⟩
-    have items (e : Fin u) : old.items (index e) = R.items e := by
-      have h : ∃ e', index e' = index e := ⟨e, rfl⟩
-      change (if h : ∃ e', index e' = index e then R.items h.choose else _) = _
-      rw [dite_eq_left h]
-      exact congrArg R.items (index.injective h.choose_spec)
-    have member (e : Fin u) : old.member (index e) = R.member e :=
-      congrArg (PacketRequest.withItems R.controls) (items e)
-    obtain ⟨a', on', paid, joins, room⟩ := S.later a (index '' P) old (some.image _) on (by
-      rintro _ ⟨e, he, rfl⟩
-      rw [member]
-      exact extension e he)
-    refine ⟨a', on', fun e he => ?_, joins, fun fits => ?_⟩
-    · have h := paid (index e) (mem_image_of_mem index he)
-      rw [member] at h
-      exact h
-    · obtain ⟨kept, fit⟩ := room (by
-        rintro _ ⟨e, he, rfl⟩
-        rw [member]
-        exact fits e he)
-      exact ⟨kept, fun e he => fit (index e) (mem_image_of_mem index he)⟩
-  later_bounded a P some on joinless R₀ T := by
-    classical
-    let oldOf (Q : ListRequest m n k u b) : ListRequest m n k v b :=
-      ⟨Q.controls, fun l => if h : ∃ e, index e = l then Q.items h.choose else (S.working a).items l⟩
-    have itemsOf (Q : ListRequest m n k u b) (e : Fin u) : (oldOf Q).items (index e) = Q.items e := by
-      have h : ∃ e', index e' = index e := ⟨e, rfl⟩
-      change (if h : ∃ e', index e' = index e then Q.items h.choose else _) = _
-      rw [dite_eq_left h]
-      exact congrArg Q.items (index.injective h.choose_spec)
-    obtain ⟨bound, serve⟩ := S.later_bounded a (index '' P) (some.image _) on joinless (oldOf R₀) T
-    refine ⟨bound, fun R joinsR same jet taylor extension => ?_⟩
-    let old := oldOf R
-    have member (e : Fin u) : old.member (index e) = R.member e :=
-      congrArg (PacketRequest.withItems R.controls) (itemsOf R e)
-    obtain ⟨a', on', paid, joins, room, jetA, taylorA⟩ := serve old joinsR (by
-      rintro _ ⟨e, he, rfl⟩
-      rw [itemsOf, itemsOf]
-      exact same e he) jet taylor (by
-      rintro _ ⟨e, he, rfl⟩
-      rw [member]
-      exact extension e he)
-    refine ⟨a', on', fun e he => ?_, joins, fun fits => ?_, jetA, taylorA⟩
-    · have h := paid (index e) (mem_image_of_mem index he)
-      rw [member] at h
-      exact h
-    · obtain ⟨kept, fit⟩ := room (by
-        rintro _ ⟨e, he, rfl⟩
-        rw [member]
-        exact fits e he)
-      exact ⟨kept, fun e he => fit (index e) (mem_image_of_mem index he)⟩
-  good := S.good
-  reply a w part on ι A angular carried seed marks δ hδ := by
-    have on' : S.On a (range fun e => index (part e)) := by
-      rw [show (fun e => index (part e)) = index ∘ part from rfl, range_comp]
-      exact on
-    exact S.reply a (fun e => index (part e)) on' ι A angular carried seed marks δ hδ
-
-/-- The law passes to every part of a list. -/
-theorem FiniteListLaw.select {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ} {L : Fin v → FrameAtom C}
-    (law : FiniteListLaw V near order L) {u : ℕ} (index : Fin u ↪ Fin v) :
-    FiniteListLaw V near order fun e => L (index e) := by
-  obtain ⟨G, shape, ⟨S⟩⟩ := law.answered
-  exact ⟨law.service, law.background_marks, fun e => law.marks (index e), ⟨law.reads.1, fun e => law.reads.2 (index e)⟩,
-    fun e => law.coherent (index e),
-    ⟨fun e => G (index e), fun e => shape (index e), ⟨S.select index⟩⟩, fun e => law.inside (index e),
-    fun e => law.zero_pruned (index e)⟩
-
-#print axioms Hilbert16.CleanRoom.ServedChart.carrier
-#print axioms Hilbert16.CleanRoom.ServedChart.carrier_carries
-#print axioms crossLossBetween_iff
-#print axioms PacketRequest.pays_lowerAngles
-#print axioms ListAnswers.exists_answer
-#print axioms ListAnswers.select
-#print axioms FiniteListLaw.select
 
 end Hilbert16.CleanRoom.JointGrowth

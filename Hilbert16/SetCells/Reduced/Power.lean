@@ -1,12 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.Affine
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Partitions
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Powers of the distance to a center as a new last coordinate
 

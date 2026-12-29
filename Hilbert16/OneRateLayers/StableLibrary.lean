@@ -1,34 +1,13 @@
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateStableRetestableLibraryStatement
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Descent
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.OneRateLayers.Stable.Pending.StableChargeDescriptionExists
+import Hilbert16.OneRateLayers.Stable.Descent
 import Hilbert16.OneRateLayers.Stable.Pending.StableExtractedPackets
-import Hilbert16.OneRateLayers.Stable.Pending.StablePassageExists
+import Hilbert16.OneRateLayers.Stable.Pending.StableChargeDescriptionExists
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.RawPackets.PrimitiveControlledFamilyEstimates
+import Hilbert16.OneRateLayers.Stable.Pending.StablePassageExists
+import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateStableRetestableLibraryStatement
 /-!
 # Stable one-rate primitive libraries
 
@@ -71,7 +50,5 @@ theorem one_rate_stable_retestable_library_proof :
           exact Hilbert16.LocalElimination.PrimitiveSource.primitiveArrayControlledFamilyEstimates_of_origin
             (.stable X C hC A word) }
     every_column := fun m n k F b D A word => hsafe m n k F b D A word }⟩
-
-#print axioms Hilbert16.Blueprint.Packages.one_rate_stable_retestable_library_proof
 
 end Hilbert16.Blueprint.Packages

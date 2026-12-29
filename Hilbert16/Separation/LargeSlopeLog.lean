@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 A cutoff log-cost bound that keeps the cosine of the leading child instead of
 its polynomial buffer, and the cost bound for an arbitrary lower bound of the
@@ -208,6 +195,3 @@ theorem point_cutoff_cost_ge_of_log (Q : CoupledQuantitativeControl G) {δ K g�
     _ ≤ _ := hcost
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.point_cutoff_log_lower_cos
-#print axioms Hilbert16.Separation.point_cutoff_cost_ge_of_log

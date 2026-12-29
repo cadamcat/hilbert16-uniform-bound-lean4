@@ -42,6 +42,4 @@ theorem rational_jet_formula : RationalJetFormulaStatement := by
     simp only [pow_succ]
     field_simp
 
-#print axioms rational_jet_formula
-
 end Hilbert16.ScalarSubdivision

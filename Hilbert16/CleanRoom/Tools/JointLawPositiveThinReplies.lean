@@ -1,28 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
-import Hilbert16.CleanRoom.Tools.JointLawDepthPositive
 import Hilbert16.CleanRoom.Tools.JointLawThinReplies
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawDepthPositive
 /-! # Thin replies of a carried family at a service
 
 The depth of the first rooms of a service is positive on the real rays of a carried family with explicit paths past the
@@ -33,7 +14,6 @@ same inputs: past the anchors of its paths and its working anchors its first roo
 of the reciprocal of its rate and of the depth at its real inputs, and the prescribed threshold is ready on its rooms. Source: `02-flags.tex:288–291,581–634`; `03-separation.tex:91–147,276–277`;
 `04-calculus.tex:34–77,95–127,223–241,663–713,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -118,47 +98,5 @@ theorem exists_positiveThinReplyWith (S : RoomService V near) {depth : RayDepth 
       rw [ordinaryO i, free]
     rw [rate, source, free]
     exact thin i sign j zero u (by rw [(same i).2.2.2.2.1]; exact anchorU) working
-
-#print axioms RateThreshold.ready_of_referenceLog
-/-- A carried family in the angular rooms with explicit paths, with ordinary values in the smaller box of a request
-served in a neighbourhood of its larger box, has a planned reply with thin first rooms, at some number of jets and every
-backstep beyond a bound. Source: `02-flags.tex:288–291,581–634`; `03-separation.tex:91–147,276–277`;
-`04-calculus.tex:34–77,95–127,223–241,663–713,795–855`. -/
-theorem exists_positiveThinReply (S : RoomService V near) {depth : RayDepth V.chart}
-    {ceiling : ℕ → Fin m → ℝ}
-    (serve : ∀ W : PacketRequest m n k b, BelowCeilings ceiling W →
-      ServesRoomsIn V.chart V.mark V.order V.power near depth W) (anchors : PacketRegimeWitness C₀)
-    (W : PacketRequest m n k b) (within : W.ordinary.larger ⊆ near) (below : BelowCeilings ceiling W)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R} {growth : PacketRequest m n k b → ℝ}
-    (reply : CarriedForwardReplies V.carrier plan growth) :
-    ∃ (jets : ℕ) (back : ℝ), 0 ≤ back ∧ ∀ (Q : PacketRequest m n k b) {ι : Type}
-      (A : ControlledPacketTests F b (plan Q).working ι),
-      jets ≤ (plan Q).working.jetOrder → jets ≤ (plan Q).working.taylorOrder → back < (plan Q).working.backstep →
-      (plan Q).working.ordinary.larger ⊆ W.ordinary.smaller → A.InAngularRooms → V.carrier.Carries A →
-      (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - (plan Q).working.backstep)) →
-      OrdinaryTaylorControl A (plan Q).working.taylorOrder → ∀ (seed : ∀ i, PacketFlagEvaluation C (A.test i))
-      (G : RateThreshold m), CommonFar A G →
-      ∃ O : FlagPacketResponse A seed, O.KeepsJoins ∧
-        O.family.InAngularRooms ∧ V.carrier.Carries O.family ∧
-        Nonempty (OrdinaryTaylorControl O.family (plan Q).working.taylorOrder) ∧
-        (∀ i, (O.family.test i).ordinary = (A.test i).ordinary) ∧
-        (∀ i, (A.test i).workingAnchor ≤ (O.family.test i).workingAnchor) ∧ PlannedCuts (plan Q) O ∧
-        (∀ L, L.Refines (plan Q).working → PacketLabelGrowth O.family O.evaluation L (growth L)) ∧
-        (∀ i, 9 ≤ (O.family.test i).geometry.bufferPower) ∧
-        (∀ i u, (O.family.test i).geometry.commonStart < u → G.Ready (O.family.test i).path u) ∧
-        ((∃ far : RateThreshold m, CommonFar A far ∧ ResponseAtTargets O far) ∧ ResponseSourceLosses O) ∧
-        ∃ Θ : RateThreshold m, CommonFar O.family Θ ∧ ∀ i sign (j : Fin m), j.val = 0 → ∀ u,
-          (O.family.test i).path.anchor ≤ u → (O.family.test i).workingAnchor ≤ u →
-          Θ.Ready (O.family.test i).path u →
-          -(min (1 / (O.family.test i).path.rate j u) (depth.value (O.family.test i).path.freeLog u
-            (packetRealSourcePath (O.family.test i) u)) / (1 + Real.exp u)) ≤
-            ((O.family.test i).geometry.room sign j).lower u := by
-  obtain ⟨side₀, lead₀, jets₁, lead0, families⟩ := serve _ below
-  obtain ⟨jets₂, reply'⟩ := exists_positiveThinReplyWith S (depth := depth) anchors reply
-  obtain ⟨back, back0, replies⟩ := reply' (jets₁ := jets₁) W ⟨side₀, lead₀, lead0, families⟩ within
-  exact ⟨max (max jets₂ (2 * jets₁ + 2)) 2, back, back0, replies⟩
-
-#print axioms exists_positiveThinReplyWith
-#print axioms exists_positiveThinReply
 
 end Hilbert16.CleanRoom.JointGrowth

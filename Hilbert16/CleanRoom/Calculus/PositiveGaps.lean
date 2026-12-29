@@ -3,29 +3,7 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.OrdinaryCoefficientRoomZero
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # Gaps between adjacent zero-prefix raws
 
 At a zero-prefix transition, the cleaned transition keeps the nonnegative children. Its zero child is the next
@@ -34,7 +12,6 @@ when zero is not a child, the next raw and that coefficient vanish. The differen
 therefore the cleaned remainder plus the strictly positive children, and it is exponentially small on the owning fringe
 once the positive children are. Source: `04-calculus.tex:95–109,494–537,561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -359,42 +336,6 @@ theorem zeroPrefixGaps_of_plannedOn (O : FlagPacketResponse A seed) {asked : Pac
     (by rw [tsign, tband]; exact fringe) target hon
   rw [tsign, tband] at this
   exact this
-
-/-- The gap estimate when the negative children are small throughout the forward domain. -/
-theorem zeroPrefixGaps_of_planned (O : FlagPacketResponse A seed) {asked : PacketRequest m n k b}
-    (words : ∀ word ∈ asked.derivatives, word ∈ P.working.derivatives)
-    (forward : ∃ H : RateThreshold m, CommonFar A H ∧ ResponseAtTargets O H) (cuts : PlannedCuts P O)
-    (labels : ∀ sign (j : Fin m), (sign, (⟨j.castSucc, 0⟩ : PacketLabel m)) ∈ P.working.labels)
-    (uses : ∀ sign (j : Fin m) (h : j.val + 1 < m),
-      ({sign := sign, label := ⟨(⟨j.val + 1, h⟩ : Fin m).castSucc, 0⟩,
-        backgroundNode := none, owner := j, region := .fringe} : PacketDomainUse m) ∈ P.working.domainUses)
-    (coefficients : ∀ sign, closure P.working.ordinary.larger ⊆ (C.coefficient sign 0).domain)
-    (agree : EqOn (C.coefficient true 0).value (C.coefficient false 0).value (closure P.working.ordinary.larger))
-    (gap : TransitionRequest m → Prop)
-    (gapTransitions : ∀ sign (j : Fin m), ∃ t, ∃ _ : t ∈ P.working.transitions,
-      gap t ∧ t.sign = sign ∧ t.band = j ∧ t.prefixValues = 0 ∧ 0 < t.budget)
-    (negative : ∃ (K : ℝ) (H : RateThreshold m), 0 ≤ K ∧ CommonFar A H ∧
-      ∀ i t (ht : t ∈ P.working.transitions), gap t → t.prefixValues = 0 →
-        ∀ word ∈ asked.derivatives, ∀ z, z ∈ ((O.family.test i).geometry.room t.sign t.band).fringe →
-        ForwardTarget A H i z →
-        ∑ a ∈ (P.truncation t ht).terms.filter (· < 0), ‖transitionChildJet (O.evaluation i) t a word z‖ ≤
-          K * Real.exp (-t.budget * (((O.family.test i).geometry.determination t.sign t.band).scale t.band z).re))
-    (positive : ∃ (K p : ℝ) (H : RateThreshold m), 0 ≤ K ∧ 0 < p ∧ CommonFar A H ∧
-      ∀ i t (ht : t ∈ P.working.transitions), gap t → t.prefixValues = 0 →
-        ∀ word ∈ asked.derivatives, ∀ z, z ∈ ((O.family.test i).geometry.room t.sign t.band).fringe →
-        ForwardTarget A H i z → ∀ a ∈ (P.truncation t ht).terms, 0 < a →
-          ‖transitionChildJet (O.evaluation i) t a word z‖ ≤ K * Real.exp
-            (-p * (((O.family.test i).geometry.determination t.sign t.band).scale t.band z).re)) :
-    ZeroPrefixGaps asked O := by
-  obtain ⟨K, H, K0, common, small⟩ := negative
-  exact (zeroPrefixGaps_of_plannedOn O words forward cuts labels uses coefficients agree gap gapTransitions
-    (on := fun _ _ => True)
-    ⟨K, H, K0, common, fun i t ht hg hz word hw z fringe target _ => small i t ht hg hz word hw z fringe target⟩
-    positive).all
-
-#print axioms parent_eq_remainder_add
-#print axioms zeroChild_eq_next
-#print axioms zeroPrefixGaps_of_planned
 
 end Reply
 

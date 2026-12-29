@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
 import Hilbert16.CleanRoom.Calculus.TwoPointStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
+import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
 /-! # Strip interpolation at a second real column
 
 A flat Gaussian correction preserves a complex target and the ordinary jets
@@ -13,7 +8,6 @@ column. Higher-order agreement at the first column pays for the denominator
 of the correction. Source: `03-separation.tex:149–172`;
 `04-calculus.tex:101–127,695–786,1077–1086`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -123,7 +117,5 @@ theorem horizontalPointStrips {r : ℕ} {c : Space r} {κ : Type} (O : StripTest
     rw [correctedStrips_realJet]
     change _ + realJet e (fun t : ℝ => flatCorrection N (u a) (h a) (α a j) 0 t) (u a) = _
     rw [realJet_flatCorrection _ _ _ _ _ he, add_zero]
-
-#print axioms horizontalPointStrips
 
 end Hilbert16.CleanRoom

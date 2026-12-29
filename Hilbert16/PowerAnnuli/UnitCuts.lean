@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.GeneralSwap
-import Hilbert16.PowerAnnuli.LevelCut
-import Hilbert16.PowerAnnuli.LogBase
-import Hilbert16.PowerAnnuli.NearRootBox
-import Hilbert16.PowerAnnuli.OrdinaryBall
-import Hilbert16.PowerAnnuli.Pending.LevelCuts
-import Hilbert16.PowerAnnuli.Pending.PositiveNotTinyHuge
-import Hilbert16.PowerAnnuli.PieceCut
 import Hilbert16.PowerAnnuli.PowerPresentations
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.PowerAnnuli.SwapNearRoot
 import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.PowerAnnuli.UnitLog
+import Hilbert16.PowerAnnuli.NearRootBox
 import Hilbert16.PowerAnnuli.UnitSwap
-import Hilbert16.Preparation.DefinableReciprocal
-import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.SwapData
+import Hilbert16.PowerAnnuli.Pending.LevelCuts
 /-!
 # Cuts of the two normalized power annuli
 

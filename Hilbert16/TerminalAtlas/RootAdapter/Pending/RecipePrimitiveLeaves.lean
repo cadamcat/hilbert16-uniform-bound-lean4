@@ -1,21 +1,5 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The primitive occurrences of a finite recipe
 
 An address follows the operands of the displayed polynomial syntax.
@@ -23,8 +7,6 @@ It selects the exact old packet and its occurrence, with the original
 coefficient table and chart packet. These addresses index the primitive
 replays on a common refined chart.
 Source: `04-calculus.tex:95–109,245–354,1107–1137`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.Joint
 
@@ -86,7 +68,5 @@ theorem primitiveLeaf_reads (f : RootExpression C) (Q : PacketCore Tag F n b)
     have read := realizes.1.2.2.2.2 i
     obtain ⟨actual, room, log, atlas⟩ := ih i (w.1 i) (w.2 i) (realizes.2 i).1 h
     exact ⟨actual, (realizes.1.1 i).trans room, log.trans read.1, atlas.trans read.2.1⟩
-
-#print axioms primitiveLeaf_reads
 
 end Hilbert16.CleanRoom.Joint

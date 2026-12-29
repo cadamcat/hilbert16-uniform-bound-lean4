@@ -1,44 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.FiberTube
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FixedWindowEquationBranchReads
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeNextFringe
-import Hilbert16.CleanRoom.Calculus.PreparedRoomSheets
 import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSheetsFromNative
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSolvedGaps
-import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.RoomFamily
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The sheet comparison with fixed angular and ordinary rooms
 
 The two readings may choose their own orders and reserves. The actual
@@ -46,7 +12,6 @@ family has angles below one sixteenth of the two comparison ceilings.
 Its longer reference supplies the two shorter ones on the same fringe.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:46–77,795–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -147,8 +112,5 @@ theorem commonSheets (G : SheetGraph X L weight) (σ : G.SheetRoom)
   have ref := prepared.toSheetReference (prepared.retainsFringe_of_terminal terminal)
   exact atCut cut A ref sideFits small old jet taylor exactCut
     ((le_add_of_nonneg_right reserve0).trans time.le) fam box
-
-#print axioms commonReferencedSheets
-#print axioms commonSheets
 
 end Hilbert16.CleanRoom.SheetGraph

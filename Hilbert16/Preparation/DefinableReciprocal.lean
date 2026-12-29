@@ -1,9 +1,5 @@
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.Statements
 /-!
 # Definable reciprocals on nonvanishing domains
 

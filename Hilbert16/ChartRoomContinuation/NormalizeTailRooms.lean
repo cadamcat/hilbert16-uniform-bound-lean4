@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CutInside
 /-! # Normalizing the outer buffers of an angular tail -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -99,7 +97,5 @@ theorem AngularGeometry.exists_normalizedBuffers {m k : ℕ} {F : FlagSignature 
         2 * (2 / (M * P.rate j u * (1 + P.referenceLog j u) ^ G.bufferPower)) := by ring
     rw [scale] at cap ⊢
     linarith only [cap]
-
-#print axioms AngularGeometry.exists_normalizedBuffers
 
 end Hilbert16.OneRateLayers.PathSupply

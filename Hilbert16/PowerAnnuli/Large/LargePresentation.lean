@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.PowerAnnuli.Large.LargeActual
 import Hilbert16.PowerAnnuli.Short.ShortPresentation
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.ShortLetter
+import Hilbert16.PowerAnnuli.Large.LargeActual
 /-!
 # Large-weight annular letters: arguments and presentations
 

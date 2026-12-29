@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Holomorphic representatives on a common ordinary room -/
 
 noncomputable section

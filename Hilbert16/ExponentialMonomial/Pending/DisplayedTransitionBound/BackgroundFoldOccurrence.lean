@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundSeedOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RootRateArgument
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Literal occurrences of background suffix products -/
 
 noncomputable section

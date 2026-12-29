@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.RealAnchors
 /-!
 The first positive child controls each dependent real rate. Logarithm
@@ -179,8 +172,3 @@ theorem exists_dependent_leading_rate_threshold (base : CoupledFarThreshold G) :
     mul_nonneg hpositive.le hX]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.abs_affine_sum_sub_le_tail
-#print axioms Hilbert16.Separation.path_scale_rate_le_of_log_gap
-#print axioms Hilbert16.Separation.abs_path_rate_sub_leading_le
-#print axioms Hilbert16.Separation.exists_dependent_leading_rate_threshold

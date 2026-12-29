@@ -1,41 +1,6 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.InverseActionDeriv
-import Hilbert16.AdditiveA.Pending.PassageSectorWide
-import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyRegular
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.FringeTerm
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyRegular
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.DriftPositiveBalancedCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Independence of the charge coefficients of the dummy flow from the charge budget -/
 
 noncomputable section
@@ -1787,12 +1752,6 @@ private lemma fastMonomial_zero {k : ℕ} (m : Fin k → ℕ) :
   · simp only [hm, ↓reduceIte]
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hm
     exact Finset.prod_eq_zero (Finset.mem_univ i) (zero_pow hi)
-
-private lemma fastMonomial_mul {k : ℕ} (A B : ComplexSpace k) (m : Fin k → ℕ) :
-    fastMonomial (fun j => A j * B j) m = fastMonomial A m * fastMonomial B m := by
-  unfold fastMonomial
-  rw [← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun j _ => mul_pow (A j) (B j) (m j)
 
 private lemma fastMonomial_weightPow {k : ℕ} (w : Fin k → ℕ) (A : ComplexSpace k) (P : ℂ)
     (m : Fin k → ℕ) :

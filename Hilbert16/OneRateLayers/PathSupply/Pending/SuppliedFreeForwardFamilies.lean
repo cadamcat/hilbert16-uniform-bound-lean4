@@ -1,29 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ExponentialProfileWindow
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeExactGrowth
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeGrowthAt
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedSelectedFamily
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeProbeTests
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeRebase
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeSuccessors
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedSelectedFamily
-import Hilbert16.OneRateLayers.PathSupply.SuppliedFamilies
-import Hilbert16.PacketCalculus.ValueOffsetProfiles
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
 /-! # Forward family clauses of the selected chart states -/
 
 noncomputable section
@@ -55,8 +36,6 @@ theorem suppliedFreeState_certifiedSuccessors (X : ChartDispersal A word array E
   exact ⟨S', hex, hfl, hsucc, hkept, hclock, hphase,
     ⟨suppliedFreeState_exactGrowth X V hV S' hex, hstarts⟩,
     suppliedFreeState_exactGrowthAt X V hV S' hex R' h1⟩
-
-#print axioms suppliedFreeState_certifiedSuccessors
 
 /-- Certified probe families of the selected chart states along every regime sequence, inside
 every affine ordinary subspace through the germ and at every prescribed request without retained

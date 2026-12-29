@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawSideClearanceAtEarlierSide
-import Hilbert16.FlagContours.Slice
 /-! # Raised side estimates on matched flag values -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -47,5 +44,4 @@ theorem AngularGeometry.sideBarrier_nonpos_of_comparison
   change |oldBarrier.re| ≤ old.error.value u at oldApprox
   linarith only [(abs_le.mp oldApprox).2, (abs_le.mp newApprox).2, comparison, paid]
 
-#print axioms AngularGeometry.sideBarrier_nonpos_of_comparison
 end Hilbert16.Blueprint

@@ -1,5 +1,3 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Polynomial operations on definable scalar functions -/
 
@@ -37,8 +35,5 @@ theorem globallySubanalyticOn_signed_sub {n : ℕ} {B : Set (Space n)}
     ![f, g] (fun j => by fin_cases j <;> assumption)
     (MvPolynomial.C σ * (MvPolynomial.X 0 - MvPolynomial.X 1))
   simpa using h
-
-#print axioms globallySubanalyticOn_polynomial_operation
-#print axioms globallySubanalyticOn_signed_sub
 
 end Hilbert16.ScalarSubdivision

@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
 import Hilbert16.CleanRoom.DirectedGerm
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StepIndex
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The real limiting germ and the samples after an affine change -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -70,9 +50,6 @@ theorem factorization {l : ℕ} {c' : Space l}
   rw [(step.scalarMap 0).actual_pullback x hx, eq, (step.scalarMap i).actual_pullback x hxi]
   rfl
 
-#print axioms affine_germ
-#print axioms factorization
-
 end Hilbert16.CleanRoom.Move.ScheduledPreparedMove
 
 namespace Hilbert16.CleanRoom.ScheduledPreparedChain
@@ -112,8 +89,5 @@ theorem graphRecipe_affine (c : Space n) (L : Space n ≃L[ℝ] Space n)
   simp only [ScheduledPreparedEndpoint.GraphRecipe, ScheduledPreparedEndpoint.path, endpoint, path,
     ScheduledPreparedPosition.allSteps_append]
   exact ⟨graph, True.intro⟩
-
-#print axioms through_affine
-#print axioms graphRecipe_affine
 
 end Hilbert16.CleanRoom.ScheduledPreparedChain

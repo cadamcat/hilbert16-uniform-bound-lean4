@@ -1,14 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
-import Hilbert16.Separation.GoodPhase
 /-! # The bound at the upper edge of an entering collar
 
 Take limits within a single vertical line. All threshold and lead
 conditions, and the join cost, keep exactly the same arguments.
 Source: `03-separation.tex:115–147,1053–1115`, `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -51,7 +47,5 @@ theorem fringeEdge (next : j.val + 1 = q.val) (past : G.commonStart < z.re)
   simp only [mem_setOf_eq, real, level]
   unfold a at upper hu
   refine ⟨⟨started, ?_, ?_⟩, abs_lt.mpr ⟨?_, ?_⟩⟩ <;> linarith [hu.1, hu.2, order.1, order.2.1, order.2.2]
-
-#print axioms fringeEdge
 
 end Hilbert16.CleanRoom.Route

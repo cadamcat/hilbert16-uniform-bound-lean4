@@ -1,33 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.PlanInputOrdinaryRoom
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.DoubleDefect
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.InnerDefect
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.OrdinaryOuterDefect
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.WeightedDefectLabel
-import Hilbert16.AdditiveA.PrefixBands
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAdditivePrimaryOuterRate
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 /-! # The prescribed cutoff rate of an additive label
 
 The outer, inner and double weighted bands use the formal rates of
@@ -36,7 +7,6 @@ nodes uses the least positive leading clock coefficient.
 Source: 06-additive.tex:1436–1460,1519–1550; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -252,7 +222,5 @@ theorem additivePrefix_weightedDefect_label_atRate (hmodel : IsAdditiveModel mod
           exact mul_le_mul_of_nonneg_left (hconv T i z cd _ l₀ hl₀mem hcd.le
             (additiveClockCoeffMin_le_inner hmodel G hc) (norm_nonneg _))
             (mul_nonneg hA (Real.exp_pos _).le)
-
-#print axioms additivePrefix_weightedDefect_label_atRate
 
 end Hilbert16.AdditiveA

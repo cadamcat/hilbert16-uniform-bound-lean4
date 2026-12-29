@@ -1,15 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.RatioLimitSelection
 import Hilbert16.RawPackets.TerminalMixedRatioRegimes
 import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.RatioLimitSelection
 /-! # Ratio regimes from original independent terminal calls -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

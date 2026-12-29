@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Smooth packet tails with an ordinary terminal level
 
@@ -270,41 +256,5 @@ structure LaterTailData {start : Fin (m + 1)} (C : PacketCore Tag F n b)
   history_tail : ∀ h u, LaterTailEvaluation V ((availability.state h).evaluation u)
   history_bounds : ∀ h, Nonempty (UniformLaterTailBounds V (availability.state h).family
     (availability.state h).evaluation (history_tail h))
-
-/-- The last tail has no remaining nonzero exponent coordinate. -/
-theorem LaterTailAtlas.terminal_support {start : Fin (m + 1)}
-    (V : LaterTailAtlas Tag F n b start) (terminal : start.val = m)
-    (sign : Bool) (ν : Retest.FlagExponent m) (hν : (V.tree.array sign).coeff ν ≠ 0) :
-    ν = 0 := by
-  have he : exponentCoordinates m ν = 0 := by
-    funext j
-    exact V.earlier_zero sign ν hν j (by have hj := j.isLt; omega)
-  have h := congrArg (exponentOfCoordinates m) he
-  simpa only [exponentOfCoordinates_coordinates, exponentOfCoordinates_zero] using h
-
-/-- At the terminal level the root is its actual ordinary analytic
-coefficient, with no additional angular band. -/
-theorem LaterTailAtlas.terminal_root_value
-    (V : LaterTailAtlas Tag F n b (Fin.last m)) (sign : Bool)
-    (r : (V.raw sign ⟨Fin.last m, 0⟩).Representative) (x : ComplexSpace (n + k))
-    (hx : x ∈ (V.raw sign ⟨Fin.last m, 0⟩).domain r)
-    (hordinary : (fun j => x (Fin.castAdd k j)) ∈ (V.coefficient sign 0).domain) :
-    (V.raw sign ⟨Fin.last m, 0⟩).value r x =
-      (V.coefficient sign 0).value (fun j => x (Fin.castAdd k j)) := by
-  exact V.terminal_identity sign 0 r x ⟨le_rfl, fun _ _ => rfl⟩ hx hordinary
-
-/-- Every finite tail plan has an actual selected source history. This
-uses the old packet's genuine real regime and the tail's anchor coverage. -/
-theorem LaterTailData.history_nonempty {start : Fin (m + 1)}
-    {C : PacketCore Tag F n b} {V : LaterTailAtlas Tag F n b start}
-    (D : LaterTailData C V) (old : PacketData C) (R : PacketRequest m n k b) :
-    Nonempty D.availability.History := by
-  obtain ⟨targets⟩ := old.regime.targets_nonempty (D.plan R).working
-  obtain ⟨_, history, _⟩ := D.availability.through_anchors R targets
-  exact ⟨history 0⟩
-
-#print axioms LaterTailAtlas.terminal_support
-#print axioms LaterTailAtlas.terminal_root_value
-#print axioms LaterTailData.history_nonempty
 
 end Hilbert16.Blueprint

@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.ShiftedCopies
 import Hilbert16.Separation.Pending.ShiftCopyColumns
 import Hilbert16.Separation.Pending.ShiftCopyExists
-import Hilbert16.Separation.ShiftedCopies
 /-!
 # Left columns of a coupled family on its shifted copy
 
@@ -67,5 +57,3 @@ theorem exists_shifted_columns {G : CoupledFamily A E p ell} {B₀ : CoupledProx
     M.upgrade_back⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_shifted_columns

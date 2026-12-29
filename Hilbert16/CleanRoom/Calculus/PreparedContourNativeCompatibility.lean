@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedContourRegime
 import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Contour
-import Hilbert16.PackageProofs.RetainedContours.Construction.FirstLower
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Compatibility and chart membership of a native contour -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -90,8 +80,5 @@ theorem preparedNative_contour_logRegion (T : Setup H) {S : ℝ} (past : T.S0 < 
     (D₀ := D) B.determination firstLower S (fun u later => ⟨⟨error u later, speed u later⟩, later⟩)
   intro sign j z hit
   exact bounded sign j z hit hit.1
-
-#print axioms preparedNative_bandCompatible
-#print axioms preparedNative_contour_logRegion
 
 end Hilbert16.CleanRoom

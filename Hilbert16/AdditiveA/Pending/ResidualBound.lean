@@ -1,9 +1,6 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.Pending.FormalGraphOrder
 import Hilbert16.AdditiveA.Pending.SchwarzOrder
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.FormalGraphOrder
 /-! # The truncation residual of the formal graph at small `h` -/
 
 noncomputable section

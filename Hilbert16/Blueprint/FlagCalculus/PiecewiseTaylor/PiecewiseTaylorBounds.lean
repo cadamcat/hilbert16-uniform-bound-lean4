@@ -1,7 +1,4 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.Jump
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorData
 
 /-!
 # `PiecewiseTaylorBounds`

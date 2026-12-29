@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 /-!
 # Central lifted skeleton from holomorphic data (T1 width increment, glue)
@@ -34,7 +33,5 @@ def holomorphicLiftedFunction (T : Type) (n : ℕ) (U : Set (ComplexSpace n))
   overlap := by
     intro r s h x hx
     rfl
-
-#print axioms holomorphicLiftedFunction
 
 end Hilbert16.ExactZeroCharts

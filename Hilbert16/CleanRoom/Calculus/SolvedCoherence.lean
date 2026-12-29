@@ -1,40 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.CoherentBandAtlas
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.LabelSlotChart
-import Hilbert16.CleanRoom.Calculus.MarkedOverlap
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetRules
+import Hilbert16.CleanRoom.Calculus.WideSlotChart
 import Hilbert16.CleanRoom.Calculus.SolvedList
-import Hilbert16.CleanRoom.Calculus.SolvedSlotCore
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.LabelPull
 /-! # Coherence of the solved slots
 
 The primitive determination of a solved mark is the old one of its erased tag together with the path of the mark. A
@@ -45,7 +12,6 @@ germ. At the terminal depth the raws are read by their ordinary coefficients, wh
 atom of a solved slot has one germ at matching primitive determinations, for every plan and every order, with no
 threshold. Source: `04-calculus.tex:90–109,223–241,905–939,998–1004,1068–1076`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -206,32 +172,12 @@ theorem central_germ (f : LiftedFunction Tag ((n + q) + k)) {t t' : G.graph.Lift
   obtain rfl : t = t' := tagged.trans tagged'.symm
   exact germ_eq_of_tag r r'
 
-/-- The leaves of an atlas pulled back along the graph lie over their coefficient domains. -/
-theorem pulledAtlas_leaf_room (A : PacketAtlas Tag F (n + q) (Fin.append b u)) (sign : Bool) (ν : Space m) :
-    ∀ s w, w ∈ ((Stage.pulledAtlas G.graph A).raw sign (PacketLabel.leaf m ν)).domain s →
-      (fun j => w (Fin.castAdd k j)) ∈ ((Stage.pulledAtlas G.graph A).coefficient sign ν).domain :=
-  fun _ _ h => Stage.leafRoom_leaf h.2
-
 /-- The leaves of label functions pulled back along the graph lie over their coefficient domains. -/
 theorem labelAtlas_leaf_room {A : PacketAtlas Tag F (n + q) (Fin.append b u)} (Φ : Stage.LabelFunctions G.graph A)
     (sign : Bool) (ν : Space m) :
     ∀ s w, w ∈ ((Stage.labelAtlas G.graph Φ).raw sign (PacketLabel.leaf m ν)).domain s →
       (fun j => w (Fin.castAdd k j)) ∈ ((Stage.labelAtlas G.graph Φ).coefficient sign ν).domain :=
   fun _ _ h => Stage.leafRoom_leaf h.2
-
-/-- Every atom of a pulled atlas has one germ at two marks with one path. -/
-theorem pulledAtlas_germ (A : PacketAtlas Tag F (n + q) (Fin.append b u)) (sign : Bool) (α : PacketLabel m)
-    {t t' : G.graph.Lift} {y : ComplexSpace (n + k)}
-    (r : RepresentativeAt ((Stage.pulledAtlas G.graph A).raw sign α) t y)
-    (r' : RepresentativeAt ((Stage.pulledAtlas G.graph A).raw sign α) t' y) (same : G.markPath t = G.markPath t') :
-    ((Stage.pulledAtlas G.graph A).raw sign α).value r.representative =ᶠ[𝓝 y]
-      ((Stage.pulledAtlas G.graph A).raw sign α).value r'.representative := by
-  obtain ⟨depth, β⟩ := α
-  rcases Fin.eq_castSucc_or_eq_last depth with ⟨j, rfl⟩ | rfl
-  · exact G.band_germ_cut sign j (A.raw sign ⟨j.castSucc, β⟩)
-      (Stage.leafRoom_open (fun sign ν => (Stage.pulledCoefficient G.graph.ordinary (A.coefficient sign ν)).domain_open)
-        sign ⟨j.castSucc, β⟩) r r' same
-  · exact leaf_germ (Stage.pulledAtlas G.graph A) sign β (G.pulledAtlas_leaf_room A sign β) r r'
 
 /-- Every atom of an atlas of label functions has one germ at two marks with one path. -/
 theorem labelAtlas_germ {A : PacketAtlas Tag F (n + q) (Fin.append b u)} (Φ : Stage.LabelFunctions G.graph A)
@@ -246,37 +192,6 @@ theorem labelAtlas_germ {A : PacketAtlas Tag F (n + q) (Fin.append b u)} (Φ : S
       (Stage.leafRoom_open (fun sign ν => (Φ.coefficient sign ν).domain_open) sign ⟨j.castSucc, β⟩) r r' same
   · exact leaf_germ (Stage.labelAtlas G.graph Φ) sign β (G.labelAtlas_leaf_room Φ sign β) r r'
 
-/-- The primitive determination of a solved slot names the path of its mark. -/
-theorem slotCore_named (Q : RealPacketField Tag F (n + q) (Fin.append b u))
-    (restrict : PacketRestriction S.context Q.core)
-    (inside : ∀ y ∈ G.graph.realDomain, realOrdinaryGraphInput y (G.branch.value y) ∈ Q.core.realDomain)
-    (t t' : G.graph.Lift) (same : (G.slotCore Q restrict inside).primitiveLift t =
-      (G.slotCore Q restrict inside).primitiveLift t') : G.markPath t = G.markPath t' := by
-  have h := congrArg Prod.snd same
-  exact h
-
-/-- Every atom of a solved slot has one germ at two marks with one path.
-Source: `04-calculus.tex:90–109,223–241,905–939,998–1004,1068–1076`. -/
-theorem slotCore_pathGerms (Q : RealPacketField Tag F (n + q) (Fin.append b u))
-    (restrict : PacketRestriction S.context Q.core)
-    (inside : ∀ y ∈ G.graph.realDomain, realOrdinaryGraphInput y (G.branch.value y) ∈ Q.core.realDomain) :
-    PathGerms (G.slotCore Q restrict inside) G.markPath := by
-  intro a t t' y r r' same
-  cases a with
-  | raw sign α => exact G.pulledAtlas_germ Q.core.toPacketAtlas sign α r r' same
-  | backgroundRaw l sign α => exact G.pulledAtlas_germ (Q.core.backgroundAtlas l) sign α r r' same
-  | background sign j l => exact G.band_germ sign j (Q.core.background sign j l) r r' same
-  | logarithm sign j l => exact G.band_germ sign j (Q.core.logarithm sign j l) r r' same
-  | cutoff c => exact G.central_germ (Q.core.cutoff c) r r'
-
-/-- A solved slot is coherent at every order for every plan. Source: `04-calculus.tex:223–241,663–694,927–939`. -/
-theorem slotCore_coherence (Q : RealPacketField Tag F (n + q) (Fin.append b u))
-    (restrict : PacketRestriction S.context Q.core)
-    (inside : ∀ y ∈ G.graph.realDomain, realOrdinaryGraphInput y (G.branch.value y) ∈ Q.core.realDomain)
-    (order : ℕ) (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest (G.slotCore Q restrict inside) R) :
-    PacketCoherence (G.slotCore Q restrict inside) order plan :=
-  (G.slotCore_pathGerms Q restrict inside).coherence (G.slotCore_named Q restrict inside) order plan
-
 section Label
 
 variable (Q : RealPacketField Tag F (n + q) (Fin.append b u))
@@ -287,53 +202,8 @@ variable (Q : RealPacketField Tag F (n + q) (Fin.append b u))
   (nonnegative : ∀ l sign (j : Fin m) a, a ∈ (Ψ l).tree.children sign j 0 → 0 ≤ a)
   (inside : ∀ y ∈ G.graph.realDomain, realOrdinaryGraphInput y (G.branch.value y) ∈ Q.core.realDomain)
 
-/-- Every atom of a solved slot pulled by label has one germ at two marks with one path.
-Source: `04-calculus.tex:90–109,223–241,905–939,998–1004,1068–1076`. -/
-theorem labelSlot_pathGerms :
-    PathGerms (G.labelSlot Q restrict Φ Ψ zero positive nonnegative inside) G.markPath := by
-  intro a t t' y r r' same
-  cases a with
-  | raw sign α => exact G.labelAtlas_germ Φ sign α r r' same
-  | backgroundRaw l sign α => exact G.labelAtlas_germ (Ψ l) sign α r r' same
-  | background sign j l => exact G.band_germ sign j (Q.core.background sign j l) r r' same
-  | logarithm sign j l => exact G.band_germ sign j (Q.core.logarithm sign j l) r r' same
-  | cutoff c => exact G.central_germ (Q.core.cutoff c) r r'
-
-/-- A solved slot pulled by label is coherent at every order for every plan.
-Source: `04-calculus.tex:223–241,663–694,927–939`. -/
-theorem labelSlot_coherence (order : ℕ)
-    (plan : ∀ R : PacketRequest m n k b,
-      PlannedPacketRequest (G.labelSlot Q restrict Φ Ψ zero positive nonnegative inside) R) :
-    PacketCoherence (G.labelSlot Q restrict Φ Ψ zero positive nonnegative inside) order plan :=
-  (G.labelSlot_pathGerms Q restrict Φ Ψ zero positive nonnegative inside).coherence
-    (fun _ _ same => by have h := congrArg Prod.snd same; exact h) order plan
-
 end Label
 
 end SheetGraph
-
-/-- A list of cores with one germ along one path at matching primitive determinations is coherent at every order.
-Source: `04-calculus.tex:223–241,663–694,927–939`. -/
-theorem JointGrowth.listCoherent_of_pathGerms {Lf Mark : Type} {s : ℕ} {X : Fin s → PacketCore Lf F n b}
-    {path : Lf → Mark} (germs : ∀ e, PathGerms (X e) path)
-    (named : ∀ e t t', (X e).primitiveLift t = (X e).primitiveLift t' → path t = path t') (order : ℕ) :
-    JointGrowth.ListCoherent X order :=
-  fun e plan => (germs e).coherence (named e) order plan
-
-#print axioms germ_eq_of_tag
-#print axioms PathGerms.coherence
-#print axioms leaf_germ
-#print axioms markRule_eq
-#print axioms SheetGraph.atDepth_markRule
-#print axioms SheetGraph.central_tag
-#print axioms SheetGraph.band_germ
-#print axioms SheetGraph.central_germ
-#print axioms SheetGraph.pulledAtlas_germ
-#print axioms SheetGraph.labelAtlas_germ
-#print axioms SheetGraph.slotCore_pathGerms
-#print axioms SheetGraph.slotCore_coherence
-#print axioms SheetGraph.labelSlot_pathGerms
-#print axioms SheetGraph.labelSlot_coherence
-#print axioms JointGrowth.listCoherent_of_pathGerms
 
 end Hilbert16.CleanRoom

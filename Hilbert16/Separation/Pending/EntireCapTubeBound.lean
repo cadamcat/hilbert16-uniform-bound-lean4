@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
 import Hilbert16.Separation.CappedFreeTube
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.EntireCapDefs
-import Hilbert16.Separation.FreeGapPaths
-import Hilbert16.Separation.FreeScaleTaylor
+import Hilbert16.Separation.Pending.EntireCapTaylor
 import Hilbert16.Separation.Pending.EntireCapInputs
 import Hilbert16.Separation.Pending.EntireCapReferenceRate
-import Hilbert16.Separation.Pending.EntireCapTaylor
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.TubeGeometry
-import Hilbert16.Separation.UncappedFreeTube
 /-!
 The entire capped adjacent-free recursion has an explicit inverse-slope
 quadratic error and one common vanishing remainder on the full wider tube,

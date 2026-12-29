@@ -1,46 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.GenMixedLetter
-import Hilbert16.TerminalAnnuli.GenOLetter
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L2Room
+import Hilbert16.TerminalAnnuli.L3GridO
 import Hilbert16.TerminalAnnuli.L3CoverMixed
 import Hilbert16.TerminalAnnuli.L3CoverOne
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3GridM
-import Hilbert16.TerminalAnnuli.L3GridO
-import Hilbert16.TerminalAnnuli.L3LayerFit
-import Hilbert16.TerminalAnnuli.L3MCell
-import Hilbert16.TerminalAnnuli.L3MxBase
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3Rep
 import Hilbert16.TerminalAnnuli.L3RouteFacts
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerTrims
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Routing a long subarc to a grid cell
 
@@ -177,8 +139,6 @@ theorem l3_o_route (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     (by rw [B.hI]; exact hτL) (by rw [B.hI]; exact hτR) Lit V curve start finish h i j PD
     hclose ho1 ho2 hsgn hampO hlong' hη
 
-#print axioms l3_o_route
-
 /-! Heartbeat budget: see `L3CoverCell`. -/
 set_option maxHeartbeats 1000000 in
 
@@ -272,7 +232,5 @@ theorem l3_m_route (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     V curve start finish h i j PD hclose (lt_of_lt_of_le hord B.rad_cap1)
     (lt_of_lt_of_le hord B.rad_cap2) hsgn hampM hmaxM
     (lt_of_lt_of_le hnorm B.rad_cap) hlong Tmax hTmax htmax
-
-#print axioms l3_m_route
 
 end Hilbert16.TerminalAnnuli

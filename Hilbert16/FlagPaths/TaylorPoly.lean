@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.FlagPaths.DerivBounds
 import Hilbert16.FlagPaths.RealCalc
 /-!
 # Derivatives of the vertical Taylor polynomials of backgrounds

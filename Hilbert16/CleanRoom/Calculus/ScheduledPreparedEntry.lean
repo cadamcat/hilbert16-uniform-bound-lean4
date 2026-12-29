@@ -1,30 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledCloseChildren
 import Hilbert16.CleanRoom.Calculus.ScheduledListReservations
 import Hilbert16.CleanRoom.Calculus.ScheduledRequestTransfer
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolGuard
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroReserve
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 /-! # The prepared requests of the old list at the implicit step
 
 At every held join preserve both the earlier coverage and the
@@ -34,7 +12,6 @@ of the estimates, the finite reservations and the preceding items.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,141–158,280–304,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -64,13 +41,6 @@ theorem KeptItems.PreservesEntry.closedDemand {T : Type} {Y : Fin v → PacketCo
     ⟨(closed e he).main, (closed e he).background⟩ (held e he) (prefixes e he)
   exact preserve.oldDemand joins before (fun e he => (pay e he).1) (fun e he => (pay e he).2) holds x
 
-theorem solvedOldRequest_entry
-    (M : ∀ e, MemberSetting X e) (equations : Fin q → Fin v) (ctx : Fin v)
-    (producer : SymbolPreparationKeeps (contextSymbols S)) :
-    let family := KeptItems.ofMembers fun e => (M e).entryKept equations ctx
-    family.PreservesEntry k b :=
-  KeptItems.preservesEntry_of_members M equations ctx producer.entry
-
 theorem RootSolvedAnswerPlanFor.heldRequest {OldAnswer : Type}
     {oldWorking : OldAnswer → ListRequest m (n + q) k v (Fin.append b u)}
     {oldOn : OldAnswer → Set (Fin v) → Prop} {central : Bool} {near : Set (ComplexSpace n)}
@@ -95,9 +65,5 @@ theorem RootSolvedAnswerPlanFor.heldRequest {OldAnswer : Type}
   | transition he mem => exact .transition (active he) mem
   | label he mem => exact .label (active he) mem
   | use he mem => exact .use (active he) mem
-
-#print axioms RootSolvedAnswerPlanFor.heldRequest
-#print axioms KeptItems.PreservesEntry.closedDemand
-#print axioms solvedOldRequest_entry
 
 end Hilbert16.CleanRoom.Series

@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.NativeRetainedResponseStates
 import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketPlanTrace
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
 /-! # Source metadata of a selected chart packet
 
 The packet remains an explicit operand when its original shrink and
@@ -27,7 +9,6 @@ complete restricted source are retained through a finite cohort.
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.OneRateLayers.ChartDispersal
 open Set Hilbert16.Blueprint Hilbert16.RawPackets Hilbert16.OneRateLayers.PathSupply

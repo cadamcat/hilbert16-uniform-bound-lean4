@@ -4,7 +4,6 @@ import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InnerBarrierAngle
 /-! # Phase and height on the inward half of a good collar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -87,7 +86,5 @@ theorem initialGoodCollar_height_phase
     _ = (Real.pi / 2 - θ g) + (θ g - θ v) := by ring
     _ ≤ 1 / L + 1 / L := add_le_add goodDeficit spanBound
     _ = 2 / L := by rw [← add_div]; norm_num
-
-#print axioms initialGoodCollar_height_phase
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

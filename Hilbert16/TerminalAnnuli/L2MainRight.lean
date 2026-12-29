@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.L2Cancelled
-import Hilbert16.TerminalAnnuli.L2SpecData
 import Hilbert16.TerminalAnnuli.L2TrimDecay
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
+import Hilbert16.TerminalAnnuli.L2Cancelled
 /-!
 # Main-kernel cancelled amplitudes via decay and displacement
 
@@ -70,7 +64,5 @@ theorem l2_main_right_le (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
       B₀ * Real.exp (-(m / 4) * Δ) * Real.exp (βmax * Z) :=
     mul_le_mul_of_nonneg_left hexp_le hnn
   linarith [hle, hfin]
-
-#print axioms l2_main_right_le
 
 end Hilbert16.TerminalAnnuli

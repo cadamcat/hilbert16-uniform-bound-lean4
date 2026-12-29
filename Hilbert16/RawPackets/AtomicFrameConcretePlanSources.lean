@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
 import Hilbert16.RawPackets.AtomicFrameParts
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
+import Hilbert16.RawPackets.AtomicFrameCohort
 /-! # Concrete original packets of an atomic chart cohort
 
 The original call, library selector, dispersal and restricted packet remain
@@ -24,7 +10,6 @@ attached to the same cohort. Real fields retain the whole packet data.
 Source: `04-calculus.tex:90–158`; `11-counting.tex:838–871`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.OneRateLayers Hilbert16.RawPacketCovers

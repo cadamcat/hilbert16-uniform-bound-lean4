@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveDerivTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveInsideDomain
 import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Points read on a terminal isolation, placed by the narrowing
 
 A point of a band of the narrowing of a terminal isolation strictly below the good contour minus collar of that band of
@@ -30,7 +10,6 @@ member's fringe of the band before, read in that band, it comes from a quarter o
 point of the band (`CoreConfiguration.supplyClauses_of_placed`).
 Source: `03-separation.tex:44–50,78–86,106–112,244–251,270–294,1118–1147`; `04-calculus.tex:356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -139,8 +118,5 @@ theorem CoreConfiguration.supplyClauses_of_placed (c : CoreConfiguration D conti
   · rw [evaluation_jet_eq_germJet _ domainO, (c.O.evaluation i₀).raw_lift]
   · unfold BandDetermination.scale
     rw [sameLog j z inputZ usable.1 roomX l]
-
-#print axioms terminal_place_of_below
-#print axioms CoreConfiguration.supplyClauses_of_placed
 
 end Hilbert16.CleanRoom

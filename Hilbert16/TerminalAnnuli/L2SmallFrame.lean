@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalAnnuli.L2CellBuild
-import Hilbert16.TerminalAnnuli.L2Rates
 /-!
 # The bounded-slope tolerance from the analytic frame
 
@@ -172,7 +165,5 @@ theorem l2_small_of_frame (F : TerminalAnalyticFrame) {cs Cs : ℝ} (hcs : 0 < c
       positivity
     have := mul_le_mul hq1 hK hk (le_trans hq0 hq1)
     linarith
-
-#print axioms l2_small_of_frame
 
 end Hilbert16.TerminalAnnuli

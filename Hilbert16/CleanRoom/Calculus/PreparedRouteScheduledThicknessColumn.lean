@@ -1,41 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleInstances
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveTangent
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleValues
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthRatio
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.PrefixSupport
 /-! # The extra column on a first-order thickness graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -99,7 +68,5 @@ theorem derivative_bound (formation : ScheduledPreparedFormationOn source) (old 
   rw [le_div_iff₀ wp, mul_comm, ← abs_of_pos wp, ← abs_mul, h, abs_neg, abs_mul]
   exact mul_le_of_le_one_right (abs_nonneg _) cost
 
-
-#print axioms derivative_bound
 
 end Hilbert16.CleanRoom.Route.ScheduledThicknessOpening

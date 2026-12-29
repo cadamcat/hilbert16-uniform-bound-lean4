@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialDependentVerticalJets
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets of a gap between dependent logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -76,7 +70,5 @@ theorem initialDependent_pair_vertical_jets_exists {m k : ℕ} {F : FlagSignatur
     (estimate P u βReal realEquation gapFloor logs gaps rates ordered valueBound rateBound openU L
       (fun w => β d w - β e w) smooth ((bgSmooth d).sub (bgSmooth e)) jets realPart
       ((bgJets d).sub openU (bgJets e) (bgSmooth d) (bgSmooth e)))
-
-#print axioms initialDependent_pair_vertical_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

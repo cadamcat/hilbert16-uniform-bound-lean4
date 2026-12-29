@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeWeight
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.Pending.WordPairExchange
 /-! # Removing a transition weight with all its derivatives
 
 Convolution with the weight of the opposite exponent cancels the
@@ -18,7 +6,6 @@ weight of the selected child. This uses all splits of a word at
 once, so the loss in the exponent need not be iterated.
 Source: `04-calculus.tex:291–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -50,7 +37,5 @@ theorem unshiftChildJet (E : PacketEvaluation C T) (t : TransitionRequest m) (a 
   rw [add, add_zero, add, neg_add_cancel, zero, zero] at swap
   simp only [← explicitChildJet_eq E t a _ hit]
   exact swap
-
-#print axioms unshiftChildJet
 
 end Hilbert16.CleanRoom.Route

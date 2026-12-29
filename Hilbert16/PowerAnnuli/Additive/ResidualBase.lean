@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.PowerAnnuli.Additive.AnnularShift
-import Hilbert16.PowerAnnuli.AnnularDiagonal
 /-!
 # The residual form of a large-weight logarithmic annulus
 

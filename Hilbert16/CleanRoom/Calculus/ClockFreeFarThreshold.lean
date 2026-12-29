@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
 /-! # Numerical floors without increasing the anchor-clock allowance
 
 Absolute floors for a coupled domain are enforced through logarithm comparisons.
@@ -17,7 +7,6 @@ that comparison puts the point beyond any absolute floor. The anchor-clock
 comparisons of the original threshold are retained at their original values.
 Source: `02-flags.tex:288–295`; `03-separation.tex:91–112,1335–1394`; `04-calculus.tex:59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,9 +75,5 @@ theorem exists_coupled_threshold_real_floor_clockWithin (base : CoupledFarThresh
   change Real.exp (U + 1) ≤ (A.test i).path.referenceLog (A.test i).path.smallestNode u at h
   rw [smallest_log_of_start_le _ start] at h
   linarith [Real.exp_le_exp.mp h]
-
-#print axioms enlargeCoupledFarThresholdClockFree
-#print axioms ClockValuesAtMost.enlargeClockFree
-#print axioms exists_coupled_threshold_real_floor_clockWithin
 
 end Hilbert16.CleanRoom

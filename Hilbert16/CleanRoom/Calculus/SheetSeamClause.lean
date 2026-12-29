@@ -1,46 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.CoherentBandAtlas
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.SheetClauses
-import Hilbert16.CleanRoom.Calculus.SheetColumns
-import Hilbert16.CleanRoom.Calculus.SheetFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalImplicitAtlas
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.Retest.FormalArray
 /-! # The seams of the graph of the recorded sheets
 
 On an owning fringe the next band has a recorded sheet at the mark of the member, and the two sheets differ, with
@@ -48,7 +9,6 @@ their derivatives, by a doubly exponential error in the own logarithm. On the la
 takes the place of the next sheet.
 Source: `04-calculus.tex:923–925,971–996,1074–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -237,48 +197,6 @@ theorem Family.seamClause_withScale (fam : G.Family A) (fit : G.InBox Q V)
       rw [form, same]
       exact (norm_le_pi_norm (complexVectorJet word (fun y => sheet.graph y - limitRoot k L y) (T.input z)) l).trans bound
 
-/-- The differentiated root seams on the owning fringes: the seventh clause of the comparison contract.
-Source: `04-calculus.tex:923–925,971–996`. -/
-theorem Family.seamClause (fam : G.Family A) (fit : G.InBox Q V)
-    (sheets : FamilySheets G.branch W.chart G.room G.wide G.centre G.old G.tag V A weight G.sidePower N broad M ρ broadRadius C p)
-    (words : ∀ word ∈ Q.derivatives, word.length ≤ M)
-    (limit : ∀ t ∈ Q.ordinary.larger, t ∈ L.complexDomain ∧
-      L.complexInput t ∈ ball (Blueprint.complexify (Fin.append b u)) ρ) :
-    ∃ far : RateThreshold m, CommonFar A far ∧ ∀ i sign (j : Fin m) z,
-      z ∈ ((A.test i).geometry.room sign j).fringe → ChartTarget S.context.freeDomain A far i z →
-      (∀ h : j.val + 1 < m,
-        Nonempty (VectorRepresentativeAt (G.graph.atDepth sign (⟨j.val + 1, h⟩ : Fin m).castSucc)
-          (pathMark G.old S.context.firstBand (A.test i).path.freeLog sign ⟨j.val + 1, h⟩) ((A.test i).input z))) ∧
-      ∀ word ∈ Q.derivatives,
-        ∀ (rep : VectorRepresentativeAt (G.graph.atDepth sign j.castSucc)
-          (pathMark G.old S.context.firstBand (A.test i).path.freeLog sign j) ((A.test i).input z)) (l : Fin q),
-        ∃ (t : Tag) (logarithm : RepresentativeAt (S.context.logarithm sign j j) t
-            (ordinaryGraphInput ((A.test i).input z) rep.value)),
-          S.context.primitiveLift t =
-            G.graph.primitiveLift (pathMark G.old S.context.firstBand (A.test i).path.freeLog sign j) ∧
-          (j = S.context.firstBand →
-            t = G.graph.erase (pathMark G.old S.context.firstBand (A.test i).path.freeLog sign j)) ∧
-          let error := C * Real.exp (-p * (Complex.exp logarithm.value).re)
-          (∀ (h : j.val + 1 < m)
-              (rep' : VectorRepresentativeAt (G.graph.atDepth sign (⟨j.val + 1, h⟩ : Fin m).castSucc)
-                (pathMark G.old S.context.firstBand (A.test i).path.freeLog sign ⟨j.val + 1, h⟩) ((A.test i).input z)),
-            ‖complexIndependentJet word (fun y => sheetCoordinate rep l y - sheetCoordinate rep' l y)
-                ((A.test i).input z)‖ ≤ error) ∧
-          (j.val + 1 = m →
-            ‖complexIndependentJet word (fun y => sheetCoordinate rep l y - terminalCoordinate G.graph l y)
-                ((A.test i).input z)‖ ≤ error) := by
-  obtain ⟨far, farOk, atPoint⟩ := fam.seamClause_withScale fit sheets words limit
-  refine ⟨far, farOk, fun i sign j z fringe target => ?_⟩
-  obtain ⟨next, bounds⟩ := atPoint i sign j z fringe target
-  refine ⟨next, fun word belongs rep l => ?_⟩
-  obtain ⟨t, logarithm, lift, first, band, terminal, _⟩ := bounds word belongs rep l
-  exact ⟨t, logarithm, lift, first, band, terminal⟩
-
 end SheetGraph
-
-#print axioms recordedGraph_terminal
-#print axioms SheetGraph.terminalClause
-#print axioms SheetGraph.Family.seamClause_withScale
-#print axioms SheetGraph.Family.seamClause
 
 end Hilbert16.CleanRoom

@@ -1,44 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundProjection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundProjection
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitialInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitialProjection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWeights
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebasedGerms
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebasedRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The inserted background germs at the promoted inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -113,8 +79,5 @@ theorem current_row (uncut : E.NoCut) (prior : ScheduledRebasedStart R.extension
     exact (J.passive y (Fin.castLE R.added_count t) (Fin.castLE rows.size t) rfl
       (by change t.val < R.result.n - E.n; omega)).symm
   exact read.trans ((data.2 (J.input y) (J.inside data.1) rfl).trans (congrArg h head))
-
-#print axioms newInputs_anchor
-#print axioms current_row
 
 end Hilbert16.CleanRoom.Route.ScheduledPromotionReplay

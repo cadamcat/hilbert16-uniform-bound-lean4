@@ -1,11 +1,3 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.PolynomialSubstitutionJets
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderComposition
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.WeightedProductJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitBounds
 /-! # Derivatives of recentering changes
@@ -17,7 +9,6 @@ increment is therefore bounded by a Taylor remainder of a fixed depth, the terms
 depth and the actual depth, and the change of the increment.
 Source: `04-calculus.tex:288–306,632–647`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -290,9 +281,5 @@ theorem recentering_jet_le (hV : IsOpen V) (hg : AnalyticOnNhd ℂ g U) {M₀ M 
           polynomial M g (y' x) (δ x)) x‖ :=
         (norm_add_le _ _).trans (add_le_add (norm_sub_le _ _) le_rfl)
     _ ≤ _ := add_le_add (add_le_add hrem htail) hsub
-
-#print axioms polynomial_tail_jet_le
-#print axioms polynomial_jet_le
-#print axioms recentering_jet_le
 
 end Hilbert16.CleanRoom.PositiveAnalytic

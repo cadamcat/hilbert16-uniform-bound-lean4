@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.ExpJetFormLength
 import Hilbert16.ExponentialMonomial.Pending.ExpJetFormShape
 import Hilbert16.ExponentialMonomial.SourceJetForms
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Finite size and requested-word scope of exponential source coefficients -/
 
 noncomputable section

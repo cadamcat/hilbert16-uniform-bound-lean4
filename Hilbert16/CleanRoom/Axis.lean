@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Direction
 /-! # Putting the distinguished ordinary direction in the last slot -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,24 +65,5 @@ theorem affine_diagonal {f : Space n → ℝ} {b : Space n} (hf : AnalyticAt ℝ
     simp [affineOrdinaryMap]
   rw [eq, pull, ContinuousMultilinearMap.compContinuousLinearMap_apply]
   rfl
-
-/-- After an actual affine change of the independent inputs the
-coordinate of the limiting germ has a simple final derivative at
-the chosen preceding order. Source: `05-elimination.tex:710–724`. -/
-theorem regular_direction {f : Space (n + 1) → ℝ} {b : Space (n + 1)}
-    (hf : AnalyticAt ℝ f b) (nonzero : realCoefficientGerm f hf ≠ 0) (zero : f b = 0) :
-    ∃ (L : Space (n + 1) ≃L[ℝ] Space (n + 1)) (j : ℕ),
-      (∀ i ≤ j, ambientJet (List.replicate i (Fin.last n))
-        (f ∘ affineOrdinaryMap b 0 L) 0 = 0) ∧
-      ambientJet (List.replicate (j+1) (Fin.last n)) (f ∘ affineOrdinaryMap b 0 L) 0 ≠ 0 := by
-  obtain ⟨j,v,ne,prev,top⟩ := first_direction hf nonzero zero
-  obtain ⟨L,hL⟩ := last_axis v ne
-  refine ⟨L,j,fun i hi => ?_, ?_⟩
-  · rw [affine_diagonal hf, hL]
-    exact prev i hi _
-  · rw [affine_diagonal hf, hL]
-    exact top
-
-#print axioms regular_direction
 
 end Hilbert16.CleanRoom

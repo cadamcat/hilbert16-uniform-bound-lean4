@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRing
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixStep
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The finite Taylor calculation on a prescribed earlier prefix
 
 Each inverse is the adjugate times the reciprocal of the determinant.
@@ -17,7 +8,6 @@ slices at the current node. All its factors share the earlier
 requirements of the coefficient calculation.
 Source: `04-calculus.tex:1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -86,8 +76,5 @@ theorem PrefixInputs.step (input : PrefixInputs ρ v s H D)
   · have det := det_mem T linear
     exact T.mul_mem (adjugate_mem T linear r l)
       ⟨arrayReciprocal_support _ _ det.1, prefixRing_reciprocal input.leading det.2⟩
-
-#print axioms ArrayRules.step_of_slices
-#print axioms PrefixInputs.step
 
 end Hilbert16.CleanRoom.Series

@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.FastFactors
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.PhysicalCuts
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalModels.BoundedActionBounds
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Uniform tails for the original additive fast profiles
 
 The constants depend on the fixed signed powers and the original amplitude
@@ -13,7 +8,6 @@ bound. They are independent of the total action ratio and any later cut.
 Source: 10-terminal.tex:517–555,973–1029; 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -136,24 +130,5 @@ theorem original_fast_profile_bounds {a : ℕ} {K : ScalarKernel a} {S : Additiv
           (mul_nonneg (Real.rpow_pos_of_pos (div_pos (hq.trans_le hg.1) hQ) _).le
             (Real.exp_pos _).le) C.amplitude_positive.le
       _ = _ := by ring
-
-/-- A divergent old inner clock eventually satisfies the same envelopes
-simultaneously at every action point.
-Source: 10-terminal.tex:517–555,973–1029; 11-counting.tex:734–767. -/
-theorem eventual_fast_profile_bounds {a : ℕ} {K : ScalarKernel a} {S : AdditiveBSpec}
-    (C : AdditiveBCertificate K S) (x : ℕ → Space a)
-    (hx : ∀ n, x n ∈ K.domain)
-    (hq : Tendsto (fun n => (C.layout (x n)).1) atTop atTop) :
-    ∃ A : ℝ, 0 < A ∧ ∀ᶠ n in atTop,
-      ∀ u ∈ Icc (0 : ℝ) (additiveBActionLength C (x n)),
-        let (q, Q, δ, _, e, d, _, _) := C.layout (x n)
-        let v := additiveBActionPoint C (x n) u
-        ‖additiveLeftProfiles S.left S.leftPower q δ v e‖ ≤ A * Real.exp (-u / 2) ∧
-        ‖additiveRightProfiles S.right S.rightPower q Q δ v d‖ ≤
-          A * Real.exp (-(additiveBActionLength C (x n) - u) / 2) := by
-  obtain ⟨q₀, A, hA, hb⟩ := original_fast_profile_bounds C
-  refine ⟨A, hA, ?_⟩
-  filter_upwards [hq.eventually_gt_atTop q₀] with n hn
-  exact hb _ (hx n) hn
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

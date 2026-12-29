@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.PackageProofs.FiniteChildIsolation.Coupling.ContourInputs
 import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.ExponentialDifference
 /-!
 # Multiplication of a retained join error by one later exponential

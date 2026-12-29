@@ -1,39 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedCore
 import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ParentAndChildrenJets
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RemainderExpansionJets
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalDeepRaisedBridge
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalDeepTermExpansion
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalFactorBounds
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalSourceTerm
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # Uniform differentiated remainders of terminal transitions -/
 
 noncomputable section
@@ -163,7 +129,5 @@ theorem displayedTerminalTransition_error_uniform
       _ _ τ hτ M le_rfl]
   rw [hfun]
   exact hbound idx word hwR z hz hb hr S hS hxS word (List.Sublist.refl word)
-
-#print axioms displayedTerminalTransition_error_uniform
 
 end Hilbert16.ExponentialMonomial

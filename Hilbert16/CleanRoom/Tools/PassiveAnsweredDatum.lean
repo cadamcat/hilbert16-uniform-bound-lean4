@@ -1,40 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RetestHistories
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredContinuation
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
 import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatumLaw
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredRebase
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Identity transitions on a datum built from answers
 
 An identity valid for every evaluation at an answered request holds at the
@@ -42,7 +6,6 @@ datum's selected histories and planned replies. The histories store their
 answer, and the planned replies use an answer in a smaller ordinary room.
 Source: `04-calculus.tex:46–77,1109–1113,1133–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -115,8 +78,5 @@ theorem ListAnswers.matchedRooms_of_unused (S : ListAnswers V L G) (frame : Fram
   refine U.retestSelection node ?_ B B prepare _ coherence
   intro answer T E
   exact unused answer.1.1 answer.2.1 answer.1.2 answer.2.2.2 E
-
-#print axioms AnsweredSetup.retestSelection
-#print axioms ListAnswers.matchedRooms_of_unused
 
 end Hilbert16.CleanRoom.JointGrowth

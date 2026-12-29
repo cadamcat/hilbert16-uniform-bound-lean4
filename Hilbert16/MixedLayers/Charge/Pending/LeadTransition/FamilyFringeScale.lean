@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FringeScaleBounds
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.VerticalGain
 /-! # A common lower threshold for real fringe scales -/

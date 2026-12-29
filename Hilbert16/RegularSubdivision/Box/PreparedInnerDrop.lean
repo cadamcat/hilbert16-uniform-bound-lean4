@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Box.EmptyInnerBoxes
-import Hilbert16.RegularSubdivision.Box.PreparedInnerSlopeBoxes
-import Hilbert16.RegularSubdivision.Box.PreparedRetentionExclusion
-import Hilbert16.RegularSubdivision.Box.PreparedSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedSlopeSubdivision
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.SlopeRegimeSubdivision
 /-! # Actual lower-order inner subdivisions under an inherited absolute bound -/
 
 noncomputable section
@@ -91,7 +72,5 @@ theorem exists_preparedInnerDrop_reg (C : RegularCriticalBranch P B n θ) (hn : 
   exact ⟨G, hrG.trans hr, horder⟩
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_preparedInnerDrop_reg
 
 end Hilbert16.ScalarSubdivision

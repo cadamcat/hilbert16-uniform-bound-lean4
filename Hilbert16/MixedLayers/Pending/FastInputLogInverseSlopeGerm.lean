@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastInputNorm
 import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastRoomGap
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.FastInputInverseSlopeGerm
 import Hilbert16.MixedLayers.Pending.FastInputLargeSlope
-import Hilbert16.MixedLayers.Pending.SnormCoeff
 import Hilbert16.OneRateLayers.Pending.TsumAnalytic
+import Hilbert16.MixedLayers.Pending.SnormCoeff
 noncomputable section
 
 namespace Hilbert16.MixedLayers

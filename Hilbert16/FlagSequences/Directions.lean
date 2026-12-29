@@ -51,6 +51,4 @@ theorem convergent_or_direction {n : ℕ} (x : ℕ → Fin n → ℝ) :
       tendsto_const_nhds.congr' (hunit.mono fun _ h => h.symm)
     exact ⟨v, φ, hφ, tendsto_nhds_unique hv.norm hunitlim, hnormφ, hv⟩
 
-#print axioms convergent_or_direction
-
 end Hilbert16.FlagSequences

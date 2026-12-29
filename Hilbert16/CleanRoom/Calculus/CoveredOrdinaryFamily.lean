@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LoweredFamily
 /-! # Ordinary tests on covered angular rooms
 Source: 04-calculus.tex:40–77,745–786.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,7 +86,5 @@ theorem exists_familyWithCoveredOrdinary (A B : ControlledPacketTests F b R ι)
       refine ⟨K, positive, fun i sign band j u v hz => ?_⟩
       obtain ⟨_, sign', j', old⟩ := inside i sign band _ hz
       exact taylor i sign' j' j u v old }, rfl, fun _ => rfl⟩
-
-#print axioms exists_familyWithCoveredOrdinary
 
 end Hilbert16.CleanRoom

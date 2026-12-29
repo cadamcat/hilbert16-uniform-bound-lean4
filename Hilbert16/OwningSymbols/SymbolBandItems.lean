@@ -1,22 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
-import Hilbert16.IndependentDerivatives.SourceControls.LeafTailItems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebraItems
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
 /-! # The series of a symbol band read only items
 
 The rate increments, the descending scales, the affine pair and the final product of a symbol band are built by the series
@@ -24,7 +8,6 @@ algebra from the later scales, the background series and the derivative series. 
 only the data before the ceiling, when the later scales and the later symbols at the slot do.
 Source: `04-calculus.tex:141–158,245–313,314–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -257,8 +240,5 @@ theorem symbolDescent_readsBeforeCeiling (later : LaterScaleSeries C D i hi)
     (TailSeries.geom_readsBeforeCeiling (hx := by assumption) (control := by assumption) h.2))
 
 end SectC
-
-#print axioms symbolDescent_readsItems
-#print axioms symbolDescent_readsBeforeCeiling
 
 end Hilbert16.OwningSymbols

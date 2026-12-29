@@ -1,37 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartBarrier
 import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.HolomorphicDetermination
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.RealPathInput
-import Hilbert16.CleanRoom.Calculus.RealRays
-import Hilbert16.CleanRoom.Calculus.RecedingFarFamily
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.SquareRealReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
 /-! # The side condition at real points
 
 At the real points over a far region the logarithms of a served chart are real, and the first one is much larger
 than the others. So these points lie inside every side contour of the chart.
 Source: `02-flags.tex:33–71,305–336`; `03-separation.tex:36–54,114–147,276–284`; `04-calculus.tex:46–77,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -220,8 +197,5 @@ theorem ChartFrameServed.farSide (served : ChartFrameServed D) (slow : SlowBackg
     have h₁ := gaps j l lt
     have h₂ := abs_le.mp (nearLog l)
     linarith [own.1, h₂.2]
-
-#print axioms logBarrier_real_positive
-#print axioms ChartFrameServed.farSide
 
 end Hilbert16.CleanRoom

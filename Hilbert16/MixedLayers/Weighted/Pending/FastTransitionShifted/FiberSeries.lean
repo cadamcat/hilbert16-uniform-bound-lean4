@@ -1,7 +1,6 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # A polynomial in the last variable with series coefficients as a series in all variables
 -/

@@ -1,53 +1,15 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.RefinementBase
 import Hilbert16.CleanRoom.Tools.PassivePrimitiveReplay
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Convolution
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.Pending.ChartDispersalPrimitiveIdentificationTrace
+import Hilbert16.MixedLayers.Convolution
+import Hilbert16.MixedLayers.Weighted.ColumnSweeps
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.IdentifiedReplay
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplayOfOrigin
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReadyRecipeNatives
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayIdentification
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplayOfOrigin
 /-! # The finite-plan replays of a concrete dispersal
 
 Each origin selects the native construction used at the projected
@@ -55,7 +17,6 @@ arguments. Identification retains the same array and finite estimates,
 including the good windows of a weighted construction.
 Source: `04-calculus.tex:95–127,1107–1137`, `10-terminal.tex:1031–1043`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -102,8 +63,5 @@ theorem nativeDispersalReplay_of_origin {K : ScalarKernel a} {model : PrimitiveC
   | @charge _ _ _ G _ word A X fit => exact NativeDispersalReplay.mixedCharge G mixedClusterCalculus fit X.order_eq
   | additive additive X A word => exact NativeDispersalReplay.additive additive X
   | primitiveIdentification _ _ A₁ word₁ agreement prior => exact NativeDispersalReplay.identified prior A₁ word₁ agreement
-
-#print axioms NativeDispersalReplay.identified
-#print axioms nativeDispersalReplay_of_origin
 
 end Hilbert16.CleanRoom.Refinement

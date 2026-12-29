@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAggregate
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAnalytic
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterCoefficientBound
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterCoefficientBound
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAggregate
 /-! # Coefficient majorants on the actual comparable numbering -/
 
 noncomputable section
@@ -40,17 +27,6 @@ theorem baseCoefficientBound_numbering {S : MixedSpec} (c₀ ν : ℝ) (A : ℕ)
   have hi : ∃ j, mixedComparableNumbering S c₀ j = mixedComparableNumbering S c₀ i := ⟨i,rfl⟩
   simp only [baseCoefficientBound, dif_pos hi]
   rw [numbering_injective c₀ hi.choose_spec]
-
-theorem baseCoefficientBound_nonneg {S : MixedSpec} (c₀ ν : ℝ) (A : ℕ) (D ρ V : ℝ)
-    (hD : 0 ≤ D) (hρ : 0 < ρ) (hV : 0 ≤ V) (n : ℕ) :
-    0 ≤ baseCoefficientBound (S := S) c₀ ν A D ρ V n := by
-  classical
-  unfold baseCoefficientBound
-  split_ifs with h
-  · cases h.choose with
-    | none => exact hV
-    | some i => rcases i with ⟨t,a,q⟩; dsimp [indexCoefficientBound]; split_ifs <;> positivity
-  · exact le_refl _
 
 theorem base_coefficient_slope {S : MixedSpec} (c₀ : ℝ) (n : ℕ) :
     ((mixedComparableComplexRecipe S c₀).monomial n).slope = 0 := by

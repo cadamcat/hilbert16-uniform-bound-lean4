@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.TerminalModels.ComplexActionProfiles
 /-!
 # Residual layer field: `lyValue_bounded`
 -/

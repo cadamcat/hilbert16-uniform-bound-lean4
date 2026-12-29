@@ -1,17 +1,6 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.ProxyPhaseStrip
-import Hilbert16.Separation.SourceEscape
 import Hilbert16.Separation.TargetComparisons
+import Hilbert16.Separation.ProxyPhaseStrip
 /-!
 Upper bounds for the positive proxy barrier `x = Re L_p`. Inside the phase
 strip the inward fractional-power term has real part at least
@@ -213,6 +202,3 @@ theorem proxy_barrier_le_pos_part (B : CoupledProxyFamily G) {i : ι} {z : ℂ}
   linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.re_exp_div_exp_mul_log_ge
-#print axioms Hilbert16.Separation.proxy_barrier_le_pos_part

@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.CellTopology
-import Hilbert16.Preparation.Statements
 /-!
 # Empty interior of frontiers of finite locally closed unions
 

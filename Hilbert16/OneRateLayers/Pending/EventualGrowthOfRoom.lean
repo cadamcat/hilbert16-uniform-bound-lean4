@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChartResponse
 /-!
 # Eventual raw growth from raw growth on whole rooms
@@ -127,5 +123,3 @@ theorem eventualGrowth_of_roomGrowth {Tag : Type} {C : PacketCore Tag F n b} {R 
           (by show j.val - 1 + 1 = j.val; omega) hcollar hdom) admitted hr
 
 end Hilbert16.OneRateLayers
-
-#print axioms Hilbert16.OneRateLayers.eventualGrowth_of_roomGrowth

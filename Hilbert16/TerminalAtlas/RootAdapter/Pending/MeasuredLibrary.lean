@@ -1,21 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MemberFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptMember
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptOperations
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
+import Hilbert16.CleanRoom.Calculus.ScheduledSweptMember
 /-! # The common measured library on a native chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -47,8 +38,5 @@ theorem MeasuredLibrary.select {L : PacketCore Tag F n b} {T : Fin v → FrameAt
   refine ⟨V.toMember (T i) (h.finite.inside i), near, order, ?_⟩
   rw [← same]
   exact h.singleton i covers regime
-
-#print axioms MeasuredLibrary.listed
-#print axioms MeasuredLibrary.select
 
 end Hilbert16.CleanRoom.Refinement

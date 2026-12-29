@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideProfile
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideThreshold
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideRooms
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideWidthPayments
-import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
 /-! # The prescribed side profiles after one common delay -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -83,7 +75,5 @@ theorem loweredSides_after_common_delay (A : ControlledPacketTests F b R ℕ)
   refine ⟨by linarith [Real.exp_pos 6], actual.trans ?_⟩
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith [Real.exp_pos 6]) (le_max_left _ _))
     (G.epsilon_positive j).le
-
-#print axioms loweredSides_after_common_delay
 
 end Hilbert16.CleanRoom.JointGrowth

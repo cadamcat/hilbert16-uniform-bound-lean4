@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.LeadingDifference
 import Hilbert16.FlagPaths.RealAffine
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
 /-!
 # Real control at dependent nodes
 

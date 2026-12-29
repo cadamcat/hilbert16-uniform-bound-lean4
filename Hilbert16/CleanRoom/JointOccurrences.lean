@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
 /-! # The tables of a single finite calculation
 
 Each primitive occurrence has one coefficient table and carries its
@@ -25,7 +15,6 @@ primitive occurrence is the carried one and no later choice.
 Source: `04-calculus.tex:93–109,245–313,1107–1144`,
 `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -89,23 +78,6 @@ theorem full_realizes {L : PrimitiveTable model} {E : FlagChartExtension C} {V :
 
 end PrimitiveOccurrence
 
-/-- A realization by a table is carried by an occurrence of that table. -/
-theorem _root_.Hilbert16.CleanRoom.PrimitiveTable.Realized.carried {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {L : PrimitiveTable model} {input : PrimitiveFlagMap model C}
-    {word : List (Fin a)} {Q : PacketCore Tag F n b} (h : L.Realized input word Q) :
-    ∃ o : PrimitiveOccurrence model input word, o.table = L ∧ o.Realizes Q := by
-  obtain ⟨valid, array, E, V, U, O, W, inside, tails, same, uniform⟩ := h
-  exact ⟨⟨L, E, V, U, O, W, inside⟩, rfl, valid, array, tails, same, uniform⟩
-
-/-- A representation by a table is carried by an occurrence of that table, which realizes the operand once its chart
-packet has full forward data. -/
-theorem _root_.Hilbert16.CleanRoom.PrimitiveTable.Represents.carried {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {L : PrimitiveTable model} {input : PrimitiveFlagMap model C}
-    {word : List (Fin a)} {Q : PacketCore Tag F n b} (h : L.Represents input word Q) :
-    ∃ o : PrimitiveOccurrence model input word, o.table = L ∧ (FullForwardData o.packet.data → o.Realizes Q) := by
-  obtain ⟨valid, array, E, V, U, O, W, inside, tails, same⟩ := h
-  exact ⟨⟨L, E, V, U, O, W, inside⟩, rfl, fun uniform => ⟨valid, array, tails, same, uniform⟩⟩
-
 /-- Only the operands of the given syntax are recorded; a primitive occurrence carries its realization. -/
 def Occurrences (Tag : Type) : RootExpression C → Type 1
   | .primitive model input word => PrimitiveOccurrence model input word
@@ -136,11 +108,5 @@ theorem RealizesAt.built {f : RootExpression C} {w : Occurrences Tag f}
   | polynomial p fs ih =>
     exact ⟨w.1,h.1,fun i => ⟨ih i (h.2 i).1,(h.2 i).2⟩⟩
   | _ => exact h
-
-#print axioms PrimitiveOccurrence.Realizes.realized
-#print axioms PrimitiveOccurrence.full_realizes
-#print axioms PrimitiveTable.Realized.carried
-#print axioms PrimitiveTable.Represents.carried
-#print axioms RealizesAt.built
 
 end Hilbert16.CleanRoom.Joint

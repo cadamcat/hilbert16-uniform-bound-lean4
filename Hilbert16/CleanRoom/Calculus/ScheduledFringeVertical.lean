@@ -1,16 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RealAnchors
 /-! # Vertical variation of a retained logarithm
 
 Integrate the vertical real speed on each band, starting at
 height zero or at the preceding good contour.
 Source: `02-flags.tex:355–360,389–404`, `03-separation.tex:959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -64,7 +58,5 @@ theorem verticalReal_increment (later : j ≤ l) (accurate : G.error.value u ≤
     (fun t ht => (verticalReal_deriv (mem t ht) l).hasDerivWithinAt)
     speed (convex_Icc a v) (left_mem_Icc.mpr order) (right_mem_Icc.mpr order)
   simpa only [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr order)] using le
-
-#print axioms verticalReal_increment
 
 end Hilbert16.CleanRoom.Route

@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.CoefficientRationalFields
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 import Hilbert16.ScalarSubdivision.ContactAnalyticField
-import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
+import Hilbert16.ScalarSubdivision.CoefficientRationalFields
 /-! # Bounded coefficient corrections after a contact-clock change -/
 
 noncomputable section
@@ -75,7 +64,5 @@ theorem exists_coefficientContactFields (E : RealComplexStrongUnits U)
   funext z
   rw [hF, contactLeadingFunction, hB]
   rfl
-
-#print axioms exists_coefficientContactFields
 
 end Hilbert16.ScalarSubdivision

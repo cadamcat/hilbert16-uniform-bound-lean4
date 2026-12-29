@@ -1,19 +1,8 @@
 import Hilbert16.AdditiveB.Pending.DerivDoubledBall
 import Hilbert16.AdditiveB.Pending.FastSeriesAnalytic
-import Hilbert16.AdditiveB.Pending.FastSeriesBound
 import Hilbert16.AdditiveB.Pending.ResidualDomainOpen
+import Hilbert16.AdditiveB.Pending.FastSeriesBound
 import Hilbert16.AdditiveB.Pending.ResidualFieldRoom
-import Hilbert16.AdditiveB.ResidualParts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The residual estimates from fixed-side majorants -/
 
 noncomputable section

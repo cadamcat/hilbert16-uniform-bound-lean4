@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.Clearing.DerivativeOrder
-import Hilbert16.Blueprint.Matching.ExpressionRegularity
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.GeneratedJetBounds
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.OrdinaryLimits
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
+import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.OrdinaryLimits
+import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.GeneratedJetBounds
 /-! # Actual generated differential residuals supply the atomic compiler -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalRecords
@@ -116,62 +106,5 @@ theorem generated_expressions_order_le {a n m extra : ℕ} {S : OpenSystem a n m
         (Nat.add_le_add_left (Nat.zero_le _) _)
     · simp only [sourceMargin, Fin.addCases_right]
       exact generated_member_order_le E G _ (List.mem_append_right _ (List.get_mem _ _))
-
-/-- All original coordinate copies, generated derivatives and divisor
-guards supply one polynomial atom graph on the full independent domain.
-Source: 10-terminal.tex:890–945; 11-counting.tex:704–778,838–879. -/
-theorem generated_polynomial_graph_supplier {a n m oldExtra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S oldExtra) :
-    ∃ extra : ℕ, ∃ A : ExpressionGraph (renamedCalls oldExtra E)
-        (generatedExpressions E G) (projCombined ⁻¹' G.domain) extra,
-      A.graph.base = projCombined ⁻¹' G.domain := by
-  exact polynomial_expression_graph_exists _ _ _
-    (G.isOpen_domain.preimage projCombined_continuous)
-    (generated_expressions_regular E G)
-
-/-- The original generated zero sequence supplies every compiled equation,
-strict margin and ordinary limit on one selected polynomial graph.
-Source: 10-terminal.tex:973–1029; 11-counting.tex:704–789,838–871. -/
-theorem generated_selected_atomic_graph_supplier {a n m oldExtra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S oldExtra)
-    (sequence : ℕ → Space (a+n+oldExtra)) (hzero : ∀ q, sequence q ∈ G.zeros) :
-    ∃ extra : ℕ, ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∃ A : ExpressionGraph (renamedCalls oldExtra E) (generatedExpressions E G)
-          (projCombined ⁻¹' G.domain) extra,
-        (∀ q, Fin.append (sequence (σ q)) 0 ∈ A.graph.base) ∧
-        A.OrdinaryLimits (fun q => Fin.append (sequence (σ q)) 0) ∧
-        let atomValues := fun q j => (A.atom j).eval
-          (Fin.append (Fin.append (sequence (σ q)) 0)
-            (A.graph.branch (Fin.append (sequence (σ q)) 0)))
-        (∀ q i, (A.value (Fin.castAdd (S.marginCount + G.margins.length) i)).eval
-          (atomValues q) = 0) ∧
-        ∀ q i, 0 < (A.value (Fin.natAdd (m + G.equations.length) i)).eval (atomValues q) := by
-  obtain ⟨extra,A,base⟩ := generated_polynomial_graph_supplier E G
-  have admitted (q : ℕ) : Fin.append (sequence q) 0 ∈ A.graph.base := by
-    rw [base]
-    change projCombined (Fin.append (sequence q) 0) ∈ G.domain
-    rw [projAppendCombined]
-    exact (hzero q).1
-  obtain ⟨σ,hσ,B,branch,subset,selected,limits⟩ :=
-    ordinary_atom_limits_exists A (fun q => Fin.append (sequence q) 0) admitted
-  refine ⟨extra,σ,hσ,B,selected,limits,?_,?_⟩
-  · intro q i
-    rw [B.value_identity _ (selected q)]
-    simp only [generatedExpressions, Fin.addCases_left]
-    have hx := B.base_subset (selected q)
-    have identity := (compileGenerated_forward E G (sourceEquation G i)
-      (Fin.append (sequence (σ q)) 0) hx
-      (source_equation_regular G _ hx i)).1
-    rw [projAppendCombined] at identity
-    exact identity.trans (((source_equations_zero_iff G _).mpr (hzero (σ q))).2 i)
-  · intro q i
-    rw [B.value_identity _ (selected q)]
-    simp only [generatedExpressions, Fin.addCases_right]
-    have hx := B.base_subset (selected q)
-    have identity := (compileGenerated_forward E G (sourceMargin G i)
-      (Fin.append (sequence (σ q)) 0) hx
-      (source_margin_regular_positive G _ hx i).1).1
-    rw [identity]
-    exact (source_margin_regular_positive G _ hx i).2
 
 end Hilbert16.RawPackets.TerminalAtomicAssembly

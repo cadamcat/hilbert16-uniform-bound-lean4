@@ -1,34 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LGAvoid
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MxB1
 import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.MxBOp
-import Hilbert16.TerminalAnnuli.ShortAvoid
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Straightened short letters: margins, completeness and block invariance
 
@@ -239,8 +210,5 @@ theorem mbExt_inv (hN : 0 < Nst) (v : Space 3) (w w' : Space (0 + 1))
   rw [← lg_eval_s2_irrel L0 i j _ 3 0 _ (mbM_avoid_S2 L0 hu i j N Z D R hR B Nst hN ι)
     xp e bi bj lg v w w']
   exact hz ι
-
-#print axioms mbExt_complete
-#print axioms mbψE_inv
 
 end Hilbert16.TerminalAnnuli

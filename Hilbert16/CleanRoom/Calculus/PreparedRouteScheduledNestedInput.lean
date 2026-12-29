@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedPosition
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedMark
 /-! # Projecting a given earlier occurrence through an intermediate equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -61,8 +50,5 @@ theorem scheduled_nested_input (p : ScheduledPreparedPosition source (D.n+D.k))
   subst r
   exact ⟨q.input, q.index, q.strict, member, fun x => scheduled_same_project pass same _, rfl⟩
 
-
-#print axioms scheduled_same_project
-#print axioms scheduled_nested_input
 
 end Hilbert16.CleanRoom.Route

@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ProfileNormalization
+import Hilbert16.Blueprint.Subdivision.ScalarForms
 /-! # Scalar factors independent of the spare state coordinate -/
 
 noncomputable section
@@ -95,10 +92,5 @@ theorem stateIndependentFactor_normalized {a n r : ℕ}
       simp only [complexify, Fin.append_left, Fin.append_right, Pi.zero_apply, Complex.ofReal_zero]
   rw [hG, heq, normalizedProfileValue_zero]
   rfl
-
-#print axioms stateIndependentField
-#print axioms stateIndependentFactor
-#print axioms stateIndependentFactor_value
-#print axioms stateIndependentFactor_normalized
 
 end Hilbert16.ScalarSubdivision

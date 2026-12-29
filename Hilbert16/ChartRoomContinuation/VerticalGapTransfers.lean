@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartVerticalNode
 import Hilbert16.ChartRoomContinuation.FreeAdjacentVertical
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
 /-! # Transfers of vertical bounds to logarithmic gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -113,8 +97,5 @@ theorem interpolatedPath_verticalGap_add {N : ℕ} {i l a : Fin m} (hil : i < l)
       add_le_add (plog_budget_le hleft fbound Knonneg (le_max_left _ _))
         (plog_budget_le hright gbound Lnonneg (le_max_right _ _))
     _ = _ := by ring
-
-#print axioms interpolatedPath_verticalGap_of_comparable
-#print axioms interpolatedPath_verticalGap_add
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

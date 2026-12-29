@@ -1,22 +1,12 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.FormalChildren
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-! # Prefixes of exponents and parts of arrays
 
 An exponent is cut at a depth by setting its later coordinates to zero. The cut is additive and monotone. An array has
 a depth when its exponents are cut there. Products are read at one exponent when their factors meet it once.
 Source: `04-calculus.tex:101–158,245–277`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -335,8 +325,5 @@ theorem headSlice_apply (j : Fin m) (a : ℝ) (X : CoefficientArray m A) (ν : F
   · rw [ite_eq_right h, ite_eq_right fun h' => h (same.mp h')]
 
 end Arrays
-
-#print axioms cut_monotone
-#print axioms headSlice_apply
 
 end Hilbert16.CleanRoom.Series

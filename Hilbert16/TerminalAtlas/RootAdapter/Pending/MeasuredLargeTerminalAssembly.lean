@@ -1,66 +1,15 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
+import Hilbert16.OrdinaryPacketPackages.Restriction.Core
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RootRoom
+import Hilbert16.Blueprint.Matching.FreeRecovery
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.CleanRoom.Calculus.InitialChartTraceList
-import Hilbert16.CleanRoom.Calculus.StartCertificate
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.LocalElimination.Source.TerminalScalarParent
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.FieldPropertyTransport
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.RootAdapter.JointInput
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.FixedFrameOccurrenceMetadata
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.IndexedNativeSquare
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredOriginalList
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredPreparedStart
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredTerminalAssembly
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativePreparedStart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeTerminalRoute
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedFrameSquare
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredOriginalList
 /-! # The measured initial record on the common chart of all terminal calls -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas.RootAdapter
@@ -150,15 +99,12 @@ theorem Candidate.hasMeasuredNativeStart
     obtain rfl := eq_of_heq normal
     exact measuredStart_bounded small _ D s strict anchors positive laws contextForward
 
-#print axioms LargeFrame.hasMeasuredNativeStart
-#print axioms Candidate.hasMeasuredNativeStart
-
 end Hilbert16.TerminalAtlas.RootAdapter
 
 namespace Hilbert16.CleanRoom.Route
 
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.OneRateLayers
-open Hilbert16.CleanRoom.Refinement Hilbert16.CleanRoom.InductionCases Hilbert16.CleanRoom.StackCases
+open Hilbert16.CleanRoom.Refinement
 open Hilbert16.LocalElimination Hilbert16.TerminalModels.TerminalRecipe
 
 variable {a n m extra : ℕ} {Sys : OpenSystem a n m} {G : OpenSystem.Generated Sys extra}
@@ -188,7 +134,5 @@ theorem terminalRecipe_hasMeasuredNativeStart
       Hilbert16.RawPackets.realPacketField_property_of_metadata (@HasDatum)
         D.scaleCount D.freeCount D.ordinaryCount D.signature D.point D.tag D.scalar uniform⟩
   exact candidate.hasMeasuredNativeStart room D s strict anchors D.system.scalar_positive laws forward
-
-#print axioms terminalRecipe_hasMeasuredNativeStart
 
 end Hilbert16.CleanRoom.Route

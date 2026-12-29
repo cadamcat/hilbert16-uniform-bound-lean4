@@ -1,33 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RootRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.HolomorphicRealRoot
-import Hilbert16.CleanRoom.Calculus.HolomorphicRootRegular
 import Hilbert16.CleanRoom.Calculus.OldTubeEquation
-import Hilbert16.TerminalModels.RealFactorCharts
+import Hilbert16.CleanRoom.Calculus.HolomorphicRootRegular
 /-! # The two first-band roots through the actual real chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -149,7 +125,5 @@ theorem regularFirstBandRealRootGerm (sign : Bool) {y : Space (n + k)} (source :
     exact r.contains
   exact (continuousInput.eventually ((f.domain_open r.representative).mem_nhds center)).mono
     fun _ hz => ⟨⟨r.representative, hz, r.same_lift⟩⟩
-
-#print axioms regularFirstBandRealRootGerm
 
 end Hilbert16.CleanRoom

@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.RemainderJets
 import Hilbert16.ExponentialMonomial.SourceJetForms
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Exact differentiated source rule for products -/
 
 noncomputable section

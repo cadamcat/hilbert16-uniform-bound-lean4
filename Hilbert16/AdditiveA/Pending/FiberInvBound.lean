@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.FormalTransform
 import Hilbert16.AdditiveA.Pending.FiberInvIdentity
 import Hilbert16.AdditiveA.Pending.SchwarzOrder

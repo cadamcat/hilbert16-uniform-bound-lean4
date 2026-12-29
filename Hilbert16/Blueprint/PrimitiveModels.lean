@@ -1,8 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 /-!
 # Independent scalar passage models
 
@@ -447,4 +445,3 @@ inductive PrimitiveCertificate {a : ℕ} (K : ScalarKernel a) : Type
   | mixed (S : MixedSpec) (certificate : MixedCertificate K S)
 
 end Hilbert16.Blueprint
-

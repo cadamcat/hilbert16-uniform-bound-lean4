@@ -1,13 +1,10 @@
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.NormalizedDirectionalComposite
 import Hilbert16.CleanRoom.Tools.NormalizedRegularInverse
-import Hilbert16.CleanRoom.Tools.NormalizedWidthDivision
-import Hilbert16.CleanRoom.Tools.PhysicalCurveDirections
 import Hilbert16.EliminationCharts.SegmentTaylor
+import Hilbert16.CleanRoom.Tools.NormalizedWidthDivision
 /-! # The finite Taylor jet through the regular derivative inverse -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -96,7 +93,5 @@ theorem normalized_regular_taylor {N : ℕ}
     boundedG inverse small
   exact normalized_width_division (fun a => G ∘ g a) w σ p order pos wPos
     (fun a => (GAn a).comp (gAn a)) wAn (fun q => γ q * (top⁻¹)^q) width widthJets scalar
-
-#print axioms normalized_regular_taylor
 
 end Hilbert16.CleanRoom

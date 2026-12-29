@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GoodCollarMargin
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.TerminalReplyClock
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootEvaluation
-import Hilbert16.RootTargets.RootFamily
-import Hilbert16.RootTargets.RootFormula
-import Hilbert16.RootTargets.RootGeometry
-import Hilbert16.RootTargets.RootOverlap
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootWidths
-import Hilbert16.Separation.FirstLeafFamiliesPackage
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.UniformCouplingOfExact
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.ClockValues
+import Hilbert16.Separation.Pending.FirstLeafTargetPlanExists
+import Hilbert16.Separation.Pending.FirstLeafProbeSupplyExists
+import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.Separation.Pending.PacketSuccessorClauses
 /-! # The uniform root coupling on the selected bounds
 
 The first band's domain, widths and collar margins are read directly on
@@ -327,20 +306,6 @@ theorem root_family_coupling_on_bounds_with_seam {D : PacketData C} {R'' : Packe
     inner_proxies := fun hpos => False.elim (Nat.ne_of_gt hpos C.firstBand_zero) }
   exact ⟨G, rfl, rfl, fun _ _ => rfl, Q, rfl⟩
 
-/-- The family-level first-band coupling with coefficients `ell` and its control.
-Source: 03-separation.tex:270–294,1211–1224,1335–1354. -/
-theorem root_family_coupling_on_bounds {D : PacketData C} {R'' : PacketRequest m n k b}
-    {ell : Space m} (S₁ : SelectedHistoryFamily D.availability D.uniform_forward_anchors.rateConstant R'')
-    (B' : DifferentiatedPacketBounds S₁.family S₁.evaluation)
-    (U : Hilbert16.RootTargets.FirstBandUniformData S₁.family S₁.evaluation B')
-    (hweight : 2 + ∑ j : Fin m, |ell j| ≤ R''.minimumSideWeight) :
-    ∃ G : CoupledFamily S₁.family S₁.evaluation C.firstBand ell,
-      G.bounds = B' ∧ G.sourcePrecision = 1 ∧
-      ∃ Q : CoupledQuantitativeControl G, Q.far.threshold = B'.threshold := by
-  obtain ⟨G, bounds, precision, _, control⟩ :=
-    root_family_coupling_on_bounds_with_seam S₁ B' U hweight
-  exact ⟨G, bounds, precision, control⟩
-
 /-- The family-level first-band coupling with coefficients `ell` along an exact controlled family
 at a refinement of the first-band request without joins.
 Source: 03-separation.tex:270–294,1211–1224,1288–1299,1335–1354. -/
@@ -383,7 +348,5 @@ theorem exists_uniform_root_coupling_on_bounds {D : PacketData C} {R R'' : Packe
   obtain ⟨P, source, _, bounds, far⟩ :=
     exists_uniform_root_coupling_on_bounds_with_seam hroot hjoins S₁ exact
   exact ⟨P, source, bounds, far⟩
-
-#print axioms exists_uniform_root_coupling_on_bounds
 
 end Hilbert16.CleanRoom

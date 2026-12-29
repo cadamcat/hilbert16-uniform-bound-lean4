@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
 /-! # Forward threshold readiness on fitted families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -36,7 +32,5 @@ theorem uniformClockFreeThresholds_of_fitted_family
   refine ⟨N, fun q late u past => ?_⟩
   exact (PacketTest.SameInputs.ready_iff (same q) cut u).mpr
     (ready q late u ((sub_le_sub_right (anchor q) _).trans past))
-
-#print axioms uniformClockFreeThresholds_of_fitted_family
 
 end Hilbert16.CleanRoom.JointGrowth

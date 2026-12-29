@@ -1,8 +1,6 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Hilbert16.TerminalModels.EulerSeries
-import Hilbert16.TerminalModels.MultilinearCoordinates
-import Hilbert16.TerminalModels.SeriesMultipliers
 /-! # Actual Euler derivatives of coordinate monomial expansions -/
 
 noncomputable section
@@ -88,17 +86,5 @@ theorem coordinateSeries_hasSum_euler
   have hall := HasSum.zero_add (f := fun m => coordinateEulerSeries p w r m (fun _ => x)) hsucc
   rw [hzero, zero_add] at hall
   exact hall
-
-theorem coordinateSeries_fderiv_euler
-    (p : FormalMultilinearSeries 𝕜 (Fin n → 𝕜) 𝕜)
-    (w : ∀ m : ℕ, (Fin m → Fin n) → 𝕜) (r x : Fin n → 𝕜)
-    (hx : ‖x‖ₑ < (coordinateSeries p w).radius) :
-    fderiv 𝕜 (coordinateSeries p w).sum x (eulerDirection r x) =
-      (coordinateEulerSeries p w r).sum x :=
-  (coordinateSeries_hasSum_euler p w r x hx).tsum_eq.symm
-
-#print axioms coordinateExpansion_euler
-#print axioms coordinateSeries_derivSeries_euler
-#print axioms coordinateSeries_fderiv_euler
 
 end Hilbert16.TerminalModels

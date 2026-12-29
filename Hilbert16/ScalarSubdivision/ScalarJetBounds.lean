@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CauchyJetBounds
+import Hilbert16.ScalarSubdivision.UniformBoxRealJets
+import Hilbert16.ScalarSubdivision.ScalarStateJets
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.RealHolomorphicJets
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarStateJets
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Actual state jet sums and comparison with the box scale -/
 
 noncomputable section
@@ -116,12 +110,5 @@ theorem scalarJetSum_bounds_onDomain (P : ScalarIdentityPiece A) (B : UniformBox
   obtain ⟨x, hx, rfl⟩ := hy
   simpa only [scalarCoordinateTuple_eq_snoc, Fin.init_snoc, Fin.snoc_last] using
     scalarJetSum_bounds P B hx
-
-#print axioms scalarStateJet_eq_boxRealJet
-#print axioms scalarStateJet_abs_eq_norm
-#print axioms scalarJetSum_definable
-#print axioms boxJetSumConstant_positive
-#print axioms scalarJetSum_bounds
-#print axioms scalarJetSum_bounds_onDomain
 
 end Hilbert16.ScalarSubdivision

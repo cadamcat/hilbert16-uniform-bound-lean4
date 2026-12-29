@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.PackageProofs.PathEstimates.Construction.TaylorPoly
 /-! # The Taylor determination of a curve path at its columns
 
 The Taylor determination of a curve path is regular at every real column at which the real background has bounded
 jets, and its antiholomorphic defect is of the size of the height wherever the next jet is bounded.
 Source: `02-flags.tex:338–364`; `04-calculus.tex:46–57,110–127,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,8 +76,5 @@ theorem curveDetermination_defect {N : ℕ} (one : 1 ≤ N) {s M : ℝ}
         mul_le_mul (div_le_self (by positivity) fact) jet (norm_nonneg _) (by positivity)
     _ ≤ |z.im| * max M 0 := mul_le_mul_of_nonneg_right power (le_max_right _ _)
     _ = _ := mul_comm _ _
-
-#print axioms curveDetermination_trial
-#print axioms curveDetermination_defect
 
 end Hilbert16.CleanRoom

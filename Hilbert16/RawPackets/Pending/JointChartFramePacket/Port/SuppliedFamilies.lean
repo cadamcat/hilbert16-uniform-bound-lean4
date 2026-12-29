@@ -1,16 +1,5 @@
-import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.SuppliedFamilies
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Context
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
+import Hilbert16.OneRateLayers.PathSupply.SuppliedFamilies
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FreeRuleStateData
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Seeds
 /-! # Chart path supply in a chart frame: `SuppliedFamilies`

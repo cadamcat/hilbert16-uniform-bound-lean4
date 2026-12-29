@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledActiveSquare
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # A physical change measured at its corrected inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -82,8 +73,5 @@ theorem comp {U : ScheduledPreparedEndpoint source}
     (by positivity)
 
 end ScheduledPhysicalStep
-
-#print axioms ScheduledPhysicalStep.rescale
-#print axioms ScheduledPhysicalStep.comp
 
 end Hilbert16.CleanRoom.Route

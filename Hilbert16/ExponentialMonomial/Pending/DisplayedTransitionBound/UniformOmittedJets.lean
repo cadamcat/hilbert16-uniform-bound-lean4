@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueTruncate
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Finite cutoff bounds from the original omitted term occurrences -/
 
 noncomputable section

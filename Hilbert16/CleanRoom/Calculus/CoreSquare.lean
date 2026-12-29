@@ -3,23 +3,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.RealIndependentJets
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # A real square of packets without their packet data
 
 The real estimates of a square of old equations read the packets, their common frame and the reality of
@@ -28,7 +13,6 @@ data alone has the same real equation, the same common domain and the same jets,
 its packets.
 Source: `04-calculus.tex:46–77,197–241,675–687,839–855,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -218,9 +202,6 @@ theorem squareRealEquation_frameJet (S : CoreSquare P)
     simpa only [ContinuousMultilinearMap.compContinuousLinearMap_apply,
       ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply, ContinuousLinearMap.proj_apply,
       L, slot, squareRealProjection_frame] using evaluate.symm)
-
-#print axioms squareRealEquation_analytic
-#print axioms squareRealEquation_frameJet
 
 end CoreSquare
 

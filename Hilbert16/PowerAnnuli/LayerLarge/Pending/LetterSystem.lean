@@ -1,49 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.LetterRaw
-import Hilbert16.PowerAnnuli.Additive.LetterRead
-import Hilbert16.PowerAnnuli.Additive.Pending.ReadAnalytic
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.Large.LargePresentation
-import Hilbert16.PowerAnnuli.LayerLarge.Field
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.PowerAnnuli.LayerLarge.LetterData
 import Hilbert16.PowerAnnuli.LayerLarge.LetterPres
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyLargerRoom
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Spec
-import Hilbert16.PowerAnnuli.Long.LongPresentation
 import Hilbert16.PowerAnnuli.Long.LongSystem
-import Hilbert16.PowerAnnuli.Long.StepRev
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.ZeroBase
 /-!
 # Residual layer letters: `exists_lySystem`
 -/
@@ -641,29 +598,6 @@ private theorem lyRhoE_graph_eval (G : LyLetterData N)
   simp [lyRhoE, TerminalExpression.eval, lyBc, lyP, lyT, tgPt_p, tgPt_tie,
     supp1_sum, mul_assoc]
 
-private def lyChartLogs (L0 : Hilbert16.Blueprint.LiteralChartPresentation P)
-    (i j : Fin L0.count) (x : Space (lpDim L0 rP kO + 4)) : Space 4 :=
-  ![Real.log (rdClockL L0 rP kO i x), Real.log (rdStateL L0 rP kO i x),
-    Real.log (rdClockR L0 rP kO j x), Real.log (rdStateR L0 rP kO j x)]
-
-private theorem lyRhoE_chart_eval (G : LyLetterData N)
-    (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) (i j : Fin L0.count)
-    (hthr : 0 < G.R.thr) (lib : RetestablePrimitiveLibrary (.layer G.spec (G.R.certificate hthr)))
-    (t : Fin 4) (xp : Space (lpDim L0 rP kO)) (e : Space 4) :
-    (lyRhoE G L0 i j hthr lib t).eval
-      (tgPt L0 i j (lpDim L0 rP kO) lyNB (lyNA G) xp e
-        (tgBI L0 i (lpι L0 rP kO) (Fin.append xp e))
-        (tgBJ L0 j (lpι L0 rP kO) (Fin.append xp e))
-        (tgLgv L0 i j (lyTie L0 i j) (lpι L0 rP kO) (Fin.append xp e)) 0 0) =
-      (if t = 2 then -(sgnB G.σ * G.Δ) else sgnB G.σ * G.Δ) *
-        ((sgnB G.κ * xp (lpIdxB L0 rP kO))⁻¹ *
-          Real.exp (-(lyChartLogs L0 i j (Fin.append xp e) t))) := by
-  simpa [lyTie_lgv, lyChartLogs] using
-    (lyRhoE_graph_eval G L0 i j hthr lib t xp e
-      (tgBI L0 i (lpι L0 rP kO) (Fin.append xp e))
-      (tgBJ L0 j (lpι L0 rP kO) (Fin.append xp e))
-      (tgLgv L0 i j (lyTie L0 i j) (lpι L0 rP kO) (Fin.append xp e)) 0 0)
-
 private theorem lyRho_small (ρ : ℝ) (hρ : (fun _ : Fin 1 => ρ) ∈ ball (fun _ => 0) (1 / 2)) :
     |ρ| < 1 / 2 := by
   rw [Metric.mem_ball, dist_eq_norm, pi_norm_lt_iff (by norm_num : (0 : ℝ) < 1 / 2)] at hρ
@@ -1175,17 +1109,6 @@ private theorem lyTrimActE_reg (G : LyLetterData N)
     (hread : (fun m => (lyReadTrimE G L0 i j hthr lib t ρ m).eval z) ∈
       ball (readCenter G.ω₀) (G.K.ρ₁ / 2)) :
     (lyTrimActE G L0 i j hthr lib t ρ).RegularAt z := by
-  exact ⟨(fun m => lyReadTrimE_reg G L0 i j hthr lib t ρ z hρr hρ m), hread⟩
-
-private theorem lyTrimRestE_reg (G : LyLetterData N)
-    (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) (i j : Fin L0.count)
-    (hthr : 0 < G.R.thr) (lib : RetestablePrimitiveLibrary (.layer G.spec (G.R.certificate hthr)))
-    (t : Fin 4) (ρ : TerminalExpression (lyP0 G L0 i j hthr lib))
-    (z : Space (lyDA G L0 i j hthr lib)) (hρr : ρ.RegularAt z)
-    (hρ : (fun _ : Fin 1 => ρ.eval z) ∈ ball (fun _ => 0) (1 / 2))
-    (hread : (fun m => (lyReadTrimE G L0 i j hthr lib t ρ m).eval z) ∈
-      ball (readCenter G.ω₀) (G.K.ρ₁ / 2)) :
-    (lyTrimRestE G L0 i j hthr lib t ρ).RegularAt z := by
   exact ⟨(fun m => lyReadTrimE_reg G L0 i j hthr lib t ρ z hρr hρ m), hread⟩
 
 private theorem lyTrimLogE_reg (G : LyLetterData N)
@@ -1878,14 +1801,6 @@ private def lyExtBArgBIdx (q : lyTrimBallIdx rP kO) : lyExtBIdx rP kO :=
 private def lyExtGScalarIdx (q : Fin 2) : lyExtGraphIdx rP kO :=
   .inr (.inr (.inr (.inr q)))
 
-private theorem lyM_scalar_eval (G : LyLetterData N)
-    (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) (i j : Fin L0.count)
-    (hthr : 0 < G.R.thr) (lib : RetestablePrimitiveLibrary (.layer G.spec (G.R.certificate hthr)))
-    (z : Space (lyDA G L0 i j hthr lib)) (q : Fin 9) :
-    (lyM G L0 i j hthr lib (.inl (lyExtBScalarIdx q))).eval z =
-      (lyBaseScalarE G L0 i j hthr lib q).eval z := by
-  simp [lyM, lyExtBScalarIdx, lyExtBM]
-
 private theorem lyExtBM_scalar_eval (G : LyLetterData N)
     (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) (i j : Fin L0.count)
     (hthr : 0 < G.R.thr) (lib : RetestablePrimitiveLibrary (.layer G.spec (G.R.certificate hthr)))
@@ -2421,14 +2336,6 @@ private def lyT0 (G : LyLetterData N)
     TerminalExpression (lyP0 G L0 i j hthr lib) :=
   .add (.coordinate (lyOutIdx G L0 i j hthr lib))
     (.mul (.constant (-1)) (.primitive 0 []))
-
-private theorem lyT0_reg (G : LyLetterData N)
-    (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) (i j : Fin L0.count)
-    (hthr : 0 < G.R.thr) (lib : RetestablePrimitiveLibrary (.layer G.spec (G.R.certificate hthr)))
-    (z : Space (lyDA G L0 i j hthr lib)) (_hext : z ∈ lyExt G L0 i j hthr lib)
-    (hadm : z ∈ lyAdm G L0 i j hthr lib) : (lyT0 G L0 i j hthr lib).RegularAt z := by
-  refine ⟨trivial, ⟨trivial, ?_⟩⟩
-  exact (lyAdm_iff G L0 i j hthr lib z).mp hadm
 
 private theorem lyT0_eval (G : LyLetterData N)
     (L0 : Hilbert16.Blueprint.LiteralChartPresentation P) (i j : Fin L0.count)

@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FreeReferencePath
 /-! # Entire free logarithms of the global continuation formulas -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers
@@ -117,36 +103,5 @@ def entireFreePath (P : FreePath F) (rules : FollowsFreeRules P) : FreePath F :=
     domain_open := isOpen_univ
     ray := fun _ _ => mem_univ _
     freeLog_analytic := followsFreeRules_freeLog_entire P rules }
-
-/-- The same coherent free-node certificate is valid on the enlarged
-path, including its original anchor backsteps and cap tunings.
-Source: 02-flags.tex:288–336,429–487. -/
-theorem entireFreePath_follows (P : FreePath F) (rules : FollowsFreeRules P) :
-    FollowsFreeRules (entireFreePath P rules) :=
-  followsFreeRules_of_retained_free_data P (entireFreePath P rules)
-    rfl rfl rfl (fun _ _ => rfl) rules
-
-/-- Recompute the chart backgrounds of the actual selected interpolant
-on the entire free path. All old free functions and real free references
-are retained; the analytic domain is no longer restricted to an earlier
-choice of angular widths.
-Source: 02-flags.tex:288–364; 04-calculus.tex:695–794. -/
-theorem chartInterpolant_entireFreePath {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {A : PrimitiveFlagMap model C}
-    {word : List (Fin a)} {E : FlagChartExtension C} {V : Set (Space k)}
-    (P : ChartFramePacket A word E V) (T : PacketRequest m n k b)
-    {Q : OrdinaryInterpolationRequest n b}
-    (room : Q.room = (P.data.plan T).working.ordinary)
-    {D : OrdinaryInterpolationDatum Q} {c c₀ M : ℝ}
-    (I : LowerJetInterpolant Q D c c₀ M) (old : FreePath F) (rules : FollowsFreeRules old) :
-    ∃ next : FreePath F, next.domain = Set.univ ∧ next.start = old.start ∧
-      next.anchor = old.anchor ∧ next.freeLog = old.freeLog ∧
-      next.uncappedAnchor = old.uncappedAnchor ∧ next.smallestNode = old.smallestNode ∧
-      (∀ l u, next.referenceLog (F.freeNode l) u = old.referenceLog (F.freeNode l) u) ∧
-      FollowsFreeRules next ∧
-      ∀ u, old.start < u → ∀ l,
-        (next.referenceBackground u l : ℂ) = E.background (I.test.value u) l := by
-  exact chartInterpolant_path_with_free_rules P T room I
-    (entireFreePath old rules) (entireFreePath_follows old rules)
 
 end Hilbert16.InversePackets.DatumEstimates

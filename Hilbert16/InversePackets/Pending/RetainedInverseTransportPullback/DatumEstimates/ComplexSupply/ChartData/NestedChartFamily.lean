@@ -1,26 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorDisks
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.NestedContinuationGeometry
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Context
+import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.NestedContinuationGeometry
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.StripFamily
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartPathDerivBound
 import Hilbert16.OneRateLayers.PathSupply.Pending.LateOrdinaryTest
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.StripFamily
 /-! # Controlled chart families on nested later bands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -203,7 +189,5 @@ theorem exists_nestedChartFamily (t : PacketTest F n b R) (rules : FollowsFreeRu
   · intro sign j hj
     refine ⟨eps j hj, fun u hu => good sign j hj u ?_⟩
     rwa [G.common_start sign j] at hu
-
-#print axioms exists_nestedChartFamily
 
 end Hilbert16.InversePackets.DatumEstimates

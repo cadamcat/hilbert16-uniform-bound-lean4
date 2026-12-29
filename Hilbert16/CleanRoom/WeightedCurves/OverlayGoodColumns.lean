@@ -1,57 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.WeightedCurves.WeightedCurveSweeps
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Growth
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.DetunedSafeColumn
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.OverlayRawBounds
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSlope
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSlopeAux
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.ScaleDomination
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomRawBounds
-import Hilbert16.MixedLayers.Weighted.Pending.Sources
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.Transitions
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
 import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.RawBoundsTransport
-import Hilbert16.OneRateLayers.Pending.RawBoundsPlanned
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
+import Hilbert16.CleanRoom.WeightedCurves.WeightedCurveSweeps
+import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure
 /-! # Numerical column certificates of weighted charts read on the safe sets of the curve sweeps
 
 The column certificate of a weighted chart on a family (`MixedWeightedChart.numericalColumnStructure`) asks a ready
@@ -164,7 +113,6 @@ private theorem goodSweeps_open_ready {W : PacketRequest m n k b} (T : PacketTes
       linarith
     have ⟨h_at, h_st⟩ := hball hd
     exact (h_at e he).trans ((goodSweeps_chart_cont_mono T (hchart e he)).2 (a - ε / 2) v h_st hv)
-
 
 /-- **The family pole sweeps on the frame overlay, with their values.** As
 `MixedWeightedChart.exists_overlay_poleSweeps`, over the pole lattices of the weighted labels of the working request
@@ -504,72 +452,5 @@ theorem MixedWeightedChart.exists_overlay_differentiatedBounds_truncated (X : Mi
         (le_max_right D₀.constant _) hrawF
     change SafeColumn (E' i) D₀.threshold K' u
     rwa [hD₀H]
-
-/-- **Numerical column certificates of a weighted chart read on the safe sets of its curve sweeps.** As the sweep
-branch of `MixedWeightedChart.numericalColumnStructure`: for every `δ ∈ (0, 1/2]` re-evaluations with the old lifts and
-the backgrounds of the chart, and differentiated bounds with their numerical cross control and only cutoff sources,
-with the source truncations on the transitions and the background transitions, whose safe columns include every
-ready column after the common start at which the real source input is `2δ`-safe for
-every sweep of the weighted chart along curves, and the real source inputs on the entering window of every active
-exceptional band, with the collar window constant of the frame overlay, are `2δ`-safe for the sweeps that band owns.
-Source: `08-mixed.tex:579–644,1138–1225,1285–1297`; `03-separation.tex:149–205`. -/
-theorem MixedWeightedChart.numericalColumnStructure_good (X : MixedWeightedChart word A) (columns : X.ColumnSweeps)
-    (array : PairedArray m n b) (harray : array = X.array) :
-    ∀ (R O : PacketRequest m n k b) (hO : (X.plan array R).working.Refines O) (ι : Type)
-      (T : ControlledPacketTests F b O ι),
-      T.Covers (X.plan array R).comparisons →
-      (∀ i, ChartTestRooms X.extension (T.test i)) →
-      ∀ Ev : ∀ i, PacketEvaluation ((X.jet array).toCore X.nodes_pos)
-        ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i),
-      (∀ i, ChartBackgroundEvaluation (X.jet array) X.nodes_pos (Ev i)) →
-      ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
-      ∃ Ev' : ∀ i, PacketEvaluation ((X.jet array).toCore X.nodes_pos)
-          ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i),
-        (∀ i, (Ev' i).lift = (Ev i).lift) ∧
-        (∀ i, ChartBackgroundEvaluation (X.jet array) X.nodes_pos (Ev' i)) ∧
-        ∃ Db : DifferentiatedPacketBounds (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) Ev',
-          NumericalChartFrameCrossControl (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) Db ∧
-          (∀ src : PacketSourceIndex Db.toUniformPacketBounds, src.term.mechanism.joinIndex = none) ∧
-          (∀ t ht, (Db.transition t ht).truncation =
-            sourcePrefixTruncation ((X.jet array).toCore X.nodes_pos).tree t.sign t.band t.prefixValues t.budget) ∧
-          (∀ l sign j t ht matchAt, (Db.background_transition l sign j t ht matchAt).truncation =
-            sourcePrefixTruncation (((X.jet array).toCore X.nodes_pos).backgroundAtlas l).tree sign j 0 t.budget) ∧
-          ∀ i u, ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).geometry.commonStart < u →
-            Db.threshold.Ready ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path u →
-            packetRealSourcePath ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i) u ∈
-              (X.curveSweeps columns array R).SafeFor (fun _ => True) δ →
-            (∀ (j : Fin m) (hj : 0 < j.val),
-              ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path.scale j u /
-                  Real.rpow (((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path.referenceLog
-                    j u) (((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).geometry.sidePower + 3) <
-                ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path.enteringExceptional j →
-              ∀ v : ℝ, ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).geometry.commonStart < v →
-                |((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path.referenceLog
-                      ⟨j.val - 1, by omega⟩ v -
-                    ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path.referenceLog
-                      ⟨j.val - 1, by omega⟩ u| ≤
-                  ((X.plan array R).working.frameOverlay O).collarWindowConstant *
-                    Real.log (2 + ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path.enteringExceptional j) →
-                packetRealSourcePath ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i) v ∈
-                  (X.curveSweeps columns array R).SafeFor
-                    (fun c => (X.curveSweeps columns array R).owner c = j) δ) →
-            SafeColumn (Ev' i) Db.threshold Db.constant u := by
-  intro R O hO ι T hT hrooms Ev hEv δ hδ hδ2
-  obtain ⟨Sw, hvalue, howner, hoffset, hperiod, hSdet⟩ := X.exists_overlay_poleSweeps_real array hO T Ev
-  obtain ⟨seed, E', hE, window, hlift, hbgEv, hdom⟩ := X.exists_overlay_reevaluation array hO T hrooms Ev hEv
-  obtain ⟨Kr, H_dom, hKr, hHdom, hraw⟩ :=
-    X.overlay_nonterminal_rawBounds array hO T hrooms seed E' hE
-  obtain ⟨Db, hDH, hcut, hsafe, htr, hbt⟩ := X.exists_overlay_differentiatedBounds_truncated array harray hO T hT
-    hrooms seed E' hE window Sw hSdet H_dom hHdom δ hδ hδ2
-  exact ⟨E', hlift, hbgEv, Db,
-    X.overlay_crossControl array harray hO T seed E' hE hdom Kr H_dom hKr hraw Db hDH hcut, hcut, htr, hbt,
-    fun i u hu hready column windows => hsafe i u hu hready
-      (X.overlay_safeAt_of_curveSafe columns array R _ Sw hvalue howner hoffset hperiod _ δ hδ.le i u hu
-        column windows)⟩
-
-#print axioms MixedWeightedChart.exists_overlay_poleSweeps_real
-#print axioms MixedWeightedChart.overlay_safeAt_of_curveSafe
-#print axioms MixedWeightedChart.exists_overlay_differentiatedBounds_truncated
-#print axioms MixedWeightedChart.numericalColumnStructure_good
 
 end Hilbert16.MixedLayers

@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAtlas.DependentOrdinaryBackgroundCoordinates
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas

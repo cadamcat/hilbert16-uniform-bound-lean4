@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterAdvance
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChargePosition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
 /-! # The marked equation of a calculation with a passive input -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -58,7 +25,6 @@ variable {T Tag : Type} {m₀ k₀ n₀ m n k d : ℕ} {F₀ : FlagSignature m�
 
 open Hilbert16.FlagSequences
 
-
 namespace Mark
 
 variable {D : ScheduledPreparedEndpoint source} (M : Mark V E)
@@ -66,8 +32,6 @@ variable {D : ScheduledPreparedEndpoint source} (M : Mark V E)
 def atCorrection (Z : E.Correction) : Mark V Z.result :=
   ⟨_, (correction_plain Z).prior _ M.member, M.paired, M.readings, M.transverse, M.solved,
     M.passive, M.history⟩
-
-theorem input_correction (Z : E.Correction) : (M.atCorrection Z).input = M.input := rfl
 
 /-- At the matching earlier equation retain the inserted row,
 the full input map and the earlier comparison on its own domain.
@@ -121,10 +85,5 @@ theorem fresh (old : E.NoCut) (good : D.NoCut) :
 
 end Insertion
 end Mark
-
-#print axioms Mark.input_correction
-#print axioms Mark.insertion
-#print axioms Mark.Insertion.read
-#print axioms Mark.Insertion.fresh
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

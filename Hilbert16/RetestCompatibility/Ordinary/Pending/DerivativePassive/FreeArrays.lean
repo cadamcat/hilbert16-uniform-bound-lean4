@@ -1,28 +1,14 @@
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FlagRefinement
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.Pending.FreeSymbolAtlas
+import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.IndependentDerivatives.SourceControls.FreeTailTransport
 import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeConstruction
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
+import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeEvaluation
 /-! # Zero ordinary derivative arrays at free nodes -/
 
 noncomputable section
@@ -68,31 +54,5 @@ theorem freeAtlas_zero (C : PacketCore Tag F n b) (j : Fin m)
   have hterm := V.atlas.terminal_identity sign (exponentCoordinates m ν) r x hx
     (by simpa [x, a] using ht)
   simpa [x, a] using hterm.symm.trans hz
-
-/-- An ordinary slot cannot read an independent free coordinate. -/
-theorem freeSymbolValue_ordinary (i : Fin n) (imaginary : Bool) (l : Fin k) :
-    freeSymbolValue (Fin.castAdd k i, imaginary) l = 0 := by
-  have hne : Fin.natAdd n l ≠ Fin.castAdd k i := by
-    intro h
-    have hv := congrArg Fin.val h
-    simp only [Fin.val_natAdd, Fin.val_castAdd] at hv
-    have := i.isLt
-    omega
-  simp [freeSymbolValue, hne]
-
-/-- Free-node owning symbols in an ordinary direction can be chosen with
-zero arrays, retaining their actual symbols on every current room. -/
-theorem freeSymbol_zero_exists (C : PacketCore Tag F n b) (D : PacketData C)
-    (l : Fin k) (i : Fin n) (imaginary : Bool) :
-    ∃ S : OwningDerivativeSymbol C (F.freeNode l) (Fin.castAdd k i, imaginary),
-      S.atlas.tree.array.IsZero := by
-  let slot : ComplexDerivativeSlot (n + k) := (Fin.castAdd k i, imaginary)
-  obtain ⟨V⟩ := freeSymbolAtlas_exists C (F.freeNode l) slot l rfl
-  obtain ⟨T, hT⟩ := FreeSymbols.tail_with_atlas C D (F.freeNode l) slot l rfl V
-  refine ⟨T.toSymbol, ?_⟩
-  change T.atlas.tree.array.IsZero
-  rw [hT]
-  have hc : freeSymbolValue slot l = 0 := freeSymbolValue_ordinary i imaginary l
-  exact freeAtlas_zero C (F.freeNode l) slot V hc
 
 end Hilbert16.RetestCompatibility.DerivativePassive

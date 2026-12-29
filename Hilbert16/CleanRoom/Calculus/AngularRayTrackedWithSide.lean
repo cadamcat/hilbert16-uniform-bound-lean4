@@ -1,30 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRayReceipt
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Tracking given bounded ordinary strips on the same free rays -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -155,7 +135,5 @@ theorem _root_.Hilbert16.CleanRoom.RoomRays.exists_windowTracked_withSide {n₁ 
   refine ⟨B, E, { rays with explicit := fun a => ?_ }, angular, taylor, common, data⟩
   rw [← (B.test a).geometry_backstep, (data a).2.1, (data a).1]
   exact explicit a
-
-#print axioms Hilbert16.CleanRoom.RoomRays.exists_windowTracked_withSide
 
 end Hilbert16.CleanRoom.JointGrowth

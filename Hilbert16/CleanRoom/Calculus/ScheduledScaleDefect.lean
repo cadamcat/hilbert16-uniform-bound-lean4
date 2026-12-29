@@ -1,19 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledJetDefect
 import Hilbert16.CleanRoom.Calculus.ScheduledLogDefect
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.RateDefects
 /-! # The uniform defect of every retained scale
 
 Use the largest retained logarithm to pay the whole triangular
@@ -22,7 +9,6 @@ and one power remains to give the integrable estimate.
 Source: `03-separation.tex:174–205,315–411,435–481`,
 `04-calculus.tex:95–109,141–158,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -109,8 +95,5 @@ theorem scaleDefectEstimate (B : DifferentiatedPacketBounds A E) (rates : Common
   rw [pathDefect_congr same]
   exact price i s j (.background s j a) (Or.inr (Or.inl ⟨a, rfl⟩)) [] empty l hl z
     ⟨⟨hit, T.cut_le_re_of_mem_room hit.1, base i _ rh⟩, trivial⟩ rh
-
-#print axioms scaleDefectBound
-#print axioms scaleDefectEstimate
 
 end Hilbert16.CleanRoom.Route

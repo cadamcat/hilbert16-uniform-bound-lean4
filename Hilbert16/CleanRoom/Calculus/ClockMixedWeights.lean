@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.Calculus.RealPathFrameWeights
 import Hilbert16.CleanRoom.Calculus.SampledJetWeightPayment
 /-! # The common clock modulus for weighted free derivatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -104,10 +103,5 @@ theorem sampledJetWeight_uniform_at_clock {N k a d : ℕ} (word : Fin a → Fin 
     (fun l => (Real.exp_pos u).le.trans (floor l)) one hW (zero_le_one.trans one) hderivative
     nonnegative ordinary ordinary freeGrowth ordinaryDerivative
     (fun l hit first => (spareFreePower (floor l) (freeDerivative l hit first)).trans clock)
-
-#print axioms smallestClock_le_referenceLog
-#print axioms mixedClockModulus
-#print axioms sampledJetWeight_payment_at_clock
-#print axioms sampledJetWeight_uniform_at_clock
 
 end Hilbert16.CleanRoom

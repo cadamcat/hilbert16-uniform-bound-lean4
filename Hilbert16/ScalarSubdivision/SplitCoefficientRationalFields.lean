@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.CoefficientRationalFields
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
 import Hilbert16.ScalarSubdivision.SplitAnalyticField
+import Hilbert16.ScalarSubdivision.CoefficientRationalFields
 /-! # Jointly normalized coefficient corrections after the pure-time split -/
 
 noncomputable section
@@ -91,8 +78,5 @@ theorem exists_splitCoefficientRationalFields {s n N q : ℕ} {U : Fin s → Spa
   refine ⟨F, G, ?_, hG, hGF, fun y hy => ⟨hFD y hy, hn y hy, hGD y hy⟩⟩
   funext z
   exact congrFun hB (splitArgumentMap r z)
-
-#print axioms coefficientSplit_baseline_domain
-#print axioms exists_splitCoefficientRationalFields
 
 end Hilbert16.ScalarSubdivision

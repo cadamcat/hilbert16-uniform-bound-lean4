@@ -1,11 +1,5 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
 import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The formal fiber change at zero fiber coordinate -/
 
 noncomputable section
@@ -161,9 +155,6 @@ lemma hasDerivAt_fiberInv_zero (F : ℂ → ℂ) : HasDerivAt (fiberInv F) 0 0 :
   have hsum := hconst.add hseries
   rw [add_zero] at hsum
   exact hsum
-
-theorem deriv_fiberInv_zero (F : ℂ → ℂ) : deriv (fiberInv F) 0 = 0 :=
-  (hasDerivAt_fiberInv_zero F).deriv
 
 lemma formalTransformRHS_zero (S : AdditiveASpec) (T : ℕ → FormalPoint S → ℂ → ℂ) (j : ℕ)
     (Y : FormalPoint S) :

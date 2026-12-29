@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Complex.Liouville
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 /-! # Size and Lipschitz bounds of the residual field near zero fast profiles -/
 
@@ -300,6 +299,3 @@ theorem passage_field_bounds (S : AdditiveBSpec) {X : ComplexSpace S.slow.count}
   <;> ring
 
 end Hilbert16.AdditiveB
-
-#print axioms Hilbert16.AdditiveB.passage_field_value_bound_of_room
-#print axioms Hilbert16.AdditiveB.passage_field_state_lipschitz_of_room

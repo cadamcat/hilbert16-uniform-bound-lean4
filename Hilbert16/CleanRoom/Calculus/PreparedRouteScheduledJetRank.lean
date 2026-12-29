@@ -1,11 +1,8 @@
 import Mathlib.Algebra.Polynomial.FieldDivision
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReadLine
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Multiplicity
 /-! # The order of the fitted ordinary limiting field -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -57,7 +54,5 @@ theorem scheduled_fitted_order {n p : ℕ} (f : Space n → ℝ) (b : Space n) (
       by_contra h
       exact (Nat.find_min ex hj) ⟨v, h⟩
   · exact Or.inl zero
-
-#print axioms scheduled_fitted_order
 
 end Hilbert16.CleanRoom.Route

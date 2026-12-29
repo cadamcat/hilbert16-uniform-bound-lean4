@@ -2,33 +2,16 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.SourceResponses
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.ExponentialOrdinary
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.OrdinaryPacketPackages.Pending.PlannedBackgroundTerms
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.OrdinaryArithmetic
+import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
+import Hilbert16.ExponentialMonomial.ExponentialOrdinary
+import Hilbert16.ExponentialMonomial.SeriesTail
+import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
+import Hilbert16.Blueprint.FlagCalculus.SourceResponses
 import Hilbert16.PacketCalculus.OutputEstimatesPendingRooms
 import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
 import Hilbert16.PacketCalculus.RaisedOverlay
-import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Item lists of the ordinary-terminal polynomial packet
 

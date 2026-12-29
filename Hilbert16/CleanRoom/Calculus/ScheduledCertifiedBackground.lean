@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
 /-! # The background domains of selected histories
 
 The first state records the working request of the family. Its
@@ -19,7 +9,6 @@ to keep the caller's room whenever its ordinary requirements fit.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:46–53,141–158,223–231`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan
@@ -48,8 +37,5 @@ theorem selectedBackgroundLater (service : P.ItemContinuation)
       OrdinaryRoomFits Out (R.withRoom Q.ordinary) Q → BackgroundRoomFits Out (R.withRoom Q.ordinary) Q := by
   obtain ⟨a, rfl⟩ := B.selectedOccurrence advance A
   exact service.backgroundLater a
-
-#print axioms selectedBackground
-#print axioms selectedBackgroundLater
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan

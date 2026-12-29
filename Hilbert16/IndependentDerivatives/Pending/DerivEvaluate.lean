@@ -1,21 +1,8 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.Blueprint.Pending.OverlayRefinesRight
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.OwningSymbols.Pending.DerivEvaluation
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-!
 # Evaluations of the derivative core
 
@@ -114,21 +101,6 @@ theorem room_subset_domain {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {R : PacketRequest m n k b} (T : PacketTest F n b R) (sign : Bool) (j : Fin m) :
     (T.geometry.room sign j).domain ⊆ T.ordinary.domain ∩ T.path.domain :=
   fun z hz => ⟨(T.room_ordinary_range hz).1, T.geometry.path_domain sign j hz⟩
-
-/-- Domain use regions lie in the intersection of the ordinary and path domains. -/
-theorem region_subset_domain {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {R : PacketRequest m n k b} (T : PacketTest F n b R) (u : PacketDomainUse m) :
-    (match u.region with
-      | .band => (T.geometry.room u.sign u.owner).domain
-      | .collar => (T.geometry.room u.sign u.owner).collar
-      | .fringe => (T.geometry.room u.sign u.owner).fringe) ⊆
-      T.ordinary.domain ∩ T.path.domain := by
-  intro z hz
-  apply room_subset_domain T u.sign u.owner
-  cases hu : u.region with
-  | band => simpa only [hu] using hz
-  | collar => exact (show z ∈ (T.geometry.room u.sign u.owner).collar by simpa only [hu] using hz).1
-  | fringe => exact (show z ∈ (T.geometry.room u.sign u.owner).fringe by simpa only [hu] using hz).1
 
 open private zeroOff zeroOff_jet_out from Hilbert16.OwningSymbols.Pending.DerivEvaluation
 
@@ -301,35 +273,4 @@ theorem derivEvaluate_with_zero
     refine ⟨rfl, fun word z => ?_⟩
     exact LiftedEvaluation.transport_jet (hcutoff c) (E.cutoff (cast hcut c)) word z
 
-/-- The derivative evaluation retains the lifted determinations of the source cutoffs.
-Source: 04-calculus.tex:95–109,223–241,356–402. -/
-theorem derivEvaluate_exists_with_cutoff_lifts
-    {C : PacketCore Tag F n b} {D : PacketData C} (hm : 0 < m)
-    {g : Bool → LiftedFunction Tag (n + k)} (T' : PacketTailCore C D ⟨0, hm⟩ 0 g)
-    (core : PacketCore Tag F n b) (hraw : core.raw = T'.atlas.raw)
-    (hbatlas : core.backgroundAtlas = C.backgroundAtlas) (hbackground : core.background = C.background)
-    (hlog : core.logarithm = C.logarithm) (hfirst : core.firstBand = C.firstBand)
-    (hcut : core.Cutoff = C.Cutoff) (hcutoff : ∀ c, core.cutoff c = C.cutoff (cast hcut c)) :
-    ∃ ev, DerivEvaluateSpec hm T' core hcut ev ∧
-      (∀ R O hPO T E, (ev R O hPO T E).terminalLift = E.terminalLift) ∧ DerivEvaluateDomains hm T' core ev ∧
-      ∀ R O hPO T E c, ((ev R O hPO T E).cutoff c).lift = (E.cutoff (cast hcut c)).lift := by
-  obtain ⟨ev, hs, ht, hd, _, hc⟩ := derivEvaluate_with_zero hm T' core hraw hbatlas
-    hbackground hlog hfirst hcut hcutoff
-  exact ⟨ev, hs, ht, hd, hc⟩
-
-/-- The derivative core has evaluations from the derivative tail and the packet.
-Source: 04-calculus.tex:95–127,356–402. -/
-theorem derivEvaluate_exists {C : PacketCore Tag F n b} {D : PacketData C} (hm : 0 < m)
-    {g : Bool → LiftedFunction Tag (n + k)} (T' : PacketTailCore C D ⟨0, hm⟩ 0 g)
-    (core : PacketCore Tag F n b) (hraw : core.raw = T'.atlas.raw)
-    (hbatlas : core.backgroundAtlas = C.backgroundAtlas) (hbackground : core.background = C.background)
-    (hlog : core.logarithm = C.logarithm) (hfirst : core.firstBand = C.firstBand)
-    (hcut : core.Cutoff = C.Cutoff) (hcutoff : ∀ c, core.cutoff c = C.cutoff (cast hcut c)) :
-    ∃ ev, DerivEvaluateSpec hm T' core hcut ev ∧
-      (∀ R O hPO T E, (ev R O hPO T E).terminalLift = E.terminalLift) ∧ DerivEvaluateDomains hm T' core ev := by
-  obtain ⟨ev, hspec, hterm, hdom, _⟩ :=
-    derivEvaluate_exists_with_cutoff_lifts hm T' core hraw hbatlas hbackground hlog hfirst hcut hcutoff
-  exact ⟨ev, hspec, hterm, hdom⟩
-
 end Hilbert16.IndependentDerivatives
-

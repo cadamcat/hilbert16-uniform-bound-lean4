@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # The reduced endpoint family of a stable passage
 

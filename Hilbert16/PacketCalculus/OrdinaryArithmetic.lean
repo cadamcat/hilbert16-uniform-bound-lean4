@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-!
 # Finite arithmetic on actual ordinary coefficient functions
 
@@ -74,7 +71,3 @@ def ordinaryCoefficientRewrite {c d : ComplexOrdinaryGerm b} (h : c = d)
   coefficient_germ := A.coefficient_germ.trans (congrArg Subtype.val h)
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.ordinaryCoefficientMul
-#print axioms Hilbert16.PacketCalculus.ordinaryCoefficientSum
-#print axioms Hilbert16.PacketCalculus.ordinaryCoefficientRewrite

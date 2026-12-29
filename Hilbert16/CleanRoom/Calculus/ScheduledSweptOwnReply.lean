@@ -1,42 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularOwnReplyPrecision
-import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.WeightedCurves.CarriedSweepColumns
-import Hilbert16.CleanRoom.WeightedCurves.SweptConsEstimates
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptLongReply
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common measured reply of a primitive and the old occurrences -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -275,8 +240,5 @@ theorem measuredLongReply (short : S.ShortWindows) (a : S.Answer) (R : PacketReq
     exact ⟨Jout, fun e => (precision e).1, bounds⟩
 
 end SweptOwnPlans
-
-#print axioms OwnPlanRequests.measuredWithoutNew
-#print axioms SweptOwnPlans.measuredLongReply
 
 end Hilbert16.CleanRoom.JointGrowth

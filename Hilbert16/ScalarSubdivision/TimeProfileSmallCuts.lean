@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
 import Hilbert16.ScalarSubdivision.ContactBaselineDomains
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.TerminalStateProfiles
 /-! # Actual open definable cuts for pure-time profile smallness -/
 
@@ -80,11 +71,5 @@ theorem timeProfileSmallPiece_coefficient_definable (P : ScalarIdentityPiece A) 
       (fun x => X.coefficient k (fun j => x (Fin.castAdd 2 j))) :=
   globallySubanalyticOn_mono (hcoefficient k)
     (timeProfileSmallPiece P X hcoefficient δ hδ).region_definable (fun _ hx => hx.1)
-
-#print axioms timeProfileArguments_definable
-#print axioms timeProfileArguments_fiber_continuous
-#print axioms timeProfileSmallPiece
-#print axioms timeProfileSmallPiece_mem_iff
-#print axioms timeProfileSmallPiece_coefficient_definable
 
 end Hilbert16.ScalarSubdivision

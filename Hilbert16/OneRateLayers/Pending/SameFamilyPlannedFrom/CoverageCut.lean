@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChartDispersalDefs
 noncomputable section
 

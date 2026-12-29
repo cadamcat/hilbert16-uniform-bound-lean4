@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
+import Hilbert16.Separation.StateSeams
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledLocalCorrection
 import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # Cauchy correction up to the lateral sides
 
 At a point on a side the glued function agrees locally with
@@ -19,7 +10,6 @@ of this last piece suffice for correction on the closed cut.
 Source: `03-separation.tex:270–294,315–411,435–481`,
 `04-calculus.tex:34–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -69,7 +59,5 @@ theorem sideCorrection (price : 0 ≤ K) (tol : 0 < η) :
     exact ((outer s v ⟨room.1, edge.le⟩ after).congr localValue.symm).continuousWithinAt
   · exact fun v hv => ⟨late.trans hv.2, (inside v hv).2.2⟩
   · exact fun v hv => (inside v hv).2.1
-
-#print axioms sideCorrection
 
 end Hilbert16.CleanRoom.Route

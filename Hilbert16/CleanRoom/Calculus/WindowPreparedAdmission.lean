@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
 import Hilbert16.CleanRoom.Calculus.WindowComparisonAdmission
 import Hilbert16.CleanRoom.Tools.RetestHistoryTaylorRestriction
 import Hilbert16.RequestRooms.AngularRoomsControls
@@ -25,7 +9,6 @@ import Hilbert16.RequestRooms.AngularRoomsControls
 Source: `04-calculus.tex:36–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,9 +95,5 @@ theorem WindowPreparedAdmission.readingAndReference (prepared : WindowPreparedAd
     WindowAdmittedFamily branch A ∧ PreparedBefore A reserve := by
   obtain ⟨reading, nonnegative, D, _, _⟩ := prepared.readingAndLiteralReference
   exact ⟨reading, nonnegative, ⟨D⟩⟩
-
-#print axioms WindowPreparedAdmission.of_weaken
-#print axioms WindowPreparedAdmission.readingAndLiteralReference
-#print axioms WindowPreparedAdmission.readingAndReference
 
 end Hilbert16.CleanRoom

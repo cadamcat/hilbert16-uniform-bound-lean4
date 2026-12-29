@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.TerminalIsolation.Narrowing.Geometry
-import Hilbert16.PackageProofs.TerminalIsolation.Narrowing.Rooms
 /-!
 # Open terminal domains and their central and boundary points
 
@@ -14,37 +11,6 @@ noncomputable section
 namespace Hilbert16.PackageProofs.TerminalIsolation
 open Set Filter Hilbert16.Blueprint
 open scoped Topology
-
-theorem isOpen_terminalCoupledDomain_narrowing {m k : ℕ} {F : FlagSignature m k}
-    {P : FreePath F} (geometry : AngularGeometry P) (p : Fin m)
-    (last : p.val + 1 = m) (sign : Bool)
-    (hc : IsOpen (coupledDomain geometry sign p)) :
-    IsOpen (coupledDomain (terminalNarrowing geometry p last).geometry sign p ∩
-      {z | signedHeight sign z <
-        ((terminalNarrowing geometry p last).geometry.room sign p).good z.re +
-          ((terminalNarrowing geometry p last).geometry.room sign p).collarWidth z.re}) := by
-  change IsOpen (coupledDomain (terminalNarrowGeometry geometry p last) sign p ∩
-    {z | signedHeight sign z <
-      ((terminalNarrowGeometry geometry p last).room sign p).good z.re +
-        ((terminalNarrowGeometry geometry p last).room sign p).collarWidth z.re})
-  rw [terminalNarrow_coupledDomain_eq geometry p last sign]
-  have hheight : Continuous (signedHeight sign) :=
-    continuous_const.mul Complex.continuous_im
-  have hterm : IsOpen {z : ℂ | signedHeight sign z <
-      ((terminalNarrowGeometry geometry p last).room sign p).good z.re +
-        ((terminalNarrowGeometry geometry p last).room sign p).collarWidth z.re} := by
-    have hgood : ((terminalNarrowGeometry geometry p last).room sign p).good =
-        (geometry.room sign p).good := by
-      simpa only [terminalNarrowGeometry] using terminalNarrowRoom_good geometry p sign p
-    have hwidth : ((terminalNarrowGeometry geometry p last).room sign p).collarWidth =
-        terminalCollarLowerBound geometry p := by
-      funext u
-      simp [terminalNarrowGeometry, terminalNarrowRoom]
-    rw [hgood, hwidth]
-    exact isOpen_lt hheight
-      (((geometry.room sign p).continuous_good.add
-        (continuous_terminalCollarLowerBound geometry p)).comp Complex.continuous_re)
-  exact hc.inter hterm
 
 theorem goodContour_mem_room {m k : ℕ} {F : FlagSignature m k}
     {P : FreePath F} (geometry : AngularGeometry P) (sign : Bool) (p : Fin m)
@@ -68,46 +34,6 @@ theorem goodContour_mem_room {m k : ℕ} {F : FlagSignature m k}
   simp only [Set.mem_setOf_eq]
   rw [hre, him]
   exact ⟨hu, hgoodLower, lt_trans hgoodSide hsideUpper⟩
-
-theorem goodContour_mem_terminalInterior {m k : ℕ} {F : FlagSignature m k}
-    {P : FreePath F} (geometry : AngularGeometry P) (sign : Bool) (p : Fin m)
-    {u : ℝ} (hu : (geometry.room sign p).start < u) :
-    atHeight sign u ((geometry.room sign p).good u) ∈ coupledInterior geometry sign p p := by
-  obtain ⟨hroom, hheight, _⟩ := goodContour_mem_room geometry sign p hu
-  refine ⟨hroom, ?_, ?_⟩
-  · intro hp
-    let prev : Fin m := ⟨p.val - 1, by omega⟩
-    have hprevval : prev.val = p.val - 1 := rfl
-    have hnextval : prev.val + 1 = p.val := by omega
-    have hnext : prev.val + 1 < m := by rw [hnextval]; exact p.isLt
-    have hsucc : (⟨prev.val + 1, hnext⟩ : Fin m) = p := by
-      apply Fin.ext
-      exact hnextval
-    have huCommon : geometry.commonStart < u := by
-      rw [← geometry.common_start sign p]
-      exact hu
-    have hstartPrev : (geometry.room sign prev).start < u := by
-      rw [geometry.common_start]
-      exact huCommon
-    have hstartP : (geometry.room sign p).start < u := by
-      rw [geometry.common_start]
-      exact huCommon
-    have hprevOrdered := (geometry.room sign prev).ordered u hstartPrev
-    have hprevSideWidth := (geometry.room sign prev).side_positive u hstartPrev
-    have hprevGoodSide : (geometry.room sign prev).good u +
-        (geometry.room sign prev).collarWidth u < (geometry.room sign prev).side u := by
-      linarith [hprevOrdered.2.1, hprevSideWidth]
-    have hcont := geometry.contours_nested sign prev hnext u huCommon
-    rw [hsucc] at hcont
-    have hcwP := (geometry.room sign p).collar_positive u hstartP
-    have hprevTop : (geometry.room sign prev).good u +
-        (geometry.room sign prev).collarWidth u < (geometry.room sign p).good u := by
-      linarith
-    rw [hheight]
-    simpa [atHeight, prev] using hprevTop
-  · intro hp
-    exact (lt_irrefl p hp).elim
-
 
 /-- The real ray belongs to every coupled prefix past its common start. -/
 theorem terminal_ray_mem_coupled {m k : ℕ} {F : FlagSignature m k}

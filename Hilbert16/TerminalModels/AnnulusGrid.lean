@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.AnnulusCharts
 /-! # Relative bins along a definable coordinate

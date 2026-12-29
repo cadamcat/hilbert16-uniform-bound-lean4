@@ -1,9 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.RecipeDerivative
 /-! # Joint and sliced derivatives of recipe coefficients -/
 
 noncomputable section

@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ComplexStrongUnits
 import Hilbert16.ScalarSubdivision.ContactBaselineDomains
-import Hilbert16.ScalarSubdivision.ContactBins
 import Hilbert16.ScalarSubdivision.ContactPowerBounds
 /-! # Compact contact baselines for prepared unit arguments -/
 
@@ -45,7 +42,5 @@ theorem ComplexStrongUnits.exists_coefficientContactBaselines
     simp only [Real.rpow_eq_pow]
     rw [mul_assoc, ← Real.mul_rpow ht.le (by positivity), ← contact_clock_factorization ht]
   rwa [heq]
-
-#print axioms ComplexStrongUnits.exists_coefficientContactBaselines
 
 end Hilbert16.ScalarSubdivision

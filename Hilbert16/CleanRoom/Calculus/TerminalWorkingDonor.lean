@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.TerminalDonorOnTail
-import Hilbert16.CleanRoom.Calculus.TerminalOuterShapeClock
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeOnTail
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.TerminalDonorOnTail
 /-! # The common lead of an earlier-child upgrade -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -124,7 +97,5 @@ theorem earlierUpgrade_on_workingCut (P : TerminalWorkingPrefix D p ell) (c : �
     rw [← T.source.controls.epsilon_fixed 0 j, tailT.testField (fun t => t.geometry.epsilon j)]
     exact angles _ _ (Finset.mem_Iic.mp hj)
   · rwa [← comparison, samePrecision]
-
-#print axioms earlierUpgrade_on_workingCut
 
 end Hilbert16.CleanRoom

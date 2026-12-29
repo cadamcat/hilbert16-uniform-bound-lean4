@@ -1,40 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
 import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
 import Hilbert16.RawPackets.AtomicConcreteCohortFrameContextSources
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicMapPreparationSources
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalAtlas.RootAdapter.Leaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.AtomicNativeOccurrence
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.AtomicNativeReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedMappedRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.AtomicNativeReplay
 /-! # Exact atom recipes with native retests
 
 The atomic preparation fixes the operand core before any refined
@@ -43,7 +17,6 @@ ordinary expressions and their monomial factors have no primitive
 occurrences. Source: `04-calculus.tex:90–122,185–354,1107–1137`,
 `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -104,7 +77,5 @@ theorem exists_nativeAtomRecipe
     obtain ⟨f, w, ⟨choice⟩⟩ := exists_selectedMappedRecipe H.coordinates
       (P := X.field) (Y := (Y i).field) (.inr ⟨r, fun j => (leaf j).field, p.complex, recipe, factors⟩)
     exact ⟨f, w, mapped choice⟩
-
-#print axioms exists_nativeAtomRecipe
 
 end Hilbert16.CleanRoom.Joint

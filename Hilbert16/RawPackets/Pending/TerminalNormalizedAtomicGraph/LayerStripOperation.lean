@@ -1,19 +1,7 @@
 import Mathlib.Topology.MetricSpace.Sequences
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.Flows.LocalAnalyticFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripOriginal
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripTrajectory
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
 /-! # Ordinary analytic operations for original layer endpoint strips -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

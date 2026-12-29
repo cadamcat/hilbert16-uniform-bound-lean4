@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeBaseDefs
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The room fraction of the slow core of the damped charge coefficients
 

@@ -1,14 +1,5 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerComposition
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerDriftProduct
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalArray
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `LayerFormalEquations`

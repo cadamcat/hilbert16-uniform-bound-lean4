@@ -1,5 +1,4 @@
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Logic.Equiv.Fin.Basic
 /-!
 # Sums of products over finite tuples
 -/

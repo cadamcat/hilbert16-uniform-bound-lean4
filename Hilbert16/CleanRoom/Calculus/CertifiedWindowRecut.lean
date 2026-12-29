@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BoundedStripReadback
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedPathWindowReads
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.PathCalibrationWindow
 /-! # Exact certified points after a physical cut is advanced -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -51,8 +37,5 @@ theorem CertifiedPointClauses.on_restriction {O : PacketTest F n b W} {T U : Pac
   · rwa [cut.error]
   · rw [(cut.rooms sign ⟨j.val - 1, by omega⟩).1, cut.input]
     exact previous hj high
-
-#print axioms CertifiedPathWindow.on_restriction
-#print axioms CertifiedPointClauses.on_restriction
 
 end Hilbert16.CleanRoom

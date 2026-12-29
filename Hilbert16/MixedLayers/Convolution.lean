@@ -1,9 +1,8 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedConvolutionClustersStatement
-import Hilbert16.MixedLayers.Pending.ClusterAnalytic
 import Hilbert16.MixedLayers.Pending.ConvolutionClustered
-import Hilbert16.MixedLayers.Pending.ConvolutionEntire
+import Hilbert16.MixedLayers.Pending.ClusterAnalytic
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedConvolutionClustersStatement
 import Hilbert16.MixedLayers.Pending.ConvolutionSeparated
+import Hilbert16.MixedLayers.Pending.ConvolutionEntire
 /-!
 # Exact convolution and collision-cluster identities
 
@@ -37,7 +36,5 @@ Source: `08-mixed.tex:326–356,453–492,529–569`. -/
 theorem mixed_convolution_clusters_proof :
     delta% @_root_.Hilbert16.Blueprint.Packages.mixed_convolution_clusters_wiredStatement :=
   ⟨Hilbert16.MixedLayers.mixedClusterCalculus⟩
-
-#print axioms Hilbert16.Blueprint.Packages.mixed_convolution_clusters_proof
 
 end Hilbert16.Blueprint.Packages

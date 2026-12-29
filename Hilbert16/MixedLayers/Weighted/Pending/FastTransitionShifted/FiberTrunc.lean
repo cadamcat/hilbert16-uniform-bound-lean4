@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.FiberCompositionCongr
 /-!
 # Truncating the fibers above the fiber order

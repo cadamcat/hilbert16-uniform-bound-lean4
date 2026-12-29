@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 import Hilbert16.PacketCalculus.SourceChildEvaluations
 /-! # Finite weighted jets and prefactors for pairs of source children -/

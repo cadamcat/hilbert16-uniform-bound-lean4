@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedWindowHistories
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
 import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
 import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRecut
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 /-! # Prescribed later starts of the bounded histories
 
 A later cut keeps the actual numerical flag calibration, the common
@@ -25,7 +9,6 @@ Source: `03-separation.tex:91–112,1211–1287,1335–1392`;
 `04-calculus.tex:46–77,93–158`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.OwnAnswers
@@ -70,7 +53,5 @@ theorem windowHistories_starts (later : (H).LaterFamilies) (targets : (H).Target
   · rw [starts i]
     exact cuts i
   · exact (funext fun sign => funext fun j => Y.lifts i sign j).trans (lifts i)
-
-#print axioms windowHistories_starts
 
 end Hilbert16.CleanRoom.JointGrowth.OwnAnswers

@@ -1,31 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 import Hilbert16.CleanRoom.Calculus.LoweredTests
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.PackageProofs.PathEstimates.Construction.TaylorPoly
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A controlled family with the side powers below an outer one
 
 Every member of a controlled family whose side power exceeds an outer one is replaced by its test of side power two.
@@ -34,7 +12,6 @@ in the rooms of the old ones; all controls pass to them. They are the evaluation
 Source: `02-flags.tex:338–364,581–697,729–774`; `03-separation.tex:91–147`;
 `04-calculus.tex:46–77,675–687,729–786,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -306,50 +283,6 @@ theorem exists_familyOfLowered (A : ControlledPacketTests F b R ι) {p : Angular
       rw [(keeps i).ordinary]
       exact O.comparison i sign' j' j u v old (after i cut) }⟩
 
-/-- Every controlled tuned family in common angular rooms has a second family with the same paths, real backgrounds
-and ordinary functions whose side powers are at most a given outer one. Its members start before every column which
-pays one common threshold. Source: `02-flags.tex:581–697,729–774,793–835`; `03-separation.tex:91–147`;
-`04-calculus.tex:46–77,675–687,795–812`. -/
-theorem controlledFamily_loweredFamily (anchors : PacketRegimeWitness C) (A : ControlledPacketTests F b R ι)
-    (order : 2 ≤ R.jetOrder) (taylor : 7 ≤ R.taylorOrder)
-    (tuned : ∀ i, TunedFreeRules (A.test i).path) {p : AngularParameters m}
-    (angular : ∀ i, (A.test i).InAngularRoomsAt p) {outer : ℝ} (outer2 : 2 < outer) :
-    ∃ (H : RateThreshold m) (B : ControlledPacketTests F b R ι), CommonFar A H ∧
-      (∀ i, KeepsMember A i (B.test i)) ∧ (∀ i, (B.test i).InAngularRoomsAt p) ∧
-      (∀ i, (B.test i).geometry.sidePower ≤ outer) ∧ (∀ i, TunedFreeRules (B.test i).path) ∧
-      B.threshold = A.threshold ∧
-      (∀ M, Nonempty (OrdinaryTaylorControl A M) → Nonempty (OrdinaryTaylorControl B M)) ∧
-      ∀ i u, (A.test i).workingAnchor - R.backstep ≤ u → H.Ready (A.test i).path u →
-        (B.test i).workingAnchor - R.backstep ≤ u := by
-  classical
-  obtain ⟨H₀, K, power, error, common₀, lowered⟩ :=
-    controlledFamily_loweredTests anchors A order taylor tuned angular outer2
-  obtain ⟨H, common, columns⟩ := common₀.first_persistent_column
-  choose s cut _ first later using columns
-  have member (i : ι) : ∃ T : PacketTest F n b R, (T = A.test i ∧ (A.test i).geometry.sidePower ≤ outer) ∨
-      LoweredTest A i p K power error (s i) T := by
-    rcases le_or_gt (A.test i).geometry.sidePower outer with le | gt
-    · exact ⟨A.test i, .inl ⟨rfl, le⟩⟩
-    · obtain ⟨T, low⟩ := lowered i (s i) (cut i) (fun u hu => (later i u hu.le).2) gt
-      exact ⟨T, .inr low⟩
-  choose T each using member
-  obtain ⟨B, tests, threshold, keeps, controls⟩ := exists_familyOfLowered A (p := p) (K := K) (power := power)
-    (error := error) T fun i => (each i).imp And.left fun low => ⟨s i, cut i, low⟩
-  subst tests
-  refine ⟨H, B, common, keeps, fun i => ?_, fun i => ?_, fun i => ?_, threshold, controls, fun i u after ready => ?_⟩
-  · rcases each i with ⟨same, _⟩ | low
-    · rw [same]; exact angular i
-    · exact low.angular
-  · rcases each i with ⟨same, le⟩ | low
-    · rw [same]; exact le
-    · rw [low.side_power]; exact outer2.le
-  · have k := keeps i
-    exact (tuned i).of_same_free k.free_log k.anchor (fun l => congrFun k.marks _) fun l => congrFun k.reference _
-  · rcases each i with ⟨same, _⟩ | low
-    · rw [same]; exact after
-    · rw [← (B.test i).geometry_backstep, low.start]
-      exact first i u after ready
-
 /-- A family which keeps the paths and real backgrounds of the reference family, and which starts before every ready
 column, evaluates the reference family in every chart.
 Source: `04-calculus.tex:46–77,675–687,795–812,839–855`. -/
@@ -373,7 +306,5 @@ def evaluationFamilyOfKeeps {q : ℕ} {Tag' : Type} {u : Space q} {P : OrdinaryI
       exact target.1.2.1 e (threshold ▸ he) shape
     · rw [(keeps i).evaluate]
       exact target.1.2.2 e he
-
-#print axioms controlledFamily_loweredFamily
 
 end Hilbert16.CleanRoom

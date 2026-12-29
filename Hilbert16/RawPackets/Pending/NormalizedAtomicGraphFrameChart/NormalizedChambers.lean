@@ -1,20 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.FlagSequences.Extensions
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineLinearForms
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.FiniteAffineRooms
+import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineLinearForms
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ModelLinearReadings
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # The actual normalized call chambers on one flag product room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

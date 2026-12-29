@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
+import Hilbert16.OneRateLayers.CoefficientBasics
 /-!
 # Taylor coefficients commute with a parameter derivative
 -/

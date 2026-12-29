@@ -1,32 +1,10 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Atlas.Basic
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
 import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PositiveCenterCellSplit
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
 import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.PureTimeContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
+import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
+import Hilbert16.ScalarSubdivision.PositiveCenterCellSplit
 import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
+import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
 /-! # Literal chart atlases on prepared cells of a critical branch
 
 On one prepared cell of a critical branch the moving center is one of the
@@ -51,10 +29,6 @@ def _root_.Hilbert16.Blueprint.ScalarIdentityPiece.ChartAtlasOver (L : ScalarIde
     (W : Set (Space (a + 2))) : Prop :=
   ∀ X : ScalarIdentityPiece A, X.region ⊆ L.region → X.region ⊆ W →
     (∀ x ∈ X.region, X.coordinate x = L.coordinate x) → X.HasLiteralChartAtlas
-
-theorem chartAtlasOver_mono_set {L : ScalarIdentityPiece A} {W W' : Set (Space (a + 2))}
-    (hW : W' ⊆ W) (h : L.ChartAtlasOver W) : L.ChartAtlasOver W' :=
-  fun X h1 h2 h3 => h X h1 (h2.trans hW) h3
 
 /-- A parameter-only change of Euler clock keeps the property that subpieces
 over `W` have literal chart atlases. Source: 09-subdivision.tex:78–105,746–764. -/

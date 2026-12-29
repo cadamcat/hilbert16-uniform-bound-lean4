@@ -1,11 +1,6 @@
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Order.Filter.Finite
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.RegularLevelChart
 import Hilbert16.ProjectionCount.SquareFibers
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Persistence of finite selections of regular solutions
 
@@ -113,8 +108,3 @@ theorem square_fiber_bound_of_ae_retained {b n : ℕ}
     (Measure.dense_of_ae (μ := volume) hN) N (fun _ hp => hp)
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.square_fiber_local_branch
-#print axioms Hilbert16.ProjectionCount.finite_square_fiber_selection_persists
-#print axioms Hilbert16.ProjectionCount.square_fiber_bound_of_dense_retained
-#print axioms Hilbert16.ProjectionCount.square_fiber_bound_of_ae_retained

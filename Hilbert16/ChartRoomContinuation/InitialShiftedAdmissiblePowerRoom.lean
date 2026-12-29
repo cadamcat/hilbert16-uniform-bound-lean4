@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialRoomBufferPower
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-! # The angular room at a corrected polynomial side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -107,7 +100,5 @@ theorem initialShiftedAdmissiblePowerRoom_exists_from_cut
     · change frz (fun v => side v + 2 * sw v) cut u < base.upper u
       rw [frz_of_le past.le, upperEq u past]
       exact upperBound u (cutLe.trans_lt past)
-
-#print axioms initialShiftedAdmissiblePowerRoom_exists_from_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.OuterPhase
 /-!
 Angular estimates are preserved when their positive constant, buffer power
@@ -191,23 +190,5 @@ noncomputable def enlargeAngularControls (geometry : AngularGeometry P)
         (geometry.exceptional_large_speed sign j hj u hu (hconstant.trans_lt hlarge))
     inward_buffer := fun sign j z hz hside =>
       (add_le_add_right (hbufferTerm sign j z hz) _).trans (geometry.inward_buffer sign j z hz hside) }
-
-/-- Numerical enlargement is itself an angular narrowing with identical
-domains and all inner determinations and joins retained exactly. -/
-noncomputable def enlargeAngularNarrowing (geometry : AngularGeometry P) (p : Fin m)
-    (constant : ℝ) (hconstant : geometry.constant ≤ constant)
-    (bufferPower : ℕ) (hbuffer : geometry.bufferPower ≤ bufferPower)
-    (error : VanishingModulus) (herror : ∀ u, geometry.error.value u ≤ error.value u) :
-    AngularNarrowing geometry p where
-  geometry := enlargeAngularControls geometry constant hconstant bufferPower hbuffer error herror
-  domains := fun _ _ => subset_rfl
-  logarithms := fun _ _ => rfl
-  backgrounds := fun _ _ => rfl
-  weight := le_rfl
-  power := le_rfl
-  inner_epsilon := fun _ _ => rfl
-  inner_joins := fun _ _ _ _ _ _ => rfl
-  inner_rooms := fun _ _ _ _ _ _ => ⟨rfl, rfl⟩
-  coupled_subset := fun _ => subset_rfl
 
 end Hilbert16.PackageProofs.HolomorphicProxies

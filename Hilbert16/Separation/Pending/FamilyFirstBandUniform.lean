@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GoodCollarMargin
-import Hilbert16.Blueprint.Systems
+import Hilbert16.RootTargets.RootThreshold
 import Hilbert16.RootTargets.RootControl
 import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootThreshold
-import Hilbert16.RootTargets.RootWidths
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.SuccessorFamilies
 import Hilbert16.Separation.UniformFamilies
 /-!

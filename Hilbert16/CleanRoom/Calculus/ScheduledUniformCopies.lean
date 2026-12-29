@@ -1,32 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListCopies
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
+import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
+import Hilbert16.CleanRoom.Calculus.ScheduledInternalEntries
+import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
 /-! # The measured answers of the visible occurrences
 
 An evaluation can read the same old occurrence several times. Pull
@@ -36,7 +12,6 @@ of the very same old answer.
 Source: `03-separation.tex:91–112,142–172,191–205`,
 `04-calculus.tex:34–77,199–241,407–432,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -164,9 +139,6 @@ theorem UniformFloors.comap (measured : S.UniformFloors) (index : Fin s → Fin 
       rw [← eq]
       exact fit e' he')
     exact ⟨kept, fun e he => fitted (index e) (mem_image_of_mem index he)⟩
-
-#print axioms ShortWindows.comap
-#print axioms UniformFloors.comap
 
 end PreparedListAnswerData
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

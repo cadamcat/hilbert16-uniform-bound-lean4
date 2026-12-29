@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
 import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalKernelCorner
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Bounded original terminal corners from actual finite tuples -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

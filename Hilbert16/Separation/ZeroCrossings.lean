@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
 /-!
 A continuous real slice whose zeros all cross downwards has a unique
 zero and the prescribed sign on either side. Negative derivatives are
@@ -136,8 +134,3 @@ theorem zero_signs_of_negative_deriv_at_zeros {f : ℝ → ℝ} {a b r : ℝ}
   exact zero_crossing_of_hasDerivAt_neg hfd hd hz
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.zero_crossing_of_hasDerivAt_neg
-#print axioms Hilbert16.Separation.zero_eq_of_downward_crossings
-#print axioms Hilbert16.Separation.zero_signs_of_downward_crossings
-#print axioms Hilbert16.Separation.zero_signs_of_negative_deriv_at_zeros

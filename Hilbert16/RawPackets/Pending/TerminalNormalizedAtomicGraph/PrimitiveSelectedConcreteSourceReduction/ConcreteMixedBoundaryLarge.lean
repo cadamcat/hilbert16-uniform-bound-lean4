@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargePreparedSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalProfileDecay
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedSlopeData
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedMiddle
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
 /-! # Divergent boundary sources with a concrete plan
 
 The shifted clock diverges. The undamped factory supplies the concrete
@@ -26,7 +10,6 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778;
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -95,16 +78,5 @@ theorem mixed_boundary_large_source_forward (D : MixedBoundaryClockData C sequen
   · exact hA₀A.trans (hb.2.1.trans (mul_le_mul_of_nonneg_left ht.1 (positive n).1.le))
   · exact hA₀A.trans (hb.2.1.trans (mul_le_mul_of_nonneg_left
       (by linarith only [ht.2]) (positive n).1.le))
-
-theorem mixed_boundary_large_source_concrete (D : MixedBoundaryClockData C sequence)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (limit : Space a) (converges : Tendsto
-      (fun n => (PrimitiveCertificate.mixed S C).withoutClocks (sequence n)) atTop (𝓝 limit))
-    (largeL : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (largeW : Tendsto (fun n => (D.arguments (sequence (D.subsequence n))).2.1) atTop atTop) :
-    ∃ F : MixedBoundaryLargeSource D limit, PrimitiveLibraryConcretePlanSources F.source.library := by
-  obtain ⟨F, forward⟩ := mixed_boundary_large_source_forward D admitted working limit converges largeL largeW
-  exact ⟨F, forward.concretePlans⟩
 
 end Hilbert16.RawPackets

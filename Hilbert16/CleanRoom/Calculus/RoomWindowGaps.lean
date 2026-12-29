@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.RoomFamily
 import Hilbert16.CleanRoom.Calculus.SelectedRoomWindowReads
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Solved room gaps for controlled families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -63,42 +41,6 @@ namespace SheetGraph
 
 variable (G : SheetGraph X L weight)
 
-def RoomWindowSolvedJetsIn (σ : G.SheetRoom) (Qold : PacketRequest m (n + q) k (Fin.append b u)) (keep K : ℕ) (β : ℝ)
-    (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ) (lead : ℝ) : Prop :=
-      ∀ {Q : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b Q ι),
-        side ≤ Q.minimumSideWeight → (∀ j, Q.maximumJoinEpsilon j ≤ join j) →
-        (∀ j, 4 * Q.maximumJoinEpsilon j ≤ Qold.maximumJoinEpsilon j) → jets ≤ Q.jetOrder → jets ≤ Q.taylorOrder →
-        Q.backstep ≤ β → Q.backstep < Qold.backstep → G.RoomFamily σ A →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - Q.backstep)) →
-        (∀ i u, (A.test i).geometry.commonStart < u → (LeftSlack.consecutiveFloor m).Ready (A.test i).path u) →
-        RoomBox σ Q V →
-        G.WindowJetRead σ Qold keep K V A lead
-
-/-- The gaps of the solved determinations for controlled families, read from a fixed lead past their cuts.
-Source: `03-separation.tex:461–482,1380–1389`; `04-calculus.tex:46–77,795–869,927–1004`. -/
-def RoomWindowSolvedGapsLed (σ : G.SheetRoom) (Qold : PacketRequest m (n + q) k (Fin.append b u)) (keep K : ℕ) (β : ℝ)
-    (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ) (lead : ℝ) : Prop :=
-      ∀ {Q : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b Q ι),
-        side ≤ Q.minimumSideWeight → (∀ j, Q.maximumJoinEpsilon j ≤ join j) →
-        (∀ j, 4 * Q.maximumJoinEpsilon j ≤ Qold.maximumJoinEpsilon j) → jets ≤ Q.jetOrder → jets ≤ Q.taylorOrder →
-        Q.backstep ≤ β → Q.backstep < Qold.backstep → G.RoomFamily σ A →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - Q.backstep)) →
-        (∀ i u, (A.test i).geometry.commonStart < u → (LeftSlack.consecutiveFloor m).Ready (A.test i).path u) →
-        RoomBox σ Q V →
-        G.WindowGapRead σ Qold keep K V A lead
-
-/-- The gaps of the solved determinations from their jets, a lead past the cuts fixed before the family.
-Source: `04-calculus.tex:46–77,795–869,927–1004`. -/
-theorem exists_roomWindowSolvedGaps_at (σ : G.SheetRoom) (Qold : PacketRequest m (n + q) k (Fin.append b u)) (keep K : ℕ)
-    (two : 2 ≤ K) (β : ℝ) {V : Set (Space n)} {side : ℝ} {join : Fin m → ℝ} {jets : ℕ} {lead : ℝ}
-    (solved : G.RoomWindowSolvedJetsIn σ Qold keep K β V side join jets lead) :
-    G.RoomWindowSolvedGapsLed σ Qold keep K β V side join jets lead := by
-  intro Q ι A hside hjoin hjoinOld hjet htaylor hback hshort fam explicit floor fit
-  exact WindowJetRead.gaps G two
-    (solved A hside hjoin hjoinOld hjet htaylor hback hshort fam explicit floor fit)
-
 end SheetGraph
-
-#print axioms SheetGraph.exists_roomWindowSolvedGaps_at
 
 end Hilbert16.CleanRoom

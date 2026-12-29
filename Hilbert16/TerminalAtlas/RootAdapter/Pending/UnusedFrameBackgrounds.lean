@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
 /-! # Background identity transitions of a retested chart
 
 At an admitted unused transition, the background representatives
@@ -16,7 +8,6 @@ of the parent and its zero child evaluate the same holomorphic
 chart background. The scalar uses its own raw comparison.
 Source: `04-calculus.tex:141–158,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -72,7 +63,5 @@ theorem Unused.of_frame_and_raw (node : Fin m ↪o Fin M)
       E.background (complexOrdinaryPart x) (node i) else 0) =
     (if (0 : Space a.band.val) = 0 then E.background (complexOrdinaryPart x) (node i) else 0)
   simp only [zeroChild, if_pos rfl]
-
-#print axioms Unused.of_frame_and_raw
 
 end Hilbert16.CleanRoom.Refinement

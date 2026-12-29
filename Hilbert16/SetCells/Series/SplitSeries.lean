@@ -1,7 +1,6 @@
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import Hilbert16.SetCells.Series.SplitWords
-import Hilbert16.TerminalModels.MultilinearCoordinates
 import Hilbert16.TerminalModels.SeriesMultipliers
 /-!
 # Convergent split series

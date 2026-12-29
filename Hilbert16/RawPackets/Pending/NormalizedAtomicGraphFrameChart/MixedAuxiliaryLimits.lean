@@ -1,7 +1,6 @@
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.CallArgumentAnalysis
 /-! # Divergence of the actual unbalanced mixed auxiliary ratio -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences

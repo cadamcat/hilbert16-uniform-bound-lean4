@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FactorDomain
-import Hilbert16.CleanRoom.FactorRequest
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.LocalElimination.TestLaws
 /-! # Owning domains at guarded uses of differentiated coefficients -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -57,8 +48,5 @@ theorem factorDomain_use (paid : (factorRequest C law i R).Refines W)
   · have lt := Nat.lt_of_le_of_ne (Nat.le_of_lt_succ u.label.1.isLt) last
     exact covers ⟨_,lt⟩ (Or.inl rfl) cover
       (Hilbert16.ExponentialMonomial.displayedUse_belowSide t u ⟨_,lt⟩ rfl guard hz)
-
-#print axioms factorDomain_label
-#print axioms factorDomain_use
 
 end Hilbert16.CleanRoom.Calculation

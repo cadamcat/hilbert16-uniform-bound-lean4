@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 /-! # The retained working room of a residual additive primitive
@@ -10,7 +9,6 @@ bounds refer to the same certificate and the same original solution.
 Source: 10-terminal.tex:973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

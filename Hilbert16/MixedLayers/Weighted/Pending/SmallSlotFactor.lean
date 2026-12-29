@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotFactor
 import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
+import Hilbert16.MixedLayers.Weighted.Pending.FastSlotFactor
 noncomputable section
 
 namespace Hilbert16.MixedLayers

@@ -1,50 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeGerms
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
-import Hilbert16.CleanRoom.Calculus.DerivativeListRule
-import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RetainedDependentListItems
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolGerms
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolMarks
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
-import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledMatchingClosure
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredDerivative
-import Hilbert16.CleanRoom.Calculus.ScheduledOperandItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformTransfers
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.DerivativeListRule
+import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
 /-! # Independent differentiation on an order-dependent chart
 
 The retained derivative has the same ordinary domain as its
@@ -54,7 +11,6 @@ its original records at the fixed coherence order.
 Source: `03-separation.tex:91–112,142–172,191–205`;
 `04-calculus.tex:34–77,95–109,223–241,291–313,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -96,7 +52,5 @@ theorem ScheduledSourcedChart.derivative (H : ScheduledSourcedChart V near order
     (DerivativeRule.scheduledOperand_transfersFloors (slot := slot) (H.shape x) dependent
       H.answers.toPreparedListAnswerData finSuccEquivLast)
     (f.heldMatching listed items (retainedKept_readsWords hm (Y x).core datum.choose slot) H.growth (H.shape x))
-
-#print axioms ScheduledSourcedChart.derivative
 
 end Hilbert16.CleanRoom.Route

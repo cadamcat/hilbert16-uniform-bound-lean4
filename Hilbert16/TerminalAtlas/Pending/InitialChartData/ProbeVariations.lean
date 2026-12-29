@@ -1,17 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Pending.AngularRangeOpen
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundDefect
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeProbeTests
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbePaths
 /-! # Every-order chart variations for exponential probe returns -/
 

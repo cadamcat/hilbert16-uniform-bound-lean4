@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarSegment
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.LogBranchJets
 import Hilbert16.CleanRoom.Calculus.TaylorProducts
-import Hilbert16.CleanRoom.Calculus.WeightedCurveJets
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # The Taylor centres of a branch along two far curves
 
 Two real curves of ordinary inputs and free logarithms over far points, which have almost the same complex
@@ -20,7 +10,6 @@ value at one height, give almost the same Taylor centre of a function with small
 curves are joined by segments, and the velocity has a small Taylor centre in each coordinate.
 Source: `04-calculus.tex:664–669,825–855,927–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -397,7 +386,5 @@ theorem curveCentre_comparison (n k M : ℕ) {power : ℝ} (power0 : 0 ≤ power
     _ ≤ ((Fintype.card (Fin (n + k)) : ℝ) * ((M + 1 : ℝ) ^ 2 * (chain * 2)) + 1) * (paid * (δ + |v| ^ (M + 1))) := by
         linarith
     _ = _ := by ring
-
-#print axioms curveCentre_comparison
 
 end Hilbert16.CleanRoom

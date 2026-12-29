@@ -1,21 +1,11 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskCutoff
-import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedCapCorrectionDisk
-import Hilbert16.CleanRoom.Calculus.PreparedCapLargeDisk
-import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.CleanRoom.Calculus.PreparedCapSmallGapJet
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerDisk
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskJets
 import Hilbert16.CleanRoom.Calculus.PreparedNativeBackgroundDisk
+import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskCutoff
+import Hilbert16.CleanRoom.Calculus.PreparedCapSmallGapJet
+import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerDisk
 /-! # The finite angular jet of a retained free gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -239,7 +229,5 @@ theorem nativeFreeGapJets (F : FlagSignature m k) {width C : ℝ} (widthPositive
     have dep := (links zero).1
     rw [initial, matchNode] at dep
     exact (dep (mem_range_self next)).elim
-
-#print axioms nativeFreeGapJets
 
 end Hilbert16.CleanRoom

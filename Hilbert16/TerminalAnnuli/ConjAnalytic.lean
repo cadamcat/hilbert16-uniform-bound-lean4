@@ -1,7 +1,4 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-!
 # Conjugation of holomorphic functions of several variables
 
@@ -141,10 +138,5 @@ theorem symmField_realValue (F : BoundedAnalyticField n) (x : Space n)
   have := symmField_real F x hx
   show ((symmField F).value (complexify x)).re = (F.value (complexify x)).re
   rw [this]
-
-#print axioms analyticOnNhd_conj_conj
-#print axioms symmField
-#print axioms symmField_conj
-#print axioms symmField_realValue
 
 end Hilbert16.TerminalAnnuli

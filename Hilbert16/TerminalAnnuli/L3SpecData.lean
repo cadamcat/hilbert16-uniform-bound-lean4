@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
 import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.LogField
-import Hilbert16.TerminalAnnuli.LogSpec
 /-!
 # Small-slope logarithmic specs of a straightening cell
 
@@ -387,9 +378,5 @@ def l3SpecData (hβq : ∀ j, (βq j : ℝ) = T.β j)
     l3_flat T hβq o0r ho0r pc Amax hA Rz ρη ρX hρη hρX hAmax E H z η hE hH hz hη hEf hHf
 
 end Spec
-
-#print axioms L3Rates.left_fast_rate
-#print axioms L3Rates.right_slow_rate
-#print axioms l3SpecData
 
 end Hilbert16.TerminalAnnuli

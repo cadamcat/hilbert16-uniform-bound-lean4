@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Analytic.ChangeOrigin
-import Hilbert16.Preparation.Isolation
 import Hilbert16.Preparation.Refinement
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.Isolation
 /-!
 # Local isolated-zero finiteness from analytic cell refinement
 
@@ -75,10 +74,5 @@ theorem AnalyticCellRefinement.localIsolatedZeroFiniteness
   refine ⟨c, hc, hfin.subset ?_⟩
   rintro y ⟨hy, hiso⟩
   exact ⟨Q y, ⟨hQcube y hy, hisoQ y hiso⟩, hTQ y⟩
-
-/-- Analytic cell refinement excludes accumulating isolated zeros in retained open domains. -/
-theorem AnalyticCellRefinement.analyticExtensionNoAccumulation
-    (h : AnalyticCellRefinement) : AnalyticExtensionNoAccumulation :=
-  analyticExtensionNoAccumulation_of_localIsolatedZeroFiniteness h.localIsolatedZeroFiniteness
 
 end Hilbert16.Preparation

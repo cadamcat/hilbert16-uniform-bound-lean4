@@ -1,85 +1,21 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastCentralDefs
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastCentralPassage.Expansion
-import Hilbert16.MixedLayers.FastChartConstruction
-import Hilbert16.MixedLayers.FastPreChartData
 import Hilbert16.MixedLayers.FastPreChartLeaves
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.UnbalancedMechanism
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.CostControl
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastArrayBefore
 import Hilbert16.MixedLayers.Weighted.Pending.FastBinChildBall
+import Hilbert16.MixedLayers.Weighted.Pending.FastConstantsExist
+import Hilbert16.MixedLayers.Weighted.Pending.FastLeadChild
+import Hilbert16.MixedLayers.Weighted.Pending.FastArrayBefore
 import Hilbert16.MixedLayers.Weighted.Pending.FastBinIndependent
-import Hilbert16.MixedLayers.Weighted.Pending.FastBinTransitionEstimate
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralBall
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralCover
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralIndependent
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralReal
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralRealMem
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralReference
 import Hilbert16.MixedLayers.Weighted.Pending.FastChargeSlot
 import Hilbert16.MixedLayers.Weighted.Pending.FastClockLead
-import Hilbert16.MixedLayers.Weighted.Pending.FastExponentBefore
-import Hilbert16.MixedLayers.Weighted.Pending.FastFinalAgree
 import Hilbert16.MixedLayers.Weighted.Pending.FastFinalBinSnoc
 import Hilbert16.MixedLayers.Weighted.Pending.FastFinalZeroSectionBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastLeadChild
 import Hilbert16.MixedLayers.Weighted.Pending.FastMonoidFinite
-import Hilbert16.MixedLayers.Weighted.Pending.FastNeighbourClose
-import Hilbert16.MixedLayers.Weighted.Pending.FastPassageBox
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleCoefficients
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleCoefficientsReal
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleCollar
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleComplexShift
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleCrossing
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleDetuning
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleFactorsReal
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleFamily
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleInverseFirst
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleInverseLate
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleInverseValue
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleUnitNeZero
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioInitial
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioRegular
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioShape
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastStageClose
-import Hilbert16.MixedLayers.Weighted.Pending.FastTerminalLeaf
-import Hilbert16.MixedLayers.Weighted.Pending.FastTransition
 import Hilbert16.MixedLayers.Weighted.Pending.FastValueZero
-import Hilbert16.MixedLayers.Weighted.Pending.FastWideRoomOpen
 import Hilbert16.MixedLayers.Weighted.Pending.SourceCosineClock
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.PreChart
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-! # The fast chart as a formula of its constants
 
 The weighted chart of fast damping is a definite record: it is computed
@@ -87,7 +23,6 @@ from the primary geometry, the compatible charts, the constants of the
 cutoffs and one continued passage. A retest reads these formulas again.
 Source: `08-mixed.tex:771–815,918–1225,1366–1423`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -248,5 +183,4 @@ def fastSourceChart (h : S.damped = true) (P : MixedFastPassage S) (g : MixedUnb
     (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ) (word : List (Fin a)) :
     MixedWeightedChart word A := (fastSourcePreChart h P g Φ κ word).toChart
 
-#print axioms fastSourceChart
 end Hilbert16.MixedLayers

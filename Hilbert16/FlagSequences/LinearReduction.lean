@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.Directions
 /-!
 # Linear reduction of finite real sequences
@@ -291,13 +289,5 @@ theorem linear_reduction {r : ℕ} (input : ℕ → Space r) :
 end Hilbert16.FlagSequences
 
 namespace Hilbert16.Blueprint.Packages
-
-/-- Finite linear reduction into ordered divergent scales and convergent
-ordinary coordinates. Source: 02-flags.tex:92–118. -/
-theorem flag_linear_reduction_proof {r : ℕ} (input : ℕ → Space r) :
-    Nonempty (LinearFlagReduction input) :=
-  Hilbert16.FlagSequences.linear_reduction input
-
-#print axioms flag_linear_reduction_proof
 
 end Hilbert16.Blueprint.Packages

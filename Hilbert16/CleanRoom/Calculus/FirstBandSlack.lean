@@ -6,7 +6,6 @@ constant fixed by the bound of the gaps and the power of the height, the power o
 most the square of an eighth of the slack.
 Source: `02-flags.tex:581–697`; `03-separation.tex:114–147,276–277`; `04-calculus.tex:675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

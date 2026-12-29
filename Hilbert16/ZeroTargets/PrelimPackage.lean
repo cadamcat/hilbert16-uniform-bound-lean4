@@ -1,62 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
-import Hilbert16.Blueprint.FlagCalculus.Isolation
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NarrowingStartColumns.Part1
-import Hilbert16.Blueprint.Pending.TerminalRealDecay
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.BoundedWeights
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.QuarterWeights
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.LargeSlopeCentral.ExponentialGap
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.PackageProofs.WideRectangleUpgrade.TransitionParameters
-import Hilbert16.Separation.BoundedSlopePackage
-import Hilbert16.Separation.ChildIsolationPackage
-import Hilbert16.Separation.LargeSlopePackage
-import Hilbert16.Separation.SourceEnvelopePackage
-import Hilbert16.Separation.SourceRatiosPackage
-import Hilbert16.Separation.TerminalIsolationPackage
-import Hilbert16.Separation.WeightedMaximumPackage
-import Hilbert16.Separation.WideRectanglePackage
-import Hilbert16.ZeroTargets.Basic
-import Hilbert16.ZeroTargets.ChildColumns.MovedChildColumns
-import Hilbert16.ZeroTargets.ChildZero
-import Hilbert16.ZeroTargets.DepthInduction
-import Hilbert16.ZeroTargets.DetGap
-import Hilbert16.ZeroTargets.EarlierFold
 import Hilbert16.ZeroTargets.GrowthTransfer
-import Hilbert16.ZeroTargets.MovedColumnsPackage
-import Hilbert16.ZeroTargets.RoomRay
-import Hilbert16.ZeroTargets.SelectedTest
-import Hilbert16.ZeroTargets.SiblingPass
+import Hilbert16.Separation.ChildIsolationPackage
 import Hilbert16.ZeroTargets.StepAssembly
-import Hilbert16.ZeroTargets.TerminalIsolation
+import Hilbert16.Separation.TerminalIsolationPackage
+import Hilbert16.ZeroTargets.MovedColumnsPackage
 import Hilbert16.ZeroTargets.TransportPackage
+import Hilbert16.Blueprint.Pending.TerminalRealDecay
+import Hilbert16.Separation.BoundedSlopePackage
+import Hilbert16.Separation.LargeSlopePackage
 /-
 Zero subtrees: the preliminary decay package.
 
@@ -97,8 +47,6 @@ theorem precedingUpgrade_of_weighted {Tag : Type} {m n k : ℕ}
       ratios L W).some
     (Blueprint.narrowing_commonStart_le_anchor L) hrule
 
-#print axioms precedingUpgrade_of_weighted
-
 /-- One earlier child is passed: isolate it, use the preliminary decay of
 its zero subtree for its weighted estimate and upgrade, and transport the
 upgrade to the parent path.
@@ -128,8 +76,6 @@ theorem earlierChildUpgrade_of_prelim {Tag : Type} {m n k : ℕ}
       exact (V.free_rules I.next.history).exists_freeNodeRule t)).some
   obtain ⟨B, ⟨up⟩⟩ := M.upgrade_back upgrade
   exact Blueprint.Packages.separation_child_upgrade_transport_proof I B up zero
-
-#print axioms earlierChildUpgrade_of_prelim
 
 /-- All finitely many earlier children are passed in increasing order.
 Source: 03-separation.tex:1240–1254. -/
@@ -200,8 +146,6 @@ theorem stepPrelim_of_packages {Tag : Type} {m n k : ℕ}
     (fun s => roomRay_eventually _ s _ C.firstBand_zero)
     (error_le_one_eventually _)
 
-#print axioms stepPrelim_of_packages
-
 /-- At the last level, isolate a zero terminal child at the exponent `N`;
 the last free normalizer turns the bounded terminal value into
 `exp(-N Z)` real decay on each sign, and the member value follows.
@@ -230,8 +174,6 @@ theorem terminalPrelim_of_packages {Tag : Type} {m n k : ℕ}
       (coupledDomain_ray_eventually _ s _ _ (firstBand_le_any p) C.firstBand_zero)
   exact familyPrelim_of_terminal selection' B' i rfl bnd
 
-#print axioms terminalPrelim_of_packages
-
 end Hilbert16.ZeroTargets
 
 namespace Hilbert16.Blueprint.Packages
@@ -258,5 +200,3 @@ theorem separation_zero_subtree_preliminary_proof
     selection Q B zero
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.separation_zero_subtree_preliminary_proof

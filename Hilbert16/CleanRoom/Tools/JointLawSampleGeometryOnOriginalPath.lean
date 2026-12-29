@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.SideRoomsAtLargerConstant
-import Hilbert16.CleanRoom.Tools.JointLawRetunedAngularGeometry
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
 import Hilbert16.CleanRoom.Tools.JointLawRetunedNativeGeometry
 /-! # Sample geometry on the original free path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -107,8 +101,5 @@ theorem AngularGeometry.exists_onOriginalSamplePath (G : AngularGeometry Q)
   obtain ⟨lowerEq, good, side, collar, _, _⟩ := contour sign j
   exact ⟨inside sign j, congrArg (fun det => (det sign j).logarithm) chart,
     congrArg (fun det => (det sign j).background) chart, lowerEq, good, side, collar⟩
-
-#print axioms FreePath.originalExceptional_of_retuned
-#print axioms AngularGeometry.exists_onOriginalSamplePath
 
 end Hilbert16.Blueprint

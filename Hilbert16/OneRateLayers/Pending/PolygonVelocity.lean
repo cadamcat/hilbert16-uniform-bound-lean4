@@ -1,5 +1,4 @@
 import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Velocities of the layer polygon
 -/

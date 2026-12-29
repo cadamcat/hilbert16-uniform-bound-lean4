@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.WeightedCurves.ChartColumns
 import Hilbert16.CleanRoom.WeightedCurves.FastColumnSweeps
-import Hilbert16.CleanRoom.WeightedCurves.SmallColumnSweeps
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SweepColumnDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
+import Hilbert16.CleanRoom.WeightedCurves.ChartColumns
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.FastSourceChart
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SmallSourceChart
 /-! # The real sweeps of the replayed weighted charts
@@ -34,7 +8,6 @@ The small-slope and fast-damping replay charts use the lattice sweeps
 of their own geometry and constants.
 Source: `08-mixed.tex:611–631,1285–1297,1510–1528`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -60,8 +33,5 @@ theorem fastSourceChart_columnSweeps (h : S.damped = true) (P : MixedFastPassage
   refine ⟨Cs, nonneg, fun Xv V => ?_⟩
   obtain ⟨H, comparison, sweeps⟩ := far Xv V
   exact ⟨H, comparison, fun O T controlled _ => sweeps O T controlled⟩
-
-#print axioms smallSourceChart_columnSweeps
-#print axioms fastSourceChart_columnSweeps
 
 end Hilbert16.MixedLayers

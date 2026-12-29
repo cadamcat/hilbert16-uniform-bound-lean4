@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ScalarFactorPullback
 import Hilbert16.ScalarSubdivision.ScalarFactorRooms
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
+import Hilbert16.ScalarSubdivision.ScalarFactorPullback
 /-! # Uniform scalar factor kernels before parameter maps are selected -/
 
 noncomputable section
@@ -41,7 +35,5 @@ theorem exists_profileScalarFactorKernels {n r : ℕ} (E : BoundedAnalyticField 
     exists_profileScalarFactors_explicit E id s hS hSD hzero hε
   exact ⟨δ, hδ, hδε, q, kernels, hexplicit, hv, hn,
     fun _ ordinary p hp X hX => hsmall (ordinary p) hp X hX⟩
-
-#print axioms exists_profileScalarFactorKernels
 
 end Hilbert16.ScalarSubdivision

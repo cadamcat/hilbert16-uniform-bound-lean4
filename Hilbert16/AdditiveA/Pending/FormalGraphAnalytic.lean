@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Analyticity of the formal graph coefficients -/
 
 noncomputable section

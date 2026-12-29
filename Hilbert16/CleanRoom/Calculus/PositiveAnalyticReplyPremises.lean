@@ -3,36 +3,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.UniformPositivePacketBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputBounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputBounds
 /-! # The output's bounds at the joint estimates of the frame and the members of a list
 
 In a reply of the analytic rule the output is evaluated at its demand `S` together with the uses of the source plans of
@@ -47,7 +20,6 @@ terminal marks, given their zero-prefix window and transition data
 (`PositiveAnalytic.exists_output_differentiatedBounds_of_frame`).
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–158,245–313,569–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -83,18 +55,6 @@ abbrev childDemand : PacketRequest m n k b :=
 /-- The demand of the frame and the members in a reply, at the controls `Q`. -/
 abbrev memberDemand : PacketRequest m n k b :=
   Q.withItems (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H) S)
-
-/-- The finite items and words of the operand demand are determined by those of the output
-and the selected joins of the working request. Source: `04-calculus.tex:34–39,95–127,245–313`. -/
-theorem memberDemand_listItems {O O' R R' : PacketRequest m n k b}
-    (joins : O'.retainedJoins = O.retainedJoins) (items : R.SameListItems R')
-    (words : R'.derivatives = R.derivatives) :
-    (memberDemand H O R).SameListItems (memberDemand H O' R') ∧
-      (memberDemand H O' R').derivatives = (memberDemand H O R).derivatives := by
-  let tree := Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H
-  have expanded := memberRequest_listItems A tree items
-  exact ⟨⟨expanded.labels, joins, expanded.domainUses, expanded.transitions,
-    expanded.normalizations, expanded.ordinaryDomainRequirements⟩, memberRequest_words A tree words⟩
 
 theorem childDemand_refines : (childDemand H Q S).Refines (memberDemand H Q S) :=
   withItems_refines_withItems Q (childUses_refines_member A _ S)
@@ -199,67 +159,12 @@ section Reading
 
 variable (H : RegularOperation A B) {O : PacketRequest m n k b} {ι : Type}
 
-/-- **The members read on a family with positive bounds.** A family on which every member has positive bounds, whose
-tests read the points of `fam` from the backstep `β` before its working anchors: with the same inputs, rooms, sides
-and fringes at least those of `fam`, ordinary tests in the admission ball of the operation, the zero-prefix domains
-of `Em` there and the zero-prefix lifts of `Em`, the lifts of `Em` at every band, the domains of `Em` there at the
-children of the zero prefixes below the last band, every word up to the length `N`, and thresholds readied by those of
-`fam`. It speaks of the members only.
-Source: `04-calculus.tex:46–77,197–205,540–605`. -/
-structure MemberReading (fam : ControlledPacketTests F b O ι) (Em : ∀ i e, PacketEvaluation (A.core e) (fam.test i))
-    (β : ℝ) (N : ℕ) where
-  request : PacketRequest m n k b
-  family : ControlledPacketTests F b request ι
-  evaluation : ∀ i e, PacketEvaluation (A.core e) (family.test i)
-  positive : ∀ e, UniformPositivePacketBounds (A.core e) (B e).zero.value family (fun i => evaluation i e)
-  words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N → w ∈ request.derivatives
-  ordinary : ∀ i sign j z, z ∈ ((family.test i).geometry.room sign j).domain →
-    dist ((family.test i).ordinary.value z) (fun j => (b j : ℂ)) ≤ admissionRadius H
-  anchor : ∀ i, (family.test i).workingAnchor ≤ (fam.test i).workingAnchor - β
-  input : ∀ i z, (fam.test i).input z = (family.test i).input z
-  below : ∀ i sign j, ((fam.test i).geometry.room sign j).belowSide ⊆ ((family.test i).geometry.room sign j).belowSide
-  fringe : ∀ i sign j, ((fam.test i).geometry.room sign j).fringe ⊆ ((family.test i).geometry.room sign j).fringe
-  room : ∀ i sign j, ((fam.test i).geometry.room sign j).domain ⊆ ((family.test i).geometry.room sign j).domain
-  domain : ∀ i e sign d z, (fam.test i).workingAnchor - β ≤ z.re →
-    z ∈ (Em i e).domain sign ⟨d, 0⟩ → z ∈ (evaluation i e).domain sign ⟨d, 0⟩
-  zero_lift : ∀ i e sign d, ((Em i e).raw sign ⟨d, 0⟩).lift = ((evaluation i e).raw sign ⟨d, 0⟩).lift
-  lift : ∀ i e sign j, (evaluation i e).lift sign j = (Em i e).lift sign j
-  child_domain : ∀ i e sign (j : Fin m), j.val + 1 < m → ∀ (c : ℝ) z, (fam.test i).workingAnchor - β ≤ z.re →
-    z ∈ (Em i e).domain sign (PacketLabel.child j 0 c) → z ∈ (evaluation i e).domain sign (PacketLabel.child j 0 c)
-  threshold : ∀ Hx : RateThreshold m, (∀ c ∈ Hx.comparisons, ∃ t ∈ family.threshold.comparisons, c.1 = t.1) →
-    ∃ Hy : RateThreshold m, (∀ c ∈ Hy.comparisons, ∃ t ∈ fam.threshold.comparisons, c.1 = t.1) ∧
-      ∀ i u, Hy.Ready (fam.test i).path u → Hx.Ready (family.test i).path u
-
 end Reading
 
 section NoMembers
 
 variable {A₀ : PacketTuple C 0} {B₀ : ∀ i, ZeroCoefficientData (A₀.core i)} (H₀ : RegularOperation A₀ B₀)
   {O : PacketRequest m n k b} {ι : Type}
-
-/-- An inhabitant: without members a family whose ordinary tests lie in the admission ball and whose request has the
-words up to `N` is its own reading at a backstep `β ≤ 0`. -/
-def MemberReading.ofNoMembers (fam : ControlledPacketTests F b O ι) (Em : ∀ i e, PacketEvaluation (A₀.core e) (fam.test i))
-    {β : ℝ} (hβ : β ≤ 0) {N : ℕ} (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N → w ∈ O.derivatives)
-    (ordinary : ∀ i sign j z, z ∈ ((fam.test i).geometry.room sign j).domain →
-      dist ((fam.test i).ordinary.value z) (fun j => (b j : ℂ)) ≤ admissionRadius H₀) :
-    MemberReading H₀ fam Em β N where
-  request := O
-  family := fam
-  evaluation := Em
-  positive e := e.elim0
-  words := words
-  ordinary := ordinary
-  anchor _ := by linarith
-  input _ _ := rfl
-  below _ _ _ := subset_rfl
-  fringe _ _ _ := subset_rfl
-  room _ _ _ := subset_rfl
-  domain _ e := e.elim0
-  zero_lift _ e := e.elim0
-  lift _ e := e.elim0
-  child_domain _ e := e.elim0
-  threshold Hx hx := ⟨Hx, hx, fun _ _ h => h⟩
 
 end NoMembers
 
@@ -333,10 +238,3 @@ theorem exists_output_differentiatedBounds_of_frame
 end Output
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberDemand_listItems
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.childDemand_mainDemand
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.frame_lifts_of_reads
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_output_differentiatedBounds_of_frame
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.logarithm_jet_eq_of_lifts
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.MemberReading.ofNoMembers

@@ -1,45 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.PreparedWindowRays
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.TrackedLater
-import Hilbert16.CleanRoom.Calculus.TrackedLaterClass
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowTrackedLater
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.PreparedWindowRays
+import Hilbert16.CleanRoom.Calculus.WindowTrackedLater
 /-! # Nested successor rooms of bounded ordinary strips
 
 The selected ray samples give later rooms inside the earlier ones.
@@ -50,7 +12,6 @@ Source: `02-flags.tex:581–634,659–697`; `03-separation.tex:43–54,91–112,
 `04-calculus.tex:34–77,95–158,223–241`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -555,9 +516,5 @@ theorem WindowTrackedPath.later_on_tail_of_class (T : WindowTrackedPath V near A
     extra extraPositive (P.working a) (fun D rooms carried seed refines order range => ?_) values wait
   exact horizontalPhase_belowSide P a word D rooms carried seed (fit.trans refines)
     (fit.taylor.trans order) (fun i sign j z here => room (range i sign j z here))
-
-#print axioms WindowTrackedPath.exists_inside_on_tail
-#print axioms WindowTrackedPath.later_on_tail_of_class_with_phase
-#print axioms WindowTrackedPath.later_on_tail_of_class
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.History
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.ImplicitRoots.RealBranch
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalModels.RealFactorCharts
 import Hilbert16.TerminalModels.RootFiberInvariance
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.ImplicitRoots.RealBranch
 /-! # The common analytic terminal branch of the old square -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -378,8 +364,5 @@ theorem exists_ordinary_terminal_limit_with_uniqueness :
 theorem exists_ordinary_terminal_limit : Nonempty (OrdinaryImplicitLimit P) := by
   obtain ⟨L, _, _, _, _⟩ := exists_ordinary_terminal_limit_with_uniqueness P
   exact ⟨L⟩
-
-#print axioms exists_ordinary_terminal_limit_with_uniqueness
-#print axioms exists_ordinary_terminal_limit
 
 end Hilbert16.CleanRoom

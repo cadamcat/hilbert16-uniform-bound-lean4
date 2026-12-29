@@ -1,27 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalJoinClock
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.InnerBackgroundDecay
-import Hilbert16.Separation.InnerProxyControl
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.InnerSourceCosts
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.InnerProxiesExist
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
 /-! # Clock bounds in the inner band defects
 
 Inward cutoff and join costs absorb the exponential rate loss of the
@@ -334,7 +311,5 @@ theorem exists_inward_band_defect_decay_threshold_at_clockWithin (G : CoupledFam
   obtain ⟨hlog, hscale⟩ := hmultiplier (A.test i).path (A.test i).geometry sign j q base r z
     hband hjp hpbase hbr horder herr
   exact ⟨hlog.trans hsum, fun hpr => (hscale hpr).trans hsum⟩
-
-#print axioms exists_inward_band_defect_decay_threshold_at_clockWithin
 
 end Hilbert16.CleanRoom

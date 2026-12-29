@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.FiniteInteriorCover
 import Hilbert16.ScalarSubdivision.RegularStateCuts
+import Hilbert16.ScalarSubdivision.FiniteInteriorCover
 /-! # Density after omitting finitely many regular clock levels -/
 
 noncomputable section
@@ -66,8 +64,5 @@ theorem scalarPiece_avoid_clock_levels_dense {d a : ℕ}
   regularClock_avoid_finite_dense (P.region_fiber_open p)
     (fun z hz => (P.coordinate_analytic p z hz).continuousAt.fst.continuousWithinAt)
     (scalarPiece_clock_fderiv_ne_zero P p) (fun i => c i p)
-
-#print axioms regularClock_avoid_finite_dense
-#print axioms scalarPiece_avoid_clock_levels_dense
 
 end Hilbert16.ScalarSubdivision

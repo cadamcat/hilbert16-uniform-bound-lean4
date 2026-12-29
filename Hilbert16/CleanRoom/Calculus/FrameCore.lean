@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.CleanRoom.Room
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # The zero scalar over a frame
 
 The backgrounds and the logarithms of a chart are defined on complex domains. When they have real values at one
@@ -17,7 +7,6 @@ locally constant determination over a product room, the zero scalar with this fr
 carries the frame to rooms which the original scalars of the chart need not reach.
 Source: `02-flags.tex:33–49`; `04-calculus.tex:46–77,90–158,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -135,7 +124,5 @@ def frameCore (Z : PacketCore Tag F n b) {U : Set (Space n)} {V : Set (Space k)}
     Cutoff := PEmpty
     cutoff := fun c => c.elim
     cutoff_real := fun c => c.elim }
-
-#print axioms frameCore
 
 end Hilbert16.CleanRoom

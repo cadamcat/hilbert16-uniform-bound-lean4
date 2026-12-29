@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Restricting one bounded tracked family to its selected samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -41,7 +26,5 @@ theorem WindowTrackedFamily.reindex {A : ControlledPacketTests F b R ι} {E : �
   · exact T.taylor.map fun H => ⟨H.constant, H.constant_positive, H.smallJets,
       fun i => H.real_jet_bound (index i), fun L i => H.positive_jet_small L (index i), fun i => H.comparison (index i)⟩
   · exact framePolyLabelGrowth_reindex A E index L _ (T.labels L fit)
-
-#print axioms WindowTrackedFamily.reindex
 
 end Hilbert16.CleanRoom.JointGrowth

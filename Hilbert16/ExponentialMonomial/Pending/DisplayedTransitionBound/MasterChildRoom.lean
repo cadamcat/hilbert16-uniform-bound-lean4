@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CommonTransitionRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RemainderExpansionJets
 import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinBasic
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RemainderExpansionJets
 /-!
 # Overlap, smoothness, and combination lemmas for common Taylor valuations
 -/
@@ -234,36 +222,5 @@ theorem TaylorRoom.mem_append_domain
     exact h1.2 ⟨f.1, hf1⟩
   · rw [dite_eq_right hf1]
     exact h2.2 ⟨f.1, (mem_termFactors_append f.2).resolve_left hf1⟩
-
-theorem exists_combined_taylorRoom
-    {C : PacketCore Tag F n b} {sign : Bool} {band : Fin m}
-    {α : Type*} (xs : List α) (termsOf : α → List (TaylorTerm m band.val))
-    {terms0 : List (TaylorTerm m band.val)}
-    (S0 : TaylorRoom C sign band terms0)
-    {x : ComplexSpace (n + k)} (hx0 : x ∈ S0.domain)
-    {L : Tag} (hL0 : S0.room.lift = L)
-    (hxs : ∀ a ∈ xs, ∃ Sa : TaylorRoom C sign band (termsOf a),
-      x ∈ Sa.domain ∧ Sa.room.lift = L) :
-    ∃ S : TaylorRoom C sign band (xs.foldr (fun a acc => termsOf a ++ acc) terms0),
-      x ∈ S.domain ∧ S.room.lift = L ∧
-      termFactors terms0 ⊆
-        termFactors (xs.foldr (fun a acc => termsOf a ++ acc) terms0) ∧
-      ∀ a ∈ xs, termFactors (termsOf a) ⊆
-        termFactors (xs.foldr (fun a acc => termsOf a ++ acc) terms0) := by
-  induction xs with
-  | nil =>
-      exact ⟨S0, hx0, hL0, Finset.Subset.rfl, fun _ h => (List.not_mem_nil h).elim⟩
-  | cons a xs ih =>
-      obtain ⟨Sa, hxa, hLa⟩ := hxs a List.mem_cons_self
-      obtain ⟨Stail, hxtail, hLtail, hsub0, hsub_xs⟩ :=
-        ih (fun b hb => hxs b (List.mem_cons_of_mem a hb))
-      have hlift : Sa.room.lift = Stail.room.lift := hLa.trans hLtail.symm
-      refine ⟨Sa.append Stail hlift,
-        Sa.mem_append_domain Stail hlift hxa hxtail, hLa, ?_, ?_⟩
-      · exact hsub0.trans (termFactors_append_right (termsOf a) _)
-      · intro b hb
-        rcases List.mem_cons.mp hb with rfl | hb'
-        · exact termFactors_append_left (termsOf b) _
-        · exact (hsub_xs b hb').trans (termFactors_append_right (termsOf a) _)
 
 end Hilbert16.ExponentialMonomial

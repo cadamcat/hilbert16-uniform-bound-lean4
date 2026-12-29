@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.CleanRoom.Tools.JointLawRetainedRoomEvaluation
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
 /-! # The original jet order on narrower response rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -60,5 +55,4 @@ def AngularGeometry.withSourceOrder {P Q : FreePath F} (old : AngularGeometry P)
     rw [← free, ← refs]
     exact G.free_path_jets sign j l r z band order (inside sign j held)
 
-#print axioms AngularGeometry.withSourceOrder
 end Hilbert16.CleanRoom.JointGrowth

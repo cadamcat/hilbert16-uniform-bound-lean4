@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffGtBounded
 import Hilbert16.Separation.CutoffGtLarge
-import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.JoinSlopeRatios
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
-import Hilbert16.Separation.TargetComparisons
+import Hilbert16.Separation.CutoffGtBounded
 /-!
 Source ratios in the two slope regimes, split by the actual source mechanism:
 selected joins, cutoffs whose leading child is at most the outer index, and

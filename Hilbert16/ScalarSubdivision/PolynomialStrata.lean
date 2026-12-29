@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
 import Hilbert16.ScalarSubdivision.CoefficientStrata
 /-! # Degree and support control on regular coefficient strata -/
 
@@ -32,14 +31,6 @@ theorem coefficientStratum_support_eq
       (lt_of_le_of_lt (hdegree y (S.subset j hy)) (Nat.lt_of_not_ge hk))
     simp only [hx0, hy0]
 
-theorem coefficientStratum_degree_eq
-    (hdegree : ∀ x ∈ B, (P x).natDegree ≤ N)
-    (S : RegularCoefficientStrata B (fun (i : Fin (N + 1)) x => (P x).coeff i.val))
-    (j : Fin S.count) (x y : Space n) (hx : x ∈ S.base j) (hy : y ∈ S.base j) :
-    (P x).natDegree = (P y).natDegree := by
-  unfold Polynomial.natDegree Polynomial.degree
-  rw [coefficientStratum_support_eq hdegree S j x y hx hy]
-
 theorem coefficientStratum_zero_iff
     (hdegree : ∀ x ∈ B, (P x).natDegree ≤ N)
     (S : RegularCoefficientStrata B (fun (i : Fin (N + 1)) x => (P x).coeff i.val))
@@ -62,8 +53,5 @@ theorem coefficientStratum_zero_or_nonzero
   · exact Or.inl (fun x hx => (coefficientStratum_zero_iff hdegree S j x v hx hv).mpr hz)
   · exact Or.inr (fun x hx hzero => hz
       ((coefficientStratum_zero_iff hdegree S j x v hx hv).mp hzero))
-
-#print axioms coefficientStratum_support_eq
-#print axioms coefficientStratum_zero_or_nonzero
 
 end Hilbert16.ScalarSubdivision

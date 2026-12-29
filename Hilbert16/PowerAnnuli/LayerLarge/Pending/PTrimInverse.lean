@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.PowerAnnuli.Large.ProdStep
 import Hilbert16.PowerAnnuli.LayerLarge.PTrim
-import Hilbert16.PowerAnnuli.Long.StepRev
 import Hilbert16.PowerAnnuli.Long.TrimInverse
-import Hilbert16.PowerAnnuli.Short.StepFlow
 /-!
 # The product-step trim is a local diffeomorphism: `ptrimMap_hasDerivAt_ne`
 -/

@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Band expansions of tails
 
@@ -98,30 +78,6 @@ def bandPart (i : Fin m) (π : Space i.val) (R : PacketRequest m n k b) : Packet
     labels := (tailRequested i π R).labels.filter (fun x => x.2.1.val = i.val)
     domainUses := R.domainUses.filter (fun u => decide (u.label.1.val = i.val))
     transitions := R.transitions.filter (fun t => decide (t.band = i)) }
-
-/-- The same band selection keeps covered labels, uses and transitions.
-Source: 03-separation.tex:132–147; 04-calculus.tex:101–127,356–390. -/
-theorem bandPart_heldDemandsKept (i : Fin m) (π : Space i.val)
-    {R Q : PacketRequest m n k b} (kept : WordsItemsKept R Q) :
-    WordsItemsKept (bandPart i π R) (bandPart i π Q) := by
-  classical
-  have tail := tailRequested_heldDemandsKept i π kept
-  refine ⟨kept.1, ?_, ?_, kept.2.normalizations, ?_, ?_⟩
-  · intro j hj l mem touches
-    obtain ⟨listed, band⟩ := Finset.mem_filter.mp mem
-    exact Finset.mem_filter.mpr ⟨tail.2.labels j hj l listed touches, band⟩
-  · intro j hj u mem touches
-    obtain ⟨listed, band⟩ := List.mem_filter.mp mem
-    exact List.mem_filter.mpr ⟨kept.2.uses j hj u listed touches, band⟩
-  · intro j hj t mem before fresh
-    obtain ⟨listed, band⟩ := List.mem_filter.mp mem
-    have bound : t.band = i := of_decide_eq_true band
-    have parent := tail.2.transitions j hj t listed before
-      (fun old => fresh (List.mem_filter.mpr ⟨old, band⟩))
-    exact Finset.mem_filter.mpr ⟨parent, congrArg Fin.val bound⟩
-  · intro j hj t mem earlier
-    obtain ⟨listed, band⟩ := List.mem_filter.mp mem
-    exact List.mem_filter.mpr ⟨kept.2.earlierTransitions j hj t listed earlier, band⟩
 
 /-- Estimates of a grafted atlas on band-`i` demands: the labels at band `i`
 and the transitions at band `i`, along every controlled family with the packet's

@@ -4,53 +4,12 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FittedListedMemberData
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedCentralTrialData
-import Hilbert16.CleanRoom.Calculus.PreparedCentralWorkingBuilder
-import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.PreparedSweepsOnSelectedSlot
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonPrograms
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledListReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListPower
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialInitial
+import Hilbert16.CleanRoom.Calculus.ScheduledNativeFittedInitial
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialInput
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialPrices
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedListConstants
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.SolvedTerminalSeamMargin
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledSuccessorWindows
+import Hilbert16.CleanRoom.Calculus.ScheduledUniformPower
 /-! # The common trials of a solved list
 
 Fix the member settings before taking the band ceilings. For each
@@ -58,7 +17,6 @@ active part, compute the joint old demand and use its precision
 controls for the same fitted trial on the common ordinary region.
 Source: `04-calculus.tex:34–77,199–241,494–537,795–869,927–939,1011–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -126,7 +84,5 @@ theorem commonTrialBuilder (weight0 : 0 ≤ weight)
   obtain ⟨cap, order, _, above, floor, floor0, select⟩ :=
     atControls (some controls) (prepares (some controls))
   exact ⟨order, floor, floor0, select.narrow id above⟩
-
-#print axioms commonTrialBuilder
 
 end Hilbert16.CleanRoom.Series

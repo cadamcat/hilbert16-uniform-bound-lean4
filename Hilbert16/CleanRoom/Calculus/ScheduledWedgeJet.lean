@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledJetEstimates
 import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledSlabInput
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGlue
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSeams
 import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGlue
 /-! # The common defect estimate on all coupled bands of one jet
 
 Sum the constants of the pure pieces and absorb the fixed power
@@ -36,7 +9,6 @@ on the common horizontal strip and uniform in its left cut.
 Source: `03-separation.tex:270–294,337–411,435–481`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -126,9 +98,6 @@ theorem coupledDefect (rates : CommonFar A A.threshold) (angular : O.family.InAn
   rw [norm_sub_rev]
   unfold error jetError
   rwa [← mul_sub, sub_sub_sub_cancel_right]
-
-#print axioms piecePrices
-#print axioms coupledDefect
 
 end JetWeight
 end Hilbert16.CleanRoom.Route

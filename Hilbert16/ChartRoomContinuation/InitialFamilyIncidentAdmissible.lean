@@ -1,34 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.InterpolationTests
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialAdmissibleChartGeometry
-import Hilbert16.ChartRoomContinuation.InitialBandComparisonThreshold
 import Hilbert16.ChartRoomContinuation.InitialMatchedIncidentAdmissiblePower
-import Hilbert16.ChartRoomContinuation.InitialOrdinaryAffineFields
-import Hilbert16.ChartRoomContinuation.InitialOrdinarySelection
-import Hilbert16.ChartRoomContinuation.InitialPastHalfOriginalSide
 import Hilbert16.ChartRoomContinuation.InitialPolynomialChartTrials
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputRooms
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
-import Hilbert16.TerminalAtlas.InitialChartCore
 /-! # The common family choices for retaining incident chart bands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -150,7 +126,5 @@ theorem initialChartTrial_incident_admissible_power
     qLarge (fun l => (column l).2.2.2.2.2) weighted (background i) (good i) G.collar G.root
     G.compatible refLarge G.buffer_old G.buffer_six exponential ratio
     G.side upper aligned sign j inside
-
-#print axioms initialChartTrial_incident_admissible_power
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

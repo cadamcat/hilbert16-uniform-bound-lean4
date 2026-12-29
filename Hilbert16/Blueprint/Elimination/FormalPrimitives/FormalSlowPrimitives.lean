@@ -1,15 +1,9 @@
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorPolynomial
+import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordForcing
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.RationalResonanceInverse
+import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowProfileEuler
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordForcing
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordPolynomials
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `FormalSlowPrimitives`

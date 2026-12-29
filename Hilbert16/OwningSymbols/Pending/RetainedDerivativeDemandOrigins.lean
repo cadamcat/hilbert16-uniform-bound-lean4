@@ -1,29 +1,13 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivAtlasDef
 import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.BandUseOrigins
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.RetainedOperandOrigins
+import Hilbert16.OwningSymbols.DerivAtlasDef
 import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.OwningSymbols.Pending.RetainedOperandOrigins
 /-! # Origins of the finite derivative demand
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -98,7 +82,5 @@ theorem derivLeafDemand_itemOrigins (T : PacketTailCore C D p π g)
     | nil => exact original
     | cons q qs ih => exact merge (symbolDemand q) ih
   exact merge (merge original tailDemand) (folded (bandsFrom p).attach.toList)
-
-#print axioms derivLeafDemand_itemOrigins
 
 end Hilbert16.OwningSymbols

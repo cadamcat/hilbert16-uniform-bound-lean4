@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryPlannedSeeds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
 /-! # Cohort evaluations on the installed packet response
 
@@ -15,7 +9,6 @@ packet data. Forgetting that identity gives the original planned-seed clause.
 Source: `03-separation.tex:78–112`; `04-calculus.tex:46–77,90–158`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.OneRateLayers

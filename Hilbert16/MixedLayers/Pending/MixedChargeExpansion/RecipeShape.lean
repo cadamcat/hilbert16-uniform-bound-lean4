@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # The monomials and clock translation of comparable recipes -/
 
 noncomputable section
@@ -164,11 +153,5 @@ theorem chargeTerm_eq_physical {S : MixedSpec} {c₀ : ℝ} {R : MixedComplexRec
         _ = _ := by rw [hexp]; ring
     · simp [chargeTerm, physicalChargeTerm, physicalTerm, hS p hc]
   · simp [chargeTerm, physicalChargeTerm, hcharge]
-
-theorem chargeFunction_eq_physical {S : MixedSpec} {c₀ : ℝ} {R : MixedComplexRecipe S}
-    (hR : recipeTranslation c₀ R) (hS : recipeSimple R) (ν : ℝ)
-    (z : (ℂ × ℂ) × MixedCoefficientPoint S) :
-    mixedChargeFunction R c₀ ν z = ∑' p, physicalChargeTerm R c₀ ν p z :=
-  tsum_congr (chargeTerm_eq_physical hR hS ν z)
 
 end Hilbert16.MixedLayers.MixedChargeExpansion

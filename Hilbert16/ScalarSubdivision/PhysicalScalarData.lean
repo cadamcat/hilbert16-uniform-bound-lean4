@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalCharts
 import Hilbert16.ScalarSubdivision.PhysicalRationalIdentity
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RationalFields
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ShiftedDenominators
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Rational scalar data on the physical pole charts -/
 
 noncomputable section
@@ -76,9 +59,5 @@ theorem nearestCenterPiece_rational_scalar_data {d a : ℕ} {A : PolynomialField
   · intro x hx
     exact poleBandPiece_scalar_rational_at P f g hR F j i x
       (hD x ((nearestCenterDomain P (regularPoleBandCenters F j) i).subset hx))
-
-#print axioms horizontalClock_denominator_at
-#print axioms verticalClock_denominator_at
-#print axioms nearestCenterPiece_rational_scalar_data
 
 end Hilbert16.ScalarSubdivision

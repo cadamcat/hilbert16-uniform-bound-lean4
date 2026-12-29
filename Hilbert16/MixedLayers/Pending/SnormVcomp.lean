@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.SnormMul
 import Hilbert16.MixedLayers.Pending.SnormPow
 /-!

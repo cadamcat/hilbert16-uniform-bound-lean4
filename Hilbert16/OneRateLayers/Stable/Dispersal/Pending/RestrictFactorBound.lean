@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableFactorAnalytic
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
+import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
+import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
 /-!
 # The stable factors are bounded on a restricted chart
 

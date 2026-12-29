@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.CleanRoom.Calculus.AngularNestedWindowRays
-import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
-import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowAngles
-import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowPhase
-import Hilbert16.CleanRoom.Calculus.GraphLogPhase
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Phase control at the scheduled admission
 
 The rate and gap subfamily suffices for the horizontal phase.
@@ -36,7 +9,6 @@ Its actual strip and fixed contours survive the later cut.
 Source: `02-flags.tex:581–630`; `03-separation.tex:91–112,142–147`;
 `04-calculus.tex:42–77,223–241,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -127,7 +99,5 @@ theorem ScheduledScalarData.nestedWindow
     exact later
   · rw [← Nat.add_assoc]
     exact (recutRooms i sign j).trans (rooms (i + M) sign j)
-
-#print axioms ScheduledScalarData.nestedWindow
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,41 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.PreparationRoomFitOfItems
-import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticGrowth
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePrepareShape
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceHeldEntries
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.PreparationRooms.Kept
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.Pending.PreparationRoomFitOfItems
+import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticBounds
 /-! # The prepared evaluation map of an analytic function of the ordinary coordinates
 
 The preparation of a request adds the parent label and zero-child fringe use of each transition and cuts the
@@ -48,7 +14,6 @@ differentiated bounds transport at `|K|` plus the growth constant of the words o
 (`OrdinaryAnalytic.Datum.map`).
 Source: `03-separation.tex:91–112,1146–1162`; `04-calculus.tex:46–77,93–127,210–285`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -228,11 +193,5 @@ def map : PreparedPacketEvaluationMap K (L.core K inside) where
   prepare_keepsIn := L.prepare_keepsIn K inside
 
 end Datum
-
-#print axioms Datum.pair_mem_sourceUses
-#print axioms Datum.prepare_roomFit
-#print axioms Datum.prepare_keepsIn
-#print axioms Datum.prepare_keepsHeld
-#print axioms Datum.map
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

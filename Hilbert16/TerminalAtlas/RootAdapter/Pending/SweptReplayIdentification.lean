@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
 import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
 import Hilbert16.CleanRoom.WeightedCurves.SweptPlanRealFunction
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.Pending.ChartDispersalPrimitiveIdentificationTrace
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.IdentifiedReplay
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
 /-! # Native sweeps for an identified primitive
@@ -30,7 +13,6 @@ same sweep conditions and growth function of its original reply. The
 atlas, its finite requests and its column windows are unchanged.
 Source: `04-calculus.tex:95–127,1107–1137`; `10-terminal.tex:1031–1043`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -114,7 +96,5 @@ theorem SweptReplayBounds.reidentify (bounds : SweptReplayBounds X) (traces : Ch
     have traced : FrameAtom.traceRealFunction Z₀ value sameReal = Z := sameAtom (same.trans core).symm
     obtain ⟨g, shape, ⟨own⟩⟩ := bounds.own trace₀ chart Z₀ rfl
     exact ⟨g, shape, ⟨traced ▸ own.traceRealFunction value sameReal⟩⟩
-
-#print axioms SweptReplayBounds.reidentify
 
 end Hilbert16.CleanRoom.Refinement

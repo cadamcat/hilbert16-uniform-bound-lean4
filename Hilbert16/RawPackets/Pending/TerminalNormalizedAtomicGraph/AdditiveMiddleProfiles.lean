@@ -1,10 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleClockIdentities
 /-! # Exact independent slow-profile reanchoring at multiplicative cuts -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

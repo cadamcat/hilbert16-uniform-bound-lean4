@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowing
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowingThreshold
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeightedChildren
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowingThreshold
 /-! # The terminal children of the owning transition
 
 At the last band the children of a prefix are terminal labels. Their raw functions are the ordinary coefficients of the
@@ -35,7 +14,6 @@ owning data of the members at the last band follow from their cleaned transition
 child (`PositiveAnalytic.owningMemberInputs_terminal`).
 Source: `03-separation.tex:91–98`; `04-calculus.tex:46–77,95–109,141–158,407–415`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -139,45 +117,6 @@ theorem exists_terminal_child_bound (sign : Bool) (j : Fin m) (hj : j.val + 1 = 
   rw [ordinary]
   exact subset_closure ((fam.test q).room_ordinary_range room).2
 
-/-- **The weighted terminal children of a member.** At the last band, where the room of the request fits the
-coefficients of the positive children of the truncation of the owning transition `⟨sign, j, 0, Mb⟩`, the weighted
-positive children lose at most any positive rate `ρ` of their exponents along every requested word, past one threshold
-in the expressions of the family. -/
-theorem weighted_terminal_children (Bd : DifferentiatedPacketBounds fam E) (sign : Bool) (j : Fin m)
-    (hj : j.val + 1 = m) {Mb : ℝ} (ht : (⟨sign, j, 0, Mb⟩ : TransitionRequest m) ∈ O.transitions) {ρ : ℝ}
-    (hρ : 0 < ρ)
-    (fits : ∀ c ∈ (Bd.transition _ ht).truncation.terms.filter (0 < ·),
-      ∀ h : (PacketLabel.child j 0 c).1 = Fin.last m,
-        closure O.ordinary.larger ⊆ (K.coefficient sign ((PacketLabel.child j 0 c).terminalExponent h)).domain) :
-    ∃ (Mc : ℝ) (Hw : RateThreshold m), 0 ≤ Mc ∧ (∀ e ∈ Hw.comparisons, ∃ t ∈ fam.threshold.comparisons, e.1 = t.1) ∧
-      ∀ q, ∀ c ∈ (Bd.transition _ ht).truncation.terms.filter (0 < ·),
-        ∀ z ∈ (fam.test q).admittedRegion Bd.threshold sign j .fringe, Hw.Ready (fam.test q).path z.re →
-        ∀ w ∈ O.derivatives,
-          ‖((wordSplits w).map fun qp => transitionWeightJet (E q) sign j c qp.1 z *
-            ((E q).raw sign (PacketLabel.child j 0 c)).jet qp.2 z).sum‖ ≤
-              Mc * Real.exp (-(c - ρ) * (((fam.test q).geometry.determination sign j).scale j z).re) := by
-  obtain ⟨M, M0, bound⟩ := exists_terminal_child_bound (fam := fam) (E := E) sign j hj 0 _ fits
-  have hη : 0 < ρ / 2 := half_pos hρ
-  have narrowed : ∀ q, ∀ c ∈ (Bd.transition _ ht).truncation.terms.filter (0 < ·),
-      ∀ z ∈ (fam.test q).admittedRegion Bd.threshold sign j .fringe, ∀ word ∈ O.derivatives,
-        ‖((E q).raw sign (PacketLabel.child j 0 c)).jet word z‖ ≤
-          M * Real.exp (ρ / 2 * (((fam.test q).geometry.determination sign j).scale j z).re) := by
-    intro q c hc z hz word hword
-    have room := (fam.test q).admittedRegion_subset_domain Bd.threshold sign j .fringe hz
-    have dom : z ∈ (E q).domain sign (PacketLabel.child j 0 c) :=
-      (transition_paid_domains (⟨sign, j, 0, Mb⟩ : TransitionRequest m) _
-        ((Bd.transition _ ht).evaluation q) hz).2 c (Finset.mem_filter.mp hc).1
-    have hX := (scale_re_pos_of_room (fam.test q).geometry (le_refl j) room).le
-    calc ‖((E q).raw sign (PacketLabel.child j 0 c)).jet word z‖ ≤ M := bound q c hc sign j z room dom word hword
-      _ = M * 1 := (mul_one M).symm
-      _ ≤ M * Real.exp (ρ / 2 * (((fam.test q).geometry.determination sign j).scale j z).re) :=
-        mul_le_mul_of_nonneg_left (Real.one_le_exp (mul_nonneg hη.le hX)) M0
-  obtain ⟨Mc, Hw, hMc, hHw, hw⟩ :=
-    weighted_children_of_narrowed Bd sign j 0 _ hη M0 Bd.threshold_expressions narrowed
-  refine ⟨Mc, Hw, hMc, hHw, fun q c hc z hz hr w hw' => ?_⟩
-  have hbound := hw q c hc z hz hr w hw'
-  rwa [show 2 * (ρ / 2) = ρ by ring] at hbound
-
 end Member
 
 /-! ### The members at the last band -/
@@ -188,72 +127,6 @@ variable {C : PacketCore Tag F n b} {s : ℕ} {A : PacketTuple C s} {B : ∀ i, 
   {O R' : PacketRequest m n k b} {ι : Type} (fam : ControlledPacketTests F b O ι)
   (E : ∀ i q, PacketEvaluation (A.core i) (fam.test q)) (Bd : ∀ i, DifferentiatedPacketBounds fam (E i))
 
-/-- The weighted positive children of each member, each past its own threshold in the expressions of the family, give
-them for all members past one threshold, along every word up to a length which the request asks. -/
-theorem weighted_members (sign : Bool) (j : Fin m) {Mb : ℝ}
-    (ht : (⟨sign, j, 0, Mb⟩ : TransitionRequest m) ∈ O.transitions) (N : ℕ)
-    (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N → w ∈ O.derivatives) {ρ : ℝ}
-    (each : ∀ i, ∃ (Mc : ℝ) (Hw : RateThreshold m), 0 ≤ Mc ∧
-      (∀ e ∈ Hw.comparisons, ∃ t ∈ fam.threshold.comparisons, e.1 = t.1) ∧
-      ∀ q, ∀ c ∈ ((Bd i).transition _ ht).truncation.terms.filter (0 < ·),
-        ∀ z ∈ (fam.test q).admittedRegion (Bd i).threshold sign j .fringe, Hw.Ready (fam.test q).path z.re →
-        ∀ w ∈ O.derivatives,
-          ‖((wordSplits w).map fun qp => transitionWeightJet (E i q) sign j c qp.1 z *
-            ((E i q).raw sign (PacketLabel.child j 0 c)).jet qp.2 z).sum‖ ≤
-              Mc * Real.exp (-(c - ρ) * (((fam.test q).geometry.determination sign j).scale j z).re)) :
-    ∃ (Mc : ℝ) (Hw : RateThreshold m), 0 ≤ Mc ∧
-      (∀ e ∈ Hw.comparisons, ∃ t ∈ fam.threshold.comparisons, e.1 = t.1) ∧
-      ∀ q i, ∀ c ∈ ((Bd i).transition _ ht).truncation.terms.filter (0 < ·),
-        ∀ z ∈ (fam.test q).admittedRegion (Bd i).threshold sign j .fringe, Hw.Ready (fam.test q).path z.re →
-        ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N →
-          ‖((wordSplits w).map fun qp => transitionWeightJet (E i q) sign j c qp.1 z *
-            ((E i q).raw sign (PacketLabel.child j 0 c)).jet qp.2 z).sum‖ ≤
-              Mc * Real.exp (-(c - ρ) * (((fam.test q).geometry.determination sign j).scale j z).re) := by
-  classical
-  choose Mc Hw hMc hHw hw using each
-  refine ⟨∑ i, Mc i, ⟨(List.finRange s).flatMap fun i => (Hw i).comparisons⟩,
-    Finset.sum_nonneg fun i _ => hMc i, ?_, ?_⟩
-  · intro e he
-    obtain ⟨i, _, hi⟩ := List.mem_flatMap.mp he
-    exact hHw i e hi
-  · intro q i c hc z hz hr w hwl
-    have rI : (Hw i).Ready (fam.test q).path z.re := fun e he =>
-      hr e (List.mem_flatMap.mpr ⟨i, List.mem_finRange i, he⟩)
-    refine (hw i q c hc z hz rI w (words w hwl)).trans ?_
-    exact mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun i _ => hMc i) (Finset.mem_univ i))
-      (Real.exp_pos _).le
-
-/-- **The members' owning data at the last band.** At the last band, on the weakening of a family on which every member
-has differentiated bounds at the zero-prefix transition `⟨sign, j, 0, Mb⟩` at a deeper budget `Mb ≥ max 0 M + 1`, with
-every word up to the weakened request's longest, and whose request's room fits the coefficients of the positive children
-of the members' truncations: the members' owning data at the budget `M` hold, given the cleaned transitions of the
-members and the domain of the zero child on the fringe where it is not in the tree. -/
-theorem owningMemberInputs_terminal (h : R'.Refines O) (htay : R'.taylorOrder = O.taylorOrder)
-    (H : RegularOperation A B) (sign : Bool) (j : Fin m) (hj : j.val + 1 = m) {M Mb : ℝ}
-    (hMb : max 0 M + 1 ≤ Mb) (ht : (⟨sign, j, 0, Mb⟩ : TransitionRequest m) ∈ O.transitions)
-    (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ R'.derivatives.sup List.length → w ∈ O.derivatives)
-    (zero : ∀ i q, ∀ z ∈ (fam.test q).admittedRegion (Bd i).threshold sign j .fringe,
-      0 ∉ (A.core i).tree.children sign j 0 → z ∈ (E i q).domain sign (PacketLabel.child j 0 0))
-    (cleaned : ∀ i, ∃ (Kc : ℝ) (Hc : RateThreshold m), 0 ≤ Kc ∧
-      (∀ e ∈ Hc.comparisons, ∃ t ∈ fam.threshold.comparisons, e.1 = t.1) ∧
-      Cleanup.CleanedTransition fam (E i) ⟨sign, j, 0, Mb⟩ ((Bd i).transition _ ht).truncation.terms Kc Hc)
-    (fits : ∀ i, ∀ c ∈ ((Bd i).transition _ ht).truncation.terms.filter (0 < ·),
-      ∀ hc : (PacketLabel.child j 0 c).1 = Fin.last m,
-        closure O.ordinary.larger ⊆
-          ((A.core i).coefficient sign ((PacketLabel.child j 0 c).terminalExponent hc)).domain) :
-    OwningMemberInputs (fam.weaken h htay) (fun i q => (E i q).weaken h) H sign j M := by
-  obtain ⟨hcg, -⟩ := childrenGap_spec (fun i => ((Bd i).transition _ ht).truncation)
-  exact owningMemberInputs_of_cleaned fam h htay E Bd H sign j hMb ht words zero cleaned
-    (weighted_members fam E Bd sign j ht _ words fun i =>
-      weighted_terminal_children (Bd i) sign j hj ht (owningChildRate_pos H M _ hcg) (fits i))
-
 end Members
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.ordinary_coordinate_jets
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_terminal_label_bound
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_terminal_child_bound
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.weighted_terminal_children
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.weighted_members
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningMemberInputs_terminal

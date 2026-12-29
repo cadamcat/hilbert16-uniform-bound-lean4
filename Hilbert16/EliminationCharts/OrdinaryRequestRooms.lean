@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCharts.FinitePacketRequestProof
 /-!
 # Ordinary neighborhoods retained by finite requests
 
@@ -88,7 +86,3 @@ theorem request_refine_ordinary_neighborhood {m n k : ℕ} {b : Space n}
     exact (hV (V.closure_inside (subset_closure ht))).2
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.ordinaryRoom_in_neighborhood
-#print axioms Hilbert16.EliminationCharts.requestRefines_trans
-#print axioms Hilbert16.EliminationCharts.request_refine_ordinary_neighborhood

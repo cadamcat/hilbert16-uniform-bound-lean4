@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
 import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaValue
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # Original Taylor room values of finite source formulas -/
 
 noncomputable section

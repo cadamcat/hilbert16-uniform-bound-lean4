@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedDependentDisk
 /-! # Prepared disks through the retained exponential towers -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -105,10 +104,5 @@ theorem preparedLogDisk_exp_iterate {g : ℂ → ℂ} {center : ℂ} {f C : ℝ}
     have exponent : power + 2 * (depth + 1) = power + 2 * depth + 2 := by omega
     simpa only [Function.iterate_succ_apply', exponent, tower, value] using
       And.intro realNext (And.intro next continuation)
-
-#print axioms preparedLogDisk_mono
-#print axioms preparedLogDisk_exp
-#print axioms preparedLogDisk_sq
-#print axioms preparedLogDisk_exp_iterate
 
 end Hilbert16.CleanRoom

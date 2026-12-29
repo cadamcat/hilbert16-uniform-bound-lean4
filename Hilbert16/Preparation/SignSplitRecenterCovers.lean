@@ -1,13 +1,3 @@
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.PreparedFamilyRestriction
-import Hilbert16.Preparation.PreparedPairComparability
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.StructuralRecenterPieces
 /-!
 # Sign-split recenter covers

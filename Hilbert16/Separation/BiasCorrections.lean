@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.LogLift
 import Hilbert16.Separation.ProxyComparisons
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.VanishingMajorant
+import Hilbert16.Separation.InwardBias
 /-!
 An inward holomorphic bias of the corrected retained scale has a compatible
 logarithm and one common vanishing approximation error on prescribed ready
@@ -345,49 +330,4 @@ theorem exists_inward_coupled_proxy_corrections_with_global_bias_bounds (G : Cou
       simp only [Complex.sub_re] at hRe
       linarith
 
-/-- Compatible inward corrections on prescribed ready cuts in the member
-window, with their common approximation error and pointwise full-barrier decrease. -/
-theorem exists_inward_coupled_proxy_corrections_on_ready_cuts (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (target : VanishingModulus) :
-    ∃ (far : CoupledFarThreshold G) (error : VanishingModulus)
-      (bias : ℂ → ℂ) (cutFloor : ℝ), 0 ≤ cutFloor ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      AnalyticOnNhd ℂ bias {z : ℂ | -1 < z.re} ∧
-      Tendsto bias (comap Complex.re atTop) (𝓝 0) ∧
-      (∀ z : ℂ, 0 ≤ z.re → |z.im| ≤ 1 → ‖bias z‖ ≤ 2 * (bias z).re) ∧
-      ∀ i (ub : ℝ), cutFloor ≤ ub → (A.test i).workingAnchor - R.backstep ≤ ub →
-        (∀ u, ub ≤ u → far.threshold.Ready (A.test i).path u) →
-        let U := fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p ∩
-          {z : ℂ | ub < z.re}
-        (∀ z ∈ U, far.threshold.Ready (A.test i).path z.re) ∧
-        (∀ r : Fin m, p ≤ r → AnalyticOnNhd ℂ (inwardBiasedCoupledRate G i ub bias r) U) ∧
-        (∀ r : Fin m, p ≤ r ∨ r.val + 1 = p.val →
-          AnalyticOnNhd ℂ (inwardBiasedCoupledLogarithm G i ub bias r) U) ∧
-        (∀ r z, p ≤ r → z ∈ U →
-          Complex.exp (inwardBiasedCoupledLogarithm G i ub bias r z) =
-            inwardBiasedCoupledRate G i ub bias r z) ∧
-        (∀ r z, p ≤ r → z ∈ U →
-          ‖inwardBiasedCoupledRate G i ub bias r z - fullCoupledRate G i r z‖ ≤
-            error.value z.re) ∧
-        (∀ r z, p ≤ r ∨ r.val + 1 = p.val → z ∈ U →
-          ‖inwardBiasedCoupledLogarithm G i ub bias r z - fullRawLog G i r z‖ ≤
-            error.value z.re) ∧
-        (∀ z ∈ U, ‖bias z‖ ≤ 1 ∧ target.value z.re ≤ (bias z).re ∧
-          17 ≤ (correctedCoupledLogarithm G i ub p z).re ∧
-          16 ≤ (inwardBiasedCoupledLogarithm G i ub bias p z).re) ∧
-        ∀ z ∈ U, ∀ W K : ℝ, 2 ≤ K → K ≤ 4 →
-          ‖inwardBiasedCoupledBarrier G i ub bias W K z -
-              correctedCoupledBarrier G i ub W K z + bias z‖ ≤ ‖bias z‖ / 8 ∧
-          (inwardBiasedCoupledBarrier G i ub bias W K z).re ≤
-            (correctedCoupledBarrier G i ub W K z).re - (3 / 4 : ℝ) * (bias z).re := by
-  obtain ⟨far, error, bias, cutFloor, hfloor, hQ, hanalytic, hlimit, hsector, _, hcuts⟩ :=
-    exists_inward_coupled_proxy_corrections_with_global_bias_bounds G Q target
-  exact ⟨far, error, bias, cutFloor, hfloor, hQ, hanalytic, hlimit, hsector, hcuts⟩
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_vertical_decay_modulus
-#print axioms Hilbert16.Separation.inwardBiasedCoupledBarrier_sub
-#print axioms Hilbert16.Separation.exists_inward_coupled_proxy_corrections_on_ready_cuts
-
-#print axioms Hilbert16.Separation.exists_inward_coupled_proxy_corrections_with_global_bias_bounds

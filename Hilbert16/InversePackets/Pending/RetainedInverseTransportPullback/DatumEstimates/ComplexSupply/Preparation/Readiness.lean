@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Request
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Request readiness preserved by enlargement -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -26,16 +19,6 @@ def complexSupplyReady {C : PacketCore Tag F n b} (D : PacketData C)
     (∀ p ∈ R.angularBufferPowers, p ∈ Q.angularBufferPowers) ∧
     Q.safeIntervalLength ≤ R.safeIntervalLength ∧
     R.collarWindowConstant ≤ Q.collarWindowConstant ∧ D.coherenceOrder ≤ Q.jetOrder
-
-/-- Raising the identifying jet order produces a ready request before any
-family is chosen. Source: 04-calculus.tex:223–229. -/
-theorem complexSupplyReady_exists {C : PacketCore Tag F n b} (D : PacketData C)
-    (R : PacketRequest m n k b) : ∃ Q, complexSupplyReady D R Q := by
-  refine ⟨complexSupplyPreparation D R, ?_, rfl, fun _ hp => hp, le_rfl, le_rfl,
-    Nat.le_max_right _ _⟩
-  exact ⟨subset_rfl, subset_rfl, subset_rfl, fun _ h => h, le_rfl,
-    fun _ => le_rfl, fun _ h => h, subset_rfl, Nat.le_max_left _ _,
-    le_rfl, le_rfl, subset_rfl, subset_rfl, fun _ h => h⟩
 
 /-- Enlarging finite requests while retaining angular controls preserves
 readiness. Source: 03-separation.tex:92–95; 04-calculus.tex:227–229. -/

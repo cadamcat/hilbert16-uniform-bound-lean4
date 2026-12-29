@@ -1,28 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # The later analytic answer from the chosen operand answer
 
 Only the occurrences in the active part enter the joint demand.
@@ -32,7 +13,6 @@ zero-prefix estimates on that answer's literal controls.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,141–158,245–306,417–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -104,7 +84,5 @@ theorem scheduledAnalyticSelected (A : ScheduledAnalyticAnswer S w) (P : Set (Fi
     (fun e he => (on.2.2 e he).1) closed isContext isInput pays.controls.larger fits
   have room := (keep fits).trans (fitted (fun y _ => gathered y)).1
   exact ⟨room, scheduledAnalyticRoomKept c₀ input H rm free S place A B P R ready (fun _ _ => rfl) fits room⟩
-
-#print axioms scheduledAnalyticSelected
 
 end Hilbert16.CleanRoom.PositiveAnalytic

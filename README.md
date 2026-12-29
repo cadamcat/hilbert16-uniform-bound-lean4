@@ -5,10 +5,10 @@
 A Lean 4 proof of the uniform boundedness of limit cycles: for each degree `d` there is one bound for the number of limit cycles of all real planar polynomial vector fields of degree at most `d`. This is the uniform bound asked for in the second part of Hilbert's sixteenth problem. The theorem says that such a bound exists; it gives no explicit value.
 
 - **Author:** Yao Xu ([@cadamcat](https://github.com/cadamcat)).
-- **Version:** v1.0.0.
+- **Version:** v1.1.0.
 - **Date:** 29 December 2026.
 - **Mathematics:** OpenAI, *Uniform bounds for planar polynomial limit cycles* (24 September 2026), [PDF and LaTeX source](https://github.com/openai/math/tree/main/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026). The mathematical proof is OpenAI's.
-- **Formalization:** a complete Lean 4 proof of the manuscript's main theorem and of everything its proof needs, following the argument from the definitions to the final count. The 20,005 files in `Hilbert16/`, about 3.8 million lines of Lean, were written for this repository; passages taken from other libraries are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+- **Formalization:** a complete Lean 4 proof of the manuscript's main theorem and of everything its proof needs, following the argument from the definitions to the final count. The 14,172 files in `Hilbert16/`, about 2.5 million lines of Lean, were written for this repository; passages taken from other libraries are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 - Developed with AI assistance; all proofs are verified by the Lean 4 kernel.
 
 ## The statement
@@ -61,11 +61,9 @@ These are the three standard axioms of Lean. The only `sorry` in the code of thi
 | --- | --- |
 | Lean | `v4.34.1` ([lean-toolchain](lean-toolchain)) |
 | Mathlib | `d13f23b723b8a846827a245b89c10fc7d3f11612` ([lake-manifest.json](lake-manifest.json)) |
-| Lean files compiled | 20,190 = 20,005 in `Hilbert16/` + 108 in `OAI/` + 76 in `Schoenflies/` + the root file `Hilbert16.lean` |
-| Size, with comments and blank lines | about 3.9 million lines, of which about 3.8 million in `Hilbert16/` |
-| Build from nothing, with the Mathlib cache | about 2.5 hours on 16 cores (AMD Zen 4, up to 5.7 GHz), in 28 GB of memory |
-
-The files were compiled from nothing. After that a comment naming the source was added to seven of them, in lines that were blank. These seven were compiled again, and the results are byte for byte the same as before.
+| Lean files compiled | 14,357 = 14,172 in `Hilbert16/` + 108 in `OAI/` + 76 in `Schoenflies/` + the root file `Hilbert16.lean` |
+| Size, with comments and blank lines | about 2.6 million lines, of which about 2.5 million in `Hilbert16/` |
+| Build from nothing, with the Mathlib cache | about 1.9 hours on 16 cores (AMD Zen 4, up to 5.7 GHz), in 28 GB of memory |
 
 With [elan](https://github.com/leanprover/elan) installed, run in the repository:
 
@@ -98,18 +96,27 @@ lake env path/to/comparator comparator.json
 
 ## Independent checks
 
-The checks were run on the Lean files of v1.0.0, with the compiled files of the build above.
+The checks were run on the Lean files of v1.1.0, with the compiled files of the build above.
 
-- **Comparator**, in the landrun sandbox: passed. `Hilbert16.Blueprint.main` has exactly the statement in `LimitCycleChallenge.lean` and uses only the three axioms, and both nanoda and the Lean kernel accept the proof. It took about 1 hour and 28 GB of memory.
-- **Kernel replay**: passed. The Lean kernel checked again every declaration that a proof can use in all 31,455 compiled files, more than a million, including those of Mathlib and of Lean's own library. It took about 18 minutes with 5 processes and 21 GB of memory.
-- **`leanchecker --fresh`** on `Hilbert16.Blueprint.Main`: passed. It took about 56 minutes and 20 GB of memory.
+- **Comparator**, in the landrun sandbox: passed. `Hilbert16.Blueprint.main` has exactly the statement in `LimitCycleChallenge.lean` and uses only the three axioms, and both nanoda and the Lean kernel accept the proof. It took about 1 hour and 27 GB of memory.
+- **Kernel replay**: passed. The Lean kernel checked again every declaration that a proof can use in all 25,622 compiled files, more than a million, including those of Mathlib and of Lean's own library. It took about 14 minutes with 5 processes and 21 GB of memory.
+- **`leanchecker --fresh`** on `Hilbert16.Blueprint.Main`: passed. It took about 46 minutes and 17 GB of memory.
+
+## Changes since v1.0.0
+
+The theorem and its statement are the same: `Hilbert16/Challenge.lean`, `LimitCycleChallenge.lean`, `Submission.lean` and `comparator.json` are unchanged. `Hilbert16/` as a whole is shorter: 14,172 files instead of 20,005, and about 2.5 million lines instead of 3.8 million.
+
+- **Removed:** 33,662 declarations that the theorem does not use, with 5,833 files that contained nothing else; import lines that other imports of the same file imply; `#print axioms` lines and options that repeat the lakefile.
+- **Not rewritten:** apart from the import lines and one `open` line, every file is the file of v1.0.0 with lines left out.
+- **Compared in compiled form:** v1.1.0 has 206,635 declarations, automatic ones included. 205,393 are exactly equal to those of v1.0.0, statement and proof term. 252 differ only in names of bound variables, and 19 only in an annotation that the kernel ignores. 964 are equal after automatic helper lemmas that Lean now makes in another module are matched with the old ones. The remaining 7, six macros and one automatic lemma, are not used by the theorem.
+- **Still available:** all removed results are in the tag [v1.0.0](https://github.com/cadamcat/hilbert16-uniform-bound-lean4/tree/v1.0.0).
+- **MAP.md:** where a declaration named there was removed, the table names others that the theorem uses. The entries 2.7, 5.2 and 5.6 changed from "states it" to "in part", because the declarations that stated them in full are not used by the theorem and were removed.
 
 ## Reading the proof
 
-[MAP.md](MAP.md) lists the numbered statements of the manuscript with the Lean declarations that correspond to them. Comments in the Lean files cite the manuscript by LaTeX file and line, for example `03-separation.tex:222–254`. A few cite line numbers in plain-text versions of two papers, which are not included:
+[MAP.md](MAP.md) lists the numbered statements of the manuscript with the Lean declarations that correspond to them. Comments in the Lean files cite the manuscript by LaTeX file and line, for example `03-separation.tex:222–254`. A few cite line numbers in a plain-text version of a paper, which is not included:
 
 - `refs/lion-rolin-1997-aif-1583.txt`: J.-M. Lion, J.-P. Rolin, *Théorème de préparation pour les fonctions logarithmico-exponentielles*, Annales de l'Institut Fourier 47 (1997), 859–884.
-- `refs/opris-2023-jla-450.txt`: A. Opris, *On preparation theorems for ℝ_an,exp-definable functions*, Journal of Logic & Analysis 15:1 (2023), 1–50.
 
 `Main.lean` puts the proof together in four steps. Every hyperbolic periodic orbit in a fixed square, except for a number bounded in terms of the degree, is represented in one of finitely many analytic systems (`matching_systems`). The solution set of such a system has a bounded number of connected components for each value of the parameters (`projection_count`). Counting the represented orbits by these components bounds the hyperbolic orbits in the square (`matching_count`). Scaling the plane and a small rotation of the field carry any finite set of limit cycles over to this case (`finite_selection_scaling`, `finite_selection_rotation`).
 

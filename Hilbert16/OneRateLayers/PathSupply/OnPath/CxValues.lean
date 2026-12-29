@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Pending.BackgroundRealPoint
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxSetup
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealAffine
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
+import Hilbert16.FlagPaths.TaylorPoly
 /-!
 # Values and first vertical derivatives on the real ray
 

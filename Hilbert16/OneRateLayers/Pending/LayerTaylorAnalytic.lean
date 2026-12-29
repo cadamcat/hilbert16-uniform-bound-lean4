@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFieldTaylor
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.FormalBasics
 import Hilbert16.OneRateLayers.Pending.OneRateBoxOpen
 /-!

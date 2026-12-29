@@ -1,16 +1,5 @@
 import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PowerAnnuli.PowerAdmitCert
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.OriginalTube
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentPoint
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ReanchoredPoint
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ReanchoringProfiles
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Original additive flows on physical subintervals
 
 The normalized segment is a restriction of the original trajectory.
@@ -19,7 +8,6 @@ Source: 06-additive.tex:62–86; 10-terminal.tex:890–945;
 11-counting.tex:742–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.PowerAnnuli Hilbert16.TerminalModels

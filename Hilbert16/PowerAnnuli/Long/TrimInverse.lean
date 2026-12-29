@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.PowerAnnuli.Long.StepRev
-import Hilbert16.PowerAnnuli.Short.ShortCompact
 import Hilbert16.PowerAnnuli.Short.StepChain
-import Hilbert16.PowerAnnuli.Short.StepFlow
+import Hilbert16.PowerAnnuli.Long.StepRev
 /-!
 # The backward trim is a local diffeomorphism of the logarithmic state
 
@@ -151,7 +148,5 @@ theorem trimMap_hasDerivAt_ne {n : ℕ} (hn : 0 < n) (B : ℝ) (χ : Space r) (O
   exact zero_ne_one this
 
 end StepData
-
-#print axioms StepData.trimMap_hasDerivAt_ne
 
 end Hilbert16.PowerAnnuli

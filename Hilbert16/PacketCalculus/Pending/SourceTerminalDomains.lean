@@ -4,22 +4,11 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.PolySources
 import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
+import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.SourceRemainders
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-! # Ordinary domains at the actual recursive terminal source labels -/
 
 noncomputable section

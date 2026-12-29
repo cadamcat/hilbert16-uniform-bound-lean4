@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.OuterPacket
 import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
 import Hilbert16.Separation.SlackTransfer
-import Hilbert16.Separation.StripWeight
 /-!
 The actual raw preceding-fringe packet inherits the rectangle transfer.
 Its proxy coordinate has half a unit of real slack and a uniformly bounded
@@ -141,5 +125,3 @@ theorem exists_dependent_precedingFringe_raw_rectangle_transfer
   exact hbound
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_dependent_precedingFringe_raw_rectangle_transfer

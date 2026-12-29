@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Finite working requests with angular and Taylor margin -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -53,20 +50,5 @@ theorem workingRequestIn_working (R : PacketRequest m n k b) {room : OrdinaryRoo
       le_max_left _ _, le_max_left _ _, le_rfl, small, large, fun _ h => h⟩
   · intro _ h notOld
     exact (notOld h).elim
-
-/-- Select exactly the left-finite children below the chosen cutoff. One demanded
-transition precision can use any deeper finite cutoff.
-Source: `03-separation.tex:132–147`; `04-calculus.tex:1018–1048,1049–1072`. -/
-def truncationAt {T : PacketTree m n b} {sign : Bool} {j : Fin m} {α : Space j.val}
-    {budget cutoff : ℝ} (deeper : budget < cutoff) : PrefixTruncation T sign j α budget := by
-  classical
-  have finite : (T.children sign j α ∩ Iio cutoff).Finite :=
-    (T.children_left_finite sign j α cutoff).subset fun a h =>
-      ⟨h.1, mem_Iic.mpr (le_of_lt (show a < cutoff from h.2))⟩
-  exact ⟨cutoff, deeper, finite.toFinset, fun a => by
-    simp only [Set.Finite.mem_toFinset, mem_inter_iff, mem_Iio]⟩
-
-#print axioms workingRequestIn_working
-#print axioms truncationAt
 
 end Hilbert16.CleanRoom

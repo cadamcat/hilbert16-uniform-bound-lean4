@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 /-! # Two selected sequences in alternate places
 
 Two selected sequences with one limit of the backgrounds, the first in the even places and the second in the odd
@@ -8,7 +6,6 @@ ones, form one selected sequence. Two nodes have the same height on it exactly w
 both, so two interleavings with one odd part and even parts of the same heights have the same cap owners.
 Source: `02-flags.tex:17–71,288–350`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -128,16 +125,5 @@ theorem capOwner_interleaveFlags_iff {E E' S : FlagSequence F} (limit : E.backgr
     rw [sameHeight_interleaveFlags, sameHeight_interleaveFlags, same]
   unfold CapOwner
   simp only [heights]
-
-#print axioms tendsto_interleave
-#print axioms eventually_interleave
-#print axioms eventually_interleave_odd
-#print axioms eventually_interleave_even
-#print axioms interleaveFlags
-#print axioms interleaveFlags_even
-#print axioms interleaveFlags_background_even
-#print axioms exp_iterate_le_add
-#print axioms sameHeight_interleaveFlags
-#print axioms capOwner_interleaveFlags_iff
 
 end Hilbert16.CleanRoom

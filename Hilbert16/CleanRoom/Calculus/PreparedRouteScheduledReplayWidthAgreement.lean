@@ -1,35 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentDivisor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDisplacement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthRatio
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDisplacement
 /-! # The trial width and the width at the physical reference -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -106,9 +78,5 @@ theorem calibrated_gap (member : p ∈ E.path)
     (by norm_num : (0:ℝ) < 4) (both.mono fun _ h => h.1) fixed).2
   exact ⟨ratio.congr' (R.trial_width.mono fun a h => congrArg (· / R.referenceWidth a) h.symm),
     both.mono fun _ h => h.2⟩
-
-#print axioms trial_small
-#print axioms width_change
-#print axioms calibrated_gap
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

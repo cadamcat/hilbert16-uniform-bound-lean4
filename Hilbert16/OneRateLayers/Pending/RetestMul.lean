@@ -1,33 +1,7 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TaylorRetest
-import Hilbert16.OneRateLayers.FlagExtraction
 import Hilbert16.OneRateLayers.Pending.RetestApply
-import Hilbert16.OneRateLayers.RetestTransport
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ArrayTransport
-import Hilbert16.Retest.ArrayTransportAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.JetProduct
-import Hilbert16.Retest.JetSymmetry
-import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.ProductFiber
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorAlgebra
-import Hilbert16.Retest.WordRegrouping
-import Hilbert16.Retest.WordShuffle
 /-!
 # Multiplicativity of the retest transport
 -/
@@ -514,4 +488,3 @@ theorem retestTransport_mul (R : RetestCoordinates D D') (sign : Bool) (a c : Fl
   exact (coeff_mul_ringEquiv e_c (T_arr u) (T_arr v) (retestTransport R sign a) (retestTransport R sign c) h_a h_c ν).symm
 
 end Hilbert16.OneRateLayers
-

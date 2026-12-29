@@ -1,76 +1,11 @@
 import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.FastAdmissibility
-import Hilbert16.MixedLayers.FastAdmissibilityDefs
 import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.FastFormalFamily
-import Hilbert16.MixedLayers.Pending.FastRecipeIndexSupport
-import Hilbert16.MixedLayers.Pending.FastRecipeJetEnvelope
-import Hilbert16.MixedLayers.Pending.FastRecipeJetSummable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.FastSlotForm
+import Hilbert16.MixedLayers.Weighted.Pending.FastRecipeSeries
 import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastFlagEvaluation
-import Hilbert16.MixedLayers.Weighted.Pending.FastRecipeSeries
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastUnitLower
-import Hilbert16.MixedLayers.Weighted.Pending.FastWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.Basic
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.FastChargeMultiple
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.FastCoefficientAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.FastSlotTermAnalytic
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
 import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
-import Hilbert16.OneRateLayers.Pending.PrimaryFormalUnit
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.DerivativeSupport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # The terminal coefficients are the terminal extractions of the label's bin
 -/
@@ -138,20 +73,6 @@ private theorem fastTerminal_extract_at_freeZero {E : FlagChartExtension D} (P :
         smallTaylorCoeff P.value (0, t) β * ∏ s, P.factor s t ^ β s else 0 := by
   simp [FlagPresentation.extract, fastTerminal_pointAt P hP t,
     fastTerminal_shifted P (t := t)]
-
-private theorem fastRecipe_coefficient_at_number (t : MixedFastRecipeIndex) (p : ℕ)
-    (hp : mixedFastRecipeNumbering t = p) (sign : Bool) (xb : Space a) (oL oW : ℝ) :
-    (mixedFastRecipe C).coefficient sign p xb oL oW =
-      fastTerminalCoefficient S t.1 t.2.1 t.2.2.1 t.2.2.2 (mixedKernelPoint C xb) := by
-  classical
-  have hnum : Function.Injective mixedFastRecipeNumbering :=
-    (Countable.exists_injective_nat MixedFastRecipeIndex).choose_spec
-  unfold mixedFastRecipe
-  dsimp
-  split_ifs with h
-  · have ht : h.choose = t := hnum (h.choose_spec.trans hp.symm)
-    rw [ht]
-  · exact False.elim (h ⟨t, hp⟩)
 
 private theorem fastRecipe_monomial_at_number (t : MixedFastRecipeIndex) (p : ℕ)
     (hp : mixedFastRecipeNumbering t = p) (sign : Bool) :
@@ -315,13 +236,6 @@ private theorem fastLeaf_exponentCoordinates_zero :
     exponentCoordinates m (0 : Hilbert16.Retest.FlagExponent m) = 0 := by
   simpa only [exponentOfCoordinates_zero] using
     (exponentCoordinates_ofCoordinates m (0 : Space m))
-
-private theorem fastLeaf_exponentCoordinates_neg (x : Hilbert16.Retest.FlagExponent m) :
-    exponentCoordinates m (-x) = -exponentCoordinates m x := by
-  have hsum : exponentCoordinates m x + exponentCoordinates m (-x) = 0 := by
-    rw [← fastLeaf_exponentCoordinates_add]
-    simp [fastLeaf_exponentCoordinates_zero]
-  exact (eq_neg_iff_add_eq_zero).2 (by simpa [add_comm] using hsum)
 
 /-- The lead-node coordinate of a flag exponent. -/
 private def fastLeafCoord (lead : Fin m) (e : Hilbert16.Retest.FlagExponent m) : ℝ :=

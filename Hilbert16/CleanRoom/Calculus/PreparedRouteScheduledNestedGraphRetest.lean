@@ -1,57 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFlagComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFiniteRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestReselection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSelectedCopy
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # Retesting regular graphs after a previous insertion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -88,8 +38,6 @@ theorem index_through_initial (H : ScheduledPreparedChain source free Y B) :
   | subsequence _ s hs ih =>
     obtain ⟨t, strict, eq⟩ := ih
     exact ⟨t ∘ s, strict.comp hs, congrArg (· ∘ s) eq⟩
-
-#print axioms index_through_initial
 
 end Hilbert16.CleanRoom.ScheduledPreparedChain
 
@@ -194,7 +142,5 @@ theorem ScheduledRootRecords.retest_nested_graph_recipe
     change test.regime.point (w (t a)) (Fin.natAdd D.ordinaryCount j) = _
     rw [test.point_eq]
     exact Fin.append_right _ _ _
-
-#print axioms ScheduledRootRecords.retest_nested_graph_recipe
 
 end Hilbert16.CleanRoom.Route

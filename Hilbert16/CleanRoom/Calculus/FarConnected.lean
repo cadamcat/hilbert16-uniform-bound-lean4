@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
 /-! # The far region is connected
 
 In logarithmic coordinates the conditions on one free scale, for given later scales, describe a nonempty
@@ -16,7 +8,6 @@ interval once the level is large: a scale below a leading child has room between
 and the cap. Adding the scales one by one from the last to the first keeps the region connected.
 Source: `02-flags.tex:51–71,305–322,467–493`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -353,8 +344,5 @@ theorem isPreconnected_farFree {S : FlagSequence F} (sat : Saturated S) :
         rwa [sub_self, zero_mul, add_zero] at h
   rw [eq]
   exact levels.image _ (continuous_pi fun l => Real.continuous_exp.comp (continuous_apply l)).continuousOn
-
-#print axioms isPreconnected_of_fibres
-#print axioms isPreconnected_farFree
 
 end Hilbert16.CleanRoom

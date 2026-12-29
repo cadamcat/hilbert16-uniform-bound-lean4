@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
 import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Retention of a fitted ordinary room under preparation -/
 
 noncomputable section

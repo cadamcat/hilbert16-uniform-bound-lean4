@@ -1,13 +1,7 @@
 import Mathlib.Order.Bounds.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ContactCharts
 import Hilbert16.ScalarSubdivision.DefinableFiberSuprema
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.RatioClockBands
 /-! # A parameter ceiling for the chart clock
 
@@ -425,56 +419,6 @@ theorem chartClockCeiling_monomial_le (P : ScalarIdentityPiece A) (b : Space a �
   obtain ⟨x, hx, hparam, hlo, hhi⟩ := chartClock_approaches_ceiling P hp hδ
   exact ⟨chartClock P x, hlo, hhi, by simpa [hparam] using hsmall x hx⟩
 
-theorem chartClock_ratio_monomial_lt (P : ScalarIdentityPiece A) (b : Space a → ℝ)
-    {r ε η : ℝ} (hr : 0 < r) (hε : 0 < ε) (hη : 0 < η)
-    (hsmall : ∀ x ∈ P.region, |b (chartParameters x)| * chartClock P x ^ r < ε)
-    (x : Space (a + 2))
-    (hx : x ∈ (ratioClockPiece P (chartClockCeiling_definable P) 0
-      ((η / ε) ^ r⁻¹)).region) :
-    |b (chartParameters x)| * chartClock P x ^ r < η := by
-  have hendpoint : ∀ p ∈ chartClockGoodBase P,
-      |b p| * chartClockCeiling P p ^ r ≤ ε :=
-    fun p hp => chartClockCeiling_monomial_le P b hr hsmall hp
-  unfold chartClock chartParameters
-  exact ratioClockPiece_monomial_lt P (chartClockCeiling_definable P) b hr hε hη
-    hendpoint x hx
-
-theorem exists_chartClock_nonsmall_contact (P : ScalarIdentityPiece A)
-    (b : Space a → ℝ) {r ε η ρ : ℝ} (hr : 0 < r) (hε : 0 < ε) (hη : 0 < η)
-    (hρ : 0 < ρ)
-    (hsmall : ∀ x ∈ P.region, |b (chartParameters x)| * chartClock P x ^ r < ε) :
-    ∃ q : ℕ, ∃ k : Fin q → ℝ, (∀ i, 0 < k i) ∧
-      ∀ x ∈ P.region, chartParameters x ∈ chartClockGoodBase P →
-        η ≤ |b (chartParameters x)| * chartClock P x ^ r →
-        ∃ i, x ∈ (contactClockPiece P
-          (scaledCeiling_definable (chartClockCeiling_definable P) (k i)) ρ).region := by
-  obtain ⟨q, k, hk, hcover⟩ := exists_ceiling_contact_cover_le P
-    (chartClockCeiling_definable P) (fun p hp => chartClockCeiling_pos P hp)
-    (θ := (η / ε) ^ r⁻¹) (smallness_ratio_pos hε hη) hρ
-  refine ⟨q, k, hk, fun x hx hp hlow => ?_⟩
-  have hg0 : 0 < chartClockCeiling P (chartParameters x) := chartClockCeiling_pos P hp
-  have hbound := chartClockCeiling_monomial_le P b hr hsmall hp
-  have hτ0 : 0 < chartClock P x := P.positive_clock x hx
-  have hτle : chartClock P x ≤ chartClockCeiling P (chartParameters x) :=
-    chartClock_le_ceiling P hx hp
-  have hratio :
-      (η / ε) ^ r⁻¹ ≤ chartClock P x / chartClockCeiling P (chartParameters x) ∧
-        chartClock P x / chartClockCeiling P (chartParameters x) ≤ 1 := by
-    rcases lt_or_eq_of_le hτle with hlt | heq
-    · have hpair := nonsmall_monomial_ratio (b := b (chartParameters x))
-        (g := chartClockCeiling P (chartParameters x)) (τ := chartClock P x)
-        hr hg0 hε hη hτ0 hlt hbound hlow
-      exact ⟨hpair.1, le_of_lt hpair.2⟩
-    · have hηε : η ≤ ε := by
-        have hle : |b (chartParameters x)| * chartClock P x ^ r ≤ ε := by
-          simpa [heq] using hbound
-        exact le_trans hlow hle
-      have hθ1 := smallness_ratio_le_one hε hη hηε hr
-      have h1 : chartClock P x / chartClockCeiling P (chartParameters x) = 1 := by
-        rw [heq, div_self (ne_of_gt hg0)]
-      exact ⟨by simpa [h1] using hθ1, le_of_eq h1⟩
-  exact hcover x hx hp hratio.1 hratio.2
-
 def chartParameterRegion (P : ScalarIdentityPiece A) (B : Set (Space a)) :
     Set (Space (a + 2)) :=
   {x | x ∈ P.region ∧ chartParameters x ∈ B}
@@ -501,11 +445,6 @@ theorem chartParameterRegion_fiber_open (P : ScalarIdentityPiece A) (B : Set (Sp
     ext z
     unfold chartParameterRegion chartParameters
     simp only [mem_ofPred_eq, Fin.append_left, hp, and_false, mem_empty_iff_false]
-
-def chartParameterPiece (P : ScalarIdentityPiece A) {B : Set (Space a)}
-    (hB : GloballySubanalytic B) : ScalarIdentityPiece A :=
-  restrictScalarPiece P (chartParameterRegion P B) (fun _ hx => hx.1)
-    (chartParameterRegion_fiber_open P B) (chartParameterRegion_definable P hB)
 
 theorem chartClock_good_or_unbounded (P : ScalarIdentityPiece A) {x : Space (a + 2)}
     (hx : x ∈ P.region) :
@@ -540,17 +479,5 @@ theorem chartClock_good_or_unbounded (P : ScalarIdentityPiece A) {x : Space (a +
         exact Fin.snoc_init_self (Fin.init x)
       simpa [chartClockBadStateParameters, hsnoc] using hqbad
     exact Or.inr (by simpa [chartClockUnboundedBase, mem_union] using Or.inl hpbad)
-
-#print axioms boundedFiberSupremum_definable
-#print axioms chartClock_definable
-#print axioms chartClockCeiling_definable
-#print axioms chartClock_le_ceiling
-#print axioms chartClock_approaches_ceiling
-#print axioms chartClockCeiling_monomial_le
-#print axioms monomial_vanish_on_unbounded_chart_clock
-#print axioms chartClock_ratio_monomial_lt
-#print axioms exists_chartClock_nonsmall_contact
-#print axioms chartParameterPiece
-#print axioms chartClock_good_or_unbounded
 
 end Hilbert16.TerminalModels

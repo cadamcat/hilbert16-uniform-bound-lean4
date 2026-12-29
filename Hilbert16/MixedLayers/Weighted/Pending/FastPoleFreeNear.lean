@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleFreeDisc
-import Hilbert16.MixedLayers.Weighted.PoleDefs
 noncomputable section
 
 namespace Hilbert16.MixedLayers

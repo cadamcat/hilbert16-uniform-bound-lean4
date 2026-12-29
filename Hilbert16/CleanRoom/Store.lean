@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
 import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.LocalElimination.TestLaws
 /-! # The common chart after storing one more expression -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -39,15 +26,6 @@ def Ready : Prop :=
   JointGrowth.Recorded (Y 0).core (fun i => (Y i).core) ∧ (∀ i, (Y i).Positive) ∧
   Compatible (Y 0).core (fun i => (Y i).core) ∧
   ∀ i, (Y i).core.realDomain = (Y 0).core.realDomain
-
-/-- The context is positive, while every raw member stays in the joint list. -/
-def RawReady : Prop :=
-  JointGrowth.Recorded (Y 0).core (fun i => (Y i).core) ∧ (Y 0).Positive ∧
-    Compatible (Y 0).core (fun i => (Y i).core) ∧
-    ∀ i, (Y i).core.realDomain = (Y 0).core.realDomain
-
-theorem Ready.raw {Y : Fin (d + 1) → RealPacketField Tag F n b} (h : Ready Y) : RawReady Y :=
-  ⟨h.1, h.2.1 0, h.2.2⟩
 
 theorem Ready.law {Y : Fin (d + 1) → RealPacketField Tag F n b} (h : Ready Y)
     (i : Fin (d + 1)) : ComplexDatumLaw (Y i).core :=
@@ -123,10 +101,6 @@ theorem store_domain (h : canStore Y B f ok) (i : Fin (d + 1 + 1)) :
     (store Y B f ok h i).core.realDomain = ((f.interpret Y B).get ok).core.realDomain := by
   ext x
   exact (((f.interpret Y B).get ok).core.real_domain_product x).symm
-
-#print axioms ready_cut
-#print axioms ready_store
-#print axioms store_domain
 
 end Stage
 end Hilbert16.CleanRoom

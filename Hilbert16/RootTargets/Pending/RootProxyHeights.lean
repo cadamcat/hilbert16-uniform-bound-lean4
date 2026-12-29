@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
 namespace Hilbert16.RootTargets
 
 open Hilbert16.Blueprint

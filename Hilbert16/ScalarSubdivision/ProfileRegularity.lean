@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 /-! # Definability and physical continuity of scalar profile arguments -/
 
 noncomputable section
@@ -91,11 +85,5 @@ theorem scalarProfileArguments_continuous {n : ℕ} (P : ScalarIdentityPiece A)
       (continuousWithinAt_const : ContinuousWithinAt (fun _ : Plane => ordinary p k) _ z)
   · simpa only [Fin.append_right] using
       (continuousWithinAt_pi.mp (scalarProfiles_value_continuous P X hstate p z hz) k)
-
-#print axioms scalarParameterFunction_definable
-#print axioms scalarProfiles_value_definable
-#print axioms scalarProfiles_value_continuous
-#print axioms scalarProfileArguments_definable
-#print axioms scalarProfileArguments_continuous
 
 end Hilbert16.ScalarSubdivision

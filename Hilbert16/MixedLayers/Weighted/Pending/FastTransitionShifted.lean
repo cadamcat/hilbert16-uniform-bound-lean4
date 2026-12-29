@@ -1,79 +1,11 @@
 import Hilbert16.AdditivePrimitives.PolydiscCauchy
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleMargin
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartStateArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputCoordinate
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastCentralPassage.Expansion
-import Hilbert16.MixedLayers.FastCentralPassage.Polygon
-import Hilbert16.MixedLayers.FastCentralPassage.Room
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
-import Hilbert16.MixedLayers.Pending.MixedPassagePieces
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastCentralCover
-import Hilbert16.MixedLayers.Weighted.Pending.FastCoverClocks
-import Hilbert16.MixedLayers.Weighted.Pending.FastFieldEstimates
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.FastOverlapAgree
-import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonFrozen
-import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonSolution
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioInitial
 import Hilbert16.MixedLayers.Weighted.Pending.FastRatioShape
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotExponent
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotFactor
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotShiftZero
+import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.OutputPolygon
+import Hilbert16.MixedLayers.Weighted.Pending.FastCentralCover
+import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FiberTrunc
+import Hilbert16.MixedLayers.Weighted.Pending.FastOverlapAgree
+import Hilbert16.MixedLayers.Weighted.Pending.FastRatioInitial
 import Hilbert16.MixedLayers.Weighted.Pending.FastStraightSolution
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.BalancedSteps
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.Bootstrap
@@ -88,14 +20,12 @@ import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FiberNone
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FiberScale
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FiberSeries
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FiberTop
-import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FiberTrunc
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FringeCosine
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.IntegralExp
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.LinearForced
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.NearExpProduct
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.NearExpProductHalf
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.NearExpRatio
-import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.OutputPolygon
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.PolygonAngleShift
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.Primitive
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.RatioHalfPlaneShift
@@ -104,30 +34,6 @@ import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.RayIntegral
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.StateAddConst
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.StateLayerScale
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.TsumIntegral
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.FormalBasics
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.CoefficientProduct
-import Hilbert16.OneRateLayers.Pending.CompositionCoefficient
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.ParamDerivCoefficient
-import Hilbert16.OneRateLayers.Pending.PolynomialCoefficient
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
-import Hilbert16.OneRateLayers.Pending.ScaleCoefficient
-import Hilbert16.OneRateLayers.Pending.SeriesCoefficient
-import Hilbert16.OneRateLayers.ResidualCoefficients
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Retest.PrefixSupport
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -186,49 +92,6 @@ private theorem flagScales_dependent_eq {E : FlagChartExtension D} (x : ComplexS
   have hfixed := congrFun (flagScaleVector_fixed F (E.background (complexOrdinaryPart x))
     (complexFreePart x)) i
   simpa [flagScales, flagScaleStep, hi] using hfixed.symm
-
-private theorem fastPoleInverse_mul_scale' {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (ν : ℝ) (hν : 0 ≤ ν) (x : ComplexSpace (n + k)) :
-    (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).argument
-        (fastPoleRatio g (fastExtension D)).inverseSlot x *
-      flagScales (fastExtension D) x g.ratioNode = 1 := by
-  classical
-  let E : FlagChartExtension D := fastExtension D
-  let i : Fin m := g.ratioNode
-  let Z : Fin m → ℂ := flagScales E x
-  have hi' : Z i = Complex.exp
-      (∑ l, (F.coefficient i l : ℂ) * Z l + E.background (complexOrdinaryPart x) i) :=
-    flagScales_dependent_eq x g.ratio_dependent
-  have hinv : (fastSlotEquiv g).symm ((fastPoleRatio g E).inverseSlot) =
-      (⟨FastSlot.inverse, trivial⟩ : FastSlotIndex g) := by
-    change (fastSlotEquiv g).symm
-      ((fastSlotEquiv g) (⟨FastSlot.inverse, trivial⟩ : FastSlotIndex g)) = _
-    exact Equiv.symm_apply_apply (fastSlotEquiv g) _
-  have harg :
-      (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).argument
-          (fastPoleRatio g E).inverseSlot x =
-        Complex.exp (-∑ l, (F.coefficient i l : ℂ) * Z l) *
-          Complex.exp (-E.background (complexOrdinaryPart x) i) := by
-    change flagShiftFrom E 0
-        (fastSlotExponent g (fastOmega S) ν
-          ((fastSlotEquiv g).symm ((fastPoleRatio g E).inverseSlot)).1) x *
-      fastSlotFactor g (fastChartData A) (fastOmega S) ν
-        ((fastSlotEquiv g).symm ((fastPoleRatio g E).inverseSlot)).1
-        (complexOrdinaryPart x) = _
-    rw [hinv]
-    simp [flagShiftFrom, fastSlotExponent, fastSlotFactor, E, i, Z]
-  rw [harg]
-  change Complex.exp (-∑ l, (F.coefficient i l : ℂ) * Z l) *
-      Complex.exp (-E.background (complexOrdinaryPart x) i) * Z i = 1
-  rw [hi']
-  let T : ℂ := ∑ l, (F.coefficient i l : ℂ) * Z l
-  let B : ℂ := E.background (complexOrdinaryPart x) i
-  calc
-    Complex.exp (-T) * Complex.exp (-B) * Complex.exp (T + B) =
-        Complex.exp ((-T) + (-B)) * Complex.exp (T + B) := by rw [← Complex.exp_add]
-    _ = Complex.exp (-(T + B) + (T + B)) := by
-        rw [show (-T) + (-B) = -(T + B) by ring, ← Complex.exp_add]
-    _ = 1 := by simp
 
 private theorem fastRatioUnit_lower_ball' {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 1) (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ)
@@ -461,51 +324,6 @@ private theorem fastExtraWeight_ge_clockRow_sum {A : PrimitiveFlagMap (.mixed S 
   rw [hdiv]
   exact mul_le_mul_of_nonneg_left (hsum_s₀.trans hsum_all) (by norm_num)
 
-private theorem fastTransition_sideWeight_sufficiency {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) {N ε s X Y K : ℝ}
-    (hε : 0 < ε) (hN : ε < N)
-    (hs : max 1 (N / ε) * (2 + fastExtraWeight g) ≤ s)
-    (hY : 0 ≤ Y) (hbuf : s * Y ≤ X) :
-    4 * N * (∑ l : Fin m, |g.clockRow 1 l|) * Y ≤ ε * g.leadingCoeff 1 * X ∧
-      (N - 3 * ε / 4) * g.leadingCoeff 1 * X - (N - ε / 2) * K ≤
-        (N - ε / 2) * (g.leadingCoeff 1 * X - (∑ l : Fin m, |g.clockRow 1 l|) * Y - K) := by
-  let c := ∑ l : Fin m, |g.clockRow 1 l|
-  let A_W := g.leadingCoeff 1
-  have hA_pos : 0 < A_W := g.leading_pos 1
-  have hc_nonneg : 0 ≤ c := Finset.sum_nonneg (fun l _ => abs_nonneg _)
-  have hEW_nonneg : 0 ≤ fastExtraWeight g := fastExtraWeight_nonneg g
-  have hmax : N / ε ≤ max 1 (N / ε) := le_max_right 1 (N / ε)
-  have hNε_pos : 0 < N / ε := div_pos (lt_trans hε hN) hε
-  have h4c : 4 * c ≤ A_W * (2 + fastExtraWeight g) := by
-    have h1 := (div_le_iff₀ hA_pos).mp (fastExtraWeight_ge_clockRow_sum g)
-    have h2 : fastExtraWeight g * A_W ≤ (2 + fastExtraWeight g) * A_W := by nlinarith
-    linarith
-  have hs_lower : (N / ε) * (4 * c) ≤ s * A_W := by
-    calc
-      (N / ε) * (4 * c) ≤ (N / ε) * (A_W * (2 + fastExtraWeight g)) :=
-        mul_le_mul_of_nonneg_left h4c hNε_pos.le
-      _ = ((N / ε) * (2 + fastExtraWeight g)) * A_W := by ring
-      _ ≤ (max 1 (N / ε) * (2 + fastExtraWeight g)) * A_W := by
-        refine mul_le_mul_of_nonneg_right ?_ hA_pos.le
-        exact mul_le_mul_of_nonneg_right hmax (by linarith)
-      _ ≤ s * A_W := mul_le_mul_of_nonneg_right hs hA_pos.le
-  have h4NcY : 4 * N * c * Y ≤ ε * A_W * X := by
-    have h1 : (N / ε) * (4 * c) * Y ≤ s * A_W * Y :=
-      mul_le_mul_of_nonneg_right hs_lower hY
-    have h2 : s * A_W * Y = A_W * (s * Y) := by ring
-    have h3 : A_W * (s * Y) ≤ A_W * X := mul_le_mul_of_nonneg_left hbuf hA_pos.le
-    have h4 : (N / ε) * (4 * c) * Y ≤ A_W * X := h1.trans (h2.trans_le h3)
-    have h5 := mul_le_mul_of_nonneg_left h4 hε.le
-    have h6 : ε * ((N / ε) * (4 * c) * Y) = 4 * N * c * Y := by
-      field_simp [hε.ne']
-    linarith
-  refine ⟨h4NcY, ?_⟩
-  have hNpos : 0 < N := lt_trans hε hN
-  have hsub : (N - ε / 2) * c * Y ≤ N * c * Y := by
-    nlinarith [mul_nonneg hc_nonneg hY]
-  have hbound : 4 * ((N - ε / 2) * c * Y) ≤ ε * A_W * X := by linarith
-  linarith
-
 private theorem fastPreChart_pole_unit_ne_zero' {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 1) (w : ComplexSpace n) :
     g.ratioUnit (fastExtension D) w ≠ 0 := by
@@ -515,160 +333,6 @@ private theorem fastPreChart_pole_unit_ne_zero' {A : PrimitiveFlagMap (.mixed S 
   exact mul_ne_zero
     (Complex.ofReal_ne_zero.mpr (div_ne_zero (g.leading_pos 1).ne' (g.leading_pos 0).ne'))
     (Complex.exp_ne_zero _)
-
-private theorem fastPreChart_pole_inverse_late' {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (ν : ℝ) (hν : 0 ≤ ν) :
-    g.ratioNode.val <
-      flagFirstIndex
-        ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).exponent
-          (fastPoleRatio g (fastExtension D)).inverseSlot) := by
-  classical
-  have hinv : (fastSlotEquiv g).symm ((fastPoleRatio g (fastExtension D)).inverseSlot) =
-      (⟨FastSlot.inverse, trivial⟩ : FastSlotIndex g) := by
-    change (fastSlotEquiv g).symm
-      ((fastSlotEquiv g) (⟨FastSlot.inverse, trivial⟩ : FastSlotIndex g)) = _
-    exact Equiv.symm_apply_apply (fastSlotEquiv g) _
-  have hexp : (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).exponent
-      (fastPoleRatio g (fastExtension D)).inverseSlot = F.coefficient g.ratioNode := by
-    change fastSlotExponent g (fastOmega S) ν
-      ((fastSlotEquiv g).symm ((fastPoleRatio g (fastExtension D)).inverseSlot)).1 = _
-    rw [hinv]
-    rfl
-  rw [hexp]
-  unfold flagFirstIndex
-  split_ifs with h
-  · obtain ⟨hl, hne⟩ := Nat.find_spec h
-    by_contra hle
-    have hle' : (⟨Nat.find h, hl⟩ : Fin m) ≤ g.ratioNode :=
-      Fin.le_iff_val_le_val.mpr (Nat.le_of_not_gt hle)
-    exact hne (F.triangular g.ratioNode ⟨Nat.find h, hl⟩ hle')
-  · exact g.ratioNode.isLt
-
-private theorem quarter_sector_of_poleRatioSector' {r : ℝ} {c : ℂ} (h : poleRatioSector r c) :
-    -(‖c‖ / 4) ≤ c.re := by
-  obtain ⟨hc, -, hsec⟩ := h
-  have hn : 0 < ‖c‖ := norm_pos_iff.mpr hc
-  rw [Complex.inv_re, norm_inv, Complex.normSq_eq_norm_sq] at hsec
-  have h2 : 0 < ‖c‖ ^ 2 := by positivity
-  rw [le_div_iff₀ h2] at hsec
-  have heq : -‖c‖⁻¹ / 4 * ‖c‖ ^ 2 = -(‖c‖ / 4) := by field_simp
-  linarith
-
-private theorem half_sector_of_poleRatioSector' {r : ℝ} {c : ℂ} (h : poleRatioSector r c) :
-    -‖c‖ / 2 < c.re := by
-  have hq := quarter_sector_of_poleRatioSector' h
-  have hn : 0 < ‖c‖ := norm_pos_iff.mpr h.1
-  linarith
-
-private theorem norm_ge_of_poleRatioSector' {c : ℂ} (h : poleRatioSector (1 / 256) c) :
-    256 ≤ ‖c‖ := by
-  obtain ⟨hc, hr, -⟩ := h
-  have hn : 0 < ‖c‖ := norm_pos_iff.mpr hc
-  rw [norm_inv, inv_le_comm₀ hn (by norm_num)] at hr
-  simpa using hr
-
-private theorem fastSmall_false_ball {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ)
-    (ν : ℝ) (hν : 0 ≤ ν) (p : ℤ) (j : ℕ) (x : ComplexSpace (n + k)) (hj : j ≤ g.ratioNode.val)
-    (hxb : complexOrdinaryPart x ∈ Metric.ball (fun i => (b i : ℂ)) κ.radius)
-    (hbin : binModulus (fastExtension D) g.ratioNode x ∈ binRange p)
-    (hreg : (fastPoleRatio g (fastExtension D)).Regular
-      ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).pointAt j x))
-    (hsec : poleRatioSector (1 / 256) ((fastPoleRatio g (fastExtension D)).value
-      ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).pointAt j x)))
-    (hdisc : ∀ z, ‖z‖ ≤ 2 * fastDetuning g (fastChartData A) (fastOmega_pos S) ν hν j x →
-      mixedChartPoleFree S (fastFiberOrder ν) ((fastPoleRatio g (fastExtension D)).value
-        ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).pointAt j x)) z)
-    (harg : ∀ t, ¬ (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).Early j t →
-      ‖(fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).argument t x‖ ≤ κ.slot / 2) :
-    ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).pointAt j x) ∈
-      fastPresRoom g (fastChartData A) Φ κ.cutoff κ.slot κ.amplitude κ.state κ.parameter ν false p := by
-  classical
-  set Y := fastChartData A with hY
-  set B := fastBasePres g Y (fastOmega_pos S) ν hν with hB
-  set Q := fastPoleRatio g (fastExtension D) with hQ
-  set y := B.pointAt j x with hy
-  have hr := κ.slot_pos
-  have hrpos := κ.radius_pos
-  have hxb2 : complexOrdinaryPart x ∈ Metric.ball (fun i => (b i : ℂ)) (2 * κ.radius) :=
-    Metric.ball_subset_ball (by linarith) hxb
-  have hxb4 : complexOrdinaryPart x ∈ Metric.ball (fun i => (b i : ℂ)) (4 * κ.radius) :=
-    Metric.ball_subset_ball (by linarith) hxb
-  have hxc2 : complexOrdinaryPart x ∈ Metric.closedBall (fun i => (b i : ℂ)) (2 * κ.radius) :=
-    Metric.ball_subset_closedBall hxb2
-  have hxo : complexOrdinaryPart x ∈ Y.ordinaryDomain := κ.ball_inside hxb4
-  obtain ⟨hamp, hst, hpar⟩ := κ.ball_cover (complexOrdinaryPart x) hxb2
-  have hslot : ∀ t, ‖y.1 t‖ ≤ κ.slot / 2 := by
-    intro t
-    by_cases he : B.Early j t
-    · have h0 : y.1 t = 0 := by simp [hy, FlagPresentation.pointAt, he]
-      rw [h0, norm_zero]; positivity
-    · have h1 : y.1 t = B.argument t x := by simp [hy, FlagPresentation.pointAt, he]
-      rw [h1]; exact harg t he
-  obtain ⟨hN, hDn⟩ := fastPoleRatio_corrections_small g Φ κ (fastExtension D) y.1
-    (fun t => by linarith [hslot t]) y.2
-  have hunit := fastPreChart_pole_unit_ne_zero' g (complexOrdinaryPart x)
-  have hne : g.ratioUnit (fastExtension D) y.2 * (1 + ∑ t, Q.numerator t y.2 * y.1 t) ≠ 0 := by
-    refine mul_ne_zero hunit ?_
-    intro h0
-    have h1 : ∑ t, Q.numerator t y.2 * y.1 t = -1 := by linear_combination h0
-    rw [h1, norm_neg, norm_one] at hN
-    norm_num at hN
-  have hlate : ¬ B.Early j Q.inverseSlot := by
-    have h := fastPreChart_pole_inverse_late' g ν hν
-    unfold FlagPresentation.Early
-    dsimp [B, Q, Y]
-    omega
-  have hyinv : y.1 Q.inverseSlot = B.argument Q.inverseSlot x := by
-    simp [hy, FlagPresentation.pointAt, hlate]
-  have hZ := fastPoleInverse_mul_scale' g ν hν x
-  set Z := flagScales (fastExtension D) x g.ratioNode with hZdef
-  have hbin1 : (2 : ℝ) ^ (p - 2) ≤ ‖Z‖ := hbin.1
-  have hpos2 : 0 < (2 : ℝ) ^ (p - 2) := zpow_pos (by norm_num) _
-  have hZpos : 0 < ‖Z‖ := lt_of_lt_of_le hpos2 hbin1
-  have hyinvZ : ‖y.1 Q.inverseSlot‖ * ‖Z‖ = 1 := by
-    rw [hyinv, ← norm_mul, hZ, norm_one]
-  set c := Q.value y with hc
-  have hcval : c = Q.unit y.2 * (1 + ∑ t, Q.numerator t y.2 * y.1 t) /
-      (y.1 Q.inverseSlot * (1 + ∑ t, Q.denominator t y.2 * y.1 t)) := rfl
-  have hN' : 3 / 4 ≤ ‖1 + ∑ t, Q.numerator t y.2 * y.1 t‖ := by
-    have := norm_sub_norm_le (1 : ℂ) (-(∑ t, Q.numerator t y.2 * y.1 t))
-    rw [norm_one, norm_neg, sub_neg_eq_add] at this
-    linarith
-  have hD' : ‖1 + ∑ t, Q.denominator t y.2 * y.1 t‖ ≤ 5 / 4 := by
-    have := norm_add_le (1 : ℂ) (∑ t, Q.denominator t y.2 * y.1 t)
-    rw [norm_one] at this
-    linarith
-  have hDpos : 0 < ‖1 + ∑ t, Q.denominator t y.2 * y.1 t‖ := norm_pos_iff.mpr hreg.2
-  have hyinvpos : 0 < ‖y.1 Q.inverseSlot‖ := norm_pos_iff.mpr hreg.1
-  have hu := fastRatioUnit_lower_ball' g Φ κ (complexOrdinaryPart x) hxc2
-  have hunorm : 4096 * κ.cutoff ≤ ‖Q.unit y.2‖ := le_trans κ.cutoff_small hu
-  have hclow : 3 / 5 * (4096 * κ.cutoff) * (2 : ℝ) ^ (p - 2) ≤ ‖c‖ := by
-    rw [hcval, norm_div, norm_mul, norm_mul]
-    rw [le_div_iff₀ (mul_pos hyinvpos hDpos)]
-    have hyZ : ‖y.1 Q.inverseSlot‖ = ‖Z‖⁻¹ := eq_inv_of_mul_eq_one_left hyinvZ
-    rw [hyZ]
-    have hcut := κ.cutoff_pos
-    have h1 : 3 / 5 * (4096 * κ.cutoff) * (2 : ℝ) ^ (p - 2) * (‖Z‖⁻¹ * (5 / 4)) ≤
-        ‖Q.unit y.2‖ * (3 / 4) := by
-      have h2 : (2 : ℝ) ^ (p - 2) * ‖Z‖⁻¹ ≤ 1 := by
-        rw [← div_eq_mul_inv, div_le_one hZpos]; exact hbin1
-      nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 5) (by positivity : (0 : ℝ) ≤ 4096 * κ.cutoff))
-        (sub_nonneg.mpr h2)]
-    calc 3 / 5 * (4096 * κ.cutoff) * (2 : ℝ) ^ (p - 2) * (‖Z‖⁻¹ * ‖1 + ∑ t, Q.denominator t y.2 * y.1 t‖)
-        ≤ 3 / 5 * (4096 * κ.cutoff) * (2 : ℝ) ^ (p - 2) * (‖Z‖⁻¹ * (5 / 4)) := by gcongr
-      _ ≤ ‖Q.unit y.2‖ * (3 / 4) := h1
-      _ ≤ ‖Q.unit y.2‖ * ‖1 + ∑ t, Q.numerator t y.2 * y.1 t‖ := by gcongr
-  have hcut : 64 * ((fastCutoff κ.cutoff p : ℝ) + 1) < ‖c‖ := by
-    have hcm := fastCutoff_margin' κ.cutoff_pos hclow (norm_ge_of_poleRatioSector' hsec)
-    linarith
-  refine ⟨hxo, hamp, hst, hpar, fun t => lt_of_le_of_lt (hslot t) (by linarith), hne,
-    fun _ => ⟨hreg, ?_, hdisc⟩, fastRatioUnit_room_floor' κ hu⟩
-  have hpf : mixedChartPoleFree S (fastFiberOrder ν) c 0 := by
-    refine hdisc 0 ?_
-    rw [norm_zero]
-    exact mul_nonneg (by norm_num) (norm_nonneg _)
-  exact ⟨hcut, half_sector_of_poleRatioSector' hsec, by simp, hpar, hpf, hpf⟩
 
 private theorem fastSlotShift_inverse {A : PrimitiveFlagMap (.mixed S C) D} {d : Fin 2}
     (g : MixedUnbalancedGeometry A d) (E : FlagChartExtension D) (ω ν : ℝ) (v : ℂ × ℂ)
@@ -3652,136 +3316,6 @@ private theorem fastSlotExponent_zero_of_lt_leading {A : PrimitiveFlagMap (.mixe
   | leadInverse c =>
     exact F.triangular (g.leadingNode c) l (le_of_lt (hlead_c c))
 
-private theorem fastSlot_not_early_leading {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (ν : ℝ) (hν : 0 ≤ ν)
-    (t : Fin (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).count) :
-    ¬ (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).Early (g.leadingNode 1).val t := by
-  unfold FlagPresentation.Early
-  rw [not_lt]
-  change (g.leadingNode 1).val ≤
-    flagFirstIndex (fastSlotExponent g (fastOmega S : ℝ) ν ((fastSlotEquiv g).symm t).1)
-  unfold flagFirstIndex
-  split_ifs with h
-  · obtain ⟨hl, hne⟩ := Nat.find_spec h
-    by_contra hlt
-    have hlt' : (⟨Nat.find h, hl⟩ : Fin m) < g.leadingNode 1 :=
-      Fin.lt_iff_val_lt_val.mpr (Nat.lt_of_not_ge hlt)
-    exact hne (fastSlotExponent_zero_of_lt_leading g (fastOmega S : ℝ) ν
-      ((fastSlotEquiv g).symm t) hlt')
-  · exact le_of_lt (g.leadingNode 1).isLt
-
-private theorem fastSlotExponent_zero_of_le_leading_of_ne_charge
-    {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (ω ν : ℝ) (s : FastSlotIndex g)
-    (hs : s.1 ≠ .charge) {l : Fin m} (hl : l ≤ g.leadingNode 1) :
-    fastSlotExponent g ω ν s.1 l = 0 := by
-  have ho : otherMixedClock 1 = 0 := rfl
-  have h10 : g.leadingNode 1 < g.leadingNode 0 := by simpa [ho] using g.dominant_earlier
-  have hl0 : l < g.leadingNode 0 := lt_of_le_of_lt hl h10
-  have hlead_c : ∀ c : Fin 2, l ≤ g.leadingNode c := by
-    intro c
-    fin_cases c
-    · exact le_of_lt hl0
-    · exact hl
-  rcases s with ⟨slot, hslot⟩
-  cases slot with
-  | charge => exact False.elim (hs rfl)
-  | shift =>
-    change ω * (A.primary (g.primaryIndex (otherMixedClock 1))).coefficient l = 0
-    rw [ho, g.leading_before 0 l hl0, mul_zero]
-  | shiftNode r =>
-    have hr : g.leadingNode 0 ≤ r := by
-      by_contra hlt
-      exact hslot (by simpa [ho, MixedUnbalancedGeometry.clockRow] using
-        g.leading_before 0 r (lt_of_not_ge hlt))
-    have hlr : l ≤ r := le_of_lt (lt_of_lt_of_le hl0 hr)
-    change ω * (A.primary (g.primaryIndex (otherMixedClock 1))).coefficient l -
-      F.coefficient r l = 0
-    rw [ho, g.leading_before 0 l hl0, F.triangular r l hlr]
-    ring
-  | shiftOrdinary =>
-    change ω * (A.primary (g.primaryIndex (otherMixedClock 1))).coefficient l = 0
-    rw [ho, g.leading_before 0 l hl0, mul_zero]
-  | inverse =>
-    exact F.triangular g.ratioNode l (le_of_lt (lt_of_le_of_lt hl g.leading_lt_ratio))
-  | thetaNode c r =>
-    have hr : g.leadingNode c ≤ r := by
-      by_contra hlt
-      exact hslot.1 (by simpa [MixedUnbalancedGeometry.clockRow] using
-        g.leading_before c r (lt_of_not_ge hlt))
-    have hlc : l ≤ g.leadingNode c := hlead_c c
-    have hlr : l ≤ r := le_trans hlc hr
-    change F.coefficient (g.leadingNode c) l - F.coefficient r l = 0
-    rw [F.triangular (g.leadingNode c) l hlc, F.triangular r l hlr, sub_self]
-  | thetaOrdinary c =>
-    exact F.triangular (g.leadingNode c) l (hlead_c c)
-  | leadInverse c =>
-    exact F.triangular (g.leadingNode c) l (hlead_c c)
-
-private theorem fastSlot_not_early_leading_succ_of_ne_charge
-    {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (ν : ℝ) (hν : 0 ≤ ν)
-    (t : Fin (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).count)
-    (ht : ((fastSlotEquiv g).symm t).1 ≠ .charge) :
-    ¬ (fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).Early ((g.leadingNode 1).val + 1) t := by
-  unfold FlagPresentation.Early
-  rw [not_lt]
-  change (g.leadingNode 1).val + 1 ≤
-    flagFirstIndex (fastSlotExponent g (fastOmega S : ℝ) ν ((fastSlotEquiv g).symm t).1)
-  unfold flagFirstIndex
-  split_ifs with h
-  · obtain ⟨hl, hne⟩ := Nat.find_spec h
-    by_contra hlt
-    have hle : (⟨Nat.find h, hl⟩ : Fin m) ≤ g.leadingNode 1 :=
-      Fin.le_iff_val_le_val.mpr (Nat.le_of_lt_succ (Nat.lt_of_not_ge hlt))
-    exact hne (fastSlotExponent_zero_of_le_leading_of_ne_charge g (fastOmega S : ℝ) ν
-      ((fastSlotEquiv g).symm t) ht hle)
-  · exact Nat.succ_le_of_lt (g.leadingNode 1).isLt
-
-private theorem fastPoleRatio_pointAt_leading_succ_eq_zero
-    {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (ν : ℝ) (hν : 0 ≤ ν) (x : ComplexSpace (n + k)) :
-    (fastPoleRatio g (fastExtension D)).value
-      ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).pointAt ((g.leadingNode 1).val + 1) x) =
-    (fastPoleRatio g (fastExtension D)).value
-      ((fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν).pointAt 0 x) := by
-  let B := fastBasePres g (fastChartData A) (fastOmega_pos S) ν hν
-  let Q := fastPoleRatio g (fastExtension D)
-  have hinv_eq_idx : (fastSlotEquiv g).symm Q.inverseSlot =
-      (⟨FastSlot.inverse, trivial⟩ : FastSlotIndex g) :=
-    Equiv.symm_apply_apply (fastSlotEquiv g) _
-  have hinv_ne : ((fastSlotEquiv g).symm Q.inverseSlot).1 ≠ .charge := by
-    rw [hinv_eq_idx]
-    rintro ⟨⟩
-  have hinv_late : ¬ B.Early ((g.leadingNode 1).val + 1) Q.inverseSlot :=
-    fastSlot_not_early_leading_succ_of_ne_charge g ν hν Q.inverseSlot hinv_ne
-  have hinv_0 : ¬ B.Early 0 Q.inverseSlot := by simp [FlagPresentation.Early]
-  have hinv_eq : (B.pointAt ((g.leadingNode 1).val + 1) x).1 Q.inverseSlot =
-      (B.pointAt 0 x).1 Q.inverseSlot := by
-    simp only [FlagPresentation.pointAt, if_neg hinv_late, if_neg hinv_0]
-  have hsum_eq : ∀ c : Fin 2,
-      ∑ t : Fin B.count, fastThetaCoeff g c ((fastSlotEquiv g).symm t).1 *
-        (B.pointAt ((g.leadingNode 1).val + 1) x).1 t =
-      ∑ t : Fin B.count, fastThetaCoeff g c ((fastSlotEquiv g).symm t).1 *
-        (B.pointAt 0 x).1 t := by
-    intro c
-    refine Finset.sum_congr rfl fun t _ => ?_
-    by_cases hch : ((fastSlotEquiv g).symm t).1 = .charge
-    · rw [hch]
-      simp [fastThetaCoeff]
-    · have hlate : ¬ B.Early ((g.leadingNode 1).val + 1) t :=
-        fastSlot_not_early_leading_succ_of_ne_charge g ν hν t hch
-      have h0 : ¬ B.Early 0 t := by simp [FlagPresentation.Early]
-      simp only [FlagPresentation.pointAt, if_neg hlate, if_neg h0]
-  change g.ratioUnit (fastExtension D) (complexOrdinaryPart x) *
-      (1 + ∑ t : Fin B.count, fastThetaCoeff g 1 ((fastSlotEquiv g).symm t).1 *
-        (B.pointAt ((g.leadingNode 1).val + 1) x).1 t) /
-      ((B.pointAt ((g.leadingNode 1).val + 1) x).1 Q.inverseSlot *
-        (1 + ∑ t : Fin B.count, fastThetaCoeff g 0 ((fastSlotEquiv g).symm t).1 *
-          (B.pointAt ((g.leadingNode 1).val + 1) x).1 t)) = _
-  rw [hsum_eq 1, hsum_eq 0, hinv_eq]
-  rfl
-
 private theorem fastFlagShiftFrom_scale_perturb
     {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 1) (ω ν : ℝ) (s : FastSlotIndex g)
@@ -4617,27 +4151,6 @@ private theorem fastSideWeight_clock_re_lower
   dsimp [Z, x₀, i] at *
   linarith
 
-private theorem leadingClock_ratio_eq_exp_sub_logarithm
-    {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1)
-    {W : PacketRequest m n k b} (T : PacketTest F n b W) {sign : Bool} {z : ℂ}
-    (hz : z ∈ (T.geometry.room sign (g.leadingNode 1)).domain)
-    (hbg : ∀ l, (T.geometry.determination sign (g.leadingNode 1)).background z l =
-      (fastExtension D).background (T.ordinary.value z) l) :
-    ((g.leadingCoeff 1 : ℂ) * flagScales (fastExtension D) (T.input z) (g.leadingNode 1)) /
-        ((g.leadingCoeff 0 : ℂ) * flagScales (fastExtension D) (T.input z) (g.leadingNode 0)) =
-      ((g.leadingCoeff 1 / g.leadingCoeff 0 : ℝ) : ℂ) *
-        Complex.exp ((T.geometry.determination sign (g.leadingNode 1)).logarithm (g.leadingNode 1) z -
-          (T.geometry.determination sign (g.leadingNode 1)).logarithm (g.leadingNode 0) z) := by
-  have hscale_1 : flagScales (fastExtension D) (T.input z) (g.leadingNode 1) =
-      Complex.exp ((T.geometry.determination sign (g.leadingNode 1)).logarithm (g.leadingNode 1) z) :=
-    flagScales_input_eq_scale (fastExtension D) T hz hbg (g.leadingNode 1)
-  have hscale_0 : flagScales (fastExtension D) (T.input z) (g.leadingNode 0) =
-      Complex.exp ((T.geometry.determination sign (g.leadingNode 1)).logarithm (g.leadingNode 0) z) :=
-    flagScales_input_eq_scale (fastExtension D) T hz hbg (g.leadingNode 0)
-  rw [hscale_1, hscale_0, Complex.ofReal_div, Complex.exp_sub]
-  ring
-
 private theorem finsum_fastChargeSet_lt (N : ℝ) (f : (ν : ℝ) → 0 ≤ ν → ℂ) :
     (∑ᶠ (ν : ℝ) (_ : ν ∈ {ν : ℝ | ν ∈ fastChargeSet ∧ ν < N}),
       if hν : 0 ≤ ν then f ν hν else 0) =
@@ -4671,8 +4184,6 @@ open _root_.Hilbert16.AdditivePrimitives.PolydiscCauchy
 open scoped BigOperators Topology
 
 /-! ### Library part A -/
-
-
 
 private theorem ftT_deriv_affine_comp {n : ℕ} {G : ComplexSpace n → ℂ}
     {x v : ComplexSpace n} {z : ℂ} (hG : DifferentiableAt ℂ G (x + z • v)) :
@@ -5163,12 +4674,7 @@ private theorem ftT_polydisc_taylor : ∀ {n : ℕ} {f : ComplexSpace n → ℂ}
       rw [heqsum] at hall
       exact hall
 
-
-
-
 /-! ### Library part B -/
-
-
 
 /-- Weierstrass test for holomorphic functions of several variables: a sum of analytic functions with a summable
 uniform bound is analytic. -/
@@ -5488,12 +4994,7 @@ private theorem ftT_joint_series {n : ℕ} {ρ R : ℝ} (hρ : 0 < ρ) (hR : 0 <
   intro μ j
   rw [hcoef, hc]
 
-
-
-
 /-! ### Library part C -/
-
-
 
 /-- The projection to the first `n` coordinates. -/
 private def ftT_initCLM (n : ℕ) : ComplexSpace (n + 1) →L[ℂ] ComplexSpace n :=
@@ -5840,12 +5341,7 @@ private theorem ftT_mixedStateComposition (S : MixedSpec) {ρ R : ℝ} (hρ : 0 
   rw [ftT_stateComposition_gen hρ hR F hF B hFB hB φ hφ hφ0 μ]
   rfl
 
-
-
-
 /-! ### Library part D -/
-
-
 
 /-- Taylor coefficients of a product of analytic functions. -/
 private theorem ftT_coeff_mul {n : ℕ} {ρ : ℝ} (hρ : 0 < ρ) {f g : ComplexSpace n → ℂ}
@@ -6016,12 +5512,7 @@ private theorem ftT_coefficientAnalytic {n : ℕ} {ρ R M : ℝ} (hρ : 0 < ρ) 
   rw [hpoly]
   rfl
 
-
-
-
 /-! ### Library part E -/
-
-
 
 private theorem ftT_degree_le_of_le {n : ℕ} {a b : Fin n →₀ ℕ} (h : a ≤ b) :
     ∑ i, a i ≤ ∑ i, b i :=
@@ -6213,12 +5704,7 @@ private theorem ftT_mixedFiberComposition (S : MixedSpec) {ρ R : ℝ} (hρ : 0 
   rw [hP, hQ]
   rfl
 
-
-
-
 /-! ### Library part F -/
-
-
 
 /-- The total geometric weight `∑_μ q^{deg μ}` on `n` variables. -/
 private theorem ftT_summable_geom_deg {n : ℕ} {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) :
@@ -6286,12 +5772,7 @@ private theorem ftT_taylor_split {n : ℕ} {G : ComplexSpace n → ℂ} {U : Set
   funext μ
   by_cases hμ : μ ∈ T <;> simp [hμ]
 
-
-
-
 /-! ### Library part G -/
-
-
 
 /-- The diagonal scaling flow with rates `λ`. -/
 private def ftT_scale {m : ℕ} (lam : Fin m → ℂ) (s : ℂ) (Z : ComplexSpace m) : ComplexSpace m :=
@@ -6375,12 +5856,7 @@ private theorem ftT_coeff_scale_deriv {m : ℕ} {ρ ρ' rs Λ : ℝ} (hρ' : 0 <
     simpa using h2
   exact hd.deriv
 
-
-
-
 /-! ### Library part H -/
-
-
 
 /-- The layer vector at complex fast time `θ` of the passage with primary clock `L`: left layers
 `e_j e^{-α_j θ}`, right layers `h_j e^{-α'_j (L - θ)}`. -/
@@ -6415,42 +5891,6 @@ private theorem ftW_profiles (S : MixedSpec) (h : S.damped = true) (L W t : ℂ)
     congr 2
     push_cast
     ring
-
-private theorem ftField_eq (S : MixedSpec) (h : S.damped = true) {L : ℂ} (hL : L ≠ 0) (W t z : ℂ)
-    (pt : MixedCoefficientPoint S) :
-    mixedFastFieldC S L W t z pt = L * (-(W / L) * z + ftG S pt.2.2.2 (ftW S L (L * t) pt) z) := by
-  unfold mixedFastFieldC ftG
-  rw [ftW_profiles S h]
-  field_simp
-
-/-- The straight solution is a segment from `0` to `L`. -/
-private theorem ftSegment_of_straight (S : MixedSpec) (h : S.damped = true) {L W : ℂ} (hL : L ≠ 0)
-    {pt : MixedCoefficientPoint S} {z : ℝ → ℂ}
-    (hz : ∀ t ∈ Icc (0 : ℝ) 1, ‖z t‖ < S.stateRadius / 2 ∧
-      HasDerivWithinAt z (mixedFastField S L W t (z t) pt) (Icc 0 1) t) :
-    FtSegment S L (W / L) pt 0 L z := by
-  intro τ hτ
-  refine ⟨(hz τ hτ).1, ?_⟩
-  have hd := (hz τ hτ).2
-  rw [mixedFastField_eq_fieldC, ftField_eq S h hL] at hd
-  convert hd using 2
-  · ring
-  · congr 2
-    ring
-
-/-- A polygon side is a segment in fast time. -/
-private theorem ftSegment_of_polygonSide (S : MixedSpec) (h : S.damped = true) {L W : ℂ} (hL : L ≠ 0)
-    {pt : MixedCoefficientPoint S} {ta tb : ℂ} {z : ℝ → ℂ}
-    (hz : ∀ τ ∈ Icc (0 : ℝ) 1, ‖z τ‖ < S.stateRadius / 2 ∧
-      HasDerivWithinAt z ((tb - ta) * mixedFastFieldC S L W (ta + (τ : ℂ) * (tb - ta)) (z τ) pt) (Icc 0 1) τ) :
-    FtSegment S L (W / L) pt (L * ta) (L * tb) z := by
-  intro τ hτ
-  refine ⟨(hz τ hτ).1, ?_⟩
-  have hd := (hz τ hτ).2
-  rw [ftField_eq S h hL] at hd
-  convert hd using 1
-  rw [show L * ta + (τ : ℂ) * (L * tb - L * ta) = L * (ta + (τ : ℂ) * (tb - ta)) by ring]
-  ring
 
 /-- The first part of a segment. -/
 private theorem ftSegment_restrict_left {S : MixedSpec} {L c : ℂ} {pt : MixedCoefficientPoint S} {θa θb : ℂ}
@@ -6494,11 +5934,7 @@ private theorem ftSegment_restrict_right {S : MixedSpec} {L c : ℂ} {pt : Mixed
       θa + ((τ₀ : ℂ) + (1 - (τ₀ : ℂ)) * (τ : ℂ)) * (θb - θa) by ring]
     ring
 
-
-
 /-! ### Library part I -/
-
-
 
 private theorem ftT_append_split {l r : ℕ} (w : ComplexSpace (l + r)) :
     Fin.append (fun i => w (Fin.castAdd r i)) (fun i => w (Fin.natAdd l i)) = w := by
@@ -6577,23 +6013,7 @@ private theorem ftGZ_analytic (S : MixedSpec) (h : S.damped = true) {η : Comple
       (Fin.append (Fin.append (fun i => Z (Fin.castAdd 1 i)) (fun _ : Fin 1 => Z (Fin.last _))) η :
         ComplexSpace (S.left.count + S.right.count + 1 + S.ordinaryDimension))) (S.field.analytic _ hmem) hlin
 
-private theorem ftGZ_bound (S : MixedSpec) (h : S.damped = true) {η : ComplexSpace S.ordinaryDimension}
-    (hη : ‖η - complexify S.parameterCenter‖ < S.parameterRadius)
-    {Z : ComplexSpace (S.left.count + S.right.count + 1)} (hZ : ‖Z‖ < min S.profileRadius S.stateRadius) :
-    ‖ftGZ S η Z‖ ≤ S.field.bound := by
-  have hw : ‖(fun i => Z (Fin.castAdd 1 i) : ComplexSpace (S.left.count + S.right.count))‖ < S.profileRadius :=
-    lt_of_le_of_lt (ftT_norm_init_le Z) (lt_of_lt_of_le hZ (min_le_left _ _))
-  have hv : ‖Z (Fin.last _)‖ < S.stateRadius :=
-    lt_of_le_of_lt (norm_le_pi_norm Z _) (lt_of_lt_of_le hZ (min_le_right _ _))
-  exact S.field.bounded _ (ftG_arg_mem S h hη hw hv)
-
-
-
-
 /-! ### Library part J -/
-
-
-
 
 private theorem ftT_snoc_affine {n : ℕ} (v : ℂ) (Y : ComplexSpace n) :
     (Fin.snoc Y v : ComplexSpace (n + 1)) = ftT_snocCLM n Y + v • Pi.single (Fin.last n) (1 : ℂ) := by
@@ -6640,13 +6060,6 @@ private theorem ftT_slice_jet_at {n : ℕ} {f : ComplexSpace (n + 1) → ℂ} {U
           (complexProfileJet (List.map Fin.castSucc w) f) ∘ (fun Y : ComplexSpace n =>
             (Fin.snoc Y v : ComplexSpace (n + 1))) from rfl, hcomp.fderiv,
         ContinuousLinearMap.comp_apply, ftT_snocCLM_single]
-
-private theorem ftT_word_map_castSucc {n : ℕ} (μ : Fin n → ℕ) :
-    List.map Fin.castSucc ((List.finRange n).flatMap (fun i => List.replicate (μ i) i)) =
-      (List.finRange (n + 1)).flatMap
-        (fun i => List.replicate ((Fin.snoc μ 0 : Fin (n + 1) → ℕ) i) i) := by
-  rw [ftT_word_snoc]
-  simp
 
 /-- Taylor coefficients in the first `n` variables, as functions of the last variable. -/
 private theorem ftT_param_coeff {n : ℕ} {f : ComplexSpace (n + 1) → ℂ} {U : Set (ComplexSpace (n + 1))}
@@ -6871,12 +6284,7 @@ private theorem ftT_graph_identity (h : S.damped = true) (Φ : MixedFastChartLib
       exact lt_of_lt_of_le this (min_le_right _ _)) ν)
     hgeom (fun κ => χ.graph κ x) hφ (χ.graph_zero x) μ
 
-
-
 /-! ### Library part K -/
-
-
-
 
 /-- The product region `‖w‖ < ρ, |v| < R` in `n + 1` variables. -/
 private def ftT_prodRegion (n : ℕ) (ρ R : ℝ) : Set (ComplexSpace (n + 1)) :=
@@ -7091,12 +6499,7 @@ private theorem ftT_inputUnit_eval {N M : ℕ} {amp sr pr : ℝ} (χ : MixedFast
   simp only [← hcoef] at hT
   exact hT
 
-
-
 /-! ### Library part L -/
-
-
-
 
 /-- Cauchy's estimate for the derivative inside a disc about the origin. -/
 private theorem ftT_deriv_bound {b : ℂ → ℂ} {R B : ℝ} (hb : DifferentiableOn ℂ b (Metric.ball 0 R))
@@ -7278,9 +6681,6 @@ private theorem ftT_constant_identity (h : S.damped = true) (Φ : MixedFastChart
   · funext ν; rw [ftG_mixedChartField]
   · funext ν; exact ftT_inputUnit_coeff χ hx h0 ha ν
 
-
-
-
 /-! ### Library part M: the layer vector along the path -/
 
 /-- The weights of the layer derivation: `-α_j` on the left layers, `α'_j` on the right ones. -/
@@ -7448,8 +6848,6 @@ private theorem ftPath_series_deriv {ρ : ℝ} (hρ : 0 < ρ) (a : MixedFastInde
   rw [← ftW_scale']
   congr 3
   ring
-
-
 
 /-! ### Library part N: the input-side functions of a chart and their bounds -/
 
@@ -7626,8 +7024,6 @@ private theorem ftInputCoordinate_bound (χ : MixedFastChart S N M amp sr pr) (h
 
 end InputFunctions
 
-
-
 /-! ### Library part O: derivatives of the input-side functions -/
 
 /-- The bound of the layer weights. -/
@@ -7770,8 +7166,6 @@ private theorem ftG_norm_le (h : S.damped = true) {η : ComplexSpace S.ordinaryD
     (hv : ‖v‖ < S.stateRadius) : ‖ftG S η w v‖ ≤ S.field.bound :=
   S.field.bounded _ (ftG_arg_mem S h hη hw hv)
 
-
-
 /-! ### Library part P: the input conjugacy as an identity of functions -/
 
 /-- The state derivative of the field is holomorphic in the layers. -/
@@ -7842,10 +7236,6 @@ private theorem ftHv_analytic (χ : MixedFastChart S N M amp sr pr) (hamp : 0 < 
 /-- The set of indices of right charge at least the cutoff. -/
 private def ftRightTail (S : MixedSpec) (Nc : ℕ) : Set (MixedFastIndex S) :=
   {μ | ¬ mixedChartRightCharge S μ < Nc}
-
-/-- The set of indices of left charge at least the cutoff. -/
-private def ftLeftTail (S : MixedSpec) (Nc : ℕ) : Set (MixedFastIndex S) :=
-  {μ | ¬ mixedChartLeftCharge S μ < Nc}
 
 open Classical in
 /-- The residual of the constant equation: the omitted right charges of `g(·, 0) Ψ(·, 0)`. -/
@@ -7929,9 +7319,6 @@ private theorem ftInputConstant_bound (h : S.damped = true) (Φ : MixedFastChart
     positivity
 
 end InputConstant
-
-
-
 
 /-! ### Library part Q: the input coordinate as a radial integral; the constant and input identities -/
 
@@ -8159,8 +7546,6 @@ private theorem ftH_identity (h : S.damped = true) (Φ : MixedFastChartLibrary S
 
 end Identities
 
-
-
 /-! ### Library part R: the input conjugacy defect -/
 
 section Defect
@@ -8333,8 +7718,6 @@ private theorem ftE_identity (h : S.damped = true) (Φ : MixedFastChartLibrary S
   rw [hDPhi, hPhi, ← hhv, show hfun v = hfun 0 + (hfun v - hfun 0) by ring, hray, hfun0, ← hJ, ← hFf]
   ring
 
-
-
 /-! ### Library part T: the input coordinate along a segment of the path -/
 
 private theorem ftW_analyticAt (S : MixedSpec) (L θ : ℂ) (pt : MixedCoefficientPoint S) :
@@ -8487,8 +7870,6 @@ private theorem ftU_hasDerivWithinAt (χ : MixedFastChart S N M amp sr pr) (hamp
   ring
 
 end Segment
-
-
 
 /-! ### Library part U: bounds of the input conjugacy defect along the path -/
 
@@ -8663,8 +8044,6 @@ private theorem ftRH_path_bound {x : MixedChartParameter S} (hx : x ∈ mixedFas
 
 end Tails
 
-
-
 /-! ### Library part V: the input coordinate along a segment, with the state kept in the chart disk -/
 
 /-- The constant of the input conjugacy defect. -/
@@ -8766,182 +8145,13 @@ private theorem ftPhi_near {N' M' : ℕ} {amp sr pr : ℝ} (χ : MixedFastChart 
 
 end Path
 
-
-
 /-! ### Library part W: the input coordinate along a segment of the first half -/
 
 section InputSegment
 
 variable (h : S.damped = true) (Φ : MixedFastChartLibrary S) {Nc M : ℕ} (hN : 1 ≤ Nc) (hM : 1 ≤ M)
 
-include h in
-/-- On a segment of the first half of the path the state stays in the chart disk and the input coordinate follows the
-linear flow `u' = (-c + β) u` up to the omitted right charges. -/
-private theorem ftIn_segment {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) {Cf : ℝ} (hCf : 0 ≤ Cf)
-    (hfb : ∀ μ, ‖(Φ.chart Nc M hN hM).inputConstant μ x‖ ≤ Cf * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree μ)
-    {L : ℂ} {pt : MixedCoefficientPoint S} (hpt : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hηpt : pt.2.2.2 = x.2.2)
-    {θa θb : ℂ} {ζ : ℝ → ℂ} (hseg : FtSegment S L x.1 pt θa θb ζ) {Lr : ℝ} (hLr : 0 ≤ Lr)
-    (hpath : ∀ τ ∈ Icc (0 : ℝ) 1, 0 ≤ (θa + (τ : ℂ) * (θb - θa)).re ∧ Lr ≤ (L - (θa + (τ : ℂ) * (θb - θa))).re)
-    (hβe : ∀ θ, ftBetaE (Φ.chart Nc M hN hM) x (ftW S L θ pt) = x.2.1) (hmono : 0 ≤ (x.1 * (θb - θa)).re)
-    (hζ0 : ‖ζ 0‖ < 2 * Φ.stateRadius) {U0 err : ℝ}
-    (hU0 : ‖ftPhi (Φ.chart Nc M hN hM) x (ftW S L θa pt) (ζ 0)‖ ≤ U0)
-    (herr : ‖θb - θa‖ * ftKin S Φ.stateRadius * Real.exp (-((Nc : ℝ) * Lr)) *
-      Real.exp (‖x.2.1‖ * ‖θb - θa‖) ≤ err)
-    (hsmall : 8 / 7 * (Real.exp (‖x.2.1‖ * ‖θb - θa‖) * U0 + err + Cf * ftKgeo S) < 2 * Φ.stateRadius) :
-    (∀ τ ∈ Icc (0 : ℝ) 1, ‖ζ τ‖ < 2 * Φ.stateRadius) ∧
-      ‖ftPhi (Φ.chart Nc M hN hM) x (ftW S L θb pt) (ζ 1) -
-        Complex.exp ((-x.1 + x.2.1) * (θb - θa)) * ftPhi (Φ.chart Nc M hN hM) x (ftW S L θa pt) (ζ 0)‖ ≤ err := by
-  set χ := Φ.chart Nc M hN hM
-  have hamp := Φ.amplitude_positive
-  have hsp := Φ.state_positive
-  set Δ : ℂ := θb - θa with hΔ
-  set u : ℝ → ℂ := fun τ => ftPhi χ x (ftW S L (θa + (τ : ℂ) * Δ) pt) (ζ τ) with hu
-  set a : ℂ := (-x.1 + x.2.1) * Δ with ha
-  set E : ℝ → ℂ := fun τ => Δ * (ftDPhi χ x (ftW S L (θa + (τ : ℂ) * Δ) pt) (ζ τ) +
-      (-x.1 * ζ τ + ftG S x.2.2 (ftW S L (θa + (τ : ℂ) * Δ) pt) (ζ τ)) * ftPsi χ x (ftW S L (θa + (τ : ℂ) * Δ) pt) (ζ τ) -
-      (-x.1 + x.2.1) * ftPhi χ x (ftW S L (θa + (τ : ℂ) * Δ) pt) (ζ τ)) with hE
-  set ε : ℝ := ‖Δ‖ * ftKin S Φ.stateRadius * Real.exp (-((Nc : ℝ) * Lr)) with hε
-  have hf : Summable (fun μ => ‖χ.inputConstant μ x‖ * Φ.amplitude ^ additiveFastDegree μ) :=
-    ftT_summable_of_geom (by positivity) hamp.le (by linarith) hfb
-  have hwτ : ∀ τ ∈ Icc (0 : ℝ) 1, ‖ftW S L (θa + (τ : ℂ) * Δ) pt‖ ≤ Φ.amplitude / 2 := fun τ hτ =>
-    (ftW_norm_le h L _ pt (hpath τ hτ).1 (hLr.trans (hpath τ hτ).2)).trans hpt
-  -- the equation of the input coordinate
-  have hode : ∀ τ ∈ Icc (0 : ℝ) 1, ‖ζ τ‖ < 2 * Φ.stateRadius →
-      HasDerivWithinAt u (a * u τ + E τ) (Icc 0 1) τ := by
-    intro τ hτ hζ
-    have hd := ftU_hasDerivWithinAt χ hamp hsp hx hf hseg hτ (by linarith [hwτ τ hτ]) (by linarith)
-    rw [hηpt] at hd
-    refine hd.congr_deriv ?_
-    simp only [hu, ha, hE]
-    ring
-  have hEb : ∀ τ ∈ Icc (0 : ℝ) 1, ‖ζ τ‖ < 2 * Φ.stateRadius → ‖E τ‖ ≤ ε := by
-    intro τ hτ hζ
-    have hb := ftE_path_bound h Φ hN hM hx hη hfb (hpath τ hτ).1 (hLr.trans (hpath τ hτ).2) hpt
-      (hβe _) hζ
-    simp only [hE, hε]
-    rw [norm_mul, mul_assoc]
-    refine mul_le_mul_of_nonneg_left (hb.trans ?_) (norm_nonneg _)
-    refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (ftKin_nonneg S hsp)
-    have := (hpath τ hτ).2
-    have hNc : (0 : ℝ) ≤ Nc := Nat.cast_nonneg _
-    nlinarith
-  -- the real part of the rate
-  have hare : a.re ≤ ‖x.2.1‖ * ‖Δ‖ := by
-    have : a.re = -(x.1 * Δ).re + (x.2.1 * Δ).re := by simp only [ha]; ring_nf; simp [Complex.mul_re]
-    rw [this]
-    have h1 := Complex.re_le_norm (x.2.1 * Δ)
-    rw [norm_mul] at h1
-    linarith
-  -- the bound up to a time below which the state stays in the chart disk
-  have hP : ∀ t ∈ Icc (0 : ℝ) 1, (∀ s ∈ Icc (0 : ℝ) t, ‖ζ s‖ < 2 * Φ.stateRadius) →
-      ‖u t - Complex.exp (a * t) * u 0‖ ≤ err := by
-    intro t ht hall
-    have hmaps : MapsTo (fun s : ℝ => t * s) (Icc 0 1) (Icc 0 1) :=
-      fun s hs => ⟨mul_nonneg ht.1 hs.1, mul_le_one₀ ht.2 hs.1 hs.2⟩
-    have hode' : ∀ s ∈ Icc (0 : ℝ) 1, HasDerivWithinAt (fun s => u (t * s))
-        (((t : ℂ) * a) * u (t * s) + (t : ℂ) * E (t * s)) (Icc 0 1) s := by
-      intro s hs
-      have hts := hmaps hs
-      have hζs : ‖ζ (t * s)‖ < 2 * Φ.stateRadius := hall _ ⟨hts.1, by nlinarith [hs.2, ht.1]⟩
-      have hlin : HasDerivWithinAt (fun s : ℝ => t * s) t (Icc 0 1) s := by
-        simpa using ((hasDerivAt_id s).const_mul t).hasDerivWithinAt
-      have hc := (hode _ hts hζs).scomp s hlin hmaps
-      refine hc.congr_deriv ?_
-      simp only [Complex.real_smul]
-      ring
-    have hEb' : ∀ s ∈ Icc (0 : ℝ) 1, ‖(t : ℂ) * E (t * s)‖ ≤ ε := by
-      intro s hs
-      have hts := hmaps hs
-      have hζs : ‖ζ (t * s)‖ < 2 * Φ.stateRadius := hall _ ⟨hts.1, by nlinarith [hs.2, ht.1]⟩
-      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht.1]
-      calc t * ‖E (t * s)‖ ≤ 1 * ε := mul_le_mul ht.2 (hEb _ hts hζs) (norm_nonneg _) zero_le_one
-        _ = ε := one_mul ε
-    have hlf := norm_sub_exp_mul_le_of_linear hode' hEb' 1 ⟨zero_le_one, le_rfl⟩
-    simp only [mul_one, Complex.ofReal_one, mul_zero] at hlf
-    rw [mul_comm a (t : ℂ)]
-    refine hlf.trans ?_
-    have hmax : max 0 ((t : ℂ) * a).re ≤ ‖x.2.1‖ * ‖Δ‖ := by
-      refine max_le (by positivity) ?_
-      have : ((t : ℂ) * a).re = t * a.re := by simp [Complex.mul_re]
-      rw [this]
-      calc t * a.re ≤ t * (‖x.2.1‖ * ‖Δ‖) := mul_le_mul_of_nonneg_left hare ht.1
-        _ ≤ 1 * (‖x.2.1‖ * ‖Δ‖) := mul_le_mul_of_nonneg_right ht.2 (by positivity)
-        _ = _ := one_mul _
-    calc ε * Real.exp (max 0 ((t : ℂ) * a).re) ≤ ε * Real.exp (‖x.2.1‖ * ‖Δ‖) :=
-          mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 hmax) (by
-            simp only [hε]; have := ftKin_nonneg S hsp; positivity)
-      _ ≤ err := by simpa [hε] using herr
-  -- the state from the input coordinate
-  set A : ℝ := 8 / 7 * (Real.exp (‖x.2.1‖ * ‖Δ‖) * U0 + err + Cf * ftKgeo S) with hA
-  have hstate : ∀ t ∈ Icc (0 : ℝ) 1, (∀ s ∈ Icc (0 : ℝ) t, ‖ζ s‖ < 2 * Φ.stateRadius) → ‖ζ t‖ ≤ A := by
-    intro t ht hall
-    have hPt := hP t ht hall
-    have hζt : ‖ζ t‖ < 2 * Φ.stateRadius := hall t ⟨ht.1, le_rfl⟩
-    have hnear := ftPhi_near χ hamp hsp hx hf (w := ftW S L (θa + (t : ℂ) * Δ) pt) (by linarith [hwτ t ht]) (show ‖ζ t‖ < 4 * Φ.stateRadius by linarith)
-    have hF := ftF_norm_le χ hamp hCf hfb (hwτ t ht)
-    have hexp : ‖Complex.exp (a * t)‖ ≤ Real.exp (‖x.2.1‖ * ‖Δ‖) := by
-      rw [Complex.norm_exp]
-      apply Real.exp_le_exp.2
-      have : (a * (t : ℂ)).re = a.re * t := by simp [Complex.mul_re]
-      rw [this]
-      calc a.re * t ≤ ‖x.2.1‖ * ‖Δ‖ * t := by
-            rcases le_or_gt 0 a.re with h0 | h0
-            · exact mul_le_mul_of_nonneg_right hare ht.1
-            · nlinarith [ht.1]
-        _ ≤ ‖x.2.1‖ * ‖Δ‖ * 1 := mul_le_mul_of_nonneg_left ht.2 (by positivity)
-        _ = _ := mul_one _
-    have hu0 : u 0 = ftPhi χ x (ftW S L θa pt) (ζ 0) := by simp [hu]
-    have hut : ‖u t‖ ≤ Real.exp (‖x.2.1‖ * ‖Δ‖) * U0 + err := by
-      have h1 : ‖Complex.exp (a * t) * u 0‖ ≤ Real.exp (‖x.2.1‖ * ‖Δ‖) * U0 := by
-        rw [norm_mul, hu0]
-        exact mul_le_mul hexp hU0 (norm_nonneg _) (Real.exp_pos _).le
-      have h2 := norm_le_norm_add_norm_sub' (u t) (Complex.exp (a * t) * u 0)
-      linarith [norm_sub_rev (u t) (Complex.exp (a * t) * u 0)]
-    have hv : ‖ζ t‖ ≤ ‖u t‖ + ‖ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt)‖ + ‖ζ t‖ / 8 := by
-      have := norm_sub_norm_le (ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t) -
-        ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt)) (ζ t)
-      have h3 := norm_sub_le (ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t)) (ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt))
-      have h4 : ‖ζ t‖ ≤ ‖ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t) - ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt)‖ +
-          ‖ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t) - ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt) - ζ t‖ := by
-        have := norm_sub_norm_le (ζ t) (ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t) -
-          ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt))
-        rw [norm_sub_rev (ftPhi χ x _ (ζ t) - ftF χ x _) (ζ t)]
-        linarith [norm_sub_rev (ζ t) (ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t) -
-          ftF χ x (ftW S L (θa + (t : ℂ) * Δ) pt))]
-      have hut' : ‖u t‖ = ‖ftPhi χ x (ftW S L (θa + (t : ℂ) * Δ) pt) (ζ t)‖ := rfl
-      linarith
-    rw [hA]
-    nlinarith [norm_nonneg (ζ t)]
-  -- the bootstrap
-  have hcont : ContinuousOn ζ (Icc 0 1) := fun τ hτ => (hseg τ hτ).2.continuousWithinAt
-  have hbd := le_of_continuity_bootstrap (f := fun τ => ‖ζ τ‖) (a := A) (b := 2 * Φ.stateRadius)
-    (continuous_norm.comp_continuousOn hcont) (by rw [hA]; linarith [hsmall]) (fun τ hτ hlt => by
-      rcases eq_or_lt_of_le hτ.1 with h0 | hpos
-      · rw [← h0]
-        exact hstate 0 ⟨le_rfl, zero_le_one⟩ fun s hs => by
-          have : s = 0 := le_antisymm hs.2 hs.1
-          rw [this]; exact hζ0
-      · have hbelow : ∀ s ∈ Ioo (0 : ℝ) τ, ‖ζ s‖ ≤ A := fun s hs =>
-          hstate s ⟨hs.1.le, (hs.2.trans_le hτ.2).le⟩ fun s' hs' => hlt s' ⟨hs'.1, lt_of_le_of_lt hs'.2 hs.2⟩
-        have hc : ContinuousWithinAt (fun s => ‖ζ s‖) (Ioo 0 τ) τ :=
-          ((hcont τ hτ).norm).mono fun s hs => ⟨hs.1.le, (hs.2.trans_le hτ.2).le⟩
-        have ht : Tendsto (fun s => ‖ζ s‖) (𝓝[<] τ) (𝓝 ‖ζ τ‖) := by
-          rw [← nhdsWithin_Ioo_eq_nhdsLT hpos]; exact hc.tendsto
-        exact le_of_tendsto ht (Filter.mem_of_superset (Ioo_mem_nhdsLT hpos) fun s hs => hbelow s hs))
-  have hall : ∀ τ ∈ Icc (0 : ℝ) 1, ‖ζ τ‖ < 2 * Φ.stateRadius := fun τ hτ =>
-    lt_of_le_of_lt (hbd τ hτ) (by rw [hA]; linarith [hsmall])
-  refine ⟨hall, ?_⟩
-  have h1 := hP 1 ⟨zero_le_one, le_rfl⟩ fun s hs => hall s ⟨hs.1, hs.2⟩
-  have hu1 : u 1 = ftPhi χ x (ftW S L θb pt) (ζ 1) := by
-    simp only [hu, Complex.ofReal_one, one_mul, hΔ]; ring_nf
-  have hu0 : u 0 = ftPhi χ x (ftW S L θa pt) (ζ 0) := by simp [hu]
-  rw [hu1, hu0] at h1
-  simpa [ha] using h1
-
 end InputSegment
-
-
 
 /-! ### Library part Y: the coefficient algebra of the output conjugacy -/
 
@@ -9065,8 +8275,6 @@ private theorem ftOut_coeff_algebra {x : MixedChartParameter S} (hx : x ∈ mixe
 
 end Algebra
 
-
-
 /-! ### Library part X: the output coordinate in the layers and the rescaled fiber variable -/
 
 section OutputDefs
@@ -9100,13 +8308,7 @@ private def ftQ (S : MixedSpec) (χ : MixedFastChart S N M amp sr pr) (x : Mixed
 
 end OutputDefs
 
-
-
 /-! ### Library part Z: the output conjugacy -/
-
-private theorem ftT_append_castAdd {n : ℕ} (μ : Fin n → ℕ) (j : ℕ) (i : Fin n) :
-    (Fin.append μ (fun _ : Fin 1 => j) : Fin (n + 1) → ℕ) (Fin.castAdd 1 i) = μ i :=
-  Fin.append_left μ _ i
 
 private theorem ftT_append_init {n : ℕ} (μ : Fin n → ℕ) (j : ℕ) :
     (fun i => (Fin.append μ (fun _ : Fin 1 => j) : Fin (n + 1) → ℕ) (Fin.castAdd 1 i)) = μ := by
@@ -9481,8 +8683,6 @@ private theorem ftQ_coeff {x : MixedChartParameter S} (hx : x ∈ mixedFastChart
 
 end OutputCoeff
 
-
-
 /-! ### Library part OA: bounds of the output conjugacy defect -/
 
 private theorem ftT_exp_small {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : Real.exp x ≤ 1 + 2 * x := by
@@ -9759,8 +8959,6 @@ private theorem ftQ_tail_bound {x : MixedChartParameter S} (hx : x ∈ mixedFast
 
 end OutputBounds
 
-
-
 /-! ### Library part OB: the output coordinate along a segment of the second half -/
 
 private theorem ftLeftIntercept_ge (h : S.damped = true) (j : Fin S.left.count) :
@@ -9965,8 +9163,6 @@ private theorem ftZp_tail {L θ : ℂ} {pt : MixedCoefficientPoint S} (hθ : 0 �
 
 end OutputSegment
 
-
-
 /-! ### Library part OC: the second-half comparison -/
 
 private theorem ftW_continuous (S : MixedSpec) (L : ℂ) (pt : MixedCoefficientPoint S) :
@@ -10167,8 +9363,6 @@ private theorem ftOut_segment {x : MixedChartParameter S} (hx : x ∈ mixedFastC
 
 end OutputGronwall
 
-
-
 /-! ### Library part OD: evaluation of the detuning substitutions -/
 
 /-- The composite of a state family with a series is analytic on a ball. -/
@@ -10233,33 +9427,6 @@ private theorem ftSub_eval (S : MixedSpec) {ρ R : ℝ} (hρ : 0 < ρ) (hR : 0 <
   rw [hc] at hs
   exact hs
 
-/-- Away from the real axis by two, small detunings keep the chart domain with pole margin one. -/
-private theorem ftPoleMargin_of_im {M : ℕ} {c z : ℂ} (η : ComplexSpace S.ordinaryDimension) (hIm : 2 ≤ |c.im|)
-    (hz : ‖z‖ < 1 / 2) : mixedChartPoleMargin S M (c, z, η) 1 := by
-  intro μ l hl _
-  have hl1 : (1 : ℝ) ≤ |(l : ℝ)| := by
-    have : (1 : ℤ) ≤ |l| := Int.one_le_abs hl
-    exact_mod_cast this
-  have hzi : |z.im| < 1 / 2 := lt_of_le_of_lt (Complex.abs_im_le_norm z) hz
-  have him : ((mixedChartImbalance S μ : ℂ) + (l : ℂ) * (c - z)).im = (l : ℝ) * (c.im - z.im) := by
-    simp [Complex.add_im, Complex.mul_im]
-  have hcz : 1 ≤ |c.im - z.im| := by
-    have := abs_sub_abs_le_abs_sub c.im z.im
-    linarith
-  calc (1 : ℝ) ≤ |(l : ℝ)| * |c.im - z.im| := by nlinarith [abs_nonneg (l : ℝ)]
-    _ = |((mixedChartImbalance S μ : ℂ) + (l : ℂ) * (c - z)).im| := by rw [him, abs_mul]
-    _ ≤ ‖(mixedChartImbalance S μ : ℂ) + (l : ℂ) * (c - z)‖ := Complex.abs_im_le_norm _
-
-private theorem ftDomain_of_im {Nc M : ℕ} {pr : ℝ} {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M pr)
-    (hIm : 2 ≤ |x.1.im|) {z : ℂ} (hz : ‖z‖ < 1 / 2) : (x.1, z, x.2.2) ∈ mixedFastChartDomain S Nc M pr := by
-  obtain ⟨h1, h2, _, h4, _, h6⟩ := hx
-  refine ⟨h1, h2, by linarith, h4, ?_, h6⟩
-  intro μ l hl hlM
-  have := ftPoleMargin_of_im (S := S) (M := M) x.2.2 hIm hz μ l hl hlM
-  intro h0
-  rw [h0, norm_zero] at this
-  linarith
-
 section Substitutions
 
 variable (h : S.damped = true) (Φ : MixedFastChartLibrary S) {Nc M : ℕ} (hN : 1 ≤ Nc) (hM : 1 ≤ M)
@@ -10272,124 +9439,7 @@ private theorem ftBeta_summable (χ : MixedFastChart S Nc M Φ.amplitude Φ.stat
     (fun κ => mul_le_mul (χ.beta_bound κ x hx) (pow_le_pow_left₀ hρ0 hρ _) (by positivity)
       (le_trans (norm_nonneg _) (χ.beta_bound κ x hx))) χ.beta_summable
 
-/-- The substituted fiber coefficients sum to the fiber series at the balanced detuning. -/
-private theorem ftFiberSub_eval {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) {k : ℕ} (hk1 : 1 ≤ k) (hkM : k ≤ M)
-    {w : ComplexSpace (S.left.count + S.right.count)} (hw : ‖w‖ < 3 * Φ.amplitude / 4) :
-    HasSum (fun μ => mixedDetuningSubstitution S ((Φ.chart Nc M hN hM).fiber k) (Φ.chart Nc M hN hM).beta x μ *
-        fastMonomial w μ)
-      (∑' ν, (Φ.chart Nc M hN hM).fiber k ν (x.1, ftBetaE (Φ.chart Nc M hN hM) x w, x.2.2) * fastMonomial w ν) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  obtain ⟨K, p, hK, hbd⟩ := Φ.meromorphic_bounds M hM
-  set Kf : ℝ := K * (1 + ‖x.1‖ + 1) ^ p with hKf
-  have hdom : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), (x.1, z, x.2.2) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    fun z hz => ftDomain_of_im hx hIm (mem_ball_zero_iff.mp hz)
-  have hper : ∀ ν, ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      ‖χ.fiber k ν (x.1, z, x.2.2)‖ ≤ Kf * (Φ.amplitude⁻¹) ^ additiveFastDegree ν := by
-    intro ν z hz
-    obtain ⟨-, -, hfb⟩ := hbd Nc hN (x.1, z, x.2.2) 1 (hdom z hz) one_pos le_rfl
-      (ftPoleMargin_of_im x.2.2 hIm (mem_ball_zero_iff.mp hz))
-    obtain ⟨hsum, hle⟩ := hfb k hk1 hkM
-    have h1 := hsum.le_tsum ν (fun j _ => by positivity)
-    have h2 : ‖χ.fiber k ν (x.1, z, x.2.2)‖ * Φ.amplitude ^ additiveFastDegree ν ≤ Kf := by
-      simp only [inv_inv, one_div] at hle
-      have : (1 + ‖(x.1, z, x.2.2).1‖ + (1 : ℝ)⁻¹) = 1 + ‖x.1‖ + 1 := by simp
-      rw [this] at hle
-      exact h1.trans hle
-    rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
-    exact h2
-  refine ftSub_eval S (ρ := 3 * Φ.amplitude / 4) (R := 1 / 2) (by positivity) (by norm_num)
-    (fun ν z => χ.fiber k ν (x.1, z, x.2.2)) (fun ν => ?_) (fun ν => Kf * (Φ.amplitude⁻¹) ^ additiveFastDegree ν)
-    hper ?_ (fun ν => χ.beta ν x) (ftBeta_summable Φ χ hx (by positivity) (by linarith))
-    (χ.beta_support 0 x (Or.inr (Or.inr rfl))) (fun w hw => ?_) hw
-  · intro z hz
-    have ha := χ.fiber_analytic k hk1 hkM ν (x.1, z, x.2.2) (hdom z hz)
-    have hl : AnalyticAt ℂ (fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S)) z :=
-      analyticAt_const.prod (analyticAt_id.prod analyticAt_const)
-    exact (AnalyticAt.comp (g := χ.fiber k ν) (f := fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S))
-      ha hl).differentiableAt.differentiableWithinAt
-  · have hq0 : (0 : ℝ) ≤ 3 / 4 := by norm_num
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) hq0 (by norm_num)).mul_left Kf).congr
-      fun ν => ?_
-    have hpow : Φ.amplitude ^ additiveFastDegree ν ≠ 0 := pow_ne_zero _ hamp.ne'
-    have e : (3 * Φ.amplitude / 4) ^ additiveFastDegree ν = (3 / 4) ^ additiveFastDegree ν *
-        Φ.amplitude ^ additiveFastDegree ν := by
-      rw [← mul_pow]; congr 1; ring
-    rw [e, inv_pow]
-    field_simp
-  · have := ftBetaE_norm_lt Φ χ hx (w := w) (by linarith)
-    unfold ftBetaE at this
-    linarith
-
-include h in
-/-- The substituted input coordinate sums to the input coordinate at the balanced detuning. -/
-private theorem ftPhiSub_eval {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius)
-    (hIm : 2 ≤ |x.1.im|) {v : ℂ} (hv : ‖v‖ < 4 * Φ.stateRadius)
-    {w : ComplexSpace (S.left.count + S.right.count)} (hw : ‖w‖ < Φ.amplitude) :
-    HasSum (fun μ => mixedInputDetuningSubstitution S (Φ.chart Nc M hN hM).inputLog
-        (Φ.chart Nc M hN hM).inputConstant (Φ.chart Nc M hN hM).beta x v μ * fastMonomial w μ)
-      (∑' ν, mixedInputCoordinate (Φ.chart Nc M hN hM).inputLog (Φ.chart Nc M hN hM).inputConstant
-        (x.1, ftBetaE (Φ.chart Nc M hN hM) x w, x.2.2) v ν * fastMonomial w ν) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hB0 := S.field.bound_positive.le
-  have hdom : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), (x.1, z, x.2.2) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    fun z hz => ftDomain_of_im hx hIm (mem_ball_zero_iff.mp hz)
-  -- the unit part does not depend on the detuning
-  have hFeq : ∀ ν, ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v ν =
-        χ.inputConstant ν (x.1, z, x.2.2) + v * ∫ s in (0 : ℝ)..1, mixedInputUnit χ.inputLog x (v * (s : ℂ)) ν := by
-    intro ν z hz
-    unfold mixedInputCoordinate
-    congr 2
-    refine intervalIntegral.integral_congr fun s hs => ?_
-    rw [Set.uIcc_of_le zero_le_one] at hs
-    unfold mixedInputUnit
-    congr 1
-    funext κ
-    exact ((χ.scalar_independent κ x.1 z x.2.1 x.2.2 (v * (s : ℂ)) (hdom z hz) hx (ftT_ray_mem hv hs)).2.1)
-  have hC0 : 0 ≤ S.field.bound * Real.exp (1 / 16) + ‖v‖ * Real.exp (1 / 16) := by positivity
-  refine ftSub_eval S (ρ := Φ.amplitude) (R := 1 / 2) hamp (by norm_num)
-    (fun ν z => mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v ν) (fun ν => ?_)
-    (fun ν => (S.field.bound * Real.exp (1 / 16) + ‖v‖ * Real.exp (1 / 16)) *
-      ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν) (fun ν z hz => ?_) ?_ (fun ν => χ.beta ν x)
-    (ftBeta_summable Φ χ hx hamp.le (by linarith)) (χ.beta_support 0 x (Or.inr (Or.inr rfl))) (fun w hw => ?_) hw
-  · refine DifferentiableOn.congr (f := fun z => χ.inputConstant ν (x.1, z, x.2.2) +
-      v * ∫ s in (0 : ℝ)..1, mixedInputUnit χ.inputLog x (v * (s : ℂ)) ν) ?_ (fun z hz => hFeq ν z hz)
-    intro z hz
-    have ha := χ.constant_analytic ν (x.1, z, x.2.2) (hdom z hz)
-    have hl : AnalyticAt ℂ (fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S)) z :=
-      analyticAt_const.prod (analyticAt_id.prod analyticAt_const)
-    exact ((AnalyticAt.comp (g := χ.inputConstant ν) (f := fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S))
-      ha hl).add analyticAt_const).differentiableAt.differentiableWithinAt
-  · have hz' := mem_ball_zero_iff.mp hz
-    have h1 := ftInputCoordinate_bound χ hamp (hdom z hz) ν hv
-    have hIm' : 0 < |(x.1, z, x.2.2).1.im| := by simp only; linarith
-    have hβ' : 2 * ‖(x.1, z, x.2.2).2.1‖ ≤ |(x.1, z, x.2.2).1.im| := by simp only; linarith
-    have h2 := ftInputConstant_bound h Φ hN hM (hdom z hz) hη hIm' hβ' ν
-    have h3 : 2 / |x.1.im| ≤ 1 := by rw [div_le_one (by linarith)]; exact hIm
-    have hg : 0 ≤ S.field.bound * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν := by
-      positivity
-    calc ‖mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v ν‖
-        ≤ ‖χ.inputConstant ν (x.1, z, x.2.2)‖ + ‖v‖ * (Real.exp (1 / 16) *
-          ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν) := h1
-      _ ≤ 1 * (S.field.bound * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν) +
-          ‖v‖ * (Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν) := by
-          gcongr
-          exact h2.trans (mul_le_mul_of_nonneg_right h3 hg)
-      _ = _ := by ring
-  · refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by norm_num : (0 : ℝ) ≤ 1 / 2)
-      (by norm_num)).mul_left (S.field.bound * Real.exp (1 / 16) + ‖v‖ * Real.exp (1 / 16))).congr fun ν => ?_
-    rw [ftT_geom_half _ hamp]
-  · have := ftBetaE_norm_lt Φ χ hx (w := w) (by linarith)
-    unfold ftBetaE at this
-    linarith
-
 end Substitutions
-
-
 
 /-! ### Library part OE: the substituted input coordinate as a function of the state -/
 
@@ -10435,232 +9485,11 @@ private def ftCf (S : MixedSpec) : ℝ := S.field.bound * Real.exp (1 / 16)
 /-- The geometric constant of ratio `3/4` in the layers. -/
 private def ftCg34 (S : MixedSpec) : ℝ := ∑' κ : MixedFastIndex S, (3 / 4 : ℝ) ^ additiveFastDegree κ
 
-include h in
-private theorem ftInputConstantSub_data {x : MixedChartParameter S}
-    (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) :
-    (∀ ν, DifferentiableOn ℂ (fun z => (Φ.chart Nc M hN hM).inputConstant ν (x.1, z, x.2.2))
-      (Metric.ball 0 (1 / 2))) ∧
-    ∀ ν, ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), ‖(Φ.chart Nc M hN hM).inputConstant ν (x.1, z, x.2.2)‖ ≤
-      ftCf S * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hB0 := S.field.bound_positive.le
-  have hdom : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), (x.1, z, x.2.2) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    fun z hz => ftDomain_of_im hx hIm (mem_ball_zero_iff.mp hz)
-  refine ⟨fun ν z hz => ?_, fun ν z hz => ?_⟩
-  · have ha := χ.constant_analytic ν (x.1, z, x.2.2) (hdom z hz)
-    have hl : AnalyticAt ℂ (fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S)) z :=
-      analyticAt_const.prod (analyticAt_id.prod analyticAt_const)
-    exact (AnalyticAt.comp (g := χ.inputConstant ν) (f := fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S))
-      ha hl).differentiableAt.differentiableWithinAt
-  · have hz' := mem_ball_zero_iff.mp hz
-    have hIm' : 0 < |(x.1, z, x.2.2).1.im| := by simp only; linarith
-    have hβ' : 2 * ‖(x.1, z, x.2.2).2.1‖ ≤ |(x.1, z, x.2.2).1.im| := by simp only; linarith
-    have h2 := ftInputConstant_bound h Φ hN hM (hdom z hz) hη hIm' hβ' ν
-    have h3 : 2 / |x.1.im| ≤ 1 := by rw [div_le_one (by linarith)]; exact hIm
-    have hg : 0 ≤ S.field.bound * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν := by
-      positivity
-    calc _ ≤ _ := h2
-      _ ≤ 1 * (S.field.bound * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν) :=
-          mul_le_mul_of_nonneg_right h3 hg
-      _ = _ := by unfold ftCf; ring
-
 private theorem ftT_geom_ratio {m : ℕ} {a r : ℝ} (ha : 0 < a) (hr : 0 ≤ r) (C : ℝ) (α : Fin m → ℕ) :
     C * (a⁻¹) ^ additiveFastDegree α * r ^ additiveFastDegree α = C * (r / a) ^ additiveFastDegree α := by
   rw [div_pow, inv_pow, div_eq_mul_inv]; ring
 
-include h in
-/-- The substituted input constant: Taylor coefficients of the input constant series at the balanced detuning,
-bounded on a polydisc of radius `3/2` of the amplitude. -/
-private theorem ftKsub_coeff_bound {x : MixedChartParameter S}
-    (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) :
-    AnalyticOnNhd ℂ (fun w : ComplexSpace (S.left.count + S.right.count) =>
-        ∑' κ, (Φ.chart Nc M hN hM).inputConstant κ (x.1, ftBetaE (Φ.chart Nc M hN hM) x w, x.2.2) *
-          fastMonomial w κ) (Metric.ball 0 (7 * Φ.amplitude / 4)) ∧
-    (∀ ν, ftKsub Φ (Φ.chart Nc M hN hM) x ν = multiTaylorCoefficient (fun w =>
-        ∑' κ, (Φ.chart Nc M hN hM).inputConstant κ (x.1, ftBetaE (Φ.chart Nc M hN hM) x w, x.2.2) *
-          fastMonomial w κ) ν) ∧
-    ∀ ν, ‖ftKsub Φ (Φ.chart Nc M hN hM) x ν‖ ≤ ftCf S * ftCg34 S * ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hCf : 0 ≤ ftCf S := by unfold ftCf; have := S.field.bound_positive; positivity
-  obtain ⟨hdiff, hbd⟩ := ftInputConstantSub_data h Φ hN hM hx hη hIm
-  have hB : Summable (fun ν : MixedFastIndex S =>
-      ftCf S * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν * (7 * Φ.amplitude / 4) ^ additiveFastDegree ν) := by
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by positivity : (0 : ℝ) ≤ 7 / 8)
-      (by norm_num)).mul_left (ftCf S)).congr fun ν => ?_
-    rw [ftT_geom_ratio (by positivity) (by positivity)]
-    congr 2
-    field_simp; ring
-  have hφR : ∀ w : ComplexSpace (S.left.count + S.right.count), ‖w‖ < 7 * Φ.amplitude / 4 →
-      ‖∑' κ, χ.beta κ x * fastMonomial w κ‖ < 1 / 2 := by
-    intro w hw
-    have := ftBetaE_norm_lt Φ χ hx (w := w) (by linarith)
-    unfold ftBetaE at this
-    linarith
-  have han := ftSub_analytic S (ρ := 7 * Φ.amplitude / 4) (R := 1 / 2) (by positivity) (by norm_num)
-    (fun ν z => χ.inputConstant ν (x.1, z, x.2.2)) hdiff _ hbd hB (fun κ => χ.beta κ x)
-    (ftBeta_summable Φ χ hx (by positivity) (by linarith)) hφR
-  have hcoef : ∀ ν, ftKsub Φ χ x ν = multiTaylorCoefficient (fun w =>
-      ∑' κ, χ.inputConstant κ (x.1, ftBetaE χ x w, x.2.2) * fastMonomial w κ) ν := by
-    intro ν
-    unfold ftKsub
-    exact (ftT_mixedStateComposition S (ρ := 7 * Φ.amplitude / 4) (R := 1 / 2) (by positivity) (by norm_num)
-      (fun ν z => χ.inputConstant ν (x.1, z, x.2.2)) hdiff _ hbd hB (fun κ => χ.beta κ x)
-      (ftBeta_summable Φ χ hx (by positivity) (by linarith)) (χ.beta_support 0 x (Or.inr (Or.inr rfl))) ν).symm
-  refine ⟨han, hcoef, fun ν => ?_⟩
-  rw [hcoef ν]
-  refine ftT_coeff_norm_le han (by positivity : (0 : ℝ) < 3 * Φ.amplitude / 2)
-    (Metric.closedBall_subset_ball (by linarith)) (fun X hX => ?_) ν
-  have hX' : ‖X‖ ≤ 3 * Φ.amplitude / 2 := mem_closedBall_zero_iff.mp hX
-  have hβX : ftBetaE χ x X ∈ Metric.ball (0 : ℂ) (1 / 2) := by
-    rw [mem_ball_zero_iff]; have := ftBetaE_norm_lt Φ χ hx (w := X) (by linarith); linarith
-  have hterm : ∀ κ, ‖χ.inputConstant κ (x.1, ftBetaE χ x X, x.2.2) * fastMonomial X κ‖ ≤
-      ftCf S * (3 / 4 : ℝ) ^ additiveFastDegree κ := by
-    intro κ
-    rw [norm_mul]
-    calc _ ≤ ftCf S * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ * (3 * Φ.amplitude / 2) ^ additiveFastDegree κ :=
-          mul_le_mul (hbd κ _ hβX) (ftT_norm_fastMonomial_le (by positivity) X hX' κ) (norm_nonneg _)
-            (by positivity)
-      _ = _ := by
-          rw [ftT_geom_ratio (by positivity) (by positivity)]
-          congr 2
-          field_simp; ring
-  have hsum : Summable (fun κ : MixedFastIndex S => ftCf S * (3 / 4 : ℝ) ^ additiveFastDegree κ) :=
-    (ftT_summable_geom_deg (by norm_num) (by norm_num)).mul_left _
-  calc ‖∑' κ, χ.inputConstant κ (x.1, ftBetaE χ x X, x.2.2) * fastMonomial X κ‖
-      ≤ ∑' κ, ‖χ.inputConstant κ (x.1, ftBetaE χ x X, x.2.2) * fastMonomial X κ‖ :=
-        norm_tsum_le_tsum_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hsum)
-    _ ≤ ∑' κ : MixedFastIndex S, ftCf S * (3 / 4 : ℝ) ^ additiveFastDegree κ :=
-        Summable.tsum_le_tsum hterm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hsum) hsum
-    _ = ftCf S * ftCg34 S := by unfold ftCg34; exact tsum_mul_left
-
-include h in
-/-- The substituted input coordinate is the substituted input constant plus the state part of the input
-coordinate at the scalar detuning. -/
-private theorem ftPs_eq {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) {v : ℂ}
-    (hv : ‖v‖ < 4 * Φ.stateRadius) (ν : MixedFastIndex S) :
-    mixedInputDetuningSubstitution S (Φ.chart Nc M hN hM).inputLog (Φ.chart Nc M hN hM).inputConstant
-        (Φ.chart Nc M hN hM).beta x v ν =
-      ftKsub Φ (Φ.chart Nc M hN hM) x ν + (mixedInputCoordinate (Φ.chart Nc M hN hM).inputLog
-        (Φ.chart Nc M hN hM).inputConstant x v ν - (Φ.chart Nc M hN hM).inputConstant ν x) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  have hCf : 0 ≤ ftCf S := by unfold ftCf; have := S.field.bound_positive; positivity
-  obtain ⟨hdiff, hbd⟩ := ftInputConstantSub_data h Φ hN hM hx hη hIm
-  obtain ⟨han2, hcoef2, -⟩ := ftKsub_coeff_bound h Φ hN hM hx hη hIm
-  have hdom : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), (x.1, z, x.2.2) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    fun z hz => ftDomain_of_im hx hIm (mem_ball_zero_iff.mp hz)
-  -- the state part
-  set a : MixedFastIndex S → ℂ := fun κ =>
-    mixedInputCoordinate χ.inputLog χ.inputConstant x v κ - χ.inputConstant κ x with ha
-  have hae : ∀ κ, a κ = v * ∫ s in (0 : ℝ)..1, mixedInputUnit χ.inputLog x (v * (s : ℂ)) κ := by
-    intro κ; simp only [ha, mixedInputCoordinate]; ring
-  have habd : ∀ κ, ‖a κ‖ ≤ 4 * Φ.stateRadius * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ := by
-    intro κ
-    rw [hae, norm_mul]
-    have hI : ‖∫ s in (0 : ℝ)..1, mixedInputUnit χ.inputLog x (v * (s : ℂ)) κ‖ ≤
-        Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ * |(1 : ℝ) - 0| :=
-      intervalIntegral.norm_integral_le_of_norm_le_const fun s hs => by
-        have hs' : s ∈ Icc (0 : ℝ) 1 := by
-          rw [Set.uIoc_of_le zero_le_one] at hs; exact ⟨hs.1.le, hs.2⟩
-        exact ftInputUnit_bound χ hamp hx (ftT_ray_mem hv hs') κ
-    rw [sub_zero, abs_one, mul_one] at hI
-    calc ‖v‖ * ‖∫ s in (0 : ℝ)..1, mixedInputUnit χ.inputLog x (v * (s : ℂ)) κ‖ ≤
-        (4 * Φ.stateRadius) * (Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ) :=
-          mul_le_mul hv.le hI (norm_nonneg _) (by positivity)
-      _ = _ := by ring
-  have hFeq : ∀ κ, ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v κ = χ.inputConstant κ (x.1, z, x.2.2) + a κ := by
-    intro κ z hz
-    rw [hae]
-    unfold mixedInputCoordinate
-    congr 2
-    refine intervalIntegral.integral_congr fun s hs => ?_
-    rw [Set.uIcc_of_le zero_le_one] at hs
-    unfold mixedInputUnit
-    congr 1
-    funext ι
-    exact ((χ.scalar_independent ι x.1 z x.2.1 x.2.2 (v * (s : ℂ)) (hdom z hz) hx (ftT_ray_mem hv hs)).2.1)
-  -- the coefficient identity through functions
-  set ρ : ℝ := 7 * Φ.amplitude / 4 with hρ
-  have hρ0 : 0 < ρ := by positivity
-  set C₁ : ℝ := ftCf S + 4 * Φ.stateRadius * Real.exp (1 / 16) with hC₁
-  have hB1 : Summable (fun ν : MixedFastIndex S =>
-      C₁ * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν * ρ ^ additiveFastDegree ν) := by
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by positivity : (0 : ℝ) ≤ 7 / 8)
-      (by norm_num)).mul_left C₁).congr fun ν => ?_
-    rw [ftT_geom_ratio (by positivity) (by positivity)]
-    congr 2
-    rw [hρ]; field_simp; ring
-  have hdiff1 : ∀ κ, DifferentiableOn ℂ (fun z => mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v κ)
-      (Metric.ball 0 (1 / 2)) := fun κ =>
-    ((hdiff κ).add (differentiableOn_const (a κ))).congr fun z hz => hFeq κ z hz
-  have hbd1 : ∀ κ, ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      ‖mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v κ‖ ≤
-        C₁ * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ := by
-    intro κ z hz
-    rw [hFeq κ z hz]
-    calc _ ≤ ‖χ.inputConstant κ (x.1, z, x.2.2)‖ + ‖a κ‖ := norm_add_le _ _
-      _ ≤ ftCf S * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ +
-          4 * Φ.stateRadius * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ :=
-          add_le_add (hbd κ z hz) (habd κ)
-      _ = _ := by rw [hC₁]; ring
-  have hφ := ftBeta_summable Φ χ hx hρ0.le (by linarith)
-  have hφ0 := χ.beta_support 0 x (Or.inr (Or.inr rfl))
-  have hφR : ∀ w : ComplexSpace (S.left.count + S.right.count), ‖w‖ < ρ →
-      ‖∑' κ, χ.beta κ x * fastMonomial w κ‖ < 1 / 2 := by
-    intro w hw
-    have := ftBetaE_norm_lt Φ χ hx (w := w) (by linarith)
-    unfold ftBetaE at this
-    linarith
-  have h1 := ftT_mixedStateComposition S hρ0 (by norm_num : (0 : ℝ) < 1 / 2)
-    (fun ν z => mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v ν) hdiff1 _ hbd1 hB1
-    (fun κ => χ.beta κ x) hφ hφ0 ν
-  have ha_sum : Summable (fun κ => ‖a κ‖ * ρ ^ additiveFastDegree κ) := by
-    refine Summable.of_nonneg_of_le (fun _ => by positivity) (fun κ => mul_le_mul_of_nonneg_right (habd κ)
-      (by positivity)) ?_
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by positivity : (0 : ℝ) ≤ 7 / 8)
-      (by norm_num)).mul_left (4 * Φ.stateRadius * Real.exp (1 / 16))).congr fun ν => ?_
-    rw [ftT_geom_ratio (by positivity) (by positivity)]
-    congr 2
-    rw [hρ]; field_simp; ring
-  have hGa_an : AnalyticOnNhd ℂ (fun w : ComplexSpace (S.left.count + S.right.count) =>
-      ∑' κ, a κ * fastMonomial w κ) (Metric.ball 0 ρ) := ftT_series_analytic hρ0 a ha_sum
-  have hsplit : ∀ w : ComplexSpace (S.left.count + S.right.count), ‖w‖ < ρ →
-      ∑' κ, mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, ∑' ι, χ.beta ι x * fastMonomial w ι, x.2.2) v κ *
-        fastMonomial w κ =
-      (∑' κ, χ.inputConstant κ (x.1, ftBetaE χ x w, x.2.2) * fastMonomial w κ) + ∑' κ, a κ * fastMonomial w κ := by
-    intro w hw
-    have hβw : ftBetaE χ x w ∈ Metric.ball (0 : ℂ) (1 / 2) := by
-      rw [mem_ball_zero_iff]; exact hφR w hw
-    have hs1 : Summable (fun κ => χ.inputConstant κ (x.1, ftBetaE χ x w, x.2.2) * fastMonomial w κ) := by
-      refine Summable.of_norm_bounded (g := fun κ => C₁ * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree κ *
-        ρ ^ additiveFastDegree κ) hB1 fun κ => ?_
-      rw [norm_mul]
-      refine mul_le_mul ((hbd κ _ hβw).trans ?_) (ftT_norm_fastMonomial_le hρ0.le w hw.le κ) (norm_nonneg _)
-        (by positivity)
-      refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-      rw [hC₁]; have : 0 ≤ 4 * Φ.stateRadius * Real.exp (1 / 16) := by positivity
-      linarith
-    have hs2 : Summable (fun κ => a κ * fastMonomial w κ) := ftT_series_summable hρ0.le a ha_sum hw.le
-    rw [← Summable.tsum_add hs1 hs2]
-    refine tsum_congr fun κ => ?_
-    rw [show (∑' ι, χ.beta ι x * fastMonomial w ι) = ftBetaE χ x w from rfl, hFeq κ _ hβw]
-    ring
-  have han2' := han2.mono (Metric.ball_subset_ball (le_refl ρ))
-  rw [show mixedInputDetuningSubstitution S χ.inputLog χ.inputConstant χ.beta x v ν =
-      mixedStateComposition S (fun ν z => mixedInputCoordinate χ.inputLog χ.inputConstant (x.1, z, x.2.2) v ν)
-        (fun κ => χ.beta κ x) ν from rfl, ← h1, multiTaylorCoefficient_congr hρ0 hsplit,
-    multiTaylorCoefficient_add hρ0 han2' hGa_an, ← hcoef2, ftT_series_coeff hρ0 a ha_sum]
-
 end SubstitutedInput
-
-
 
 /-! ### Library part OF: the joint inverse at the midpoint -/
 
@@ -10672,105 +9501,6 @@ variable (h : S.damped = true) (Φ : MixedFastChartLibrary S) {Nc M : ℕ} (hN :
 private def ftKfib (Φ : MixedFastChartLibrary S) (M : ℕ) (hM : 1 ≤ M) (c : ℂ) : ℝ :=
   (Φ.meromorphic_bounds M hM).choose * (1 + ‖c‖ + 1) ^ (Φ.meromorphic_bounds M hM).choose_spec.choose
 
-private theorem ftKfib_nonneg (c : ℂ) : 0 ≤ ftKfib Φ M hM c := by
-  unfold ftKfib
-  have := (Φ.meromorphic_bounds M hM).choose_spec.choose_spec.1
-  positivity
-
-/-- The fibers near the scalar detuning: analytic in the detuning and summable with the fiber constant. -/
-private theorem ftFiberSub_data {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) {k : ℕ} (hk1 : 1 ≤ k) (hkM : k ≤ M) :
-    (∀ ν, DifferentiableOn ℂ (fun z => (Φ.chart Nc M hN hM).fiber k ν (x.1, z, x.2.2)) (Metric.ball 0 (1 / 2))) ∧
-    (∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      Summable (fun ν => ‖(Φ.chart Nc M hN hM).fiber k ν (x.1, z, x.2.2)‖ * Φ.amplitude ^ additiveFastDegree ν) ∧
-      ∑' ν, ‖(Φ.chart Nc M hN hM).fiber k ν (x.1, z, x.2.2)‖ * Φ.amplitude ^ additiveFastDegree ν ≤
-        ftKfib Φ M hM x.1) ∧
-    ∀ ν, ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      ‖(Φ.chart Nc M hN hM).fiber k ν (x.1, z, x.2.2)‖ ≤ ftKfib Φ M hM x.1 * (Φ.amplitude⁻¹) ^ additiveFastDegree ν := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hdom : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), (x.1, z, x.2.2) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    fun z hz => ftDomain_of_im hx hIm (mem_ball_zero_iff.mp hz)
-  have hspec := (Φ.meromorphic_bounds M hM).choose_spec.choose_spec.2
-  have hsum : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2),
-      Summable (fun ν => ‖χ.fiber k ν (x.1, z, x.2.2)‖ * Φ.amplitude ^ additiveFastDegree ν) ∧
-      ∑' ν, ‖χ.fiber k ν (x.1, z, x.2.2)‖ * Φ.amplitude ^ additiveFastDegree ν ≤ ftKfib Φ M hM x.1 := by
-    intro z hz
-    obtain ⟨-, -, hfb⟩ := hspec Nc hN (x.1, z, x.2.2) 1 (hdom z hz) one_pos le_rfl
-      (ftPoleMargin_of_im x.2.2 hIm (mem_ball_zero_iff.mp hz))
-    obtain ⟨hs, hle⟩ := hfb k hk1 hkM
-    refine ⟨hs, ?_⟩
-    unfold ftKfib
-    simpa using hle
-  refine ⟨fun ν z hz => ?_, hsum, fun ν z hz => ?_⟩
-  · have ha := χ.fiber_analytic k hk1 hkM ν (x.1, z, x.2.2) (hdom z hz)
-    have hl : AnalyticAt ℂ (fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S)) z :=
-      analyticAt_const.prod (analyticAt_id.prod analyticAt_const)
-    exact (AnalyticAt.comp (g := χ.fiber k ν) (f := fun z : ℂ => ((x.1, z, x.2.2) : MixedChartParameter S))
-      ha hl).differentiableAt.differentiableWithinAt
-  · obtain ⟨hs, hle⟩ := hsum z hz
-    have h1 := hs.le_tsum ν (fun j _ => by positivity)
-    rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
-    exact h1.trans hle
-
-/-- The substituted fibers: coefficients of the fiber series at the balanced detuning, bounded on the polydisc of
-radius `3/4` of the amplitude. -/
-private theorem ftFs_bound {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) {k : ℕ} (hk1 : 1 ≤ k) (hkM : k ≤ M) (ν : MixedFastIndex S) :
-    ‖mixedDetuningSubstitution S ((Φ.chart Nc M hN hM).fiber k) (Φ.chart Nc M hN hM).beta x ν‖ ≤
-      ftKfib Φ M hM x.1 * ftCg34 S * ((3 * Φ.amplitude / 4)⁻¹) ^ additiveFastDegree ν := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hK := ftKfib_nonneg Φ hM x.1
-  obtain ⟨hdiff, -, hper⟩ := ftFiberSub_data Φ hN hM hx hIm hk1 hkM
-  set ρ : ℝ := 7 * Φ.amplitude / 8 with hρ
-  have hρ0 : 0 < ρ := by positivity
-  have hB : Summable (fun ν : MixedFastIndex S =>
-      ftKfib Φ M hM x.1 * (Φ.amplitude⁻¹) ^ additiveFastDegree ν * ρ ^ additiveFastDegree ν) := by
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by positivity : (0 : ℝ) ≤ 7 / 8)
-      (by norm_num)).mul_left (ftKfib Φ M hM x.1)).congr fun ν => ?_
-    rw [ftT_geom_ratio hamp hρ0.le]
-    congr 2
-    rw [hρ]; field_simp
-  have hφR : ∀ w : ComplexSpace (S.left.count + S.right.count), ‖w‖ < ρ →
-      ‖∑' κ, χ.beta κ x * fastMonomial w κ‖ < 1 / 2 := by
-    intro w hw
-    have := ftBetaE_norm_lt Φ χ hx (w := w) (by linarith)
-    unfold ftBetaE at this
-    linarith
-  have hφ := ftBeta_summable Φ χ hx hρ0.le (by linarith)
-  have han := ftSub_analytic S hρ0 (by norm_num : (0 : ℝ) < 1 / 2) (fun ν z => χ.fiber k ν (x.1, z, x.2.2)) hdiff _
-    hper hB (fun κ => χ.beta κ x) hφ hφR
-  have hcoef := ftT_mixedStateComposition S hρ0 (by norm_num : (0 : ℝ) < 1 / 2)
-    (fun ν z => χ.fiber k ν (x.1, z, x.2.2)) hdiff _ hper hB (fun κ => χ.beta κ x) hφ
-    (χ.beta_support 0 x (Or.inr (Or.inr rfl))) ν
-  rw [show mixedDetuningSubstitution S (χ.fiber k) χ.beta x ν = mixedStateComposition S
-    (fun ν z => χ.fiber k ν (x.1, z, x.2.2)) (fun κ => χ.beta κ x) ν from rfl, ← hcoef]
-  refine ftT_coeff_norm_le han (by positivity : (0 : ℝ) < 3 * Φ.amplitude / 4)
-    (Metric.closedBall_subset_ball (by linarith)) (fun X hX => ?_) ν
-  have hX' : ‖X‖ ≤ 3 * Φ.amplitude / 4 := mem_closedBall_zero_iff.mp hX
-  have hβX : ∑' κ, χ.beta κ x * fastMonomial X κ ∈ Metric.ball (0 : ℂ) (1 / 2) := by
-    rw [mem_ball_zero_iff]; exact hφR X (by linarith)
-  have hterm : ∀ κ, ‖χ.fiber k κ (x.1, ∑' ι, χ.beta ι x * fastMonomial X ι, x.2.2) * fastMonomial X κ‖ ≤
-      ftKfib Φ M hM x.1 * (3 / 4 : ℝ) ^ additiveFastDegree κ := by
-    intro κ
-    rw [norm_mul]
-    calc _ ≤ ftKfib Φ M hM x.1 * (Φ.amplitude⁻¹) ^ additiveFastDegree κ * (3 * Φ.amplitude / 4) ^ additiveFastDegree κ :=
-          mul_le_mul (hper κ _ hβX) (ftT_norm_fastMonomial_le (by positivity) X hX' κ) (norm_nonneg _)
-            (by positivity)
-      _ = _ := by
-          rw [ftT_geom_ratio hamp (by positivity)]
-          congr 2
-          field_simp
-  have hsum : Summable (fun κ : MixedFastIndex S => ftKfib Φ M hM x.1 * (3 / 4 : ℝ) ^ additiveFastDegree κ) :=
-    (ftT_summable_geom_deg (by norm_num) (by norm_num)).mul_left _
-  calc ‖∑' κ, χ.fiber k κ (x.1, ∑' ι, χ.beta ι x * fastMonomial X ι, x.2.2) * fastMonomial X κ‖
-      ≤ ∑' κ, ‖χ.fiber k κ (x.1, ∑' ι, χ.beta ι x * fastMonomial X ι, x.2.2) * fastMonomial X κ‖ :=
-        norm_tsum_le_tsum_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hsum)
-    _ ≤ ∑' κ : MixedFastIndex S, ftKfib Φ M hM x.1 * (3 / 4 : ℝ) ^ additiveFastDegree κ :=
-        Summable.tsum_le_tsum hterm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hsum) hsum
-    _ = ftKfib Φ M hM x.1 * ftCg34 S := by unfold ftCg34; exact tsum_mul_left
-
 /-- The coefficients of the output coordinate with substituted fibers. -/
 private def ftTauSub (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.parameterRadius) (x : MixedChartParameter S)
     (κ : ℂ) (α : Fin (S.left.count + S.right.count + 1) → ℕ) : ℂ :=
@@ -10779,22 +9509,10 @@ private def ftTauSub (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.
     κ ^ (α (Fin.last _)) * mixedDetuningSubstitution S (χ.fiber (α (Fin.last _))) χ.beta x (fun i => α (Fin.castAdd 1 i))
   else 0
 
-/-- The output coordinate with substituted fibers. -/
-private def ftToutSub (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.parameterRadius) (x : MixedChartParameter S)
-    (κ : ℂ) (Z : ComplexSpace (S.left.count + S.right.count + 1)) : ℂ :=
-  ∑' α, ftTauSub Φ χ x κ α * fastMonomial Z α
-
 /-- Its size on the polydisc of radius `5/8` of the amplitude. -/
 private def ftTsubBound (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.parameterRadius) (x : MixedChartParameter S)
     (κ : ℂ) : ℝ :=
   ∑' α, ‖ftTauSub Φ χ x κ α‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree α
-
-/-- The defect of the joint inverse: the substituted input coordinate of the substituted output coordinate, minus the
-fiber variable. -/
-private def ftHmid (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.parameterRadius) (x : MixedChartParameter S)
-    (κ : ℂ) (Z : ComplexSpace (S.left.count + S.right.count + 1)) : ℂ :=
-  (∑' ν, mixedInputDetuningSubstitution S χ.inputLog χ.inputConstant χ.beta x (ftToutSub Φ χ x κ Z) ν *
-    fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν) - κ * Z (Fin.last _)
 
 /-- The fiber coefficients of the substituted output coordinate. -/
 private def ftTdSub (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.parameterRadius) (x : MixedChartParameter S)
@@ -10810,36 +9528,7 @@ private theorem ftTauSub_eq (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRad
   · simp [h0]
   · simp only [h0, if_false]
 
-private theorem ftTdSub_summable {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) (κ : ℂ) {k : ℕ} (hk : k ≤ M) :
-    Summable (fun μ => ‖ftTdSub Φ (Φ.chart Nc M hN hM) x κ k μ‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  by_cases hk0 : k = 0
-  · simp only [ftTdSub, hk0, if_true]
-    exact Summable.of_nonneg_of_le (fun κ => by positivity)
-      (fun κ => mul_le_mul (χ.graph_bound κ x hx) (pow_le_pow_left₀ (by positivity) (by linarith) _) (by positivity)
-        (χ.majorants_nonnegative κ).1) χ.graph_summable
-  · simp only [ftTdSub, hk0, if_false]
-    have hK := ftKfib_nonneg Φ hM x.1
-    have hb := ftFs_bound Φ hN hM hx hIm (Nat.one_le_iff_ne_zero.mpr hk0) hk
-    refine Summable.of_nonneg_of_le (fun μ => by positivity) (fun μ => ?_)
-      ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by norm_num : (0 : ℝ) ≤ 5 / 6) (by norm_num)).mul_left
-        (‖κ‖ ^ k * (ftKfib Φ M hM x.1 * ftCg34 S)))
-    rw [norm_mul, norm_pow]
-    calc ‖κ‖ ^ k * ‖mixedDetuningSubstitution S (χ.fiber k) χ.beta x μ‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree μ
-        ≤ ‖κ‖ ^ k * (ftKfib Φ M hM x.1 * ftCg34 S * ((3 * Φ.amplitude / 4)⁻¹) ^ additiveFastDegree μ) *
-          (5 * Φ.amplitude / 8) ^ additiveFastDegree μ := by gcongr; exact hb μ
-      _ = _ := by
-          have e : (5 * Φ.amplitude / 8) ^ additiveFastDegree μ = (5 / 6) ^ additiveFastDegree μ *
-              (3 * Φ.amplitude / 4) ^ additiveFastDegree μ := by rw [← mul_pow]; congr 1; ring
-          have hp : (3 * Φ.amplitude / 4) ^ additiveFastDegree μ ≠ 0 := pow_ne_zero _ (by positivity)
-          rw [e, inv_pow]
-          field_simp
-
 end Midpoint
-
-
 
 /-! ### Library part OG: the coefficients of the joint inverse defect -/
 
@@ -10875,48 +9564,10 @@ private def ftFp (χ : MixedFastChart S Nc M Φ.amplitude Φ.stateRadius Φ.para
     (ν : MixedFastIndex S) (v : ℂ) : ℂ :=
   ftKsub Φ χ x ν + (mixedInputCoordinate χ.inputLog χ.inputConstant x v ν - χ.inputConstant ν x)
 
-/-- Its coefficient constant. -/
-private def ftCP (S : MixedSpec) (sr : ℝ) : ℝ := ftCf S * ftCg34 S + 4 * sr * Real.exp (1 / 16)
-
 private theorem ftCg34_nonneg (S : MixedSpec) : 0 ≤ ftCg34 S := tsum_nonneg fun _ => by positivity
 
 private theorem ftCf_nonneg (S : MixedSpec) : 0 ≤ ftCf S := by
   unfold ftCf; have := S.field.bound_positive; positivity
-
-include h in
-private theorem ftFp_data {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) :
-    (∀ ν, DifferentiableOn ℂ (ftFp Φ (Φ.chart Nc M hN hM) x ν) (Metric.ball 0 (4 * Φ.stateRadius))) ∧
-    (∀ ν, ∀ v ∈ Metric.ball (0 : ℂ) (4 * Φ.stateRadius), ‖ftFp Φ (Φ.chart Nc M hN hM) x ν v‖ ≤
-      ftCP S Φ.stateRadius * ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν) ∧
-    (∀ ν, ∀ v ∈ Metric.ball (0 : ℂ) (4 * Φ.stateRadius),
-      mixedInputDetuningSubstitution S (Φ.chart Nc M hN hM).inputLog (Φ.chart Nc M hN hM).inputConstant
-        (Φ.chart Nc M hN hM).beta x v ν = ftFp Φ (Φ.chart Nc M hN hM) x ν v) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  obtain ⟨-, -, hKb⟩ := ftKsub_coeff_bound h Φ hN hM hx hη hIm
-  refine ⟨fun ν v hv => ?_, fun ν v hv => ?_, fun ν v hv => ftPs_eq h Φ hN hM hx hη hIm (mem_ball_zero_iff.mp hv) ν⟩
-  · have hd := ftInputCoordinate_hasDerivAt χ hamp hsr hx ν (mem_ball_zero_iff.mp hv)
-    exact ((hd.differentiableAt.sub (differentiableAt_const _)).const_add _).differentiableWithinAt
-  · have hv' := mem_ball_zero_iff.mp hv
-    have h1 := hKb ν
-    have h2 := ftState_bound Φ χ hx hv' ν
-    have h3 : ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree ν ≤ ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν :=
-      pow_le_pow_left₀ (by positivity) (inv_anti₀ (by positivity) (by linarith)) _
-    unfold ftFp ftCP
-    calc _ ≤ ‖ftKsub Φ χ x ν‖ + ‖mixedInputCoordinate χ.inputLog χ.inputConstant x v ν - χ.inputConstant ν x‖ :=
-          norm_add_le _ _
-      _ ≤ ftCf S * ftCg34 S * ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν +
-          4 * Φ.stateRadius * Real.exp (1 / 16) * ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν :=
-          add_le_add h1 (h2.trans (mul_le_mul_of_nonneg_left h3 (by positivity)))
-      _ = _ := by ring
-
-private theorem ftTauSub_summable {x : MixedChartParameter S}
-    (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius)) (hIm : 2 ≤ |x.1.im|) (κ : ℂ) :
-    Summable (fun α => ‖ftTauSub Φ (Φ.chart Nc M hN hM) x κ α‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree α) := by
-  simp_rw [ftTauSub_eq Φ (Φ.chart Nc M hN hM) x κ]
-  exact ftT_summable_fiber M _ fun k hk => ftTdSub_summable Φ hN hM hx hIm κ hk
 
 private theorem ftT_coeff_lastvar {n : ℕ} (κ : ℂ) (μ : Fin n → ℕ) (m : ℕ) :
     multiTaylorCoefficient (fun Z : ComplexSpace (n + 1) => κ * Z (Fin.last n)) (Fin.append μ (fun _ : Fin 1 => m)) =
@@ -10936,111 +9587,7 @@ private theorem ftT_coeff_lastvar {n : ℕ} (κ : ℂ) (μ : Fin n → ℕ) (m :
     have h2 : m ≠ 1 := by omega
     simp [h1, h2]
 
-include h in
-/-- The joint inverse defect has no coefficient of left and right charge below the cutoff and fiber order at most `M`
-(`08-mixed.tex:918–927`, the joint inverse of the chart). -/
-private theorem ftHmid_coeff {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) (κ : ℂ)
-    (hTs : ftTsubBound Φ (Φ.chart Nc M hN hM) x κ < 2 * Φ.stateRadius)
-    (μ : MixedFastIndex S) (hA : mixedChartLeftCharge S μ < Nc) (hB : mixedChartRightCharge S μ < Nc) {m : ℕ}
-    (hm : m ≤ M) :
-    AnalyticOnNhd ℂ (ftHmid Φ (Φ.chart Nc M hN hM) x κ) (Metric.ball 0 (5 * Φ.amplitude / 8)) ∧
-    multiTaylorCoefficient (ftHmid Φ (Φ.chart Nc M hN hM) x κ) (Fin.append μ (fun _ : Fin 1 => m)) = 0 := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  set ρ : ℝ := 5 * Φ.amplitude / 8 with hρ
-  have hρ0 : 0 < ρ := by positivity
-  obtain ⟨hFd, hFb, hFe⟩ := ftFp_data h Φ hN hM hx hη hIm
-  have hτ := ftTauSub_summable Φ hN hM hx hIm κ
-  have hTan : AnalyticOnNhd ℂ (ftToutSub Φ χ x κ) (Metric.ball 0 ρ) := ftT_series_analytic hρ0 _ hτ
-  have hTle : ∀ Z : ComplexSpace (S.left.count + S.right.count + 1), ‖Z‖ ≤ ρ → ‖ftToutSub Φ χ x κ Z‖ < 2 * Φ.stateRadius :=
-    fun Z hZ => lt_of_le_of_lt (ftT_tsum_norm_le hρ0.le _ hτ hZ) hTs
-  have hCP : 0 ≤ ftCP S Φ.stateRadius := by
-    unfold ftCP; have := ftCf_nonneg S; have := ftCg34_nonneg S; positivity
-  have hBs : Summable (fun ν : MixedFastIndex S =>
-      ftCP S Φ.stateRadius * ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν * ρ ^ additiveFastDegree ν) := by
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by norm_num : (0 : ℝ) ≤ 5 / 12)
-      (by norm_num)).mul_left (ftCP S Φ.stateRadius)).congr fun ν => ?_
-    rw [ftT_geom_ratio (by positivity) hρ0.le]
-    congr 2
-    rw [hρ]; field_simp; ring
-  -- the defect in the explicit form
-  set Hf : ComplexSpace (S.left.count + S.right.count + 1) → ℂ := fun Z =>
-    ∑' ν, ftFp Φ χ x ν (ftToutSub Φ χ x κ Z) * fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν with hHf
-  have hHeq : Set.EqOn (fun Z => Hf Z - κ * Z (Fin.last _)) (ftHmid Φ χ x κ) (Metric.ball 0 ρ) := by
-    intro Z hZ
-    simp only [hHf, ftHmid]
-    congr 1
-    refine tsum_congr fun ν => ?_
-    rw [hFe ν _ (mem_ball_zero_iff.mpr (lt_trans (hTle Z (mem_ball_zero_iff.mp hZ).le) (by linarith)))]
-  have hFj := ftT_joint_series_prod hρ0 (by positivity : (0 : ℝ) < 4 * Φ.stateRadius) (ftFp Φ χ x) hFd _ hFb hBs
-  have hHf_an : AnalyticOnNhd ℂ Hf (Metric.ball 0 ρ) := by
-    intro Z hZ
-    have hZ' : ‖Z‖ < ρ := mem_ball_zero_iff.mp hZ
-    have hmem : (Fin.snoc (fun i => Z (Fin.castAdd 1 i)) (ftToutSub Φ χ x κ Z) :
-        ComplexSpace (S.left.count + S.right.count + 1)) ∈ ftT_prodRegion _ ρ (4 * Φ.stateRadius) := by
-      refine ⟨?_, ?_⟩
-      · rw [ftT_snoc_init]; exact lt_of_le_of_lt (ftT_norm_init_le Z) hZ'
-      · simp only [Fin.snoc_last]; exact lt_trans (hTle Z hZ'.le) (by linarith)
-    have hmap : AnalyticAt ℂ (fun Z : ComplexSpace (S.left.count + S.right.count + 1) =>
-        (Fin.snoc (fun i => Z (Fin.castAdd 1 i)) (ftToutSub Φ χ x κ Z) :
-          ComplexSpace (S.left.count + S.right.count + 1))) Z := by
-      have e : (fun Z : ComplexSpace (S.left.count + S.right.count + 1) =>
-          (Fin.snoc (fun i => Z (Fin.castAdd 1 i)) (ftToutSub Φ χ x κ Z) :
-            ComplexSpace (S.left.count + S.right.count + 1))) =
-          fun Z => ftT_snocCLM _ (ftT_initCLM _ Z) + ftToutSub Φ χ x κ Z • Pi.single (Fin.last _) (1 : ℂ) := by
-        funext Z; rw [ftT_snoc_affine, ftT_initCLM_apply]
-      rw [e]
-      exact (((ftT_snocCLM _).comp (ftT_initCLM _)).analyticAt Z).add ((hTan Z hZ).smul analyticAt_const)
-    have hc := AnalyticAt.comp (g := fun Z : ComplexSpace (S.left.count + S.right.count + 1) =>
-        ∑' ν, ftFp Φ χ x ν (Z (Fin.last _)) * fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν)
-      (f := fun Z : ComplexSpace (S.left.count + S.right.count + 1) =>
-        (Fin.snoc (fun i => Z (Fin.castAdd 1 i)) (ftToutSub Φ χ x κ Z) :
-          ComplexSpace (S.left.count + S.right.count + 1))) (hFj _ hmem) hmap
-    have e : Hf = fun Z : ComplexSpace (S.left.count + S.right.count + 1) =>
-        (fun Z : ComplexSpace (S.left.count + S.right.count + 1) =>
-          ∑' ν, ftFp Φ χ x ν (Z (Fin.last _)) * fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν)
-        (Fin.snoc (fun i => Z (Fin.castAdd 1 i)) (ftToutSub Φ χ x κ Z) :
-          ComplexSpace (S.left.count + S.right.count + 1)) := by
-      funext Y; simp only [hHf, ftT_snoc_init, Fin.snoc_last]
-    rw [e]; exact hc
-  have hlast_an : AnalyticOnNhd ℂ (fun Z : ComplexSpace (S.left.count + S.right.count + 1) => κ * Z (Fin.last _))
-      (Metric.ball 0 ρ) := fun Z _ =>
-    analyticAt_const.mul ((ContinuousLinearMap.proj (Fin.last _) :
-      ComplexSpace (S.left.count + S.right.count + 1) →L[ℂ] ℂ).analyticAt Z)
-  have hD_an : AnalyticOnNhd ℂ (fun Z => Hf Z - κ * Z (Fin.last _)) (Metric.ball 0 ρ) :=
-    fun Z hZ => (hHf_an Z hZ).sub (hlast_an Z hZ)
-  refine ⟨hD_an.congr Metric.isOpen_ball hHeq, ?_⟩
-  rw [← multiTaylorCoefficient_congr hρ0 (fun Z hZ => hHeq (mem_ball_zero_iff.mpr hZ)),
-    multiTaylorCoefficient_sub hρ0 hHf_an hlast_an, ftT_coeff_lastvar]
-  -- the composition rule
-  have hFC := ftT_mixedFiberComposition S hρ0 (by positivity : (0 : ℝ) < 4 * Φ.stateRadius) (ftFp Φ χ x) hFd _ hFb hBs
-    (fun ν => χ.graph ν x) (fun k ν => if k ≤ M then κ ^ k * mixedDetuningSubstitution S (χ.fiber k) χ.beta x ν else 0)
-    hτ (χ.graph_zero x) m μ
-  have hHf_coef : multiTaylorCoefficient Hf (Fin.append μ (fun _ : Fin 1 => m)) =
-      mixedFiberComposition S (ftFp Φ χ x) (fun ν => χ.graph ν x)
-        (fun k ν => if k ≤ M then κ ^ k * mixedDetuningSubstitution S (χ.fiber k) χ.beta x ν else 0) m μ := hFC
-  rw [hHf_coef]
-  have hloc : ∀ ν, ftFp Φ χ x ν =ᶠ[𝓝 0] (fun v => mixedInputDetuningSubstitution S χ.inputLog χ.inputConstant
-      χ.beta x v ν) := by
-    intro ν
-    filter_upwards [Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (by positivity : (0 : ℝ) < 4 * Φ.stateRadius))]
-      with v hv
-    exact (hFe ν v hv).symm
-  rw [mixedFiberComposition_congr_nhds S hloc]
-  have ht : (fun k ν => if k ≤ M then κ ^ k * mixedDetuningSubstitution S (χ.fiber k) χ.beta x ν else 0) =
-      fun k ν => κ ^ k * (if k ≤ M then mixedDetuningSubstitution S (χ.fiber k) χ.beta x ν else 0) := by
-    funext k ν; split_ifs <;> simp
-  rw [ht, mixedFiberComposition_fiber_scale, mixedFiberComposition_trunc S _ _ _ hm,
-    χ.joint_inverse m μ x hm hx hA hB]
-  by_cases hc : μ = 0 ∧ m = 1
-  · rw [if_pos hc, if_pos hc, hc.2]; ring
-  · rw [if_neg hc, if_neg hc]; ring
-
 end MidpointCoeff
-
-
 
 /-! ### Library part OH: the joint inverse along the path -/
 
@@ -11059,90 +9606,6 @@ private def ftMidTail (S : MixedSpec) (Nc M : ℕ) : Set (Fin (S.left.count + S.
 section MidpointPath
 
 variable (h : S.damped = true) (Φ : MixedFastChartLibrary S) {Nc M : ℕ} (hN : 1 ≤ Nc) (hM : 1 ≤ M)
-
-/-- The bound of the joint inverse defect on the polydisc of radius `9/16` of the amplitude. -/
-private def ftHbound (S : MixedSpec) (Φ : MixedFastChartLibrary S) (κ : ℂ) : ℝ :=
-  ftCP S Φ.stateRadius * ftCg38 S + ‖κ‖ * (9 * Φ.amplitude / 16)
-
-include h in
-private theorem ftHmid_bound {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) (κ : ℂ)
-    (hTs : ftTsubBound Φ (Φ.chart Nc M hN hM) x κ < 2 * Φ.stateRadius)
-    {Z : ComplexSpace (S.left.count + S.right.count + 1)} (hZ : ‖Z‖ ≤ 9 * Φ.amplitude / 16) :
-    ‖ftHmid Φ (Φ.chart Nc M hN hM) x κ Z‖ ≤ ftHbound S Φ κ := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  obtain ⟨-, hFb, hFe⟩ := ftFp_data h Φ hN hM hx hη hIm
-  have hτ := ftTauSub_summable Φ hN hM hx hIm κ
-  have hT : ‖ftToutSub Φ χ x κ Z‖ < 2 * Φ.stateRadius :=
-    lt_of_le_of_lt (ftT_tsum_norm_le (by positivity) _ hτ (by linarith)) hTs
-  have hTb : ftToutSub Φ χ x κ Z ∈ Metric.ball (0 : ℂ) (4 * Φ.stateRadius) := mem_ball_zero_iff.mpr (by linarith)
-  have hw : ‖(fun i => Z (Fin.castAdd 1 i) : ComplexSpace (S.left.count + S.right.count))‖ ≤ 9 * Φ.amplitude / 16 :=
-    (ftT_norm_init_le Z).trans hZ
-  have hCP : 0 ≤ ftCP S Φ.stateRadius := by
-    unfold ftCP; have := ftCf_nonneg S; have := ftCg34_nonneg S; positivity
-  have hterm : ∀ ν, ‖mixedInputDetuningSubstitution S χ.inputLog χ.inputConstant χ.beta x (ftToutSub Φ χ x κ Z) ν *
-      fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν‖ ≤ ftCP S Φ.stateRadius * (3 / 8 : ℝ) ^ additiveFastDegree ν := by
-    intro ν
-    rw [norm_mul, hFe ν _ hTb]
-    calc _ ≤ ftCP S Φ.stateRadius * ((3 * Φ.amplitude / 2)⁻¹) ^ additiveFastDegree ν *
-          (9 * Φ.amplitude / 16) ^ additiveFastDegree ν :=
-          mul_le_mul (hFb ν _ hTb) (ftT_norm_fastMonomial_le (by positivity) _ hw ν) (norm_nonneg _) (by positivity)
-      _ = _ := by
-          rw [ftT_geom_ratio (by positivity) (by positivity)]
-          congr 2
-          field_simp; ring
-  have hsum : Summable (fun ν : MixedFastIndex S => ftCP S Φ.stateRadius * (3 / 8 : ℝ) ^ additiveFastDegree ν) :=
-    (ftT_summable_geom_deg (by norm_num) (by norm_num)).mul_left _
-  have hlast : ‖Z (Fin.last _)‖ ≤ 9 * Φ.amplitude / 16 := (norm_le_pi_norm Z _).trans hZ
-  unfold ftHmid ftHbound
-  calc _ ≤ ‖∑' ν, mixedInputDetuningSubstitution S χ.inputLog χ.inputConstant χ.beta x (ftToutSub Φ χ x κ Z) ν *
-        fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν‖ + ‖κ * Z (Fin.last _)‖ := norm_sub_le _ _
-    _ ≤ ftCP S Φ.stateRadius * ftCg38 S + ‖κ‖ * (9 * Φ.amplitude / 16) := by
-        refine add_le_add ?_ ?_
-        · calc _ ≤ ∑' ν, ‖mixedInputDetuningSubstitution S χ.inputLog χ.inputConstant χ.beta x
-                (ftToutSub Φ χ x κ Z) ν * fastMonomial (fun i => Z (Fin.castAdd 1 i)) ν‖ :=
-                norm_tsum_le_tsum_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hsum)
-            _ ≤ ∑' ν : MixedFastIndex S, ftCP S Φ.stateRadius * (3 / 8 : ℝ) ^ additiveFastDegree ν :=
-                Summable.tsum_le_tsum hterm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hsum) hsum
-            _ = _ := by unfold ftCg38; exact tsum_mul_left
-        · rw [norm_mul]; exact mul_le_mul_of_nonneg_left hlast (norm_nonneg _)
-
-include h in
-/-- The joint inverse defect is bounded by its tail. -/
-private theorem ftHmid_tail_bound {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|) (κ : ℂ)
-    (hTs : ftTsubBound Φ (Φ.chart Nc M hN hM) x κ < 2 * Φ.stateRadius)
-    {Z : ComplexSpace (S.left.count + S.right.count + 1)} (hZ : ‖Z‖ ≤ Φ.amplitude / 2) {ε : ℝ} (hε : 0 ≤ ε)
-    (htail : ∀ α ∈ ftMidTail S Nc M, ‖fastMonomial Z α‖ ≤ ε * (Φ.amplitude / 2) ^ additiveFastDegree α) :
-    ‖ftHmid Φ (Φ.chart Nc M hN hM) x κ Z‖ ≤ ftHbound S Φ κ * ε * ftCg89 S := by
-  classical
-  have hamp := Φ.amplitude_positive
-  have hAn : AnalyticOnNhd ℂ (ftHmid Φ (Φ.chart Nc M hN hM) x κ) (Metric.ball 0 (5 * Φ.amplitude / 8)) :=
-    (ftHmid_coeff h Φ hN hM hx hη hIm κ hTs 0 (by simp [mixedChartLeftCharge, mixedLeftCost]; exact_mod_cast hN)
-      (by simp [mixedChartRightCharge, mixedRightCost]; exact_mod_cast hN) (Nat.zero_le M)).1
-  have hcb : Metric.closedBall (0 : ComplexSpace (S.left.count + S.right.count + 1)) (9 * Φ.amplitude / 16) ⊆
-      Metric.ball 0 (5 * Φ.amplitude / 8) := Metric.closedBall_subset_ball (by linarith)
-  have hr : (0 : ℝ) < 9 * Φ.amplitude / 16 := by positivity
-  have hb := fun X (hX : X ∈ Metric.closedBall (0 : ComplexSpace (S.left.count + S.right.count + 1))
-      (9 * Φ.amplitude / 16)) => ftHmid_bound h Φ hN hM hx hη hIm κ hTs (mem_closedBall_zero_iff.mp hX)
-  have hsplit := ftT_taylor_split Metric.isOpen_ball hAn hr hcb hb (ftMidTail S Nc M) Z (by linarith)
-  have hzero : (∑' α, (if α ∈ ftMidTail S Nc M then 0 else
-      multiTaylorCoefficient (ftHmid Φ (Φ.chart Nc M hN hM) x κ) α) * fastMonomial Z α) = 0 := by
-    refine (tsum_congr fun α => ?_).trans tsum_zero
-    split_ifs with hα
-    · exact zero_mul _
-    · simp only [ftMidTail, Set.mem_setOf_eq, not_not] at hα
-      have hc := (ftHmid_coeff h Φ hN hM hx hη hIm κ hTs (fun i => α (Fin.castAdd 1 i)) hα.1 hα.2.1 hα.2.2).2
-      rw [ftT_append_init_last] at hc
-      rw [hc, zero_mul]
-  rw [hsplit, hzero, zero_add]
-  have hb2 := (ftT_tail_bound hAn hr hcb hb (by positivity : (0 : ℝ) ≤ Φ.amplitude / 2) (by linarith)
-    (ftMidTail S Nc M) Z hε htail).2
-  have hq : Φ.amplitude / 2 / (9 * Φ.amplitude / 16) = 8 / 9 := by field_simp; ring
-  rw [hq] at hb2
-  exact hb2
 
 include h in
 /-- Along a path point the tail monomials of the joint inverse are small. -/
@@ -11201,8 +9664,6 @@ private theorem ftZmid_tail {L θ : ℂ} {pt : MixedCoefficientPoint S} {Lr : �
 
 end MidpointPath
 
-
-
 /-! ### Library part OI: the midpoint -/
 
 /-- Near the identity in the state, the input coordinate is injective with a quantitative inverse. -/
@@ -11247,121 +9708,7 @@ private theorem ftTd_summable {x : MixedChartParameter S} (hx : x ∈ mixedFastC
     simp only [ftTd, hk0, if_false, norm_mul, norm_pow]
     ring
 
-/-- On the path the output coordinate with substituted fibers is the output coordinate at the scalar detuning. -/
-private theorem ftToutSub_eq_path {x : MixedChartParameter S}
-    (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius)) (hIm : 2 ≤ |x.1.im|)
-    (hfib : ∀ k, 1 ≤ k → k ≤ M →
-      Summable (fun μ => ‖(Φ.chart Nc M hN hM).fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ)) (κ : ℂ)
-    {w : ComplexSpace (S.left.count + S.right.count)} (hw : ‖w‖ ≤ Φ.amplitude / 2)
-    (hβ : ftBetaE (Φ.chart Nc M hN hM) x w = x.2.1) (u : ℂ) :
-    ftToutSub Φ (Φ.chart Nc M hN hM) x κ (Fin.snoc w u) = ftTout (Φ.chart Nc M hN hM) x κ (Fin.snoc w u) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hinit : (fun i => (Fin.snoc w u : ComplexSpace (S.left.count + S.right.count + 1)) (Fin.castAdd 1 i)) = w :=
-    ftT_snoc_init w u
-  have hs1 := hasSum_fiberSeries (ftTdSub Φ χ x κ) M (Fin.snoc w u) (fun k hk => by
-    rw [hinit]; exact ftT_series_summable (by positivity) _ (ftTdSub_summable Φ hN hM hx hIm κ hk) (by linarith))
-  have hs2 := hasSum_fiberSeries (ftTd Φ χ x κ) M (Fin.snoc w u) (fun k hk => by
-    rw [hinit]; exact ftT_series_summable hamp.le _ (ftTd_summable Φ hN hM hx hfib κ hk) (by linarith))
-  unfold ftToutSub ftTout
-  simp_rw [ftTauSub_eq Φ χ x κ, ftTau_eq Φ χ x κ]
-  rw [hs1.tsum_eq, hs2.tsum_eq]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  congr 1
-  rw [hinit]
-  by_cases hk0 : k = 0
-  · simp only [ftTdSub, ftTd, hk0, if_true]
-  · have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk0
-    have hkM : k ≤ M := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-    simp only [ftTdSub, ftTd, hk0, if_false, mul_assoc]
-    rw [tsum_mul_left, tsum_mul_left]
-    congr 1
-    rw [(ftFiberSub_eval Φ hN hM hx hIm hk1 hkM (w := w) (by linarith)).tsum_eq, hβ]
-
-include h in
-/-- On the path the joint inverse defect is the input coordinate of the output coordinate minus the fiber variable. -/
-private theorem ftHmid_eq_path {x : MixedChartParameter S}
-    (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|)
-    (hfib : ∀ k, 1 ≤ k → k ≤ M →
-      Summable (fun μ => ‖(Φ.chart Nc M hN hM).fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ)) (κ : ℂ)
-    (hTs : ftTsubBound Φ (Φ.chart Nc M hN hM) x κ < 2 * Φ.stateRadius)
-    {w : ComplexSpace (S.left.count + S.right.count)} (hw : ‖w‖ ≤ Φ.amplitude / 2)
-    (hβ : ftBetaE (Φ.chart Nc M hN hM) x w = x.2.1) {u : ℂ} (hu : ‖u‖ ≤ Φ.amplitude / 2) :
-    ftHmid Φ (Φ.chart Nc M hN hM) x κ (Fin.snoc w u) =
-      ftPhi (Φ.chart Nc M hN hM) x w (ftTout (Φ.chart Nc M hN hM) x κ (Fin.snoc w u)) - κ * u ∧
-    ‖ftTout (Φ.chart Nc M hN hM) x κ (Fin.snoc w u)‖ < 2 * Φ.stateRadius := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  have hZ : ‖(Fin.snoc w u : ComplexSpace (S.left.count + S.right.count + 1))‖ ≤ 5 * Φ.amplitude / 8 :=
-    ftT_norm_snoc_le (by positivity) (by linarith) (by linarith)
-  have hT : ‖ftToutSub Φ χ x κ (Fin.snoc w u)‖ < 2 * Φ.stateRadius :=
-    lt_of_le_of_lt (ftT_tsum_norm_le (by positivity) _ (ftTauSub_summable Φ hN hM hx hIm κ) hZ) hTs
-  have heq := ftToutSub_eq_path Φ hN hM hx hIm hfib κ hw hβ u
-  rw [heq] at hT
-  refine ⟨?_, hT⟩
-  unfold ftHmid
-  rw [ftT_snoc_init, Fin.snoc_last, heq,
-    (ftPhiSub_eval h Φ hN hM hx hη hIm (v := ftTout χ x κ (Fin.snoc w u)) (by linarith) (w := w)
-      (by linarith)).tsum_eq, hβ]
-  rfl
-
-include h in
-/-- The midpoint (`08-mixed.tex:918–927`): an actual state near the output coordinate of a fiber value is within the
-input-coordinate discrepancy and the tail of the joint inverse. -/
-private theorem ftMid {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|)
-    (hfib : ∀ k, 1 ≤ k → k ≤ M →
-      Summable (fun μ => ‖(Φ.chart Nc M hN hM).fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ)) {κ : ℂ}
-    (hκ : κ ≠ 0) (hTs : ftTsubBound Φ (Φ.chart Nc M hN hM) x κ < 2 * Φ.stateRadius)
-    {L θ : ℂ} {pt : MixedCoefficientPoint S} {Lr : ℝ} (hLr0 : 0 ≤ Lr) (hθ : Lr ≤ θ.re) (hLθ : Lr ≤ (L - θ).re)
-    (hpt : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hβ : ftBetaE (Φ.chart Nc M hN hM) x (ftW S L θ pt) = x.2.1)
-    {u : ℂ} {qb : ℝ} (hu : 2 * ‖u / κ‖ / Φ.amplitude ≤ qb) (hqb : qb ≤ 1) {z : ℂ} (hz : ‖z‖ < 2 * Φ.stateRadius) :
-    ‖z - ftTout (Φ.chart Nc M hN hM) x κ (Fin.snoc (ftW S L θ pt) (u / κ))‖ ≤
-      8 / 7 * (‖ftPhi (Φ.chart Nc M hN hM) x (ftW S L θ pt) z - u‖ +
-        ftHbound S Φ κ * (2 * Real.exp (-((Nc : ℝ) * Lr)) + qb ^ (M + 1)) * ftCg89 S) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  have hw : ‖ftW S L θ pt‖ ≤ Φ.amplitude / 2 := (ftW_norm_le h L θ pt (hLr0.trans hθ) (hLr0.trans hLθ)).trans hpt
-  have hu0 : 0 ≤ qb := le_trans (by positivity) hu
-  have hu1 : ‖u / κ‖ ≤ Φ.amplitude / 2 := by
-    rw [div_le_iff₀ hamp] at hu; nlinarith
-  obtain ⟨hHe, hT⟩ := ftHmid_eq_path h Φ hN hM hx hη hIm hfib κ hTs hw hβ hu1
-  -- the summability of the input constants
-  have hf : Summable (fun μ => ‖χ.inputConstant μ x‖ * Φ.amplitude ^ additiveFastDegree μ) := by
-    have hIm' : 0 < |x.1.im| := by linarith
-    have hβ' : 2 * ‖x.2.1‖ ≤ |x.1.im| := by have := hx.2.2.1; linarith
-    refine Summable.of_nonneg_of_le (fun _ => by positivity) (fun μ => mul_le_mul_of_nonneg_right
-      (ftInputConstant_bound h Φ hN hM hx hη hIm' hβ' μ) (by positivity)) ?_
-    refine ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by norm_num : (0 : ℝ) ≤ 1 / 2)
-      (by norm_num)).mul_left (2 / |x.1.im| * (S.field.bound * Real.exp (1 / 16)))).congr fun μ => ?_
-    rw [show 2 / |x.1.im| * (S.field.bound * Real.exp (1 / 16) * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree μ) *
-        Φ.amplitude ^ additiveFastDegree μ = 2 / |x.1.im| * (S.field.bound * Real.exp (1 / 16)) *
-          ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree μ * Φ.amplitude ^ additiveFastDegree μ by ring,
-      ftT_geom_half _ hamp]
-  have hinj := ftPhi_inj χ hamp hsr hx hf (lt_of_le_of_lt hw (by linarith)) (v1 := z)
-    (v2 := ftTout χ x κ (Fin.snoc (ftW S L θ pt) (u / κ))) (by linarith) (by linarith)
-  have hcan : κ * (u / κ) = u := mul_div_cancel₀ u hκ
-  rw [hcan] at hHe
-  have htail := ftZmid_tail h Φ (Nc := Nc) (M := M) hLr0 hθ hLθ hpt hu hqb
-  have hHb := ftHmid_tail_bound h Φ hN hM hx hη hIm κ hTs (ftT_norm_snoc_le (by positivity) hw hu1)
-    (add_nonneg (by positivity) (pow_nonneg hu0 _)) htail
-  rw [hHe] at hHb
-  refine hinj.trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
-  calc ‖ftPhi χ x (ftW S L θ pt) z - ftPhi χ x (ftW S L θ pt) (ftTout χ x κ (Fin.snoc (ftW S L θ pt) (u / κ)))‖
-      ≤ ‖ftPhi χ x (ftW S L θ pt) z - u‖ +
-        ‖ftPhi χ x (ftW S L θ pt) (ftTout χ x κ (Fin.snoc (ftW S L θ pt) (u / κ))) - u‖ := by
-        have e : ftPhi χ x (ftW S L θ pt) z - ftPhi χ x (ftW S L θ pt)
-            (ftTout χ x κ (Fin.snoc (ftW S L θ pt) (u / κ))) = (ftPhi χ x (ftW S L θ pt) z - u) -
-              (ftPhi χ x (ftW S L θ pt) (ftTout χ x κ (Fin.snoc (ftW S L θ pt) (u / κ))) - u) := by ring
-        rw [e]; exact norm_sub_le _ _
-    _ ≤ _ := add_le_add le_rfl hHb
-
 end MidpointResult
-
-
 
 /-! ### Library part OJ: the scalar detuning along the path -/
 
@@ -11438,8 +9785,6 @@ private theorem ftBeta_path_small {x : MixedChartParameter S} (hx : x ∈ mixedF
 
 end BetaPath
 
-
-
 /-! ### Library part OK: the transition along a three-sided path in fast time -/
 
 private theorem ftT_norm_exp_lin_le (c β Δ : ℂ) (hmono : 0 ≤ (c * Δ).re) :
@@ -11456,188 +9801,7 @@ section CorePath
 
 variable (h : S.damped = true) (Φ : MixedFastChartLibrary S) {Nc M : ℕ} (hN : 1 ≤ Nc) (hM : 1 ≤ M)
 
-include h in
-/-- The transition along a three-sided path in fast time (`lem:mixed-fast-transition`, `08-mixed.tex:931–1006`): the
-first half follows the input coordinate, the midpoint inverts it by the joint inverse, and the second half follows
-the output coordinate of the linear flow of the fiber variable. -/
-private theorem ftCore_path {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hη : ‖x.2.2 - complexify S.parameterCenter‖ < S.parameterRadius) (hIm : 2 ≤ |x.1.im|)
-    (hfib : ∀ k, 1 ≤ k → k ≤ M →
-      Summable (fun μ => ‖(Φ.chart Nc M hN hM).fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ))
-    {Cf : ℝ} (hCf : 0 ≤ Cf)
-    (hfb : ∀ μ, ‖(Φ.chart Nc M hN hM).inputConstant μ x‖ ≤ Cf * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree μ)
-    {κ : ℂ} (hκ : κ ≠ 0) (hT : ftTbound Φ (Φ.chart Nc M hN hM) x κ < S.stateRadius / 2)
-    (hTs : ftTsubBound Φ (Φ.chart Nc M hN hM) x κ < 2 * Φ.stateRadius)
-    {L : ℂ} {pt : MixedCoefficientPoint S} (hpt : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hηpt : pt.2.2.2 = x.2.2)
-    (hβe : ∀ θ, ftBetaE (Φ.chart Nc M hN hM) x (ftW S L θ pt) = x.2.1)
-    {θ₁ θ₂ : ℂ} {ζ₀ ζ₁ ζ₂ : ℝ → ℂ} (hs₀ : FtSegment S L x.1 pt 0 θ₁ ζ₀) (hs₁ : FtSegment S L x.1 pt θ₁ θ₂ ζ₁)
-    (hs₂ : FtSegment S L x.1 pt θ₂ L ζ₂) (hj₁ : ζ₁ 0 = ζ₀ 1) (hj₂ : ζ₂ 0 = ζ₁ 1)
-    (hz₀ : ‖ζ₀ 0‖ < 2 * Φ.stateRadius) {Lr : ℝ} (hLr : 0 ≤ Lr)
-    (hp₀ : ∀ τ ∈ Icc (0 : ℝ) 1, 0 ≤ (0 + (τ : ℂ) * (θ₁ - 0)).re ∧ Lr ≤ (L - (0 + (τ : ℂ) * (θ₁ - 0))).re)
-    (hp₁ : ∀ τ ∈ Icc (0 : ℝ) 1, 0 ≤ (θ₁ + (τ : ℂ) * (θ₂ - θ₁)).re ∧ 0 ≤ (L - (θ₁ + (τ : ℂ) * (θ₂ - θ₁))).re)
-    (hp₁a : ∀ τ ∈ Icc (0 : ℝ) (1 / 2), Lr ≤ (L - (θ₁ + (τ : ℂ) * (θ₂ - θ₁))).re)
-    (hp₁b : ∀ τ ∈ Icc (1 / 2 : ℝ) 1, Lr ≤ (θ₁ + (τ : ℂ) * (θ₂ - θ₁)).re)
-    (hp₂ : ∀ τ ∈ Icc (0 : ℝ) 1, Lr ≤ (θ₂ + (τ : ℂ) * (L - θ₂)).re ∧ 0 ≤ (L - (θ₂ + (τ : ℂ) * (L - θ₂))).re)
-    (hm₀ : 0 ≤ (x.1 * θ₁).re) (hm₁ : 0 ≤ (x.1 * (θ₂ - θ₁)).re) (hm₂ : 0 ≤ (x.1 * (L - θ₂)).re)
-    {err₀ err₁ : ℝ}
-    (he₀ : ‖θ₁‖ * ftKin S Φ.stateRadius * Real.exp (-((Nc : ℝ) * Lr)) * Real.exp (‖x.2.1‖ * ‖θ₁‖) ≤ err₀)
-    (he₁ : ‖(θ₂ - θ₁) / 2‖ * ftKin S Φ.stateRadius * Real.exp (-((Nc : ℝ) * Lr)) *
-      Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) ≤ err₁)
-    (hsm₀ : 8 / 7 * (Real.exp (‖x.2.1‖ * ‖θ₁‖) * ‖ftPhi (Φ.chart Nc M hN hM) x (ftW S L 0 pt) (ζ₀ 0)‖ + err₀ +
-      Cf * ftKgeo S) < 2 * Φ.stateRadius)
-    (hsm₁ : 8 / 7 * (Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) * (Real.exp (‖x.2.1‖ * ‖θ₁‖) *
-      ‖ftPhi (Φ.chart Nc M hN hM) x (ftW S L 0 pt) (ζ₀ 0)‖ + err₀) + err₁ + Cf * ftKgeo S) < 2 * Φ.stateRadius)
-    {qb : ℝ} (hqb : qb ≤ 1)
-    (hu : 2 * (‖Complex.exp ((-x.1 + x.2.1) * (θ₁ + (θ₂ - θ₁) / 2)) *
-        ftPhi (Φ.chart Nc M hN hM) x (ftW S L 0 pt) (ζ₀ 0) / κ‖ *
-      Real.exp (‖x.2.1‖ * (‖(θ₂ - θ₁) / 2‖ + ‖L - θ₂‖))) / Φ.amplitude ≤ qb)
-    {Iw₁ Iw₂ : ℝ}
-    (hI₁ : ∫ τ in (0 : ℝ)..1, ‖θ₂ - (θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁))‖ *
-      (Real.exp (-(S.fastLower * ((θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁)) +
-          (τ : ℂ) * (θ₂ - (θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁)))).re)) +
-        Real.exp (-(S.fastLower * (L - ((θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁)) +
-          (τ : ℂ) * (θ₂ - (θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁))))).re))) ≤ Iw₁)
-    (hI₂ : ∫ τ in (0 : ℝ)..1, ‖L - θ₂‖ * (Real.exp (-(S.fastLower * (θ₂ + (τ : ℂ) * (L - θ₂)).re)) +
-        Real.exp (-(S.fastLower * (L - (θ₂ + (τ : ℂ) * (L - θ₂))).re))) ≤ Iw₂) :
-    ‖ζ₂ 1 - ftTout (Φ.chart Nc M hN hM) x κ (Fin.snoc (ftW S L L pt)
-        (Complex.exp ((-x.1 + x.2.1) * L) * ftPhi (Φ.chart Nc M hN hM) x (ftW S L 0 pt) (ζ₀ 0) / κ))‖ ≤
-      ((8 / 7 * (err₁ + Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) * err₀ +
-          ftHbound S Φ κ * (2 * Real.exp (-((Nc : ℝ) * Lr)) + qb ^ (M + 1)) * ftCg89 S) +
-        ‖(θ₂ - θ₁) / 2‖ * (ftQbound S x (ftTbound Φ (Φ.chart Nc M hN hM) x κ) *
-          (Real.exp (-((Nc : ℝ) * Lr)) + qb ^ (M + 1)) * ftCgeo S)) *
-          Real.exp (4 * S.field.bound * (Φ.amplitude / 2) / (S.profileRadius * S.stateRadius) * Iw₁) +
-        ‖L - θ₂‖ * (ftQbound S x (ftTbound Φ (Φ.chart Nc M hN hM) x κ) *
-          (Real.exp (-((Nc : ℝ) * Lr)) + qb ^ (M + 1)) * ftCgeo S)) *
-        Real.exp (4 * S.field.bound * (Φ.amplitude / 2) / (S.profileRadius * S.stateRadius) * Iw₂) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  set u₀ := ftPhi χ x (ftW S L 0 pt) (ζ₀ 0) with hu₀
-  set θm : ℂ := θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁) with hθm
-  have hamp := Φ.amplitude_positive
-  have hhalf : (θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁)) - θ₁ = (θ₂ - θ₁) / 2 := by push_cast; ring
-  have hθmD : θm - θ₁ = (θ₂ - θ₁) / 2 := hhalf
-  -- the first half
-  obtain ⟨hb₀, hi₀⟩ := ftIn_segment h Φ hN hM hx hη hCf hfb hpt hηpt hs₀ hLr hp₀ hβe (by simpa using hm₀) hz₀
-    (U0 := ‖u₀‖) le_rfl (by simpa using he₀) (by simpa using hsm₀)
-  have hs₁a := ftSegment_restrict_left hs₁ (τ₀ := 1 / 2) ⟨by norm_num, by norm_num⟩
-  have hm₁a : 0 ≤ (x.1 * (θm - θ₁)).re := by
-    rw [hθmD, show x.1 * ((θ₂ - θ₁) / 2) = (x.1 * (θ₂ - θ₁)) / 2 by ring, Complex.div_ofNat_re]; linarith
-  have hp₁a' : ∀ τ ∈ Icc (0 : ℝ) 1, 0 ≤ (θ₁ + (τ : ℂ) * (θm - θ₁)).re ∧ Lr ≤ (L - (θ₁ + (τ : ℂ) * (θm - θ₁))).re := by
-    intro τ hτ
-    have hτ' : τ / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
-    have hτ'' : τ / 2 ∈ Icc (0 : ℝ) (1 / 2) := ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
-    have e : θ₁ + (τ : ℂ) * (θm - θ₁) = θ₁ + ((τ / 2 : ℝ) : ℂ) * (θ₂ - θ₁) := by rw [hθmD]; push_cast; ring
-    rw [e]
-    exact ⟨(hp₁ _ hτ').1, hp₁a _ hτ''⟩
-  have hU1 : ‖ftPhi χ x (ftW S L θ₁ pt) (ζ₀ 1)‖ ≤ Real.exp (‖x.2.1‖ * ‖θ₁‖) * ‖u₀‖ + err₀ := by
-    have h1 := ftT_norm_exp_lin_le x.1 x.2.1 θ₁ hm₀
-    calc _ ≤ ‖Complex.exp ((-x.1 + x.2.1) * (θ₁ - 0)) * u₀‖ + err₀ := by
-          have := norm_sub_norm_le (ftPhi χ x (ftW S L θ₁ pt) (ζ₀ 1)) (Complex.exp ((-x.1 + x.2.1) * (θ₁ - 0)) * u₀)
-          linarith
-      _ ≤ _ := by
-          rw [norm_mul, sub_zero]
-          exact add_le_add (mul_le_mul_of_nonneg_right h1 (norm_nonneg _)) le_rfl
-  have hζ1 : ‖(fun τ : ℝ => ζ₁ (1 / 2 * τ)) 0‖ < 2 * Φ.stateRadius := by
-    simp only [mul_zero]; rw [hj₁]; exact hb₀ 1 ⟨zero_le_one, le_rfl⟩
-  have hU1' : ‖ftPhi χ x (ftW S L θ₁ pt) ((fun τ : ℝ => ζ₁ (1 / 2 * τ)) 0)‖ ≤
-      Real.exp (‖x.2.1‖ * ‖θ₁‖) * ‖u₀‖ + err₀ := by
-    simp only [mul_zero]; rw [hj₁]; exact hU1
-  have he₁' : ‖θm - θ₁‖ * ftKin S Φ.stateRadius * Real.exp (-((Nc : ℝ) * Lr)) *
-      Real.exp (‖x.2.1‖ * ‖θm - θ₁‖) ≤ err₁ := by rw [hθmD]; exact he₁
-  have hsm₁' : 8 / 7 * (Real.exp (‖x.2.1‖ * ‖θm - θ₁‖) * (Real.exp (‖x.2.1‖ * ‖θ₁‖) * ‖u₀‖ + err₀) + err₁ +
-      Cf * ftKgeo S) < 2 * Φ.stateRadius := by rw [hθmD]; exact hsm₁
-  obtain ⟨hb₁, hi₁⟩ := ftIn_segment h Φ hN hM hx hη hCf hfb hpt hηpt hs₁a hLr hp₁a' hβe hm₁a hζ1
-    (U0 := Real.exp (‖x.2.1‖ * ‖θ₁‖) * ‖u₀‖ + err₀) (err := err₁) hU1' he₁' hsm₁'
-  simp only [mul_zero, mul_one] at hi₁
-  rw [hj₁] at hi₁
-  -- the fiber value at the midpoint
-  set Um : ℂ := Complex.exp ((-x.1 + x.2.1) * θm) * u₀ with hUm
-  have hmid_in : ‖ftPhi χ x (ftW S L θm pt) (ζ₁ (1 / 2)) - Um‖ ≤ err₁ + Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) * err₀ := by
-    have e : Um = Complex.exp ((-x.1 + x.2.1) * (θm - θ₁)) * Complex.exp ((-x.1 + x.2.1) * (θ₁ - 0)) * u₀ := by
-      rw [hUm, ← Complex.exp_add]; congr 2; ring
-    have h1 : ‖Complex.exp ((-x.1 + x.2.1) * (θm - θ₁))‖ ≤ Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) := by
-      have := ftT_norm_exp_lin_le x.1 x.2.1 (θm - θ₁) hm₁a
-      rwa [hθmD] at this ⊢
-    have hθm' : θ₁ + ((1 / 2 : ℝ) : ℂ) * (θ₂ - θ₁) = θm := rfl
-    rw [hθm'] at hi₁
-    calc _ = ‖(ftPhi χ x (ftW S L θm pt) (ζ₁ (1 / 2)) - Complex.exp ((-x.1 + x.2.1) * (θm - θ₁)) *
-            ftPhi χ x (ftW S L θ₁ pt) (ζ₀ 1)) + Complex.exp ((-x.1 + x.2.1) * (θm - θ₁)) *
-            (ftPhi χ x (ftW S L θ₁ pt) (ζ₀ 1) - Complex.exp ((-x.1 + x.2.1) * (θ₁ - 0)) * u₀)‖ := by rw [e]; ring_nf
-      _ ≤ err₁ + Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) * err₀ := by
-          refine (norm_add_le _ _).trans (add_le_add hi₁ ?_)
-          rw [norm_mul]
-          exact mul_le_mul h1 hi₀ (norm_nonneg _) (Real.exp_pos _).le
-  -- the midpoint
-  have hzm : ‖ζ₁ (1 / 2)‖ < 2 * Φ.stateRadius := by
-    have := hb₁ 1 ⟨zero_le_one, le_rfl⟩; simpa using this
-  have hθm2 : θ₁ + (θ₂ - θ₁) / 2 = θm := by rw [hθm]; push_cast; ring
-  rw [hθm2, ← hUm] at hu
-  have hE1 : 1 ≤ Real.exp (‖x.2.1‖ * (‖(θ₂ - θ₁) / 2‖ + ‖L - θ₂‖)) := Real.one_le_exp (by positivity)
-  have huk0 : 0 ≤ ‖Um / κ‖ := norm_nonneg _
-  have hum : 2 * ‖Um / κ‖ / Φ.amplitude ≤ qb := by
-    refine le_trans ?_ hu
-    rw [div_le_div_iff_of_pos_right hamp]
-    nlinarith
-  have hθmre : Lr ≤ θm.re := by
-    have := hp₁b (1 / 2) ⟨le_rfl, by norm_num⟩; simpa [hθm] using this
-  have hLθmre : Lr ≤ (L - θm).re := by
-    have := hp₁a (1 / 2) ⟨by norm_num, le_rfl⟩; simpa [hθm] using this
-  have hmid := ftMid h Φ hN hM hx hη hIm hfib hκ hTs hLr hθmre hLθmre hpt (hβe θm) hum hqb hzm
-  -- the second half of the middle side
-  have hs₁b := ftSegment_restrict_right hs₁ (τ₀ := 1 / 2) ⟨by norm_num, by norm_num⟩
-  have hD1 : θ₂ - θm = (θ₂ - θ₁) / 2 := by rw [hθm]; push_cast; ring
-  have hm₁b : 0 ≤ (x.1 * (θ₂ - θm)).re := by
-    rw [hD1, show x.1 * ((θ₂ - θ₁) / 2) = (x.1 * (θ₂ - θ₁)) / 2 by ring, Complex.div_ofNat_re]; linarith
-  have hp₁b' : ∀ τ ∈ Icc (0 : ℝ) 1, Lr ≤ (θm + (τ : ℂ) * (θ₂ - θm)).re ∧ 0 ≤ (L - (θm + (τ : ℂ) * (θ₂ - θm))).re := by
-    intro τ hτ
-    have hτ' : 1 / 2 + τ / 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
-    have hτ'' : 1 / 2 + τ / 2 ∈ Icc (1 / 2 : ℝ) 1 := ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
-    have e : θm + (τ : ℂ) * (θ₂ - θm) = θ₁ + ((1 / 2 + τ / 2 : ℝ) : ℂ) * (θ₂ - θ₁) := by
-      rw [hD1, hθm]; push_cast; ring
-    rw [e]
-    exact ⟨hp₁b _ hτ'', (hp₁ _ hτ').2⟩
-  have hub : 2 * (‖Um / κ‖ * Real.exp (‖x.2.1‖ * ‖θ₂ - θm‖)) / Φ.amplitude ≤ qb := by
-    refine le_trans ?_ hu
-    rw [div_le_div_iff_of_pos_right hamp, hD1]
-    refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) huk0) (by norm_num)
-    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (norm_nonneg _)) (norm_nonneg _)
-  have hI₁' := hI₁
-  have hout₁ := ftOut_segment h Φ hN hM hx hη hfib κ hT hpt hηpt hs₁b hLr hp₁b' hβe hm₁b hub hqb hI₁'
-  have e0 : (1 / 2 : ℝ) + (1 - 1 / 2) * 0 = 1 / 2 := by norm_num
-  have e1 : (1 / 2 : ℝ) + (1 - 1 / 2) * 1 = 1 := by norm_num
-  simp only [e0, e1] at hout₁
-  rw [hD1] at hout₁
-  -- the last side
-  set u₂ : ℂ := Complex.exp ((-x.1 + x.2.1) * ((θ₂ - θ₁) / 2)) * (Um / κ) with hu₂
-  have hexp1 := ftT_norm_exp_lin_le x.1 x.2.1 ((θ₂ - θ₁) / 2) (by rw [← hD1]; exact hm₁b)
-  have hu2b : 2 * (‖u₂‖ * Real.exp (‖x.2.1‖ * ‖L - θ₂‖)) / Φ.amplitude ≤ qb := by
-    refine le_trans ?_ hu
-    rw [div_le_div_iff_of_pos_right hamp]
-    refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-    calc ‖u₂‖ * Real.exp (‖x.2.1‖ * ‖L - θ₂‖) =
-        ‖Complex.exp ((-x.1 + x.2.1) * ((θ₂ - θ₁) / 2))‖ * ‖Um / κ‖ * Real.exp (‖x.2.1‖ * ‖L - θ₂‖) := by
-          rw [hu₂, norm_mul]
-      _ ≤ Real.exp (‖x.2.1‖ * ‖(θ₂ - θ₁) / 2‖) * ‖Um / κ‖ * Real.exp (‖x.2.1‖ * ‖L - θ₂‖) := by gcongr
-      _ = ‖Um / κ‖ * Real.exp (‖x.2.1‖ * (‖(θ₂ - θ₁) / 2‖ + ‖L - θ₂‖)) := by
-          rw [mul_add, Real.exp_add]; ring
-  have hout₂ := ftOut_segment h Φ hN hM hx hη hfib κ hT hpt hηpt hs₂ hLr hp₂ hβe hm₂ hu2b hqb hI₂
-  rw [hj₂] at hout₂
-  have hfin : Complex.exp ((-x.1 + x.2.1) * (L - θ₂)) * u₂ = Complex.exp ((-x.1 + x.2.1) * L) * u₀ / κ := by
-    rw [hu₂, hUm]
-    rw [show Complex.exp ((-x.1 + x.2.1) * (L - θ₂)) * (Complex.exp ((-x.1 + x.2.1) * ((θ₂ - θ₁) / 2)) * (Complex.exp ((-x.1 + x.2.1) * θm) * u₀ / κ)) =
-      Complex.exp ((-x.1 + x.2.1) * (L - θ₂) + (-x.1 + x.2.1) * ((θ₂ - θ₁) / 2) + (-x.1 + x.2.1) * θm) * u₀ / κ by
-        rw [Complex.exp_add, Complex.exp_add]; ring]
-    congr 2
-    rw [← hD1]; ring
-  rw [hfin] at hout₂
-  have hKg : 0 ≤ Real.exp (4 * S.field.bound * (Φ.amplitude / 2) / (S.profileRadius * S.stateRadius) * Iw₂) :=
-    (Real.exp_pos _).le
-  refine hout₂.trans (mul_le_mul_of_nonneg_right (add_le_add ?_ le_rfl) hKg)
-  refine hout₁.trans (mul_le_mul_of_nonneg_right (add_le_add ?_ le_rfl) (Real.exp_pos _).le)
-  refine hmid.trans (mul_le_mul_of_nonneg_left (add_le_add hmid_in le_rfl) (by norm_num))
-
 end CorePath
-
-
 
 /-! ### Library part OL: the charge terms of the presentations along the path -/
 
@@ -11804,93 +9968,7 @@ private theorem ftBetaE_path_const {M' : ℕ} (χ : MixedFastChart S Nc M' Φ.am
       by_contra hne; exact hb (χ.beta_support μ x (Or.inl hne))
     rw [ftW_monomial_balanced L θ θ' pt μ hbal]
 
-include h in
-/-- The charge terms of the presentations along the path: the fiber series at the output layers times the `j`-th
-power of the linear flow of the input coordinate. -/
-private theorem ftChargeAt_eq {c L : ℂ} {pt : MixedCoefficientPoint S}
-    (hx₀ : ((c, 0, pt.2.2.2) : MixedChartParameter S) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |c.im|) (hη : ‖pt.2.2.2 - complexify S.parameterCenter‖ < S.parameterRadius)
-    (hpt : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hv : ‖pt.2.2.1‖ < 4 * Φ.stateRadius) (hL : 0 ≤ L.re)
-    {j : ℕ} (hjM : j ≤ M) :
-    ftChargeAt Φ Nc hN j c L pt =
-      (∑' μ, ftTd Φ (Φ.chart Nc M hN hM) (c, ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt), pt.2.2.2)
-          1 j μ * fastMonomial (ftW S L L pt) μ) *
-        (Complex.exp ((-c + ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt)) * L) *
-          ftPhi (Φ.chart Nc M hN hM) (c, ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt), pt.2.2.2)
-            (ftW S L 0 pt) pt.2.2.1) ^ j := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  set x₀ : MixedChartParameter S := (c, 0, pt.2.2.2) with hx₀def
-  set β := ftBetaE χ x₀ (ftW S L 0 pt) with hβ
-  set x : MixedChartParameter S := (c, β, pt.2.2.2) with hxdef
-  have hamp := Φ.amplitude_positive
-  have hw0 : ‖ftW S L 0 pt‖ ≤ Φ.amplitude / 2 :=
-    (ftW_norm_le h L 0 pt (by simp) (by simpa using hL)).trans hpt
-  have hwL : ‖ftW S L L pt‖ ≤ Φ.amplitude / 2 :=
-    (ftW_norm_le h L L pt hL (by simp)).trans hpt
-  have hβs : ‖β‖ < 1 / 4 := ftBetaE_norm_lt Φ χ hx₀ (by linarith)
-  have hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    ftDomain_of_im hx₀ hIm (z := β) (by linarith)
-  -- the chart of the fiber order of `j`
-  have hM' : 1 ≤ fastFiberOrder (j : ℝ) := le_max_right _ _
-  by_cases hj0 : j = 0
-  · -- the graph term
-    subst hj0
-    have hMM : fastFiberOrder ((0 : ℕ) : ℝ) ≤ M := by
-      unfold fastFiberOrder; simp only [Nat.cast_zero, Nat.ceil_zero]; omega
-    obtain ⟨hg, -⟩ := ftChart_agree Φ hN hM hM' hMM hx₀
-    unfold ftChargeAt fastChargeTerm
-    simp only [if_true, pow_zero, mul_one]
-    rw [ftLayerEval_out h]
-    congr 1
-    funext μ
-    simp only [ftTd, if_true]
-    congr 1
-    rw [hg μ]
-    exact ((χ.scalar_independent μ c 0 β pt.2.2.2 0 hx₀ hx (by simpa using Φ.state_positive)).1)
-  have hj1 : 1 ≤ j := Nat.one_le_iff_ne_zero.mpr hj0
-  have hM'j : fastFiberOrder (j : ℝ) = j := ftFiberOrder_nat hj1
-  have hMM : fastFiberOrder (j : ℝ) ≤ M := by rw [hM'j]; exact hjM
-  have hjj : j ≤ fastFiberOrder (j : ℝ) := by rw [hM'j]
-  obtain ⟨-, hb, -, -, hfib⟩ := ftChart_agree Φ hN hM hM' hMM hx₀
-  obtain ⟨-, -, -, -, hfibx⟩ := ftChart_agree Φ hN hM hM' hMM hx
-  have hx₀' := ftDomain_mono hMM hx₀
-  have hβ' : ∀ θ, ftBetaE (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM') x₀ (ftW S L θ pt) = β := by
-    intro θ
-    rw [ftBetaE_path_const Φ (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM') x₀ L θ 0 pt, hβ]
-    unfold ftBetaE
-    congr 1; funext μ; rw [hb μ]
-  -- the three factors
-  have hD : ftDamp S L * fastBetaQuotient S (fun μ => (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').beta μ x₀) (fastAmplitudes pt) (ftDamp S L) = β := by
-    rw [ftBetaQuotient_path h _ (fun μ hμ => ⟨fun hz => hμ ((Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').beta_support μ x₀ (Or.inr (Or.inr hz))),
-      by_contra fun hne => hμ ((Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').beta_support μ x₀ (Or.inl hne))⟩)]
-    exact hβ' 0
-  have hFs : fastLayerEval S false (fun μ => mixedDetuningSubstitution S ((Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').fiber j) (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').beta x₀ μ)
-      (fastAmplitudes pt) (ftDamp S L) = ∑' μ, χ.fiber j μ x * fastMonomial (ftW S L L pt) μ := by
-    rw [ftLayerEval_out h]
-    rw [(ftFiberSub_eval Φ hN hM' hx₀' hIm hj1 hjj (w := ftW S L L pt) (by linarith)).tsum_eq, hβ' L]
-    congr 1; funext ν; rw [hfibx j hj1 hjj ν]
-  have hPin : fastLayerEval S true (fun μ => mixedInputDetuningSubstitution S (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').inputLog (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').inputConstant (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').beta x₀
-      pt.2.2.1 μ) (fastAmplitudes pt) (ftDamp S L) = ftPhi χ x (ftW S L 0 pt) pt.2.2.1 := by
-    rw [ftLayerEval_in h]
-    rw [(ftPhiSub_eval h Φ hN hM' hx₀' hη hIm hv (w := ftW S L 0 pt) (by linarith)).tsum_eq, hβ' 0]
-    exact ftChart_agree_phi Φ hN hM hM' hMM hx hv _
-  unfold ftChargeAt fastChargeTerm
-  simp only [hj0, if_false]
-  rw [hFs, hPin]
-  have hexp : Complex.exp (-((j : ℂ) * (c * L))) *
-      Complex.exp ((j : ℂ) * fastBetaQuotient S (fun μ => (Φ.chart Nc (fastFiberOrder (j : ℝ)) hN hM').beta μ x₀) (fastAmplitudes pt) (ftDamp S L) *
-        (L * ftDamp S L)) = Complex.exp ((-c + β) * L) ^ j := by
-    rw [← Complex.exp_add, ← Complex.exp_nat_mul, ← hD]
-    congr 1; ring
-  have htd : (∑' μ, ftTd Φ χ x 1 j μ * fastMonomial (ftW S L L pt) μ) =
-      ∑' μ, χ.fiber j μ x * fastMonomial (ftW S L L pt) μ := by
-    congr 1; funext μ; simp [ftTd, hj0]
-  rw [htd, mul_pow, ← hexp]
-  ring
-
 end ChargeTerms
-
-
 
 /-! ### Library part OM: the output coordinate as the sum of the charge terms; sizes in the fiber scale -/
 
@@ -11947,102 +10025,7 @@ section OutputCharges
 
 variable (h : S.damped = true) (Φ : MixedFastChartLibrary S) {Nc M : ℕ} (hN : 1 ≤ Nc) (hM : 1 ≤ M)
 
-/-- The fiber series of a cutoff chart: summable and bounded by the meromorphic constant at a scalar detuning of the
-pole-free disk. -/
-private theorem ftFib_data {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) (hβ : ‖x.2.1‖ < 1 / 2) {k : ℕ} (hk1 : 1 ≤ k) (hkM : k ≤ M) :
-    Summable (fun μ => ‖(Φ.chart Nc M hN hM).fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ) ∧
-      ∑' μ, ‖(Φ.chart Nc M hN hM).fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ ≤ ftKfib Φ M hM x.1 := by
-  obtain ⟨-, h2, -⟩ := ftFiberSub_data Φ hN hM hx hIm hk1 hkM
-  have := h2 x.2.1 (mem_ball_zero_iff.mpr hβ)
-  simpa using this
-
-include h in
-/-- The output coordinate at the end of the path is the sum of the charge terms up to the comparison order. -/
-private theorem ftTout_eq_charges {c L : ℂ} {pt : MixedCoefficientPoint S}
-    (hx₀ : ((c, 0, pt.2.2.2) : MixedChartParameter S) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |c.im|) (hη : ‖pt.2.2.2 - complexify S.parameterCenter‖ < S.parameterRadius)
-    (hpt : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hv : ‖pt.2.2.1‖ < 4 * Φ.stateRadius) (hL : 0 ≤ L.re)
-    {κ : ℂ} (hκ : κ ≠ 0) :
-    ftTout (Φ.chart Nc M hN hM)
-        (c, ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt), pt.2.2.2) κ
-        (Fin.snoc (ftW S L L pt)
-          (Complex.exp ((-c + ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt)) * L) *
-            ftPhi (Φ.chart Nc M hN hM) (c, ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt), pt.2.2.2)
-              (ftW S L 0 pt) pt.2.2.1 / κ)) =
-      ∑ j ∈ Finset.range (M + 1), ftChargeAt Φ Nc hN j c L pt := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  set β := ftBetaE χ (c, 0, pt.2.2.2) (ftW S L 0 pt) with hβ
-  set x : MixedChartParameter S := (c, β, pt.2.2.2) with hxdef
-  set U := Complex.exp ((-c + β) * L) * ftPhi χ x (ftW S L 0 pt) pt.2.2.1 with hU
-  have hamp := Φ.amplitude_positive
-  have hwL : ‖ftW S L L pt‖ ≤ Φ.amplitude / 2 :=
-    (ftW_norm_le h L L pt hL (by simp)).trans hpt
-  have hβs : ‖β‖ < 1 / 4 := ftBetaE_norm_lt Φ χ hx₀ (by
-    have := (ftW_norm_le h L 0 pt (by simp) (by simpa using hL)).trans hpt; linarith)
-  have hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    ftDomain_of_im hx₀ hIm (z := β) (by linarith)
-  have hfib : ∀ k, 1 ≤ k → k ≤ M →
-      Summable (fun μ => ‖χ.fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ) :=
-    fun k hk1 hkM => (ftFib_data Φ hN hM hx hIm (by simp [hxdef]; linarith) hk1 hkM).1
-  have hinit : (fun i => (Fin.snoc (ftW S L L pt) (U / κ) : ComplexSpace (S.left.count + S.right.count + 1))
-      (Fin.castAdd 1 i)) = ftW S L L pt := ftT_snoc_init _ _
-  have hs := hasSum_fiberSeries (ftTd Φ χ x κ) M (Fin.snoc (ftW S L L pt) (U / κ)) (fun k hk => by
-    rw [hinit]; exact ftT_series_summable hamp.le _ (ftTd_summable Φ hN hM hx hfib κ hk) (by linarith))
-  unfold ftTout
-  simp_rw [ftTau_eq Φ χ x κ]
-  rw [hs.tsum_eq]
-  refine Finset.sum_congr rfl fun j hj => ?_
-  have hjM : j ≤ M := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  rw [ftChargeAt_eq h Φ hN hM hx₀ hIm hη hpt hv hL hjM, hinit]
-  have hlast : (Fin.snoc (ftW S L L pt) (U / κ) : ComplexSpace (S.left.count + S.right.count + 1)) (Fin.last _) =
-      U / κ := Fin.snoc_last (α := fun _ => ℂ) _ _
-  rw [hlast]
-  have htd : (∑' μ, ftTd Φ χ x κ j μ * fastMonomial (ftW S L L pt) μ) =
-      κ ^ j * ∑' μ, ftTd Φ χ x 1 j μ * fastMonomial (ftW S L L pt) μ := by
-    rw [← tsum_mul_left]
-    congr 1; funext μ
-    by_cases hj0 : j = 0
-    · simp [ftTd, hj0]
-    · simp only [ftTd, hj0, if_false, one_pow, one_mul]; ring
-  rw [htd, div_pow]
-  field_simp
-  rfl
-
-include h in
-/-- The charge terms above zero are bounded by the meromorphic constant times the power of the fiber value. -/
-private theorem ftChargeAt_norm_le {c L : ℂ} {pt : MixedCoefficientPoint S}
-    (hx₀ : ((c, 0, pt.2.2.2) : MixedChartParameter S) ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |c.im|) (hη : ‖pt.2.2.2 - complexify S.parameterCenter‖ < S.parameterRadius)
-    (hpt : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hv : ‖pt.2.2.1‖ < 4 * Φ.stateRadius) (hL : 0 ≤ L.re)
-    {j : ℕ} (hj1 : 1 ≤ j) (hjM : j ≤ M) :
-    ‖ftChargeAt Φ Nc hN j c L pt‖ ≤ ftKfib Φ M hM c *
-      ‖Complex.exp ((-c + ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt)) * L) *
-        ftPhi (Φ.chart Nc M hN hM) (c, ftBetaE (Φ.chart Nc M hN hM) (c, 0, pt.2.2.2) (ftW S L 0 pt), pt.2.2.2)
-          (ftW S L 0 pt) pt.2.2.1‖ ^ j := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  set β := ftBetaE χ (c, 0, pt.2.2.2) (ftW S L 0 pt) with hβ
-  set x : MixedChartParameter S := (c, β, pt.2.2.2) with hxdef
-  have hamp := Φ.amplitude_positive
-  have hwL : ‖ftW S L L pt‖ ≤ Φ.amplitude / 2 :=
-    (ftW_norm_le h L L pt hL (by simp)).trans hpt
-  have hβs : ‖β‖ < 1 / 4 := ftBetaE_norm_lt Φ χ hx₀ (by
-    have := (ftW_norm_le h L 0 pt (by simp) (by simpa using hL)).trans hpt; linarith)
-  have hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    ftDomain_of_im hx₀ hIm (z := β) (by linarith)
-  obtain ⟨hsum, hle⟩ := ftFib_data Φ hN hM hx hIm (by simp [hxdef]; linarith) hj1 hjM
-  rw [ftChargeAt_eq h Φ hN hM hx₀ hIm hη hpt hv hL hjM, norm_mul, norm_pow]
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  have hj0 : j ≠ 0 := by omega
-  have e : (fun μ => ftTd Φ χ x 1 j μ * fastMonomial (ftW S L L pt) μ) =
-      fun μ => χ.fiber j μ x * fastMonomial (ftW S L L pt) μ := by
-    funext μ; simp [ftTd, hj0]
-  rw [e]
-  exact (ftT_tsum_norm_le hamp.le _ hsum (by linarith)).trans hle
-
 end OutputCharges
-
-
 
 /-! ### Library part ON: the sizes of the output coordinates in the fiber scale -/
 
@@ -12070,110 +10053,7 @@ private theorem ftGraph_tsum_le (χ : MixedFastChart S Nc M Φ.amplitude Φ.stat
 private theorem ftT_pow_le_of_le_one {a t : ℝ} (ha : 0 ≤ a) (hat : a ≤ t) (ht : t ≤ 1) (k : ℕ) : a ^ (k + 1) ≤ t :=
   (pow_le_pow_left₀ ha hat _).trans (pow_le_of_le_one (ha.trans hat) ht (Nat.succ_ne_zero k))
 
-/-- The size of the output coordinate when the fiber scale is small. -/
-private theorem ftTbound_le {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) (hβ : ‖x.2.1‖ < 1 / 2) {κ : ℂ} {t : ℝ} (ht1 : t ≤ 1) (hκt : ‖κ‖ * Φ.amplitude ≤ t) :
-    ftTbound Φ (Φ.chart Nc M hN hM) x κ ≤ Φ.stateRadius / 16 + M * t * ftKfib Φ M hM x.1 := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hfib : ∀ k, 1 ≤ k → k ≤ M → Summable (fun μ => ‖χ.fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ) :=
-    fun k hk1 hkM => (ftFib_data Φ hN hM hx hIm hβ hk1 hkM).1
-  unfold ftTbound
-  simp_rw [ftTau_eq Φ χ x κ]
-  rw [ftT_tsum_fiber_eq M (ftTd Φ χ x κ) (fun m hm => ftTd_summable Φ hN hM hx hfib κ hm),
-    Finset.sum_range_succ']
-  have h0 : (∑' μ, ‖ftTd Φ χ x κ 0 μ‖ * Φ.amplitude ^ additiveFastDegree μ) * Φ.amplitude ^ 0 ≤
-      Φ.stateRadius / 16 := by
-    simp only [ftTd, if_true, pow_zero, mul_one]
-    exact (ftGraph_tsum_le Φ χ hx hamp.le (by linarith)).2
-  have hk : ∀ k ∈ Finset.range M, (∑' μ, ‖ftTd Φ χ x κ (k + 1) μ‖ * Φ.amplitude ^ additiveFastDegree μ) *
-      Φ.amplitude ^ (k + 1) ≤ t * ftKfib Φ M hM x.1 := by
-    intro k hk
-    have hkM : k + 1 ≤ M := Nat.succ_le_of_lt (Finset.mem_range.mp hk)
-    obtain ⟨hs, hle⟩ := ftFib_data Φ hN hM hx hIm hβ (Nat.succ_pos k) hkM
-    have e : (fun μ => ‖ftTd Φ χ x κ (k + 1) μ‖ * Φ.amplitude ^ additiveFastDegree μ) =
-        fun μ => ‖κ‖ ^ (k + 1) * (‖χ.fiber (k + 1) μ x‖ * Φ.amplitude ^ additiveFastDegree μ) := by
-      funext μ; simp only [ftTd, Nat.succ_ne_zero, if_false, norm_mul, norm_pow]; ring
-    rw [e, tsum_mul_left]
-    have hK := ftKfib_nonneg Φ hM x.1
-    calc ‖κ‖ ^ (k + 1) * (∑' μ, ‖χ.fiber (k + 1) μ x‖ * Φ.amplitude ^ additiveFastDegree μ) *
-          Φ.amplitude ^ (k + 1) = (‖κ‖ * Φ.amplitude) ^ (k + 1) *
-          (∑' μ, ‖χ.fiber (k + 1) μ x‖ * Φ.amplitude ^ additiveFastDegree μ) := by rw [mul_pow]; ring
-      _ ≤ t * ftKfib Φ M hM x.1 :=
-          mul_le_mul (ftT_pow_le_of_le_one (by positivity) hκt ht1 k) hle (tsum_nonneg fun _ => by positivity)
-            ((by positivity : (0 : ℝ) ≤ ‖κ‖ * Φ.amplitude).trans hκt)
-  have hsum := Finset.sum_le_sum hk
-  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
-  linarith
-
-/-- The size of the output coordinate with substituted fibers when the fiber scale is small. -/
-private theorem ftTsubBound_le {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius))
-    (hIm : 2 ≤ |x.1.im|) {κ : ℂ} {t : ℝ} (ht1 : t ≤ 1) (hκt : ‖κ‖ * Φ.amplitude ≤ t) :
-    ftTsubBound Φ (Φ.chart Nc M hN hM) x κ ≤
-      Φ.stateRadius / 16 + M * t * (ftKfib Φ M hM x.1 * ftCg34 S * ftCg56 S) := by
-  set χ := Φ.chart Nc M hN hM with hχ
-  have hamp := Φ.amplitude_positive
-  have hρ0 : (0 : ℝ) ≤ 5 * Φ.amplitude / 8 := by positivity
-  unfold ftTsubBound
-  simp_rw [ftTauSub_eq Φ χ x κ]
-  rw [ftT_tsum_fiber_eq M (ftTdSub Φ χ x κ) (fun m hm => ftTdSub_summable Φ hN hM hx hIm κ hm),
-    Finset.sum_range_succ']
-  have h0 : (∑' μ, ‖ftTdSub Φ χ x κ 0 μ‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) *
-      (5 * Φ.amplitude / 8) ^ 0 ≤ Φ.stateRadius / 16 := by
-    simp only [ftTdSub, if_true, pow_zero, mul_one]
-    exact (ftGraph_tsum_le Φ χ hx hρ0 (by linarith)).2
-  have hK := ftKfib_nonneg Φ hM x.1
-  have hC34 := ftCg34_nonneg S
-  have hC56 := ftCg56_nonneg S
-  have hk : ∀ k ∈ Finset.range M, (∑' μ, ‖ftTdSub Φ χ x κ (k + 1) μ‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) *
-      (5 * Φ.amplitude / 8) ^ (k + 1) ≤ t * (ftKfib Φ M hM x.1 * ftCg34 S * ftCg56 S) := by
-    intro k hk
-    have hkM : k + 1 ≤ M := Nat.succ_le_of_lt (Finset.mem_range.mp hk)
-    have hb := ftFs_bound Φ hN hM hx hIm (Nat.succ_pos k) hkM
-    have hpt : ∀ μ, ‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ *
-        (5 * Φ.amplitude / 8) ^ additiveFastDegree μ ≤
-        ftKfib Φ M hM x.1 * ftCg34 S * (5 / 6 : ℝ) ^ additiveFastDegree μ := by
-      intro μ
-      calc ‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree μ
-          ≤ ftKfib Φ M hM x.1 * ftCg34 S * ((3 * Φ.amplitude / 4)⁻¹) ^ additiveFastDegree μ *
-            (5 * Φ.amplitude / 8) ^ additiveFastDegree μ := by gcongr; exact hb μ
-        _ = _ := by
-            have e : (5 * Φ.amplitude / 8) ^ additiveFastDegree μ = (5 / 6) ^ additiveFastDegree μ *
-                (3 * Φ.amplitude / 4) ^ additiveFastDegree μ := by rw [← mul_pow]; congr 1; ring
-            have hp : (3 * Φ.amplitude / 4) ^ additiveFastDegree μ ≠ 0 := pow_ne_zero _ (by positivity)
-            rw [e, inv_pow]
-            field_simp
-    have hgeo : Summable (fun μ : MixedFastIndex S => ftKfib Φ M hM x.1 * ftCg34 S * (5 / 6 : ℝ) ^ additiveFastDegree μ) :=
-      (ftT_summable_geom_deg (by norm_num) (by norm_num)).mul_left _
-    have hs : Summable (fun μ => ‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ *
-        (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) :=
-      Summable.of_nonneg_of_le (fun μ => by positivity) hpt hgeo
-    have hle : ∑' μ, ‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ *
-        (5 * Φ.amplitude / 8) ^ additiveFastDegree μ ≤ ftKfib Φ M hM x.1 * ftCg34 S * ftCg56 S := by
-      refine (Summable.tsum_le_tsum hpt hs hgeo).trans_eq ?_
-      rw [tsum_mul_left]; rfl
-    have e : (fun μ => ‖ftTdSub Φ χ x κ (k + 1) μ‖ * (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) =
-        fun μ => ‖κ‖ ^ (k + 1) * (‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ *
-          (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) := by
-      funext μ; simp only [ftTdSub, Nat.succ_ne_zero, if_false, norm_mul, norm_pow]; ring
-    rw [e, tsum_mul_left]
-    have hκ5 : ‖κ‖ * (5 * Φ.amplitude / 8) ≤ t := by
-      refine le_trans ?_ hκt
-      exact mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _)
-    calc ‖κ‖ ^ (k + 1) * (∑' μ, ‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ *
-          (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) * (5 * Φ.amplitude / 8) ^ (k + 1) =
-        (‖κ‖ * (5 * Φ.amplitude / 8)) ^ (k + 1) * (∑' μ, ‖mixedDetuningSubstitution S (χ.fiber (k + 1)) χ.beta x μ‖ *
-          (5 * Φ.amplitude / 8) ^ additiveFastDegree μ) := by rw [mul_pow]; ring
-      _ ≤ t * (ftKfib Φ M hM x.1 * ftCg34 S * ftCg56 S) :=
-          mul_le_mul (ftT_pow_le_of_le_one (by positivity) hκ5 ht1 k) hle (tsum_nonneg fun _ => by positivity)
-            ((by positivity : (0 : ℝ) ≤ ‖κ‖ * (5 * Φ.amplitude / 8)).trans hκ5)
-  have hsum := Finset.sum_le_sum hk
-  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
-  linarith
-
 end CoreSizes
-
-
 
 /-! ### Library part OO: the transition with explicit constants along a symmetric three-sided path -/
 
@@ -12226,8 +10106,6 @@ private theorem ftRHS_le {e0 e1 x1 Hb E Q C1 d1 Qb C2 G1 d2 G2 a H D Qm g : ℝ}
         gcongr
     _ = _ := by ring
 
-
-
 /-! ### Library part OP: the explicit core -/
 
 section CoreExplicit
@@ -12245,7 +10123,6 @@ private theorem ftLog_two_half : (1 / 2 : ℝ) ≤ Real.log 2 := by
 
 private theorem ftLog_ge_half {P : ℝ} (hP : 2 ≤ P) : (1 / 2 : ℝ) ≤ Real.log P :=
   ftLog_two_half.trans (Real.log_le_log (by norm_num) hP)
-
 
 /-- The real parts along a symmetric three-sided path. -/
 private theorem ftSym_path {L θ₁ : ℂ} (hθ0 : 0 ≤ θ₁.re) (hθ1 : θ₁.re ≤ L.re / 4) :
@@ -12297,652 +10174,7 @@ private theorem ftSym_mid_integral {f : ℝ} (hf : 0 < f) {L θ₁ : ℂ} (hθ0 
     _ = 2 * (‖L‖ * Real.exp (-(f * L.re / 2))) + 2 * (‖L‖ * Real.exp (-(f * θ₁.re))) := by ring
     _ ≤ 4 := by linarith
 
-set_option maxHeartbeats 4000000 in
-include h in
-/-- The transition with explicit constants along a symmetric three-sided path (`lem:mixed-fast-transition`,
-`08-mixed.tex:931–1006`): for a fixed depth `N` and slack `δ`, with the comparison order `M = 3⌈N⌉ + 3`, the endpoint is
-within `K e^{-(N - δ) Re W}` of the charge terms below `N`, `W = c L`, as soon as `|Im c|`, `Re L / log |L|` and
-`Re W / log |c|` are large, `log |L| ≤ Re W`, and the cutoff pays the depth: `N Re W ≤ N_c Re L / 8`. -/
-private theorem ftCore_sym (N δ : ℝ) (hN0 : 0 < N) (hδ : 0 < δ) :
-    ∃ K₀ K : ℝ, 6 ≤ K₀ ∧ 0 ≤ K ∧ ∀ (Nc : ℕ) (hN : 1 ≤ Nc) (c L θ₁ : ℂ) (pt : MixedCoefficientPoint S)
-      (ζ₀ ζ₁ ζ₂ : ℝ → ℂ),
-      ((c, 0, pt.2.2.2) : MixedChartParameter S) ∈ mixedFastChartDomain S Nc (3 * ⌈N⌉₊ + 3) (4 * Φ.parameterRadius) →
-      2 + 64 * ftCf S * ftKgeo S / Φ.stateRadius ≤ |c.im| → ‖pt.2.2.2 - complexify S.parameterCenter‖ < S.parameterRadius →
-      ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2 → ‖pt.2.2.1‖ ≤ Φ.stateRadius →
-      FtSegment S L c pt 0 θ₁ ζ₀ → FtSegment S L c pt θ₁ (L - θ₁) ζ₁ → FtSegment S L c pt (L - θ₁) L ζ₂ →
-      ζ₀ 0 = pt.2.2.1 → ζ₁ 0 = ζ₀ 1 → ζ₂ 0 = ζ₁ 1 →
-      0 ≤ θ₁.re → θ₁.re ≤ L.re / 4 → ‖θ₁‖ ≤ ‖L‖ → 0 ≤ (c * θ₁).re → 0 ≤ (c * (L - 2 * θ₁)).re →
-      ‖L‖ * Real.exp (-(S.fastLower * θ₁.re)) ≤ 1 →
-      (∫ τ in (0 : ℝ)..1, ‖θ₁‖ * (Real.exp (-(S.fastLower * ((L - θ₁) + (τ : ℂ) * θ₁).re)) +
-          Real.exp (-(S.fastLower * (L - ((L - θ₁) + (τ : ℂ) * θ₁)).re)))) ≤ 64 / S.fastLower →
-      K₀ * Real.log (2 + ‖L‖) ≤ L.re → K₀ * Real.log (2 + ‖c‖) ≤ (c * L).re →
-      Real.log (2 + ‖L‖) ≤ (c * L).re → N * (c * L).re ≤ Nc * L.re / 8 →
-      ‖ζ₂ 1 - ∑ j ∈ Finset.range ⌈N⌉₊, ftChargeAt Φ Nc hN j c L pt‖ ≤
-        K * Real.exp (-((N - δ) * (c * L).re)) := by
-  classical
-  set n₀ := ⌈N⌉₊ with hn₀
-  set M := 3 * n₀ + 3 with hMdef
-  have hM : 1 ≤ M := by omega
-  have hn₀1 : 1 ≤ n₀ := Nat.ceil_pos.mpr hN0
-  have hNn₀ : N ≤ n₀ := Nat.le_ceil N
-  have hn₀M : n₀ ≤ M + 1 := by omega
-  have hMN : (N + 2) ≤ ((M + 1 : ℕ) : ℝ) / 2 := by
-    have : ((M + 1 : ℕ) : ℝ) = 3 * n₀ + 4 := by rw [hMdef]; push_cast; ring
-    rw [this]; linarith
-  -- the constants
-  have hamp := Φ.amplitude_positive
-  have hsr := Φ.state_positive
-  have hsR := S.stateRadius_positive
-  have hρp := S.profileRadius_positive
-  have hB := S.field.bound_positive
-  have hf := S.fastLower_positive
-  have hω := fastOmega_pos S
-  set sr := Φ.stateRadius with hsrdef
-  set Kf0 := (Φ.meromorphic_bounds M hM).choose with hKf0def
-  set pK := (Φ.meromorphic_bounds M hM).choose_spec.choose with hpKdef
-  have hKf0 : 0 < Kf0 := (Φ.meromorphic_bounds M hM).choose_spec.choose_spec.1
-  have hKfib : ∀ c : ℂ, ftKfib Φ M hM c = Kf0 * (2 + ‖c‖) ^ pK := by
-    intro c; show Kf0 * (1 + ‖c‖ + 1) ^ pK = _; ring_nf
-  set C3456 := ftCg34 S * ftCg56 S with hC3456
-  have hC3456_0 : 0 ≤ C3456 := mul_nonneg (ftCg34_nonneg S) (ftCg56_nonneg S)
-  set Ct := 1 + 32 * M * (1 + Kf0 * (1 + C3456)) / sr with hCt
-  have hCt1 : 1 ≤ Ct := by
-    have : 0 ≤ 32 * M * (1 + Kf0 * (1 + C3456)) / sr := by positivity
-    linarith
-  set Cq := 3 * sr * Ct with hCq
-  have hCq0 : 0 ≤ Cq := by positivity
-  set Kin := ftKin S sr with hKin
-  have hKin0 : 0 ≤ Kin := ftKin_nonneg S hsr
-  set G := 4 * S.field.bound * (Φ.amplitude / 2) / (S.profileRadius * S.stateRadius) with hG
-  have hG0 : 0 ≤ G := by positivity
-  set g := Real.exp (G * (4 + 64 / S.fastLower)) with hg
-  set CH := ftCP S sr * ftCg38 S + 1 with hCH
-  have hCP0 : 0 ≤ ftCP S sr := by unfold ftCP; have := ftCf_nonneg S; have := ftCg34_nonneg S; positivity
-  have hCg38 : 0 ≤ ftCg38 S := tsum_nonneg fun _ => by positivity
-  have hCg89 : 0 ≤ ftCg89 S := tsum_nonneg fun _ => by positivity
-  have hCgeo : 0 ≤ ftCgeo S := tsum_nonneg fun _ => by positivity
-  have hCH0 : 0 ≤ CH := by positivity
-  set CQ := (24 * ftLamBound S + 74) * sr + S.field.bound with hCQ
-  have hlamB := ftLamBound_nonneg S
-  have hCQ0 : 0 ≤ CQ := by positivity
-  set CA := ((8 / 7 * (12 * Kin + 2 * CH * ftCg89 S) + 2 * CQ * ftCgeo S) * g + 2 * CQ * ftCgeo S) * g with hCA
-  have hCA0 : 0 ≤ CA := by positivity
-  set CU := 2 * sr + 1 with hCU
-  have hCU1 : 1 ≤ CU := by linarith
-  set Q : ℕ := pK * (M + 1) + 1 with hQ
-  have hQ1 : 1 ≤ Q := by omega
-  have hpKQ : pK ≤ Q := by
-    have : pK ≤ pK * (M + 1) := Nat.le_mul_of_pos_right _ (by omega)
-    omega
-  set K := CA * (1 + Cq ^ (M + 1)) + (M + 1) * Kf0 * CU ^ M with hK
-  have hK0 : 0 ≤ K := by positivity
-  set A1 := 64 * ftCf S * ftKgeo S / sr with hA1
-  have hA1nn : 0 ≤ A1 := by have := ftCf_nonneg S; have := ftKgeo_nonneg S; positivity
-  have hlog1 : 0 ≤ Real.log (128 * Kin / sr + 1) := Real.log_nonneg (by
-    have : 0 ≤ 128 * Kin / sr := by positivity
-    linarith)
-  have hlog2 : 0 ≤ Real.log (Cq + 1) := Real.log_nonneg (by linarith)
-  set K₀ := 6 + A1 + 8 / (fastOmega S : ℝ) + 2 / S.fastLower + 16 * Real.log (128 * Kin / sr + 1) + 4 * pK +
-    8 * Real.log (Cq + 1) + (Q : ℝ) / δ with hK₀
-  have hω8 : 0 ≤ 8 / (fastOmega S : ℝ) := by positivity
-  have hf2 : 0 ≤ 2 / S.fastLower := by positivity
-  have hpK0 : (0 : ℝ) ≤ 4 * pK := by positivity
-  have hQδ : 0 ≤ (Q : ℝ) / δ := by positivity
-  refine ⟨K₀, K, by linarith, hK0, ?_⟩
-  intro Nc hN c L θ₁ pt ζ₀ ζ₁ ζ₂ hx₀ hIm hη hpt hv hs₀ hs₁ hs₂ hz hj₁ hj₂ hθ0 hθ1 hθn hm₀ hm₁ hI₁' hI₂'
-    hLlog hWc hWL hdepth
-  set χ := Φ.chart Nc M hN hM with hχ
-  set x₀ : MixedChartParameter S := (c, 0, pt.2.2.2) with hx₀def
-  set β := ftBetaE χ x₀ (ftW S L 0 pt) with hβdef
-  set x : MixedChartParameter S := (c, β, pt.2.2.2) with hxdef
-  set Pc : ℝ := 2 + ‖c‖ with hPc
-  set PL : ℝ := 2 + ‖L‖ with hPL
-  have hPc2 : 2 ≤ Pc := by have := norm_nonneg c; linarith
-  have hPL2 : 2 ≤ PL := by have := norm_nonneg L; linarith
-  have hPc0 : 0 < Pc := by linarith
-  have hPL0 : 0 < PL := by linarith
-  have hlPc : 1 / 2 ≤ Real.log Pc := ftLog_ge_half hPc2
-  have hlPL : 1 / 2 ≤ Real.log PL := ftLog_ge_half hPL2
-  have hK₀6 : 6 ≤ K₀ := by linarith
-  have hK₀0 : 0 ≤ K₀ := by linarith
-  have hReL : K₀ / 2 ≤ L.re := by
-    have := mul_le_mul_of_nonneg_left hlPL hK₀0; linarith
-  have hReW : K₀ / 2 ≤ (c * L).re := by
-    have := mul_le_mul_of_nonneg_left hlPc hK₀0; linarith
-  have hL0 : 0 ≤ L.re := by linarith
-  have hW0 : 0 ≤ (c * L).re := by linarith
-  have hIm2 : 2 ≤ |c.im| := by linarith [hA1nn]
-  have hK₀A1 : A1 ≤ K₀ := by linarith
-  have hK₀ω : 8 / (fastOmega S : ℝ) ≤ K₀ := by linarith
-  have hK₀f : 2 / S.fastLower ≤ K₀ := by linarith
-  have hK₀l1 : 16 * Real.log (128 * Kin / sr + 1) ≤ K₀ := by linarith
-  have hK₀p : 4 * (pK : ℝ) ≤ K₀ := by linarith
-  have hK₀q : 8 * Real.log (Cq + 1) ≤ K₀ := by linarith
-  have hK₀Q : (Q : ℝ) / δ ≤ K₀ := by linarith
-  have hlogPL0 : 0 ≤ Real.log PL := by linarith
-  have hlogPc0 : 0 ≤ Real.log Pc := by linarith
-  -- powers of the logarithmic sizes
-  have hPL_L4 : PL ≤ Real.exp (L.re / 4) := by
-    have h4 := mul_le_mul_of_nonneg_right (show (4 : ℝ) ≤ K₀ by linarith) hlogPL0
-    have := ftPow_le_exp hPL0 1 (R := L.re / 4) (by push_cast; linarith)
-    simpa using this
-  have hPL_ω : PL ^ 8 ≤ Real.exp ((fastOmega S : ℝ) * L.re) := by
-    refine ftPow_le_exp hPL0 8 ?_
-    have h8 : 8 ≤ K₀ * (fastOmega S : ℝ) := by rwa [div_le_iff₀ hω] at hK₀ω
-    have h1 := mul_le_mul_of_nonneg_right h8 hlogPL0
-    have h2 := mul_le_mul_of_nonneg_left hLlog hω.le
-    push_cast
-    calc (8 : ℝ) * Real.log PL ≤ K₀ * (fastOmega S : ℝ) * Real.log PL := h1
-      _ = (fastOmega S : ℝ) * (K₀ * Real.log PL) := by ring
-      _ ≤ _ := h2
-  have hPL_f : PL ≤ Real.exp (S.fastLower * L.re / 2) := by
-    have h2 : 2 ≤ K₀ * S.fastLower := by rwa [div_le_iff₀ hf] at hK₀f
-    have h1 := mul_le_mul_of_nonneg_right h2 hlogPL0
-    have h3 := mul_le_mul_of_nonneg_left hLlog hf.le
-    have := ftPow_le_exp hPL0 1 (R := S.fastLower * L.re / 2) (by
-      push_cast
-      calc (1 : ℝ) * Real.log PL = 2 * Real.log PL / 2 := by ring
-        _ ≤ K₀ * S.fastLower * Real.log PL / 2 := by linarith
-        _ = S.fastLower * (K₀ * Real.log PL) / 2 := by ring
-        _ ≤ _ := by linarith)
-    simpa using this
-  have hPL_W : PL ≤ Real.exp ((c * L).re) := by
-    have := ftPow_le_exp hPL0 1 (R := (c * L).re) (by push_cast; linarith)
-    simpa using this
-  have hPc_p : Pc ^ pK ≤ Real.exp ((c * L).re / 4) := by
-    refine ftPow_le_exp hPc0 pK ?_
-    have := mul_le_mul_of_nonneg_right hK₀p hlogPc0
-    linarith
-  have hPc_Q : Pc ^ Q ≤ Real.exp (δ * (c * L).re) := by
-    refine ftPow_le_exp hPc0 Q ?_
-    have hQ' : (Q : ℝ) ≤ δ * K₀ := by rw [div_le_iff₀ hδ] at hK₀Q; linarith
-    have h1 := mul_le_mul_of_nonneg_right hQ' hlogPc0
-    have h2 := mul_le_mul_of_nonneg_left hWc hδ.le
-    calc (Q : ℝ) * Real.log Pc ≤ δ * K₀ * Real.log Pc := h1
-      _ = δ * (K₀ * Real.log Pc) := by ring
-      _ ≤ _ := h2
-  have hCq_W : Cq ≤ Real.exp ((c * L).re / 4) := by
-    have h1 : Cq + 1 ≤ Real.exp ((c * L).re / 4) := by
-      rw [← Real.exp_log (by linarith : (0 : ℝ) < Cq + 1)]
-      exact Real.exp_le_exp.2 (by linarith)
-    linarith
-  have hKin_L : 128 * Kin ≤ sr * Real.exp (L.re / 8) := by
-    have h1 : 128 * Kin / sr + 1 ≤ Real.exp (L.re / 8) := by
-      rw [← Real.exp_log (by positivity : (0 : ℝ) < 128 * Kin / sr + 1)]
-      exact Real.exp_le_exp.2 (by linarith)
-    have h2 : 128 * Kin / sr ≤ Real.exp (L.re / 8) := by linarith
-    rw [div_le_iff₀ hsr] at h2
-    linarith
-  -- the balanced detuning on the path
-  have hw0 : ‖ftW S L 0 pt‖ ≤ Φ.amplitude / 2 :=
-    (ftW_norm_le h L 0 pt (by simp) (by simpa using hL0)).trans hpt
-  have hβs : ‖β‖ ≤ 1 / 4 * Real.exp (-((fastOmega S : ℝ) * L.re)) :=
-    ftBeta_path_small h Φ hN hM hx₀ (θ := 0) (by simp) (by simpa using hL0) hpt
-  have hβ4 : ‖β‖ < 1 / 4 := ftBetaE_norm_lt Φ χ hx₀ (by linarith)
-  have hLexp : ‖L‖ * Real.exp (-((fastOmega S : ℝ) * L.re)) ≤ 1 / 128 := by
-    have e1 : PL ^ 8 * Real.exp (-((fastOmega S : ℝ) * L.re)) ≤ 1 := by
-      rw [Real.exp_neg, ← div_eq_mul_inv, div_le_one (Real.exp_pos _)]; exact hPL_ω
-    have e2 : 128 * PL ≤ PL ^ 8 := by
-      have h7 : (2 : ℝ) ^ 7 ≤ PL ^ 7 := pow_le_pow_left₀ (by norm_num) hPL2 7
-      calc 128 * PL = 2 ^ 7 * PL := by norm_num
-        _ ≤ PL ^ 7 * PL := mul_le_mul_of_nonneg_right h7 hPL0.le
-        _ = PL ^ 8 := by ring
-    have hE := Real.exp_pos (-((fastOmega S : ℝ) * L.re))
-    have hLPL : ‖L‖ ≤ PL := by linarith
-    have h3 : ‖L‖ * Real.exp (-((fastOmega S : ℝ) * L.re)) ≤ PL * Real.exp (-((fastOmega S : ℝ) * L.re)) :=
-      mul_le_mul_of_nonneg_right hLPL hE.le
-    have h4 : 128 * (PL * Real.exp (-((fastOmega S : ℝ) * L.re))) ≤ PL ^ 8 * Real.exp (-((fastOmega S : ℝ) * L.re)) := by
-      rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right e2 hE.le
-    linarith
-  have hbL : ‖β‖ * ‖L‖ ≤ 1 / 512 := by
-    have := mul_le_mul_of_nonneg_right hβs (norm_nonneg L)
-    have e : 1 / 4 * Real.exp (-((fastOmega S : ℝ) * L.re)) * ‖L‖ =
-        1 / 4 * (‖L‖ * Real.exp (-((fastOmega S : ℝ) * L.re))) := by ring
-    rw [e] at this
-    linarith
-  have hθL : ‖θ₁‖ ≤ ‖L‖ := hθn
-  have hd1 : ‖(L - θ₁ - θ₁) / 2‖ ≤ 2 * ‖L‖ := by
-    rw [norm_div, Complex.norm_ofNat]
-    have := norm_sub_le (L - θ₁) θ₁
-    have := norm_sub_le L θ₁
-    linarith
-  have hd2 : ‖L - (L - θ₁)‖ = ‖θ₁‖ := by rw [sub_sub_cancel]
-  have hbβ := norm_nonneg β
-  have hbθ : ‖β‖ * ‖θ₁‖ ≤ ‖β‖ * ‖L‖ := mul_le_mul_of_nonneg_left hθL hbβ
-  have hbd1 : ‖β‖ * ‖(L - θ₁ - θ₁) / 2‖ ≤ ‖β‖ * (2 * ‖L‖) := mul_le_mul_of_nonneg_left hd1 hbβ
-  have hE1 : Real.exp (‖β‖ * ‖θ₁‖) ≤ 65 / 64 :=
-    ftExp_small_le (by positivity) (by linarith)
-  have hE2 : Real.exp (‖β‖ * ‖(L - θ₁ - θ₁) / 2‖) ≤ 65 / 64 :=
-    ftExp_small_le (by positivity) (by linarith)
-  have hE3 : Real.exp (‖β‖ * (‖(L - θ₁ - θ₁) / 2‖ + ‖L - (L - θ₁)‖)) ≤ 65 / 64 :=
-    ftExp_small_le (by positivity) (by rw [hd2, mul_add]; linarith)
-  -- the chart point
-  have hx : x ∈ mixedFastChartDomain S Nc M (4 * Φ.parameterRadius) :=
-    ftDomain_of_im hx₀ hIm2 (z := β) (by linarith)
-  have hβ2 : ‖x.2.1‖ < 1 / 2 := by show ‖β‖ < 1 / 2; linarith
-  have hβe : ∀ θ, ftBetaE χ x (ftW S L θ pt) = x.2.1 := by
-    intro θ
-    have e : ftBetaE χ x (ftW S L θ pt) = ftBetaE χ x₀ (ftW S L θ pt) := by
-      unfold ftBetaE
-      congr 1; funext μ
-      rw [(χ.scalar_independent μ c β 0 pt.2.2.2 0 hx hx₀ (by simpa using (by positivity : (0 : ℝ) < 4 * sr))).2.2]
-    rw [e, ftBetaE_path_const Φ χ x₀ L θ 0 pt]
-  have hfib : ∀ k, 1 ≤ k → k ≤ M → Summable (fun μ => ‖χ.fiber k μ x‖ * Φ.amplitude ^ additiveFastDegree μ) :=
-    fun k hk1 hkM => (ftFib_data Φ hN hM hx hIm2 hβ2 hk1 hkM).1
-  -- the input constant
-  set Cf : ℝ := 2 / |c.im| * ftCf S with hCfdef
-  have hCf0 : 0 ≤ Cf := by have := ftCf_nonneg S; positivity
-  have hfb : ∀ μ, ‖χ.inputConstant μ x‖ ≤ Cf * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree μ := by
-    intro μ
-    have := ftInputConstant_bound h Φ hN hM hx hη (by show 0 < |c.im|; linarith)
-      (by show 2 * ‖β‖ ≤ |c.im|; linarith) μ
-    calc _ ≤ _ := this
-      _ = _ := by simp only [hCfdef, ftCf]; ring
-  have hCfK : Cf * ftKgeo S ≤ sr / 32 := by
-    have hA1' : 64 * ftCf S * ftKgeo S ≤ sr * |c.im| := by
-      have : A1 ≤ |c.im| := by linarith
-      rw [hA1, div_le_iff₀ hsr] at this; linarith
-    have e : Cf * ftKgeo S = 2 * ftCf S * ftKgeo S / |c.im| := by simp only [hCfdef]; ring
-    rw [e, div_le_iff₀ (by linarith)]
-    linarith
-  have hfsum : Summable (fun μ => ‖χ.inputConstant μ x‖ * Φ.amplitude ^ additiveFastDegree μ) := by
-    refine Summable.of_nonneg_of_le (fun μ => by positivity) (fun μ => ?_)
-      ((ftT_summable_geom_deg (n := S.left.count + S.right.count) (by norm_num : (0 : ℝ) ≤ 1 / 2)
-        (by norm_num)).mul_left Cf)
-    calc ‖χ.inputConstant μ x‖ * Φ.amplitude ^ additiveFastDegree μ ≤
-        Cf * ((2 * Φ.amplitude)⁻¹) ^ additiveFastDegree μ * Φ.amplitude ^ additiveFastDegree μ := by
-          gcongr; exact hfb μ
-      _ = _ := ftT_geom_half _ hamp Cf μ
-  have hv4 : ‖pt.2.2.1‖ < 4 * sr := by linarith
-  set u₀ := ftPhi χ x (ftW S L 0 pt) pt.2.2.1 with hu₀def
-  have hu₀ : ‖u₀‖ ≤ 37 / 32 * sr := by
-    have h1 := ftPhi_near χ hamp hsr hx hfsum (w := ftW S L 0 pt) (by linarith) hv4
-    have h2 := ftF_norm_le χ hamp hCf0 hfb (w := ftW S L 0 pt) hw0
-    have e : u₀ = (u₀ - ftF χ x (ftW S L 0 pt) - pt.2.2.1) + ftF χ x (ftW S L 0 pt) + pt.2.2.1 := by ring
-    have h3 : ‖(u₀ - ftF χ x (ftW S L 0 pt) - pt.2.2.1) + ftF χ x (ftW S L 0 pt) + pt.2.2.1‖ ≤
-        ‖u₀ - ftF χ x (ftW S L 0 pt) - pt.2.2.1‖ + ‖ftF χ x (ftW S L 0 pt)‖ + ‖pt.2.2.1‖ := norm_add₃_le
-    rw [← e] at h3
-    linarith
-  -- the fiber scale
-  set Kfib := ftKfib Φ M hM c with hKfibdef
-  have hKfib0 : 0 ≤ Kfib := ftKfib_nonneg Φ hM c
-  have hM0 : (0 : ℝ) < M := by exact_mod_cast hM
-  set X := 1 + Kfib * (1 + C3456) with hX
-  have hX1 : 1 ≤ X := by have : 0 ≤ Kfib * (1 + C3456) := by positivity
-                         linarith
-  have hden : 0 < 32 * (M : ℝ) * X := by positivity
-  set t := min 1 (sr / (32 * M * X)) with htdef
-  have ht0 : 0 < t := lt_min one_pos (div_pos hsr hden)
-  have ht1 : t ≤ 1 := min_le_left _ _
-  have htle : t * (32 * M * X) ≤ sr := (le_div_iff₀ hden).1 (min_le_right _ _)
-  set κ : ℂ := ((t / Φ.amplitude : ℝ) : ℂ) with hκdef
-  have hκn : ‖κ‖ = t / Φ.amplitude := by
-    rw [hκdef, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (div_pos ht0 hamp)]
-  have hκa : ‖κ‖ * Φ.amplitude = t := by rw [hκn]; field_simp
-  have hκ0 : κ ≠ 0 := Complex.ofReal_ne_zero.mpr (div_pos ht0 hamp).ne'
-  have hXe : X = 1 + Kfib + Kfib * C3456 := by rw [hX]; ring
-  have hKX : Kfib ≤ X := by have : 0 ≤ Kfib * C3456 := mul_nonneg hKfib0 hC3456_0
-                            linarith
-  have hKCX : Kfib * C3456 ≤ X := by linarith
-  have hMtK : (M : ℝ) * t * Kfib ≤ sr / 32 := by
-    calc (M : ℝ) * t * Kfib ≤ M * t * X := mul_le_mul_of_nonneg_left hKX (by positivity)
-      _ = t * (32 * M * X) / 32 := by ring
-      _ ≤ sr / 32 := by linarith
-  have hMtKC : (M : ℝ) * t * (Kfib * C3456) ≤ sr / 32 := by
-    calc (M : ℝ) * t * (Kfib * C3456) ≤ M * t * X := mul_le_mul_of_nonneg_left hKCX (by positivity)
-      _ = t * (32 * M * X) / 32 := by ring
-      _ ≤ sr / 32 := by linarith
-  have hTb : ftTbound Φ χ x κ ≤ sr / 16 + M * t * Kfib := ftTbound_le Φ hN hM hx hIm2 hβ2 ht1 hκa.le
-  have hT : ftTbound Φ χ x κ < S.stateRadius / 2 := by have := Φ.state_inside; linarith
-  have hTs : ftTsubBound Φ χ x κ < 2 * Φ.stateRadius := by
-    have : ftTsubBound Φ χ x κ ≤ sr / 16 + M * t * (Kfib * ftCg34 S * ftCg56 S) :=
-      ftTsubBound_le Φ hN hM hx hIm2 ht1 hκa.le
-    have e : Kfib * ftCg34 S * ftCg56 S = Kfib * C3456 := by rw [hC3456]; ring
-    rw [e] at this
-    linarith
-  have hTb0 : 0 ≤ ftTbound Φ χ x κ := tsum_nonneg fun _ => by positivity
-  have hinvt : 1 ≤ t * (Ct * Pc ^ pK) := by
-    have hPp : 1 ≤ Pc ^ pK := one_le_pow₀ (by linarith)
-    have hCP : 0 ≤ Ct * Pc ^ pK := by positivity
-    rw [htdef, min_mul_of_nonneg _ _ hCP]
-    refine le_min (by rw [one_mul]; exact one_le_mul_of_one_le_of_one_le hCt1 hPp) ?_
-    rw [div_mul_eq_mul_div, le_div_iff₀ hden, one_mul]
-    have hXle : X ≤ (1 + Kf0 * (1 + C3456)) * Pc ^ pK := by
-      have hK' : Kfib = Kf0 * Pc ^ pK := hKfib c
-      rw [hXe, hK']; linarith [hPp]
-    have e : sr * (Ct * Pc ^ pK) = sr * Pc ^ pK + 32 * M * ((1 + Kf0 * (1 + C3456)) * Pc ^ pK) := by
-      rw [hCt]; field_simp
-    rw [e]
-    have h1 := mul_le_mul_of_nonneg_left hXle (by positivity : (0 : ℝ) ≤ 32 * M)
-    have h2 : 0 ≤ sr * Pc ^ pK := by positivity
-    linarith
-  -- the path
-  set Lr : ℝ := 3 * L.re / 8 with hLrdef
-  have hLr : 0 ≤ Lr := by positivity
-  set E₁ := Real.exp (-((Nc : ℝ) * Lr)) with hE₁def
-  have hNc1 : (1 : ℝ) ≤ Nc := by exact_mod_cast hN
-  obtain ⟨hp₀, hp₁, hp₁a, hp₁b, hp₂⟩ := ftSym_path (L := L) hθ0 hθ1
-  have hm₁' : 0 ≤ (x.1 * (L - θ₁ - θ₁)).re := by
-    have e : L - θ₁ - θ₁ = L - 2 * θ₁ := by ring
-    rw [e]; exact hm₁
-  have hm₂' : 0 ≤ (x.1 * (L - (L - θ₁))).re := by rw [sub_sub_cancel]; exact hm₀
-  -- the errors of the first half
-  have hE₁L : E₁ ≤ Real.exp (-(3 * L.re / 8)) := by
-    rw [hE₁def]; refine Real.exp_le_exp.2 ?_
-    have := mul_le_mul_of_nonneg_right hNc1 hLr
-    linarith
-  have hPLE : PL * E₁ ≤ Real.exp (-(L.re / 8)) := by
-    calc PL * E₁ ≤ Real.exp (L.re / 4) * Real.exp (-(3 * L.re / 8)) :=
-          mul_le_mul hPL_L4 hE₁L (Real.exp_pos _).le (Real.exp_pos _).le
-      _ = _ := by rw [← Real.exp_add]; congr 1; ring
-  have hE₁0 : 0 ≤ E₁ := (Real.exp_pos _).le
-  set err₀ := ‖θ₁‖ * Kin * E₁ * Real.exp (‖β‖ * ‖θ₁‖) with herr₀def
-  set err₁ := ‖(L - θ₁ - θ₁) / 2‖ * Kin * E₁ * Real.exp (‖β‖ * ‖(L - θ₁ - θ₁) / 2‖) with herr₁def
-  have hLPL : ‖L‖ ≤ PL := by linarith
-  have herr₀ : err₀ ≤ 4 * Kin * PL * E₁ := by
-    have h1 : ‖θ₁‖ * Kin * E₁ ≤ PL * Kin * E₁ := by gcongr; linarith
-    calc err₀ ≤ PL * Kin * E₁ * (65 / 64) := by
-          rw [herr₀def]; exact mul_le_mul h1 hE1 (Real.exp_pos _).le (by positivity)
-      _ ≤ _ := by linarith [mul_nonneg (mul_nonneg hPL0.le hKin0) hE₁0]
-  have herr₁ : err₁ ≤ 4 * Kin * PL * E₁ := by
-    have h1 : ‖(L - θ₁ - θ₁) / 2‖ * Kin * E₁ ≤ 2 * PL * Kin * E₁ := by gcongr; linarith
-    calc err₁ ≤ 2 * PL * Kin * E₁ * (65 / 64) := by
-          rw [herr₁def]; exact mul_le_mul h1 hE2 (Real.exp_pos _).le (by positivity)
-      _ ≤ _ := by linarith [mul_nonneg (mul_nonneg hPL0.le hKin0) hE₁0]
-  have hsmall : 4 * Kin * PL * E₁ ≤ sr / 32 := by
-    have h1 : 4 * Kin * (PL * E₁) ≤ 4 * Kin * Real.exp (-(L.re / 8)) := by gcongr
-    have h2 : 128 * Kin * Real.exp (-(L.re / 8)) ≤ sr := by
-      have := mul_le_mul_of_nonneg_right hKin_L (Real.exp_pos (-(L.re / 8))).le
-      rwa [mul_assoc sr, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at this
-    linarith
-  have herr₀0 : 0 ≤ err₀ := by positivity
-  have herr₁0 : 0 ≤ err₁ := by positivity
-  have hsm₀ : 8 / 7 * (Real.exp (‖x.2.1‖ * ‖θ₁‖) * ‖ftPhi χ x (ftW S L 0 pt) (ζ₀ 0)‖ + err₀ +
-      Cf * ftKgeo S) < 2 * Φ.stateRadius := by
-    rw [hz]
-    have : Real.exp (‖β‖ * ‖θ₁‖) * ‖u₀‖ ≤ 65 / 64 * (37 / 32 * sr) :=
-      mul_le_mul hE1 hu₀ (norm_nonneg _) (by norm_num)
-    show 8 / 7 * (Real.exp (‖β‖ * ‖θ₁‖) * ‖u₀‖ + err₀ + Cf * ftKgeo S) < 2 * sr
-    linarith
-  have hsm₁ : 8 / 7 * (Real.exp (‖x.2.1‖ * ‖(L - θ₁ - θ₁) / 2‖) * (Real.exp (‖x.2.1‖ * ‖θ₁‖) *
-      ‖ftPhi χ x (ftW S L 0 pt) (ζ₀ 0)‖ + err₀) + err₁ + Cf * ftKgeo S) < 2 * Φ.stateRadius := by
-    rw [hz]
-    have h1 : Real.exp (‖β‖ * ‖θ₁‖) * ‖u₀‖ + err₀ ≤ 65 / 64 * (37 / 32 * sr) + sr / 32 := by
-      have : Real.exp (‖β‖ * ‖θ₁‖) * ‖u₀‖ ≤ 65 / 64 * (37 / 32 * sr) :=
-        mul_le_mul hE1 hu₀ (norm_nonneg _) (by norm_num)
-      linarith
-    have h2 : Real.exp (‖β‖ * ‖(L - θ₁ - θ₁) / 2‖) * (Real.exp (‖β‖ * ‖θ₁‖) * ‖u₀‖ + err₀) ≤
-        65 / 64 * (65 / 64 * (37 / 32 * sr) + sr / 32) :=
-      mul_le_mul hE2 h1 (by positivity) (by norm_num)
-    show 8 / 7 * (Real.exp (‖β‖ * ‖(L - θ₁ - θ₁) / 2‖) * (Real.exp (‖β‖ * ‖θ₁‖) * ‖u₀‖ + err₀) + err₁ +
-      Cf * ftKgeo S) < 2 * sr
-    linarith
-  -- the fiber variable at the midpoint
-  set qb := 2 * (‖Complex.exp ((-x.1 + x.2.1) * (θ₁ + (L - θ₁ - θ₁) / 2)) * ftPhi χ x (ftW S L 0 pt) (ζ₀ 0) / κ‖ *
-      Real.exp (‖x.2.1‖ * (‖(L - θ₁ - θ₁) / 2‖ + ‖L - (L - θ₁)‖))) / Φ.amplitude with hqbdef
-  have hqb0 : 0 ≤ qb := by positivity
-  have hβLre : (β * L).re ≤ ‖β‖ * ‖L‖ := (Complex.re_le_norm _).trans (norm_mul _ _).le
-  have hqb_le : qb ≤ Cq * Pc ^ pK * Real.exp (-((c * L).re / 2)) := by
-    have hmid : θ₁ + (L - θ₁ - θ₁) / 2 = L / 2 := by ring
-    have hexp : ‖Complex.exp ((-c + β) * (L / 2))‖ ≤ Real.exp (-((c * L).re / 2)) * (65 / 64) := by
-      rw [Complex.norm_exp]
-      have e : ((-c + β) * (L / 2)).re = -((c * L).re / 2) + (β * L).re / 2 := by
-        rw [show (-c + β) * (L / 2) = -(c * L) / 2 + (β * L) / 2 by ring, Complex.add_re, Complex.div_ofNat_re,
-          Complex.div_ofNat_re, Complex.neg_re]; ring
-      rw [e, Real.exp_add]
-      refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
-      exact (Real.exp_le_exp.2 (by linarith)).trans (ftExp_small_le (y := ‖β‖ * ‖L‖ / 2) (by positivity) (by linarith))
-    have hY : ‖Complex.exp ((-c + β) * (L / 2))‖ * ‖u₀‖ *
-        Real.exp (‖β‖ * (‖(L - θ₁ - θ₁) / 2‖ + ‖L - (L - θ₁)‖)) ≤
-        Real.exp (-((c * L).re / 2)) * (65 / 64) * (37 / 32 * sr) * (65 / 64) := by
-      have := mul_le_mul hexp hu₀ (norm_nonneg _) (by positivity)
-      exact mul_le_mul this hE3 (Real.exp_pos _).le (by positivity)
-    have e : qb = 2 * (‖Complex.exp ((-c + β) * (L / 2))‖ * ‖u₀‖ *
-        Real.exp (‖β‖ * (‖(L - θ₁ - θ₁) / 2‖ + ‖L - (L - θ₁)‖))) / t := by
-      rw [hqbdef]
-      change 2 * (‖Complex.exp ((-c + β) * (θ₁ + (L - θ₁ - θ₁) / 2)) * ftPhi χ x (ftW S L 0 pt) (ζ₀ 0) / κ‖ *
-        Real.exp (‖β‖ * (‖(L - θ₁ - θ₁) / 2‖ + ‖L - (L - θ₁)‖))) / Φ.amplitude = _
-      rw [hz, hmid, ← hu₀def, norm_div, norm_mul, ← hκa]
-      field_simp
-    rw [e, div_le_iff₀ ht0]
-    have hW2 := Real.exp_pos (-((c * L).re / 2))
-    have hPp : 0 ≤ Pc ^ pK := by positivity
-    have h1 : 2 * (‖Complex.exp ((-c + β) * (L / 2))‖ * ‖u₀‖ *
-        Real.exp (‖β‖ * (‖(L - θ₁ - θ₁) / 2‖ + ‖L - (L - θ₁)‖))) ≤ 3 * sr * Real.exp (-((c * L).re / 2)) := by
-      have : 0 ≤ sr * Real.exp (-((c * L).re / 2)) := by positivity
-      linarith
-    calc _ ≤ 3 * sr * Real.exp (-((c * L).re / 2)) := h1
-      _ ≤ 3 * sr * Real.exp (-((c * L).re / 2)) * (t * (Ct * Pc ^ pK)) := by
-          have : 0 ≤ 3 * sr * Real.exp (-((c * L).re / 2)) := by positivity
-          exact le_mul_of_one_le_right this hinvt
-      _ = Cq * Pc ^ pK * Real.exp (-((c * L).re / 2)) * t := by rw [hCq]; ring
-  have hqb1 : qb ≤ 1 := by
-    refine hqb_le.trans ?_
-    have h1 : Cq * Pc ^ pK ≤ Real.exp ((c * L).re / 4) * Real.exp ((c * L).re / 4) :=
-      mul_le_mul hCq_W hPc_p (by positivity) (Real.exp_pos _).le
-    calc Cq * Pc ^ pK * Real.exp (-((c * L).re / 2)) ≤
-        Real.exp ((c * L).re / 4) * Real.exp ((c * L).re / 4) * Real.exp (-((c * L).re / 2)) :=
-          mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
-      _ = 1 := by rw [← Real.exp_add, ← Real.exp_add]; norm_num; ring
-  -- the integrated layer sizes
-  have hLf : ‖L‖ * Real.exp (-(S.fastLower * L.re / 2)) ≤ 1 := by
-    have h1 : ‖L‖ ≤ Real.exp (S.fastLower * L.re / 2) := by linarith
-    calc ‖L‖ * Real.exp (-(S.fastLower * L.re / 2)) ≤ Real.exp (S.fastLower * L.re / 2) *
-        Real.exp (-(S.fastLower * L.re / 2)) := mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
-      _ = 1 := by rw [← Real.exp_add]; simp
-  have hI₁ := ftSym_mid_integral hf hθ0 hθ1 hd1 hLf hI₁'
-  have hI₂ : ∫ τ in (0 : ℝ)..1, ‖L - (L - θ₁)‖ * (Real.exp (-(S.fastLower * (L - θ₁ + (τ : ℂ) * (L - (L - θ₁))).re)) +
-      Real.exp (-(S.fastLower * (L - (L - θ₁ + (τ : ℂ) * (L - (L - θ₁)))).re))) ≤ 64 / S.fastLower := by
-    simp only [sub_sub_cancel]; exact hI₂'
-  have hz₀ : ‖ζ₀ 0‖ < 2 * Φ.stateRadius := by rw [hz]; linarith
-  -- the transition along the path
-  have hcore := ftCore_path h Φ hN hM hx hη hIm2 hfib hCf0 hfb hκ0 hT hTs hpt rfl hβe hs₀ hs₁ hs₂ hj₁ hj₂ hz₀ hLr
-    hp₀ hp₁ hp₁a hp₁b hp₂ hm₀ hm₁' hm₂' (err₀ := err₀) (err₁ := err₁) le_rfl le_rfl hsm₀ hsm₁ (qb := qb) hqb1 le_rfl
-    (Iw₁ := 4) (Iw₂ := 64 / S.fastLower) hI₁ hI₂
-  rw [hz] at hcore
-  have hTeq : ftTout χ x κ (Fin.snoc (ftW S L L pt) (Complex.exp ((-x.1 + x.2.1) * L) *
-      ftPhi χ x (ftW S L 0 pt) pt.2.2.1 / κ)) = ∑ j ∈ Finset.range (M + 1), ftChargeAt Φ Nc hN j c L pt :=
-    ftTout_eq_charges h Φ hN hM hx₀ hIm2 hη hpt hv4 hL0 hκ0
-  rw [hTeq] at hcore
-  -- the size of the error along the path
-  have hHb0 : 0 ≤ ftHbound S Φ κ := by unfold ftHbound; positivity
-  have hHbH : ftHbound S Φ κ ≤ CH := by
-    unfold ftHbound
-    rw [hκn]
-    have e : t / Φ.amplitude * (9 * Φ.amplitude / 16) = 9 * t / 16 := by field_simp
-    rw [e, hCH]
-    linarith
-  have hTbsr : ftTbound Φ χ x κ ≤ sr := by linarith
-  have hQb0 : 0 ≤ ftQbound S x (ftTbound Φ χ x κ) := by
-    unfold ftQbound
-    exact add_nonneg (mul_nonneg (by positivity) hTb0) hB.le
-  have hQbQ : ftQbound S x (ftTbound Φ χ x κ) ≤ CQ * Pc := by
-    unfold ftQbound
-    have hsum : ∑ i, ‖ftLamOut S x.1 x.2.1 i‖ = ftLamBound S + ‖-c + β‖ := by
-      unfold ftLamOut ftLamBound
-      rw [Fin.sum_univ_castSucc]
-      simp only [Fin.snoc_castSucc, Fin.snoc_last]
-      rfl
-    rw [hsum]
-    have hcb : ‖-c + β‖ ≤ ‖c‖ + 1 / 4 := by
-      have := norm_add_le (-c) β; rw [norm_neg] at this; linarith
-    have hcoef : 24 * (ftLamBound S + ‖-c + β‖ + 1) + ‖x.1‖ + 2 * (‖x.2.1‖ + 1 / 4) ≤
-        (24 * ftLamBound S + 74) * Pc := by
-      show 24 * (ftLamBound S + ‖-c + β‖ + 1) + ‖c‖ + 2 * (‖β‖ + 1 / 4) ≤ (24 * ftLamBound S + 74) * Pc
-      rw [hPc]
-      have hc0 := norm_nonneg c
-      have : 0 ≤ ftLamBound S * ‖c‖ := mul_nonneg hlamB hc0
-      linarith
-    have hcoef0 : 0 ≤ 24 * (ftLamBound S + ‖-c + β‖ + 1) + ‖x.1‖ + 2 * (‖x.2.1‖ + 1 / 4) := by positivity
-    have h1 := mul_le_mul hcoef hTbsr hTb0 (by positivity)
-    have h2 : S.field.bound ≤ S.field.bound * Pc := le_mul_of_one_le_right hB.le (by linarith)
-    rw [hCQ]
-    have e : ((24 * ftLamBound S + 74) * sr + S.field.bound) * Pc =
-        (24 * ftLamBound S + 74) * Pc * sr + S.field.bound * Pc := by ring
-    rw [e]
-    linarith
-  have hd1D : ‖(L - θ₁ - θ₁) / 2‖ ≤ 2 * PL := by linarith
-  have hd2D : ‖L - (L - θ₁)‖ ≤ 2 * PL := by rw [hd2]; linarith
-  have hG1g : Real.exp (4 * S.field.bound * (Φ.amplitude / 2) / (S.profileRadius * S.stateRadius) * 4) ≤ g := by
-    rw [hg]; refine Real.exp_le_exp.2 ?_
-    show G * 4 ≤ G * (4 + 64 / S.fastLower)
-    have : 0 ≤ 64 / S.fastLower := by positivity
-    exact mul_le_mul_of_nonneg_left (by linarith) hG0
-  have hG2g : Real.exp (4 * S.field.bound * (Φ.amplitude / 2) / (S.profileRadius * S.stateRadius) *
-      (64 / S.fastLower)) ≤ g := by
-    rw [hg]; refine Real.exp_le_exp.2 ?_
-    show G * (64 / S.fastLower) ≤ G * (4 + 64 / S.fastLower)
-    exact mul_le_mul_of_nonneg_left (by linarith) hG0
-  have hR := ftRHS_le (a := 4 * Kin * PL) (H := CH) (D := 2 * PL) (Qm := CQ * Pc) (g := g)
-    (x1 := Real.exp (‖β‖ * ‖(L - θ₁ - θ₁) / 2‖)) hE₁0
-    (pow_nonneg hqb0 (M + 1)) hCg89 hCgeo hHb0 hQb0 (norm_nonneg _) (norm_nonneg _) (Real.exp_pos _).le
-    (Real.exp_pos _).le herr₀0 herr₁0 (Real.exp_pos _).le (by positivity) herr₀ herr₁ (by linarith [hE2]) hHbH hd1D
-    hd2D hQbQ hG1g hG2g
-  have hg0 : 0 ≤ g := (Real.exp_pos _).le
-  have hRA : ((8 / 7 * (3 * (4 * Kin * PL) + 2 * CH * ftCg89 S) + 2 * PL * (CQ * Pc) * ftCgeo S) * g +
-      2 * PL * (CQ * Pc) * ftCgeo S) * g ≤ CA * (PL * Pc) := by
-    have hPP : 1 ≤ PL * Pc := one_le_mul_of_one_le_of_one_le (by linarith) (by linarith)
-    have key : 3 * (4 * Kin * PL) + 2 * CH * ftCg89 S ≤ (12 * Kin + 2 * CH * ftCg89 S) * (PL * Pc) := by
-      have h1 : 12 * Kin * PL ≤ 12 * Kin * (PL * Pc) := by
-        have := mul_le_mul_of_nonneg_left (le_mul_of_one_le_right hPL0.le (by linarith : (1 : ℝ) ≤ Pc)) (by positivity : (0 : ℝ) ≤ 12 * Kin)
-        linarith
-      have h2 : 2 * CH * ftCg89 S ≤ 2 * CH * ftCg89 S * (PL * Pc) := by
-        have := mul_le_mul_of_nonneg_left hPP (by positivity : (0 : ℝ) ≤ 2 * CH * ftCg89 S)
-        linarith
-      linarith
-    have e1 : ((8 / 7 * (3 * (4 * Kin * PL) + 2 * CH * ftCg89 S) + 2 * PL * (CQ * Pc) * ftCgeo S) * g +
-        2 * PL * (CQ * Pc) * ftCgeo S) * g = ((8 / 7 * (3 * (4 * Kin * PL) + 2 * CH * ftCg89 S) +
-        2 * CQ * ftCgeo S * (PL * Pc)) * g + 2 * CQ * ftCgeo S * (PL * Pc)) * g := by ring
-    rw [e1, hCA]
-    calc _ ≤ ((8 / 7 * ((12 * Kin + 2 * CH * ftCg89 S) * (PL * Pc)) + 2 * CQ * ftCgeo S * (PL * Pc)) * g +
-          2 * CQ * ftCgeo S * (PL * Pc)) * g := by gcongr
-      _ = _ := by ring
-  have hmain : ‖ζ₂ 1 - ∑ j ∈ Finset.range (M + 1), ftChargeAt Φ Nc hN j c L pt‖ ≤
-      CA * (PL * Pc) * (E₁ + qb ^ (M + 1)) :=
-    (hcore.trans hR).trans (mul_le_mul_of_nonneg_right hRA (by positivity))
-  -- the two small quantities
-  have hE₁N : PL * E₁ ≤ Real.exp (-(N * (c * L).re)) := by
-    have h1 : E₁ ≤ Real.exp (-(N * (c * L).re + L.re / 4)) := by
-      rw [hE₁def]; refine Real.exp_le_exp.2 ?_
-      have h2 : L.re ≤ (Nc : ℝ) * L.re := le_mul_of_one_le_left hL0 hNc1
-      rw [hLrdef]; linarith
-    calc PL * E₁ ≤ Real.exp (L.re / 4) * Real.exp (-(N * (c * L).re + L.re / 4)) :=
-          mul_le_mul hPL_L4 h1 hE₁0 (Real.exp_pos _).le
-      _ = _ := by rw [← Real.exp_add]; congr 1; ring
-  have hqbM : qb ^ (M + 1) ≤ Cq ^ (M + 1) * Pc ^ (pK * (M + 1)) *
-      Real.exp (-(((M + 1 : ℕ) : ℝ) * ((c * L).re / 2))) := by
-    calc qb ^ (M + 1) ≤ (Cq * Pc ^ pK * Real.exp (-((c * L).re / 2))) ^ (M + 1) :=
-          pow_le_pow_left₀ hqb0 hqb_le _
-      _ = _ := by
-          rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_nat_mul]
-          congr 2; ring
-  have hqbN : PL * qb ^ (M + 1) ≤ Cq ^ (M + 1) * Pc ^ (pK * (M + 1)) * Real.exp (-(N * (c * L).re)) := by
-    have h1 : PL * Real.exp (-(((M + 1 : ℕ) : ℝ) * ((c * L).re / 2))) ≤ Real.exp (-(N * (c * L).re)) := by
-      calc PL * Real.exp (-(((M + 1 : ℕ) : ℝ) * ((c * L).re / 2))) ≤
-          Real.exp ((c * L).re) * Real.exp (-(((M + 1 : ℕ) : ℝ) * ((c * L).re / 2))) :=
-            mul_le_mul_of_nonneg_right hPL_W (Real.exp_pos _).le
-        _ = Real.exp ((c * L).re - ((M + 1 : ℕ) : ℝ) * ((c * L).re / 2)) := by rw [← Real.exp_add]; ring_nf
-        _ ≤ _ := Real.exp_le_exp.2 (by
-            have := mul_le_mul_of_nonneg_right hMN hW0
-            have e : ((M + 1 : ℕ) : ℝ) * ((c * L).re / 2) = ((M + 1 : ℕ) : ℝ) / 2 * (c * L).re := by ring
-            rw [e]; linarith)
-    have hC0 : 0 ≤ Cq ^ (M + 1) * Pc ^ (pK * (M + 1)) := by positivity
-    calc PL * qb ^ (M + 1) ≤ PL * (Cq ^ (M + 1) * Pc ^ (pK * (M + 1)) *
-        Real.exp (-(((M + 1 : ℕ) : ℝ) * ((c * L).re / 2)))) := mul_le_mul_of_nonneg_left hqbM hPL0.le
-      _ = Cq ^ (M + 1) * Pc ^ (pK * (M + 1)) * (PL * Real.exp (-(((M + 1 : ℕ) : ℝ) * ((c * L).re / 2)))) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left h1 hC0
-  have hPcQ : Pc ≤ Pc ^ Q := by
-    calc Pc = Pc ^ 1 := (pow_one _).symm
-      _ ≤ Pc ^ Q := pow_le_pow_right₀ (by linarith) hQ1
-  have hPcpQ : Pc * Pc ^ (pK * (M + 1)) = Pc ^ Q := by rw [hQ, pow_succ]; ring
-  have heN := Real.exp_pos (-(N * (c * L).re))
-  have hbody : ‖ζ₂ 1 - ∑ j ∈ Finset.range (M + 1), ftChargeAt Φ Nc hN j c L pt‖ ≤
-      CA * (1 + Cq ^ (M + 1)) * Pc ^ Q * Real.exp (-(N * (c * L).re)) := by
-    refine hmain.trans ?_
-    have e : CA * (PL * Pc) * (E₁ + qb ^ (M + 1)) = CA * (Pc * (PL * E₁) + Pc * (PL * qb ^ (M + 1))) := by ring
-    rw [e, show CA * (1 + Cq ^ (M + 1)) * Pc ^ Q * Real.exp (-(N * (c * L).re)) =
-      CA * ((1 + Cq ^ (M + 1)) * Pc ^ Q * Real.exp (-(N * (c * L).re))) by ring]
-    refine mul_le_mul_of_nonneg_left ?_ hCA0
-    have h1 : Pc * (PL * E₁) ≤ Pc ^ Q * Real.exp (-(N * (c * L).re)) :=
-      mul_le_mul hPcQ hE₁N (by positivity) (by positivity)
-    have h2 : Pc * (PL * qb ^ (M + 1)) ≤ Cq ^ (M + 1) * Pc ^ Q * Real.exp (-(N * (c * L).re)) := by
-      calc Pc * (PL * qb ^ (M + 1)) ≤ Pc * (Cq ^ (M + 1) * Pc ^ (pK * (M + 1)) * Real.exp (-(N * (c * L).re))) :=
-            mul_le_mul_of_nonneg_left hqbN hPc0.le
-        _ = Cq ^ (M + 1) * (Pc * Pc ^ (pK * (M + 1))) * Real.exp (-(N * (c * L).re)) := by ring
-        _ = _ := by rw [hPcpQ]
-    linarith
-  -- the charge terms above the depth
-  have hU : ‖Complex.exp ((-c + β) * L) * u₀‖ ≤ CU * Real.exp (-(c * L).re) := by
-    rw [norm_mul, Complex.norm_exp]
-    have e : ((-c + β) * L).re = -(c * L).re + (β * L).re := by
-      rw [show (-c + β) * L = -(c * L) + β * L by ring, Complex.add_re, Complex.neg_re]
-    rw [e, Real.exp_add]
-    have h1 : Real.exp ((β * L).re) ≤ 65 / 64 :=
-      (Real.exp_le_exp.2 hβLre).trans (ftExp_small_le (by positivity) (by linarith))
-    have h2 : Real.exp (-(c * L).re) * Real.exp ((β * L).re) * ‖u₀‖ ≤
-        Real.exp (-(c * L).re) * (65 / 64) * (37 / 32 * sr) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left h1 (Real.exp_pos _).le) hu₀ (norm_nonneg _) (by positivity)
-    have h3 := Real.exp_pos (-(c * L).re)
-    rw [hCU]
-    have h4 : 0 ≤ sr * Real.exp (-(c * L).re) := by positivity
-    linarith
-  have hWexp : Real.exp (-(c * L).re) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
-  have htail : ∀ j ∈ Finset.Ico n₀ (M + 1), ‖ftChargeAt Φ Nc hN j c L pt‖ ≤
-      Kf0 * Pc ^ Q * CU ^ M * Real.exp (-(N * (c * L).re)) := by
-    intro j hj
-    obtain ⟨hj1, hj2⟩ := Finset.mem_Ico.mp hj
-    have hcj := ftChargeAt_norm_le h Φ hN hM hx₀ hIm2 hη hpt hv4 hL0 (j := j) (by omega) (by omega)
-    have hcj' : ‖ftChargeAt Φ Nc hN j c L pt‖ ≤ Kfib * ‖Complex.exp ((-c + β) * L) * u₀‖ ^ j := hcj
-    have hUj : ‖Complex.exp ((-c + β) * L) * u₀‖ ^ j ≤ CU ^ M * Real.exp (-(N * (c * L).re)) := by
-      calc ‖Complex.exp ((-c + β) * L) * u₀‖ ^ j ≤ (CU * Real.exp (-(c * L).re)) ^ j :=
-            pow_le_pow_left₀ (norm_nonneg _) hU _
-        _ = CU ^ j * Real.exp (-(c * L).re) ^ j := mul_pow _ _ _
-        _ ≤ CU ^ M * Real.exp (-(c * L).re) ^ n₀ :=
-            mul_le_mul (pow_le_pow_right₀ hCU1 (by omega)) (pow_le_pow_of_le_one (Real.exp_pos _).le hWexp hj1)
-              (by positivity) (by positivity)
-        _ ≤ _ := by
-            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-            rw [← Real.exp_nat_mul]
-            exact Real.exp_le_exp.2 (by have := mul_le_mul_of_nonneg_right hNn₀ hW0; linarith)
-    have hKfQ : Kfib ≤ Kf0 * Pc ^ Q := by
-      have hK' : Kfib = Kf0 * Pc ^ pK := hKfib c
-      rw [hK']
-      exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) hpKQ) hKf0.le
-    calc ‖ftChargeAt Φ Nc hN j c L pt‖ ≤ Kfib * (CU ^ M * Real.exp (-(N * (c * L).re))) :=
-          hcj'.trans (mul_le_mul_of_nonneg_left hUj hKfib0)
-      _ ≤ Kf0 * Pc ^ Q * (CU ^ M * Real.exp (-(N * (c * L).re))) :=
-          mul_le_mul_of_nonneg_right hKfQ (by positivity)
-      _ = _ := by ring
-  have hsumtail : ‖∑ j ∈ Finset.Ico n₀ (M + 1), ftChargeAt Φ Nc hN j c L pt‖ ≤
-      (M + 1) * Kf0 * CU ^ M * Pc ^ Q * Real.exp (-(N * (c * L).re)) := by
-    refine (norm_sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ _ htail).trans ?_)
-    rw [nsmul_eq_mul, Nat.card_Ico]
-    have hc : ((M + 1 - n₀ : ℕ) : ℝ) ≤ (M + 1 : ℝ) := by
-      have : M + 1 - n₀ ≤ M + 1 := Nat.sub_le _ _
-      exact_mod_cast this
-    have : 0 ≤ Kf0 * Pc ^ Q * CU ^ M * Real.exp (-(N * (c * L).re)) := by positivity
-    calc ((M + 1 - n₀ : ℕ) : ℝ) * (Kf0 * Pc ^ Q * CU ^ M * Real.exp (-(N * (c * L).re))) ≤
-        (M + 1 : ℝ) * (Kf0 * Pc ^ Q * CU ^ M * Real.exp (-(N * (c * L).re))) := mul_le_mul_of_nonneg_right hc this
-      _ = _ := by ring
-  -- the assembly
-  have hsplit : ζ₂ 1 - ∑ j ∈ Finset.range n₀, ftChargeAt Φ Nc hN j c L pt =
-      (ζ₂ 1 - ∑ j ∈ Finset.range (M + 1), ftChargeAt Φ Nc hN j c L pt) +
-        ∑ j ∈ Finset.Ico n₀ (M + 1), ftChargeAt Φ Nc hN j c L pt := by
-    rw [← Finset.sum_range_add_sum_Ico _ hn₀M]; ring
-  rw [hsplit]
-  refine (norm_add_le _ _).trans ?_
-  have hfin : CA * (1 + Cq ^ (M + 1)) * Pc ^ Q * Real.exp (-(N * (c * L).re)) +
-      (M + 1) * Kf0 * CU ^ M * Pc ^ Q * Real.exp (-(N * (c * L).re)) = K * Pc ^ Q * Real.exp (-(N * (c * L).re)) := by
-    rw [hK]; ring
-  have hlast : K * Pc ^ Q * Real.exp (-(N * (c * L).re)) ≤ K * Real.exp (-((N - δ) * (c * L).re)) := by
-    calc K * Pc ^ Q * Real.exp (-(N * (c * L).re)) ≤ K * Real.exp (δ * (c * L).re) * Real.exp (-(N * (c * L).re)) := by
-          gcongr
-      _ = _ := by rw [mul_assoc, ← Real.exp_add]; congr 2; ring
-  linarith [add_le_add hbody hsumtail]
-
 end CoreExplicit
-
-
 
 /-! ### Library part OQ: the straight path in fast time -/
 
@@ -12979,8 +10211,6 @@ private theorem ftStraight_split {L c : ℂ} {pt : MixedCoefficientPoint S} {z :
   rw [e2] at h1
   rw [e3] at h2
   refine ⟨_, _, _, h0, h1, h2, ?_, ?_, ?_, ?_⟩ <;> norm_num
-
-
 
 /-! ### Library part PA: pole margins, the right shift of the layers and scaled substitutions -/
 
@@ -13277,8 +10507,6 @@ private theorem ftSubScaled_coeff_le (S : MixedSpec) {ρ R r : ℝ} (hρ : 0 < �
   calc _ ≤ ∑' ν, ‖fastMonomial d ν * F ν (∑' κ, (fastMonomial d κ * φ κ) * fastMonomial X κ) *
         fastMonomial X ν‖ := norm_tsum_le_tsum_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hBr)
     _ ≤ _ := Summable.tsum_le_tsum hterm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hBr) hBr
-
-
 
 /-! ### Library part PB: the joint inverse at the midpoint in right-shifted layers, with a margin -/
 
@@ -13751,8 +10979,6 @@ private theorem ftHmidD_tail_bound {x : MixedChartParameter S} (hx : x ∈ mixed
 
 end MidpointD
 
-
-
 /-! ### Library part PC: the midpoint with a margin -/
 
 section MidpointDPath
@@ -14040,8 +11266,6 @@ private theorem ftMidD {x : MixedChartParameter S} (hx : x ∈ mixedFastChartDom
     _ ≤ _ := add_le_add le_rfl hHb
 
 end MidpointDPath
-
-
 
 /-! ### Library part PD: the input constant near resonances, and the first half with a margin -/
 
@@ -14457,8 +11681,6 @@ private theorem ftRes_later {x : MixedChartParameter S} (hx : x ∈ mixedFastCha
 
 end Resonance
 
-
-
 /-! ### Library part PE: the input coordinate along a segment of the first half, with a margin -/
 
 section InputSegmentR
@@ -14637,10 +11859,7 @@ private theorem ftIn_segmentR {x : MixedChartParameter S} (hx : x ∈ mixedFastC
   rw [hu1, hu0] at h1
   simpa [ha] using h1
 
-
 end InputSegmentR
-
-
 
 /-! ### Library part PF: the transition along a three-sided path, with a margin -/
 
@@ -14830,8 +12049,6 @@ private theorem ftCore_pathR {x : MixedChartParameter S} (hx : x ∈ mixedFastCh
   refine hmid.trans (mul_le_mul_of_nonneg_left (add_le_add hmid_in le_rfl) (by norm_num))
 
 end CorePathR
-
-
 
 /-! ### Library part PG: the charge terms with a margin -/
 
@@ -15095,8 +12312,6 @@ private theorem ftPhiSubG_eval {x : MixedChartParameter S} (hx : x ∈ mixedFast
 
 end ChargesM
 
-
-
 /-! ### Library part PH: the output coordinate as the sum of the charge terms, with a margin -/
 
 section ChargesMargin
@@ -15305,8 +12520,6 @@ private theorem ftChargeAt_norm_leM {c L : ℂ} {pt : MixedCoefficientPoint S}
 
 end ChargesMargin
 
-
-
 /-! ### Library part PI: sizes of the output coordinates with a margin -/
 
 section CoreSizesM
@@ -15422,8 +12635,6 @@ private theorem ftTsubBoundD_le {x : MixedChartParameter S} (hx : x ∈ mixedFas
   linarith
 
 end CoreSizesM
-
-
 
 /-! ### Library part PJ: the explicit core with a margin -/
 
@@ -16346,8 +13557,6 @@ private theorem ftCore_symR (N δ : ℝ) (hN0 : 0 < N) (hδ : 0 < δ) :
 
 end CoreExplicitR
 
-
-
 /-! ### Library part PK: the transition along the straight path -/
 
 section StraightR
@@ -16498,8 +13707,6 @@ private theorem ftStraightR (P : MixedFastPassage S) (N δ : ℝ) (hN0 : 0 < N) 
   exact hmain
 
 end StraightR
-
-
 
 /-! ### Library part PL: the transition along the polygon -/
 
@@ -16784,8 +13991,6 @@ private theorem ftPolygonR (P : MixedFastPassage S) (N δ : ℝ) (hN0 : 0 < N) (
 
 end PolygonR
 
-
-
 /-! ### Library part QB: the clocks at the far fringe -/
 
 /-- The phases of the leading band and of a later node at a fringe point: the later phase lags behind by the gap of the
@@ -17061,8 +14266,6 @@ private theorem ftSum_re_le (c : Space m) (lead : Fin m) (hlow : ∀ l, l < lead
     exact mul_le_mul_of_nonneg_right (le_abs_self _) (hZ l hl)
   have h2 : rem.re ≤ R₀ := (Complex.re_le_norm rem).trans hrem
   linarith
-
-
 
 /-! ### Library part QC: the cosine gap at the far fringe -/
 
@@ -17687,8 +14890,6 @@ private theorem fastFringe_clock_gap {A : PrimitiveFlagMap (.mixed S C) D}
   · rw [hbinmod]; exact hratio.1
   · rw [hbinmod]; exact hratio.2
 
-
-
 /-! ### Library part QD: the transition at points near a fringe clock pair -/
 
 /-- The logarithm of the modulus of a clock moved by at most `1`. -/
@@ -17910,8 +15111,6 @@ private theorem ftShifted_transition (h : S.damped = true) (Φ : MixedFastChartL
       (le_trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hlogL0) hWL0) hdepth
     exact hp.trans (mul_le_mul_of_nonneg_right hKp_le hE)
 
-
-
 /-! ### Library part QE: the transition on balls about far fringe points -/
 
 /-- The depth `(N - δ) Re W` at a shifted point pays `(N - ε) A_W Re Z_i` at a ball point, up to a constant factor. -/
@@ -18051,8 +15250,6 @@ private theorem fastUnit_not_early_leading {A : PrimitiveFlagMap (.mixed S C) D}
     exact hne (fastSlotExponent_zero_of_lt_leading g (fastOmega S : ℝ) 1
       ((fastSlotEquiv g).symm t) hlt')
   · exact le_of_lt (g.leadingNode 1).isLt
-
-
 
 /-! ### Library part QF: the assembly of the transition for a positive cutoff -/
 
@@ -18358,7 +15555,6 @@ private theorem fastShiftedTransitionBalls_of_pos (h : S.damped = true) (P : Mix
     linarith [(abs_le.mp this).1]
   exact ftExp_convert hN hε hA₁ hs₀ (by linarith [(abs_le.mp hZre).2]) (by linarith [(abs_le.mp hZre).1])
     (by linarith) hKt (by linarith) (by linarith)
-
 
 end FtCoreLibrary
 

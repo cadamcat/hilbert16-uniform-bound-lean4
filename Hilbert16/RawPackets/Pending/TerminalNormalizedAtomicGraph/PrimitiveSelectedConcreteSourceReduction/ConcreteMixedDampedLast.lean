@@ -1,47 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryRegimeSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedActualEndpoints
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointIdentities
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedLastTransferGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleTransferGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstPullbackGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedInteriorTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastPullbackGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastPullbackRegimes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastTransferProjection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleCallControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleTransferProjection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedDampedFirst
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedDampedReduction
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-! # Damped middle and last transfers from the concrete first transfer
 
 The first transfer already keeps the endpoint plans. The middle call is
@@ -50,7 +8,6 @@ reads the resulting interior base and regimes.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs
@@ -218,37 +175,5 @@ theorem mixed_damped_boundary_from_endpoints_forwardPlan
   mixed_damped_boundary_from_endpoints_with_librarySources
     (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h) P C model working V hQ endpoints
     words hzero
-
-theorem mixed_damped_boundary_from_endpoints_with_middle
-    (P : AdmittedPrimitive a) (C : MixedCertificate P.kernel S)
-    (model : P.model = .mixed S C)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (V : MixedDampedPreparedSource C sequence limit)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (endpoints : V.EndpointPullbacks) (words : Finset (List (Fin a))) (hzero : [] ∈ words) :
-    ∃ B : KernelBoundaryReduction P.kernel words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (B.rewriting.call j).primitive.library) ∧
-      (∀ j, Nonempty (TerminalCallSequenceRegime (B.rewriting.call j)
-        (kernelBoundaryGraphSequence B))) ∧
-      (PrimitiveLibraryForwardPlanSources V.source.library →
-        ∃ j, PrimitiveLibraryForwardPlanSources (B.rewriting.call j).primitive.library) :=
-  mixed_damped_boundary_from_endpoints_with_librarySources
-    (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.concretePlans)
-    P C model working V hQ endpoints words hzero
-
-theorem mixed_damped_boundary_from_endpoints
-    (P : AdmittedPrimitive a) (C : MixedCertificate P.kernel S)
-    (model : P.model = .mixed S C)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (V : MixedDampedPreparedSource C sequence limit)
-    (hQ : PrimitiveLibraryConcretePlanSources V.source.library)
-    (endpoints : V.EndpointPullbacks) (words : Finset (List (Fin a))) (hzero : [] ∈ words) :
-    ∃ B : KernelBoundaryReduction P.kernel words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (B.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (B.rewriting.call j)
-        (kernelBoundaryGraphSequence B)) := by
-  obtain ⟨B, concrete, regimes, _⟩ :=
-    mixed_damped_boundary_from_endpoints_with_middle P C model working V hQ endpoints words hzero
-  exact ⟨B, concrete, regimes⟩
 
 end Hilbert16.RawPackets

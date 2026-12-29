@@ -1,32 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.AmbientOwningCoefficients
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexRootFieldBounds
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.Center
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
+import Hilbert16.Blueprint.FlagCalculus.OuterTaylorSystem.FiniteOuterTaylorSystem
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorSystem.FiniteOwningCoefficientField
-import Hilbert16.Blueprint.FlagCalculus.OwningTruncations
 import Hilbert16.Blueprint.FlagCalculus.PacketComplexTrials.ActualPacketComplexTrial
-import Hilbert16.Blueprint.FlagCalculus.PacketComplexTrials.PacketComplexTrialConstruction
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.RootSeams.ComplexRootSeamEstimate
-import Hilbert16.Blueprint.FlagCalculus.TrialReference
-import Hilbert16.Blueprint.FlagCalculus.TubeCoherence
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.Retest.FormalArray
 /-!
 # Common finite raw rooms and adjacent implicit roots
 
@@ -89,47 +67,5 @@ structure ActualFiniteOwningPair (S : RealSquarePacketSystem P)
   terminal_first : band.val + 1 = m → outer.outer.sourceDomain ⊆ outer.outer.firstDomain
   terminal_coefficients : band.val + 1 = m → ∀ a ∈ insert 0 outer.terms,
     AnalyticOnNhd ℂ (outer.coefficient a) outer.outer.tube
-
-/-- Joint preparation fixes the finite raw child lists and their actual
-old requests before any family. The numerical source construction is the
-one already used for complex trials and coherence. Actual real reference
-backgrounds are required, rather than arbitrary backgrounds on the same
-free logarithms. At least one such controlled source family is supplied
-for every prepared request.
-Source: 04-calculus.tex:795–855,971–1048. -/
-structure FiniteOwningRoomConstruction (S : RealSquarePacketSystem P)
-    (R : PacketRealImplicitRoom S) (B : RealOrdinaryBranch R.problem)
-    (K : SheetComparisonTubeConstruction P B.value)
-    (T : PacketComplexTrialConstruction S R B K) where
-  prepare : PacketRequest m n k b → ℝ → PacketRequest m n k b
-  refines : ∀ (O : PacketRequest m n k b) (budget : ℝ) (N : ℕ),
-    O.Refines (K.plan (T.prepare (prepare O budget) N)).working
-  selected : ∀ (_O : PacketRequest m n k b) (budget : ℝ) (sign : Bool) (band : Fin m),
-    FiniteOwningTruncations P sign band budget
-  oldRequest : PacketRequest m n k b → ℝ → PacketRequest m (n + q) k (Fin.append b root)
-  child_labels : ∀ O budget sign band i a, a ∈ insert 0 (selected O budget sign band).terms →
-    (sign, PacketLabel.child band 0 a) ∈ ((P.data i).plan (oldRequest O budget)).working.labels
-  child_uses : ∀ O budget sign band i a, a ∈ insert 0 (selected O budget sign band).terms →
-    owningChildUse sign band a ∈
-        ((P.data i).plan (oldRequest O budget)).working.domainUses
-  source_family : ∀ (O : PacketRequest m n k b) (budget : ℝ) (N : ℕ), K.order < N →
-    ∃ A : ControlledPacketTests F b (K.plan (T.prepare (prepare O budget) N)).working Unit,
-      A.Covers (K.plan (T.prepare (prepare O budget) N)).comparisons ∧
-      Nonempty (RealImplicitReferenceFamily S R.problem B A)
-  construct : ∀ (O : PacketRequest m n k b) (budget : ℝ) (N : ℕ), K.order < N →
-    ∀ (ι : Type) (A : ControlledPacketTests F b
-      (K.plan (T.prepare (prepare O budget) N)).working ι),
-    A.Covers (K.plan (T.prepare (prepare O budget) N)).comparisons →
-    ∀ reference : RealImplicitReferenceFamily S R.problem B A,
-    ∀ broadConstant : ℝ, 0 < broadConstant →
-      ∃ (H : RateThreshold m) (M L C precision : ℝ) (start : ι → ℝ),
-        1 ≤ M ∧ 1 ≤ L ∧ 0 < C ∧ 0 < precision ∧
-        (∀ i, max (reference.start i) (A.test i).workingAnchor ≤ start i) ∧
-        (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-        ∀ i sign band z, z ∈ ((A.test i).geometry.room sign band).fringe →
-          start i < z.re → 0 < signedHeight sign z →
-          A.threshold.Ready (A.test i).path z.re → H.Ready (A.test i).path z.re →
-          Nonempty (ActualFiniteOwningPair S R B (A.test i) sign band z budget
-            (selected O budget sign band) N O.jetOrder K.tubeOrder M L broadConstant C precision)
 
 end Hilbert16.Blueprint

@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
 import Hilbert16.TerminalAnnuli.GenOLetter
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Flat
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3MxBase
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
 import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerTrims
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Single mixed-trimmed one-rate letters of a small-slope cell
 
@@ -128,7 +100,5 @@ theorem l3_o_single (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     hρX0 hρη hρX hAmax M1 M2 hamp1 hamp2 hmax1 hmax2 hpc1 hpc2 hfit1 hfit2 Δ hΔ LO M hthr lib hF
     hLOF hLOβ hLOκ hτL hτR V curve start finish h i j PD hord ho1 ho2 hsgn hampO
     hlong hη
-
-#print axioms l3_o_single
 
 end Hilbert16.TerminalAnnuli

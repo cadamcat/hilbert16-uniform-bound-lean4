@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixForward
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixMotion
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # Simultaneous power boxes at displaced intermediate inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -71,7 +60,5 @@ theorem NearSamples.prefix_boxes (near : E.NearSamples s z) (hs : StrictMono s)
       (pow_pos ha _).le (half_pos (sizes p hp).2).le
   exact (dist_triangle _ (p.input (z a)) _).trans_lt
     ((add_lt_add_of_lt_of_le short offset).trans_eq (by rw [← add_mul, add_halves]))
-
-#print axioms NearSamples.prefix_boxes
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

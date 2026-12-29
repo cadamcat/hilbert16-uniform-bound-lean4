@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CentreComparison
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.RecordedSheets
 import Hilbert16.CleanRoom.Calculus.WideFirstBand
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # Recorded real sheets of any core square
 
 The tested first-band sheets through the real branch of a core square are recorded at the real points over the far
@@ -31,7 +7,6 @@ region of a scheme, exactly as those of the room of the system: the record asks 
 its real value and the lift of the real determination.
 Source: `04-calculus.tex:93–109,233–241,675–687,905–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -134,7 +109,5 @@ theorem squareRealSheet_recorded (Sq : CoreSquare P) (Rq : CoreRoom Sq) (Bq : Re
   obtain ⟨chosen, recorded, same, _⟩ := recordedSheet_of_near (S := S) sheet
     (Sq.context.realLift (realOrdinaryGraphInput y (Bq.value y)), none) lift (fun _ => rfl) near ruled
   exact ⟨chosen, recorded, by rw [same]; exact center⟩
-
-#print axioms squareRealSheet_recorded
 
 end Hilbert16.CleanRoom

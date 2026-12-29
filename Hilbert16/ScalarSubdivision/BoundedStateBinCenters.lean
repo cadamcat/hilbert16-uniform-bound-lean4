@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.StateBins
 /-! # Finite real state bins with bounded centers -/
@@ -54,9 +52,5 @@ theorem centeredStateBins_cover (P : ScalarIdentityPiece A) {n : ℕ} (center : 
     ∃ k, x ∈ ((centeredStateBins P center δ hcover).piece k).region := by
   obtain ⟨k, hk⟩ := hcover x hx
   refine ⟨k, hx, ?_, ?_⟩ <;> linarith [(abs_lt.mp hk).1, (abs_lt.mp hk).2]
-
-#print axioms exists_bounded_real_bins
-#print axioms centeredStateBins
-#print axioms centeredStateBins_cover
 
 end Hilbert16.ScalarSubdivision

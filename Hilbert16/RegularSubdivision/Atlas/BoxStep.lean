@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.RegularSubdivision.Atlas.Box.RankStep
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
-import Hilbert16.RegularSubdivision.Box.FiniteScalarBoxInduction
-import Hilbert16.ScalarSubdivision.CoverAssembly
 /-! # Literal chart atlases through the box induction
 
 One step of the regular box induction changes charts only by parameter-only

@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.OneRateLayers.PathSupply.Continuation
 /-! # Polynomial availability on its selected finite states -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -103,9 +92,5 @@ theorem PolynomialHistoryStates.availability_growth
     {growth : PacketRequest m n k b → ℝ} (H : PolynomialHistoryStates plan growth) :
     AvailabilityLabelGrowth H.availability growth :=
   H.state_growth
-
-#print axioms polynomialAnchorState_growth
-#print axioms PolynomialHistoryStates.availability
-#print axioms PolynomialHistoryStates.availability_growth
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.PowerAdmitCert
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
 /-!
 # Residual additive kernels: arguments, rooms and admitted boxes
 

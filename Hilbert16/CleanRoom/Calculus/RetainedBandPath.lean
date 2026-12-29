@@ -1,11 +1,9 @@
 import Mathlib.Topology.LocallyConstant.Basic
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.OldTubeEquation
 /-! # One old determination along discarded-coordinate segments -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -41,7 +39,5 @@ theorem retainedBandPath_constant {Tag : Type} {n k : ℕ}
   letI : PreconnectedSpace (Icc (0 : ℝ) 1) := isPreconnected_iff_preconnectedSpace.mp
     ((isConnected_Icc (by norm_num : (0 : ℝ) ≤ 1)).isPreconnected)
   exact (same s r).symm.trans ((constant.apply_eq_of_preconnectedSpace s t).trans (same t u))
-
-#print axioms retainedBandPath_constant
 
 end Hilbert16.CleanRoom

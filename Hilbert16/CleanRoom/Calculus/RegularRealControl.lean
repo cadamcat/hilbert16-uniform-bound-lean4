@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealBlockEnd
-import Hilbert16.FlagPaths.RealBoundary
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
 import Hilbert16.FlagPaths.RealInduction
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.Tail
+import Hilbert16.CleanRoom.Calculus.RegularBlocks
 /-! # Real control of the paths of a regular sequence
 
 The capped free nodes after the last dependent node of a block stay below its leading child scale, and a
 downward induction controls every node. Only the regular order of the blocks is used.
 Source: `02-flags.tex:409–505`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagPaths.RegularBlocks
@@ -379,7 +362,5 @@ theorem good_all (hA : RegularBlocks A) (hS : 1 ≤ S) (hSJ : S ≤ J) : ∀ i :
       intro j hij
       exact ih (m - 1 - j.val) (by simp only [Fin.lt_def] at hij; have := j.isLt; omega) j rfl
   exact fun i => key _ i rfl
-
-#print axioms good_all
 
 end Hilbert16.FlagPaths.RegularBlocks

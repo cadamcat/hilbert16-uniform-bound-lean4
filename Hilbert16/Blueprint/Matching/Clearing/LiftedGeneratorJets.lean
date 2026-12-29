@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.Clearing.AnalyticQuotientData
 import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Matching.Clearing.AnalyticQuotientData
 
 /-!
 # `LiftedGeneratorJets`

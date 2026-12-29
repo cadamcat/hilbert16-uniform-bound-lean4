@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MovingTubes
 /-! # The paid local Taylor trial at a nonreal comparison sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -87,7 +82,5 @@ theorem localTrial_from_residual {p q N : ℕ} (E : ComplexTubeEquation p q)
     radius_fits := radiusFits
   }
   exact ⟨L, T, paid, rfl, fun _ hz => (within hz).1, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms localTrial_from_residual
 
 end Hilbert16.CleanRoom

@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialChartPathHorizontalPhase
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialVerticalAngularErrors
-import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Path estimates from the real and vertical chart controls -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -150,7 +141,5 @@ theorem initialPathEstimates_of_vertical_controls_exists {C : ℝ} (CThree : 3 �
     exceptional_speed := exceptionalSpeed }
   exact ⟨{ H with horizontal_phase := initialPath_horizontalPhase_of_analytic H (fun _ => analytic) },
     rfl, rfl, rfl, rfl⟩
-
-#print axioms initialPathEstimates_of_vertical_controls_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

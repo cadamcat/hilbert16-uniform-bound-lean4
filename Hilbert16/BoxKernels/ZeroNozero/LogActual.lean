@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockActual
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.ClockSet
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
 import Hilbert16.BoxKernels.ZeroNozero.LogSet
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LogAtlas
+import Hilbert16.BoxKernels.PowerNozero.ClockActual
 /-!
 # Actual logarithmic-clock passage arguments
 
@@ -108,8 +97,5 @@ theorem logAt_rev (C : LogFlowData N.profiles.count N.factor.ordinaryCount)
     rw [Real.rpow_def_of_pos h₁, Real.rpow_def_of_pos h₂, mul_assoc, ← Real.exp_add]
     congr 2
     ring
-
-#print axioms actual_mem_logSet
-#print axioms logAt_rev
 
 end Hilbert16.BoxKernels

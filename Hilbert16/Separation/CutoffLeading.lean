@@ -1,12 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.SourceGeometry
 /-!
 Uniform bounds for controlled backgrounds and the inward-buffer estimate
@@ -194,32 +186,4 @@ theorem dependent_log_ge_owning_buffer (Q : CoupledQuantitativeControl G)
     ((geometry.determination sign j).background z r).re
   linarith
 
-/-- For a cutoff whose leading child is its owning band, the selected large
-side weight absorbs all signed later coefficients and leaves the explicit
-polynomial buffer, with only a common bounded background subtracted. -/
-theorem cutoff_log_ge_owning_buffer (Q : CoupledQuantitativeControl G)
-    {i : ι} {sign : Bool} {q : Fin (G.packet i sign).sourceCount} {r : Fin m} {z : ℂ}
-    (hz : z ∈ coupledDomain (A.test i).geometry sign p)
-    (hnonzero : ((G.packet i sign).source q).value z ≠ 0)
-    (him : |z.im| ≤ 1) (hr : r ∉ Set.range F.freeNode)
-    (hrj : r < (G.packet i sign).sourceBand q)
-    (hpositive : 0 < F.coefficient r ((G.packet i sign).sourceBand q))
-    (hbefore : ∀ l, l < (G.packet i sign).sourceBand q → F.coefficient r l = 0) :
-    F.coefficient r ((G.packet i sign).sourceBand q) *
-        ((A.test i).path.scale ((G.packet i sign).sourceBand q) z.re /
-          ((A.test i).geometry.constant * Real.rpow
-            ((A.test i).path.referenceLog ((G.packet i sign).sourceBand q) z.re)
-            ((A.test i).geometry.sidePower + 1))) -
-      (R.taylorOrder + 2 : ℝ) * A.commonBound ≤
-      (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).logarithm r z).re := by
-  exact dependent_log_ge_owning_buffer Q ((G.packet i sign).source_in_band q hnonzero)
-    (activeSource_below_own_side Q hz hnonzero).le him hr hrj hpositive hbefore
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_realTaylor_le
-#print axioms Hilbert16.Separation.controlled_background_reference_jet_bound
-#print axioms Hilbert16.Separation.controlled_background_norm_le
-#print axioms Hilbert16.Separation.affine_sum_ge_inward_buffer
-#print axioms Hilbert16.Separation.dependent_log_ge_owning_buffer
-#print axioms Hilbert16.Separation.cutoff_log_ge_owning_buffer

@@ -1,24 +1,6 @@
 import Hilbert16.AdditiveA.FiberAssembly
-import Hilbert16.AdditiveA.FiberParts
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveA.Pending.LateralDomainNorm
-import Hilbert16.AdditiveA.Pending.LateralFieldAnalytic
 import Hilbert16.AdditiveA.SmallEstimates
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALinearSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The convergent lateral fiber change
 

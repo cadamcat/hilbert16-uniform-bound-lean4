@@ -1,37 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorSystem.FiniteOwningCoefficientField
-import Hilbert16.Blueprint.FlagCalculus.OwningRoomsData
-import Hilbert16.Blueprint.FlagCalculus.OwningTruncations
-import Hilbert16.Blueprint.FlagCalculus.PacketComplexTrials.ActualPacketComplexTrial
-import Hilbert16.Blueprint.FlagCalculus.PacketComplexTrials.PacketComplexTrialConstruction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.ActualZero
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RootRoom
-import Hilbert16.Blueprint.FlagCalculus.TrialReference
-import Hilbert16.Blueprint.FlagCalculus.TubeCoherence
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.Retest.FormalArray
 /-!
 # Fixed actual implicit graphs on cofinal real rooms
 
@@ -84,15 +54,6 @@ def OrdinaryImplicitLimit.pullback (L : OrdinaryImplicitLimit P) :
 
 @[simp] theorem OrdinaryImplicitLimit.pullback_zero (L : OrdinaryImplicitLimit P) :
     L.pullback 0 = 0 := L.pullback.map_zero
-
-/-- Ordinary differentiation after pullback is the exact chain rule on
-the original ordinary germs, with its variable independent direction. -/
-theorem OrdinaryImplicitLimit.derivative_pullback (L : OrdinaryImplicitLimit P)
-    (v : Space n) (f : ComplexOrdinaryGerm (Fin.append b root)) :
-    (ComplexOrdinaryGerm.directionalDerivative v (L.pullback f)).val =
-      ((fun t => fderiv ℝ (ComplexOrdinaryGerm.representative f) (L.realInput t)
-        (fderiv ℝ L.realInput t v)) : Germ (𝓝 b) ℂ) :=
-  ComplexOrdinaryGerm.directionalDerivative_pullback v L.realInput L.real_analytic L.real_base f
 
 /-- Fixed lifted graph functions with a common cofinal real product room.
 Additional continuation information belongs to Lift; erasure retains the
@@ -184,65 +145,6 @@ theorem realDomain_open : IsOpen G.realDomain := by
   exact (G.ordinary_open.preimage (by unfold packetOrdinaryInput; fun_prop)).inter
     (G.free_open.preimage (by unfold packetFreeInput; fun_prop))
 
-/-- Genuine old real targets prove the new real room is nonempty. -/
-theorem realDomain_nonempty (O : PacketRequest m (n + q) k (Fin.append b root)) :
-    G.realDomain.Nonempty := by
-  obtain ⟨O', _, htargets⟩ := G.cofinal O
-  obtain ⟨targets⟩ := S.contextData.regime.targets_nonempty O'
-  obtain ⟨a, ha⟩ := Filter.Eventually.exists (htargets targets)
-  exact ⟨eraseGraphState (targets.point a), ha⟩
-
-/-- Real central representatives solve the original central equations
-at the actual substituted graph inputs. -/
-theorem real_equation (y : Space (n + k)) (hy : y ∈ G.realDomain) (i : Fin q) :
-    ((S.tuple.core i).realCentral (realOrdinaryGraphInput y (B.value y))
-      (R.equation_room y (G.source_room y hy.1 hy.2) (B.value y)
-        (R.root_room B (G.source_room y hy.1 hy.2)) i)).value = 0 :=
-  R.actual_zero B (G.source_room y hy.1 hy.2) i
-
-/-- Both first-band signs contain the actual original real branch. -/
-theorem real_first_band (sign : Bool) (y : Space (n + k)) (hy : y ∈ G.realDomain) :
-    ∃ r : VectorRepresentativeAt (G.atDepth sign S.context.firstBand.castSucc)
-        (G.realLift y) (fun j => (y j : ℂ)), r.value = fun j => (B.value y j : ℂ) :=
-  G.realFirstBand sign y hy.1 hy.2
-
-/-- The actual real central graph supplies the scalar representatives
-needed for each solved-coordinate packet. -/
-theorem real_coordinate (y : Space (n + k)) (hy : y ∈ G.realDomain) (i : Fin q) :
-    ∃ r : RepresentativeAt (G.central.coordinate i) (G.realLift y)
-        (fun j => (y j : ℂ)), r.value = (B.value y i : ℂ) := by
-  obtain ⟨r, hr⟩ := G.real_central y hy.1 hy.2
-  exact ⟨r.coordinate i, congrFun hr i⟩
-
-/-- The new real determination retains the old primitive determination
-at the actual original graph input. -/
-theorem real_primitive_lift (y : Space (n + k)) (hy : y ∈ G.realDomain) :
-    G.primitiveLift (G.realLift y) =
-      S.context.primitiveLift (S.context.realLift (realOrdinaryGraphInput y (B.value y))) := by
-  change S.context.primitiveLift (G.erase (G.realLift y)) = _
-  rw [G.real_lift y hy.1 hy.2]
-
-/-- The tag reading of the tested sheets: at each of its points every graph representative is
-read by a tested sheet whose lift is the erased tag itself. It is not part of the graph; it is
-the hypothesis of a transfer that keeps the erased tag. -/
-def TagSheets : Prop :=
-  ∀ sign (j : Fin m) r y, y ∈ (G.atDepth sign j.castSucc).domain r →
-    ∃ sheet : TestedSheet P sign j y, sheet.lift = G.erase ((G.atDepth sign j.castSucc).tag r) ∧
-      sheet.graph =ᶠ[𝓝 y] (G.atDepth sign j.castSucc).value r
-
-/-- The tag reading of the tested sheets gives their reading by any primitive determination,
-with the erased tag itself in any chosen first band. -/
-theorem TagSheets.sheet {G : LiftedImplicitGraph S R B} (h : G.TagSheets) {Prim : Type}
-    (prim : Tag → Prim) (first : Fin m) :
-    ∀ sign (j : Fin m) r y, y ∈ (G.atDepth sign j.castSucc).domain r →
-      ∃ sheet : TestedSheet P sign j y,
-        prim sheet.lift = prim (G.erase ((G.atDepth sign j.castSucc).tag r)) ∧
-          (j = first → sheet.lift = G.erase ((G.atDepth sign j.castSucc).tag r)) ∧
-          sheet.graph =ᶠ[𝓝 y] (G.atDepth sign j.castSucc).value r := by
-  intro sign j r y hy
-  obtain ⟨sheet, lift, graph⟩ := h sign j r y hy
-  exact ⟨sheet, congrArg prim lift, fun _ => lift, graph⟩
-
 end LiftedImplicitGraph
 
 variable {S : RealSquarePacketSystem P} {R : PacketRealImplicitRoom S}
@@ -272,52 +174,5 @@ structure ActualGraphRoomRepresentation (G : LiftedImplicitGraph S R B)
       S.context.primitiveLift V.outer.lift
   outer_germ : (G.atDepth sign (owningTailStart band)).value outer =ᶠ[𝓝 (U.input z)]
     V.outer.outerRoot.value
-
-/-- Numerical room identification preserves every independent inner
-root jet, not only the value at the selected scalar sample. -/
-theorem ActualGraphRoomRepresentation.inner_jet {G : LiftedImplicitGraph S R B}
-    {V : ActualFiniteOwningPair S R B U sign band z budget selected N r broadOrder
-      M L broadConstant C precision} (D : ActualGraphRoomRepresentation G V)
-    (word : List (ComplexDerivativeSlot (n + k))) (i : Fin q) :
-    complexIndependentJet word (fun y => (G.atDepth sign band.castSucc).value D.inner y i)
-        (U.input z) = complexIndependentJet word (fun y => V.innerRoot.value y i) (U.input z) := by
-  have h := D.inner_germ.mono (fun _ h => congrFun h i)
-  exact (complexIndependentJet_eventuallyEq h word).self_of_nhds
-
-/-- The outer root has the same full independent jet, including at the
-terminal ordinary level. -/
-theorem ActualGraphRoomRepresentation.outer_jet {G : LiftedImplicitGraph S R B}
-    {V : ActualFiniteOwningPair S R B U sign band z budget selected N r broadOrder
-      M L broadConstant C precision} (D : ActualGraphRoomRepresentation G V)
-    (word : List (ComplexDerivativeSlot (n + k))) (i : Fin q) :
-    complexIndependentJet word
-        (fun y => (G.atDepth sign (owningTailStart band)).value D.outer y i) (U.input z) =
-      complexIndependentJet word (fun y => V.outer.outerRoot.value y i) (U.input z) := by
-  have h := D.outer_germ.mono (fun _ h => congrFun h i)
-  exact (complexIndependentJet_eventuallyEq h word).self_of_nhds
-
-/-- The original finite source preparation supplies actual graph rooms
-with common constants before the member and its sample are selected.
-Source: 04-calculus.tex:795–855,889–939,1006–1087. -/
-structure ImplicitGraphRoomConstruction (G : LiftedImplicitGraph S R B)
-    {K : SheetComparisonTubeConstruction P B.value}
-    {T : PacketComplexTrialConstruction S R B K}
-    (rooms : FiniteOwningRoomConstruction S R B K T) where
-  realize : ∀ (O : PacketRequest m n k b) (budget : ℝ) (N : ℕ), K.order < N →
-    ∀ (ι : Type) (A : ControlledPacketTests F b
-      (K.plan (T.prepare (rooms.prepare O budget) N)).working ι),
-    A.Covers (K.plan (T.prepare (rooms.prepare O budget) N)).comparisons →
-    ∀ reference : RealImplicitReferenceFamily S R.problem B A,
-    ∀ broadConstant : ℝ, 0 < broadConstant →
-      ∃ (H : RateThreshold m) (M L C precision : ℝ) (start : ι → ℝ),
-        1 ≤ M ∧ 1 ≤ L ∧ 0 < C ∧ 0 < precision ∧
-        (∀ i, max (reference.start i) (A.test i).workingAnchor ≤ start i) ∧
-        (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-        ∀ i sign band z, z ∈ ((A.test i).geometry.room sign band).fringe →
-          start i < z.re → 0 < signedHeight sign z →
-          A.threshold.Ready (A.test i).path z.re → H.Ready (A.test i).path z.re →
-          ∃ V : ActualFiniteOwningPair S R B (A.test i) sign band z budget
-              (rooms.selected O budget sign band) N O.jetOrder K.tubeOrder M L broadConstant C precision,
-            Nonempty (ActualGraphRoomRepresentation G V)
 
 end Hilbert16.Blueprint

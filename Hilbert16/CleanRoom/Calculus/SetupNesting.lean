@@ -1,23 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-! # The rooms of a contour setup inside those of a wider geometry
 
 A setup with smaller join angles and a smaller side power has its working room of a column inside the room of a wider
 geometry, with the previous good contour below and the side above, when the determinations are close there.
 Source: `02-flags.tex:581–634,659–697,729–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,46 +73,8 @@ theorem setup_nested {D : Bool → Fin m → BandDetermination P} {N : ℕ} {sta
   have h' := h s p
   rwa [side] at h'
 
-/-- The part of a band of a geometry which is used for the sheets of the band. The first band reaches down to the side of
-its counterpart on the other side of the real ray. Source: `02-flags.tex:581–634`; `03-separation.tex:114–147,276–277`. -/
-def bandLow (G : AngularGeometry P) (sign : Bool) (j : Fin m) (u : ℝ) : ℝ :=
-  if j.val = 0 then -(G.room (!sign) j).side u else (G.room sign j).lower u
-
-theorem bandLow_continuous (G : AngularGeometry P) (sign : Bool) (j : Fin m) : Continuous (bandLow G sign j) := by
-  unfold bandLow
-  by_cases h : j.val = 0
-  · simp only [h, if_true]
-    exact (G.room (!sign) j).continuous_side.neg
-  · simp only [h, if_false]
-    exact (G.room sign j).continuous_lower
-
-/-- The points of a band beyond a start. -/
-def bandRegion (G : AngularGeometry P) (start : ℝ) (sign : Bool) (j : Fin m) : Set ℂ :=
-  {z | start < z.re ∧ bandLow G sign j z.re < signedHeight sign z ∧ signedHeight sign z < (G.room sign j).side z.re}
-
 theorem signedHeight_continuous (sign : Bool) : Continuous (signedHeight sign) :=
   continuous_const.mul Complex.continuous_im
-
-theorem bandRegion_open (G : AngularGeometry P) (start : ℝ) (sign : Bool) (j : Fin m) :
-    IsOpen (bandRegion G start sign j) :=
-  (isOpen_lt continuous_const Complex.continuous_re).inter
-    ((isOpen_lt ((bandLow_continuous G sign j).comp Complex.continuous_re) (signedHeight_continuous sign)).inter
-      (isOpen_lt (signedHeight_continuous sign) ((G.room sign j).continuous_side.comp Complex.continuous_re)))
-
-/-- The points of a band on or above the real ray lie in its room. -/
-theorem bandRegion_room {G : AngularGeometry P} {start : ℝ} (late : G.commonStart ≤ start) {sign : Bool} {j : Fin m} {z : ℂ}
-    (hz : z ∈ bandRegion G start sign j) (up : 0 ≤ signedHeight sign z) : z ∈ (G.room sign j).domain := by
-  obtain ⟨past, low, high⟩ := hz
-  have started : (G.room sign j).start < z.re := by rw [G.common_start]; exact late.trans_lt past
-  have order := (G.room sign j).ordered z.re started
-  have width := (G.room sign j).side_positive z.re started
-  refine ⟨started, ?_, by linarith [order.2.2]⟩
-  by_cases h : j.val = 0
-  · have ray := (G.root_ray j h sign z.re started).2.1
-    have zero : signedHeight sign ((z.re : ℝ) : ℂ) = 0 := by simp [signedHeight]
-    rw [zero, Complex.ofReal_re] at ray
-    exact ray.trans_le up
-  · simpa only [bandLow, h, if_false] using low
 
 /-- The restriction of a determination to a smaller open set. -/
 def BandDetermination.cutTo (S : BandDetermination P) {U : Set ℂ} (opened : IsOpen U) : BandDetermination P where
@@ -137,8 +86,5 @@ def BandDetermination.cutTo (S : BandDetermination P) {U : Set ℂ} (opened : Is
   logarithm_smooth i := (S.logarithm_smooth i).mono inter_subset_left
   free_identity z hz := S.free_identity z hz.1
   dependency_identity z hz := S.dependency_identity z hz.1
-
-#print axioms setup_nested
-#print axioms bandRegion_room
 
 end Hilbert16.CleanRoom

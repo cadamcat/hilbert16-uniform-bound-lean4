@@ -1,21 +1,5 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalSlopeGevrey
-import Hilbert16.AdditiveA.FormalTransform
 import Hilbert16.AdditiveA.FormalTransformGevrey
-import Hilbert16.AdditiveA.FormalTransformResidual
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.Pending.DerivCauchy
-import Hilbert16.AdditiveA.Pending.EulerCauchy
-import Hilbert16.AdditiveA.Pending.ForcingCenter
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.AdditiveA.Pending.FormalTransformZero
-import Hilbert16.AdditiveA.Pending.SumGeomDeriv
 import Hilbert16.AdditiveA.Pending.TransformResidualOrder
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The residual of the formal fiber change at small `h` -/
 
 noncomputable section
@@ -50,55 +34,6 @@ private lemma sum_geom_le_two {q : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1 / 2) (n : 
     ∑ j ∈ Finset.range n, q ^ j ≤ ∑ j ∈ Finset.range n, (1 / 2 : ℝ) ^ j :=
       Finset.sum_le_sum fun j _ => hp j
     _ ≤ 2 := sum_half_pow_le_two n
-
-private lemma sum_nat_mul_geom_le_four {q : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1 / 2)
-    (n : ℕ) :
-    ∑ j ∈ Finset.range n, (j : ℝ) * q ^ j ≤ 4 := by
-  have hp : ∀ j : ℕ, (j : ℝ) * q ^ j ≤ ((j : ℝ) + 1) * (1 / 2 : ℝ) ^ j := by
-    intro j
-    have hpow : q ^ j ≤ (1 / 2 : ℝ) ^ j := pow_le_pow_left₀ hq0 hq j
-    have hmul := mul_le_mul_of_nonneg_left hpow (Nat.cast_nonneg j : (0 : ℝ) ≤ j)
-    calc
-      (j : ℝ) * q ^ j ≤ (j : ℝ) * (1 / 2 : ℝ) ^ j := hmul
-      _ ≤ ((j : ℝ) + 1) * (1 / 2 : ℝ) ^ j := by
-        exact mul_le_mul_of_nonneg_right (by linarith)
-          (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) j)
-  calc
-    ∑ j ∈ Finset.range n, (j : ℝ) * q ^ j ≤
-        ∑ j ∈ Finset.range n, ((j : ℝ) + 1) * (1 / 2 : ℝ) ^ j :=
-      Finset.sum_le_sum fun j _ => hp j
-    _ ≤ 4 := sum_succ_mul_half_pow_le n
-
-private lemma sum_geom_tail_le_two_mul {q : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1 / 2)
-    (J : ℕ) (hJ : 1 ≤ J) :
-    ∑ j ∈ Finset.Ico 1 J, q ^ j ≤ 2 * q := by
-  have htail :
-      ∑ j ∈ Finset.Ico 1 J, q ^ j = q * ∑ i ∈ Finset.range (J - 1), q ^ i := by
-    calc
-      ∑ j ∈ Finset.Ico 1 J, q ^ j = ∑ i ∈ Finset.range (J - 1), q ^ (i + 1) := by
-        symm
-        refine Finset.sum_bij (fun i _ => i + 1) ?_ ?_ ?_ ?_
-        · intro i hi
-          rw [Finset.mem_range] at hi
-          simp only [Finset.mem_Ico]
-          omega
-        · intro i hi i' hi' heq
-          exact Nat.add_right_cancel heq
-        · intro j hj
-          rw [Finset.mem_Ico] at hj
-          refine ⟨j - 1, ?_, by omega⟩
-          rw [Finset.mem_range]
-          omega
-        · intro i hi
-          rfl
-      _ = q * ∑ i ∈ Finset.range (J - 1), q ^ i := by
-        simp_rw [pow_succ]
-        rw [← Finset.sum_mul]
-        ring
-  calc
-    ∑ j ∈ Finset.Ico 1 J, q ^ j = q * ∑ i ∈ Finset.range (J - 1), q ^ i := htail
-    _ ≤ q * 2 := mul_le_mul_of_nonneg_left (sum_geom_le_two hq0 hq (J - 1)) hq0
-    _ = 2 * q := by ring
 
 private lemma sum_shifted_geom_le_two_mul {q : ℝ} (hq0 : 0 ≤ q) (hq : q ≤ 1 / 2)
     (n : ℕ) :
@@ -512,56 +447,6 @@ private theorem formalField_analyticOn_state (S : AdditiveASpec) {ρ η : ℝ}
           Fin.append (Fin.append slowCoords (fun _ : Fin 1 => v)) etaCoords := rfl
       simpa [hargs] using hdom)
   exact hfield.comp (formalFieldArgs_analyticAt_state S X v)
-
-private theorem formalField_state_lipschitz (S : AdditiveASpec) {ρ η : ℝ}
-    (hρS : ρ ≤ S.profileRadius) (hηS : η ≤ S.parameterRadius)
-    {X : FormalPoint S} (hX : X ∈ formalRoom S ρ η)
-    {v w : ℂ} (hv : ‖v‖ ≤ S.stateRadius / 2) (hw : ‖w‖ ≤ S.stateRadius / 2) :
-    ‖formalField S X v - formalField S X w‖ ≤
-      2 * S.field.bound / S.stateRadius * ‖v - w‖ := by
-  let g : ℂ → ℂ := formalField S X
-  have hdiffOn : DifferentiableOn ℂ g (ball 0 S.stateRadius) :=
-    (formalField_analyticOn_state S hρS hηS hX).differentiableOn
-  have hbound : ∀ z ∈ ball (0 : ℂ) S.stateRadius, ‖g z‖ ≤ S.field.bound := by
-    intro z hz
-    have hz' : ‖z‖ < S.stateRadius := by simpa [mem_ball_zero_iff] using hz
-    exact formalField_bound_on_formalRoom S hρS hηS hX hz'
-  have hderiv : ∀ z ∈ closedBall (0 : ℂ) (S.stateRadius / 2),
-      ‖deriv g z‖ ≤ 2 * S.field.bound / S.stateRadius := by
-    intro z hz
-    have hz' : ‖z‖ ≤ S.stateRadius / 2 := by
-      simpa [mem_closedBall_zero_iff] using hz
-    have hzball : z ∈ ball (0 : ℂ) S.stateRadius := by
-      rw [mem_ball_zero_iff]
-      linarith [S.stateRadius_positive]
-    have hC := norm_deriv_le_of_ball hdiffOn hbound hzball
-    have hden : S.stateRadius / 2 ≤ S.stateRadius - ‖z‖ := by linarith
-    have hhalf : 0 < S.stateRadius / 2 := div_pos S.stateRadius_positive (by norm_num)
-    calc
-      ‖deriv g z‖ ≤ S.field.bound / (S.stateRadius - ‖z‖) := by
-        simpa only [sub_zero] using hC
-      _ ≤ S.field.bound / (S.stateRadius / 2) :=
-        div_le_div_of_nonneg_left S.field.bound_positive.le hhalf hden
-      _ = 2 * S.field.bound / S.stateRadius := by field_simp [ne_of_gt S.stateRadius_positive]
-  have hconvex : Convex ℝ (closedBall (0 : ℂ) (S.stateRadius / 2)) :=
-    convex_closedBall _ _
-  have hv' : v ∈ closedBall (0 : ℂ) (S.stateRadius / 2) := by
-    rw [mem_closedBall_zero_iff]
-    exact hv
-  have hw' : w ∈ closedBall (0 : ℂ) (S.stateRadius / 2) := by
-    rw [mem_closedBall_zero_iff]
-    exact hw
-  have hLip := Convex.norm_image_sub_le_of_norm_deriv_le (f := g)
-    (s := closedBall (0 : ℂ) (S.stateRadius / 2)) (x := v) (y := w)
-    (fun z hz => by
-      have hz' : ‖z‖ ≤ S.stateRadius / 2 := by
-        simpa [mem_closedBall_zero_iff] using hz
-      have hzball : z ∈ ball (0 : ℂ) S.stateRadius := by
-        rw [mem_ball_zero_iff]
-        linarith [S.stateRadius_positive]
-      exact hdiffOn.differentiableAt (isOpen_ball.mem_nhds hzball))
-    hderiv hconvex hv' hw'
-  simpa [norm_sub_rev] using hLip
 
 private lemma formalRoom_isOpen_residual (S : AdditiveASpec) (ρ η : ℝ) :
     IsOpen (formalRoom S ρ η) := by

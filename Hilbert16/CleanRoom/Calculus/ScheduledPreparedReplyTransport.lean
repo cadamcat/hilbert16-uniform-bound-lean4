@@ -1,46 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListPower
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedFrameAnswers
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.Tools.JointLawListRecut
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
 /-! # Transport of the precision of the selected reply -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
@@ -97,9 +63,5 @@ theorem PreparedListAnswerData.RepliesAtControls.recut {U : Set (Space n)} {X : 
   intro e i t after target good
   have safe := column e i t after target good
   exact ⟨safe.growth, safe.entering, safe.background_growth, safe.background_entering⟩
-
-#print axioms PreparedListAnswerData.RepliesAtControls.sameFrame
-#print axioms PreparedListAnswerData.RepliesAtControls.atPower
-#print axioms PreparedListAnswerData.RepliesAtControls.recut
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

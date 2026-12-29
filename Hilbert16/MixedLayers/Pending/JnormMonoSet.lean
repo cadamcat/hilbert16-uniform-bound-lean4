@@ -1,5 +1,3 @@
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.SnormMonoSet
 /-!
 # Monotonicity of the joint norm in the index set

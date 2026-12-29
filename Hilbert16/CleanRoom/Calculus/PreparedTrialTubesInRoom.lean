@@ -1,36 +1,10 @@
 import Mathlib.Topology.MetricSpace.Thickening
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchLimit
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.CutColumns
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.PreparedCleanupProbeAroundImage
 import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedClosedTrialRoom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.CleanRoom.Calculus.PreparedCleanupProbeAroundImage
 /-! # Compact trial tubes in the selected earlier ordinary room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -97,26 +71,6 @@ theorem SheetGraph.exists_preparedTrialTubes_uniformNeighbourhood (G : SheetGrap
   exact (dist_triangle _ (Blueprint.complexify (Fin.append x (G.wide.value (Fin.append x p)))) _).trans
     (by linarith [mem_closedBall.mp hy])
 
-/-- If the closed caller box maps under the limiting ordinary graph into
-the selected earlier room, the actual real trial centres there have a
-common positive tube lying in that room beyond one far threshold.
-Source: `04-calculus.tex:46–77,663–694,839–869`. -/
-theorem SheetGraph.exists_preparedTrialTubes_of_closedLimitImage (G : SheetGraph X L weight)
-    {U : Set (ComplexSpace (n + q))} (opened : IsOpen U)
-    (centreIn : Blueprint.complexify (Fin.append b u) ∈ U) :
-    ∃ κ : ℝ, 0 < κ ∧
-      let near := ball (Blueprint.complexify b) κ ∩ (L.complexDomain ∩ L.complexInput ⁻¹' U)
-      IsOpen near ∧ Blueprint.complexify b ∈ near ∧
-      ∀ room : OrdinaryRoom n b, closure room.larger ⊆ near →
-      ∃ (δ T : ℝ), 0 < δ ∧ 0 ≤ T ∧ ∀ x : Space n, Blueprint.complexify x ∈ closure room.larger →
-        ∀ p ∈ farFree F T, Fin.append x p ∈ G.room.problem.sourceDomain →
-        closedBall (Blueprint.complexify (Fin.append x (G.wide.value (Fin.append x p)))) δ ⊆ U := by
-  obtain ⟨κ, κ0, select⟩ := G.exists_preparedTrialTubes_uniformNeighbourhood
-  exact ⟨κ, κ0, select opened centreIn⟩
-
-#print axioms SheetGraph.exists_preparedTrialTubes_uniformNeighbourhood
-#print axioms SheetGraph.exists_preparedTrialTubes_of_closedLimitImage
-
 /-- Real read centres on a compact caller lie inside the selected probe
 at every ready trial column. The local branch neighbourhood is fixed
 before choosing the probe.
@@ -157,8 +111,6 @@ theorem SheetGraph.exists_prepared_readRoom_forProbe
   have far := free i z.re cut.le ready₂
   exact ⟨column.column, column.inside,
     realClose _ (subset_closure range) _ far column.column.source (mem_closedBall_self δ0.le)⟩
-
-#print axioms SheetGraph.exists_prepared_readRoom_forProbe
 
 /-- A compact caller in the limiting preimage of a convex ambient room
 selects a fitted probe. The same local branch ball works for all such
@@ -205,7 +157,5 @@ theorem SheetGraph.exists_preparedProbe_aroundCaller (G : SheetGraph X L weight)
   obtain ⟨_, _, read⟩ := select probe
   exact ⟨probe, closureFit, fun fam room => read fam room
     (fun z hz => ⟨(fits hz).1, domain hz, imageFit (mem_image_of_mem L.complexInput hz)⟩)⟩
-
-#print axioms SheetGraph.exists_preparedProbe_aroundCaller
 
 end Hilbert16.CleanRoom

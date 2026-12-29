@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
 import Hilbert16.CleanRoom.Calculus.NumberBoundedSlopePackage
 import Hilbert16.CleanRoom.Calculus.NumberLargeSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.SourceRatiosPackage
 /-! # Source ratios with their factors as functions of the parameters
 
@@ -23,8 +10,6 @@ with the comparison `sourceRatioComparison B.comparison` and the factors `bounde
 `boundedCentralSlopeFactor` and `largeSlopeSourceFactor`: they read the source precision, the proxies' comparison
 constant, the sum of the angle bounds, a common lower bound of the angles, the speed number and a lower bound of the
 positive coefficients. Source: `03-separation.tex:522–795,1376–1379`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -129,75 +114,7 @@ def ExplicitSourceRatios.toRatios {G : CoupledFamily A E p ell} {B : CoupledProx
     exact ⟨1, X.largeFactor ρ, one_pos, X.largeFactor_positive ρ hρ, H, hH, h⟩
   escape := X.escape
 
-theorem ExplicitSourceRatios.toRatios_far {G : CoupledFamily A E p ell} {B : CoupledProxyFamily G}
-    (X : ExplicitSourceRatios G B) : X.toRatios.far = X.far := rfl
-
 theorem ExplicitSourceRatios.toRatios_comparison {G : CoupledFamily A E p ell} {B : CoupledProxyFamily G}
     (X : ExplicitSourceRatios G B) : X.toRatios.comparison = X.comparison := rfl
-
-/-- Source ratios with the comparison `sourceRatioComparison B.comparison` and the factors of the source mechanisms,
-for a common lower bound `e` of the angles, a speed number `N` past a level `L₀` and a lower bound `acoef` of the
-positive coefficients. Source: `03-separation.tex:522–795,1376–1379`. -/
-theorem exists_explicit_source_ratios (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (S : CoupledSourceEnvelope G)
-    (B : CoupledProxyFamily G) (growth : CoupledProxyGrowth G B)
-    (e : ℝ) (he : 0 < e) (heps : ∀ i j, e ≤ (A.test i).geometry.epsilon j)
-    (N L₀ : ℝ) (hN : 0 ≤ N)
-    (hspeed : ∀ i (j : Fin m) (hj : j.val + 1 < m) u, (A.test i).geometry.commonStart < u →
-      L₀ ≤ (A.test i).path.referenceLog ⟨j.val + 1, hj⟩ u →
-      L₀ ≤ (A.test i).path.referenceLog j u - (A.test i).path.referenceLog ⟨j.val + 1, hj⟩ u →
-      ((A.test i).path.rate j u - (A.test i).path.rate ⟨j.val + 1, hj⟩ u) /
-          ((A.test i).path.referenceLog j u - (A.test i).path.referenceLog ⟨j.val + 1, hj⟩ u) ≤
-        N * (A.test i).path.rate ⟨j.val + 1, hj⟩ u)
-    (acoef : ℝ) (hacoefpos : 0 < acoef)
-    (hacoeff : ∀ r child, 0 < F.coefficient r child → acoef ≤ F.coefficient r child) :
-    ∃ X : ExplicitSourceRatios G B,
-      X.comparison = sourceRatioComparison B.comparison ∧
-      (∀ ρ M, X.boundedFactor ρ M =
-        boundedSlopeFactor G.sourcePrecision B.comparison ρ M (∑ j, Q.epsilon j) e) ∧
-      (∀ ρ low high, X.centralFactor ρ low high =
-        boundedCentralSlopeFactor G.sourcePrecision B.comparison ρ high (∑ j, Q.epsilon j) e) ∧
-      (∀ ρ, X.largeFactor ρ = largeSlopeSourceFactor N B.comparison ρ acoef (∑ r, ∑ l, |F.coefficient r l|)) := by
-  obtain ⟨far₁, h₁, hfringe⟩ := exists_proxy_fringe_comparisons_absolute Q B
-  obtain ⟨far₂, _, hcentral⟩ := exists_proxy_central_comparisons_explicit B
-  let far := combineCoupledFarThreshold far₁ far₂
-  have hεs : 0 ≤ ∑ j, Q.epsilon j := Finset.sum_nonneg fun j _ => (Q.epsilon_positive j).le
-  have hSall : 0 ≤ ∑ r, ∑ l, |F.coefficient r l| :=
-    Finset.sum_nonneg fun r _ => Finset.sum_nonneg fun l _ => abs_nonneg _
-  have hcomp : 0 < sourceRatioComparison B.comparison := lt_max_of_lt_left proxyFringeComparison_pos
-  refine ⟨{
-    far := far
-    proxy_ready := fun i u h => h₁ i u (combineCoupledFarThreshold_ready h).1
-    comparison := sourceRatioComparison B.comparison
-    comparison_positive := hcomp
-    fringe_comparison := fun i sign hp a ha hready =>
-      hfringe (sourceRatioComparison B.comparison) (le_max_left _ _) i sign hp a ha
-        (combineCoupledFarThreshold_ready hready).1
-    central_comparison := fun i a ha hready => by
-      obtain ⟨hlow, hhigh⟩ := hcentral i a ha (combineCoupledFarThreshold_ready hready).2
-      have hs : 0 < (A.test i).path.scale p a.re := Real.exp_pos _
-      have hc₂ : 0 < proxyCentralComparison B.comparison := proxyCentralComparison_pos B.comparison_positive
-      exact ⟨(div_le_div_of_nonneg_left hs.le hc₂ (le_max_right _ _)).trans hlow,
-        hhigh.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hs.le)⟩
-    boundedFactor := fun ρ M => boundedSlopeFactor G.sourcePrecision B.comparison ρ M (∑ j, Q.epsilon j) e
-    boundedFactor_positive := fun ρ M _ _ => boundedSlopeFactor_pos G.sourcePrecision_positive hεs he
-    bounded_slope := fun ρ M hρ hM => exists_bounded_slope_source_ratio_explicit G Q B far e he (fun i j _ => heps i j) ρ M hρ hM
-    centralFactor := fun ρ _ high =>
-      boundedCentralSlopeFactor G.sourcePrecision B.comparison ρ high (∑ j, Q.epsilon j) e
-    centralFactor_positive := fun ρ low high _ _ _ =>
-      boundedCentralSlopeFactor_pos G.sourcePrecision_positive hεs he
-    bounded_central_slope := fun ρ low high hρ hlow hlh =>
-      exists_bounded_central_slope_source_ratio_explicit G Q B far e he (fun i j _ => heps i j) ρ low high hρ hlow hlh
-    largeFactor := fun ρ => largeSlopeSourceFactor N B.comparison ρ acoef (∑ r, ∑ l, |F.coefficient r l|)
-    largeFactor_positive := fun ρ hρ => largeSlopeSourceFactor_pos B.comparison_positive hρ hacoefpos hSall
-    large_slope := fun ρ hρ => by
-      obtain ⟨M, hM1, _, H, hH, h⟩ :=
-        exists_large_slope_source_ratio_explicit G Q B far N L₀ hN hspeed acoef hacoefpos hacoeff ρ hρ
-      subst hM1
-      exact ⟨H, hH, h⟩
-    escape := exists_source_escape G Q S B growth far }, rfl, fun _ _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩
-
-#print axioms ExplicitSourceRatios.toRatios
-#print axioms exists_explicit_source_ratios
 
 end Hilbert16.CleanRoom

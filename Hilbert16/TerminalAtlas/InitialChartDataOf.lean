@@ -1,44 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedFamilyData
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CertifiedAimed
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CertifiedContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CertifiedProbes
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonContinuationFamily
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.FlagEvaluation
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.CertifiedProbes
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.ForwardProduction
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.IndependentGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.IndependentTests
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanFits
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlannedResponse
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Planning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeControlledGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeFamilyData
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeRequest
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeTargets
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeVariations
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProfiledHistories
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RawEvaluation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ReferenceRegime
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RequestGrowth
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RetainedGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedControlledFamily
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedFamily
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedTest
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedVariations
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SelectedFamilyFacts
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.StateContinuation
 /-!
 # The literal initial chart data
 

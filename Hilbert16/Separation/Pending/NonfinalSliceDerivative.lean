@@ -1,28 +1,8 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BarrierDerivative
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.OuterPhase
+import Hilbert16.Separation.Pending.NonfinalProxyAssembly
 import Hilbert16.Separation.Pending.FirstBandDerivativeAlgebra
 import Hilbert16.Separation.Pending.LaterScaleSpeeds
-import Hilbert16.Separation.Pending.NonfinalProxyAssembly
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RootNarrowing
 /-!
 Signed vertical derivative of the biased barrier at a nonfinal retained index,
 on a vertical slice at or above the good contour and below the side, given a

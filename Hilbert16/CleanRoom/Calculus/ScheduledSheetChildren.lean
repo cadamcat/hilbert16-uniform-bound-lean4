@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledPrimaryCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledSecondChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialNegative
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
+import Hilbert16.CleanRoom.Calculus.ChartCarried
+import Hilbert16.CleanRoom.Calculus.ScheduledSecondChildren
+import Hilbert16.CleanRoom.Calculus.ScheduledPrimaryCleanup
 import Hilbert16.CleanRoom.Calculus.WindowSheetCommonReserveCleanup
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The second trial bound at the primary sheet marks
 
 The primary sheet and its earlier representative agree at every
@@ -34,7 +11,6 @@ selected trial. The trial on the higher order family therefore
 pays the negative jets with the original next-band determination.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:494–537,839–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -103,7 +79,5 @@ theorem WindowSheetService.childJets_of_common_reserve (Y : WindowSheetService G
     funext fun i => Prod.ext (points i).1 (points i).2.1
   have read := paid.sameTests shortTests threshold
   rwa [coords, owners, lifts] at read
-
-#print axioms WindowSheetService.childJets_of_common_reserve
 
 end Hilbert16.CleanRoom.Series

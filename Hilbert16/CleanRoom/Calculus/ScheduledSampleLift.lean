@@ -1,48 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
 import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledFittedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledGuardedAdvance
 import Hilbert16.CleanRoom.Calculus.ScheduledSampleSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawEvaluationAtSample
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawRealAxisTests
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomTaylor
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.ScheduledFittedReply
 /-! # The lift of an actual native sample on the scheduled member
 
 The chosen family is evaluated on the earlier fitted room and
@@ -52,7 +10,6 @@ history and its bound for every paid request.
 Source: `03-separation.tex:91–112,142–147,1211–1299,1335–1354`;
 `04-calculus.tex:34–77,223–241,704–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan
@@ -254,7 +211,5 @@ theorem liftOfOffer {V : RoomComplexPathSupply C ctx} {mark : (ℂ → Fin k →
   exact ⟨L, rfl, rooms.selected_angular R ι B admittedWorking (fun i => (E' i).flag),
     again B E' accepted, ⟨supplyGrowth, inRooms⟩, supplyCarried, markedEvaluation, zeros, constraints⟩
 
-
-#print axioms liftOfOffer
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan

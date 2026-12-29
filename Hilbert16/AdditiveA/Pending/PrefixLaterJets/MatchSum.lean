@@ -1,12 +1,4 @@
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 /-! # Degree bounds of matched multi-indices -/
 
 noncomputable section

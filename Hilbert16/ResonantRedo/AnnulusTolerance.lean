@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ResonantRedo.StateDerivative
 /-! # Tolerance of a monomial annulus
 
@@ -52,34 +51,5 @@ theorem linearAnnulus_amplitude_from_derivative {P : ScalarIdentityPiece A} {ε 
   have hHas := linearAnnulus_formula_hasDerivAt N hx
   rw [hHas.deriv] at hderiv
   exact linearAnnulus_small_amplitude N hε hx hderiv
-
-/-- Distance from a resonance after one logarithmic correction.
-Source: 09-subdivision.tex:607–615. -/
-theorem weighted_error_le {A α F L : ℝ} :
-    |A * (F + L) - α| ≤ |A - α| + |A| * |F + L - 1| := by
-  have hsplit : A * (F + L) - α = (A - α) + A * (F + L - 1) := by ring
-  refine (congrArg abs hsplit).trans_le ((abs_add_le _ _).trans ?_)
-  rw [abs_mul]
-
-theorem linearAnnulus_weighted_error {P : ScalarIdentityPiece A} {ε : ℝ}
-    (N : AnnulusForm P ε) {x : Space (a + 2)} (hx : x ∈ P.region) (α : ℝ) :
-    let p := fun j : Fin a => x (Fin.castAdd 2 j)
-    let τ := (P.coordinate x).1
-    let z := (P.coordinate x).2
-    |N.amplitude p * (N.factor.value p (N.profiles.value p τ z) 0 +
-        annulusLogCorrection N p τ z) - α| ≤
-      |N.amplitude p - α| + |N.amplitude p| * ε := by
-  intro p τ z
-  have hnear := annulusLogCorrection_near_one N hx
-  refine (weighted_error_le (A := N.amplitude p) (α := α)
-    (F := N.factor.value p (N.profiles.value p τ z) 0)
-    (L := annulusLogCorrection N p τ z)).trans ?_
-  have hmul := mul_le_mul_of_nonneg_left hnear.le (abs_nonneg (N.amplitude p))
-  linarith
-
-#print axioms AnnulusForm.weaken
-#print axioms linearAnnulus_amplitude_from_derivative
-#print axioms weighted_error_le
-#print axioms linearAnnulus_weighted_error
 
 end Hilbert16.ResonantRedo

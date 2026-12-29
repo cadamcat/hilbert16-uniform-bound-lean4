@@ -1,8 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableOperations
 import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Definable finite nonnegative maxima -/
 
 noncomputable section
@@ -28,21 +24,6 @@ theorem le_nonnegativeMaximum (m : ℕ) (f : Fin m → ℝ) (j : Fin m) :
   | succ m ih =>
     exact Fin.lastCases (le_max_right _ _)
       (fun k => (ih (fun i => f i.castSucc) k).trans (le_max_left _ _)) j
-
-theorem nonnegativeMaximum_le (m : ℕ) (f : Fin m → ℝ) {M : ℝ}
-    (hM : 0 ≤ M) (hf : ∀ j, f j ≤ M) : nonnegativeMaximum m f ≤ M := by
-  induction m with
-  | zero => exact hM
-  | succ m ih => exact max_le (ih _ (fun j => hf j.castSucc)) (hf (Fin.last m))
-
-theorem nonnegativeMaximum_eq_zero_iff (m : ℕ) (f : Fin m → ℝ) (hf : ∀ j, 0 ≤ f j) :
-    nonnegativeMaximum m f = 0 ↔ ∀ j, f j = 0 := by
-  constructor
-  · intro h j
-    exact le_antisymm (by simpa only [h] using le_nonnegativeMaximum m f j) (hf j)
-  · intro h
-    exact le_antisymm (nonnegativeMaximum_le m f (le_refl 0) (fun j => (h j).le))
-      (nonnegativeMaximum_nonneg m f)
 
 theorem exists_eq_nonnegativeMaximum (m : ℕ) (f : Fin m → ℝ)
     (hpos : 0 < nonnegativeMaximum m f) : ∃ j, f j = nonnegativeMaximum m f := by
@@ -86,11 +67,5 @@ theorem globallySubanalyticOn_nonnegativeMaximum {n m : ℕ} {U : Set (Space n)}
   | zero => simpa only [nonnegativeMaximum, map_zero] using
       globallySubanalytic_polynomialGraphOn hU (0 : MvPolynomial (Fin n) ℝ)
   | succ m ih => exact globallySubanalyticOn_max (ih _ (fun j => hf j.castSucc)) (hf (Fin.last m))
-
-#print axioms le_nonnegativeMaximum
-#print axioms nonnegativeMaximum_eq_zero_iff
-#print axioms exists_eq_nonnegativeMaximum
-#print axioms globallySubanalyticOn_max
-#print axioms globallySubanalyticOn_nonnegativeMaximum
 
 end Hilbert16.ScalarSubdivision

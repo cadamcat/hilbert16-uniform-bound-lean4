@@ -1,32 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComparablePoleFreeBins
-import Hilbert16.ScalarSubdivision.ComparableRationalPolynomials
-import Hilbert16.ScalarSubdivision.ComparableStateCharts
 import Hilbert16.ScalarSubdivision.ComparableUniformBoxForms
-import Hilbert16.ScalarSubdivision.ComparableZeroSubdivision
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.FarContactSubdivision
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.ComparableZeroSubdivision
 /-! # Complete comparable subdivisions into zero fields or uniform boxes -/
 
 noncomputable section
@@ -94,8 +68,5 @@ theorem PreparedPoleBand.comparable_initialForms
   obtain ⟨center, hcenter, _⟩ := hD k
   rw [hcenter]
   exact E.comparable_bin_initialForms hformula hupper P c hH hpos hsep r hrat center δ hδpos hδ
-
-#print axioms PreparedPoleBand.comparable_bin_initialForms
-#print axioms PreparedPoleBand.comparable_initialForms
 
 end Hilbert16.ScalarSubdivision

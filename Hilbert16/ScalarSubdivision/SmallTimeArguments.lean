@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.CoverAssembly
+import Hilbert16.ScalarSubdivision.PureTimeContactCharts
 /-! # Open physical pieces where all pure-time arguments are small -/
 
 noncomputable section
@@ -99,9 +90,5 @@ def smallTimeArgumentsPiece (P : ScalarIdentityPiece A)
   restrictScalarPiece P (smallTimeArgumentsRegion P b r δ) (fun _ hx => hx.1)
     (smallTimeArgumentsRegion_fiber_open P b r δ)
     (smallTimeArgumentsRegion_definable P hb hbase r δ)
-
-#print axioms timeArgumentWeight_definable
-#print axioms smallTimeArgumentsRegion_fiber_open
-#print axioms smallTimeArgumentsPiece
 
 end Hilbert16.ScalarSubdivision

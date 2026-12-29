@@ -1,32 +1,15 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.GraphLogPhase
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
+import Hilbert16.CleanRoom.Calculus.GraphLogPhase
 import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
+import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
+import Hilbert16.CleanRoom.Tools.JointLawControlDemand
 /-! # The horizontal phase of a carried family below its sides
 
 One answered request with the empty derivative word bounds the horizontal derivative of the own phase of every band
 below its side, on each carried family which pays the controls of this request. The constant is common to the family.
 Source: `02-flags.tex:352–364,389–407,581–597`; `04-calculus.tex:46–77,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -102,8 +85,6 @@ theorem horizontalPhase_belowSide {chart : FamilyCarrier C} {growth : PacketRequ
   rw [family] at result window
   exact result inside ⟨past.le, window⟩ ((A.geometry_error_bound i z.re past.le).trans (small z.re late))
     fun l le => orderedLogs_le ordered le
-
-#print axioms horizontalPhase_belowSide
 
 end Hilbert16.CleanRoom.JointGrowth
 
@@ -186,8 +167,5 @@ theorem trackedPhase_past_readingCut (B₃ : ControlledPacketTests F b W ι)
   have past := ((B₅.test i).geometry.common_start sign j).symm.trans_lt here.1
   have after : (B₃.test i).geometry.commonStart + d < z.re := (start₅ i).trans_lt past
   linarith [(B₃.test i).geometry_backstep, reading.backstep_positive]
-
-#print axioms horizontalPhase_belowSide_of_reserved
-#print axioms trackedPhase_past_readingCut
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

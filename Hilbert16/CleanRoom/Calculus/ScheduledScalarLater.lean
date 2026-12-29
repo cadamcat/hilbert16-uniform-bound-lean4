@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPhaseWords
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledParentEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
+import Hilbert16.CleanRoom.Calculus.ReservedWindowPhaseWords
+import Hilbert16.CleanRoom.Calculus.ScheduledParentEntries
 /-! # Scheduled continuations of a scalar phase
 
 The child request acts strictly after all held joins. Its new labels
@@ -32,7 +12,6 @@ empty word already present at the previous level.
 Source: `03-separation.tex:115–147,191–205,1053–1115,1211–1255`;
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -137,26 +116,6 @@ theorem laterAtRestrictedAngles {R Q : PacketRequest m n k b} {cap : Fin m → �
       buffers, safe, collar, norms, kept⟩
   exact ⟨payment, extension⟩
 
-#print axioms laterAtRestrictedAngles
-
-/-- Only the new join angles may be narrowed by a common cap. -/
-theorem ScheduledScalarData.GuardedLater.withAngularCap {P : ScheduledScalarData carrier Out growth} (serve : P.GuardedLater)
-    (shape : ∀ R Q, R.SameGrowthShape Q → growth R = growth Q)
-    (cap : Fin m → ℝ) (positive : ∀ j, 0 < cap j) :
-    (P.withAngularCap shape cap positive).GuardedLater := by
-  intro a Q later heldItems
-  change LaterRequestExtension ((P.working a).lowerAngles cap positive) Q at later
-  let R := P.working a
-  let native := restoreHeldAngles R Q
-  obtain ⟨nativeLater, transfer⟩ := laterAtRestrictedAngles later
-  have kept : HeldDemandsKept R native :=
-    ⟨heldItems.words, ⟨heldItems.items.labels, heldItems.items.uses, heldItems.items.normalizations, heldItems.items.transitions, heldItems.items.earlierTransitions⟩,
-      fun j hj => heldItems.entries j hj⟩
-  obtain ⟨a', paid, laterNative, joins, fit⟩ := serve a native nativeLater kept
-  obtain ⟨payment, extension⟩ := transfer _ paid laterNative
-  refine ⟨a', payment, extension, joins, fun compatible => ?_⟩
-  exact fit compatible
-
 /-- The extra labels of the child request have band `p + 1`.
 They are beyond the entering band of each held join. -/
 theorem heldDemandsKept_childPhase (R : PacketRequest m n k b)
@@ -219,9 +178,5 @@ theorem heldDemandsKept_childPhase (R : PacketRequest m n k b)
       exact parents.child true x deep
     · subst l
       exact parents.child false x deep
-
-#print axioms ScheduledPreparedListAnswers.scalarLater
-#print axioms ScheduledScalarData.GuardedLater.withAngularCap
-#print axioms heldDemandsKept_childPhase
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

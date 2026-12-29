@@ -1,47 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAmbientWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledProjectedWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRatios
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTerminalWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthProjection
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledProjectedWidth
 /-! # The calibrated transverse slope on a later product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -120,13 +81,5 @@ theorem limit_at {s : ℕ → ℕ} (hs : StrictMono s) (floor : V.TransverseFloo
   exact congrArg (· / Q.width (s a)) eq.symm
 
 end Terminal.Promotion
-
-#print axioms Terminal.Promotion.strict_width
-#print axioms Terminal.Promotion.form
-#print axioms Terminal.Promotion.nonzero
-#print axioms Terminal.Promotion.independent
-#print axioms Terminal.Promotion.direct
-#print axioms Terminal.Promotion.calibration
-#print axioms Terminal.Promotion.limit_at
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

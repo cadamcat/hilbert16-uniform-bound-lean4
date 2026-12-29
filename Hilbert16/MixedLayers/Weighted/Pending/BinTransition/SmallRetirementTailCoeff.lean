@@ -1,52 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastBaseUniformBound
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.GeometricGevrey
-import Hilbert16.MixedLayers.GeometricGevreyDefs
-import Hilbert16.MixedLayers.Pending.GevreyGrowthAbsorption
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallActualSumDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.SmallOptimalReplacement
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallPrefactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementDefs
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallSlotShiftBound
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallStageBasic
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementAnalytic
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallPrefactorBound
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallSlotShiftBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastJetCauchy
-import Hilbert16.MixedLayers.Weighted.Pending.FastJetParamAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPrefixBall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTaylorOff
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.SmallWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-!
 # Taylor coefficients of the retirement tail are bounded independently of the bin
 -/
@@ -262,39 +220,6 @@ theorem smallBin_tailPolynomial_norm_le {G : MixedTreeCoefficients S} (I : Mixed
           _ = Kgrow * Spoly := by rw [tsum_mul_left]
 
 open Classical
-
-/-- On the doubled chart ball the ratio unit is at least the real leading ratio times `exp(-3B)`.
-Source: `08-mixed.tex:120–126,1166–1183`. -/
-private theorem smallPrefix_unit_floor {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) {G : MixedTreeCoefficients S}
-    (κ : MixedSmallConstants g G) (w : ComplexSpace n)
-    (hw : w ∈ Metric.closedBall (fun j => (b j : ℂ)) (2 * κ.radius)) :
-    g.leadingCoeff 0 / g.leadingCoeff 1 * Real.exp (-3 * κ.backgroundBound) ≤
-      ‖g.ratioUnit (fastExtension D) w‖ := by
-  have h0 : 0 < g.leadingCoeff 0 := g.leading_pos 0
-  have h1 : 0 < g.leadingCoeff 1 := g.leading_pos 1
-  have hB0 := κ.ball_background w hw (g.leadingNode 0)
-  have hB1 := κ.ball_background w hw (g.leadingNode 1)
-  have hBk := κ.ball_background w hw g.ratioNode
-  have hreal : -3 * κ.backgroundBound ≤
-      ((fastExtension D).background w (g.leadingNode 0) -
-        (fastExtension D).background w (g.leadingNode 1) -
-        (fastExtension D).background w g.ratioNode).re := by
-    have h0' := (Complex.abs_re_le_norm _).trans hB0
-    have h1' := (Complex.abs_re_le_norm _).trans hB1
-    have hk' := (Complex.abs_re_le_norm _).trans hBk
-    have h0lo : -κ.backgroundBound ≤ ((fastExtension D).background w (g.leadingNode 0)).re :=
-      (abs_le.mp h0').1
-    have h1hi : ((fastExtension D).background w (g.leadingNode 1)).re ≤ κ.backgroundBound :=
-      (abs_le.mp h1').2
-    have hkhi : ((fastExtension D).background w g.ratioNode).re ≤ κ.backgroundBound :=
-      (abs_le.mp hk').2
-    simp only [Complex.sub_re]
-    linarith [h0lo, h1hi, hkhi]
-  dsimp [MixedUnbalancedGeometry.ratioUnit, otherMixedClock]
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (div_pos h0 h1), Complex.norm_exp]
-  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hreal)
-    (div_nonneg h0.le h1.le)
 
 /-- Twice the slot polydisc keeps both clock corrections within `1/4`.
 Source: `08-mixed.tex:105–111,1166–1183`. -/
@@ -746,19 +671,6 @@ private theorem smallPrefix_correction_ne_zero {A : PrimitiveFlagMap (.mixed S C
   rw [h1, norm_neg, norm_one] at hθ
   norm_num at hθ
 
-/-- The ratio unit on the doubled chart ball is above `2048` cutoffs.
-Source: `08-mixed.tex:120–126,1166–1183`. -/
-private theorem smallPrefix_unit_room {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) {G : MixedTreeCoefficients S}
-    (κ : MixedSmallConstants g G) (w : ComplexSpace n)
-    (hw : w ∈ Metric.closedBall (fun j => (b j : ℂ)) (2 * κ.radius)) :
-    2048 * κ.cutoff < ‖g.ratioUnit (fastExtension D) w‖ := by
-  have hstrong := smallPrefix_unit_floor g κ w hw
-  have h4096 : 4096 * κ.cutoff ≤ ‖g.ratioUnit (fastExtension D) w‖ :=
-    le_trans κ.cutoff_small hstrong
-  have hlt : 2048 * κ.cutoff < 4096 * κ.cutoff := by nlinarith [κ.cutoff_pos]
-  exact lt_of_lt_of_le hlt h4096
-
 private theorem smallPrefix_exp_shift_norm_le (s r : ℝ) (z : ℂ) (hz : ‖z‖ ≤ r) :
     ‖Complex.exp (-(s : ℂ) * z)‖ ≤ Real.exp (|s| * r) := by
   rw [Complex.norm_exp]
@@ -936,7 +848,6 @@ private theorem smallPrefix_inverseSlot_fixed {A : PrimitiveFlagMap (.mixed S C)
   rw [hinv]
   simp [smallSlotShift, fastSlotShift, Equiv.symm_apply_apply]
 
-
 open Classical
 
 private def smallInverseRatioUnit {A : PrimitiveFlagMap (.mixed S C) D}
@@ -967,32 +878,6 @@ private def smallBaseTailAt {A : PrimitiveFlagMap (.mixed S C) D}
               mixedSmallDampingSeries S ν l (mixedSmallInverseIndex S ν (N + 1 + q))
                 (fastSlotAt g z.1 .shift trivial, pt) * (smallInverseRatio g E z) ^ q)
   else 0
-
-private theorem smallFinal_smallCoefficientRoom_sub {G : MixedTreeCoefficients S} :
-    smallCoefficientRoom G ⊆ mixedSmallCoefficientRoom G
-      (64 * mixedContourBase (mixedRoomData S)) := by
-  intro pt hpt
-  let β := mixedContourBase (mixedRoomData S)
-  have hβ : 1 ≤ β := one_le_mixedContourBase (mixedRoomData S)
-  have hβ0 : 0 < β := lt_of_lt_of_le zero_lt_one hβ
-  change pt ∈ mixedCoefficientBox S (2 * G.amplitude / (128 * β))
-    (2 * G.inputRadius / (128 * β)) (2 * G.parameterRadius / (128 * β)) at hpt
-  change pt ∈ mixedCoefficientBox S (2 * G.amplitude / (64 * β))
-    (2 * G.inputRadius / (64 * β)) (2 * G.parameterRadius / (64 * β))
-  rcases hpt with ⟨ha, hi, hs, hp⟩
-  have hden₁ : 0 < 128 * β := by positivity
-  have hden₂ : 0 < 64 * β := by positivity
-  have hrA : 2 * G.amplitude / (128 * β) ≤ 2 * G.amplitude / (64 * β) := by
-    rw [div_le_div_iff₀ hden₁ hden₂]
-    nlinarith [G.amplitude_positive, hβ]
-  have hrI : 2 * G.inputRadius / (128 * β) ≤ 2 * G.inputRadius / (64 * β) := by
-    rw [div_le_div_iff₀ hden₁ hden₂]
-    nlinarith [G.input_positive, hβ]
-  have hrP : 2 * G.parameterRadius / (128 * β) ≤
-      2 * G.parameterRadius / (64 * β) := by
-    rw [div_le_div_iff₀ hden₁ hden₂]
-    nlinarith [G.parameter_positive, hβ]
-  exact ⟨ha.trans_le hrA, hi.trans_le hrA, hs.trans_le hrI, hp.trans_le hrP⟩
 
 private theorem smallFinal_fastSlotAt_analyticAt {A : PrimitiveFlagMap (.mixed S C) D}
     {d : Fin 2} (g : MixedUnbalancedGeometry A d) (s : FastSlot m) (hs : s.Valid g)
@@ -1293,7 +1178,6 @@ private theorem smallFinal_smallBaseTailAt_analyticAt {A : PrimitiveFlagMap (.mi
       (analyticAt_const : AnalyticAt ℂ
         (fun _ : ((Fin (Fintype.card (FastSlotIndex g)) → ℂ) × ComplexSpace n) × MixedCoefficientPoint S =>
           (0 : ℂ)) (z, pt))
-
 
 /-- The tail at the retirement transition is the tail at the base value written with the inverse unit. -/
 private theorem smallTrueTailAt_eq {A : PrimitiveFlagMap (.mixed S C) D} (g : MixedUnbalancedGeometry A 0)

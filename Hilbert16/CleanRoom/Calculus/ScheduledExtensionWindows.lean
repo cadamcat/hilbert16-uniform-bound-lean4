@@ -1,34 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
 import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredColumns
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRateReference
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The short windows and power of a scheduled list extension
 
 After the cuts have been chosen, compute at the original reference
@@ -37,7 +11,6 @@ on their source precision for the prescribed finite class.
 Source: `03-separation.tex:91–112,142–172,191–205`;
 `04-calculus.tex:34–77,223–241,291–313,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListRule
@@ -89,8 +62,5 @@ theorem scheduledRepliesAtControls {precision : rule.ReplyPrecision} (reply : ru
   have columns : (rule.extendScheduledData S place).ShortColumnsOn a part T next := rule.shortColumnsOn_extend S place (precision := precision) (@reply) a part T angular
     (V.carries_of_atPower controls.power_gt_two controls.power_le carried) old lower
   exact columns index on active seed lifts δ hδ
-
-#print axioms scheduledShortWindows
-#print axioms scheduledRepliesAtControls
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

@@ -1,34 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.OrdinaryPacketPackages.Restriction.Core
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedChartMarkedRecut
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledProductPlans
-import Hilbert16.CleanRoom.Calculus.ScheduledProductSources
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
+import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
+import Hilbert16.CleanRoom.Calculus.ScheduledProductSources
 /-! # The chart induction on smaller products
 
 Keep the same occurrences, marks and order of coherence. Restrict
@@ -36,8 +13,6 @@ the earlier datum to the smaller product and use its selected paths
 for the initial answers and every finite marked calculation.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255`,
 `04-calculus.tex:34–77,223–241,623–652,663–694,795–817`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -88,9 +63,6 @@ theorem ScheduledSourcedOn.recut (stored : ScheduledSourcedOn V near order X)
   exact ⟨count, fun i => recutAtom (members i) context (fits i), index,
     fun i => recut_congr (same i) (fits (index i)), H.recut context fits nonempty regime close operands⟩
 
-#print axioms ScheduledSourcedChart.recut
-#print axioms ScheduledSourcedOn.recut
-
 end Hilbert16.CleanRoom.Route
 
 namespace Hilbert16.CleanRoom.Route
@@ -102,14 +74,5 @@ variable {Tag : Type} {m n k d : ℕ} {F : FlagSignature m k} {b : Space n}
   {Y : Fin (d + 1) → RealPacketField Tag F n b} {B : PacketRegimeWitness (Y 0).core}
   {V : ServedChart (Y 0).core} {near : ℕ → Set (ComplexSpace n)} {order : ℕ}
   {U : Set (Space n)} {W : Set (Space k)}
-
-theorem ScheduledSourcedOn.narrow (stored : ScheduledSourcedOn V near order (fun i => (Y i).core))
-    (ready : ScheduledPreparedRawReady Y) (cut : PreparedCut Y B U W)
-    (close : UsesPaidContinuations (cut.scheduledSlots ready 0).core)
-    (operands : DerivativeRule.PreparedOperands (cut.scheduledSlots ready 0).core) :
-    ScheduledSourcedOn (V.recut (cut.inside 0)) near order (fun i => (cut.scheduledSlots ready i).core) :=
-  stored.recut (cut.inside 0) cut.inside ⟨_, (cut.points 0).2⟩ cut.regime close operands
-
-#print axioms ScheduledSourcedOn.narrow
 
 end Hilbert16.CleanRoom.Route

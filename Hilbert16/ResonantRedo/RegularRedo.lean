@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.Covers.RegularPieceSubdivision
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.Statements
+import Hilbert16.ResonantRedo.RegularLaterFrame
 import Hilbert16.ResonantRedo.ExponentMargins
 import Hilbert16.ResonantRedo.Pending.WeightedDerivativeBound
 import Hilbert16.ResonantRedo.RateMargins
-import Hilbert16.ResonantRedo.RegularLaterFrame
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # One weighted redo from regular terminal subdivisions
 
 The pieces of a cover come with regular terminal subdivisions at every
@@ -41,14 +25,6 @@ open Hilbert16.Blueprint
 open Hilbert16.ScalarSubdivision
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a}
-
-/-- A linear zero-time annulus on a subpiece `Q` of `P` keeps the chart of `P`
-and the amplitude bound `B`. -/
-def LinearChildData (P Q : ScalarIdentityPiece A) {η : ℝ} (N : AnnulusForm Q η) (B : ℝ) :
-    Prop :=
-  N.statePower = 1 → N.clockPower = 0 →
-    Q.coordinate = P.coordinate ∧ Q.scalar = P.scalar ∧
-      ∀ x ∈ Q.region, |N.amplitude (fun i => x (Fin.castAdd 2 i))| ≤ B
 
 /-- A regular terminal alternative on a subpiece `Q` of a weighted piece `W`;
 every linear zero-time annulus has amplitude at most four times the state
@@ -111,19 +87,6 @@ def paramCutPiece (Q : ScalarIdentityPiece A) (C : Set (Space a))
         ext z
         simp only [mem_setOf_eq, Fin.append_left, hp, and_false, mem_empty_iff_false])
     (Q.region_definable.inter (hC.coordinatePreimage (fun i => Fin.castAdd 2 i)))
-
-theorem paramCutPiece_region (Q : ScalarIdentityPiece A) (C : Set (Space a))
-    (hC : Preparation.GloballySubanalytic C) :
-    (paramCutPiece Q C hC).region = {x | x ∈ Q.region ∧ (fun i => x (Fin.castAdd 2 i)) ∈ C} :=
-  rfl
-
-theorem paramCutPiece_coordinate (Q : ScalarIdentityPiece A) (C : Set (Space a))
-    (hC : Preparation.GloballySubanalytic C) :
-    (paramCutPiece Q C hC).coordinate = Q.coordinate := rfl
-
-theorem paramCutPiece_scalar (Q : ScalarIdentityPiece A) (C : Set (Space a))
-    (hC : Preparation.GloballySubanalytic C) :
-    (paramCutPiece Q C hC).scalar = Q.scalar := rfl
 
 /-- A subdivision of a piece with the same region is a subdivision of the other. -/
 def ScalarPieceSubdivision.ofRegionEq {P Q : ScalarIdentityPiece A}
@@ -347,13 +310,5 @@ theorem linearChild_regularPieces {P Q : ScalarIdentityPiece A} {η : ℝ} (hη 
   obtain ⟨j, l, heq⟩ := hR k
   rw [heq]
   exact hE _ l
-
-/-- A regular piece subdivision is a physical piece subdivision. -/
-def RegularPieceSubdivision.toScalar {P : ScalarIdentityPiece A}
-    (D : RegularPieceSubdivision P) : ScalarPieceSubdivision P where
-  count := D.count
-  piece := D.piece
-  subset := D.subset
-  dense := D.dense
 
 end Hilbert16.ResonantRedo

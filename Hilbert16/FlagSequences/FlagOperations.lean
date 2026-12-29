@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.Separation.Flags
 /-!
 # Exact coordinate operations on ordinary flags
 

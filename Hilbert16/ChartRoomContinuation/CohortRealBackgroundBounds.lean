@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.StripBackgrounds
 /-! # Real background bounds on compact ranges of selected chart tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -43,7 +34,5 @@ theorem selectedChart_realBackgroundBound_of_compact_range
     (contDiff_pi.mp P.referenceBackground_smooth j).of_le (by exact_mod_cast le_top)
   have bound := (bg.real_jet_bound a order u atReal).trans bgBound
   rwa [funext bgReference, realJet_eq_iteratedDeriv, norm_iteratedDeriv_ofReal smooth] at bound
-
-#print axioms selectedChart_realBackgroundBound_of_compact_range
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

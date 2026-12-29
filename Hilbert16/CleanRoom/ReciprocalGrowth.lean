@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RegionCalculus
 import Hilbert16.CleanRoom.RegionCompose
 /-! # The finite loss for the reciprocal of a moderate divisor
 
@@ -7,7 +5,6 @@ The lower bound is imposed only on the cut balls. The derivatives
 at their points are taken in every independent direction.
 Source: `05-elimination.tex:264–281,283–317`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,9 +79,5 @@ theorem GrowIn.reciprocal (h : GrowIn a ρ power slice order 0 f)
   have fac : (j ! : ℝ) ≤ order ! := by exact_mod_cast Nat.factorial_le hj
   have pow := pow_le_pow_right₀ one hj
   gcongr
-
-#print axioms inv_jet_bound
-#print axioms inv_composite_bound
-#print axioms GrowIn.reciprocal
 
 end Hilbert16.CleanRoom

@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ProvisionalBands
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.FlagContours.Slice
 /-! # Growth at the points of a test on the real ray
 
 The growth of a smooth function passes to limits of its inputs, with one constant and one level. So a lifted function
@@ -16,7 +9,6 @@ which grows at the strictly upward usable points of a region of heights grows at
 region: on the real ray the input is the limit of the inputs at the points just above.
 Source: `02-flags.tex:352–364,401–407`; `04-calculus.tex:110–127,197–213,944–963`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,9 +86,5 @@ theorem PacketTest.input_continuousAt {n : ℕ} {b : Space n} {Q : PacketRequest
     exact continuousAt_pi.mp (T.ordinary.holomorphic z inOrd).differentiableAt.continuousAt a
   · simp only [PacketTest.input, Fin.append_right]
     exact (analyticAt_cexp.comp ((analyticAt_pi_iff.mp (T.path.freeLog_analytic z inPath)) l)).continuousAt
-
-#print axioms GrowthAt.of_tendsto
-#print axioms growth_of_upward
-#print axioms PacketTest.input_continuousAt
 
 end Hilbert16.CleanRoom

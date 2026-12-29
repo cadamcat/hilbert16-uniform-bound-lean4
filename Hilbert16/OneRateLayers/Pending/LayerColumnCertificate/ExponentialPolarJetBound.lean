@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
+import Hilbert16.Blueprint.PacketBounds
 /-! # Logarithmic jets of diagonal restrictions on exponential-radius bidisks -/
 
 noncomputable section

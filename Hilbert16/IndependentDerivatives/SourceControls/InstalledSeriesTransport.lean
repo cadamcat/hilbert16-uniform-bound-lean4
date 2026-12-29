@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
 import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
 /-! # Source controls on the installed background and derivative series
 
 Source: 03-separation.tex:62–76,174–204; 04-calculus.tex:141–158,356–402,403–489.

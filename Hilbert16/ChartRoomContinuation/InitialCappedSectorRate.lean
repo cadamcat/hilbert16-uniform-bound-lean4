@@ -1,10 +1,6 @@
 import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
 /-! # Rate control in the comparable and saturated cap regimes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -93,8 +89,5 @@ theorem initialCap_child_angle_of_gap_rate_exists {C W : ℝ}
     have upper := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left rateLe (abs_nonneg w)) fPositive.le
     linarith only [paid, key, upper]
   exact le_of_mul_le_mul_right result fPositive
-
-#print axioms initialCap_child_rate_of_gap_rate
-#print axioms initialCap_child_angle_of_gap_rate_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

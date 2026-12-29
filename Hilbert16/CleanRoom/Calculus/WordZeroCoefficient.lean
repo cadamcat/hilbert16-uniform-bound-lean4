@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.OrdinaryProducers.DifferentiatedCoefficient
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The zero coefficient of the packets of the words
 
 The tree of a derivative core is the differentiated series of the packet's tree; at exponent zero the differentiated series of
@@ -20,7 +8,6 @@ symbols have triangular support (`differentiatedArraySeries_coeff_zero`). The pa
 coefficient of the packet of a word is the zero coefficient of the packet differentiated along the word.
 Source: `04-calculus.tex:356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -61,8 +48,5 @@ theorem retainedWordPacket_zero_coefficient (C : PacketCore Tag F n b) (D : Pack
     change ((retainedKept hm (retainedWordPacket hm C D w).1 (retainedWordPacket hm C D w).2 slot).core.tree.array sign).coeff 0 =
       coefficientSlotDerivative slot (wordSlotDerivative w ((C.tree.array sign).coeff 0))
     rw [step, retainedWordPacket_zero_coefficient C D positive sign w]
-
-#print axioms derivativeConstruction_zero_coefficient
-#print axioms retainedWordPacket_zero_coefficient
 
 end Hilbert16.CleanRoom.JointGrowth

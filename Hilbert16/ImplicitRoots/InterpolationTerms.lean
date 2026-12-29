@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBump
-import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationCoefficients
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
 /-!
 # Translated interpolation terms
 

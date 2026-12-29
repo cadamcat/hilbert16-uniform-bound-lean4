@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.Pending.FlagLogUnique
 /-! # Logarithm values at matched background samples -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Hilbert16.Blueprint Hilbert16.OneRateLayers

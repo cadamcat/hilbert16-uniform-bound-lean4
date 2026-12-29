@@ -1,13 +1,10 @@
-import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.RateDefects
 /-! # Uniform Cauchy correction in a lateral strip
 
 The domain can depend on the target and on the two vertical cuts.
 The same numerical start suffices for all subdomains of the strip.
 Source: `03-separation.tex:337–377,435–499,1355–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -32,7 +29,5 @@ theorem localCorrection {K η : ℝ} (nonneg : 0 ≤ K) (small : 0 < η) :
   refine ⟨_, ⟨hol, cont.sub continuous.continuousOn⟩, fun z => ?_⟩
   rw [sub_right_comm, sub_self, zero_sub, norm_neg]
   exact (bound z).trans enough
-
-#print axioms localCorrection
 
 end Hilbert16.CleanRoom.Route

@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleJoined
 import Hilbert16.CleanRoom.Calculus.ScheduledSideCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # The retained scales through the side of a fixed band
 
 Correct the scale of the final band and every later scale on the
@@ -24,7 +7,6 @@ same domain. On a closed side the last piece gives the comparison
 directly. The threshold is chosen before the individual left cuts.
 Source: `03-separation.tex:270–294,315–411,435–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -91,7 +73,5 @@ theorem sideScales (O : FlagPacketResponse A seed) (rates : CommonFar A A.thresh
   unfold joinedScale at price
   rw [(sideOuterPiece (σ i) (scalePieces T r _) startZ good.le edge.le).eq_of_nhds] at price
   exact price.trans (by norm_num)
-
-#print axioms sideScales
 
 end Hilbert16.CleanRoom.Route

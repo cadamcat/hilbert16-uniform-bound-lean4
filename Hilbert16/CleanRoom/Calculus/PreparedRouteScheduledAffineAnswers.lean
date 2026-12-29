@@ -1,45 +1,8 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffineAnswers
-import Hilbert16.CleanRoom.AffineReply
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineReserve
 import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineShort
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineLaw
+import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 /-! # Scheduled affine list answers on the pulled ordinary chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -215,12 +178,5 @@ def affineScheduledPreparedListAnswers (S : ScheduledPreparedListAnswers V Y G)
       (fun e he => affine_background_lift L (W := (S.working a).member e) (background e he))
     exact ⟨larger_lift L (O := R.controls.ordinary) hl,
       fun e he => fits_pull L (W₀ := (S.working a).member e) (O := R.controls.ordinary) (hf e he)⟩
-
-#print axioms affine_held_lift
-#print axioms affine_background_lift
-#print axioms affinePreparedAnswerData
-#print axioms affinePreparedAnswerData_short
-#print axioms affineScheduledInitialClass
-#print axioms affineScheduledPreparedListAnswers
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft

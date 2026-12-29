@@ -1,14 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalModels.BoxNormalizationBasic
-import Hilbert16.TerminalModels.RescaledRootFields
 import Hilbert16.TerminalModels.RootDerivBounds
-import Hilbert16.TerminalModels.RootShellLower
 /-! # State slopes of a simple-root box factor near its root -/
 
 noncomputable section

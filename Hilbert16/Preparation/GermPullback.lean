@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Analytic.Linear
 import Hilbert16.Preparation.Germs
-import Hilbert16.Preparation.Statements
 /-!
 # Linear pullback of real analytic germs
 

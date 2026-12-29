@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
 import Hilbert16.CleanRoom.Calculus.ShrinkChartBounds
-import Hilbert16.CleanRoom.Calculus.ShrinkChartPlans
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveTraceRecord
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedWeightedOwnPlans
+import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
 /-! # The finite-plan evidence of a native replay
 
 The selected trace can restrict the ordinary and free rooms before
@@ -35,7 +11,6 @@ reading the replay's own plans and good windows. The evidence applies
 to the same coefficient array and native dispersal throughout.
 Source: `04-calculus.tex:95–127,223–241,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -73,8 +48,5 @@ theorem SweptReplayBounds.of_weighted {spec : MixedSpec} {cert : MixedCertificat
     SweptReplayBounds (W.dispersal W.array rfl) := by
   refine ⟨zeroPrefixPruned_of_supportPacketTree _ W.monoid_finite rfl, fun {E'} {V} {Q} trace _ chart Z same => ?_⟩
   exact ⟨_, Q.growthBound_sameShape, selectedWeightedOwnPlans chart Z same trace sweeps⟩
-
-#print axioms SweptReplayBounds.of_ready
-#print axioms SweptReplayBounds.of_weighted
 
 end Hilbert16.CleanRoom.Refinement

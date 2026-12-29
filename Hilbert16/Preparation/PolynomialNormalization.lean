@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
 /-!
 # Normalization of a polynomial of full vanishing order
 

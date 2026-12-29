@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossPoints
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourcePoints
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.Retest.PrefixSupport
 /-! # The output's source losses at one level
 
 At one numerical level the output's sources lose at most the level times their cost plus one
@@ -36,7 +10,6 @@ the cutoff and at the later bands of a join, by the members' letters at a smalle
 the operation's derivatives along the zero-prefix tuple in the window.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -208,8 +181,5 @@ theorem output_lossBounds (U : UniformPacketBounds (fam.weaken h htay) Out)
         ((fam.test s.member).weaken_domain_subset h hroom)).trans (add_le_add le_rfl hKK)
 
 end Losses
-
-#print axioms mem_requestedPairs_of_lossDemand
-#print axioms output_lossBounds
 
 end Hilbert16.CleanRoom.PositiveAnalytic

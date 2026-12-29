@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExponentPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableFactorAnalytic
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableJetGevreyWide
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableLeafDegree
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableValueWide
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableLeafDegree
 /-! # Uniform balls of the terminal stable values -/
 
 noncomputable section

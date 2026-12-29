@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.SourceResponses
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
 import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.PacketCalculus.CertifiedBackground
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
 /-! # The answered requests of one scalar
 
 The part of the answered requests of a list which concerns one of its members: the estimates of this scalar on
@@ -39,7 +10,6 @@ every controlled family in the angular rooms of an answered request which the ch
 determinations. An answer holds also in the smaller ordinary rooms.
 Source: `03-separation.tex:91–112,132–172,187–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,95–134,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -239,10 +209,5 @@ def ListAnswers.scalar (S : ListAnswers V L G) (shape : ∀ e P Q, P.SameGrowthS
     have single : S.On a (range fun _ : Fin 1 => e) :=
       S.on_subset a _ _ (range_subset_iff.mpr fun _ => mem_singleton e) on
     exact (S.reply a (fun _ : Fin 1 => e) single ι B angular held (fun _ => seed) (fun _ _ _ => rfl) 1 one_pos).member 0
-
-#print axioms ScalarReply.onOrdinaryRoom
-#print axioms scalarReply_inSmallerRoom
-#print axioms ListReply.member
-#print axioms ListAnswers.scalar
 
 end Hilbert16.CleanRoom.JointGrowth

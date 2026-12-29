@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.BackgroundTail
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.HeightBlockOrder
-import Hilbert16.FlagSequences.SuffixAffine
-import Hilbert16.FlagSequences.UniformBackgrounds
-import Hilbert16.Separation.HeightBlocks
+import Hilbert16.FlagSequences.BackgroundTail
 /-!
 # Dependent and free boundaries under bounded backgrounds
 
@@ -99,10 +92,5 @@ theorem tail_free_separated {m k : ℕ} {F : FlagSignature m k}
   simp only [← sub_div, sub_zero] at hlog
   have hgap := divergent_of_positive_ratio (T.divergent first hafter) hpositive hlog
   exact ratio_zero_of_log_gap _ _ (fun t => V.positive t.1 t.2 i) (fun t => V.positive t.1 t.2 j) hgap
-
-#print axioms dependent_leading_sameHeight
-#print axioms fixed_free_log_negligible
-#print axioms tail_free_log_negligible
-#print axioms tail_free_separated
 
 end Hilbert16.FlagSequences

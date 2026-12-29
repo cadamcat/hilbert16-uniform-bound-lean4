@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.RootClipping
 /-!
 Restricting the common real start gives an actual angular narrowing. All
@@ -144,22 +140,6 @@ theorem tailAngularGeometry_coupledDomain (geometry : AngularGeometry P)
     exact hstart.trans_lt hband.1
   · rintro ⟨⟨j, hjp, hband, hstop⟩, hcut⟩
     exact ⟨j, hjp, ⟨hcut, hband.2⟩, hstop⟩
-
-/-- The same exact cut identity holds for the full union of both lateral
-domains. -/
-theorem tailAngularGeometry_fullCoupledDomain (geometry : AngularGeometry P)
-    (p : Fin m) (start : ℝ) (hstart : geometry.commonStart ≤ start) :
-    fullCoupledDomain (tailAngularGeometry geometry start hstart) p =
-      fullCoupledDomain geometry p ∩ {z : ℂ | start < z.re} := by
-  ext z
-  constructor
-  · rintro ⟨sign, hz⟩
-    obtain ⟨hmem, hcut⟩ :=
-      (tailAngularGeometry_coupledDomain geometry p start hstart sign).subset hz
-    exact ⟨⟨sign, hmem⟩, hcut⟩
-  · rintro ⟨⟨sign, hz⟩, hcut⟩
-    exact ⟨sign, (tailAngularGeometry_coupledDomain geometry p start hstart sign).superset
-      ⟨hz, hcut⟩⟩
 
 /-- Moving the common start forwards is an actual finite angular
 narrowing with every selected inner join retained. -/

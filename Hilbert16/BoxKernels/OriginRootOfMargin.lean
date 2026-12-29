@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.OriginDoubledDrift
-import Hilbert16.BoxKernels.PowerFactorSlice
 import Hilbert16.ScalarSubdivision.RealRootMargins
 /-!
 # Origin root from an explicit small value and margin
@@ -99,5 +95,3 @@ theorem exists_origin_root_of_margin_and_small_value
   exact origin_doubled_mem_of_near N F hF hx z₀ δ hδ0 hδroom hX' htz₀
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_origin_root_of_margin_and_small_value

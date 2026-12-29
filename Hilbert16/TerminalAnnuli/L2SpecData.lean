@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.ArgsAdmit
-import Hilbert16.TerminalAnnuli.L2Room
 import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogField
-import Hilbert16.TerminalAnnuli.LogSpec
+import Hilbert16.TerminalAnnuli.L2Room
 /-!
 # Logarithmic mixed specs from annulus data in the bounded-slope regime
 
@@ -139,8 +136,5 @@ def l2SpecData (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
   profileRadius_pos := hprR
   room := room
   flat := fun E H z η _ _ _ _ hE hH => logField_flat_univ _ _ _ _ _ E H z η hE hH
-
-#print axioms l2_mixed_left_eq
-#print axioms l2SpecData
 
 end Hilbert16.TerminalAnnuli

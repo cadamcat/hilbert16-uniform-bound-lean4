@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Weighted.Bins
+import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
 import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightFar
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.BinLog
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightPartition
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
 /-! # Local subtraction of a frozen bin extraction -/
 
 noncomputable section

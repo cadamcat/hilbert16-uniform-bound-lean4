@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 import Hilbert16.ScalarSubdivision.ProfileRegularity
 import Hilbert16.ScalarSubdivision.PureScaleCalculus
 import Hilbert16.ScalarSubdivision.StateScaling
@@ -57,9 +51,5 @@ theorem pureStateScalingPiece_scalar (P : ScalarIdentityPiece A) (C : Space a �
   change P.scalar p (t, C p * Real.rpow t (γ : ℝ) * z) / (C p * Real.rpow t (γ : ℝ)) -
     t * deriv (fun x => C p * Real.rpow x (γ : ℝ)) t / (C p * Real.rpow t (γ : ℝ)) * z = _
   rw [pureScale_logarithmic_derivative hCp ht]
-
-#print axioms pureStateScalingDomain
-#print axioms pureStateScalingPiece
-#print axioms pureStateScalingPiece_scalar
 
 end Hilbert16.ScalarSubdivision

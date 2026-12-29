@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.NormalizedDenominatorBounds
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
 import Hilbert16.ScalarSubdivision.SignedOuterCoefficientRatios
+import Hilbert16.ScalarSubdivision.NormalizedDenominatorBounds
 /-! # Denominator bounds fixed before a signed near-center disk -/
 
 noncomputable section
@@ -89,66 +74,5 @@ theorem exists_precut_signed_outer_ratios
   refine ⟨K, α, δ, hK, hα, hαone, hδ, hδroom, hδone, ?_, hratios⟩
   intro η σ hσ hbase hη hN' v hv k hk
   exact hden D C.center η hσ hbase hroom hη hN' hv k hk
-
-/-- A definable subchart of the signed near-center piece keeps the
-original numerator nonvanishing. Source: 09-subdivision.tex:345–347. -/
-theorem signedNear_restrict_numerator_nonzero
-    {d a M q : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
-    {R : RationalScalarData P M q} (C : ClockBandCenter a) (η : ℝ)
-    {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-    (hN : ∀ x ∈ (signedNearCenterPiece P C η hσ).region,
-      (R.signedNear C η hσ).numerator
-        (clockBasePoint (signedNearCenterPiece P C η hσ) x) ≠ 0)
-    (U : Set (Space (a + 2)))
-    (hsub : U ⊆ (signedNearCenterPiece P C η hσ).region)
-    (hopen : ∀ p, IsOpen {z : Plane | Fin.append p (planeCoordinates z) ∈ U})
-    (hdef : Preparation.GloballySubanalytic U) :
-    ∀ x ∈ (restrictScalarPiece (signedNearCenterPiece P C η hσ) U hsub hopen hdef).region,
-      ((R.signedNear C η hσ).restrict U hsub hopen hdef).numerator
-        (clockBasePoint (restrictScalarPiece (signedNearCenterPiece P C η hσ)
-          U hsub hopen hdef) x) ≠ 0 := by
-  intro x hx
-  have hcoord : (restrictScalarPiece (signedNearCenterPiece P C η hσ) U hsub hopen hdef).coordinate =
-      (signedNearCenterPiece P C η hσ).coordinate := rfl
-  rw [clockBasePoint_eq_of_coordinate_eq hcoord]
-  exact hN x (hsub hx)
-
-/-- Restriction keeps the canonical signed-near denominator bound.
-The radius stays `ρ / 4`; a smaller disk does not inherit this `K`.
-Source: 09-subdivision.tex:345–347,566–573. -/
-theorem exists_signedNear_restrict_denominator_bound (q : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ K : ℝ, 1 ≤ K ∧
-      ∀ {d a M : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
-        {R : RationalScalarData P M q} (D : RationalDiskData R ρ)
-        (C : ClockBandCenter a) (η : ℝ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-        (hbase : C.base ⊆ D.base)
-        (hcenter : ∀ v ∈ C.base, |C.center v| < ρ) (hη : η ≤ ρ / 4)
-        (hN : ∀ x ∈ (signedNearCenterPiece P C η hσ).region,
-          (R.signedNear C η hσ).numerator
-            (clockBasePoint (signedNearCenterPiece P C η hσ) x) ≠ 0)
-        (U : Set (Space (a + 2)))
-        (hsub : U ⊆ (signedNearCenterPiece P C η hσ).region)
-        (hopen : ∀ p, IsOpen {z : Plane | Fin.append p (planeCoordinates z) ∈ U})
-        (hdef : Preparation.GloballySubanalytic U)
-        {v : Space (a + 1)},
-        v ∈ (D.signedNear C η hσ hbase hcenter hη).base →
-        ∀ k ≤ q,
-          |((((D.signedNear C η hσ hbase hcenter hη).restrict U hsub hopen hdef).normalizedData
-              (signedNear_restrict_numerator_nonzero C η hσ hN U hsub hopen hdef)).denominator
-                v).coeff k| ≤ K := by
-  obtain ⟨K, hK, hbound⟩ := exists_signedNear_denominator_coefficient_bound q hρ
-  refine ⟨K, hK, ?_⟩
-  intro d a M A P R D C η σ hσ hbase hcenter hη hN U hsub hopen hdef v hv k hk
-  have hpoly :
-      ((((D.signedNear C η hσ hbase hcenter hη).restrict U hsub hopen hdef).normalizedData
-          (signedNear_restrict_numerator_nonzero C η hσ hN U hsub hopen hdef)).denominator v) =
-        (((D.signedNear C η hσ hbase hcenter hη).normalizedData hN).denominator v) := rfl
-  rw [hpoly]
-  exact hbound D C η hσ hbase hcenter hη hN hv k hk
-
-#print axioms exists_signedNear_denominator_coefficient_bound
-#print axioms exists_precut_signed_outer_ratios
-#print axioms signedNear_restrict_numerator_nonzero
-#print axioms exists_signedNear_restrict_denominator_bound
 
 end Hilbert16.ScalarSubdivision

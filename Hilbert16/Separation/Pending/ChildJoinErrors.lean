@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.ChildCollarChoice
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.Pending.ChildIsolationEstimate
-import Hilbert16.Separation.Pending.ChildNewJoinError
 import Hilbert16.Separation.Pending.ChildOldJoinErrors
-import Hilbert16.Separation.Pending.ChildRequestExtension
+import Hilbert16.Separation.Pending.ChildNewJoinError
 import Hilbert16.Separation.Pending.GatedThresholdAbove
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.UniformFamilies
 /-!
 # Join errors of the child coupling on the later state
 

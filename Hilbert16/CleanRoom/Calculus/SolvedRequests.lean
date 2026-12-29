@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.TerminalModels.StableRealField
 /-! # Auxiliary requests of the solve step
@@ -12,7 +10,6 @@ has four times its join ceilings and a smaller room. A small concentric room has
 neighbourhood of the ordinary point. One least angle serves positive join angles.
 Source: `03-separation.tex:36–54,91–112`; `04-calculus.tex:36–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,15 +91,5 @@ theorem exists_leastAngle (join : Fin m → ℝ) (joinPos : ∀ j, 0 < join j) :
       nlinarith
     rw [mul_one_div, div_le_one (by linarith)]
     exact big
-
-/-- A concentric room about the ordinary point whose larger ball has its real points in a given neighbourhood. -/
-theorem exists_room_inside {U : Set (Space n)} (openU : IsOpen U) (hb : b ∈ U) :
-    ∃ ρ : ℝ, ∃ positive : 0 < ρ, ∀ x : Space n, complexify x ∈ (concentricRoom b positive).larger → x ∈ U := by
-  obtain ⟨ε, ε0, ball⟩ := Metric.isOpen_iff.mp openU b hb
-  refine ⟨ε / 2, half_pos ε0, fun x hx => ball ?_⟩
-  change complexify x ∈ Metric.ball (complexify b) (2 * (ε / 2)) at hx
-  rw [mem_ball, dist_eq_norm, Hilbert16.TerminalModels.norm_complexify_sub] at hx
-  rw [mem_ball, dist_eq_norm]
-  linarith
 
 end Hilbert16.CleanRoom

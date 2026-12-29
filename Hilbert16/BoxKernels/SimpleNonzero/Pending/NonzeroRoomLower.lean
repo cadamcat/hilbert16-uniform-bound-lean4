@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
+import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
 /-!
 # A common lower bound of the additive rooms over a frame
 

@@ -1,63 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.IndexedCutGeometry
 import Hilbert16.CleanRoom.Calculus.IndexedPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledChartSolved
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonPrograms
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSlot
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledListReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredSlots
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPricedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
-import Hilbert16.CleanRoom.Calculus.ScheduledSuccessorWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialCut
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialPrices
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialReceipt
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedList
-import Hilbert16.CleanRoom.Calculus.SolvedMembersOfGraph
-import Hilbert16.CleanRoom.Calculus.SolvedRestricted
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredSlots
 /-! # The prepared answers on the graph of a regular square
 
 The head has a recorded history with the order of the comparison
@@ -66,7 +14,6 @@ selections. The recorded list on the graph uses those same answers.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:197–241,663–694,795–869,927–953,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -93,8 +40,6 @@ theorem CommonTrialBuilder.measuredList [NeZero v]
       answers.ShortWindows ∧ answers.MeasuredFirst ∧ answers.EntryContinuations :=
   ⟨solvedLists (X.withOperandRoot true) kept, pricedAnswers D X V' growth kept A,
     build.measured measured preserve⟩
-
-#print axioms CommonTrialBuilder.measuredList
 
 end Hilbert16.CleanRoom.Series
 
@@ -139,7 +84,5 @@ theorem SuccessorWindows.measuredGraph (W : SuccessorWindows choice) (weight0 : 
   exact MeasuredGraph.of_measured (choice := choice) (raw := raw) cut geometry.1 geometry.2.1
     clean positive tag direction served (V.atPower p low high) geometry.2.2 equations carried facts.1 facts.2.1
     lists rooms estimates.2.2.1 answers short initial later (evolution _) (paid _) (prepared _) facts.2.2.1
-
-#print axioms SuccessorWindows.measuredGraph
 
 end Hilbert16.CleanRoom.Route

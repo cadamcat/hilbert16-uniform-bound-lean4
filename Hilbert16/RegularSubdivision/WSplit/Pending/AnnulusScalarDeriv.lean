@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.FiberInteriors
 import Hilbert16.ScalarSubdivision.ScalarChartRooms
 /-! # State derivative of an annulus scalar

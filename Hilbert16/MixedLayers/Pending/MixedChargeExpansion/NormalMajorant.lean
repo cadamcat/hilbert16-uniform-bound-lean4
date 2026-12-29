@@ -1,7 +1,5 @@
 import Mathlib.Analysis.SpecificLimits.Normed
 import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
 /-! # Summable majorants for charge-indexed inverse-clock series -/
 

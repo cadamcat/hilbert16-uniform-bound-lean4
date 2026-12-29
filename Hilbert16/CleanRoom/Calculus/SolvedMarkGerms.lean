@@ -1,30 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The solved cores at the marks of the free paths
 
 A flag evaluation of a carried family of a solved chart can carry other marks than those of the free paths of its
@@ -36,7 +15,6 @@ chart. This file states the property; the graph pays it.
 Source: `02-flags.tex:659–697`; `03-separation.tex:91–112,1211–1218`;
 `04-calculus.tex:90–109,141–158,223–241,663–713,905–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -194,27 +172,6 @@ def LabelsReadAt (G : LiftedImplicitGraph S R B) (C : PacketCore Tag F (n + q) (
       (∀ α : PacketLabel m, α.1.val = j.val → SameGermAt (Φ.raw sign α) t t' x) ∧
         ∀ l (α : PacketLabel m), α.1.val = j.val → SameGermAt ((Ψ l).raw sign α) t t' x
 
-/-- **SameGerms** for a graph and a served chart of a solved core. When the context, the equations and the owning
-symbols are read at the marks of the old chart, every core pulled by label over a real room of the graph from an old
-scalar which is read at the old marks, with labels read where the context, the equations, the owning symbols and the
-scalar are, is read at the marks of the solved chart: on every angular
-family which the solved chart carries, with any flag evaluations, far out in the room of each band, its functions
-have the same germs at the lift of the evaluation and at the mark of the free path.
-Source: `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:90–109,141–158,223–241,663–713,905–1004`. -/
-def SolvedReadsAtMarks (G : LiftedImplicitGraph S R B) (V : ServedChart S.context) {C' : PacketCore G.Lift F n b}
-    (V' : ServedChart C') : Prop :=
-  ReadsAtMarks V.carrier V.mark S.context → (∀ r : Fin q, ReadsAtMarks V.carrier V.mark (P.equation r)) →
-    FunctionsReadAtMarks V.carrier V.mark (symbolRaws S) →
-    ∀ (D : PullRoom G) {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n + q) (Fin.append b u))
-      (Φ : LabelFunctions G C.toPacketAtlas) (Ψ : ∀ l, LabelFunctions G (C.backgroundAtlas l))
-      (zero : ∀ sign (j l : Fin m), (Ψ l).raw sign ⟨j.castSucc, 0⟩ = (C.backgroundAtlas l).raw sign ⟨j.castSucc, 0⟩)
-      (positive : ∀ l, (Ψ l).tree.array.IsPositive)
-      (nonnegative : ∀ l sign (j : Fin m) a, a ∈ (Ψ l).tree.children sign j 0 → 0 ≤ a)
-      (inside : ∀ y ∈ D.realDomain, realOrdinaryGraphInput y (D.value y) ∈ C.realDomain)
-      (marks : ∀ y ∈ D.realDomain, C.realLift (realOrdinaryGraphInput y (D.value y)) = G.erase (D.realLift y)),
-      ReadsAtMarks V.carrier V.mark C → LabelsReadAt G C Φ Ψ →
-        ReadsAtMarks V'.carrier V'.mark (labelCore G D path C Φ Ψ zero positive nonnegative inside marks)
-
 /-- **The sheets at the marks**, the part of SameGerms which reads the graph alone: on every angular family which the
 solved chart carries, with any flag evaluations, far out in the room of each band, the sheet of the depth of the band
 has the same germ at the lift of the evaluation and at the mark of the free path, and every function of the bands read
@@ -234,30 +191,5 @@ def SheetsAtMarks (G : LiftedImplicitGraph S R B) (V : ServedChart S.context) {C
                 (G.erase (V'.mark (A.test i).path.freeLog sign j))
                 (ordinaryGraphInput ((A.test i).input z)
                   ((G.atDepth sign j.castSucc).value r.representative ((A.test i).input z)))
-
-/-- SameGerms follows from the sheets at the marks: the germs of a core pulled by label are composed of those of the
-sheet and those of the labels and the scalar at the erased lifts.
-Source: `04-calculus.tex:90–109,223–241,998–1004`. -/
-theorem SolvedReadsAtMarks.of_sheets {G : LiftedImplicitGraph S R B} {V : ServedChart S.context}
-    {C' : PacketCore G.Lift F n b} {V' : ServedChart C'} (h : SheetsAtMarks G V V') : SolvedReadsAtMarks G V V' := by
-  intro ctxReads eqReads symReads D Mark path C Φ Ψ zero positive nonnegative inside marks CReads labels W ι A angular
-    carried seed
-  obtain ⟨far, common, sheets⟩ := h A angular carried seed
-  refine ⟨far, common, fun i sign j z here ready => ?_⟩
-  obtain ⟨graph, old⟩ := sheets i sign j z here ready
-  refine labelCore_sameGerms G D path C Φ Ψ zero positive nonnegative inside marks graph fun r => ?_
-  obtain ⟨raws, backgroundRaws⟩ := labels sign j _ _ _
-    (sameGerms_of_bands fun x => old _ _ (readsAtMarks_bands ctxReads) r x)
-    (fun c => sameGerms_of_bands fun x => old _ _ (readsAtMarks_bands (eqReads c)) r x)
-    (fun s => old _ _ symReads r s)
-    (sameGerms_of_bands fun x => old _ _ (readsAtMarks_bands CReads) r x)
-  exact ⟨raws, backgroundRaws, sameGerms_of_bands fun x => old _ _ (readsAtMarks_bands CReads) r x⟩
-
-#print axioms SameGermAt.pullback
-#print axioms sameGerms_bands
-#print axioms sameGerms_of_bands
-#print axioms readsAtMarks_bands
-#print axioms labelCore_sameGerms
-#print axioms SolvedReadsAtMarks.of_sheets
 
 end Hilbert16.CleanRoom

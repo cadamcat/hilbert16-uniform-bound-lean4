@@ -1,32 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationCharts.ImplicitGraphScales
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.ImplicitRoots.RealBranch
 /-! # The room of a square inside its room over a far region
 
 A regular real problem over a far region cuts back to the free room of the square. There the two equations
@@ -34,7 +9,6 @@ agree, so the cut problem has the same root, the same ball and the same branch. 
 the free factor is the far part of the free room.
 Source: `04-calculus.tex:46–77,561–586,675–687,825–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -210,8 +184,5 @@ theorem exists_actualRoom {W : WideChart S.context} (X : WideSquare S W) (room :
   change S.equation (Fin.append y (B.value y)) = 0
   rw [agree _ (member y hy _ inside)]
   exact B.equation y old
-
-#print axioms targets_enter
-#print axioms exists_actualRoom
 
 end Hilbert16.CleanRoom

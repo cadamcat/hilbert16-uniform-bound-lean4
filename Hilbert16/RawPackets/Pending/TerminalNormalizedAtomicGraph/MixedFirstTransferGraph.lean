@@ -1,26 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallRegimes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCalls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphPullback
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelRewritingValueGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstPullbackGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalFirstArgumentGraph
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # A finite regular graph for the actual first endpoint transfer state -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -70,12 +52,6 @@ theorem mixedFirstTransferGraph_branch (A : ℝ) (R : KernelJetRewriting K words
   apply congrArg (Fin.append ((mixedFirstPullbackGraph C A R hzero).branch x))
   funext j
   exact mixedFirstPullbackValue_eval C A R hzero hx
-
-theorem mixedFirstTransferCalls_sources (R : KernelJetRewriting K words)
-    (sources : ∀ j, PrimitiveLibraryChartCohortSources (R.call j).primitive.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (mixedFirstTransferCalls R j).primitive.library :=
-  terminalImplicitCallFamily_sources (mixedFirstArgumentCalls a) R.call (mixedFirstArgumentSlots a)
-    (fun j => j.elim0) sources
 
 /-- The complete inner tuple projects to the SAME reduction's branch,
 so every independent regime, including its ambient auxiliary guard,

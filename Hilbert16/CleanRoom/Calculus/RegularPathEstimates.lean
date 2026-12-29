@@ -1,31 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathHorizontalPhase
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
-import Hilbert16.CleanRoom.Calculus.RegularRealControl
 import Hilbert16.CleanRoom.Calculus.RegularVerticalControl
-import Hilbert16.FlagPaths.CxDerived
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.CxSetup
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.DerivBounds
 import Hilbert16.FlagPaths.Estimates
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.Uniform
-import Hilbert16.FlagPaths.VertCalc
 /-! # Uniform real and angular estimates of the paths of a regular sequence
 
 Source: `02-flags.tex:366–407,409–553,793–835`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagPaths.RegularBlocks
@@ -599,7 +577,5 @@ theorem uniform_estimates (hA : RegularBlocks A) (hJ : 1 ≤ J) (hS2 : 2 ≤ S) 
     exceptional_error := fun p => expModulus (((PJ : ℝ) + 1) * (CL + 1) * DE p)
       (mul_nonneg hCe0 (hDE0 p).le) Real.exp Real.tendsto_exp_atTop
     exceptional_error_bound := fun q h p u => by rw [hEx q h] }⟩
-
-#print axioms uniform_estimates
 
 end Hilbert16.FlagPaths.RegularBlocks

@@ -7,7 +7,6 @@ next power of the height. The Taylor centres of a function along two curves with
 value at one height therefore almost agree.
 Source: `04-calculus.tex:664–669,825–855,927–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -197,11 +196,5 @@ theorem realTaylor_rescale (f : ℝ → ℂ) (M : ℕ) (c v : ℝ) :
   simp only [mul_zero]
   push_cast
   ring
-
-#print axioms realTaylor_mul
-#print axioms realTaylor_mul_le
-#print axioms realTaylor_homotopy_sum_le
-#print axioms realJet_rescale
-#print axioms realTaylor_rescale
 
 end Hilbert16.CleanRoom

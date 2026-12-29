@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.HeldItems
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.PolynomialSourceEntries
+import Hilbert16.FramePolynomial.ContextSourceCut
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.HeldItems
+import Hilbert16.OwningSymbols.FiniteRequestHeld
 /-! # Held demands of the polynomial source requests
 
 The finite source request of a polynomial frame passes the whole held guard
@@ -28,8 +12,6 @@ lists them at every request.
 Source: 03-separation.tex:91–112,132–147,191–205;
 04-calculus.tex:141–158,245–313.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.FramePolynomial
 
@@ -169,11 +151,5 @@ theorem framePolyControlPlan_renewedHeld (A : PacketTuple C s) (p : PacketPolyno
   exact heldPreparationItems_congrEarlier (L := W) rfl rfl rfl rfl rfl
     (heldPreparationItems_congrLater
       (R := (buildInitialSourcePlan (framePolyCore A p) Q).working) rfl rfl rfl rfl same)
-
-#print axioms frameJointRequest_keepsHeld
-#print axioms frameJointRequest_cutHeldDemandsKept
-#print axioms preparationKeepsHeld_extension
-#print axioms framePolyControlPlan_listsFixedZeros
-#print axioms framePolyControlPlan_renewedHeld
 
 end Hilbert16.FramePolynomial

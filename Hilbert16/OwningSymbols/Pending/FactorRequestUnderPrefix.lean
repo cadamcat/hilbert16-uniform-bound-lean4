@@ -1,24 +1,12 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.FactorRequests
 import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.OwningSymbols.Pending.FactorRequests
 /-! # Prefixes of factor requests
 
 Source: 04-calculus.tex:245–268,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -94,7 +82,5 @@ theorem factorRequest_underPrefix {i p : Fin m} {μ : Space i.val} {π π' : Spa
     simp only [factorRequest, List.mem_flatMap, List.mem_map] at asked
     obtain ⟨origin, ht, q, hq, rfl⟩ := asked
     exact factor (Finset.mem_toList.mp hq) (h.transitions origin ht).choose
-
-#print axioms factorRequest_underPrefix
 
 end Hilbert16.OwningSymbols

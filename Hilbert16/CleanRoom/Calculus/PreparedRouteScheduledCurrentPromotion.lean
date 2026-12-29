@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRoutePromotionRoot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedRootStart
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebasedRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentRetest
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
 /-! # The signed expansion of an ordinary coordinate at current backgrounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -98,8 +65,5 @@ theorem ScheduledCurrentRetest.promote (h : ScheduledCurrentRetest E)
       W.result, W.paired, W.selected, W.strict, W.graph, W.fixed, W.history, W.samples,
       W.nodes, W.frees, scales, frees, shape, by omega, by omega, W.addedOrdinary, W.addedFree⟩
   exact ⟨R, rfl, fun a i => ScheduledPromotionReplay.anchor_scale E.field E.anchors _ i, W.start⟩
-
-#print axioms ScheduledRootRecords.current_retest_rebased
-#print axioms ScheduledCurrentRetest.promote
 
 end Hilbert16.CleanRoom.Route

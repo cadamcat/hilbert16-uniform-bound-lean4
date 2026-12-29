@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.ArgsFrom
 import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.StepBundle
 /-!
 # Room-argument bundles of logarithmic passages
 
@@ -204,8 +196,5 @@ def tower : TowerData Qc D.spec where
   regDR := fun z l => X.driftE_reg D l z
 
 end ArgsData
-
-#print axioms ArgsData.bundleRoom_eq
-#print axioms ArgsData.tower
 
 end Hilbert16.TerminalAnnuli

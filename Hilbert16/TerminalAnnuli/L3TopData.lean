@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L3Frame
 import Hilbert16.TerminalAnnuli.L3FrameRates
 /-!
 # Frame-uniform constants of the small-slope cover
@@ -56,9 +48,6 @@ def l3y0 (F : TerminalAnalyticFrame) (ε : ℝ) : ℝ := ε * l3E0 F
 def frameZbC (F : TerminalAnalyticFrame) : ℝ :=
   l3SlopeBound F * frameFastK F * (2 * (F.profileCountBound * l3E0 F)) *
     (2 / (frameAlphaMin F / 2))
-
-/-- The frame displacement bound at tolerance `ε`. -/
-def frameZb (F : TerminalAnalyticFrame) (ε : ℝ) : ℝ := frameZbC F * ε
 
 /-- The frame large-amplitude coefficient. -/
 def frameBigC (F : TerminalAnalyticFrame) : ℝ :=
@@ -214,7 +203,5 @@ theorem l3_small_of_frame (F : TerminalAnalyticFrame)
     have hden : 0 < frameBigC F + 1 := by linarith
     have := (le_div_iff₀ hden).mp hη9
     linarith
-
-#print axioms l3_small_of_frame
 
 end Hilbert16.TerminalAnnuli

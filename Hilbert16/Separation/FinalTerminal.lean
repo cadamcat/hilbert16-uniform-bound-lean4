@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CompatibleRates
 import Hilbert16.Separation.FinalZeroMargins
-import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.FreeCorrections
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SmallestLog
-import Hilbert16.Separation.TerminalBarrier
 /-!
 At the final retained index, the explicit exponential barrier represents
 the actual corrected barrier on the whole clipped domain, including all
@@ -146,9 +131,3 @@ theorem norm_terminalInwardBarrier_smallest_sub_raw_le (Q : CoupledQuantitativeC
     norm_scalePowerBarrier_subtractive_sub_le hfloor hK hKupper hsmall
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_vertical_decay_modulus_from_floor
-#print axioms Hilbert16.Separation.inwardBiasedCoupledBarrier_smallest_eq_exp_model
-#print axioms Hilbert16.Separation.terminalInwardBarrier_smallest_eq_corrected
-#print axioms Hilbert16.Separation.terminalInwardBarrier_smallest_eq_subtractive_raw
-#print axioms Hilbert16.Separation.norm_terminalInwardBarrier_smallest_sub_raw_le

@@ -3,7 +3,6 @@ import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Coordinate lifts of call-free terminal expressions -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.TerminalRecords

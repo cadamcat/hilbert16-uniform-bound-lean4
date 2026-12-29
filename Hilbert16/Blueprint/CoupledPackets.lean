@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Coupled prefixes and retained angular domains
 
@@ -280,64 +268,11 @@ structure AngularNarrowing {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
         (geometry.room sign j).side u = (G.room sign j).side u
   coupled_subset : ∀ sign, coupledDomain geometry sign p ⊆ coupledDomain G sign p
 
-/-- Every geometry is a narrowing of itself. -/
-def AngularNarrowing.refl {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    (G : AngularGeometry P) (p : Fin m) : AngularNarrowing G p where
-  geometry := G
-  domains := fun _ _ => subset_rfl
-  logarithms := fun _ _ => rfl
-  backgrounds := fun _ _ => rfl
-  weight := le_rfl
-  power := le_rfl
-  inner_epsilon := fun _ _ => rfl
-  inner_joins := fun _ _ _ _ _ _ => rfl
-  inner_rooms := fun _ _ _ _ _ _ => ⟨rfl, rfl⟩
-  coupled_subset := fun _ => subset_rfl
-
-/-- Holomorphic rates on the narrowed coupled domain, close to each piece's
-actual current-background rates. Source: 03-separation.tex:321–433. -/
-structure HolomorphicRateProxies {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    (G : AngularGeometry P) (p : Fin m) (N : AngularNarrowing G p) where
-  scale : Bool → Fin m → ℂ → ℂ
-  logarithm : Bool → Fin m → ℂ → ℂ
-  scale_holomorphic : ∀ sign l, p ≤ l →
-    AnalyticOnNhd ℂ (scale sign l) (closure (coupledDomain N.geometry sign p))
-  logarithm_holomorphic : ∀ sign l, p ≤ l →
-    AnalyticOnNhd ℂ (logarithm sign l) (closure (coupledDomain N.geometry sign p))
-  lifted_identity : ∀ sign l z, p ≤ l → z ∈ coupledDomain N.geometry sign p →
-    Complex.exp (logarithm sign l z) = scale sign l z
-  error : VanishingModulus
-  approximation : ∀ sign l j z, p ≤ l → j ≤ p →
-    z ∈ coupledDomain N.geometry sign p → z ∈ (N.geometry.room sign j).domain →
-    ‖scale sign l z - (G.determination sign j).scale l z‖ ≤ error.value z.re
-  previousLog : Bool → ℂ → ℂ
-  previous_holomorphic : ∀ sign, 0 < p.val →
-    AnalyticOnNhd ℂ (previousLog sign) (closure (coupledDomain N.geometry sign p))
-  previous_approximation : ∀ sign (h : 0 < p.val) j z, j ≤ p →
-    z ∈ coupledDomain N.geometry sign p → z ∈ (N.geometry.room sign j).domain →
-    ‖previousLog sign z - (G.determination sign j).logarithm ⟨p.val - 1, by omega⟩ z‖ ≤
-      error.value z.re
-
 namespace HolomorphicRateProxies
 
 variable {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
   {G : AngularGeometry P} {p : Fin m} {N : AngularNarrowing G p}
 
-def barrier (B : HolomorphicRateProxies G p N) (sign : Bool) (z : ℂ) : ℂ :=
-  B.scale sign p z - (N.geometry.sideWeight : ℂ) *
-    ∑ i ∈ Finset.univ.filter (p < ·), B.scale sign i z -
-      B.scale sign p z / Complex.exp ((N.geometry.sidePower : ℂ) *
-        Complex.log (B.logarithm sign p z))
-
 end HolomorphicRateProxies
 
-/-- A proxy side bounds the positive component containing the real ray. -/
-structure ProxySide {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    {G : AngularGeometry P} {p : Fin m} {N : AngularNarrowing G p}
-    (B : HolomorphicRateProxies G p N) : Prop where
-  defining : ∀ sign z, z ∈ closure (coupledDomain N.geometry sign p) →
-    N.geometry.sideDefining sign p z = B.barrier sign z
-  positive : ∀ sign z, z ∈ coupledDomain N.geometry sign p → 0 < (B.barrier sign z).re
-
 end Hilbert16.Blueprint
-

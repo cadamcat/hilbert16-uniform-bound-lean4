@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ComplexRoots
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
 import Hilbert16.ScalarSubdivision.PoleBandData
 import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact translated denominator products in signed state coordinates -/
 
 noncomputable section
@@ -60,8 +53,5 @@ theorem poleBandDenominator_extracted (F : RegularPolynomialFactorizations g)
   rw [poleBandDenominator_product F j i v hv,
     poleProduct_factorization _ large hu hp]
   ring
-
-#print axioms poleBandDenominator_product
-#print axioms poleBandDenominator_extracted
 
 end Hilbert16.ScalarSubdivision

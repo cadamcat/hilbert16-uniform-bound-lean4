@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
 import Hilbert16.Blueprint.Subdivision.Covers.InitialForms
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.GlobalPoleCover
 import Hilbert16.ScalarSubdivision.GlobalPoleData
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PhysicalCharts
-import Hilbert16.ScalarSubdivision.PhysicalPoleRational
-import Hilbert16.ScalarSubdivision.PhysicalScalarData
 import Hilbert16.ScalarSubdivision.PoleInitialForms
-import Hilbert16.ScalarSubdivision.PoleSubdivision
 import Hilbert16.ScalarSubdivision.PolynomialFamily
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ShiftedDenominators
-import Hilbert16.ScalarSubdivision.SignedPoles
 /-! # Global physical covers by initial scalar normal forms -/
 
 noncomputable section
@@ -69,8 +51,5 @@ theorem rational_scalar_subdivision_of_rational_bounds
     ∃ a : ℕ, ∃ A : PolynomialFieldFamily d a, ∃ S : ScalarCover A, S.InitialForms ε := by
   obtain ⟨S, hS⟩ := exists_initial_scalar_cover hformula hupper (polynomialFieldFamily d) hε
   exact ⟨_, polynomialFieldFamily d, S, hS⟩
-
-#print axioms exists_initial_scalar_cover
-#print axioms rational_scalar_subdivision_of_rational_bounds
 
 end Hilbert16.ScalarSubdivision

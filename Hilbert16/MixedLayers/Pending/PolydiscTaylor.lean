@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 /-!
 # Multi-index Taylor expansion on small polydiscs
 -/

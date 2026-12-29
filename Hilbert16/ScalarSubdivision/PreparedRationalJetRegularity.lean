@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PolynomialFamilyEvaluation
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockContinuity
 import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.PreparedClockContinuity
+import Hilbert16.ScalarSubdivision.ActualScalarDefinability
+import Hilbert16.ScalarSubdivision.PolynomialFamilyEvaluation
 /-! # Definability and physical continuity of prepared rational jets -/
 
 noncomputable section
@@ -141,8 +128,5 @@ theorem preparedScaledRationalJets_regular {C : Set (Space (a + 1))}
     intro w hw
     exact hformula _ hw
   exact ⟨fun p => (hregular p).1, fun p => (hregular p).2⟩
-
-#print axioms preparedScaled_coefficients_continuous
-#print axioms preparedScaledRationalJets_regular
 
 end Hilbert16.ScalarSubdivision

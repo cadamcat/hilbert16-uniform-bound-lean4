@@ -2,10 +2,7 @@ import Mathlib.Analysis.Analytic.Constructions
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.ScalarSubdivision.ComplexProductBounds
 import Hilbert16.ScalarSubdivision.ConjugatePoleLabels
-import Hilbert16.ScalarSubdivision.ConjugatePoleMultisets
-import Hilbert16.ScalarSubdivision.PoleExtraction
 import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.ReciprocalCorrections
 /-! # Exact real formulas for grouped pole corrections -/
 
 noncomputable section
@@ -98,8 +95,5 @@ theorem FixedPoleHalfplanes.far_reciprocal_formula {α : Type} {q : ℕ} {B : Se
   simp only [translatedCanonicalPoleRatio] at h
   simp_rw [← hlabel] at h
   exact h
-
-#print axioms conjugate_reciprocal_pair
-#print axioms FixedPoleHalfplanes.far_reciprocal_formula
 
 end Hilbert16.ScalarSubdivision

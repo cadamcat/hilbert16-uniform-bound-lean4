@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RayDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorDefs
 /-!
 # The sector boundary integral as rays and arcs
 -/

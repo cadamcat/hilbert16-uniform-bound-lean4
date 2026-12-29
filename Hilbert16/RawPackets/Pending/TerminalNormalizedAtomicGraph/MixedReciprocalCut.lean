@@ -1,7 +1,6 @@
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedClockConeLimits
 /-! # Reciprocal-clock cuts with a bounded endpoint clock in every regime -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

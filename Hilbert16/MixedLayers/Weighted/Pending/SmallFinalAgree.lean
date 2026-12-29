@@ -1,45 +1,5 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastBaseUniformBound
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastJetParamAnalytic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFinalAgreeOff
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.WeightedVanishing
 noncomputable section
 
 open Hilbert16.AdditivePrimitives
@@ -621,38 +581,6 @@ private theorem smallFinal_fastSlotAt_analyticAt {A : PrimitiveFlagMap (.mixed S
   unfold fastSlotAt
   exact (analyticAt_pi_iff.mp analyticAt_id) ((fastSlotEquiv g) ⟨s, hs⟩)
 
-private theorem smallFinal_smallTheta_analyticAt {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (c : Fin 2)
-    (z : Fin (Fintype.card (FastSlotIndex g)) → ℂ) :
-    AnalyticAt ℂ (fun w => smallTheta g c w) z := by
-  unfold smallTheta
-  apply Finset.analyticAt_fun_sum
-  intro t ht
-  exact analyticAt_const.mul ((analyticAt_pi_iff.mp analyticAt_id) t)
-
-private theorem smallFinal_smallChargeFactor_analyticAt {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (ν : ℝ)
-    (z : Fin (Fintype.card (FastSlotIndex g)) → ℂ) :
-    AnalyticAt ℂ (fun w => smallChargeFactor g ν w) z := by
-  by_cases hν : ν = 0
-  · simpa [smallChargeFactor, hν] using
-      (analyticAt_const : AnalyticAt ℂ (fun _ : Fin (Fintype.card (FastSlotIndex g)) → ℂ => (1 : ℂ)) z)
-  · simp [smallChargeFactor, hν]
-    exact smallFinal_fastSlotAt_analyticAt g .charge (by simp [FastSlot.Valid]) z
-
-private theorem smallFinal_ratioUnit_analyticAt {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (E : FlagChartExtension D)
-    (w : ComplexSpace n) (hw : w ∈ E.domain) :
-    AnalyticAt ℂ (fun w => g.ratioUnit E w) w := by
-  have h0 : AnalyticAt ℂ (fun w => E.background w (g.leadingNode 0)) w :=
-    E.background_analytic (g.leadingNode 0) w hw
-  have h1 : AnalyticAt ℂ (fun w => E.background w (g.leadingNode 1)) w :=
-    E.background_analytic (g.leadingNode 1) w hw
-  have hk : AnalyticAt ℂ (fun w => E.background w g.ratioNode) w :=
-    E.background_analytic g.ratioNode w hw
-  unfold MixedUnbalancedGeometry.ratioUnit
-  exact analyticAt_const.mul (analyticAt_cexp.comp (h0.sub h1 |>.sub hk))
-
 private theorem smallFinal_smallTheta_zero_eq_numerator {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 0) (E : FlagChartExtension D) (w : ComplexSpace n)
     (z : Fin (Fintype.card (FastSlotIndex g)) → ℂ) :
@@ -701,43 +629,6 @@ private theorem smallFinal_smallTheta_nonzero {A : PrimitiveFlagMap (.mixed S C)
     rw [smallFinal_smallTheta_one_eq_denominator g E z.2 z.1]
     exact hden
   exact ⟨hunit, hθ0, hθ1⟩
-
-private theorem smallFinal_smallClockPrefactor_analyticAt {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (ν : ℝ) (l : ℕ)
-    (z : Fin (Fintype.card (FastSlotIndex g)) → ℂ)
-    (hθ0 : 1 + smallTheta g 0 z ≠ 0) (hθ1 : 1 + smallTheta g 1 z ≠ 0) :
-    AnalyticAt ℂ (fun w => smallClockPrefactor g ν l w) z := by
-  have htheta0 : AnalyticAt ℂ (fun w => smallTheta g 0 w) z :=
-    by
-      unfold smallTheta
-      apply Finset.analyticAt_fun_sum
-      intro t ht
-      exact analyticAt_const.mul ((analyticAt_pi_iff.mp analyticAt_id) t)
-  have htheta1 : AnalyticAt ℂ (fun w => smallTheta g 1 w) z :=
-    by
-      unfold smallTheta
-      apply Finset.analyticAt_fun_sum
-      intro t ht
-      exact analyticAt_const.mul ((analyticAt_pi_iff.mp analyticAt_id) t)
-  have hlead1 : (g.leadingCoeff 1 : ℂ) ≠ 0 := by
-    exact_mod_cast (ne_of_gt (g.leading_pos 1))
-  have hden : (g.leadingCoeff 1 : ℂ) * (1 + smallTheta g 1 z) ≠ 0 :=
-    mul_ne_zero hlead1 hθ1
-  have hleadInv0 : AnalyticAt ℂ
-      (fun w => fastSlotAt g w (.leadInverse 0) (by simp [FastSlot.Valid])) z :=
-    by
-      unfold fastSlotAt
-      exact (analyticAt_pi_iff.mp analyticAt_id)
-        ((fastSlotEquiv g) ⟨.leadInverse 0, by simp [FastSlot.Valid]⟩)
-  have hleadInv1 : AnalyticAt ℂ
-      (fun w => fastSlotAt g w (.leadInverse 1) (by simp [FastSlot.Valid])) z :=
-    by
-      unfold fastSlotAt
-      exact (analyticAt_pi_iff.mp analyticAt_id)
-        ((fastSlotEquiv g) ⟨.leadInverse 1, by simp [FastSlot.Valid]⟩)
-  unfold smallClockPrefactor
-  simp only [otherMixedClock]
-  fun_prop (disch := assumption)
 
 private theorem smallFinal_smallInverseRatioUnit_analyticAt {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 0) (E : FlagChartExtension D)

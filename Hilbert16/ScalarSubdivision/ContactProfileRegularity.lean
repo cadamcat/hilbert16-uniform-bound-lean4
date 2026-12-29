@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
 import Hilbert16.ScalarSubdivision.PreparedContactInput
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
 import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Definability of contact baseline and profile coefficients -/
 
 noncomputable section
@@ -77,9 +62,5 @@ theorem PreparedPoleBand.contactBaselineData_definable
     (k : Fin ((E.preparation.prepared c).argumentCount + (F.degree j.val + F.degree j.val))) :
     GloballySubanalyticOn B (fun x => E.contactBaselineData c baseline (parameter x) k) :=
   globallySubanalyticOn_mul (hcoeff k) (globallySubanalyticOn_rpow_rat ht hnonneg (E.contactPower c k))
-
-#print axioms contactProfiles_coefficient_definable
-#print axioms PreparedPoleBand.mixedProfiles_coefficient_definable
-#print axioms PreparedPoleBand.contactBaselineData_definable
 
 end Hilbert16.ScalarSubdivision

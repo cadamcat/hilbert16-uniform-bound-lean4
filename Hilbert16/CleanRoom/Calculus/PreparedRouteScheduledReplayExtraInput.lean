@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayExtendColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPhysical
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayShift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Stationary added input of an extended direction -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -61,7 +45,5 @@ theorem extra_input (i : Fin D.n) (lt : i.val < extra) :
       omega
   refine ⟨j, (R.extra_coordinates i j rfl lt).1, fun J v => ?_⟩
   rw [R.pair.unselected _ _ _ _ outside, Pi.zero_apply, mul_zero]
-
-#print axioms extra_input
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

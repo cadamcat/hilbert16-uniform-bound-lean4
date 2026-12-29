@@ -1,10 +1,8 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Coupled subrooms at an inward side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -196,8 +194,6 @@ def geometry : AngularGeometry P := by
   · intro j hj sign u h
     rw [S.good (!sign) j u h]
     exact (neg_le_neg (S.lower sign j u h)).trans (G.first_lower j hj sign u (S.cut_later.trans_lt h))
-
-#print axioms InwardSideRooms.geometry
 
 end InwardSideRooms
 end Hilbert16.CleanRoom.JointGrowth

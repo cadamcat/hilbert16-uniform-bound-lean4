@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveFreeJoint
-import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.PositiveReadAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveReadCases
-import Hilbert16.CleanRoom.Calculus.PositiveReadFree
-import Hilbert16.CleanRoom.Calculus.PositiveReadValues
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointReads
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointSource
-import Hilbert16.CleanRoom.Calculus.ScheduledPointGrowth
 import Hilbert16.CleanRoom.Calculus.ScheduledPointLimits
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The free derivative estimate on the same paid sequence
 
 The dummy positive shift is attached to the earliest differentiated
@@ -33,7 +7,6 @@ free input. The comparison at the preceding fringe only needs the
 estimate for the mixed products on that fringe.
 Source: `04-calculus.tex:494–537,585–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -88,7 +61,5 @@ theorem PointComparison.free (comp : PointComparison c Dc far G Lf)
       (fun q => seq.lead (ψ q)) (fun H common => hψ.tendsto_atTop.eventually (targets H common)) ready
       (fun δ hδ => c.weightedDecay_of_two before ha (i ∘ ψ) (z ∘ ψ) (fun q => (fr q).1) ready
         _ bound weight hδ) η hη
-
-#print axioms PointComparison.free
 
 end Hilbert16.CleanRoom.Route

@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.RealDeriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.SourceRatios.FreeScaleDisks
 /-!
 # Quadratic Taylor remainder for free exponentials

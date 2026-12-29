@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.AngularClosure
 import Hilbert16.Separation.FreeCorrections
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.Separation.AngularClosure
 /-!
 The final free logarithm agrees with the exponential throughout each
 original angular room. Continuation follows a vertical segment inside
@@ -110,7 +107,3 @@ theorem smallest_freeLog_eq_exp_on_band (geometry : AngularGeometry P)
   exact heq hzmem
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.atHeight_mem_path_of_between
-#print axioms Hilbert16.Separation.smallest_freeLog_eq_exp_real
-#print axioms Hilbert16.Separation.smallest_freeLog_eq_exp_on_band

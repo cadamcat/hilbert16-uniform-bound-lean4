@@ -1,8 +1,4 @@
 import Mathlib.Analysis.Complex.TaylorSeries
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallResidueDefs
 import Hilbert16.MixedLayers.SmallResidues
 /-!
 # Convergent Laurent series of a fixed separated residue

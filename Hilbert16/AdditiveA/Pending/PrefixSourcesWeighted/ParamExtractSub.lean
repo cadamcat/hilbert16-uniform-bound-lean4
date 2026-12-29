@@ -1,11 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Differences of extracted functions -/
 
 noncomputable section

@@ -1,27 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.LeafRoomDemand
 import Hilbert16.OwningSymbols.Pending.DerivAtlas
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OwningSymbols.Pending.DerivRequests
 /-!
 # The derivative atlas and the derivative demand
 

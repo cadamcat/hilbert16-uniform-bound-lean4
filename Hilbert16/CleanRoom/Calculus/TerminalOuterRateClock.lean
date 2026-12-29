@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.TerminalInnerBackgroundClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalInnerProxiesClock
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.ExponentialInterpolation
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RateDecay
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
 /-! # Outer rate defects and interpolation
 
 The full retained rates have a common decaying defect envelope. The
@@ -28,7 +7,6 @@ ratio to the exponential of the raw logarithm keeps the same clock allowance.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -172,9 +150,5 @@ theorem exists_fullCoupledRate_exp_rawLog_ratio_decay_clockWithin (G : CoupledFa
       hθ hsmall').trans
     rw [norm_sub_rev]
     exact (mul_le_mul_of_nonneg_left hbound (by norm_num)).trans_eq (by ring)
-
-#print axioms exists_coupled_rate_defect_decay_clockWithin
-#print axioms exists_fullCoupledRate_defect_decay_clockWithin
-#print axioms exists_fullCoupledRate_exp_rawLog_ratio_decay_clockWithin
 
 end Hilbert16.CleanRoom

@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ChargeTerms
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.JetInvariants
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # Independent clock factors for separated charge terms -/
 
 noncomputable section

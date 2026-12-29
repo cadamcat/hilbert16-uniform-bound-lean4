@@ -1,13 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.BackgroundVariation
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.BackgroundStability
 /-! # Actual real scales after ordinary input changes -/
 
 noncomputable section
@@ -106,34 +98,5 @@ theorem fixed_free_real_scale_hierarchy (C : PacketCore Tag F n b)
     have h := (Hilbert16.FlagSequences.background_uniform_hierarchy S
       (packetBackgroundVariation S) hS M hM.le i).2 j hij |>.comp ht
     simpa only [Function.comp_def, ← heq] using h
-
-/-- Replacing only ordinary coordinates keeps every new point in the
-original product real domain. -/
-theorem changed_ordinary_mem {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (T : PacketTargets C R)
-    (t : ℕ → Space n) (ht : ∀ q, t q ∈ C.ordinaryDomain) (q : ℕ) :
-    Fin.append (t q) (packetFreeInput (T.point q)) ∈ C.realDomain := by
-  apply (C.real_domain_product _).mpr
-  constructor
-  · simpa only [Fin.append_left] using ht q
-  · simpa only [Fin.append_right, packetFreeInput] using
-      ((C.real_domain_product _).mp (T.point_admissible q)).2
-
-/-- The hierarchy comparison applies to the actual scales after arbitrary
-admissible ordinary changes of an original target sequence. -/
-theorem changed_ordinary_scale_hierarchy {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (T : PacketTargets C R)
-    (t : ℕ → Space n) (ht : ∀ q, t q ∈ C.ordinaryDomain) :
-    (∀ i, Tendsto (fun q => C.realScaleFunction
-      (Fin.append (t q) (packetFreeInput (T.point q))) i) atTop atTop) ∧
-      ∀ i j, i < j → Tendsto (fun q =>
-        C.realScaleFunction (Fin.append (t q) (packetFreeInput (T.point q))) j /
-        C.realScaleFunction (Fin.append (t q) (packetFreeInput (T.point q))) i)
-        atTop (𝓝 0) := by
-  apply fixed_free_real_scale_hierarchy C T.flag T.flag_saturated
-    (fun q => Fin.append (t q) (packetFreeInput (T.point q)))
-    (changed_ordinary_mem T t ht)
-  intro q l
-  simpa only [Fin.append_right, packetFreeInput] using T.point_natAdd_eq_scale q l
 
 end Hilbert16.AnalyticOperations

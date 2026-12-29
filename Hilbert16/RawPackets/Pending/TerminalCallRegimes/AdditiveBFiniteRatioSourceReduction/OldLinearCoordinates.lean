@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlOperations
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
 /-! # Linear expressions retaining the original additive coordinates
 
 The certificate layout is retained as a linear map, without imposing a
@@ -12,7 +8,6 @@ coordinate convention on the original independent arguments.
 Source: 10-terminal.tex:890–945; 11-counting.tex:742–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Hilbert16.Blueprint

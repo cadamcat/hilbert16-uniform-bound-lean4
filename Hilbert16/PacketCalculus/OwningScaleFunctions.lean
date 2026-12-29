@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-!
 # Actual current scale functions
 
@@ -108,12 +101,3 @@ theorem bandScaleEvaluation_zeroth {R : PacketRequest m n k b}
   rfl
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.scale_smooth
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.scale_overlap
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.free_scale
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.free_scale_germ
-#print axioms Hilbert16.PacketCalculus.bandScale
-#print axioms Hilbert16.PacketCalculus.bandScale_local_coverage
-#print axioms Hilbert16.PacketCalculus.bandScaleEvaluation
-#print axioms Hilbert16.PacketCalculus.bandScaleEvaluation_zeroth

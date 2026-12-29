@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 /-!
 # Evaluations from actual local coverage
 
@@ -70,7 +67,3 @@ def evaluationOfLocalCoverage (g : LiftedFunction Tag d) (D : Set ℂ)
     ⟨r z hz, hcoverage z hz w hw, htag z hz⟩ word
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.representative_jet_eq
-#print axioms Hilbert16.PacketCalculus.evaluation_jet_at_representative
-#print axioms Hilbert16.PacketCalculus.evaluationOfLocalCoverage

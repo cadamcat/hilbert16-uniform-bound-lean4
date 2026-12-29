@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
 import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowAngles
-import Hilbert16.CleanRoom.Calculus.GoodContourPhaseTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveWithinFamily
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSuccessorReply
-import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawReplyStartTransfer
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.GoodPhase
 /-! # Phase at the prescribed good contours
 
 After a fixed backstep, the loaded horizontal phase estimate applies at
@@ -34,7 +11,6 @@ paid by a cofinal tail before the cut.
 Source: 02-flags.tex:581–630; 03-separation.tex:91–112,142–147,278–290.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -146,7 +122,5 @@ theorem laterWindowAtSelectedContours_of_phaseRead
   have inside := (facts i).2.collars sign j
   rw [inside] at here
   exact collars (idx i) sign j selected here.1
-
-#print axioms laterWindowAtSelectedContours_of_phaseRead
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

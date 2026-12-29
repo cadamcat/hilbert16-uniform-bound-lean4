@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.AnalyticStep
 import Hilbert16.OneRateLayers.Pending.DependentRowInputLog
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
 import Hilbert16.OneRateLayers.Pending.PrimaryVerticalThreshold
-import Hilbert16.OneRateLayers.Pending.PrimaryVerticalThreshold.Derivative
 import Hilbert16.OneRateLayers.Pending.StepExpAmbientJet
 import Hilbert16.OneRateLayers.Pending.TruncationWeightSmooth
 /-! # One common event detects first cutoff jets on a dependent row -/

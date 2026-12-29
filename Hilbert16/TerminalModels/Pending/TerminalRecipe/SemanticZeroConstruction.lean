@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 /-! # Actual and formal zero of the same scalar -/
 
 namespace Hilbert16.TerminalModels.TerminalRecipe

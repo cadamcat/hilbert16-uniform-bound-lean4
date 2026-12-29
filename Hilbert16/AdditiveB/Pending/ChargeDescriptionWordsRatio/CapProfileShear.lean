@@ -1,9 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapDerivTail
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.Blueprint.Controls
 /-! # The shear of a capped kernel piece in the profile ratios
 
 The operator `c ζ_0 ∂_{ζ_1}` on a capped kernel piece: its Cauchy discs move `ζ 1` only, so the

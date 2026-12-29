@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 # Smooth transitions inside the original collars
 
@@ -37,30 +36,5 @@ theorem leafSeamValue_contDiffOn {sign : Bool} {g w : ℝ → ℝ} {S : ℝ}
       (fun z hz => (hwpos z.re hz).ne'))
   exact Complex.ofRealCLM.contDiff.comp_contDiffOn
     (Real.smoothTransition.contDiff.comp_contDiffOn harg)
-
-/-- The transition takes real values between zero and one. -/
-theorem leafSeamValue_range (sign : Bool) (g w : ℝ → ℝ) (z : ℂ) :
-    leafSeamValue sign g w z ∈ Complex.ofReal '' Icc (0 : ℝ) 1 :=
-  ⟨_, ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩, rfl⟩
-
-/-- Below the active interval the transition is exactly zero. -/
-theorem leafSeamValue_zero {sign : Bool} {g w : ℝ → ℝ} {z : ℂ}
-    (hw : 0 < w z.re) (h : signedHeight sign z ≤ g z.re - w z.re / 2) :
-    leafSeamValue sign g w z = 0 := by
-  have hdiv : (signedHeight sign z - g z.re) / w z.re ≤ -(1 / 2) := by
-    rw [div_le_iff₀ hw]
-    linarith
-  have harg : 1 / 2 + (signedHeight sign z - g z.re) / w z.re ≤ 0 := by linarith
-  simp only [leafSeamValue, Real.smoothTransition.zero_of_nonpos harg, Complex.ofReal_zero]
-
-/-- Above the active interval the transition is exactly one. -/
-theorem leafSeamValue_one {sign : Bool} {g w : ℝ → ℝ} {z : ℂ}
-    (hw : 0 < w z.re) (h : g z.re + w z.re / 2 ≤ signedHeight sign z) :
-    leafSeamValue sign g w z = 1 := by
-  have hdiv : 1 / 2 ≤ (signedHeight sign z - g z.re) / w z.re := by
-    rw [le_div_iff₀ hw]
-    linarith
-  have harg : 1 ≤ 1 / 2 + (signedHeight sign z - g z.re) / w z.re := by linarith
-  simp only [leafSeamValue, Real.smoothTransition.one_of_one_le harg, Complex.ofReal_one]
 
 end Hilbert16.PackageProofs.FirstLeafTargetFamilies

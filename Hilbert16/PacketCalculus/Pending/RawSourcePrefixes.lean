@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.RawProductFunctions
 import Hilbert16.PacketCalculus.SourceRequirements
 noncomputable section
 
@@ -69,4 +63,3 @@ theorem polyRawSourceCoverage_iff_prefixes
 
 
 end Hilbert16.PacketCalculus
-

@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedCoherence
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-!
 # Real regime of the displayed exponential monomial
 
@@ -36,7 +31,5 @@ def displayedRegime {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n
   flag_saturated := W.flag_saturated
   flag_scale := W.flag_scale
   flag_background := W.flag_background
-
-#print axioms displayedRegime
 
 end Hilbert16.ExponentialMonomial

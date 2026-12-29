@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Vertical drift of a family whose ordinary derivatives are bounded below the rooms -/
 
 noncomputable section

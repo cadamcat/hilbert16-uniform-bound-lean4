@@ -1,27 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.HeldPreparationLists
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
+import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
 import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Map
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Plan
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.TailEvaluation
-import Hilbert16.OrdinaryPacketPackages.Pending.PlannedBackgroundTerms
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Plan
+import Hilbert16.Blueprint.FlagCalculus.HeldPreparationLists
 /-! # Finite plans retaining the original background-tail demands -/
 
 noncomputable section
@@ -111,13 +95,6 @@ def tailPlanOriginalUses (P : RealPacketField Tag F n b) (I : Input n b)
     ∀ u ∈ (D.plan R).working.domainUses, u ∈ (tailPlan P I D R).working.domainUses :=
   (buildInitialSourcePlan (I.core P) (tailDemand D R)).refines.2.2.2.1
 
-def tailPlanWorking (P : RealPacketField Tag F n b) (I : Input n b)
-    (D : LaterTailData P.core V) (R : PacketRequest m n k b) :
-    (tailPlan P I D R).working =
-      (tailPreplan P I D R).working.overlay
-        (D.plan ((I.map P).prepare (tailPreplan P I D R).working)).working :=
-  rfl
-
 /-- The function plan of a selected tail pays the held items and entering
 prefixes. Its lists are those of the finite source plan, and its normalizations
 are chosen by the tail's own plan.
@@ -148,12 +125,5 @@ theorem tailPlan_held (P : RealPacketField Tag F n b) (I : Input n b)
     exact source.items.earlierTransitions j (joins ▸ joined) t asked near
   · intro j joined
     exact source.entries j (joins ▸ joined)
-
-#print axioms tailPlan_held
-
-def tailPlanComparisons (P : RealPacketField Tag F n b) (I : Input n b)
-    (D : LaterTailData P.core V) (R : PacketRequest m n k b) :
-    (tailPlan P I D R).comparisons = (D.plan ((I.map P).prepare (tailPreplan P I D R).working)).comparisons :=
-  rfl
 
 end Hilbert16.OrdinaryPacketPackages.FunctionSource

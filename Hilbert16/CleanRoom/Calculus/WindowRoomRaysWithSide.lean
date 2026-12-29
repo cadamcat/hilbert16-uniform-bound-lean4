@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredStartService
 import Hilbert16.CleanRoom.Calculus.AngularRayReceipt
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The prescribed side bound on the served real rays
 
 The numerical reply fixes the bound on the side weight before the actual
@@ -23,7 +6,6 @@ family is selected. The two real-ray preparations preserve that bound.
 Source: 02-flags.tex:581–634; 03-separation.tex:91–112,132–147;
 04-calculus.tex:46–77,223–241,663–694,795–855. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -53,7 +35,5 @@ theorem windowRoomRays_of_explicitAtWithSide {mark : (ℂ → Fin k → ℂ) →
     (receipt := fun {_} B => ∀ i, (B.test i).geometry.sideWeight ≤ side)
     N lead0 serves.startsAt_withSide (fun paid index i => paid (index i))
     slow large anchors A shorter explicit O box compact fit within range flat
-
-#print axioms windowRoomRays_of_explicitAtWithSide
 
 end Hilbert16.CleanRoom

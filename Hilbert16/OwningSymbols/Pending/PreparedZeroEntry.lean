@@ -1,22 +1,13 @@
 import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.AncestorsAnnounced
 import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
 import Hilbert16.OwningSymbols.Pending.DisplayedEnteringLabels
 import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.PrefixLabels
 /-! # Entering prefixes at an earlier owning band
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -53,7 +44,5 @@ theorem RequestUnderPrefixAtOrBeyond.ownedEntriesWithFixedZeros
     change (t.sign, labelAtDepth ⟨t.band.castSucc, t.prefixValues⟩ r.val depth.le) ∈ (withZeros C L).labels
     rw [prefix_eq depth.le (prefixes.transitions t asked depth.le)]
     exact Finset.mem_union_right _ (fixedZeroLabel_mem t.sign r)
-
-#print axioms RequestUnderPrefixAtOrBeyond.ownedEntriesWithFixedZeros
 
 end Hilbert16.OwningSymbols

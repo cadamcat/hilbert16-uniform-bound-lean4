@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
 /-! # Availability of later retests from each actual initial test -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -39,7 +27,5 @@ theorem ScheduledRootRecords.families {recipe : RootCertificate.Recipe P A}
     (laws : ScheduledPreparedRouteLaws (recipe.certificate uniform)) :
     ScheduledRebaseFamilies (recipe.certificate uniform) :=
   fun proof => records.family_rebased uniform positive laws proof
-
-#print axioms ScheduledRootRecords.families
 
 end Hilbert16.CleanRoom.Route

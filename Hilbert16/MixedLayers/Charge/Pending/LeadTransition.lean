@@ -1,40 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.ExpansionJet
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FamilyCauchyCost
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.LeadingExpansionBall
+import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FamilyCauchyCost
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.Prefix
-import Hilbert16.MixedLayers.Charge.Pending.Motion
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.TransitionDefs
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
 import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundAnalyticAtMixedCentralOuter
 import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundExistsJetBound
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
 import Hilbert16.OneRateLayers.Pending.LogAbsorb
-import Hilbert16.OneRateLayers.PlanRoom
 /-!
 # The transition of a charge chart at the leading fringe
 -/

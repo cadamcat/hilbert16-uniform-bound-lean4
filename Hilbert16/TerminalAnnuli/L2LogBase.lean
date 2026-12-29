@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
 import Hilbert16.TerminalAnnuli.L2LogArgs
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Letter-base admission from passage admission
 
@@ -45,7 +36,5 @@ theorem l2_logbase_mem (C : LogChartAtlas P) (i j : Fin C.count)
     rw [logArgsOf_eq_argsFrom C i j D ord A₀ χ V e θL vL θR hΘL hΥL hΘR]
     exact hdom
   exact ⟨⟨hchartL, hchartR⟩, hargs⟩
-
-#print axioms l2_logbase_mem
 
 end Hilbert16.TerminalAnnuli

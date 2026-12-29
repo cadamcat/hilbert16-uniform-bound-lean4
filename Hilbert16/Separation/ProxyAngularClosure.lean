@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.ProxyPhaseStrip
 /-!
 The enlarged angular ranges hold on the whole complex closure of every
@@ -103,6 +97,3 @@ theorem exists_proxy_logarithm_angular_closure_tail (B : CoupledProxyFamily G)
     exact (hproxy u ((le_max_right _ _).trans (hleft.trans hu))).le
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_logarithm_half_ranges_on_cut_closure
-#print axioms Hilbert16.Separation.exists_proxy_logarithm_angular_closure_tail

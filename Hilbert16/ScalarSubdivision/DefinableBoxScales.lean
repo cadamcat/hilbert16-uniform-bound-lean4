@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableFiberSuprema
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
 import Hilbert16.ScalarSubdivision.ScalarJetBounds
+import Hilbert16.ScalarSubdivision.DefinableFiberSuprema
 /-! # Definable replacement scales for arbitrary scalar boxes -/
 
 noncomputable section
@@ -123,17 +118,5 @@ def definablyScaledBox (P : ScalarIdentityPiece A) (B : UniformBoxForm P) : Unif
             (le_of_lt B.constant_positive)
         _ = _ := by ring
     · exact (scalarBoxScale_comparison P B hx).1.trans (B.estimates x hx).2.2
-
-theorem definablyScaledBox_scale_definable (P : ScalarIdentityPiece A) (B : UniformBoxForm P) :
-    GloballySubanalyticOn (scalarClockDomain P)
-      (fun q => (definablyScaledBox P B).scale (Fin.init q) (q (Fin.last a))) :=
-  scalarBoxScale_definable P B
-
-#print axioms scalarJetSupremum_bounds
-#print axioms scalarBoxScale_definable
-#print axioms scalarBoxScale_comparison
-#print axioms scalarBoxScale_positive
-#print axioms definablyScaledBox
-#print axioms definablyScaledBox_scale_definable
 
 end Hilbert16.ScalarSubdivision

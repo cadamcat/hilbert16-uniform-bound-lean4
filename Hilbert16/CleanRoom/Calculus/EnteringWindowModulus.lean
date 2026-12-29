@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Collar
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.SafeColumns.CollarWindow
-import Hilbert16.SafeColumns.Columns
 /-! # A vanishing modulus for the length of an active entering window
 
 The predecessor speed has both its ordinary exponential lower bound
@@ -13,7 +10,6 @@ them turns the logarithmic window width into a common modulus at the
 target's abscissa.
 Source: `02-flags.tex:852–877`; `03-separation.tex:149–172`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,7 +108,5 @@ theorem entering_window_modulus (A : ControlledPacketTests F b R ι) {C : ℝ} (
   have h := (le_div_iff₀ (div_pos (Real.exp_pos E) K0)).mpr
     (by simpa only [mul_comm] using bound)
   exact h.trans (by rwa [div_div_eq_mul_div])
-
-#print axioms entering_window_modulus
 
 end Hilbert16.CleanRoom

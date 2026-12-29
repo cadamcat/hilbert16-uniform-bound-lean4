@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.ItemGuardAnchorCopy
-import Hilbert16.FramePolynomial.ItemGuardCopy
-import Hilbert16.FramePolynomial.ItemGuardCore
 /-! # Selected families on more layers of fixed item domains
 
 A selected family of histories, its growth, its certificate and its member states are
@@ -19,7 +10,6 @@ the copies to two layers are compositions of the copies to one.
 Source: 03-separation.tex:78–112,1211–1354; 04-calculus.tex:34–77,95–127,288–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial.ItemGuard
 open Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -101,9 +91,6 @@ theorem family_state {c : ℝ} {R : PacketRequest m n k b} (S : SelectedHistoryF
 
 theorem family_family {c : ℝ} {R : PacketRequest m n k b} (S : SelectedHistoryFamily V c R) :
     (family C X bounds S).family = S.family := rfl
-
-theorem family_history {c : ℝ} {R : PacketRequest m n k b} (S : SelectedHistoryFamily V c R) (q : ℕ) :
-    (family C X bounds S).history q = S.history q := rfl
 
 theorem family_lift {c : ℝ} {R : PacketRequest m n k b} (S : SelectedHistoryFamily V c R) (q : ℕ) :
     ((family C X bounds S).evaluation q).lift = (S.evaluation q).lift := rfl
@@ -198,16 +185,6 @@ section TwoLayers
 
 variable (C : PacketCore Tag F n b) (X Y : ItemDomainLists m n b)
   {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R} {V : PacketAvailability C plan}
-
-/-- Every stored state of the copy with one layer has, after the second layer, the original
-label growth. -/
-theorem availability_storedGrowth {g : PacketRequest m n k b → ℝ} (states : AvailabilityLabelGrowth V g)
-    (h : (availability C X V).History) (J : PacketRequest m n k b)
-    (hJ : J.Refines ((availability C X V).state h).request) :
-    PacketLabelGrowth ((availability C X V).state h).family
-      (fun u => itemGuardEvaluation (itemGuardCore C X) Y (((availability C X V).state h).evaluation u))
-      J (g J) :=
-  growth (itemGuardCore C X) Y (availabilityWith_growth C X _ states h J hJ)
 
 variable (bounds : ∀ S : PacketPathState C, DifferentiatedPacketBounds S.family
   (fun i => itemGuardEvaluation (itemGuardCore C X) Y (itemGuardEvaluation C X (S.evaluation i))))

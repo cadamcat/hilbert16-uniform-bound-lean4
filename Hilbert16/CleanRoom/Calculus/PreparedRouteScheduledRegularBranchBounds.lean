@@ -1,38 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedLimit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
 import Hilbert16.CleanRoom.Calculus.PreparedRouteRegularPointJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedLimit
-import Hilbert16.CleanRoom.Calculus.RealIndependentJets
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.ImplicitRoots.RealJets
-import Hilbert16.LocalElimination.TestLaws
 /-! # Finite forward bounds on the selected regular branch -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -169,7 +139,5 @@ theorem scheduled_regular_branch_uniform_jets
   have inGraph := (step.pulled 0).room ha
   exact root (input a) (step.graph.source_room _ inGraph.1 inGraph.2)
     (fun j _ hj => scheduled_square_jet_at_root step (input a) ha order j hj C₀ nonneg (fun i => bounds i j hj))
-
-#print axioms scheduled_regular_branch_uniform_jets
 
 end Hilbert16.CleanRoom.Route

@@ -1,13 +1,9 @@
 import Mathlib.Analysis.Complex.RealDeriv
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffLeading
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 # Real rate and background identities
 

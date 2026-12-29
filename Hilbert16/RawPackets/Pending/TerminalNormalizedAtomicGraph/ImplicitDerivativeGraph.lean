@@ -6,7 +6,6 @@ import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitBranch
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.RegularGraphExtension
 /-! # Full independent derivative room for a finite implicit graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.MatchingSystems

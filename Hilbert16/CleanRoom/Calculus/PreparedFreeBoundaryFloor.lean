@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedBoundaryChainSpeed
-import Hilbert16.CleanRoom.Calculus.PreparedBoundaryPolylog
-import Hilbert16.CleanRoom.Calculus.PreparedFreeRealRate
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerRule
 import Hilbert16.CleanRoom.Calculus.PreparedLeadingLower
 import Hilbert16.CleanRoom.Calculus.PreparedRealLowerRate
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
+import Hilbert16.CleanRoom.Calculus.PreparedBoundaryChainSpeed
+import Hilbert16.CleanRoom.Calculus.PreparedBoundaryPolylog
 /-! # Numerical real bounds across a prepared free-to-dependent boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -456,13 +446,5 @@ theorem controlledFamily_freeBoundary_relativeSpeed (A : ControlledPacketTests F
   refine ⟨floor, ?_⟩
   intro a t late β smooth bg P tail
   exact (bounds a t late β smooth bg tail).1
-
-#print axioms freeBoundary_comparable_of_referenceTailBounds
-#print axioms freeBoundary_leading_of_referenceTailBounds
-#print axioms freeBoundary_rateLower_of_referenceTailBounds
-#print axioms freeBoundary_of_referenceTailBounds
-#print axioms controlledFamily_freeBoundary_relativeSpeed
-#print axioms controlledFamily_freeBoundary_markedRateBounds
-#print axioms controlledFamily_freeBoundary_rateBounds
 
 end Hilbert16.CleanRoom

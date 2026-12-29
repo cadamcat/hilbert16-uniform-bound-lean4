@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
 import Hilbert16.RawPackets.Pending.FrameAtomFlagSeed
+import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
 /-! # Flag seeds of the selected polynomial inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -47,8 +36,6 @@ theorem frameFlagToInput (X : PacketTuple C s) (p : PacketPolynomial s) (e : Fin
     cutoffDomain := fun c => seed.cutoffDomain (Sum.inr ⟨e, c⟩)
     cutoff := fun c => seed.cutoff (Sum.inr ⟨e, c⟩) }
   exact ⟨withCutoffs, bands, fun _ => ⟨rfl, fun _ _ => rfl⟩⟩
-
-#print axioms frameFlagToInput
 
 end Hilbert16.FramePolynomial
 

@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
 /-! # Retaining a transverse position through successive insertions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -111,11 +95,5 @@ theorem comp_readings {s : ℕ → ℕ} {compare : Fin (D.d + 1) → Prop} (same
   filter_upwards [(q.project_source same).eventually old, q.source_readings same uncut refined] with x h g
   filter_upwards [(q.project_analytic x).continuousAt.tendsto.eventually h, g] with y a b
   exact p.comp_at q a b
-
-#print axioms comp_passive
-#print axioms comp_project
-#print axioms comp_at
-#print axioms project_source
-#print axioms comp_readings
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

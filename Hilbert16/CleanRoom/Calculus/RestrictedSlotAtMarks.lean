@@ -1,52 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.SeedMarks
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SolvedMarkGerms
-import Hilbert16.CleanRoom.Calculus.SolvedRestricted
-import Hilbert16.CleanRoom.Calculus.SolvedSlotCharts
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
+import Hilbert16.CleanRoom.Calculus.BranchScheme
+import Hilbert16.CleanRoom.Calculus.SeedMarks
+import Hilbert16.CleanRoom.Calculus.SolvedRestricted
 /-! # The recorded sheets at the first slot of a fitted cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -153,8 +114,6 @@ theorem SheetGraph.sheetsAtMarks_of_background
   rw [lift i]
   exact ⟨fun r => ⟨r, EventuallyEq.rfl⟩, fun _ _ _ _ _ => SameGermAt.refl _ _ _⟩
 
-#print axioms SheetGraph.sheetsAtMarks_of_background
-
 end Hilbert16.CleanRoom
 
 namespace Hilbert16.CleanRoom.Series
@@ -170,62 +129,5 @@ variable {Tag : Type} {m n k q v : ℕ} {F : FlagSignature m k} {b : Space n} {u
   (cut : PacketRestriction S.context (raw 0).core)
   (listed : ListedOn (V.restrict cut) near₀ order₀ fun e => (raw e).core)
   (clean : Fin v → Bool) (positive : ∀ e, clean e = true → (raw e).core.tree.array.IsPositive)
-
-/-- The wide served frame of the selected graph is a served frame of
-the restricted first slot, with the same path marks.
-Source: `04-calculus.tex:90–127,223–241,623–652,905–1004`. -/
-def frameCutServedChartOfWide (wide : ServedChart H.wideChartCore) :
-    ServedChart (frameCutSlot H cut listed clean positive 0) := by
-  let Z := frameCutSlot H cut listed clean positive 0
-  have background : Z.background = H.wideChartCore.background := by
-    funext sign j l
-    change (H.graph.atDepth sign j.castSucc).pullback H.graph.erase ((raw 0).core.background sign j l) =
-      (H.graph.atDepth sign j.castSucc).pullback H.graph.erase (V.chart.background sign j l)
-    rw [cut.background, V.background]
-  have logarithm : Z.logarithm = H.wideChartCore.logarithm := by
-    funext sign j l
-    change (H.graph.atDepth sign j.castSucc).pullback H.graph.erase ((raw 0).core.logarithm sign j l) =
-      (H.graph.atDepth sign j.castSucc).pullback H.graph.erase (V.chart.logarithm sign j l)
-    rw [cut.logarithm, V.logarithm]
-  have insideGraph : Z.realDomain ⊆ H.graph.realDomain := (frameCutRoom_spec H cut).1
-  have insideWide : Z.realDomain ⊆ H.wideChartCore.realDomain := by
-    intro y hy
-    have here := insideGraph hy
-    change packetOrdinaryInput y ∈ H.products.ordinary ∧ packetFreeInput y ∈ H.products.free at here
-    rw [H.ordinary, H.free] at here
-    exact ⟨here.1.1, here.2.2⟩
-  have lift (y : Space (n + k)) (hy : y ∈ Z.realDomain) : Z.realLift y = H.wideChartCore.realLift y := by
-    have here := insideGraph hy
-    have source := H.graph.source_room y here.1 here.2
-    change (frameCutRoom H cut).realLift y = (H.tag, none)
-    rw [(frameCutRoom_spec H cut).2.2.1]
-    change (S.context.realLift (realOrdinaryGraphInput y (H.branch.value y)), none) = (H.tag, none)
-    rw [H.tagged y source]
-  exact ServedChart.ofFrame wide background logarithm insideWide lift
-
-/-- The restricted slot on that frame reads the recorded sheet germs
-at its chart's path marks. Source: `04-calculus.tex:90–109,905–939`. -/
-theorem frameCutServedChartOfWide_sheetsAtMarks (wide : ServedChart H.wideChartCore)
-    (chart : wide.chart = H.wideChartCore)
-    (marks : wide.mark = fun φ sign j => pathMark H.old S.context.firstBand φ sign j) :
-    SheetsAtMarks H.graph V (frameCutServedChartOfWide H cut listed clean positive wide) := by
-  refine H.sheetsAtMarks_of_background V (frameCutServedChartOfWide H cut listed clean positive wide)
-    (fun sign j => ?_) marks ?_
-  · change (H.graph.atDepth sign j.castSucc).pullback H.graph.erase ((raw 0).core.background sign j j) = _
-    rw [cut.background]
-  · change wide.chart.realDomain ⊆ H.wideChartCore.realDomain
-    rw [chart]
-
-/-- At the actual first slot the recorded sheet germs give the
-member reads at the marked chart. -/
-theorem frameCutServedChartOfWide_readsAtMarks (wide : ServedChart H.wideChartCore)
-    (chart : wide.chart = H.wideChartCore)
-    (marks : wide.mark = fun φ sign j => pathMark H.old S.context.firstBand φ sign j) :
-    SolvedReadsAtMarks H.graph V (frameCutServedChartOfWide H cut listed clean positive wide) :=
-  SolvedReadsAtMarks.of_sheets (frameCutServedChartOfWide_sheetsAtMarks H cut listed clean positive wide chart marks)
-
-#print axioms frameCutServedChartOfWide
-#print axioms frameCutServedChartOfWide_sheetsAtMarks
-#print axioms frameCutServedChartOfWide_readsAtMarks
 
 end Hilbert16.CleanRoom.Series

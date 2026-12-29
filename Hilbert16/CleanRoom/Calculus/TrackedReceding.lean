@@ -1,30 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteFamilyTargets
 import Hilbert16.CleanRoom.Calculus.TrackedLater
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Receding starts on one tracked path
 
 A single tracked test is read as a sequence of tests on one path whose working anchors recede. The sequence has uniform
 forward thresholds, and the values on its rooms approach the ordinary point.
 Source: `02-flags.tex:288–294,581–634`; `03-separation.tex:91–112,1211–1287`; `04-calculus.tex:46–77,702–711`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -137,10 +120,6 @@ theorem TrackedRays.values_return (T : TrackedRays V near A O box) {U : Set (Com
     (A.angularHeightModulus.tends_zero.eventually (gt_mem_nhds positive))
   exact ⟨max u₀ u₁, fun sign j z here late => inside z ((le_max_left _ _).trans late)
     ((A.angular_height_bound () sign j here).trans_lt (small z.re ((le_max_right _ _).trans late)))⟩
-
-#print axioms StripTests.near_point
-#print axioms TrackedRays.exists_receding
-#print axioms TrackedRays.values_return
 
 end JointGrowth
 

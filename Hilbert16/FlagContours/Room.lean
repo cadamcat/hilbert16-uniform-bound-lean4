@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.MonoRoot
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Regime
 import Hilbert16.FlagContours.Side
 import Hilbert16.FlagContours.SideDeriv
-import Hilbert16.FlagContours.Slice
 /-!
 # The curves of one working room
 

@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
 import Hilbert16.ScalarSubdivision.ReflectedScalarJets
-import Hilbert16.ScalarSubdivision.ReflectedUniformBoxes
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.StateReflection
 /-! # Equality of the actual definable box scales under reflection -/
 
 noncomputable section
@@ -43,8 +36,5 @@ theorem scalarBoxScale_reflection (P : ScalarIdentityPiece A) (B : UniformBoxFor
       boxJetSumConstant B = _
   rw [scalarJetFiber_image_reflection]
   rfl
-
-#print axioms scalarJetFiber_image_reflection
-#print axioms scalarBoxScale_reflection
 
 end Hilbert16.ScalarSubdivision

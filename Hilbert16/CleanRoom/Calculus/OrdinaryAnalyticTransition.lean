@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticSources
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
+import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticSources
 /-! # Transitions of an analytic function of the ordinary coordinates
 
 The constant tree has the single child `0` at every prefix, so the source truncation of every requested transition
@@ -25,7 +8,6 @@ its zero child (`OrdinaryAnalytic.Datum.uniformTransition`). The transition form
 the parent and zero-child uses of the prepared request.
 Source: `03-separation.tex:132–147`; `04-calculus.tex:101–109,210–285`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -334,7 +316,5 @@ theorem uniformTransition
     rfl⟩
 
 end Datum
-
-#print axioms Datum.uniformTransition
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

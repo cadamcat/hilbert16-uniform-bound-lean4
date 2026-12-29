@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.DependentFreeGapJets
 import Hilbert16.ChartRoomContinuation.DependentGapGrowth
 import Hilbert16.ChartRoomContinuation.FreeGapGrowth
 import Hilbert16.ChartRoomContinuation.FreeGapJets
 import Hilbert16.ChartRoomContinuation.InterpolatedDependentGapJets
-import Hilbert16.ChartRoomContinuation.InterpolatedLogJets
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
 /-! # Assembling real bounds on a mixed chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -161,8 +149,5 @@ theorem interpolatedPath_real_bounds_of_interleaved
         obtain ⟨L, q, hL, jets⟩ := interpolatedPath_dependent_gap_jets E I rules hi hj ij
           (fun l _ => ⟨K, p, hK, later.mono fun _ hu => hu l⟩)
         exact ⟨L, q, hL, jets.and (interpolatedPath_dependent_gap_half_growth E t I rules hi hj ij)⟩
-
-#print axioms dependentFreeRuns_of_saturated
-#print axioms interpolatedPath_real_bounds_of_interleaved
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

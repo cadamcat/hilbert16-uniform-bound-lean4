@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.BandApproxAdd
 import Hilbert16.OwningSymbols.Pending.BandApproxCongr
 import Hilbert16.OwningSymbols.Pending.BandApproxScale
 import Hilbert16.OwningSymbols.Pending.BandApproxZero
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-!
 # Finite sums of scaled band approximations
 

@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.OuterPhase
-import Hilbert16.PackageProofs.SourceEnvelope.Top.GoodPhase
 import Hilbert16.PackageProofs.SourceRatios.OuterTailLevels
 /-!
 # Polynomial buffer of the outer side expression

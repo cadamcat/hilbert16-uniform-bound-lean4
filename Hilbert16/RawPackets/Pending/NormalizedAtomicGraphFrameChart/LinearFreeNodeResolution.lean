@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.FreeNodeResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.InsertionHeights
-import Hilbert16.FlagSequences.LogComparisons
-import Hilbert16.FlagSequences.LogarithmInsertion
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogInsertion
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogLift
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
+import Hilbert16.FlagSequences.FreeNodeResolution
 /-! # Resolving residual chains with faithful logarithmic projections -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

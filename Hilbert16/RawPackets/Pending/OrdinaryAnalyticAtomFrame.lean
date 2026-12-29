@@ -1,29 +1,11 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.MonomialPacket
-import Hilbert16.FrameMaps.OrdinaryFunctionDomainPreparation
 import Hilbert16.FrameMaps.Pending.DisplayedMapScaleAssembly
-import Hilbert16.FrameMaps.Pending.ScaledOrdinaryFunction
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.FrameMaps.OrdinaryFunctionDomainPreparation
 /-! # Ordinary analytic atoms on the atomic frame
 
 Source: 11-counting.tex:22–58,838–862; 10-terminal.tex:64–80; 04-calculus.tex:95–158,623–652.
@@ -579,118 +561,6 @@ contains the real ordinary domain by the last clause of `hargs`); `g := op ∘ a
 (`X.field.core.realDomain ⊆ Q.core.realDomain`: the context's ordinary part lies in `U`), the value and the map
 with the sidecar; the source is `inr`.
 Source: 11-counting.tex:22–58,838–862; 10-terminal.tex:64–80; 04-calculus.tex:95–158,623–652. -/
-/-- **Ordinary analytic atoms.** A bounded analytic operation of ordinary-coordinate arguments is an
-ordinary function source of the context with a full map from the context carrying the
-factor-transport sidecar (the ordinary-analytic map kind).
-Source: 11-counting.tex:22–58,838–862; 10-terminal.tex:64–80; 04-calculus.tex:95–158,623–652. -/
-theorem ordinaryAnalyticAtom_map_with_source {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (X : AtomicMapContext H) (ar : ℕ) (op : BoundedAnalyticOperation ar)
-    (slot : Fin ar → Fin ((a + n + extra) + T.added))
-    (hargs : ∃ args : Space H.ordinaryCount → Space ar,
-      AnalyticOnNhd ℝ args H.coordinates.ordinaryDomain ∧
-      (∀ x ∈ H.coordinates.domain, args (fun j => x (Fin.castAdd H.freeCount j)) =
-        fun j => H.map x (slot j)) ∧
-      ∀ t ∈ H.coordinates.ordinaryDomain, args t ∈ Metric.ball op.center op.radius) :
-    ∃ Y : AtomicMapAtom X (.ordinaryAnalytic ar op slot),
-      ∃ args : Space H.ordinaryCount → Space ar,
-        AnalyticOnNhd ℝ args H.coordinates.ordinaryDomain ∧
-        (∀ x ∈ H.coordinates.domain, args (fun j => x (Fin.castAdd H.freeCount j)) =
-          fun j => H.map x (slot j)) ∧
-        (∀ t ∈ H.coordinates.ordinaryDomain, args t ∈ Metric.ball op.center op.radius) ∧
-        ∃ (U : Set (ComplexSpace H.ordinaryCount))
-          (Gc : ComplexSpace H.ordinaryCount → ℂ), IsOpen U ∧ DifferentiableOn ℂ Gc U ∧
-          (∀ t ∈ H.coordinates.ordinaryDomain, (fun j => (t j : ℂ)) ∈ U) ∧
-          (∀ t : Space H.ordinaryCount, (fun j => (t j : ℂ)) ∈ U →
-            t ∈ H.coordinates.ordinaryDomain ∧
-              Gc (fun j => (t j : ℂ)) = (op.value (args t) : ℂ)) ∧
-          (∀ x ∈ X.field.core.realDomain,
-            (fun j => (x (Fin.castAdd H.freeCount j) : ℂ)) ∈ U) ∧
-          ∃ hf₀ : AnalyticAt ℝ (fun t => op.value (args t)) H.point,
-            OrdinaryFunctionSourceConstruction X.field U Gc
-              (fun t => op.value (args t)) hf₀ Y.field := by
-  obtain ⟨args, hanal, hmap, hball⟩ := hargs
-  -- the components of the arguments are real-analytic on the ordinary domain
-  have hcomp : ∀ j : Fin ar, AnalyticOnNhd ℝ (fun t => args t j) H.coordinates.ordinaryDomain :=
-    fun j t ht => analyticAt_pi_iff.mp (hanal t ht) j
-  -- holomorphic extensions of the components, of the zero function (to force the ordinary
-  -- domain even when there are no components), and of the bounded analytic operation
-  choose Wj Vj hWj hWjD hVj hVjReal using
-    fun j : Fin ar => ordinaryAnalyticAtom_extension_open H.coordinates.ordinary_open (hcomp j)
-  obtain ⟨W0, V0, hW0, hW0D, -, hW0real⟩ :=
-    ordinaryAnalyticAtom_extension_open H.coordinates.ordinary_open
-      (f := fun _ => (0 : ℝ)) analyticOnNhd_const
-  obtain ⟨Wop, Vop, hWop, hWopD, hVop, hVopReal⟩ :=
-    ordinaryAnalyticAtom_extension_open Metric.isOpen_ball op.analytic
-  -- the complex argument map and the open set on which the composed function is defined
-  let Wa : Set (Fin H.ordinaryCount → ℂ) := W0 ∩ ⋂ j, Wj j
-  have hWa : IsOpen Wa := hW0.inter (isOpen_iInter_of_finite fun j => hWj j)
-  let Va : (Fin H.ordinaryCount → ℂ) → (Fin ar → ℂ) := fun z j => Vj j z
-  have hVa : AnalyticOnNhd ℂ Va Wa := by
-    intro z hz
-    refine analyticAt_pi_iff.mpr fun j => ?_
-    exact hVj j z (Set.mem_iInter.mp hz.2 j)
-  let U : Set (Fin H.ordinaryCount → ℂ) := Wa ∩ Va ⁻¹' Wop
-  have hU : IsOpen U := hVa.continuousOn.isOpen_inter_preimage hWa hWop
-  let G : (Fin H.ordinaryCount → ℂ) → ℂ := fun z => Vop (Va z)
-  have hG : DifferentiableOn ℂ G U :=
-    (AnalyticOnNhd.comp hVop (hVa.mono Set.inter_subset_left) (fun z hz => hz.2)).differentiableOn
-  -- on the ordinary domain, the complexified arguments are the extensions of the real arguments
-  have hkey : ∀ t ∈ H.coordinates.ordinaryDomain, (fun i => (t i : ℂ)) ∈ Wa ∧
-      Va (fun i => (t i : ℂ)) = fun j => ((args t j : ℝ) : ℂ) := by
-    intro t ht
-    refine ⟨⟨hW0D t ht, Set.mem_iInter.mpr fun j => hWjD j t ht⟩, ?_⟩
-    funext j
-    exact (hVjReal j t (hWjD j t ht)).2
-  have hinΩ : ∀ t : Space H.ordinaryCount, (fun i => (t i : ℂ)) ∈ Wa →
-      t ∈ H.coordinates.ordinaryDomain := fun t ht => (hW0real t ht.1).1
-  -- the real identity: the composed holomorphic function is the real operation of the arguments
-  have hreal : ∀ t : Space H.ordinaryCount, (fun i => (t i : ℂ)) ∈ U →
-      G (fun i => (t i : ℂ)) = ((op.value (args t) : ℝ) : ℂ) := by
-    intro t ht
-    have htΩ := hinΩ t ht.1
-    have hmemop : (fun i => ((args t i : ℝ) : ℂ)) ∈ Wop := by
-      have h : Va (fun i => (t i : ℂ)) ∈ Wop := ht.2
-      rwa [(hkey t htΩ).2] at h
-    show Vop (Va (fun i => (t i : ℂ))) = _
-    rw [(hkey t htΩ).2]
-    exact (hVopReal (args t) hmemop).2
-  -- the complexified ordinary part of every real point of the domain lies in `U`
-  have hroomU : ∀ t ∈ H.coordinates.ordinaryDomain, (fun i => (t i : ℂ)) ∈ U := by
-    intro t ht
-    refine ⟨(hkey t ht).1, ?_⟩
-    show Va (fun i => (t i : ℂ)) ∈ Wop
-    rw [(hkey t ht).2]
-    exact hWopD (args t) (Metric.ball_subset_ball (by linarith [op.radius_positive]) (hball t ht))
-  have hroom : ∀ x ∈ X.field.core.realDomain,
-      (fun j => (x (Fin.castAdd H.freeCount j) : ℂ)) ∈ U := by
-    intro x hx
-    exact hroomU _ (H.roomOrdinary_subset (X.room x hx).1)
-  -- the frame of the context is kept, with the holomorphic value on the context
-  obtain ⟨Q, hQflag, hQatlas, hQbg, hQlog, hQlift, hQfree, hQdom, hQval, M, hM, hQcutoff, hf₀, hsource⟩ :=
-    Hilbert16.FrameMaps.exists_scaledOrdinaryFunction_with_source X.field H.coordinates X.flag U hU G hG
-      (fun t => op.value (args t)) hreal hroom
-  refine ⟨{ field := Q
-            flag := hQflag
-            cutoff_values := hQcutoff
-            backgroundAtlas := hQatlas
-            background := hQbg
-            logarithm := hQlog
-            lift := hQlift
-            free_domain := hQfree
-            input_room := fun x hx => by rw [hQdom]; exact hx
-            value := ?_
-            map := ⟨M, hM⟩ }, args, hanal, hmap, hball, U, G, hU, hG, hroomU,
-    (fun t ht => ⟨hinΩ t ht.1, hreal t ht⟩), hroom, hf₀, hsource⟩
-  intro x hx _
-  have hxd : x ∈ H.coordinates.domain :=
-    ⟨H.roomOrdinary_subset (X.room x hx).1, H.roomFree_subset (X.room x hx).2⟩
-  have h1 := hQval x (by rw [hQdom]; exact hx)
-  have h2 := hmap x hxd
-  rw [h1, h2]
-  rfl
 
 /-- An ordinary analytic atom retains its actual evaluation map and its
 preparation domain certificate beside the same argument map, holomorphic
@@ -808,40 +678,5 @@ theorem ordinaryAnalyticAtom_map_with_domainPullbacks {a n m extra : ℕ} {S : O
   have h2 := hmap x hxd
   rw [h1, h2]
   rfl
-
-
-/-- An ordinary analytic operation on the chart has a full map from the context.
-Source: 11-counting.tex:22–58,838–862; 10-terminal.tex:64–80; 04-calculus.tex:95–158,623–652. -/
-theorem ordinaryAnalyticAtom_map {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (X : AtomicMapContext H) (ar : ℕ) (op : BoundedAnalyticOperation ar)
-    (slot : Fin ar → Fin ((a + n + extra) + T.added))
-    (hargs : ∃ args : Space H.ordinaryCount → Space ar,
-      AnalyticOnNhd ℝ args H.coordinates.ordinaryDomain ∧
-      (∀ x ∈ H.coordinates.domain, args (fun j => x (Fin.castAdd H.freeCount j)) =
-        fun j => H.map x (slot j)) ∧
-      ∀ t ∈ H.coordinates.ordinaryDomain, args t ∈ Metric.ball op.center op.radius) :
-    Nonempty (AtomicMapAtom X (.ordinaryAnalytic ar op slot)) := by
-  obtain ⟨Y, _⟩ := ordinaryAnalyticAtom_map_with_source H X ar op slot hargs
-  exact ⟨Y⟩
-
-/-- The full-map construction on a primitive chart-frame context.
-Source: 11-counting.tex:838–871; 04-calculus.tex:95–158,623–652. -/
-theorem ordinaryAnalyticAtom_frame {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (X : AtomicFrameContext H) (ar : ℕ) (op : BoundedAnalyticOperation ar)
-    (slot : Fin ar → Fin ((a + n + extra) + T.added))
-    (hargs : ∃ args : Space H.ordinaryCount → Space ar,
-      AnalyticOnNhd ℝ args H.coordinates.ordinaryDomain ∧
-      (∀ x ∈ H.coordinates.domain, args (fun j => x (Fin.castAdd H.freeCount j)) =
-        fun j => H.map x (slot j)) ∧
-      ∀ t ∈ H.coordinates.ordinaryDomain, args t ∈ Metric.ball op.center op.radius) :
-    Nonempty (AtomicFrameAtom X (.ordinaryAnalytic ar op slot)) := by
-  obtain ⟨Y⟩ := ordinaryAnalyticAtom_map H X.toMapContext ar op slot hargs
-  exact ⟨Y.toFrameAtom⟩
 
 end Hilbert16.RawPackets

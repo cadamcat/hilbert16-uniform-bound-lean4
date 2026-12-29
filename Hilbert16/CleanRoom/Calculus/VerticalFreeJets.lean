@@ -1,12 +1,11 @@
 import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ComparisonSampleCover
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.FlagContours.Slice
+import Hilbert16.CleanRoom.History
+import Hilbert16.ImplicitRoots.Defects
+import Hilbert16.CleanRoom.Calculus.HistoryResidual
 /-! # The vertical jet of an actual free path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -106,8 +105,5 @@ theorem signedFreePathJet_bound {m k : ℕ} {F : FlagSignature m k} {P : FreePat
   simp_rw [vertical]
   rw [line, ← z, norm_mul, norm_pow]
   simpa [a, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, abs_lateralSign] using old
-
-#print axioms holomorphicLine_realJet
-#print axioms signedFreePathJet_bound
 
 end Hilbert16.CleanRoom

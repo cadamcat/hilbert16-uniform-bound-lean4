@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.DerivHistories
-import Hilbert16.IndependentDerivatives.DerivItemLists
 import Hilbert16.IndependentDerivatives.Pending.DerivForwardFamilies
-import Hilbert16.IndependentDerivatives.Pending.DerivOutputFit
-import Hilbert16.Retest.FormalArray
 /-! # The finite request of a derivative successor
 
 Prepare the next derivative request on its base request before any
@@ -32,7 +8,6 @@ and retain the fitted ordinary room.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:245–313,356–402`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -291,7 +266,5 @@ theorem derivative_successor_request (D : PacketData C) (K : DerivativeConstruct
     exact hFit₂.2.1 U hU hnot
   exact ⟨hRefOut, hLaterOut, hFitOut, hJoins₂.trans hRbJoins,
     ((derivPrepared_controlsLoose K rNext).collarWindowConstant).symm.le.trans hCollar₂⟩
-
-#print axioms derivative_successor_request
 
 end Hilbert16.CleanRoom.JointGrowth

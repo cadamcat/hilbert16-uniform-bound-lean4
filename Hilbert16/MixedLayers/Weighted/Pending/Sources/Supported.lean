@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.InnerBox
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.Decomposition
 import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PlanRoom
+import Hilbert16.MixedLayers.Weighted.Pending.Sources.Decomposition
 /-! # Fixed supported decompositions of the weighted raw defects -/
 
 noncomputable section
@@ -167,8 +143,6 @@ theorem exists_supported_decomposition (X : MixedWeightedChart word A) (array : 
     have h := congrArg getRule heq
     change some c = some c' at h
     exact (Option.some.inj h).symm
-
-#print axioms exists_supported_decomposition
 
 end MixedWeightedChart.SourceFactory
 

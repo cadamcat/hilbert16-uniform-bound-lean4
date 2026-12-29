@@ -1,37 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.LargeAssembly
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.BoundedKey
 import Hilbert16.AdditiveA.Pending.ChargeTerminalBoundedCoeff
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BoundedPrefactorOrdAnalytic
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.BoundedFormal
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.BoundedKey
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.EvalBasics
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.GeomRoom
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.LargeAssembly
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.ParamExtractLast
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity.SeriesCoeff
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.GeomExponentLead
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The terminal identity for a bounded inner clock
 

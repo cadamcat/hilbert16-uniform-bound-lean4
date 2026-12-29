@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
 import Hilbert16.CleanRoom.Calculus.RoomPathEqual
-import Hilbert16.CleanRoom.Calculus.SheetRules
 /-! # Segments of the collar of a band
 
 Below the good contour of a band, the collar holds a vertical segment whose length is a fixed part of the square of
@@ -12,7 +9,6 @@ extremely near to those of another free path at some time below the first period
 points at every far real time.
 Source: `02-flags.tex:581–634`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -185,10 +181,5 @@ theorem _root_.Hilbert16.Blueprint.AngularGeometry.band_segments {P Q : FreePath
         _ ≤ P.rate j u * g := mul_le_mul expRate hg' h0.le rate0.le
         _ ≤ 2 * Real.pi / 3 := by linarith
         _ ≤ Real.pi - 1 := by linarith
-
-#print axioms Hilbert16.Blueprint.FreePath.rate_smallest
-#print axioms Hilbert16.Blueprint.AngularGeometry.exp_le_rate
-#print axioms Hilbert16.Blueprint.AngularGeometry.good_rate
-#print axioms Hilbert16.Blueprint.AngularGeometry.band_segments
 
 end Hilbert16.CleanRoom

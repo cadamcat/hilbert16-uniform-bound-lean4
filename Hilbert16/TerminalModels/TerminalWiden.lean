@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Preparation.Statements
 import Hilbert16.TerminalModels.LaterFrameBasic
 /-! # Widening terminal forms to a larger tolerance
 
@@ -75,10 +66,5 @@ theorem framedPieceForm_widen {F : TerminalAnalyticFrame}
   · exact Or.inr (Or.inl ⟨terminalBoxForm_widen N hle,
       terminalBoxForm_fits_widen N hfit hle, hatlas⟩)
   · exact Or.inr (Or.inr ⟨annulusForm_widen N hle, hfit, hatlas, hamp⟩)
-
-#print axioms terminalBoxForm_widen
-#print axioms annulusForm_widen
-#print axioms terminalBoxForm_fits_widen
-#print axioms framedPieceForm_widen
 
 end Hilbert16.TerminalModels

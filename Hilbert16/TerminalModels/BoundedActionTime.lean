@@ -1,4 +1,3 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.TerminalModels.BoundedActionInverse
 /-! # The actual bounded-action time family through zero clock length -/
 
@@ -107,9 +106,5 @@ theorem analyticOnNhd_boundedActionForcingCoefficient :
   have hspec := boundedActionCoordinate_spec (boundedActionArgument w) hw
   exact hM.div ((analyticOnNhd_boundedActionTime w hw).add hd)
     (lt_trans (by norm_num) hspec.2.2).ne'
-
-#print axioms analyticOnNhd_boundedActionTime
-#print axioms hasDerivAt_boundedActionTime
-#print axioms analyticOnNhd_boundedActionForcingCoefficient
 
 end Hilbert16.TerminalModels

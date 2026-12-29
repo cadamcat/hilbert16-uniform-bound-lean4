@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
-import Hilbert16.CleanRoom.DerivativeLaw
-import Hilbert16.CleanRoom.DerivativeRule
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.EliminationCharts.FullReplayJets
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.EliminationCharts.TaylorDerivatives
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Independent jets of positive scalars on the selected free clock -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -175,10 +150,5 @@ theorem selected_strict_operator_jets (law : ComplexDatumLaw Q.core)
   intro word size
   subst q
   simpa only [List.ofFn_get] using words word.get
-
-#print axioms exists_selected_independent_jet
-#print axioms selected_independent_jet_limit
-#print axioms selected_positive_operator_jets
-#print axioms selected_strict_operator_jets
 
 end Hilbert16.CleanRoom.Route

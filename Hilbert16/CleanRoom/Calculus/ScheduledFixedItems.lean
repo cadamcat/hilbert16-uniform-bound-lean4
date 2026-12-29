@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledHeldItems
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.PreparedInitialReserveClass
 /-! # The fixed zero items of a held operand
 
 Before forming an operand, include the zero labels on the bands and
@@ -18,7 +7,6 @@ has already paid those items, even at its first held join.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:34–77,141–158,280–304,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -42,8 +30,5 @@ theorem held_at_items (joins : R.retainedJoins = O.retainedJoins)
       fun j hj => held.items.uses j (previous j hj), fun j hj => held.items.normalizations j (previous j hj),
       fun j hj => held.items.transitions j (previous j hj), fun j hj => held.items.earlierTransitions j (previous j hj)⟩,
     fun j hj => held.entries j (previous j hj)⟩
-
-#print axioms fixedItems_before
-#print axioms held_at_items
 
 end Hilbert16.CleanRoom.JointGrowth

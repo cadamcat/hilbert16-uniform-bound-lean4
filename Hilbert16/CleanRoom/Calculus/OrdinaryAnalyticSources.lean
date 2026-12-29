@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticGrowth
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # The raws of an analytic function of the ordinary coordinates have no defect sources
 
 The raw functions are holomorphic on the cut, so all their independent jets are holomorphic there
@@ -22,7 +7,6 @@ holomorphic on the rooms, their path defects vanish. So every requested raw has 
 (`OrdinaryAnalytic.Datum.rawSourceDecomposition`).
 Source: `03-separation.tex:174–205`; `04-calculus.tex:95–127,210–285`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -135,9 +119,5 @@ theorem rawSourceDecomposition {R O : PacketRequest m n k b} (hPO : (L.prepare R
       (T.weaken_domain_subset ref hz.1.1.1)
 
 end Datum
-
-#print axioms jet_analytic
-#print axioms Datum.raw_liftedDefect_zero
-#print axioms Datum.rawSourceDecomposition
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

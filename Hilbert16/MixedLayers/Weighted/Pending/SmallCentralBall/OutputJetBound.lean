@@ -1,12 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralAnalytic.ChartPoint
 /-!
 # Cauchy bounds for word jets of the small-slope passage

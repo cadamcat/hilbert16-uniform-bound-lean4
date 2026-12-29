@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
 import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
 /-!
 # Nesting of consecutive rooms
 

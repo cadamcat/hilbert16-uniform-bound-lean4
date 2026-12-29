@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LayerArgsFrom
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
 /-!
 # Admission of one-rate passage arguments
 
@@ -53,7 +46,5 @@ theorem layerArgsFrom_mem (L : LogLayerData nL nR ns r k) (M : LayerRoom L.spec)
     simp [M.inRad_pos]
   · show ‖layerParam _ _ _ _ - L.spec.base.parameterCenter‖ < M.pSlack
     rw [layerArgsFrom_param]; exact hη
-
-#print axioms layerArgsFrom_mem
 
 end Hilbert16.TerminalAnnuli

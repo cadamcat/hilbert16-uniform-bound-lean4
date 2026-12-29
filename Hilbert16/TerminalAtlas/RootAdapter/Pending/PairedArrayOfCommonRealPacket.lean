@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ArrayZeroOfRealTargets
 /-! # Array uniqueness for two packets with a difference datum
 
@@ -24,7 +10,6 @@ its real room, separation forces its entire signed array to vanish.
 The convolution formula then identifies the two original arrays.
 Source: `03-separation.tex:222–253`, `04-calculus.tex:245–313,607–615`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -73,7 +58,5 @@ theorem pairedArray_eq_of_common_real_packet (X : PacketTuple C 2)
   change 0 = ((X.core 0).tree.array sign).coeff ν +
     (-1 : ComplexOrdinaryGerm b) * ((X.core 1).tree.array sign).coeff ν at series
   exact sub_eq_zero.mp (by simpa only [neg_one_mul, sub_eq_add_neg] using series.symm)
-
-#print axioms pairedArray_eq_of_common_real_packet
 
 end Hilbert16.CleanRoom

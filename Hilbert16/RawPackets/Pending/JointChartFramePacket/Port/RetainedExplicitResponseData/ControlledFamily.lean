@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BackgroundLowerOrder
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ControlledFamily
-import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.CxSetup
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.ContinueAllShiftsGeometryData
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.RetainedExplicitResponseData.OrdinaryTests
 /-! # A controlled family on the retained continued tests -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.FrameDispersal
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers

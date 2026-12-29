@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
 /-!
 # Stages of the fiber recursion

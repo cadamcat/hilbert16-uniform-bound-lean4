@@ -1,52 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SheetWindowReads
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
+import Hilbert16.CleanRoom.Calculus.SheetWindowReads
+import Hilbert16.CleanRoom.Calculus.MemberReads
 import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.PrefixSupport
 /-! # The sheets above the real ray are read
 
 A served trial through a point of a sheet carries the payments of the old answers to the sheet: the old raw functions are bounded there
 in the sizes of the new bands. With the closeness of the equations and their small defects the sheet is read.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,223–241,839–869,905–977`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -275,9 +236,5 @@ theorem placed_of_flat (X : WindowSheetService G V mark branch J ρ O A N) {symb
 end WindowSheetService
 
 end Service
-
-#print axioms WindowSheetService.placed_of_flat
-#print axioms WindowSheetService.same_logarithms
-#print axioms WindowSheetService.exists_read
 
 end Hilbert16.CleanRoom.Series

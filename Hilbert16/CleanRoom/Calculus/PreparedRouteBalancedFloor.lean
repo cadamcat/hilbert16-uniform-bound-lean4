@@ -1,21 +1,10 @@
 import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PassiveEnumeration
-import Hilbert16.CleanRoom.Tools.RawBalancedFloor
 import Hilbert16.CleanRoom.Tools.RawChainFloor
-import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.PassiveEnumeration
 /-! # The single replacement degree of a selected numerical width -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -364,22 +353,5 @@ theorem prepared_chain_floor {m n k : ℕ} {F : FlagSignature m k} (O : Ordinary
   obtain ⟨S, free, ν, c, r, eligible, count, positive, exactWidth, _, chain⟩ :=
     prepared_retaining_chain_floor O δ sat
   exact ⟨S, free, ν, c, r, eligible, count, positive, exactWidth, chain⟩
-
-/-- The numerical width and the eligibility facts of the selected chain.
-Source: `05-elimination.tex:103–118,836–845`. -/
-theorem prepared_balanced_floor {m n k : ℕ} {F : FlagSignature m k} (O : OrdinaryFlag F n)
-    (δ : NumericalWidth) (sat : Saturated O.sequence) :
-    ∃ (S : FlagSaturation O) (free : Fin k ↪o Fin S.freeCount)
-      (ν : Space S.scaleCount) (c : ℝ) (r : Space S.ordinaryCount),
-      FloorPlan.eligible S free ∧ S.ordinaryCount + S.freeCount = n + k + 1 ∧
-      0 < exponentOfCoordinates S.scaleCount ν ∧
-      ∀ a, δ.value (S.subsequence a) = Real.exp (-(∑ j, ν j * S.flag.sequence.scale a j) -
-        (c + ∑ j, r j * S.flag.ordinary a j)) := by
-  obtain ⟨S, free, ν, c, r, eligible, balance, positive, exactWidth, _⟩ := prepared_chain_floor O δ sat
-  exact ⟨S, free, ν, c, r, eligible, balance, positive, exactWidth⟩
-
-#print axioms prepared_retaining_chain_floor
-#print axioms prepared_chain_floor
-#print axioms prepared_balanced_floor
 
 end Hilbert16.CleanRoom.Route

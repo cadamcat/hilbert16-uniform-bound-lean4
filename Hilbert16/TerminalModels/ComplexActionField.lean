@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.TerminalModels.HolomorphicStableRoom
 import Hilbert16.TerminalModels.BoundedActionField
 import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
-import Hilbert16.TerminalModels.HolomorphicStableRoom
 /-! # The full holomorphic bounded-action remainder with independent inputs -/
 
 noncomputable section
@@ -125,8 +123,5 @@ theorem analyticOnNhd_slowComplexActionForcing {a n : ℕ} (reverse : Bool) (r :
     ((analyticOnNhd_complexActionForcingCoefficient _ hx.1.1.1).comp
       (analyticAt_slowComplexActionArgument reverse x))).mul
     ((g.analytic _ hx.2).comp (analyticAt_slowComplexSourceArgument reverse r x hx.1))
-
-#print axioms analyticAt_slowComplexSourceArgument
-#print axioms analyticOnNhd_slowComplexActionForcing
 
 end Hilbert16.TerminalModels

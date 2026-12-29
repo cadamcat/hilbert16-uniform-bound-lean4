@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ReciprocalGrowth
-import Hilbert16.CleanRoom.RegionCalculus
 import Hilbert16.CleanRoom.RegionTools
 /-! # Differentiated comparison of two reciprocal factors
 
@@ -9,7 +7,6 @@ of the divisors times the product of their reciprocals. The finite
 loss is the sum of the two reciprocal losses.
 Source: `05-elimination.tex:264–281,283–317`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,8 +64,5 @@ theorem NearIn.reciprocal (h : NearIn a ρ power slice order A f g)
     rw [mul_left_comm, mul_inv_cancel₀ hy, mul_one]
   · filter_upwards [sf.continuousAt.eventually_ne nf] with y hy
     exact mul_inv_cancel_left₀ hy _
-
-#print axioms NearIn.symm
-#print axioms NearIn.reciprocal
 
 end Hilbert16.CleanRoom

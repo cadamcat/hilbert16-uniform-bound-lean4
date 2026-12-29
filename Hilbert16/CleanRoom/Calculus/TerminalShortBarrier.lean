@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TerminalShortWindows
-import Hilbert16.Separation.Pending.WindowBarrierBound
-import Hilbert16.Separation.TerminalComparisonPackage
 /-! # Terminal comparison on a prescribed short window -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -88,7 +76,5 @@ theorem terminalShortWindow_bound (A : ControlledTerminalFamily V p ell a last)
       · have high := (abs_le.mp angle).1
         simp [lateralSign] at high
         exact Or.inl ⟨by linarith, by rw [pt]; exact upq z.re near⟩
-
-#print axioms terminalShortWindow_bound
 
 end Hilbert16.Separation

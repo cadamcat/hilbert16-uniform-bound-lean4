@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPreparedControls
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ReservedWindowCertifiedReading
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Calibrated samples on a scheduled strip
 
 The estimates of one admitted family bound every selected
@@ -28,7 +10,6 @@ read the same working histories.
 Source: `03-separation.tex:91–112,142–172,1335–1354`,
 `04-calculus.tex:42–77,735–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -93,8 +74,5 @@ theorem CalibratedWindowSeeds.bounded {D : PacketData C}
     (D.availability.state (S.history q)).evaluation L (D.uniform_forward_anchors.growthBound L)
   rw [eq]
   exact (tracked.member q).labels L paid.refines
-
-#print axioms CalibratedWindowSeeds.cofinal
-#print axioms CalibratedWindowSeeds.bounded
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-!
 # A primary combination keeps half of its leading real part
 -/

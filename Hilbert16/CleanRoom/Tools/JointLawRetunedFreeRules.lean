@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OneScaleReanchoring
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawReplaceFlagColumn
 /-! # Tuning the same free functions at a different anchor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -169,8 +164,5 @@ theorem GlobalFreeNodeRule.retuneAt
           ((Real.log (A'.scale q' (F.freeNode l)) - newTower ^ 2 : ℝ) : ℂ) * Complex.exp (z - (a : ℂ))
       rw [amplitude, retime]
       exact formula z
-
-#print axioms FreePath.retune
-#print axioms GlobalFreeNodeRule.retuneAt
 
 end Hilbert16.Blueprint

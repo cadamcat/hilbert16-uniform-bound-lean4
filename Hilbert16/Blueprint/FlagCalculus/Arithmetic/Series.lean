@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 
 /-!
 # `series`

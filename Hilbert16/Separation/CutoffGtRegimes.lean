@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.CutoffGtSmall
 import Hilbert16.Separation.OuterLeadingRatios
 /-!
@@ -296,5 +293,3 @@ theorem precedingGap_le_polylog_of_drop {m k : ℕ} {F : FlagSignature m k} {P :
     _ = _ := by rw [hE']; ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_large_regime_scalar

@@ -1,42 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPairedMove
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedLimit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.FreeInputs
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.MapProperties
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.WidthSlots
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSolvedLimit
 /-! # Sending the actual final inputs into every preceding ordinary room -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -131,7 +96,5 @@ theorem suffix_balls (H : ScheduledPreparedChain source free Y B) (uncut : H.end
       (ih (ScheduledPreparedPosition.allSteps_append.mp uncut).1)
     exact J.sends_of_limit H uncut id s hs (fun V => V.ordinary_converges)
       (fun _ _ _ => rfl) (fun _ _ => rfl)
-
-#print axioms suffix_balls
 
 end Hilbert16.CleanRoom.ScheduledPreparedChain

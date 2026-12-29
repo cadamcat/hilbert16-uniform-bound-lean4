@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.ExponentialMonomial.TaylorValues
 /-!
 # Algebra of Taylor values

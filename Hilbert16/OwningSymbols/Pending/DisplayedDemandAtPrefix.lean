@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
 import Hilbert16.OwningSymbols.Pending.TaylorFactorPrefixes
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Common zero prefixes of displayed source demands
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -173,7 +156,5 @@ theorem displayedSourceRequest_underZeroAtOrBeyond :
       · exact ⟨depth, fun _ => rfl⟩
       · obtain ⟨f, actual, rfl⟩ := List.mem_map.mp factors
         exact displayedTerms_factor_underZero C γ zero (input.transitions v listed) (Finset.mem_toList.mp actual)
-
-#print axioms displayedSourceRequest_underZeroAtOrBeyond
 
 end Hilbert16.ExponentialMonomial

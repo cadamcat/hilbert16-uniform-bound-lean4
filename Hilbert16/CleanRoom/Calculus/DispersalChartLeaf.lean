@@ -1,23 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.RawPackets.ChartFrameProvenance
 /-! # Chart dispersals as primitive leaves
 
@@ -30,7 +13,6 @@ back the realization of the array in every chart frame inside an own one.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:34–77,90–158`; `07-regular.tex:511–641`;
 `11-counting.tex:838–871`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -72,63 +54,5 @@ Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:34–77,90–15
 structure DispersalLeaf (X : ChartDispersal G word array E) : Prop where
   plans : PlanLaws X.core X.plan
   bounds : PlannedBoundsAll E (flagChartRegular E) X.core X.plan
-
-/-- **A chart dispersal with the laws of a leaf is a primitive leaf in its own chart frame**: its packet there has its
-core, its array, no transition, label or use domains, chart plans and the named bounds. -/
-theorem DispersalLeaf.exists_chartLeaf {X : ChartDispersal G word array E} (leaf : DispersalLeaf X) :
-    ∃ U : ChartFramePacket G word E X.freeDomain, U.core = X.core ∧ U.core.tree.array = array ∧
-      (∀ t, U.core.transitionDomains t = []) ∧ (∀ x, U.core.labelDomains x = []) ∧
-      (∀ u, U.core.useDomains u = []) ∧ ChartPlans U ∧ PlannedChartBounds U := by
-  obtain ⟨U, hcore, hplan, -, harray, htrans, hlabels, huses⟩ := X.exists_chartFramePacket_with_core
-  have transport : ∀ (core : PacketCore (FlagLift F) F n b)
-      (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R), core = X.core → HEq plan X.plan →
-      PlanLaws core plan ∧ PlannedBoundsAll E U.regular core plan := by
-    rintro core plan rfl same
-    obtain rfl := eq_of_heq same
-    exact ⟨leaf.plans, leaf.bounds⟩
-  obtain ⟨plans, bounds⟩ := transport U.core U.data.plan hcore hplan
-  exact ⟨U, hcore, harray, htrans, hlabels, huses, (chartPlans_iff_planLaws U).mpr plans, bounds⟩
-
-/-- An array is realized by primitive leaves in every chart frame inside an own one: for an own chart extension and an
-own open free domain that contains a tail of the free reference inputs, every chart extension inside it and every open
-free domain inside it that contains a tail of the free reference inputs carry a packet in that chart frame realizing
-the array, with chart plans and the named bounds.
-Source: `11-counting.tex:838–871`; `04-calculus.tex:34–77,90–158`; `07-regular.tex:511–641`. -/
-def ChartFramedLeaf (G : PrimitiveFlagMap model C) (word : List (Fin a)) (array : PairedArray m n b) : Prop :=
-  ∃ (E₀ : FlagChartExtension C) (V₀ : Set (Space k)), IsOpen V₀ ∧
-    (∀ᶠ q in atTop, (fun j => C.reference q (Fin.natAdd n j)) ∈ V₀) ∧
-    ∀ E : FlagChartExtension C, E.Inside E₀ →
-    ∀ V : Set (Space k), IsOpen V → V ⊆ V₀ →
-      (∀ᶠ q in atTop, (fun j => C.reference q (Fin.natAdd n j)) ∈ V) →
-      ∃ Q : ChartFramePacket G word E V, Q.core.tree.array = array ∧
-        (∀ t, Q.core.transitionDomains t = []) ∧ (∀ x, Q.core.labelDomains x = []) ∧
-        (∀ u, Q.core.useDomains u = []) ∧ ChartPlans Q ∧ PlannedChartBounds Q
-
-/-- Forgetting the two laws of the leaves, an array realized by primitive leaves in every chart frame inside an own one
-is realized in every such chart frame. -/
-theorem ChartFramedLeaf.chartFramed (h : ChartFramedLeaf G word array) : ChartFramed G word array := by
-  obtain ⟨E₀, V₀, opened, tail, leaf⟩ := h
-  refine ⟨E₀, V₀, opened, tail, fun E inside V hV sub hVref => ?_⟩
-  obtain ⟨Q, harray, htrans, hlabels, huses, -, -⟩ := leaf E inside V hV sub hVref
-  exact ⟨Q, harray, htrans, hlabels, huses⟩
-
-/-- **A chart dispersal realizes its array by primitive leaves** in every chart frame inside its own, when its
-restriction to each such frame can be chosen with the laws of a leaf.
-Source: `04-calculus.tex:90–158`; `03-separation.tex:62–205`; `11-counting.tex:838–871`. -/
-theorem ChartDispersal.chartFramedLeaf (X : ChartDispersal G word array E)
-    (restricts : ∀ E' : FlagChartExtension C, E'.Inside E → ∀ V : Set (Space k), IsOpen V → V ⊆ X.freeDomain →
-      (∀ᶠ q in atTop, (fun j => C.reference q (Fin.natAdd n j)) ∈ V) →
-      ∃ Y : ChartDispersal G word array E', Y.freeDomain = V ∧ DispersalLeaf Y) :
-    ChartFramedLeaf G word array := by
-  refine ⟨E, X.freeDomain, X.freeDomain_open, X.reference_free, fun E' hE' V hVopen hV hVref => ?_⟩
-  obtain ⟨Y, hY, leaf⟩ := restricts E' hE' V hVopen hV hVref
-  subst hY
-  obtain ⟨U, -, rest⟩ := leaf.exists_chartLeaf
-  exact ⟨U, rest⟩
-
-#print axioms chartPlans_iff_planLaws
-#print axioms DispersalLeaf.exists_chartLeaf
-#print axioms ChartFramedLeaf.chartFramed
-#print axioms ChartDispersal.chartFramedLeaf
 
 end Hilbert16.CleanRoom.JointGrowth

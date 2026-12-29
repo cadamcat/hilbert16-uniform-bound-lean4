@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Finite cuts at matching transition prefixes -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -97,10 +87,6 @@ theorem childUses_owner {K : PacketCore T F n b} {t : TransitionRequest m} {u : 
   · have eq : t.band.val = j.val := congrArg (fun key : PacketLabel m => key.1.val) atZero.2
     exact ⟨Fin.ext eq.symm, rfl⟩
 
-private theorem childUses_depth {K : PacketCore T F n b} {t : TransitionRequest m}
-    {u : PacketDomainUse m} (used : u ∈ childUses K t) : u.label.1.val = u.owner.val + 1 := by
-  rcases childUses_cases used with ⟨_, _, _, rfl⟩ | ⟨_, _, _, _, _, _, _, rfl⟩ <;> rfl
-
 /-- Add only the finite children of newly requested transitions. Children
 on a matching background transition retain the owner of the transition.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,280–304. -/
@@ -126,19 +112,6 @@ private theorem closeNewChildren_uses {K : PacketCore T F n b} {R Q : PacketRequ
   obtain ⟨t, h, child⟩ := List.mem_flatMap.mp added
   have item := List.mem_filter.mp h
   exact Or.inr ⟨t, item.1, of_decide_eq_true item.2, child⟩
-
-/-- The selected old cut remains available, and every new cut is paid on its
-own fringe. Source: 03-separation.tex:132–147; 04-calculus.tex:141–158,291–313. -/
-theorem closeNewChildren_covers {K : PacketCore T F n b} {R Q : PacketRequest m n k b}
-    (old : ∀ t ∈ R.transitions, ∀ u ∈ childUses K t, u ∈ R.domainUses)
-    (refines : R.Refines Q) {t : TransitionRequest m} (asked : t ∈ Q.transitions)
-    {u : PacketDomainUse m} (child : u ∈ childUses K t) :
-    u ∈ (closeNewChildren K R Q).domainUses := by
-  classical
-  by_cases kept : t ∈ R.transitions
-  · exact List.mem_append_left _ (refines.2.2.2.1 u (old t kept u child))
-  · exact List.mem_append_right _ (List.mem_flatMap.mpr
-      ⟨t, List.mem_filter.mpr ⟨asked, decide_eq_true kept⟩, child⟩)
 
 /-- A child reads the prefix of its transition at every depth up to the band
 of the transition. -/
@@ -219,39 +192,5 @@ theorem closeNewChildren_held {K : PacketCore T F n b} {R Q : PacketRequest m n 
     · left
       have before : j.val + 1 ≤ i.val := Nat.succ_le_of_lt later
       exact child_atDepth_zero a (min_le_left _ _) ((min_le_right _ _).trans before)
-
-/-- Every new background use in the matched closure is paid by the fit of
-the transition that generated it. Source: 03-separation.tex:91–105;
-04-calculus.tex:46–77,141–158. -/
-theorem closeNewChildren_backgroundFits {K : PacketCore T F n b}
-    {R Q : PacketRequest m n k b} {O : OrdinaryRoom n b}
-    (fit : BackgroundRoomFits K (R.withRoom O) Q) :
-    BackgroundRoomFits K (R.withRoom O) (closeNewChildren K R Q) := by
-  intro l sign label last added
-  apply fit l sign label last
-  rcases added with tr | ⟨u, member, fresh, node, side, same⟩ | tr | ⟨t, ht, active, a, ha, terms, labelEq⟩
-  · exact Or.inl tr
-  · rcases closeNewChildren_uses member with used | ⟨t, asked, freshTransition, child⟩
-    · exact Or.inr (Or.inl ⟨u, used, fresh, node, side, same⟩)
-    rcases childUses_cases child with ⟨_, _, _, rfl⟩ | ⟨i, s, j, a, _, ha, lt, rfl⟩
-    · cases node
-    change some i = some l at node
-    obtain rfl := Option.some.inj node
-    change s = sign at side
-    subst sign
-    exact Or.inl ⟨t, asked, freshTransition, a, lt, j, ha, same.symm⟩
-  · exact Or.inr (Or.inr (Or.inl tr))
-  · obtain ⟨side, u, mem, fresh, node, signEq, owner, parent, region⟩ := active
-    rcases closeNewChildren_uses mem with old | ⟨_, _, _, child⟩
-    · exact Or.inr (Or.inr (Or.inr
-        ⟨t, ht, ⟨side, u, old, fresh, node, signEq, owner, parent, region⟩, a, ha, terms, labelEq⟩))
-    · have depth := childUses_depth child
-      have parentDepth : u.label.1.val = t.band.val :=
-        congrArg (fun key : PacketLabel m => key.1.val) parent
-      rw [owner, parentDepth] at depth
-      omega
-
-#print axioms closeNewChildren_held
-#print axioms closeNewChildren_backgroundFits
 
 end Hilbert16.CleanRoom.Series

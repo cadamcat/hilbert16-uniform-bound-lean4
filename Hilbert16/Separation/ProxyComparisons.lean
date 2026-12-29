@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.ForwardCuts
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SecondaryCosine
+import Hilbert16.Separation.ForwardDomains
 import Hilbert16.Separation.TailNarrowing
 /-!
 Uniform comparisons for the corrected coupled scales and their barrier.
@@ -177,26 +159,6 @@ theorem fullCoupled_proxy_comparisons (Q : CoupledQuantitativeControl G)
     norm_barrier_le_of_norm_bounds p (fun r => scale r)
       L hW hK hM hbound hpositive
 
-/-- Absolute correction errors at most one give a positive-real lifted
-logarithm and uniform scale and barrier comparisons on the clipped domain. -/
-theorem correctedCoupled_proxy_comparisons (Q : CoupledQuantitativeControl G)
-    {i : ι} {ub W K : ℝ} {z : ℂ}
-    (hz : z ∈ fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p)
-    (horder : Antitone (fun l => (A.test i).path.referenceLog l z.re))
-    (herr : (A.test i).geometry.error.value z.re ≤ 1)
-    (href : 3 ≤ (A.test i).path.referenceLog p z.re)
-    (hW : 0 ≤ W) (hK : 0 ≤ K)
-    (hscale : ∀ r, p ≤ r →
-      ‖correctedFullCoupledRate G i ub r z - fullCoupledRate G i r z‖ ≤ 1)
-    (hlog : ‖correctedCoupledLogarithm G i ub p z - fullRawLog G i p z‖ ≤ 1) :
-    1 ≤ (correctedCoupledLogarithm G i ub p z).re ∧
-      (∀ r, p ≤ r → ‖correctedFullCoupledRate G i ub r z‖ ≤
-        (Real.exp 1 + 1) * (A.test i).path.scale p z.re) ∧
-      ‖correctedCoupledBarrier G i ub W K z‖ ≤
-        ((2 + W * m) * (Real.exp 1 + 1)) * (A.test i).path.scale p z.re := by
-  exact fullCoupled_proxy_comparisons Q (fun r => correctedFullCoupledRate G i ub r z)
-    (correctedCoupledLogarithm G i ub p z) hz horder herr href hW hK hscale hlog
-
 /-- One permitted threshold gives the scale and barrier comparisons for
 every approximant with a prescribed common vanishing absolute correction error.
 The comparison constant precedes all members, cuts and side powers. -/
@@ -253,77 +215,4 @@ theorem exists_fullCoupled_comparison_threshold (G : CoupledFamily A E p ell)
   exact hbarrier.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hcoefficient (by positivity)) hrefNonneg)
 
-/-- One permitted threshold gives the scale and barrier comparisons for
-every cut with a prescribed common vanishing absolute correction error.
-The comparison constant precedes all members, cuts and side powers. -/
-theorem exists_correctedCoupled_comparison_threshold (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (error : VanishingModulus) (weightBound : ℝ) :
-    ∃ (far : CoupledFarThreshold G) (D : ℝ), 0 < D ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i ub W K z,
-        z ∈ fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p →
-        far.threshold.Ready (A.test i).path z.re →
-        0 ≤ W → W ≤ weightBound → 0 ≤ K →
-        (∀ r, p ≤ r →
-          ‖correctedFullCoupledRate G i ub r z - fullCoupledRate G i r z‖ ≤ error.value z.re) →
-        ‖correctedCoupledLogarithm G i ub p z - fullRawLog G i p z‖ ≤ error.value z.re →
-        1 ≤ (correctedCoupledLogarithm G i ub p z).re ∧
-          (∀ r, p ≤ r → ‖correctedFullCoupledRate G i ub r z‖ ≤ D * (A.test i).path.scale p z.re) ∧
-          ‖correctedCoupledBarrier G i ub W K z‖ ≤ D * (A.test i).path.scale p z.re := by
-  obtain ⟨far, D, hD, hbase, hcomparison⟩ :=
-    exists_fullCoupled_comparison_threshold G Q error weightBound
-  refine ⟨far, D, hD, hbase, ?_⟩
-  intro i ub W K z hz hready hW hWupper hK hscale hlog
-  exact hcomparison i W K z (fun r => correctedFullCoupledRate G i ub r z)
-    (correctedCoupledLogarithm G i ub p z) hz hready hW hWupper hK hscale hlog
-
-/-- Continuity on an admitted full closure extends the logarithm floor
-and both comparison bounds to that closure. Positive-real logarithms keep
-the barrier's principal logarithm continuous there. -/
-theorem correctedCoupled_comparisons_on_closure (G : CoupledFamily A E p ell)
-    (i : ι) (ub W K D : ℝ) {V : Set ℂ}
-    (hscaleContinuous : ∀ r, p ≤ r →
-      ContinuousOn (correctedFullCoupledRate G i ub r) (closure V))
-    (hlogContinuous : ContinuousOn (correctedCoupledLogarithm G i ub p) (closure V))
-    (hpositive : ∀ z ∈ V, 1 ≤ (correctedCoupledLogarithm G i ub p z).re)
-    (hscale : ∀ r, p ≤ r → ∀ z ∈ V,
-      ‖correctedFullCoupledRate G i ub r z‖ ≤ D * (A.test i).path.scale p z.re)
-    (hbarrier : ∀ z ∈ V,
-      ‖correctedCoupledBarrier G i ub W K z‖ ≤ D * (A.test i).path.scale p z.re) :
-    ∀ z ∈ closure V, 1 ≤ (correctedCoupledLogarithm G i ub p z).re ∧
-      (∀ r, p ≤ r → ‖correctedFullCoupledRate G i ub r z‖ ≤ D * (A.test i).path.scale p z.re) ∧
-      ‖correctedCoupledBarrier G i ub W K z‖ ≤ D * (A.test i).path.scale p z.re := by
-  have hpositiveClosure : ∀ z ∈ closure V,
-      1 ≤ (correctedCoupledLogarithm G i ub p z).re :=
-    le_on_closure hpositive continuousOn_const
-      (Complex.continuous_re.comp_continuousOn hlogContinuous)
-  have hreference : Continuous (fun z : ℂ => D * (A.test i).path.scale p z.re) :=
-    continuous_const.mul (Real.continuous_exp.comp
-      (((A.test i).path.referenceLog_smooth p).continuous.comp Complex.continuous_re))
-  have hlog := hlogContinuous.clog (fun z hz => Complex.mem_slitPlane_iff.mpr
-    (Or.inl (zero_lt_one.trans_le (hpositiveClosure z hz))))
-  have hden : ContinuousOn (fun z => Complex.exp
-      ((K : ℂ) * Complex.log (correctedCoupledLogarithm G i ub p z))) (closure V) :=
-    Complex.continuous_exp.comp_continuousOn (continuousOn_const.mul hlog)
-  have hsum : ContinuousOn
-      (fun z => ∑ r ∈ Finset.univ.filter (p < ·), correctedFullCoupledRate G i ub r z)
-      (closure V) := continuousOn_finsetSum _
-    (fun r hr => hscaleContinuous r (Finset.mem_filter.mp hr).2.le)
-  have hbarrierContinuous : ContinuousOn (correctedCoupledBarrier G i ub W K) (closure V) :=
-    ((hscaleContinuous p le_rfl).sub (continuousOn_const.mul hsum)).sub
-      ((hscaleContinuous p le_rfl).div hden (fun z _ => Complex.exp_ne_zero _))
-  intro z hz
-  exact ⟨hpositiveClosure z hz, fun r hr => le_on_closure (hscale r hr)
-    (hscaleContinuous r hr).norm hreference.continuousOn hz,
-    le_on_closure hbarrier hbarrierContinuous.norm hreference.continuousOn hz⟩
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.one_le_norm_exp_real_mul_log
-#print axioms Hilbert16.Separation.norm_barrier_le_of_norm_bounds
-#print axioms Hilbert16.Separation.fullCoupledRate_norm_le_reference
-#print axioms Hilbert16.Separation.fullCoupled_proxy_comparisons
-#print axioms Hilbert16.Separation.correctedCoupled_proxy_comparisons
-#print axioms Hilbert16.Separation.exists_fullCoupled_comparison_threshold
-#print axioms Hilbert16.Separation.exists_correctedCoupled_comparison_threshold
-#print axioms Hilbert16.Separation.correctedCoupled_comparisons_on_closure

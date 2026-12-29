@@ -1,22 +1,7 @@
-import Hilbert16.AdditiveB.FormalDefs
 import Hilbert16.AdditiveB.Pending.FormalCompositionCongr
 import Hilbert16.AdditiveB.Pending.FormalConvolutionCongr
 import Hilbert16.AdditiveB.Pending.FormalSupport
 import Hilbert16.AdditiveB.Pending.FormalTaylorPure
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The formal residual coefficients solve their recursion -/
 
 noncomputable section
@@ -114,21 +99,6 @@ private lemma residualFormalOuter_apply_of_lt {S : AdditiveBSpec} {kind : Bool}
       · have hlt : i < j := by omega
         rw [residualFormalInner_apply_of_ne (j := j) hij]
         exact ih hlt
-
-private lemma residualFormalOuter_apply_of_le {S : AdditiveBSpec} {kind : Bool}
-    {μ : AdditiveFastIndex S} {x : AdditiveBSlowArguments S} :
-    ∀ {j i : ℕ}, j ≤ i → residualFormalOuter S j kind μ i x = 0 := by
-  intro j
-  induction j with
-  | zero => intro i _; rfl
-  | succ j ih =>
-      intro i hi
-      rw [show residualFormalOuter S (j + 1) kind μ i x =
-        residualFormalInner S j (residualFormalOuter S j)
-          (additiveFastDegree μ + 1) kind μ i x from rfl]
-      have hne : i ≠ j := by omega
-      rw [residualFormalInner_apply_of_ne (j := j) hne]
-      exact ih (by omega)
 
 /-- The coefficient read off the staged recursion at `(μ, j)` is the last value written there. -/
 private lemma residualFormalCoeffs_apply {S : AdditiveBSpec} {kind : Bool}
@@ -715,32 +685,6 @@ private lemma mem_fieldBox_profileRestrict {x : AdditiveBSlowArguments S}
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 ?_
   intro i
   exact norm_le_pi_norm (formalProfiles S x) (Fin.castAdd 1 i)
-
-private lemma residualFormalFieldValue_zero {x : AdditiveBSlowArguments S}
-    (hx : x ∈ residualFormalFieldBox S) :
-    residualFormalFieldValue S x (0 : ComplexSpace (S.left.count + S.right.count))
-      (formalState S x) = 0 := by
-  have hprof := mem_fieldBox_profileRestrict hx
-  have hstate := mem_fieldBox_state hx
-  have hparam := mem_fieldBox_parameter hx
-  unfold residualFormalFieldValue
-  exact S.zero_fast (fun i => formalProfiles S x (Fin.castAdd 1 i)) (formalState S x)
-    (fun i => x (Fin.natAdd (S.slow.count + 1) (Fin.natAdd 1 i))) hprof hstate hparam
-
-private lemma residualFormalTaylor_zero {x : AdditiveBSlowArguments S}
-    (hx : x ∈ residualFormalFieldBox S) :
-    residualFormalTaylor S x 0 = 0 := by
-  have hval := residualFormalFieldValue_zero hx
-  have hword : (List.finRange (S.left.count + S.right.count + 1)).flatMap
-      (fun i => List.replicate ((0 : Fin (S.left.count + S.right.count + 1) → ℕ) i) i) = [] := by
-    simp
-  unfold residualFormalTaylor
-  rw [profileTaylorCoefficient, hword]
-  simp only [complexProfileJet, append_zero_right]
-  simp only [Pi.zero_apply, add_zero]
-  rw [show (∏ i : Fin (S.left.count + S.right.count + 1),
-      ((Nat.factorial 0 : ℕ) : ℂ)) = 1 by simp, div_one]
-  exact hval
 
 private lemma residualFormalTaylor_single_last {x : AdditiveBSlowArguments S}
     (hx : x ∈ residualFormalFieldBox S) :

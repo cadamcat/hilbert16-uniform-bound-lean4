@@ -1,25 +1,4 @@
 import Hilbert16.AdditiveA.InfiniteConstruction
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditivePrimitives.JetLeibniz
-import Hilbert16.AdditivePrimitives.ParametricContinuity
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.FormalRadialWordJet
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroPositiveArguments
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.NormalizedRadialPrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialWordPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Jets of the finite outer-normalized primitives -/
 
 noncomputable section

@@ -1,33 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The germs and the marks of the explicit derivative
 
 A constant has a representative at every mark. Sums and products of functions with the same germs at two marks, their
@@ -39,7 +14,6 @@ In the same way a function every representative of which has a copy at every mar
 operations, so the terminal raws of the derivative keep the marks when those of the member and of the symbols do.
 Source: `04-calculus.tex:90–109,223–241,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -285,11 +259,5 @@ theorem keptAtom_marksFree {P : FrameAtom C} {law : Hilbert16.LocalElimination.C
   exact derivRaw_marksFree _ _ _ _ slot sign (fun μ => member sign μ) (fun q μ => symbols q sign μ) ν
 
 end DerivativeRule
-
-#print axioms sameGermAt_rawProduct
-#print axioms derivRaw_sameGermAt
-#print axioms DerivativeRule.keptAtom_sameGerms
-#print axioms derivRaw_marksFree
-#print axioms DerivativeRule.keptAtom_marksFree
 
 end Hilbert16.CleanRoom.JointGrowth

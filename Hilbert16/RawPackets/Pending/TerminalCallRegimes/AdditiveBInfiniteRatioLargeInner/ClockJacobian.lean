@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CompositionArguments
 /-! # Scalar equations for multiplicative action cuts
 
@@ -7,7 +6,6 @@ logs. Their independent equations have a triangular scalar Jacobian.
 Source: 10-terminal.tex:890–945; 11-counting.tex:724–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Hilbert16.Blueprint

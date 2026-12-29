@@ -1,20 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFieldAt
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 import Hilbert16.OneRateLayers.Stable.ReducedDefs
 noncomputable section
 
@@ -552,12 +537,6 @@ private theorem srf_isOpen_stableBoundedBox (S : StableSpec) (ir pr : ℝ) :
     IsOpen (stableBoundedBox S ir pr) :=
   (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
     (isOpen_lt (continuous_norm.comp (continuous_snd.sub continuous_const)) continuous_const)
-
-private theorem srf_isOpen_reducedPolydisc (ρ r : ℝ) (J : ℕ) :
-    IsOpen (reducedPolydisc ρ r J) :=
-  (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
-    ((isOpen_lt (continuous_norm.comp (continuous_fst.comp continuous_snd)) continuous_const).inter
-      (isOpen_lt (continuous_norm.comp (continuous_snd.comp continuous_snd)) continuous_const))
 
 private abbrev srf_box4 {S : StableSpec} (N : StableFormalNormalization S) :
     Set (StableSlowPoint S) :=

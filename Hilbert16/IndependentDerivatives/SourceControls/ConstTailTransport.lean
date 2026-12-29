@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.ConstTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.TailConst
 import Hilbert16.OwningSymbols.TailAlgebra
 import Hilbert16.OwningSymbols.TailDemandWords
-import Hilbert16.OwningSymbols.Tails
 /-! # Constant coefficients with their original source controls
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:101–127,403–489.
@@ -53,9 +41,5 @@ open Hilbert16.Blueprint Hilbert16.IndependentDerivatives Hilbert16.PacketCalcul
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
   {π π' : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-
-theorem constTailCoreOf_readsWords (c : ℂ) :
-    TailDemandReadsWords (constTailCoreOf C D p π c) :=
-  fun _ _ sub => sub
 
 end Hilbert16.OwningSymbols

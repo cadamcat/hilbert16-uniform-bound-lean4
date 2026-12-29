@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleProfiles
-import Hilbert16.TerminalAnnuli.LayerField
 /-! # Original trajectories on the exact reanchored middle layer interval -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalAnnuli
@@ -89,20 +84,6 @@ theorem layerMiddle_original_derivative {a : ℕ} {K : ScalarKernel a} {S : Laye
     exact scalar _ _ _ hq.ne'
   rw [heq] at hd
   simpa only [layerMiddleOriginalTrajectory, Function.comp_def] using! hd
-
-theorem layerMiddle_original_domain_mem {a : ℕ} {K : ScalarKernel a} {S : LayerSpec}
-    (C : LayerCertificate K S) (A : ℝ) (hA : 0 ≤ A)
-    (x : Space a) (hx : x ∈ K.domain) (hAq : 2 * A ≤ (C.layout x).1)
-    (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
-    (layerMiddleOriginalParameters C A x, s, layerMiddleOriginalTrajectory C A x s) ∈
-      layerMiddleDomain S := by
-  have h := (C.admitted x).mp hx
-  apply layerMiddleDomain_mem S _ _ _ _ (sub_nonneg.mpr hAq)
-    (layerMiddleShift_mem hA (C.threshold_positive.trans h.1) hAq) hs
-  · exact ((layerProfiles_norm_le _ _ _ _ hA zero_le_one).trans_lt h.2.1).trans C.amplitude_small
-  · exact ((layerProfiles_norm_le _ _ _ _ hA zero_le_one).trans_lt h.2.2.1).trans C.amplitude_small
-  · exact C.trajectory_room x hx _ (layerMiddleTime_original_mem C A hA x hx hAq s hs)
-  · exact h.2.2.2.2.trans C.parameterSlack_small
 
 theorem layerMiddleOriginal_endpoints {a : ℕ} {K : ScalarKernel a} {S : LayerSpec}
     (C : LayerCertificate K S) (A : ℝ) (x : Space a) :

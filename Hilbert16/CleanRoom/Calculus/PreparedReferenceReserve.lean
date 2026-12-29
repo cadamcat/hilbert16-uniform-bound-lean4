@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Several shorter readings of one admitted reference
 
@@ -16,7 +7,6 @@ same reading cut, including the identical band points and fringes.
 Source: `02-flags.tex:288–322,502–508`; `04-calculus.tex:34–77`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -68,20 +58,5 @@ theorem PreparedReferenceData.smallerReserve_literal (P : PreparedReferenceData 
     ∀ i, A.test i = ((P.smallerReserve small0 le).reference.test i).weaken fit₂ := by
   intro i
   exact (literal i).trans ((P.reference.test i).weaken_trans fit₂ (reserveRefines (R := R) (large0 := large0) small0 le)).symm
-
-/-- At the identical reading cut an angular fringe stays the same when the
-larger reference is only restricted in time. -/
-theorem PreparedReferenceData.fringe_of_literal (P : PreparedReferenceData A large large0)
-    (fit : R.Refines (R.withBackstep (R.backstep + large) (le_add_of_nonneg_right large0)))
-    (literal : ∀ i, A.test i = (P.reference.test i).weaken fit) (i : ι) (sign : Bool) (j : Fin m) :
-    ((A.test i).geometry.room sign j).fringe ⊆ ((P.reference.test i).geometry.room sign j).fringe := by
-  intro z hz
-  rw [literal i] at hz
-  exact (P.reference.test i).weaken_fringe_subset fit hz
-
-#print axioms PreparedReferenceData.smallerReserve
-#print axioms PreparedReferenceData.smallerReserve_angular
-#print axioms PreparedReferenceData.smallerReserve_literal
-#print axioms PreparedReferenceData.fringe_of_literal
 
 end Hilbert16.CleanRoom

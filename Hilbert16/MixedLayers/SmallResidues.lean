@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.MixedLayers.Pending.ReciprocalJetAnalytic
-import Hilbert16.MixedLayers.Pending.ReciprocalJetDerivative
-import Hilbert16.MixedLayers.Pending.ReciprocalJetNorm
 import Hilbert16.MixedLayers.Pending.SmallComponentTaylor
-import Hilbert16.MixedLayers.Pending.SmallPoleRoom
+import Hilbert16.MixedLayers.Pending.ReciprocalJetAnalytic
+import Hilbert16.MixedLayers.Pending.ReciprocalJetNorm
 import Hilbert16.MixedLayers.Pending.SmallResiduePolynomial
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallResidueDefs
 /-! # Assembly of the retained finite residue calculus -/
 
 noncomputable section

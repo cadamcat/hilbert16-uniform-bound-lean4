@@ -1,15 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
 import Hilbert16.TerminalAnnuli.L2Bridge
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Letter arguments are passage arguments at actual points
 
@@ -43,7 +33,5 @@ theorem logArgsOf_eq_argsFrom (C : LogChartAtlas P) (i j : Fin C.count)
   simp only [lchi_letter, leta_letter, lA0_letter]
   rw [hΘL, hΥL, hΘR]
   rfl
-
-#print axioms logArgsOf_eq_argsFrom
 
 end Hilbert16.TerminalAnnuli

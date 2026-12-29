@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.PowerAnnuli.LayerLarge.LetterData
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LetterAnalytic
-import Hilbert16.PowerAnnuli.LayerLarge.Spec
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogLetter
 /-!
 # Residual layer letters: presentations
 

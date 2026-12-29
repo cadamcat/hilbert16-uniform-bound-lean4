@@ -1,44 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.ExactZeroPrefix
-import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PreparedWordReads
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowWorkingLabelValue
 import Hilbert16.CleanRoom.Calculus.WindowWorkingWordValues
 import Hilbert16.CleanRoom.Calculus.WordSymbolBounds
-import Hilbert16.CleanRoom.Calculus.WordSymbolDemands
-import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelRoomChoice
-import Hilbert16.CleanRoom.Calculus.ZeroLeafPreparedWordTests
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWordEvaluation
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWordLabelRequest
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.CleanRoom.Calculus.PreparedWordReads
 /-! Differentiated cleanup from the selected cofinal label upgrades.
 Source: 04-calculus.tex:46–77,494–537. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -48,7 +16,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
 
 set_option maxHeartbeats 6500000 in
 /-- The fixed negative-label values of the requested words are read at
@@ -150,139 +117,5 @@ theorem exists_window_word_values_along_from_admitted_maps {hm : 0 < m} (D : Pac
     (fun i => O.domain_subset i sign j) (fun i => O.side_eq i sign j) O.bounds.threshold
     (fun i z hz => childCover w α reach read i z hz)
   exact ⟨_, q, bound⟩
-
-set_option maxHeartbeats 6500000 in
-/-- The fixed negative-label values of the requested words are read at
-exactly the inputs and marks of the original family, with carriage
-on the individual word frames at this request. -/
-theorem exists_window_word_values_along_from_carried_maps {hm : 0 < m} (D : PacketData C)
-    (Dc : DerivativeChain C hm)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) (power : ℝ) (N : ℕ)
-    (maps : ∀ w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N},
-      LooseEvaluationMap C (Dc.packet w.val))
-    (samePreparation : ∀ w R R', R.SameBeforeCeiling R' →
-      ((maps w).prepare R).SameBeforeCeiling ((maps w).prepare R'))
-    (carrier : ∀ w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N},
-      FamilyCarrier (Dc.packet w.val))
-    (prepare : ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      (α : ReadNegativeChild Dc N w.val),
-      ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-        (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-        0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧ WindowNegativeLabelValuesFrom mark U jets side ceil
-          lead angle weight power decay α.sign α.band α.coefficients (carrier w)) :
-    let Words := {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N}
-    ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-      (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-      0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧
-      ∀ W : PacketRequest m n k b,
-        jets ≤ W.jetOrder → jets ≤ W.taylorOrder → side ≤ W.minimumSideWeight →
-        (∀ j, W.maximumJoinEpsilon j ≤ ceil j) → W.ordinary.larger ⊆ U →
-        (∀ w : Words, DemandsIn ((maps w).prepare (wordLabelRequest Dc N w.val)) W) →
-      ∀ (ι : Type) (A : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation C (A.test i))
-        (controls : FamilyControls m), A.WithinWindowControls controls → (∀ w : Words, (carrier w).Carries A) →
-        (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-      ∀ (O : FlagPacketResponse A seed) (d : ℕ), d ≤ N →
-        ∀ (sign : Bool) (j : Fin m) (hp : j.val + 1 < m) (i : ℕ → ι) (z : ℕ → ℂ),
-        (∀ q, z q ∈ (O.family.test (i q)).admittedRegion (leafThreshold O.bounds.threshold q) sign j .fringe ∧
-          (A.test (i q)).workingAnchor - W.backstep + lead ≤ (z q).re ∧
-          InnerVerticalAt (O.family.test (i q)) angle weight power sign j (z q)) →
-        WordValuesAlong Dc O.family O.evaluation d sign j hp decay i z :=
-  exists_window_word_values_along_from_admitted_maps D Dc mark power N maps samePreparation
-    (fun w {_ _} A _ => (carrier w).Carries A) prepare
-
-/-- Use a common carrier map when it is available for all requests. -/
-theorem exists_window_word_values_along_from_maps {hm : 0 < m} (D : PacketData C)
-    (Dc : DerivativeChain C hm)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) (power : ℝ) (N : ℕ)
-    (maps : ∀ w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N},
-      LooseEvaluationMap C (Dc.packet w.val))
-    (samePreparation : ∀ w R R', R.SameBeforeCeiling R' →
-      ((maps w).prepare R).SameBeforeCeiling ((maps w).prepare R'))
-    (carrier : ∀ w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N},
-      FamilyCarrier (Dc.packet w.val))
-    (carriesWord : ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι},
-      D.carrier.Carries A → (carrier w).Carries A)
-    (prepare : ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      (α : ReadNegativeChild Dc N w.val),
-      ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-        (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-        0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧ WindowNegativeLabelValuesFrom mark U jets side ceil
-          lead angle weight power decay α.sign α.band α.coefficients (carrier w)) :
-    let Words := {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N}
-    ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-      (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-      0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧
-      ∀ W : PacketRequest m n k b,
-        jets ≤ W.jetOrder → jets ≤ W.taylorOrder → side ≤ W.minimumSideWeight →
-        (∀ j, W.maximumJoinEpsilon j ≤ ceil j) → W.ordinary.larger ⊆ U →
-        (∀ w : Words, DemandsIn ((maps w).prepare (wordLabelRequest Dc N w.val)) W) →
-      ∀ (ι : Type) (A : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation C (A.test i))
-        (controls : FamilyControls m), A.WithinWindowControls controls → D.carrier.Carries A →
-        (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-      ∀ (O : FlagPacketResponse A seed) (d : ℕ), d ≤ N →
-        ∀ (sign : Bool) (j : Fin m) (hp : j.val + 1 < m) (i : ℕ → ι) (z : ℕ → ℂ),
-        (∀ q, z q ∈ (O.family.test (i q)).admittedRegion (leafThreshold O.bounds.threshold q) sign j .fringe ∧
-          (A.test (i q)).workingAnchor - W.backstep + lead ≤ (z q).re ∧
-          InnerVerticalAt (O.family.test (i q)) angle weight power sign j (z q)) →
-        WordValuesAlong Dc O.family O.evaluation d sign j hp decay i z := by
-  obtain ⟨U, J, side, ceil, lead, angle, weight, decay, openU, memU, ceil0, lead0, angle0, decay0, read⟩ :=
-    exists_window_word_values_along_from_carried_maps D Dc mark power N maps samePreparation carrier prepare
-  refine ⟨U, J, side, ceil, lead, angle, weight, decay, openU, memU, ceil0, lead0, angle0, decay0, ?_⟩
-  intro W jet taylor sideW angles room demands ι A seed controls within carried lifts
-  exact read W jet taylor sideW angles room demands ι A seed controls within (fun w => carriesWord w carried) lifts
-
-/-- The selected word reader specializes to the retained derivative packets. -/
-theorem exists_window_word_values_along_from (hm : 0 < m) (D : PacketData C)
-    (positive : C.tree.array.IsPositive)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) (power : ℝ) (N : ℕ)
-    (carrier : ∀ w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N},
-      FamilyCarrier ((retainedChain hm C D positive).packet w.val))
-    (carriesWord : ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι},
-      D.carrier.Carries A → (carrier w).Carries A)
-    (prepare : ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      (α : ReadNegativeChild (retainedChain hm C D positive) N w.val),
-      ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-        (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-        0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧ WindowNegativeLabelValuesFrom mark U jets side ceil
-          lead angle weight power decay α.sign α.band α.coefficients (carrier w)) :
-    let Dc := retainedChain hm C D positive
-    let Words := {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N}
-    ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-      (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-      0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧
-      ∀ W : PacketRequest m n k b,
-        jets ≤ W.jetOrder → jets ≤ W.taylorOrder → side ≤ W.minimumSideWeight →
-        (∀ j, W.maximumJoinEpsilon j ≤ ceil j) → W.ordinary.larger ⊆ U →
-        (∀ w : Words, DemandsIn (wordPrepared hm C D w.val (wordLabelRequest Dc N w.val)) W) →
-      ∀ (ι : Type) (A : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation C (A.test i))
-        (controls : FamilyControls m), A.WithinWindowControls controls → D.carrier.Carries A →
-        (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-      ∀ (O : FlagPacketResponse A seed) (d : ℕ), d ≤ N →
-        ∀ (sign : Bool) (j : Fin m) (hp : j.val + 1 < m) (i : ℕ → ι) (z : ℕ → ℂ),
-        (∀ q, z q ∈ (O.family.test (i q)).admittedRegion (leafThreshold O.bounds.threshold q) sign j .fringe ∧
-          (A.test (i q)).workingAnchor - W.backstep + lead ≤ (z q).re ∧
-          InnerVerticalAt (O.family.test (i q)) angle weight power sign j (z q)) →
-        WordValuesAlong Dc O.family O.evaluation d sign j hp decay i z := by
-  let maps := fun w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N} =>
-    JointGrowth.wordEvaluationMap hm C D w.val
-  have mapsPrepare (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      (R : PacketRequest m n k b) :
-      (maps w).prepare R = wordPrepared hm C D w.val R :=
-    JointGrowth.wordEvaluationMap_prepare hm C D w.val R
-  have samePreparation (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      (R R' : PacketRequest m n k b) (same : R.SameBeforeCeiling R') :
-      ((maps w).prepare R).SameBeforeCeiling ((maps w).prepare R') := by
-    rw [mapsPrepare, mapsPrepare]
-    exact wordPrepared_sameBeforeCeiling hm C D w.val R R' same
-  simpa only [mapsPrepare] using
-    (exists_window_word_values_along_from_maps D (retainedChain hm C D positive) mark power N
-      maps samePreparation carrier (fun w {_ _ _} carried => carriesWord w carried) prepare)
-
-#print axioms exists_window_word_values_along_from_admitted_maps
-#print axioms exists_window_word_values_along_from_carried_maps
-#print axioms exists_window_word_values_along_from_maps
-#print axioms exists_window_word_values_along_from
 
 end Hilbert16.CleanRoom.Cleanup

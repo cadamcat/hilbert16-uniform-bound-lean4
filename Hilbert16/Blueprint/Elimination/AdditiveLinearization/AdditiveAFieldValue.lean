@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAArguments
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additiveAFieldValue`

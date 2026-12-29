@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
 import Hilbert16.PacketCalculus.RealMonomial
-import Hilbert16.PacketCalculus.TailScaleIndependence
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-!
 # Agreement of lateral current scales
 
@@ -185,13 +175,3 @@ theorem symmetricMonomial_local_coverage {C : PacketCore Tag F n b}
   exact ⟨W, ⟨sign, r⟩, hW, hzW, htag, hrep⟩
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.first_background_values
-#print axioms Hilbert16.PacketCalculus.triangular_scales_unique
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.first_scales_overlap
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.first_monomial_overlap
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.first_monomial_germ
-#print axioms Hilbert16.PacketCalculus.symmetricMonomial
-#print axioms Hilbert16.PacketCalculus.symmetricMonomial_holomorphic
-#print axioms Hilbert16.PacketCalculus.symmetricMonomial_independent
-#print axioms Hilbert16.PacketCalculus.symmetricMonomial_local_coverage

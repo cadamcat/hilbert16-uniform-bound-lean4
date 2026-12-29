@@ -1,12 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawRestorePreparedInventory
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Loss
+import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The exposed inventory of the reached native request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -67,6 +65,4 @@ theorem retainReachedInventory_refines : (result).Refines reached :=
     fun _ h => (mem_retainedReachedTransition.mp h).1, fun _ h => (mem_retainedReachedNormalization.mp h).1,
     le_rfl, le_rfl, le_rfl, Subset.rfl, Subset.rfl, fun _ h => h⟩
 
-#print axioms retainReachedInventory
-#print axioms retainReachedInventory_refines
 end Hilbert16.CleanRoom.JointGrowth

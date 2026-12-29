@@ -1,35 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.ClockPath
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.LongPres
 import Hilbert16.BoxKernels.PowerNozero.LongSys
-import Hilbert16.BoxKernels.PowerNozero.MainPath
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
 import Hilbert16.BoxKernels.PowerNozero.ShortSubarc
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # Actual subarcs represented by long trimmed one-rate letters
 
@@ -450,7 +423,5 @@ theorem long_terminal_subarc (hthr : 0 < G.M.thr)
     have hsm : ((0 : ℝ), dΥ w) = dΥ w • ((0 : ℝ), (1 : ℝ)) := by simp
     rw [hsm, map_smul, hDF01, smul_eq_mul] at hval
     exact mul_ne_zero hwne hdT0 hval
-
-#print axioms long_terminal_subarc
 
 end Hilbert16.BoxKernels

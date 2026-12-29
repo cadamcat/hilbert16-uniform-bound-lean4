@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.Blueprint.FlagCalculus.SourceMargins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
 /-!
 # Finite original sources for one polynomial request
 
@@ -62,14 +51,6 @@ def polySourceDomainUses (A : PacketTuple C s) (p : PacketPolynomial s)
     | none => (polyRawSourcePrefixes A u.sign p u.label.1 u.label.2).toList.map
         fun β => { u with label := ⟨u.label.1, β⟩ }
 
-/-- The finite raw source occurrences, including terminal fringe uses.
-Only these occurrences need source lift agreement.
-Source: 04-calculus.tex:95–127,245–313. -/
-def polySourceOccurrences (A : PacketTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b) : Finset (Bool × PacketLabel m) :=
-  polySourceLabels A p R ∪
-    ((polySourceDomainUses A p R.domainUses).map fun u => (u.sign, u.label)).toFinset
-
 /-- A lower bound of the children of a tree at one prefix (children sets are
 left-finite, hence bounded below). -/
 def childLowerBound (T : PacketTree m n b) (sign : Bool) (j : Fin m) (β : Space j.val) : ℝ :=
@@ -108,21 +89,6 @@ def polySourceTransitions (A : PacketTuple C s) (p : PacketPolynomial s)
       match q.1 with
       | .input _ => [⟨t.sign, t.band, q.2.1, q.2.2⟩]
       | _ => []
-
-open Classical in
-/-- Input labels required by the sub-expression transitions: the input source
-prefixes of every sub-expression parent and of its children below the cutoff.
-Source: 04-calculus.tex:280–313. -/
-def polySourceTransitionLabels (A : PacketTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b) : Finset (Bool × PacketLabel m) :=
-  R.transitions.toFinset.biUnion fun t =>
-    (polyTransitionSources A t.sign p t.band t.prefixValues t.budget).toFinset.biUnion fun q =>
-      ((polyRawSourcePrefixes A t.sign q.1 t.band.castSucc q.2.1).image fun β =>
-          (t.sign, (⟨t.band.castSucc, β⟩ : PacketLabel m))) ∪
-        (sourcePrefixTruncation (polyRawFamily A q.1).tree t.sign t.band q.2.1 q.2.2).terms.biUnion
-          fun a => (polyRawSourcePrefixes A t.sign q.1 ⟨t.band.val + 1, by omega⟩
-            (Fin.snoc q.2.1 a)).image fun β =>
-              (t.sign, (⟨⟨t.band.val + 1, by omega⟩, β⟩ : PacketLabel m))
 
 /-- At its selected parent, a recursive transition reads only raw prefixes
 of the original polynomial at the very same depth. -/
@@ -313,9 +279,6 @@ theorem polySourceRequest_heldItemsCovered
     · obtain ⟨t, ht, e, β, M, read, rfl⟩ := (mem_polySourceTransitions A p Q u).mp generated
       exact List.mem_append_right _ ((mem_polySourceTransitions A p R _).mpr
         ⟨t, kept.earlierTransitions j hold t ht before, e, β, M, read, rfl⟩)
-
-#print axioms polyTransitionSource_parent_mem
-#print axioms polySourceRequest_heldItemsCovered
 
 /-- Include the source children of every recursive sub-expression budget,
 after taking all finite product fibers at the requested prefixes.

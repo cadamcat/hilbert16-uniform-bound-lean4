@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRadiusRegularity
 import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Pure profile smallness on the actual far domains -/
 
 noncomputable section
@@ -99,9 +78,5 @@ theorem PreparedPoleBand.far_pole_profiles_small (E : PreparedPoleBand f F j i e
       (E.preparation.prepared c.val)).positive_clock x hx.1)
     (hpos x hx.1.1) hH (E.radiusScale_nonnegative P c (Sum.inl k) x hx.1) hcut
   rwa [abs_of_nonneg hn]
-
-#print axioms poleProfileValue_far
-#print axioms pure_profile_bound
-#print axioms PreparedPoleBand.far_pole_profiles_small
 
 end Hilbert16.ScalarSubdivision

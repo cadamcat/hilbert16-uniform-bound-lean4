@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RegionCalculus
 /-! # Power neighborhoods with fixed original free coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

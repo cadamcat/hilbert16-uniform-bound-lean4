@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealImplicitPathEquation
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealVectorIndependentJet
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PointwiseTimeJets
 import Hilbert16.CleanRoom.Calculus.RealTimeMixedWeights
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.ImplicitBounds
-import Hilbert16.ImplicitRoots.RealJets
 /-! # Sampled time derivatives of the real comparison branch -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -147,7 +135,5 @@ theorem realTimeComparison_sampled_jet_le (B : RealOrdinaryBranch P) (d : ℕ) {
   have paid := realBranch_timeJet_le B openU smoothU inU hM' zero_le_one
     σ hσ field marked (Nat.succ_le_of_lt low) hi hitU i
   simpa only [σ, if_pos rfl, mul_assoc] using paid
-
-#print axioms realTimeComparison_sampled_jet_le
 
 end Hilbert16.CleanRoom

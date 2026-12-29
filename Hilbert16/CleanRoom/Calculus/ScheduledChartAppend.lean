@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.ProductRestriction.MemRealDomain
-import Hilbert16.Blueprint.Elimination.ProductRestriction.ProductRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.ScheduledChartFormulaFormation
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.LocalElimination.TestLaws
 /-! # Appending a formed field to a scheduled raw product -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -111,8 +83,6 @@ theorem ScheduledPreparedRawReady.append_on_cut (raw : ScheduledPreparedRawReady
   · intro i
     rw [old_eq]
     rfl
-
-#print axioms ScheduledPreparedRawReady.append_on_cut
 
 end AppendPreparedRawLibrary
 
@@ -217,24 +187,5 @@ theorem calculationRead_of_append
   induction i using Fin.lastCases with
   | last => rw [Fin.snoc_last, last]
   | cast i => rw [Fin.snoc_castSucc, cores]
-
-theorem readsOnChart_of_listedAppend
-    (state : ScheduledPreparedState Y B) (V : ServedChart (Y 0).core) (order : ℕ)
-    {p : ℝ} (low : 2 < p) (high : p ≤ V.power) {near : ℕ → Set (ComplexSpace n)}
-    {v : Space (n + k) → ℝ} (Q : RealPacketField Tag F n b)
-    (formed : PacketRestriction (state.fields 0).core Q.core)
-    (actual : EqOn Q.value v Q.core.realDomain)
-    (inside : ∀ i, Inside (state.fields i).core Q.core.ordinaryDomain Q.core.freeDomain)
-    (record : ScheduledPreparedRecorded (recut (state.fields 0).core _ _ (inside 0))
-      (Fin.snoc (fun i => recut (state.fields i).core _ _ (inside i)) Q.core))
-    (listed : ScheduledPreparedListedOn (((V.restrict state.context).atPower p low high).recut (inside 0))
-      near order (Fin.snoc (fun i => recut (state.fields i).core _ _ (inside i)) Q.core)) :
-    state.ReadsOnChart V order v := by
-  obtain ⟨read, after⟩ := calculationRead_of_append
-    (fun W Z => ScheduledPreparedListedOn W near order Z) state V low high Q formed actual inside record listed
-  exact ⟨read, p, low, high, near, after⟩
-
-#print axioms calculationRead_of_append
-#print axioms readsOnChart_of_listedAppend
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState

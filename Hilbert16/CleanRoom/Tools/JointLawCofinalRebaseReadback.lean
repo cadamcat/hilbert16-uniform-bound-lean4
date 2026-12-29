@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
+import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
 /-! # Cofinal readback on certified rebases -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -61,7 +52,5 @@ theorem CertifiedFamilyRebaseDomains.onCofinal
   intro L extension
   obtain ⟨labels, states⟩ := growth L extension
   exact ⟨framePolyLabelGrowth_reindex T.family T.evaluation index L _ labels, fun i => states (index i)⟩
-
-#print axioms CertifiedFamilyRebaseDomains.onCofinal
 
 end Hilbert16.OneRateLayers.PathSupply

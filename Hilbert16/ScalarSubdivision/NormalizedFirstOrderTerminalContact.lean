@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PoleFreeDiskNormalization
 import Hilbert16.ScalarSubdivision.PoleFreeTerminalCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledTerminalContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Complete terminal or contact subdivisions of first-order rational boxes -/
 
 noncomputable section
@@ -56,7 +40,5 @@ theorem RationalDiskData.normalized_first_order_terminal_or_contact
   obtain ⟨L, hL, hb⟩ := D.normalizedData_coefficients_bounded_of_poleFree hN hNbase
   exact preparedScaledTerminal_or_contact_of_cut (D.normalizedData hN) hC hopen Q
     hL (fun v hv k => hb v (hCD hv) k) hδ hη S hcover F hF
-
-#print axioms RationalDiskData.normalized_first_order_terminal_or_contact
 
 end Hilbert16.ScalarSubdivision

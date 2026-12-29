@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.TargetFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlope
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-! # The final barrier drop beyond its working side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -95,7 +89,5 @@ theorem finalBarrierDrop_above_side (G : AngularGeometry P) (sign : Bool) (j : F
       linarith
   change f y ≤ f b - D * (y - b)
   linarith
-
-#print axioms finalBarrierDrop_above_side
 
 end Hilbert16.CleanRoom.JointGrowth

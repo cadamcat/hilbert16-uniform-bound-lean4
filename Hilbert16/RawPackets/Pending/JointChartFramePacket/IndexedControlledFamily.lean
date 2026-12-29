@@ -1,10 +1,4 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ControlledFamily
 /-! # Controlled packet families with an arbitrary index -/
 
@@ -111,7 +105,5 @@ theorem exists_indexedControlledFamily {m n k : ℕ} {F : FlagSignature m k} {b 
     ordinary_room_drift := hdrift
     ordinary_derivative_taylor := ordinaryTaylor
   }, rfl, rfl⟩
-
-#print axioms exists_indexedControlledFamily
 
 end Hilbert16.RawPackets.FramePathSupply

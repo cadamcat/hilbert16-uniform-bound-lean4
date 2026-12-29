@@ -1,35 +1,13 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextRequestSuccessor
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.HeldContextItems
 import Hilbert16.FramePolynomial.History
 import Hilbert16.FramePolynomial.JointRequestKeepsHeld
 import Hilbert16.FramePolynomial.Pending.ContextNext
 import Hilbert16.FramePolynomial.Pending.FrameOverlayLaterStep
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.RetainedTransitions
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-!
 # Later polynomial histories on the context's paths
 
 Source: 03-separation.tex:91–112,1211–1287; 04-calculus.tex:34–77,101–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -155,7 +133,5 @@ def framePolyHistoryNext {C : PacketCore Tag F n b} (D : PacketData C)
     collarWindow := hcollar }⟩
   exact frameOverlay_later_step hext (D.availability.compatible H.context J hJ hJWords)
     (framePolyControlPlan A p D R').refines rfl (fun _ ht _ => ht)
-
-#print axioms framePolyHistoryNext
 
 end Hilbert16.FramePolynomial

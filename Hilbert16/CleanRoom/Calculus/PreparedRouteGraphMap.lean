@@ -1,28 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.ScalarGraphSources
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Graph
 import Hilbert16.CleanRoom.SolveAnchor
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # The real map of a selected regular pullback -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -79,25 +60,5 @@ theorem graphInput_of_equation_zero
     rw [room.root_eq]
     exact near
   rw [← branch.unique _ source _ nearRoot equation, graphInput_erase]
-
-/-- The anchored map uses the same selected graph and existing projected
-regime. The branch must give the old unknowns at these actual hits.
-Source: `04-calculus.tex:675–687,943–953`; `05-elimination.tex:256–262,1098–1125`. -/
-def PulledSlot.anchoredPacketMap (pulled : PulledSlot graph old out.core)
-    (before : PacketRegimeWitness old.core) (after : PacketRegimeWitness out.core)
-    (sub : ℕ → ℕ) (strict : StrictMono sub)
-    (projected : ∀ a, after.point a = eraseGraphState (before.point (sub a)))
-    (hit : ∀ a, branch.value (after.point a) = graphState (before.point (sub a))) : AnchoredPacketMap old before out where
-  toRealPacketMap := pulled.realPacketMap
-  anchors := after
-  subsequence := sub
-  strictMono := strict
-  exact_hit a := by
-    change realOrdinaryGraphInput (after.point a) (branch.value (after.point a)) = _
-    rw [hit a, projected a, graphInput_erase]
-
-#print axioms PulledSlot.realPacketMap
-#print axioms graphInput_of_equation_zero
-#print axioms PulledSlot.anchoredPacketMap
 
 end Hilbert16.CleanRoom.Stage

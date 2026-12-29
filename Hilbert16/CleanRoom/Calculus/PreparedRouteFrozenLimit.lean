@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFormulaReads
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFormulaState
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Square
+import Hilbert16.CleanRoom.BoundedCut
+import Hilbert16.CleanRoom.Calculus.PreparedRouteStore
+import Hilbert16.CleanRoom.Calculus.PreparedRouteHistory
 /-! # The prepared ordinary limit at retained free inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryPacketLimit
@@ -72,28 +57,5 @@ variable {Tag : Type} {m n k d : ℕ} {F : FlagSignature m k} {b : Space n}
   {ready : PreparedRawReady LaterWords Y} {v : Space (n + k) → ℝ}
   (read : (PreparedState.initial (A := B) ready).Reading v)
   (L : OrdinaryPacketLimit (read.next.fields read.slot))
-
-/-- The selected formula keeps its ordinary limit at points whose free
-inputs are those of the selected reference. Source: `04-calculus.tex:197–205,561–586`;
-`05-elimination.tex:60–67,737–748`. -/
-theorem tendsto_frozen (x : ℕ → Space (n + k)) (clock : ℕ → ℕ) (grows : StrictMono clock)
-    (ordinary : Tendsto (fun a => packetOrdinaryInput (x a)) atTop (𝓝 b))
-    (free : ∀ a, packetFreeInput (x a) = packetFreeInput (B.point (clock a))) :
-    Tendsto (fun a => v (x a)) atTop (𝓝 (L.value b)) := by
-  exact Hilbert16.CleanRoom.OrdinaryPacketLimit.tendsto_of_frozen L
-    read.restriction read.value_on_result x clock grows ordinary free
-
-/-- The signed coefficient identifies the limiting real value at the
-base of the prepared field. Source: `04-calculus.tex:197–205,561–586`. -/
-theorem limit_value_of_coefficient {g : Space n → ℝ} (an : AnalyticAt ℝ g b)
-    (coeff : ((read.next.fields read.slot).core.tree.array true).coeff 0 = realCoefficientGerm g an) :
-    L.value b = g b := by
-  have same := (L.zero_coefficient true).symm.trans coeff
-  have germ : ((fun t => (L.value t : ℂ)) : Germ (𝓝 b) ℂ) = (fun t => (g t : ℂ)) :=
-    congrArg Subtype.val same
-  exact Complex.ofReal_injective (Germ.coe_eq.mp germ).self_of_nhds
-
-#print axioms tendsto_frozen
-#print axioms limit_value_of_coefficient
 
 end Hilbert16.CleanRoom.PacketFormula.PreparedState.Reading

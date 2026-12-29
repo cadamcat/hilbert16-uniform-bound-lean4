@@ -82,40 +82,4 @@ def directionEquiv {n : ℕ} (v : Coordinates (n + 1)) (p : Fin (n + 1)) (hp : v
   ext i
   refine Fin.cases ?_ (fun j => ?_) i <;> simp [directionEquiv_apply, hp]
 
-/-- A limiting direction of norm one supplies a positive divergent first
-coordinate and a complementary residual negligible relative to it. -/
-theorem direction_split {n : ℕ} (x : ℕ → Coordinates (n + 1))
-    (v : Coordinates (n + 1)) (p : Fin (n + 1)) (hp : v p ≠ 0)
-    (hnorm : Tendsto (fun q => ‖x q‖) atTop atTop)
-    (hv : Tendsto (fun q => ‖x q‖⁻¹ • x q) atTop (𝓝 v)) :
-    Tendsto (fun q => directionEquiv v p hp (x q) 0) atTop atTop ∧
-    Tendsto (fun q => (directionEquiv v p hp (x q) 0)⁻¹ •
-      Fin.tail (directionEquiv v p hp (x q))) atTop (𝓝 (0 : Coordinates n)) := by
-  let e := directionEquiv v p hp
-  have he : Tendsto (fun q => ‖x q‖⁻¹ • e (x q)) atTop (𝓝 (Fin.cons 1 0)) := by
-    simpa only [Function.comp_def, map_smul, e, directionEquiv_self] using
-      (e.continuous.tendsto v).comp hv
-  have hfirst : Tendsto (fun q => ‖x q‖⁻¹ * e (x q) 0) atTop (𝓝 1) := by
-    simpa only [Pi.smul_apply, smul_eq_mul, Fin.cons_zero] using
-      (tendsto_pi_nhds.mp he) 0
-  constructor
-  · apply (hnorm.atTop_mul_pos (by norm_num : (0 : ℝ) < 1) hfirst).congr'
-    filter_upwards [hnorm.eventually_gt_atTop 0] with q hq
-    rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hq), one_mul]
-  · apply tendsto_pi_nhds.mpr
-    intro i
-    have hi : Tendsto (fun q => ‖x q‖⁻¹ * e (x q) i.succ) atTop (𝓝 0) := by
-      simpa only [Pi.smul_apply, smul_eq_mul, Fin.cons_succ, Pi.zero_apply] using
-        (tendsto_pi_nhds.mp he) i.succ
-    have hquot : Tendsto (fun q => (‖x q‖⁻¹ * e (x q) i.succ) /
-        (‖x q‖⁻¹ * e (x q) 0)) atTop (𝓝 0) := by
-      convert hi.div hfirst one_ne_zero using 1 <;> simp
-    apply hquot.congr'
-    filter_upwards [hnorm.eventually_gt_atTop 0] with q hq
-    change (‖x q‖⁻¹ * e (x q) i.succ) / (‖x q‖⁻¹ * e (x q) 0) =
-      (e (x q) 0)⁻¹ * e (x q) i.succ
-    rw [mul_div_mul_left _ _ (inv_ne_zero (ne_of_gt hq))]
-    rw [div_eq_mul_inv, mul_comm]
-
-
 end Hilbert16.PackageProofs.LinearReduction

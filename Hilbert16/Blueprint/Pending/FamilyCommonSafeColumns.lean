@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Bounds
 import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Collar
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Pending.WindowPeriodCounting
-import Hilbert16.SafeColumns.Columns
 /-! # Common safe columns of finitely many pole sweeps on a controlled family -/
 
 noncomputable section

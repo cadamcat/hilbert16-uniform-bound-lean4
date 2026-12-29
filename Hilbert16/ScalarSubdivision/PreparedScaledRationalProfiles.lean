@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledRationalClock
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalIdentity
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
 /-! # Bounded ordinary data and pure-time profiles of normalized scalar fields -/
 
 noncomputable section
@@ -139,12 +118,5 @@ theorem preparedScaledOrdinaryState_isCompact {C : Set (Space (a + 1))}
   rw [Metric.mem_closedBall, dist_zero_right]
   apply hL
   exact ⟨(P.coordinate x).1, by simpa only [clockBasePoint_eq] using hx.2⟩
-
-#print axioms statePureArgumentMap_scaledInput
-#print axioms preparedScaledSplit_scalar_identity
-#print axioms scaledPreparedMonomials_definable
-#print axioms preparedScaledOrdinary_definable
-#print axioms preparedScaledProfiles_coefficient_definable
-#print axioms preparedScaledOrdinaryState_isCompact
 
 end Hilbert16.ScalarSubdivision

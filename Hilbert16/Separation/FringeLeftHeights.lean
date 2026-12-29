@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.LeftHeights
 /-!
 A common polylogarithmic rate bound and a positive preceding gap speed
@@ -144,7 +136,3 @@ theorem exists_bounded_fringe_left_height_fraction (Q : CoupledQuantitativeContr
     _ ≤ ρ * B.x i a := mul_le_mul_of_nonneg_left hbarrier hρ.le
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.inv_rate_le_bounded_slope_fraction
-#print axioms Hilbert16.Separation.rate_le_common_polylog
-#print axioms Hilbert16.Separation.exists_bounded_fringe_left_height_fraction

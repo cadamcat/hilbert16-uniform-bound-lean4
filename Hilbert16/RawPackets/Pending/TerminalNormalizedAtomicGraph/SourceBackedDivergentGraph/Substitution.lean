@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.AssemblyDefs
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Substitution of finitely requested independent terminal jets -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.SourceBackedGraph
 open Set Hilbert16.Blueprint Hilbert16.TerminalRecords
@@ -80,13 +72,5 @@ theorem substitute_correct (embed : Fin B ↪ Fin D)
 
 /-- Forget the old empty final block when substituting the generated syntax. -/
 def oldSlots (D : ℕ) : Fin (D+0) ↪ Fin D := (finCongr (Nat.add_zero D)).toEmbedding
-
-theorem oldSlots_append {D k : ℕ} (x : Space D) (y : Space k) :
-    (fun i => Fin.append x y (((oldSlots D).trans (Fin.castAddEmb k)) i)) =
-      Fin.append x (0 : Space 0) := by
-  ext i
-  refine Fin.addCases (fun j => ?_) (fun j => Fin.elim0 j) i
-  simp only [Function.Embedding.trans_apply, Fin.castAddEmb_apply, Fin.append_left]
-  rfl
 
 end Hilbert16.RawPackets.SourceBackedGraph

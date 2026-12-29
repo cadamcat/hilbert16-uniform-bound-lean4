@@ -1,9 +1,11 @@
 import Mathlib.Topology.Compactness.Compact
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Differentiation
+import Hilbert16.IndependentDerivatives.Data
+import Hilbert16.IndependentDerivatives.RetainedTailHeld
+import Hilbert16.IndependentDerivatives.CapturedDerivativeWords
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedOwningWordBounds
 /-! # Nearby closed comparison fibers in an open tube -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,7 +64,5 @@ theorem eventually_moving_broad_fiber_in_tube {X : Type} [TopologicalSpace X]
   have read := (product (show (u, e) ∈ V ×ˢ E from ⟨hu, hitE eSmall⟩)).2
   change (source u, center u + radius u • e) ∈ D at read
   rwa [exactPoint] at read
-
-#print axioms eventually_moving_broad_fiber_in_tube
 
 end Hilbert16.CleanRoom

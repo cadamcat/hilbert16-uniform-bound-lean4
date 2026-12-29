@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 # Vertical slices of the terminal coupled domain
 

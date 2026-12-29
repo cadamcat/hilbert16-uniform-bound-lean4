@@ -1,11 +1,9 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.AdditiveA.LateralPaths
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
+import Hilbert16.AdditiveA.LateralPaths
 /-! # The exponential kernel along one admissible leg -/
 
 noncomputable section

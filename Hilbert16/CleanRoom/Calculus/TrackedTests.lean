@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
+import Hilbert16.CleanRoom.Calculus.ChartFrameServed
+import Hilbert16.CleanRoom.Calculus.RoomRays
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.RayAgreement
 /-! # Tests which stay on their paths under later requests
 
 A family of tests over explicit free paths, whose ordinary functions lie in a compact part of the neighbourhood of a
@@ -30,7 +12,6 @@ objects. The join angles of the served family are the ceilings of the request, i
 its determinations are the marks of the chart.
 Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:78–112,191–205`; `04-calculus.tex:34–77,223–241,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -123,8 +104,6 @@ theorem of_later (T : Tracked V near A O box) {B : ControlledPacketTests F b W �
     Tracked V near B O box :=
   { T.toTrackedRays.of_later path ordinary later with
     explicit := fun i => (path i).symm ▸ (T.explicit i).mono (later i) }
-
-theorem tuned (T : Tracked V near A O box) (i : ι) : Blueprint.TunedFreeRules (A.test i).path := (T.explicit i).tuned
 
 /-- The paths of tracked tests follow the explicit rules down to the cut. -/
 theorem rulesTo (T : Tracked V near A O box) (i : ι) :
@@ -306,10 +285,5 @@ theorem serve (S : RoomService V near) (anchors : PacketRegimeWitness C₀) (T :
   · rw [lift, Y.lifts (point a), path]
 
 end Tracked
-
-#print axioms RoomRays.exists_trackedRays
-#print axioms RoomRays.exists_tracked
-#print axioms Tracked.of_later
-#print axioms Tracked.serve
 
 end Hilbert16.CleanRoom.JointGrowth

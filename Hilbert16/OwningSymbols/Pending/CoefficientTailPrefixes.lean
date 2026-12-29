@@ -1,29 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
+import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
 /-! # The common prefixes of coefficient-tail preparations
 
 Source: 04-calculus.tex:245–268,280–304,356–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -87,8 +69,5 @@ theorem productTailCoreOf_preservesZeroRequestPrefix (T₁ : PacketTailCore C D 
   exact productLeafDemand_underPrefix (normalTailCoreOf T₁) (normalTailCoreOf T₂)
     (normalTailCoreOf_spec T₁).2.1 (normalTailCoreOf_spec T₂).2.1 first second parent
     leftZero rightZero root hR input
-
-#print axioms coefTailSum_preservesRequestPrefix
-#print axioms productTailCoreOf_preservesZeroRequestPrefix
 
 end Hilbert16.OwningSymbols

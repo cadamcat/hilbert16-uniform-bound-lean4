@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.GraphRayRates
 import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,30 +59,5 @@ theorem PreparedReferenceData.explicitAtCut {A : ControlledPacketTests F b R ι}
   change (P.reference.test i).geometry.commonStart = (P.reference.test i).workingAnchor - (R.backstep + reserve) at cut
   rw [← cut, P.cut]
   exact P.explicit i
-
-/-- A family prepared on the longer interval pays the reserve of its own
-restriction to the reading request. -/
-def preparedReference_of_restriction {reserve : ℝ} (nonnegative : 0 ≤ reserve)
-    {Q : PacketRequest m n k b} (long : Q = R.withBackstep (R.backstep + reserve) (le_add_of_nonneg_right nonnegative))
-    (B : ControlledPacketTests F b Q ι) (fit : R.Refines Q) (order : R.taylorOrder = Q.taylorOrder)
-    (explicit : ∀ i, ExplicitRulesTo (B.test i).path ((B.test i).workingAnchor - Q.backstep)) :
-    PreparedReferenceData (B.weaken fit order) reserve nonnegative := by
-  subst Q
-  refine {
-    reference := B
-    workingAnchor := fun _ => rfl
-    freeLog := fun _ => rfl
-    anchor := fun _ => rfl
-    marks := fun _ => rfl
-    backgrounds := fun _ _ _ => rfl
-    usable := fun i _ _ _ h => ⟨(B.test i).weaken_domain_subset fit h.1, h.2⟩
-    explicit := fun i => by
-      change ExplicitRulesTo (B.test i).path ((B.test i).workingAnchor - R.backstep - reserve)
-      rw [sub_sub]
-      exact explicit i }
-
-#print axioms PreparedBeforeData.toPreparedReferenceData
-#print axioms PreparedReferenceData.rateAgreement
-#print axioms preparedReference_of_restriction
 
 end Hilbert16.CleanRoom

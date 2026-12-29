@@ -1,38 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartClock
-import Hilbert16.ChartRoomContinuation.ChartExceptional
-import Hilbert16.ChartRoomContinuation.ChartLogarithmAxis
-import Hilbert16.ChartRoomContinuation.ChartVerticalNode
-import Hilbert16.ChartRoomContinuation.FreeAdjacentVertical
-import Hilbert16.ChartRoomContinuation.InterpolatedRealBounds
-import Hilbert16.ChartRoomContinuation.InterpolatedVerticalGaps
-import Hilbert16.ChartRoomContinuation.InterpolatedVerticalNodes
-import Hilbert16.ChartRoomContinuation.MixedEstimateAssembly
-import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
 import Hilbert16.FlagPaths.CxDerived
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.Uniform
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
+import Hilbert16.ChartRoomContinuation.InterpolatedVerticalGaps
+import Hilbert16.ChartRoomContinuation.ChartExceptional
+import Hilbert16.ChartRoomContinuation.MixedEstimateAssembly
 /-! # Real and angular bounds on selected paths with free runs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -339,9 +312,5 @@ theorem interpolatedPathEstimates : InterpolatedPathEstimates := by
   intro m n k F b C E R ι B i I saturation N S₀
   obtain ⟨A, saturated⟩ := saturation
   exact interpolatedPathEstimates_of_saturated E B i I saturated N S₀
-
-#print axioms interpolatedPath_mixed_bounds_of_interleaved
-#print axioms interpolatedPathEstimates_of_saturated
-#print axioms interpolatedPathEstimates
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

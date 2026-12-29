@@ -1,20 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Values
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsNhds
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsOpen
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateTransitionListsBudget
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateTreeFacts
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsNhds
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsOpen
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateValueFacts
-import Hilbert16.Retest.FormalArray
 /-!
 # The ordinary coordinate leaf core
 

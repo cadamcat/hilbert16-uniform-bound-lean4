@@ -1,29 +1,11 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Pow
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.InwardIntegral
 import Hilbert16.AdditivePrimitives.JetLeibniz
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowProfileEuler
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordForcing
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordPolynomials
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialArguments
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfiles
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowPartial
+import Hilbert16.AdditivePrimitives.ParametricJets
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialWordPartial
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
 /-!
 # Outer-normalized radial primitives
 

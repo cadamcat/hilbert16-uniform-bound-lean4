@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 /-! # Open physical subdivisions into overlapping slope regimes -/
 
 noncomputable section
@@ -78,8 +71,5 @@ theorem exists_slopeRegimeSubdivision (P : ScalarIdentityPiece A)
     · exact ⟨rfl, rfl, Or.inl (fun x hx => hx.2)⟩
     · exact ⟨rfl, rfl, Or.inr (Or.inl (fun x hx => hx.2))⟩
     · exact ⟨rfl, rfl, Or.inr (Or.inr (fun x hx => ⟨hx.2.2, hx.1.2⟩))⟩
-
-#print axioms scalarLessPiece
-#print axioms exists_slopeRegimeSubdivision
 
 end Hilbert16.ScalarSubdivision

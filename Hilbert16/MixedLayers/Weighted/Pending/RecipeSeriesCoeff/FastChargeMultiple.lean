@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastAdmissibilityDefs
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.FastTerminalIndexVanish
 import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.Basic
+import Hilbert16.MixedLayers.Pending.FastTerminalIndexVanish
 /-!
 # Endpoint charges are multiples of the damping step
 -/

@@ -1,12 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomTaylor
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
 /-! # Lower ordinary Taylor profiles on the retained bounded-height rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -85,7 +81,5 @@ def ordinaryTaylorProfile_lower (H : OrdinaryTaylorControlData ordinary rooms fo
         refine (add_le_add original tail).trans_eq ?_
         simp only [factor, fullRoomTaylorFactor, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
         ring
-
-#print axioms ordinaryTaylorProfile_lower
 
 end Hilbert16.CleanRoom.JointGrowth

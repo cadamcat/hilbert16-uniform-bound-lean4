@@ -368,14 +368,6 @@ private lemma jetFun_zero_eq (δ a : ℝ) :
   funext v
   simp [jetFun, herm_zero]
 
-private lemma deriv_iterate_comm (r : ℕ) :
-    ∀ (F : ℝ → ℝ), deriv (deriv^[r] F) = deriv^[r] (deriv F) := by
-  induction r with
-  | zero => intro F; rfl
-  | succ r ih =>
-      intro F
-      exact ih (deriv F)
-
 private lemma deriv_iter_const_mul (c : ℝ) (n : ℕ) :
     ∀ {G : ℝ → ℝ}, (∀ (m : ℕ) (v : ℝ), DifferentiableAt ℝ (deriv^[m] G) v) →
       deriv^[n] (fun x => c * G x) = fun x => c * deriv^[n] G x := by
@@ -518,7 +510,6 @@ private lemma gauss_poly_bound (N k : ℕ) (hk : k ≤ 2 * N) (s : ℝ) :
           have h10 : (0:ℝ) ≤ 2 ^ (2 * N) := h8
           have : (0:ℝ) ≤ (Nat.factorial (2 * N) : ℝ) - (N.factorial : ℝ) := by linarith
           nlinarith [Nat.factorial_pos (2 * N)]
-
 
 private def hermEnvelope (N : ℕ) : ℝ :=
   2 ^ N * (N.factorial : ℝ) * gaussConst (N + 1)

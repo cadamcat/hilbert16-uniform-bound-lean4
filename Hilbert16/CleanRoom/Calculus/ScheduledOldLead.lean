@@ -1,25 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedOldMemberFrames
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RequestSweepOrder
 import Hilbert16.CleanRoom.Calculus.ScheduledFrameLead
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The common physical lead for primary and sweep columns
 
 After the order of the old list is bounded, both trial services can
@@ -27,7 +10,6 @@ use one physical lead before the old model is selected. Their strips
 stay in the common old neighborhood.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:34–77,795–869,943–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -72,7 +54,5 @@ theorem preparedOldMemberFrameSettings_at_bounded_orders
   simpa only [inter_self, max_self, min_self, key] using
     preparedOldMemberFrameSettings_at_orders law template cleanupOrder short (key cleanupOrder) (key 0)
       (same _) (same _) opened opened germ germ pos (serve cleanupOrder le_rfl) (serve 0 (Nat.zero_le _))
-
-#print axioms preparedOldMemberFrameSettings_at_bounded_orders
 
 end Hilbert16.CleanRoom.Series

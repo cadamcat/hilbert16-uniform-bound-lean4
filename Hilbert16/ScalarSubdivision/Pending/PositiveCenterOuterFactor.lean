@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.FullCriticalPreparations
 import Hilbert16.ScalarSubdivision.OuterMonomialMargins
@@ -26,7 +24,5 @@ theorem exists_positive_center_outer_factor
   obtain ⟨H, hH, hfactor⟩ := exists_outer_threshold F.constant_ge_one hα
   refine ⟨H, hH, ?_⟩
   nlinarith [hfactor]
-
-#print axioms exists_positive_center_outer_factor
 
 end Hilbert16.ScalarSubdivision

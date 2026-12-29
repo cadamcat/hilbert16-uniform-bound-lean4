@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodRatio
-import Hilbert16.Separation.BelowGoodTail
 import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.CutoffLog
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 # Source costs for the inner-proxy inputs
 
@@ -283,45 +264,6 @@ theorem exists_inward_cutoff_log_threshold_inputs (G : CoupledFamily A E p ell)
         geometry.constant_positive A.commonBound_positive (A.geometry_bound i) geometry.sidePower_upper
       exact (sub_le_sub_right hnormalized _).trans hown
 
-/-- An active source retains its original band's inward side restriction,
-including when that band is strictly inside the outer coupling. -/
-theorem activeSource_below_own_side_inputs (I : InnerProxyInputs G)
-    {i : ι} {sign : Bool} {q : Fin (G.packet i sign).sourceCount} {z : ℂ}
-    (hz : z ∈ coupledDomain (A.test i).geometry sign p)
-    (hnonzero : ((G.packet i sign).source q).value z ≠ 0) :
-    signedHeight sign z <
-      ((A.test i).geometry.room sign ((G.packet i sign).sourceBand q)).side z.re := by
-  have hband := (G.packet i sign).source_in_band q hnonzero
-  by_cases hj : (G.packet i sign).sourceBand q < p
-  · have hstop := I.source_owned i sign q z hj hz hnonzero
-    have hside := ((A.test i).geometry.room sign ((G.packet i sign).sourceBand q)).side_positive
-      z.re hband.1
-    have horder := (((A.test i).geometry.room sign ((G.packet i sign).sourceBand q)).ordered
-      z.re hband.1).2.1
-    linarith
-  · have heq : (G.packet i sign).sourceBand q = p :=
-      le_antisymm ((G.packet i sign).sourceBand_le q) (le_of_not_gt hj)
-    rw [heq]
-    exact coupledDomain_below_outer_side (A.test i).geometry hz
-
-/-- The full inward buffer holds at every active source, without requiring
-that the source lie on the named fringe. -/
-theorem activeSource_inward_buffer_inputs (I : InnerProxyInputs G)
-    {i : ι} {sign : Bool} {q : Fin (G.packet i sign).sourceCount} {z : ℂ}
-    (hz : z ∈ coupledDomain (A.test i).geometry sign p)
-    (hnonzero : ((G.packet i sign).source q).value z ≠ 0) :
-    (A.test i).geometry.sideWeight *
-        (∑ l ∈ Finset.univ.filter (((G.packet i sign).sourceBand q) < ·),
-          (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).scale l z).re) +
-      (A.test i).path.scale ((G.packet i sign).sourceBand q) z.re /
-        ((A.test i).geometry.constant * Real.rpow
-          ((A.test i).path.referenceLog ((G.packet i sign).sourceBand q) z.re)
-          ((A.test i).geometry.sidePower + 1)) ≤
-      (((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).scale
-        ((G.packet i sign).sourceBand q) z).re :=
-  (A.test i).geometry.inward_buffer sign _ z ((G.packet i sign).source_in_band q hnonzero)
-    (activeSource_below_own_side_inputs I hz hnonzero).le
-
 /-- A logarithmic upper bound pays for the retained cosine with a loss
 linear in the leading reference logarithm and a common fixed power. -/
 theorem retained_cosine_ge_exp_leading_inputs (I : InnerProxyInputs G)
@@ -489,15 +431,3 @@ theorem band_background_defect_eq_sources_inputs (G : CoupledFamily A E p ell)
   exact (backgroundPathSources_inputs G I i sign j r).exact_sum z ⟨⟨hz, hwin⟩, trivial⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_joinCost_reference_threshold_inputs
-#print axioms Hilbert16.Separation.dependent_log_ge_owning_buffer_inputs
-#print axioms Hilbert16.Separation.exists_common_epsilon_lower_inputs
-#print axioms Hilbert16.Separation.exists_belowGood_tail_threshold_inputs
-#print axioms Hilbert16.Separation.exists_inward_cutoff_log_threshold_inputs
-#print axioms Hilbert16.Separation.activeSource_below_own_side_inputs
-#print axioms Hilbert16.Separation.activeSource_inward_buffer_inputs
-#print axioms Hilbert16.Separation.retained_cosine_ge_exp_leading_inputs
-#print axioms Hilbert16.Separation.exists_secondary_cosine_threshold_inputs
-#print axioms Hilbert16.Separation.exists_inward_cutoff_cost_threshold_inputs
-#print axioms Hilbert16.Separation.band_background_defect_eq_sources_inputs

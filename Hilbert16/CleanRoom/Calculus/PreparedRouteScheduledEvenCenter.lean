@@ -1,51 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.CleanRoom.ReverseTaylor
 import Hilbert16.CleanRoom.BoundedSums
 import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalFromReading
-import Hilbert16.CleanRoom.Calculus.PreparedRoutePhysicalJetLimits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.LogRemainder
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The even sum on the scheduled derivative section -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -143,10 +104,6 @@ theorem graphRecipe (graph : H.endpoint.GraphRecipe) : C.center.history.endpoint
   C.center.graphRecipe (H.graphRecipe_absorb _ (center_sum_wellFormed i (Fin.last n) p l (p-1))
     C.sum C.positive graph)
 
-theorem initial : C.center.history.initial = H.initial := rfl
-
-theorem index : C.center.history.index = H.index ∘ C.clock := rfl
-
 theorem projected (a : ℕ) :
     C.center.step.regime.point a = eraseGraphState (B.point (C.clock a)) :=
   (C.center.projected a).trans (congrArg (eraseGraphState (n := n) (k := k) (q := 1)) (C.sum.storedMap.exact_hit _))
@@ -199,13 +156,6 @@ theorem nonnegative_tends_zero (multiple : ∀ e, 1 ≤ e → e ≤ p → e ∣ 
     have total := tendsto_finsetSum (Finset.range (p - 1)) term
     rw [Finset.sum_const_zero] at total
     exact total.congr fun a => (equality a).symm
-
-#print axioms scheduled_center_sum_bound
-#print axioms ScheduledPreparedRouteLaws.even_center
-#print axioms graphRecipe
-#print axioms projected
-#print axioms read_sum
-#print axioms nonnegative_tends_zero
 
 end ScheduledEvenCenter
 end Hilbert16.CleanRoom.Route

@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
 import Hilbert16.Blueprint.FlagCalculus.AngularControlTransport
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSameGeometry
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSameGeometry
-import Hilbert16.Blueprint.Systems
 namespace Hilbert16.Blueprint
 
 lemma geometry_room_eq {m k : ℕ} {F : FlagSignature m k}
@@ -910,11 +897,6 @@ noncomputable def transportUniformPacketBounds {Tag : Type} {m n k : ℕ} {F : F
   source_prefactor := fun i sign j a ha word hw dir q => B.source_prefactor i sign j a ha word hw dir q
   source_cost_lower := fun i sign j a ha word hw dir q => B.source_cost_lower i sign j a ha word hw dir q
 
-
-
-
-
-
 /-- The comparison holds on the tested interval of the new request.
 Source: 02-flags.tex:305–322,470–493 and 04-calculus.tex:46–57.
 The comparison holds on the tested interval of the new request.
@@ -1171,59 +1153,5 @@ noncomputable def transportDifferentiatedPacketBounds
     have hcost : (A.test i).path.joinCost j z.re = (tests i).path.joinCost j z.re := by rw [hp i]
     rw [hcost] at hdj
     exact hdj
-
-/-- Copy the controlled family onto the supplied tests. Path, ordinary,
-geometry are exact; the request changes only the backstep, and the supplied
-window starts no earlier than the original one. Transport evaluations fieldwise along the
-input/domain equalities. Copy UniformPacketBounds and then differentiated
-fields, converting PacketSource/PacketSourceIndex records fieldwise when
-their phantom request/test indices change. Preserve all scalar reserves.
-This is a transport of GIVEN bounds, not a new bound or path constructor.
-Source: 03-separation.tex:91–112,1335–1374 and 04-calculus.tex:34–42.
-The comparison is supplied on the tests with their enlarged backward interval.
-Source: 02-flags.tex:288–322,470–487 and 03-separation.tex:91–112.
-See 03-separation.tex:91–112,1380–1392 and 04-calculus.tex:46–53,66–77. -/
-theorem backstep_family_bounds
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι)
-    (E : ∀ i, PacketEvaluation C (A.test i))
-    (B : DifferentiatedPacketBounds A E)
-    (backstep : ℝ) (hle : R.backstep ≤ backstep)
-    (tests : ι → PacketTest F n b (R.withBackstep backstep hle))
-    (path : ∀ i, (tests i).path = (A.test i).path)
-    (ordinary : ∀ i, (tests i).ordinary = (A.test i).ordinary)
-    (geometry : ∀ i, HEq (tests i).geometry (A.test i).geometry)
-    (anchor : ∀ i, (tests i).workingAnchor = (A.test i).workingAnchor)
-    (caps : FamilyCapControl tests)
-    (start : ∀ i, (A.test i).workingAnchor - R.backstep ≤ (tests i).workingAnchor - backstep) :
-    ∃ (A' : ControlledPacketTests F b (R.withBackstep backstep hle) ι)
-      (E' : ∀ i, PacketEvaluation C (A'.test i))
-      (B' : DifferentiatedPacketBounds A' E'),
-      A'.test = tests ∧
-      (∀ i sign α, (E' i).domain sign α = (E i).domain sign α ∧
-        ((E' i).raw sign α).jet = ((E i).raw sign α).jet ∧
-        ((E' i).raw sign α).lift = ((E i).raw sign α).lift) ∧
-      (∀ i, (E' i).lift = (E i).lift) ∧
-      B'.constant = B.constant ∧ B'.threshold = B.threshold ∧
-      B'.sourceCount = B.sourceCount ∧ B'.sourcePrecision = B.sourcePrecision ∧
-      B'.joinPrecision = B.joinPrecision ∧ B'.fringePrecision = B.fringePrecision ∧
-      B'.joinWeight = B.joinWeight := by
-  have _ := anchor
-  let A' := transportControlledPacketTests A tests path ordinary geometry caps
-  let E' : ∀ i, PacketEvaluation C (A'.test i) :=
-    fun i => transportPacketEvaluation (path i) (ordinary i) (geometry i) (E i)
-  let B' : DifferentiatedPacketBounds A' E' :=
-    transportDifferentiatedPacketBounds path ordinary geometry caps start B
-  refine ⟨A', E', B', rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i sign α; exact ⟨rfl, rfl, rfl⟩
-  · intro i; rfl
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-  · rfl
 
 end Hilbert16.Blueprint

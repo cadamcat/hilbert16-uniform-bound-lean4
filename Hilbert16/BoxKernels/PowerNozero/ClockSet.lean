@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.Bounds
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Power-clock passage argument sets of a nozero box
 

@@ -1,37 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCoordinates
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonPull
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTerminalEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonPull
 /-! # The physical reference at the corresponding retested equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,12 +72,5 @@ theorem parameter_reference (a : ℕ) :
   exact same.trans (calibrated_value I a).symm
 
 end Terminal.Promotion
-
-#print axioms Terminal.Promotion.corresponding
-#print axioms Terminal.Promotion.common
-#print axioms Terminal.Promotion.same_parameter
-#print axioms Terminal.Promotion.reference
-#print axioms Terminal.Promotion.physical_reference
-#print axioms Terminal.Promotion.parameter_reference
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

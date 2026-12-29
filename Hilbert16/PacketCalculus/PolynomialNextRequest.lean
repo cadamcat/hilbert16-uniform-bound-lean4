@@ -1,35 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LaterWordJoinRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Pending.PreparedNextHeld
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolyMapShape
 import Hilbert16.PacketCalculus.PolynomialPreparationKeepsHeld
-import Hilbert16.PacketCalculus.PreparedEvaluation
+import Hilbert16.OwningSymbols.Pending.PreparedNextHeld
 /-! # Prepared requests of polynomial continuations
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PacketCalculus
@@ -140,20 +116,5 @@ theorem polyNextRequest_held {A : PacketTuple C s}
     HeldDemandsKept Q (polyNextRequest A evalMap p D Q L) :=
   polyNextRequest_heldPreparation reads prepared held.words
     (polyOrdinaryEvaluationMap_keepsHeld (polySourceTuple A evalMap) p ⟨zeros.1, zeros.2⟩ held)
-
-/-- The prepared request at a constant polynomial's actual continuation
-keeps the paid words, items, and entering prefixes. -/
-theorem constantPolyNextRequest_held {A : PacketTuple C 0}
-    {evalMap : ∀ i, LooseEvaluationMap C (A.core i)} {r : ℝ} {D : PacketData C}
-    {Q R L : PacketRequest m n k b}
-    (prepared : ((polyOrdinaryEvaluationMap (polySourceTuple A evalMap) (.constant r)).prepare
-      (polyDemand A evalMap (.constant r) D R)).Refines Q)
-    (held : HeldDemandsKept ((polyDemand A evalMap (.constant r) D R).overlay Q) L) :
-    HeldDemandsKept Q (polyNextRequest A evalMap (.constant r) D Q L) :=
-  polyNextRequest_heldPreparation (fun i => Fin.elim0 i) prepared held.words
-    (constantPolynomial_heldPreparation (polySourceTuple A evalMap) r held)
-
-#print axioms polyNextRequest_held
-#print axioms constantPolyNextRequest_held
 
 end Hilbert16.PacketCalculus

@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.BaseLayer.BaseRoom
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
 import Hilbert16.BoxKernels.PowerNozero.MainPath
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
 import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
+import Hilbert16.BoxKernels.ZeroNozero.LogPath
 /-!
 # Zero-exponent one-rate passages along actual box paths
 
@@ -199,7 +193,5 @@ theorem box_zmain_transfer {P : ScalarIdentityPiece A} {ε : ℝ} (N : TerminalB
   have h1 := hu (right_mem_Icc.mpr zero_le_one)
   rw [hW1] at h1
   exact h1.symm
-
-#print axioms box_zmain_transfer
 
 end Hilbert16.BoxKernels

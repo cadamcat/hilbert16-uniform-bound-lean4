@@ -1,35 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.RootRequest
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # The requests of a derivative read only the items of the request
 
 The requests which the derivative of a scalar forms from a request, the request of its tail, the requests of its symbols, the
@@ -38,7 +9,6 @@ same items, and agree before the ceiling for requests which agree before the cei
 transitions and the room of the request, and its words and orders only for their own words and orders.
 Source: `03-separation.tex:91–112,1107–1116`; `04-calculus.tex:34–77,95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -195,16 +165,6 @@ theorem sameItems_iff_agreeOnItems {R R' : PacketRequest m n k b} : R.SameItems 
   ⟨fun h => ⟨h.labels, h.retainedJoins, h.domainUses, h.transitions, h.normalizations, h.ordinary, h.ordinaryDomainRequirements⟩,
     fun h => ⟨h.labels, h.retainedJoins, h.domainUses, h.transitions, h.normalizations, h.ordinary, h.ordinaryDomainRequirements⟩⟩
 
-/-- A tail whose demand reads only items reads only the items of its request. -/
-theorem tailItemsRead_of_readsItems {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m} {π : Space p.val}
-    {g : Bool → LiftedFunction Tag (n + k)} {T : PacketTailCore C D p π g} (h : T.ReadsItems) : TailItemsRead T :=
-  fun R R' hR hR' e => sameItems_iff_agreeOnItems.mpr (h R R' hR hR' (sameItems_iff_agreeOnItems.mp e))
-
-/-- A tail whose demand reads only the data before the ceiling agrees before the ceiling. -/
-theorem tailCeilingRead_of_readsBeforeCeiling {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m} {π : Space p.val}
-    {g : Bool → LiftedFunction Tag (n + k)} {T : PacketTailCore C D p π g} (h : T.ReadsBeforeCeiling) : TailCeilingRead T :=
-  h
-
 theorem foldr_unionReq_sameItems {ι : Type*} (l : List ι) {f f' : ι → PacketRequest m n k b} (hf : ∀ i, (f i).SameItems (f' i))
     {X X' : PacketRequest m n k b} (hX : X.SameItems X') :
     (l.foldr (fun i acc => unionReq (f i) acc) X).SameItems (l.foldr (fun i acc => unionReq (f' i) acc) X') := by
@@ -309,18 +269,5 @@ theorem rootPrepare_sameBeforeCeiling {T : PacketTailCore C D ⟨0, hm⟩ 0 g} (
   unionReq_sameBeforeCeiling h (hT _ _ _ _ (guardedPart_sameBeforeCeiling h))
 
 end Root
-
-#print axioms unionReq_sameBeforeCeiling
-#print axioms leafRoomRequestSelected_sameBeforeCeiling
-#print axioms derivTailRequest_sameBeforeCeiling
-#print axioms derivSymbolRequest_sameBeforeCeiling
-#print axioms derivativeTailCoreOf_itemsRead
-#print axioms derivativeTailCoreOf_ceilingRead
-#print axioms fringeTailCoreOf_itemsRead
-#print axioms fringeTailCoreOf_ceilingRead
-#print axioms rootPrepare_sameItems
-#print axioms rootPrepare_sameBeforeCeiling
-#print axioms tailItemsRead_of_readsItems
-#print axioms tailCeilingRead_of_readsBeforeCeiling
 
 end Hilbert16.CleanRoom.JointGrowth

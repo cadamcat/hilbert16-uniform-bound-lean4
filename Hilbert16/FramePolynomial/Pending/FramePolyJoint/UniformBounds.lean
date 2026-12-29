@@ -1,28 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CopiedBackground
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FrameCoverage
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CopiedBackground
 /-!
 # Uniform bounds of the actual polynomial frame
 
@@ -122,28 +100,6 @@ def frameJointUniformBounds (P : Prep) : UniformPacketBounds Tout Output := by
     source_prefactor := fun i sign j a ha word hw direction q =>
       (P.sources.source_prefactor i sign j a ha word hw direction q).trans P.constant_sources
     source_cost_lower := P.sources.source_cost_lower }
-
-/-- The constructed bounds retain the complete source family and quantitative data literally. -/
-theorem frameJointUniformBounds_data (P : Prep) :
-    (frameJointUniformBounds A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P).threshold =
-      P.threshold ∧
-    (frameJointUniformBounds A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P).constant =
-      P.constant ∧
-    (frameJointUniformBounds A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P).sources =
-      P.sources.sources ∧
-    (frameJointUniformBounds A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P).joinPrecision =
-      (B.bounds c₀).joinPrecision ∧
-    (frameJointUniformBounds A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P).fringePrecision =
-      (B.bounds c₀).fringePrecision :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
-
-/-- The source truncation of each raw transition survives uniform assembly. -/
-theorem frameJointUniformBounds_transition_canonical (P : Prep) (t : TransitionRequest m)
-    (ht : t ∈ (R.frameOverlay O).transitions) :
-    ((frameJointUniformBounds A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed P).transition
-      t ht).truncation =
-        sourcePrefixTruncation (framePolyCore A p).tree t.sign t.band t.prefixValues t.budget :=
-  P.transition_canonical t ht
 
 /-- The common weight is payable at every actual source precision of the assembled bounds. -/
 theorem frameJointUniformBounds_source_room (P : Prep)

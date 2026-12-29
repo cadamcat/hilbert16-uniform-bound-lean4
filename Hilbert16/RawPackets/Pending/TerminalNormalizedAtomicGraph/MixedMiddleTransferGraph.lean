@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallRegimes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleCallControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # The same middle source transfer as a regular scalar state -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -79,11 +56,6 @@ theorem mixedMiddleTransferGraph_branch_actual (swapped : Bool) (R : KernelJetRe
   apply congrArg (Fin.append ((mixedMiddleCallGraph C V swapped R hzero).branch x))
   funext j
   exact mixedMiddleCallValue_eval C V swapped R hzero hx hcut
-
-theorem mixedMiddleTransferCalls_sources (R : KernelJetRewriting K words)
-    (sources : ∀ j, PrimitiveLibraryChartCohortSources (mixedFirstTransferCalls R j).primitive.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (mixedMiddleTransferCalls C V R j).primitive.library :=
-  mixedMiddleCallCalls_sources C V R sources
 
 /-- Extending by the output state preserves the complete independent
 call tuples and their original regimes. Source: 10-terminal.tex:890–945;

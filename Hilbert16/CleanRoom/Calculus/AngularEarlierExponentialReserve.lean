@@ -1,28 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularBandReserve
 import Hilbert16.CleanRoom.Calculus.AngularExpBackgroundReserve
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.ExpBackgroundEval
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The source reserve on the selected exponential band
 
 The original root estimates provide the evaluated domains, safe columns
@@ -31,7 +10,6 @@ decomposition can use the prescribed reserve of the original sources.
 Source: 03-separation.tex:91–112,174–205; 04-calculus.tex:315–354,407–452.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -185,7 +163,5 @@ theorem expBackgroundRoot_reserveTransport
       ((A.test a).ownerRegion_onTail_subset (L a).room sign j .band hz.1.1.1).1 hz.1.1.2.2 hz.2⟩
 
 end
-
-#print axioms expBackgroundRoot_reserveTransport
 
 end Hilbert16.CleanRoom

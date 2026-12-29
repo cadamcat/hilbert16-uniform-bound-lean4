@@ -1,7 +1,5 @@
 import Mathlib.Data.Finset.Max
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.RootNarrowing
 /-!
 The overlapping angular bands fill the interval between the real ray and
@@ -127,8 +125,3 @@ theorem closure_subset_rootClipped_forward_cut (geometry : AngularGeometry P)
     hcut.trans_le hreal⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.mem_coupledDomain_of_nonneg_below_outer_side
-#print axioms Hilbert16.Separation.mem_rootClipped_coupledDomain_of_nonneg_below_outer_side
-#print axioms Hilbert16.Separation.mem_rootClipped_fullCoupledDomain_of_side_bounds
-#print axioms Hilbert16.Separation.closure_subset_rootClipped_forward_cut

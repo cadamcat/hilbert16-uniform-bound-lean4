@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.DampedMixed.Domain
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
 import Hilbert16.BoxKernels.DampedMixed.Pending.FlowDeriv
-import Hilbert16.BoxKernels.DampedMixed.Room
-import Hilbert16.Flows.ODEDependence
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
 /-!
 # The damped mixed transfer has nonzero derivative in its input state
 

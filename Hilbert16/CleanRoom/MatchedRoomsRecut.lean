@@ -1,38 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.PrimitiveRealization
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.RetestHistories
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
 import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
+import Hilbert16.CleanRoom.PrimitiveTable
+import Hilbert16.CleanRoom.RetestSelection
 import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-! # Matched rooms on a smaller room of the new packet
 
 A recut of the new packet which holds a tail of its regime is the restricted core of a product room
@@ -42,7 +14,6 @@ and an anchor family of a cut request, taken along a tail, is an anchor family o
 which restricts the packet (`Refinement.MatchedRooms.recut_of_restriction`).
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77,1107–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -71,11 +42,6 @@ def recutRoom {U : Set (Space N)} {W : Set (Space L)} (inside : Inside K U W) (x
       simp only [productSet, mem_ofPred_eq, Fin.append_left, Fin.append_right]
       exact ⟨inside.2.1, hv⟩
     simpa only [Fin.append_left, Fin.append_right] using ((K.real_domain_product _).mp (inside.2.2.2 mem)).2
-
-/-- The restricted core of the product room of a recut is the recut. -/
-theorem recutRoom_core {U : Set (Space N)} {W : Set (Space L)} (inside : Inside K U W) (x : Space (N + L))
-    (hx : x ∈ productSet U W) : (recutRoom inside x hx).core = recut K U W inside :=
-  rfl
 
 /-- The restricted datum keeps the uniform forward laws. -/
 theorem uniformDatumOn_restricted (room : ProductRoom K) {D : PacketData K} (h : UniformDatumOn D)
@@ -145,19 +111,6 @@ def RetestAnchorFamily.restrict (room : ProductRoom K) {D : PacketData K} {B : P
     show targets.point (q + N₀) = points.point (q + offset)
     rw [onB, tail, show q + N₀ + offset = q + offset + N₀ by omega]⟩
 
-/-- The histories of an anchor family restricted along a tail are histories of the old family. -/
-theorem RetestAnchorFamily.restrict_history (room : ProductRoom K) {D : PacketData K} {B : PacketRegimeWitness K}
-    (points : PacketRegimeWitness room.core) (N₀ : ℕ) (tail : ∀ q, points.point q = B.point (q + N₀))
-    (R : PacketRequest M N L b') (family : RetestAnchorFamily D B (room.cut R)) (q : ℕ) :
-    (RetestAnchorFamily.restrict room points N₀ tail R family).history q = family.history (q + N₀) :=
-  rfl
-
-/-- A step of the restricted datum's continuation tree is a step of the old one. -/
-theorem RetestHistoryStep.of_restricted (room : ProductRoom K) {D : PacketData K}
-    (points : PacketRegimeWitness room.core) {h after : D.availability.History}
-    (step : RetestHistoryStep (room.restrictedData D points) h after) : RetestHistoryStep D h after :=
-  step
-
 /-- A history selected by the restricted families is selected by the old families of the cut requests. -/
 theorem SelectedRetestHistory.of_restricted (room : ProductRoom K) {D : PacketData K} {B : PacketRegimeWitness K}
     (points : PacketRegimeWitness room.core) (N₀ : ℕ) (tail : ∀ q, points.point q = B.point (q + N₀))
@@ -214,15 +167,6 @@ theorem MatchedRooms.recut_of_restriction {B : PacketRegimeWitness K} (h : Match
     (Hilbert16.Blueprint.Elimination.PacketRequest.nonempty M N L b').some
   exact ⟨points, h.recut inside points N₀ tail⟩
 
-#print axioms RetestSelection.restrict
-#print axioms MatchedRooms.recut
-#print axioms MatchedRooms.recut_of_restriction
-
-#print axioms recutRoom_core
-#print axioms uniformDatumOn_restricted
-#print axioms RetestAnchorFamily.restrict
-#print axioms SelectedRetestHistory.of_restricted
-
 end Hilbert16.CleanRoom.Refinement
 
 namespace Hilbert16.CleanRoom.PrimitiveTable.Realized
@@ -248,13 +192,5 @@ theorem _root_.Hilbert16.CleanRoom.PrimitiveTable.CutFreeTails.restriction
   filter_upwards [tails A] with q hq
   show A.point q ∈ productSet U W
   exact ⟨inside _ (A.ordinary_range q), hq⟩
-
-/-- A realized occurrence restricts the chart packet on its two recorded domains. -/
-theorem cut_restriction :
-    PacketRestriction h.original (recut h.original h.cutOrdinary h.cutFree h.cutInside) :=
-  PrimitiveTable.CutFreeTails.restriction h.cutInside h.cut_tails
-
-#print axioms PrimitiveTable.CutFreeTails.restriction
-#print axioms cut_restriction
 
 end Hilbert16.CleanRoom.PrimitiveTable.Realized

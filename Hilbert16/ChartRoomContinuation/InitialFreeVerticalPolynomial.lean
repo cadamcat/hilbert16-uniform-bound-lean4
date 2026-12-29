@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialFreeVerticalPolynomialStep
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
+import Hilbert16.ChartRoomContinuation.InitialFreeVerticalPolynomialStep
 import Hilbert16.ChartRoomContinuation.InitialVerticalSliceCloseness
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Common polynomial vertical jet bounds for free logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -103,7 +98,5 @@ theorem initialFreeVertical_polynomial_exists {m k : ℕ} (F : FlagSignature m k
   refine ⟨C, floor, r, nonnegative, one, ?_⟩
   intro P D u M fraction column logs gaps low l
   exact bound P D u M fraction column logs gaps low l (by simp)
-
-#print axioms initialFreeVertical_polynomial_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

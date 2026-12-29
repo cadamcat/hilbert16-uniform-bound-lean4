@@ -1,35 +1,4 @@
-import Hilbert16.AdditiveA.InfiniteConstruction
 import Hilbert16.AdditiveA.InfiniteData
-import Hilbert16.AdditiveA.Pending.InfiniteFields
-import Hilbert16.AdditiveA.Pending.InfiniteSoft
-import Hilbert16.AdditivePrimitives.ImproperParametric
-import Hilbert16.AdditivePrimitives.ParametricContinuity
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.RadialBounds
-import Hilbert16.AdditivePrimitives.RadialCompact
-import Hilbert16.AdditivePrimitives.RadialComparison
-import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.FormalRadialWordJet
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteResidualOrder
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteWordDerivative
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroPositiveArguments
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialWordPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Polynomial bounds of the infinite jets -/
 
 noncomputable section

@@ -1,16 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
+import Hilbert16.TerminalModels.NormalizationAnalytic
 import Hilbert16.TerminalModels.EndpointFlows
 import Hilbert16.TerminalModels.FieldCoordinates
-import Hilbert16.TerminalModels.NormalizationAnalytic
 /-! # Analytic argument graphs for polynomial connectors -/
 
 noncomputable section
@@ -178,8 +172,5 @@ theorem connectorArgumentGraph_branch (d : ℕ) (K : PolynomialConnectorKernel d
     (fun j x => connectorArguments d horizontal sign x j)
     (fun j x hx => analyticAt_pi_iff.mp (connectorArguments_analytic d horizontal sign x hx.1) j)
     (fun _ => []))).2 x hx
-
-#print axioms connectorArguments_analytic
-#print axioms connectorArgumentGraph
 
 end Hilbert16.TerminalModels

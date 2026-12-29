@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalPositiveSupport
-import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinBasic
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
 /-! # Factors occurring in complete finite terminal expansions -/
 
 noncomputable section

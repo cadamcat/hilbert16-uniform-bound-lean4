@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFastParameters
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWRates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
 /-! # Exact integer-charge profiles at the rescaled mixed clock -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -74,22 +70,5 @@ theorem MixedChargeNormalization.right_profiles {S : MixedSpec} (N : MixedCharge
     layerProfiles N.right (N.clock L) t (mixedPositiveAmplitudes S.right d) =
       mixedBoundedWFastProfiles S.right L t d :=
   integer_profile_identity S.right N.scale N.scale_positive N.rightWeight N.right_positive N.right_identity L t d
-
-/-- Every original positive-length layer uses the same clock and integer
-charge unit. Zero-length slots have zero fast amplitudes, while their old
-coefficient copies remain independent in the bounded parameters.
-Source: 10-terminal.tex:890–945,1085–1105. -/
-theorem MixedChargeNormalization.original_profiles {S : MixedSpec} (N : MixedChargeNormalization S)
-    (rates : MixedBoundedWRateData S) (L W t : ℝ) (e : Space S.left.count)
-    (d : Space S.right.count) (hL : L ≠ 0) :
-    mixedBoundedWProfiles Real.exp S.left W t
-        (layerProfiles N.left (N.clock L) t (mixedPositiveAmplitudes S.left e)) e =
-      mixedProfiles S.left L W t e ∧
-    mixedBoundedWProfiles Real.exp S.right W (1-t)
-        (layerProfiles N.right (N.clock L) (1-t) (mixedPositiveAmplitudes S.right d)) d =
-      mixedProfiles S.right L W (1-t) d := by
-  rw [N.left_profiles, N.right_profiles]
-  exact ⟨mixedBoundedWProfiles_actual _ _ _ _ _ hL (fun j => (rates.1 j).1),
-    mixedBoundedWProfiles_actual _ _ _ _ _ hL (fun j => (rates.2.1 j).1)⟩
 
 end Hilbert16.RawPackets

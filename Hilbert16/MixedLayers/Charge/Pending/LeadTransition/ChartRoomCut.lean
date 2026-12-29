@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.RawJet
 import Hilbert16.MixedLayers.Charge.TransitionDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.Pending.ChartRoomsAnchored
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
 /-! # Chart rooms preserving the whole leading fringe -/
 
 noncomputable section

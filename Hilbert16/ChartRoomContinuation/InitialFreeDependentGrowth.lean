@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialFreeDependentLogFloor
 import Hilbert16.ChartRoomContinuation.InitialFreeRateFloor
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.TowerCompare
 /-! # Lower real growth across a free-to-dependent boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -61,7 +56,5 @@ theorem initialFreeDependent_growth_exists {m k : ℕ} (F : FlagSignature m k)
   have slow := mul_nonneg xPositive.le (Real.exp_pos (u - P.anchor)).le
   change (P.referenceLog (F.freeNode l) u - f) / 2 ≤ P.rate (F.freeNode l) u - P.rate j u
   linarith only [value, slow, sq_nonneg T, fPositive, rateBound, squareBound, rateFloor]
-
-#print axioms initialFreeDependent_growth_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

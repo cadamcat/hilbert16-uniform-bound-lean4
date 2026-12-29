@@ -1,25 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundChildWeights
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OutputEstimates
+import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
 /-!
 # Background child estimates from joint frame bounds
 
@@ -134,27 +117,5 @@ theorem frameJointBackgroundChildren_with_terminal_tail
     refine hbound l sign j t ht matchAt a ha habove i word hw z ?_ ⟨time.1,rb⟩ r₀
     change z ∈ (((T.test i).weaken (PacketRequest.frameOverlay_refines_right hXO)).geometry.room sign j).fringe
     rwa [(T.test i).weaken_room_of_backstep (PacketRequest.frameOverlay_refines_right hXO) rfl]
-
-include hbg hG₀ in
-/-- Joint frame bounds for every required weighted background child. -/
-theorem frameJointBackgroundChildren
-    (hside : 4 * (|G₀ Bg| + 1) / frameBackgroundMargin C R ≤
-      (X.frameOverlay O).minimumSideWeight) :
-    ∃ (H : RateThreshold m) (D : ℝ), 1 ≤ D ∧
-      (∀ e ∈ H.comparisons, ∃ v ∈ T.threshold.comparisons, e.1 = v.1) ∧
-      (∀ i x, H.Ready (T.test i).path x → B.commonThreshold.Ready (T.test i).path x) ∧
-      ∀ (l : Fin m) (sign : Bool) (j : Fin m) (t : TransitionRequest m),
-        t ∈ R.transitions → t.Matches sign j 0 → ∀ a ∈
-          (sourcePrefixTruncation (C.backgroundAtlas l).tree sign j 0 t.budget).terms,
-          t.budget < a → ∀ i (word : List (ComplexDerivativeSlot (n + k))),
-            word ∈ R.derivatives → ∀ z ∈ ((T.test i).geometry.room sign j).fringe,
-              (T.test i).InWindow H z.re →
-              ‖((wordSplits word).map fun uv => transitionWeightJet (Ctx i) sign j a uv.1 z *
-                ((Ctx i).backgroundRaw l sign (PacketLabel.child j 0 a)).jet uv.2 z).sum‖ ≤
-                D * Real.exp (-t.budget *
-                  (((T.test i).geometry.determination sign j).scale j z).re) := by
-  obtain ⟨H, D, hD, hprov, ready, _, bound⟩ :=
-    frameJointBackgroundChildren_with_terminal_tail R X O hbg hXO T Z seed B c₀ hc₀ G₀ hG₀ hside
-  exact ⟨H, D, hD, hprov, ready, bound⟩
 
 end Hilbert16.FramePolynomial

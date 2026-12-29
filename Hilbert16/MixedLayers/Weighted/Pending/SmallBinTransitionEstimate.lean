@@ -1,63 +1,12 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.GeometricGevreyDefs
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallFalseValueBound
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallMotionInverseUnitMotion
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallMotionLateMotion
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallMotionShiftedMotion
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementTailCoeff
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRatioMotion
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementDefs
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallFalseValueBound
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallMotionShiftedMotion
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementHeadBound
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementSplit
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransition.SmallRetirementTailCoeff
 import Hilbert16.MixedLayers.Weighted.Pending.BinTransitionShared
 import Hilbert16.MixedLayers.Weighted.Pending.ExtractTransitionRooms
-import Hilbert16.MixedLayers.Weighted.Pending.SmallExtractSmall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPoleInverseFirst
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPrefixBall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTaylorOff
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.SmallWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.PrefixValueSmooth
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Fixed-degree transition tails on the bin domains of the small-damping charts
 
@@ -704,17 +653,6 @@ private theorem multiIndexList_count {p : ℕ} (β : Fin p → ℕ) (t : Fin p) 
   · simp [List.count_replicate_self]
   · rw [List.count_replicate]; simp [beq_iff_eq, hs]
 
-/-- Outer jets concatenate. -/
-private theorem complexProfileJet_append {p : ℕ} (w2 w1 : List (Fin p))
-    (f : ComplexSpace p → ℂ) :
-    complexProfileJet w2 (complexProfileJet w1 f) = complexProfileJet (w2 ++ w1) f := by
-  induction w2 with
-  | nil => rfl
-  | cons i w2 ih =>
-    funext x
-    simp only [List.cons_append, complexProfileJet_cons, coordDeriv]
-    rw [ih]
-
 /-- A profile jet in the small arguments is the iterated derivative in those directions. -/
 private theorem profileJet_slice_eq_iterated {p n : ℕ}
     {room : Set ((Fin p → ℂ) × ComplexSpace n)} (hroom : IsOpen room)
@@ -804,19 +742,6 @@ private theorem FlagPresentation.current_exponent_pos (P : FlagPresentation E) {
   rw [← hfin]
   exact hpos
 
-/-- On the current arguments the node exponent of a standard basis multi-index is one coordinate. -/
-private theorem FlagPresentation.nodeExponent_single (P : FlagPresentation E) (j : ℕ) (hj : j < m)
-    (t : Fin P.count) :
-    P.nodeExponent j hj (Pi.single t 1) = P.exponent t ⟨j, hj⟩ := by
-  classical
-  unfold FlagPresentation.nodeExponent
-  rw [Finset.sum_eq_single t]
-  · simp [Pi.single]
-  · intro s _ hs
-    simp [Pi.single_eq_of_ne hs]
-  · intro ht
-    exact absurd (Finset.mem_univ t) ht
-
 /-- Replacing the room and the value does not change shifted monomials. -/
 private theorem FlagPresentation.withRoomValue_shifted (P : FlagPresentation E)
     (room : Set ((Fin P.count → ℂ) × ComplexSpace n)) (hroom : IsOpen room)
@@ -842,15 +767,6 @@ private theorem FlagPresentation.withRoomValue_value (P : FlagPresentation E)
     (room : Set ((Fin P.count → ℂ) × ComplexSpace n)) (hroom : IsOpen room)
     (v : (Fin P.count → ℂ) × ComplexSpace n → ℂ) (hv : AnalyticOnNhd ℂ v room) :
     (P.withRoomValue room hroom v hv).value = v := rfl
-
-/-- Powers of one shifted base multiply by adding the multi-indices. -/
-private theorem prod_shifted_pow_mul (P : FlagPresentation E) (j : ℕ)
-    (x : ComplexSpace (n + k)) (β γ : Fin P.count → ℕ) :
-    (∏ t, P.shifted j t x ^ β t) * (∏ t, P.shifted j t x ^ γ t) =
-      ∏ t, P.shifted j t x ^ (β + γ) t := by
-  rw [← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun t _ => ?_
-  rw [Pi.add_apply, pow_add]
 
 /-- A monomial is bounded by the coordinatewise bound on its base. -/
 private theorem norm_prod_pow_le {p : ℕ} {z : Fin p → ℂ} {B : ℝ}
@@ -914,7 +830,6 @@ private theorem matches_mem_iff (P : FlagPresentation E) (j : ℕ) (hj : j ≤ m
     (α : Space j) (β : Fin P.count → ℕ) :
     β ∈ (P.matches_finite' j hj α).toFinset ↔ P.Matches j hj α β :=
   Set.Finite.mem_toFinset (P.matches_finite' j hj α)
-
 
 end Hilbert16.OneRateLayers
 
@@ -1457,24 +1372,6 @@ private theorem smallTaylorCoeff_mul_pow_coord_zero {p n : ℕ}
   rw [hslice]
   exact div_eq_zero_iff.mpr (Or.inl hnum)
 
-/-- The Taylor coefficient of the zero function is zero. -/
-private theorem smallTaylorCoeff_const_zero {p n : ℕ}
-    (y : (Fin p → ℂ) × ComplexSpace n) (β : Fin p → ℕ) :
-    smallTaylorCoeff (fun _ => (0 : ℂ)) y β = 0 := by
-  unfold smallTaylorCoeff
-  by_cases hzero : (multiIndexList β).length = 0
-  · simp [hzero, iteratedFDeriv_zero_apply]
-  · rw [iteratedFDeriv_const_of_ne hzero (0 : ℂ)]
-    simp
-
-/-- A function equal to zero has zero Taylor coefficients. -/
-private theorem smallTaylorCoeff_eq_zero_of_fun {p n : ℕ}
-    {f : (Fin p → ℂ) × ComplexSpace n → ℂ} (hf : f = fun _ => (0 : ℂ))
-    (y : (Fin p → ℂ) × ComplexSpace n) (β : Fin p → ℕ) :
-    smallTaylorCoeff f y β = 0 := by
-  rw [hf]
-  exact smallTaylorCoeff_const_zero y β
-
 /-- A coordinate power factors out of a Taylor coefficient that does not differentiate that coordinate. -/
 private theorem smallTaylorCoeff_mul_pow_coord {p n : ℕ}
     {room : Set ((Fin p → ℂ) × ComplexSpace n)} (hroom : IsOpen room)
@@ -1814,35 +1711,6 @@ private theorem extract_room_agree {E : FlagChartExtension D} (P : FlagPresentat
       FlagPresentation.withRoomValue_shifted P roomB hB f hfB]
     rfl
   rw [hexA, hexB]
-
-/-- The order-zero Taylor coefficient is the value. -/
-private theorem fastBin_smallTaylorCoeff_order_zero {p : ℕ} (f : (Fin p → ℂ) × ComplexSpace n → ℂ)
-    (y : (Fin p → ℂ) × ComplexSpace n) : smallTaylorCoeff f y 0 = f y := by
-  have hlen : (multiIndexList (0 : Fin p → ℕ)).length = 0 := by
-    simp [multiIndexList]
-  have key : ∀ (k : ℕ), k = 0 → ∀ v : Fin k → (Fin p → ℂ) × ComplexSpace n,
-      iteratedFDeriv ℂ k f y v = f y := by
-    intro k hk v
-    subst hk
-    exact iteratedFDeriv_zero_apply v
-  unfold smallTaylorCoeff
-  rw [key _ hlen]
-  simp
-
-/-- The cutoff of a bin fits under a ratio of modulus at least `200` and at least a fixed multiple of the bin's scale,
-after a move by `1 / 16`. -/
-private theorem fastBin_cutoff_margin {ε cn cz : ℝ} {p : ℤ} (hε : 0 < ε)
-    (h1 : 3 / 5 * (4096 * ε) * (2 : ℝ) ^ (p - 2) ≤ cn) (h2 : 200 ≤ cn) (hz : cn - 1 / 16 ≤ cz) :
-    96 * ((fastCutoff ε p : ℝ) + 1) ≤ cz := by
-  have hp2 : (2 : ℝ) ^ (p - 2) = (2 : ℝ) ^ p / 4 := by
-    rw [zpow_sub₀ (by norm_num : (2 : ℝ) ≠ 0)]; norm_num
-  have hpp : 0 < (2 : ℝ) ^ p := zpow_pos (by norm_num) _
-  simp only [fastCutoff, Nat.cast_add, Nat.cast_one]
-  rcases lt_or_ge (ε * (2 : ℝ) ^ p) 1 with hlt | hge
-  · rw [Nat.floor_eq_zero.mpr hlt]; push_cast; linarith
-  · have hfl : (⌊ε * (2 : ℝ) ^ p⌋₊ : ℝ) ≤ ε * (2 : ℝ) ^ p := Nat.floor_le (by positivity)
-    rw [hp2] at h1
-    nlinarith
 
 /-- A fraction of a constant over `A + 1`, times `A`, is at most the constant. -/
 private theorem fastBin_frac_mul_le (c A : ℝ) (hc : 0 ≤ c) (hA : 0 ≤ A) : c / (A + 1) * A ≤ c := by

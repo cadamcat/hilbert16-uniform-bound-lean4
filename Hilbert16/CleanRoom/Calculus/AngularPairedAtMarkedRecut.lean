@@ -1,45 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMarkedRayRecut
-import Hilbert16.CleanRoom.Calculus.AngularReanchorFamily
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedValueAt
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.FixedCutLabelValues
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
 import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordValues
-import Hilbert16.CleanRoom.Calculus.ReservedWindowFixedPairedLabels
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingLabelData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.CleanRoom.Tools.JointLawWindowReferenceService
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.FixedCutLabelValues
 /-! # Paired negative label reads through recut marked seeds
 
 The seed family is reanchored a fixed distance behind the chosen
@@ -48,7 +11,6 @@ columns and stays on the same marked input. Source:
 04-calculus.tex:42–77,504–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -191,44 +153,5 @@ theorem exists_fixedPairedLabelValues_of_localSampler
       have atCut := behind q
       linarith), ?_⟩
   exact fun q => (read q).valueClauses.of_same_inputs (same (i (ψ q + N))) (lifts (i (ψ q + N)))
-
-/-- The chosen service supplies the paired value estimate at a fixed
-lead and on the given marked inputs. Source: 03-separation.tex:91–112,
-1236–1287,1335–1427; 04-calculus.tex:42–77,504–532,795–817. -/
-theorem _root_.Hilbert16.CleanRoom.Cleanup.PreparedWindowWordFrame.exists_fixedPairedLabelValues_atService_of_marks
-    (P : PreparedWindowWordFrame C growth) (a : P.answers.Answer)
-    (roomWithin : (P.answers.admission a).ordinary.larger ⊆ P.near)
-    (orderTen : 10 ≤ (P.answers.admission a).taylorOrder)
-    {depth : RayDepth P.chart.chart} {serviceJets : ℕ} {side oldLead : ℝ}
-    (nonneg : 0 ≤ oldLead)
-    (served : WindowServesRoomsAt P.chart.chart P.chart.mark P.chart.order P.chart.power P.near
-      depth serviceJets (P.answers.admission a) side oldLead)
-    (sign : Bool) (p : Fin m) (ell : Space m) (c : ℝ) (hp : p.val + 1 < m)
-    (lead angle weight power rate : ℝ) (powerLower : 2 ≤ power)
-    (ceiling : Fin m → ℝ)
-    (ceilingFits : ∀ j, ceiling j ≤ (P.answers.admission a).maximumJoinEpsilon j / 4)
-    (selected : ∀ S : ControlledHistoryFamily P.datum (P.answers.working a),
-      P.datum.uniform_forward_anchors.certified (P.answers.working a) S →
-      WindowTrackedFamily P.chart P.near growth S.family S.evaluation →
-      S.Exact → ClockValuesAtMost S.family.threshold 0 →
-      PreparedWindowSeedControls P.chart P.near S.family side →
-      Nonempty (WorkingLabelRead S p ell c hp lead angle weight power rate)) :
-    ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (sideFloor cutLead : ℝ),
-      IsOpen U ∧ complexify b ∈ U ∧ weight ≤ sideFloor ∧ 0 ≤ cutLead ∧
-      PreparedPairedLabelValuesBelowMarked P.chart U jets sideFloor cutLead ceiling sign p
-        (PacketLabel.child p (prefixCoefficients ell p) c) angle weight power rate := by
-  obtain ⟨pointOrder, Dfix, points⟩ :=
-    cofinalWindowSeedsWithControls_of_preparedRealPool P.answers P.first P.paid P.joins P.service P.regime P.within P.below
-      a served nonneg P.backgrounds roomWithin P.service.neighbourhood orderTen P.planEq P.supplyEq P.rateEq
-  refine exists_fixedPairedLabelValues_of_localSampler P.chart P.datum P.service.neighbourhood P.regime
-    (P.answers.admission a) (P.answers.working a) roomWithin nonneg served P.backgrounds
-    (Dfix := Dfix) (pointOrder := pointOrder) ?_ sign p ell c hp lead angle weight power rate powerLower
-    ceiling ceilingFits selected
-  intro W ι A carried s s0 reference fit weight angles jet taylor buffer explicit marks lifts
-  exact (points reference fit weight angles jet taylor buffer explicit marks lifts).withRecord
-    (fun S tracked => (P.certify _ _).mpr ⟨a, rfl, tracked⟩)
-
-#print axioms exists_fixedPairedLabelValues_of_localSampler
-#print axioms PreparedWindowWordFrame.exists_fixedPairedLabelValues_atService_of_marks
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

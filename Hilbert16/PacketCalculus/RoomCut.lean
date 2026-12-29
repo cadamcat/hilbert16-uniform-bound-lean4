@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Ordinary room cuts by concentric balls
 

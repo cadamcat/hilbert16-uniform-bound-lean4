@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Tools.JointLawAngularResponse
+import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
 import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Replies which keep the joins of their family
 
 The chart cut of a reply which keeps the joins of its family lies in the angular rooms of the family's parameters: its
@@ -18,7 +10,6 @@ response it reads back from a reply on the advanced family keeps the joins of th
 joins of the advanced family.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–112,142–147`; `04-calculus.tex:34–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
@@ -47,8 +38,6 @@ theorem NarrowedResponse.angular_of_keepsJoins {Tag : Type} {m n k : ℕ} {F : F
     rw [(W.family.test i).geometry.common_start] at past
     exact W.lower i sign j first u past
 
-#print axioms NarrowedResponse.angular_of_keepsJoins
-
 end Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -75,7 +64,5 @@ theorem FlagSourceStartAdvance.response_keepsJoins (advance : FlagSourceStartAdv
     rw [(B.test i).geometry.common_start, (B.test i).geometry_backstep]
     exact (sub_le_sub_right moves _).trans_lt l
   exact (keeps.2 i sign j u later' middle).trans (advance.contours i sign j u middle earlier).1
-
-#print axioms FlagSourceStartAdvance.response_keepsJoins
 
 end Hilbert16.CleanRoom.JointGrowth

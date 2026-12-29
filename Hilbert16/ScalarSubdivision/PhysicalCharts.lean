@@ -1,9 +1,6 @@
 import Mathlib.Topology.Algebra.MvPolynomial
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.Definability
 /-! # Scalar charts where a physical component is nonzero -/
 
@@ -114,8 +111,6 @@ theorem horizontalPiece_mem_of_square {d a : ℕ} (A : PolynomialFieldFamily d a
     linarith
   · simpa only [A.evaluation] using hP
 
-#print axioms horizontalPiece
-
 def verticalRegion {d a : ℕ} (A : PolynomialFieldFamily d a) : Set (Space (a + 2)) :=
   {x | 0 < x (Fin.natAdd a 1) + 2 ∧ MvPolynomial.eval x A.second ≠ 0}
 
@@ -221,8 +216,5 @@ theorem physicalPieces_cover {d a : ℕ} (A : PolynomialFieldFamily d a)
     apply verticalPiece_mem_of_square A p z hz
     intro hQ
     exact hV (Prod.ext (not_ne_iff.mp hP) hQ)
-
-#print axioms verticalPiece
-#print axioms physicalPieces_cover
 
 end Hilbert16.ScalarSubdivision

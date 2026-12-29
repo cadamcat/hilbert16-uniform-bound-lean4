@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ForestOps
-import Hilbert16.MixedLayers.Forests
 /-!
 # Forests with one root slot are trees
 -/

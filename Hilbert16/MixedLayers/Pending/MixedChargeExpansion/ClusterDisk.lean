@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.Pending.ContourPieces
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ConstantCoefficient
-import Hilbert16.MixedLayers.Pending.SeparatedEstimatePieces
-import Hilbert16.MixedLayers.SeparatedEstimate
 /-! # A cluster disk with radius proportional to the inverse detuning bound -/
 
 noncomputable section

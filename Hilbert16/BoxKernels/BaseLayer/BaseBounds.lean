@@ -1,13 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerSchwarz
 import Hilbert16.TerminalAnnuli.LayerSolution
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedVariation
 /-!
 # Bounds for one-rate passages with a small base flow
 
@@ -307,8 +299,5 @@ theorem layerField_lipschitz_base (hthr : 0 ≤ thr) (hampS : amp < S.profileRad
       _ = _ := by rw [abs_mul, abs_of_nonneg hq0]
   have h3 := mul_le_mul_of_nonneg_left h hq0
   nlinarith
-
-#print axioms baseField_state_lipschitz
-#print axioms layer_solution_variation_base
 
 end Hilbert16.BoxKernels

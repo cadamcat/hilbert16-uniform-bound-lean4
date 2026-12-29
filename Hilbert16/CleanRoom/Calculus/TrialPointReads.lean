@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSideStability
-import Hilbert16.CleanRoom.Calculus.SidePowerReserve
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialContourReads
 import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.PackageProofs.WeightedMaximum.BandAngles
+import Hilbert16.CleanRoom.Calculus.SidePowerReserve
+import Hilbert16.CleanRoom.Calculus.TrialContourReads
+import Hilbert16.CleanRoom.Calculus.AngularSideStability
 /-! # A trial has its point in its own usable band
 
 The reference member has the point below its side, with a smaller side power and a larger side
@@ -22,7 +13,6 @@ reference member is passed lies below the point, because the join angles of the 
 Source: `02-flags.tex:581–634,659–697,729–774`; `04-calculus.tex:795–855,927–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -521,9 +511,5 @@ theorem controlledFamily_trialReads (A : ControlledPacketTests F b R ι) {L w in
     exact inside
   · rw [rates]
     exact entering a sign j z usable ready₂ angles Q D domain free backgrounds p over
-
-#print axioms AngularGeometry.good_add_collar_le
-#print axioms TrialReads.usable
-#print axioms controlledFamily_trialReads
 
 end Hilbert16.CleanRoom

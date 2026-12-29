@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlainFamily
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 /-! # The raw functions and the transitions of the owning derivative symbols
 
 The owning derivative symbol of a node is a tail over its packet. The bounds of the packet at the demand of a request of the tail pay
@@ -29,7 +8,6 @@ the raw functions and the transitions of the tail. The demand of the tail is cho
 extended to the one of the family, which keeps the finite formulas.
 Source: `03-separation.tex:91–112,132–205,1380–1392`; `04-calculus.tex:46–77,95–127,280–313,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -241,8 +219,5 @@ theorem symbol_reads (stable : SymbolBackstepStable T) {R Q : PacketRequest m n 
   exact ⟨H, K', p', commonH, K'0, p'0, raws, steps⟩
 
 end Symbols
-
-#print axioms symbol_reads_withSourceBound
-#print axioms symbol_reads
 
 end Hilbert16.CleanRoom.Series

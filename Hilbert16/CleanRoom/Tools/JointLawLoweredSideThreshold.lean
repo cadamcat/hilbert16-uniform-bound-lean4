@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptColumns
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Operations
+import Hilbert16.Blueprint.PacketBounds
+import Hilbert16.CleanRoom.Calculus.DerivativeKept
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideProfile
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtGoodContour
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlopeThreshold
-import Hilbert16.FlagContours.Slice
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # The common numerical threshold for the smaller side power -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -87,7 +79,5 @@ theorem loweredSide_threshold (A : ControlledPacketTests F b R ι) {w c K eps : 
     have absorbs : 1 ≤ T.path.scale j u / (c * Real.rpow x (K + 1)) :=
       (le_div_iff₀ (mul_pos constant posPower)).mpr (by simpa [FreePath.scale, x] using buffer)
     exact error.trans ((by norm_num : (1 / 100 : ℝ) ≤ 1).trans absorbs)
-
-#print axioms loweredSide_threshold
 
 end Hilbert16.CleanRoom.JointGrowth

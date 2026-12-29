@@ -1,11 +1,6 @@
 import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxTower
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical derivatives of a fixed-height free tower -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -94,8 +89,5 @@ theorem fixedTower_square_vertical {N p length : ℕ} (hN : 1 ≤ N) (hlen : 0 <
         ring
       _ ≤ _ := mul_le_mul_of_nonneg_left poly (by positivity)
   simpa only [H, pow_two] using sq.mono bound
-
-#print axioms fixedTower_eventual_threshold
-#print axioms fixedTower_square_vertical
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

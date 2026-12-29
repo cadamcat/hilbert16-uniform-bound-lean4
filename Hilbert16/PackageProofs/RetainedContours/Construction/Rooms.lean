@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.GoodSmooth
 import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # The working rooms
 
@@ -140,9 +132,6 @@ def room (hc : BandCompatible H T.S0) {S : ℝ} (hS : T.S0 < S) (σ : Bool) (j :
       linarith
 
 variable {T}
-
-theorem room_start (hc : BandCompatible H T.S0) {S : ℝ} (hS : T.S0 < S) (σ : Bool) (j : Fin m) :
-    (T.room hc hS σ j).start = S := rfl
 
 /-- Membership in a room, in coordinates. -/
 theorem mem_room (hc : BandCompatible H T.S0) {S : ℝ} (hS : T.S0 < S) {σ : Bool} {j : Fin m}

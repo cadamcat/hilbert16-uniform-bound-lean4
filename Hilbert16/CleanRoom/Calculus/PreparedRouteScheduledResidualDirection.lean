@@ -1,35 +1,10 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentCalibration
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWeights
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestWords
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FloorEligibility
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentCalibration
 import Hilbert16.CleanRoom.ResidualPartials
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StartComparison
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonRoom
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestWords
 /-! # The single independent direction of a relative promotion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -114,11 +89,5 @@ theorem Replacement.free_partial (h : R.Replacement ξ) (x : Space (R.result.n +
     Target.scalePartial R.result.field.core x (Pi.single ξ 1)
       (R.scaleIndex (R.extension.signature.freeNode j)) = 1 := by
   rw [R.scaleIndex_free, Target.independent_partial _ hx, h.independent j fresh, Pi.single_eq_same]
-
-#print axioms replacement
-#print axioms Replacement.ordinary
-#print axioms Replacement.independent
-#print axioms Replacement.retained
-#print axioms Replacement.free_partial
 
 end Hilbert16.CleanRoom.Route.ScheduledPromotionReplay

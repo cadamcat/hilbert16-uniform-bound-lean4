@@ -1,32 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.InheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalRawSourceContract
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ProductJoinRoom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedJoinRoom
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceContractJoinRoom
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalRawSourceContract
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedJoinRoom
 /-! # Complete polynomial sources from fixed numerical input bounds -/
 
 noncomputable section
@@ -98,33 +72,6 @@ theorem frameNumericalJointSourceContract_retained_with_tail :
     H, c, hc, hHcomp, hHready, paid, D, ?_⟩
   exact frameJointSourceContract_join_room A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
     w lam reserve hlam1.le hres.le hroom D
-
-/-- Read the same selected polynomial source estimates.
-Source: 04-calculus.tex:407–452. -/
-theorem frameNumericalJointSourceContract_retained :
-    ∃ w lam reserve : ℝ, 0 ≤ w ∧ 0 < lam ∧ lam < 1 ∧ 0 < reserve ∧ reserve < 1 ∧
-      (∀ e e', B.crossJoinWeight e e' ≤ w) ∧
-      (∀ e, (B.bounds e).joinReserve ≤ reserve * lam) ∧
-      (∀ e (src : PacketSourceIndex (B.bounds e).toUniformPacketBounds) j₀,
-        src.term.mechanism.joinIndex = some j₀ →
-        w * (T.test src.member).geometry.constant * (T.test src.member).geometry.epsilon j₀ ≤
-          reserve * ((lam * src.term.precision) * src.term.costLower)) ∧
-      ∃ (H : RateThreshold m) (c : ℝ), 0 ≤ c ∧
-        (∀ e ∈ H.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1) ∧
-        (∀ i v, H.Ready (T.test i).path v → B.commonThreshold.Ready (T.test i).path v) ∧
-        ∃ D : FrameSourceContract A p (Tout := OutputTests) Bctx Bins Output H lam c,
-          ∀ i sign j a ha word hw direction q j₀,
-            ((D.sources i sign j a ha word hw direction).source q).mechanism.joinIndex = some j₀ →
-            w * (T.test i).geometry.constant * (T.test i).geometry.epsilon j₀ ≤
-              reserve * (((D.sources i sign j a ha word hw direction).source q).precision *
-                ((D.sources i sign j a ha word hw direction).source q).costLower) := by
-  obtain ⟨w, lam, reserve, hw, hlam, hlam1, positive, small, weight, baseReserve, room,
-    H, c, nonnegative, names, ready, _, D, sourceRoom⟩ :=
-    frameNumericalJointSourceContract_retained_with_tail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-  exact ⟨w, lam, reserve, hw, hlam, hlam1, positive, small, weight, baseReserve, room,
-    H, c, nonnegative, names, ready, D, sourceRoom⟩
-
-#print axioms frameNumericalJointSourceContract_retained_with_tail
 
 end Joint
 

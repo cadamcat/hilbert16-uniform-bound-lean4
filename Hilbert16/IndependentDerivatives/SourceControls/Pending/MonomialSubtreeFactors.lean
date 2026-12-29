@@ -1,32 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputConstants
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DisplayedTailSources
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeBounds
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeLabelBounds
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeSources
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.DisplayedTailSourceFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeBounds
+import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputConstants
 /-! # Relative source factors on the full monomial subtree bounds
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:288–354,407–452.
@@ -127,5 +104,3 @@ theorem displayedMonomialTailBoundsOfBase_factor_output
       exact Fin.elim0 q
 
 end Hilbert16.IndependentDerivatives
-
-#print axioms Hilbert16.IndependentDerivatives.displayedMonomialTailBoundsOfBase_factor_output

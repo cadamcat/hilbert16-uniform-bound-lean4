@@ -26,6 +26,4 @@ theorem exists_le_all_positive {n : ℕ} (a : Fin n → ℝ) (ha : ∀ i : Fin n
     · intro j
       exact (min_le_left _ _).trans (ha₀_le j)
 
-#print axioms exists_le_all_positive
-
 end Hilbert16.ScalarSubdivision

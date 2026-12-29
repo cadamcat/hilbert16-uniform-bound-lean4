@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldRoom
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.HolomorphicField
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.LayerCoordinates
 import Hilbert16.TerminalAnnuli.ZeroBase
-import Hilbert16.TerminalModels.HolomorphicStableRoom
 /-! # A one-rate specification for local residual additive action
 
 The zero-base specification keeps the original weighted layers and all
@@ -14,7 +7,6 @@ ordinary parameters independent on a fixed complex product room.
 Source: 10-terminal.tex:521–555,973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels

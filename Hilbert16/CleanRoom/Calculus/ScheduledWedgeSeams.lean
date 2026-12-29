@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphPreparedCommonSeams
-import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamLoss
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.ScheduledJetEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.Pending.StateGlueLocal
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateSeams
 /-! # The cutoffs for gluing the weighted jets
 
 Use the cutoffs of the original controlled family. A single
@@ -25,7 +9,6 @@ the inner value unchanged.
 Source: `03-separation.tex:270–294,379–411,435–481`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -89,8 +72,5 @@ theorem wedgeSeams (O : FlagPacketResponse A seed) (rates : CommonFar A A.thresh
   refine (norm_sub_le _ _).trans ?_
   rw [norm_mul, Complex.norm_I, one_mul, two_mul]
   exact add_le_add imag one
-
-#print axioms seamNorms
-#print axioms wedgeSeams
 
 end Hilbert16.CleanRoom.Route

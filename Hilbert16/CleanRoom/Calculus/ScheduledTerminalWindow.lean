@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularScheduledRoomTransport
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
 import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPlacement
+import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalRoom
-import Hilbert16.Separation.TerminalRequestAt
 /-! # Fitting the terminal comparison to the joint window
 
 Restrict the recorded answers to the common ordinary room and
@@ -21,7 +12,6 @@ uses, and transitions as the old one.
 Source: `03-separation.tex:91–112,142–172,1065–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -34,11 +24,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C Out : PacketCore Tag F n b} {carrier : FamilyCarrier C}
   {growth : PacketRequest m n k b → ℝ} {ell : Space m}
   {P P' : ScheduledScalarData carrier Out growth} {seed : P.Answer}
-
-theorem ScheduledTerminalVisit.seed_mem (visit : ScheduledTerminalVisit P seed ell) :
-    seed ∈ visit.answers := by
-  classical
-  exact Finset.mem_insert_of_mem visit.chain.seed_mem
 
 set_option maxHeartbeats 3000000 in
 def ScheduledTerminalVisit.onWindow (visit : ScheduledTerminalVisit P seed ell)
@@ -70,7 +55,5 @@ def ScheduledTerminalVisit.onWindow (visit : ScheduledTerminalVisit P seed ell)
   · exact ⟨visit.finish.answer, last, same.symm.trans final.symm⟩
   obtain ⟨old, mem, eq⟩ := earlier.property h prior
   exact ⟨old, previous _ mem, eq⟩
-
-#print axioms ScheduledTerminalVisit.onWindow
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

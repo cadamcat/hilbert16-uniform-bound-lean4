@@ -1,13 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.HolomorphicRealUniqueness
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # The zero coefficients of the two sides of a packet with one zero germ
 
 When the two sides of a packet have one zero germ (for a positive packet this is the first-leaf comparison
@@ -15,7 +7,6 @@ When the two sides of a packet have one zero germ (for a positive packet this is
 zero coefficients are determined by their real restrictions, so they agree on a complex neighbourhood of the ordinary
 point. Source: `03-separation.tex:1128–1166`; `04-calculus.tex:561–615`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -51,7 +42,5 @@ theorem zeroCoefficients_eventually (germs : ZeroGermsAgree C) :
     (C.coefficient false 0).domain_open.mem_nhds (C.coefficient false 0).contains_germ, same] with z inTrue inFalse
     equal
   exact ⟨inTrue, inFalse, equal⟩
-
-#print axioms zeroCoefficients_eventually
 
 end Hilbert16.CleanRoom.JointGrowth

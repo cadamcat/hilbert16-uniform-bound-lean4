@@ -1,7 +1,5 @@
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinableMetric
-import Hilbert16.Preparation.Statements
 /-!
 # Definability of fiberwise closure and frontiers
 

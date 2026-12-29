@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
 import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # Jets of one Taylor term
 
@@ -175,7 +167,5 @@ theorem termValue_subJetBound (τ : TaylorTerm m band.val) (hτ : τ ∈ terms)
   simp only [termJetBound, List.length_attach]
 
 end TaylorRoom
-
-#print axioms TaylorRoom.termValue_subJetBound
 
 end Hilbert16.ExponentialMonomial

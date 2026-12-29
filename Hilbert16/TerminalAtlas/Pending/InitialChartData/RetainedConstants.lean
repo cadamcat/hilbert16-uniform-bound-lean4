@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedPaths
 /-! # Retained angular collars on a fixed path -/
 

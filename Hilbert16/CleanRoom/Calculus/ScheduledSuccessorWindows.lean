@@ -1,40 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
 import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
 import Hilbert16.CleanRoom.Calculus.ScheduledFullComparison
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRoute
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowComparisonNativeGraph
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceTrialOrder
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # The common chart of a selected regular successor
 
 Select a single graph and its wide chart before evaluating later
@@ -43,7 +13,6 @@ same marks, identifying order, and graph. The neighbourhoods and
 ceilings of the window service can depend on the finite order.
 Source: `04-calculus.tex:197–241,663–694,795–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -94,20 +63,5 @@ theorem SuccessorWindows.forPower {choice : PreparedSquareSheetSelection (S := S
 
 variable {Y : Fin (d + 1) → RealPacketField Tag F (n + q) (Fin.append b u)}
   {B : PacketRegimeWitness (Y 0).core} {service : ScheduledPreparedEvaluationService Y B}
-
-theorem ScheduledPreparedEvaluationService.Sourced.successorWindows (sources : service.Sourced)
-    (close : UsesPaidContinuations (Y 0).core) (operands : DerivativeRule.PreparedOperands (Y 0).core)
-    (idx : Fin q → Fin (d + 1)) (ready : Stage.SolverReady Y) (reg : Stage.Regular Y idx)
-    (weight0 : 0 ≤ weight) :
-    let S := Stage.system Y idx ready reg
-    ∃ choice : PreparedSquareSheetSelection (S := S) service.chart weight,
-      Nonempty (SuccessorWindows choice) := by
-  intro S
-  obtain ⟨choice, previous, native⟩ := sources.storedComparison close operands idx ready reg weight0
-  exact ⟨choice, successorWindows_of_selection choice weight0 previous native⟩
-
-#print axioms successorWindows_of_selection
-#print axioms SuccessorWindows.forPower
-#print axioms ScheduledPreparedEvaluationService.Sourced.successorWindows
 
 end Hilbert16.CleanRoom.Route

@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
+import Hilbert16.TerminalAnnuli.L3Recover
 import Hilbert16.TerminalAnnuli.L3PathBounds
 import Hilbert16.TerminalAnnuli.L3PathEst
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3Recover
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
 # Straightened profiles of small profiles
 
@@ -61,8 +53,6 @@ theorem straight_traj_le {ε : ℝ} (hs : T.PathSmall ε) (aq βq : Fin r → �
   have h := straighten_le hs ord hord _ hX j
   rw [← hst] at h
   simpa [complexify, Complex.norm_real, Real.norm_eq_abs] using h
-
-#print axioms straight_traj_le
 
 end L3Setup
 

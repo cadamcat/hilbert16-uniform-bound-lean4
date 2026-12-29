@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.BoxPath
 import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # One-rate passages along actual box paths
 
@@ -161,8 +154,6 @@ theorem mono_layer_sum {c ρ σ D τ₁ τ₂ τ : ℝ} (hσ : σ * σ = 1) (hD 
     rw [h1, zero_mul, zero_add, mul_assoc, ← Real.exp_add]
     congr 2; ring
 
-#print axioms mono_layer_sum
-
 /-- The one-rate layer room transfers the actual state between two times of an
 actual path, oriented so that `σ log τ` increases. -/
 theorem box_main_transfer {P : ScalarIdentityPiece A} {ε : ℝ} (N : TerminalBoxForm P ε)
@@ -249,7 +240,5 @@ theorem box_main_transfer {P : ScalarIdentityPiece A} {ε : ℝ} (N : TerminalBo
   have h1 := hu (right_mem_Icc.mpr zero_le_one)
   rw [hW1] at h1
   exact h1.symm
-
-#print axioms box_main_transfer
 
 end Hilbert16.BoxKernels

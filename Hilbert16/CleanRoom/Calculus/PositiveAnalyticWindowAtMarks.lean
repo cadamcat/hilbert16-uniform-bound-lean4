@@ -1,32 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTrialSeams
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTrialWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The analytic window on the original list determinations
 
 The operand estimates from the trial family are read at the marks of its free paths.
 The list law identifies the zero-prefix germs at those marks with the original evaluations.
 Source: `04-calculus.tex:95–109,197–205,569–605,623–640,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -110,8 +93,5 @@ theorem zeroPrefixWindow_of_plainMarkReads (H : RegularOperation A B) (V : Serve
   zeroPrefixWindow_of_markReads H V fam angular carried E₀ Em aligned reads ordinary r words far common
     (M := M) fun i e sign j z win upward below =>
       windowBandRead_of_plainReads H e (fam.test i) below (fun l inside => read i e sign l z win upward inside)
-
-#print axioms zeroPrefixWindow_of_markReads
-#print axioms zeroPrefixWindow_of_plainMarkReads
 
 end Hilbert16.CleanRoom.PositiveAnalytic

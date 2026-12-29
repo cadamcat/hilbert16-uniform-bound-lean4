@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.MonoRoot
 import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.Slice
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.Separation.GoodPhase
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 /-! # A continuous raised side inside the original angular room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -77,8 +74,5 @@ theorem exists_continuous_raisedSide (G : AngularGeometry P) (sign : Bool) (j : 
   · obtain ⟨height, zero⟩ := roots u ((lt_add_one start).trans_le late)
     rw [show selected u = root u from congrArg root (max_eq_right late)]
     exact ⟨height, neg_eq_zero.mp zero⟩
-
-#print axioms goodSideSegment_inside
-#print axioms exists_continuous_raisedSide
 
 end Hilbert16.CleanRoom.JointGrowth

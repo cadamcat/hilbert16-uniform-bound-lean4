@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrackedFirst
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Logarithms at most twice their speeds on paths which start earlier
 
 On every path over a member of an explicit family which starts no later than the member, with the free logarithms of the
@@ -20,7 +9,6 @@ member and the backgrounds of the chart after a lower end, the logarithms are at
 threshold: the member's path with the same backgrounds has the same logarithms near every column past both starts.
 Source: `02-flags.tex:366–387,409–505`; `03-separation.tex:1335–1374`; `04-calculus.tex:46–77,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -60,7 +48,5 @@ theorem exists_firstRates_below (S : RoomService V near) (anchors : PacketRegime
   have rate : Q.rate j t = P.rate j t := logs.deriv_eq
   rw [logs.eq_of_nhds, rate]
   exact h
-
-#print axioms exists_firstRates_below
 
 end Hilbert16.CleanRoom.JointGrowth

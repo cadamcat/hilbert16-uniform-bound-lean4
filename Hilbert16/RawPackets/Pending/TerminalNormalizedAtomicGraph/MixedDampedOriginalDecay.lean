@@ -1,15 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedCutProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIndependentForcing
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ScalarTwoEndpointDecay
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIndependentForcing
 /-! # Actual damped mixed trajectories decay inside their original room -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalAnnuli

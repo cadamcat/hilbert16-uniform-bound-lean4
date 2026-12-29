@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.JacobianColumns
 import Hilbert16.CleanRoom.Calculus.OldTubeEquation
 /-! # The real unknown columns of an original comparison equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,7 +84,5 @@ theorem originalComparisonColumn (covered : ∀ i,
     L (Pi.single j (if imaginary then Complex.I else 1))) eq
   simpa only [f, π, ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply,
     insertOldUnknown_single, complexIndependentJet] using dir
-
-#print axioms originalComparisonColumn
 
 end Hilbert16.CleanRoom

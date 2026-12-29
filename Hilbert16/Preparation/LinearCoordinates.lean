@@ -1,8 +1,5 @@
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 import Hilbert16.Preparation.RegularDirection
-import Hilbert16.Preparation.Statements
 /-!
 # Linear coordinates adapted to a real analytic germ
 
@@ -56,33 +53,5 @@ theorem lineCoordinates_axis {n : ℕ} (i : Fin n) (v : Space n) (hvi : v i ≠ 
   · subst j
     simp [mul_comm]
   · simp [hj, Ne.symm hj, Pi.single_apply, mul_comm]
-
-/-- A nonzero analytic germ vanishing at the origin has regular linear coordinates. -/
-theorem AnalyticAt.exists_regularCoordinates {n : ℕ} {f : Space n → ℝ}
-    (hf : AnalyticAt ℝ f 0) (hf0 : f 0 = 0)
-    (hne : ¬ f =ᶠ[𝓝 (0 : Space n)] 0) :
-    ∃ (i : Fin n) (L : Space n ≃L[ℝ] Space n) (k : ℕ) (u : ℝ → ℝ),
-      0 < k ∧ AnalyticAt ℝ u 0 ∧ u 0 ≠ 0 ∧
-      ∀ᶠ t in 𝓝 (0 : ℝ), f (L (Pi.single i t)) = t ^ k * u t := by
-  classical
-  obtain ⟨v, hv, hvne⟩ := AnalyticAt.exists_nonzeroLine hf hne
-  have hv0 : v ≠ 0 := by
-    intro h
-    apply hvne
-    exact Filter.Eventually.of_forall fun t => by simp [h, hf0]
-  obtain ⟨i, hi⟩ : ∃ i : Fin n, v i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hv0 (funext h)
-  obtain ⟨k, u, hu, hu0, hfactor⟩ :=
-    hv.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hvne
-  have hk : 0 < k := by
-    by_contra h
-    have hk0 : k = 0 := Nat.eq_zero_of_not_pos h
-    have h0 : f 0 = u 0 := by simpa [hk0] using hfactor.self_of_nhds
-    exact hu0 (h0.symm.trans hf0)
-  refine ⟨i, lineCoordinates i v hi, k, u, hk, hu, hu0, ?_⟩
-  filter_upwards [hfactor] with t ht
-  simpa only [lineCoordinates_axis, sub_zero, smul_eq_mul] using ht
 
 end Hilbert16.Preparation

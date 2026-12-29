@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
 /-! # Good real inputs carried by real sweeps
 
 The good real inputs of an answer of a list are carried by finitely many real sweeps of the chart, with lattices and
@@ -19,7 +9,6 @@ has every input good. Every slow real curve meets the good sets of a family in t
 fixed with the family (`CurveSweeps.exists_columns`).
 Source: `02-flags.tex:842–917`; `03-separation.tex:149–172`; `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -167,10 +156,5 @@ theorem meetsCurves (S : GoodSweeps C) :
   exact ⟨u, hu, ⟨safe, window⟩⟩
 
 end GoodSweeps
-
-#print axioms CurveSweeps.append
-#print axioms GoodSweeps.sets_empty
-#print axioms GoodSweeps.sets_append
-#print axioms GoodSweeps.meetsCurves
 
 end Hilbert16.CleanRoom

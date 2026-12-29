@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.RateDefects
 /-!
 The two root determinations have the same actual background representatives
@@ -139,8 +134,3 @@ theorem root_logarithms_eq (E : PacketEvaluation C T) {z : ℂ}
   band_logarithms_eq_of_background_eq T.geometry hz hz' (root_backgrounds_eq E hz hz') l
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.root_evaluations_eq
-#print axioms Hilbert16.Separation.band_logarithms_eq_of_background_eq
-#print axioms Hilbert16.Separation.root_backgrounds_eq
-#print axioms Hilbert16.Separation.root_logarithms_eq

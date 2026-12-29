@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The own-scale cost of a good collar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -50,7 +40,5 @@ theorem initialSetup_good_cost
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       apply mul_le_mul_of_nonneg_right _ epsilon.le
       linarith only [constant]
-
-#print axioms initialSetup_good_cost
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Lipschitz bounds of the principal equation on smaller state disks -/
 
 noncomputable section

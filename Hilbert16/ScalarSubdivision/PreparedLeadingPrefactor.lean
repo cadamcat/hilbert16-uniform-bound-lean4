@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedZeroPatterns
 import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.SignedClock
+import Hilbert16.ScalarSubdivision.PreparedZeroPatterns
 /-! # Exact leading amplitude and Euler clock factors after preparation -/
 
 noncomputable section
@@ -67,9 +61,5 @@ theorem PreparedFamily.leading_amplitude_nonzero {a N : ℕ} {C : Set (Space (a 
     mt (PreparedFamily.datum_zero_iff Q k z hz).mpr hk
   exact div_ne_zero (div_ne_zero (mul_ne_zero hside (hcoeff lead hLead))
     (hcoeff denominator hDen)) (hcoeff oldClock hOld)
-
-#print axioms preparedClockPiece_scalar_multiplier
-#print axioms prepared_rational_clock_factorization
-#print axioms PreparedFamily.leading_amplitude_nonzero
 
 end Hilbert16.ScalarSubdivision

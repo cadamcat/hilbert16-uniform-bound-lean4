@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldDemands
-import Hilbert16.CleanRoom.Calculus.RateDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetDemands
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.StagedOrder
 import Hilbert16.CleanRoom.Calculus.StepOrder
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.SheetDemands
 /-! # The step of a node has the order of the first exponent of the equations
 
 At a node the equations of the two depths differ by their cleaned zero-prefix transition. Its terms have the positive
@@ -27,7 +11,6 @@ derivatives, as soon as the sheets, the rate and the equations have derivatives 
 unknown derivatives of the equations stay close to one isomorphism on the segment.
 Source: `04-calculus.tex:494–537,889–925,943–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -327,8 +310,5 @@ theorem step_order_payment (β0 : 0 < β) (p0 : 0 < p) (c0 : 0 < c)
   exact pay y good r w hw
 
 end NodePoint
-
-#print axioms NodePoint.gap_payment
-#print axioms NodePoint.step_order_payment
 
 end Hilbert16.CleanRoom.Series

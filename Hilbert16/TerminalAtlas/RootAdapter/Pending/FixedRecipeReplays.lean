@@ -1,27 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
 import Hilbert16.OrdinaryPacketPackages.Pending.CommonChartExtensionComplex
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalFixedRooms
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
 /-! # One refined room for the primitive replays of a recipe
 
 The selected replays use the stored coefficient tables. Their native
@@ -29,7 +15,6 @@ dispersals, raw identities and evaluated identities are kept when the
 ordinary and free rooms are chosen jointly.
 Source: `04-calculus.tex:95–127,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -95,7 +80,5 @@ theorem fixed_recipe_replays {I : Type} [Fintype I] (leaf : I → PrimitiveLeaf 
     rw [trace.atlas_eq_source]
     exact raw
   exact ⟨Ei, X, Q, origin, array, ⟨trace⟩, plan, unused, extra⟩
-
-#print axioms fixed_recipe_replays
 
 end Hilbert16.CleanRoom.Refinement

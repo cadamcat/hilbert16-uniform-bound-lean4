@@ -3,7 +3,6 @@ import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.LeadingDifference
 /-! # Lower bounds for dependent logarithms and their differences -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -47,22 +46,6 @@ theorem initialAffine_log_floor_exists {m : ℕ} (c : Fin m → ℝ) (lead : Fin
   have nonnegative := mul_nonneg positive.le (Real.exp_pos (f lead)).le
   linarith only [lower, pay, nonnegative]
 
-/-- A dependent logarithm has a common lower bound once the leading child
-and its later gaps are sufficiently large. Source: `02-flags.tex:366–387,409–424`. -/
-theorem initialDependent_log_floor_exists {m k : ℕ} {F : FlagSignature m k} {i : Fin m}
-    (dependent : i ∉ Set.range F.freeNode) (M target : ℝ) :
-    ∃ floor : ℝ, ∀ (P : FreePath F) (u : ℝ), P.start < u →
-      (∀ l, i < l → floor ≤ P.referenceLog l u) →
-      (∀ l s, i < l → l < s → floor ≤ P.referenceLog l u - P.referenceLog s u) →
-      |P.referenceBackground u i| ≤ M → target ≤ P.referenceLog i u := by
-  obtain ⟨lead, earlier, positive, before⟩ := F.leading i dependent
-  obtain ⟨floor, bound⟩ := initialAffine_log_floor_exists (F.coefficient i) lead before positive M target
-  refine ⟨floor, ?_⟩
-  intro P u past logs gaps background
-  rw [P.dependent_agreement i u past dependent]
-  exact bound (fun l => P.referenceLog l u) (P.referenceBackground u i)
-    (logs lead earlier) (fun l later => gaps lead l earlier later) background
-
 /-- For two dependent nodes only the logs after the earlier node enter the
 lower bound for their difference. Source: `02-flags.tex:366–387,409–424`. -/
 theorem initialDependent_pair_log_floor_exists {m k : ℕ} {F : FlagSignature m k}
@@ -88,9 +71,5 @@ theorem initialDependent_pair_log_floor_exists {m k : ℕ} {F : FlagSignature m 
     (fun l later => gaps lead l earlier later) ((abs_sub _ _).trans (add_le_add bgLeft bgRight))
   simp only [c, sub_mul, Finset.sum_sub_distrib] at estimate
   linarith only [estimate]
-
-#print axioms initialAffine_log_floor_exists
-#print axioms initialDependent_log_floor_exists
-#print axioms initialDependent_pair_log_floor_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

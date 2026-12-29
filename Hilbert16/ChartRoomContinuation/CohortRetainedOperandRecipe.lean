@@ -1,35 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.CohortOccurrenceNative
-import Hilbert16.ChartRoomContinuation.CohortOrdinaryOperandGerms
 import Hilbert16.ChartRoomContinuation.CohortRecipeNativeOperands
+import Hilbert16.ChartRoomContinuation.CohortOccurrenceAssembly
 import Hilbert16.ChartRoomContinuation.DisplayedMonomialRawGerms
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialOperandSampleGerms
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.ChartRoomContinuation.CohortOrdinaryOperandGerms
 /-! # Local raw germs of retained cohort recipes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -76,7 +53,5 @@ theorem RetainedCohortOperand.sampleGermCopies
       change SampleGermCopies (polyOrdinaryTerminalRaw A p sign ⟨j.castSucc, α⟩) old new x
       rw [polyOrdinaryTerminalRaw_nonterminal A p sign _ j.isLt.ne]
       exact polyRawFamily_sampleGermCopies A p sign j.castSucc α old new x (fun β _ i => copy i β)
-
-#print axioms RetainedCohortOperand.sampleGermCopies
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

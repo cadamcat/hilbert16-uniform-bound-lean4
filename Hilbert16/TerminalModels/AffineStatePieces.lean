@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.MovingCenter
+import Hilbert16.ScalarSubdivision.DefinableComplexProducts
 /-! # Scalar charts after an affine change of the state
 
 The state is recentered at a parameter-only point and divided by a fixed

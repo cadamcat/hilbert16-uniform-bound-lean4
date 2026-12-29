@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.ExponentialRemainderData
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.LiftedDerivatives
 import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The scalar Taylor defect has the finite formula at every derivative word. -/
 

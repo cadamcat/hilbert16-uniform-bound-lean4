@@ -1,24 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthTransportShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.DerivHistories
 import Hilbert16.IndependentDerivatives.Pending.DerivBackgroundFit
-import Hilbert16.IndependentDerivatives.Pending.DerivForwardFamilies
+import Hilbert16.Blueprint.Pending.GrowthTransportShape
 /-!
 # Uniform forward anchors of the derivative core
 

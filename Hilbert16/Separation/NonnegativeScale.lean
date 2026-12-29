@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CoerciveShift
-import Hilbert16.Separation.ProxyCoercivity
-import Hilbert16.Separation.WeightedDefects
 import Hilbert16.Separation.WeightedFrontier
+import Hilbert16.Separation.ProxyCoercivity
+import Hilbert16.Separation.CoerciveShift
 /-!
 The actual growth bounds force the proxy damping scale to have nonnegative
 real part on the entire fixed cut. A preliminary lower bound follows from
@@ -80,19 +71,4 @@ theorem proxy_scale_re_nonneg_on_cut_closure (B : CoupledProxyFamily G)
   change 0 ≤ (B.scale i p w).re
   linarith
 
-/-- Every nonnegative damping coefficient can now be dropped from the
-actual gauge norm throughout the original fixed-cut closure. -/
-theorem norm_coupledGauge_le_weight_on_cut_closure (B : CoupledProxyFamily G)
-    (growth : CoupledProxyGrowth G B) (L : CoupledLeftColumns G B growth)
-    (i : ι) (H D : ℝ) (hD : 0 ≤ D) {z : ℂ}
-    (hz : z ∈ closure (B.domain i ∩ {w : ℂ | L.column i < w.re})) :
-    ‖coupledGauge B i H D z‖ ≤ Real.exp (H * B.x i z) := by
-  rw [norm_coupledGauge]
-  apply Real.exp_le_exp.mpr
-  exact sub_le_self _ (mul_nonneg hD (proxy_scale_re_nonneg_on_cut_closure B growth L i hz))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.neg_exceptional_le_proxy_scale_re_on_cut_closure
-#print axioms Hilbert16.Separation.proxy_scale_re_nonneg_on_cut_closure
-#print axioms Hilbert16.Separation.norm_coupledGauge_le_weight_on_cut_closure

@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
 import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceNewItemDomains
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorTree
 import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
 import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Context domain pullbacks through displayed monomial preparation
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus Hilbert16.ExponentialMonomial
@@ -186,7 +164,5 @@ theorem frameMonomialPreparation_domains_exists
   · exact Or.inl ⟨t, ht, hn, List.mem_append_right _ hU⟩
   · exact Or.inr (Or.inl ⟨x, hx, hn, List.mem_append_right _ hU⟩)
   · exact Or.inr (Or.inr ⟨u, hu, hn, List.mem_append_right _ hU⟩)
-
-#print axioms frameMonomialPreparation_domains_exists
 
 end Hilbert16.FramePolynomial

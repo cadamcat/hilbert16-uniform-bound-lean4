@@ -1,94 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BoundedRows
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FirstBandDepth
-import Hilbert16.CleanRoom.Calculus.FirstBandSlack
-import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.GapBoundBands
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowGaps
-import Hilbert16.CleanRoom.Calculus.ProvisionalBands
-import Hilbert16.CleanRoom.Calculus.ProvisionalFirstTube
-import Hilbert16.CleanRoom.Calculus.ProvisionalGeometry
-import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomGaps
-import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.RoomWindowGaps
-import Hilbert16.CleanRoom.Calculus.SheetFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedGeometry
-import Hilbert16.CleanRoom.Calculus.SolvedPhase
-import Hilbert16.CleanRoom.Calculus.SolvedRequests
-import Hilbert16.CleanRoom.Calculus.SolvedThresholds
 import Hilbert16.CleanRoom.Calculus.SolvedWindowMember
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.StripVerticalJets
-import Hilbert16.CleanRoom.Calculus.TagInclusion
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TrialGrowth
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.TrialReadiness
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFrameMembers
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowRoomTrials
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowGaps
+import Hilbert16.CleanRoom.Calculus.RoomServing
 /-! # Service of a solved room on anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -773,34 +690,6 @@ theorem roomChart_windowServesAtCut (anchors : PacketRegimeWitness C₀) (weight
     rw [testEq a]
     exact (choice (index a) (ready a)).1.choose_spec.2.2.2.2.1 step leadLe leads
 
-/-- An estimate at all admitted cuts supplies the particular provisional cut. -/
-theorem roomChart_windowServesAt (anchors : PacketRegimeWitness C₀) (weight0 : 0 ≤ weight) (σ : G.SheetRoom)
-    {Z : PacketCore G.graph.Lift F n b} (slot : G.RoomSlot σ Z)
-    (bgCover : ∀ sign j l, LocalLiftedInclusion (solvedBackgrounds G sign j l) (Z.background sign j l))
-    (logCover : ∀ sign j l, LocalLiftedInclusion (solvedLogarithms G sign j l) (Z.logarithm sign j l))
-    {basePower : ℝ} (baseGt : 2 < basePower) (baseLe : basePower ≤ 2 + (min 4 G.outer - 2) / 3)
-    (Wq : PacketRequest m n k b) {V : Set (Space n)} {sideG : ℝ} {joinG : Fin m → ℝ} {jetsG : ℕ} {lead : ℝ}
-    (lead0 : 0 ≤ lead) (joinG0 : ∀ j, 0 < joinG j ∧ (j ∈ Finset.univ → 4 * Wq.maximumJoinEpsilon j ≤ joinG j))
-    (gapsAt : G.RoomWindowSolvedGapsLed σ ((roomOldRequest Wq).withBackstep (Wq.backstep + lead + 2)
-      (roomOldRequest_backstep_le Wq lead0)) (max G.order (max 24 Wq.taylorOrder)) (max 24 Wq.taylorOrder)
-      (Wq.backstep + lead + 1) V sideG joinG jetsG lead)
-    {ρ : ℝ} (ρ0 : 0 < ρ)
-    (roomInside : ∀ x : Space n, complexify x ∈ (concentricRoom b ρ0).larger → x ∈ V ∩ σ.ordinary)
-    {nearP : Set (ComplexSpace n)}
-    (slowP : JointGrowth.WindowBackgroundsIn Z nearP
-      (max Wq.jetOrder jetsG + max Wq.taylorOrder jetsG + max 24 Wq.taylorOrder + 7 + 1)) :
-    ∃ side : ℝ, WindowServesGrowingRoomsAt Z (fun φ sign j => pathMark G.old S.context.firstBand φ sign j) 7
-      basePower (nearP ∩ (concentricRoom b ρ0).larger) (G.firstRayDepth Z)
-      (max (max slowP.jets 2) (max 2 (max Wq.jetOrder jetsG + max Wq.taylorOrder jetsG + max 24 Wq.taylorOrder + 7)))
-      Wq side (lead + 1) := by
-  have atCut : G.RoomWindowGapsAtCut σ ((roomOldRequest Wq).withBackstep (Wq.backstep + lead + 2)
-      (roomOldRequest_backstep_le Wq lead0)) (max G.order (max 24 Wq.taylorOrder)) (max 24 Wq.taylorOrder)
-      (Wq.backstep + lead + 1) V sideG joinG jetsG lead := by
-    intro Q ι A side joins joinsOld jet taylor eq short family explicit floor fit
-    exact gapsAt A side joins joinsOld jet taylor eq.le short family explicit floor fit
-  exact G.roomChart_windowServesAtCut anchors weight0 σ slot bgCover logCover baseGt baseLe Wq
-    lead0 joinG0 atCut ρ0 roomInside slowP
-
 /-- Choose the longer provisional family before taking its shorter reading
 cut. The offered lead includes the prepared reserve. -/
 theorem roomChart_windowServesAtPreparedCut (anchors : PacketRegimeWitness C₀) (weight0 : 0 ≤ weight) (σ : G.SheetRoom)
@@ -837,9 +726,5 @@ theorem roomChart_windowServesAtPreparedCut (anchors : PacketRegimeWitness C₀)
     effective0 joinG0 atCut ρ0 roomInside slowP
 
 end SheetGraph
-
-#print axioms SheetGraph.roomChart_windowServesAtCut
-#print axioms SheetGraph.roomChart_windowServesAt
-#print axioms SheetGraph.roomChart_windowServesAtPreparedCut
 
 end Hilbert16.CleanRoom

@@ -1,8 +1,5 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 noncomputable section
 
 namespace Hilbert16.AnalyticOperations

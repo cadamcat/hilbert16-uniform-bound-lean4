@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.ShiftedCopies
 import Hilbert16.ZeroTargets.LeftColumns
 /-!
@@ -30,13 +22,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 private lemma shift_geometry_commonStart_eq {P₁ P₂ : FreePath F} (hpath : P₁ = P₂)
     {G₁ : AngularGeometry P₁} {G₂ : AngularGeometry P₂} (hgeom : HEq G₁ G₂) :
     G₁.commonStart = G₂.commonStart := by
-  subst hpath
-  cases hgeom
-  rfl
-
-private lemma shift_geometry_constant_eq {P₁ P₂ : FreePath F} (hpath : P₁ = P₂)
-    {G₁ : AngularGeometry P₁} {G₂ : AngularGeometry P₂} (hgeom : HEq G₁ G₂) :
-    G₁.constant = G₂.constant := by
   subst hpath
   cases hgeom
   rfl

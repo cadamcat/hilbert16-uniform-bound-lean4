@@ -7,7 +7,6 @@ along the individual path. Only the left end needs the safe column.
 Source: `03-separation.tex:435–499,1335–1374`,
 `04-calculus.tex:46–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -42,7 +41,5 @@ theorem verticalEnds {U : Set ℂ} {h L : ℂ → ℂ}
         (Real.exp_le_exp.mpr (verticalEnd_price growth (by linarith))) pos.le)))
     · exact Or.inr (Or.inr (right.trans (mul_le_mul_of_nonneg_left
         (Real.exp_le_exp.mpr (verticalEnd_price growth (by linarith))) pos.le)))
-
-#print axioms verticalEnds
 
 end Hilbert16.CleanRoom.Route

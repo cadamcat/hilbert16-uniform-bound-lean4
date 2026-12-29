@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.RectangleEarlyCutoffCosts
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.TubeGeometry
 /-!
 Every retained original phase is small on a wide preceding-rate tube.
 For a dependent logarithm whose first positive child is retained at the
@@ -237,8 +222,3 @@ theorem exists_later_child_log_reference_threshold (base : CoupledFarThreshold G
   nlinarith only [hloglower, hrefpay, hscalePay, hfloor]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.band_retained_phase_le_on_preceding_tube
-#print axioms Hilbert16.Separation.exists_band_retained_tube_phase_threshold
-#print axioms Hilbert16.Separation.band_scale_re_ge_of_unit_phase
-#print axioms Hilbert16.Separation.exists_later_child_log_reference_threshold

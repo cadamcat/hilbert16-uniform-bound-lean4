@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Additive clock calls on a flag chart
 
@@ -123,8 +114,6 @@ def additive_a_large_clock_call_input {D m n k : ℕ} {F : FlagSignature m k} {b
   intro x hx
   rw [flagMap_arguments_cast hmodel.symm flagA]
 
-#print axioms additive_a_large_clock_call_input
-
 /-- An additive call whose outer clock is one flag combination and whose
 inner clock is a bounded ordinary input tending to a limit greater than
 `1` is a primitive flag input. -/
@@ -214,7 +203,5 @@ def additive_a_finite_clock_call_input {D m n k : ℕ} {F : FlagSignature m k} {
   refine TerminalCallFlagInput.primitive (hmodel.symm ▸ flagA) ?_
   intro x hx
   rw [flagMap_arguments_cast hmodel.symm flagA]
-
-#print axioms additive_a_finite_clock_call_input
 
 end Hilbert16.RawPacketCovers

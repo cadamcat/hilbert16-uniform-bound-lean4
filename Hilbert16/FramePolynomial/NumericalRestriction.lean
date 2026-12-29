@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.NumericalColumn.CommonColumns
-import Hilbert16.Blueprint.NumericalColumn.CrossLossEvent
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.NumericalColumn.CrossLossEvent
+import Hilbert16.Blueprint.NumericalColumn.CommonColumns
 import Hilbert16.FramePolynomial.RequestBoundsRestriction
 /-! # Numerical column certificates on a common request restriction
 
@@ -23,7 +8,6 @@ The ambient family fixes the Taylor order on both overlays. The original
 sources, costs, precision and numerical loss coefficients are retained.
 Source: 03-separation.tex:149–204; 04-calculus.tex:110–127,291–312,407–429. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.RequestBoundsRestriction

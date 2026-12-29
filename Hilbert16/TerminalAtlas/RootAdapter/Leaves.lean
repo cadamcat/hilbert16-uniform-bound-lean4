@@ -1,46 +1,9 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionPacket
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TaylorRetest
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.OneRateLayers.ChartFrame
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.OrdinarySourceAnalyticDomain
 import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
+import Hilbert16.OneRateLayers.ChartFrame
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
 import Hilbert16.TerminalAtlas.RootAdapter.Expressions
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.OrdinarySourceAnalyticDomain
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # The selected primitive and ordinary leaves on the starting chart
 
 Read the two arrays and the independent real function from the same
@@ -49,7 +12,6 @@ original primitive substitution.
 Source: `04-calculus.tex:90–122,185–241,1107–1117`, `11-counting.tex:838–894`.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 noncomputable section
 

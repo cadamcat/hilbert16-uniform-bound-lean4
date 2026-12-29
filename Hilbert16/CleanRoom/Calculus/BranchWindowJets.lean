@@ -1,51 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchJets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.BroadTaylorFit
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRay
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.LowerEndFromFloor
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RepresentedJets
-import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.SolvedJets
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowChartGrowth
-import Hilbert16.CleanRoom.Calculus.WindowHigherJetTrials
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 import Hilbert16.CleanRoom.Calculus.WindowSolvedJets
 import Hilbert16.CleanRoom.Calculus.WindowTargetData
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WindowChartGrowth
 /-! # Branch jets on anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -452,7 +410,5 @@ theorem exists_branchWindowJets_led {S : RealSquarePacketSystem P} {W : WideChar
         ((z.re : ℂ) + Complex.I * w))) z.im - _‖ ≤ _ at h
     simp only [along] at h
     exact h
-
-#print axioms exists_branchWindowJets_led
 
 end Hilbert16.CleanRoom

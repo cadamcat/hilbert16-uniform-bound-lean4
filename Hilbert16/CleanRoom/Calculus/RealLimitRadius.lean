@@ -1,14 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.RealContractionMargin
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.ImplicitRoots.ComplexGraph
 import Hilbert16.ImplicitRoots.ComplexJets
-import Hilbert16.ImplicitRoots.Contraction
 /-! # A fixed unknown radius near the regular limiting hit -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,7 +86,5 @@ theorem squareRealLimit_radius {U : Set (Space (n + q))}
     exact ⟨hU, ha.differentiableAt, by rw [fiber c x ha.differentiableAt]; exact hd.le⟩
   · intro c hc
     exact (residualBound (ball_subset_ball (min_le_right r ρ') hc)).le
-
-#print axioms squareRealLimit_radius
 
 end Hilbert16.CleanRoom

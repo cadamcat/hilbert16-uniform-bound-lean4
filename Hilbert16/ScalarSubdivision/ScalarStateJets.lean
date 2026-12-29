@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.RealHolomorphicJets
 import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
 import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Definable state jets on actual scalar coordinate domains -/
@@ -124,10 +118,5 @@ theorem scalarStateJet_definable (P : ScalarIdentityPiece A) (B : UniformBoxForm
   have hlocal := (heq.iteratedDeriv j).trans hreal
   simpa only [lastCoordinateJet, Fin.init_snoc, Fin.snoc_last] using
     hd.differentiableAt.congr_of_eventuallyEq hlocal
-
-#print axioms globallySubanalyticOn_lastCoordinateJet
-#print axioms scalarCoordinateDomain_state_fiber_open
-#print axioms UniformBoxForm.extension_eq_coordinateValue_near
-#print axioms scalarStateJet_definable
 
 end Hilbert16.ScalarSubdivision

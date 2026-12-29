@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PairedStateFirstJets
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
-import Hilbert16.ScalarSubdivision.PreparedScaledContactInput
-import Hilbert16.ScalarSubdivision.PreparedScaledDerivativeMargins
 import Hilbert16.ScalarSubdivision.PreparedScaledPureFields
-import Hilbert16.ScalarSubdivision.PreparedScaledPureState
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalIdentity
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.PreparedScaledStateDerivatives
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
+import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
+import Hilbert16.ScalarSubdivision.PairedStateFirstJets
+import Hilbert16.ScalarSubdivision.PreparedScaledDerivativeMargins
 /-! # First-jet margins on the full prepared pure-state closure -/
 
 noncomputable section
@@ -114,9 +91,5 @@ theorem preparedScaledPure_firstJet_closure {C : Set (Space (a + 1))}
         (hsum x hx) hc.le (abs_nonneg _)
   have hlim := hmaps.closure_of_continuousOn hcont
   rwa [isClosed_Ici.closure_eq] at hlim
-
-#print axioms preparedScaledPure_state_actual
-#print axioms preparedScaledPure_firstJet_actual
-#print axioms preparedScaledPure_firstJet_closure
 
 end Hilbert16.ScalarSubdivision

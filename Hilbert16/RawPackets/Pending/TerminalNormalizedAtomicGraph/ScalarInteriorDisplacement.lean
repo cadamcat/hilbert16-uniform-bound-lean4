@@ -1,7 +1,6 @@
 import Hilbert16.TerminalAnnuli.MixedVariation
 /-! # Interior displacement under two decaying endpoint forcings -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set

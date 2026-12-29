@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.DerivAtlas
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OwningSymbols.DerivAtlasDef
 /-!
 # Growth of derivative tails
 
@@ -521,10 +495,6 @@ private theorem dg_cast_mul_mem {d : ℕ} {g g0 : LiftedFunction Tag d} {c : ℂ
     y ∈ g0.domain (h ▸ r).repG ∧ g0.tag (h ▸ r).repG = g.tag r := by
   subst h
   exact ⟨hy.2, r.coherentG⟩
-
-private theorem dg_cast_add_value {d : ℕ} {F G g : LiftedFunction Tag d}
-    (h : g = liftedAdd F G) (r : g.Representative) (y : ComplexSpace d) :
-    g.value r y = F.value (h ▸ r).repF y + G.value (h ▸ r).repG y := by subst h; rfl
 
 private theorem dg_cast_add_mem {d : ℕ} {F G g : LiftedFunction Tag d}
     (h : g = liftedAdd F G) (r : g.Representative) {y : ComplexSpace d} (hy : y ∈ g.domain r) :

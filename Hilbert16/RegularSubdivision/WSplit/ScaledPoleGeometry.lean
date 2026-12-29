@@ -1,39 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.WSplit.ComparableStateCharts
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleRadii
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusCuts
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusRegularity
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularPoles
 import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Exact pole separation after comparable state scaling -/
 
 noncomputable section
@@ -47,27 +13,6 @@ variable {d a m : ℕ} {A : PolynomialFieldFamily d a}
     {f g : PolyFamily_w (a + 1)} {F : RegularPolynomialFactorizations_w g}
     {j : OpenPoleBand_w F} {i : Fin (poleBandCenterCount_w F j) × Bool}
     {earlier : Fin m → Space (a + 1) → ℝ}
-
-theorem regularPoleBandPiece_distance_w (P : ScalarIdentityPiece A)
-    (F : RegularPolynomialFactorizations_w g) (j : OpenPoleBand_w F)
-    (i : Fin (poleBandCenterCount_w F j) × Bool) (x : Space (a + 2))
-    (hx : x ∈ (nearestCenterPiece P (regularPoleBandCenters_w F j) i).region)
-    (k : Fin (F.degree j.val)) :
-    let Q := nearestCenterPiece P (regularPoleBandCenters_w F j) i
-    (Q.coordinate x).2 ≤ ‖((Q.coordinate x).2 : ℂ) - poleBandDisplacement_w F j i k (clockBasePoint P x)‖ := by
-  have hnorm : ‖(((nearestCenterPiece P (regularPoleBandCenters_w F j) i).coordinate x).2 : ℂ) -
-      poleBandDisplacement_w F j i k (clockBasePoint P x)‖ =
-      ‖((P.coordinate x).2 : ℂ) - F.pole j.val k (clockBasePoint P x)‖ := by
-    rw [nearestCenterPiece_state]
-    exact translated_pole_distance _ _ _ _ (stateSign_sign i.2)
-  dsimp only
-  rw [hnorm, nearestCenterPiece_abs_state P _ i x hx]
-  have hn := nearestCenterPiece_nearest P (regularPoleBandCenters_w F j) i x hx k.castSucc
-  have hk : centerDisplacement P (regularPoleBandCenters_w F j) k.castSucc x =
-      (P.coordinate x).2 - (F.pole j.val k (clockBasePoint P x)).re := by
-    simp [centerDisplacement, regularPoleBandCenters_w]
-  rw [hk] at hn
-  exact hn.trans (real_distance_le_pole_distance _ _)
 
 def PreparedPoleBand_w.scaledPole (E : PreparedPoleBand_w f F j i earlier)
     (c : Fin E.preparation.count)
@@ -110,8 +55,5 @@ theorem PreparedPoleBand_w.comparableScaledPiece_pole_distance
     poleBandDisplacement_w F j i k (clockBasePoint P x) / (E.radiusScale c.val r p τ : ℂ)‖
   rw [E.comparableScaledPiece_coordinate]
   exact (E.comparable_scale_ratio P c hH hpos r x hx).2.1.le.trans hnorm
-
-#print axioms regularPoleBandPiece_distance_w
-#print axioms PreparedPoleBand_w.comparableScaledPiece_pole_distance
 
 end Hilbert16.ScalarSubdivision

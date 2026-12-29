@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.FinalProxyFamily
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.OuterDerivativeThreshold
-import Hilbert16.Separation.OuterZeros
 import Hilbert16.Separation.Pending.DominatedOuterBandControl
-import Hilbert16.Separation.Pending.NonfinalProxyAssembly
-import Hilbert16.Separation.Pending.NonfinalProxyAssemblyMargin
+import Hilbert16.Separation.Pending.PositiveRealHarnack
 import Hilbert16.Separation.Pending.NonfinalSliceDerivative
 import Hilbert16.Separation.Pending.NonfinalSliceDisk
-import Hilbert16.Separation.Pending.NonfinalZeroMargin
-import Hilbert16.Separation.Pending.PositiveRealHarnack
-import Hilbert16.Separation.RateDecay
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.Pending.NonfinalProxyAssemblyMargin
 /-!
 Holomorphic proxies on a common narrowed full coupled domain at a nonfinal
 retained index of any coupling depth: corrected later rates, their lifted
@@ -972,5 +943,3 @@ theorem exists_nonfinal_coupled_proxy_family (G : CoupledFamily A E p ell)
     rawError bias cutFloor D M hfloor hD hM hQ hnumeric hcorrection derivativeFar hbase hvertical
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_nonfinal_coupled_proxy_family

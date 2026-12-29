@@ -1,23 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FirstLeaf
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
+import Hilbert16.PackageProofs.FirstLeafIsolation.Top.Normalization
 import Hilbert16.Separation.TerminalRequestAt
+import Hilbert16.Separation.ChildRequestAt
 /-! # The next requests before the family is selected
 
 Both requests keep every previously selected join. At the positive-depth
 step the new contour is at the next band. Source: `03-separation.tex:91–112,142–147,1065–1147`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -100,8 +89,5 @@ theorem terminalRequestAt_extension (R : PacketRequest m n k b) (p : Fin m) (ell
     · exact old
     · exact (lt_irrefl p (held p hj)).elim
     · exact (lt_irrefl p (held p hj)).elim
-
-#print axioms childRequestAt_extension
-#print axioms terminalRequestAt_extension
 
 end Hilbert16.CleanRoom

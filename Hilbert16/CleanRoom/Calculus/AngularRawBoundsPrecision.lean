@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LayerPlanLaws
-import Hilbert16.OneRateLayers.ChartResponse
 import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.RawBoundsTransport
+import Hilbert16.CleanRoom.Calculus.LayerPlanLaws
 /-! # Raw bounds that retain a specified source precision
 
 Combining the scale, growth, transition and source estimates raises
@@ -22,7 +10,6 @@ bounds keep the precision of the chosen source decomposition.
 Source: 03-separation.tex:91–112,149–204; 04-calculus.tex:42–77,455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -337,10 +324,5 @@ theorem rawPacketBounds_unweaken_truncation_with_precision
         ⟨bounds.source_precision i sign j α hα word hw direction q,
           bounds.source_cost_lower i sign j α hα word hw direction q⟩)
   exact ⟨B, hconstant, hthreshold, hprecision, every, cuts⟩
-
-#print axioms exists_rawPacketBounds_planned_atLabelRates
-#print axioms rawPacketBounds_unweaken_atLabelRates
-#print axioms exists_rawPacketBounds_planned_with_precision
-#print axioms rawPacketBounds_unweaken_truncation_with_precision
 
 end Hilbert16.OneRateLayers

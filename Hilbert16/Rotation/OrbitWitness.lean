@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
-import Hilbert16.Flows.PeriodicExtension
-import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.ChartVariation
 import Hilbert16.Rotation.CompactFamily
-import Hilbert16.Rotation.ReturnChart
-import Hilbert16.Rotation.Section
 /-!
 # Periodic witnesses for analytic return roots
 

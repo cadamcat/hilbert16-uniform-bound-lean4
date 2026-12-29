@@ -1,35 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
 import Hilbert16.PowerAnnuli.Additive.LetterPres
-import Hilbert16.PowerAnnuli.Additive.LetterRaw
-import Hilbert16.PowerAnnuli.Additive.LetterRead
-import Hilbert16.PowerAnnuli.Additive.Pending.ReadAnalytic
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.Long.LongPresentation
 import Hilbert16.PowerAnnuli.Long.LongSystem
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortTower
 /-!
 # Residual additive letters: `exists_addSystem`
 -/

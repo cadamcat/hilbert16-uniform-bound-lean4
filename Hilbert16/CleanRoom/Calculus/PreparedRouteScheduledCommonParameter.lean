@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonFree
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonInsertion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCorrection
 /-! # Identifying the same insertion at different ordinary dimensions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -111,8 +96,5 @@ theorem ScheduledSameInput.displacement (pair : ScheduledSameInput E Y ξ η)
     exact lim
   · exact scheduled_free_difference start strict clock j i eq.symm
 
-
-#print axioms scheduled_matching_parameter
-#print axioms ScheduledSameInput.displacement
 
 end Hilbert16.CleanRoom.Route

@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
-import Hilbert16.CleanRoom.Calculus.TwoPointStrips
-import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.Tools.JointLawComplexTargetStrips
-import Hilbert16.CleanRoom.Tools.JointLawEarlyTargetStrips
 import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Original
+import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
+import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
 /-! # Two-point strips with ordinary data controlled on anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -255,8 +238,5 @@ theorem controlledFamily_twoPointWindowStrips (A : ControlledPacketTests F b R �
       exact ⟨μ, fun a close => ⟨(atWindow a close).1, (atWindow a close).2.2⟩⟩
     · obtain ⟨μ, atWindow⟩ := windows L
       exact ⟨μ, fun a close => (atWindow a close).2.1⟩
-
-#print axioms controlledFamily_windowTargetStrips
-#print axioms controlledFamily_twoPointWindowStrips
 
 end Hilbert16.CleanRoom.JointGrowth

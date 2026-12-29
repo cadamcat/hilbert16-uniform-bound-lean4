@@ -1,4 +1,3 @@
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.DirectionBounds
 import Hilbert16.AdditiveA.Pending.RadialTransport
 import Hilbert16.AdditiveA.Pending.SegmentRe
@@ -46,11 +45,6 @@ theorem PathTransport.mono {μ μ' : ℂ → ℂ} {C : ℝ} {V : Set ℂ} {a b :
   obtain ⟨h1, h2⟩ := h.2 f f' hf hle
   exact ⟨h1.trans (mul_le_mul_of_nonneg_left hγ (by positivity)),
     h2.trans (mul_le_mul_of_nonneg_left hγ (by positivity))⟩
-
-theorem PathTransport.refl (μ μ' : ℂ → ℂ) (C : ℝ) (V : Set ℂ) (a : ℂ) :
-    PathTransport μ μ' C V a a 1 := by
-  refine ⟨zero_le_one, fun f f' _ _ => ?_⟩
-  simp
 
 theorem pathTransport_ray {μ μ' : ℂ → ℂ} {C : ℝ} {V : Set ℂ} (hC : 0 ≤ C)
     (hμ : ∀ ζ ∈ V, HasDerivAt μ (μ' ζ) ζ) {ε a b : ℝ} (hε : ε = 1 ∨ ε = -1) (ha : 0 < a)

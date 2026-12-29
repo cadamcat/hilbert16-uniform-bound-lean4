@@ -1,50 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleMargin
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastBaseUniformBound
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastInverseSlopeDisk
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.ChargeExpansion
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.DiskMarginWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.DiskRemainder
 import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.FalseLayers
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.GradedTail
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.LowDegreeTerms
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.StepsAdditive
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.TrueExpansion
-import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail
-import Hilbert16.MixedLayers.Weighted.Pending.FastChartUniversalGraph
-import Hilbert16.MixedLayers.Weighted.Pending.FastEndpointDisk
 import Hilbert16.MixedLayers.Weighted.Pending.FastEndpointGevrey
-import Hilbert16.MixedLayers.Weighted.PoleDefs
+import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.LowDegreeTerms
+import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.ChargeExpansion
+import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail
+import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.DiskRemainder
+import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.GradedTail
+import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.TrueExpansion
 /-!
 # The two stages of a natural charge at a point of the bin
 
@@ -105,14 +66,6 @@ private theorem fastMonomial_smul {d : ℕ} (t : ℂ) (X : ComplexSpace d) (μ :
 private theorem additiveFastDegree_add {d : ℕ} (μ ν : Fin d → ℕ) :
     additiveFastDegree (fun t => μ t + ν t) = additiveFastDegree μ + additiveFastDegree ν := by
   simp [additiveFastDegree, Finset.sum_add_distrib]
-
-private theorem stageWeight_scale {S : MixedSpec} (t : ℂ) (X : ComplexSpace (S.left.count + S.right.count))
-    (Dv LDv : ℂ) (z : StageIdx S) :
-    stageWeight (t • X) Dv LDv z = stageWeight X Dv LDv z * t ^ stageDeg z := by
-  unfold stageWeight stageDeg
-  rw [fastMonomial_smul, additiveFastDegree_add]
-  ring
-
 
 /-- A charge bound per degree: the left and right charges of a fast index are at most a fixed multiple of its degree. -/
 private def chargeRate (S : MixedSpec) : ℝ :=
@@ -266,7 +219,6 @@ private theorem stageDiff_core {Z : Type*} (deg : Z → ℕ) (eN τ : Z → ℂ)
   have e1 := norm_sub_le ((A₁ - B₁) + A₂) B₂
   have e2 := norm_add_le (A₁ - B₁) A₂
   linarith
-
 
 open Lean in
 local macro "cutoffTailHelper% " n:ident : term => do
@@ -473,7 +425,6 @@ private theorem stageFalseGraded_zero (h : S.damped = true) (Φ : MixedFastChart
       rw [hgr]
       ring
     · simp [heN, hz, fastEndpointFactor]
-
 
 set_option maxHeartbeats 2000000 in
 /-- At a separated point of bin `p` inside the `3/2` rooms whose ratio exceeds `128 ε 2^p`, the stage-false and

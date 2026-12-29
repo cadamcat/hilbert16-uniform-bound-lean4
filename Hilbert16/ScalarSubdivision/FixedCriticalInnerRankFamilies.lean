@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.BoxStateRestriction
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FixedCriticalInnerFamilies
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
 import Hilbert16.ScalarSubdivision.InnerBoxRank
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.PreparedInnerSlopeBoxes
-import Hilbert16.ScalarSubdivision.PreparedSmallSlopeFamily
+import Hilbert16.ScalarSubdivision.FixedCriticalInnerFamilies
+import Hilbert16.ScalarSubdivision.BoxStateRestriction
 import Hilbert16.ScalarSubdivision.SelectedInnerRankFamilies
 /-! # Strictly decreasing inner ranks in a fixed full preparation -/
 
@@ -98,8 +83,5 @@ theorem FullCriticalPreparation.inner_rank_response (F : FullCriticalPreparation
   rcases hfamily c with hzero | ⟨hne, D, hD⟩
   · exact Or.inl hzero
   · exact Or.inr ⟨hne, fun Q hsub => D.exists_restrict_rank hD Q hsub⟩
-
-#print axioms FullCriticalPreparation.inner_rank_family
-#print axioms FullCriticalPreparation.inner_rank_response
 
 end Hilbert16.ScalarSubdivision

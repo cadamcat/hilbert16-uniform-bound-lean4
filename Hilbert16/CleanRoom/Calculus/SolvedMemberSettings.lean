@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
-import Hilbert16.Retest.PrefixSupport
 /-! # The constants of a solved member exist
 
 Every solved member has its constants for any positive constant of the rates. Its old core is an atom of the frame of the context, so
@@ -31,7 +13,6 @@ positive ones. The closure values of the owning seeds are positive and finitely 
 the exponents of the nodes.
 Source: `04-calculus.tex:291–306,407–429,494–537,1060–1084`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -115,7 +96,5 @@ theorem exists_memberSetting (frameCut : PacketRestriction S.context Ko) (X : So
       p1 := p1
       least := hp }
   exact ⟨M, rfl⟩
-
-#print axioms exists_memberSetting
 
 end Hilbert16.CleanRoom.Series

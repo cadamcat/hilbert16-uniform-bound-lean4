@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The shape of a request
 
 The labels, domain uses, transitions and words of a request, without its numerical controls: what

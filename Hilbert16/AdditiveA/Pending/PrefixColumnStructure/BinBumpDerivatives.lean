@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
 /-! # Uniform bounds for the derivatives of the bin weight -/
 
 noncomputable section

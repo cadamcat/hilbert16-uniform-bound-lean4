@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedCutStates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedRecut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedCutStates
 /-! # Actual cut-state margins on the same previously chosen source -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -59,26 +51,5 @@ theorem mixed_damped_prepared_source_state_cut
   filter_upwards [hstates] with n hn
   exact ⟨hn.1,hn.2.1.trans_le hε₁,hn.2.1.trans_le hε₂,
     hn.2.2.trans_le hε₁,hn.2.2.trans_le hε₂⟩
-
-/-- Original terminal data construct one canonical source BEFORE the
-cut, then place both actual cut states in that SAME source's fixed
-input room. No new state or source hypothesis is needed.
-Source: 08-mixed.tex:3–65; 10-terminal.tex:890–945,973–1029. -/
-theorem mixed_damped_original_state_source (hdamp : S.damped = true)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain)
-    (limit : Space a) (converges : Tendsto
-      (fun n => (PrimitiveCertificate.mixed S C).withoutClocks (sequence n)) atTop (𝓝 limit))
-    (largeL : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (largeW : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop atTop)
-    (ratio : (∃ r : ℝ, 0 ≤ r ∧ Tendsto
-      (fun n => (C.layout (sequence n)).2.1/(C.layout (sequence n)).1) atTop (𝓝 r)) ∨
-      Tendsto (fun n => (C.layout (sequence n)).2.1/(C.layout (sequence n)).1) atTop atTop) :
-    ∃ V : MixedDampedPreparedSource C sequence limit, MixedDampedCutStateMargins C V := by
-  obtain ⟨V⟩ := mixed_damped_original_prepared_source C hdamp sequence admitted limit converges
-    largeL largeW ratio
-  obtain ⟨V',hsource,hcut,hmargins⟩ := mixed_damped_prepared_source_state_cut C V hdamp working
-    admitted largeL largeW ratio
-  exact ⟨V',hmargins⟩
 
 end Hilbert16.RawPackets

@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayState
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Choosing the required orders before the receiving chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -69,9 +59,6 @@ theorem comp (grows : StrictMono index') (h : ScheduledCanReplay D U old index u
   obtain ⟨W, S, ⟨state⟩, ⟨P⟩⟩ := first R (index' ∘ t) (grows.comp ht) tick ready
   obtain ⟨Z, J, done, ⟨Q⟩⟩ := next S (t ∘ P.clock) (ht.comp P.strict) P.indices state
   exact ⟨Z, J, done, ⟨P.comp (tick' := t) Q (by rw [state.size]; omega)⟩⟩
-
-#print axioms refl
-#print axioms comp
 
 end ScheduledCanReplay
 

@@ -1,10 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Atoms
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
 /-! # An inner factor as an atom -/
 
 noncomputable section
@@ -269,4 +263,3 @@ theorem SlowChargeAtom.exists_ofInner {a : ℕ} {d : ℕ} {r θ₀ s₀ α₀ : 
   rw [chargePrefactor_zero, one_mul]
 
 end Hilbert16.AdditiveB
-

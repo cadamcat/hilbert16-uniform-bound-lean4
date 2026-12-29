@@ -1,32 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BandCompatibilityWitness
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialChartBandGeometry
 import Hilbert16.ChartRoomContinuation.InitialContinuousSetupContours
-import Hilbert16.ChartRoomContinuation.InitialMatchedSideBarrier
-import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
-import Hilbert16.ChartRoomContinuation.InitialRoomAtCut
-import Hilbert16.ChartRoomContinuation.InitialRootGeometryAtCut
 import Hilbert16.ChartRoomContinuation.InitialShiftedAdmissiblePowerGeometry
+import Hilbert16.ChartRoomContinuation.InitialRootGeometryAtCut
+import Hilbert16.ChartRoomContinuation.InitialMatchedSideBarrier
+import Hilbert16.ChartRoomContinuation.InitialRoomAtCut
 import Hilbert16.ChartRoomContinuation.InitialShiftedControlsAtCut
-import Hilbert16.ChartRoomContinuation.InitialShiftedSixthPowerGeometry
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The initial chart bands on the prescribed forward range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -186,7 +166,5 @@ theorem initialAdmissibleChartBand_of_setup_at_cut
     exact initialMatchedChart_oldSide_le_shifted_side_same_power E T rooms ordinary S sign j
       (oldRoomLate sign j) column rfl weight power (matched j) freeLog
       (shiftPays.trans (shiftBounds _ column).2) value shiftPays facts.2.2.1 facts.2.2.2.1
-
-#print axioms initialAdmissibleChartBand_of_setup_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

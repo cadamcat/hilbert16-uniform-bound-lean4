@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
 import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.Retest.CoefficientFiber
+import Hilbert16.EliminationCharts.OrdinaryRequestRooms
 /-!
 # Composition of actual cofinal packet restrictions
 
@@ -116,8 +107,3 @@ theorem packetRestriction_comp (H : PacketRestriction C D) (K : PacketRestrictio
     rwa [Nat.sub_add_cancel (by omega : N ≤ a)] at h
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.rewriteRepresentative_value
-#print axioms Hilbert16.EliminationCharts.packetTargets_weaken
-#print axioms Hilbert16.EliminationCharts.packetTargets_restrict_tail
-#print axioms Hilbert16.EliminationCharts.packetRestriction_comp

@@ -1,6 +1,4 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
-import Hilbert16.Blueprint.Controls
 /-! # Owning-exponent fibers of the actual finite Taylor polynomial -/
 
 noncomputable section
@@ -48,26 +46,5 @@ theorem polynomial_weighted_children_grouped (children : Fin s → Finset ℝ) (
   apply Finset.sum_congr rfl
   intro u hu
   rw [(Finset.mem_filter.mp hu).2]
-
-/-- A lower bound on every retained input child gives the exact linear
-degree lower bound for the total exponent, including the empty word. -/
-theorem finiteTaylorExponent_ge {children : Fin s → Finset ℝ} {N : ℕ}
-    (c : ℝ) (hgap : ∀ i a, a ∈ children i → c ≤ a)
-    (u : FiniteTaylorIndex children N) :
-    (u.1.val : ℝ) * c ≤ finiteTaylorExponent u := by
-  have h := Finset.sum_le_sum (s := Finset.univ)
-    (fun q _ => hgap (u.2.1 q) (u.2.2 q).val (u.2.2 q).property)
-  simpa [finiteTaylorExponent] using h
-
-/-- A fixed support gap bounds the degree of every word in a fixed
-owning-exponent window before evaluating any coefficient or choosing a family. -/
-theorem finiteTaylorIndex_degree_lt {children : Fin s → Finset ℝ} {N cutoff : ℕ}
-    {c budget : ℝ} (hc : 0 < c) (hgap : ∀ i a, a ∈ children i → c ≤ a)
-    (hbudget : budget < (cutoff : ℝ) * c) (u : FiniteTaylorIndex children N)
-    (hu : finiteTaylorExponent u ≤ budget) : u.1.val < cutoff := by
-  have h := finiteTaylorExponent_ge c hgap u
-  by_contra hnot
-  have hge : (cutoff : ℝ) ≤ (u.1.val : ℝ) := by exact_mod_cast (Nat.le_of_not_gt hnot)
-  nlinarith
 
 end Hilbert16.AnalyticOperations.ArgumentTaylor

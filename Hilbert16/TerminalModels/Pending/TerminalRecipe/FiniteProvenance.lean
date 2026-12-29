@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
+import Hilbert16.RawPackets.PrimitiveChartSource
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.SemanticZeroConstruction
 /-! # Finite construction provenance of a terminal real field -/
 

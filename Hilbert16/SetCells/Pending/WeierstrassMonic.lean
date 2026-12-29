@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.RealPreparation
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.AnalyticDefs
 /-!
 # Weierstrass preparation on a product box around a point

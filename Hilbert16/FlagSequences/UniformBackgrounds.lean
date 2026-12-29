@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.Separation.Flags
 /-!
 # Uniform filters for bounded background variation
 
@@ -73,22 +69,5 @@ theorem stableBackgroundsOfHierarchy {m k : ℕ} {F : FlagSignature m k} {A : Fl
       divergent := hdiv M hM
       separated := hsep M hM }
     exact S.tendsto_affine_div_leading hc hbefore hbound
-
-/-- An all-free flag is stable under every bounded background variation.
-Source: 02-flags.tex:230–231. -/
-theorem all_free_background_stability {m k : ℕ} {F : FlagSignature m k}
-    (A : FlagSequence F) (V : RealBackgroundVariation A)
-    (hfree : ∀ i, i ∈ Set.range F.freeNode) : Nonempty (StableBackgroundScales V) := by
-  exact ⟨stableBackgroundsOfHierarchy V
-    (fun M _ i => variation_free_divergent V i (hfree i) M)
-    (fun M _ i j hij => variation_free_separated V i j (hfree i) (hfree j) hij M)⟩
-
-#print axioms background_time_tendsto
-#print axioms background_box_eventually
-#print axioms variation_free_value
-#print axioms variation_free_divergent
-#print axioms variation_free_separated
-#print axioms stableBackgroundsOfHierarchy
-#print axioms all_free_background_stability
 
 end Hilbert16.FlagSequences

@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedLastDependentRow
 import Hilbert16.CleanRoom.Calculus.PreparedRealLowerRate
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.Analysis.Blocks
 /-! # The real dependent-to-free boundary of a saturated flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -181,11 +171,5 @@ theorem controlledFamily_preparedSaturatedBoundary (anchors : PacketRegimeWitnes
   intro a t late ready β smooth hValue hRate P tail
   have known := ranges a t late ready β smooth hValue hRate tail
   exact ⟨known.1, known.2.1, known.2.2.1⟩
-
-#print axioms PacketRegimeWitness.freeRunToLeadingChild
-#print axioms controlledFamily_preparedSaturatedBoundary
-#print axioms controlledFamily_preparedSaturatedBoundaryRates
-#print axioms controlledFamily_preparedSaturatedBoundaryComparable
-#print axioms controlledFamily_preparedSaturatedBoundaryLeading
 
 end Hilbert16.CleanRoom

@@ -1,27 +1,17 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FrameExtendMap
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.MonomialPacket
+import Hilbert16.FrameMaps.Pending.KeepsJoins
+import Hilbert16.FrameMaps.Pending.MapEstimates
 import Hilbert16.FrameMaps.Pending.DisplayedMapScaleAssembly
-import Hilbert16.FrameMaps.Pending.FramePolynomialFamily
+import Hilbert16.FramePolynomial.RequestAvailability
 import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
+import Hilbert16.FrameMaps.Pending.ExtensionKeepsHeld
+import Hilbert16.FrameMaps.Pending.MapRecipe
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Atom
+import Hilbert16.FramePolynomial.Pending.FramePolyRoom
+import Hilbert16.FramePolynomial.Pending.FramePolyEstimates
+import Hilbert16.FramePolynomial.Pending.FramePolyRecipe
 /-! # Raw and monomial operands of a frame product family
 
 The `2 s` packets sit on the context: raw slot `finSumFinEquiv (Sum.inl j)` and

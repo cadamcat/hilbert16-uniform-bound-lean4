@@ -1,33 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularReservedSourceFactors
 import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.BandBoundsFactors
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolEstimates
-import Hilbert16.OwningSymbols.SymbolSourceOrigins
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandBounds
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandRootTransport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandTransitions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The common reserve of a finite band request
 
 The installed band assembly reads the root and exactly the requested
@@ -35,7 +9,6 @@ child tails. A single finite depth controls their original source terms.
 Source: 03-separation.tex:91–112,174–205; 04-calculus.tex:356–402,407–452.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -151,9 +124,5 @@ theorem symbolBandRoot_reserveTransport
   have h := retainedOrigins_reserve_factors B selected.val.toTailLabelBoundsOn selected.property
   rw [← pow_one B.joinReserve] at h
   exact ⟨selected.val, h⟩
-
-#print axioms bandTail_reserveTransport
-#print axioms bandRootEstimatesTransport_reserve
-#print axioms symbolBandRoot_reserveTransport
 
 end Hilbert16.CleanRoom

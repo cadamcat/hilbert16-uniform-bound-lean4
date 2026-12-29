@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
 import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWordStores
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
+import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
 /-! # The fitted plans of the retained word occurrences
 
 Each occurrence inherits its frame from the same head. At a fixed
@@ -25,7 +12,6 @@ reserve, so the profiled anchors use that very occurrence.
 Source: `03-separation.tex:91–112,142–147,1335–1354`;
 `04-calculus.tex:34–77,223–241,356–402,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -75,8 +61,5 @@ theorem ordinaryDomain_of_realRestriction {C : PacketCore Tag F n b} (regime : P
     rw [C.real_domain_product]
     simpa only [Fin.append_left, Fin.append_right] using And.intro ht free
   simpa only [Fin.append_left] using ((K.real_domain_product _).mp (inside real)).1
-
-#print axioms PreparedListAnswerData.nativePlan
-#print axioms ordinaryDomain_of_realRestriction
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,12 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.Flows.AnalyticReturn
-import Hilbert16.Flows.Basic
-import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.ParameterFlow
 import Hilbert16.Rotation.ParameterImplicit
 /-! # Physical flow germs at independently proposed endpoints -/
@@ -197,21 +193,5 @@ theorem exists_endpoint_flow_germ_in_region (V : PolynomialVectorField) (curve :
       ⟨div_nonneg ht.1 hτpos.le, (div_le_one hτpos).mpr ht.2⟩
     simpa [G, mul_div_cancel₀ t hτpos.ne'] using
       (hroom e he).2.2.2.2.2.2 (t / τ e) hs
-
-/-- A compact physical trajectory with a transverse final clock admits a
-flow germ for independently proposed endpoints, with its actual duration. -/
-theorem exists_endpoint_flow_germ (V : PolynomialVectorField) (curve : ℝ → Plane)
-    (hcurve : IsSolution V curve) (start finish : ℝ) (horder : start < finish)
-    (horizontal : Bool) (htrans : physicalClock horizontal (V.toFun (curve finish)) ≠ 0) :
-    ∃ G : EndpointFlowGerm V (endpointPair (curve start) (curve finish)),
-      G.time (endpointPair (curve start) (curve finish)) = finish - start ∧
-      ∀ t ∈ Icc (0 : ℝ) (finish - start),
-        G.flow (endpointPair (curve start) (curve finish)) t = curve (start + t) := by
-  obtain ⟨G, hactual, _⟩ := exists_endpoint_flow_germ_in_region V curve hcurve start finish horder
-    univ isOpen_univ (fun _ _ => mem_univ _) horizontal htrans
-  exact ⟨G, hactual⟩
-
-#print axioms exists_endpoint_flow_germ_in_region
-#print axioms exists_endpoint_flow_germ
 
 end Hilbert16.TerminalModels

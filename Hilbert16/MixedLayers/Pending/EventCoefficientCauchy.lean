@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.MixedLayers.TreeMajorant
+import Hilbert16.MixedLayers.PolydiscCauchy
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
 /-!
 # Cauchy estimate for the event coefficients
 -/

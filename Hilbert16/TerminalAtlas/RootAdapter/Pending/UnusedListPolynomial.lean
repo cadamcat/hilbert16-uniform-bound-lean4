@@ -1,48 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
 import Hilbert16.CleanRoom.Calculus.ListedLaw
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.OneCeilingFrameDatum
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawFrameReplyInputs
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMarkGerms
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialMember
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.CleanRoom.Tools.JointLawTerminalMarks
-import Hilbert16.CleanRoom.Tools.PassiveAnsweredDatum
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedPolynomialSeams
+import Hilbert16.CleanRoom.Tools.PassiveAnsweredDatum
 /-! # Identity transitions of an answered polynomial member
 
 An answer for a polynomial pays a prepared source demand in the common
@@ -50,7 +12,6 @@ ordinary room. Thus the raw identity of its operands at an unused node gives
 the identity on the polynomial's own histories and planned replies.
 Source: `04-calculus.tex:46–77,95–109,245–313,1109–1113,1133–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -141,9 +102,5 @@ theorem ListedLaw.polynomial_matchedRooms (law : ListedLaw C Y)
       framePoly_sameGerms X p (isContext ▸ h c₀) fun i => isInput i ▸ h (input i)
   exact S.polynomial_matchedRooms context admissions shapes X p c₀ isContext input isInput B
     finite.background_marks read node frame atlas chart operands
-
-#print axioms polynomialAnswer_unused
-#print axioms ListAnswers.polynomial_matchedRooms
-#print axioms ListedLaw.polynomial_matchedRooms
 
 end Hilbert16.CleanRoom.JointGrowth

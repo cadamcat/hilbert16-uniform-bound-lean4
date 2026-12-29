@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 /-!
 Maximum principles for separation estimates. The holomorphic barrier formulation
 applies to unbounded domains after boundedness of the function has been established;
@@ -98,5 +97,3 @@ theorem norm_le_of_bounded_of_holomorphic_barrier
     exact hweighted ε hε)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_le_of_bounded_of_holomorphic_barrier

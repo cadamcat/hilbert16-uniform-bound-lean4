@@ -1,48 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.GapBoundBands
-import Hilbert16.CleanRoom.Calculus.MemberControls
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SideChartCut
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedEvaluation
-import Hilbert16.CleanRoom.Calculus.SolvedGeometry
-import Hilbert16.CleanRoom.Calculus.SolvedMember
 import Hilbert16.CleanRoom.Calculus.SolvedTest
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFrameMembers
 import Hilbert16.CleanRoom.Calculus.WindowTrialColumnClose
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A solved member on an anchor-window trial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -352,7 +313,5 @@ theorem solvedWindowMember {Z : PacketCore G.graph.Lift F n b}
     rfl
 
 end SheetGraph
-
-#print axioms SheetGraph.solvedWindowMember
 
 end Hilbert16.CleanRoom

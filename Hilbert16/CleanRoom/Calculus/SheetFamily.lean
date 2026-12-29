@@ -1,48 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RootRoom
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.CutColumns
-import Hilbert16.CleanRoom.Calculus.EntireFreePath
 import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SheetHeights
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The graph of the recorded sheets on one family
 
 The far targets of a family of the new chart lie on the real branch of the graph. The first-band mark of a member
@@ -50,7 +9,6 @@ is the real determination, the real branch has common jets along the member, and
 the graph represents the contracted root of the old equations with the mark of the member.
 Source: `04-calculus.tex:46–77,663–709,795–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -301,10 +259,5 @@ theorem Family.rootClause (fam : G.Family A) (fit : G.InBox Q V) {N broad M : �
   exact ⟨rep, tube⟩
 
 end SheetGraph
-
-#print axioms SheetGraph.Family.exists_points
-#print axioms SheetGraph.Family.exists_firstMark
-#print axioms SheetGraph.Family.realClause
-#print axioms SheetGraph.Family.rootClause
 
 end Hilbert16.CleanRoom

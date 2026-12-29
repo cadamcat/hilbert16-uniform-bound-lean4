@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 import Hilbert16.PacketCalculus.TailScaleIndependence
+import Hilbert16.PacketCalculus.OwningDerivativeFunctions
 /-!
 # Independence of the owning symbols from discarded coordinates
 

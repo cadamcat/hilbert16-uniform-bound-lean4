@@ -1,10 +1,6 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeriesIndex
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Derivatives of the transition split
 
 The coefficient of a colored product of letter series is a finite sum of products of letter
@@ -14,7 +10,6 @@ changes and letter changes, and the weighted coefficients beyond the retained ex
 bounded accordingly in every requested derivative.
 Source: `04-calculus.tex:280–306,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -312,9 +307,5 @@ theorem splitSum_jet_le (hV : IsOpen V) {x : ComplexSpace d} (hx : x ∈ V) (N r
         · intro k _ _
           exact mul_nonneg (mul_nonneg (by positivity) (hbase k)) hGHε
     _ = _ := by rw [splitConstant, Finset.sum_mul]
-
-#print axioms seqCoeff_jet_le
-#print axioms seqCoeff_sub_jet_le
-#print axioms splitSum_jet_le
 
 end Hilbert16.CleanRoom.PositiveAnalytic

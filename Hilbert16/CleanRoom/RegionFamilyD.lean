@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AnalyticCompare
-import Hilbert16.CleanRoom.Hadamard
-import Hilbert16.CleanRoom.ParamIntegral
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.RegionCompose
 import Hilbert16.CleanRoom.RegionDeriv
 import Hilbert16.CleanRoom.RegionHadamard
-import Hilbert16.CleanRoom.RegionTools
 /-! # One growing family at two close argument maps of unbounded values -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -242,7 +234,5 @@ theorem comp_familyD {order A B Bg : ℕ} {g : ℕ → Space M → ℝ} {F F' : 
 
 
 end NearIn
-
-#print axioms NearIn.comp_familyD
 
 end Hilbert16.CleanRoom

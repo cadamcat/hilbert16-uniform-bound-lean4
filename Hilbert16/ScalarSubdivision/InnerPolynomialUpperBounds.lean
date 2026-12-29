@@ -1,4 +1,3 @@
-import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
 import Hilbert16.ScalarSubdivision.InnerTaylorIdentity
 /-! # Uniform upper bounds for normalized inner polynomials -/
 
@@ -30,8 +29,5 @@ theorem innerMonicPolynomial_norm_le {n : ℕ} (d : Fin (n + 1) → ℝ) {D R : 
     simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_pow]
     exact mul_le_mul (hcoeff j) (pow_le_pow_left₀ (norm_nonneg z) hz _)
       (pow_nonneg (norm_nonneg z) _) hD
-
-#print axioms innerPolynomialUpperBound_positive
-#print axioms innerMonicPolynomial_norm_le
 
 end Hilbert16.ScalarSubdivision

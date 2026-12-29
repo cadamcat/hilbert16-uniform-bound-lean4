@@ -1,46 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LMAvoid
-import Hilbert16.TerminalAnnuli.LMGraph
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MH1
-import Hilbert16.TerminalAnnuli.MH3
-import Hilbert16.TerminalAnnuli.MN1
 import Hilbert16.TerminalAnnuli.MN2
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.RoomMargins
-import Hilbert16.TerminalAnnuli.ShortAvoid
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Chained mixed letters: block invariance and the kernel row
 
@@ -348,59 +310,6 @@ theorem mnOut_avoid (hNf : 0 < Nf) (hNb : 0 < Nb) :
       (avoidsCoord_mul (avoidsCoord_constant _ _) (avoidsCoord_coordinate (hB 2))) hBw))
     (avoidsCoord_add (avoidsCoord_mul (avoidsCoord_constant _ _) hG4)
       (avoidsCoord_constant _ _))
-
-include hT hX hB hB2 hC hD in
-theorem mnArgs_avoid (hNf : 0 < Nf) (q : Fin NO) :
-    AvoidsCoord (mnArgs (Qc := Q) L0 hu i j N Z Δ ΔW κr D LO Bf Nf Rf hRf R3 hR3 q) s := by
-  have hXE := mnXE_avoid L0 hu i j N Z D M libM LU MU hthrU libU LO MO hthrO libO
-    Δ Bf Nf Rf hRf hT hX hB hC hD hNf
-  have hAOL : ∀ q, AvoidsCoord (mnAmpOL (Qc := Q) L0 hu i j N Z Δ ΔW κr D LO Bf Nf Rf hRf
-      R3 hR3 q) s := fun q => mnAmp_avoid L0 hu i j N Z D M libM LU MU hthrU libU LO MO
-    hthrO libO hX R3 hR3 hXE
-      (mnBO L0 hu N Z LO q * (ΔW / κr))
-      (wB2 L0 hu i j N Z 1 (mnA L0 hu N q) + wB L0 hu i j N Z 0 (mnBO L0 hu N Z LO q) +
-        wB L0 hu i j N Z 2 (mnBO L0 hu N Z LO q * Δ) +
-        wB2 L0 hu i j N Z 2 (mnBO L0 hu N Z LO q))
-      (by simp [Pi.add_apply, wB, wB2, supp1_avoid (hB2 1), supp1_avoid (hB 0),
-        supp1_avoid (hB 2), supp1_avoid (hB2 2)])
-      (mnBO L0 hu N Z LO q) q
-  have hAOR : ∀ q, AvoidsCoord (mnAmpOR (Qc := Q) L0 hu i j N Z Δ ΔW κr D LO Bf Nf Rf hRf
-      R3 hR3 q) s := fun q => mnAmp_avoid L0 hu i j N Z D M libM LU MU hthrU libU LO MO
-    hthrO libO hX R3 hR3 hXE
-      (-(mnA L0 hu N q * Δ) + 2 * (mnBO L0 hu N Z LO q * (ΔW / κr)))
-      (wT L0 hu i j N Z 2 (mnA L0 hu N q) + wB L0 hu i j N Z 0 (mnBO L0 hu N Z LO q) +
-        wB L0 hu i j N Z 2 (mnBO L0 hu N Z LO q * Δ) +
-        wB2 L0 hu i j N Z 2 (mnBO L0 hu N Z LO q))
-      (by simp [Pi.add_apply, wT, wB, wB2, supp1_avoid (hT 2), supp1_avoid (hB 0),
-        supp1_avoid (hB 2), supp1_avoid (hB2 2)])
-      (mnBO L0 hu N Z LO q) q
-  refine Fin.addCases (fun _ => ?_) (Fin.addCases (fun l => ?_) (Fin.addCases (fun l => ?_)
-    (Fin.addCases (fun _ => ?_) (fun t => ?_)))) q
-  · simp only [mnArgs, Fin.addCases_left]
-    exact avoidsCoord_mul (avoidsCoord_constant _ _) (avoidsCoord_add
-      (avoidsCoord_coordinate (hT 2)) (avoidsCoord_add
-        (avoidsCoord_mul (avoidsCoord_constant _ _) (avoidsCoord_coordinate (hB2 1)))
-        (avoidsCoord_constant _ _)))
-  · simp only [mnArgs, Fin.addCases_left, Fin.addCases_right]
-    exact hAOL _
-  · simp only [mnArgs, Fin.addCases_left, Fin.addCases_right]
-    exact hAOR _
-  · simp only [mnArgs, Fin.addCases_left, Fin.addCases_right]
-    exact avoidsCoord_constant _ _
-  · simp only [mnArgs, Fin.addCases_right]
-    induction t using Fin.lastCases with
-    | last => simp only [Fin.lastCases_last]; exact avoidsCoord_constant _ _
-    | cast t =>
-      simp only [Fin.lastCases_castSucc]
-      induction t using Fin.addCases with
-      | left u =>
-        simp only [Fin.addCases_left]
-        induction u using Fin.lastCases with
-        | last => simp only [Fin.lastCases_last]; exact avoidsCoord_coordinate (hB 2)
-        | cast v => simp only [Fin.lastCases_castSucc]; exact avoidsCoord_coordinate (hX _)
-      | right s' =>
-        simp only [Fin.addCases_right]
-        exact hAOL _
 
 include hT hX hB hB2 hC hD in
 theorem mnψE_avoid (hNf : 0 < Nf) (hNb : 0 < Nb) (q : Fin (NO + 1)) :

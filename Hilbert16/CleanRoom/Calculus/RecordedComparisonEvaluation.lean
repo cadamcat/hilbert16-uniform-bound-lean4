@@ -1,35 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 import Hilbert16.CleanRoom.Calculus.EvaluationFamilySum
-import Hilbert16.CleanRoom.Calculus.LoweredFamily
 import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
 import Hilbert16.CleanRoom.Calculus.RecordedPathComparison
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Evaluation families for the comparison of the recorded sheets
 Source: `04-calculus.tex:46–77,795–812,839–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -101,32 +77,6 @@ theorem comparisonEvaluation_of_keeps_at_rates {B : ControlledPacketTests F b Q 
     from funext fun i => (band i).symm]
   exact pay
 
-/-- If the chosen angular rooms preserve the reference data, one common
-threshold serves both their start condition and the recorded sheet estimates. -/
-theorem comparisonEvaluation_of_keeps {B : ControlledPacketTests F b Q ι}
-    (keeps : ∀ i, KeepsMember A i (B.test i)) (threshold : B.threshold = A.threshold)
-    {H : RateThreshold m} (commonH : CommonFar A H)
-    (starts : ∀ i t, (A.test i).workingAnchor - Q.backstep ≤ t → H.Ready (A.test i).path t →
-      (B.test i).workingAnchor - Q.backstep ≤ t)
-    (common : CommonFar B far)
-    (served : ComparisonFamilyServed G.graph broad N r B far
-      (fun i => G.comparisonMarking.band (B.test i))
-      (fun i => G.comparisonMarking.terminal (B.test i)) radius C c small) :
-    ∃ (far' : RateThreshold m)
-      (eval : GraphEvaluationFamily G.actual.problem.sourceDomain S.context.freeDomain A far'),
-      CommonFar A far' ∧ ComparisonFamilyServed G.graph broad N r eval.actual far'
-        (fun i => G.comparisonMarking.band (A.test i))
-        (fun i => G.comparisonMarking.terminal (A.test i)) radius C c small := by
-  obtain ⟨far, eval, shared, _, pay⟩ := comparisonEvaluation_of_keeps_at_rates (G := G)
-    keeps threshold commonH starts common (rates := {c}) (fun c' hc => by
-      have same : c' = c := hc
-      simpa only [same] using served)
-  exact ⟨far, eval, shared, pay c rfl⟩
-
 end SheetGraph
-
-#print axioms ComparisonFamilyServed.mono_far
-#print axioms SheetGraph.comparisonEvaluation_of_keeps_at_rates
-#print axioms SheetGraph.comparisonEvaluation_of_keeps
 
 end Hilbert16.CleanRoom

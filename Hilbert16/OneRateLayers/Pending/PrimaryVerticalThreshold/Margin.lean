@@ -1,4 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # Numerical floors for a primary vertical derivative

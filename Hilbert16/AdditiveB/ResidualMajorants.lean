@@ -1,10 +1,4 @@
-import Hilbert16.AdditiveA.LateralParts
 import Hilbert16.AdditiveB.Pending.ResidualMajorantAssembly
-import Hilbert16.AdditiveB.ResidualParts
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Fixed-side majorants of the residual coefficients
 

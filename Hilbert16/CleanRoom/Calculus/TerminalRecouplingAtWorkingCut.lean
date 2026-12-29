@@ -1,43 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
+import Hilbert16.PackageProofs.TerminalIsolation.PieceCentral
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalInheritedJoinCut
 import Hilbert16.CleanRoom.Calculus.TerminalInnerInputsClock
 import Hilbert16.CleanRoom.Calculus.TerminalPieceSourcesClock
-import Hilbert16.CleanRoom.Calculus.TerminalSeamSourcesClock
+import Hilbert16.Separation.TerminalRequestAt
 import Hilbert16.CleanRoom.Calculus.TerminalSeamsClock
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
+import Hilbert16.CleanRoom.Calculus.TerminalInheritedJoinCut
 import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.PackageProofs.TerminalIsolation.PieceCentral
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.PackageProofs.TerminalIsolation.RaisedBounds
-import Hilbert16.PackageProofs.TerminalIsolation.SeamOverlap
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.CoupledFamilyAssembly
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.CoupledPieceEvaluation
-import Hilbert16.Separation.Pending.GlueSourcesAtOfParts
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.Pending.UniformCollarWidths
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
 /-! # Terminal recoupling on the selected working windows
 Source: `03-separation.tex:91–112,270–294,435–500,1118–1147,1335–1392`.
 -/
@@ -320,7 +289,5 @@ theorem exists_terminal_inputs_recoupled_atWorkingCut (D : PacketData C) {ell : 
       (fun q sign => hKoK) (fun q sign => hc_co)
       hraw hjoins_lt hnorm hzeroth hfirst htaylor (fun _ => hwindow) hleading
   exact ⟨G, I, equal.symm ▸ clock_B, clock_B⟩
-
-#print axioms exists_terminal_inputs_recoupled_atWorkingCut
 
 end Hilbert16.CleanRoom

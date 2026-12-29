@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagSum
 /-!
 # Elementary facts about the ratio regime of a mixed substitution
 -/

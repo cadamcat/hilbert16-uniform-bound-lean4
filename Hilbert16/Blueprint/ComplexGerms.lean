@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Topology.Germ
-import Mathlib.Algebra.Ring.Subring.Basic
 /-!
 # Complex-valued ordinary analytic coefficient germs
 
@@ -132,32 +130,6 @@ def pullback (φ : E → F) (hφ : AnalyticAt ℝ φ x) (hxy : φ x = y) :
 theorem pullback_ofFun (φ : E → F) (hφ : AnalyticAt ℝ φ x) (hxy : φ x = y)
     (f : F → ℂ) (hf : AnalyticAt ℝ f y) :
     pullback φ hφ hxy (ofFun f hf) = ofFun (f ∘ φ) (hf.comp_of_eq hφ hxy) := rfl
-
-/-- The chain rule for a pullback uses the derivative of its coordinate map;
-the resulting ambient direction is allowed to vary with the ordinary point. -/
-theorem directionalDerivative_pullback [CompleteSpace F] (v : E) (φ : E → F)
-    (hφ : AnalyticAt ℝ φ x) (hxy : φ x = y) (f : ComplexOrdinaryGerm y) :
-    (directionalDerivative v (pullback φ hφ hxy f)).val =
-      ((fun z => fderiv ℝ (representative f) (φ z) (fderiv ℝ φ z v)) :
-        Germ (𝓝 x) ℂ) := by
-  have hpb : pullback φ hφ hxy f =
-      ofFun ((representative f) ∘ φ)
-        ((analytic_representative f).comp_of_eq hφ hxy) := by
-    conv_lhs => rw [← ofFun_representative f]
-    rfl
-  rw [hpb, directionalDerivative_ofFun]
-  apply Germ.coe_eq.mpr
-  have ht : Tendsto φ (𝓝 x) (𝓝 y) := hxy ▸ hφ.continuousAt
-  filter_upwards [hφ.eventually_analyticAt,
-    ht.eventually (analytic_representative f).eventually_analyticAt] with z hz hgz
-  exact congrArg (fun L : E →L[ℝ] ℂ => L v)
-    (fderiv_comp z hgz.differentiableAt hz.differentiableAt)
-
-#print axioms complexAnalyticGermSubring
-#print axioms directionalDerivative
-#print axioms directionalDerivative_zero
-#print axioms pullback
-#print axioms directionalDerivative_pullback
 
 end ComplexOrdinaryGerm
 end Hilbert16.Blueprint

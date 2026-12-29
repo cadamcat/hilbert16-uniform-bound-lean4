@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
@@ -15,35 +8,9 @@ import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticChart
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticSources
-import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseFit
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledFitHistory
 import Hilbert16.CleanRoom.Calculus.ScheduledFixedWords
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledFreeCeilings
-import Hilbert16.CleanRoom.Calculus.ScheduledFreeSources
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
+import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticSources
 import Hilbert16.CleanRoom.Calculus.ScheduledPricedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledRecordedClass
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedSources
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 /-! # The common chart and answer data for an analytic append
 
 A wider power supplies the cleanup windows. At the working power
@@ -53,7 +20,6 @@ and the precision of every selected occurrence.
 Source: `03-separation.tex:91–112,142–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,223–241,407–432,494–537,623–652,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -156,8 +122,5 @@ theorem ScheduledSourcedChart.analyticInventory (old : ScheduledSourcedChart V n
   subst L
   exact old.analyticInventoryAt c input H rm free ordinary isContext isInput positive windows preserves
     finSuccEquivLast finSuccEquivLast.injective inside
-
-#print axioms ScheduledSourcedChart.analyticInventoryAt
-#print axioms ScheduledSourcedChart.analyticInventory
 
 end Hilbert16.CleanRoom.Route

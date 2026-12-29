@@ -1,35 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayOutputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAlignment
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorExecution
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLeaves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLineAfter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorUnitStore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayOutputs
 /-! # The combined transverse and lower maps of the replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -120,14 +92,6 @@ theorem jets {order target : ℕ} (le : order + (target + 1) ≤ requested) :
         monomialValue X.result.field X.final.width x ^ target := by
   simp only [X.ordinary]
   exact X.span.ordinary_jets le
-
-#print axioms strict
-#print axioms indices
-#print axioms root
-#print axioms width
-#print axioms equation
-#print axioms ordinary
-#print axioms jets
 
 end ScheduledTaylorExecution
 end Hilbert16.CleanRoom.Route

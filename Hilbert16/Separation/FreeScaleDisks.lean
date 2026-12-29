@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.DerivativeBudget
 import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FreeCorrections
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.ReciprocalDisks
+import Hilbert16.Separation.DerivativeBudget
 /-!
 The good-contour cosine equation gives original disks at each scale's own
 rate. The original free exponentials are holomorphic and uniformly bounded
@@ -276,27 +262,4 @@ theorem exists_free_exp_own_rate_derivative_threshold (Q : CoupledQuantitativeCo
     (le_div_iff₀ (A.test i).geometry.constant_positive).mpr (by nlinarith only [hproduct, href])
   exact hdiv.trans ((A.test i).geometry.real_rate_bounds true j j v hvroom).1
 
-/-- An arbitrary actual retained free-scale proxy differs from the SAME
-original free exponential only by its supplied absolute correction error. -/
-theorem norm_proxy_free_scale_sub_free_exp (B : CoupledProxyFamily G)
-    (Q : CoupledQuantitativeControl G) {i : ι} (t : Fin k) (hindex : p ≤ F.freeNode t)
-    {z : ℂ} (hz : z ∈ B.domain i) :
-    ‖B.scale i (F.freeNode t) z - Complex.exp ((A.test i).path.freeLog z t)‖ ≤
-      B.error.value z.re := by
-  have hraw : B.rawRate i (F.freeNode t) z = Complex.exp ((A.test i).path.freeLog z t) := by
-    obtain ⟨sign, hsign⟩ := hz
-    have hold := (B.narrowing i).coupled_subset sign hsign
-    rw [B.rate_on i sign (F.freeNode t) hindex hsign]
-    exact (fullCoupledRate_eqOn Q i sign (F.freeNode t) hindex hold).symm.trans
-      (fullCoupledRate_free_eqOn Q i t hindex ⟨sign, hold⟩)
-  simpa only [hraw] using B.scale_approximation i (F.freeNode t) z hindex hz
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.good_height_ge_quarter_reciprocal_rate
-#print axioms Hilbert16.Separation.side_height_gt_quarter_reciprocal_rate
-#print axioms Hilbert16.Separation.closedBall_subset_original_coupled_of_local_bounds
-#print axioms Hilbert16.Separation.norm_free_exp_le_own_reference
-#print axioms Hilbert16.Separation.norm_iteratedDeriv_free_exp_le_of_local_bounds
-#print axioms Hilbert16.Separation.exists_free_exp_own_rate_derivative_threshold
-#print axioms Hilbert16.Separation.norm_proxy_free_scale_sub_free_exp

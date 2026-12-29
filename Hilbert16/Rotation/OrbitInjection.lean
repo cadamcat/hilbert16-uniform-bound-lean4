@@ -1,10 +1,3 @@
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.Flows.PeriodicExtension
-import Hilbert16.Rotation.OrbitWitness
-import Hilbert16.Rotation.ReturnChart
-import Hilbert16.Rotation.ReturnGeometry
-import Hilbert16.Rotation.Section
 import Hilbert16.Rotation.UniformCrossings
 /-!
 # Distinct section coordinates give distinct nearby orbit images

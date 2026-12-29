@@ -1,9 +1,6 @@
 import Hilbert16.AdditiveB.FormalParts
 import Hilbert16.AdditiveB.Pending.NeighborOfAnchor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Neighbouring anchors of the actual residual coefficients
 

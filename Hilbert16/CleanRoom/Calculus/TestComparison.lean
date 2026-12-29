@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DeterminationComparison
 import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
 import Hilbert16.CleanRoom.Calculus.TargetTrials
 import Hilbert16.CleanRoom.Calculus.TaylorJetGap
 /-! # Two tests with the same real reference jets
@@ -15,7 +9,6 @@ same jets at the column. Then the backgrounds of a band of the two tests at the 
 the logarithms of the retained nodes. On the band proper the own scales agree up to a factor two.
 Source: `02-flags.tex:352–364,389–404`; `03-separation.tex:149–172`; `04-calculus.tex:46–57,95–127,223–241,663–709`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -368,8 +361,5 @@ theorem exists_shared_scale (A : ControlledPacketTests F b R ι) (A' : Controlle
     linarith [re.2]
   · change (D'.scale j z).re ≤ 2 * (D.scale j z).re
     linarith [re.1]
-
-#print axioms exists_close
-#print axioms exists_shared_scale
 
 end Hilbert16.CleanRoom.ScaleLoss

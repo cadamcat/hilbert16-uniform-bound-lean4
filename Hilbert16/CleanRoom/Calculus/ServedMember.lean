@@ -1,37 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
 import Hilbert16.CleanRoom.Calculus.CanonicalNativeChartTest
-import Hilbert16.CleanRoom.Calculus.PreparedContourRegime
-import Hilbert16.CleanRoom.Calculus.PreparedNativeAnalyticStrip
-import Hilbert16.CleanRoom.Calculus.PreparedNativeBackgroundDisk
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContourFamily
+import Hilbert16.CleanRoom.Calculus.PreparedNativeFamilyEstimates
+import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
 import Hilbert16.CleanRoom.Calculus.PreparedNativeContourThresholds
+import Hilbert16.CleanRoom.Calculus.TrialPointReads
 import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
 import Hilbert16.CleanRoom.Calculus.ReferenceValuesAt
-import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
-import Hilbert16.CleanRoom.Calculus.StripTrialBackground
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 /-! # A test of the initial chart at a trial point
 
 One common numerical threshold serves the initial chart at every usable point of a reference family
@@ -41,7 +17,6 @@ own usable band.
 Source: `02-flags.tex:289–364,581–697,729–835`; `04-calculus.tex:46–127,223–241,695–855,927–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -359,46 +334,5 @@ theorem controlledFamily_servedMembers_uniform (anchors : PacketRegimeWitness C�
   · rw [loweredDomain, (bounds l).1, inter_self]
   · rw [loweredValue, (bounds l).2.1, bg, ordinary]
   · exact (startG.trans start).trans (atLower cutL readyL)
-
-
-/-- One common threshold serves the initial chart at every usable point of a tuned family. Where the threshold is
-ready at the given lower end of the start, past the cut of the member, the test starts there.
-Source: `02-flags.tex:289–364,581–697,729–835`; `04-calculus.tex:46–127,223–241,695–855,927–939`. -/
-theorem controlledFamily_servedMembers (anchors : PacketRegimeWitness C₀)
-    (A : ControlledPacketTests F b₁ R₁ ι) (E : FlagChartExtension C)
-    (core : PacketCore (FlagLift F) F n b) (supplies : RootFrame.SuppliesCanonically core E)
-    (second : 2 ≤ R₁.jetOrder) (orders : W.jetOrder + W.taylorOrder + 2 ≤ R₁.jetOrder + R₁.taylorOrder)
-    (depth : 7 ≤ R₁.taylorOrder)
-    (tuned : ∀ a, TunedFreeRules (A.test a).path)
-    {weight inner width : ℝ} (weightLarge : 2 ≤ weight) (requested : W.minimumSideWeight ≤ weight)
-    (dominance : ∀ r j, 0 < F.coefficient r j →
-      2 + (∑ l, |F.coefficient r l|) / F.coefficient r j ≤ weight)
-    (sides : ∀ a, weight ≤ (A.test a).geometry.sideWeight)
-    (powers : ∀ a, (A.test a).geometry.sidePower ≤ inner) (innerTop : inner < 4)
-    (angles : ∀ a i, (A.test a).geometry.epsilon i ≤ W.maximumJoinEpsilon i / 4)
-    (positive : 0 < width) {K : Set (ComplexSpace n)} (compact : IsCompact K)
-    (fit : K ⊆ E.domain ∩ W.ordinary.larger) :
-    ∃ (H : RateThreshold m) (constant bound : ℝ) (power : ℕ) (error : VanishingModulus), CommonFar A H ∧
-      ∀ a sign j z, z ∈ usablePacketBand (A.test a) sign j → 0 ≤ signedHeight sign z →
-        H.Ready (A.test a).path z.re →
-        ∀ (O : OrdinaryTest n b W.jetOrder) (lower : ℝ), O.domain = interpolationStrip width →
-          MapsTo O.value (interpolationStrip width) K → (∀ u, O.real_reference u ∈ ball b E.radius) →
-          lower < z.re → O.start ≤ lower → (A.test a).workingAnchor - R₁.backstep ≤ lower →
-          (A.test a).path.anchor - W.backstep ≤ lower →
-          (∀ l r, r ≤ 7 → realJet r (fun t : ℝ => E.background (O.value t) l) z.re =
-            realJet r (fun t => ((A.test a).path.referenceBackground t l : ℂ)) z.re) →
-          ∃ S : ServedMember E core W (A.test a).path O lower sign j z width weight constant bound 4 power error
-            {p | ((A.test a).geometry.room sign p).good z.re - ((A.test a).geometry.room sign p).collarWidth z.re <
-              signedHeight sign z},
-            (A.test a).workingAnchor - R₁.backstep < lower → H.Ready (A.test a).path lower →
-              S.test.geometry.commonStart = lower := by
-  obtain ⟨constant, bound, power, uniform⟩ := controlledFamily_servedMembers_uniform anchors E core supplies (by norm_num) le_rfl
-    weightLarge requested dominance positive compact fit A.commonBound A.polylogBound A.anchorFloor
-  obtain ⟨H, error, common, serve⟩ := uniform A second orders depth tuned sides inner innerTop powers angles le_rfl le_rfl
-    le_rfl
-  exact ⟨H, constant, bound, power, error, common, serve⟩
-
-#print axioms controlledFamily_servedMembers_uniform
-#print axioms controlledFamily_servedMembers
 
 end Hilbert16.CleanRoom

@@ -1,6 +1,4 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.TerminalAnnuli.ActualDecay
-import Hilbert16.TerminalAnnuli.MixedVariation
 /-!
 # Normalized displacement of actual logarithmic passages
 
@@ -103,8 +101,5 @@ theorem displacement_bound {W Fv : ℝ → ℝ} {A K m θL θR cl cr : ℝ} (hm 
         (-(2 / m) * cl * 1 + 2 / m * cr * Real.exp (-(m / 2) * (θR - θL)))) := by ring
     _ ≤ c * ((cl + cr) * (2 / m)) := mul_le_mul_of_nonneg_left key hc0
     _ = |A| * K * (cl + cr) * (2 / m) := by rw [hc]; ring
-
-#print axioms displacement_le_Icc
-#print axioms displacement_bound
 
 end Hilbert16.TerminalAnnuli

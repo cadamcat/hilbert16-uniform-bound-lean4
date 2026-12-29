@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Basic
 import Hilbert16.OwningSymbols.ColumnPoints
+import Hilbert16.IndependentDerivatives.Basic
 import Hilbert16.OwningSymbols.Pending.OpenTailRequestedFloor
-import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
-import Hilbert16.OwningSymbols.Pending.TailRequestedFloor
 import Hilbert16.OwningSymbols.Pending.TailRequestedItemFits
-import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.OwningSymbols.Pending.TailRequestedShape
 import Hilbert16.OwningSymbols.TailDemandWords
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The packet as a tail at its root
 
@@ -559,15 +532,6 @@ def packetTailCoreOfBase (C : PacketCore Tag F n b) (D : PacketData C) (hm : 0 <
     bounds := fun _ _ _ _ hW _ A E B _ _ _ => ⟨packetTailBounds hW A E B⟩
   }
 
-/-- The packet itself is a tail at its root: its own atlas, demand the requested
-part, evaluations those of the packet, growth and bounds those of the family (its
-transitions are the packet's uniform transitions, each retained child represented
-at its own evaluation lift). Source: 03-separation.tex:91–205; 04-calculus.tex:101–127. -/
-theorem packetTail_exists (C : PacketCore Tag F n b) (D : PacketData C) (hm : 0 < m) :
-    ∃ T : PacketTailCore C D ⟨0, hm⟩ 0 (fun sign => C.raw sign (rootLabel hm)),
-      T.atlas = C.toPacketAtlas := by
-  exact ⟨packetTailCoreOfBase C D hm, rfl⟩
-
 end Hilbert16.IndependentDerivatives
 
 namespace Hilbert16.OwningSymbols
@@ -577,9 +541,5 @@ open Hilbert16.Blueprint Hilbert16.IndependentDerivatives Hilbert16.PacketCalcul
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
   {π π' : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-
-theorem packetTailCoreOfBase_readsWords (hm : 0 < m) :
-    TailDemandReadsWords (packetTailCoreOfBase C D hm) :=
-  fun _ _ sub => sub
 
 end Hilbert16.OwningSymbols

@@ -1,27 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeWeight
 import Hilbert16.CleanRoom.Calculus.ScheduledChildUnshift
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.NumericalWeightThreshold
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # The common loss for removing the transition weight
 
 The opposite weight pays one margin in the exponent. The
 constant absorbs the full finite list of subwords.
 Source: `04-calculus.tex:291–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -71,7 +54,5 @@ theorem unshiftBound (O : FlagPacketResponse A seed)
   change _ * Real.exp (-(-a - η) * X) * (K * Real.exp (-(a + 2 * η) * X)) = _
   rw [mul_assoc, mul_left_comm (Real.exp _), ← Real.exp_add]
   rw [show -(-a - η) * X + -(a + 2 * η) * X = -η * X by ring]
-
-#print axioms unshiftBound
 
 end Hilbert16.CleanRoom.Route

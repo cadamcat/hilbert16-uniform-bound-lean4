@@ -1,5 +1,4 @@
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Topology.ContinuousOn
 import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.OMinimal.CellCharts
 /-!

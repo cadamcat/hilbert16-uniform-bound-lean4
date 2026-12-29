@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 /-! # Quantitative real root selection on a fixed interval -/
 
 noncomputable section
@@ -117,11 +114,5 @@ theorem exists_unique_root_of_derivative_variation
     intro t ht
     have h := (abs_le.mp (hvariation t ht)).2
     linarith
-
-#print axioms derivative_lower_bound_secant
-#print axioms derivative_lower_bound_distance
-#print axioms exists_unique_root_of_derivative_lower_bound
-#print axioms exists_unique_root_of_derivative_margin
-#print axioms exists_unique_root_of_derivative_variation
 
 end Hilbert16.ScalarSubdivision

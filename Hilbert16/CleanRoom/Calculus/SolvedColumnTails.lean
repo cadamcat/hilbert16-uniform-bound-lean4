@@ -1,32 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringSymbolPayments
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlainFamily
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.RestrictionBoundsBack
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.SymbolReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The owning tails of the old safe reply
 
 An owning symbol reads the context occurrence on the very same
@@ -37,7 +12,6 @@ Source: `03-separation.tex:149–205,1380–1392`;
 `04-calculus.tex:101–127,245–313,356–402`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -184,10 +158,5 @@ theorem exists_retained_symbol_column_payments (D : ProductRoom C) (data : Packe
   have clean : SafeColumn (D.ofEval (E₀ i)) (D.ofDifferentiatedBounds B₀).threshold (D.ofDifferentiatedBounds B₀).constant u :=
     ⟨safe.growth, safe.entering, safe.background_growth, safe.background_entering⟩
   exact write i u clean sign j α z below ready pt asked tag x size mass mark input prior
-
-#print axioms exists_symbol_column_payments
-#print axioms symbol_reads_at_sourceFloor
-#print axioms symbol_paid_at_sourceFloor_of_restricted
-#print axioms exists_retained_symbol_column_payments
 
 end Hilbert16.CleanRoom.Series

@@ -1,11 +1,9 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
 /-! # Finite polynomials in terminal atoms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers

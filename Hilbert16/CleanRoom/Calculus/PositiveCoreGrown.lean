@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
 import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Grown configurations within controls
 
 The response of a configuration has the label growth of every request which its working request extends, at the
@@ -20,7 +8,6 @@ request whose labels, uses, derivative words and transitions the working request
 within some controls, and its working request may ask the finite demands of a list of requests.
 Source: `03-separation.tex:149–156`; `04-calculus.tex:288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -36,12 +23,6 @@ def CoreConfiguration.Grown {D : PacketData C} {continuation : RoomComplexPathSu
   ∀ L : PacketRequest m n k b, L.GrowthExtension c.Q → ∃ H : RateThreshold m,
     (∀ e ∈ H.comparisons, RateGapExpression e.1) ∧
     PacketLabelGrowthAt c.O.family c.O.evaluation L H (D.uniform_forward_anchors.growthBound L)
-
-/-- The family of a configuration is within some controls. -/
-def CoreConfiguration.Within {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {room : Set (ComplexSpace n)} {words : PacketRequest m n k b} (c : CoreConfiguration D continuation room words) :
-    Prop :=
-  ∃ K : FamilyControls m, c.A.WithinControls K
 
 /-- The response of a configuration has the label growth of every request whose labels, uses, derivative words and
 transitions the working request asks, at the growth constant of the datum (the growth clause of the continuation on the
@@ -59,10 +40,5 @@ def CoreConfiguration.Demands {D : PacketData C} {continuation : RoomComplexPath
     {room : Set (ComplexSpace n)} {words : PacketRequest m n k b} (c : CoreConfiguration D continuation room words)
     (E : List (PacketRequest m n k b)) : Prop :=
   ∀ e ∈ E, JointGrowth.DemandsIn e (D.plan c.Q).working
-
-#print axioms CoreConfiguration.Grown
-#print axioms CoreConfiguration.Asked
-#print axioms CoreConfiguration.Demands
-#print axioms CoreConfiguration.Within
 
 end Hilbert16.CleanRoom

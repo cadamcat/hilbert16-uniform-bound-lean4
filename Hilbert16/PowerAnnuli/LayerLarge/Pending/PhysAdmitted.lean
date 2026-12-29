@@ -1,38 +1,13 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.PowerNozero.Family
 import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.Challenge
+import Hilbert16.BoxKernels.PowerNozero.Family
 import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.Pending.ActionDeriv
-import Hilbert16.PowerAnnuli.Additive.Pending.GammaConst
-import Hilbert16.PowerAnnuli.Additive.Pending.ResidualField
-import Hilbert16.PowerAnnuli.Additive.Pending.WeightBetween
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Point
 import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.PowerAnnuli.LogBase
+import Hilbert16.PowerAnnuli.Additive.Pending.ActionDeriv
+import Hilbert16.PowerAnnuli.LayerLarge.Point
+import Hilbert16.PowerAnnuli.Additive.Pending.GammaConst
+import Hilbert16.PowerAnnuli.Additive.Pending.WeightBetween
 import Hilbert16.PowerAnnuli.LogLargeBase
-import Hilbert16.PowerAnnuli.Pending.LogPowerDynamics
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # Residual layer points of trimmed bounded-ratio passages
 -/

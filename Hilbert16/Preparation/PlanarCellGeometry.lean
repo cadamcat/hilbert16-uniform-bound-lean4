@@ -1,9 +1,7 @@
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.GraphArcs
 import Hilbert16.Preparation.OpenRegions
 import Hilbert16.Preparation.ScalarCellTopology
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.VerticalArcs
 /-!
 # Geometry of planar analytic cells

@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.StateContactFirstJetRooms
-import Hilbert16.RegularSubdivision.Box.StateTerminalRooms
-import Hilbert16.RegularSubdivision.RegularRooms
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ContactBins
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.ContactPowerBounds
-import Hilbert16.ScalarSubdivision.PairedStateFirstJets
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.PreparedScaledContactInput
-import Hilbert16.ScalarSubdivision.PreparedScaledMonomialBounds
-import Hilbert16.ScalarSubdivision.PreparedScaledPureFields
-import Hilbert16.ScalarSubdivision.PreparedScaledPureJets
-import Hilbert16.ScalarSubdivision.PreparedScaledPureState
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 import Hilbert16.ScalarSubdivision.SmallTimeArguments
-import Hilbert16.ScalarSubdivision.StateContactArguments
-import Hilbert16.ScalarSubdivision.StateContactBaselineRooms
-import Hilbert16.ScalarSubdivision.StateContactFields
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
+import Hilbert16.ScalarSubdivision.PreparedScaledPureJets
+import Hilbert16.RegularSubdivision.Box.StateContactFirstJetRooms
+import Hilbert16.ScalarSubdivision.ContactPowerBounds
 /-! # Terminal argument rooms for complete normalized contact fields -/
 
 noncomputable section
@@ -116,7 +88,5 @@ theorem preparedScaledContact_firstJet_rooms_reg {C : Set (Space (a + 1))}
       · rfl
     rw [← heq]
     exact subset_closure ⟨x, hx, rfl⟩
-
-#print axioms preparedScaledContact_firstJet_rooms_reg
 
 end Hilbert16.ScalarSubdivision

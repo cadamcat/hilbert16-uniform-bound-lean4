@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStoredFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The retained chart after storing a formula -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -108,26 +88,5 @@ theorem afterStore_sameStage_of_slots {s : ℕ → ℕ} {before after : Fin (X.d
     change dist (H.endpoint.field.freeInput x) (H.endpoint.field.freeInput (B.point (read.storedMap.subsequence a))) < ε
     rw [← hit]
     exact (lt_min_iff.mp fr).1
-
-/-- The same-stage match retains its scalar arrays and composes its
-exact hit clock with that of the literal storage recut. The matched
-ordinary radius can be chosen once on the new product.
-Source: `04-calculus.tex:223–241,1121–1135`; `05-elimination.tex:233–269,715–729`. -/
-theorem afterStore_sameStage {s : ℕ → ℕ} (same : p.SameStage s) :
-    (afterStore H p valid read positive).SameStage (s ∘ read.storedMap.subsequence) := by
-  refine afterStore_sameStage_of_slots H p valid read positive same ?_
-  intro j
-  let old : Fin (d + 1) := p.slot j
-  have stored := read.stored_old_tree old
-  have retained := same.arrays j
-  constructor
-  · intro sign ν
-    exact (congrArg (fun tree => (tree.array sign).coeff (raiseExponent p.node ν)) stored).trans
-      (retained.1 sign ν)
-  · intro sign ν outside
-    exact (congrArg (fun tree => (tree.array sign).coeff ν) stored).trans
-      (retained.2 sign ν outside)
-
-#print axioms afterStore_sameStage
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
 import Hilbert16.PackageProofs.SourceRatios.RealRateIdentities
 /-!
 # Real Taylor errors at the first retained child

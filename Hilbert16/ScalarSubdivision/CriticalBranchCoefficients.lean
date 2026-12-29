@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualCriticalGraphs
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.GraphComposition
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScalarStateJets
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
+import Hilbert16.ScalarSubdivision.ActualCriticalGraphs
 /-! # Actual Taylor coefficients along regular critical branches -/
 
 noncomputable section
@@ -44,48 +27,6 @@ structure RegularCriticalBranch (P : ScalarIdentityPiece A) (B : UniformBoxForm 
   derivative_margin : ∀ q ∈ center.base,
     θ * scalarBoxScale P B (Fin.init q) (q (Fin.last a)) ≤
       |boxRealJet B (n + 1) (Fin.init q) (q (Fin.last a)) (center.center q)|
-
-def regularCriticalBranch_of_graphs (B : UniformBoxForm P) (n : ℕ) {θ : ℝ} (hθ : 0 < θ)
-    (G : FiniteAnalyticGraphs (regularScalarCriticalSet P B n θ)) (j : Fin G.count)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ G.base j}) :
-    RegularCriticalBranch P B n θ := by
-  let C : ClockBandCenter a := {
-    base := G.base j
-    base_definable := globallySubanalyticOn_domain (G.definable j)
-    fiber_open := hopen
-    center := G.function j
-    center_definable := G.definable j
-    center_analytic := G.analytic j }
-  have hactual (q : Space (a + 1)) (hq : q ∈ C.base) :
-      Fin.snoc q (C.center q) ∈ regularScalarCriticalSet P B n θ :=
-    (G.covers q (G.function j q)).mpr ⟨j, hq, rfl⟩
-  have hjet (q : Space (a + 1)) (hq : q ∈ C.base) (k : ℕ) :
-      scalarStateJet P k (Fin.snoc q (C.center q)) =
-        boxRealJet B k (Fin.init q) (q (Fin.last a)) (C.center q) := by
-    simpa only [boxRealJet, Fin.init_snoc, Fin.snoc_last] using
-      scalarStateJet_eq_extension P B (hactual q hq).1 k
-  refine {
-    center := C
-    margin_positive := hθ
-    clock_domain := fun q hq => ⟨C.center q, (hactual q hq).1⟩
-    center_room := fun q hq => ?_
-    jets_definable := ?_
-    root_identity := ?_
-    derivative_margin := ?_ }
-  · simpa only [Fin.snoc_last] using scalarCoordinateDomain_state_bound P B (hactual q hq).1
-  · intro k
-    have hs : GloballySubanalyticOn C.base (fun q => scalarStateJet P k (Fin.snoc q (C.center q))) := by
-      apply globallySubanalyticOn_snoc_comp
-      apply globallySubanalyticOn_mono (scalarStateJet_definable P B k) C.center_definable
-      intro y hy
-      have hmem := (hactual (Fin.init y) hy.1).1
-      rwa [← hy.2, Fin.snoc_init_self] at hmem
-    exact globallySubanalyticOn_eqOn hs (fun q hq => hjet q hq k)
-  · intro q hq
-    rw [← hjet q hq n]
-    exact (hactual q hq).2.1
-  · intro q hq
-    simpa only [Fin.init_snoc, Fin.snoc_last, hjet q hq (n + 1)] using (hactual q hq).2.2
 
 namespace RegularCriticalBranch
 
@@ -170,32 +111,6 @@ theorem jet_eq_extension (C : RegularCriticalBranch P B n θ)
     C.jet k q = (iteratedDeriv k (B.extension (Fin.init q) (q (Fin.last a)))
       (C.center.center q : ℂ)).re := rfl
 
-theorem coefficient_zero_eq_actual_field (C : RegularCriticalBranch P B n θ)
-    {q : Space (a + 1)} (hq : q ∈ C.center.base)
-    (hphysical : Fin.snoc q (C.center.center q) ∈ scalarCoordinateDomain P) :
-    C.coefficient 0 q = P.scalar (Fin.init q) (q (Fin.last a), C.center.center q) -
-      q (Fin.last a) * deriv (C.center.value (Fin.init q)) (q (Fin.last a)) := by
-  have hvalue := UniformBoxForm.extension_eq_coordinateValue P B (Fin.init q)
-    (q (Fin.last a)) (C.center.center q)
-    (by simpa only [Fin.snoc_init_self] using hphysical)
-  have hscalar : scalarCoordinateValue P (Fin.snoc q (C.center.center q)) =
-      P.scalar (Fin.init q) (q (Fin.last a), C.center.center q) := by
-    have ht : Fin.snoc q (C.center.center q) = Fin.append (Fin.init q)
-        (planeCoordinates (q (Fin.last a), C.center.center q)) := by
-      rw [scalarStateTuple_eq, Fin.snoc_init_self]
-    rw [ht]
-    simp [scalarCoordinateValue, planeCoordinates, Fin.init_snoc, Fin.snoc_last]
-  simp only [Fin.snoc_init_self] at hvalue
-  rw [coefficient, if_pos rfl, C.jet_eq_extension hq 0, iteratedDeriv_zero, hvalue, hscalar]
-  rfl
-
 end RegularCriticalBranch
-
-#print axioms regularCriticalBranch_of_graphs
-#print axioms RegularCriticalBranch.jet_definable
-#print axioms RegularCriticalBranch.coefficient_definable
-#print axioms RegularCriticalBranch.coefficient_zero
-#print axioms RegularCriticalBranch.coefficient_leading_ne_zero
-#print axioms RegularCriticalBranch.coefficient_zero_eq_actual_field
 
 end Hilbert16.ScalarSubdivision

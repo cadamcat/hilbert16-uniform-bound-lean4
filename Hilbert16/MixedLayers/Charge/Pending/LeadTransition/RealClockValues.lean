@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.ClockDecomposition
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FringeClock
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FringeClockAlgebra
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.PlanReserves
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.RealDetuning
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
+import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.ClockDecomposition
 /-! # Real affine-clock values at the planned expansion radius -/
 
 noncomputable section

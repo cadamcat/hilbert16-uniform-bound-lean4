@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.TerminalAnnuli.L2Displacement
 /-!
 # End-sums of profile amplitudes are `O(ε)`
@@ -32,8 +31,5 @@ theorem profile_end_sum_le_card {r : ℕ} (f : Fin r → ℝ) (s : Finset (Fin r
     have := Finset.card_le_univ s
     simpa using this
   linarith [mul_le_mul_of_nonneg_right h2 hε]
-
-#print axioms profile_end_sum_le
-#print axioms profile_end_sum_le_card
 
 end Hilbert16.TerminalAnnuli

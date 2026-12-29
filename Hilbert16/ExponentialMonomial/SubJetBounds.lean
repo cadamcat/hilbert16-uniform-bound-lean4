@@ -1,14 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.ExponentialMonomial.JetBoundDef
+import Hilbert16.ExponentialMonomial.Pending.JetBoundExp
 import Hilbert16.ExponentialMonomial.Pending.JetBoundAdd
 import Hilbert16.ExponentialMonomial.Pending.JetBoundConst
 import Hilbert16.ExponentialMonomial.Pending.JetBoundConstMul
-import Hilbert16.ExponentialMonomial.Pending.JetBoundExp
 import Hilbert16.ExponentialMonomial.Pending.JetBoundMul
-import Hilbert16.PacketCalculus.AmbientJetBounds
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.OutputEstimates
 /-!
 # Jet bounds along the sublists of one word
 
@@ -41,10 +35,6 @@ theorem nonneg {B : ℝ} (h : SubJetBound f x w B) : 0 ≤ B :=
 
 theorem mono {B B' : ℝ} (hB : B ≤ B') (h : SubJetBound f x w B) : SubJetBound f x w B' :=
   fun v hv => (h v hv).trans hB
-
-theorem sublist {B : ℝ} {w' : List (ComplexDerivativeSlot d)} (hw : w'.Sublist w)
-    (h : SubJetBound f x w B) : SubJetBound f x w' B :=
-  fun v hv => h v (hv.trans hw)
 
 theorem of_jetBound {N : ℕ} {B : ℝ} (hN : w.length ≤ N) (h : JetBound f x N B) :
     SubJetBound f x w B :=
@@ -337,7 +327,5 @@ theorem subJetBound_const_mul {f : ComplexSpace d → ℂ} {U : Set (ComplexSpac
     {w : List (ComplexDerivativeSlot d)} {A : ℝ} (hfA : SubJetBound f x w A) :
     SubJetBound (fun y => c * f y) x w ((2 : ℝ) ^ w.length * ‖c‖ * A) :=
   subJetBound_mul hU contDiffOn_const hf hx (subJetBound_const c x w) hfA
-
-#print axioms subJetBound_exp
 
 end Hilbert16.ExponentialMonomial

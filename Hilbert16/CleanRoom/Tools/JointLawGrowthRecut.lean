@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
 import Hilbert16.CleanRoom.Tools.JointLawGrowth
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
 /-! # Joint frame estimates on a smaller product room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -141,22 +125,5 @@ def recutAtom (X : FrameAtom C) {U : Set (Space n)} {V : Set (Space k)}
   logarithm_frame := X.logarithm_frame
   realLift_frame := X.realLift_frame
   freeDomain_frame := rfl
-
-/-- Recut the entire list on the same tests and keep its growth constants and pair weights. -/
-theorem recut_frame {Y : Fin s → FrameAtom C}
-    {seed : ∀ e i, PacketEvaluation (Y e).core (T.test i)}
-    (B : FrameEstimates T s Y seed (fun _ _ _ _ => True))
-    {U : Set (Space n)} {V : Set (Space k)}
-    (context : Inside C U V) (inside : ∀ e, Inside (Y e).core U V) (nonempty : V.Nonempty) :
-    let Z := fun e => recutAtom (Y e) context (inside e)
-    ∃ (seed' : ∀ e i, PacketEvaluation (Z e).core (T.test i))
-      (B' : FrameEstimates T s Z seed' (fun _ _ _ _ => True)),
-      B'.growthBound = B.growthBound ∧ B'.crossJoinWeight = B.crossJoinWeight := by
-  intro Z
-  let room := fun e => productOfInside (inside e) nonempty
-  let D := productOfInside context nonempty
-  exact ⟨_, product_frame B D room (fun _ => rfl), rfl, rfl⟩
-
-#print axioms recut_frame
 
 end Hilbert16.CleanRoom.JointGrowth

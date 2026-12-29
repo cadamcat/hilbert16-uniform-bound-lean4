@@ -1,39 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PlainWindowBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReply
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledPlainGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledPlainWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWordProbes
 import Hilbert16.CleanRoom.Calculus.ScheduledWordWindow
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledPlainGaps
+import Hilbert16.CleanRoom.Calculus.ScheduledWordProbes
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
+import Hilbert16.CleanRoom.Calculus.ScheduledPlainWindow
 /-! # Analytic word probes with fixed angles and ordinary room
 
 One zero-prefix probe for the largest requested word length serves
@@ -41,7 +16,6 @@ all the shorter words at their original marks. No transition budget
 enters the choice of its controls.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -98,7 +72,5 @@ theorem commonWordProbes (H : RegularOperation A B) {p : ℝ} (low : 2 < p) (hig
     (((le_max_left _ _).trans jet).trans total.jet) (((le_max_left _ _).trans taylor).trans total.taylor)
     ((add_le_add_left back reserve).trans_lt late) (memberFamily H fam Q') memberAngular memberCarried
     (P.withItems _) E₀ Em aligned
-
-#print axioms commonWordProbes
 
 end Hilbert16.CleanRoom.PositiveAnalytic

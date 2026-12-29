@@ -1,41 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalPrefixCut
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalChild
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalRead
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalOuterShapeClock
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeOnTail
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingDonor
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 import Hilbert16.ZeroTargets.SubtreePrelim
+import Hilbert16.CleanRoom.Calculus.ScheduledTerminalChild
 /-! # A common clock for the earlier children on a scheduled strip
 
 Order the finitely many smaller children by their exponents. Each
@@ -45,7 +10,6 @@ selection of the incoming family.
 Source: `03-separation.tex:91–112,142–172,1065–1116,1211–1255,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -102,7 +66,5 @@ theorem scheduledEarlierAt (hp : p.val + 1 < m)
       hacoef coeff donor.coupling.coupled.sourcePrecision_positive le_rfl le_rfl
   rw [next.request] at bounds leadBound
   exact ⟨N + J, T, upgrade, tail, max_le_max bounds leadBound⟩
-
-#print axioms scheduledEarlierAt
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularChartLaw
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarConnected
-import Hilbert16.CleanRoom.Calculus.FarReads
 import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.WideChart
-import Hilbert16.CleanRoom.Calculus.WideCore
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
 import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
+import Hilbert16.CleanRoom.Calculus.FarConnected
+import Hilbert16.CleanRoom.Calculus.WideChart
 /-! # A regular square over a whole far region
 
 The equations of a square whose chart has a wide frame are defined and real over one product of a ball and
@@ -25,7 +12,6 @@ a far region, whatever cuts the real rooms of the stages have had. There they sa
 real square at every point.
 Source: `02-flags.tex:33–71,305–322`; `04-calculus.tex:46–77,197–241,540–605,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -124,18 +110,5 @@ theorem exists_wideSquare_of_farReads (S : RealSquarePacketSystem P) (W : WideCh
     agrees := fun c x hx inS hK => wideCore_agrees (reads := own c) rfl (lift c x inS) hx hK
     reads := CoreSquare.regionReads square levelNonneg subset_rfl cutReads
     connected := connected level level₁ }, (le_max_left _ _).trans (le_max_left _ _)⟩
-
-/-- A square whose context has a wide frame extends over a far region.
-Source: `02-flags.tex:33–71,305–322`; `04-calculus.tex:46–77,197–241,540–605,675–687`. -/
-theorem exists_wideSquare (S : RealSquarePacketSystem P) (W : WideChart S.context)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ} (large : 2 < power)
-    (serve : ServesFrame W.chart mark order power) (laws : ∀ c, AngularChartLaw (S.tuple.core c) W.chart power mark)
-    (floor : ℝ) : ∃ X : WideSquare S W, floor ≤ X.level :=
-  exists_wideSquare_of_farReads S W (fun c =>
-    (laws c).farReads large serve W.slow S.contextData.regime W.level_nonneg W.region
-      ((S.tuple.background c).trans W.background.symm) ((S.tuple.logarithm c).trans W.logarithm.symm)) floor
-
-#print axioms exists_wideSquare_of_farReads
-#print axioms exists_wideSquare
 
 end Hilbert16.CleanRoom

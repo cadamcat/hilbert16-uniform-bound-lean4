@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularScheduledRoomTransport
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWordInitial
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
+import Hilbert16.CleanRoom.Calculus.ScheduledWordInitial
+import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
 /-! # Choosing a finite phase before the common angles
 
 A retained derivative can ask for more operand labels when a
@@ -33,7 +12,6 @@ a continuation preserving all earlier joins.
 Source: `03-separation.tex:91–112,132–147,191–205,1053–1115`;
 `04-calculus.tex:34–77,223–241,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -154,9 +132,5 @@ def FinitePhase.onWindow {parent : P.Answer} {ask : PacketRequest m n k b}
     have names : (P.working S.answer).ordinaryDomainRequirements =
         (P.working parent).ordinaryDomainRequirements := S.names.trans S.names_eq
     exact (fresh (names ▸ (show U ∈ (P.working S.answer).ordinaryDomainRequirements from named))).elim
-
-#print axioms PreparedListAnswerData.InitialWithNames.scalar
-#print axioms InitialScalarChoice.later
-#print axioms FinitePhase.onWindow
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

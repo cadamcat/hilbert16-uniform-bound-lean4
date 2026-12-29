@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.InwardRooms
 /-!
 Polynomial real-rate control preserves quantitative widths when an

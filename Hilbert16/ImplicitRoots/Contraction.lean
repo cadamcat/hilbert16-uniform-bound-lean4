@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.Normed.Operator.Mul
-import Mathlib.Topology.Algebra.Module.Equiv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 /-!
 # Near-identity contractions

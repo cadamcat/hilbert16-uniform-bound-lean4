@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
 import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
+import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
 /-! # The original real targets of an affine change -/
 
 noncomputable section
@@ -30,25 +19,6 @@ theorem affineOrdinaryMap_sub (t : Space n) :
     affineOrdinaryMap b c L t - b = L (t - c) := by
   simp only [affineOrdinaryMap, map_sub]
   abel
-
-theorem affinePacketInput_append (t : Space n) (z : Space k) :
-    affinePacketInput k b c L (Fin.append t z : Space (n + k)) =
-      Fin.append (affineOrdinaryMap b c L t) z := by
-  funext i
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) i
-  · rw [affinePacketInput_ordinary, Fin.append_left]
-    congr 1
-    funext l
-    rw [Fin.append_left]
-  · rw [affinePacketInput_free, Fin.append_right, Fin.append_right]
-
-theorem dist_ofReal_lt {x y : Space n} {r : ℝ} (hr : 0 < r)
-    (h : dist (fun j => (x j : ℂ)) (fun j => (y j : ℂ)) < r) : dist x y < r := by
-  rw [dist_pi_lt_iff hr] at h ⊢
-  intro j
-  have hj := h j
-  rw [Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real] at hj
-  simpa [Real.dist_eq, Real.norm_eq_abs] using hj
 
 /-- An old representative at the transported point, from a representative of
 the pulled-back function. -/

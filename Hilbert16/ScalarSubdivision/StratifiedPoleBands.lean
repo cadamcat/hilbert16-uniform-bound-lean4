@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
 import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
+import Hilbert16.ScalarSubdivision.PoleBandData
 import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Actual prepared physical charts on every numerator stratum -/
 
 noncomputable section
@@ -101,22 +85,5 @@ theorem PreparedPoleBand.subdivision_piece (P : ScalarIdentityPiece A)
         (nearestCenterPiece P (regularPoleBandCenters F j) i)
         (E.preparation.definableCell c.val) c.property (E.preparation.prepared c.val) :=
   stratifiedClockSubdivision_piece _ E.preparation (poleBandPiece_base P F j i) k
-
-theorem PreparedPoleBand.subdivision_positive_state (P : ScalarIdentityPiece A)
-    {f : MvPolynomial (Fin (a + 1 + 1)) ℝ} {F : RegularPolynomialFactorizations g}
-    {j : OpenPoleBand F} {i : Fin (poleBandCenterCount F j) × Bool}
-    {earlier : Fin m → Space (a + 1) → ℝ} (E : PreparedPoleBand f F j i earlier)
-    (k : Fin (E.subdivision P).count) (x : Space (a + 2))
-    (hx : x ∈ ((E.subdivision P).piece k).region) :
-    0 < (((E.subdivision P).piece k).coordinate x).2 := by
-  apply stratifiedClockSubdivision_positive_state _ E.preparation (poleBandPiece_base P F j i) ?_ k x hx
-  intro y hy
-  exact movingCenterPiece_positive_state P ((regularPoleBandCenters F j).single i.1).value
-    (stateSign_sign i.2) (nearestCenterDomain P (regularPoleBandCenters F j) i) y hy
-
-#print axioms poleBandJointData_definable
-#print axioms preparedPoleBand
-#print axioms PreparedPoleBand.subdivision_piece
-#print axioms PreparedPoleBand.subdivision_positive_state
 
 end Hilbert16.ScalarSubdivision

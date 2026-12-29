@@ -1,15 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.SeriesUniqueness
-import Hilbert16.OneRateLayers.Pending.SliceTaylor
-import Hilbert16.OneRateLayers.Pending.SmallTaylorCauchy
-import Hilbert16.OneRateLayers.Pending.SmallTaylorExpansion
 /-! # Optimal inner expansion of the infinite-anchor coefficients of a slow expansion -/
 
 noncomputable section

@@ -1,14 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.Extensions
 /-! Numerical background rows introduced by a logarithmic
 insertion are affine in only the newly added ordinary coordinates.
 Source: `02-flags.tex:120–158,159–188`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -73,7 +68,5 @@ theorem trans {E : RetainingExtension A} {D : RetainingExtension E.flag}
     exact hi ⟨E.retainedOrdinary r,er⟩
 
 end RetainingExtension.AddedAffineRows
-
-#print axioms RetainingExtension.AddedAffineRows.trans
 
 end Hilbert16.FlagSequences

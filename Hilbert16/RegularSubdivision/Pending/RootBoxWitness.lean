@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
 import Hilbert16.Blueprint.Subdivision.Covers.RootStateRoom
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RegularSubdivision.Pending.RootBoxField
-import Hilbert16.RegularSubdivision.Pending.RootBoxGood
 import Hilbert16.RegularSubdivision.Pending.RootBoxSet
-import Hilbert16.TerminalModels.BoxDataChoice
 /-! # The data of a simple-root box with a state room are admissible
 
 The ordinary inputs and profile coefficients of a terminal box whose simple

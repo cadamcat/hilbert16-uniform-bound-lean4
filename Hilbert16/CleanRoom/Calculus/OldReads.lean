@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
 import Hilbert16.CleanRoom.Calculus.MemberPoints
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlaceReads
 import Hilbert16.CleanRoom.Calculus.PlainFamily
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PacketCalculus.MonomialFormula
 /-! # The raw functions and the transitions which an old answer pays
 
 On one family let an old packet have differentiated bounds, and let its labels grow at one constant which is known before the
@@ -29,7 +10,6 @@ derivatives and with defects below those of the band. On the owning fringe its r
 representatives. The same holds for its backgrounds.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–158,280–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -271,12 +251,5 @@ theorem background_steps_of_bounds (B : DifferentiatedPacketBounds A E) (l : Fin
       fun w hw => U.estimate i w (words w hw) z region
 
 end Steps
-
-#print axioms RawsPaid.mono
-#print axioms stepAt_of_formula
-#print axioms steps_of_bounds
-#print axioms background_steps_of_bounds
-#print axioms raws_of_bounds
-#print axioms background_raws_of_bounds
 
 end Hilbert16.CleanRoom.Series

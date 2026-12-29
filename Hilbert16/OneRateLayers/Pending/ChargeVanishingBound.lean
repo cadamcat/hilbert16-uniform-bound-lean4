@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.ScaledVanishing
 import Hilbert16.OneRateLayers.Pending.SchwarzOrder
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # The charge-ideal bound at scaled fast arguments
 -/

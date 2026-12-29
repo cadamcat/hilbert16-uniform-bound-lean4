@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.PacketCalculus.LiftedEvaluation
 /-!
 # Independent derivatives of fixed lifted functions
@@ -94,10 +93,3 @@ theorem liftedJetEvaluation_jet {g : LiftedFunction Tag d} {D : Set ℂ}
     (liftedJetEvaluation E inner).jet outer z = E.jet (outer ++ inner) z := rfl
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.independentJet_append
-#print axioms Hilbert16.PacketCalculus.independentJet_smooth
-#print axioms Hilbert16.PacketCalculus.independentJet_overlap
-#print axioms Hilbert16.PacketCalculus.liftedIndependentJet
-#print axioms Hilbert16.PacketCalculus.jetRepresentativeAt
-#print axioms Hilbert16.PacketCalculus.liftedJetEvaluation

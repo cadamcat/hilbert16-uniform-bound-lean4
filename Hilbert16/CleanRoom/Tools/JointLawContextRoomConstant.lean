@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
 import Hilbert16.CleanRoom.Calculus.SideRoomsAtLargerConstant
 import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A selected context family at a larger room constant -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -111,7 +101,5 @@ theorem contextTests_raiseRoomConstant_with_readback (A : ControlledPacketTests 
       fun i => ((read i (fun D => D.sidePower)).trans (power i)).le⟩
     intro i sign j z _
     rw [read i (fun D => (D.determination sign j).logarithm j z), det i]
-
-#print axioms contextTests_raiseRoomConstant_with_readback
 
 end Hilbert16.CleanRoom.JointGrowth

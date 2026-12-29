@@ -1,29 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
 import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.CoverAssembly
+import Hilbert16.Blueprint.Subdivision.Covers.Certified
 import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameNozero
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.Pending.HolomorphicLipschitz
 import Hilbert16.TerminalModels.Pending.LaterFrameSubdivision
-import Hilbert16.TerminalModels.Pending.RootBoxDefinability
-import Hilbert16.TerminalModels.RootChartCover
-import Hilbert16.TerminalModels.RootChartFrames
 import Hilbert16.TerminalModels.RootChartPieces
-import Hilbert16.TerminalModels.TerminalStateBinPieces
+import Hilbert16.TerminalModels.RootChartFrames
+import Hilbert16.TerminalModels.LaterFrameNozero
 /-! # Splitting a prepared simple-root box before any later tolerance
 
 Before the later tolerance, the prepared box is cut by the size of its factor:

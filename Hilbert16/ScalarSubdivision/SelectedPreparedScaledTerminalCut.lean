@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CompactStateTerminalRooms
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledDerivativeBaselines
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateTerminalRooms
 import Hilbert16.ScalarSubdivision.TerminalRoomSubdivision
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
+import Hilbert16.ScalarSubdivision.CompactStateTerminalRooms
 /-! # Mixed terminal cuts of selected normalized prepared rational fields -/
 
 noncomputable section
@@ -101,7 +79,5 @@ theorem exists_selectedPreparedScaledTerminalCut {C : Set (Space (a + 1))}
       (X.value (fun j => x (Fin.castAdd 2 j)) (T.coordinate x).1 1)
       (hsmall.trans_le (min_le_right _ _))
     exact Eq.mpr (congrArg (fun U : Set (Space (a + 2)) => x ∈ U) hS) ⟨hx, k, hk⟩
-
-#print axioms exists_selectedPreparedScaledTerminalCut
 
 end Hilbert16.ScalarSubdivision

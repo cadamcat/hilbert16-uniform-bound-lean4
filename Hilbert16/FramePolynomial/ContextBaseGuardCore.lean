@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.ContextSourceCut
 import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
-import Hilbert16.OrdinaryPacketPackages.Pending.SourceCutRadius
 /-! # Fixed guards for complete item-domain lists
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–109.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus

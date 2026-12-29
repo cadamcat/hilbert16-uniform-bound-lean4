@@ -1,23 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
+import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 /-! # Graph admission with bounded forward jets and anchor windows
 Source: 02-flags.tex:288–336,366–387,502–508; 04-calculus.tex:34–77,795–812.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -41,18 +28,8 @@ structure WindowAdmittedFamily (branch : RealOrdinaryBranch room.problem)
   explicit : ∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - W.backstep)
   floor : FloorAfterStarts A
 
-theorem AdmittedFamily.window (held : AdmittedFamily branch A) : WindowAdmittedFamily branch A := by
-  obtain ⟨angular, _, taylor, references, free, _, _, explicit, floor⟩ := held
-  exact ⟨angular, taylor, references, free, explicit, floor⟩
-
 theorem WindowAdmittedFamily.tuned (held : WindowAdmittedFamily branch A) (i : ι) :
     TunedFreeRules (A.test i).path := (held.explicit i).tuned
-
-/-- Recover the older admission when the selected family also has
-whole-forward decay. -/
-theorem WindowAdmittedFamily.withSlow (held : WindowAdmittedFamily branch A) (slow : SlowForward A) :
-    AdmittedFamily branch A :=
-  ⟨held.angular, A.cap_control, held.taylor, held.references, held.free, held.tuned, slow, held.explicit, held.floor⟩
 
 /-- Reindex the original bounds, windows and real references together. -/
 theorem WindowAdmittedFamily.reindex (held : WindowAdmittedFamily branch A) (index : κ → ι) :
@@ -67,10 +44,5 @@ theorem WindowAdmittedFamily.reindex (held : WindowAdmittedFamily branch A) (ind
     real_jet_bound := fun i => h.real_jet_bound (index i)
     positive_jet_small := fun L i => h.positive_jet_small L (index i)
     comparison := fun i => h.comparison (index i) }
-
-#print axioms AdmittedFamily.window
-#print axioms WindowAdmittedFamily.tuned
-#print axioms WindowAdmittedFamily.withSlow
-#print axioms WindowAdmittedFamily.reindex
 
 end Hilbert16.CleanRoom

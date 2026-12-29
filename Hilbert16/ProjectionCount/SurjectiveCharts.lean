@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.ChartCriticalValues
-import Hilbert16.ProjectionCount.LevelDerivative
 import Hilbert16.ProjectionCount.RetainedProjection
 import Hilbert16.ProjectionCount.SurjectiveLevelChart
 /-!
@@ -200,9 +197,3 @@ theorem surjective_level_critical_values_null {r m : ℕ}
       (((C i).combined_derivative_bijective_iff P q hq hFAt hPAt).mpr hchartBij)
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.finrank_kernel_of_surjective
-#print axioms Hilbert16.ProjectionCount.exists_surjectiveLevelChart
-#print axioms Hilbert16.ProjectionCount.exists_countable_surjective_level_charts
-#print axioms Hilbert16.ProjectionCount.SurjectiveLevelChart.combined_derivative_bijective_iff
-#print axioms Hilbert16.ProjectionCount.surjective_level_critical_values_null

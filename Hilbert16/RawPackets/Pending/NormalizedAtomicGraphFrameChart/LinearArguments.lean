@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.LinearReduction
-import Hilbert16.FlagSequences.LogRelations
 import Hilbert16.FlagSequences.PromotionLog
-import Hilbert16.Separation.Flags
 /-! # Ordinary linear arguments in a joint affine reduction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
 /-! # The constant buffer of a prepared upper seam -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -41,8 +39,5 @@ theorem preparedUpperSeam_fderiv_support (sign : Bool) {good width : ℝ → ℝ
   have h := preparedUpperSeam_eventuallyEq_one sign contGood contWidth positive (by linarith)
   apply active
   rw [h.fderiv_eq, fderiv_const_apply]
-
-#print axioms preparedUpperSeam_eventuallyEq_one
-#print axioms preparedUpperSeam_fderiv_support
 
 end Hilbert16.CleanRoom

@@ -1,27 +1,8 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackgroundRealPoint
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.ChartPath
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
-import Hilbert16.OneRateLayers.PathSupply.Pending.AngularRangeOpen
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundDefect
-import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantAnalytic
-import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantReal
-import Hilbert16.OneRateLayers.PathSupply.RealRates
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 import Hilbert16.OneRateLayers.PathSupply.Seeds
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Context
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
 /-! # Chart path supply in a chart frame: `Seeds`
 
 The declarations of the chart path supply that read a chart dispersal, for a dispersal in a

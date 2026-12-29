@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CurveLogJets
-import Hilbert16.CleanRoom.Calculus.EarlierEnteringSweepWindows
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedWindows
-import Hilbert16.CleanRoom.Calculus.EnteringSweepWindows
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.CleanRoom.Calculus.EarlierEnteringSweepWindows
 /-! # The real sweeps of the rejoined frame trials
 
 The ordinary strips and their original chart backgrounds give a real
@@ -26,7 +8,6 @@ column therefore pays the good sets on all its entering windows.
 Source: `02-flags.tex:842–917`; `03-separation.tex:149–172`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -78,7 +59,5 @@ theorem RejoinedTrialData.goodWindows_withEarlier {old : ControlledPacketTests F
   rw [input] at detuned ⊢
   exact prepare i (O.reference i) u start (fun t ht => ⟨ready t ht, curves i t (start.trans_le ht.1)⟩) err detuned
 
-
-#print axioms RejoinedTrialData.goodWindows_withEarlier
 
 end Hilbert16.CleanRoom

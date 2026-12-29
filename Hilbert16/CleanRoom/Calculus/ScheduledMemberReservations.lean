@@ -1,34 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledReservationUnion
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolReserve
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolSets
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedListConstants
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
 /-! # The prepared old requests of the implicit solution
 
 The original member estimates still use the same demanded words,
@@ -38,7 +11,6 @@ suffice for any fresh request at a later band.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -93,9 +65,6 @@ theorem reservedEntry (keeps : SymbolKeepsEntry (contextSymbols S))
     rw [eq] at projects
     exact symbolParentSet_payment keeps (fixed same) (ancestor same z mem eq) pos
       (deeper.trans_le (Nat.le_of_lt_succ y.2.1.isLt)) projects deeper
-
-#print axioms reservedHolds
-#print axioms reservedEntry
 
 end MemberSetting
 

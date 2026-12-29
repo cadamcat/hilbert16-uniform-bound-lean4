@@ -1,42 +1,14 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.TerminalIsolation.PieceCentral
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.PackageProofs.TerminalIsolation.SeamOverlap
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildCollarChoice
 import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.InnerProxyControl
-import Hilbert16.Separation.InnerProxyData
 import Hilbert16.Separation.Pending.ChildJoinErrors
-import Hilbert16.Separation.Pending.ChildRequestExtension
-import Hilbert16.Separation.Pending.ChildStateFacts
-import Hilbert16.Separation.Pending.CoupledFamilyChoice
-import Hilbert16.Separation.Pending.CoupledPieceCentral
-import Hilbert16.Separation.Pending.CoupledPieceEvaluation
-import Hilbert16.Separation.Pending.CoupledPieceSmooth
-import Hilbert16.Separation.Pending.GatedThresholdAbove
-import Hilbert16.Separation.Pending.GlueSourcesAtOfParts
 import Hilbert16.Separation.Pending.InnerProxiesExist
-import Hilbert16.Separation.Pending.RaisedBounds
-import Hilbert16.Separation.Pending.StateInnerInputs
-import Hilbert16.Separation.Pending.StatePacket
 import Hilbert16.Separation.Pending.StateSeamsExist
+import Hilbert16.Separation.Pending.StateInnerInputs
+import Hilbert16.Separation.InnerProxyControl
+import Hilbert16.Separation.Pending.ChildStateFacts
+import Hilbert16.Separation.Pending.GlueSourcesAtOfParts
+import Hilbert16.Separation.Pending.RaisedBounds
 import Hilbert16.Separation.Pending.UniformPieceSources
 import Hilbert16.Separation.Pending.UniformSeamJoinSources
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The child coupling on the later state
 

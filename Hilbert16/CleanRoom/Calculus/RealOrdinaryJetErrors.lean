@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RealOrdinaryDerivative
 import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.EliminationCenterPackages.Pending.IteratedFDerivPartials
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.ImplicitRoots.Contraction
 /-! # Comparison of full ordinary jets through actual first partials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -110,7 +103,5 @@ theorem ordinaryJetError_succ (P : RealPacketField Tag F n b) (order : ℕ)
     Hilbert16.EliminationCenterPackages.norm_iteratedFDeriv_succ_le_partials
       (sliceAnalytic.sub analytic) order
   simpa only [partialError] using bound
-
-#print axioms ordinaryJetError_succ
 
 end Hilbert16.CleanRoom

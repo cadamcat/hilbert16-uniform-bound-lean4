@@ -1,38 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartResponseFamily
-import Hilbert16.ChartRoomContinuation.CoveredFrameGrowthTransfer
-import Hilbert16.ChartRoomContinuation.FrameSampleFamily
-import Hilbert16.ChartRoomContinuation.FrameSampleRooms
-import Hilbert16.ChartRoomContinuation.ResponseOwnerTransfer
-import Hilbert16.ChartRoomContinuation.RetainedChartResponse
-import Hilbert16.ChartRoomContinuation.SamplePreservingRootTailFamily
 import Hilbert16.ChartRoomContinuation.SamplePreservingSelectedRooms
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
+import Hilbert16.ChartRoomContinuation.ResponseOwnerTransfer
+import Hilbert16.ChartRoomContinuation.FrameSampleFamily
+import Hilbert16.ChartRoomContinuation.CoveredFrameGrowthTransfer
 /-! # Selected frame samples with their exact growth estimates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -107,9 +78,5 @@ theorem frameSamplesWithCoverageAt_of_responses
 
 theorem frameSamplesWithCoverage : FrameSamplesWithCoverage :=
   fun P => frameSamplesWithCoverageAt_of_responses P
-
-#print axioms SelectedRooms.on_root_tails
-#print axioms frameSamplesWithCoverageAt_of_responses
-#print axioms frameSamplesWithCoverage
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,16 +1,6 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.MetricSpace.Sequences
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RealScaleVariation
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.VariationSaturation
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Actual targets after bounded ordinary input changes -/
 
 noncomputable section
@@ -86,22 +76,5 @@ theorem exists_targets_of_fixed_free (C : PacketCore Tag F n b)
     fun q l => hfree (σ q) l
   exact ⟨realTargetsOfFixedFree C R S' (hS.reindex σ hσ) (x ∘ σ)
     (fun q => hx (σ q)) hfree' (fun q => hrange (σ q)) β hβ, rfl⟩
-
-/-- Arbitrary ordinary replacements in the original product room can be
-tested along an exact subsequence retaining the original free inputs. -/
-theorem exists_changed_ordinary_targets {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (T : PacketTargets C R)
-    (O : PacketRequest m n k b) (t : ℕ → Space n)
-    (ht : ∀ q, t q ∈ C.ordinaryDomain)
-    (hrange : ∀ q, (fun j => (t q j : ℂ)) ∈ O.ordinary.smaller) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ U : PacketTargets C O,
-      U.point = fun q => Fin.append (t (σ q)) (packetFreeInput (T.point (σ q))) := by
-  apply exists_targets_of_fixed_free C O T.flag T.flag_saturated
-    (fun q => Fin.append (t q) (packetFreeInput (T.point q)))
-    (changed_ordinary_mem T t ht)
-  · intro q l
-    simpa only [Fin.append_right, packetFreeInput] using T.point_natAdd_eq_scale q l
-  · intro q
-    simpa only [Fin.append_left] using hrange q
 
 end Hilbert16.AnalyticOperations

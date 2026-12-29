@@ -1,36 +1,12 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.LayerSpec
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.BoxKernels.PowerNozero.LongSubarc
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Long.LongActual
-import Hilbert16.PowerAnnuli.Long.LongLayer
-import Hilbert16.PowerAnnuli.Long.LongMain
-import Hilbert16.PowerAnnuli.Long.LongPresentation
-import Hilbert16.PowerAnnuli.Long.StepRev
 import Hilbert16.PowerAnnuli.Long.TrimInverse
-import Hilbert16.PowerAnnuli.Pending.UnitClockDynamics
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.ShortCompact
-import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.PowerAnnuli.Short.StepChain
-import Hilbert16.PowerAnnuli.Short.StepFlow
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # Actual subarcs represented by long annular letters
 
@@ -242,7 +218,5 @@ theorem long_mismatch_path (V : PolynomialVectorField) (hV : V.DegreeLE d)
   ring
 
 end LongLetterData
-
-#print axioms LongLetterData.long_mismatch_path
 
 end Hilbert16.PowerAnnuli

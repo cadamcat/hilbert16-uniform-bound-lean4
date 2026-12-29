@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.CompactProfileRooms
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 import Hilbert16.ScalarSubdivision.ContactBaselineCloseness
-import Hilbert16.ScalarSubdivision.ContactBaselineClosenessGoal
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
+import Hilbert16.ScalarSubdivision.ComplexStrongUnits
 /-! # Compact contact baselines inside the actual unit domain -/
 
 noncomputable section
@@ -79,10 +72,5 @@ theorem ComplexStrongUnits.exists_contact_baseline_domain
         ∀ B : Space n, ‖B‖ ≤ M → ∀ y : ℝ, 0 ≤ y → y < η →
           (fun j => B j * Real.rpow (1 + y) (r j)) ∈ argumentCube n → B ∈ S :=
   E.exists_contact_baseline_domain_of_closeness contact_baseline_uniform_closeness r hM
-
-#print axioms norm_complexify_eq
-#print axioms ComplexStrongUnits.exists_real_cube_thickening
-#print axioms ComplexStrongUnits.exists_contact_baseline_domain_of_closeness
-#print axioms ComplexStrongUnits.exists_contact_baseline_domain
 
 end Hilbert16.ScalarSubdivision

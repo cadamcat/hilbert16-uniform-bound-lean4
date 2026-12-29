@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.CohortRecipeLocalGerm
+import Hilbert16.ChartRoomContinuation.SelectedPayloadHistories
 import Hilbert16.ChartRoomContinuation.PayloadSameMarkGerms
-import Hilbert16.ChartRoomContinuation.SampleRawGerms
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialOperandSampleGerms
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # The finite raw germs of a selected polynomial sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -59,7 +44,5 @@ theorem framePolyPayload_rawSampleGerms_of_occurring_operands
     rw [old.raw_lift, base.raw_lift]
     exact framePoly_nonterminal_sampleGermCopies A p sign j α _ _ _
       (operands sign j α (occurs _ listed) covered)
-
-#print axioms framePolyPayload_rawSampleGerms_of_occurring_operands
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

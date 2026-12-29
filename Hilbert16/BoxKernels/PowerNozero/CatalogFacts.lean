@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.Bounds
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.PowerNozero.CatalogParts
-import Hilbert16.BoxKernels.PowerNozero.ClockActual
-import Hilbert16.BoxKernels.PowerNozero.ClockPath
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.LongPres
-import Hilbert16.BoxKernels.PowerNozero.LongSubarc
-import Hilbert16.BoxKernels.PowerNozero.MainPath
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.PowerNozero.ShortSubarc
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerField
+import Hilbert16.BoxKernels.PowerNozero.Family
 /-!
 # Letter arguments of actual subarcs of nozero boxes
 
@@ -152,63 +133,5 @@ theorem long_endpoint_values_inc (inc0 : ℝ) (hαβ : α < β)
     rw [← hratio]; field_simp
   obtain ⟨h1, h2⟩ := le_two_abs_sub_of_ratio hx hy hlong
   exact ⟨by linarith, by linarith⟩
-
-include hlam hV hγ hreg in
-/-- On a long passage the coefficient monomial is small at both ends. -/
-theorem long_endpoint_values {m : ℝ} (hm : 0 < m) (center : Space a → ℝ)
-    (hcen : ∀ x ∈ P.region,
-      |(P.coordinate x).2 - center (fun i => x (Fin.castAdd 2 i))| < ε ∧
-      m ≤ |N.factor.value (fun j => x (Fin.castAdd 2 j))
-        (N.profiles.value (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 1)
-        (P.coordinate x).2|)
-    (hαβ : α < β)
-    (hlong : 1 ≤ |(N.clockPower : ℝ) * (Real.log (chartAlong P V γ β).1 -
-      Real.log (chartAlong P V γ α).1)|) :
-    powerClockAlong N V γ α ≤ 4 * ε * |(N.clockPower : ℝ)| / m ∧
-    powerClockAlong N V γ β ≤ 4 * ε * |(N.clockPower : ℝ)| / m := by
-  set p := A.parameter V with hp
-  have hα : α ∈ Icc α β := left_mem_Icc.mpr hαβ.le
-  have hβ : β ∈ Icc α β := right_mem_Icc.mpr hαβ.le
-  have hτpos : ∀ s ∈ Icc α β, 0 < (chartAlong P V γ s).1 := fun s hs =>
-    P.positive_clock _ (hreg s hs)
-  have hB : 0 < N.amplitude p := by
-    have := N.amplitude_positive _ (hreg α hα)
-    rwa [append_castAdd_param] at this
-  have hcen' : ∀ s ∈ Icc α β, |(chartAlong P V γ s).2 - center p| < ε ∧
-      m ≤ |N.factor.value p (N.profiles.value p (chartAlong P V γ s).1 1)
-        (chartAlong P V γ s).2| := by
-    intro s hs
-    have h := hcen _ (hreg s hs)
-    rw [append_castAdd_param] at h
-    exact h
-  have hx : 0 < powerClockAlong N V γ α := mul_pos hB (Real.rpow_pos_of_pos (hτpos α hα) _)
-  have hratio := powerClock_ratio N V γ α β hB (hτpos α hα) (hτpos β hβ)
-  have hy : powerClockAlong N V γ β = powerClockAlong N V γ α *
-      Real.exp ((N.clockPower : ℝ) * (Real.log (chartAlong P V γ β).1 -
-        Real.log (chartAlong P V γ α).1)) := by
-    rw [← hratio]; field_simp
-  obtain ⟨h1, h2⟩ := le_two_abs_sub_of_ratio hx hy hlong
-  have hinc := clock_increment_le N hlam V hV γ α β hγ hreg (fun s hs => (hcen' s hs).2) hα hβ
-    hαβ.ne
-  have hz : |(chartAlong P V γ β).2 - (chartAlong P V γ α).2| < 2 * ε := by
-    have a1 := (hcen' α hα).1
-    have a2 := (hcen' β hβ).1
-    calc |(chartAlong P V γ β).2 - (chartAlong P V γ α).2|
-        ≤ |(chartAlong P V γ β).2 - center p| + |center p - (chartAlong P V γ α).2| :=
-          abs_sub_le _ _ _
-      _ < ε + ε := by rw [abs_sub_comm (center p)]; exact add_lt_add a2 a1
-      _ = 2 * ε := by ring
-  have hl := abs_nonneg (N.clockPower : ℝ)
-  have hd : |powerClockAlong N V γ β - powerClockAlong N V γ α| ≤ 2 * ε * |(N.clockPower : ℝ)| / m := by
-    rw [le_div_iff₀ hm]; nlinarith
-  constructor
-  · calc powerClockAlong N V γ α ≤ 2 * |powerClockAlong N V γ β - powerClockAlong N V γ α| := h1
-      _ ≤ 2 * (2 * ε * |(N.clockPower : ℝ)| / m) := by linarith
-      _ = 4 * ε * |(N.clockPower : ℝ)| / m := by ring
-  · calc powerClockAlong N V γ β ≤ 2 * |powerClockAlong N V γ β - powerClockAlong N V γ α| := h2
-      _ ≤ 2 * (2 * ε * |(N.clockPower : ℝ)| / m) := by linarith
-      _ = 4 * ε * |(N.clockPower : ℝ)| / m := by ring
-
-#print axioms long_endpoint_values
 
 end Hilbert16.BoxKernels

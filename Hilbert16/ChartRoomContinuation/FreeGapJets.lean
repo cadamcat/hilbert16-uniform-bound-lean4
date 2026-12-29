@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ComparableChartGapJets
 import Hilbert16.ChartRoomContinuation.FreeDependentBoundaryLimits
-import Hilbert16.ChartRoomContinuation.InterpolatedLogJets
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealCapJets
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
 /-! # Real jets of an adjacent gap entering a later node from a free one -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -95,8 +78,5 @@ theorem interpolatedPath_free_dependent_gap_jets
     (t.geometry.reference_diverges (F.freeNode l)).eventually_ge_atTop 1] with u h ratio
   have bound := (div_lt_iff₀ (zero_lt_one.trans_le ratio)).mp h
   linarith
-
-#print axioms interpolatedPath_free_free_gap_jets
-#print axioms interpolatedPath_free_dependent_gap_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

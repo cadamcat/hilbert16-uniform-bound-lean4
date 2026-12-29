@@ -1,10 +1,6 @@
 import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
-import Hilbert16.Rotation.CompactFamily
 import Hilbert16.Rotation.CrossingWindows
-import Hilbert16.Rotation.ReturnChart
-import Hilbert16.Rotation.ReturnGeometry
-import Hilbert16.Rotation.Section
 /-! # Uniform transverse crossings near a periodic trajectory -/
 
 noncomputable section

@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.ProductSeries
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.StepsAdditive
 import Hilbert16.MixedLayers.Weighted.Pending.FastCoefficientPowerCf
 /-!

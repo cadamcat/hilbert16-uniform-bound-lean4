@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.Pending.NearRootArgAnalytic
 import Hilbert16.PowerAnnuli.Pending.NearRootArgReal
+import Hilbert16.PowerAnnuli.Pending.NearRootArgAnalytic
 import Hilbert16.PowerAnnuli.Pending.NearRootDefinable
 import Hilbert16.PowerAnnuli.Pending.NearRootFiberOpen
 import Hilbert16.PowerAnnuli.Pending.NearRootScaleDefinable
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The near-root piece and the near-root box factor
 

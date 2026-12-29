@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.ExponentialInterpolation
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.LogLift
-import Hilbert16.Separation.RateCorrection
-import Hilbert16.Separation.RawLogGluing
 import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.RateCorrection
+import Hilbert16.Separation.ExponentialInterpolation
+import Hilbert16.Separation.LogLift
 /-!
 The actual corrected retained rates have compatible analytic logarithms
 near their prescribed full raw logarithms. Common absolute and relative
@@ -206,43 +190,4 @@ theorem exists_compatible_retained_corrections_on_ready_cuts (G : CoupledFamily 
     rw [hdifference z, norm_neg]
     exact hcutBound z
 
-/-- Compatible corrections on all sufficiently late cuts, obtained from
-one common cut floor and eventual readiness. -/
-theorem exists_compatible_retained_corrections (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ (far : CoupledFarThreshold G) (K : ℝ) (scaleError logError : VanishingModulus), 0 < K ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ start : ℝ, 0 ≤ start ∧ ∀ ub : ℝ, start ≤ ub → ∀ r : Fin m, p ≤ r →
-        let U := fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p ∩
-          {z : ℂ | ub < z.re}
-        (∀ z ∈ U, far.threshold.Ready (A.test i).path z.re) ∧
-        AnalyticOnNhd ℂ (correctedFullCoupledRate G i ub r) U ∧
-        AnalyticOnNhd ℂ (liftedFullCoupledLogarithm G i ub r) U ∧
-        (∀ z ∈ U, Complex.exp (liftedFullCoupledLogarithm G i ub r z) =
-          correctedFullCoupledRate G i ub r z) ∧
-        (∀ z ∈ U, ‖correctedFullCoupledRate G i ub r z - fullCoupledRate G i r z‖ ≤
-          scaleError.value z.re) ∧
-        (∀ z ∈ U, ‖liftedFullCoupledLogarithm G i ub r z - fullRawLog G i r z‖ ≤
-          logError.value z.re) ∧
-        (∀ z, ‖correctedFullCoupledRate G i ub r z - fullCoupledRate G i r z‖ ≤
-          K * Real.exp (-ub)) := by
-  obtain ⟨far, K, scaleError, logError, cutFloor, hK, hcutFloor, hQ, hcorrection⟩ :=
-    exists_compatible_retained_corrections_on_ready_cuts G Q
-  refine ⟨far, K, scaleError, logError, hK, hQ, ?_⟩
-  intro i
-  obtain ⟨readyStart, hreadyStart⟩ :=
-    eventually_atTop.mp (eventually_ready_coupledFarThreshold far i)
-  refine ⟨max (max cutFloor readyStart) ((A.test i).workingAnchor - R.backstep),
-    (hcutFloor.trans (le_max_left _ _)).trans (le_max_left _ _), ?_⟩
-  intro ub hub
-  exact hcorrection i ub (((le_max_left _ _).trans (le_max_left _ _)).trans hub)
-    ((le_max_right _ _).trans hub)
-    (fun u hu => hreadyStart u (((le_max_right _ _).trans (le_max_left _ _)).trans (hub.trans hu)))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.fullRawLog_re_lower
-#print axioms Hilbert16.Separation.one_le_norm_exp_fullRawLog
-#print axioms Hilbert16.Separation.exists_compatible_retained_corrections
-
-#print axioms Hilbert16.Separation.exists_compatible_retained_corrections_on_ready_cuts

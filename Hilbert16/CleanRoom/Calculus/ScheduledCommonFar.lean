@@ -1,43 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.PointStrips
+import Hilbert16.CleanRoom.Calculus.WideSquare
 import Hilbert16.CleanRoom.Calculus.PreparedFirstBandFromWindowReads
-import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RealRays
-import Hilbert16.CleanRoom.Calculus.RealSquareAngularRead
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The common ordinary neighborhood of the real square
 
 At a fixed order use the first band of the equation selection. The
@@ -46,7 +11,6 @@ a single family of real strips. The size of the strips is chosen
 before their jet orders and the physical leads.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:46–77,540–605,663–694,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -133,10 +97,5 @@ theorem CommonEquationSelections.points (selections : CommonEquationSelections S
   refine ⟨N, opened, centre, fun d => ?_⟩
   obtain ⟨bound, bound0, far⟩ := read d
   exact ⟨0, pointReadsIn_of S.contextData.regime bound0 far⟩
-
-#print axioms CommonEquationSelections.region
-#print axioms PreparedFirstBandReadsAt.fewerWords
-#print axioms CommonEquationSelections.far
-#print axioms CommonEquationSelections.points
 
 end Hilbert16.CleanRoom

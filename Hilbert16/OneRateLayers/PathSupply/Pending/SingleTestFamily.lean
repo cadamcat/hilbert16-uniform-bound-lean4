@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsSingleton
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.FlagPaths.FiniteCapControl
+import Hilbert16.Blueprint.Pending.AngularControlsSingleton
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -172,7 +167,5 @@ theorem exists_singleTestFamily {m n k : ℕ} {F : FlagSignature m k} {b : Space
     ordinary_room_drift := hdrift
     ordinary_derivative_taylor := ordinaryTaylor
   }, rfl⟩
-
-#print axioms exists_singleTestFamily
 
 end Hilbert16.OneRateLayers.PathSupply

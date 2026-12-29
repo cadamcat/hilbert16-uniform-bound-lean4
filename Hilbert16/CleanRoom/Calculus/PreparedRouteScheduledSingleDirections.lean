@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleIndices
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSinglePack
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseDifferential
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # The derivative of the retained scalar graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -79,9 +63,5 @@ theorem push_column (pass : p.Passive) (last : z.val+1 = E.n)
   obtain ⟨j, eq⟩ := G.covered p z pass last i ne
   have h : G.retainedIndex j ∉ range p.position := eq.symm ▸ old
   rw [Pi.single_eq_same, ← eq, G.retained_derivative p z hx, G.pack_fresh p z _ _ h, Pi.single_eq_same]
-
-#print axioms retained_derivative
-#print axioms push_retained
-#print axioms push_column
 
 end Hilbert16.CleanRoom.Route.ScheduledRatioGraph

@@ -1,34 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.GenLayerArgs
 import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Flat
 import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathCalc
-import Hilbert16.TerminalAnnuli.L3PathEst
-import Hilbert16.TerminalAnnuli.L3PathLinks
-import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3SpecData
 import Hilbert16.TerminalAnnuli.L3StraightBound
 import Hilbert16.TerminalAnnuli.L3UBase
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.L3ZeroCommon
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # The full path package of a small-slope cell
 
@@ -208,7 +182,5 @@ theorem l3_path_full {C : LogChartAtlas P} {ε : ℝ} {N : AnnulusData P ε} (Z 
         apply mul_le_mul_of_nonneg_left _ hsK
         linarith
     _ = _ := rfl
-
-#print axioms l3_path_full
 
 end Hilbert16.TerminalAnnuli

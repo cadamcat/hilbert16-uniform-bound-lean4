@@ -1,10 +1,5 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.TerminalArray
 import Hilbert16.AdditiveB.TerminalData
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Admissibility of the terminal data of residual charge data -/
 
 noncomputable section

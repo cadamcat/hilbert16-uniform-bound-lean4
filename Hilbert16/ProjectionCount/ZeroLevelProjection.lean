@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.RealLocalHomeomorph
 import Hilbert16.ProjectionCount.RegularLevelChart
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Parameter projection on regular equation curves
 
@@ -114,7 +113,3 @@ theorem regular_curve_parameter_injOn_connectedComponentIn
   exact congrArg Subtype.val (hinj hx' hy' (congrArg e hxy))
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.isLocalHomeomorph_of_local_graphs
-#print axioms Hilbert16.ProjectionCount.regular_zero_parameter_isLocalHomeomorph
-#print axioms Hilbert16.ProjectionCount.regular_curve_parameter_injOn_connectedComponentIn

@@ -1,9 +1,7 @@
 import Hilbert16.CleanRoom.Calculus.PreparedEntireCapDisk
 import Hilbert16.CleanRoom.Calculus.PreparedLogDiskJets
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 /-! # The small-ratio part of the analytic cap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -57,8 +55,5 @@ theorem norm_entireCapCorrection_jet_on_disk {x y : ℂ → ℂ} {center z : ℂ
       (by linarith only [mem_closedBall.mp hit, mem_closedBall.mp inside])
   exact norm_iteratedDeriv_le_of_closedBall (half_pos radius)
     ((analytic.mono covers).differentiableOn) (fun w hit => size w (covers hit)) order
-
-#print axioms norm_entireCap_sub_uncapped
-#print axioms norm_entireCapCorrection_jet_on_disk
 
 end Hilbert16.CleanRoom

@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Prepared derivative schedules at a smaller side power -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -57,9 +43,5 @@ theorem PreparedListAnswerData.ShortWindows.atPower {S : PreparedListAnswerData 
   reply a _ index on ι reference angular carried seed lifts δ positive :=
     short.reply a index on ι reference angular
       (V.carries_of_atPower low high carried) seed lifts δ positive
-
-#print axioms PreparedListAnswerData.atPower
-#print axioms ScheduledPreparedListAnswers.atPower
-#print axioms PreparedListAnswerData.ShortWindows.atPower
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

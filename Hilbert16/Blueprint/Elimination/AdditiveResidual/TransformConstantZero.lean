@@ -1,11 +1,5 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
 
 /-!
 # `AdditiveBResidualTransformation.transform_constant_zero`

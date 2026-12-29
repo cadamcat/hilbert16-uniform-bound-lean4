@@ -1,13 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAtlas.OrdinaryBackgroundScale
-import Hilbert16.TerminalAtlas.Pending.OrdinaryCoordinates.Analytic
 import Hilbert16.TerminalAtlas.Pending.OrdinaryCoordinates.Equations
 import Hilbert16.TerminalAtlas.Pending.OrdinaryCoordinates.Recovery
+import Hilbert16.TerminalAtlas.Pending.OrdinaryCoordinates.Analytic
 /-!
 # Real coordinates supplied by ordinary analytic backgrounds
 

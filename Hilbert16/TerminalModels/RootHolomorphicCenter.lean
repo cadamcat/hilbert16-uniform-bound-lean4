@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.CompactAnalyticDefinability
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
+import Hilbert16.Preparation.CompactAnalyticDefinability
 /-! # Definability of a holomorphic root center
 
 The real part of a holomorphic function along the real slice is real

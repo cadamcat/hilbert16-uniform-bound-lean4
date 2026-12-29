@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FittedRoomRetention
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.PreparationRoomFitComp
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanNewUse
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.PlanMonotone
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.PlanRetention
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.RoomFit
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanNewUse
 import Hilbert16.OrdinaryPacketPackages.Pending.PreparedSourceRoomRetention
-import Hilbert16.Retest.FormalArray
 /-! # Room fit of the finite ordinary function source preparation -/
 
 noncomputable section

@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.Preparation.DefinableRationalPowers
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.SimpleZero.Covers
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableRationalPowers
-import Hilbert16.Preparation.DefinableRestriction
 import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.DefinableRestriction
 /-!
 # Cutting a piece along a subanalytic set
 

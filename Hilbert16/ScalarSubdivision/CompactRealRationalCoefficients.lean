@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
 import Hilbert16.ScalarSubdivision.CompactRationalJets
-import Hilbert16.ScalarSubdivision.NormalizedCoefficientCompactness
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.RationalJetContinuity
 import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Compact regular baselines for real normalized rational coefficients -/
 
 noncomputable section
@@ -96,20 +89,5 @@ theorem compactRealRationalCoefficients_regular (M q l : ℕ) (hlq : l ≤ q)
     rw [norm_mul]
     exact mul_le_mul ((norm_le_pi_norm _ k).trans hu) hz (norm_nonneg _) hB
   nlinarith
-
-theorem exists_boundedNormalizedRationalField (M q l : ℕ) (hlq : l ≤ q)
-    {B r : ℝ} (hB : 0 ≤ B) (hr : 0 ≤ r) (hroom : 2 * r * B ≤ 1 / 2) :
-    ∃ E : BoundedAnalyticField ((M + 1) + (q + 1) + 1),
-      E.value = rationalStateFunction M q ∧ E.domain ⊆ rationalStateDomain M q ∧
-        ∀ x ∈ compactRealRationalCoefficients M q l B r, complexify x ∈ E.domain :=
-  exists_boundedRationalStateField M q (compactRealRationalCoefficients_isCompact M q l B r)
-    (fun _ hx => compactRealRationalCoefficients_regular M q l hlq hB hr hroom hx)
-
-#print axioms realInversePoleParameters_isClosed
-#print axioms realRationalCoefficientState_continuous
-#print axioms realRationalCoefficientState_denominator
-#print axioms compactRealRationalCoefficients_isCompact
-#print axioms compactRealRationalCoefficients_regular
-#print axioms exists_boundedNormalizedRationalField
 
 end Hilbert16.ScalarSubdivision

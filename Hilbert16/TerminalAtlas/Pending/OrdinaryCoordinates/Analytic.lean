@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAtlas.OrdinaryBackgroundScale
 noncomputable section
 

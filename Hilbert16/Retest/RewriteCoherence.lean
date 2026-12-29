@@ -1,7 +1,3 @@
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.TriangularRewrite
 /-!
 # Coherence of triangular and affine coefficient rewrites
@@ -69,11 +65,6 @@ theorem addEquiv_trans_apply : {n : ℕ} → (e f : TriangularExponentChange n) 
         K (a * (ofLex g).1) + f.addEquiv (L (ofLex g).1 + e.addEquiv (ofLex g).2))
     rw [addEquiv_trans_apply e f, map_add, mul_assoc, add_assoc]
 
-theorem addEquiv_trans (e f : TriangularExponentChange n) :
-    (e.trans f).addEquiv = e.addEquiv.trans f.addEquiv := by
-  ext g
-  exact addEquiv_trans_apply e f g
-
 /-- Reverse all diagonal scalings and tail shears within the same class
 of positive triangular changes. -/
 def inverse : {n : ℕ} → TriangularExponentChange n → TriangularExponentChange n
@@ -107,22 +98,6 @@ theorem addEquiv_inverse (e : TriangularExponentChange n) :
   ext g
   exact addEquiv_inverse_apply e g
 
-/-- Prefix support conditions are also retained in the reverse direction. -/
-theorem prefixLeftFinite_inverse (e : TriangularExponentChange n)
-    {A : Set (FlagExponent n)} (hA : PrefixLeftFinite A) :
-    PrefixLeftFinite (e.addEquiv.symm '' A) := by
-  simpa only [addEquiv_inverse] using e.inverse.prefixLeftFinite hA
-
-/-- A triangular rewrite neither creates nor destroys the full prefix
-left-finiteness property. -/
-theorem prefixLeftFinite_iff (e : TriangularExponentChange n) {A : Set (FlagExponent n)} :
-    PrefixLeftFinite (e.addEquiv '' A) ↔ PrefixLeftFinite A := by
-  constructor
-  · intro hA
-    have h := e.prefixLeftFinite_inverse hA
-    simpa [Set.image_image] using h
-  · exact e.prefixLeftFinite
-
 end TriangularExponentChange
 
 namespace CoefficientArray
@@ -137,15 +112,6 @@ theorem reindex_identity (a : CoefficientArray n R) :
   funext g
   have hg := coeff_reindex_map a (TriangularExponentChange.identity n) g
   simpa only [TriangularExponentChange.addEquiv_identity_apply] using hg
-
-/-- Successive coefficient reindexings are the coefficient rule for the
-constructed composed refinement, on the entire arrays. -/
-theorem reindex_trans (a : CoefficientArray n R) (e f : TriangularExponentChange n) :
-    (a.reindex e).reindex f = a.reindex (e.trans f) := by
-  apply ext
-  funext g
-  simp only [coeff_reindex, TriangularExponentChange.addEquiv_trans]
-  rfl
 
 /-- Reversing a rewrite restores every old coefficient. -/
 @[simp]
@@ -197,14 +163,6 @@ namespace CoefficientArray
 
 variable {n : ℕ} {R : Type u} [Ring R]
 
-/-- Affine composition transports the first translation by the second
-linear change before adding the second translation. -/
-theorem affineReindex_trans (a : CoefficientArray n R) (e f : TriangularExponentChange n)
-    (b d : FlagExponent n) :
-    (a.affineReindex e b).affineReindex f d =
-      a.affineReindex (e.trans f) (d + f.addEquiv b) := by
-  simp only [affineReindex, reindex_shift, reindex_trans, shift_shift]
-
 /-- Reverse the triangular change and subtract its inverse image of the
 fixed translation to restore every coefficient. -/
 @[simp]
@@ -222,29 +180,6 @@ theorem inverse_affineReindex (a : CoefficientArray n R) (e : TriangularExponent
   simp only [affineReindex, reindex_shift, inverse_reindex, map_neg,
     e.addEquiv.apply_symm_apply, shift_shift, add_neg_cancel, shift_zero_exponent]
 
-/-- Every fixed affine coefficient rewrite has its actual additive
-inverse on prefix-left-finite arrays. -/
-def affineReindexEquiv (e : TriangularExponentChange n) (b : FlagExponent n) :
-    CoefficientArray n R ≃+ CoefficientArray n R where
-  toFun a := a.affineReindex e b
-  invFun a := a.affineReindex e.inverse (-e.addEquiv.symm b)
-  left_inv a := a.affineReindex_inverse e b
-  right_inv a := a.inverse_affineReindex e b
-  map_add' := (affineReindexHom e b).map_add
-
 end CoefficientArray
-
-#print axioms TriangularExponentChange.identity
-#print axioms TriangularExponentChange.addEquiv_trans
-#print axioms TriangularExponentChange.addEquiv_inverse
-#print axioms TriangularExponentChange.prefixLeftFinite_iff
-#print axioms CoefficientArray.reindex_trans
-#print axioms CoefficientArray.reindex_inverse
-#print axioms CoefficientArray.inverse_reindex
-#print axioms TriangularExponentChange.arrayRingEquiv
-#print axioms CoefficientArray.affineReindex_trans
-#print axioms CoefficientArray.affineReindex_inverse
-#print axioms CoefficientArray.inverse_affineReindex
-#print axioms CoefficientArray.affineReindexEquiv
 
 end Hilbert16.Retest

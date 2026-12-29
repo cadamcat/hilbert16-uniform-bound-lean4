@@ -68,16 +68,4 @@ theorem affine_polynomial_expansion (d : ℕ)
   intro n hn
   ring
 
-theorem eval_affine_polynomial (d : ℕ) (p : MvPolynomial (Fin 2) ℝ)
-    (hp : p.totalDegree ≤ d) (x y h k s z : ℝ) :
-    MvPolynomial.eval ![x + h * s, y + k * z] p =
-      ∑ i : Fin (d + 1), ∑ j : Fin (d + 1),
-        affineCoefficient d (fun m n => p.coeff (bivariateExponent m n))
-          x y h k i j * s ^ (i : ℕ) * z ^ (j : ℕ) := by
-  rw [eval_rectangular_sum d p hp]
-  exact affine_polynomial_expansion d _ x y h k s z
-
-#print axioms affine_polynomial_expansion
-#print axioms eval_affine_polynomial
-
 end Hilbert16.TerminalModels

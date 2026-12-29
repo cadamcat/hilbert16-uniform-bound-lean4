@@ -1,17 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ComplexPassage
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.LayerCentralReal
 /-!
 # The central function is the actual kernel jet at real points
@@ -386,12 +372,6 @@ private theorem analyticOnNhd_independentJet_real (word : List (Fin a)) :
           (fun y => fderiv ℝ (independentJet rest K.transfer) y (Pi.single j 1)) := rfl
       rw [heq] at happly
       exact happly
-
-/-- The complex layout at a real point has the original clock and
-bounded arguments. -/
-theorem layerComplexLayout_on_real_point (C : LayerCertificate K S) (x : Space a) :
-    layerComplexLayout C (complexify x) = (((C.layout x).1 : ℂ), layerBoundedArguments C x) :=
-  layerComplexLayout_complexify C x
 
 /-- On a compatible independent box the complex passage differentiates
 the actual real kernel transfer in its original ambient directions. -/

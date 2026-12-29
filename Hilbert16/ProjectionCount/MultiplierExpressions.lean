@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.Barrier
-import Hilbert16.ProjectionCount.ExpressionAnalytic
 /-!
 # Retained multiplier expressions
 
@@ -165,9 +164,3 @@ theorem multiplierGenerated_zeros (S : OpenSystem a n m) {k : ℕ}
     exact add_neg_cancel _
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.fderiv_original_apply_single
-#print axioms Hilbert16.ProjectionCount.multiplierExpression_eval
-#print axioms Hilbert16.ProjectionCount.multiplierMap_analytic
-#print axioms Hilbert16.ProjectionCount.multiplierGenerated_domain
-#print axioms Hilbert16.ProjectionCount.multiplierGenerated_zeros

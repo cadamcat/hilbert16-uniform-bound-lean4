@@ -1,6 +1,4 @@
 import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.ProductJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 noncomputable section
 
 namespace Hilbert16.PackageProofs.PathEstimates

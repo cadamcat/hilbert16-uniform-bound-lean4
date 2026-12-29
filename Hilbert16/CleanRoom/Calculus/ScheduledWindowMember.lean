@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularOwnAnswerReceipt
-import Hilbert16.CleanRoom.Calculus.FiniteListCopies
 import Hilbert16.CleanRoom.Calculus.FormationPreparedJoint
-import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
 import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
 import Hilbert16.CleanRoom.Calculus.PreparedSelectedList
 import Hilbert16.CleanRoom.Calculus.ScheduledFixedWindowWords
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.FiniteListCopies
 /-! # A selected scalar plan as a listed datum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -72,7 +55,5 @@ theorem FiniteListLaw.listedOnFirstAnswers (law : FiniteListLaw V near order Y)
   have unchanged (Q : PacketRequest m n k b) : Q = Q.withRoom Q.ordinary := by cases Q; rfl
   exact ⟨⟨a, W, W.ordinary, answers.on_subset _ _ _ (subset_univ _) on, fun _ => same e,
     subset_rfl, subset_rfl, pays R, fun _ => unchanged W⟩⟩
-
-#print axioms FiniteListLaw.listedOnFirstAnswers
 
 end Hilbert16.CleanRoom.JointGrowth

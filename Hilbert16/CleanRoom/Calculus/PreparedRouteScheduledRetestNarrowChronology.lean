@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrow
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
 /-! # The matched narrowing in the actual chronology -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -104,17 +89,6 @@ theorem chronological_narrow_of_stage {sub : ℕ → ℕ} {compare : SlotCompari
       · exact Eventually.of_forall fun _ => rfl
       · exact Eventually.of_forall fun _ => Eventually.of_forall fun _ => rfl
 
-/-- Matched cuts retain the original arrays and the literal
-position chronology. Source: `04-calculus.tex:1121–1133`. -/
-theorem chronological_narrow {sub : ℕ → ℕ} (same : p.Chronological sub)
-    (ordinary : MapsTo (fun t => t ∘ p.ordinary) U' U)
-    (free : MapsTo (fun x => x ∘ p.free) W' W) :
-    (p.narrow oldCut newCut).Chronological sub := by
-  exact p.chronological_narrow_of_stage oldCut newCut same ordinary free
-    (p.sameStage_narrow oldCut newCut same.1 ordinary free)
-
-#print axioms chronological_narrow
-
 /-- The selected preimage cut appends to the recipe with the same
 positive limiting germs and exact retained anchors.
 Source: `04-calculus.tex:1121–1133`; `05-elimination.tex:43–48,256–262`. -/
@@ -127,8 +101,6 @@ theorem reach_retested_narrow_chronological_zero {sub : ℕ → ℕ}
   obtain ⟨V, S, cut, ordinary, free, stage, names⟩ :=
     p.exists_narrow_retest oldCut same.1 same.2.1 hit
   exact ⟨V, S, cut, names, p.chronological_narrow_of_stage oldCut cut same ordinary free stage⟩
-
-#print axioms reach_retested_narrow_chronological_zero
 
 end ScheduledPreparedRetention
 

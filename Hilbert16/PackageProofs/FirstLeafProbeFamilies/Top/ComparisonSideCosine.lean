@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideTails
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideThresholds
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonTails
+import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideTails
 /-!
 # One finite threshold makes all side rate cosines small
 

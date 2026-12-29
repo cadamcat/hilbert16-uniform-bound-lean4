@@ -1,41 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleRadii
 import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusCuts
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusRegularity
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.PureStateScaling
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Actual comparable-scale state coordinates and exact scalar fields -/
 
 noncomputable section
@@ -141,9 +105,5 @@ theorem PreparedPoleBand_w.comparableScaledPiece_state_bounds (E : PreparedPoleB
       ((E.comparableScaledPiece P c hH hpos r).coordinate x).2 < 2 * H := by
   rw [E.comparableScaledPiece_coordinate]
   exact (E.comparable_scale_ratio P c hH hpos r x hx).2
-
-#print axioms PreparedPoleBand_w.comparableScaledPiece
-#print axioms PreparedPoleBand_w.comparableScaledPiece_scalar
-#print axioms PreparedPoleBand_w.comparableScaledPiece_state_bounds
 
 end Hilbert16.ScalarSubdivision

@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.Separation.BelowGoodRatio
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.CutoffLog
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-! # Cutoff source estimates at bounded clock values
 
 The error, real-part tail and secondary-cosine estimates enlarge only
@@ -24,7 +6,6 @@ comparisons of logarithms, rates and gaps. Thus they preserve any bound on
 the clock comparisons in the coupled threshold.
 Source: `03-separation.tex:379–411,630–704,765–794`; `04-calculus.tex:59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -286,8 +267,5 @@ theorem exists_secondary_cosine_threshold_clockWithin (base : CoupledFarThreshol
   have herr := (hcontrol i z.re (raiseComparisonThreshold_ready_base hready) hstart).1
   exact retained_cosine_ge_exp_leading Q hz hjl herr
     (hreference i r child l z.re hstart hr (hrj.le.trans hjl) hbefore horder)
-
-#print axioms exists_supported_cutoff_log_threshold_clockWithin
-#print axioms exists_secondary_cosine_threshold_clockWithin
 
 end Hilbert16.CleanRoom

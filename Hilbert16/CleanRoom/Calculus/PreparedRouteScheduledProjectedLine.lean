@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.SegmentTaylor
 /-! # Moving the physical argument in a retained chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -61,8 +49,5 @@ theorem scheduled_project_line (p : ScheduledPreparedRetention J D) (q : Schedul
   rw [map, g.project_line, ScheduledPreparedRetention.referenceLine, axis]
   exact dist_add_right _ _ _
 
-
-#print axioms scheduled_last_coordinate
-#print axioms scheduled_project_line
 
 end Hilbert16.CleanRoom.Route

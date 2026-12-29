@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
+import Hilbert16.TerminalModels.LaterFrameBasic
 import Hilbert16.TerminalModels.AnnulusFramed
 import Hilbert16.TerminalModels.AnnulusSmallError
-import Hilbert16.TerminalModels.LaterFrameBasic
 import Hilbert16.TerminalModels.Pending.BaseValueDefinable
 /-! # Annuli from one raw analytic factor
 
@@ -340,7 +321,5 @@ theorem annulus_family_framed {n r : ℕ} (E : BoundedAnalyticField (n + r))
   exact ⟨⟨le_rfl, fun j => Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩⟩,
     ⟨le_rfl, le_rfl, le_rfl⟩, Finset.mem_singleton_self _, Finset.mem_singleton_self _,
     fun hm hl => (hrate hm hl).elim⟩
-
-#print axioms annulus_family_framed
 
 end Hilbert16.TerminalModels

@@ -1,73 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Interfaces.SimultaneousPreparation
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.BoundedStateBinCenters
-import Hilbert16.ScalarSubdivision.BoxJetResponseAssembly
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CenterSignSubdivision
-import Hilbert16.ScalarSubdivision.CenteredRationalBins
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalClockBands
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.FiniteRationalBoxRoom
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.FullMarginCriticalBranches
-import Hilbert16.ScalarSubdivision.FullSignedRationalCertificates
-import Hilbert16.ScalarSubdivision.JetNormConversions
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NegativeCriticalCharts
-import Hilbert16.ScalarSubdivision.NormalizedFirstOrderTerminalSubdivision
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.Pending.PositiveLowerBound
-import Hilbert16.ScalarSubdivision.PositiveCenterCellSplit
 import Hilbert16.ScalarSubdivision.PositiveJetWindowStep
-import Hilbert16.ScalarSubdivision.PreparedBoxJetSelectors
-import Hilbert16.ScalarSubdivision.PreparedBoxScaleRegularity
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedRationalSubdivision
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalDiskTransforms
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RecenteredRationalDisks
-import Hilbert16.ScalarSubdivision.RecenteredUniformBoxes
-import Hilbert16.ScalarSubdivision.ReflectedBoxScales
-import Hilbert16.ScalarSubdivision.ReflectedBoxStates
-import Hilbert16.ScalarSubdivision.ReflectedCriticalBranches
-import Hilbert16.ScalarSubdivision.ReflectedRationalData
-import Hilbert16.ScalarSubdivision.ReflectedUniformBoxes
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScalarStateJets
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.BoxJetResponseAssembly
+import Hilbert16.ScalarSubdivision.FiniteRationalBoxRoom
+import Hilbert16.ScalarSubdivision.NegativeCriticalCharts
 import Hilbert16.ScalarSubdivision.SignedCriticalSubdivision
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 import Hilbert16.ScalarSubdivision.SignedNearClockCells
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StateReflection
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
+import Hilbert16.ScalarSubdivision.JetNormConversions
+import Hilbert16.ScalarSubdivision.ReflectedBoxStates
 /-! # Rank step by least-jet responses
 
 At a uniform box, assign each point to the least jet index whose modulus
@@ -823,7 +762,5 @@ theorem rankStep_selectorCover (s : ScalarBoxState A) (ε : ℝ) (hε : 0 < ε) 
       have heq : (i - 1) + 1 = i := by omega
       rw [heq]
       exact hsel x hx
-
-#print axioms rankStep_selectorCover
 
 end Hilbert16.ScalarSubdivision

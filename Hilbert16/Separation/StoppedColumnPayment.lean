@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RateTransport
 import Hilbert16.Separation.RealColumnTransfer
-import Hilbert16.Separation.RectanglePayment
-import Hilbert16.Separation.StripWeight
 /-!
 Bounded positive slope intervals pay the rectangle weight after a fixed
 positive contraction of its amplitude. Geometry and its slope cutoff are
@@ -166,7 +151,3 @@ theorem exists_bounded_slope_rectangle_weight_payment
       (Real.exp_le_one_iff.mpr (by linarith only [hpayment])) hK.le).trans_eq (mul_one _)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.stripWeight_re_le_reference_cost
-#print axioms Hilbert16.Separation.exists_positive_rectangle_weight_contraction
-#print axioms Hilbert16.Separation.exists_bounded_slope_rectangle_weight_payment

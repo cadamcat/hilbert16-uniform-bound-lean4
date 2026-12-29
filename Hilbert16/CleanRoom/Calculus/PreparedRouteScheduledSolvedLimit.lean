@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveLimit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolvedInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.RegimeGraph
-import Hilbert16.CleanRoom.RegimeTransfer
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # Ordinary convergence of the selected graph on every input regime -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -84,8 +62,5 @@ theorem solved_limit (W : PacketRegimeWitness (step.slots 0).core) :
   apply ((join.tendsto (b, u)).comp both).congr
   intro a
   exact funext fun _ => (Fin.append_left _ _ _).symm
-
-#print axioms branch_limit
-#print axioms solved_limit
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft.ScheduledPreparedRegularStep

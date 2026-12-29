@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Interfaces.SimultaneousPreparation
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 import Hilbert16.ScalarSubdivision.RadiusFamily
+import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 /-! # Simultaneous radius preparation retaining earlier scalar data -/
 
 noncomputable section
@@ -61,38 +60,5 @@ theorem jointRadiusData_definable {n q N m : ℕ} {X : Set (Space n)}
   · simpa only [jointRadiusData, Fin.append_left] using
       radiusFamily_definable pole coefficient hre him hcoefficient ((radiusEnumeration q N).symm i)
   · simpa only [jointRadiusData, Fin.append_right] using hearlier i
-
-/-- All pole and balance radii have one common pure-representative
-comparison constant after preparation, together with all earlier data.
-Source: 09-subdivision.tex:180–204. -/
-theorem prepareRadiusFamily {n q N m : ℕ} {X : Set (Space (n + 1))}
-    (hX : GloballySubanalytic X) (pole : Fin q → Space (n + 1) → ℂ)
-    (coefficient : Fin (N + 1) → Space (n + 1) → ℝ)
-    (earlier : Fin m → Space (n + 1) → ℝ)
-    (hre : ∀ j, GloballySubanalyticOn X (fun x => (pole j x).re))
-    (him : ∀ j, GloballySubanalyticOn X (fun x => (pole j x).im))
-    (hcoefficient : ∀ j, GloballySubanalyticOn X (coefficient j))
-    (hearlier : ∀ j, GloballySubanalyticOn X (earlier j)) :
-    ∃ D : AnalyticCellPartition {z ∈ X | z (Fin.last n) ≠ 0},
-      ∃ P : ∀ c, PreparedFamily (D.cell c) (jointRadiusData pole coefficient earlier),
-        ∃ K : ℝ, 1 ≤ K ∧ ∀ c (i : RadiusIndex q N) z, z ∈ D.cell c →
-          K⁻¹ * PreparedFamily.pureRepresentative (P c)
-            (Fin.castAdd m (radiusEnumeration q N i)) z ≤ radiusFamily pole coefficient i z ∧
-          radiusFamily pole coefficient i z ≤ K * PreparedFamily.pureRepresentative (P c)
-            (Fin.castAdd m (radiusEnumeration q N i)) z := by
-  obtain ⟨D, P, K, hK, hb⟩ := preparation_with_comparisons_of_preparation
-    Hilbert16.Blueprint.Packages.simultaneous_preparation hX
-    (jointRadiusData pole coefficient earlier)
-    (jointRadiusData_definable pole coefficient earlier hre him hcoefficient hearlier)
-  refine ⟨D, P, K, hK, fun c i z hz => ?_⟩
-  have heq : jointRadiusData pole coefficient earlier
-      (Fin.castAdd m (radiusEnumeration q N i)) z = radiusFamily pole coefficient i z := by
-    simp only [jointRadiusData, Fin.append_left, Equiv.symm_apply_apply]
-  have h := hb c (Fin.castAdd m (radiusEnumeration q N i)) z hz
-  rw [heq] at h
-  exact h (radiusFamily_nonnegative pole coefficient i z)
-
-#print axioms preparation_with_comparisons_of_preparation
-#print axioms prepareRadiusFamily
 
 end Hilbert16.ScalarSubdivision

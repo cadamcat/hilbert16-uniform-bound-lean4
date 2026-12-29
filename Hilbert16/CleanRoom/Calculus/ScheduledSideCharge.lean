@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGauge
 import Hilbert16.CleanRoom.Calculus.ScheduledSidePower
-import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
 /-! # The common analytic divisor on a side domain
 
 The side equation charges the later scales with the selected
@@ -12,7 +8,6 @@ weight and the last scale with its power term. The correction
 cost is bounded by the same divisor on either lateral boundary.
 Source: `02-flags.tex:581–630`, `03-separation.tex:435–481,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -68,8 +63,5 @@ theorem sideCharge_pos (A : ℝ) (A0 : 0 ≤ A) (large : ∀ r, p ≤ r → 0 < 
     Finset.sum_nonneg fun r hr => (large _ (Finset.mem_filter.mp hr).2.le).le
   have gauge := sideGauge_positive _ (large p le_rfl) high
   positivity
-
-#print axioms SideScales.charge_regular
-#print axioms sideCharge_pos
 
 end Hilbert16.CleanRoom.Route

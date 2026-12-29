@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ActualRationalBoxJets
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.NormalizedRationalBoxJets
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealHolomorphicJets
-import Hilbert16.ScalarSubdivision.RealRationalJets
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Actual rational and box jets on their whole common real state room -/
 
 noncomputable section
@@ -73,31 +62,5 @@ theorem RationalDiskData.normalized_boxRealJet_eq_on_room (D : RationalDiskData 
   change _ = boxRealJet B k (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 s at hreal
   rw [← hreal, hnear.iteratedDeriv_eq k]
   exact iteratedDeriv_const_mul_field _ _
-
-/-- Every complex state jet agrees at every real point of the common
-larger room, including all nonphysical real critical-root candidates.
-Source: 09-subdivision.tex:403–419. -/
-theorem RationalDiskData.normalized_box_jet_eq_on_real_room (D : RationalDiskData R ρ)
-    (hN : ∀ x ∈ P.region, R.numerator (clockBasePoint P x) ≠ 0)
-    (B : UniformBoxForm P) {x : Space (a + 2)} (hx : x ∈ P.region)
-    {s : ℝ} (hs : |s| < 2 * min ρ B.radius) (k : ℕ) :
-    iteratedDeriv k (B.extension (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1) (s : ℂ) =
-      ((D.normalizedData hN).scale (clockBasePoint P x) : ℂ) *
-        iteratedDeriv k (complexRational ((D.normalizedData hN).numerator (clockBasePoint P x))
-          ((D.normalizedData hN).denominator (clockBasePoint P x))) (s : ℂ) := by
-  have hsB : |s| < 2 * B.radius := hs.trans_le (by nlinarith [min_le_right ρ B.radius])
-  have hsρ : |s| < 2 * ρ := hs.trans_le (by nlinarith [min_le_left ρ B.radius])
-  have hcast : iteratedDeriv k (B.extension (fun j => x (Fin.castAdd 2 j))
-      (P.coordinate x).1) (s : ℂ) =
-      (boxRealJet B k (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 s : ℂ) := by
-    apply Complex.ext
-    · rfl
-    · simpa only [Complex.ofReal_im] using UniformBoxForm.jet_im_eq_zero B hx k hsB
-  rw [hcast, D.normalized_boxRealJet_eq_on_room hN B hx hs k, Complex.ofReal_mul,
-    complexRational_iteratedDeriv_real _ _ (D.normalizedData_analytic hN (D.base_actual x hx)) hsρ k]
-
-#print axioms holomorphic_realPart_analyticOnNhd
-#print axioms RationalDiskData.normalized_boxRealJet_eq_on_room
-#print axioms RationalDiskData.normalized_box_jet_eq_on_real_room
 
 end Hilbert16.ScalarSubdivision

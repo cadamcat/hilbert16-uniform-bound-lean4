@@ -1,15 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.ODEDependence
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedLipschitz
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.ScalarExistence
 import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Existence, uniqueness and analyticity of short two-sided mixed flows
@@ -405,8 +396,5 @@ theorem map_analytic : AnalyticOnNhd ℝ B.map B.big := by
   exact han.congr hloc
 
 end StepBox
-
-#print axioms StepBox.sol_unique
-#print axioms StepBox.map_analytic
 
 end Hilbert16.TerminalAnnuli

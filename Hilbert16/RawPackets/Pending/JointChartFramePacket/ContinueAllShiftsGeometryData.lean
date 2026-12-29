@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorForwardStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Regime
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CommonGapModulus
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ExpDominates
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FamilyStarts
 noncomputable section
 
@@ -441,23 +424,6 @@ private theorem exists_continueAllShifts_geometryData_after (X : FrameDispersal 
     geometry_collar := hGcol
   }, le_max_right _ _⟩
 
-
-/-- Common geometry data precede coverage for a later finite request. -/
-theorem exists_continueAllShifts_geometryData (X : FrameDispersal E)
-    {V : PacketAvailability X.core X.plan} {R : PacketRequest m n k b}
-    (S : SelectedHistoryFamily V 2 R)
-    (hmem : ∀ q, SuppliedTest E (S.family.test q) (S.evaluation q).lift ∧
-      ChartTestRooms E (S.family.test q))
-    (R' : PacketRequest m n k b) (hext : LaterRequestExtension R R')
-    (hval : ∀ q sign (j : Fin m) z, z ∈ ((S.family.test q).geometry.room sign j).domain →
-      (S.family.test q).ordinary.value z ∈ R'.ordinary.larger)
-    (hkeep : (X.plan R').working.ordinary = R'.ordinary)
-    (hstarts : ChartFamilyStarts E S.family.test) :
-    Nonempty (ContinueAllShiftsGeometryData X S R') := by
-  obtain ⟨D, _⟩ := exists_continueAllShifts_geometryData_after X S hmem R' hext hval hkeep hstarts
-    (fun _ => 0)
-  exact ⟨D⟩
-
 /-- The selected geometries can start far enough for the unit-strip controls
 of the retained ordinary functions to pay every requested comparison. -/
 theorem exists_continueAllShifts_geometryData_withTaylor (X : FrameDispersal E)
@@ -504,7 +470,5 @@ theorem exists_continueAllShifts_geometryData_withTaylor (X : FrameDispersal E)
   have half : D.width / (S.family.test x.2).path.rate j z.re ≤ 1 / 2 :=
     (div_le_iff₀ positive).mpr (by linarith)
   exact ⟨by linarith, (D.geometry_rooms x sign j z inside).2.1.2.le.trans half⟩
-
-#print axioms exists_continueAllShifts_geometryData_withTaylor
 
 end Hilbert16.RawPackets.FrameDispersal

@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
 import Hilbert16.ScalarSubdivision.RestrictedSubdivision
+import Hilbert16.ScalarSubdivision.BoxRecursion
 import Hilbert16.ScalarSubdivision.UniformBoxRestriction
 /-! # Inherited absolute bounds and box rank on physical restrictions -/
 
@@ -58,9 +53,5 @@ theorem ScalarPieceSubdivision.exists_restrict_rank {P : ScalarIdentityPiece A}
   · change intersectScalarPiece s.piece Q = E.piece k
     rw [hl, hs]
   · exact (ScalarBoxState.restrictTo_rank s _ _ _ _).trans_lt hr
-
-#print axioms ScalarBoxState.restrictTo
-#print axioms ScalarBoxState.restrictTo_rank
-#print axioms ScalarPieceSubdivision.exists_restrict_rank
 
 end Hilbert16.ScalarSubdivision

@@ -1,11 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.HeightSelection
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LocalRecovery
 /-! # Restricting real flag charts to fixed product rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

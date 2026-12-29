@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
 import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # Formula and regular solution along a finite history -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -50,7 +36,5 @@ on the selected product. Source: `04-calculus.tex:185–241,1089–1105`. -/
 structure ScheduledPreparedRouteLaws (source : RootCertificate P A) : Prop where
   formation : ScheduledPreparedFormationOn source
   solves : ScheduledPreparedSolvesReachedSquares source
-
-#print axioms ScheduledPreparedRouteLaws
 
 end Hilbert16.CleanRoom.Route

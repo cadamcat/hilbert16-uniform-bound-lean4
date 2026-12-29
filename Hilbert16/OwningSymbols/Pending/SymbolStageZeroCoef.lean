@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.RateIncrementSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ScaleSeriesSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesExponential
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesProduct
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.ScaleTailProduction
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # Order-zero coefficients of the stage scales and backgrounds
 
@@ -79,13 +56,6 @@ private theorem coef_mul_fn {C : PacketCore Tag F n b} {D : PacketData C} {p : F
 private theorem coef_zero_fn {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
     (π : Space p.val) (sign : Bool) :
     (CoefTail.zero C D p π).fn sign = liftedConstant Tag (n + k) 0 := rfl
-
-private theorem sum_singleton_fn {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} (u : CoefTail C D p π) (sign : Bool) :
-    (CoefTail.sum [u]).fn sign =
-      liftedAdd (u.fn sign) (liftedConstant Tag (n + k) 0) := by
-  simp only [CoefTail.sum, List.foldr_cons, List.foldr_nil]
-  rw [coef_add_fn, coef_zero_fn]
 
 /-- The constant `1`, as the order-zero term `1/0! · 1` of an exponential, plus the
 zero tail that a one-term coefficient sum adds. -/

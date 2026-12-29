@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `PacketTargets.ofRestrictionSmaller`

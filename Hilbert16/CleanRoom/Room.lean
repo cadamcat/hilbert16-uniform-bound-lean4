@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.ProductRestriction.ProductRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Realization
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.Blueprint.Elimination.ProductRestriction.ProductRestriction
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 /-! # Restricting all operands with the original determinations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,10 +74,6 @@ def recutField (P : RealPacketField Tag F n b) (h : Inside P.core U W)
   analytic := fun x hx => P.analytic x (h.2.2.2 hx)
   actual := fun x hx => P.actual x (h.2.2.2 hx)
 
-theorem recutField_lift (P : RealPacketField Tag F n b) (h : Inside P.core U W)
-    (law : ComplexDatumLaw (recut P.core U W h)) :
-    (recutField U W P h law).core.realLift = P.core.realLift := rfl
-
 theorem recutField_restriction (P : RealPacketField Tag F n b) (h : Inside P.core U W)
     (law : ComplexDatumLaw (recut P.core U W h)) :
     ProductRestriction P (recutField U W P h law) U W := by
@@ -137,8 +118,5 @@ theorem recut_congr {K K' : PacketCore Tag F n b} (e : K = K') {U : Set (Space n
     recut K U W h = recut K' U W (e ▸ h) := by
   subst e
   rfl
-#print axioms recutField_lift
-#print axioms recutField_restriction
-#print axioms tuple
 
 end Hilbert16.CleanRoom

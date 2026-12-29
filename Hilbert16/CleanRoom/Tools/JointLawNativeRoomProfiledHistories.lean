@@ -1,29 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnchorsFromReadyReply
-import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
-import Hilbert16.CleanRoom.Tools.JointLawProfiledAnchorTaylor
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideNativeAnchors
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
 /-! # Profiled measured histories on the selected native anchor room -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 4000000
 noncomputable section
 
@@ -114,5 +95,4 @@ theorem profiledHistoriesOnNativeRoom_with_requests
   exact ⟨⟨J, bounds, profileJ, geometryJ, forwardJ, rateJ, ordinaryJ, fun L paid => (growsJ L paid).1,
     linked, fun _ => rfl⟩, fun q => (read (q + i₁ + i₀)).1⟩
 
-#print axioms profiledHistoriesOnNativeRoom_with_requests
 end Hilbert16.CleanRoom.JointGrowth

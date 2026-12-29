@@ -1,36 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterBandClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterRateClock
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.NonfinalProxyFamily
-import Hilbert16.Separation.OuterZeros
-import Hilbert16.Separation.Pending.NonfinalSliceDerivative
-import Hilbert16.Separation.Pending.NonfinalSliceDisk
-import Hilbert16.Separation.Pending.NonfinalZeroMargin
-import Hilbert16.Separation.Pending.PositiveRealHarnack
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.CleanRoom.Calculus.TerminalOuterBandClock
 /-! # Vertical derivative of the nonterminal outer barrier
 
 The derivative comparison uses rate, gap and absolute-coordinate
@@ -38,7 +7,6 @@ thresholds while keeping the clock bound of the selected correction.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -853,7 +821,5 @@ theorem exists_nonfinal_inwardBiasedCoupledBarrier_vertical_deriv_control_clockW
         exact Complex.abs_im_le_norm X
       linarith
 
-
-#print axioms exists_nonfinal_inwardBiasedCoupledBarrier_vertical_deriv_control_clockWithin
 
 end Hilbert16.CleanRoom

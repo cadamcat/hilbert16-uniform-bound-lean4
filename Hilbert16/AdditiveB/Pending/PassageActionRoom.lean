@@ -1,6 +1,3 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassageSector
 import Hilbert16.AdditiveB.PassageDefs
 /-! # Geometry of the action path of the residual passage -/
 

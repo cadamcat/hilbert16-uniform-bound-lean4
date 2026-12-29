@@ -1,11 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandAnalytic
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandMatching
 /-!
@@ -42,25 +35,6 @@ theorem lateralGlue_eqOn {U : Bool → Set ℂ} {f : Bool → ℂ → ℂ}
     · simpa only [lateralGlue, ite_eq_left htrue] using hmatch ⟨htrue, hz⟩
     · simp only [lateralGlue, ite_eq_right htrue]
   | true => simp only [lateralGlue, ite_eq_left hz]
-
-/-- On each open domain the common function locally equals that branch. -/
-theorem lateralGlue_eventuallyEq {U : Bool → Set ℂ} {f : Bool → ℂ → ℂ}
-    (hopen : ∀ sign, IsOpen (U sign))
-    (hmatch : EqOn (f true) (f false) (U true ∩ U false))
-    {sign : Bool} {z : ℂ} (hz : z ∈ U sign) :
-    lateralGlue U f =ᶠ[𝓝 z] f sign := by
-  filter_upwards [(hopen sign).mem_nhds hz] with w hw
-  exact lateralGlue_eqOn hmatch sign hw
-
-/-- Gluing matching smooth functions on open sets preserves smoothness. -/
-theorem contDiffOn_lateralGlue {U : Bool → Set ℂ} {f : Bool → ℂ → ℂ}
-    (hopen : ∀ sign, IsOpen (U sign))
-    (hmatch : EqOn (f true) (f false) (U true ∩ U false))
-    (hsmooth : ∀ sign, ContDiffOn ℝ 1 (f sign) (U sign)) :
-    ContDiffOn ℝ 1 (lateralGlue U f) {z | ∃ sign, z ∈ U sign} := by
-  rintro z ⟨sign, hz⟩
-  have hbranch := (hsmooth sign).congr (lateralGlue_eqOn hmatch sign)
-  exact ((hbranch z hz).contDiffAt ((hopen sign).mem_nhds hz)).contDiffWithinAt
 
 /-- Continuous room boundaries define an open room. -/
 theorem bandRoom_domain_isOpen {sign : Bool} (B : BandRoom sign) : IsOpen B.domain := by
@@ -171,14 +145,5 @@ theorem contDiffOn_fullCoupledValue (Q : CoupledQuantitativeControl G) (i : ι) 
   exact ((G.packet i sign).smooth z hz hwin).congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem ((Q.domains_open i sign).mem_nhds hz)
       (fullCoupledValue_eqOn Q i sign))
-
-/-- A closure retained inside the original domain and in the window inherits
-continuity of the common value, without requiring continuity on the old
-boundary. -/
-theorem continuousOn_fullCoupledValue_closure (Q : CoupledQuantitativeControl G)
-    (i : ι) {V : Set ℂ} (hV : closure V ⊆ fullCoupledDomain (A.test i).geometry p)
-    (hwin : ∀ z ∈ closure V, (A.test i).InWindow G.bounds.threshold z.re) :
-    ContinuousOn (fullCoupledValue G i) (closure V) :=
-  fun z hz => (contDiffOn_fullCoupledValue Q i z (hV hz) (hwin z hz)).continuousAt.continuousWithinAt
 
 end Hilbert16.PackageProofs.HolomorphicProxies

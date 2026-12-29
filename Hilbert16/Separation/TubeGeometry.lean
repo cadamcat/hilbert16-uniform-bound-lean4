@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.ProxyPhaseStrip
 import Hilbert16.Separation.SideWidth
+import Hilbert16.Separation.DependentTube
 /-!
 Closed preceding-rate tubes lie inside the actual proxy domain at large
 slopes. Their retained-current angles are uniformly central. For a
@@ -174,10 +162,3 @@ theorem exists_dependent_preceding_tube_geometry (B : CoupledProxyFamily G)
   exact abs_phase_gt_of_tube_wall (rate_pos_of_proxy_mem B (previousLevel p hp) hz) hεW hwall hphase
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.tube_current_angle_le
-#print axioms Hilbert16.Separation.abs_phase_gt_of_tube_wall
-#print axioms Hilbert16.Separation.mem_proxy_domain_of_closed_preceding_rate_tube
-#print axioms Hilbert16.Separation.proxy_current_phase_le_on_preceding_tube
-#print axioms Hilbert16.Separation.exists_proxy_closed_tube_central_threshold
-#print axioms Hilbert16.Separation.exists_dependent_preceding_tube_geometry

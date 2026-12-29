@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.ColumnContours
 import Hilbert16.CleanRoom.Calculus.CurveColumns
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContourThresholds
-import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
-import Hilbert16.CleanRoom.Calculus.RegularNesting
+import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
 import Hilbert16.CleanRoom.Calculus.SideChartCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
+import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
 /-! # A provisional test over a member
 
 The real backgrounds of a chart along a strip test, with bounded jets beyond a column, give a path over the free
@@ -27,7 +12,6 @@ of the wider one is the geometry of a test over the strip test. All constants an
 member.
 Source: `02-flags.tex:289–364,581–697,729–835`; `03-separation.tex:114–147`; `04-calculus.tex:46–77,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -344,7 +328,5 @@ theorem controlledFamily_provisionalMembers (anchors : PacketRegimeWitness C₀)
       rw [commonG]
       have := (A.test a).path_backstep
       linarith }⟩
-
-#print axioms controlledFamily_provisionalMembers
 
 end Hilbert16.CleanRoom

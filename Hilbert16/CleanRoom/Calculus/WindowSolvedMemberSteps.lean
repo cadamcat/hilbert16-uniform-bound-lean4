@@ -1,55 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.NonnegativeOldSteps
-import Hilbert16.CleanRoom.Calculus.OldAnswerReads
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAtlas
-import Hilbert16.CleanRoom.Calculus.SolvedMemberSteps
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.SourceSteps
-import Hilbert16.CleanRoom.Calculus.SymbolChildren
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFringeReads
-import Hilbert16.CleanRoom.Calculus.WindowOldAnswerReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
 import Hilbert16.CleanRoom.Calculus.WindowSolvedMemberAtlas
-import Hilbert16.CleanRoom.Calculus.WindowSourceSteps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.OwningArrays
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.WindowSourceSteps
+import Hilbert16.CleanRoom.Calculus.NonnegativeOldSteps
+import Hilbert16.CleanRoom.Calculus.SolvedMemberSteps
 /-! # What an old answer pays for the steps of one member
 
 An old answer pays on the trials through the sheets the transitions of the sources of the atlas of one member and of each of its
@@ -58,7 +11,6 @@ backgrounds at nonzero prefixes, the equations at their members and the owning s
 the read terms are trimmed the transitions are given. All steps are read at one threshold and one constant.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–158,223–241,280–313,356–402,494–537,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -278,56 +230,6 @@ theorem exists_member_steps_of_marked_members
       exact (stepss (j', i, im)).mono (fun t ht => by rw [single t ht]; exact ask') le_rfl
         (fun i' u h => ready h (.inr (.inr (j', i, im)))) (bounds (j', i, im))
 
-/-- What an old answer pays for the steps of the atlas of one member and of those of its backgrounds, at one threshold and one
-constant, for every next determinations which follow the trials: the steps of every band at every budget whose old transitions the
-old members ask. Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–158,223–241,280–313,356–402,494–537,795–855`. -/
-theorem exists_member_steps (A₀ : ListAnswers (V.restrict frameCut) old g) {a : A₀.Answer} (onU : A₀.On a univ)
-    (X : WindowSheetService G V mark branch J ρ (A₀.working a).controls A (N + 1))
-    {C : PacketCore Tag F (n + q) (Fin.append b u)} {clean : Bool} {x : Fin v} (core : (old x).core = C)
-    (backAtlas : ∀ l, C.backgroundAtlas l = S.context.backgroundAtlas l) {d : ℕ}
-    (wordsx : ∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ d → w ∈ ((A₀.working a).member x).derivatives)
-    {equation : Fin q → Fin v} (atlas : ∀ r, (old (equation r)).core.toPacketAtlas = (P.equation r).toPacketAtlas)
-    (wordse : ∀ r, ∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ d → w ∈ ((A₀.working a).member (equation r)).derivatives)
-    {ctx : Fin v} (D : ProductRoom S.context) (ctxCore : (old ctx).core = D.core)
-    {symbolAsk : Fin m → Fin q → Bool → List (TransitionRequest m)}
-    (tails : ∀ (j : Fin m) (i : Fin q) (im : Bool), ∃ (r : ℕ) (R' Q : Fin r → PacketRequest m (n + q) k (Fin.append b u))
-      (hR : ∀ p, TailRequest j (R' p)) (hQ : ∀ p, TailRequest j (Q p)), (∀ p, (Q p).GrowthExtension (R' p) ∧ TailUsesGuarded (R' p) ∧
-      ((contextSymbols S j (unknownDerivativeSlot n k i im)).demand (R' p) (hR p)).Refines ((A₀.working a).member ctx) ∧
-      ((contextSymbols S j (unknownDerivativeSlot n k i im)).demand (Q p) (hQ p)).Refines ((A₀.working a).member ctx) ∧
-      (contextSymbols S j (unknownDerivativeSlot n k i im)).sideNeed (R' p)
-        (g ctx ((contextSymbols S j (unknownDerivativeSlot n k i im)).demand (R' p) (hR p))) ≤ (R' p).minimumSideWeight ∧
-      (∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ d → w ∈ (Q p).derivatives)) ∧
-      ∀ τ ∈ symbolAsk j i im, ∃ p, τ ∈ (R' p).transitions)
-    {Wask : Fin v → PacketRequest m (n + q) k (Fin.append b u)}
-    (into : ∀ e, DemandsIn (Wask e) ((A₀.working a).member e))
-    (trimmed : ∃ (H₀ : RateThreshold m) (K₀ : ℝ), CommonFar X.serving.actual H₀ ∧
-      ∀ s sign (j : Fin m) (src : Source m q) (ν : FlagExponent m) (β : ℝ),
-        TrimmedAt (memberClean clean s) j src (prefixOf j.castSucc ν) →
-        (∃ a ∈ (packetAtlas (contextSymbols S) (memberAtlas C s) src).tree.children sign j (prefixOf j.castSucc ν), a < 0) →
-        OldStepAsked Wask x equation symbolAsk s src ⟨sign, j, prefixOf j.castSucc ν, β⟩ →
-        ∃ next' : X.Index → Bool → Fin m → Tag, (∀ i (h : j.val + 1 < m), next' i sign j = X.old i sign ⟨j.val + 1, h⟩) ∧
-          StepsPaidAt X.serving.actual X.trials.point X.trialOwner X.old next' (fun sign j => S.context.logarithm sign j j)
-            (packetAtlas (contextSymbols S) (memberAtlas C s) src) true [⟨sign, j, prefixOf j.castSucc ν, β⟩] d H₀ K₀)
-    (rooms : ∀ s sign (j : Fin m) (src : Source m q) (ν : FlagExponent m) (β : ℝ),
-      OldStepAsked (fun y => (A₀.working a).member y) x equation symbolAsk s src ⟨sign, j, prefixOf j.castSucc ν, β⟩ →
-      j.val + 1 = m → ∀ y ∈ Set.range X.trials.input,
-      ∀ e ∈ (packetAtlas (contextSymbols S) (memberAtlas C s) src).tree.children sign j (prefixOf j.castSucc ν), e < max 0 β + 1 →
-      ∀ h : (PacketLabel.child j (prefixOf j.castSucc ν) e).1.val = m,
-        (fun l => y (Fin.castAdd k l)) ∈ coefficientRoom (packetAtlas (contextSymbols S) (memberAtlas C s) src) sign (castLeaf _ h))
-    (trialReply : A₀.RepliesOnTrials a X.serving.actual) :
-    ∃ (H : RateThreshold m) (K : ℝ), CommonFar X.serving.actual H ∧
-      ∀ s sign (j : Fin m) (next : X.Index → Bool → Fin m → Tag),
-        (∀ i (h : j.val + 1 < m), next i sign j = X.old i sign ⟨j.val + 1, h⟩) →
-        ∀ (Z : Finset (Source m q × FlagExponent m)) (β : ℝ),
-        (∀ y ∈ Z, Source.At (j.val + 1) y.1 → y.2 ∈ readLabels (contextSymbols S) (memberAtlas C s) (memberClean clean s) sign y.1 j.val →
-          OldStepAsked Wask x equation symbolAsk s y.1 ⟨sign, j, prefixOf j.castSucc y.2, β⟩) →
-        PointStepsRead (contextSymbols S) (memberAtlas C s) (memberClean clean s) X.serving.actual X.trials.point X.trialOwner X.old next sign j Z β d H K
-          (Set.range X.trials.input) :=
-  X.exists_member_steps_of_marked_members core backAtlas wordsx atlas wordse D ctxCore tails into trimmed rooms (X.markedMemberReplies_of_trialReply A₀ onU trialReply)
-
 end WindowSheetService
-
-#print axioms WindowSheetService.exists_member_steps_of_marked_members
-#print axioms WindowSheetService.exists_member_steps
 
 end Hilbert16.CleanRoom.Series

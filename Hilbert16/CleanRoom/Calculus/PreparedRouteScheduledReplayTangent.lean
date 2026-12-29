@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySchur
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayBlocks
 /-! # The compensated tangent in the independent coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -93,19 +76,6 @@ def lowerBlock (x : Space (R.result.n+R.result.k)) := R.replayBlock x C.includeI
 def recordBlock (x : Space (R.result.n+R.result.k)) := R.replayBlock x C.includeInputs C.records
 def lastRow (x : Space (R.result.n+R.result.k)) := fderiv ℝ R.transverse x ∘L C.includeInputs
 
-theorem before_axis {i : Fin (p.before.n+p.before.k)} (ok : retainedRow p i) :
-    row X i ≠ Fin.castAdd D.k X.axis := by
-  have last := X.last
-  have size := X.size
-  induction i using Fin.addCases with
-  | left j =>
-    have early := ok j rfl
-    simp only [row, selectIndex, Fin.addCases_left, Ne, Fin.ext_iff, Fin.val_castAdd, shifted]
-    omega
-  | right j =>
-    simp only [row, selectIndex, Fin.addCases_right, Ne, Fin.ext_iff, Fin.val_castAdd, Fin.val_natAdd]
-    omega
-
 /-- After fixing the lower physical output, the error left after
 subtracting the direct parameter and the actual transverse
 variation is bounded by the difference from the prescribed record column.
@@ -145,9 +115,6 @@ theorem compensation (form : ScheduledRatio r) {x : Space (R.result.n+R.result.k
       hx (fun y hy => R.complete.free_input y hy i) (C.includeInputs v)
     rw [eq', h, one, one_mul, sub_self, norm_zero]
     exact norm_nonneg _
-
-#print axioms before_axis
-#print axioms compensation
 
 end Coordinates
 

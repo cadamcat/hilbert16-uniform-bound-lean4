@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.Isolation
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
+import Hilbert16.PackageProofs.FiniteChildIsolation.PieceEvaluation
+import Hilbert16.ZeroTargets.AnalyticDepth
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.ChildOldJoinErrors
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 /-!
 # The next coupling on the real ray
 
@@ -142,18 +133,6 @@ private theorem coupled_formula_jet_nil_ChildRealIdentity {R : PacketRequest m n
           (T.geometry.determination sign j).scale l z) := by
       rw [hraw_val, hnorm]
 
-private theorem mem_room_firstBand {P : FreePath F} (geom : AngularGeometry P)
-    (sign : Bool) {q : Fin m} {u : ℝ}
-    (hz : (u : ℂ) ∈ coupledDomain geom sign q) :
-    (u : ℂ) ∈ (geom.room sign C.firstBand).domain := by
-  obtain ⟨j, hj, hzj, _⟩ := hz
-  have h1 : (geom.room sign j).start < u := hzj.1
-  have h2 : (geom.room sign C.firstBand).start < u := by
-    rw [geom.common_start sign C.firstBand]
-    rw [← geom.common_start sign j]
-    exact h1
-  exact geom.root_ray C.firstBand C.firstBand_zero sign u h2
-
 private theorem commonStart_lt_of_mem_coupledDomain {P : FreePath F}
     (geom : AngularGeometry P) (sign : Bool) {q : Fin m} {u : ℝ}
     (hz : (u : ℂ) ∈ coupledDomain geom sign q) :
@@ -280,7 +259,6 @@ private theorem background_eq_reference {R : PacketRequest m n k b} {ι : Type}
         = (A.backgroundControl i sign j l).value (u : ℂ) :=
       ((A.background_value i sign j l) hz).symm
     _ = (((A.test i).path.referenceBackground u l : ℝ) : ℂ) := hval
-
 
 private theorem child_coefficients_sum {ell : Space m} {a : ℝ} {p : Fin m}
     {hp : p.val + 1 < m} (s : Fin m → ℂ) :
@@ -472,7 +450,5 @@ theorem child_real_identity {p : Fin m} {ell : Space m}
       (fun l => (G.test.geometry.determination sign C.firstBand).scale l (u : ℂ)))
   rw [hval2, hpiece2, hval1, hpiece1, hraw, hsum, Complex.exp_add]
   ring
-
-
 
 end Hilbert16.Separation

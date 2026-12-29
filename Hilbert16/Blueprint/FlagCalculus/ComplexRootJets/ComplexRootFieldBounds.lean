@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexTubeField
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.PacketTests
 
 /-!
 # `ComplexRootFieldBounds`

@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.DerivBounds
 import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
 /-! # Real controls on the unchanged free inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -81,7 +76,5 @@ theorem initialFamily_retained_free_real_controls
         plog A.polylogBound (P.referenceLog (F.freeNode l) u - P.referenceLog (F.freeNode s) u)
     rw [same.iteratedDeriv_eq r, equal]
     exact old.trans (poly_mono T.geometry.constant_positive.le (A.geometry_bound i) (A.polylog_bound i) (equal ▸ gapOne))
-
-#print axioms initialFamily_retained_free_real_controls
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

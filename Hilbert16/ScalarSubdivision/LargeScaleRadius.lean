@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
 import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 /-! # A large prepared scale forces a large branch radius -/
 
 noncomputable section
@@ -66,8 +56,5 @@ theorem scale_above_constant_radius_gt
     rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hconstant), one_mul]
   have hgt := largeScale_radius_gt C F cell hx hscale
   rwa [hrew] at hgt
-
-#print axioms largeScale_radius_gt
-#print axioms scale_above_constant_radius_gt
 
 end Hilbert16.ScalarSubdivision

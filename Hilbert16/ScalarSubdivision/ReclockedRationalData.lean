@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
 import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.SignedClock
 /-! # Rational coefficient data through actual Euler-clock changes -/
 
 noncomputable section
@@ -59,8 +55,5 @@ def RationalScalarData.clockChange (R : RationalScalarData P M q)
         (R.denominator (Fin.snoc p τ)).eval (P.coordinate x).2 := by
       simpa only [clockBasePoint_eq] using R.actual x (D.subset hx)
     rw [hratio, mul_div_assoc, ← hR]
-
-#print axioms previousClockBase_actual
-#print axioms RationalScalarData.clockChange
 
 end Hilbert16.ScalarSubdivision

@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedNativeSampleCut
 import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleDeterminations
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
 import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleSource
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The original seed window of a shorter native sample response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -70,7 +59,5 @@ theorem VisibleNativeSampleSource.advance (B : VisibleNativeSampleSource S) :
     rw [(S.family.test i).geometry.common_start, Complex.ofReal_re, ← B.starts i,
       (B.family.test i).geometry_backstep] at now
     exact now
-
-#print axioms VisibleNativeSampleSource.advance
 
 end Hilbert16.CleanRoom.JointGrowth

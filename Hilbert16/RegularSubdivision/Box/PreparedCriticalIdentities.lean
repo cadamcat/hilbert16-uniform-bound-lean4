@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Box.PreparedSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.PreparedPureScales
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
 import Hilbert16.ScalarSubdivision.PreparedSlopeSubdivision
-import Hilbert16.ScalarSubdivision.ShiftedPureStateScaling
 /-! # Exact prepared leading factors and logarithmic drift on critical branches -/
 
 noncomputable section
@@ -82,9 +67,5 @@ theorem preparedRadiusScale_newDrift_reg (hV : V ⊆ C.center.base)
     _ = _ := h
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.preparedRadiusScale_value_reg
-#print axioms RegularCriticalBranch.preparedEulerLeading_critical_reg
-#print axioms RegularCriticalBranch.preparedRadiusScale_newDrift_reg
 
 end Hilbert16.ScalarSubdivision

@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyDomainOpen
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyValueAnalytic
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyValueBounded

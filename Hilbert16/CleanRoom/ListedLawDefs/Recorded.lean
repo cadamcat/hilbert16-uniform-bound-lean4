@@ -1,23 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.Tools.JointLawFreeRecut
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
 /-! # The record of the calculus
 
 The operations of the calculus act on the members of one list over one chart (`04-calculus.tex:223–241,407–432`). The
@@ -32,7 +18,6 @@ over every served chart over which the operands are distinct members of a list w
 (`ListedOn`), so are the recut operands and the output, over the recut chart with the same neighbourhood and order.
 Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,223–241,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -55,28 +40,10 @@ def Recorded (C : PacketCore Tag F n b) (X : Fin s → PacketCore Tag F n b) : P
     (∀ e, (Y (index e)).core = X e) ∧ (∀ e, C.realDomain ⊆ (Y e).core.realDomain) ∧ ListedLaw C Y ∧
       RecutsListed C Y ∧ JointLaw C Y
 
-/-- A list with the law of a list after every recut and the joint law records all its members. -/
-theorem Recorded.of_law (Y : Fin s → FrameAtom C) (room : ∀ e, C.realDomain ⊆ (Y e).core.realDomain)
-    (law : ListedLaw C Y) (recuts : RecutsListed C Y) (joint : JointLaw C Y) : Recorded C (fun e => (Y e).core) :=
-  ⟨s, Y, id, fun _ => rfl, room, law, recuts, joint⟩
-
 /-- The recorded members are listed with a joint law. -/
 theorem Recorded.listed {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) : Listed C X := by
   obtain ⟨t, Y, index, same, room, -, -, joint⟩ := h
   exact ⟨t, Y, index, same, room, joint⟩
-
-/-- The recorded members are selected from a list with the law of a list. -/
-theorem Recorded.law {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) :
-    ∃ (t : ℕ) (Y : Fin t → FrameAtom C) (index : Fin s → Fin t),
-      (∀ e, (Y (index e)).core = X e) ∧ (∀ e, C.realDomain ⊆ (Y e).core.realDomain) ∧ ListedLaw C Y := by
-  obtain ⟨t, Y, index, same, room, law, -⟩ := h
-  exact ⟨t, Y, index, same, room, law⟩
-
-/-- Every selection of the recorded members is recorded by the same list. -/
-theorem Recorded.select {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) (index : Fin t → Fin s) :
-    Recorded C (X ∘ index) := by
-  obtain ⟨u, Y, old, same, room, law, recuts, joint⟩ := h
-  exact ⟨u, Y, old ∘ index, fun e => same (index e), room, law, recuts, joint⟩
 
 /-- The recorded members recut to smaller rooms with a nonempty free room and a regime of the recut frame are recorded.
 Source: `04-calculus.tex:223–241,623–652`. -/
@@ -94,21 +61,6 @@ theorem Recorded.recut_all {X : Fin s → PacketCore Tag F n b} (h : Recorded C 
   have inside₀ (e : Fin t) : Inside (Y e).core U' W' :=
     ⟨context'.1, context'.2.1, context'.2.2.1, (inside' e).2.2.2.trans (atMember e).2.2.2⟩
   exact recuts U' W' context₀ inside₀ nonempty' regime'
-
-/-- A recorded member may be shown again after the recorded members. -/
-theorem Recorded.snoc_member {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) (e : Fin s) :
-    Recorded C (Fin.snoc X (X e)) := by
-  have same : X ∘ Fin.snoc id e = Fin.snoc X (X e) := by
-    funext j
-    induction j using Fin.lastCases with
-    | last => simp only [Function.comp_apply, Fin.snoc_last]
-    | cast j => simp only [Function.comp_apply, Fin.snoc_castSucc, id_eq]
-  exact same ▸ h.select (Fin.snoc id e)
-
-/-- Every recorded member is defined on the room of the frame. -/
-theorem Recorded.domain {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) (e : Fin s) :
-    C.realDomain ⊆ (X e).realDomain :=
-  h.listed.domain e
 
 /-- Every recorded member has the uniform test laws on one datum. -/
 theorem Recorded.uniform {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) (e : Fin s) :
@@ -174,20 +126,5 @@ def RecordedAppend (X : Fin (s + 1) → PacketCore Tag F n b) (K : PacketCore Ta
       ListedOn (V.recut (inside 0)) near order
         (Fin.snoc (fun i => recut (X i) K.ordinaryDomain K.freeDomain (inside i)) K :
           Fin (s + 1 + 1) → PacketCore Tag F n b)
-
-#print axioms Recorded.of_law
-#print axioms Recorded.listed
-#print axioms Recorded.law
-#print axioms Recorded.select
-#print axioms Recorded.recut_all
-#print axioms Recorded.snoc_member
-#print axioms Recorded.domain
-#print axioms Recorded.uniform
-#print axioms Recorded.complex
-#print axioms ServedChart.recut
-#print axioms ListedOn
-#print axioms RecordedAppend
-#print axioms ServedChart.restrict_heq
-#print axioms ListedOn.congr_frame
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,6 +1,4 @@
-import Hilbert16.AdditiveA.PassagePath
 import Hilbert16.AdditiveA.Pending.RealInverseAction
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The passage path of real arguments is real -/
 
 noncomputable section

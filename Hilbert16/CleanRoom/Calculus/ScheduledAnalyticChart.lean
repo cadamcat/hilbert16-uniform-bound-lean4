@@ -1,37 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGeometry
 /-! # The common chart of an analytic append
 
 The analytic operation is evaluated after restricting the product
@@ -40,7 +15,6 @@ order apply on this power. Use the actual earlier histories of the
 enlarged list to register its new replies on that chart.
 Source: `04-calculus.tex:34–77,197–241,407–432,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -98,8 +72,5 @@ theorem ScheduledSourcedChart.appendAnalyticData (old : ScheduledSourcedChart V 
   exact ⟨area, scheduledChart_of_paid close operands law (fun i => (all i).domain.symm.subset)
     ⟨c.castSucc, head⟩ base.frame level base.receipts base.retained base.rate base.classes base.inputs
     shape answers short floors base.sources base.joinless⟩
-
-#print axioms ScheduledSourcedChart.appendGeometry
-#print axioms ScheduledSourcedChart.appendAnalyticData
 
 end Hilbert16.CleanRoom.Route

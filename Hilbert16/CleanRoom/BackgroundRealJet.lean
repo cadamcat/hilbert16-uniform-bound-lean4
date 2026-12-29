@@ -1,10 +1,4 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RealCoordinateBounds
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.TupleJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RealInputs
 /-! # Independent derivatives of a real background determination
 
@@ -14,7 +8,6 @@ derivative on all independent real inputs.
 Source: `04-calculus.tex:90–109,141–158,197–205`,
 `05-elimination.tex:120–131`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Background
@@ -73,8 +66,5 @@ theorem actual_germ {x : Space (n+k)} (hx : x ∈ C.realDomain) (i : Fin m)
   have read := g.overlap r.representative u.representative
     (r.same_lift.trans (same.symm.trans u.same_lift.symm)) ⟨inside,u.contains⟩
   exact (congrArg Complex.re (read.trans (C.realBackground_identity y ok i))).symm
-
-#print axioms real_restriction
-#print axioms actual_germ
 
 end Hilbert16.CleanRoom.Background

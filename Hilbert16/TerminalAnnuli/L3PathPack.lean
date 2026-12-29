@@ -1,21 +1,4 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3PathCalc
-import Hilbert16.TerminalAnnuli.L3PathIdent
 import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3Recover
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
 # The straightened path law with a constant slope
 
@@ -97,9 +80,6 @@ theorem straight_path_law (aq βq : Fin r → ℚ) (hβq : ∀ j, (βq j : ℝ) 
   have h := T.path_ode aq βq hβq ha0 ord hord χ A W θ (hv θ hθ) (hFd θ hθ) (hXs θ hθ) (hY θ hθ)
   rw [← hcurve, hconst θ hθ] at h
   exact h
-
-#print axioms avg_const_on_path
-#print axioms straight_path_law
 
 end L3Setup
 

@@ -1,38 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientIndexWeights
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PureTimeContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
 import Hilbert16.ScalarSubdivision.SmallScaleContactAnnuli
 import Hilbert16.ScalarSubdivision.SmallScaleContactCharts
-import Hilbert16.ScalarSubdivision.SmallScaleInnerOuter
 /-! # One pure-time overlap of the far child is a signed kernel annulus -/
 
 noncomputable section
@@ -123,7 +90,5 @@ theorem precut_signed_kernel_annulus_on_pureTime_overlap
   dsimp only at hchart
   have hstep := huse H δScale ηSmall hconst hcut room chart
   exact hstep hchart.1 hchart.2.1 hchart.2.2.1 hmem hchart.2.2.2
-
-#print axioms precut_signed_kernel_annulus_on_pureTime_overlap
 
 end Hilbert16.ScalarSubdivision

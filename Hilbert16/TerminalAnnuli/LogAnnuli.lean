@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.CatalogPack
-import Hilbert16.TerminalAnnuli.ChartDynamics
+import Hilbert16.TerminalAnnuli.L3TopData
 import Hilbert16.TerminalAnnuli.L1Catalog
 import Hilbert16.TerminalAnnuli.L2Catalog
-import Hilbert16.TerminalAnnuli.L2CellBuild
 import Hilbert16.TerminalAnnuli.L2SmallFrame
-import Hilbert16.TerminalAnnuli.L3Catalog
-import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SwapData
-import Hilbert16.TerminalAnnuli.SwapPiece
 /-!
 # Logarithmic annuli: the finite terminal catalog
 
@@ -186,23 +166,5 @@ theorem log_annulus_catalog (F : TerminalAnalyticFrame) {ε : ℝ} (hε : 0 < ε
     nlinarith
   obtain ⟨L, hL, hrep⟩ := h2 V curve start finish h hlo hhi
   exact ⟨L, List.mem_append_right _ (List.mem_append_right _ hL), hrep⟩
-
-/-- The logarithmic annulus package, given finite literal logarithmic chart
-inputs for every logarithmic annulus. -/
-theorem terminal_logarithmic_annuli_of_literal
-    (hB1 : ∀ (d a : ℕ) (A : PolynomialFieldFamily d a) (P : ScalarIdentityPiece A) (ε : ℝ)
-      (N : AnnulusForm P ε), N.statePower = 1 → N.clockPower = 0 →
-        Nonempty (LogLiteralInput N))
-    (F : TerminalAnalyticFrame) :
-    ∃ η : ℝ, 0 < η ∧ ∀ (d a : ℕ) (A : PolynomialFieldFamily d a)
-      (P : ScalarIdentityPiece A) (ε : ℝ), 0 < ε → ε ≤ η →
-      ∀ N : AnnulusForm P ε, N.FitsFrame F →
-        N.statePower = 1 → N.clockPower = 0 → Nonempty (TerminalPieceCatalog P) := by
-  refine ⟨logEta F, logEta_pos F, fun d a A P ε hε hη N hfit hm hc => ?_⟩
-  obtain ⟨I⟩ := hB1 d a A P ε N hm hc
-  exact log_annulus_catalog F hε hη N hfit hm hc I
-
-#print axioms log_annulus_catalog
-#print axioms terminal_logarithmic_annuli_of_literal
 
 end Hilbert16.TerminalAnnuli

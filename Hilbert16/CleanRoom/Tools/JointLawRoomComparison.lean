@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.AngularSideStability
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlope
 import Hilbert16.CleanRoom.Tools.JointLawSideMargin
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-! # The rooms of two angular geometries with close logarithms
 
 Two finite requests are served on two free paths with the same reference data at one column. Their determinations differ
@@ -18,7 +12,6 @@ the logarithms. The side is the zero of the barrier, and the barrier falls beyon
 of the side width.
 Source: `02-flags.tex:581–634,659–697,745–774`; `03-separation.tex:91–112,142–147,191–205`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -511,9 +504,5 @@ theorem room_subset (h : CloseRoomsAt old new sign u δ) (j : Fin m) {v : ℝ}
     linarith
 
 end CloseRoomsAt
-
-#print axioms CloseRoomsAt.good_le
-#print axioms CloseRoomsAt.side_le
-#print axioms CloseRoomsAt.room_subset
 
 end Hilbert16.CleanRoom.JointGrowth

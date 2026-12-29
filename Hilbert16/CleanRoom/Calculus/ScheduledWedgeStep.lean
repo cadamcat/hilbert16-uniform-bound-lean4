@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGrowth
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # The next growth bound on the full inner wedge
 
 Use the previous safe estimate only at the left cut. The
@@ -19,7 +7,6 @@ exceptional term at the previous level is allowed in the growth
 hypothesis of the two-barrier theorem and drops out of its conclusion.
 Source: `03-separation.tex:435–481,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -80,8 +67,5 @@ theorem WedgeData.nextGrowth (D : WedgeData T node a K B S g safe)
   rw [Real.exp_le_exp, stepPrice, add_mul, add_mul]
   have cost : 0 ≤ 4 * (M * Real.exp 1) := by positivity
   linarith [le_mul_of_one_le_right cost large, mul_nonneg cost loss]
-
-#print axioms WedgeData.newBand
-#print axioms WedgeData.nextGrowth
 
 end Hilbert16.CleanRoom.Route

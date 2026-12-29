@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.FamilyCapControl
+import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
 import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.Blueprint.FamilyThresholdEvents
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
+import Hilbert16.Blueprint.RequestShape
 import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-!
 # The full differentiated packet contract
 
@@ -200,14 +183,6 @@ def JoinFactorsBoundedAt {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     |(((A.test i).geometry.determination sign l).scale l' z).re| +
         logPlusNorm (((A.test i).geometry.determination sign l).scale l' z) ≤ V)
 
-/-- The later-band factors at `z` are bounded by the loss multiple of the
-level-`j` join cost plus the loss constant (`JoinFactorsBoundedAt`). -/
-def JoinFactorsControlledAt {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (loss : VanishingModulus) (lossConstant : ℝ) (i : ι) (j : Fin m) (z : ℂ) : Prop :=
-  JoinFactorsBoundedAt A E i j z (loss.value z.re * (A.test i).path.joinCost j z.re + lossConstant)
-
 /-- A larger bound keeps the later-band factors bounded. -/
 theorem JoinFactorsBoundedAt.mono {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
@@ -246,16 +221,6 @@ theorem PacketEvaluation.lossDomain_castSucc (E : PacketEvaluation C T) (sign : 
 theorem PacketEvaluation.lossDomain_last (E : PacketEvaluation C T) (sign : Bool)
     (α : Space m) : E.lossDomain sign ⟨Fin.last m, α⟩ = E.domain sign ⟨Fin.last m, α⟩ := by
   simp [PacketEvaluation.lossDomain]
-
-/-- The loss domain lies in the evaluation domain.
-See 03-separation.tex:115–147,174–205 and 04-calculus.tex:101–109,407–429. -/
-theorem PacketEvaluation.lossDomain_subset (E : PacketEvaluation C T) {sign : Bool}
-    {α : PacketLabel m} (_hα : (sign, α) ∈ R.labels) :
-    E.lossDomain sign α ⊆ E.domain sign α := by
-  unfold PacketEvaluation.lossDomain
-  split_ifs with h
-  · exact Set.inter_subset_right
-  · exact subset_rfl
 
 /-- A point lies in the loss domain of a label when it lies at or below the side of the label's
 band (band labels) and in the evaluation domain.
@@ -717,14 +682,6 @@ def LaterRequestExtension {m n k : ℕ} {b : Space n}
     ∀ j ∈ R.retainedJoins, ∀ l, l ≤ j → r.exponent l = 0) ∧
     R.KeepsJoinedTransitions R'
 
-/-- The selected transition list is unchanged at a retained join,
-up to order and repetitions. Source: `03-separation.tex:132–147,1107–1115`. -/
-theorem LaterRequestExtension.joined_iff {m n k : ℕ} {b : Space n}
-    {R R' : PacketRequest m n k b} (h : LaterRequestExtension R R')
-    {t : TransitionRequest m} (held : t.band ∈ R.retainedJoins) :
-    t ∈ R'.transitions ↔ t ∈ R.transitions :=
-  ⟨fun ht => h.2.2.2.2.2.2 t ht held, h.1.2.2.2.2.2.2.1 t⟩
-
 /-- A finite request chooses the needed child domains and truncations.
 The seed gives only the retained determinations of each member (lifts,
 backgrounds, logarithms, background-atlas raws, cutoffs); a response evaluates
@@ -834,19 +791,6 @@ theorem FlagPacketResponse.side_eq (O : FlagPacketResponse A seed) (i : ι) (sig
     ((O.family.test i).geometry.room sign j).side u = ((A.test i).geometry.room sign j).side u :=
   (O.contours i sign j u hf hA).2
 
-/-- The response's good contour lies at or above the seed's. -/
-theorem FlagPacketResponse.good_le (O : FlagPacketResponse A seed) (i : ι) (sign : Bool) (j : Fin m) (u : ℝ)
-    (hf : ((O.family.test i).geometry.room sign j).start < u) (hA : ((A.test i).geometry.room sign j).start < u) :
-    ((A.test i).geometry.room sign j).good u ≤ ((O.family.test i).geometry.room sign j).good u :=
-  (O.contours i sign j u hf hA).1.1
-
-/-- At a retained join the response's good contour is the seed's. -/
-theorem FlagPacketResponse.good_retained (O : FlagPacketResponse A seed) (i : ι) (sign : Bool) {j : Fin m}
-    (hj : j ∈ R.retainedJoins) (u : ℝ) (hf : ((O.family.test i).geometry.room sign j).start < u)
-    (hA : ((A.test i).geometry.room sign j).start < u) :
-    ((O.family.test i).geometry.room sign j).good u = ((A.test i).geometry.room sign j).good u :=
-  (O.contours i sign j u hf hA).1.2 hj
-
 /-- The response keeps the seed's angle and good contour at every join: it selects no join of its own.
 Source: 03-separation.tex:132–147,1211–1218; 04-calculus.tex:90–93,528–537. -/
 def FlagPacketResponse.KeepsJoins (O : FlagPacketResponse A seed) : Prop :=
@@ -854,11 +798,6 @@ def FlagPacketResponse.KeepsJoins (O : FlagPacketResponse A seed) : Prop :=
   ∀ i sign j u, ((O.family.test i).geometry.room sign j).start < u →
     ((A.test i).geometry.room sign j).start < u →
       ((O.family.test i).geometry.room sign j).good u = ((A.test i).geometry.room sign j).good u
-
-/-- A response to a request retaining every join keeps every join. -/
-theorem FlagPacketResponse.keepsJoins_of_retained (O : FlagPacketResponse A seed)
-    (h : ∀ j, j ∈ R.retainedJoins) : O.KeepsJoins :=
-  ⟨fun i j => O.epsilon_retained i (h j), fun i sign j u hf hA => O.good_retained i sign (h j) u hf hA⟩
 
 /-- A response on the seed family itself keeps every join. -/
 theorem FlagPacketResponse.keepsJoins_of_family_eq (O : FlagPacketResponse A seed) (h : O.family = A) :
@@ -873,25 +812,6 @@ abbrev PacketResponse {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
     (A : ControlledPacketTests F b R ι) (seed : ∀ i, PacketEvaluation C (A.test i)) :=
   FlagPacketResponse A (fun i => (seed i).flag)
-
-/-- A compatible enlargement retains the old inner functions, lifts and joins.
-Its start and collar width may shrink separately for each family member.
-Source: 03-separation.tex:106–109,146–147,201–204. -/
-structure CompatiblePacketEnlargement {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R R' : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (A' : ControlledPacketTests F b R' ι) (E' : ∀ i, PacketEvaluation C (A'.test i)) where
-  response : PacketResponse A' E'
-  raw_lifts : ∀ i sign α, (sign, α) ∈ R.labels →
-    ((response.evaluation i).raw sign α).lift = ((E i).raw sign α).lift
-  joins : ∀ i sign j, j ∈ R.retainedJoins →
-    (response.family.test i).geometry.epsilon j = (A.test i).geometry.epsilon j ∧
-      ∀ u, ((response.family.test i).geometry.room sign j).start < u →
-        ((A.test i).geometry.room sign j).start < u →
-          ((response.family.test i).geometry.room sign j).good u =
-            ((A.test i).geometry.room sign j).good u
-  collars : ∀ i sign j, j ∈ R.retainedJoins →
-    ((response.family.test i).geometry.room sign j).collar ⊆ ((A.test i).geometry.room sign j).collar
 
 /-- A genuine saturated real anchor sequence. This excludes an empty real
 regime, even before a finite request shrinks its ordinary room. -/
@@ -996,16 +916,6 @@ def evaluation {R : PacketRequest m n k b} {T : PacketTest F n b R}
   | .background sign j l => E.background sign j l
   | .logarithm sign j l => E.logarithm sign j l
   | .cutoff c => E.cutoff c
-
-theorem evaluation_flagAtoms_lift {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation C T) (a : PacketFlagAtom C) :
-    (a.evaluation E.flagAtoms).lift = (a.toAtom.evaluation E).lift := by
-  cases a <;> rfl
-
-theorem domain_flagAtoms {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation C T) (a : PacketFlagAtom C) :
-    a.domain E.flagAtoms = a.toAtom.domain E := by
-  cases a <;> rfl
 
 end PacketFlagAtom
 
@@ -1321,66 +1231,12 @@ structure OrdinaryAnchorProfileData {Tag : Type} {m n k : ℕ}
       (I.family.test q).workingAnchor - R.backstep ≤ z.re →
       ‖complexPathJet a (fun w => (scalar q).value w 0) z‖ ≤ D
 
-/-- The original source chooses its actual uniform anchor family and its
-continuing histories together. Differentiated bounds concern that SAME
-family, rather than an unrelated narrowed response. This is a source
-capability; it is not inferred from arbitrary packet data.
-Source: 03-separation.tex:78–112,1211–1287,1335–1374;
-04-calculus.tex:34–77,704–794. -/
-structure UniformAnchorProduction
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    (C : PacketCore Tag F n b)
-    (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (V : PacketAvailability C plan) where
-  targets : ∀ R, Nonempty (PacketTargets C (plan R).working)
-  produce : ∀ (R : PacketRequest m n k b) (T : PacketTargets C (plan R).working),
-    ∃ I : IndependentAnchorTests T (plan R).comparisons,
-      Nonempty (DifferentiatedPacketBounds I.family I.evaluation) ∧
-      Nonempty (UniformAnchorGeometry I) ∧
-      ∃ history : ℕ → V.History, ∀ q,
-        (V.state (history q)).request = (plan R).working ∧
-        HEq ((V.state (history q)).family.test ()) (I.family.test q) ∧
-        ((V.state (history q)).evaluation ()).lift = (I.evaluation q).lift
-
 /-- The complexified real affine ordinary subspace through the germ `b` cut
 out by finitely many real linear equations. Real coefficients keep it
 invariant under conjugation. -/
 def OrdinaryConstraint {n : ℕ} (b : Space n) {p : ℕ} (M : Fin p → Fin n → ℝ)
     (w : ComplexSpace n) : Prop :=
   ∀ e, ∑ i, (M e i : ℂ) * (w i - (b i : ℂ)) = 0
-
-/-- Without ordinary inputs every constraint holds. -/
-theorem OrdinaryConstraint.of_space_zero {b : Space 0} {p : ℕ} (M : Fin p → Fin 0 → ℝ)
-    (w : ComplexSpace 0) : OrdinaryConstraint b M w := by
-  intro e
-  simp
-
-/-- The anchor production of `UniformAnchorProduction` with every ordinary
-test inside a prescribed real affine ordinary subspace through the germ, for
-targets in that subspace. Controlled families have arbitrary controlled
-ordinary tests, so the source estimates apply to these families. The ordinary
-test is a path in the subspace: its value function lies there at every point,
-not only on the test's current domain, so a later state on the same path with
-a larger domain stays in the subspace.
-Source: 04-calculus.tex:34–77,210–241 (ordinary tests are holomorphic paths,
-04-calculus.tex:40–41); 05-elimination.tex:724–727. -/
-def SubspaceAnchorProduction
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    (C : PacketCore Tag F n b)
-    (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (V : PacketAvailability C plan) : Prop :=
-  ∀ (p : ℕ) (M : Fin p → Fin n → ℝ) (R : PacketRequest m n k b)
-    (T : PacketTargets C (plan R).working),
-    (∀ q, OrdinaryConstraint b M (fun j => (T.point q (Fin.castAdd k j) : ℂ))) →
-    ∃ I : IndependentAnchorTests T (plan R).comparisons,
-      Nonempty (OrdinaryAnchorProfileData I) ∧
-      (∀ q z, OrdinaryConstraint b M ((I.family.test q).ordinary.value z)) ∧
-      Nonempty (DifferentiatedPacketBounds I.family I.evaluation) ∧
-      Nonempty (UniformAnchorGeometry I) ∧
-      ∃ history : ℕ → V.History, ∀ q,
-        (V.state (history q)).request = (plan R).working ∧
-        HEq ((V.state (history q)).family.test ()) (I.family.test q) ∧
-        ((V.state (history q)).evaluation ()).lift = (I.evaluation q).lift
 
 /-- For each fixed finite threshold, a single tail of the actual family is
 ready on its ENTIRE forward rays from the request's prescribed backstep, with
@@ -1707,107 +1563,6 @@ def PacketRequest.withRoom {m n k : ℕ} {b : Space n} (R : PacketRequest m n k 
     (O : OrdinaryRoom n b) : PacketRequest m n k b :=
   { R with ordinary := O }
 
-/-- Controlled successor families: a later finite request keeping the ordinary
-room, whose room fits it (`OrdinaryRoomFits`: the coefficients of the terminal
-labels it adds are analytic on the closure of the room; the source fixes the
-ordinary neighbourhood first, with slack, inside those finitely many domains),
-taken along one controlled family of selected histories, is reached at
-one request refining it, chosen first (it retains exactly the requested joins; its ordinary
-room may be smaller, a room containing the family's test values, and the old room fits it:
-the source shrinks ordinary neighbourhoods finitely often, 03-separation.tex:91–112),
-with a common shift threshold `minShift ≥ 0` chosen with it that pays the backstep
-the refinement adds (`R''.backstep ≤ R.backstep + minShift`), and then for every
-prescribed common shift `shift ≥ minShift` of the working anchors,
-on the same paths, ordinary tests and lifts, by one controlled family of
-selected histories at that request (with the backstep paid, every moved anchor
-clears the new backstep as the old anchor cleared the old one; the common shift threshold
-may exceed the backstep payment, because the estimates of the later finite request
-may start farther out on the same paths, uniformly as anchors recede, and the early
-members of the family need that much more room before their moved anchors:
-03-separation.tex:91–98,106–112,1282–1284);
-retained joins keep their `ε` and good contours. Each successor state is
-exactly its member, the successor geometries of late members begin on the
-forward domain of the reached request measured from the moved anchors, the
-successor threshold keeps the given expressions and lists the anchor clock,
-and its geometries have one horizontal phase bound.
-Source: 03-separation.tex:91–105,911–919,1146–1162,1211–1287,1336–1354,1380–1392;
-04-calculus.tex:34–77; 02-flags.tex:288–291,352–364. -/
-def SuccessorFamilyClause {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    (V : PacketAvailability C plan) (rateConstant : ℝ) : Prop :=
-  ∀ (R : PacketRequest m n k b) (S : SelectedHistoryFamily V rateConstant R)
-    (R' : PacketRequest m n k b), LaterRequestExtension R R' → R'.ordinary = R.ordinary →
-    OrdinaryRoomFits C R R' →
-    ∃ R'' : PacketRequest m n k b,
-      R'.Refines R'' ∧ LaterRequestExtension R R'' ∧ OrdinaryRoomFits C R R'' ∧
-      R''.retainedJoins = R'.retainedJoins ∧ R'.collarWindowConstant ≤ R''.collarWindowConstant ∧
-      ∃ minShift : ℝ, 0 ≤ minShift ∧ R''.backstep ≤ R.backstep + minShift ∧
-      ∀ shift : ℝ, minShift ≤ shift →
-      ∃ S' : SelectedHistoryFamily V rateConstant R'',
-      S'.Exact ∧ S'.StartFloor ∧ S.Successor shift S' ∧ ExpressionsKept S.family S'.family ∧
-      (∃ t ∈ S'.family.threshold.comparisons,
-        t.1 = RateExpression.sinceAnchor) ∧
-      UniformHorizontalPhase S'.family
-
-/-- Ordinary probes: on an open real neighborhood of the germ point, every
-ordinary value `t` has actual receding targets with ordinary part `t` and a
-controlled family of selected histories through them one receding lead `Λ_q`
-after the working anchors `a_q` (input at `a_q + Λ_q` = target point,
-first-band lift = target lift; path anchors at the working anchors), at a
-request with no retained joins whose ordinary room lies in `K`, whose ordinary
-tests approach `t` uniformly on every fixed window about the target times
-`a_q + Λ_q` (the windows the terminal comparison reads). The source's example
-is the exponential return `b + (t − b) e^{−δ_q (z − (a_q + Λ_q))}` with
-`δ_q → 0` on the needed right half-strip; any family approaching `t` on the
-fixed windows serves, and the common jet bounds on the forward domains are
-those of the selected family.
-Source: 03-separation.tex:1146–1166,1288–1299,1335–1374;
-02-flags.tex:288–291,305–320. -/
-def ExponentialProbeClause {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    (V : PacketAvailability C plan) (rateConstant : ℝ) (K : Set (ComplexSpace n)) : Prop :=
-  ∃ room : Set (Space n), IsOpen room ∧ b ∈ room ∧
-    ∀ t ∈ room, ∃ (R : PacketRequest m n k b)
-      (S : SelectedHistoryFamily V rateConstant R)
-      (targets : PacketTargets C R) (lead : ℕ → ℝ),
-      R.retainedJoins = ∅ ∧ R.ordinary.larger ⊆ K ∧ (fun j => (t j : ℂ)) ∈ R.ordinary.smaller ∧
-      (∀ q, 0 ≤ lead q) ∧ Tendsto lead atTop atTop ∧
-      (∀ q, (S.family.test q).path.anchor = (S.family.test q).workingAnchor) ∧
-      (∀ q j, targets.point q (Fin.castAdd k j) = t j) ∧
-      (∀ q, (S.family.test q).input (((S.family.test q).workingAnchor + lead q : ℝ) : ℂ) =
-        fun j => (targets.point q j : ℂ)) ∧
-      (∀ q, (S.evaluation q).lift true C.firstBand = targets.lift q) ∧
-      ∀ r ε : ℝ, 0 < r → 0 < ε → ∀ᶠ q in atTop, ∀ z : ℂ,
-        |z.re - ((S.family.test q).workingAnchor + lead q)| ≤ r → |z.im| ≤ r →
-        ‖(S.family.test q).ordinary.value z - (fun j => (t j : ℂ))‖ < ε
-
-/-- Aimed families: through every target sequence of a planned request runs,
-along a subsequence of the targets, a controlled family of selected histories
-whose paths are anchored at the working anchors `a_q` and pass through the
-targets one receding lead `Λ_q → ∞` later (input at `a_q + Λ_q` = target point,
-first-band lift = target lift), with ordinary tests slow on a common strip
-from every fixed backstep before the working anchors.
-Producer: explicit free paths anchored `Λ_q` before the target time `τ_q`, with
-the free-rule coefficients (uncapped gap, cap calibration `x₀`, tower
-remainder) taken as their values at `τ_q` times `e^{−Λ_q}`, so that the path
-passes through the target scales at `τ_q` (Blueprint/FlagCalculus/Paths.lean,
-`FreeNodeRule`); `Λ_q` grows slowly enough that `τ_q − Λ_q → ∞` and the cap
-conditions at `a_q − B` hold on late members; interpolating ordinary tests
-centred at `τ_q` with scale `δ_q`, `δ_q Λ_q → 0`, stay slow on the strips.
-Source: 02-flags.tex:288–336,429–487; 04-calculus.tex:704–790;
-03-separation.tex:78–112,1131–1166,1288–1299,1335–1374. -/
-def AimedFamilyClause {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    (V : PacketAvailability C plan) (rateConstant : ℝ) : Prop :=
-  ∀ (R : PacketRequest m n k b) (T : PacketTargets C (plan R).working),
-    ∃ (σ : ℕ → ℕ) (lead : ℕ → ℝ) (S : SelectedHistoryFamily V rateConstant (plan R).working),
-      StrictMono σ ∧ (∀ q, 0 ≤ lead q) ∧ Tendsto lead atTop atTop ∧
-      (∀ q, (S.family.test q).path.anchor = (S.family.test q).workingAnchor) ∧
-      (∀ q, (S.family.test q).input (((S.family.test q).workingAnchor + lead q : ℝ) : ℂ) =
-        fun j => (T.point (σ q) j : ℂ)) ∧
-      (∀ q, (S.evaluation q).lift true C.firstBand = T.lift (σ q)) ∧
-      S.SlowStrips
-
 /-- Label growth on a family of selected histories at a request-level constant: the labels of
 every smaller request `L` with the same controls grow on the family at `growthBound L`, as on the
 families that `UniformForwardAnchorProduction.produce` chooses.
@@ -2020,31 +1775,6 @@ def CertifiedSuccessorGrowthClause {Tag : Type} {m n k : ℕ} {F : FlagSignature
       (∃ t ∈ S'.family.threshold.comparisons,
         t.1 = RateExpression.sinceAnchor) ∧
       UniformHorizontalPhase S'.family ∧ Certified R'' S' ∧ S'.GrowthAt R' growthBound
-
-/-- An unguarded producer serves the requests whose held demands are covered. -/
-theorem CertifiedSuccessorGrowthClause.of_unguarded {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b}
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {growthBound : PacketRequest m n k b → ℝ}
-    {Certified : ∀ R : PacketRequest m n k b, SelectedHistoryFamily V rateConstant R → Prop}
-    (h :
-      ∀ (R : PacketRequest m n k b) (S : SelectedHistoryFamily V rateConstant R), Certified R S →
-        ∀ (R' : PacketRequest m n k b), LaterRequestExtension R R' → R'.ordinary = R.ordinary →
-        OrdinaryRoomFits C R R' →
-        ∃ R'' : PacketRequest m n k b,
-          R'.Refines R'' ∧ LaterRequestExtension R R'' ∧ OrdinaryRoomFits C R R'' ∧
-          R''.retainedJoins = R'.retainedJoins ∧ R'.collarWindowConstant ≤ R''.collarWindowConstant ∧
-          ∃ minShift : ℝ, 0 ≤ minShift ∧ R''.backstep ≤ R.backstep + minShift ∧
-          ∀ shift : ℝ, minShift ≤ shift →
-          ∃ S' : SelectedHistoryFamily V rateConstant R'',
-          S'.Exact ∧ S'.StartFloor ∧ S.Successor shift S' ∧ ExpressionsKept S.family S'.family ∧
-          (∃ t ∈ S'.family.threshold.comparisons,
-            t.1 = RateExpression.sinceAnchor) ∧
-          UniformHorizontalPhase S'.family ∧ Certified R'' S' ∧ S'.GrowthAt R' growthBound) :
-    CertifiedSuccessorGrowthClause V rateConstant growthBound Certified := by
-  intro R S certified R' later _ hroom hfits _
-  exact h R S certified R' later hroom hfits
 
 /-- Forget the growth of the successor families. -/
 theorem CertifiedSuccessorGrowthClause.toCertifiedSuccessorFamilyClause {Tag : Type}
@@ -2461,20 +2191,6 @@ def UniformForwardAnchorProduction.TransportCertificate {Tag Tag' : Type} {m n n
   (∃ (R : PacketRequest m n k b) (S : SelectedHistoryFamily V U.rateConstant R),
       S.ImageAlong base S' ∧ U.certified R S) ∧ S'.LabelGrowth growthBound'
 
-/-- Forget the forward-ray threshold readiness certificate to obtain the
-underlying `UniformAnchorProduction`. -/
-theorem UniformForwardAnchorProduction.toUniformAnchorProduction
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b}
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan}
-    (U : UniformForwardAnchorProduction C plan V) :
-    UniformAnchorProduction C plan V where
-  targets := U.targets
-  produce := fun R T => by
-    obtain ⟨I, hB, hG, _, _, _, history, hhist⟩ := U.produce R T
-    exact ⟨I, hB, hG, history, fun q => ⟨(hhist q).1, (hhist q).2.1, (hhist q).2.2.1⟩⟩
-
 /-- Request-level label growth on every controlled anchor family of every
 finite request, at a constant depending only on the smaller request. Sources
 whose labels have explicit growth supply it for all families at once.
@@ -2581,8 +2297,6 @@ theorem familyAdmittedAt_zero {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
   obtain ⟨B, admitted, reads⟩ := read same (W.refines_familyAdmission le_rfl)
   exact ⟨le_rfl, ⟨⟨B, admitted, reads⟩⟩⟩
 
-#print axioms familyAdmittedAt_zero
-
 /-- Full differentiated packet data. Its test supply prevents replacing the
 independent-tests requirement by a vacuous selected collection. All estimates
 still concern one finite request at a time; the raw atlas remains fixed.
@@ -2674,21 +2388,5 @@ abbrev PacketPathSupply {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : 
 /-- Full packet data supplies later finite requests on the selected paths. -/
 def PacketData.pathSupply {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {C : PacketCore Tag F n b} (D : PacketData C) : PacketPathSupply C D := D.availability
-
-/-- A planned response uses every retained child of each of its transitions on the fringe of
-the transition band: its truncations are the planned ones, whose child uses the plan fixes.
-Source: 03-separation.tex:91–112,132–147; 04-calculus.tex:141–158,291–304. -/
-theorem PacketData.planned_transition_child_use {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b} (D : PacketData C)
-    (R : PacketRequest m n k b) (ι : Type) (A : ControlledPacketTests F b (D.plan R).working ι)
-    (hcov : A.Covers (D.plan R).comparisons) (hrooms : D.familyRooms R ι A)
-    (E : ∀ i, PacketFlagEvaluation C (A.test i)) (t : TransitionRequest m)
-    (ht : t ∈ (D.plan R).working.transitions) (a : ℝ)
-    (ha : a ∈ ((D.planned_response R ι A hcov hrooms E).bounds.transition t ht).truncation.terms) :
-    ({sign := t.sign, label := PacketLabel.child t.band t.prefixValues a,
-      backgroundNode := none, owner := t.band, region := .fringe} : PacketDomainUse m) ∈
-        (D.plan R).working.domainUses := by
-  rw [D.planned_transition] at ha
-  exact (D.plan R).child_use t ht a ha
 
 end Hilbert16.Blueprint

@@ -1,36 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.NativePreparedMemberRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSheetsFromNative
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonBranches
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFar
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonServices
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonSheets
+import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
+import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSheetsFromNative
+import Hilbert16.CleanRoom.Calculus.PreparedMemberCarrier
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonSuccessor
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSlotSlow
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.PreparedMemberNativeSheets
+import Hilbert16.CleanRoom.Calculus.SolvedTerminalSeamMargin
 /-! # The common root comparison of a solved member
 
 Use one neighborhood for the real branch and the two sheet
@@ -38,7 +14,6 @@ readings. Only the required jets, lead and side weight depend
 on the member's Taylor order.
 Source: `04-calculus.tex:223–231,795–869,927–939,971–996,1060–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -81,7 +56,5 @@ theorem commonMemberRoots (G : SheetGraph X L weight) (weight0 : 0 ≤ weight)
   intro R ι A jet taylor tuned
   obtain ⟨K, H, K0, common, read⟩ := branch A jet taylor tuned
   exact ⟨K, H, K0, common, fun i t cut ready inRoom => read i t cut ready inRoom.1⟩
-
-#print axioms commonMemberRoots
 
 end Hilbert16.CleanRoom.SheetGraph

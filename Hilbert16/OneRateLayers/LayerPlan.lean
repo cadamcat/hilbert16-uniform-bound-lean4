@@ -1,57 +1,22 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
+import Hilbert16.OneRateLayers.Pending.LayerCoverageAssembly
 import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.Pending.LayerClockSector
+import Hilbert16.PacketCalculus.BandFormulaEvaluation
+import Hilbert16.OneRateLayers.Pending.FlagTransition
 import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomGerm
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomOpen
 import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
 import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagTransition
 import Hilbert16.OneRateLayers.Pending.LayerBoxRoomGerm
 import Hilbert16.OneRateLayers.Pending.LayerBoxRoomOpen
-import Hilbert16.OneRateLayers.Pending.LayerClockSector
-import Hilbert16.OneRateLayers.Pending.LayerCoverageAssembly
 import Hilbert16.OneRateLayers.Pending.LayerExtractDomain
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
 import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
 import Hilbert16.OneRateLayers.Pending.LiftCoherence
 import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
 import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
 import Hilbert16.OneRateLayers.PlanTaylorOrder
-import Hilbert16.PacketCalculus.BandFormulaEvaluation
 /-!
 # Charts, rooms and request plans of a one-rate layer jet
 
@@ -211,8 +176,6 @@ theorem layerRequestPlan_held (X : LayerChargeDescription Φ) (C : LayerCertific
   obtain ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩ :=
     buildInitialSourcePlan_keepsHeld (layerCore X C hC A word) zeros kept
   exact ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩
-
-#print axioms layerRequestPlan_held
 
 /-- The request plan reserves the first background Taylor comparison before
 any controlled family is chosen. Source: `03-separation.tex:91–105`;

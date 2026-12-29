@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.SheetGraph
+import Hilbert16.CleanRoom.Calculus.WideSlotChart
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 import Hilbert16.CleanRoom.Calculus.SolvedSheetsAtMarks
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The band germs of members of a solved list
 
 The frame of each member uses the pulled backgrounds and logarithms.
@@ -27,7 +12,6 @@ every choice of its ordinary coefficient domains.
 Source: `04-calculus.tex:90–109,223–241,905–939,998–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -62,7 +46,5 @@ theorem _root_.Hilbert16.CleanRoom.SheetGraph.solvedMemberGerms
     ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩
   exact G.germs_of_background V' (members.atom lists e).background_frame.symm
     (members.atom lists e).logarithm_frame.symm background marks room (A.withItems Q) picked seed
-
-#print axioms Hilbert16.CleanRoom.SheetGraph.solvedMemberGerms
 
 end Hilbert16.CleanRoom.Series

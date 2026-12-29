@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
 import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.StepFlow
 import Hilbert16.TerminalAnnuli.StepIdentity
-import Hilbert16.TerminalAnnuli.StepSolve
 /-!
 # The short step as one bounded analytic operation
 
@@ -173,11 +164,6 @@ theorem op_value_scale (x : MixedPoint S) : B.op.value (B.scale x) = B.map x := 
   show B.map (B.unscale (B.scale x)) = B.map x
   rw [unscale_scale]
 
-theorem scale_mem_ball_iff (x : MixedPoint S) :
-    B.scale x ∈ Metric.ball B.op.center B.op.radius ↔ x ∈ B.small := by
-  show B.scale x ∈ Metric.ball (0 : MixedPoint S) 1 ↔ _
-  rw [Metric.mem_ball, dist_zero_right, scale_norm_lt_one_iff]
-
 end StepBox
 
 /-- Step boxes exist for every room, length bound and state half-width
@@ -229,8 +215,5 @@ theorem exists_step_box (M : MixedRoom S) (Lmax ζ : ℝ) (hLmax : 0 < Lmax) (h�
       rw [div_lt_iff₀ hgap] at hN2
       linarith
     linarith
-
-#print axioms StepBox.op_value_scale
-#print axioms exists_step_box
 
 end Hilbert16.TerminalAnnuli

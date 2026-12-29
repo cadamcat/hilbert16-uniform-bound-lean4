@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.VerticalPhase
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # Primitive packets which do not use a node
@@ -25,7 +11,6 @@ ordinary room of the chart. The germ of this function is the terminal
 coefficient.
 Source: `04-calculus.tex:95–109,1107–1137`, `03-separation.tex:62–76`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PacketCalculus
@@ -274,10 +259,5 @@ theorem UnusedFamily.of_support (K : PacketCore Tag F n b) (A : PairedArray m n 
   · exact last final sign α (present sign α zero)
       (fun positive => fun absent => present sign α zero ((both sign α positive).mpr absent))
   · refine K.tree.absent_leaf sign ν j fun known => nonzero (only sign _ _ known)
-
-#print axioms ordinaryCoefficient_on_room
-#print axioms exists_leaf_on_room
-#print axioms UnusedFamily.of_core
-#print axioms UnusedFamily.of_support
 
 end Hilbert16.PacketCalculus

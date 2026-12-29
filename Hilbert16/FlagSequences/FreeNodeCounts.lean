@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagSequences.FreeScaleInsertion
 import Hilbert16.FlagSequences.RelationReplacement
 /-!
@@ -59,9 +58,5 @@ theorem inserted_free_card {m k : ℕ} (F : FlagSignature m k) (p : Fin (m + 1))
   have hinj : Function.Injective p.succAbove := (Fin.succAboveOrderEmb p).injective
   rw [insertedFreeSet, Finset.card_insert_of_notMem hnot,
     Finset.card_image_of_injective _ hinj, free_node_set_card]
-
-#print axioms free_node_set_card
-#print axioms converted_free_card
-#print axioms inserted_free_card
 
 end Hilbert16.FlagSequences

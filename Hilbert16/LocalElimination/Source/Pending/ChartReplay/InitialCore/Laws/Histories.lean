@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlannedResponse
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedEvaluation
 import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OneRateLayers.PathSupply.Pending.ContinuableClosed
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlannedResponse
 /-! # Retained histories for initial chart lifts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -132,30 +119,6 @@ theorem initialChart_addClosedStatesAtJoins (D : PacketData Cr)
   | inl j => exact Or.inl ⟨j, rfl⟩
   | inr s => exact Or.inr s.property
 
-/-- Include a class closed under the full continuation in the datum's
-history supply. -/
-theorem initialChart_addClosedStates (D : PacketData Cr)
-    (G : PacketPathState Cr → Prop) (closed : ContinuationClosed Cr G) :
-    ∃ (supply : PacketPathSupply Cr D)
-      (add : ∀ s : PacketPathState Cr, G s → supply.History),
-      (∀ s hs, supply.state (add s hs) = s) ∧
-      ∀ h, (∃ old, supply.state h = D.availability.state old) ∨ G (supply.state h) := by
-  apply initialChart_addClosedStatesAtJoins D G
-  intro s hs R later _
-  obtain ⟨s', selected, source, collars, window⟩ := closed s hs R later
-  exact ⟨s', selected, source, fun sign j member _ => collars sign j member, window⟩
-
-/-- Include the continuable finite states in the datum's history supply.
-The original histories still supply its independent anchor families.
-Source: 03-separation.tex:106–112,1211–1287; 04-calculus.tex:34–42,67–77. -/
-theorem initialChart_addContinuableStates (D : PacketData Cr) :
-    ∃ (supply : PacketPathSupply Cr D)
-      (add : ∀ s : PacketPathState Cr, Continuable Cr s → supply.History),
-      ∀ s hs, supply.state (add s hs) = s := by
-  obtain ⟨supply, add, state, _⟩ :=
-    initialChart_addClosedStates D (Continuable Cr) (continuable_closed Cr)
-  exact ⟨supply, add, state⟩
-
 /-- The fitted constant atlas gives each selected test its actual bounded
 state at the specified band tags.
 Source: 03-separation.tex:91–109; 04-calculus.tex:46–77,108–122. -/
@@ -175,10 +138,5 @@ def initialChart_memberStateAtTags
     family := response.family.reindex (fun _ : Unit => i)
     evaluation := fun _ => response.evaluation i
     bounds := response.bounds.onSubfamily (fun _ : Unit => i) }
-
-#print axioms initialChart_addClosedStates
-#print axioms initialChart_addClosedStatesAtJoins
-#print axioms initialChart_addContinuableStates
-#print axioms initialChart_memberStateAtTags
 
 end Hilbert16.LocalElimination

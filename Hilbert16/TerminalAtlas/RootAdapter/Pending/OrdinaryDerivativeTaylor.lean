@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.RawPackets.ChartCohortResponses
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ChartFrameCohortSource
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveRateGapInput
 /-! # Differentiated Taylor control of ordinary inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -168,30 +141,5 @@ theorem selectedTrace_numericalReplies_of_derivativeTaylor (trace : ChartFrameCo
     NumericalPlannedReplies Q.data :=
   numericalReplies_of_testRooms Q.data (selectedDatum_forwardReceipts trace).1
     (fun _ _ tests => ∀ i, ChartTestRooms E' (tests i)) (selectedTrace_familyRooms trace)
-
-/-- Select numerical replies on the original chart rooms and retain the other packet controls. -/
-theorem sameCoreForwardDatum_of_derivativeTaylor (trace : ChartFrameCohortPlanTrace X Q) :
-    SameCoreForwardDatum Q := by
-  let numerical := selectedTrace_numericalReplies_of_derivativeTaylor trace
-  let P : ChartFramePacket input word E' V :=
-    { Q with
-      data := packetDataOfNumericalReplies Q.data numerical
-      planned_keeps := plannedRepliesKeepJoins_of_numericalReplies Q.data numerical Q.planned_keeps }
-  obtain ⟨rates, starts, rebase, growth⟩ := selectedDatum_forwardReceipts trace
-  exact ⟨P, rfl, HEq.rfl, HEq.rfl, HEq.rfl, rfl, starts, rebase, growth,
-    fullForwardData_of_numericalReplies Q.data rates numerical⟩
-
-/-- The selected primitive has a forward datum on its original core. -/
-theorem PrimitiveTable.realized_of_derivativeTaylor {table : PrimitiveTable model}
-    (valid : table.Valid) (trace : ChartFrameCohortPlanTrace X Q)
-    (arrayEq : Q.core.tree.array = table m n k F b C input word) :
-    table.Realized input word Q.core := by
-  obtain ⟨P, same, _, _, _, _, _, _, _, full⟩ := sameCoreForwardDatum_of_derivativeTaylor trace
-  exact PrimitiveTable.Realized.of_heq valid arrayEq P (heq_of_eq same.symm) full
-
-#print axioms rateGapOrdinaryGrowth_of_derivativeTaylor
-#print axioms selectedTrace_numericalReplies_of_derivativeTaylor
-#print axioms sameCoreForwardDatum_of_derivativeTaylor
-#print axioms PrimitiveTable.realized_of_derivativeTaylor
 
 end Hilbert16.CleanRoom

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
-import Hilbert16.BoxKernels.AdditiveKernel.Field
 import Hilbert16.BoxKernels.AdditiveKernel.Kernel
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.OuterEndSpec
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.BoxKernels
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.TerminalAnnuli Set

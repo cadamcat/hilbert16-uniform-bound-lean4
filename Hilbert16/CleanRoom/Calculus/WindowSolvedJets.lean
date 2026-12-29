@@ -1,30 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.RepresentedJets
-import Hilbert16.CleanRoom.Calculus.SolvedJets
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowHigherJetTrials
-import Hilbert16.CleanRoom.Calculus.WindowServedJets
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
+import Hilbert16.CleanRoom.Calculus.WindowServedJets
+import Hilbert16.CleanRoom.Calculus.SolvedJets
+import Hilbert16.CleanRoom.Calculus.WindowHigherJetTrials
 /-! # Solved jets at anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -299,7 +279,5 @@ theorem JointGrowth.WindowServesRequestAt.solvedJets_at {mark : (ℂ → Fin k �
   have c := cmp q qN
   rw [← eqJets q qK, taylorEq] at c
   exact c
-
-#print axioms JointGrowth.WindowServesRequestAt.solvedJets_at
 
 end Hilbert16.CleanRoom

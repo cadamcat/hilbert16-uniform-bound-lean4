@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
 import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
 /-! # Finite ordinary derivative bounds on compact argument rooms -/

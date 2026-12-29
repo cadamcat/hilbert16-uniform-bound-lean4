@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FinitePreparedLeaves
-import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.PreparedLeafCut
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalWords
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.Separation.SuccessorFamilies
 /-! # A finite collection of terminal leaves beyond the working cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -166,38 +145,6 @@ theorem PreparedTerminalSuccessors.finiteLeavesAtWorkingCutWith
     exact h.trans (le_max_right _ _)
   exact (placements x hx (U w) (admitU w) (clockU w)).mono le
 
-/-- Place the finitely many leaf exponents on the admitted families of
-selected word answers. The word requests and common backstep are fixed
-before the family, and every leaf reads the same marked paths. Source:
-`03-separation.tex:91–112,1211–1287`; `04-calculus.tex:42–77,541–605`. -/
-theorem PreparedTerminalSuccessors.finiteLeavesAtWorkingCutUsing
-    (core : Word (n + k) → PacketCore Tag F n b) (data : ∀ w, PacketData (core w))
-    (root : ∀ P : PreparedTerminalSuccessors D, P.Answer → Prop)
-    (L : ℕ) (leaves : Set (Leaf (n + k) m)) (finite : leaves.Finite)
-    (length : ∀ x ∈ leaves, x.1.length ≤ L)
-    (zero : ∀ x ∈ leaves, ∀ (p : Fin m) (c : ℝ), c < x.2.1 p →
-      ZeroSubtree (core x.1).tree
-        (PacketLabel.child p (prefixCoefficients x.2.1 p) c))
-    (chooseWords : TerminalWordAnswersOn data L root) :
-    ∃ r : ℝ, 0 < r ∧ ∀ (Q : PacketRequest m n k b), Q.retainedJoins = ∅ →
-      Q.ordinary.larger ⊆ Metric.closedBall (fun j => (b j : ℂ)) r →
-    ∃ (B : PacketRequest m n k b), B.retainedJoins = ∅ ∧
-    ∀ (P : PreparedTerminalSuccessors D) (a : P.Answer), B.Refines (P.request a) →
-      (P.request a).retainedJoins = ∅ → root P a →
-    ∃ (lag : ℝ) (Rw : {w : Word (n + k) // w.length ≤ L} → PacketRequest m n k b), 0 ≤ lag ∧
-      (∀ w, Q.Refines (Rw w) ∧ (Rw w).retainedJoins = ∅ ∧ (Rw w).backstep = (P.request a).backstep) ∧
-    ∀ S : ControlledHistoryFamily D (P.request a), P.admits a S → ClockValuesAtMost S.family.threshold 0 →
-    ∃ U : ∀ w, ControlledHistoryFamily (data w.val) (Rw w),
-      (∀ w, FamilyFollows (U w) S) ∧
-      ∀ (x : Leaf (n + k) m) (hx : x ∈ leaves), TerminalLeafPlacementAtWorkingCut (U ⟨x.1, length x hx⟩) x.2.1 lag := by
-  obtain ⟨r, hr, ready⟩ := PreparedTerminalSuccessors.finiteLeavesAtWorkingCutWith
-    (D := D) core data root (fun _ _ _ => True) L leaves finite length zero chooseWords.withReference
-  refine ⟨r, hr, fun Q joins box => ?_⟩
-  obtain ⟨B, noJoins, prepare⟩ := ready Q joins box
-  refine ⟨B, noJoins, fun P a refines held permitted => ?_⟩
-  obtain ⟨lag, Rw, nonneg, fits, fromLift⟩ := prepare P a refines held permitted
-  exact ⟨lag, Rw, nonneg, fits, fun S admitted clock => fromLift S admitted True.intro clock⟩
-
 /-- The derivative overlays supply the prepared word answers on every
 joinless root answer of their datum. -/
 theorem PreparedTerminalSuccessors.retainedWordAnswers (hm : 0 < m) (L : ℕ) :
@@ -210,37 +157,5 @@ theorem PreparedTerminalSuccessors.retainedWordAnswers (hm : 0 < m) (L : ℕ) :
   refine ⟨P.words hm w.val, aw, fits, noJoin, backstep, fun S admitted clock => ?_⟩
   obtain ⟨U, admitU, follows, same⟩ := lift S admitted
   exact ⟨U, admitU, follows, same.symm ▸ clock⟩
-
-/-- Prepare one ordinary room and a common lead for precisely the leaf
-exponents requested by the finite derivative calculation. -/
-theorem PreparedTerminalSuccessors.finiteLeavesAtWorkingCut
-    (hm : 0 < m) (L : ℕ) (leaves : Set (Leaf (n + k) m)) (finite : leaves.Finite)
-    (length : ∀ x ∈ leaves, x.1.length ≤ L)
-    (zero : ∀ x ∈ leaves, ∀ (p : Fin m) (c : ℝ), c < x.2.1 p →
-      ZeroSubtree (retainedWordPacket hm C D x.1).1.tree
-        (PacketLabel.child p (prefixCoefficients x.2.1 p) c)) :
-    ∃ r : ℝ, 0 < r ∧ ∀ (Q : PacketRequest m n k b), Q.retainedJoins = ∅ →
-      Q.ordinary.larger ⊆ Metric.closedBall (fun j => (b j : ℂ)) r →
-    ∃ (B : PacketRequest m n k b), B.retainedJoins = ∅ ∧
-    ∀ (P : PreparedTerminalSuccessors D) (a : P.Answer), B.Refines (P.request a) →
-      (P.request a).retainedJoins = ∅ →
-    ∃ (lag : ℝ) (Rw : {w : Word (n + k) // w.length ≤ L} → PacketRequest m n k b), 0 ≤ lag ∧
-      (∀ w, Q.Refines (Rw w) ∧ (Rw w).retainedJoins = ∅ ∧ (Rw w).backstep = (P.request a).backstep) ∧
-    ∀ S : ControlledHistoryFamily D (P.request a), P.admits a S → ClockValuesAtMost S.family.threshold 0 →
-    ∃ U : ∀ w, ControlledHistoryFamily (retainedWordPacket hm C D w.val).2 (Rw w),
-      (∀ w, FamilyFollows (U w) S) ∧
-      ∀ (x : Leaf (n + k) m) (hx : x ∈ leaves), TerminalLeafPlacementAtWorkingCut (U ⟨x.1, length x hx⟩) x.2.1 lag := by
-  have place := PreparedTerminalSuccessors.finiteLeavesAtWorkingCutUsing (D := D)
-    (fun w => (retainedWordPacket hm C D w).1) (fun w => (retainedWordPacket hm C D w).2)
-    (fun _ _ => True) L leaves finite length zero (PreparedTerminalSuccessors.retainedWordAnswers hm L)
-  obtain ⟨r, hr, placement⟩ := place
-  refine ⟨r, hr, fun Q joins box => ?_⟩
-  obtain ⟨B, noJoins, prepared⟩ := placement Q joins box
-  exact ⟨B, noJoins, fun P a refines held => prepared P a refines held True.intro⟩
-
-#print axioms PreparedTerminalSuccessors.retainedWordAnswers
-#print axioms PreparedTerminalSuccessors.finiteLeavesAtWorkingCutWith
-#print axioms PreparedTerminalSuccessors.finiteLeavesAtWorkingCutUsing
-#print axioms PreparedTerminalSuccessors.finiteLeavesAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
 import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Exact reply anchors on certified forward families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -59,8 +51,5 @@ theorem ResponseAtTargets.retains_clock_free_anchor_tail (O : FlagPacketResponse
   rw [exactTime (q + N) (Nat.le_add_left _ _)] at past
   exact (PacketTest.SameInputs.ready_iff (O.same_inputs (q + N)) cut u).mpr
     (pays (q + N) (hq.trans (Nat.le_add_right q N)) u past)
-
-#print axioms ResponseAtTargets.exact_anchors_on_numerical_window
-#print axioms ResponseAtTargets.retains_clock_free_anchor_tail
 
 end Hilbert16.CleanRoom

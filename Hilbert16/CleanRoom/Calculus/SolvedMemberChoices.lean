@@ -1,54 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.MarkEvaluation
-import Hilbert16.CleanRoom.Calculus.MemberPoints
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodePays
-import Hilbert16.CleanRoom.Calculus.NodeServed
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.SheetMemberEstimates
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBandBounds
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedMemberBounds
-import Hilbert16.CleanRoom.Calculus.SolvedMemberItems
 import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
+import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
 /-! # What one solved member fixes before its items
 
 A solved member is fixed with its constants: the gain below the closure values of the owning seeds, the constant of the rates, and
@@ -57,7 +13,6 @@ transitions, the old items which cover its labels and those of its backgrounds, 
 read. Its old items are these, and its kept items at the old members are those which they ask.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306,494–537,889–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -91,10 +46,6 @@ namespace MemberSetting
 
 variable {X : SolvedMembers G old C'} {e : Fin v} (M : MemberSetting X e)
 
-/-- The estimates of the member, with its kept old items first. -/
-def estimates := exists_sheet_member_estimates_lists X.room X.path (old e).core (X.clean e) (X.positive e) (X.inside e) (X.marks e)
-  X.tag X.direction M.logs M.backAtlas M.gain0 M.c0 M.low
-
 /-- The formal demands shared by the band and window replies. -/
 def demands := sheetMemberDemandPlan X.room X.path (old e).core (X.clean e) (X.positive e) (X.inside e) (X.marks e)
   X.tag X.direction M.logs M.gain0 M.c0 M.low
@@ -104,9 +55,6 @@ def keptJ : Finset (OldItem m q) := M.demands.choose
 
 /-- The old items which pay one transition of the member. -/
 def kept : TransitionRequest m → Finset (OldItem m q) := M.demands.choose_spec.choose
-
-def estimatesAt := sheet_member_estimates_at_lists X.room X.path (old e).core (X.clean e) (X.positive e) (X.inside e) (X.marks e)
-  X.tag X.direction M.logs M.backAtlas M.gain0 M.c0 M.low
 
 theorem kept_ceil (t : TransitionRequest m) : M.kept t = M.kept (ceilOf t) := M.demands.choose_spec.choose_spec.1.2 t
 
@@ -123,16 +71,8 @@ def τm : Bool × PacketLabel m → Finset (OldItem m q) := M.labelItems.choose
 
 def τb (l : Fin m) : Bool × PacketLabel m → Finset (OldItem m q) := (M.backItems l).choose
 
-/-- The nodes of all bands of the member, at the isomorphism of the sheets. -/
-def nodes (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) := exists_member_nodes (G := G) (old e).core (X.clean e) J M.c0 M.gain0 M.lt M.p1
-  M.least
-
 /-- The formal budgets, fixed before the choice of a sheet service. -/
 def nodeSource (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) := memberNodeSource (G := G) (old e).core (X.clean e) J M.c0 M.gain0 M.lt M.p1
-  M.least
-
-/-- Read the node payments at these formal budgets. -/
-def nodesAt (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) := member_nodes_at (G := G) (old e).core (X.clean e) J M.c0 M.gain0 M.lt M.p1
   M.least
 
 /-- The budgets of the nodes. -/
@@ -216,7 +156,5 @@ theorem cover_background {c : PacketRequest m n k b} (lists : ItemDomainLists m 
   exact Finset.subset_biUnion_of_mem (fun l => M.τb l y) (Finset.mem_univ l)
 
 end MemberSetting
-
-#print axioms MemberSetting.cover_background
 
 end Hilbert16.CleanRoom.Series

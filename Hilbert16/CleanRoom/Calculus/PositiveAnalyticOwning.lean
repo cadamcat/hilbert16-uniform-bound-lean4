@@ -1,16 +1,7 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTaylorCoefficient
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorFibers
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.PolynomialSubstitutionJets
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderComposition
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.WeightedProductJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.IndependentRemainder
-import Hilbert16.PacketCalculus.OutputEstimates
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTaylorCoefficient
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.WeightedProductJets
 /-! # The owning transition of an analytic substitution
 
 At an owning transition each input is the outer tuple plus an increment. The increment is the
@@ -22,7 +13,6 @@ output fibers of exponent beyond the retained ones. The identity is exact, at ev
 for all independent derivatives.
 Source: `04-calculus.tex:245–313,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -312,8 +302,5 @@ theorem owning_jet {V : Set (ComplexSpace d)} (hV : IsOpen V) {U : Set (ComplexS
   have hC' := jet_sum hV _ _ hC word hx
   simp only [Function.comp_apply] at hAB hA' hC' ⊢
   rw [hAB, hA', hC']
-
-#print axioms owning_identity
-#print axioms owning_jet
 
 end Hilbert16.CleanRoom.PositiveAnalytic

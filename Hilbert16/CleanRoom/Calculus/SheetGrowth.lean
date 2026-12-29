@@ -2,25 +2,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ChartRing
-import Hilbert16.CleanRoom.Calculus.JetFiltration
 import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.RawTransition
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SheetExpansion
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Growth and defects of the re-expanded raw functions on one sheet
 
 A point carries one sheet over the inputs, a reading of the old raw functions at one depth, a free scale and a free mass.
@@ -31,7 +14,6 @@ scale is free, a growth of the old raw functions at any constant gives a growth 
 and as the mass is free, the defects of the latter are bounded by the sum of the old defects.
 Source: `04-calculus.tex:59–71,95–127,943–977,1018–1049`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -488,55 +470,6 @@ theorem good_sheets (c : ℝ) : TameMap (SheetPoint.goodFilter clean symbols A s
   smooth := (SheetPoint.eventually_good clean c ⊥ 0).mono fun _ hz => hz.1.smooth
   tame l s N := SheetPoint.good_order (fun z a _ => (a.smooth l).slotD s) (fun z N _ g w hw => g.sheet l s w hw) N
 
-/-- The functions of a depth which are bounded at the good points. Source: `04-calculus.tex:943–966`. -/
-def goodRing (symbols : OwningDerivativeSymbols S.context) (A : PacketAtlas Tag F (n + q) (Fin.append b u)) (sign : Bool)
-    (p : Fin (m + 1)) (c : ℝ) : Subring (Readings (sourceAtlas symbols A) sign p) :=
-  (boundedRing (SheetPoint.good_stages (clean := clean) c) SheetPoint.mass fun z : SheetPoint symbols A sign p => z.sheet z.point).comap
-    (along SheetPoint.read)
-
-theorem goodRing_value {s : Source m q} (hs : Source.At p.val s) {ν : FlagExponent m}
-    (hν : ν ∈ readLabels symbols A clean sign s p.val) :
-    Reading.value s (prefixOf p ν) ∈ goodRing clean symbols A sign p c := by
-  have own : OldItem.raw s ν ∈ ({.raw s ν} : Finset (OldItem m q)) := Finset.mem_singleton_self _
-  refine ⟨⟨{.raw s ν}, SheetPoint.good_order (fun z _ g => g.smooth s ν own hs hν) fun z N _ g w hw => g.raw s ν own hs hν w hw⟩,
-    fun l => ⟨{.raw s ν}, SheetPoint.good_order (fun z _ g => contDiffAt_const.mul ((g.smooth s ν own hs hν).wirtBar l))
-      fun z N a g w hw => ?_⟩⟩
-  have h := (jet_const_mul ((g.smooth s ν own hs hν).wirtBar l) ((z.mass : ℂ))⁻¹ w).self_of_nhds
-  refine (congrArg norm h).trans_le ?_
-  rw [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg a.mass_pos.le, inv_mul_le_iff₀ a.mass_pos]
-  exact g.defect s ν own hs hν l w hw
-
-theorem goodRing_raw {s : Source m q} (hs : Source.At p.val s) :
-    rawArray (sourceAtlas symbols A) sign p s (sourceLabels clean s) ∈ coefficientSubring m (goodRing clean symbols A sign p c) :=
-  rawArray_coefficient _ fun _ hν => goodRing_value clean hs hν
-
-theorem goodRing_scalar (a : ℂ) : (fun _ _ => a : Readings (sourceAtlas symbols A) sign p) ∈ goodRing clean symbols A sign p c :=
-  Bounded.const (SheetPoint.good_stages c) a
-
-theorem goodRing_deriv (i : Fin q) (f : Readings (sourceAtlas symbols A) sign p) (h : f ∈ goodRing clean symbols A sign p c) :
-    (openRules symbols A sign p).deriv i f ∈ goodRing clean symbols A sign p c := Bounded.wirt (SheetPoint.good_stages c) h _
-
-theorem goodRing_symbol (i : Fin m) (l : Fin q) :
-    (openRules symbols A sign p).symbol i l ∈ coefficientSubring m (goodRing clean symbols A sign p c) :=
-  openRules_symbol_mem symbols A sign p _ (fun a => constantHom_mem_coefficient (goodRing_scalar clean a))
-    (fun i l im hi => goodRing_raw clean (s := .symbol i l im) hi) i l
-
-theorem goodRing_jacobian : zeroJacobian symbols A sign p ∈ goodRing clean symbols A sign p c :=
-  det_mem _ fun _ l => goodRing_deriv clean l _ (goodRing_raw clean (s := .equation _) trivial 0)
-
-theorem goodRing_reciprocal (c0 : 0 < c) :
-    (fun ρ x => (zeroJacobian symbols A sign p ρ x)⁻¹) ∈ goodRing clean symbols A sign p c :=
-  Bounded.inv (SheetPoint.good_stages c) (goodRing_jacobian clean) c0 ((SheetPoint.eventually_good clean c ⊥ 0).mono fun _ hz => hz.1.regular)
-
-theorem goodRing_closed (c0 : 0 < c) (d : ℕ) :
-    Closed (rawRules symbols A sign p) d (coefficientSubring m (goodRing clean symbols A sign p c)) :=
-  closed_coefficient _ _ (goodRing_scalar clean) (goodRing_deriv clean) (goodRing_symbol clean)
-    (fun r => goodRing_raw clean (s := .equation r) trivial) (goodRing_reciprocal clean c0) d
-
-/-- The re-expanded raw functions are bounded at the good points. Source: `04-calculus.tex:1018–1049`. -/
-theorem series_good (c0 : 0 < c) (α : Space p.val) : seriesValue symbols A clean sign p α ∈ goodRing clean symbols A sign p c :=
-  (goodRing_closed clean c0 p.val).run _ 0 p.val (by simp) (goodRing_raw clean (s := .main) trivial) 0
-
 /-- The defects of the sheets at the good points. Source: `04-calculus.tex:943–977`. -/
 theorem sheet_defects_at (c0 : 0 < c) {I : Type} [SemilatticeSup I] [OrderBot I]
     (index : I → Finset (OldItem m q))
@@ -574,13 +507,6 @@ theorem sheet_defects_at (c0 : 0 < c) {I : Type} [SemilatticeSup I] [OrderBot I]
       rw [det]
       exact hz.1.regular) i l
 
-/-- The defects of the sheets at the good points. Source: `04-calculus.tex:943–977`. -/
-theorem sheet_defects (c0 : 0 < c) (i : Fin (n + k)) (l : Fin ((n + q) + k)) :
-    MassOrder (SheetPoint.goodFilter clean symbols A sign p c) SheetPoint.scale SheetPoint.mass SheetPoint.point
-      fun z => wirtBar i fun y => z.sheet y l :=
-  sheet_defects_at clean c0 id (SheetPoint.good_stages c) (good_sheets clean c)
-    (fun r => goodRing_raw clean (s := .equation r) trivial 0) i l
-
 /-- Finitely many old labels, and then for every number of derivatives a number of derivatives at them, bound a function of the
 depth on the sheet with its defects. Source: `03-separation.tex:91–112`; `04-calculus.tex:59–71,95–127,943–977`. -/
 theorem exists_sheet_bounds_at (c0 : 0 < c) {I : Type} [SemilatticeSup I] [OrderBot I]
@@ -615,23 +541,6 @@ theorem exists_sheet_bounds_at (c0 : 0 < c) {I : Type} [SemilatticeSup I] [Order
     rw [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg exact.mass_pos.le, inv_mul_le_iff₀ exact.mass_pos, one] at h
     exact h
 
-/-- Finitely many old labels, and then for every number of derivatives a number of derivatives at them, bound a function of the
-depth on the sheet with its defects. Source: `03-separation.tex:91–112`; `04-calculus.tex:59–71,95–127,943–977`. -/
-theorem exists_sheet_bounds (c0 : 0 < c) {f : Readings (sourceAtlas symbols A) sign p} (hf : f ∈ goodRing clean symbols A sign p c) :
-    ∃ t : Finset (OldItem m q), ∀ N, ∃ N', ∀ z : SheetPoint symbols A sign p, z.Exact c → z.Good clean t N' →
-      SmoothAt (fun y => f z.read (z.sheet y)) z.point ∧ ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N →
-        ‖complexIndependentJet w (fun y => f z.read (z.sheet y)) z.point‖ ≤ Real.exp z.scale ∧
-          ∀ i, ‖complexIndependentJet w (wirtBar i fun y => f z.read (z.sheet y)) z.point‖ ≤ z.mass * Real.exp z.scale :=
-  exists_sheet_bounds_at clean c0 id (SheetPoint.good_stages c) (good_sheets clean c)
-    (fun r => goodRing_raw clean (s := .equation r) trivial 0) hf
-
-#print axioms sheet_defects_at
-#print axioms exists_sheet_bounds_at
-
 end Series
-
-#print axioms TameMap.solved_defects
-#print axioms series_good
-#print axioms exists_sheet_bounds
 
 end Hilbert16.CleanRoom.Series

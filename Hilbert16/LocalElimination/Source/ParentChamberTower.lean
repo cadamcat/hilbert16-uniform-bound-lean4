@@ -2,7 +2,6 @@ import Hilbert16.FlagSequences.SuffixAffine
 import Hilbert16.Separation.HeightRegimes
 /-! # Exponential bounds along leading-child chains -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -73,7 +72,5 @@ theorem leading_chain_tower_ratio {ι : Type} {l : Filter ι} (length : ℕ)
     have h := exp_ratio_of_small_log wDiverges headSmall
     refine h.congr fun t => ?_
     rw [Real.exp_log (positive 0 t), Function.iterate_succ_apply']
-
-#print axioms leading_chain_tower_ratio
 
 end Hilbert16.LocalElimination

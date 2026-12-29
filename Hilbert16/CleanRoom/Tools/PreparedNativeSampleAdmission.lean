@@ -1,39 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreePath
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
-import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleTest
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
+import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
+import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
+import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
+import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The earlier admission of a native sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -68,9 +42,6 @@ theorem FamilyAdmittedAt.of_largerLiteral {chart : FamilyCarrier C} {R : PacketR
     CarriedFamily.weaken held wide (fun _ => rfl),
     ⟨nonnegative, ⟨⟨mid, ⟨angularMid, heldMid⟩, fun i => ((B.test i).weaken_trans cut fit).symm⟩⟩⟩⟩
 
-#print axioms PacketRequest.familyAdmission_refines_of_le
-#print axioms FamilyAdmittedAt.of_largerLiteral
-
 end Hilbert16.Blueprint
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -92,8 +63,6 @@ theorem SupplyRooms.selected_on_larger_admission (rooms : SupplyRooms C D)
   intro input seed
   exact rooms.selected_angular Q ι input
     (FamilyAdmittedAt.of_largerLiteral (D.familyReserve_nonnegative Q) larger covers T angular held) seed
-
-#print axioms SupplyRooms.selected_on_larger_admission
 
 end Hilbert16.InversePackets.DatumEstimates
 
@@ -293,8 +262,6 @@ theorem controlledSampleGeometry_onShorterBackstep (A : ControlledPacketTests F 
       realTaylor N (fun w => ((test i).ordinary.real_reference w j : ℂ)) u v‖ ≤ _
     rw [ordinary i]
     exact T.comparison i sign band j u v ((charts i sign band).1 point) ((cuts i) ▸ past)
-
-#print axioms controlledSampleGeometry_onShorterBackstep
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
@@ -497,7 +464,5 @@ theorem admittedNativeReply_on_reserved_sample_cut (V : RoomComplexPathSupply C 
     have same := O.threshold.ready_iff_of_clockFree numerical.clockFree
       ((read i).2.2.1).symm u
     exact O.full_forward_ray i u ((inputCut i).symm ▸ after) (same.mp readyH) sign
-
-#print axioms admittedNativeReply_on_reserved_sample_cut
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,13 +1,4 @@
 import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.ExponentialTranslation
 import Hilbert16.RootTargets.RootFormula
 /-
 The first-band coupled formula evaluates as the raw root jet.
@@ -200,45 +191,6 @@ theorem root_coupled_local_formula_at (E : PacketEvaluation C T) (sign : Bool)
       rw [root_coupledFormula_eval sign hp ell v x]
     exact complexIndependentJet_eqOn word hW hagree hzW
 
-/-- On the first-band room the coupled formula is locally the raw root jet. -/
-theorem root_coupled_local_formula (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0) (ell : Space m)
-    (hraw : (T.geometry.room sign p).domain ⊆
-      E.domain sign ⟨p.castSucc, prefixCoefficients ell p⟩)
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign p).domain) :
-    ∃ (W : Set (ComplexSpace (n + k))) (v : PacketAtom C → ComplexSpace (n + k) → ℂ),
-      IsOpen W ∧ T.input z ∈ W ∧
-      (∀ a ∈ (coupledFormula sign p p ell).atoms, ∃ r : a.function.Representative,
-        a.function.tag r = (a.evaluation E).lift ∧ W ⊆ a.function.domain r ∧
-          EqOn (v a) (a.function.value r) W) ∧
-      (∀ x ∈ W, (coupledFormula sign p p ell).RegularAt v x) ∧
-      ∀ word, (E.raw sign ⟨p.castSucc, prefixCoefficients ell p⟩).jet word z =
-        complexIndependentJet word ((coupledFormula sign p p ell).eval v) (T.input z) :=
-  root_coupled_local_formula_at E sign hp ell hz (hraw hz)
-
-/-- The first-band coupled formula, evaluated on the room by the raw root jet. -/
-noncomputable def rootCoupledFormulaEvaluation (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0) (ell : Space m)
-    (hraw : (T.geometry.room sign p).domain ⊆
-      E.domain sign ⟨p.castSucc, prefixCoefficients ell p⟩) :
-    FormulaEvaluation E (coupledFormula sign p p ell) (T.geometry.room sign p).domain where
-  atom_domains := by
-    intro a ha
-    rcases mem_coupledFormula_atoms sign p p ell ha with rfl | ⟨_, rfl⟩
-    · exact hraw
-    · exact subset_rfl
-  jet := (E.raw sign ⟨p.castSucc, prefixCoefficients ell p⟩).jet
-  local_formula := fun z hz => root_coupled_local_formula E sign hp ell hraw hz
-
-/-- The constructed jets are the raw root jets. -/
-theorem rootCoupledFormulaEvaluation_jet (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0) (ell : Space m)
-    (hraw : (T.geometry.room sign p).domain ⊆
-      E.domain sign ⟨p.castSucc, prefixCoefficients ell p⟩)
-    (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    (rootCoupledFormulaEvaluation E sign hp ell hraw).jet word z =
-      (E.raw sign ⟨p.castSucc, prefixCoefficients ell p⟩).jet word z := rfl
-
 /-- The first-band coupled formula on the part of the room where the evaluation represents the
 raw root; this is the domain of the root piece. Source: 03-separation.tex:91–112,270–294. -/
 noncomputable def rootCoupledFormulaEvaluationOn (E : PacketEvaluation C T) (sign : Bool)
@@ -259,16 +211,5 @@ theorem rootCoupledFormulaEvaluationOn_jet (E : PacketEvaluation C T) (sign : Bo
     (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
     (rootCoupledFormulaEvaluationOn E sign hp ell).jet word z =
       (E.raw sign ⟨p.castSucc, prefixCoefficients ell p⟩).jet word z := rfl
-
-#print axioms atoms_sum
-#print axioms root_coupled_local_formula_at
-#print axioms rootCoupledFormulaEvaluationOn_jet
-#print axioms normalization_atoms
-#print axioms coupledFormula_atoms
-#print axioms mem_coupledFormula_atoms
-#print axioms coupledFormula_regular
-#print axioms complexIndependentJet_eqOn
-#print axioms root_coupled_local_formula
-#print axioms rootCoupledFormulaEvaluation_jet
 
 end Hilbert16.RootTargets

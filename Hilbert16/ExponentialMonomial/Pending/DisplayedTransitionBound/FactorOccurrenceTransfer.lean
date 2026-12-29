@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorChildren
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Literal factor occurrences at the original child cutoff -/
 
 noncomputable section

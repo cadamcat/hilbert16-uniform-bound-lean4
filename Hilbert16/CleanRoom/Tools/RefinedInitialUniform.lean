@@ -1,34 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Tools.InitialChartForwardLaw
-import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
 import Hilbert16.FramePolynomial.Pending.ChartRoomContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.EvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputRooms
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
 /-! # The uniform datum of the refined initial chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,8 +65,5 @@ theorem initialChart_uniformOn_of_roomLifts (lifts : InitialChartRoomLifts C hm 
 theorem initialChart_uniform_of_roomLifts (lifts : InitialChartRoomLifts C hm E) :
     UniformDatumLaw (initialChartCore C hm E C.freeDomain C.free_open subset_rfl) :=
   ⟨initialChartRoomData C hm E, initialChart_uniformOn_of_roomLifts C hm E lifts⟩
-
-#print axioms initialChart_uniformOn_of_roomLifts
-#print axioms initialChart_uniform_of_roomLifts
 
 end Hilbert16.CleanRoom

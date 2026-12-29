@@ -1,32 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.ShrinkChartBounds
 import Hilbert16.CleanRoom.Calculus.ShrinkChartPlans
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ConcreteRawRetagging
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SeamDatum
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedFittedPlanUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
+import Hilbert16.CleanRoom.Calculus.ShrinkChartBounds
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SeamDatum
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
 /-! # The recorded packet of a numerical chart reply
 
 Installing the numerical replies of the chosen trace keeps its core,
@@ -34,7 +15,6 @@ histories and finite plans. The same trace supplies the unused identities
 and the bounds on the selected ordinary room.
 Source: `04-calculus.tex:95–122,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -78,7 +58,5 @@ theorem ChartFrameCohortPlanTrace.numericalRetestPacket (origin : ConcreteChartD
     have plans := JointGrowth.ChartFrameCohortPlanTrace.chartPlans trace leaf.plans
     have bounds := JointGrowth.ChartFrameCohortPlanTrace.plannedChartBounds trace leaf.bounds
     exact ⟨(chartPlans_iff_planLaws U).mpr ((chartPlans_iff_planLaws Q).mp plans), bounds⟩
-
-#print axioms ChartFrameCohortPlanTrace.numericalRetestPacket
 
 end Hilbert16.RawPackets

@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.RetainedRooms
 /-! # Retained angular collars on a fixed path -/
 

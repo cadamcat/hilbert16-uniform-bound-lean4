@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 import Hilbert16.CleanRoom.Calculus.AbsoluteJoinRatios
 import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GapDynamics
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 /-! # The bounded central-slope join ratio with a factor free of the geometry constants
 
 The ratio of a selected-join source to a central target of bounded slope
@@ -25,8 +9,6 @@ The ratio of a selected-join source to a central target of bounded slope
 (`join_source_ratio_core_absolute`), and the excess of the join gap speed over the preceding gap speed, at most
 `C K e^{Δ/2}`, is at most the preceding gap speed times `e^{Δ/2}` once the preceding gap at the source is at least
 `C² K`, a level of the threshold. Source: `03-separation.tex:542–543, 574–630`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -543,7 +525,5 @@ theorem exists_bounded_central_slope_ratio_join_of_window_absolute (G : CoupledF
       _ = G.sourcePrecision / 2 * (A.test i).path.joinCost t z.re := by
           rw [Real.exp_neg]; field_simp
   exact join_source_ratio_core_absolute B ht hmech hz hnz herrz herrBz hfp6 htp hΔZ hΦ0 hcond₁ hcond₂
-
-#print axioms exists_bounded_central_slope_ratio_join_of_window_absolute
 
 end Hilbert16.CleanRoom

@@ -1,7 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-! # The exceptional contribution to an adjacent logarithmic gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -28,7 +27,5 @@ theorem initialExceptional_log_gap
   have logNonnegative : 0 ≤ Real.log (1 + B) := Real.log_nonneg (by linarith)
   have extra := le_mul_of_one_le_right logNonnegative fOne
   nlinarith only [logged, extra]
-
-#print axioms initialExceptional_log_gap
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

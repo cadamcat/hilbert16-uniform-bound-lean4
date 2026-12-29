@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeItems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
+import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
 /-! # The demand of a symbol at a fixed request with the controls of a member
 
 A request fixed before the ceiling, with the side weight, the angles and the backstep of a member put in, agrees with it before the
@@ -19,7 +9,6 @@ the angles and the backstep of the member. So its demand refines the member as s
 request, its retained joins, its orders and its room: conditions on data fixed before the answer.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,95–127,356–402,417–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -72,7 +61,5 @@ theorem symbol_refines_withCeilingOf {C : PacketCore Tag F n b} {i : Fin m} {slo
   · rw [same.ordinary]; exact smaller
   · rw [same.ordinary]; exact larger
   · intro U hU; rw [same.ordinaryDomainRequirements] at hU; exact inW.named U hU
-
-#print axioms symbol_refines_withCeilingOf
 
 end Hilbert16.CleanRoom.JointGrowth

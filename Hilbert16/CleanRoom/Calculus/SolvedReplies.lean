@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DefectSources
 import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 import Hilbert16.CleanRoom.Calculus.MemberEstimates
-import Hilbert16.CleanRoom.Calculus.MemberPoints
-import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.PointReply
-import Hilbert16.CleanRoom.Calculus.SolvedJoins
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The reply of a list from the replies of its members
 
 Each member of a list replies on a family by itself: its evaluations at the lifts and the cutoffs of the seeds, its bounds at points
@@ -25,7 +11,6 @@ whose column windows have good real inputs, and safe columns at some real times 
 together, with common thresholds and constants.
 Source: `03-separation.tex:78–205`; `04-calculus.tex:90–158,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -81,10 +66,6 @@ theorem MemberReplyWithinWithPrecisions.toMemberReplyWithin
   exact ⟨E, H, c, min p joinPrecision, M, K, rule, lifts, agree, common, c0, lt_min positive joinPositive,
     members.monoWithPrecisions (fun _ _ h => h) c0 le_rfl (min_le_left _ _) (min_le_right _ _), rest⟩
 
-/-- The member reply on the working request’s safe window. -/
-def MemberReply (cols : ι → Set ℝ) (e : Fin v) : Prop :=
-  MemberReplyWithin A L cuts seed G Good cols W.controls.safeIntervalLength e
-
 /-- The common columns assemble the exact replies at the supplied band
 floor. Source: `03-separation.tex:78–205`; `04-calculus.tex:90–158,407–429`. -/
 theorem listReplyWithin_of_memberReplies_withPrecisions (rooms : A.InAngularRooms) (order : m + 3 ≤ W.controls.taylorOrder)
@@ -138,18 +119,5 @@ theorem listReplyWithin_of_memberReplies (rooms : A.InAngularRooms) (order : m +
       obtain ⟨E, H, c, rate, joinPrecision, M, K, rule, lower, joinPositive, bounds⟩ := selected e
       exact ⟨E, H, c, rate, joinPrecision, M, K, rule, (floorLe e).trans lower, joinPositive, bounds⟩
   exact ⟨J, read⟩
-
-/-- Combine the member replies on the working request’s safe window. -/
-theorem listReply_of_memberReplies (rooms : A.InAngularRooms) (order : m + 3 ≤ W.controls.taylorOrder) {cols : ι → Set ℝ}
-    {Hm : RateThreshold m} (commonM : CommonFar A Hm)
-    (meets : ∀ i a, (A.test i).geometry.commonStart < a →
-      (∀ u ∈ Icc a (a + W.controls.safeIntervalLength), Hm.Ready (A.test i).path u) →
-        ∃ u ∈ Icc a (a + W.controls.safeIntervalLength), u ∈ cols i)
-    (replies : ∀ e, MemberReply A L cuts seed G Good cols e) : ListReply W A L cuts seed G Good :=
-  listReplyWithin_of_memberReplies A L cuts seed G Good rooms order commonM meets replies
-
-#print axioms listReplyWithin_of_memberReplies_withPrecisions
-#print axioms listReplyWithin_of_memberReplies
-#print axioms listReply_of_memberReplies
 
 end Hilbert16.CleanRoom.Series

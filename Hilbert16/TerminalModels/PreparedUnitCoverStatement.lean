@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalModels.PreparedExpressions
 /-! # Finite operation balls for the actual prepared units -/
 
 namespace Hilbert16.TerminalModels

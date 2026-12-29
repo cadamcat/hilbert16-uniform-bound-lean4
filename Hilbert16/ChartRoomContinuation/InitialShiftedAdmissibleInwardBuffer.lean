@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialShiftedAdmissibleSideMargin
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The buffer paid by a corrected polynomial side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -66,7 +59,5 @@ theorem initialSetup_shifted_inward_admissible_buffer
   rw [margin] at marginLower
   rw [barrier_re] at corrected
   linarith only [buffer, marginLower, corrected, shiftSmall, Qone]
-
-#print axioms initialSetup_shifted_inward_admissible_buffer
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

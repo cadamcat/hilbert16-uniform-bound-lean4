@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
 import Hilbert16.TerminalAnnuli.L3GenAtlas
 import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LGBase
 import Hilbert16.TerminalAnnuli.LGData
 import Hilbert16.TerminalAnnuli.LGLetter
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.MxBOp
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Indices and readings of straightened short-letter systems
 
@@ -165,7 +157,5 @@ theorem mb_gchi (c : Fin N.profiles.count) :
   have h1 : gchi (G := Z.G) (k := N.factor.ordinaryCount) (r := N.profiles.count)
       (Fin.append xp e) c = Fin.append xp e (Fin.castAdd 4 (mbLC L0 hu N Z c)) := rfl
   rw [h1, Fin.append_left]
-
-#print axioms mb_cpt_left
 
 end Hilbert16.TerminalAnnuli

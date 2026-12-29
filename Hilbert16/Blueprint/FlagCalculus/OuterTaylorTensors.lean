@@ -1,16 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitFactory
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.OldTrialConstruction
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
+import Hilbert16.Blueprint.FlagCalculus.InterpolationTests
 import Hilbert16.Blueprint.FlagCalculus.RealSubrooms
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TrialReference
-import Hilbert16.Blueprint.FlagCalculus.TubeCoherence
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
+import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
 /-!
 # Actual complex Taylor tensors of outer coefficient functions
 
@@ -59,32 +54,6 @@ def outerTaylorTensor {p q : ℕ}
         (fun j => (LinearMap.proj (color j) :
           (Fin q → ComplexSpace p → ℂ) →ₗ[ComplexSpace p → ℂ] (ComplexSpace p → ℂ))))
 
-/-- Evaluating the tensor is the finite Taylor coordinate contraction,
-with all correction vectors evaluated at the same source input. -/
-theorem outerTaylorTensor_apply {p q : ℕ}
-    (f : (ComplexSpace p × ComplexSpace q) → ComplexSpace q)
-    (outer : ComplexSpace p → ComplexSpace q) (h : ℕ)
-    (v : Fin h → Fin q → ComplexSpace p → ℂ) (i : Fin q) (y : ComplexSpace p) :
-    outerTaylorTensor f outer h v i y =
-      ∑ color : Fin h → Fin q, outerTaylorCoordinate f outer h color i y *
-        ∏ j, v j (color j) y := by
-  classical
-  simp only [outerTaylorTensor, MultilinearMap.pi_apply, sum_apply,
-    MultilinearMap.compLinearMap_apply, MultilinearMap.mkPiRing_apply,
-    LinearMap.proj_apply, smul_eq_mul, Finset.sum_apply, Pi.mul_apply, Finset.prod_apply]
-  apply Finset.sum_congr rfl
-  intro color _
-  ac_rfl
-
-/-- Degree zero is the original outer equation value. -/
-theorem outerTaylorTensor_zero {p q : ℕ}
-    (f : (ComplexSpace p × ComplexSpace q) → ComplexSpace q)
-    (outer : ComplexSpace p → ComplexSpace q)
-    (v : Fin 0 → Fin q → ComplexSpace p → ℂ) (i : Fin q) (y : ComplexSpace p) :
-    outerTaylorTensor f outer 0 v i y = f (y, outer y) i := by
-  rw [outerTaylorTensor_apply]
-  simp [outerTaylorCoordinate, unknownWirtingerJet]
-
 /-- A finite positive owning support supplies the existing implicit
 factory with its exact exponent labels. No infinite prefix is truncated.
 Source: 04-calculus.tex:1033–1048. -/
@@ -104,13 +73,5 @@ theorem owningExponent_head (g : Retest.FlagExponent 1) :
     ext
     rfl
   exact congrArg toLex h
-
-#print axioms unknownWirtingerJet
-#print axioms outerTaylorCoordinate
-#print axioms outerTaylorTensor
-#print axioms outerTaylorTensor_apply
-#print axioms outerTaylorTensor_zero
-#print axioms finiteOwningSeeds
-#print axioms owningExponent_head
 
 end Hilbert16.Blueprint

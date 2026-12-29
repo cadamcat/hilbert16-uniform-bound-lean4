@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideEstimate
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideGeometry
 /-!
 # Three numerical side-error terms
 

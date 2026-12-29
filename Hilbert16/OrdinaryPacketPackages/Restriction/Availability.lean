@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
+import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
+import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-!
 # Packet data of a restricted core
 
@@ -159,9 +147,6 @@ def restrictedPlan (R : PacketRequest m n k b) : PlannedPacketRequest D.core R w
   backgroundTruncation := (plan (D.cut R)).backgroundTruncation
   backgroundTruncation_terms := (plan (D.cut R)).backgroundTruncation_terms
   background_child_use := (plan (D.cut R)).background_child_use
-
-theorem restrictedPlan_working (R : PacketRequest m n k b) :
-    (D.restrictedPlan plan R).working = (plan (D.cut R)).working := rfl
 
 /-- Flag atom evaluations of the restricted core are those of the old core. -/
 def ofFlagAtomEval {R : PacketRequest m n k b} {T : PacketTest F n b R}

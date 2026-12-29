@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolParent
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolProjection
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
 /-! # Announced prefixes of the retained symbol requests
 
 The tail starts at its owning band. The relevant depth is therefore
@@ -32,7 +12,6 @@ comes from an old factor, or has zero prefix.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -84,8 +63,5 @@ theorem symbolRequest_later (later : ∀ a ∈ bands, r ≤ a.2.val)
   obtain ⟨a, ha, _, eq⟩ := band_of_mem_symbolTransitions mem
   rw [eq]
   exact later a ha
-
-#print axioms symbolRequest_entry
-#print axioms symbolRequest_later
 
 end Hilbert16.CleanRoom.Series

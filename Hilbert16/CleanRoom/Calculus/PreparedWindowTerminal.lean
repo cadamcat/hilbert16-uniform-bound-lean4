@@ -1,46 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.PreparedBoundedPointLift
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
-import Hilbert16.CleanRoom.Calculus.PreparedWindowHistories
 import Hilbert16.CleanRoom.Calculus.PreparedWindowSuccessorClass
-import Hilbert16.CleanRoom.Calculus.PreparedWindowTracking
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
 /-! # Exact bounded admissions for the terminal chain
 
 The compact ordinary strip of the selected point family fits the same
@@ -50,7 +11,6 @@ Source: `03-separation.tex:91–112,142–172,1211–1299,1335–1392`;
 `04-calculus.tex:46–77,223–241,695–817`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.OwnAnswers
@@ -151,8 +111,5 @@ theorem preparedBoundedPointLift_of_windowLift (later : (H).LaterFamilies) (targ
     refine ⟨?_, (mark q).trans atMark, ?_⟩
     · rwa [tests q]
     · rwa [tests q]
-
-#print axioms windowTerminalSuccessors
-#print axioms preparedBoundedPointLift_of_windowLift
 
 end Hilbert16.CleanRoom.JointGrowth.OwnAnswers

@@ -4,7 +4,6 @@ import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Polynomial atom graphs with the original primitive calls retained -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers

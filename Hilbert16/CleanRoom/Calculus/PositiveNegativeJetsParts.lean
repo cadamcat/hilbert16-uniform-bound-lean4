@@ -1,27 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeJets
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeNormal
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeJets
 /-! # The parts of the decay of the derivative chain at the points of a configuration
 
 The premise of the jets of the deleted children (`CoreConfiguration.NegativeChainAt`) splits into the values and the
@@ -35,7 +13,6 @@ decaying along the subwords at every rate `c₀ ≤ A - 2 θ K L` (`CoreConfigur
 the growth is paid by the angle. Source: `04-calculus.tex:494–537`, the factors of logarithmic size
 `04-calculus.tex:521–526`, and `Re Z_j ≍ ε_j V_j` on the collar `03-separation.tex:1083–1084`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,27 +72,6 @@ def FringeSymbolGrowth (c : CoreConfiguration D continuation room words) (Dc : D
           (fun q => c.scaleAt (p q))
 
 /-- The values and the representatives of the derivative chain at the points of a configuration (named premise):
-along every sequence of its points before the last band at one side and band, ready at the levels `q` and with join
-costs at least `q`, the derivative raws read have representatives at the lifts and inputs of the members, and their
-values at the first-negative labels read decay at the exponent `A` at the scale of the join cost. -/
-def NegativeValuesAt (c : CoreConfiguration D continuation room words) (Dc : DerivativeChain C hm) (A : ℝ) : Prop :=
-  ∀ (p : ℕ → c.Point) (sign : Bool) (j : Fin m) (hj : j.val + 1 < m),
-    (∀ q, (p q).t.sign = sign ∧ (p q).t.band = j) →
-    (∀ q : ℕ, ForwardTarget c.A (rateGapLevelThreshold m (q : ℝ)) (p q).i (p q).z) →
-    (∀ q : ℕ, (q : ℝ) ≤ c.joinAt (p q)) →
-    (∀ w slot (α : Space (j.val + 1)), w.length < OwningSymbols.wordBound c.request' → (α = 0 ∨ FirstNegative α) →
-      Dc.ReadLabel (OwningSymbols.wordBound c.request') α →
-      reachableRawPrefix (Dc.packet w).tree sign (by omega) α →
-      ∀ᶠ q in atTop, Nonempty (RepresentativeAt ((Dc.packet (slot :: w)).raw sign ⟨⟨j.val + 1, by omega⟩, α⟩)
-        ((c.O.evaluation (p q).i).lift sign ⟨j.val + 1, hj⟩) ((c.O.family.test (p q).i).input (p q).z))) ∧
-    (∀ w (α : Space (j.val + 1)), w.length ≤ OwningSymbols.wordBound c.request' →
-      reachableRawPrefix (Dc.packet w).tree sign (by omega) α → FirstNegative α →
-      Dc.ReadLabel (OwningSymbols.wordBound c.request') α →
-      DecayAt A (fun q => germJet ((Dc.packet w).raw sign ⟨⟨j.val + 1, by omega⟩, α⟩)
-          ((c.O.evaluation (p q).i).lift sign ⟨j.val + 1, hj⟩) ((c.O.family.test (p q).i).input (p q).z) [])
-        (fun q => c.joinAt (p q)))
-
-/-- The values and the representatives of the derivative chain at the points of a configuration (named premise):
 along every sequence of its selected points before the last band at one side and band, ready at the levels `q` and with join
 costs at least `q`, the derivative raws read have representatives at the lifts and inputs of the members, and their
 values at the first-negative labels read decay at the exponent `A` at the scale of the join cost. -/
@@ -138,29 +94,6 @@ def NegativeValuesAtOn (c : CoreConfiguration D continuation room words) (Dc : D
           ((c.O.evaluation (p q).i).lift sign ⟨j.val + 1, hj⟩) ((c.O.family.test (p q).i).input (p q).z) [])
         (fun q => c.joinAt (p q)))
 
-/-- The values and the growth on the fringe give the premise of the jets of the deleted children, at the growth exponent
-`2 θ K` for angles below `θ`. -/
-theorem negativeChainAt_of_parts (c : CoreConfiguration D continuation room words) (Dc : DerivativeChain C hm)
-    {A θ K : ℝ} (hK : 0 ≤ K) (angles : c.AnglesBelow θ) (values : c.NegativeValuesAt Dc A)
-    (growth : c.FringeSymbolGrowth Dc K) : c.NegativeChainAt Dc A (2 * θ * K) := by
-  intro p sign j hj hsb targets joins
-  obtain ⟨reps, decay⟩ := values p sign j hj hsb targets joins
-  unfold DerivativeChain.DecayAlongAt
-  refine ⟨reps, decay, ?_⟩
-  intro w slot l hw hl α hα hread hreach pr u hu
-  exact c.expGrowthAt_joinAt_of_scale hK angles p targets joins
-    (growth p sign j hj hsb targets joins w slot l hw hl α hα hread hreach pr u hu)
-
-/-- A configuration of a packet pruned at its zero prefixes with angles below `θ`, with the values of the derivative
-chain decaying at the exponent `A` and the symbol jets growing at the exponent `K ≥ 0` on the fringe, has its deleted
-children decaying along the subwords at every rate `c₀ ≤ A - 2 θ K L`, `L` the bound of the lengths of the words. -/
-theorem childDecayAt_of_parts (c : CoreConfiguration D continuation room words) (Dc : DerivativeChain C hm)
-    (pruned : ZeroPrefixPruned C) {A θ K c₀ : ℝ} (hθ : 0 ≤ θ) (hK : 0 ≤ K) (angles : c.AnglesBelow θ)
-    (values : c.NegativeValuesAt Dc A) (growth : c.FringeSymbolGrowth Dc K)
-    (hc₀ : c₀ ≤ A - (OwningSymbols.wordBound c.request' : ℝ) * (2 * θ * K)) : c.ChildDecayAt c₀ :=
-  c.childDecayAt_of_chainAt Dc pruned (mul_nonneg (mul_nonneg zero_le_two hθ) hK) hc₀
-    (c.negativeChainAt_of_parts Dc hK angles values growth)
-
 /-- The selected-point form of deleted-child decay, using the value estimates on those points and
 the symbol estimates on the whole fringe. -/
 theorem childDecayAtOn_of_parts (c : CoreConfiguration D continuation room words) (Dc : DerivativeChain C hm)
@@ -176,13 +109,5 @@ theorem childDecayAtOn_of_parts (c : CoreConfiguration D continuation room words
     (growth p sign j hj band targets joins w slot l hw hl α hα hread hreach pr u hu)
 
 end CoreConfiguration
-
-#print axioms CoreConfiguration.expGrowthAt_joinAt_of_scale
-#print axioms CoreConfiguration.FringeSymbolGrowth
-#print axioms CoreConfiguration.NegativeValuesAt
-#print axioms CoreConfiguration.NegativeValuesAtOn
-#print axioms CoreConfiguration.negativeChainAt_of_parts
-#print axioms CoreConfiguration.childDecayAt_of_parts
-#print axioms CoreConfiguration.childDecayAtOn_of_parts
 
 end Hilbert16.CleanRoom

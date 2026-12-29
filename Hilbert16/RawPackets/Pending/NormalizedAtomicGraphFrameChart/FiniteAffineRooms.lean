@@ -1,13 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineMarginRoom
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ChartUniformScales
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ProductRoom
 /-! # Simultaneous product rooms for affine clock chambers -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

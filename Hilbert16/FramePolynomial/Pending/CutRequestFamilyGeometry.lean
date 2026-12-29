@@ -1,46 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CanonicalFamilyOrigin
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutFamilyOrigin
 import Hilbert16.FramePolynomial.CutRequestFamilyCertificate
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.History
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.RequestAvailability
-import Hilbert16.FramePolynomial.RequestHistory
-import Hilbert16.FramePolynomial.SelectedHistory
-import Hilbert16.FramePolynomial.SelectedSourceGuard
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Geometry and growth from whole cut origins
 
 Source: 03-separation.tex:78–112,1335–1354; 04-calculus.tex:34–77,95–127,288–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus Set Filter

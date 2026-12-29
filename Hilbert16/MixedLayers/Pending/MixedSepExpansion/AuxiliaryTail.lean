@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
-import Hilbert16.MixedLayers.SeparatedRecipe
 /-! # The geometric tail of an auxiliary separated monomial -/
 
 noncomputable section

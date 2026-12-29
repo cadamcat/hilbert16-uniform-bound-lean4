@@ -1,45 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.SourceResponses
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPreparedChargeReply
-import Hilbert16.CleanRoom.Calculus.AngularPreparedChargedList
-import Hilbert16.CleanRoom.Calculus.AngularPreparedListPrecision
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarSelection
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
+import Hilbert16.CleanRoom.Calculus.AngularPreparedChargeReply
+import Hilbert16.CleanRoom.Calculus.AngularPreparedListPrecision
 /-! # Cutoff sources of the chosen scalar reply
 
 The original source decomposition of a finite list has only cutoff
@@ -48,7 +11,6 @@ reply as its numerical and forward estimates. Source:
 `03-separation.tex:174–205`; `04-calculus.tex:95–127,407–429`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -201,11 +163,5 @@ theorem WindowTrackedPath.exists_evaluation_atAdmission_withCutoffs
   intro B' rooms carried fixed seed'
   obtain ⟨Y, bounds, cutoffs, family, _, labels, _, _, _, _⟩ := precision ι B' rooms carried fixed seed'
   exact ⟨Y, bounds, cutoffs, family, labels⟩
-
-#print axioms WindowTrackedPath.exists_evaluation_atAdmission_withCutoffs
-#print axioms ListReplyWithPrecision.memberWithCutoffs
-#print axioms ScalarReplyWithCutoffs.onOrdinaryRoom
-#print axioms PreparedListAnswers.scalar_preciseAtWithCutoffs
-#print axioms PreparedListAnswers.scalar_cutoffs
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

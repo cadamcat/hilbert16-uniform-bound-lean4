@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Domain
-import Hilbert16.BoxKernels.DampedMixed.Passage
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedSolution
-set_option autoImplicit false
+import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.BoxKernels.DampedMixed.Passage
 noncomputable section
 namespace Hilbert16.BoxKernels
 open Hilbert16.Blueprint Hilbert16.TerminalAnnuli

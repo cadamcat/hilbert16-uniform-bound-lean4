@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # Connectedness of the lateral domain -/
 
 noncomputable section

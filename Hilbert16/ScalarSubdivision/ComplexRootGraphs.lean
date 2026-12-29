@@ -1,7 +1,6 @@
 import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnalyticGraphs
 import Hilbert16.ScalarSubdivision.ComplexRoots
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 /-! # Analytic real and imaginary branches of complex polynomial roots -/
 
 noncomputable section
@@ -89,8 +88,5 @@ theorem complexPolynomialRootGraphs {n : ℕ} (f : MvPolynomial (Fin (n + 1)) �
       refine ⟨j, ?_, hv⟩
       rw [(H j).identity]
       simpa only [mem_setOf_eq, Fin.init_snoc, Fin.snoc_last] using And.intro hp hu
-
-#print axioms complexRootRelation_realProjection_finite_fibers
-#print axioms complexPolynomialRootGraphs
 
 end Hilbert16.ScalarSubdivision

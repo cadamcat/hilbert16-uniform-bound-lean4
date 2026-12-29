@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRooms
 import Hilbert16.CleanRoom.Calculus.PreparedReplyClassRooms
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Prepared angular requests at the retained angles -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -118,10 +103,5 @@ theorem PreparedRetainedReplyInputsByClass.toByClass (prepared : PreparedRetaine
   refine ⟨ceiling, positive, fun R before small cut angle gap η hangle hgap heta terms => ?_⟩
   obtain ⟨demand, Q, roomQ, paid, _⟩ := inputs R before small cut angle gap η hangle hgap heta terms
   exact ⟨demand, Q, roomQ, paid⟩
-
-#print axioms PreparedRetainedReplyInputsInClasses.withReserveBound
-#print axioms PreparedRetainedReplyInputsInReservedClasses.toClasses
-#print axioms PreparedRetainedReplyInputsInClasses.toRoom
-#print axioms PreparedRetainedReplyInputsByClass.toByClass
 
 end Hilbert16.CleanRoom

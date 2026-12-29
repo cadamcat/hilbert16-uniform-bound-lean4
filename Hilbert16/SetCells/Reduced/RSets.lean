@@ -105,11 +105,6 @@ theorem le {g h : Space n → ℝ} (hP : ReducedAlgebra P) (hg : P g) (hh : P h)
 
 theorem congr {S T : Set (Space n)} (h : RSet P S) (hST : S = T) : RSet P T := hST ▸ h
 
-theorem mono {Q : (Space n → ℝ) → Prop} (hPQ : ∀ f, P f → Q f) {S : Set (Space n)}
-    (h : RSet P S) : RSet Q S := by
-  obtain ⟨k, g, hg, R, rfl⟩ := h
-  exact ⟨k, g, fun i => hPQ _ (hg i), R, rfl⟩
-
 end RSet
 
 end Hilbert16.SetCells.Reduced

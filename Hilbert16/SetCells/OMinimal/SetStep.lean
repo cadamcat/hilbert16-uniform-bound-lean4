@@ -1,14 +1,9 @@
 import Mathlib.Order.Interval.Set.OrdConnected
 import Mathlib.Topology.Order.OrderClosed
 import Hilbert16.Preparation.CylinderGluing
-import Hilbert16.Preparation.CylinderPartitions
-import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.OMinimal.Definability
 import Hilbert16.SetCells.OMinimal.FiberSets
 import Hilbert16.SetCells.OMinimal.OrderedStacks
-import Hilbert16.SetCells.OMinimal.Statements
+import Hilbert16.Preparation.DefinableRestriction
 /-!
 # Compatible decomposition one dimension higher
 

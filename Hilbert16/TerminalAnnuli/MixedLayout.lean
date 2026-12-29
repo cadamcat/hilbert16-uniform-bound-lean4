@@ -1,6 +1,4 @@
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedCoordinates
 /-!
 # The mixed layout equivalence
@@ -131,9 +129,6 @@ theorem mixedEquiv_input (e h p : ℕ) (x : Space (1 + (1 + (e + (h + (1 + p))))
 theorem mixedEquiv_param (e h p : ℕ) (x : Space (1 + (1 + (e + (h + (1 + p)))))) :
     (mixedEquiv e h p x).2.2.2.2.2 = mixedParam e h p x :=
   rfl
-
-#print axioms mixedEquivLin
-#print axioms mixedEquiv
 
 end LayoutEquiv
 

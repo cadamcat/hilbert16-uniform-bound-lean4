@@ -1,15 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusRootZone
-import Hilbert16.TerminalModels.AnnulusStrips
-import Hilbert16.TerminalModels.AnnulusWeightBin
-import Hilbert16.TerminalModels.AnnulusZoneChart
-import Hilbert16.TerminalModels.AnnulusZoneField
 import Hilbert16.TerminalModels.AnnulusZoneSeed
 import Hilbert16.TerminalModels.AnnulusZoneSlope
 import Hilbert16.TerminalModels.SeedRootBox
@@ -285,7 +274,5 @@ theorem zone_point {P : ScalarIdentityPiece A} {ε : ℝ} (hε4 : ε ≤ 1 / 4)
     have := abs_sub_abs_le_abs_sub (1 - m) (m * (ρ - 1) + v ^ (m - 1) * LF)
     have := abs_add_le (m * (ρ - 1)) (v ^ (m - 1) * LF)
     linarith
-
-#print axioms zone_point
 
 end Hilbert16.TerminalModels

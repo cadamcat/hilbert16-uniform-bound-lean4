@@ -1,43 +1,7 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Output
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Tests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.GeneratedEvaluations
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.PlannedOutput
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.PulledLifts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.ResponseInputs
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.PlannedOutput
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.SourceInputs
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
-import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Data
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Sources
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.ResponseInputs
 /-!
 # Complex-point continuation of the transported datum
 
@@ -49,7 +13,6 @@ its returned lift is carried back to the new request.
 Source: 04-calculus.tex:34–41,185–241,663–794.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.AffineSupply
@@ -58,18 +21,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.Or
 open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-private theorem atom_lift_eq_of_heq {C : PacketCore Tag F n b}
-    {W W' : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (B : ControlledPacketTests F b W' ι)
-    (E : ∀ i, PacketEvaluation C (A.test i))
-    (E' : ∀ i, PacketEvaluation C (B.test i))
-    (hW : W = W') (hA : HEq A B) (hE : HEq E E') (i : ι) (a : PacketAtom C) :
-    (a.evaluation (E i)).lift = (a.evaluation (E' i)).lift := by
-  subst W'
-  cases eq_of_heq hA
-  cases eq_of_heq hE
-  rfl
 
 /-- The lifts of the affine datum at its admitted evaluations. An admitted
 evaluation retains its full source family and evaluation at the pushed request

@@ -1,20 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWordData
 import Hilbert16.CleanRoom.Calculus.DerivativeRateReply
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.DerivHistories
-import Hilbert16.IndependentDerivatives.Pending.DerivForwardFamilies
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Exact derivative histories with selected common bounds
 
 A derivative family has the states induced by its base member states.
@@ -23,7 +9,6 @@ the base family and moved back to the original tests.
 Source: `03-separation.tex:91–112,142–172,1335–1392`; `04-calculus.tex:46–77,245–313`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -69,7 +54,5 @@ theorem derivFamilyOf_exact_with_bounds (D : PacketData C) (K : DerivativeConstr
     derivEval_heq_of_base D K (D.availability.state (S.history q)) S.family S.evaluation
       q B same prep (T.history q).prep_refines
   exact packetPathState_exact_of_heq _ _ _ request family evaluation
-
-#print axioms derivFamilyOf_exact_with_bounds
 
 end Hilbert16.CleanRoom.JointGrowth

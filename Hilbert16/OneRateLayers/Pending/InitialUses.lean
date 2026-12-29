@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The finite list of main raw occurrences -/
 
 noncomputable section
@@ -32,16 +28,5 @@ theorem mem_requestedMainLabels {R : PacketRequest m n k b} {sign : Bool} {α : 
     exact ⟨v, asked, main, congrArg Prod.fst eq, congrArg Prod.snd eq, owned⟩
   · rintro ⟨v, asked, main, rfl, rfl, owned⟩
     exact ⟨v, ⟨asked, main, owned⟩, rfl⟩
-
-/-- If a request explicitly lists each main use, requested main labels are listed. -/
-theorem listed_main_label {R : PacketRequest m n k b}
-    (uses : ∀ v ∈ R.domainUses, v.backgroundNode = none → (v.sign, v.label) ∈ R.labels)
-    {s : Bool} {α : PacketLabel m} (h : R.RequestedMainLabel s α) :
-    (s, α) ∈ R.labels := by
-  rcases h with label | ⟨v, hv, hn, rfl, rfl, _⟩
-  · exact label
-  · exact uses v hv hn
-
-#print axioms mem_requestedMainLabels
 
 end Hilbert16.OneRateLayers

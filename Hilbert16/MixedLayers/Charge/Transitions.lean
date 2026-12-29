@@ -1,42 +1,11 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.LaterTransition
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition
 import Hilbert16.MixedLayers.Charge.Pending.Motion
+import Hilbert16.MixedLayers.Charge.Pending.LeadTransition
 import Hilbert16.MixedLayers.Charge.Pending.TransitionEvaluation
+import Hilbert16.MixedLayers.Charge.Pending.LaterTransition
 import Hilbert16.MixedLayers.Charge.Pending.TransitionSimpleTransitionAbsent
 import Hilbert16.MixedLayers.Charge.Pending.TransitionSimpleTransitionBeforeLead
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.TransitionDefs
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundAnalyticAtMixedCentralOuter
-import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundExistsJetBound
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
 import Hilbert16.OneRateLayers.Pending.EventuallyForallList
-import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.LogAbsorb
-import Hilbert16.OneRateLayers.Pending.TransitionOfJets
 /-!
 # Differentiated transitions of a charge chart
 

@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.DefectPropagation
 import Hilbert16.Separation.InwardCutoffCosts
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
+import Hilbert16.Separation.DefectPropagation
 /-!
 Uniform decay of actual background defects after fixed exponential rate
 losses. Both supported source mechanisms retain half their precision,
@@ -204,8 +191,3 @@ theorem exists_band_background_decay_threshold (G : CoupledFamily A E p ell)
     _ = _ := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_join_source_absorption_threshold
-#print axioms Hilbert16.Separation.exists_inward_source_absorption_threshold
-#print axioms Hilbert16.Separation.exists_inward_source_decay_threshold
-#print axioms Hilbert16.Separation.exists_band_background_decay_threshold

@@ -1,13 +1,4 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralLogCongr
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The slow profiles seen by two inner moduli of a lateral geometry -/
 
 noncomputable section

@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PolynomialStrata
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.RadiusDefinability
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
 import Hilbert16.ScalarSubdivision.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.PoleSubdivisionData
+import Hilbert16.ScalarSubdivision.PreparedRadii
+import Hilbert16.ScalarSubdivision.PolynomialStrata
 /-! # Complete scalar data on a signed regular pole band -/
 
 noncomputable section
@@ -69,12 +53,6 @@ theorem poleBandCoefficients_definable (f : MvPolynomial (Fin (a + 1 + 1)) ℝ)
     GloballySubanalyticOn (F.base j.val) (poleBandCoefficients f F j i k) := by
   change GloballySubanalyticOn (F.base j.val) (fun v => (poleBandNumerator f F j i v).coeff k.val)
   exact poleBandNumerator_definable f F j i k.val
-
-theorem poleBand_leading_nonzero (F : RegularPolynomialFactorizations g)
-    (j : OpenPoleBand F) (v : Space (a + 1)) (hv : v ∈ F.base j.val) :
-    (fiberPolynomial g v).coeff (F.degree j.val) ≠ 0 := by
-  rw [F.degree_actual j.val v hv]
-  exact Polynomial.leadingCoeff_ne_zero.mpr (F.nonzero j.val v hv)
 
 theorem regularPoleBandCoefficientStrata (f : MvPolynomial (Fin (a + 1 + 1)) ℝ)
     (F : RegularPolynomialFactorizations g) (j : OpenPoleBand F)
@@ -147,10 +125,5 @@ theorem poleBandExtraData_definable {m : ℕ} (f : MvPolynomial (Fin (a + 1 + 1)
           · exact ((regularPoleBandCenters F j).single i.1).derivative_definable
           · exact fiberPolynomial_definable g (F.baseDefinable j.val) (F.degree j.val)
         · simpa only [Fin.append_right] using hearlier k
-
-#print axioms regularPoleBandCoefficientStrata
-#print axioms poleBandNumerator_definable
-#print axioms poleBandNumerator_degree
-#print axioms poleBandExtraData_definable
 
 end Hilbert16.ScalarSubdivision

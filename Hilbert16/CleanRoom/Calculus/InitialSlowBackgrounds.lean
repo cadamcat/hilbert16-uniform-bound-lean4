@@ -1,32 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
 import Hilbert16.CleanRoom.Calculus.CanonicalNativeChartTest
-import Hilbert16.CleanRoom.Calculus.ComparisonStripBackgrounds
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
 /-! # The slow backgrounds of the initial chart
 
 The real backgrounds of the initial chart are bounded analytic functions of the ordinary input alone, so they have
 bounded jets of every order along the strip tests in one neighbourhood of the ordinary point.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–77,695–709,751–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -84,8 +66,5 @@ theorem RootFrame.slowBackgrounds {C : RealFlagCoordinates F n b} {K : PacketCor
   obtain ⟨near, room, slow⟩ := h.slowBackgrounds_inOneRoom
   obtain ⟨jets, bound⟩ := slow J
   exact ⟨near, jets, room, bound⟩
-
-#print axioms RootFrame.slowBackgrounds_inOneRoom
-#print axioms RootFrame.slowBackgrounds
 
 end Hilbert16.CleanRoom

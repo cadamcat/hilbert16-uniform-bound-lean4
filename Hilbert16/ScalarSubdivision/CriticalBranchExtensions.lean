@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
 import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # The actual holomorphic field translated along critical branches -/
 
 noncomputable section
@@ -105,13 +97,5 @@ theorem shiftedExtension_bound (C : RegularCriticalBranch P B n θ)
     (C.base_mem_clockDomain hq) _ (C.shiftedExtension_room hq hr)
 
 end RegularCriticalBranch
-
-#print axioms UniformBoxForm.extension_bound_onClockDomain
-#print axioms UniformBoxForm.jet_im_zero_onClockDomain
-#print axioms RegularCriticalBranch.jet_complex
-#print axioms RegularCriticalBranch.shiftedExtension_analytic
-#print axioms RegularCriticalBranch.translatedExtension_analytic
-#print axioms RegularCriticalBranch.shiftedExtension_jet
-#print axioms RegularCriticalBranch.shiftedExtension_bound
 
 end Hilbert16.ScalarSubdivision

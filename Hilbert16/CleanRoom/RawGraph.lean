@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.CalculatedArrays
 import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.FormulaState
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
 import Hilbert16.CleanRoom.OldList
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # Old raw expressions on a fixed implicit graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -125,29 +105,5 @@ theorem selected_ready (ok : (solveWithRaws Y B indices ready reg).isSome) :
     Ready ((solveWithRaws Y B indices ready reg).get ok).scalar :=
   ⟨(selected_all Y B indices ready reg ok).2.1,
     ((solveWithRaws Y B indices ready reg).get ok).scalar_ready.2⟩
-
-/-- The selected solution keeps the calculated coefficients.
-Source: `04-calculus.tex:233–236,1018–1049,1068–1076`. -/
-theorem selected_calculated (ok : (solveWithRaws Y B indices ready reg).isSome) :
-    ((solveWithRaws Y B indices ready reg).get ok).CalculatedArrays :=
-  (selected_all Y B indices ready reg ok).2.2.1
-
-/-- The frame of the selected solution is served over a whole far region.
-Source: `04-calculus.tex:663–673,839–855`. -/
-theorem selected_frame (ok : (solveWithRaws Y B indices ready reg).isSome) :
-    WideFrame (((solveWithRaws Y B indices ready reg).get ok).scalar 0).core :=
-  (selected_all Y B indices ready reg ok).2.2.2.1
-
-/-- Every regime of the stored chart, with the unknowns erased, is eventually in the room of the selected solution.
-Source: `04-calculus.tex:210–241,663–694,943–953`. -/
-theorem selected_cofinal (ok : (solveWithRaws Y B indices ready reg).isSome) :
-    RoomCofinal (Y 0).core (((solveWithRaws Y B indices ready reg).get ok).scalar 0).core :=
-  (selected_all Y B indices ready reg ok).2.2.2.2
-
-#print axioms selected_raws
-#print axioms selected_ready
-#print axioms selected_calculated
-#print axioms selected_frame
-#print axioms selected_cofinal
 
 end Hilbert16.CleanRoom.Stage

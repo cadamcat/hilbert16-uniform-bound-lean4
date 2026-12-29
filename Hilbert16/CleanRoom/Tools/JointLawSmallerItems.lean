@@ -1,32 +1,13 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.FramePolynomial.Pending.FrameEstimatesOverlay
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
 /-! # Estimates of one scalar at fewer finite demands
 
 The estimates of a scalar at the finite demands of a request contain those at every smaller list of demands with the
 same numerical controls, on the same family. The sources, costs, truncations and normalizations are unchanged.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:34–77,95–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -165,9 +146,5 @@ theorem restrictsTo_items (A : ControlledPacketTests F b O ι) (small : (O.withI
   rwa [withItems_weaken A small] at h
 
 end Estimates
-
-#print axioms restrictsTo_inner
-#print axioms restrictsTo_weaken
-#print axioms restrictsTo_items
 
 end Hilbert16.CleanRoom.JointGrowth

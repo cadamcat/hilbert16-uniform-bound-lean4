@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.JoinDecay
+import Hilbert16.CleanRoom.Calculus.Targets
 /-! # A vanishing reference-logarithm loss at the actual joins -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,7 +78,5 @@ theorem exists_graphJoin_referenceLoss {m n k : ℕ} {F : FlagSignature m k} {b 
     _ ≤ D * f * f := mul_le_mul_of_nonneg_left below (mul_nonneg Dpos fpos.le)
     _ = D * f ^ 2 := by ring
     _ ≤ _ := cost
-
-#print axioms exists_graphJoin_referenceLoss
 
 end Hilbert16.CleanRoom

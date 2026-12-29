@@ -1,9 +1,7 @@
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.OMinimal.Definability
 import Hilbert16.SetCells.OMinimal.FiberSets
-import Hilbert16.SetCells.OMinimal.Statements
 /-!
 # Good points of a family of finite fibers
 
@@ -41,9 +39,6 @@ theorem InBox.mono {d : ℕ} {x x' : Space d} {η η' : ℝ} (h : InBox x x' η)
 
 theorem Near.mono {r t ε ε' : ℝ} (h : Near r t ε) (hε : ε ≤ ε') : Near r t ε' :=
   ⟨lt_of_lt_of_le h.1 hε, lt_of_lt_of_le h.2 hε⟩
-
-theorem inBox_self {d : ℕ} (x : Space d) {η : ℝ} (hη : 0 < η) : InBox x x η :=
-  fun k => by simp only [sub_self]; exact ⟨hη, hη⟩
 
 /-- Nearby fibers avoid a neighborhood of `r`. -/
 def EmptyNear {d : ℕ} (Y : Set (Space (d + 1))) (x : Space d) (r : ℝ) : Prop :=

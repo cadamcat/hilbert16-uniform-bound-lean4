@@ -1,34 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RootAtlasPayments
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedMemberSteps
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.SourceSteps
-import Hilbert16.CleanRoom.Calculus.SymbolChildren
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.RootAtlasPayments
+import Hilbert16.CleanRoom.Calculus.TrialPointSteps
 /-! # The finite cleaned transitions of a solved member
 
 Only a positive main scalar and the equations need a cleaned step
@@ -37,7 +13,6 @@ threshold and one bound on the same served trials.
 Source: `04-calculus.tex:223–241,494–537,839–855,1005–1084`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -64,20 +39,6 @@ def WindowSheetService.CleanedWindowSteps (Y : WindowSheetService G V mark branc
         (∀ i sign j (h : j.val + 1 < m), next i sign j = Y.old i sign ⟨j.val + 1, h⟩) ∧
         StepsPaidAt Y.serving.actual Y.trials.point Y.trialOwner Y.old next (fun sign j => S.context.logarithm sign j j)
           K true Z d H M
-
-/-- The window step uses the central germ for the normalized root and
-keeps the original children, terms and bound. -/
-theorem WindowSheetService.CleanedWindowSteps.rootAtlas
-    {Y : WindowSheetService G V mark branch J ρ W A N}
-    {K : PacketAtlas Tag F (n + q) (Fin.append b u)} {asked : List (TransitionRequest m)} {d : ℕ}
-    (steps : Y.CleanedWindowSteps K asked d) (positive : 0 < m) :
-    Y.CleanedWindowSteps (rootAtlas K positive) asked d := by
-  obtain ⟨H, M, common, steps⟩ := steps
-  refine ⟨H, M, common, fun Z asked => ?_⟩
-  obtain ⟨next, lift, steps⟩ := steps Z asked
-  refine ⟨next, lift, fun i t ht owned clear high ready => ?_⟩
-  obtain ⟨cut, small, read⟩ := steps i t ht owned clear high ready
-  exact ⟨cut, small, read.onRootAtlas positive⟩
 
 /-- A zero-prefix step with a negative child belongs to a positive
 main scalar or an equation. The backgrounds and the owning symbols
@@ -155,8 +116,5 @@ theorem WindowSheetService.exists_trimmed_steps_of_cleaned (Y : WindowSheetServi
   rcases trimmed_negative_source trim negative with ⟨rfl, rfl, positive⟩ | ⟨r, rfl⟩
   · exact one none (fun _ => positive) asked
   · exact one (some r) (fun h => nomatch h) (by cases s <;> exact asked)
-
-#print axioms WindowSheetService.CleanedWindowSteps.rootAtlas
-#print axioms WindowSheetService.exists_trimmed_steps_of_cleaned
 
 end Hilbert16.CleanRoom.Series

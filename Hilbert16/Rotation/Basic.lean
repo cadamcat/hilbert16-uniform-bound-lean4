@@ -1,6 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 /-!
 # Constant rotations of planar polynomial vector fields
 

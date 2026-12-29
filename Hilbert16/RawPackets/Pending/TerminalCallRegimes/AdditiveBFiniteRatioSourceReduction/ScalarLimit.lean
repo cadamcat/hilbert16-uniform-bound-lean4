@@ -1,4 +1,3 @@
-import Mathlib.Analysis.ODE.Gronwall
 import Hilbert16.TerminalAnnuli.ScalarExistence
 /-! # Closed state bounds for a limiting scalar trajectory
 
@@ -7,7 +6,6 @@ original uniform state bound passes to it by the approximate-trajectory
 estimate. Source: 10-terminal.tex:973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.TerminalAnnuli

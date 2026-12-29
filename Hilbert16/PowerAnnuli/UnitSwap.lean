@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.EngineCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.GeneralSwap
-import Hilbert16.PowerAnnuli.Pending.PositiveNotTinyHuge
+import Hilbert16.PowerAnnuli.UnitLog
+import Hilbert16.PowerAnnuli.SwapComparable
 import Hilbert16.PowerAnnuli.Pending.SwapNegativeStateRatio
 import Hilbert16.PowerAnnuli.Pending.SwapPositiveStateRatio
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.PowerAnnuli.SwapComparable
-import Hilbert16.PowerAnnuli.UnitLog
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.CatalogPack
-import Hilbert16.TerminalAnnuli.SwapData
 /-!
 # Regimes of the power-swap annulus
 
@@ -41,11 +24,6 @@ open Hilbert16.TerminalAnnuli hiding LiteralChartPresentation
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a}
 
-theorem min_inv_inv {r s : ℝ} (hr : 0 < r) (hs : 0 < s) : min r⁻¹ s⁻¹ = (max r s)⁻¹ := by
-  rcases le_total r s with h | h
-  · rw [max_eq_right h, min_eq_right ((inv_le_inv₀ hs hr).mpr h)]
-  · rw [max_eq_left h, min_eq_left ((inv_le_inv₀ hr hs).mpr h)]
-
 theorem max_inv_inv {r s : ℝ} (hr : 0 < r) (hs : 0 < s) : max r⁻¹ s⁻¹ = (min r s)⁻¹ := by
   rcases le_total r s with h | h
   · rw [min_eq_left h, max_eq_left ((inv_le_inv₀ hs hr).mpr h)]
@@ -60,20 +38,6 @@ theorem huge_inv_tiny {δ r s : ℝ} (hδ : 0 < δ) (hr : 0 < r) (hs : 0 < s)
   have hm : 0 < min r s := lt_min hr hs
   rw [inv_le_comm₀ hm (by positivity)]
   simpa [one_div] using h
-
-/-- Inverting the ratios turns comparable-to-huge into tiny-to-comparable. -/
-theorem comparableHuge_inv {δ r s : ℝ} (hδ : 0 < δ) (hr : 0 < r) (hs : 0 < s)
-    (h : comparableHugeClass δ r s) : tinyComparableClass δ r⁻¹ s⁻¹ := by
-  obtain ⟨h1, h2, h3⟩ := h
-  have hm : 0 < min r s := lt_min hr hs
-  have hM : 0 < max r s := lt_max_of_lt_left hr
-  refine ⟨?_, ?_, ?_⟩
-  · rw [min_inv_inv hr hs, inv_lt_comm₀ hM hδ]
-    simpa [one_div] using h3
-  · rw [max_inv_inv hr hs, lt_inv_comm₀ (by positivity) hm]
-    simpa [one_div, mul_comm] using h2
-  · rw [max_inv_inv hr hs, inv_le_comm₀ hm (by positivity)]
-    simpa [one_div] using h1
 
 /-- Covers of a piece transport to a piece with the same region. -/
 theorem coversClass_of_region_eq {P Q : ScalarIdentityPiece A} (h : Q.region = P.region)
@@ -140,30 +104,5 @@ theorem unit_swap_tiny_cover (F : TerminalAnalyticFrame) :
   refine ⟨?_, ?_, hratio⟩
   · rw [abs_coefAt_swap N hm V _ hx]; exact h1
   · rw [abs_coefAt_swap N hm V _ hy]; exact h2
-
-/-- Six classes covered give a catalog. -/
-theorem catalog_of_six_classes {P : ScalarIdentityPiece A}
-    {c₁ c₂ c₃ c₄ c₅ c₆ : PolynomialVectorField → (ℝ → Plane) → ℝ → ℝ → Prop}
-    (h₁ : CoversClass P c₁) (h₂ : CoversClass P c₂) (h₃ : CoversClass P c₃)
-    (h₄ : CoversClass P c₄) (h₅ : CoversClass P c₅) (h₆ : CoversClass P c₆)
-    (hall : ∀ V curve start finish, ScalarSubarc P V curve start finish →
-      c₁ V curve start finish ∨ c₂ V curve start finish ∨ c₃ V curve start finish ∨
-      c₄ V curve start finish ∨ c₅ V curve start finish ∨ c₆ V curve start finish) :
-    Nonempty (TerminalPieceCatalog P) := by
-  obtain ⟨l₁, k₁⟩ := h₁
-  obtain ⟨l₂, k₂⟩ := h₂
-  obtain ⟨l₃, k₃⟩ := h₃
-  obtain ⟨l₄, k₄⟩ := h₄
-  obtain ⟨l₅, k₅⟩ := h₅
-  obtain ⟨l₆, k₆⟩ := h₆
-  refine catalog_of_covering (l₁ ++ l₂ ++ l₃ ++ l₄ ++ l₅ ++ l₆)
-    fun V curve start finish hs => ?_
-  rcases hall V curve start finish hs with h | h | h | h | h | h
-  · obtain ⟨L, hL, hr⟩ := k₁ V curve start finish hs h; exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₂ V curve start finish hs h; exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₃ V curve start finish hs h; exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₄ V curve start finish hs h; exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₅ V curve start finish hs h; exact ⟨L, by simp [hL], hr⟩
-  · obtain ⟨L, hL, hr⟩ := k₆ V curve start finish hs h; exact ⟨L, by simp [hL], hr⟩
 
 end Hilbert16.PowerAnnuli

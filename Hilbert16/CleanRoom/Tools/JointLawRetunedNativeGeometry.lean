@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.SideRoomsAtLargerConstant
-import Hilbert16.CleanRoom.Tools.JointLawRetunedAngularGeometry
 import Hilbert16.CleanRoom.Tools.JointLawRetunedFreePath
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
+import Hilbert16.CleanRoom.Tools.JointLawRetunedAngularGeometry
 /-! # Angular rooms for a retuned free path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -158,10 +155,5 @@ theorem AngularGeometry.exists_retuneEarlier (G : AngularGeometry P)
   intro sign j
   exact ⟨by change (H.determination sign j).logarithm = _; rw [det],
     by change (H.determination sign j).background = _; rw [det], bands sign j⟩
-
-#print axioms FreePath.retune_exceptional_bounds
-#print axioms FreePath.retune_enteringExceptional_bounds
-#print axioms FreePath.enteringExceptional_le_retune_mul
-#print axioms AngularGeometry.exists_retuneEarlier
 
 end Hilbert16.Blueprint

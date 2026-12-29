@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesAdd
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.TailSeries
 /-! # Source controls through finite band-series operations
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:245–313,356–402,403–489.

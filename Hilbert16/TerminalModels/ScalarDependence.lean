@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.ODEDependence
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 import Hilbert16.TerminalModels.AnalyticKernels
 /-! # Scalar analytic dependence with independent initial-state arguments -/
 
@@ -102,7 +99,5 @@ theorem exists_analytic_scalar_flow (a : ℕ)
   refine ⟨F, ?_, rfl, rfl, rfl⟩
   change scalarInput a (Fin.snoc p₀ (z 0)) ∈ U
   simpa [scalarInput] using hbase
-
-#print axioms exists_analytic_scalar_flow
 
 end Hilbert16.TerminalModels

@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Real far starts expressed by existing rate comparisons -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates

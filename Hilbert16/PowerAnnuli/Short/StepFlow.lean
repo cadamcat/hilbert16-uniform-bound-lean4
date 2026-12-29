@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.Pending.InnerBallLipschitz
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.SmallFieldFlow
 import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # One step of a normalized power passage
 
@@ -447,12 +444,6 @@ theorem step_analytic : AnalyticOnNhd ℝ S.step S.params := by
   intro q hq
   exact AnalyticAt.comp (g := S.flow.transfer) (S.flow.transfer_analytic _ (S.mem_inputs hq))
     (analyticAt_id.prod analyticAt_const)
-
-theorem step_abs_le {q : ClockPar r k} (hq : q ∈ S.params) : |S.step q| ≤ 1 / 2 := by
-  have h := ((S.flow.passage_spec (S.mem_inputs hq)).2 1 (right_mem_Icc.mpr zero_le_one)).2
-  have h2 : (S.flow.bound : ℝ) = 1 / 2 := rfl
-  rw [h2, sub_zero] at h
-  exact h
 
 end StepData
 

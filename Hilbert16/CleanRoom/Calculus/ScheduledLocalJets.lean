@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.RawTerminal
 import Hilbert16.CleanRoom.Calculus.TerminalJets
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.RateDefects
 /-! # Local jets of the packet and the terminal coefficient
 
 The ordinary coefficient is holomorphic on the projected room.
@@ -22,7 +10,6 @@ box, including when the free coordinates increase without bound.
 Only the raw jet contributes to the path defect of the difference.
 Source: `04-calculus.tex:95–109,356–402,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -103,8 +90,5 @@ theorem jetError_regular (E : PacketEvaluation C T)
   unfold jetError
   simp only [pathDefect, fderiv_fun_sub df dg, ContinuousLinearMap.sub_apply] at zero ⊢
   linear_combination -zero
-
-#print axioms terminalJet_bound
-#print axioms jetError_regular
 
 end Hilbert16.CleanRoom.Route

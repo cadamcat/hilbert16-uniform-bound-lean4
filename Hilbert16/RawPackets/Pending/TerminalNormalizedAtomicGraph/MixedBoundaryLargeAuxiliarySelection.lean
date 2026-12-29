@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeAuxiliaryGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedClockConeLimits
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeAuxiliaryGraph
 /-! # An actual divergent normalized auxiliary coordinate before ordinary selection -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs
@@ -76,9 +68,6 @@ theorem actual (n : ℕ) :
   · rw [anchors,Fin.append_right]
     change D.largeRatioExpression.eval _ = _
     rw [D.largeRatioExpression_eval,max_eq_left (Q.ordered n).le,min_eq_right (Q.ordered n).le]
-
-theorem coordinate_diverges : Tendsto (fun n => Q.anchors n ((0 : Fin 1).natAdd a)) atTop atTop := by
-  simpa only [anchors,Fin.append_right] using Q.diverges
 
 end MixedBoundaryLargeAuxiliary
 end Hilbert16.RawPackets

@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 /-! # The retained current-monomial normalization of each terminal residual -/
 
 noncomputable section

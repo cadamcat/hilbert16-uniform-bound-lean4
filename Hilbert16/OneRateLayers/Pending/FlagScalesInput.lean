@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 /-!
 # Flag scales at a test input are the scales of a chart determination
 -/
@@ -104,4 +100,3 @@ theorem flagScales_input_eq_scale {R : PacketRequest m n k b} (E : FlagChartExte
   exact congrFun hscales l
 
 end Hilbert16.OneRateLayers
-

@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
 import Hilbert16.BoxKernels.PowerNozero.ShortSubarc
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
-import Hilbert16.BoxKernels.ZeroNozero.ZShortPres
 import Hilbert16.BoxKernels.ZeroNozero.ZShortSys
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Actual subarcs represented by short logarithmic-clock letters
 
@@ -193,7 +172,5 @@ theorem zshort_terminal_subarc (V : PolynomialVectorField) (hV : V.DegreeLE d)
     simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, hw0, smul_zero,
       sub_zero, ContinuousLinearMap.zero_apply] at hval
     exact hwne hval
-
-#print axioms zshort_terminal_subarc
 
 end Hilbert16.BoxKernels

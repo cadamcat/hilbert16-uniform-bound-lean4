@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledPricedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The later scalar on a fixed angular ceiling
 
 A horizontal phase estimate may request the empty word in addition to
@@ -23,7 +9,6 @@ to the fixed ceiling.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,199–241,795–817,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -43,7 +28,5 @@ theorem PreparedListAnswerData.EntryContinuations.capped
   have h : ((D.scheduledScalar shape e).withCarrier
       (V.toMember (Y e) inside).carrier rfl rfl rfl).ItemContinuation := serve.scalar shape e
   exact h.atCap (shape e) cap positive
-
-#print axioms PreparedListAnswerData.EntryContinuations.capped
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

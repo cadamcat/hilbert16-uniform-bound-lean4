@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
 import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Clock and logarithmic state of a logarithmic-power annulus
 

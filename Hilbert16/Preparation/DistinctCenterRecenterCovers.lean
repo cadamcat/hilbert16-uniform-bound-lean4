@@ -1,18 +1,10 @@
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sum
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.DerivativeDefinability
+import Hilbert16.Preparation.PreparedPairComparability
 import Hilbert16.Preparation.FarPreparedFamilyCenterChange
 import Hilbert16.Preparation.PreparedCellPartitions
 import Hilbert16.Preparation.PreparedFamilyAppend
-import Hilbert16.Preparation.PreparedFamilyRestriction
-import Hilbert16.Preparation.PreparedPairComparability
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.UniformPreparedFamilyCenterChange
 /-!
 # Distinct-center recentering covers for prepared families

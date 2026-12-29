@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 /-! # Primitives on star-shaped domains with analytic parameters -/
 
 noncomputable section

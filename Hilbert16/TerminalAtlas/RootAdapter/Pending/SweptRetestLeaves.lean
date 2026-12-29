@@ -1,69 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalLeaves
-import Hilbert16.CleanRoom.Calculus.CanonicalList
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticLeaf
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOperations
-import Hilbert16.CleanRoom.Calculus.SweptRecipeRules
-import Hilbert16.CleanRoom.DisplayedMonomialCore
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.MapProperties
-import Hilbert16.CleanRoom.PolynomialCore
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.CanonicalAnalyticRetest
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.CanonicalCoordinateRetest
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.CanonicalPolynomialTest
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveMonomialTerminal
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeLeavesOnChart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeList
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedMonomialFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # Retested native atoms with their swept list law -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -311,10 +255,5 @@ theorem appendSweptRetestedPolynomial (joint : ListedJoint)
     fun j newNode => polyOrdinaryTerminalCore_unused Y (fun i => raw i j newNode) p
   exact ⟨Z, ⟨chart, near, order, appended⟩, full, ⟨⟨expr, ⟨Y.core, fun i => (result i).2⟩⟩,
     rebuild, actual, descent, unused, readNew, readOld, full⟩⟩
-
-#print axioms sweptMemberExtension_coordinate
-#print axioms extendsWithSweep_retested_monomial
-#print axioms sweptMemberExtension_ordinaryAnalytic
-#print axioms appendSweptRetestedPolynomial
 
 end Hilbert16.CleanRoom.Refinement

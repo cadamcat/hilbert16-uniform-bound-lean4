@@ -30,7 +30,4 @@ theorem polynomial_coeff_circle_bound (P : Polynomial ℂ) {r M : ℝ} (hr : 0 <
   have h := (le_div_iff₀ (pow_pos hr k)).mp hjet
   nlinarith
 
-#print axioms polynomial_eval_jet_zero
-#print axioms polynomial_coeff_circle_bound
-
 end Hilbert16.ScalarSubdivision

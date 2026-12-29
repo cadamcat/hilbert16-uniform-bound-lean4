@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.Separation.JoinEnvelope
 /-! # Join source costs at bounded clock values
 
 The logarithm comparisons in the join estimates can be raised independently
@@ -16,7 +6,6 @@ of the anchor clock. The resulting source envelope bounds every join source
 with the same clock allowance as that of the initial coupled threshold.
 Source: `03-separation.tex:379–411,765–794,1357–1374`; `04-calculus.tex:59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -123,7 +112,5 @@ theorem exists_joinSource_double_exponential_threshold_clockWithin (G : CoupledF
       ((A.test i).geometry.rates_positive sign j z.re (far.room_ready i z.re hstart hready sign j)).le
   exact (hcost i j z.re hready hstart).trans
     ((mul_le_mul_of_nonneg_right (G.source_cost i sign q) hpositive).trans hcomp)
-
-#print axioms exists_joinSource_double_exponential_threshold_clockWithin
 
 end Hilbert16.CleanRoom

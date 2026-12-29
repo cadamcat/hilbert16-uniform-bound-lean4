@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FlagSequences.Directions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalTerminalCorner
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SelectedSequenceTransport
 /-! # Divergent original coordinates after exclusion of bounded terminal corners -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

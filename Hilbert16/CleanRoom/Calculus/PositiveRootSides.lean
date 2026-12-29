@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.CleanRoom.Calculus.PositiveCleanedGaps
 import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.PackageProofs.TerminalIsolation.CentralGeometry
 /-! # The points of the first band below the real ray, read through the other side
 
 The rooms of the bands after the first lie above the real ray. The room of the first band of one side reaches below
@@ -19,7 +12,6 @@ of the other side above the ray. There the zero-prefix raws of both sides are th
 central function (`root_identity`), at the same lift (`root_lifts`), so their jets agree.
 Source: `03-separation.tex:270–294`; `02-flags.tex:581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -101,11 +93,5 @@ theorem usable_other_side {R : PacketRequest m n k b} (T : PacketTest F n b R) {
     rw [hflip]
     linarith
   refine ⟨hj0, ⟨⟨hst, by rw [hflip]; linarith, by linarith⟩, by linarith⟩, by rw [hflip]; linarith⟩
-
-#print axioms zeroLabel_eq_root
-#print axioms germJet_root_sides
-#print axioms raw_jet_root_sides
-#print axioms signedHeight_not
-#print axioms usable_other_side
 
 end Hilbert16.CleanRoom

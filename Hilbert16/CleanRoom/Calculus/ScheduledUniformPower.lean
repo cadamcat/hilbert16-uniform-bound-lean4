@@ -1,31 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
 import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListPower
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common precision on a restricted trial chart
 
 The same inventories, selected answers, and source bounds serve both
 the cleanup chart and the smaller power used for the sheet trials.
 Source: `04-calculus.tex:34–77,223–241,407–429,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -58,8 +38,5 @@ theorem UniformFloors.atPower (floors : S.UniformFloors) (low : 2 < p) (high : p
     intro R joins items jet taylor advance held entries
     obtain ⟨next, selected, floor, bounded⟩ := select R joins items jet taylor advance held entries
     exact ⟨next, selected, floor.atPower low high, bounded⟩
-
-#print axioms FullFloor.atPower
-#print axioms UniformFloors.atPower
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

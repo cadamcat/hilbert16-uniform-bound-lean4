@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalJoinClock
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceGeometry
 /-! # Terminal source envelope at bounded clock values
 
 The common double-exponential estimates for the cutoff and join sources
@@ -21,7 +7,6 @@ use numerical scale and gap thresholds. The joined threshold gives the
 integrable spare-cost envelope with the same bound on anchor-clock values.
 Source: `03-separation.tex:379–411,765–794,1335–1374`; `04-calculus.tex:59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -157,7 +142,5 @@ theorem exists_coupledSourceEnvelope_clockWithin (G : CoupledFamily A E p ell)
         (cost i sign q z hz ready active) }
   refine ⟨envelope, ?_⟩
   simpa [envelope, far, combineCoupledFarThreshold] using clockValuesAtMost_append cutoffClock joinClock
-
-#print axioms exists_coupledSourceEnvelope_clockWithin
 
 end Hilbert16.CleanRoom

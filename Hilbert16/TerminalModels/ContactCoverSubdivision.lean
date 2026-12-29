@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.TerminalModels.ChartClockBounds
-import Hilbert16.TerminalModels.ChartClockFloors
-import Hilbert16.TerminalModels.ContactBoxForm
-import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
 import Hilbert16.TerminalModels.ContactChartPieces
 import Hilbert16.TerminalModels.MixedSignFrames
-import Hilbert16.TerminalModels.MixedSignSmall
-import Hilbert16.TerminalModels.RatioClockBands
 /-! # The all-small cut and the contact charts cover a terminal box
 
 For a smallness `θ` and a bin width `ρ`, a terminal box with definable

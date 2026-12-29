@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
 /-! # Cutoff replies at a smaller cap
 
 When the actual family already fits the lower angles, the selected
@@ -26,7 +7,6 @@ Source: 03-separation.tex:91–112,142–205;
 04-calculus.tex:34–77,223–241,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -87,7 +67,5 @@ theorem ScalarReplyWithCutoffs.onAngleCeiling {cuts : WorkingCuts C R}
     exact labelGrowthOnOrdinaryRoomWithGeometry (range.on_response answer) R.retainedJoins model
       (angle.on_response answer)
       (PacketLabelGrowth.of_sameShape growthShape.symm ((shape _ _ growthShape) ▸ grows demand paid))
-
-#print axioms ScalarReplyWithCutoffs.onAngleCeiling
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

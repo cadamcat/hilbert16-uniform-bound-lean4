@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Exact scalar multiplication for sublist jet bounds -/
 
 noncomputable section

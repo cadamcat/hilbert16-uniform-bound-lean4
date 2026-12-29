@@ -1,3 +1,2 @@
-import Hilbert16.PackageProofs.TerminalWindowLimits.FlatWindow
-import Hilbert16.PackageProofs.TerminalWindowLimits.FrontierBounds
-import Hilbert16.PackageProofs.TerminalWindowLimits.LateralData
+import Mathlib.Analysis.Complex.AbsMax
+import Hilbert16.Blueprint.FlagCalculus.Terminal

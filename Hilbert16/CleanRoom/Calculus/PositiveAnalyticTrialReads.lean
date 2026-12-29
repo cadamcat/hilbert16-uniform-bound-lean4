@@ -1,23 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowReads
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 /-! # Band and seam reads through the original input
 
 The joint trial read for the arguments is used at the original independent input.
 At weight zero the seam estimate is bounded by the same accuracy as the band read.
 Source: `04-calculus.tex:95–109,494–537,540–605,623–640,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -28,29 +16,6 @@ open Hilbert16.AnalyticOperations (ZeroCoefficientData RegularOperation ordinary
 variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {A : PacketTuple C s} {B : ∀ i, ZeroCoefficientData (A.core i)}
   {O R Q : PacketRequest m n k b}
-
-/-- A signed trial read with the same input and tag as the original test pays that test's analytic window.
-The owning fringe at the original test lies strictly above the lower edge of the trial reference's good collar. -/
-theorem windowBandRead_of_trial (H : RegularOperation A B) (e : Fin s)
-    (T : PacketTest F n b O) (U : PacketTest F n b Q)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag)
-    {sign : Bool} {j : Fin m} {z : ℂ} {M : ℝ} {Y : ComplexSpace (n + k)}
-    (input : Y = T.input z) (free : U.path.freeLog = T.path.freeLog)
-    (fringe : z ∈ (T.geometry.room sign j).fringe →
-      (U.geometry.room sign j).good z.re - (U.geometry.room sign j).collarWidth z.re < signedHeight sign z)
-    (read : ∃ r : RepresentativeAt ((A.core e).raw sign ⟨j.castSucc, 0⟩) (mark U.path.freeLog sign j) Y,
-      BandRead (A.core e) R M 0 (min (admissionBall H / 8) 1) (fun l => U.path.referenceLog (F.freeNode l) z.re) r ∧
-      ((U.geometry.room sign j).good z.re - (U.geometry.room sign j).collarWidth z.re < signedHeight sign z →
-        BandSeam (A.core e) R ((min (admissionBall H / 8) 1) *
-          Real.exp (-(0 : ℝ) * U.path.referenceLog j z.re)) (mark U.path.freeLog) r)) :
-    WindowBandRead H T R e M (mark T.path.freeLog) sign j z := by
-  rw [input, free] at read
-  obtain ⟨r, band, seam⟩ := read
-  refine ⟨r, ⟨band.ordinary, band.close, fun w hw q arrives later => ?_⟩, fun h => ?_⟩
-  · simpa only [zero_mul, Real.exp_zero, one_mul] using band.free w hw q arrives later
-  · simpa only [neg_zero, zero_mul, Real.exp_zero, mul_one] using seam (fringe h)
-
-#print axioms windowBandRead_of_trial
 
 /-- Positive-height reads and reads on the real axis cover the usable band. Below the first ray, read the
 other sign and use agreement at the common root mark. -/
@@ -102,7 +67,5 @@ theorem windowBandRead_of_upward_and_ray (H : RegularOperation A B) (e : Fin s)
       (domain.resolve_right noFringe) (E.raw_lift sign j 0) rfl
     obtain ⟨rep, _⟩ := germ actual
     exact ⟨rep, firstBandRead_of_otherSign first source rep reading, fun hz => (noFringe hz).elim⟩
-
-#print axioms windowBandRead_of_upward_and_ray
 
 end Hilbert16.CleanRoom.PositiveAnalytic

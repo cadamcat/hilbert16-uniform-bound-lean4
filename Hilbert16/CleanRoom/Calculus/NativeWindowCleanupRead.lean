@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.CleanedReads
-import Hilbert16.CleanRoom.Calculus.MatchedWindowCleanup
-import Hilbert16.CleanRoom.Calculus.NativeBoundedCleanedSteps
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
 import Hilbert16.CleanRoom.Calculus.PreparedCanonicalSteps
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.NativeBoundedCleanedSteps
 /-! # The prepared cleaned reply at the sheet trials
 
 The ordinary and angular trials read the same marked input and
@@ -24,7 +7,6 @@ owning scale. A rate and gap threshold selects the matched points.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:42–77,494–537,839–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -84,7 +66,5 @@ theorem exists_cleaned_steps_on_sheet_trials
   obtain ⟨next, following, _, read⟩ := steps_paid_at_of_matched_window_cover S U readyGate common common last
     (fun i sign => (S.seed i).lift sign C.firstBand) cover steps
   exact ⟨next, following, read⟩
-
-#print axioms exists_cleaned_steps_on_sheet_trials
 
 end Hilbert16.CleanRoom.Series

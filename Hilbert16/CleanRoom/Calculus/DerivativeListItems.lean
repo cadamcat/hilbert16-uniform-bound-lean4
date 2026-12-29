@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeItems
 import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # The requests of a derivative read the items of the request, whatever its room
 
 The requests which the derivative of a scalar forms from a request, the request of its tail, the requests of its symbols, the
@@ -35,7 +9,6 @@ own room. So the preparation by a root tail keeps the items of a list, the named
 does, whatever the rooms and the numerical controls of the two requests.
 Source: `03-separation.tex:91–112,1107–1116`; `04-calculus.tex:34–77,95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -80,13 +53,6 @@ theorem foldr_unionReq_listItems {ι : Type*} (l : List ι) {f f' : ι → Packe
   induction l with
   | nil => exact hX
   | cons i l ih => exact unionReq_listItems (hf i) ih
-
-theorem foldl_unionReq_listItems {ι : Type*} (l : List ι) {f f' : ι → PacketRequest m n k b}
-    (hf : ∀ a, (f a).SameListItems (f' a)) : ∀ {X X' : PacketRequest m n k b}, X.SameListItems X' →
-      ((l.map f).foldl unionReq X).SameListItems ((l.map f').foldl unionReq X') := by
-  induction l with
-  | nil => exact fun hX => hX
-  | cons a l ih => exact fun hX => ih (unionReq_listItems hX (hf a))
 
 end Basic
 
@@ -171,13 +137,5 @@ theorem rootPrepare_listItems {T : PacketTailCore C D ⟨0, hm⟩ 0 g} (hT : Tai
   unionReq_listItems h (hT _ _ _ _ (guardedPart_listItems h))
 
 end Root
-
-#print axioms unionReq_listItems
-#print axioms leafRoomRequestSelected_listItems
-#print axioms derivTailRequest_listItems
-#print axioms derivSymbolRequest_listItems
-#print axioms derivativeTailCoreOf_listItemsRead
-#print axioms fringeTailCoreOf_listItemsRead
-#print axioms rootPrepare_listItems
 
 end Hilbert16.CleanRoom.JointGrowth

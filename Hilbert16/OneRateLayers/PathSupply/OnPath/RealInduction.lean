@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBlockEnd
 import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBoundary
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
 /-!
 # Real control of every node
 

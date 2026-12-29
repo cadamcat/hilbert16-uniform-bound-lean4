@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyCentersExist
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Rooms
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Finite families of residual layer rooms
 

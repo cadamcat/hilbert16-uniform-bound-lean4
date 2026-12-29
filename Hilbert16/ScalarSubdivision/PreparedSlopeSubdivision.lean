@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
 import Hilbert16.ScalarSubdivision.SlopeRegimeSubdivision
+import Hilbert16.ScalarSubdivision.PreparedSlopeData
 /-! # The three slope regimes on actual prepared state charts -/
 
 noncomputable section
@@ -55,7 +45,5 @@ theorem exists_preparedSlopeSubdivision (P : ScalarIdentityPiece A)
     exact (hc.div (preparedEulerLeading_continuous P hC hopen Q i k n p)
       (fun z hz => preparedEulerLeading_nonzero P hC hopen Q i k n hne hk hz)).abs
   exact exists_slopeRegimeSubdivision R (preparedSlopeValue P Q i k n) hdef hcont hα hαβ
-
-#print axioms exists_preparedSlopeSubdivision
 
 end Hilbert16.ScalarSubdivision

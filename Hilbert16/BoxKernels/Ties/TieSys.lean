@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.Ties.TieBase
 import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
 import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ShortDom
-import Hilbert16.TerminalAnnuli.ShortGraph
 /-!
 # Assembly of letter systems with explicit ties over a general letter base
 
@@ -94,10 +81,6 @@ abbrev tgG2 : RegularGraph (p + 4) ((((L0.aux i + L0.aux j) + 4) + nb) + (na + 1
 /-- The auxiliary values at a first-stage graph point. -/
 def tgVB (x : Space (p + 4)) : Space nb := fun q =>
   (I.ψB q).eval (tgSysB L0 i j nb na (Fin.append x ((tgStage1 L0 i j T ι).branch x)))
-
-theorem tgStageB_branch (x : Space (p + 4)) :
-    (tgStageB L0 i j T nb na ι I.ExtB I.ExtB_open I.ψB I.ψB_reg).branch x =
-      Fin.append ((tgStage1 L0 i j T ι).branch x) (tgVB L0 i j T nb na ι I x) := rfl
 
 theorem tgG2_branch (x : Space (p + 4)) :
     (tgG2 L0 i j T nb na ι I).branch x =

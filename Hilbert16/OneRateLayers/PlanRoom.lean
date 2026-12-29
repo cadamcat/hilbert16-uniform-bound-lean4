@@ -1,20 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.Retest.FormalArray
 /-!
 # Finite plans inside a prescribed ordinary room
 
@@ -134,13 +123,6 @@ theorem raisePlanJetOrder_later {C : PacketCore Tag F n b} {R O : PacketRequest 
     hsmall, hlarge⟩, hepsilon, hsafe, hcollar, hnormal⟩
   exact ⟨⟨hlabels, hjoins, hder, huse, hside, heps, htrans, hnorm, le_max_of_le_left hjet,
     htaylor, hback, hsmall, hlarge⟩, hepsilon, hsafe, hcollar, hnormal⟩
-
-/-- The raised side weight of a shrunk plan. -/
-theorem shrinkPlanRoom_sideWeight {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    (P : PlannedPacketRequest C R) (U : Set (ComplexSpace n)) (hU : IsOpen U)
-    (hb : (fun j => (b j : ℂ)) ∈ U) (w : ℝ) :
-    w ≤ (shrinkPlanRoom P U hU hb w).working.minimumSideWeight :=
-  le_max_right _ _
 
 theorem shrinkPlanRoom_inside {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
     (P : PlannedPacketRequest C R) (U : Set (ComplexSpace n)) (hU : IsOpen U)
@@ -290,18 +272,6 @@ theorem fitPlanRoom_later {C : PacketCore Tag F n b} {R O : PacketRequest m n k 
     · exact (congrArg OrdinaryRoom.larger (fitRoom_of_keepable hk)).subset.trans
         hR.1.2.2.2.2.2.2.2.2.2.2.2.2.1
     · exact (congrArg OrdinaryRoom.larger (fitRoom_of_not hk)).subset.trans hlarge
-
-/-- The common domain of the terminal coefficients used by a request: those of its terminal
-domain uses and those of its terminal label pairs. -/
-def leafCoefficientRoom (A : PacketAtlas Tag F n b) (W : PacketRequest m n k b) :
-    Set (ComplexSpace n) := by
-  classical
-  exact (⋂ u ∈ W.domainUses,
-    if h : u.label.1 = Fin.last m then (A.coefficient u.sign (leafExponent u.label h)).domain
-    else univ) ∩
-    ⋂ l ∈ W.labels,
-      if h : l.2.1 = Fin.last m then (A.coefficient l.1 (l.2.terminalExponent h)).domain
-      else univ
 
 /-- The connected terminal coefficient room of a request inside an open set:
 for every terminal use and every terminal label pair, the connected component of the germ

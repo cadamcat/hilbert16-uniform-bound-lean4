@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxDependent
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealInduction
 /-!
 # Vertical control of every node
 

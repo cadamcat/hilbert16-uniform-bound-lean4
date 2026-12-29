@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FormulaSyntax
 /-! # Formulas read through a selection of coordinates
 
@@ -10,7 +7,6 @@ chart evaluates the original formula on the selected coordinates,
 including every derivative node. Source: `05-elimination.tex:241–245,
 264–293,319–332`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -180,10 +176,5 @@ theorem eval_select {σ : Fin n → Fin n'} {τ : Fin k → Fin k'}
       funext i
       rw [congrFun (eval_select hσ hτ base scale (args i)) x]
       rfl
-
-#print axioms select_single
-#print axioms select_fill
-#print axioms fderiv_select
-#print axioms eval_select
 
 end Hilbert16.CleanRoom

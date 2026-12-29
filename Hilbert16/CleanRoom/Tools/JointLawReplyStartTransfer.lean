@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
 /-! # Retained joins along later cuts of one reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -83,8 +75,5 @@ theorem uniformHorizontalPhase_of_startRestriction {A B : ControlledPacketTests 
   · exact fun q => congrArg FreePath.referenceLog (cut q).path
   · intro q sign j z _
     exact logarithm_of_same_determination (cut q).path (cut q).determination sign j z
-
-#print axioms successor_of_reply_startRestriction
-#print axioms uniformHorizontalPhase_of_startRestriction
 
 end Hilbert16.CleanRoom.JointGrowth

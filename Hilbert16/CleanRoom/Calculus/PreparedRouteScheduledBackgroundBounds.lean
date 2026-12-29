@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BackgroundNeighborhood
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.LogJetBound
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
 /-! # Background derivatives at the independent inputs of the current chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -80,9 +61,5 @@ theorem NearSamples.background_jets (near : D.NearSamples s z) (strict : StrictM
   filter_upwards [near.on_balls strict small bound] with a ha x hx j _ le
   rw [pow_zero, mul_one]
   exact ha x hx i j le
-
-#print axioms NearSamples.on_balls
-#print axioms NoCut.background_bounds
-#print axioms NearSamples.background_jets
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

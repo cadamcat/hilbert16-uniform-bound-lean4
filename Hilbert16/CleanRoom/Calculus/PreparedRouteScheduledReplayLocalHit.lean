@@ -2,7 +2,6 @@ import Hilbert16.EliminationNumerics.LocalInverse
 import Hilbert16.EliminationNumerics.ReplayMap
 /-! # Exact correction with bounded forward derivatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -78,7 +77,5 @@ theorem scheduled_local_hit {w : ℕ → ℝ} (pos : ∀ a, 0 < w a)
   change 2 * (K * (r^N)⁻¹) * (C * r^(N+(N+1)+(t+1))) = 2*K*C*r^((N+1)+(t+1))
   rw [pow_add, pow_add, pow_add r (N+1) (t+1)]
   field_simp
-
-#print axioms scheduled_local_hit
 
 end Hilbert16.CleanRoom.Route

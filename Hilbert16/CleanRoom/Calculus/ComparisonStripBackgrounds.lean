@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
 import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComparisonTrialInterpolants
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
+import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
 import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
+import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 /-! # Common background controls on the pole-free interpolation strip -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -137,29 +125,5 @@ theorem FlagChartExtension.controlledBackgrounds_on_strip (E : FlagChartExtensio
       simpa only [reference, mul_one, zero_add] using jet
     rw [same]
     exact cauchy a ha _ (realPoint u)
-
-#print axioms FlagChartExtension.controlledBackgrounds_on_strip
-
-/-- Every member of the chosen interpolation scheme has controlled old
-backgrounds on one narrower substrip, with the control constant independent
-of the members and their trial values. The compact set is the closure of
-the interpolation box inside the old chart domain.
-Source: `02-flags.tex:352–364,735–774`; `04-calculus.tex:695–709,751–812,839–855`. -/
-theorem comparisonInterpolants_controlledBackgrounds (E : FlagChartExtension C)
-    (J : ℕ) (Q : OrdinaryInterpolationRequest n b) (fit : closure Q.room.larger ⊆ E.domain) :
-    ∃ M : ℝ, 0 < M ∧ ∀ (S : OrdinaryInterpolationScheme Q) (ι : Type)
-      (I : OrdinaryInterpolationFamilyInput S ι) (V : ControlledOrdinaryInterpolants I),
-      ∀ a l, ∃ B : ControlledBackground J, B.domain = {z | |z.im| < Q.width / 2} ∧
-        B.value = (fun z => E.background ((V.selected a).test.value z) l) ∧
-        B.reference = (fun t : ℝ => E.background ((V.selected a).test.value t) l) ∧ B.constant ≤ M := by
-  obtain ⟨M, positive, controls⟩ :=
-    FlagChartExtension.controlledBackgrounds_on_strip E J Q.width_positive Q.room.larger_compact_closure fit
-  refine ⟨M, positive, fun S ι I V a l => ?_⟩
-  let T := (V.selected a).test
-  have analytic : AnalyticOnNhd ℂ T.value (interpolationStrip Q.width) :=
-    (V.selected a).domain ▸ T.holomorphic
-  exact controls T.value analytic (fun z hz => subset_closure ((V.selected a).ordinary_range z hz)) l
-
-#print axioms comparisonInterpolants_controlledBackgrounds
 
 end Hilbert16.CleanRoom

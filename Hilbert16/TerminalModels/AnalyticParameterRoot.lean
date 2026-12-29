@@ -58,7 +58,4 @@ theorem scalar_map_invertible {L : 𝕜 →L[𝕜] 𝕜} (hL : L 1 ≠ 0) : L.Is
     ext
     simp [smul_eq_mul, hL]
 
-#print axioms analytic_parameter_root
-#print axioms scalar_map_invertible
-
 end Hilbert16.TerminalModels

@@ -1,50 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 import Hilbert16.IndependentDerivatives.SourceControls.BandBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.BandSourceFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.BandFactorMinimum
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesFactorChoices
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.BandTailSide
-import Hilbert16.OwningSymbols.Pending.BandNonneg
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailAlgebraItems
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandEvaluation
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandRootTransport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftPath
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSeriesItems
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSide
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
+import Hilbert16.IndependentDerivatives.SourceControls.BandSourceFactors
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSide
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftPath
 /-! # Dependent owning tails with all internal coefficient recipes retained -/
 
 noncomputable section
@@ -139,20 +100,6 @@ theorem retainedDependent_with_sources_items :
   · exact bandTailCoreOf_sideBeforeCeiling BA RE (symbolBandRootSideNeed_beforeCeiling C D j hi slot σ hsource hj)
       (fun a => retainedSymbolSeries_sideBeforeCeiling C D j hi slot σ hsource hσ a)
 
-include hj in
-/-- The selected graft has the original raw functions through the first
-child level. Its actual coefficient tails and root estimates jointly
-supply a positive comparison for each request.
-Source: 04-calculus.tex:315–354,356–402,407–429. -/
-theorem retainedDependent_with_sources :
-    ∃ T : SymbolTail C D j slot, T.atlas =
-      (graftBand (seriesBandData (symbolBandData C D j hi slot σ hsource)
-        (retainedSymbolSeries C D j hi slot σ hsource))).atlas ∧
-      ∃ theta : PacketRequest m n k b → ℝ, (∀ R, 0 < theta R) ∧
-        TailFactorTransport T.toPacketTailCore theta ∧ TailBackstepStable T.toPacketTailCore := by
-  obtain ⟨T, h, _⟩ := retainedDependent_with_sources_items C D j slot hi hj σ hsource
-  exact ⟨T, h⟩
-
 /-- Choose the dependent symbol together with its original sources.
 Source: 04-calculus.tex:356–402,407–429. -/
 def retainedDependent : SymbolTail C D j slot :=
@@ -165,16 +112,6 @@ theorem retainedDependent_atlas :
       (graftBand (seriesBandData (symbolBandData C D j hi slot σ hsource)
         (retainedSymbolSeries C D j hi slot σ hsource))).atlas :=
   (retainedDependent_with_sources_items C D j slot hi hj σ hsource).choose_spec.1.1
-
-include hj in
-/-- The full graft realizes the retained coefficient series.
-Source: 04-calculus.tex:315–354,356–390. -/
-theorem retainedDependent_exists :
-    ∃ T : SymbolTail C D j slot, T.atlas =
-      (graftBand (seriesBandData (symbolBandData C D j hi slot σ hsource)
-        (retainedSymbolSeries C D j hi slot σ hsource))).atlas :=
-  ⟨retainedDependent C D j slot hi hj σ hsource,
-    retainedDependent_atlas C D j slot hi hj σ hsource⟩
 
 /-- The array is the coefficient projection of the selected graft.
 Source: 04-calculus.tex:362–385. -/

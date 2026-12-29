@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.Additive.Pending.GammaConst
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
 import Hilbert16.PowerAnnuli.LayerLarge.Point
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalModels.BoundedActionInverse
-import Hilbert16.TerminalModels.BoundedActionRoot
-import Hilbert16.TerminalModels.BoundedActionTime
-import Hilbert16.TerminalModels.ComplexActionTime
 /-!
 # Residual layer passages: the action coordinate at a time of the passage
 -/
@@ -33,15 +18,6 @@ open Hilbert16.BoxKernels (sgnB argOrdC argProfC baseBoxC mkArg mkArgC)
 variable {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A} {ε : ℝ}
 variable {N : AnnulusData P ε} {ω₀ : Space N.factor.ordinaryCount} {ρ₁ ρ₃ M C : ℝ}
 variable (Rd : AnnResidual N ω₀ ρ₁ ρ₃ M C)
-
-private theorem complexify_mkArg_aux {m n : ℕ} (u : Space m) (v : Space n) (z : ℝ) :
-    complexify (Hilbert16.BoxKernels.mkArg u v z) =
-      Hilbert16.BoxKernels.mkArgC (complexify u) (complexify v) (z : ℂ) := by
-  funext i
-  refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-  · refine Fin.addCases (fun i => ?_) (fun i => ?_) i <;>
-      simp [Hilbert16.BoxKernels.mkArg, Hilbert16.BoxKernels.mkArgC, complexify]
-  · simp [Hilbert16.BoxKernels.mkArg, Hilbert16.BoxKernels.mkArgC, complexify]
 
 private theorem complexify_re_eq {n : ℕ} (z : ComplexSpace n) (hz : ∀ i, (z i).im = 0) :
     complexify (fun i => (z i).re) = z := by

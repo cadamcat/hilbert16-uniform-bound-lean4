@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockContinuity
-import Hilbert16.ScalarSubdivision.PreparedPureScales
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
 import Hilbert16.ScalarSubdivision.PreparedSlopeSubdivision
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.SlopeRegimeSubdivision
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # A common open scale and state domain for all inner slope regimes -/
 
 noncomputable section
@@ -106,10 +89,5 @@ theorem exists_preparedInnerCoreSubdivision (k : Fin N) (n : ℕ)
   · exact Or.inl (fun x hx => hsmall x hx.2)
   · exact Or.inr (Or.inl (fun x hx => hlarge x hx.2))
   · exact Or.inr (Or.inr (fun x hx => hbounded x hx.2))
-
-#print axioms preparedInnerCoreRegion_definable
-#print axioms preparedInnerCoreRegion_fiber_open
-#print axioms preparedInnerCorePiece
-#print axioms exists_preparedInnerCoreSubdivision
 
 end Hilbert16.ScalarSubdivision

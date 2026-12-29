@@ -1,7 +1,5 @@
 import Mathlib.Topology.MetricSpace.ProperSpace
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # A canonical ordinary room inside an open set
 
@@ -143,8 +141,6 @@ theorem canonicalRoom_larger_bounded (S : Set (ComplexSpace n)) (hS : IsOpen S)
     _ ≤ ‖z - (fun j => (b j : ℂ))‖ + ‖(fun j => (b j : ℂ))‖ := norm_add_le _ _
     _ ≤ _ := by linarith
 
-#print axioms canonicalRoom_larger_mono
-
 /-- The radius kept for an open set about the germ point: an eighth of its canonical radius. It
 reads only the set, never a room. -/
 def keptRadius (b : Space n) (S : Set (ComplexSpace n)) : ℝ :=
@@ -171,12 +167,6 @@ theorem closedBall_two_keptRadius_subset {S : Set (ComplexSpace n)} (hS : IsOpen
 
 theorem keptBall_open (b : Space n) (S : Set (ComplexSpace n)) : IsOpen (keptBall b S) :=
   isOpen_ball
-
-theorem keptBall_subset {S : Set (ComplexSpace n)} (hS : IsOpen S)
-    (hb : (fun j => (b j : ℂ)) ∈ S) : keptBall b S ⊆ S := by
-  have h := keptRadius_pos hS hb
-  exact ball_subset_closedBall.trans
-    ((closedBall_subset_closedBall (by linarith)).trans (closedBall_two_keptRadius_subset hS hb))
 
 /-- An ordinary room cut by the ball of radius `ρ` about the germ point (smaller room) and the
 ball of radius `2ρ` (larger room). The radius is chosen before the room and does not read it. -/

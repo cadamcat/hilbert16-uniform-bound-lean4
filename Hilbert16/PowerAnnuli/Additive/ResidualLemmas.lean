@@ -1,11 +1,5 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.AnnularDiagonal
 /-!
 # Elementary facts on the residual arguments
 
@@ -126,9 +120,6 @@ def pureMaskL (b : Fin r → ℚ) : ComplexSpace (k + r + 1) →L[ℂ] ComplexSp
             split_ifs <;> simp
         · simp [pureMask, mkArgC] }
 
-theorem pureMaskL_apply (b : Fin r → ℚ) (w : ComplexSpace (k + r + 1)) :
-    pureMaskL b w = pureMask b w := rfl
-
 theorem pureMask_complexify (b : Fin r → ℚ) (x : Space (k + r + 1)) :
     pureMask b (complexify x) =
       complexify (fun i => (pureMask b (complexify x) i).re) := by
@@ -160,14 +151,6 @@ theorem rateEuler_zeroProfA (rt : Fin r → ℚ) (F : ComplexSpace (k + r + 1) �
   refine Finset.sum_eq_zero fun j _ => ?_
   have : argProfC (zeroProfA w) j = 0 := by rw [zeroProfA, profA_mkArgC]; rfl
   rw [this, mul_zero, zero_mul]
-
-/-- The pure part reads only the ordinary block and the profiles, and does
-not see the fast profiles. -/
-theorem diagInput_read (f : ComplexSpace (k + r + 1) → ℂ) (b : Fin r → ℚ)
-    (w w' : ComplexSpace (k + r + 1)) (h1 : argOrdC w = argOrdC w')
-    (h2 : argProfC w = argProfC w') : diagInput f b w = diagInput f b w' := by
-  unfold diagInput factorAt
-  rw [ordA_pureMask, ordA_pureMask, profA_pureMask, profA_pureMask, h1, h2]
 
 theorem diagInput_pureMask (f : ComplexSpace (k + r + 1) → ℂ) (b : Fin r → ℚ)
     (w : ComplexSpace (k + r + 1)) : diagInput f b (pureMask b w) = diagInput f b w := by

@@ -2,8 +2,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.BlockDerivative
 import Hilbert16.ProjectionCount.CommonTilt
 import Hilbert16.ProjectionCount.MultiplierExpressions
-import Hilbert16.ProjectionCount.RetainedProjection
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Common regular tilts for multiplier equations
 
@@ -119,22 +117,4 @@ theorem ae_regular_multiplier_tilts {b r n : ℕ} (S : OpenSystem (b + r) n n)
   intro y hy hLy
   exact hq y hy.1 hy.2 hLy
 
-/-- A single tilt gives regular multiplier equations for almost every retained
-parameter, simultaneously at every solution. -/
-theorem exists_regular_multiplier_tilt {b r n : ℕ} (S : OpenSystem (b + r) n n)
-    (hreg : S.RowRegular) :
-    ∃ ell : Space (r + n), ∀ᵐ q : Space b ∂volume,
-      ∀ y : Space ((r + n) + n),
-        S.original n (multiplierCoordinates b r n n (q, y)) ∈ S.zeros →
-        multiplierMap S (multiplierDirections b r n)
-          (multiplierCoordinates b r n n (q, y)) = ell →
-        Function.Bijective (fderiv ℝ (fun v =>
-          (S.equation (S.original n (multiplierCoordinates b r n n (q, v))),
-            multiplierMap S (multiplierDirections b r n)
-              (multiplierCoordinates b r n n (q, v)))) y) :=
-  (ae_regular_multiplier_tilts S hreg (multiplierDirections b r n)).exists
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.ae_regular_multiplier_tilts
-#print axioms Hilbert16.ProjectionCount.exists_regular_multiplier_tilt

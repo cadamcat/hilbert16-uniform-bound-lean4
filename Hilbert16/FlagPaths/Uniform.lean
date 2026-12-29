@@ -1,10 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.CxCapped
 import Hilbert16.FlagPaths.CxInduction
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.TowerCompare
 /-!
 # Uniform constants and elementary error bounds
 

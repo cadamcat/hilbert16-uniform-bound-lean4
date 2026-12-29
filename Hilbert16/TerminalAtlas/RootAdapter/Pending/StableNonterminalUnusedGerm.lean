@@ -1,35 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRawValue
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawLabels
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitionDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
+import Hilbert16.CleanRoom.RetestRooms
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.StablePrefixUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.StableRawBeforeLeadingNode
 /-! # The unused zero child at a nonterminal stable cut
@@ -39,7 +10,6 @@ After the leading band the zero extension of the prefix gives the
 same extraction. Both values are read on the supplied representatives.
 Source: `04-calculus.tex:1107–1137`, `05-elimination.tex:1038–1051`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -119,7 +89,5 @@ theorem stableCore_unused_nonterminal_germ (X : StableChargeDescription Φ) (fit
     · have nonempty : child.2 ≠ 0 := fun h => empty (zero.mp h)
       simp only [ite_eq_right empty, ite_eq_right nonempty] at left right ⊢
       exact ⟨left, right, Eventually.of_forall fun _ => rfl⟩
-
-#print axioms stableCore_unused_nonterminal_germ
 
 end Hilbert16.OneRateLayers

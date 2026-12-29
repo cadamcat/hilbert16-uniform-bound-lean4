@@ -37,29 +37,4 @@ theorem exp_decay_absorb {C a N E : ℝ} (_hC : 0 < C) (hN : N < a) (hE : 0 < E)
     _ ≤ E * Real.exp (-N * S₀ u) :=
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr e1') hE.le
 
-#print axioms exp_decay_absorb
-
-/-- Cross-geometry ratios compose through a common path scale. -/
-theorem detRatio_via_commonPath {Dc Dp Pc Pp : ℝ → ℝ} {C δ : ℝ} {start : ℝ}
-    (hC : 0 ≤ C) (hδ : 0 ≤ δ)
-    (hupper : ∀ u, start ≤ u → Dc u ≤ Real.exp 1 * Pc u)
-    (hlittle : ∀ u, start ≤ u → Pc u ≤ δ * Pp u)
-    (hlower : ∀ u, start ≤ u → Pp u ≤ Real.exp 1 * Dp u) :
-    ∀ u, start ≤ u → C * Dc u ≤ (C * Real.exp 1 * (δ * Real.exp 1)) * Dp u := by
-  intro u hu
-  calc C * Dc u ≤ C * (Real.exp 1 * Pc u) :=
-        mul_le_mul_of_nonneg_left (hupper u hu) hC
-    _ ≤ C * (Real.exp 1 * (δ * Pp u)) := by
-        apply mul_le_mul_of_nonneg_left _ hC
-        apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
-        exact hlittle u hu
-    _ ≤ C * (Real.exp 1 * (δ * (Real.exp 1 * Dp u))) := by
-        apply mul_le_mul_of_nonneg_left _ hC
-        apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
-        apply mul_le_mul_of_nonneg_left _ hδ
-        exact hlower u hu
-    _ = (C * Real.exp 1 * (δ * Real.exp 1)) * Dp u := by ring
-
-#print axioms detRatio_via_commonPath
-
 end Hilbert16.ZeroTargets

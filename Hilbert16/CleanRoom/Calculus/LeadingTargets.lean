@@ -1,29 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamiliesData
-import Hilbert16.Blueprint.FlagCalculus.TargetFamilies
-import Hilbert16.Blueprint.FlagCalculus.TargetFamiliesData
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.FirstLeafFamiliesPackage
-import Hilbert16.Separation.Pending.FirstLeafProbeSupplyExists
 import Hilbert16.Separation.Pending.FirstLeafTargetPlanExists
-import Hilbert16.Separation.Pending.PacketSuccessorClauses
 import Hilbert16.Separation.TerminalComparisonPackage
+import Hilbert16.Separation.Pending.FirstLeafProbeSupplyExists
+import Hilbert16.Separation.Pending.PacketSuccessorClauses
 /-! # Leading real target limits from the paired separation calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -74,7 +54,5 @@ theorem realLeadingSeparation (D : PacketData C) (nonzero : ¬ C.tree.array.IsZe
       atTop (𝓝 (W.family.coefficient true W.limit)) := by
     simpa only [W.normalized_value] using limits.real_limits true
   simpa only [sub_self] using values.sub W.coefficient_tendsto
-
-#print axioms realLeadingSeparation
 
 end Hilbert16.CleanRoom

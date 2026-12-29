@@ -1,10 +1,5 @@
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveB.ChargeBaseFlow
 import Hilbert16.AdditiveB.PassageDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The outer endpoint of the dummy flow in the small arguments
 

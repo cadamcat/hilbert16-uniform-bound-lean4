@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
 import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.NearestRegions
 import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
 import Hilbert16.ScalarSubdivision.PreparationSelection
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # One full preparation for both signed normalized rational fields -/
 
 noncomputable section
@@ -87,24 +76,11 @@ def FullCriticalPreparation.signedNormalizedProjection
     (R.signedNormalizedPreparationData C.center (stateSign b))
     (preparationData_normalizedSignedSlot C R earlier b)
 
-theorem FullCriticalPreparation.signedNormalizedProjection_clock
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    (S : ScalarIdentityPiece A) (c : OpenClockCell F.partition) (b : Bool) :
-    preparedClockPiece S (F.partition.definableCell c.val) c.property (F.signedNormalizedProjection c.val b) =
-      preparedClockPiece S (F.partition.definableCell c.val) c.property (F.prepared c.val) := rfl
-
 def FullCriticalPreparation.signedNormalizedProjection_units
     (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
     (c : Fin F.partition.count) (b : Bool)
     (E : RealComplexStrongUnits (F.prepared c).unit) :
     RealComplexStrongUnits (F.signedNormalizedProjection c b).unit :=
   E.select (normalizedSignedSlot n m M q b)
-
-#print axioms jointSignedNormalizedEarlier_definable
-#print axioms preparationData_normalizedSignedSlot
-#print axioms RegularCriticalBranch.jointSignedPreparation_of_preparation
-#print axioms FullCriticalPreparation.signedNormalizedProjection
-#print axioms FullCriticalPreparation.signedNormalizedProjection_clock
-#print axioms FullCriticalPreparation.signedNormalizedProjection_units
 
 end Hilbert16.ScalarSubdivision

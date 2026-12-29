@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `mixedFiberPolynomial`

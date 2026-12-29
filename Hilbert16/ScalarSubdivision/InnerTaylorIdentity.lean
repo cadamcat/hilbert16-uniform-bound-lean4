@@ -1,6 +1,4 @@
-import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
 import Hilbert16.ScalarSubdivision.NormalizedInnerCoefficients
-import Hilbert16.ScalarSubdivision.RationalJetContinuity
 import Hilbert16.ScalarSubdivision.ScaledTaylorRemainders
 /-! # Exact inner normalization of a Taylor polynomial and its full error -/
 
@@ -66,9 +64,5 @@ theorem inner_taylor_field_identity {n : ℕ} (c : ℕ → ℝ) (H F : ℂ → �
   simp only [mul_pow, pow_succ]
   field_simp
   <;> ring
-
-#print axioms innerMonicPolynomial_eval
-#print axioms inner_taylor_polynomial_scaling
-#print axioms inner_taylor_field_identity
 
 end Hilbert16.ScalarSubdivision

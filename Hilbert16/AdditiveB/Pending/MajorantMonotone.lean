@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The composition and drift majorants grow with the majorants and the cutoff -/
 
 noncomputable section

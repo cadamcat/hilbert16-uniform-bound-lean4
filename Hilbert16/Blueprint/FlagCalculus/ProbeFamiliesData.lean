@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeaf
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.PackageProofs.FirstLeafIsolation.Top.Normalization
 /-!
 # Common ordinary probes for a finite first-leaf calculation
 
@@ -31,20 +17,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C}
-
-/-- The finite induction is available on every selected continuable path.
-The family construction can choose its histories jointly rather than accept
-unrelated pointwise witnesses with unrelated quantitative constants. -/
-def FirstLeafIsolationConstruction (C : PacketCore Tag F n b) (D : PacketData C)
-    (ν : Retest.FlagExponent m) : Prop :=
-  ∀ (V : PacketPathSupply C D) (h : V.History),
-    (V.state h).request.retainedJoins = ∅ → Nonempty (FirstLeafIsolation V ν h)
-
-/-- The first-leaf finite induction discharges this constructor input. -/
-theorem first_leaf_isolation_construction {ν : Retest.FlagExponent m}
-    (first : FirstPairedExponent C ν) : FirstLeafIsolationConstruction C D ν := by
-  intro V h no_joins
-  exact Packages.separation_first_leaf_isolation C D V ν first h no_joins
 
 /-- Controlled terminal probes arising from actual finite first-leaf chains.
 The terminal estimates are shared across the receding anchors of each probe;

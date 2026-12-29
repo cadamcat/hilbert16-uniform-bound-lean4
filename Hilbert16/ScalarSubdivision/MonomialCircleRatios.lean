@@ -47,6 +47,4 @@ theorem polynomial_ratios_of_monomial_circle (P : Polynomial ℂ) (c : ℂ) (i :
   have hδmass := mul_le_mul_of_nonneg_left hmass' (show 0 ≤ 2 * δ by positivity)
   nlinarith
 
-#print axioms polynomial_ratios_of_monomial_circle
-
 end Hilbert16.ScalarSubdivision

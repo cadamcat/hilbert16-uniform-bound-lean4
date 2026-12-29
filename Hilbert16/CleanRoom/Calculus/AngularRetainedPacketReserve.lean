@@ -1,40 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularDerivativeReserveTransport
 import Hilbert16.CleanRoom.Calculus.AngularDerivedPacketReserve
-import Hilbert16.CleanRoom.Calculus.AngularSourceReserve
-import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSourceOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWindow
-import Hilbert16.IndependentDerivatives.SourceControls.TailTransport
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The prescribed source fraction of a retained derivative packet
 
 Raising the input reserve before a finite derivative calculation preserves
@@ -43,7 +9,6 @@ requests, its costs and the seam estimates are the original ones.
 Source: 03-separation.tex:91–112,142–147,174–205; 04-calculus.tex:407–429,494–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -127,7 +92,5 @@ theorem retainedKept_bounds_with_reserved_rate (hm : 0 < m) (D : PacketData C) (
     _ ≤ base.joinReserve ^ df (derivativeWindow R O) * base.sourcePrecision :=
       mul_le_mul_of_nonneg_right (retained _ le_rfl) base.sourcePrecision_positive.le
     _ ≤ B'.sourcePrecision := precision.common_precision
-
-#print axioms retainedKept_bounds_with_reserved_rate
 
 end Hilbert16.CleanRoom.JointGrowth

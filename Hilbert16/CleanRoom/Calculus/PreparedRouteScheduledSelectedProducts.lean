@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.OpeningSelect
-import Hilbert16.CleanRoom.Transport
 /-! # Reusing the prepared products at selected anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -108,12 +92,6 @@ section
 
 variable (M : Move b c) (ht : StrictMono t)
 
-theorem selectedSamples_instruction : (M.selectedSamples ht).instruction = M.instruction := by
-  cases M <;> rfl
-
-theorem selectedSamples_input : (M.selectedSamples ht).input k = M.input k := by
-  cases M <;> rfl
-
 theorem selectedSamples_sample (x : ℕ → Space (n + k)) :
     (M.selectedSamples ht).sample k (x ∘ t) = M.sample k x ∘ t := by
   cases M <;> rfl
@@ -151,16 +129,7 @@ theorem selected_points : (step.selected ht points).regime.point = step.regime.p
   rw [(step.selected ht points).along.choose_spec, step.along.choose_spec, points]
   exact M.selectedSamples_sample ht (A.point ∘ step.clock)
 
-theorem selected_scalarMap (i : Fin (d + 1)) :
-    ((step.selected ht points).scalarMap i) = step.scalarMap i := by
-  cases M <;> rfl
-
 end ScheduledPreparedMove
 end Move
-
-#print axioms PacketFormula.ScheduledPreparedState.Reading.selected_points
-#print axioms ScheduledPreparedRegularStep.selected_points
-#print axioms Move.ScheduledPreparedMove.selected_points
-#print axioms Move.ScheduledPreparedMove.selected_scalarMap
 
 end Hilbert16.CleanRoom

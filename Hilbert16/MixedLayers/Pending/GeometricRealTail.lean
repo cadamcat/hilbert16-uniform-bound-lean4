@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.GeometricGevreyDefs
-import Hilbert16.OneRateLayers.Pending.TripleRemainder
 noncomputable section
 
 namespace Hilbert16.MixedLayers

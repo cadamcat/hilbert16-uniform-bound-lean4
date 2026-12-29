@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredColumnClock
-import Hilbert16.CleanRoom.Calculus.AngularRectangleClockMeasured
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberColumnTransfer
-import Hilbert16.CleanRoom.Calculus.NumberStoppedRectangle
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalSlopeSuppressionClock
 import Hilbert16.CleanRoom.Calculus.TerminalStoppedRectangleClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.Separation.AdmissibleRectangles
-import Hilbert16.Separation.BackwardStops
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.ForwardStops
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.RectangleFrontier
-import Hilbert16.Separation.StripWeight
 /-! # The stopped rectangle with measured sources
 
 The stopped rectangle uses the measured column transfer and the
@@ -35,7 +8,6 @@ measured floor and the same two central quantities. Its clock and
 slope conditions are preserved. Source: 03-separation.tex:959–1053,1363–1389.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -260,8 +232,5 @@ theorem exists_dependent_admissible_measured_rectangle_suppression_clockWithin
     · exact Or.inr hexit.ge
   exact hsuppression i sign hp z left right hz hdep ⟨hleft.2, hright⟩
     (hanchor.trans hleft.1) hguards hleftReference.le hrightBound
-
-#print axioms exists_dependent_stopped_measured_rectangle_suppression_clockWithin
-#print axioms exists_dependent_admissible_measured_rectangle_suppression_clockWithin
 
 end Hilbert16.CleanRoom

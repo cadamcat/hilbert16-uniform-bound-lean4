@@ -35,6 +35,4 @@ theorem PreparedFamily.absolute_pure_comparison {a N : ℕ}
       field_simp
     _ ≤ K * |f i v| := mul_le_mul_of_nonneg_left hm hKpos.le
 
-#print axioms PreparedFamily.absolute_pure_comparison
-
 end Hilbert16.ScalarSubdivision

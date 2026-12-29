@@ -1,59 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.PassageSectorWide
-import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.AdditiveA.Pending.StarPrimitive
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanMul
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.Basic
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.CauchyEval
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.InitialAtoms
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.PureLeftState
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyTransfer
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.TransferDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Transfer-word decomposition and anchor-normalized fundamental matrices
 
@@ -1029,13 +975,6 @@ private lemma superdiagODEIter_analytic {L : ℕ} {U : Set ℂ} (hU : IsOpen U) 
         · exact analyticAt_const.mul (ih m k z hz)
       exact analyticOnNhd_const.add (starPrimitiveAt_analytic hU hs hstar p₀ hsum)
 
-theorem superdiagODESolve_analytic {L : ℕ} {U : Set ℂ} (hU : IsOpen U) {s : ℂ} (hs : s ∈ U)
-    (hstar : ∀ w ∈ U, ∀ τ ∈ Icc (0 : ℝ) 1, s + (τ : ℂ) * (w - s) ∈ U)
-    (p₀ : ℂ) {a : Fin L → ℂ → ℂ} (ha : ∀ e, AnalyticOnNhd ℂ (a e) U)
-    (C₀ : Matrix (Fin (L + 1)) (Fin (L + 1)) ℂ) (i k : Fin (L + 1)) :
-    AnalyticOnNhd ℂ (fun p => superdiagODESolve U s p₀ a C₀ p i k) U :=
-  superdiagODEIter_analytic hU hs hstar p₀ ha C₀ L i k
-
 private lemma superdiagODEIter_stabilize {L : ℕ} {U : Set ℂ} (hU : IsOpen U) {s : ℂ} (hs : s ∈ U)
     (hstar : ∀ w ∈ U, ∀ τ ∈ Icc (0 : ℝ) 1, s + (τ : ℂ) * (w - s) ∈ U)
     {p₀ : ℂ} (hp₀ : p₀ ∈ U) {a : Fin L → ℂ → ℂ} (ha : ∀ e, AnalyticOnNhd ℂ (a e) U)
@@ -1609,11 +1548,6 @@ def letterIndex {S : AdditiveBSpec} {n : ℕ} (e : DriftLetter S n) : AdditiveFa
 def letterEntry {S : AdditiveBSpec} {n : ℕ} (e : DriftLetter S n) : AdditiveBSlowEntry S :=
   ⟨false, letterIndex e, (letterL e).val⟩
 
-theorem letterEntry_eq_leftRequest {S : AdditiveBSpec} {n : ℕ} (e : DriftLetter S n) :
-    letterEntry e =
-      ⟨false, (AdditiveBTailRequest.left (letterLeft e)).index (letterRight e), (letterL e).val⟩ :=
-  rfl
-
 /-- Rational left fast power `∑ i, S.leftPower i * m i` of a drift letter. -/
 def letterLeftPower (S : AdditiveBSpec) {n : ℕ} (e : DriftLetter S n) : ℚ :=
   ∑ i, S.leftPower i * (letterLeft e i : ℚ)
@@ -1625,11 +1559,6 @@ def letterRightPower (S : AdditiveBSpec) {n : ℕ} (e : DriftLetter S n) : ℚ :
 /-- Total rational fast power `κ_e` of a drift letter. -/
 def letterFastPower (S : AdditiveBSpec) {n : ℕ} (e : DriftLetter S n) : ℚ :=
   letterLeftPower S e + letterRightPower S e
-
-theorem letterFastPower_eq_additiveFastPower {S : AdditiveBSpec} {n : ℕ} (e : DriftLetter S n) :
-    letterFastPower S e = additiveFastPower S (letterIndex e) := by
-  unfold letterFastPower letterLeftPower letterRightPower additiveFastPower letterIndex
-  simp [Fin.append_left, Fin.append_right]
 
 /-- Rational logarithmic-time degree `κ_e + 1` of a drift letter. -/
 def letterDegree (S : AdditiveBSpec) {n : ℕ} (e : DriftLetter S n) : ℚ :=
@@ -1707,14 +1636,6 @@ theorem exp_wordDegree_mul_log_eq_chargePower (S : AdditiveBSpec) {n L : ℕ}
       chargePower (additiveBDenominator S) (wordDegreeNum S w i k) z := by
   unfold chargePower
   rw [Complex.cpow_def_of_ne_zero hz, wordDegreeNum_div_eq S w i k, mul_comm]
-
-theorem exp_neg_wordDegree_mul_log_eq_chargePower (S : AdditiveBSpec) {n L : ℕ}
-    (w : Fin L → DriftLetter S n) (i k : ℕ) {z : ℂ} (hz : z ≠ 0) :
-    Complex.exp (-((slowWordDegree (wordDegrees w) i k : ℚ) : ℂ) * Complex.log z) =
-      chargePower (additiveBDenominator S) (-wordDegreeNum S w i k) z := by
-  unfold chargePower
-  rw [Complex.cpow_def_of_ne_zero hz, Int.cast_neg, neg_div, wordDegreeNum_div_eq S w i k,
-    mul_comm]
 
 theorem sum_driftLetter {S : AdditiveBSpec} {n : ℕ} {M : Type*} [AddCommMonoid M]
     (F : Fin n → Fin (n + 1) → (Fin S.left.count → ℕ) → (Fin S.right.count → ℕ) → M) :

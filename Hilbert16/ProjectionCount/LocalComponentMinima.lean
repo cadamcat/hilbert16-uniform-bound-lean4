@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Order.LocalExtr
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.RegularLevelChart
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Local minima on regular equation components
 
@@ -100,8 +97,3 @@ theorem regular_zero_component_minimum_isLocalMinOn
   exact hlocal
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.component_mem_nhdsWithin_of_local_graph
-#print axioms Hilbert16.ProjectionCount.regular_zero_component_mem_nhdsWithin
-#print axioms Hilbert16.ProjectionCount.isLocalMinOn_of_component_minimum
-#print axioms Hilbert16.ProjectionCount.regular_zero_component_minimum_isLocalMinOn

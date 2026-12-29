@@ -1,10 +1,7 @@
 import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Definable translated numerators with the exact center correction -/
 
@@ -77,8 +74,5 @@ theorem ClockBandCenter.translatedNumerator_definable {a : ℕ} (C : ClockBandCe
     (by
       simpa using globallySubanalytic_polynomialGraphOn C.base_definable
         (MvPolynomial.X (Fin.last a))) C.derivative_definable σ
-
-#print axioms translatedNumerator_fibers_definable
-#print axioms ClockBandCenter.translatedNumerator_definable
 
 end Hilbert16.ScalarSubdivision

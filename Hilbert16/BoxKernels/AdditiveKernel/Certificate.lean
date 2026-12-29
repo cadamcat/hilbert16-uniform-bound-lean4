@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
-import Hilbert16.BoxKernels.AdditiveKernel.Field
 import Hilbert16.BoxKernels.AdditiveKernel.Kernel
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.OuterEndSpec
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.RoomState
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.WorkingRoom
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
+import Hilbert16.BoxKernels.AdditiveKernel.Pending.WorkingRoom
 /-!
 # The damped additive kernel of a room and its certificate
 
@@ -173,8 +163,6 @@ def kernel : ScalarKernel (addDim S.slow.count S.ordinaryDimension) where
   transfer := fun x => M.solution x 1
   transfer_identity := fun _ _ => rfl
   transfer_analytic := M.transfer_analytic
-
-theorem kernel_domain : M.kernel.domain = M.domain := rfl
 
 theorem kernel_transfer (x : APoint S) : M.kernel.transfer x = M.solution x 1 := rfl
 

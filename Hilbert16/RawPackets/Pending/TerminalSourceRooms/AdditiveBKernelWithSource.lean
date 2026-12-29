@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.Additive.BKernel.Pending.Kernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBRoomSource
+import Hilbert16.PowerAnnuli.Additive.BKernel.Pending.Kernel
 /-!
 # Residual additive kernels with retained source bounds
 
@@ -15,8 +11,6 @@ Every numerical and flow clause is retained together with the strict source
 bounds for that same kernel and certificate.
 Source: 06-additive.tex:62–103,129–170; 10-terminal.tex:973–1029.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 

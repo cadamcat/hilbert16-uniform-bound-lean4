@@ -1,16 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.TransformOrderBound
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # Smallness of the reduced transform on the layer trajectory
 -/

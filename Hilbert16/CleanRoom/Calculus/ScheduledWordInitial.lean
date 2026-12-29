@@ -1,28 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RetainedDependentListItems
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
 import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.ScheduledExtensionInitial
 /-! # The finite initial request of a retained word
 
 The ordinary names of each derivative output are the original ones.
@@ -31,7 +13,6 @@ in its own box before selecting the common numerical angles.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -83,9 +64,5 @@ theorem ScheduledWordData.initial_word_withNames (M : ScheduledWordData V C) (se
     (scheduledWordData hm D M (slot :: w)).answers.InitialWithNames :=
   (scheduledWordData hm D M w).initial_appendRetained (retainedWordPacket hm C D w).2 hm slot
     (M.initial_word selected D hm w)
-
-#print axioms ScheduledWordData.initial_appendRetained
-#print axioms ScheduledWordData.initial_word
-#print axioms ScheduledWordData.initial_word_withNames
 
 end Hilbert16.CleanRoom.JointGrowth

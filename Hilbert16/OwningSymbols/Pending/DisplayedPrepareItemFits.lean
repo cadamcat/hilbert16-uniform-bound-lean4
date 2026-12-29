@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
 import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.BackgroundTransitionUsesBudget
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.RoomCut
-import Hilbert16.Retest.FormalArray
 /-!
 # The displayed source request fits item by item
 
@@ -1075,7 +1052,5 @@ theorem displayedPrepare_itemFits (C : PacketCore Tag F n b) (γ : Space m)
         ((displayedPreparedEvaluationMap F C γ scaleCoeff scaleRep).prepare (tailRequested p 0 R))
         ((displayedPreparedEvaluationMap F C γ scaleCoeff scaleRep).prepare (tailRequested p 0 R')) := by
   exact ⟨dpfLists C γ scaleCoeff scaleRep, fun R R' hRR' => dpf_fits C γ scaleCoeff scaleRep p R R' hRR'⟩
-
-#print axioms displayedPrepare_itemFits
 
 end Hilbert16.OwningSymbols

@@ -1,64 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.IndexedCutDatumInputs
-import Hilbert16.CleanRoom.Calculus.IndexedCutGeometry
 import Hilbert16.CleanRoom.Calculus.IndexedPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
 import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledGraphSlots
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedList
-import Hilbert16.CleanRoom.Calculus.SolvedListOfMembers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberReads
-import Hilbert16.CleanRoom.Calculus.SolvedMembersOfGraph
-import Hilbert16.CleanRoom.Calculus.SolvedRestricted
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The chart induction on the head of a solved list
 
 The new head carries the earlier marked paths for the solved
@@ -67,7 +15,6 @@ list. The geometric readings come from the selected sheet graph,
 also at an untrimmed member of the raw evaluation.
 Source: `04-calculus.tex:197–241,663–694,905–953,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -148,8 +95,6 @@ theorem sourcedChart_solved
   exact scheduledChart_of_paid close operands law (fun _ => Subset.rfl) ⟨0, rfl⟩
     base.frame rfl base.receipts base.retained base.rate base.classes base.inputs shape
     answers (short.sameFrame first) measured base.sources base.joinless
-
-#print axioms sourcedChart_solved
 
 end Square
 

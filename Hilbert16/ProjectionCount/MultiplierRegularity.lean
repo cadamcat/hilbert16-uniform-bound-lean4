@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.ExpressionAnalytic
 import Hilbert16.ProjectionCount.MultiplierExpressions
 import Hilbert16.ProjectionCount.MultiplierTilts
-import Hilbert16.ProjectionCount.RetainedProjection
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Regular retained multiplier systems
 
@@ -187,24 +184,4 @@ theorem ae_regular_retained_multiplier_systems {b r n : ℕ}
   exact (multiplierEquationMap_derivative_bijective_iff S directions ell q v hz.1.1).mpr
     (hq v hz.1 hz.2)
 
-/-- One tilt gives regular retained multiplier equations for almost every
-retained parameter. -/
-theorem exists_regular_retained_multiplier_system {b r n : ℕ}
-    (S : OpenSystem (b + r) n n) (hreg : S.RowRegular) :
-    ∃ ell : Space (r + n), ∀ᵐ q : Space b ∂volume,
-      ∀ y : Space ((r + n) + n),
-        retainedMultiplierCoordinates b r n n (q, y) ∈
-          (multiplierGenerated S (multiplierDirections b r n) ell).zeros →
-        Function.Bijective (fderiv ℝ (fun v =>
-          multiplierEquationMap S (multiplierDirections b r n) ell
-            (retainedMultiplierCoordinates b r n n (q, v))) y) :=
-  (ae_regular_retained_multiplier_systems S hreg (multiplierDirections b r n)).exists
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.derivative_append_shift_bijective_iff
-#print axioms Hilbert16.ProjectionCount.multiplierEquationMap_analytic
-#print axioms Hilbert16.ProjectionCount.multiplierEquationMap_zero_iff
-#print axioms Hilbert16.ProjectionCount.multiplierEquationMap_derivative_bijective_iff
-#print axioms Hilbert16.ProjectionCount.ae_regular_retained_multiplier_systems
-#print axioms Hilbert16.ProjectionCount.exists_regular_retained_multiplier_system

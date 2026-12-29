@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.RestrictedSubdivision
 /-! # Terminal forms on open physical subregions -/
 
@@ -57,8 +53,5 @@ theorem ScalarPieceSubdivision.exists_restrict_terminal
   obtain ⟨l, hl⟩ := hE k
   rw [hl]
   exact ⟨TerminalBoxForm.restrictTo (hD l).some (fun _ hx => hx.2) rfl rfl⟩
-
-#print axioms TerminalBoxForm.restrictTo
-#print axioms ScalarPieceSubdivision.exists_restrict_terminal
 
 end Hilbert16.ScalarSubdivision

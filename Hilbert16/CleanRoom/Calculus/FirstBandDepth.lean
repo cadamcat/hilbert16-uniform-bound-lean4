@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The depth of the first band below the real ray
 
 Along a free path, the ordinary inputs and the times at which the free inputs of the path, together with the ordinary
@@ -25,7 +8,6 @@ time and the real input, it is continuous, and it is positive wherever the real 
 ordinary input and time within the depth gives free inputs in the domains.
 Source: `03-separation.tex:276–277`; `04-calculus.tex:675–687,905–922`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -197,13 +179,5 @@ theorem firstBandDepth_realSource_continuous {Q : PacketRequest m n k b} (T : Pa
     exact continuous_const
 
 end SheetGraph
-
-#print axioms SheetGraph.firstBandDepth_realSource_continuous
-#print axioms SheetGraph.firstBandRoom_of_depth
-#print axioms SheetGraph.firstBandInputs_of_room
-#print axioms SheetGraph.firstBandInputs_open
-#print axioms SheetGraph.firstBandDepth_continuous
-#print axioms SheetGraph.firstBandDepth_pos
-#print axioms SheetGraph.firstBandDepth_tube
 
 end Hilbert16.CleanRoom

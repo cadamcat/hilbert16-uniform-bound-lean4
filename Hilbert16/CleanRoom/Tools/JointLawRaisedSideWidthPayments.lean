@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
 /-! # Widths of the coupled inward angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -102,8 +99,5 @@ theorem inwardSide_widths {P : FreePath F} (G : AngularGeometry P) (sign : Bool)
       _ = (2 * G.constant * speed) * log ^ G.bufferPower := by ring
       _ ≤ _ := denom
       _ = _ := (one_mul _).symm
-
-#print axioms inwardSide_width_threshold
-#print axioms inwardSide_widths
 
 end Hilbert16.CleanRoom.JointGrowth

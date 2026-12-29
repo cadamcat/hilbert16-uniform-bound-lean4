@@ -1,31 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.FarAnnulusSubdivision
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedNumerators
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
-import Hilbert16.ScalarSubdivision.ZeroNumerator
 /-! # Far initial forms including every zero numerator cell -/
 
 noncomputable section
@@ -70,7 +43,5 @@ theorem PreparedPoleBand.far_zero_or_annulus_subdivision
     exact E.scalar_zero_of_numerator_zero P hscalar c hz x hx.1
   · obtain ⟨D, hD⟩ := hD c b hactive
     exact ⟨D, fun k => Or.inr (hD k)⟩
-
-#print axioms PreparedPoleBand.far_zero_or_annulus_subdivision
 
 end Hilbert16.ScalarSubdivision

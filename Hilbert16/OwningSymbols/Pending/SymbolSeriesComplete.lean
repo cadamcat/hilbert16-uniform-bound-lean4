@@ -1,37 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledSeriesTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeSeriesInputSources
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.RateIncrementSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesAdd
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesConstant
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesEuler
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesExponential
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesProduct
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesScale
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-!
 # Completeness in representatives of the symbol series
 
@@ -95,18 +65,6 @@ private theorem coefAdd_rep {C : PacketCore Tag F n b} {D : PacketData C} {p : F
       RepresentativeAt (liftedAdd (u.fn sign) (v.fn sign)) t x).cast
     (congrFun (coefAdd_fn u v) sign).symm⟩
 
-private theorem coefSum_rep {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} (xs : List (CoefTail C D p π))
-    (h : ∀ y ∈ xs, ∀ (sign : Bool) (t : Tag) (x : ComplexSpace (n + k)),
-      Nonempty (RepresentativeAt (y.fn sign) t x))
-    (sign : Bool) (t : Tag) (x : ComplexSpace (n + k)) :
-    Nonempty (RepresentativeAt ((CoefTail.sum xs).fn sign) t x) := by
-  induction xs with
-  | nil => exact coefZero_rep sign t x
-  | cons y ys ih =>
-    exact coefAdd_rep y (CoefTail.sum ys) (h y (List.mem_cons_self ..) sign t x)
-      (ih fun z hz => h z (List.mem_cons_of_mem _ hz))
-
 private theorem sum_attach_map_nil {α : Type} {C : PacketCore Tag F n b} {D : PacketData C}
     {p : Fin m} {π : Space p.val} {l : List α} (hl : l = [])
     (f : {x : α // x ∈ l} → CoefTail C D p π) :
@@ -169,13 +127,6 @@ private theorem posPart_repComplete {C : PacketCore Tag F n b} {D : PacketData C
     simp only [TailSeries.posPart, h0, ↓reduceIte]
     exact hx a hxa sign t z
 
-private theorem euler_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} (x : TailSeries C D i hi) : x.euler.RepComplete := by
-  intro a ha sign t z
-  unfold TailSeries.euler at ha
-  simp only [TailSeries.euler, ha, ↓reduceDIte]
-  exact coefZero_rep sign t z
-
 /-- Outside the product support there are no pairs, so the coefficient is the empty sum. -/
 private theorem mul_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
     {hi : i.val + 1 < m} (x y : TailSeries C D i hi) (pay : x.ProductControl y) :
@@ -194,40 +145,6 @@ private theorem mul_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i
     unfold TailSeries.mul
     exact sum_attach_map_nil hl _
   exact rep_cast_coef hcoef (coefZero_rep sign t z)
-
-private theorem pow_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} (x : TailSeries C D i hi) (n : ℕ) (pay : x.PowerControl n) :
-    (x.pow n pay).RepComplete := by
-  cases n with
-  | zero =>
-    simp only [TailSeries.pow, TailSeries.powerConstruction]
-    exact constant_repComplete 1
-  | succ _ =>
-    rw [TailSeries.pow_succ]
-    exact mul_repComplete _ _ _
-
-private theorem locSum_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} {s : ℕ → TailSeries C D i hi} {δ : ℝ} {hδ : 0 < δ}
-    {hs : ∀ n, ∀ a ∈ (s n).support, n * δ ≤ a} (hc : ∀ n, (s n).RepComplete) :
-    (TailSeries.locSum s δ hδ hs).RepComplete := by
-  intro a ha sign t x
-  have hmem : ∀ y ∈ (List.range (⌊a / δ⌋₊ + 1)).map fun n => (s n).coef a,
-      ∀ sign t x, Nonempty (RepresentativeAt (y.fn sign) t x) := by
-    intro y hy sign t x
-    obtain ⟨n, _, rfl⟩ := List.mem_map.mp hy
-    exact hc n a (fun h => ha (Set.mem_iUnion.mpr ⟨n, h⟩)) sign t x
-  simpa only [TailSeries.locSum] using coefSum_rep _ hmem sign t x
-
-private theorem geom_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} {x : TailSeries C D i hi} (hx : x.Positive)
-    (pay : ∀ n, x.PowerControl n) : (x.geom hx pay).RepComplete := by
-  simpa only [TailSeries.geom] using locSum_repComplete (fun n => pow_repComplete x n (pay n))
-
-private theorem exp_repComplete {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} {x : TailSeries C D i hi} (hx : x.Positive)
-    (pay : ∀ n, x.PowerControl n) : (x.exp hx pay).RepComplete := by
-  simpa only [TailSeries.exp] using
-    locSum_repComplete (fun n => scale_repComplete ((n.factorial : ℂ)⁻¹) (x.pow n (pay n)))
 
 private theorem backgroundSeries_repComplete {C : PacketCore Tag F n b} {D : PacketData C}
     {i : Fin m} {hi : i.val + 1 < m} (l : Fin m) :

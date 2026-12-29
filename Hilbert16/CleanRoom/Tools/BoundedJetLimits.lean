@@ -1,13 +1,8 @@
 import Mathlib.Algebra.Polynomial.Derivative
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.CenterLine
-import Hilbert16.CleanRoom.Multiplicity
-import Hilbert16.EliminationCharts.SegmentTaylor
 import Hilbert16.EliminationCharts.TaylorDerivatives
 /-! # The finite jet of the bounded transverse Taylor polynomial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -104,8 +99,5 @@ theorem line_jet_limit {m q : ℕ} (hm : 1 < m) (hq : q < m)
   have lim := line_limit F j (show 1 < m-q by omega) x h s room op
     (fun a ha => analyticAt_ambientJet (analytic a ha) _) segment hbound hgap small hinput nonzero htop hlow
   exact (lim.const_mul ((g⁻¹)^q)).congr fun a => by rw [mul_div_assoc]
-
-#print axioms polynomial_derivative_shift
-#print axioms line_jet_limit
 
 end Hilbert16.CleanRoom.VisibleCenter

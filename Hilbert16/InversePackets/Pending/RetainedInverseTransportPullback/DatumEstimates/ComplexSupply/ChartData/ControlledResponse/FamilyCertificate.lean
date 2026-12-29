@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.ChartCut
 /-! # Retained data of a smaller response family -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 open Set Hilbert16.Blueprint
@@ -59,11 +52,6 @@ structure NarrowedResponse (rs : FlagPacketResponse B seed) where
   threshold : family.threshold = rs.family.threshold
 
 variable {rs : FlagPacketResponse B seed}
-
-theorem sameInputs_input {T U : PacketTest F n b R} (h : T.SameInputs U) : T.input = U.input := by
-  funext z
-  unfold PacketTest.input
-  rw [h.1, h.2.2.2.2.2]
 
 theorem NarrowedResponse.input_eq (W : NarrowedResponse rs) (i : ι) :
     (W.family.test i).input = (rs.family.test i).input := by

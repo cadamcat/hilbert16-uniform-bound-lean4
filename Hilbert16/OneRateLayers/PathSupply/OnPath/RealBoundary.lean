@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBlockEnd
 import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBoundaryChain
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
 /-!
 # Real control at free nodes followed by a dependent node
 

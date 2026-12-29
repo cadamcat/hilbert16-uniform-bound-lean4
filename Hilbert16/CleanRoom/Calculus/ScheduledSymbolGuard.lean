@@ -1,20 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ScheduledEntryGuard
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
 import Hilbert16.CleanRoom.Calculus.ScheduledGuardTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolParent
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolReserve
-import Hilbert16.CleanRoom.OwningArrays
 /-! # The single-join symbol payment from the preparation law
 
 The parent request names the join directly before the depth of the
@@ -23,7 +9,6 @@ transitions in the new request.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -71,7 +56,5 @@ theorem SymbolPreparationKeeps.entry (producer : SymbolPreparationKeeps symbols)
     rw [(s.demand_loose U left).retainedJoins, single]
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, eq⟩
   exact eq ▸ prefixPaid.atEntry paid j mem
-
-#print axioms SymbolPreparationKeeps.entry
 
 end Hilbert16.CleanRoom.Series

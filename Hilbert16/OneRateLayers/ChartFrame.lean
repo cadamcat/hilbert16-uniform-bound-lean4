@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.AtlasRegime
 import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict
-import Hilbert16.OneRateLayers.Pending.ConstantCoeffExponent
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.OneRateLayers.Pending.FlagLogAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagLogDomainOpen
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
 /-!
 # Chart dispersals in chart frames
 
@@ -54,14 +29,6 @@ theorem flagChartRegular (E : FlagChartExtension C) : FlagChartRegular E where
   background_analytic := fun l => analyticOnNhd_comp_complexOrdinaryPart (E.background_analytic l)
   background_germ := flagBackground_germ E
   constant_coefficient := constantHom_coeff_exponent
-
-/-- The chart logarithm is the frame logarithm. -/
-theorem flagLogarithm_eq_frame (E : FlagChartExtension C) (hE : FlagChartRegular E) (i : Fin m) :
-    flagLogarithm E i = flagFrameLogarithm E hE i := rfl
-
-/-- The chart background packet is the frame background packet. -/
-theorem flagBackgroundAtlas_eq_frame (E : FlagChartExtension C) (hE : FlagChartRegular E)
-    (l : Fin m) : flagBackgroundAtlas E l = flagFrameBackgroundAtlas E hE l := rfl
 
 namespace ChartDispersal
 

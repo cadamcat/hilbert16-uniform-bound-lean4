@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
 import Hilbert16.CleanRoom.Calculus.ScheduledFrameProfile
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
 import Hilbert16.CleanRoom.Calculus.WindowLowerOrderCut
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The common model of the gap readings
 
 Give each working window the same items, ordinary box and upper jet
@@ -30,7 +10,6 @@ marked determination nor the physical lead changes.
 Source: `03-separation.tex:91–147,191–205`,
 `04-calculus.tex:34–77,223–231,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,7 +81,5 @@ theorem AngularPreparedWindowReadsLed.atProfile {B : ℕ}
   refine ⟨far, common, fun i sign j z clear start ready => ?_⟩
   exact bound i sign j z ⟨clear.past, clear.upward,
     ⟨(P.test i).mem_weaken_domain fit' clear.usable.1 clear.past, clear.usable.2⟩, clear.above⟩ start ready
-
-#print axioms AngularPreparedWindowReadsLed.atProfile
 
 end Hilbert16.CleanRoom

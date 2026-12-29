@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.AdmittedGraphSamples
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 
 /-!
 # `OldImplicitTailLibrary.childIndex`

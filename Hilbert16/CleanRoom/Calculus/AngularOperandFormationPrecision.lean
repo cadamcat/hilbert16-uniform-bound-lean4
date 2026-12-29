@@ -1,55 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularOperandPrecisionTransport
-import Hilbert16.CleanRoom.Calculus.AngularPreciseMember
-import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
 import Hilbert16.CleanRoom.Calculus.ListedLawRules
-import Hilbert16.CleanRoom.Calculus.PreciseListExtension
-import Hilbert16.CleanRoom.Calculus.SelectedAnswerPrecision
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateBoundsTransport
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputConstants
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputOrigins
-import Hilbert16.FrameMaps.Pending.DisplayedFactorTransport
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Overlay
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateGrowth
+import Hilbert16.CleanRoom.Calculus.DerivativeListRule
+import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
+import Hilbert16.CleanRoom.Calculus.OperandRulePrecision
 /-! # Precise coordinate and monomial formation
 
 An ordinary coordinate keeps its frame's source and join rates.
@@ -58,7 +13,6 @@ Source: 03-separation.tex:91–112,174–205;
 04-calculus.tex:223–241,249–285,315–354,407–452.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -129,50 +83,5 @@ theorem monomialOperandMap_with_precision (P : FrameAtom C) (γ : Space m) :
     out.read reads (fun _ h => h), fun i c => ⟨(reads.cutoffDomain i c).subset, fun word z _ => reads.cutoff i c word z⟩,
     fun S size' extension grown => reads.growth S _
       (displayedLabelGrowth_ofBase F P.core γ (scaleCoeffs P) (scaleReps P) paid ι A E size' S extension grown)⟩
-
-/-- Append a one-operand formation to the actual precise answers. -/
-def PreciseNativeMember.appendOperand (P : PreciseNativeMember V K) (x : Fin P.size) {Z : FrameAtom C}
-    (f : OperandMap (P.atoms x) Z) (factor : PacketRequest m n k b → PacketRequest m n k b → ℝ)
-    (positive : ∀ R O, 0 < factor R O)
-    (estimates : f.EstimatesWithPrecision (fun R O source join source' join' =>
-      factor R O * source ≤ source' ∧ join' = join)) :
-    PreciseNativeMember V Z.core := by
-  let rule := f.rule (V := V) P.growth (P.shapes x)
-  let place : Fin (P.size + 1) ≃ Option (Fin P.size) := finSuccEquivLast
-  refine {
-    size := P.size + 1
-    atoms := fun e => extendedList P.atoms Z (place e)
-    selected := Fin.last P.size
-    core := by simp only [place, finSuccEquivLast_last, extendedList]
-    growth := fun e => extendedGrowth P.growth (f.growth (P.growth x)) (place e)
-    shapes := ?_
-    answers := rule.extend P.answers place place.injective
-    precision := fun a angles h => f.precise_rule_extend P.answers (P.shapes x) factor positive estimates
-      P.precision place place.injective a angles h }
-  intro e R Q same
-  rcases place e with _ | o
-  · exact f.growth_sameShape (P.shapes x) R Q same
-  · exact P.shapes o R Q same
-
-/-- The coordinate of the frame is a precise selected member. -/
-def PreciseNativeMember.appendCoordinate {P : RealPacketField Tag F n b} {V : ServedChart P.core}
-    (S : PreciseNativeMember V K) (x : Fin S.size) (isFrame : (S.atoms x).core = P.core) (j : Fin n) :
-    PreciseNativeMember V (coordinateAtom P j).core := by
-  let transport (Z : FrameAtom P.core) (same : Z = FrameAtom.context P.core) :
-      { f : OperandMap Z (coordinateAtom P j) //
-        f.EstimatesWithPrecision (fun _ _ source join source' join' => 1 * source ≤ source' ∧ join' = join) } := by
-    subst Z
-    exact ⟨coordinateOperandMap P j, coordinateOperandMap_with_precision P j⟩
-  let formed := transport (S.atoms x) (atom_eq_context (S.atoms x) isFrame)
-  exact S.appendOperand x formed.1 (fun _ _ => 1) (fun _ _ => one_pos) formed.2
-
-/-- The monomial of a member is a precise selected member. -/
-def PreciseNativeMember.appendMonomial (P : PreciseNativeMember V K) (x : Fin P.size) (γ : Space m) :
-    PreciseNativeMember V (monomialAtom (P.atoms x) γ).core :=
-  P.appendOperand x (monomialOperandMap (P.atoms x) γ) (fun _ _ => 1 / 2)
-    (fun _ _ => by norm_num) (monomialOperandMap_with_precision (P.atoms x) γ)
-
-#print axioms PreciseNativeMember.appendCoordinate
-#print axioms PreciseNativeMember.appendMonomial
 
 end Hilbert16.CleanRoom.JointGrowth

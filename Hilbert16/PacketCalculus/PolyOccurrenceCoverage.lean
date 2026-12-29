@@ -1,29 +1,7 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
 import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PreparedBandOccurrence
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Polynomial representatives at the selected occurrences -/
 
 noncomputable section

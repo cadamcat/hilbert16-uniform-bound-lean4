@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.SourceRatios.PolyAffineGrowth
 import Hilbert16.PackageProofs.SourceRatios.PrecedingGapBounds
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
 /-!
 # Polylogarithmic target gaps at bounded slopes
 

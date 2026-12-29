@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceReserve
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
 /-! # The angular reference of a prepared sheet family
 
 The comparison reads explicit tuning on the earlier interval, where
@@ -18,7 +7,6 @@ the reference keeps the side powers and the reading fringes.
 Source: `02-flags.tex:288–336,502–508`;
 `03-separation.tex:91–147`; `04-calculus.tex:42–77,795–939`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -116,11 +104,5 @@ theorem SheetPreparedAdmission.smaller (admitted : SheetPreparedAdmission A larg
       Set.Subset.rfl, le_rfl, le_rfl, le_add_of_nonneg_right small0, Set.Subset.rfl, Set.Subset.rfl, fun _ h => h⟩
   exact ⟨small0, D.smallerReserve small0 enough, short,
     D.toPreparedReferenceData.smallerReserve_literal small0 enough fit short read⟩
-
-#print axioms SheetPreparedAdmission.smaller
-#print axioms SheetPreparedAdmission.of_weaken
-#print axioms PreparedBeforeData.toSheetReference
-#print axioms PreparedSheetReference.smallerReserve
-#print axioms PreparedSheetReference.ofLiteral
 
 end Hilbert16.CleanRoom

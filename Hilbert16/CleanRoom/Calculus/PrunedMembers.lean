@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
 import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.FramePolynomial.Atom
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductTree
 /-! # Members of a list with trees pruned at their zero prefixes
 
 The constant and the coordinates have the zero branch at every zero prefix, so their trees are pruned. A product is
@@ -24,7 +14,6 @@ terms), so a polynomial in pruned packets is pruned (`framePolyAtom_zeroPrefixPr
 pruned: below a zero prefix without the child zero its band expansion has no terms, so no later zero prefix has a child
 (`monomialAtom_zeroPrefixPruned`). Source: `04-calculus.tex:245–313,337–354,494–499,571–573`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -49,12 +38,6 @@ theorem rawProductTree_zero_reachable (T U : PacketTree m n b) (sign : Bool) (j 
     exact congrFun hsum ⟨l.val, lt_trans l.isLt i.isLt⟩
   refine Set.mem_iUnion₂.mpr ⟨q, hq, p.1 i, hp1 i, p.2 i, hp2 i, ?_⟩
   exact congrFun hsum i
-
-/-- A product tree is pruned at its zero prefixes. -/
-theorem rawProductTree_zeroPrefixPruned (T U : PacketTree m n b) (sign : Bool) (j : Fin m) (a : ℝ)
-    (ha : a ∈ (rawProductTree T U).children sign j 0) :
-    reachableRawPrefix (rawProductTree T U) sign j.isLt.le (0 : Space j.val) :=
-  rawProductTree_zero_reachable T U sign j ha
 
 /-- A polynomial in packets pruned at their zero prefixes is pruned at its zero prefixes. -/
 theorem framePolyAtom_zeroPrefixPruned (X : PacketTuple C s) (inputs : ∀ i, ZeroPrefixPruned (X.core i))
@@ -109,10 +92,5 @@ theorem monomialAtom_zeroPrefixPruned (X : FrameAtom C) (γ : Space m) :
   change BandExpansion.childTerms F _ _ _ a (prefixTerms X.core γ sign j 0) = []
   rw [below]
   rfl
-
-#print axioms rawProductTree_zeroPrefixPruned
-#print axioms framePolyAtom_zeroPrefixPruned
-#print axioms labelTerms_zero_nil
-#print axioms monomialAtom_zeroPrefixPruned
 
 end Hilbert16.CleanRoom.JointGrowth

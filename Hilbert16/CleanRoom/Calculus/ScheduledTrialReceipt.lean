@@ -1,38 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
 import Hilbert16.CleanRoom.Calculus.NativePreparedSolvedAnswerAssembly
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedCentralWorkingBuilder
-import Hilbert16.CleanRoom.Calculus.PreparedFittedSolvedAnswer
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledNativeFittedInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
 import Hilbert16.CleanRoom.Calculus.ScheduledRequestTransfer
 import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialPrices
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # The recorded room and band prices of the selected solve
 
 The ordinary closure lies in the common region. Each retained angle
@@ -41,7 +11,6 @@ room keeps the first property. At a retained join the later
 transitions have exactly the same membership, so their price is unchanged.
 Source: `03-separation.tex:132–147,191–205`, `04-calculus.tex:34–77,417–429,494–537,943–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -127,10 +96,5 @@ theorem CommonTrialBuilder.initial [NeZero v]
         exact TrialPrices.pays (A := A) active a closed equal capped e (mem_univ _))
   obtain ⟨main, selected⟩ := PreparedListAnswerData.initial_guarded paid cls read
   exact ⟨main, controls.sourcePrecision, controls.sourcePrecision_positive, selected⟩
-
-#print axioms pricedAnswers_short
-#print axioms TrialPrices.pays
-#print axioms TrialPrices.inheritAt
-#print axioms CommonTrialBuilder.initial
 
 end Hilbert16.CleanRoom.Series

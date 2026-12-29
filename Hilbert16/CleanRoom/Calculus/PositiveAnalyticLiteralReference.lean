@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The literal earlier reference for an analytic reading -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -81,22 +69,6 @@ theorem explicit (i : ι) :
   rw [← P.workingAnchor i, sub_sub]
   exact P.rules i
 
-/-- An admitted region of the shortened test is an admitted region of
-the earlier reference at the same numerical threshold. -/
-theorem admittedRegion (i : ι) (sign : Bool) (j : Fin m) (region : PacketRegion) (far : RateThreshold m) :
-    (A.test i).admittedRegion far sign j region ⊆ (P.reference.test i).admittedRegion far sign j region := by
-  intro z hz
-  have inside : z ∈ ((P.reference.test i).weaken P.fit).ownerRegion sign j region := by
-    rw [← P.literal i]
-    exact hz.1
-  have cutLe : (P.reference.test i).workingAnchor - (R.backstep + reserve) ≤
-      (A.test i).workingAnchor - R.backstep := by
-    rw [P.workingAnchor]
-    exact sub_le_sub_left (le_add_of_nonneg_right reserve0) _
-  refine ⟨(P.reference.test i).ownerRegion_weaken_subset P.fit sign j region inside, cutLe.trans hz.2.1, ?_⟩
-  rw [P.path]
-  exact hz.2.2
-
 /-- Changing only the finite demands preserves the literal restriction. -/
 def withItems (S : PacketRequest m n k b) : AnalyticLiteralReference (A.withItems S) reserve reserve0 where
   reference := P.reference.withItems S
@@ -121,9 +93,5 @@ def ofRestriction (reference : ControlledPacketTests F b (R.withBackstep (R.back
   ⟨reference, angular, fit, fun _ => rfl, rules⟩
 
 end AnalyticLiteralReference
-
-#print axioms AnalyticLiteralReference.ofRestriction
-#print axioms AnalyticLiteralReference.admittedRegion
-#print axioms AnalyticLiteralReference.withItems
 
 end Hilbert16.CleanRoom.PositiveAnalytic

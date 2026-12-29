@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ForestCosts
-import Hilbert16.MixedLayers.ForestOps
-import Hilbert16.MixedLayers.Forests
 /-!
 # Weight of a forest after inserting a latest event
 -/

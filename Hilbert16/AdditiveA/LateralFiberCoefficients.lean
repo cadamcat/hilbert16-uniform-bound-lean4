@@ -1,25 +1,5 @@
 import Mathlib.Analysis.Complex.TaylorSeries
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalLateral
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.FormalTransformResidual
 import Hilbert16.AdditiveA.LateralFiberRemainder
-import Hilbert16.AdditiveA.Pending.CoefficientCauchy
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.AdditiveA.Pending.LateralFormalRoom
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.LateralFormalArguments
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Optimal truncation errors of the actual fiber Taylor coefficients
 

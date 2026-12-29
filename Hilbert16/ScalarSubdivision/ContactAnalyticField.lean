@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.ProfileNormalization
 import Hilbert16.ScalarSubdivision.RealProfileNormalization
+import Hilbert16.ScalarSubdivision.ContactArgumentMap
 /-! # Bounded normalized analytic fields after a contact-clock change -/
 
 noncomputable section
@@ -54,19 +47,6 @@ theorem contactLeadingFunction_zero (E : BoundedAnalyticField (n + m))
       E.value (Fin.append B (0 : ComplexSpace m)) := by
   simp only [contactLeadingFunction, contactArgument, Fin.append_right, Pi.zero_apply,
     contactComplexPower_zero, contactArgumentMap_zero, one_mul]
-
-theorem contactLeadingFunction_realPart (E : BoundedAnalyticField (n + m))
-    (power : ℝ) (r : Fin n → ℝ) (a : Fin m → ℝ) (x : Space (n + (1 + m)))
-    (hx : 0 ≤ 1 + contactArgument n m x) :
-    (contactLeadingFunction E power r a (complexify x)).re =
-      Real.rpow (1 + contactArgument n m x) (power - 1) *
-        E.realValue (contactRealArgumentMap r a x) := by
-  have hp : contactComplexPower (power - 1) (contactArgument n m (complexify x)) =
-      (Real.rpow (1 + contactArgument n m x) (power - 1) : ℂ) :=
-    contactComplexPower_real _ _ hx
-  rw [contactLeadingFunction, hp, contactArgumentMap_complexify r a x hx]
-  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-  rfl
 
 /-- Contact composition preserves the exact analytic field on a common
 neighborhood of any compact admissible baseline family. The leading
@@ -139,11 +119,5 @@ theorem exists_normalizedContactField (E : BoundedAnalyticField (n + m))
     simpa only [complexify_append, complexify_zero] using hn y hy
   obtain ⟨G, hG, hGD, _⟩ := exists_normalizedField_on_zeroSlice F hS hFD hFn
   exact ⟨F, G, hF, hG, fun y hy => ⟨hFD y hy, hFn y hy, hGD y hy⟩⟩
-
-#print axioms contactLeadingFunction_analytic
-#print axioms contactLeadingFunction_zero
-#print axioms contactLeadingFunction_realPart
-#print axioms exists_contactLeadingField
-#print axioms exists_normalizedContactField
 
 end Hilbert16.ScalarSubdivision

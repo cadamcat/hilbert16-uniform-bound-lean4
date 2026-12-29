@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformRecut
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutLaw
+import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 /-! # Measured lists in the chart induction -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
 
@@ -127,21 +106,5 @@ theorem ScheduledMeasuredRecord.of_law (room : ∀ e, C.realDomain ⊆ (members 
     (law : ScheduledPreparedListedLaw C members) (data : ∀ e, UniformDatumLaw (members e).core) :
     ScheduledMeasuredRecord C (fun e => (members e).core) :=
   ⟨v, members, id, fun _ => rfl, room, law, law.recuts, data⟩
-
-/-- The selected occurrences are served at the chart and power of their
-scheduled record. -/
-theorem ScheduledMeasuredRecord.served (h : ScheduledMeasuredRecord C X) :
-    ∃ (V : ServedChart C) (near : ℕ → Set (ComplexSpace n)) (order : ℕ),
-      ScheduledPreparedListedOn V near order X := by
-  obtain ⟨count, members, index, same, room, V, near, order, law, _, _⟩ := h.law
-  exact ⟨V, near, order, count, members, index, same, room, law⟩
-
-#print axioms MeasuredOn.recut
-#print axioms ScheduledMeasuredRecord.uniform
-#print axioms uniformMembers_recut
-#print axioms ScheduledMeasuredRecord.select
-#print axioms ScheduledMeasuredRecord.recut_all
-#print axioms ScheduledMeasuredRecord.of_law
-#print axioms ScheduledMeasuredRecord.served
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft

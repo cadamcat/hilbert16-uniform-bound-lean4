@@ -1,42 +1,47 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.PacketDesign.Pending.IndependentJetCongr
+import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.BaseFrameLibrary
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.ChartRoomContinuation.CohortSelectedLiteralCollection
-import Hilbert16.EliminationCenterPackages.Pending.JointFrameRegisteredData
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicConcreteCohortFrameContextSources
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicMapPreparationSources
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.FrameCharts
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
+import Hilbert16.RawPackets.Pending.AtomicMapPackets
+import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ComposedKernelRewriting
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointOriginalFlow
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.Substitution
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalArgumentExpressions
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeFinalGraphClock
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointProjection
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.FullJetRewriting
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SourceGraphRegimes
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedInfiniteRatioReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedImplicitRewriting
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedResidualRewriting
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteJetRewriting
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CompositionAnchors
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointArguments
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointClockBound
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalCoordinateDivergence
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CentralRegime
+import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.AtomicNormalization.Atoms
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableEventualRoom
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CopiedSourceRooms
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.FixedEndpoints
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.MovingMiddle
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SideAdmission
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SideRegimes
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.UniformCentralFlow
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryFiniteActualSourceGraph
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerBoundaryReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelBoundarySubsequence
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedOrdinaryClocks
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFullMiddleCoordinates
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.AssemblyStep
 /-! # Concrete plan sources of all selected atomic fields
 
 Source: `11-counting.tex:838–879`; `04-calculus.tex:90–158,245–354,623–652`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.LocalElimination
@@ -96,33 +101,6 @@ theorem atomicFrameCohortSelection_with_preparationDomains_of_context
     Hilbert16.FramePolynomial.ChartRoomAssembly.exists_selectedCohortAtoms_with_recipes sources hlargeSource
   exact ⟨X, room, hown, hcut, hrebase, hXsource, P, sources, hrooms, hjoint, Y, prepared, recipes⟩
 
-theorem atomicFrameCohortSelection_with_preparationDomains_and_ownRoomFits_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
-      PrimitiveLibraryConcretePlanSources (T.call j).primitive.library)
-    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
-    ∃ X : AtomicFrameContext H,
-      (∀ R : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-        OrdinaryRoomFits X.packet.core
-          (PacketRequest.empty (X.packet.data.plan R).working.ordinary)
-          { (X.packet.data.plan R).working with ordinaryDomainRequirements := [] }) ∧
-      OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions X.field.data.uniform_forward_anchors ∧
-      OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains X.field.data.uniform_forward_anchors ∧
-      Nonempty (PrimitiveChartFieldConstruction H.coordinates X.field) ∧
-      ∃ P : AtomicFrameCohort X, ∃ sources : AtomicFrameCohortConcretePlanSources P,
-        Nonempty (AtomicFrameCohortConcretePlanFixedRooms sources) ∧
-        (letI := P.finite; JointFramePlanRoomProvenance P.base P.original X.packet) ∧
-        ∃ Y : ∀ i : Fin A.count, AtomicFrameCohortAtom P (A.atom i),
-          AtomicPreparationSelection sources Y ∧
-          ∀ i, Hilbert16.FramePolynomial.ChartRoomAssembly.RetainedCohortOperand P (Y i).field.core := by
-  obtain ⟨X, _, ready⟩ := atomicFrameCohortSelection_with_preparationDomains_of_context H (fun _ => True) (by
-    obtain ⟨X, ready⟩ := atomicFrameCohortBase_with_concretePlanSources_and_ownRoomFits_exists H sourceLibraries hlarge
-    exact ⟨X, trivial, ready⟩)
-  exact ⟨X, ready⟩
-
 /-- Forward room and native anchor data on the chart selected for the
 atomic fields. The registration and growth refer to its installed datum.
 Source: 03-separation.tex:91–112,1211–1287; 11-counting.tex:864–871. -/
@@ -160,21 +138,5 @@ theorem atomicFrameCohortSelection_with_registeredForward_preparationDomains_exi
         H parentRoom parentForward sourceLibraries hlarge
   exact ⟨X, ⟨forward, growth, ⟨P.Index, _, registration⟩, restriction⟩, hown, hcut, hrebase,
     construction, P, sources, ready⟩
-
-theorem atomicFrameCohortSelection_with_forward_preparationDomains_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (parentRoom : H.roomFree = H.coordinates.freeDomain)
-    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
-    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
-      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
-    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
-    AtomicFrameCohortMappedSelection H (fun X => RootForwardFreeRoom X.field.core) := by
-  obtain ⟨X, registered, ready⟩ :=
-    atomicFrameCohortSelection_with_registeredForward_preparationDomains_exists
-      H parentRoom parentForward sourceLibraries hlarge
-  exact ⟨X, registered.forward, ready⟩
 
 end Hilbert16.RawPackets

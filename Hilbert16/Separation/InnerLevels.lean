@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.Pending.CoupledValueNearBand
+import Hilbert16.Separation.Pending.CoupledPieceGrowth
 import Hilbert16.Separation.ClockValue
 import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledPieceGrowth
-import Hilbert16.Separation.Pending.CoupledValueNearBand
 import Hilbert16.Separation.Pending.OuterCoupledGrowth
 /-!
 # Inner levels of the coupled growth induction
@@ -141,18 +133,6 @@ theorem InnerLevelSafeWithin.safe {hq : q < p} (h : InnerLevelSafeWithin G M q h
 theorem InnerLevelSafe.within {hq : q < p} (h : InnerLevelSafe G M q hq) :
     ∃ S, InnerLevelSafeWithin G M q hq S :=
   by obtain ⟨K, s, H, hK, hs, hH, h₁⟩ := h; exact ⟨s, K, s, H, hK, hs, le_rfl, hH, h₁⟩
-
-theorem InnerPriorGrowthWithin.mono {S' : ℝ} (h : InnerPriorGrowthWithin G M q S) (le : S ≤ S') :
-    InnerPriorGrowthWithin G M q S' :=
-  by obtain ⟨K, s, H, hK, hs, hS, hH, h₁, h₂⟩ := h; exact ⟨K, s, H, hK, hs, hS.trans le, hH, h₁, h₂⟩
-
-theorem InnerLevelGrowthWithin.mono {hq : q < p} {S' : ℝ} (h : InnerLevelGrowthWithin G M q hq S) (le : S ≤ S') :
-    InnerLevelGrowthWithin G M q hq S' :=
-  by obtain ⟨K, s, H, hK, hs, hS, hH, h₁⟩ := h; exact ⟨K, s, H, hK, hs, hS.trans le, hH, h₁⟩
-
-theorem InnerLevelSafeWithin.mono {hq : q < p} {S' : ℝ} (h : InnerLevelSafeWithin G M q hq S) (le : S ≤ S') :
-    InnerLevelSafeWithin G M q hq S' :=
-  by obtain ⟨K, s, H, hK, hs, hS, hH, h₁⟩ := h; exact ⟨K, s, H, hK, hs, hS.trans le, hH, h₁⟩
 
 end Within
 

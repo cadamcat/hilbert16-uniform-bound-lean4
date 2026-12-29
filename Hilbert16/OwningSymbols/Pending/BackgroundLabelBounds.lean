@@ -1,32 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.BackgroundAtlas
-import Hilbert16.OwningSymbols.BackgroundEval
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.LeafRoom
 import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
-import Hilbert16.OwningSymbols.Pending.BackgroundEvaluation
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
+import Hilbert16.OwningSymbols.BackgroundEval
 /-!
 # Label bounds of a background tail
 
@@ -51,9 +26,6 @@ private def ordinaryProjectionCLM (n k : ℕ) : ComplexSpace (n + k) →L[ℂ] C
 
 private def ordinaryProjection {n k : ℕ} (x : ComplexSpace (n + k)) : ComplexSpace n :=
   ordinaryProjectionCLM n k x
-
-private theorem ordinaryProjection_apply {n k : ℕ} (x : ComplexSpace (n + k)) (j : Fin n) :
-    ordinaryProjection x j = x (Fin.castAdd k j) := rfl
 
 private theorem ordinaryProjection_test_input {W : PacketRequest m n k b}
     (T : PacketTest F n b W) (z : ℂ) :

@@ -1,27 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.PreparedBefore
 /-! # The prepared reading cut of a provisional room family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -75,7 +58,5 @@ theorem RoomFamily.preparedWindowRestriction {σ : G.SheetRoom} (R : PacketReque
     exact (cut i).trans_lt past
   · intro i sign j z fringe
     exact (B.test i).weaken_fringe_subset wider fringe
-
-#print axioms RoomFamily.preparedWindowRestriction
 
 end Hilbert16.CleanRoom.SheetGraph

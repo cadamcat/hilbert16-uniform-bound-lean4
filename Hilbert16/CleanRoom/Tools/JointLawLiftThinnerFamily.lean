@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ThinnerRooms
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 import Hilbert16.CleanRoom.Tools.JointLawLiftThinFamily
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawThinReplies
-import Hilbert16.CleanRoom.Tools.JointLawThinnerRooms
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A carried family with thinner rooms, buffers above eight and thin first rooms
 
 The thin edge of the first rooms of a carried family is read from the first persistent column of a common far threshold at
@@ -28,7 +8,6 @@ and the sides; the family stays carried and in the angular rooms, gets a left sl
 thin first rooms, and keeps every point of a room at height between zero and the side of its band. The upper edges do not
 rise. Source: `02-flags.tex:305–336,581–634`; `03-separation.tex:91–147,276–277`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -115,11 +94,6 @@ def AngularRoomsBesideWidths (A : ControlledPacketTests F b R ι) : Prop :=
     (A.test i).geometry.sidePower + 2 ≤ (A.test i).geometry.bufferPower ∧
     ∀ sign (j : Fin m), j.val = 0 → ∀ u, ((A.test i).geometry.room sign j).start < u →
       -(1 / (A.test i).path.rate j u) ≤ ((A.test i).geometry.room sign j).lower u
-
-theorem angularRoomsBesideWidths_of_inAngularRooms {A : ControlledPacketTests F b R ι} (angular : A.InAngularRooms) :
-    AngularRoomsBesideWidths A := by
-  obtain ⟨p, large, rooms⟩ := angular
-  exact ⟨p, large, fun i => let ⟨eps, weight, _, power, first⟩ := rooms i; ⟨eps, weight, power, first⟩⟩
 
 set_option maxHeartbeats 1000000 in
 /-- A carried family in the angular rooms but for the bound of the side widths, with the consecutive floor ready after
@@ -288,8 +262,5 @@ theorem exists_liftThinnerFamily {Tag' : Type} {K : PacketCore Tag' F n b} (dept
   refine ⟨μ, fun i j a pos high u late => ?_⟩
   rw [tests i] at late ⊢
   exact bound i j a pos high u late
-
-#print axioms exists_thinEdge
-#print axioms exists_liftThinnerFamily
 
 end Hilbert16.CleanRoom.JointGrowth

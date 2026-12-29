@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
 import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
+import Hilbert16.CleanRoom.FormulaSelect
+import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 /-! # The short sweep windows of a list rule -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListRule
@@ -160,8 +135,5 @@ theorem extend_shortWindows {w : ℕ} (short : S.ShortWindows) (place : Fin w �
         ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩ flags lifts δ positive)
       seed lifts cuts chosen
     exact earlier.of_rates
-
-#print axioms extendedReplyWithin_of_rates
-#print axioms extend_shortWindows
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

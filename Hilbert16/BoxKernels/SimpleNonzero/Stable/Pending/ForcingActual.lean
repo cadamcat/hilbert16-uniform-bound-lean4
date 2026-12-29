@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
-import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionField
 import Hilbert16.TerminalModels.BoundedActionPhysicalTies
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionRealField
-import Hilbert16.TerminalModels.StableRealField
 noncomputable section
 
 namespace Hilbert16.BoxKernels

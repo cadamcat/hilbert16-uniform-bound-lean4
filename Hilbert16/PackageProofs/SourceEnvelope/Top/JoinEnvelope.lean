@@ -1,12 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 Common numerical thresholds and double-exponential join-source costs.
 These are the join estimates in §3, lines 769–777 and 1357–1374.
@@ -145,26 +139,6 @@ theorem spare_cost_le_exp_neg_of_double_exponential {a c U u : ℝ}
   rw [hleft, Real.exp_neg]
   simpa only [mul_inv_rev, mul_comm] using h
 
-/-- The common double-exponential lower bound supplies the full supported
-source envelope, including its spare-cost estimate with explicit amplitude. -/
-theorem coupledSourceEnvelope_of_double_exponential (G : CoupledFamily A E p ell)
-    (far : CoupledFarThreshold G) (c : ℝ) (hc : 0 < c)
-    (hcost : ∀ i sign q z, z ∈ coupledDomain (A.test i).geometry sign p →
-      far.threshold.Ready (A.test i).path z.re → ((G.packet i sign).source q).value z ≠ 0 →
-      Real.exp (c * Real.exp z.re) ≤ ((G.packet i sign).source q).cost z) :
-    Nonempty (CoupledSourceEnvelope G) := by
-  refine ⟨{
-    far := far
-    costConstant := c
-    costConstant_positive := hc
-    amplitude := ((G.sourcePrecision / 2) * c)⁻¹
-    amplitude_positive := inv_pos.mpr (mul_pos (div_pos G.sourcePrecision_positive zero_lt_two) hc)
-    double_exponential := hcost
-    spare_cost := ?_ }⟩
-  intro i sign q z hz hready hnonzero
-  exact spare_cost_le_exp_neg_of_double_exponential
-    (div_pos G.sourcePrecision_positive zero_lt_two) hc (hcost i sign q z hz hready hnonzero)
-
 /-- A common positive cost factor retains the half-exponential of every
 actual join reference logarithm on one permitted threshold. -/
 theorem exists_joinCost_reference_threshold (G : CoupledFamily A E p ell)
@@ -200,50 +174,5 @@ theorem exists_joinCost_reference_threshold (G : CoupledFamily A E p ell)
           (mul_le_mul_of_nonneg_right (A.geometry_bound i) hfpos.le) (pow_nonneg (by linarith) _)
       _ ≤ _ := mul_le_mul_of_nonneg_left hpow (mul_nonneg A.commonBound_positive.le hfpos.le)
   exact hT _ _ hfT ((A.test i).geometry.rates_positive true j u hroom) hrate'
-
-/-- The actual join costs, including the common positive source-cost
-prefactor, have one double-exponential lower bound on a common threshold. -/
-theorem exists_joinCost_double_exponential_threshold (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ far : CoupledFarThreshold G,
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i (j : Fin m) u, far.threshold.Ready (A.test i).path u →
-        (A.test i).geometry.commonStart < u →
-        Real.exp ((1 / 2 : ℝ) * Real.exp u) ≤ G.sourcePrecision * (A.test i).path.joinCost j u := by
-  obtain ⟨base, hbase, hcost⟩ := exists_joinCost_reference_threshold G Q G.sourcePrecision_positive
-  let far := enlargeCoupledFarThreshold base 0
-  refine ⟨far, fun i u h => hbase i u (raiseComparisonThreshold_ready_base h), ?_⟩
-  intro i j u hready hstart
-  have hclock := exp_le_referenceLog_of_enlarged_ready base le_rfl hready ((A.test i).geometry.path_start.trans_lt hstart) j
-  calc
-    _ ≤ Real.exp ((A.test i).path.referenceLog j u / 2) := Real.exp_le_exp.mpr (by linarith)
-    _ ≤ G.sourcePrecision * (A.test i).path.joinCost j u :=
-      hcost i j u (raiseComparisonThreshold_ready_base hready) hstart
-
-/-- Every active actual join source inherits the same double-exponential
-cost lower bound, using its supported original band and cost comparison. -/
-theorem exists_joinSource_double_exponential_threshold (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ far : CoupledFarThreshold G,
-      ∀ i sign (q : Fin (G.packet i sign).sourceCount) (j : Fin m)
-        (hj : j < (G.packet i sign).sourceBand q),
-        ((G.packet i sign).source q).mechanism = .join j hj →
-        ∀ z, far.threshold.Ready (A.test i).path z.re → ((G.packet i sign).source q).value z ≠ 0 →
-          Real.exp ((1 / 2 : ℝ) * Real.exp z.re) ≤ ((G.packet i sign).source q).cost z := by
-  obtain ⟨far, _, hcost⟩ := exists_joinCost_double_exponential_threshold G Q
-  refine ⟨far, ?_⟩
-  intro i sign q j hj hmechanism z hready hnonzero
-  have hband := (G.packet i sign).source_in_band q hnonzero
-  have hstart := (A.test i).geometry.commonStart_lt_of_mem_room hband
-  have hcomp := ((G.packet i sign).source q).cost_comparison z hband
-    (far.packet_ready i z.re hready) hnonzero
-  rw [hmechanism] at hcomp
-  change ((G.packet i sign).source q).costLower * (A.test i).path.joinCost j z.re ≤
-    ((G.packet i sign).source q).cost z at hcomp
-  have hpositive : 0 ≤ (A.test i).path.joinCost j z.re :=
-    div_nonneg (Real.exp_pos _).le
-      ((A.test i).geometry.rates_positive sign j z.re (far.room_ready i z.re hstart hready sign j)).le
-  exact (hcost i j z.re hready hstart).trans
-    ((mul_le_mul_of_nonneg_right (G.source_cost i sign q) hpositive).trans hcomp)
 
 end Hilbert16.PackageProofs.SourceEnvelope

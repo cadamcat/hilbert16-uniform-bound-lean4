@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PlannedFrom
@@ -117,13 +107,6 @@ private def rawLift {core : PacketCore Tag F n b} {T : PacketTest F n b R}
     (seed : PacketFlagEvaluation core T) (terminal : Bool → Tag)
     (sign : Bool) (α : PacketLabel m) : Tag :=
   if h : α.1.val < m then seed.lift sign ⟨α.1.val, h⟩ else terminal sign
-
-private theorem prefix_label (α : PacketLabel m) (j : Fin m) (hj : j.castSucc = α.1) :
-    α = ⟨j.castSucc, hj.symm ▸ α.2⟩ := by
-  rcases α with ⟨l, α⟩
-  dsimp only at hj ⊢
-  cases hj
-  rfl
 
 variable {a : ℕ} {K : ScalarKernel a} {model : PrimitiveCertificate K}
   {C : RealFlagCoordinates F n b} {A : PrimitiveFlagMap model C}

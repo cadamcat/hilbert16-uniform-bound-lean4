@@ -1,87 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerLeafBridge
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixRaw
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.LayerTransitionDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerBoxRoomGerm
-import Hilbert16.OneRateLayers.Pending.LayerBoxRoomOpen
-import Hilbert16.OneRateLayers.Pending.LayerRawValue
-import Hilbert16.OneRateLayers.Pending.LayerTerminalCoefficient
-import Hilbert16.OneRateLayers.Pending.LayerTerminalLeafBall
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxRoomGerm
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRawValue
+import Hilbert16.CleanRoom.RefinedRoot
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalCoefficient
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalLeafBall
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawLabels
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitionDefs
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerPrefixUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerRawLatePrefix
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateTerminalLimit
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedLayerTreeAbsence
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedStableTreeAbsence
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedLayerPlanUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedStablePlanUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.StablePrefixUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.StableRawLatePrefix
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedLayerPlanUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # Layers and stable blocks do not use an inserted node
 
 The prefix value at an inserted node is the prefix value of its zero child.
@@ -90,7 +16,6 @@ prefix value is the terminal value of the chart, an ordinary function on the
 box room.
 Source: `07-regular.tex:433–509`, `04-calculus.tex:95–109,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -314,8 +239,5 @@ theorem stable_unusedFamily (X : StableChargeDescription Φ) (fit : size.Compati
     rfl
 
 end Stable
-
-#print axioms layer_unusedFamily
-#print axioms stable_unusedFamily
 
 end Hilbert16.CleanRoom.Refinement

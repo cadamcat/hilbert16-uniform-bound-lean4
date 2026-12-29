@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
 import Hilbert16.CleanRoom.Calculus.SetupNesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Nested geometries of a regular determination
 
 Over regular columns the regular determination has, for two larger side powers and twice and four times the join
@@ -21,7 +7,6 @@ the side of the narrower one with twice its side width lies below the side of th
 a collar above that of the wider one.
 Source: `02-flags.tex:581–634,659–697,729–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -125,8 +110,5 @@ theorem exists_nestedGeometries (X : RegularColumns c P D₀ N start e M width) 
   exact ⟨nested.2 sign j, by linarith [nested.1 sign j]⟩
 
 end RegularColumns
-
-#print axioms bandCompatible_single
-#print axioms RegularColumns.exists_nestedGeometries
 
 end Hilbert16.CleanRoom

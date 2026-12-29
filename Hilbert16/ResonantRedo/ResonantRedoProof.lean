@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular3
-import Hilbert16.Blueprint.Subdivision.Covers.ResonanceSubdivision
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.ResonantRedo.RedoComplete
 /-! # One resonant redo at a nonzero linear resonance
 
@@ -28,7 +24,5 @@ theorem resonant_scalar_redo_proof {d a : ℕ} (A : PolynomialFieldFamily d a)
     ∃ ε' : ℝ, 0 < ε' ∧ ε' ≤ ε ∧ ∃ S : ScalarCover A,
       ∃ R : ResonanceSubdivision S ε', R.Regular :=
   redo_complete_cover A ε hε
-
-#print axioms Hilbert16.Blueprint.Packages.resonant_scalar_redo_proof
 
 end Hilbert16.Blueprint.Packages

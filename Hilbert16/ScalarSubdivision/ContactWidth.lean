@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ContactCharts
 /-! # Narrowing contact widths while retaining physical scalar identities -/
 
@@ -36,7 +32,5 @@ theorem contactClockPiece_scalar_width (P : ScalarIdentityPiece A)
     {B : Set (Space a)} {baseline : Space a → ℝ}
     (hb : GloballySubanalyticOn B baseline) (η η' : ℝ) :
     (contactClockPiece P hb η).scalar = (contactClockPiece P hb η').scalar := rfl
-
-#print axioms contactClockPiece_region_mono
 
 end Hilbert16.ScalarSubdivision

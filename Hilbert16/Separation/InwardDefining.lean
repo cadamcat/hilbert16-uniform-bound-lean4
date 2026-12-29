@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBandPositivity
 import Hilbert16.Separation.OuterBandBarrier
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.InwardBandPositivity
 /-!
 A corrected barrier on the closed region between inward side graphs
 extends to a defining function on every original clipped room. The old
@@ -142,8 +140,3 @@ theorem inwardBarrierExtension_defining_data (geometry : AngularGeometry P)
       (closure_inward_graph_subset_closedInwardGraph start side hcontinuous hz)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.isClosed_closedInwardGraph
-#print axioms Hilbert16.Separation.closure_inward_graph_subset_closedInwardGraph
-#print axioms Hilbert16.Separation.inwardBarrierExtension_eqOn_closedInwardGraph
-#print axioms Hilbert16.Separation.inwardBarrierExtension_defining_data

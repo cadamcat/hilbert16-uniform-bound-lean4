@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.Blueprint.PacketData
 /-!
 # Regular ordinary equations and tested local sheets
 
@@ -92,33 +85,6 @@ structure TestedSheet {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k}
     (∀ i : Fin k, band ≤ F.freeNode i →
       y (Fin.natAdd n i) = z (Fin.natAdd n i)) → graph y = graph z
 
-/-- Equality of the intrinsic local sheet, at one common independent input. -/
-def TestedSheet.SameGerm {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k}
-    {b : Space n} {root : Space q} {P : OrdinaryImplicitProblem Tag F n q b root}
-    {sign : Bool} {band : Fin m} {x y : ComplexSpace (n + k)}
-    (S : TestedSheet P sign band x) (T : TestedSheet P sign band y) : Prop :=
-  x = y ∧ S.graph =ᶠ[𝓝 x] T.graph
-
-/-- An actual real branch, before any complex trial tube is constructed. -/
-structure RealImplicitBranch {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k}
-    {b : Space n} {root : Space q} (P : OrdinaryImplicitProblem Tag F n q b root) where
-  domain : Set (Space (n + k))
-  domain_open : IsOpen domain
-  value : Space (n + k) → Space q
-  analytic : AnalyticOnNhd ℝ value domain
-  lift : Space (n + k) → Tag
-  firstBand : Fin m
-  firstBand_zero : firstBand.val = 0
-  selected : ∀ y ∈ domain, ∃ S : TestedSheet P true firstBand (fun j => (y j : ℂ)),
-    S.lift = lift y ∧ S.graph (fun j => (y j : ℂ)) = fun i => (value y i : ℂ)
-
-  coverage : ∀ (i : Fin q) (R : PacketRequest m (n + q) k (Fin.append b root)),
-    ∃ R' : PacketRequest m (n + q) k (Fin.append b root), R.Refines R' ∧
-    ∀ targets : PacketTargets (P.equation i) R',
-      (∀ j a, targets.point a ∈ (P.equation j).realDomain) →
-      (∀ a j, targets.point a (Fin.castAdd k (Fin.natAdd n j)) = root j) →
-        ∀ᶠ a in atTop, eraseGraphState (targets.point a) ∈ domain
-
 /-- Taylor center of the actual composite real branch on a test. -/
 def branchTaylor {m n k q : ℕ} {F : FlagSignature m k} {b : Space n}
     {R : PacketRequest m n k b} (branch : Space (n + k) → Space q)
@@ -126,46 +92,5 @@ def branchTaylor {m n k q : ℕ} {F : FlagSignature m k} {b : Space n}
   fun i => realTaylor N (fun u =>
     (branch (Fin.append (T.ordinary.real_reference u)
       (fun j => (Complex.exp (T.path.freeLog u j)).re)) i : ℂ)) z.re z.im
-
-/-- Membership in a fixed broad comparison tube is a numerical condition,
-not a choice of a path-parametrized sheet. Source: 04-calculus.tex:825–939. -/
-def InComparisonTube {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k}
-    {b : Space n} {root : Space q} {P : OrdinaryImplicitProblem Tag F n q b root}
-    {R : PacketRequest m n k b} (branch : Space (n + k) → Space q)
-    (T : PacketTest F n b R) (sign : Bool) (band : Fin m) (z : ℂ)
-    (S : TestedSheet P sign band (T.input z)) (order : ℕ) (C : ℝ) : Prop :=
-  ‖S.graph (T.input z) - branchTaylor branch T (order - 1) z‖ ≤ C * |z.im| ^ order
-
-/-- One fixed finite chart stack has a coherence order chosen before later
-working Taylor accuracies and derivative budgets. Primitive lifts are retained
-explicitly, and equality is of germs in independent coordinates.
-Source: 04-calculus.tex:223–241,663–694,927–939. -/
-structure SheetCoherence {Tag : Type} {m n k q : ℕ} {F : FlagSignature m k}
-    {b : Space n} {root : Space q} (P : OrdinaryImplicitProblem Tag F n q b root)
-    (branch : Space (n + k) → Space q) where
-  previousOrder : ℕ
-  order : ℕ
-  tubeOrder : ℕ
-  tubeOrder_positive : 0 < tubeOrder
-  interpolation_room : previousOrder + 2 < tubeOrder
-  order_covers_tube : tubeOrder ≤ order
-  plan : ∀ R : PacketRequest m n k b, QuantitativePacketPlan R
-  coherence : ∀ (R R' : PacketRequest m n k b) (ι ι' : Type)
-    (A : ControlledPacketTests F b (plan R).working ι)
-    (A' : ControlledPacketTests F b (plan R').working ι'),
-    A.Covers (plan R).comparisons → A'.Covers (plan R').comparisons →
-    ∃ (H H' : RateThreshold m) (C : ℝ), 0 < C ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      (∀ e ∈ H'.comparisons, ∃ t ∈ A'.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i i' sign band z
-        (S : TestedSheet P sign band ((A.test i).input z))
-        (S' : TestedSheet P sign band ((A'.test i').input z)),
-      order ≤ (plan R).working.jetOrder → order ≤ (plan R').working.jetOrder →
-      TestsJetEquivalent order (A.test i) (A'.test i') z → S.lift = S'.lift →
-      z ∈ ((A.test i).geometry.room sign band).domain →
-      z ∈ ((A'.test i').geometry.room sign band).domain →
-      H.Ready (A.test i).path z.re → H'.Ready (A'.test i').path z.re →
-      InComparisonTube branch (A.test i) sign band z S tubeOrder C →
-      InComparisonTube branch (A'.test i') sign band z S' tubeOrder C → S.SameGerm S'
 
 end Hilbert16.Blueprint

@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
 /-!
 # Rooms of the zero-exponent base and layer fields at a spec center

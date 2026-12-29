@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
 import Hilbert16.CleanRoom.Calculus.ScheduledFrameProfile
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 /-! # One physical lead through a bounded range of orders
 
 Take the sum of the nonnegative leads on a finite rectangle of
@@ -18,7 +9,6 @@ of the request. The weight of the side may still be chosen after
 the full numerical request is given.
 Source: `04-calculus.tex:34–77,199–241,704–817,927–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -52,7 +42,5 @@ theorem frameLeadAtOrders (template : PacketRequest m n k b) (room : area ⊆ te
   obtain ⟨side, paid⟩ := select i _ same angles
   have large : lead i ≤ ∑ j, lead j := Finset.single_le_sum (fun j _ => lead0 j) (Finset.mem_univ i)
   exact ⟨side, WindowServesRoomsAt.forRequest (W := W) (template := template) (WindowServesRoomsAt.raiseLead paid large sub) room⟩
-
-#print axioms frameLeadAtOrders
 
 end Hilbert16.CleanRoom.JointGrowth

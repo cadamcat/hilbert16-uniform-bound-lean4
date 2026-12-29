@@ -1,35 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartLogarithmAxis
-import Hilbert16.ChartRoomContinuation.ChartVerticalNode
-import Hilbert16.ChartRoomContinuation.FixedTowerVertical
 import Hilbert16.ChartRoomContinuation.FreeAdjacentVertical
-import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxTower
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.Separation.BlockBoundary
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.FreeGapPaths
+import Hilbert16.ChartRoomContinuation.FixedTowerVertical
 /-! # The vertical induction step at a free boundary logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -168,7 +140,5 @@ theorem interpolatedPath_free_boundary_vertical
         (plog_nonneg hT₂ r) (by positivity))
         (inputPart.trans (le_mul_of_one_le_right (zero_le_one.trans parent1) hp1))
     _ = _ := by ring
-
-#print axioms interpolatedPath_free_boundary_vertical
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

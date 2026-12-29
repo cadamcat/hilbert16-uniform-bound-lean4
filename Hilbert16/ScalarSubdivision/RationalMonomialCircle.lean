@@ -79,8 +79,4 @@ theorem rational_coefficient_ratios_of_circle (N D : Polynomial ℂ) {scale lead
     (by positivity) hsmall
   exact rational_monomial_circle_residual N D hleading i E hr.le he hd hidentity hE hD
 
-#print axioms polynomial_denominator_circle_bound
-#print axioms rational_monomial_circle_residual
-#print axioms rational_coefficient_ratios_of_circle
-
 end Hilbert16.ScalarSubdivision

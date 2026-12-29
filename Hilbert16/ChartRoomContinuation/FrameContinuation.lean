@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.FrameSamplesWithCoverage
-import Hilbert16.ChartRoomContinuation.MixedBoundsFromRuns
 import Hilbert16.ChartRoomContinuation.NormalizedOwnerTailContinuation
 /-! # The mixed chart-frame arm of chart-room continuation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -30,7 +18,5 @@ theorem frameChartRoomContinuation : FrameChartRoomContinuation := by
   intro a m n k Kr F b model C A word E V P admission copies
   exact frameChartRoomLifts_of_covered_samples interpolatedPathEstimates P (frameSamplesWithCoverage P) admission copies
     (chartFrameGrowthSupply_of_owner_tails P admission copies)
-
-#print axioms frameChartRoomContinuation
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

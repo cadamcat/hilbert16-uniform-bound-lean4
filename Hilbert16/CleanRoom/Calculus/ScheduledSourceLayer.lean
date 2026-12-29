@@ -1,37 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeRegistration
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedLater
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.ScheduledNativeRegistration
 /-! # The common strip of a member and its earlier chart
 
 Read the earlier chart on the same reference family, with its own
@@ -41,7 +10,6 @@ then gives the native histories for the member's selected reply.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledWindowCohort
@@ -165,9 +133,5 @@ theorem hasSource_of_recording (Q : ScheduledWindowCohort P near a ctx.uniform_f
   exact ⟨B.working x, T, id, tendsto_id, certified, fun _ _ => le_rfl, rfl, fun e he => ⟨e, he, rfl⟩,
     fun e he => ⟨e, he, rfl⟩, fun i => ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, le_rfl, le_rfl,
       (native.tracked.lifts i).symm, le_rfl, rfl, fun _ _ _ _ => rfl⟩⟩
-
-#print axioms hasSource_of_flags
-#print axioms hasSource_of_earlier
-#print axioms hasSource_of_recording
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledWindowCohort

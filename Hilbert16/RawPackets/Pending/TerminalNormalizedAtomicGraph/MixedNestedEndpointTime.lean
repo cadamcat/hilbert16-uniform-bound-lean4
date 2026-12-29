@@ -2,7 +2,6 @@ import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddlePro
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteEndpointReanchor
 /-! # Original clock distances in both nested endpoint middles -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint

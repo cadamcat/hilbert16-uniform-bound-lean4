@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.MatchedWindowCleanup
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
 /-! # Canonical cleaned steps at prepared trial points
 
 The cleaned estimate is read at the selected point of the owning
@@ -19,7 +8,6 @@ supplies the terms of the step at the actual mark.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:42–77,494–537`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -54,7 +42,5 @@ theorem stepsPaidAt_of_prepared_canonical
     congrArg (fun values => (sourcePrefixTruncation V.tree t.sign t.band values t.budget).terms) (zero t ht)
   rw [terms]
   simpa only [zero t ht] using step
-
-#print axioms stepsPaidAt_of_prepared_canonical
 
 end Hilbert16.CleanRoom.Series

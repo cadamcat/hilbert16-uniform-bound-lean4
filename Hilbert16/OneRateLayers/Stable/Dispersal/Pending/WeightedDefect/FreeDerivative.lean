@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.VerticalLog
-import Hilbert16.Separation.RateDefects
 /-! # Derivatives of retained free inputs on angular rooms -/
 
 noncomputable section

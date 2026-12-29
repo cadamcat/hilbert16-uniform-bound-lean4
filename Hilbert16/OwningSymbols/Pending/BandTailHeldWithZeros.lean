@@ -1,33 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
 import Hilbert16.OwningSymbols.Pending.BandHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntriesInAmbient
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.Pending.BandTailHeldEntries
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.BandUseOrigins
-import Hilbert16.OwningSymbols.Pending.ChildRequestHeld
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
+import Hilbert16.OwningSymbols.Pending.BandOwnedEntriesInAmbient
 /-! # Held preparation laws in the fixed zero request of a packet
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -153,8 +131,5 @@ theorem bandTailCoreOf_heldWithZeros (BA : BandAtlas BD) (RE : BandRootEstimates
         lt_trans early (show i.val < i.val + 1 from Nat.lt_succ_self _)
       exact ((children a).earlierUses _ (childReq_isPrefix i hi π a R) u inPart beforeChild).imp id
         (fun ⟨v, paid, owner, region⟩ => ⟨v, (List.mem_filter.mp paid).1, owner, region⟩)
-
-#print axioms PacketTailCore.HeldWithZeros.entriesAt
-#print axioms bandTailCoreOf_heldWithZeros
 
 end Hilbert16.OwningSymbols

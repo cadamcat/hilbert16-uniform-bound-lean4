@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.FormulaResult
-import Hilbert16.CleanRoom.FormulaState
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.OldList
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.RawMove
 import Hilbert16.CleanRoom.RawPullback
-import Hilbert16.CleanRoom.RawSolve
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.StackCoherence
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreAnchors
+import Hilbert16.CleanRoom.Chronology
+import Hilbert16.CleanRoom.RawMove
 /-! # Finite stacks with retained raw operands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -60,18 +31,6 @@ theorem StageHistory.rawLibrary :
     Stage.RawLibrary ((Stage.solveWithRaws Y W indices H.ready reg).get ok).2.2.1
       (H.oldList fs formed) :=
   H.raws_of_solve indices reg ok fs formed
-
-/-- A raw is already an operand on the returned chart, regardless
-of whether its order before this substitution was negative. -/
-theorem StageHistory.carried_value (j : Fin s)
-    (x : Space (l+K)) (hx : x ∈ ((H.rawLibrary indices reg ok fs formed).slots
-      (Stage.RawLibrary.index d s (Fin.natAdd (d+1) j))).core.realDomain) :
-    ((H.rawLibrary indices reg ok fs formed).slots
-      (Stage.RawLibrary.index d s (Fin.natAdd (d+1) j))).value x =
-      H.value (fs j) (((Stage.solveWithRaws Y W indices H.ready reg).get ok).input x) := by
-  let L := H.rawLibrary indices reg ok fs formed
-  have real := (H.oldList_raw fs formed j).2.2.1
-  exact (L.read (Fin.natAdd (d+1) j) x hx).trans (real (L.actual _ x hx).1)
 
 end
 
@@ -130,7 +89,5 @@ inductive RawStack (source : RootCertificate P A) {M K : ℕ} {G : FlagSignature
       (along : RegimeAt ((built.library fs formed).slots 0).core
         (fun a => eraseGraphState (B.point (sub a)))) :
       RawStack source (built.library fs formed).slots along.choose
-
-#print axioms StageHistory.carried_value
 
 end Hilbert16.CleanRoom

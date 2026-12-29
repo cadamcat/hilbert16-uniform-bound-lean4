@@ -2,40 +2,14 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestedMainRaw
+import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.CleanRoom.RetestHistories
 import Hilbert16.CleanRoom.RetestRooms
 import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Negative
 import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.RawIdentity
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.RawParent
 import Hilbert16.MixedLayers.Weighted.Pending.TransitionEvaluation
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.TransitionDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.FlagPresentationUnusedExtraction
+import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Negative
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
 /-! # The unused seam at a terminal weighted transition
 
@@ -44,7 +18,6 @@ At the terminal label the plan's fitted ordinary component reads that
 extraction through the actual ordinary coefficient germ.
 Source: `04-calculus.tex:95–109,245–268,1107–1137`, `08-mixed.tex:1138–1225`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -132,7 +105,5 @@ theorem MixedWeightedChart.unused_main_on_final_plan (X : MixedWeightedChart wor
     ((core.raw t.sign child).domain_open right.representative).eventually_mem right.contains, localEq] with x hx hy eq
   exact (MixedWeightedChart.raw_value X X.array t.sign child _ x hy).trans
     (eq.trans (MixedWeightedChart.raw_value X X.array t.sign parent _ x hx).symm)
-
-#print axioms MixedWeightedChart.unused_main_on_final_plan
 
 end Hilbert16.MixedLayers

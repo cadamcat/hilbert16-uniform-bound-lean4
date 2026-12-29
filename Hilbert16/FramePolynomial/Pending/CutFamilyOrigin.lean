@@ -1,36 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CanonicalFamilyOrigin
-import Hilbert16.FramePolynomial.ContextSourceCut
 import Hilbert16.FramePolynomial.CutFamilyOrigin
-import Hilbert16.FramePolynomial.Pending.ContextSourceCutRefines
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-!
 # Joint witnesses on a seeded family after finite source cuts
 
 Source: 03-separation.tex:78–112,149–204; 04-calculus.tex:95–127,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus

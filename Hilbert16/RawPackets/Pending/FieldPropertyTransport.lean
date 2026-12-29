@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 noncomputable section
 
 namespace Hilbert16.RawPackets

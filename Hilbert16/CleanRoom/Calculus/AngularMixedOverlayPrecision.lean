@@ -1,43 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMixedDefectRate
+import Hilbert16.OneRateLayers.Pending.InitialUses
 import Hilbert16.CleanRoom.Calculus.AngularMixedSources
 import Hilbert16.CleanRoom.Calculus.AngularRawBoundsPrecision
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Growth
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.DetunedSafeColumn
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSweeps
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.Transitions
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
 /-! # The prescribed rates of the detuned mixed overlay bounds
 
 Changing the column controls retains the finite labels and derivative
@@ -48,7 +11,6 @@ Source: 08-mixed.tex:1138–1225,1279–1306; 03-separation.tex:91–112,149–2
 04-calculus.tex:90–158,455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -224,62 +186,5 @@ theorem MixedWeightedChart.exists_overlay_differentiatedBounds_atItems (X : Mixe
         (le_max_right D₀.constant _) hrawF
     change SafeColumn (E' i) D₀.threshold K' u
     rwa [hD₀H]
-
-/-- Read the finite inventory at a single prescribed request. -/
-theorem MixedWeightedChart.exists_overlay_differentiatedBounds_atPrecision (X : MixedWeightedChart word A)
-    (array : PairedArray m n b) (harray : array = X.array)
-    (R : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧ ∀ {O : PacketRequest m n k b}
-    (hO : (X.plan array R).working.Refines O) {ι : Type}
-    (T : ControlledPacketTests F b O ι)
-    (hT : T.Covers (X.plan array R).comparisons)
-    (hrooms : ∀ i, ChartTestRooms X.extension (T.test i))
-    (seed E' : ∀ i, PacketEvaluation ((X.jet array).toCore X.nodes_pos)
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i))
-    (hE : ∀ i, ChartReevaluation (X.jet array) X.nodes_pos
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i) (seed i) (E' i))
-    (window : PacketFamilyCoverage (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) seed)
-    (Sw : FamilyPoleSweeps (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl)
-      (WeightedSweepIndex X array R))
-    (hSdet : ∀ (Cw δ : ℝ) (i : ι) (u : ℝ),
-      ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).geometry.commonStart < u →
-      Sw.SafeAt Cw δ i u →
-      ∀ sign (j : Fin m) (α : Space j.val),
-        (X.plan array R).working.RequestedMainLabel sign ⟨j.castSucc, α⟩ →
-        X.LabelWeighted array sign j α → j ≤ X.binNode → ∀ (hν : 0 ≤ X.charge α)
-          (l : Fin (X.poleLattices _ hν j.val).count) (q : ℤ),
-          2 * δ ≤ |(X.poleLattices _ hν j.val).multiple l *
-              ((X.poleRatio _ hν).value
-                ((X.basePres _ hν).pointAt j.val
-                  (((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).input (u : ℂ)))).re -
-            ((X.poleLattices _ hν j.val).offset l +
-              (X.poleLattices _ hν j.val).period l * q)|)
-    (Hextra : RateThreshold m)
-    (hHextra : ∀ e ∈ Hextra.comparisons,
-      ∃ t ∈ (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).threshold.comparisons,
-        e.1 = t.1)
-    (δ : ℝ) (_hδ : 0 < δ) (_hδ2 : δ ≤ 1 / 2),
-    ∃ D : DifferentiatedPacketBounds
-        (T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl) E',
-      D.sourcePrecision = precision ∧ D.joinPrecision = 1 ∧
-      (∀ e ∈ Hextra.comparisons, e ∈ D.threshold.comparisons) ∧
-      (∀ src : PacketSourceIndex D.toUniformPacketBounds,
-        src.term.mechanism.joinIndex = none) ∧
-      (∀ i u, ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).geometry.commonStart < u →
-        D.threshold.Ready ((T.weaken (PacketRequest.frameOverlay_refines_right hO) rfl).test i).path u →
-        Sw.SafeAt ((X.plan array R).working.frameOverlay O).collarWindowConstant δ i u →
-        SafeColumn (E' i) D.threshold D.constant u) ∧
-      (∀ t ht, (D.transition t ht).truncation =
-        sourcePrefixTruncation ((X.jet array).toCore X.nodes_pos).tree t.sign t.band t.prefixValues t.budget) ∧
-      ∀ l sign j t ht matchAt, (D.background_transition l sign j t ht matchAt).truncation =
-        sourcePrefixTruncation (((X.jet array).toCore X.nodes_pos).backgroundAtlas l).tree sign j 0 t.budget := by
-  let W := (X.plan array R).working
-  obtain ⟨precision, positive, serve⟩ :=
-    MixedWeightedChart.exists_overlay_differentiatedBounds_atItems X array harray (requestedMainLabels W) (W.derivatives.sup List.length)
-  exact ⟨precision, positive, serve R Finset.Subset.rfl le_rfl⟩
-
-#print axioms MixedWeightedChart.exists_overlay_differentiatedBounds_atItems
-
-#print axioms MixedWeightedChart.exists_overlay_differentiatedBounds_atPrecision
 
 end Hilbert16.MixedLayers

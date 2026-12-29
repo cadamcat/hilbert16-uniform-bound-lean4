@@ -1,44 +1,14 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastInputEquation
-import Hilbert16.MixedLayers.FastJointRing
 import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastLinearNormalization
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.FastSubstitution
+import Hilbert16.MixedLayers.FastJointRing
+import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputDetuningSubstitution
+import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
 import Hilbert16.MixedLayers.Pending.AgreeStateProduct
-import Hilbert16.MixedLayers.Pending.ChargeMonotone
-import Hilbert16.MixedLayers.Pending.CompositionSeries
 import Hilbert16.MixedLayers.Pending.DiagonalKernel
-import Hilbert16.MixedLayers.Pending.FastGraphFix
-import Hilbert16.MixedLayers.Pending.FastGraphSeries
-import Hilbert16.MixedLayers.Pending.FastInputCoeffEquation
-import Hilbert16.MixedLayers.Pending.FastInputSeries
 import Hilbert16.MixedLayers.Pending.FiberCompositionSeries
-import Hilbert16.MixedLayers.Pending.FieldRowVanish
 import Hilbert16.MixedLayers.Pending.OperationAnalytic
 import Hilbert16.MixedLayers.Pending.PrimitiveTaylor
-import Hilbert16.MixedLayers.Pending.VcompC
 /-!
 # Arrays of the joint inverse
 

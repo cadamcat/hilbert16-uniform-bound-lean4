@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
+import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideSelectedRooms
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 /-! # Lower-power side rooms at bounded later working anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -94,7 +82,5 @@ theorem selectedFamily_onLoweredSideRooms_at_bounded_anchors
         linarith only [le_max_right (delay + step) (W.backstep - R.backstep)]
     · intro sign j u past
       exact (congrFun ((cut.tests i).rooms sign j).2.1 u).trans ((kept i).2.2.2.2.2 sign j u ((startLater i).trans_lt past))
-
-#print axioms selectedFamily_onLoweredSideRooms_at_bounded_anchors
 
 end Hilbert16.CleanRoom.JointGrowth

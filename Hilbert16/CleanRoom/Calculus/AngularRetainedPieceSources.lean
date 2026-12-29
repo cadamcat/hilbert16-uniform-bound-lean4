@@ -1,31 +1,11 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPieceSourceOrigin
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TerminalPieceSourcesClock
-import Hilbert16.PackageProofs.TerminalIsolation.LogDefectWeights
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSourceExpansion
-import Hilbert16.PackageProofs.TerminalIsolation.PieceValues
-import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.AngularPieceSourceOrigin
 /-! # Original indices of coupled piece terms
 
 The actual source multipliers preserve original indices and halve their individual precisions.
 Source: 03-separation.tex:174–205,379–411,1065–1116.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -41,7 +21,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
   {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
 
-
 set_option maxHeartbeats 6000000 in
 /-- A coupled piece source comes from the requested raw label or from
 one of that band's background sources. -/
@@ -53,24 +32,6 @@ def PieceSourceOrigin (B : DifferentiatedPacketBounds A E) (i : ι) (sign : Bool
     a.word = [] ∧ a.direction = .path ∧ HEq s.mechanism a.term.mechanism ∧
     s.cost = a.term.cost ∧ s.precision = (1 / 2 : ℝ) * a.term.precision ∧ s.costLower = a.term.costLower ∧
     ∀ z, s.value z ≠ 0 → z ∈ a.active
-
-/-- A measured floor on the original raw and background sources pays
-half that floor on any active term of the coupled piece. -/
-theorem PieceSourceOrigin.measured_floor {B : DifferentiatedPacketBounds A E} {i : ι}
-    {sign : Bool} {j : Fin m} {label : PacketLabel m} {H : RateThreshold m}
-    {s : PacketSource (E i) sign j H} (origin : PieceSourceOrigin B i sign j label s)
-    {r : ℝ} {z : ℂ} (active : s.value z ≠ 0)
-    (floor : ∀ a : PacketSourceIndex B.toUniformPacketBounds,
-      a.member = i → a.sign = sign → a.band = j →
-      (a.atom = .raw sign label ∨ ∃ l, a.atom = .background sign j l) →
-      a.word = [] → a.direction = .path → z ∈ a.active →
-      r ≤ a.term.precision * a.term.costLower) :
-    r / 2 ≤ s.precision * s.costLower := by
-  obtain ⟨a, hi, hs, hj, atom, word, dir, _, _, prec, lower, aActive⟩ := origin
-  rw [prec, lower, mul_assoc]
-  exact div_le_iff₀ (by norm_num : (0 : ℝ) < 2) |>.mpr
-    (calc r ≤ a.term.precision * a.term.costLower := floor a hi hs hj atom word dir (aActive z active)
-      _ = (1 / 2 * (a.term.precision * a.term.costLower)) * 2 := by ring)
 
 /-- The selected piece terms keep their original indices and rates. -/
 theorem exists_uniform_piece_source_data_with_origins_clockWithin (B : DifferentiatedPacketBounds A E)
@@ -274,9 +235,5 @@ theorem exists_uniform_piece_sources_with_origins_clockWithin {R : PacketRequest
   have hw : (A.test i).InWindow B.threshold z.re := ⟨hz.2.1, hB i z.re hz.2.2⟩
   exact hexact z hz ((B.coverage i z hw).1 sign _
     (Or.inl ⟨j, _, rfl, hraw sign j hj, hz.1⟩))
-
-#print axioms exists_uniform_piece_sources_with_origins_clockWithin
-#print axioms PieceSourceOrigin.measured_floor
-#print axioms exists_uniform_piece_source_data_with_origins_clockWithin
 
 end Hilbert16.CleanRoom

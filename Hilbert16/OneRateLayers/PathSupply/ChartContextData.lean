@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundSmooth
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartDomainOpen
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartLogSmooth
@@ -13,7 +6,6 @@ import Hilbert16.OneRateLayers.Pending.FlagLogDependent
 import Hilbert16.OneRateLayers.Pending.FlagLogFree
 /-! # Selected flag-chart path data -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply

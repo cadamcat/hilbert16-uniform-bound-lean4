@@ -1,81 +1,16 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.LocalElimination.Source.MixedForwardRoom
 import Hilbert16.LocalElimination.Source.PassiveRooms
 import Hilbert16.MixedLayers.FastAdmissibility
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.MixedClockPrimary
-import Hilbert16.MixedLayers.Pending.RetestMixedRegime
 import Hilbert16.MixedLayers.Pending.SmallAdmissible
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallCostGeometry
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.TerminalDescent
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.Pending.FastConstantsExist
-import Hilbert16.MixedLayers.Weighted.Pending.FastPassageExists
-import Hilbert16.MixedLayers.Weighted.Pending.SmallConstantsExist
-import Hilbert16.MixedLayers.Weighted.Pending.SmallPassageExists
-import Hilbert16.MixedLayers.Weighted.Pending.SmallZeroRates
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.RetestTransport
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.RawPackets.MixedForwardCohortSources
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.FastSourceChart
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedWeightedPlanUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveTerminalRetest
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SmallSourceChart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedSourceColumns
 /-! # The replays of the two weighted mixed charts
 
@@ -86,7 +21,6 @@ enter them. The three distinguished nodes are retained, so an inserted node
 contributes an identity transition.
 Source: `08-mixed.tex:519–815,918–1225,1366–1423`, `04-calculus.tex:1107–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -153,13 +87,6 @@ def SweptWeightedReplay (input : PrimitiveFlagMap (.mixed spec cert) C) (word : 
         ∃ X : MixedWeightedChart word replay, X.ColumnSweeps ∧ DispersalRooms free (X.dispersal X.array rfl) ∧
           PlanSeams S.oldNode (X.dispersal X.array rfl) ∧ RawSeams S.oldNode (X.dispersal X.array rfl)
 
-/-- The selected weighted dispersal is a replay on its own rooms. -/
-theorem SweptWeightedReplay.toPrimitiveReplay {input : PrimitiveFlagMap (.mixed spec cert) C} {word : List (Fin a)}
-    (swept : SweptWeightedReplay input word) : PrimitiveReplay input word := by
-  intro P B S free eligible D maps scales sub strict refs replay args
-  obtain ⟨X, _, rooms, seams, raw⟩ := swept eligible maps scales sub strict refs replay args
-  exact ⟨X.array, X.extension, X.dispersal X.array rfl, rooms, seams, raw⟩
-
 /-- A primitive with fast damping is replayed by the fast construction.
 Source: `08-mixed.tex:771–815,918–1225,1366–1423`, `04-calculus.tex:1107–1144`. -/
 theorem fastReplay_withColumns (damped : spec.damped = true) (G : MixedTreeCoefficients spec)
@@ -225,23 +152,5 @@ theorem smallReplay_withColumns (G : MixedTreeCoefficients spec) (compatible : (
       (.inr fun _ _ => rfl) _ terminal (weighted_frame X') W Ev,
     ⟨X'.boxRoom,X'.boxRoom_open,X'.germ_mem_boxRoom,fun j inserted => X'.unusedFamily_on_retest R node 0 g g' rfl rfl rfl
       (fastChartData A') (.inr fun _ _ => rfl) _ terminal j inserted⟩⟩
-
-/-- A primitive with fast damping is replayed by its fast chart. -/
-theorem fastReplay (damped : spec.damped = true) (G : MixedTreeCoefficients spec)
-    (Φ : MixedFastChartLibrary spec) (compatible : (mixedDampedSize G Φ).Compatible cert)
-    (A : PrimitiveFlagMap (.mixed spec cert) C) (word : List (Fin a)) (order : (mixedRegime A).order = .gt) :
-    PrimitiveReplay A word :=
-  SweptWeightedReplay.toPrimitiveReplay (fastReplay_withColumns damped G Φ compatible A word order)
-
-/-- A primitive with small slope is replayed by its small-slope chart. -/
-theorem smallReplay (G : MixedTreeCoefficients spec) (compatible : (mixedTreeSize G).Compatible cert)
-    (A : PrimitiveFlagMap (.mixed spec cert) C) (word : List (Fin a)) (order : (mixedRegime A).order = .lt) :
-    PrimitiveReplay A word :=
-  SweptWeightedReplay.toPrimitiveReplay (smallReplay_withColumns G compatible A word order)
-
-#print axioms fastReplay_withColumns
-#print axioms smallReplay_withColumns
-#print axioms fastReplay
-#print axioms smallReplay
 
 end Hilbert16.CleanRoom.Refinement

@@ -1,32 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CenteredRationalBins
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComparableAnalyticActual
-import Hilbert16.ScalarSubdivision.ComparableAnalyticExtensions
-import Hilbert16.ScalarSubdivision.ComparableCoefficientDefinability
 import Hilbert16.ScalarSubdivision.ComparableNormalizedRationalData
-import Hilbert16.ScalarSubdivision.ComparableRationalPolynomials
-import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
 import Hilbert16.ScalarSubdivision.RationalUniformBoxForms
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.ComparableAnalyticActual
 /-! # Uniform boxes on nonzero comparable scalar restrictions -/
 
 noncomputable section
@@ -130,7 +105,5 @@ theorem PreparedPoleBand.comparable_uniformBoxForm
   · intro v hv z hz
     rw [hradius] at hz
     exact hregular v hv z hz
-
-#print axioms PreparedPoleBand.comparable_uniformBoxForm
 
 end Hilbert16.ScalarSubdivision

@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.PacketCalculus.SourceOperandFringe
 import Hilbert16.PacketCalculus.Pending.SourcePairJetBounds
-import Hilbert16.PacketCalculus.Pending.SourceProductFactorSources
 import Hilbert16.PacketCalculus.Pending.SourceProductFiniteBounds
 import Hilbert16.PacketCalculus.Pending.SourceProductOmittedGap
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceChildEvaluations
-import Hilbert16.PacketCalculus.SourceOperandFringe
 import Hilbert16.PacketCalculus.SourceProductErrors
-import Hilbert16.PacketCalculus.SourceProductExpansions
-import Hilbert16.PacketCalculus.SourceProductPairs
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Uniform nonterminal omitted source pair estimates -/
 
 noncomputable section

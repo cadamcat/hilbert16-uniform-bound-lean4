@@ -1,9 +1,4 @@
 import Mathlib.Analysis.Complex.Schwarz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Schwarz bound of the rectified field in the fast variables

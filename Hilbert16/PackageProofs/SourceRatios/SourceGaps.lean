@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
 import Hilbert16.PackageProofs.SourceRatios.GapPersistence
 /-!
 # Gap levels from bounded drops at source points

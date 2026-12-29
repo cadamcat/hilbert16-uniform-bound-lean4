@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorAnalytic
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # A controlled family read about earlier anchors with its own ordinary tests
 
 A member of a controlled family is read about the anchor `min (path anchor) (cut + s)`: the same free logarithms,
@@ -25,7 +14,6 @@ threshold: the rooms have a common height, where the differentiated Taylor compa
 real part of the scale is bounded below on the rooms.
 Source: `02-flags.tex:288–336,602–630,793–805`; `04-calculus.tex:36–62,110–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -225,18 +213,6 @@ theorem testAtEarlier_cut (T : PacketTest F n b R) {s : ℝ} (positive : 0 < s) 
       T.workingAnchor - R.backstep :=
   add_sub_cancel_right _ _
 
-theorem testAtEarlier_anchor (T : PacketTest F n b R) {s : ℝ} (positive : 0 < s) :
-    (testAtEarlier T positive).path.anchor = earlierAnchor T s := rfl
-
-theorem testAtEarlier_freeLog (T : PacketTest F n b R) {s : ℝ} (positive : 0 < s) :
-    (testAtEarlier T positive).path.freeLog = T.path.freeLog := rfl
-
-theorem testAtEarlier_referenceLog (T : PacketTest F n b R) {s : ℝ} (positive : 0 < s) :
-    (testAtEarlier T positive).path.referenceLog = T.path.referenceLog := rfl
-
-theorem testAtEarlier_ordinary (T : PacketTest F n b R) {s : ℝ} (positive : 0 < s) :
-    (testAtEarlier T positive).ordinary = T.ordinary := rfl
-
 /-- Readiness of a clock-free threshold passes between a member and the member read about the earlier anchor. -/
 theorem testAtEarlier_ready_iff (T : PacketTest F n b R) {s : ℝ} (positive : 0 < s) {H : RateThreshold m}
     (free : H.ClockFree) (u : ℝ) : H.Ready (testAtEarlier T positive).path u ↔ H.Ready T.path u :=
@@ -321,13 +297,6 @@ def testsAtEarlier (A : ControlledPacketTests F b R ι) (tuned : ∀ i, TunedFre
   ordinary_room_drift := let ⟨K, hK⟩ := A.ordinary_room_drift
     ⟨K, fun i sign j z hz cut => hK i sign j z hz ((testAtEarlier_cut (A.test i) positive).symm.trans_le cut)⟩
 
-theorem testsAtEarlier_test (A : ControlledPacketTests F b R ι) (tuned : ∀ i, TunedFreeRules (A.test i).path)
-    {s : ℝ} (positive : 0 < s) (i : ι) :
-    (testsAtEarlier A tuned positive).test i = testAtEarlier (A.test i) positive := rfl
-
-theorem testsAtEarlier_threshold (A : ControlledPacketTests F b R ι) (tuned : ∀ i, TunedFreeRules (A.test i).path)
-    {s : ℝ} (positive : 0 < s) : (testsAtEarlier A tuned positive).threshold = rateGapThreshold A := rfl
-
 /-- The Taylor control of the ordinary tests is kept, with windows about the earlier anchors enlarged by the backstep. -/
 theorem testsAtEarlier_taylor (A : ControlledPacketTests F b R ι) (tuned : ∀ i, TunedFreeRules (A.test i).path)
     {s : ℝ} (positive : 0 < s) {M : ℕ} (T : Nonempty (OrdinaryTaylorControl A M)) :
@@ -335,8 +304,5 @@ theorem testsAtEarlier_taylor (A : ControlledPacketTests F b R ι) (tuned : ∀ 
   obtain ⟨T⟩ := T
   exact ⟨taylorNearAnchors (OrdinaryTaylorControlData.mono T fun i => (testAtEarlier_cut (A.test i) positive).ge)
     fun i => earlierAnchor_near (A.test i) positive⟩
-
-#print axioms testsAtEarlier
-#print axioms testsAtEarlier_taylor
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,14 +1,5 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryMonomialDerivative
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.BlockDerivative
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.JetInvariants
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # The eleven recipe slots as independent directional derivatives -/
 
 noncomputable section

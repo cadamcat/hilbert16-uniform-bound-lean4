@@ -1,8 +1,5 @@
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.ExpNegPow
-import Hilbert16.PackageProofs.PathEstimates.Construction.ExponentialJets
 import Hilbert16.PackageProofs.PathEstimates.Construction.RatioJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
+import Hilbert16.PackageProofs.PathEstimates.Construction.ExpNegPow
 /-!
 # Jets of the entire cap when the gap is not small
 

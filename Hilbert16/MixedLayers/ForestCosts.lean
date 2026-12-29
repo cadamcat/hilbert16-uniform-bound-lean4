@@ -1,14 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
+import Hilbert16.MixedLayers.ForestOps
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
+import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ForestOps
-import Hilbert16.MixedLayers.Forests
 /-!
 # Weights, gap costs and values of ordered mixed forests
 

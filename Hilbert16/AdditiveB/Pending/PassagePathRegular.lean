@@ -1,9 +1,3 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.InverseActionDeriv
-import Hilbert16.AdditiveB.PassageDefs
 import Hilbert16.AdditiveB.Pending.PassageActionRoom
 /-! # Regularity of the endpoint path of the residual passage -/
 

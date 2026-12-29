@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.GoodPhase
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SecondaryCosine
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
 import Hilbert16.PackageProofs.SourceRatios.CutoffGtEngine
-import Hilbert16.PackageProofs.SourceRatios.DomainStart
-import Hilbert16.PackageProofs.SourceRatios.FringeComparisons
-import Hilbert16.PackageProofs.SourceRatios.InnerSourceCosines
 import Hilbert16.PackageProofs.SourceRatios.LargeSlopeCosines
 import Hilbert16.PackageProofs.SourceRatios.LargeSlopeLog
-import Hilbert16.PackageProofs.SourceRatios.OuterCosine
-import Hilbert16.PackageProofs.SourceRatios.OuterLeadingCutoffs
-import Hilbert16.PackageProofs.SourceRatios.OuterRateInputs
-import Hilbert16.PackageProofs.SourceRatios.PointCutoffLog
 /-!
 # Pointwise cost and angular bounds for later leading children
 

@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 /-! # Growth on a single lateral band with two vertical ends
 
 After subtracting the middle phase of one lateral band the imaginary
@@ -10,7 +9,6 @@ of slope `−1`. The two terms pay the end bounds independently.
 Source: `03-separation.tex:435–499,1168–1209`,
 `04-calculus.tex:540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -82,7 +80,5 @@ theorem verticalMaximum {U : Set ℂ} {h L : ℂ → ℂ}
   unfold Φ
   rw [Complex.add_re]
   linarith [verticalBarrier_upper left, verticalBarrier_upper right]
-
-#print axioms verticalMaximum
 
 end Hilbert16.CleanRoom.Route

@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
 import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDensity
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.MovingCenter
 import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
 /-! # Dense physical coverage by the open clock bands of regular pole bases -/
 
 noncomputable section

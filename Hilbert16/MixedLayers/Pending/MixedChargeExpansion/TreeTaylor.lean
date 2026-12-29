@@ -1,22 +1,7 @@
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ContourBase
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterSeries
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.WeightBound
 import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
 /-! # Reordering the weighted tree and Taylor series -/
 
 noncomputable section

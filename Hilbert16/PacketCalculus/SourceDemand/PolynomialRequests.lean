@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.SourceDemand.CanonicalPlan
-import Hilbert16.PacketCalculus.SourceDemand.CanonicalRequests
-import Hilbert16.PacketCalculus.SourceDemand.CapSensitivity
 /-!
 # Captured polynomial demands
 
@@ -40,12 +30,6 @@ def polyCapturedControlPlan (A : PacketTuple C s) (p : PacketPolynomial s)
     (D : PacketData C) (R : PacketRequest m n k b) :
     PlannedPacketRequest (polyOrdinaryTerminalCore A p) R :=
   canonicalPlan (polyControlPlan A p D) R
-
-/-- The polynomial side demand at the captured finite control request. -/
-def polyCapturedSideNeed (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) (D : PacketData C) (R : PacketRequest m n k b) (K : ℝ) : ℝ :=
-  polySideNeed { A with evaluationMap := evalMap } p (polyDemandCapture A p D R) K
 
 /-- The complete prepared and raised base demand before cap restriction.
 The arbitrary input plans and maps are read only at the canonical request. -/

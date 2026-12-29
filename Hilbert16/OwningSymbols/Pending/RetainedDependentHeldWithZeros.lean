@@ -1,42 +1,14 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
 import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
 import Hilbert16.OwningSymbols.Pending.SeriesPrefixAtOrBeyond
 import Hilbert16.OwningSymbols.Pending.SymbolRootOwnedEntries
 import Hilbert16.OwningSymbols.Pending.SymbolRootRequestPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
 /-! # Held demands of the selected dependent owning symbol
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -81,8 +53,5 @@ theorem retainedDependent_preservesZeroAtOrBeyond (C : PacketCore Tag F n b)
   · intro a
     exact within a
   · exact (symbolDemand_underZeroPrefix C hi earlier input).atOrBeyond
-
-#print axioms retainedDependent_heldWithZeros
-#print axioms retainedDependent_preservesZeroAtOrBeyond
 
 end Hilbert16.RetestCompatibility.DerivativePassive

@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.FixedColumnMaximum
-import Hilbert16.Separation.WeightedCorrection
 import Hilbert16.Separation.WeightedFrontier
-import Hilbert16.Separation.WeightedRealBounds
 /-!
 The original coupled growth cancels the damping on the whole fixed-cut
 closure. The reference-scale comparison then gives the weighted growth
@@ -169,9 +158,3 @@ theorem norm_coupledWeightedValue_le_boundary_add_correction
     (fun w hw => norm_coupledWeightedValue_le_on_cut_frontier B growth L i H hH hw) herror hz
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.damped_proxy_value_le_on_cut_closure
-#print axioms Hilbert16.Separation.norm_coupledWeightedValue_le_growth_on_cut_closure
-#print axioms Hilbert16.Separation.exists_proxy_reference_scale_bound_on_closure_tail
-#print axioms Hilbert16.Separation.exists_coupledWeightedValue_growth_on_cut_tail
-#print axioms Hilbert16.Separation.norm_coupledWeightedValue_le_boundary_add_correction

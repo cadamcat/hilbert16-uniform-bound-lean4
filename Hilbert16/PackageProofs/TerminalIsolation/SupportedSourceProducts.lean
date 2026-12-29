@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PackageProofs.TerminalIsolation.ThresholdTransport
 import Hilbert16.PackageProofs.TerminalIsolation.SourceProducts
 import Hilbert16.PackageProofs.TerminalIsolation.SourceRoomRestriction
-import Hilbert16.PackageProofs.TerminalIsolation.ThresholdTransport
 /-!
 # Supported half-precision products with the original source data
 

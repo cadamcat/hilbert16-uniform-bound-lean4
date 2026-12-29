@@ -1,47 +1,15 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
+import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.RetainedSourceProduct
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedSources
 import Hilbert16.OneRateLayers.Pending.EventuallyForallList
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolyInputSideNeed
+import Hilbert16.PacketCalculus.Pending.PolyRawAffineLoss
 import Hilbert16.PacketCalculus.Pending.PolySourceListOrigin
-import Hilbert16.PacketCalculus.PolyAssembly
-import Hilbert16.PacketCalculus.PolyAssemblyBase
 import Hilbert16.PacketCalculus.PolyBundledSource
-import Hilbert16.PacketCalculus.PolyOccurrenceCoverage
-import Hilbert16.PacketCalculus.PolyRawSourceTransport
-import Hilbert16.PacketCalculus.PolySourceLists
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.Blueprint.Pending.RetainedSourceProduct
 /-!
 # Raw sources of the polynomial raws
 -/
@@ -1310,7 +1278,5 @@ theorem polyRawSources_exists {R Q : PacketRequest m n k b}
         ((bundledFor i sign j s_atom α ha word hw direction).get q).base_join }⟩
 
 end Leaves
-
-#print axioms polyRawSources_exists
 
 end Hilbert16.PacketCalculus

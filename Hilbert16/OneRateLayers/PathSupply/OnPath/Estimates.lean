@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathHorizontalPhase
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxDerived
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxGood
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxInduction
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxSetup
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxValues
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealInduction
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
+import Hilbert16.Blueprint.FlagCalculus.PathHorizontalPhase
 import Hilbert16.OneRateLayers.PathSupply.OnPath.Uniform
 /-!
 # Real and angular estimates far out on each selected path

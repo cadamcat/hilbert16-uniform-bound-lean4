@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # The actual deepened displayed transition belongs to the base request -/
 
 noncomputable section
@@ -20,29 +8,6 @@ noncomputable section
 namespace Hilbert16.ExponentialMonomial
 
 open Hilbert16.Blueprint Hilbert16.PacketCalculus
-
-/-- Refinement retains the actual deepened source transition.
-Insert t in the mapped half of displayedSourceTransitions, then use the
-transition component of h_src. Keep all transition data except its budget.
-Source: 04-calculus.tex:291–308,315–346. -/
-theorem displayedDeepTransition_mem_source {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    {R Q : PacketRequest m n k b}
-    (h_src : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    (t : TransitionRequest m) (ht : t ∈ R.transitions) :
-    { t with budget := max 0 t.budget + displayedTransitionDepth C γ t } ∈ Q.transitions := by
-  have hmem : { t with budget := max 0 t.budget + displayedTransitionDepth C γ t } ∈
-      (displayedSourceRequest F C γ scaleCoeff scaleRep R).transitions := by
-    apply List.mem_append_left
-    show { t with budget := max 0 t.budget + displayedTransitionDepth C γ t } ∈
-      displayedSourceTransitions C γ R
-    unfold displayedSourceTransitions
-    exact List.mem_append_right _ (List.mem_map.mpr ⟨t, ht, rfl⟩)
-  exact h_src.2.2.2.2.2.2.1 _ hmem
-
 
 section FactorOccurrences
 

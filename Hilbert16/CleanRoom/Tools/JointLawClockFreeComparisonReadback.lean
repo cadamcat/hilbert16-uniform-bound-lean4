@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
 /-! # Numerical comparisons of the same reference functions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -28,8 +26,5 @@ theorem RateThreshold.ready_iff_of_clockFree (H : RateThreshold m) (clockFree : 
   · intro ready e held
     rw [e.1.eval_eq_of_clockFree (clockFree e held) same u]
     exact ready e held
-
-#print axioms RateExpression.eval_eq_of_clockFree
-#print axioms RateThreshold.ready_iff_of_clockFree
 
 end Hilbert16.Blueprint

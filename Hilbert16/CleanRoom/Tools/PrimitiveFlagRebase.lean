@@ -1,16 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FloorEligibility
 import Hilbert16.CleanRoom.Tools.PrimitiveOrdinaryRebase
-import Hilbert16.CleanRoom.Tools.RetainedSequenceRebase
 /-! The numerical extension of an active chart is based again on
 its earlier primitive reference clock. The added coordinates and
 their ordinary germ functions agree on the two charts.
 Source: `04-calculus.tex:1121–1135`, `05-elimination.tex:593–605,636–673`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.FloorPlan
@@ -71,7 +64,5 @@ theorem reference_rebase (S : FlagSaturation O) (O' : OrdinaryFlag F n')
   obtain ⟨t,W,g,size,ht,nodes,frees,signature,node,freeEq,clockEq,eligible,ordinary,freeValues,rowEq⟩ :=
     rebase_ordinary S O' free keep retain center rows s clock hs hc Q sat old oldBg newFree newBg
   exact ⟨s ∘ t,W,g,size,hs.comp ht,nodes,frees,signature,node,freeEq,clockEq,eligible,ordinary,freeValues,rowEq⟩
-
-#print axioms reference_rebase
 
 end Hilbert16.CleanRoom.FloorPlan

@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Pending.PathHorizontalOfDefect
 import Hilbert16.Blueprint.Pending.PathLogarithmDefect
+import Hilbert16.Blueprint.Pending.PathHorizontalOfDefect
 /-!
 # Path estimates with their horizontal phase
 

@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.LogarithmInsertion
 /-!
 # Composition of exact flag extensions
@@ -109,15 +106,5 @@ def RetainingExtension.trans {m k n : ℕ} {F : FlagSignature m k} {A : Ordinary
     intro q i
     rw [Function.Embedding.trans_apply, D.retained_values, E.retained_values]
     rfl
-
-/-- A saturated retaining extension is precisely a saturation certificate. -/
-def RetainingExtension.saturation {m k n : ℕ} {F : FlagSignature m k} {A : OrdinaryFlag F n}
-    (E : RetainingExtension A) (h : Saturated E.flag.sequence) : FlagSaturation A where
-  toFlagExtension := E.toFlagExtension
-  saturated := h
-  retainedOrdinary := E.retainedOrdinary
-  retained_values := E.retained_values
-
-#print axioms RetainingExtension.trans
 
 end Hilbert16.FlagSequences

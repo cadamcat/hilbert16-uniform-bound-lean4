@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.NewLabelDomains
-import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.Pending.SummandRequests
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumAtlasDef
 import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.FormalArray
+import Hilbert16.OwningSymbols.SumAtlasDef
 /-!
 # The demand of a sum tail fits item by item
 
@@ -311,18 +292,6 @@ private theorem sumFit_mem_transition_base (C : PacketCore Tag F n b) (V₁ V₂
   show U ∈ sumFitTransitionList C V₁ V₂ Ys t
   unfold sumFitTransitionList
   exact List.mem_append_left _ (List.mem_append_left _ (List.mem_flatMap.mpr ⟨Y, hY, h⟩))
-
-private theorem sumFit_mem_transition_child_label (C : PacketCore Tag F n b)
-    (V₁ V₂ : PacketAtlas Tag F n b) (Ys : List (ItemDomainLists m n b)) {Y : ItemDomainLists m n b}
-    (hY : Y ∈ Ys) (t : TransitionRequest m) (a : ℝ) (ha : a ∈ sumFitChildren V₁ V₂ t)
-    {U : Set (ComplexSpace n)} (h : U ∈ Y.baseLabel C (sumFitChildLabel t a)) :
-    U ∈ (sumFitLists C V₁ V₂ Ys).baseTransition C t := by
-  unfold ItemDomainLists.baseTransition
-  refine List.mem_append_right _ ?_
-  show U ∈ sumFitTransitionList C V₁ V₂ Ys t
-  unfold sumFitTransitionList
-  refine List.mem_append_left _ (List.mem_append_right _ ?_)
-  exact List.mem_flatMap.mpr ⟨a, ha, List.mem_append_right _ (List.mem_flatMap.mpr ⟨Y, hY, h⟩)⟩
 
 private theorem sumFit_mem_transition_child_use (C : PacketCore Tag F n b)
     (V₁ V₂ : PacketAtlas Tag F n b) (Ys : List (ItemDomainLists m n b)) {Y : ItemDomainLists m n b}

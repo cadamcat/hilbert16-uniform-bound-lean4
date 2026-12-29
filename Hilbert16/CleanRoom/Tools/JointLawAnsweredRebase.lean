@@ -1,75 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticHistoriesOnNativeReply
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticPreparedRebase
-import Hilbert16.CleanRoom.Tools.JointLawAnchorsFromReadyReply
 import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawCertifiedReplyFamily
-import Hilbert16.CleanRoom.Tools.JointLawCofinalRebaseReadback
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
-import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFittedFamilyReanchor
-import Hilbert16.CleanRoom.Tools.JointLawFittedReplyReadback
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawLowerNativeAnchors
-import Hilbert16.CleanRoom.Tools.JointLawNativeLaterDemand
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialReplyHistoryExact
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawProfiledAnchorTaylor
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Tools.JointLawCertifiedReplyFamily
+import Hilbert16.CleanRoom.Tools.JointLawFittedFamilyReanchor
+import Hilbert16.CleanRoom.Tools.JointLawCofinalRebaseReadback
+import Hilbert16.CleanRoom.Tools.JointLawFittedReplyReadback
 /-! # The later families of a scalar with answered requests
 
 A later finite request first takes its later answer. The context then continues its own family at raised controls,
@@ -79,7 +15,6 @@ ordinary room of the later request, so that the later answer holds on these test
 Source: `02-flags.tex:581–630,659–697`; `03-separation.tex:91–112,142–147,191–205,1211–1287,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -272,8 +207,6 @@ theorem AnsweredSetup.preparedRebases (S : AnsweredSetup Ctx P)
   · rw [onTests]
     exact fun i sign j z here _ => inside i sign j (readA.domains i sign j here)
 
-#print axioms AnsweredSetup.preparedRebases
-
 end Hilbert16.CleanRoom.JointGrowth
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -287,102 +220,5 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {plan : ∀ R, PlannedPacketRequest Out R} {V : PacketAvailability Out plan}
 
 local notation "rate" => Ctx.uniform_forward_anchors.rateConstant
-
-/-- The state recorder for the literal reply on the selected cofinal family. -/
-def PreparedScalarAnswers.RebaseRecording (P : PreparedScalarAnswers Ctx.carrier Out growth) (a : P.Answer)
-    (source : SelectedHistoryFamily Ctx.availability rate Q) (index : ℕ → ℕ)
-    (B : ControlledPacketTests F b (P.admission a) ℕ) (seed : ∀ q, PacketFlagEvaluation Out (B.test q))
-    (base : V.History → Ctx.availability.History) : Prop :=
-    let A := P.reading a B
-    let flags : ∀ q, PacketFlagEvaluation Out (A.test q) :=
-        fun q => weakenFlag (seed q) (refines_replyReference (P.working a) (P.reserve_nonnegative a))
-    ∀ O : FlagPacketResponse A flags, O.family = A →
-        ∃ history : ℕ → V.History, (∀ q, base (history q) = source.history (index q)) ∧
-          ∀ q, V.state (history q) =
-            ⟨P.working a, O.family.reindex (fun _ => q), fun _ => O.evaluation q, O.bounds.reindex (fun _ => q)⟩
-
-/-- The recorded states on the literal reply keep the native family's exact
-cofinal certificate and the original indices. -/
-theorem PreparedScalarAnswers.certifiedRebase (P : PreparedScalarAnswers Ctx.carrier Out growth) (a : P.Answer)
-    (source : SelectedHistoryFamily Ctx.availability rate Q)
-    (certified : Ctx.uniform_forward_anchors.certified Q source)
-    (index : ℕ → ℕ) (cofinal : Tendsto index atTop atTop)
-    (B : ControlledPacketTests F b (P.admission a) ℕ)
-    (angular : B.InAngularRooms) (carried : Ctx.carrier.Carries B)
-    (backstep : (P.admission a).backstep ≤ Q.backstep) (paid : requested.Refines (P.working a))
-    (same : ∀ q, (source.family.test (index q)).SameInputs (B.test q))
-    (anchor : ∀ q, (source.family.test (index q)).workingAnchor ≤ (B.test q).workingAnchor)
-    (threshold : B.threshold = source.family.threshold)
-    (seed : ∀ q, PacketFlagEvaluation Out (B.test q))
-    (base : V.History → Ctx.availability.History)
-    (record : P.RebaseRecording a source index B seed base) :
-    ∃ S : SelectedHistoryFamily V rate (P.working a),
-      S.family = P.reading a B ∧ S.Exact ∧ S.StartFloor ∧ S.GrowthAt requested growth ∧
-        Ctx.uniform_forward_anchors.CofinalTransportCertificate base S growth := by
-  let A := P.reading a B
-  let fit := refines_replyReference (P.working a) (P.reserve_nonnegative a)
-  let flags : ∀ q, PacketFlagEvaluation Out (A.test q) := fun q => weakenFlag (seed q) fit
-  have rooms : A.InAngularRooms := ControlledPacketTests.InAngularRooms.of_refines fit (fun _ => rfl) angular
-  have shorter : (P.working a).backstep ≤ Q.backstep := fit.2.2.2.2.2.2.2.2.2.2.1.trans backstep
-  have readThreshold : A.threshold = source.family.threshold := threshold
-  obtain ⟨O, family, _, grows, _, _, _, _⟩ := P.reply a ℕ B angular carried flags
-  obtain ⟨history, projected, recorded⟩ := record O family
-  obtain ⟨S, output, _, exactStates, floor, growthAt, certificate⟩ :=
-    certifiedFamily_of_selected_reply_onCofinal source certified index cofinal A rooms shorter paid
-      same anchor (fun e here => ⟨e, readThreshold ▸ here, rfl⟩) (fun e here => ⟨e, readThreshold.symm ▸ here, rfl⟩)
-      O (O.keepsJoins_of_family_eq family) history base projected recorded growth grows
-  exact ⟨S, output.trans family, exactStates, floor, growthAt, certificate⟩
-
-#print axioms PreparedScalarAnswers.certifiedRebase
-
-
-/-- Fit the selected cofinal family's native tests to the admission before
-the literal reply is recorded. The selected indices are retained in its
-certificate. -/
-theorem PreparedScalarAnswers.certifiedRebase_at_bounded_anchors
-    (P : PreparedScalarAnswers Ctx.carrier Out growth) (a : P.Answer)
-    (source : SelectedHistoryFamily Ctx.availability rate Q)
-    (certified : Ctx.uniform_forward_anchors.certified Q source)
-    (index : ℕ → ℕ) (cofinal : Tendsto index atTop atTop)
-    (carried : CarriedHistories Ctx Ctx.availability)
-    {U W : PacketRequest m n k b} (old : ControlledPacketTests F b U ℕ)
-    (A : ControlledPacketTests F b W ℕ) (angular : A.InAngularRooms)
-    (seed : ∀ i, PacketFlagEvaluation Out (A.test i))
-    (fit : (P.admission a).Refines W) (order : (P.admission a).taylorOrder ≤ W.jetOrder)
-    (backstep : (P.admission a).backstep ≤ Q.backstep) (paid : requested.Refines (P.working a))
-    (nativePath : ∀ i, SamePacketPath (source.family.test (index i)) (A.test i))
-    (nativeAnchor : ∀ i, (source.family.test (index i)).workingAnchor ≤ (A.test i).workingAnchor)
-    (nativeStart : ∀ i, (source.family.test (index i)).geometry.commonStart ≤ (A.test i).geometry.commonStart)
-    (nativeSide : ∀ i, (A.test i).geometry.sidePower ≤ (source.family.test (index i)).geometry.sidePower)
-    (nativeThreshold : A.threshold = source.family.threshold) (delay : ℝ)
-    (bounded : ∀ i, (A.test i).workingAnchor ≤ (old.test i).workingAnchor + delay)
-    (same : ∀ i, SamePacketPath (old.test i) (A.test i))
-    (angles : ∀ i j, j ∈ U.retainedJoins → (A.test i).geometry.epsilon j = (old.test i).geometry.epsilon j)
-    (contours : ∀ i sign j, j ∈ U.retainedJoins → ∀ u,
-      (A.test i).geometry.commonStart < u → (old.test i).geometry.commonStart < u →
-      ((A.test i).geometry.room sign j).good u = ((old.test i).geometry.room sign j).good u) :
-    ∃ (B : ControlledPacketTests F b (P.admission a) ℕ) (flags : ∀ i, PacketFlagEvaluation Out (B.test i)),
-      RoomComparisonReadback A B ∧ (∀ i, (flags i).lift = (seed i).lift) ∧
-      ∀ (base : V.History → Ctx.availability.History), P.RebaseRecording a source index B flags base →
-        ∃ S : SelectedHistoryFamily V rate (P.working a),
-          S.family = P.reading a B ∧ S.Exact ∧ S.StartFloor ∧ S.GrowthAt requested growth ∧
-            Ctx.uniform_forward_anchors.CofinalTransportCertificate base S growth := by
-  obtain ⟨B, flags, rooms, taylor, read, kept, _⟩ :=
-    prepareLaterNativeFamily_at_bounded_anchors old A angular seed fit order delay bounded same angles contours
-  have path (i : ℕ) : SamePacketPath (source.family.test (index i)) (B.test i) :=
-    concatenatePath (nativePath i) (kept i).1
-  have anchor (i : ℕ) : (source.family.test (index i)).workingAnchor ≤ (B.test i).workingAnchor :=
-    (nativeAnchor i).trans (kept i).2.1
-  have start (i : ℕ) : (source.family.test (index i)).geometry.commonStart ≤ (B.test i).geometry.commonStart := by
-    refine (nativeStart i).trans ?_
-    rw [(A.test i).geometry_backstep, (B.test i).geometry_backstep]
-    exact sub_le_sub (kept i).2.1 fit.2.2.2.2.2.2.2.2.2.2.1
-  have held := carried.carries_family source.history source.request source.tests index path start
-    (fun i => (read.side_power i).trans (nativeSide i)) taylor
-  refine ⟨B, flags, read, fun i => (kept i).2.2.2.2.2.1, fun base record => ?_⟩
-  exact P.certifiedRebase a source certified index cofinal B rooms held backstep paid path anchor
-    (read.threshold.trans nativeThreshold) flags base record
-
-#print axioms PreparedScalarAnswers.certifiedRebase_at_bounded_anchors
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

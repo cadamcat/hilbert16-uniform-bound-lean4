@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedDependentGap
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Real estimates from the already ordered reference suffix -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -169,10 +163,6 @@ theorem dependentGap_of_referenceTailBounds {i j c : Fin m}
     (zero_le_one.trans (one.trans hc.2)) speeds bg dBg
   exact finish _ _ _ _ hc.1 hc.2 gap.1 gap.2
 
-#print axioms dependentRow_of_referenceTailBounds
-#print axioms dependentGap_of_referenceTailBounds
-#print axioms ReferenceTailBounds.prepend
-
 variable {n : ℕ} {b : Space n} {R : PacketRequest m n k b} {ι : Type}
 
 /-- The retained free logarithm and its speed read their original numerical
@@ -228,8 +218,5 @@ theorem controlledFamily_freeGapFloor (A : ControlledPacketTests F b R ι)
   have speedReady : floor ≤ old.rate i t + -1 * old.rate j t := ready speedFloor (by simp [H])
   rw [sameLog i freeI, sameLog j freeJ, sameRate i freeI, sameRate j freeJ]
   exact ⟨by linarith only [logReady], by linarith only [speedReady]⟩
-
-#print axioms controlledFamily_freeReferenceFloor
-#print axioms controlledFamily_freeGapFloor
 
 end Hilbert16.CleanRoom

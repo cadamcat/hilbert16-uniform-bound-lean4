@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.JetAgree
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.OrdinaryRaise
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.ContinueAllShiftsGeometryData
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.IndexedControlledFamily
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
 /-! # Continued ordinary tests with their chosen angular geometry -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.FrameDispersal
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers

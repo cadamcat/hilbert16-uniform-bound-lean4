@@ -1,13 +1,5 @@
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FamilyTransition
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TermTransitionEarly
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagTransition
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FamilyTransition
 /-! # The transition of a finite family of prefactor terms with early perturbations -/
 
 noncomputable section

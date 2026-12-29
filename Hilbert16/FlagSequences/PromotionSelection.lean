@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.HeightDecisions
 import Hilbert16.FlagSequences.InitialPromotion
-import Hilbert16.FlagSequences.PromotionResidual
 /-!
 # Height selection after ordinary insertion
 
@@ -51,20 +45,5 @@ def InitialOrdinaryPromotion.reindex {m k n : ℕ} {F : FlagSignature m k}
   residualLinear := E.residualLinear
   residualConstant := E.residualConstant
   logarithm := fun q => E.logarithm (σ q)
-
-/-- Initial promotion supplies an actual height-selected free extension,
-ready for saturation with protection of all old free scales.
-Source: 02-flags.tex:159–183. -/
-theorem heightSelected_initial_ordinary_promotion {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (coordinate : Fin n) (sign : Bool)
-    (hzero : Tendsto (fun q => A.ordinary q coordinate) atTop (𝓝 0))
-    (hsign : ∀ q, 0 < lateralSign sign * A.ordinary q coordinate) :
-    ∃ E : InitialOrdinaryPromotion A coordinate, HeightSeparated E.flag.sequence := by
-  obtain ⟨E⟩ := initial_ordinary_promotion A coordinate sign hzero hsign
-  obtain ⟨σ, hσ, hselected⟩ := exists_heightSeparated_subsequence E.flag.sequence
-  exact ⟨E.reindex σ hσ, hselected⟩
-
-#print axioms InitialOrdinaryPromotion.reindex
-#print axioms heightSelected_initial_ordinary_promotion
 
 end Hilbert16.FlagSequences

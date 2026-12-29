@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
 import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 /-! # Held items of the three-branch preparation of a map extension
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,280–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FrameMaps
@@ -75,7 +58,5 @@ theorem extensionPreparation_keepsHeld {C P Q : PacketCore Tag F n b}
   exact PreparationKeepsHeld.unionReq
     (PreparationKeepsHeld.unionReq law mapLaw (fun R => (joins R).1) mapJoins) composite
     pairJoins (fun R => (joins _).1.trans (mapJoins R)) zeros kept
-
-#print axioms extensionPreparation_keepsHeld
 
 end Hilbert16.FrameMaps

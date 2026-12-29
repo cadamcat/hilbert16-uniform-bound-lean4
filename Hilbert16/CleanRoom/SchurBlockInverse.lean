@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Normed.Operator.Prod
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
-import Mathlib.Tactic.LinearCombination
 /-! # Inverting the completed lower and transverse blocks -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -128,8 +126,5 @@ theorem completedBlockJacobian_inverse_norm {A : E →L[ℝ] E} {b : E}
   change ‖(A.inverse (z.1 - u • b), u)‖ ≤ max lowerBound parameterBound * ‖z‖
   rw [Prod.norm_def, Real.norm_eq_abs, max_mul_of_nonneg _ _ (norm_nonneg _)]
   exact max_le_max lowerEstimate parameterEstimate
-
-#print axioms completedBlockJacobian_inverse
-#print axioms completedBlockJacobian_inverse_norm
 
 end Hilbert16.CleanRoom

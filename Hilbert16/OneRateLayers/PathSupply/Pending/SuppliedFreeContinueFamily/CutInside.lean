@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # An angular geometry cut inside an earlier geometry on the same path -/
 

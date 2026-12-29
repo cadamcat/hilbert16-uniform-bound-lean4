@@ -1,30 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixBallFormal
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.FiniteBinGrowth
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.InnerClockMotion
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.LargePrefactorOrdAnalytic
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.LargePrefactorUnitBound
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.ShiftedOrdinaryAnalyticGrowth
-import Hilbert16.AdditiveA.Pending.PrefixOuterFringeExtract
 import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.Pending.PrefixWeightedScaleBase
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The primary outer-bin scale bound on the prefix domain alone
 -/

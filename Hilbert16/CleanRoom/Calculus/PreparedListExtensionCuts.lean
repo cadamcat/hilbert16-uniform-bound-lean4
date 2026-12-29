@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedListExtensionSelections
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
 /-! # The selected cuts and replies of a prepared list extension -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListRule
@@ -111,8 +95,5 @@ theorem preparedCuts_canonical (a : S.Answer) (R : PacketRequest m n k b) : ∀ 
       (sourcePrefixTruncation (extendedList Y Z q).core.tree t.sign t.band t.prefixValues t.budget).terms
   | some x, _, _, _, t, _ => S.cuts_canonical a x _ t _
   | none, _, _, _, _, _ => rfl
-
-#print axioms preparedCuts_chosen
-#print axioms preparedCuts_canonical
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

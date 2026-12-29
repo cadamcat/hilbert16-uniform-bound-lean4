@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentTransfer
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CenterSource
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.RightAdmission
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.RightScalars
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.RightSlow
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.RightSource
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveInfiniteRatioClocks
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveBRightSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-! # Concrete plan on the admitted right source
 
 The right source is fixed before the terminal cut. Admission keeps the
@@ -25,7 +7,6 @@ concrete plan of that same kernel.
 Source: 10-terminal.tex:973–1029; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalAnnuli
@@ -124,32 +105,5 @@ theorem InfiniteRatioCenterData.right_kernel_admission_with_forwardPlan {x : ℕ
       ⟨by linarith only [hstart, mul_nonneg hh ht.1],
         by linarith only [hsum, mul_le_of_le_one_right hh ht.2]⟩
     exact ((hfull _ hu).1.trans (half_lt_self Q.room.inRad_pos)).trans Q.room.inRad_lt_bound
-
-theorem InfiniteRatioCenterData.right_kernel_admission_with_concretePlan {x : ℕ → Space a}
-    (D : InfiniteRatioCenterData C x) (hx : ∀ n, x n ∈ K.domain)
-    (hr : Tendsto (fun n => (C.layout (x n)).2.1 / (C.layout (x n)).1) atTop atTop)
-    (k : ℕ) (hk : 2 ≤ k) (Tmin : ℝ) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ M : ℝ,
-      ∃ (R : SegmentFieldRoom S D.reference (positiveSlow S.slow D.slowLimit) D.ordinaryLimit 0 M)
-        (Q : SegmentKernel R), PrimitiveLibraryConcretePlanSources Q.library ∧
-        ∃ T : ℝ, Tmin ≤ T ∧ 0 < T ∧
-        Tendsto (fun n => rightActionLength C (x (D.subsequence (σ n))) k T) atTop atTop ∧
-        Tendsto (fun n => rightParameters C (x (D.subsequence (σ n))) k T) atTop
-          (𝓝 (normalCenter S (positiveSlow S.slow D.slowLimit) D.ordinaryLimit 0 M)) ∧
-        ∀ᶠ n in atTop,
-          let old := x (D.subsequence (σ n))
-          T ≤ rightStart C old k ∧ rightStart C old k ≤ additiveBActionLength C old - T ∧
-          segmentPoint C old D.reference (rightStart C old k) (rightActionLength C old k T) ∈ Q.room.domain ∧
-          (∀ u ∈ Icc T (additiveBActionLength C old - T),
-            let (q, Q₀, δ₀, _, e, d, _, _) := C.layout old
-            let v := additiveBActionPoint C old u
-            |additiveBActionState C old u - D.reference| < Q.room.inRad / 2 ∧
-            ‖additiveLeftProfiles S.left S.leftPower q δ₀ v e‖ < Q.room.amp / 2 ∧
-            ‖additiveRightProfiles S.right S.rightPower q Q₀ δ₀ v d‖ < Q.room.amp / 2) ∧
-          Q.room.kernel.transfer (segmentPoint C old D.reference
-            (rightStart C old k) (rightActionLength C old k T)) =
-            additiveBActionState C old (additiveBActionLength C old - T) - D.reference := by
-  obtain ⟨σ, hσ, M, R, Q, hQ, hrest⟩ := D.right_kernel_admission_with_forwardPlan hx hr k hk Tmin
-  exact ⟨σ, hσ, M, R, Q, hQ.concretePlans, hrest⟩
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

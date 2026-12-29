@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketRealizations
 /-! # Restricting nonterminal raw domains to their own band rooms -/
 
 noncomputable section
@@ -197,19 +193,5 @@ theorem exists_evaluation_rawDomains_in_rooms_covered {Tag : Type} {m n k : ℕ}
     have hz2 : z ∈ rawDomainRoom T sign ⟨j.castSucc, α⟩ := hz.2
     rw [rawDomainRoom_castSucc] at hz2
     exact hz2
-
-/-- Forget the terminal lift and pointwise coverage after restriction.
-Source: 03-separation.tex:91–147 and 04-calculus.tex:95–109,141–158. -/
-theorem exists_evaluation_rawDomains_in_rooms {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} (E : PacketEvaluation C T) :
-    ∃ E' : PacketEvaluation C T,
-      E'.lift = E.lift ∧
-      (∀ l sign α w z, (E'.backgroundRaw l sign α).jet w z =
-        (E.backgroundRaw l sign α).jet w z) ∧
-      ∀ sign (j : Fin m) (α : Space j.val),
-        E'.domain sign ⟨j.castSucc, α⟩ ⊆ (T.geometry.room sign j).domain := by
-  obtain ⟨E', same, bg, _, _, rooms⟩ := exists_evaluation_rawDomains_in_rooms_covered E
-  exact ⟨E', same, bg, rooms⟩
 
 end Hilbert16.AdditiveA

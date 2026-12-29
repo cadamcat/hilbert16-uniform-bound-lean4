@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
 import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.MapProperties
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.OrdinaryPull
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Ordinary changes on the actually selected prepared fields -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Move
@@ -93,19 +72,6 @@ def slots (i : Fin (d + 1)) : RealPacketField Tag F l c :=
 def regime : PacketRegimeWitness (step.slots 0).core :=
   step.along.choose
 
-theorem positive (i : Fin (d + 1)) (positive : (Y i).Positive) : (step.slots i).Positive := by
-  intro sign ν neg
-  have germ := (step.pulled i).2.2.2.2.2.2.2.2.2.1 sign ν
-  let f : Germ (𝓝 b) ℂ := ((Y i).core.tree.array sign).coeff ν
-  have zero : f = 0 := congrArg Subtype.val (positive sign ν neg)
-  have representative : ((Quotient.out f : Space n → ℂ) : Germ (𝓝 b) ℂ) = 0 :=
-    (Quotient.out_eq f).trans zero
-  apply Subtype.ext
-  exact germ.trans (Germ.coe_eq.mpr (M.ordinary_tends.eventually (Germ.coe_eq.mp representative)))
-
-theorem ready (positive : (Y 0).Positive) : PreparedRawReady LaterWords step.slots :=
-  ⟨step.prepared, step.positive 0 positive, step.compatible, step.domains⟩
-
 /-- This actual ordinary move preserves the free inputs and the scales
 of the literal substituted scalar. Source: `05-elimination.tex:35–58,723–748`. -/
 def scalarMap (i : Fin (d + 1)) : RealPacketMap (Y i) (step.slots i) where
@@ -119,20 +85,6 @@ def scalarMap (i : Fin (d + 1)) : RealPacketMap (Y i) (step.slots i) where
   free_input := fun x _ j => M.free x j
   current_scale x hx j :=
     (congrFun (Stage.scalar_scale _ x hx).2 j).symm.trans (congrFun ((step.pulled i).2.2.1 x hx).2 j)
-
-/-- An old calculation provides the same chosen ordinary substitution when
-its selected cores are also recorded by the prepared law.
-Source: `04-calculus.tex:95–127,223–241,1107–1137`. -/
-def of_fixed (ok : (M.calculate Y).isSome)
-    (prepared : PreparedRecorded LaterWords ((M.slots Y ok 0).core) (fun i => (M.slots Y ok i).core))
-    (clock : ℕ → ℕ) (strict : StrictMono clock)
-    (along : RegimeAt (M.slots Y ok 0).core (M.sample k (B.point ∘ clock))) : PreparedMove LaterWords M Y B :=
-  ⟨fun i => (M.slots Y ok i).core, prepared, (M.ready Y ok).2.2.1, (M.ready Y ok).2.2.2,
-    ((M.calculate Y).get ok).property.2, clock, strict, along⟩
-
-#print axioms PreparedMove.positive
-#print axioms PreparedMove.scalarMap
-#print axioms PreparedMove.of_fixed
 
 end PreparedMove
 

@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.FormalRules
 import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixCollision
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixPair
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixReads
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRing
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixStep
 import Hilbert16.CleanRoom.Calculus.SeriesTerminal
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.CleanRoom.Calculus.ScheduledPrefixReads
+import Hilbert16.CleanRoom.Calculus.ScheduledPrefixPair
 /-! # The finite earlier prefixes in a terminal identification
 
 The terminal readings and their ordinary germs are computed over the
@@ -38,7 +11,6 @@ Jacobian and its ordinary inverse, and otherwise only the projections
 of the finitely selected raw terms.
 Source: `04-calculus.tex:95–109,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -159,7 +131,5 @@ theorem series_represents_withPrefixes :
   · exact Finset.mem_union_left _ (Finset.mem_image_of_mem _ already)
   · subst γ
     exact Finset.mem_union_right _ (extra r positive)
-
-#print axioms series_represents_withPrefixes
 
 end Hilbert16.CleanRoom.Series

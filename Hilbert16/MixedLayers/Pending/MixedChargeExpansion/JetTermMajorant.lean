@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.PhysicalTermBound
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientMajorant
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetCoefficientBound
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetMonomialShape
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.MonomialBounds
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.NormalMajorant
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.PhysicalTermBound
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.RecipeShape
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # A numerical summable majorant for differentiated charge summands -/
 
 noncomputable section

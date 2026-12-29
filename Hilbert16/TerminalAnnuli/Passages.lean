@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
 /-!
 # Bounded forward and backward logarithmic passages
 
@@ -136,9 +127,5 @@ theorem fwd_bwd (D : LogSpecData nL nR r k) (M1 : MixedRoom D.spec)
   have h := fwdPass_exact D M1 Δ hΔ ord A₀ hκ hκ' χ hnorm W (θ - Δ) hv' hx1
   rw [hWr, show θ - Δ + Δ = θ by ring, hWl] at h
   exact h
-
-#print axioms fwdPass_exact
-#print axioms bwdPass_exact
-#print axioms fwd_bwd
 
 end Hilbert16.TerminalAnnuli

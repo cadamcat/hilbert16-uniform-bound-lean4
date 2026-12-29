@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
 import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
 /-! # The mixed jets at one exponent, read on the finite product fibers
 
 The mixed part of a derivative owned at the first band, at a zero or negative label of a band, is a finite sum over
@@ -22,7 +9,6 @@ labels of the fiber which are negative decay at the exponent `a + G` along words
 symbol jets at the second labels grow at the exponent `G`, the mixed jets decay at the exponent `a`. Only the finitely
 many labels of the fibers are read. Source: `04-calculus.tex:504–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,7 +88,5 @@ theorem decayAt_mixedJet (V : PacketAtlas Tag F n b) (S : Fin m → PacketAtlas 
   refine List.map_congr_left fun q hq => ?_
   obtain ⟨rq⟩ := rep_product_of_derivRaw V S hm slot sign e α r he hq
   exact germJet_mixedProduct V S hm q sign e α rq w
-
-#print axioms decayAt_mixedJet
 
 end Hilbert16.CleanRoom

@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.ScalarSubdivision.ContactBaselineClosenessGoal
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
 noncomputable section
 
 namespace Hilbert16.ScalarSubdivision
@@ -35,7 +33,5 @@ theorem contact_baseline_uniform_closeness : ContactBaselineClosenessStatement :
     _ < ε := by
       rw [mul_comm]
       exact (lt_div_iff₀ hden).mp hpower
-
-#print axioms Hilbert16.ScalarSubdivision.contact_baseline_uniform_closeness
 
 end Hilbert16.ScalarSubdivision

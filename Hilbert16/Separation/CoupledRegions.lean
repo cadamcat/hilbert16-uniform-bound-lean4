@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BandDefectDecay
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SourceGeometry
 /-!
 Regularity of the named coupled pieces and collars follows from the
 continuous good and entering boundaries. These open regions transfer
@@ -104,22 +94,6 @@ theorem coupledInterior_isOpen (geometry : AngularGeometry P) (sign : Bool)
     hprevious, hfollowing] with w hw hprev hnext
   exact ⟨hw, hprev, hnext⟩
 
-/-- An actual selected interior stays below its own side; the outer case
-uses its membership in the coupled domain. -/
-theorem coupledInterior_below_own_side (geometry : AngularGeometry P)
-    {sign : Bool} {j p : Fin m} {z : ℂ} (hjp : j ≤ p)
-    (hz : z ∈ coupledInterior geometry sign j p) (hd : z ∈ coupledDomain geometry sign p) :
-    signedHeight sign z < (geometry.room sign j).side z.re := by
-  by_cases hinner : j < p
-  · have hstop := hz.2.2 hinner
-    have hcollar := (geometry.room sign j).collar_positive z.re hz.1.1
-    have hside := (geometry.room sign j).side_positive z.re hz.1.1
-    have horder := ((geometry.room sign j).ordered z.re hz.1.1).2.1
-    linarith
-  · have heq : j = p := le_antisymm hjp (le_of_not_gt hinner)
-    rw [heq]
-    exact coupledDomain_below_outer_side geometry hd
-
 /-- Endpoint-complete pure pieces still stay strictly below their own side. -/
 theorem coupledClosedInterior_below_own_side (geometry : AngularGeometry P)
     {sign : Bool} {j p : Fin m} {z : ℂ} (hjp : j ≤ p)
@@ -151,19 +125,6 @@ theorem coupled_rate_defect_on_closed_interior (G : CoupledFamily A E p ell)
       pathDefect (((A.test i).geometry.determination sign j).scale r) z :=
   pathDefect_congr ((G.packet i sign).closed_rate_local j hjp r z hpr hz hd)
 
-/-- Actual retained-rate defects agree with their current-band defects on
-the selected interior, by local equality on open named domains. -/
-theorem coupled_rate_defect_on_interior (Q : CoupledQuantitativeControl G)
-    {i : ι} {sign : Bool} {j r : Fin m} {z : ℂ} (hjp : j ≤ p) (hpr : p ≤ r)
-    (hz : z ∈ coupledInterior (A.test i).geometry sign j p)
-    (hd : z ∈ coupledDomain (A.test i).geometry sign p) :
-    pathDefect ((G.packet i sign).rate r) z =
-      pathDefect (((A.test i).geometry.determination sign j).scale r) z := by
-  apply pathDefect_congr
-  filter_upwards [(coupledInterior_isOpen (A.test i).geometry sign j p).mem_nhds hz,
-    (Q.domains_open i sign).mem_nhds hd] with w hw hdomain
-  exact (G.packet i sign).rate_piece j hjp r w hpr hw hdomain
-
 /-- Actual retained-rate defects agree with the exact selected interpolation
 on each open join collar. -/
 theorem coupled_rate_defect_on_collar (Q : CoupledQuantitativeControl G)
@@ -181,36 +142,4 @@ theorem coupled_rate_defect_on_collar (Q : CoupledQuantitativeControl G)
     (Q.domains_open i sign).mem_nhds hd] with w hw hdomain
   exact (G.packet i sign).rate_interpolation j hjp r w hpr hw hdomain
 
-/-- Actual retained rates inherit the common current-band defect envelope
-on every selected interior of the coupled domain in the forward window.
-Source: 03-separation.tex:91–112,174–205,379–411. -/
-theorem exists_coupled_interior_rate_defect_decay (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ (far : CoupledFarThreshold G) (K : ℝ), 0 < K ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i sign (j r : Fin m) z, j ≤ p → p ≤ r →
-        z ∈ coupledInterior (A.test i).geometry sign j p →
-        z ∈ coupledDomain (A.test i).geometry sign p →
-        (A.test i).workingAnchor - R.backstep ≤ z.re → far.threshold.Ready (A.test i).path z.re →
-        ‖pathDefect ((G.packet i sign).rate r) z‖ ≤ K * Real.exp (-z.re) := by
-  obtain ⟨far, K, hK, hbase, hdecay⟩ := exists_inward_band_defect_decay_threshold G Q
-  refine ⟨far, K, hK, hbase, ?_⟩
-  intro i sign j r z hjp hpr hz hd hanchor hready
-  rw [coupled_rate_defect_on_interior Q hjp hpr hz hd]
-  exact (hdecay i sign j p r z hz.1
-    (coupledInterior_below_own_side (A.test i).geometry hjp hz hd).le hjp
-    (by omega) hpr hanchor hready).2 hpr
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.inner_collarWidth_eq
-#print axioms Hilbert16.Separation.inner_collarWidth_continuousAt
-#print axioms Hilbert16.Separation.inner_collar_isOpen
-#print axioms Hilbert16.Separation.coupledInterior_isOpen
-#print axioms Hilbert16.Separation.coupledInterior_below_own_side
-#print axioms Hilbert16.Separation.coupled_rate_defect_on_interior
-#print axioms Hilbert16.Separation.coupled_rate_defect_on_collar
-#print axioms Hilbert16.Separation.exists_coupled_interior_rate_defect_decay
-
-#print axioms Hilbert16.Separation.coupledClosedInterior_below_own_side
-#print axioms Hilbert16.Separation.coupled_rate_defect_on_closed_interior

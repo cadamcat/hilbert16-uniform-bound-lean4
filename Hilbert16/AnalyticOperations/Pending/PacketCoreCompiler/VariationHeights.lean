@@ -1,8 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.BackgroundVariation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.BackgroundEnvelope
 /-! # Height comparisons under exact background reevaluation -/
 
 noncomputable section

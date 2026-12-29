@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.CleanRoom.Room
 /-! # Local coherence on a restricted real product -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -62,7 +55,5 @@ theorem recutCoherence_of_allPlans (order : ℕ)
       exact compare i l z (.logarithm sign band node) orderA orderB realA realB jets marks here there readyA readyB r t
     | cutoff c =>
       exact compare i l z (.cutoff c) orderA orderB realA realB jets marks here there readyA readyB r t
-
-#print axioms recutCoherence_of_allPlans
 
 end Hilbert16.CleanRoom.JointGrowth

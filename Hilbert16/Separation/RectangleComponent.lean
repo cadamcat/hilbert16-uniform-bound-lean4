@@ -1,19 +1,6 @@
 import Mathlib.Analysis.Convex.PathConnected
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.FreeScaleTaylor
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.TubeGeometry
+import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 /-!
 Preceding-fringe targets connect to their real anchors inside the actual
 wide-rectangle pullback. Vertical segments preserve real-column restrictions
@@ -166,7 +153,3 @@ theorem exists_dependent_precedingFringe_rectangle_component (B : CoupledProxyFa
     mem_precedingTubeRectangle_component_of_segment B hp hsegment⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.vertical_segment_subset_precedingTubeRectangle
-#print axioms Hilbert16.Separation.mem_precedingTubeRectangle_component_of_segment
-#print axioms Hilbert16.Separation.exists_dependent_precedingFringe_rectangle_component

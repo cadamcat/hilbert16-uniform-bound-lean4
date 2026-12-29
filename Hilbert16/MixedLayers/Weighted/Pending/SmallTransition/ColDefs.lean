@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TailDefs
 /-!
 # The tail constant of one tree with a column cut

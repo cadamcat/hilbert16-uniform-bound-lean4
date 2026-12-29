@@ -1,61 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.LiftCoherence
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.Pending.RawBoundsAssembly
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.PlanTaylorOrder
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ChartDataRoomGerm
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ChartDataRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictFactorBound
+import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCoverageAssembly
+import Hilbert16.OneRateLayers.LayerPlan
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
+import Hilbert16.OneRateLayers.Pending.RawBoundsAssembly
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxRoomGerm
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxRoomOpen
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockSector
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCoverageAssembly
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExtractDomain
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.PacketCalculus.BandFormulaEvaluation
 /-!
 # Charts, rooms and request plans of a one-rate stable jet
 
@@ -191,8 +143,6 @@ theorem stableRequestPlan_held (X : StableChargeDescription Φ) (C : StableCerti
   obtain ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩ :=
     buildInitialSourcePlan_keepsHeld (stableCore X C hC A word) zeros kept
   exact ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩
-
-#print axioms stableRequestPlan_held
 
 /-- The request plan reserves the first background Taylor comparison before
 any controlled family is chosen. Source: `03-separation.tex:91–105`;

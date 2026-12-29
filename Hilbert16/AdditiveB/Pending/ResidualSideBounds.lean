@@ -1,33 +1,11 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.CompositionAnalytic
+import Hilbert16.AdditiveB.Pending.ResidualFieldCauchy
+import Hilbert16.AdditiveB.Pending.ResidualCompositionBound
 import Hilbert16.AdditiveB.Pending.DerivDoubledBall
 import Hilbert16.AdditiveB.Pending.DriftProductAnalytic
-import Hilbert16.AdditiveB.Pending.ResidualCompositionBound
 import Hilbert16.AdditiveB.Pending.ResidualDomainOpen
 import Hilbert16.AdditiveB.Pending.ResidualDriftBound
-import Hilbert16.AdditiveB.Pending.ResidualFieldCauchy
 import Hilbert16.AdditiveB.Pending.ResidualPureIncrement
-import Hilbert16.AdditiveB.ResidualParts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBDriftProduct
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The actual coefficients are bounded by the recursive majorant in the vertex weights -/
 
 noncomputable section
@@ -75,13 +53,6 @@ lemma radius_antitone {radius : ℕ → ℝ}
   induction hmn with
   | refl => rfl
   | step h ih => exact (hrad _).2.le.trans ih
-
-lemma radius_pos {radius : ℕ → ℝ}
-    (hrad : ∀ k, 0 < radius (k + 1) ∧ radius (k + 1) < radius k)
-    (k : ℕ) : 0 < radius k := by
-  cases k with
-  | zero => exact (hrad 0).1.trans (hrad 0).2
-  | succ n => exact (hrad n).1
 
 lemma residualLeftExcess_nonneg (G : AdditiveLateralGeometry) (upper : Bool) (q R : ℝ) (w : ℂ) :
     0 ≤ residualLeftExcess G upper q R w := by

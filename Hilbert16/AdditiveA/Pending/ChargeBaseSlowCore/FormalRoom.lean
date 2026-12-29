@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The common formal room of the slow coefficients -/
 
 noncomputable section

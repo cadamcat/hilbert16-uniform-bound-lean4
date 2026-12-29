@@ -1,29 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.MatchSum
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.O1Defs
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P1Defs
-import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveBands
 import Hilbert16.OneRateLayers.Pending.LaterArgumentBounds
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePrefixBranches
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveBands
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditivePrefactors
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedCutExtraction
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.MatchSum
 /-! # The additive prefix value at an unused coordinate
 
 No argument of the additive presentation and no prefactor with a nonzero
@@ -32,7 +10,6 @@ changes neither the bands, the charge, the shifts, the finite orders nor the
 matched degrees. So the parent and its zero child have the same prefix value.
 Source: `04-calculus.tex:245–268,1107–1137`, `06-additive.tex:1211–1434`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -316,8 +293,5 @@ theorem additivePrefixValue_snoc_zero :
       exact extraction _ _ zero
 
 end Value
-
-#print axioms paramExtract_snoc_zero
-#print axioms additivePrefixValue_snoc_zero
 
 end Hilbert16.AdditiveA

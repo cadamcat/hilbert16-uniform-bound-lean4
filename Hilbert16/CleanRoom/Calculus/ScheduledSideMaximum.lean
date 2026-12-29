@@ -1,5 +1,4 @@
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGrowth
-import Hilbert16.Separation.TwoStageMaximum
 /-! # Removing the real-axis bound on a side domain
 
 After division by a holomorphic exponential, the left and lateral
@@ -9,7 +8,6 @@ path. Two successive maximum principles remove these constants.
 Source: `03-separation.tex:435–481,799–899,1335–1374`,
 `04-calculus.tex:494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -58,7 +56,5 @@ theorem sideMaximum (opened : IsOpen U) (hol : DiffContOnCl ℂ g U)
     (fun w hw down => ⟨by linarith [(abs_lt.mp (angle w hw)).1], lower w hw down⟩)
     proper majorant (fun w hw eq => (cheap w (subset_closure hw)).trans (real w hw eq)) side hit
   simpa only [one_mul] using divideScale_le.mp estimate
-
-#print axioms sideMaximum
 
 end Hilbert16.CleanRoom.Route

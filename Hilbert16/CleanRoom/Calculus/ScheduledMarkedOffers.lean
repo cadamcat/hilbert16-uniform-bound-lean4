@@ -1,38 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledFittedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeOffers
 import Hilbert16.CleanRoom.Calculus.ScheduledSampleLift
-import Hilbert16.CleanRoom.Calculus.ScheduledSampleSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.ScheduledNativeOffers
 /-! # Marked lifts of scheduled native and stored replies
 
 The member can use an evaluation already stored at its marks. New
@@ -40,7 +7,6 @@ sample offers are lifted at the common demand of the scheduled plan.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan
@@ -117,7 +83,5 @@ theorem reservedMarkedSamples {mark : (ℂ → Fin k → ℂ) → Bool → Fin m
       again paid admission kept (fun _ h => (List.not_mem_nil h).elim) jets atoms
     exact ⟨K, A.threshold, fun e used => ⟨e, used, rfl⟩,
       fun points sample => lift points sample.anchor sample.ready sample.inside⟩
-
-#print axioms reservedMarkedSamples
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan

@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Normalized circle integrals
 -/

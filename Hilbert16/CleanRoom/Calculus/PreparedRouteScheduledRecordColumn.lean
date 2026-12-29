@@ -1,8 +1,11 @@
-import Hilbert16.CleanRoom.SchurMapInverse
+import Hilbert16.CleanRoom.SchurBlockInverse
+import Hilbert16.EliminationNumerics.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Hilbert16.EliminationNumerics.ReplayMap
 /-! # The record derivative at fixed lower physical output -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -73,9 +76,5 @@ theorem scheduled_record_column_difference
       rw [← map_sub]
       exact add_le_add (close v) (R.le_of_opNorm_le_of_le records diff)
     _ = _ := by change _ = δ * (1 + C * L) * ‖v‖; ring
-
-#print axioms scheduled_compensates
-#print axioms scheduled_compensation_bound
-#print axioms scheduled_record_column_difference
 
 end Hilbert16.CleanRoom.Route

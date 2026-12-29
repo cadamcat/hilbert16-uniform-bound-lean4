@@ -1,43 +1,12 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextBaseGuardCore
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.FinitePayloadLibraryData
-import Hilbert16.FramePolynomial.GeneratedSourceRequest
-import Hilbert16.FramePolynomial.Pending.ContextBaseGuardForgetFit
-import Hilbert16.FramePolynomial.Pending.ContextPayloadLists
-import Hilbert16.FramePolynomial.Pending.ContextSourceCutRefines
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.FitTools
 import Hilbert16.FramePolynomial.Pending.PayloadLibraryEndpointRooms.CutRetention
-import Hilbert16.FramePolynomial.Pending.PayloadLibraryEndpointRooms.SourceFit
-import Hilbert16.FramePolynomial.PreparationDomainPullbacks
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.PolynomialCutRefines
+import Hilbert16.FramePolynomial.FinitePayloadLibraryData
 import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportAlgebra
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportDef
-import Hilbert16.Retest.FormalArray
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.PolynomialCutRefines
 /-! # Room transport through polynomial library extensions
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.ResidualNormalization
 open Set Hilbert16.Blueprint Hilbert16.FramePolynomial Hilbert16.PacketCalculus

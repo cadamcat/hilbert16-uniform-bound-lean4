@@ -1,40 +1,9 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningBound
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningAt
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenter
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenterBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeriesIndex
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTransitionJets
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningBound
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningAt
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
 /-! # The non-owning transition of the analytic output at a point of a test
 
 At a point of a band, the members' raws at both zero prefixes, at the letters of the prefix and
@@ -46,7 +15,6 @@ recentering changes, the members' differentiated transition remainders at the le
 members' weighted next letters.
 Source: `04-calculus.tex:245–313,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -527,7 +495,5 @@ theorem nonowning_transition_at (H : RegularOperation A B) (rm : Room A H.domain
     (fun i ν hν w hw => by rw [hdJ i ν hν w]; exact hd i ν hν w hw)
     (hcoeff y' V hV hxV hy' hy'U (fun i w => (u1Spec i w).symm))
     (fun i l hl w hw => by rw [hwJ i l hl w]; exact hwb i l hl w hw) hhigh w hw
-
-#print axioms nonowning_transition_at
 
 end Hilbert16.CleanRoom.PositiveAnalytic

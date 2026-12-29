@@ -60,6 +60,4 @@ theorem eqOn_compact_scaled_solutions {F : E → E} {D : Set E}
     hyc (fun t ht => (hy t (Ico_subset_Icc_self ht)).hasDerivWithinAt)
     (fun t ht => Or.inr ⟨t, Ico_subset_Icc_self ht, rfl⟩) hstart
 
-#print axioms eqOn_compact_scaled_solutions
-
 end Hilbert16.TerminalModels

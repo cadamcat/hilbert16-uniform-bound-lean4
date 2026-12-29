@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Analyticity of the formal coefficients of a slow expansion -/
 
 noncomputable section

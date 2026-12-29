@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ResidualRows
-import Hilbert16.CleanRoom.TargetNormalization
 /-! # Differentiating the real scale identities
 
 Free scales are input projections. Exponentiating each dependent
@@ -10,7 +8,6 @@ row before differentiation gives its absolute increment as the
 scale times the derivative of the triangular row.
 Source: `02-flags.tex:25–49,159–188`, `05-elimination.tex:120–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,18 +66,6 @@ theorem dependent_partial (hx : x ∈ C.realDomain) (v : Space (n + k))
   simp only [smul_apply, smul_eq_mul, add_apply,
     sum_apply]
   exact congrArg (· * _) val
-
-theorem ordinary_direction (hx : x ∈ C.realDomain) (j : Fin n) :
-    FlagDifferential F (C.realScaleFunction x)
-      (backgroundPartial C x (Pi.single (Fin.castAdd k j) 1))
-      (scalePartial C x (Pi.single (Fin.castAdd k j) 1)) := by
-  refine ⟨fun i => ?_, dependent_partial C hx _⟩
-  rw [independent_partial C hx]
-  exact Pi.single_eq_of_ne (by simp only [Ne, Fin.ext_iff, Fin.val_natAdd, Fin.val_castAdd]; omega) _
-
-#print axioms independent_partial
-#print axioms dependent_partial
-#print axioms ordinary_direction
 
 end Target
 end Hilbert16.CleanRoom

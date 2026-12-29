@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.ODEDependence
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 import Hilbert16.TerminalAnnuli.MixedUnique
-import Hilbert16.TerminalAnnuli.ScalarExistence
 /-!
 # Normalized passages of small scalar fields
 
@@ -294,9 +291,5 @@ theorem transfer_analytic : AnalyticOnNhd ℝ S.transfer S.inputs := by
   exact han.congr hloc
 
 end SmallFieldFlow
-
-#print axioms SmallFieldFlow.exists_passage
-#print axioms SmallFieldFlow.actual_unique
-#print axioms SmallFieldFlow.transfer_analytic
 
 end Hilbert16.BoxKernels

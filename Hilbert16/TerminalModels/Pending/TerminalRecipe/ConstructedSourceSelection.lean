@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.FieldPropertyTransport
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSelection
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarProvenance
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSelection
 /-! # A common system with its selected source compilation
 
 The supplied residual family is normalized once. Its normalization source,
@@ -19,7 +7,6 @@ assembly, and scalar recipe remain tied to the same selected common system.
 Source: 04-calculus.tex:245–354; 11-counting.tex:872–894,911–923.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalModels.TerminalRecipe

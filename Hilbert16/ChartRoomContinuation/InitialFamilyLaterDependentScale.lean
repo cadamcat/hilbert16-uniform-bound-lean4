@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
 import Hilbert16.ChartRoomContinuation.InitialFamilyMixedLogFloors
 import Hilbert16.ChartRoomContinuation.InitialLaterDependentScale
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.Separation.GoodPhase
 /-! # Common bounds for later dependent scales at a free node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -85,7 +77,5 @@ theorem initialFamily_laterDependent_half_bounds_exists
     (fun a b ab => (le_max_right _ _).trans (newFloors.2 a b ab)) newBackground
     (fun a b ab => ordered P newFloors.2 ab) j l order free dependent
   exact ⟨by simpa only [sameReference] using original, selected⟩
-
-#print axioms initialFamily_laterDependent_half_bounds_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

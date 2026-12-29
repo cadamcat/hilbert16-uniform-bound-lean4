@@ -1,58 +1,13 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.CoupledFamilyAssembly
 import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
+import Hilbert16.CleanRoom.Calculus.AngularRetainedPieceSources
 import Hilbert16.CleanRoom.Calculus.AngularGlueSourceOrigins
 import Hilbert16.CleanRoom.Calculus.AngularIsolationWithRemainder
-import Hilbert16.CleanRoom.Calculus.AngularRetainedPieceSources
 import Hilbert16.CleanRoom.Calculus.AngularWorkingOldJoinCharge
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.SelectedChildPieceRate
-import Hilbert16.CleanRoom.Calculus.SelectedChildSeamRate
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerInputsClock
-import Hilbert16.CleanRoom.Calculus.TerminalNewJoinCut
-import Hilbert16.CleanRoom.Calculus.TerminalRecouplingClock
-import Hilbert16.CleanRoom.Calculus.TerminalSeamsClock
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.PackageProofs.TerminalIsolation.PieceCentral
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.PackageProofs.TerminalIsolation.RaisedBounds
-import Hilbert16.PackageProofs.TerminalIsolation.SeamOverlap
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CoupledFamilyAssembly
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.CoupledPieceEvaluation
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.Pending.UniformCollarWidths
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The selected child on the working cut with precision
 
 Source: 03-separation.tex:91–112,1236–1287,1335–1427;
 04-calculus.tex:46–77,504–537. -/
-
 
 noncomputable section
 
@@ -63,7 +18,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
 
 set_option maxHeartbeats 4000000 in
 /-- The selected child coupling and its proxy inputs keep a common numerical
@@ -364,137 +318,6 @@ theorem exists_working_child_inputs_withEnteringSeam_atNamedContours (D : Packet
         have lo := (hQwithin q sign j₀ hj).2 atP
         exact mul_le_mul lo.1 lo.2.2 hc_f.le (hc_f.le.trans lo.1)
 
-/-- The selected coupling records each inherited piece source or its seam
-floor, keeping the common comparison clock. -/
-theorem exists_working_child_inputs_withOrigins_atNamedContours (D : PacketData C) {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m)
-    {parentRate : ℝ} (parentRate0 : 0 < parentRate)
-    (parentJoined : ∀ q sign, parentRate ≤ (P.coupling.coupled.packet q sign).joinPrecision)
-    {R'' : PacketRequest m n k b} (S : ControlledHistoryFamily D R'')
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (hrefines : (childRequestAtNamed C P.request p ell a requestAngle requestAnglePos).RefinesExceptAngles R'')
-    (window : P.request.collarWindowConstant ≤ R''.collarWindowConstant)
-    (hjoins : R''.retainedJoins = insert p P.request.retainedJoins)
-    {shift : ℝ} (hrel : P.source.Successor shift S)
-    (backstep : R''.backstep ≤ P.request.backstep + shift)
-    (hexpr : ExpressionsKept P.source.family S.family) (phase : UniformGoodContourPhase S.family)
-    {vOld vNew vOwn earlier : ℝ}
-    (oldClock : ClockValuesAtMost P.coupling.control.far.threshold vOld)
-    (parentClock : ClockValuesAtMost P.coupling.coupled.bounds.threshold vOld)
-    (newClock : ClockValuesAtMost S.bounds.threshold vNew)
-    (ownClock : ClockValuesAtMost S.family.threshold vOwn)
-    (losses : NumericalSourceLossesOn S.evaluation S.bounds)
-    (δ κ : ℝ)
-    (newJoin : WorkingCutNewJoinError S p ell a hp δ κ (max (max vOwn vNew) earlier)) :
-    ∃ (G : CoupledFamily S.family S.evaluation ⟨p.val + 1, hp⟩ (Function.update ell p a)) (I : InnerProxyInputs G),
-      let cap := workingChildClockBound vOld vNew vOwn earlier
-      ClockValuesAtMost I.far.threshold cap ∧ ClockValuesAtMost G.bounds.threshold cap ∧
-      (let rate := isolationRate a (S.geometry.epsilon p) δ κ
-       let joinRate := min (min parentRate S.bounds.joinPrecision / 4) rate
-       G.sourcePrecision = childCouplingRate parentRate S.bounds.sourcePrecision S.bounds.joinPrecision rate ∧
-       (∀ q sign, (G.packet q sign).joinPrecision = joinRate) ∧
-       ∀ q sign i, PieceSourceOrigin S.bounds q sign ((G.packet q sign).sourceBand i)
-           ⟨((G.packet q sign).sourceBand i).castSucc,
-             prefixCoefficients (Function.update ell p a) ((G.packet q sign).sourceBand i)⟩
-           ((G.packet q sign).source i) ∨
-         (min (joinRate / 2) 1) ^ 2 ≤ ((G.packet q sign).source i).precision *
-           ((G.packet q sign).source i).costLower) := by
-  obtain ⟨G, I, control, bounds, rate, join, origins⟩ :=
-    exists_working_child_inputs_withEnteringSeam_atNamedContours D P a hp parentRate0 parentJoined S
-      requestAnglePos hrefines window hjoins hrel backstep hexpr phase oldClock parentClock newClock
-      ownClock losses δ κ newJoin
-  exact ⟨G, I, control, bounds, rate, join, fun q sign i => (origins q sign i).imp id And.left⟩
-
-#print axioms exists_working_child_inputs_withEnteringSeam_atNamedContours
-
 /- The usual later request supplies the same facts, including the inherited collar window. -/
-theorem exists_working_child_inputs_withOrigins_of_newJoin (D : PacketData C) {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m)
-    {parentRate : ℝ} (parentRate0 : 0 < parentRate)
-    (parentJoined : ∀ q sign, parentRate ≤ (P.coupling.coupled.packet q sign).joinPrecision)
-    {R'' : PacketRequest m n k b} (S : ControlledHistoryFamily D R'')
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (hrefines : (childRequestAt C P.request p ell a requestAngle requestAnglePos).Refines R'')
-    (hext : LaterRequestExtension P.request R'')
-    (hjoins : R''.retainedJoins = insert p P.request.retainedJoins)
-    {shift : ℝ} (hrel : P.source.Successor shift S)
-    (backstep : R''.backstep ≤ P.request.backstep + shift)
-    (hexpr : ExpressionsKept P.source.family S.family) (phase : UniformGoodContourPhase S.family)
-    {vOld vNew vOwn earlier : ℝ}
-    (oldClock : ClockValuesAtMost P.coupling.control.far.threshold vOld)
-    (parentClock : ClockValuesAtMost P.coupling.coupled.bounds.threshold vOld)
-    (newClock : ClockValuesAtMost S.bounds.threshold vNew)
-    (ownClock : ClockValuesAtMost S.family.threshold vOwn)
-    (losses : NumericalSourceLossesOn S.evaluation S.bounds)
-    (δ κ : ℝ)
-    (newJoin : WorkingCutNewJoinError S p ell a hp δ κ (max (max vOwn vNew) earlier)) :
-    ∃ (G : CoupledFamily S.family S.evaluation ⟨p.val + 1, hp⟩ (Function.update ell p a)) (I : InnerProxyInputs G),
-      let cap := workingChildClockBound vOld vNew vOwn earlier
-      ClockValuesAtMost I.far.threshold cap ∧ ClockValuesAtMost G.bounds.threshold cap ∧
-      (let rate := isolationRate a (S.geometry.epsilon p) δ κ
-       let joinRate := min (min parentRate S.bounds.joinPrecision / 4) rate
-       G.sourcePrecision = childCouplingRate parentRate S.bounds.sourcePrecision S.bounds.joinPrecision rate ∧
-       (∀ q sign, (G.packet q sign).joinPrecision = joinRate) ∧
-       ∀ q sign i, PieceSourceOrigin S.bounds q sign ((G.packet q sign).sourceBand i)
-           ⟨((G.packet q sign).sourceBand i).castSucc,
-             prefixCoefficients (Function.update ell p a) ((G.packet q sign).sourceBand i)⟩
-           ((G.packet q sign).source i) ∨
-         (min (joinRate / 2) 1) ^ 2 ≤ ((G.packet q sign).source i).precision *
-           ((G.packet q sign).source i).costLower) :=
-  exists_working_child_inputs_withOrigins_atNamedContours D P a hp parentRate0 parentJoined S requestAnglePos
-    (childRequestAtNamed_refinesExceptAngles hrefines.exceptAngles) hext.2.2.2.2.1 hjoins hrel backstep hexpr phase oldClock parentClock newClock ownClock losses
-    δ κ newJoin
-
-/-- The selected child coupling and its proxy inputs keep a common numerical
-clock bound. The source precision is expressed in the rates of the actual replies. -/
-theorem exists_working_child_inputs_withOrigins (D : PacketData C) {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m)
-    {parentRate : ℝ} (parentRate0 : 0 < parentRate)
-    (parentJoined : ∀ q sign, parentRate ≤ (P.coupling.coupled.packet q sign).joinPrecision)
-    (U : WorkingEarlierUpgrades P a) (ε : ℝ) (hε : 0 < ε)
-    (hsmall : ∀ c (hc : c ∈ earlierChildSet C p ell a),
-      2 * ε ≤ (U c hc).epsilon ∧ 4 * (a - c) * ε ≤ (U c hc).precision)
-    {R'' : PacketRequest m n k b} (S : ControlledHistoryFamily D R'')
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (hrefines : (childRequestAt C P.request p ell a requestAngle requestAnglePos).Refines R'')
-    (hext : LaterRequestExtension P.request R'')
-    (hjoins : R''.retainedJoins = insert p P.request.retainedJoins)
-    (epsilon : S.geometry.epsilon p ≤ ε)
-    {shift : ℝ} (hrel : P.source.Successor shift S)
-    (backstep : R''.backstep ≤ P.request.backstep + shift)
-    (advance : ∀ c (hc : c ∈ earlierChildSet C p ell a), R''.backstep + (U c hc).lead ≤ shift)
-    (hexpr : ExpressionsKept P.source.family S.family) (phase : UniformGoodContourPhase S.family)
-    {vOld vNew vOwn earlier : ℝ}
-    (oldClock : ClockValuesAtMost P.coupling.control.far.threshold vOld)
-    (parentClock : ClockValuesAtMost P.coupling.coupled.bounds.threshold vOld)
-    (newClock : ClockValuesAtMost S.bounds.threshold vNew)
-    (ownClock : ClockValuesAtMost S.family.threshold vOwn)
-    (earlierClock : ∀ c (hc : c ∈ earlierChildSet C p ell a), ClockValuesAtMost (U c hc).far earlier)
-    (losses : NumericalSourceLossesOn S.evaluation S.bounds)
-    (δ : ℝ) (hδ : 0 < δ)
-    (hδtree : ∀ sign t, t ∈ C.tree.children sign p (prefixCoefficients ell p) → a < t →
-      t < max 0 (childBudget a) + 1 → a + δ ≤ t)
-    (κ : ℝ) (hκ : 0 < κ)
-    (hκU : ∀ c (hc : c ∈ earlierChildSet C p ell a), κ ≤ (5 / 8) * (U c hc).precision) :
-    ∃ (G : CoupledFamily S.family S.evaluation ⟨p.val + 1, hp⟩ (Function.update ell p a)) (I : InnerProxyInputs G),
-      let cap := workingChildClockBound vOld vNew vOwn earlier
-      ClockValuesAtMost I.far.threshold cap ∧ ClockValuesAtMost G.bounds.threshold cap ∧
-      (let rate := isolationRate a (S.geometry.epsilon p) δ κ
-       let joinRate := min (min parentRate S.bounds.joinPrecision / 4) rate
-       G.sourcePrecision = childCouplingRate parentRate S.bounds.sourcePrecision S.bounds.joinPrecision rate ∧
-       (∀ q sign, (G.packet q sign).joinPrecision = joinRate) ∧
-       ∀ q sign i, PieceSourceOrigin S.bounds q sign ((G.packet q sign).sourceBand i)
-           ⟨((G.packet q sign).sourceBand i).castSucc,
-             prefixCoefficients (Function.update ell p a) ((G.packet q sign).sourceBand i)⟩
-           ((G.packet q sign).source i) ∨
-         (min (joinRate / 2) 1) ^ 2 ≤ ((G.packet q sign).source i).precision *
-           ((G.packet q sign).source i).costLower) := by
-  exact exists_working_child_inputs_withOrigins_of_newJoin D P a hp parentRate0 parentJoined S
-    requestAnglePos hrefines hext hjoins hrel backstep hexpr phase oldClock parentClock newClock ownClock losses δ κ
-    (exists_new_join_error_atWorkingCut P a hp U ε hε hsmall S requestAnglePos hrefines epsilon
-      earlierClock newClock ownClock hrel hexpr advance δ hδ hδtree κ hκ hκU)
-
-#print axioms exists_working_child_inputs_withOrigins_atNamedContours
-#print axioms exists_working_child_inputs_withOrigins
 
 end Hilbert16.CleanRoom

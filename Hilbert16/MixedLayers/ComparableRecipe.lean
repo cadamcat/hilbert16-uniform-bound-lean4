@@ -1,20 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
 import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
 import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
+import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
 /-!
 # The terminal recipe of comparable proportional clocks
 
@@ -102,18 +93,5 @@ def mixedComparableNumbering (S : MixedSpec) (c₀ : ℝ) [Countable (OrderedMix
     MixedComparableIndex S c₀ → ℕ :=
   haveI := (mixedTreeChargeSet_countable S c₀).to_subtype
   (Countable.exists_injective_nat (MixedComparableIndex S c₀)).choose
-
-/-- The comparable proportional recipe of the passage itself (the empty word),
-numbered by `mixedComparableNumbering`; numbers of no term carry the zero term. -/
-def mixedComparableRecipe {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    [Countable (OrderedMixedTree S)] (C : MixedCertificate K S) (c₀ : ℝ) : MixedTerminalRecipe a := by
-  classical
-  exact
-  { coefficient := fun _ p =>
-      if h : ∃ i, mixedComparableNumbering S c₀ i = p then mixedComparableCoefficient C c₀ h.choose
-      else fun _ _ _ => 0
-    monomial := fun _ p =>
-      if h : ∃ i, mixedComparableNumbering S c₀ i = p then mixedComparableMonomial c₀ h.choose
-      else mixedComparableMonomial (S := S) c₀ none }
 
 end Hilbert16.MixedLayers

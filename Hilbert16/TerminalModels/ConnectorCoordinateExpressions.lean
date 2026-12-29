@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.ConnectorExpressions
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
 import Hilbert16.TerminalModels.ConnectorPresentation
-import Hilbert16.TerminalModels.ConnectorPresentations
-import Hilbert16.TerminalModels.FieldCoordinates
-import Hilbert16.TerminalModels.LiteralArithmetic
 /-! # Independent physical coordinates in connector expression formulas -/
 
 noncomputable section

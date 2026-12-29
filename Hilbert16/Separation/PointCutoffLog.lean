@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodRatio
-import Hilbert16.Separation.BelowGoodTail
 import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.CutoffLog
 import Hilbert16.Separation.GapPersistence
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 Pointwise lower bounds for actual cutoff log-costs. The error, height and
 gap levels are supplied at the point itself, so the bounds apply at source
@@ -272,6 +256,3 @@ theorem point_cutoff_cost_ge (Q : CoupledQuantitativeControl G) {δ T a K : ℝ}
     _ ≤ _ := hcost
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.point_cutoff_log_lower
-#print axioms Hilbert16.Separation.point_cutoff_cost_ge

@@ -2,7 +2,6 @@ import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.TerminalModels.BoundedScalarExistence
 /-! # Limits of scalar trajectories in a retained compact state interval -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.TerminalModels

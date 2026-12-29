@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The cut of a second trial
 
 The datum plan and a selected scalar answer both specify a working
@@ -10,7 +7,6 @@ request with an earlier admission. Only these two pieces are needed
 to place the marked trials.
 Source: `04-calculus.tex:42–77,494–537,839–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

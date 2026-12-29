@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
 import Hilbert16.ChartRoomContinuation.InitialVerticalNodeStep
 import Hilbert16.ChartRoomContinuation.InitialVerticalSliceCloseness
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # A common vertical jet cap for all logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -103,7 +98,5 @@ theorem initialVerticalNodes_jets_exists {m k : ℕ} (F : FlagSignature m k)
   refine ⟨K, floor, q, nonnegative, one, ?_⟩
   intro P D u fraction column logs gaps l
   exact bound P D u fraction column logs gaps l (by simp)
-
-#print axioms initialVerticalNodes_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

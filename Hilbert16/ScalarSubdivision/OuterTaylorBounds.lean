@@ -1,4 +1,3 @@
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
 import Hilbert16.ScalarSubdivision.OuterTaylorFields
 /-! # Uniform outer monomial correction bounds -/
 
@@ -43,21 +42,5 @@ theorem outerTaylorCorrection_bound {m : ℕ} (leading : ℝ) (lower : Fin m →
       leading lower hz hρ hρone hscale j)).trans_eq (by simp)
   · rw [norm_mul]
     exact mul_le_mul_of_nonneg_left hH (norm_nonneg _)
-
-theorem outerTaylorCorrection_nonzero {m : ℕ} (leading : ℝ) (lower : Fin m → ℝ)
-    (H : ℂ → ℂ) {z : ℂ} (hz : z ≠ 0) {ρ M : ℝ}
-    (hρ : 0 ≤ ρ) (hρone : ρ ≤ 1)
-    (hscale : coefficientScaleRadius leading lower ≤ ρ * ‖z‖) (hH : ‖H z‖ ≤ M)
-    (hsmall : (m : ℝ) * ρ + ‖z‖ * M < 1) :
-    1 + outerTaylorCorrection leading lower H z ≠ 0 := by
-  have hb := (outerTaylorCorrection_bound leading lower H hz hρ hρone hscale hH).trans_lt hsmall
-  intro hzero
-  have heq : outerTaylorCorrection leading lower H z = -1 := by linear_combination hzero
-  rw [heq, norm_neg, norm_one] at hb
-  exact (lt_irrefl (1 : ℝ)) hb
-
-#print axioms outer_coefficient_ratio_bound
-#print axioms outerTaylorCorrection_bound
-#print axioms outerTaylorCorrection_nonzero
 
 end Hilbert16.ScalarSubdivision

@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.ProxyPhaseStrip
 /-!
 Uniform width of the actual proxy domain. Estimates on fixed vertical
 slices extend to its outer sides, whose defining barrier vanishes.
@@ -413,31 +396,4 @@ theorem mem_proxy_domain_of_preceding_rate_tube (B : CoupledProxyFamily G)
     linarith [hsides false]
   · exact (abs_lt.mp hbound).2.trans_le (hsides true)
 
-/-- The actual wide tube is admitted above one common far threshold and
-one common slope cutoff, with its preceding coordinate already holomorphic. -/
-theorem exists_proxy_preceding_rate_tube_threshold (B : CoupledProxyFamily G)
-    (W : ℝ) (hW : 0 < W) :
-    ∃ far : CoupledFarThreshold G, ∀ i (hp : 0 < p.val) z,
-      (B.narrowing i).geometry.commonStart < z.re →
-      far.threshold.Ready (A.test i).path z.re →
-      8 * W ≤ precedingSlope (A.test i).path p hp z.re →
-      |z.im| < 2 * W / (A.test i).path.rate (previousLevel p hp) z.re →
-      z ∈ B.domain i := by
-  obtain ⟨far, _, hside⟩ := exists_proxy_side_width_threshold B
-  exact ⟨far, fun i hp z hstart hready hslope hheight =>
-    mem_proxy_domain_of_preceding_rate_tube B hp hW hstart
-      (fun sign => hside i sign z.re hstart hready) hslope hheight⟩
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.side_mem_closure_coupledDomain
-#print axioms Hilbert16.Separation.le_on_proxy_side_of_vertical
-#print axioms Hilbert16.Separation.norm_proxy_scale_le_own_reference
-#print axioms Hilbert16.Separation.proxy_side_estimates
-
-#print axioms Hilbert16.Separation.re_barrier_pos_of_central_phase
-#print axioms Hilbert16.Separation.proxy_side_width_of_numerical_bounds
-
-#print axioms Hilbert16.Separation.exists_proxy_side_width_threshold
-#print axioms Hilbert16.Separation.mem_proxy_domain_of_preceding_rate_tube
-#print axioms Hilbert16.Separation.exists_proxy_preceding_rate_tube_threshold

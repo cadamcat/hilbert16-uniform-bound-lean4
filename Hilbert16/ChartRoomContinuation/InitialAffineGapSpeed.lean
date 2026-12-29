@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
 /-! # The relative speed of an affine logarithmic gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -50,7 +48,5 @@ theorem initialPath_affine_relative_gap
     _ ≤ (2 * P.rate lead u) * (3 / 4 * c lead * Real.exp (P.referenceLog lead u)) := by
       nlinarith only [scaledNonnegative]
     _ ≤ _ := mul_le_mul_of_nonneg_left lower (by positivity : 0 ≤ 2 * P.rate lead u)
-
-#print axioms initialPath_affine_relative_gap
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

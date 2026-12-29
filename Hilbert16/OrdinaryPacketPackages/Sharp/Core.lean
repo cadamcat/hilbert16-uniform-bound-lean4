@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Sharp.Logistic
 /-!
 # A packet core with one global logistic cutoff
@@ -68,42 +62,5 @@ theorem sigmoid_jet_eq {D : Set ℂ} {input : ℂ → ComplexSpace (n + k)}
     V.jet word z = complexIndependentJet word (sigmoidCutoff e) (input z) := by
   obtain ⟨W, r, -, hzW, -, hrep⟩ := V.locally_represented z hz
   exact (hrep z ⟨hzW, hz⟩).2 word
-
-/-- An evaluation of the old core along a test, with the global logistic cutoff. -/
-def sharpEvaluation {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation C T) : PacketEvaluation (sharpCore C t₀ e) T :=
-  { E with
-    cutoffDomain := fun _ => univ
-    cutoff := fun _ => sigmoidEvaluation t₀ e T.input }
-
-/-- An evaluation along the sharp core gives an evaluation of the old core
-whose old cutoffs are evaluated nowhere. -/
-def unsharpEvaluation {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation (sharpCore C t₀ e) T) : PacketEvaluation C T :=
-  { E with
-    cutoffDomain := fun _ => ∅
-    cutoff := fun _ =>
-      { lift := t₀
-        jet := fun _ _ => 0
-        locally_represented := fun _ h => absurd h (Set.notMem_empty _) } }
-
-/-- Atoms of the old core as atoms of the sharp core. -/
-def sharpAtom : PacketAtom C → PacketAtom (sharpCore C t₀ e)
-  | .raw sign α => .raw sign α
-  | .backgroundRaw l sign α => .backgroundRaw l sign α
-  | .background sign j l => .background sign j l
-  | .logarithm sign j l => .logarithm sign j l
-  | .cutoff _ => .cutoff ()
-
-/-- Formulas of the old core as formulas of the sharp core. -/
-def sharpFormula : PacketFormula C → PacketFormula (sharpCore C t₀ e)
-  | .constant c => .constant c
-  | .coordinate j => .coordinate j
-  | .atom a => .atom (sharpAtom a)
-  | .add f g => .add (sharpFormula f) (sharpFormula g)
-  | .mul f g => .mul (sharpFormula f) (sharpFormula g)
-  | .inv f => .inv (sharpFormula f)
-  | .exp f => .exp (sharpFormula f)
-  | .differentiate slot f => .differentiate slot (sharpFormula f)
 
 end Hilbert16.OrdinaryPacketPackages

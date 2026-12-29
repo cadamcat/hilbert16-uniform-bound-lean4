@@ -1,25 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
 import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComparisonBackgroundJets
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
+import Hilbert16.CleanRoom.Calculus.CompositeJets
 import Hilbert16.CleanRoom.Calculus.ComparisonStripBackgrounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
+import Hilbert16.CleanRoom.FlagSeeds
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
 /-! # The old primitive chart along the selected ordinary interpolants -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,47 +75,5 @@ theorem FlagChartExtension.primitivePath_onStrip (E : FlagChartExtension C)
   funext t
   change E.background (T.value t) l = ((E.background (T.value t) l).re : ℂ)
   rw [realValue t l, Complex.ofReal_re]
-
-#print axioms FlagChartExtension.primitivePath_onStrip
-
-/-- The actual old primitive backgrounds and logarithms along every
-ordinary interpolant are defined on the chart preimage. Their real
-references are computed on the same ordinary interpolant, with the old
-free logarithms and the original tuning anchor retained. One background
-bound serves all members of the prescribed ordinary box.
-Source: `02-flags.tex:288–364,735–774`; `04-calculus.tex:695–709,751–812,839–855`. -/
-theorem comparisonInterpolants_primitivePath (E : FlagChartExtension C)
-    (J : ℕ) (Q : OrdinaryInterpolationRequest n b) (fit : closure Q.room.larger ⊆ E.domain)
-    (realFit : ∀ x : Space n, complexify x ∈ Q.room.larger → x ∈ ball b E.radius) :
-    ∃ M : ℝ, 0 < M ∧ ∀ (S : OrdinaryInterpolationScheme Q) (ι : Type)
-      (I : OrdinaryInterpolationFamilyInput S ι) (V : ControlledOrdinaryInterpolants I),
-      ∀ a (P : FreePath F), FollowsFreeRules P →
-        ∃ (path : FreePath F) (D : BandDetermination path) (B : Fin m → ControlledBackground J),
-          path.freeLog = P.freeLog ∧ path.domain = P.domain ∧ path.start = P.start ∧
-          path.anchor = P.anchor ∧ path.uncappedAnchor = P.uncappedAnchor ∧ FollowsFreeRules path ∧
-          (∀ l, path.referenceLog (F.freeNode l) = P.referenceLog (F.freeNode l)) ∧
-          D.domain = chartDomain E P (V.selected a).test.value (V.selected a).test.domain ∧
-          D.background = (fun z => E.background ((V.selected a).test.value z)) ∧
-          ∀ l, (B l).domain = {z | |z.im| < Q.width / 2} ∧
-            (B l).value = (fun z => D.background z l) ∧
-            (B l).reference = (fun t => (path.referenceBackground t l : ℂ)) ∧ (B l).constant ≤ M := by
-  obtain ⟨M, positive, serve⟩ :=
-    FlagChartExtension.primitivePath_onStrip E J Q.width_positive Q.room.larger_compact_closure fit
-  refine ⟨M, positive, fun S ι I U i P rules => ?_⟩
-  let T := (U.selected i).test
-  have dom : T.domain = interpolationStrip Q.width := (U.selected i).domain
-  have range : MapsTo T.value (interpolationStrip Q.width) (closure Q.room.larger) :=
-    fun z hz => subset_closure ((U.selected i).ordinary_range z hz)
-  have oldReal (t : ℝ) : T.real_reference t ∈ ball b E.radius := by
-    have strip : (t : ℂ) ∈ interpolationStrip Q.width := by
-      simpa [interpolationStrip] using Q.width_positive
-    have h := T.real_agreement t (dom.symm ▸ strip)
-    apply realFit
-    change (fun j => (T.real_reference t j : ℂ)) ∈ Q.room.larger
-    rw [← h]
-    exact (U.selected i).ordinary_range t strip
-  exact serve T dom range oldReal P rules
-
-#print axioms comparisonInterpolants_primitivePath
 
 end Hilbert16.CleanRoom

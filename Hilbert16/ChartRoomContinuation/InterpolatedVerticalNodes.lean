@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartVerticalNode
-import Hilbert16.ChartRoomContinuation.DependentLogVertical
-import Hilbert16.ChartRoomContinuation.FreeAdjacentVertical
 import Hilbert16.ChartRoomContinuation.FreeBoundaryVertical
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.ChartRoomContinuation.DependentLogVertical
 /-! # Vertical jets of all selected chart logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -112,7 +91,5 @@ theorem interpolatedPath_verticalNodes {N : ℕ} (hN : 2 ≤ N) (rules : Follows
           _ = _ := by ring
       · exact interpolatedPath_free_boundary_vertical E I (by omega) rules rfl nextFree later
   · exact interpolatedPath_dependent_vertical E I hN free later
-
-#print axioms interpolatedPath_verticalNodes
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
 import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.SeriesCoefficient
 /-!

@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PreparedAngularComponents
-import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
-import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
 import Hilbert16.CleanRoom.Calculus.PreparedNativeAngularEstimates
 /-! # Angular control of a single actual logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -60,7 +55,5 @@ theorem BandDetermination.nativeNodeAngular_of_curvature (D : BandDetermination 
   have phaseExpense := mul_le_mul_of_nonneg_right speedBudget (abs_nonneg v)
   exact ⟨node.1.trans (pays.1.trans payReal), node.2.1.trans (by linarith only [phaseExpense]),
     node.2.2.1.trans speedBudget, node.2.2.2.trans speedBudget⟩
-
-#print axioms BandDetermination.nativeNodeAngular_of_curvature
 
 end Hilbert16.CleanRoom

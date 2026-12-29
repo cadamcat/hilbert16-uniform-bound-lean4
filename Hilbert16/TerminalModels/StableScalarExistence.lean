@@ -105,6 +105,4 @@ theorem exists_stable_scalar_solution (g : ℝ × ℝ → ℝ) (R B q : ℝ)
   rw [hfexact t ht _ ⟨by linarith only [hz.1, hR], by linarith only [hz.2, hR]⟩] at hder
   exact hder
 
-#print axioms exists_stable_scalar_solution
-
 end Hilbert16.TerminalModels

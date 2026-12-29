@@ -1,38 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawTerminalMarks
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The law of a list with one more scalar
 
 A rule computes a new scalar from finitely many members of a list. A finite request of the longer list is answered by
@@ -42,7 +11,6 @@ room of the later request fits the new demands of each member, then it fits the 
 Source: `03-separation.tex:91–112,132–205,1107–1115,1211–1254`;
 `04-calculus.tex:34–77,95–158,223–241,245–354,356–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -918,11 +886,5 @@ theorem FiniteListLaw.append {V : ServedChart C} {near : Set (ComplexSpace n)} {
   · rcases finSuccEquivLast e with _ | x
     · exact pruned
     · exact prunedOld x
-
-#print axioms coherence_of_injectiveLift
-#print axioms ListRule.extendedInitial
-#print axioms ListRule.extendedLater
-#print axioms ListRule.extend
-#print axioms FiniteListLaw.append
 
 end Hilbert16.CleanRoom.JointGrowth

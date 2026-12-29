@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 /-! # The polynomial margin inside a raised side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -121,9 +114,5 @@ theorem raisedSide_buffer_of_nonnegative_barrier (G : AngularGeometry P) {sign :
   rw [barrier_re] at nonnegative
   unfold margin at marginBound
   linarith only [nonnegative, marginBound]
-
-#print axioms inwardSide_abs_phase
-#print axioms sideCorrection_pays_buffer
-#print axioms raisedSide_buffer_of_nonnegative_barrier
 
 end Hilbert16.CleanRoom.JointGrowth

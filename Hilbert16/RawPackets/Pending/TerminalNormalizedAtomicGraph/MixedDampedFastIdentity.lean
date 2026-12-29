@@ -1,18 +1,10 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.LocalAnalyticFlow
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedBroadRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedFastField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedFastFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowHolomorphic
-import Hilbert16.TerminalModels.StableRealField
 /-! # Original mixed states on fixed initial fast intervals -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels

@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.AdmittedGraphSamples
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
+import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
 import Hilbert16.Blueprint.FlagCalculus.ImplicitTailAtlases.ChildIndex
 import Hilbert16.Blueprint.FlagCalculus.ImplicitTailAtlases.InsertOwning
-import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RawTaylorSupport
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 
 /-!
 # `ImplicitTailAtlases`

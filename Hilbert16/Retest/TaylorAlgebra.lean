@@ -1,19 +1,5 @@
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ArrayTransport
 import Hilbert16.Retest.ArrayTransportAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.JetProduct
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.ProductFiber
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorExtraction
-import Hilbert16.Retest.WordRegrouping
-import Hilbert16.Retest.WordShuffle
 /-!
 # Multiplicativity of Taylor coefficient transport
 
@@ -215,10 +201,5 @@ theorem taylorTransportRingHom_apply (φ : OrdinaryChartMap c d)
     φ.taylorTransportRingHom Δ a = φ.taylorTransportHom Δ a := rfl
 
 end OrdinaryChartMap
-
-#print axioms CoefficientArray.coeff_mul_of_support_subset
-#print axioms sum_productCoefficientFiber_raw_grouped
-#print axioms OrdinaryChartMap.taylorTransportHom_mul
-#print axioms OrdinaryChartMap.taylorTransportRingHom
 
 end Hilbert16.Retest

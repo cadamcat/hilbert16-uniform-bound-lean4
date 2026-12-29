@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredRectanglePayment
 /-! # The measured payment of a source baseline
 
@@ -13,8 +5,6 @@ The product of a source's precision and its baseline multiplier
 pays any estimate at that precision on its baseline. This applies to
 the actual source on the proxy domain. Source: 03-separation.tex:584–700.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -44,7 +34,5 @@ theorem le_measured_proxy_source_cost_of_baseline (B : CoupledProxyFamily G)
     _ ≤ source.precision * source.cost z := by
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left cost source.precision_positive.le
-
-#print axioms le_measured_proxy_source_cost_of_baseline
 
 end Hilbert16.CleanRoom

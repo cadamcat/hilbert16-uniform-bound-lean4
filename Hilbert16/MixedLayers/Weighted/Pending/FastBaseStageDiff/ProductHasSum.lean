@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.ProductSeries
 /-!
 # Sums of coefficient products

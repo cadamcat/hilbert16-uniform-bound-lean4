@@ -1,27 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerDriftProduct
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFieldTaylor
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.FormalBasics
 import Hilbert16.OneRateLayers.FormalSolution
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
-import Hilbert16.OneRateLayers.Pending.LayerFieldTaylorBound
-import Hilbert16.OneRateLayers.Pending.LayerMajorantWeights
 import Hilbert16.OneRateLayers.Pending.LayerSliceCauchy
-import Hilbert16.OneRateLayers.Pending.OneRateBoxOpen
 /-!
 # Majorant convolution bounds for `layerComposition` and `layerDriftProduct`
 
@@ -78,9 +56,6 @@ theorem layerFinsuppFastDegree_zero :
 theorem layerFinsuppMinSide_zero :
     layerFinsuppMinSide (S := S) 0 = 0 := by
   simp [layerFinsuppMinSide]
-
-theorem layerFinsuppFast_add (a b : Fin (layerFastDimension S + 1) →₀ ℕ) :
-    layerFinsuppFast (a + b) = layerFinsuppFast a + layerFinsuppFast b := rfl
 
 theorem layerFinsuppSlow_add (a b : Fin (layerFastDimension S + 1) →₀ ℕ) :
     layerFinsuppSlow (a + b) = layerFinsuppSlow a + layerFinsuppSlow b := rfl
@@ -177,13 +152,6 @@ theorem layerFinsuppMajorant_eq_layerMajorantWeight (S : LayerSpec) (C₁ A : �
       layerMajorantWeight S C₁ A J (layerFinsuppSlow a) (layerFinsuppFast a) := by
   unfold layerMajorantWeight
   rw [equivFunOnFinite_symm_layerFormalIndex]
-
-theorem layerFinsuppMajorant_pos {C₁ A : ℝ} (hC₁ : 0 < C₁) (hA : 0 < A) (J : ℕ)
-    (a : Fin (layerFastDimension S + 1) →₀ ℕ) :
-    0 < layerFinsuppMajorant S C₁ A J a := by
-  unfold layerFinsuppMajorant
-  have hw := laxFinsuppWeight_pos a
-  positivity
 
 theorem layerFinsuppMajorant_nonneg {C₁ A : ℝ} (hC₁ : 0 ≤ C₁) (hA : 0 ≤ A) (J : ℕ)
     (a : Fin (layerFastDimension S + 1) →₀ ℕ) :

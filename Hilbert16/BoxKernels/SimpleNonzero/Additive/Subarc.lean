@@ -2,31 +2,11 @@ import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Kernel
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Actual
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.LetterDef
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
+import Hilbert16.BoxKernels.Pending.LiteralChartRegular
+import Hilbert16.BoxKernels.SimpleNonzero.Additive.Actual
 import Hilbert16.BoxKernels.SimpleZero.MixRep
-import Hilbert16.BoxKernels.SimpleZero.MixSubarc
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.GenericSubarc
 /-!
 # Actual subarcs represented by damped additive letters
 

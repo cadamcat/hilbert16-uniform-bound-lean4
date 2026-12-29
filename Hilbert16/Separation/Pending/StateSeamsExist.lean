@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.StateSeamInputs
 import Hilbert16.Separation.Pending.StateSeamsOfInputs
-import Hilbert16.Separation.StateSeams
 /-!
 # Existence of the seam cutoffs of a state
 

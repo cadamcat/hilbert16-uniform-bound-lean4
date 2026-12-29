@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.LagrangeMultipliers
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Tactic.Linarith
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.BlockDerivative
 import Hilbert16.ProjectionCount.LocalComponentMinima
@@ -123,9 +122,3 @@ theorem regular_component_lagrange_multipliers
       φ hC hxC hmin)
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.exists_normalized_lagrange_multiplier
-#print axioms Hilbert16.ProjectionCount.dual_apply_eq_coordinate_sum
-#print axioms Hilbert16.ProjectionCount.full_derivative_surjective_of_unknown_block
-#print axioms Hilbert16.ProjectionCount.exists_coordinate_lagrange_multipliers
-#print axioms Hilbert16.ProjectionCount.regular_component_lagrange_multipliers

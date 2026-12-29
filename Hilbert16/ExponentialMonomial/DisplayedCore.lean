@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Core
-import Hilbert16.ExponentialMonomial.DisplayedAtlas
-import Hilbert16.ExponentialMonomial.DisplayedItems
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionListsBudget
 import Hilbert16.ExponentialMonomial.Pending.DisplayedItemListsNhds
 import Hilbert16.ExponentialMonomial.Pending.DisplayedItemListsOpen
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionListsBudget
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
-import Hilbert16.PacketCalculus.RealMonomial
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Packet core of the displayed exponential monomial
 
@@ -137,12 +115,5 @@ theorem displayedCore_formal {Tag : Type} (F : FlagSignature m k)
       HahnSeries.single (exponentOfCoordinates m γ) (1 : ComplexOrdinaryGerm b) *
         ((taylorUnit C γ) sign).toHahnSeries :=
   taylorTree_formal C γ sign
-
-#print axioms displayedCore
-#print axioms displayedRestriction
-#print axioms displayedLateralCentralFormula
-#print axioms displayedCore_freeDomain
-#print axioms displayedCore_real_identity
-#print axioms displayedCore_formal
 
 end Hilbert16.ExponentialMonomial

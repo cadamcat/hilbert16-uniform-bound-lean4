@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesExponential
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesLater
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPositivePart
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesProduct
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
 import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
 /-! # Original source controls on background exponential series
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:315–354,407–452.

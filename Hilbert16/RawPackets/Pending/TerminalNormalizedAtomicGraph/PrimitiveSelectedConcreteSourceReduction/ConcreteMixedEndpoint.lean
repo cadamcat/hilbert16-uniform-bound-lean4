@@ -1,37 +1,17 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallRegimeSubsequence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelBoundarySubsequence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryRegimeSelection
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedActualEndpoints
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointClockBound
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointIdentities
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointReductions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteEndpointReanchor
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLargeClockAlternatives
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.BoundedConcrete
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.CallFreeConcrete
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedInfiniteRatioReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointProjection
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedFiniteLength
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedIntegerReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointArguments
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.BoundedConcrete
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelBoundarySubsequence
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedEndpointClockBound
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.GraphValueJets
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableEventualRoom
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedOrdinaryClocks
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-! # Concrete plans on a mixed endpoint with one bounded clock
 
 One bounded clock excludes the both-large corner. The remaining corner is
@@ -40,7 +20,6 @@ already carries a concrete plan.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -96,20 +75,6 @@ theorem mixed_one_bounded_clock_forward_reduction {a : ℕ} (P : AdmittedPrimiti
         · exact hW
       obtain ⟨n, hn⟩ := (hi.eventually_gt_atTop M).exists
       exact (not_lt_of_ge (hM (Set.mem_range_self (σ n))) hn).elim
-
-theorem mixed_one_bounded_clock_concrete_reduction {a : ℕ} (P : AdmittedPrimitive a)
-    {S : MixedSpec} (C : MixedCertificate P.kernel S) (model : P.model = .mixed S C)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom) (sequence : ℕ → Space a)
-    (admitted : ∀ n, sequence n ∈ P.kernel.domain)
-    (bounded : ∃ i : Fin 2, BddAbove (Set.range fun n => P.model.clock i (sequence n)))
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction P.kernel words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) := by
-  obtain ⟨R, forward, regimes⟩ :=
-    mixed_one_bounded_clock_forward_reduction P C model working sequence admitted bounded words
-  exact ⟨R, fun j => (forward j).concretePlans, regimes⟩
 
 theorem mixed_damped_endpoint_reductions_forward
     {a : ℕ} (P : AdmittedPrimitive a) {S : MixedSpec} (C : MixedCertificate P.kernel S)
@@ -171,34 +136,5 @@ theorem mixed_damped_endpoint_reductions_forward
   · exact ⟨terminalCallRoom_subsequence V.middleCall
       (fun n => mixedDampedMiddleAnchor C V.cut Q.swapped (sequence (Q.subsequence n)))
       σ hσ.tendsto_atTop room⟩
-
-theorem mixed_damped_endpoint_reductions_concrete
-    {a : ℕ} (P : AdmittedPrimitive a) {S : MixedSpec} (C : MixedCertificate P.kernel S)
-    (model : P.model = .mixed S C)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    {sequence : ℕ → Space a} {limit : Space a}
-    (V : MixedDampedPreparedSource C sequence limit) (endpoints : V.EndpointPullbacks)
-    (words : Finset (List (Fin a))) :
-    ∃ Q : MixedAuxiliaryRegimeSelection C sequence, ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      ∃ R : ∀ left : Bool, KernelBoundaryReduction P.kernel words
-        (fun n => mixedDampedEndpointArguments C V.cut left (sequence (Q.subsequence n))),
-        (∀ left, (R left).subsequence = σ) ∧
-        (∀ left j, PrimitiveLibraryConcretePlanSources
-          ((R left).rewriting.call j).primitive.library) ∧
-        (∀ left j, Nonempty (TerminalCallSequenceRegime ((R left).rewriting.call j)
-          (kernelBoundaryGraphSequence (R left)))) ∧
-        Nonempty (LargeTerminalCallRoom V.middleCall
-          (fun n => mixedDampedMiddleAnchor C V.cut Q.swapped
-            (sequence (Q.subsequence (σ n))))) ∧
-        ∀ n, mixedReciprocalCut V.cut (C.layout (sequence (Q.subsequence (σ n)))).1
-            (C.layout (sequence (Q.subsequence (σ n)))).2.1 < 1/2 ∧
-          mixedDampedMiddleArguments (S := S) C V.cut (sequence (Q.subsequence (σ n))) ∈
-            V.source.room.kernel.domain ∧ V.EndpointIdentity (sequence (Q.subsequence (σ n))) := by
-  obtain ⟨Q, σ, hσ, R, aligned, forward, remainder⟩ :=
-    mixed_damped_endpoint_reductions_forward P C model working V endpoints words
-  exact ⟨Q, σ, hσ, R, aligned, fun left j => (forward left j).concretePlans, remainder⟩
-
-#print axioms mixed_one_bounded_clock_forward_reduction
-#print axioms mixed_damped_endpoint_reductions_forward
 
 end Hilbert16.RawPackets

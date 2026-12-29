@@ -1,54 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
-import Hilbert16.CleanRoom.Calculus.DerivativeMember
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DerivFixedSourceData
-import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.Pending.DerivBoundsTransport
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.RetainedTailHeld
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSourceOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWindow
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailTransport
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.DerivativeMember
 /-! # The estimates of the explicit derivative of a member
 
 The explicit derivative of a member in one slot (`DerivativeRule.keptAtom`) is the core of `derivativeKept` with the
@@ -65,7 +19,6 @@ budget leaves no word to bound. The join factors are transported by the same coe
 of the operand, and the join costs being nonnegative on the rooms.
 Source: `03-separation.tex:174–204`; `04-calculus.tex:305–310,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -231,23 +184,6 @@ def retainedStepAtom (P : FrameAtom C) (D : PacketData P.core)
     construction.restriction.logarithm.trans P.logarithm_frame,
     construction.restriction.lift.trans P.realLift_frame, construction.free_domain.trans P.freeDomain_frame⟩
 
-/-- The columns of the explicit derivative grow, at a point past a threshold of the family, at most like those of the
-member there, with another constant: the open part of its estimates. Source: `03-separation.tex:149–172`;
-`04-calculus.tex:95–127,356–402`. -/
-def KeptColumns (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
-    (slot : ComplexDerivativeSlot (n + k)) : Prop :=
-  ∀ {ι : Type} (R O : PacketRequest m n k b) (paid : ((keptConstruction P law slot).evaluationMap.prepare R).Refines O)
-    (A : ControlledPacketTests F b O ι) (E : ∀ i, PacketEvaluation P.core (A.test i)) (c : ℝ)
-    (_B : DifferentiatedPacketBounds A E),
-    PacketLabelGrowth A E ((keptConstruction P law slot).evaluationMap.prepare R) c →
-    (keptConstruction P law slot).evaluationMap.sideNeed R c ≤ R.minimumSideWeight →
-    ∃ tail : RateThreshold m, (∀ d ∈ tail.comparisons, ∃ t ∈ A.threshold.comparisons, d.1 = t.1) ∧
-      ∀ c₁ : ℝ, ∃ c₂ : ℝ, ∀ i z, (A.test i).workingAnchor - O.backstep ≤ z.re → tail.Ready (A.test i).path z.re →
-        ColumnGrowth O (E i) c₁ z →
-        ColumnGrowth (R.overlay O) (preparedOverlayEvaluation (keptConstruction P law slot).evaluationMap.prepare
-          (keptConstruction P law slot).evaluationMap.refines (keptConstruction P law slot).evaluationMap.evaluateOn paid
-          (E i)) c₂ z
-
 set_option maxHeartbeats 600000 in
 /-- The estimates of the explicit derivative of a member at the overlay of a prepared request come from those of the
 member: the bounds of the derivative from the bounds of its tail and of its fixed sources, with the source truncations,
@@ -323,37 +259,6 @@ theorem retainedKeptEstimates {P : FrameAtom C} {D : PacketData P.core}
     fun Q c'' extension grown => (retainedKept hm P.core D slot).evaluationMap.growthOfBase ι R O paid A E Q c''
       extension grown⟩
 
-/-- The estimates of the explicit derivative of a member selected by the datum law. -/
-theorem keptEstimates {P : FrameAtom C} {law : Hilbert16.LocalElimination.ComplexDatumLaw P.core}
-    {slot : ComplexDerivativeSlot (n + k)} {ι : Type} (R O : PacketRequest m n k b)
-    (paid : ((keptConstruction P law slot).evaluationMap.prepare R).Refines O)
-    (A : ControlledPacketTests F b O ι) (E : ∀ i, PacketEvaluation P.core (A.test i)) (c : ℝ)
-    (B : DifferentiatedPacketBounds A E)
-    (grows : PacketLabelGrowth A E ((keptConstruction P law slot).evaluationMap.prepare R) c)
-    (side : (keptConstruction P law slot).evaluationMap.sideNeed R c ≤ R.minimumSideWeight) :
-    ∃ (E' : ∀ i, PacketEvaluation (keptAtom P law slot).core
-        ((A.weaken (PacketRequest.overlay_refines_right
-          (((keptConstruction P law slot).evaluationMap.refines R).trans paid)) rfl).test i))
-      (B' : DifferentiatedPacketBounds
-        (A.weaken (PacketRequest.overlay_refines_right
-          (((keptConstruction P law slot).evaluationMap.refines R).trans paid)) rfl) E'),
-      OperandOutput (P := P) (Z := keptAtom P law slot) B B' ∧
-      (∀ i c', (E' i).cutoffDomain c' ⊆ (E i).cutoffDomain (Equiv.cast (keptConstruction P law slot).cutoffType c') ∧
-        ∀ word z, z ∈ (E' i).cutoffDomain c' →
-          ((E' i).cutoff c').jet word z =
-            ((E i).cutoff (Equiv.cast (keptConstruction P law slot).cutoffType c')).jet word z) ∧
-      ∀ Q c'', Q.GrowthExtension R → PacketLabelGrowth A E ((keptConstruction P law slot).evaluationMap.prepare Q) c'' →
-        PacketLabelGrowth (A.weaken (PacketRequest.overlay_refines_right
-          (((keptConstruction P law slot).evaluationMap.refines R).trans paid)) rfl) E' Q
-          ((keptConstruction P law slot).evaluationMap.growthTransport Q c'') := by
-  obtain ⟨evaluation, estimates, reads⟩ := retainedKeptEstimates (P := P) (D := law.choose)
-    (slot := slot) R O paid A E c B grows side
-  exact ⟨evaluation, estimates, reads⟩
-
 end DerivativeRule
-
-#print axioms crossFactorTransport_of_boundsOutput
-#print axioms DerivativeRule.retainedKeptEstimates
-#print axioms DerivativeRule.keptEstimates
 
 end Hilbert16.CleanRoom.JointGrowth

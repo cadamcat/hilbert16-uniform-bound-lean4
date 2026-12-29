@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
 import Hilbert16.ChartRoomContinuation.InitialWeightedChildren
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 /-! # Common numerical comparisons for retaining the entering collars -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -75,7 +68,5 @@ theorem initialEntryThreshold_exists
     have ratePositive := zero_lt_one.trans_le (rates j)
     have bound := (div_le_iff₀ ηPositive).mp ((le_max_right _ _).trans speed)
     exact (div_le_iff₀ ratePositive).mpr (by simpa only [mul_comm] using bound)
-
-#print axioms initialEntryThreshold_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

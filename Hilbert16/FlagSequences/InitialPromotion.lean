@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.FreeNodeCounts
 import Hilbert16.FlagSequences.OrdinaryRemoval
 import Hilbert16.FlagSequences.PromotionLog
-import Hilbert16.FlagSequences.ScalarElimination
 /-!
 # Initial insertion of a vanishing ordinary coordinate
 
@@ -69,89 +64,5 @@ def promotedRetainedOrdinary {n : ℕ} (coordinate : Fin (n + 1)) :
     (i : {i : Fin (n + 1) // i ≠ coordinate}) :
     coordinate.castSucc.succAbove (promotedRetainedOrdinary coordinate i) = i.val.castSucc :=
   otherOrdinaryEquiv_values _ _
-
-/-- A convergent scalar residual becomes one ordinary coordinate, replacing
-the consumed old coordinate without increasing the dimension. -/
-theorem initialPromotion_bounded {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F (n + 1)) (coordinate : Fin (n + 1)) (sign : Bool)
-    (hsign : ∀ q, 0 < lateralSign sign * A.ordinary q coordinate)
-    (hzero : Tendsto (fun q => A.ordinary q coordinate) atTop (𝓝 0))
-    (D : ScalarExpansion A.sequence.scale (fun q => -Real.log |A.ordinary q coordinate|))
-    (L : ℝ) (hL : Tendsto D.residual atTop (𝓝 L)) :
-    Nonempty (InitialOrdinaryPromotion A coordinate) := by
-  classical
-  let A0 := restrictFlag A D.subsequence D.strictMono
-  let B := addOrdinary A0 (fun q => D.multiplier * D.residual q) (D.multiplier * L)
-    (hL.const_mul D.multiplier)
-  let slot : Fin ((n + 1) + 1) := coordinate.castSucc
-  let last : {i : Fin ((n + 1) + 1) // i ≠ slot} :=
-    ⟨Fin.last (n + 1), by
-      intro h
-      have hv := congrArg Fin.val h
-      have hc := coordinate.isLt
-      simp only [slot, Fin.val_last, Fin.val_castSucc] at hv
-      omega⟩
-  let residual : Space (n + 1) →L[ℝ] ℝ := ContinuousLinearMap.proj (otherOrdinaryEquiv slot last)
-  let recovery := promotionRecovery sign D.coefficient residual 0
-  have heval : ∀ q, residual (B.ordinary q ∘ slot.succAbove) = D.multiplier * D.residual q := by
-    intro q
-    simp only [residual, ContinuousLinearMap.proj_apply, Function.comp_apply,
-      otherOrdinaryEquiv_values]
-    simp only [last, B, addOrdinary, Fin.snoc_last]
-  have hexact : ∀ q, recovery
-      (Fin.append (B.ordinary q ∘ slot.succAbove) (B.sequence.scale q)) = B.ordinary q slot := by
-    intro q
-    simp only [recovery, promotionRecovery_append, heval, add_zero]
-    simp only [B, addOrdinary, slot, Fin.snoc_castSucc, A0, restrictFlag, Function.comp_apply]
-    rw [sub_eq_add_neg, ← neg_add, ← D.exact_value]
-    exact signed_exponential_recovery sign _ (hsign _)
-  let C := removeOrdinary B slot recovery (promotionRecovery_analytic _ _ _ _) hexact
-  have hlog : ∀ q, -Real.log |A.ordinary (D.subsequence q) coordinate| =
-      (∑ i, D.coefficient i * C.sequence.scale q i) + (residual (C.ordinary q) + 0) := by
-    intro q
-    change _ = (∑ i, D.coefficient i * A.sequence.scale (D.subsequence q) i) +
-      (residual (B.ordinary q ∘ slot.succAbove) + 0)
-    rw [heval, add_zero]
-    exact D.exact_value q
-  have hdiv := (vanishing_coordinate_log_diverges _ sign hzero hsign).comp D.strictMono.tendsto_atTop
-  have hres : Tendsto (fun q => residual (C.ordinary q) + 0) atTop (𝓝 (D.multiplier * L)) := by
-    change Tendsto (fun q => residual (B.ordinary q ∘ slot.succAbove) + 0) _ _
-    simpa only [add_zero, heval] using hL.const_mul D.multiplier
-  obtain ⟨first, hfirst, hbefore⟩ := divergent_affine_leading (orderedOfFlag C.sequence)
-    _ hdiv D.coefficient _ _ hres hlog
-  refine ⟨{
-    scaleCount := m
-    freeCount := k
-    ordinaryCount := n + 1
-    signature := F
-    flag := C
-    subsequence := D.subsequence
-    strictMono := D.strictMono
-    oldNode := (OrderIso.refl _).toOrderEmbedding
-    old_scale := by intros; rfl
-    old_dependent := by intros; assumption
-    old_background := by intros; rfl
-    old_coefficient := by intros; rfl
-    no_new_old_terms := by intro i hi j hj; exact (hj ⟨j, rfl⟩).elim
-    old_free := by intros; assumption
-    dependent_origin := fun i hi => ⟨i, hi, rfl⟩
-    dimension_balance := rfl
-    retainedOrdinary := promotedRetainedOrdinary coordinate
-    retained_values := ?_
-    exponent := D.coefficient
-    first := first
-    first_positive := hfirst
-    before_first := hbefore
-    residualLinear := residual
-    residualConstant := 0
-    logarithm := hlog }⟩
-  intro q i
-  change B.ordinary q (slot.succAbove (promotedRetainedOrdinary coordinate i)) = _
-  rw [promotedRetainedOrdinary_values]
-  simp only [B, addOrdinary, Fin.snoc_castSucc, A0, restrictFlag, Function.comp_apply]
-
-#print axioms InitialOrdinaryPromotion.recovery
-#print axioms promotedRetainedOrdinary
-#print axioms initialPromotion_bounded
 
 end Hilbert16.FlagSequences

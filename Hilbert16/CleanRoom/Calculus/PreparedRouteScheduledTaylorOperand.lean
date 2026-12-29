@@ -1,40 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBudgetOutputs
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCarried
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedReciprocal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDivisorLower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.MonomialBounded
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # The two kinds of ambient Taylor operands -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -128,10 +95,6 @@ theorem estimates (formation : ScheduledPreparedFormationOn source)
       (Nat.succ_pos _) operand).1, ?_⟩
     intro j a le
     exact S.inverse_output G uncut form strict axis coordinate i center formation γ h moderate budget operand le
-
-#print axioms valid
-#print axioms bounded_base
-#print axioms estimates
 
 end ScheduledTaylorOperand
 end Hilbert16.CleanRoom.Route

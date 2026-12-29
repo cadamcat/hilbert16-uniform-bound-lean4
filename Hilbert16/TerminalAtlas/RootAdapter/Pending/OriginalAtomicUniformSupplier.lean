@@ -1,62 +1,14 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadLawSupplier
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 import Hilbert16.FramePolynomial.PreparedCohortRecipes
-import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.LocalElimination.Source.AtomicPayloadLawSupplier
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFramePacketConstruction
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.PrimitiveChartSource
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalAtomicPayloadUniform
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
+import Hilbert16.LocalElimination.Source.AtomicResidualContextSupply
+import Hilbert16.FramePolynomial.PayloadLawSupplier
 /-! # Uniform scalar data through the original atomic source
 
 Finite extensions of the literal library use the original cohort's
@@ -64,7 +16,6 @@ prepared recipes and controlled tests. Their numerical replies and
 continuation are selected together on the polynomial core.
 Source: `04-calculus.tex:95–122,223–241,245–354`, `11-counting.tex:864–894`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -152,7 +103,5 @@ theorem atomicFrameConstruction_uniformPayloadSupplier
   · intro hstates working workingRefines ι W L' prepareWords s B index hindex p Z fit ctx recipes
     exact atomicFramePolyPayload_uniformDatumLaw P hstates working workingRefines W L' prepareWords
       B index hindex p Z fit sources registered.responseStartRestrictions starts rebases ⟨ctx, recipes⟩
-
-#print axioms atomicFrameConstruction_uniformPayloadSupplier
 
 end Hilbert16.LocalElimination

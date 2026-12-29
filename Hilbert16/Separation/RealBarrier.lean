@@ -1,19 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 import Hilbert16.Separation.TerminalNegativity
 /-!
 The actual retained rates are positive real on the real path ray. Common
@@ -234,7 +218,3 @@ theorem exists_coupled_real_barrier_positive_threshold (base : CoupledFarThresho
   exact (div_le_div_of_nonneg_right hPcompare (by norm_num)).trans hpositive
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.barrier_re_ge_half_of_small_later_scales
-#print axioms Hilbert16.Separation.fullCoupledRate_real_bounds
-#print axioms Hilbert16.Separation.exists_coupled_real_barrier_positive_threshold

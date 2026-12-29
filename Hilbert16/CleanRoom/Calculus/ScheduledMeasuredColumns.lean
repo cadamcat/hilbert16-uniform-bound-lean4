@@ -1,45 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
-import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
 import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledRateReference
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
-import Hilbert16.Retest.FormalArray
 /-! # The short columns of a scheduled list extension
 
 Use only the active operands of the given occurrences. The admitted
@@ -48,7 +8,6 @@ backstep and rate comparisons suffice for the short columns.
 Source: `03-separation.tex:91–112,142–172,191–205`;
 `04-calculus.tex:34–77,223–241,291–313,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -130,9 +89,6 @@ theorem shortColumnsOn_extend {precision : rule.ReplyPrecision} (reply : rule.Re
   exact ⟨namedEstimates (W := W) (A := A) (rates := CommonFar.nil) (growth := readRegular) J,
     fun e => (lower (index e) (active (mem_range_self e))).trans (paid e).1,
     ListReplyWithinAt.of_rates (W := W) (A := A) (rates := CommonFar.nil) (growth := readRegular) within⟩
-
-#print axioms nonnegativePrecision
-#print axioms shortColumnsOn_extend
 
 end ListRule
 

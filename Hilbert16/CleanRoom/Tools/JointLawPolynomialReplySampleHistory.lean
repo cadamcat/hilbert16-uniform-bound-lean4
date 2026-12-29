@@ -1,17 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
+import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Tools.JointLawLiftFamilyReindex
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLiftOnSampleReply
-import Hilbert16.FramePolynomial.CutoffCore
 /-! # Exact continued polynomial states on the selected sample reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.CompactNozeroTerminalCut
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.RationalCoefficientFields
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
-import Hilbert16.ScalarSubdivision.TimeProfileSmallCuts
+import Hilbert16.ScalarSubdivision.CompactNozeroTerminalCut
 /-! # Terminal nozero cuts from analytic rational coefficient data -/
 
 noncomputable section
@@ -75,7 +68,5 @@ theorem exists_rationalNozeroTerminalCut {d a n : ℕ} {A : PolynomialFieldFamil
   change P.scalar _ (P.coordinate x) = _ * _ * (E.value (complexify (terminalStateArguments P ordinary X x))).re
   rw [hE]
   exact hidentity x hx
-
-#print axioms exists_rationalNozeroTerminalCut
 
 end Hilbert16.ScalarSubdivision

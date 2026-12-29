@@ -1,25 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FirstBandRealSheet
-import Hilbert16.CleanRoom.Calculus.HolomorphicRealRoot
-import Hilbert16.CleanRoom.Calculus.HolomorphicRootRegular
-import Hilbert16.CleanRoom.Calculus.OldTubeEquation
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # First-band sheets through the real branch of any core square
 
 The first-band roots through an admitted real point, and the tested sheets they give, need of the room only a regular
@@ -27,7 +10,6 @@ real problem for the equation of a square over inputs of its context, with the r
 equations. So they exist over the wide square of a chart, beyond the room of the context of the system.
 Source: `04-calculus.tex:93–109,233–241,675–687,905–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -240,8 +222,5 @@ theorem squareFirstBandTestedSheet (sign : Bool) {y : Space (n + k)} (source : y
       rw [hband]
       exact Nat.zero_le _
     exact congrArg c same
-
-#print axioms squareFirstBandRootGerm
-#print axioms squareFirstBandTestedSheet
 
 end Hilbert16.CleanRoom

@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-!
 # Cauchy estimates for parameterized small-argument Taylor coefficients
 -/

@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.TerminalModels.ChartClockBoxes
 import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.ContactRootFactor
-import Hilbert16.TerminalModels.RootChartCover
 import Hilbert16.TerminalModels.RpowLipschitz
 /-! # Geometry of contact bins of a terminal box
 

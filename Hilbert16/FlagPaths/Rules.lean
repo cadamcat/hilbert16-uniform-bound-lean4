@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.FlagPaths.Blocks
 /-!
 # The continuation rule at each free node

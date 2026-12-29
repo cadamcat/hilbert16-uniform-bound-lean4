@@ -1,4 +1,3 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Liouville
 /-! # Cauchy bound for the derivative from a doubled disk -/
 

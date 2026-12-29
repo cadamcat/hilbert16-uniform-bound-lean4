@@ -1,9 +1,4 @@
 import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.JetProduct
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.TaylorExtraction
-import Hilbert16.Retest.TaylorWordProduct
 import Hilbert16.Retest.WordShuffle
 /-!
 # Finite regrouping of normalized Taylor products
@@ -158,9 +153,5 @@ theorem sum_taylorJet_mul (φ : OrdinaryChartMap c d)
     (ChartGerm.constantHom c) (fun p => φ.taylorJet Δ p.1 f * φ.taylorJet Δ p.2 h)
 
 end OrdinaryChartMap
-
-#print axioms append_perm_of_mem_derivativePartitions
-#print axioms normalized_partition_regroup
-#print axioms OrdinaryChartMap.sum_taylorJet_mul
 
 end Hilbert16.Retest

@@ -1,32 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.ExactZeroPrefix
-import Hilbert16.CleanRoom.Calculus.FringeInner
-import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveDerivTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
 import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelValues
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.CleanRoom.Calculus.PositiveDerivTransfer
 /-! # The value and germ reads of word packets on their prepared tests
 
 An evaluation of a word packet may carry its own prepared request. At the same inputs and lifts, the
 band logarithms agree and the estimates in its rooms transfer to the word germs on the original tests.
 Source: `04-calculus.tex:95–127,245–313,356–402,513–526`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -149,44 +129,5 @@ theorem wordValuesAlong_of_prepared_words_from {hm : 0 < m} (Dc : DerivativeChai
     have hdom := covers word α (Or.inr hneg) hread hreach (i q) (hzB q)
     have value := leaf (i q) (z q) hreg' (hz q).2.1 inner
     rwa [evaluation_jet_eq_germJet _ hdom [], hlift, hinput, (same word (i q)).1] at value
-
-#print axioms wordValuesAlong_of_prepared_words_from
-
-/-- The word tests are read from their original cut. -/
-theorem wordValuesAlong_of_prepared_words {hm : 0 < m} (Dc : DerivativeChain C hm)
-    (A : ControlledPacketTests F b R ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (B : DifferentiatedPacketBounds A E) (d : ℕ) (sign : Bool) (j : Fin m) (hp : j.val + 1 < m)
-    {Aexp θ A₁ K₁ D₀ : ℝ}
-    (W : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ d} → PacketRequest m n k b)
-    (Aw : ∀ w, ControlledPacketTests F b (W w) ι)
-    (Ew : ∀ w i, PacketEvaluation (Dc.packet w.val) ((Aw w).test i))
-    (same : ∀ w i, JointGrowth.SameTests ((Aw w).test i) (A.test i))
-    (lifts : ∀ w i, (Ew w i).lift = (E i).lift)
-    (backstep : ∀ w, R.backstep ≤ (W w).backstep)
-    (covers : ∀ w (α : Space (j.val + 1)),
-      (α = 0 ∨ FirstNegative α) → Dc.ReadLabel d α →
-      reachableRawPrefix (Dc.packet w.val).tree sign (Nat.succ_le_of_lt j.isLt) α →
-      ∀ i, (A.test i).admittedRegion B.threshold sign j .fringe ⊆
-        (Ew w i).domain sign ⟨⟨j.val + 1, Nat.succ_lt_succ j.isLt⟩, α⟩)
-    (leaves : ∀ w (α : Space (j.val + 1)),
-      reachableRawPrefix (Dc.packet w.val).tree sign (Nat.succ_le_of_lt j.isLt) α →
-      FirstNegative α → Dc.ReadLabel d α →
-      ∃ (K₀ : ℝ) (q₀ : ℕ), LabelValueDecayInnerPastPower (Aw w) (Ew w) sign j
-        ⟨⟨j.val + 1, Nat.succ_lt_succ j.isLt⟩, α⟩ θ A₁ K₁ Aexp K₀ (leafThreshold B.threshold q₀) D₀)
-    (i : ℕ → ι) (z : ℕ → ℂ)
-    (hz : ∀ q, z q ∈ (A.test (i q)).admittedRegion (leafThreshold B.threshold q) sign j .fringe ∧
-      (A.test (i q)).workingAnchor - R.backstep + D₀ ≤ (z q).re ∧
-      InnerVerticalAt (A.test (i q)) θ A₁ K₁ sign j (z q)) :
-    WordValuesAlong Dc A E d sign j hp Aexp i z := by
-  refine wordValuesAlong_of_prepared_words_from Dc A E B d sign j hp W Aw Ew same lifts backstep
-    (fun i => (A.test i).workingAnchor - R.backstep) covers ?_ i z hz
-  intro w α reach negative read
-  obtain ⟨K₀, q₀, leaf⟩ := leaves w α reach negative read
-  refine ⟨K₀, q₀, fun i z here past inner => leaf i z here ?_ inner⟩
-  change ((Aw w).test i).workingAnchor - (W w).backstep + D₀ ≤ z.re
-  rw [(same w i).2.1]
-  linarith [backstep w]
-
-#print axioms wordValuesAlong_of_prepared_words
 
 end Hilbert16.CleanRoom.Cleanup

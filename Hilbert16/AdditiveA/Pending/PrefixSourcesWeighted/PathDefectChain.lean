@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
 /-!
 # The path defect as a combination of the independent defects
 

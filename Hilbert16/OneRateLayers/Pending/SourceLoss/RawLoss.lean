@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.LayerTerminalRawJet
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus
-import Hilbert16.OneRateLayers.Pending.SourceLoss.Common
-import Hilbert16.OneRateLayers.Pending.SourceLoss.RawJetBounds
 import Hilbert16.OneRateLayers.Pending.SourceLoss.ScaleLoss
+import Hilbert16.OneRateLayers.Pending.SourceLoss.RawJetBounds
 /-! # Eventual logarithmic losses of regular cutoff sources -/
 
 noncomputable section
@@ -183,7 +154,5 @@ theorem layer_raw_loss_eventually (X : LayerChargeDescription Φ)
       mul_le_mul_of_nonneg_right hKδ' hZ_lead_nn
     linarith
   exact hraw_all.trans hcalc
-
-#print axioms layer_raw_loss_eventually
 
 end Hilbert16.OneRateLayers

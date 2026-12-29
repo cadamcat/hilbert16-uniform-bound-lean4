@@ -1,34 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AffineStarts
-import Hilbert16.CleanRoom.Calculus.MarkReads
 import Hilbert16.CleanRoom.DisplayedMonomialCore
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.CleanRoom.Calculus.MarkReads
 /-! # Germs of calculated functions at two marks
 
 The raw functions of a polynomial, of an exponential monomial in the scales and of an ordinary coordinate in one band are
@@ -36,7 +12,6 @@ computed from the functions of their operands in the same band and at the same m
 same when those of the operands are.
 Source: `04-calculus.tex:90–109,141–158,185–196,223–241,245–285,288–354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -204,9 +179,5 @@ theorem coordinate_sameGerms (P : RealPacketField Tag F n b) (i : Fin n) (h : Sa
   refine ⟨fun α at_j r => ?_, h.backgroundRaw, h.background, h.logarithm⟩
   obtain ⟨r', _⟩ := h.raw α at_j ⟨r.representative, r.contains, r.same_lift⟩
   exact ⟨⟨r'.representative, r'.contains, r'.same_lift⟩, EventuallyEq.rfl⟩
-
-#print axioms framePoly_sameGerms
-#print axioms displayedRaw_sameGerm
-#print axioms coordinate_sameGerms
 
 end Hilbert16.CleanRoom.JointGrowth

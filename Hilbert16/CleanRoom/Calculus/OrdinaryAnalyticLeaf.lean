@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CanonicalList
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The analytic leaf of the canonical list
 
 An analytic leaf of a presentation, an analytic function `G` on an open set `U` around the ordinary point with a real
@@ -34,7 +11,6 @@ it realizes the leaf, with the central value `G` of the ordinary part, the germ 
 value of the leaf as real function, on the real room of the frame (`OrdinaryAnalytic.analyticLeaf`).
 Source: `04-calculus.tex:95–109,185–209,1107–1144`; `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -82,37 +58,5 @@ theorem ofLeaf_inside {g : Space n → ℝ} {G : ComplexSpace n → ℂ} {U : Se
       ∀ r x, x ∈ Q.central.domain r → (fun i => x (Fin.castAdd k i)) ∈ U := realizes
   intro x hx
   exact built.2 (Q.realCentral x (room hx)).representative _ (Q.realCentral x (room hx)).contains
-
-/-- The analytic rule on the ordinary coordinates: a list with the law of a list over the frame passes to the list with
-the analytic function of the ordinary coordinates on the frame appended, which realizes a certified analytic leaf.
-Source: `03-separation.tex:78–205,1107–1115`; `04-calculus.tex:95–109,185–209,1107–1144`; `11-counting.tex:838–894`. -/
-theorem analyticLeaf : AnalyticLeaf (C := C) Tag₀ K := by
-  intro g G U real op base hol germ cert t Y law
-  let L := ofLeaf g G U real op base hol germ
-  have inside := ofLeaf_inside Tag₀ K cert
-  obtain ⟨w, Q, realizes, room, value⟩ := cert
-  have built : RootExpression.ordinary g G real Q ∧
-      ∀ r x, x ∈ Q.central.domain r → (fun i => x (Fin.castAdd k i)) ∈ U := realizes
-  refine ⟨L.atom K inside, ?_, ⟨ULift.up (), ⟨⟨fun _ _ _ => rfl, ?_, ?_⟩, fun _ _ hx => hx.2⟩, ?_, subset_rfl⟩⟩
-  · obtain ⟨V, near, order, flaw, one, regime, c₀, core⟩ := law
-    refine ⟨V, near, order, Datum.finiteListLaw flaw c₀ core L inside, one, regime, Fin.castSucc c₀, ?_⟩
-    rw [Fin.snoc_castSucc]
-    exact core
-  · intro sign
-    change (Retest.CoefficientArray.constantHom m (ComplexOrdinaryGerm b) L.ordinaryGerm).coeff
-      (0 : Retest.FlagExponent m) = _
-    rw [Retest.CoefficientArray.coeff_constantHom, if_pos rfl]
-    rfl
-  · intro sign ν ne
-    change (Retest.CoefficientArray.constantHom m (ComplexOrdinaryGerm b) L.ordinaryGerm).coeff ν = 0
-    rw [Retest.CoefficientArray.coeff_constantHom, if_neg ne]
-  · intro x hx
-    have hQ := room hx
-    rw [← value x hQ, ← Q.realFunction_identity x hQ]
-    exact (built.1.1 (Q.realCentral x hQ).representative _ (Q.realCentral x hQ).contains).symm
-
-#print axioms ofLeaf
-#print axioms ofLeaf_inside
-#print axioms analyticLeaf
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

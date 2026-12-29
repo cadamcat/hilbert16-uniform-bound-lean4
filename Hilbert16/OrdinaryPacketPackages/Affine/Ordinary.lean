@@ -1,8 +1,4 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.DerivBounds
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.OrdinaryPacketPackages.Affine.Requests
 /-!

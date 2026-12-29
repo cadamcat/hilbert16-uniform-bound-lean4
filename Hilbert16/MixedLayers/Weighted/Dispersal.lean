@@ -1,63 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
 import Hilbert16.MixedLayers.ChartBounds
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Growth
-import Hilbert16.MixedLayers.Weighted.InnerBox
-import Hilbert16.MixedLayers.Weighted.Pending.BinCover
-import Hilbert16.MixedLayers.Weighted.Pending.BinPartition
-import Hilbert16.MixedLayers.Weighted.Pending.BinRangeContainment
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightFar
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSmooth
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSupport
-import Hilbert16.MixedLayers.Weighted.Pending.ControlledCoverage
-import Hilbert16.MixedLayers.Weighted.Pending.CoverageChart
-import Hilbert16.MixedLayers.Weighted.Pending.FamilyCoverageOfControls
-import Hilbert16.MixedLayers.Weighted.Pending.FamilyGrowth
-import Hilbert16.MixedLayers.Weighted.Pending.FarBins
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure
+import Hilbert16.MixedLayers.Weighted.Pending.FamilyGrowth
 import Hilbert16.MixedLayers.Weighted.Pending.PlanFits
+import Hilbert16.MixedLayers.Weighted.Pending.CoverageChart
 import Hilbert16.MixedLayers.Weighted.Pending.PlanItems
 import Hilbert16.MixedLayers.Weighted.Pending.PlanKeeps
-import Hilbert16.MixedLayers.Weighted.Pending.PlannedRawBounds
-import Hilbert16.MixedLayers.Weighted.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Weighted.Pending.Sources
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.Transitions
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.LiftCoherence
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.RawPlanning
-import Hilbert16.PacketCalculus.CanonicalRoom
 /-!
 # The flag dispersal of a charge chart
 
@@ -204,12 +153,6 @@ def dispersal (harray : array = X.array) : ChartDispersal A word array X.extensi
   family_coverage := X.familyCoverage_of_controlled array (X.controlledCoverage array)
   coverage := X.controlledCoverage array
   coverage_chart := X.coverage_chart array
-
-/-- Packets of a charge chart with its terminal array. -/
-theorem exists_construction :
-    ∃ P : PrimitivePacketConstruction A word, P.core.tree.array = X.array := by
-  obtain ⟨P, hP⟩ := (X.dispersal X.array rfl).exists_construction
-  exact ⟨P, hP⟩
 
 end MixedWeightedChart
 

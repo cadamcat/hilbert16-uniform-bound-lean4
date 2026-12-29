@@ -1,32 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.AngularIsolationWithRemainder
-import Hilbert16.CleanRoom.Calculus.AngularPreparedSplitChild
 import Hilbert16.CleanRoom.Calculus.AngularSelectedCollarRemainder
-import Hilbert16.CleanRoom.Calculus.AngularSelectedEarlierFold
-import Hilbert16.CleanRoom.Calculus.AngularWorkingPrefixRate
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingEarlierNumbers
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
+import Hilbert16.CleanRoom.Calculus.AngularCouplePreparedOrigins
 /-! # The selected schedule at a prepared successor seam
 
 Reindex the earlier upgrades along the actual successor. Their prescribed
@@ -34,7 +9,6 @@ angles and rates continue to control the earlier terms there.
 Source: 03-separation.tex:1053–1115,1335–1427; 04-calculus.tex:504–534.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -132,51 +106,6 @@ private theorem selectedEarlierRemainder_atNamedContours
     fits advance kappa clocks boundsClock ownClock unnamed other
 
 /-- Read the measured seam with the earlier donors at the prescribed angles. -/
-theorem preparedSuccessorCollarControl_atDemand
-    (R : PacketRequest m n k b) (a : ℝ) (hp : p.val + 1 < m) (keys : Finset ℝ)
-    (earlier : ∀ c ∈ keys, c < a) (numbers : ℝ → EarlierUpgradeNumbers)
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (ε δ κ bound lead : ℝ) (δ0 : 0 < δ) (κ0 : 0 < κ)
-    (schedule : ∀ c ∈ keys, 2 * ε ≤ (numbers c).angle ∧ 4 * (a - c) * ε ≤ (numbers c).precision ∧
-      κ ≤ (5 / 8) * (numbers c).precision ∧ (numbers c).clock ≤ bound ∧ (numbers c).clock ≤ lead)
-    (demand : PacketRequest m n k b)
-    (named : ∀ {W}, demand.RefinesExceptAngles W →
-      (childRequestAtNamed C R p ell a requestAngle requestAnglePos).RefinesExceptAngles W)
-    (other : ∀ {W : PacketRequest m n k b}, demand.RefinesExceptAngles W →
-      ∀ (S : ControlledHistoryFamily D W), S.Exact → D.uniform_forward_anchors.certified W S →
-      (∀ i, (S.family.test i).geometry.epsilon p ≤ ε) →
-      WindowTrackedFamily V near growth S.family S.evaluation →
-        UnnamedLaterTermsVanish S p ell a δ ∧ OtherCollarTerms S p ell a δ κ keys) :
-    PreparedSuccessorCollarControlAtContours (V := V) (near := near) (growth := growth)
-      R demand p ell a hp ε δ κ bound lead
-      (SelectedEarlierReady keys numbers : TerminalWorkingPrefix D p ell → Prop) := by
-  intro P₀ req ready exact₀ N W S shift past successor certifiedTail expressions boundsClock ownClock exact' certified
-    refines small tracked
-  obtain ⟨unnamed, remainder⟩ := other refines S exact' certified small tracked
-  exact selectedEarlierRemainder_atNamedContours R a hp keys earlier numbers requestAnglePos ε δ κ bound lead δ0 κ0 schedule
-    P₀ req ready exact₀ N S past successor certifiedTail expressions boundsClock ownClock (named refines) small
-    unnamed remainder
-
-/-- Read the measured seam when only the named child request is needed. -/
-theorem preparedSuccessorCollarControl_atNamedContours
-    (R : PacketRequest m n k b) (a : ℝ) (hp : p.val + 1 < m) (keys : Finset ℝ)
-    (earlier : ∀ c ∈ keys, c < a) (numbers : ℝ → EarlierUpgradeNumbers)
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (ε δ κ bound lead : ℝ) (δ0 : 0 < δ) (κ0 : 0 < κ)
-    (schedule : ∀ c ∈ keys, 2 * ε ≤ (numbers c).angle ∧ 4 * (a - c) * ε ≤ (numbers c).precision ∧
-      κ ≤ (5 / 8) * (numbers c).precision ∧ (numbers c).clock ≤ bound ∧ (numbers c).clock ≤ lead)
-    (other : ∀ {W : PacketRequest m n k b}, (childRequestAtNamed C R p ell a requestAngle requestAnglePos).RefinesExceptAngles W →
-      ∀ (S : ControlledHistoryFamily D W), S.Exact → D.uniform_forward_anchors.certified W S →
-      (∀ i, (S.family.test i).geometry.epsilon p ≤ ε) →
-      WindowTrackedFamily V near growth S.family S.evaluation →
-        UnnamedLaterTermsVanish S p ell a δ ∧ OtherCollarTerms S p ell a δ κ keys) :
-    PreparedSuccessorCollarControlAtContours (V := V) (near := near) (growth := growth)
-      R (childRequestAtNamed C R p ell a requestAngle requestAnglePos) p ell a hp ε δ κ bound lead
-      (SelectedEarlierReady keys numbers : TerminalWorkingPrefix D p ell → Prop) :=
-  preparedSuccessorCollarControl_atDemand R a hp keys earlier numbers requestAnglePos ε δ κ bound lead
-    δ0 κ0 schedule _ id other
-
-/-- Read the measured seam with the earlier donors at the prescribed angles. -/
 theorem preparedSuccessorCollarControl_atContours
     (R : PacketRequest m n k b) (a : ℝ) (hp : p.val + 1 < m) (keys : Finset ℝ)
     (earlier : ∀ c ∈ keys, c < a) (numbers : ℝ → EarlierUpgradeNumbers)
@@ -198,33 +127,5 @@ theorem preparedSuccessorCollarControl_atContours
     (childRequestAtNamed_refinesExceptAngles refines) small
     (unnamedLaterTermsVanish_of_fullChild S p ell a δ δ0 refines)
     (other refines S exact' certified small tracked)
-
-/-- The selected earlier donors and the remaining collar terms pay the fresh seam. -/
-theorem preparedSuccessorCollarControl_of_selectedAndOther
-    (R : PacketRequest m n k b) (a : ℝ) (hp : p.val + 1 < m) (keys : Finset ℝ)
-    (earlier : ∀ c ∈ keys, c < a) (numbers : ℝ → EarlierUpgradeNumbers)
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (ε δ κ bound lead : ℝ) (δ0 : 0 < δ) (κ0 : 0 < κ)
-    (schedule : ∀ c ∈ keys, 2 * ε ≤ (numbers c).angle ∧ 4 * (a - c) * ε ≤ (numbers c).precision ∧
-      κ ≤ (5 / 8) * (numbers c).precision ∧ (numbers c).clock ≤ bound ∧ (numbers c).clock ≤ lead)
-    (other : ∀ {W : PacketRequest m n k b} (S : ControlledHistoryFamily D W),
-      S.Exact → D.uniform_forward_anchors.certified W S → (childRequestAt C R p ell a requestAngle requestAnglePos).Refines W →
-      (∀ i, (S.family.test i).geometry.epsilon p ≤ ε) →
-      WindowTrackedFamily V near growth S.family S.evaluation → OtherCollarTerms S p ell a δ κ keys) :
-    PreparedSuccessorCollarControl (V := V) (near := near) (growth := growth)
-      R (childRequestAt C R p ell a requestAngle requestAnglePos) p ell a hp ε δ κ bound lead
-      (SelectedEarlierReady keys numbers : TerminalWorkingPrefix D p ell → Prop) := by
-  intro P₀ req ready exact₀ N W S shift past successor certifiedTail expressions boundsClock ownClock exact' certified
-    refines small tracked
-  exact selectedEarlierRemainder_atNamedContours R a hp keys earlier numbers requestAnglePos ε δ κ bound lead δ0 κ0 schedule
-    P₀ req ready exact₀ N S past successor certifiedTail expressions boundsClock ownClock
-    (childRequestAtNamed_refinesExceptAngles refines.exceptAngles) small
-    (unnamedLaterTermsVanish_of_fullChild S p ell a δ δ0 refines.exceptAngles)
-    (other S exact' certified refines small tracked)
-
-#print axioms preparedSuccessorCollarControl_atDemand
-#print axioms preparedSuccessorCollarControl_atNamedContours
-#print axioms preparedSuccessorCollarControl_atContours
-#print axioms preparedSuccessorCollarControl_of_selectedAndOther
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

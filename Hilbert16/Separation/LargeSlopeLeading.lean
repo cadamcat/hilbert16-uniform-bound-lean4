@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.LargeSlopeBackshift
 import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.Separation.LargeSlopeBackshift
 /-!
 The leading scale times the angular factor dominates the target gap. If the
 outer logarithm, lowered by `log (1/q)`, stays within a bounded drop of the
@@ -123,5 +117,3 @@ theorem leading_scale_mul_ge_gap (i : ι) (horder : 2 ≤ (A.test i).geometry.je
   linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.leading_scale_mul_ge_gap

@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.GermDomain
 import Hilbert16.Preparation.MonomialDivision
-import Hilbert16.Preparation.Statements
 /-!
 # Uniqueness for analytic monomial division
 
@@ -91,42 +90,5 @@ theorem monomialDivision_zero_unique {n d : ℕ}
         (analyticAt_mul_eq_zero_germ ht hR hproduct).resolve_left ht_ne
       obtain ⟨hqzero, hczero⟩ := ih (fun j => hc j.succ) hRzero
       exact ⟨hqzero, fun j => Fin.cases hhead (fun k => hczero k) j⟩
-
-/-- The analytic quotient and parameter coefficients of monomial division are unique as germs. -/
-theorem monomialDivision_unique {n d : ℕ}
-    {q₁ q₂ : Space (n + 1) → ℝ} {c₁ c₂ : Fin d → Space n → ℝ}
-    (hq₁ : AnalyticAt ℝ q₁ 0) (hq₂ : AnalyticAt ℝ q₂ 0)
-    (hc₁ : ∀ j, AnalyticAt ℝ (c₁ j) 0) (hc₂ : ∀ j, AnalyticAt ℝ (c₂ j) 0)
-    (heq : (fun z : Space (n + 1) => z (Fin.last n) ^ d * q₁ z +
-      ∑ j : Fin d, c₁ j (Fin.init z) * z (Fin.last n) ^ (j : ℕ))
-      =ᶠ[𝓝 (0 : Space (n + 1))]
-      (fun z : Space (n + 1) => z (Fin.last n) ^ d * q₂ z +
-        ∑ j : Fin d, c₂ j (Fin.init z) * z (Fin.last n) ^ (j : ℕ))) :
-    q₁ =ᶠ[𝓝 (0 : Space (n + 1))] q₂ ∧
-      ∀ j, c₁ j =ᶠ[𝓝 (0 : Space n)] c₂ j := by
-  have hdiff : (fun z : Space (n + 1) => z (Fin.last n) ^ d * (q₁ z - q₂ z) +
-      ∑ j : Fin d, (c₁ j (Fin.init z) - c₂ j (Fin.init z)) *
-        z (Fin.last n) ^ (j : ℕ)) =ᶠ[𝓝 (0 : Space (n + 1))] 0 := by
-    filter_upwards [heq] with z hz
-    calc
-      z (Fin.last n) ^ d * (q₁ z - q₂ z) +
-          ∑ j : Fin d, (c₁ j (Fin.init z) - c₂ j (Fin.init z)) *
-            z (Fin.last n) ^ (j : ℕ) =
-          (z (Fin.last n) ^ d * q₁ z +
-            ∑ j : Fin d, c₁ j (Fin.init z) * z (Fin.last n) ^ (j : ℕ)) -
-          (z (Fin.last n) ^ d * q₂ z +
-            ∑ j : Fin d, c₂ j (Fin.init z) * z (Fin.last n) ^ (j : ℕ)) := by
-        simp_rw [sub_mul]
-        rw [Finset.sum_sub_distrib, mul_sub]
-        ring
-      _ = 0 := sub_eq_zero.mpr hz
-  obtain ⟨hqzero, hczero⟩ := monomialDivision_zero_unique (hq₁.sub hq₂)
-    (fun j => (hc₁ j).sub (hc₂ j)) hdiff
-  constructor
-  · filter_upwards [hqzero] with z hz
-    exact sub_eq_zero.mp hz
-  · intro j
-    filter_upwards [hczero j] with x hx
-    exact sub_eq_zero.mp hx
 
 end Hilbert16.Preparation

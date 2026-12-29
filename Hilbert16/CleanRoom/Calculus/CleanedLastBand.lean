@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
 import Hilbert16.CleanRoom.Calculus.ExactZeroPrefix
 import Hilbert16.CleanRoom.Calculus.TerminalNegativeJet
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # The deleted children at the last band
 
 At the last band the children of the zero prefix are terminal labels. In a positive packet the coefficient of a child
@@ -26,7 +12,6 @@ holds with the constant zero at every rate, and the cleaned transition holds wit
 bounds, with no angle condition.
 Source: `04-calculus.tex:95–109,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -153,10 +138,3 @@ theorem cleanedTransition_last (positive : C'.tree.array.IsPositive) (B : Differ
 end Last
 
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.mem_atoms_sum
-#print axioms Hilbert16.CleanRoom.Cleanup.mem_atoms_transition_child
-#print axioms Hilbert16.CleanRoom.Cleanup.complexIndependentJet_eventuallyEq_nhds
-#print axioms Hilbert16.CleanRoom.Cleanup.terminalNegativeChild_rawJet_eq_zero
-#print axioms Hilbert16.CleanRoom.Cleanup.zeroSubtreeChildDecay_last
-#print axioms Hilbert16.CleanRoom.Cleanup.cleanedTransition_last

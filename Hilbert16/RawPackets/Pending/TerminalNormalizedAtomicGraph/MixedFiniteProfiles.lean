@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.TerminalAnnuli.MixedField
 /-! # Division-free mixed profiles at finite clock corners -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.TerminalAnnuli

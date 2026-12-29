@@ -38,26 +38,4 @@ theorem outerTaylorCorrection_analyticAt {m : ℕ} (leading : ℝ) (lower : Fin 
     (analyticAt_id.mul hH)
   exact analyticAt_const.div (analyticAt_id.pow _) (pow_ne_zero _ hz)
 
-theorem outerTaylorCorrection_of_zero {m : ℕ} (leading : ℝ) (lower : Fin m → ℝ)
-    (hlower : ∀ j, lower j = 0) (H : ℂ → ℂ) (z : ℂ) :
-    outerTaylorCorrection leading lower H z = z * H z := by
-  simp [outerTaylorCorrection, hlower]
-
-/-- When every lower coefficient vanishes, the monomial identity extends
-through the center as well. Source: 09-subdivision.tex:470–472. -/
-theorem zero_lower_taylor_field_identity {m : ℕ} (c : ℕ → ℝ) (H F : ℂ → ℂ)
-    (hlower : ∀ j : Fin m, c j.val = 0)
-    (hF : ∀ z, F z = (∑ k ∈ Finset.range (m + 1), (c k : ℂ) * z ^ k) +
-      (c m : ℂ) * z ^ (m + 1) * H z) (z : ℂ) :
-    F z = (c m : ℂ) * z ^ m * (1 + z * H z) := by
-  rw [hF z, Finset.sum_range_succ,
-    ← Fin.sum_univ_eq_sum_range (fun k => (c k : ℂ) * z ^ k)]
-  simp only [hlower, Complex.ofReal_zero, zero_mul, Finset.sum_const_zero, zero_add,
-    pow_succ]
-  ring
-
-#print axioms outer_taylor_field_identity
-#print axioms outerTaylorCorrection_analyticAt
-#print axioms zero_lower_taylor_field_identity
-
 end Hilbert16.ScalarSubdivision

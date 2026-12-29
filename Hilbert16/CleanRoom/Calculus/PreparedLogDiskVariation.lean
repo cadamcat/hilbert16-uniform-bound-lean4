@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.ComparisonStripBackgrounds
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 /-! # Variation of a prepared logarithm inside a complex disk -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,8 +65,5 @@ theorem norm_affineLog_on_preparedDisk {m : ℕ} (coefficient : Fin m → ℝ)
     _ ≤ (Real.exp 1 * (∑ i, |coefficient i|)) * (4 * g / a) + g :=
       add_le_add (mul_le_mul_of_nonneg_left dominated (mul_nonneg (Real.exp_pos _).le sumNonneg)) le_rfl
     _ = _ := by ring
-
-#print axioms norm_log_displacement_of_closedBall
-#print axioms norm_affineLog_on_preparedDisk
 
 end Hilbert16.CleanRoom

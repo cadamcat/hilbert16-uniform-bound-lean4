@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.PositiveFringeCost
-import Hilbert16.CleanRoom.Calculus.PositiveInsideGap
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeNormal
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeWeight
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.SourcePayments
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
+import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
+import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
+import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
 /-! # The smaller siblings at the selected transition
 
 Each smaller exponent has the rate from the induction. The
@@ -29,7 +9,6 @@ angular ceiling pays its weight on the entire fringe. A common
 threshold serves all splits of all the requested words.
 Source: `03-separation.tex:1053–1115`, `04-calculus.tex:407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -107,8 +86,5 @@ theorem priorSibling (ready : ∃ far, CommonFar A far ∧ ResponseAtTargets O f
     exact pay t i z hit ⟨target.1, target.2.1, read target.left.2.2 t⟩ late)
   rw [show x + (1 + 1 - x) - 1 = 1 by ring] at price
   exact price
-
-#print axioms DeletedChild.JetAt.normalized
-#print axioms priorSibling
 
 end Hilbert16.CleanRoom.Route

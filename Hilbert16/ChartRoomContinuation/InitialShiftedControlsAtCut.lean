@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialRealGeometryBounds
 import Hilbert16.ChartRoomContinuation.InitialShiftedSixthPowerGeometry
+import Hilbert16.ChartRoomContinuation.InitialRealGeometryBounds
 /-! # Shifted room controls on the prescribed forward range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -61,7 +57,5 @@ theorem initialShiftedGeometryControls_at_cut
   have positive := (H.positive (F.freeNode l) z.re before).1
   exact bound.trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right
     (show (3 : ℝ) ≤ c by linarith only [constant]) (by linarith only [positive])))
-
-#print axioms initialShiftedGeometryControls_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.PowerAnnuli.PowerSkeleton
-import Hilbert16.Preparation.Statements
 
 /-!
 # `terminal_power_annuli`

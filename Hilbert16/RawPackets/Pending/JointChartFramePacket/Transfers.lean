@@ -1,34 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RealLiftFormulaDomains
-import Hilbert16.Blueprint.Pending.RealLiftFormulaLocal
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RealLiftFiniteBoundsCopies
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FrameOverlay
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.Pending.RefinesTrans
 import Hilbert16.RawPackets.JointFrameCore
+import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.RawPackets.Pending.ChartFrameEvaluation
+import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
+import Hilbert16.Blueprint.RealLiftFiniteBoundsCopies
 /-! # Transfers between the context core and the joint frame core, and along rerooming -/
 
 noncomputable section
@@ -204,16 +181,6 @@ def reroomDiffBoundsFromDown {C : PacketCore Tag F n b} {W : PacketRequest m n k
         evaluation := fun i =>
           { (B.background_label_transition l sign j α t ht hα hreq).evaluation i with } } }
 
-theorem reroomCrossControlFromDown {C : PacketCore Tag F n b} {W : PacketRequest m n k b}
-    {O : OrdinaryRoom n b} {w : ℝ} {ι : Type}
-    {A : ControlledPacketTests F b (reroom W O w) ι} (hl : O.larger ⊆ W.ordinary.larger)
-    {E : ∀ i, PacketEvaluation C ((reroomFamilyDown A hl).test i)}
-    {D : DifferentiatedPacketBounds (reroomFamilyDown A hl) E}
-    (h : ChartFrameCrossControl (reroomFamilyDown A hl) D) :
-    ChartFrameCrossControl A (reroomDiffBoundsFromDown hl D) := by
-  obtain ⟨⟨ℓₑ, cₑ, h1, h2⟩, hscale⟩ := h
-  exact ⟨⟨ℓₑ, cₑ, fun s => h1 { s with }, fun s => h2 { s with }⟩, hscale⟩
-
 def reroomUniformBoundsUp {C : PacketCore Tag F n b} {W : PacketRequest m n k b}
     {O : OrdinaryRoom n b} {w : ℝ} {ι : Type}
     {A : ControlledPacketTests F b W ι}
@@ -303,10 +270,6 @@ section JointCoreTransport
 variable {β : Type} [Fintype β] {C₀ : PacketCore Tag F n b} {M : β → PacketCore Tag F n b}
   {R : PacketRequest m n k b} {T : PacketTest F n b R} {ι : Type}
   {A : ControlledPacketTests F b R ι}
-
-def flagEvalToJoint (E : PacketFlagEvaluation C₀ T) :
-    PacketFlagEvaluation (jointFrameCore C₀ M) T :=
-  { E with }
 
 def flagEvalOfJoint (E : PacketFlagEvaluation (jointFrameCore C₀ M) T) :
     PacketFlagEvaluation C₀ T :=
@@ -774,27 +737,6 @@ theorem labelGrowth_mono {C : PacketCore Tag F n b} {E : ∀ i, PacketEvaluation
     exact (G.background_raw_side i sign j α l hreq word hw z hz hr hd).trans
       (mul_le_mul_of_nonneg_right hK hpos)
 
-theorem enteringCostsToJoint {E : ∀ i, PacketEvaluation C₀ (A.test i)}
-    {D : DifferentiatedPacketBounds A E} (h : ChartFrameEnteringCosts A D) :
-    ChartFrameEnteringCosts A (diffBoundsToJoint (M := M) D) := by
-  obtain ⟨ℓₑ, cₑ, h1, h2⟩ := h
-  refine ⟨ℓₑ, cₑ, fun s hs z hz sign j hbelow hfr => ?_,
-    fun s j₀ hs z hz sign j hlt hbelow hfr => ?_⟩
-  · exact h1 (sourceIndexOfJoint (M := M) s) ((sourceIndexOfJoint_joinIndex s).trans hs)
-      z ((sourceIndexOfJoint_active (M := M) (B := D.toUniformPacketBounds) s).symm.subset hz) sign j hbelow hfr
-  · exact h2 (sourceIndexOfJoint (M := M) s) j₀ ((sourceIndexOfJoint_joinIndex s).trans hs)
-      z ((sourceIndexOfJoint_active (M := M) (B := D.toUniformPacketBounds) s).symm.subset hz) sign j hlt hbelow hfr
-
-theorem scaleDominationToJoint {E : ∀ i, PacketEvaluation C₀ (A.test i)}
-    {D : DifferentiatedPacketBounds A E} (h : ChartFrameScaleDomination A D) :
-    ChartFrameScaleDomination A (diffBoundsToJoint (M := M) D) :=
-  h
-
-theorem crossControlToJoint {E : ∀ i, PacketEvaluation C₀ (A.test i)}
-    {D : DifferentiatedPacketBounds A E} (h : ChartFrameCrossControl A D) :
-    ChartFrameCrossControl A (diffBoundsToJoint (M := M) D) :=
-  ⟨enteringCostsToJoint h.1, scaleDominationToJoint h.2⟩
-
 theorem numericalEnteringCostsToJoint {E : ∀ i, PacketEvaluation C₀ (A.test i)}
     {D : DifferentiatedPacketBounds A E} (h : NumericalChartFrameEnteringCosts A D) :
     NumericalChartFrameEnteringCosts A (diffBoundsToJoint (M := M) D) := by
@@ -841,29 +783,6 @@ theorem numericalColumnCertificateToJoint {Cr : RealFlagCoordinates F n b}
     obtain ⟨Ev', hlift, hgood, D, hcross, hcut, hsafe⟩ := hδ δ hδ0 hδ1
     exact ⟨fun i => evalToJoint (Ev' i), hlift, hgood,
       diffBoundsToJoint D, numericalCrossControlToJoint hcross,
-      fun src => (sourceIndexOfJoint_joinIndex src).symm.trans (hcut (sourceIndexOfJoint src)),
-      fun i u hu hr hS => safeColumnToJoint (hsafe i u hu hr hS)⟩
-
-
-theorem columnCertificateToJoint {Cr : RealFlagCoordinates F n b}
-    {Ext : FlagChartExtension Cr} {hE : FlagChartRegular Ext}
-    {C₀ : PacketCore (FlagLift F) F n b} {M : β → PacketCore (FlagLift F) F n b}
-    {A : ControlledPacketTests F b R ι}
-    {Ev : ∀ i, PacketEvaluation (jointFrameCore C₀ M) (A.test i)}
-    (h : ChartFrameColumnCertificate A (fun i => evalOfJoint (Ev i))
-      (fun _ Ev' => ChartFrameBackgroundEvaluation Ext hE Ev')) :
-    ChartFrameColumnCertificate A Ev
-      (fun _ Ev' => ChartFrameBackgroundEvaluation Ext hE Ev') := by
-  rcases h with ⟨Ev', hlift, hgood, D, hcross, hcut, hsafe⟩ | ⟨σ, hfin, S, hδ⟩
-  · refine Or.inl ⟨fun i => evalToJoint (Ev' i), hlift, hgood,
-      diffBoundsToJoint D, crossControlToJoint hcross,
-      fun src => (sourceIndexOfJoint_joinIndex src).symm.trans (hcut (sourceIndexOfJoint src)),
-      fun i u hu hr => ?_⟩
-    exact safeColumnToJoint (hsafe i u hu hr)
-  · refine Or.inr ⟨σ, hfin, S, fun δ hδ0 hδ1 => ?_⟩
-    obtain ⟨Ev', hlift, hgood, D, hcross, hcut, hsafe⟩ := hδ δ hδ0 hδ1
-    exact ⟨fun i => evalToJoint (Ev' i), hlift, hgood,
-      diffBoundsToJoint D, crossControlToJoint hcross,
       fun src => (sourceIndexOfJoint_joinIndex src).symm.trans (hcut (sourceIndexOfJoint src)),
       fun i u hu hr hS => safeColumnToJoint (hsafe i u hu hr hS)⟩
 
@@ -949,87 +868,6 @@ theorem jointCoherence {β : Type} [Fintype β] {C₀ : PacketCore Tag F n b}
     · exact hid i i' z (.logarithm s bnd nd) hj hj' hdom hdom' hjet hlift hza hza' hr hr' r r'
     · exact hid i i' z (.cutoff c) hj hj' hdom hdom' hjet hlift hza hza' hr hr' r r'
 
-theorem jointPlannedResponse {β : Type} [Fintype β] {C₀ : PacketCore Tag F n b}
-    {M : β → PacketCore Tag F n b}
-    (p : ℕ) (D₀ : PacketData C₀)
-    {O : PacketRequest m n k b → OrdinaryRoom n b} {w : PacketRequest m n k b → ℝ}
-    (hs : ∀ R, (O R).smaller ⊆ (raisePlan p D₀.plan R).working.ordinary.smaller)
-    (hl : ∀ R, (O R).larger ⊆ (raisePlan p D₀.plan R).working.ordinary.larger)
-    {growthBound : PacketRequest m n k b → ℝ}
-    (hgb : ∀ L, D₀.uniform_forward_anchors.growthBound L ≤ growthBound L)
-    (hkeeps : ∀ R ι A hA hr E, (D₀.planned_response R ι A hA hr E).KeepsJoins) :
-    PlannedResponsesOn (jointFrameCore C₀ M)
-      (fun R => roomPlan C₀ M R (raisePlan p D₀.plan R) (O R) (hs R) (hl R) (w R))
-      (fun R ι A =>
-        D₀.familyRooms (raiseRequestJetOrder R p) ι (reroomFamilyDown A (hl R))) growthBound := by
-  intro R ι A hcov hrooms seed
-  let R_up := raiseRequestJetOrder R p
-  let A₀ := reroomFamilyDown A (hl R)
-  let seed₀ := fun i => flagEvalOfJoint (reroomFlagEvalDown (hl R) (seed i))
-  let resp₀ := D₀.planned_response R_up ι A₀ hcov hrooms seed₀
-  have hdom : ∀ i sign j z, z ∈ ((resp₀.family.test i).geometry.room sign j).domain →
-      z ∈ (resp₀.family.test i).ordinary.domain ∧
-        (resp₀.family.test i).ordinary.value z ∈ (O R).larger := by
-    intro i sign j z hz
-    have hzA := (A.test i).room_ordinary_range (resp₀.domain_subset i sign j hz)
-    refine ⟨((resp₀.family.test i).room_ordinary_range hz).1, ?_⟩
-    have hval : (resp₀.family.test i).ordinary.value = (A.test i).ordinary.value :=
-      (resp₀.same_inputs i).2.2.2.2.2.symm
-    rw [hval]
-    exact hzA.2
-  have hsw : ∀ i, max (D₀.plan R_up).working.minimumSideWeight (w R) ≤
-      (resp₀.family.test i).geometry.sideWeight := by
-    intro i
-    rw [resp₀.side_weight i]
-    exact (A.test i).side_weight_guard
-  refine ⟨{
-    family := reroomFamilyUp resp₀.family hdom hsw
-    evaluation := fun i => evalToJoint (reroomEvalUp (hdom i) (hsw i) (resp₀.evaluation i))
-    bounds := diffBoundsToJoint (reroomDiffBoundsUp hdom hsw resp₀.bounds)
-    same_inputs := resp₀.same_inputs
-    domain_subset := resp₀.domain_subset
-    side_weight := resp₀.side_weight
-    side_power := resp₀.side_power
-    epsilon := resp₀.epsilon
-    contours := resp₀.contours
-    side_defining := resp₀.side_defining
-    cutoff_overlap := resp₀.cutoff_overlap
-    seed_coverage := resp₀.seed_coverage
-    threshold := resp₀.threshold
-    threshold_expressions := resp₀.threshold_expressions
-    retained_threshold_expressions := resp₀.retained_threshold_expressions
-    family_threshold_expressions := resp₀.family_threshold_expressions
-    family_ready := resp₀.family_ready
-    family_logarithm := resp₀.family_logarithm
-    full_forward_ray := resp₀.full_forward_ray
-    lifts := resp₀.lifts },
-    D₀.planned_transition R_up ι A₀ hcov hrooms seed₀,
-    D₀.planned_background R_up ι A₀ hcov hrooms seed₀,
-    fun L hL => by
-      have hpg := D₀.planned_growth R_up ι A₀ hcov hrooms seed₀ (raiseRequestJetOrder L p)
-        (raiseRequestJetOrder_growthExtension hL p)
-      rw [D₀.uniform_forward_anchors.growthBound_sameShape (raiseRequestJetOrder L p) L
-        ⟨rfl, rfl, rfl, rfl⟩] at hpg
-      exact labelGrowth_mono (hgb L)
-        (labelGrowthToJoint (reroomLabelGrowthUp hdom hsw (labelGrowthOfRaise hpg))),
-    hkeeps R_up ι A₀ hcov hrooms seed₀⟩
-
-theorem jointColumnStructure {Cr : RealFlagCoordinates F n b}
-    {E : FlagChartExtension Cr} {hE : FlagChartRegular E}
-    {β : Type} [Fintype β] {C₀ : PacketCore (FlagLift F) F n b}
-    {M : β → PacketCore (FlagLift F) F n b}
-    {plan₀ : ∀ R : PacketRequest m n k b, PlannedPacketRequest C₀ R}
-    {O : PacketRequest m n k b → OrdinaryRoom n b} {w : PacketRequest m n k b → ℝ}
-    (hs : ∀ R, (O R).smaller ⊆ (plan₀ R).working.ordinary.smaller)
-    (hl : ∀ R, (O R).larger ⊆ (plan₀ R).working.ordinary.larger)
-    (hcol₀ : ChartFrameColumnStructure E hE C₀ plan₀) :
-    ChartFrameColumnStructure E hE (jointFrameCore C₀ M)
-      (fun R => roomPlan C₀ M R (plan₀ R) (O R) (hs R) (hl R) (w R)) :=
-  fun R Req hReq ι T hcov hrooms Ev hbg =>
-    columnCertificateToJoint (hcol₀ R Req
-      (packetRequest_refines_trans (refines_reroom (plan₀ R).working (hs R) (hl R) (w R)) hReq)
-      ι T hcov hrooms (fun i => evalOfJoint (Ev i)) hbg)
-
 theorem numericalJointColumnStructure {Cr : RealFlagCoordinates F n b}
     {E : FlagChartExtension Cr} {hE : FlagChartRegular E}
     {β : Type} [Fintype β] {C₀ : PacketCore (FlagLift F) F n b}
@@ -1045,7 +883,6 @@ theorem numericalJointColumnStructure {Cr : RealFlagCoordinates F n b}
     numericalColumnCertificateToJoint (hcol₀ R Req
       (packetRequest_refines_trans (refines_reroom (plan₀ R).working (hs R) (hl R) (w R)) hReq)
       ι T hcov hrooms (fun i => evalOfJoint (Ev i)) hbg)
-
 
 theorem jointChartBounds {Cr : RealFlagCoordinates F n b}
     {E : FlagChartExtension Cr} {hE : FlagChartRegular E}
@@ -1077,34 +914,6 @@ theorem jointGrowth {Cr : RealFlagCoordinates F n b}
     labelGrowth_mono (hgb L)
       (labelGrowthToJoint
         (hgr₀ R ι Tf (fun i => evalOfJoint (Ev i)) L (hq₀.trans hq) hw hbox hrooms hbg hL covered))
-
-theorem jointCoverage {Cr : RealFlagCoordinates F n b}
-    {E : FlagChartExtension Cr}
-    {β : Type} [Fintype β] {C₀ : PacketCore (FlagLift F) F n b}
-    {M : β → PacketCore (FlagLift F) F n b}
-    {plan₀ : ∀ R : PacketRequest m n k b, PlannedPacketRequest C₀ R}
-    {O : PacketRequest m n k b → OrdinaryRoom n b} {w : PacketRequest m n k b → ℝ}
-    (hs : ∀ R, (O R).smaller ⊆ (plan₀ R).working.ordinary.smaller)
-    (hl : ∀ R, (O R).larger ⊆ (plan₀ R).working.ordinary.larger)
-    (hcov₀ : ∀ (R : PacketRequest m n k b) (M : ℝ) (p : ℕ) (ε : VanishingModulus),
-      ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ChartComparison e) ∧
-        ∀ T : PacketTest F n b (plan₀ R).working, ChartTestRooms E T →
-          T.geometry.constant ≤ M → T.geometry.bufferPower ≤ p → T.geometry.polylogPower ≤ p →
-          (∀ u, T.geometry.error.value u ≤ ε.value u) →
-          ChartRawCovered C₀.toPacketAtlas T H) :
-    ∀ (R : PacketRequest m n k b) (M_const : ℝ) (p : ℕ) (ε : VanishingModulus),
-      ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ChartComparison e) ∧
-        ∀ T : PacketTest F n b
-          (roomPlan C₀ M R (plan₀ R) (O R) (hs R) (hl R) (w R)).working,
-          ChartTestRooms E T →
-          T.geometry.constant ≤ M_const → T.geometry.bufferPower ≤ p →
-          T.geometry.polylogPower ≤ p →
-          (∀ u, T.geometry.error.value u ≤ ε.value u) →
-          ChartRawCovered (jointFrameCore C₀ M).toPacketAtlas T H := by
-  intro R M_const p ε
-  obtain ⟨H, hcomp, hcov⟩ := hcov₀ R M_const p ε
-  exact ⟨H, hcomp, fun T hrooms hM hbuf hpoly herr =>
-    hcov (reroomTestDown T (hl R)) hrooms hM hbuf hpoly herr⟩
 
 /-- The selected common room keeps the transitions of the retained joins.
 Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
@@ -1167,11 +976,6 @@ theorem jointChartEvaluation {Cr : RealFlagCoordinates F n b}
 def listMax {β : Type} (x₀ : ℝ) (f : β → ℝ) : List β → ℝ
   | [] => x₀
   | c :: l => max (f c) (listMax x₀ f l)
-
-theorem le_listMax_base {β : Type} (x₀ : ℝ) (f : β → ℝ) :
-    ∀ l : List β, x₀ ≤ listMax x₀ f l
-  | [] => le_rfl
-  | _ :: l => (le_listMax_base x₀ f l).trans (le_max_right _ _)
 
 theorem le_listMax_of_mem {β : Type} (x₀ : ℝ) (f : β → ℝ) {c : β} :
     ∀ {l : List β}, c ∈ l → f c ≤ listMax x₀ f l

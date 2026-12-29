@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.MovingCenter
 import Hilbert16.ScalarSubdivision.PureStateScaling
-import Hilbert16.ScalarSubdivision.SignedShear
-import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.ScalarSubdivision.StateScalingGeometry
 /-! # Actual moving-center and inner scalar charts -/
 
 noncomputable section
@@ -86,9 +75,5 @@ theorem innerExtension_actual (C : RegularCriticalBranch P B n θ)
   rfl
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.positiveCenterPiece
-#print axioms RegularCriticalBranch.translatedExtension_actual
-#print axioms RegularCriticalBranch.innerExtension_actual
 
 end Hilbert16.ScalarSubdivision

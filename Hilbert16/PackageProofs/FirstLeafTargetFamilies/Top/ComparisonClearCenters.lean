@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonClearGeometry
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonClearNumerics
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsArccos
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-!
 # Cubic phase errors and separation of good contours
 
@@ -16,46 +11,6 @@ open Set Filter Hilbert16.Blueprint
 open Hilbert16.PackageProofs.FirstLeafTargetFamilies.CollarComparison.Goods
 open scoped Topology
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {P : FreePath F}
-
-/-- At the new good contour, cubic logarithm sensitivity has size at most
-`Csens * K0^3 / rate^2`. -/
-theorem good_phase_error {P1 : FreePath F} (Gnew : AngularGeometry P) (Gold : AngularGeometry P1)
-    {sign : Bool} {p : Fin m} {u Csens K0 : ℝ}
-    (hstartN : (Gnew.room sign p).start < u)
-    (hmemO : atHeight sign u ((Gnew.room sign p).good u) ∈ (Gold.room sign p).domain)
-    (hKnew : Gnew.constant ≤ K0) (hKΛ : K0 ≤ P.rate p u) (hC : 0 ≤ Csens)
-    (hclose : ∀ v, atHeight sign u v ∈ (Gnew.room sign p).domain →
-      atHeight sign u v ∈ (Gold.room sign p).domain → |v| ≤ 1 →
-      |ecPhase Gnew sign p p u v - ecPhase Gold sign p p u v| ≤ Csens * P.rate p u * |v| ^ 3) :
-    |ecPhase Gnew sign p p u ((Gnew.room sign p).good u) -
-      ecPhase Gold sign p p u ((Gnew.room sign p).good u)| ≤ Csens * K0 ^ 3 / (P.rate p u) ^ 2 := by
-  let gN := (Gnew.room sign p).good u
-  let Λ := P.rate p u
-  let E := Csens * K0 ^ 3
-  have hΛ : 0 < Λ := Gnew.rates_positive sign p u hstartN
-  have hmemN : atHeight sign u gN ∈ (Gnew.room sign p).domain :=
-    ec_good_height_mem_band (Gnew.room sign p) hstartN
-  have hgpos : 0 < gN := ((Gnew.room sign p).collar_small u hstartN).1
-  have hgK : gN ≤ K0 / Λ := by
-    have him : |(atHeight sign u gN).im| = gN := by
-      rw [ec_atHeight_im, abs_mul]
-      have hs : |lateralSign sign| = 1 := by cases sign <;> simp [lateralSign]
-      rw [hs, one_mul, abs_of_pos hgpos]
-    have hw := Gnew.angular_width sign p _ hmemN
-    have h1 : gN ≤ Gnew.constant / Λ := by simpa only [him, ec_atHeight_re, Λ] using hw
-    exact h1.trans (div_le_div_of_nonneg_right hKnew hΛ.le)
-  have hg1 : |gN| ≤ 1 := by rw [abs_of_pos hgpos]; exact hgK.trans ((div_le_one hΛ).mpr hKΛ)
-  have hΔ : |ecPhase Gnew sign p p u gN - ecPhase Gold sign p p u gN| ≤ E / Λ ^ 2 := by
-    have hraw := hclose gN hmemN hmemO hg1
-    rw [abs_of_pos hgpos] at hraw
-    have hv3 : gN ^ 3 ≤ (K0 / Λ) ^ 3 := pow_le_pow_left₀ hgpos.le hgK 3
-    have hmul : Csens * Λ * gN ^ 3 ≤ Csens * Λ * (K0 / Λ) ^ 3 :=
-      mul_le_mul_of_nonneg_left hv3 (mul_nonneg hC hΛ.le)
-    have hpow : Csens * Λ * (K0 / Λ) ^ 3 = Csens * K0 ^ 3 / Λ ^ 2 := by field_simp [hΛ.ne']
-    have hraw' : |ecPhase Gnew sign p p u gN - ecPhase Gold sign p p u gN| ≤ Csens * Λ * gN ^ 3 := by
-      simpa [Λ] using hraw
-    simpa [E] using hraw'.trans (hmul.trans_eq hpow)
-  exact hΔ
 
 /-- Halving the new epsilon separates the good contour centers by a fixed
 multiple of the old epsilon over the square rate. -/

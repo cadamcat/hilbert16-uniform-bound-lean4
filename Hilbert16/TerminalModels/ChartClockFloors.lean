@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableFiberSuprema
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.ChartClockBounds
-import Hilbert16.TerminalModels.RatioClockBands
+import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 /-! # A parameter floor for the chart clock
 
 The chart clock is positive. Its negation is bounded above on every
@@ -337,48 +329,5 @@ theorem chartClock_vanish_on_zero_floor (P : ScalarIdentityPiece A) (b : Space a
     exact P.positive_clock x hx
   · simpa [hparam, hfloor] using hhi
   · simpa [hparam] using hsmall x hx
-
-theorem chartClock_upper_monomial_lt (P : ScalarIdentityPiece A) (b : Space a → ℝ)
-    {r ε η : ℝ} (hr : r < 0) (hε : 0 < ε) (hη : 0 < η)
-    (hsmall : ∀ x ∈ P.region, |b (chartParameters x)| * chartClock P x ^ r < ε)
-    (x : Space (a + 2))
-    (hx : x ∈ (upperClockPiece P (chartClockFloor_positive_definable P)
-      ((η / ε) ^ r⁻¹)).region) :
-    |b (chartParameters x)| * chartClock P x ^ r < η := by
-  have hendpoint : ∀ p ∈ chartClockPositiveFloorBase P,
-      |b p| * chartClockFloor P p ^ r ≤ ε :=
-    fun p hp => chartClockFloor_monomial_le P b hr hsmall hp
-  unfold chartClock chartParameters
-  exact upperClockPiece_monomial_lt P (chartClockFloor_positive_definable P)
-    (fun p hp => hp.2) b hr hε hη hendpoint x hx
-
-theorem exists_chartClock_floor_contact (P : ScalarIdentityPiece A)
-    (b : Space a → ℝ) {r ε η ρ : ℝ} (hr : r < 0) (hε : 0 < ε) (hη : 0 < η)
-    (hρ : 0 < ρ)
-    (hsmall : ∀ x ∈ P.region, |b (chartParameters x)| * chartClock P x ^ r < ε) :
-    ∃ q : ℕ, ∃ k : Fin q → ℝ, (∀ i, 0 < k i) ∧
-      ∀ x ∈ P.region, chartParameters x ∈ chartClockPositiveFloorBase P →
-        chartClockFloor P (chartParameters x) < chartClock P x →
-        |b (chartParameters x)| * chartClock P x ^ r < η ∨
-          ∃ i, x ∈ (contactClockPiece P
-            (scaledCeiling_definable (chartClockFloor_positive_definable P) (k i)) ρ).region := by
-  have hendpoint : ∀ p ∈ chartClockPositiveFloorBase P,
-      |b p| * chartClockFloor P p ^ r ≤ ε :=
-    fun p hp => chartClockFloor_monomial_le P b hr hsmall hp
-  obtain ⟨q, k, hk, hsplit⟩ := floor_clock_split P
-    (chartClockFloor_positive_definable P) (fun p hp => hp.2) b hr hε hη hρ hendpoint
-  refine ⟨q, k, hk, fun x hx hp hτ => ?_⟩
-  unfold chartClock chartParameters
-  exact hsplit x hx hp hτ
-
-#print axioms negChartClock_definable
-#print axioms chartClockFloor_definable
-#print axioms chartClockFloor_nonneg
-#print axioms chartClock_ge_floor
-#print axioms chartClock_approaches_floor
-#print axioms chartClockFloor_monomial_le
-#print axioms chartClock_vanish_on_zero_floor
-#print axioms chartClock_upper_monomial_lt
-#print axioms exists_chartClock_floor_contact
 
 end Hilbert16.TerminalModels

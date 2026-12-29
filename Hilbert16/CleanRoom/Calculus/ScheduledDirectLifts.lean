@@ -1,45 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectReceipts
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectState
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledServedLift
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
-import Hilbert16.CleanRoom.Tools.JointLawFrameLifts
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
+import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectReceipts
+import Hilbert16.CleanRoom.Calculus.ScheduledServedLift
 /-! # The two kinds of marked samples on the native scalar
 
 A thin family is interpolated at the earlier reference of the
@@ -48,7 +12,6 @@ restriction of its own admitted tests and histories.
 Source: `03-separation.tex:91–147,191–205,1211–1287`,
 `04-calculus.tex:34–77,199–241,663–817,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan
@@ -137,8 +100,5 @@ theorem lifts (atMarks : ReadsAtMarks V.carrier V.mark C) (main : TerminalMarksF
       paid before joins (fun _ held => (List.not_mem_nil held).elim) orderFit atoms
     exact ⟨K, A.threshold, fun e held => ⟨e, held, rfl⟩, fun points sample =>
       read points sample.anchor sample.ready sample.inside⟩
-
-#print axioms admittedRestriction
-#print axioms lifts
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan

@@ -1,27 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.UniformProxyGoodness
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.IndependentAnchorDivergence
-import Hilbert16.Blueprint.Pending.RootProxyCentralAnchors
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.Pending.RootProxyHeights
 import Hilbert16.RootTargets.RootAnalytic
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootFamily
 import Hilbert16.RootTargets.RootJoint
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootSupply
 import Hilbert16.RootTargets.RootTail
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.Blueprint.Pending.RootProxyCentralAnchors
+import Hilbert16.RootTargets.Pending.RootProxyHeights
 /-
 Eventual goodness of the enlarged first-band package.
 
@@ -189,11 +172,5 @@ theorem rootEnlarged_eventually_good (En : RootEnlargedFamily J)
     frontier := fun left hleft z hz =>
       (rootProxy_twoSided P0.proxy C.firstBand_zero q).cut_frontier_of_backstepEligible
         hp (fun h => absurd h (by rw [C.firstBand_zero]; exact lt_irrefl 0)) hleft hz }
-
-#print axioms rootProxy_twoSided
-#print axioms rootForward_eventually_eligible
-#print axioms jointEnlarge_forward
-#print axioms jointEnlarge_anchors_tendsto
-#print axioms rootEnlarged_eventually_good
 
 end Hilbert16.RootTargets

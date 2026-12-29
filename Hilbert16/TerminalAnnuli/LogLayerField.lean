@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LogField
 import Hilbert16.TerminalAnnuli.ZeroBase
 /-!
@@ -255,9 +252,5 @@ theorem logLayerField_zero_layers (I : LogLayerIdx nL nR ns r) (F : BoundedAnaly
     · rfl
   show (Da : ℂ) * _ * (F.value (llArgs I _) - F.value (llArgs0 I _)) = 0
   rw [llArgs, llArgs0, hp, sub_self, mul_zero]
-
-#print axioms llProfiles_analytic
-#print axioms logLayerField
-#print axioms logLayerField_zero_layers
 
 end Hilbert16.TerminalAnnuli

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffFringe
 import Hilbert16.Separation.CutoffLeading
 import Hilbert16.Separation.CutoffLog
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceGeometry
 /-!
 The real dependent equation bounds every retained secondary reference
 logarithm by the exponential of its leading child. This pays the secondary
@@ -178,10 +168,3 @@ theorem exists_secondary_cosine_threshold (base : CoupledFarThreshold G)
     (hreference i r child l z.re hstart hr (hrj.le.trans hjl) hbefore horder)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.controlled_referenceBackground_abs_le
-#print axioms Hilbert16.Separation.dependent_referenceLog_le_exp_leading
-#print axioms Hilbert16.Separation.exists_secondary_reference_log_bound
-#print axioms Hilbert16.Separation.referenceLog_antitone_of_enlarged_ready
-#print axioms Hilbert16.Separation.retained_cosine_ge_exp_leading
-#print axioms Hilbert16.Separation.exists_secondary_cosine_threshold

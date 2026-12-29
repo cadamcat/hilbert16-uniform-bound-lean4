@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.OrdinaryBall
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The near-root box factor has its larger ball
 

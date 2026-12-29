@@ -1,44 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveBoundedReplies
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedGaps
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
-import Hilbert16.CleanRoom.Calculus.PositiveJetsInterior
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveBoundedReplies
 /-! # Bounded angular replies from a common lead for cleanup and interior reads
 
 Source: `03-separation.tex:91–147,1335–1427`; `04-calculus.tex:46–77,494–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -97,21 +62,5 @@ theorem positiveAnalyticCoreMark_of_partsFrom {earlier later : ℝ → ℝ}
       ((le_max_right _ _).trans side) (fun j hj => (angles j hj).trans (min_le_right _ _))
       coefficients agree labels (fun e he => demands e (List.mem_append_right _ he)) ι A seed covers angular carried
       within marks cap rooms taylor rateGap O keepsO accepts roomsO taylorO cuts atTargets growthO askedO⟩
-
-theorem positiveAnalyticCoreMark_of_partsAfter {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (negative : NegativeCoreAskedAfter D continuation mark)
-    (inside : ∀ L, InsideCoreMarkWith .bounded (some L) D continuation mark) :
-    PositiveAnalyticCoreMarkWith .bounded true D continuation mark :=
-  positiveAnalyticCoreMark_of_partsFrom (earlier := id) (later := id) (fun _ _ h => h) negative inside
-
-/-- The bounded angular reply uses the same fixed lead for the cleaned transitions and the band estimates. -/
-theorem positiveAngularRepliesBounded_of_partsAfter {D : PacketData C} {S : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag} (forward : ForwardContinuation D S)
-    (negative : NegativeCoreAskedAfter D S mark) (inside : ∀ L, InsideCoreMarkWith .bounded (some L) D S mark) :
-    PositiveAngularRepliesBounded D S mark :=
-  positiveAngularReplies_of_coreMarkWith forward (fun _ => rfl) (positiveAnalyticCoreMark_of_partsAfter negative inside)
-
-#print axioms positiveAngularRepliesBounded_of_partsAfter
 
 end Hilbert16.CleanRoom

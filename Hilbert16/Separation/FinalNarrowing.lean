@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 import Hilbert16.Separation.AngularControls
 import Hilbert16.Separation.InwardRooms
 /-!
@@ -239,7 +235,3 @@ noncomputable def finalSideNarrowing {geometry : AngularGeometry P}
       exact hstop.trans (D.between sign z.re hu).2
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.finalReplacementRoom
-#print axioms Hilbert16.Separation.finalSideGeometry
-#print axioms Hilbert16.Separation.finalSideNarrowing

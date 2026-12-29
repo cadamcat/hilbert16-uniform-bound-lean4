@@ -1,36 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedHeldItems
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
 import Hilbert16.OwningSymbols.Pending.DisplayedEnteringLabels
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.OwningSymbols.FiniteRequestHeld
 /-!
 # Held demands of a displayed history
 
 Source: 03-separation.tex:132–147,191–205;
 04-calculus.tex:141–158,291–313,315–354.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -308,12 +283,5 @@ theorem displayedSourceRequest_keepsHeld :
       (displayedSourceRequest F C γ scaleCoeff scaleRep L)) R :=
     HeldPreparationItems.monoEarlier ⟨kept.items, kept.entries⟩ merged Finset.Subset.rfl
   exact displayedSourceRequest_heldPreparationInNative C γ scaleCoeff scaleRep refines paid.1 paid.2
-
-#print axioms displayedSourceRequest_listsFixedZeros
-#print axioms displayedSourceRequest_heldInNative
-#print axioms displayedSourceRequest_keepsHeld
-#print axioms displayedSourceRequest_heldItems
-#print axioms displayedSourceUses_merge_subset
-#print axioms displayedSourceRequest_heldItemsInNative
 
 end Hilbert16.ExponentialMonomial

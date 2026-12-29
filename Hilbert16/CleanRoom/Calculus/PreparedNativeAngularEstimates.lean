@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedAngularComponents
 import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
-import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
 /-! # Angular errors of the actual native logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -101,7 +99,5 @@ theorem BandDetermination.nativeAngularEstimates_of_curvature (D : BandDetermina
   exact ⟨node.1.trans (pays.1.trans payReal), node.2.1.trans phaseExpense,
     difference.2.1.trans differenceExpense, node.2.2.1.trans (pays.2.1.trans speedBudget),
     node.2.2.2.trans (pays.2.1.trans speedBudget)⟩
-
-#print axioms BandDetermination.nativeAngularEstimates_of_curvature
 
 end Hilbert16.CleanRoom

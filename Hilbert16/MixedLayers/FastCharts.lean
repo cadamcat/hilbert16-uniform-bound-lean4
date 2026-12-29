@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastCompatibleChartsStatement
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBuild
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastMeromorphic
 import Hilbert16.MixedLayers.Pending.BalancedIndicesFinite
+import Hilbert16.MixedLayers.FastChartBuild
+import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastCompatibleChartsStatement
 /-!
 # Compatible one-sided charts for fast damping
 
@@ -37,7 +28,5 @@ theorem mixed_fast_compatible_charts_proof :
   obtain ⟨R, hRm, hRa, hRs, hRp⟩ := hR S h
   exact ⟨fastChartLibrary h R hRm (fun N => (mixedBalancedIndices_finite S h N).toFinset)
     (fun N μ => by simp), hRa, hRs, hRp⟩
-
-#print axioms Hilbert16.Blueprint.Packages.mixed_fast_compatible_charts_proof
 
 end Hilbert16.Blueprint.Packages

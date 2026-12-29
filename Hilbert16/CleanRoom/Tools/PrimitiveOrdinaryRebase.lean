@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PromotedFloor
 import Hilbert16.CleanRoom.Tools.RetainedSequenceRebase
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.FlagOperations
+import Hilbert16.CleanRoom.PromotedFloor
 /-! Carry the added ordinary arguments and their analytic row germs
 back to the earlier chart on the rebased scale sequence.
 Source: `02-flags.tex:120–158`, `04-calculus.tex:1121–1135`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.FloorPlan
@@ -244,9 +234,5 @@ theorem rebase_ordinary (O' : OrdinaryFlag F n') (free : Fin k ↪o Fin S.freeCo
     have e : j = i := Fin.ext value
     rw [e]
     exact Eventually.of_forall fun u z _ => bgEq i hi u z
-
-#print axioms additions_converge
-#print axioms Rows.functions
-#print axioms rebase_ordinary
 
 end Hilbert16.CleanRoom.FloorPlan

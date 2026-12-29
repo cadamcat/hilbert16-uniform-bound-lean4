@@ -57,7 +57,4 @@ theorem poleReciprocalUnit_bounds {q : ℕ} (poles : Fin q → ℂ) (large : Fin
   unfold poleReciprocalUnit
   simpa only [Finset.card_univ, Fintype.card_fin] using h
 
-#print axioms poleRatio_log_deriv_norm
-#print axioms poleReciprocalUnit_bounds
-
 end Hilbert16.ScalarSubdivision

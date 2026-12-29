@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.SideDeriv
-import Hilbert16.FlagContours.Slice
 /-! # The own phase between the retained good and old side contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -83,7 +78,5 @@ theorem raisedSide_phase_on_goodSide (G : AngularGeometry P) (sign : Bool) (j : 
   have sinSq := mul_self_lt_mul_self sinPositive.le smallSin
   have cosSq := mul_self_le_mul_self (cosPositive t held).le cosBound
   nlinarith only [Real.sin_sq_add_cos_sq (phase t), sinSq, cosSq]
-
-#print axioms raisedSide_phase_on_goodSide
 
 end Hilbert16.CleanRoom.JointGrowth

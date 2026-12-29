@@ -1,26 +1,9 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveB.MajorantDefs
+import Hilbert16.AdditiveB.Pending.ResidualProfileRoom
 import Hilbert16.AdditiveB.Pending.ResidualColumnSums
 import Hilbert16.AdditiveB.Pending.ResidualKernel
-import Hilbert16.AdditiveB.Pending.ResidualKernelConstants
-import Hilbert16.AdditiveB.Pending.ResidualProfileRoom
-import Hilbert16.AdditiveB.Pending.ResidualRowSums
 import Hilbert16.AdditiveB.Pending.ResidualSideBounds
-import Hilbert16.AdditiveB.ResidualParts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Pending.ResidualKernelConstants
+import Hilbert16.AdditiveB.Pending.ResidualRowSums
 /-! # Assembly of the fixed-side majorants of the residual coefficients -/
 
 noncomputable section
@@ -1274,5 +1257,3 @@ theorem exists_residual_majorants_of_parts :
   exact ⟨⟨M, hM_nonneg, hmajorizes, hrows_sum, hcols_sum, hleft_pure, hright_pure⟩⟩
 
 end Hilbert16.AdditiveB
-
-

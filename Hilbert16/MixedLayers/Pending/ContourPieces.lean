@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
 import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.ComparableDomain
 import Hilbert16.MixedLayers.Pending.ConvolutionContour
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
 /-!
 # Pieces of the sorted-cost contour estimate
 -/
@@ -21,109 +11,6 @@ noncomputable section
 namespace Hilbert16.MixedLayers
 
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
-
-/-- Turning the circle parameter by half a period sends `s` to `-s` and multiplies the
-product of `r + 1` linear factors by `(-1)^{r+1}`. Together with the prefactor `s`, the
-normalized integral of `e^{sL} ∏ (s + a_j)⁻¹` is `(-1)^r` times the integral of
-`e^{-zL} / ∏ (z - a_j)`. -/
-private theorem normalizedCircleIntegral_cost_flip {r : ℕ} (a : Fin (r + 1) → ℂ) (L : ℂ)
-    (R : ℝ) :
-    normalizedCircleIntegral R (fun s => Complex.exp (s * L) * ∏ j, (s + a j)⁻¹) =
-      (-1) ^ r *
-        normalizedCircleIntegral R (fun z => Complex.exp (-z * L) / ∏ j, (z - a j)) := by
-  let φ : ℝ → ℂ := fun t =>
-    (R : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (t : ℂ))
-  have hφ_add (t : ℝ) : φ (t + 1) = φ t := by
-    unfold φ
-    have harg : 2 * (Real.pi : ℂ) * Complex.I * ((t + 1 : ℝ) : ℂ) =
-        2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) + 2 * (Real.pi : ℂ) * Complex.I := by
-      push_cast
-      ring
-    rw [harg, Complex.exp_add, Complex.exp_two_pi_mul_I]
-    ring
-  have hφ_half (t : ℝ) : φ (t + 1 / 2) = -φ t := by
-    unfold φ
-    have harg : 2 * (Real.pi : ℂ) * Complex.I * ((t + 1 / 2 : ℝ) : ℂ) =
-        2 * (Real.pi : ℂ) * Complex.I * (t : ℂ) + (Real.pi : ℂ) * Complex.I := by
-      push_cast
-      ring
-    rw [harg, Complex.exp_add, Complex.exp_pi_mul_I]
-    ring
-  let F : ℝ → ℂ := fun t =>
-    φ t * (Complex.exp (φ t * L) * ∏ j, (φ t + a j)⁻¹)
-  let H : ℝ → ℂ := fun t =>
-    φ t * (Complex.exp (-φ t * L) / ∏ j, (φ t - a j))
-  have hFdef : (∫ t in (0 : ℝ)..1, F t) =
-      normalizedCircleIntegral R (fun s => Complex.exp (s * L) * ∏ j, (s + a j)⁻¹) := by
-    unfold normalizedCircleIntegral
-    apply intervalIntegral.integral_congr
-    intro t _
-    rfl
-  have hHdef : (∫ t in (0 : ℝ)..1, H t) =
-      normalizedCircleIntegral R (fun z => Complex.exp (-z * L) / ∏ j, (z - a j)) := by
-    unfold normalizedCircleIntegral
-    apply intervalIntegral.integral_congr
-    intro t _
-    rfl
-  have hper : Function.Periodic F 1 := by
-    intro t
-    simp only [F, hφ_add t]
-  have hshift : (∫ t in (0 : ℝ)..1, F (t + 1 / 2)) = ∫ t in (0 : ℝ)..1, F t := by
-    have h1 : (∫ t in (0 : ℝ)..1, F (t + 1 / 2)) =
-        ∫ t in (0 + 1 / 2)..(1 + 1 / 2), F t :=
-      intervalIntegral.integral_comp_add_right F (1 / 2)
-    have h2 : (∫ t in (1 / 2 : ℝ)..(1 / 2 + 1), F t) =
-        ∫ t in (0 : ℝ)..(0 + 1), F t :=
-      hper.intervalIntegral_add_eq (1 / 2) 0
-    have ha : (0 : ℝ) + 1 / 2 = 1 / 2 := by ring
-    have hb : (1 : ℝ) + 1 / 2 = 1 / 2 + 1 := by ring
-    have hc : (0 : ℝ) + 1 = 1 := by ring
-    rw [h1, ha, hb, h2, hc]
-  have hpow : (-1 : ℂ) ^ (r + 2) = (-1) ^ r := by
-    calc
-      (-1 : ℂ) ^ (r + 2) = (-1) ^ r * (-1) ^ 2 := by rw [pow_add]
-      _ = (-1) ^ r * ((-1) * -1) := by rw [pow_two]
-      _ = (-1) ^ r := by ring
-  have hpoint (t : ℝ) : F (t + 1 / 2) = (-1) ^ r * H t := by
-    set z : ℂ := φ t
-    have hz : φ (t + 1 / 2) = -z := by simpa [z] using hφ_half t
-    have hprod : ∏ j, (-z + a j)⁻¹ = (-1) ^ (r + 1) * ∏ j, (z - a j)⁻¹ := by
-      have hfac : ∀ j, (-z + a j)⁻¹ = (-1 : ℂ) * (z - a j)⁻¹ := by
-        intro j
-        rw [show -z + a j = -(z - a j) by ring, inv_neg, neg_eq_neg_one_mul]
-      rw [Finset.prod_congr rfl (fun j _ => hfac j), Finset.prod_mul_distrib,
-        Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-    have hsign : (-z) * (-1 : ℂ) ^ (r + 1) = (-1) ^ r * z := by
-      have hc : (-1 : ℂ) * (-1) ^ (r + 1) = (-1) ^ (r + 2) := by
-        calc
-          (-1 : ℂ) * (-1) ^ (r + 1) = (-1) ^ 1 * (-1) ^ (r + 1) := by rw [pow_one]
-          _ = (-1) ^ (1 + (r + 1)) := by rw [← pow_add]
-          _ = (-1) ^ (r + 2) := by congr 1; omega
-      calc
-        (-z) * (-1) ^ (r + 1) = ((-1) * z) * (-1) ^ (r + 1) := by ring
-        _ = ((-1) * (-1) ^ (r + 1)) * z := by ring
-        _ = (-1) ^ (r + 2) * z := by rw [hc]
-        _ = (-1) ^ r * z := by rw [hpow]
-    have hH : H t = z * (Complex.exp ((-z) * L) * ∏ j, (z - a j)⁻¹) := by
-      simp only [H, z, div_eq_mul_inv]
-      rw [← Finset.prod_inv_distrib]
-    change φ (t + 1 / 2) * (Complex.exp (φ (t + 1 / 2) * L) * ∏ j, (φ (t + 1 / 2) + a j)⁻¹) =
-      (-1) ^ r * H t
-    rw [hz, hprod, hH]
-    calc
-      (-z) * (Complex.exp ((-z) * L) * (((-1) ^ (r + 1)) * ∏ j, (z - a j)⁻¹))
-          = ((-z) * (-1) ^ (r + 1)) * (Complex.exp ((-z) * L) * ∏ j, (z - a j)⁻¹) := by ring
-      _ = ((-1) ^ r * z) * (Complex.exp ((-z) * L) * ∏ j, (z - a j)⁻¹) := by rw [hsign]
-      _ = (-1) ^ r * (z * (Complex.exp ((-z) * L) * ∏ j, (z - a j)⁻¹)) := by ring
-  rw [← hFdef, ← hHdef]
-  calc
-    ∫ t in (0 : ℝ)..1, F t = ∫ t in (0 : ℝ)..1, F (t + 1 / 2) := hshift.symm
-    _ = ∫ t in (0 : ℝ)..1, (-1) ^ r * H t := by
-      apply intervalIntegral.integral_congr
-      intro t _
-      exact hpoint t
-    _ = (-1) ^ r * ∫ t in (0 : ℝ)..1, H t :=
-      intervalIntegral.integral_const_mul ((-1) ^ r) H
 
 /- Proof sketch. Induction on `r`. For `r = 0`: `exponentialConvolution [a] L = e^{-aL}` and the Cauchy integral formula on
 the circle (`normalizedCircleIntegral R f = ∫_0^1 z f(z) dt` is `(2πi)⁻¹ ∮ f`, `circleIntegral`,
@@ -135,12 +22,6 @@ the circle (`normalizedCircleIntegral R f = ∫_0^1 z f(z) dt` is `(2πi)⁻¹ �
 `(-1)^{r} (2πi)⁻¹ ∮ e^{-zL} / ∏_j (z - a_j)`. Alternatively: both sides are entire in the cost vector (`Q.entire`-type
 statement for the left, the circle integral for the right while `‖a j‖ < R`) and agree for distinct costs by partial fractions
 (`MixedClusterCalculus.separated`). -/
-/-- The ordered convolution is a circle integral of the exponential over the product of the pole factors. -/
-theorem exponentialConvolution_eq_circle {r : ℕ} (a : Fin (r + 1) → ℂ) (L : ℂ) {R : ℝ} (hR : ∀ j, ‖a j‖ < R) :
-    exponentialConvolution (List.ofFn a) L =
-      (-1) ^ r * normalizedCircleIntegral R (fun z => Complex.exp (-z * L) / ∏ j, (z - a j)) := by
-  rw [exponentialConvolution_eq_circleIntegral r a L R hR]
-  exact normalizedCircleIntegral_cost_flip a L R
 
 /-- Left rate sum of one event, written as intercept plus `c₀` times slope. -/
 private theorem gapLeftCost_rate {S : MixedSpec} (c₀ : ℝ) (μ : MixedFastIndex S) :

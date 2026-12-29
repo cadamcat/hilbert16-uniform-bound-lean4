@@ -1,7 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompactTaylor
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 /-! # The analytic remainder as a function of its actual arguments -/
 
 noncomputable section

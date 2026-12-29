@@ -1,20 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawTransition
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixGrowth
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRaw
-import Hilbert16.CleanRoom.Calculus.SheetGrowth
 import Hilbert16.CleanRoom.Calculus.SourceFinite
-import Hilbert16.Retest.PrefixSupport
 /-! # The raw growth inventory of a solved coefficient
 
 Use the zero labels for the equations and each finitely admitted
@@ -23,7 +12,6 @@ inventory at a positive depth depends only on the exponent already
 selected there.
 Source: `04-calculus.tex:59–71,95–127,943–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -66,9 +54,5 @@ theorem series_growth_inventory (hm : 0 < m) (c0 : 0 < c) :
     (fun _ => SheetPoint.fixedRing_reciprocal clean c0 fun _ => PrefixBudget.raw_mem.mpr (Or.inl rfl))
     (fun _ hs _ hν _ admitted => SheetPoint.fixedRing_value clean hs hν
       (PrefixBudget.raw_mem.mpr (Or.inr admitted)))
-
-#print axioms PrefixBudget.raw_mem
-#print axioms PrefixBudget.raw_cases
-#print axioms series_growth_inventory
 
 end Hilbert16.CleanRoom.Series

@@ -1,17 +1,8 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 /-! # Backward intervals for the finite demands of a band expansion
 
 Source: 03-separation.tex:91–112,1380–1392 and 04-calculus.tex:46–77,101–109,291–313.

@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestRooms
 import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
 /-! # Support trees at an inserted node
 
@@ -16,7 +9,6 @@ vanish at the inserted nodes. A label and its zero child at such a node are
 then present together.
 Source: `03-separation.tex:62–76,113–118`, `04-calculus.tex:245–277,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -89,8 +81,5 @@ theorem support_zero_at_inserted
   exact extendScaleCoefficient_new node γ j fresh
 
 end Inserted
-
-#print axioms supportTree_unused_zero_child_of_nonempty
-#print axioms support_zero_at_inserted
 
 end Hilbert16.OneRateLayers

@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
 import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveACallFamily
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteCallSources
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteCompleteKernelReduction
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Kernel reductions for the two packed call families
 
 The finite packed family is one extension of the middle call appended to
@@ -29,7 +12,6 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–87
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs
@@ -44,15 +26,6 @@ def largePackedCalls {a d0 b calls : ℕ}
     (earlier : Fin calls → PrimitiveCall (a + d0)) (source : PrimitiveCall b) :
     Fin (calls + 1) → PrimitiveCall (a + (d0 + b)) :=
   terminalAppendedCallFamily earlier source
-
-theorem finitePackedCalls_eq {a d0 b calls : ℕ}
-    (earlier : Fin calls → PrimitiveCall (a + d0)) (source : PrimitiveCall b) :
-    finitePackedCalls earlier source =
-      fun j => terminalExtendCall 1 (terminalAppendedCallFamily earlier source j) := rfl
-
-theorem largePackedCalls_eq {a d0 b calls : ℕ}
-    (earlier : Fin calls → PrimitiveCall (a + d0)) (source : PrimitiveCall b) :
-    largePackedCalls earlier source = terminalAppendedCallFamily earlier source := rfl
 
 theorem finite_branch_reduction_with_sources
     (planSource : ∀ {arity : ℕ} {K₀ : ScalarKernel arity} {model : PrimitiveCertificate K₀},
@@ -93,19 +66,6 @@ theorem finite_branch_reduction_with_sources
   complete_kernel_graph_large_linear_reduction_with_sources planSource cohortSources K U hdom sequence htail G
     (finitePackedCalls earlier source) E H e jet hbase hE hAdmit hHreg hH hreg hvalue hjets
     (terminalAppendedCallFamily_librarySources planSource earlier source hold hnew) regimes L large words
-
-
-theorem finite_branch_concrete_reduction :
-    type_of% (@finite_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)) :=
-  @finite_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)
-
-theorem finite_branch_forward_reduction :
-    type_of% (@finite_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)) :=
-  @finite_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)
 
 /-- A finite first endpoint has no earlier call, so its packed plan is the
 middle call extended once. -/
@@ -149,18 +109,6 @@ theorem finite_first_reduction_with_sources
   finite_branch_reduction_with_sources planSource cohortSources K earlier Q.call (fun j => Fin.elim0 j) hQ U hdom sequence htail G E H e jet hbase hE hAdmit hHreg hH
     hreg hvalue hjets regimes L large words
 
-theorem finite_first_concrete_reduction :
-    type_of% (@finite_first_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)) :=
-  @finite_first_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)
-
-theorem finite_first_forward_reduction :
-    type_of% (@finite_first_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)) :=
-  @finite_first_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)
-
 theorem large_branch_reduction_with_sources
     (planSource : ∀ {arity : ℕ} {K₀ : ScalarKernel arity} {model : PrimitiveCertificate K₀},
       RetestablePrimitiveLibrary model → Prop)
@@ -200,17 +148,5 @@ theorem large_branch_reduction_with_sources
   complete_kernel_graph_large_linear_reduction_with_sources planSource cohortSources K U hdom sequence htail G
     (largePackedCalls earlier source) E H e jet hbase hE hAdmit hHreg hH hreg hvalue hjets
     (terminalAppendedCallFamily_librarySources planSource earlier source hold hnew) regimes L large words
-
-theorem large_branch_concrete_reduction :
-    type_of% (@large_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)) :=
-  @large_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)
-
-theorem large_branch_forward_reduction :
-    type_of% (@large_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)) :=
-  @large_branch_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)
 
 end Hilbert16.RawPackets

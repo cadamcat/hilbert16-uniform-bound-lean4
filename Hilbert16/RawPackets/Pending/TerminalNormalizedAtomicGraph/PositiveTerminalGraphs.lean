@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitKernelRewriting
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitKernelRewriting
 /-! # Positive explicit coordinates with regular finite graph equations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs Hilbert16.MatchingSystems
@@ -58,15 +52,5 @@ def terminalPositiveExplicitGraph {a d : ℕ} (U : Set (Space a)) (hU : IsOpen U
   change 0 < Fin.append x (terminalExplicitBranch f x) (j.natAdd a)
   rw [Fin.append_right]
   exact hx.2 j
-
-theorem terminalPositiveExplicitGraph_finite_equations {a d : ℕ} (U : Set (Space a)) (hU : IsOpen U)
-    (f : Fin d → CallFreeTerminalExpression a) (hf : ∀ x ∈ U, ∀ j, (f j).RegularAt x)
-    (z : Space (a + d)) (hz : z ∈ (terminalPositiveExplicitGraph U hU f hf).ambient) (j : Fin d) :
-    (terminalExplicitGraphExpression Fin.elim0 f j).RegularAt z ∧
-      (terminalExplicitGraphExpression Fin.elim0 f j).eval z =
-        (terminalPositiveExplicitGraph U hU f hf).equation z j := by
-  refine ⟨terminalExplicitGraphExpression_regular _ f z j (hf _ hz.1.1 j), ?_⟩
-  rw [terminalExplicitGraphExpression_eval]
-  rfl
 
 end Hilbert16.RawPackets

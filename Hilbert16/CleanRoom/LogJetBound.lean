@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.EliminationNumerics.Basic
-import Hilbert16.EliminationNumerics.MonomialTools
-import Hilbert16.EliminationNumerics.Monomials
+import Hilbert16.EliminationNumerics.MonomialAnchors
 /-! # Logarithmic losses on a common power ball
 
 Positive derivatives of a finite linear combination inherit a power
@@ -11,7 +8,6 @@ first derivative with this loss on a convex slice of a power ball gives
 a vanishing displacement.
 Source: `05-elimination.tex:120–131,156–173,508–526`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,11 +90,6 @@ theorem variation {z : ℕ → Space n} {c : ℝ} {p : ℕ} (h : LogJetBound S w
   calc K * (1 + |Real.log (w i)|) ^ N * (c * w i ^ p)
       = K * c * ((1 + |Real.log (w i)|) ^ N * w i ^ p) := by ring
     _ ≤ ε := hs.le
-
-#print axioms congr
-#print axioms add
-#print axioms linear
-#print axioms variation
 
 end LogJetBound
 end Hilbert16.CleanRoom

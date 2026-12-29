@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolation
-import Hilbert16.Blueprint.FlagCalculus.InterpolantRealBounds
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Pending.CompleteInterpolationAllScales
-import Hilbert16.Blueprint.Pending.CompleteOrdinaryAllScales
-import Hilbert16.Blueprint.Pending.HigherInterpolationAllScales
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationFamily
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.SelectedFormula
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.UniversalInterpolantModulus
+import Hilbert16.Blueprint.FlagCalculus.InterpolantRealBounds
 /-! # Common controls of the selected ordinary interpolation functions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -110,7 +92,5 @@ theorem selectedInterpolation_controls {n : ℕ} {b : Space n} {Q : OrdinaryInte
       exact ((higher (I.datum i) (I.bumpScale i) (I.bump_positive i) (I.bump_le i)
         J a positive order j _ inDomain).trans
           (mul_le_mul_of_nonneg_left (I.amplitude_small i).le KPositive.le)).trans (le_max_right _ _)
-
-#print axioms selectedInterpolation_controls
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

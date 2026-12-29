@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterPacket
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.TargetComparisons
+import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 /-! # Clock bounds of the source-ratio geometry
 
 The adjacent-band estimates and the outer proxy comparisons use the same
@@ -33,7 +9,6 @@ conditions raise only logarithms, rates and adjacent gaps.
 Source: `03-separation.tex:91–112,521–596,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -714,9 +689,5 @@ theorem exists_proxy_fringe_comparisons_absolute_clockWithin (Q : CoupledQuantit
   · calc B.x i a ≤ 4 * (B.scale i p a).re := by linarith
       _ ≤ comparison * (B.scale i p a).re :=
           mul_le_mul_of_nonneg_right hc3 (by linarith)
-
-#print axioms exists_adjacent_band_fringe_unit_clockWithin
-#print axioms exists_proxy_central_comparisons_explicit_clockWithin
-#print axioms exists_proxy_fringe_comparisons_absolute_clockWithin
 
 end Hilbert16.CleanRoom

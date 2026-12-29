@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CarriedOnInputs
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
 import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
 /-! # Families on the paths of carried families
 
@@ -18,7 +7,6 @@ former ones, is carried by the same chart: past the start of the rooms the ordin
 reference. So the families on the selected histories of packet data are carried.
 Source: `02-flags.tex:305–336,597–617,659–697`; `03-separation.tex:78–112`; `04-calculus.tex:46–77,223–241,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -152,8 +140,5 @@ theorem CarriedHistories.carries_family (h : CarriedHistories data V) {W₀ : Pa
       (fun _ T => T.geometry.commonStart ≤ (A.test i).geometry.commonStart) (later i))
     (fun i => state_read (request _) (tests _)
       (fun _ T => (A.test i).geometry.sidePower ≤ T.geometry.sidePower) (side i)) taylor
-
-#print axioms Hilbert16.Blueprint.CarriedFamily.on_paths
-#print axioms CarriedHistories.carries_family
 
 end Hilbert16.CleanRoom.JointGrowth

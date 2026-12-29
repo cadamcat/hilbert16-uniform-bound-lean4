@@ -1,38 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticLater
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseFit
-import Hilbert16.CleanRoom.Calculus.ScheduledFitHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRecordedClass
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
 import Hilbert16.CleanRoom.Calculus.ScheduledTrackedInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedWindows
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
+import Hilbert16.CleanRoom.Calculus.ScheduledRecordedClass
+import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticLater
+import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
 /-! # The later analytic answer at the recorded angles
 
 At a held join the nominal ceilings for the next answer are already
@@ -41,7 +10,6 @@ is within the recorded neighborhood, even if the labels and transition
 budgets elsewhere have changed.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -138,9 +106,5 @@ theorem scheduledTrackedReserved (floors : S.UniformFloors)
   obtain ⟨next, fitted, paid, bounds, _, ok⟩ :=
     select R joins same jet taylor advance held entries angles room
   exact ⟨next, fitted.tracked record ok, paid.tracked record, bounds⟩
-
-#print axioms scheduledTrackedReserved
-#print axioms BandwiseFit.listClass
-#print axioms scheduledTrackedLater
 
 end Hilbert16.CleanRoom.PositiveAnalytic

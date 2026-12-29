@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.ScalarSubdivision.CoverAssembly
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
+import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
 /-! # Refining a scalar cover by finite splits of its pieces -/
 
 noncomputable section
@@ -42,8 +36,5 @@ theorem ScalarCover.exists_split_refinement {d a : ℕ} {A : PolynomialFieldFami
   · intro k
     exact (splits _).forms _
   · exact ⟨fun k => (splits _).catalog _⟩
-
-#print axioms ScalarCoverRefinement.trans
-#print axioms ScalarCover.exists_split_refinement
 
 end Hilbert16.Blueprint

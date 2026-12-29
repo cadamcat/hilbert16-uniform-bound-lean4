@@ -1,35 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.CoefficientProduct
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
-import Hilbert16.OneRateLayers.Pending.LeadChildIdentity
-import Hilbert16.OneRateLayers.Pending.PolynomialCoefficient
-import Hilbert16.OneRateLayers.Pending.WeightedVanishing
-import Hilbert16.OneRateLayers.ResidualSeries
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableValueAnalytic
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Pending.LeadChildIdentity
 /-!
 # The charge children of the leading band reassemble the charge series
 
@@ -105,7 +78,6 @@ private theorem flagScaleVector_dependent (F : FlagSignature m k) (B : ComplexSp
     simpa only [flagScaleVector, Function.iterate_succ_apply'] using hstable j
   have hcoord := congrFun hfixed i
   simpa [flagScaleVector, flagScaleStep, dite_eq_right hi] using hcoord.symm
-
 
 /-- Directions of a profile word, viewed in the product of small arguments and ordinary inputs. -/
 private def sliceDirs {p n : ℕ} (word : List (Fin p)) :
@@ -236,7 +208,6 @@ private theorem smallTaylorCoeff_eq_multiTaylorCoefficient {p n : ℕ}
   rw [key]
 
 /-! ### Coefficients of a coordinate power times an analytic factor vanish below its degree -/
-
 
 /-- Below the degree of a coordinate power factor, the Taylor coefficients of the product
 with an analytic factor vanish. -/
@@ -511,11 +482,6 @@ private theorem leadChild_exp_two (A : PrimitiveFlagMap (.stable S C) D) :
 private theorem leadChild_exp_ratio_used (A : PrimitiveFlagMap (.stable S C) D) (l : Fin m)
     (h : StableRatioUsed A l) :
     stableExponent A (stableRatioIndex l) = F.coefficient (stableLeadNode A) - F.coefficient l := by
-  simp [stableExponent, stableRatioIndex, stableRatioNode, h]
-
-private theorem leadChild_exp_ratio_unused (A : PrimitiveFlagMap (.stable S C) D) (l : Fin m)
-    (h : ¬ StableRatioUsed A l) :
-    stableExponent A (stableRatioIndex l) = (stablePrimary A).coefficient := by
   simp [stableExponent, stableRatioIndex, stableRatioNode, h]
 
 private theorem leadChild_factor_zero {A : PrimitiveFlagMap (.stable S C) D} (Y : StableChartData A E)

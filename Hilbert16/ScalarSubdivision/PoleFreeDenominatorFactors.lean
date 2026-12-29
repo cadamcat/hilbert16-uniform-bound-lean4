@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Hilbert16.ScalarSubdivision.NormalizedComparableDenominator
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
 /-! # Bounded inverse-pole factors for every pole-free denominator -/
 
 noncomputable section
@@ -93,9 +91,5 @@ theorem exists_inversePolePolynomial_of_poleFree (D : Polynomial ℝ) {q : ℕ}
       rw [norm_inv]
       exact inv_anti₀ hr (hnorm k))
   exact ⟨u, hnormalized.trans hu.symm, hbound⟩
-
-#print axioms inversePolePolynomial_append_zero
-#print axioms exists_padded_inversePolePolynomial
-#print axioms exists_inversePolePolynomial_of_poleFree
 
 end Hilbert16.ScalarSubdivision

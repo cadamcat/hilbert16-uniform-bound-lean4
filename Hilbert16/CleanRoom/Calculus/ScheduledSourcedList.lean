@@ -1,29 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
 /-! # The source record on the actual chart of an evaluated list
 
 Select the visible occurrences after the entire calculation. They
 are all read at the same admitted power, ordinary windows and
 coherence order as the evaluation cut.
 Source: `04-calculus.tex:197–241,663–694,927–939,1068–1087`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -66,9 +51,5 @@ variable {Y : Fin (d + 1) → RealPacketField Tag F n b} {B : PacketRegimeWitnes
 def ScheduledPreparedEvaluationCut.Sourced (cut : ScheduledPreparedEvaluationCut (Y := Y) chart order fs B) : Prop :=
   ScheduledSourcedOn ((chart.restrict cut.evaluation.context).atPower cut.power cut.lower cut.upper)
     cut.near order (fun i => (cut.evaluation.fields i).core)
-
-#print axioms ScheduledSourcedOn.listed
-#print axioms ScheduledSourcedOn.select
-#print axioms ScheduledSourcedOn.congr
 
 end Hilbert16.CleanRoom.Route

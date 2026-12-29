@@ -1,54 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.GenMixedLetter
-import Hilbert16.TerminalAnnuli.GenN
-import Hilbert16.TerminalAnnuli.GenOLetter
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3CoverCell
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3GridM
 import Hilbert16.TerminalAnnuli.L3GridO
-import Hilbert16.TerminalAnnuli.L3Index
-import Hilbert16.TerminalAnnuli.L3LayerFit
-import Hilbert16.TerminalAnnuli.L3MCell
-import Hilbert16.TerminalAnnuli.L3MxBase
 import Hilbert16.TerminalAnnuli.L3NRoute
-import Hilbert16.TerminalAnnuli.L3NTuple
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathEst
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3RouteFacts
-import Hilbert16.TerminalAnnuli.L3RouteSingle
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.L3CoverCell
 /-!
 # The small-slope catalog near one ordinary center
 
@@ -399,7 +351,5 @@ theorem l3_center_generic (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε
       exact ⟨_, List.mem_append_right _ (List.mem_append_left _
         (List.mem_flatMap.mpr ⟨B, hB, l3MList_mem C N Z κ _ B.M1 B.M2 B.ΔW B.M Tmax B.lib
           B.ΔW_pos hTmax B.fit1 B.fit2 Lit i j⟩)), hrep⟩
-
-#print axioms l3_center_generic
 
 end Hilbert16.TerminalAnnuli

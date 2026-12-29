@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PureTimeContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
 import Hilbert16.ScalarSubdivision.SmallTimeArguments
 /-! # Complete finite contact coverage of bounded pure-time arguments -/
 
@@ -72,7 +65,5 @@ theorem timeContactSubdivision (P : ScalarIdentityPiece A)
     change Q (e.symm k) = _
     rw [hv]
     rfl
-
-#print axioms timeContactSubdivision
 
 end Hilbert16.ScalarSubdivision

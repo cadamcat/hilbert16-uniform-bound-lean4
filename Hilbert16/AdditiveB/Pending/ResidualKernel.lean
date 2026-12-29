@@ -1,11 +1,6 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.ResidualKernelFar
 import Hilbert16.AdditiveB.Pending.ResidualKernelPolygon
 import Hilbert16.AdditiveB.Pending.ResidualKernelStart
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The weighted zero-data inverse of the lateral transport operator -/
 
 noncomputable section

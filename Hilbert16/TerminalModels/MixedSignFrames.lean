@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.TerminalModels.ChartClockBounds
-import Hilbert16.TerminalModels.ChartClockBoxes
-import Hilbert16.TerminalModels.ChartClockFloorFrames
-import Hilbert16.TerminalModels.ChartClockFloors
-import Hilbert16.TerminalModels.ContactBoxForm
-import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
-import Hilbert16.TerminalModels.ContactChartCovers
-import Hilbert16.TerminalModels.ContactChartPieces
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.JoinedPositiveFrames
 import Hilbert16.TerminalModels.MixedSignSmall
-import Hilbert16.TerminalModels.RatioClockBands
-import Hilbert16.TerminalModels.TerminalFrameMono
-import Hilbert16.TerminalModels.TerminalStateBinPieces
 /-! # State bins of the mixed-sign all-small cut
 
 The original nozero data determine the frame before any later tolerance.
@@ -45,42 +18,6 @@ open Hilbert16.Preparation (GloballySubanalyticOn)
 open Set Metric
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a}
-
-/-- State bins of the all-small cut meet the original nozero frame. The
-frame is chosen before the later tolerance. The center may depend on `η`. -/
-theorem exists_mixed_sign_small_bin_frame {P : ScalarIdentityPiece A} {ε : ℝ}
-    (hε : 0 < ε) (N : TerminalBoxForm P ε) (c : ℝ) (hc : 0 < c)
-    (hbound : ∀ x ∈ P.region,
-      c ≤ |N.factor.value (fun j => x (Fin.castAdd 2 j))
-        (N.profiles.value (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 1)
-        (P.coordinate x).2|) :
-    ∃ F : TerminalAnalyticFrame, ∀ η : ℝ, 0 < η → η ≤ ε →
-      ∃ D : ScalarPieceSubdivision (mixedSignSmallPiece N η), ∀ k, ∃ center : ℝ,
-        (∀ x ∈ (D.piece k).region, |((D.piece k).coordinate x).2 - center| < η) ∧
-          ∃ N' : TerminalBoxForm (D.piece k) η, N'.FitsFrame F := by
-  obtain ⟨F, hprofiles, hfactor, hclock, hmargin⟩ :=
-    exists_terminalBox_nozero_frame N c hc
-  refine ⟨F, ?_⟩
-  intro η hη _hηε
-  let Q := mixedSignSmallPiece N η
-  let Nη : TerminalBoxForm Q η :=
-    terminalBoxForm_shrink_nozero (fun _ hx => hx.1) rfl rfl N
-      (fun x hx j => mixedSignSmall_profile_lt hε hη N hx j) ⟨c, hc, hbound⟩
-  obtain ⟨D, hD⟩ := exists_terminalBox_stateBinSubdivision Nη hη
-  refine ⟨D, ?_⟩
-  intro k
-  obtain ⟨center, hpiece, hclose, -⟩ := hD k
-  have hcoord : (D.piece k).coordinate = Q.coordinate := by
-    rw [hpiece]
-    rfl
-  have hscalar : (D.piece k).scalar = Q.scalar := by
-    rw [hpiece]
-    rfl
-  exact ⟨center, hclose,
-    ⟨terminalBoxForm_restrict (D.subset k) hcoord hscalar Nη,
-      terminalBox_subpiece_nozero_fits Nη (D.subset k) hcoord hscalar
-        hprofiles hfactor hclock (fun _ => center) hclose (le_of_eq hmargin)
-        (fun x hx => hbound x hx.1)⟩⟩
 
 /-- Chart state bins of one contact clock piece meet a supplied frame.
 The frame already records exponent `1`, the doubled room, and the nozero
@@ -449,9 +386,5 @@ theorem exists_mixed_sign_nozero_piece_frame {P : ScalarIdentityPiece A} {ε : �
     have hpiece : D.piece t = (E s.1 s.2.1).piece s.2.2 := congrArg pick hs
     rw [hpiece]
     exact hfit s.1 s.2.1 s.2.2
-
-#print axioms exists_mixed_sign_small_bin_frame
-#print axioms exists_contact_clock_bin_frame
-#print axioms exists_mixed_sign_nozero_piece_frame
 
 end Hilbert16.TerminalModels

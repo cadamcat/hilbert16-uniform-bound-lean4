@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RealPathInput
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Source-coordinate weights on the actual real ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,8 +74,5 @@ theorem referenceLog_antitone_at_commonFar (A : ControlledPacketTests F b R ι) 
     change 0 ≤ (A.test i).path.referenceLog l u + -1 * (A.test i).path.referenceLog j u at compare
     linarith
   · exact le_rfl
-
-#print axioms realSourceFreeJet_le
-#print axioms referenceLog_antitone_at_commonFar
 
 end Hilbert16.CleanRoom

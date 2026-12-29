@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
-import Hilbert16.CleanRoom.Calculus.RetainedDependentListItems
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
 import Hilbert16.CleanRoom.Calculus.RetainedWordFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberWords
+import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
 import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.ScheduledFixedWindowWords
+import Hilbert16.CleanRoom.Calculus.ScheduledMemberPlan
 /-! # The common native source for all recorded derivative words
 
 The derivative is appended to the list of its operands. On its
@@ -30,7 +13,6 @@ the initial occurrence of the word, at the same cap and room.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,356–402,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ScheduledWordData
@@ -75,8 +57,5 @@ theorem sources_word (M : ScheduledWordData V C) (D : PacketData C) (hm : 0 < m)
     exact (scheduledWordData hm D M w).sources_appendRetained (retainedWordPacket hm C D w).2 hm slot
       ((retainedWordRestriction hm C D w).real_subset.trans inside)
       ((retainedWordRestriction hm C D (slot :: w)).real_subset.trans inside) ih
-
-#print axioms sources_appendRetained
-#print axioms sources_word
 
 end Hilbert16.CleanRoom.JointGrowth.ScheduledWordData

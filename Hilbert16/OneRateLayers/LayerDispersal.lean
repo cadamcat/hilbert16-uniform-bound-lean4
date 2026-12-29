@@ -1,77 +1,16 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerTransitions
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.AbsentRoomGrowth
 import Hilbert16.OneRateLayers.Pending.CentralRoomGrowth
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
+import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
+import Hilbert16.OneRateLayers.LayerTransitions
+import Hilbert16.OneRateLayers.RawPlanning
 import Hilbert16.OneRateLayers.Pending.ChartRoomsAnchored
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
 import Hilbert16.OneRateLayers.Pending.FamilyGrowth
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.LayerClockSector
-import Hilbert16.OneRateLayers.Pending.LayerCoverageAssembly
 import Hilbert16.OneRateLayers.Pending.LayerCoverageChart
-import Hilbert16.OneRateLayers.Pending.LayerExtractDomain
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.LayerPlanFits
+import Hilbert16.OneRateLayers.Pending.SameFamilyPlanned
+import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
 import Hilbert16.OneRateLayers.Pending.LayerPlanItems
 import Hilbert16.OneRateLayers.Pending.LayerPlanKeeps
-import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
-import Hilbert16.OneRateLayers.Pending.LiftCoherence
-import Hilbert16.OneRateLayers.Pending.PrefixLateRoomGrowth
-import Hilbert16.OneRateLayers.Pending.PrefixWeightedRoomGrowth
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.Pending.RatioDominanceBelowSide
 import Hilbert16.OneRateLayers.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Pending.RoomGrowthCover
 import Hilbert16.OneRateLayers.Pending.RoomGrowthUnion
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlanned
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.Pending.WeightedDefect
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.PlanTaylorOrder
-import Hilbert16.OneRateLayers.RawPlanning
 /-!
 # The flag dispersal of a one-rate layer jet
 
@@ -526,7 +465,5 @@ def layerChartDispersal (X : LayerChargeDescription Φ) (C : LayerCertificate K 
       hM, hbuf, hpoly, herr, _href, _hord⟩
     exact hcov T.errorFromStart hrooms hM hbuf hpoly (T.errorFromStart_error_le _ herr)
   coverage_chart := layerJet_coverage_chart X C hC A word
-
-#print axioms layerJet_coverage
 
 end Hilbert16.OneRateLayers

@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 /-! # Functions which are small with their derivatives along a filter
 
@@ -13,7 +10,6 @@ under products, they pass to derivatives, to sums and to substitutions with boun
 symbol `exp (-a Z)` has order `a` when the real part of `Z` is the scale.
 Source: `04-calculus.tex:101–109,291–306,337–354,494–537,1012–1031`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -411,9 +407,5 @@ theorem JetOrder.comp (large : Tendsto Λ H atTop) {N : ℕ} {M : ℝ} {u : I �
     filter_upwards [hu.smooth, smooth] with i a b
     refine EventuallyEq.symm ((slotD_comp a b s).trans (Eventually.of_forall fun y => ?_))
     simp only [Finset.sum_apply, Pi.add_apply, Pi.mul_apply]
-
-#print axioms JetOrder.mul
-#print axioms JetOrder.exp
-#print axioms JetOrder.comp
 
 end Hilbert16.CleanRoom.Series

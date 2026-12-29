@@ -1,32 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
 import Hilbert16.MixedLayers.FastChartBuild
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastInputEquation
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ChargeSetsLower
-import Hilbert16.MixedLayers.Pending.FastInputSeries
-import Hilbert16.MixedLayers.Pending.FieldRowVanish
-import Hilbert16.MixedLayers.Pending.FieldStateAnalytic
-import Hilbert16.MixedLayers.Pending.ProductAnalytic
-import Hilbert16.MixedLayers.Pending.TaylorDeriv
-import Hilbert16.MixedLayers.Pending.TaylorInputLhs
-import Hilbert16.MixedLayers.Pending.TaylorInputRhs
-import Hilbert16.MixedLayers.Pending.TaylorProduct
 /-!
 # The input logarithm and the balanced detuning of a fast chart library are universal
 

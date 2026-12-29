@@ -1,7 +1,5 @@
-import Hilbert16.Preparation.GraphCellAnalyticity
 import Hilbert16.Preparation.GraphCellDescent
 import Hilbert16.Preparation.GraphProjectionStatement
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic tests on projected graph partitions
 

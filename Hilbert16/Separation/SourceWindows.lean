@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.BandComparisons
+import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.JoinRatios
 /-!
 Source points compared with a ready target. A bounded drop of the outer
@@ -177,6 +170,3 @@ theorem exists_join_adjacent_scale_unit (G : CoupledFamily A E p ell) :
     _ = 1 := by rw [Real.exp_neg, Real.exp_log hK0]; field_simp
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.source_window
-#print axioms Hilbert16.Separation.exists_join_adjacent_scale_unit

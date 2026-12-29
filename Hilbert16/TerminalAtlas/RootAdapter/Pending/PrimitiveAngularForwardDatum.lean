@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
 import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartCohortResponses
 import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveRateGapInput
 /-! # The angular-room scope of a numerical primitive datum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -151,19 +129,4 @@ theorem selectedDatum_forwardReceipts (trace : ChartFrameCohortPlanTrace X Q) :
   change e ∈ ((Y.suppliedFreePacketDataOf W).plan R).comparisons at member
   simp only [plan, Y.plan_comparisons, List.not_mem_nil] at member
 
-/-- The realization reader can choose any same-core datum with the fixed
-request plans and the original historical controls. -/
-def SameCoreForwardDatum (Q : ChartFramePacket input word E' V) : Prop :=
-  ∃ P : ChartFramePacket input word E' V,
-    P.core = Q.core ∧ HEq P.data.plan Q.data.plan ∧
-    HEq P.data.availability Q.data.availability ∧
-    HEq P.data.uniform_forward_anchors Q.data.uniform_forward_anchors ∧
-    P.growthBound = Q.growthBound ∧
-    CertifiedFamilyStartRestrictions P.data.uniform_forward_anchors ∧
-    CertifiedFamilyRebaseDomains P.data.uniform_forward_anchors ∧
-    AvailabilityLabelGrowth P.data.availability P.data.uniform_forward_anchors.growthBound ∧
-    FullForwardData P.data
-
-#print axioms NumericalPlannedReplies
-#print axioms selectedDatum_forwardReceipts
 end Hilbert16.CleanRoom

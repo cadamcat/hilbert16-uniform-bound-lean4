@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalAlong
 import Hilbert16.CleanRoom.Calculus.TerminalCappedAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Terminal isolation at the working cut
 Source: `03-separation.tex:91–112,435–500,1118–1147,1335–1427`.
 -/
@@ -63,7 +47,5 @@ theorem terminalReadsOn_of_workingCutFamily (P : TerminalWorkingPrefix D (packet
       rw [epsilon_eq_of_test_heq (P.coupling.selection.request _) (P.coupling.selection.tests _) l,
         P.source.controls.epsilon_fixed _ l, ← P.source.controls.epsilon_fixed 0 l]
       exact oldAngles l hlt
-
-#print axioms terminalReadsOn_of_workingCutFamily
 
 end Hilbert16.CleanRoom

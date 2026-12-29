@@ -1,44 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.HistoryDatumSwap
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.Refinement
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.StageMaps
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreAnchors
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The chronological prefix maps under replacement of installed data -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -138,17 +100,5 @@ theorem StageChain.path_replaceRootDatum (C : StageChain origin free Y B) :
     exact prior.replaceRootDatum_append datum paths ih (.narrow U W) id id
   | subsequence prior seq strict ih =>
     exact prior.replaceRootDatum_append datum paths ih .select id seq
-
-theorem Endpoint.first_replaceRootDatum (E : Endpoint origin) :
-    (E.replaceRootDatum datum paths).first = E.first.replaceRootDatum datum paths := by
-  have path : (E.replaceRootDatum datum paths).path = E.path.map (Position.replaceRootDatum datum paths) :=
-    E.history.chain.path_replaceRootDatum datum paths
-  unfold Endpoint.first
-  rw [path]
-  cases E.path <;> rfl
-
-#print axioms StageChain.replaceRootDatum_observations
-#print axioms StageChain.path_replaceRootDatum
-#print axioms Endpoint.first_replaceRootDatum
 
 end Hilbert16.CleanRoom

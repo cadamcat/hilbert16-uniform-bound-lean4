@@ -1,9 +1,6 @@
 import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets of ordered logarithm gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -70,7 +67,5 @@ theorem initialVerticalGaps_jets_from_adjacent {m N p : ℕ} {B : ℝ}
             (mul_le_mul_of_nonneg_left w₂ (mul_nonneg cap (zero_le_one.trans f₂)))
         _ = B * (gap i e + gap e j) * plog p (gap i j) := by ring
         _ = _ := by rw [realSum]
-
-#print axioms initialVerticalGaps_jets_from_adjacent
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

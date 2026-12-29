@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LogLayerField
 import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
 # Layer arguments of a one-rate logarithmic passage
 
@@ -156,8 +151,5 @@ theorem layerArgsFrom_analytic (L : LogLayerData nL nR ns r k) (a : Fin r â†’ â„
   have htuple := hq.prod (hE.prod (hH.prod (h0.prod hpar)))
   exact ((layerEquiv nL nR (layerParDim k ns)).symm.toContinuousLinearMap.analyticAt _).comp
     htuple
-
-#print axioms layerArgsFrom_analytic
-#print axioms kappaW_eq
 
 end Hilbert16.TerminalAnnuli

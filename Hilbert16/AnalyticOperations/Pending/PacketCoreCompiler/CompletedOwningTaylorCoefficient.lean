@@ -1,21 +1,5 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningIndex
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTaylorEquiv
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTruncation
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorFibers
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningTaylorEquiv
 /-! # Exact full positive owning fibers of completed Taylor coefficients -/
 
 noncomputable section

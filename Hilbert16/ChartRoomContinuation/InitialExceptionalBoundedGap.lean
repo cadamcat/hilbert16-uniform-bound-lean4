@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
-import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.RealCap
 /-! # Logarithmic gap bounds when the left node is scale bounded -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -69,9 +67,5 @@ theorem initialCapped_logGap_le {x₀ a τ M u fRight : ℝ} {f : ℝ → ℝ}
   exact (capFun_le_right inputPositive tuningPositive u).trans
     (mul_le_mul tuningBound (Real.exp_le_exp.mpr after) (Real.exp_pos _).le
       (tuningPositive.le.trans tuningBound))
-
-#print axioms initialLogGap_le_of_scale_bound
-#print axioms initialDependent_logGap_le
-#print axioms initialCapped_logGap_le
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

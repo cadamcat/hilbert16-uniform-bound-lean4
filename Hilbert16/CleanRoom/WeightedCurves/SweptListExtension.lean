@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
 import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
+import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 import Hilbert16.CleanRoom.WeightedCurves.SweptLongReply
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Append a member with native sweeps to the finite answers
 
 The extended answer remembers the actual plan of its swept member
@@ -37,7 +9,6 @@ read the same working family on the union of their good windows.
 Source: `03-separation.tex:91–112,149–205,1211–1254`;
 `04-calculus.tex:95–127,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -202,9 +173,6 @@ theorem extendSwept_shortWindows (short : S.ShortWindows) (c₀ : Fin v) (place 
   orders := own.extensionSweeps_orders S short place
   reply a u index on ι T angular carried seed lifts δ positive :=
     own.extensionReply S short c₀ place injective a index on T angular carried seed lifts δ positive
-
-#print axioms SweptOwnPlans.extendSwept
-#print axioms SweptOwnPlans.extendSwept_shortWindows
 
 end SweptOwnPlans
 end Hilbert16.CleanRoom.JointGrowth

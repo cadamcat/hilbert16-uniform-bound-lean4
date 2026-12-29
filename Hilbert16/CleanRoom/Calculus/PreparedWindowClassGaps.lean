@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchWindowJets
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowGaps
 import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSolvedGaps
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomFamily
 import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Prepared gaps on the working class of a solved chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,8 +59,6 @@ theorem preparedRoomWindowGapsForClass_of_sheets (σ : G.SheetRoom) (base : Pack
   obtain ⟨side₁, sheet⟩ := sheets actual same capped
   obtain ⟨side₂, vertical⟩ := branchJets Q sameOld oldCaps
   exact ⟨max side₁ side₂, G.preparedRoomWindowGapsAtCut_of_sheets σ Q keep K two hbroad hN sheet vertical⟩
-
-#print axioms preparedRoomWindowGapsForClass_of_sheets
 
 end SheetGraph
 

@@ -1,22 +1,7 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawOwningWords
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.FormalTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningAt
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # Letter sets of a non-owning transition
 
 The parent letters of a prefix are the letters of its completed words together with the nonzero
@@ -27,7 +12,6 @@ reachable in their own completed trees; their colored sums over the prefix are c
 output, so the ones outside the retained exponents lie beyond the cutoff.
 Source: `04-calculus.tex:243–306,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -316,9 +300,5 @@ theorem high_of_letterSums (H : RegularOperation A B) (rm : Room A H.domain)
   rw [hcut] at hnot
   have := le_max_right 0 M
   linarith [not_lt.mp hnot]
-
-#print axioms parentLetters_spec
-#print axioms nextLetters_spec
-#print axioms high_of_letterSums
 
 end Hilbert16.CleanRoom.PositiveAnalytic

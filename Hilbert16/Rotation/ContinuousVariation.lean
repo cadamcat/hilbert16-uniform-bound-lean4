@@ -14,15 +14,6 @@ namespace Hilbert16.Rotation
 
 open Set
 
-/-- Continuity of the linear coefficient suffices for strict positivity of the inhomogeneous
-scalar variation. -/
-theorem linear_variation_pos_of_continuous {a b w : ℝ → ℝ} {T : ℝ}
-    (hT : 0 < T) (hw0 : w 0 = 0) (ha : Continuous a)
-    (hw : ∀ t ∈ Icc 0 T, HasDerivAt w (a t * w t + b t) t)
-    (hb : ∀ t ∈ Icc 0 T, 0 < b t) : 0 < w T :=
-  linear_variation_pos hT hw0
-    (fun t _ => (ha.integral_hasStrictDerivAt 0 t).hasDerivAt) hw hb
-
 /-- The rotation variational determinant is positive when its trace coefficient is continuous;
 no separately chosen primitive is required. -/
 theorem rotation_variational_determinant_pos_of_continuous_trace {v u : ℝ → Plane}

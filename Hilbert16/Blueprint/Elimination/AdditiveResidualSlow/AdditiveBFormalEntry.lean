@@ -1,10 +1,7 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
+import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additiveBFormalEntry`

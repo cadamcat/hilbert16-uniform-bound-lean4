@@ -1,13 +1,6 @@
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.MajorantEvalClosed
 import Hilbert16.AdditiveB.Pending.MajorantEvalSum
 import Hilbert16.AdditiveB.Pending.MajorantMonotone
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Fixed-right sums of the recursive majorant converge on one fast radius -/
 
 noncomputable section
@@ -288,10 +281,6 @@ private lemma residualRightPart_le_of_lt {S : AdditiveBSpec} {μ ν : AdditiveFa
     (h : ν < μ) :
     residualRightPart ν ≤ residualRightPart μ := fun j => (h.le (Fin.natAdd S.left.count j))
 
-private lemma residualLeftPart_le_of_lt {S : AdditiveBSpec} {μ ν : AdditiveFastIndex S}
-    (h : ν < μ) :
-    residualLeftPart ν ≤ residualLeftPart μ := fun i => (h.le (Fin.castAdd S.right.count i))
-
 private lemma residualRightPart_of_lt {S : AdditiveBSpec} {μ ν : AdditiveFastIndex S}
     (hμ : residualRightPart μ = 0) (h : ν < μ) :
     residualRightPart ν = 0 := by
@@ -365,28 +354,6 @@ private lemma summable_snd_col (S : AdditiveBSpec) (J cauchy : AdditiveFastIndex
   apply hm
   dsimp [Function.support]
   rw [hsnd_zero, mul_zero]
-
-private lemma residualRecursiveBound_pure_col_snd (S : AdditiveBSpec) (J cauchy : AdditiveFastIndex S → ℝ)
-    (m : Fin S.left.count → ℕ) :
-    (residualRecursiveBound S J cauchy (Fin.append m 0)).2 = 0 := by
-  have hright_charge : additiveRightCharge S (Fin.append m 0) = 0 := by
-    dsimp [additiveRightCharge]
-    have : (fun j : Fin S.right.count => S.right.weight j * (Fin.append m 0) (Fin.natAdd S.left.count j)) = fun _ => 0 := by
-      funext j
-      rw [Fin.append_right]
-      simp
-    rw [this, Finset.sum_const_zero]
-  rw [residualRecursiveBound, WellFounded.fix_eq]
-  dsimp only
-  have hcond : ¬(additiveImbalance S (Fin.append m 0) = 0 ∧ 0 < additiveLeftCharge S (Fin.append m 0)) := by
-    rintro ⟨himbal, hcharge⟩
-    dsimp [additiveImbalance] at himbal
-    rw [hright_charge] at himbal
-    have heq : (0 : ℤ) = (additiveLeftCharge S (Fin.append m 0) : ℤ) := sub_eq_zero.mp himbal
-    have hzero : additiveLeftCharge S (Fin.append m 0) = 0 := Nat.cast_injective heq.symm
-    rw [hzero] at hcharge
-    exact (lt_irrefl 0) hcharge
-  simp [hcond]
 
 open Classical in
 private lemma residualRecursiveBound_pure_col_fst_le (S : AdditiveBSpec) (J cauchy : AdditiveFastIndex S → ℝ)
@@ -1031,12 +998,6 @@ private lemma pow_le_self_of_le_one {e : ℝ} (he0 : 0 ≤ e) (he1 : e ≤ 1)
       calc e ^ k * e ≤ 1 * e := mul_le_mul_of_nonneg_right (hpow k) he0
         _ = e := one_mul e
 
-private lemma additiveFastDegree_eq_parts (S : AdditiveBSpec) (μ : AdditiveFastIndex S) :
-    additiveFastDegree μ = (∑ i, residualLeftPart μ i) + ∑ j, residualRightPart μ j := by
-  dsimp [additiveFastDegree]
-  rw [Fin.sum_univ_add]
-  simp [residualLeftPart, residualRightPart]
-
 open Classical in
 private lemma eval_realFastPolynomial_eq_restricted {n N : ℕ}
     (c : (Fin n → ℕ) → ℝ) (w : Fin n → ℝ) (P : (Fin n → ℕ) → Prop)
@@ -1084,7 +1045,6 @@ private lemma eval_realFastPolynomial_eq_restricted {n N : ℕ}
           rw [Finset.sum_image]
           intro a ha b hb hEq
           exact hdecode_inj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hEq
-
 
 set_option maxHeartbeats 0 in
 /-- For each fixed right index the left sums of the recursive majorant converge on one fast

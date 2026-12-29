@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FarAbsorption
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
-import Hilbert16.Separation.JoinEnvelope
 /-! # Retained scales on all rooms of a controlled family -/
 
 noncomputable section

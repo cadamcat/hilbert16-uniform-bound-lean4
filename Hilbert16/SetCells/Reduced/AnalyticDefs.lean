@@ -14,10 +14,6 @@ open Hilbert16.Preparation Set
 /-- Product neighborhoods as subsets of the evaluation space. -/
 noncomputable def snocBox {N : ℕ} (p : Space N × ℝ) : Space (N + 1) := Fin.snoc p.1 p.2
 
-/-- An interval box: product of strict coordinate intervals. -/
-def iBox {m : ℕ} (l r : Fin m → ℝ) : Set (Space m) :=
-  {x | ∀ i, l i < x i ∧ x i < r i}
-
 /-- Points of the double evaluation space from their three parts. -/
 noncomputable def unsnoc2 {N : ℕ} (x : Space N) (y w : ℝ) : Space (N + 2) :=
   Fin.snoc (Fin.snoc x y) w

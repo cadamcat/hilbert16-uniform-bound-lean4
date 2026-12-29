@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
 import Hilbert16.CleanRoom.Tools.JointLawReplyCommonShift
 /-! # Selected histories on a numerical reply family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -76,7 +69,5 @@ def selectedHistoryFamilyOnReply {plan : ∀ Q, PlannedPacketRequest C Q}
     unfold FreePath.rate
     rw [← (O.same_inputs q).2.1]
     exact rates q j u (starts.trans_lt past)
-
-#print axioms selectedHistoryFamilyOnReply
 
 end Hilbert16.CleanRoom.JointGrowth

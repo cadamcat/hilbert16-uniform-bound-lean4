@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.TerminalModels.BoundedActionInverse
 import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Analytic endpoint-anchored powers in the bounded-action family -/
 
@@ -69,17 +68,5 @@ theorem boundedActionProfileDomain_physical (delta M s : ℝ)
     nlinarith only [mul_nonneg hM hs.1]
   · change (0 : ℝ) < 1 + M
     linarith only [hM]
-
-theorem boundedActionProfiles_zero (delta s r : ℝ) (hd : |delta| < 1 / 4) :
-    boundedActionStartProfile r ((delta, 0), s) = 1 ∧
-      boundedActionEndProfile r ((delta, 0), s) = 1 := by
-  simp [boundedActionStartProfile, boundedActionEndProfile, boundedActionTime_zero delta s hd]
-
-theorem boundedActionForcingCoefficient_zero (delta s : ℝ) :
-    boundedActionForcingCoefficient ((delta, 0), s) = 0 := by
-  simp [boundedActionForcingCoefficient]
-
-#print axioms analyticOnNhd_boundedActionStartProfile
-#print axioms analyticOnNhd_boundedActionEndProfile
 
 end Hilbert16.TerminalModels

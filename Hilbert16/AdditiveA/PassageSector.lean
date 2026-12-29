@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Real.Pi.Bounds
 import Hilbert16.AdditiveA.Pending.LogLinear
 /-!
@@ -26,27 +24,11 @@ namespace Hilbert16.AdditiveA
 determination. -/
 def sideIm (upper : Bool) (z : ℂ) : ℝ := if upper then z.im else -z.im
 
-theorem sideIm_add (upper : Bool) (z w : ℂ) :
-    sideIm upper (z + w) = sideIm upper z + sideIm upper w := by
-  cases upper <;> simp [sideIm] <;> ring
-
 theorem sideIm_sub (upper : Bool) (z w : ℂ) :
     sideIm upper (z - w) = sideIm upper z - sideIm upper w := by
   cases upper <;> simp [sideIm] <;> ring
 
-theorem sideIm_mul (upper : Bool) (z w : ℂ) :
-    sideIm upper (z * w) = z.re * sideIm upper w + sideIm upper z * w.re := by
-  cases upper <;> simp [sideIm, Complex.mul_im] <;> ring
-
-theorem sideIm_conj (upper : Bool) (z : ℂ) :
-    sideIm upper (starRingEnd ℂ z) = -sideIm upper z := by
-  cases upper <;> simp [sideIm]
-
 theorem abs_sideIm (upper : Bool) (z : ℂ) : |sideIm upper z| = |z.im| := by
-  cases upper <;> simp [sideIm]
-
-theorem sideIm_ofReal_mul (upper : Bool) (r : ℝ) (z : ℂ) :
-    sideIm upper ((r : ℂ) * z) = r * sideIm upper z := by
   cases upper <;> simp [sideIm]
 
 end Hilbert16.AdditiveA

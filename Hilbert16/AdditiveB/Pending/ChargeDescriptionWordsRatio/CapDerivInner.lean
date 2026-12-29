@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.Blueprint.Controls
 /-! # The derivative of a capped kernel piece in the inner clock
 
 Cauchy in the inner clock on discs of a fixed radius `δ`: for `‖q‖ > 1` and `|q' - q| < δ`,

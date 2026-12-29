@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.CoverAssembly
 /-! # Restricting finite physical subdivisions to open scalar subregions -/
 
 noncomputable section
@@ -36,8 +32,5 @@ theorem ScalarPieceSubdivision.exists_restrict {P : ScalarIdentityPiece A}
   intro p z hz
   obtain ⟨k, hk⟩ := mem_iUnion.mp (D.dense p (hsub hz))
   exact mem_iUnion.mpr ⟨k, (Q.region_fiber_open p).inter_closure ⟨hz, hk⟩⟩
-
-#print axioms intersectScalarPiece
-#print axioms ScalarPieceSubdivision.exists_restrict
 
 end Hilbert16.ScalarSubdivision

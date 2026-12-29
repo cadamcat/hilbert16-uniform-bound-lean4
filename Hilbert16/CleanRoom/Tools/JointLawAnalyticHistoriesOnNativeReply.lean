@@ -1,47 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnchorsFromReadyReply
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
 import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
-import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawLowerNativeAnchors
 import Hilbert16.CleanRoom.Tools.JointLawNativeLaterDemand
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawProfiledAnchorTaylor
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-! # Linked histories of an actual measured native reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -106,7 +71,5 @@ theorem analyticHistories_onNativeReply
     origin := polynomialStateOnContext_of_heq (nativeRequest i) (nativeTest i) rfl (mark i)
     growth := fun L paid => framePolyLabelGrowth_reindex O.family O.evaluation (fun _ => i) L _ (grows L paid) }
   exact ⟨history, fun _ => rfl, fun _ => rfl⟩
-
-#print axioms analyticHistories_onNativeReply
 
 end Hilbert16.CleanRoom.JointGrowth

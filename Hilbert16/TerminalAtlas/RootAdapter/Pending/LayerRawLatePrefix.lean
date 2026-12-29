@@ -1,30 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixRaw
 import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.LayerPlan
 import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
-import Hilbert16.Retest.FormalArray
 /-! # The raw layer function at an extracted prefix
 
 A nonterminal raw after the leading band is zero at an absent label.
@@ -32,7 +10,6 @@ At a present label it is the differentiated layer prefix value on its
 actual extraction domain.
 Source: `03-separation.tex:62–76`, `07-regular.tex:449–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -68,7 +45,5 @@ theorem layerCore_raw_late_prefix (X : LayerChargeDescription Φ) (fit : B.Compa
   rw [layerCore_raw_eq]
   unfold layerRaw
   rw [ite_eq_right root, dite_eq_right terminal]
-
-#print axioms layerCore_raw_late_prefix
 
 end Hilbert16.OneRateLayers

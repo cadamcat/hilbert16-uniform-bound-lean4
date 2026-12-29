@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledContextSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
 /-! # The common working class and reserve of the selected member plans
 
 The bounds on the preparation concern the working shapes and the
@@ -26,7 +8,6 @@ bound on the numerical source precision of a response.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -108,7 +89,5 @@ theorem selectScheduledPlans (ctx : PacketData C) (classes : ScheduledPlanClasse
   · exact (add_le_add ((reserve Q).trans_eq eqReserve) bound).trans (le_max_left _ _)
   · have eq := exactAngle j held (below.trans (min_le_left _ _))
     exact (angles Q j held (eq.trans_le ((below.trans (min_le_right _ _)).trans_eq (congrFun eqCeiling j).symm))).trans eq
-
-#print axioms selectScheduledPlans
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

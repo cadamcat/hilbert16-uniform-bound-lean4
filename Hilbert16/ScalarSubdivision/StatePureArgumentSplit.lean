@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.PureTimeSplit
 import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Splitting pure-time arguments while retaining the state coordinate -/
@@ -54,9 +52,5 @@ theorem statePureArgumentMap_profiles {a n : ℕ} (b : Fin n → Space a → ℝ
         Fin.append_right, h, ↓reduceIte, Rat.cast_zero, Real.rpow_eq_pow, Real.rpow_zero,
         Real.one_rpow, mul_one]
   · simp only [statePureArgumentMap, stateProfileArguments, Fin.append_right]
-
-#print axioms statePureArgumentMap_analytic
-#print axioms statePureArgumentMap_complexify
-#print axioms statePureArgumentMap_profiles
 
 end Hilbert16.ScalarSubdivision

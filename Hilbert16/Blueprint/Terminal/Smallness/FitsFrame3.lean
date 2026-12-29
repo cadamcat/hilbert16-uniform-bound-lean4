@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 
 /-!
 # `AnnulusForm.FitsFrame`

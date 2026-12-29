@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # Common jets of replies with the same independent inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -32,5 +26,4 @@ theorem LiftedEvaluation.sameSourceJetAt (E : LiftedEvaluation g D input)
     rw [same]
     exact (evaluation_jet_at_representative V hw rep word).symm)
 
-#print axioms LiftedEvaluation.sameSourceJetAt
 end Hilbert16.Blueprint

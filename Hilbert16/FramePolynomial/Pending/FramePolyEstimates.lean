@@ -1,31 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FrameEstimatesTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint
 import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSelectedMembers
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
+import Hilbert16.FramePolynomial.Pending.FrameEstimatesTransport
 import Hilbert16.FramePolynomial.Recipes
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-!
 # Joint estimates of a library extended by a frame polynomial
 
@@ -505,51 +483,5 @@ theorem framePolyEstimates_of_productRule {C : PacketCore Tag F n b} (D : Packet
       have hjNone : j e = none := by simp [j, he']
       exact ctx_keep_cutoff _ _ _ _ _ he' hjNone _ _ _ _ _ _ _ _ _ _
         (hTrHEq e i) (hBkeep e hjNone i) c
-
-
-/-- **Joint estimates with a frame polynomial.** There is a request `Q R` refining the polynomial's source request at
-every `R` such that, at every preparation containing the library's and the library's preparation of `Q`, for every
-recipe of the polynomial core whose sources are its inputs' sources and the context's, the library extended by the
-polynomial has joint
-estimates for every finite tuple of its packets and the context, at a growth constant of the polynomial depending only
-on the request. Source: 03-separation.tex:93–103,149–204; 04-calculus.tex:95–127,245–313,407–429. -/
-theorem framePolyEstimates_exists {C : PacketCore Tag F n b} (D : PacketData C)
-    {β : Type} (Src : β → SeededFrameAtom C)
-    (prepare : PacketRequest m n k b → PacketRequest m n k b)
-    (refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R))
-    {ι : Type} (W : ι → FrameAtom C) (L : FrameLibraryData D Src prepare refines W)
-    (A : PacketTuple C s) (index : Fin s → ι) (hindex : ∀ e, (W (index e)).core = A.core e)
-    (p : PacketPolynomial s) :
-    ∃ Q : PacketRequest m n k b → PacketRequest m n k b,
-      (∀ R, (polyOrdinarySourceRequest A p (polyTransitionClosure A p R)).Refines (Q R)) ∧
-      (∀ R, (Q R).SameJoinControls R) ∧
-      ∀ (prepare' : PacketRequest m n k b → PacketRequest m n k b)
-        (refines' : ∀ R : PacketRequest m n k b, R.Refines (prepare' R))
-        (hprep : ∀ R, (prepare R).Refines (prepare' R))
-        (hQprep : ∀ R, (prepare (Q R)).Refines (prepare' R))
-        (ρ : SeedRecipe Src prepare' refines' (framePolyAtom A p))
-        (σ : Option (Σ e : Fin s, Fin (L.recipe (index e)).sourceCount) ≃ Fin ρ.sourceCount),
-        (∀ e y, ρ.source (σ (some ⟨e, y⟩)) = (L.recipe (index e)).source y) →
-        ρ.source (σ none) = L.contextSource →
-        ∃ g : PacketRequest m n k b → ℝ,
-          (∀ R R' : PacketRequest m n k b, R.SameGrowthShape R' → g R = g R') ∧
-          ∀ (s' : ℕ) (index' : Fin s' → Option (Option ι)),
-          RecipeOverlayFrameEstimates D Src prepare' refines' s'
-            (fun e => Option.elim (index' e) (FrameAtom.context C)
-              (fun o => Option.elim o (framePolyAtom A p) W))
-            (fun e => SeedRecipe.withContext
-              (SeedRecipe.context Src prepare' refines' L.contextSource)
-              (SeedRecipe.withNew ρ (fun i => (L.recipe i).mono hprep)) (index' e))
-            (fun e => Option.elim (index' e) L.contextGrowthBound
-              (fun o => Option.elim o g L.growthBound))
-            (fun e => index' e = none) := by
-  classical
-  obtain ⟨Q, g, hginv, hQ, hQjoin, hJoint⟩ :=
-    framePolyJoint_exists A p (fun e => L.growthBound (index e))
-      (fun e => L.growthBound_sameShape (index e)) L.contextGrowthBound L.contextGrowthBound_sameShape
-  refine ⟨Q, hQ, hQjoin, ?_⟩
-  intro prepare' refines' hprep hQprep ρ σ hσ hctx
-  exact ⟨g, hginv, framePolyEstimates_of_productRule D Src prepare refines W L
-    A index hindex p Q g hQ hJoint prepare' refines' hprep hQprep ρ σ hσ hctx⟩
 
 end Hilbert16.FramePolynomial

@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.ExpressionRename
 /-!
 # Adding unused coordinates to generated systems
@@ -65,6 +64,3 @@ theorem liftGenerated_zeros_iff (more : ℕ) (G : Generated S extra)
     exact hz.2.2 g hg
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.liftGenerated_domain_iff
-#print axioms Hilbert16.ProjectionCount.liftGenerated_zeros_iff

@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalDataIdentity
-import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.PureTimeSplit
 import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalScalarData
+import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
 /-! # Bounded ordinary arguments from bounded prepared coefficient data -/
 
 noncomputable section
@@ -70,40 +61,5 @@ theorem PreparedFamily.bounded_ordinary_data {a N n : ℕ}
     · simpa only [abs_zero] using zero_le_one.trans hL
 
 variable {d a M q : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
-
-theorem preparedRationalOrdinary_bounded {C : Set (Space (a + 1))}
-    (R : RationalScalarData P M q) (Q : PreparedFamily C R.clockPreparationData)
-    {B : ℝ} (hB : 0 ≤ B)
-    (hbound : ∀ v ∈ C, ∀ k, |R.coefficients v k| ≤ B) :
-    ∃ L : ℝ, 1 ≤ L ∧ ∀ p ∈ parameterBase C, ‖preparedRationalOrdinary R Q p‖ ≤ L := by
-  apply PreparedFamily.bounded_ordinary_data Q (fun k : Fin ((M + 1) + (q + 1)) => k.castSucc) hB
-  intro v hv k
-  simpa only [RationalScalarData.clockPreparationData, Fin.snoc_castSucc,
-    RationalScalarData.preparationData] using hbound v hv k
-
-/-- The actual paired ordinary-state image has a compact closure once
-the original coefficient data and physical state are uniformly bounded.
-Source: 09-subdivision.tex:384–401. -/
-theorem preparedRationalOrdinaryState_isCompact {C : Set (Space (a + 1))}
-    (R : RationalScalarData P M q) (Q : PreparedFamily C R.clockPreparationData)
-    {B ρ : ℝ} (hB : 0 ≤ B)
-    (hbound : ∀ v ∈ C, ∀ k, |R.coefficients v k| ≤ B)
-    (hstate : ∀ x ∈ preparedClockRegion P C, |(P.coordinate x).2| ≤ ρ) :
-    IsCompact (closure ((fun x : Space (a + 2) =>
-      (preparedRationalOrdinary R Q (fun j => x (Fin.castAdd 2 j)), (P.coordinate x).2)) ''
-        preparedClockRegion P C)) := by
-  obtain ⟨L, _, hL⟩ := preparedRationalOrdinary_bounded R Q hB hbound
-  apply ((isCompact_closedBall (0 : Space (Q.argumentCount + ((M + 1) + (q + 1)))) L).prod
-    (isCompact_Icc : IsCompact (Icc (-ρ) ρ))).of_isClosed_subset isClosed_closure
-  apply (Metric.isClosed_closedBall.prod isClosed_Icc).closure_subset_iff.mpr
-  rintro _ ⟨x, hx, rfl⟩
-  refine ⟨?_, abs_le.mp (hstate x hx)⟩
-  rw [Metric.mem_closedBall, dist_zero_right]
-  apply hL
-  exact ⟨(P.coordinate x).1, by simpa only [clockBasePoint_eq] using hx.2⟩
-
-#print axioms PreparedFamily.bounded_ordinary_data
-#print axioms preparedRationalOrdinary_bounded
-#print axioms preparedRationalOrdinaryState_isCompact
 
 end Hilbert16.ScalarSubdivision

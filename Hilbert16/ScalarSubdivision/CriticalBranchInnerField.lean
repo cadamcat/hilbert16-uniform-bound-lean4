@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerData
 import Hilbert16.ScalarSubdivision.CriticalBranchRemainders
-import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
 import Hilbert16.ScalarSubdivision.InnerTaylorIdentity
-import Hilbert16.ScalarSubdivision.ScaledTaylorRemainders
 /-! # The full inner field of an actual regular critical branch -/
 
 noncomputable section
@@ -74,9 +67,5 @@ theorem innerLeading_ne_zero (C : RegularCriticalBranch P B n θ)
   mul_ne_zero (mul_ne_zero hh (C.coefficient_leading_ne_zero hq)) (pow_ne_zero _ hs)
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_inner_field_error
-#print axioms RegularCriticalBranch.innerExtension_analytic
-#print axioms RegularCriticalBranch.innerLeading_ne_zero
 
 end Hilbert16.ScalarSubdivision

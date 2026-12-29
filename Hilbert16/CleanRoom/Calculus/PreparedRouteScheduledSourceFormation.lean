@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Root
 /-! # Formation of bounded expressions after evaluation at a prefix -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -74,10 +60,5 @@ theorem bounded_of_tendsto {f : Space (D.n + D.k) → ℝ} {c : ℝ}
     (lim : Tendsto f D.sourceFilter (𝓝 c)) : BoundedNear D.anchors.point D.b f :=
   bounded_of_source (D := D) (show 0 < |c| + 1 by positivity)
     (lim.abs.eventually (ge_mem_nhds (lt_add_one _)))
-
-#print axioms SendsBalls.tendsto_source
-#print axioms source_frozen
-#print axioms bounded_of_source
-#print axioms bounded_of_tendsto
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

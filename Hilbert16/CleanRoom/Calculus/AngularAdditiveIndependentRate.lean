@@ -1,36 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffCostLarge
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.DefectIndependent
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.WeightedDefectLabel
-import Hilbert16.AdditiveA.PrefixBands
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAdditiveLabelRate
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.Retest.PrefixSupport
 /-! # The common prescribed rate of independent additive defects
 
 Choose the formal rates of the finite labels before the family.
@@ -39,7 +7,6 @@ on the selected chart.
 Source: 06-additive.tex:1436–1460,1519–1550; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -305,7 +272,5 @@ theorem additivePrefix_weightedDefect_independent_atRate (hmodel : IsAdditiveMod
         exact mul_le_mul hA_le hexp (Real.exp_pos _).le (le_trans hA hA_le)
     _ ≤ K * Real.exp (Btot * mass) * ∑ r ∈ cutoffNodes F j, Real.exp (-(c₀ * ‖S r‖)) :=
         mul_le_mul_of_nonneg_left hsum (mul_nonneg (le_trans hA hA_le) (Real.exp_pos _).le)
-
-#print axioms additivePrefix_weightedDefect_independent_atRate
 
 end Hilbert16.AdditiveA

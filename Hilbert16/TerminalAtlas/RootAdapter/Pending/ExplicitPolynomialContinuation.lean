@@ -1,92 +1,16 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthTransportShape
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.LaterWordJoinLoose
-import Hilbert16.Blueprint.Pending.OverlayLaterStep
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ExponentialSamples
-import Hilbert16.CleanRoom.FormulaResult
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardAimed
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.ForwardGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Inputs
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapLaw
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.RequestUnion
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolyPlannedEstimates
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolyBounds
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.PacketCalculus.PolyRawInput
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.SourceDemand.CanonicalRequests
-import Hilbert16.PacketCalculus.SourceDemand.CapSensitivity
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsGrowthExtension
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsRefines
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsSelf
-import Hilbert16.PacketCalculus.SourceDemand.Pending.UniformCapsGrowthExtension
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialPlan
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialRequests
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialSeeds
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-! # Polynomial continuation on its specified source datum
 
 All preparation, lifts, and uniform anchors use the same supplied source
 packet data throughout the finite polynomial construction.
 Source: `03-separation.tex:91–112,1211–1218`, `04-calculus.tex:95–109,223–241,245–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial.ExplicitSource
@@ -986,5 +910,4 @@ def RawSampleTransport.ofMap (M : MapSampleTransport (mapping X maps p)) :
 
 end SourceMapLaw
 
-#print axioms continuation
 end Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial.ExplicitSource

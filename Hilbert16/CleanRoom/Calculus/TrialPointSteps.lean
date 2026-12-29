@@ -1,17 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.OldReads
 import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.OldReads
 /-! # The transitions at the marked trial points
 
 A finite family of sheet trials supplies its transition estimates at the
 recorded point of each trial. Source: `04-calculus.tex:95–109,494–537,839–855`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -57,8 +50,5 @@ theorem StepsPaidAt.mono {point : ι → ℂ} {owner : ι → Bool × Fin m} {ma
   obtain ⟨T, small, step⟩ := h i t (sub t ht) own clear high ⟨target.1, target.2.1, weaker i _ target.2.2⟩
   exact ⟨T, small, step.mono le (mul_le_mul_of_nonneg_right hK (Real.exp_pos _).le)⟩
 
-
-#print axioms StepsPaid.at_points
-#print axioms StepsPaidAt.mono
 
 end Hilbert16.CleanRoom.Series

@@ -1,55 +1,7 @@
-import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ChargeSeries
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.PassageExistence
-import Hilbert16.AdditiveA.PassageRoom
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.GraphAnchorWide
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrCongr
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrPath
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerAnchorLateral
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerPointMem
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrCongr
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrPath
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.PrincipalArgs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Split
-import Hilbert16.AdditiveA.Pending.NeighborBox
-import Hilbert16.AdditiveA.Pending.ParametersBox
-import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.AdditiveA.Pending.ProfilesAgree
-import Hilbert16.AdditiveA.Pending.SlopeLipschitz
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALinearSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.LateralFormalArguments
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The slow increment at the inner point and the actual increment -/
 
 noncomputable section
@@ -408,32 +360,6 @@ private lemma incrLink_last_profile {S : AdditiveASpec} (G : AdditiveLateralGeom
   rw [incrLink_weight_last, if_neg hneg, hδ, hexp]
   ring
 
-private theorem incrLink_slowPart_hasDerivAt {S : AdditiveASpec} {L : AdditiveALateralLinearization S}
-    (upper : Bool) {q₀ R₀ : ℝ} (hq₀ : L.geometry.threshold < q₀) (hR₀ : 4 * q₀ < R₀) (δ q' ζ : ℂ)
-    (a : ComplexSpace (S.slow.count + 1 + S.ordinaryDimension))
-    (hδ : a (Fin.castAdd S.ordinaryDimension (Fin.last S.slow.count)) = δ)
-    (hζ : (q', ζ, a) ∈ lateralPolygonDomain L upper q₀ R₀) (hre : 0 < ζ.re) :
-    HasDerivAt (fun ζ' => slowPrimitivePart S (canonicalPrimitive L upper q₀ R₀) δ q' (q', ζ', a))
-      (L.entry .slope upper q₀ R₀ (q', ζ, a) / ζ) ζ := by
-  have hd1 : HasDerivAt (fun w' : ℂ => canonicalPrimitive L upper q₀ R₀ (q', w', a))
-      (additiveALinearSlope L.geometry S upper q₀ R₀ (q', ζ, a) (L.graph upper q₀ R₀ (q', ζ, a))) ζ :=
-    (canonicalPrimitive_spec L upper hq₀ hR₀).2 _ hζ
-  have hslit : ζ ∈ Complex.slitPlane := Complex.mem_slitPlane_iff.mpr (Or.inl hre)
-  have hlog : HasDerivAt Complex.log ζ⁻¹ ζ := Complex.hasDerivAt_log hslit
-  have hlin : HasDerivAt (fun w' : ℂ => w' + δ * q' * Complex.log w') (1 + δ * q' * ζ⁻¹) ζ :=
-    (hasDerivAt_id ζ).add (hlog.const_mul (δ * q'))
-  have hfull := hd1.sub (hlin.const_mul (S.sign : ℂ))
-  have hexq : Complex.exp (L.geometry.logarithm upper q₀ R₀ q') = q' :=
-    L.geometry.exponential upper q₀ R₀ q' hq₀ hR₀ (Or.inl (Or.inl hζ.1.1))
-  have hexz : Complex.exp (L.geometry.logarithm upper q₀ R₀ ζ) = ζ :=
-    L.geometry.exponential upper q₀ R₀ ζ hq₀ hR₀ (Or.inl (Or.inl hζ.2.1))
-  have hlast := incrLink_last_profile L.geometry upper q₀ R₀ q' ζ δ a hδ hexq hexz
-  refine hfull.congr_deriv ?_
-  unfold additiveALinearSlope
-  rw [hlast]
-  simp only [AdditiveALateralLinearization.entry]
-  ring
-
 private lemma incrLink_mid_admissible {S : AdditiveASpec} (L : AdditiveALateralLinearization S) {q : ℂ}
     {Rb : ℝ} (h1 : L.geometry.threshold < ‖q‖) (h2 : 0 < ‖q‖) (h3 : 4 * L.geometry.threshold < Rb)
     (h4 : ‖q‖ < Rb) :
@@ -579,19 +505,6 @@ private lemma incrLink_one_le_norm_exp_log_two {e : ℚ} (he : e < 0) :
     simp [Complex.log_re]
   rw [hre]
   exact mul_nonneg (by linarith) (Real.log_nonneg (by norm_num))
-
-private lemma incrLink_amp_eq {S : AdditiveASpec} {q Q z : ℂ} {d : ℕ} (hd : (d : ℂ) ≠ 0) (hq : q ≠ 0)
-    (hQ : Q ≠ 0) (hz : z = chargeArguments d q Q 0) (y : AdditiveABoundedPoint S) (j : Fin S.slow.count)
-    (he : 0 ≤ S.slow.exponent j)
-    (hcast : ((innerPositivePower S j : ℕ) : ℂ) = (S.slow.exponent j : ℂ) * (d : ℂ)) :
-    (passagePoint S (q, Q, y) q).2.2 (Fin.castAdd S.ordinaryDimension (Fin.castSucc j)) =
-      (innerPoint S q z y).2.2 (Fin.castAdd S.ordinaryDimension (Fin.castSucc j)) := by
-  subst hz
-  show passageParameters S Q y.1 y.2.1 y.2.2.2 (Fin.castAdd S.ordinaryDimension (Fin.castSucc j)) =
-    innerAmplitudes S q (chargeArguments d q Q 0) y (Fin.castAdd S.ordinaryDimension (Fin.castSucc j))
-  rw [incrLink_pp_castSucc, incrLink_ia_castSucc, if_neg (not_lt.mpr he),
-    if_neg (not_lt.mpr he)]
-  rw [← incrLink_amp hd hq hQ (S.slow.exponent j) (innerPositivePower S j) hcast]
 
 private lemma incrLink_box_of_dominated (T : SlowProfileList) {p : ℕ} (η : ComplexSpace p)
     (pr parR R : ℝ) (f g : ComplexSpace (T.count + 1 + p))
@@ -984,14 +897,6 @@ private lemma incrLink_segment2b {S : AdditiveASpec} (L : AdditiveALateralLinear
       _ = 2 * K * (1 / 2) ^ J := by ring
   have hC0 : 0 ≤ 2 * K * (1 / 2) ^ J := by positivity
   exact incrLink_segment_real L upper hq₀ hA hB δ q a hδ hR₁R h1 hpath _ hC0 hbd
-
-private lemma incrLink_polygon_mono_inner (G : AdditiveLateralGeometry) (upper : Bool) {q₁ q₂ R : ℝ}
-    (hq : q₁ ≤ q₂) {w : ℂ} (hw : w ∈ additivePolygon G.factor G.slope G.obstacle G.tilt q₂ R upper) :
-    w ∈ additivePolygon G.factor G.slope G.obstacle G.tilt q₁ R upper := by
-  obtain ⟨h1, h2, h3, h4⟩ := hw
-  have hobs : G.obstacle * q₁ ≤ G.obstacle * q₂ :=
-    mul_le_mul_of_nonneg_left hq G.obstacle_positive.le
-  exact ⟨h1, h2, h3, lt_of_le_of_lt (by linarith) h4⟩
 
 private lemma incrLink_a1_box {S : AdditiveASpec} {L : AdditiveALateralLinearization S}
     {q Q : ℂ} (hq0 : q ≠ 0) (hQ0 : Q ≠ 0) (y : AdditiveABoundedPoint S)

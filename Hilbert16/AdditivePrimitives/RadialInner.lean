@@ -1,21 +1,4 @@
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.RadialBounds
 import Hilbert16.AdditivePrimitives.RadialComparison
-import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialWordPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Inner estimates of the outer-normalized radial primitives
 

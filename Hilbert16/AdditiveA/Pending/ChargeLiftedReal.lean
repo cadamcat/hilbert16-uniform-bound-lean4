@@ -1,6 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.ChargeLifted
-import Hilbert16.Blueprint.Controls
 /-! # The lifted charge terms at a real logarithm -/
 
 noncomputable section

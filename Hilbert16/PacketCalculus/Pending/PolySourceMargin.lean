@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.SourceMargins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.SourceGapMargin
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.ArithmeticCore
 import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.Blueprint.Pending.SourceGapMargin
 /-! # Positive margins at all recursive polynomial source budgets -/
 
 noncomputable section

@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.TagValue
 /-! # The value at one tag of a function pulled back along a lifted graph
 
@@ -10,7 +8,6 @@ contains the graph input, give a point of the pulled back function at that tag; 
 the original representative along the graph input.
 Source: `04-calculus.tex:998–1004,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

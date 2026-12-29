@@ -1,28 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BelowSideScale
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.PolyBounds
-import Hilbert16.PacketCalculus.PolyOccurrenceCoverage
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Growth of polynomial raws from the growth of the input raws
 
@@ -229,8 +207,5 @@ theorem polyOutputLogOfInput (A : PacketTuple C s)
     Y Nf K hY hNf0 z hz_poly word p hBin α hα hNf word (List.Sublist.refl word) hwK
   have haff := polyRawLogBound_affine Y 1 0 Nf Ns Y hNf0 hNs0 (by linarith) p
   exact hlogLe.trans haff
-
-#print axioms polyOutputLogOfInput
-#print axioms polyOutputGrowthOfInput
 
 end Hilbert16.PacketCalculus

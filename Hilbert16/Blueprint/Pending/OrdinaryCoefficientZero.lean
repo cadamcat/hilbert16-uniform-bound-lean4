@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 namespace Hilbert16.Blueprint
 
 open Set Filter
@@ -210,7 +207,5 @@ theorem OrdinaryCoefficient.eventually_zero_nhds {n : ℕ} {b : Space n}
   have h_ball : ∀ z ∈ Metric.ball (fun j => (b j : ℂ)) δ, K.value z = 0 :=
     vanishes_ball_of_vanishesUpTo_n hδ h_up_to
   exact Metric.eventually_nhds_iff.mpr ⟨δ, hδ, h_ball⟩
-
-#print axioms OrdinaryCoefficient.eventually_zero_nhds
 
 end Hilbert16.Blueprint

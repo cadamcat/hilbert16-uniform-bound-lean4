@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
 import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # Strong units retaining the quotient of scale and old clock -/
 
@@ -72,22 +69,5 @@ def RealComplexStrongUnits.scaleClockQuotient {s N : ℕ}
     refine Fin.lastCases ?_ (fun k => ?_) k
     · simp only [V, scaleClockUnitFamily, Fin.snoc_last, E.all_real_eq _ x hx, Complex.ofReal_div]
     · simpa only [V, scaleClockUnitFamily, Fin.snoc_castSucc] using E.all_real_eq k.castSucc.castSucc x hx
-
-theorem scaleClockQuotient_value_coefficient {s N : ℕ}
-    {U : Fin ((N + 1) + 1) → Space s → ℝ} (E : RealComplexStrongUnits U)
-    (k : Fin N) (z : ComplexSpace s) :
-    E.scaleClockQuotient.value k.castSucc z = E.value k.castSucc.castSucc z := by
-  simp only [RealComplexStrongUnits.scaleClockQuotient, Fin.snoc_castSucc]
-
-theorem scaleClockQuotient_value_clock {s N : ℕ}
-    {U : Fin ((N + 1) + 1) → Space s → ℝ} (E : RealComplexStrongUnits U)
-    (z : ComplexSpace s) :
-    E.scaleClockQuotient.value (Fin.last N) z =
-      E.value (Fin.last (N + 1)) z / E.value (Fin.last N).castSucc z := by
-  simp only [RealComplexStrongUnits.scaleClockQuotient, Fin.snoc_last]
-
-#print axioms RealComplexStrongUnits.scaleClockQuotient
-#print axioms scaleClockQuotient_value_coefficient
-#print axioms scaleClockQuotient_value_clock
 
 end Hilbert16.ScalarSubdivision

@@ -1,16 +1,11 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.AtomicRawCompilation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
 /-! # Literal residual construction with the local map transport -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalModels.TerminalRecipe
@@ -31,7 +26,5 @@ def constructAtomicRawCompilationWithSamples {a n m extra : ℕ} {S : OpenSystem
   let X := literalPacketTuple (atomicLeaf D)
   exact ⟨polynomialMapSamples X (fun i => (D.atomic_eval i).toLoose)
     (P.polynomial j).complex samples⟩
-
-#print axioms constructAtomicRawCompilationWithSamples
 
 end Hilbert16.TerminalModels.TerminalRecipe

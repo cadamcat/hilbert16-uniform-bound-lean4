@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
 import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledBandControl
-import Hilbert16.CleanRoom.Calculus.ScheduledBandGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledBandRegion
-import Hilbert16.CleanRoom.Calculus.ScheduledLogDefect
-import Hilbert16.CleanRoom.Calculus.ScheduledSlabEstimate
 import Hilbert16.CleanRoom.Calculus.ScheduledSlabInput
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.RateDefects
 /-! # Propagation from both edges through the interior of a band
 
 The cleaned gaps are used a fixed distance before the column of
@@ -28,7 +12,6 @@ because only one finite subdomain is needed at each target.
 Source: `03-separation.tex:149–172,435–499,1199–1209,1335–1374`,
 `04-calculus.tex:46–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -131,8 +114,5 @@ theorem BandEstimates.inside (est : BandEstimates O s j f H price K)
   exact maximum controls est.pos (nonneg a started) (nonneg b last) bottom top ends z
     (bandSlab_contains U.geometry s j ⟨before.le, beyond.le⟩ below inside) ⟨before, beyond⟩
     (small j) high later
-
-#print axioms verticalRightEnd
-#print axioms BandEstimates.inside
 
 end Hilbert16.CleanRoom.Route

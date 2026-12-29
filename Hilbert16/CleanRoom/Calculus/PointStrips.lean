@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.InterpolantSlowWith
-import Hilbert16.CleanRoom.Calculus.InterpolantStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.ImplicitRoots.InterpolationScheme
 /-! # Strip tests through given real points
 
@@ -21,7 +10,6 @@ The tests start a fixed step before their times, stay in one compact box, and th
 small everywhere, uniformly in the member, for the bumps are broad at late times.
 Source: `04-calculus.tex:46–57,695–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -188,33 +176,5 @@ theorem exists_pointStrips_slow (c : Space r) {near : Set (ComplexSpace r)} (ope
   funext j
   have value := interpolantStrips_jets D a 0 (Nat.zero_le _) j
   exact Complex.ofReal_injective value
-
-/-- Real values near the ordinary point are attained by strip tests at given times, in one box and one neighbourhood
-for every backstep. Source: `04-calculus.tex:46–57,695–786`. -/
-theorem exists_pointStrips_uniform (c : Space r) {near : Set (ComplexSpace r)} (opened : IsOpen near)
-    (inside : Blueprint.complexify c ∈ near) :
-    ∃ (box : Set (ComplexSpace r)) (N : Set (Space r)), IsCompact box ∧ box ⊆ near ∧ IsOpen N ∧ c ∈ N ∧
-      ∀ (back : ℝ), 0 < back → ∀ (κ : Type) (time : κ → ℝ) (v : κ → Space r), (∀ a, v a ∈ N) → ∃ O : StripTests r c κ,
-        (∀ a, MapsTo (O.value a) (interpolationStrip O.width) box) ∧ (∀ a, O.reference a (time a) = v a) ∧
-        (∀ a, O.start a = time a - back) ∧ ∀ centre : κ → ℝ, O.SlowAbout centre O.start := by
-  obtain ⟨box, N, compact, fit, open', inside', strips⟩ := exists_pointStrips_slow c opened inside
-  refine ⟨box, N, compact, fit, open', inside', fun back positive κ time v near => ?_⟩
-  obtain ⟨O, range, value, start, slow⟩ := strips back positive κ time v near
-  exact ⟨O, range, value, start, fun centre => (slow O.start).slowAbout centre⟩
-
-/-- Real values near the ordinary point are attained by strip tests at given times.
-Source: `04-calculus.tex:46–57,695–786`. -/
-theorem exists_pointStrips (c : Space r) {near : Set (ComplexSpace r)} (opened : IsOpen near)
-    (inside : Blueprint.complexify c ∈ near) {back : ℝ} (positive : 0 < back) :
-    ∃ (box : Set (ComplexSpace r)) (N : Set (Space r)), IsCompact box ∧ box ⊆ near ∧ IsOpen N ∧ c ∈ N ∧
-      ∀ (κ : Type) (time : κ → ℝ) (v : κ → Space r), (∀ a, v a ∈ N) → ∃ O : StripTests r c κ,
-        (∀ a, MapsTo (O.value a) (interpolationStrip O.width) box) ∧ (∀ a, O.reference a (time a) = v a) ∧
-        (∀ a, O.start a = time a - back) ∧ ∀ centre : κ → ℝ, O.SlowAbout centre O.start := by
-  obtain ⟨box, N, compact, fit, open', inside', strips⟩ := exists_pointStrips_uniform c opened inside
-  exact ⟨box, N, compact, fit, open', inside', strips back positive⟩
-
-#print axioms exists_pointStrips_slow
-#print axioms exists_pointStrips_uniform
-#print axioms exists_pointStrips
 
 end Hilbert16.CleanRoom

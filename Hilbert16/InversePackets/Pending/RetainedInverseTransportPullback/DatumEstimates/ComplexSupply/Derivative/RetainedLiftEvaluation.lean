@@ -1,40 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.Pending.DerivEvaluate
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffAdmission
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ExtendedEvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ForwardResponse
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.LiftSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RawSaturation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RootSources
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceIntersection
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceResponseBounds
-import Hilbert16.PacketCalculus.LiftedDerivatives
 /-! # Root and background samples on derivative interpolants
 
 Source: 04-calculus.tex:95–109,223–241,356–402,494–500.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -150,45 +124,6 @@ theorem derivativeRetainedLiftEvaluation_atom_lift (K : DerivativeConstruction C
   | logarithm sign j l => exact derivativeLiftEvaluation_atom_lift K hcut h source (.logarithm sign j l)
   | cutoff c => exact derivativeLiftEvaluation_atom_lift K hcut h source (.cutoff c)
 
-/-- Only a main raw away from the root needs the returned test's base
-domain. The differentiated root, every background raw and all angular and
-cutoff atoms are covered directly by their actual source evaluations. -/
-theorem derivativeRetainedLiftEvaluation_atom_sample (K : DerivativeConstruction C S slot)
-    (hroot : DerivativeRootSources K) (hbg : DerivativeBackgroundDomains K)
-    (hcut : DerivativeCutoffSources K)
-    {R O : PacketRequest m n k b} (h : (K.evaluationMap.prepare R).Refines O)
-    {T : PacketTest F n b O} (source : PacketEvaluation C T)
-    {R₀ : PacketRequest m n k b} {T₀ : PacketTest F n b R₀}
-    (old : PacketEvaluation K.core T₀) (a : PacketAtom K.core) {z : ℂ}
-    (hz : z ∈ a.domain old)
-    (htag : (a.evaluation old).lift = ((derivativeSourceAtom K a).evaluation source).lift)
-    (hinput : T.input z = T₀.input z)
-    (hbase : ∀ sign α, a = .raw sign α → α ≠ PacketLabel.root m →
-      z ∈ T.ordinary.domain ∩ T.path.domain)
-    (hsource : z ∈ (derivativeSourceAtom K a).domain source) :
-    z ∈ a.domain (derivativeRetainedLiftEvaluation K hroot hcut h source) := by
-  classical
-  cases a with
-  | raw sign α =>
-    by_cases ha : α = PacketLabel.root m
-    · simpa only [PacketAtom.domain, derivativeSourceAtom, derivativeRetainedLiftEvaluation, if_pos ha] using hsource
-    · have hb := derivativeLiftEvaluation_atom_sample K hcut h source old (.raw sign α)
-        hz htag hinput (hbase sign α rfl ha) hsource
-      simpa only [PacketAtom.domain, derivativeSourceAtom, derivativeRetainedLiftEvaluation, if_neg ha] using hb
-  | backgroundRaw l sign α =>
-    change z ∈ (K.evaluationMap.evaluateOverlay h source).backgroundRawDomain l sign α
-    have hd : (K.evaluationMap.evaluateOverlay h source).backgroundRawDomain l sign α =
-        source.backgroundRawDomain l sign α := hbg R _ h T source l sign α
-    exact hd.symm ▸ hsource
-  | background sign j _ | logarithm sign j _ =>
-    exact T.mem_weaken_domain_of_backstep
-      (PacketRequest.overlay_refines_right ((K.evaluationMap.refines R).trans h))
-      rfl (sign := sign) (j := j) hsource
-  | cutoff c =>
-    change z ∈ (K.evaluationMap.evaluateOverlay h source).cutoffDomain c
-    rw [(derivativeForward_cutoff_source K hcut h source c).1]
-    exact hsource
-
 /-- Coverage and germ agreement for an actual non-root derivative raw on the
 returned source. Source: 04-calculus.tex:128–138,223–235,356–402. -/
 def DerivativeRawSampleAgreement (K : DerivativeConstruction C S slot)
@@ -218,49 +153,6 @@ def DerivativeSelectedRawCoverage (D : PacketData C) (K : DerivativeConstruction
     z ∈ old.domain sign α → T.input z = U₀.input z →
     TestsJetEquivalent D.coherenceOrder U T z →
     (old.raw sign α).lift = (original.raw sign α).lift →
-    DerivativeRawSampleAgreement K h source old sign α z
-
-/-- For a chart construction that calculates identical determinations for
-its selected source evaluations, the original derivative representative
-already belongs to the returned raw. -/
-theorem derivativeSelectedRawCoverage_of_exact_source (D : PacketData C)
-    (K : DerivativeConstruction C S slot) {O W : PacketRequest m n k b}
-    {T : PacketTest F n b O} {U : PacketTest F n b W}
-    (original : PacketEvaluation C U) (source : PacketEvaluation C T)
-    (sign : Bool) (α : PacketLabel m) (z : ℂ)
-    (exactTag : (source.raw sign α).lift = (original.raw sign α).lift) :
-    DerivativeSelectedRawCoverage D K original source sign α z := by
-  intro R W₀ h U₀ old hcut sample input _ oldTag
-  have sameTag : ((derivativeLiftEvaluation K h source).raw sign α).lift =
-      (old.raw sign α).lift := by
-    exact (derivativeLiftEvaluation_atom_lift K hcut h source (.raw sign α)).trans
-      (exactTag.trans oldTag.symm)
-  obtain ⟨r, _⟩ := (old.raw sign α).sample_representative sample
-  exact ⟨fun _ => ⟨⟨r.representative, input.symm ▸ r.contains, r.same_lift.trans sameTag.symm⟩⟩,
-    fun r₀ r' => r₀.same_germ ⟨r'.representative, input ▸ r'.contains, r'.same_lift.trans sameTag⟩⟩
-
-/-- The non-root derivative raw on a matched continuation has an actual
-representative of the original derivative germ at its selected determination.
-The source evaluations compare their local germs at the identifying jets.
-Source: 04-calculus.tex:95–109,128–138,223–235,239–241. -/
-def DerivativeMatchedRawCoverage (D : PacketData C) (K : DerivativeConstruction C S slot) : Prop :=
-  ∀ {R O W W₀ : PacketRequest m n k b}
-    (h : (K.evaluationMap.prepare R).Refines O)
-    {T : PacketTest F n b O} {U : PacketTest F n b W} {U₀ : PacketTest F n b W₀}
-    (source : PacketEvaluation C T) (original : PacketEvaluation C U)
-    (old : PacketEvaluation K.core U₀)
-    (sign : Bool) (α : PacketLabel m) (z : ℂ),
-    α ≠ PacketLabel.root m →
-    z ∈ old.domain sign α →
-    z ∈ original.domain sign α →
-    z ∈ source.domain sign α →
-    T.input z = U₀.input z →
-    TestsJetEquivalent D.coherenceOrder U T z →
-    (old.raw sign α).lift = (original.raw sign α).lift →
-    (∀ (r : RepresentativeAt (C.raw sign α) (original.raw sign α).lift (U.input z))
-       (r' : RepresentativeAt (C.raw sign α) (source.raw sign α).lift (T.input z)),
-      (C.raw sign α).value r.representative =ᶠ[𝓝 (U.input z)]
-        (C.raw sign α).value r'.representative) →
     DerivativeRawSampleAgreement K h source old sign α z
 
 /-- Two differently tagged representatives of the same original lifted
@@ -325,7 +217,6 @@ theorem derivativeRawSample_of_representative
     ((derivativeLiftEvaluation K h E).raw sign α).lift T ∩ E.domain sign α
   exact ⟨Set.mem_iUnion.mpr ⟨⟨rep.representative, rep.same_lift⟩, base, rep.contains⟩,
     source⟩
-
 
 /-- The selected derivative evaluation inherits the source germs of copied atoms
 and the differentiated root. The non-root raw uses matched coverage on its own
@@ -412,39 +303,5 @@ theorem derivativeRetainedLiftEvaluation_of_coverage (D : PacketData C)
     change z ∈ (K.evaluationMap.evaluateOverlay h source).cutoffDomain c
     rw [(derivativeForward_cutoff_source K hcut h source c).1]
     exact sourceDomain
-
-/-- Matched derivative coverage supplies the required non-root sample. -/
-theorem derivativeRetainedLiftEvaluation_matched (D : PacketData C)
-    (K : DerivativeConstruction C S slot) (hcut : DerivativeCutoffSources K)
-    (hbg : DerivativeBackgroundDomains K) (hroot : DerivativeRootSources K)
-    (coverage : DerivativeMatchedRawCoverage D K)
-    {R O W W₀ : PacketRequest m n k b}
-    (h : (K.evaluationMap.prepare R).Refines O)
-    {T : PacketTest F n b O} {U : PacketTest F n b W} {U₀ : PacketTest F n b W₀}
-    (source : PacketEvaluation C T) (original : PacketEvaluation C U)
-    (old : PacketEvaluation K.core U₀) (a : PacketAtom K.core) {z : ℂ}
-    (sample : z ∈ a.domain old)
-    (originalDomain : z ∈ (derivativeSourceAtom K a).domain original)
-    (sourceDomain : z ∈ (derivativeSourceAtom K a).domain source)
-    (input : T.input z = U₀.input z)
-    (jets : TestsJetEquivalent D.coherenceOrder U T z)
-    (originalTag : (a.evaluation old).lift = ((derivativeSourceAtom K a).evaluation original).lift)
-    (sourceGerms :
-      let u := derivativeSourceAtom K a
-      ∀ (r : RepresentativeAt u.function (u.evaluation original).lift (U.input z))
-        (r' : RepresentativeAt u.function (u.evaluation source).lift (T.input z)),
-        u.function.value r.representative =ᶠ[𝓝 (U.input z)] u.function.value r'.representative) :
-    let out := derivativeRetainedLiftEvaluation K hroot hcut h source
-    ((∀ sign α, a = .raw sign α → α ≠ PacketLabel.root m →
-        z ∈ T.ordinary.domain ∩ T.path.domain) → z ∈ a.domain out) ∧
-    ∀ (r : RepresentativeAt a.function (a.evaluation old).lift (U₀.input z))
-      (r' : RepresentativeAt a.function (a.evaluation out).lift (T.input z)),
-      a.function.value r.representative =ᶠ[𝓝 (U₀.input z)] a.function.value r'.representative := by
-  apply derivativeRetainedLiftEvaluation_of_coverage D K hcut hbg hroot h
-    source original old a ?_ sourceDomain input jets originalTag sourceGerms
-  intro sign α heq root
-  subst a
-  exact coverage h source original old sign α z root sample originalDomain sourceDomain
-    input jets originalTag sourceGerms
 
 end Hilbert16.InversePackets.DatumEstimates

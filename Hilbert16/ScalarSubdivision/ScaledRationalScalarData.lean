@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.NormalizedRationalCoefficientImages
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
 import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Positive-scale rational data retained by physical scalar charts -/
 
 noncomputable section
@@ -98,9 +85,5 @@ theorem RationalDiskData.normalizedData_definable {R : RationalScalarData P M q}
   ⟨normalizedRationalNumerator_definable hB hR.1 hR.2 M,
     centerNormalizedPolynomial_definable hB hR.2 hR.2,
     rationalCoefficientScale_definable hB hR.1 hR.2 M⟩
-
-#print axioms RationalDiskData.normalizedData
-#print axioms RationalDiskData.normalizedData_definable
-#print axioms ScaledRationalScalarData.restrict
 
 end Hilbert16.ScalarSubdivision

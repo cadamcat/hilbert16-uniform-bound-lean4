@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularFiniteContourSchedule
 import Hilbert16.CleanRoom.Calculus.AngularPreparedFullSeam
-import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
 import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordValues
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedAdvance
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.ZeroLeafChildNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingEarlierNumbers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
 /-! # Selecting the next contour of the finite separation calculation
 
 The earlier sibling numbers determine the required smallness. The
@@ -32,7 +11,6 @@ truncation with the same held joins. Source: 03-separation.tex:91–112,
 142–147,1053–1115; 04-calculus.tex:504–534.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -73,12 +51,6 @@ structure PreparedChildContourOn (V : ServedChart C) (near : Set (ComplexSpace n
     R (childRequestAt C R p ell a 1 one_pos) p ell a hp epsilon gap precision lead lead
     (SelectedEarlierReady (earlierChildSet_finite C p ell a).toFinset numbers : TerminalWorkingPrefix D p ell → Prop)
 
-/-- A contour on the fixed window service. -/
-abbrev PreparedChildContour (P : PreparedWindowWordFrame C growth)
-    (R : PacketRequest m n k b) (p : Fin m) (ell : Space m) (a : ℝ) (hp : p.val + 1 < m)
-    (oldAngles : Fin m → ℝ) (numbers : ℝ → EarlierUpgradeNumbers) :=
-  PreparedChildContourOn P.chart P.near P.datum P.answers R p ell a hp oldAngles numbers
-
 /-- The selected answer fixes the finite phase request. The earlier
 sibling estimates then choose angles within its numeric window. -/
 theorem PreparedPhaseSelection.exists_childContourOn
@@ -109,54 +81,5 @@ theorem PreparedPhaseSelection.exists_childContourOn
       (le_max_left R.collarWindowConstant (2 : ℝ)).trans chosen.paid.collar,
       chosen.joins, cutoffs angle, fresh⟩
   exact ⟨B, rfl, fun j hj => ((narrowed j hj).2).trans (min_le_left _ _)⟩
-
-/-- The selected answer fixes the finite phase request. The earlier
-sibling estimates then choose angles within its numeric window. -/
-theorem PreparedPhaseSelection.exists_childContour
-    (P : PreparedWindowWordFrame C growth) (parent : P.answers.Answer)
-    (p : Fin m) (ell : Space m) (a : ℝ) (hp : p.val + 1 < m)
-    (chosen : PreparedPhaseSelection P.answers parent (childRequestAt C (P.answers.working parent) p ell a 1 one_pos))
-    (cutoffs : ∀ angles, P.answers.PreciseAtWithCutoffs chosen.answer angles 0 0)
-    (oldAngles extra : Fin m → ℝ) (old0 : ∀ j, 0 < oldAngles j) (extra0 : ∀ j, 0 < extra j)
-    (oldCap : ∀ j ∈ (P.answers.working parent).retainedJoins, oldAngles j ≤ (P.answers.working parent).maximumJoinEpsilon j)
-    (freshBand : p ∉ (P.answers.working parent).retainedJoins)
-    (numbers : ℝ → EarlierUpgradeNumbers) :
-    ∃ B : PreparedChildContour P (P.answers.working parent) p ell a hp oldAngles numbers,
-      B.answer = chosen.answer ∧ ∀ j ∉ (P.answers.working parent).retainedJoins, B.angle j ≤ extra j := by
-  exact PreparedPhaseSelection.exists_childContourOn P.chart P.near P.datum P.answers parent p ell a hp
-    chosen cutoffs oldAngles extra old0 extra0 oldCap freshBand numbers
-
-/-- Build the contour from the numerical earlier upgrades, before the
-continued families which will realize them. -/
-theorem PreparedWindowWordFrame.exists_childContour
-    (P : PreparedWindowWordFrame C growth)
-    (cutoffs : ∀ a angles, P.answers.PreciseAtWithCutoffs a angles 0 0)
-    (parent : P.answers.Answer) (p : Fin m) (ell : Space m) (a : ℝ) (hp : p.val + 1 < m)
-    (oldAngles extra : Fin m → ℝ) (old0 : ∀ j, 0 < oldAngles j) (extra0 : ∀ j, 0 < extra j)
-    (oldCap : ∀ j ∈ (P.answers.working parent).retainedJoins, oldAngles j ≤ (P.answers.working parent).maximumJoinEpsilon j)
-    (earlierJoins : ∀ j ∈ (P.answers.working parent).retainedJoins, j < p)
-    (fits : OrdinaryRoomFits C (P.answers.working parent)
-      (childRequestAt C (P.answers.working parent) p ell a 1 one_pos))
-    (numbers : ℝ → EarlierUpgradeNumbers) :
-    Nonempty (PreparedChildContour P (P.answers.working parent) p ell a hp oldAngles numbers) := by
-  let R := P.answers.working parent
-  let ask := childRequestAt C R p ell a 1 one_pos
-  have fit : OrdinaryRoomFits C (R.withRoom ask.ordinary) ask := by
-    have room : R.withRoom ask.ordinary = R := by
-      change R.withRoom R.ordinary = R
-      cases R
-      rfl
-    rw [room]
-    exact fits
-  obtain ⟨chosen⟩ := P.answers.exists_phaseSelection parent ask
-    (childRequestAt_extension R p ell earlierJoins a 1 one_pos) fit
-  have free : p ∉ R.retainedJoins := fun h => (lt_irrefl p) (earlierJoins p h)
-  obtain ⟨B, _, _⟩ := PreparedPhaseSelection.exists_childContour P parent p ell a hp chosen (cutoffs chosen.answer)
-    oldAngles extra old0 extra0 oldCap free numbers
-  exact ⟨B⟩
-
-#print axioms PreparedPhaseSelection.exists_childContourOn
-#print axioms PreparedPhaseSelection.exists_childContour
-#print axioms PreparedWindowWordFrame.exists_childContour
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

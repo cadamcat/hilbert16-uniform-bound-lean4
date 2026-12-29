@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.DefinableBoxScales
 import Hilbert16.ScalarSubdivision.FullMarginCriticalBranches
-import Hilbert16.ScalarSubdivision.MarginCriticalRootGraphs
-import Hilbert16.ScalarSubdivision.NormalizedCriticalCandidates
-import Hilbert16.ScalarSubdivision.RationalBoxRealRoom
-import Hilbert16.ScalarSubdivision.RationalCriticalRootGraphs
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 import Hilbert16.ScalarSubdivision.UniformCriticalRoots
 /-! # Nearby roots on the full family with actual box margins -/
 
@@ -104,8 +90,5 @@ theorem RationalDiskData.full_candidates_root_thresholds (D : RationalDiskData R
   refine ⟨j, hj, ?_⟩
   rw [← hgraph]
   exact ⟨hc, hzero, hmargin, hclose.trans_le (min_le_left _ _), hcroom, hunique⟩
-
-#print axioms RationalDiskData.full_candidate_of_box_root
-#print axioms RationalDiskData.full_candidates_root_thresholds
 
 end Hilbert16.ScalarSubdivision

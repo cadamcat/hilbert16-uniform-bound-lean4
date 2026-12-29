@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAArguments
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 open Filter Finset
 open scoped Topology
 
@@ -84,9 +69,6 @@ private theorem analyticAt_cexp (z : ℂ) : AnalyticAt ℂ Complex.exp z := by
     filter_upwards with w
     rw [← Complex.exp_add, add_sub_cancel]
   exact hmul.congr heq
-
-private theorem analyticOnNhd_cexp (s : Set ℂ) : AnalyticOnNhd ℂ Complex.exp s :=
-  fun z _ => analyticAt_cexp z
 
 /-! # The lateral entries are analytic on the lateral parameter domain -/
 
@@ -271,4 +253,3 @@ theorem entry_analytic {S : AdditiveASpec} (L : AdditiveALateralLinearization S)
       exact hcomp.congr heq
 
 end Hilbert16.AdditiveA
-

@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.ReferenceBackstep
 import Hilbert16.Separation.UniformFamilies
 /-! # Readiness on a tail of the members, and the reference backstep from the rate constant
@@ -15,8 +12,6 @@ reads only the values of its anchor-clock comparisons and the backstep of the re
 is clock-free. A selected family multiplies its reference logarithm by a factor after a backstep of the rate constant of
 its datum, not of the common bound of the family.
 Source: `03-separation.tex:91–112,321–433,1335–1392`; `04-calculus.tex:36–52,68–72`. -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -114,48 +109,6 @@ theorem eventually_ready_after_workingAnchor {R : PacketRequest m n k b} (A : Co
     have hanchor := (A.test q).working_anchor_after_tuning
     linarith
 
-/-- On a tail of the members, under a start floor, a gated threshold is ready from one plus its anchor-clock
-allowance at the backstep of the request plus two, past the common start. -/
-theorem eventually_ready_after_commonStart {R : PacketRequest m n k b} (A : ControlledPacketTests F b R ℕ)
-    (forward : A.UniformClockFreeThresholds)
-    (clock_split : ∀ e ∈ A.threshold.comparisons, e.1.ClockFree ∨ e.1 = RateExpression.sinceAnchor)
-    (floor : ∀ᶠ q in atTop, (A.test q).workingAnchor - R.backstep - 2 ≤ (A.test q).geometry.commonStart)
-    (H : RateThreshold m) (hgate : familyGate A H) :
-    ∃ N : ℕ, ∀ q, N ≤ q → ∀ u,
-      (A.test q).geometry.commonStart + (1 + clockAllowance H (R.backstep + 2)) ≤ u →
-      H.Ready (A.test q).path u := by
-  classical
-  let Hcf : RateThreshold m := ⟨H.comparisons.filter fun e => e.1.ClockFree⟩
-  have hcfClockFree : Hcf.ClockFree := by
-    intro e he
-    change e ∈ H.comparisons.filter (fun e => e.1.ClockFree) at he
-    exact of_decide_eq_true (List.mem_filter.mp he).2
-  have hcfGate : ∀ e ∈ Hcf.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1 := by
-    intro e he
-    change e ∈ H.comparisons.filter (fun e => e.1.ClockFree) at he
-    exact hgate e (List.mem_filter.mp he).1
-  obtain ⟨Ncf, hNcf⟩ := forward Hcf hcfClockFree hcfGate (R.backstep + 1) le_rfl
-  obtain ⟨Nfloor, hNfloor⟩ := Filter.eventually_atTop.1 floor
-  refine ⟨max Ncf Nfloor, fun q hq u hu => ?_⟩
-  have hallow := clockAllowance_nonneg H (R.backstep + 2)
-  have hflo := hNfloor q ((le_max_right _ _).trans hq)
-  have hforward_ready := hNcf q ((le_max_left _ _).trans hq) u (by linarith)
-  intro e he
-  obtain ⟨t, ht, hexpr⟩ := hgate e he
-  rcases clock_split t ht with hfree | hclock
-  · have hefree : e.1.ClockFree := by rw [hexpr]; exact hfree
-    exact hforward_ready e (by
-      change e ∈ H.comparisons.filter (fun e => e.1.ClockFree)
-      exact List.mem_filter.mpr ⟨he, by simpa using hefree⟩)
-  · have heq : e.1 = RateExpression.sinceAnchor := hexpr.trans hclock
-    have heval : e.1.eval (A.test q).path u = u - (A.test q).path.anchor := by
-      rw [heq]
-      rfl
-    rw [heval]
-    have hmargin := le_clockAllowance (extra := R.backstep + 2) he heq
-    have hanchor := (A.test q).working_anchor_after_tuning
-    linarith
-
 /-- A selected family multiplies its reference logarithm by a factor `B ≥ 1` after the backstep `c log B` of the rate
 constant `c` of its datum. -/
 theorem reference_backstep_of_selected {Tag : Type} {C : PacketCore Tag F n b}
@@ -164,12 +117,5 @@ theorem reference_backstep_of_selected {Tag : Type} {C : PacketCore Tag F n b}
     ∀ i (v u : ℝ), (S.family.test i).geometry.commonStart < v → v + c * Real.log B ≤ u →
       B * (S.family.test i).path.referenceLog q v ≤ (S.family.test i).path.referenceLog q u :=
   reference_backstep_of_rate S.family hc (fun i q u hu => S.rate i q u hu) q B hB
-
-#print axioms clockAllowance
-#print axioms le_clockAllowance
-#print axioms clockAllowance_le
-#print axioms eventually_ready_after_workingAnchor
-#print axioms eventually_ready_after_commonStart
-#print axioms reference_backstep_of_selected
 
 end Hilbert16.CleanRoom

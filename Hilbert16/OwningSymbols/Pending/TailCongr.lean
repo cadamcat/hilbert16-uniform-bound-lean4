@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.ColumnPoints
 import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Tails of germ-equivalent band functions
 
@@ -120,9 +103,6 @@ private def germTransportEval {gold gnew : LiftedFunction Tag (n + k)}
 
 private def rootLabel (p : Fin m) (π : Space p.val) : PacketLabel m := ⟨p.castSucc, π⟩
 
-private theorem rootLabel_level (p : Fin m) (π : Space p.val) :
-    (rootLabel p π).1.val = p.val := rfl
-
 private theorem rootLabel_ne_packetRoot {p : Fin m} {π : Space p.val} (hp : 0 < p.val) :
     rootLabel p π ≠ PacketLabel.root m := by
   intro heq
@@ -143,9 +123,6 @@ private theorem rootLabel_ne_leaf {p : Fin m} {π : Space p.val} (ν : Space m) 
   rw [hL, hR] at hE
   have hlt : p.val < m := p.isLt
   omega
-
-private theorem child_level (j : Fin m) (α : Space j.val) (a : ℝ) :
-    (PacketLabel.child j α a).1.val = j.val + 1 := rfl
 
 private theorem child_ne_root {p j : Fin m} {π : Space p.val} {α : Space j.val} {a : ℝ}
     (h : p.val ≤ j.val) : PacketLabel.child j α a ≠ rootLabel p π := by
@@ -295,13 +272,6 @@ private theorem congrAtlas_raw_ne {C : PacketCore Tag F n b} {D : PacketData C} 
     (congrAtlas T hp hg hind).raw sign α = T.atlas.raw sign α := by
   simp only [congrAtlas]
   exact congrRaw_ne h
-
-private theorem congrAtlas_tree {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g g' : Bool → LiftedFunction Tag (n + k)}
-    {T : PacketTailCore C D p π g} {hp : 0 < p.val}
-    {hg : ∀ sign, LiftedGermEquiv (g sign) (g' sign)}
-    {hind : ∀ sign, (g' sign).IndependentBefore (fun l => (F.freeNode l).val) p.val} :
-    (congrAtlas T hp hg hind).tree = T.atlas.tree := rfl
 
 /-! ## Evaluations -/
 
@@ -930,16 +900,5 @@ Demand, growth and side need are those of `T`. Evaluations: at the root labels t
 each `LiftedEvaluation` along `hg` (same lifts, same jets, since jets are germ-local);
 growth, label bounds, sources (`liftedDefect` is germ-local) and transitions (shrink the
 open set `W` of `local_remainder` to where the parent germs agree) follow from those of `T`. -/
-/-- A tail of `g` gives a tail of every germ-equivalent `g'` with the same tree.
-Source: 04-calculus.tex:101–127,356–402. -/
-theorem tailCongr_exists {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g g' : Bool → LiftedFunction Tag (n + k)}
-    (T : PacketTailCore C D p π g) (hp : 0 < p.val)
-    (hg : ∀ sign, LiftedGermEquiv (g sign) (g' sign))
-    (hind : ∀ sign, (g' sign).IndependentBefore (fun l => (F.freeNode l).val) p.val)
-    (hform : ∀ sign, ∃ f : PacketFormula C, LocalPacketFormula C (g' sign) f) :
-    ∃ T' : PacketTailCore C D p π g', T'.atlas.tree = T.atlas.tree ∧
-      (T.KeepsOrders → T'.KeepsOrders) := by
-  exact ⟨congrTail T hp hg hind hform, rfl, fun h => h⟩
 
 end Hilbert16.OwningSymbols

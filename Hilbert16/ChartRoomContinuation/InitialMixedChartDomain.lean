@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialVerticalBackgrounds
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.ChartRoomContinuation.InitialVerticalBackgrounds
 /-! # The width-four angular range lies in the selected half strip -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -36,7 +30,5 @@ theorem initialSelectedChart_angularRange_inside
     hz.2.trans_le ((div_le_iff₀ positive).mpr (by linarith only [large]))
   have inside : z ∈ ordinary.domain := strip.symm ▸ (height.trans (by norm_num) : z ∈ interpolationStrip 1)
   exact ⟨⟨entire.symm ▸ Set.mem_univ _, inside, range inside⟩, height⟩
-
-#print axioms initialSelectedChart_angularRange_inside
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

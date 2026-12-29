@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomGerm
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
 import Hilbert16.OneRateLayers.Pending.LatePointMotion
 import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.ExponentialBallJetBound
+import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
 /-! # Logarithmic bounds for normalization jets -/
 
 noncomputable section

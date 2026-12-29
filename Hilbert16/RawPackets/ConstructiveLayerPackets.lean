@@ -1,34 +1,6 @@
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.Dispersal
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.PathSupplyFreeRules
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.AtlasRegime
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
 /-!
 # Safe layer packets from the chart room path supply
 
@@ -37,7 +9,6 @@ before the layer library chooses its packet selector.
 Source: 03-separation.tex:78–112; 04-calculus.tex:141–158; 07-regular.tex:433–641.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.ChartDispersal
@@ -78,13 +49,6 @@ theorem exists_construction_of_safe_from_rooms_with_sourceRetention (X : ChartDi
   rw [hD]
   exact h
 
-/-- The proved room path supply produces the packet with its original safety certificate. -/
-theorem exists_construction_of_safe_from_rooms (X : ChartDispersal A word array E)
-    (h : SafeResponses X.core X.plan) :
-    ∃ P : PrimitivePacketConstruction A word, P.core.tree.array = array ∧ EveryColumnSafe P := by
-  obtain ⟨P, harray, hsafe, _⟩ := X.exists_construction_of_safe_from_rooms_with_sourceRetention h
-  exact ⟨P, harray, hsafe⟩
-
 end Hilbert16.OneRateLayers.ChartDispersal
 
 namespace Hilbert16.OneRateLayers
@@ -104,16 +68,5 @@ theorem exists_layerExtracted_packets_from_rooms_with_sourceRetention {S : Layer
     (layerChartDispersal X C hC A word (layer_chartColumnStructure X C hC A word)).exists_construction_of_safe_from_rooms_with_sourceRetention
       (layer_anchoredResponses X C hC A word).safe
   exact ⟨P, harray, hsafe, hcut, hrebase⟩
-
-/-- The original array and every-column safety follow from the same retained construction. -/
-theorem exists_layerExtracted_packets_from_rooms {S : LayerSpec} {R : LayerRectification S}
-    {N : LayerFormalNormalization R} {B : LayerLibrarySize N} {Φ : LayerComplexPassage B}
-    (X : LayerChargeDescription Φ) {a : ℕ} {K : ScalarKernel a} (C : LayerCertificate K S)
-    (hC : B.Compatible C) {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {D : RealFlagCoordinates F n b} (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a)) :
-    ∃ P : PrimitivePacketConstruction A word,
-      P.core.tree.array = layerExtractedArray X C A word ∧ EveryColumnSafe P := by
-  obtain ⟨P, harray, hsafe, _⟩ := exists_layerExtracted_packets_from_rooms_with_sourceRetention X C hC A word
-  exact ⟨P, harray, hsafe⟩
 
 end Hilbert16.OneRateLayers

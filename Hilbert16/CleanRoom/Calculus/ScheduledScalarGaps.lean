@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Synchronizing scalar gap readings for a square
 
 Intersect the ordinary neighborhoods and take a positive lower bound
@@ -21,7 +10,6 @@ of the scalar ceilings at each band. Only the largest required jet
 order and the leads are chosen anew for the requested words.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,223–231,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -43,17 +31,6 @@ def CommonGapSelections (K : PacketCore Tag F n b) (V : ServedChart C) : Prop :=
             AngularWindowReadWithReserve K V.chart V.power V.mark Q W lead
 
 variable {S : RealSquarePacketSystem P} {V : ServedChart S.context}
-
-theorem nativeSelections_of_commonGaps (gaps : ∀ c, CommonGapSelections (S.tuple.core c) V)
-    (words : ℕ) : NativeWindowEquationSelections S V.toWideChart V.mark V.power words := by
-  intro c
-  obtain ⟨_, cap, _, _, pos, each⟩ := gaps c
-  obtain ⟨needed, atOrder⟩ := each words
-  refine ⟨needed, fun paid large => ?_⟩
-  obtain ⟨model, lead, lead0, read⟩ := atOrder paid large
-  refine ⟨model, cap, lead, pos, lead0, fun back _ positive small => ?_⟩
-  obtain ⟨W, refines, same, angles, _, estimates⟩ := read back positive small
-  exact ⟨W, refines, same, angles, estimates⟩
 
 def JointGapSelections (K : Fin q → PacketCore Tag F n b) (V : ServedChart C) : Prop :=
   ∀ (upper : Fin m → ℝ), (∀ j, 0 < upper j) →
@@ -91,9 +68,5 @@ theorem jointGapSelections_of_gaps {K : Fin q → PacketCore Tag F n b} {V : Ser
 theorem commonEquationSelections_of_gaps (gaps : ∀ c, CommonGapSelections (S.tuple.core c) V) :
     CommonEquationSelections S V :=
   jointGapSelections_of_gaps gaps
-
-#print axioms jointGapSelections_of_gaps
-#print axioms nativeSelections_of_commonGaps
-#print axioms commonEquationSelections_of_gaps
 
 end Hilbert16.CleanRoom

@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawFinalSideBarrierSlope
 import Hilbert16.CleanRoom.Tools.JointLawFinalSideFromBarrierDrop
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-! # Clearance on the last band's side interval -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -52,5 +50,4 @@ theorem finalSideInterval_below_earlier_upper_of_comparison
   dsimp [y] at inward
   linarith [order.2.2]
 
-#print axioms finalSideInterval_below_earlier_upper_of_comparison
 end Hilbert16.CleanRoom.JointGrowth

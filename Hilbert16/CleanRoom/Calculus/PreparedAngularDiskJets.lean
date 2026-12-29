@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
 import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskJets
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 /-! # Finite jets within the prepared angular ranges -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -39,26 +35,6 @@ theorem angularSegment_mem_preparedLogDisk (power : ℕ) {u v f speed width : �
       rw [div_div]
       apply (div_le_div_iff₀ fPositive (mul_pos Lpositive two_pos)).mpr
       linarith only [pays]
-
-/-- Every derivative of the restriction to a unit real line through
-the prepared half-disk has the same norm bound as the complex jet.
-Source: `02-flags.tex:369–385,508–552`. -/
-theorem norm_realLineJet_le_of_preparedLogDisk {g : ℂ → ℂ} {center d a : ℂ} {f C x : ℝ}
-    (fLarge : 1 ≤ f) (Cnonnegative : 0 ≤ C) (power order : ℕ)
-    (analytic : AnalyticOnNhd ℂ g (closedBall center (1 / (1 + Real.log f) ^ power)))
-    (bound : ∀ w ∈ closedBall center (1 / (1 + Real.log f) ^ power), ‖g w‖ ≤ C * f)
-    (inside : d + (x : ℂ) * a ∈ closedBall center (1 / (1 + Real.log f) ^ power / 2))
-    (direction : ‖a‖ = 1) (r : ℕ) (hr : r ≤ order) :
-    ‖realJet r (fun t : ℝ => g (d + (t : ℂ) * a)) x‖ ≤
-      ((order.factorial : ℝ) * C * 2 ^ order) * f * (1 + Real.log f) ^ (power * order) := by
-  have radiusNonnegative : 0 ≤ 1 / (1 + Real.log f) ^ power := by
-    have := Real.log_nonneg fLarge
-    positivity
-  have source : AnalyticAt ℂ g (d + (x : ℂ) * a) :=
-    analytic _ (closedBall_subset_closedBall (by linarith only [radiusNonnegative]) inside)
-  rw [holomorphicLine_realJet (isOpen_analyticAt ℂ g) (fun _ hz => hz) x a d r source,
-    norm_mul, norm_pow, direction, one_pow, one_mul]
-  exact norm_iteratedDeriv_le_of_preparedLogDisk fLarge Cnonnegative power order analytic bound inside r hr
 
 /-- Exponentiating a logarithm with a prepared disk gives horizontal
 and vertical jets bounded exponentially in the original logarithm.
@@ -119,9 +95,5 @@ theorem norm_exp_realLineJet_le_of_preparedLogDisk {g : ℂ → ℂ} {center d a
       rw [← Real.exp_nat_mul f (power * order), ← Real.exp_add, ← Real.exp_add]
       congr 1
       ring
-
-#print axioms angularSegment_mem_preparedLogDisk
-#print axioms norm_realLineJet_le_of_preparedLogDisk
-#print axioms norm_exp_realLineJet_le_of_preparedLogDisk
 
 end Hilbert16.CleanRoom

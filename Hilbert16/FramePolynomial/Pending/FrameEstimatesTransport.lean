@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Joint frame estimates of a tuple of members of an estimated tuple
 
@@ -86,7 +82,5 @@ theorem FrameEstimates.transport {Tag : Type} {m n k : ℕ} {F : FlagSignature m
           (fun c => ((B.evaluation (pick e) i).cutoff c).lift) := by
   obtain ⟨selected, growth, _, _, cutoffs⟩ := B.transport_with_threshold Y pick hY seed' hlift
   exact ⟨selected, growth, cutoffs⟩
-
-#print axioms FrameEstimates.transport_with_threshold
 
 end Hilbert16.Blueprint

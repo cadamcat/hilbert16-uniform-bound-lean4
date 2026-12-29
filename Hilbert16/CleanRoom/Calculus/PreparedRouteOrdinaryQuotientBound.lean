@@ -1,14 +1,17 @@
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRoutePhysicalTaylor
-import Hilbert16.CleanRoom.CenterLine
-import Hilbert16.CleanRoom.FormulaSyntax
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
 import Hilbert16.CleanRoom.Tools.OrdinaryRegularTaylorBound
-import Hilbert16.EliminationCharts.SegmentTaylor
+import Hilbert16.Blueprint.Elimination.Normalization.TendstoRegimeValue
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Hilbert16.CleanRoom.Calculus.PreparedRouteChronology
+import Hilbert16.CleanRoom.Calculus.PreparedRouteLeadingFromReading
+import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalFromFormation
+import Hilbert16.CleanRoom.Tools.PhysicalCurveDirections
+import Hilbert16.CleanRoom.CenterLine
 /-! # The uniform bound of the fitted ordinary quotient -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -17,35 +20,6 @@ open Filter Set Metric Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 open Hilbert16.EliminationCharts Hilbert16.CleanRoom.PacketFormula
 open Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
 open scoped Topology
-
-/-- Bounds for all convergent ordinary variations along cofinal
-subsequences give a fixed ordinary ball at the selected free inputs.
-The numerical bound is fixed before the variations are tested.
-Source: `04-calculus.tex:197–205,561–586,607–652`; `05-elimination.tex:741–772`. -/
-theorem boundedNear_of_frozen_tests {n k : ℕ} {b : Space n} (anchors : ℕ → Space (n+k))
-    (f : Space (n+k) → ℝ) (M : ℝ) (hM : 0 < M)
-    (test : ∀ (s : ℕ → ℕ) (_ : StrictMono s) (t : ℕ → Space n),
-      Tendsto t atTop (𝓝 b) → ∀ᶠ a in atTop,
-        |f (Fin.append (t a) (packetFreeInput (anchors (s a))))| ≤ M) :
-    BoundedNear anchors b f := by
-  classical
-  by_contra absent
-  have bad (a : ℕ) : ∃ q ≥ a, ∃ t ∈ ball b (1 / ((a : ℝ) + 1)),
-      ¬ |f (Fin.append t (packetFreeInput (anchors q)))| ≤ M := by
-    by_contra none
-    apply absent
-    refine ⟨1 / ((a : ℝ) + 1), M, by positivity, hM, ?_⟩
-    filter_upwards [eventually_ge_atTop a] with q hq t ht
-    exact of_not_not fun h => none ⟨q, hq, t, ht, h⟩
-  choose q hq t ht misses using bad
-  have diverges : Tendsto q atTop atTop := tendsto_atTop_mono hq tendsto_id
-  obtain ⟨v, hv, strict⟩ := strictMono_subseq_of_tendsto_atTop diverges
-  have limit : Tendsto t atTop (𝓝 b) := by
-    rw [tendsto_iff_dist_tendsto_zero]
-    exact squeeze_zero (fun _ => dist_nonneg)
-      (fun a => (mem_ball.mp (ht a)).le) tendsto_one_div_add_atTop_nhds_zero_nat
-  obtain ⟨a, holds⟩ := (test (q ∘ v) strict (t ∘ v) (limit.comp hv.tendsto_atTop)).exists
-  exact misses (v a) holds
 
 /-- The selected power-small replay error transports the uniform
 one-dimensional Taylor bound from the original center line to the
@@ -111,8 +85,5 @@ theorem prepared_regular_quotient_bound {D : ℕ} (G : Space D → ℝ) (ξ : Fi
   calc
     |G y / σ^p| = |G (line h) / σ^p + (G y - G (line h)) / σ^p| := by rw [← add_div]; ring_nf
     _ ≤ _ := (abs_add_le _ _).trans (add_le_add bound changeBound)
-
-#print axioms boundedNear_of_frozen_tests
-#print axioms prepared_regular_quotient_bound
 
 end Hilbert16.CleanRoom.Route

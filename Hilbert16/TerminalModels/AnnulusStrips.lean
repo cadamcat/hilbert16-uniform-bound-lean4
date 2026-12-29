@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.AnnulusCells
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusGrid
 import Hilbert16.TerminalModels.AnnulusTimeBin
 /-! # Strips of a monomial annulus
 

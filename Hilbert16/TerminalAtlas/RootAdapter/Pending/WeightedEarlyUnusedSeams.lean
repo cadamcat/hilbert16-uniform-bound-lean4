@@ -1,33 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.TransitionBeforeLead
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
+import Hilbert16.MixedLayers.Weighted.Pending.TransitionBeforeLead
 /-! # Exact raw seams before the leading node of a weighted chart
 
 Earlier coordinates vanish in the formal array and the presentation
@@ -35,7 +10,6 @@ monoid. The two labels of a zero transition are represented by the same
 central formula on the zero prefix and by zero on every other prefix.
 Source: `04-calculus.tex:95–109,1107–1137`, `08-mixed.tex:1138–1225`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -168,5 +142,4 @@ theorem MixedWeightedChart.unused_main_beforeLead (X : MixedWeightedChart word A
     · simpa only [ite_eq_right zero] using parentEq
     · simpa only [sameZero, ite_eq_right zero] using childEq
 
-#print axioms MixedWeightedChart.unused_main_beforeLead
 end Hilbert16.MixedLayers

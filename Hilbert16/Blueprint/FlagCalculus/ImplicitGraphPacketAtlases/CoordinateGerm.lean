@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.AdmittedGraphSamples
 import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.Blueprint.FlagCalculus.AdmittedGraphSamples
 
 /-!
 # `OrdinaryImplicitLimit.coordinateGerm`

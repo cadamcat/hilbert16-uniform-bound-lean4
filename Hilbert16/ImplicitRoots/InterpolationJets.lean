@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-!
 # Jets of the interpolation basis at its center
 

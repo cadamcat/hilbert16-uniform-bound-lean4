@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.Blueprint.Controls
 /-! # Real derivative bounds on analytic balls -/
 
 noncomputable section

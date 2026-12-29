@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
 import Hilbert16.FlagSequences.Extensions
 import Hilbert16.FlagSequences.HeightBounds
 /-!
@@ -69,29 +66,5 @@ theorem exists_heightSeparated_subsequence {m k : ℕ} {F : FlagSignature m k}
     change A.scale (σ q) j ≤ A.scale (σ q) i
     simpa only [one_mul] using ((div_lt_iff₀ (A.positive (σ q) i)).mp hq).le
   · exact Or.inr (fun N => (h N).mono (fun _ hq => lt_of_not_ge hq))
-
-/-- The height-selection step is an actual retaining extension, preserving
-all original scale values, dependent rows and ordinary coordinates.
-Source: 02-flags.tex:17–23,109–158. -/
-theorem exists_heightSelected_extension {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) :
-    ∃ E : RetainingExtension A, HeightSeparated E.flag.sequence := by
-  obtain ⟨σ, hσ, hselected⟩ := exists_heightSeparated_subsequence A.sequence
-  exact ⟨RetainingExtension.restrict A σ hσ, hselected⟩
-
-/-- An all-free flag only needs the selection of its height comparisons.
-Source: 02-flags.tex:51–61,155–156. -/
-theorem finite_saturation_all_free {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (hfree : ∀ i, i ∈ Set.range F.freeNode) :
-    Nonempty (FlagSaturation A) := by
-  obtain ⟨σ, hσ, hselected⟩ := exists_heightSeparated_subsequence A.sequence
-  refine ⟨(RetainingExtension.restrict A σ hσ).saturation ⟨hselected, ?_⟩⟩
-  intro i j hi
-  exact (hi (hfree i)).elim
-
-#print axioms finite_eventual_selection
-#print axioms exists_heightSeparated_subsequence
-#print axioms exists_heightSelected_extension
-#print axioms finite_saturation_all_free
 
 end Hilbert16.FlagSequences

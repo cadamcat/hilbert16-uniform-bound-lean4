@@ -1,34 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.PreparedTrialMarks
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.SeedMarks
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SolvedMarkGerms
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
 import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
+import Hilbert16.CleanRoom.Calculus.BranchScheme
+import Hilbert16.CleanRoom.Calculus.PreparedTrialMarks
+import Hilbert16.CleanRoom.Calculus.SeedMarks
+import Hilbert16.CleanRoom.Calculus.SolvedMarkGerms
 /-! # The recorded sheet at a carried mark
 
 The background evaluation provides a representative of the recorded
@@ -37,7 +14,6 @@ the free path of a later mark.
 Source: `04-calculus.tex:90–109,223–241,905–939,998–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -129,21 +105,6 @@ theorem SheetGraph.seed_lifts_of_served_background_SolvedSheetsAtMarks
   obtain ⟨inside, _⟩ := carried.references i ((A.test i).workingAnchor - R.backstep + 1) (by linarith)
   exact G.first_tag (room inside) _ sign
 
-/-- At the recorded family marks the graph and all old functions have
-the same germs, including on an ordinary recut of the solved chart. -/
-theorem SheetGraph.sheetsAtMarks_of_background_SolvedSheetsAtMarks
-    (V : ServedChart S.context) (V' : ServedChart Z)
-    (background : ∀ sign (j : Fin m), Z.background sign j j =
-      (G.graph.atDepth sign j.castSucc).pullback G.graph.erase (S.context.background sign j j))
-    (marks : V'.mark = fun φ sign j => pathMark G.old S.context.firstBand φ sign j)
-    (room : V'.chart.realDomain ⊆ G.wideChartCore.realDomain) :
-    SheetsAtMarks G.graph V V' := by
-  intro R ι A _ carried E
-  have lift := G.seed_lifts_of_served_background_SolvedSheetsAtMarks V' background marks room A carried E
-  refine ⟨⟨[]⟩, CommonFar.nil, fun i sign j z _ _ => ?_⟩
-  rw [lift i]
-  exact ⟨fun r => ⟨r, EventuallyEq.rfl⟩, fun _ _ _ _ _ => SameGermAt.refl _ _ _⟩
-
 /-- Both directions of the germ comparison for the member's seed are
 paid on every carried family of the solved chart. -/
 theorem SheetGraph.germs_of_background
@@ -162,9 +123,5 @@ theorem SheetGraph.germs_of_background
   let seed (i : ι) := Seed.onFrame sharedBackground sharedLogarithm (E i) ((E i).lift true K.firstBand)
   exact germ_reads_of_marked_seeds V'.mark E
     (G.seed_lifts_of_served_background_SolvedSheetsAtMarks V' background marks room A carried seed)
-
-#print axioms SheetGraph.seed_lifts_of_background_SolvedSheetsAtMarks
-#print axioms SheetGraph.sheetsAtMarks_of_background_SolvedSheetsAtMarks
-#print axioms SheetGraph.germs_of_background
 
 end Hilbert16.CleanRoom

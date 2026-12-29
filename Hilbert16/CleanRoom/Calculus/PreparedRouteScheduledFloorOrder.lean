@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCharge
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleSmall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthRatio
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ZeroTargets
 import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.EliminationNormalization.LeadingNormalization
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleFloor
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCharge
 /-! # A negligible leading factor on the full product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -99,9 +70,5 @@ theorem scheduled_floor_division (uncut : E.NoCut) (formation : ScheduledPrepare
   rw [sub_add_cancel, scheduled_monomial_power] at eq
   exact (eq_div_iff (pow_pos (Real.exp_pos _) M).ne').mpr eq.symm
 
-
-#print axioms scheduled_slot_zero
-#print axioms scheduled_floor_lower
-#print axioms scheduled_floor_division
 
 end Hilbert16.CleanRoom.Route

@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.JetBoundAdd
-import Hilbert16.ExponentialMonomial.Pending.JetBoundConst
-import Hilbert16.ExponentialMonomial.Pending.JetBoundMul
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
 import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-!
 # Products of band approximations
 
@@ -201,10 +177,6 @@ private theorem growthThreshold_family
 private def emptyThreshold : RateThreshold m := ⟨[]⟩
 
 private theorem emptyThreshold_family : FamilyThreshold A emptyThreshold := by
-  intro e he
-  simp [emptyThreshold] at he
-
-private theorem emptyThreshold_ready {P : FreePath F} {u : ℝ} : emptyThreshold.Ready P u := by
   intro e he
   simp [emptyThreshold] at he
 
@@ -932,10 +904,6 @@ private theorem weightScale_le_pref {B0 : ℝ} {N len : ℕ} {c : ℝ} (hlen : l
 
 private def lossConstant (B : DifferentiatedPacketBounds A E) (δ : ℝ) (hδ : 0 < δ) : ℝ :=
   (Hilbert16.PacketCalculus.SourceAlgebra.transitionWeightJet_family_small_loss B δ hδ).choose
-
-private theorem lossConstant_one (B : DifferentiatedPacketBounds A E) (δ : ℝ) (hδ : 0 < δ) :
-    1 ≤ lossConstant B δ hδ :=
-  (Hilbert16.PacketCalculus.SourceAlgebra.transitionWeightJet_family_small_loss B δ hδ).choose_spec.1
 
 private theorem bandWeight_jetBound (B : DifferentiatedPacketBounds A E) (N : ℕ) {δ : ℝ}
     (hδ : 0 < δ)

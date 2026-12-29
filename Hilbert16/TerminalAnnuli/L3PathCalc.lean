@@ -1,10 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Euler derivatives along pure-state profile curves
 
@@ -55,7 +50,5 @@ theorem slowCurve_comp_hasDerivAt (o : Space k) (χ : Space s) (D : ℕ) (Ws : F
   rw [fderiv_apply_eq_sum, torusEuler, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
-
-#print axioms slowCurve_comp_hasDerivAt
 
 end Hilbert16.TerminalAnnuli

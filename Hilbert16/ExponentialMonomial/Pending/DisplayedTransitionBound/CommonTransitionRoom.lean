@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CommonTaylorRooms
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTermsLabelTerms
 import Hilbert16.ExponentialMonomial.Pending.RestrictedTaylorValues
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateValue
-import Hilbert16.ExponentialMonomial.Pending.TaylorExpansionRaisedCutoff
-import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialPolynomialValue
 import Hilbert16.ExponentialMonomial.Pending.TaylorPrefixExpansionRegroup
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
+import Hilbert16.ExponentialMonomial.Pending.TaylorExponentialPolynomialValue
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTermsLabelTerms
+import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateValue
 /-!
 # Raised-cutoff expansion for displayed Taylor terms
 -/

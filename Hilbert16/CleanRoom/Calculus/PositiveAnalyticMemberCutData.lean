@@ -1,47 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCleanedRemainder
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFiberTerms
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticIncrement
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLastBand
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetterCoverage
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowing
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowingThreshold
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningAt
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The members' non-owning data at their own cuts
 
 The members' non-owning data need not read the members at the canonical cuts of their trees. A uniform transition at a
@@ -59,7 +17,6 @@ contains them. Hence the members' non-owning data from their bounds at any cuts
 (`PositiveAnalytic.nonOwningMemberInputs_of_bounds`), and at every band (`PositiveAnalytic.nonOwningMemberInputs_at_band`).
 Source: `03-separation.tex:46–54,132–147`; `04-calculus.tex:141–158,243–313,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -870,21 +827,3 @@ theorem nonOwningMemberInputs_at_band (H : RegularOperation A B) {sign : Bool} {
     exact nonOwningMemberInputs_last_bounds fam E Bd h htay H hj' hS htr words (positive hj') zeroDemand (fits hj')
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.uniformTransition_terms_subset_source
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.uniformTransition_mem_terms
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiberTerms_subset_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiberTerms_zero_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiber_remainder_eq_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiber_remainder_bound_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberCutTerms_of_mem
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberCutTerms_children
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberCutTerms_ge
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.letter_coverage_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.nextLetter_last_cases_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.weighted_nextLetters_cut
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.zero_prefix_increment_words_gap
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.nonOwningMemberInputs_of_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.nonOwningMemberInputs_of_growth_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.nonOwningMemberInputs_last_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.nonOwningMemberInputs_at_band

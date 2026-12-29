@@ -1,39 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchAccuracy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPowerLower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPowerTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorUnitStore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.TaylorErrors
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # The solved Taylor comparison on sliced power balls -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -90,9 +58,5 @@ theorem nearIn (uncut : D.NoCut) (form : ScheduledRatio r) (strict : 0 < ν)
   · filter_upwards [good.source_inside, bound] with x hx h j hj
     rw [S.width_read G _ hx]
     exact h j hj
-
-#print axioms width_pos
-#print axioms width_read
-#print axioms nearIn
 
 end Hilbert16.CleanRoom.Route.ScheduledBatch

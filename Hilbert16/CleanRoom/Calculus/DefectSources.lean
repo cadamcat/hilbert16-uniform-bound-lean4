@@ -1,19 +1,7 @@
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.PathDefectChain
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.PathIdentity
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.PathDefectChain
 /-! # Supported sources from the size of a defect
 
 A core whose cutoffs contain one with a nonzero derivative at every point can charge a defect to every cutoff cost which its
@@ -22,7 +10,6 @@ admitted cutoff. The defect along the path is the sum of the independent defects
 retained inputs; far out these derivatives are small against the same costs.
 Source: `03-separation.tex:174–205`; `04-calculus.tex:20–31,101–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -230,9 +217,5 @@ def decomposition (live : Live E c) {a : PacketAtom K} {w : List (ComplexDerivat
     omega)
 
 end Sources
-
-#print axioms exists_input_loss
-#print axioms exists_path_loss
-#print axioms decomposition
 
 end Hilbert16.CleanRoom.ScaleLoss

@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
 import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # The finite jet size of a matched interpolation datum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -60,7 +49,5 @@ theorem interpolationJetSize_le_of_initial_match
       Finset.sum_le_sum fun a ha => term a (Nat.le_of_lt_succ (Finset.mem_range.mp ha))
     _ = _ := by
       simp only [B, Finset.sum_add_distrib, Finset.sum_mul]
-
-#print axioms interpolationJetSize_le_of_initial_match
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

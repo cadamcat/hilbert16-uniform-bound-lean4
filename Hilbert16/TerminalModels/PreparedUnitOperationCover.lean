@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ComplexExtension.StrongUnit
-import Hilbert16.Preparation.Statements
 import Hilbert16.TerminalModels.CompactOperationCover
+import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.TerminalModels.PreparedUnitCoverStatement
 /-! # Finite actual operation covers for prepared strong units -/
 
@@ -23,7 +20,5 @@ theorem prepared_unit_operation_cover_proof : preparedUnitOperationCoverClaim :=
   exact ⟨count, op, hsame, fun i z hz => hroom i _ (C.boundedArguments z hz)⟩
 
 example : preparedUnitOperationCoverClaim := prepared_unit_operation_cover_proof
-
-#print axioms prepared_unit_operation_cover_proof
 
 end Hilbert16.TerminalModels

@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialCertifiedStart
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 /-! # Prescribed starts of the linked native analytic histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -52,5 +43,4 @@ def AnalyticNativeHistory.withStartRestriction (h : AnalyticNativeHistory (K := 
     exact (congrFun (restricted.rooms sign j).2.1 u).trans
       (h.origin.good sign j u (laterStart.trans_lt (restricted.start ▸ past)))
 
-#print axioms AnalyticNativeHistory.withStartRestriction
 end Hilbert16.CleanRoom.JointGrowth

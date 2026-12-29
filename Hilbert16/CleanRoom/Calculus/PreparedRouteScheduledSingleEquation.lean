@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
 /-! # Following the single center equation through a retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -44,7 +32,5 @@ theorem singleEquation.retained {p : ScheduledPreparedRetention D E}
   all_goals try contradiction
   cases eq
   exact ⟨_, _, _, rfl⟩
-
-#print axioms singleEquation.retained
 
 end Hilbert16.CleanRoom.Route

@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
 import Hilbert16.Blueprint.Subdivision.Covers.InitialForms
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualRationalBoxJets
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
 import Hilbert16.ScalarSubdivision.RationalDiskTransforms
+import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
 import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Finite scalar subdivisions with decreasing box rank -/
 
 noncomputable section
@@ -253,16 +236,5 @@ theorem finite_scalar_box_induction_of_step (S : ScalarCover A) (ε : ℝ)
   · exact Or.inl hz
   · exact Or.inr (Or.inl (exists_initial_scalarBoxState (S.piece j) B hB))
   · exact Or.inr (Or.inr ha)
-
-#print axioms ScalarPieceSubdivision.exists_compose
-#print axioms exists_terminalSubdivision_of_rank
-#print axioms RationalScalarData.numerator_ne_of_box
-#print axioms ScalarBoxState.numerator_ne_zero
-#print axioms ScalarBoxState.rational_definable_clockDomain
-#print axioms ScalarBoxState.rank_lt_of_order_lt
-#print axioms ScalarBoxState.rank_lt_of_new_bound
-#print axioms finite_scalar_box_induction_of_certified_step
-#print axioms exists_initial_scalarBoxState
-#print axioms finite_scalar_box_induction_of_step
 
 end Hilbert16.ScalarSubdivision

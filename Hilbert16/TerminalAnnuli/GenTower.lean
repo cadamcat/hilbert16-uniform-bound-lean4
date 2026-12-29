@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepIdentity
-import Hilbert16.TerminalAnnuli.StepOp
-import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Margin towers of stepped passages
 
@@ -268,7 +262,5 @@ theorem uM_regular (z : Space Dm) (hz' : z ∈ gU T B N) :
         (hz (.inr (.inr (.inr (.inr (.inl ml)))))) (hz (.inr (.inr (.inr (.inr (.inr (.inl ml))))))))))
   · exact negOne_reg (paramX_regular B _ _ z (hG.param l))
   · exact posOne_reg (paramX_regular B _ _ z (hG.param l))
-
-#print axioms gV_reg
 
 end Hilbert16.TerminalAnnuli

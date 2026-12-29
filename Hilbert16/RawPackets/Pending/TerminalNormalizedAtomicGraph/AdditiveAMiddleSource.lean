@@ -1,25 +1,17 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Kernel
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.RawPackets.AdditiveLowRoomAdmissionSources
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleLibrary
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.TerminalModels.Pending.OuterDomains.AdditiveInnerRoom
 import Hilbert16.TerminalModels.Pending.OuterDomains.AdditiveRooms
+import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
+import Hilbert16.OneRateLayers.Stable.Pending.StablePassageExists
+import Hilbert16.OneRateLayers.Normalization
+import Hilbert16.OneRateLayers.Rectification
+import Hilbert16.OneRateLayers.StableLibrary
+import Hilbert16.RawPackets.CanonicalLibraryConcretePlanSources
+import Hilbert16.OneRateLayers.Library
+import Hilbert16.RawPackets.ConstructiveStablePackets
+import Hilbert16.RawPackets.PrimitiveLibrarySourceRetention
+import Hilbert16.TerminalModels.Pending.OuterDomains.AdditiveInnerRoom
 /-! # Source-backed additive rooms with proved independent working bounds -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.BoxKernels Hilbert16.TerminalAnnuli
@@ -71,16 +63,6 @@ def AdditiveAMiddleSource.primitive {S : AdditiveASpec} (Q : AdditiveAMiddleSour
   library := Q.library
   state_room := Q.room.stateRoom
   working_room := additiveA_numerical_working_room Q.room
-
-/-- The original explicit additive library factory supplies one actual
-source-bearing kernel on a full independent numerical room.
-Source: 06-additive.tex:11–15,129–170,410–430; 10-terminal.tex:316–330,973–1029. -/
-theorem additiveA_middle_source_exists (S : AdditiveASpec) :
-    Nonempty (AdditiveAMiddleSource S) := by
-  obtain ⟨κ, hκ, hlib⟩ := additiveA_middle_explicit_library_sources
-  obtain ⟨θ, hθ, hsource⟩ := add_low_library_with_chartCohortSources κ hκ hlib S
-  obtain ⟨L, hL⟩ := hsource θ hθ le_rfl
-  exact ⟨⟨AddRoom.ofLow S κ hκ θ hθ, L, hL⟩⟩
 
 /-- Independent admission reads the six original numerical bounds on
 the same source kernel's literal layout tuple. -/

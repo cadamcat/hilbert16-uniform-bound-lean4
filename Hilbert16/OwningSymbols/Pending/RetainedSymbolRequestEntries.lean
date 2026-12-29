@@ -1,27 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.DerivDefs
 import Hilbert16.OwningSymbols.Pending.ArithmeticOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.RetainedOperandControls
 import Hilbert16.OwningSymbols.Pending.RetainedTailFiberEntry
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.OwningSymbols.Pending.RetainedOperandControls
 /-! # Entering prefixes of the derivative symbol operand
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -164,8 +149,5 @@ theorem derivSymbolRequest_keepsOwnedEntriesAt (reaches : q ≤ j) (joined : j �
   obtain ⟨labels, uses, transitions⟩ := main j (Finset.mem_singleton_self _)
   exact ⟨labels, fun u used fresh _ later => Or.inr
     (uses u used fresh (derivSymbolRequest_onlyMainUses V S p q π u used) later), transitions⟩
-
-#print axioms derivSymbolRequest_keepsMainEntriesAt
-#print axioms derivSymbolRequest_keepsOwnedEntriesAt
 
 end Hilbert16.OwningSymbols

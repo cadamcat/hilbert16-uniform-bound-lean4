@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
 
 /-!
 # `cyclicNext`

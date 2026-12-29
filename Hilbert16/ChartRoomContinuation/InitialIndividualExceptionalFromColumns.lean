@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialExceptionalJetControls
-import Hilbert16.ChartRoomContinuation.InitialExceptionalUncappedGapSupply
 import Hilbert16.ChartRoomContinuation.InitialFamilyRealColumn
 import Hilbert16.ChartRoomContinuation.InitialLogGapWithBoundedTuning
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
+import Hilbert16.ChartRoomContinuation.InitialExceptionalUncappedGapSupply
 /-! # Individual exceptional estimates on the real forward columns -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -107,7 +101,5 @@ theorem initialPath_individual_exceptional_from_columns_exists
     (nodeOne j) ((by norm_num : (0 : ℝ) < 2).trans_le (gapTwo prev j prevLt))
     (column.expFloor j) relative' ((le_abs_self _).trans (upper j)) logGap r
   exact initialExceptional_widen_datum j hj BOne final
-
-#print axioms initialPath_individual_exceptional_from_columns_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

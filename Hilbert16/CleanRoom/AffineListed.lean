@@ -1,46 +1,5 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AffineAnswers
 import Hilbert16.CleanRoom.AffineCoherence
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.FrameMembers
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PassiveServed
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The law of a list under an affine change
 
 The law of a list over a served chart passes to the law of the list of the affine changes over the affine served chart,
@@ -52,7 +11,6 @@ pass (`affineAnswers`). A regime of the frame passes along the inversely carried
 Source: `02-flags.tex:305–336,581–697`; `03-separation.tex:91–147,276–277`;
 `04-calculus.tex:34–77,90–158,223–241,407–429,494–537,663–713,1068–1105,1089–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -205,14 +163,6 @@ theorem servesRoomsWith_affine {K : PacketCore Tag F n b} {near : Set (ComplexSp
 
 end Rooms
 
-theorem serviceRooms_affine {K : PacketCore Tag F n b} (V : ServedChart K) {near : Set (ComplexSpace n)}
-    (h : ServiceRooms V near) :
-    ServiceRooms (affineServedChart (c := c) L V) (complexAffineOrdinary b c L ⁻¹' near) := by
-  obtain ⟨depth, ceiling, positive, all⟩ := h
-  refine ⟨affineDepth L depth, ceiling, positive, fun T => ?_⟩
-  obtain ⟨jets, hT⟩ := all T
-  exact ⟨jets, fun p low high W jet taylor below => servesRoomsWith_affine L (hT p low high (pushRequest b c L W) jet taylor below)⟩
-
 theorem slowBackgroundsIn_affine {K : PacketCore Tag F n b} {near : Set (ComplexSpace n)} {J : ℕ}
     (h : SlowBackgroundsIn K near J) :
     SlowBackgroundsIn (affineCore b c L K) (complexAffineOrdinary b c L ⁻¹' near) J := by
@@ -232,51 +182,12 @@ theorem slowBackgroundsIn_affine {K : PacketCore Tag F n b} {near : Set (Complex
   rw [e] at hb
   exact hb
 
-theorem roomService_affine {K : PacketCore Tag F n b} (V : ServedChart K) {near : Set (ComplexSpace n)}
-    (h : RoomService V near) :
-    RoomService (affineServedChart (c := c) L V) (complexAffineOrdinary b c L ⁻¹' near) where
-  neighbourhood := realNeighbourhood_affine L h.neighbourhood
-  slow J := slowBackgroundsIn_affine L (h.slow J)
-  rooms := serviceRooms_affine L V h.rooms
-
 /-! ### The law of a list -/
 
 section Law
 
 variable {C : PacketCore Tag F n b} {v : ℕ}
 
-/-- The law of a finite list passes to the list of the affine changes over the affine served chart. -/
-theorem finiteListLaw_affine {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ}
-    {Y : Fin v → FrameAtom C} (h : FiniteListLaw V near order Y) :
-    FiniteListLaw (affineServedChart (c := c) L V) (complexAffineOrdinary b c L ⁻¹' near) order
-      (fun e => affineFrameAtom L (Y e)) where
-  service := roomService_affine L V h.service
-  background_marks l := terminalMarksFree_affine L (h.background_marks l)
-  marks e := terminalMarksFree_affine L (h.marks e)
-  reads := ⟨readsAtMarks_affine L V h.reads.1, fun e => readsAtMarks_affine L V (h.reads.2 e)⟩
-  coherent e := coherence_affine L (h.coherent e)
-  answered := by
-    obtain ⟨G, shape, ⟨X⟩⟩ := h.answered
-    exact ⟨fun e Q => pulledGrowth c L Q (G e (pushRequest b c L Q)), pulledGrowth_shape L shape,
-      ⟨affineAnswers L X⟩⟩
-  inside e := preimage_mono (h.inside e)
-  zero_pruned e := zeroPrefixPruned_affine L (h.zero_pruned e)
-
-/-- The law of a list passes to the list of the affine changes, over the affine change of the frame.
-Source: `04-calculus.tex:34–77,95–134,223–241,1068–1105,1089–1144`. -/
-theorem listedLaw_affine {Y : Fin v → FrameAtom C} (h : ListedLaw C Y) :
-    ListedLaw (affineCore b c L C) (fun e => affineFrameAtom L (Y e)) := by
-  obtain ⟨V, near, order, law, rooms, regime, c₀, hc₀⟩ := h
-  obtain ⟨A⟩ := regime
-  exact ⟨affineServedChart (c := c) L V, _, order, finiteListLaw_affine L law, serviceRooms_affine L V rooms,
-    ⟨pushRegime b c L A⟩, c₀, congrArg (affineCore b c L) hc₀⟩
-
 end Law
-
-#print axioms readsAtMarks_affine
-#print axioms servesRoomsAt_affine
-#print axioms roomService_affine
-#print axioms finiteListLaw_affine
-#print axioms listedLaw_affine
 
 end Hilbert16.CleanRoom.AffineListed

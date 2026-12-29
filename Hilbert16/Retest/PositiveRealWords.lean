@@ -56,6 +56,4 @@ theorem finite_realWordsBelow {S : Set ℝ}
     | nil => rfl
     | cons a l => exact (hnonempty ⟨a, halphabet _ hl a (by simp)⟩).elim
 
-#print axioms finite_realWordsBelow
-
 end Hilbert16.Retest

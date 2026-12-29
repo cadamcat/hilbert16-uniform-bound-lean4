@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.TerminalModels.ContactAnalyticFields
-import Hilbert16.TerminalModels.ContactBaselineRooms
-import Hilbert16.TerminalModels.ContactClockPowers
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.ContactFiniteRooms
+import Hilbert16.TerminalModels.ContactBaselineRooms
 /-! # Fixed contact charts admitted by the original larger analytic room -/
 
 noncomputable section
@@ -12,28 +7,6 @@ noncomputable section
 namespace Hilbert16.TerminalModels
 
 open Hilbert16.Blueprint Set Metric
-
-theorem contactComplexArgumentMap_baseline {n : ℕ} (r : Fin n → ℝ)
-    (x : ComplexSpace n) (s : ℝ) (hs : 0 < 1 + s) :
-    contactComplexArgumentMap r
-      (Fin.snoc (fun j => x j * ((1 + s) ^ (-r j) : ℝ)) (s : ℂ)) = x := by
-  ext j
-  simp only [contactComplexArgumentMap, Fin.snoc_castSucc, Fin.snoc_last]
-  change (x j * (((1 + s) ^ (-r j) : ℝ) : ℂ)) * contactComplexPower (r j) (s : ℂ) = x j
-  rw [contactComplexPower_real _ _ hs, Real.rpow_neg hs.le]
-  have hp : (1 + s) ^ r j ≠ 0 := (Real.rpow_pos_of_pos hs _).ne'
-  push_cast
-  field_simp [hp]
-
-theorem contactEulerField_baseline_identity {n : ℕ} (q : ℝ) (r : Fin n → ℝ)
-    (g : BoundedAnalyticField n) (x : ComplexSpace n) (s : ℝ) (hs : 0 < 1 + s) :
-    (contactEulerField q r g).value
-        (Fin.snoc (fun j => x j * ((1 + s) ^ (-r j) : ℝ)) (s : ℂ)) =
-      contactComplexPower q (s : ℂ) * g.value x := by
-  change contactComplexPower q
-      ((Fin.snoc (fun j => x j * ((1 + s) ^ (-r j) : ℝ)) (s : ℂ) : ComplexSpace (n + 1)) (Fin.last n)) *
-    g.value (contactComplexArgumentMap r _) = _
-  rw [Fin.snoc_last, contactComplexArgumentMap_baseline r x s hs]
 
 /-- The ORIGINAL larger analytic room fixes one finite contact chart family
 and a common smaller clock width. It admits every actual recentered tuple;
@@ -61,9 +34,5 @@ theorem original_contact_uniform_rooms {n : ℕ} (q : ℝ) (r : Fin n → ℝ)
   obtain ⟨j, hj⟩ := hcover _ (hbase x hx s (hs.trans_le (min_le_left _ _)))
   refine ⟨j, hj (s : ℂ) ?_⟩
   simpa only [Complex.norm_real, Real.norm_eq_abs] using hs.trans_le (min_le_right _ _)
-
-#print axioms contactComplexArgumentMap_baseline
-#print axioms contactEulerField_baseline_identity
-#print axioms original_contact_uniform_rooms
 
 end Hilbert16.TerminalModels

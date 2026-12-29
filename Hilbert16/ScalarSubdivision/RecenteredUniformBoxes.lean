@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.CenteredRationalBins
-import Hilbert16.ScalarSubdivision.StateBins
 import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Uniform box estimates on smaller recentered state disks -/
 
@@ -55,17 +51,5 @@ def UniformBoxForm.centeredBin (B : UniformBoxForm P) (c δ : ℝ) {r : ℝ}
         hbound _ (complex_add_mem_larger_disk hroom hz)
     · simpa only [centeredStateBinPiece_coordinate, iteratedDeriv_comp_add_const,
         Complex.ofReal_sub, sub_add_cancel] using hjet
-
-theorem boxRealJet_centeredBin (B : UniformBoxForm P) (c δ : ℝ) {r : ℝ}
-    (hr : 0 < r) (hδ : δ ≤ r) (hroom : |c| + 2 * r ≤ 2 * B.radius)
-    (k : ℕ) (p : Space a) (τ s : ℝ) :
-    boxRealJet (UniformBoxForm.centeredBin B c δ hr hδ hroom) k p τ s =
-      boxRealJet B k p τ (s + c) := by
-  simp only [boxRealJet, UniformBoxForm.centeredBin, iteratedDeriv_comp_add_const,
-    Complex.ofReal_add]
-
-#print axioms complex_add_mem_larger_disk
-#print axioms UniformBoxForm.centeredBin
-#print axioms boxRealJet_centeredBin
 
 end Hilbert16.ScalarSubdivision

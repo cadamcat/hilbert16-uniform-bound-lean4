@@ -1,12 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BackgroundJetComparison
 import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.BackgroundJetComparison
 import Hilbert16.PackageProofs.BackgroundSensitivity.LeadingDerivative
 /-! # Leading derivative mass on a prepared angular column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -129,8 +125,6 @@ theorem leadingMass_le_of_column_gaps (G : AngularGeometry P) (sign : Bool)
   have h := mul_le_mul_of_nonneg_left lower total_nonneg
   nlinarith only [h]
 
-#print axioms leadingMass_le_of_column_gaps
-
 variable {n : ℕ} {b : Space n} {R : PacketRequest m n k b} {ι : Type}
 
 /-- A single speed and logarithmic gap cutoff bounds the leading mass of
@@ -218,7 +212,5 @@ theorem controlledFamily_leadingMass (A : ControlledPacketTests F b R ι) :
     exact mul_le_mul (mul_le_mul_of_nonneg_left total_le (by norm_num)) inv (by positivity) (by positivity)
   exact mass.trans (mul_le_mul_of_nonneg_right coefficient
     (zero_le_one.trans ((le_max_left _ _).trans (speed_ready i))))
-
-#print axioms controlledFamily_leadingMass
 
 end Hilbert16.CleanRoom

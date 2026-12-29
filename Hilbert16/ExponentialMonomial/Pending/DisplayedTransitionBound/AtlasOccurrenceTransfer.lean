@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorOccurrenceTransfer
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorChildren
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorOccurrenceTransfer
 /-! # Actual atlas occurrences in original child expansions -/
 
 noncomputable section
@@ -55,33 +48,6 @@ theorem factorProduct_to_original_child
   have hc := BandExpansion.lt_childCutoff (β + a + τ.rate ⟨d, hd⟩)
   have hm := min_le_right (0 : ℝ) (termLower C sign d hd τ)
   dsimp [coreKidShift, termLower, L] at hm ⊢
-  linarith
-
-/-- A positive atlas seed fits the original child cutoff whenever the
-positive contribution contains at least one copy of that seed. -/
-theorem atlas_seed_to_original_child
-    (C : PacketCore Tag F n b) (sign : Bool) (hd : d < m)
-    (K : BandChildren m d)
-    (hK : ∀ l α, ∀ a ∈ K.kids l α,
-      a ∈ (C.backgroundAtlas l).tree.children sign ⟨d, hd⟩ α)
-    (τ : TaylorTerm m d) (β : ℝ) (ρ : TaylorTerm m (d + 1))
-    (hρ : (β, ρ) ∈ BandExpansion.factorProduct K τ)
-    (l : Fin m) (a : ℝ) (ha : 0 < a) (haK : a ∈ K.kids l 0)
-    (N : ℕ) (hN : 1 ≤ N) :
-    a ∈ (coreChildren C sign d hd
-      (BandExpansion.childCutoff (β + (N : ℝ) * a + τ.rate ⟨d, hd⟩) +
-        coreKidShift C sign d hd τ)).kids l 0 := by
-  apply coreChildren_contains_atlas_child C sign hd _ l 0 a (hK l 0 a haK)
-  have hb := BandExpansion.factors_lowerBound K
-    (fun l α => atlasChildLower C sign d hd l α)
-    (fun l α e he => atlasChildLower_le C sign d hd l α (hK l α e he)) τ.factors (β, ρ) hρ
-  have hNa : a ≤ (N : ℝ) * a := by
-    have hn : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
-    nlinarith
-  have hc := BandExpansion.lt_childCutoff (β + (N : ℝ) * a + τ.rate ⟨d, hd⟩)
-  have hm := min_le_right (0 : ℝ) (termLower C sign d hd τ)
-  dsimp [coreKidShift, termLower] at hm ⊢
-  dsimp at hb
   linarith
 
 end Hilbert16.ExponentialMonomial

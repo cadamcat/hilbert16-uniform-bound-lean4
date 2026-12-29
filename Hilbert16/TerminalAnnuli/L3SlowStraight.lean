@@ -1,8 +1,5 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # Straightening the reciprocal slow factor
 
@@ -64,8 +61,5 @@ theorem slow_straightening {k r : ℕ} (F : BoundedAnalyticField (k + r + 1)) (S
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := torus_straighten isOpen_ball hinv han
     (fun y hy => (hb y hy).1) (fun y hy => (hb y hy).2)
   exact ⟨hinv, h1, h2, h3, h4, h5, h6⟩
-
-#print axioms torusInvariant_slow_ball
-#print axioms slow_straightening
 
 end Hilbert16.TerminalAnnuli

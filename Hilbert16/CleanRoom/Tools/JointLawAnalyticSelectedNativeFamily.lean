@@ -1,98 +1,24 @@
 import Mathlib.Analysis.Real.Cardinality
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MarkedOverlap
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticHistoriesOnNativeReply
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnchorsFromReadyReply
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawCofinalForwardReadback
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
-import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFamilySelection
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawJointOrdinaryRoom
-import Hilbert16.CleanRoom.Tools.JointLawLowerNativeAnchors
-import Hilbert16.CleanRoom.Tools.JointLawNativeLaterDemand
-import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLiftOnSampleReply
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialOperandSampleGerms
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawProfiledAnchorTaylor
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSelectedRooms
-import Hilbert16.CleanRoom.Tools.JointLawReplyAnchorClock
-import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
-import Hilbert16.CleanRoom.Tools.JointLawRetainedFamilyRooms
-import Hilbert16.CleanRoom.Tools.JointLawRetainedInventoryAvailability
-import Hilbert16.CleanRoom.Tools.JointLawRetainedInventoryState
-import Hilbert16.CleanRoom.Tools.JointLawRetainedNativeRawCoverage
-import Hilbert16.CleanRoom.Tools.JointLawRetainedRoomEvaluation
-import Hilbert16.CleanRoom.Tools.JointLawRetainedTransitionAvailability
-import Hilbert16.CleanRoom.Tools.JointLawRetainedTransitionExtension
-import Hilbert16.CleanRoom.Tools.JointLawRetainedTransitionState
 import Hilbert16.CleanRoom.Tools.JointLawSampleCutoffSeeds
-import Hilbert16.CleanRoom.Tools.JointLawSampleLocalRawDomains
-import Hilbert16.CleanRoom.Tools.JointLawSampleOccurrence
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
+import Hilbert16.CleanRoom.Tools.JointLawAnchorsFromReadyReply
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceResponseBounds
+import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
+import Hilbert16.CleanRoom.Tools.JointLawAnalyticHistoriesOnNativeReply
+import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSelectedRooms
+import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
+import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
 import Hilbert16.CleanRoom.Tools.JointLawSelectedReplyFamily
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Loss
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawJointOrdinaryRoom
+import Hilbert16.CleanRoom.Calculus.MarkedOverlap
+import Hilbert16.CleanRoom.Tools.JointLawCofinalForwardReadback
+import Hilbert16.CleanRoom.Tools.JointLawFamilySelection
+import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialOperandSampleGerms
+import Hilbert16.CleanRoom.Tools.JointLawRetainedFamilyRooms
+import Hilbert16.CleanRoom.Tools.JointLawRetainedRoomEvaluation
+import Hilbert16.CleanRoom.Tools.JointLawSampleOccurrence
 /-! # The measured analytic response on a certified native family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -240,7 +166,5 @@ theorem selectedAnalyticFamilyFromPreparedReply
     have nested sign j := (answer.domain_subset (q + M) sign j).trans ((read (q + M)).2.2.2.2.2.2.1 sign j)
     rw [← Nat.add_assoc q M N]
     exact ⟨same, jAnchor, earlier, marks, domain, nested⟩
-
-#print axioms selectedAnalyticFamilyFromPreparedReply
 
 end Hilbert16.CleanRoom.JointGrowth

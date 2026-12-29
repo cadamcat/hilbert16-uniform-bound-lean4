@@ -1,24 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.LaterSourceRequest
 import Hilbert16.FramePolynomial.Pending.FrameOverlayLaterStep
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.Retest.FormalArray
+import Hilbert16.FramePolynomial.LaterSourceRequest
 /-! # Compatibility of reached frame requests
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:34–77,95–127.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial

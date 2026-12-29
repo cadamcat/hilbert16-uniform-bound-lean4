@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialGoodCollarBandUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
 /-! # Uniqueness of the original side target -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -73,7 +65,5 @@ theorem initialBand_past_half_side_target_unique
     subst j
     have hgap : B.sideWidth z.re / 2 ≤ signedHeight s z - B.side z.re := near.2.2
     linarith only [hgap, vUpper, (B.ordered z.re start).2.1, collar, B.side_positive z.re start]
-
-#print axioms initialBand_past_half_side_target_unique
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

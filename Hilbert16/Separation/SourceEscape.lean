@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.Separation.BandComparisons
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLog
 import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 Escape of the supported source costs against the positive proxy barrier:
 `U/x → ∞` uniformly on the supported sources of a fixed coupled calculation.
@@ -586,7 +569,3 @@ theorem exists_cutoffSource_escape_barrier_leading_le (G : CoupledFamily A E p e
     _ ≤ _ := h
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_cutoffSource_scaled_leading_threshold
-#print axioms Hilbert16.Separation.exists_joinSource_escape_barrier
-#print axioms Hilbert16.Separation.exists_cutoffSource_escape_barrier_leading_le

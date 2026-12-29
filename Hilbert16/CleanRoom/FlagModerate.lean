@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
+import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
 import Hilbert16.CleanRoom.Factors
 import Hilbert16.CleanRoom.MonomialBounded
-import Hilbert16.CleanRoom.Shift
-import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
-import Hilbert16.Retest.PrefixSupport
 /-! # Two-sided monomial comparisons on the same ordered scales
 
 A power comparison of two monomials is an order inequality on
@@ -14,7 +9,6 @@ the same ordered scale positions, including a change of the
 ordinary inputs at the reference free values.
 Source: `02-flags.tex:17–49`, `05-elimination.tex:120–131,156–173,283–302`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Factors
@@ -67,25 +61,5 @@ theorem exponential_power_transfer (A : FlagSequence F) (B : FlagSequence G)
     ∀ᶠ i in atTop, exponential ν (B.scale i) ^ N ≤ exponential γ (B.scale i) := by
   simp only [exponential_power_iff] at h ⊢
   exact (exponential_le_one_iff B _).mpr ((exponential_le_one_iff A _).mp h)
-
-theorem moderate.flag_transfer (A : FlagSequence F) (B : FlagSequence G)
-    (h : moderate γ A.scale (exponential ν ∘ A.scale)) :
-    moderate γ B.scale (exponential ν ∘ B.scale) := by
-  obtain ⟨N, both⟩ := h
-  have inv : ∀ᶠ i in atTop, exponential ν (A.scale i) ^ N ≤ exponential (-γ) (A.scale i) := by
-    filter_upwards [both] with i hi
-    rw [exponential_neg]
-    exact hi.2
-  have direct : ∀ᶠ i in atTop, exponential ν (A.scale i) ^ N ≤ exponential γ (A.scale i) :=
-    both.mono fun _ hi => hi.1
-  refine ⟨N, ?_⟩
-  filter_upwards [exponential_power_transfer A B direct, exponential_power_transfer A B inv]
-    with i hi hj
-  rw [exponential_neg] at hj
-  exact ⟨hi, hj⟩
-
-#print axioms exponential_le_one_iff
-#print axioms exponential_power_transfer
-#print axioms moderate.flag_transfer
 
 end Hilbert16.CleanRoom.Factors

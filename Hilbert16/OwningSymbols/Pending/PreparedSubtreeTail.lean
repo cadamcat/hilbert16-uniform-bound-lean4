@@ -1,42 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ColumnPoints
+import Hilbert16.OwningSymbols.PreparedLoss
 import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
 import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.OwningSymbols.Pending.TailRequestedShape
 import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.PreparedLoss
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
 import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Subtrees of prepared packets are tails
 
@@ -346,18 +314,6 @@ private theorem restrictedPacketAtlas_formula (C : PacketCore Tag F n b)
     rw [show (restrictedPacketAtlas Q p π).raw sign α = globalZero Tag (n + k) from
       restrictedRaw_of_not_under (Bg := Q.toPacketAtlas) h]
     exact constant_zero_localPacketFormula C _ (fun _ _ => rfl)
-
-private theorem tailRequested_zeroPrefix {p : Fin m} {π : Space p.val}
-    {R : PacketRequest m n k b} (h : ZeroPrefixTailRequest p π R) :
-    ZeroPrefixTailRequest p π (tailRequested p π R) := by
-  refine ⟨?_, h.2⟩
-  intro sign α hmem
-  simp only [tailRequested, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
-    Prod.mk.injEq] at hmem
-  rcases hmem with hmem | ⟨_, rfl⟩ | ⟨_, rfl⟩
-  · exact h.1 sign α hmem
-  · exact le_rfl
-  · exact le_rfl
 
 private theorem tailRequested_growthExtension {p : Fin m} {π : Space p.val}
     {L R : PacketRequest m n k b} (h : L.GrowthExtension R) :
@@ -1083,11 +1039,6 @@ private def pulledBackMechanism {C Q : PacketCore Tag F n b}
     | .join j' hj' => .join j' hj'
     | .cutoff _ r hr _ _ _ _ => .join r hr
 
-private theorem joinIndex_eq_rec {C : PacketCore Tag F n b} {j₁ j₂ : Fin m}
-    (h : j₁ = j₂) (mch : SourceMechanism C j₁) :
-    (h ▸ mch).joinIndex = mch.joinIndex := by
-  cases h; rfl
-
 private theorem region_eq_of_eq {C : PacketCore Tag F n b}
     {W : PacketRequest m n k b} {ι : Type}
     {A : ControlledPacketTests F b W ι}
@@ -1106,27 +1057,6 @@ private theorem baseline_eq_of_eq {C : PacketCore Tag F n b}
     (mch : SourceMechanism C j₁) (z : ℂ) :
     (hj ▸ mch).baseline sign₂ (A.test i₂) z = mch.baseline sign₁ (A.test i₁) z := by
   cases hi; cases hsign; cases hj; rfl
-
-private theorem pulledBackMechanism_joinIndex {C Q : PacketCore Tag F n b}
-    {S W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)}
-    {B : DifferentiatedPacketBounds A E}
-    {hSW : (S.overlay W).Refines W}
-    {E' : ∀ i, PacketEvaluation Q ((A.weaken hSW rfl).test i)}
-    {B' : DifferentiatedPacketBounds (A.weaken hSW rfl) E'}
-    (hB' : PreparedBoundsOutput B B')
-    (s' : PacketSourceIndex B'.toUniformPacketBounds) :
-    (pulledBackMechanism hB' s').joinIndex = s'.term.mechanism.joinIndex := by
-  unfold pulledBackMechanism
-  by_cases hnone : s'.term.mechanism.joinIndex = none
-  · rw [dite_eq_left hnone, joinIndex_eq_rec, (hB'.sources s' hnone).choose_spec.1, hnone]
-  · rw [dite_eq_right hnone]
-    cases hm : s'.term.mechanism with
-    | cutoff _ _ _ _ _ _ _ =>
-      exact False.elim (hnone (by simp [hm, SourceMechanism.joinIndex]))
-    | join j' hj' =>
-      simp [SourceMechanism.joinIndex]
 
 /-- Construct a single `PacketSource` on `E i` at the merged threshold from a
 source index `s'` of `B'`, using `hB'.sources` in the cutoff case and `.join`
@@ -1299,77 +1229,6 @@ private theorem pulledBackPacketSource_costLower {C Q : PacketCore Tag F n b}
       (B'.source_cost_lower s'.member s'.sign s'.band s'.atom s'.requested s'.word
         s'.word_requested s'.direction s'.index)
 
-private theorem pulledBackPacketSource_base {C Q : PacketCore Tag F n b}
-    {S W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)}
-    {B : DifferentiatedPacketBounds A E}
-    {hSW : (S.overlay W).Refines W}
-    {E' : ∀ i, PacketEvaluation Q ((A.weaken hSW rfl).test i)}
-    {B' : DifferentiatedPacketBounds (A.weaken hSW rfl) E'}
-    (hB' : PreparedBoundsOutput B B')
-    (s' : PacketSourceIndex B'.toUniformPacketBounds)
-    (hq : (pulledBackPacketSource hB' s').mechanism.joinIndex = none) :
-    ∃ s : PacketSourceIndex B.toUniformPacketBounds, s.term.mechanism.joinIndex = none ∧
-      s.member = s'.member ∧ s.sign = s'.sign ∧ s.band = s'.band ∧
-      ∀ z ∈ ((A.test s'.member).geometry.room s'.sign s'.band).domain,
-        ({ comparisons := B.threshold.comparisons ++ B'.threshold.comparisons } :
-          RateThreshold m).Ready (A.test s'.member).path z.re →
-        (pulledBackPacketSource hB' s').value z ≠ 0 →
-          z ∈ s.active ∧ (pulledBackPacketSource hB' s').cost z = s.term.cost z := by
-  have hnone : s'.term.mechanism.joinIndex = none := by
-    rw [← pulledBackMechanism_joinIndex hB' s']
-    exact hq
-  let hs := hB'.sources s' hnone
-  let s := hs.choose
-  have hs_spec := hs.choose_spec
-  refine ⟨s, hs_spec.1, hs_spec.2.1, hs_spec.2.2.1, hs_spec.2.2.2.1, ?_⟩
-  intro z _ _ hne
-  have hza' : z ∈ s'.active := pulledBackValue_active (E := E) (B := B) s' hne
-  refine ⟨hs_spec.2.2.2.2.1 hza', ?_⟩
-  change (if hnone' : s'.term.mechanism.joinIndex = none then
-      (hB'.sources s' hnone').choose.term.cost
-    else s'.term.cost) z = s.term.cost z
-  rw [dite_eq_left hnone]
-
-private theorem pulledBackPacketSource_join {C Q : PacketCore Tag F n b}
-    {S W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)}
-    {B : DifferentiatedPacketBounds A E}
-    {hSW : (S.overlay W).Refines W}
-    {E' : ∀ i, PacketEvaluation Q ((A.weaken hSW rfl).test i)}
-    {B' : DifferentiatedPacketBounds (A.weaken hSW rfl) E'}
-    (hB' : PreparedBoundsOutput B B')
-    (s' : PacketSourceIndex B'.toUniformPacketBounds) (j' : Fin m)
-    (hq : (pulledBackPacketSource hB' s').mechanism.joinIndex = some j') :
-    ∃ s : PacketSourceIndex B.toUniformPacketBounds, s.term.mechanism.joinIndex = some j' ∧
-      s.member = s'.member ∧ s.sign = s'.sign ∧ s.band = s'.band ∧
-      (∀ z ∈ ((A.test s'.member).geometry.room s'.sign s'.band).domain,
-        ({ comparisons := B.threshold.comparisons ++ B'.threshold.comparisons } :
-          RateThreshold m).Ready (A.test s'.member).path z.re →
-        (pulledBackPacketSource hB' s').value z ≠ 0 → z ∈ s.active) ∧
-      B.joinReserve * (s.term.precision * s.term.costLower) ≤
-        B'.joinReserve * ((pulledBackPacketSource hB' s').precision *
-          (pulledBackPacketSource hB' s').costLower) := by
-  have hsome : s'.term.mechanism.joinIndex = some j' := by
-    rw [← pulledBackMechanism_joinIndex hB' s']
-    exact hq
-  have hnot_none : s'.term.mechanism.joinIndex ≠ none := by
-    rw [hsome]
-    exact Option.some_ne_none j'
-  obtain ⟨s, hs_join, hs_mem, hs_sign, hs_band, hs_act, hs_res⟩ := hB'.joins s' j' hsome
-  refine ⟨s, hs_join, hs_mem, hs_sign, hs_band, ?_, ?_⟩
-  · intro z _ _ hne
-    exact hs_act (pulledBackValue_active (E := E) (B := B) s' hne)
-  · change B.joinReserve * (s.term.precision * s.term.costLower) ≤
-      B'.joinReserve * (s'.term.precision *
-        (if hnone : s'.term.mechanism.joinIndex = none then
-          (hB'.sources s' hnone).choose.term.costLower
-        else s'.term.costLower))
-    rw [dite_eq_right hnot_none]
-    exact hs_res
-
 private def preparedSubtreeSourcesPrefix {C Q : PacketCore Tag F n b}
     (M : PreparedPacketEvaluationMap C Q) (p : Fin m) (π : Space p.val)
     {R W : PacketRequest m n k b}
@@ -1538,65 +1397,6 @@ private theorem preparedSubtreeSources_of_not_under {C Q : PacketCore Tag F n b}
       preparedSubtreeSourcesOutside M p π hW A E B B' i sign j α hα word direction hpre := by
   unfold preparedSubtreeSources
   exact dite_eq_right hpre
-
-/-- A cutoff mechanism transported along an equality of bands keeps its cutoff rule. -/
-private theorem cutoff_of_cast {C : PacketCore Tag F n b} {x y : Fin m} (h : x = y)
-    (μ : SourceMechanism C x) (ν : SourceMechanism C y)
-    (hμ : (h ▸ μ : SourceMechanism C y) = ν) (c : C.Cutoff)
-    (hν : ∃ r' hr' hd' hl' cos' hc', ν = SourceMechanism.cutoff c r' hr' hd' hl' cos' hc') :
-    ∃ r' hr' hd' hl' cos' hc', μ = SourceMechanism.cutoff c r' hr' hd' hl' cos' hc' := by
-  obtain ⟨r, hr, hd, hl, cos, hc, rfl⟩ := hν
-  cases h
-  exact ⟨r, hr, hd, hl, cos, hc, hμ⟩
-
-/-- A pulled-back source whose mechanism is a cutoff of rule `c` is the pullback of a cutoff
-source of the packet with the same rule, member, sign, band and cost. -/
-private theorem pulledBackPacketSource_rule {C Q : PacketCore Tag F n b}
-    {S W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)}
-    {B : DifferentiatedPacketBounds A E}
-    {hSW : (S.overlay W).Refines W}
-    {E' : ∀ i, PacketEvaluation Q ((A.weaken hSW rfl).test i)}
-    {B' : DifferentiatedPacketBounds (A.weaken hSW rfl) E'}
-    (hB' : PreparedBoundsOutput B B')
-    (s' : PacketSourceIndex B'.toUniformPacketBounds) (c : C.Cutoff)
-    (μ : SourceMechanism C s'.band)
-    (hμ : (pulledBackPacketSource hB' s').mechanism = μ)
-    (hcut : ∃ r' hr' hd' hl' cos' hc', μ = SourceMechanism.cutoff c r' hr' hd' hl' cos' hc') :
-    ∃ s : PacketSourceIndex B.toUniformPacketBounds,
-      (∃ r' hr' hd' hl' cos' hc',
-        s.term.mechanism = SourceMechanism.cutoff c r' hr' hd' hl' cos' hc') ∧
-      s.member = s'.member ∧ s.sign = s'.sign ∧ s.band = s'.band ∧
-      ∀ z ∈ ((A.test s'.member).geometry.room s'.sign s'.band).domain,
-        ({ comparisons := B.threshold.comparisons ++ B'.threshold.comparisons } :
-          RateThreshold m).Ready (A.test s'.member).path z.re →
-        (pulledBackPacketSource hB' s').value z ≠ 0 →
-          z ∈ s.active ∧ (pulledBackPacketSource hB' s').cost z = s.term.cost z := by
-  by_cases hnone : s'.term.mechanism.joinIndex = none
-  · let hs := hB'.sources s' hnone
-    let s := hs.choose
-    have hs_spec := hs.choose_spec
-    have hpm : pulledBackMechanism hB' s' = hs_spec.2.2.2.1 ▸ s.term.mechanism := by
-      unfold pulledBackMechanism
-      exact dite_eq_left hnone
-    refine ⟨s, cutoff_of_cast hs_spec.2.2.2.1 s.term.mechanism μ (hpm.symm.trans hμ) c hcut,
-      hs_spec.2.1, hs_spec.2.2.1, hs_spec.2.2.2.1, ?_⟩
-    intro z _ _ hne
-    have hza' : z ∈ s'.active := pulledBackValue_active (E := E) (B := B) s' hne
-    refine ⟨hs_spec.2.2.2.2.1 hza', ?_⟩
-    change (if hnone' : s'.term.mechanism.joinIndex = none then
-        (hB'.sources s' hnone').choose.term.cost
-      else s'.term.cost) z = s.term.cost z
-    rw [dite_eq_left hnone]
-  · exfalso
-    have h1 : (pulledBackPacketSource hB' s').mechanism.joinIndex =
-        s'.term.mechanism.joinIndex :=
-      pulledBackMechanism_joinIndex hB' s'
-    rw [hμ] at h1
-    obtain ⟨r', hr', hd', hl', cos', hc', hμc⟩ := hcut
-    rw [hμc] at h1
-    exact hnone h1.symm
 
 /-- The selected packet column already controls every term of a literal
 subtree, including the part on the preceding collar. Outside the subtree
@@ -1869,11 +1669,6 @@ def PreparedDomainsStable {C Q : PacketCore Tag F n b} (M : PreparedPacketEvalua
     ∀ {T : PacketTest F n b W'} (E : PacketEvaluation C T),
       (M.evaluateOverlay hW (E.weaken h)).domain = (M.evaluateOverlay hW' E).domain
 
-theorem identityDomainsStable (C : PacketCore Tag F n b) :
-    PreparedDomainsStable (PreparedPacketEvaluationMap.identity C) := by
-  intro S W W' hW hW' h hB T E
-  rfl
-
 /-- At fixed backstep, the subtree inherits the domain law of the prepared map. Source: 04-calculus.tex:93–109,101–127,245–313. -/
 theorem preparedSubtreeEval_weaken {C Q : PacketCore Tag F n b}
     (M : PreparedPacketEvaluationMap C Q)
@@ -2049,78 +1844,5 @@ def preparedSubtreeBoundsFromInput
   preparedSubtreeBounds M p π hR hW A E B B' hB' hlog κ c hκ hc hcut hjoin
 
 end
-
-/-- The subtree of a packet `Q` with a prepared evaluation map from `C` under the label
-`⟨p, π⟩` is a tail of `C`, when the preparation keeps guarded uses, the non-terminal raws of
-`Q` under the prefix are local formulas in the atoms of `C`, `Q` keeps the logarithms of `C`,
-the same prepared output bounds have a fixed linear transport at every numerical loss level,
-and the preparation is monotone.
-Source: 04-calculus.tex:101–127,245–313,356–402. -/
-theorem preparedSubtreeTail_exists (C : PacketCore Tag F n b) (D : PacketData C)
-    {Q : PacketCore Tag F n b} (M : PreparedPacketEvaluationMap C Q)
-    (stable : PreparedDomainsStable M) (p : Fin m)
-    (hp : 0 < p.val) (π : Space p.val)
-    (hguard : ∀ R : PacketRequest m n k b, TailUsesGuarded R → TailUsesGuarded (M.prepare R))
-    (hformula : ∀ sign α, UnderPrefix p π α → α.1.val ≠ m →
-      ∃ f : PacketFormula C, LocalPacketFormula C (Q.raw sign α) f)
-    (hlog : Q.logarithm = C.logarithm) (hbounds : LinearLossTransport M)
-    (hmono : ∀ R R' : PacketRequest m n k b, R.Refines R' → (M.prepare R).Refines (M.prepare R'))
-    (hfits : ∃ X : ItemDomainLists m n b, ∀ R R' : PacketRequest m n k b, R.Refines R' →
-      DemandItemFits C X R R' (M.prepare (tailRequested p π R)) (M.prepare (tailRequested p π R')))
-    (hfloor : ∃ Lst : List (Set (ComplexSpace n)), (∀ U ∈ Lst, U ∈ nhds (fun j => (b j : ℂ))) ∧
-      (∀ U ∈ Lst, IsOpen U) ∧
-      ∀ E : PacketRequest m n k b, E.ItemFree (PacketRequest.rootPair p π) →
-        DemandFloor C Lst E (M.prepare (tailRequested p π E)))
-    {g : Bool → LiftedFunction Tag (n + k)} (hg : ∀ sign, Q.raw sign ⟨p.castSucc, π⟩ = g sign) :
-    ∃ T : PacketTailCore C D p π g, T.KeepsOrders := by
-  refine ⟨{
-    atlas := restrictedPacketAtlas Q p π
-    root_eq := fun sign => by
-      change restrictedRaw Q.toPacketAtlas p π sign ⟨p.castSucc, π⟩ = g sign
-      rw [restrictedRaw_of_under (Bg := Q.toPacketAtlas) (underPrefix_root p π), hg sign]
-    prefix_support := fun sign ν hne j hj => by
-      by_contra hnc
-      apply hne
-      change (restrictedArray Q.toPacketAtlas p π sign).coeff ν = 0
-      rw [restrictedArray_coeff]
-      rw [ite_eq_right]
-      intro hall
-      exact hnc (hall j hj)
-    formula := restrictedPacketAtlas_formula C p π hformula
-    demand := fun R _ => M.prepare (tailRequested p π R)
-    demand_refines := fun R _ => M.refines (tailRequested p π R)
-    demand_guarded := fun R _ hG => hguard (tailRequested p π R) hG
-    demand_loose := fun R _ => RequestControlsLoose.of_controlsSame
-      ((M.controlsSame (tailRequested p π R)).trans
-        ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩)
-    demand_raiseSideWeight := fun R _ W => M.prepare_raiseSideWeight (tailRequested p π R) W
-    demand_transitions := fun L R _ _ =>
-      M.prepare_transitions (tailRequested p π L) (tailRequested p π R)
-    demand_growthExtension := fun L R _ _ hExt =>
-      M.prepare_growthExtension _ _ (tailRequested_growthExtension hExt)
-    demand_mono := fun _ _ _ _ h => hmono _ _ (tailRequested_mono p π h)
-    demand_itemFits := hfits.elim fun X hX => ⟨X, fun L R _ _ h => hX L R h⟩
-    demand_floor := hfloor.elim fun Lst h => ⟨Lst, h.1, h.2.1, fun E _ hE => h.2.2 E hE⟩
-    evaluate := fun R _ W hW _ E => preparedSubtreeEval M p π hW E
-    evaluate_weaken := fun _ _ _ _ hW hW' h hB _ E =>
-      preparedSubtreeEval_weaken M stable p π hW hW' h hB E
-    demand_sameShape := fun _ _ _ _ h => (M.growthControlInvariant _ _ (tailRequested_sameShape p π h)).2
-    growth_sameShape := fun L L' h K => by
-      simp only [(M.growthControlInvariant _ _ (tailRequested_sameShape p π h)).1 K]
-    growth := fun L K => |M.growthTransport (tailRequested p π L) K|
-    growth_raiseSideWeight := fun L W K =>
-      congrArg abs (M.growthTransport_raiseSideWeight (tailRequested p π L) W K)
-    growthOfBase := fun R _ W hW _ A E L _ K hLR hK =>
-      preparedSubtree_growthOfBase M p π hW A E K hLR hK
-    sideNeed := fun R K => M.sideNeed (tailRequested p π R) K
-    sideNeed_raiseSideWeight := fun R W K =>
-      M.sideNeed_raiseSideWeight (tailRequested p π R) W K
-    bounds := fun R hR _ W hW ι A E B K hK hside => by
-      obtain ⟨B', hB'⟩ := hbounds ι (tailRequested p π R) W hW A E K B hK hside
-      obtain ⟨κ, c, hκ, hc, hcut, hjoin⟩ := hB'.loss_transport
-      exact ⟨preparedSubtreeBounds M p π hR hW A E B B' hB' hlog
-        κ c hκ hc hcut hjoin⟩
-  }, fun R _ => ⟨(M.controlsSame (tailRequested p π R)).jetOrder,
-      (M.controlsSame (tailRequested p π R)).taylorOrder⟩⟩
 
 end Hilbert16.OwningSymbols

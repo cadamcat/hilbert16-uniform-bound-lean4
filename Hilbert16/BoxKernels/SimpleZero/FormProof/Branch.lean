@@ -1,27 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.BranchData
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.SuppCompact
 import Hilbert16.BoxKernels.SimpleZero.FormProof.BranchDynamics
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.OriginRoot
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.BbarPath
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.FiniteNet
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.OnBranch
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.OrdStateBounded
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.OriginRoot
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.PhysSize
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.RateLower
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ReadingsAnalytic
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ReadingsRegular
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.RealizedGap
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.SuppCompact
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.SuppPath
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.TubeOpen
-import Hilbert16.BoxKernels.SimpleZero.FormProof.RootHyp
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Root branches of a zero-exponent simple-root box
 

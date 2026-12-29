@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Atlas.TaggedAtlasCover
-import Hilbert16.RegularSubdivision.BoxRegularity
-import Hilbert16.RegularSubdivision.Init.InitialScalarCover
-import Hilbert16.RegularSubdivision.Pending.AnnulusRegionChoice
-import Hilbert16.RegularSubdivision.Pending.RootBoxChoice
 import Hilbert16.RegularSubdivision.RegularRoomSubdivision
-import Hilbert16.RegularSubdivision.TaggedCover
+import Hilbert16.RegularSubdivision.Atlas.TaggedAtlasCover
 import Hilbert16.RegularSubdivision.WSplit.WeightedBand
-import Hilbert16.ResonantRedo.AnnulusTolerance
 import Hilbert16.ResonantRedo.LinearZoneRedo
-import Hilbert16.ResonantRedo.RegularLaterFrame
-import Hilbert16.ResonantRedo.RegularRedo
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.ResonanceMargins
 /-! # The pieces of the one-redo cover
 
 The regular cover at a quarter of the final tolerance consists of

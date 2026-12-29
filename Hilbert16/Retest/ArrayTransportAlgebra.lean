@@ -1,12 +1,5 @@
 import Hilbert16.Retest.ArrayAlgebra
 import Hilbert16.Retest.ArrayTransport
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.FiniteJet
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Compatible support bounds and additive array extraction
 
@@ -175,14 +168,5 @@ theorem jetTransport_zero {B : Set (FlagExponent n)}
   (jetTransportHom hB hpos φ word weight).map_zero
 
 end CoefficientArray
-
-#print axioms coefficientTransport_enlarge_raw
-#print axioms coefficientTransport_raw_independent
-#print axioms CoefficientArray.transport_coeff_of_support_subset
-#print axioms CoefficientArray.transport_zero
-#print axioms CoefficientArray.transport_add
-#print axioms CoefficientArray.transportHom
-#print axioms CoefficientArray.jetTransportHom
-#print axioms CoefficientArray.jetTransport_zero
 
 end Hilbert16.Retest

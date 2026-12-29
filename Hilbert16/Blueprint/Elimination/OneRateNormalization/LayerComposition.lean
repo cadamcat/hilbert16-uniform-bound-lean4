@@ -1,15 +1,7 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFieldTaylor
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalIndex
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFieldTaylor
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalIndex
 
 /-!
 # `layerComposition`

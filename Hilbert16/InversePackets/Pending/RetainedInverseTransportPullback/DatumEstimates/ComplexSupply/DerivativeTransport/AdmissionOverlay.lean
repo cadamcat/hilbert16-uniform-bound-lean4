@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.DerivativeTransport.Overlay
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Admission under the base reading of an overlay -/
 
 noncomputable section
@@ -37,7 +28,5 @@ theorem datumOverlayFamily_admitted {S W : PacketRequest m n k b}
       ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩⟩
   · intro i
     exact congrArg (datumOverlayTest (S' := S) (Q' := W)) (early.reads i)
-
-#print axioms datumOverlayFamily_admitted
 
 end Hilbert16.InversePackets.DatumEstimates

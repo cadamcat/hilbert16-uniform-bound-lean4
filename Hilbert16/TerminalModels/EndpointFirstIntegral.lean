@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.AnalyticStateDifference
 import Hilbert16.TerminalModels.ConstantStateFlows
-import Hilbert16.TerminalModels.EndpointFlows
 /-! # First-integral identities at independently proposed physical endpoints -/
 
 noncomputable section
@@ -106,7 +103,5 @@ theorem endpoint_first_integral_factor {V : PolynomialVectorField} {e : Space 4}
     have h := (hroom x hx).2.1
     rw [hright, hbase, hconserved x hG] at h
     simpa only [Z, Fin.snoc_last, mul_comm] using h
-
-#print axioms endpoint_first_integral_factor
 
 end Hilbert16.TerminalModels

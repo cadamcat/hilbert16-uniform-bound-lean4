@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarPaths
 import Hilbert16.CleanRoom.Calculus.FarSequence
+import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
 import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.LocalElimination.TestLaws
 /-! # The chart identity of a restriction of a framed core
 
 A core whose real scales and backgrounds are those of a chart, and whose real room holds a tail of the references of the
@@ -24,7 +11,6 @@ the scales and backgrounds of the chart and a tail of the references, is identif
 (`fieldFlagIdentity_of_framed`), the converse of `RootCertificate.framed`.
 Source: `02-flags.tex:25–49,92–105`; `04-calculus.tex:223–241,1107–1125`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,12 +71,6 @@ theorem fieldFlagIdentity_of_framed {X : RealPacketField Tag F n b} {C : RealFla
     rfl
   covered := covered
 
-/-- Forward free rooms pass to a larger free room, also of a core with other tags. -/
-theorem forwardFreeRoom_mono {Tag' : Type} {K : PacketCore Tag F n b} {K' : PacketCore Tag' F n b}
-    (h : Hilbert16.LocalElimination.RootForwardFreeRoom K)
-    (sub : K.freeDomain ⊆ K'.freeDomain) : Hilbert16.LocalElimination.RootForwardFreeRoom K' :=
-  FarPathFree.mono h sub
-
 /-- The free room of a field inside a chart lies in the free room of the chart. -/
 theorem free_subset_of_fieldFlag {P : RealPacketField Tag F n b} {C : RealFlagCoordinates F n b}
     (h : FieldFlagIdentity P C) : P.core.freeDomain ⊆ C.freeDomain := fun v hv => by
@@ -99,18 +79,5 @@ theorem free_subset_of_fieldFlag {P : RealPacketField Tag F n b} {C : RealFlagCo
     · simpa only [Fin.append_left] using P.core.ordinary_contains
     · simpa only [Fin.append_right] using hv
   simpa only [Fin.append_right] using (h.domain mem).2
-
-/-- A far region inside the free room of a field lies in the free rooms of the field and of its chart. -/
-theorem far_inter_of_fieldFlag {P : RealPacketField Tag F n b} {C : RealFlagCoordinates F n b}
-    (h : FieldFlagIdentity P C) {T : ℝ} (region : farFree F T ⊆ P.core.freeDomain) :
-    farFree F T ⊆ P.core.freeDomain ∩ C.freeDomain := fun _ hv =>
-  ⟨region hv, free_subset_of_fieldFlag h (region hv)⟩
-
-#print axioms referencesRegime
-#print axioms covered_of_restriction
-#print axioms fieldFlagIdentity_of_framed
-#print axioms forwardFreeRoom_mono
-#print axioms free_subset_of_fieldFlag
-#print axioms far_inter_of_fieldFlag
 
 end Hilbert16.CleanRoom

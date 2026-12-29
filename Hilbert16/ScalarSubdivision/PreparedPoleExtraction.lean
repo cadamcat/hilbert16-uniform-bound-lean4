@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleCorrectionBounds
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedFarEstimates
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRadiusRegularity
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.PoleCorrectionBounds
 /-! # Exact extraction labels and small pole ratios on physical far pieces -/
 
 noncomputable section
@@ -96,7 +75,5 @@ theorem PreparedPoleBand.far_pole_extraction_data (E : PreparedPoleBand f F j i 
     · have hfar : H * s < (P.coordinate x).2 := by
         simpa only [hlabel, radiusFarCondition] using hcut
       exact upper_radius_ratio hKpos hHpos hs hcomp.2 hfar
-
-#print axioms PreparedPoleBand.far_pole_extraction_data
 
 end Hilbert16.ScalarSubdivision

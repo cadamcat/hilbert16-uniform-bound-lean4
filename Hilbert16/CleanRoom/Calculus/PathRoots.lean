@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.TaylorProducts
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # One root for each complex input along one free path
 
 In the later bands a sheet carries the free path of its test. The last free logarithm is the exponential of
@@ -13,7 +6,6 @@ the time, so the free inputs near the path determine the time, and the Taylor ce
 near times almost agree. The root recorded by one path at one complex input is therefore unique.
 Source: `02-flags.tex:288–304`; `04-calculus.tex:223–231,825–855,889–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -241,11 +233,5 @@ theorem pathRoot_unique (n k M broad : ℕ) (orders : broad + 2 ≤ M) {power K 
   obtain ⟨height, height0, unique⟩ := pathRoot_unique_cross n k M broad orders power0 K1
   exact ⟨height, height0, fun X order_ broad_ power_ height_ regular E t path sign w x x' h h' =>
     unique X order_ broad_ power_ height_ regular E E t t path sign w x x' h h' h'.zero h.zero⟩
-
-#print axioms closeTimes_near
-#print axioms time_of_last
-#print axioms pathTolerance_positive
-#print axioms pathRoot_unique_cross
-#print axioms pathRoot_unique
 
 end Hilbert16.CleanRoom

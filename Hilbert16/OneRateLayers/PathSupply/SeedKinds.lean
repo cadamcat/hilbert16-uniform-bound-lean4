@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.OneRateLayers.PathSupply.PathStart
 /-!
 # Comparison kinds of seed thresholds
@@ -34,20 +32,5 @@ theorem standardKind_of_chartComparison {e : RateExpression m × ℝ} (h : Chart
   rcases h with ⟨j, hj⟩ | ⟨i, j, hij, hj⟩
   · exact Or.inl ⟨j, hj⟩
   · exact Or.inr (Or.inr (Or.inl ⟨i, j, hij, hj⟩))
-
-/-- Rate expressions only see the reference logarithms of a path. -/
-theorem eval_withStart (P : FreePath F) (s : ℝ) (hs : P.start ≤ s) (hsa : s < P.anchor)
-    (e : RateExpression m) : e.eval (FreePath.withStart P s hs hsa) = e.eval P := by
-  induction e with
-  | constant c => rfl
-  | logarithm j => rfl
-  | scale j => rfl
-  | speed j => rfl
-  | add a b iha ihb => simp only [RateExpression.eval, iha, ihb]
-  | mul a b iha ihb => simp only [RateExpression.eval, iha, ihb]
-  | inv a iha => simp only [RateExpression.eval, iha]
-  | exp a iha => simp only [RateExpression.eval, iha]
-  | log a iha => simp only [RateExpression.eval, iha]
-  | sinceAnchor => rfl
 
 end Hilbert16.OneRateLayers.PathSupply

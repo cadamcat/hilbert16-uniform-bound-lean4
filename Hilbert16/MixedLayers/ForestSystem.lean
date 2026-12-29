@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Carleman
-import Hilbert16.MixedLayers.CarlemanBasic
-import Hilbert16.MixedLayers.ForestCosts
-import Hilbert16.MixedLayers.ForestOps
-import Hilbert16.MixedLayers.ForestSplit
-import Hilbert16.MixedLayers.ForestTrees
 import Hilbert16.MixedLayers.ForestValues
-import Hilbert16.MixedLayers.Forests
+import Hilbert16.MixedLayers.Pending.ForestTreeValue
+import Hilbert16.MixedLayers.Carleman
+import Hilbert16.MixedLayers.ForestSplit
 import Hilbert16.MixedLayers.Pending.ConvolutionEntire
 import Hilbert16.MixedLayers.Pending.ForestTreeBijective
-import Hilbert16.MixedLayers.Pending.ForestTreeValue
 /-!
 # The forest values of a mixed scalar field
 

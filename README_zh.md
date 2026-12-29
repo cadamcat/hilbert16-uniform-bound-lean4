@@ -5,10 +5,10 @@
 极限环一致有界性的 Lean 4 证明：对每个次数 `d`，存在一个统一的上界，使得次数不超过 `d` 的每个平面实多项式向量场，极限环的个数都不超过它。这正是希尔伯特第十六问题第二部分所问的一致上界。定理断言这样的上界存在，但不给出具体数值。
 
 - **作者：** Yao Xu（[@cadamcat](https://github.com/cadamcat)）。
-- **版本：** v1.0.0。
+- **版本：** v1.1.0。
 - **日期：** 2026 年 12 月 29 日。
 - **数学证明：** OpenAI，*Uniform bounds for planar polynomial limit cycles*（2026 年 9 月 24 日），[PDF 与 LaTeX 源文件](https://github.com/openai/math/tree/main/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026)。数学证明属于 OpenAI。
-- **形式化：** 论文主定理及其证明所需全部内容的完整 Lean 4 证明，沿着论文的论证，从定义一直做到最后的计数。`Hilbert16/` 中的 20,005 个文件、约 380 万行 Lean 代码是为本仓库编写的；取自其他库的片段列在 [THIRD_PARTY.md](THIRD_PARTY.md) 中。
+- **形式化：** 论文主定理及其证明所需全部内容的完整 Lean 4 证明，沿着论文的论证，从定义一直做到最后的计数。`Hilbert16/` 中的 14,172 个文件、约 250 万行 Lean 代码是为本仓库编写的；取自其他库的片段列在 [THIRD_PARTY.md](THIRD_PARTY.md) 中。
 - 开发过程中使用了 AI 辅助；所有证明都由 Lean 4 内核检查。
 
 ## 陈述
@@ -61,11 +61,9 @@ theorem Hilbert16.Blueprint.main : Hilbert16.Statement
 | --- | --- |
 | Lean | `v4.34.1`（[lean-toolchain](lean-toolchain)） |
 | Mathlib | `d13f23b723b8a846827a245b89c10fc7d3f11612`（[lake-manifest.json](lake-manifest.json)） |
-| 编译的 Lean 文件 | 20,190 = `Hilbert16/` 中 20,005 个 + `OAI/` 中 108 个 + `Schoenflies/` 中 76 个 + 根文件 `Hilbert16.lean` |
-| 规模（含注释和空行） | 约 390 万行，其中 `Hilbert16/` 约 380 万行 |
-| 使用 Mathlib 缓存，其余从零构建 | 在 16 个核心（AMD Zen 4，最高 5.7 GHz）、28 GB 内存上约 2.5 小时 |
-
-先从零编译全部文件，然后在其中七个文件原本的空行上各加了一行注明来源的注释。这七个文件重新编译后，结果与之前逐字节相同。
+| 编译的 Lean 文件 | 14,357 = `Hilbert16/` 中 14,172 个 + `OAI/` 中 108 个 + `Schoenflies/` 中 76 个 + 根文件 `Hilbert16.lean` |
+| 规模（含注释和空行） | 约 260 万行，其中 `Hilbert16/` 约 250 万行 |
+| 使用 Mathlib 缓存，其余从零构建 | 在 16 个核心（AMD Zen 4，最高 5.7 GHz）、28 GB 内存上约 1.9 小时 |
 
 安装 [elan](https://github.com/leanprover/elan) 后，在仓库目录中运行：
 
@@ -98,18 +96,27 @@ lake env path/to/comparator comparator.json
 
 ## 独立检查
 
-这些检查都针对 v1.0.0 的 Lean 文件，使用上述构建得到的编译结果。
+这些检查都针对 v1.1.0 的 Lean 文件，使用上述构建得到的编译结果。
 
-- **Comparator**，在 landrun 沙箱中运行：通过。`Hilbert16.Blueprint.main` 的陈述与 `LimitCycleChallenge.lean` 中的完全一致，只用到那三条公理，nanoda 和 Lean 内核都接受这个证明。用时约 1 小时，内存约 28 GB。
-- **内核重放**：通过。Lean 内核把全部 31,455 个编译结果中证明可以用到的每一条声明重新检查了一遍，共一百多万条，包括 Mathlib 和 Lean 自带库中的声明。5 个进程并行，用时约 18 分钟，内存约 21 GB。
-- 对 `Hilbert16.Blueprint.Main` 运行 **`leanchecker --fresh`**：通过。用时约 56 分钟，内存约 20 GB。
+- **Comparator**，在 landrun 沙箱中运行：通过。`Hilbert16.Blueprint.main` 的陈述与 `LimitCycleChallenge.lean` 中的完全一致，只用到那三条公理，nanoda 和 Lean 内核都接受这个证明。用时约 1 小时，内存约 27 GB。
+- **内核重放**：通过。Lean 内核把全部 25,622 个编译结果中证明可以用到的每一条声明重新检查了一遍，共一百多万条，包括 Mathlib 和 Lean 自带库中的声明。5 个进程并行，用时约 14 分钟，内存约 21 GB。
+- 对 `Hilbert16.Blueprint.Main` 运行 **`leanchecker --fresh`**：通过。用时约 46 分钟，内存约 17 GB。
+
+## 相对 v1.0.0 的变化
+
+定理和它的陈述没有变：`Hilbert16/Challenge.lean`、`LimitCycleChallenge.lean`、`Submission.lean` 和 `comparator.json` 都原样保留。`Hilbert16/` 整体变短了：文件从 20,005 个减到 14,172 个，代码从约 380 万行减到约 250 万行。
+
+- **删去的内容：** 定理没有用到的 33,662 条声明，连同只含这类声明的 5,833 个文件；同一文件的其他导入已经带入的导入行；`#print axioms` 行，以及与 lakefile 重复的选项。
+- **没有改写：** 除了导入行和一行 `open`，每个文件都是 v1.0.0 的文件删去若干行的结果。
+- **编译结果的比较：** v1.1.0 共有 206,635 条声明，包括自动生成的。其中 205,393 条与 v1.0.0 中的完全相同，陈述和证明项都一样；252 条只有约束变量的名字不同；19 条只差一处内核会忽略的标注；964 条在把 Lean 如今改在另一个模块中生成的自动辅助引理与原来的对应起来之后相同。其余 7 条是六个宏和一条自动生成的引理，定理没有用到它们。
+- **仍可查阅：** 删去的结果都在标签 [v1.0.0](https://github.com/cadamcat/hilbert16-uniform-bound-lean4/tree/v1.0.0) 中。
+- **MAP.md：** 表中原来列出的声明如已删去，就换成定理用到的其他声明。2.7、5.2 和 5.6 三条由 "states it" 改为 "in part"，因为完整写出这三条的声明并没有被定理用到，已经删去。
 
 ## 阅读证明
 
-[MAP.md](MAP.md) 按编号列出论文中的陈述和与之对应的 Lean 声明。Lean 文件的注释以 LaTeX 文件名加行号引用论文，例如 `03-separation.tex:222–254`。少数注释引用的是两篇论文纯文本版的行号，这两个文本不在仓库中：
+[MAP.md](MAP.md) 按编号列出论文中的陈述和与之对应的 Lean 声明。Lean 文件的注释以 LaTeX 文件名加行号引用论文，例如 `03-separation.tex:222–254`。少数注释引用的是一篇论文纯文本版的行号，这个文本不在仓库中：
 
 - `refs/lion-rolin-1997-aif-1583.txt`：J.-M. Lion、J.-P. Rolin，*Théorème de préparation pour les fonctions logarithmico-exponentielles*，Annales de l'Institut Fourier 47 (1997)，859–884。
-- `refs/opris-2023-jla-450.txt`：A. Opris，*On preparation theorems for ℝ_an,exp-definable functions*，Journal of Logic & Analysis 15:1 (2023)，1–50。
 
 `Main.lean` 分四步完成证明。固定正方形中的双曲周期轨道，除去个数由次数控制的一部分，都由有限多个解析方程组之一表示（`matching_systems`）。对参数的每个取值，这种方程组的解集的连通分支个数有界（`projection_count`）。按这些分支清点所表示的轨道，就得到正方形中双曲周期轨道个数的上界（`matching_count`）。最后，平面的缩放和向量场的微小旋转把任意有限多个极限环化为这一情形（`finite_selection_scaling`、`finite_selection_rotation`）。
 

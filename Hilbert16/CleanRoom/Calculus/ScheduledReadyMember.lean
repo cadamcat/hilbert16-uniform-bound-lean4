@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
 import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.RequestUnion
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The retained-angle preparation passes to a native member
 
 The common demand pays the selected member's earlier reference and the
@@ -24,7 +8,6 @@ angle and the latter halves it, so their union pays the half angle.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -99,7 +82,5 @@ theorem scheduledHalfInputs_of_context (plans : ScheduledPlanClasses D) (parent 
   change min (Q.maximumJoinEpsilon j) ((D.plan U).working.maximumJoinEpsilon j) = _
   rw [half j ((joins U).symm ▸ held), angles, paid j held, min_eq_left]
   linarith [U.maximumJoinEpsilon_positive j]
-
-#print axioms scheduledHalfInputs_of_context
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

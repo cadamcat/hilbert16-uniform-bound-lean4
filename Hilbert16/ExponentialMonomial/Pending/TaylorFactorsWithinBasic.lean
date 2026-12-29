@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # The original finite Taylor operations preserve an allowed factor set -/
 
 noncomputable section

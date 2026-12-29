@@ -1,23 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
 /-! # Sources of an output raw from finite families of member sources
 
 The members' prefixes which the output reads are demanded by the source request: where a raw
@@ -27,7 +9,6 @@ the same occurrence. The source decomposition of an output raw needs of the memb
 families of supported sources whose sums are the members' defects on the output's paid region.
 Source: `03-separation.tex:91–147,174–205`, `04-calculus.tex:95–127,407–452,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -187,9 +168,5 @@ theorem raw_sourceDecomposition_families (sign : Bool) (j : Fin m) (α : Space j
       Or.inr ⟨x.1, x.2.1, x.2.2, r, rfl, HEq.rfl⟩, _, rfl⟩
 
 end Decomposition
-
-#print axioms sourceRequest_mainDemandAt
-#print axioms sourceRegion_member
-#print axioms raw_sourceDecomposition_families
 
 end Hilbert16.CleanRoom.PositiveAnalytic

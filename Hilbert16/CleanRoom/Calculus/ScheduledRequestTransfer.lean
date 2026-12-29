@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledCloseChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledGuardTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledListReservations
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-! # The later request of a solved list preserves the held conditions
 
 The new uses of a truncation lie on the fringe of its own band.
@@ -21,7 +12,6 @@ retains these conditions.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,141–158,280–304,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -92,8 +82,5 @@ theorem KeptItems.PreservesEntry.oldDemand (preserve : kept.PreservesEntry k b)
       · exact (Finset.notMem_empty _ empty).elim
     · rw [(holds x).normalizations] at new
       exact (Finset.notMem_empty _ new).elim
-
-#print axioms entry_closeChildren
-#print axioms KeptItems.PreservesEntry.oldDemand
 
 end Hilbert16.CleanRoom.Series

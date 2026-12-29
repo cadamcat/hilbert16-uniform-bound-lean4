@@ -1,18 +1,6 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveA.Pending.FieldSchwarz
 import Hilbert16.AdditiveA.Pending.LateralFieldRoom
+import Hilbert16.AdditiveA.Pending.FieldSchwarz
 import Hilbert16.AdditiveA.Pending.LateralProfileRoom
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The field and its state Lipschitz constant for small amplitudes
 

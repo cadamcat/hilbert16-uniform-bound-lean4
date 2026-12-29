@@ -1,63 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.LocalElimination.Source.MixedForwardRoom
-import Hilbert16.LocalElimination.Source.PassiveRooms
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Dispersal
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableInstance
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.MixedClockPrimary
-import Hilbert16.MixedLayers.Pending.RetestMixedRegime
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedInstance
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
-import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ChargeUnusedSeams
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ChargeUnusedSlots
+import Hilbert16.LocalElimination.Source.PassiveRooms
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.ChargeUnusedSeams
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PresentationIgnoredSlots
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SourceChargeCharts
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedMixedFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedReplay
 /-! # The replay of a mixed primitive with comparable clocks
 
@@ -67,7 +19,6 @@ is not used by a clock or by the logarithm row of a node of a clock, so the
 charge values do not read it.
 Source: `08-mixed.tex:209–517,1366–1423`, `04-calculus.tex:1107–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -121,32 +72,5 @@ theorem _root_.Hilbert16.MixedLayers.MixedChargeChart.Source.value_unused {m n k
   | separated compatible X => exact unused.separated X compatible ν hν
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {C : RealFlagCoordinates F n b}
-
-/-- A primitive with comparable clocks is replayed by the charge construction.
-Source: `08-mixed.tex:209–517,1366–1423`, `04-calculus.tex:1107–1144`. -/
-theorem chargeReplay (G : MixedTreeCoefficients spec) (Q : MixedClusterCalculus)
-    (compatible : (mixedTreeSize G).Compatible cert) (A : PrimitiveFlagMap (.mixed spec cert) C)
-    (word : List (Fin a)) (order : (mixedRegime A).order = .eq) : PrimitiveReplay A word := by
-  intro P B S free eligible D maps scales sub strict references A' arguments
-  obtain ⟨R,node,_⟩ := exists_passiveRetest_on_chart eligible maps scales sub strict references arguments
-  have order' : (mixedRegime A').order = .eq :=
-    (congrArg MixedRegime.order (retest_mixedRegime R (mixed_clock_primary A) (mixed_clock_primary A'))).trans order
-  obtain ⟨X',source⟩ := exists_charge_source G Q compatible word A' order'
-  have unused (j : Fin S.scaleCount) (inserted : j ∉ range S.oldNode) : MixedClocksUnusedAt A' j :=
-    retest_clocks_unused R j (node.symm ▸ inserted)
-  exact ⟨_,_,X'.dispersal X'.array rfl,
-    ⟨.charge X' compatible,chargeMixed_forwardFreeSet X',
-      fun parent => PrimitiveRooms.comparable_slice X'.passage (X'.baseData.restrict X'.radius X'.radius_pos)
-        (passive_of_projected arguments) X'.reference parent,
-      charge_chartFramed_with_cohortPlanTrace X'⟩,
-    fun W T Ev => X'.unused_on_plan S.oldNode
-      (by_contra fun outside => (unused _ outside).ne_lead rfl)
-      (fun j inserted => source.value_unused (unused j inserted)) W Ev
-      ⟨rfl,X'.extension,flagChartRegular X'.extension,HEq.rfl,HEq.rfl,fun _ _ => HEq.rfl⟩,
-    ⟨X'.boxRoom,X'.boxRoom_open,X'.germ_mem_boxRoom,fun j inserted => X'.unusedFamily (unused j inserted).ne_lead
-      (source.value_unused (unused j inserted))⟩⟩
-
-#print axioms retest_clocks_unused
-#print axioms chargeReplay
 
 end Hilbert16.CleanRoom.Refinement

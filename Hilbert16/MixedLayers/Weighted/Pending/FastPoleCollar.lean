@@ -1,31 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleSlope
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
 /-!
 # The sweeps on an active exceptional entering collar
 -/
@@ -180,15 +153,6 @@ private theorem chartComparison_monotoneOn {P : FreePath F} (G : AngularGeometry
 
 /-! ## Mean value bounds on a real segment -/
 
-/-- Mean value bound on a real segment. -/
-private theorem abs_sub_le_of_abs_deriv_le_uIcc {f : ℝ → ℝ} {V u t : ℝ} (hf : Differentiable ℝ f)
-    (hV : ∀ s ∈ uIcc u t, |deriv f s| ≤ V) : |f t - f u| ≤ V * |t - u| := by
-  have := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (f := f) (f' := deriv f)
-    (s := uIcc u t) (fun s _ => (hf s).hasDerivAt.hasDerivWithinAt)
-    (fun s hs => by rw [Real.norm_eq_abs]; exact hV s hs) (convex_uIcc u t)
-    left_mem_uIcc right_mem_uIcc
-  simpa only [Real.norm_eq_abs] using this
-
 /-- A lower bound for the derivative gives a lower bound for the change. -/
 private theorem mul_abs_sub_le_of_le_deriv {F : ℝ → ℝ} {s0 m u t : ℝ} (hF : Differentiable ℝ F)
     (hm : ∀ s, s0 < s → m ≤ deriv F s) (hm0 : 0 ≤ m) (hu : s0 ≤ u) (ht : s0 ≤ t) :
@@ -295,44 +259,7 @@ private theorem eventually_poly_decay (N : ℕ) (K eta : ℝ) (heta : 0 < eta) :
       = K * Real.exp 1 * ((D + 1) ^ N * Real.exp (-(D + 1))) := by ring
     _ ≤ eta := hb
 
-
 /-! ## The sharp polynomial bound on the owning scale -/
-
-/-- The active exceptional constant controls the owning scale polynomially:
-`exp f ≤ 2^7 (1 + D)^8`. -/
-private theorem exp_owner_le_poly {f D K F₀ : ℝ} (hf1 : 1 ≤ f) (hF₀ : F₀ ≤ f)
-    (hF₀7 : ∀ y, F₀ ≤ y → y ^ 7 ≤ Real.exp (y / 2)) (hK : K + 3 ≤ 7)
-    (hD : Real.exp f / Real.rpow f (K + 3) < D) :
-    Real.exp f ≤ (2 : ℝ) ^ 7 * (1 + D) ^ 8 := by
-  obtain ⟨hDhalf, -, -⟩ := exceptional_controls_owner hf1 hF₀ hF₀7 hK hD
-  have hrpos : 0 < Real.rpow f (K + 3) := Real.rpow_pos_of_pos (by linarith) _
-  have hr7 : Real.rpow f (K + 3) ≤ f ^ 7 := by
-    have := Real.rpow_le_rpow_of_exponent_le hf1 hK
-    simpa [Real.rpow_natCast] using this
-  have hDpos : 0 < D := lt_of_le_of_lt (div_nonneg (Real.exp_pos f).le hrpos.le) hD
-  have hDgt1 : 1 < D := lt_of_le_of_lt (Real.one_le_exp (by linarith : (0 : ℝ) ≤ f / 2)) hDhalf
-  have hf2 : f < 2 * Real.log D := by
-    have := (Real.lt_log_iff_exp_lt hDpos).mpr hDhalf
-    linarith
-  have hlogD : Real.log D ≤ D := Real.log_le_self hDpos.le
-  have hlogDpos : 0 < Real.log D := Real.log_pos hDgt1
-  have hexp : Real.exp f < D * Real.rpow f (K + 3) := by
-    rw [div_lt_iff₀ hrpos] at hD; exact hD
-  have hf7 : f ^ 7 ≤ (2 * Real.log D) ^ 7 := pow_le_pow_left₀ (by linarith) hf2.le 7
-  have hlog7 : (2 * Real.log D) ^ 7 ≤ (2 * D) ^ 7 := by
-    apply pow_le_pow_left₀ (by linarith) (by linarith)
-  have hD8 : D * (2 * D) ^ 7 ≤ (2 : ℝ) ^ 7 * (1 + D) ^ 8 := by
-    have e : D * (2 * D) ^ 7 = (2 : ℝ) ^ 7 * D ^ 8 := by rw [mul_pow]; ring
-    rw [e]
-    apply mul_le_mul_of_nonneg_left _ (by positivity)
-    apply pow_le_pow_left₀ (by linarith)
-    linarith
-  have hfD : f ≤ 2 * D := by linarith [hlogD]
-  calc Real.exp f ≤ D * Real.rpow f (K + 3) := hexp.le
-    _ ≤ D * f ^ 7 := by gcongr
-    _ ≤ D * (2 * Real.log D) ^ 7 := by gcongr
-    _ ≤ D * (2 * D) ^ 7 := by gcongr
-    _ ≤ (2 : ℝ) ^ 7 * (1 + D) ^ 8 := hD8
 
 /-- The exponential of a fixed multiple of the window logarithm is polynomial in
 the exceptional constant. -/

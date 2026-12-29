@@ -1,10 +1,5 @@
 import Hilbert16.FlagPaths.CapBound
 import Hilbert16.FlagPaths.EntireCap
-import Hilbert16.FlagPaths.EntireCapDefs
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Polylogarithmic jets of the entire cap on the real line
 

@@ -2,8 +2,6 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionOutsideProduct
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Coefficients of a partial fraction decomposition
 -/

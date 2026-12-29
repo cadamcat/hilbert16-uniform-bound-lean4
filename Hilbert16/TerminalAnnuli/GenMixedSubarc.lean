@@ -1,34 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.CompSubarc
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenLayerPathZero
-import Hilbert16.TerminalAnnuli.GenLayerSubarc
-import Hilbert16.TerminalAnnuli.GenMixedArgs
-import Hilbert16.TerminalAnnuli.GenMixedLetter
-import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
+import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.TerminalAnnuli.Passages
+import Hilbert16.TerminalAnnuli.CompSubarc
+import Hilbert16.TerminalAnnuli.GenLayerSubarc
+import Hilbert16.TerminalAnnuli.GenMixedLetter
 /-!
 # Actual subarcs represented by trimmed mixed letters
 
@@ -260,7 +236,5 @@ theorem gen_mixed_terminal_subarc
     ext <;> simp
   rw [hsmul, map_smul, hpartial, smul_eq_mul] at hval
   exact mul_ne_zero hwne hbv hval
-
-#print axioms gen_mixed_terminal_subarc
 
 end Hilbert16.TerminalAnnuli

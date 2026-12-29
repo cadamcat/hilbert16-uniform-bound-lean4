@@ -1,15 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.ReferenceBackground
 import Hilbert16.ChartRoomContinuation.ReferenceRates
 /-! # Chart rates after ordinary interpolation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -95,7 +88,5 @@ theorem chartInterpolant_referenceLogs_rates_eq_at_sample
       filter_upwards [reference] with v hv
       exact congrFun hv l
     rw [oldBG.deriv_eq, newBG.deriv_eq, oldChain.deriv, newChain.deriv, velocityEq]
-
-#print axioms chartInterpolant_referenceLogs_rates_eq_at_sample
 
 end Hilbert16.OneRateLayers

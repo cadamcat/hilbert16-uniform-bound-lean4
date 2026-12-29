@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedSchwarz
 /-!
@@ -138,8 +137,5 @@ theorem mixedField_state_lipschitz (S : MixedSpec)
       _ ≤ 2 * S.field.bound * (|z₁ - z₂| / δ) :=
           mul_le_mul_of_nonneg_left h1 (by linarith)
       _ = 2 * S.field.bound / δ * |z₁ - z₂| := by ring
-
-#print axioms complexify_mixedArgs
-#print axioms mixedField_state_lipschitz
 
 end Hilbert16.TerminalAnnuli

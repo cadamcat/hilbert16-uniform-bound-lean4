@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 import Hilbert16.CleanRoom.Tools.JointLawSourceRoomReadback
 import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
 /-! # Read a response on the earlier seed's forward cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -150,7 +140,4 @@ theorem FlagSourceStartAdvance.response_losses (O : FlagPacketResponse B flags) 
     ResponseSourceLosses (advance.response O) :=
   losses
 
-#print axioms FlagSourceStartAdvance.response
-#print axioms FlagSourceStartAdvance.response_targets
-#print axioms FlagSourceStartAdvance.response_losses
 end Hilbert16.CleanRoom.JointGrowth

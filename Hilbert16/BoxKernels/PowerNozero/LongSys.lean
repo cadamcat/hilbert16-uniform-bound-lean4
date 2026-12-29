@@ -1,33 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.BoxKernels.PowerNozero.LongPres
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
 import Hilbert16.BoxKernels.PowerNozero.ShortSys
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
 import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortTower
 /-!
 # Long trimmed one-rate letters of nozero boxes: letter systems
 
@@ -495,8 +473,5 @@ def longLetter {ε : ℝ} (N : TerminalBoxForm P ε) (G : LongData N.profiles.co
   presentation := G.longPresentation L0 i j
   certificate := .primitive (.layer G.L.spec (G.M.certificate hthr)) lib G.M.stateRoom
   expressionSystem := LongData.lnSystem L0 i j G hthr lib
-
-#print axioms LongData.lnSystem
-#print axioms longLetter
 
 end Hilbert16.BoxKernels

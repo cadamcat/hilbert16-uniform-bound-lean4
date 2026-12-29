@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.Rooms
 import Hilbert16.OrdinaryPacketPackages.Pending.PassivePushLargerCompact
 /-! # The pushed room of a passive extension -/
 

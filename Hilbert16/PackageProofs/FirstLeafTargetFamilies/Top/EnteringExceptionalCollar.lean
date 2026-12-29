@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
 import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.CollarDefects
-import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.CutoffFringe
-import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
-import Hilbert16.Separation.JoinEnvelope
 /-!
 # The entering exceptional term on old collars
 

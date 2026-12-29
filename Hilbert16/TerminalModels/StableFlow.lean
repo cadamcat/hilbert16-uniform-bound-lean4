@@ -1,12 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.AnalyticKernels
-import Hilbert16.TerminalModels.ScalarDependence
 import Hilbert16.TerminalModels.ScalarEndpointDependence
 import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableRealField
 /-! # One actual analytic stable family on the full independent damping ray -/
 
 noncomputable section
@@ -85,10 +79,5 @@ def stableAnalyticFlow (S : StableSpec) : AnalyticScalarFlow (S.ordinaryDimensio
   room := fun x hx t ht => ((stableSolution_spec S x hx).2 t ht).1
   derivative := fun x hx t ht => ((stableSolution_spec S x hx).2 t ht).2.1
   endpoint_analytic := analyticOnNhd_stableEndpoint S
-
-#print axioms stable_full_solution_exists
-#print axioms stableSolution_spec
-#print axioms analyticOnNhd_stableEndpoint
-#print axioms stableAnalyticFlow
 
 end Hilbert16.TerminalModels

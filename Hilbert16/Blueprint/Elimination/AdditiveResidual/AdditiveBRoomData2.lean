@@ -1,6 +1,4 @@
-import Mathlib.Algebra.MvPolynomial.Eval
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additiveBRoomData`

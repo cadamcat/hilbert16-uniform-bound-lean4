@@ -1,9 +1,5 @@
 import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The Leibniz rule for coordinate jets
 

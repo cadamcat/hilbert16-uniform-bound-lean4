@@ -1,31 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCoefBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossEvent
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawSourceTools
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
 /-! # The differentiated bounds of the output on a controlled family
 
 On a controlled family whose frame and members carry joint estimates, with the zero prefixes of
@@ -38,7 +14,6 @@ source constants. The sources are the output sources, the loss data and the loss
 output's, and the background fields the frame's.
 Source: `03-separation.tex:91–205`, `04-calculus.tex:59–158,407–452`, `07-regular.tex:559–601`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -393,34 +368,6 @@ theorem output_differentiatedBounds_spec
     hctx, hcommon, hsM, hsW, hwinO, fun _ _ _ _ => rfl, fun t ht => Classical.choose_spec (htr t ht),
     fun _ _ _ _ _ _ => rfl⟩⟩
 
-include hB hsrc J W hwords hlift hterm hcollar hsafe in
-/-- **The differentiated bounds of the output.** On a controlled family whose frame and members
-carry joint estimates, with the members' zero prefixes controlled on a window `Hw`, the windows of
-the output readied by one threshold of the family and the output's transitions uniform at one
-threshold and constant, the output has differentiated packet bounds. -/
-theorem output_differentiatedBounds
-    (hHw : ∀ c ∈ Hw.comparisons, ∃ t ∈ fam.threshold.comparisons, c.1 = t.1)
-    (hwindow : ∃ Hwin : RateThreshold m,
-      (∀ c ∈ Hwin.comparisons, ∃ t ∈ fam.threshold.comparisons, c.1 = t.1) ∧
-      ∀ i u, Hwin.Ready (fam.test i).path u → (window i).Ready (fam.test i).path u)
-    (htransitions : ∃ (Ht : RateThreshold m) (Kt : ℝ),
-      (∀ c ∈ Ht.comparisons, ∃ t ∈ fam.threshold.comparisons, c.1 = t.1) ∧
-      ∀ t ∈ R.transitions, ∃ V : UniformTransition (fam.weaken h htay) Out t Ht Kt,
-        V.truncation = sourcePrefixTruncation (core H rm).tree t.sign t.band t.prefixValues t.budget) :
-    Nonempty (DifferentiatedPacketBounds (fam.weaken h htay) Out) :=
-  let ⟨D, _⟩ := output_differentiatedBounds_spec H rm h hB htay hsrc fam E Em window ready covers J W hwords hlift
-    hterm hcollar hsafe hHw hwindow htransitions
-  ⟨D⟩
-
 end Bounds
-
-#print axioms mem_listThreshold
-#print axioms exists_of_mem_listThreshold
-#print axioms ready_of_comparisons
-#print axioms ready_of_listThreshold
-#print axioms uniformTransition_raise
-#print axioms outputBounds
-#print axioms output_differentiatedBounds_spec
-#print axioms output_differentiatedBounds
 
 end Hilbert16.CleanRoom.PositiveAnalytic

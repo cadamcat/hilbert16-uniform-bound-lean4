@@ -1,55 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.BandScalePhase
-import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections.Analytic
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections.Presentation
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections.Slots
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioPointValue
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioRegular
 import Hilbert16.MixedLayers.Weighted.Pending.FastRatioShape
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioUnitShape
+import Hilbert16.MixedLayers.Weighted.Pending.FastRatioRegular
 import Hilbert16.MixedLayers.Weighted.Pending.RoomVerticalSegment
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.MixedLayers.Weighted.PreChart
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Real detuning persists at small imaginary parts
 -/
@@ -62,7 +13,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.On
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
-
 
 open scoped Topology
 
@@ -210,22 +160,6 @@ private theorem abs_exp_sub_one_le (x : ℝ) : |Real.exp x - 1| ≤ |x| * Real.e
       (abs_nonneg x)
   have hinc := abs_increment_01 (by positivity) hg hgd hd
   simpa [g, Real.exp_zero] using hinc
-
-private theorem abs_arg_exp_le_abs_im (w : ℂ) : |Complex.arg (Complex.exp w)| ≤ |w.im| := by
-  have h : Complex.exp w = ((Real.exp w.re : ℝ) : ℂ) *
-      (Complex.cos (w.im : ℂ) + Complex.sin (w.im : ℂ) * Complex.I) := by
-    rw [Complex.exp_eq_exp_re_mul_sin_add_cos, Complex.ofReal_exp]
-  rw [h, Complex.arg_real_mul _ (Real.exp_pos _)]
-  by_cases hθ : w.im ∈ Set.Ioc (-Real.pi) Real.pi
-  · exact le_of_eq (by rw [Complex.arg_cos_add_sin_mul_I hθ])
-  · have hpi : Real.pi ≤ |w.im| := by
-      by_cases hlo : -Real.pi < w.im
-      · have hhi : Real.pi < w.im := by
-          by_contra hc
-          exact hθ ⟨hlo, not_lt.1 hc⟩
-        exact hhi.le.trans (le_abs_self _)
-      · exact le_abs.2 (Or.inr (by linarith [not_lt.1 hlo]))
-    exact (Complex.abs_arg_le_pi _).trans hpi
 
 private theorem abs_arg_one_add_le {w : ℂ} (hw : ‖w‖ ≤ (1 / 8 : ℝ)) :
     |Complex.arg (1 + w)| ≤ (8 / 7) * |w.im| := by
@@ -765,11 +699,6 @@ private theorem mul_div_eq_ofReal {u n d : ℂ} {a b : ℝ}
     (hu : u = (a : ℂ)) (hq : n / d = (b : ℂ)) :
     u * n / d = ((a * b : ℝ) : ℂ) := by
   rw [mul_div_assoc, hq, hu, ← Complex.ofReal_mul]
-
-private theorem mul_div_norm_ofReal {u n d : ℂ} {a b : ℝ}
-    (hu : u = (a : ℂ)) (hq : n / d = (b : ℂ)) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ‖u * n / d‖ = a * b := by
-  rw [mul_div_assoc, hq, hu, norm_mul, Complex.norm_of_nonneg ha, Complex.norm_of_nonneg hb]
 
 private theorem ofReal_eq_cast_norm {a : ℝ} (ha : 0 ≤ a) : (a : ℂ) = (‖(a : ℂ)‖ : ℂ) := by
   rw [Complex.norm_of_nonneg ha]

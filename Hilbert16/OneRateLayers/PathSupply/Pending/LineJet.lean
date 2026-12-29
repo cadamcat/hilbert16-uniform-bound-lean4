@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply

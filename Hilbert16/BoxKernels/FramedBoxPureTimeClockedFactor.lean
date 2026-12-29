@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.FramedBoxPureTimeWeight
 /-!
 # Clocked factor weight on a pure-time box profile
@@ -38,5 +36,3 @@ theorem framed_box_pure_time_clocked_factor_weight_on_profile
     (N.profiles.value p τ 1)
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.framed_box_pure_time_clocked_factor_weight_on_profile

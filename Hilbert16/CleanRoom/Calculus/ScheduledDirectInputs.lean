@@ -1,51 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectHead
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectLifts
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectReady
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledThinReply
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
-import Hilbert16.CleanRoom.Tools.JointLawDepthPositive
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexSupplyAssembly
-import Hilbert16.CleanRoom.Tools.JointLawFrameContinuation
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOuterRoom
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectHead
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectReady
 /-! # The finite complex preparation of the native scalar
 
 Take the maximum of the two jet bounds for depth and interpolation.
@@ -55,7 +13,6 @@ admission of the output before any samples are selected.
 Source: `03-separation.tex:91–147,191–205,1211–1287,1335–1354`,
 `04-calculus.tex:34–77,199–241,663–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan
@@ -143,10 +100,5 @@ theorem inputs (atMarks : ReadsAtMarks V.carrier V.mark C) (main : TerminalMarks
   let S := prep.toRoomComplexPathSupply (U) (Y) controlled (prep.sampleLifts_of_marked _ _ marked)
   exact ⟨S, marked, DirectPreparation.half side back (B.classes advance move order coherence) stable
     (fun _ _ h => h)⟩
-
-#print axioms classOrder_eq
-#print axioms depthRequest
-#print axioms servesAdmission
-#print axioms inputs
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan

@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.RetainedSymbolRequestEntries
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.OwningSymbols.Pending.RetainedSymbolRequestEntries
 /-! # Held items of the rooted derivative symbol request
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -122,7 +110,5 @@ theorem derivSymbolRequest_rooted_heldItems (kept : HeldItemsCovered L R) :
     obtain ⟨t, original, member⟩ := List.mem_flatMap.mp used
     exact List.mem_flatMap.mpr ⟨t, kept.earlierTransitions j joined t original
       (derivSymbolTransition_band V S member ▸ earlier), member⟩
-
-#print axioms derivSymbolRequest_rooted_heldItems
 
 end Hilbert16.OwningSymbols

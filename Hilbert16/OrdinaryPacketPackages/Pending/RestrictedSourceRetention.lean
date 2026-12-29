@@ -1,26 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
+import Hilbert16.OrdinaryPacketPackages.Restriction.Data
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedForwardFamilies
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedRebase
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.Retest.FormalArray
 /-! # Source restrictions on a product room
 
 Restricting the real room copies the original histories, tests and complex
@@ -29,7 +13,6 @@ rebases keep the angular domains of the same indexed source members.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.OrdinaryPacketPackages
 open Hilbert16.Blueprint Hilbert16.OneRateLayers.PathSupply

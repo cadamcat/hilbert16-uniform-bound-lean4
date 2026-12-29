@@ -1,9 +1,6 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinWindowJetBound
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.CauchyCenterDerivatives
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RealPartBallDerivatives
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Independent defects of bin-weighted sums of holomorphic terms -/
 
 noncomputable section

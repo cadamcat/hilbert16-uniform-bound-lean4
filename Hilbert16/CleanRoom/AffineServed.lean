@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FrameMembers
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PassiveServed
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
 import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.PassiveServed
 /-! # The served chart of an affine change
 
 A served chart of a core over `b` gives a served chart of its affine change over `c`: the affine change of the chart,
@@ -42,7 +14,6 @@ times the norm of the linear part. The slow backgrounds pull back in the same wa
 Source: `02-flags.tex:305–336,659–697`; `03-separation.tex:91–112`;
 `04-calculus.tex:36–77,95–127,223–241,663–694,705–711,747–786,795–855,1089–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -519,9 +490,6 @@ theorem servesTrialsAt_affine {K : PacketCore Tag F n b} {near : Set (ComplexSpa
   · rw [hSv a]
     exact hlead step hs a (leadsBy_affineHalf L (far := far) hl)
 
-theorem pushRequest_withBackstep (W : PacketRequest m n k c) (back : ℝ) (longer : W.backstep ≤ back) :
-    pushRequest b c L (W.withBackstep back longer) = (pushRequest b c L W).withBackstep back longer := rfl
-
 theorem complexify_affine_mem {near : Set (ComplexSpace n)} (h : Hilbert16.Blueprint.complexify b ∈ near) :
     Hilbert16.Blueprint.complexify c ∈ complexAffineOrdinary b c L ⁻¹' near := by
   change complexAffineOrdinary b c L (fun j => (c j : ℂ)) ∈ near
@@ -613,16 +581,5 @@ def affineServedChart {K : PacketCore Tag F n b} (V : ServedChart K) : ServedCha
   room := V.room
   serves_at_power p low high := servesFrame_affine L (V.serves_at_power p low high)
   first_mark := firstMarks_affine L V.first_mark
-
-theorem affineServedChart_chart {K : PacketCore Tag F n b} (V : ServedChart K) :
-    (affineServedChart (c := c) L V).chart = affineCore b c L V.chart := rfl
-
-#print axioms growthAt_affine
-#print axioms affineMember
-#print axioms affine_grows
-#print axioms servesTrialsAt_affine
-#print axioms servesFrame_affine
-#print axioms slowBackgrounds_affine
-#print axioms affineServedChart
 
 end Hilbert16.CleanRoom.AffineListed

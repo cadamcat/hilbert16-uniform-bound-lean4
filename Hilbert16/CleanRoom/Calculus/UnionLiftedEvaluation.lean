@@ -1,10 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Tools.JointLawReplyJets
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawAgreement
 /-! # The common lifted evaluation on the union of two open rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.LiftedEvaluation
@@ -47,5 +45,4 @@ theorem unionAtSameLift_left (E : LiftedEvaluation g D input) (V : LiftedEvaluat
     (E.unionAtSameLift V openD openU same).jet word z = E.jet word z := by
   simp [unionAtSameLift, h]
 
-#print axioms unionAtSameLift
 end Hilbert16.Blueprint.LiftedEvaluation

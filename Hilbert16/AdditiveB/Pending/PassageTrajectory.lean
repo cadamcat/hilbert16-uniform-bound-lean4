@@ -1,15 +1,5 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.PassageActionRoom
-import Hilbert16.AdditiveB.Pending.PassageFieldBounds
-import Hilbert16.AdditiveB.Pending.PassagePathRegular
 import Hilbert16.AdditiveB.Pending.PassageProfileBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Pending.PassageFieldBounds
 import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
 /-! # The complex residual passage as a holomorphic Volterra solution -/
 

@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 import Hilbert16.ScalarSubdivision.ContactAnalyticField
-import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.RationalCorrectionArguments
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
 import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # Exact bounded rational prefactors in independent contact arguments -/
 
 noncomputable section
@@ -79,7 +67,5 @@ theorem exists_contactRationalFields (V : RealComplexStrongUnits U)
   funext z
   rw [hF, contactLeadingFunction, hB]
   rfl
-
-#print axioms exists_contactRationalFields
 
 end Hilbert16.ScalarSubdivision

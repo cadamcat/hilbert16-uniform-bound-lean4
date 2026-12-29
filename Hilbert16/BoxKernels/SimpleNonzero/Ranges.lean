@@ -1,37 +1,14 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
 import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
 import Hilbert16.BoxKernels.PowerNozero.Catalog
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Cover
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.ActionLower
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Cut
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.FormExists
-import Hilbert16.BoxKernels.SimpleNonzero.Levels
 import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Cover
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Family
 import Hilbert16.BoxKernels.SimpleNonzero.Pending.LevelsPunct
 import Hilbert16.BoxKernels.SimpleNonzero.Split
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Cover
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.BoxKernels.SimpleZero.Covers
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Cutting a box with nonzero time exponent at the levels of `B τ^λ`
 

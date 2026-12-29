@@ -163,6 +163,3 @@ theorem adjacent_gap_backward (geometry : AngularGeometry P) (i : Fin m) (hi : i
     linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.adjacent_gap_backward
-#print axioms Hilbert16.Separation.referenceLog_sub_ge

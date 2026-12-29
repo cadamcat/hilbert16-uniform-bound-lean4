@@ -2,13 +2,9 @@ import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.Taylor
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
+import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 /-!
 # Taylor estimates on retained transverse segments
 
@@ -156,12 +152,5 @@ theorem reverseTaylor_error_on_segment (slot : Fin D) (J : ℕ) (hJ : 0 < J) (C 
     hbound
   rw [hpoly] at h
   simpa [g, coordinateLine_to_center, Real.norm_eq_abs, abs_sub_comm] using h
-
-#print axioms analyticAt_ambientJet
-#print axioms ambientJet_replicate
-#print axioms norm_ambientJet_replicate_le
-#print axioms iteratedDeriv_coordinateLine
-#print axioms coordinateLine_to_center
-#print axioms reverseTaylor_error_on_segment
 
 end Hilbert16.EliminationCharts

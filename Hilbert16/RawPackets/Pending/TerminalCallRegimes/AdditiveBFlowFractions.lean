@@ -1,10 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBProfileFractions
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Original additive flows on finite action segments
 
 The segment states are restrictions of the original solution. Their fast
@@ -13,7 +9,6 @@ the slow amplitudes keep the endpoint required by each exponent sign.
 Source: 10-terminal.tex:521–555,936–945; 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint

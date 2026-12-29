@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.OldAnswerReads
 import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The old list on the rejoined witnesses
 
 One reply to the old working request reads every requested occurrence
@@ -26,7 +11,6 @@ same evaluations and the same original frame marks.
 Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:95–127,223–241,1077–1086`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -63,7 +47,5 @@ theorem exists_old_safe_reply_on_rejoined_trials_withPaidAnswer (D : RejoinedTri
   obtain ⟨J, lifts, _, _, _, grow, far, hfar, ready, safe⟩ :=
     reply index on seeds (fun _ _ _ => rfl) δ δ0
   exact ⟨J, lifts, grow, far, hfar, ready, safe⟩
-
-#print axioms exists_old_safe_reply_on_rejoined_trials_withPaidAnswer
 
 end Hilbert16.CleanRoom.Series

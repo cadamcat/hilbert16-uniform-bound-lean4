@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.TerminalModels.ConstantStateEndpoints
 /-! # Finite analytic state coordinates and their zero-displacement letters -/
 
@@ -57,7 +53,5 @@ def stateAtlasLetter {d a : ℕ} {A : PolynomialFieldFamily d a}
   presentation := stateAtlasPresentation C i j
   certificate := .ordinary zeroDisplacementExtension
   expressionSystem := S.system i j
-
-#print axioms stateAtlasLetter
 
 end Hilbert16.TerminalModels

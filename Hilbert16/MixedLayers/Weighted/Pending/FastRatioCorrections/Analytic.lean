@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Analytic.Uniqueness
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
 noncomputable section
 
@@ -13,8 +12,6 @@ open scoped Topology
 private def realEmbedding (n : ℕ) : Space n →L[ℝ] ComplexSpace n :=
   ContinuousLinearMap.pi fun i =>
     (Complex.ofRealCLM : ℝ →L[ℝ] ℂ).comp (ContinuousLinearMap.proj i)
-
-private theorem realEmbedding_apply {n : ℕ} (x : Space n) : realEmbedding n x = complexify x := rfl
 
 theorem complexify_dist {n : ℕ} (x y : Space n) :
     dist (complexify x) (complexify y) = dist x y := by

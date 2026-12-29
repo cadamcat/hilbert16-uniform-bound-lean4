@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
 import Hilbert16.Blueprint.FlagCalculus.TargetFamiliesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # The ordinary window from slow strips
 
@@ -27,7 +20,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
 
 private theorem convex_strip_halfplane (x0 width : ℝ) :
     Convex ℝ {w : ℂ | x0 ≤ w.re ∧ |w.im| < width} := by
@@ -134,24 +126,5 @@ theorem terminal_ordinary_window_of_eventual_strip {D : PacketData C} {V : Packe
       ((T.isolated q).next.test.ordinary.value (T.anchor q : ℂ) - (fun j => (t j : ℂ)))
     simpa only [sub_add_sub_cancel] using this
   exact h_total.trans_lt (by linarith [h_step1, hq_anc])
-
-/-- Convergence at the anchors and slow strips give the ordinary window.
-Source: 03-separation.tex:1148–1166,1410–1427; 04-calculus.tex:704–790. -/
-theorem terminal_ordinary_window_of_strip {D : PacketData C} {V : PacketPathSupply C D}
-    {p : Fin m} {ell : Space m} {a : ℝ} {last : p.val + 1 = m}
-    (T : ControlledTerminalFamily V p ell a last) (t : Space n)
-    (room : (fun j => (t j : ℂ)) ∈ T.ordinaryCompact)
-    (heights : ∀ q z, z ∈ closure (T.domain q) → |z.im| ≤ T.bound ^ 2 * Real.exp (-z.re))
-    (anchor_limit : Tendsto (fun q => (T.isolated q).next.test.ordinary.value (T.anchor q : ℂ))
-      atTop (𝓝 (fun j => (t j : ℂ))))
-    (strip : ∀ r : ℝ, 0 < r → ∃ (width : ℝ) (slope : ℕ → ℝ), 0 < width ∧
-      Tendsto slope atTop (𝓝 0) ∧ ∀ q (z : ℂ), T.anchor q - r ≤ z.re → |z.im| < width →
-        DifferentiableAt ℂ (T.isolated q).next.test.ordinary.value z ∧
-          ‖deriv (T.isolated q).next.test.ordinary.value z‖ ≤ slope q) :
-    TerminalOrdinaryWindow T t := by
-  apply terminal_ordinary_window_of_eventual_strip T t room heights anchor_limit
-  intro r hr
-  obtain ⟨width, slope, hw, hs, h⟩ := strip r hr
-  exact ⟨width, slope, hw, hs, Eventually.of_forall h⟩
 
 end Hilbert16.PackageProofs.FirstLeafTargetFamilies

@@ -1,30 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.CohortRoomRawEvaluation
-import Hilbert16.ChartRoomContinuation.CohortTailCoverage
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
 import Hilbert16.LocalElimination.Source.AtomicFrameSeedContinuation
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.ChartFrameRawSource
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.FrameCohortEvaluations
-import Hilbert16.RawPackets.Pending.FrameAtomFlagSeed
-import Hilbert16.RawPackets.Pending.FrameBackgroundEvaluation
+import Hilbert16.ChartRoomContinuation.CohortTailCoverage
 /-! # Preparing chart-cohort evaluations on the common selected tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -75,7 +56,5 @@ theorem AtomicFrameCohort.evaluations_of_selectedContexts
     exact ⟨ev, bg, lift.trans keep⟩
   choose ev bg lift using evaluate
   exact ⟨ev, bg, lift⟩
-
-#print axioms AtomicFrameCohort.evaluations_of_selectedContexts
 
 end Hilbert16.RawPackets

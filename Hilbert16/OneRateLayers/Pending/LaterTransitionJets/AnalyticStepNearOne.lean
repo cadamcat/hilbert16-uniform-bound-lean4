@@ -1,4 +1,3 @@
-import Hilbert16.OneRateLayers.AnalyticStep
 import Hilbert16.OneRateLayers.Pending.AnalyticStepBound
 import Hilbert16.OneRateLayers.Pending.AnalyticStepDecay
 /-!

@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Topology.Germ
-import Mathlib.Algebra.Ring.Subring.Basic
 /-!
 # Ordinary analytic coefficient germs
 
@@ -48,12 +46,6 @@ variable {x : E} {y : F}
 /-- Form an ordinary coefficient germ from an analytic function. -/
 def ofFun (f : E → ℝ) (hf : AnalyticAt ℝ f x) : OrdinaryGerm x :=
   ⟨f, f, rfl, hf⟩
-
-/-- Equality of representatives on a neighborhood is exactly germ equality. -/
-theorem ofFun_eq_iff {f g : E → ℝ} (hf : AnalyticAt ℝ f x)
-    (hg : AnalyticAt ℝ g x) : ofFun f hf = ofFun g hg ↔ f =ᶠ[𝓝 x] g := by
-  rw [Subtype.ext_iff]
-  exact Germ.coe_eq
 
 /-- A representative is selected only for proving formulas; operations below
 are independent of this selection. -/
@@ -131,32 +123,6 @@ def pullback (φ : E → F) (hφ : AnalyticAt ℝ φ x) (hxy : φ x = y) :
 theorem pullback_ofFun (φ : E → F) (hφ : AnalyticAt ℝ φ x) (hxy : φ x = y)
     (f : F → ℝ) (hf : AnalyticAt ℝ f y) :
     pullback φ hφ hxy (ofFun f hf) = ofFun (f ∘ φ) (hf.comp_of_eq hφ hxy) := rfl
-
-/-- The chain rule for a pullback uses the derivative of its coordinate map;
-the resulting ambient direction is allowed to vary with the ordinary point. -/
-theorem directionalDerivative_pullback [CompleteSpace F] (v : E) (φ : E → F)
-    (hφ : AnalyticAt ℝ φ x) (hxy : φ x = y) (f : OrdinaryGerm y) :
-    (directionalDerivative v (pullback φ hφ hxy f)).val =
-      ((fun z => fderiv ℝ (representative f) (φ z) (fderiv ℝ φ z v)) :
-        Germ (𝓝 x) ℝ) := by
-  have hpb : pullback φ hφ hxy f =
-      ofFun ((representative f) ∘ φ)
-        ((analytic_representative f).comp_of_eq hφ hxy) := by
-    conv_lhs => rw [← ofFun_representative f]
-    rfl
-  rw [hpb, directionalDerivative_ofFun]
-  apply Germ.coe_eq.mpr
-  have ht : Tendsto φ (𝓝 x) (𝓝 y) := hxy ▸ hφ.continuousAt
-  filter_upwards [hφ.eventually_analyticAt,
-    ht.eventually (analytic_representative f).eventually_analyticAt] with z hz hgz
-  exact congrArg (fun L : E →L[ℝ] ℝ => L v)
-    (fderiv_comp z hgz.differentiableAt hz.differentiableAt)
-
-#print axioms analyticGermSubring
-#print axioms directionalDerivative
-#print axioms directionalDerivative_zero
-#print axioms pullback
-#print axioms directionalDerivative_pullback
 
 end OrdinaryGerm
 end Hilbert16.Retest

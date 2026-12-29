@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.EndpointControlBounds
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentPoint
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CenterSource
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ReanchoringProfiles
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.SourceKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Original additive segments in canonical independent arguments
 
 The canonical tuple reanchors the same physical passage at a chosen
@@ -20,7 +10,6 @@ Source: 06-additive.tex:62–86; 10-terminal.tex:530–555,890–945;
 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.PowerAnnuli Hilbert16.TerminalModels
@@ -86,39 +75,6 @@ theorem reanchored_segment_endpoint {x : Space a} (hx : x ∈ K.domain)
   rw [reanchored_action _ _ _ _ hm.1 (action_point_positive C hx hs)
     (action_point_positive C hx (add_nonneg hs hh)), h₀.2, h₁.2]
   ring
-
-/-- On admission, the constructed source kernel has precisely the same
-physical endpoint as the original retained segment. -/
-theorem reanchored_source_endpoint {xseq : ℕ → Space a}
-    (D : InfiniteRatioCenterData C xseq) (Q : ResidualSourceKernel D.spec)
-    {x : Space a} (hx : x ∈ K.domain) {s h : ℝ} (hs : 0 ≤ s) (hh : 0 ≤ h)
-    (had : reanchoredPoint (S := S) C x s h ∈ Q.kernel.domain) :
-    Q.certificate.outerEndpoint (reanchoredPoint (S := S) C x s h) = additiveBActionPoint C x (s + h) := by
-  have hl : Q.certificate.layout (reanchoredPoint (S := S) C x s h) = reanchoredLayout C x s h := by
-    rw [Q.layout]
-    exact reanchoredPoint_layout (S := S) C x s h
-  have hp := Q.certificate.endpoint _ had
-  rw [hl] at hp
-  change additiveBActionPoint C x s < Q.certificate.outerEndpoint _ ∧
-    action (additiveBActionPoint C x s)
-      ((C.layout x).2.2.1 * (C.layout x).1 / additiveBActionPoint C x s)
-      (Q.certificate.outerEndpoint _) = additiveBActionPoint C x s + h at hp
-  have hv := action_point_positive C hx hs
-  have hδ : |(C.layout x).2.2.1 * (C.layout x).1 / additiveBActionPoint C x s| < 1 / 4 := by
-    have hd := stripDelta_bound C hx hs
-    have he : stripDelta C x s =
-        (C.layout x).2.2.1 * (C.layout x).1 / additiveBActionPoint C x s := by
-      unfold stripDelta
-      field_simp
-    rw [he] at hd
-    exact hd.trans_lt (C.amplitude_small.trans_le (min_le_right _ _))
-  have hγ : |((C.layout x).2.2.1 * (C.layout x).1 / additiveBActionPoint C x s) *
-      additiveBActionPoint C x s| ≤ additiveBActionPoint C x s / 2 := by
-    rw [abs_mul, abs_of_pos hv]
-    nlinarith only [hv, hδ]
-  apply (strictMonoOn_additiveAction _ _ hv hγ).injOn hp.1.le
-    (original_action_point_mono C hx hs (by linarith only [hh]))
-  exact hp.2.trans (reanchored_segment_endpoint C hx hs hh).symm
 
 /-- Every signed original source profile agrees with its reanchored
 counterpart at every positive physical point. -/

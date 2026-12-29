@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.BandBoundsFactors
+import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.BandFactorMinimum
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.PolyAssemblyBase
 /-! # Band assembly from retained root and child sources
 
 Source: 03-separation.tex:91–112,174–204; 04-calculus.tex:356–402,407–452.

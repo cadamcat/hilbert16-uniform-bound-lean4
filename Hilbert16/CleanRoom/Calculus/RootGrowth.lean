@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
 import Hilbert16.CleanRoom.Calculus.CanonicalNativeChartTest
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 /-! # The backgrounds of the initial chart
 
 The backgrounds of the initial chart are the holomorphic backgrounds of its extension at the ordinary part of the
 input. On the compact box of the trials, inside the domain of the extension, their first derivatives are bounded.
 Source: `02-flags.tex:17–49,289–407`; `04-calculus.tex:90–127,141–173,197–213,663–694,1107–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -30,8 +18,6 @@ variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {C : RealFlagCoordi
 /-- The ordinary part of a complex independent point, as a continuous linear map. -/
 def ordinaryPartCLM (n k : ℕ) : ComplexSpace (n + k) →L[ℝ] ComplexSpace n :=
   ContinuousLinearMap.pi fun a => ContinuousLinearMap.proj (Fin.castAdd k a)
-
-theorem ordinaryPartCLM_apply (x : ComplexSpace (n + k)) : ordinaryPartCLM n k x = complexOrdinaryPart x := rfl
 
 theorem norm_ordinaryPartCLM_le (v : ComplexSpace (n + k)) : ‖ordinaryPartCLM n k v‖ ≤ ‖v‖ :=
   (pi_norm_le_iff_of_nonneg (norm_nonneg v)).mpr fun a => norm_le_pi_norm v _
@@ -106,8 +92,5 @@ theorem RootFrame.extensionBackgrounds {K : PacketCore (FlagLift F) F n b} (h : 
       change (if (0 : Space j.castSucc.val) = 0 then E.background (complexOrdinaryPart y) l else 0) = _
       rw [if_pos rfl]
     exact key _ formula r
-
-#print axioms extensionBackground_derivative_bound
-#print axioms RootFrame.extensionBackgrounds
 
 end Hilbert16.CleanRoom

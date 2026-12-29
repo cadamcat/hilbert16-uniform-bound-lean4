@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerData
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalBranchRemainders
-import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
 import Hilbert16.ScalarSubdivision.InnerPolynomialUpperBounds
-import Hilbert16.ScalarSubdivision.NormalizedInnerCoefficients
-import Hilbert16.ScalarSubdivision.ScaledTaylorRemainders
 /-! # Uniform larger-disk bounds for the full inner field -/
 
 noncomputable section
@@ -77,8 +67,5 @@ theorem innerExtension_norm_le (C : RegularCriticalBranch P B n θ)
     _ = _ := by unfold innerUpperConstant; ring
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.innerUpperConstant_positive
-#print axioms RegularCriticalBranch.innerExtension_norm_le
 
 end Hilbert16.ScalarSubdivision

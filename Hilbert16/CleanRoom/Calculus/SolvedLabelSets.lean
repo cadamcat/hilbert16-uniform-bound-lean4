@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.RoomPulledCore
 import Hilbert16.CleanRoom.Calculus.SeriesCore
 import Hilbert16.CleanRoom.Calculus.SheetMemberEstimates
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedMemberBounds
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
 /-! # The labels which a request of a solved member reads
 
 The labels of the main atlas which a request reads are its labels, the labels of its owned uses, and the parents and the children of the
@@ -24,7 +10,6 @@ canonical truncations of its transitions; those of the backgrounds are the label
 children of the truncations of the background trees at the prefixes of its transitions and at the zero prefix. Both are finite.
 Source: `03-separation.tex:91–112,132–147`; `04-calculus.tex:46–57,141–158,280–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -77,38 +62,6 @@ def backLabelsOf (W : PacketRequest m n k b) : Finset (Bool × PacketLabel m) :=
         ((sourcePrefixTruncation ((solved).backgroundAtlas l).tree t.sign t.band 0 t.budget).terms.toList.map
           fun a => (t.sign, PacketLabel.child t.band 0 a)))).toFinset
 
-/-- The raw labels of a smaller finite request are among those of the larger one. -/
-theorem mainLabelsOf_subset {Q W : PacketRequest m n k b} (labels : Q.labels ⊆ W.labels)
-    (uses : ∀ a ∈ Q.domainUses, a ∈ W.domainUses) (steps : ∀ t ∈ Q.transitions, t ∈ W.transitions) :
-    mainLabelsOf D path C clean hC inside marks tag direction lists Q ⊆
-      mainLabelsOf D path C clean hC inside marks tag direction lists W := by
-  classical
-  intro y hy
-  unfold mainLabelsOf at hy ⊢
-  rcases Finset.mem_union.mp hy with read | step
-  · rcases Finset.mem_union.mp read with labeled | used
-    · exact Finset.mem_union_left _ (Finset.mem_union_left _ (labels labeled))
-    · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp used)
-      exact Finset.mem_union_left _ (Finset.mem_union_right _ (List.mem_toFinset.mpr (List.mem_map.mpr ⟨v, uses v hv, rfl⟩)))
-  · obtain ⟨t, ht, child⟩ := List.mem_flatMap.mp (List.mem_toFinset.mp step)
-    exact Finset.mem_union_right _ (List.mem_toFinset.mpr (List.mem_flatMap.mpr ⟨t, steps t ht, child⟩))
-
-/-- The background labels of a smaller finite request are among those of the larger one. -/
-theorem backLabelsOf_subset {Q W : PacketRequest m n k b}
-    (uses : ∀ a ∈ Q.domainUses, a ∈ W.domainUses) (steps : ∀ t ∈ Q.transitions, t ∈ W.transitions) :
-    backLabelsOf D path C clean hC inside marks tag direction lists Q ⊆
-      backLabelsOf D path C clean hC inside marks tag direction lists W := by
-  classical
-  intro y hy
-  unfold backLabelsOf at hy ⊢
-  rcases Finset.mem_union.mp hy with read | step
-  · rcases Finset.mem_union.mp read with used | zero
-    · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp used)
-      exact Finset.mem_union_left _ (Finset.mem_union_left _ (List.mem_toFinset.mpr (List.mem_map.mpr ⟨v, uses v hv, rfl⟩)))
-    · exact Finset.mem_union_left _ (Finset.mem_union_right _ zero)
-  · obtain ⟨t, ht, child⟩ := List.mem_flatMap.mp (List.mem_toFinset.mp step)
-    exact Finset.mem_union_right _ (List.mem_toFinset.mpr (List.mem_flatMap.mpr ⟨t, steps t ht, child⟩))
-
 /-- The labels which a request reads contain the labels of its transitions and all requested ones. -/
 theorem labelsOf_sets (W : PacketRequest m n k b) :
     TransitionLabels D path C clean hC inside marks tag direction lists W
@@ -136,9 +89,5 @@ theorem labelsOf_sets (W : PacketRequest m n k b) :
   · exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image.mpr ⟨(sign, j), Finset.mem_univ _, rfl⟩))
 
 end Core
-
-#print axioms mainLabelsOf_subset
-#print axioms backLabelsOf_subset
-#print axioms labelsOf_sets
 
 end Hilbert16.CleanRoom.Series

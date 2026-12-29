@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
 import Hilbert16.CleanRoom.Calculus.TrackedLater
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Reading a prepared trial at lower orders
 
 The earlier trial can be sampled at the order needed for the real
@@ -24,7 +12,6 @@ own jet and Taylor orders, on the same marked inputs.
 Source: `02-flags.tex:288–322`; `04-calculus.tex:34–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -83,17 +70,5 @@ def WindowFrameServing.atLowerOrderCut {Q : PacketRequest m n k b}
     change (S.actual.test i).ordinary.weaken fit.2.2.2.2.2.2.2.2.1 = X.tests.test W.jetOrder i
     rw [S.ordinary i]
     exact X.tests.test_weaken _ i
-
-/-- Lowering the working orders leaves the original tunes, paths and every
-marked point available for the reply. -/
-theorem WindowFrameServing.atLowerOrderCut_test {Q : PacketRequest m n k b}
-    (S : WindowFrameServing C mark power Q X)
-    (fit : W.Refines Q) (angles : Q.maximumJoinEpsilon = W.maximumJoinEpsilon)
-    (paid : W.taylorOrder ≤ Q.jetOrder)
-    (late : ∀ i, (S.actual.test i).workingAnchor - W.backstep < (X.point i).re) (i : ι) :
-    ((S.atLowerOrderCut fit angles paid late).actual.test i) = (S.actual.test i).weaken fit := rfl
-
-#print axioms WindowFrameServing.atLowerOrderCut
-#print axioms WindowFrameServing.atLowerOrderCut_test
 
 end Hilbert16.CleanRoom

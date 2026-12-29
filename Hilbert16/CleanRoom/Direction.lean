@@ -2,11 +2,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Selecting the regular derivative direction of the leading germ -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,8 +78,5 @@ theorem repeated_jet (hf : AnalyticAt ℝ f b) (i : Fin n) (j : ℕ) :
     rw [eq.fderiv_eq, iteratedFDeriv_succ_apply_left]
     exact fderiv_continuousMultilinear_apply_const_apply jet.differentiableAt
       (fun _ => Pi.single i 1) (Pi.single i 1)
-
-#print axioms first_direction
-#print axioms repeated_jet
 
 end Hilbert16.CleanRoom

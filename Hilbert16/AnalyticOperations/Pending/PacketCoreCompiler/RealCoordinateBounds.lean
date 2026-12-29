@@ -1,7 +1,6 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentAdmission
+import Hilbert16.AnalyticOperations.LiftedComposition
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderGrowth
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Real coordinate jets and multilinear operator bounds -/
 
 noncomputable section

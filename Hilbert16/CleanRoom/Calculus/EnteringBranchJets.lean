@@ -1,30 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.CurveLogJets
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SolvedColumnCurves
 import Hilbert16.CleanRoom.Calculus.SolvedReferenceColumns
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # The real branch jets for a second trial column
 
 The derivative bound for the real graph curve is uniform on the ready
@@ -34,7 +11,6 @@ Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:101–127,663–709,839–869,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,7 +65,5 @@ theorem SheetGraph.entering_curve_jets (G : SheetGraph X L weight) (oneRoom : X.
     (refJets.trans (le_max_left A.commonBound bound)) (graphBound.trans (le_max_right A.commonBound bound))
   rw [Hilbert16.ImplicitRoots.realJet_ofReal, Complex.norm_real, ← iteratedDeriv_coordinate smooth]
   exact (norm_le_pi_norm _ j).trans commonBound
-
-#print axioms SheetGraph.entering_curve_jets
 
 end Hilbert16.CleanRoom

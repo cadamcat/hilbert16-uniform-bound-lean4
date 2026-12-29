@@ -1,35 +1,5 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Normed.Group.Indicator
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Order.Fin.Basic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
 import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.BackgroundSensitivity
 import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.DefectPropagation
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Maximum
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RootLogarithms
 /-!
 # Band Comparisons
 

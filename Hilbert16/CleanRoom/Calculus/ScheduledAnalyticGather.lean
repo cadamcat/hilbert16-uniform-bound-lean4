@@ -1,30 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticClosure
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledGatherEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # The finite union of the demands of the analytic operands
 
 The old answer already includes the source plan for the output and
@@ -34,7 +14,6 @@ occurrences of one operand can use the union of their demands.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:141–158,245–306,417–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -108,8 +87,5 @@ theorem scheduledAnalyticGather_held (preserves : SourcePlanPreserves (core H rm
   have keep := HeldItemsCovered.gatherInputs W.controls (W.items x) need readers (fun e mem => (each e mem).1)
   have prefixKept := HeldEntryPrefixes.gatherInputs W.controls (W.items x) need readers (fun e mem => (each e mem).2)
   exact ⟨keep.reitem controls, prefixKept⟩
-
-#print axioms memberRequest_earlier
-#print axioms scheduledAnalyticGather_held
 
 end Hilbert16.CleanRoom.PositiveAnalytic

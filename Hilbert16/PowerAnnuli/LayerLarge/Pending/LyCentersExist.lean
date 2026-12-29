@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
 import Hilbert16.PowerAnnuli.LayerLarge.Rooms
-import Hilbert16.PowerAnnuli.LayerLarge.Spec
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # Library rooms over the realized centers: `exists_lyCenters`
 -/

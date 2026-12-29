@@ -2,53 +2,13 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.PrunedMembers
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMarkGerms
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialDemands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialMember
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeed
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
+import Hilbert16.CleanRoom.Tools.JointLawMarkGerms
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeeds
-import Hilbert16.CleanRoom.Tools.JointLawTerminalMarks
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The law of a list with a polynomial in its members
 
 The context and the inputs of a polynomial are members of the list. The context has the full prepared demand, with the
@@ -57,7 +17,6 @@ the polynomial and for the backgrounds.
 Source: `03-separation.tex:91–112,132–205,1107–1115,1211–1254`;
 `04-calculus.tex:34–77,95–158,223–241,245–313,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -288,8 +247,5 @@ theorem FiniteListLaw.polynomial {V : ServedChart C} {near : Set (ComplexSpace n
     (fun G shape => ⟨_, fun P Q shaped => framePolyGrowthBound_sameShape X p _ (fun i => shape (input i)) _ (shape c₀) shaped,
       ⟨polynomialRule X p c₀ isContext input isInput G⟩⟩) (Hilbert16.PacketCalculus.polyRealDomain_subset X)
     (framePolyAtom_zeroPrefixPruned X (fun i => isInput i ▸ law.zero_pruned (input i)) p)
-
-#print axioms polynomialRule
-#print axioms FiniteListLaw.polynomial
 
 end Hilbert16.CleanRoom.JointGrowth

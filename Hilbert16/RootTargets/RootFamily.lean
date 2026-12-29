@@ -1,12 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootFormula
 import Hilbert16.RootTargets.RootPacket
 /-
 A first-band coupled family is one raw-root packet on every test.
@@ -58,8 +50,5 @@ noncomputable def rootCoupledFamily
   source_cost := fun _ _ q => nomatch q
   join_precision := fun _ _ => le_rfl
   join_constant := fun _ _ => le_rfl
-
-#print axioms root_cover_of_bounds
-#print axioms rootCoupledFamily
 
 end Hilbert16.RootTargets

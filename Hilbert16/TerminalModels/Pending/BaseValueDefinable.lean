@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.ScalarSubdivision.ActualScalarDefinability
 import Hilbert16.TerminalModels.BoxDataChoice
 /-! # Values of an analytic field at zero profiles along definable inputs -/

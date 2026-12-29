@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastHomologicalCoefficients
-import Hilbert16.MixedLayers.FastHomologicalDefs
-import Hilbert16.MixedLayers.FastHomologicalJoint
-import Hilbert16.MixedLayers.FastHomologicalTaylor
 import Hilbert16.MixedLayers.FastInputRhs
-import Hilbert16.MixedLayers.Pending.FastFieldJointAnalytic
-import Hilbert16.MixedLayers.Pending.HomologicalDivisor
 import Hilbert16.MixedLayers.Pending.HomologicalTaylor
 import Hilbert16.MixedLayers.Pending.HomologicalTermAnalytic
 import Hilbert16.MixedLayers.Pending.HomologicalTermBound
-import Hilbert16.MixedLayers.Pending.InputInverseSlopeInitial
-import Hilbert16.MixedLayers.Pending.InputJointRhsCoefficient
-import Hilbert16.MixedLayers.Pending.NormalSeriesFiniteDim
-import Hilbert16.MixedLayers.Pending.NormalSeriesPi
-import Hilbert16.MixedLayers.Pending.StateJointDerivativeAnalytic
 /-! # Normal joint analyticity of the positive-state inverse -/
 
 noncomputable section

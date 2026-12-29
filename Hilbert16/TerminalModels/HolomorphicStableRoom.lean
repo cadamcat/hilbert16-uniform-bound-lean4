@@ -2,7 +2,6 @@ import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Normed.Group.Bounded
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Bounded holomorphic product rooms about a compact slow-time interval -/
 
 noncomputable section
@@ -90,7 +89,5 @@ theorem holomorphic_stable_room {p : ℕ} (center : Space p)
   · simpa only [complexSlowArgument, e, Pi.sub_apply, Fin.append_right] using
       (norm_le_pi_norm (η - complexify center) i).trans
         ((le_max_right ‖v‖ _).trans (le_max_right ‖t - (s : ℂ)‖ _))
-
-#print axioms holomorphic_stable_room
 
 end Hilbert16.TerminalModels

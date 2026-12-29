@@ -1,43 +1,5 @@
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularStableDefectRate
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.CostLarge
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.NormalizationLoss
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.RawLoss
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.RuleLoss
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.ScaleLossAllRooms
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableSourcesAssembly
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-! # Source decompositions at the paid stable precision
 
 The analytic raw classes contribute no source. A weighted raw
@@ -47,7 +9,6 @@ the threshold without changing this precision.
 Source: 07-regular.tex:511–529,535–557; 04-calculus.tex:455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -294,7 +255,5 @@ theorem stable_sources_of_defect_with_precision (X : StableChargeDescription Φ)
                 rw [hd6 q]
                 exact hscale' i sign j α hα hprefix hσ z hz hready sign' j' l hjl hz'⟩
     exact ⟨B, rfl⟩
-
-#print axioms stable_sources_of_defect_with_precision
 
 end Hilbert16.OneRateLayers

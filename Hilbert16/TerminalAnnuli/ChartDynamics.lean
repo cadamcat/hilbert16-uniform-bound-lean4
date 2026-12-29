@@ -1,8 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
 # Chart dynamics along actual subarcs
@@ -108,9 +106,5 @@ theorem profiles_value_eq_exp (X : ScalarProfiles a) (p : Space a) (τ u : ℝ)
   rw [Real.rpow_def_of_pos hτ, Real.rpow_def_of_pos hu, mul_assoc, ← Real.exp_add]
   congr 2
   ring
-
-#print axioms chartAlong_hasDerivAt
-#print axioms annulus_log_dynamics
-#print axioms profiles_value_eq_exp
 
 end Hilbert16.TerminalAnnuli

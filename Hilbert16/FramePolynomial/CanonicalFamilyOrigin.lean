@@ -1,39 +1,15 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberConstructors
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSelectedMembers
+import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
 import Hilbert16.FramePolynomial.Plan
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-!
 # Actual evaluations in a canonical polynomial family
 
 Source: 03-separation.tex:78–112,149–204; 04-calculus.tex:95–127,407–429.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 400000
 noncomputable section
 
@@ -113,50 +89,5 @@ variable (H : FramePolyCanonicalFamilyOrigin D Src prepare refines W L
   A index hindex p R X O hPO hRO T E E₀ hE₀)
 
 local notation "hsrc" => H.source_refines
-
-/-- The polynomial is evaluated at the actual joint members. Its cutoff
-domains and jets are the components of those joint evaluations; its formula
-does not depend on the preparation’s quantitative choices.
-Source: 03-separation.tex:174–204; 04-calculus.tex:95–127,407–429. -/
-def FramePolyCanonicalFamilyOrigin.evaluation : ∀ i, PacketEvaluation (framePolyCore A p)
-    ((T.weaken (PacketRequest.frameOverlay_refines_right hRO) rfl).test i) :=
-  frameRawOutput A p R X O hsrc hXO hRO T
-    (frameJointContext H.base 0 rfl) (frameJointInputs A H.base Fin.succ hindex)
-    (frameJointInputBands A H.base 0 rfl Fin.succ hindex hseed)
-
-/-- The numerical member retains its actual source origins, factor transport,
-join reserve and columns at that same polynomial evaluation.
-Source: 03-separation.tex:149–204; 04-calculus.tex:407–429. -/
-def FramePolyCanonicalFamilyOrigin.member :
-    FrameJointNumericalMemberData A p R X O hsrc hXO hRO T Z seed H.base
-      0 rfl Fin.succ hindex hseed H.preparation (framePolyAtom A p) :=
-  frameJointNumericalPolynomialMember A p R X O hsrc hXO hRO T Z seed H.base
-    0 rfl Fin.succ hindex hseed H.preparation G L.contextGrowthBound
-    (fun e => H.base_growth e.succ) (H.base_growth 0)
-
-/-- Differentiated bounds of the literal polynomial evaluation.
-Source: 03-separation.tex:149–204; 04-calculus.tex:407–429. -/
-def FramePolyCanonicalFamilyOrigin.bounds : DifferentiatedPacketBounds
-    (T.weaken (PacketRequest.frameOverlay_refines_right hRO) rfl) H.evaluation :=
-  H.member.bounds
-
-/-- The same numerical member gives the canonical growth bound at every
-refinement of the output overlay.
-Source: 03-separation.tex:93–103,149–172; 04-calculus.tex:245–313. -/
-theorem FramePolyCanonicalFamilyOrigin.growth :
-    ∀ K : PacketRequest m n k b, K.Refines (R.frameOverlay O) →
-      PacketLabelGrowth (T.weaken (PacketRequest.frameOverlay_refines_right hRO) rfl)
-        H.evaluation K (framePolyGrowthBound A p G L.contextGrowthBound K) :=
-  H.member.growth
-
-/-- The actual polynomial evaluation keeps the supplied context's main lifts.
-Its cutoff data remain the literal context and input components of the
-polynomial evaluation above.
-Source: 03-separation.tex:78–112,174–204; 04-calculus.tex:95–127. -/
-theorem FramePolyCanonicalFamilyOrigin.lifts :
-    ∀ i sign j, (H.evaluation i).lift sign j = (E i).lift sign j :=
-  fun i sign j => (H.member.same_lifts i sign j).trans
-    ((ρ 0).target_lifts X O hPO (T.test i) (E i) (fun x => E₀ 0 x i)
-      (fun x => hE₀ 0 x i) sign j)
 
 end Hilbert16.FramePolynomial

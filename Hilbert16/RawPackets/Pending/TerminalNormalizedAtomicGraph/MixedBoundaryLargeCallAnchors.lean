@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeAuxiliaryGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeOrdinaryRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
-import Hilbert16.TerminalAnnuli.MixedLayout
 /-! # Independent source copies beside the actual normalized auxiliary graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalAnnuli Hilbert16.Graphs
@@ -59,19 +45,6 @@ theorem middleAnchor_auxiliary (x : Space a) : F.middleAnchor x
     (((0 : Fin 1).natAdd a).castAdd (1+(1+(D.spec.left.count+(D.spec.right.count+(1+D.spec.ordinaryDimension)))))) =
       D.largeAuxiliaryGraph.branch x 0 := by
   rw [middleAnchor,Fin.append_left,Fin.append_right]
-
-/-- The original independent domain and literal graph equation survive
-beside the source's independent copies. Source: 11-counting.tex:724–778. -/
-theorem middleAnchor_old_graph_tied {x : Space a} (hx : x ∈ K.domain) :
-    let old := firstBlockCLM (a+1) (1+(1+(D.spec.left.count+(D.spec.right.count+(1+D.spec.ordinaryDimension)))))
-      (F.middleAnchor x)
-    old ∈ D.largeAuxiliaryGraph.ambient ∧ D.largeAuxiliaryGraph.equation old = 0 := by
-  have hold : firstBlockCLM (a+1) (1+(1+(D.spec.left.count+(D.spec.right.count+(1+D.spec.ordinaryDimension)))))
-      (F.middleAnchor x) = Fin.append x (D.largeAuxiliaryGraph.branch x) := by
-    ext j; exact Fin.append_left _ _ j
-  dsimp only
-  rw [hold]
-  exact D.largeAuxiliaryGraph.tied x hx
 
 end MixedBoundaryLargeSource
 end Hilbert16.RawPackets

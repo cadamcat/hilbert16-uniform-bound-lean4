@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.InterpolatedDependentJets
 import Hilbert16.ChartRoomContinuation.InterpolatedFreeJets
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
 /-! # All real logarithm jets on the selected chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -53,7 +43,5 @@ theorem interpolatedPath_log_jets
   filter_upwards [jets j, (t.geometry.reference_diverges j).eventually_ge_atTop 1] with u hu positive
   exact hu.mono (Finset.single_le_sum (fun i _ => nonneg i) (Finset.mem_univ j))
     (Finset.single_le_sum (fun i _ => Nat.zero_le (p i)) (Finset.mem_univ j)) positive
-
-#print axioms interpolatedPath_log_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

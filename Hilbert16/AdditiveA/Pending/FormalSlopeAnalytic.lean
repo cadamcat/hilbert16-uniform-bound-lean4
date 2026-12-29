@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Analyticity of the formal slope coefficients -/
 
 noncomputable section

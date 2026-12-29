@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CentralRoom
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.SourceKernel
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Preserving a central independent room under further selection
 
 The independent ball, chamber and actual source kernel stay fixed when
@@ -14,7 +6,6 @@ selecting ordinary endpoint data on a further original subsequence.
 Source: 10-terminal.tex:973–1029; 11-counting.tex:724–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Filter Hilbert16.Blueprint Hilbert16.PowerAnnuli

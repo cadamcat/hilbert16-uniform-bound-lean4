@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRebasedRows
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RowGerm
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The inserted ordinary germ on the tested product -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.ScheduledRebasedRows
@@ -75,7 +60,5 @@ theorem row_germ {T : Type} {X : PacketCore T U.signature U.ordinaryCount U.flag
   refine ⟨h, an, chart, samples, ?_⟩
   filter_upwards [agrees] with u hu x hx ord
   exact (real x hx).trans ((congrArg g ord).trans hu)
-
-#print axioms row_germ
 
 end Hilbert16.CleanRoom.Route.ScheduledRebasedRows

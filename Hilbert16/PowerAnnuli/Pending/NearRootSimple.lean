@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
-import Hilbert16.PowerAnnuli.NearRootBase
 import Hilbert16.PowerAnnuli.NearRootData
 import Hilbert16.PowerAnnuli.Pending.FactorNearOne
-import Hilbert16.PowerAnnuli.Pending.NearRootArgAnalytic
 import Hilbert16.PowerAnnuli.Pending.NearRootProfileBound
 import Hilbert16.PowerAnnuli.Pending.NearRootStateBound
 import Hilbert16.PowerAnnuli.Pending.RealRootNearOne
-import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # The simple root of the near-root box
 

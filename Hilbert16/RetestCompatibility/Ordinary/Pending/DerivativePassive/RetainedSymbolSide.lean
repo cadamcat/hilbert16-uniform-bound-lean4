@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailSide
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolItems
 /-! # The retained owning symbols have side needs before the ceiling
 
@@ -20,7 +9,6 @@ later symbols at its slot do. Descending from the last band, every retained owni
 data of its request fixed before the ceiling of the angles, so the side weight which pays it can be fixed before the angles.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:315–402,407–429,458–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -52,7 +40,5 @@ Source: `04-calculus.tex:315–402,407–429,458–481`. -/
 theorem retainedSymbols_sideBeforeCeiling (C : PacketCore Tag F n b) (D : PacketData C) (j : Fin m)
     (slot : ComplexDerivativeSlot (n + k)) : (retainedSymbols C D j slot).SideBeforeCeiling :=
   SymbolTail.toSymbol_sideBeforeCeiling (retainedOwningTail_sideBeforeCeiling C D j slot)
-
-#print axioms retainedSymbols_sideBeforeCeiling
 
 end Hilbert16.RetestCompatibility.DerivativePassive

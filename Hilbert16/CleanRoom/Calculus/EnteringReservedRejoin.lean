@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringSideWindowReads
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.RejoinedTrialReadingCut
-import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Rejoining a paired trial before its reading cut
 
 Select the old angle on the longer interval. The prescribed shorter
@@ -22,7 +8,6 @@ read keeps the rejoined collar and the exact paired inputs.
 Source: `03-separation.tex:91–124,149–172`; `04-calculus.tex:34–77,101–127`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -74,7 +59,5 @@ theorem WindowFrameServing.exists_entering_rejoin_atReadingCut
   refine ⟨(data i).1, commonStart, (data i).2.1, fun sign t past => ?_⟩
   have later : (X.point (index i)).re - span < t := commonStart ▸ past
   exact (data i).2.2 sign t (by rw [(data i).1]; linarith)
-
-#print axioms WindowFrameServing.exists_entering_rejoin_atReadingCut
 
 end Hilbert16.CleanRoom

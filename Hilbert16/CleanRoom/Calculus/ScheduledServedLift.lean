@@ -1,38 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
+import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 /-! # The framed sample after paying the working reserve
 
 Interpolate first at the admission. The selected sample lies at or
@@ -42,7 +10,6 @@ affine constraints are unchanged.
 Source: `03-separation.tex:91–147,191–205,1211–1218`,
 `04-calculus.tex:34–77,199–241,663–817,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -149,8 +116,5 @@ theorem exists_scheduledLiftWithAt (S : RoomService V near) {depth : RayDepth V.
   exact ⟨free, whole, domain, value, jetEq, before, threshold, fun sign j here =>
     (B.test i).mem_weaken_domain (refines_replyReference (P.working a) (P.reserve_nonnegative a))
       (band sign j here) ((sub_lt_self _ (P.working a).backstep_positive).trans_le before), affine, axis⟩
-
-#print axioms ScheduledScalarData.readLift
-#print axioms exists_scheduledLiftWithAt
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

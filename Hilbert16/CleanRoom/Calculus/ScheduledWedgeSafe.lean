@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeBox
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGrowth
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeStep
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerGoodSlab
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeBox
 /-! # Recovering uniform growth on the safe columns
 
 A small entering term is absorbed in the real part of the next
@@ -21,7 +7,6 @@ scale. Otherwise apply the logarithmic box on the preceding wedge,
 where the two good contours are in the entering collar.
 Source: `03-separation.tex:435–499,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -129,9 +114,5 @@ theorem WedgeData.stage (D : WedgeData T node a K B S g safe) (p : Fin m) (le : 
     have next : q.val + 1 = p.val := count.symm
     exact D.step next le (wedgePriceAt_nonneg D.price D.base l)
       (ih q ((show q ≤ p from Fin.le_def.mpr (by omega)).trans le) rfl)
-
-#print axioms WedgeData.boxGrowth
-#print axioms WedgeData.step
-#print axioms WedgeData.stage
 
 end Hilbert16.CleanRoom.Route

@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Decay of a positive exponential monomial along a flag sequence
 

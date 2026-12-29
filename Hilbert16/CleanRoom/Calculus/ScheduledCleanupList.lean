@@ -2,24 +2,9 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.OldReads
 import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialNegative
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.Retest.FormalArray
 /-! # The finite list of cleaned steps on one sheet
 
 Every negative child at the final level is on the canonical cut
@@ -28,7 +13,6 @@ levels use the fixed jets of the second reading. Combine the finite
 set of constants and thresholds only after the bands have been paid.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:101–127,494–537,839–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -94,8 +78,5 @@ theorem cleanedStepsAtTrials (positive : C.tree.array.IsPositive)
       ⟨target.1, target.2.1, ready x _ _ target.2.2⟩
     have le : K x ≤ ∑ y, K y := Finset.single_le_sum (fun y _ => nonneg y) (Finset.mem_univ x)
     exact ⟨cut, small, paid.mono le_rfl (mul_le_mul_of_nonneg_right le (Real.exp_pos _).le)⟩
-
-#print axioms negativeAtTrial_of_cuts
-#print axioms cleanedStepsAtTrials
 
 end Hilbert16.CleanRoom.Series

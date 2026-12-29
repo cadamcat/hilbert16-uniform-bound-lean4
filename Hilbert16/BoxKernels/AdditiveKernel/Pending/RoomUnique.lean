@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
 import Hilbert16.BoxKernels.AdditiveKernel.Pending.RoomState
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 noncomputable section
 
 namespace Hilbert16.BoxKernels

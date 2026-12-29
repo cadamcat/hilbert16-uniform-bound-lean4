@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.FlagSequences.SuffixAffine
 import Hilbert16.FlagSequences.UniformBackgrounds
+import Hilbert16.FlagSequences.SuffixAffine
 /-!
 # The processed suffix of a background variation
 
@@ -70,9 +66,5 @@ theorem original_dependent_log_limit {m k : ℕ} {F : FlagSignature m k}
     (eventually_abs_bound ((tendsto_pi_nhds.mp A.background_converges) i))
   apply h.congr' (Eventually.of_forall fun q => ?_)
   rw [A.exact_dependency q i hi]
-
-#print axioms tail_dependent_log_limit
-#print axioms tail_dependent_divergent
-#print axioms original_dependent_log_limit
 
 end Hilbert16.FlagSequences

@@ -1,32 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFactorTransport
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseReading
 import Hilbert16.CleanRoom.Calculus.ScheduledChildWindow
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common negative rate of the operand list
 
 Use one lower bound for the finitely many rates. The trial readings
@@ -34,7 +13,6 @@ may each choose their own thresholds. Their intersection of ordinary
 rooms and their common angular ceiling depend on the word order.
 Source: `03-separation.tex:91–147,1335–1354`, `04-calculus.tex:46–77,494–537,839–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -57,9 +35,6 @@ def ChildListWindowAt (H : RegularOperation A B) (V : ServedChart C) (N : ℕ) (
         (∀ j, O.maximumJoinEpsilon j ≤ cap j) → closure O.ordinary.larger ⊆ zone →
         ∀ {ι : Type} (family : ControlledPacketTests F b O ι), family.InAngularRooms → V.carrier.Carries family →
           AnalyticLiteralReference family reserve reserve0 → FixedChildrenAt H family Q (fun _ => rate)
-
-def ChildListWindow (H : RegularOperation A B) (V : ServedChart C) (N : ℕ) (rate : ℝ) : Prop :=
-  ∃ (zone : Set (ComplexSpace n)) (cap : Fin m → ℝ), ChildListWindowAt H V N rate zone cap
 
 theorem childListWindowAt (H : RegularOperation A B)
     {rates : Fin s → ℝ} {zones : Fin s → Set (ComplexSpace n)} {caps : Fin s → Fin m → ℝ}
@@ -104,18 +79,6 @@ theorem childListWindowAt (H : RegularOperation A B)
     (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
       (mul_le_mul_of_nonneg_right (neg_le_neg (below e (Set.mem_univ _))) cost)) nonnegative)
 
-theorem childListWindow (H : RegularOperation A B)
-    (windows : ∀ e, ∃ rate, 0 < rate ∧ ChildWindow V (A.core e) N rate) :
-    ∃ rate, 0 < rate ∧ ChildListWindow H V N rate := by
-  classical
-  choose rates positive data using windows
-  obtain ⟨rate, rate0, below⟩ := exists_pos_le_on (Set.finite_univ (α := Fin s)) rates (fun e _ => positive e)
-  choose zones caps atOrder using data
-  have pos e := (atOrder e).choose_spec.choose_spec.2.2.1
-  choose cap cap0 angles using fun j =>
-    exists_pos_le_on (Set.finite_univ (α := Fin s)) (fun e => caps e j) (fun e _ => pos e j)
-  exact ⟨rate, rate0, _, _, childListWindowAt H atOrder below cap0 angles⟩
-
 theorem commonChildListWindows (H : RegularOperation A B)
     (windows : ∀ e, ∃ rate, 0 < rate ∧ ∃ zone cap, ∀ N, ChildWindowAt V (A.core e) N rate zone cap) :
     ∃ rate, 0 < rate ∧ ∃ zone cap, ∀ N, ChildListWindowAt H V N rate zone cap := by
@@ -126,8 +89,5 @@ theorem commonChildListWindows (H : RegularOperation A B)
   choose cap cap0 angles using fun j =>
     exists_pos_le_on (Set.finite_univ (α := Fin s)) (fun e => caps e j) (fun e _ => pos e j)
   exact ⟨rate, rate0, ⋂ e, zones e, cap, fun N => childListWindowAt H (fun e => data e N) below cap0 angles⟩
-
-#print axioms commonChildListWindows
-#print axioms childListWindow
 
 end Hilbert16.CleanRoom.PositiveAnalytic

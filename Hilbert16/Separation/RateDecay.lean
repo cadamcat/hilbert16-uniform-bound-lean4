@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.BandDefectDecay
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RateDefects
 /-!
 Uniform decay of the defects of the actual retained coupled rates,
 including every selected interpolation collar and both lateral domains.
@@ -114,6 +101,3 @@ theorem exists_fullCoupledRate_defect_decay (G : CoupledFamily A E p ell)
   exact hdecay i sign r z hpr hd hanchor hready
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_coupled_rate_defect_decay
-#print axioms Hilbert16.Separation.exists_fullCoupledRate_defect_decay

@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
 import Hilbert16.OwningSymbols.Pending.BandDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.ChildRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
 /-! # Common prefixes of prepared items at or beyond the parent band
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -106,8 +88,5 @@ theorem bandDemand_underPrefixAtOrBeyond (BA : BandAtlas BD) (RE : BandRootEstim
     rcases (joinReqs_mem_transitions _ _ _).mp asked with original | ⟨P, selected, mem⟩
     · exact base.transitions t original
     · exact (parts P selected).transitions t mem depth
-
-#print axioms BandParentEntries.of_childPreservationAtOrBeyond
-#print axioms bandDemand_underPrefixAtOrBeyond
 
 end Hilbert16.OwningSymbols

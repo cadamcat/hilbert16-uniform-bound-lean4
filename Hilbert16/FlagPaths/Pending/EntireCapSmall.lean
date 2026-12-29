@@ -1,10 +1,6 @@
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.EntireCapDefs
-import Hilbert16.FlagPaths.Pending.CapPhiComp
-import Hilbert16.FlagPaths.Pending.CapPhiDifferentiable
-import Hilbert16.FlagPaths.Pending.CapPhiIdentity
 import Hilbert16.FlagPaths.Pending.RatioJets
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.FlagPaths.Pending.CapPhiComp
+import Hilbert16.FlagPaths.Pending.CapPhiIdentity
 /-!
 # Jets of the entire cap when the gap is small
 

@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchRayJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.WideBranchJets
 import Hilbert16.CleanRoom.Calculus.WideBranchRays
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationCharts.ImplicitGraphScales
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.OneRoomReads
 /-! # The real branch of a square with derivatives of every order in one room
 
 The real branch is near the limiting root at all far points with ordinary part near the ordinary point: the equations
@@ -39,7 +12,6 @@ square is read at every order, and there the branch has the derivatives of a pac
 of the linearization fixes the room; a higher order changes only the bound and the far threshold.
 Source: `04-calculus.tex:46–77,540–605,675–687,825–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -161,48 +133,5 @@ theorem branchFarJets_oneRoom (S : CoreSquare P) {A : FlagSequence F} (sat : Sat
   refine ⟨V, T₁, openV, bV, inter_subset_left, le_max_left _ _, fun d le => ?_⟩
   obtain ⟨M, positive, read⟩ := every d le
   exact S.branchFarJets_on sat room B positive read openV T₁0 near sourceV
-
-/-- The far columns of tuned families are read, for each bound of the orders, in one neighbourhood at every order up to
-the bound. Source: `04-calculus.tex:46–77`. -/
-theorem OneRoomReads.points {T₀ : Type} {n₀ : ℕ} {b₀ : Space n₀} {C₀ : PacketCore T₀ F n₀ b₀} {S : CoreSquare P}
-    (reads : S.OneRoomReads) (anchors : PacketRegimeWitness C₀) (top : ℕ) :
-    ∃ N : Set (Space (n + q)), IsOpen N ∧ Fin.append b u ∈ N ∧ ∀ d ≤ top, S.PointReadsIn N d 0 := by
-  obtain ⟨N, opened, inside, every⟩ := reads top
-  refine ⟨N, opened, inside, fun d le => ?_⟩
-  obtain ⟨M, positive, small⟩ := every d le
-  exact pointReadsIn_of anchors positive small
-
-/-- A solved chart over a square read in one room up to each order has, for each bound of the orders, slow real
-backgrounds of every order up to the bound in one neighbourhood, when the old chart has them in one neighbourhood.
-Source: `04-calculus.tex:46–77,663–694,795–855,943–967`. -/
-theorem slowBackgrounds_oneRoom {T₀ Lift : Type} {n₀ : ℕ} {b₀ : Space n₀} {C₀ : PacketCore T₀ F n₀ b₀}
-    (S : CoreSquare P) (reads : S.OneRoomReads) {near₂ : Set (ComplexSpace (n + q))}
-    (room₂ : RealNeighbourhood S.context near₂) (slowly : ∀ J, JointGrowth.SlowBackgroundsIn S.context near₂ J)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom S) (B : RealOrdinaryBranch room.problem)
-    (Z : PacketCore Lift F n b) (source : Z.realDomain ⊆ room.problem.sourceDomain)
-    (freeInside : Z.freeDomain ⊆ S.context.freeDomain)
-    (backgrounds : ∀ x ∈ Z.realDomain, Z.realBackgroundFunction x =
-      S.context.realBackgroundFunction (realOrdinaryGraphInput x (B.value x))) :
-    ∀ top : ℕ, ∃ near : Set (ComplexSpace n), RealNeighbourhood Z near ∧
-      ∀ J ≤ top, JointGrowth.SlowBackgroundsIn Z near J := by
-  classical
-  intro top
-  obtain ⟨N, opened, inside, points⟩ := reads.points anchors top
-  obtain ⟨box₂, N₂, compact₂, fit₂, openN, inN, strips⟩ :=
-    exists_jetStrips (Fin.append b u) room₂.opened room₂.contains
-  obtain ⟨ρ, radius, ρFit⟩ := Metric.isOpen_iff.mp openN _ inN
-  obtain ⟨κ₀, κPositive, all⟩ := branchRayJets_at S anchors room B opened inside radius
-  have own := realPart_neighbourhood Z.ordinaryDomain_open Z.ordinary_contains
-  let near := ball (Blueprint.complexify b) κ₀ ∩
-    (ball (Blueprint.complexify b) ρ ∩ {z : ComplexSpace n | (fun j => (z j).re) ∈ Z.ordinaryDomain})
-  have nearRoom : RealNeighbourhood Z near := ⟨isOpen_ball.inter (isOpen_ball.inter own.1),
-    ⟨mem_ball_self κPositive, mem_ball_self radius, own.2.1⟩, fun x hx => own.2.2 x hx.2.2⟩
-  exact ⟨near, nearRoom, fun J le => slowBackground_at S room B Z source freeInside backgrounds J (slowly J) compact₂
-    fit₂ strips radius ρFit (all J 0 (points J le)) nearRoom inter_subset_left fun _ hx => hx.2.1⟩
-
-#print axioms branch_close
-#print axioms OneRoomReads.points
-#print axioms slowBackgrounds_oneRoom
-#print axioms branchFarJets_oneRoom
 
 end Hilbert16.CleanRoom.CoreSquare

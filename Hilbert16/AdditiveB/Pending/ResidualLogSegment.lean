@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # Increments of the lateral logarithm along a segment -/
 
 noncomputable section

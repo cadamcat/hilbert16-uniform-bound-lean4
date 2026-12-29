@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayExtendColumns
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPhysical
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayShift
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # The physical coordinate choice for the lifted square -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -120,9 +102,5 @@ theorem coordinates_frozen (fixed : ∀ v i, J v (Fin.natAdd E.n (E.oldFree i)) 
 theorem coordinates_project (v : Space q × ℝ) :
     R.pair.input ((R.coordinates direction J lower records member bounded unit old kept all axis physical).includeInputs v) =
       J v := R.pair.extended _ _ v
-
-#print axioms coordinates
-#print axioms coordinates_frozen
-#print axioms coordinates_project
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

@@ -1,8 +1,5 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `layerImbalance`

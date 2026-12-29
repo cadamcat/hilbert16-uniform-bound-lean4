@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FreeSetResolution
 import Hilbert16.FlagSequences.HeightBlockOrder
-import Hilbert16.FlagSequences.HeightBlockResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.LogComparisons
-import Hilbert16.FlagSequences.LogarithmicCuts
 /-!
 # Progress through the dependent height blocks
 
@@ -147,15 +137,5 @@ theorem processed_cut_after_block {m k n : ℕ} {F : FlagSignature m k}
         exact reference_logarithmic_cut
           ((A.sequence.diverges reference).comp E.strictMono.tendsto_atTop) hsmall hlower
   · exact E.block_cut _ _ hi hj hcurrent hheight
-
-#print axioms UnprocessedDependent
-#print axioms unprocessedDependents
-#print axioms mem_unprocessedDependents
-#print axioms ProcessedSaturationCut
-#print axioms processed_cut_initial
-#print axioms unprocessed_below_current
-#print axioms unprocessed_after_block_subset
-#print axioms unprocessed_count_decreases
-#print axioms processed_cut_after_block
 
 end Hilbert16.FlagSequences

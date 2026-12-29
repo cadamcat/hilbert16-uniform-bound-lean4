@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.GluedGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Trig
 /-! # Contours of a determination which is known near each column
 
 The contours at one real column depend on the logarithms near the room of this column alone. When every column has
@@ -15,7 +6,6 @@ regular path estimates for some determination which agrees with a given one near
 columns, the contours move continuously with the column, and the given determination has an angular geometry.
 Source: `02-flags.tex:581–697`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -179,9 +169,6 @@ theorem contours_congr (T : Setup H) (T' : Setup H') (weight : T'.w = T.w) (powe
   have anti := barrier_strictAntiOn (T'.reg hu') T'.hC T'.hP T'.hw T'.hwt (T'.hε j).2 T'.hεh
     (T'.ε_pos j).le σ j T'.hK2 T'.hK4 (fun t ht => T'.window_props σ j hu' ht)
   exact anti.injOn ⟨above'.le, below'.le⟩ ⟨by rw [one]; exact above.le, under.le⟩ (zero'.trans barrier.symm)
-
-#print axioms setup_upper_room
-#print axioms contours_congr
 
 end Setups
 

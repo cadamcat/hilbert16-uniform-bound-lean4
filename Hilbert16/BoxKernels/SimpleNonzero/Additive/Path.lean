@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Kernel
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
 import Hilbert16.BoxKernels.AdditiveKernel.Pending.OuterEndSpec
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.ProfileRatio
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
+import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
+import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.ProfileRatio
 /-!
 # Damped additive passages along actual paths of a root branch
 

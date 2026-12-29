@@ -1,9 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapEmit
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.Blueprint.Controls
 /-! # Neighbouring anchors of capped kernel pieces
 
 The anchor stability of a capped kernel piece: its fringe coefficients at anchors
@@ -52,95 +47,6 @@ lemma capR_of_capR' {d : ℕ} {x : ℂ} {R R' cap : ℝ} {q : ℂ} (hRR' : R ≤
 
 /- Proof sketch. `(CapPiece.add hr hsp X₁ X₂).fringe = X₁.fringe + X₂.fringe` (rfl); triangle inequality; take `G := max G₁ G₂`,
 `c := min c₁ c₂`, `P := max P₁ P₂`, `A := A₁ + A₂` (`(1 + R)^P` monotone in `P` as `1 ≤ 1 + R`, `exp (-c R)` antitone in `c`). -/
-/-- A sum of two kernel pieces stable under neighbouring anchors is stable. Source: `06-additive.tex:780–781`. -/
-theorem CapPiece.AnchorStable.add {a d : ℕ} {radius : ℝ} {inner : Set ℂ}
-    {room : Set (ComplexSpace a)} {spread cap : ℝ} (hr : 0 < radius) (hsp : 0 < spread)
-    {X₁ X₂ : CapPiece a d radius inner room spread cap} (h₁ : X₁.AnchorStable) (h₂ : X₂.AnchorStable) :
-    (CapPiece.add hr hsp X₁ X₂).AnchorStable := by
-  obtain ⟨G₁, c₁, A₁, P₁, hG₁, hc₁, hA₁, hP₁, hbound₁⟩ := h₁
-  obtain ⟨G₂, c₂, A₂, P₂, hG₂, hc₂, hA₂, hP₂, hbound₂⟩ := h₂
-  let G := max G₁ G₂
-  let c := min c₁ c₂
-  let A := A₁ + A₂
-  let P := max P₁ P₂
-  have hGpos : 0 < G := lt_max_of_lt_left hG₁
-  have hcpos : 0 < c := lt_min_iff.mpr ⟨hc₁, hc₂⟩
-  have hApos : 0 < A := add_pos hA₁ hA₂
-  have hPpos : 0 < P := lt_max_of_lt_left hP₁
-  refine ⟨G, c, A, P, hGpos, hcpos, hApos, hPpos, ?_⟩
-  intro j R R' q ζ w hR hRR hR' hq hqR hζ hw hcap
-  have hG₁le : G₁ ≤ G := le_max_left _ _
-  have hG₂le : G₂ ≤ G := le_max_right _ _
-  have hc₁le : c ≤ c₁ := min_le_left _ _
-  have hc₂le : c ≤ c₂ := min_le_right _ _
-  have hP₁le : P₁ ≤ P := le_max_left _ _
-  have hP₂le : P₂ ≤ P := le_max_right _ _
-  have hbase : 1 ≤ 1 + R := by linarith
-  have hGpow₁ : G₁ ^ (j + 1) ≤ G ^ (j + 1) :=
-    pow_le_pow_left₀ hG₁.le hG₁le _
-  have hGpow₂ : G₂ ^ (j + 1) ≤ G ^ (j + 1) :=
-    pow_le_pow_left₀ hG₂.le hG₂le _
-  have hpoly₁ : (1 + R) ^ P₁ ≤ (1 + R) ^ P :=
-    Real.rpow_le_rpow_of_exponent_le hbase hP₁le
-  have hpoly₂ : (1 + R) ^ P₂ ≤ (1 + R) ^ P :=
-    Real.rpow_le_rpow_of_exponent_le hbase hP₂le
-  have hdecay₁ : Real.exp (-c₁ * R) ≤ Real.exp (-c * R) := by
-    apply Real.exp_le_exp.mpr
-    have hdiff : 0 ≤ (c₁ - c) * R :=
-      mul_nonneg (sub_nonneg.mpr hc₁le) (by linarith)
-    nlinarith
-  have hdecay₂ : Real.exp (-c₂ * R) ≤ Real.exp (-c * R) := by
-    apply Real.exp_le_exp.mpr
-    have hdiff : 0 ≤ (c₂ - c) * R :=
-      mul_nonneg (sub_nonneg.mpr hc₂le) (by linarith)
-    nlinarith
-  have hshape₁ :
-      G₁ ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P₁ * Real.exp (-c₁ * R) ≤
-        G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R) := by
-    gcongr
-  have hshape₂ :
-      G₂ ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P₂ * Real.exp (-c₂ * R) ≤
-        G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R) := by
-    gcongr
-  have hbound₁' :
-      ‖X₁.fringe j R q ζ w - X₁.fringe j R' q ζ w‖ ≤
-        A₁ * (G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R)) := by
-    calc
-      _ ≤ A₁ * G₁ ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P₁ *
-          Real.exp (-c₁ * R) :=
-        hbound₁ j R R' q ζ w hR hRR hR' hq hqR hζ hw hcap
-      _ = A₁ * (G₁ ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P₁ *
-          Real.exp (-c₁ * R)) := by ring
-      _ ≤ A₁ * (G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P *
-          Real.exp (-c * R)) := mul_le_mul_of_nonneg_left hshape₁ hA₁.le
-  have hbound₂' :
-      ‖X₂.fringe j R q ζ w - X₂.fringe j R' q ζ w‖ ≤
-        A₂ * (G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R)) := by
-    calc
-      _ ≤ A₂ * G₂ ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P₂ *
-          Real.exp (-c₂ * R) :=
-        hbound₂ j R R' q ζ w hR hRR hR' hq hqR hζ hw hcap
-      _ = A₂ * (G₂ ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P₂ *
-          Real.exp (-c₂ * R)) := by ring
-      _ ≤ A₂ * (G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P *
-          Real.exp (-c * R)) := mul_le_mul_of_nonneg_left hshape₂ hA₂.le
-  calc
-    ‖(X₁.fringe j R q ζ w + X₂.fringe j R q ζ w) -
-        (X₁.fringe j R' q ζ w + X₂.fringe j R' q ζ w)‖ ≤
-      ‖X₁.fringe j R q ζ w - X₁.fringe j R' q ζ w‖ +
-        ‖X₂.fringe j R q ζ w - X₂.fringe j R' q ζ w‖ := by
-      rw [show (X₁.fringe j R q ζ w + X₂.fringe j R q ζ w) -
-          (X₁.fringe j R' q ζ w + X₂.fringe j R' q ζ w) =
-          (X₁.fringe j R q ζ w - X₁.fringe j R' q ζ w) +
-            (X₂.fringe j R q ζ w - X₂.fringe j R' q ζ w) by ring]
-      exact norm_add_le _ _
-    _ ≤ A₁ * (G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R)) +
-        A₂ * (G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R)) :=
-      add_le_add hbound₁' hbound₂'
-    _ = A * G ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P * Real.exp (-c * R) := by
-      dsimp [A]
-      ring
-
 
 /- Proof sketch. Induction on `L` (`CapPiece.listSum` is `zero` on `[]` and `add` on a cons): `zero` is stable with
 `G = c = A = P = 1` (difference `0`, right side `≥ 0`). On a cons, combine the two bounds by taking maxima for `G` and `P`, the minimum for `c`, and the sum for `A`. -/
@@ -271,7 +177,6 @@ theorem CapPiece.AnchorStable.listSum {a d : ℕ} {radius : ℝ} {inner : Set �
         intro Y hY
         exact hL Y (by simp [hY])
 
-
 /- Proof sketch. The fringe is unchanged (`CapPiece.mono_fringe`); the rooms shrink: `inner' ⊆ inner`, `room' ⊆ room`,
 `ball 0 radius' ⊆ ball 0 radius`, and `‖q‖ < spread' R ≤ spread R` (`0 ≤ R`); same constants. -/
 /-- Restricting a kernel piece keeps its anchor stability. Source: `06-additive.tex:780–781`. -/
@@ -292,7 +197,6 @@ theorem CapPiece.AnchorStable.mono {a d : ℕ} {radius radius' : ℝ} {inner inn
   exact hbound j R R' q ζ w hR hRR' hR' (hin hq) hqR_old
     (Metric.ball_subset_ball hr_le hζ) (hrm hw)
     (hcap.trans_le (mul_le_mul_of_nonneg_right hcap_le (norm_nonneg _)))
-
 
 /- Proof sketch. `(CapPiece.scale hsp c₀ c₁ X).fringe j R q ζ w = (c₀ + c₁ j) * X.fringe j R q ζ w` (`CapPiece.scale_fringe`, rfl),
 so the difference is `(c₀ + c₁ j)` times that of `X`; `‖c₀ + c₁ j‖ ≤ (‖c₀‖ + ‖c₁‖ + 1) (j + 1) ≤ (‖c₀‖ + ‖c₁‖ + 1) 2^{j+1}`;
@@ -325,7 +229,6 @@ theorem CapPiece.AnchorStable.scale {a d : ℕ} {radius : ℝ} {inner : Set ℂ}
     _ = (1 + ‖c₀‖ + ‖c₁‖) * A * (2 * G) ^ (j + 1) * (j.factorial : ℝ) * (1 + R) ^ P *
           Real.exp (-c * R) := by
         rw [mul_pow]; ring
-
 
 end WordJets
 

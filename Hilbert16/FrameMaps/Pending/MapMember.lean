@@ -1,23 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 /-! # A map applied to one member of a family on an overlay
 
 Source: 03-separation.tex:93–103,174–204; 04-calculus.tex:245–313,407–429.
@@ -95,8 +78,6 @@ private theorem family_transport {C Q : PacketCore Tag F n b} {O X Y : PacketReq
   obtain ⟨E', B', lifts, _, output, cross, _, growth⟩ :=
     family_transport_with_threshold hXY A hX htX hY htY B₀ E₁ B₁ hout hcross
   exact ⟨E', B', lifts, output, cross, growth⟩
-
-#print axioms family_transport_with_threshold
 
 /-- Label growth reads only the labels, uses and words of a request, so a request of the same shape
 has the same label growth at each constant. -/

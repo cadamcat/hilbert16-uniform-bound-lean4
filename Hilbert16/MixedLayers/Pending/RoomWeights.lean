@@ -1,8 +1,6 @@
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastRoomConstants
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
 /-!
 # The state weights of the room
 -/

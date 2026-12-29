@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedCoordinates
 /-!
 # The undamped mixed admitted domain
@@ -128,10 +126,5 @@ theorem undampedMixedDomain_open :
         (((mixedParam_cont _ _ _).sub continuous_const).norm) continuous_const
 
 end UndampedDomain
-
-#print axioms mixed_linear_rate_eq
-#print axioms mixed_rate_pos_iff
-#print axioms mixed_rate_lower_iff
-#print axioms undampedMixedDomain_open
 
 end Hilbert16.TerminalAnnuli

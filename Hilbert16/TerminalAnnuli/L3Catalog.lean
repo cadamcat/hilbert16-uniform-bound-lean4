@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.CatalogPack
-import Hilbert16.TerminalAnnuli.L3Cell
 import Hilbert16.TerminalAnnuli.L3Center
-import Hilbert16.TerminalAnnuli.L3Compact
-import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.CatalogPack
 /-!
 # The small-slope logarithmic letters
 
@@ -141,9 +125,5 @@ theorem l3_regime_letters (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε
       linarith
     obtain ⟨L, hL, hrep⟩ := h2 V h.degree curve start finish h hne hslope hinc'
     exact ⟨L, List.mem_append_right _ hL, hrep⟩
-
-#print axioms l3_sign_cover
-#print axioms l3_atlas_cover
-#print axioms l3_regime_letters
 
 end Hilbert16.TerminalAnnuli

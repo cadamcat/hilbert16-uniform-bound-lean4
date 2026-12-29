@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 import Hilbert16.CleanRoom.Calculus.SolvedReplies
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The estimates of the solved list from those of its members
 
 Each new member keeps old items at every old member, for itself and for each of its items, before every request. For finitely many
@@ -34,7 +12,6 @@ replies on every family of every new request which follows them, with safe colum
 The old demands of the members of a part are joined, the controls are the largest, and the replies of the members are the reply of
 the list. Source: `03-separation.tex:78–205,1107–1115`; `04-calculus.tex:46–158,280–313,407–429,943–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -158,12 +135,6 @@ theorem holds_foldr_join (K : Fin v → MemberKept m v) (items : Fin v → Packe
 
 variable {G : LiftedImplicitGraph S R B}
 
-/-- Numerical controls which follow those of an old answer with some side weight and jets follow them with less. -/
-theorem FollowsControls.mono {near : Set (ComplexSpace n)} {O : PacketRequest m (n + q) k (Fin.append b u)} {side side' : ℝ}
-    {jets jets' : ℕ} {c : PacketRequest m n k b} (h : FollowsControls G near O side jets c) (hs : side' ≤ side) (hj : jets' ≤ jets) :
-    FollowsControls G near O side' jets' c :=
-  { h with side_le := hs.trans h.side_le, jets_le := hj.trans h.jets_le, taylor_le := hj.trans h.taylor_le }
-
 section Members
 
 variable {V : ServedChart S.context} {Ko : PacketCore Tag F (n + q) (Fin.append b u)} {frameCut : PacketRestriction S.context Ko} {old : Fin v → FrameAtom Ko}
@@ -172,204 +143,6 @@ variable {V : ServedChart S.context} {Ko : PacketCore Tag F (n + q) (Fin.append 
   (branch : Space (n + k) → Space q) (near : Set (ComplexSpace n)) (g' : Fin v → PacketRequest m n k b → ℝ)
   (OldSafe : A₀.Answer → ∀ (c : PacketRequest m n k b) {ι : Type}, ControlledPacketTests F b c ι → ι → Set ℝ)
 
-/-- One new member pays its items: with the kept items fixed first, every set of items has an old demand with kept items only, and
-every old answer which contains it gives numerical controls; on every family of a new request which follows them the member replies
-at each place of a list where it stands, with safe columns at the given real times of the old answer.
-Source: `03-separation.tex:78–205,1107–1115`; `04-calculus.tex:46–158,280–313,407–429,943–1105`. -/
-def MemberPays (e : Fin v) (K : MemberKept m v) : Prop :=
-  ∀ items : Fin v → PacketRequest m n k b, ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ)
-    (powers : List ℕ), (∀ x, K.Holds (items e) x (need x)) ∧
-    ∀ B : ℕ, ∃ jets : ℕ, ∀ a : A₀.Answer, A₀.On a univ → Contains (A₀.working a) need univ level powers →
-      (A₀.working a).controls.jetOrder ≤ B → (A₀.working a).controls.taylorOrder ≤ B →
-      ∃ side : ℝ, ∀ c : PacketRequest m n k b, FollowsControls G near (A₀.working a).controls side jets c →
-        ∀ (lists : Fin v → ItemDomainLists m n b) {w : ℕ} (index : Fin (w + 1) → Fin v) (p : Fin (w + 1)), index p = e →
-        ∀ (closed : ∀ p, ClosedItems (X.atom lists (index p)).core (items (index p)))
-          (_ : ∀ p, ∀ t : Space n, (fun j => (t j : ℂ)) ∈ c.ordinary.larger → t ∈ (X.atom lists (index p)).core.ordinaryDomain)
-          (_ : ∀ p, OrdinaryRoomFits (X.atom lists (index p)).core (PacketRequest.empty c.ordinary)
-            { c.withItems (items (index p)) with ordinaryDomainRequirements := [] })
-          (_ : ∀ p, BackgroundRoomFits (X.atom lists (index p)).core (PacketRequest.empty c.ordinary)
-              (c.withItems (items (index p)))) (ι : Type)
-          (A : ControlledPacketTests F b c ι), A.InAngularRooms → V'.carrier.Carries A →
-          ∀ seed : ∀ p i, PacketFlagEvaluation (X.atom lists (index p)).core ((A.withItems (items (index p))).test i),
-            (∀ p p' i, (seed p i).lift = (seed p' i).lift) → ∀ δ : ℝ, 0 < δ →
-            MemberReply (W := (⟨c, fun p => items (index p)⟩ : ListRequest m n k (w + 1) b)) A (fun p => X.atom lists (index p))
-              (fun p => (closed p).cuts c) seed (fun p => g' (index p)) (solvedGood A₀ branch a δ) (OldSafe a c A) p
-
-/-- A member reply at a selected old answer and a reading family
-with its preparation. The marked case reads only the marks of that
-family's paths.
-Source: `03-separation.tex:91–112`; `04-calculus.tex:34–77,90–109,795–812`. -/
-def MemberPaysOn (e : Fin v) (K : MemberKept m v)
-    (Admitted : A₀.Answer → {c : PacketRequest m n k b} →
-      {ι : Type} → ControlledPacketTests F b c ι → Prop) (marked : Prop) : Prop :=
-  ∀ items : Fin v → PacketRequest m n k b, ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ)
-    (powers : List ℕ), (∀ x, K.Holds (items e) x (need x)) ∧
-    ∀ B : ℕ, ∃ jets : ℕ, ∀ a : A₀.Answer, A₀.On a univ → Contains (A₀.working a) need univ level powers →
-      (A₀.working a).controls.jetOrder ≤ B → (A₀.working a).controls.taylorOrder ≤ B →
-      ∃ side : ℝ, ∀ c : PacketRequest m n k b, FollowsControls G near (A₀.working a).controls side jets c →
-        ∀ (lists : Fin v → ItemDomainLists m n b) {w : ℕ} (index : Fin (w + 1) → Fin v) (p : Fin (w + 1)), index p = e →
-        ∀ (closed : ∀ p, ClosedItems (X.atom lists (index p)).core (items (index p)))
-          (_ : ∀ p, ∀ t : Space n, (fun j => (t j : ℂ)) ∈ c.ordinary.larger → t ∈ (X.atom lists (index p)).core.ordinaryDomain)
-          (_ : ∀ p, OrdinaryRoomFits (X.atom lists (index p)).core (PacketRequest.empty c.ordinary)
-            { c.withItems (items (index p)) with ordinaryDomainRequirements := [] })
-          (_ : ∀ p, BackgroundRoomFits (X.atom lists (index p)).core (PacketRequest.empty c.ordinary)
-              (c.withItems (items (index p)))) (ι : Type)
-          (A : ControlledPacketTests F b c ι), A.InAngularRooms → V'.carrier.Carries A → Admitted a A →
-          ∀ seed : ∀ p i, PacketFlagEvaluation (X.atom lists (index p)).core ((A.withItems (items (index p))).test i),
-            (∀ p p' i, (seed p i).lift = (seed p' i).lift) →
-            (marked → ∀ p i, (seed p i).lift = V'.mark (A.test i).path.freeLog) → ∀ δ : ℝ, 0 < δ →
-            MemberReply (W := (⟨c, fun p => items (index p)⟩ : ListRequest m n k (w + 1) b)) A (fun p => X.atom lists (index p))
-              (fun p => (closed p).cuts c) seed (fun p => g' (index p)) (solvedGood A₀ branch a δ) (OldSafe a c A) p
-
-/-- At each selected old answer, a fitted member uses the ordinary room
-and jet order chosen for that finite calculation. Its old items and
-needed sheet depth are fixed before that answer.
-Source: `03-separation.tex:91–112`; `04-calculus.tex:34–77,795–812`. -/
-def MemberPaysOnWithControls (e : Fin v) (K : MemberKept m v)
-    (rooms : PacketRequest m n k b → ℕ → ℕ → A₀.Answer → Set (ComplexSpace n))
-    (orders : PacketRequest m n k b → ℕ → ℕ → A₀.Answer → ℕ)
-    (settled : PacketRequest m n k b → ℕ → ℕ → A₀.Answer → PacketRequest m n k b → Prop)
-    (Admitted : A₀.Answer → {c : PacketRequest m n k b} →
-      {ι : Type} → ControlledPacketTests F b c ι → Prop) (marked : Prop) : Prop :=
-  ∀ items : Fin v → PacketRequest m n k b, ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ) (powers : List ℕ) (d : ℕ), (∀ x, K.Holds (items e) x (need x)) ∧
-    ∀ (B : ℕ) (a : A₀.Answer), A₀.On a univ → Contains (A₀.working a) need univ level powers →
-      (A₀.working a).controls.jetOrder ≤ B → (A₀.working a).controls.taylorOrder ≤ B →
-      ∃ side : ℝ, ∀ c : PacketRequest m n k b, FollowsControls G (rooms (items e) d B a) (A₀.working a).controls side
-        (max (orders (items e) d B a) (m + 6)) c → settled (items e) d B a c →
-        ∀ (lists : Fin v → ItemDomainLists m n b) {w : ℕ} (index : Fin (w + 1) → Fin v) (p : Fin (w + 1)), index p = e →
-        ∀ (closed : ∀ p, ClosedItems (X.atom lists (index p)).core (items (index p)))
-          (_ : ∀ p, ∀ t : Space n, (fun j => (t j : ℂ)) ∈ c.ordinary.larger → t ∈ (X.atom lists (index p)).core.ordinaryDomain)
-          (_ : ∀ p, OrdinaryRoomFits (X.atom lists (index p)).core (PacketRequest.empty c.ordinary)
-            { c.withItems (items (index p)) with ordinaryDomainRequirements := [] })
-          (_ : ∀ p, BackgroundRoomFits (X.atom lists (index p)).core (PacketRequest.empty c.ordinary)
-              (c.withItems (items (index p)))) (ι : Type)
-          (A : ControlledPacketTests F b c ι), A.InAngularRooms → V'.carrier.Carries A → Admitted a A →
-          ∀ seed : ∀ p i, PacketFlagEvaluation (X.atom lists (index p)).core ((A.withItems (items (index p))).test i),
-            (∀ p p' i, (seed p i).lift = (seed p' i).lift) →
-            (marked → ∀ p i, (seed p i).lift = V'.mark (A.test i).path.freeLog) → ∀ δ : ℝ, 0 < δ →
-            MemberReply (W := (⟨c, fun p => items (index p)⟩ : ListRequest m n k (w + 1) b)) A (fun p => X.atom lists (index p))
-              (fun p => (closed p).cuts c) seed (fun p => g' (index p)) (solvedGood A₀ branch a δ) (OldSafe a c A) p
-
-/-- All the selected members reply on one prepared reading of the
-actual old answer, with the old sweeps used at a common safe column.
-Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:34–77,223–241,943–1105`. -/
-structure SolvedEstimatesOn (kept : KeptItems m v)
-    (Admitted : A₀.Answer → {c : PacketRequest m n k b} →
-      {ι : Type} → ControlledPacketTests F b c ι → Prop) (marked : Prop) : Prop where
-  shape : ∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q'
-  pay : ∀ (items : Fin v → PacketRequest m n k b) (part : Set (Fin v)),
-    ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ) (powers : List ℕ),
-      (∀ x, kept.Holds items part x (need x)) ∧
-      ∀ B : ℕ, ∃ jets : ℕ, ∀ a : A₀.Answer, A₀.On a univ → Contains (A₀.working a) need univ level powers →
-        (A₀.working a).controls.jetOrder ≤ B → (A₀.working a).controls.taylorOrder ≤ B →
-        ∃ side : ℝ, ∀ c : PacketRequest m n k b, FollowsControls G near (A₀.working a).controls side jets c →
-          ∀ (lists : Fin v → ItemDomainLists m n b) {w : ℕ} (index : Fin (w + 1) → Fin v), range index ⊆ part →
-          ∀ (closed : ∀ e, ClosedItems (X.atom lists (index e)).core (items (index e)))
-            (_ : ∀ e, ∀ t : Space n, (fun j => (t j : ℂ)) ∈ c.ordinary.larger → t ∈ (X.atom lists (index e)).core.ordinaryDomain)
-            (_ : ∀ e, OrdinaryRoomFits (X.atom lists (index e)).core (PacketRequest.empty c.ordinary)
-              { c.withItems (items (index e)) with ordinaryDomainRequirements := [] })
-            (_ : ∀ e, BackgroundRoomFits (X.atom lists (index e)).core (PacketRequest.empty c.ordinary)
-              (c.withItems (items (index e))))
-            (ι : Type) (A : ControlledPacketTests F b c ι), A.InAngularRooms → V'.carrier.Carries A → Admitted a A →
-            ∀ seed : ∀ e i, PacketFlagEvaluation (X.atom lists (index e)).core ((A.withItems (items (index e))).test i),
-              (∀ e e' i, (seed e i).lift = (seed e' i).lift) →
-              (marked → ∀ e i, (seed e i).lift = V'.mark (A.test i).path.freeLog) → ∀ δ : ℝ, 0 < δ →
-              ListReply (⟨c, fun e => items (index e)⟩ : ListRequest m n k (w + 1) b) A (fun e => X.atom lists (index e))
-                (fun e => (closed e).cuts c) seed (fun e => g' (index e)) (solvedGood A₀ branch a δ)
-
-/-- The estimates of the solved list from those of its members, when the real times of the safe columns of each old answer meet every
-safe interval far out on every family of a new request which follows it.
-Source: `03-separation.tex:78–205,1107–1115`; `04-calculus.tex:46–158,280–313,407–429,943–1105`. -/
-theorem solvedEstimatesOn_of_members (K : Fin v → MemberKept m v)
-    (Admitted : A₀.Answer → {c : PacketRequest m n k b} →
-      {ι : Type} → ControlledPacketTests F b c ι → Prop) (marked : Prop) (shape : ∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q')
-    (pays : ∀ e, MemberPaysOn A₀ X V' branch near g' OldSafe e (K e) Admitted marked)
-    (meets : ∀ B : ℕ, ∃ jets : ℕ, ∀ a : A₀.Answer, A₀.On a univ → (A₀.working a).controls.jetOrder ≤ B →
-      (A₀.working a).controls.taylorOrder ≤ B → ∃ side : ℝ, ∀ c : PacketRequest m n k b,
-      FollowsControls G near (A₀.working a).controls side jets c → ∀ (ι : Type) (A : ControlledPacketTests F b c ι),
-        A.InAngularRooms → V'.carrier.Carries A → Admitted a A → ∃ Hm : RateThreshold m, CommonFar A Hm ∧
-          ∀ i a', (A.test i).geometry.commonStart < a' → (∀ u ∈ Icc a' (a' + c.safeIntervalLength), Hm.Ready (A.test i).path u) →
-            ∃ u ∈ Icc a' (a' + c.safeIntervalLength), u ∈ OldSafe a c A i) :
-    SolvedEstimatesOn A₀ X V' branch near g' (KeptItems.ofMembers K) Admitted marked := by
-  classical
-  refine ⟨shape, fun items part => ?_⟩
-  choose need level powers holds rest using fun e => pays e items
-  let members : List (Fin v) := (List.finRange v).filter fun e => decide (e ∈ part)
-  have inPart : ∀ e ∈ members, e ∈ part := fun e h => of_decide_eq_true (List.mem_filter.mp h).2
-  have mem_members {e : Fin v} (he : e ∈ part) : e ∈ members := List.mem_filter.mpr ⟨List.mem_finRange e, decide_eq_true he⟩
-  let room₀ : OrdinaryRoom (n + q) (Fin.append b u) := concentricRoom (Fin.append b u) one_pos
-  let needJ : Fin v → PacketRequest m (n + q) k (Fin.append b u) := fun x =>
-    members.foldr (fun e acc => joinDemands (need e x) acc) (PacketRequest.empty room₀)
-  let levelJ : ℕ := members.foldr (fun e acc => max (level e) acc) 0
-  let powersJ : List ℕ := members.flatMap powers
-  refine ⟨needJ, levelJ, powersJ, fun x => holds_foldr_join K items part x (fun e => need e x) (fun e => holds e x) room₀ members inPart,
-    fun B => ?_⟩
-  choose jets restB using fun e : {e // e ∈ part} => rest e.1 B
-  obtain ⟨jetsM, meetsB⟩ := meets B
-  let jets' : ℕ := max (m + 3) (max jetsM (∑ e, jets e))
-  have jetsLe (e : {e // e ∈ part}) : jets e ≤ jets' :=
-    (Finset.single_le_sum (f := jets) (fun _ _ => Nat.zero_le _) (Finset.mem_univ e)).trans ((le_max_right _ _).trans (le_max_right _ _))
-  refine ⟨jets', fun a on contains orderJ orderT => ?_⟩
-  have containsE (e : Fin v) (he : e ∈ part) : Contains (A₀.working a) (need e) univ (level e) (powers e) := by
-    have le : level e ≤ levelJ := le_foldr_max level members e (mem_members he)
-    exact ⟨fun x _ => (demandsIn_foldr_join (fun e => need e x) _ members e (mem_members he)).trans (contains.demands x (mem_univ x)),
-      (Nat.cast_le.mpr le).trans contains.side, le.trans contains.jet, le.trans contains.taylor,
-      fun p hp => contains.buffers p (List.mem_flatMap.mpr ⟨e, mem_members he, hp⟩)⟩
-  choose side reply using fun e : {e // e ∈ part} => restB e a on (containsE e.1 e.2) orderJ orderT
-  obtain ⟨sideM, meetsA⟩ := meetsB a on orderJ orderT
-  let side' : ℝ := max sideM (∑ e, |side e|)
-  have sideLe (e : {e // e ∈ part}) : side e ≤ side' := (le_abs_self _).trans
-    ((Finset.single_le_sum (f := fun e => |side e|) (fun _ _ => abs_nonneg _) (Finset.mem_univ e)).trans (le_max_right _ _))
-  refine ⟨side', fun c follows lists w index sub closed ordinary fits background ι A rooms carries admitted seed lifts seedMarks δ hδ => ?_⟩
-  obtain ⟨Hm, commonM, meetsC⟩ := meetsA c (follows.mono (le_max_left _ _) ((le_max_left _ _).trans (le_max_right _ _))) ι A rooms carries admitted
-  have order : m + 3 ≤ c.taylorOrder := (le_max_left _ _).trans follows.taylor_le
-  exact listReply_of_memberReplies (W := (⟨c, fun p => items (index p)⟩ : ListRequest m n k (w + 1) b)) A
-    (fun p => X.atom lists (index p)) (fun p => (closed p).cuts c) seed (fun p => g' (index p)) (solvedGood A₀ branch a δ) rooms order
-    (cols := OldSafe a c A) commonM meetsC fun p =>
-    reply ⟨index p, sub (mem_range_self p)⟩ c (follows.mono (sideLe _) (jetsLe _)) lists index p rfl closed ordinary fits background ι A rooms
-      carries admitted seed lifts seedMarks δ hδ
-
-/-- The estimates of the solved list from those of its members, when the real times of the safe columns of each old answer meet every
-safe interval far out on every family of a new request which follows it.
-Source: `03-separation.tex:78–205,1107–1115`; `04-calculus.tex:46–158,280–313,407–429,943–1105`. -/
-theorem solvedEstimates_of_members (K : Fin v → MemberKept m v) (shape : ∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q')
-    (pays : ∀ e, MemberPays A₀ X V' branch near g' OldSafe e (K e))
-    (meets : ∀ B : ℕ, ∃ jets : ℕ, ∀ a : A₀.Answer, A₀.On a univ → (A₀.working a).controls.jetOrder ≤ B →
-      (A₀.working a).controls.taylorOrder ≤ B → ∃ side : ℝ, ∀ c : PacketRequest m n k b,
-      FollowsControls G near (A₀.working a).controls side jets c → ∀ (ι : Type) (A : ControlledPacketTests F b c ι),
-        A.InAngularRooms → V'.carrier.Carries A → ∃ Hm : RateThreshold m, CommonFar A Hm ∧
-          ∀ i a', (A.test i).geometry.commonStart < a' → (∀ u ∈ Icc a' (a' + c.safeIntervalLength), Hm.Ready (A.test i).path u) →
-            ∃ u ∈ Icc a' (a' + c.safeIntervalLength), u ∈ OldSafe a c A i) :
-    SolvedEstimates A₀ X V' branch near g' (KeptItems.ofMembers K) := by
-  have within : ∀ e, MemberPaysOn A₀ X V' branch near g' OldSafe e (K e) (fun _ {_ _} _ => True) False := by
-    intro e items
-    obtain ⟨need, level, powers, holds, pay⟩ := pays e items
-    refine ⟨need, level, powers, holds, fun B => ?_⟩
-    obtain ⟨jets, ready⟩ := pay B
-    refine ⟨jets, fun a on contains jet taylor => ?_⟩
-    obtain ⟨side, reply⟩ := ready a on contains jet taylor
-    exact ⟨side, fun c follows lists {_} index p atIndex closed ordinary fits back ι A rooms carried _
-      seed lifts _ δ positive =>
-        reply c follows lists index p atIndex closed ordinary fits back ι A rooms carried seed lifts δ positive⟩
-  let selectedEstimates := solvedEstimatesOn_of_members A₀ X V' branch near g' OldSafe K (fun _ {_ _} _ => True) False shape within (by
-    intro B
-    obtain ⟨jets, ready⟩ := meets B
-    refine ⟨jets, fun a on jet taylor => ?_⟩
-    obtain ⟨side, read⟩ := ready a on jet taylor
-    exact ⟨side, fun c follows ι A rooms carried _ => read c follows ι A rooms carried⟩)
-  refine ⟨selectedEstimates.shape, fun items part => ?_⟩
-  obtain ⟨need, level, powers, holds, pay⟩ := selectedEstimates.pay items part
-  refine ⟨need, level, powers, holds, fun B => ?_⟩
-  obtain ⟨jets, ready⟩ := pay B
-  refine ⟨jets, fun a on contains jet taylor => ?_⟩
-  obtain ⟨side, reply⟩ := ready a on contains jet taylor
-  exact ⟨side, fun c follows lists {_} index sub closed ordinary fits back ι A rooms carried seed lifts δ positive =>
-    reply c follows lists index sub closed ordinary fits back ι A rooms carried trivial seed lifts
-      (fun h => h.elim) δ positive⟩
-
 end Members
-
-#print axioms solvedEstimatesOn_of_members
-#print axioms solvedEstimates_of_members
 
 end Hilbert16.CleanRoom.Series

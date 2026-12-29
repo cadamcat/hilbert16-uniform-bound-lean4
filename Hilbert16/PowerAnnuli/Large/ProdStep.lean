@@ -1,14 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.Pending.InnerBallLipschitz
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.PowerAnnuli.Short.StepActual
 import Hilbert16.PowerAnnuli.Short.StepFlow
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.PowerAnnuli.Short.StepActual
 /-!
 # Steps of a normalized power passage with the product parameter
 

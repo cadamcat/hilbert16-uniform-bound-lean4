@@ -1,57 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.MixedBoundsFromRuns
-import Hilbert16.ChartRoomContinuation.SeededPayloadGrowthSupply
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
-import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Tests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.NestedChartContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.LocalElimination.Source.AtomicFrameSeedContinuation
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.ChartRoomContinuation.SeededPayloadGrowthSupply
 /-! # Histories on the selected polynomial payload family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -145,36 +97,5 @@ theorem selectedPayloadHistory_of_admitted
     exactLift.trans (lift i)⟩
 
 end Atomic
-
-/-- The sample calculation and the canonical path estimates register the
-chosen polynomial payload tests with their actual lifts and growth.
-Source: `03-separation.tex:91–112,1211–1287`, `04-calculus.tex:245–313,695–817`. -/
-theorem payloadSamplesWithHistories_of_admission (estimates : InterpolatedPathEstimates)
-    (payload : CohortSampleAdmissions) : PayloadSamplesWithHistories := by
-  intro a n m extra s S G sequence T presentation H X P hstates prepare refines ι W L prepareWords A index
-    hindex p Z fit sources restrictions Datum Admission R Q ready κ B Ev accepts cover rooms taylor atoms order μ
-  obtain ⟨K, threshold, supported, selectFamily⟩ :=
-    payload P hstates prepare refines W L prepareWords A index hindex p Z fit sources restrictions
-      R Q ready κ B Ev accepts cover rooms taylor atoms order μ
-  refine ⟨K, threshold, supported, ?_⟩
-  intro points past small late domains atomsOld nonreal angular inside
-  obtain ⟨B', Fv, out, sample, valid⟩ :=
-    selectFamily points past small late domains atomsOld nonreal angular inside
-  have retained (i : κ) : initialChartRetainedTestRoom X.extension (B'.test i) := by
-    obtain ⟨I⟩ := out.interpolated i
-    exact retainedRoom estimates ⟨H.coordinates.flag, H.coordinates.flag_saturated⟩ B' i (out.rooms.1 i) I
-  exact ⟨B', Fv, out, sample, valid,
-    selectedPayloadHistory_of_admitted P hstates prepare refines W L prepareWords A index hindex p Z fit
-      sources restrictions R B' Fv valid retained out.half⟩
-
-/-- Selected payload samples provide the exact cohort continuation. -/
-theorem cohortChartRoomContinuation_of_admission
-    (payload : CohortSampleAdmissions) : CohortChartRoomContinuation :=
-  cohortChartRoomContinuation_of_samplesWithHistories
-    (payloadSamplesWithHistories_of_admission interpolatedPathEstimates payload)
-
-#print axioms selectedPayloadHistory_of_admitted
-#print axioms payloadSamplesWithHistories_of_admission
-#print axioms cohortChartRoomContinuation_of_admission
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

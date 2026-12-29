@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.L3Factor
 import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3Inverse
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3ShiftDeriv
 /-!
 # Straightening cells of an annulus fitting a frame
 
@@ -182,9 +168,5 @@ theorem l3FrameCell_cut :
     _ = 1 / 2 := by field_simp; ring
 
 end Bounds
-
-#print axioms l3FrameCell
-#print axioms l3FrameCell_small
-#print axioms l3FrameCell_cut
 
 end Hilbert16.TerminalAnnuli

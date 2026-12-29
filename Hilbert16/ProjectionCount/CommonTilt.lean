@@ -1,8 +1,6 @@
 import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.FubiniSelection
 import Hilbert16.ProjectionCount.RetainedProjection
+import Hilbert16.ProjectionCount.FubiniSelection
 /-!
 # Common regular tilts
 
@@ -77,22 +75,4 @@ theorem ae_common_regular_tilts {b k n : ℕ}
   change Fin.append b₀ (L (b₀, y)) = Fin.append b₀ ell
   rw [hLy]
 
-/-- One tilt works simultaneously at all solutions for almost every retained
-parameter. -/
-theorem exists_common_regular_tilt {b k n : ℕ}
-    {U : Set (Space b × Space (k + n))} (hU : IsOpen U)
-    (F : Space b × Space (k + n) → Space n) (hF : ContDiffOn ℝ ∞ F U)
-    (hreg : ∀ (b₀ : Space b) (t : Space k) (x : Space n),
-      (b₀, Fin.append t x) ∈ U → F (b₀, Fin.append t x) = 0 →
-      Function.Surjective (fderiv ℝ (fun v => F (b₀, Fin.append t v)) x))
-    (L : Space b × Space (k + n) → Space k) (hL : ContDiffOn ℝ ∞ L U) :
-    ∃ ell : Space k, ∀ᵐ b₀ : Space b ∂volume,
-      ∀ y : Space (k + n), (b₀, y) ∈ U → F (b₀, y) = 0 → L (b₀, y) = ell →
-        Function.Bijective (fderiv ℝ (fun v => (F (b₀, v), L (b₀, v))) y) :=
-  (ae_common_regular_tilts hU F hF hreg L hL).exists
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.append_preimage_prod_null
-#print axioms Hilbert16.ProjectionCount.ae_common_regular_tilts
-#print axioms Hilbert16.ProjectionCount.exists_common_regular_tilt

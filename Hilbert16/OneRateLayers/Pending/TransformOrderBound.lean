@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Dimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Index
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.ReducedSystemDefs
+import Hilbert16.OneRateLayers.ComparisonDefs
 /-!
 # One slow order of the reduced transform on the layer trajectory
 
@@ -34,7 +15,6 @@ noncomputable section
 namespace Hilbert16.OneRateLayers
 
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
-
 
 private lemma layerFastProfile_coord_norm_le {S : LayerSpec}
     {amplitude inputRadius parameterRadius : ℝ}
@@ -504,88 +484,7 @@ private lemma tsum_finiteRows_right_le {α β : Type*} [DecidableEq β]
   rw [heq]
   exact tsum_finiteRows_left_le s f upper hrows hupper
 
-private lemma sum_half_pows_le (J : ℕ) :
-    ∑ j ∈ Finset.range J, (1 / 2 : ℝ) ^ j ≤ 2 := by
-  rw [geom_sum_eq (by norm_num : (1 / 2 : ℝ) ≠ 1)]
-  have hpow : 0 ≤ (1 / 2 : ℝ) ^ J := by positivity
-  have hformula :
-      ((1 / 2 : ℝ) ^ J - 1) / ((1 / 2 : ℝ) - 1) = 2 - 2 * (1 / 2 : ℝ) ^ J := by ring
-  rw [hformula]
-  linarith
-
-private lemma gevrey_slow_sum_le {J : ℕ} {h C δ : ℝ}
-    (hC : 0 ≤ C) (hh : ‖h‖ * (J + 1) ≤ δ) (hδ : δ * C ≤ 1 / 2) :
-    ∑ j ∈ Finset.range J, ‖h‖ ^ j * C ^ (j + 1) * (j.factorial : ℝ) ≤ 2 * C := by
-  have hterm : ∀ j ∈ Finset.range J,
-      ‖h‖ ^ j * C ^ (j + 1) * (j.factorial : ℝ) ≤ C * (1 / 2 : ℝ) ^ j := by
-    intro j hj
-    have hjlt : j < J := Finset.mem_range.mp hj
-    have hfact : (j.factorial : ℝ) ≤ ((J + 1 : ℕ) : ℝ) ^ j := by
-      have h₁ : (j.factorial : ℝ) ≤ (j : ℝ) ^ j := by
-        exact_mod_cast Nat.factorial_le_pow j
-      have hbase : (j : ℝ) ≤ ((J + 1 : ℕ) : ℝ) := by
-        exact_mod_cast (show j ≤ J + 1 by omega)
-      have h₂ : (j : ℝ) ^ j ≤ ((J + 1 : ℕ) : ℝ) ^ j := by
-        gcongr
-      exact h₁.trans h₂
-    have hr : ‖h‖ * (J + 1) * C ≤ 1 / 2 := by
-      calc
-        ‖h‖ * (J + 1) * C ≤ δ * C := mul_le_mul_of_nonneg_right hh hC
-        _ ≤ 1 / 2 := hδ
-    calc
-      ‖h‖ ^ j * C ^ (j + 1) * (j.factorial : ℝ) ≤
-          ‖h‖ ^ j * C ^ (j + 1) * ((J + 1 : ℕ) : ℝ) ^ j := by
-            gcongr
-      _ = C * (‖h‖ * (J + 1) * C) ^ j := by
-            rw [pow_succ]
-            have hpow : (‖h‖ * (J + 1) * C) ^ j =
-                ‖h‖ ^ j * ((J + 1 : ℕ) : ℝ) ^ j * C ^ j := by
-              rw [mul_pow, mul_pow]
-              simp only [Nat.cast_add, Nat.cast_one]
-            calc
-              ‖h‖ ^ j * (C ^ j * C) * ((J + 1 : ℕ) : ℝ) ^ j =
-                  C * (‖h‖ ^ j * ((J + 1 : ℕ) : ℝ) ^ j * C ^ j) := by ring
-              _ = C * (‖h‖ * (J + 1) * C) ^ j := by rw [← hpow]
-      _ ≤ C * (1 / 2 : ℝ) ^ j :=
-            mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hr _) hC
-  calc
-    ∑ j ∈ Finset.range J, ‖h‖ ^ j * C ^ (j + 1) * (j.factorial : ℝ) ≤
-        ∑ j ∈ Finset.range J, C * (1 / 2 : ℝ) ^ j :=
-      Finset.sum_le_sum fun j hj => hterm j hj
-    _ = C * ∑ j ∈ Finset.range J, (1 / 2 : ℝ) ^ j := by
-      rw [← Finset.mul_sum]
-    _ ≤ C * 2 := mul_le_mul_of_nonneg_left (sum_half_pows_le J) hC
-    _ = 2 * C := by ring
-
-private lemma gevrey_slow_sum_le_add {J : ℕ} {h C₁ C₂ δ : ℝ}
-    (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂)
-    (hh : ‖h‖ * (J + 1) ≤ δ) (hδ₁ : δ * C₁ ≤ 1 / 2)
-    (hδ₂ : δ * C₂ ≤ 1 / 2) :
-    ∑ j ∈ Finset.range J,
-      ‖h‖ ^ j * (C₁ ^ (j + 1) + C₂ ^ (j + 1)) * (j.factorial : ℝ) ≤
-        2 * (C₁ + C₂) := by
-  have h₁ := gevrey_slow_sum_le hC₁ hh hδ₁
-  have h₂ := gevrey_slow_sum_le hC₂ hh hδ₂
-  calc
-    Finset.sum (Finset.range J) (fun j : ℕ =>
-        ‖h‖ ^ j * (C₁ ^ (j + 1) + C₂ ^ (j + 1)) * (j.factorial : ℝ)) =
-      Finset.sum (Finset.range J) (fun j : ℕ =>
-        (‖h‖ ^ j * C₁ ^ (j + 1) * (j.factorial : ℝ)) +
-          (‖h‖ ^ j * C₂ ^ (j + 1) * (j.factorial : ℝ)) ) :=
-      Finset.sum_congr rfl (by
-        intro j hj
-        ring)
-    _ = Finset.sum (Finset.range J)
-          (fun j : ℕ => ‖h‖ ^ j * C₁ ^ (j + 1) * (j.factorial : ℝ)) +
-        Finset.sum (Finset.range J)
-          (fun j : ℕ => ‖h‖ ^ j * C₂ ^ (j + 1) * (j.factorial : ℝ)) := by
-            rw [Finset.sum_add_distrib]
-    _ ≤ 2 * C₁ + 2 * C₂ := add_le_add h₁ h₂
-    _ = 2 * (C₁ + C₂) := by ring
-
-
 set_option maxHeartbeats 0
-
 
 private def layerTransformTerm {S : LayerSpec} {R : LayerRectification S}
     (N : LayerFormalNormalization R) (K j : ℕ) (x : OneRatePoint S.ordinaryDimension)

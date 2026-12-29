@@ -3,7 +3,6 @@ import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveInfini
 import Hilbert16.TerminalModels.AdditiveActionCoordinate
 /-! # Exact multiplicative middle clocks for additive passages -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

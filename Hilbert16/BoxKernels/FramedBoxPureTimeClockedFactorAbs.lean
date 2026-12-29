@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.FramedBoxPureTimeClockedFactor
 /-!
 # Absolute clocked factor weight on a pure-time box profile
@@ -32,5 +31,3 @@ theorem framed_box_pure_time_clocked_factor_weight_abs
   exact abs_zero
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.framed_box_pure_time_clocked_factor_weight_abs

@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
+import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
 /-! # Zero-profile unit arguments stay inside the closed preparation cube -/
 
 noncomputable section
@@ -96,10 +80,5 @@ theorem preparedScaled_baseline_unit_domain {C : Set (Space (a + 1))}
   rw [(argumentCube_isCompact Q.argumentCount).isClosed.closure_eq] at hlim
   rw [preparedScaled_zero_unit_arguments]
   exact E.scaleClockQuotient.cube ⟨Z v, hlim hv, rfl⟩
-
-#print axioms zeroScaledUnitArguments_continuous
-#print axioms zeroScaledUnitArguments_actual
-#print axioms preparedScaled_zero_unit_arguments
-#print axioms preparedScaled_baseline_unit_domain
 
 end Hilbert16.ScalarSubdivision

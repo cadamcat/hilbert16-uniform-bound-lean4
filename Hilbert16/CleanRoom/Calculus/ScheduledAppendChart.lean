@@ -1,35 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
 import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformTransfers
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 /-! # Appending a scalar on the current scheduled chart
 
 Retain the original context and the common ordinary product. A
@@ -39,7 +13,6 @@ answers as the joint law.
 Source: `03-separation.tex:91–112,142–172,191–205,1211–1255`;
 `04-calculus.tex:34–77,191–241,291–313,356–432,505–537,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -107,7 +80,5 @@ theorem ScheduledSourcedChart.appendRule (H : ScheduledSourcedChart V near order
     ⟨i.castSucc, first⟩ H.carrier H.context_order H.receipts H.retained H.context_rate H.context_classes
     H.context_inputs shapes answers short floors (H.extendedSources rule place law.inside shapes)
     (rule.extendedJoinlessSources _ place H.law.inside law.inside H.shape shapes H.joinless)
-
-#print axioms ScheduledSourcedChart.appendRule
 
 end Hilbert16.CleanRoom.Route

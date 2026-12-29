@@ -1,9 +1,4 @@
 import Hilbert16.AdditiveA.Pending.ExponentLeading
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Exponents of diverging linear forms along a flag sequence are positive
 -/

@@ -1,39 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialMember
-import Hilbert16.FramePolynomial.BackgroundItems
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
 import Hilbert16.FramePolynomial.Pending.PayloadLibraryEndpointRooms.SourceFit
 import Hilbert16.FramePolynomial.Pending.PayloadLibraryEndpointRooms.SourceRetention
 import Hilbert16.FramePolynomial.Pending.SourceItemPlanFit
-import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolySourceRoomFit
-import Hilbert16.PacketCalculus.PolyItems
 /-! # The ordinary room of the operands of a polynomial at later demands
 
 An ordinary room which fits the later demands of a polynomial fits the later demands of its context and of its inputs,
 and lies in the room of the prepared source. The room of an earlier answer has paid the earlier source.
 Source: `03-separation.tex:91–112,142–147,1146–1162`; `04-calculus.tex:34–77,95–158,245–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -61,10 +38,6 @@ theorem polynomialNext_refines (X : PacketTuple C s) (p : PacketPolynomial s) (R
   obtain ⟨c, d⟩ := refines_iff.mp (fittedSourcePlan (framePolyCore X p) R 1 one_pos).refines
   exact refines_iff.mpr ⟨⟨c.joins, c.side, c.angle, c.jet, c.taylor, c.backstep, subset_rfl, subset_rfl⟩,
     ⟨d.labels, d.words, d.uses, d.transitions, d.normalizations, d.named⟩⟩
-
-theorem polynomialNext_closed (X : PacketTuple C s) (p : PacketPolynomial s) (R : PacketRequest m n k b) :
-    ClosedDemands (framePolyCore X p) (polynomialNext X p R) :=
-  closedDemands_plan (framePolyCore X p) R R.ordinary
 
 /-- The generated uses of a polynomial read domains which its later demands already list.
 Source: `03-separation.tex:91–112,142–147`; `04-calculus.tex:34–77,95–127,245–313`. -/
@@ -129,10 +102,5 @@ theorem inputDemand_fits (inputPaid : (inputSource X p R).Refines B) (later : R.
     (ordinaryRoomFits_poly_of_frame X p
       (fits_base fit ⟨subset_rfl, subset_rfl, fun _ h => h, fun _ h => h, inside.normalizations, inside.named⟩ subset_rfl))
     (refines_withRoom inputPaid smaller larger)
-
-#print axioms polynomialNext_fits
-#print axioms contextDemand_fits
-#print axioms sourceRoom_keeps
-#print axioms inputDemand_fits
 
 end Hilbert16.CleanRoom.JointGrowth

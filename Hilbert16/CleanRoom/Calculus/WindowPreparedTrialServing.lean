@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
 /-! # Service from the earlier prepared paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -96,29 +82,6 @@ private theorem WindowFrameTrials.serves_before_workingCut_using
     linarith
   · exact later _ (by rw [shifted]; exact sub_le_self _ total0) e (List.mem_append_right _ he)
 
-/-- The earlier interval is read using its floor. -/
-theorem WindowFrameTrials.serves_before_workingCut_of_prepared
-    {A : ControlledPacketTests F b₁ R₁ ι} {B : ControlledPacketTests F b₂ R₂ ι}
-    (X : WindowFrameTrials C near order B) (shape : LeftSlack.BlockShape F)
-    {span step lead : ℝ} (span0 : 0 ≤ span) (step0 : 0 ≤ step)
-    (long : lead < span) (short : span + step < R₂.backstep)
-    (room : ∀ i, (B.test i).geometry.commonStart + (span + step) +
-      LeftSlack.margin R₂ (span + step) < (A.test i).workingAnchor - R₁.backstep)
-    (floor : FloorAfterStarts B)
-    (same : ∀ i (e : RateExpression m), RateGapExpression e →
-      EqOn (e.eval (B.test i).path) (e.eval (A.test i).path) (Ici ((A.test i).workingAnchor - R₁.backstep)))
-    (start : ∀ i, X.start i = (X.point i).re - span)
-    (slow : X.tests.SlowAbout (fun i => (B.test i).path.anchor) (fun i => X.start i - step))
-    (ordinary : ∀ i t, X.start i - step < t → X.tests.reference i t ∈ C.ordinaryDomain)
-    (ray : ∀ i, FreeRay C (B.test i).path (X.start i - step))
-    {atStart atPoint : RateThreshold m} (commonStart : CommonFar B atStart) (commonPoint : CommonFar B atPoint) :
-    ∃ gate : RateThreshold m, CommonFar A gate ∧ ∀ i,
-      (A.test i).workingAnchor - R₁.backstep ≤ (X.point i).re → gate.Ready (A.test i).path (X.point i).re →
-      X.LeadsBy atStart step i ∧ X.start i + lead < (X.point i).re ∧ atPoint.Ready (B.test i).path (X.point i).re :=
-  X.serves_before_workingCut_using span0 step0 long short room
-    (ready_before_workingCut_of_prepared A B shape (add_nonneg span0 step0) short room floor same)
-    start slow ordinary ray commonStart commonPoint
-
 /-- At the prepared trial, the earlier readiness may come from the
 explicit tuning of the reference. -/
 theorem WindowFrameTrials.serves_before_workingCut_of_explicit
@@ -142,9 +105,5 @@ theorem WindowFrameTrials.serves_before_workingCut_of_explicit
   X.serves_before_workingCut_using span0 step0 long short room
     (ready_before_workingCut_of_explicit A B shape (add_nonneg span0 step0) short room explicit same)
     start slow ordinary ray commonStart commonPoint
-
-#print axioms WindowFrameTrials.serves_before_workingCut_of_prepared
-#print axioms WindowFrameTrials.serves_before_workingCut_of_explicit
-
 
 end Hilbert16.CleanRoom

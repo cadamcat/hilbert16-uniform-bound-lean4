@@ -1,25 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.RealComparisonRoom
 import Hilbert16.CleanRoom.Square
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
 /-! # The real contraction room on the old square chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -49,11 +34,6 @@ def squareRealProjection (n k q : ℕ) : Space ((n + k) + q) →L[ℝ] Space ((n
 trial point on the fixed unknown ball. -/
 def squareRealDomain (S : RealSquarePacketSystem P) : Set (Space ((n + k) + q)) :=
   squareRealProjection n k q ⁻¹' (S.context.realDomain ∩ ⋂ i, (S.tuple.core i).realDomain)
-
-theorem squareRealDomain_open (S : RealSquarePacketSystem P) : IsOpen (squareRealDomain S) :=
-  (S.context.realDomain_open.inter
-    (isOpen_iInter_of_finite fun i => (S.tuple.core i).realDomain_open)).preimage
-      (squareRealProjection n k q).continuous
 
 /-- The fixed comparison equation is analytic on the full common room
 of the actual real central readings. -/
@@ -86,74 +66,5 @@ def squareRealLinearization (P : OrdinaryImplicitProblem Tag F n q b root) : Spa
   (LinearEquiv.ofBijective
     (fderiv ℝ (fun x => P.limitingEquation (Fin.append b x)) root).toLinearMap
     P.limiting_regular).toContinuousLinearEquiv
-
-/-- Cofinality of the actual strict comparisons gives the analytic real
-branch room for the original square and an anchor on its chosen regime. The
-room contains every real input that satisfies the strict comparisons.
-Source: `04-calculus.tex:675–687`. -/
-theorem realPacketRoom_admits (S : RealSquarePacketSystem P)
-    (request : PacketRequest m (n + q) k (Fin.append b root))
-    {r : ℝ} (positive : 0 < r)
-    (cofinal : ∀ R : PacketRequest m (n + q) k (Fin.append b root),
-      ∃ R' : PacketRequest m (n + q) k (Fin.append b root), R.Refines R' ∧
-        ∀ T : PacketTargets S.context R', ∀ᶠ a in atTop,
-          StrictRealComparison S.equation (squareRealDomain S) (squareRealLinearization P)
-            root r (eraseGraphState (T.point a))) :
-    ∃ R : PacketRealImplicitRoom S, ∀ y, StrictRealComparison S.equation (squareRealDomain S)
-      (squareRealLinearization P) root r y → y ∈ R.problem.sourceDomain := by
-  classical
-  obtain ⟨O, _, paid⟩ := cofinal request
-  obtain ⟨N, T, points⟩ := Hilbert16.EliminationCharts.packetRegime_targets_tail S.contextData.regime O
-  obtain ⟨a, ha⟩ := (paid T).exists
-  have hit : StrictRealComparison S.equation (squareRealDomain S) (squareRealLinearization P)
-      root r (eraseGraphState (S.contextData.regime.point (a + N))) := by simpa only [points] using ha
-  obtain ⟨C, equation, rootEq, _, linearization, ambient, actualAnchor, paidRoom⟩ :=
-    real_room_from_strict_comparisons S.equation (squareRealDomain_open S)
-      (squareRealEquation_analytic S) (squareRealLinearization P) root positive hit
-  refine ⟨{
-    problem := C
-    root_eq := rootEq
-    actual_equation := equation
-    limiting_linearization := ?_
-    context_room := ?_
-    equation_room := ?_
-    cofinal := ?_
-    anchorIndex := a + N
-    anchor := actualAnchor
-  }, paidRoom⟩
-  · rw [linearization]
-    rfl
-  · intro y hy x hx
-    have old := C.full_room y hy x (by simpa only [rootEq] using hx)
-    rw [ambient] at old
-    have parts : squareRealProjection n k q (Fin.append y x) ∈
-        S.context.realDomain ∩ ⋂ i, (S.tuple.core i).realDomain := old
-    simpa only [squareRealProjection_append] using parts.1
-  · intro y hy x hx i
-    have old := C.full_room y hy x (by simpa only [rootEq] using hx)
-    rw [ambient] at old
-    have parts : squareRealProjection n k q (Fin.append y x) ∈
-        S.context.realDomain ∩ ⋂ i, (S.tuple.core i).realDomain := old
-    simpa only [squareRealProjection_append] using mem_iInter.mp parts.2 i
-  · intro R
-    obtain ⟨R', refines, paid⟩ := cofinal R
-    exact ⟨R', refines, fun T => (paid T).mono fun _ ha => paidRoom _ ha⟩
-
-/-- The analytic real branch room alone. Source: `04-calculus.tex:675–687`. -/
-theorem realPacketRoom_of_strict (S : RealSquarePacketSystem P)
-    (request : PacketRequest m (n + q) k (Fin.append b root))
-    {r : ℝ} (positive : 0 < r)
-    (cofinal : ∀ R : PacketRequest m (n + q) k (Fin.append b root),
-      ∃ R' : PacketRequest m (n + q) k (Fin.append b root), R.Refines R' ∧
-        ∀ T : PacketTargets S.context R', ∀ᶠ a in atTop,
-          StrictRealComparison S.equation (squareRealDomain S) (squareRealLinearization P)
-            root r (eraseGraphState (T.point a))) :
-    Nonempty (PacketRealImplicitRoom S) :=
-  (realPacketRoom_admits S request positive cofinal).elim fun R _ => ⟨R⟩
-
-#print axioms squareRealDomain_open
-#print axioms squareRealEquation_analytic
-#print axioms realPacketRoom_admits
-#print axioms realPacketRoom_of_strict
 
 end Hilbert16.CleanRoom

@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.FinalDerivative
 import Hilbert16.Separation.FinalZeroMargins
-import Hilbert16.Separation.ForwardCuts
-import Hilbert16.Separation.LateralGluing
+import Hilbert16.Separation.ZeroGraphs
 import Hilbert16.Separation.OuterDerivativeThreshold
 import Hilbert16.Separation.Pending.ReadyCutsMargin
-import Hilbert16.Separation.PositiveCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.VerticalZeros
-import Hilbert16.Separation.ZeroGraphs
 /-!
 At the final retained level, actual corrected barriers have continuous
 unique inward sides. Their positive domains retain eligible real windows,
@@ -226,77 +210,4 @@ theorem exists_final_coupled_positive_domains_with_margin (G : CoupledFamily A E
   · intro z hz
     exact hbounds z (hclosure hz)
 
-/-- The actual final correction family has continuous unique outer zero
-sides, positive domains with analytic closures, and eligible real windows. -/
-theorem exists_final_coupled_positive_domains (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hlast : p.val + 1 = m) :
-    ∃ (far : CoupledFarThreshold G) (error : VanishingModulus)
-      (bias : ℂ → ℂ) (D : ℝ), 0 < D ∧
-      AnalyticOnNhd ℂ bias {z : ℂ | -1 < z.re} ∧
-      Tendsto bias (comap Complex.re atTop) (𝓝 0) ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ (cut start : ℝ) (side : Bool → ℝ → ℝ),
-        0 ≤ cut ∧ (A.test i).geometry.commonStart < start ∧ cut < start ∧
-        (∀ u, cut ≤ u → far.threshold.Ready (A.test i).path u) ∧
-        ((A.test i).BackstepEligible far.threshold →
-          cut = (A.test i).workingAnchor - R.backstep ∧
-          start < (A.test i).workingAnchor - R.backstep + 1) ∧
-        (∀ sign, Continuous (side sign)) ∧
-        (∀ sign u, start ≤ u →
-          side sign u ∈ Ioo (((A.test i).geometry.room sign p).good u)
-            (((A.test i).geometry.room sign p).side u) ∧
-          (inwardBiasedCoupledBarrier G i cut bias (A.test i).geometry.sideWeight
-            (A.test i).geometry.sidePower (atHeight sign u (side sign u))).re = 0 ∧
-          (∀ v ∈ Ioo (((A.test i).geometry.room sign p).good u)
-              (((A.test i).geometry.room sign p).side u),
-            (inwardBiasedCoupledBarrier G i cut bias (A.test i).geometry.sideWeight
-              (A.test i).geometry.sidePower (atHeight sign u v)).re = 0 ↔ v = side sign u) ∧
-          (∀ v ∈ Ioo (((A.test i).geometry.room sign p).good u)
-              (((A.test i).geometry.room sign p).side u),
-            0 < (inwardBiasedCoupledBarrier G i cut bias (A.test i).geometry.sideWeight
-              (A.test i).geometry.sidePower (atHeight sign u v)).re ↔ v < side sign u)) ∧
-        let U := fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p ∩
-          {z : ℂ | cut < z.re}
-        let V := {z : ℂ | start < z.re ∧ ∀ sign, signedHeight sign z < side sign z.re}
-        IsOpen V ∧
-        (∀ u : ℝ, start < u → (u : ℂ) ∈ V) ∧
-        (∀ a : ℝ, (A.test i).geometry.commonStart ≤ a →
-          (∀ v, a - 1 ≤ v → far.threshold.Ready (A.test i).path v) →
-          ∀ u : ℝ, a + 1 ≤ u → (u : ℂ) ∈ V) ∧
-        (∀ z ∈ V, 0 < (inwardBiasedCoupledBarrier G i cut bias (A.test i).geometry.sideWeight
-          (A.test i).geometry.sidePower z).re) ∧
-        (∀ z : ℂ, start ≤ z.re → (∀ sign, signedHeight sign z < side sign z.re) →
-          0 < (inwardBiasedCoupledBarrier G i cut bias (A.test i).geometry.sideWeight
-            (A.test i).geometry.sidePower z).re) ∧
-        closure V ⊆ U ∧
-        (∀ z ∈ closure V, far.threshold.Ready (A.test i).path z.re) ∧
-        (∀ r : Fin m, p ≤ r →
-          AnalyticOnNhd ℂ (inwardBiasedCoupledRate G i cut bias r) (closure V)) ∧
-        (∀ r : Fin m, p ≤ r ∨ r.val + 1 = p.val →
-          AnalyticOnNhd ℂ (inwardBiasedCoupledLogarithm G i cut bias r) (closure V)) ∧
-        (∀ r z, p ≤ r → z ∈ closure V →
-          Complex.exp (inwardBiasedCoupledLogarithm G i cut bias r z) =
-            inwardBiasedCoupledRate G i cut bias r z) ∧
-        (∀ r z, p ≤ r → z ∈ closure V →
-          ‖inwardBiasedCoupledRate G i cut bias r z - fullCoupledRate G i r z‖ ≤ error.value z.re) ∧
-        (∀ r z, p ≤ r ∨ r.val + 1 = p.val → z ∈ closure V →
-          ‖inwardBiasedCoupledLogarithm G i cut bias r z - fullRawLog G i r z‖ ≤ error.value z.re) ∧
-        (∀ z ∈ closure V, 16 ≤ (inwardBiasedCoupledLogarithm G i cut bias p z).re) ∧
-        (∀ z ∈ closure V,
-          (∀ r, p ≤ r → ‖inwardBiasedCoupledRate G i cut bias r z‖ ≤
-            D * (A.test i).path.scale p z.re) ∧
-          ‖inwardBiasedCoupledBarrier G i cut bias (A.test i).geometry.sideWeight
-            (A.test i).geometry.sidePower z‖ ≤ D * (A.test i).path.scale p z.re) := by
-  obtain ⟨far, error, bias, D, cutFloor, hD, _, hbiasAnalytic, hbiasLimit, _, _, hQ, hfamily⟩ :=
-    exists_final_coupled_positive_domains_with_margin G Q hlast
-  refine ⟨far, error, bias, D, hD, hbiasAnalytic, hbiasLimit, hQ, ?_⟩
-  intro i
-  obtain ⟨cut, start, side, hcut, _, hstart, hcutStart, hready, hforward,
-    hcontinuous, hside, _, hrest⟩ := hfamily i
-  exact ⟨cut, start, side, hcut, hstart, hcutStart, hready, hforward, hcontinuous, hside, hrest⟩
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_final_coupled_positive_domains
-
-#print axioms Hilbert16.Separation.exists_final_coupled_positive_domains_with_margin

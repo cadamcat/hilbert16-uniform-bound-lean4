@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 /-!
 # A bounded inner clock lies beyond the threshold at the limiting point
 -/

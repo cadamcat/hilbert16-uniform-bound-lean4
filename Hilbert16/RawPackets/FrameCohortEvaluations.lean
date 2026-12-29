@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.ChartFrameRawSource
 import Hilbert16.RawPackets.Pending.FrameAtomFlagSeed
-import Hilbert16.RawPackets.Pending.FrameBackgroundEvaluation
 import Hilbert16.RawPackets.Pending.RawSourceEvaluation
-set_option autoImplicit false
+import Hilbert16.RawPackets.Pending.FrameBackgroundEvaluation
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.OneRateLayers

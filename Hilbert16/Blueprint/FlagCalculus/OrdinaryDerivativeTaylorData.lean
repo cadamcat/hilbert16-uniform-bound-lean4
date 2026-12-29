@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 /-! # Differentiated Taylor control of ordinary inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -42,7 +40,5 @@ theorem OrdinaryDerivativeTaylor.restrict {ordinary : ι → OrdinaryTest n b N}
   refine ⟨fun p pos hp => ?_, fun q p hq pos hp => ?_⟩
   · simpa only [reference i] using jets p pos (hp.trans cap)
   · simpa only [value i, reference i] using comparison q p (hq.trans cap) pos hp
-
-#print axioms OrdinaryDerivativeTaylor.restrict
 
 end Hilbert16.Blueprint

@@ -1,70 +1,17 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralFormula
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.ToLateral
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
 import Hilbert16.Blueprint.FlagCalculus.ItemOrigins
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LaterWordJoinRefinesRight
-import Hilbert16.Blueprint.Pending.LaterWordJoinSame
 import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Pending.OverlayLaterStep
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 /-! # Tuples with jointly prepared original evaluations -/
 
 noncomputable section
 
 namespace Hilbert16.Blueprint
 
-/-- Every member is evaluated from one actual old context, after a finite
-preparation. The maps retain the same input functions, geometry and lifts.
-Shared real backgrounds alone are not used as a joint-evaluation theorem.
-Source: 04-calculus.tex:95–127,245–313,1006–1105. -/
-structure SourcePacketTuple {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} (C : PacketCore Tag F n b) (s : ℕ) extends PacketTuple C s where
-  evaluationMap : ∀ i : Fin s, PreparedPacketEvaluationMap C (core i)
-
 namespace SourcePacketTuple
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-/-- Any genuine old packet is a source-compatible family of copies. -/
-def copies (C : PacketCore Tag F n b) (D : PacketData C) (s : ℕ) : SourcePacketTuple C s where
-  core := fun _ => C
-  data := fun _ => D
-  path_supply := fun _ => D.pathSupply
-  backgroundAtlas := fun _ => rfl
-  background := fun _ => rfl
-  logarithm := fun _ => rfl
-  lift := fun _ => rfl
-  free_domain := fun _ => rfl
-  evaluationMap := fun _ => PreparedPacketEvaluationMap.identity C
-
-/-- The source-compatible tuple is inhabited at positive arity over a
-nonempty actual real packet room. No source tuple is assumed as input. -/
-theorem copies_nonvacuity (C : PacketCore Tag F n b) (D : PacketData C) :
-    ∃ A : SourcePacketTuple C 2, (∀ i, A.core i = C) ∧ C.realDomain.Nonempty :=
-  ⟨copies C D 2, fun _ => rfl, ⟨D.regime.point 0, D.regime.admissible 0⟩⟩
 
 end SourcePacketTuple
 
@@ -702,138 +649,6 @@ def PacketAvailability.ofPreparedEvaluationMap
     boundsOfHistory
     (fun {_ _} hPO {_} E _ hc => coverAt_preparedOverlayEvaluation hM hPO E hc)
 
-/-- Any `PacketLateralCentralFormula C Q f` and evaluation `E : PacketEvaluation Q T`
-on a request `W` containing a root domain use `v ∈ W.domainUses`
-(`v.backgroundNode = none` and `v.label.1.val = 0`) forces some lateral branch
-`sign : Bool` such that every atom `a ∈ (f sign).atoms` has a local representative
-at `T.input z` with tag `E.lift v.sign Q.firstBand` at every point `z` of `v`'s
-region on band `v.owner`. In particular, if `v.owner ≠ Q.firstBand` and `f sign`
-contains a first-band logarithm atom `PacketAtom.logarithm s C.firstBand i`, this
-forces first-band logarithm coverage on the non-first band room `v.owner`.
-See 04-calculus.tex:95–100,185–196,223–241. -/
-theorem PacketLateralCentralFormula.rootDomainUse_forces_atom_representativeAt
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C Q : PacketCore Tag F n b} {f : Bool → PacketFormula C}
-    (F_central : PacketLateralCentralFormula C Q f)
-    {W : PacketRequest m n k b} {T : PacketTest F n b W}
-    (E : PacketEvaluation Q T) (v : PacketDomainUse m)
-    (hv : v ∈ W.domainUses) (hbg : v.backgroundNode = none)
-    (h0 : v.label.1.val = 0) (hle : v.owner.val ≤ v.label.1.val)
-    (z : ℂ)
-    (hz : z ∈ T.admittedRegion E.coverageThreshold v.sign v.owner v.region) :
-    ∃ sign : Bool, ∀ a ∈ (f sign).atoms,
-      Nonempty (RepresentativeAt a.function (E.lift v.sign Q.firstBand) (T.input z)) := by
-  have hdom := E.requested_domains v hv
-  simp only [hbg] at hdom
-  have hzD : z ∈ E.domain v.sign v.label :=
-    hdom (Or.inl ((Nat.eq_zero_of_le_zero (h0 ▸ hle)).trans h0.symm)) hz
-  have hlabel_root : v.label = PacketLabel.root m := by
-    revert h0
-    rcases v.label with ⟨⟨d, hd⟩, α⟩
-    rintro (rfl : d = 0)
-    unfold PacketLabel.root
-    apply Sigma.ext (by rfl)
-    apply heq_of_eq
-    funext i
-    exact Fin.elim0 i
-  have hroot_band : (⟨Q.firstBand.castSucc, 0⟩ : PacketLabel m) = PacketLabel.root m := by
-    have hfb := Q.firstBand_zero
-    revert hfb
-    rcases Q.firstBand with ⟨d, hd⟩
-    rintro (rfl : d = 0)
-    unfold PacketLabel.root
-    apply Sigma.ext (by rfl)
-    apply heq_of_eq
-    funext i
-    exact Fin.elim0 i
-  rw [hlabel_root] at hzD
-  obtain ⟨U_z, r_raw, _, hzU_z, htag_raw_r, hloc_raw⟩ :=
-    (E.raw v.sign (PacketLabel.root m)).locally_represented z hzD
-  have hin_raw : T.input z ∈ (Q.raw v.sign (PacketLabel.root m)).domain r_raw :=
-    (hloc_raw z ⟨hzU_z, hzD⟩).1
-  have htag_raw : (E.raw v.sign (PacketLabel.root m)).lift = E.lift v.sign Q.firstBand := by
-    rw [← hroot_band]
-    exact E.raw_lift v.sign Q.firstBand 0
-  obtain ⟨rc⟩ := Q.root_coverage v.sign r_raw (T.input z) hin_raw
-  obtain ⟨sign, U, val, _, hxU, _, hatoms, _, _⟩ :=
-    F_central.local_formula rc.representative (T.input z) rc.contains
-  refine ⟨sign, fun a ha => ?_⟩
-  obtain ⟨r_atom, htag_atom, hdom_atom, _⟩ := hatoms a ha
-  exact ⟨⟨r_atom, hdom_atom hxU,
-    htag_atom.trans (rc.same_lift.trans (htag_raw_r.trans htag_raw))⟩⟩
-
-/-- Special case of `PacketLateralCentralFormula.rootDomainUse_forces_atom_representativeAt`
-for a sign-independent `PacketCentralFormula C Q f`.
-See 04-calculus.tex:95–100,185–196,223–241. -/
-theorem PacketCentralFormula.rootDomainUse_forces_atom_representativeAt
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C Q : PacketCore Tag F n b} {f : PacketFormula C}
-    (F_central : PacketCentralFormula C Q f)
-    {W : PacketRequest m n k b} {T : PacketTest F n b W}
-    (E : PacketEvaluation Q T) (v : PacketDomainUse m)
-    (hv : v ∈ W.domainUses) (hbg : v.backgroundNode = none)
-    (h0 : v.label.1.val = 0) (hle : v.owner.val ≤ v.label.1.val)
-    (z : ℂ)
-    (hz : z ∈ T.admittedRegion E.coverageThreshold v.sign v.owner v.region)
-    (a : PacketAtom C) (ha : a ∈ f.atoms) :
-    Nonempty (RepresentativeAt a.function (E.lift v.sign Q.firstBand) (T.input z)) := by
-  obtain ⟨_, h⟩ := F_central.toLateral.rootDomainUse_forces_atom_representativeAt E v hv hbg h0 hle z hz
-  exact h a ha
-
-/-- Combine a finite family of source requests over a base request `R` by
-iterated `laterRequestJoin`, preserving all numerical and order controls of `R`. -/
-def commonControlSourceRequest {m n k : ℕ} {b : Space n}
-    (R : PacketRequest m n k b) :
-    {t : ℕ} → (Fin t → PacketRequest m n k b) → PacketRequest m n k b
-  | 0, _ => R
-  | _ + 1, requests =>
-      laterRequestJoin (requests (Fin.last _))
-        (commonControlSourceRequest R (fun j => requests (Fin.castSucc j)))
-
-theorem commonControlSourceRequest_controlsSame {m n k t : ℕ} {b : Space n}
-    (R : PacketRequest m n k b)
-    (requests : Fin t → PacketRequest m n k b) :
-    (commonControlSourceRequest R requests).ControlsSame R := by
-  induction t with
-  | zero => exact PacketRequest.ControlsSame.refl R
-  | succ t ih =>
-    exact (laterRequestJoin_controlsSame_right (requests (Fin.last t))
-      (commonControlSourceRequest R (fun j => requests (Fin.castSucc j)))).trans
-      (ih (fun j => requests (Fin.castSucc j)))
-
-theorem commonControlSourceRequest_refines_base {m n k t : ℕ} {b : Space n}
-    (R : PacketRequest m n k b)
-    (requests : Fin t → PacketRequest m n k b) :
-    R.Refines (commonControlSourceRequest R requests) := by
-  induction t with
-  | zero => exact R.refines_refl
-  | succ t ih =>
-    exact (ih (fun j => requests (Fin.castSucc j))).trans
-      (laterRequestJoin_refines_right (requests (Fin.last t))
-        (commonControlSourceRequest R (fun j => requests (Fin.castSucc j))))
-
-theorem commonControlSourceRequest_refines_member {m n k t : ℕ} {b : Space n}
-    (R : PacketRequest m n k b)
-    (requests : Fin t → PacketRequest m n k b)
-    (hctrl : ∀ i : Fin t, (requests i).ControlsSame R)
-    (i : Fin t) :
-    (requests i).Refines (commonControlSourceRequest R requests) := by
-  induction t with
-  | zero => exact Fin.elim0 i
-  | succ t ih =>
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · have h_ih_ctrl :
-          (requests (Fin.last t)).ControlsSame
-            (commonControlSourceRequest R (fun j => requests (Fin.castSucc j))) :=
-        (hctrl (Fin.last t)).trans
-          (commonControlSourceRequest_controlsSame R
-            (fun j => requests (Fin.castSucc j))).symm
-      exact laterRequestJoin_refines_left_of_controlsSame h_ih_ctrl
-    · exact (ih (fun l => requests (Fin.castSucc l))
-        (fun l => hctrl (Fin.castSucc l)) j).trans
-        (laterRequestJoin_refines_right (requests (Fin.last t))
-          (commonControlSourceRequest R (fun l => requests (Fin.castSucc l))))
-
 /-- Overlay an output-core pre-plan `P₀ : PlannedPacketRequest Q R` onto a
 base-core plan `P_C : PlannedPacketRequest C prep_R` whenever `P₀.working`
 refines `P_C.working` and `prep_R` shares `R`'s numerical/order controls.
@@ -891,21 +706,6 @@ def PlannedPacketRequest.ofOverlay
     (P₀.ofOverlay P_C h_ref h_ctrl).comparisons = P_C.comparisons :=
   rfl
 
-theorem PlannedPacketRequest.ofOverlay_ordinary_room
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C Q : PacketCore Tag F n b} {R prep_R : PacketRequest m n k b}
-    (P₀ : PlannedPacketRequest Q R)
-    (P_C : PlannedPacketRequest C prep_R)
-    (h_ref : P₀.working.Refines P_C.working)
-    (h_ctrl : prep_R.ControlsSame R)
-    (h_ord : ∀ t : Space n,
-      (fun j => (t j : ℂ)) ∈ P₀.working.ordinary.larger → t ∈ Q.ordinaryDomain)
-    (t : Space n)
-    (ht : (fun j => (t j : ℂ)) ∈ (P₀.ofOverlay P_C h_ref h_ctrl).working.ordinary.larger) :
-    t ∈ Q.ordinaryDomain := by
-  rcases h_ref with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h_large, _⟩
-  exact h_ord t (h_large ht)
-
 /-- Independent anchor tests for a planned request constructed via
 `PlannedPacketRequest.ofOverlay` and `M : PreparedPacketEvaluationMap C Q`.
 See 03-separation.tex:91–112 and 04-calculus.tex:46–77,95–109. -/
@@ -933,37 +733,5 @@ theorem PlannedPacketRequest.ofOverlay_independent_tests
     Set.Subset.rfl
   obtain ⟨I⟩ := D.independent_tests (M.prepare S) (targets.ofRestrictionSmaller P hsmall)
   exact ⟨I.ofOverlayEvaluationMap P M P_C.refines hM⟩
-
-/-- Availability for a planned request family constructed via
-`PlannedPacketRequest.ofOverlay` and `M : PreparedPacketEvaluationMap C Q`.
-Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
-def PlannedPacketRequest.ofOverlay_availability
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C Q : PacketCore Tag F n b}
-    {plan_C : ∀ R, PlannedPacketRequest C R}
-    (V : PacketAvailability C plan_C)
-    (P : PacketRestriction C Q)
-    (M : PreparedPacketEvaluationMap C Q)
-    (P₀ : ∀ R : PacketRequest m n k b, PlannedPacketRequest Q R)
-    (prep_controlsSame : ∀ R : PacketRequest m n k b, (M.prepare (P₀ R).working).ControlsSame R)
-    (src_transitions : ∀ R, PacketRequest.KeepsJoinedTransitions R (P₀ R).working)
-    (origins : OverlayHistory.ItemReceipt V (fun R => (P₀ R).working)
-      (fun R => M.prepare (P₀ R).working))
-    (boundsOfHistory : ∀ (h : OverlayHistory V (fun R => (P₀ R).working)
-      (fun R => M.prepare (P₀ R).working)),
-      DifferentiatedPacketBounds (h.family (fun R => M.refines (P₀ R).working))
-        (fun u => M.evaluateOverlay h.prep_refines ((V.state h.baseHistory).evaluation u)))
-    (hM : PreparedCoverageTransport M.prepare M.refines M.evaluateOn) :
-    PacketAvailability Q (fun R =>
-      (P₀ R).ofOverlay (plan_C (M.prepare (P₀ R).working))
-        ((M.refines (P₀ R).working).trans (plan_C (M.prepare (P₀ R).working)).refines)
-        (prep_controlsSame R)) :=
-  PacketAvailability.ofPreparedEvaluationMap V P M
-    (fun R => (P₀ R).working)
-    (fun R => (P₀ R).refines)
-    prep_controlsSame src_transitions origins
-    (fun _ => rfl)
-    (fun _ => rfl)
-    boundsOfHistory hM
 
 end Hilbert16.Blueprint

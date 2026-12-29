@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.PolynomialDescent
 import Hilbert16.Preparation.RealSlice
-import Hilbert16.Preparation.Statements
 /-!
 # Real descent of analytic polynomial families
 

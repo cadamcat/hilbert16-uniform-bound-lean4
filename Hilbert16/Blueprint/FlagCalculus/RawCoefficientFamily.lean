@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Original raw families for finite coefficient formulas
 
@@ -29,8 +24,5 @@ def PacketAtlas.coefficientFamily (C : PacketAtlas Tag F n b) : RawCoefficientFa
 def LaterTailAtlas.coefficientFamily {start : Fin (m + 1)}
     (V : LaterTailAtlas Tag F n b start) : RawCoefficientFamily Tag m n k b :=
   ⟨V.tree, V.raw⟩
-
-#print axioms PacketAtlas.coefficientFamily
-#print axioms LaterTailAtlas.coefficientFamily
 
 end Hilbert16.Blueprint

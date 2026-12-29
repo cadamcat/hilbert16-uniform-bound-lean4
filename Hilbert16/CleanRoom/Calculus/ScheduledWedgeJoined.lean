@@ -1,32 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeJet
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeProximity
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # The common analytic approximation on the inner wedge
 
 On the real line the two glued functions have the same germ.
@@ -36,7 +12,6 @@ wedge, including the cut selected for a moving target.
 Source: `03-separation.tex:270–294,337–411,435–481,1197–1209`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -123,8 +98,6 @@ theorem joinedRegular (rates : CommonFar A A.threshold) (angular : O.family.InAn
   rw [pathDefect_congr same]
   obtain ⟨_, _, hz, _⟩ := inside
   exact ⟨smooth.congr_of_eventuallyEq same, defect, clock.strip hz⟩
-
-#print axioms joinedRegular
 
 end JetWeight
 end Hilbert16.CleanRoom.Route

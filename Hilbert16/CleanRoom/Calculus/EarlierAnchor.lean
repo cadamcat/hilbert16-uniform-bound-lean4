@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # A free path read about an earlier anchor
 
 The free rules of a path are homogeneous in the exponential clock. The same free logarithms therefore
@@ -23,7 +11,6 @@ constant. A family with a long backstep is in this way a family with any given s
 paths and with the same first columns.
 Source: `02-flags.tex:288–336,429–487,793–805`; `03-separation.tex:959–980`; `04-calculus.tex:36–57`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -562,119 +549,6 @@ theorem constantStrips_slow (b : Space n) {w : ℝ} (positive : 0 < w) (start ce
   simp only [realJet, ← iteratedDeriv_eq_iterate]
   rw [iteratedDeriv_const, if_neg low.ne', norm_zero]
 
-/-- The request with another backstep. -/
-def withBackstep (R : PacketRequest m n k b) {back : ℝ} (positive : 0 < back) : PacketRequest m n k b :=
-  { R with backstep := back, backstep_positive := positive }
-
-/-- The paths, the rooms and the first columns of a controlled family of tuned paths form a controlled
-family with any given backstep, about anchors which are at most the old backstep earlier.
-Source: `02-flags.tex:288–336,793–805`; `04-calculus.tex:36–57`. -/
-theorem exists_earlierFamily (A : ControlledPacketTests F b R ι) (tuned : ∀ i, TunedFreeRules (A.test i).path)
-    {back : ℝ} (positive : 0 < back) :
-    ∃ B : ControlledPacketTests F b (withBackstep R positive) ι, ∀ i,
-      (B.test i).path.freeLog = (A.test i).path.freeLog ∧ (B.test i).path.referenceLog = (A.test i).path.referenceLog ∧
-      (B.test i).workingAnchor - back = (A.test i).workingAnchor - R.backstep ∧ TunedFreeRules (B.test i).path ∧
-      (B.test i).path.anchor ≤ (A.test i).path.anchor ∧
-      (A.test i).path.anchor - R.backstep ≤ (B.test i).path.anchor ∧
-      (ExplicitPath (A.test i).path ((A.test i).workingAnchor - R.backstep) →
-        ExplicitPath (B.test i).path ((B.test i).workingAnchor - back)) := by
-  have backPositive := R.backstep_positive
-  let cut (i : ι) := (A.test i).workingAnchor - R.backstep
-  let anchor (i : ι) := min (A.test i).path.anchor (cut i + back)
-  have late (i : ι) : (A.test i).path.start < anchor i :=
-    lt_min (A.test i).path.anchor_after_start (by have := (A.test i).path_backstep; dsimp only [cut]; linarith)
-  have earlier (i : ι) : anchor i ≤ (A.test i).path.anchor := min_le_left _ _
-  have close (i : ι) : (A.test i).path.anchor - anchor i ≤ R.backstep := by
-    have := (A.test i).working_anchor_after_tuning
-    rcases min_choice (A.test i).path.anchor (cut i + back) with h | h <;> dsimp only [anchor] <;> rw [h]
-    · linarith
-    · dsimp only [cut]; linarith
-  -- the constant ordinary tests are read on one strip around all rooms
-  let w := 2 * (A.commonBound * A.commonBound) + 2
-  have wPositive : 0 < w := by have := mul_self_nonneg A.commonBound; dsimp only [w]; linarith
-  have thin (i : ι) (sign : Bool) (j : Fin m) (z : ℂ) (hz : z ∈ ((A.test i).geometry.room sign j).domain) :
-      |z.im| < w / 2 := by
-    let G := (A.test i).geometry
-    have constant := A.geometry_bound i
-    have cPositive := G.constant_positive
-    have low := (G.real_rate_bounds sign j j z.re hz.1).1
-    have one := G.reference_positive sign j j z.re hz.1
-    have ratePositive := G.rates_positive sign j z.re hz.1
-    have floor : 1 / G.constant ≤ (A.test i).path.rate j z.re :=
-      (div_le_div_of_nonneg_right one.le cPositive.le).trans low
-    have height : G.constant / (A.test i).path.rate j z.re ≤ G.constant * G.constant := by
-      rw [div_le_iff₀ ratePositive]
-      rw [div_le_iff₀ cPositive] at floor
-      nlinarith
-    have square : G.constant * G.constant ≤ A.commonBound * A.commonBound :=
-      mul_le_mul constant constant cPositive.le (cPositive.le.trans constant)
-    have := (G.angular_width sign j z hz).trans (height.trans square)
-    dsimp only [w]
-    linarith
-  let O : StripTests n b ι := constantStrips b wPositive cut
-  let T (i : ι) : PacketTest F n b (withBackstep R positive) := {
-    path := earlierPath (A.test i).path (late i)
-    ordinary := O.test R.jetOrder i
-    workingAnchor := cut i + back
-    working_anchor_after_tuning := min_le_right _ _
-    geometry := earlierGeometry (A.test i).geometry (late i) (earlier i) (close i)
-    geometry_order := (A.test i).geometry_order
-    side_weight_guard := (A.test i).side_weight_guard
-    join_epsilon_guard := (A.test i).join_epsilon_guard
-    full_ordinary_range := fun sign j z hz _ =>
-      ⟨(thin i sign j z hz).trans (half_lt_self wPositive),
-        R.ordinary.closure_inside (subset_closure R.ordinary.contains_germ)⟩
-    backstep_room := by
-      change cut i ≤ cut i + back - back
-      linarith
-    path_backstep := by
-      change (A.test i).path.start ≤ cut i + back - back
-      have := (A.test i).path_backstep
-      dsimp only [cut]
-      linarith
-    geometry_backstep := by
-      change (A.test i).geometry.commonStart = cut i + back - back
-      rw [(A.test i).geometry_backstep]
-      dsimp only [cut]
-      ring }
-  have cutT (i : ι) : (T i).workingAnchor - back = cut i := by
-    change cut i + back - back = cut i
-    ring
-  have factor : 0 < earlierFactor R.backstep := mul_pos (Real.exp_pos _) (by linarith)
-  obtain ⟨B, tests, _, _⟩ := exists_stripFamily (R := withBackstep R positive) O T (fun _ => rfl)
-    (constantStrips_slow b wPositive cut _ _) (fun i sign j z hz => thin i sign j z hz) (rateGapThreshold A)
-    (fun _ h => (rateGapThreshold_shape A h).1) (fun _ h => rateGapThreshold_complete A h)
-    (anchorFloor := A.anchorFloor + R.backstep)
-    (fun i => by
-      change -(A.anchorFloor + R.backstep) ≤ anchor i
-      have := A.anchor_floor i
-      have := close i
-      linarith)
-    (fun i => ((tuned i).earlier (late i)).follows)
-    (capControl_of_free A.cap_control T id (fun _ _ => rfl) fun i => (cutT i).ge)
-    (constant := A.commonBound * earlierFactor R.backstep) A.commonBound_positive
-    A.geometry_error
-    (fun i => ⟨mul_le_mul_of_nonneg_right (A.geometry_bound i) factor.le, A.polylog_bound i, A.buffer_bound i,
-      fun u past => A.geometry_error_bound i u ((cutT i).symm.le.trans past)⟩)
-    A.backgroundControl (fun i sign j l => ⟨A.background_bound i sign j l, A.background_reference i sign j l,
-      fun z hz => ⟨A.background_domain i sign j l ⟨hz, (A.test i).cut_le_re_of_mem_room hz⟩,
-        A.background_value i sign j l hz⟩⟩)
-  refine ⟨B, fun i => ?_⟩
-  rw [congrFun tests i]
-  refine ⟨rfl, rfl, cutT i, (tuned i).earlier (late i), earlier i, ?_, fun explicit => ?_⟩
-  · have := close i
-    change (A.test i).path.anchor - R.backstep ≤ anchor i
-    linarith
-  · change ExplicitPath (earlierPath (A.test i).path (late i)) (cut i + back - back)
-    rw [show cut i + back - back = cut i by ring]
-    exact explicit.earlier (late i)
-
 end Families
-
-#print axioms globalFreeNodeRule_earlier
-#print axioms TunedFreeRules.earlier
-#print axioms ExplicitPath.earlier
-#print axioms earlierGeometry
-#print axioms exists_earlierFamily
 
 end Hilbert16.CleanRoom

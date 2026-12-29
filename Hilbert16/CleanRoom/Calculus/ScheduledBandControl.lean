@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledBandGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledBandRegion
-import Hilbert16.CleanRoom.Calculus.ScheduledLogDefect
 import Hilbert16.CleanRoom.Calculus.ScheduledSlabEstimate
-import Hilbert16.Separation.RateDefects
+import Hilbert16.CleanRoom.Calculus.ScheduledLogDefect
 /-! # The estimates on the actual slab
 
 The error in the angular logarithm and the numerical lower
@@ -15,7 +9,6 @@ controlled by a common exponential envelope in the real coordinate.
 Source: `03-separation.tex:337–415,435–499,1355–1374`,
 `04-calculus.tex:407–489,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -56,7 +49,5 @@ theorem bandSlab_controls (positive : 0 < j.val) (past : T.geometry.commonStart 
   · intro z hz
     rw [centeredLog_re]
     exact (clock z hz).log_le (room z hz) le_rfl
-
-#print axioms bandSlab_controls
 
 end Hilbert16.CleanRoom.Route

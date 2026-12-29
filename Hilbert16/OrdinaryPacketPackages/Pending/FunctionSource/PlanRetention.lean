@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
 import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanKeepsRooms
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Plan
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.PlanMonotone
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.Retest.FormalArray
 /-! # Fitted rooms retained by the ordinary function source radius -/
 
 noncomputable section

@@ -1,13 +1,7 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.FormalSlopeAnalytic
-import Hilbert16.AdditiveA.Pending.MajorantSum
-import Hilbert16.AdditiveA.Pending.PolyMajorant
 import Hilbert16.AdditiveA.Pending.SlopeForcingBound
 import Hilbert16.AdditiveA.Pending.SumGeomDeriv
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Gevrey bounds of the formal state slope
 

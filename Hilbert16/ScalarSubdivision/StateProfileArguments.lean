@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 /-! # Joint ordinary, profile and state arguments for terminal fields -/
 
@@ -72,9 +69,5 @@ theorem stateFieldValue_analytic {n r : ℕ} (E : BoundedAnalyticField (n + r + 
   exact AnalyticAt.comp (f := fun v : (Space n × Space r) × ℝ =>
     stateProfileArguments v.1.1 v.1.2 v.2) (x := q)
     (boundedField_realValue_analytic E _ hq) (stateProfileArguments_analytic n r q)
-
-#print axioms stateProfileArguments_analytic
-#print axioms stateProfileArguments_profile_distance
-#print axioms stateFieldValue_analytic
 
 end Hilbert16.ScalarSubdivision

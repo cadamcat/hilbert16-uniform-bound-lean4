@@ -1,4 +1,3 @@
-import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.BackgroundSensitivity
 import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.BandComparisons
 /-!
 # Absorbing later multipliers into an old join precision

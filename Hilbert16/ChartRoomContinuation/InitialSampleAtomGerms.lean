@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.Pending.FlagFreeLogExp
-import Hilbert16.OneRateLayers.Pending.FlagLogAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagLogDomainOpen
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
 import Hilbert16.TerminalAtlas.InitialChartCore
 /-! # Local germs of chart atoms at a retained sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -124,7 +110,5 @@ theorem initialSampleAtom_same_germ
       =ᶠ[𝓝 (T.input z)] (fun y => flagLogarithms E s.representative y l)
     rw [rTag, sTag]
     exact chartLogarithms_same_germ E domOld domNext same l
-
-#print axioms initialSampleAtom_same_germ
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

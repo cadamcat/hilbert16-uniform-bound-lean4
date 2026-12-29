@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Interfaces.StrongUnitComplexExtension
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-! # Simultaneous bounded complex extensions of prepared strong units -/
 
 noncomputable section
@@ -61,22 +51,7 @@ theorem complexStrongUnits_of_extension (hExt : StrongUnitComplexExtension)
     bound_one := hK
     bounded := hb }⟩
 
-theorem PreparedFamily.complexStrongUnits {a N : ℕ} {C : Set (Space (a + 1))}
-    {data : Fin N → Space (a + 1) → ℝ} (Q : PreparedFamily C data) :
-    Nonempty (ComplexStrongUnits Q.unit) := by
-  obtain ⟨W, _, hcube, hu⟩ := Q.unitNeighborhood
-  exact complexStrongUnits_of_extension Hilbert16.Blueprint.Packages.strong_unit_complex_extension
-    Q.unit (fun i => (hu i).1.mono hcube) (fun i x hx => (hu i).2 x (hcube hx))
-
 variable {n N : ℕ} {U : Fin N → Space n → ℝ}
-
-theorem ComplexStrongUnits.inv_analytic (E : ComplexStrongUnits U) (i : Fin N) :
-    AnalyticOnNhd ℂ (fun z => (E.value i z)⁻¹) E.domain :=
-  fun z hz => (E.analytic i z hz).inv (E.nonzero i z hz)
-
-theorem ComplexStrongUnits.quotient_analytic (E : ComplexStrongUnits U) (i j : Fin N) :
-    AnalyticOnNhd ℂ (fun z => E.value i z / E.value j z) E.domain :=
-  fun z hz => (E.analytic i z hz).div (E.analytic j z hz) (E.nonzero j z hz)
 
 theorem ComplexStrongUnits.quotient_bound (E : ComplexStrongUnits U) (i j : Fin N)
     (z : ComplexSpace n) (hz : z ∈ E.domain) :
@@ -84,14 +59,5 @@ theorem ComplexStrongUnits.quotient_bound (E : ComplexStrongUnits U) (i j : Fin 
   rw [div_eq_mul_inv, norm_mul, pow_two]
   exact mul_le_mul (E.bounded i z hz).1 (E.bounded j z hz).2 (norm_nonneg _)
     (zero_le_one.trans E.bound_one)
-
-theorem ComplexStrongUnits.quotient_matches (E : ComplexStrongUnits U) (i j : Fin N)
-    (x : Space n) (hx : x ∈ argumentCube n) :
-    E.value i (complexify x) / E.value j (complexify x) = (U i x / U j x : ℝ) := by
-  rw [E.real_eq i x hx, E.real_eq j x hx, Complex.ofReal_div]
-
-#print axioms complexStrongUnits_of_extension
-#print axioms PreparedFamily.complexStrongUnits
-#print axioms ComplexStrongUnits.quotient_bound
 
 end Hilbert16.ScalarSubdivision

@@ -1,30 +1,11 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.PreparationDomainPullbacks
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.OrdinaryPacketPackages.Pending.PolynomialSourceBaseDomainPullback
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
 /-! # Domain pullbacks for the actual polynomial evaluation map
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–127,245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus

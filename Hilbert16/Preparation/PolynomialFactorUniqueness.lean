@@ -1,5 +1,4 @@
 import OAI.Analysis.PathSelection.AnalyticFactors
-import Mathlib.Algebra.Polynomial.Splits
 /-!
 # Uniqueness of monic polynomial factors
 

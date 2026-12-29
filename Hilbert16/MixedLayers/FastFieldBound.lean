@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.Pending.FieldStateAnalytic
 import Hilbert16.MixedLayers.PolydiscCauchy
+import Hilbert16.MixedLayers.Pending.FieldStateAnalytic
 /-!
 # Cauchy bounds for the field coefficients of the fast charts
 
@@ -92,56 +85,5 @@ theorem mixedChartField_norm_le (S : MixedSpec) {η : ComplexSpace S.ordinaryDim
   rw [profileTaylorCoefficient]
   simp only [hzero0, Fin.append_elim0]
   exact hmain
-
-/-- Cauchy bound for the state Taylor coefficients of the reduced field at zero.
-Source: `08-mixed.tex:794–799`. -/
-theorem fastTaylor_norm_le (S : MixedSpec) (h : S.damped = true)
-    {η : ComplexSpace S.ordinaryDimension}
-    (hη : ‖η - complexify S.parameterCenter‖ < S.parameterRadius) (κ : MixedFastIndex S)
-    (j : ℕ) :
-    ‖fastTaylor S η κ j‖ ≤ S.field.bound * (2 / S.profileRadius) ^ additiveFastDegree κ *
-      (2 / S.stateRadius) ^ j := by
-  have hB := S.field.bound_positive
-  have hR := S.profileRadius_positive
-  have hRs := S.stateRadius_positive
-  by_cases hκ : κ = 0
-  · have hz : fastField S η κ = fun _ => 0 := by simp [fastField, hκ]
-    rw [fastTaylor, hz]
-    have h0 : iteratedDeriv j (fun _ : ℂ => (0 : ℂ)) 0 = 0 := by
-      cases j with
-      | zero => simp
-      | succ j => simp [iteratedDeriv_const]
-    rw [h0, zero_div, norm_zero]
-    positivity
-  have hfield : fastField S η κ = mixedChartField S η κ := by simp [fastField, hκ]
-  rw [fastTaylor, hfield, norm_div]
-  have hcenter : (S.stateCenter : ℂ) = 0 := by rw [S.damped_center h]; simp
-  set C := S.field.bound * (2 / S.profileRadius) ^ additiveFastDegree κ with hC
-  have hr : 0 < S.stateRadius / 2 := by positivity
-  have han := mixedChartField_state_analytic S h hη κ
-  have hdiff : DifferentiableOn ℂ (mixedChartField S η κ)
-      (closure (Metric.ball (0 : ℂ) (S.stateRadius / 2))) := by
-    rw [closure_ball _ hr.ne']
-    intro z hz
-    refine (han z ?_).differentiableAt.differentiableWithinAt
-    rw [Metric.mem_closedBall, dist_zero_right] at hz
-    rw [Metric.mem_ball, dist_zero_right]
-    linarith
-  have hsphere : ∀ z ∈ Metric.sphere (0 : ℂ) (S.stateRadius / 2),
-      ‖mixedChartField S η κ z‖ ≤ C := by
-    intro z hz
-    rw [mem_sphere_zero_iff_norm] at hz
-    apply mixedChartField_norm_le S hη
-    rw [hcenter, sub_zero, hz]
-    linarith
-  have hcauchy := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le j hr
-    hdiff.diffContOnCl hsphere
-  have hfac : (0 : ℝ) < (j.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos j
-  rw [Complex.norm_natCast, div_le_iff₀ hfac]
-  calc
-    _ ≤ (j.factorial : ℝ) * C / (S.stateRadius / 2) ^ j := hcauchy
-    _ = C * (2 / S.stateRadius) ^ j * (j.factorial : ℝ) := by
-      rw [div_pow, div_pow]
-      field_simp
 
 end Hilbert16.MixedLayers

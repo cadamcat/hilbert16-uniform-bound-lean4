@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ActionLimits
-import Hilbert16.TerminalModels.BoundedActionInverse
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Bounded scalar controls for three additive action segments
 
 The physical cut heights and the old outer action clock are distinct
@@ -10,7 +6,6 @@ controls. Every fixed signed power has room at its own finite limit.
 Source: 10-terminal.tex:530–555,890–945; 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels

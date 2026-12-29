@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeTerms
 import Hilbert16.CleanRoom.FactorAtoms
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.SelectedTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.LocalElimination.TestLaws
 /-! # Transporting the calculated derivative on the selected complex lift -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -80,7 +66,5 @@ theorem derivative_transfer (law : ComplexDatumLaw C) (i : ComplexDerivativeSlot
   · intro v hv
     exact factor_transfer L q sign α v (listed _ (List.mem_append_left _
       (List.mem_map.mpr ⟨v,hv,rfl⟩)))
-
-#print axioms derivative_transfer
 
 end Hilbert16.CleanRoom.Calculation

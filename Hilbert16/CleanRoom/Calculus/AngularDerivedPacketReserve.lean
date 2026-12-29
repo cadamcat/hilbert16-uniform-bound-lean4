@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularDerivativeReserveTransport
-import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.IndependentDerivatives.DerivFixedSourceData
-import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.Pending.DerivBoundsTransport
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSourceOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWindow
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.PolyAssemblyBase
 /-! # The source reserve on the actual derivative packet
 
 The full bound construction keeps the original costs, term origins,
@@ -37,7 +9,6 @@ is evaluated at the finite derivative window on the same input reply.
 Source: 03-separation.tex:91–112,174–205; 04-calculus.tex:407–429,494–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -119,7 +90,5 @@ theorem derivBoundsTransport_with_reserve_controls {C : PacketCore Tag F n b} {D
     exact hjoin
   · rw [hfixedReserve]
     exact hreserve
-
-#print axioms derivBoundsTransport_with_reserve_controls
 
 end Hilbert16.CleanRoom

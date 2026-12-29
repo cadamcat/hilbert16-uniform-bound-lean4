@@ -54,5 +54,3 @@ theorem holomorphic_cauchy_correction_proof (U : Set ℂ) (hU : IsOpen U)
   simpa only [s, Separation.areaCauchyTransform_const_mul] using hcorrected
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.holomorphic_cauchy_correction_proof

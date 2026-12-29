@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
 import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # The uncleaned transition at a single point
 
 Keep the selected negative exponent on the left of the identity.
@@ -18,7 +9,6 @@ All siblings, of either sign, remain on the right, with their
 full differentiated weights.
 Source: `03-separation.tex:132–147`, `04-calculus.tex:291–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -62,7 +52,5 @@ theorem childBalance (O : FlagPacketResponse A seed) (t : TransitionRequest m) (
   exact (norm_sub_le _ _).trans (add_le_add
     ((norm_sub_le _ _).trans (add_le_add le_rfl ((O.bounds.transition t ht).estimate i w hw z hit)))
     (norm_sum_le _ _))
-
-#print axioms childBalance
 
 end Hilbert16.CleanRoom.Route

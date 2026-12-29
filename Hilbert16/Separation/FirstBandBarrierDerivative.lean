@@ -1,28 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootGeometry
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BarrierDerivative
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.FinalDerivative
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
+import Hilbert16.Separation.TerminalBarrier
 import Hilbert16.Separation.OuterDerivativeThreshold
-import Hilbert16.Separation.OuterPhase
 import Hilbert16.Separation.Pending.FirstBandBarrierFormula
 import Hilbert16.Separation.Pending.FirstBandDerivativeAlgebra
-import Hilbert16.Separation.Pending.FirstBandLogAnalytic
 import Hilbert16.Separation.Pending.HolomorphicSpeed
 import Hilbert16.Separation.Pending.LaterScaleSpeeds
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
 /-!
 At the first band the actual rates are holomorphic: the first-band
 backgrounds are actual holomorphic roots, so the determination logarithms and
@@ -259,5 +240,3 @@ theorem exists_firstBand_inwardBiasedCoupledBarrier_vertical_deriv_control
     linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_firstBand_inwardBiasedCoupledBarrier_vertical_deriv_control

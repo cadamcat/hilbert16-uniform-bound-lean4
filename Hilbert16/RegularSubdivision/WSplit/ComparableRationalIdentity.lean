@@ -1,49 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.WSplit.ComparableMeetingData
-import Hilbert16.RegularSubdivision.WSplit.ComparablePoleFreeBins
-import Hilbert16.RegularSubdivision.WSplit.ComparableRationalPolynomials
-import Hilbert16.RegularSubdivision.WSplit.ComparableStateCharts
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleRadii
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusCuts
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusRegularity
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.ScaledPoleGeometry
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.RegularSubdivision.WSplit.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComparableMeetingData
 import Hilbert16.ScalarSubdivision.ComparableRationalIdentity
-import Hilbert16.ScalarSubdivision.ComparableRationalPolynomials
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedLeadingPrefactor
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.RegularSubdivision.WSplit.ComparableRationalPolynomials
 /-! # Actual rational identities in centered comparable bins -/
 
 noncomputable section
@@ -122,7 +79,5 @@ theorem PreparedPoleBand_w.comparableScaledPiece_scalar_rational
     rw [clockBasePoint_eq, Fin.snoc_last]
   rw [holdclock]
   exact hval
-
-#print axioms PreparedPoleBand_w.comparableScaledPiece_scalar_rational
 
 end Hilbert16.ScalarSubdivision

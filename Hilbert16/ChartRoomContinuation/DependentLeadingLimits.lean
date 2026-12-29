@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.StripBackgrounds
 /-! # Leading terms on selected chart paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -154,7 +139,5 @@ theorem interpolatedPath_dependent_limits
     refine (affine_weighted_limit G child.2.2.2 P.rate floor order derivatives).congr' ?_
     filter_upwards [eventually_gt_atTop P.start] with u hu
     rw [rate u hu]
-
-#print axioms interpolatedPath_dependent_limits
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

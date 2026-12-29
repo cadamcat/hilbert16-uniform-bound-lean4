@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Word jets of a holomorphic function are holomorphic -/
 
 noncomputable section

@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.ContourPieces
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryResidueNormal
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighNormalDomain
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalFamily
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.SeedCoefficientBound
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedRecipe
 /-! # An open punctured domain for all auxiliary residue derivatives -/
 
 noncomputable section

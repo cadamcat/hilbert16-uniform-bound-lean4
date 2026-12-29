@@ -1,11 +1,6 @@
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.ProductSeries
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 /-!
 # State Taylor series of coefficient products
 -/

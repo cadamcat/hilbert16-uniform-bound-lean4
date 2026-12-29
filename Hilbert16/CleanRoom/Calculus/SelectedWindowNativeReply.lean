@@ -1,58 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularRooms
 import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
 import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSelectedEquationReads
-import Hilbert16.CleanRoom.Calculus.RecordedPathComparison
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.SelectedBoundedPreparedReplies
-import Hilbert16.CleanRoom.Calculus.SelectedBoundedReplyRead
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
+import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
 import Hilbert16.CleanRoom.Calculus.WindowComparisonNativeGraph
-import Hilbert16.CleanRoom.Calculus.WindowPathServingFromNative
-import Hilbert16.CleanRoom.Calculus.WindowPreparedComparison
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedReplyRead
 /-! # The recorded comparison from selected bounded angular replies
 Source: `03-separation.tex:91–147`; `04-calculus.tex:34–77,795–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -84,18 +41,6 @@ theorem RepliesAfterUsing.selectedWindowEquationRead_of_admission {cut : Cleanup
       ⟨D.familyReserve_nonnegative Q, ⟨⟨B, ⟨angular, carried⟩, reads⟩⟩⟩⟩
   obtain ⟨O, keeps, bounds, _⟩ := reply.on_boundedFamily full A seed within admission marks rates
   exact ⟨O, keeps, bounds⟩
-
-/-- Full chart carriage in particular admits the earlier family of
-the selected equation plan. -/
-theorem RepliesAfterUsing.selectedWindowEquationRead {cut : CleanupTruncations K R} {total : ℝ}
-    (reply : RepliesAfterUsing .bounded D P mark Q R cut lead) (full : FullForwardData D)
-    (carrier : CarriedOn D C power) (pad : lead + D.familyReserve Q ≤ total) :
-    AngularPreparedWindowReadsLed K C power mark R (D.plan Q).working
-      (D.familyReserve Q) (D.familyReserve_nonnegative Q) total :=
-  reply.selectedWindowEquationRead_of_admission full (fun _ held => carrier.carries held) pad
-
-#print axioms RepliesAfterUsing.selectedWindowEquationRead_of_admission
-#print axioms RepliesAfterUsing.selectedWindowEquationRead
 
 section Square
 
@@ -161,65 +106,6 @@ theorem nativeWindowEquationSelections_of_boundedPreparedReplies
     (by
       intro c R ι B held
       exact (carrier c).carries held) native
-
-#print axioms nativeWindowEquationSelections_of_admittedPreparedReplies
-#print axioms nativeWindowEquationSelections_of_boundedPreparedReplies
-
-
-/-- The selected native replies serve the pair of finite word sets for
-every bounded demand of the comparison. -/
-theorem SheetGraph.windowPathServed_of_boundedPreparedReplies
-    {X : WideSquare S W} {L : OrdinaryImplicitLimit problem} {weight : ℝ} (G : SheetGraph X L weight)
-    {broad identify : ℕ} (broad0 : G.order + 3 ≤ broad) (identify0 : broad ≤ identify)
-    (weight0 : 0 ≤ weight) {depth : RayDepth W.chart}
-    (frameCap : Fin m → ℝ) (frameCap0 : ∀ j, 0 < frameCap j)
-    (frame : ∀ R : PacketRequest m (n + q) k (Fin.append b u), (∀ j, R.maximumJoinEpsilon j ≤ frameCap j) →
-      ∃ (near : Set (ComplexSpace (n + q))) (jets : ℕ), IsOpen near ∧ complexify (Fin.append b u) ∈ near ∧
-        WindowServesRoomsWith W.chart G.old G.order G.power near depth jets R)
-    (datum : ∀ c, PacketData (S.tuple.core c)) (supply : ∀ c, RoomComplexPathSupply (S.tuple.core c) (datum c))
-    (full : ∀ c, FullForwardData (datum c)) (carrier : ∀ c, CarriedOn (datum c) W.chart G.power)
-    (native : ∀ c, SelectedBoundedPreparedRepliesInReservedClasses (datum c) (supply c) G.old) :
-    WindowPathServed G.graph broad identify G.comparisonMarking := by
-  exact G.windowPathServed_of_nativeSelections broad0 identify0 weight0 frameCap frameCap0 frame
-    (fun words => nativeWindowEquationSelections_of_boundedPreparedReplies words frameCap frameCap0
-      datum supply full carrier native)
-
-#print axioms SheetGraph.windowPathServed_of_boundedPreparedReplies
-
-/-- The native selected replies supply the solver comparison at the
-orders fixed by the old chart and equation coherences. -/
-theorem SheetGraph.windowComparisonGraph_of_boundedPreparedReplies
-    {X : WideSquare S W} {L : OrdinaryImplicitLimit problem} {weight : ℝ} (G : SheetGraph X L weight)
-    (weight0 : 0 ≤ weight) {depth : RayDepth W.chart}
-    (frameCap : Fin m → ℝ) (frameCap0 : ∀ j, 0 < frameCap j)
-    (frame : ∀ R : PacketRequest m (n + q) k (Fin.append b u), (∀ j, R.maximumJoinEpsilon j ≤ frameCap j) →
-      ∃ (near : Set (ComplexSpace (n + q))) (jets : ℕ), IsOpen near ∧ complexify (Fin.append b u) ∈ near ∧
-        WindowServesRoomsWith W.chart G.old G.order G.power near depth jets R)
-    (datum : ∀ c, PacketData (S.tuple.core c)) (supply : ∀ c, RoomComplexPathSupply (S.tuple.core c) (datum c))
-    (full : ∀ c, FullForwardData (datum c)) (carrier : ∀ c, CarriedOn (datum c) W.chart G.power)
-    (native : ∀ c, SelectedBoundedPreparedRepliesInReservedClasses (datum c) (supply c) G.old) :
-    WindowComparisonGraph G.graph :=
-  G.windowComparisonGraph_of_nativeSelections weight0 frameCap frameCap0 frame
-    (fun words => nativeWindowEquationSelections_of_boundedPreparedReplies words frameCap frameCap0
-      datum supply full carrier native)
-
-#print axioms SheetGraph.windowComparisonGraph_of_boundedPreparedReplies
-
-/-- The selected scalar replies serve the recorded comparison with the
-frame representative chosen separately for each finite request class. -/
-theorem SheetGraph.windowComparisonGraph_of_boundedPreparedReplies_atFrameClasses
-    {X : WideSquare S W} {L : OrdinaryImplicitLimit problem} {weight : ℝ} (G : SheetGraph X L weight)
-    (weight0 : 0 ≤ weight) {depth : RayDepth W.chart}
-    (frame : NativeWindowFrameClasses W G.old G.order G.power depth)
-    (datum : ∀ c, PacketData (S.tuple.core c)) (supply : ∀ c, RoomComplexPathSupply (S.tuple.core c) (datum c))
-    (full : ∀ c, FullForwardData (datum c)) (carrier : ∀ c, CarriedOn (datum c) W.chart G.power)
-    (native : ∀ c, SelectedBoundedPreparedRepliesInReservedClasses (datum c) (supply c) G.old) :
-    WindowComparisonGraph G.graph :=
-  G.windowComparisonGraph_of_nativeFrameClasses weight0 frame
-    (fun words => nativeWindowEquationSelections_of_boundedPreparedReplies words (fun _ => 1) (fun _ => one_pos)
-      datum supply full carrier native)
-
-#print axioms SheetGraph.windowComparisonGraph_of_boundedPreparedReplies_atFrameClasses
 
 end Square
 

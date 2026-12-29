@@ -1,37 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.HeldPreparationLists
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.SelectedEntryPrefixes
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.MatchingCoveredGrowth
-import Hilbert16.ChartRoomContinuation.ResponseGrowth
-import Hilbert16.ChartRoomContinuation.RetainedInputCoverage
-import Hilbert16.ChartRoomContinuation.RetargetedResponseGrowth
 import Hilbert16.ChartRoomContinuation.RootAnchorGrowth
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FrameBackgrounds
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.Histories
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputFamily
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 import Hilbert16.OwningSymbols.RequestUnion
 /-! # Continuation of the retargeted chart anchor histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -272,7 +245,5 @@ theorem chartFramePacket_nativeHistory_continue
     exact ⟨oldNative, past⟩
   · rw [req]
     exact windowQ.trans (H.collar_window h Q laterQ coveredQ)
-
-#print axioms chartFramePacket_nativeHistory_continue
 
 end Hilbert16.InversePackets.DatumEstimates

@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.SpecCover
 import Hilbert16.PowerAnnuli.Long.LongLayer
 import Hilbert16.PowerAnnuli.Long.LongTerminal
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # Finite families of long layer rooms
 
@@ -115,8 +106,5 @@ theorem longPoint_mem_domain (L : BoxLayerData r (k + r)) (M : LayerRoom L.spec)
     erw [longPoint_input]; exact hz
   · show ‖layerParam _ _ _ _ - L.spec.base.parameterCenter‖ < M.pSlack
     erw [longPoint_param]; exact hp
-
-#print axioms exists_longFamily
-#print axioms longPoint_mem_domain
 
 end Hilbert16.PowerAnnuli

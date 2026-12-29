@@ -1,11 +1,6 @@
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
+import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.OneRateLayers.Pending.LaterArgumentBounds
 /-! # Extraction across a coordinate which the value does not read
 
@@ -15,7 +10,6 @@ an argument vanish. The extraction therefore passes the coordinate with the
 exponent zero and without a change.
 Source: `04-calculus.tex:245–268,1107–1137`, `08-mixed.tex:468–517`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -208,9 +202,5 @@ theorem FlagPresentation.extract_zero_of_value (P : FlagPresentation E) {d : ℕ
         by_contra used
         exact dead ⟨t,zero,used⟩
       rw [live, Nat.cast_zero, zero_mul]
-
-#print axioms FlagPresentation.extract_snoc_zero_of_value
-#print axioms FlagPresentation.extract_zero_of_value
-#print axioms FlagPresentation.exists_match_of_extract_ne_zero
 
 end Hilbert16.OneRateLayers

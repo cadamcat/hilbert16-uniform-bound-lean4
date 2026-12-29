@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Tools.JointLawComplexTargetStrips
 /-! # Common column moduli on the original path-anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -50,7 +44,5 @@ theorem ordinaryColumnModulus_aboutPathAnchors (A : ControlledPacketTests F b R 
   refine ⟨first.trans heightLe, next.trans heightLe, fun j e positive high => ?_⟩
   exact (T.positive_jet_small L (member a) j e positive high _ domain past close).trans
     (le_add_of_nonneg_left (A.angularHeightModulus.nonnegative (point a).re))
-
-#print axioms ordinaryColumnModulus_aboutPathAnchors
 
 end Hilbert16.CleanRoom.JointGrowth

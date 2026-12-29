@@ -1,14 +1,7 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentAdmission
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
+import Hilbert16.AnalyticOperations.LiftedComposition
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
+import Hilbert16.Blueprint.FlagCalculus.Positive.PositivePacketEstimates
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-! # The jets of an analytic function of the ordinary coordinates on prepared rooms
 
 The iterated real derivatives of the function are bounded on the closed ball of twice its radius, which lies in its
@@ -18,7 +11,6 @@ of a word is bounded by the bound of the derivatives of the length of the word
 (`OrdinaryAnalytic.Datum.evaluation_raw_jet_le`).
 Source: `04-calculus.tex:90–109,197–209,210–285,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -187,8 +179,5 @@ theorem prepare_larger_ball {R O : PacketRequest m n k b} (hPO : (L.prepare R).R
   fun _ hz => ball_subset_closedBall ((refines_ordinary' hPO).2 hz).2
 
 end Datum
-
-#print axioms Datum.leafValue_jet_le
-#print axioms Datum.evaluation_raw_jet_le
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

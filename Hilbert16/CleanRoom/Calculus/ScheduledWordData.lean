@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPreparedRetainedSeam
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RetainedDependentListItems
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
 import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The recorded cutoff data of the retained words
 
 A selected scalar starts with all three list selectors. Each derivative
@@ -29,7 +11,6 @@ are given by its finite schedule.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,356–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -107,8 +88,5 @@ def scheduledWordData {Frame : PacketCore Tag F n b} {V : ServedChart Frame}
   | [] => root
   | slot :: word =>
     (scheduledWordData hm D root word).appendRetained (retainedWordPacket hm C D word).2 hm slot
-
-#print axioms ScheduledWordData.appendRetained
-#print axioms scheduledWordData
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,7 +1,5 @@
 import Hilbert16.MixedLayers.FastJointSeries
 import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.JointProductSeries
 /-!
 # Weighted norms of joint fast/fiber series
 

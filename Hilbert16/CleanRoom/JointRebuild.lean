@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.JointOccurrences
 import Hilbert16.CleanRoom.PrimitiveProjection
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.FlagSequences.ExponentTransport
 /-! # Rebuild the selected occurrence tree on the extended chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -95,8 +75,5 @@ def rebuild (_proj : ComplexSpace (N + L) → ComplexSpace (n + k))
         result = ⟨.polynomial p gs, ⟨Y,children⟩⟩ ∧ joint p Y Z ∧ together p Y Z ∧
         ∀ i, rebuild _proj _erase (fs i) (w.1 i) (w.2 i) (Y i) ⟨gs i,children i⟩ ∧
           ∀ x ∈ (Y i).realDomain, (Y i).realFunction x = ((fs i).eval (π x) : ℂ)
-
-#print axioms PrimitiveOccurrence.MatchedRooms
-#print axioms rebuild
 
 end Hilbert16.CleanRoom.Joint

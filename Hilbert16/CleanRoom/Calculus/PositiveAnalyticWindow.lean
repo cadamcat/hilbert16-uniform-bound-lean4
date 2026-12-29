@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceFamilies
 /-! # Zero-prefix control on the window, and the coverage of the output from its members
 
 The members' zero prefix of a depth is read on the room of the band of that depth, on the fringe of
@@ -24,7 +10,6 @@ labels which the output reads, it gives the coverage of every demanded output ra
 thresholds and constants, each admissible for one index, combine into one.
 Source: `04-calculus.tex:46–77,197–209,245–285,569–586,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -143,24 +128,6 @@ structure ZeroPrefixWindow (H : RegularOperation A B) {O : PacketRequest m n k b
       ∀ e (w : List (ComplexDerivativeSlot (n + k))), 1 ≤ w.length → w.length ≤ r →
         ‖((Em i e).raw sign ⟨d, 0⟩).jet w z‖ ≤ jetBound
 
-/-- With no members the zero-prefix control holds on every window. -/
-theorem zeroPrefixWindow_of_no_members {A₀ : PacketTuple C 0}
-    {B₀ : ∀ i, ZeroCoefficientData (A₀.core i)} (H : RegularOperation A₀ B₀)
-    {O : PacketRequest m n k b} {ι : Type} (fam : ControlledPacketTests F b O ι)
-    (Em : ∀ i e, PacketEvaluation (A₀.core e) (fam.test i)) (Hw : RateThreshold m) (r : ℕ) :
-    Nonempty (ZeroPrefixWindow H fam Em Hw r) := by
-  obtain ⟨y, hy⟩ : H.domain.Nonempty := ⟨_, H.limiting_tuple⟩
-  refine ⟨⟨y, 1, one_pos, ?_, 1, le_rfl, ?_, ?_⟩⟩
-  · intro x _
-    rw [Subsingleton.elim x y]
-    exact hy
-  · intro i sign d z _ _
-    rw [Metric.mem_closedBall, Subsingleton.elim (fun e => ((Em i e).raw sign ⟨d, 0⟩).jet [] z) y,
-      dist_self]
-    norm_num
-  · intro i sign d z _ _ e
-    exact e.elim0
-
 /-! ## Coverage of the output from its members -/
 
 section Covers
@@ -245,11 +212,5 @@ theorem exists_common_bound {O : PacketRequest m n k b} {ι : Type}
           (le_max_left _ _) hP₁
       · exact mono _ H₂ _ K₂ _ (fun i u hu e he => hu e (List.mem_append_right _ he))
           (le_max_right _ _) (hP₂ x hx)
-
-#print axioms raw_lift_depth
-#print axioms readAt_of_mainDemand
-#print axioms zeroPrefixWindow_of_no_members
-#print axioms output_covers
-#print axioms exists_common_bound
 
 end Hilbert16.CleanRoom.PositiveAnalytic

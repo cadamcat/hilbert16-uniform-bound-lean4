@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.EliminationCharts.BackgroundSaturation
-import Hilbert16.FlagSequences.BackgroundEnvelope
 /-!
 # Height classes and logarithmic cuts under asymptotic equivalence
 
@@ -93,8 +91,3 @@ theorem logarithmic_cut_of_scale_ratio_one (A B : FlagSequence F)
   field_simp [hai.ne', haj.ne', hbi.ne']
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.ratio_one_exponential_envelope
-#print axioms Hilbert16.EliminationCharts.sameHeight_scale_ratio_one_iff
-#print axioms Hilbert16.EliminationCharts.log_ratio_one_of_scale_ratio_one
-#print axioms Hilbert16.EliminationCharts.logarithmic_cut_of_scale_ratio_one

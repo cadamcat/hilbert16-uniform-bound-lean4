@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Hilbert16.Preparation.GermDomain
-import Hilbert16.Preparation.Statements
 /-!
 # Regular directions for real analytic germs
 
@@ -43,16 +42,5 @@ theorem AnalyticAt.exists_nonzeroLine {n : ℕ} {f : Space n → ℝ}
     isPreconnected_Icc hzero hlinezero
   have hone := hon (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 from ⟨zero_le_one, le_rfl⟩)
   exact hfv (by simpa only [one_smul, Pi.zero_apply] using hone)
-
-/-- A nonzero analytic germ has finite vanishing order along some line. -/
-theorem AnalyticAt.exists_regularLine {n : ℕ} {f : Space n → ℝ}
-    (hf : AnalyticAt ℝ f 0) (hne : ¬ f =ᶠ[𝓝 (0 : Space n)] 0) :
-    ∃ (v : Space n) (k : ℕ) (u : ℝ → ℝ),
-      AnalyticAt ℝ u 0 ∧ u 0 ≠ 0 ∧
-      ∀ᶠ t in 𝓝 (0 : ℝ), f (t • v) = t ^ k * u t := by
-  obtain ⟨v, hv, hvne⟩ := AnalyticAt.exists_nonzeroLine hf hne
-  obtain ⟨k, u, hu, hu0, hfactor⟩ :=
-    hv.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hvne
-  exact ⟨v, k, u, hu, hu0, by simpa only [sub_zero, smul_eq_mul] using hfactor⟩
 
 end Hilbert16.Preparation

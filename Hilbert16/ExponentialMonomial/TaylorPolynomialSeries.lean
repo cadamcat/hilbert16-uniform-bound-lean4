@@ -1,5 +1,4 @@
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Finite exponential polynomials before exponent truncation -/
 
 noncomputable section

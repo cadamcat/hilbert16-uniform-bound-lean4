@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.StepBundle
 import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepIdentity
-import Hilbert16.TerminalAnnuli.StepOp
+import Hilbert16.TerminalAnnuli.StepBundle
 /-!
 # Step margins at admitted room points
 
@@ -128,7 +122,5 @@ theorem ratePairs_of_abs {t R : ℝ} (hR : 0 < R) (h : |t| < R) :
   apply pairs_of_abs_lt_one
   rw [abs_mul, abs_inv, abs_of_pos hR, ← div_eq_mul_inv, div_lt_one hR]
   exact h
-
-#print axioms actMargins
 
 end Hilbert16.TerminalAnnuli

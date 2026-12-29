@@ -1,51 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FittedReservedMemberPay
-import Hilbert16.CleanRoom.Calculus.ListedCleanupMember
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedCentralTrialData
-import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberPayment
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberProgram
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedListConstants
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAssembly
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common comparison class of a solved member
 
 Use the same neighborhood for every model, with the old transitions
@@ -53,7 +8,6 @@ and word list read from the selected answer. The cap for each band
 is fixed by the transitions at that band.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,494–537,795–869,971–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -98,7 +52,5 @@ theorem MemberProgram.atClass {base : Fin m → ℝ} {rate : CleanupMember q (X.
   obtain ⟨r, side, early, limit, respond⟩ := (serve a on (coverage trivial) same safe capped).read paid
   exact ⟨r, side, early, fun _ => limit, fun c controls =>
     respond c { controls with close := controls.close.trans inside }⟩
-
-#print axioms MemberProgram.atClass
 
 end Hilbert16.CleanRoom.Series

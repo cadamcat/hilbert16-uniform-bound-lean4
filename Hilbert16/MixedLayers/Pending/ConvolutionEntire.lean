@@ -1,8 +1,5 @@
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # The ordered exponential convolution is entire
 

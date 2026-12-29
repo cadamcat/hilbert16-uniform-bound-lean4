@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialOldLogSlope
-import Hilbert16.CleanRoom.Tools.InitialRoomLogSlope
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDerivPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Trig
 /-! # The speed of the original side barrier -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -145,8 +138,5 @@ theorem initialOldRoom_barrier_derivative_bound
       (α := 1) zero_le_one (fun i hi => by
         rw [one_mul]
         exact Real.exp_le_exp.mpr (referenceOrder i hi.le))
-
-#print axioms initialOldRoom_barrier_derivative_bound_of_scale_ratio
-#print axioms initialOldRoom_barrier_derivative_bound
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

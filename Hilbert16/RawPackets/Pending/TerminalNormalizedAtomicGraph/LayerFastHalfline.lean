@@ -1,17 +1,8 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FastHalflineLimit
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFastParameters
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFastStripLimit
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripOriginal
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFastStripLimit
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FastHalflineLimit
 /-! # The original initial fast trajectory on the whole half-line -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

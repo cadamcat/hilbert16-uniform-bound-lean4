@@ -1,13 +1,8 @@
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
 import Hilbert16.Blueprint.Subdivision.Boundary.Transverse
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
 import Hilbert16.Flows.PeriodicCurve
+import Hilbert16.Blueprint.Subdivision.Boundary.Image
 /-! # Regular periodic curves and oriented boundary arcs -/
 
 noncomputable section
@@ -93,9 +88,5 @@ theorem periodic_orbits_eq_of_inter {V : PolynomialVectorField} {C D : Set Plane
     refine ⟨u - t + s, ?_⟩
     have h := congrFun heq (u - t)
     simpa using h
-
-#print axioms transverse_crossings_of_oriented_crossings
-#print axioms periodic_orbit_nonzero
-#print axioms periodic_orbits_eq_of_inter
 
 end Hilbert16.BoundaryPassages

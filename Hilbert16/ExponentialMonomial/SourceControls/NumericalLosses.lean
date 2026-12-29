@@ -1,28 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedGrowthNumerical
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
 import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialEstimates
 import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceLossEvent
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.CleanRoom.Calculus.ResponseNumerical
+import Hilbert16.ExponentialMonomial.DisplayedGrowthNumerical
 /-! # Rate and gap cuts for the fixed displayed monomial sources -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,9 +66,5 @@ theorem displayedSourceLosses_of_base (γ : Space m)
   have level : raw.lossFactor * η = ε := mul_div_cancel₀ ε factor.ne'
   rw [level] at inherited
   exact ⟨K, H, add_nonneg (mul_nonneg factor.le hc) raw.raw_loss.shift_nonneg, numerical, inherited⟩
-
-#print axioms displayedSourceLosses_of_base
-#print axioms displayedGrowthThreshold_commonFar
-#print axioms displayedMergedThreshold_paidBy
 
 end Hilbert16.CleanRoom

@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
 import Hilbert16.Blueprint.Elimination.ExactZeroCharts.OfTrackingPerturbation
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.SourceData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RetestCompatibility.Ordinary.SourceRecipe
 
 /-!
 # `_root_.Hilbert16.Blueprint.PacketCore.exists_tracking_perturbation_in_neighborhoods`

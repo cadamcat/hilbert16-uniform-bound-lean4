@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandControl
-import Hilbert16.CleanRoom.Calculus.ScheduledBandEdges
-import Hilbert16.CleanRoom.Calculus.ScheduledBandGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledBandRegion
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeEdge
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.RateDefects
+import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
+import Hilbert16.CleanRoom.Calculus.ScheduledBandControl
+import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
+import Hilbert16.CleanRoom.Calculus.ScheduledBandEdges
 /-! # The finite data used in one application of the band comparison
 
 The two edges are read at the same tolerance. Only a safe
@@ -22,7 +12,6 @@ refer to the actual functions in their own rooms.
 Source: `03-separation.tex:115–205,435–499,1199–1209`,
 `04-calculus.tex:494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -90,7 +79,5 @@ theorem EdgeEstimates.slab (est : EdgeEstimates O s p j f H lead η) (next : p.v
     exact est.edge i w ⟨below, inside, pos, edge⟩ (ready _ hw.1) (large _ hw.1)
   · intro last w hw fringe
     exact est.final last i w fringe (ready _ hw.1) (large _ hw.1)
-
-#print axioms EdgeEstimates.slab
 
 end Hilbert16.CleanRoom.Route

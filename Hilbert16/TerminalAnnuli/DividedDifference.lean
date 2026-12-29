@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 /-!
 # Quantitative divided differences of homogeneous polynomials
 

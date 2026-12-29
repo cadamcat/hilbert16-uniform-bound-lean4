@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryRegimeSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBothLargeRatioData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedActualOrdinaryRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleRegime
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedReindex
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedStateSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-! # One source and compatible actual mixed middle call rooms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalAnnuli Hilbert16.Graphs
@@ -65,27 +42,5 @@ theorem mixed_damped_actual_middle_call_room
         V.source.room.kernel.domain := htail n
   exact ⟨Q',tail,mixed_damped_middle_independent_call_room V Q' (fun n => (tail n).1)
     ξ r hr hconv hball⟩
-
-theorem mixedDampedMiddleAnchor_old_graph (C : MixedCertificate K S) (A : ℝ)
-    (swapped : Bool) (x : Space a) :
-    firstBlockCLM (a+1) (1+(1+(S.left.count+(S.right.count+(1+S.ordinaryDimension)))))
-      (mixedDampedMiddleAnchor C A swapped x) =
-        Fin.append x ((mixedAuxiliaryGraph C swapped).branch x) := by
-  ext j
-  exact Fin.append_left _ _ j
-
-/-- The old argument block carries the same actual regular graph and
-its exact equation at every selected middle anchor. This asserts no
-analytic representation of a moving-time state before subdivision.
-Source: 10-terminal.tex:890–945; 11-counting.tex:724–778. -/
-theorem mixedDampedMiddleAnchor_old_graph_tied (C : MixedCertificate K S) (A : ℝ)
-    (swapped : Bool) (x : Space a) (hx : x ∈ K.domain) :
-    let old := firstBlockCLM (a+1) (1+(1+(S.left.count+(S.right.count+(1+S.ordinaryDimension)))))
-      (mixedDampedMiddleAnchor C A swapped x)
-    old ∈ (mixedAuxiliaryGraph C swapped).ambient ∧
-      (mixedAuxiliaryGraph C swapped).equation old = 0 := by
-  dsimp only
-  rw [mixedDampedMiddleAnchor_old_graph]
-  exact (mixedAuxiliaryGraph C swapped).tied x hx
 
 end Hilbert16.RawPackets

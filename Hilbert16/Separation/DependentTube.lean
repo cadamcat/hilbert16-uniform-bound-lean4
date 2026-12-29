@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ForwardDomains
 import Hilbert16.Separation.ProxyScaleTaylor
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.RemainderOscillation
 /-!
 Dependent preceding logarithms have quantitative real and phase control
 on their wider rate-scaled tubes. A common vanishing modulus pays all
@@ -186,9 +177,3 @@ theorem exists_dependent_preceding_tube_approximation (B : CoupledProxyFamily G)
   exact ⟨hnorm, coordinate_errors_le_of_norm_linear_remainder hnorm⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.tube_quadratic_error_le
-#print axioms Hilbert16.Separation.coordinate_errors_le_of_norm_linear_remainder
-#print axioms Hilbert16.Separation.dependentTubeError
-#print axioms Hilbert16.Separation.exists_dependent_preceding_tube_bound
-#print axioms Hilbert16.Separation.exists_dependent_preceding_tube_approximation

@@ -1,8 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Uniform imaginary-height bounds on the original angular regions -/
 
 noncomputable section
@@ -63,32 +60,5 @@ theorem ControlledPacketTests.angular_height_bound {m n k : ℕ} {F : FlagSignat
       div_le_div_of_nonneg_left (A.test i).geometry.constant_positive.le (Real.exp_pos _) hrate
     _ ≤ A.commonBound / Real.exp z.re :=
       div_le_div_of_nonneg_right (A.geometry_bound i) (Real.exp_pos _).le
-
-/-- The old root band admits the original real input before trial data
-are chosen. A containing ordinary room is supplied by the fixed source
-plan, rather than by an interpolant's eventual return.
-Source: 04-calculus.tex:46–77,695–711. -/
-theorem PacketTest.original_real_room {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {R : PacketRequest m n k b} (T : PacketTest F n b R)
-    (first : Fin m) (zero : first.val = 0) (room : OrdinaryRoom n b)
-    (inclusion : R.ordinary.larger ⊆ room.smaller) {u : ℝ}
-    (hu : T.workingAnchor ≤ u) :
-    (fun j => (T.ordinary.real_reference u j : ℂ)) ∈ room.smaller := by
-  have hstart : (T.geometry.room true first).start < u := by
-    rw [T.geometry.common_start, T.geometry_backstep]
-    have hb := R.backstep_positive
-    linarith
-  have hroot := T.geometry.root_ray first zero true u hstart
-  have hsource := T.full_ordinary_range true first (u : ℂ) hroot (by
-    rw [Complex.ofReal_re]
-    linarith [R.backstep_nonnegative])
-  rw [T.ordinary.real_agreement u hsource.1] at hsource
-  exact inclusion hsource.2
-
-#print axioms FreePath.smallest_rate_eq_exp
-#print axioms AngularGeometry.rate_ge_exp
-#print axioms ControlledPacketTests.angularHeightModulus
-#print axioms ControlledPacketTests.angular_height_bound
-#print axioms PacketTest.original_real_room
 
 end Hilbert16.Blueprint

@@ -1,31 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.IdentityBoundsTransport
 import Hilbert16.Blueprint.Pending.LaterWordJoinRefinesRight
+import Hilbert16.Blueprint.Pending.PreparationRoomFitIdentity
+import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
+import Hilbert16.PreparationRooms.Pending.Comp
+import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
+import Hilbert16.Blueprint.Pending.IdentityBoundsTransport
 import Hilbert16.Blueprint.Pending.LaterWordJoinSame
 import Hilbert16.Blueprint.Pending.OverlayLaterStep
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
 import Hilbert16.Blueprint.Pending.PreparationRoomFitComp
-import Hilbert16.Blueprint.Pending.PreparationRoomFitIdentity
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PreparationRooms.Kept
-import Hilbert16.PreparationRooms.Pending.Comp
 import Hilbert16.PreparationRooms.Pending.Identity
 /-! # Forward evaluation on prepared old independent inputs -/
 
@@ -287,21 +268,6 @@ def comp (M : PreparedPacketEvaluationMap C Q) (N : PreparedPacketEvaluationMap 
   prepare_keepsIn := PreparationKeepsFittedRoomsIn.comp M.refines N.prepare_roomFit
     M.prepare_keepsIn N.prepare_keepsIn
 
-/-- The identity carrier is realized by an actual evaluation from the
-old availability tree, and its real source room contains a genuine anchor.
-This verifies more than a conditional map with no possible seed.
-Source: 03-separation.tex:78–112; 04-calculus.tex:34–42. -/
-theorem identity_nonvacuity (C : PacketCore Tag F n b) (D : PacketData C)
-    (R : PacketRequest m n k b) :
-    ∃ (O : PacketRequest m n k b) (T : PacketTest F n b O),
-      Nonempty (PacketEvaluation C T) ∧
-      Nonempty (PreparedPacketEvaluationMap C C) ∧ C.realDomain.Nonempty := by
-  obtain ⟨targets⟩ := D.regime.targets_nonempty (D.plan R).working
-  obtain ⟨_, history, _⟩ := D.availability.through_anchors R targets
-  let state := D.availability.state (history 0)
-  exact ⟨state.request, state.family.test (), ⟨state.evaluation ()⟩,
-    ⟨identity C⟩, ⟨D.regime.point 0, D.regime.admissible 0⟩⟩
-
 end PreparedPacketEvaluationMap
 
 /-- Forget only ordinary-room demands in a real target sequence; the anchor
@@ -351,14 +317,6 @@ theorem coverAt_preparedOverlayEvaluation {Tag : Type} {m n k : ℕ} {F : FlagSi
       (preparedOverlayEvaluation prepare refines evaluate hPO E).domain
       (preparedOverlayEvaluation prepare refines evaluate hPO E).backgroundRawDomain z :=
   hM R O hPO T E z hc
-
-/-- The identity preparation keeps the evaluation, so it transports coverage pointwise.
-See 03-separation.tex:91–112 and 04-calculus.tex:46–77,95–109. -/
-theorem PreparedCoverageTransport.identity {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} (C : PacketCore Tag F n b) :
-    PreparedCoverageTransport (C := C) (Q := C) id PacketRequest.refines_refl
-      (identityOverlayEvaluate C) :=
-  fun R _ hPO _ _ _ hc => hc.weaken (PacketRequest.overlay_refines_right (R.refines_refl.trans hPO))
 
 /-- Where new evaluations on the weakened anchor tests cover the weaker demand whenever the old
 evaluations cover the old demand, the old coverage threshold serves the new evaluations on the
@@ -436,18 +394,6 @@ def IndependentAnchorTests.ofEvaluation {Tag : Type} {m n k : ℕ} {F : FlagSign
   anchors_far := I.anchors_far
   threshold_clockFree := I.threshold_clockFree
 
-/-- Weaken independent anchor tests along a request refinement with equal
-Taylor order.
-See 03-separation.tex:91–112 and 04-calculus.tex:46–77,95–109. -/
-def IndependentAnchorTests.weaken {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R O : PacketRequest m n k b}
-    {T : PacketTargets C O} {expressions : List (RateExpression m)}
-    (I : IndependentAnchorTests T expressions)
-    (h : R.Refines O) (htaylor : R.taylorOrder = O.taylorOrder) :
-    IndependentAnchorTests (T.weaken h) expressions :=
-  I.ofEvaluation h htaylor rfl rfl rfl (fun q => (I.evaluation q).weaken h)
-    (fun _ _ => rfl) (I.coverage_weaken h)
-
 /-- Every point `x ∈ C.realDomain` has free coordinates equal to the real
 exponential of its real logarithm branch at `F.freeNode l`. -/
 theorem PacketCore.free_eq_exp_realLogarithm {Tag : Type} {m n k : ℕ}
@@ -460,15 +406,6 @@ theorem PacketCore.free_eq_exp_realLogarithm {Tag : Type} {m n k : ℕ}
   have hre := congrArg Complex.re h
   simpa only [Complex.exp_re, C.real_logarithm_values x hx (F.freeNode l),
     Real.cos_zero, mul_one, Complex.ofReal_re] using hre.symm
-
-/-- Every point `x ∈ C.realDomain` has strictly positive free coordinates
-`0 < x (Fin.natAdd n l)`. -/
-theorem PacketCore.free_pos_of_mem_realDomain {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    {x : Space (n + k)} (hx : x ∈ C.realDomain) (l : Fin k) :
-    0 < x (Fin.natAdd n l) := by
-  rw [C.free_eq_exp_realLogarithm hx l]
-  exact Real.exp_pos _
 
 /-- Real free target coordinates at index `Fin.natAdd n l` coincide with the
 positive flag scale `targets.flag.scale q (F.freeNode l)`. -/
@@ -486,17 +423,6 @@ theorem PacketTargets.point_natAdd_eq_scale {Tag : Type} {m n k : ℕ}
     simpa only [Complex.exp_re, targets.logarithm_real q (F.freeNode l),
       Real.cos_zero, mul_one, Complex.ofReal_re] using hre
   rw [targets.flag_scale, heq]
-
-/-- Real free target coordinates at index `Fin.natAdd n l` are strictly
-positive. Since `PacketTargets.free q l` is definitionally
-`targets.point q (Fin.natAdd n l)`, this gives `0 < targets.free q l`. -/
-theorem PacketTargets.point_natAdd_pos {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (targets : PacketTargets C R)
-    (q : ℕ) (l : Fin k) :
-    0 < targets.point q (Fin.natAdd n l) := by
-  rw [targets.point_natAdd_eq_scale q l, targets.flag_scale q (F.freeNode l)]
-  exact Real.exp_pos _
 
 /-- Background label requests are monotone under request refinement. -/
 theorem RequestedBackgroundLabel.mono {m n k : ℕ} {b : Space n}
@@ -597,42 +523,6 @@ theorem SamePacketPath.weaken {m n k : ℕ} {F : FlagSignature m k} {b : Space n
     SamePacketPath (T.weaken h) (U.weaken h') :=
   hsame
 
-theorem laterRequestJoin_controlsSame_right {m n k : ℕ} {b : Space n}
-    (Q S' : PacketRequest m n k b) :
-    (laterRequestJoin Q S').ControlsSame S' :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-theorem laterRequestJoin_refines_left_of_controlsSame {m n k : ℕ} {b : Space n}
-    {Q S' : PacketRequest m n k b} (h : Q.ControlsSame S') :
-    Q.Refines (laterRequestJoin Q S') := by
-  have hsmall : (laterRequestJoin Q S').ordinary.smaller ⊆
-      (laterRequestJoin Q S').ordinary.larger :=
-    subset_closure.trans (laterRequestJoin Q S').ordinary.closure_inside
-  have hQsmall : Q.ordinary.smaller ⊆ Q.ordinary.larger :=
-    subset_closure.trans Q.ordinary.closure_inside
-  refine ⟨Finset.subset_union_left, ?_, ?_, fun _ hu => List.mem_append_left _ hu,
-    ?_, ?_, fun _ ht => List.mem_append_left _ ht, ?_, ?_, ?_, ?_,
-    hsmall.trans (laterRequestJoin_ordinary_larger_subset_left Q S'),
-    (laterRequestJoin_ordinary_larger_subset_left Q S').trans hQsmall,
-    fun _ hU => List.mem_append_left _ hU⟩
-  · change Q.retainedJoins ⊆ S'.retainedJoins
-    rw [h.retainedJoins]
-  · change Q.derivatives ⊆ S'.derivatives
-    rw [h.derivatives]
-  · change Q.minimumSideWeight ≤ S'.minimumSideWeight
-    rw [h.minimumSideWeight]
-  · intro j
-    change S'.maximumJoinEpsilon j ≤ Q.maximumJoinEpsilon j
-    rw [h.maximumJoinEpsilon]
-  · change Q.normalizations ⊆ S'.normalizations
-    rw [h.normalizations]
-  · change Q.jetOrder ≤ S'.jetOrder
-    rw [h.jetOrder]
-  · change Q.taylorOrder ≤ S'.taylorOrder
-    rw [h.taylorOrder]
-  · change Q.backstep ≤ S'.backstep
-    rw [h.backstep]
-
 namespace PreparedPacketEvaluationMap
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
@@ -714,7 +604,6 @@ theorem coverAt_evaluateTo (M : PreparedPacketEvaluationMap C Q)
       (PacketRequest.overlay_refines_right ((M.refines S).trans hMO))
       hWO.2.2.2.2.2.2.2.2.2.2.1) hlabels huses
 
-
 end PreparedPacketEvaluationMap
 
 /-- Weakening a controlled test family preserves `UniformForwardThresholds`,
@@ -790,73 +679,4 @@ def UniformAnchorGeometry.ofEvaluation
   G.ofSameGeometry (fun q => (I.family.test q).weaken_commonStart_of_backstep h hB) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
     (fun _ => rfl) (fun _ => rfl) h.2.2.2.2.2.2.2.2.2.2.1
 
-/-- Transport `UniformAnchorGeometry` along `IndependentAnchorTests.weaken`.
-See 03-separation.tex:91–112 and 04-calculus.tex:46–77,95–109. -/
-def UniformAnchorGeometry.weaken
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R O : PacketRequest m n k b}
-    {T : PacketTargets C O} {expressions : List (RateExpression m)}
-    {I : IndependentAnchorTests T expressions}
-    (G : UniformAnchorGeometry I)
-    (h : R.Refines O) (htaylor : R.taylorOrder = O.taylorOrder)
-    (hB : R.backstep = O.backstep) :
-    UniformAnchorGeometry (I.weaken h htaylor) :=
-  G.ofEvaluation h htaylor rfl rfl rfl (fun q => (I.evaluation q).weaken h) (fun _ _ => rfl)
-    (I.coverage_weaken h) hB
-
-#print axioms PacketTest.weaken
-#print axioms PacketTest.weaken_input
-#print axioms PacketEvaluation.weaken
-#print axioms PacketTargets.weaken
-#print axioms ControlledPacketTests.weaken
-#print axioms ControlledPacketTests.Covers.weaken
-#print axioms IndependentAnchorTests.ofEvaluation
-#print axioms IndependentAnchorTests.weaken
-#print axioms PacketCore.free_eq_exp_realLogarithm
-#print axioms PacketCore.free_pos_of_mem_realDomain
-#print axioms PacketTargets.point_natAdd_eq_scale
-#print axioms PacketTargets.point_natAdd_pos
-#print axioms RequestedBackgroundLabel.mono
-#print axioms PacketAtom.domain_weaken_subset
-#print axioms PacketAtom.mem_domain_weaken
-#print axioms PacketAtom.evaluation_lift_weaken
-#print axioms FormulaEvaluation.weaken
-#print axioms UniformBackgroundTransition.weaken
-#print axioms SamePacketPath.weaken
-#print axioms PacketRequest.overlay_controls
-#print axioms PacketRequest.overlay_refines_left
-#print axioms PacketRequest.overlay_refines_right
-#print axioms laterRequestJoin
-#print axioms laterRequestJoin_refines_right
-#print axioms laterRequestJoin_retainedJoins
-#print axioms LaterRequestExtension.of_controlsSame
-#print axioms LaterRequestExtension.overlay_step
-#print axioms PacketRequest.ControlsSame.refl
-#print axioms PacketRequest.ControlsSame.symm
-#print axioms PacketRequest.ControlsSame.trans
-#print axioms laterRequestJoin_controlsSame_right
-#print axioms laterRequestJoin_refines_left_of_controlsSame
-#print axioms PacketEvaluation.ofWeakenLabels
-#print axioms PacketEvaluation.ofWeakenLabels_lift
-#print axioms PreparedPacketEvaluationMap.evaluateWeaken
-#print axioms PreparedPacketEvaluationMap.evaluateWeaken_lift
-#print axioms PreparedPacketEvaluationMap.evaluateTo
-#print axioms PreparedPacketEvaluationMap.evaluateTo_lift
-#print axioms PreparedPacketEvaluationMap.evaluateOverlay
-#print axioms PreparedPacketEvaluationMap.evaluateOverlay_lift
-#print axioms PreparedPacketEvaluationMap.evaluateOverlay_eq_prepared
-#print axioms PreparedPacketEvaluationMap.identity
-#print axioms PreparedPacketEvaluationMap.comp
-#print axioms PreparedPacketEvaluationMap.identity_nonvacuity
-#print axioms ControlledPacketTests.UniformForwardThresholds.weaken
-#print axioms UniformAnchorGeometry.ofSameGeometry
-#print axioms UniformAnchorGeometry.ofEvaluation
-#print axioms UniformAnchorGeometry.weaken
-#print axioms PacketTest.CoverAt.weaken
-#print axioms PacketTest.CoverAt.ofFewerDemands
-#print axioms PreparedCoverageTransport.identity
-#print axioms PreparedCoverageTransport.comp
-#print axioms IndependentAnchorTests.coverage_transport
-
 end Hilbert16.Blueprint
-

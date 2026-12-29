@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Charge terms of a bounded inner clock in a lifted logarithm of the outer clock
 

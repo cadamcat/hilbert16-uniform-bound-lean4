@@ -1,35 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.FactorAtoms
-import Hilbert16.CleanRoom.FactorContinuation
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorDomain
-import Hilbert16.CleanRoom.FactorRequest
 import Hilbert16.CleanRoom.FactorRestriction
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneLiftReadiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneSourceData
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.FactorContinuation
 /-! # The finite operands on the selected derivative plan -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -92,8 +67,5 @@ theorem paidEvaluation_samples (R : PacketRequest m n k b)
     (hz : z ∈ (paidEvaluation C law i R source E).domain sign α) :
     ∀ a ∈ derivativeAtoms C law i sign α, z ∈ a.domain source :=
   hz.2
-
-#print axioms derivativeDatum
-#print axioms paidEvaluation_samples
 
 end Hilbert16.CleanRoom.Calculation

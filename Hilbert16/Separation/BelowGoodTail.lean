@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodRatio
 import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.JoinEnvelope
+import Hilbert16.Separation.BelowGoodRatio
 /-!
 Uniform exponential absorption of gap-speed losses and a common numerical
 threshold for later real-part tails below good, as used in §3,
@@ -158,7 +151,3 @@ theorem exists_belowGood_tail_threshold (G : CoupledFamily A E p ell)
   exact hraw.trans (mul_le_mul_of_nonneg_right hcost hx)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_exp_gap_polynomial_small
-#print axioms Hilbert16.Separation.exists_common_epsilon_lower
-#print axioms Hilbert16.Separation.exists_belowGood_tail_threshold

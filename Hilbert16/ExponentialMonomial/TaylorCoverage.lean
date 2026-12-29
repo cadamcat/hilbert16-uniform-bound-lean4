@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.TaylorAtlas
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
+import Hilbert16.ExponentialMonomial.TaylorAtlas
 /-!
 # Local coverage of Taylor raws by an old evaluation
 
@@ -53,18 +45,5 @@ theorem taylorLifted_coverage_at {C : PacketCore Tag F n b} {R : PacketRequest m
       factor_lift := fun f => (hs_tag f).trans htag.symm }
   refine ⟨⟨Rt, ?_, htag⟩⟩
   exact (Rt.mem_domain _).mpr ⟨(hloc z ⟨hzW, hz⟩), hs_mem⟩
-
-/-- Restrict a full family of representatives to the given point.
-Source: 04-calculus.tex:95–109,315–354. -/
-theorem taylorLifted_coverage {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} (E : PacketEvaluation C T) (sign : Bool) (band : Fin m)
-    (terms : List (TaylorTerm m band.val))
-    (hfac : ∀ f ∈ termFactors terms,
-      (T.geometry.room sign band).domain ⊆ E.backgroundRawDomain f.1 sign ⟨band.castSucc, f.2⟩)
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign band).domain) :
-    Nonempty (RepresentativeAt (taylorLifted C sign band terms) (E.lift sign band) (T.input z)) :=
-  taylorLifted_coverage_at E sign band terms hz (fun f hf => hfac f hf hz)
-
-#print axioms taylorLifted_coverage
 
 end Hilbert16.ExponentialMonomial

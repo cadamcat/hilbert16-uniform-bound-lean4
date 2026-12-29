@@ -71,6 +71,3 @@ theorem exists_final_inwardRoom_width_bounds (geometry : AngularGeometry P)
     hsideOld (hgap sign u hu)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.smallest_rate_eq_referenceLog
-#print axioms Hilbert16.Separation.exists_final_inwardRoom_width_bounds

@@ -1,15 +1,8 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.FormalTransformResidual
-import Hilbert16.AdditiveA.Pending.FiberInvIdentity
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.AdditiveA.Pending.FormalGraphOrder
 import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.AdditiveA.Pending.FormalTransformZero
 import Hilbert16.AdditiveA.Pending.TransformConsistency
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.FiberInvIdentity
+import Hilbert16.AdditiveA.FormalTransformResidual
+import Hilbert16.AdditiveA.Pending.FormalGraphOrder
 /-! # The residual of the formal fiber change vanishes to the truncation order -/
 
 noncomputable section

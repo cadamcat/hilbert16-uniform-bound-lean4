@@ -1,35 +1,7 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ComplexExtension.StrongUnit
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
 import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.ChartDispersal
+import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
 /-!
 # The chart, raw jet and request plans of an additive charge dispersal
 
@@ -1462,138 +1434,9 @@ def additiveRawJet (hmodel : IsAdditiveModel model) (X : AdditiveChargeData K mo
 
 /-! ### Finite source plans, room shrinking, and lift coherence -/
 
-theorem bounded_refinement_within_local (R : OrdinaryRoom n b)
-    (U : Set (ComplexSpace n)) (hU : IsOpen U) (hb : (fun j => (b j : ℂ)) ∈ U) :
-    ∃ Q : OrdinaryRoom n b, Q.larger ⊆ R.smaller ∧ Q.larger ⊆ U ∧
-      ∃ K : ℝ, 0 < K ∧ ∀ z ∈ Q.larger, ‖z‖ ≤ K := by
-  let p : ComplexSpace n := fun j => (b j : ℂ)
-  obtain ⟨ε, hε, hεroom⟩ := Metric.isOpen_iff.mp (R.smaller_open.inter hU) p ⟨R.contains_germ, hb⟩
-  let r := ε / 4
-  have hr : 0 < r := by dsimp [r]; positivity
-  have hclosed : ∀ x ∈ closure (Metric.ball p r), dist x p ≤ r := fun x hx =>
-    Metric.mem_closedBall.mp (Metric.closure_ball_subset_closedBall hx)
-  have hlarge : Metric.ball p (2 * r) ⊆ R.smaller ∩ U := by
-    intro x hx
-    apply hεroom
-    apply Metric.mem_ball.mpr
-    have hd := Metric.mem_ball.mp hx
-    dsimp [r] at hd
-    linarith
-  let Q : OrdinaryRoom n b :=
-    { smaller := Metric.ball p r
-      larger := Metric.ball p (2 * r)
-      smaller_open := Metric.isOpen_ball
-      larger_open := Metric.isOpen_ball
-      smaller_convex := convex_ball _ _
-      larger_convex := convex_ball _ _
-      contains_germ := Metric.mem_ball_self hr
-      compact_closure := (isCompact_closedBall p r).of_isClosed_subset
-        isClosed_closure Metric.closure_ball_subset_closedBall
-      larger_compact_closure := by
-        apply (isCompact_closedBall _ _).of_isClosed_subset isClosed_closure
-        exact Metric.closure_ball_subset_closedBall
-      closure_inside := by
-        intro x hx
-        apply Metric.mem_ball.mpr
-        have h := hclosed x hx
-        linarith
-      slack := r / 2
-      slack_positive := by positivity
-      slack_ball := by
-        intro x hx z hz
-        apply Metric.mem_ball.mpr
-        have hx' := hclosed x hx
-        have hz' := Metric.mem_ball.mp hz
-        have htriangle := dist_triangle z x p
-        linarith }
-  refine ⟨Q, fun _ hx => (hlarge hx).1, fun _ hx => (hlarge hx).2,
-    ‖p‖ + 2 * r + 1, by positivity, ?_⟩
-  intro z hz
-  have hd : ‖z - p‖ < 2 * r := by
-    simpa only [Q, Metric.mem_ball, dist_eq_norm] using hz
-  calc
-    ‖z‖ = ‖(z - p) + p‖ := by rw [sub_add_cancel]
-    _ ≤ ‖z - p‖ + ‖p‖ := norm_add_le _ _
-    _ ≤ _ := by linarith
-
 abbrev sourcePrefixTruncation_local (T : PacketTree m n b) (sign : Bool) (j : Fin m)
     (α : Space j.val) (M : ℝ) : PrefixTruncation T sign j α M :=
   sourcePrefixTruncation T sign j α M
-
-def ownBandUse_local (u : PacketDomainUse m) (h : u.label.1.val < m) :
-    PacketDomainUse m :=
-  { u with owner := ⟨u.label.1.val, h⟩, region := .band }
-
-def completeSourceUses_local (uses : List (PacketDomainUse m)) :
-    List (PacketDomainUse m) :=
-  uses ++ uses.flatMap fun u => if h : u.label.1.val < m then [ownBandUse_local u h] else []
-
-theorem sourceUses_mem_local {uses : List (PacketDomainUse m)} {u : PacketDomainUse m}
-    (hu : u ∈ uses) : u ∈ completeSourceUses_local uses := List.mem_append_left _ hu
-
-theorem sourceUses_own_local {uses : List (PacketDomainUse m)} {u : PacketDomainUse m}
-    (hu : u ∈ completeSourceUses_local uses) (h : u.label.1.val < m) :
-    ownBandUse_local u h ∈ completeSourceUses_local uses := by
-  classical
-  rcases List.mem_append.mp hu with hu | hu
-  · apply List.mem_append_right
-    apply List.mem_flatMap.mpr
-    exact ⟨u, hu, by simp only [dite_eq_left h, List.mem_singleton]⟩
-  · obtain ⟨v, hv, huv⟩ := List.mem_flatMap.mp hu
-    split_ifs at huv with hval
-    · simp only [List.mem_singleton] at huv
-      subst u
-      have hmem : ownBandUse_local v hval ∈ completeSourceUses_local uses :=
-        List.mem_append_right _ (List.mem_flatMap.mpr
-          ⟨v, hv, by simp only [dite_eq_left hval, List.mem_singleton]⟩)
-      exact hmem
-    · cases huv
-
-def sourceMainChildUses_local {Tag : Type}
-    (C : PacketCore Tag F n b) (R : PacketRequest m n k b) : List (PacketDomainUse m) :=
-  R.transitions.flatMap fun t =>
-    { sign := t.sign, label := ⟨t.band.castSucc, t.prefixValues⟩,
-      backgroundNode := none, owner := t.band, region := .band } ::
-    ((sourcePrefixTruncation_local C.tree t.sign t.band t.prefixValues t.budget).terms.toList).map
-      fun a' =>
-        { sign := t.sign, label := PacketLabel.child t.band t.prefixValues a',
-          backgroundNode := none, owner := t.band, region := .fringe }
-
-def sourceBackgroundChildUses_local {Tag : Type}
-    (C : PacketCore Tag F n b) (R : PacketRequest m n k b) : List (PacketDomainUse m) :=
-  (List.finRange m).flatMap fun l => [true, false].flatMap fun sign =>
-    (List.finRange m).flatMap fun j => R.transitions.flatMap fun t =>
-      ((sourcePrefixTruncation_local (C.backgroundAtlas l).tree sign j 0 t.budget).terms.toList).map
-        fun a' =>
-          { sign := sign, label := PacketLabel.child j 0 a',
-            backgroundNode := some l, owner := j, region := .fringe }
-
-theorem mainChild_mem_local {Tag : Type}
-    (C : PacketCore Tag F n b) (R : PacketRequest m n k b)
-    (t : TransitionRequest m) (ht : t ∈ R.transitions) (a' : ℝ)
-    (ha : a' ∈ (sourcePrefixTruncation_local C.tree t.sign t.band t.prefixValues t.budget).terms) :
-    ({sign := t.sign, label := PacketLabel.child t.band t.prefixValues a',
-      backgroundNode := none, owner := t.band, region := .fringe} : PacketDomainUse m) ∈
-      sourceMainChildUses_local C R := by
-  simp only [sourceMainChildUses_local, List.mem_flatMap, List.mem_cons, List.mem_map,
-    Finset.mem_toList]
-  exact ⟨t, ht, Or.inr ⟨a', ha, rfl⟩⟩
-
-theorem backgroundChild_mem_local {Tag : Type}
-    (C : PacketCore Tag F n b) (R : PacketRequest m n k b)
-    (l : Fin m) (sign : Bool) (j : Fin m) (t : TransitionRequest m) (ht : t ∈ R.transitions)
-    (a' : ℝ)
-    (ha : a' ∈ (sourcePrefixTruncation_local (C.backgroundAtlas l).tree sign j 0 t.budget).terms) :
-    ({sign := sign, label := PacketLabel.child j 0 a',
-      backgroundNode := some l, owner := j, region := .fringe} : PacketDomainUse m) ∈
-      sourceBackgroundChildUses_local C R := by
-  simp only [sourceBackgroundChildUses_local, List.mem_flatMap, List.mem_map, Finset.mem_toList]
-  exact ⟨l, by simp, sign, by cases sign <;> simp, j, by simp, t, ht, a', ha, rfl⟩
-
-def sourceZeroPrefixUses_local (m : ℕ) : List (PacketDomainUse m) :=
-  [true, false].flatMap fun sign => (List.finRange m).map fun j =>
-    { sign := sign, label := ⟨j.castSucc, 0⟩, backgroundNode := none,
-      owner := j, region := .band }
 
 /-- Choose the ordinary domain and the finite transition data for this charge chart.
 See 04-calculus.tex:34–39,46–53 and 06-additive.tex:1209–1235. -/
@@ -1612,112 +1455,6 @@ theorem buildInitialPlan_local_laterExtension {Tag : Type}
     (extension : LaterRequestExtension O R) :
     LaterRequestExtension O (buildInitialPlan_local C R).working :=
   buildInitialSourcePlan_laterExtension C extension
-
-/-- Shrink the working ordinary room of a plan into an open set around the
-germ point and raise its minimal side weight to at least `w`. -/
-def shrinkPlanRoom_local {Tag : Type} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (P : PlannedPacketRequest C R)
-    (U : Set (ComplexSpace n)) (hU : IsOpen U)
-    (hb : (fun j => (b j : ℂ)) ∈ U) (w : ℝ) : PlannedPacketRequest C R :=
-  let room := bounded_refinement_within_local P.working.ordinary U hU hb
-  let Q := room.choose
-  have hQ : Q.larger ⊆ P.working.ordinary.smaller := room.choose_spec.1
-  { working := { P.working with
-      ordinary := Q
-      minimumSideWeight := max P.working.minimumSideWeight w
-      minimumSideWeight_positive :=
-        lt_max_of_lt_left P.working.minimumSideWeight_positive }
-    refines := by
-      rcases P.refines with ⟨hlabels, hjoins, hder, huse, hside, heps, htrans, hnorm,
-        hjet, htaylor, hback, hsmall, _, hreq⟩
-      refine ⟨hlabels, hjoins, hder, huse, le_max_of_le_left hside, heps, htrans, hnorm, hjet,
-        htaylor, hback, ?_, ?_, hreq⟩
-      · intro x hx
-        exact hsmall (hQ (Q.closure_inside (subset_closure hx)))
-      · intro x hx
-        exact R.ordinary.closure_inside (subset_closure (hsmall (hQ hx)))
-    comparisons := P.comparisons
-    comparisons_clockFree := P.comparisons_clockFree
-    buffer_requests := P.buffer_requests
-    safe_interval := P.safe_interval
-    collar_window := P.collar_window
-    truncation := P.truncation
-    child_use := P.child_use
-    backgroundTruncation := P.backgroundTruncation
-    background_child_use := P.background_child_use
-    truncation_terms := P.truncation_terms
-    backgroundTruncation_terms := P.backgroundTruncation_terms }
-
-theorem shrinkPlanRoom_local_inside {Tag : Type} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (P : PlannedPacketRequest C R)
-    (U : Set (ComplexSpace n)) (hU : IsOpen U)
-    (hb : (fun j => (b j : ℂ)) ∈ U) {w : ℝ} :
-    (shrinkPlanRoom_local P U hU hb w).working.ordinary.larger ⊆ U :=
-  (bounded_refinement_within_local P.working.ordinary U hU hb).choose_spec.2.1
-
-theorem shrinkPlanRoom_local_old {Tag : Type} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (P : PlannedPacketRequest C R)
-    (U : Set (ComplexSpace n)) (hU : IsOpen U)
-    (hb : (fun j => (b j : ℂ)) ∈ U) {w : ℝ} :
-    (shrinkPlanRoom_local P U hU hb w).working.ordinary.larger ⊆
-      P.working.ordinary.larger := fun _ hx =>
-  P.working.ordinary.closure_inside
-    (subset_closure ((bounded_refinement_within_local P.working.ordinary U hU hb).choose_spec.1 hx))
-
-theorem shrinkPlanRoom_local_later {Tag : Type} {C : PacketCore Tag F n b}
-    {R O : PacketRequest m n k b} (P : PlannedPacketRequest C R)
-    (U : Set (ComplexSpace n)) (hU : IsOpen U)
-    (hb : (fun j => (b j : ℂ)) ∈ U) {w : ℝ} (h : LaterRequestExtension O P.working) :
-    LaterRequestExtension O (shrinkPlanRoom_local P U hU hb w).working := by
-  have hQ := (bounded_refinement_within_local P.working.ordinary U hU hb).choose_spec.1
-  rcases h with ⟨⟨hlabels, hjoins, hder, huse, hside, heps, htrans, hnorm, hjet, htaylor, hback,
-    hsmall, hlarge, hreq⟩, hepsilon, hsafe, hcollar, hnormal⟩
-  refine ⟨⟨hlabels, hjoins, hder, huse, le_max_of_le_left hside, heps, htrans, hnorm, hjet,
-    htaylor, hback, ?_, ?_, hreq⟩, hepsilon, hsafe, hcollar, hnormal⟩
-  · intro x hx
-    exact hsmall (hQ ((bounded_refinement_within_local P.working.ordinary U hU hb).choose.closure_inside
-      (subset_closure hx)))
-  · intro x hx
-    exact hlarge (P.working.ordinary.closure_inside (subset_closure (hQ hx)))
-
-/-- The common domain of the terminal coefficients used by a request: those of its terminal
-domain uses and those of its terminal label pairs. -/
-def leafCoefficientRoom_local {Tag : Type} (A : PacketAtlas Tag F n b)
-    (W : PacketRequest m n k b) : Set (ComplexSpace n) := by
-  classical
-  exact (⋂ u ∈ W.domainUses,
-    if h : u.label.1 = Fin.last m then (A.coefficient u.sign (leafExponent_local u.label h)).domain
-    else univ) ∩
-    ⋂ l ∈ W.labels,
-      if h : l.2.1 = Fin.last m then (A.coefficient l.1 (l.2.terminalExponent h)).domain
-      else univ
-
-theorem isOpen_leafCoefficientRoom_local {Tag : Type} (A : PacketAtlas Tag F n b)
-    (W : PacketRequest m n k b) : IsOpen (leafCoefficientRoom_local A W) := by
-  unfold leafCoefficientRoom_local
-  refine (W.domainUses.finite_toSet.isOpen_biInter fun u _ => ?_).inter
-    (isOpen_biInter_finset fun l _ => ?_)
-  · split
-    · exact (A.coefficient _ _).domain_open
-    · exact isOpen_univ
-  · split
-    · exact (A.coefficient _ _).domain_open
-    · exact isOpen_univ
-
-theorem germ_mem_leafCoefficientRoom_local {Tag : Type} (A : PacketAtlas Tag F n b)
-    (W : PacketRequest m n k b) : (fun j => (b j : ℂ)) ∈ leafCoefficientRoom_local A W := by
-  unfold leafCoefficientRoom_local
-  refine ⟨?_, ?_⟩
-  · rw [Set.mem_iInter₂]
-    intro u _
-    split_ifs with h
-    · exact (A.coefficient _ _).contains_germ
-    · exact Set.mem_univ _
-  · rw [Set.mem_iInter₂]
-    intro l _
-    split_ifs with h
-    · exact (A.coefficient _ _).contains_germ
-    · exact Set.mem_univ _
 
 /-- The connected terminal coefficient room of a request inside an open set:
 for every terminal use and every terminal label pair, the connected component of the germ
@@ -1931,8 +1668,6 @@ theorem additiveRequestPlan_held (hmodel : IsAdditiveModel model)
   obtain ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩ :=
     buildInitialSourcePlan_keepsHeld ((additiveRawJet hmodel X G word Y pd).toCore (additiveMap_nodes_pos hmodel G)) zeros kept
   exact ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩
-
-#print axioms additiveRequestPlan_held
 
 /-- The closed ordinary room of each planned request lies in every set which
 contains the closed prefix room. Source: 04-calculus.tex:46–53. -/

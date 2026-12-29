@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStarts
 import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.Separation.SuccessorFamilies
 /-! # The angular leaf read from the prescribed terminal comparison -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,7 +56,5 @@ theorem TerminalReadsOn.leafAt {S : ControlledHistoryFamily D R} {L : ℝ} (sign
       exact h
     exact terminal_raw_of_cover (T₀.isolated (q + N₁)) hwinz
       (hlabels (q + N₁) sign l (Fin.le_def.mpr (by have := l.isLt; show l.val ≤ m - 1; omega))) below
-
-#print axioms TerminalReadsOn.leafAt
 
 end Hilbert16.CleanRoom

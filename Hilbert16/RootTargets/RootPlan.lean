@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RootTargets.RootRequest
 /-
 A finite plan whose ordinary room lies inside the empty-join root room.
@@ -70,7 +61,5 @@ def rootRoomPlan (D : PacketData C) (R : PacketRequest m n k b) :
       background_child_use := P.background_child_use }
     inside := hU
     joins := buildInitialSourcePlan_joins C R }
-
-#print axioms rootRoomPlan
 
 end Hilbert16.RootTargets

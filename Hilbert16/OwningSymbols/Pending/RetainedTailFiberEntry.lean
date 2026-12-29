@@ -1,19 +1,12 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.OperandFiberBeforeOwner
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
+import Hilbert16.OwningSymbols.Pending.OperandFiberBeforeOwner
 /-! # The entering prefixes of derivative tail factors
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -65,7 +58,5 @@ theorem derivTailFiber_entry (slot : ComplexDerivativeSlot (n + k)) {e : Fin m}
     refine List.mem_flatMap.mpr ⟨q, List.mem_filter.mpr ⟨?_, by simpa using deeper⟩, ?_⟩
     · exact Finset.mem_toList.mpr (Finset.mem_filter.mpr ⟨Finset.mem_univ _, active⟩)
     · exact List.mem_map.mpr ⟨_, List.mem_filter.mpr ⟨Finset.mem_toList.mpr clipped, by simpa using inside⟩, rfl⟩
-
-#print axioms derivTailFiber_entry
 
 end Hilbert16.OwningSymbols

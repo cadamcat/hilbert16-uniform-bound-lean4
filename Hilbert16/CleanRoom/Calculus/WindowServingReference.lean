@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Reuse the served paths for a second trial
 
 The serving supplies the reference backgrounds of its actual paths.
@@ -18,7 +11,6 @@ input and the actual contours of the first service as reference.
 Source: `04-calculus.tex:46–77,95–109,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -83,8 +75,5 @@ theorem WindowFrameServing.trials_on_actual_input (S : WindowFrameServing C mark
     (late : ∀ i, X.start i ≤ time i) (before : ∀ i, time i < (X.point i).re) (i : ι) :
     (S.trials_on_actual time start late before).input i = X.input i := by
   simp only [WindowFrameTrials.input, WindowFrameServing.trials_on_actual, S.free_log]
-
-#print axioms WindowFrameServing.trials_on_actual
-#print axioms WindowFrameServing.trials_on_actual_input
 
 end Hilbert16.CleanRoom

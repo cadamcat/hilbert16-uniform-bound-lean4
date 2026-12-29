@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CutoffLog
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 Uniform scalar absorption and double-exponential lower bounds for actual
 supported cutoff costs, as used in §3, lines 379–411 and 765–794.
@@ -189,8 +179,3 @@ theorem exists_cutoffSource_double_exponential_threshold (G : CoupledFamily A E 
     ((mul_le_mul_of_nonneg_right (G.source_cost i sign q) hbasenonneg).trans hcost))
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_positive_coefficient_lower
-#print axioms Hilbert16.Separation.exists_exp_div_pow_ge_affine
-#print axioms Hilbert16.Separation.exists_cutoff_loss_absorption
-#print axioms Hilbert16.Separation.exists_cutoffSource_double_exponential_threshold

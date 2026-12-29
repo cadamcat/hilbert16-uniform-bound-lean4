@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Restriction of the literal analytic reference
 
@@ -15,7 +6,6 @@ The two working cuts are restrictions of one reference path. Their
 composition keeps the original reading test.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:34–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -36,7 +26,5 @@ def AnalyticLiteralReference.smallerReserve (P : AnalyticLiteralReference A larg
     R.refines_familyAdmission small0, P.literal, ?_⟩
   intro i
   exact (P.rules i).mono (sub_le_sub_left (add_le_add_right le _) _)
-
-#print axioms AnalyticLiteralReference.smallerReserve
 
 end Hilbert16.CleanRoom.PositiveAnalytic

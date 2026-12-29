@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayEndpoint
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInvert
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayEndpoint
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Transport of lower conditioning from the center calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -86,7 +69,5 @@ theorem transfer (rows : C.lower = B.rows)
   exact ⟨ha.2.1, ha.2.2.trans (scale_bound ha.1 hw pos ((div_le_iff₀ ha.1).mp le) N), by positivity⟩
 
 end Lower
-
-#print axioms Lower.transfer
 
 end Hilbert16.CleanRoom.Route.ScheduledComparedLift

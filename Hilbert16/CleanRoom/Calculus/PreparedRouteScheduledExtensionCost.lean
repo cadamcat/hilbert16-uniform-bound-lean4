@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainSteps
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Earlier equations and division bounds through an extension -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -61,9 +50,5 @@ theorem trans (first : ScheduledExtension D E f β) (next : ScheduledExtension E
   exact ⟨_, hz, s ∘ t, hs.comp ht, rfl⟩
 
 end ScheduledExtension
-
-#print axioms ScheduledExtension.plain
-#print axioms ScheduledExtension.append
-#print axioms ScheduledExtension.trans
 
 end Hilbert16.CleanRoom.Route

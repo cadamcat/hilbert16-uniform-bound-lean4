@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BarrierBounds
 import Hilbert16.Separation.CollarPhases
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SourceEscape
+import Hilbert16.Separation.BarrierBounds
 /-!
 Selected-join sources against the proxy barrier. On a join collar the
 barrier is at most `e^{f_p}(ε + J')/Λ_t` up to fixed factors and absolute
@@ -177,6 +166,3 @@ theorem join_source_ratio_core (B : CoupledProxyFamily G) {i : ι} {sign : Bool}
   linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_barrier_le_on_collar
-#print axioms Hilbert16.Separation.join_source_ratio_core

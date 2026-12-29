@@ -1,10 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 /-! # The cap test on a continued free path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -54,7 +51,5 @@ theorem followsFreeRules_of_retained_free_formulas {m k : ℕ} {F : FlagSignatur
   · apply Or.inr
     apply Or.inr
     simpa only [freeLog, anchor, uncapped] using tower
-
-#print axioms followsFreeRules_of_retained_free_formulas
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

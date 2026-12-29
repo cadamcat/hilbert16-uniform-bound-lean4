@@ -1,12 +1,4 @@
-import Hilbert16.AdditiveB.PassageDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The retained transformation at the inner endpoint at dummy charge zero -/
 
 noncomputable section

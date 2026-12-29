@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedLeadingPrefactor
 import Hilbert16.ScalarSubdivision.PreparedNumerators
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.PreparedLeadingPrefactor
 /-! # Exact zero scalar fields on whole prepared numerator strata -/
 
 noncomputable section
@@ -62,8 +46,5 @@ theorem PreparedPoleBand.scalar_zero_of_numerator_zero (E : PreparedPoleBand f F
   dsimp only
   rw [preparedClockPiece_scalar_multiplier, hscalar x hx.1, hzero,
     Polynomial.eval_zero, zero_div, mul_zero]
-
-#print axioms polynomial_zero_of_bounded_coefficients
-#print axioms PreparedPoleBand.scalar_zero_of_numerator_zero
 
 end Hilbert16.ScalarSubdivision

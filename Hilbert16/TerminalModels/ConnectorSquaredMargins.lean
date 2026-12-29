@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalModels.ConnectorCoordinateExpressions
 import Hilbert16.TerminalModels.ConnectorHomogeneityStatement
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
-import Hilbert16.TerminalModels.ConnectorPresentations
-import Hilbert16.TerminalModels.FieldCoordinates
-import Hilbert16.TerminalModels.LiteralArithmetic
 /-! # Complete rational strict margins for connector argument domains -/
 
 noncomputable section
@@ -142,36 +133,5 @@ theorem connectorBaseMarginExpression_regular {D : ℕ} (d : ℕ) (K : Polynomia
       exact ⟨Literal.regular_pow _ 2 z
         (connectorCoefficientExpression_regular d horizontal sign slot (.constant 1) k z trivial hv),
         Literal.regular_pow _ _ z ⟨trivial, trivial, trivial, trivial⟩⟩
-
-theorem connectorBaseMargin_analytic (d : ℕ) (K : PolynomialConnectorKernel d)
-    (horizontal : Bool) (sign : ℝ) (j : Fin (2 + (connectorDimension d + 1)))
-    (x : Space (connectorDimension d + 4)) (hv : connectorVelocity d horizontal x ≠ 0) :
-    AnalyticAt ℝ (connectorBaseMargin d K horizontal sign j) x := by
-  have h := Hilbert16.MatchingSystems.TerminalExpression.analyticAt_eval
-    (connectorBaseMarginExpression d K horizontal sign id j)
-    (connectorBaseMarginExpression_regular d K horizontal sign id j x hv)
-  simpa only [show (connectorBaseMarginExpression d K horizontal sign id j).eval =
-    connectorBaseMargin d K horizontal sign j by funext z; exact connectorBaseMarginExpression_eval d K horizontal sign id j z] using h
-
-theorem connectorBase_positive_margin_complete (hhom : connectorSquaredHomogeneityClaim)
-    (d : ℕ) (K : PolynomialConnectorKernel d) (horizontal : Bool) (sign : ℝ)
-    (x : ℕ → Space (connectorDimension d + 4)) (b : Space (connectorDimension d + 4))
-    (_ : ∀ k, x k ∈ connectorBase d K horizontal sign) (hlim : Tendsto x atTop (𝓝 b))
-    (hm : ∀ j, ∃ c : ℝ, 0 < c ∧ ∀ k, c ≤ connectorBaseMargin d K horizontal sign j (x k)) :
-    b ∈ connectorBase d K horizontal sign := by
-  have hv : connectorVelocity d horizontal b ≠ 0 := by
-    obtain ⟨c, hc, hb⟩ := hm (Fin.castAdd (connectorDimension d + 1) (1 : Fin 2))
-    have ht := ((connectorVelocity_analytic d horizontal b).pow 2).continuousAt.tendsto.comp hlim
-    have hle : c ≤ (connectorVelocity d horizontal b) ^ 2 := ge_of_tendsto ht (Eventually.of_forall hb)
-    exact sq_pos_iff.mp (hc.trans_le hle)
-  apply (connectorBase_iff_positive_margins hhom d K horizontal sign b).mpr
-  intro j
-  obtain ⟨c, hc, hb⟩ := hm j
-  exact hc.trans_le (ge_of_tendsto
-    ((connectorBaseMargin_analytic d K horizontal sign j b hv).continuousAt.tendsto.comp hlim)
-    (Eventually.of_forall hb))
-
-#print axioms connectorBase_iff_positive_margins
-#print axioms connectorBase_positive_margin_complete
 
 end Hilbert16.TerminalModels

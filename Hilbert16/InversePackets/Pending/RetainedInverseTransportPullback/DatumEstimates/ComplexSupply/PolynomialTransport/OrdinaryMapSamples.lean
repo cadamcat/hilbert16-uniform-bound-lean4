@@ -1,29 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.TransferAlgebra
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.BoundsTransport
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Map
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Overlay
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
 /-! # Local samples of the ordinary function map -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial
@@ -96,7 +78,5 @@ def ordinaryMapSamples (I : Input n b) (P : RealPacketField Tag F n b) :
       obtain ⟨inside,germ⟩ := known (.logarithm side j l) List.mem_cons_self
       exact ⟨u.mem_weaken_domain_of_backstep h rfl inside,germ⟩
     | cutoff c => exact known _ List.mem_cons_self
-
-#print axioms ordinaryMapSamples
 
 end Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial

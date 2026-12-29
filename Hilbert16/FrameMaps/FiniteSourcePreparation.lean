@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FrameMaps.FiniteMapDomainPreparation
-import Hilbert16.FrameMaps.LiteralLibraryPreparation
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 /-! # Literal preparations of a finite family of source requests
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–127,245–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FrameMaps
 open Hilbert16.Blueprint

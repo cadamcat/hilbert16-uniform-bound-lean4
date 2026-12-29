@@ -1,10 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 /-! # Real analytic realization of triangular logarithmic relations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

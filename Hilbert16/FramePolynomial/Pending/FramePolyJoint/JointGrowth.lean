@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FrameCoverage
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawGrowth
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyAssembly
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.PacketCalculus.Pending.PolyRawAffineLoss
+import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
 /-!
 # Growth and common safe columns of a frame polynomial
 
@@ -253,19 +228,6 @@ theorem frameJointPacketGrowth_with_tail :
         (hRX.2.2.1 hw) z (by rw [roomsIn]; exact hzc) (by rw [roomsIn]; exact hzd) ⟨time.1,r_ctx i z.re time.2⟩ (bg i use) hwin).trans
           (mul_le_mul_of_nonneg_right hKctx ((T.test i).geometry.scale_re_positive le_rfl hzd).le)
 
-/-- The selected frame bounds control the output growth and its safe columns.
-Source: 03-separation.tex:149–172; 04-calculus.tex:46–77,245–313. -/
-theorem frameJointPacketGrowth :
-    ∃ (H : RateThreshold m) (K : ℝ), 0 < K ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1) ∧
-      (∀ i v, H.Ready (T.test i).path v → B.commonThreshold.Ready (T.test i).path v) ∧
-      PacketLabelGrowthAt Tout Output (R.frameOverlay O) H K ∧
-      ∀ i v, (∀ e, SafeColumn (B.evaluation e i) (B.bounds e).threshold (B.bounds e).constant v) →
-        SafeColumn (Output i) H K v := by
-  obtain ⟨H, K, positive, names, ready, _, growth, columns⟩ :=
-    frameJointPacketGrowth_with_tail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-  exact ⟨H, K, positive, names, ready, growth, columns⟩
-
 /-- Every ready interval contains a column simultaneously safe for all original members
 and their polynomial, with the polynomial's complete raw growth bounds. -/
 theorem frameJointCommonSafeColumns_with_tail :
@@ -289,24 +251,5 @@ theorem frameJointCommonSafeColumns_with_tail :
     exact hstart)
     (fun v hv => hready i v (hr v hv))
   exact ⟨v, hv, hsafe, hcolumn i v hsafe⟩
-
-/-- Read the polynomial growth and simultaneous columns on the selected frame.
-Source: 03-separation.tex:149–172; 04-calculus.tex:46–77,245–313. -/
-theorem frameJointCommonSafeColumns :
-    ∃ (H : RateThreshold m) (K : ℝ), 0 < K ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1) ∧
-      (∀ i v, H.Ready (T.test i).path v → B.commonThreshold.Ready (T.test i).path v) ∧
-      PacketLabelGrowthAt Tout Output (R.frameOverlay O) H K ∧
-      ∀ i a, (T.test i).geometry.commonStart < a →
-        (∀ v ∈ Icc a (a + (R.frameOverlay O).safeIntervalLength), H.Ready (T.test i).path v) →
-        ∃ v ∈ Icc a (a + (R.frameOverlay O).safeIntervalLength),
-          (∀ e, SafeColumn (B.evaluation e i) (B.bounds e).threshold (B.bounds e).constant v) ∧
-            SafeColumn (Output i) H K v := by
-  obtain ⟨H, K, positive, names, ready, _, growth, columns⟩ :=
-    frameJointCommonSafeColumns_with_tail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-  exact ⟨H, K, positive, names, ready, growth, columns⟩
-
-#print axioms frameJointPacketGrowth_with_tail
-#print axioms frameJointCommonSafeColumns_with_tail
 
 end Hilbert16.FramePolynomial

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Systems
 /-! # Retaining passive coordinates in the affine steps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -39,9 +37,6 @@ theorem fixed (x : Space l) (j : Fin l) (added : j ∉ range σ) :
     affineOrdinaryMap b' c' L' x j = x j := by
   obtain ⟨eq,linear⟩ := h.2.2 _ added
   simp only [affineOrdinaryMap, Pi.add_apply, Pi.sub_apply, eq, linear, sub_self, zero_add]
-
-#print axioms project
-#print axioms fixed
 
 end RetainedAffine
 end Hilbert16.CleanRoom

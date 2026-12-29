@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RateFamily
 import Hilbert16.CleanRoom.Calculus.ScalarRateReply
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
 /-! # Exact tracking of bounded ordinary strips
 
@@ -28,7 +8,6 @@ box is valid on every selected tail.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:46–77,223–241`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -65,8 +44,5 @@ theorem WindowTrackedFamily.exists_evaluation_on_rates (P : ScalarAnswers V.carr
   exact ⟨E', B, ⟨⟨O, box, whole, refs, compact, fits, range, ordinary, started, slow⟩,
     held.explicit, held.angular, held.taylor, fun i => (same i).trans (held.lifts i),
     ⟨p, low, high, powers⟩, labels⟩, same, rates⟩
-
-#print axioms WindowTrackedFamily.mono
-#print axioms WindowTrackedFamily.exists_evaluation_on_rates
 
 end Hilbert16.CleanRoom.JointGrowth

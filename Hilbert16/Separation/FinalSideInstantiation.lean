@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.AngularControls
-import Hilbert16.Separation.BiasCorrections
+import Hilbert16.Separation.TailNarrowing
 import Hilbert16.Separation.FinalGraphs
 import Hilbert16.Separation.FinalNarrowing
-import Hilbert16.Separation.FinalRoomWidths
-import Hilbert16.Separation.FinalTerminal
-import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InwardBandPositivity
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.InwardRooms
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TailNarrowing
-import Hilbert16.Separation.TerminalBarrier
+import Hilbert16.Separation.FinalRoomWidths
 /-!
 The actual final corrected zero sides instantiate complete angular
 narrowings. Their common error modulus and quantitative margins prepare
@@ -175,5 +158,3 @@ theorem exists_final_side_narrowing (Q : CoupledQuantitativeControl G)
     simp only [ite_true]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_final_side_narrowing

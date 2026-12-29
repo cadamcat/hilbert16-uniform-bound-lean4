@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.EnteringWindowStarts
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
 import Hilbert16.CleanRoom.Calculus.WindowServingReference
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 /-! # The angular trial on a first serving
 
 The same ordinary tests are served at the separately chosen angular
@@ -23,7 +9,6 @@ request. The earlier reference supplies both starts for that service.
 Source: `04-calculus.tex:42–77,494–537,839–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,7 +73,5 @@ theorem WindowFrameServing.exists_second_trials (S : WindowFrameServing C mark f
     exact S.trials_on_actual_input time atStart _ _ (pick a)
   · intro i ready
     exact cover i (earlier i) ready
-
-#print axioms WindowFrameServing.exists_second_trials
 
 end Hilbert16.CleanRoom

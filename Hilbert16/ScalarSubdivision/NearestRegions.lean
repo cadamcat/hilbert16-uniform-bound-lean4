@@ -1,9 +1,7 @@
 import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.FiniteInteriorCover
 import Hilbert16.ScalarSubdivision.RegularStateCuts
+import Hilbert16.ScalarSubdivision.FiniteInteriorCover
 /-! # Finite signed nearest-center regions and their interiors -/
 
 noncomputable section
@@ -87,8 +85,5 @@ theorem rawNearestRegion_definable {n q : ℕ} {U : Set (Space n)}
     ext v
     simp
   exact globallySubanalytic_definable_preimage hU g hg (hsq.inter hsign)
-
-#print axioms rawNearestRegion_frontier_cover
-#print axioms rawNearestRegion_definable
 
 end Hilbert16.ScalarSubdivision

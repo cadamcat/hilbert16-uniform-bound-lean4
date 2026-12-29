@@ -1,19 +1,10 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.TerminalModels.AnnulusBandCells
-import Hilbert16.TerminalModels.AnnulusBandWindows
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusGrid
 import Hilbert16.TerminalModels.AnnulusRootZone
-import Hilbert16.TerminalModels.AnnulusSmallPart
+import Hilbert16.TerminalModels.AnnulusBandCells
 import Hilbert16.TerminalModels.AnnulusWeightBin
 /-! # Bounded cells of the resonance zone
 

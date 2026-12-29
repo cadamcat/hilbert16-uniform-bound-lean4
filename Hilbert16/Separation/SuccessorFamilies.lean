@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 import Hilbert16.Blueprint.FlagCalculus.ReindexedTests
 import Hilbert16.Blueprint.FlagCalculus.TargetFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketDesign.Bridge
+import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 /-!
 # Controlled successor families (consumer side, region-local names)
 

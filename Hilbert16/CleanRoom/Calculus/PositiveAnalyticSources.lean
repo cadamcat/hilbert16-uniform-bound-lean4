@@ -1,25 +1,7 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticDefects
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
 /-! # The supported sources of the defects of the analytic output
 
 A member's cutoff rule is a cutoff rule of the output, with the same region and cost baseline,
@@ -32,7 +14,6 @@ the output of the same mechanism and cost, with a fixed fraction of the precisio
 coefficient's logarithmic size is at most the remaining fraction of the precision times the cost.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:101–127,407–452,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -381,114 +362,6 @@ variable (H : RegularOperation A B) (rm : Room A H.domain) {Rq : PacketRequest m
   (covers : ∀ sign α z, T.InWindow window z.re → T.MainDemandAt Rq sign α z →
     z ∈ outputDomain H T E members sign α)
 
-/-- **The sources of the defect of an output raw.** Suppose that at every paid point of the raw
-`⟨j, α⟩` the defect identity holds, that the members' zero prefixes and letters are paid there,
-and that the members' defects at the sub-words of the word have source decompositions. If each
-coefficient is small against the cost of each member source it multiplies, the products of the
-coefficients and the members' sources form a source decomposition of the output raw; each of
-its sources is a coefficient times a member source of the same mechanism and cost, precision
-`lam` times the member's and prefactor `e^c` times the member's. -/
-theorem raw_sourceDecomposition (sign : Bool) (j : Fin m) (α : Space j.val)
-    (w : List (ComplexDerivativeSlot (n + k))) (dir : DefectDirection (n + k))
-    (Hth : RateThreshold m)
-    (hL : ∀ i (ν : Space j.castSucc.val), ((members i).raw sign ⟨j.castSucc, ν⟩).lift =
-      ((evaluation H rm T E members window ready covers).raw sign ⟨j.castSucc, α⟩).lift)
-    (hpt : ∀ z ∈ T.sourceRegion Hth sign j
-        (PacketAtom.raw sign ⟨j.castSucc, α⟩ : PacketAtom (core H rm)),
-      DefectPoint H rm (evaluation H rm T E members window ready covers) members sign
-        j.castSucc α z)
-    (D₀ : ∀ (i : Fin s) (t : Fin (wordSplits w).length),
-      SourceDecomposition (members i) sign j (.raw sign ⟨j.castSucc, 0⟩)
-        ((wordSplits w)[t.1]'t.2).2 dir Hth)
-    (D₁ : ∀ (p : CompletedPrefixTaylorIndex A sign j.castSucc α) (q : Fin p.1.val.length)
-      (t : Fin (wordSplits w).length),
-      SourceDecomposition (members (p.2.val q)) sign j
-        (.raw sign ⟨j.castSucc, exponentCoordinates j.castSucc.val (p.1.val.get q)⟩)
-        ((wordSplits w)[t.1]'t.2).2 dir Hth)
-    (hsub₀ : ∀ z ∈ T.sourceRegion Hth sign j
-        (PacketAtom.raw sign ⟨j.castSucc, α⟩ : PacketAtom (core H rm)), ∀ i,
-      z ∈ T.sourceRegion Hth sign j (PacketAtom.raw sign ⟨j.castSucc, 0⟩ : PacketAtom (A.core i)))
-    (hsub₁ : ∀ z ∈ T.sourceRegion Hth sign j
-        (PacketAtom.raw sign ⟨j.castSucc, α⟩ : PacketAtom (core H rm)),
-      ∀ (p : CompletedPrefixTaylorIndex A sign j.castSucc α) (q : Fin p.1.val.length),
-      z ∈ T.sourceRegion Hth sign j (PacketAtom.raw sign
-        ⟨j.castSucc, exponentCoordinates j.castSucc.val (p.1.val.get q)⟩ :
-          PacketAtom (A.core (p.2.val q))))
-    (lam c : ℝ) (hlam : 0 < lam)
-    (hcoef₀ : ∀ p i t (r : Fin (D₀ i t).count), ∀ z ∈ (T.geometry.room sign j).domain,
-      Hth.Ready T.path z.re → ((D₀ i t).source r).value z ≠ 0 →
-      logPlusNorm (outputCoefZero H rm (evaluation H rm T E members window ready covers) members
-          sign j.castSucc α hL w p i t z) ≤
-        (1 - lam) * ((D₀ i t).source r).precision * ((D₀ i t).source r).cost z + c)
-    (hcoef₁ : ∀ p q t (r : Fin (D₁ p q t).count), ∀ z ∈ (T.geometry.room sign j).domain,
-      Hth.Ready T.path z.re → ((D₁ p q t).source r).value z ≠ 0 →
-      logPlusNorm (outputCoefFactor H rm (evaluation H rm T E members window ready covers)
-          members sign j.castSucc α hL w p q t z) ≤
-        (1 - lam) * ((D₁ p q t).source r).precision * ((D₁ p q t).source r).cost z + c) :
-    ∃ D : SourceDecomposition (evaluation H rm T E members window ready covers) sign j
-        (.raw sign ⟨j.castSucc, α⟩) w dir Hth,
-      D.count = ∑ x : CompletedPrefixTaylorIndex A sign j.castSucc α × Fin s ×
-          Fin (wordSplits w).length, (D₀ x.2.1 x.2.2).count +
-        ∑ x : (Σ p : CompletedPrefixTaylorIndex A sign j.castSucc α,
-          Fin p.1.val.length × Fin (wordSplits w).length), (D₁ x.1 x.2.1 x.2.2).count ∧
-      ∀ q, ∃ (e : Fin s) (src : PacketSource (members e) sign j Hth) (f : ℂ → ℂ),
-        ((∃ t r, HEq src ((D₀ e t).source r)) ∨
-          ∃ p q' t r, p.2.val q' = e ∧ HEq src ((D₁ p q' t).source r)) ∧
-        ∃ hf, D.source q = factorSource
-          (memberSource H rm T E members window ready covers e src) f lam hlam c hf := by
-  refine exists_sourceDecomposition_two
-    (fun x : CompletedPrefixTaylorIndex A sign j.castSucc α × Fin s × Fin (wordSplits w).length =>
-      (D₀ x.2.1 x.2.2).count)
-    (fun x : (Σ p : CompletedPrefixTaylorIndex A sign j.castSucc α,
-        Fin p.1.val.length × Fin (wordSplits w).length) => (D₁ x.1 x.2.1 x.2.2).count)
-    (fun x r => factorSource (memberSource H rm T E members window ready covers x.2.1
-        ((D₀ x.2.1 x.2.2).source r))
-      (outputCoefZero H rm (evaluation H rm T E members window ready covers) members sign
-        j.castSucc α hL w x.1 x.2.1 x.2.2) lam hlam c (hcoef₀ x.1 x.2.1 x.2.2 r))
-    (fun x r => factorSource (memberSource H rm T E members window ready covers (x.1.2.val x.2.1)
-        ((D₁ x.1 x.2.1 x.2.2).source r))
-      (outputCoefFactor H rm (evaluation H rm T E members window ready covers) members sign
-        j.castSucc α hL w x.1 x.2.1 x.2.2) lam hlam c (hcoef₁ x.1 x.2.1 x.2.2 r))
-    (fun z hz => (hpt z hz).1) ?_ ?_
-    (fun S => ∃ (e : Fin s) (src : PacketSource (members e) sign j Hth) (f : ℂ → ℂ),
-        ((∃ t r, HEq src ((D₀ e t).source r)) ∨
-          ∃ p q' t r, p.2.val q' = e ∧ HEq src ((D₁ p q' t).source r)) ∧
-        ∃ hf, S = factorSource
-          (memberSource H rm T E members window ready covers e src) f lam hlam c hf) ?_ ?_
-  · intro z hz
-    have h := hpt z hz
-    have hinput : dir = .path → DifferentiableAt ℂ T.input z := fun _ =>
-      (input_analyticAt_of_mem T h.1.1.1.1 h.1.1.1.2).differentiableAt
-    refine (raw_defect_fin H rm (evaluation H rm T E members window ready covers) members sign
-      j.castSucc α hL w dir h hinput).trans ?_
-    have h₀ : ∀ i (t : Fin (wordSplits w).length),
-        liftedDefect ((members i).raw sign ⟨j.castSucc, 0⟩) ((wordSplits w)[t.1]'t.2).2 dir z =
-          ∑ r, ((D₀ i t).source r).value z := fun i t =>
-      (D₀ i t).exact_sum z (hsub₀ z hz i)
-    have h₁ : ∀ (p : CompletedPrefixTaylorIndex A sign j.castSucc α) (q : Fin p.1.val.length)
-        (t : Fin (wordSplits w).length),
-        liftedDefect ((members (p.2.val q)).raw sign
-          ⟨j.castSucc, exponentCoordinates j.castSucc.val (p.1.val.get q)⟩)
-            ((wordSplits w)[t.1]'t.2).2 dir z = ∑ r, ((D₁ p q t).source r).value z :=
-      fun p q t => (D₁ p q t).exact_sum z (hsub₁ z hz p q)
-    rw [Fintype.sum_sigma (α := fun p : CompletedPrefixTaylorIndex A sign j.castSucc α =>
-      Fin p.1.val.length × Fin (wordSplits w).length)]
-    simp only [h₀, h₁, Finset.mul_sum, Finset.sum_add_distrib, Fintype.sum_prod_type]
-    rfl
-  · intro hj
-    exact ⟨fun x => (D₀ x.2.1 x.2.2).root_count hj, fun x => (D₁ x.1 x.2.1 x.2.2).root_count hj⟩
-  · intro x r
-    exact ⟨x.2.1, (D₀ x.2.1 x.2.2).source r, _, Or.inl ⟨x.2.2, r, HEq.rfl⟩, _, rfl⟩
-  · intro x r
-    exact ⟨x.1.2.val x.2.1, (D₁ x.1 x.2.1 x.2.2).source r, _,
-      Or.inr ⟨x.1, x.2.1, x.2.2, r, rfl, HEq.rfl⟩, _, rfl⟩
-
 end Decomposition
-
-#print axioms factorSource
-#print axioms memberSource
-#print axioms exists_sourceDecomposition_two
-#print axioms raw_defect_fin
-#print axioms raw_sourceDecomposition
 
 end Hilbert16.CleanRoom.PositiveAnalytic

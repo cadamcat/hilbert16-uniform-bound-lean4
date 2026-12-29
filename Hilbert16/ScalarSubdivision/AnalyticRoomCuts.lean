@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.ScalarSubdivision.StateIndependentFactor
+import Hilbert16.ScalarSubdivision.CoverAssembly
+import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Open definable physical cuts for fixed complex argument rooms -/
 
 noncomputable section
@@ -115,11 +106,5 @@ theorem stateIndependentFactor_room_iff {a n r : ℕ} (E : BoundedAnalyticField 
     · simpa only [Pi.sub_apply, complexify, Fin.append_left] using h k
     · simpa only [Pi.sub_apply, complexify, Fin.append_right, Pi.zero_apply,
         Complex.ofReal_zero, sub_self, norm_zero] using hradius
-
-#print axioms globallySubanalytic_complexBall
-#print axioms argumentRoomRegion_definable
-#print axioms argumentRoomRegion_fiber_open
-#print axioms argumentRoomSubdivision
-#print axioms stateIndependentFactor_room_iff
 
 end Hilbert16.ScalarSubdivision

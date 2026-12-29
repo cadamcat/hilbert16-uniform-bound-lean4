@@ -1,26 +1,7 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawOwningWords
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCleanedRemainder
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningAt
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # The fibers of the next letters at the raised budget
 
 Take a transition of the output at a prefix `μ` with budget `M`, and its retained children `S` below `max 0 M + 1`. The
@@ -35,7 +16,6 @@ fiber at a parent letter is the remainder of the member's transition at its cano
 (`PositiveAnalytic.fiber_remainder_eq`, `PositiveAnalytic.fiber_remainder_bound`).
 Source: `04-calculus.tex:243–306,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -47,26 +27,6 @@ open scoped BigOperators
 variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {A : PacketTuple C s}
 
-/-- The members' canonical terms at a member prefix of a transition of the output, at the raised budget. -/
-def memberTermsAt (A : PacketTuple C s) (sign : Bool) (j : Fin m) (μ : Space j.val) (M : ℝ) (i : Fin s)
-    (ν : Retest.FlagExponent j.val) : Finset ℝ :=
-  (sourcePrefixTruncation (A.core i).tree sign j (exponentCoordinates j.val ν)
-    (memberBudget A ⟨sign, j, μ, M⟩)).terms
-
-/-- The members' canonical terms at the zero prefix of the band of a transition of the output, at the raised budget. -/
-def memberZeroTerms (A : PacketTuple C s) (sign : Bool) (j : Fin m) (μ : Space j.val) (M : ℝ) (i : Fin s) :
-    Finset ℝ :=
-  (sourcePrefixTruncation (A.core i).tree sign j 0 (memberBudget A ⟨sign, j, μ, M⟩)).terms
-
-theorem memberTermsAt_children {sign : Bool} {j : Fin m} {μ : Space j.val} {M : ℝ} (i : Fin s)
-    (ν : Retest.FlagExponent j.val) {c : ℝ} (hc : c ∈ memberTermsAt A sign j μ M i ν) :
-    c ∈ (A.core i).tree.children sign j (exponentCoordinates j.val ν) :=
-  (((sourcePrefixTruncation (A.core i).tree sign j _ _).exact_terms c).mp hc).1
-
-theorem memberZeroTerms_children {sign : Bool} {j : Fin m} {μ : Space j.val} {M : ℝ} (i : Fin s) {c : ℝ}
-    (hc : c ∈ memberZeroTerms A sign j μ M i) : c ∈ (A.core i).tree.children sign j 0 :=
-  (((sourcePrefixTruncation (A.core i).tree sign j _ _).exact_terms c).mp hc).1
-
 /-- The raised budget is at least one. -/
 theorem one_le_memberBudget (t : TransitionRequest m) : 1 ≤ memberBudget A t := by
   have h1 := one_le_parentGrowthMargin (A := A) t
@@ -75,15 +35,6 @@ theorem one_le_memberBudget (t : TransitionRequest m) : 1 ≤ memberBudget A t :
   have h4 := mul_nonneg h2 (zero_le_one.trans h1)
   unfold memberBudget
   linarith
-
-/-- A child of the tree below the raised budget is a canonical term there. -/
-theorem mem_memberTermsAt {sign : Bool} {j : Fin m} {μ : Space j.val} {M : ℝ} {i : Fin s}
-    {ν : Retest.FlagExponent j.val} {c : ℝ}
-    (hc : c ∈ (A.core i).tree.children sign j (exponentCoordinates j.val ν))
-    (hlt : c < memberBudget A ⟨sign, j, μ, M⟩) : c ∈ memberTermsAt A sign j μ M i ν := by
-  refine ((sourcePrefixTruncation (A.core i).tree sign j _ _).exact_terms c).mpr ⟨hc, ?_⟩
-  show c < max 0 (memberBudget A ⟨sign, j, μ, M⟩) + 1
-  exact hlt.trans_le ((le_max_right 0 _).trans (le_add_of_nonneg_right zero_le_one))
 
 private theorem sum_filter_of_zero' {α : Type} [AddMonoid α] (L : List α) (p : α → Bool)
     (hp : ∀ a, p a = false → a = 0) : (L.filter p).sum = L.sum := by
@@ -233,89 +184,6 @@ section Fibers
 
 variable {sign : Bool} {j : Fin m} {μ : Space j.val} {M : ℝ} {S : Finset ℝ}
 
-/-- **The fiber over a parent letter.** With the retained children of the output below `max 0 M + 1` and the members
-read at their canonical terms at the raised budget, the fiber of the next letters over a parent letter lies in the
-canonical terms there and the zero child. -/
-theorem fiberTerms_subset_insert_zero (hS : ∀ c ∈ S, c < max 0 M + 1) {i : Fin s} {ν : Retest.FlagExponent j.val}
-    (hν : ν ∈ parentLetters A sign j μ S i) :
-    fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) ν ⊆
-      insert 0 (memberTermsAt A sign j μ M i ν) := by
-  classical
-  intro c hc
-  have hchild := fiberTerms_child (fun i ν c hc => memberTermsAt_children i ν hc)
-    (fun i c hc => memberZeroTerms_children i hc) hc
-  have hνpos := (parentLetters_spec hν).1.1
-  unfold fiberTerms at hc
-  obtain ⟨l, hl, rfl⟩ := Finset.mem_image.mp hc
-  obtain ⟨hlL, hlν⟩ := Finset.mem_filter.mp hl
-  unfold nextLetters at hlL
-  rcases Finset.mem_union.mp hlL with h | h
-  · rcases Finset.mem_union.mp h with h | h
-    · unfold childLetters at h
-      obtain ⟨c', hc'S, hword⟩ := Finset.mem_biUnion.mp h
-      unfold wordLetters at hword
-      obtain ⟨p, -, hp⟩ := Finset.mem_biUnion.mp hword
-      obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hp
-      have hlt := childWordLetter_last_lt (A := A) (hS c' hc'S) p q
-      rcases hchild with h' | h'
-      · exact Finset.mem_insert_of_mem (mem_memberTermsAt h' hlt)
-      · rw [h']
-        exact Finset.mem_insert_self _ _
-    · obtain ⟨ν', hν', hl'⟩ := Finset.mem_biUnion.mp h
-      obtain ⟨c₀, hc₀, rfl⟩ := Finset.mem_image.mp hl'
-      rw [prefixProjection_childExponent, exponentOfCoordinates_coordinates] at hlν
-      subst hlν
-      rw [lastExponent_childExponent]
-      exact Finset.mem_insert_of_mem hc₀
-  · obtain ⟨c₀, -, rfl⟩ := Finset.mem_image.mp h
-    rw [prefixProjection_childExponent, exponentOfCoordinates_zero] at hlν
-    rw [← hlν] at hνpos
-    exact absurd hνpos (lt_irrefl _)
-
-/-- **The fiber over the zero prefix.** With the retained children of the output below `max 0 M + 1` and the members
-read at their canonical terms at the raised budget, the fiber of the next letters over the zero prefix is the set of
-positive canonical terms there. -/
-theorem fiberTerms_zero (hS : ∀ c ∈ S, c < max 0 M + 1) (i : Fin s) :
-    fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) 0 =
-      (memberZeroTerms A sign j μ M i).filter (0 < ·) := by
-  classical
-  refine Finset.Subset.antisymm ?_ (terms0_subset_fiberTerms i)
-  intro c hc
-  have hchild := fiberTerms_child (fun i ν c hc => memberTermsAt_children i ν hc)
-    (fun i c hc => memberZeroTerms_children i hc) hc
-  unfold fiberTerms at hc
-  obtain ⟨l, hl, rfl⟩ := Finset.mem_image.mp hc
-  obtain ⟨hlL, hl0⟩ := Finset.mem_filter.mp hl
-  have hlpos := lastExponent_pos ((nextLetters_spec (fun i ν c hc => memberTermsAt_children i ν hc)
-    (fun i c hc => memberZeroTerms_children i hc) hlL).1.1) hl0
-  have hcoord : exponentCoordinates j.val (0 : Retest.FlagExponent j.val) = 0 := by
-    rw [exponentCoordinates_zero_eq]
-  rw [hcoord] at hchild
-  have hchild' : lastExponent j.val l ∈ (A.core i).tree.children sign j 0 :=
-    hchild.resolve_right (ne_of_gt hlpos)
-  refine Finset.mem_filter.mpr ⟨?_, hlpos⟩
-  unfold nextLetters at hlL
-  rcases Finset.mem_union.mp hlL with h | h
-  · rcases Finset.mem_union.mp h with h | h
-    · unfold childLetters at h
-      obtain ⟨c', hc'S, hword⟩ := Finset.mem_biUnion.mp h
-      unfold wordLetters at hword
-      obtain ⟨p, -, hp⟩ := Finset.mem_biUnion.mp hword
-      obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hp
-      have hlt := childWordLetter_last_lt (A := A) (hS c' hc'S) p q
-      refine ((sourcePrefixTruncation (A.core i).tree sign j 0 _).exact_terms _).mpr ⟨hchild', ?_⟩
-      show _ < max 0 (memberBudget A ⟨sign, j, μ, M⟩) + 1
-      exact hlt.trans_le ((le_max_right 0 _).trans (le_add_of_nonneg_right zero_le_one))
-    · obtain ⟨ν', hν', hl'⟩ := Finset.mem_biUnion.mp h
-      obtain ⟨c₀, -, rfl⟩ := Finset.mem_image.mp hl'
-      have hν'pos := (parentLetters_spec hν').1.1
-      rw [prefixProjection_childExponent, exponentOfCoordinates_coordinates] at hl0
-      rw [hl0] at hν'pos
-      exact absurd hν'pos (lt_irrefl _)
-  · obtain ⟨c₀, hc₀, rfl⟩ := Finset.mem_image.mp h
-    rw [lastExponent_childExponent]
-    exact (Finset.mem_filter.mp hc₀).1
-
 end Fibers
 
 section Remainders
@@ -323,69 +191,6 @@ section Remainders
 variable {R : PacketRequest m n k b} {T : PacketTest F n b R}
   {sign : Bool} {j : Fin m} {μ : Space j.val} {M : ℝ} {S : Finset ℝ}
 
-/-- **The remainder over the fiber at a parent letter** is the remainder over the member's canonical terms there, at a
-point where the zero child is evaluated if it is not a child. The budget of the transition does not enter. -/
-theorem fiber_remainder_eq (hS : ∀ c ∈ S, c < max 0 M + 1) {i : Fin s} {ν : Retest.FlagExponent j.val}
-    (hν : ν ∈ parentLetters A sign j μ S i) (E : PacketEvaluation (A.core i) T) (B : ℝ)
-    (w : List (ComplexDerivativeSlot (n + k))) {z : ℂ}
-    (hz : 0 ∉ (A.core i).tree.children sign j (exponentCoordinates j.val ν) →
-      z ∈ E.domain sign (PacketLabel.child j (exponentCoordinates j.val ν) 0)) :
-    transitionRemainderJet E ⟨sign, j, exponentCoordinates j.val ν, B⟩
-        (fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) ν)
-        w z =
-      transitionRemainderJet E ⟨sign, j, exponentCoordinates j.val ν, B⟩ (memberTermsAt A sign j μ M i ν) w z := by
-  classical
-  have sub := fiberTerms_subset_insert_zero (A := A) (M := M) hS hν
-  have sup : memberTermsAt A sign j μ M i ν ⊆
-      fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) ν :=
-    terms_subset_fiberTerms hν
-  by_cases h0 : (0 : ℝ) ∈ fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M)
-      (memberZeroTerms A sign j μ M) i) ν ∧ (0 : ℝ) ∉ memberTermsAt A sign j μ M i ν
-  · have habs : (0 : ℝ) ∉ (A.core i).tree.children sign j (exponentCoordinates j.val ν) := fun hc =>
-      h0.2 (mem_memberTermsAt hc (zero_lt_one.trans_le (one_le_memberBudget _)))
-    have heq : fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) ν =
-        insert 0 (memberTermsAt A sign j μ M i ν) :=
-      Finset.Subset.antisymm sub (Finset.insert_subset h0.1 sup)
-    rw [heq]
-    exact transitionRemainderJet_insert_absent E ⟨sign, j, exponentCoordinates j.val ν, B⟩ _ habs w (hz habs)
-  · have heq : fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) ν =
-        memberTermsAt A sign j μ M i ν := by
-      refine Finset.Subset.antisymm (fun c hc => ?_) sup
-      rcases Finset.mem_insert.mp (sub hc) with rfl | h
-      · by_contra hn
-        exact h0 ⟨hc, hn⟩
-      · exact h
-    rw [heq]
-
-/-- **The remainder over the fiber at a parent letter, bounded.** A uniform transition of a member at a parent letter
-whose cut is the canonical one at the raised budget bounds the remainder over the fiber of the next letters by its own
-bound, on the fringe in its window where the zero child is evaluated if it is not a child. -/
-theorem fiber_remainder_bound (hS : ∀ c ∈ S, c < max 0 M + 1) {i : Fin s} {ν : Retest.FlagExponent j.val}
-    (hν : ν ∈ parentLetters A sign j μ S i) {ι : Type} {famT : ControlledPacketTests F b R ι}
-    {E : ∀ q, PacketEvaluation (A.core i) (famT.test q)} {B : ℝ} {H : RateThreshold m} {K : ℝ}
-    (U : UniformTransition famT E ⟨sign, j, exponentCoordinates j.val ν, B⟩ H K)
-    (hU : U.truncation.terms = memberTermsAt A sign j μ M i ν) (q : ι)
-    (w : List (ComplexDerivativeSlot (n + k))) (hw : w ∈ R.derivatives) {z : ℂ}
-    (hzf : z ∈ ((famT.test q).geometry.room sign j).fringe) (hr : (famT.test q).InWindow H z.re)
-    (hz : 0 ∉ (A.core i).tree.children sign j (exponentCoordinates j.val ν) →
-      z ∈ (E q).domain sign (PacketLabel.child j (exponentCoordinates j.val ν) 0)) :
-    ‖transitionRemainderJet (E q) ⟨sign, j, exponentCoordinates j.val ν, B⟩
-        (fiberTerms (nextLetters A sign j μ S (memberTermsAt A sign j μ M) (memberZeroTerms A sign j μ M) i) ν)
-        w z‖ ≤
-      K * Real.exp (-B * (((famT.test q).geometry.determination sign j).scale j z).re) := by
-  rw [fiber_remainder_eq hS hν (E q) B w hz, ← hU]
-  exact uniformTransition_remainder_estimate U q w hw hzf hr
-
 end Remainders
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.one_le_memberBudget
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.childWordLetter_parent
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.childWord_projected_length_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.childWordLetter_negPart_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.childWordLetter_last_lt
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiberTerms_subset_insert_zero
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiberTerms_zero
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiber_remainder_eq
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fiber_remainder_bound

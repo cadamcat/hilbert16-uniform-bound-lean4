@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.FlagFreeLogExp
 /-!
 # The exponentials of the chart logarithms are the chart scales

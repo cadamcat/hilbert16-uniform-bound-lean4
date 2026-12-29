@@ -1,27 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CompactRealRationalCoefficients
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoxJets
-import Hilbert16.ScalarSubdivision.NormalizedScaledCoefficientData
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedFirstJetTerminalCut
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.NormalizedScaledCoefficientData
 /-! # Terminal cuts for actual rational scalar boxes of order at most one -/
 
 noncomputable section
@@ -69,7 +47,5 @@ theorem RationalDiskData.normalized_box_order_le_one_terminal_cut
     (D.normalizedData_definable hN hC hR) Q E hL
     (fun v hv => hcoef v (hCD hv)) (fun x hx => (D.state_small x hx.1).le)
     hK hreg hactual hc (fun x hx => hsum x hx.1) hε
-
-#print axioms RationalDiskData.normalized_box_order_le_one_terminal_cut
 
 end Hilbert16.ScalarSubdivision

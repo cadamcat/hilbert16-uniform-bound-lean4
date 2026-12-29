@@ -1,19 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialAuxiliaryHeight
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.Separation.GoodPhase
 /-! # The original ordinary targets at a sample and its good point -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -124,7 +116,5 @@ theorem initialBand_auxiliary_targets
     rcases position with rfl | rfl
     · exact ordinary_taylor_at_room_point A H i sign j zRoom l
     · simpa only [wRe] using ordinary_taylor_at_room_point A H i sign j wRoom l
-
-#print axioms initialBand_auxiliary_targets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

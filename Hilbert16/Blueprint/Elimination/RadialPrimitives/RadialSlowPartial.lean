@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialArguments
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
 
 /-!
 # `radialSlowPartial`

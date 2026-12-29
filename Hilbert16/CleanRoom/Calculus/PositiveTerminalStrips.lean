@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.PositiveBoundedWindow
-import Hilbert16.CleanRoom.Calculus.PositiveInsideWindow
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Ordinary strip control for the terminal placement arguments -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -51,13 +34,6 @@ def TerminalStripMode.familyWithin (mode : TerminalStripMode) {ι : Type} (A : C
   | .slow => ∃ K : FamilyControls m, A.WithinControls K
   | .bounded => ∃ K : FamilyControls m, A.WithinWindowControls K
 
-/-- The slow construction identifies the tuning and working anchors.
-A bounded strip is used at its working cut without a comparison to its tuning anchor. -/
-def TerminalStripMode.anchors (mode : TerminalStripMode) (A : ControlledPacketTests F b R ℕ) : Prop :=
-  match mode with
-  | .slow => ∀ q, (A.test q).path.anchor = (A.test q).workingAnchor
-  | .bounded => True
-
 /-- The left edge at which the selected ordinary strip is available. -/
 def TerminalStripMode.stripStart (mode : TerminalStripMode) (test : PacketTest F n b R) : ℝ :=
   match mode with
@@ -69,21 +45,10 @@ def TerminalStripMode.tests (mode : TerminalStripMode) (test : ℕ → PacketTes
   | .slow => SlowTests test
   | .bounded => BoundedTestStrips test
 
-def TerminalStripMode.certified (mode : TerminalStripMode) (S : ControlledHistoryFamily D R) : Prop :=
-  match mode with
-  | .slow => S.SlowStrips
-  | .bounded => BoundedTestStrips S.family.test
-
 def TerminalStripMode.carried (mode : TerminalStripMode) (T : ControlledTerminalFamily V p ell a last) : Prop :=
   match mode with
   | .slow => SlowCarried T
   | .bounded => BoundedWindowCarried T
-
-theorem TerminalStripMode.tests_of_certified {mode : TerminalStripMode} {S : ControlledHistoryFamily D R}
-    (h : mode.certified S) : mode.tests S.family.test := by
-  cases mode
-  · exact SlowTests.of_slowStrips h
-  · exact h
 
 theorem TerminalStripMode.carried_reindex {mode : TerminalStripMode} (h : mode.carried T)
     {σ : ℕ → ℕ} (hσ : Tendsto σ atTop atTop) : mode.carried (ControlledTerminalFamily.reindex T σ hσ) := by
@@ -116,8 +81,5 @@ theorem TerminalStripMode.exists_localWindow {mode : TerminalStripMode} (h : mod
     exact ⟨σ, hσ, t, ⟨window.target_room, fun ε ε_pos =>
       ⟨1, one_pos, le_rfl, window.slow_window 1 ε one_pos ε_pos⟩⟩, limits⟩
   · exact BoundedWindowCarried.exists_localWindow h
-
-#print axioms TerminalStripMode.carried_of_same
-#print axioms TerminalStripMode.exists_localWindow
 
 end Hilbert16.CleanRoom

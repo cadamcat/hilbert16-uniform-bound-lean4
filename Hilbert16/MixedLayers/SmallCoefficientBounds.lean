@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.FactorialProductCut
 import Hilbert16.MixedLayers.Pending.PairSublevelCount
 import Hilbert16.MixedLayers.Pending.PolynomialGeometricLoss
@@ -14,10 +11,6 @@ import Hilbert16.MixedLayers.Pending.SmallInnerJetBound
 import Hilbert16.MixedLayers.Pending.SmallOuterProductBound
 import Hilbert16.MixedLayers.Pending.SortedCostRank
 import Hilbert16.MixedLayers.Pending.SortedFactorEnvelope
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallResidueDefs
 /-! # Factorial bounds for retained scalar coefficients -/
 
 noncomputable section

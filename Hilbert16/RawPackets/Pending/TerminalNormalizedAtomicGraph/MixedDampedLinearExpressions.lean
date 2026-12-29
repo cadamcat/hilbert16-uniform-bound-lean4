@@ -1,14 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedFastSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
 /-! # Original independent linear coordinates for mixed finite expressions -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -38,12 +34,6 @@ def mixedDampedParameterLinear {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
         (fun i => (ContinuousLinearMap.proj i).comp ((ContinuousLinearMap.fst ℝ (Space S.left.count) _).comp rest))
         (fun i => (ContinuousLinearMap.proj i).comp ((ContinuousLinearMap.fst ℝ (Space S.right.count) _).comp tail)) k)
       (fun i => (ContinuousLinearMap.proj i).comp ((ContinuousLinearMap.snd ℝ ℝ _).comp last)) k) j
-
-theorem mixedDampedClockLinear_apply {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (x : Space a) : mixedDampedClockLinear C x = (C.layout x).2.1 := rfl
-
-theorem mixedDampedInputLinear_apply {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (x : Space a) : mixedDampedInputLinear C x = (C.layout x).2.2.2.2.1 := rfl
 
 theorem mixedDampedParameterLinear_apply {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
     (C : MixedCertificate K S) (x : Space a) : mixedDampedParameterLinear C x = mixedDampedSlowParameters C x := by

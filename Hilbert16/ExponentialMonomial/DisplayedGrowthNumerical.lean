@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.ScaleModulus
 /-! # Numerical comparisons for displayed label growth -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -33,7 +27,5 @@ theorem displayedGrowthThreshold_commonFar (A : ControlledPacketTests F b Q ι) 
       next => contradiction
   · obtain ⟨j, _, rfl⟩ := List.mem_map.mp h
     exact Or.inl ⟨j, rfl⟩
-
-#print axioms displayedGrowthThreshold_commonFar
 
 end Hilbert16.CleanRoom

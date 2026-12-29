@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockContinuity
 import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
+import Hilbert16.ScalarSubdivision.PreparedClockContinuity
 /-! # Actual coefficient and balance-radius regularity on prepared cells -/
 
 noncomputable section
@@ -81,10 +69,5 @@ theorem prepared_balanceRadius_continuous (C : RegularCriticalBranch P B n θ)
     Pi.div_apply] using h
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.balanceRadius_definable
-#print axioms RegularCriticalBranch.prepared_coefficient_continuous
-#print axioms RegularCriticalBranch.prepared_radius_continuous
-#print axioms RegularCriticalBranch.prepared_balanceRadius_continuous
 
 end Hilbert16.ScalarSubdivision

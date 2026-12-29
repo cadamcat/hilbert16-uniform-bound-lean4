@@ -1,7 +1,3 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Partitions
-import Hilbert16.SetCells.Reduced.Pullback
 import Hilbert16.SetCells.Reduced.ReducedOn
 /-!
 # Localization

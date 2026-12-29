@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.AngularOperandPrecisionTransport
-import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.ScheduledClassBase
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledListRuleControls
-import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledRuleSelection
 import Hilbert16.CleanRoom.Calculus.ScheduledUnreservedClasses
-import Hilbert16.CleanRoom.Calculus.SweptListRule
-import Hilbert16.CleanRoom.Calculus.SweptRecipeRules
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowBoundedOrders
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
+import Hilbert16.CleanRoom.Calculus.ScheduledClassBase
+import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
+import Hilbert16.CleanRoom.Calculus.ScheduledRuleSelection
 /-! # Finite calculations with a common source floor on a primitive chart -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -71,8 +44,6 @@ theorem MeasuredSweptList.commonFrame (law : MeasuredSweptList V near order Y) :
   intro p low high Q jet taylor _
   exact (service p low high Q).restrict_room_raise_jets subset_rfl (by omega)
 
-#print axioms MeasuredSweptList.commonFrame
-
 namespace MeasuredSweptList
 
 theorem swept (law : MeasuredSweptList V near order Y) : SweptListedLaw C Y := by
@@ -80,13 +51,6 @@ theorem swept (law : MeasuredSweptList V near order Y) : SweptListedLaw C Y := b
   exact ⟨V, near, order, law.finite, law.one, law.regime, law.frame, G, shape, answers, short⟩
 
 theorem listed (law : MeasuredSweptList V near order Y) : ListedLaw C Y := law.swept.listed
-
-theorem recorded (law : MeasuredSweptList V near order Y)
-    (covers : ∀ e, C.realDomain ⊆ (Y e).core.realDomain) :
-    ScheduledPreparedRecorded C (fun e => (Y e).core) := by
-  obtain ⟨G, shape, answers, short, initial, later⟩ := law.selected
-  exact answers.scheduledRecord_of_measuredClasses law.finite law.commonFrame law.one law.windows law.regime law.frame
-    covers shape short initial later
 
 /-- Extend on this chart with the actual inner answers and the new
 source floor computed from them. The real and complex rooms of the
@@ -142,10 +106,6 @@ theorem appendOperand (law : MeasuredSweptList V near order Y)
   intro answers a old
   exact map.shortSourceFloor_extend answers (shape x) factor positive.le (@estimates)
     finSuccEquivLast finSuccEquivLast.injective a old
-
-#print axioms recorded
-#print axioms appendRule
-#print axioms appendOperand
 
 end MeasuredSweptList
 

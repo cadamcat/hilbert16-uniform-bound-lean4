@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledReservationUnion
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolReserve
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedSymbolRadius
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
+import Hilbert16.CleanRoom.Calculus.ScheduledReservationUnion
 /-! # The common entry of the finite symbol family
 
 The one-slot payment passes to the finite union over bands, slots
@@ -27,7 +8,6 @@ radius has no effect on the labels, uses or transitions.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -96,8 +76,5 @@ theorem symbolParentSet_payment (keeps : SymbolKeepsEntry symbols)
     exact ⟨a, used⟩
   · intro t mem
     exact (List.not_mem_nil mem).elim
-
-#print axioms tailSymbolSet_payment
-#print axioms symbolParentSet_payment
 
 end Hilbert16.CleanRoom.Series

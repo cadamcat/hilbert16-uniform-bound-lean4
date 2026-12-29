@@ -1,70 +1,16 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraChart
-import Hilbert16.CleanRoom.Calculus.ScheduledAtomStore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedDerivative
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedStore
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.DisplayedMonomialCore
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.PolynomialCore
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.EliminationCharts.ImplicitGraphScales
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The real algebra of a sourced calculation
 
 The chart steps for all polynomial formulas use the actual retained
 input occurrences, including the frame when there are no inputs.
 Ordinary and free differentiation read the same retained member.
 Source: `04-calculus.tex:95–158,185–241,245–402,623–652`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -184,10 +130,5 @@ theorem SourcedFormulaSteps.of_algebra (common : ∃ U, CommonFrameRooms V U)
     SourcedFormulaSteps V B order :=
   ⟨fun S h => h.coordinate common (paid S h), fun S h => h.monomial common (paid S h),
     fun S h _ => h.polynomial common (paid S h), fun S h => h.derivative common (paid S h).close (paid S h).operands, analytic⟩
-
-#print axioms ScheduledPreparedState.Sourced.coordinate
-#print axioms ScheduledPreparedState.Sourced.monomial
-#print axioms ScheduledPreparedState.Sourced.polynomial
-#print axioms SourcedFormulaSteps.of_algebra
 
 end Hilbert16.CleanRoom.PacketFormula

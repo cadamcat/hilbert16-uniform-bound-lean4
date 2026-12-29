@@ -1,17 +1,9 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
 import Hilbert16.AdditiveA.FormalSlopeGevrey
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.DerivCauchy
-import Hilbert16.AdditiveA.Pending.EulerCauchy
 import Hilbert16.AdditiveA.Pending.FiberInvBound
+import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
 import Hilbert16.AdditiveA.Pending.FiberMajorantBound
 import Hilbert16.AdditiveA.Pending.ForcingCenter
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.AdditiveA.Pending.PolyMajorant
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Gevrey bounds of the formal fiber change
 

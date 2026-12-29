@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The finite quantitative class before the angular choice -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -63,16 +56,6 @@ def ofControls (backstep : ℝ) (c : FamilyControls m) : ScheduledFamilyBounds m
   ⟨c.common, c.polylog, c.buffer, c.start, c.anchor, c.threshold, c.error, c.smallJets, c.cap,
     c.jets, c.drift, c.taylor, c.angles.side, backstep⟩
 
-theorem contains_of_within {c : FamilyControls m} (within : A.WithinControls c) :
-    (ofControls R.backstep c).Contains A :=
-  ⟨le_rfl, ⟨c.angles, le_rfl, { within.hard with }⟩, within.jets⟩
-
-theorem Contains.bounds {K : ScheduledFamilyBounds m} (within : K.Contains A) :
-    R.backstep ≤ K.backstep ∧ R.minimumSideWeight ≤ K.side ∧
-      ∀ i, (A.test i).geometry.sideWeight ≤ K.side := by
-  obtain ⟨back, ⟨_, side, hard⟩, _⟩ := within
-  exact ⟨back, hard.side.trans side, fun i => (hard.rooms i).2.1.trans_le side⟩
-
 /-- Every angular reference family with Taylor control belongs to
 some quantitative class. No whole-range slowness or restriction on
 its buffer exponent is needed. -/
@@ -89,10 +72,6 @@ theorem exists_contains (angular : A.InAngularRooms)
     exact (hard.smallJets L u).trans (le_add_of_nonneg_right ((T.smallJets L).nonnegative u))
   · intro L u
     exact le_add_of_nonneg_left ((c.smallJets L).nonnegative u)
-
-#print axioms contains_of_within
-#print axioms Contains.bounds
-#print axioms exists_contains
 
 end ScheduledFamilyBounds
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

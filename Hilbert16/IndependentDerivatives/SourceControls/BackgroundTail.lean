@@ -1,44 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.BackgroundTailFactors
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.FringeTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundAtlas
-import Hilbert16.OwningSymbols.BackgroundEval
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandShape
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandSpec
-import Hilbert16.OwningSymbols.Pending.BackgroundEvalWeaken
-import Hilbert16.OwningSymbols.Pending.BackgroundGrowth
-import Hilbert16.OwningSymbols.Pending.BackgroundItemFits
-import Hilbert16.OwningSymbols.Pending.BackgroundLabelBounds
-import Hilbert16.OwningSymbols.Pending.BackgroundTransitions
-import Hilbert16.OwningSymbols.Pending.LeafRoomMono
-import Hilbert16.OwningSymbols.Pending.LeafRoomSpec
-import Hilbert16.OwningSymbols.Pending.OpenBackgroundDemandFloor
-import Hilbert16.OwningSymbols.Pending.RestrictedAtlasFormula
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.BackgroundTailFactors
 /-! # A background tail with its selected original sources
 
 Source: 03-separation.tex:91–205; 04-calculus.tex:101–158,403–489.

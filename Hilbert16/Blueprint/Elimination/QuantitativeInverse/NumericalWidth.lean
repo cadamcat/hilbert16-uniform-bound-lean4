@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Hilbert16.Blueprint.Systems
 
 /-!

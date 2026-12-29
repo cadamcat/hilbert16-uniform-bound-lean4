@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.PassageDefs
 import Hilbert16.AdditiveA.Pending.PrincipalEquation
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # The principal field is real on real arguments -/
 
 noncomputable section

@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayMatrixPower
 /-! # The inverse when only one physical output varies -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -75,7 +74,5 @@ theorem scheduled_one_row_inverse {n : ℕ} (L : Space n →L[ℝ] Space n) (z :
   rw [norm_smul, show ‖e‖ = 1 by simp [e, Pi.norm_single], mul_one, Real.norm_eq_abs, abs_mul]
   have le : ‖x‖ ≤ w⁻¹*‖x‖ := le_mul_of_one_le_left (norm_nonneg _) ((one_le_inv₀ hw).mpr unit)
   exact (add_le_add le (mul_le_mul inv estimate (abs_nonneg _) (by positivity))).trans_eq (by ring)
-
-#print axioms scheduled_one_row_inverse
 
 end Hilbert16.CleanRoom.Route

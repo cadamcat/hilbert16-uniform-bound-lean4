@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathHorizontalPhase
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagPaths.CxDerived
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxGood
 import Hilbert16.FlagPaths.CxInduction
-import Hilbert16.FlagPaths.CxSetup
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealInduction
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
+import Hilbert16.Blueprint.FlagCalculus.PathHorizontalPhase
 import Hilbert16.FlagPaths.Uniform
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Uniform real and angular estimates of the selected paths
 

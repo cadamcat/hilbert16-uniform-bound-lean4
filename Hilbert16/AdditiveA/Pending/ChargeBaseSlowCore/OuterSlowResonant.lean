@@ -1,27 +1,7 @@
-import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterAnalytic
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterArguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterArgumentsZero
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterSlowRoom
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.ResonantVanish
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterAnalytic
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterArgumentsZero
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.ZetaDivision
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The resonant logarithm of the slope primitive carries the profile ratio -/
 
 noncomputable section

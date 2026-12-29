@@ -3,47 +3,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PreparedReplyClassRooms
 import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexSupplyAssembly
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawFrameContinuation
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawFrameLifts
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawReplyDemandParts
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawUniformLeftSlack
-import Hilbert16.CleanRoom.Tools.JointLawZeroCoefficients
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.Retest.FormalArray
 /-! # The ready inputs of the replies of the frame datum
 
 The replies of a datum read, at a ready input, the working request of its plan (`ReplyInputsAt`). The frame datum makes
@@ -59,7 +21,6 @@ continuation at the marks of the free paths, the inputs of its replies prepared 
 frame supplies these with the paths at the answers of its scalar.
 Source: `03-separation.tex:91–147,1128–1166`; `04-calculus.tex:34–77,128–134,197–205,223–231,494–615`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -403,38 +364,6 @@ theorem frame_preparedRetainedReplyInputsInClasses (germs : ZeroGermsAgree C)
   · intro z hz
     exact (zeroAgree z (closed hz)).2.2
 
-theorem frame_preparedRetainedReplyInputsByClass (germs : ZeroGermsAgree C)
-    (continuation : RoomComplexPathSupply C ((P.trackedHistories S regime within).datum regime later targets probes order
-      coherence))
-    (ready : ∀ R Q, (framePreparation S regime within later targets probes order coherence classes orders atMarks main backgrounds).ready R Q → continuation.ready R Q) :
-    PreparedRetainedReplyInputsByClass ((P.trackedHistories S regime within).datum regime later targets probes order coherence)
-      continuation :=
-  (frame_preparedRetainedReplyInputsInClasses S regime within later targets probes order coherence classes orders atMarks
-    main backgrounds germs continuation ready).toRoom
-
-set_option maxHeartbeats 1000000 in
-/-- The selected frame's ready inputs keep the room of the representative
-working plan of each class. -/
-theorem frame_preparedReplyInputsByClass (germs : ZeroGermsAgree C)
-    (continuation : RoomComplexPathSupply C ((P.trackedHistories S regime within).datum regime later targets probes order
-      coherence))
-    (ready : ∀ R Q, (framePreparation S regime within later targets probes order coherence classes orders atMarks main backgrounds).ready R Q → continuation.ready R Q) :
-    PreparedReplyInputsByClass ((P.trackedHistories S regime within).datum regime later targets probes order coherence)
-      continuation :=
-  (frame_preparedRetainedReplyInputsByClass S regime within later targets probes order coherence classes orders atMarks
-    main backgrounds germs continuation ready).toByClass
-
-/-- Prepared inputs on the selected frame, with the same demands and
-numerical controls as the class-room preparation. -/
-theorem frame_preparedReplyInputs (germs : ZeroGermsAgree C)
-    (continuation : RoomComplexPathSupply C ((P.trackedHistories S regime within).datum regime later targets probes order
-      coherence))
-    (ready : ∀ R Q, (framePreparation S regime within later targets probes order coherence classes orders atMarks main backgrounds).ready R Q → continuation.ready R Q) :
-    PreparedReplyInputsBelow ((P.trackedHistories S regime within).datum regime later targets probes order coherence)
-      continuation :=
-  (frame_preparedReplyInputsByClass S regime within later targets probes order coherence classes orders atMarks main
-    backgrounds germs continuation ready).below
-
 /-- The actual marked continuation keeps the working request class of each class
 along with its replies on forward targets. -/
 theorem frame_retainedWorkingClassContinuation
@@ -497,24 +426,6 @@ theorem frame_continuesAtMarks
     coherence classes orders atMarks main backgrounds replies forward
   exact ⟨trackedHistories_starts regime later targets probes, paths, marked, fun germs => (prepared germs).below, answers⟩
 
-#print axioms replyInput_classBound
-#print axioms replyInput_growth
-#print axioms cutTerm_childUse
-#print axioms exists_replyRoom
-#print axioms replyInput_ready
-#print axioms replyInput_refines
-#print axioms replyInput_side
-#print axioms replyInput_sameBeforeCeiling
-#print axioms replyInput_facts
-#print axioms frame_preparedRetainedReplyInputsInClasses
-#print axioms frame_preparedRetainedReplyInputsByClass
-#print axioms frame_retainedWorkingClassContinuation
-#print axioms frame_retainedClassRoomContinuation
-#print axioms frame_preparedReplyInputsByClass
-#print axioms frame_classRoomContinuation
-#print axioms frame_preparedReplyInputs
-#print axioms frame_continuesAtMarks
-
 end OwnAnswers
 
 /-- With a uniform left slack, the service of a frame supplies the paths at the answers of its scalar in its neighbourhood:
@@ -542,8 +453,5 @@ Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–205,1107–1
 theorem roomServicePaths_of_marks (atMarks : ReadsAtMarks V.carrier V.mark C) (main : TerminalMarksFree C.toPacketAtlas)
     (backgrounds : ∀ l, TerminalMarksFree (C.backgroundAtlas l)) : RoomServicePaths V :=
   roomServicePaths_of_slack atMarks main backgrounds (uniformLeftSlack F b)
-
-#print axioms roomServicePaths_of_slack
-#print axioms roomServicePaths_of_marks
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,36 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 import Hilbert16.CleanRoom.Calculus.PreparedRouteFlagComposition
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RefinementBase
 import Hilbert16.CleanRoom.RowGerm
-import Hilbert16.CleanRoom.StartComparison
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationCharts.BackgroundEvaluation
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The inserted background rows of successive prepared roots -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -219,10 +194,5 @@ theorem prepared_nested_retest_scales
   intro i
   exact (congrFun (RealPacketField.scale_eq_real Q x room) (D.oldNode i)).trans
     ((congrFun eq i).trans (congrFun (RealPacketField.scale_eq_real old.field y hy) i).symm)
-
-#print axioms prepared_nested_added_background
-#print axioms prepared_nested_retest_project
-#print axioms prepared_nested_retest_backgrounds
-#print axioms prepared_nested_retest_scales
 
 end Hilbert16.CleanRoom.Route

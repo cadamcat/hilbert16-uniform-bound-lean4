@@ -1,8 +1,6 @@
 import Hilbert16.PacketCalculus.PolySourceLists
 /-! # Recovering an input slot from a finite source list -/
 
-set_option autoImplicit false
-
 namespace Hilbert16.PacketCalculus
 
 /- An entry of `finList N g` is `g q` for the slot `q` that produced it. -/

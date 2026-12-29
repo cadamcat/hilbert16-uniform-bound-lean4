@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffLog
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 Uniform inward cutoff costs and absorption of fixed exponential rate losses,
 as used in the logarithm and rate corrections of §3, lines 379–411.
@@ -182,6 +170,3 @@ theorem exists_inward_cutoff_absorption_threshold (G : CoupledFamily A E p ell)
   exact ⟨habsorb, (Real.exp_le_exp.mpr (by change Real.exp z.re ≤ 2 * f; linarith)).trans hcost'⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inward_cutoff_cost_threshold
-#print axioms Hilbert16.Separation.exists_inward_cutoff_absorption_threshold

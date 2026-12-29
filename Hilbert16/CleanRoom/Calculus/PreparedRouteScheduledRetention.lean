@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # The complete comparison on all prefixes of a calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -55,9 +45,6 @@ theorem Chronological.earlier (whole : p.Chronological s compare) : p.EarlierPai
 theorem EarlierPairs.chronological {c : Fin (E.d+1) → Prop} (deep : p.EarlierPairs s)
     (same : p.SameStage s c) (pass : p.Passive) : p.Chronological s (noSlots source) :=
   ⟨⟨same.strict, same.anchors, same.clock, same.common, fun _ => True.intro⟩, pass, deep.open_layer⟩
-
-#print axioms Chronological.earlier
-#print axioms EarlierPairs.chronological
 
 end ScheduledPreparedRetention
 

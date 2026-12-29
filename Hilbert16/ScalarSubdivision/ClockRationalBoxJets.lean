@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
 import Hilbert16.ScalarSubdivision.RationalBoxRealRoom
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
+import Hilbert16.ScalarSubdivision.DefinableBoxScales
 /-! # Rational box jets over the actual clock domain -/
 
 noncomputable section
@@ -50,9 +41,5 @@ theorem RationalDiskData.normalized_boxRealJet_eq_on_clockDomain (D : RationalDi
   have ht : (P.coordinate x).1 = v (Fin.last a) := by
     rw [← hbase, clockBasePoint_eq, Fin.snoc_last]
   simpa only [hbase, hp, ht] using D.normalized_boxRealJet_eq_on_room hN B hx hs k
-
-#print axioms clockBasePoint_eq_of_scalarCoordinateTuple
-#print axioms RationalDiskData.clockDomain_subset_base
-#print axioms RationalDiskData.normalized_boxRealJet_eq_on_clockDomain
 
 end Hilbert16.ScalarSubdivision

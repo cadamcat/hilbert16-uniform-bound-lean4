@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.OneRateLayers.ChartRoomThresholds
 /-!
 # Membership in the gap comparisons

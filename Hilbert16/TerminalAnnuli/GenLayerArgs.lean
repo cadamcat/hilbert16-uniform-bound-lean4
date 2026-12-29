@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Generalized letter coordinates and chart values
 
@@ -156,14 +152,6 @@ theorem gord_analytic (y : Space (genParamCount G (k := k) (r := r) + 4)) :
     AnalyticAt ℝ (gord (G := G) (k := k) (r := r)) y :=
   AnalyticAt.pi fun l => analyticAt_pi_iff.mp (geta_analytic y) _
 
-theorem gLen_analytic {y : Space (genParamCount G (k := k) (r := r) + 4)}
-    (hy : y ∈ genChartSet i j) : AnalyticAt ℝ (gLen i j) y :=
-  (gΘR_analytic i j hy).sub (gΘL_analytic i j hy)
-
 end Analytic
-
-#print axioms gleftPt_analytic
-#print axioms genChartSet_open
-#print axioms gLen_analytic
 
 end Hilbert16.TerminalAnnuli

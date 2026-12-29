@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.ClockComparison
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.FiniteDecay
+import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.ClockComparison
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.OneRateLayers.ChartResponse
 /-! # Finite requests and their common numerical thresholds -/
 
 noncomputable section

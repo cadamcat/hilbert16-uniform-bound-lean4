@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
 import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
+import Hilbert16.OrdinaryPacketPackages.Affine.Plans
 /-! # Ordinary domain requirements across the affine join
 
 The base later request of the affine transport carries the requirements of the later request

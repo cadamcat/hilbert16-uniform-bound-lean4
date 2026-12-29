@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 /-! # Coordinate jets and finite colored Taylor derivatives -/
 
 noncomputable section
@@ -12,26 +10,6 @@ open Hilbert16.Blueprint Set Filter
 open scoped Topology BigOperators
 
 variable {s : ℕ} {f : ComplexSpace s → ℂ} {z : ComplexSpace s}
-
-/-- Every ordered coordinate word is the corresponding complex multilinear
-derivative evaluated on the same ordered coordinate vectors. -/
-theorem analyticCoordinateJet_iteratedFDeriv (hf : AnalyticAt ℂ f z)
-    (word : List (Fin s)) :
-    analyticCoordinateJet word f z =
-      iteratedFDeriv ℂ word.length f z (fun q => Pi.single (word.get q) 1) := by
-  induction word generalizing z with
-  | nil => simp [analyticCoordinateJet]
-  | cons i word ih =>
-    have hfg : analyticCoordinateJet word f =ᶠ[𝓝 z]
-        fun y => iteratedFDeriv ℂ word.length f y (fun q => Pi.single (word.get q) 1) := by
-      filter_upwards [hf.eventually_analyticAt] with y hy
-      exact ih hy
-    have hj : AnalyticAt ℂ (iteratedFDeriv ℂ word.length f) z :=
-      (show AnalyticOnNhd ℂ f {y | AnalyticAt ℂ f y} from fun _ hy => hy).iteratedFDeriv
-        word.length z hf
-    simp only [analyticCoordinateJet]
-    rw [hfg.fderiv_eq, fderiv_continuousMultilinear_apply_const_apply hj.differentiableAt]
-    rfl
 
 /-- A finite coloring records exactly the coordinate vectors in the
 multilinear derivative, in their original slot order. -/
@@ -52,18 +30,6 @@ theorem analyticCoordinateJet_ofFn {p : ℕ} (hf : AnalyticAt ℂ f z)
     simp only [analyticCoordinateJet]
     rw [hfg.fderiv_eq, fderiv_continuousMultilinear_apply_const_apply hj.differentiableAt]
     rfl
-
-/-- Coordinate vectors have norm at most one, so each coordinate jet is
-bounded by the full multilinear derivative norm at the same point. -/
-theorem norm_analyticCoordinateJet_le (hf : AnalyticAt ℂ f z) (word : List (Fin s)) :
-    ‖analyticCoordinateJet word f z‖ ≤ ‖iteratedFDeriv ℂ word.length f z‖ := by
-  rw [analyticCoordinateJet_iteratedFDeriv hf word]
-  apply ContinuousMultilinearMap.unit_le_opNorm
-  apply (pi_norm_le_iff_of_nonneg zero_le_one).mpr
-  intro q
-  apply (pi_norm_le_iff_of_nonneg zero_le_one).mpr
-  intro i
-  by_cases hi : i = word[q.val] <;> simp [Pi.single_apply, List.get_eq_getElem, hi]
 
 /-- The derivative on repeated increments is the actual finite colored
 Taylor sum. Each coloring contributes its ordered coordinate jet and the

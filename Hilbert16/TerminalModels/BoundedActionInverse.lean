@@ -1,5 +1,4 @@
 import Hilbert16.Flows.AnalyticReturn
-import Hilbert16.Rotation.ParameterImplicit
 import Hilbert16.TerminalModels.BoundedActionRoot
 /-! # A joint analytic positive inverse for the bounded-action equation -/
 
@@ -102,8 +101,5 @@ theorem boundedActionCoordinate_ge_one (delta u : ℝ) (hd : |delta| < 1 / 4) (h
     linarith only [hu, hlt]
   simpa only [boundedActionCoordinate, boundedActionLogCoordinate, Real.exp_zero] using
     Real.exp_le_exp.mpr ht
-
-#print axioms analyticAt_boundedActionLogCoordinate
-#print axioms boundedActionCoordinate_spec
 
 end Hilbert16.TerminalModels

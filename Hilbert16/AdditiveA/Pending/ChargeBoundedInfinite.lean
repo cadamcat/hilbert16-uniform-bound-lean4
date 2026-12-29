@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 /-! # The bounded inner clock transition from the infinite-anchor profile jets -/
 
 noncomputable section
@@ -16,17 +13,6 @@ variable {a : ℕ}
 section ChargeBoundedMachinery
 
 open Filter Metric
-
-private lemma additiveWideClockRoom_to_clockRoom_of_norm_large
-    {θ s α B : ℝ} {upper : Bool} {q Q : ℂ}
-    (hqQ : (q, Q) ∈ additiveWideClockRoom θ s α upper)
-    (hqB : ‖q‖ ≤ B) (hQ : 4 * B < ‖Q‖) :
-    (q, Q) ∈ additiveAClockRoom θ s α upper := by
-  rcases hqQ with ⟨hθ, hratio, hslope, hqside, hQside⟩
-  refine ⟨hθ, ?_, hslope, hqside, hQside⟩
-  calc
-    4 * ‖q‖ ≤ 4 * B := mul_le_mul_of_nonneg_left hqB (by norm_num)
-    _ < ‖Q‖ := hQ
 
 open Set Metric
 
@@ -222,7 +208,6 @@ private theorem chargeParamTaylor {E : Type*} [NormedAddCommGroup E] [NormedSpac
     have hsum := Complex.hasSum_taylorSeries_on_ball
       (f := f x) (c := 0) (r := r) (hslice_analytic x hx).differentiableOn hy
     simpa [div_eq_mul_inv, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hsum
-
 
 /-- Tail of a convergent series with a summable majorant. -/
 private theorem chargeTaylor_tail {f : ℕ → ℂ} {S : ℂ} {b : ℕ → ℝ} (hS : HasSum f S)
@@ -760,14 +745,6 @@ private theorem chargeGeom_sum_le {t : ℕ → ℝ} (J : ℕ) (h0 : 0 ≤ t 0)
           simpa using this) h0
     _ = 2 * t 0 := by ring
 
-/-- Polynomial times exponential decay eventually stays below one. -/
-private theorem chargeExpDecay_le_one (s b : ℝ) (hb : 0 < b) :
-    ∃ T : ℝ, 1 ≤ T ∧ ∀ x : ℝ, T ≤ x → x ^ s * Real.exp (-b * x) ≤ 1 := by
-  have h := tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero s b hb
-  obtain ⟨T, hT⟩ := Filter.eventually_atTop.1 ((tendsto_order.1 h).2 1 one_pos)
-  refine ⟨max 1 T, le_max_left _ _, fun x hx => ?_⟩
-  exact (hT x ((le_max_right _ _).trans hx)).le
-
 private theorem chargePower_neg_one_pow (d : ℕ) (hd : 0 < d) (Q : ℂ) (n : ℕ) :
     chargePower d (-1) Q ^ n = chargePower d (-(n : ℤ)) Q := by
   have hd' : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
@@ -875,18 +852,6 @@ private noncomputable def chargeBoundedFormalAux (d : ℕ) (P : Finset (ℤ × �
     ∑ k ∈ Finset.range (κ 1 + chargeShift d π + 1),
       if chargeRegroup d π I k = (π', κ) then
         chargeQFactor d π x.1 * m π I k x else 0
-
-private theorem vec2_eq_iff (u : Fin 2 → ℕ) (i j : ℕ) :
-    (![i, j] = u) ↔ (i = u 0 ∧ j = u 1) := by
-  constructor
-  · intro h
-    subst h
-    exact ⟨rfl, rfl⟩
-  · rintro ⟨h0, h1⟩
-    funext t
-    fin_cases t
-    · simp [h0]
-    · simp [h1]
 
 /-- A fringe monomial mapping to `(π', (i, j))` has `I ≤ i + M₀` and `k ≤ j + M₀`. -/
 private theorem chargeRegroup_le (d : ℕ) (π : ℤ × ℤ × ℕ × ℕ) (I k i j : ℕ) (π' : ℤ × ℕ)
@@ -1045,10 +1010,6 @@ private theorem chargeBoundedFormal_expand (d : ℕ) (hd : 0 < d) {Q : ℂ} (hQ 
     simp only [hA, if_pos hc]
     linear_combination (-(chargeQFactor d π q * m π I k (q, w))) * hmono
   · simp only [hA, if_neg hc, zero_mul, mul_zero]
-
-private theorem ite_sum_irrel {ι : Type*} (c : Prop) [Decidable c] (s : Finset ι) (f : ι → ℂ) :
-    (if c then ∑ x ∈ s, f x else 0) = ∑ x ∈ s, if c then f x else 0 := by
-  split_ifs <;> simp
 
 /-- The bounded term is the sum over the fringe monomials `(π, I, k)` of those whose image has
 degree below `N`: the regrouping does not change the value of the truncated expansion. -/
@@ -1960,44 +1921,6 @@ private theorem chargeLemmaB_tail (d : ℕ) (hd : 0 < d) (N Mmax K : ℕ) (hN : 
               (Finset.sum_le_sum fun k hk => key j hj i hi k hk)))
       _ = _ := by simp only [Finset.sum_mul]
 
-/-- Weighted geometric bound: `Σ_{j<J} |D j| x^{-j} ≤ 2 E G` when `D j = O(E G^{j+1} j!)` and
-`G J ≤ x / 2`. -/
-private theorem chargeWeighted_geom_le (E G x : ℝ) (hE : 0 ≤ E) (hG : 0 < G) (hx : 0 < x)
-    (J : ℕ) (hJ : G * J ≤ x / 2) (D : ℕ → ℝ)
-    (hD : ∀ j, j < J → |D j| ≤ E * G ^ (j + 1) * (j.factorial : ℝ)) :
-    ∑ j ∈ Finset.range J, |D j| * (x ^ j)⁻¹ ≤ 2 * (E * G) := by
-  set t : ℕ → ℝ := fun j => E * G ^ (j + 1) * (j.factorial : ℝ) * (x ^ j)⁻¹ with ht
-  have htnn : ∀ j, 0 ≤ t j := fun j => by
-    simp only [ht]
-    have : 0 ≤ (x ^ j)⁻¹ := by positivity
-    positivity
-  have hstep : ∀ j, j + 1 < J → t (j + 1) ≤ t j / 2 := by
-    intro j hj
-    have hj' : ((j : ℝ) + 1) ≤ J := by
-      have : j + 1 ≤ J := hj.le
-      exact_mod_cast this
-    have hGj : G * ((j : ℝ) + 1) ≤ x / 2 := by
-      have := mul_le_mul_of_nonneg_left hj' hG.le
-      linarith
-    have hratio : t (j + 1) = t j * (G * ((j : ℝ) + 1) / x) := by
-      simp only [ht, Nat.factorial_succ, Nat.cast_mul, pow_succ, Nat.cast_succ]
-      field_simp
-    have hr : G * ((j : ℝ) + 1) / x ≤ 1 / 2 := by
-      rw [div_le_iff₀ hx]
-      linarith
-    rw [hratio]
-    have := htnn j
-    nlinarith
-  have hsum := chargeGeom_sum_le (t := t) J (htnn 0) hstep
-  calc ∑ j ∈ Finset.range J, |D j| * (x ^ j)⁻¹ ≤ ∑ j ∈ Finset.range J, t j := by
-        apply Finset.sum_le_sum
-        intro j hj
-        have hjJ : j < J := Finset.mem_range.mp hj
-        have hinv : 0 ≤ (x ^ j)⁻¹ := by positivity
-        exact mul_le_mul_of_nonneg_right (hD j hjJ) hinv
-    _ ≤ 2 * t 0 := hsum
-    _ = 2 * (E * G) := by simp [ht]
-
 /-- Complex weighted geometric bound: `Σ_{j<J} ‖D j‖ x^{-j} ≤ 2 E G` when `D j = O(E G^{j+1} j!)` and
 `G J ≤ x / 2`. -/
 private theorem chargeWeighted_geom_le_c (E G x : ℝ) (hE : 0 ≤ E) (hG : 0 < G) (hx : 0 < x)
@@ -2239,61 +2162,6 @@ private theorem polypow_absorb (s : ℝ) (m : ℕ) {e δ : ℝ} (he : 0 ≤ e) (
     _ ≤ x ^ (-e) * Cp := mul_le_mul_of_nonneg_left (hCp x hx) hXe
     _ = Cp * x ^ (-e) := by ring
 
-/-- Absorption of an exponential: `x^s (1 + log x)^m e^{-bx} ≤ 2^m x^{-e}` for large `x`. -/
-private theorem expabsorb (s : ℝ) (m : ℕ) {b : ℝ} (hb : 0 < b) (e : ℝ) :
-    ∃ T : ℝ, 1 ≤ T ∧ ∀ x : ℝ, T ≤ x →
-      x ^ s * (1 + Real.log x) ^ m * Real.exp (-b * x) ≤ 2 ^ m * x ^ (-e) := by
-  obtain ⟨T, hT1, hT⟩ := chargeExpDecay_le_one (s + (m : ℝ) + e) b hb
-  refine ⟨T, hT1, fun x hx => ?_⟩
-  have hx0 : 0 < x := by linarith
-  have hlogx : Real.log x ≤ x := by
-    have := Real.log_le_sub_one_of_pos hx0
-    linarith
-  have hlog1 : 0 ≤ 1 + Real.log x := by
-    have : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
-    linarith
-  have h1 : (1 + Real.log x) ^ m ≤ (2 * x) ^ m :=
-    pow_le_pow_left₀ hlog1 (by linarith) m
-  have hpart := hT x hx
-  have hxs : 0 ≤ x ^ s := Real.rpow_nonneg hx0.le _
-  have hexp : 0 ≤ Real.exp (-b * x) := (Real.exp_pos _).le
-  have hsplit : x ^ (s + (m : ℝ) + e) * x ^ (-e) = x ^ s * x ^ m := by
-    rw [← Real.rpow_add hx0, ← Real.rpow_natCast, ← Real.rpow_add hx0]
-    congr 1
-    ring
-  have hXe : 0 ≤ x ^ (-e) := Real.rpow_nonneg hx0.le _
-  calc x ^ s * (1 + Real.log x) ^ m * Real.exp (-b * x)
-      ≤ x ^ s * (2 * x) ^ m * Real.exp (-b * x) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hxs) hexp
-    _ = 2 ^ m * (x ^ (s + (m : ℝ) + e) * Real.exp (-b * x)) * x ^ (-e) := by
-        rw [mul_pow]
-        have : x ^ (s + (m : ℝ) + e) * Real.exp (-b * x) * x ^ (-e) =
-            x ^ s * x ^ m * Real.exp (-b * x) := by
-          rw [← hsplit]
-          ring
-        linear_combination (-(2 : ℝ) ^ m) * this
-    _ ≤ 2 ^ m * 1 * x ^ (-e) := by
-        apply mul_le_mul_of_nonneg_right _ hXe
-        exact mul_le_mul_of_nonneg_left hpart (by positivity)
-    _ = 2 ^ m * x ^ (-e) := by ring
-
-/-- The fringe-to-limit constant on the anchors `R ∈ [x/8, 8x]`. -/
-private theorem chargeE_bound (A c P R x : ℝ) (hA : 0 ≤ A) (hc : 0 < c) (hP : 0 ≤ P)
-    (hx : 1 ≤ x) (hR1 : x / 8 ≤ R) (hR2 : R ≤ 8 * x) :
-    A * (1 + R) ^ P * Real.exp (-c * R) ≤ A * 9 ^ P * x ^ P * Real.exp (-(c / 8) * x) := by
-  have h1 : (1 + R) ^ P ≤ (9 * x) ^ P :=
-    Real.rpow_le_rpow (by linarith) (by linarith) hP
-  have h2 : (9 * x) ^ P = 9 ^ P * x ^ P := Real.mul_rpow (by norm_num) (by linarith)
-  have h3 : Real.exp (-c * R) ≤ Real.exp (-(c / 8) * x) :=
-    Real.exp_le_exp.mpr (by nlinarith)
-  have hpos : 0 ≤ Real.exp (-c * R) := (Real.exp_pos _).le
-  calc A * (1 + R) ^ P * Real.exp (-c * R)
-      ≤ A * (9 * x) ^ P * Real.exp (-c * R) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hA) hpos
-    _ ≤ A * (9 * x) ^ P * Real.exp (-(c / 8) * x) :=
-        mul_le_mul_of_nonneg_left h3 (mul_nonneg hA (Real.rpow_nonneg (by linarith) _))
-    _ = A * 9 ^ P * x ^ P * Real.exp (-(c / 8) * x) := by rw [h2]; ring
-
 /-- The Taylor parameter `θ = (‖X‖+‖Y‖)/ρ` is at most `c_θ x^{-1/d}(1+log x)`. -/
 private theorem chargeTheta_bound (d : ℕ) (Q : ℂ) (hQ : 1 ≤ ‖Q‖) (ρ : ℝ) (hρ : 0 < ρ) :
     (‖chargePower d (-1) Q‖ + ‖chargePower d (-1) Q * Complex.log Q‖) / ρ ≤
@@ -2404,41 +2272,6 @@ private theorem chargeTermIII (d N K f : ℕ) (hd : 0 < d) (β : ℤ) (hKβ : (�
         mul_le_mul_of_nonneg_left hpart (by positivity)
     _ = Cp * S * cθ ^ K * C0 * x ^ (-((N : ℝ) / d)) := by ring
 
-/-- The fringe-to-limit term `pre · 2 E G` with `E = A (1+R)^P e^{-cR}` is absorbed into `x^{-N/d}`,
-uniformly in the anchor `R ∈ [x/8, 8x]`. -/
-private theorem chargeTermI (d N f : ℕ) (β : ℤ) (Cp A G c P : ℝ) (hCp : 0 ≤ Cp) (hA : 0 ≤ A)
-    (hG : 0 ≤ G) (hc : 0 < c) (hP : 0 ≤ P) :
-    ∃ T C : ℝ, 1 ≤ T ∧ 0 ≤ C ∧ ∀ x R : ℝ, T ≤ x → x / 8 ≤ R → R ≤ 8 * x →
-      Cp * (x ^ ((β : ℝ) / d) * (1 + Real.log x) ^ f) * (2 * (A * (1 + R) ^ P * Real.exp (-c * R)) * G)
-        ≤ C * x ^ (-(N : ℝ) / d) := by
-  obtain ⟨T, hT1, hT⟩ := expabsorb ((β : ℝ) / d + P) f (b := c / 8) (hb := by positivity)
-    ((N : ℝ) / d)
-  refine ⟨T, 2 * G * A * 9 ^ P * Cp * 2 ^ f, hT1, by positivity, fun x R hx hR1 hR2 => ?_⟩
-  have hx1 : 1 ≤ x := le_trans hT1 hx
-  have hx0 : 0 < x := by linarith
-  have hE := chargeE_bound A c P R x hA hc hP hx1 hR1 hR2
-  have hlog : 0 ≤ 1 + Real.log x := by
-    have := Real.log_nonneg hx1
-    linarith
-  have hX0 : 0 ≤ x ^ ((β : ℝ) / d) := Real.rpow_nonneg hx0.le _
-  have hL0 : 0 ≤ (1 + Real.log x) ^ f := pow_nonneg hlog _
-  have hpart := hT x hx
-  rw [neg_div]
-  calc Cp * (x ^ ((β : ℝ) / d) * (1 + Real.log x) ^ f) * (2 * (A * (1 + R) ^ P * Real.exp (-c * R)) * G)
-      ≤ Cp * (x ^ ((β : ℝ) / d) * (1 + Real.log x) ^ f) *
-          (2 * (A * 9 ^ P * x ^ P * Real.exp (-(c / 8) * x)) * G) := by
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        apply mul_le_mul_of_nonneg_right _ hG
-        exact mul_le_mul_of_nonneg_left hE (by norm_num)
-    _ = (2 * G * A * 9 ^ P * Cp) * (x ^ ((β : ℝ) / d + P) * (1 + Real.log x) ^ f *
-          Real.exp (-(c / 8) * x)) := by
-        rw [Real.rpow_add hx0]
-        ring
-    _ ≤ (2 * G * A * 9 ^ P * Cp) * (2 ^ f * x ^ (-((N : ℝ) / d))) := by
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        exact hpart
-    _ = 2 * G * A * 9 ^ P * Cp * 2 ^ f * x ^ (-((N : ℝ) / d)) := by ring
-
 /-- Lemma B per prefactor: the truncated Taylor sum of one prefactor differs from its bounded sum
 by `O(‖Q‖^{-N/d})`, uniformly in `q`, `Q`, `w`. -/
 private theorem chargeLemmaB_pi (d : ℕ) (hd : 0 < d) (N Mmax K : ℕ) (hN : 1 ≤ N)
@@ -2503,7 +2336,6 @@ private theorem chargeLemmaB_pi (d : ℕ) (hd : 0 < d) (N Mmax K : ℕ) (hN : 1 
     exact hcore
   rw [hlhs]
   exact hCb q Q w hq hq1 hqB hw hQ hQ1
-
 
 /-- The profile Taylor polynomial of order `M` of the infinite-anchor jets, as a function of the
 five arguments. -/
@@ -2724,8 +2556,6 @@ private theorem eq_zero_of_norm_le_mul_small {D : ℂ} {E δ₁ : ℝ} (hδ₁ :
     rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
     nlinarith
   linarith
-
-
 
 /-- Two profile polynomials of orders `M ≤ M'` differ by `O(μ^M)` where both profile ratios are
 below `μ ≤ 1`: both approximate the fringe at the anchor `cap ‖q‖ / (2 μ^d)`. -/

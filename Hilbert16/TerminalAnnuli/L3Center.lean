@@ -1,36 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L2Orientation
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.L3CellFacts
 import Hilbert16.TerminalAnnuli.L3Compact
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FrameCell
-import Hilbert16.TerminalAnnuli.L3FrameData
-import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3MxBase
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathEst
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3Rep
 import Hilbert16.TerminalAnnuli.L3Route
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # The small-slope logarithmic catalog with nonzero amplitude
 
@@ -177,7 +146,5 @@ theorem l3_center (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
       (l3SlopeBound_le F))
     (l3SlopeBound F) hsl hRslope hRam hsl32 hslAmax hAmax0 hm hc hε hs hε0 hRβ hry hy0r
     hsmallK ho0r hδ hr0 hrF hβm hρη hρX hcount hFb hsm (zeroClock_iff C N) hβmin hbig2 Lit
-
-#print axioms l3_center
 
 end Hilbert16.TerminalAnnuli

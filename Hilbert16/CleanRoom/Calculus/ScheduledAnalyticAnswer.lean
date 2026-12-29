@@ -1,31 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
 import Hilbert16.CleanRoom.Calculus.ScheduledAdmissionFloor
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The short-window reply for an analytic occurrence
 
 For a selected part of the list retain the old joint estimate on
@@ -35,7 +15,6 @@ and the cleaned transitions.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,407–432,494–537,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -143,10 +122,6 @@ theorem reply {u : ℕ} (index : Fin (u + 1) → Fin w)
       (single c₀ input H rm S place A (index e)
         (on_subset c₀ input H rm S place A (singleton_subset_iff.mpr (mem_range_self e)) on))
       (atOne e).1 (atOne e).2.1) δ hδ
-
-#print axioms on_subset
-#print axioms cuts
-#print axioms reply
 
 end ScheduledAnalyticAnswer
 

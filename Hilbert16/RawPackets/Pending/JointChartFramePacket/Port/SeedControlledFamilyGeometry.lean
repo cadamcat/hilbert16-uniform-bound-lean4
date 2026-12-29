@@ -1,34 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
+import Hilbert16.OneRateLayers.PathSupply.SeedFamilyData
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SeedTestGeometry
 import Hilbert16.FlagPaths.VariationCapControl
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
-import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantRoomDrift
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantRoomGrowth
-import Hilbert16.OneRateLayers.PathSupply.Pending.KindDiverges
-import Hilbert16.OneRateLayers.PathSupply.Pending.KindTail
-import Hilbert16.OneRateLayers.PathSupply.Pending.OrdinaryRoomBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.SeedJets
-import Hilbert16.OneRateLayers.PathSupply.Pending.StandardThreshold
-import Hilbert16.OneRateLayers.PathSupply.SeedFamilyData
-import Hilbert16.OneRateLayers.PathSupply.SeedKinds
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SeedTestGeometry
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Seeds
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.GaussianProfileBounds
 /-! # Controlled seed families before chart coverage -/
 

@@ -1,11 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.ShortFactorRoom
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 import Hilbert16.TerminalModels.RealFactorCharts
 /-!
 # Uniform Cauchy bounds for a bounded analytic factor
@@ -28,32 +23,6 @@ open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Set Metric Filter
 open scoped Topology
 
 variable {n : ℕ}
-
-/-- sup-norm unit bound for a complex coordinate basis vector. -/
-theorem norm_single_one_complex' (i : Fin n) :
-    ‖(Pi.single i (1 : ℂ) : ComplexSpace n)‖ ≤ 1 :=
-  (pi_norm_le_iff_of_nonneg zero_le_one).2 fun j => by
-    by_cases h : j = i
-    · subst h; simp
-    · simp [h]
-
-/-- Derivative along an affine complex line equals `fderiv` applied to the
-direction. Mirrors the `deriv_affine_comp` used for coordinate jets. -/
-theorem deriv_affine_comp' {F : ComplexSpace n → ℂ} {w : ComplexSpace n}
-    {v : ComplexSpace n} (hF : DifferentiableAt ℂ F w) :
-    deriv (fun ζ : ℂ => F (w + ζ • v)) 0 = fderiv ℂ F w v := by
-  let L : ℂ → ComplexSpace n := fun ζ => w + ζ • v
-  have hL : HasDerivAt L v (0 : ℂ) := by
-    dsimp only [L]
-    simpa [add_comm] using ((hasDerivAt_id (0 : ℂ)).smul_const v).add_const w
-  have hF' : HasFDerivAt F (fderiv ℂ F w) (L 0) := by
-    simpa [L] using hF.hasFDerivAt
-  have hcomp := HasFDerivAt.comp (x := (0 : ℂ)) hF' hL.hasFDerivAt
-  calc
-    deriv (fun ζ : ℂ => F (w + ζ • v)) 0 = deriv (F ∘ L) 0 := rfl
-    _ = fderiv ℂ F w v := by
-      rw [hcomp.hasDerivAt.deriv]
-      simp
 
 /-- A closed ball of radius `R/2` around an inner-ball point stays in the
 doubled domain ball. -/

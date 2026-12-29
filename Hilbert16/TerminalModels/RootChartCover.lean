@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.Pending.HolomorphicRoot
-import Hilbert16.TerminalModels.Pending.RootBoxDefinability
-import Hilbert16.TerminalModels.RescaledRootFields
 import Hilbert16.TerminalModels.RootDerivBounds
-import Hilbert16.TerminalModels.RootShellLower
+import Hilbert16.TerminalModels.Pending.RootBoxDefinability
 /-! # Holomorphic root charts seeded at realized roots
 
 At a realized point of a prepared simple-root box, the factor vanishes at the

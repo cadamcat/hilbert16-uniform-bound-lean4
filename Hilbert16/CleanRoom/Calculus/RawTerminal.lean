@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.GraphPartials
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.RawAdmissible
 /-! # The leaves of the re-expanded raw functions are ordinary coefficients
 
 A function at the last depth and an ordinary germ are related when the function is, over finitely many old raw
@@ -27,7 +11,6 @@ coefficients, and the limiting Jacobian does not vanish. So a re-expanded raw fu
 of the coefficient of the recursion over ordinary germs.
 Source: `04-calculus.tex:95–158,356–402,968–977,1068–1076,1090–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -289,11 +272,6 @@ theorem leaf_raw [DecidableEq (σ × Space (Fin.last m).val)] (s : σ) (L : Set 
     (rawArray At sign (Fin.last m) s L, (At s).tree.array sign) ∈ pairArrays m (leafRing T Ω base) :=
   fun ν => leaf_raw_at s L hL ν (mem ν)
 
-#print axioms leaf_raw_at
-
 end General
-
-#print axioms leaf_deriv
-#print axioms leaf_raw
 
 end Hilbert16.CleanRoom.Series

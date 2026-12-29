@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.ChildIsolation.IsolationFormula
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.Separation.ChildCollarChoice
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.Pending.ChildEarlierTerms
 import Hilbert16.Separation.Pending.ChildLaterTerms
-import Hilbert16.Separation.Pending.EarlierCollarPlacement
 /-!
 # The isolation estimate on the new collar
 

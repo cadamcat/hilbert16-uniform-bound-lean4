@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.FrameGrowth
 /-! # Label growth for covered evaluations with the same lifts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -91,7 +82,5 @@ theorem labelGrowth_of_covered_matching_lifts (P : PlannedPacketRequest C Q)
   · intro i sign j α l hreq word hw z hz hwin paid
     rw [hbackground i sign j α l word z hwin paid]
     exact G.background_raw_side i sign j α l hreq word hw z hz (original hwin) paid
-
-#print axioms labelGrowth_of_covered_matching_lifts
 
 end Hilbert16.InversePackets.DatumEstimates

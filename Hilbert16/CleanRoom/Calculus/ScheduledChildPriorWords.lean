@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.ScheduledChildReference
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedJets
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
 import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledChildReference
 /-! # Simultaneous control of the preceding children
 
 First intersect the ordinary domains and angle caps for the
@@ -29,7 +9,6 @@ original children. Only then bound the orders and reserve on
 the chosen words, and the side weight at the working backstep.
 Source: `03-separation.tex:91–147,1335–1354`, `04-calculus.tex:34–77,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -86,7 +65,5 @@ theorem DeletedChild.priorWords (prior : ∀ e : DeletedChild C, e.Prior d → e
       ((bound W.backstep (Set.mem_range_self t)).trans weight)
       hw O within powers marks rates tests (reference.mono later)
   exact readJet.mono tests (rateLe x (mem_univ _)) later
-
-#print axioms DeletedChild.priorWords
 
 end Hilbert16.CleanRoom.Route

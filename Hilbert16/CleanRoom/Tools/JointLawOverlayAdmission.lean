@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Source admissions on angular frame overlays -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

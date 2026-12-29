@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
 import Hilbert16.PackageProofs.SourceRatios.GapDynamics
 /-!
 # Persistence of large gaps on backward windows

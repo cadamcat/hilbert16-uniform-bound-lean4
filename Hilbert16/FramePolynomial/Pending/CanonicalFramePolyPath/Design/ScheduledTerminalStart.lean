@@ -1,49 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
 import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
 import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
 import Hilbert16.CleanRoom.Calculus.ScheduledReachedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.FramePolynomial.Pending.CanonicalFramePolyPath.Design.RouteLedger
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredPreparedStart
+import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredTerminalRegime
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativePreparedStart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PreparedNativeRecipeCertificate
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PreparedNativeRetest
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSelection
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSourceSelection
 /-! # The prepared scalar and its scheduled retests on the selected tail -/
 
-set_option autoImplicit false
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
 
@@ -136,10 +101,5 @@ theorem preparedTerminalCalculus_of_measuredExtensions (steps : MeasuredExtensio
   intro a n m extra S E G sequence zero divergent
   obtain ⟨start, roots⟩ := exists_scheduledTerminalStart E G sequence zero divergent
   exact ⟨start, calculus_of_measured start.root.uniform roots steps⟩
-
-#print axioms preparedTerminalCalculus_of_measuredExtensions
-#print axioms exists_terminalStart_withInitialCharts
-
-#print axioms exists_scheduledTerminalStart
 
 end Hilbert16.FramePolynomial

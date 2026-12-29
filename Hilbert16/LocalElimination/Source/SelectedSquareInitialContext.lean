@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.ChartRoomContinuation.InitialChartContinuationFromAdmissibleBands
 import Hilbert16.LocalElimination.Source.SelectedSquareContextLaw
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
 /-! # The initial chart continuation of the selected square sum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -41,7 +26,5 @@ theorem selectedSquareContextLaw
   selectedSquareContextLaw_of_initial H bounded zero room
     (initialChartRoomLifts_from_admissible_bands H.coordinates (H.signature.freeNode H.retainedFree).pos
       (chartFramedAtomSelection H bounded).context.extension)
-
-#print axioms selectedSquareContextLaw
 
 end Hilbert16.LocalElimination

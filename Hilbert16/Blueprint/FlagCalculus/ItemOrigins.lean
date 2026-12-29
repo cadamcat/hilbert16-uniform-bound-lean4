@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -72,24 +69,6 @@ namespace ItemOrigins
 
 variable {m n k : ℕ} {b : Space n} {j : Fin m}
   {L R X Y Z W : PacketRequest m n k b}
-
-/-- A preparation retaining the item's type and value can use the item itself
-as its origin. -/
-theorem of_same_items
-    (left : ∀ item : RequestItem m, item.RequestedIn X → item.RequestedIn L)
-    (right : ∀ item : RequestItem m, item.RequestedIn R → item.RequestedIn Y) :
-    ItemOrigins j L R X Y :=
-  fun item mem touch => Or.inr ⟨item, left item mem, rfl, touch, right item⟩
-
-/-- Each contribution keeps its origin through a second finite preparation. -/
-theorem trans (first : ItemOrigins j L R X Y) (second : ItemOrigins j X Y Z W) :
-    ItemOrigins j L R Z W := by
-  intro item mem touch
-  rcases second item mem touch with paid | ⟨source, sourceMem, same, sourceTouch, keep⟩
-  · exact Or.inl paid
-  rcases first source sourceMem sourceTouch with paid | ⟨root, rootMem, same', rootTouch, keep'⟩
-  · exact Or.inl (keep paid)
-  exact Or.inr ⟨root, rootMem, same'.trans same, rootTouch, fun h => keep (keep' h)⟩
 
 /-- When the original request retains the origins, the preparation retains
 their contributions. -/

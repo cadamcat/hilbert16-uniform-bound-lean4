@@ -1,20 +1,13 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.Isolation
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.SourceEnvelopePackage
+import Hilbert16.PackageProofs.FiniteChildIsolation.PieceEvaluation
+import Hilbert16.ZeroTargets.AnalyticDepth
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.ChildOldJoinErrors
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Hilbert16.ZeroTargets.SelectedTest
 import Hilbert16.ZeroTargets.DetGap
 import Hilbert16.ZeroTargets.ExpAbsorb
 import Hilbert16.ZeroTargets.GapDivergence
 import Hilbert16.ZeroTargets.Pending.DecayConvert
-import Hilbert16.ZeroTargets.SelectedTest
 /-
 Zero subtrees: parent values from child values on the real ray.
 
@@ -92,8 +85,6 @@ theorem parentValue_norm_of_realIdentity {Tag : Type} {m n k : ℕ}
         * Real.exp (-c * (((G₀.test.geometry.determination sign C.firstBand).scale p
           (((u : ℝ)) : ℂ)).re)) := by rw [← hn]
 
-#print axioms parentValue_norm_of_realIdentity
-
 /-- Child packet norms from raw growth in absorb-ready form. -/
 theorem childGrowth_normBound {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -143,8 +134,6 @@ theorem childGrowth_normBound {Tag : Type} {m n k : ℕ}
         rw [Real.exp_add]
         ring
 
-#print axioms childGrowth_normBound
-
 /-- Arbitrary parent decay from transfer, growth and absorption inputs. -/
 theorem prelimBound_of_transfer {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -170,70 +159,6 @@ theorem prelimBound_of_transfer {Tag : Type} {m n k : ℕ}
   refine ⟨M, hMpos, fun u hu => ?_⟩
   rw [hident u hu]
   exact hM u hu
-
-#print axioms prelimBound_of_transfer
-
-/-- Transfer factors convert to path currency with adjusted exponent. -/
-theorem transfer_in_pathScales {Gv Nv D Pv a : ℝ} (ha0 : 0 < a) (hNv : 0 ≤ Nv)
-    (hident : Gv = Nv * Real.exp (-a * D))
-    (hconv : Pv ≤ Real.exp 1 * D) :
-    Gv ≤ Nv * Real.exp (-(a / Real.exp 1) * Pv) := by
-  have epos : (0 : ℝ) < Real.exp 1 := Real.exp_pos _
-  have h1 : (a / Real.exp 1) * Pv ≤ (a / Real.exp 1) * (Real.exp 1 * D) :=
-    mul_le_mul_of_nonneg_left hconv (div_nonneg ha0.le epos.le)
-  have h2 : (a / Real.exp 1) * (Real.exp 1 * D) = a * D := by
-    have ene : Real.exp (1 : ℝ) ≠ 0 := Real.exp_ne_zero 1
-    field_simp
-  have h3 : (a / Real.exp 1) * Pv ≤ a * D := by
-    calc (a / Real.exp 1) * Pv
-        ≤ (a / Real.exp 1) * (Real.exp 1 * D) := h1
-      _ = a * D := h2
-  have h4 : -a * D ≤ -(a / Real.exp 1) * Pv := by linarith
-  calc Gv = Nv * Real.exp (-a * D) := hident
-    _ ≤ Nv * Real.exp (-(a / Real.exp 1) * Pv) :=
-        mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h4) hNv
-
-#print axioms transfer_in_pathScales
-
-/-- Growth bounds convert to path currency with retuned constant. -/
-theorem growth_in_pathScales {Nv E C R D Pv : ℝ} (hE : 0 ≤ E)
-    (hbound : Nv ≤ E * Real.exp (C * R))
-    (hrate : R = D) (hconv : D ≤ Real.exp 1 * Pv) (hC : 0 ≤ C) :
-    Nv ≤ E * Real.exp ((C * Real.exp 1) * Pv) := by
-  have h1 : C * R ≤ (C * Real.exp 1) * Pv := by
-    rw [hrate]
-    calc C * D ≤ C * (Real.exp 1 * Pv) :=
-      mul_le_mul_of_nonneg_left hconv hC
-      _ = (C * Real.exp 1) * Pv := (mul_assoc _ _ _).symm
-  calc Nv ≤ E * Real.exp (C * R) := hbound
-    _ ≤ E * Real.exp ((C * Real.exp 1) * Pv) :=
-        mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h1) hE
-
-#print axioms growth_in_pathScales
-
-/-- Arbitrary decay from path-currency transfer, growth and ratio inputs. -/
-theorem prelimBound_of_pathScales {f g : ℝ → ℂ} {S₀ S₁ : ℝ → ℝ} {start : ℝ}
-    {N a E Cc : ℝ} (_hN : 0 < N) (ha : N * Real.exp 1 < a)
-    (hE : 0 < E) (hCc : 0 < Cc)
-    (htransfer : ∀ u, start ≤ u → ‖g u‖
-      ≤ ‖f u‖ * Real.exp (-(a / Real.exp 1) * S₀ u))
-    (hgrowth : ∀ u, start ≤ u → ‖f u‖
-      ≤ E * Real.exp ((Cc * Real.exp 1) * S₁ u))
-    (hratio : ∀ u, start ≤ u → (Cc * Real.exp 1) * S₁ u
-      ≤ (((a / Real.exp 1) - N) / 2) * S₀ u)
-    (hnonneg : ∀ u, start ≤ u → 0 ≤ S₀ u) :
-    ∃ M, 0 < M ∧ ∀ u, start ≤ u →
-      ‖g u‖ ≤ M * Real.exp (-N * S₀ u) := by
-  have epos : (0 : ℝ) < Real.exp 1 := Real.exp_pos _
-  have ha' : N < a / Real.exp 1 := by
-    rwa [lt_div_iff₀ epos]
-  have hC' : 0 < Cc * Real.exp 1 := mul_pos hCc epos
-  obtain ⟨M, hMpos, hM⟩ := exp_decay_absorb hC' ha' hE hnonneg hratio hgrowth
-  refine ⟨M, hMpos, fun u hu => ?_⟩
-  calc ‖g u‖ ≤ ‖f u‖ * Real.exp (-(a / Real.exp 1) * S₀ u) := htransfer u hu
-    _ ≤ M * Real.exp (-N * S₀ u) := hM u hu
-
-#print axioms prelimBound_of_pathScales
 
 /-- Child determination scales are small multiples of parent determination
 scales through the common path. -/
@@ -289,8 +214,6 @@ theorem childDet_ratio_via_commonPath {Tag : Type} {m n k : ℕ}
         * (((G₀.test.geometry.determination sign j₀).scale p
           (((u : ℝ)) : ℂ)).re) := by ring
 
-#print axioms childDet_ratio_via_commonPath
-
 /-- Absorption-ready ratio from eventually room, error and little-o inputs. -/
 theorem absorbRatio_of_eventually {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -342,8 +265,6 @@ theorem absorbRatio_of_eventually {Tag : Type} {m n k : ℕ}
     field_simp
   rwa [heq] at hratio
 
-#print axioms absorbRatio_of_eventually
-
 /-- Raw growth at an isolated child: the coupled growth bound propagated
 through the isolated inner joins of the child coupling. No proxy family is
 needed for the raw bound. Source: 03-separation.tex:435–500. -/
@@ -355,7 +276,5 @@ noncomputable def childGrowth_of_control {Tag : Type} {m n k : ℕ}
     (I : ChildIsolation Gₚ c earlier hp) :
     CoupledGrowth I.next.coupled :=
   (Separation.exists_coupled_raw_growth I.next.coupled I.next.control).some
-
-#print axioms childGrowth_of_control
 
 end Hilbert16.ZeroTargets

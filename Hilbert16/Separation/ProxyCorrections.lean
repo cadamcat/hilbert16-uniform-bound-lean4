@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Envelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.LogCorrection
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 /-!
 Compatible retained logarithms and the independently corrected preceding
 logarithm share one forward cut and one vanishing error modulus. These
@@ -145,43 +131,4 @@ theorem exists_coupled_proxy_corrections_on_ready_cuts (G : CoupledFamily A E p 
     obtain ⟨_, _, _, _, _, _, hcut⟩ := hretainedOn r hr
     exact hcut z
 
-/-- The coupled corrections on all sufficiently late cuts, obtained from
-the common cut floor, the member window and eventual readiness. -/
-theorem exists_coupled_proxy_corrections (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ (far : CoupledFarThreshold G) (K : ℝ) (error : VanishingModulus), 0 < K ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ start : ℝ, 0 ≤ start ∧ ∀ ub : ℝ, start ≤ ub →
-        let U := fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p ∩
-          {z : ℂ | ub < z.re}
-        (∀ z ∈ U, far.threshold.Ready (A.test i).path z.re) ∧
-        (∀ r : Fin m, p ≤ r → AnalyticOnNhd ℂ (correctedFullCoupledRate G i ub r) U) ∧
-        (∀ r : Fin m, p ≤ r ∨ r.val + 1 = p.val →
-          AnalyticOnNhd ℂ (correctedCoupledLogarithm G i ub r) U) ∧
-        (∀ r z, p ≤ r → z ∈ U → Complex.exp (correctedCoupledLogarithm G i ub r z) =
-          correctedFullCoupledRate G i ub r z) ∧
-        (∀ r z, p ≤ r → z ∈ U →
-          ‖correctedFullCoupledRate G i ub r z - fullCoupledRate G i r z‖ ≤ error.value z.re) ∧
-        (∀ r z, p ≤ r ∨ r.val + 1 = p.val → z ∈ U →
-          ‖correctedCoupledLogarithm G i ub r z - fullRawLog G i r z‖ ≤ error.value z.re) ∧
-        (∀ r z, p ≤ r →
-          ‖correctedFullCoupledRate G i ub r z - fullCoupledRate G i r z‖ ≤
-            K * Real.exp (-ub)) := by
-  obtain ⟨far, K, error, cutFloor, hK, hcutFloor, hQ, hcorrection⟩ :=
-    exists_coupled_proxy_corrections_on_ready_cuts G Q
-  refine ⟨far, K, error, hK, hQ, ?_⟩
-  intro i
-  obtain ⟨readyStart, hreadyStart⟩ :=
-    eventually_atTop.mp (eventually_ready_coupledFarThreshold far i)
-  refine ⟨max (max cutFloor readyStart) ((A.test i).workingAnchor - R.backstep),
-    hcutFloor.trans ((le_max_left _ _).trans (le_max_left _ _)), ?_⟩
-  intro ub hub
-  have hub' := (le_max_left _ _).trans hub
-  exact hcorrection i ub ((le_max_left _ _).trans hub') ((le_max_right _ _).trans hub)
-    (fun u hu => hreadyStart u ((le_max_right _ _).trans (hub'.trans hu)))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_coupled_proxy_corrections
-
-#print axioms Hilbert16.Separation.exists_coupled_proxy_corrections_on_ready_cuts

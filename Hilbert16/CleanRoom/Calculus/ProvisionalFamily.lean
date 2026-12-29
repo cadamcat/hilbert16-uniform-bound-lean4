@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.HigherTaylorControl
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 import Hilbert16.CleanRoom.Calculus.PrescribedFamily
 import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.HigherTaylorControl
 /-! # The provisional family
 
 The provisional tests over the members of a tuned family, at far columns and over strip tests which are slow about
@@ -28,7 +9,6 @@ are the Taylor polynomials of the real backgrounds of the curves.
 Source: `02-flags.tex:289–364,581–697,729–835`; `03-separation.tex:114–147`; `04-calculus.tex:46–77,705–786,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

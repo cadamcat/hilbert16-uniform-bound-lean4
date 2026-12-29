@@ -1,11 +1,6 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
 import Hilbert16.AdditiveA.FormalSlopeGevrey
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
 import Hilbert16.AdditiveA.Pending.SchwarzOrder
 import Hilbert16.AdditiveA.Pending.SlopeResidualOrder
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The slope truncation residual at small `h` -/
 
 noncomputable section

@@ -1,76 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceJets
-import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceDefects
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RetainedSourceProduct
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedPointGrowth
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.ExponentialMonomial.Pending.AmbientSourceExponential
-import Hilbert16.ExponentialMonomial.Pending.ExpJetFormShape
-import Hilbert16.ExponentialMonomial.Pending.ExponentialSourceFormSpec
-import Hilbert16.ExponentialMonomial.Pending.LiftedSourceRepresentative
-import Hilbert16.ExponentialMonomial.Pending.RetainedFactorNumericalThreshold
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.ExponentialMonomial.SourceJetForms
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorRoomPoint
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.OpenSymbolDemandFloor
-import Hilbert16.OwningSymbols.Pending.SymbolDemandFloor
-import Hilbert16.OwningSymbols.Pending.SymbolDemandItemFits
-import Hilbert16.OwningSymbols.Pending.SymbolDemandMono
-import Hilbert16.OwningSymbols.Pending.SymbolDemandShape
-import Hilbert16.OwningSymbols.Pending.SymbolDemandSpec
-import Hilbert16.OwningSymbols.Pending.SymbolEvalWeaken
-import Hilbert16.OwningSymbols.Pending.SymbolEvaluation
-import Hilbert16.OwningSymbols.Pending.WordBoundShape
-import Hilbert16.OwningSymbols.SymbolApprox
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolDemand
 import Hilbert16.OwningSymbols.SymbolJets
+import Hilbert16.OwningSymbols.SymbolApprox
+import Hilbert16.OwningSymbols.Pending.SymbolEvalWeaken
+import Hilbert16.ExponentialMonomial.Pending.RetainedFactorNumericalThreshold
 import Hilbert16.OwningSymbols.SymbolSourceOrigins
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-!
 # Band estimates of a dependent owning symbol
 
@@ -1840,66 +1773,6 @@ theorem symbolSources_with_retainedOrigins_exists (hdep : i ∉ Set.range F.free
     exact ⟨item.base, item.base_member, item.base_sign, item.base_band,
       item.mechanism_heq, item.cost_eq, item.precision_eq, item.costLower_eq, item.active_subset⟩
 
-/-- Forgetting the retained origins gives the original source existence statement. -/
-theorem symbolSources_exists (hdep : i ∉ Set.range F.freeNode) :
-    ∀ (BA : BandAtlas (symbolBandData C D i hi slot σ hsource)) (R : PacketRequest m n k b)
-      (hR : PrefixTailRequest i 0 R), TailUsesGuarded R →
-      ∀ (W : PacketRequest m n k b) (hW : (symbolDemand C i hi R).Refines W)
-      (ι : Type) (A : ControlledPacketTests F b W ι)
-      (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-      PacketLabelGrowth A E (symbolDemand C i hi R) K →
-      ∃ Hs : RateThreshold m, (∀ e ∈ Hs.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∃ (count : ℕ) (prec P reserve : ℝ), 0 < prec ∧ 0 < reserve ∧ reserve < 1 ∧
-      ∀ H : RateThreshold m, (∀ e ∈ B.threshold.comparisons, e ∈ H.comparisons) →
-        (∀ e ∈ Hs.comparisons, e ∈ H.comparisons) →
-        ∃ sources : ∀ a sign (j : Fin m) α, (bandPart i 0 R).RequestedMainLabel sign ⟨j.castSucc, α⟩ →
-            ∀ word ∈ (bandPart i 0 R).derivatives, ∀ direction,
-              TailSourcesOn (symbolEval C D i hi slot σ hsource BA R hR W hW (A.test a) (E a))
-                sign j α word direction H,
-          (∀ a sign j α ha word hw direction,
-            (sources a sign j α ha word hw direction).count ≤ count) ∧
-          (∀ a sign j α ha word hw direction q,
-            prec ≤ ((sources a sign j α ha word hw direction).source q).precision) ∧
-          (∀ a sign j α ha word hw direction q,
-            ((sources a sign j α ha word hw direction).source q).prefactor ≤ P) ∧
-          (∀ a sign j α ha word hw direction q,
-            prec ≤ ((sources a sign j α ha word hw direction).source q).costLower) ∧
-          (∀ a sign j α ha word hw direction q,
-            ((sources a sign j α ha word hw direction).source q).mechanism.joinIndex = none →
-            ∃ s : PacketSourceIndex B.toUniformPacketBounds, s.term.mechanism.joinIndex = none ∧
-              s.member = a ∧ s.sign = sign ∧ s.band = j ∧
-              ∀ z ∈ ((A.test a).geometry.room sign j).domain, H.Ready (A.test a).path z.re →
-                ((sources a sign j α ha word hw direction).source q).value z ≠ 0 →
-                  z ∈ s.active ∧
-                    ((sources a sign j α ha word hw direction).source q).cost z = s.term.cost z) ∧
-          (∀ a sign j α ha word hw direction q (j' : Fin m),
-            ((sources a sign j α ha word hw direction).source q).mechanism.joinIndex = some j' →
-            ∃ s : PacketSourceIndex B.toUniformPacketBounds, s.term.mechanism.joinIndex = some j' ∧
-              s.member = a ∧ s.sign = sign ∧ s.band = j ∧
-              (∀ z ∈ ((A.test a).geometry.room sign j).domain, H.Ready (A.test a).path z.re →
-                ((sources a sign j α ha word hw direction).source q).value z ≠ 0 →
-                  z ∈ s.active) ∧
-              B.joinReserve * (s.term.precision * s.term.costLower) ≤
-                reserve * (((sources a sign j α ha word hw direction).source q).precision *
-                  ((sources a sign j α ha word hw direction).source q).costLower)) ∧
-          (∀ a sign j α ha word hw direction q (c : C.Cutoff) r hr hd hl cos hc,
-            ((sources a sign j α ha word hw direction).source q).mechanism =
-              SourceMechanism.cutoff c r hr hd hl cos hc →
-            ∃ s : PacketSourceIndex B.toUniformPacketBounds,
-              (∃ r' hr' hd' hl' cos' hc', s.term.mechanism = SourceMechanism.cutoff c r' hr' hd' hl' cos' hc') ∧
-              s.member = a ∧ s.sign = sign ∧ s.band = j ∧
-              ∀ z ∈ ((A.test a).geometry.room sign j).domain, H.Ready (A.test a).path z.re →
-                ((sources a sign j α ha word hw direction).source q).value z ≠ 0 →
-                  z ∈ s.active ∧
-                    ((sources a sign j α ha word hw direction).source q).cost z = s.term.cost z) := by
-  intro BA R hR hG W hW ι A E B K hK
-  obtain ⟨Hs, hHs, count, prec, P, reserve, hprec, hres0, hres1, hcommon, hreserve, hsrc⟩ :=
-    symbolSources_with_retainedOrigins_exists C D i hi slot σ hsource hdep BA R hR hG W hW ι A E B K hK
-  refine ⟨Hs, hHs, count, prec, P, reserve, hprec, hres0, hres1, ?_⟩
-  intro H hHB hHS
-  obtain ⟨sources, hcount, hprecs, hpref, hcost, hbase, hjoin, hrule, horigins⟩ := hsrc H hHB hHS
-  exact ⟨sources, hcount, hprecs, hpref, hcost, hbase, hjoin, hrule⟩
-
 open Hilbert16.ExponentialMonomial in
 /-- Label bounds of the owning symbol along every family with the packet's
 differentiated bounds: growth, safe columns, sources pulled back from the
@@ -2169,22 +2042,6 @@ theorem symbolLabelBounds_with_retainedOrigins_exists (hdep : i ∉ Set.range F.
         linarith)
   · exact ⟨reserve, hcommon, hreserve, horigins⟩
 
-open Hilbert16.ExponentialMonomial in
-/-- Forgetting retained origins gives the original label-bound existence statement. -/
-theorem symbolLabelBounds_exists (hdep : i ∉ Set.range F.freeNode) :
-    ∀ (BA : BandAtlas (symbolBandData C D i hi slot σ hsource)) (R : PacketRequest m n k b)
-      (hR : PrefixTailRequest i 0 R), TailUsesGuarded R →
-      ∀ (W : PacketRequest m n k b) (hW : (symbolDemand C i hi R).Refines W)
-      (ι : Type) (A : ControlledPacketTests F b W ι)
-      (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-      PacketLabelGrowth A E (symbolDemand C i hi R) K →
-        Nonempty (TailLabelBoundsOn (bandPart i 0 R) BA.atlas A E B
-          (fun a => symbolEval C D i hi slot σ hsource BA R hR W hW (A.test a) (E a))) := by
-  intro BA R hR hG W hW ι A E B K hK
-  obtain ⟨paired⟩ := symbolLabelBounds_with_retainedOrigins_exists C D i hi slot σ hsource hdep
-    BA R hR hG W hW ι A E B K hK
-  exact ⟨paired.val⟩
-
 /-- Transport of a representative at a point along an equality of lifted functions. -/
 def repAtOfEq {d : ℕ} {f g : LiftedFunction Tag d} (h : f = g) {t : Tag}
     {x : ComplexSpace d} (r : RepresentativeAt g t x) : RepresentativeAt f t x := h ▸ r
@@ -2419,68 +2276,6 @@ theorem symbolTransitions_exists_items (hdep : i ∉ Set.range F.freeNode) :
           mul_le_mul_of_nonneg_right (le_abs_self _) (Real.exp_pos _).le
       _ ≤ K' * Real.exp (-M * Y) :=
           mul_le_mul hKt hexp (Real.exp_pos _).le ((abs_nonneg _).trans hKt)
-
-open Hilbert16.ExponentialMonomial in
-/-- The band-`i` transitions of the owning symbol; old form. Source: 04-calculus.tex:101–109,141–158,315–390. -/
-theorem symbolTransitions_exists (hdep : i ∉ Set.range F.freeNode) :
-    ∃ sideNeed : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), sideNeed (R.raiseSideWeight W) K = sideNeed R K) ∧
-      (∀ (R : PacketRequest m n k b) c (hc : R.backstep ≤ c) K,
-        sideNeed (R.withBackstep c hc) K = sideNeed R K) ∧
-      ∀ (BA : BandAtlas (symbolBandData C D i hi slot σ hsource)) (R : PacketRequest m n k b)
-        (hR : PrefixTailRequest i 0 R), TailUsesGuarded R →
-        ∀ (W : PacketRequest m n k b) (hW : (symbolDemand C i hi R).Refines W)
-        (ι : Type) (A : ControlledPacketTests F b W ι)
-        (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-        PacketLabelGrowth A E (symbolDemand C i hi R) K → sideNeed R K ≤ R.minimumSideWeight →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (bandPart i 0 R).transitions,
-              TailTransitionOn (bandPart i 0 R) BA.atlas A E
-                (fun a => symbolEval C D i hi slot σ hsource BA R hR W hW (A.test a) (E a)) t H K') := by
-  obtain ⟨sideNeed, a, b', -, c⟩ := symbolTransitions_exists_items C D i hi slot σ hsource hdep
-  exact ⟨sideNeed, a, b', c⟩
-
-/-- The band estimates of every grafted atlas of the owning symbol.
-Source: 04-calculus.tex:101–158,315–390. -/
-theorem symbolBandEstimates (hdep : i ∉ Set.range F.freeNode)
-    (BA : BandAtlas (symbolBandData C D i hi slot σ hsource)) : Nonempty (BandRootEstimates BA) := by
-  obtain ⟨growth, hgr, hgs, hgrowth⟩ := symbolGrowth_exists C D i hi slot σ hsource hdep
-  obtain ⟨sideNeed, hsn, _, htr⟩ := symbolTransitions_exists C D i hi slot σ hsource hdep
-  have spec := symbolDemand_spec C i hi
-  refine ⟨{
-    demand := fun R _ => symbolDemand C i hi R
-    demand_root := fun R _ sign => spec.root R sign
-    demand_guarded := fun R _ h => spec.guarded R h
-    demand_band := fun R _ => spec.band R
-    demand_only := fun R _ => spec.only R
-    demand_loose := fun R _ => spec.loose R
-    demand_orders := fun R _ => ⟨rfl, rfl⟩
-    demand_raiseSideWeight := fun R _ W => spec.raiseSideWeight R W
-    demand_transitions := fun L R _ _ => symbolDemand_transitions C i hi L R
-    demand_growthExtension := fun L R _ _ h => spec.growthExtension L R h
-    demand_mono := fun _ _ _ _ h => symbolDemand_mono C i hi h
-    demand_itemFits := (symbolDemand_itemFits C i hi).elim fun X hX => ⟨X, fun L R _ _ h => hX L R h⟩
-    demand_floor := (symbolDemand_open_floor C C.labelDomains_open C.useDomains_open i hi).elim fun Lst h => ⟨Lst, h.1, h.2.1, fun E _ hE => h.2.2 E hE⟩
-    evaluate := fun R hR W hW T E => symbolEval C D i hi slot σ hsource BA R hR W hW T E
-    evaluate_weaken := fun R hR W W' hW hW' h hB T E =>
-      symbolEvaluation_weaken C D i hi slot σ hsource BA R hR W W' hW hW' h hB T E
-    demand_sameShape := fun _ _ _ _ h => symbolDemand_sameShape C i hi h
-    growth_sameShape := hgs
-    growth := growth
-    growth_raiseSideWeight := hgr
-    growthOfBase := hgrowth BA
-    sideNeed := sideNeed
-    sideNeed_raiseSideWeight := hsn
-    bounds := ?_ }⟩
-  intro R hR hG W hW ι A E B K hK hside
-  obtain ⟨LB⟩ := symbolLabelBounds_exists C D i hi slot σ hsource hdep BA R hR hG W hW ι A E B K hK
-  obtain ⟨H, hH, K', ⟨hT⟩⟩ := htr BA R hR hG W hW ι A E B K hK hside
-  exact ⟨{
-    toTailLabelBoundsOn := LB
-    transitionThreshold := H
-    transitionThreshold_expressions := hH
-    transitionConstant := K'
-    transition := hT }⟩
 
 end
 

@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.InsertLogarithm.LogRelations
 /-!
 # Converting a free scale into a dependent scale

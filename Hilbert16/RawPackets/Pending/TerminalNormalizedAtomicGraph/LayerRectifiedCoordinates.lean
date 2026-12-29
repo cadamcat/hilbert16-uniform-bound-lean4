@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseFlowReference
 import Hilbert16.TerminalModels.HolomorphicStableRoom
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseFlowReference
 /-! # Independent slow coordinates for the rectified layer equation -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels

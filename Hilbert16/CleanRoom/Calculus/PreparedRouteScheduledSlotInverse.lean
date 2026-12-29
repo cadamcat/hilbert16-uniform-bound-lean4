@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalStep
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotDirection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalStep
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotTurn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
 /-! # The inverse estimate for the normalizing affine change -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -82,9 +64,6 @@ theorem affine_step : ScheduledPhysicalStep U.chain.endpoint H.endpoint U.input 
     exact block_round_trip U.L v
   · rw [pow_zero, inv_one, mul_one]
     exact J.le_of_opNorm_le (le_add_of_nonneg_right one_pos.le) v
-
-#print axioms affine_derivative
-#print axioms affine_step
 
 end ScheduledDirection
 

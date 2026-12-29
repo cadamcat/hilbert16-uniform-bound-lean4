@@ -1,40 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BandTerms
-import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.RawTerms
 import Hilbert16.CleanRoom.TailTerms
 import Hilbert16.CleanRoom.TaylorTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
 /-! # The later monomial in a retained scale -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -86,8 +54,5 @@ theorem CoefficientTerms.monomial (C : PacketCore T F n b) (D : PacketData C)
     obtain ⟨le,_⟩ := h
     exact HasTerms.displayed C γ _ _ s ⟨d,α⟩ (hp.trans_le le)
   · exact HasTerms.constant 0
-
-#print axioms HasTerms.displayed
-#print axioms CoefficientTerms.monomial
 
 end Hilbert16.CleanRoom.Calculation

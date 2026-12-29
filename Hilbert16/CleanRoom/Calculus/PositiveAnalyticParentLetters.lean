@@ -1,20 +1,7 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLastBand
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # The members' transitions at the parent letters
 
 A parent letter of a prefix is a letter of a completed word of the prefix, or the nonzero prefix of a letter of a completed
@@ -26,7 +13,6 @@ The raised budget exceeds the budget by the longest completed word times the gro
 which bounds one minus every child of every member prefix (`PositiveAnalytic.one_sub_child_le_parentGrowthMargin`).
 Source: `04-calculus.tex:285–306,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -93,14 +79,6 @@ theorem parentLetters_mem_sourcePrefixes {sign : Bool} {j : Fin m} {μ : Space j
     List.mem_toFinset.mpr (List.mem_filter.mpr ⟨List.mem_map.mpr ⟨_, List.get_mem _ _, rfl⟩, by simpa using hne⟩),
     rfl⟩
 
-/-- The demand of the frame and the members asks the members' transition at every parent letter of a transition of
-the output, at the raised budget. -/
-theorem parentLetter_mem_memberTransitions {t : TransitionRequest m} {S : Finset ℝ} {i : Fin s}
-    {ν : Retest.FlagExponent t.band.val} (hν : ν ∈ parentLetters A t.sign t.band t.prefixValues S i) :
-    (⟨t.sign, t.band, exponentCoordinates t.band.val ν, memberBudget A t⟩ : TransitionRequest m) ∈
-      memberTransitions A t :=
-  List.mem_map.mpr ⟨_, Finset.mem_toList.mpr (parentLetters_mem_sourcePrefixes hν), rfl⟩
-
 /-- The demand of the frame and the members asks the members' transition at the zero prefix of the band of every
 transition of the output, at the raised budget. -/
 theorem zero_mem_memberTransitions (t : TransitionRequest m) :
@@ -154,9 +132,3 @@ theorem memberBudget_ge (t : TransitionRequest m) :
   linarith
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.parentLetters_mem_sourcePrefixes
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.parentLetter_mem_memberTransitions
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.zero_mem_memberTransitions
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.one_sub_child_le_parentGrowthMargin
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberBudget_ge

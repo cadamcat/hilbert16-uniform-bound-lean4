@@ -1,9 +1,8 @@
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.Instances.Real.Lemmas
-import Hilbert16.Preparation.Statements
+import Hilbert16.SetCells.OMinimal.Statements
 import Hilbert16.SetCells.OMinimal.Definability
 import Hilbert16.SetCells.OMinimal.FiberEnumeration
-import Hilbert16.SetCells.OMinimal.Statements
 /-!
 # Fiber frontiers and their repeated minima
 

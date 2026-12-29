@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LeftSlackControl
 import Hilbert16.CleanRoom.Calculus.LeftSlackRules
 /-! # Growth of the logarithms and the gaps of the caps
@@ -12,7 +9,6 @@ fixed part of the smaller of two quantities: its value at the column, shrunk by 
 and its value a further step back, grown by the exponential of the growth of the leading child in between.
 Source: `02-flags.tex:305–336,389–404`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -159,9 +155,5 @@ theorem cap_gap_back {l next child : Fin k} {x₀ t : ℝ} (tpos : 0 < t) (xpos 
           rwa [Real.exp_zero] at h
         linarith
     _ ≤ y s * (1 - Real.exp (-(x s / y s))) := cap_ge_min xs0 (ypos s)
-
-#print axioms cap_ge_min
-#print axioms referenceLog_back
-#print axioms cap_gap_back
 
 end Hilbert16.CleanRoom.LeftSlack

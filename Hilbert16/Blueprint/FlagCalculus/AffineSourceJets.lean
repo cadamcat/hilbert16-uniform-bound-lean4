@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandAnalytic
 /-! # Independent jets of original affine source functions -/
 
 noncomputable section
@@ -65,22 +60,5 @@ theorem coordinate_nonempty_jet {d : ℕ} (j : Fin d)
         (fun x : ComplexSpace d => x j)) x _ = 0
       rw [hv, fderiv_const_apply]
       rfl
-
-/-- All independent coordinate jets are bounded by a bound for the value
-and one. This bound is independent of the derivative word's length.
-Source: 04-calculus.tex:95–127. -/
-theorem coordinate_jet_bound {d : ℕ} (j : Fin d) (word : List (ComplexDerivativeSlot d))
-    (x : ComplexSpace d) (M : ℝ) (hM : 1 ≤ M) (hx : ‖x j‖ ≤ M) :
-    ‖complexIndependentJet word (fun y : ComplexSpace d => y j) x‖ ≤ M := by
-  by_cases hword : word = []
-  · simpa only [hword, complexIndependentJet] using hx
-  · obtain ⟨v, hv, hnorm⟩ := coordinate_nonempty_jet j word hword
-    rw [hv]
-    exact hnorm.trans hM
-
-#print axioms LiftedEvaluation.originalSourceJets
-#print axioms coordinate_first_jet
-#print axioms coordinate_nonempty_jet
-#print axioms coordinate_jet_bound
 
 end Hilbert16.Blueprint

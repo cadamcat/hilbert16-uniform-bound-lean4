@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SeriesRepetition
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Direct factor costs from original retained repetition counts -/
 
 noncomputable section

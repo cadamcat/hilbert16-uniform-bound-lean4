@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Real jet and Taylor controls on scalar domains -/
 
 namespace Hilbert16.Blueprint
@@ -69,23 +68,5 @@ theorem ScalarFullRealControls.toForward {ι : Type} {N : ℕ}
     {scalar : ι → OrdinaryTest 1 (0 : Space 1) N} (h : ScalarFullRealControls scalar)
     (forward : ι → ℝ) : ScalarForwardRealControls scalar forward :=
   fun M => (h M).map fun C => C.toForward forward
-
-/-- Forward controls from given starts hold from any later starts. -/
-def ScalarForwardRealControlData.mono {ι : Type} {N : ℕ}
-    {scalar : ι → OrdinaryTest 1 (0 : Space 1) N} {forward forward' : ι → ℝ} {M : ℕ}
-    (C : ScalarForwardRealControlData scalar forward M) (h : ∀ i, forward i ≤ forward' i) :
-    ScalarForwardRealControlData scalar forward' M where
-  constant := C.constant
-  constant_positive := C.constant_positive
-  smallJets := C.smallJets
-  real_jet_bound i a ha u hu hf := C.real_jet_bound i a ha u hu ((h i).trans hf)
-  positive_jet_small i a ha hM u hu hf := C.positive_jet_small i a ha hM u hu ((h i).trans hf)
-  comparison i u v huv hf := C.comparison i u v huv ((h i).trans hf)
-
-theorem ScalarForwardRealControls.mono {ι : Type} {N : ℕ}
-    {scalar : ι → OrdinaryTest 1 (0 : Space 1) N} {forward forward' : ι → ℝ}
-    (C : ScalarForwardRealControls scalar forward) (h : ∀ i, forward i ≤ forward' i) :
-    ScalarForwardRealControls scalar forward' :=
-  fun M => (C M).map fun D => D.mono h
 
 end Hilbert16.Blueprint

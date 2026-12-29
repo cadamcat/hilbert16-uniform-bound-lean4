@@ -1,29 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
+import Hilbert16.Separation.Pending.CoupledPieceEvaluation
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.Separation.ChildCollarChoice
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.FamilyCoupling
 import Hilbert16.Separation.Pending.ChildIsolationEstimate
+import Hilbert16.Separation.FamilyCoupling
 import Hilbert16.Separation.Pending.ChildRequestExtension
-import Hilbert16.Separation.Pending.CoupledPieceSmooth
 import Hilbert16.Separation.Pending.ReadyFilterAtTop
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The join error at the new join of a child coupling
 
@@ -285,4 +265,3 @@ theorem child_new_join_error {p : Fin m} {ell : Space m} (G : SelectedCoupledPre
   exact hisob
 
 end Hilbert16.Separation
-

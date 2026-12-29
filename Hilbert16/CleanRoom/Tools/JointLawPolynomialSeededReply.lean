@@ -1,19 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.JointLaw
+import Hilbert16.CleanRoom.Calculus.FrameRateLosses
+import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
 import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeed
+import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
+import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
 /-! # The polynomial reply with compatible retained cutoffs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

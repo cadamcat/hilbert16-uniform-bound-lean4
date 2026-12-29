@@ -1,37 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalTubeTaylorClock
-import Hilbert16.Separation.BlockBoundary
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.BoundaryFreeTube
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.FreeGapPaths
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RateTransport
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.RemainderOscillation
-import Hilbert16.Separation.SideWidth
-import Hilbert16.Separation.TowerTaylor
-import Hilbert16.Separation.TowerTaylorStep
-import Hilbert16.Separation.UncappedFreeTube
+import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
 /-! # Clock bounds of tube geometry and rate transport
 
 Source: `03-separation.tex:957–1004,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -461,12 +433,5 @@ theorem exists_coupled_rectangle_rate_transport_threshold_clockWithin (base : Co
     nlinarith only [mul_le_mul_of_nonneg_left hcoordinate hη.le]
   exact (htransport i t hpath hready j u v htu htv).trans
     (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexponent) hrate.le)
-
-#print axioms exists_proxy_side_width_threshold_clockWithin
-#print axioms exists_uncapped_preceding_free_tube_approximation_clockWithin
-#print axioms exists_boundary_preceding_free_tube_approximation_clockWithin
-#print axioms exists_dependent_preceding_tube_bound_clockWithin
-#print axioms exists_coupled_rate_transport_threshold_clockWithin
-#print axioms exists_coupled_rectangle_rate_transport_threshold_clockWithin
 
 end Hilbert16.CleanRoom

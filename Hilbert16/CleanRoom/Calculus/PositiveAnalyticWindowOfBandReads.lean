@@ -1,32 +1,10 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentAdmission
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
+import Hilbert16.AnalyticOperations.LiftedComposition
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmission
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossEvent
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
+import Hilbert16.CleanRoom.Calculus.AngularBandReads
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
 /-! # The analytic window from pointwise angular reads
 
 At a band point the zero prefix has the estimates of its representative. On an owning fringe the
@@ -34,7 +12,6 @@ seam bounds the difference to the next zero prefix. The terminal zero prefix ins
 of its ordinary coefficient. Together these estimates admit the analytic operation on its window.
 Source: `04-calculus.tex:197–205,540–605,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -46,56 +23,6 @@ open scoped BigOperators Topology
 variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {A : PacketTuple C s} {B : ∀ i, ZeroCoefficientData (A.core i)}
   {O R : PacketRequest m n k b} {T : PacketTest F n b O} {K : PacketCore Tag F n b}
-
-/-- At clear points past its lead the angular law gives both a band read and an owning seam to any fixed accuracy.
-Only the rate and gap bounds and the scale floor enter the additional threshold for the seam. -/
-theorem angularBandReads_smallSeams {Tag' : Type} {chart : PacketCore Tag' F n b} {power : ℝ}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag} {W : PacketRequest m n k b}
-    (law : AngularBandReadsAt K chart power mark R W) (hard : FamilyControls m)
-    {ι : Type} (aux : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation K (aux.test i))
-    (controls : aux.WithinControls hard) (taylor : Nonempty (OrdinaryTaylorControl aux W.taylorOrder))
-    (carried : ChartCarries chart power aux) (lifts : ∀ i, (seed i).lift = mark (aux.test i).path.freeLog)
-    {ε : ℝ} (accuracy : 0 < ε) :
-    ∃ (M lead : ℝ) (H : RateThreshold m), 0 < M ∧ 0 ≤ lead ∧
-      (∀ e ∈ H.comparisons, ∃ d ∈ aux.threshold.comparisons, e.1 = d.1) ∧
-      ∀ i sign j z, ClearPoint (aux.test i) sign j z →
-        (aux.test i).workingAnchor - W.backstep + lead < z.re → H.Ready (aux.test i).path z.re →
-        ∃ r : RepresentativeAt (K.raw sign ⟨j.castSucc, 0⟩) ((seed i).lift sign j) ((aux.test i).input z),
-          BandRead K R M 0 ε (fun q => (aux.test i).path.referenceLog (F.freeNode q) z.re) r ∧
-          (((aux.test i).geometry.room sign j).good z.re < signedHeight sign z →
-            BandSeam K R ε (seed i).lift r) := by
-  obtain ⟨M, p, lead, hM, hp, hn, bands⟩ := law hard
-  obtain ⟨far, common, read⟩ := bands aux seed controls taylor carried lifts 0 ε accuracy
-  obtain ⟨floor, named, scale⟩ := exists_scale_threshold aux (Real.log (M / ε) / p)
-  refine ⟨M, lead 0 ε, ⟨(aux.threshold.comparisons ++ far.comparisons) ++ floor.comparisons⟩,
-    hM, hn 0 ε, ?_, ?_⟩
-  · intro e he
-    rcases List.mem_append.mp he with before | hf
-    · rcases List.mem_append.mp before with old | new
-      · exact ⟨e, old, rfl⟩
-      · exact common.expressions e new
-    · exact named e hf
-  · intro i sign j z clear past h
-    obtain ⟨before, floorReady⟩ := (RateThreshold.ready_append
-      ⟨aux.threshold.comparisons ++ far.comparisons⟩ floor).mp h
-    obtain ⟨baseReady, farReady⟩ := (RateThreshold.ready_append aux.threshold far).mp before
-    obtain ⟨r, band, seam⟩ := read i sign j z clear past
-      ⟨clear.past.le, RateThreshold.Ready.rateReady baseReady, farReady⟩
-    refine ⟨r, band, fun high => ?_⟩
-    set x := (((aux.test i).geometry.determination sign j).scale j z).re
-    have lower : Real.log (M / ε) ≤ p * x := by
-      rw [mul_comm]
-      exact (div_le_iff₀ hp).mp (scale i sign j z clear.usable.1 floorReady)
-    have ratio : M / ε ≤ Real.exp (p * x) := by
-      rw [← Real.exp_log (div_pos hM accuracy)]
-      exact Real.exp_le_exp.mpr lower
-    have small : M * Real.exp (-p * x) ≤ ε := by
-      rw [neg_mul, Real.exp_neg, ← div_eq_mul_inv]
-      apply (div_le_iff₀ (Real.exp_pos _)).mpr
-      simpa only [mul_comm ε] using (div_le_iff₀ accuracy).mp ratio
-    refine ⟨fun next => ?_, fun last w mem => ((seam high).last last w mem).trans small⟩
-    obtain ⟨nextRep, diff⟩ := (seam high).next next
-    exact ⟨nextRep, fun w mem => (diff w mem).trans small⟩
 
 /-- The terminal zero-prefix jet is the jet of the zero coefficient projected to the ordinary inputs. -/
 theorem terminalZeroPrefix_jet_eq (E : PacketEvaluation K T) (sign : Bool) {z : ℂ}
@@ -291,7 +218,3 @@ theorem zeroPrefixWindow_of_bandReads (H : RegularOperation A B) {ι : Type}
     fun i sign d z win valid e w _ len => (control i sign d z win valid).2 e w len⟩, rfl, rfl⟩
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.terminalZeroPrefix_jet_eq
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.zeroPrefixWindow_of_bandReads
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.angularBandReads_smallSeams

@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ContactBins
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
 import Hilbert16.ScalarSubdivision.ContactProfiles
 import Hilbert16.ScalarSubdivision.RealProfileNormalization
+import Hilbert16.ScalarSubdivision.ContactComplexPowers
 /-! # Independent analytic argument maps for contact-clock changes -/
 
 noncomputable section
@@ -87,10 +84,5 @@ theorem contactRealArgumentMap_profiles {a n : ℕ} (b : Fin n → Space a → �
   all_goals
     rw [contact_clock_factorization ht, Real.mul_rpow ht.le hy.le]
     ring
-
-#print axioms contactArgumentMap_analytic
-#print axioms contactArgumentMap_zero
-#print axioms contactArgumentMap_complexify
-#print axioms contactRealArgumentMap_profiles
 
 end Hilbert16.ScalarSubdivision

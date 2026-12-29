@@ -1,11 +1,7 @@
 import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Linear
-import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.OMinimal.CellCharts
-import Hilbert16.SetCells.OMinimal.Definability
 import Hilbert16.SetCells.OMinimal.SetStep
-import Hilbert16.SetCells.OMinimal.Statements
+import Hilbert16.SetCells.OMinimal.CellCharts
 /-!
 # Analytic definable functions on refined cells
 
@@ -31,9 +27,6 @@ open Hilbert16.Preparation Set
 /-- The free projection as a continuous linear map. -/
 def freeProjCLM {N : ℕ} (F : Finset (Fin N)) : Space N →L[ℝ] Space F.card :=
   ContinuousLinearMap.pi (fun i => ContinuousLinearMap.proj (F.orderIsoOfFin rfl i : Fin N))
-
-theorem freeProjCLM_apply {N : ℕ} (F : Finset (Fin N)) (z : Space N) :
-    freeProjCLM F z = freeProj F z := rfl
 
 /-- The bad part of a cell for one definable function. -/
 theorem exists_badPart {N : ℕ} (hΩ : GenericAnalyticity) {C : Set (Space N)}

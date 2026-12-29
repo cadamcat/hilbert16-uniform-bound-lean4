@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.History
 import Hilbert16.CleanRoom.RegimeGraph
-import Hilbert16.CleanRoom.Store
 /-! # An ordinary box from sequential estimates at the selected free inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,7 +55,5 @@ theorem ordinary_box (A : PacketRegimeWitness C) (P : Space (n+k) → Prop)
   obtain ⟨a,ok⟩ := (test B).exists
   rw [eq] at ok
   exact misses (v (s a)) ok
-
-#print axioms ordinary_box
 
 end Hilbert16.CleanRoom

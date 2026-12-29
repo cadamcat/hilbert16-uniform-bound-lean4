@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Elimination.CommonDomains.SourceBlock
-import Hilbert16.Blueprint.Elimination.DeferredFloor.OrdinaryVariation
-import Hilbert16.Blueprint.Elimination.Monomials.AnchorBackgroundJets
 import Hilbert16.Blueprint.Elimination.Monomials.CurrentScaleChart
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCharts.ThresholdTransport
+import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
+import Hilbert16.EliminationNumerics.Basic
+import Hilbert16.EliminationNumerics.Blocks
 import Hilbert16.EliminationNumerics.MonomialTools
 /-!
 # Actual triangular reevaluation under ordinary variation
@@ -58,13 +54,6 @@ theorem reevaluatedScale_dependent (A : FlagSequence F) (q : ℕ) (b : Space m)
   · simp only [dif_pos hij]
   · simp only [dif_neg hij, F.triangular i j (not_lt.mp hij), zero_mul]
 
-/-- The actual background-variation carrier has no unspecified scale choices. -/
-def chartBackgroundVariation (C : CurrentScaleChart F n) : RealBackgroundVariation C.flag where
-  scale := reevaluatedScale C.flag
-  positive := reevaluatedScale_positive C.flag
-  free_fixed := fun q b l => reevaluatedScale_free C.flag q b _ ⟨l, rfl⟩
-  dependent := reevaluatedScale_dependent C.flag
-
 /-- Positive solutions with the same free values and backgrounds agree.
 Source: `02-flags.tex:33–49,192–217`. -/
 theorem triangular_scale_unique (z z' b : Space m)
@@ -89,55 +78,5 @@ theorem triangular_scale_unique (z z' b : Space m)
       · simp only [F.triangular i j (not_lt.mp hij), zero_mul]
     have h := congrArg Real.exp hlog
     simpa only [Real.exp_log (hz i), Real.exp_log (hz' i)] using h
-
-/-- Current chart scales are exactly the reevaluation at their current
-backgrounds, with all old free inputs retained. -/
-theorem ordinary_scales_eq (C : CurrentScaleChart F n) (q : ℕ) {t : Space n}
-    (ht : t ∈ ball (sourceBlock (C.point q)) C.room) :
-    C.scale q (ordinaryVariation C q t) =
-      (chartBackgroundVariation C).scale q (C.background q (ordinaryVariation C q t)) := by
-  have hx := ordinaryVariation_mem C q ht
-  apply triangular_scale_unique (F := F) _ _ (C.background q (ordinaryVariation C q t))
-    (C.positive q _ hx) ((chartBackgroundVariation C).positive q _)
-  · rintro i ⟨l, rfl⟩
-    rw [(chartBackgroundVariation C).free_fixed]
-    have h0 := C.room_inside q _ (mem_ball_self C.room_positive) fun i _ => by
-      rw [dist_self]; exact C.freeRoom_positive q
-    have h := congrFun (C.anchor_scale q) (F.freeNode l)
-    rw [C.free_scale q _ h0] at h
-    rw [C.free_scale q _ hx]
-    simpa only [ordinaryVariation, Fin.append_right] using h
-  · exact C.dependent_scale q _ hx
-  · exact (chartBackgroundVariation C).dependent q _
-
-/-- One actual background box works on every original physical domain. -/
-theorem chart_background_bound (C : CurrentScaleChart F n) :
-    ∃ M : ℝ, 0 < M ∧ ∀ q x, x ∈ C.domain q → ∀ i, |C.background q x i| ≤ M := by
-  obtain ⟨M, hM, hb⟩ := C.background_jets.bounded
-  refine ⟨M, hM, fun q x hx i => ?_⟩
-  have h := hb q x hx
-  rw [norm_iteratedFDeriv_zero] at h
-  exact (norm_le_pi_norm _ i).trans h
-
-/-- Uniform background comparisons transfer to the whole ordinary room,
-whose center may depend on the numerical index. -/
-theorem ordinary_background_eventually (C : CurrentScaleChart F n) {M : ℝ}
-    (hM : ∀ q x, x ∈ C.domain q → ∀ i, |C.background q x i| ≤ M)
-    {P : ℕ × Space m → Prop}
-    (hP : ∀ᶠ p in backgroundVariationFilter m M, P p) :
-    ∀ᶠ q in atTop, ∀ t ∈ ball (sourceBlock (C.point q)) C.room,
-      P (q, C.background q (ordinaryVariation C q t)) := by
-  have h := Filter.eventually_prod_principal_iff.mp hP
-  filter_upwards [h] with q hq t ht
-  exact hq _ (hM q _ (ordinaryVariation_mem C q ht))
-
-#print axioms reevaluatedScale_positive
-#print axioms reevaluatedScale_free
-#print axioms reevaluatedScale_dependent
-#print axioms chartBackgroundVariation
-#print axioms triangular_scale_unique
-#print axioms ordinary_scales_eq
-#print axioms chart_background_bound
-#print axioms ordinary_background_eventually
 
 end Hilbert16.EliminationCharts

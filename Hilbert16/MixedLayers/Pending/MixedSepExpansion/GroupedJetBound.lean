@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.DirectionalCauchy
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.GroupedRemainder
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RemainderBall
-import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.DirectionalCauchy
 /-! # Uniform word-jet bounds for the grouped analytic remainder -/
 
 noncomputable section

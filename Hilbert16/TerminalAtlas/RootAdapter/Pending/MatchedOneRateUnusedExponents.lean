@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.Pending.LayerClockPrimary
+import Hilbert16.Blueprint.PrimitiveFlags
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
 import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
 import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.Retest.FlagInsertion
 /-! # Unused argument coordinates of one-rate retests
 
 A primary clock uses only retained dependent rows. The clock row and
@@ -19,7 +11,6 @@ all those dependent rows vanish at inserted coordinates. These are
 exactly the rows used to form the layer and stable small arguments.
 Source: `04-calculus.tex:1107–1137`, `07-regular.tex:433–459,652–657`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -80,8 +71,5 @@ theorem stableExponent_retest_unused {S : StableSpec} {C : StableCertificate K S
   have lead := rows (stableLeadNode A') (stableLeadCoeff_pos A').ne'
   unfold stableExponent
   split_ifs with h₀ h₁ h₂ index used <;> simp_all [StableRatioUsed]
-
-#print axioms layerExponent_retest_unused
-#print axioms stableExponent_retest_unused
 
 end Hilbert16.OneRateLayers

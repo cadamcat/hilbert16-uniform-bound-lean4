@@ -1,30 +1,11 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
+import Hilbert16.CleanRoom.Calculus.TerminalWeightedUpgradeClock
+import Hilbert16.CleanRoom.Calculus.TerminalMovedColumnsClock
 import Hilbert16.CleanRoom.Calculus.NumberSpeedPremise
 import Hilbert16.CleanRoom.Calculus.NumberWeightedPrecision
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.TerminalMovedColumnsClock
-import Hilbert16.CleanRoom.Calculus.TerminalRatioRecordClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedUpgradeClock
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.ShiftedCopies
-import Hilbert16.Separation.SourceEnvelopePackage
 /-! # The weighted upgrade at prescribed left columns
 
 Source: `03-separation.tex:91–112,799–1058,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,7 +70,5 @@ theorem precedingUpgrade_of_shift_window_clockWithin (Q : CoupledQuantitativeCon
   · rwa [← comparison, hprec]
   · rw [hmargin]
     exact add_le_add_left margin _
-
-#print axioms precedingUpgrade_of_shift_window_clockWithin
 
 end Hilbert16.CleanRoom

@@ -102,6 +102,4 @@ theorem FlagInsertion.prefixLeftFinite {m n : ℕ} (e : FlagInsertion m n)
         rw [htail]
         exact hempty n
 
-#print axioms FlagInsertion.prefixLeftFinite
-
 end Hilbert16.Retest

@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
 import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
 import Hilbert16.OneRateLayers.Pending.WeightedBidisk
+import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -62,8 +47,6 @@ private noncomputable def conjCoordCLM (p : ℕ) : (Fin p → ℂ) →L[ℝ] (Fi
     { toFun := fun x => star x
       map_add' := fun x y => star_add x y
       map_smul' := fun r x => by simp [star_smul] }
-
-private theorem conjCoordCLM_apply (p : ℕ) (x : Fin p → ℂ) : conjCoordCLM p x = star x := rfl
 
 /-- The map `x ↦ (x, conj x)` is real analytic. -/
 private theorem analyticAt_pair_star (p : ℕ) (x₀ : Fin p → ℂ) :

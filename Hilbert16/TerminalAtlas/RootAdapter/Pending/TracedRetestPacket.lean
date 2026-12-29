@@ -1,33 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OrdinaryDerivativeTaylor
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveRetainedPath
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedTraceDatumReceipts
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.TracedRetestPacketCore
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OrdinaryDerivativeTaylor
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedTraceDatumReceipts
 /-! # The recorded packet of a primitive retest
 
 The numerical replies complete the forward laws of the packet at its
@@ -36,7 +13,6 @@ core, so the raw identities and the identities on the plans hold on the
 same chart packet.
 Source: `04-calculus.tex:95–122,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -71,7 +47,5 @@ theorem ChartFrameCohortPlanTrace.retestPacket (origin : ConcreteChartDispersalO
     retained.numericalRetestPacket origin node unused numerical
       (retained.numericalDatum numerical path) raw
   exact ⟨U, same.trans (retained.core_unique trace), uniform, selected, raw, copies, bounds⟩
-
-#print axioms ChartFrameCohortPlanTrace.retestPacket
 
 end Hilbert16.RawPackets

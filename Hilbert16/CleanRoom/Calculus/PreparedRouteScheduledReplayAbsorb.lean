@@ -1,44 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCharges
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPlan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayState
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayStore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPlan
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayStore
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCharges
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStorageNames
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStoragePair
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Chronological replay through a positive storage step -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -125,7 +91,5 @@ theorem absorb (formation : ScheduledPreparedFormationOn source)
       ScheduledPreparedChain.transfer_growth (H := E.chain) (J := S.result.chain)
         S.sends out.storedMap.strictMono S.uncut R.positive S.width
         (Eventually.of_forall fun _ => EventuallyEq.rfl) old.2⟩
-
-#print axioms absorb
 
 end Hilbert16.CleanRoom.Route.ScheduledCanReplay

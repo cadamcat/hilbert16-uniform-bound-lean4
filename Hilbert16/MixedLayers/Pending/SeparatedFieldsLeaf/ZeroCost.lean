@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Pending.ContourPieces
 import Hilbert16.MixedLayers.Pending.MixedSepRooms
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.Private
 import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.Regime
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedRecipe
+import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.Private
 noncomputable section
 
 namespace Hilbert16.MixedLayers.SeparatedFieldsLeaf

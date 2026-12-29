@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalEnvelopeClock
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerFinal
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledValueNearBand
-import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
-import Hilbert16.Separation.Pending.InnerLateralGrowth
-import Hilbert16.Separation.Pending.InnerLateralSafe
-import Hilbert16.Separation.Pending.InnerSafeAbsorbed
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.Separation.ValueCorrection
 /-! # The correction and lateral estimates with clock allowances
 
 The Cauchy correction uses the actual source envelope and readiness gates
@@ -654,9 +626,5 @@ theorem innerLevel_exceptional_absorbed_within_clockWithin (G : CoupledFamily A 
     rw [hrealEq] at hrawBound
     linarith [hrawBound, happroxLower, hMerror]
   simpa [M, r] using hresult
-
-#print axioms inner_cauchy_correction_within_clockWithin
-#print axioms inner_lateral_safe_within_clockWithin
-#print axioms innerLevel_exceptional_absorbed_within_clockWithin
 
 end Hilbert16.CleanRoom

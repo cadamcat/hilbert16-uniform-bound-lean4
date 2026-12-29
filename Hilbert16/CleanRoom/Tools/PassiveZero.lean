@@ -1,42 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedLawRules
-import Hilbert16.CleanRoom.Calculus.ListedOnAppend
+import Hilbert16.CleanRoom.FactorPayment
+import Hilbert16.CleanRoom.ExponentialSamples
 import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.ConstantLaw
-import Hilbert16.CleanRoom.DisplayedMonomial
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PolynomialCore
-import Hilbert16.CleanRoom.PrimitiveProjection
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.EliminationCenterPackages.Pending.PolynomialCertifiedStartRestrictions
+import Hilbert16.CleanRoom.Calculus.ListedOnAppend
+import Hilbert16.EliminationCenterPackages.Pending.PolynomialCertifiedRebaseDomains
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.ForwardGrowth
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Inputs
 /-! # The constant zero on the selected passive chart
 
 The nullary polynomial keeps the actual refined chart and the tail of
@@ -45,7 +16,6 @@ to the recorded one-member list of the refined core by the rule of the
 law of a list for a polynomial, so the calculation keeps its record.
 Source: `04-calculus.tex:185–196,223–241,407–432,1121–1133`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PrimitiveProjection
@@ -105,7 +75,5 @@ theorem passiveZero_isSome {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b
     exact ⟨hq,mem_iInter.mpr fun i => i.elim0⟩
   unfold passiveZero
   exact Calculation.success cut inside ⟨recorded, charts⟩ real ⟨series, tail, identity⟩
-
-#print axioms passiveZero_isSome
 
 end Hilbert16.CleanRoom.PrimitiveProjection

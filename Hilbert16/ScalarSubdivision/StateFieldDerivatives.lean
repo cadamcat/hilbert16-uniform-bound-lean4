@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Joint continuity of the state derivative of an analytic field -/
 
@@ -42,8 +39,5 @@ theorem stateFieldValue_hasDerivAt {n r : ℕ}
   have h : AnalyticAt ℝ (stateFieldValue E y X) z :=
     (stateFieldValue_analytic E ((y, X), z) hz).comp (f := fun t : ℝ => ((y, X), t)) hmap
   exact h.differentiableAt.hasDerivAt
-
-#print axioms stateFieldDerivative_continuousAt
-#print axioms stateFieldValue_hasDerivAt
 
 end Hilbert16.ScalarSubdivision

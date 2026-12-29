@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.Pending.ChargeMonotone
-import Hilbert16.MixedLayers.Pending.FastInputDivisor
 import Hilbert16.MixedLayers.Pending.FastInputFix
-import Hilbert16.MixedLayers.Pending.FieldTaylorAnalytic
+import Hilbert16.MixedLayers.Pending.FastInputDivisor
 import Hilbert16.MixedLayers.Pending.ProductAnalytic
-import Hilbert16.MixedLayers.Pending.ProductCongrStrict
+import Hilbert16.MixedLayers.Pending.FieldTaylorAnalytic
 /-!
 # Analytic dependence of the input coefficients
 -/

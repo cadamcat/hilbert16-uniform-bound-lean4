@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Local identities on a compared product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -46,9 +32,5 @@ theorem Grows.congr (bound : E.Grows β order loss g) (uncut : E.NoCut)
     E.Grows β order loss g' :=
   ScheduledPreparedChain.transfer_growth (H := E.chain) (J := E.chain)
     E.sends_self strictMono_id uncut strict (Eventually.of_forall fun _ => rfl) same bound
-
-#print axioms sends_self
-#print axioms Compares.congr
-#print axioms Grows.congr
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

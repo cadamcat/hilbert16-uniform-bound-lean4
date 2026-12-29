@@ -50,7 +50,4 @@ theorem correctionUnitArguments_analytic {n N q : ℕ}
   intro k
   exact (ContinuousLinearMap.proj (R := ℂ) _).analyticAt z
 
-#print axioms correctionArguments_blocks
-#print axioms correctionUnitArguments_analytic
-
 end Hilbert16.ScalarSubdivision

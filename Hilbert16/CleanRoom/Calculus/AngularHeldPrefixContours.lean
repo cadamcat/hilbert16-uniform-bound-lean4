@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawSameContours
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # The common contours of a retained initial segment
 
 The good contour of a held band is determined in its room by its phase
@@ -9,7 +7,6 @@ and its own angle. Comparing two such contours uses the held predecessors.
 Source: 02-flags.tex:581–634; 03-separation.tex:106–112,132–147.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -61,7 +58,5 @@ theorem SamePhasesAt.good_eq_of_kept_prefix (h : SamePhasesAt old new sign u) (j
     exact le_antisymm
       (le_of_not_gt (h.symm.good_not_lt_of_previous (kept j le_rfl).symm (fun i next => (previous i next).symm)))
       (le_of_not_gt (h.good_not_lt_of_previous (kept j le_rfl) previous))
-
-#print axioms SamePhasesAt.good_eq_of_kept_prefix
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,38 +1,16 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.MemberFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeRegistration
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceLayer
 import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 /-! # The recorded answers retain their original sources
 
 Project the active occurrence with its unchanged controls, admission
 reserve and ordinary tests back to the original source.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,223–241,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,9 +57,6 @@ theorem tracked_joinless {ctx : PacketData C} (i : Fin v)
   exact Q.hasSource_of_earlier same rfl rfl le_rfl subset_rfl paid
     (read area sub x joins within jet taylor angles)
 
-#print axioms LocalSources.tracked
-#print axioms tracked_joinless
-
 end JointGrowth.ReserveDraft.PreparedListAnswerData
 
 def Route.NativeHead.tracked (h : Route.NativeHead S shape inside) :
@@ -89,7 +64,5 @@ def Route.NativeHead.tracked (h : Route.NativeHead S shape inside) :
   ⟨h.context, h.frame, h.receipts, h.retained, h.rate, h.classes, h.inputs,
     fun i => PreparedListAnswerData.LocalSources.tracked (inside := inside) condition i (h.sources i),
     fun i => PreparedListAnswerData.tracked_joinless condition i (h.joinless i)⟩
-
-#print axioms Route.NativeHead.tracked
 
 end Hilbert16.CleanRoom

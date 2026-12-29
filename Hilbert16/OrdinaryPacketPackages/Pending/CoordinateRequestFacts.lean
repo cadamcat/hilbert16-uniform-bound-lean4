@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-! # Request facts of the coordinate preparation -/
 
 noncomputable section

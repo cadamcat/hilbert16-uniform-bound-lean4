@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
-import Hilbert16.CleanRoom.Tools.JointLawFrameContinuation
-import Hilbert16.CleanRoom.Tools.JointLawFrameReplyInputs
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The finite input of a scheduled interpolation
 
 Pay the output plan, its smaller ordinary room, and the extra
@@ -27,7 +8,6 @@ as soon as both applications of the plan preserve that angle.
 Source: `03-separation.tex:91–147,191–205,1211–1287`,
 `04-calculus.tex:34–77,199–241,663–817,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -130,10 +110,6 @@ theorem half {S : RoomComplexPathSupply C D} (classes : ScheduledPlanClasses D)
   · exact (half_le_self (Q.maximumJoinEpsilon_positive j).le).trans_eq w.symm
   · exact (congrArg (· / 2) w.symm).le
   · exact (half_le_self (Q.maximumJoinEpsilon_positive j).le).trans_eq w.symm
-
-#print axioms preparation
-#print axioms shape
-#print axioms half
 
 end DirectPreparation
 

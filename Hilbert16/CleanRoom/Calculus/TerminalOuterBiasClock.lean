@@ -1,34 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterCorrectionClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterLogClock
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.LogLift
-import Hilbert16.Separation.Pending.DominatedTerminalTraces
-import Hilbert16.Separation.ProxyComparisons
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.TerminalNegativity
-import Hilbert16.Separation.VanishingMajorant
 /-! # The inward bias on the common cut
 
 The analytic corrections and the inward bias give negative side traces
@@ -36,7 +6,6 @@ using a numerical threshold that preserves the clock allowance.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -718,10 +687,5 @@ theorem exists_inward_coupled_corrections_with_negative_terminal_traces_dominate
     terminalInwardBarrier_germ_at_side Q i sign ub (A.test i).geometry.sideWeight
       (A.test i).geometry.sidePower bias hu] with w hw heq
   rwa [← heq]
-
-#print axioms exists_terminal_coupled_barrier_control_clockWithin
-#print axioms exists_inward_coupled_proxy_corrections_with_global_bias_bounds_clockWithin
-#print axioms exists_inward_coupled_corrections_with_negative_terminal_traces_clockWithin
-#print axioms exists_inward_coupled_corrections_with_negative_terminal_traces_dominated_clockWithin
 
 end Hilbert16.CleanRoom

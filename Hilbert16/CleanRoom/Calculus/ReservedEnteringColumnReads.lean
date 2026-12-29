@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringReservedRejoin
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedEnteringColumnReadsUsing
-import Hilbert16.CleanRoom.Calculus.ReservedRejoinReply
-import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
 /-! # The prepared entering read with an old reserve
 Source: `03-separation.tex:91–124,149–172`; `04-calculus.tex:42–77,101–127`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,7 +68,5 @@ theorem WindowFrameServing.exists_reserved_entering_column_reads
     background enter extra ⟨H₀, common₀, ν, pick, ?_⟩
   let read' : SideRejoinedTrialData (short.rateGapOnly.actual.reindex pick) := read
   exact ⟨read', angular, ⟨old, oldAngular, family⟩, fun a => (geometry a).2, fun i h => ⟨⟨i, h⟩, rfl⟩⟩
-
-#print axioms WindowFrameServing.exists_reserved_entering_column_reads
 
 end Hilbert16.CleanRoom

@@ -1,45 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.NumberColumnTransfer
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberRectangleTransfer
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalRectangleCostsClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.FiniteRectangles
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FreeScaleTaylor
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterPacket
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.RectangleEdges
-import Hilbert16.Separation.RectangleFrontier
-import Hilbert16.Separation.RectanglePayment
-import Hilbert16.Separation.SlackTransfer
-import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedHeights
 /-! # Rectangle and column transfer with bounded clocks
 
 Source: `03-separation.tex:959–1058,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -674,14 +638,5 @@ theorem exists_dependent_precedingFringe_real_column_transfer_displayed_clockWit
     ring
   rw [hexponent] at hbound
   exact hbound
-
-#print axioms exists_dependent_preceding_rectangle_closure_frontier_displayed_clockWithin
-#print axioms exists_dependent_finite_rectangle_geometry_displayed_clockWithin
-#print axioms exists_dependent_finite_rectangle_slack_transfer_displayed_clockWithin
-#print axioms exists_dependent_precedingFringe_rectangle_component_displayed_clockWithin
-#print axioms exists_dependent_precedingFringe_raw_rectangle_transfer_displayed_clockWithin
-#print axioms exists_proxy_coordinate_edge_weighted_bound_displayed_clockWithin
-#print axioms exists_dependent_precedingFringe_paid_rectangle_transfer_displayed_clockWithin
-#print axioms exists_dependent_precedingFringe_real_column_transfer_displayed_clockWithin
 
 end Hilbert16.CleanRoom

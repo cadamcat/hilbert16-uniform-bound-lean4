@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3Inverse
-import Hilbert16.TerminalAnnuli.L3InverseUse
 import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.RealOps
 /-!
 # The orbit average of the un-straightened point as one bounded operation
 
@@ -118,10 +106,6 @@ def bOp : BoundedAnalyticOperation (k + S0.card) :=
     rw [complexify_zero, show (2 : ℝ) * (1 / 2) = 1 by norm_num]
     exact bF_analytic T)
 
-theorem bOp_center : (bOp T).center = 0 := rfl
-
-theorem bOp_radius : (bOp T).radius = 1 / 2 := rfl
-
 theorem bOp_value (v : Space (k + S0.card)) : (bOp T).value v = (bF T (complexify v)).re := rfl
 
 /-- The operation is at least `2/3` on its ball. -/
@@ -212,16 +196,8 @@ def expShiftOp (β : ℝ) : BoundedAnalyticOperation (k + S0.card) where
   value := fun y => Real.exp (β * (shiftOp T).value y)
   analytic := fun y hy => (analyticAt_const.mul ((shiftOp T).analytic y hy)).rexp
 
-theorem expShiftOp_value (β : ℝ) (y : Space (k + S0.card)) :
-    (expShiftOp T β).value y = Real.exp (β * (shiftOp T).value y) := rfl
-
 theorem shiftOp_center : (shiftOp T).center = w0Real T := rfl
 
 theorem shiftOp_radius : (shiftOp T).radius = T.δ / 2 := rfl
-
-#print axioms bOp
-#print axioms bOp_value_ge
-#print axioms bOp_bArg
-#print axioms bArg_mem
 
 end Hilbert16.TerminalAnnuli

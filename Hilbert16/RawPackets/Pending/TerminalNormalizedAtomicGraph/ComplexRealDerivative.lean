@@ -1,8 +1,6 @@
-import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ComplexRealDirection
 /-! # Directional derivatives agree on the real locus of a holomorphic extension -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.ComplexExtension

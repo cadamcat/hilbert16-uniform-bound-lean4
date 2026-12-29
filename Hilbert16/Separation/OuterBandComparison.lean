@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoverEndpoints
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RawLogGluing
 import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.ProxyIdentities
+import Hilbert16.Separation.CoverEndpoints
 /-!
 The current outer band meets only its own pure piece and its immediately
 preceding interpolation collar. The actual coupled rates and lifted raw
@@ -159,9 +146,3 @@ theorem exists_fullCoupled_outer_band_comparison_threshold
   exact ⟨hlog.trans hbound, (hscale hpr).trans hbound⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.outer_band_closed_piece_index
-#print axioms Hilbert16.Separation.outer_band_collar_index
-#print axioms Hilbert16.Separation.fullCoupled_outer_band_comparison
-
-#print axioms Hilbert16.Separation.exists_fullCoupled_outer_band_comparison_threshold

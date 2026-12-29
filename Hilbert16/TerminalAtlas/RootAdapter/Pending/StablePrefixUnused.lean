@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.LaterArgumentBounds
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExponentPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.FlagPresentationUnusedExtraction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.FlagPresentationUnusedExtraction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateUnusedExponents
 /-! # The stable prefix at an unused coordinate
 
@@ -26,7 +10,6 @@ and the same weighted prefix function on the fine chart.
 Source: `03-separation.tex:132–147`, `04-calculus.tex:1107–1137`,
 `07-regular.tex:449–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -95,7 +78,5 @@ theorem stablePrefix_snoc_zero_of_unused (X : StableChargeDescription Φ) (word 
         stableBandWeight X C word A' E' j.val (stableCharge A' α) d x := by
       simp only [stableBandWeight, cut]
     rw [weight, congrFun (extraction (stableCharge A' α) d).2 x]
-
-#print axioms stablePrefix_snoc_zero_of_unused
 
 end Hilbert16.OneRateLayers

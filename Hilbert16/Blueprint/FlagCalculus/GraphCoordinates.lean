@@ -77,9 +77,4 @@ def ordinaryGraphEquiv (n k q : ℕ) :
     (v : ComplexSpace ((n + q) + k)) :
     (ordinaryGraphEquiv n k q).symm v = ordinaryGraphPair v := rfl
 
-#print axioms ordinaryGraphPair
-#print axioms ordinaryGraphPair_input
-#print axioms ordinaryGraphInput_pair
-#print axioms ordinaryGraphEquiv
-
 end Hilbert16.Blueprint

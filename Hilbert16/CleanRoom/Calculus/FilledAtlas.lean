@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalModels.StableRealField
 /-! # Atlases with their ordinary coefficients at the terminal depth
 
 The terminal raw functions of a packet are ordinary coefficients. In a filled atlas they are read as the coefficients on whole
@@ -20,7 +9,6 @@ neighbourhoods of the ordinary point, at every determination, also where the raw
 functions of the bands are those of the packet.
 Source: `04-calculus.tex:90–109,141–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -142,15 +130,6 @@ theorem filled_leaf (A : PacketAtlas Tag F n b) (positive : 0 < m) (sign : Bool)
     exact ⟨⟨t, hx, rfl⟩, rfl⟩
   exact key _ (filledRaw_leaf A sign positive ν)
 
-/-- The terminal raw functions of a filled atlas do not depend on the determination. -/
-theorem filled_marksFree (A : PacketAtlas Tag F n b) (positive : 0 < m) : TerminalMarksFree (filled A) := by
-  intro sign ν r t
-  have key : ∀ g : LiftedFunction Tag (n + k), g = ordinaryLifted Tag k (roomCoefficient (A.coefficient sign ν)) →
-      ∀ r : g.Representative, ∃ r' : g.Representative, g.tag r' = t ∧ g.domain r' = g.domain r ∧ g.value r' = g.value r := by
-    rintro _ rfl r
-    exact ⟨t, rfl, rfl, rfl⟩
-  exact key _ (filledRaw_leaf A sign positive ν) r
-
 /-- Over the rooms of the coefficients a terminal raw function of the atlas has the values of the filled one, near every point.
 Source: `04-calculus.tex:90–109`. -/
 theorem filled_leaf_germ (A : PacketAtlas Tag F n b) (positive : 0 < m) (sign : Bool) (ν : Space m) {t t' : Tag} {x : ComplexSpace (n + k)}
@@ -165,10 +144,5 @@ theorem filled_leaf_germ (A : PacketAtlas Tag F n b) (positive : 0 < m) (sign : 
   filter_upwards [((A.raw sign (PacketLabel.leaf m ν)).domain_open r.representative).mem_nhds r.contains,
     ((coefficientRoom_open A sign ν).preimage cont).mem_nhds hx] with y h1 h2
   exact (A.terminal_identity sign ν _ y h1 (coefficientRoom_subset A sign ν h2)).symm
-
-#print axioms filled
-#print axioms filled_leaf
-#print axioms filled_marksFree
-#print axioms filled_leaf_germ
 
 end Hilbert16.CleanRoom.Series

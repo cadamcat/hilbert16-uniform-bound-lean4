@@ -1,40 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBLibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Pending.AdditiveBExplicitFamily
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.FiniteNet
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.Additive.Family
-import Hilbert16.PowerAnnuli.Additive.Pending.AddBKernel
-import Hilbert16.PowerAnnuli.Additive.Pending.RoomFloor
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
 import Hilbert16.PowerAnnuli.Additive.ResidualForm
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MxBOp
+import Hilbert16.PowerAnnuli.Additive.Family
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.FiniteNet
+import Hilbert16.PowerAnnuli.Additive.Pending.RoomFloor
 /-!
 # Finite families of residual additive kernels: existence
 -/

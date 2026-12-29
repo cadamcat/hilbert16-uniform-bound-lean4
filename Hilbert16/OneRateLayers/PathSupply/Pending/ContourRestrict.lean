@@ -1,7 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagCalculus.PathsData
+import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
+import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Uniform
+import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
 import Hilbert16.Blueprint.FlagCalculus.StartRestrictedGeometry
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Shift
+import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
+import Hilbert16.PackageProofs.RetainedContours.Construction.StartRestrictedGeometry
+import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
+import Mathlib.Data.NNReal.Basic
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply

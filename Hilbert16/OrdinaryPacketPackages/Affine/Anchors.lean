@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
 import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
 import Hilbert16.OrdinaryPacketPackages.Affine.Targets
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
 /-!
 # Regimes, targets and anchor tests under an affine ordinary change
 
@@ -112,10 +100,6 @@ def pushRegime (A : PacketRegimeWitness C) : PacketRegimeWitness (affineCore b c
     rw [affineRepresentativeAt_value]
     exact congrArg (fun v : ℂ => v.re)
       (realBackground_value_congr b (affinePacketInput_right_inv b c L (A.point q)).symm _ _ i)
-
-theorem pushRegime_point (A : PacketRegimeWitness C) (q : ℕ) :
-    affinePacketInput k b c L ((pushRegime b c L A).point q) = A.point q :=
-  affinePacketInput_right_inv b c L (A.point q)
 
 /-- Old targets give new targets along the inversely carried points. -/
 def pushTargets {W : PacketRequest m n k b} (T : PacketTargets C W) :

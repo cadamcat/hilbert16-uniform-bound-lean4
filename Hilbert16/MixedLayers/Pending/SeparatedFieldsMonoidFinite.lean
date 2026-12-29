@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
 import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparablePresentation
 import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.SeparatedFlagFactsMixedSepExponentPositive
+import Hilbert16.MixedLayers.SeparatedFlag
 import Hilbert16.MixedLayers.Pending.TreeCountable
 import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedFlag
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.Retest.PositiveRealWords
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -169,24 +142,6 @@ private theorem separatedClosure_below_finite {R : Set ℝ} (hR : R.Finite)
   obtain ⟨w, hw, hsum⟩ := separatedClosure_mem_word hcl
   have hwM : w.sum ≤ M := by simpa [hsum] using hxm
   exact ⟨w, ⟨hw, hwM⟩, hsum⟩
-
-private theorem leadIndex_eq_coe_of_first {m : ℕ} (v : Space m) (i : Fin m)
-    (hzero : ∀ j : Fin m, j < i → v j = 0) (hval : v i ≠ 0) :
-    leadIndex v = (i : WithTop (Fin m)) := by
-  classical
-  unfold leadIndex
-  let s : Finset (Fin m) := Finset.univ.filter (fun j => v j ≠ 0)
-  have hi : i ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hval⟩
-  have hs : s.Nonempty := ⟨i, hi⟩
-  have hge : i ≤ s.min' hs := by
-    by_contra hnot
-    have hlt : s.min' hs < i := lt_of_not_ge hnot
-    have hmem := Finset.min'_mem s hs
-    have hvzero := hzero (s.min' hs) hlt
-    exact (Finset.mem_filter.mp hmem).2 hvzero
-  have hmin : s.min' hs = i := le_antisymm (Finset.min'_le s i hi) hge
-  change s.min = (i : WithTop (Fin m))
-  rw [← Finset.coe_min' hs, hmin]
 
 private theorem separated_coord_zero_before_lead {m : ℕ} (v : Space m) {i j : Fin m}
     (hidx : leadIndex v = (j : WithTop (Fin m))) (hij : i < j) : v i = 0 := by

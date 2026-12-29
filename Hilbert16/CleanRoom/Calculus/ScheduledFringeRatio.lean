@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
-import Hilbert16.Separation.GoodPhase
 /-! # Tail ratios beyond the good collar
 
 The phase margin at the end of the short extension is more
@@ -10,7 +6,6 @@ than twice the variation of each cosine. Both determinations
 therefore retain the scale ratios at the preceding good contour.
 Source: `03-separation.tex:379–411,959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.FringePhase
@@ -78,8 +73,5 @@ theorem ratio (h : FringePhase G s j q z.re M) (big : 1026 ≤ M) (later : q ≤
     (G.error.nonnegative _))
   exact (h.compare big (later.trans lt.le) low width).1.trans
     ((mul_le_mul_of_nonneg_left bd (by positivity : 0 ≤ 2 * Real.exp 2)).trans_eq (by ring))
-
-#print axioms compare
-#print axioms ratio
 
 end Hilbert16.CleanRoom.Route.FringePhase

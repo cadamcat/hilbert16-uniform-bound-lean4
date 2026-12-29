@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalModels.ConnectorKernels
 import Hilbert16.TerminalModels.ConnectorNormalization
-import Hilbert16.TerminalModels.PolynomialCoordinates
 /-! # Field-only coefficient parameters and physical clock coordinates -/
 
 noncomputable section
@@ -90,8 +86,5 @@ theorem stateCoefficientArray_eval (d : ℕ) (V : PolynomialVectorField)
   · simp only [stateCoefficientArray, ite_true, fromClockCoordinates,
       Bool.not_true, physicalClock, field_toFun_pair]
     simpa [coefficientPolynomial] using (eval_rectangular_sum d V.Q hV.2 x y).symm
-
-#print axioms clockCoefficientArray_eval
-#print axioms stateCoefficientArray_eval
 
 end Hilbert16.TerminalModels

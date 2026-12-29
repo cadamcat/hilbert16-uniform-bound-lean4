@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.SheetDerivatives
 /-! # First derivatives of the logarithms of a chart from those of its backgrounds
@@ -18,7 +13,6 @@ nodes from the band on do not move in the free directions of the earlier nodes, 
 band on are at most `E`, and the free coordinates of these nodes are at least one; `s` is the size of the coefficients.
 Source: `02-flags.tex:17–49,289–336`; `04-calculus.tex:90–127,197–213`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -199,7 +193,5 @@ theorem flagLog_derivatives (C : PacketCore Tag F n b) {sign : Bool} {j : Fin m}
                 ring
   intro i ji
   exact key (m - i.val) i le_rfl ji
-
-#print axioms flagLog_derivatives
 
 end Hilbert16.CleanRoom

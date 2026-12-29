@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.ConstantStateFlows
 import Hilbert16.TerminalModels.EndpointFirstIntegral
-import Hilbert16.TerminalModels.EndpointFlows
+import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 /-! # Actual constant-state passage identities in physical endpoint coordinates -/
 
 noncomputable section
@@ -124,8 +119,5 @@ theorem constant_scalar_endpoint_identity {d a : ℕ} {A : PolynomialFieldFamily
     endpoint_first_integral_factor G f hf hactual hconserved hregular
   exact ⟨G, hduration, hfollows, room, hopen, he, hroom, factor,
     hfactor, hnonzero, hidentity⟩
-
-#print axioms scalar_piece_nonsingular
-#print axioms constant_scalar_endpoint_identity
 
 end Hilbert16.TerminalModels

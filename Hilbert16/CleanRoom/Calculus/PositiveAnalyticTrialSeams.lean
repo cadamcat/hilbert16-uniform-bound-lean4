@@ -1,33 +1,13 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.OrdinaryCoefficientFreeJet
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmission
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTrialReads
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Seams from two reads at one input
 
 A window needs an absolute bound on the difference of adjacent zero prefixes. At weight zero both
 prefixes are close to the ordinary zero coefficient in every requested jet. On the last fringe the
 only comparison is with that coefficient. Source: `04-calculus.tex:197–205,569–605,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -117,10 +97,5 @@ theorem windowBandRead_of_plainReads (H : RegularOperation A B) (e : Fin s) (T :
   refine ⟨rep, ⟨band.ordinary, fun w hw ord => (band.close w hw ord).trans larger,
     fun w hw l first kept => (band.free w hw l first kept).trans larger⟩, fun fringe => ?_⟩
   exact bandSeam_of_zeroWeightReads nonneg band fun h => read ⟨j.val + 1, h⟩ (fringe_in_next_usable T h fringe)
-
-#print axioms bandRead_close_of_zeroWeight
-#print axioms bandSeam_of_zeroWeightReads
-#print axioms fringe_in_next_usable
-#print axioms windowBandRead_of_plainReads
 
 end Hilbert16.CleanRoom.PositiveAnalytic

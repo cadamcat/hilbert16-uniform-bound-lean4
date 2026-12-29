@@ -1,9 +1,5 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveA.LateralPaths
 import Hilbert16.AdditiveA.Pending.LateralChain
 import Hilbert16.AdditiveA.Pending.LegBound
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The zero-data inverse of the damped lateral equation is bounded -/
 
 noncomputable section

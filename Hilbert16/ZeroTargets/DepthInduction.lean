@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-
 Zero subtrees: depth-induction skeleton for the preliminary estimate.
 
@@ -87,7 +80,5 @@ theorem preliminary_of_depth {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
           have hlt := p.isLt
           omega
         exact step d ih p hd hp R' ι' A' E' ell' G' selection' Q' B' zero'
-
-#print axioms preliminary_of_depth
 
 end Hilbert16.ZeroTargets

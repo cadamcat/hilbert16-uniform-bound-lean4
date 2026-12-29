@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.LocalProfiles
-import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
 /-! # Independent arguments of a local residual additive field
 
 The endpoint layers, slow amplitudes, local action ratio, logarithmic
@@ -11,7 +9,6 @@ bounded powers of the positive local inverse enter the analytic field.
 Source: 10-terminal.tex:521–555,973–1029; 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels

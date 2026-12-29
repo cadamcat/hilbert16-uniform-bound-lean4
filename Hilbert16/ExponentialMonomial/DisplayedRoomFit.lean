@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.PreparationRoomFitOfItems
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceNewItemDomains
 import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceNewLabels
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # The room-fit sidecar of the displayed preparation
 
 The displayed core lists, item by item, the base domains of the base items its preparation generates

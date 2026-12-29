@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.GoodUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # Heights of chart rooms
 

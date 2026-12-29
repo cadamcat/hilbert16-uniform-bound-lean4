@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.JoinEnvelope
 /-!
 The common integrable source envelope for the supported cutoff and
 selected-join mechanisms in §3, lines 379–411 and 765–794.
@@ -57,5 +48,3 @@ theorem separation_source_envelope_proof (G : CoupledFamily A E p ell)
     exact hjoin i sign q j hj hmechanism z (hright hready) hnonzero
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.separation_source_envelope_proof

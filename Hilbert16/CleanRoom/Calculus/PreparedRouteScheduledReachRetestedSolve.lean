@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAppendRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestRegular
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveCommon
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveNames
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAppendRoom
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveStage
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestRegular
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolvedInputs
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZeroLimits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
 /-! # Recomputing a retained regular solve on the tested chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -166,7 +144,5 @@ theorem reach_retested_solve_chronological_in_room
   obtain ⟨regW, new, out, insertion, stage, r, hr, room⟩ :=
     p.reach_retested_solve_from_common laws idx regular old strict prior.1 prior.2.1
   exact ⟨regW, new, out, insertion, p.append_retested_solve_in_room old new out prior insertion stage hr room⟩
-
-#print axioms reach_retested_solve_chronological_in_room
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

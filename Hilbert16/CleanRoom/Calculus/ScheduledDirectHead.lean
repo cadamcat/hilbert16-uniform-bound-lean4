@@ -1,47 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledAllActive
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectReceipts
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 import Hilbert16.CleanRoom.Calculus.ScheduledHeadSource
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceLayer
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectReceipts
 /-! # The common frame and the native head at a solved occurrence
 
 The ordinary neighborhood and angular cap are those of the selected
@@ -51,7 +13,6 @@ head itself, including its initial joinless selections.
 Source: `03-separation.tex:91–147,191–205,1211–1299,1335–1392`,
 `04-calculus.tex:34–77,199–241,704–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,8 +36,6 @@ theorem classes : ScheduledPlanClasses (B.datum advance move order coherence) :=
 def HasInputs : Prop :=
   ∃ U : RoomComplexPathSupply C (B.datum advance move order coherence),
     MarkedSamples V.mark U.rooms U.evaluations U.ready ∧ ScheduledHalfInputs U
-
-#print axioms classes
 
 end JointGrowth.ReserveDraft.DirectWindowPlan
 
@@ -129,8 +88,6 @@ theorem nativeHead_from_direct (initial : D.MeasuredFirst) (serve : D.EntryConti
     source upper pos (fun _ => le_rfl)
   obtain ⟨H, eq⟩ := nativeHead_from_first inside carrier receipts retained rate classes ready every bounds register
   exact ⟨H, eq ▸ level⟩
-
-#print axioms nativeHead_from_direct
 
 end Route
 end Hilbert16.CleanRoom

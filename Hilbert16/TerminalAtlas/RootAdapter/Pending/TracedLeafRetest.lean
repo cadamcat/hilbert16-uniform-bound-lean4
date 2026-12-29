@@ -1,43 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OrdinaryDerivativeTaylor
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveLeafRetest
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveRetainedPath
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedTraceDatumReceipts
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.TracedRetestPacketCore
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OrdinaryDerivativeTaylor
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedTraceDatumReceipts
 /-! # The carried occurrence of a traced primitive retest
 
 The numerical replies keep the refined chart, raw atlas and plan of the
@@ -45,7 +14,6 @@ selected trace. The passive increment is appended on that core. The
 occurrence uses the original table with the refreshed datum.
 Source: `04-calculus.tex:95–122,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -100,7 +68,5 @@ theorem primitiveLeafRetest_of_selected_trace
   rw [← core] at record tableArray ⊢
   exact primitiveLeafRetest_of_chart_packet joint U record w oldReal eligible maps scales sub strict
     references arguments tableArray ⟨uniform, selected⟩ rawU
-
-#print axioms primitiveLeafRetest_of_selected_trace
 
 end Hilbert16.CleanRoom.Joint

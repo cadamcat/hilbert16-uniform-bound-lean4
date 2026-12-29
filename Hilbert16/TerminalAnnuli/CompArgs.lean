@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
+import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.TerminalAnnuli.Passages
+import Hilbert16.TerminalAnnuli.LogArgsAnalytic
 /-!
 # Arguments of trimmed logarithmic letters
 
@@ -160,8 +149,5 @@ theorem compBase_open (M : MixedRoom D.spec) : IsOpen (compBase C i j D M1 M2 Δ
     ext y; simp only [compBase, mem_inter_iff, mem_preimage]; tauto
   rw [this]
   exact h1.inter h2
-
-#print axioms passSet_open
-#print axioms compBase_open
 
 end Hilbert16.TerminalAnnuli

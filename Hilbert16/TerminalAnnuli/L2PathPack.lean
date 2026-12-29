@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ClockBounds
 import Hilbert16.TerminalAnnuli.L2Orientation
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.LogTransfer
-import Hilbert16.TerminalAnnuli.PathBounds
 import Hilbert16.TerminalAnnuli.PathClock
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Clock-interval facts of an increasing subarc
 
@@ -84,9 +71,5 @@ theorem spec_factor_normalized {ε : ℝ} (N : AnnulusForm P ε)
       (fun _ : Fin 1 => (0 : ℝ))) = 1 := by
   rw [hDF]
   exact N.normalized p
-
-#print axioms l2_path_pack
-#print axioms clockFactor_eq_spec
-#print axioms spec_factor_normalized
 
 end Hilbert16.TerminalAnnuli

@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogPathZero
 import Hilbert16.TerminalAnnuli.LogRegular
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Short logarithmic letters
 
@@ -142,8 +129,5 @@ theorem short_terminal_subarc {ε : ℝ} (N : AnnulusForm P ε) (hm : N.statePow
       hreg hb.1
   · exact log_right_regular C i j N D M1 V h.degree (curve start) (curve finish)
       (h.admissible finish (right_mem_Icc.mpr h.ordered.le)) hbase.1
-
-#print axioms zeroExtension
-#print axioms short_terminal_subarc
 
 end Hilbert16.TerminalAnnuli

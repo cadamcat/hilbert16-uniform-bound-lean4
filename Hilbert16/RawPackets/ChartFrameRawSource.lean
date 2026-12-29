@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.RawPackets.ChartFrameProvenance
 /-! # Concrete raw sources of chart-frame members
 
@@ -72,48 +62,5 @@ variable {a m n k : ℕ} {K : ScalarKernel a} {F : FlagSignature m k} {b : Space
   {model : PrimitiveCertificate K} {C : RealFlagCoordinates F n b}
   {A : PrimitiveFlagMap model C} {word : List (Fin a)} {array : PairedArray m n b}
   {E : FlagChartExtension C}
-
-/-- The restricted chart-frame factory retains its actual raw jet, exact
-core identity and prescribed-tag retagging on the same selected packet.
-Source: `03-separation.tex:62–112`; `04-calculus.tex:90–158`. -/
-theorem exists_chartFramePacket_inside_with_rawSource
-    (X : ChartDispersal A word array E)
-    (hretag : ∀ sign α (r : (X.toFlagRawJet.raw sign α).Representative)
-      (t : FlagLift F) x, x ∈ (X.toFlagRawJet.raw sign α).domain r →
-        ∃ s, (X.toFlagRawJet.raw sign α).tag s = t ∧
-          x ∈ (X.toFlagRawJet.raw sign α).domain s)
-    {E' : FlagChartExtension C} (hE' : E'.Inside E)
-    {V : Set (Space k)} (hVopen : IsOpen V) (hV : V ⊆ X.freeDomain)
-    (hVref : ∀ᶠ q in atTop, (fun j => C.reference q (Fin.natAdd n j)) ∈ V) :
-    ∃ Q : ChartFramePacket A word E' V,
-      Q.core.tree.array = array ∧
-      (∀ t, Q.core.transitionDomains t = []) ∧
-      (∀ x, Q.core.labelDomains x = []) ∧
-      (∀ u, Q.core.useDomains u = []) ∧ ChartFrameRawSource E' Q.core := by
-  obtain ⟨Y, hY, hraw⟩ := exists_restrict_with_raw X hE' hVopen hV hVref
-  obtain ⟨Q, hQ, _, _, harray, htransitions, hlabels, huses⟩ :=
-    exists_chartFramePacket_with_core Y
-  rw [← hY]
-  refine ⟨Q, harray, htransitions, hlabels, huses,
-    a, K, model, A, word, array, Y.toFlagRawJet, Y.nodes_pos, hQ.symm, ?_⟩
-  change ∀ sign α (r : (Y.toFlagRawJet.raw sign α).Representative)
-    (t : FlagLift F) x, x ∈ (Y.toFlagRawJet.raw sign α).domain r →
-      ∃ s, (Y.toFlagRawJet.raw sign α).tag s = t ∧
-        x ∈ (Y.toFlagRawJet.raw sign α).domain s
-  rw [hraw]
-  exact hretag
-
-/-- A chart dispersal with concrete raw retagging supplies that source in
-every smaller chart frame, before any chart-frame existential is erased.
-Source: `04-calculus.tex:90–158`; `11-counting.tex:838–871`. -/
-theorem chartFramed_with_rawSource (X : ChartDispersal A word array E)
-    (hretag : ∀ sign α (r : (X.toFlagRawJet.raw sign α).Representative)
-      (t : FlagLift F) x, x ∈ (X.toFlagRawJet.raw sign α).domain r →
-        ∃ s, (X.toFlagRawJet.raw sign α).tag s = t ∧
-          x ∈ (X.toFlagRawJet.raw sign α).domain s) :
-    ChartFramedWithRawSource A word array := by
-  exact ⟨E, X.freeDomain, X.freeDomain_open, X.reference_free,
-    fun _ hE' _ hVopen hV hVref =>
-      exists_chartFramePacket_inside_with_rawSource X hretag hE' hVopen hV hVref⟩
 
 end Hilbert16.OneRateLayers.ChartDispersal

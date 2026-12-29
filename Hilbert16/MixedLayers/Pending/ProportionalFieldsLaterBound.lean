@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableFlag
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedLeadChild
-import Hilbert16.MixedLayers.Pending.MixedLeafBridge
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsLaterBound.LaterBoundBall
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
+import Hilbert16.MixedLayers.Pending.MixedLeafBridge
+import Hilbert16.MixedLayers.Pending.MixedLeadChild
 noncomputable section
 
 namespace Hilbert16.MixedLayers

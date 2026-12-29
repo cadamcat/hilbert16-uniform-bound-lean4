@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
 import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
 import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
@@ -13,7 +9,6 @@ sources on that index are vacuous, for every bounded-clock extension.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:772–789.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

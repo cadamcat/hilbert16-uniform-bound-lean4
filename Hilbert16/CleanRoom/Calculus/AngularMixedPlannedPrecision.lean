@@ -1,53 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Bounds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredChartReply
 import Hilbert16.CleanRoom.Calculus.AngularMixedOverlayPrecision
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.WeightedCurves.OverlayGoodColumns
 import Hilbert16.CleanRoom.WeightedCurves.WeightedChartCertificate
-import Hilbert16.CleanRoom.WeightedCurves.WeightedCurveSweeps
-import Hilbert16.CleanRoom.WeightedCurves.WeightedPlannedBounds
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RestrictRawRooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.ControlledCoverage
-import Hilbert16.MixedLayers.Weighted.Pending.FamilyCoverageOfControls
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.ScaleDomination
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomRawBounds
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prescribed rates of planned mixed replies
 
 On the exact chart evaluation the rates of the detuned overlay bounds
@@ -57,7 +10,6 @@ Source: 08-mixed.tex:579–644,1138–1225,1285–1297; 03-separation.tex:91–1
 04-calculus.tex:90–158,455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -216,76 +168,5 @@ theorem MixedWeightedChart.weighted_plannedBounds_atItems (X : MixedWeightedChar
       constructor <;> linarith
     exact windows j hj hact v hmem hwin
   exact main T (T.weaken_self _).symm flag
-
-/-- Read the finite inventory at a single prescribed request. -/
-theorem MixedWeightedChart.weighted_plannedBounds_with_precision (X : MixedWeightedChart word A) (columns : X.ColumnSweeps)
-    (array : PairedArray m n b) (harray : array = X.array) (Rq : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧ ∀ (O : PacketRequest m n k b)
-    (hO : (X.plan array Rq).working.Refines (O.withItems (X.plan array Rq).working))
-    {ι : Type} (Af : ControlledPacketTests F b O ι)
-    (rooms : ∀ i, ChartTestRooms X.extension ((Af.withItems (X.plan array Rq).working).test i))
-    (flag : ∀ i, PacketFlagEvaluation ((X.jet array).toCore X.nodes_pos)
-      ((Af.withItems (X.plan array Rq).working).test i))
-    (δ : ℝ) (_hδ : 0 < δ) (_hδ2 : δ ≤ 1 / 2) (len : ℝ) (_hlen : 0 < len),
-    ∃ (Ev : ∀ i, PacketEvaluation ((X.jet array).toCore X.nodes_pos)
-        ((Af.withItems (X.plan array Rq).working).test i))
-      (Db : DifferentiatedPacketBounds (Af.withItems (X.plan array Rq).working) Ev),
-      Db.sourcePrecision = precision ∧ Db.joinPrecision = 1 ∧
-      (∀ i, (Ev i).lift = (flag i).lift) ∧
-      (∀ i, ChartFrameBackgroundEvaluation X.extension (flagChartRegular X.extension) (Ev i)) ∧
-      (∀ t ht, (Db.transition t ht).truncation =
-        sourcePrefixTruncation ((X.jet array).toCore X.nodes_pos).tree t.sign t.band t.prefixValues t.budget) ∧
-      (∀ l sign j t ht matchAt, (Db.background_transition l sign j t ht matchAt).truncation =
-        sourcePrefixTruncation (((X.jet array).toCore X.nodes_pos).backgroundAtlas l).tree sign j 0 t.budget) ∧
-      (∀ src : PacketSourceIndex Db.toUniformPacketBounds, src.term.mechanism.joinIndex = none) ∧
-      NumericalChartFrameCrossControl (Af.withItems (X.plan array Rq).working) Db ∧
-      ∀ i u, (Af.test i).geometry.commonStart < u → Db.threshold.Ready (Af.test i).path u →
-        packetRealSourcePath (Af.test i) u ∈ (X.curveSweeps columns array Rq).SafeFor (fun _ => True) δ →
-        (∀ (j : Fin m) (hj : 0 < j.val),
-          (Af.test i).path.scale j u / Real.rpow ((Af.test i).path.referenceLog j u)
-              ((Af.test i).geometry.sidePower + 3) < (Af.test i).path.enteringExceptional j →
-          ∀ v ∈ Icc (u - len) (u + len),
-            |(Af.test i).path.referenceLog ⟨j.val - 1, by omega⟩ v -
-                (Af.test i).path.referenceLog ⟨j.val - 1, by omega⟩ u| ≤
-              O.collarWindowConstant * Real.log (2 + (Af.test i).path.enteringExceptional j) →
-            packetRealSourcePath (Af.test i) v ∈
-              (X.curveSweeps columns array Rq).SafeFor
-                (fun c => (X.curveSweeps columns array Rq).owner c = j) δ) →
-        SafeColumn (Ev i) Db.threshold Db.constant u := by
-  let W := (X.plan array Rq).working
-  obtain ⟨precision, positive, serve⟩ :=
-    MixedWeightedChart.weighted_plannedBounds_atItems X columns array harray (requestedMainLabels W) (W.derivatives.sup List.length)
-  exact ⟨precision, positive, serve Rq Finset.Subset.rfl le_rfl⟩
-
-#print axioms MixedWeightedChart.weighted_plannedBounds_atItems
-
-/-- At the exact weighted chart plan the same positive rates serve the
-given good sets. -/
-theorem MixedWeightedChart.weighted_chartBoundsAtPrecision (X : MixedWeightedChart word A)
-    (columns : X.ColumnSweeps) (array : PairedArray m n b) (harray : array = X.array)
-    {V : Set (Space k)} (U : ChartFramePacket A word X.extension V)
-    (hcore : U.core = (X.jet array).toCore X.nodes_pos) (hplan : HEq U.data.plan (X.plan array))
-    (Rq : PacketRequest m n k b) :
-    ∃ precision : ℝ, 0 < precision ∧
-      PlannedChartBoundsAtPrecision U (X.goodSets columns array) PacketRequest.safeIntervalLength Rq precision 1 := by
-  obtain ⟨precision, hprecision, read⟩ := X.weighted_plannedBounds_with_precision columns array harray Rq
-  have transport : ∀ (core : PacketCore (FlagLift F) F n b)
-      (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R),
-      core = (X.jet array).toCore X.nodes_pos → HEq plan (X.plan array) →
-      PlannedBoundsWithinAtPrecision X.extension U.regular core plan (X.goodSets columns array)
-        PacketRequest.safeIntervalLength Rq precision 1 := by
-    rintro core plan rfl same
-    obtain rfl := eq_of_heq same
-    intro O refines ι Af _ rooms seed
-    obtain ⟨Ev, Db, rate, join, lift, frame, trunc, back, cut, cross, safe⟩ :=
-      read O refines Af rooms seed (X.goodDetuning columns array Rq)
-        (X.goodDetuning_pos columns array Rq) (X.goodDetuning_le_half columns array Rq) O.safeIntervalLength
-        O.safeIntervalLength_positive
-    exact ⟨Ev, Db, rate, join, lift, frame, trunc, back, cut, cross,
-      fun i u start ready good => safe i u start ready good.column good.window⟩
-  exact ⟨precision, hprecision, transport U.core U.data.plan hcore hplan⟩
-
-#print axioms MixedWeightedChart.weighted_plannedBounds_with_precision
-#print axioms MixedWeightedChart.weighted_chartBoundsAtPrecision
 
 end Hilbert16.MixedLayers

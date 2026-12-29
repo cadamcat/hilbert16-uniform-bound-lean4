@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 /-! # The actual value identity of a retained polynomial recipe -/
 
 noncomputable section

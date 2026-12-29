@@ -1,39 +1,11 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ModifiedTargets
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UniformOrdinaryJets
-import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.FormulaResult
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
 import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.RealRestriction
-import Hilbert16.CleanRoom.RetainedBounds
-import Hilbert16.CleanRoom.Retest
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreComputed
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.Tools.JointLawSampleLocalRawDomains
+import Hilbert16.CleanRoom.RawStack
+import Hilbert16.CleanRoom.Calculus.RateFamily
 /-! # Positive normalizations on the retained real anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -132,13 +104,6 @@ theorem OrdinaryPacketLimit.uniform_of_restriction (L : OrdinaryPacketLimit P)
   rw [← old, ← value real]
   exact late a' late' t ht
 
-theorem Result.uniform_on_anchors {d : ℕ} {X : Fin (d + 1) → PacketCore T F n b}
-    {A : PacketRegimeWitness (X 0)} {v : Space (n + k) → ℝ} (result : Result X A v P)
-    (L : OrdinaryPacketLimit P) :
-    ∃ r : ℝ, 0 < r ∧ ∀ ε : ℝ, 0 < ε → ∀ᶠ a in atTop, ∀ t ∈ ball b r,
-      |v (Fin.append t (packetFreeInput (A.point a))) - L.value t| < ε :=
-  OrdinaryPacketLimit.uniform_of_restriction L result.1 result.2.2.1
-
 /-- A positive calculated packet bounds its actual formula on a fixed ordinary ball.
 Source: `04-calculus.tex:561–586,607–615,1121–1133`. -/
 theorem boundedNear_of_restriction {v : Space (n + k) → ℝ}
@@ -164,57 +129,5 @@ theorem boundedNear_of_restriction {v : Space (n + k) → ℝ}
 variable {Q : RealPacketField T F n b} {B : PacketRegimeWitness Q.core}
   {source : RootCertificate Q B} {E D : Endpoint source}
   {p : Retention E D} {sub : ℕ → ℕ}
-
-theorem Result.boundedNear_of_positive {d : ℕ} {X : Fin (d + 1) → PacketCore T F n b}
-    {A : PacketRegimeWitness (X 0)} {v : Space (n + k) → ℝ} (result : Result X A v P)
-    (positive : P.Positive) : PacketFormula.BoundedNear A.point b v :=
-  boundedNear_of_restriction result.1 result.2.2.1 result.complex positive
-
-/-- Two positive fields reading the same real function have the same ordinary germ
-along any common anchor sequence. Source: `04-calculus.tex:197–205,561–586`. -/
-theorem OrdinaryPacketLimit.same_zero_of_value {Q : RealPacketField T F n b}
-    {A : PacketRegimeWitness C}
-    {v : Space (n + k) → ℝ} (L : OrdinaryPacketLimit P) (K : OrdinaryPacketLimit Q)
-    (cutP : PacketRestriction C P.core) (cutQ : PacketRestriction C Q.core)
-    (valueP : EqOn P.value v P.core.realDomain) (valueQ : EqOn Q.value v Q.core.realDomain)
-    (sign : Bool) : (P.core.tree.array sign).coeff 0 = (Q.core.tree.array sign).coeff 0 := by
-  obtain ⟨r, hr, hp⟩ := OrdinaryPacketLimit.uniform_of_restriction (A := A) L cutP valueP
-  obtain ⟨s, hs, hq⟩ := OrdinaryPacketLimit.uniform_of_restriction (A := A) K cutQ valueQ
-  have same : L.value =ᶠ[𝓝 b] K.value := by
-    filter_upwards [ball_mem_nhds b hr, ball_mem_nhds b hs] with t ht hu
-    let data (i : ℕ) := v (Fin.append t (packetFreeInput (A.point i)))
-    have left : Tendsto data atTop (𝓝 (L.value t)) := by
-      apply Metric.tendsto_nhds.mpr
-      intro ε pos
-      exact (hp ε pos).mono fun _ h => by simpa only [data, Real.dist_eq] using h _ ht
-    have right : Tendsto data atTop (𝓝 (K.value t)) := by
-      apply Metric.tendsto_nhds.mpr
-      intro ε pos
-      exact (hq ε pos).mono fun _ h => by simpa only [data, Real.dist_eq] using h _ hu
-    exact tendsto_nhds_unique left right
-  rw [L.zero_coefficient, K.zero_coefficient]
-  apply Subtype.ext
-  exact Germ.coe_eq.mpr (same.mono fun _ eq => congrArg Complex.ofReal eq)
-
-/-- A positive old normalization remains positive when its retained formula is evaluated
-on the new chart. An actual successful evaluation can be stored and has its ordinary limit.
-Source: `04-calculus.tex:1125–1133`, `05-elimination.tex:254–269`. -/
-theorem Retention.SameStage.retested_positive (same : p.SameStage sub)
-    (f : PacketFormula (E.d + 1) E.n E.m E.k)
-    (old : (E.history.packet f).isSome) (pos : ((E.history.packet f).get old).Positive)
-    (new : (D.history.packet (p.raise f)).isSome) :
-    ((D.history.packet (p.raise f)).get new).Positive ∧
-      Stage.canStore D.slots D.anchors (p.raise f) new ∧
-      Nonempty (OrdinaryPacketLimit ((D.history.packet (p.raise f)).get new)) := by
-  have oldResult := E.history.packet_result f (Option.some_get old).symm
-  have newResult := D.history.packet_result (p.raise f) (Option.some_get new).symm
-  have positive := newResult.2.2.2 (same.bound f (oldResult.boundedNear_of_positive pos))
-  exact ⟨positive, D.history.canStore_of_computed (fun E => E.history.restrictions) _ new,
-    limit_of_positive _ newResult.complex positive⟩
-
-#print axioms OrdinaryPacketLimit.uniform_on_anchors
-#print axioms Result.uniform_on_anchors
-#print axioms Result.boundedNear_of_positive
-#print axioms Retention.SameStage.retested_positive
 
 end Hilbert16.CleanRoom

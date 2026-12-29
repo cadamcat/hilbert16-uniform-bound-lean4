@@ -1,33 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputOrigins
 import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeBounds
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.AgreementTruncations
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Canonical transitions on the same full monomial subtree bounds
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:101–127,245–354,407–452.
@@ -119,5 +92,3 @@ theorem displayedMonomialTailBoundsOfBase_canonical_truncation
   exact prefixTruncation_ext _ _ hcut
 
 end Hilbert16.IndependentDerivatives
-
-#print axioms Hilbert16.IndependentDerivatives.displayedMonomialTailBoundsOfBase_canonical_truncation

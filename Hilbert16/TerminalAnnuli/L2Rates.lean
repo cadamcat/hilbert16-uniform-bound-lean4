@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 /-!
 # Separated profile rates of logarithmic annuli with bounded slope
 
@@ -94,8 +88,5 @@ theorem l2_beta_bound {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIde
     {ε : ℝ} (N : AnnulusForm P ε) (F : TerminalAnalyticFrame) (hfit : N.FitsFrame F)
     (j : Fin N.profiles.count) : |(N.profiles.statePower j : ℝ)| ≤ frameBetaMax F :=
   le_frameBetaMax F _ (hfit.1.2 j)
-
-#print axioms l2_rate_separated
-#print axioms l2_beta_bound
 
 end Hilbert16.TerminalAnnuli

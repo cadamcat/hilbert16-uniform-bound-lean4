@@ -1,37 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
+import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.CleanRoom.Calculus.ReservedWindowCertifiedReading
+import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
 import Hilbert16.CleanRoom.Calculus.ReservedWindowRateReply
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Exact working histories at the literal prepared reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -283,9 +257,5 @@ theorem WindowTrackedPath.exists_working_seed_atAdmission
   refine ⟨S, family, exactS, bounds, fun q => ?_, growth, clock, tracked, window, point⟩
   obtain ⟨h, atAnswer, same⟩ := states q
   exact same.symm ▸ atAnswer
-
-#print axioms WindowTrackedPath.exists_working_seed_withRecording
-#print axioms WindowTrackedPath.exists_working_seed_onAvailability
-#print axioms WindowTrackedPath.exists_working_seed_atAdmission
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

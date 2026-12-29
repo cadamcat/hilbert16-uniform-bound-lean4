@@ -1,19 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.ChartRoomContinuation.InitialFamilyMixedLogFloors
+import Hilbert16.ChartRoomContinuation.InitialFamilyDependentFreeGrowth
+import Hilbert16.ChartRoomContinuation.InitialFreeDependentGrowth
 import Hilbert16.ChartRoomContinuation.InitialDependentJets
 import Hilbert16.ChartRoomContinuation.InitialDependentRateFloors
-import Hilbert16.ChartRoomContinuation.InitialFamilyDependentFreeGrowth
-import Hilbert16.ChartRoomContinuation.InitialFamilyMixedLogFloors
-import Hilbert16.ChartRoomContinuation.InitialFreeDependentGrowth
-import Hilbert16.ChartRoomContinuation.InitialFreeRateFloor
 import Hilbert16.ChartRoomContinuation.InitialRetainedFreeRealControls
-import Hilbert16.FlagPaths.RealCalc
 /-! # Common real rates and logarithm jets on the forward range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -239,7 +231,5 @@ theorem initialFamily_mixed_real_rates_exists
   rw [Nat.sub_self] at bounded
   exact ⟨fun j => ⟨(le_max_right _ _).trans (logs.1 j), bounded.1 j (Nat.zero_le _)⟩,
     fun j l lt => ⟨(le_max_right _ _).trans (logs.2 j l lt), bounded.2 j l (Nat.zero_le _) lt⟩⟩
-
-#print axioms initialFamily_mixed_real_rates_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

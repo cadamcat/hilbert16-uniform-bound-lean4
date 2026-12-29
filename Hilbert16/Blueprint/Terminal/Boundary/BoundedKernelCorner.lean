@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `BoundedKernelCorner`

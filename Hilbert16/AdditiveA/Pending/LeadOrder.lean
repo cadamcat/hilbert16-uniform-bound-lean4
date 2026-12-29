@@ -1,9 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-!
 # The outer clock leads at an earlier node than a large inner clock
 -/

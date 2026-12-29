@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideTails
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideThresholds
 /-! # One level makes the side rate cosines small for every geometry with given bounds
 
 For a constant, a side weight bound, a polylogarithmic power and every `δ > 0` there is one level such that, for every
@@ -12,7 +8,6 @@ whose room has started (`exists_level_side_rate_cos`). The level reads only the 
 passes between paths with the same reference logarithms at the time.
 Source: `02-flags.tex:581–597,672–690`; `03-separation.tex:1080–1092`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -128,7 +123,5 @@ theorem exists_level_side_rate_cos (K W : ℝ) (N : ℕ) {δ : ℝ} (hδ : 0 < �
     have hT : T_poly2 ≤ P.referenceLog j u - P.referenceLog i u :=
       ((le_max_right T_exp T_poly2).trans (le_max_right 1 _)).trans (hgap_bounds i hi).2
     exact hT_poly2 _ hT
-
-#print axioms exists_level_side_rate_cos
 
 end Hilbert16.CleanRoom

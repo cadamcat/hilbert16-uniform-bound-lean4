@@ -91,8 +91,4 @@ theorem right_profile_decay {W : ℝ → ℝ} {Fv : ℝ → ℝ} {A a β ε₀ m
     have h2 := (abs_le.mp h).1
     linarith
 
-#print axioms le_of_deriv_le_neg
-#print axioms left_profile_decay
-#print axioms right_profile_decay
-
 end Hilbert16.TerminalAnnuli

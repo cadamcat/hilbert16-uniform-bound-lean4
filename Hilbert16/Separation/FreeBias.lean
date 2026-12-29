@@ -1,15 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.FreeCorrections
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.SmallestLog
-import Hilbert16.Separation.TerminalBarrier
 /-!
 Analytic compatible inward lifts through the original outer room.
 At the final retained level the normalized free logarithm gives an
@@ -210,13 +200,3 @@ theorem hasDerivAt_terminalInwardBarrier_smallest (Q : CoupledQuantitativeContro
   exact terminalInwardBarrier_smallest_eqOn Q hp sign ub W K bias hw
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.subtractiveLogLift_argument_mem_slitPlane
-#print axioms Hilbert16.Separation.analyticAt_subtractiveLogLift
-#print axioms Hilbert16.Separation.hasDerivAt_subtractiveLogLift
-#print axioms Hilbert16.Separation.subtractiveLogLift_re_pos
-#print axioms Hilbert16.Separation.analyticAt_scalePowerBarrier_subtractive
-#print axioms Hilbert16.Separation.hasDerivAt_scalePowerBarrier_subtractive
-#print axioms Hilbert16.Separation.terminalInwardBarrier_smallest_eqOn
-#print axioms Hilbert16.Separation.analyticAt_terminalInwardBarrier_smallest
-#print axioms Hilbert16.Separation.hasDerivAt_terminalInwardBarrier_smallest

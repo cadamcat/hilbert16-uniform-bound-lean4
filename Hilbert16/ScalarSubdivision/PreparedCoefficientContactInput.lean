@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoefficientContactFields
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
 import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.ContactProfiles
 import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.CoefficientContactFields
 /-! # Exact coefficient-ratio inputs in a contact clock -/
 
 noncomputable section
@@ -140,12 +127,5 @@ theorem preparedCoefficientContactFunction_value (R : ScaledRationalScalarData P
     (contactComplexPower_real (power - 1) (θ / baseline p) (by positivity))
   exact congrArg₂ (fun z w : ℂ => z * w) hpower
     (congrArg (coefficientRationalFunction E (scaledCoefficientCorrectionData M q r)) harg)
-
-#print axioms preparedCoefficientMixedProfiles_state_ne
-#print axioms preparedCoefficientCorrectionInput_pure_mixed
-#print axioms preparedCoefficientContactInput_identity
-#print axioms preparedCoefficientContactInput_argument
-#print axioms preparedCoefficientContactInput_complex_identity
-#print axioms preparedCoefficientContactFunction_value
 
 end Hilbert16.ScalarSubdivision

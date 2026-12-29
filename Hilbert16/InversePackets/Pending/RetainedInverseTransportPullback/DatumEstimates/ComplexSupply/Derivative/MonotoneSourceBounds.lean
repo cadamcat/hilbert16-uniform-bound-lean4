@@ -1,35 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ForwardResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneData
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneResponseInput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RestrictedDifferentiatedBounds
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceIntersection
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceResponseBounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneData
 /-! # Source-restricted bounds on monotone derivative responses
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:93–127,223–241,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -58,20 +34,6 @@ def derivativeMonotoneSourceRestrictedResponseEvaluation (D : PacketData C)
       ((K.evaluationMap.refines _).trans (derivativeMonotoneForward_refines D K R)))
     (source.evaluation i)
     (K.evaluationMap.evaluateOverlay (derivativeMonotoneForward_refines D K R) (source.evaluation i))
-
-/-- The selected tests and their raw evaluations are fixed before any
-cutoff comparison. Source: 04-calculus.tex:95–109,356–402. -/
-def derivativeMonotoneSourcePair (D : PacketData C)
-    (K : DerivativeConstruction C S slot) (R : PacketRequest m n k b) (ι : Type)
-    (A : ControlledPacketTests F b (derivativeMonotonePlan D K R).working ι)
-    (h : A.Covers (derivativeMonotonePlan D K R).comparisons) (hr : derivativeMonotoneFamilyRooms D K R ι A)
-    (E : ∀ i, PacketFlagEvaluation K.core (A.test i)) :
-    Σ U : ControlledPacketTests F b (derivativeMonotonePlan D K R).working ι,
-      ∀ i, PacketEvaluation K.core (U.test i) :=
-  let source := derivativeMonotoneBaseResponse D K R ι A h hr E
-  let weak := PacketRequest.overlay_refines_right
-    ((K.evaluationMap.refines _).trans (derivativeMonotoneForward_refines D K R))
-  ⟨source.family.weaken weak rfl, derivativeMonotoneSourceRestrictedResponseEvaluation D K R ι A h hr E⟩
 
 /-- Each main transition atom is demanded at the same point: parents are requested
 band labels and children are explicit fringe uses of the actual output plan.

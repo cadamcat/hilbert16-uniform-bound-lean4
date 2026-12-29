@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.FiniteListCopies
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
 import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
+import Hilbert16.CleanRoom.Calculus.ScheduledGatherEntries
 /-! # The entering prefixes used for internal word estimates
 
 A list rule computes its items independently of the words.
@@ -30,7 +12,6 @@ occurrences give the union of their lists of demands.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:34–77,141–158,245–306,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -60,9 +41,6 @@ theorem _root_.Hilbert16.Blueprint.HeldEntryPrefixes.allCopies (O base : PacketR
   | cons I rest ih =>
     have joined := (ih (fun z hz => h z (List.mem_cons_of_mem _ hz))).joinInputs (h I List.mem_cons_self)
     exact fun j hj => joined j hj
-
-#print axioms HeldEntryPrefixes.sameItems
-#print axioms HeldEntryPrefixes.allCopies
 
 end Hilbert16.CleanRoom.Series
 
@@ -118,7 +96,5 @@ theorem gatheredEntries
   · rw [h] at at_x paid
     obtain rfl : y = x := at_x
     exact (entries e present).ofEarlier paid rfl
-
-#print axioms gatheredEntries
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

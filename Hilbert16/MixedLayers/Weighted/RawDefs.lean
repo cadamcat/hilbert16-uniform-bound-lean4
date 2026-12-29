@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedDomainOpen
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueSmooth
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueSmooth
 /-!
 # Raw labels and the mechanism rule of a weighted charge chart
 

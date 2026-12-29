@@ -1,36 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.PreparedAtlasFromSelectedReplies
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledFullComparison
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ChartCarried
+import Hilbert16.CleanRoom.Calculus.PreparedAtlasFromSelectedReplies
+import Hilbert16.CleanRoom.Calculus.ScheduledFullComparison
 /-! # The real atlas reads of each positive occurrence
 
 The ordinary neighbourhood in this read is chosen after the words.
 Only an individual return of a path to this neighbourhood will be used.
 Source: `04-calculus.tex:46–77,199–241,494–605,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -54,7 +32,5 @@ theorem ScheduledSourcedChart.sideAtlas (H : ScheduledSourcedChart V near order 
     ((members e).background_frame.trans V.background.symm)
     ((members e).logarithm_frame.trans V.logarithm.symm) H.law.service
     (H.data e).2.2.2.2 (fun _ {_} _ held => carried.carries held) (H.equationReplies close operands e positive)
-
-#print axioms ScheduledSourcedChart.sideAtlas
 
 end Hilbert16.CleanRoom.Route

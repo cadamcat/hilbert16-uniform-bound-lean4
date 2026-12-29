@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastAnalyticNorm
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastGraphBound
-import Hilbert16.MixedLayers.FastInputNorm
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastRoomAssembly
 import Hilbert16.MixedLayers.FastRoomConstants
-import Hilbert16.MixedLayers.FastRoomGap
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.RoomConstants
-import Hilbert16.MixedLayers.Pending.RoomWeights
+import Hilbert16.MixedLayers.FastAnalyticNorm
+import Hilbert16.MixedLayers.FastRoomAssembly
 /-!
 # Weighted-norm bounds at the room amplitude
 
@@ -30,18 +18,6 @@ open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 open scoped ENNReal NNReal
 
 variable {S : MixedSpec}
-
-theorem roomInputTarget_le (S : MixedSpec) :
-    (roomInputTarget (mixedRoomData S) : ℝ≥0∞) ≤ 1 / 64 := by
-  have h1 : roomInputTarget (mixedRoomData S) ≤ 1 / 64 := by
-    unfold roomInputTarget
-    have : (1 : ℝ≥0) ≤ 2 ^ roomCount (mixedRoomData S) := one_le_pow₀ (by norm_num)
-    rw [div_le_div_iff_of_pos_left (by norm_num) (by positivity) (by norm_num)]
-    calc (64 : ℝ≥0) = 64 * 1 := (mul_one _).symm
-      _ ≤ 64 * 2 ^ roomCount (mixedRoomData S) := by gcongr
-  calc (roomInputTarget (mixedRoomData S) : ℝ≥0∞) ≤ ((1 / 64 : ℝ≥0) : ℝ≥0∞) := by
-        exact_mod_cast h1
-    _ = 1 / 64 := by simp
 
 /-- The basic bounds at a fast weight below the room ratio. -/
 theorem mero_base (h : S.damped = true) {N : ℕ} {ρ : ℝ} (hρ : ρ ≤ S.parameterRadius)

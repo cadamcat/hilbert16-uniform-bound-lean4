@@ -1,13 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootRequest
 import Hilbert16.Separation.ChildRequest
 import Hilbert16.Separation.TerminalRequest
 /-!
@@ -51,4 +42,3 @@ theorem terminalRequest_extension {p : Fin m} {ell : Space m} (G : SelectedCoupl
     · exact (lt_irrefl p (G.no_later_joins p hj)).elim
 
 end Hilbert16.Separation
-

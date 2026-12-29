@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.FiniteAreaCorrection
-import Hilbert16.Separation.FixedCutEstimate
-import Hilbert16.Separation.WeightedDefects
-import Hilbert16.Separation.WeightedGrowth
-import Hilbert16.Separation.WeightedHeights
 import Hilbert16.Separation.WeightedMaximumPackage
 /-! # The weighted estimate with its precision displayed
 
 The exact weighted estimate on the fixed cuts has the source precision of the coupled family as its precision
 (`exists_weightedCoupledEstimate_precision_of_diffContOnCl_barrier`), and so does the weighted maximum of the regular
 barriers (`exists_weighted_maximum_precision`). Source: `03-separation.tex:807–817,866–899`. -/
-
-set_option autoImplicit false
 
 open Set Filter MeasureTheory Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology BigOperators
@@ -118,8 +102,5 @@ theorem exists_weighted_maximum_precision (G : CoupledFamily A E p ell)
     ∃ W : WeightedCoupledEstimate G B L, W.precision = G.sourcePrecision :=
   exists_weightedCoupledEstimate_precision_of_diffContOnCl_barrier Q B growth ratios L preliminary
     (fun i => L.barrier_regular i)
-
-#print axioms exists_weightedCoupledEstimate_precision_of_diffContOnCl_barrier
-#print axioms exists_weighted_maximum_precision
 
 end Hilbert16.CleanRoom

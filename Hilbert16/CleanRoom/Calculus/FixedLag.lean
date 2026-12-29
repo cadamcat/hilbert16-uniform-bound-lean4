@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
 import Hilbert16.CleanRoom.Calculus.LeftSlackFree
 import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.LeftSlackSteps
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.RecedingLag
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.LowerEndFromFloor
 /-! # A fixed lag behind points far out at every rate and gap level
 
 On a family whose consecutive gaps are at least one after its common starts, for a signature with the block shape, a
@@ -18,7 +10,6 @@ same for every common far threshold: each is ready at a column moved back by the
 common far threshold is ready. Along points far out at every rate and gap level this holds eventually, at one fixed lag.
 Source: `02-flags.tex:305–336`; `03-separation.tex:1335–1392`; `04-calculus.tex:34–77,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

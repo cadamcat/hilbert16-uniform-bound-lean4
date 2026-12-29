@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
 import Hilbert16.Separation.FinalNarrowingFamily
-import Hilbert16.Separation.FinalTerminal
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.NarrowedDomains
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 /-!
 At the final retained index the corrected rates and lifted logarithms,
 their actual positive sides and the original interpolated value form a
@@ -193,5 +177,3 @@ theorem exists_final_coupled_proxy_family (G : CoupledFamily A E p ell)
       · linarith [hs.2] }⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_final_coupled_proxy_family

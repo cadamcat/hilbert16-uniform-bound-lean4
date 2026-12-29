@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OldAnswerReads
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The actual selected list reply on its trial family. -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -33,17 +23,5 @@ def _root_.Hilbert16.CleanRoom.JointGrowth.ListAnswers.RepliesOnTrials {C : Pack
       (fun e => A₀.cuts a (index e) (A₀.on_subset a _ _
         (singleton_subset_iff.mpr (mem_range_self e)) on))
       seed (fun e => G (index e)) (fun _ => (A₀.good a).sets δ)
-
-/-- The selected list serves a literal working trial family supplied at its own marked request. -/
-theorem _root_.Hilbert16.CleanRoom.JointGrowth.ListAnswers.repliesOnTrials_of_carried
-    {C : PacketCore Tag F n b} {V : ServedChart C} {L : Fin v → FrameAtom C}
-    {G : Fin v → PacketRequest m n k b → ℝ} (law : ListAnswers V L G) {a : law.Answer}
-    {W : ControlledPacketTests F b (law.working a).controls ι} (angular : W.InAngularRooms)
-    (carried : V.carrier.Carries W) :
-    law.RepliesOnTrials a W := by
-  intro w index on seed lifts δ positive
-  exact law.reply a index on ι W angular carried seed lifts δ positive
-
-#print axioms ListAnswers.repliesOnTrials_of_carried
 
 end Hilbert16.CleanRoom.Series

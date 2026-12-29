@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.RegularSubdivision.Box.BoxRecursion
 /-! # Finite unions of actual scalar pieces with terminal subdivisions -/
 
 noncomputable section
@@ -53,7 +48,5 @@ theorem exists_terminalPieceUnion_reg (P : ScalarIdentityPiece A) (pieces : Fin 
   obtain ⟨j, l, hjl⟩ := hE k
   rw [hjl]
   exact hterminal j l
-
-#print axioms exists_terminalPieceUnion_reg
 
 end Hilbert16.ScalarSubdivision

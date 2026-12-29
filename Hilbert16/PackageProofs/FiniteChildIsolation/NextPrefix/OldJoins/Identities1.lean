@@ -1,19 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.ActualRequest
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.InnerCollarDefects1
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.PieceValues
+import Hilbert16.PackageProofs.FiniteChildIsolation.StateFacts
+import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.CollarInward
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.BandComparisons
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.CollarDefects
+import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.ExponentialDifference
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.CutoffFringe
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.SecondaryCosine
 import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.Thresholds
-import Hilbert16.PackageProofs.FiniteChildIsolation.RegularPieces
 /-!
 # Retained join identities and bounds
 
@@ -215,40 +208,5 @@ theorem same_path_input_eq {R R' : PacketRequest m n k b}
   · intro i
     simp only [PacketTest.input, Fin.append_right]
     exact congrArg Complex.exp (congrFun (congrFun hfree z) i)
-
-theorem eval_eq_of_referenceLog {P Q : FreePath F}
-    (h : P.referenceLog = Q.referenceLog) (hanchor : P.anchor = Q.anchor)
-    (e : RateExpression m) (u : ℝ) :
-    e.eval P u = e.eval Q u := by
-  induction e generalizing u with
-  | constant c => rfl
-  | logarithm j => exact congrFun (congrFun h j) u
-  | scale j =>
-      simp only [RateExpression.eval]
-      exact congrArg Real.exp (congrFun (congrFun h j) u)
-  | speed j =>
-      show deriv (P.referenceLog j) u = deriv (Q.referenceLog j) u
-      rw [show P.referenceLog j = Q.referenceLog j from congrFun h j]
-  | add a b iha ihb => simp only [RateExpression.eval, iha, ihb]
-  | mul a b iha ihb => simp only [RateExpression.eval, iha, ihb]
-  | inv a ih => simp only [RateExpression.eval, ih]
-  | exp a ih => simp only [RateExpression.eval, ih]
-  | log a ih => simp only [RateExpression.eval, ih]
-  | sinceAnchor => simp only [RateExpression.eval, hanchor]
-
-theorem ready_iff_of_same_path {R R' : PacketRequest m n k b}
-    {T : PacketTest F n b R} {U : PacketTest F n b R'}
-    (h : SamePacketPath T U) (H : RateThreshold m) (u : ℝ) :
-    H.Ready T.path u ↔ H.Ready U.path u := by
-  have href : T.path.referenceLog = U.path.referenceLog := h.2.1
-  have hanchor : T.path.anchor = U.path.anchor := h.2.2.2.2.1
-  constructor
-  · intro hready e he
-    rw [← eval_eq_of_referenceLog href hanchor e.1 u]
-    exact hready e he
-  · intro hready e he
-    rw [eval_eq_of_referenceLog href hanchor e.1 u]
-    exact hready e he
-
 
 end Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.OldJoins

@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBump
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InterpolationInitialTaylorAtHeight
-import Hilbert16.ImplicitRoots.InterpolationAnchor
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # A datum for the modified finite interpolation formula -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -141,7 +125,5 @@ theorem modifiedInterpolationDatum_exists
     simp only [interpolationInitial, sameAnchor, sameValue]
   change realJet a (fun t => interpolationInitial D' c c₀ updated t j) D.anchor = (newJets a j : ℂ)
   simpa only [formula] using actualJets a j
-
-#print axioms modifiedInterpolationDatum_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

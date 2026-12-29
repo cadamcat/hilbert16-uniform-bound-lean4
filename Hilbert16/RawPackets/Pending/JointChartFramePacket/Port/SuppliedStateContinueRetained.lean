@@ -1,40 +1,14 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorDisks
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OneRateLayers.PathSupply.Pending.BandCompatibleConst
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartFamilyEvaluation
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartPathDerivBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
-import Hilbert16.OneRateLayers.PathSupply.Pending.LateOrdinaryTest
-import Hilbert16.OneRateLayers.PathSupply.Pending.PathThreshold
 import Hilbert16.OneRateLayers.PathSupply.Pending.SingleTestFamily
+import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
+import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedTestStartRestriction
-import Hilbert16.OneRateLayers.PathSupply.RetainedContours
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Members
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.ChartRawCoveredRestriction
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.ChartStartRestrictionGeometry
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Context
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Members
 /-! # Chart path supply in a chart frame: `SuppliedStateContinueRetained`
 
 The declarations of the chart path supply that read a chart dispersal, for a dispersal in a
@@ -582,17 +556,5 @@ theorem suppliedState_continue_retained_ready (X : FrameDispersal E)
       · have h := (abs_lt.mp hclose).2
         linarith [hOldOrd.2.1, hOldOrd.2.2, hOldSideWidth]
     exact ⟨hOldDomain, hclose⟩
-
-/-- Every selected chart state is continued, by a selected chart state at the planned later
-request whose test carries the chart rooms, to every later request, keeping the retained collars
-beyond the old start and the requested collar window.
-Source: 03-separation.tex:106–112,147–148,159–172,203–204,1211–1287; 04-calculus.tex:34–77. -/
-theorem suppliedState_continue_retained (X : FrameDispersal E)
-    (s : PacketPathState X.core) (hs : SuppliedState X s) (R' : PacketRequest m n k b)
-    (hr : LaterRequestExtension s.request R') :
-    ∃ s', SuppliedState X s' ∧ PathContinuation s R' s' ∧ s'.request = (X.plan R').working ∧
-      ChartTestRooms E (s'.family.test ()) := by
-  obtain ⟨s', hs', hcont, hreq, hrooms, -⟩ := suppliedState_continue_retained_ready X s hs R' hr
-  exact ⟨s', hs', hcont, hreq, hrooms⟩
 
 end Hilbert16.RawPackets.FramePathSupply

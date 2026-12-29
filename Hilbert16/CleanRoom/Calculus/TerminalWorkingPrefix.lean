@@ -1,28 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.LateReadyAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalInnerProxiesClock
 import Hilbert16.CleanRoom.Calculus.TerminalPrefixReindex
-import Hilbert16.CleanRoom.Calculus.TerminalRecouplingClock
 import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.RootTargets.RootReindex
-import Hilbert16.Separation.InnerProxyControl
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.TerminalInnerProxiesClock
+import Hilbert16.CleanRoom.Calculus.LateReadyAtWorkingCut
 /-! # Selected prefixes on the working windows
 
 The paths keep their original flag parameters. Analytic estimates use the
@@ -30,7 +12,6 @@ working windows of the selected history family.
 Source: `03-separation.tex:91–112,1211–1287,1335–1392`;
 `04-calculus.tex:40–43,59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -139,8 +120,3 @@ theorem clockFree (h : SelectedRateEstimates S growth) : S.bounds.threshold.Cloc
   exact (RateFamily.rates B.threshold_expressions).clockFree
 
 end Hilbert16.CleanRoom.JointGrowth.SelectedRateEstimates
-
-#print axioms Hilbert16.CleanRoom.TerminalWorkingPrefix.exists_on_cofinal_withRate
-#print axioms Hilbert16.CleanRoom.TerminalWorkingPrefix.exists_on_cofinal
-#print axioms Hilbert16.CleanRoom.exists_uniform_terminal_control_atWorkingCut
-#print axioms Hilbert16.CleanRoom.JointGrowth.SelectedRateEstimates.clockFree

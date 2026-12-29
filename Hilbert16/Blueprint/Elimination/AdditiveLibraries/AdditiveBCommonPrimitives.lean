@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.CanonicalInfinitePrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.NormalizedRadialPrimitives
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.InfinitePrimitives.CanonicalInfinitePrimitives
 
 /-!
 # `AdditiveBCommonPrimitives`

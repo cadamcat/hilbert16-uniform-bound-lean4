@@ -35,6 +35,4 @@ theorem scalar_solution_trapped (f : ℝ → ℝ → ℝ) (v : ℝ → ℝ) (a b
   intro t ht
   exact ⟨neg_le_neg_iff.mp (hlo t ht), hhi t ht⟩
 
-#print axioms scalar_solution_trapped
-
 end Hilbert16.TerminalModels

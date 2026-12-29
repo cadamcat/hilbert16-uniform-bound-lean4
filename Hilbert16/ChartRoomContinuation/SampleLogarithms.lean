@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.Pending.FlagLogUnique
+import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # Chart logarithms at a common complex sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -38,7 +31,5 @@ theorem chartDetermination_logarithm_eq_at_sample
   change flagLogVector F (E.background (f z)) (P.freeLog z) l = B.logarithm l z
   rw [ordinary, freeLog]
   exact (congrFun oldLogs l).symm
-
-#print axioms chartDetermination_logarithm_eq_at_sample
 
 end Hilbert16.OneRateLayers

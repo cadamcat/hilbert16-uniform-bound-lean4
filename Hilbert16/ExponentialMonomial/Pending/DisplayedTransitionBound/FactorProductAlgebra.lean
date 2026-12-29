@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
-import Hilbert16.ExponentialMonomial.SubJetBounds
 /-! # Product errors with separate bounds for each factor -/
 
 noncomputable section

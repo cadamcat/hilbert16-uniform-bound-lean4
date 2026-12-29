@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
 import Hilbert16.ChartRoomContinuation.InitialOuterEdge
 import Hilbert16.ChartRoomContinuation.SampleLogarithms
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 /-! # The side displacement of a matched chart sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -59,7 +46,5 @@ theorem initialMatchedChart_height_lt_side_add_of_barrier
     rw [atHeight_signedHeight, det, sameLog]
     simpa only [signedPhase, atHeight_signedHeight] using oldPhase.le
   · rwa [atHeight_signedHeight]
-
-#print axioms initialMatchedChart_height_lt_side_add_of_barrier
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

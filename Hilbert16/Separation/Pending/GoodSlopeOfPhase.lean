@@ -32,9 +32,6 @@ private theorem rate_differentiable (P : FreePath F) (j : Fin m) :
   rw [heq]
   simpa [iteratedDeriv_one] using hderiv
 
-private lemma lateralSign_sq (sign : Bool) : lateralSign sign * lateralSign sign = 1 := by
-  cases sign <;> simp [lateralSign]
-
 private lemma abs_lateralSign (sign : Bool) : |lateralSign sign| = 1 := by
   cases sign <;> simp [lateralSign]
 
@@ -278,4 +275,3 @@ theorem good_slope_of_horizontal_phase (G : AngularGeometry P) (sign : Bool) (j 
   exact hslope_le.trans (hK_bound.trans (hK_exp.le.trans hfinal_exp))
 
 end Hilbert16.Separation
-

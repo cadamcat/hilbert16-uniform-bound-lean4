@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClockPowerChange
-import Hilbert16.PowerAnnuli.GeneralSwap
 import Hilbert16.PowerAnnuli.LevelCut
 import Hilbert16.PowerAnnuli.LogBase
 import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DefinableReciprocal
-import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.SwapData
 /-!
 # Definability and fiber behaviour of the weight and the ratio
 

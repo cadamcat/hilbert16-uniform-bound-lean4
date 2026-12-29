@@ -1,11 +1,8 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-! # Real evaluations of maps on complex independent inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -37,8 +34,5 @@ theorem contDiffOn_realPart {G : ComplexSpace s → ℂ} {U : Set (ComplexSpace 
   have comp : ContDiffOn ℝ n (G ∘ complexify s) (complexify s ⁻¹' U) :=
     hGr.comp (complexify s).contDiff.contDiffOn fun t ht => ht
   exact Complex.reCLM.contDiff.comp_contDiffOn comp
-
-#print axioms realPoints_open
-#print axioms contDiffOn_realPart
 
 end Hilbert16.CleanRoom

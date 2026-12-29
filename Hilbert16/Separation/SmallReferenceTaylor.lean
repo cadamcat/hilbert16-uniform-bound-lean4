@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.FirstChildRealTaylor
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RawScaleTaylor
 import Hilbert16.Separation.ReferenceChildRates
 /-!
 In the small-reference regime, logarithmic child-rate bounds and the
@@ -280,9 +270,3 @@ theorem exists_small_reference_real_error_threshold (Q : CoupledQuantitativeCont
   exact hactual.trans (hscalar.trans (by simpa only [cost, g, T, s, P] using hpay))
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_polylog_linear_threshold
-#print axioms Hilbert16.Separation.real_taylor_error_le_of_tube_budgets
-#print axioms Hilbert16.Separation.rate_gap_le_common_polylog
-#print axioms Hilbert16.Separation.rate_le_comparison_of_small_reference
-#print axioms Hilbert16.Separation.exists_small_reference_real_error_threshold

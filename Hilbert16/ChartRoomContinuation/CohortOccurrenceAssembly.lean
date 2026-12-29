@@ -1,48 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.CohortCanonicalSample
 import Hilbert16.ChartRoomContinuation.CohortContinuedSample
 import Hilbert16.ChartRoomContinuation.CohortOccurrenceRawSamples
-import Hilbert16.ChartRoomContinuation.CohortWorkingRooms
-import Hilbert16.ChartRoomContinuation.MixedBoundsFromRuns
-import Hilbert16.ChartRoomContinuation.SampleRawGerms
-import Hilbert16.ChartRoomContinuation.SelectedPayloadHistories
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialOperandSampleGerms
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
 /-! # Assembling cohort lifts from the local recipes at their occurrences -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -142,7 +101,5 @@ theorem atomicFramePayload_chartLifts_of_occurrenceOperands
     admission, ⟨growth, out.bands⟩, out.zero, out.affine⟩
 
 end Atomic
-
-#print axioms atomicFramePayload_chartLifts_of_occurrenceOperands
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

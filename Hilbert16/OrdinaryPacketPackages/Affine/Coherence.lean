@@ -1,23 +1,3 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Sources
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineFlagCoherence
 /-!
 # Coherence, subspaces and later growth under an affine ordinary change
@@ -84,10 +64,6 @@ theorem testsJetEquivalent_push {W W' : PacketRequest m n k b}
 /-! ### Atoms and representatives -/
 
 variable {C : PacketCore Tag F n b}
-
-theorem oldAtom_function (a : PacketAtom (affineCore b c L C)) :
-    a.function = affinePull b c L (oldAtom b c L a).function := by
-  cases a <;> rfl
 
 theorem oldAtom_push_lift {W : PacketRequest m n k b} {T : PacketTest F n c (pullRequest b c L W)}
     (E : PacketEvaluation (affineCore b c L C) T) (a : PacketAtom (affineCore b c L C)) :

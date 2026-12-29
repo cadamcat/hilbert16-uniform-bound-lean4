@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.JetSelection
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PhysicalScalarJets
 import Hilbert16.ScalarSubdivision.PreparedBoxScaleRegularity
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Open selectors for generic actual scalar box jets -/
 
 noncomputable section
@@ -116,10 +104,5 @@ def preparedBoxJetSelectorSubdivision (P : ScalarIdentityPiece A) (B : UniformBo
   dense p z hz := by
     obtain ⟨i, hi⟩ := preparedBoxJetSelectorRegions_cover P B hpositive hε hz
     exact mem_iUnion.mpr ⟨i, subset_closure hi⟩
-
-#print axioms preparedBoxJetSelectorRegion_definable
-#print axioms preparedBoxJetSelectorRegion_fiber_open
-#print axioms preparedBoxJetSelectorRegions_cover
-#print axioms preparedBoxJetSelectorSubdivision
 
 end Hilbert16.ScalarSubdivision

@@ -1,10 +1,8 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 # Backward windows for reference logarithms and gaps
 

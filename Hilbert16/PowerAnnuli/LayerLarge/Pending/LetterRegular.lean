@@ -1,40 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.LetterRaw
-import Hilbert16.PowerAnnuli.Additive.LetterRead
-import Hilbert16.PowerAnnuli.Large.LargeCompact
-import Hilbert16.PowerAnnuli.Large.LargePresentation
-import Hilbert16.PowerAnnuli.Large.ProdStep
-import Hilbert16.PowerAnnuli.LayerLarge.LetterData
 import Hilbert16.PowerAnnuli.LayerLarge.LetterDef
-import Hilbert16.PowerAnnuli.LayerLarge.PTrim
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LetterAnalytic
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.PTrimInverse
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Spec
-import Hilbert16.PowerAnnuli.Long.LongPresentation
 import Hilbert16.PowerAnnuli.Long.LongTerminal
-import Hilbert16.PowerAnnuli.Long.StepRev
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.PowerAnnuli.Short.StepFlow
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
+import Hilbert16.PowerAnnuli.LayerLarge.Pending.PTrimInverse
 /-!
 # Residual layer letters are regular at the finish: `lyMismatch_regular`
 -/

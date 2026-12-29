@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.MatchedOrdinaryWindowTrials
-import Hilbert16.CleanRoom.Calculus.OrdinaryColumnAnchorWindows
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawTwoPointWindowStrips
+import Hilbert16.CleanRoom.Calculus.OrdinaryColumnAnchorWindows
 /-! # Frames for the two prescribed points on the original path anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -86,7 +70,5 @@ theorem exists_twoPointWindowFrames (A : ControlledPacketTests F b R ι) (refere
   change O.start a ≤ (point a).re - shift a
   rw [starts a]
   linarith
-
-#print axioms exists_twoPointWindowFrames
 
 end Hilbert16.CleanRoom.JointGrowth

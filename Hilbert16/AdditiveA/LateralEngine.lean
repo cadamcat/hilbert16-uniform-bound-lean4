@@ -1,30 +1,10 @@
-import Hilbert16.AdditiveA.FormalLateral
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.Pending.AbsorbExp
 import Hilbert16.AdditiveA.Pending.AnchorGeometry
+import Hilbert16.AdditiveA.Pending.JetWeighted
+import Hilbert16.AdditivePrimitives.RadialEstimates
+import Hilbert16.AdditiveA.Pending.AbsorbExp
 import Hilbert16.AdditiveA.Pending.ChainSum
 import Hilbert16.AdditiveA.Pending.EntryAnalytic
 import Hilbert16.AdditiveA.Pending.JetWeightBound
-import Hilbert16.AdditiveA.Pending.JetWeighted
-import Hilbert16.AdditiveA.Pending.NeighborBox
-import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAWorkingPoint
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Weighted amplitude jets of lateral entries by a change of anchor
 

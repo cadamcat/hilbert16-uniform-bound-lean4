@@ -60,9 +60,6 @@ theorem dropLow_subset (s : Set ℝ) (j : ℕ) : dropLow s j ⊆ s := by
   | zero => exact Subset.rfl
   | succ j ih => exact fun t ht => ih ht.1
 
-theorem dropLow_succ_subset (s : Set ℝ) (j : ℕ) : dropLow s (j + 1) ⊆ dropLow s j :=
-  fun _ ht => ht.1
-
 theorem dropLow_nonempty_iff (s : Set ℝ) (hs : s.Finite) (j : ℕ) :
     (dropLow s j).Nonempty ↔ j < s.ncard := by
   rw [dropLow_eq s hs]
@@ -92,14 +89,6 @@ theorem sInf_dropLow_mem (s : Set ℝ) (hs : s.Finite) (j : ℕ) (hj : j < s.nca
     sInf (dropLow s j) ∈ s := by
   rw [sInf_dropLow s hs j hj]
   exact enumFin_mem s hs _
-
-/-- The repeated minima are strictly increasing while they exist. -/
-theorem sInf_dropLow_lt (s : Set ℝ) (hs : s.Finite) (j : ℕ) (hj : j + 1 < s.ncard) :
-    sInf (dropLow s j) < sInf (dropLow s (j + 1)) := by
-  rw [sInf_dropLow s hs j (by omega), sInf_dropLow s hs (j + 1) hj]
-  apply (enumFin s hs).lt_iff_lt.mpr
-  change j < j + 1
-  omega
 
 /-- The repeated minima enumerate the set. -/
 theorem mem_iff_exists_sInf_dropLow (s : Set ℝ) (hs : s.Finite) (t : ℝ) :

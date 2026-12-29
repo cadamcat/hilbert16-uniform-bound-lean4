@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 /-! # Cofinal packet restrictions retain the actual flag reference -/
 
 noncomputable section
@@ -102,9 +94,5 @@ theorem PacketRestriction.reference_covered {Tag : Type} {m n k : ℕ} {F : Flag
   have h := hK (q - (M + N)) (by omega)
   have heq : (q - (M + N) + M) + N = q := by omega
   rwa [heq] at h
-
-#print axioms PacketRegimeWitness.targets_tail
-#print axioms FieldFlagIdentity.reference_regime
-#print axioms PacketRestriction.reference_covered
 
 end Hilbert16.Blueprint

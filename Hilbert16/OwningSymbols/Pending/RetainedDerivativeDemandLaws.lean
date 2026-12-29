@@ -1,40 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.DerivAtlas
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.PreparedRootPaddingTransfer
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.RetainedDerivativeDemandFold
 import Hilbert16.OwningSymbols.Pending.RetainedDerivativeDemandOrigins
-import Hilbert16.OwningSymbols.Pending.RetainedDerivativeInputPrefixes
 import Hilbert16.OwningSymbols.Pending.RetainedDerivativePreparedOperands
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.OwningSymbols.Pending.RetainedDerivativeDemandFold
 /-! # Held laws of the finite derivative demand
 
 Source: 04-calculus.tex:101–127,245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -116,8 +87,5 @@ theorem derivLeafDemand_preservesZeroAtOrBeyond (root : UnderPrefix j 0 (⟨p.ca
   have combined : RequestUnderPrefixAtOrBeyond j 0 (derivDemand T slot S R hR) :=
     (base.unionReq tail).unionReq (fold (bandsFrom p).attach.toList)
   exact ⟨combined.labels, combined.uses, combined.transitions⟩
-
-#print axioms PacketTailCore.heldWithZeros_of_derivLeafDemand
-#print axioms derivLeafDemand_preservesZeroAtOrBeyond
 
 end Hilbert16.OwningSymbols

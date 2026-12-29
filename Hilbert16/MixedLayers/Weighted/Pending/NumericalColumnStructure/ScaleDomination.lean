@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.NumericalEnteringCostsOfCutoff
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.NormAndBgBounds
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomRawBounds
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.InitialUses
+import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.NormAndBgBounds
 /-!
 # Numerical chart-frame cross control on weighted chart overlays
 
@@ -161,7 +138,5 @@ theorem MixedWeightedChart.overlay_crossControl (X : MixedWeightedChart word A)
     · intro sign l l' hjl hll hz
       have hV := hVr sign l hjl hz
       exact (hscale sign l l' hjl hll hz).trans (by nlinarith)
-
-#print axioms MixedWeightedChart.overlay_crossControl
 
 end Hilbert16.MixedLayers

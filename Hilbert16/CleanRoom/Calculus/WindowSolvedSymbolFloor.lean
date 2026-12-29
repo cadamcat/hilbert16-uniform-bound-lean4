@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedJoins
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.FactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolFactors
 /-! # A common source factor for finitely many owning-symbol requests -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.Series
 
@@ -51,7 +39,5 @@ theorem exists_contextSymbolFactorFloor {r : ℕ}
     ⟨theta j i im, bounds j i im, stable j i im, fun p R same => ?_⟩⟩
   rw [← fixed j i im _ _ same]
   exact (min_le_left _ _).trans (floorLe (j, i, im, p))
-
-#print axioms exists_contextSymbolFactorFloor
 
 end Hilbert16.CleanRoom.Series

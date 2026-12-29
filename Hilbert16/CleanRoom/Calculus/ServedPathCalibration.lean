@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedPathWindowReads
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.PathCalibrationWindow
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
 /-! # The common calibration of a path and its served window -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,56 +56,5 @@ theorem exists_pathCalibrationAt_afterStart {P : FreePath F} {cut : ℝ} (h : Ex
     filter_upwards [self_mem_nhdsWithin] with w hw
     exact low r w hw (before.trans hw.le)
   · rw [show c = P.anchor - B from max_eq_left after]
-
-/-- The selected serving of the left-clipped package has the original
-numerical calibration, even when the new ordinary test changes the
-backgrounds beyond the identifying column.
-Source: `02-flags.tex:288–336`; `04-calculus.tex:46–57,795–817`. -/
-theorem WindowFrameServing.certifiedPathWindow_of_earlier {near : Set (ComplexSpace n)} {order : ℕ}
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power s : ℝ} (s0 : 0 < s)
-    (A : ControlledPacketTests F b R ι) (tuned : ∀ i, TunedFreeRules (A.test i).path)
-    {R' : PacketRequest m n k b} {A' : ControlledPacketTests F b R' ι}
-    {X : WindowFrameTrials C near order A'}
-    (S : WindowFrameServing C mark power W X) (i : ι)
-    (same : (A'.test i).path = ((testsAtEarlier A tuned s0).test i).path)
-    (cut : (A.test i).workingAnchor - R.backstep ≤ (A'.test i).workingAnchor - R'.backstep)
-    (explicit : ExplicitRulesTo (A.test i).path ((A.test i).workingAnchor - R.backstep)) :
-    CertifiedPathWindow (A.test i) (S.actual.test i) := by
-  let P := (A.test i).path
-  let Q := (S.actual.test i).path
-  have rising (l : Fin k) := Hilbert16.CleanRoom.FreePath.monotoneOn_freeReferenceLog P (tuned i).follows l
-  obtain ⟨column, tuning, started, old⟩ := exists_pathCalibrationAt_afterStart explicit (A.test i).path_backstep rising
-  have clipped := (old.testAtEarlier (A.test i) s0).1
-  obtain ⟨sequence, q, B, eq, rules, small, _, _, reached⟩ := clipped
-  have later : (A.test i).workingAnchor - R.backstep ≤ (S.actual.test i).workingAnchor - W.backstep := by
-    rw [← (S.actual.test i).geometry_backstep]
-    exact cut.trans ((X.start_after i).trans (S.started i))
-  have anchor : Q.anchor = earlierAnchor (A.test i) s := (S.anchor i).trans (congrArg FreePath.anchor same)
-  have free : Q.freeLog = P.freeLog := by
-    change (S.actual.test i).path.freeLog = (A.test i).path.freeLog
-    rw [S.free_log i, same]
-    rfl
-  refine ⟨free, anchor.trans_le (earlierAnchor_le (A.test i) s), ?_, column, tuning, old,
-    sequence, q, B, ?_, fun l => ?_, small, fun j notFree => ?_, fun l u _ after => ?_, ?_⟩
-  · rw [show (S.actual.test i).path.anchor = _ from anchor]
-    exact earlierAnchor_close (A.test i) s0
-  · change Q.anchor - B = column
-    rw [anchor]
-    exact eq
-  · have oldRule := rules l
-    change GlobalFreeNodeRule sequence q ((testsAtEarlier A tuned s0).test i).path B tuning l at oldRule
-    rw [← same] at oldRule
-    exact GlobalFreeNodeRule.of_same_free (S.free_log i) (S.anchor i)
-      (fun r => by rw [S.marks i]; simp [freeMarks]) (S.free_reference i) oldRule
-  · rw [S.marks i]
-    simp [freeMarks, notFree]
-  · change Q.referenceLog (F.freeNode l) column ≤ Q.referenceLog (F.freeNode l) u
-    rw [S.free_reference i, same]
-    exact freeReference_monotone_closed (rising l) started (started.trans after) after
-  · rw [← testAtEarlier_cut (A.test i) s0] at later
-    exact reached.trans later
-
-#print axioms exists_pathCalibrationAt_afterStart
-#print axioms WindowFrameServing.certifiedPathWindow_of_earlier
 
 end Hilbert16.CleanRoom

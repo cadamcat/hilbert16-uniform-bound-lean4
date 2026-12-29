@@ -1,8 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.Retest.JetProduct
 /-!
 # Quantitative products of independent jets
 
@@ -94,7 +92,3 @@ theorem independentJet_remainder_times_raw_bound
       (Mg := -C) (by simpa only [neg_neg] using hgj)
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.norm_independentJet_mul_le
-#print axioms Hilbert16.PacketCalculus.independentJet_product_exponential_bound
-#print axioms Hilbert16.PacketCalculus.independentJet_remainder_times_raw_bound

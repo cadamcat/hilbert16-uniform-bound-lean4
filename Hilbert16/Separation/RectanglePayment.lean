@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BoundedTransfer
-import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedHeights
 /-!
 Payment of rectangle weights by actual source costs. Exponential rate
 transport controls the hyperbolic-sine weight on its one-unit left
@@ -140,69 +132,4 @@ theorem norm_exp_weight_mul_proxy_source_le_commonBound (B : CoupledProxyFamily 
     exact (norm_exp_weight_mul_proxy_source_le_half_cost B hz hpayment).trans
       ((mul_le_mul_of_nonneg_left hexp G.commonBound_positive.le).trans_eq (mul_one _))
 
-/-- Once the rectangle weight is paid by active source costs, the actual
-bounded-domain transfer has one common additive constant, independent of
-the member, domain, target and weight. -/
-theorem exists_bounded_proxy_transfer_of_cost_payment (Q : CoupledQuantitativeControl G)
-    (B : CoupledProxyFamily G) :
-    ∃ K : ℝ, 0 < K ∧ ∀ (i : ι) (U : Set ℂ) (weight : ℂ → ℂ) (boundary : ℝ),
-      IsOpen U → Bornology.IsBounded U →
-      U ⊆ B.domain i ∩ {w : ℂ | (A.test i).workingAnchor - R.backstep < w.re} →
-      (∀ z ∈ closure U, B.far.threshold.Ready (A.test i).path z.re) →
-      DiffContOnCl ℂ weight U →
-      (∀ sign z, z ∈ U → z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        ∀ q : Fin (G.packet i sign).sourceCount, ((G.packet i sign).source q).value z ≠ 0 →
-          (weight z).re ≤ G.sourcePrecision / 2 * ((G.packet i sign).source q).cost z) →
-      (∀ z ∈ frontier U, ‖B.value i z‖ * Real.exp (weight z).re ≤ boundary) →
-      ∀ z ∈ closure U, ‖B.value i z‖ ≤ (boundary + K) * Real.exp (-(weight z).re) := by
-  obtain ⟨K, hK, htransfer⟩ := exists_bounded_proxy_weighted_transfer Q B
-  refine ⟨K * G.commonBound, mul_pos hK G.commonBound_positive, ?_⟩
-  intro i U weight boundary hU hbounded hadmit hcready hw hpayment hfrontier z hz
-  exact htransfer i U weight G.commonBound boundary hU hbounded hadmit hcready hw
-    G.commonBound_positive.le (fun sign w hw hsign q =>
-      norm_exp_weight_mul_proxy_source_le_commonBound B
-        (weight := weight) (q := q)
-        hsign (hpayment sign w hw hsign q))
-    hfrontier z hz
-
-/-- The paid rectangle transfer requires only original cost comparisons
-at active sources. The remaining half-cost supplies the common correction
-constant, and the target retains a fixed fraction of the amplitude. -/
-theorem exists_bounded_proxy_rectangle_transfer_of_cost_payment
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) :
-    ∃ K : ℝ, 0 < K ∧ ∀ (i : ι) (U : Set ℂ) (φ : ℂ → ℂ)
-      (κ left amplitude θ boundary : ℝ),
-      IsOpen U → Bornology.IsBounded U →
-      U ⊆ B.domain i ∩ {w : ℂ | (A.test i).workingAnchor - R.backstep < w.re} →
-      (∀ z ∈ closure U, B.far.threshold.Ready (A.test i).path z.re) →
-      DiffContOnCl ℂ φ U →
-      0 < κ → 0 ≤ amplitude → θ < Real.pi / 2 → 0 ≤ boundary →
-      (∀ sign z, z ∈ U → z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        ∀ q : Fin (G.packet i sign).sourceCount, ((G.packet i sign).source q).value z ≠ 0 →
-          (stripWeight κ left amplitude (φ z)).re ≤
-            G.sourcePrecision / 2 * ((G.packet i sign).source q).cost z) →
-      (∀ z ∈ frontier U, ‖B.value i z‖ *
-        Real.exp (stripWeight κ left amplitude (φ z)).re ≤ boundary) →
-      ∀ z ∈ closure U, (φ z).re = left + 1 → |κ * (φ z).im| ≤ θ →
-        ‖B.value i z‖ ≤ (boundary + K) *
-          Real.exp (-(amplitude * Real.sinh κ * Real.cos θ)) := by
-  obtain ⟨K, hK, htransfer⟩ := exists_bounded_proxy_rectangle_transfer Q B
-  refine ⟨K * G.commonBound, mul_pos hK G.commonBound_positive, ?_⟩
-  intro i U φ κ left amplitude θ boundary hU hbounded hadmit hcready hφ
-    hκ ha hθ hboundary hpayment hfrontier z hz hx hy
-  exact htransfer i U φ κ left amplitude θ G.commonBound boundary hU hbounded hadmit hcready hφ
-    hκ ha hθ G.commonBound_positive.le hboundary (fun sign w hw hsign q =>
-      norm_exp_weight_mul_proxy_source_le_commonBound B
-        (weight := fun w => stripWeight κ left amplitude (φ w)) (q := q)
-        hsign (hpayment sign w hw hsign q))
-    hfrontier z hz hx hy
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.stripWeight_re_le_rate_envelope
-#print axioms Hilbert16.Separation.stripWeight_re_le_half_cost
-#print axioms Hilbert16.Separation.exists_stripWeight_amplitude_for_half_cost
-#print axioms Hilbert16.Separation.norm_exp_weight_mul_proxy_source_le_half_cost
-#print axioms Hilbert16.Separation.norm_exp_weight_mul_proxy_source_le_commonBound
-#print axioms Hilbert16.Separation.exists_bounded_proxy_transfer_of_cost_payment
-#print axioms Hilbert16.Separation.exists_bounded_proxy_rectangle_transfer_of_cost_payment

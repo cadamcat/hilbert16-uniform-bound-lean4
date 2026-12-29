@@ -1,7 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Analyticity of the polygon arguments in the clock and amplitudes

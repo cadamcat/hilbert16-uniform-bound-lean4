@@ -4,33 +4,9 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FringeEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceRemainderControl
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceRemainderInduction
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TerminalJetAgreement
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TransitionEvaluations
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TransitionRemainders
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceRemainderInduction
 /-!
 # Actual polynomial transitions at the root source truncation
 
@@ -58,22 +34,6 @@ variable (A : PacketTuple C s) (p : PacketPolynomial s)
   (source : ∀ e i, PacketEvaluation (A.core e)
     ((T.test i).weaken (PacketRequest.frameOverlay_refines_right hXO)))
   (bands : ∀ e i, (source e i).lift = (context i).lift)
-
-/-- The ordinary-terminal evaluation before forgetting the transition closure. -/
-def framePolyClosureEvaluation (i : ι) :
-    PacketEvaluation (polyOrdinaryTerminalCore A p)
-      ((T.test i).weaken (PacketRequest.frameOverlay_refines_right
-        ((polyOrdinarySourceRequest_refines A p (polyTransitionClosure A p R)).trans
-          (hsrc.trans hXO)))) := by
-  let Rc := polyTransitionClosure A p R
-  let S := polyOrdinarySourceRequest A p Rc
-  have hSX : S.Refines (X.frameOverlay O) := frameOverlay_refines_left hsrc hXO
-  have hRX : (Rc.frameOverlay O).Refines (X.frameOverlay O) :=
-    PacketRequest.frameOverlay_mono_left O ((polyOrdinarySourceRequest_refines A p Rc).trans hsrc)
-  exact polyOrdinaryEvaluationOn A p Rc hRX Set.Subset.rfl (fun _ h => h)
-    hSX.1 hSX.2.2.2.1 hSX.2.2.2.2.2.2.2.2.2.2.2.2.1
-    ((T.test i).weaken (PacketRequest.frameOverlay_refines_right hXO)) (context i)
-    (fun e => source e i) (fun e => bands e i)
 
 local notation "Output" => frameRawOutput A p R X O hsrc hXO hRO T context source bands
 

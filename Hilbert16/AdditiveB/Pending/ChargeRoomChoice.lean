@@ -1,4 +1,3 @@
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveB.ChargeDescription
 /-! # The clock rooms of the residual charge data -/
 

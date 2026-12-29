@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.CauchyCost
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FringeScaleBounds
 /-! # A common half-buffer bound for the Cauchy factors of a family -/

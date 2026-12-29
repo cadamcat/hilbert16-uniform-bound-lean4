@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.CutColumns
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.EliminationCharts.ImplicitGraphScales
-import Hilbert16.EliminationNumerics.Blocks
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.CutColumns
 /-! # The real branch near the limiting graph
 
 The real branch of a regular room is within twice the corrected residual of every point of its unknown ball. Over an
@@ -37,7 +8,6 @@ small as wanted once the free point is far enough. So the real branch is as clos
 uniformly over one ordinary ball, on a far enough free region, and in particular at the far columns of every tuned
 family. Source: `04-calculus.tex:46–77,540–605,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -189,30 +159,5 @@ theorem WideSquare.branch_near_limit (X : WideSquare S W) (room : CoreRoom X.squ
   refine ⟨limitRoom, ?_⟩
   rw [split]
   exact norm_append_sub_append_le x _ _ ρ0 final
-
-/-- At the far columns of every tuned family over one ordinary ball about the ordinary point, the real branch of a room
-of a wide square is as close as wanted to the limiting root. Source: `04-calculus.tex:46–77,540–605,675–687`. -/
-theorem WideSquare.familyBranch_near_limit (X : WideSquare S W) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) (L : OrdinaryImplicitLimit P) {A₀ : FlagSequence F} (sat : Saturated A₀) :
-    ∃ κ : ℝ, 0 < κ ∧ ∀ ρ : ℝ, 0 < ρ → ∀ {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b R ι),
-      (∀ i, TunedFreeRules (A.test i).path) → ∃ far : RateThreshold m, CommonFar A far ∧
-        ∀ i t, (A.test i).workingAnchor - R.backstep ≤ t → far.Ready (A.test i).path t →
-          ‖(A.test i).ordinary.real_reference t - b‖ < κ →
-          packetRealSourcePath (A.test i) t ∈ room.problem.sourceDomain →
-          (A.test i).ordinary.real_reference t ∈ L.realDomain ∧
-          ‖Fin.append ((A.test i).ordinary.real_reference t) (B.value (packetRealSourcePath (A.test i) t)) -
-            L.realInput ((A.test i).ordinary.real_reference t)‖ < ρ := by
-  obtain ⟨κ, κ0, near⟩ := X.branch_near_limit room B L
-  refine ⟨κ, κ0, fun ρ ρ0 R ι A tuned => ?_⟩
-  obtain ⟨T, T0, close⟩ := near ρ ρ0
-  obtain ⟨far, common, free⟩ := controlledFamily_farFree_closed sat A tuned T0
-  exact ⟨far, common, fun i t cut ready hx source =>
-    close _ hx (pathFreePoint (A.test i).path t) (free i t cut ready) source⟩
-
-#print axioms realBranch_dist_le_residual
-#print axioms limitRealInput_split
-#print axioms norm_append_sub_append_le
-#print axioms WideSquare.branch_near_limit
-#print axioms WideSquare.familyBranch_near_limit
 
 end Hilbert16.CleanRoom

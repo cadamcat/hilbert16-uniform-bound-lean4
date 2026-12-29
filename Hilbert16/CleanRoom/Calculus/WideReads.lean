@@ -1,33 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.RealIndependentJets
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.RealSquareAngularRead
-import Hilbert16.CleanRoom.Calculus.SampledPacketTimeJets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalModels.RealFactorCharts
+import Hilbert16.CleanRoom.Calculus.FarReads
+import Hilbert16.CleanRoom.Calculus.CoreSquare
 /-! # The real estimates of a square over a whole far region
 
 When the atlases of the packets of a square are read over whole far regions, the real equation is close to
@@ -36,7 +11,6 @@ than every power of the earliest free scale in them. These estimates hold in par
 of all tuned families.
 Source: `04-calculus.tex:46–77,197–241,540–605,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -263,10 +237,5 @@ theorem RegionReads.points {S : CoreSquare P} (reads : S.RegionReads) (anchors :
   intro d
   obtain ⟨N, M, opened, inside, positive, small⟩ := reads d
   exact ⟨N, 0, opened, inside, pointReadsIn_of anchors positive small⟩
-
-#print axioms regionRead_at
-#print axioms regionReads
-#print axioms pointReadsIn_of
-#print axioms RegionReads.points
 
 end Hilbert16.CleanRoom.CoreSquare

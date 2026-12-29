@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialOldBarrierSlope
-import Hilbert16.CleanRoom.Calculus.AngularSideStability
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.SidePowerReserve
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
 import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Trig
-import Hilbert16.PackageProofs.WeightedMaximum.BandAngles
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.ChartRoomContinuation.InitialOldBarrierSlope
+import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
+import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
+import Hilbert16.CleanRoom.Calculus.TrialPointReads
 /-! # Rooms with a smaller side power
 
 The side contour with power two lies below the side contour of a larger power at the same side weight. The rooms of
@@ -22,7 +10,6 @@ a member with a larger side power therefore contain the rooms of power two for t
 background, at every far column.
 Source: `02-flags.tex:581–634,659–697,729–774`; `03-separation.tex:114–147`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -590,37 +577,5 @@ theorem controlledFamily_smallerRooms_onRay (A : ControlledPacketTests F b R ι)
       cases sign <;> simp [signedHeight, lateralSign]
     rw [← flip] at hl
     rwa [show atHeight (!sign) u (signedHeight (!sign) z) = z from atHeight_signedHeight _ _] at hl
-
-/-- The containment theorem for the member's own Taylor determination. -/
-theorem controlledFamily_smallerRooms (A : ControlledPacketTests F b R ι) (taylor : 7 ≤ R.taylorOrder) {w outer : ℝ}
-    (w0 : 0 ≤ w) (outer2 : 2 < outer) (join : Fin m → ℝ) :
-    ∃ H : RateThreshold m, CommonFar A H ∧ ∀ i (N : AngularGeometry (wholePath A i)),
-      N.determination = (fun _ _ => taylorDetermination A i) → N.sideWeight = (A.test i).geometry.sideWeight →
-      N.sideWeight ≤ w → N.sidePower = 2 → outer < (A.test i).geometry.sidePower → 1 ≤ N.constant →
-      N.bufferPower = 8 → (∀ j, (A.test i).geometry.epsilon j ≤ join j) →
-      (A.test i).geometry.commonStart ≤ N.commonStart →
-      (∀ sign j u, N.commonStart < u →
-        (N.room sign j).upper u ≤ (N.room sign j).side u + 2 * (N.room sign j).sideWidth u ∧
-        (N.room sign j).sideWidth u ≤
-          2 / (N.constant * (wholePath A i).rate j u * (1 + (wholePath A i).referenceLog j u) ^ N.bufferPower)) →
-      (∀ sign (j : Fin m), j.val = 0 → ∀ u, N.commonStart < u →
-        -(1 / (wholePath A i).rate j u) ≤ (N.room sign j).lower u) →
-      ∀ sign j z, z ∈ (N.room sign j).domain → H.Ready (A.test i).path z.re → N.error.value z.re ≤ 1 / 100 →
-        ∃ sign' j', z ∈ ((A.test i).geometry.room sign' j').domain := by
-  obtain ⟨H, common, cover⟩ := controlledFamily_smallerRooms_onRay A taylor w0 outer2 join
-  refine ⟨H, common, fun i N determination weight weightLe power larger constant buffer joins later widths lowest => ?_⟩
-  apply cover i N (fun _ _ _ => rfl) (fun _ _ _ => rfl) ?_ weight.ge weightLe power larger constant buffer
-    joins later widths lowest
-  intro s l u past
-  dsimp only
-  intro inside
-  rw [determination]
-
-#print axioms controlledFamily_barrierTwo
-#print axioms controlledFamily_smallerRooms_onRay
-#print axioms controlledFamily_smallerRooms
-#print axioms AngularGeometry.exists_room_below
-#print axioms AngularGeometry.rate_inv_le_good
-#print axioms AngularGeometry.barrier_at_larger_side
 
 end Hilbert16.CleanRoom

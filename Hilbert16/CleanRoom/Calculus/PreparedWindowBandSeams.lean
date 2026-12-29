@@ -1,43 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.RetainedBufferWeights
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
 import Hilbert16.CleanRoom.Calculus.WindowBandReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WindowAngularControls
 /-! # The band seams of prepared bounded angular replies -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -46,25 +11,6 @@ open Filter Set Hilbert16.Blueprint
 open scoped Topology
 
 variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-
-/-- The selected reply gives its estimates after the actual bounded
-family and its finite window controls have been supplied.
-Source: `03-separation.tex:91–105`; `04-calculus.tex:46–77,95–109,494–605`. -/
-def AngularAdmittedWindowReadsLed (K C : PacketCore Tag F n b) (power : ℝ)
-    (mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag) (R W : PacketRequest m n k b) (lead : ℝ) : Prop :=
-  ∀ {ι : Type} (A : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation K (A.test i)) {hard : FamilyControls m},
-    A.WithinWindowControls hard → Nonempty (OrdinaryTaylorControl A W.taylorOrder) → ChartCarries C power A →
-    (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-    (∀ e ∈ A.threshold.comparisons, RateGapExpression e.1) →
-    ∃ M p : ℝ, 0 < M ∧ 0 < p ∧
-      ∀ weight ε : ℝ, 0 < ε → ∃ far : RateThreshold m, CommonFar A far ∧
-        ∀ i sign (j : Fin m) z, ClearPoint (A.test i) sign j z →
-          (A.test i).workingAnchor - W.backstep + lead < z.re → ForwardTarget A far i z →
-          ∃ r : RepresentativeAt (K.raw sign ⟨j.castSucc, 0⟩) ((seed i).lift sign j) ((A.test i).input z),
-            BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) z.re) r ∧
-            (((A.test i).geometry.room sign j).good z.re < signedHeight sign z →
-              BandSeam K R (M * Real.exp (-p * (((A.test i).geometry.determination sign j).scale j z).re))
-                (seed i).lift r)
 
 /-- An earlier chart family gives a window read on its literal working
 tests. The physical lead is measured from the reference cut. -/
@@ -95,15 +41,6 @@ def AngularWindowReadWithReserve (K C : PacketCore Tag F n b) (power : ℝ)
     (mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag) (R W : PacketRequest m n k b) (lead : ℝ) : Prop :=
   ∃ (reserve : ℝ) (reserve0 : 0 ≤ reserve),
     reserve ≤ lead ∧ AngularPreparedWindowReadsLed K C power mark R W reserve reserve0 lead
-
-/-- The reads with constants fixed before a family also give a read on
-its actual selected reply. -/
-theorem AngularWindowBandReadsLed.admitted {K : PacketCore Tag F n b} {power lead : ℝ}
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {R W : PacketRequest m n k b}
-    (read : AngularWindowBandReadsLed K C power mark R W lead) : AngularAdmittedWindowReadsLed K C power mark R W lead := by
-  intro ι A seed hard within taylor carried marks _
-  obtain ⟨M, p, M0, p0, estimate⟩ := read hard
-  exact ⟨M, p, M0, p0, estimate A seed within taylor carried marks⟩
 
 /-- The selected frame hands the same bounded family and consecutive
 floor to the angular reply. The original band and chart seams are read
@@ -287,9 +224,5 @@ theorem JointGrowth.WindowServesStartsAt.bandReadAt_of_preparedWindowControls {m
     exact good
   exact moved (seed a).lift _ lifts place r good' fun high =>
     ⟨BandSeam.weaken (seam (S.above a _ high)) error, ownSeam (seam (S.above a _ high))⟩
-
-
-#print axioms AngularWindowBandReadsLed.admitted
-#print axioms JointGrowth.WindowServesStartsAt.bandReadAt_of_preparedWindowControls
 
 end Hilbert16.CleanRoom

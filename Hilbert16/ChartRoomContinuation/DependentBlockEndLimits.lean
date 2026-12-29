@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
-import Hilbert16.FlagPaths.FiniteCapControl
 /-! # The real gap from a dependent node to a free block -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -105,7 +97,5 @@ theorem interpolatedPath_dependent_free_gap_limits
   obtain ⟨freeValue, freeRate⟩ := freeRun_negligible t rules order run
   exact ⟨by simpa only [sub_div, sub_zero] using value.sub freeValue,
     by simpa only [sub_div, sub_zero] using rate.sub freeRate⟩
-
-#print axioms interpolatedPath_dependent_free_gap_limits
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

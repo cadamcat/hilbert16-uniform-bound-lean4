@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
 import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortAdm
-import Hilbert16.TerminalAnnuli.ShortLetter
 import Hilbert16.TerminalAnnuli.ShortLetterSys
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepOp
+import Hilbert16.TerminalAnnuli.RoomFit
 /-!
 # Step fits for rooms with state room to spare
 
@@ -104,7 +92,5 @@ theorem short_system_exists (hL : 0 < Lmax) (hfit : RoomFit M1) :
     Nonempty (TerminalLetterSystem (shortPresentation (shortAtlas L0 hu) i j D M1 Lmax)) := by
   obtain ⟨B, R, hR, N, hf⟩ := exists_shortStepFit D M1 Lmax hL hfit
   exact ⟨shortSystem L0 hu i j D M1 Lmax B R hR N hf⟩
-
-#print axioms short_system_exists
 
 end Hilbert16.TerminalAnnuli

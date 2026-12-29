@@ -1,23 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartGrowth
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.ChartFrame
+import Hilbert16.CleanRoom.Calculus.GraphGrowth
 import Hilbert16.CleanRoom.Calculus.WindowHigherJetTrials
 import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Chart growth at anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -107,8 +95,5 @@ theorem WindowFrameGrowthLed.targetGrowth_at {C : PacketCore Tag F n b} {mark : 
   rw [sg, bd, pt, input]
   intro h
   exact h r
-
-#print axioms JointGrowth.WindowServesRequestAt.frameGrowthLed
-#print axioms WindowFrameGrowthLed.targetGrowth_at
 
 end Hilbert16.CleanRoom

@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
 import Hilbert16.PowerAnnuli.Additive.ResidualForm
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
+import Hilbert16.BoxKernels.SimpleZero.MixedSpec
 /-!
 # Residual additive specs of large-weight annuli
 

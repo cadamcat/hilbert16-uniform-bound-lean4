@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.TargetFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonClearCenters
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsPhases
 /-! # Entering boundaries at retained and newly chosen joins -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -55,7 +51,5 @@ theorem AngularGeometry.lower_le_of_halved_previous_angle
   change (old.room sign prev).good u - (old.room sign prev).collarWidth u ≤
     (new.room sign prev).good u - (new.room sign prev).collarWidth u
   linarith
-
-#print axioms AngularGeometry.lower_le_of_halved_previous_angle
 
 end Hilbert16.Blueprint

@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AffinePolynomials
-import Hilbert16.TerminalModels.ConnectorKernels
 /-! # Independent normalized coefficient identities for short connectors -/
 
 noncomputable section
@@ -142,27 +141,5 @@ theorem normalizedConnector_zero_radius (d : ℕ)
       (Fintype.equivFin (ConnectorIndex d) (1, i, j)) = 0
     rw [normalizedConnector_state_coefficient d clock state x y sign 0 i j]
     simp
-
-theorem normalizedConnector_continuous_radius (d : ℕ)
-    (clock state : Fin (d + 1) → Fin (d + 1) → ℝ) (x y sign : ℝ) :
-    Continuous (normalizedConnectorCoefficients d clock state x y sign) := by
-  classical
-  apply continuous_pi
-  intro q
-  dsimp [normalizedConnectorCoefficients]
-  split_ifs <;> unfold affineCoefficient affinePowerCoefficient <;> fun_prop
-
-/-- The coefficient tuple tends to the zero numerator and constant-one
-denominator at any fixed nonsingular physical base point. -/
-theorem normalizedConnector_tendsto_zero (d : ℕ)
-    (clock state : Fin (d + 1) → Fin (d + 1) → ℝ) (x y sign : ℝ)
-    (hv : coefficientPolynomial d clock x y ≠ 0) :
-    Tendsto (normalizedConnectorCoefficients d clock state x y sign) (𝓝 0) (𝓝 0) := by
-  convert (normalizedConnector_continuous_radius d clock state x y sign).continuousAt.tendsto using 1
-  rw [normalizedConnector_zero_radius d clock state x y sign hv]
-
-#print axioms normalizedConnector_denominator
-#print axioms normalizedConnector_numerator
-#print axioms normalizedConnector_tendsto_zero
 
 end Hilbert16.TerminalModels

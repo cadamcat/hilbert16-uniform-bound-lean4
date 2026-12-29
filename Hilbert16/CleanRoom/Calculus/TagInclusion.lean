@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.GraphGrowth
 import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Values and growth through a local inclusion of lifted functions
 
 When every representative of one lifted function is, near each point of its domain, a representative of another with
@@ -13,7 +9,6 @@ the same tag, the first covers no more points at a tag than the second and has t
 the first derivatives of all representatives of the second at a point holds for those of the first.
 Source: `04-calculus.tex:90–109,141–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -50,8 +45,5 @@ theorem growthAt_of_inclusion {m k n : ℕ} {F : FlagSignature m k} {f g : Lifte
     exact g'.2.1 v ord late
   · rw [hd]
     exact g'.2.2 v early
-
-#print axioms liftedTag_of_inclusion
-#print axioms growthAt_of_inclusion
 
 end Hilbert16.CleanRoom

@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
 import Hilbert16.OneRateLayers.Pending.RetestConstant
 import Hilbert16.OneRateLayers.Pending.RetestMul
-import Hilbert16.OneRateLayers.RetestTransport
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Inverses under the retest transport
 -/

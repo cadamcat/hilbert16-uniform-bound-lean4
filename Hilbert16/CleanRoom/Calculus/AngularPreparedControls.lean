@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BoundedStripReadback
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Numerical controls of a prepared bounded strip
 
 Selecting members, advancing their starting points, and reading the
@@ -24,8 +8,6 @@ selected finite request all retain the controls of the original family.
 Source: 03-separation.tex:91–112,142–147,1335–1392;
 04-calculus.tex:46–77,735–787,795–817.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -88,12 +70,5 @@ theorem WindowTrackedPath.boundedTestStrips {V : ServedChart C} {near : Set (Com
   refine ⟨O.width, O.bound, O.width_positive, O.bound_positive.le, fun i z _ narrow => ?_⟩
   rw [tracked.ordinary i, O.test_domain, O.test_value]
   exact ⟨narrow, O.slope_bound i z narrow⟩
-
-#print axioms WithinControls.of_sideBound
-#print axioms WithinControls.select
-#print axioms WithinControls.on_start_restriction
-#print axioms WithinControls.rateFamily
-#print axioms WithinControls.weaken
-#print axioms WindowTrackedPath.boundedTestStrips
 
 end Hilbert16.CleanRoom

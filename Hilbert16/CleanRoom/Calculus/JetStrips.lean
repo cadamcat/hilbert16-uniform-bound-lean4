@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.InterpolantSlowWith
-import Hilbert16.CleanRoom.Calculus.InterpolantStrips
 import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Strip tests with given bounded jets
 
 Bounded finite jets at given real times are attained by strip tests in one compact box. The jets need
@@ -25,7 +8,6 @@ The positive jets of the tests are small on every window about given centres on 
 at most one modulus after every start when the given jets are at most one modulus at all the given times.
 Source: `04-calculus.tex:46–57,660–664,695–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -351,8 +333,5 @@ theorem exists_jetStrips (c : Space r) {near : Set (ComplexSpace r)} (opened : I
     rw [realJet_dilate (I.reference_smooth a j), norm_mul, norm_pow, Complex.norm_real,
       Real.norm_of_nonneg sPositive.le]
     exact mul_le_mul_of_nonneg_left (paid D amplitudeμ e positive a j (s * u)) (pow_nonneg sPositive.le _)
-
-#print axioms StripTests.dilate
-#print axioms exists_jetStrips
 
 end Hilbert16.CleanRoom

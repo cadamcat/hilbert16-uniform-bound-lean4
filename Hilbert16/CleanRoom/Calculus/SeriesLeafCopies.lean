@@ -1,36 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
 import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
 import Hilbert16.CleanRoom.Calculus.SolvedMemberReads
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The leaf labels of a solved scalar at every mark
 
 At the last depth the raw functions of the sources are their ordinary coefficients, read at every mark. A reading of
@@ -41,7 +11,6 @@ form a subring which the rules keep. So the leaf labels of a solved scalar have 
 mark, with the same domain and value.
 Source: `04-calculus.tex:90–109,356–402,968–977,1018–1049,1068–1076,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -101,9 +70,6 @@ def readingPair (ρ ρ' : Reading At sign p) : Subring (Readings At sign p × Re
   RingHom.eqLocus ((Pi.evalRingHom (fun _ : Reading At sign p => ComplexSpace (N + k) → ℂ) ρ).comp
       (RingHom.fst _ _))
     ((Pi.evalRingHom (fun _ : Reading At sign p => ComplexSpace (N + k) → ℂ) ρ').comp (RingHom.snd _ _))
-
-theorem mem_readingPair {ρ ρ' : Reading At sign p} {f f' : Readings At sign p} :
-    (f, f') ∈ readingPair ρ ρ' ↔ f ρ = f' ρ' := Iff.rfl
 
 /-- The arrays of raw functions of two readings with the same raw values are related. -/
 theorem rawArray_pair {ρ ρ' : Reading At sign p} (values : ∀ s α, Reading.value s α ρ = Reading.value s α ρ')
@@ -226,13 +192,5 @@ theorem scalarLabels_leaf_copies {R : PacketRealImplicitRoom S} {B : RealOrdinar
   exact seriesLift_leaf_copies _ A sign clean hA ν
 
 end Rules
-
-#print axioms Reading.retag_domain
-#print axioms Reading.retag_value
-#print axioms rawRules_kept
-#print axioms seriesValue_retag
-#print axioms sourceAtlas_last_copies
-#print axioms seriesLift_leaf_copies
-#print axioms scalarLabels_leaf_copies
 
 end Hilbert16.CleanRoom.Series

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ClockCellRestrictions
-import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
 import Hilbert16.ScalarSubdivision.FullCriticalPreparedSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 /-! # Clock cells of a signed near chart
 
 The clock base of a signed near chart on a full critical branch already
@@ -43,7 +33,5 @@ theorem exists_signedNear_clockCell_subdivision
   exact exists_clockCellRestrictionSubdivision
     (signedNearCenterPiece Q C.center η hσ) F.partition
     (fun x hx => F.signedNear_base Q η hσ hx)
-
-#print axioms exists_signedNear_clockCell_subdivision
 
 end Hilbert16.ScalarSubdivision

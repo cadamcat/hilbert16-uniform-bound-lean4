@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryGap
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundarySupply
+import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialVerticalTowerJets
-import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets at the start of a dependent block -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -134,7 +123,5 @@ theorem initialFreeBoundary_vertical_jets_exists {m k : ℕ} (F : FlagSignature 
   exact mul_le_mul (mul_le_mul_of_nonneg_right constLe (zero_le_one.trans nodeOne))
     (plog_mono_pow nodeOne polyLe) (plog_nonneg nodeOne _)
     (mul_nonneg ((nonnegative a).trans constLe) (zero_le_one.trans nodeOne))
-
-#print axioms initialFreeBoundary_vertical_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

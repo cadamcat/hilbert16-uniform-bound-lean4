@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.Pending.FlagLogUnique
+import Hilbert16.FlagPaths.CxValues
+import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # The value and first vertical jet of a chart logarithm on its real ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -113,9 +105,5 @@ theorem initialChartDetermination_vertical_at_real (E : FlagChartExtension C) (P
   have smooth : Smooth (P.referenceLog j) :=
     fun r => (P.referenceLog_smooth j).of_le (by exact_mod_cast le_top)
   simpa only [iteratedDeriv_one, FreePath.rate] using iteratedDeriv_ofReal smooth 1 u
-
-#print axioms initialChartDetermination_log_at_real
-#print axioms initialChartDetermination_log_analytic
-#print axioms initialChartDetermination_vertical_at_real
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

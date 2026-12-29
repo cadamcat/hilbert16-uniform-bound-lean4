@@ -1,35 +1,6 @@
-import Hilbert16.AdditiveA.ChargeDispersal
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.AdditiveB.ChargeDataExists
-import Hilbert16.AdditiveB.Pending.ChargeTerminalAdmissible
-import Hilbert16.AdditiveB.Pending.PassageExistence
-import Hilbert16.AdditiveB.Pending.TerminalLibrary
-import Hilbert16.AdditiveB.Pending.TerminalRegular
-import Hilbert16.AdditiveB.TerminalData
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.LocalElimination.Source.ForwardConcreteCohort
-import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartFrame
 import Hilbert16.RawPackets.AdditiveBCanonicalConcretePlanSources
-import Hilbert16.RawPackets.ChartFrameRawSource
 import Hilbert16.RawPackets.PrimitiveControlledFamilyEstimates
+import Hilbert16.AdditiveB.Pending.TerminalLibrary
 /-!
 # Retestable primitive libraries of small residual additive certificates
 

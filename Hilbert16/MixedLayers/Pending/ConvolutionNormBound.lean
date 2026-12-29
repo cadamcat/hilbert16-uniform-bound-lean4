@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.Pending.ConvolutionEntire
 /-!
 # Young-type bounds for exponential convolutions with nonnegative costs

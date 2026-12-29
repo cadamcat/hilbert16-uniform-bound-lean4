@@ -1,6 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.Algebra
-import Hilbert16.SetCells.Reduced.Defs
 /-!
 # The composition claim
 

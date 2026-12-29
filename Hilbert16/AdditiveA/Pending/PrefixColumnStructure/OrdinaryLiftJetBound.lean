@@ -1,10 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
 import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Uniform independent jets of an ordinary holomorphic function -/
 
 noncomputable section

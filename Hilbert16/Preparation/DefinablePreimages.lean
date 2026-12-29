@@ -1,7 +1,5 @@
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
 import Hilbert16.Preparation.DefinableImages
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.DefinableFunctions
 /-!
 # Preimages under maps with definable coordinates
 

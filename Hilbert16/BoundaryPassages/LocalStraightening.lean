@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
 import Hilbert16.BoundaryPassages.OrientedSides
-import Hilbert16.Challenge
 /-! # Local transverse coordinates for regular planar curves -/
 
 noncomputable section
@@ -106,7 +104,5 @@ theorem regular_curve_local_straightening {z : ℝ → Plane} (hz : ContDiff ℝ
     change planarDeterminant (deriv z s) w =
       tangentSquare (deriv z s) * (planarDeterminant (deriv z s) w / tangentSquare (deriv z s))
     exact (mul_div_cancel₀ _ (tangentSquare_pos hv).ne').symm
-
-#print axioms regular_curve_local_straightening
 
 end Hilbert16.BoundaryPassages

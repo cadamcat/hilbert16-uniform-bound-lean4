@@ -1,8 +1,6 @@
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.Statements
 /-!
 # Regular vertical analytic arcs
 

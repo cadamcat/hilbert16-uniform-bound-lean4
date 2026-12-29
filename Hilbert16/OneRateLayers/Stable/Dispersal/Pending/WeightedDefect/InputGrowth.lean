@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthDefect
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent.RoomInputs
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.AnalyticKernels
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.PathIdentity
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.Entering
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.FreeDerivative
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.PathIdentity
-import Hilbert16.Separation.JoinEnvelope
 /-! # Growth of the retained test-input derivatives -/
 
 noncomputable section

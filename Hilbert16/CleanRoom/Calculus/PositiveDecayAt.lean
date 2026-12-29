@@ -1,4 +1,4 @@
-import Hilbert16.CleanRoom.Calculus.PositiveDecay
+import Mathlib
 /-! # Decay at one exponent along a sequence
 
 Along a sequence with a real scale `Z`, a complex sequence decays at the exponent `a` when it is eventually at most
@@ -9,7 +9,6 @@ growth at every larger one. Fast decay is decay at every exponent, and exponenti
 Finitely many exponents suffice for finitely many products, so finitely many estimates are read along a sequence.
 Source: `04-calculus.tex:504–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -109,82 +108,12 @@ theorem mul_growth {b : ℝ} (hf : DecayAt (a + b) f Z) (hg : ExpGrowthAt b g Z)
         congr 2
         ring
 
-/-- A sequence decaying at `a + b` times one growing at `b`, in the other order, decays at `a`. -/
-theorem growth_mul {b : ℝ} (hg : ExpGrowthAt b g Z) (hf : DecayAt (a + b) f Z) :
-    DecayAt a (fun q => g q * f q) Z :=
-  (hf.mul_growth hg).congr (Eventually.of_forall fun q => mul_comm _ _)
-
-/-- A sequence decaying at the exponent zero is eventually bounded. -/
-theorem bounded (hf : DecayAt 0 f Z) : ∃ M : ℝ, ∀ᶠ q in atTop, ‖f q‖ ≤ M := by
-  obtain ⟨M, hM⟩ := hf
-  exact ⟨M, by filter_upwards [hM] with q hq using by simpa using hq⟩
-
-/-- Decay at one exponent along a sequence follows when every subsequence has a further subsequence along which the
-sequence is eventually at most `M exp (-a Z)` for some `M`. -/
-theorem of_subseq (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ M : ℝ,
-    ∀ᶠ q in atTop, ‖f (φ (ψ q))‖ ≤ M * Real.exp (-a * Z (φ (ψ q)))) : DecayAt a f Z := by
-  by_contra hne
-  have hne' : ∀ M : ℝ, ∃ᶠ q in atTop, M * Real.exp (-a * Z q) < ‖f q‖ := by
-    intro M
-    by_contra hM
-    exact hne ⟨M, by simpa [Filter.not_frequently, not_lt] using hM⟩
-  obtain ⟨φ, hφ, big⟩ := Filter.extraction_forall_of_frequently (fun r : ℕ => hne' r)
-  obtain ⟨ψ, hψ, M, hM⟩ := h φ hφ
-  obtain ⟨q, hq, hqM⟩ := (hM.and (eventually_gt_atTop ⌈M⌉₊)).exists
-  have hb := big (ψ q)
-  have hE := Real.exp_pos (-a * Z (φ (ψ q)))
-  have h1 : (q : ℝ) ≤ (ψ q : ℝ) := by exact_mod_cast hψ.id_le q
-  have h2 : M < (q : ℝ) := lt_of_le_of_lt (Nat.le_ceil M) (by exact_mod_cast hqM)
-  nlinarith [mul_pos (show (0 : ℝ) < (ψ q : ℝ) - M by linarith) hE]
-
 end DecayAt
 
 namespace ExpGrowthAt
 
 variable {f g : ℕ → ℂ} {Z : ℕ → ℝ}
 
-/-- With a scale eventually nonnegative, growth at an exponent gives growth at every larger one. -/
-theorem mono {b : ℝ} (hg : ExpGrowthAt b g Z) {b' : ℝ} (hb : b ≤ b') (hZ : ∀ᶠ q in atTop, 0 ≤ Z q) :
-    ExpGrowthAt b' g Z := by
-  obtain ⟨M, hM⟩ := hg
-  refine ⟨|M|, ?_⟩
-  filter_upwards [hM, hZ] with q hq hz
-  have hexp : Real.exp (b * Z q) ≤ Real.exp (b' * Z q) := Real.exp_le_exp.mpr (by nlinarith)
-  calc ‖g q‖ ≤ M * Real.exp (b * Z q) := hq
-    _ ≤ |M| * Real.exp (b * Z q) := mul_le_mul_of_nonneg_right (le_abs_self M) (Real.exp_pos _).le
-    _ ≤ |M| * Real.exp (b' * Z q) := mul_le_mul_of_nonneg_left hexp (abs_nonneg M)
-
 end ExpGrowthAt
-
-/-- Fast decay is decay at every exponent. -/
-theorem FastDecay.decayAt {f : ℕ → ℂ} {Z : ℕ → ℝ} (hf : FastDecay f Z) (a : ℝ) : DecayAt a f Z := hf a
-
-/-- Exponential growth is growth at one exponent. -/
-theorem ExpGrowth.exists_growthAt {g : ℕ → ℂ} {Z : ℕ → ℝ} (hg : ExpGrowth g Z) : ∃ b : ℝ, ExpGrowthAt b g Z := by
-  obtain ⟨b, M, hM⟩ := hg
-  exact ⟨b, M, hM⟩
-
-/-- Finitely many exponentially growing sequences grow at one common exponent, with a scale eventually nonnegative. -/
-theorem exists_common_growthAt {ι : Type} (s : Finset ι) {G : ι → ℕ → ℂ} {Z : ℕ → ℝ}
-    (hG : ∀ i ∈ s, ExpGrowth (G i) Z) (hZ : ∀ᶠ q in atTop, 0 ≤ Z q) :
-    ∃ b : ℝ, 0 ≤ b ∧ ∀ i ∈ s, ExpGrowthAt b (G i) Z := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨0, le_rfl, fun i hi => by simp at hi⟩
-  | insert i s _ ih =>
-    obtain ⟨b₁, h₁⟩ := (hG i (Finset.mem_insert_self i s)).exists_growthAt
-    obtain ⟨b₂, hb₂, h₂⟩ := ih fun j hj => hG j (Finset.mem_insert_of_mem hj)
-    refine ⟨max b₁ b₂, le_max_of_le_right hb₂, fun j hj => ?_⟩
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact h₁.mono (le_max_left _ _) hZ
-    · exact (h₂ j hj).mono (le_max_right _ _) hZ
-
-#print axioms DecayAt.mono
-#print axioms DecayAt.mul_growth
-#print axioms DecayAt.finset_sum
-#print axioms DecayAt.bounded
-#print axioms DecayAt.of_subseq
-#print axioms ExpGrowthAt.mono
-#print axioms exists_common_growthAt
 
 end Hilbert16.CleanRoom

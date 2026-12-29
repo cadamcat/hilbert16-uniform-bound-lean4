@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPrescribedWindowRays
-import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowAngles
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.SelectedRoomWeightTail
-import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawPaidCommonJoinSupports
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Nested rooms at prescribed working angles
 
 A side margin and a thinner unheld angle allow the prescribed rays to
@@ -28,7 +7,6 @@ strips are used throughout; the extra cut does not cost another lead.
 Source: 02-flags.tex:581–634,659–697; 03-separation.tex:91–112,142–147.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -141,7 +119,5 @@ theorem WindowTrackedPath.exists_nested_retained_tail_at_vector {history weight 
     exact ⟨(facts i).2.1.trans (shape (i + M)).1, (shape (i + M)).2.1.trans (earlierStart i),
       (facts i).1.trans (shape (i + M)).2.2.1, (kept i).2.2.2.1.trans (shape (i + M)).2.2.2.1,
       (facts i).2.2.2.trans (shape (i + M)).2.2.2.2⟩
-
-#print axioms WindowTrackedPath.exists_nested_retained_tail_at_vector
 
 end Hilbert16.CleanRoom.JointGrowth

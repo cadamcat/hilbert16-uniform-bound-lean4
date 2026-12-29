@@ -3,7 +3,6 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
 /-! # The large exceptional rate after ordinary interpolation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -45,7 +44,5 @@ theorem initialPath_exceptional_large_speed
       (by rwa [sameEntering] at large)
   · rw [entering Q, FreePath.exceptional, dependent prev free] at large
     linarith only [constant, large]
-
-#print axioms initialPath_exceptional_large_speed
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

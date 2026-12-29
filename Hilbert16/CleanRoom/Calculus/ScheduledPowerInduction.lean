@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
 import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledUnreservedClasses
-import Hilbert16.CleanRoom.Calculus.WindowBoundedOrders
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The initial chart at each working side power
 
 Use the same finite list at each smaller power. The native histories
@@ -39,7 +11,6 @@ operands at the chosen working power.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,223–241,407–432,494–537,662–694,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -96,8 +67,6 @@ theorem MeasuredSweptList.atPower (law : MeasuredSweptList V near order Y) :
     one, law.windows.atPower low high, law.backgroundJets, ⟨ray, fun t lt le => common t lt (le.trans high)⟩,
     law.regime, law.frame, G, shape, S.atPower low high, shorter, initial.atPower low high, later.atPower low high⟩
 
-#print axioms MeasuredSweptList.atPower
-
 end JointGrowth
 
 namespace Route
@@ -125,10 +94,6 @@ theorem _root_.Hilbert16.CleanRoom.JointGrowth.MeasuredSweptList.sourcedAtPowers
     (positive : C.tree.array.IsPositive) :
     SourcedAtPowers V order (fun _ : Fin 1 => FrameAtom.context C) :=
   ⟨⟨near, law.commonFrame⟩, fun _ small le => ⟨_, (law.atPower small le).sourcedScalarInduction positive⟩⟩
-
-#print axioms SourcedAtPowers.atPower
-#print axioms SourcedAtPowers.full
-#print axioms MeasuredSweptList.sourcedAtPowers
 
 end Route
 end Hilbert16.CleanRoom

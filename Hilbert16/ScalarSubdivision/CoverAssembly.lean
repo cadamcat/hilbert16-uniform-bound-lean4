@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
 import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.FiberFrontiers
 import Hilbert16.ScalarSubdivision.FiberInteriors
+import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Finite physical subdivisions and preservation of actual boundaries -/
 
 noncomputable section
@@ -128,8 +118,5 @@ def assembledRefinement (S : ScalarCover A) (D : ∀ j, ScalarPieceSubdivision (
       rw [hpiece]
       exact hk⟩
   simpa only [heq] using hb
-
-#print axioms assembledCover
-#print axioms assembledRefinement
 
 end Hilbert16.ScalarSubdivision

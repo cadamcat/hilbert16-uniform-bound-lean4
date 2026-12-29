@@ -1,41 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
 import Hilbert16.CleanRoom.Calculus.LoweredFamily
-import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeNextFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalFringe
-import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TerminalRejoinPlan
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
+import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
 import Hilbert16.CleanRoom.Calculus.WindowComparisonAdmission
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prepared comparison family at a terminal join
 Source: 02-flags.tex:581–619,636–697; 04-calculus.tex:46–77,795–812,971–996.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -198,27 +170,5 @@ theorem PreparedBeforeData.exists_terminalWindowFamily {A : ControlledPacketTest
     rw [anglesB i, anglesC i]
     dsimp [ε]
     ring
-
-/-- The selected terminal rejoin preserves whole-forward decay when supplied. -/
-theorem PreparedBeforeData.exists_terminalFamily {A : ControlledPacketTests F b R ι}
-    {reserve : ℝ} (reserve0 : 0 ≤ reserve) {nonnegative : 0 ≤ reserve + 2}
-    (earlier : PreparedBeforeData A (reserve + 2) nonnegative)
-    (shape : LeftSlack.BlockShape F) (admitted : AdmittedFamily branch A)
-    (unretained : ∀ j : Fin m, j.val + 1 = m → j ∉ R.retainedJoins) :
-    ∃ (H : RateThreshold m) (B : ControlledPacketTests F b R ι), CommonFar A H ∧
-      AdmittedFamily branch B ∧ (∀ i, (B.test i).geometry.sidePower = (A.test i).geometry.sidePower) ∧
-      B.threshold = A.threshold ∧ (∀ i, KeepsMember A i (B.test i)) ∧
-      (∀ i t, (A.test i).workingAnchor - R.backstep ≤ t → H.Ready (A.test i).path t →
-        (B.test i).workingAnchor - R.backstep ≤ t) ∧
-      ∃ prepared : PreparedBeforeData B reserve reserve0, prepared.RetainsFringe ∧
-        ∀ i (j : Fin m), j.val + 1 = m → j ∉ R.retainedJoins ∧
-          8 * (B.test i).geometry.epsilon j = (prepared.reference.test i).geometry.epsilon j := by
-  obtain ⟨H, B, common, window, carriesSlow, powers, thresholds, members, starts, prepared, fringe, angles⟩ :=
-    earlier.exists_terminalWindowFamily reserve0 shape admitted.window unretained
-  exact ⟨H, B, common, window.withSlow (carriesSlow admitted.2.2.2.2.2.2.1),
-    powers, thresholds, members, starts, prepared, fringe, angles⟩
-
-#print axioms PreparedBeforeData.exists_terminalWindowFamily
-#print axioms PreparedBeforeData.exists_terminalFamily
 
 end Hilbert16.CleanRoom

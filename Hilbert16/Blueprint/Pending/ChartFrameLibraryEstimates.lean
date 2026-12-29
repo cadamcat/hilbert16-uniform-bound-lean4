@@ -1,44 +1,10 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameRealized
+import Hilbert16.FramePolynomial.NumericalRestriction
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.NumericalColumn.CommonColumns
-import Hilbert16.Blueprint.NumericalColumn.CrossLossEvent
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.NumericalRestriction
 /-! # Joint estimates of the chart-frame library -/
 
 noncomputable section
@@ -164,14 +130,6 @@ def ChartFramePacket.toMember {a : ℕ} {K : ScalarKernel a} {model : PrimitiveC
   coverageBox := Q.coverageBox
   plan_coverageBox := Q.plan_coverageBox
   growth := Q.growth
-
-/-- A core realized in a chart frame carries the data of a library member. -/
-theorem ChartFrameRealized.nonempty_member {E : OneRateLayers.FlagChartExtension Cr}
-    {V : Set (Space k)} {core : PacketCore (OneRateLayers.FlagLift F) F n b}
-    (h : ChartFrameRealized E V core) (hE : FlagChartRegular E) :
-    Nonempty (ChartFrameMember E hE core) := by
-  obtain ⟨_, _, _, _, _, Q, rfl, hQ, -, -, -⟩ := h
-  exact ⟨Q.toMember hQ hE⟩
 
 namespace ChartFrameLibraryVerification
 
@@ -754,22 +712,6 @@ private theorem retagMemberBounds_thresh {a₀ : ℕ} {K₀ : ScalarKernel a₀}
     (Ev_e : ∀ i, PacketEvaluation (memberAtom Q₀ Y idx).core ((A.weaken hPO' rfl).test i))
     (D_e : DifferentiatedPacketBounds (A.weaken hPO' rfl) Ev_e) :
     (retagMemberBounds Q₀ hcutoff Y hPO' E_ctx idx Ev_e D_e).threshold = D_e.threshold := by
-  cases idx <;> rfl
-
-private theorem retagMemberBounds_const {a₀ : ℕ} {K₀ : ScalarKernel a₀}
-    {model₀ : PrimitiveCertificate K₀} {A₀ : PrimitiveFlagMap model₀ Cr} {word₀ : List (Fin a₀)}
-    {E : OneRateLayers.FlagChartExtension Cr} {V : Set (Space k)}
-    (Q₀ : ChartFramePacket A₀ word₀ E V)
-    (hcutoff : ∀ c (t : OneRateLayers.FlagLift F), ∃ r, (Q₀.core.cutoff c).tag r = t ∧
-      ∀ s, (Q₀.core.cutoff c).domain s ⊆ (Q₀.core.cutoff c).domain r)
-    {β : Type} (Y : β → FrameAtom Q₀.core)
-    {R' O : PacketRequest m n k b} (hPO' : (R'.frameOverlay O).Refines O)
-    {κ : Type} {A : ControlledPacketTests F b O κ}
-    (E_ctx : ∀ i, PacketEvaluation Q₀.core (A.test i))
-    (idx : Option (Option β))
-    (Ev_e : ∀ i, PacketEvaluation (memberAtom Q₀ Y idx).core ((A.weaken hPO' rfl).test i))
-    (D_e : DifferentiatedPacketBounds (A.weaken hPO' rfl) Ev_e) :
-    (retagMemberBounds Q₀ hcutoff Y hPO' E_ctx idx Ev_e D_e).constant = D_e.constant := by
   cases idx <;> rfl
 
 private theorem retagMemberEval_safe {a₀ : ℕ} {K₀ : ScalarKernel a₀}

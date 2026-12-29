@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerBarrierMaximum
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # Growth propagation across one good contour
 
 Divide by the exponential of the next corrected scale. The
@@ -16,7 +7,6 @@ at the left column enters the bound at the target. An arbitrary
 path constant is thus allowed in the previous growth estimate.
 Source: `03-separation.tex:435–481,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -111,9 +101,5 @@ theorem WedgeCoordinate.advance (h : WedgeCoordinate T q x S) (past : T.geometry
   exact h.twoEnds (c := c) past (divideScale_regular hol (next.regular.mono sub) M) growth (mul_nonneg price loss)
     (fun v hv => (shrink v hv).trans (bound v hv)) (fun v hv eq => (shrink v hv).trans (left v hv eq))
     (fun v hv s side => divideScale_le.mpr (edge v hv s side)) hit early
-
-#print axioms divideScale_le
-#print axioms WedgeCoordinate.twoEnds
-#print axioms WedgeCoordinate.advance
 
 end Hilbert16.CleanRoom.Route

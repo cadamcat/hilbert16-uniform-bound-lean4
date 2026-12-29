@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.CleanRoom.Calculus.AngularRawBoundsPrecision
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
 /-! # Label rates in differentiated chart bounds
 
 The main raw sources keep the rates of their chosen decompositions.
@@ -27,7 +9,6 @@ same bounds still give the original transitions and safe columns.
 Source: 03-separation.tex:91–112,142–205; 04-calculus.tex:90–158,455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -398,7 +379,5 @@ theorem exists_chartBounds_of_rawBounds_atLabelRates (J : FlagRawJet A word arra
   · exact hUsourceCount
   · exact measured'
 
-
-#print axioms exists_chartBounds_of_rawBounds_atLabelRates
 
 end Hilbert16.OneRateLayers

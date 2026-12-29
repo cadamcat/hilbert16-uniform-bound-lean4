@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RetainedSourceProduct
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRetainedSourceFloor
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedProductTerm
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
+import Hilbert16.CleanRoom.Calculus.AngularSourceReserve
 /-! # The physical rate of a product contribution
 
 The selection of the product term also retains the common measured rate
@@ -21,7 +9,6 @@ can compensate each other, for a cutoff as well as a join.
 Source: 03-separation.tex:174–205; 04-calculus.tex:407–429,513–527.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -165,7 +152,5 @@ theorem exists_measured_product_contribution
   · intro z hz
     change v.value z = f z * s.value z
     exact (congrFun hval z).trans (congrArg (f z * ·) (sourceOnUse_value D s hz))
-
-#print axioms exists_measured_product_contribution
 
 end Hilbert16.CleanRoom

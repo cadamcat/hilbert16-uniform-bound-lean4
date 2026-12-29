@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallCentralDefs
 import Hilbert16.MixedLayers.SmallCentralPassage.Defs
 /-!
 # Small-slope clocks near a center with margins

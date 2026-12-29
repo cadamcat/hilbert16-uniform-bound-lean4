@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # A finite ready input chosen for each complex output request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -83,10 +70,5 @@ theorem FiniteComplexInputPreparation.ready_spec {R Q : PacketRequest m n k b} (
   let guards := complexSupplyReady_spec data R Q prepared.1.1.1.1
   ⟨guards.1, guards.2.1, guards.2.2.1, guards.2.2.2.1, guards.2.2.2.2.1,
     guards.2.2.2.2.2, prepared.1.1.2, prepared.2⟩
-
-#print axioms FiniteComplexInputPreparation.choose
-#print axioms FiniteComplexInputPreparation.ready_exists
-#print axioms FiniteComplexInputPreparation.ready_enlarge
-#print axioms FiniteComplexInputPreparation.ready_spec
 
 end Hilbert16.CleanRoom.JointGrowth

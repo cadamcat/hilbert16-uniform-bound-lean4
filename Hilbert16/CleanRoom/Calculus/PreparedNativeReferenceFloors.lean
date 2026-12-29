@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 /-! # Real bounds on the retained native path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,48 +64,5 @@ theorem ControlledBackground.real_value_rate_of_reference {J : ℕ}
 
 variable {Tag : Type} {n n₀ : ℕ} {b : Space n} {b₀ : Space n₀} {C : PacketCore Tag F n₀ b₀}
   {R : PacketRequest m n k b} {ι : Type}
-
-/-- The original comparison family pays the uniform lower real bounds
-for a native chart path from its retained free functions and its actual
-controlled background references. Source: `02-flags.tex:352–387`;
-`04-calculus.tex:46–57,795–812`. -/
-theorem controlledFamily_nativeColumnFloors (anchors : PacketRegimeWitness C)
-    (A : ControlledPacketTests F b R ι) {M : ℝ} (hM : 0 < M) {T : ℝ} (hT : 0 < T) :
-    ∃ H : RateThreshold m, CommonFar A H ∧
-      ∀ a t, (A.test a).workingAnchor - R.backstep < t → H.Ready (A.test a).path t →
-        ∀ (Q : FreePath F) (B : Fin m → ControlledBackground R.taylorOrder),
-          Q.start = (A.test a).path.start → Q.freeLog = (A.test a).path.freeLog →
-          (∀ i, (B i).reference = fun u => (Q.referenceBackground u i : ℂ)) →
-          (∀ i, (t : ℂ) ∈ (B i).domain) → (∀ i, (B i).constant ≤ M) →
-          (∀ i, T ≤ Q.referenceLog i t ∧ T ≤ Q.rate i t) ∧
-          ∀ i j, i < j →
-            T ≤ Q.referenceLog i t - Q.referenceLog j t ∧ T ≤ Q.rate i t - Q.rate j t := by
-  obtain ⟨H, common, all⟩ := controlledFamily_preparedAllFloors anchors A hM hT
-  refine ⟨H, common, ?_⟩
-  intro a t late ready Q B start free reference inside constant
-  let old := A.test a
-  let P := FreePath.withReferenceBackground old.path Q.referenceBackground Q.referenceBackground_smooth
-  have started : old.path.start < t :=
-    (old.geometry.path_start.trans old.geometry_backstep.le).trans_lt late
-  have startedQ : Q.start < t := start.symm ▸ started
-  have sameLog (i : Fin m) : Q.referenceLog i =ᶠ[𝓝 t] P.referenceLog i := by
-    filter_upwards [Ioi_mem_nhds startedQ, Ioi_mem_nhds started] with u hu past
-    exact FreePath.referenceLog_eq_of_commonRay Q P free rfl hu past i
-  have value (i : Fin m) : Q.referenceLog i t = P.referenceLog i t := (sameLog i).eq_of_nhds
-  have speed (i : Fin m) : Q.rate i t = P.rate i t := (sameLog i).deriv_eq
-  have bounded (i : Fin m) :
-      |Q.referenceBackground t i| ≤ M ∧ |deriv (fun u => Q.referenceBackground u i) t| ≤ M := by
-    have received := ControlledBackground.real_value_rate_of_reference (B i) Q i (reference i) (inside i)
-    exact ⟨received.1.trans (constant i), received.2.trans (constant i)⟩
-  obtain ⟨rows, gaps⟩ := all a t late ready Q.referenceBackground Q.referenceBackground_smooth bounded
-  refine ⟨fun i => ?_, fun i j ordered => ?_⟩
-  · rw [value i, speed i]
-    exact rows i
-  · rw [value i, value j, speed i, speed j]
-    exact gaps i j ordered
-
-#print axioms FreePath.referenceLog_eq_of_commonRay
-#print axioms ControlledBackground.real_value_rate_of_reference
-#print axioms controlledFamily_nativeColumnFloors
 
 end Hilbert16.CleanRoom

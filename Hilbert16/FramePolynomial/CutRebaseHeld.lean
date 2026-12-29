@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.HeldContextItems
-import Hilbert16.FramePolynomial.JointRequestKeepsHeld
 import Hilbert16.FramePolynomial.LaterSourceRequest
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Plan
+import Hilbert16.FramePolynomial.JointRequestKeepsHeld
 import Hilbert16.FramePolynomial.SelectedSourceGuard
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Held demands of the context request of a polynomial rebase
 
 Source: 03-separation.tex:91–112,132–147,191–205; 04-calculus.tex:291–313.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.FramePolynomial
 
@@ -82,7 +56,5 @@ theorem framePolyCutRebase_held (D : PacketData C)
   have combined := heldDemandsKept_contextUnion hKO held native
   exact ⟨combined.words, ⟨combined.items.labels, combined.items.uses, combined.items.normalizations,
     combined.items.transitions, combined.items.earlierTransitions⟩, combined.entries⟩
-
-#print axioms framePolyCutRebase_held
 
 end Hilbert16.FramePolynomial

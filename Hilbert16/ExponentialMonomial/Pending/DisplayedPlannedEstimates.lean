@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.MonomialOutputBounds
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorDemandSourceGrowth
-import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorLabelGrowth
 import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.ExponentialMonomial.MonomialSkeleton
+import Hilbert16.ExponentialMonomial.MonomialOutputBounds
 /-!
 # Planned estimates of the displayed monomial
 
@@ -130,8 +101,6 @@ theorem displayedRetype_admitted (C : PacketCore Tag F n b) (carrier : FamilyCar
     nonnegative, ⟨⟨B, ⟨earlier.admitted.1, ⟨held.tuned, held.side_power, held.references, held.taylor⟩⟩, ?_⟩⟩⟩
   intro i
   exact congrArg (displayedRetypeTest C γ scaleCoeff scaleRep R Q) (earlier.reads i)
-
-#print axioms displayedRetype_admitted
 
 /-- The families of a displayed plan on which planned responses are asked: those whose base family
 (the same tests on the base plan of the displayed base request) the base data asks.
@@ -327,7 +296,5 @@ theorem displayedPlannedEstimates_exists (C : PacketCore Tag F n b) (D : PacketD
     exact (result R ι A h hr E).2.2.1 l sign j t ht matchAt
   · intro R ι A h hr E L hL
     exact (result R ι A h hr E).2.2.2 L hL
-
-#print axioms displayedPlannedEstimates_exists
 
 end Hilbert16.ExponentialMonomial

@@ -1,54 +1,16 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextBaseGuardCore
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.GeneratedSourceRequest
-import Hilbert16.FramePolynomial.GuardedCore
-import Hilbert16.FramePolynomial.PayloadCommonProduction
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.Pending.CanonicalPreparationDomains
-import Hilbert16.FramePolynomial.Pending.ContextBaseGuardForgetFit
-import Hilbert16.FramePolynomial.Pending.ContextPayloadLists
-import Hilbert16.FramePolynomial.Pending.ContextSourceCutRefines
 import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
+import Hilbert16.RawPackets.Pending.AtomicResidualPacketData.PreparationFits
 import Hilbert16.FramePolynomial.Pending.GeneratedSourceCutRetention
 import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.RoomRetention
-import Hilbert16.FramePolynomial.Pending.SourceItemForgetFit
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.OrdinaryPacketPackages.Pending.FrameSourcePreparationRoomFit
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.RawPackets.Pending.AtomicResidualPacketData.PreparationFits
-import Hilbert16.Retest.FormalArray
 /-! # Joint guards and complete residual data
 
 Source: 03-separation.tex:91–112,1335–1354; 04-calculus.tex:46–77,95–127,245–313;
 11-counting.tex:838–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AtomicResidualPacketData
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus Hilbert16.FramePolynomial

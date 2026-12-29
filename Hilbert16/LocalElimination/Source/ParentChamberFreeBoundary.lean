@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagSequences.BackgroundTail
 /-! # Free intervals before a dependent leading child -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -54,7 +52,5 @@ theorem leadingChild_free_interval {m k : ℕ} {F : FlagSignature m k}
     apply (ji.trans ip).trans
     exact (Real.exp_monotone.iterate 2) pd
   exact (lt_asymm jd' (saturated.2 d j hd free same).1)
-
-#print axioms leadingChild_free_interval
 
 end Hilbert16.LocalElimination

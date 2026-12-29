@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.PolyGrowth
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Leibniz factors for polynomial raw defects
 
@@ -146,34 +135,6 @@ private theorem rawProductDefectExpansion
       ring
     rw [list_sum_congr l _ _ hmul]
     simp [l, List.map_flatMap, list_sum_flatMap, List.map_map, Finset.sum_map_toList, Function.comp_def]
-
-theorem rawModulusThreshold {Q : PacketRequest m n k b} {ι : Type}
-    (A_base : ControlledPacketTests F b Q ι) (ν : VanishingModulus)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ H : RateThreshold m,
-      (∀ e ∈ H.comparisons, ∃ t ∈ A_base.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i sign j z, z ∈ ((A_base.test i).geometry.room sign j).domain →
-        H.Ready (A_base.test i).path z.re → ν.value z.re ≤ ε := by
-  obtain ⟨U, hU⟩ := eventually_atTop.mp
-    (ν.tends_zero.eventually (gt_mem_nhds hε))
-  let H : RateThreshold m :=
-    ⟨(List.finRange m).map fun j => (RateExpression.logarithm j, Real.exp U)⟩
-  refine ⟨H, ?_, ?_⟩
-  · intro e he
-    obtain ⟨j, _, rfl⟩ := List.mem_map.mp he
-    obtain ⟨t, ht, hte⟩ := A_base.logarithm_comparisons j
-    exact ⟨t, ht, hte.symm⟩
-  · intro i sign j z hz hr
-    have hstart : (A_base.test i).path.start < z.re := by
-      have h := hz.1
-      rw [(A_base.test i).geometry.common_start] at h
-      exact lt_of_le_of_lt (A_base.test i).geometry.path_start h
-    have h := hr _ (List.mem_map.mpr
-      ⟨(A_base.test i).path.smallestNode, List.mem_finRange _, rfl⟩)
-    change Real.exp U ≤ (A_base.test i).path.referenceLog
-      (A_base.test i).path.smallestNode z.re at h
-    rw [(A_base.test i).path.smallest_log z.re hstart, Real.exp_le_exp] at h
-    exact (hU z.re h).le
 
 /-- One chain-rule summand: a scalar factor times an input raw defect. -/
 structure PolyChainFactor (n k s : ℕ) (d : ℕ) (P : Space d → Prop) where

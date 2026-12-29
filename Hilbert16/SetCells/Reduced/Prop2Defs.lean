@@ -1,15 +1,8 @@
 import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.AnalyticDefs
-import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Localize
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.ReducedOnNN
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 import Hilbert16.SetCells.Reduced.WritingTools
+import Hilbert16.SetCells.Reduced.Claims
+import Hilbert16.SetCells.Reduced.Localize
 /-!
 # The evaluation map and claims of Proposition 2
 

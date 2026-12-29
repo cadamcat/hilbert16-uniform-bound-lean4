@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PointBounds
 import Hilbert16.CleanRoom.Calculus.RayAgreement
 /-! # The numerical window of a trial at two real columns
 
@@ -13,7 +10,6 @@ entering-window inequalities to the trial.
 Source: `02-flags.tex:289–364,852–877`; `03-separation.tex:149–172`;
 `04-calculus.tex:101–127,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,7 +57,5 @@ theorem entering_trial_window_of_matched_columns (j : Fin m) (positive : 0 < j.v
   · rw [logU, logV, exc]
     exact window.trans (mul_le_mul_of_nonneg_right windowConstant (Real.log_nonneg (by
       linarith [enteringExceptional_nonneg P j])))
-
-#print axioms entering_trial_window_of_matched_columns
 
 end Hilbert16.CleanRoom

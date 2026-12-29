@@ -1,20 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedBeforeNextFringe
-import Hilbert16.Separation.GoodPhase
 /-! # The prepared terminal fringe at a smaller reading angle
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:115–124`;
 `04-calculus.tex:795–812,971–996`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -131,7 +120,5 @@ theorem PreparedBeforeData.terminalFringe_of_smallerAngle (P : PreparedBeforeDat
     exact (not_le_of_gt angle) ((div_le_div_iff_of_pos_right (T.geometry.rates_positive sign j t fringe.1.1)).mp bad)
   have width := (U.geometry.room sign j).collar_positive t here.1.1
   exact ⟨here.1, (sub_lt_self _ width).trans (edge.trans (show bot < signedHeight sign z from fringe.2.1)), here.2⟩
-
-#print axioms PreparedBeforeData.terminalFringe_of_smallerAngle
 
 end Hilbert16.CleanRoom

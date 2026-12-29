@@ -2,7 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripProfiles
 /-! # A logarithmic cut used to construct the unforced reference -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter

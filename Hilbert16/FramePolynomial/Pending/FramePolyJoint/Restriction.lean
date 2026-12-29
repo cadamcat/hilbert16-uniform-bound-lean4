@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Pending.FrameEstimatesOverlay
-import Hilbert16.FramePolynomial.Pending.OverlayMonoLeft
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
 /-!
 # Restricting frame members with exact source data
 
@@ -134,7 +121,6 @@ theorem crossLossAt_refines {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     CrossLossAt (restrictBounds A hSO hSQ hcw hsil hback htS Bf) s H eta c w :=
   FrameEstimateRestriction.crossLossAt_refines A hSO hSQ hcw hsil hback htS Bf Bs s H eta c w h
 
-
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {O Q S : PacketRequest m n k b} {ι : Type}
   (A : ControlledPacketTests F b O ι) {hQO : Q.Refines O}
@@ -145,14 +131,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {htQ : Q.taylorOrder = O.taylorOrder} (htS : S.taylorOrder = O.taylorOrder)
   {E : ∀ i, PacketEvaluation C ((A.weaken hQO htQ).test i)}
   (B : DifferentiatedPacketBounds (A.weaken hQO htQ) E)
-
-/-- Restriction leaves the numerical bounds and join parameters unchanged. -/
-theorem restrictBounds_data :
-    (restrictBounds A hSO hSQ hcw hsil hback htS B).threshold = B.threshold ∧
-    (restrictBounds A hSO hSQ hcw hsil hback htS B).constant = B.constant ∧
-    (restrictBounds A hSO hSQ hcw hsil hback htS B).joinWeight = B.joinWeight ∧
-    (restrictBounds A hSO hSQ hcw hsil hback htS B).joinReserve = B.joinReserve :=
-  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- A restricted source is the original source with the same numerical data; its paid points
 are paid points of the original source. -/
@@ -172,11 +150,5 @@ theorem restrictIndex_data
       src.term.mechanism.joinIndex :=
   ⟨rfl, rfl, rfl, RequestBoundsRestriction.restrictIndex_active A hSO hSQ hcw hsil hback htS B src,
     rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-/-- Restriction copies the normalization jets of every retained demand. -/
-theorem restrictBounds_normalization (i : ι) (sign : Bool)
-    (r : NormalizationRequest m) (hr : r ∈ S.normalizations) :
-    ((restrictBounds A hSO hSQ hcw hsil hback htS B).normalization i sign r hr).jet =
-      (B.normalization i sign r (refines_normalizations hSQ hr)).jet := rfl
 
 end Hilbert16.FramePolynomial.FrameRestriction

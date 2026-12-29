@@ -1,35 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.GuardedCore
 import Hilbert16.FramePolynomial.GuardedPlan
-import Hilbert16.FramePolynomial.ItemGuardCopy
-import Hilbert16.FramePolynomial.ItemGuardCore
-import Hilbert16.FramePolynomial.Pending.FramePolyEstimates
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
 import Hilbert16.FramePolynomial.Pending.ItemGuardLibraryEstimates
-import Hilbert16.FramePolynomial.Recipes
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Joint library estimates with guarded polynomial members
 
 Source: 03-separation.tex:149–204; 04-calculus.tex:95–127,245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -81,16 +56,5 @@ theorem framePolyGuardedEstimates_of_productRule {C : PacketCore Tag F n b} (D :
     (fun ρ₀ hρ₀ => hρ₀.elim fun σ₀ h₀ => framePolyEstimates_of_productRule D Src prepare refines W L
       A index hindex p Q g hQ hJoint prepare' refines' hprep hQprep ρ₀ σ₀ h₀.1 h₀.2 s' index')
     ρ ⟨σ, hσ, hctx⟩
-
-/-- Keep the differentiated bounds on the same family and evaluations after
-adding the fixed polynomial item guards and completed source lists.
-Source: 04-calculus.tex:46–77,95–127,245–313. -/
-def framePolyGuardedDifferentiatedBounds {C : PacketCore Tag F n b}
-    (A : PacketTuple C s) (p : PacketPolynomial s)
-    {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation (framePolyCore A p) (T.test i)}
-    (B : DifferentiatedPacketBounds T E) :
-    DifferentiatedPacketBounds T (fun i => framePolyGuardedEvaluation A p (E i)) :=
-  ItemGuard.differentiatedBounds (framePolyCore A p) (framePolyInitialSourceDomains A p) B
 
 end Hilbert16.FramePolynomial

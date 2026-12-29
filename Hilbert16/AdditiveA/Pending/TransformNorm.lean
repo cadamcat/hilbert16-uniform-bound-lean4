@@ -1,9 +1,4 @@
 import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Size of the lateral fiber change -/
 
 noncomputable section
@@ -75,4 +70,3 @@ theorem transform_norm_le (L : AdditiveALateralLinearization S) (upper : Bool) {
       linarith
 
 end Hilbert16.AdditiveA
-

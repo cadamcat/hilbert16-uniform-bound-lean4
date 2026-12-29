@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationTarget
-import Hilbert16.ImplicitRoots.InterpolationTerms
 /-! # Finite interpolation terms at an auxiliary height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -98,7 +90,5 @@ theorem auxiliaryInterpolation_exists {n : ℕ} (u c₀ h : ℝ) {c g η K : ℝ
     have exponent : E - 3 - r - 2 = E - r - 5 := by omega
     rw [exponent]
     ring
-
-#print axioms auxiliaryInterpolation_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

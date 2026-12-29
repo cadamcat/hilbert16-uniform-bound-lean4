@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
 /-! # First coefficient of the leading logarithmic dependency -/
 
 noncomputable section

@@ -1,13 +1,6 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.SeriesCoefficient
 import Hilbert16.OneRateLayers.Pending.SeriesUniqueness
+import Hilbert16.OneRateLayers.Pending.SeriesCoefficient
 /-!
 # Taylor coefficients of slow-fast series
 -/

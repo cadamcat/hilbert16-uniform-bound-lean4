@@ -1,42 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PacketTargetValues
+import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.Calculus.PreparedRouteFrozenLimit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLeadingDivision
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.NormalizationSizes
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PacketTargetValues
 /-! # The leading exponent of a bounded quotient on a scheduled graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -127,8 +96,5 @@ theorem scheduled_leading_of_bounded_quotient (formation : ScheduledPreparedForm
   have exactExponent : ν = η := sub_eq_zero.mp same
   subst η
   exact ⟨first, L.value, L.analytic_at, leading, valueEq⟩
-
-#print axioms scheduled_nonzero_data
-#print axioms scheduled_leading_of_bounded_quotient
 
 end Hilbert16.CleanRoom.Route

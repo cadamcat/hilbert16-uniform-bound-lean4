@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Cauchy's formula for an exponential over a power of a linear factor

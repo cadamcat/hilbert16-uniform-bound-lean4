@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 /-! # The buffered upper edge at an aligned chart side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -52,7 +47,5 @@ theorem initialMatchedChart_below_buffered_upper_of_aligned_side
   have edge' : B.upper z.re ≤ B.side z.re + 2 * B.sideWidth z.re := edge
   have aligned' : B.side z.re ≤ (G.room sign j).side z.re := aligned
   linarith only [sample, edge', aligned', widthBound]
-
-#print axioms initialMatchedChart_below_buffered_upper_of_aligned_side
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

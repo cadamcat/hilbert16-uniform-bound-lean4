@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleInverseLate
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
 noncomputable section
 
 namespace Hilbert16.MixedLayers

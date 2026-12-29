@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Pending.BandTailCore
 /-! # An early common factor for a finite band request
 

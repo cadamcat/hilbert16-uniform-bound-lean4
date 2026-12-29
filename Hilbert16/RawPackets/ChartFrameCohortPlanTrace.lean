@@ -1,58 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Dispersal
 import Hilbert16.MixedLayers.Charge.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.Weighted.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
-import Hilbert16.OneRateLayers.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 import Hilbert16.RawPackets.ChargeCohortResponses
-import Hilbert16.RawPackets.ChartCohortProvenance
-import Hilbert16.RawPackets.ChartCohortResponses
-import Hilbert16.RawPackets.ChartFrameCohortSource
-import Hilbert16.RawPackets.ConcreteChartFrameCohortSources
-import Hilbert16.RawPackets.LayerCohortResponses
-import Hilbert16.RawPackets.StableCohortResponses
 import Hilbert16.RawPackets.WeightedCohortResponses
+import Hilbert16.RawPackets.LayerCohortResponses
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RawDomainRetag
+import Hilbert16.RawPackets.ChartFrameCohortSource
+import Hilbert16.OneRateLayers.Stable.Pending.StableExtractedPackets
+import Hilbert16.OneRateLayers.Dispersal
+import Hilbert16.RawPackets.StableCohortResponses
 /-! # Original dispersals of selected chart-frame plans
 
 The selected packet retains the original dispersal and its actual chart
@@ -61,7 +17,6 @@ cohort source and the exact restricted core and plan refer to that packet.
 Source: `03-separation.tex:62–112`; `04-calculus.tex:90–158`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers

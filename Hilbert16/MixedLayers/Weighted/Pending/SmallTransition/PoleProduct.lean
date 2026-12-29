@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Factorial.Basic
 /-!
 # Products of inverse pole distances with sorted costs
 
@@ -61,12 +59,6 @@ private lemma costLt_of_ne {n : ℕ} {A : Fin n → ℝ} {i j : Fin n} (h : i �
     · exact absurd h'' h
     · exact Or.inr (Or.inr ⟨h'.symm, h''⟩)
   · exact Or.inr (Or.inl h')
-
-private lemma le_of_costLt {n : ℕ} {A : Fin n → ℝ} {i j : Fin n} (h : costLt A i j) :
-    A i ≤ A j := by
-  rcases h with h | ⟨h, _⟩
-  · exact le_of_lt h
-  · exact le_of_eq h
 
 /-- The rank of an index: the number of indices strictly below it in the cost order. -/
 private def costRank {n : ℕ} (A : Fin n → ℝ) (j : Fin n) : ℕ :=

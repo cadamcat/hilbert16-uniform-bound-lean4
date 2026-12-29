@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
 import Hilbert16.TerminalAnnuli.L3Schwarz
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.SwapPiece
 /-!
 # Annulus data after exchanging clock and state
@@ -392,9 +382,5 @@ theorem swapData_fits {ε : ℝ} (N : AnnulusData P ε) (hm : N.statePower = 1)
     unfold swapRadius
     refine min_le_min (by linarith) ?_
     exact div_le_div₀ (by linarith [N.factor.radius_positive]) h2c (by positivity) (by linarith)
-
-#print axioms swapData
-#print axioms swapAtlas
-#print axioms swapData_fits
 
 end Hilbert16.TerminalAnnuli

@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
 import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
 /-! # Graph evaluation on the prepared free continuation
 Source: 04-calculus.tex:34–77,795–812,839–855.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,7 +52,5 @@ def PreparedBeforeData.evaluationFamily_of_entireReference
       exact target.1.2.1 e (threshold ▸ he) shape
     · rw [eval]
       exact target.1.2.2 e he
-
-#print axioms PreparedBeforeData.evaluationFamily_of_entireReference
 
 end Hilbert16.CleanRoom

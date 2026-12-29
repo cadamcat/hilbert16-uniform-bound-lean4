@@ -1,11 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.GraphAngularIntersection
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
 /-! # Earlier angular rooms for native samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,8 +88,6 @@ def blendBandRoom : BandRoom sign where
       exact ⟨by linarith, by linarith, by linarith⟩
 
 end Band
-
-#print axioms blendBandRoom
 
 private theorem increaseMultiplier {c d a x : ℝ} (pos : 0 < c) (larger : c ≤ d)
     (nonnegative : 0 ≤ a) (bound : a ≤ c * x) : a ≤ d * x :=
@@ -419,10 +414,6 @@ theorem roomNarrowingWeight_spec (start distance : ℝ) (positive : 0 < distance
 
 end Angular
 
-#print axioms blendAngularRooms
-#print axioms blendAngularRooms_inside
-#print axioms roomNarrowingWeight_spec
-
 end Hilbert16.CleanRoom
 
 namespace Hilbert16.CleanRoom
@@ -469,7 +460,5 @@ theorem exists_chartGeometry_at_sample_range (D E : AngularGeometry P)
   · intro sign j z sampled inside
     have hit := I.restrictStart_domain_subset cut after ((bands sign j).2 inside)
     exact (blendAngularRooms_inside D E contours epsilon w controls continuous lateBand sign j z hit).2 (full _ sampled)
-
-#print axioms exists_chartGeometry_at_sample_range
 
 end Hilbert16.CleanRoom

@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RoomService
+import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnReply
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListExtension
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prescribed floor at the actual key of a swept member -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -152,8 +119,6 @@ theorem _root_.Hilbert16.CleanRoom.JointGrowth.ListAnswers.ShortSourceFloor.mono
   intro u index on ι A angular carried seed lifts δ positive
   obtain ⟨B, paid, bounds⟩ := h index on ι A angular carried seed lifts δ positive
   exact ⟨B, fun e => le.trans (paid e), bounds⟩
-
-#print axioms shortSourceFloor_extendSwept
 
 end SweptOwnPlans
 end Hilbert16.CleanRoom.JointGrowth

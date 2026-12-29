@@ -1,47 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
 import Hilbert16.CleanRoom.Calculus.ScheduledGuardedAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticHistoriesOnNativeReply
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticPreparedRebase
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredRebase
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawCertifiedReplyFamily
-import Hilbert16.CleanRoom.Tools.JointLawCofinalRebaseReadback
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFittedFamilyReanchor
-import Hilbert16.CleanRoom.Tools.JointLawFittedReplyReadback
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Fitted rebase of a scheduled family
 
 Only the new scalar request needs a choice of finite items. On the
@@ -51,7 +8,6 @@ the reply retains the old path, labels, marks, and joins.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1287,1335–1354`;
 `04-calculus.tex:34–77,95–158,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -266,7 +222,5 @@ theorem ScheduledNativePlan.guardedRebase (S : ScheduledNativePlan Ctx P near)
       ((startA i).trans_lt (((A.test i).geometry.common_start sign j).symm.trans_lt past)))
   · rw [onTests]
     exact fun i sign j z here _ => inside i sign j (readA.domains i sign j ((admitted.test i).weaken_domain_subset readFit here))
-
-#print axioms ScheduledNativePlan.guardedRebase
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,23 +1,9 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PureStateScaling
-import Hilbert16.ScalarSubdivision.PureTimeContact
 import Hilbert16.ScalarSubdivision.PureTimeContactCharts
 import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.TerminalModels.PreparedUnitOperationCover
 import Hilbert16.ScalarSubdivision.StateBins
 import Hilbert16.ScalarSubdivision.StateReflection
-import Hilbert16.ScalarSubdivision.StateTranslation
-import Hilbert16.TerminalModels.PreparedUnitOperationCover
 /-! # Literal chart atlases under the basic chart changes
 
 Restrictions keep the chart; a change of Euler center by a parameter-only

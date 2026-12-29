@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
-import Hilbert16.ScalarSubdivision.StateContactArguments
 import Hilbert16.ScalarSubdivision.StateContactFields
 import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # First jets with independent ordinary and state arguments -/
 
 noncomputable section
@@ -77,9 +71,5 @@ theorem stateContactField_firstJet_zero {n : ℕ}
     rw [hG]
     exact stateContactLeadingFunction_state_jet_zero E power r v.1 t 0
   simp only [pairedStateFirstJet, stateFieldDerivative, hfun]
-
-#print axioms pairedStateFirstJet_continuousAt
-#print axioms stateContactLeadingFunction_state_jet_zero
-#print axioms stateContactField_firstJet_zero
 
 end Hilbert16.ScalarSubdivision

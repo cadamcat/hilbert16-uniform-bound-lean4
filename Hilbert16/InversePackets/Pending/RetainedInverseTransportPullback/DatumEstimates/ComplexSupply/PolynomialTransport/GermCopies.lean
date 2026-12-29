@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Transport of finite polynomial raw germs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial
@@ -100,8 +88,5 @@ theorem nonterminal_transfers (A : PacketTuple C s) (p : PacketPolynomial s)
   change Transfers (polyOrdinaryTerminalRaw A p sign ⟨j.castSucc, α⟩) x old new
   rw [polyOrdinaryTerminalRaw_nonterminal A p sign _ j.isLt.ne]
   exact polyRawFamily_transfers A p sign j.castSucc α old new x copies
-
-#print axioms polyRawFamily_transfers
-#print axioms nonterminal_transfers
 
 end Hilbert16.InversePackets.DatumEstimates.CapturedPolynomial

@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.FastFormalRecurrenceDefs
-import Hilbert16.MixedLayers.FastSeries
 noncomputable section
 
 namespace Hilbert16.MixedLayers

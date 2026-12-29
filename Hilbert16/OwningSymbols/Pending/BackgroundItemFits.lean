@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NewLabelDomains
-import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LeafRoomDemand
 import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.Pending.NewLabelDomains
 /-!
 # The background tail demand fits item by item
 
@@ -77,16 +61,6 @@ private lemma fin_last_ne_castSucc {p : Fin m} : (Fin.last m : Fin (m + 1)) ≠ 
   have hv := congrArg Fin.val h
   simp only [Fin.val_last, Fin.val_castSucc] at hv
   omega
-
-private lemma leafRoomRequest_larger_eq (V : PacketAtlas Tag F n b)
-    (R : PacketRequest m n k b) :
-    (leafRoomRequest V R).ordinary.larger =
-      R.ordinary.larger ∩ Metric.ball (germPoint b) (2 * requestRadius V R) := rfl
-
-private lemma leafRoomRequest_smaller_eq (V : PacketAtlas Tag F n b)
-    (R : PacketRequest m n k b) :
-    (leafRoomRequest V R).ordinary.smaller =
-      R.ordinary.smaller ∩ Metric.ball (germPoint b) (requestRadius V R) := rfl
 
 /-! ## Reading a domain use of the background demand
 

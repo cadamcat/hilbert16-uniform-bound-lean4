@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
 import Hilbert16.PowerAnnuli.LayerLarge.Spec
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # The residual layer point of an actual passage
 

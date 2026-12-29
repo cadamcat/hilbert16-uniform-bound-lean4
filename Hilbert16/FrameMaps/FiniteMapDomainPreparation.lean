@@ -1,35 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FrameMaps.LiteralLibraryPreparation
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
 import Hilbert16.FramePolynomial.PreparationDomainPullbacks
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 /-! # Finite map extensions retaining domain pullbacks
 
 Source: 03-separation.tex:91–112,149–204; 04-calculus.tex:34–77,245–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FrameMaps
 open Hilbert16.Blueprint Hilbert16.FramePolynomial
@@ -88,7 +63,6 @@ private def retainedReindex {C : PacketCore Tag F n b} {D : PacketData C} {β : 
       cases hx : index x <;> rfl
     · funext x
       cases index x <;> simp
-
 
 /-- The equivalence `ι ⊕ Fin (r + 1) ≃ Option (ι ⊕ Fin r)` sending the last index to `none`. -/
 private def frameSuccEquiv (ι : Type) (r : ℕ) : ι ⊕ Fin (r + 1) ≃ Option (ι ⊕ Fin r) where
@@ -220,36 +194,5 @@ theorem frameLibrary_extend_maps_with_domainPullbacks_and_recipes
     · intro maps source actual i
       exact hliteralRecipes₂ maps (hliteralRecipes₁ maps source (fun j => actual j.castSucc))
         (actual (Fin.last r)) (frameSuccEquiv ι r i)
-
-/-- The extension preserves the underlying library and its preparation. -/
-theorem frameLibrary_extend_maps_with_domainPullbacks
-    {C : PacketCore Tag F n b} {D : PacketData C} {β : Type}
-    {Src : β → SeededFrameAtom C} (r : ℕ) :
-    ∀ {prepare : PacketRequest m n k b → PacketRequest m n k b}
-      {refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R)}
-      {ι : Type} {W : ι → FrameAtom C} (L : FrameLibraryData D Src prepare refines W)
-      (hprepare : PreparationDomainPullbacks C prepare)
-      (c : Fin r → ι) (P : Fin r → PacketCore Tag F n b) (hc : ∀ j, (W (c j)).core = P j)
-      (Y : Fin r → FrameAtom C) (M : ∀ j, PreparedPacketEvaluationMap (P j) (Y j).core)
-      (hM : ∀ j, PreparedScaleLossTransport (M j))
-      (hMprepare : ∀ j, PreparationDomainPullbacks C (M j).prepare)
-      (hYcutoff : ∀ j c r s, ((Y j).core.cutoff c).value r = ((Y j).core.cutoff c).value s),
-      ∃ (prepare' : PacketRequest m n k b → PacketRequest m n k b)
-        (refines' : ∀ R : PacketRequest m n k b, R.Refines (prepare' R)),
-        PreparationDomainPullbacks C prepare' ∧
-        prepare' = frameFiniteMapLibraryPreparation r prepare P (fun j => (Y j).core) M
-          (fun j => L.growthBound (c j)) ∧
-        (∀ R : PacketRequest m n k b, (prepare R).Refines (prepare' R)) ∧
-        ∃ L' : FrameLibraryData D Src prepare' refines' (Sum.elim W Y),
-          L'.contextSource = L.contextSource ∧
-          L'.contextGrowthBound = L.contextGrowthBound ∧
-          L'.plannedSeeds = L.plannedSeeds ∧
-          ∀ i, L'.growthBound (Sum.inl i) = L.growthBound i ∧
-    (L'.recipe (Sum.inl i)).sourceCount = (L.recipe i).sourceCount ∧
-    HEq (L'.recipe (Sum.inl i)).source (L.recipe i).source := by
-  intro prepare refines ι W L hprepare c P hc Y M hM hMprepare hYcutoff
-  obtain ⟨prepare', refines', domains, literal, hrefines, L', context, growth, seeds, hold, _⟩ :=
-    frameLibrary_extend_maps_with_domainPullbacks_and_recipes r L hprepare c P hc Y M hM hMprepare hYcutoff
-  exact ⟨prepare', refines', domains, literal, hrefines, L', context, growth, seeds, hold⟩
 
 end Hilbert16.FrameMaps

@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrowChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
 /-! # Matched reference corrections in a finite retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -122,25 +102,6 @@ theorem sameStage_adjustCoordinates {sub : ℕ → ℕ} {compare : Fin (E.d + 1)
     obtain ⟨target, original, pullback, scale, value⟩ := common w ordinary (cover free)
     exact ⟨target, original, pullback, scale, value⟩
 
-/-- If all current free inputs are unchanged, the matched room is
-already a room for the corrected reference. Source: `04-calculus.tex:1121–1135`. -/
-theorem correctionRoom_of_fixedFree {sub : ℕ → ℕ} {compare : Fin (E.d + 1) → Prop}
-    (same : p.SameStage sub compare)
-    (point : ℕ → Space (D.n + D.k))
-    (fixed : ∀ a, D.field.freeInput (point a) = D.field.freeInput (D.anchors.point a)) :
-    p.CorrectionRoom point := by
-  obtain ⟨r, hr, rooms⟩ := same.common
-  refine ⟨r, hr, ?_⟩
-  filter_upwards [rooms] with a ha
-  obtain ⟨ε, positive, common⟩ := ha
-  refine ⟨ball (D.field.freeInput (D.anchors.point a)) ε, isOpen_ball,
-    (convex_ball _ _).isPreconnected, mem_ball_self positive, ?_, common⟩
-  rw [fixed]
-  exact mem_ball_self positive
-
-#print axioms product_preconnected
-#print axioms sameStage_adjustCoordinates
-
 end ScheduledPreparedRetention
 
 theorem ScheduledPreparedRetention.project_analytic {U V : ScheduledPreparedEndpoint source} (g : ScheduledPreparedRetention U V)
@@ -230,16 +191,6 @@ theorem chronological_adjustCoordinates_of_stage {sub : ℕ → ℕ} {compare : 
     · exact Eventually.of_forall fun _ => rfl
     · exact Eventually.of_forall fun _ => Eventually.of_forall fun _ => rfl
 
-/-- A matched correction retains the full coefficient comparison
-on the new exact reference room.
-Source: `04-calculus.tex:1121–1135`; `05-elimination.tex:138–155,254–269,387–400`. -/
-theorem chronological_adjustCoordinates {sub : ℕ → ℕ} (same : p.Chronological sub)
-    (shift : ∀ᶠ a in atTop, p.project (new a) = old (sub a))
-    (inside : p.CorrectionRoom newRoom.choose.point) :
-    (p.adjustCoordinates oldSmall newSmall oldFixed newFixed oldRoom newRoom).Chronological sub := by
-  exact p.chronological_adjustCoordinates_of_stage oldSmall newSmall oldFixed newFixed oldRoom newRoom
-    same inside (p.sameStage_adjustCoordinates oldSmall newSmall oldFixed newFixed oldRoom newRoom same.1 shift inside)
-
 /-- With a supplied regime for the corrected refined observations,
 the comparison of the two zero coefficients keeps its chronology.
 Source: `04-calculus.tex:1121–1135`; `05-elimination.tex:138–155,254–269,387–400`. -/
@@ -251,10 +202,6 @@ theorem chronological_adjustCoordinates_zero {sub : ℕ → ℕ}
       sub (fun _ _ g => g.zeroCoefficients) := by
   exact p.chronological_adjustCoordinates_of_stage oldSmall newSmall oldFixed newFixed oldRoom newRoom
     same inside (p.sameStage_adjustCoordinates oldSmall newSmall oldFixed newFixed oldRoom newRoom same.1 shift inside)
-
-#print axioms chronological_adjustCoordinates_zero
-
-#print axioms chronological_adjustCoordinates
 
 end ScheduledPreparedRetention
 

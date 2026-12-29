@@ -1,46 +1,16 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FramePolynomial.ConcreteFittedPlan
-import Hilbert16.FramePolynomial.Pending.ContextSourceCutDomains
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OrdinaryPacketPackages.Pending.ConcreteChartPlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.JointFrameCore
 import Hilbert16.RawPackets.JointFrameLists
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
+import Hilbert16.FramePolynomial.ConcreteFittedPlan
+import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
+import Hilbert16.FramePolynomial.Pending.ContextSourceCutDomains
+import Hilbert16.OrdinaryPacketPackages.Pending.ConcreteChartPlanItems
 import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Transfers
-import Hilbert16.Retest.FormalArray
 /-! # Native context rooms on fitted inputs
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–158.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 4000000
 noncomputable section
 namespace Hilbert16.FramePolynomial.NativeFiniteRooms

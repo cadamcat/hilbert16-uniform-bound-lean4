@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeDisplacement
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeDisplacement
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAdjust
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
 /-! # Lifting vanishing displacements without separate cuts -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -94,8 +75,5 @@ theorem replayAt_adjust_uncut (g : ScheduledPreparedRetention R S) {u v : â„• â†
   exact p.replayAt_adjust_admitted g formation offset small fixed old hw ins paired keep
     (p.correctionRoom_of_free_rooms paired.1 (E.chain.free_room uncut)
       (D.chain.free_room (paired.noCut uncut)) offset small fixed)
-
-#print axioms Chronological.noCut
-#print axioms replayAt_adjust_uncut
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

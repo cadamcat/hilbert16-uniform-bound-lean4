@@ -1,29 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NewLabelDomains
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
 import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceNewItemDomains
-import Hilbert16.ExponentialMonomial.Pending.DisplayedUseOrigins
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.Pending.NewLabelDomains
 /-! # New terminal labels of the displayed preparation come from new items
 
 Source: 03-separation.tex:91–98,1146–1162; 04-calculus.tex:46–77,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -73,7 +54,5 @@ theorem displayedSource_newLabels :
         (List.mem_append_right _ (List.mem_append_left _ (List.mem_flatMap.mpr ⟨u, factor, base⟩)))
   · exact displayedSourceTransition_newItemDomain F C γ scaleCoeff scaleRep ht htnew
       (List.mem_append_left _ (List.mem_append_left _ domain))
-
-#print axioms displayedSource_newLabels
 
 end Hilbert16.ExponentialMonomial

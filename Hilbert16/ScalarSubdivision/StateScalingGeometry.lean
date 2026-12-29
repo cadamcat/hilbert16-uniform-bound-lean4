@@ -18,10 +18,6 @@ theorem stateScaling_leftInverse (s : ℝ → ℝ) (q : Plane) (hs : s q.1 ≠ 0
   ext <;> simp only [stateScaling, stateScalingInverse]
   field_simp
 
-theorem stateScaling_rightInverse (s : ℝ → ℝ) (q : Plane) (hs : s q.1 ≠ 0) :
-    stateScaling s (stateScalingInverse s q) = q := by
-  ext <;> simp [stateScaling, stateScalingInverse, hs]
-
 def stateScalingLinear (s k : ℝ) : Plane →L[ℝ] Plane :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).prod
     (s⁻¹ • ContinuousLinearMap.snd ℝ ℝ ℝ - k • ContinuousLinearMap.fst ℝ ℝ ℝ)
@@ -79,10 +75,5 @@ theorem stateScaling_field_identity {s : ℝ → ℝ} {q v : Plane} {w R : ℝ}
   rw [hclock]
   field_simp
   linear_combination s q.1 * hfield
-
-#print axioms stateScaling_leftInverse
-#print axioms stateScalingLinear_bijective
-#print axioms stateScaling_hasFDerivAt
-#print axioms stateScaling_field_identity
 
 end Hilbert16.ScalarSubdivision

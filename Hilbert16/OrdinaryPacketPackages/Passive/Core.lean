@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.Clauses
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-! # The passively extended packet core
 
 The literal pullback of the whole old core along the projection forgetting the
@@ -292,10 +282,6 @@ theorem passiveAtlas_raw {m n q k : ℕ} {Tag : Type} {F : FlagSignature m k}
     (sign : Bool) (α : PacketLabel m) :
     (passiveAtlas (k := k) r A).raw sign α = passivePull n q k (A.raw sign α) := rfl
 
-theorem passiveAtlas_central {m n q k : ℕ} {Tag : Type} {F : FlagSignature m k}
-    {b : Space n} (r : Space q) (A : PacketAtlas Tag F n b) :
-    (passiveAtlas (k := k) r A).central = passivePull n q k A.central := rfl
-
 def passiveCore {m n k : ℕ} {Tag : Type} {F : FlagSignature m k}
     {b : Space n} (P : RealPacketField Tag F n b) (q : ℕ) (r : Space q) :
     PacketCore Tag F (n + q) (Fin.append b r) where
@@ -491,52 +477,5 @@ def passiveCore {m n k : ℕ} {Tag : Type} {F : FlagSignature m k}
     obtain ⟨U₀, hU₀, rfl⟩ := List.mem_map.mp hU
     exact List.mem_map.mpr
       ⟨U₀, P.core.transitionDomains_budget t B U₀ hB hU₀, rfl⟩
-
-/-- The literal pullback of the whole packet core along the projection that
-forgets `q` added ordinary inputs, based at `Fin.append b r`, satisfies every
-core clause of the passive extension.
-Source: 04-calculus.tex:34–42,95–109,141–158,210–241,1089–1144;
-05-elimination.tex:35–39,878–941. -/
-theorem passiveCore_clauses {b : Space n} (P : RealPacketField Tag F n b) (q : ℕ)
-    (r : Space q) :
-    PassiveCoreClauses P q r (passiveCore P q r) := by
-  exact ⟨rfl, rfl, fun _ => Iff.rfl, rfl, fun _ _ => rfl,
-    fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ => rfl,
-    fun _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl,
-    fun l sign ν => ⟨
-      (fun z => by
-        change passiveOrdinaryProjection (𝕜 := ℂ) n q z ∈
-            ((P.core.backgroundAtlas l).coefficient sign ν).domain ↔
-          (fun j => passiveInputProjection (𝕜 := ℂ) n q k
-            (Fin.append z 0) (Fin.castAdd k j)) ∈
-            ((P.core.backgroundAtlas l).coefficient sign ν).domain
-        have hblock := passiveInputProjection_ordinary_block (𝕜 := ℂ) n q k
-          (Fin.append z 0)
-        have happend :
-            (fun j => (Fin.append z (0 : ComplexSpace k)) (Fin.castAdd k j)) = z := by
-          funext j
-          simp
-        rw [hblock, happend]),
-      (fun z => by
-        change ((P.core.backgroundAtlas l).coefficient sign ν).value
-            (passiveOrdinaryProjection (𝕜 := ℂ) n q z) =
-          ((P.core.backgroundAtlas l).coefficient sign ν).value
-            (fun j => passiveInputProjection (𝕜 := ℂ) n q k
-              (Fin.append z 0) (Fin.castAdd k j))
-        have hblock := passiveInputProjection_ordinary_block (𝕜 := ℂ) n q k
-          (Fin.append z 0)
-        have happend :
-            (fun j => (Fin.append z (0 : ComplexSpace k)) (Fin.castAdd k j)) = z := by
-          funext j
-          simp
-        rw [hblock, happend])⟩,
-    fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl,
-    rfl, fun _ => HEq.rfl, fun _ _ _ => rfl,
-    fun _ _ _ _ => rfl, ⟨Equiv.refl _, fun _ => rfl⟩⟩
-
-theorem passiveCore_exists {b : Space n} (P : RealPacketField Tag F n b) (q : ℕ)
-    (r : Space q) :
-    ∃ C : PacketCore Tag F (n + q) (Fin.append b r), PassiveCoreClauses P q r C :=
-  ⟨passiveCore P q r, passiveCore_clauses P q r⟩
 
 end Hilbert16.OrdinaryPacketPackages

@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OneScaleReanchoring
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.Pending.OrdinaryCoefficientExists
 /-! # Angular geometry with an earlier numerical tuning anchor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -122,6 +119,4 @@ def AngularGeometry.retuneOfExceptionalBounds (G : AngularGeometry P)
     AngularGeometry (P.withTuning anchor after amplitudes positive) :=
   G.onSharedFreeFunctions rfl rfl G.path_start G.path_domain upper lower
 
-#print axioms AngularGeometry.onSharedFreeFunctions
-#print axioms AngularGeometry.retuneOfExceptionalBounds
 end Hilbert16.Blueprint

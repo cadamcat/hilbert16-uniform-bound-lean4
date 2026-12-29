@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedColumnRateLower
-import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Rate lower bounds from the actual bounded background jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -67,8 +55,5 @@ theorem boundedFamily_rateLower (regime : PacketRegimeWitness C) (A : Controlled
       ∀ i t, (A.test i).workingAnchor - R.backstep < t → H.Ready (A.test i).path t →
         ∀ j, (A.test i).path.referenceLog j t ≤ 2 * (A.test i).path.rate j t :=
   boundedFamily_rateLowerFrom regime A A id (fun _ => rfl) (fun _ => le_rfl)
-
-#print axioms boundedFamily_rateLowerFrom
-#print axioms boundedFamily_rateLower
 
 end Hilbert16.CleanRoom.JointGrowth

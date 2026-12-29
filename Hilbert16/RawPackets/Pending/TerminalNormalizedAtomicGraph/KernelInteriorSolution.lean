@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.Flows.LocalAnalyticFlow
 /-! # Joint analytic dependence of a scalar kernel at interior times -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

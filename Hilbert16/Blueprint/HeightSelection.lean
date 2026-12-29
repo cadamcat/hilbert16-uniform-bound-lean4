@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Height comparisons preserved by further subsequences -/
 
 noncomputable section
@@ -86,10 +85,5 @@ theorem Saturated.reindex {m k : ℕ} {F : FlagSignature m k} {A : FlagSequence 
     Saturated (A.reindex σ hσ) := by
   exact ⟨SelectedHeightComparisons.reindex hA.1 σ hσ,
     saturation_cut_reindex hA.1 hA.2 σ hσ⟩
-
-#print axioms Saturated.reindex
-#print axioms SelectedHeightComparisons.sameHeight_iff
-#print axioms SelectedHeightComparisons.reindex
-#print axioms saturation_cut_reindex
 
 end Hilbert16.Blueprint

@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastHomologicalDefs
 import Hilbert16.MixedLayers.FastHomologicalTaylor
-import Hilbert16.MixedLayers.Pending.HomologicalDivisor
 import Hilbert16.MixedLayers.Pending.HomologicalMultiplierUniform
 import Hilbert16.MixedLayers.Pending.HomologicalSolutionCoefficient
-import Hilbert16.MixedLayers.Pending.JointStateTaylorBound
 import Hilbert16.MixedLayers.Pending.ScalarSeriesCoefficient
-import Hilbert16.MixedLayers.Pending.StateTaylorMajorant
 /-! # State coefficient extraction from the actual homological inverse -/
 
 noncomputable section

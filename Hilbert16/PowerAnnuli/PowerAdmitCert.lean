@@ -1,37 +1,18 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Basic.Sign.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBLibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.PowerAnnuli.PowerLibraryChain
-import Hilbert16.PowerAnnuli.PowerSpecData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalModels.BoundedActionInverse
+import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateStableRetestableLibrary
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerNormalization
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerRectification
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateStableNormalization
+import Hilbert16.Blueprint.Pending.AdditiveBExplicitFamily
 import Hilbert16.TerminalModels.BoundedActionPhysicalField
-import Hilbert16.TerminalModels.BoundedActionTime
+import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateLayerRetestableLibrary
 /-!
 # Trivial additive certificate: endpoint
 
@@ -202,104 +183,4 @@ theorem certOuterEndpoint_analytic (threshold amplitude : ℝ)
     hBAT x hx
   exact (layClock_analytic s e h p _ x hx).mul hBATx
 
-/-- Trivial additive certificate over a rate split: admitted-box kernel
-against the trivial spec, with the solved endpoint. Feeds the frozen
-library chain. -/
-def trivialAdditiveCertificate (R : AdditiveRateSplit) (p : ℕ) :
-    AdditiveBCertificate
-      (admitBoxKernel R.slow.count R.left.count R.right.count p 2 (1 / 8) (1 / 2) (1 / 2)
-        0 0 (by norm_num) (by norm_num) (by norm_num))
-      (additiveBSpecOfSplit R p) where
-  kind_eq := rfl
-  layout := additiveLayout R.slow.count R.left.count R.right.count p
-  threshold := 2
-  threshold_large := by norm_num
-  amplitude := 1 / 8
-  amplitude_positive := by norm_num
-  amplitude_small := by
-    show (1 / 8 : ℝ) < min 1 (1 / 4)
-    norm_num
-  inputRadius := 1 / 2
-  inputRadius_positive := by norm_num
-  inputRadius_small := by
-    show (1 / 2 : ℝ) < 1
-    norm_num
-  parameterSlack := 1 / 2
-  parameterSlack_positive := by norm_num
-  parameterSlack_small := by
-    show (1 / 2 : ℝ) < 1
-    norm_num
-  outerEndpoint := certOuterEndpoint R.slow.count R.left.count R.right.count p
-  endpoint_analytic := by
-    have h := certOuterEndpoint_analytic R.slow.count R.left.count R.right.count p
-      (2 : ℝ) (1 / 8 : ℝ) (by norm_num) (by norm_num) (1 / 2 : ℝ) (1 / 2 : ℝ) (0 : ℝ)
-      (0 : Space p)
-    exact h
-  endpoint := by
-    intro x hx
-    simp only [additiveLayout_outer, additiveLayout_action]
-    have hq : (2 : ℝ) < layClock R.slow.count R.left.count R.right.count p x := hx.1
-    have hQ : 4 * layClock R.slow.count R.left.count R.right.count p x <
-        layOuter R.slow.count R.left.count R.right.count p x := hx.2.1
-    have hd : |layAction R.slow.count R.left.count R.right.count p x| < 1 / 8 := hx.2.2.1
-    have h1 : (1 : ℝ) < layClock R.slow.count R.left.count R.right.count p x := by
-      linarith
-    have hd4 : |layAction R.slow.count R.left.count R.right.count p x| < 1 / 4 := by
-      linarith
-    exact certOuterEndpoint_spec R.slow.count R.left.count R.right.count p x h1 hQ hd4
-  admitted := by
-    intro x
-    simp only [additiveLayout_clock, additiveLayout_outer, additiveLayout_action,
-      additiveLayout_slow, additiveLayout_left, additiveLayout_right,
-      additiveLayout_state, additiveLayout_param]
-    exact Iff.rfl
-  input_identity := by
-    intro x _
-    simp only [additiveLayout_state]
-    rfl
-  trajectory_room := by
-    intro x hx t _
-    have hz : |layState R.slow.count R.left.count R.right.count p x - 0| < 1 / 2 :=
-      hx.2.2.2.2.2.2.1
-    show |layState R.slow.count R.left.count R.right.count p x - 0| < 1
-    linarith
-  field_identity := by
-    intro x t z _ _
-    have hK : (admitBoxKernel R.slow.count R.left.count R.right.count p 2 (1 / 8)
-        (1 / 2) (1 / 2) 0 0 (by norm_num) (by norm_num) (by norm_num)).field
-        (x, t, z) = 0 := rfl
-    rw [hK]
-    simp only [additiveBSpecOfSplit, zeroAnalyticField,
-      Hilbert16.Blueprint.BoundedAnalyticField.realValue, Complex.zero_re, mul_zero]
-
-/-- The admitted-box kernel has a uniform state room (its state domain
-is everything). Feeds primitive certificates alongside the library. -/
-theorem admitBoxKernel_stateRoom (R : AdditiveRateSplit) (p : ℕ) :
-    UniformKernelStateRoom
-      (admitBoxKernel R.slow.count R.left.count R.right.count p 2 (1 / 8) (1 / 2)
-        (1 / 2) 0 0 (by norm_num) (by norm_num) (by norm_num)) :=
-  ⟨1, one_pos, fun _ _ _ _ _ _ => Set.mem_univ _⟩
-
-/-- Primitive certificate from a rate split, conditional on library
-compatibility (whose size bounds live behind the frozen chain). Packages
-the chain, the trivial certificate and the state room for letters. -/
-theorem trivialPrimitiveCertificate (R : AdditiveRateSplit) (p : ℕ) :
-    ∃ (T : AdditiveBResidualTransformation (additiveBSpecOfSplit R p))
-      (A : AdditiveBSlowCoefficientLibrary T)
-      (P : AdditiveBCommonPrimitives A)
-      (B : AdditiveBLibrarySize P),
-      B.Compatible (trivialAdditiveCertificate R p) →
-        Nonempty (TerminalKernelCertificate
-          (admitBoxKernel R.slow.count R.left.count R.right.count p 2 (1 / 8) (1 / 2)
-            (1 / 2) 0 0 (by norm_num) (by norm_num) (by norm_num))) := by
-  obtain ⟨T, A, P, B, hB⟩ := additiveB_library_of_spec (additiveBSpecOfSplit R p)
-  exact ⟨T, A, P, B, fun hC => (hB _ _ _ hC).elim (fun lib =>
-    ⟨TerminalKernelCertificate.primitive _ lib (admitBoxKernel_stateRoom R p)⟩)⟩
-
 end Hilbert16.PowerAnnuli
-
-#print axioms Hilbert16.PowerAnnuli.certOuterEndpoint_spec
-#print axioms Hilbert16.PowerAnnuli.certOuterEndpoint_analytic
-#print axioms Hilbert16.PowerAnnuli.trivialAdditiveCertificate
-#print axioms Hilbert16.PowerAnnuli.admitBoxKernel_stateRoom
-#print axioms Hilbert16.PowerAnnuli.trivialPrimitiveCertificate

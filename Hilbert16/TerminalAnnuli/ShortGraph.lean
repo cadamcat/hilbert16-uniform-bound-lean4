@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
 import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.ShortLetter
 import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # The regular graph of a short logarithmic letter
 
@@ -111,11 +97,6 @@ theorem shortTie_analytic (t : Fin 4) :
   ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (L0.aux i + L0.aux j) => ℝ)
     (shortSlot L0 hu i j t)).comp (blk2 _ _)).analyticAt u
 
-theorem stageOK_one : StageOK (some (1 : ℝ)) := by
-  intro c hc
-  cases hc
-  exact one_ne_zero
-
 theorem stageOK_none : StageOK none := by
   intro c hc
   cases hc
@@ -196,7 +177,5 @@ def shortGraph (hN : 0 < N)
     (shortBase (shortAtlas L0 hu) i j D M1 Lmax) (shortBase_open (shortAtlas L0 hu) i j D M1 Lmax) hsub
 
 end Stage2
-
-#print axioms shortGraph
 
 end Hilbert16.TerminalAnnuli

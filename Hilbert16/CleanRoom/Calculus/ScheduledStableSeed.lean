@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
+import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledWorkingPlans
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # A single scalar plan on each finite request class
 
 Take the smaller ordinary room and the Taylor order before the angles.
@@ -33,7 +12,6 @@ reserve bound apply to every numerical choice of that class.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,199–241,704–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -115,7 +93,5 @@ theorem stableSeed (initial : D.MeasuredFirst)
   have priceEq : price R = price Q := by unfold price group; rw [eq]
   exact ⟨(model R).symm.trans (modEq ▸ model Q), ((reserve Q).trans_eq reserveEq).trans (le_max_left _ _),
     fun j held below => angles Q j held (priceEq ▸ below)⟩
-
-#print axioms stableSeed
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

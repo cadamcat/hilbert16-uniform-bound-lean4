@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AbsoluteJoinRatios
 /-! # The numerical join baseline
 
 The two collar comparisons control the barrier by the join baseline.
 Source: 03-separation.tex:617–630.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -94,7 +84,5 @@ theorem join_baseline_ratio_core_absolute (B : CoupledProxyFamily G) {i : ι} {s
   have hΦx := mul_le_mul_of_nonneg_left hxle hΦ
   linarith
 
-
-#print axioms join_baseline_ratio_core_absolute
 
 end Hilbert16.CleanRoom

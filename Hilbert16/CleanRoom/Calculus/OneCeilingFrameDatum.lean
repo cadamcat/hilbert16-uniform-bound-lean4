@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
 /-! # The frame datum from a service with one ceiling of the angles
 
 When the rooms of a chart are served below one ceiling of the angles for every bound of the orders
@@ -32,7 +9,6 @@ below the old ones (`ScalarAnswers.below`), whatever its orders. So the frame ha
 datum without any premise on the orders of later requests.
 Source: `03-separation.tex:91–112,132–147,191–204`; `04-calculus.tex:34–77,223–231,494–537,660–673`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -170,24 +146,5 @@ theorem ListAnswers.frameDatum_exists_one_withWorkingAdmissions {L : Fin v → F
     paths near service _ P inside below orders classes regime order (coherence P.plan)
   exact ⟨_, H.frameDatum regime later targets probes order (coherence P.plan) continues carried bounded agree, rfl,
     continues, later, fun Q _ A angular carried => (familyAdmittedAt_zero V.carrier A).mpr ⟨angular, carried⟩⟩
-
-/-- The selected frame provides a continuation and the rebase with room inclusions. -/
-theorem ListAnswers.frameDatum_exists_one {L : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ}
-    (S : ListAnswers V L G) (shapes : ∀ e P Q, P.SameGrowthShape Q → G e P = G e Q) (c₀ : Fin v)
-    (core : (L c₀).core = C) (regime : PacketRegimeWitness C) (order : ℕ)
-    (coherence : ∀ plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R, PacketCoherence C order plan)
-    {near : Set (ComplexSpace n)} (service : RoomService V near) (one : OneCeilingRooms V near)
-    (paths : RoomServicePaths V) :
-    ∃ context : PacketData C, FrameDatum V context ∧ context.coherenceOrder = order ∧
-      OwnAnswers.ContinuesAtMarks V context ∧
-      RebaseWithRoomInclusions context.availability context.uniform_forward_anchors.rateConstant
-        context.uniform_forward_anchors.growthBound context.uniform_forward_anchors.certified True := by
-  obtain ⟨datum, frame, level, continued, rebase, _⟩ :=
-    S.frameDatum_exists_one_withWorkingAdmissions shapes c₀ core regime order coherence service one paths
-  exact ⟨datum, frame, level, continued, rebase⟩
-
-#print axioms ListAnswers.frameDatum_exists_one_withWorkingAdmissions
-#print axioms ListAnswers.ownAnswers_exist_one
-#print axioms ListAnswers.frameDatum_exists_one
 
 end Hilbert16.CleanRoom.JointGrowth

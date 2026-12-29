@@ -1,22 +1,4 @@
 import Hilbert16.AdditiveA.LateralEngine
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.Pending.AbsorbExp
-import Hilbert16.AdditiveA.Pending.AnchorGeometry
-import Hilbert16.AdditiveA.Pending.ChainSum
-import Hilbert16.AdditiveA.Pending.JetWeightBound
-import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Weighted jets by a change of anchor, for any family on the lateral layout -/
 
 noncomputable section

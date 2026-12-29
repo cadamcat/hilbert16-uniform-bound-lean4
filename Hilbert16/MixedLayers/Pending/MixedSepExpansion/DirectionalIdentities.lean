@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePassage
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.DirectionalCauchy
 /-! # Local identities for words of complex directional derivatives -/
 

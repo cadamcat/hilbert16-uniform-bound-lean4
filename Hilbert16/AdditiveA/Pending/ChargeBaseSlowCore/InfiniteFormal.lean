@@ -1,12 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Factors
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.SeriesUniqueness
-import Hilbert16.OneRateLayers.Pending.SmallTaylorCauchy
-import Hilbert16.OneRateLayers.Pending.SmallTaylorExpansion
 /-! # Optimal inner expansion of the infinite-anchor coefficients built from the factors -/
 
 noncomputable section
@@ -21,7 +13,6 @@ namespace SlowChargeFactors
 
 variable {a : ℕ} {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
   {F : ℂ → ℂ → ComplexSpace a → ℂ}
-
 
 private theorem summable_prod_pow_small : ∀ (p : ℕ) (x : Fin p → ℝ), (∀ t, 0 ≤ x t) →
     (∀ t, x t < 1) → Summable (fun α : Fin p → ℕ => ∏ t, x t ^ α t)
@@ -127,7 +118,6 @@ private theorem summable_norm_taylor_one {g : ℂ → ℂ} {R : ℝ}
   refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) hbound ?_
   exact (summable_geometric_of_lt_one (div_nonneg (norm_nonneg z) hr0.le)
     ((div_lt_one hr0).mpr hr1)).mul_left K
-
 
 /-- The one-variable Taylor coefficient `g^{(n)}(0) / n!`. -/
 private def oneVarCoeff (g : ℂ → ℂ) (n : ℕ) : ℂ := iteratedDeriv n g 0 / ((n.factorial : ℂ))
@@ -270,41 +260,12 @@ private theorem smallTaylorCoeff_mul_one {a : ℕ} {w : ComplexSpace a}
     exact hfinal
   exact coeff_eq_of_hasSum_small (c := ((0 : Fin 2 → ℂ), w)) hρ hf hb α
 
-
 /-- Splitting a multi-index of `Fin (m + n)` into its first `m` and last `n` entries. -/
 private def splitEquiv (m n : ℕ) : (Fin m → ℕ) × (Fin n → ℕ) ≃ (Fin (m + n) → ℕ) where
   toFun x := Fin.append x.1 x.2
   invFun β := ((fun i => β (Fin.castAdd n i)), (fun j => β (Fin.natAdd m j)))
   left_inv x := Prod.ext (funext fun i => Fin.append_left _ _ _) (funext fun j => Fin.append_right _ _ _)
   right_inv β := Fin.append_castAdd_natAdd
-
-/-- Absolute summability of the small Taylor coefficients of a function bounded on a polydisc. -/
-private theorem summable_coeff_norm_polydisc {p n : ℕ} {f : (Fin p → ℂ) × ComplexSpace n → ℂ}
-    {w : ComplexSpace n} {ρ M : ℝ} (hρ : 0 < ρ)
-    (hf : ∀ y : (Fin p → ℂ) × ComplexSpace n, y.2 = w →
-      (∀ t, ‖y.1 t - (0 : Fin p → ℂ) t‖ ≤ ρ) → AnalyticAt ℂ f y ∧ ‖f y‖ ≤ M)
-    (h : Fin p → ℂ) (hh : ∀ t, ‖h t‖ < ρ) :
-    Summable (fun β : Fin p → ℕ => ‖smallTaylorCoeff f (0, w) β * ∏ t, h t ^ β t‖) := by
-  have hbound : ∀ β : Fin p → ℕ,
-      ‖smallTaylorCoeff f (0, w) β * ∏ t, h t ^ β t‖ ≤ M * ∏ t, (‖h t‖ / ρ) ^ β t := by
-    intro β
-    have h1 := Hilbert16.OneRateLayers.smallTaylorCoeff_norm_le_polydisc
-      (c := ((0 : Fin p → ℂ), w)) hρ (fun y hy hyb => hf y hy hyb) β
-    have h2 : ‖∏ t, h t ^ β t‖ ≤ ∏ t, ‖h t‖ ^ β t := by
-      rw [norm_prod]
-      exact le_of_eq (Finset.prod_congr rfl fun t _ => norm_pow _ _)
-    have h3 : ∏ t, (‖h t‖ / ρ) ^ β t = (∏ t, ‖h t‖ ^ β t) / ρ ^ (∑ t, β t) := by
-      simp only [div_pow, Finset.prod_div_distrib, Finset.prod_pow_eq_pow_sum]
-    have hnn : 0 ≤ M / ρ ^ (∑ t, β t) := (norm_nonneg _).trans h1
-    calc ‖smallTaylorCoeff f (0, w) β * ∏ t, h t ^ β t‖
-        = ‖smallTaylorCoeff f (0, w) β‖ * ‖∏ t, h t ^ β t‖ := norm_mul _ _
-      _ ≤ (M / ρ ^ (∑ t, β t)) * ∏ t, ‖h t‖ ^ β t :=
-          mul_le_mul h1 h2 (norm_nonneg _) hnn
-      _ = M * ∏ t, (‖h t‖ / ρ) ^ β t := by rw [h3]; ring
-  refine Summable.of_nonneg_of_le (fun β => norm_nonneg _) hbound ?_
-  exact (summable_prod_pow_small p (fun t => ‖h t‖ / ρ)
-    (fun t => div_nonneg (norm_nonneg _) hρ.le)
-    (fun t => (div_lt_one hρ).mpr (hh t))).mul_left M
 
 /-- The re-expansion: the Taylor coefficient of the slice `u ↦ F(u, ζ)` of a five-variable function is
 the charge series in `ζ` of its coefficients whose first two indices are the slice indices. -/
@@ -411,7 +372,6 @@ private theorem smallTaylorCoeff_slice_eq_chargeSeries {a : ℕ} {w : ComplexSpa
     exact key
   exact Hilbert16.AdditiveA.SlowChargeFactors.coeff_eq_of_hasSum_small (c := ((0 : Fin 2 → ℂ), w))
     hρ hslice_an hb α
-
 
 /-- Taylor coefficients are additive for functions analytic near the centre. -/
 private theorem smallTaylorCoeff_add_small {p n : ℕ} {f g : (Fin p → ℂ) × ComplexSpace n → ℂ}
@@ -622,7 +582,6 @@ private theorem sum_powers_small_bound (G p : ℝ) (hG : 0 < G) (hp : 0 < p) (hp
         rw [div_le_iff_of_neg (by norm_num)]
         linarith
 
-
 /-- The two-variable slice map `y ↦ (![y.1 0, y.1 1, ζ 0, ζ 1, ζ 2], y.2)` is analytic. -/
 private theorem analyticAt_slice_vec {a : ℕ} (ζ : Fin 3 → ℂ) (y : (Fin 2 → ℂ) × ComplexSpace a) :
     AnalyticAt ℂ (fun y : (Fin 2 → ℂ) × ComplexSpace a =>
@@ -750,7 +709,6 @@ private theorem sum_antidiagonal_reindex {M : Type*} [AddCommMonoid M] (J : ℕ)
   rw [Finset.sum_ite_eq]
   simp only [Finset.mem_range]
 
-
 /-- The sup-norm of the five-vector `(u 0, u 1, ζ 0, ζ 1, ζ 2)` is below `R` when all entries are. -/
 private theorem norm_slice_vec_lt {R : ℝ} (hR : 0 < R) (u : Fin 2 → ℂ) (ζ : Fin 3 → ℂ)
     (hu : ∀ t, ‖u t‖ < R) (hζ : ∀ t, ‖ζ t‖ < R) :
@@ -840,7 +798,6 @@ private theorem outerSlice_analyticAt {d : ℕ} {r θ₀ s₀ α₀ : ℝ}
     (q, (![y.1 0, y.1 1, ζ' 0, ζ' 1, ζ' 2] : Fin 5 → ℂ), y.2)) (x := y) hO
     (analyticAt_const.prod (analyticAt_slice_vec ζ' y))
 
-
 /-- Product of two truncated sums in the variable `x`, regrouped by the total power. -/
 private theorem sum_mul_sum_regroup (n J : ℕ) (x : ℂ) (coO bI : ℕ → ℕ → ℂ) :
     ∑ i ∈ Finset.range (n + 1), (∑ k ∈ Finset.range J, coO k i * x ^ k) *
@@ -920,7 +877,6 @@ private theorem infinite_decomposition (n J : ℕ) (x : ℂ) (coO : ℕ → ℕ 
   simp only [Finset.sum_add_distrib]
   ring
 
-
 /-- The inner formal coefficient is analytic in the ratio on the whole disc of radius `formalRadius`. -/
 private theorem innerFormal_analyticOn {d : ℕ} {r θ₀ s₀ α₀ : ℝ}
     {room : Set (ComplexSpace a)} {upper : Bool} {F : ℂ → ℂ → ComplexSpace a → ℂ}
@@ -994,7 +950,6 @@ private theorem product_coeff_bound {d : ℕ} {r θ₀ s₀ α₀ : ℝ}
   refine h.trans (le_of_eq ?_)
   ring
 
-
 /-- The outer formal coefficient as a function of the profile ratios, with the bounded arguments
 `y.2` and the clock arguments `ζ'` fixed. -/
 private def oSlice {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : Set (ComplexSpace a)} {upper : Bool}
@@ -1031,7 +986,6 @@ private theorem half_pow_le_exp (p x : ℝ) (J : ℕ) (hx : 0 ≤ x) (hJ : p * x
   rw [h1]
   apply Real.exp_le_exp.mpr
   nlinarith
-
 
 /-- Taylor coefficients commute with a constant factor on the right. -/
 private theorem smallTaylorCoeff_mul_const_small {p n : ℕ} {f : (Fin p → ℂ) × ComplexSpace n → ℂ}
@@ -1115,7 +1069,6 @@ private theorem outer_coeff_split {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : S
     exact smallTaylorCoeff_mul_const_small hr _ (fun y hy hyb => hOan k y hy hyb) _
   rw [hsplit, smallTaylorCoeff_add_small hr (fun y hy hyb => hEan y hy hyb)
     (fun y hy hyb => hTan y hy hyb), hT]
-
 
 /-- The Taylor coefficient of an outer slice times an inner slice is the Leibniz convolution. -/
 private theorem product_coeff_leibniz {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : Set (ComplexSpace a)}
@@ -1213,7 +1166,6 @@ private theorem charge_eq_sum {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : Set (
   exact (outerFormal_slice_analyticAt Φ jQ k ζ' hy1 hζF hy2).mul
     (innerFormal_slice_analyticAt Φ (jq - k) (hy1 0) hy2)
 
-
 /-- The outer remainder (the outer coefficient minus its truncated formal expansion) has Taylor
 coefficients bounded by its sup-norm on the polydisc of radius `r`, divided by `r^{|β|}`. -/
 private theorem outer_remainder_coeff_bound {d : ℕ} {r θ₀ s₀ α₀ : ℝ}
@@ -1276,8 +1228,6 @@ private theorem outer_remainder_coeff_bound {d : ℕ} {r θ₀ s₀ α₀ : ℝ}
     (fun y hy hyb => ⟨hEan y hy hyb, hEb y hy hyb⟩) ![i, j]
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
   exact h
-
-
 
 /-- The norm of a sum of three complex numbers is at most the sum of their norms. -/
 private theorem norm_add_three_le (X Y Z : ℂ) : ‖X + Y + Z‖ ≤ ‖X‖ + ‖Y‖ + ‖Z‖ := by
@@ -1519,7 +1469,6 @@ private theorem core_estimate {d : ℕ} {r θ₀ s₀ α₀ : ℝ} {room : Set (
     ring
   rw [hEq]
   linarith [hX', hErrB, hErrA]
-
 
 /-- The infinite-anchor profile coefficient is its optimal `q⁻¹` expansion with the canonical formal
 coefficients, up to `e^{-decay ‖q‖}`.

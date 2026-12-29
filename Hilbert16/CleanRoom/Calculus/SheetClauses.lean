@@ -1,59 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.ColumnJets
-import Hilbert16.CleanRoom.Calculus.ColumnResidual
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CutColumns
-import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RealPathInput
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
+import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SheetColumns
 import Hilbert16.CleanRoom.Calculus.SheetFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetHeights
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestColumns
-import Hilbert16.CleanRoom.Calculus.TestCurves
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.VerticalTrialTaylor
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # Derivatives and vertical Taylor accuracy of the graph of the recorded sheets
 
 Every representative of the graph at the mark of a member is a recorded sheet. Its ordinary derivatives are bounded
@@ -61,7 +10,6 @@ and its derivatives in a free direction decay in the whole usable band. Along th
 Taylor polynomial of the real branch.
 Source: `04-calculus.tex:664–669,856–887,948–961,994–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -487,11 +435,5 @@ theorem Family.taylorClause (fam : G.Family A) (fit : G.InBox Q V)
   exact jetForm
 
 end SheetGraph
-
-#print axioms exists_inputColumnCurve
-#print axioms SheetGraph.Family.exists_representativeBound
-#print axioms SheetGraph.Family.ordinaryClause
-#print axioms SheetGraph.Family.freeClause
-#print axioms SheetGraph.Family.taylorClause
 
 end Hilbert16.CleanRoom

@@ -1,9 +1,5 @@
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.NeighborPath
 import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # The logarithms of neighboring anchors agree on the smaller polygon -/
 
 noncomputable section

@@ -1,23 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 /-! # The source-seed recipe of a packet given by a map
 
 Source: 03-separation.tex:78–112; 04-calculus.tex:95–127,245–313.
@@ -131,22 +113,5 @@ theorem literalMapSeedRecipe_sources {C : PacketCore Tag F n b} (D : PacketData 
         (FrameStateSeeds D Src prepare refines ρc → FrameStateSeeds D Src prepare' refines' ρ) := by
   subst hX
   exact ⟨Equiv.refl _, fun _ => rfl, fun h => h⟩
-
-/-- The selected map provides a seed recipe on the extended preparation. -/
-theorem seedRecipe_map_exists {C : PacketCore Tag F n b} (D : PacketData C) {β : Type}
-    {Src : β → SeededFrameAtom C}
-    {prepare : PacketRequest m n k b → PacketRequest m n k b}
-    {refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R)}
-    {X : FrameAtom C} (ρc : SeedRecipe Src prepare refines X)
-    {P : PacketCore Tag F n b} (hX : X.core = P) (Y : FrameAtom C)
-    (M : PreparedPacketEvaluationMap P Y.core) (w : PacketRequest m n k b → ℝ)
-    (prepare' : PacketRequest m n k b → PacketRequest m n k b)
-    (refines' : ∀ R : PacketRequest m n k b, R.Refines (prepare' R))
-    (hsrc : ∀ R, (prepare (M.prepare (R.raiseSideWeight (w R)))).Refines (prepare' R)) :
-    ∃ (ρ : SeedRecipe Src prepare' refines' Y) (σ : Fin ρc.sourceCount ≃ Fin ρ.sourceCount),
-      (∀ y, ρ.source (σ y) = ρc.source y) ∧
-        (FrameStateSeeds D Src prepare refines ρc → FrameStateSeeds D Src prepare' refines' ρ) := by
-  obtain ⟨σ, source, seeds⟩ := literalMapSeedRecipe_sources D ρc hX Y M w prepare' refines' hsrc
-  exact ⟨literalMapSeedRecipe ρc hX Y M w prepare' refines' hsrc, σ, source, seeds⟩
 
 end Hilbert16.FrameMaps

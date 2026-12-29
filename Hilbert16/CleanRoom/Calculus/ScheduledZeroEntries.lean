@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
 import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
-import Hilbert16.Retest.PrefixSupport
 /-! # The zero prefixes used by a solved member
 
 A background use can enter through the zero prefix. The fixed
@@ -16,7 +9,6 @@ Only actual owned uses require a nonzero prefix.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,141–158,280–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -74,8 +66,5 @@ theorem use_prefix_or_zero {w : PacketDomainUse m}
     exact own h
   · rw [memberUseLabel, ite_eq_right h]
     exact listed_zero_prefix _ _ (min_le_left _ _) rfl
-
-#print axioms listed_zero_prefix
-#print axioms use_prefix_or_zero
 
 end Hilbert16.CleanRoom.Series

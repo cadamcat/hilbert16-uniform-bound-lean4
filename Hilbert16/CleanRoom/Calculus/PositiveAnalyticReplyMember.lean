@@ -2,47 +2,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticColumnGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFactorTransport
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListMember
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyGrowth
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceOrigin
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeed
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The output as a member of the list in a reply
 
 In a reply the output has differentiated bounds on the members' family weakened to the output's demand with the uses
@@ -54,7 +16,6 @@ and the own losses from the loss event. The transport of the factors reads the r
 (`PositiveAnalytic.exists_listMember_of_output`).
 Source: `03-separation.tex:149–205`; `04-calculus.tex:59–72,101–127,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -346,43 +307,6 @@ theorem exists_listMember_reply_withFloor (common : CommonFar Af Af.threshold)
       ((boundsCastCore_background_truncation h₀ (J.bounds 0) l sign j t _ hmt).trans
         (congrArg (moveCut (congrArg PacketCore.backgroundAtlas h₀)) ((reads 0).background l sign j t ht' _ hmt))))
 
-include reads Wz hlift hD hseed in
-theorem exists_listMember_reply (common : CommonFar Af Af.threshold)
-    (paid : ∀ o, (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H) S).Refines (W.member (place o)))
-    (G' : Fin u → PacketRequest m n k b → ℝ)
-    (growth : ∀ x Q, Q.Refines (W.member x) →
-      PacketLabelGrowth (Af.withItems (W.items x)) (BL.evaluation x) Q (G' x Q))
-    (g : PacketRequest m n k b → ℝ)
-    (hg : ∀ Q, Q.Refines (W.controls.withItems S) →
-      (1 + wordBound A Q) * (∑ e : Fin (s + 1),
-        |G' (slotIndex place e) (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H) Q)| + 1) ≤ g Q)
-    (hlifts : ∀ i, (BL.evaluation (place none) i).lift = (Es i).lift) :
-    ∃ (cut : RateThreshold m) (M : ListMember BL cut (analyticAtom H rm free) S g), CommonFar Af cut ∧
-      (∀ d ∈ cut.comparisons, ∃ t ∈ Af.threshold.comparisons, d.1 = t.1) ∧
-      (∀ i, (M.evaluation i).lift = (Es i).lift) ∧ (∀ i, CutoffSeedAgreement (M.evaluation i) (Es i)) ∧
-      (∀ t ht, (M.bounds.transition t ht).truncation =
-        sourcePrefixTruncation (analyticAtom H rm free).core.tree t.sign t.band t.prefixValues t.budget) ∧
-      ∀ l sign j t ht ht' matchAt, (M.bounds.background_transition l sign j t ht matchAt).truncation =
-        moveCut (sameAtlas (L (place none)) (analyticAtom H rm free))
-          ((BL.bounds (place none)).background_transition l sign j t ht' matchAt).truncation := by
-  obtain ⟨cut, M, _, reply⟩ := exists_listMember_reply_withFloor BL place H rm free S J h₀ hm cutoffs reads
-    marks backgrounds window ready covers Wz hlift hD c₀ input isContext isInput same Es hseed common paid G' growth g hg hlifts
-  exact ⟨cut, M, reply⟩
-
-#print axioms exists_listMember_reply_withFloor
-
 end Member
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.sourceRequest_refines_memberRequest
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_listMember_of_output
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cutoffSeedAgreement_cast_iff
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cutoffSeedAgreement_flagCastCore_trans
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cutoffSeedAgreement_of_reads
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.boundsCastCore_background_truncation
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.output_lift
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.frame_seedAgreement
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.member_seedAgreement
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.output_seedAgreement
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_listMember_reply

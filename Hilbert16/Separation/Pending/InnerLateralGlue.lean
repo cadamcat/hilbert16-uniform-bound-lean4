@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
 import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.SeamExtension
+import Hilbert16.Blueprint.CoupledCover
 /-!
 # Level-`q` lateral gluing: local formulas and smoothness
 
@@ -209,5 +198,3 @@ theorem innerLateralGlue_local (G : CoupledFamily A E p ell) (i : ι) (sign : Bo
     exact (hmodel.congr_of_eventuallyEq (innerLateralGlue_collar G hq v hj hcollar)).contDiffWithinAt
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.innerLateralGlue_local

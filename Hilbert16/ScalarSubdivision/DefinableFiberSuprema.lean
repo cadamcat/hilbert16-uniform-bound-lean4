@@ -1,7 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableLimits
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Definable least upper bounds of scalar fibers -/
 
@@ -104,8 +101,5 @@ theorem fiberSupremum_definable {n : ℕ} {U : Set (Space (n + 1))}
     exact hsup
   · intro h
     exact (show IsLUB V (q (Fin.last n)) from h).unique hsup
-
-#print axioms fiberUpperBounds_definable
-#print axioms fiberSupremum_definable
 
 end Hilbert16.ScalarSubdivision

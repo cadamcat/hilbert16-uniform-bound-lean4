@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedColumn
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.EnteringSideWindowReads
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReply
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.EnteringRejoinedColumn
+import Hilbert16.CleanRoom.Calculus.EnteringWindowReply
 /-! # The rejoined read of a prepared entering window
 
 At a fixed predecessor band, the old family is served before
@@ -27,7 +11,6 @@ Source: `03-separation.tex:91–124,149–172`;
 `04-calculus.tex:101–127,795–855,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -119,7 +102,5 @@ theorem WindowFrameServing.exists_prepared_entering_column_reads
   · rw [p']; exact widths
   · rw [p']; exact collar
   · rw [p']; exact window
-
-#print axioms WindowFrameServing.exists_prepared_entering_column_reads
 
 end Hilbert16.CleanRoom

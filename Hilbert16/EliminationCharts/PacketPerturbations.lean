@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.HeightSelection
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.HeightDecisions
 /-!
 # Genuine packet regimes under small real perturbations
 
@@ -88,81 +84,4 @@ theorem packet_perturbation_free_ratio (A : PacketRegimeWitness C)
       using h.add_const 1
   exact h'.congr' (Eventually.of_forall fun q => (heq q).symm)
 
-/-- If every node is free, a vanishing perturbation retains the entire
-actual scale divergence and hierarchy. Source: `02-flags.tex:17–49`. -/
-theorem packet_perturbation_all_free_hierarchy (A : PacketRegimeWitness C)
-    (hfree : ∀ i, i ∈ Set.range F.freeNode)
-    (x : ℕ → Space (n + k)) (hx : ∀ q, x q ∈ C.realDomain)
-    (hclose : Tendsto (fun q => x q - A.point q) atTop (𝓝 0)) :
-    (∀ i, Tendsto (fun q => C.realScaleFunction (x q) i) atTop atTop) ∧
-      ∀ i j, i < j → Tendsto (fun q =>
-        C.realScaleFunction (x q) j / C.realScaleFunction (x q) i) atTop (𝓝 0) := by
-  have hratio (i : Fin m) : Tendsto (fun q =>
-      C.realScaleFunction (x q) i / A.flag.scale q i) atTop (𝓝 1) := by
-    obtain ⟨j, rfl⟩ := hfree i
-    exact packet_perturbation_free_ratio A x hx hclose j
-  constructor
-  · intro i
-    have h := (A.flag.diverges i).atTop_mul_pos zero_lt_one (hratio i)
-    apply h.congr' (Eventually.of_forall fun q => ?_)
-    field_simp [(A.flag.positive q i).ne']
-  · intro i j hij
-    have h := ((hratio j).mul (A.flag.hierarchy i j hij)).div (hratio i) one_ne_zero
-    have hp (q : ℕ) : 0 < C.realScaleFunction (x q) i := by
-      rw [C.realScale_identity _ (hx q)]
-      exact Real.exp_pos _
-    have heq (q : ℕ) :
-        (C.realScaleFunction (x q) j / A.flag.scale q j *
-          (A.flag.scale q j / A.flag.scale q i)) /
-          (C.realScaleFunction (x q) i / A.flag.scale q i) =
-        C.realScaleFunction (x q) j / C.realScaleFunction (x q) i := by
-      field_simp [(A.flag.positive q i).ne', (A.flag.positive q j).ne', (hp q).ne']
-    change Tendsto (fun q =>
-        (C.realScaleFunction (x q) j / A.flag.scale q j *
-          (A.flag.scale q j / A.flag.scale q i)) /
-          (C.realScaleFunction (x q) i / A.flag.scale q i)) atTop (𝓝 (1 * 0 / 1)) at h
-    norm_num only [one_mul, zero_div] at h
-    exact h.congr' (Eventually.of_forall heq)
-
-/-- For an all-free packet, every admitted vanishing perturbation has an
-actual saturated regime on an explicit further subsequence. The packet,
-background samples and ordinary basepoint are unchanged.
-Source: `02-flags.tex:17–49,51–61`; `05-elimination.tex:936–941`. -/
-theorem packet_perturbation_all_free_regime (A : PacketRegimeWitness C)
-    (hfree : ∀ i, i ∈ Set.range F.freeNode)
-    (x : ℕ → Space (n + k)) (hx : ∀ q, x q ∈ C.realDomain)
-    (hclose : Tendsto (fun q => x q - A.point q) atTop (𝓝 0)) :
-    ∃ (s : ℕ → ℕ), StrictMono s ∧ ∃ W : PacketRegimeWitness C,
-      ∀ q, W.point q = x (s q) := by
-  obtain ⟨v, s, hs, hv⟩ := packet_background_subsequence C x hx
-  obtain ⟨hd, hh⟩ := packet_perturbation_all_free_hierarchy A hfree x hx hclose
-  let B : FlagSequence F := {
-    scale q := C.realScaleFunction (x (s q))
-    positive q i := by rw [C.realScale_identity _ (hx _)]; exact Real.exp_pos _
-    diverges i := (hd i).comp hs.tendsto_atTop
-    hierarchy i j hij := (hh i j hij).comp hs.tendsto_atTop
-    background q := C.realBackgroundFunction (x (s q))
-    backgroundLimit := v
-    background_converges := hv
-    exact_dependency := fun _ i hi => (hi (hfree i)).elim }
-  obtain ⟨t, ht, hheight⟩ := Hilbert16.FlagSequences.exists_heightSeparated_subsequence B
-  refine ⟨s ∘ t, hs.comp ht, {
-    point q := x (s (t q))
-    admissible q := hx _
-    ordinary_converges := (packet_perturbation_ordinary A x hclose).comp
-      (hs.comp ht).tendsto_atTop
-    flag := B.reindex t ht
-    flag_saturated := ⟨hheight, fun i _ hi => (hi (hfree i)).elim⟩
-    flag_scale q i := C.realScale_identity _ (hx _) i
-    flag_background q i := by
-      rw [C.realBackground_identity]
-      rfl }, fun _ => rfl⟩
-
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.packet_realBackground_bound
-#print axioms Hilbert16.EliminationCharts.packet_background_subsequence
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_ordinary
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_free_ratio
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_all_free_hierarchy
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_all_free_regime

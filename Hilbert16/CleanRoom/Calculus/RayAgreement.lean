@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 /-! # Tests on another path with the same ray
 
 The angular rooms of a test read its path on the ray after their common start. Two paths with the same free logarithms,
@@ -15,7 +8,6 @@ and flag values. So a test which is built later on a path with its own backgroun
 path which was selected first.
 Source: `02-flags.tex:288–364`; `03-separation.tex:91–112`; `04-calculus.tex:34–77,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,11 +64,6 @@ theorem of_backgrounds (free : Q.freeLog = P.freeLog) (anchor : Q.anchor = P.anc
     (startQ : Q.start ≤ s) : AgreesAfter P Q s :=
   ⟨free, anchor, marks, real, background, fun i u past =>
     referenceLog_eq_at free (background u past) (startQ.trans_lt past) (startP.trans_lt past) i⟩
-
-theorem later {s' : ℝ} (h : AgreesAfter P Q s) (le : s ≤ s') : AgreesAfter P Q s' :=
-  { h with
-    background := fun u past => h.background u (le.trans_lt past)
-    logs := fun i u past => h.logs i u (le.trans_lt past) }
 
 theorem germ (h : AgreesAfter P Q s) (i : Fin m) {u : ℝ} (past : s < u) : Q.referenceLog i =ᶠ[𝓝 u] P.referenceLog i := by
   filter_upwards [Ioi_mem_nhds past] with v hv
@@ -417,9 +404,5 @@ def _root_.Hilbert16.Blueprint.PacketFlagEvaluation.onRay {T : PacketTest F n b 
     change Fin.append _ _ = Fin.append _ fun j => Complex.exp (Q.freeLog z j)
     rw [h.free]
     rfl) (fun _ _ => Subset.rfl) (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl)
-
-#print axioms AngularGeometry.onRay
-#print axioms ControlledPacketTests.exists_onRays
-#print axioms PacketFlagEvaluation.onRay
 
 end Hilbert16.CleanRoom

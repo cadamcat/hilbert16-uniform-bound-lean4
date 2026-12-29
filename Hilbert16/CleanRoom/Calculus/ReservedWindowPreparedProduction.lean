@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedAims
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedProbes
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRebase
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedTargets
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
+import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRebase
+import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedProbes
 /-! # Forward production on the prepared window histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -97,7 +72,5 @@ def PreparedScalarAnswers.windowForwardProduction
     exact ⟨CertifiedRebaseClause.toCertifiedSuccessorGrowthClause H.availability _ growth cert common,
       fun K _ nbhd => P.windowHistories_probes first paid joins service regime within below nbhd,
       P.windowHistories_aimed first paid joins service regime within below, common⟩
-
-#print axioms PreparedScalarAnswers.windowForwardProduction
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

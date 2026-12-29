@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.OneRateLayers.FormalBasics
 /-!
 # Analytic dependence of substituted finite polynomials

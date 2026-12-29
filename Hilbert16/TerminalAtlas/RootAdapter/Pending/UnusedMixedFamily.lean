@@ -1,55 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.LaterTransition
-import Hilbert16.MixedLayers.Charge.Pending.TerminalCoefficient
-import Hilbert16.MixedLayers.Charge.Pending.TerminalLeafBall
-import Hilbert16.MixedLayers.Charge.Pending.TransitionEvaluation
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.Raw
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.TransitionDefs
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.Negative
 import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.RawIdentity
-import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition.RawParent
-import Hilbert16.MixedLayers.Weighted.Pending.TerminalCoefficient
-import Hilbert16.MixedLayers.Weighted.Pending.TerminalLeafBall
-import Hilbert16.MixedLayers.Weighted.Pending.TerminalValue
-import Hilbert16.MixedLayers.Weighted.Pending.TransitionEvaluation
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.TransitionDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ChargeUnusedSeams
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.FlagPresentationUnusedExtraction
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PresentationIgnoredSlots
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedNonterminalUnusedSeam
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedPlanUnused
 /-! # Mixed charts do not use an inserted node
@@ -61,7 +16,6 @@ child is zero. At the last node the extraction is the terminal value of the
 chart, an ordinary function on the box room.
 Source: `08-mixed.tex:438–517,1138–1225,1366–1423`, `04-calculus.tex:95–109,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -363,8 +317,5 @@ theorem MixedChargeChart.unusedFamily (X : MixedChargeChart G c₀ word A) (noLe
     · rfl
 
 end Charge
-
-#print axioms MixedWeightedChart.unusedFamily
-#print axioms MixedChargeChart.unusedFamily
 
 end Hilbert16.MixedLayers

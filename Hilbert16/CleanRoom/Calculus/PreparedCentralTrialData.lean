@@ -1,49 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FittedReservedMemberPay
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
 import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedMemberSheetReadData
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAssembly
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prepared trials of the solved list -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -101,28 +64,6 @@ def PreparedCentralPreparationsUsing {T : Type}
                   (M.need Jacobian equations ctx (M.paidSymbolSet Jacobian) (M.paidSymbolSet_free Jacobian)
                     (M.paidSymbolSet_band Jacobian) Wi d)
 
-/-- The selected class fixes the geometry and its cap, and the actual
-old answer supplies the earlier admission used for the trials. -/
-def PreparedCentralPreparationsBy {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T)
-    (ρ : ℝ) (equations : Fin q → Fin v) (ctx : Fin v) (bounded : Bool := false)
-    (lower : Fin v → PacketRequest m n k b → Fin m → ℝ := fun _ _ _ => 0) : Prop :=
-  PreparedCentralPreparationsUsing law Gx X V' key ρ equations ctx
-    (fun a d {_ _ _} Y clean e need => ReservedMemberSheetReads law short (a := a) (d := d) Y clean e equations need)
-    bounded lower
-
-/-- At each finite working class, the selected sheet supplies its full
-member reply with the safe-column estimates on the same marked inputs. -/
-def PreparedCentralPreparationsWithRepliesBy {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T)
-    (ρ : ℝ) (equations : Fin q → Fin v) (ctx : Fin v) (bounded : Bool := false)
-    (lower : Fin v → PacketRequest m n k b → Fin m → ℝ := fun _ _ _ => 0)
-    (scheduled : Option (ScheduledReplyControls (V.restrict frameCut)) := none) : Prop :=
-  PreparedCentralPreparationsUsing law Gx X V' key ρ equations ctx
-    (fun a d {_ _ _} Y clean e need => ReservedMemberReplies law short (a := a) (d := d) Y clean e equations need
-      (scheduled.map ScheduledReplyControls.sourcePrecision))
-    bounded lower scheduled
-
 /-- The selected member may reserve a common inner room and keep
 all its working neighborhoods in an outer one. -/
 def PreparedMemberClass {T : Type}
@@ -162,96 +103,5 @@ def PreparedMemberClass {T : Type}
                   ReservedMemberReplies law short (a := a) (d := d) Y (X.clean e) e equations
                     (M.need Jacobian equations ctx (M.paidSymbolSet Jacobian) (M.paidSymbolSet_free Jacobian)
                       (M.paidSymbolSet_band Jacobian) Wi d) floor
-
-/-- The finite working model announces a monotone bound on the member's
-admission reserve in terms of the selected old answer's reserve. The
-same prepared member pays the bound and supplies its reply. -/
-def PreparedCentralPreparationsWithRepliesAndReserveBy {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T)
-    (ρ : ℝ) (equations : Fin q → Fin v) (ctx : Fin v) (reserveBounded : Prop)
-    (bounded : Bool := false)
-    (lower : Fin v → PacketRequest m n k b → Fin m → ℝ := fun _ _ _ => 0)
-    (scheduled : Option (ScheduledReplyControls (V.restrict frameCut)) := none)
-    (usePrimary : Prop := False) : Prop :=
-  ∀ (e : Fin v) (M : MemberSetting SolvedMembersHere e) (Wi : PacketRequest m n k b) (d : ℕ),
-    PreparedMemberClass law (short := short) Gx X V' key ρ equations ctx reserveBounded bounded
-      lower scheduled usePrimary ∅ univ e M Wi d
-
-/-- Read the same prepared member replies without the class reserve bound. -/
-theorem PreparedCentralPreparationsWithRepliesAndReserveBy.toReplies {T : Type}
-    {key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T}
-    {ρ : ℝ} {equations : Fin q → Fin v} {ctx : Fin v} {reserveBounded : Prop} {bounded : Bool}
-    {lower : Fin v → PacketRequest m n k b → Fin m → ℝ}
-    {scheduled : Option (ScheduledReplyControls (V.restrict frameCut))}
-    (prepares : PreparedCentralPreparationsWithRepliesAndReserveBy law (short := short) Gx X V'
-      key ρ equations ctx reserveBounded bounded lower scheduled) :
-    PreparedCentralPreparationsWithRepliesBy law (short := short) Gx X V' key ρ equations ctx bounded lower scheduled := by
-  intro e M Wi d
-  obtain ⟨cap, readOrder, positive, floor, atClass⟩ := prepares e M Wi d
-  refine ⟨cap, readOrder, positive, floor, fun B model => ?_⟩
-  obtain ⟨_, _, _, _, select⟩ := atClass B
-  obtain ⟨jets, near, _, opened, germ, _, _, orders, graphNear, _, _, _, atAnswer⟩ := select model
-  refine ⟨jets, near, opened, germ, orders, graphNear, fun a on same sweep safe angle => ?_⟩
-  have read := atAnswer a on same sweep safe angle False.elim
-  cases scheduled with
-  | none =>
-    obtain ⟨reserve, side, enough, _, reply⟩ := read
-    exact ⟨reserve, side, enough, reply⟩
-  | some controls =>
-    intro power receipt
-    obtain ⟨reserve, side, enough, _, reply⟩ := read power receipt
-    exact ⟨reserve, side, enough, reply⟩
-
-/-- The ordinary preparation supplies the same replies when a reserve
-bound has not been requested. -/
-theorem PreparedCentralPreparationsWithRepliesBy.withoutReserveBound {T : Type}
-    {key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T}
-    {ρ : ℝ} {equations : Fin q → Fin v} {ctx : Fin v} {bounded : Bool}
-    {lower : Fin v → PacketRequest m n k b → Fin m → ℝ}
-    {scheduled : Option (ScheduledReplyControls (V.restrict frameCut))}
-    (prepares : PreparedCentralPreparationsWithRepliesBy law (short := short) Gx X V'
-      key ρ equations ctx bounded lower scheduled) :
-    PreparedCentralPreparationsWithRepliesAndReserveBy law (short := short) Gx X V'
-      key ρ equations ctx False bounded lower scheduled := by
-  intro e M Wi d
-  obtain ⟨cap, readOrder, positive, floor, atClass⟩ := prepares e M Wi d
-  refine ⟨cap, readOrder, positive, floor, fun B => ⟨univ, isOpen_univ, mem_univ _, empty_subset _, fun model => ?_⟩⟩
-  obtain ⟨jets, near, opened, germ, orders, graphNear, atAnswer⟩ := atClass B model
-  refine ⟨jets, near, fun _ => 0, opened, germ, subset_univ _, False.elim, orders, graphNear, False.elim, fun _ _ _ => le_rfl,
-    fun _ => le_rfl, fun a on same sweep safe angle _ => ?_⟩
-  have read := atAnswer a on same sweep safe angle
-  cases scheduled with
-  | none =>
-    obtain ⟨reserve, side, enough, reply⟩ := read
-    exact ⟨reserve, side, enough, False.elim, reply⟩
-  | some controls =>
-    intro power receipt
-    obtain ⟨reserve, side, enough, reply⟩ := read power receipt
-    exact ⟨reserve, side, enough, False.elim, reply⟩
-
-/-- The selected reserved preparation supplies the direct member replies
-at its exact working cuts and mark function. -/
-theorem PreparedCentralPreparationsBy.withReplies {T : Type}
-    {key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T}
-    {ρ : ℝ} {equations : Fin q → Fin v} {ctx : Fin v} {bounded : Bool}
-    {lower : Fin v → PacketRequest m n k b → Fin m → ℝ}
-    {T₀ : Type} {n₀ : ℕ} {b₀ : Space n₀} {C₀ : PacketCore T₀ F n₀ b₀}
-    (anchors : PacketRegimeWitness C₀)
-    (markNames : V'.mark = fun φ sign j => pathMark Gx.old S.context.firstBand φ sign j)
-    (prepares : PreparedCentralPreparationsBy law (short := short) Gx X V' key ρ equations ctx bounded lower) :
-    PreparedCentralPreparationsWithRepliesBy law (short := short) Gx X V' key ρ equations ctx bounded lower := by
-  intro e M Wi d
-  obtain ⟨cap, readOrder, positive, floor, atClass⟩ := prepares e M Wi d
-  refine ⟨cap, readOrder, positive, floor, fun B model => ?_⟩
-  obtain ⟨jets, near, opened, germ, orders, graphNear, atAnswer⟩ := atClass B model
-  refine ⟨jets, near, opened, germ, orders, graphNear, fun a on same sweep safe angle => ?_⟩
-  obtain ⟨reserve, side, enough, read⟩ := atAnswer a on same sweep safe angle
-  refine ⟨reserve, side, enough, fun c controls clock collar ι A angular carried admitted => ?_⟩
-  obtain ⟨Y, receipt⟩ := read c controls clock collar ι A angular carried admitted
-  exact ⟨Y, ReservedMemberSheetReads.replies law short receipt markNames anchors on⟩
-
-#print axioms PreparedCentralPreparationsBy.withReplies
-#print axioms PreparedCentralPreparationsWithRepliesAndReserveBy.toReplies
-#print axioms PreparedCentralPreparationsWithRepliesBy.withoutReserveBound
 
 end Hilbert16.CleanRoom.Series

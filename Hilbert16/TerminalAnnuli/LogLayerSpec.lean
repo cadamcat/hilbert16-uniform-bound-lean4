@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.ZeroBase
 /-!
 # One-rate logarithmic layer specs
 
@@ -238,8 +233,5 @@ def spec : LayerSpec where
 theorem spec_base_zero : ∀ w, L.spec.base.field.realValue w = 0 := fun w => zeroField_realValue _ w
 
 end LogLayerData
-
-#print axioms LogLayerData.spec
-#print axioms logLayerField_realValue
 
 end Hilbert16.TerminalAnnuli

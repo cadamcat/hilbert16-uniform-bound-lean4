@@ -1,28 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceFamilies
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
 /-! # Joint estimates of the frame and the members, and the safe columns of the output
 
 The joint estimates of the frame and the members on one family are their differentiated bounds,
@@ -35,7 +14,6 @@ raws are the frame's.
 Source: `02-flags.tex:842–877`, `03-separation.tex:149–172,174–204`,
 `04-calculus.tex:110–127,288–312,407–429,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -331,10 +309,5 @@ theorem output_safe_columns
       i u hctx hmem⟩
 
 end Columns
-
-#print axioms columnGrowthAt_exists
-#print axioms output_columns_exists
-#print axioms output_safeColumn
-#print axioms output_safe_columns
 
 end Hilbert16.CleanRoom.PositiveAnalytic

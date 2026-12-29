@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Tails
-set_option autoImplicit false
+import Hilbert16.OwningSymbols.AncestorsAnnounced
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -96,19 +87,6 @@ theorem bandChildKeys_kept_belowEntry {L R : PacketRequest m n k b}
       exact (not_le_of_gt earlier) ((hL.1 _ _ parent).trans (min_le_right _ _))
     exact Or.inr (Or.inr ⟨u, old, main, depth, coord⟩)
 
-/-- A new child under an already held join can first occur only at the
-entering band of that join. -/
-theorem bandChildKeys_new_atEntry {L R : PacketRequest m n k b}
-    {i j : Fin m} {π : Space i.val} {a : ℝ} (hL : PrefixTailRequest i π L)
-    (join : j ∈ L.retainedJoins) (kept : HeldItemsCovered L R)
-    (announced : HeldMainEntryPrefixes L R) (active : a ∈ bandChildKeys i R)
-    (fresh : a ∉ bandChildKeys i L) : i.val = j.val + 1 := by
-  have above : j < i :=
-    lt_of_not_ge (fun h => fresh (bandChildKeys_kept join h kept announced active))
-  have below : i.val ≤ j.val + 1 :=
-    le_of_not_gt (fun h => fresh (bandChildKeys_kept_belowEntry hL join h kept announced active))
-  exact Nat.le_antisymm below (show j.val + 1 ≤ i.val from above)
-
 /-- Adding the two fixed root labels carries the announced prefixes along. -/
 theorem tailRequested_keepsHeldEntryPrefixes (p : Fin m) (π : Space p.val)
     {L R : PacketRequest m n k b} (announced : HeldMainEntryPrefixes L R) :
@@ -184,151 +162,5 @@ theorem childReq_noListedTerminal_of_newKey {L R : PacketRequest m n k b}
   apply fresh
   rw [bandChildKeys_mem_iff]
   exact Or.inl ⟨label.1, label.2, old, depth, coord⟩
-
-private def parent : Bool × PacketLabel 3 := (true, ⟨1, 0⟩)
-private def child : Bool × PacketLabel 3 := (true, ⟨2, 0⟩)
-
-open Classical in
-private def earlier (base : PacketRequest 3 n k b) : PacketRequest 3 n k b :=
-  { base with labels := {parent}, domainUses := [], transitions := [], retainedJoins := {0} }
-
-open Classical in
-private def later (base : PacketRequest 3 n k b) : PacketRequest 3 n k b :=
-  { earlier base with labels := {child, parent} }
-
-private theorem keepsItems (base : PacketRequest 3 n k b) :
-    HeldItemsCovered (earlier base) (later base) := by
-  classical
-  refine ⟨?_, ?_, fun _ _ _ mem => Or.inl mem, ?_, ?_⟩
-  · intro j hj l mem touches
-    have j0 : j = 0 := Finset.mem_singleton.mp hj
-    subst j
-    rcases Finset.mem_insert.mp mem with rfl | old
-    · exact ((show ¬ (child.2.1.val ≤ (0 : Fin 3).val + 1 ∨ child.2.1.val = 3)
-        by decide) touches).elim
-    · exact old
-  · intro _ _ u mem
-    exact (List.not_mem_nil mem).elim
-  · intro _ _ t mem
-    exact (List.not_mem_nil mem).elim
-  · intro _ _ t mem
-    exact (List.not_mem_nil mem).elim
-
-private theorem keepsPrefixes (base : PacketRequest 3 n k b) :
-    HeldMainEntryPrefixes (earlier base) (later base) := by
-  classical
-  intro j hj
-  have j0 : j = 0 := Finset.mem_singleton.mp hj
-  subst j
-  refine ⟨?_, ?_, ?_⟩
-  · intro l mem new depth
-    rcases Finset.mem_insert.mp mem with rfl | old
-    · change parent ∈ (earlier base).labels
-      exact Finset.mem_singleton_self _
-    · exact (new old).elim
-  · intro u mem
-    exact (List.not_mem_nil mem).elim
-  · intro t mem
-    exact (List.not_mem_nil mem).elim
-
-/-- Restricting to the child removes an announced prefix above that child. -/
-theorem childReq_losesHeldEntryPrefix (base : PacketRequest 3 n k b) :
-    HeldItemsCovered (earlier base) (later base) ∧
-      HeldMainEntryPrefixes (earlier base) (later base) ∧
-      ¬ HeldMainEntryPrefixes (childReq (1 : Fin 3) 0 0 (earlier base))
-        (childReq (1 : Fin 3) 0 0 (later base)) := by
-  classical
-  refine ⟨keepsItems base, keepsPrefixes base, ?_⟩
-  let L := childReq (1 : Fin 3) 0 0 (earlier base)
-  let R := childReq (1 : Fin 3) 0 0 (later base)
-  have oldParent : parent ∉ L.labels := by
-    intro mem
-    have child := (Finset.mem_filter.mp mem).2
-    exact (show ¬ (1 : Fin 3).val < parent.2.1.val by decide) child.choose
-  have fresh : child ∉ L.labels := by
-    intro mem
-    have before := (Finset.mem_filter.mp mem).1
-    have eq : child = parent := Finset.mem_singleton.mp before
-    exact (show (2 : ℕ) ≠ 1 by decide) (congrArg (fun x : Bool × PacketLabel 3 => x.2.1.val) eq)
-  have present : child ∈ R.labels :=
-    Finset.mem_filter.mpr ⟨Finset.mem_insert_self _ _, ⟨by decide, fun _ => rfl, rfl⟩⟩
-  intro preserved
-  have announced := (preserved 0 (Finset.mem_singleton_self _)).1
-    child present fresh (by decide)
-  exact oldParent announced
-
-private theorem earlier_isPrefix (base : PacketRequest 3 n k b) :
-    PrefixTailRequest (1 : Fin 3) 0 (earlier base) := by
-  refine ⟨?_, fun _ mem => (List.not_mem_nil mem).elim⟩
-  intro sign α mem
-  have eq : (sign, α) = parent := Finset.mem_singleton.mp mem
-  have rank := congrArg (fun x : Bool × PacketLabel 3 => x.2.1.val) eq
-  exact rank.symm ▸ (by decide : (1 : Fin 3).val ≤ parent.2.1.val)
-
-private theorem later_isPrefix (base : PacketRequest 3 n k b) :
-    PrefixTailRequest (1 : Fin 3) 0 (later base) := by
-  refine ⟨?_, fun _ mem => (List.not_mem_nil mem).elim⟩
-  intro sign α mem
-  rcases Finset.mem_insert.mp mem with eq | old
-  · have rank := congrArg (fun x : Bool × PacketLabel 3 => x.2.1.val) eq
-    exact rank.symm ▸ (by decide : (1 : Fin 3).val ≤ child.2.1.val)
-  · exact (earlier_isPrefix base).1 sign α old
-
-/-- At a newly activated child, a terminal label of its prepared demand must
-already occur in another part of the old band demand. -/
-theorem freshChild_terminalCoverage {Tag : Type} {F : FlagSignature 3 k}
-    {C : PacketCore Tag F n b} {D : PacketData C}
-    {g : Bool → LiftedFunction Tag (n + k)}
-    {BD : BandData C D (1 : Fin 3) (by decide) 0 g}
-    (BA : BandAtlas BD) (RE : BandRootEstimates BA) (base : PacketRequest 3 n k b)
-    (label : Bool × PacketLabel 3) (terminal : label.2.1.val = 3)
-    (requested : label ∈ (childDemand BD 0 (later base)).labels) :
-    ¬ HeldItemsCovered
-      (bandDemand BA RE (earlier base) (earlier_isPrefix base))
-      (bandDemand BA RE (later base) (later_isPrefix base)) := by
-  classical
-  let L := earlier base
-  let R := later base
-  have key : 0 ∈ bandChildKeys (1 : Fin 3) R :=
-    (bandChildKeys_mem_iff _ _ _).mpr
-      (Or.inl ⟨child.1, child.2, Finset.mem_insert_self _ _, by decide, rfl⟩)
-  have part : childDemand BD 0 R ∈ demandParts BA RE R (later_isPrefix base) :=
-    List.mem_cons_of_mem _ (List.mem_map_of_mem key)
-  have new : label ∈ (bandDemand BA RE R (later_isPrefix base)).labels :=
-    (joinReqs_refines_part _ _ part).1 requested
-  have held : (0 : Fin 3) ∈ (bandDemand BA RE L (earlier_isPrefix base)).retainedJoins :=
-    (joinReqs_refines_base _ _).2.1 (Finset.mem_singleton_self _)
-  intro output
-  have old := output.labels 0 held label new (Or.inr terminal)
-  have noKeys : bandChildKeys (1 : Fin 3) (earlier base) = [] := by
-    simp [bandChildKeys, earlier, parent]
-  simp only [bandDemand, demandParts, noKeys, List.map_nil, joinReqs_cons, joinReqs_nil,
-    unionReq_labels, Finset.mem_union] at old
-  have level : label.2.1.val = 1 := by
-    rcases old with root | selected
-    · change label ∈ L.labels ∪ {(true, ⟨(1 : Fin 3).castSucc, 0⟩),
-        (false, ⟨(1 : Fin 3).castSucc, 0⟩)} at root
-      simp only [L, earlier, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at root
-      rcases root with eq | eq | eq
-      all_goals exact congrArg (fun x : Bool × PacketLabel 3 => x.2.1.val) eq
-    · exact (RE.demand_only L (earlier_isPrefix base)).1 label.1 label.2 selected
-  exact (show (3 : ℕ) ≠ 1 by decide) (terminal.symm.trans level)
-
-/-- A background use alone makes no main child active and supplies no main
-use to the child request. -/
-theorem backgroundUse_noMainChild (base : PacketRequest 3 n k b) :
-    let u : PacketDomainUse 3 := ⟨true, child.2, some 1, 2, .fringe⟩
-    let R := { base with labels := ∅, transitions := [], domainUses := [u] }
-    bandChildKeys 1 R = [] ∧ (childReq 1 0 0 R).domainUses = [] := by
-  classical
-  simp [bandChildKeys, bandFitKeyUse, childReq]
-
-#print axioms bandChildKeys_kept
-#print axioms bandChildKeys_new_atEntry
-#print axioms childReq_keepsHeldEntryPrefixesAt
-#print axioms childReq_losesHeldEntryPrefix
-#print axioms freshChild_terminalCoverage
-#print axioms childReq_noListedTerminal_of_newKey
-#print axioms backgroundUse_noMainChild
 
 end Hilbert16.OwningSymbols

@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.Covers.RootStateRoom
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.RegularRoomSubdivision
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.TerminalBoxRestriction
 import Hilbert16.ScalarSubdivision.TerminalPieceRestriction
 /-! # Terminal boxes with state rooms
 
@@ -102,10 +92,6 @@ def DefAnn (P : ScalarIdentityPiece A) (ε : ℝ) : Prop :=
     (∀ j, Preparation.GloballySubanalyticOn P.region
       (fun x => N.profiles.coefficient j (fun i => x (Fin.castAdd 2 i))))
 
-theorem DefAnn.of_regAnn {P : ScalarIdentityPiece A} {ε : ℝ} (h : RegAnn P ε) : DefAnn P ε := by
-  obtain ⟨N, ho, hc, -⟩ := h
-  exact ⟨N, ho, hc⟩
-
 /-- An annulus with definable data whose linear zero-time branch has profile
 exponents in `L` and lies, in the same chart, inside a piece of the family
 `W`. Source: 09-subdivision.tex:207–269,556–558. -/
@@ -132,10 +118,5 @@ theorem TagAnn.mono {P : ScalarIdentityPiece A} {ε : ℝ} {W W' : Set (ScalarId
   refine ⟨N, ho, hc, fun hs ht => ?_⟩
   obtain ⟨hexp, hclock, Q, hQ, hsub, hcoord, hscalar⟩ := hlin hs ht
   exact ⟨fun j => hL (hexp j), hclock, Q, hW hQ, hsub, hcoord, hscalar⟩
-
-theorem TagAnn.defAnn {P : ScalarIdentityPiece A} {ε : ℝ} {W : Set (ScalarIdentityPiece A)}
-    {L : Set (ℚ × ℚ)} (h : TagAnn P ε W L) : DefAnn P ε := by
-  obtain ⟨N, ho, hc, -⟩ := h
-  exact ⟨N, ho, hc⟩
 
 end Hilbert16.RegularSubdivision

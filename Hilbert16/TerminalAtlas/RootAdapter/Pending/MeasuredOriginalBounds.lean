@@ -1,67 +1,11 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AdditiveChartLeaf
-import Hilbert16.CleanRoom.Calculus.LayerChartTraceBounds
-import Hilbert16.CleanRoom.Calculus.MixedChargeChartLeaf
 import Hilbert16.CleanRoom.Calculus.ScheduledAdditivePlans
-import Hilbert16.CleanRoom.Calculus.ScheduledChargePlans
-import Hilbert16.CleanRoom.Calculus.ScheduledLayerStablePlans
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnExtension
-import Hilbert16.CleanRoom.Calculus.StableChartLeaf
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Dispersal
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredReplayBounds
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredWeightedOwnPlans
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalSweptBounds
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
+import Hilbert16.CleanRoom.Calculus.ScheduledLayerStablePlans
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredWeightedOwnPlans
+import Hilbert16.CleanRoom.Calculus.ScheduledChargePlans
 /-! # The finite source classes of the actual original calls -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -95,7 +39,5 @@ theorem _root_.Hilbert16.RawPackets.ConcreteChartDispersalOrigin.measuredReplayB
       (additive_measuredReadyPlans additive X A word)
   | primitiveIdentification X origin A' word' agreement ih =>
     exact ih.reidentify origin.sweptBounds.1 A' word' agreement
-
-#print axioms ConcreteChartDispersalOrigin.measuredReplayBounds
 
 end Hilbert16.CleanRoom.Refinement

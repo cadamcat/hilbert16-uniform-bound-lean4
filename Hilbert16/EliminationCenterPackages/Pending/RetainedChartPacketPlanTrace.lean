@@ -1,30 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.ConcreteOriginRetainedSources
-import Hilbert16.EliminationCenterPackages.Pending.NativeRetainedResponseStates
-import Hilbert16.EliminationCenterPackages.Pending.RestrictedRetainedChartResponses
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartCohortResponses
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 /-! # Retained packet sources with their original plan traces
 
 The native origin selects one restricted packet and retains its complete
@@ -32,7 +8,6 @@ source metadata together with the original plan trace on that same packet.
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.ChartDispersal
@@ -123,18 +98,5 @@ theorem ConcreteChartDispersalOrigin.exists_chartFramePacket_inside_with_retaine
       { inside := hE, free := V, free_open := hVopen, free_subset := hV, free_reference := hVref }
     RetainedChartPacketTraceProduction X S :=
   origin.retainedPacketTraceProduction _
-
-/-- The original library source fixes its native dispersal before all
-smaller charts. Each choice keeps its trace and complete stronger source
-on one packet, with no equality assumed between separate packet choices.
-Source: 04-calculus.tex:95–122; 11-counting.tex:838–871. -/
-theorem ChartFramedWithConcretePlanSource.retainedNativePacketTraces
-    (source : ChartFramedWithConcretePlanSource A word array) :
-    ∃ (E₀ : FlagChartExtension C) (X₀ : ChartDispersal A word array E₀),
-      ConcreteChartDispersalOrigin X₀ ∧ ChartFramedWithCohortPlanTrace X₀ ∧
-        ∀ (E' : FlagChartExtension C) (shrink : X₀.toFlagRawJet.ChartShrink E'),
-          RetainedChartPacketTraceProduction X₀ shrink := by
-  obtain ⟨E₀, X₀, origin, trace⟩ := source
-  exact ⟨E₀, X₀, origin, trace, fun _ shrink => origin.retainedPacketTraceProduction shrink⟩
 
 end Hilbert16.RawPackets

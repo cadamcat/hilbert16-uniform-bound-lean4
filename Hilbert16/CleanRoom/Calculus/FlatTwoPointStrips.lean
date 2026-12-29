@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
 import Hilbert16.CleanRoom.Calculus.TwoPointStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Strip tests through a second point, flat at the column
 
 The correction through a second point of a vertical line is multiplied by a power `N` of `z - u`. It still vanishes at the
@@ -16,7 +10,6 @@ higher order. The corrections are real-linear in the defects, so the corrected t
 which the tests and the targets satisfy.
 Source: `03-separation.tex:78–91`; `04-calculus.tex:46–57,695–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,20 +63,6 @@ theorem flatAlpha_same (N : ℕ) (h : ℝ) (D : ℂ) : flatAlpha N h h D = 0 := 
 
 theorem flatBeta_same (N : ℕ) (h : ℝ) (D : ℂ) : flatBeta N h h D = 0 := by
   simp [flatBeta, secondBeta, secondFactor]
-
-/-- A defect of order the second height to the power `p + N + 3` gives coefficients of order its power `p`. -/
-theorem flatCoefficients_le_pow {N p : ℕ} {h h' sep K : ℝ} (sep0 : 0 < sep) (h'1 : |h'| ≤ 1) (h'0 : h' ≠ 0)
-    (apart : sep * h' ^ 2 ≤ |h ^ 2 - h' ^ 2|) {D : ℂ} (defect : ‖D‖ ≤ K * |h'| ^ (p + N + 3)) :
-    |flatAlpha N h h' D| + |flatBeta N h h' D| ≤ 2 * K / sep * |h'| ^ p := by
-  have a0 : 0 < |h'| := abs_pos.mpr h'0
-  refine secondCoefficients_le_pow sep0 h'1 h'0 apart ?_
-  rw [norm_div, norm_pow, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
-    div_le_iff₀ (pow_pos a0 N)]
-  calc ‖D‖ ≤ K * |h'| ^ (p + N + 3) := defect
-    _ = K * |h'| ^ (p + 3) * |h'| ^ N := by
-        rw [mul_assoc, ← pow_add]
-        congr 2
-        omega
 
 /-- A defect of order the second height to the power `p + N + s + 1`, with the heights apart relative to the power `s`,
 gives coefficients of order its power `p`. -/
@@ -422,12 +401,5 @@ theorem flatPointStrips_slow (O : StripTests r c κ) (narrow : O.width ≤ 1) (N
     change _ ≤ flatConstant N * (r * (2 * K / sep * ω.value (u a) ^ p))
     have : |h' a| ^ p ≤ ω.value (u a) ^ p := pow_le_pow_left₀ (abs_nonneg _) (under a near) p
     gcongr
-
-#print axioms flatCorrection_solve
-#print axioms norm_flatCorrection_le
-#print axioms realJet_flatCorrection
-#print axioms flatPointStrips
-#print axioms flatPointStrips_constraint
-#print axioms flatPointStrips_slow
 
 end Hilbert16.CleanRoom

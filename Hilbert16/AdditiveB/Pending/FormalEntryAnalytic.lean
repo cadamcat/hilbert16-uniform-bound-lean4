@@ -1,15 +1,5 @@
-import Hilbert16.AdditiveB.FormalDefs
 import Hilbert16.AdditiveB.Pending.FormalDerivAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Formal entries of an analytic array are analytic -/
 
 noncomputable section

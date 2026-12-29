@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.TerminalModels.AnalyticKernels
 import Hilbert16.TerminalModels.ScalarDependence
 /-! # Ordinary kernels for polynomial numerator and denominator coefficients -/
@@ -79,61 +76,5 @@ structure PolynomialConnectorKernel (d : ℕ) where
   operation_center : operation.center = 0
   operation_radius : operation.radius = radius
   operation_identity : ∀ x, operation.value x = kernel.transfer x
-
-theorem polynomial_connector_kernel (d : ℕ) : Nonempty (PolynomialConnectorKernel d) := by
-  let a := connectorDimension d
-  let D := {x : Space a × ℝ × Space 1 | connectorDenominator d x ≠ 0}
-  have hD : IsOpen D := (isOpen_ne : IsOpen {y : ℝ | y ≠ 0}).preimage
-    (continuous_iff_continuousAt.mpr fun x => (connectorDenominator_analytic d x).continuousAt)
-  have hf : AnalyticOnNhd ℝ (connectorField d) D := by
-    intro x hx
-    exact AnalyticAt.pi fun _ =>
-      (connectorNumerator_analytic d x).div (connectorDenominator_analytic d x) hx
-  have hroom : ∀ t ∈ Icc (0 : ℝ) 1,
-      ((0 : Space a), t, fun _ : Fin 1 => (0 : ℝ)) ∈ D := by
-    intro t ht
-    simp [D, connectorDenominator, connectorPolynomial]
-  have hz : ∀ t ∈ Icc (0 : ℝ) 1,
-      HasDerivAt (fun _ : ℝ => (0 : ℝ))
-        (connectorField d ((0 : Space a), t, fun _ : Fin 1 => (0 : ℝ)) 0) t := by
-    intro t ht
-    simpa [connectorField, connectorNumerator, connectorPolynomial] using
-      (hasDerivAt_const t (0 : ℝ))
-  obtain ⟨F, hcenter, hinput, hstate, hfield⟩ :=
-    exists_analytic_scalar_flow a D hD (connectorField d) hf 0 (fun _ => 0) hroom hz
-  have hzero : Fin.snoc (0 : Space a) (0 : ℝ) = (0 : Space (a + 1)) := by
-    ext j
-    refine Fin.lastCases ?_ (fun i => ?_) j <;> simp
-  rw [hzero] at hcenter
-  obtain ⟨r, hr, hinside⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
-    (F.domain_open.mem_nhds hcenter)
-  let role : Fin (a + 1) → ArgumentRole :=
-    fun j => if j = Fin.last a then .inputState else .fieldParameter
-  have hhalf : 0 < r / 2 := half_pos hr
-  have hhalfinside : closedBall (0 : Space (a + 1)) (r / 2) ⊆ F.domain :=
-    (closedBall_subset_closedBall (by linarith only [hr])).trans hinside
-  let K := F.kernelOnBall role 0 (r / 2) hhalf hhalfinside
-  exact ⟨{
-    radius := r / 2
-    radius_positive := hhalf
-    kernel := K
-    domain := rfl
-    input := hinput
-    stateDomain := hstate
-    field := hfield
-    ordinary := F.ordinaryExtension role 0 (r / 2) hhalf hhalfinside
-    operation := {
-      center := 0
-      radius := r / 2
-      radius_positive := hhalf
-      value := fun p => F.solution p 1
-      analytic := by
-        rw [show 2 * (r / 2) = r by ring]
-        exact F.endpoint_analytic.mono (ball_subset_closedBall.trans hinside) }
-    operation_center := rfl
-    operation_radius := rfl
-    operation_identity := fun _ => rfl }⟩
-
-#print axioms polynomial_connector_kernel
 
 end Hilbert16.TerminalModels

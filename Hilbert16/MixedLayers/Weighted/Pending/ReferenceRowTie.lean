@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.MixedLayers.Weighted.Pending.LogRowTie
 noncomputable section
 

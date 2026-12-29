@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawFittedFamilyReadiness
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
 import Hilbert16.CleanRoom.Tools.JointLawSelectedReplyFamily
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawFittedFamilyReadiness
 /-! # The source certificate of a selected reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -142,7 +130,5 @@ theorem certifiedFamily_of_selected_reply_onCofinal
     selectedReplyFamily_with_nativeImage (source.reindexCofinal index cofinal) A angular backstep paid same anchor
       nativeNames outputNames O keeps history base projected recorded growth grows
   exact ⟨S, family, evaluation, exactStates, floor, growsAt, ⟨⟨Q, source, index, cofinal, image, certified⟩, labels⟩⟩
-
-#print axioms certifiedFamily_of_selected_reply_onCofinal
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UnionLiftedEvaluation
-import Hilbert16.CleanRoom.FlagSeeds
 import Hilbert16.CleanRoom.SampleDomain
 import Hilbert16.CleanRoom.Tools.JointLawRetainedNativeRawCoverage
 /-! # Local raw evaluations on the actual sample input -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -81,10 +73,5 @@ theorem evaluationWithLocalRawDomains_backgroundRaw (E : PacketEvaluation C T)
     (r : RepresentativeAt ((C.backgroundAtlas l).raw sign label) (E.backgroundRaw l sign label).lift (T.input z)) :
     z ∈ (evaluationWithLocalRawDomains E).backgroundRawDomain l sign label :=
   Or.inr (mem_domain continuous r)
-
-#print axioms evaluationWithLocalBackgroundRawDomains
-#print axioms evaluationWithLocalRawDomains
-#print axioms evaluationWithLocalRawDomains_raw
-#print axioms evaluationWithLocalRawDomains_backgroundRaw
 
 end Hilbert16.CleanRoom.JointGrowth

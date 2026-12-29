@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.PlanningRooms
-import Hilbert16.OrdinaryPacketPackages.Passive.Rooms
 import Hilbert16.OrdinaryPacketPackages.Pending.PassiveRoomFacts
+import Hilbert16.OrdinaryPacketPackages.Passive.PlanningRooms
 /-! # Compact nesting of monotone passive planning sets -/
 
 noncomputable section

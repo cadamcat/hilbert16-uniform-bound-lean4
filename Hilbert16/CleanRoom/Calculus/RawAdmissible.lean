@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ChartRing
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # A re-expanded raw function reads finitely many old raw functions
 
 A function of a reading and a point of the old chart is admissible over finitely many old raw functions when on their
@@ -26,7 +12,6 @@ admissible functions form a ring with the independent derivatives in the ordinar
 the equations does not vanish its reciprocal is admissible. So every re-expanded raw function is admissible.
 Source: `04-calculus.tex:95–109,356–402,1018–1049,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -218,37 +203,5 @@ theorem regular_open : ∃ K : Finset (Source m q × Space p.val), ↑K ⊆ oldL
   have cont : ContinuousOn (zeroJacobian symbols A sign p ρ) (rawDomain K ρ) := fun x hx =>
     (h.smooth ρ x ⟨hx, trivial⟩).continuousAt.continuousWithinAt
   exact cont.isOpen_inter_preimage (rawDomain_open K ρ) isOpen_ne
-
-/-- The rules keep the arrays with admissible coefficients. Source: `04-calculus.tex:356–402,1018–1049`. -/
-theorem reads_closed (d : ℕ) : Closed (rawRules symbols A sign p) d
-    (coefficientSubring m (readsRing (oldLabels symbols A clean sign p) (regularPoints symbols A sign p)
-      (regular_open symbols A sign p clean))) := by
-  classical
-  let T := readsRing (oldLabels symbols A clean sign p) (regularPoints symbols A sign p) (regular_open symbols A sign p clean)
-  obtain ⟨K₀, old₀, base⟩ := regular_open symbols A sign p clean
-  have raw (s : Source m q) (hs : Source.At p.val s) :
-      rawArray (sourceAtlas symbols A) sign p s (sourceLabels clean s) ∈ coefficientSubring m T :=
-    rawArray_coefficient T fun ν hν => ⟨K₀ ∪ {(s, prefixOf p ν)}, (Finset.coe_union _ _).trans_subset
-      (union_subset old₀ (singleton_old symbols A sign p clean hs hν)), (reads_value s (prefixOf p ν)).restrict base⟩
-  have scalar (c : ℂ) : (fun _ _ => c : Readings (sourceAtlas symbols A) sign p) ∈ T := reads_const _ c
-  refine closed_coefficient _ T scalar (fun i x hx => ?_) (openRules_symbol_mem symbols A sign p _
-    (fun c => constantHom_mem_coefficient (scalar c)) fun j i im hj => raw (.symbol j i im) hj) (fun r => raw (.equation r) trivial) ?_ d
-  · obtain ⟨K, old, h⟩ := hx
-    exact ⟨K, old, h.wirt (Fin.natAdd n i)⟩
-  · obtain ⟨K, old, h⟩ := jacobian_reads symbols A sign p clean
-    exact ⟨K₀ ∪ K, (Finset.coe_union _ _).trans_subset (union_subset old₀ old), (h.restrict base).inv fun ρ x hx => hx⟩
-
-/-- A re-expanded raw function is admissible over finitely many old raw functions, all of them at labels which are read.
-Source: `04-calculus.tex:95–109,1018–1049,1086–1105`. -/
-theorem series_reads (α : Space p.val) : ∃ K : Finset (Source m q × Space p.val), ↑K ⊆ oldLabels symbols A clean sign p ∧
-    Reads (regularPoints symbols A sign p) K (seriesValue symbols A clean sign p α) := by
-  classical
-  obtain ⟨K₀, old₀, base⟩ := regular_open symbols A sign p clean
-  exact (reads_closed symbols A sign p clean p.val).run _ 0 p.val (by simp) (rawArray_coefficient _ fun ν hν =>
-    ⟨K₀ ∪ {(.main, prefixOf p ν)}, (Finset.coe_union _ _).trans_subset
-      (union_subset old₀ (singleton_old symbols A sign p clean (s := .main) trivial hν)),
-      (reads_value Source.main (prefixOf p ν)).restrict base⟩) 0
-
-#print axioms series_reads
 
 end Hilbert16.CleanRoom.Series

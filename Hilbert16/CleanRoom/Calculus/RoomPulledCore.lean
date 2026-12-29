@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.ScalarGraphSources
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # A pulled core on a real room of its own
 
 The sheets of a graph and its central germ do not depend on the room of the graph. A core pulled back along them can
@@ -28,7 +8,6 @@ germ at a locally fixed mark; its raws, backgrounds, logarithms and tree are tho
 the old ones at the real graph input of that branch. The room of the graph with its own branch is one such room.
 Source: `04-calculus.tex:90–158,210–241,905–953,998–1004,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -236,28 +215,5 @@ def pulledCoreOn {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n
   Cutoff := C.Cutoff
   cutoff c := G.central.pullback G.erase (C.cutoff c)
   cutoff_real c := LiftedVectorFunction.pullback_cutoff _ _ _ (C.cutoff_real c)
-
-
-/-- The pullbacks of the backgrounds and logarithms of an old core are those of the core pulled on any room. -/
-theorem pulledCoreOn_background {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n + q) (Fin.append b u))
-    (inside : ∀ y ∈ D.realDomain, realOrdinaryGraphInput y (D.value y) ∈ C.realDomain)
-    (marks : ∀ y ∈ D.realDomain, C.realLift (realOrdinaryGraphInput y (D.value y)) = G.erase (D.realLift y)) :
-    (pulledCoreOn G D path C inside marks).background =
-      fun sign j l => (G.atDepth sign j.castSucc).pullback G.erase (C.background sign j l) := rfl
-
-theorem pulledCoreOn_logarithm {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n + q) (Fin.append b u))
-    (inside : ∀ y ∈ D.realDomain, realOrdinaryGraphInput y (D.value y) ∈ C.realDomain)
-    (marks : ∀ y ∈ D.realDomain, C.realLift (realOrdinaryGraphInput y (D.value y)) = G.erase (D.realLift y)) :
-    (pulledCoreOn G D path C inside marks).logarithm =
-      fun sign j l => (G.atDepth sign j.castSucc).pullback G.erase (C.logarithm sign j l) := rfl
-
-/-- On the room of the graph with its own branch the core is the pulled core. -/
-theorem pulledCoreOn_graph {Mark : Type} (path : G.Lift → Mark) (C : PacketCore Tag F (n + q) (Fin.append b u))
-    (inside : ∀ y ∈ G.realDomain, realOrdinaryGraphInput y (B.value y) ∈ C.realDomain)
-    (marks : ∀ y ∈ G.realDomain, C.realLift (realOrdinaryGraphInput y (B.value y)) = G.erase (G.realLift y)) :
-    pulledCoreOn G (graphPullRoom G) path C inside marks = pulledCore G path C inside marks := rfl
-
-#print axioms pulledCoreOn
-#print axioms pulledCoreOn_graph
 
 end Hilbert16.CleanRoom.Stage

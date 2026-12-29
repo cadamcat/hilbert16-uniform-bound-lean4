@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PaidBounds
 import Hilbert16.CleanRoom.Calculus.SolvedColumnTails
 import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # A common bound for the old column sources
 
 The old tail requests form a finite cover of the marked labels
@@ -25,7 +9,6 @@ Source: `03-separation.tex:149–205,1380–1392`;
 `04-calculus.tex:101–127,245–313,356–402`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -61,14 +44,6 @@ theorem mono (paid : ColumnRawsPaid A V labels mark safe d H K)
   have large := Real.exp_le_exp.mpr
     (mul_le_mul_of_nonneg_right price ((A.test i).geometry.scale_re_positive le_rfl band.1).le)
   exact (paid i u good sign j α z band ⟨ready.1, gate i _ ready.2⟩ point listed prior).mono le_rfl large le_rfl
-
-theorem of_cover {σ : Type} {part : σ → Finset (Bool × PacketLabel m)}
-    (cover : ∀ y ∈ labels, ∃ a, y ∈ part a)
-    (paid : ∀ a, ColumnRawsPaid A V (part a) mark safe d H K) :
-    ColumnRawsPaid A V labels mark safe d H K := by
-  intro i u good sign j α z band ready point listed size mass prior
-  obtain ⟨a, read⟩ := cover _ listed
-  exact paid a i u good sign j α z band ready point read prior
 
 end ColumnRawsPaid
 
@@ -111,9 +86,5 @@ theorem exists_column_raws_of_symbol_requests {C C' : PacketCore Tag F n b} (D :
   obtain ⟨H, K', commonH, _, read⟩ := exists_retained_symbol_column_payments D data B tail extension guarded pays common growth side words
   refine ⟨H, K', commonH, fun i u safe sign j α z band ready point listed size mass prior => ?_⟩
   exact read i u safe sign j α z band ready point (subset listed) _ _ size mass (congrFun (congrFun (lifts i) sign) j) rfl prior
-
-#print axioms ColumnRawsPaid.of_cover
-#print axioms exists_common_column_raws
-#print axioms exists_column_raws_of_symbol_requests
 
 end Hilbert16.CleanRoom.Series

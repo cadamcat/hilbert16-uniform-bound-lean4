@@ -1,33 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.Blueprint.Pending.LabelGrowthShape
 import Hilbert16.Blueprint.Pending.ShapeRepEq
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.Pending.AtlasRegime
 import Hilbert16.OneRateLayers.Pending.RefinesTrans
 import Hilbert16.OneRateLayers.Pending.RegimeTargets
-import Hilbert16.Retest.FormalArray
 /-!
 # Chart dispersals and their packet data
 
@@ -79,24 +56,6 @@ def AnchoredSafeResponses {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b 
         (response.family.test i).geometry.bufferPower ≤ max buffer (T.test i).geometry.bufferPower ∧
         (response.family.test i).path.start = (T.test i).path.start
 
-/-- Responses on every controlled family covering the planned comparisons whose
-transitions use the plan's truncations of the primitive and background trees.
-Source: `03-separation.tex:91–112,149–172`. -/
-def PlannedResponses {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    (core : PacketCore Tag F n b) (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R)
-    (growthBound : PacketRequest m n k b → ℝ) : Prop :=
-  ∀ (R : PacketRequest m n k b) (ι : Type)
-    (T : ControlledPacketTests F b (plan R).working ι),
-    T.Covers (plan R).comparisons →
-    ∀ E : ∀ i, PacketFlagEvaluation core (T.test i),
-    ∃ response : FlagPacketResponse T E,
-      (∀ t ht, (response.bounds.transition t ht).truncation = (plan R).truncation t ht) ∧
-      (∀ l sign j t ht hmt, (response.bounds.background_transition l sign j t ht hmt).truncation =
-        (plan R).backgroundTruncation l sign j t ht hmt) ∧
-      (∀ L : PacketRequest m n k b, L.GrowthExtension R →
-        PacketLabelGrowth response.family response.evaluation L (growthBound L)) ∧
-      response.KeepsJoins
-
 /-- Planned responses on the controlled families covering the planned comparisons whose tests
 satisfy a room predicate (for a chart dispersal: the chart rooms of its extension), with
 transitions using the plan's truncations of the primitive and background trees.
@@ -116,14 +75,6 @@ def PlannedResponsesOn {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : S
       (∀ L : PacketRequest m n k b, L.GrowthExtension R →
         PacketLabelGrowth response.family response.evaluation L (growthBound L)) ∧
       response.KeepsJoins
-
-/-- Responses on every covering family are responses on the families with any room predicate. -/
-theorem PlannedResponses.on {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {core : PacketCore Tag F n b} {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R}
-    {growthBound : PacketRequest m n k b → ℝ} (h : PlannedResponses core plan growthBound)
-    (rooms : ∀ (R : PacketRequest m n k b) (ι : Type), ControlledPacketTests F b (plan R).working ι → Prop) :
-    PlannedResponsesOn core plan rooms growthBound :=
-  fun R ι T hT _ E => h R ι T hT E
 
 theorem AnchoredSafeResponses.safe {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {core : PacketCore Tag F n b} {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R}

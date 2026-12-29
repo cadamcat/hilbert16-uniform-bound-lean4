@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Nat.Factorial.Basic
 /-!
 # Constants of the pole-product estimates of the tree tails
 

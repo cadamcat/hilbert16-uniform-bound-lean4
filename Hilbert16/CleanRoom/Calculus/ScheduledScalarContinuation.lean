@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherBackground
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
+import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
+import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
+import Hilbert16.CleanRoom.Calculus.ScheduledGatherBackground
 /-! # The later background domains of a measured answer
 
 A guarded request selects a new answer on all its items. When the
@@ -29,7 +13,6 @@ the closure of the latter room, also after a restriction of the angles.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,141–158,223–241,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -127,10 +110,5 @@ theorem backgroundLater (service : P.ItemContinuation) (a : P.Answer) (Q : Packe
     Subset.rfl
 
 end ScheduledScalarData.ItemContinuation
-
-#print axioms ScheduledScalarData.ItemContinuation.atCap
-#print axioms PreparedListAnswerData.EntryContinuations.scalar
-#print axioms ScheduledScalarData.ItemContinuation.guarded
-#print axioms ScheduledScalarData.ItemContinuation.backgroundLater
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

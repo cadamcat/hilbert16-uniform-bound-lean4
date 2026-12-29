@@ -1,13 +1,7 @@
 import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.Algebra.Defs
 import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.Tactic.Ring
-import Hilbert16.Preparation.GermMaximalIdeal
-import Hilbert16.Preparation.GermMonomialDivision
 import Hilbert16.Preparation.GermWeierstrassDivision
-import Hilbert16.Preparation.Germs
-import Hilbert16.Preparation.Statements
 /-!
 # Finite generation of regular analytic germ quotients
 

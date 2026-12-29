@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.Separation.CollarPhases
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SourceGeometry
 /-!
 # Separation of the band rooms of a chart test
 

@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseCalibration
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseDifferential
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseCalibration
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseModerate
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # The direct derivative through the transverse change of variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -94,8 +71,5 @@ theorem direct (uncut : D.NoCut) (regular : ScheduledTransverse D w) (form : Sch
     subst j
     exact ordinary i hi
   rw [eq.fderiv_eq, fderiv_comp _ derivative smooth.differentiableAt, ContinuousLinearMap.comp_apply, read]
-
-#print axioms amplitude_germ
-#print axioms direct
 
 end Hilbert16.CleanRoom.Route.ScheduledCalibratedInput

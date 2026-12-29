@@ -72,7 +72,4 @@ theorem analytic_profile_correction_small (F : Space n → Space r → ℝ)
     rw [Metric.mem_ball, dist_zero_right]
     exact hX.trans_le (min_le_left _ _))⟩
 
-#print axioms analyticProfileCorrection_continuousAt
-#print axioms analytic_profile_correction_small
-
 end Hilbert16.ScalarSubdivision

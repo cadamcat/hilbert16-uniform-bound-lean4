@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 /-! # A common ready input for a finite set of native outputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -28,5 +24,4 @@ theorem appendFiniteDemand_retainedJoins {R : PacketRequest m n k b}
     rw [ih (fun W h => joins W (List.mem_cons_of_mem _ h))]
     exact Finset.union_eq_right.mpr (joins Q List.mem_cons_self)
 
-#print axioms appendFiniteDemand_retainedJoins
 end Hilbert16.CleanRoom.JointGrowth

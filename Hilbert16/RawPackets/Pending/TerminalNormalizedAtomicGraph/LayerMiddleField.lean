@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleProfiles
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalModels.StableRealField
 /-! # Independent middle layer fields with a bounded time shift -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli
@@ -122,29 +115,5 @@ theorem layerMiddleDomain_mem (S : LayerSpec) (p : LayerFiniteParameters S) (δ 
       S.base.field_room _ _ _ ht hzc hηc
   · simpa only [layerMiddleArgument, complexify_append, htVector, hzVector] using
       S.larger_room _ _ _ _ _ ht hE hH hzc hηc
-
-/-- The layer-vanishing identity holds for every independent time shift,
-clock, state and ordinary parameter, without the physical clock tie.
-Source: 10-terminal.tex:846–889; 07-regular.tex:68–81. -/
-theorem layerMiddleField_zero_layers (S : LayerSpec) (q δ s z v : ℝ)
-    (η : Space S.ordinaryDimension) :
-    layerMiddleField S ((((q, 0, 0, v, η), δ), s, z - S.base.stateCenter)) =
-      (1 - 2 * δ) * S.base.field.realValue
-        (Fin.append (Fin.append (fun _ : Fin 1 => layerMiddleTime δ s) (fun _ : Fin 1 => z)) η) := by
-  have he : layerProfiles S.left q s 0 = 0 := by ext j; simp [layerProfiles]
-  have hd : layerProfiles S.right q (1 - s) 0 = 0 := by ext j; simp [layerProfiles]
-  have htVector : complexify (fun _ : Fin 1 => layerMiddleTime δ s) =
-      (fun _ : Fin 1 => ((layerMiddleTime δ s : ℝ) : ℂ)) := rfl
-  have hzVector : complexify (fun _ : Fin 1 => z) = (fun _ : Fin 1 => (z : ℂ)) := rfl
-  have hzero : S.field.realValue (Fin.append (Fin.append (Fin.append (Fin.append
-      (fun _ : Fin 1 => layerMiddleTime δ s) 0) 0) (fun _ : Fin 1 => z)) η) = 0 := by
-    change (S.field.value (complexify (Fin.append (Fin.append (Fin.append (Fin.append
-      (fun _ : Fin 1 => layerMiddleTime δ s) 0) 0) (fun _ : Fin 1 => z)) η))).re = 0
-    have heZero : complexify (0 : Space S.left.count) = 0 := by ext i; simp [complexify]
-    have hdZero : complexify (0 : Space S.right.count) = 0 := by ext i; simp [complexify]
-    simpa only [complexify_append, htVector, hzVector, heZero, hdZero, Complex.zero_re] using
-      congrArg Complex.re (S.zero_layers ((layerMiddleTime δ s : ℝ) : ℂ) (z : ℂ) (complexify η))
-  simp only [layerMiddleField, layerMiddleBaseArgument, layerMiddleArgument,
-    he, hd, sub_add_cancel, hzero, mul_zero, add_zero]
 
 end Hilbert16.RawPackets

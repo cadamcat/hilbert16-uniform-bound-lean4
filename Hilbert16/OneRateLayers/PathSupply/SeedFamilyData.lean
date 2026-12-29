@@ -1,36 +1,23 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsAnchorStarts
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.PathEstimates
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
+import Hilbert16.OneRateLayers.PathSupply.Seeds
 import Hilbert16.OneRateLayers.PathSupply.OnPath.PathEstimates
+import Hilbert16.OneRateLayers.PathSupply.SeedContours
+import Hilbert16.FlagPaths.PathEstimates
+import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCutReal
+import Hilbert16.OneRateLayers.PathSupply.Pending.KindDiverges
+import Hilbert16.Blueprint.Pending.AngularControlsAnchorStarts
 import Hilbert16.OneRateLayers.PathSupply.Pending.AnchorFree
 import Hilbert16.OneRateLayers.PathSupply.Pending.EstimatesLater
 import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantConstraint
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantNear
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCutReal
-import Hilbert16.OneRateLayers.PathSupply.Pending.KindDiverges
 import Hilbert16.OneRateLayers.PathSupply.Pending.KindTail
 import Hilbert16.OneRateLayers.PathSupply.Pending.OrdinaryRoomBound
 import Hilbert16.OneRateLayers.PathSupply.Pending.SeedJets
 import Hilbert16.OneRateLayers.PathSupply.Pending.SeedOrdinaryTest
 import Hilbert16.OneRateLayers.PathSupply.Pending.SmallestFree
 import Hilbert16.OneRateLayers.PathSupply.Pending.StandardThreshold
-import Hilbert16.OneRateLayers.PathSupply.SeedContours
-import Hilbert16.OneRateLayers.PathSupply.SeedKinds
-import Hilbert16.OneRateLayers.PathSupply.Seeds
 /-!
 # Seed families from chart variations
 

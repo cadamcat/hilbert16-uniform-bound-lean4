@@ -1,16 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastHomologicalDefs
 import Hilbert16.MixedLayers.Pending.HomologicalDivisor
+import Hilbert16.MixedLayers.Pending.NormalSeriesFiniteDim
 import Hilbert16.MixedLayers.Pending.InputInverseSlopeInitial
 import Hilbert16.MixedLayers.Pending.InputInverseSlopeIterate
 import Hilbert16.MixedLayers.Pending.InputInverseSlopeStep
 import Hilbert16.MixedLayers.Pending.JointHomologicalTermAnalytic
 import Hilbert16.MixedLayers.Pending.JointHomologicalTermBound
-import Hilbert16.MixedLayers.Pending.NormalSeriesFiniteDim
 import Hilbert16.MixedLayers.Pending.NormalSeriesPi
 /-! # Joint input inverses and the canonical coefficient recursion -/
 

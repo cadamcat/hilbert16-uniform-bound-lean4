@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 import Hilbert16.OwningSymbols.RequestUnion
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.CleanRoom.Calculus.RequestCeiling
 /-! # Tails whose demands read only the items of their requests
 
 The items of a request are its labels, retained joins, domain uses, transitions, normalizations, ordinary room and ordinary
@@ -17,7 +9,6 @@ domain requirements. A tail reads only items when requests with the same items h
 only the data fixed before the ceiling when requests which agree before the ceiling of the angles have demands which do.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,95–127,417–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -37,8 +28,6 @@ structure PacketRequest.AgreeOnItems (R R' : PacketRequest m n k b) : Prop where
 /-- The named ordinary domains of a request are named by another request. -/
 def PacketRequest.NamedWithin (D R : PacketRequest m n k b) : Prop :=
   ∀ U ∈ D.ordinaryDomainRequirements, U ∈ R.ordinaryDomainRequirements
-
-theorem PacketRequest.NamedWithin.refl (R : PacketRequest m n k b) : R.NamedWithin R := fun _ h => h
 
 theorem PacketRequest.NamedWithin.trans {D R W : PacketRequest m n k b} (h : D.NamedWithin R) (h' : R.NamedWithin W) :
     D.NamedWithin W := fun U hU => h' U (h U hU)

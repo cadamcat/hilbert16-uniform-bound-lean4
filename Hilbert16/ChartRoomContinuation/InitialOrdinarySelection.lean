@@ -1,36 +1,14 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagCalculus.TrialInterpolationThresholds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationAssembly
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationResidual
-import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
-import Hilbert16.ChartRoomContinuation.InitialLowerHalfCollar
-import Hilbert16.ChartRoomContinuation.InitialOrdinaryAffineFields
-import Hilbert16.ChartRoomContinuation.UniformAuxiliaryInterpolation
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Original
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.ChartRoomContinuation.UniformAuxiliaryInterpolation
+import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
+import Hilbert16.ChartRoomContinuation.InitialOrdinaryAffineFields
+import Hilbert16.Blueprint.FlagCalculus.TrialInterpolationThresholds
+import Hilbert16.ChartRoomContinuation.InitialLowerHalfCollar
 /-! # Simultaneous ordinary interpolation at the old complex samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -345,87 +323,5 @@ theorem initialAuxiliaryTrialSelection_canonical_on_vertical_window
       amplitude_bound := fun i => by rw [anchors' i]; exact small' i }
   exact ⟨I, selected, rfl, fun i => (le_max_right _ _).trans (late i),
     fun i => ⟨anchors' i, heights' i, values' i, jets' i⟩, good', rows', window'⟩
-
-/-- With one set of constants chosen before the samples, the two-target
-selection also controls the ordinary values on the vertical windows used
-to compare the original contours.
-Source: `04-calculus.tex:46–57,695–745,751–817`. -/
-theorem initialAuxiliaryTrialSelection_on_vertical_window
-    {m n k : ℕ} {F : FlagSignature (m + 1) k} {b : Space n}
-    {C : RealFlagCoordinates F n b} {R : PacketRequest (m + 1) n k b} {ι : Type}
-    (E : FlagChartExtension C) (A : ControlledPacketTests F b R ι) (rooms : FixedChartRooms E A.test)
-    (H : OrdinaryTaylorControl A R.taylorOrder) (first : Fin (m + 1)) (room : OrdinaryRoom n b)
-    (lower derivatives : ℕ) (order : lower + 6 ≤ R.taylorOrder) (μ : VanishingModulus) (floor : ℝ) :
-    let Q := sourceAuxiliaryTrialRequest H room lower derivatives order
-    ∃ (S : OrdinaryInterpolationScheme Q) (ω : VanishingModulus) (threshold : RateThreshold (m + 1)) (L : ℝ), 0 ≤ L ∧
-      (∀ e ∈ threshold.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ points : ι → ℂ,
-        (∀ i, (A.test i).workingAnchor ≤ (points i).re) →
-        (∀ i j a, 0 < a → a ≤ R.taylorOrder →
-          ‖realJet a (fun u => ((A.test i).ordinary.real_reference u j : ℂ)) (points i).re‖ ≤ μ.value (points i).re) →
-        (∀ i, threshold.Ready (A.test i).path (points i).re) →
-        (∀ i, (points i).im ≠ 0) →
-        (∀ i, ∃ sign j, points i ∈ ((A.test i).geometry.room sign j).domain) →
-        (∀ i, (fun j => ((A.test i).ordinary.real_reference (points i).re j : ℂ)) ∈ room.smaller) →
-        ∃ (I : OrdinaryInterpolationFamilyInput S ι) (selected : ∀ i,
-            LowerJetInterpolant Q (I.datum i) S.scale (I.bumpScale i) S.constant),
-          I.small = ω ∧ (∀ i, floor ≤ (points i).re) ∧
-          (∀ i, (I.datum i).anchor = (points i).re ∧ (I.datum i).height = (points i).im ∧
-            (I.datum i).target = (A.test i).ordinary.value (points i) ∧
-            ∀ a, a ≤ lower → (I.datum i).jet a = (A.test i).ordinary.sourceJet a (points i).re) ∧
-          (∀ i sign j, InLowerGoodHalf (A.test i) (points i) sign j →
-            let w := atHeight sign (points i).re (((A.test i).geometry.room sign j).good (points i).re)
-            (selected i).test.value w = (A.test i).ordinary.value w) ∧
-          ∀ i, InitialTrialVerticalApproximation Q (A.test i) (points i) (selected i).test.value L := by
-  obtain ⟨ω, threshold, L, nonnegative, shapes, select⟩ :=
-    initialAuxiliaryTrialSelection_canonical_on_vertical_window E A rooms H first room
-      lower derivatives order μ floor
-  refine ⟨auxiliaryTrialScheme (sourceAuxiliaryTrialRequest H room lower derivatives order),
-    ω, threshold, L, nonnegative, shapes, ?_⟩
-  intro points anchors jets ready nonreal inRooms realRoom
-  obtain ⟨I, selected, small, late, datum, good, _, window⟩ :=
-    select points anchors jets ready nonreal inRooms realRoom
-  exact ⟨I, selected, small, late, datum, good, window⟩
-
-/-- A family uses one interpolation request, bound, vanishing modulus and
-numerical threshold chosen before its samples. At an active entering collar
-the selected test also takes the original value at the good point.
-Source: `04-calculus.tex:46–57,695–745,751–817`. -/
-theorem initialAuxiliaryTrialSelection
-    {m n k : ℕ} {F : FlagSignature (m + 1) k} {b : Space n}
-    {C : RealFlagCoordinates F n b} {R : PacketRequest (m + 1) n k b} {ι : Type}
-    (E : FlagChartExtension C) (A : ControlledPacketTests F b R ι) (rooms : FixedChartRooms E A.test)
-    (H : OrdinaryTaylorControl A R.taylorOrder) (first : Fin (m + 1)) (room : OrdinaryRoom n b)
-    (lower derivatives : ℕ) (order : lower + 6 ≤ R.taylorOrder) (μ : VanishingModulus) (floor : ℝ) :
-    let Q := sourceAuxiliaryTrialRequest H room lower derivatives order
-    ∃ (S : OrdinaryInterpolationScheme Q) (ω : VanishingModulus) (threshold : RateThreshold (m + 1)),
-      (∀ e ∈ threshold.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ points : ι → ℂ,
-        (∀ i, (A.test i).workingAnchor ≤ (points i).re) →
-        (∀ i j a, 0 < a → a ≤ R.taylorOrder →
-          ‖realJet a (fun u => ((A.test i).ordinary.real_reference u j : ℂ)) (points i).re‖ ≤ μ.value (points i).re) →
-        (∀ i, threshold.Ready (A.test i).path (points i).re) →
-        (∀ i, (points i).im ≠ 0) →
-        (∀ i, ∃ sign j, points i ∈ ((A.test i).geometry.room sign j).domain) →
-        (∀ i, (fun j => ((A.test i).ordinary.real_reference (points i).re j : ℂ)) ∈ room.smaller) →
-        ∃ (I : OrdinaryInterpolationFamilyInput S ι) (selected : ∀ i,
-            LowerJetInterpolant Q (I.datum i) S.scale (I.bumpScale i) S.constant),
-          I.small = ω ∧ (∀ i, floor ≤ (points i).re) ∧
-          (∀ i, (I.datum i).anchor = (points i).re ∧ (I.datum i).height = (points i).im ∧
-            (I.datum i).target = (A.test i).ordinary.value (points i) ∧
-            ∀ a, a ≤ lower → (I.datum i).jet a = (A.test i).ordinary.sourceJet a (points i).re) ∧
-          ∀ i sign j, InLowerGoodHalf (A.test i) (points i) sign j →
-            let w := atHeight sign (points i).re (((A.test i).geometry.room sign j).good (points i).re)
-            (selected i).test.value w = (A.test i).ordinary.value w := by
-  obtain ⟨S, ω, threshold, L, _, shapes, select⟩ :=
-    initialAuxiliaryTrialSelection_on_vertical_window E A rooms H first room lower derivatives order μ floor
-  refine ⟨S, ω, threshold, shapes, ?_⟩
-  intro points anchors jets ready nonreal inRooms realRoom
-  obtain ⟨I, selected, small, late, values, good, _⟩ := select points anchors jets ready nonreal inRooms realRoom
-  exact ⟨I, selected, small, late, values, good⟩
-
-#print axioms initialAuxiliaryTrialSelection_canonical_on_vertical_window
-#print axioms initialAuxiliaryTrialSelection_on_vertical_window
-#print axioms initialAuxiliaryTrialSelection
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

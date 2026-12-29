@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.TaylorTerms
 /-!
 # Exponent bounds of the band expansion

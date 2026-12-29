@@ -222,5 +222,3 @@ theorem continuous_areaCauchyTransform {a : ℂ → ℂ} {A : ℝ}
     _ < ε := by linarith [hηbound hzη]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.continuous_areaCauchyTransform

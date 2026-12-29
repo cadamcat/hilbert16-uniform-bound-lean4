@@ -1,30 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
 import Hilbert16.PowerAnnuli.Additive.LetterRaw
-import Hilbert16.PowerAnnuli.Additive.LetterRead
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.LogBase
-import Hilbert16.PowerAnnuli.Long.LongPresentation
-import Hilbert16.PowerAnnuli.PowerLayout
 import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Residual additive letters at actual endpoints: `addLetter_actual`
 -/

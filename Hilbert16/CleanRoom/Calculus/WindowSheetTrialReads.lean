@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
+import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
 import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-set_option autoImplicit false
+import Hilbert16.CleanRoom.Calculus.TrialSheetReads
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -70,8 +56,6 @@ theorem same_logarithms_at_trial (X : WindowSheetService G V mark branch J ρ O 
   subst chart
   exact fun r _ => (S.context.logarithm (X.trials.sign a) (X.trials.band a) l).overlap r.representative f.representative
     (r.same_lift.trans f.same_lift.symm) ⟨r.contains, f.contains⟩
-
-#print axioms same_logarithms_at_trial
 
 end WindowSheetService
 

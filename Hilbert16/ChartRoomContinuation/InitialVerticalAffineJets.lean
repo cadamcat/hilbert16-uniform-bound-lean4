@@ -1,10 +1,7 @@
 import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets of a positive affine exponential row -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -69,7 +66,5 @@ theorem initialVerticalAffine_jets
     _ ≤ (coeffMass c * expCap + M) * (2 ^ power / fraction * (reference * plog power reference)) :=
       mul_le_mul_of_nonneg_left scale scaleCapNonnegative
     _ = _ := by ring
-
-#print axioms initialVerticalAffine_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

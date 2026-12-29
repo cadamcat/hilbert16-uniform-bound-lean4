@@ -1,22 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphGoodSlope
 import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamUniformWidth
-import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamWidth
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SeamDerivativeSupport
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SeamDerivatives
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SeamValues
-import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
-import Hilbert16.RequestRooms.AngularRooms
 /-! # One logarithmic derivative bound for the prepared graph cutoffs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -160,7 +147,5 @@ theorem exists_graphPreparedSeam_logDerivative (B : DifferentiatedPacketBounds A
         congr 1
         push_cast <;> ring
   exact (Real.log_le_log (by positivity) total).trans_eq (Real.log_exp _)
-
-#print axioms exists_graphPreparedSeam_logDerivative
 
 end Hilbert16.CleanRoom

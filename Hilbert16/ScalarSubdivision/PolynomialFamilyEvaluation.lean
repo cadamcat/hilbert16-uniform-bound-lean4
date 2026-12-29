@@ -1,12 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.RationalScalarData
+import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 /-! # Definable and continuous evaluation of finite polynomial families -/
 
 noncomputable section
@@ -62,9 +57,5 @@ theorem deriv_polynomial_quotient (N D : Polynomial ℝ) {z : ℝ} (hD : D.eval 
     deriv (fun t : ℝ => N.eval t / D.eval t) z =
       (N.derivative.eval z * D.eval z - N.eval z * D.derivative.eval z) / D.eval z ^ 2 :=
   ((N.hasDerivAt z).div (D.hasDerivAt z) hD).deriv
-
-#print axioms DefinablePolynomialFamily.eval_at
-#print axioms polynomialFamily_eval_continuousOn
-#print axioms deriv_polynomial_quotient
 
 end Hilbert16.ScalarSubdivision

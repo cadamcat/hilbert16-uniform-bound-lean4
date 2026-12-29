@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
 import Hilbert16.MixedLayers.Weighted.Pending.BandScalePhase
 import Hilbert16.MixedLayers.Weighted.Pending.EnteringHeight
 import Hilbert16.MixedLayers.Weighted.Pending.ErrorSmall
 import Hilbert16.MixedLayers.Weighted.Pending.FringeHeight
 import Hilbert16.MixedLayers.Weighted.Pending.LogSpeedScale
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
 import Hilbert16.OneRateLayers.Pending.FlagScalesInput
 /-!
 # Pole margins of a retained clock ratio on the meromorphic bands
@@ -88,16 +79,6 @@ theorem abs_sin_ge_of_bounds {s φ : ℝ} (hφ : 0 ≤ φ) (hφpi : φ < Real.pi
       rw [div_le_iff₀ (by positivity)]; linarith
     rw [hrefl]; linarith
 
-/-- The cosine is at least `-1/2` on the range of `arg_sum_bounds`. -/
-theorem cos_ge_of_bounds {s : ℝ} (hs : |s| ≤ 9 * Real.pi / 16) : -(1 / 2) ≤ Real.cos s := by
-  have hpi := Real.pi_pos
-  rw [← Real.cos_abs]
-  have h23 : Real.cos (2 * Real.pi / 3) = -(1 / 2) := by
-    have : 2 * Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
-    rw [this, Real.cos_pi_sub, Real.cos_pi_div_three]
-  rw [← h23]
-  exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg s) (by linarith) (by linarith)
-
 /-- On the range of `arg_sum_bounds` the cosine is at least `-1/4`:
 `cos (9π/16) = -sin (π/16) ≥ -π/16 ≥ -1/4`. -/
 theorem cos_ge_quarter_of_bounds {s : ℝ} (hs : |s| ≤ 9 * Real.pi / 16) : -(1 / 4) ≤ Real.cos s := by
@@ -126,18 +107,6 @@ theorem im_mul_lower {Z U : ℂ} {c φ : ℝ} (hZ1 : 1 ≤ ‖Z‖) (hZre : 0 < 
         mul_le_mul hU hs hpos (norm_nonneg _)
     _ = 1 * ‖U‖ * |Real.sin (Complex.arg Z + Complex.arg U)| := by ring
     _ ≤ ‖Z‖ * ‖U‖ * |Real.sin (Complex.arg Z + Complex.arg U)| := by gcongr
-
-/-- The real part of the same product is at least minus half its norm.
-Source: `08-mixed.tex:544–548`. -/
-theorem re_mul_lower {Z U : ℂ} {φ : ℝ} (hZre : 0 < Z.re) (hφ : 0 ≤ φ)
-    (hZarg : φ / 2 ≤ |Complex.arg Z|) (hUarg : |Complex.arg U| ≤ φ / 16) :
-    -(‖Z * U‖ / 2) ≤ (Z * U).re := by
-  have ha : |Complex.arg Z| < Real.pi / 2 := Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hZre)
-  obtain ⟨-, h2, -⟩ := arg_sum_bounds ha hZarg hφ hUarg
-  have hcos := cos_ge_of_bounds h2
-  rw [re_mul_eq_norm_mul_cos, norm_mul]
-  have : 0 ≤ ‖Z‖ * ‖U‖ := by positivity
-  nlinarith
 
 /-- The real part of the same product is at least minus a quarter of its norm.
 Source: `08-mixed.tex:544–548`. -/

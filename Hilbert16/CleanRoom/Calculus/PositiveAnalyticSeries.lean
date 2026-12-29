@@ -1,6 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenter
 /-! # Finite exponent series and the transition identity
 
@@ -12,7 +10,6 @@ exact finite identity for the parent coefficient of a composed series minus the 
 coefficients of the next layer.
 Source: `04-calculus.tex:280–306,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -254,11 +251,5 @@ theorem transition_identity (N : ℕ) {f : ComplexSpace s → ℂ} {y' : Complex
   ring
 
 end Scale
-
-#print axioms prod_letterSeries_coeff
-#print axioms polyAlg_letterSeries_coeff
-#print axioms scaleMap_coeff
-#print axioms scaleMap_letterSeries
-#print axioms transition_identity
 
 end Hilbert16.CleanRoom.PositiveAnalytic

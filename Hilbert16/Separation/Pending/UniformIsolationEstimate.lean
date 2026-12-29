@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
 import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.CollarDefects
+import Hilbert16.ChildIsolation.FiniteBudget
 import Hilbert16.Separation.Pending.UniformEarlierTerms
 import Hilbert16.Separation.Pending.UniformLaterTerms
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The isolation estimate on the new collars of a successor family, uniformly
 
@@ -435,12 +414,6 @@ private theorem isolation_absent_collar_norm {R : PacketRequest m n k b} {ι : T
   · have hnorm := isolation_norm_list_sum
       (terms.map fun t => Complex.exp (((a - t : ℝ) : ℂ) * scale) * rawJet t)
     simpa only [List.map_map, Function.comp_def] using hnorm
-
-private theorem isolation_eventually_readyFilter {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (H : RateThreshold m) (hgate : familyGate A H)
-    (hwithin : ClockWithin A H) :
-    ∀ᶠ x in readyFilter A, H.Ready (A.test x.1).path x.2 :=
-  readyFilter_ready A H hgate hwithin
 
 private theorem isolation_readyFilter_of_atTop {R : PacketRequest m n k b} {ι : Type}
     (A : ControlledPacketTests F b R ι) {Q : ℝ → Prop} (hQ : ∀ᶠ u in atTop, Q u) :

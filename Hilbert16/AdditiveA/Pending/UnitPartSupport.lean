@@ -1,16 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-!
 # The support of the unit part of a primary clock
 -/
@@ -36,21 +24,6 @@ private theorem exponentOfCoordinates_add : ∀ (m : ℕ) (α β : Space m),
       exponentOfCoordinates_add m (Fin.tail α) (Fin.tail β)
     rw [h]
     rfl
-
-private theorem exponentOfCoordinates_neg : ∀ (m : ℕ) (α : Space m),
-    exponentOfCoordinates m (-α) = -exponentOfCoordinates m α
-  | 0, _ => Subsingleton.elim (α := PUnit) _ _
-  | m + 1, α => by
-    change toLex ((-α) 0, exponentOfCoordinates m (Fin.tail (-α))) =
-      -toLex (α 0, exponentOfCoordinates m (Fin.tail α))
-    have h : exponentOfCoordinates m (Fin.tail (-α)) = -exponentOfCoordinates m (Fin.tail α) :=
-      exponentOfCoordinates_neg m (Fin.tail α)
-    rw [h]
-    rfl
-
-private theorem exponentOfCoordinates_sub (m : ℕ) (α β : Space m) :
-    exponentOfCoordinates m (α - β) = exponentOfCoordinates m α - exponentOfCoordinates m β := by
-  rw [sub_eq_add_neg, exponentOfCoordinates_add, exponentOfCoordinates_neg, sub_eq_add_neg]
 
 private theorem flagMonomial_mul (α β : Space m) :
     (flagMonomial m (b := b) α) * flagMonomial m β = flagMonomial m (α + β) := by
@@ -92,12 +65,6 @@ private theorem support_constantHom_mul_monomial_subset (c : ComplexOrdinaryGerm
 private theorem ordinaryGermAt_zero : ordinaryGermAt b (fun _ => (0 : ℂ)) = 0 := by
   dsimp [ordinaryGermAt]
   rw [dif_pos analyticAt_const]
-  rfl
-
-private theorem ordinaryGermAt_one : ordinaryGermAt b (fun _ => (1 : ℂ)) = 1 := by
-  dsimp [ordinaryGermAt]
-  rw [dif_pos analyticAt_const]
-  apply Subtype.ext
   rfl
 
 private theorem ofFun_const_mul_const (c₁ c₂ : ℂ) :

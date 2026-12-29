@@ -1,33 +1,5 @@
 import Hilbert16.AdditiveA.NeighborCore
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.NeighborTransport
-import Hilbert16.AdditiveA.Pending.ConjugateGronwall
-import Hilbert16.AdditiveA.Pending.NeighborBox
-import Hilbert16.AdditiveA.Pending.NeighborField
-import Hilbert16.AdditiveA.Pending.NeighborPath
 import Hilbert16.AdditiveA.Pending.PolygonArc
-import Hilbert16.AdditiveA.Pending.PolygonPrimitive
-import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.AdditiveA.Pending.ProfilesAgree
-import Hilbert16.AdditiveA.Pending.SegmentRe
-import Hilbert16.AdditiveA.Pending.SlopeAnalytic
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALinearSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Neighboring anchors at complex lateral points
 

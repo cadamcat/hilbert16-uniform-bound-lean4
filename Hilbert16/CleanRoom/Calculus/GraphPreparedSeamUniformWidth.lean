@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamWidth
 import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamWidth
 /-! # Uniform size bounds for prepared seam widths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,8 +87,5 @@ theorem preparedSeamWidth_family_reciprocal (A : ControlledPacketTests F b W ι)
         (1 + Real.log (T.path.referenceLog j u)) ^ A.polylogBound) ^ 2 :=
       mul_le_mul_of_nonneg_left squares A.commonBound_positive.le
     _ = _ := by field_simp; ring
-
-#print axioms preparedSeamWidth_deriv_le
-#print axioms preparedSeamWidth_family_reciprocal
 
 end Hilbert16.CleanRoom

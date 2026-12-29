@@ -1,15 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffFringe
 import Hilbert16.Separation.EndpointDensity
-import Hilbert16.Separation.JoinEnvelope
 /-!
 Branch avoidance for the corrected logarithms on forward coupled domains.
 The real-part comparison is first proved on the named pieces and then
@@ -152,40 +142,4 @@ theorem exists_proxy_logarithm_positive_threshold (G : CoupledFamily A E p ell)
   have hlog := proxy_logarithm_re_lower B hpr hdom
   linarith
 
-/-- A positive-real proxy logarithm makes the principal-log barrier
-holomorphic at the given coupled point. -/
-theorem differentiableAt_proxy_barrier_of_log_re_pos (B : CoupledProxyFamily G)
-    {i : ι} {z : ℂ} (hz : z ∈ B.domain i) (hpos : 0 < (B.logarithm i p z).re) :
-    DifferentiableAt ℂ (B.barrier i) z := by
-  have hscale (l : Fin m) (hl : p ≤ l) :=
-    (B.scale_holomorphic i l hl z (subset_closure hz)).differentiableAt
-  have hlog := (B.logarithm_holomorphic i p (Or.inl le_rfl) z (subset_closure hz)).differentiableAt
-  have hslit : B.logarithm i p z ∈ Complex.slitPlane := Complex.mem_slitPlane_iff.mpr (Or.inl hpos)
-  have hden := ((hlog.clog hslit).const_mul ((B.narrowing i).geometry.sidePower : ℂ)).cexp
-  have hsum : DifferentiableAt ℂ
-      (fun w => ∑ l ∈ Finset.univ.filter (p < ·), B.scale i l w) z :=
-    DifferentiableAt.fun_sum (fun l hl => hscale l (Finset.mem_filter.mp hl).2.le)
-  exact ((hscale p le_rfl).sub (hsum.const_mul ((B.narrowing i).geometry.sideWeight : ℂ))).sub
-    ((hscale p le_rfl).div hden (Complex.exp_ne_zero _))
-
-/-- Each sufficiently far forward cut has a holomorphic actual proxy
-barrier, without assuming a strict named-piece cover at collar endpoints. -/
-theorem exists_proxy_barrier_holomorphic_tail (G : CoupledFamily A E p ell)
-    (B : CoupledProxyFamily G) :
-    ∀ i, ∃ start : ℝ, ∀ left : ℝ, start ≤ left →
-      DifferentiableOn ℂ (B.barrier i) (B.domain i ∩ {w : ℂ | left < w.re}) := by
-  obtain ⟨far, _, hpositive⟩ := exists_proxy_logarithm_positive_threshold G B
-  intro i
-  obtain ⟨start, hstart⟩ := eventually_atTop.mp (eventually_ready_coupledFarThreshold far i)
-  refine ⟨start, ?_⟩
-  intro left hleft z hz
-  apply (differentiableAt_proxy_barrier_of_log_re_pos B hz.1 ?_).differentiableWithinAt
-  exact zero_lt_one.trans_le (hpositive i p z le_rfl hz.1 (hstart z.re (hleft.trans hz.2.le)))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_logarithm_re_lower_on_named
-#print axioms Hilbert16.Separation.proxy_logarithm_re_lower
-#print axioms Hilbert16.Separation.exists_proxy_logarithm_positive_threshold
-#print axioms Hilbert16.Separation.differentiableAt_proxy_barrier_of_log_re_pos
-#print axioms Hilbert16.Separation.exists_proxy_barrier_holomorphic_tail

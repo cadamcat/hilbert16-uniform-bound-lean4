@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.TaylorExpansionCoefficientStability
 import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesCoefficientValues
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Regrouping a finite band expansion into the actual Taylor children -/
 
 noncomputable section

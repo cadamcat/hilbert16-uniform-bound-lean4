@@ -1,29 +1,13 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Pending.RetestExtractionIdentity
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TaylorRetest
 import Hilbert16.CleanRoom.PrimitiveProjection
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.InsertionTransport
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # Ordinary germs of a passive refinement
 
 An ordinary identity on the refined product domain remains an identity
 of germs after forgetting the added ordinary slots.
 Source: `04-calculus.tex:1091–1117,1121–1133`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PrimitiveProjection
@@ -173,9 +157,5 @@ theorem passive_germ_invariance {T : Type} {m M n N k r : ℕ} {F' : FlagSignatu
     change (ComplexChartMap.pullback T.ordinary (insertion.extendCoefficients a ν)).germ = _
     rw [off,map_zero,ite_eq_right nonzero]
     exact map_zero (ComplexChartGerm.ringEquiv _)
-
-#print axioms passive_ordinary_germ
-#print axioms zero_increment_coefficient
-#print axioms passive_germ_invariance
 
 end Hilbert16.CleanRoom.PrimitiveProjection

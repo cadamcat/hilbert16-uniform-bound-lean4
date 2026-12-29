@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawExactPlanJoins
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
 import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The measured replies on a selected smaller ordinary room -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3000000
 noncomputable section
 
@@ -75,8 +55,5 @@ theorem carriedWorkingReply_inOrdinaryRoom {chart : FamilyCarrier C} (growth : P
   have same : original.SameGrowthShape L := ⟨rfl, rfl, rfl, rfl⟩
   have measured := PacketLabelGrowth.of_sameShape same.symm ((shape original L same) ▸ grows original supported)
   exact labelGrowthOnOrdinaryRoomWithJoins (fitRange.on_response answer) P.working.retainedJoins measured
-
-#print axioms planInOrdinaryRoom
-#print axioms carriedWorkingReply_inOrdinaryRoom
 
 end Hilbert16.CleanRoom.JointGrowth

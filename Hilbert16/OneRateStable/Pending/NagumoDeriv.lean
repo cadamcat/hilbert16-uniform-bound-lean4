@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.SpecialFunctions.Exponential
 /-!
 # Weighted Cauchy estimate for the derivative
 

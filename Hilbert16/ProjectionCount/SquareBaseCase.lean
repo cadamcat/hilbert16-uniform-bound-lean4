@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.GeneratedSubstitution
 import Hilbert16.ProjectionCount.SquareFibers
+import Hilbert16.ProjectionCount.GeneratedSubstitution
 /-!
 # Counting square systems without parameters
 
@@ -66,7 +65,3 @@ theorem square_zeroParameter_uniformComponentBound {n : ℕ} (S : OpenSystem 0 n
   rw [hp, square_fiber_components_encard S hreg, hN]
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.finite_isolatedPoints_original_zeros
-#print axioms Hilbert16.ProjectionCount.square_zeroParameter_fiber_finite
-#print axioms Hilbert16.ProjectionCount.square_zeroParameter_uniformComponentBound

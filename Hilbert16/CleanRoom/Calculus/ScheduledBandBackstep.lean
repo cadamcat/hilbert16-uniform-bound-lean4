@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BoundedHistoryRates
 import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.BoundedHistoryRates
 /-! # The uniform backstep for a single-band comparison
 
 The left vertical is a safe column on a fixed interval. The
@@ -21,7 +10,6 @@ onwards, including the actual start of the response.
 Source: `02-flags.tex:501–508`, `03-separation.tex:149–172,435–499`,
 `04-calculus.tex:46–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -124,7 +112,5 @@ theorem safeLeftColumn (regime : PacketRegimeWitness C) (O : FlagPacketResponse 
   · intro t ht
     exact lower i t (cut.trans_le (ha.1.trans ht.1)) (fun d hd => window t (ha.1.trans ht.1) d
       (List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ hd)))) j
-
-#print axioms safeLeftColumn
 
 end Hilbert16.CleanRoom.Route

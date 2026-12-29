@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedSourceCoefficients
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.DisplayedSourceOccurrences
-import Hilbert16.ExponentialMonomial.DisplayedSourcePoints
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FormulaBaseSources
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
 import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceFormulaExact
+import Hilbert16.ExponentialMonomial.DisplayedSourceOccurrences
 import Hilbert16.ExponentialMonomial.Pending.FormulaBaseSourceSubstitution
-import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # The same global coefficients give the original exact source sum -/
 
 noncomputable section

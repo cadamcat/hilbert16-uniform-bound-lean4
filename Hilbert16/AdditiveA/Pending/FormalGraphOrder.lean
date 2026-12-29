@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The truncation residual vanishes to the truncation order -/
 
 noncomputable section

@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RawScaleTaylor
 import Hilbert16.Separation.RemainderOscillation
+import Hilbert16.Separation.RawScaleTaylor
 /-!
 With a Taylor comparison of order at least one, the band backgrounds have
 no first-order real error: their linear remainder at the real reference is
@@ -134,6 +129,3 @@ theorem abs_band_background_re_sub_reference_le (htaylor : 1 ≤ R.taylorOrder)
   simpa using hre
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_band_background_quadratic_remainder_le
-#print axioms Hilbert16.Separation.abs_band_background_re_sub_reference_le

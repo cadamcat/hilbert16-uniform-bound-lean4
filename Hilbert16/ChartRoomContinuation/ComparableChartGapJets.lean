@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.InterpolatedLogJets
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealBlockEnd
-import Hilbert16.FlagPaths.RealCalc
 /-! # Gap jets when the earlier logarithm controls the gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -54,7 +43,5 @@ theorem interpolatedPath_gap_jets_of_comparable
     simpa only [M, mul_one, max_self] using subJets
   exact jetsAt_of_le_mul (g := fun v => f v - g v) (lam := 1 / 2)
     (by norm_num) (by norm_num) (by linarith) hf (by simpa using hlarge) Mnonneg raw
-
-#print axioms interpolatedPath_gap_jets_of_comparable
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

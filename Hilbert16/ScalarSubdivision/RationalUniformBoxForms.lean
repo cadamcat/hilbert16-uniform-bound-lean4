@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
 import Hilbert16.ScalarSubdivision.NormalizedRationalJets
-import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
 /-! # Uniform scalar boxes from normalized rational families -/
 
 noncomputable section
@@ -79,7 +75,5 @@ theorem uniformBoxForm_of_normalized_rational
       calc
         c * L p τ = L p τ * c := mul_comm _ _
         _ ≤ _ := mul_le_mul_of_nonneg_left hb hL.le
-
-#print axioms uniformBoxForm_of_normalized_rational
 
 end Hilbert16.ScalarSubdivision

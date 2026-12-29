@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Hilbert16.TerminalModels.SeriesMultipliers
 /-! # Euler differentiation of coordinate power series -/
 
@@ -72,8 +70,5 @@ theorem derivative_series_hasSum_direction
   change HasSum (fun m => p.derivSeries m (fun _ => x) v) (p.derivSeries.sum x v) at hmap
   rw [← p.fderiv_sum hx] at hmap
   exact hmap
-
-#print axioms derivSeries_apply_update
-#print axioms derivative_series_hasSum_direction
 
 end Hilbert16.TerminalModels

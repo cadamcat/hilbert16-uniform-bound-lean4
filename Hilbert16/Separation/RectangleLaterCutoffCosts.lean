@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffLog
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.RectangleLaterCutoffLogs
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 The inward logarithmic buffer pays the secondary cosine and fixed source
 precision with half the cutoff logarithm. The remaining half preserves a
@@ -148,5 +133,3 @@ theorem exists_later_cutoffSource_exponential_reference_bound
     ((mul_le_mul_of_nonneg_right (G.source_cost i sign q) hbasenonneg).trans hcost)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_later_cutoffSource_exponential_reference_bound

@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.BoxNormalizationBasic
 /-! # Multiplying a terminal factor by a bounded parameter function -/
 

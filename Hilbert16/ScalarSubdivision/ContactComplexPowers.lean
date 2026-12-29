@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Hilbert16.Blueprint.Controls
 import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 /-! # Complex contact powers on a fixed neighborhood of zero -/
 
@@ -48,9 +46,5 @@ theorem contactComplexPowers_close {N : ℕ} (r : Fin N → ℝ) {ε : ℝ} (hε
   have heq : (F z - F 0) i = contactComplexPower (r i) z - 1 := by
     simp only [Pi.sub_apply, F, contactComplexPower_zero]
   exact (heq ▸ norm_le_pi_norm (F z - F 0) i).trans_lt hnorm
-
-#print axioms contactComplexPower_analytic
-#print axioms contactComplexPower_real
-#print axioms contactComplexPowers_close
 
 end Hilbert16.ScalarSubdivision

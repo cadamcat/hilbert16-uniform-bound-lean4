@@ -1,44 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRatios
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleInstances
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleSmall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessRead
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthGraph
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleInstances
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleFloor
 /-! # The conditioning powers on the selected first-order samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -78,9 +42,6 @@ theorem sample_inverse (formation : ScheduledPreparedFormationOn source)
   filter_upwards [(U.solved.result.near_self.tendsto_source strictMono_id).eventually bound] with a ha
   exact ⟨ha.1, ha.2.trans_eq (congrArg (fun w : ℝ => C * w⁻¹) (U.sample_power a))⟩
 
-#print axioms sample_power
-#print axioms sample_inverse
-
 end ScheduledThicknessOpening
 
 namespace ScheduledPromotionReplay.Calibrated.Solution
@@ -91,11 +52,6 @@ variable {l : ℕ} {O : OrdinaryFlag D.F l} {values : ℕ → ℝ}
 def selected : ℕ → ℕ := R.clock ∘ R.selected ∘ G.chart.subsequence
 
 theorem strict : StrictMono G.selected := R.strict.comp (R.grows.comp G.chart.strictMono)
-
-theorem selected_hit (a : ℕ) :
-    R.paired.project (G.chart.map (G.result.anchors.point a)) = D.anchors.point (G.selected a) := by
-  rw [G.anchors, G.chart.exact_hit]
-  exact R.samples.hit _
 
 theorem sample_bound (transverse : ScheduledTransverse D i) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ a in atTop,
@@ -143,12 +99,6 @@ theorem sample_inverse (formation : ScheduledPreparedFormationOn source)
     exact (mul_le_mul hle c pos.le (inv_pos.mpr hK).le).trans_eq (inv_mul_cancel_left₀ hK.ne' _)
   exact ⟨pos, pay, h.1, h.2.trans (mul_le_mul_of_nonneg_left (inv_anti₀ (pow_pos pos _) pay) hC.le)⟩
 
-#print axioms strict
-#print axioms selected_hit
-#print axioms sample_bound
-#print axioms sample_inverse
-
 end ScheduledPromotionReplay.Calibrated.Solution
-
 
 end Hilbert16.CleanRoom.Route

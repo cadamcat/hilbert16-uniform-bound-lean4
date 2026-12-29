@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonStripBackgrounds
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 import Hilbert16.CleanRoom.Calculus.StripTrialBackground
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
-import Hilbert16.OneRateLayers.Pending.FlagLogDependent
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
 /-! # A free path with prescribed holomorphic backgrounds
 
 Bounded holomorphic backgrounds on a strip, real on the real line, may be prescribed on a given free
@@ -22,7 +8,6 @@ every background with a given bound.
 Source: `02-flags.tex:289–364,389–404`; `04-calculus.tex:46–57,695–709,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -236,8 +221,5 @@ theorem exists_prescribedPath (J : ℕ) {W size : ℝ} (width : 0 < W) (large : 
       simpa only [Complex.ofReal_im, abs_zero] using half_pos width
     have values := ControlledBackground.real_value_rate_of_reference (B l) Q l ref' realPoint
     exact ⟨values.1.trans (const l).le, values.2.trans (const l).le⟩
-
-#print axioms exists_stripControl
-#print axioms exists_prescribedPath
 
 end Hilbert16.CleanRoom

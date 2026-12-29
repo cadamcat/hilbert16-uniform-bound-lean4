@@ -1,62 +1,16 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FamilyThresholdEvents
+import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.NumericalChartFrameControl
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CutoffCrossLoss
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PlannedRoomFits
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
 import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FrameMaps.Pending.NumericalCrossLossTransport
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ListReplyWithin
+import Hilbert16.CleanRoom.Calculus.PlannedRoomFits
+import Hilbert16.CleanRoom.FormulaSelect
+import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 /-! # The law of a list with one more scalar which has its own plans
 
 A scalar over the frame of a list which is not computed from the members, such as a primitive packet, has its own
@@ -75,7 +29,6 @@ controls and the angles of the old answer, and the estimates of the old reply an
 Source: `03-separation.tex:91–112,132–205,1107–1115,1146–1162,1211–1254`;
 `04-calculus.tex:34–77,90–158,223–241,245–354,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -305,36 +258,6 @@ def OwnEstimates.consOwnWithColumns {W : ListRequest m n k u b} {A : ControlledP
     refine Fin.cases ?_ (fun x => ?_) e
     · exact control.mono fun i v ready d hd => ready d (newReady hd)
     · exact (B.cutoff_control x).mono fun i v ready d hd => ready d (oldReady hd)
-
-/-- The joint estimates of an estimated list with one more scalar in front, which has its own bounds on the family:
-only cutoff sources, every ready column safe, and the cross losses with the list.
-Source: `03-separation.tex:149–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
-def OwnEstimates.consOwn {W : ListRequest m n k u b} {A : ControlledPacketTests F b W.controls ι}
-    {L : Fin u → FrameAtom C} (B : OwnEstimates W A L) {Z : FrameAtom C} {J : PacketRequest m n k b}
-    {E : ∀ i, PacketEvaluation Z.core ((A.withItems J).test i)} (D : DifferentiatedPacketBounds (A.withItems J) E)
-    (rates : CommonFar A A.threshold) (names : ∀ d ∈ D.threshold.comparisons, ∃ t ∈ A.threshold.comparisons, d.1 = t.1)
-    (cutoffs : ∀ src : PacketSourceIndex D.toUniformPacketBounds, src.term.mechanism.joinIndex = none)
-    (every : ∀ i u, (A.test i).geometry.commonStart < u → D.threshold.Ready (A.test i).path u →
-      SafeColumn (E i) D.threshold D.constant u)
-    (control : CutoffFactorControl (A.withItems J) D D.threshold)
-    (cross : ∀ ε : ℝ, 0 < ε → ∃ (c : ℝ) (H : RateThreshold m), 0 ≤ c ∧ CommonFar A H ∧ ∀ e,
-      (∀ src : PacketSourceIndex D.toUniformPacketBounds, CrossLossBetween (B.bounds e) D src
-        ⟨(B.bounds e).threshold.comparisons ++ D.threshold.comparisons ++ H.comparisons⟩ ε c B.joinWeight) ∧
-      ∀ src : PacketSourceIndex (B.bounds e).toUniformPacketBounds, CrossLossBetween D (B.bounds e) src
-        ⟨D.threshold.comparisons ++ (B.bounds e).threshold.comparisons ++ H.comparisons⟩ ε c B.joinWeight) :
-    OwnEstimates (⟨W.controls, Fin.cons J W.items⟩ : ListRequest m n k (u + 1) b) A
-      (Fin.cons Z L : Fin (u + 1) → FrameAtom C) := by
-  let threshold : RateThreshold m := ⟨B.threshold.comparisons ++ D.threshold.comparisons⟩
-  have numerical : CommonFar A threshold := by
-    intro d hd
-    obtain ⟨t, ht, same⟩ := (List.mem_append.mp hd).elim (B.threshold_expressions d) (names d)
-    exact same ▸ rates t ht
-  refine B.consOwnWithColumns D rates cutoffs threshold numerical
-    (fun _ hd => List.mem_append_left _ hd) (fun _ hd => List.mem_append_right _ hd) ?_ control cross
-  intro i a after ready
-  obtain ⟨s, inside, oldSafe⟩ := B.safe_columns i a after fun s hs d hd => ready s hs d (List.mem_append_left _ hd)
-  exact ⟨s, inside, every i s (after.trans_le inside.1) (fun d hd => ready s inside d (List.mem_append_right _ hd)),
-    oldSafe⟩
 
 namespace OwnPlanRequests
 
@@ -877,11 +800,6 @@ theorem oldFlag_eq (x₀ : Fin v) : ∀ (q : Option (Fin v)) (h : q.isSome = tru
   | some _, _, _, _ => rfl
   | none, h, _, _ => absurd h (by simp)
 
-theorem zedFlag_eq : ∀ (q : Option (Fin v)) (h : q = none) (E : PacketFlagEvaluation (extendedList Y Z q).core T)
-    (E₀ : PacketFlagEvaluation Z.core T), zedFlag q E E₀ = zedSeed q h E
-  | none, _, _, _ => rfl
-  | some _, h, _, _ => absurd h (by simp)
-
 theorem oldFlag_lift (x₀ : Fin v) {ℓ : Bool → Fin m → Tag} : ∀ (q : Option (Fin v))
     (E : PacketFlagEvaluation (extendedList Y Z q).core T) (E₁ : PacketFlagEvaluation (Y x₀).core T),
     E.lift = ℓ → E₁.lift = ℓ → (oldFlag x₀ q E E₁).lift = ℓ
@@ -963,29 +881,6 @@ theorem replyOfMembersWithin {N : ℕ} {W : ListRequest m n k (N + 1) b} {A : Co
   refine (M e).column i u fun p => grows p i u after before ?_
   rw [lifts 0 e i]
   exact good
-
-/-- The reply of a list whose members take their estimates from one estimated list on the family.
-Source: `03-separation.tex:149–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
-theorem replyOfMembers {N : ℕ} {W : ListRequest m n k (N + 1) b} {A : ControlledPacketTests F b W.controls ι}
-    {L : Fin (N + 1) → FrameAtom C} {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin (N + 1) → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift)
-    {u : ℕ} {items : Fin u → PacketRequest m n k b} {L' : Fin u → FrameAtom C}
-    (B : OwnEstimates (⟨W.controls, items⟩ : ListRequest m n k u b) A L') (rates : CommonFar A A.threshold)
-    (columns : ∃ far : RateThreshold m, CommonFar A far ∧ ∀ p i (u : ℝ), (A.test i).geometry.commonStart < u →
-      ForwardTarget A far i u → GoodWindows (A.test i) W.controls.collarWindowConstant
-        (Icc (u - W.controls.safeIntervalLength) (u + W.controls.safeIntervalLength))
-        (packetRealSourcePath (A.test i)) (Good (seed 0 i).lift) u →
-      SafeColumn (B.evaluation p i) (B.bounds p).threshold (B.bounds p).constant u)
-    (M : ∀ e, ListMember B B.threshold (L e) (W.items e) (G e))
-    (lift : ∀ e i, ((M e).evaluation i).lift = (seed e i).lift)
-    (agree : ∀ e i, CutoffSeedAgreement ((M e).evaluation i) (seed e i))
-    (trunc : ∀ e t ht, ((M e).bounds.transition t ht).truncation = (cuts e).truncation t ht)
-    (back : ∀ e l sign j t ht matchAt, ((M e).bounds.background_transition l sign j t ht matchAt).truncation =
-      (cuts e).backgroundTruncation l sign j t ht matchAt) :
-    ListReply W A L cuts seed G Good :=
-  replyOfMembersWithin lifts B rates columns M lift agree trunc back
 
 namespace OwnPlanRequests
 
@@ -1119,31 +1014,6 @@ theorem oldPartWithin (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → Option (F
   have agree : CutoffSeedAgreement (B.evaluation e i) (oldFlag x₀ (pick e) (seed e i) (E₁ e i)) := cutoffB e i
   rwa [oldFlag_eq x₀ (pick e) h] at agree
 
-/-- The old occurrences read the full windows of the original answer. -/
-theorem oldPart (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → Option (Fin v))
-    (items : Fin (N + 1) → PacketRequest m n k b) (on : S.On a {x | ∃ e, pick e = some x})
-    (A : ControlledPacketTests F b (S.working a).controls ι) (angular : A.InAngularRooms) (carried : V.carrier.Carries A)
-    (seed : ∀ e i, PacketFlagEvaluation (extendedList Y Z (pick e)).core ((A.withItems (items e)).test i))
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift) (old : ∃ e x, pick e = some x) (δ : ℝ) (hδ : 0 < δ) :
-    ∃ (x₀ : Fin v) (B : OwnEstimates ((S.working a).select fun e => (pick e).getD x₀) A fun e => Y ((pick e).getD x₀)),
-      (∀ e i, (B.evaluation e i).lift = (seed 0 i).lift) ∧
-      (∀ e (h : (pick e).isSome = true) i, CutoffSeedAgreement (B.evaluation e i) (oldSeed x₀ (pick e) h (seed e i))) ∧
-      (∀ e (on : S.On a {(pick e).getD x₀}) t ht,
-        ((B.bounds e).transition t ht).truncation = (S.cuts a _ on).truncation t ht) ∧
-      (∀ e (on : S.On a {(pick e).getD x₀}) l sign j t ht matchAt,
-        ((B.bounds e).background_transition l sign j t ht matchAt).truncation =
-          (S.cuts a _ on).backgroundTruncation l sign j t ht matchAt) ∧
-      (∀ e Q, Q.Refines ((S.working a).member ((pick e).getD x₀)) →
-        PacketLabelGrowth (A.withItems ((S.working a).items ((pick e).getD x₀))) (B.evaluation e) Q
-          (G ((pick e).getD x₀) Q)) ∧
-      ∃ far : RateThreshold m, CommonFar A far ∧ ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u →
-        ForwardTarget A far i u → GoodWindows (A.test i) (S.working a).controls.collarWindowConstant
-          (Icc (u - (S.working a).controls.safeIntervalLength) (u + (S.working a).controls.safeIntervalLength))
-          (packetRealSourcePath (A.test i)) ((S.good a).sets δ) u →
-        SafeColumn (B.evaluation e i) (B.bounds e).threshold (B.bounds e).constant u :=
-  oldPartWithin S a pick items on A seed lifts old δ (S.working a).controls.safeIntervalLength
-    (fun index on flags lifts => S.reply a index on ι A angular carried flags lifts δ hδ)
-
 end OwnPlanRequests
 
 namespace OwnPlans
@@ -1152,129 +1022,6 @@ open OwnPlanRequests
 
 variable {Y : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ} {Z : FrameAtom C}
   {g : PacketRequest m n k b → ℝ} {V : ServedChart C} (own : OwnPlans V Z g) (S : ListAnswers V Y G)
-
-set_option maxHeartbeats 3200000 in
-/-- The reply of the longer list on a family with rate and gap comparisons: the old answer replies on the old
-occurrences, the scalar replies on the controls of the answer with one evaluation for all its occurrences, and the two
-replies are read together with the cross losses.
-Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,223–241,407–429`. -/
-theorem longReply_of_rates (cross : OwnCrossLosses Z) (a : S.Answer) (c₀ : Fin v) {N : ℕ}
-    (pick : Fin (N + 1) → Option (Fin v)) (items : Fin (N + 1) → PacketRequest m n k b)
-    (paid : ∀ e, Paid S a (items e) (pick e)) (fitted : ∀ e, own.toOwnPlanRequests.Fitted S a (pick e) (items e))
-    (alike : ∀ e e', pick e = none → pick e' = none → items e = items e')
-    (on : S.On a {x | ∃ e, pick e = some x})
-    (A : ControlledPacketTests F b (S.working a).controls ι) (angular : A.InAngularRooms) (carried : V.carrier.Carries A)
-    (rates : CommonFar A A.threshold)
-    (seed : ∀ e i, PacketFlagEvaluation (extendedList Y Z (pick e)).core ((A.withItems (items e)).test i))
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift)
-    (cuts : ∀ e, WorkingCuts (extendedList Y Z (pick e)).core ((S.working a).controls.withItems (items e)))
-    (chosen : ∀ e, Cuts (Z := Z) S a (items e) (pick e) (cuts e)) (δ : ℝ) (hδ : 0 < δ) :
-    ListReply (⟨(S.working a).controls, items⟩ : ListRequest m n k (N + 1) b) A (fun e => extendedList Y Z (pick e))
-      cuts seed (fun e => extendedGrowth G g (pick e)) fun _ => (S.good a).sets δ := by
-  classical
-  have single (e : Fin (N + 1)) (x : Fin v) (h : pick e = some x) : S.On a {x} :=
-    S.on_subset a {x | ∃ e, pick e = some x} {x} (singleton_subset_iff.mpr ⟨e, h⟩) on
-  by_cases zed : ∃ e, pick e = none
-  · obtain ⟨eZ, atZ⟩ := zed
-    let J := items eZ
-    have fitJ : own.toOwnPlanRequests.Fitted S a none J := by
-      have h := fitted eZ
-      rw [atZ] at h
-      exact h
-    let E₀ (i : ι) : PacketFlagEvaluation Z.core ((A.withItems J).test i) := zedSeed (pick eZ) atZ (seed eZ i)
-    let zseed (e : Fin (N + 1)) (i : ι) : PacketFlagEvaluation Z.core ((A.withItems J).test i) :=
-      flagWithItems (S := items e) (zedFlag (pick e) (seed e i) (flagWithItems (S := J) (E₀ i)))
-    have zlift (e : Fin (N + 1)) (i : ι) : (zseed e i).lift = (seed 0 i).lift :=
-      zedFlag_lift (pick e) (seed e i) _ (lifts e 0 i) ((zedSeed_lift (pick eZ) atZ (seed eZ i)).trans (lifts eZ 0 i))
-    obtain ⟨EZ, DZ, liftZ, cutoffZ, truncZ, backZ, growthZ, namesZ, sourcesZ, controlZ, safeZ⟩ :=
-      own.reply (S.working a).controls J fitJ.1 fitJ.2.1 fitJ.2.2.1 fitJ.2.2.2.1 fitJ.2.2.2.2.1
-        A angular carried rates zseed fun e e' i => (zlift e i).trans (zlift e' i).symm
-    have zedAgree (e : Fin (N + 1)) (h : pick e = none) (i : ι) :
-        CutoffSeedAgreement (EZ i) (zedSeed (pick e) h (seed e i)) := by
-      exact zedFlag_agree (pick e) h (seed e i) (flagWithItems (S := J) (E₀ i)) (EZ i) (cutoffZ e i)
-    have zedLift (e : Fin (N + 1)) (i : ι) : (EZ i).lift = (seed e i).lift :=
-      ((liftZ e i).trans (zlift e i)).trans (lifts 0 e i)
-    have commonZ : CommonFar A DZ.threshold := fun d hd => by
-      obtain ⟨t, ht, same⟩ := namesZ d hd
-      exact same ▸ rates t ht
-    by_cases old : ∃ e x, pick e = some x
-    · obtain ⟨x₀, B, liftB, cutoffB, truncB, backB, growthB, far, farRates, columnsB⟩ :=
-        oldPart S a pick items on A angular carried seed lifts old δ hδ
-      let B' := B.consOwn DZ rates namesZ sourcesZ safeZ (NumericalChartFrameCrossControl.cutoffControl controlZ)
-        (cross B J DZ rates angular namesZ sourcesZ controlZ)
-      have columns : ∃ far' : RateThreshold m, CommonFar A far' ∧ ∀ p i (u : ℝ), (A.test i).geometry.commonStart < u →
-          ForwardTarget A far' i u → GoodWindows (A.test i) (S.working a).controls.collarWindowConstant
-            (Icc (u - (S.working a).controls.safeIntervalLength) (u + (S.working a).controls.safeIntervalLength))
-            (packetRealSourcePath (A.test i)) ((S.good a).sets δ) u →
-          SafeColumn (B'.evaluation p i) (B'.bounds p).threshold (B'.bounds p).constant u := by
-        refine ⟨⟨DZ.threshold.comparisons ++ far.comparisons⟩, commonZ.append farRates, fun p i u after target good => ?_⟩
-        have second : ForwardTarget A far i u :=
-          ⟨target.1, target.2.1, fun d hd => target.2.2 d (List.mem_append_right _ hd)⟩
-        refine Fin.cases ?_ (fun y => ?_) p
-        · exact safeZ i u after fun d hd => target.2.2 d (List.mem_append_left _ hd)
-        · exact columnsB y i u after second good
-      choose M liftM agreeM truncM backM using fun e => occurrence a B' x₀ J (pick e) (items e) (paid e) (single e)
-        (fun h => alike e eZ h atZ) (seed e) (cuts e) (chosen e)
-        (fun h => ⟨ListMember.own B' (fun _ _ h => h) e.succ (growthB e), fun i => (liftB e i).trans (lifts 0 e i),
-          cutoffB e h, fun on => ⟨truncB e on, backB e on⟩⟩)
-        (fun h => ⟨ListMember.own B' (fun _ _ h => h) 0 growthZ, zedLift e, zedAgree e h,
-          fun _ => ⟨truncZ, backZ⟩⟩)
-      exact replyOfMembers lifts B' rates columns M liftM agreeM truncM backM
-    · have allZ (e : Fin (N + 1)) : pick e = none := by
-        rcases h : pick e with _ | x
-        · rfl
-        · exact (old ⟨e, x, h⟩).elim
-      let B₀ : OwnEstimates (⟨(S.working a).controls, Fin.elim0⟩ : ListRequest m n k 0 b) A
-          (Fin.elim0 : Fin 0 → FrameAtom C) :=
-        OwnEstimates.empty (C := C) (⟨(S.working a).controls, Fin.elim0⟩ : ListRequest m n k 0 b) A
-          (Fin.elim0 : Fin 0 → FrameAtom C)
-      let B' := B₀.consOwn DZ rates namesZ sourcesZ safeZ (NumericalChartFrameCrossControl.cutoffControl controlZ)
-        (cross B₀ J DZ rates angular namesZ sourcesZ controlZ)
-      have columns : ∃ far' : RateThreshold m, CommonFar A far' ∧ ∀ p i (u : ℝ), (A.test i).geometry.commonStart < u →
-          ForwardTarget A far' i u → GoodWindows (A.test i) (S.working a).controls.collarWindowConstant
-            (Icc (u - (S.working a).controls.safeIntervalLength) (u + (S.working a).controls.safeIntervalLength))
-            (packetRealSourcePath (A.test i)) ((S.good a).sets δ) u →
-          SafeColumn (B'.evaluation p i) (B'.bounds p).threshold (B'.bounds p).constant u := by
-        refine ⟨DZ.threshold, commonZ, fun p i u after target _ => ?_⟩
-        refine Fin.cases ?_ (fun y => y.elim0) p
-        exact safeZ i u after target.2.2
-      choose M liftM agreeM truncM backM using fun e => occurrence a B' c₀ J (pick e) (items e) (paid e) (single e)
-        (fun h => alike e eZ h atZ) (seed e) (cuts e) (chosen e)
-        (fun h => absurd h (by rw [allZ e]; simp))
-        (fun h => ⟨ListMember.own B' (fun _ _ h => h) 0 growthZ, zedLift e, zedAgree e h,
-          fun _ => ⟨truncZ, backZ⟩⟩)
-      exact replyOfMembers lifts B' rates columns M liftM agreeM truncM backM
-  · obtain ⟨x₀, B, liftB, cutoffB, truncB, backB, growthB, far, farRates, columnsB⟩ :=
-      oldPart S a pick items on A angular carried seed lifts (by
-        rcases h : pick 0 with _ | x
-        · exact (zed ⟨0, h⟩).elim
-        · exact ⟨0, x, h⟩) δ hδ
-    choose M liftM agreeM truncM backM using fun e => occurrence a B x₀ (items 0) (pick e) (items e) (paid e)
-      (single e) (fun h => (zed ⟨e, h⟩).elim) (seed e) (cuts e) (chosen e)
-      (fun h => ⟨ListMember.own B (fun _ _ h => h) e (growthB e), fun i => (liftB e i).trans (lifts 0 e i),
-        cutoffB e h, fun on => ⟨truncB e on, backB e on⟩⟩)
-      (fun h => (zed ⟨e, h⟩).elim)
-    exact replyOfMembers lifts B rates ⟨far, farRates, columnsB⟩ M liftM agreeM truncM backM
-
-/-- The reply of the longer list on every carried family in the angular rooms.
-Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,223–241,407–429`. -/
-theorem longReply (cross : OwnCrossLosses Z) (a : S.Answer) (c₀ : Fin v) {N : ℕ}
-    (pick : Fin (N + 1) → Option (Fin v)) (items : Fin (N + 1) → PacketRequest m n k b)
-    (paid : ∀ e, Paid S a (items e) (pick e)) (fitted : ∀ e, own.toOwnPlanRequests.Fitted S a (pick e) (items e))
-    (alike : ∀ e e', pick e = none → pick e' = none → items e = items e')
-    (on : S.On a {x | ∃ e, pick e = some x})
-    (A : ControlledPacketTests F b (S.working a).controls ι) (angular : A.InAngularRooms) (carried : V.carrier.Carries A)
-    (seed : ∀ e i, PacketFlagEvaluation (extendedList Y Z (pick e)).core ((A.withItems (items e)).test i))
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift)
-    (cuts : ∀ e, WorkingCuts (extendedList Y Z (pick e)).core ((S.working a).controls.withItems (items e)))
-    (chosen : ∀ e, Cuts (Z := Z) S a (items e) (pick e) (cuts e)) (δ : ℝ) (hδ : 0 < δ) :
-    ListReply (⟨(S.working a).controls, items⟩ : ListRequest m n k (N + 1) b) A (fun e => extendedList Y Z (pick e))
-      cuts seed (fun e => extendedGrowth G g (pick e)) fun _ => (S.good a).sets δ := by
-  obtain ⟨K, rates, regular⟩ :=
-    rateGapOrdinaryGrowth_of_first_vertical A (firstVerticalComparison_of_derivativeTaylor A)
-  exact (own.longReply_of_rates S cross a c₀ pick items paid fitted alike on (rateGapInput A K rates regular) angular
-    ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩ (rateGapInput_rates A rates regular) seed lifts
-    cuts chosen δ hδ).of_rates
 
 end OwnPlans
 
@@ -1408,179 +1155,13 @@ open OwnPlanRequests
 variable {Y : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ} {Z : FrameAtom C}
   {g : PacketRequest m n k b → ℝ} {V : ServedChart C} (own : OwnPlans V Z g) (S : ListAnswers V Y G)
 
-/-- A scalar with its own plans extends the answered requests of a list. An answer of the longer list is an answer of
-the old list, on a given old member and on the old members of a part, with the demands of each member.
-Source: `03-separation.tex:91–112,132–205,1107–1115,1211–1254`;
-`04-calculus.tex:34–77,95–158,223–241,245–354,407–432`. -/
-def extend (cross : OwnCrossLosses Z) (c₀ : Fin v) (place : Fin w → Option (Fin v))
-    (injective : Function.Injective place) :
-    ListAnswers V (fun e => extendedList Y Z (place e)) (fun e => extendedGrowth G g (place e)) :=
-  own.toOwnPlanRequests.extendWith S c₀ place injective (fun A => S.good A.inner)
-    (fun A {u} index on ι T angular carried seed lifts δ hδ => by
-      have single (e : Fin (u + 1)) := on.2 (index e) (mem_range_self e)
-      exact own.longReply S cross A.inner c₀ (fun e => place (index e)) (fun e => A.items (index e))
-        (fun e => (single e).1) (fun e => (single e).2)
-        (fun e e' h h' => congrArg A.items (injective (h.trans h'.symm)))
-        (S.on_subset _ _ _ (fun x ⟨e, h⟩ => Or.inr ⟨index e, mem_range_self e, h⟩) on.1) T angular carried seed lifts _
-        (fun e => own.toOwnPlanRequests.memberCuts_chosen S A.inner (A.items (index e)) (place (index e)) _ _ _) δ hδ)
-
 end OwnPlans
-
-/-- The law of a finite list passes to a scalar with its own plans over the chart of the list, over the same chart, the
-same neighbourhood and the same number of real jets.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`;
-`04-calculus.tex:34–77,90–158,223–241,245–354,407–432,663–673`. -/
-theorem FiniteListLaw.appendOwn {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ}
-    {Y : Fin v → FrameAtom C} (law : FiniteListLaw V near order Y) (c₀ : Fin v) (Z : FrameAtom C)
-    (marks : TerminalMarksFree Z.core.toPacketAtlas) (reads : ReadsAtMarks V.carrier V.mark Z.core)
-    (coherent : ∀ plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest Z.core R, PacketCoherence Z.core order plan)
-    (answers : ∃ g : PacketRequest m n k b → ℝ, (∀ P Q, P.SameGrowthShape Q → g P = g Q) ∧
-      Nonempty (OwnPlans V Z g))
-    (inside : Z.core.realDomain ⊆ C.realDomain) (pruned : ZeroPrefixPruned Z.core) :
-    FiniteListLaw V near order (Fin.snoc (α := fun _ => FrameAtom C) Y Z) := by
-  obtain ⟨service, backgrounds, old, readsOld, coherence, ⟨G, shape, ⟨S⟩⟩, insideOld, prunedOld⟩ := law
-  obtain ⟨g, shaped, ⟨own⟩⟩ := answers
-  have same : (Fin.snoc (α := fun _ => FrameAtom C) Y Z) = fun e => extendedList Y Z (finSuccEquivLast e) := by
-    funext e
-    refine Fin.lastCases ?_ (fun x => ?_) e
-    · rw [Fin.snoc_last, finSuccEquivLast_last]
-      rfl
-    · rw [Fin.snoc_castSucc, finSuccEquivLast_castSucc]
-      rfl
-  rw [same]
-  refine ⟨service, backgrounds, fun e => ?_, ⟨readsOld.1, fun e => ?_⟩, fun e plan => ?_,
-    ⟨fun e => extendedGrowth G g (finSuccEquivLast e), fun e P Q alike => ?_,
-    ⟨own.extend S (ownCrossLosses Z) c₀ finSuccEquivLast finSuccEquivLast.injective⟩⟩, fun e => ?_, fun e => ?_⟩
-  · rcases finSuccEquivLast e with _ | x
-    · exact marks
-    · exact old x
-  · rcases finSuccEquivLast e with _ | x
-    · exact reads
-    · exact readsOld.2 x
-  · have each : ∀ (q : Option (Fin v)) (plan : ∀ R : PacketRequest m n k b,
-        PlannedPacketRequest (extendedList Y Z q).core R), PacketCoherence (extendedList Y Z q).core order plan := by
-      rintro (_ | x) plan
-      · exact coherent plan
-      · exact coherence x plan
-    exact each _ plan
-  · have each : ∀ q : Option (Fin v), extendedGrowth G g q P = extendedGrowth G g q Q := by
-      rintro (_ | x)
-      · exact shaped P Q alike
-      · exact shape x P Q alike
-    exact each _
-  · rcases finSuccEquivLast e with _ | x
-    · exact inside
-    · exact insideOld x
-  · rcases finSuccEquivLast e with _ | x
-    · exact pruned
-    · exact prunedOld x
-
-/-- The law of a list over a frame passes to a scalar with its own plans over every chart of the frame, read at the
-marks of every chart and coherent at every number of real jets.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`;
-`04-calculus.tex:34–77,90–158,223–241,245–354,407–432,663–673`. -/
-theorem ListedLaw.appendOwn {Y : Fin v → FrameAtom C} (law : ListedLaw C Y) (Z : FrameAtom C)
-    (marks : TerminalMarksFree Z.core.toPacketAtlas)
-    (reads : ∀ V : ServedChart C, ReadsAtMarks V.carrier V.mark Z.core)
-    (coherent : ∀ (order : ℕ) (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest Z.core R),
-      PacketCoherence Z.core order plan)
-    (answers : ∀ V : ServedChart C, ∃ g : PacketRequest m n k b → ℝ, (∀ P Q, P.SameGrowthShape Q → g P = g Q) ∧
-      Nonempty (OwnPlans V Z g))
-    (inside : Z.core.realDomain ⊆ C.realDomain) (pruned : ZeroPrefixPruned Z.core) :
-    ListedLaw C (Fin.snoc (α := fun _ => FrameAtom C) Y Z) := by
-  obtain ⟨V, near, order, finite, rooms, regime, c₀, context⟩ := law
-  exact ⟨V, near, order, finite.appendOwn c₀ Z marks (reads V) (coherent order) (answers V) inside pruned, rooms,
-    regime, Fin.castSucc c₀, by rw [Fin.snoc_castSucc]; exact context⟩
 
 namespace ReserveDraft
 
 variable {Y : Fin v → FrameAtom C} {Z : FrameAtom C} {V : ServedChart C}
   {G : Fin v → PacketRequest m n k b → ℝ}
 
-set_option maxHeartbeats 1600000 in
-/-- The old occurrences read the literal selected reply with its safe columns. -/
-theorem PreparedListAnswers.oldPart (S : PreparedListAnswers V Y G) (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → Option (Fin v))
-    (items : Fin (N + 1) → PacketRequest m n k b) (on : S.On a {x | ∃ e, pick e = some x})
-    {W : PacketRequest m n k b} (reference : ControlledPacketTests F b W ι)
-    (fit : (S.admission a).Refines W) (order : (S.admission a).taylorOrder = W.taylorOrder)
-    (angular : reference.InAngularRooms) (carried : V.carrier.Carries reference) :
-    let A := reference.weaken ((refines_replyReference (S.working a).controls (S.reserve_nonnegative a)).trans fit) order
-    ∀ (seed : ∀ e i, PacketFlagEvaluation (extendedList Y Z (pick e)).core ((A.withItems (items e)).test i))
-      (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift)
-      (old : ∃ e x, pick e = some x) (δ : ℝ) (hδ : 0 < δ),
-    ∃ (x₀ : Fin v) (B : OwnEstimates ((S.working a).select fun e => (pick e).getD x₀) A fun e => Y ((pick e).getD x₀)),
-      (∀ e i, (B.evaluation e i).lift = (seed 0 i).lift) ∧
-      (∀ e (h : (pick e).isSome = true) i, CutoffSeedAgreement (B.evaluation e i) (oldSeed x₀ (pick e) h (seed e i))) ∧
-      (∀ e (on : S.On a {(pick e).getD x₀}) t ht,
-        ((B.bounds e).transition t ht).truncation = (S.cuts a _ on).truncation t ht) ∧
-      (∀ e (on : S.On a {(pick e).getD x₀}) l sign j t ht matchAt,
-        ((B.bounds e).background_transition l sign j t ht matchAt).truncation =
-          (S.cuts a _ on).backgroundTruncation l sign j t ht matchAt) ∧
-      (∀ e Q, Q.Refines ((S.working a).member ((pick e).getD x₀)) →
-        PacketLabelGrowth (A.withItems ((S.working a).items ((pick e).getD x₀))) (B.evaluation e) Q
-          (G ((pick e).getD x₀) Q)) ∧
-      ∃ far : RateThreshold m, CommonFar A far ∧ ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u →
-        ForwardTarget A far i u → GoodWindows (A.test i) (S.working a).controls.collarWindowConstant
-          (Icc (u - (S.working a).controls.safeIntervalLength) (u + (S.working a).controls.safeIntervalLength))
-          (packetRealSourcePath (A.test i)) ((S.good a).sets δ) u →
-        SafeColumn (B.evaluation e i) (B.bounds e).threshold (B.bounds e).constant u := by
-  classical
-  dsimp only
-  intro seed lifts old δ hδ
-  let A := reference.weaken ((refines_replyReference (S.working a).controls (S.reserve_nonnegative a)).trans fit) order
-  obtain ⟨e₁, x₁, at₁⟩ := old
-  have h₁ : (pick e₁).isSome = true := by rw [at₁]; rfl
-  let x₀ : Fin v := (pick e₁).getD x₁
-  let E₁ (e : Fin (N + 1)) (i : ι) : PacketFlagEvaluation (Y x₀).core ((A.withItems (items e)).test i) :=
-    flagWithItems (S := items e₁) (oldSeed x₁ (pick e₁) h₁ (seed e₁ i))
-  let index (e : Fin (N + 1)) : Fin v := (pick e).getD x₀
-  let flags (e : Fin (N + 1)) (i : ι) :
-      PacketFlagEvaluation (Y (index e)).core ((A.withItems ((S.working a).items (index e))).test i) :=
-    flagWithItems (S := items e) (oldFlag x₀ (pick e) (seed e i) (E₁ e i))
-  have flagLift (e : Fin (N + 1)) (i : ι) : (flags e i).lift = (seed 0 i).lift :=
-    oldFlag_lift x₀ (pick e) (seed e i) (E₁ e i) (lifts e 0 i)
-      ((oldSeed_lift x₁ (pick e₁) h₁ (seed e₁ i)).trans (lifts e₁ 0 i))
-  have used : S.On a (range index) := by
-    refine S.on_subset a _ _ ?_ on
-    rintro _ ⟨e, rfl⟩
-    show (pick e).getD x₀ ∈ {x | ∃ e, pick e = some x}
-    cases h : pick e with
-    | none =>
-      refine ⟨e₁, ?_⟩
-      show pick e₁ = some ((pick e₁).getD x₁)
-      rw [at₁]
-      rfl
-    | some x => exact ⟨e, h⟩
-  obtain ⟨B, liftB, cutoffB, truncB, backB, growthB, far, farRates, -, columnsB⟩ :=
-    S.reply_on_admission a index used reference fit order angular carried flags
-      (fun e e' i => (flagLift e i).trans (flagLift e' i).symm) δ hδ
-  refine ⟨x₀, B, fun e i => (liftB e i).trans (flagLift e i), fun e h i => ?_, fun e _ => truncB e,
-    fun e _ => backB e, growthB, far, farRates, fun e i u after target good => columnsB e i u after target good⟩
-  have agree : CutoffSeedAgreement (B.evaluation e i) (oldFlag x₀ (pick e) (seed e i) (E₁ e i)) := cutoffB e i
-  rwa [oldFlag_eq x₀ (pick e) h] at agree
-
-#print axioms PreparedListAnswers.oldPart
-
 end ReserveDraft
-
-#print axioms CrossLossBetween.mono
-#print axioms ownCrossLosses
-#print axioms OwnEstimates.consOwnWithColumns
-#print axioms OwnEstimates.consOwn
-#print axioms OwnEstimates.empty
-#print axioms replyOfMembersWithin
-#print axioms replyOfMembers
-#print axioms OwnPlanRequests.memberCuts_chosen
-#print axioms OwnPlanRequests.initialAnswer
-#print axioms OwnPlanRequests.laterAnswer
-#print axioms OwnPlanRequests.occurrence
-#print axioms OwnPlanRequests.oldPartWithin
-#print axioms OwnPlanRequests.oldPart
-#print axioms OwnPlans.longReply_of_rates
-#print axioms OwnPlans.longReply
-#print axioms OwnPlanRequests.extendWith
-#print axioms OwnPlans.extend
-#print axioms FiniteListLaw.appendOwn
-#print axioms ListedLaw.appendOwn
 
 end Hilbert16.CleanRoom.JointGrowth

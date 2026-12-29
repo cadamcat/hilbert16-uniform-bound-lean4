@@ -1,52 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRatios
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledResidualDirection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleSlope
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionUnit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessRead
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthGraph
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # Conditioning of the two first-order substitutions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,8 +59,6 @@ theorem inverse (formation : ScheduledPreparedFormationOn source) (uncut : D.NoC
   filter_upwards [(U.uncut uncut).source_inside, bound] with x hx h
   exact ⟨h.1, h.2.trans_eq (congrArg (fun w : ℝ => C * w⁻¹) (U.width x hx).symm)⟩
 
-#print axioms inverse
-
 end ScheduledThicknessOpening
 
 namespace ScheduledPromotionReplay.Calibrated.Solution
@@ -142,9 +97,6 @@ theorem inverse (formation : ScheduledPreparedFormationOn source) (uncut : D.NoC
   refine ⟨C, hC, ?_⟩
   filter_upwards [(G.uncut good).source_inside, bound] with x hx h
   exact ⟨h.1, h.2.trans_eq (congrArg (fun w : ℝ => C * w⁻¹) (G.width x hx).symm)⟩
-
-#print axioms width
-#print axioms inverse
 
 end ScheduledPromotionReplay.Calibrated.Solution
 

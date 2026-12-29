@@ -1,34 +1,8 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredChartReply
 import Hilbert16.CleanRoom.Calculus.MixedChargeChartLeaf
 import Hilbert16.CleanRoom.Calculus.ScheduledReadyChart
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The finite source classes of a charge chart -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.JointGrowth
 
@@ -51,7 +25,5 @@ theorem charge_measuredReadyPlans (X : MixedChargeChart G c₀ word A) (array : 
   exact ⟨Ev, Db, rate, join, lift, frame, truncations, backgrounds, cutoffs, control,
     fun i u after ready _ =>
       safe i u (((tests.test i).path_backstep.trans_eq (tests.test i).geometry_backstep.symm).trans_lt after) ready⟩
-
-#print axioms charge_measuredReadyPlans
 
 end Hilbert16.CleanRoom.JointGrowth

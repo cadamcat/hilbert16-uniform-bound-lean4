@@ -1,44 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredVisit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLaterWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRealizedInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthRatio
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # A strict monomial on the returned chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -60,7 +23,6 @@ variable {T Tag : Type} {m₀ k₀ n₀ m n k d : ℕ} {F₀ : FlagSignature m�
   {E : ScheduledPreparedEndpoint source} {V : C.VisibleCall} (R : V.Past E)
 
 open Hilbert16.FlagSequences ScheduledComparedLift
-
 
 namespace Terminal.Records
 
@@ -114,32 +76,6 @@ theorem realized_limit (formation : ScheduledPreparedFormationOn source) (pos : 
   rw [one_mul] at both
   exact both.congr fun b => div_mul_div_cancel₀ (Real.exp_pos _).ne'
 
-/-- The monomial used for the next thickness agrees on the
-entire lower product with the earlier realized width. Its
-numerical comparison is at the selected physical hits.
-Source: `05-elimination.tex:636–658,870–898,984–1016`. -/
-theorem later (formation : ScheduledPreparedFormationOn source) (ok : E.NoCut) (pos : 0 < μ)
-    (same : HEq (exponentCoordinates I.position.before.m μ) (exponentCoordinates D.chart.m D.exponent))
-    {a : ℕ} (depth : 1 ≤ a) (accuracy : J.Accurate a) :
-    ∃ ν : FlagExponent E.m, 0 < ν ∧
-      (∀ x ∈ E.field.core.realDomain, E.field.monomial ν x =
-        R.position.before.field.monomial (raiseExponent J.g.node μ) (R.position.input x)) ∧
-      Tendsto (fun b => E.field.monomial ν (E.anchors.point b) / J.ρ b) atTop (𝓝 1) := by
-  have positive := raiseExponent_strictMono J.g.node pos
-  change raiseExponentAdd J.g.node 0 < _ at positive
-  rw [map_zero] at positive
-  obtain ⟨ν, high, read, _⟩ := scheduled_later_width (E := E) R.position R.member positive
-  refine ⟨ν, high, read, (J.realized_limit formation pos same depth accuracy).congr' ?_⟩
-  have atInput := (E.chain.suffix_balls ok R.position R.member).near_samples.tendsto_source R.position.strict
-  filter_upwards [atInput.eventually J.reads] with b h
-  exact congrArg (· / J.ρ b) ((read _ (E.anchors.admissible b)).trans (h.self_of_nhds.monomial μ)).symm
-
-
 end Terminal.Records
-
-#print axioms Terminal.Records.choose_exponent
-#print axioms Terminal.Records.initial_limit
-#print axioms Terminal.Records.realized_limit
-#print axioms Terminal.Records.later
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
 import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.LeftSlackSteps
 import Hilbert16.CleanRoom.Calculus.LowerEndFromFloor
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Numerical readiness throughout entering windows
 
 A common numerical threshold at the trial's complex column pays a
@@ -18,7 +8,6 @@ The reserve is measured from the trial's cut.
 Source: `02-flags.tex:288–336,389–419`;
 `03-separation.tex:149–172`; `04-calculus.tex:46–77,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -76,8 +65,5 @@ theorem controlledFamily_ready_entering_window_of_explicit (A : ControlledPacket
         gate.Ready (A.test i).path v → ∀ t, v - span ≤ t → H.Ready (A.test i).path t
   := controlledFamily_ready_entering_window_using A
     (fun h₀ h => LeftSlack.back_consecutive_of_explicit shape h₀ h explicit) span0 common
-
-#print axioms controlledFamily_ready_entering_window
-#print axioms controlledFamily_ready_entering_window_of_explicit
 
 end Hilbert16.CleanRoom

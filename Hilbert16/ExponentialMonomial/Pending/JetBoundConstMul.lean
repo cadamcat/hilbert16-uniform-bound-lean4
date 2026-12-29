@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.PacketCalculus.LiftedDerivatives
 namespace Hilbert16.ExponentialMonomial
 
 open Hilbert16.Blueprint Hilbert16.PacketCalculus

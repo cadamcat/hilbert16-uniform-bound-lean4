@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Tools.AffineAddedRows
-import Hilbert16.CleanRoom.Tools.AffineInsertionShape
 import Hilbert16.CleanRoom.Tools.NormalizedSaturationTrace
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-! # The single unprotected residual in the actual saturation
 
 Every originally protected free node is kept. Each logarithm
@@ -13,7 +7,6 @@ residual, either replacing it by its one free child or ending in
 an ordinary residual. Source: `02-flags.tex:120–158,159–188`,
 `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -129,8 +122,5 @@ theorem RetainingTrace.singleResidual {m k n : ℕ} {F : FlagSignature m k} {A :
       exact fixed i hi
     obtain ⟨last,second⟩ := ihAfter middle keptAfter
     exact ⟨last,SingleResidualTrace.trans first second⟩
-
-#print axioms SingleResidualTrace.free_origin
-#print axioms RetainingTrace.singleResidual
 
 end Hilbert16.FlagSequences

@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorAnalytic
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryRoomStrips
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Differentiated Taylor control of exponential ordinary probes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -103,8 +96,5 @@ theorem OrdinaryDerivativeTaylor.of_exponential {m n k : ℕ} {F : FlagSignature
   OrdinaryDerivativeTaylor.of_exponentialOnRooms (fun i => (tests i).ordinary)
     (fun i s j => ((tests i).geometry.room s j).domain) δ center offset D B L hB rate size exponent value
     (fun i _ _ _ _ inside => (strips i).verticalSegment inside) M
-
-#print axioms OrdinaryDerivativeTaylor.of_exponentialOnRooms
-#print axioms OrdinaryDerivativeTaylor.of_exponential
 
 end Hilbert16.Blueprint

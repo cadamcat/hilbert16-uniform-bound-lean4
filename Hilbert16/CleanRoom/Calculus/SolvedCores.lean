@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.CalculatedArrays
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.ListLaw
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.LabelBandDomains
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RegionCalculus
 import Hilbert16.OrdinaryPacketPackages.Sharp.Core
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.LabelBandDomains
 /-! # The cores of a solved list with one global cutoff
 
 The solved scalars are read with one global logistic cutoff and with chosen ordinary domains of their items. These cores are
@@ -42,7 +13,6 @@ cutoffs or about the domains of its items. A served chart of a frame is one of e
 list reads the frame alone.
 Source: `03-separation.tex:91–112,174–205`; `04-calculus.tex:46–77,210–241,905–1004,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -73,17 +43,6 @@ def listedCore {T : Type} (K : PacketCore T F n b) (tag : T) (direction : Fin (n
         (labelBandDomains_valid lists.use lists.use_open x U)
     useDomains_open := lists.use_open
     transitionDomains_budget := lists.transition_budget }
-
-/-- The ordinary room of a solved label covers its main band use. -/
-theorem listedCore_label_band {T : Type} (K : PacketCore T F n b) (tag : T)
-    (direction : Fin (n + k)) (lists : ItemDomainLists m n b)
-    (x : Bool × PacketLabel m) (h : x.2.1.val < m) (U : Set (ComplexSpace n))
-    (used : U ∈ (listedCore K tag direction lists).useDomains
-      ⟨x.1, x.2, none, ⟨x.2.1.val, h⟩, .band⟩) :
-    U ∈ (listedCore K tag direction lists).labelDomains x :=
-  List.mem_append_right _ (labelBandDomains_mem lists.use x h U used)
-
-#print axioms listedCore_label_band
 
 /-- A pulled slot stays one with a global cutoff and with other ordinary domains of its items.
 Source: `04-calculus.tex:210–241,905–953,1068–1105`. -/
@@ -126,9 +85,6 @@ structure SameFrame (C D : PacketCore T F n b) : Prop where
   freeDomain : C.freeDomain = D.freeDomain
   realDomain : D.realDomain ⊆ C.realDomain
 
-theorem listedCore_frame (K : PacketCore T F n b) (tag : T) (direction : Fin (n + k)) (lists : ItemDomainLists m n b) :
-    SameFrame K (listedCore K tag direction lists) := ⟨rfl, rfl, rfl, rfl, rfl, subset_rfl⟩
-
 /-- A scalar over a frame is one over every core with this frame. -/
 def SameFrame.atom (h : SameFrame C D) (Y : FrameAtom C) : FrameAtom D where
   core := Y.core
@@ -160,55 +116,6 @@ theorem SameFrame.carries (h : SameFrame C D) {V : ServedChart C} {W : PacketReq
     {A : ControlledPacketTests F b W ι} (carried : (h.chart V).Carries A) : V.Carries A :=
   ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩
 
-/-- The estimates of scalars over one frame are estimates over every core with this frame. -/
-def SameFrame.estimates (h : SameFrame C D) {W : PacketRequest m n k b} {A : ControlledPacketTests F b W ι}
-    {Y : Fin s → FrameAtom C} {seed : ∀ e i, PacketEvaluation (Y e).core (A.test i)}
-    {Good : ∀ (R : PacketRequest m n k b) (T : PacketTest F n b R) (e : Fin s), PacketEvaluation (Y e).core T → Prop}
-    (J : FrameEstimates A s Y seed Good) : FrameEstimates A s (fun e => h.atom (Y e)) seed Good where
-  evaluation := J.evaluation
-  same_lifts := J.same_lifts
-  good_evaluation := J.good_evaluation
-  growthBound := J.growthBound
-  growth := J.growth
-  bounds := J.bounds
-  commonThreshold := J.commonThreshold
-  common_threshold_expressions := J.common_threshold_expressions
-  common_comparisons_diverge := J.common_comparisons_diverge
-  bounds_ready := J.bounds_ready
-  crossJoinWeight := J.crossJoinWeight
-  crossJoinWeight_nonnegative := J.crossJoinWeight_nonnegative
-  cross_loss := J.cross_loss
-  cross_join_room := J.cross_join_room
-  common_join_room := J.common_join_room
-  common_safe_columns := J.common_safe_columns
-
-/-- The law of a list over a served chart holds over every core with the frame of the chart.
-Source: `03-separation.tex:91–205,1107–1115`; `04-calculus.tex:34–77,95–134,223–241`. -/
-theorem SameFrame.servedLaw (h : SameFrame C D) {V : ServedChart C} {Y : Fin s → FrameAtom C} (law : ServedLaw V Y) :
-    ServedLaw (h.chart V) fun e => h.atom (Y e) := by
-  obtain ⟨growth, shape, ⟨Q⟩⟩ := law
-  refine ⟨growth, shape, ⟨{
-    Answer := Q.Answer
-    working := Q.working
-    On := Q.On
-    on_subset := Q.on_subset
-    cuts := Q.cuts
-    ordinary := Q.ordinary
-    initial := Q.initial
-    later := Q.later
-    good := Q.good
-    columns := Q.columns
-    estimates := ?_ }⟩⟩
-  intro a t index on ι A angular carried seed lifts agree
-  obtain ⟨far, common, E, J, rest⟩ := Q.estimates a index on ι A angular (h.carries carried) seed lifts agree
-  exact ⟨far, common, E, h.estimates J, rest⟩
-
 end Rebase
-
-#print axioms listedCore
-#print axioms listedCore_slot
-#print axioms listedCore_calculated
-#print axioms listedCore_backgrounds
-#print axioms SameFrame.servedLaw
 
 end Hilbert16.CleanRoom.Series

@@ -1,35 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-! # Joint recut of datum laws at requests fixed by the cuts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -172,29 +146,6 @@ theorem jointLaw_recut (j : Fin n) {U : Set (Space n)} {V : Set (Space k)}
   let room := fun e => productOfInside (inside e) nonempty
   exact jointLaw_on_product_of_coordinate j D room (fun _ => rfl) points old
 
-/-- With no ordinary coordinates, refinement leaves the slack of a point room
-unbounded, so fixed points of the ball cut do not contain all refinements of
-a single request. -/
-theorem zero_dimensional_cut_not_cofinal {b₀ : Space 0}
-    {C₀ : PacketCore Tag F 0 b₀} (D : ProductRoom C₀) (L : PacketRequest m 0 k b₀) :
-    ∃ Q : PacketRequest m 0 k b₀, L.Refines Q ∧ D.cut Q ≠ Q := by
-  let O : OrdinaryRoom 0 b₀ :=
-    { L.ordinary with
-      slack := D.radius + 1
-      slack_positive := by linarith [D.radius_pos]
-      slack_ball := by
-        intro x hx y hy
-        have eq : y = fun i => (b₀ i : ℂ) := Subsingleton.elim _ _
-        rw [eq]
-        exact L.ordinary.closure_inside (subset_closure L.ordinary.contains_germ) }
-  refine ⟨requestWithRoom L O, refines_requestWithRoom (L.refines_refl) _ _
-    Subset.rfl Subset.rfl, ?_⟩
-  intro eq
-  have slack := congrArg (fun Q => Q.ordinary.slack) eq
-  change min (D.radius + 1) D.radius = D.radius + 1 at slack
-  rw [min_eq_right (by linarith)] at slack
-  linarith
-
 private theorem value_eq_on_frame {g g' : LiftedFunction Tag (n + k)} {l l' : Tag}
     {x : ComplexSpace (n + k)} (function : g = g') (lift : l = l')
     (a : RepresentativeAt g l x) (a' : RepresentativeAt g' l' x) : a.value = a'.value := by
@@ -241,11 +192,5 @@ theorem jointLaw_recut_of_context_regime (j : Fin n) {U : Set (Space n)} {V : Se
     JointLaw (recut C U V context) (fun e => recutAtom (Y e) context (inside e)) :=
   jointLaw_recut j context inside ⟨_, (B.admissible 0).2⟩
     (fun e => frame_recut_regime (Y e) context (inside e) B) old
-
-#print axioms jointLaw_on_product
-#print axioms jointLaw_on_product_of_coordinate
-#print axioms jointLaw_recut
-#print axioms zero_dimensional_cut_not_cofinal
-#print axioms jointLaw_recut_of_context_regime
 
 end Hilbert16.CleanRoom.JointGrowth

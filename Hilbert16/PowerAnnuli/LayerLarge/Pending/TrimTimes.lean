@@ -1,16 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LongSubarc
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
 import Hilbert16.PowerAnnuli.LogBase
 import Hilbert16.PowerAnnuli.Pending.UnitClockDynamics
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # Trim times of weight increment `Δ`: `ly_trim_times`
 -/

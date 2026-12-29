@@ -1,26 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Overlay
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Values
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRawJets
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateValueFacts
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandAnalytic
 /-! # Request-level growth of the coordinate leaf -/
 
 noncomputable section

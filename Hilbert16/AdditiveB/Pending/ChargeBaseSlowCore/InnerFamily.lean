@@ -1,10 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.AnchorTaylor
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerLateral
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
 /-!
 # Inner factors from analytic, bounded, anchor-stable families with an inner expansion
 
@@ -254,43 +248,6 @@ private lemma inf_disc_cap {d : ℕ} (hd : 0 < d) {r x R : ℝ} (hr : 0 < r) (hx
   constructor
   · linarith
   · exact inf_cap_of_lt hd hx hR (by linarith)
-
-/-- Reading the Cauchy estimate for the increment at the dyadic anchors `2^j`, `2^(j+1)`:
-the increment is analytic on the disc of radius `2 · infS` and bounded by `M` on the circle of radius `infS`. -/
-private lemma inf_increment {d : ℕ} (hd : 0 < d) {r G A c P : ℝ} (hr : 0 < r) (hc : 0 < c)
-    {Qs : ℂ → Prop} {F : ℝ → ℂ → ℂ → ℂ}
-    (hFan : ∀ (R : ℝ) (q : ℂ), 1 ≤ R → Qs q → ‖q‖ < 2 * R → ∀ ρ : ℝ,
-      (∀ ζ : ℂ, ‖ζ‖ < ρ → ‖ζ‖ < 2 * r ∧ ‖ζ‖ ^ d * R < 128 * ‖q‖) →
-      DifferentiableOn ℂ (F R q) (Metric.ball 0 ρ))
-    (hFst : ∀ (R R' : ℝ) (q ζ : ℂ), 1 ≤ R → R ≤ R' → R' ≤ 2 * R → Qs q → ‖q‖ < 2 * R →
-      ‖ζ‖ < 2 * r → ‖ζ‖ ^ d * R' < 128 * ‖q‖ →
-      ‖F R q ζ - F R' q ζ‖ ≤ A * (1 + R) ^ P * Real.exp (-c * R))
-    {q : ℂ} (hq : Qs q) (hq2 : 2 ≤ ‖q‖) (j : ℕ) (hj : ‖q‖ < 2 * 2 ^ j) :
-    DifferentiableOn ℂ (fun ζ => F (2 ^ (j + 1)) q ζ - F (2 ^ j) q ζ)
-        (Metric.ball 0 (2 * infS d r ‖q‖ (2 ^ (j + 1)))) ∧
-      (∀ ζ : ℂ, ‖ζ‖ < 2 * r → ‖ζ‖ ^ d * (2 : ℝ) ^ (j + 1) < 128 * ‖q‖ →
-        ‖F (2 ^ (j + 1)) q ζ - F (2 ^ j) q ζ‖ ≤ A * (1 + (2 : ℝ) ^ j) ^ P * Real.exp (-c * 2 ^ j)) := by
-  have hx : (0 : ℝ) < ‖q‖ := by linarith
-  have h2j : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
-  have hpos1 : (0 : ℝ) < 2 ^ (j + 1) := by positivity
-  have hpos0 : (0 : ℝ) < 2 ^ j := by positivity
-  have hle1 : (2 : ℝ) ^ j ≤ 2 ^ (j + 1) := pow_le_pow_right₀ (by norm_num) (Nat.le_succ j)
-  have hle2 : (2 : ℝ) ^ (j + 1) ≤ 2 * 2 ^ j := by rw [pow_succ]; linarith
-  have hq1 : ‖q‖ < 2 * (2 : ℝ) ^ (j + 1) := by linarith
-  have hdiff : DifferentiableOn ℂ (fun ζ => F (2 ^ (j + 1)) q ζ - F (2 ^ j) q ζ)
-      (Metric.ball 0 (2 * infS d r ‖q‖ (2 ^ (j + 1)))) := by
-    have hA := hFan (2 ^ (j + 1)) q (by nlinarith) hq hq1 (2 * infS d r ‖q‖ (2 ^ (j + 1)))
-      (fun ζ hζ => inf_disc_cap hd hr hx hpos1 hζ)
-    have hB := hFan (2 ^ j) q h2j hq hj (2 * infS d r ‖q‖ (2 ^ (j + 1)))
-      (fun ζ hζ => by
-        obtain ⟨h1, h2⟩ := inf_disc_cap hd hr hx hpos1 hζ
-        refine ⟨h1, ?_⟩
-        have hζ0 : 0 ≤ ‖ζ‖ ^ d := pow_nonneg (norm_nonneg ζ) d
-        nlinarith)
-    exact hA.sub hB
-  refine ⟨hdiff, fun ζ hζ2 hζc => ?_⟩
-  rw [norm_sub_rev]
-  exact hFst (2 ^ j) (2 ^ (j + 1)) q ζ h2j hle1 hle2 hq hj hζ2 hζc
 
 /-- The inverse working radius at the dyadic anchor `2^(j+1)` is at most `(2/r + 4) (1 + 2^j)`. -/
 private lemma inf_sigma_inv_le {d : ℕ} (hd : 0 < d) {r x : ℝ} (hr : 0 < r) (hx : 2 ≤ x) (j : ℕ) :
@@ -1403,7 +1360,6 @@ private lemma inf_rem_big {d : ℕ} (hd : 0 < d) {r G A c P : ℝ} (hr : 0 < r) 
   rw [e1, e2]
   linarith [htri1, htri2, hi, hTK, htail, hBbound]
 
-
 /-- The infinite-anchor coefficients are bounded uniformly in the clock. -/
 private lemma inf_jet_norm_le {d : ℕ} (hd : 0 < d) {r G A c P : ℝ} (hr : 0 < r) (hc : 0 < c) (hG : 0 ≤ G)
     {Qs : ℂ → Prop} {F : ℝ → ℂ → ℂ → ℂ}
@@ -1715,7 +1671,6 @@ private lemma inf_an_analyticOnNhd_of_tendsto {a : ℕ} {U : Set (ℂ × Complex
   rw [heq] at key
   exact key
 
-
 /-- The infinite-anchor coefficients are analytic jointly in the clock and the ordinary variable, on the inner room
 times the bounded room, as locally uniform limits of analytic dyadic coefficients. -/
 private lemma inf_jet_analytic {a d : ℕ} (hd : 0 < d) {r c : ℝ} (hr : 0 < r) (hc : 0 < c)
@@ -1806,7 +1761,6 @@ private lemma inf_jet_analytic {a d : ℕ} (hd : 0 < d) {r c : ℝ} (hr : 0 < r)
   intro p hp
   obtain ⟨m, hm⟩ := hmem p hp
   exact hJana m p hm
-
 
 /-- A family `F R q z w` analytic on the capped domains, uniformly bounded, stable under neighbouring anchors and with an optimal inner
 expansion is the inner function of an inner factor.
@@ -2097,6 +2051,5 @@ theorem exists_slowChargeInner_of_family {a : ℕ} {d : ℕ} (hd : 0 < d) {r θ�
             have : (KJ α + constant * (2 / r + 2) ^ α) ≤ (KJ α + constant * (2 / r + 2) ^ α + 1) := by linarith
             exact mul_le_mul_of_nonneg_right this hexp_nonneg
         _ = constant' * Real.exp (-(decay' * ‖q‖)) := by rfl }, fun R q z w => rfl⟩
-
 
 end Hilbert16.AdditiveB

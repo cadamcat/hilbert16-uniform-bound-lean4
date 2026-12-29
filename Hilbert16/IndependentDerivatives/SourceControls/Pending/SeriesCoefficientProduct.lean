@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.ArithmeticBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledProductTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
 import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.IndependentDerivatives.SourceControls.InstalledProductTransport
+import Hilbert16.IndependentDerivatives.SourceControls.ArithmeticBackstep
 /-! # Source controls for coefficient operations in band series
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:245–313,356–402,403–489.

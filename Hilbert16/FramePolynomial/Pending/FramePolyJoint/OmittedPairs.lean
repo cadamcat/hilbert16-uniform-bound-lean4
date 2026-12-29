@@ -1,24 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FringeEvaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceChildGrowth
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceExpansions
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.SourceProductFactorSources
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceProductExpansions
-import Hilbert16.PacketCalculus.SourceProductPairs
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Actual source child pairs omitted by a product truncation
 

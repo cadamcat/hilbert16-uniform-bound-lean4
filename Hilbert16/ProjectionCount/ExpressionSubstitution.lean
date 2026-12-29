@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.Barrier
-import Hilbert16.ProjectionCount.ExpressionAnalytic
 import Hilbert16.ProjectionCount.ExpressionDeterminant
 /-!
 # Substitution of retained differential expressions
@@ -185,8 +184,3 @@ theorem translate_eval (σ : ExpressionSubstitution T S extra more)
 end ExpressionSubstitution
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.linearMapExpression_eval
-#print axioms Hilbert16.ProjectionCount.ExpressionSubstitution.translate_regularAt_eval
-#print axioms Hilbert16.ProjectionCount.ExpressionSubstitution.translate_regularAt
-#print axioms Hilbert16.ProjectionCount.ExpressionSubstitution.translate_eval

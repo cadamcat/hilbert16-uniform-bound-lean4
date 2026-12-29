@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedDependentLogDisk
 /-! # The prepared disks of actual dependent logarithms and gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,9 +79,5 @@ theorem BandDetermination.dependentGap_bound_on_preparedDisk (D : BandDeterminat
   exact BandDetermination.affineLog_bound_on_preparedDisk D (fun l => F.coefficient i l - F.coefficient j l)
     (fun w => D.background w i - D.background w j) c positive Cnonnegative gapLarge past realHit realBackground
     removed ordering leading power cutoff analytic laterBounds boundedBackground z hz
-
-#print axioms BandDetermination.dependentGap_eq_affine
-#print axioms BandDetermination.dependentRow_bound_on_preparedDisk
-#print axioms BandDetermination.dependentGap_bound_on_preparedDisk
 
 end Hilbert16.CleanRoom

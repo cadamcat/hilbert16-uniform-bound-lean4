@@ -1,34 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedWordData
 import Hilbert16.CleanRoom.Calculus.DerivativeExactFamily
-import Hilbert16.CleanRoom.Calculus.DerivativeRateReply
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.DerivHistories
-import Hilbert16.IndependentDerivatives.Pending.DerivForwardFamilies
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Selected derivatives of a prepared family
 
 Attach each derivative history to the base answer that was used for its
@@ -37,7 +9,6 @@ remain those of the selected base tests.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:46–77,245–313`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -172,12 +143,6 @@ theorem admits_on_rates (a : PreparedDerivativeAnswer P K) (S : ControlledHistor
     (a.family cover cutoffs reads S h).evaluation L₀ (derivGrowthBound D K L₀) at transported
   rw [same] at transported
   exact PacketLabelGrowth.of_sameShape (L' := L₀) ⟨rfl, rfl, rfl, rfl⟩ transported
-
-#print axioms admits_exact
-#print axioms admits_tail
-#print axioms admits_growth
-#print axioms admits_certified
-#print axioms admits_on_rates
 
 end PreparedDerivativeAnswer
 

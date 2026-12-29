@@ -1,15 +1,7 @@
 import Hilbert16.AdditiveA.LateralFiber
 import Hilbert16.AdditiveA.LateralGraph
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveA.Pending.LateralFieldRoom
 import Hilbert16.AdditiveA.Pending.LateralInverse
-import Hilbert16.AdditiveA.Pending.LateralProfileRoom
 import Hilbert16.AdditiveA.Pending.StandardGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The lateral linearization of the damped additive equation
 
@@ -108,7 +100,5 @@ theorem additive_a_lateral_linearization_proof :
   · change κ D ≤ G.tilt
     rw [hG.2.2.1]
     exact hκsmall
-
-#print axioms additive_a_lateral_linearization_proof
 
 end Hilbert16.Blueprint.Packages

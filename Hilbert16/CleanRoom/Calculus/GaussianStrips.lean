@@ -1,23 +1,12 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorAnalytic
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EarlierAnchor
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantCompact
-import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantConstraint
-import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantDeriv
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.GaussianControls
+import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantConstraint
 import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.GaussianRoomBound
-import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.GermProbeScalars
+import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.GaussianSquares
 /-! # Strip tests through real ordinary points on one Gaussian profile
 
 Real ordinary points of a bounded room are values of strip tests which return to the ordinary point. The offset of every
@@ -25,7 +14,6 @@ test is carried by one scalar Gaussian of small rate about a given centre. The r
 centre from zero, so the positive real jets are small far out, with one modulus for the whole family.
 Source: `02-flags.tex:338–364`; `04-calculus.tex:46–57,704–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -273,9 +261,5 @@ theorem exists_gaussianStrips (room : OrdinaryRoom n b) :
       rw [positiveJet i j a low u, norm_mul, Complex.norm_real]
       exact mul_le_mul (offset i j) ((control a).positive_jet_small i a low le_rfl u (real_mem i u)) (norm_nonneg _) M0
   · exact norm_deriv_expInterpolant_le b (x i) (δPositive i) (δle i) (offset i) (centre i) thin
-
-#print axioms GaussianProfile.controls
-#print axioms GaussianProfile.taylor
-#print axioms exists_gaussianStrips
 
 end Hilbert16.CleanRoom

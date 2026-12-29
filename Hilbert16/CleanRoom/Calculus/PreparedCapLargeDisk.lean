@@ -1,10 +1,7 @@
 import Hilbert16.CleanRoom.Calculus.PreparedCapCorrectionDisk
-import Hilbert16.CleanRoom.Calculus.PreparedDependentDisk
 import Hilbert16.CleanRoom.Calculus.PreparedDiskRescale
-import Hilbert16.CleanRoom.Calculus.PreparedEntireCapRegimes
 /-! # The prepared disk of a large capped gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,7 +68,5 @@ theorem preparedCapLarge_bound_on_disk {L : ℂ → ℂ} {center : ℂ} {f x y C
         simpa only [pow_one] using pow_le_pow_right₀ one (show 1 ≤ power + 3 by omega))
     exact one_div_le_one_div_of_le (by norm_num) pay
   exact norm_entireCap_of_small_displacement xNonnegative yPositive centerClose close
-
-#print axioms preparedCapLarge_bound_on_disk
 
 end Hilbert16.CleanRoom

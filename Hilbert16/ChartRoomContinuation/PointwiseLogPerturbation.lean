@@ -3,7 +3,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonLogRates
 /-! # Pointwise perturbation of triangular logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -91,7 +90,5 @@ theorem logarithm_sub_le_of_weighted_children
             add_le_add_right base _
           _ = C ^ (step + 1) * P.rate i z.re * B := by rw [pow_succ]; dsimp [factor, C]; ring
   exact bound m i ji (by omega)
-
-#print axioms logarithm_sub_le_of_weighted_children
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

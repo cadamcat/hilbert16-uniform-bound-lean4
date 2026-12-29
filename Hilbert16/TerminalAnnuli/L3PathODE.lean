@@ -1,22 +1,7 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
 import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3PathCalc
+import Hilbert16.TerminalAnnuli.LogRecovery
 import Hilbert16.TerminalAnnuli.L3PathIdent
 import Hilbert16.TerminalAnnuli.L3Recover
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # The straightened logarithmic equation along actual paths
 
@@ -196,8 +181,5 @@ theorem path_ode (aq βq : Fin r → ℚ) (hβq : ∀ j, (βq j : ℝ) = T.β j)
   simp
 
 end L3Setup
-
-#print axioms L3Setup.slowCurve_eq
-#print axioms L3Setup.path_ode
 
 end Hilbert16.TerminalAnnuli

@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedGeneratorJetLift
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.GeneratorJets.CoreDefs
-import Hilbert16.MatchingSystems.TerminalCalculus
+import Hilbert16.Blueprint.Matching.JetLifts.BoundedGeneratorJetLift
 /-!
 # Helper statements for the bounded terminal generator-jet compiler.
 
@@ -33,78 +22,7 @@ variable {a n m extra : ℕ} {S : Blueprint.OpenSystem a n m}
 
 /-! ## Word bounds and projection jets (core) -/
 
-/-- C1a: one symbolic partial derivative raises primitive order by ≤ 1. -/
-def partialDerivOrderStatement : Prop :=
-  ∀ {D calls : ℕ} {P : Fin calls → Blueprint.PrimitiveCall D}
-    (e : Blueprint.TerminalExpression P) (i : Fin D),
-    (Hilbert16.MatchingSystems.TerminalExpression.partialDeriv i e).primitiveOrder ≤
-      e.primitiveOrder + 1
-
-/-- C1b: iterated symbolic derivatives along `w` raise order by ≤ `w.length`. -/
-def iteratedPartialDerivOrderStatement : Prop :=
-  ∀ {D calls : ℕ} {P : Fin calls → Blueprint.PrimitiveCall D}
-    (e : Blueprint.TerminalExpression P) (w : List (Fin D)),
-    (partialFold e w).primitiveOrder ≤ e.primitiveOrder + w.length
-
-/-- C1c: iterated derivatives stay inside the used calls. -/
-def iteratedPartialDerivCallsStatement : Prop :=
-  ∀ {D calls : ℕ} {P : Fin calls → Blueprint.PrimitiveCall D}
-    (e : Blueprint.TerminalExpression P) (w : List (Fin D)),
-    (partialFold e w).usedCalls ⊆ e.usedCalls
-
-/-- C2a: big-coordinate jets of `F ∘ S.original` with only old indices are
-small jets. -/
-def projectionJetOldStatement : Prop :=
-  ∀ (F : Blueprint.Space (a + n) → ℝ) (w : List (Fin (a + n + extra)))
-    (x : Blueprint.Space (a + n + extra)),
-    (∀ j ∈ w, ∃ i : Fin (a + n), Fin.castAdd extra i = j) →
-    ∃ w' : List (Fin (a + n)), w'.length = w.length ∧
-      Blueprint.independentJet w (fun z => F (S.original extra z)) x =
-        Blueprint.independentJet w' F (S.original extra x)
-
-/-- C2b: a jet in an extra direction of a function constant in that block is `0`. -/
-def projectionJetExtraStatement : Prop :=
-  ∀ (F : Blueprint.Space (a + n) → ℝ) (w : List (Fin (a + n + extra)))
-    (x : Blueprint.Space (a + n + extra)),
-    (∃ j ∈ w, ∀ i : Fin (a + n), Fin.castAdd extra i ≠ j) →
-    Blueprint.independentJet w (fun z => F (S.original extra z)) x = 0
-
-/-- M7: every short word is in `wordsThrough`. -/
-def wordsThroughMemStatement : Prop :=
-  ∀ {r : ℕ} (w : List (Fin r)) (N : ℕ), w.length ≤ N → w ∈ Blueprint.wordsThrough r N
-
 /-! ## Regular graph combinators (mechanical) -/
-
-/-- M1: pullback of a regular graph along a continuous linear map is regular. -/
-def pullbackGraphStatement : Prop :=
-  ∀ {N p k : ℕ} (g : Blueprint.RegularGraph p k)
-    (L : Blueprint.Space N →L[ℝ] Blueprint.Space p),
-    ∃ h : Blueprint.RegularGraph N k,
-      h.base = L ⁻¹' g.base ∧
-      (∀ x, h.branch x = g.branch (L x)) ∧
-      (∀ z, h.equation z = g.equation
-        (Fin.append (L (fun i => z (Fin.castAdd k i))) (fun j => z (Fin.natAdd N j))))
-
-/-- M2: binary product of regular graphs over one base is regular. -/
-def productGraphStatement : Prop :=
-  ∀ {N k₁ k₂ : ℕ} (g₁ : Blueprint.RegularGraph N k₁) (g₂ : Blueprint.RegularGraph N k₂),
-    ∃ h : Blueprint.RegularGraph N (k₁ + k₂),
-      h.base = g₁.base ∩ g₂.base ∧
-      (∀ x, h.branch x = Fin.append (g₁.branch x) (g₂.branch x))
-
-/-- M2fam: finite product of regular graphs over one base is regular. -/
-def productFamilyGraphStatement : Prop :=
-  ∀ {N : ℕ} {ι : Type} [Fintype ι] (k : ι → ℕ)
-    (g : ∀ i, Blueprint.RegularGraph N (k i)),
-    ∃ (K : ℕ) (h : Blueprint.RegularGraph N K),
-      h.base = ⋂ i, ((g i).base)
-
-/-- M3: the positive B-th-root graph is regular. -/
-def rootGraphStatement : Prop :=
-  ∀ {N : ℕ} (j : Fin N) (B : ℕ), 1 ≤ B →
-    ∃ h : Blueprint.RegularGraph N 1,
-      h.base = {x | 0 < x j} ∧
-      ∀ x, h.branch x = fun _ => Real.rpow (x j) ((1 : ℝ) / B)
 
 /-- M4: positive B-th roots converge along convergent positive bases. -/
 def rootConvergeStatement : Prop :=
@@ -112,19 +30,6 @@ def rootConvergeStatement : Prop :=
     Filter.Tendsto t Filter.atTop (nhds t₀) →
     Filter.Tendsto (fun k => Real.rpow (t k) ((1 : ℝ) / B)) Filter.atTop
       (nhds (Real.rpow t₀ ((1 : ℝ) / B)))
-
-/-- M5: finitely many bounded tuple sequences share a convergent subsequence. -/
-def bwRefineStatement : Prop :=
-  ∀ {d : ℕ} {ι : Type} [Fintype ι] (seqs : ι → ℕ → Blueprint.Space d),
-    (∀ i k, seqs i k ∈ Metric.closedBall 0 1) →
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∀ i, ∃ lim, Filter.Tendsto (seqs i ∘ φ) Filter.atTop (nhds lim)
-
-/-- M6: functions agreeing near `x` have equal independent jets at `x`. -/
-def jetAgreeStatement : Prop :=
-  ∀ {d : ℕ} (w : List (Fin d)) (f g : Blueprint.Space d → ℝ) (x : Blueprint.Space d),
-    f =ᶠ[nhds x] g →
-    Blueprint.independentJet w f x = Blueprint.independentJet w g x
 
 /-! ## The finite compiler (M8) -/
 
@@ -221,17 +126,9 @@ def compilerStatement : Prop := Nonempty (CompilerData E G C)
 
 /-! ## Quotient induction and assembly (core) -/
 
-/-- C3: from compiler data, analytic extensions at the corner limit give
-analytic quotient representations for every compiled jet expression and
-every analytic-node argument, together with bounded analytic-argument graphs
-(cleared equations) for every table entry. -/
-def quotInductionStatement : Prop :=
-  ∀ _ : CompilerData E G C, True
-
 /-- C4: compiler data plus quotient/graph data give the generator-jet lift,
 hence the frozen package. -/
 def assemblyStatement : Prop :=
   ∀ _ : CompilerData E G C, Nonempty (Blueprint.BoundedGeneratorJetLift G sequence)
 
 end Hilbert16.GeneratorJets
-

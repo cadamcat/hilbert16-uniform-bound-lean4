@@ -1,26 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameRealized
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryPlannedSeeds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPacketCovers.AtomicFrameCompiler
 import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.Blueprint.Pending.ChartFrameLibraryPlannedSeeds
 /-!
 # The parts of the atomic frame of a divergent enlarged terminal tuple
 

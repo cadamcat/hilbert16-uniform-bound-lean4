@@ -120,7 +120,3 @@ theorem realPart_le_mul_gap_factor_of_below (geometry : AngularGeometry P) {sign
     _ = _ := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cosine_le_add_gap_speed
-#print axioms Hilbert16.Separation.cosine_le_mul_gap_speed_of_below
-#print axioms Hilbert16.Separation.realPart_le_mul_gap_factor_of_below

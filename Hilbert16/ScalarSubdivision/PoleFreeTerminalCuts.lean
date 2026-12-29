@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.NormalizedBoxTerminalCut
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PoleFreeDiskNormalization
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.NormalizedBoxTerminalCut
+import Hilbert16.ScalarSubdivision.PoleFreeDiskNormalization
 /-! # Terminal small-profile cuts without supplied inverse-pole factors -/
 
 noncomputable section
@@ -58,7 +43,5 @@ theorem RationalDiskData.normalized_box_terminal_cut_of_poleFree
   let S := D.shrink hr (by linarith [D.radius_positive]) hstate
   exact S.normalized_box_order_le_one_terminal_cut T horder hN hNbase u le_rfl
     (inv_nonneg.mpr (by linarith [D.radius_positive])) hsmall hfactor hu hC hopen hCD hR Q E hε
-
-#print axioms RationalDiskData.normalized_box_terminal_cut_of_poleFree
 
 end Hilbert16.ScalarSubdivision

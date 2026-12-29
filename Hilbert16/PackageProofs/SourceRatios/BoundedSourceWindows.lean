@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
-import Hilbert16.PackageProofs.SourceRatios.BoundedJoinWindows
 import Hilbert16.PackageProofs.SourceRatios.CutoffLtLarge
-import Hilbert16.PackageProofs.SourceRatios.GapPersistence
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
-import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
-import Hilbert16.PackageProofs.SourceRatios.SourceWindows
 /-!
 # Source windows at bounded target slopes
 

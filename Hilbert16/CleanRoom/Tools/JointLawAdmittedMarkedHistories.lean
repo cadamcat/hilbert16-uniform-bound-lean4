@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
+import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialReplySampleHistory
 import Hilbert16.CleanRoom.Tools.JointLawRetainedContinuation
-import Hilbert16.CleanRoom.Tools.JointLawSampleOnExistingHistory
-import Hilbert16.CleanRoom.Tools.JointLawWeakenedHistorySupply
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Families with carried histories at the marks lift by themselves
 
 An evaluated family at the marks of its free paths, whose members are states of a supply with carried histories, is
@@ -31,7 +10,6 @@ lifted at a weaker ready request by itself: the weakened tests are states of the
 which is carried again, and the weakened family is again of this kind.
 Source: `03-separation.tex:91–112,142–172,1211–1287`; `04-calculus.tex:34–77,223–241,695–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -146,8 +124,5 @@ theorem MarkedHistories.marked_lifts_of_admission {mark : (ℂ → Fin k → ℂ
   refine ⟨L, rfl, rooms.selected_angular R ι B admission (fun i => (G i).flag), again B G markedB,
     ⟨growthL, fun i sign j present => (A.test i).mem_weaken_domain paid.refines present (past i)⟩, carriedL, marks,
     fun i j old => ⟨old, realZero i j old⟩, fun i d M old => ⟨old, realAffine i d M old⟩⟩
-
-#print axioms weakenedSupply_carried
-#print axioms MarkedHistories.marked_lifts_of_admission
 
 end Hilbert16.CleanRoom.JointGrowth

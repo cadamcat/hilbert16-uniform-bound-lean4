@@ -1,39 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedPointGrowth
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.ExponentialMonomial.Pending.FringeDeterminationClose
-import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRoomPoint
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.IndependentDerivatives.SourceControls.ScaleTailProduction
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.BandApproxLater
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-!
 # Band approximation of a later-band scale
 
@@ -643,27 +612,5 @@ theorem symbolLaterScale_approx_items (C : PacketCore Tag F n b) (D : PacketData
       (fun a sign z => repValue (y.fn sign) ((E a).lift sign j) ((A.test a).input z))
       (TailSeries.later y) N η₀ c
     exact hBand
-
-
-set_option maxHeartbeats 0 in
-/-- The later scale series approximates the later scale; old form. Source: 04-calculus.tex:141–158,314–350. -/
-theorem symbolLaterScale_approx (C : PacketCore Tag F n b) (D : PacketData C) (i : Fin m)
-    (hi : i.val + 1 < m) (l : Fin m) (hl : i ≤ l) (hdep : l ∉ Set.range F.freeNode) :
-    ∀ η₀ : ℝ, 0 < η₀ → ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      (∀ (R : PacketRequest m n k b) c (hc : R.backstep ≤ c) K,
-        need (R.withBackstep c hc) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (W : PacketRequest m n k b),
-        (symbolDemand C i hi R).Refines W →
-        ∀ (ι : Type) (A : ControlledPacketTests F b W ι)
-          (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-          PacketLabelGrowth A E (symbolDemand C i hi R) K → need R K ≤ R.minimumSideWeight →
-          ∀ c : ℝ,
-            BandApprox A E (fun a sign z => repValue (bandScale C sign ⟨i.val + 1, hi⟩ l)
-                ((E a).lift sign ⟨i.val + 1, hi⟩) ((A.test a).input z))
-              (scaleSeries C D i hi l hl hdep) (wordBound R) η₀ c := by
-  intro η₀ hη₀
-  obtain ⟨need, a, b', -, c⟩ := symbolLaterScale_approx_items C D i hi l hl hdep η₀ hη₀
-  exact ⟨need, a, b', c⟩
 
 end Hilbert16.OwningSymbols

@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.NormalizedCriticalCandidates
-import Hilbert16.ScalarSubdivision.RationalCriticalRootGraphs
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealRationalJetRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
+import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 /-! # Full regular critical branches from retained rational coefficient data -/
 
 noncomputable section
@@ -107,9 +92,5 @@ def regularCriticalBranch_of_rational_candidate (D : RationalDiskData R ρ)
   regularCriticalBranch_of_normalized_rational D hN B C hR hclock hroom n hθ
     (fun v hv => ((rationalCriticalRootSet_mem_iff _ _ _ _ _ _).mp (hcandidate v hv)).2.2.1)
     hmargin
-
-#print axioms RationalDiskData.centerJets_definable
-#print axioms regularCriticalBranch_of_normalized_rational
-#print axioms regularCriticalBranch_of_rational_candidate
 
 end Hilbert16.ScalarSubdivision

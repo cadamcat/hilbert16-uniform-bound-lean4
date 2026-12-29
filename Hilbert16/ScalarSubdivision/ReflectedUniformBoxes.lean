@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.StateReflection
 /-! # Reflected holomorphic state fields and actual uniform boxes -/
 
@@ -58,9 +55,5 @@ def stateReflectionBox (B : UniformBoxForm P) : UniformBoxForm (stateReflectionP
           ‖iteratedDeriv j (fun z => -B.extension _ (P.coordinate x).1 (-z))
             ((-(P.coordinate x).2 : ℝ) : ℂ)‖
       simpa only [iteratedDeriv_reflected_norm, Complex.ofReal_neg, neg_neg] using hjet
-
-#print axioms iteratedDeriv_reflected_field
-#print axioms iteratedDeriv_reflected_norm
-#print axioms stateReflectionBox
 
 end Hilbert16.ScalarSubdivision

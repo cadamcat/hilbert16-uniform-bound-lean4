@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.UniformSeams
 import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Separation.Pending.UniformSeams
 /-! # The uniform seam cutoffs with the original clock allowance
 
 The common slope and width estimates already come from the ready filter.
@@ -262,7 +250,5 @@ theorem exists_uniform_seams_clockWithin {D : PacketData C} {R : PacketRequest m
         rw [hcost_eq]
         exact hlogPlus.trans hjoin }
   exact ⟨σ, fun q => rfl⟩
-
-#print axioms exists_uniform_seams_clockWithin
 
 end Hilbert16.CleanRoom

@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.L2CellBuild
 import Hilbert16.TerminalAnnuli.L2Lit
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # The reversed-clock atlas of a literal atlas
 
@@ -35,7 +30,5 @@ theorem litAtlas_neg :
 def l2LiteralNeg {ε : ℝ} (N : AnnulusForm P ε) :
     L2LiteralSystems (litAtlas L0 (baseWitness L0 hu 1 (Or.inl rfl))).neg N :=
   (litAtlas_neg L0 hu) ▸ l2Literal L0 (baseWitness L0 hu (-1) (Or.inr rfl)) N
-
-#print axioms l2LiteralNeg
 
 end Hilbert16.TerminalAnnuli

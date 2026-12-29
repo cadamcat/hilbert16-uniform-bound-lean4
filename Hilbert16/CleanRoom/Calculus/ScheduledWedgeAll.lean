@@ -1,46 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
-import Hilbert16.CleanRoom.Calculus.PositiveJetsInterior
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledGapAssembly
-import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapFromJets
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledGapService
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledNonnegativeChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeBoundary
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFinish
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeInterior
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSmall
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.InnerLevels
 /-! # Interior gap estimates for every stopping band
 
 One delay works for the ordinary jet and for all fixed weights of
@@ -49,7 +11,6 @@ pass from the cleaned transitions to the angular readings.
 Source: `03-separation.tex:435–499,1197–1209,1335–1374`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -109,17 +70,5 @@ theorem gapInterior (regime : PacketRegimeWitness C) : GapInterior C (wedgeDelay
   obtain ⟨_, hard⟩ := within
   exact insideOfControls rates (coeff true) fun p W _ hw stop =>
     W.controlsAll regime rates tests hard short wide stop empty hw pay (coeff true) presence lead0 gaps
-
-theorem ScheduledSourcedChart.scalarGeometry_of_nonnegative {V : ServedChart C}
-    {order : ℕ} {near : ℕ → Set (ComplexSpace n)} {Y : Fin v → FrameAtom C}
-    (H : ScheduledSourcedChart V near order Y) (e : Fin v) (positive : (Y e).core.tree.array.IsPositive)
-    (clean : NonnegativeInnerChildren (Y e).core.tree) :
-    ScalarGeometry V (Y e).core :=
-  ⟨H.floors.gapsOfChildren H.shape e (H.datum e) positive (gapChildren_of_nonnegative clean)
-    (wedgeDelay_nonneg m) (gapInterior (H.datum e).regime), fun h => (h clean).elim⟩
-
-#print axioms JetWeight.controlsAll
-#print axioms gapInterior
-#print axioms ScheduledSourcedChart.scalarGeometry_of_nonnegative
 
 end Hilbert16.CleanRoom.Route

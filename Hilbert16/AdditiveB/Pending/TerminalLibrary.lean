@@ -1,31 +1,5 @@
-import Hilbert16.AdditiveA.Pending.RetestClockKind
-import Hilbert16.AdditiveA.Pending.RetestOrdinaryClock
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.AdditiveA.TerminalDescent
 import Hilbert16.AdditiveA.TerminalRetest
 import Hilbert16.AdditiveB.Pending.TerminalOuterPrimary
-import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TaylorRetest
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.Pending.RetestApply
-import Hilbert16.OneRateLayers.Pending.RetestBoundedArguments
-import Hilbert16.OneRateLayers.RetestGerm
-import Hilbert16.OneRateLayers.RetestTransport
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Packets realizing residual terminal arrays form a retestable library -/
 
 noncomputable section

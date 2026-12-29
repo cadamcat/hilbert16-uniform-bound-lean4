@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Cleanup.CleanedTransitionFormula
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.NegativeTransitionJets
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
 /-! # Cleaned transitions of a larger cut on a planned reply
 
 A cut chosen before the working request contains the planned cut of the same budget, since both keep exactly the
@@ -33,7 +12,6 @@ of the larger cut therefore hold at the forward targets once the deleted negativ
 children are exponentially small against the budget there.
 Source: `03-separation.tex:132–147`; `04-calculus.tex:46–77,101–109,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -238,38 +216,6 @@ theorem targetCleanedTransitions_of_childrenAfter (O : FlagPacketResponse A seed
         have := add_le_add (add_le_add b₀ b₁) b₂
         refine this.trans (le_of_eq ?_)
         ring
-
-/-- The cut estimate when the negative children are small throughout the forward domain. -/
-theorem targetCleanedTransitions_of_children (O : FlagPacketResponse A seed)
-    (cuts : PlannedCuts P O) (cut : CleanupTruncations C R')
-    (transitions : ∀ t ∈ R'.transitions, t ∈ P.working.transitions)
-    (contains : ∀ t ht hzero, (P.truncation t (transitions t ht)).terms ⊆ (cut t ht hzero).terms)
-    (fit : CleanupTermsFit cut P.working)
-    (labels : ∀ sign (j : Fin m), (sign, (⟨j.castSucc, 0⟩ : PacketLabel m)) ∈ P.working.labels)
-    (words : ∀ word ∈ R'.derivatives, word ∈ P.working.derivatives)
-    (forward : ∃ H : RateThreshold m, CommonFar A H ∧ ResponseAtTargets O H)
-    (negative : ∃ (K : ℝ) (H : RateThreshold m), 0 ≤ K ∧ CommonFar A H ∧
-      ∀ i t (ht : t ∈ R'.transitions), t.prefixValues = 0 → ∀ word ∈ R'.derivatives, ∀ z,
-        z ∈ ((O.family.test i).geometry.room t.sign t.band).fringe → ForwardTarget A H i z →
-        ∑ a ∈ (P.truncation t (transitions t ht)).terms.filter (· < 0),
-          ‖transitionChildJet (O.evaluation i) t a word z‖ ≤ K * Real.exp
-            (-t.budget * (((O.family.test i).geometry.determination t.sign t.band).scale t.band z).re))
-    (extra : ∃ (K : ℝ) (H : RateThreshold m), 0 ≤ K ∧ CommonFar A H ∧
-      ∀ i t (ht : t ∈ R'.transitions) (hzero : t.prefixValues = 0),
-        ∀ word ∈ R'.derivatives, ∀ z,
-        z ∈ ((O.family.test i).geometry.room t.sign t.band).fringe → ForwardTarget A H i z →
-        ∀ a ∈ ((cut t ht hzero).terms \ (P.truncation t (transitions t ht)).terms).filter (0 ≤ ·),
-          ‖transitionChildJet (O.evaluation i) t a word z‖ ≤ K * Real.exp
-            (-t.budget * (((O.family.test i).geometry.determination t.sign t.band).scale t.band z).re)) :
-    TargetCleanedTransitionsAfter cut 0 O := by
-  obtain ⟨K, H, K0, common, small⟩ := negative
-  exact targetCleanedTransitions_of_childrenAfter O cuts cut transitions contains fit labels words forward
-    le_rfl ⟨K, H, K0, common, fun i t ht hzero word hw z fringe target _ => small i t ht hzero word hw z fringe target⟩ extra
-
-#print axioms explicitChildJet_eq
-#print axioms transitionRemainderJet_split
-#print axioms planned_terms_subset
-#print axioms targetCleanedTransitions_of_children
 
 end Reply
 

@@ -1,28 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticSelectedNativeFamily
-import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
 import Hilbert16.CleanRoom.Tools.JointLawCofinalProfileReadback
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawSelectedProfileGrowth
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
 /-! # Aimed families on the analytic native anchor plans -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -126,7 +108,5 @@ theorem analyticAimedOnNativeRoom
       funext fun q => congrArg (fun u => u + lead (q + N)) (read q).2.1
     rw [centersJ]
     exact profileJ
-
-#print axioms analyticAimedOnNativeRoom
 
 end Hilbert16.CleanRoom.JointGrowth

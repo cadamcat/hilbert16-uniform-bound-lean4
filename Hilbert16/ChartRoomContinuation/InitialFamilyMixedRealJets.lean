@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialFamilyMixedGapJets
-import Hilbert16.ChartRoomContinuation.InitialFamilyMixedLogFloors
 import Hilbert16.ChartRoomContinuation.InitialFamilyMixedRealRates
-import Hilbert16.FlagPaths.RealCalc
+import Hilbert16.ChartRoomContinuation.InitialFamilyMixedGapJets
 /-! # Common real rates and jets before choosing the contour floor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -73,7 +65,5 @@ theorem initialFamily_mixed_real_jets_exists
     have one : 1 ≤ P.referenceLog j u - P.referenceLog l u := (by norm_num : (1 : ℝ) ≤ 2).trans
       ((le_max_left _ _).trans large)
     exact ⟨large, (gap j l lt).2, (gapJet j l lt).mono boundC (le_max_right _ _) one⟩
-
-#print axioms initialFamily_mixed_real_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

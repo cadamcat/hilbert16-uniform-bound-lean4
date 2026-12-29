@@ -1,30 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Room
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
+import Hilbert16.CleanRoom.Room
 /-! # Forward datum laws on smaller product rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,24 +81,5 @@ theorem uniformDatumLaw_on_product (D : ProductRoom C) (law : UniformDatumLaw C)
     stored, domains, ?_, fullForwardData_restrictedData D datum points full⟩
   intro history label refined
   exact D.toLabelGrowth (growth history label refined)
-
-/-- An actual recut along the retained real regime has its own uniform datum. -/
-theorem uniformDatumLaw_recut (law : UniformDatumLaw C) (points : PacketRegimeWitness C)
-    {U : Set (Space n)} {V : Set (Space k)} (inside : Inside C U V)
-    (inRoom : ∀ a, points.point a ∈ productSet U V) :
-    UniformDatumLaw (recut C U V inside) := by
-  have covers (y : Space n) (v : Space k) (hy : y ∈ U) (hv : v ∈ V) :
-      y ∈ C.ordinaryDomain ∧ v ∈ C.freeDomain := by
-    have mem : Fin.append y v ∈ productSet U V := by simp [productSet, hy, hv]
-    simpa only [Fin.append_left, Fin.append_right] using
-      (C.real_domain_product _).mp (inside.2.2.2 mem)
-  let D : ProductRoom C :=
-    ⟨U, inside.1, inside.2.1, fun y hy => (covers y _ hy (inRoom 0).2).1,
-      V, inside.2.2.1, fun v hv => (covers b v inside.2.1 hv).2⟩
-  obtain ⟨W⟩ := D.exists_regime points (Eventually.of_forall fun a => (inRoom a).2)
-  exact uniformDatumLaw_on_product D law W
-
-#print axioms fullForwardData_restrictedData
-#print axioms uniformDatumLaw_recut
 
 end Hilbert16.CleanRoom

@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.FarNumerator
 import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.FarNumerator
+import Hilbert16.ScalarSubdivision.DefinablePowers
 /-! # Open physical pieces with a fixed dominant numerator term -/
 
 noncomputable section
@@ -128,22 +119,5 @@ theorem dominantNumeratorPiece_ratios (P : ScalarIdentityPiece A)
   have h := hx.2.1
   simp only [PhysicalNumeratorFamily.weight, numeratorTerm, hz, abs_zero, zero_mul] at h
   exact lt_irrefl 0 h
-
-theorem dominantNumeratorRegion_disjoint (P : ScalarIdentityPiece A)
-    (c : PhysicalNumeratorFamily P N) {δ : ℝ} (hδ : δ < 1)
-    {l r : Fin (N + 1)} (hlr : l ≠ r) :
-    Disjoint (dominantNumeratorRegion P c δ l) (dominantNumeratorRegion P c δ r) := by
-  apply disjoint_left.mpr
-  intro x hx hy
-  have h1 := hx.2.2 r (Ne.symm hlr)
-  have h2 := hy.2.2 l hlr
-  have hsmall1 : δ * c.weight l x < c.weight l x := mul_lt_of_lt_one_left hx.2.1 hδ
-  have hsmall2 : δ * c.weight r x < c.weight r x := mul_lt_of_lt_one_left hy.2.1 hδ
-  linarith
-
-#print axioms dominantNumeratorRegion_definable
-#print axioms dominantNumeratorRegion_fiber_open
-#print axioms dominantNumeratorPiece_ratios
-#print axioms dominantNumeratorRegion_disjoint
 
 end Hilbert16.ScalarSubdivision

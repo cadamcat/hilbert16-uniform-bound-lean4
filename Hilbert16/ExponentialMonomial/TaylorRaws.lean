@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.PacketCalculus.CurrentMonomial
+import Hilbert16.ExponentialMonomial.TaylorTerms
 /-!
 # Actual raw functions of Taylor terms
 
@@ -154,12 +149,5 @@ def taylorLifted (C : PacketCore Tag F n b) (sign : Bool) (band : Fin m)
   value := TaylorRoom.value
   smooth := TaylorRoom.smooth
   overlap := fun R S h => R.overlap S h
-
-/-- The empty list of terms is the zero function. -/
-theorem taylorLifted_nil_value (C : PacketCore Tag F n b) (sign : Bool) (band : Fin m)
-    (R : (taylorLifted C sign band []).Representative) (x : ComplexSpace (n + k)) :
-    (taylorLifted C sign band []).value R x = 0 := rfl
-
-#print axioms taylorLifted
 
 end Hilbert16.ExponentialMonomial

@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRoomsOfEvaluation
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedBackground
-import Hilbert16.OneRateLayers.PathSupply.Pending.PathSupplyFreeRules
-import Hilbert16.OneRateLayers.Pending.AtlasRegime
-import Hilbert16.OneRateLayers.Pending.RefinesTrans
 import Hilbert16.OneRateLayers.Pending.RegimeTargets
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.OneRateLayers.PathSupply.Pending.PathSupplyFreeRules
+import Hilbert16.OneRateLayers.ChartRoomsOfEvaluation
+import Hilbert16.OneRateLayers.PathSupply.CertifiedBackground
 /-! # Packet constructions from the chart path supply -/
 
 noncomputable section
@@ -274,21 +251,6 @@ theorem exists_packetData_of_regime (X : ChartDispersal A word array E)
             familyRooms_angular := fun _ _ _ admission Ev i => admission.1.elim fun _ h =>
               X.toFlagRawJet.chartTestRooms_of_evaluation X.nodes_pos (h.2 i) (Ev i) }, rfl,
     fun h => hchart h.1 h.2, fun R ι A hA hr E => (hresp R ι A hA hr E).2.2.2⟩
-
-/-- A chart dispersal gives a primitive packet construction with its original array. -/
-theorem exists_construction (X : ChartDispersal A word array E) :
-    ∃ P : PrimitivePacketConstruction A word, P.core.tree.array = array := by
-  let Y := X.toFlagRawJet.toAtlas X.nodes_pos
-  obtain ⟨W⟩ := Y.nonempty_regime
-  obtain ⟨D, hD, -, -⟩ := X.exists_packetData_of_regime W
-  refine ⟨{ Tag := FlagLift F
-            core := X.core
-            data := D
-            chart_domain := Y.chart_domain
-            scale_identity := Y.scale_identity
-            background_identity := Y.background_identity
-            reference_covered := Y.reference_covered
-            actual_jet := Y.actual_jet }, X.tree_array⟩
 
 /-- A chart dispersal gives a primitive packet construction with its array in
 which every admissible column is safe. -/

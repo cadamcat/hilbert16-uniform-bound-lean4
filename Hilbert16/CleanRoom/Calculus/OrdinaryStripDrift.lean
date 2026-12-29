@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Complex.Liouville
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # The vertical drift of an ordinary test on its strip
 
 An ordinary test defined on a whole interpolation strip with bounded values has, by the Cauchy estimate, a derivative
@@ -12,7 +8,6 @@ bounded by twice the bound over the width on the middle half of the strip. So it
 the real reference at most linearly in the height there.
 Source: `04-calculus.tex:46–52,705–711,747–753`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,16 +81,5 @@ theorem OrdinaryTest.drift_of_bounded (O : OrdinaryTest n b N) {width B : ℝ} (
     rfl
   rw [e, sub_zero, norm_one, mul_one] at change
   exact change
-
-/-- On the middle half of its strip an ordinary test moves from its real reference at most linearly in the height.
-Source: `04-calculus.tex:46–52,705–711,747–753`. -/
-theorem OrdinaryTest.drift_of_strip (O : OrdinaryTest n b N) {width B : ℝ} (w0 : 0 < width)
-    (domain : O.domain = interpolationStrip width) (bounded : ∀ z ∈ interpolationStrip width, ‖O.value z‖ ≤ B)
-    (t v : ℝ) (small : |v| ≤ width / 4) :
-    ‖O.value ((t : ℂ) + Complex.I * (v : ℂ)) - Blueprint.complexify (O.real_reference t)‖ ≤ (2 * B / width) * |v| :=
-  OrdinaryTest.drift_of_bounded O w0 (fun z hz => ⟨by rw [domain]; exact hz, bounded z hz⟩) t v small
-
-#print axioms OrdinaryTest.drift_of_bounded
-#print axioms OrdinaryTest.drift_of_strip
 
 end Hilbert16.CleanRoom

@@ -1,57 +1,17 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
+import Hilbert16.FramePolynomial.ContextSourceCut
+import Hilbert16.FramePolynomial.ResponseWindows
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
 import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadFromSeededFamily
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.CutoffJetAgreement
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.FramePolynomial.Pending.PayloadControlPlanFit
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Atoms
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.ResponseWindows
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Tests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.LocalElimination.Source.AtomicFrameSeedContinuation
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.FramePolynomial.PayloadFromSeededFamily
 /-! # Admitted responses of an atomic framed polynomial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -192,20 +152,6 @@ private theorem overlayFlagResponse_keepsJoins {Tag : Type} {m n k : ℕ} {F : F
   rw [geometry] at hu ⊢
   exact keeps.2 i sign j u hu hA
 
-private def admittedPayloadResponse {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C}
-    {R : PacketRequest m n k b} {κ : Type}
-    (tests : ControlledPacketTests F b (D.plan R).working κ)
-    (seed : ∀ i, PacketFlagEvaluation C (tests.test i))
-    (rooms : PacketTest F n b (D.plan R).working → Prop)
-    (admission : DatumEvaluationRooms C D) : Prop :=
-  ∃ response : FlagPacketResponse tests seed,
-    admission.accepts R κ response.family response.evaluation ∧
-    (∀ i, rooms (response.family.test i)) ∧
-    Nonempty (OrdinaryTaylorControl response.family (D.plan R).working.taylorOrder) ∧
-    (∀ i, (response.family.test i).ordinary = (tests.test i).ordinary) ∧
-    ∀ i, (tests.test i).workingAnchor ≤ (response.family.test i).workingAnchor
-
 /-- Reading the flags of a polynomial test on the base core keeps their lifts. -/
 private theorem frameFlagToBase_lift {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k}
     {b : Space n} {C : PacketCore Tag F n b} {A : PacketTuple C s} {p : PacketPolynomial s}
@@ -266,147 +212,6 @@ local notation "base" => framePolyPayloadContextRequest A p Z prepare src
 local notation "Datum" => atomicFramePolyPayload_contextualData P hstates prepare refines W L prepareWords A index hindex p Z fit
 local notation "Admission" => atomicFramePolyPayload_evaluations P hstates prepare refines W L prepareWords A index hindex p Z fit
 local notation "Core" => framePolyPayloadCore A p Z
-
-include hindex in
-private theorem atomicFramePolyPayload_responseOnOverlay
-    (restrictions : PlannedResponseStartRestrictions D)
-    (K B : Req) (prepared : (prepare (src K)).Refines ((D).plan B).working)
-    {κ : Type}
-    (tests : ControlledPacketTests H.signature H.point
-      (K.frameOverlay ((D).plan B).working) κ)
-    (seed : ∀ i, PacketFlagEvaluation Core (tests.test i))
-    (room : ∀ i, ChartTestRooms X.extension (tests.test i))
-    (taylor : OrdinaryTaylorControl tests ((D).plan B).working.taylorOrder) :
-    ∃ response : FlagPacketResponse tests seed,
-      (let family := frameTestsRetype (S := K) (Q := ((D).plan B).working) response.family
-       ∃ context : ∀ i, PacketEvaluation X.packet.core (family.test i),
-         (∀ i, ChartFrameBackgroundEvaluation X.extension X.packet.regular (context i)) ∧
-         (∀ i, (context i).lift = (response.evaluation i).lift) ∧
-         ∀ j : P.Index, ∃ seed : ∀ i, PacketEvaluation (P.member j).core (family.test i),
-           (∀ i, ChartFrameBackgroundEvaluation X.extension X.packet.regular (seed i)) ∧
-           ∀ i, (seed i).lift = (context i).lift) ∧
-      (∀ i, ChartTestRooms X.extension (response.family.test i)) ∧
-      Nonempty (OrdinaryTaylorControl response.family ((D).plan B).working.taylorOrder) ∧
-      (∀ i, (response.family.test i).ordinary = (tests.test i).ordinary) ∧
-      ∀ i, (tests.test i).workingAnchor ≤ (response.family.test i).workingAnchor := by
-  classical
-  let O := ((D).plan B).working
-  let family : ControlledPacketTests H.signature H.point O κ :=
-    frameTestsRetype (S := K) (Q := O) tests
-  let flags (i : κ) : PacketFlagEvaluation X.packet.core (family.test i) :=
-    frameFlagToBase (A := A) (p := p) (S := K) (Q := O)
-    (PayloadPlannedEstimates.originalFlag A p Z (seed i))
-  have covers : family.Covers ((D).plan B).comparisons := by
-    simp [ControlledPacketTests.Covers, X.comparisons]
-  have rooms (i : κ) : ChartTestRooms X.extension (family.test i) := room i
-  let taylorControl : OrdinaryTaylorControl family O.taylorOrder :=
-    frameRetypedTaylor tests taylor
-  obtain ⟨N, window, Nrooms, backgrounds, ordinary, anchor, ⟨control⟩, members, _⟩ :=
-    P.seededResponse restrictions B family flags covers rooms taylorControl
-  have seeds (x : Option P.Index) : ∃ ev : ∀ i, PacketEvaluation (Src x).core (N.family.test i),
-      (∀ i, (Src x).Good O (N.family.test i) (ev i)) ∧ ∀ i, (ev i).lift = (N.evaluation i).lift := by
-    cases x with
-    | none => exact ⟨N.evaluation, fun i => ⟨backgrounds i, Nrooms i⟩, fun _ => rfl⟩
-    | some j =>
-      obtain ⟨ev, bg, lifts⟩ := members j
-      exact ⟨ev, fun i => ⟨bg i, Nrooms i⟩, lifts⟩
-  obtain ⟨refined, evaluation, ⟨bounds⟩, lifts, _⟩ :=
-    framePolyPayload_of_seededFamily D Src prepare refines W L A index hindex p Z
-      K O prepared ⟨B, rfl⟩ N.family N.evaluation seeds
-  have cutoff (c : (Core).Cutoff) (r t : ((Core).cutoff c).Representative) :
-      ((Core).cutoff c).value r = ((Core).cutoff c).value t := by
-    rcases c with c | ⟨j, c⟩
-    · exact L.context_cutoff_values c r t
-    · have value := L.cutoff_values (index j)
-      rw [hindex j] at value
-      exact value c r t
-  have firstBand : (Core).firstBand = X.packet.core.firstBand :=
-    Fin.ext ((Core).firstBand_zero.trans X.packet.core.firstBand_zero.symm)
-  have seedLifts (i : κ) : (flags i).lift = (seed i).lift :=
-    payloadFlagToBase_lift A p Z (seed i)
-  let response : FlagPacketResponse tests seed :=
-    overlayFlagResponse (Base := X.packet.core) (Target := Core) (S := K) (Q := O)
-      (κ := κ) tests seed (flags := flags) N window refined evaluation bounds cutoff
-      firstBand lifts seedLifts
-  have outputRooms (i : κ) : ChartTestRooms X.extension (response.family.test i) := by
-    change ChartTestRooms X.extension
-      ((N.family.test i).weaken (PacketRequest.frameOverlay_refines_right refined))
-    unfold ChartTestRooms
-    rw [(N.family.test i).weaken_geometry_of_backstep
-      (PacketRequest.frameOverlay_refines_right refined) rfl]
-    exact Nrooms i
-  have outputTests :
-      (frameTestsRetype (S := K) (Q := O) response.family).test = N.family.test :=
-    frameTestsRetype_weaken_tests N.family refined
-  let outputTaylor : OrdinaryTaylorControl response.family O.taylorOrder :=
-    frameOverlayTaylor N.family refined control
-  refine ⟨response, ?_, outputRooms, ⟨outputTaylor⟩, ordinary, anchor⟩
-  dsimp only
-  rw [outputTests]
-  exact ⟨N.evaluation, backgrounds, fun i => (lifts i).symm, members⟩
-
-/-- On the common response of the chart cohort, form the actual polynomial
-payload, preserving the ordinary tests and the frame's band lifts.
-The same original context and member evaluations witness admission.
-Source: 03-separation.tex:91–112,149–204; 04-calculus.tex:46–77,95–122,245–313. -/
-theorem atomicFramePolyPayload_controlledResponse
-    (restrictions : PlannedResponseStartRestrictions D)
-    (R : Req) {κ : Type}
-    (tests : ControlledPacketTests H.signature H.point ((Datum).plan R).working κ)
-    (seed : ∀ i, PacketFlagEvaluation Core (tests.test i))
-    (_covers : tests.Covers ((Datum).plan R).comparisons)
-    (room : ∀ i, ChartTestRooms X.extension (tests.test i))
-    (taylor : OrdinaryTaylorControl tests ((Datum).plan R).working.taylorOrder) :
-    admittedPayloadResponse (C := Core) (R := R)
-      tests seed (ChartTestRooms X.extension) Admission := by
-  let K := (framePolyPayloadControlPlan A p Z R).working
-  let B := base R
-  let O := ((D).plan B).working
-  have working_eq : ((Datum).plan R).working = K.frameOverlay O :=
-    atomicFramePolyPayload_working_eq P hstates prepare refines W L prepareWords A index hindex p Z fit R
-  have order_eq : ((Datum).plan R).working.taylorOrder = O.taylorOrder := calc
-    _ = (K.frameOverlay O).taylorOrder := congrArg (fun Q : Req => Q.taylorOrder) working_eq
-    _ = _ := rfl
-  have backstep_eq : ((Datum).plan R).working.backstep = O.backstep := calc
-    _ = (K.frameOverlay O).backstep := congrArg (fun Q : Req => Q.backstep) working_eq
-    _ = _ := rfl
-  have prepared : (prepare (src K)).Refines O :=
-    (framePolyBase_refines prepare (src K) R).trans ((D).plan B).refines
-  let overlayTests : ControlledPacketTests H.signature H.point (K.frameOverlay O) κ := tests
-  let overlaySeed (i : κ) : PacketFlagEvaluation Core (overlayTests.test i) := seed i
-  let inputTaylor : OrdinaryTaylorControl overlayTests O.taylorOrder :=
-    Eq.mp (congrArg (fun order => OrdinaryTaylorControl overlayTests order) order_eq) taylor
-  obtain ⟨response, accepted, rooms, ⟨control⟩, ordinary, anchor⟩ :=
-    atomicFramePolyPayload_responseOnOverlay P prepare refines W L A index hindex p Z
-      restrictions K B prepared overlayTests overlaySeed room inputTaylor
-  have outputTaylor : Nonempty (OrdinaryTaylorControl response.family ((Datum).plan R).working.taylorOrder) :=
-    nonemptyTaylorAtOrder (R := K.frameOverlay O) response.family
-      (M := O.taylorOrder) (N := ((Datum).plan R).working.taylorOrder) order_eq.symm ⟨control⟩
-  have forwardOnOverlay (i : κ) (u : ℝ)
-      (forward : (response.family.test i).workingAnchor - ((Datum).plan R).working.backstep ≤ u) :
-      (response.family.test i).workingAnchor - O.backstep ≤ u :=
-    Eq.mp (congrArg (fun a : ℝ => (response.family.test i).workingAnchor - a ≤ u) backstep_eq) forward
-  unfold admittedPayloadResponse
-  refine ⟨response, ?_, ?_, ?_, ?_, ?_⟩
-  · exact accepted
-  · intro i
-    have supplied := rooms i
-    unfold ChartTestRooms at supplied ⊢
-    exact supplied
-  · obtain ⟨data⟩ := outputTaylor
-    refine ⟨?_⟩
-    unfold OrdinaryTaylorControl
-    refine ⟨data.constant, data.constant_positive, data.smallJets, ?_, ?_, ?_⟩
-    · intro i j a ha u hu forward
-      exact data.real_jet_bound i j a ha u hu (forwardOnOverlay i u forward)
-    · intro L i j a positive ha u hu forward
-      exact data.positive_jet_small L i j a positive ha u hu (forwardOnOverlay i u forward)
-    · intro i sign band j u v hz forward
-      exact data.comparison i sign band j u v hz (forwardOnOverlay i u forward)
-  · intro i
-    exact ordinary i
-  · intro i
-    exact anchor i
 
 include hindex in
 private theorem atomicFramePolyPayload_responseOnOverlay_receipt
@@ -569,10 +374,5 @@ theorem atomicFramePolyPayload_controlledResponse_receipt
     exact hbg l sign j t ht matchAt
   · intro J hJ
     exact growth J (hJ.refines.trans ((Datum).plan R).refines)
-
-#print axioms atomicFramePolyPayload_responseOnOverlay
-#print axioms atomicFramePolyPayload_responseOnOverlay_receipt
-#print axioms atomicFramePolyPayload_controlledResponse
-#print axioms atomicFramePolyPayload_controlledResponse_receipt
 
 end Hilbert16.FramePolynomial

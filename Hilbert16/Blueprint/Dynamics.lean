@@ -1,8 +1,6 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 /-!
 # The dynamical interfaces for the final count
 

@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-
 Zero subtrees: child-to-prefix transport.
 
@@ -26,7 +21,5 @@ theorem coupledSubtreeZero_of_child_zero {Tag : Type} {m n k : ℕ} {F : FlagSig
   unfold CoupledSubtreeZero
   rw [← child_label_next_prefix p ell a hp]
   exact zero
-
-#print axioms coupledSubtreeZero_of_child_zero
 
 end Hilbert16.ZeroTargets

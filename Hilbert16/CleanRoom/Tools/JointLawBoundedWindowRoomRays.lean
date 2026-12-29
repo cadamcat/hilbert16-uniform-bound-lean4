@@ -1,35 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PrescribedFamily
-import Hilbert16.CleanRoom.Calculus.PrescribedJets
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomRays
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Room bounds over real columns of bounded ordinary strips -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -245,36 +217,5 @@ theorem windowRoomRaysBounded_at_fixedLead {mark : (ℂ → Fin k → ℂ) → B
     rw [startAt a]
     change max a.1.lower (a.1.time - W.backstep) = a.1.time - W.backstep
     exact max_eq_right (by linarith)
-
-/-- The service of a request with the bounds of its rooms serves the request at the far real points with a history of one
-gap of strip tests at or after the anchors of their paths, at some number of jets. Source: `02-flags.tex:581–634`;
-`03-separation.tex:276–277`; `04-calculus.tex:46–77,95–127,223–241,663–694,795–855`. -/
-theorem windowRoomRaysBounded_of_orders {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    {near : Set (ComplexSpace n)} (N : RealNeighbourhood K near) {depth : RayDepth K} {W : PacketRequest m n k b}
-    (serves : ∃ (side lead : ℝ) (jets : ℕ), 0 ≤ lead ∧ WindowServesRoomsAt K mark order power near depth jets W side lead) (slow : WindowBackgroundsIn K near order) (large : 2 < power)
-    (anchors : PacketRegimeWitness C₀) :
-    ∃ (jets : ℕ) (side lead gap : ℝ), 0 ≤ lead ∧ 0 ≤ gap ∧
-      ∀ {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {ι : Type}
-      (A : ControlledPacketTests F b₁ R₁ ι), jets ≤ R₁.jetOrder → jets ≤ R₁.taylorOrder →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep)) → ∀ step : ℝ, lead < step →
-        ∀ (O : StripTests n b ι) (box : Set (ComplexSpace n)), IsCompact box → box ⊆ near →
-          box ⊆ W.ordinary.larger → (∀ i, MapsTo (O.value i) (interpolationStrip O.width) box) →
-          O.SlowAbout (fun i => (A.test i).path.anchor) O.start →
-          ∃ far : RateThreshold m, CommonFar A far ∧
-            ∃ (X : PointRays K mark power W A O far
-              (Subtype.val : AnchoredPoint K A O far gap (W.backstep + step) → RealPoint K A O far gap)) (D : ℝ),
-              0 < D ∧ RaysBounded X.actual side depth D ∧
-              (∀ a, a.1.time - W.backstep ≤ (X.actual.test a).geometry.commonStart) ∧
-              ∃ E : RateThreshold m, CommonFar A E ∧ ∀ a : AnchoredPoint K A O far gap (W.backstep + step),
-                (A.test a.1.member).workingAnchor - R₁.backstep < a.1.lower →
-                a.1.lower ≤ a.1.time - W.backstep - step →
-                E.Ready (A.test a.1.member).path a.1.lower → E.Ready (A.test a.1.member).path (a.1.time - W.backstep) →
-                (X.actual.test a).geometry.commonStart = a.1.time - W.backstep := by
-  obtain ⟨side, lead, jets₁, lead0, families⟩ := serves
-  obtain ⟨jets₂, rays⟩ := windowRoomRaysBounded_at_fixedLead (mark := mark) (depth := depth) N slow large anchors
-  exact ⟨max jets₂ (2 * jets₁ + 2), side, lead, lead + 1, lead0, by linarith, rays lead0 families⟩
-
-#print axioms windowRoomRaysBounded_at_fixedLead
-#print axioms windowRoomRaysBounded_of_orders
 
 end Hilbert16.CleanRoom

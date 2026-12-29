@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-!
 # Restricting the real room of a packet core
 
@@ -86,8 +80,6 @@ def core (D : ProductRoom C) : PacketCore Tag F n b :=
     real_background_bounded := by
       obtain ⟨M, hM, hbound⟩ := C.real_background_bounded
       exact ⟨M, hM, fun x hx => hbound x (D.real_subset hx)⟩ }
-
-theorem core_realDomain (D : ProductRoom C) : D.core.realDomain = D.real := rfl
 
 theorem core_real_subset (D : ProductRoom C) : D.core.realDomain ⊆ C.realDomain :=
   D.real_subset

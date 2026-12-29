@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
 /-! # The common numerical cutoff for angular logarithmic disks -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -30,7 +28,5 @@ theorem preparedAngularDisk_cutoff (power : ℕ) :
   have fPositive := (Real.exp_pos start).trans_le hf
   have multiplied := mul_le_mul_of_nonneg_right small fPositive.le
   linarith only [estimate.trans multiplied]
-
-#print axioms preparedAngularDisk_cutoff
 
 end Hilbert16.CleanRoom

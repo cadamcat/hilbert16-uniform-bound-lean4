@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeAdmission
 import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.FactorContinuation
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneLiftReadiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneSourceData
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.DerivativeAdmission
 /-! # Common readiness for the derivative and its original inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -71,8 +57,5 @@ theorem derivativeReady_plan {R Q : PacketRequest m n k b}
     (derivativeConstruction C law i) (derivative_prepared_words C law i)
     (derivative_prepared_coverage C law i) (derivative_background C law i)
     (derivative_cutoff C law i) (factorContinuation C law i) ready
-
-#print axioms derivativeReady_inputs
-#print axioms derivativeReady_plan
 
 end Hilbert16.CleanRoom.Calculation

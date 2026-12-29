@@ -1,54 +1,10 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterFit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPendingBound
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredDemand
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredResponse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDeferredTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInheritedFit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInheritedWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLaterWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedLocation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedParent
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedTrace
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixIterated
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRealizedInputs
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRealizedMonomial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestLeading
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedTrace
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPendingBound
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInheritedFit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReturnedPower
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixMap
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # The power at the independent earlier position -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -145,9 +101,5 @@ theorem Trace.returned_width {μ : FlagExponent I.position.before.m} {ν : FlagE
   exact at_earlier L pos same _ hx
 
 end Terminal.Parent.Location
-#print axioms Terminal.Records.matched_width
-#print axioms Terminal.Records.Width.previous
-#print axioms Terminal.Parent.Location.at_earlier
-#print axioms Terminal.Parent.Location.Trace.returned_width
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

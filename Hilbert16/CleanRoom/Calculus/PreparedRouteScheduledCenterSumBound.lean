@@ -1,55 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterInterval
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonGerms
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLeadingDivision
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixSlot
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterMark
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixSlot
 /-! # The even sum on the physical center product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -71,7 +28,6 @@ variable {T Tag : Type} {m₀ k₀ n₀ m n k d : ℕ} {F₀ : FlagSignature m�
   {E : ScheduledPreparedEndpoint source} {V : C.VisibleCall} (R : V.Past E)
 
 open Hilbert16.FlagSequences
-
 
 def total (x : Space (n+1+k)) :=
   ∑ j ∈ Finset.range (p-1),
@@ -108,35 +64,5 @@ theorem center_sum_hit (a : ℕ) :
     (R.center a).trans (congrFun V.center _)
   rw [centerSum, eq]
   exact (C.read_sum _ (C.center.step.regime.admissible _)).symm
-
-/-- Leading normalization of the even sum controls all its
-ordinary variations, allowing the inserted free records to move.
-Source: `05-elimination.tex:737–767`. -/
-theorem center_unit_limit (formation : ScheduledPreparedFormationOn source) (uncut : E.NoCut)
-    (hl : 0 < l) (h : Fin (E.d+1)) (ν : FlagExponent E.m)
-    (read : ∀ᶠ x in E.sourceFilter, (E.slots h).value x = R.centerSum x)
-    (first : FirstPairedExponent (E.slots h).core ν)
-    {g : Space E.n → ℝ} (an : AnalyticAt ℝ g E.b)
-    (coeff : ((E.slots h).core.tree.array true).coeff ν = realCoefficientGerm g an) :
-    Tendsto (fun x => R.centerSum x / preparedCenterRoot E.field ν l x ^ (2*l))
-      E.sourceFilter (𝓝 (g E.b)) := by
-  obtain ⟨out, pos, order⟩ := formation.leading_read E h ν first
-  obtain ⟨L⟩ := out.ordinary_limit pos
-  have same := (L.zero_coefficient true).symm.trans ((order true).trans coeff)
-  have eq : L.value E.b = g E.b :=
-    Complex.ofReal_injective (Germ.coe_eq.mp (congrArg Subtype.val same)).self_of_nhds
-  have limit := uncut.operand_limit out L
-  rw [eq] at limit
-  refine limit.congr' ?_
-  filter_upwards [read] with x hx
-  rw [← hx, prepared_centerRoot_power _ _ hl]
-  simp only [value, PacketFormula.eval, ScheduledPreparedEndpoint.field,
-    RealPacketField.monomial, div_eq_mul_inv, ← Real.exp_neg, Pi.neg_apply, neg_mul,
-    Finset.sum_neg_distrib, neg_neg]
-
-#print axioms total_read
-#print axioms center_slot
-#print axioms center_sum_hit
-#print axioms center_unit_limit
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

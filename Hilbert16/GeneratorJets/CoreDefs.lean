@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
 import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MatchingSystems.TerminalCalculus
 /-!
 # Common corner data for the bounded terminal generator-jet compiler.
@@ -72,15 +64,6 @@ def branchCore (j : UsedOld E) :
     cases hsig
     rfl⟩
 
-/-- Old-argument block embedding into the common enlarged space. -/
-def embOld : Fin (a + n) ↪ Fin (midDim E G C) :=
-  (Fin.castAddEmb extra).trans (Fin.castAddEmb (branchAdded E G C))
-
-/-- One rewriting-branch block embedding into the common enlarged space. -/
-def embBranch (j : UsedOld E) :
-    Fin (cornerRewriting E G C j).extra ↪ Fin (midDim E G C) :=
-  (branchCore E G C j).trans (Fin.natAddEmb (a + n + extra))
-
 /-- Old-argument half of one rewriting space, into the old block. -/
 def embCornerLeft (j : UsedOld E) :
     Fin (E.call j.1).argumentCount ↪ Fin (a + n + extra) :=
@@ -119,11 +102,6 @@ def combinedCallsFin : Fin (Fintype.card (CombinedIdx E G C)) →
 def combinedIdx (j : UsedOld E) (k : Fin (cornerRewriting E G C j).callCount) :
     Fin (Fintype.card (CombinedIdx E G C)) :=
   (Fintype.equivFin (CombinedIdx E G C)) ⟨j, k⟩
-
-/-- The combined family reindexed into a larger adjoined block. -/
-def reindexedCalls (rd : ℕ) : CombinedIdx E G C → Blueprint.PrimitiveCall (midDim E G C + rd) :=
-  fun c => ⟨_, (combinedCalls E G C c).primitive,
-    (combinedCalls E G C c).slot.trans (Fin.castAddEmb rd)⟩
 
 /-- Old independent arguments of one used call at an enlarged point. -/
 def oldArgs (j : UsedOld E) (x : Blueprint.Space (a + n + extra)) :

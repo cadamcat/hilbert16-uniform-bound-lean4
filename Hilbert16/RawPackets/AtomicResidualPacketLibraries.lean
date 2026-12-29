@@ -1,38 +1,18 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FrameMaps.FiniteMapDomainPreparation
 import Hilbert16.FrameMaps.Pending.LibraryCoverDomains
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.FinitePayloadLibraryData
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.PayloadCommonProduction
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadPacketOfData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
 import Hilbert16.RawPackets.AtomicConcreteCohortPacketPreparationDomains
+import Hilbert16.FramePolynomial.PayloadCommonProduction
+import Hilbert16.FramePolynomial.FinitePayloadLibraryData
+import Hilbert16.FramePolynomial.PayloadPacketOfData
 /-! # Complete residual data and their linked frame library
 
 Source: 03-separation.tex:91–112,1335–1354; 04-calculus.tex:46–77,95–127,245–313;
 11-counting.tex:838–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers

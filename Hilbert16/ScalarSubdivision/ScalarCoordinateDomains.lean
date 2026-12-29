@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableImages
 import Hilbert16.ScalarSubdivision.FiberInteriors
+import Hilbert16.ScalarSubdivision.ActualScalarDefinability
+import Hilbert16.ScalarSubdivision.DefinableImages
 import Hilbert16.ScalarSubdivision.ScalarChartRooms
 /-! # Actual scalar coordinate domains and their definable fields -/
 
@@ -107,10 +102,5 @@ theorem scalarCoordinateDomain_fiber_open (P : ScalarIdentityPiece A) (p : Space
   apply isOpen_iff_mem_nhds.mpr
   rintro q ⟨z, hz, rfl⟩
   exact ScalarIdentityPiece.coordinate_image_mem_nhds P p z hz
-
-#print axioms scalarCoordinateDomain_definable
-#print axioms scalarCoordinateValue_definable
-#print axioms scalarCoordinateDomain_mem_iff
-#print axioms scalarCoordinateDomain_fiber_open
 
 end Hilbert16.ScalarSubdivision

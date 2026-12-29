@@ -1,41 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMarkedScheduleData
-import Hilbert16.CleanRoom.Calculus.AngularNativeMarkedData
-import Hilbert16.CleanRoom.Calculus.AngularNativeScheduleData
-import Hilbert16.CleanRoom.Calculus.AngularNegativeLabelThroughMarks
-import Hilbert16.CleanRoom.Calculus.AngularPreparedRetainedSeam
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeJets
-import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
 import Hilbert16.CleanRoom.Calculus.ScheduledFullMarkedRate
-import Hilbert16.CleanRoom.Calculus.ScheduledMarkedNativeHistories
-import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
-import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.Calculus.SelectedSharedPreparedList
-import Hilbert16.CleanRoom.Calculus.WindowWorkingLabelValue
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # The finite negative children and their marked value readings
 
 The indices are those of the original scalar, including children
@@ -45,7 +10,6 @@ estimate from the marked history of the empty derivative word.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`,
 `04-calculus.tex:34–77,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -135,8 +99,5 @@ theorem PreparedCleanupAt.deletedValue (paid : PreparedCleanupAt V D S)
       (NegativeLabelMarkedAdmission (C := (word.atoms word.selected).core) V.power) at values
     rw [core] at values
     exact ⟨U, J, side, cap, lead, angle, weight, decay, op, mem, cap0, lead0, angle0, decay0, values⟩
-
-#print axioms DeletedChild.reachable
-#print axioms PreparedCleanupAt.deletedValue
 
 end Hilbert16.CleanRoom.Route

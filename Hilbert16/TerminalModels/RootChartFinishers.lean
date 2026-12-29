@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.TerminalModels.ContactCoverSubdivision
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.MixedSignSmall
-import Hilbert16.TerminalModels.Pending.RootBoxDefinability
-import Hilbert16.TerminalModels.RootChartCover
-import Hilbert16.TerminalModels.RootChartPieces
-import Hilbert16.TerminalModels.RootHolomorphicCenter
-import Hilbert16.TerminalModels.RootShellBoxes
-import Hilbert16.TerminalModels.RootSmallCharts
 import Hilbert16.TerminalModels.TerminalStateBinPieces
+import Hilbert16.TerminalModels.RootChartPieces
+import Hilbert16.TerminalModels.ContactCoverSubdivision
+import Hilbert16.TerminalModels.RootChartCover
 /-! # Small root charts on the all-small cut and on contact charts
 
 On a root chart piece, the all-small cut carries a small root chart whose

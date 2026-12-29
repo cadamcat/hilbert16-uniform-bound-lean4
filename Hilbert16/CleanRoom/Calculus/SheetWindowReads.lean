@@ -1,29 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.NodeSizes
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestComparison
-import Hilbert16.CleanRoom.Calculus.TrialPlaces
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Band and fringe reads on the prepared trial family
 Source: `02-flags.tex:389–404,581–634,793–805`;
 `03-separation.tex:114–205`; `04-calculus.tex:46–77,95–127,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -39,11 +21,6 @@ section Serving
 variable {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} {near : Set (ComplexSpace n)} {order : ℕ}
   {W : PacketRequest m n k b} {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁}
   {ι : Type} {A : ControlledPacketTests F b₁ R₁ ι} {X : WindowFrameTrials C near order A}
-
-/-- The window serving keeps the tuned free path at its original anchor. -/
-theorem WindowFrameServing.tuned (S : WindowFrameServing C mark power W X) (i : ι)
-    (tuned : TunedFreeRules (A.test i).path) : TunedFreeRules (S.actual.test i).path :=
-  tuned.of_freeMarks (S.free_log i) (S.anchor i) (S.marks i) (S.free_reference i)
 
 /-- The point of a trial lies in no earlier collar of the served test. Source: `03-separation.tex:114–147,174–205`. -/
 theorem WindowFrameServing.off_collars (S : WindowFrameServing C mark power W X) (i : ι) :
@@ -229,9 +206,5 @@ theorem _root_.Hilbert16.CleanRoom.WindowFrameServing.exists_next_defects (deep 
     (Finset.mem_univ j')) (Real.exp_pos _).le
 
 end Serving
-
-#print axioms Hilbert16.CleanRoom.WindowFrameServing.next
-#print axioms Hilbert16.CleanRoom.WindowFrameServing.exists_next_sizes
-#print axioms Hilbert16.CleanRoom.WindowFrameServing.exists_next_defects
 
 end Hilbert16.CleanRoom.ScaleLoss

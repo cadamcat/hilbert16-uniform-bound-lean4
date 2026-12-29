@@ -1,15 +1,6 @@
 import Mathlib.Analysis.Calculus.SmoothSeries
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.BlockDerivative
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ChargeTerms
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.DerivativeReindex
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.JetInvariants
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # Differentiating a normally convergent separated charge series -/
 
 noncomputable section

@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.ExponentialOrdinary
-import Hilbert16.ExponentialMonomial.ProductOrdinary
-import Hilbert16.ExponentialMonomial.Raw
+import Hilbert16.PacketCalculus.FormalRateTranslation
 import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.ExponentialMonomial.TaylorAtlas
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
-import Hilbert16.PacketCalculus.OrdinaryArithmetic
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.ExponentialMonomial.DependentPower
+import Hilbert16.ExponentialMonomial.ExponentialOrdinary
 /-!
 # Depth-zero tail of the displayed monomial
 
@@ -267,30 +249,5 @@ def displayedTail {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n b
           (Nat.le_of_lt_succ (PacketLabel.child j α a).1.isLt) (PacketLabel.child j α a).2 = [] :=
         labelTerms_absent C γ sign j α ha
       exact taylorLifted_value_of_nil C sign (labelBand (PacketLabel.child j α a) hlen) hnil _ x
-
-/-- The root raw function is the sign-symmetric current monomial. -/
-theorem displayedTail_root {Tag : Type} (F : FlagSignature m k) (C : PacketCore Tag F n b)
-    (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    (sign : Bool) :
-    (displayedTail F C γ scaleCoeff scaleRep).raw sign (PacketLabel.root m) =
-      symmetricMonomial C γ := by
-  unfold displayedTail
-  exact displayedRaw_of_root F C γ scaleCoeff scaleRep sign (PacketLabel.root m) rfl
-
-#print axioms displayedPacketTree
-#print axioms displayedCoeff
-#print axioms displayedSpec_of_root
-#print axioms displayedSpec_of_leaf
-#print axioms displayedSpec_of_tail
-#print axioms displayedSpec_of_offPath
-#print axioms displayedRaw
-#print axioms displayedRaw_of_root
-#print axioms displayedRaw_of_leaf
-#print axioms displayedRaw_of_tail
-#print axioms displayedRaw_of_offPath
-#print axioms displayedTail
-#print axioms displayedTail_root
 
 end Hilbert16.ExponentialMonomial

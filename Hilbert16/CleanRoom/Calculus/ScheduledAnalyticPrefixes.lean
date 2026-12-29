@@ -1,20 +1,7 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFiberTerms
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
 import Hilbert16.CleanRoom.Calculus.ScheduledEntryGuard
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # Prefixes of the factors of an analytic coefficient
 
 Project a completed Taylor word one band at a time. After deleting
@@ -24,7 +11,6 @@ already among the finitely many labels of the output prefix there.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:245–306,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -100,11 +86,5 @@ theorem sourceLabels_atDepth {R : PacketRequest m n k b} {d : Fin (m + 1)} {μ �
     (label : (sign, labelAtDepth ⟨d, μ⟩ r le) ∈ R.labels) :
     (sign, labelAtDepth ⟨d, β⟩ r le) ∈ sourceLabels A R :=
   sourceLabels_of_letter label (sourcePrefixes_atDepth letter le)
-
-#print axioms sourcePrefixes_zero
-#print axioms sourceLabels_atDepth
-#print axioms sourcePrefixes_init
-#print axioms sourcePrefixes_take
-#print axioms sourcePrefixes_atDepth
 
 end Hilbert16.CleanRoom.PositiveAnalytic

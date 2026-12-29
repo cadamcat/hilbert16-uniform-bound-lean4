@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.Continuation
+import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 /-! # Availability with additional continued sample states -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.PacketAvailability
@@ -93,8 +85,5 @@ theorem withContinuedStates_growth (V : PacketAvailability C plan) {G : PacketPa
   cases h with
   | inl h => exact original h L fits
   | inr s => exact extra s.val s.property L fits
-
-#print axioms withContinuedStates
-#print axioms withContinuedStates_growth
 
 end Hilbert16.Blueprint.PacketAvailability

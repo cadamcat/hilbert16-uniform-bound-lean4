@@ -1,4 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # The square root of a squared modulus

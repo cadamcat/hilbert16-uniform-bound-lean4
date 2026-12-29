@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PairedSweepService
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedShortWindows
-import Hilbert16.CleanRoom.Calculus.RequestSweepOrder
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The selected old answer for a solved column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -48,10 +21,6 @@ inductive SelectedColumnAnswer (V : ServedChart C) (old : Fin v → FrameAtom C)
   | admitted (list : PreparedListAnswerData V old g) (answer : list.Answer) (short : list.ShortWindows)
 
 namespace SelectedColumnAnswer
-
-abbrev prepared (list : PreparedListAnswers V old g) (answer : list.Answer) (short : list.ShortWindows) :
-    SelectedColumnAnswer V old g :=
-  .admitted list.answerData answer short.answerData
 
 def working : SelectedColumnAnswer V old g → ListRequest m n k v b
   | .ordinary law a => law.working a
@@ -89,10 +58,6 @@ structure AdmittedSweepOrderedColumnService
       oldReserve nonnegative) side lead
   anchored : R.backstep + span ≤ (law.working a).controls.backstep
   early : span + oldReserve + step + 3 ≤ reserve
-
-abbrev PreparedSweepOrderedColumnService (law : PreparedListAnswers (V₀.restrict cut) members growth)
-    (a : law.Answer) :=
-  AdmittedSweepOrderedColumnService law.answerData a
 
 /-- Select the actual old-chart sweeps for the given numerical answer. -/
 def SelectedColumnAnswer.good :

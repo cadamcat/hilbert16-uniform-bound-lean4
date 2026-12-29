@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Analytic.Uniqueness
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OrdinaryCoefficientZero
-import Hilbert16.Blueprint.Systems
 /-! # A zero ordinary germ vanishes throughout a contained convex ordinary room. -/
 
 noncomputable section

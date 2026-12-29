@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectState
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledItemContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectState
 import Hilbert16.CleanRoom.Calculus.ScheduledStableSeed
-import Hilbert16.CleanRoom.Calculus.ScheduledWorkingPlans
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The common frame for the native scalar of a solved list
 
 Fix the ordinary room and the minimum of the two geometric ceilings.
@@ -34,7 +9,6 @@ are admissible on that room, for all orders of the scalar.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,199–241,704–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -90,7 +64,5 @@ theorem PreparedListAnswerData.directPlans (initial : D.MeasuredFirst) (serve : 
   · intro B Q jet taylor small
     obtain ⟨jets, read⟩ := all B
     exact ⟨ray, jets, read U.power U.room le_rfl Q jet taylor small⟩
-
-#print axioms PreparedListAnswerData.directPlans
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

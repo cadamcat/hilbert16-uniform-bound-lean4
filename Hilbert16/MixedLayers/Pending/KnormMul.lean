@@ -1,6 +1,4 @@
 import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.JnormMul
 import Hilbert16.MixedLayers.Pending.ToStateMul
 /-!

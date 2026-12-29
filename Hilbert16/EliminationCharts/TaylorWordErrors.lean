@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.EliminationCharts.TaylorDerivatives
 import Hilbert16.EliminationCharts.TaylorErrors
 /-!
 # Coordinate words of the reverse Taylor error
@@ -131,10 +128,5 @@ theorem abs_ambientJet_reverseTaylorError_le (slot : Fin D) (word : List (Fin D)
             rw [abs_mul]
             exact mul_le_mul hdelta hshift (abs_nonneg _) zero_le_one)
         _ = (2 : ℝ) ^ (i :: word).length * K := by rw [List.length_cons, pow_succ]; ring
-
-#print axioms eventuallyEq_ambientJet
-#print axioms ambientJet_sub_const_mul
-#print axioms ambientJet_word_reverseTaylorError
-#print axioms abs_ambientJet_reverseTaylorError_le
 
 end Hilbert16.EliminationCharts

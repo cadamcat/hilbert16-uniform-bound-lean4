@@ -1,35 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLabelGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The growth of the output in a reply
 
 The demand of the frame and the members grows with the request: at a request whose items are among those of `S`, at
@@ -42,7 +16,6 @@ request grow at most like the word bound times the list's growth at a demand con
 (`PositiveAnalytic.output_labelGrowth_of_list`).
 Source: `03-separation.tex:93–103,149–172`; `04-calculus.tex:59–71,101–109,288–306,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -244,12 +217,3 @@ theorem output_labelGrowth_of_list (G : Fin u → PacketRequest m n k b → ℝ)
 end Reply
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_refines_of
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_sameGrowthShape
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.wordBound_sameGrowthShape
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.packetLabelGrowthAt_mono
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.packetLabelGrowth_mono
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.packetLabelGrowth_cast
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.packetLabelGrowth_retag
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.output_labelGrowth_of_list

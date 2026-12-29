@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.ZeroNozero.LogActual
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
 import Hilbert16.BoxKernels.ZeroNozero.ZFamily
-import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
-import Hilbert16.BoxKernels.ZeroNozero.ZLongPres
 import Hilbert16.BoxKernels.ZeroNozero.ZLongSubarc
-import Hilbert16.BoxKernels.ZeroNozero.ZMainPath
-import Hilbert16.BoxKernels.ZeroNozero.ZShortPres
-import Hilbert16.BoxKernels.ZeroNozero.ZShortSubarc
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerField
+import Hilbert16.BoxKernels.ZeroNozero.LogActual
 /-!
 # Letter arguments at actual endpoints, zero time exponent
 
@@ -103,7 +89,5 @@ theorem zkargs_actual (hGρ : G.ρ = N.profiles.clockPower) (hσ : G.σ * G.σ =
   simp only [ZLongData.kargs, rdB_letter, rdC_letter, rdO_letter]
   rw [hzin, hτL, hτR]
   exact zkargRaw_actual N G hGρ hσ (A.parameter V) _ _ _
-
-#print axioms zkargs_actual
 
 end Hilbert16.BoxKernels

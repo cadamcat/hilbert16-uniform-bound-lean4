@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextBaseGuardCore
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.GuardedCore
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.Pending.ContextBaseGuardNewItemFit
-import Hilbert16.FramePolynomial.Pending.ContextPayloadLists
-import Hilbert16.FramePolynomial.Pending.ContextSourceCutDomains
-import Hilbert16.FramePolynomial.Pending.CrossCoreSourceDomains
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
+import Hilbert16.FramePolynomial.PayloadCore
+import Hilbert16.FramePolynomial.Pending.CrossCoreSourceDomains
+import Hilbert16.FramePolynomial.Pending.ContextSourceCutDomains
+import Hilbert16.FramePolynomial.Pending.ContextBaseGuardNewItemFit
 import Hilbert16.FramePolynomial.Pending.SourceItemForgetFit
-import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
-import Hilbert16.OrdinaryPacketPackages.Pending.InitialSourceBaseDomainPullback
-import Hilbert16.OrdinaryPacketPackages.Pending.PolynomialSourceBaseDomainPullback
-import Hilbert16.OrdinaryPacketPackages.Pending.SourceCutRadius
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
 /-! # Native payload guards at canonical polynomial source requests -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Filter Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -121,7 +94,5 @@ theorem framePolyPayloadCore_fit_pays
   exact hguard.trans ((Metric.ball_subset_closedBall.trans
     (Metric.closedBall_subset_closedBall (by linarith [cutRadius_pos b U]))).trans
       (closedBall_cutRadius_subset hnhds))
-
-#print axioms framePolyPayloadCore_fit_pays
 
 end Hilbert16.FramePolynomial

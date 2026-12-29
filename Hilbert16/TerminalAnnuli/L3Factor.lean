@@ -1,14 +1,5 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3Inverse
 import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
+import Hilbert16.TerminalAnnuli.L3FactorDef
 /-!
 # The straightened factor as a bounded analytic field
 
@@ -111,9 +102,6 @@ theorem dom_open : IsOpen T.dom := by
   exact isOpen_biInter_finset fun j _ =>
     isOpen_lt ((continuous_apply j).comp wy_continuous).norm continuous_const
 
-theorem norm_slowRestrict_le (Y : ComplexSpace r) : ‖slowRestrict S0 Y‖ ≤ ‖Y‖ :=
-  (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i => norm_le_pi_norm Y _
-
 /-- The pointwise facts on the domain. -/
 theorem point_facts (w : ComplexSpace (k + r + 1)) (hw : w ∈ T.dom) :
     (wo w, slowRestrict S0 (wy w)) ∈ ball T.o0 (T.δ / 2) ×ˢ ball (0 : ComplexSpace S0.card) T.r0 ∧
@@ -192,8 +180,5 @@ theorem point_facts (w : ComplexSpace (k + r + 1)) (hw : w ∈ T.dom) :
   exact ⟨hmem, hXs, hball, hh, hX, hdom⟩
 
 end L3Setup
-
-#print axioms L3Setup.dom_open
-#print axioms L3Setup.point_facts
 
 end Hilbert16.TerminalAnnuli

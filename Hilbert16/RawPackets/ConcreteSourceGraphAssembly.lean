@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.AssemblyDefs
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.AssemblyStep
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
 import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Concrete source provenance through simultaneous graph assembly -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.SourceBackedGraph
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs Hilbert16.TerminalRecords
@@ -61,19 +48,6 @@ private theorem assemble_with_library_sources
     · rw [terminalImplicitCallFamily_inner]
       exact sources k
 
-theorem assemble_with_concrete_sources (used : Finset (Fin count))
-    (supply : ∀ j ∈ used,
-      ∃ R : KernelJetRewriting (P j).primitive.kernel (wordsThrough (P j).argumentCount N),
-        (∀ q, (P j).arguments (fun i => sequence q (old i)) ∈ R.graph.base) ∧
-        (∀ i, PrimitiveLibraryConcretePlanSources (R.call i).primitive.library) ∧
-        ∀ i, Nonempty (TerminalCallSequenceRegime (R.call i)
-          (fun q => Fin.append ((P j).arguments (fun i => sequence q (old i)))
-            (R.graph.branch ((P j).arguments (fun i => sequence q (old i))))))) :
-    ∃ C : Assembly (N := N) P old sequence used,
-      ∀ i, PrimitiveLibraryConcretePlanSources (C.call i).primitive.library :=
-  assemble_with_library_sources (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)
-    used supply
-
 /-- The finite graph retains forward sources on its exact implicit call family. -/
 theorem assemble_with_forward_sources (used : Finset (Fin count))
     (supply : ∀ j ∈ used,
@@ -87,7 +61,5 @@ theorem assemble_with_forward_sources (used : Finset (Fin count))
       ∀ i, PrimitiveLibraryForwardPlanSources (C.call i).primitive.library :=
   assemble_with_library_sources (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)
     used supply
-
-#print axioms assemble_with_forward_sources
 
 end Hilbert16.RawPackets.SourceBackedGraph

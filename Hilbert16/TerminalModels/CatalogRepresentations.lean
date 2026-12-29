@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricLetter
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricWordRepresentation
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoundaryPassages.Cutting
 import Hilbert16.BoundaryPassages.PassageGeometry
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 import Hilbert16.BoundaryPassages.Representations
-import Hilbert16.Challenge
-import Hilbert16.Flows.PeriodicCurve
 import Hilbert16.TerminalModels.CatalogPassages
 /-! # Bounded periodic words retaining actual terminal subarcs -/
 
@@ -125,8 +113,5 @@ theorem bounded_catalog_representation_of_event_bound {d a : ℕ} {A : Polynomia
     pieces connectors V hV C curve period hperiod hcurve hperiodic himage hsimple part
   refine ⟨w, ?_, R, chosen, hgeometric, hterminal⟩
   omega
-
-#print axioms catalog_representation_of_subdivision
-#print axioms bounded_catalog_representation_of_event_bound
 
 end Hilbert16.TerminalModels

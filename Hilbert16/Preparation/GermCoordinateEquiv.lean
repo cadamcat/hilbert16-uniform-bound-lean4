@@ -1,7 +1,5 @@
 import Mathlib.Algebra.Ring.Equiv
 import Hilbert16.Preparation.GermPullback
-import Hilbert16.Preparation.Germs
-import Hilbert16.Preparation.Statements
 /-!
 # Changes of coordinates for real analytic germs
 

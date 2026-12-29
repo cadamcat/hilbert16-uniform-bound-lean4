@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FamilyScaleBounds
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FringeScaleBounds
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.SectorPowerThreshold
 /-! # Common sector and power-clock thresholds on complete fringes -/
 

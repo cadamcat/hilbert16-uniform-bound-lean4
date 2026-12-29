@@ -1,26 +1,12 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.PacketFormulas
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ChartRoomContinuation.CohortRecipeRegisteredGerm
-import Hilbert16.ChartRoomContinuation.PayloadRawCopies
+import Hilbert16.ChartRoomContinuation.SelectedPayloadHistories
+import Hilbert16.ChartRoomContinuation.SampleRawGerms
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialOperandSampleGerms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ConcreteRawRetagging
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.ChartRoomContinuation.PayloadRawCopies
 /-! # Operand germ receipts from concrete cohort members -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -57,7 +43,5 @@ theorem cohortNativeOperand_sampleGermCopies
     have core := (P.member_core i).trans (sources.original_core i).symm
     rw [core]
     exact (sources.original i).trace.raw_representative_copies (sources.original i).origin sign α
-
-#print axioms cohortNativeOperand_sampleGermCopies
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

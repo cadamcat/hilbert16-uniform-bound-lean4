@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallCostDefs
 /-!
 # The negative slope constant against the slope fraction
 -/

@@ -1,42 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BoundedWordStrips
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFixedSeedInside
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointSource
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalCompanion
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalFit
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalSampler
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Separation.SuccessorFamilies
 /-! # The finite placed comparisons on the original marked tests
 
 Only the packet data used by the terminal comparisons are replaced
@@ -46,7 +9,6 @@ the finitely many companions works at the shared physical cut.
 Source: `03-separation.tex:91–112,142–172,1335–1354`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -147,7 +109,5 @@ theorem jointLeafRead_of_fitted (base : DerivativeChain C hm) (L : ℕ)
   · intro q
     exact ⟨((U index).family.geometry_bound q).trans bounds.2.1,
       (bounds.2.2.2.2 q).2.2, (bounds.2.2.2.2 q).1⟩
-
-#print axioms jointLeafRead_of_fitted
 
 end Hilbert16.CleanRoom.Route

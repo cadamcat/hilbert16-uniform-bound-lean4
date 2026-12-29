@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.GraphCellAnalyticity
-import Hilbert16.Preparation.Statements
 /-!
 # Analyticity and signs on graph-cell bases
 

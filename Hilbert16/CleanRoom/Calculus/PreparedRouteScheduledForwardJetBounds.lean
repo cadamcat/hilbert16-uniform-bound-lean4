@@ -1,28 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteForwardJetBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularBranchBounds
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.ImplicitRoots.Contraction
 /-! # Derivatives of the independent inputs relative to the regular graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -84,7 +65,5 @@ theorem scheduled_regular_input_uniform_jets
   rw [same]
   exact (L.norm_iteratedFDeriv_comp_left pairSmooth le_rfl).trans
     ((mul_le_mul_of_nonneg_left pairBound (norm_nonneg _)).trans (le_add_of_nonneg_right zero_le_one))
-
-#print axioms scheduled_regular_input_uniform_jets
 
 end Hilbert16.CleanRoom.Route

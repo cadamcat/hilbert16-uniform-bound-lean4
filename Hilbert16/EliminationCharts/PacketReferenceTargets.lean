@@ -1,22 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitGraphPacketAtlases.ImplicitGraphPacketAtlases
-import Hilbert16.Blueprint.FlagCalculus.ImplicitGraphPacketData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitTailAtlases.ImplicitTailAtlases
-import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.EliminationCharts.ImplicitGraphScales
 /-!
 # Exact reference sequences in cofinal packet rooms
@@ -161,41 +142,6 @@ variable {q : ℕ} {root : Space q} {P : OrdinaryImplicitProblem Tag F n q b roo
   {G : LiftedImplicitGraph S R B} {A : ImplicitTailAtlases L G}
   {GA : ImplicitGraphPacketAtlases A}
 
-/-- Universal graph cofinality retains the erased points of every actual
-old reference sequence, with its original indices.
-Source: `04-calculus.tex:998–1004,1080–1087`. -/
-theorem implicitGraph_eventually_mem_regime (GA : ImplicitGraphPacketAtlases A)
-    (W : PacketRegimeWitness S.context)
-    (O : PacketRequest m (n + q) k (Fin.append b root)) :
-    ∀ᶠ a in atTop, eraseGraphState (W.point a) ∈ GA.context.realDomain := by
-  obtain ⟨O', _, htargets⟩ := GA.cofinal O
-  exact packetRegime_eventually_of_targets W O'
-    (fun x => eraseGraphState x ∈ GA.context.realDomain) htargets
-
-/-- The same exact old references enter every solved-coordinate packet
-room eventually; their indices are unchanged. -/
-theorem implicitRealField_eventually_mem_regime (D : ImplicitGraphPacketData GA)
-    (j : Fin q) (W : PacketRegimeWitness S.context)
-    (O : PacketRequest m (n + q) k (Fin.append b root)) :
-    ∀ᶠ a in atTop, eraseGraphState (W.point a) ∈ (D.realField j).core.realDomain := by
-  simpa only [ImplicitGraphPacketData.realField, GA.coordinate_domain] using
-    implicitGraph_eventually_mem_regime GA W O
-
-/-- The full solved-coordinate packet has the positive support required
-by a later elimination chart, on both sides. -/
-theorem implicitRealField_positive (D : ImplicitGraphPacketData GA) (j : Fin q) :
-    (D.realField j).Positive := GA.coordinate_positive j
-
 end ImplicitGraph
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.packetRegime_targets_tail
-#print axioms Hilbert16.EliminationCharts.packetRegime_eventually_of_targets
-#print axioms Hilbert16.EliminationCharts.packetRestriction_eventually_mem_regime
-#print axioms Hilbert16.EliminationCharts.realBackgroundFunction_eq_of_shared_backgrounds
-#print axioms Hilbert16.EliminationCharts.packetRestriction_regime_tail
-#print axioms Hilbert16.EliminationCharts.packetRestriction_regime_tail_exists
-#print axioms Hilbert16.EliminationCharts.implicitGraph_eventually_mem_regime
-#print axioms Hilbert16.EliminationCharts.implicitRealField_eventually_mem_regime
-#print axioms Hilbert16.EliminationCharts.implicitRealField_positive

@@ -1,15 +1,11 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
 import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.OwningSymbols.DerivDefs
 /-! # Derivative fibers before the symbol's owning band
 
 Source: 04-calculus.tex:245–268,315–354,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -36,7 +32,5 @@ theorem mixedFiber_tail_agrees_before_symbol (V : PacketAtlas Tag F n b)
   have fixed : f.2 b = 0 := Set.mem_singleton_iff.mp
     (zero i earlier (fun x => f.2 ⟨x.val, x.isLt.trans b.isLt⟩) (fiber.2.1 b))
   simpa only [Function.comp_apply, Pi.add_apply, fixed, add_zero] using congrFun fiber.2.2 b
-
-#print axioms mixedFiber_tail_agrees_before_symbol
 
 end Hilbert16.OwningSymbols

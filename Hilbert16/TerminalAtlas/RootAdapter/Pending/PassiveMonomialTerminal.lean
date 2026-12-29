@@ -1,39 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.Sequences
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.Tools.PassivePolynomialTerminal
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundSeedOccurrence
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalPositiveSupport
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Terminal coefficients of the normalizing monomials and ordinary leaves
 
 On a chart frame the backgrounds have the zero child only, so a displayed
@@ -42,7 +11,6 @@ insertion of unused nodes keeps this array, that of an ordinary germ and that
 of a normalized product.
 Source: `04-calculus.tex:185–209,245–285,315–354,1107–1137`, `11-counting.tex:870–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -168,8 +136,6 @@ theorem taylorTree_series_of_zero_background_children {Tag : Type} {m n k : ℕ}
       exact same (by rw [← coords, exponentOfCoordinates_coordinates])
     simp [same, off]
 
-#print axioms taylorTree_series_of_zero_background_children
-
 end Hilbert16.ExponentialMonomial
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -272,34 +238,5 @@ theorem terminal_of_ordinary_pullback
   change _ = HahnSeries.single (insertion 0) (coeff (realCoefficientGerm g hg))
   have zero : insertion 0 = 0 := (raiseExponentAdd S.oldNode).map_zero
   rw [zero, germ]
-
-/-- The selected normalization product retains the two signed arrays once
-its residual has been retested on the same pair of chart frames.
-Source: `04-calculus.tex:245–285,315–354,1121–1133`, `11-counting.tex:870–894`. -/
-theorem terminal_of_normalized_product
-    {C : RealFlagCoordinates F n b}
-    {D : RealFlagCoordinates S.signature S.ordinaryCount S.flag.ordinaryLimit}
-    {X : Fin 2 → PacketCore Tag F n b}
-    {Y : Fin 2 → PacketCore T S.signature S.ordinaryCount S.flag.ordinaryLimit}
-    {old : PacketCore Tag F n b}
-    {new : PacketCore T S.signature S.ordinaryCount S.flag.ordinaryLimit}
-    {γ : Space m} (base : ordinary S S.flag.ordinaryLimit = b)
-    (oldFrame : RootFrame C old) (newFrame : RootFrame D new)
-    (before : RootExpression.joint (.mul (.input 0) (.input 1)) X old)
-    (after : RootExpression.joint (.mul (.input 0) (.input 1)) Y new)
-    (oldWeight : RootExpression.displayed γ (X 1))
-    (newWeight : RootExpression.displayed (extendScaleCoefficient S.oldNode γ) (Y 1))
-    (residual : Terminal S (X 0).toPacketAtlas (Y 0).toPacketAtlas) :
-    Terminal S old.toPacketAtlas new.toPacketAtlas := by
-  refine terminal_of_joint_polynomials _ base ?_ before after
-  intro i
-  fin_cases i
-  · exact residual
-  · exact terminal_of_displayed_monomials base oldFrame newFrame
-      (before.2.2.2.2 1).2.1 (after.2.2.2.2 1).2.1 oldWeight newWeight
-
-#print axioms terminal_of_displayed_monomials
-#print axioms terminal_of_ordinary_pullback
-#print axioms terminal_of_normalized_product
 
 end Hilbert16.CleanRoom.Refinement

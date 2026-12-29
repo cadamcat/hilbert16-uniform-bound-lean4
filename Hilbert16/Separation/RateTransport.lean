@@ -1,11 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ForwardDomains
 import Hilbert16.Separation.LeftHeights
 import Hilbert16.Separation.ReadinessClosure
 /-!
@@ -126,23 +119,6 @@ theorem abs_reference_sub_le_forward_coordinate {f₀ f X₀ X ε₀ ε : ℝ}
     _ ≤ ε + (X - X₀ + 2) + ε₀ := add_le_add (add_le_add h hX) (by rwa [abs_sub_comm])
     _ = _ := by ring
 
-/-- Actual rate transport transfers to an approximate rectangle coordinate.
-The error and left-extension slack precede every choice of harmonic weight. -/
-theorem path_rate_le_mul_exp_of_coordinate_approximation (geometry : AngularGeometry P)
-    (j : Fin m) {u v η X₀ X ε₀ ε : ℝ}
-    (hu : geometry.commonStart < u) (hv : geometry.commonStart < v) (hη : 0 ≤ η)
-    (herror : ∀ w ∈ uIcc u v, geometry.error.value w ≤ η)
-    (hx : X₀ - 1 ≤ X) (h₀ : |P.referenceLog j u - X₀| ≤ ε₀)
-    (h : |P.referenceLog j v - X| ≤ ε) :
-    P.rate j v ≤ P.rate j u * Real.exp (η * (X - X₀) + η * (2 + ε₀ + ε)) := by
-  have hrateu := geometry.rates_positive true j u (by rwa [geometry.common_start])
-  have hcoordinate := abs_reference_sub_le_forward_coordinate hx h₀ h
-  have hexponent : η * |P.referenceLog j v - P.referenceLog j u| ≤
-      η * (X - X₀) + η * (2 + ε₀ + ε) := by
-    nlinarith only [mul_le_mul_of_nonneg_left hcoordinate hη]
-  exact (path_rate_le_mul_exp_abs_referenceLog_sub geometry j hu hv herror).trans
-    (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexponent) hrateu.le)
-
 variable {Tag : Type} {n : ℕ} {b : Space n} {C : PacketCore Tag F n b}
   {R : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι}
   {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
@@ -204,13 +180,3 @@ theorem exists_coupled_rectangle_rate_transport_threshold (base : CoupledFarThre
     (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexponent) hrate.le)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.differentiable_path_rate
-#print axioms Hilbert16.Separation.abs_deriv_log_path_rate_le
-#print axioms Hilbert16.Separation.abs_log_path_rate_sub_le
-#print axioms Hilbert16.Separation.abs_log_path_rate_sub_le_abs_referenceLog_sub
-#print axioms Hilbert16.Separation.path_rate_le_mul_exp_abs_referenceLog_sub
-#print axioms Hilbert16.Separation.abs_reference_sub_le_forward_coordinate
-#print axioms Hilbert16.Separation.path_rate_le_mul_exp_of_coordinate_approximation
-#print axioms Hilbert16.Separation.exists_coupled_rate_transport_threshold
-#print axioms Hilbert16.Separation.exists_coupled_rectangle_rate_transport_threshold

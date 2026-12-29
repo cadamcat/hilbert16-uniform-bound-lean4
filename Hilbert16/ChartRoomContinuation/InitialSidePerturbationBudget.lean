@@ -1,7 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 /-! # Exponential separation absorbs a fixed side buffer -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -52,7 +51,5 @@ theorem initialSide_half_exponential_budget_exists
     have := mul_le_mul_of_nonneg_left expOne nonnegative
     linarith
   exact paid.trans_lt ((lt_div_iff₀ denominator).mpr small)
-
-#print axioms initialSide_half_exponential_budget_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

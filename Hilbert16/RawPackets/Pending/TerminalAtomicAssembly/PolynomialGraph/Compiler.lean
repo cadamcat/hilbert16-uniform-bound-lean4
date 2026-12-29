@@ -1,18 +1,11 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Families
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.GraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Inverses
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Joining
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Polynomials
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Renaming
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Roots
+import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Inverses
 /-! # Structural polynomial compilation of finite terminal syntax -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers Hilbert16.Graphs

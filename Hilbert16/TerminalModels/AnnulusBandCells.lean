@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.TerminalModels.AnnulusBandWindows
-import Hilbert16.TerminalModels.AnnulusDefs
+import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalModels.AnnulusStrips
+import Hilbert16.TerminalModels.AnnulusBandWindows
 /-! # Windows of clock and state from generator windows
 
 Two non-parallel generators between `δ/2` and `ε` pin the clock and the

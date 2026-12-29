@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.LateralParts
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # A forward segment to the points of the far vertex ball outside the polygon -/
 
 noncomputable section

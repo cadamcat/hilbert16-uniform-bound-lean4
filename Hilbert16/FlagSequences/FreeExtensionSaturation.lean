@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FreeNodeCounts
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.ProtectedBlocks
 import Hilbert16.FlagSequences.ProtectedSaturation
 /-!
 # Saturating free extensions of an old saturated flag
@@ -45,38 +38,5 @@ theorem protected_cut_of_free_extension {m k n : ℕ} {F : FlagSignature m k}
   have hsmall := (hA.2 b a hb hafree hsame).2
   simpa only [SmallLog, E.old_scale, Function.comp_def] using
     hsmall.comp E.strictMono.tendsto_atTop
-
-/-- Saturate an actual free extension of a saturated flag, preserving every
-old free scale and controlling the ordinary dimension by the old free count.
-The extension may already have removed the ordinary coordinate being promoted.
-Source: 02-flags.tex:159–188. -/
-theorem saturate_free_extension {m k n : ℕ} {F : FlagSignature m k}
-    {A : OrdinaryFlag F n} (hA : Saturated A.sequence) (E : FlagExtension A)
-    (hE : HeightSeparated E.flag.sequence)
-    (hfree : ∀ j, j ∈ Set.range F.freeNode → E.oldNode j ∈ Set.range E.signature.freeNode)
-    (hdependent : ∀ i, i ∉ Set.range E.signature.freeNode →
-      ∃ a, a ∉ Set.range F.freeNode ∧ E.oldNode a = i) :
-    ∃ D : RetainingExtension E.flag, Saturated D.flag.sequence ∧
-      D.ordinaryCount + D.freeCount = E.ordinaryCount + E.freeCount ∧
-      (∀ j, j ∈ Set.range F.freeNode →
-        D.oldNode (E.oldNode j) ∈ Set.range D.signature.freeNode) ∧
-      D.ordinaryCount + k ≤ E.ordinaryCount + E.freeCount := by
-  classical
-  let kept := (Finset.univ.filter (fun i => i ∈ Set.range F.freeNode)).map E.oldNode.toEmbedding
-  have hkept : ProtectedFreeCut E.flag.sequence kept :=
-    protected_cut_of_free_extension hA E hfree hdependent
-  obtain ⟨D, hD, hbalance, hretain⟩ := protected_finite_saturation E.flag hE kept hkept
-  have hbound := dimension_bound_from_kept_free D kept hbalance hretain
-  have hcard : kept.card = k := by
-    dsimp only [kept]
-    rw [Finset.card_map, free_node_set_card]
-  rw [hcard] at hbound
-  refine ⟨D, hD, hbalance, ?_, hbound⟩
-  intro j hj
-  apply hretain (E.oldNode j)
-  exact Finset.mem_map.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩, rfl⟩
-
-#print axioms protected_cut_of_free_extension
-#print axioms saturate_free_extension
 
 end Hilbert16.FlagSequences

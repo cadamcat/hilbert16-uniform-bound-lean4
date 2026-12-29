@@ -1,16 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Separation.SuccessorFamilies
 /-!
 # Uniform families of selected coupled prefixes (region-local carriers, not frozen)
@@ -112,12 +101,6 @@ theorem readyFilter_start {R : PacketRequest m n k b} {ι : Type}
     ∀ᶠ x in readyFilter A, (A.test x.1).geometry.commonStart < x.2 :=
   readyFilter_mem_of A ⟨[]⟩ (familyGate_nil A) clockFree_nil (fun _ _ h _ _ => h)
 
-/-- Along the ready filter the time is past the family's own clock positions. -/
-theorem readyFilter_ownClock {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) :
-    ∀ᶠ x in readyFilter A, OwnClockReady A x.1 x.2 :=
-  readyFilter_mem_of A ⟨[]⟩ (familyGate_nil A) clockFree_nil (fun _ _ _ h _ => h)
-
 /-- A gated threshold whose clock comparisons ask no more than the family's own is ready along
 the ready filter. -/
 theorem readyFilter_ready {R : PacketRequest m n k b} {ι : Type}
@@ -163,31 +146,11 @@ theorem ClockWithin.of_clockFree {R : PacketRequest m n k b} {ι : Type}
     ClockWithin A H :=
   fun e he => Or.inl (h e he)
 
-/-- Concatenated thresholds keep the bound on their clock comparisons. -/
-theorem ClockWithin.append {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {l₁ l₂ : List (RateExpression m × ℝ)}
-    (h₁ : ClockWithin A ⟨l₁⟩) (h₂ : ClockWithin A ⟨l₂⟩) : ClockWithin A ⟨l₁ ++ l₂⟩ := by
-  intro e he
-  rcases List.mem_append.mp he with he | he
-  · exact h₁ e he
-  · exact h₂ e he
-
 /-- A single clock-free comparison asks no clock. -/
 theorem ClockWithin.singleton {R : PacketRequest m n k b} {ι : Type}
     {A : ControlledPacketTests F b R ι} {e : RateExpression m × ℝ} (h : e.1.ClockFree) :
     ClockWithin A ⟨[e]⟩ :=
   ClockWithin.of_clockFree (clockFree_singleton h)
-
-/-- The family's own threshold is ready along the ready filter when its expressions are clock-free
-or the anchor clock. -/
-theorem clockWithin_own {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι)
-    (split : ∀ e ∈ A.threshold.comparisons, e.1.ClockFree ∨ e.1 = RateExpression.sinceAnchor) :
-    ClockWithin A A.threshold := by
-  intro e he
-  rcases split e he with hcf | hcl
-  · exact Or.inl hcf
-  · exact Or.inr ⟨hcl, e, he, hcl, le_rfl⟩
 
 /-- The set of the ready filter at one gated clock-free threshold: past the member's start and
 the family's own clock positions, where the threshold is ready. -/

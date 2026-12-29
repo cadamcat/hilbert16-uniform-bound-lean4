@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.LeafRoomMono
 import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.OwningSymbols.Pending.UnionReqMono
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.RoomCut
 /-!
 # The demand of a derivative tail is monotone in the request
 
@@ -81,55 +63,6 @@ private theorem derivTailRequested_mono (p : Fin m) (π : Space p.val)
   rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
   exact ⟨Finset.union_subset_union h1 (Finset.Subset.refl _), h2, h3, h4, h5, h6, h7, h8, h9,
     h10, h11, h12, h13, h14⟩
-
-private theorem foldr_min_le_one : ∀ l : List ℝ, l.foldr min 1 ≤ 1
-  | [] => le_rfl
-  | _ :: l => (min_le_right _ _).trans (foldr_min_le_one l)
-
-private theorem foldr_min_le_of_mem {l : List ℝ} {a : ℝ} (h : a ∈ l) : l.foldr min 1 ≤ a := by
-  induction l with
-  | nil => cases h
-  | cons b l ih =>
-    rcases List.mem_cons.mp h with rfl | h
-    · exact min_le_left _ _
-    · exact (min_le_right _ _).trans (ih h)
-
-private theorem foldr_min_anti {l₁ l₂ : List ℝ} (h : ∀ a ∈ l₁, a ∈ l₂) :
-    l₂.foldr min 1 ≤ l₁.foldr min 1 := by
-  induction l₁ with
-  | nil => exact foldr_min_le_one _
-  | cons a l ih =>
-    exact le_min (foldr_min_le_of_mem (h a (List.mem_cons_self ..)))
-      (ih fun x hx => h x (List.mem_cons_of_mem _ hx))
-
-private theorem requestRadius_mono (V : PacketAtlas Tag F n b) {L R : PacketRequest m n k b}
-    (h : L.labels ⊆ R.labels) : requestRadius V R ≤ requestRadius V L := by
-  unfold requestRadius
-  refine foldr_min_anti ?_
-  intro a ha
-  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
-  exact List.mem_map.mpr ⟨x, Finset.mem_toList.mpr (h (Finset.mem_toList.mp hx)), rfl⟩
-
-private theorem derivLeafRoom_mono (V : PacketAtlas Tag F n b) {L R : PacketRequest m n k b}
-    (h : L.Refines R) : (leafRoomRequest V L).Refines (leafRoomRequest V R) := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
-  have hρ : requestRadius V R ≤ requestRadius V L := requestRadius_mono V h1
-  have hsmaller : (leafRoomRequest V R).ordinary.smaller ⊆
-      (leafRoomRequest V L).ordinary.smaller := by
-    intro x hx
-    exact ⟨h12 hx.1, Metric.ball_subset_ball hρ hx.2⟩
-  have hlarger : (leafRoomRequest V R).ordinary.larger ⊆
-      (leafRoomRequest V L).ordinary.larger := by
-    intro x hx
-    exact ⟨h13 hx.1, Metric.ball_subset_ball (by linarith) hx.2⟩
-  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, hsmaller, hlarger, h14⟩
-
-private theorem derivLeafRoomAll_mono (Vs : List (PacketAtlas Tag F n b))
-    {L R : PacketRequest m n k b} (h : L.Refines R) :
-    (leafRoomRequestAll Vs L).Refines (leafRoomRequestAll Vs R) := by
-  induction Vs with
-  | nil => exact h
-  | cons V Vs ih => exact derivLeafRoom_mono V ih
 
 /-- The tail request of a derivative request is monotone in the request. -/
 theorem derivTailRequest_mono (V : PacketAtlas Tag F n b) (S : Fin m → PacketAtlas Tag F n b)
@@ -219,7 +152,6 @@ theorem symbolDemands_mono (T : PacketTailCore C D p π g) (slot : ComplexDeriva
       intro aL aR ha
       exact derivUnionReq_mono (symbolDemandAt_mono T slot σ h q) (ih aL aR ha)
   exact key _ _ _ (derivTailRequested_mono p π h)
-
 
 /-- The selected cut labels of a derivative tail grow with the request. -/
 theorem derivCutLabels_mono (T : PacketTailCore C D p π g) (slot : ComplexDerivativeSlot (n + k))

@@ -1,43 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularPreparedFullSeam
-import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularWorkingPrefixState
-import Hilbert16.CleanRoom.Calculus.NumberChainRates
-import Hilbert16.CleanRoom.Calculus.NumberEarlierUpgrades
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.ScheduledCutoffAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
 import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedAdvance
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.ZeroLeafChildNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingEarlierNumbers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CutoffEnvelope
 /-! # The selected phase and its child contour
 
 The finite choices precede the numerical contours. Each estimate
@@ -46,7 +8,6 @@ certified histories of the same calculation.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -234,9 +195,5 @@ theorem exists_workingEarlier_of_scheduledSelections
     simpa only [number, dite_eq_left ht] using paid t ht
   obtain ⟨N, M, Q', _, _, upgrade, tail, _, kept, estimates, _, _⟩ := donor Q state U earlier
   exact ⟨M + N, Q', upgrade, tail, kept, estimates⟩
-
-#print axioms ScheduledPhaseSelection.exists_childContourOn
-#print axioms ScheduledChildContour.exists_workingDonor
-#print axioms exists_workingEarlier_of_scheduledSelections
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

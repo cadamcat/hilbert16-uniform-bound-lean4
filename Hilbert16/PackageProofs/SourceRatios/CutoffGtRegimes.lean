@@ -1,4 +1,3 @@
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
 import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
 /-!
 # Scalar cutoff regimes and Taylor guards

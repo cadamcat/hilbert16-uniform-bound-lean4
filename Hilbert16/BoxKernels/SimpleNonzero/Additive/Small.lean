@@ -1,27 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Actual
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.KargsActual
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.PointMem
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Subarc
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
+import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.PointMem
 /-!
 # Damped additive letters at actual endpoints
 

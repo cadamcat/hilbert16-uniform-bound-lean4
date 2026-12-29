@@ -1,46 +1,20 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.FrameMaps.LiteralLibraryPreparation
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.Pending.CanonicalPreparationDomains
-import Hilbert16.FramePolynomial.Pending.ContextPayloadLists
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
 import Hilbert16.FramePolynomial.Pending.MonomialPreparationDomains
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.FramePolynomial.Pending.CanonicalPreparationDomains
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicConcreteCohortLiteralDomains
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.FrameMaps.LiteralLibraryPreparation
+import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 /-! # Domain pullbacks retained under finite library preparations
 
 Source: 03-separation.tex:91–112,149–204; 04-calculus.tex:34–77,245–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.RawPackets Hilbert16.RawPacketCovers

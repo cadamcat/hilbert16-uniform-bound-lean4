@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
 import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
+import Hilbert16.ChildIsolation.FiniteBudget
 /-
 Finite child isolation: an ambient evaluation of the selected-child formula.
 
@@ -184,24 +174,4 @@ noncomputable def childIsolationFormulaEvaluation {R : PacketRequest m n k b}
     · intro word
       rw [dite_eq_left hz]
 
-/-- The empty jet of that evaluation is the scaled prefix minus the selected child. -/
-theorem childIsolationFormulaEvaluation_empty {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} (E : PacketEvaluation C T) (sign : Bool) (p : Fin m)
-    (ell : Space m) (a : ℝ) {D : Set ℂ}
-    (hDlog : D ⊆ (T.geometry.room sign p).domain)
-    (hDprefix : D ⊆ E.domain sign ⟨p.castSucc, prefixCoefficients ell p⟩)
-    (hDchild : D ⊆ E.domain sign (PacketLabel.child p (prefixCoefficients ell p) a))
-    {z : ℂ} (hz : z ∈ D) :
-    (childIsolationFormulaEvaluation E sign p ell a hDlog hDprefix hDchild).jet [] z =
-      Complex.exp ((a : ℂ) * Complex.exp ((E.logarithm sign p p).jet [] z)) *
-        (E.raw sign ⟨p.castSucc, prefixCoefficients ell p⟩).jet [] z -
-      (E.raw sign (PacketLabel.child p (prefixCoefficients ell p) a)).jet [] z :=
-  childIsolation_empty_scalar sign p ell a
-    (childIsolationFormulaEvaluation E sign p ell a hDlog hDprefix hDchild) hz
-
 end Hilbert16.ChildIsolation
-
-#print axioms Hilbert16.ChildIsolation.childIsolation_atom_cases
-#print axioms Hilbert16.ChildIsolation.childIsolationFormula_regular
-#print axioms Hilbert16.ChildIsolation.childIsolationFormulaEvaluation
-#print axioms Hilbert16.ChildIsolation.childIsolationFormulaEvaluation_empty

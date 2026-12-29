@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ImplicitRoots.InterpolationAnchor
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationJets
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Uniqueness of the initial finite interpolation coefficients -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -72,7 +60,5 @@ theorem interpolationInitial_coefficients_unique
       rw [(iteratedDeriv_basisR_zero c c₀ a).2]
       positivity
     exact sub_eq_zero.mp ((mul_eq_zero.mp difference).resolve_right diagonal)
-
-#print axioms interpolationInitial_coefficients_unique
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

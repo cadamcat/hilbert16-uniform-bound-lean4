@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.CleanedLastBand
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 /-! # Negative child jets at the marked sheet points
 
 At a nonfinal band the child is read at the next mark. At a final
@@ -21,7 +9,6 @@ band positivity and the actual coefficient domain give vanishing of
 all negative jets on the ordinary room of the family.
 Source: `03-separation.tex:132–147,191–205`, `04-calculus.tex:101–127,494–537,839–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -76,8 +63,5 @@ theorem negativeAtTrial_last (positive : C.tree.array.IsPositive)
     subst α
     exact Cleanup.terminalNegativeChild_rawJet_eq_zero positive (E i) sign neg
       (fits a mem neg (Fin.ext rfl)) (fringe_of_clear clear high) here w
-
-#print axioms TrialChildJets.atTransition
-#print axioms negativeAtTrial_last
 
 end Hilbert16.CleanRoom.Series

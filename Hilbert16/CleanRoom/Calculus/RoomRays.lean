@@ -1,30 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PrescribedFamily
+import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.PrescribedJets
 import Hilbert16.CleanRoom.Calculus.ReadyRay
 import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A served chart along far real rays
 
 A chart with the service of a request in one neighbourhood and bounded real background jets there serves this request
@@ -33,7 +16,6 @@ family takes the jets of the backgrounds as its own backgrounds, so no matching 
 explicit free paths a request of any order is served from one given family of any order.
 Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:91–112`; `04-calculus.tex:46–77,95–127,223–241,663–694,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,16 +68,6 @@ abbrev RealPoint.ofEarly {A : ControlledPacketTests F b₁ R₁ ι} {O : StripTe
 def RealPoint.weaken {A : ControlledPacketTests F b₁ R₁ ι} {O : StripTests n b ι} {far far' : RateThreshold m} {gap : ℝ}
     (less : ∀ e ∈ far'.comparisons, e ∈ far.comparisons) (a : RealPoint K A O far gap) : RealPoint K A O far' gap :=
   { a with ready := fun e he => a.ready e (less e he), early_ready := fun e he => a.early_ready e (less e he) }
-
-/-- A point with a longer history has a shorter one. -/
-def RealPoint.shorten {A : ControlledPacketTests F b₁ R₁ ι} {O : StripTests n b ι} {far : RateThreshold m} {gap gap' : ℝ}
-    (le : gap' ≤ gap) (a : RealPoint K A O far gap)
-    (ready : far.Ready (A.test a.member).path (a.lower - gap')) : RealPoint K A O far gap' :=
-  { a with
-    early_cut := by linarith [a.early_cut]
-    early_started := by linarith [a.early_started]
-    early_ray := fun t late => a.early_ray t (by linarith)
-    early_ready := ready }
 
 /-- The frame of a chart on the rays of strip tests over the free paths of a family, at the points with a history of a
 given gap. Its joins have the angles of the request, its sides the power of the chart, and its lifts are the marks of the
@@ -496,11 +468,5 @@ theorem roomRays_of_explicitLed {mark : (ℂ → Fin k → ℂ) → Bool → Fin
   refine ⟨lead + 1 + 1, by linarith, fun back longer => ?_⟩
   obtain ⟨side, families⟩ := serve _ (sameBeforeCeiling_withBackstep W back longer) fun _ => le_rfl
   exact roomRays_of_explicitAt N lead0 families slow large anchors
-
-#print axioms roomRays_of_ordersAt
-#print axioms roomRays_of_explicitAt
-#print axioms roomRays_of_orders
-#print axioms roomRays_of_explicit
-#print axioms roomRays_of_explicitLed
 
 end Hilbert16.CleanRoom

@@ -1,11 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.FiberInteriors
+import Hilbert16.ScalarSubdivision.ClockDerivatives
 /-! # Definable physical derivatives along a polynomial field -/
 
 noncomputable section
@@ -133,8 +128,5 @@ theorem physicalFieldDerivative_definable (f : Space (a + 2) → ℝ)
   simpa only [heval0, D, g, mem_setOf_eq, Fin.init_snoc, Fin.snoc_last,
     physicalAffineLine_zero, clockDerivative, physicalFieldDerivative, Set.setOf_mem_eq,
     zeroSection, Fin.snoc_last, MvPolynomial.eval_C] using h
-
-#print axioms physicalAffineLine_analyticAt
-#print axioms physicalFieldDerivative_definable
 
 end Hilbert16.ScalarSubdivision

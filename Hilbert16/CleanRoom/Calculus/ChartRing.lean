@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.ArrayExpansion
 import Hilbert16.CleanRoom.Calculus.ArrayExpansionRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SheetExpansion
-import Hilbert16.CleanRoom.Calculus.StagedOrder
 /-! # The filtered ring of the old chart at the inner sheet
 
 Families of functions of the old chart with an order along a family of points form a filtered ring with the extracted
@@ -15,7 +9,6 @@ between two sheets, with anti-Cauchy–Riemann derivatives of every order, form 
 members with a lower bound.
 Source: `04-calculus.tex:101–109,356–402,943–966,1009–1031`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -154,9 +147,6 @@ section Chart
 variable (Q : Stages H Λ) (rate : I → ComplexSpace e → ℂ) (tame : ∀ N, JetOrder (H ⊥) Λ Y N 0 rate)
   (value : ∀ᶠ i in H ⊥, (rate i (Y i)).re = Λ i)
 
-theorem mem_chartRing {M : ℝ} {u : I → ComplexSpace e → ℂ} :
-    u ∈ (chartRing Q rate tame value).order M ↔ Order H Λ Y M u := Iff.rfl
-
 theorem chart_null {u : I → ComplexSpace e → ℂ} {t : T} (h : ∀ᶠ i in H t, u i =ᶠ[𝓝 (Y i)] 0) :
     u ∈ (chartRing Q rate tame value).null :=
   (ScaleRing.mem_null _).mpr fun B => (Order.zero B).congr Q (h.mono fun _ hi => hi.symm)
@@ -272,8 +262,5 @@ theorem Tube.inner_order {u : I → ComplexSpace e → ℂ} (h : S.Tube u) : u �
   exact ⟨t, fun N => S.at_parameter ⟨zero_le_one, le_rfl⟩ (h N)⟩
 
 end SheetPair
-
-#print axioms chartDeriv
-#print axioms SheetPair.Tube.inv
 
 end Hilbert16.CleanRoom.Series

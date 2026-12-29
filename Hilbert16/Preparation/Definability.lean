@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Hilbert16.Preparation.Statements
 /-!
 # Definability of restricted analytic zero sets

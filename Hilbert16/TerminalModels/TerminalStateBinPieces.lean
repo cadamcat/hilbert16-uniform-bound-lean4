@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PoleGeometry
 import Hilbert16.ScalarSubdivision.StateBins
 import Hilbert16.TerminalModels.TerminalTolerance
 /-! # State bins of a terminal box
@@ -143,10 +134,5 @@ theorem terminalBox_subpiece_nozero_fits {d a : ℕ} {A : PolynomialFieldFamily 
   dsimp only at hb
   rw [hcoord]
   exact hb
-
-#print axioms terminalBoxForm_restrict
-#print axioms terminalBoxForm_state_bound
-#print axioms exists_terminalBox_stateBinSubdivision
-#print axioms terminalBox_subpiece_nozero_fits
 
 end Hilbert16.TerminalModels

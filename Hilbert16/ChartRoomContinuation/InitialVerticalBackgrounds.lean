@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialSampleBackgroundBounds
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.StripBackgrounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartCap
 /-! # Common vertical background jets on the selected chart strip -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -62,7 +50,5 @@ theorem initialSelectedChart_verticalBackgroundBound_exists
       add_le_add (cmp.trans (mul_le_mul_of_nonneg_left tail bg.constant_positive.le)) taylor
     _ = (J + 2) * bg.constant := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left bgBound (by positivity)
-
-#print axioms initialSelectedChart_verticalBackgroundBound_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

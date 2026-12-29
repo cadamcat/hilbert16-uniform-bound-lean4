@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.AnnulusCells
-import Hilbert16.TerminalModels.AnnulusCharts
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusGrid
 import Hilbert16.TerminalModels.AnnulusStrips
-import Hilbert16.TerminalModels.AnnulusWeightBin
 import Hilbert16.TerminalModels.AnnulusWeightForms
-import Hilbert16.TerminalModels.AnnulusWeightWindows
 import Hilbert16.TerminalModels.CommonCoarserFrame
-import Hilbert16.TerminalModels.LaterFrameBasic
 /-! # Weighted strips of a monomial annulus
 
 A weighted strip is cut into relative bins of the weighted state. At zero
@@ -412,7 +391,5 @@ theorem annulus_weightedStrip_framed {P : ScalarIdentityPiece A} {ε : ℝ} (hε
         · show |uc p| * τ₀ ^ (-(q : ℝ)) * Λτ ^ (-|(q : ℝ)|) ≤ _; rw [hucabs]; exact hz1
         · show _ ≤ Λc * (|uc p| * τ₀ ^ (-(q : ℝ)) * Λτ ^ (-|(q : ℝ)|)); rw [hucabs]
           exact hz2.trans (mul_le_mul_of_nonneg_right hΛle2 hz₀pos.le)
-
-#print axioms annulus_weightedStrip_framed
 
 end Hilbert16.TerminalModels

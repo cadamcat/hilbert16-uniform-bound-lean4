@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalRecords.PrimitiveTransport
-import Hilbert16.TerminalRecords.TerminalCommonFlagPackets
 /-! # Retaining the finite recipe through scalar anchor assembly -/
 
 noncomputable section

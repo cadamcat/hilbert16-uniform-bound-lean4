@@ -1,49 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ClusterEstimate
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparableRecipe
+import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastAdmissibilityDefs
-import Hilbert16.MixedLayers.Pending.ClusterEstimatePieces
-import Hilbert16.MixedLayers.Pending.ContourPieces
 import Hilbert16.MixedLayers.Pending.MixedChartPieces
 import Hilbert16.MixedLayers.Pending.RecipeJetCoefficientAnalytic
 import Hilbert16.MixedLayers.Pending.RecipeOrdinaryComposition
-import Hilbert16.MixedLayers.Pending.RegimeFacts
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeEventCountLeFastDegree
-import Hilbert16.MixedLayers.Pending.TreeWeightScaleMixedTreeWeightScale
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
 import Hilbert16.OneRateLayers.Pending.PrimaryFormalUnit
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
 /-!
 # Analyticity of the comparable recipe jets
 -/
@@ -86,13 +46,6 @@ private lemma cmpBox_open (S : MixedSpec) (rE rv rp : ℝ) :
   ext x
   simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
   tauto
-
-private lemma cmpBox_mono {S : MixedSpec} {A I P A' I' P' : ℝ}
-    (hA : A ≤ A') (hI : I ≤ I') (hP : P ≤ P') :
-    mixedCoefficientBox S A I P ⊆ mixedCoefficientBox S A' I' P' := by
-  intro x hx
-  obtain ⟨h1, h2, h3, h4⟩ := hx
-  exact ⟨lt_of_lt_of_le h1 hA, lt_of_lt_of_le h2 hA, lt_of_lt_of_le h3 hI, lt_of_lt_of_le h4 hP⟩
 
 /-- The coefficient box of four input-room fractions of the tree room: the box on which the
 tree weights pay their contour base once per event. -/

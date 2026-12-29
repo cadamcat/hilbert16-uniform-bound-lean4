@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # The anti-Cauchy–Riemann operator in the independent coordinates
 
 On a smooth function the independent defect commutes with the independent jets, by the symmetry
@@ -15,7 +8,6 @@ coordinates. Along a holomorphic input, the defect in the path parameter is the 
 independent defects weighted by the conjugate derivatives of the input coordinates.
 Source: `04-calculus.tex:20–31,101–127,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -285,11 +277,5 @@ theorem liftedDefect_independent_eq {g : LiftedFunction Tag d} {Dset : Set ℂ}
   rfl
 
 end Lifted
-
-#print axioms inputDefect_jet_comm
-#print axioms inputDefect_comp
-#print axioms inputDefect_prod
-#print axioms liftedDefect_path_eq
-#print axioms liftedDefect_independent_eq
 
 end Hilbert16.CleanRoom.PositiveAnalytic

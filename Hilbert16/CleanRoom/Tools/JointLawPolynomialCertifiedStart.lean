@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
 import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
 /-! # Prescribed starts of certified polynomial families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -154,6 +141,4 @@ theorem certifiedStartRestrictions_of_cofinalTransport
   exact UniformForwardAnchorProduction.CofinalTransportCertificate.of_projected_threshold B base
     ((certificates R S).mp certificate) projected threshold growth
 
-#print axioms selectedStartRestrictions_of_retainedCertificate
-#print axioms certifiedStartRestrictions_of_cofinalTransport
 end Hilbert16.CleanRoom.JointGrowth

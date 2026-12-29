@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Pending.DomainGood
 import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionRealField
 /-!
 # Explicit stable specs of a root branch with nonzero time exponent
 
@@ -35,10 +28,6 @@ open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.TerminalModel
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A} {ε : ℝ}
 variable {N : TerminalBoxForm P ε}
-
-/-- An explicit stable spec of a branch: its center and orientation. -/
-abbrev StSpecData (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0) :=
-  Bool × StCenter Fm hlam
 
 /-- The holomorphic forcing of an explicit stable spec on its complex room. -/
 def nzStableField (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0) (rev : Bool)
@@ -75,9 +64,5 @@ def nzStRoomData (Fm : SimpleNonzeroForm N) : StableRoomData where
   boundRatio := 16 * Fm.remA.bound / (Fm.radius / 2)
   ordinaryDimension := StDim N
   timeSlack := 1 / 32
-
-theorem stableRoomData_nzStableSpec (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0)
-    (rev : Bool) (C : StCenter Fm hlam) :
-    stableRoomData (nzStableSpec Fm hlam rev C) = nzStRoomData Fm := rfl
 
 end Hilbert16.BoxKernels

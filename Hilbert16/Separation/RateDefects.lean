@@ -1,13 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.LateralGluing
 /-!
 Exact anti-Cauchy–Riemann defects of the triangular logarithms and rates,
@@ -173,11 +164,3 @@ theorem band_background_defect_eq_sources (G : CoupledFamily A E p ell)
   exact (backgroundPathSources G Q i sign j r).exact_sum z ⟨⟨hz, hwin⟩, trivial⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.pathDefect_exp
-#print axioms Hilbert16.Separation.pathDefect_eq_zero_of_differentiableAt
-#print axioms Hilbert16.Separation.bandRoom_domain_isOpen
-#print axioms Hilbert16.Separation.band_free_logarithm_defect
-#print axioms Hilbert16.Separation.band_dependent_logarithm_defect
-#print axioms Hilbert16.Separation.band_scale_defect
-#print axioms Hilbert16.Separation.band_background_defect_eq_sources

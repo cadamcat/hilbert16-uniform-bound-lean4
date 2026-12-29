@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # The source-seed recipe of a frame polynomial
 
 Source: 03-separation.tex:78–112; 04-calculus.tex:95–127,245–313.
@@ -206,26 +188,5 @@ def literalPolynomialSeedRecipe {C : PacketCore Tag F n b} (D : PacketData C)
       exact optionGood (σ.symm x)
     · intro x sign j
       exact optionLift (σ.symm x) sign j
-/-- The literal polynomial recipe preserves the source indices and state seeds. -/
-theorem framePolyRecipe_exists {C : PacketCore Tag F n b} (D : PacketData C)
-    {β : Type} (Src : β → SeededFrameAtom C)
-    (prepare : PacketRequest m n k b → PacketRequest m n k b)
-    (refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R))
-    {ι : Type} (W : ι → FrameAtom C) (L : FrameLibraryData D Src prepare refines W)
-    (A : PacketTuple C s) (index : Fin s → ι) (hindex : ∀ e, (W (index e)).core = A.core e)
-    (p : PacketPolynomial s)
-    (prepare' : PacketRequest m n k b → PacketRequest m n k b)
-    (refines' : ∀ R : PacketRequest m n k b, R.Refines (prepare' R))
-    (Q : PacketRequest m n k b → PacketRequest m n k b)
-    (hQ : ∀ R, (polyOrdinarySourceRequest A p (polyTransitionClosure A p R)).Refines (Q R))
-    (hQprep : ∀ R, (prepare (Q R)).Refines (prepare' R)) :
-    ∃ (ρ : SeedRecipe Src prepare' refines' (framePolyAtom A p))
-      (σ : Option (Σ e : Fin s, Fin (L.recipe (index e)).sourceCount) ≃ Fin ρ.sourceCount),
-      (∀ e y, ρ.source (σ (some ⟨e, y⟩)) = (L.recipe (index e)).source y) ∧
-        ρ.source (σ none) = L.contextSource ∧ FrameStateSeeds D Src prepare' refines' ρ := by
-  let recipe := literalPolynomialSeedRecipe D Src prepare refines W L A index hindex p
-    prepare' refines' Q hQ hQprep
-  obtain ⟨σ, inputs, context, seeds⟩ := recipe.property
-  exact ⟨recipe.val, σ, inputs, context, seeds⟩
 
 end Hilbert16.FramePolynomial

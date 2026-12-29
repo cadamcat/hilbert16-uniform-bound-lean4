@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
 import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Finite ambient jets and coefficient extraction
 
@@ -60,12 +57,6 @@ theorem directionalDerivative_mul (v : E) (f g : OrdinaryGerm x) :
   simpa [mul_comm, add_comm] using
     congrArg (fun L : E →L[ℝ] ℝ => L v)
       (fderiv_mul hfz.differentiableAt hgz.differentiableAt)
-
-/-- The additive map furnished by the actual ambient derivative. -/
-def directionalDerivativeHom (v : E) : OrdinaryGerm x →+ OrdinaryGerm x where
-  toFun := directionalDerivative v
-  map_zero' := directionalDerivative_zero v
-  map_add' := directionalDerivative_add v
 
 end OrdinaryGerm
 
@@ -124,59 +115,5 @@ def weightedJet (φ : OrdinaryChartMap c d) (word : List (Fin d.dimension))
 end OrdinaryChartMap
 
 variable {n : ℕ} {c d : OrdinaryChart Context}
-
-/-- Finite coefficient extraction whose summands are actual weighted ambient
-germ jets. The fixed weights and derivative words specify the extraction. -/
-def jetCoefficientTransport {A B : Set (FlagExponent n)}
-    (hA : PrefixLeftFinite A) (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (φ : OrdinaryChartMap c d)
-    (word : FlagExponent n × List (FlagExponent n) → List (Fin d.dimension))
-    (weight : FlagExponent n × List (FlagExponent n) → ChartGerm c) :
-    (FlagExponent n → ChartGerm d) →+ (FlagExponent n → ChartGerm c) :=
-  coefficientTransport hA hB hpos (fun p => φ.weightedJet (word p) (weight p))
-
-/-- Each output is the collision sum over the proved finite coefficient fiber. -/
-theorem jetCoefficientTransport_apply {A B : Set (FlagExponent n)}
-    (hA : PrefixLeftFinite A) (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (φ : OrdinaryChartMap c d)
-    (word : FlagExponent n × List (FlagExponent n) → List (Fin d.dimension))
-    (weight : FlagExponent n × List (FlagExponent n) → ChartGerm c)
-    (a : FlagExponent n → ChartGerm d) (g : FlagExponent n) :
-    jetCoefficientTransport hA hB hpos φ word weight a g =
-      extractTaylorCoefficient hA hB hpos
-        (fun p => weight p * φ.pullback (ChartGerm.iteratedJet (word p) (a p.1))) g := rfl
-
-/-- Germ identities on the retained raw support descend through actual jets,
-ordinary pullback, analytic weights and all finite coefficient collisions. -/
-theorem jetCoefficientTransport_congr {A B : Set (FlagExponent n)}
-    (hA : PrefixLeftFinite A) (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (φ : OrdinaryChartMap c d)
-    (word : FlagExponent n × List (FlagExponent n) → List (Fin d.dimension))
-    (weight : FlagExponent n × List (FlagExponent n) → ChartGerm c)
-    {a b : FlagExponent n → ChartGerm d} (h : Set.EqOn a b A) :
-    jetCoefficientTransport hA hB hpos φ word weight a =
-      jetCoefficientTransport hA hB hpos φ word weight b :=
-  coefficientTransport_congr hA hB hpos _ h
-
-/-- Vanishing source coefficient germs produce vanishing extracted germs. -/
-theorem jetCoefficientTransport_eq_zero {A B : Set (FlagExponent n)}
-    (hA : PrefixLeftFinite A) (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (φ : OrdinaryChartMap c d)
-    (word : FlagExponent n × List (FlagExponent n) → List (Fin d.dimension))
-    (weight : FlagExponent n × List (FlagExponent n) → ChartGerm c)
-    {a : FlagExponent n → ChartGerm d} (h : Set.EqOn a 0 A) :
-    jetCoefficientTransport hA hB hpos φ word weight a = 0 := by
-  rw [jetCoefficientTransport_congr hA hB hpos φ word weight h]
-  exact map_zero _
-
-#print axioms OrdinaryGerm.directionalDerivative_add
-#print axioms OrdinaryGerm.directionalDerivative_mul
-#print axioms OrdinaryGerm.directionalDerivativeHom
-#print axioms ChartGerm.coordinateDerivative_mul
-#print axioms ChartGerm.iteratedJet_append
-#print axioms OrdinaryChartMap.weightedJet
-#print axioms jetCoefficientTransport
-#print axioms jetCoefficientTransport_congr
-#print axioms jetCoefficientTransport_eq_zero
 
 end Hilbert16.Retest

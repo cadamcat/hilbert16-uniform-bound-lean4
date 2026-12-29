@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionOriginal
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionRoom
 import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.RealFactorCharts
 import Hilbert16.TerminalModels.StableRealField
 /-! # Independent analytic rooms for the exact damped action field -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -77,32 +67,6 @@ theorem additiveAActionIndependentField_analytic (S : AdditiveASpec) :
   analyticOnNhd_actionNormalizedField _ _ _ _ _ (additiveAActionRemainder_analytic S) _
 
 variable {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec} (C : AdditiveACertificate K S)
-
-theorem additiveAActionParameters_analytic :
-    AnalyticOnNhd ℝ (additiveAActionParameters C) K.domain := by
-  intro x hx
-  have hl := C.layout.toContinuousLinearMap.analyticAt x
-  have hq := analyticAt_fst.comp hl
-  have hQ := analyticAt_fst.comp (analyticAt_snd.comp hl)
-  have ht := analyticAt_snd.comp (analyticAt_snd.comp hl)
-  have hδ := analyticAt_fst.comp ht
-  have hχ := analyticAt_fst.comp (analyticAt_snd.comp ht)
-  have hη := analyticAt_snd.comp (analyticAt_snd.comp (analyticAt_snd.comp ht))
-  have hT : AnalyticAt ℝ (additiveAActionLength C) x := hQ.sub hq
-  have hM := hT.div hq (additiveAAction_admitted C hx).1.ne'
-  apply AnalyticAt.pi
-  intro j
-  refine Fin.addCases (fun i => ?_) (fun i => ?_) j
-  · refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-    · simp only [additiveAActionParameters, actionParameter, Fin.append_left]
-      exact ((ContinuousLinearMap.proj i : Space S.ordinaryDimension →L[ℝ] ℝ).analyticAt _).comp hη
-    · simp only [additiveAActionParameters, actionParameter, Fin.append_left, Fin.append_right]
-      exact ((ContinuousLinearMap.proj i : Space S.slow.count →L[ℝ] ℝ).analyticAt _).comp hχ
-  · simp only [additiveAActionParameters, actionParameter, Fin.append_right]
-    fin_cases i
-    · exact hδ
-    · exact hM
-    · exact hT
 
 /-- The original retained working margin admits the whole actual normalized
 trajectory inside this SAME open independent analytic domain.

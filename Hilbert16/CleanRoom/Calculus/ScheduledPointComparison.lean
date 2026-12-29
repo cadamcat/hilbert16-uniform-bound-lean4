@@ -1,40 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveFreeFixed
-import Hilbert16.CleanRoom.Calculus.PositiveFreeJoint
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveLimitJoint
-import Hilbert16.CleanRoom.Calculus.PositiveReadFixed
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointSource
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
 import Hilbert16.CleanRoom.Calculus.ScheduledJetInterior
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledPointGrowth
-import Hilbert16.CleanRoom.Calculus.ScheduledPointLimits
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformPoints
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Retest.FormalArray
 /-! # The three interior estimates from the finite comparisons
 
 The terminal coefficient controls the ordinary jets once their
@@ -44,7 +9,6 @@ The same delay works for both conclusions and all tolerances.
 Source: `03-separation.tex:149–172,1199–1209,1335–1374`,
 `04-calculus.tex:46–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -111,7 +75,5 @@ theorem PointComparison.complete (comp : PointComparison c Dc far G Lf)
     simpa only [W, JetWeight.free, JetWeight.cost, JetWeight.free_terminal_zero _ first, id_eq] using
       W.interior common within short empty (inside 0).1 hw lead0 comp.gaps points i z
         (fun q => (inside q).2) ready past η tol
-
-#print axioms PointComparison.complete
 
 end Hilbert16.CleanRoom.Route

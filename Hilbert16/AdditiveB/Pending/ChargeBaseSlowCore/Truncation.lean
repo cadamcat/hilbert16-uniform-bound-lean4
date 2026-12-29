@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
-import Hilbert16.Blueprint.Controls
 /-! # The truncated residual charge sum against the fringe sum of slow expansions -/
 
 noncomputable section

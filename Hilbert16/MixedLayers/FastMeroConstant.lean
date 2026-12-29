@@ -1,36 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleMargin
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastAnalyticNorm
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastInputEquation
-import Hilbert16.MixedLayers.FastInputNorm
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastMeroBase
-import Hilbert16.MixedLayers.FastMeroLinear
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastRoomAssembly
-import Hilbert16.MixedLayers.FastRoomConstants
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ChargeSetsLower
-import Hilbert16.MixedLayers.Pending.FastGraphSeries
-import Hilbert16.MixedLayers.Pending.FieldRowNorm
 import Hilbert16.MixedLayers.Pending.FieldRowVanish
-import Hilbert16.MixedLayers.Pending.ProductSeries
-import Hilbert16.MixedLayers.Pending.RoomConstants
-import Hilbert16.MixedLayers.Pending.SnormLeCoeff
-import Hilbert16.MixedLayers.Pending.SnormMul
+import Hilbert16.MixedLayers.FastMeroLinear
 /-!
 # The input constant in the weighted norm
 

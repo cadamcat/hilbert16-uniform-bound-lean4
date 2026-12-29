@@ -1,17 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
+import Hilbert16.Separation.FamilyCoupling
 /-!
 # Seam cutoffs of a family with one derivative loss
 
@@ -31,32 +21,6 @@ open scoped Topology
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
 
-private theorem familyGate_append {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) {H₁ H₂ : RateThreshold m}
-    (h₁ : familyGate A H₁) (h₂ : familyGate A H₂) :
-    familyGate A ⟨H₁.comparisons ++ H₂.comparisons⟩ := by
-  intro e he
-  exact (List.mem_append.mp he).elim (h₁ e) (h₂ e)
-
-private theorem thresholdAbove_append_left {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (H₁ H₂ : RateThreshold m) :
-    ThresholdAbove A ⟨H₁.comparisons ++ H₂.comparisons⟩ H₁ := by
-  intro i u hu e he
-  exact hu e (List.mem_append_left _ he)
-
-private theorem thresholdAbove_append_right {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (H₁ H₂ : RateThreshold m) :
-    ThresholdAbove A ⟨H₁.comparisons ++ H₂.comparisons⟩ H₂ := by
-  intro i u hu e he
-  exact hu e (List.mem_append_right _ he)
-
-private theorem exists_gated_threshold_above {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) {H₁ H₂ : RateThreshold m} (h₁ : familyGate A H₁)
-    (h₂ : familyGate A H₂) :
-    ∃ H : RateThreshold m, familyGate A H ∧ ThresholdAbove A H H₁ ∧ ThresholdAbove A H H₂ :=
-  ⟨⟨H₁.comparisons ++ H₂.comparisons⟩, familyGate_append A h₁ h₂,
-    thresholdAbove_append_left A H₁ H₂, thresholdAbove_append_right A H₁ H₂⟩
-
 private def seamCutoffOf {sign : Bool} (B : BandRoom sign)
     (g w : ℝ → ℝ)
     (hg : ContDiffOn ℝ (⊤ : ℕ∞) g (Set.Ioi B.start))
@@ -66,39 +30,6 @@ private def seamCutoffOf {sign : Bool} (B : BandRoom sign)
   value := seamCutoffValue sign g w
   smooth := (seamCutoffValue_contDiffOn hg hw hw_pos).mono (fun _ hz => hz.1.1)
   real_range := fun z _ => seamCutoffValue_mem_real_Icc sign g w z
-
-private theorem seamCutoffOf_left {sign : Bool} (B : BandRoom sign)
-    (w : ℝ → ℝ)
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u)
-    (hw_le : ∀ u, B.start < u → w u ≤ B.collarWidth u)
-    {z : ℂ} (hz : z ∈ B.collar)
-    (h : signedHeight sign z ≤ B.good z.re - B.collarWidth z.re / 2) :
-    (seamCutoffOf B B.good w B.smooth_good hw hw_pos).value z = 0 := by
-  have hleft : ∀ u, B.start < u → B.good u - B.collarWidth u / 2 ≤ B.good u - w u / 2 := by
-    intro u hu
-    have := hw_le u hu
-    linarith
-  exact BandRoom.smoothSeamCutoffOf_join_left B B.good w B.smooth_good hw hw_pos hleft hz h
-
-private theorem seamCutoffOf_right {sign : Bool} (B : BandRoom sign)
-    (w : ℝ → ℝ)
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u)
-    (hw_le : ∀ u, B.start < u → w u ≤ B.collarWidth u)
-    {z : ℂ} (hz : z ∈ B.collar)
-    (h : B.good z.re + B.collarWidth z.re / 2 ≤ signedHeight sign z) :
-    (seamCutoffOf B B.good w B.smooth_good hw hw_pos).value z = 1 := by
-  have hright : ∀ u, B.start < u → B.good u + w u / 2 ≤ B.good u + B.collarWidth u / 2 := by
-    intro u hu
-    have := hw_le u hu
-    linarith
-  exact BandRoom.smoothSeamCutoffOf_join_right B B.good w B.smooth_good hw hw_pos hright hz h
-
-private theorem hasFDerivAt_signedHeight (sign : Bool) (z : ℂ) :
-    HasFDerivAt (signedHeight sign) ((lateralSign sign) • Complex.imCLM) z := by
-  unfold signedHeight
-  exact Complex.imCLM.hasFDerivAt.const_smul (lateralSign sign)
 
 private theorem fderiv_eq_deriv_line (F : ℂ → ℂ) (z v : ℂ) (hF : DifferentiableAt ℝ F z) :
     fderiv ℝ F z v = deriv (fun t : ℝ => F (z + (t : ℂ) * v)) 0 := by
@@ -332,59 +263,11 @@ private theorem rate_le_poly {m k : ℕ} {F : FlagSignature m k} {P : FreePath F
         · positivity
     _ = C0 * (1 + f) ^ (Pp + 1) := by rw [pow_succ]; ring
 
-private theorem differentiableAt_seamCutoffValue {sign : Bool} (B : BandRoom sign) (w : ℝ → ℝ)
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u)
-    {z : ℂ} (hz : B.start < z.re) :
-    DifferentiableAt ℝ (seamCutoffValue sign B.good w) z := by
-  have hdiff : ContDiffOn ℝ (⊤ : ℕ∞) (seamCutoffValue sign B.good w) {z : ℂ | B.start < z.re} :=
-    seamCutoffValue_contDiffOn B.smooth_good hw hw_pos
-  have hopen : IsOpen {z : ℂ | B.start < z.re} :=
-    isOpen_Ioi.preimage Complex.continuous_re
-  exact (hdiff.differentiableOn (by simp) z hz).differentiableAt (hopen.mem_nhds hz)
-
 private theorem seam_logPlusNorm_le_of_norm_le_exp {x : ℂ} {t : ℝ} (ht : 0 ≤ t)
     (h : ‖x‖ ≤ Real.exp t) : logPlusNorm x ≤ t := by
   unfold logPlusNorm
   rw [Real.log_le_iff_le_exp (zero_lt_one.trans_le (le_max_left _ _))]
   exact max_le (by simpa using Real.one_le_exp ht) h
-
-private theorem norm_fderiv_seamCutoffValue {sign : Bool} (B : BandRoom sign) (w : ℝ → ℝ)
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u)
-    (M : ℝ) (hM : ∀ t, |deriv Real.smoothTransition t| ≤ M) (hM0 : 0 ≤ M)
-    {z : ℂ} (hz : B.start < z.re)
-    (direction : ℂ) (hdir : direction ∈ ({1, Complex.I} : Finset ℂ)) :
-    ‖fderiv ℝ (seamCutoffValue sign B.good w) z direction‖ ≤
-      M * (1 + |deriv B.good z.re| + |deriv w z.re|) / w z.re := by
-  have hdiff : DifferentiableAt ℝ (seamCutoffValue sign B.good w) z :=
-    differentiableAt_seamCutoffValue B w hw hw_pos hz
-  have hline := fderiv_eq_deriv_line (seamCutoffValue sign B.good w) z direction hdiff
-  have hg : DifferentiableAt ℝ B.good z.re :=
-    (B.smooth_good.differentiableOn (by simp) z.re hz).differentiableAt (isOpen_Ioi.mem_nhds hz)
-  have hwd : DifferentiableAt ℝ w z.re :=
-    (hw.differentiableOn (by simp) z.re hz).differentiableAt (isOpen_Ioi.mem_nhds hz)
-  rcases Finset.mem_insert.mp hdir with rfl | hdir'
-  · rw [hline]
-    have heq : (fun t : ℝ => seamCutoffValue sign B.good w (z + (t : ℂ) * 1)) =
-        fun t : ℝ => seamCutoffValue sign B.good w (z + (t : ℂ)) := by simp only [mul_one]
-    rw [heq]
-    have h1 := norm_deriv_seamCutoffValue_one sign B.good w z M hM hM0 hg hwd (hw_pos z.re hz)
-    have hle : M * (|deriv B.good z.re| + |deriv w z.re|) / w z.re ≤
-        M * (1 + |deriv B.good z.re| + |deriv w z.re|) / w z.re := by
-      apply div_le_div_of_nonneg_right _ (hw_pos z.re hz).le
-      exact mul_le_mul_of_nonneg_left (by linarith) hM0
-    exact h1.trans hle
-  · obtain rfl : direction = Complex.I := Finset.mem_singleton.mp hdir'
-    rw [hline]
-    have hI := norm_deriv_seamCutoffValue_I sign B.good w z M hM (hw_pos z.re hz)
-    have hle : M / w z.re ≤ M * (1 + |deriv B.good z.re| + |deriv w z.re|) / w z.re := by
-      have h1 : 1 ≤ 1 + |deriv B.good z.re| + |deriv w z.re| := by
-        linarith [abs_nonneg (deriv B.good z.re), abs_nonneg (deriv w z.re)]
-      have hM1 : M ≤ M * (1 + |deriv B.good z.re| + |deriv w z.re|) := by
-        simpa using mul_le_mul_of_nonneg_left h1 hM0
-      exact div_le_div_of_nonneg_right hM1 (hw_pos z.re hz).le
-    exact hI.trans hle
 
 private theorem exists_bound_deriv_smoothTransition :
     ∃ M : ℝ, 0 < M ∧ ∀ t : ℝ, |deriv Real.smoothTransition t| ≤ M := by
@@ -420,54 +303,6 @@ private def expNegModulus : VanishingModulus where
   value := fun u => Real.exp (-u)
   nonnegative := fun u => (Real.exp_pos (-u)).le
   tends_zero := Real.tendsto_exp_neg_atTop_nhds_zero
-
-private theorem norm_bound_helper (M C A f : ℝ) (w w' g' : ℝ)
-    (hM : 0 < M) (hf : 1 ≤ f) (hC : 0 ≤ C)
-    (hA : max 0 (Real.log (3 * M)) + 2 * C + 1 ≤ A)
-    (hw_pos : 0 < w)
-    (hg : |g'| ≤ Real.exp (C * f))
-    (hw : |w'| ≤ Real.exp (C * f))
-    (hwinv : 1 / w ≤ Real.exp (C * f)) :
-    M * (1 + |g'| + |w'|) / w ≤ Real.exp (A * f) := by
-  have hCf0 : 0 ≤ C * f := mul_nonneg hC (zero_le_one.trans hf)
-  have hone_le : 1 ≤ Real.exp (C * f) := by
-    simpa using Real.exp_le_exp.mpr hCf0
-  have hsum : 1 + |g'| + |w'| ≤ 3 * Real.exp (C * f) := by
-    linarith
-  have hdiv : M * (1 + |g'| + |w'|) / w = (M * (1 + |g'| + |w'|)) * (1 / w) := by ring
-  have hprod : (M * (1 + |g'| + |w'|)) * (1 / w) ≤
-      (M * (3 * Real.exp (C * f))) * Real.exp (C * f) := by
-    apply mul_le_mul _ hwinv (by positivity)
-    · exact mul_nonneg hM.le (by linarith [abs_nonneg g', abs_nonneg w'])
-    · exact mul_le_mul_of_nonneg_left hsum hM.le
-  have h3M : 0 < 3 * M := by linarith
-  have hcomb : (M * (3 * Real.exp (C * f))) * Real.exp (C * f) =
-      Real.exp (Real.log (3 * M) + 2 * C * f) := by
-    have h1 : (M * (3 * Real.exp (C * f))) * Real.exp (C * f) = (3 * M) * Real.exp (2 * C * f) := by
-      calc (M * (3 * Real.exp (C * f))) * Real.exp (C * f)
-        _ = (3 * M) * (Real.exp (C * f) * Real.exp (C * f)) := by ring
-        _ = (3 * M) * Real.exp (C * f + C * f) := by rw [← Real.exp_add]
-        _ = (3 * M) * Real.exp (2 * C * f) := by congr 2; ring
-    have h2 : (3 * M) * Real.exp (2 * C * f) = Real.exp (Real.log (3 * M) + 2 * C * f) := by
-      rw [Real.exp_add, Real.exp_log h3M]
-    rw [h1, h2]
-  have hexp_le : Real.log (3 * M) + 2 * C * f ≤ A * f := by
-    have h1 : Real.log (3 * M) ≤ max 0 (Real.log (3 * M)) * f := by
-      have : Real.log (3 * M) ≤ max 0 (Real.log (3 * M)) := le_max_right _ _
-      have hpos : 0 ≤ max 0 (Real.log (3 * M)) := le_max_left _ _
-      calc Real.log (3 * M) ≤ max 0 (Real.log (3 * M)) := this
-        _ ≤ max 0 (Real.log (3 * M)) * f := by
-            simpa using mul_le_mul_of_nonneg_left hf hpos
-    calc Real.log (3 * M) + 2 * C * f ≤ max 0 (Real.log (3 * M)) * f + (2 * C) * f := by linarith
-      _ ≤ max 0 (Real.log (3 * M)) * f + (2 * C) * f + (f - 1) := by linarith
-      _ = (max 0 (Real.log (3 * M)) + 2 * C + 1) * f - 1 := by ring
-      _ ≤ A * f - 1 := by nlinarith
-      _ ≤ A * f := by linarith
-  calc M * (1 + |g'| + |w'|) / w
-    _ = (M * (1 + |g'| + |w'|)) * (1 / w) := hdiv
-    _ ≤ (M * (3 * Real.exp (C * f))) * Real.exp (C * f) := hprod
-    _ = Real.exp (Real.log (3 * M) + 2 * C * f) := hcomb
-    _ ≤ Real.exp (A * f) := Real.exp_le_exp.mpr hexp_le
 
 private theorem exp_mul_refLog_le_joinCost (u f rate G A : ℝ) (N : ℕ)
     (_hG : 0 < G) (hA : 0 < A) (hrate_pos : 0 < rate)

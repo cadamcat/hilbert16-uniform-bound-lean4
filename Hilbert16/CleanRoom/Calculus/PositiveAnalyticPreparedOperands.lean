@@ -1,41 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.PacketFormula
 import Hilbert16.CleanRoom.AnalyticProduct
-import Hilbert16.CleanRoom.AnalyticZeroCoefficient
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOperands
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecut
 import Hilbert16.CleanRoom.Calculus.PreparedRecorded
-import Hilbert16.CleanRoom.FormulaState
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.TargetProduct
-import Hilbert16.CleanRoom.TargetTuple
-import Hilbert16.CleanRoom.Tools.JointLawFormationState
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PacketFormula
@@ -101,26 +67,6 @@ theorem analytic_commonProduct_of_occurrences_on_tail {t : ℕ}
   exact ⟨positive, compatible, atBase, Metric.ball b r, W, within, Target.FreeTails.restriction tail (within 0),
     fun _ hx => (admitted hx).2.2⟩
 
-/-- The operands selected from a reserved record are positive and
-admit a common cofinal product for the analytic map. Their limiting
-tuple is read from the zero coefficients at the selected slots.
-Source: `04-calculus.tex:197–241,557–615,623–652`. -/
-theorem analytic_commonProduct_of_preparedRecorded (P : (CurrentState.initial Y B).Change)
-    (old : ReserveDraft.PreparedRecorded (P.next.cores 0) P.next.cores) (sameRoom : P.next.SameRoom)
-    {g : ComplexSpace s → ℂ} {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain) :
-    (∀ i, (P.next.field (atSlot i)).Positive) ∧
-    Compatible (P.next.cores 0) (fun i => P.next.cores (atSlot i)) ∧
-    Calculation.ordinaryTuple (fun i => P.next.cores (atSlot i)) b ∈ U ∧
-    ∃ (ordinary : Set (Space n)) (free : Set (Space k))
-      (within : ∀ i, Inside (P.next.cores i) ordinary free),
-      PacketRestriction (P.next.cores 0) (recut (P.next.cores 0) ordinary free (within 0)) ∧
-      ∀ x ∈ productSet ordinary free, (fun i => (P.next.cores (atSlot i)).realFunction x) ∈ U := by
-  obtain ⟨_, members, index, same, _, _⟩ := old.law
-  exact analytic_commonProduct_of_occurrences_on_tail P.next.field P.next.regime P.points
-    (members ∘ index) same old.complex sameRoom wf atSlot hv
-
 /-- The selected values and the complex data on the recut determine the
 positive analytic operation on a common smaller product. The choice
 of this product uses only the visible cores and their actual regime.
@@ -180,67 +126,5 @@ theorem exists_analyticOperation_of_occurrences_on_tail {t : ℕ}
       (core_analyticStep H rm C recutCompatible positive wf.2.2.1)
   exact ⟨ordinary, free, within, regime, A, coeff, H, rm, rfl, positive, rfl, rfl, rfl, rfl,
     ⟨rfl, rfl, rfl, rfl, cut.real_subset, cut.cofinal⟩, rule⟩
-
-/-- The prepared recut supplies the actual complex operand data for
-the analytic compiler. The analytic packet has the coefficient rule
-on the original formula slots and retains the recut record for the
-list append.
-Source: `04-calculus.tex:197–241,557–615,623–652`. -/
-theorem exists_analyticOperation_of_preparedRecorded_on_tail {t : ℕ}
-    (fields : Fin (t + 1) → RealPacketField Tag F n b) (current : PacketRegimeWitness (fields 0).core)
-    {skipped : ℕ} (anchors : ∀ a, current.point a = B.point (a + skipped))
-    (old : ReserveDraft.PreparedRecorded (fields 0).core (fun i => (fields i).core))
-    (sameRoom : ∀ i, (fields i).core.realDomain = (fields 0).core.realDomain)
-    {g : ComplexSpace s → ℂ} {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (t + 1))
-    (hv : ∀ i, EqOn (fields (atSlot i)).value (value Y (args i)) (fields (atSlot i)).core.realDomain) :
-    ∃ (ordinary : Set (Space n)) (free : Set (Space k))
-      (within : ∀ i, Inside (fields i).core ordinary free),
-      let C := recut (fields 0).core ordinary free (within 0)
-      ∃ (_regime : PacketRegimeWitness C) (A : PacketTuple C s)
-        (coeff : ∀ i, ZeroCoefficientData (A.core i)) (H : RegularOperation A coeff) (rm : Room A H.domain),
-        ReserveDraft.PreparedRecorded C (fun i => recut (fields i).core ordinary free (within i)) ∧
-        A.core = (fun i => recut (fields (atSlot i)).core ordinary free (within (atSlot i))) ∧
-        (∀ i, (A.core i).tree.array.IsPositive) ∧ H.value = g ∧ H.domain = U ∧
-        rm.ordinary = ordinary ∧ rm.free = free ∧
-        PacketRestriction (fields 0).core (core H rm) ∧
-        Calculation.analyticStep (fields 0).core (fun i => (fields (atSlot i)).core) g U (core H rm) := by
-  obtain ⟨_, members, index, same, _, _⟩ := old.law
-  obtain ⟨ordinary, free, within, regime, A, coeff, H, rm, cores, positive, op, domain, box, tail, cut, step⟩ :=
-    exists_analyticOperation_of_occurrences_on_tail fields current anchors (members ∘ index) same old.complex
-      (fun within regime => (old.recut_all (within 0) within ⟨_, (regime.admissible 0).2⟩ regime).complex)
-      sameRoom wf atSlot hv
-  have nonempty : free.Nonempty := ⟨_, (regime.admissible 0).2⟩
-  exact ⟨ordinary, free, within, regime, A, coeff, H, rm, old.recut_all (within 0) within nonempty regime,
-    cores, positive, op, domain, box, tail, cut, step⟩
-
-/-- The prepared recut supplies the actual complex operand data for
-the analytic compiler. The analytic packet has the coefficient rule
-on the original formula slots and retains the recut record for the
-list append.
-Source: `04-calculus.tex:197–241,557–615,623–652`. -/
-theorem exists_analyticOperation_of_preparedRecorded (P : (CurrentState.initial Y B).Change)
-    (old : ReserveDraft.PreparedRecorded (P.next.cores 0) P.next.cores) (sameRoom : P.next.SameRoom)
-    {g : ComplexSpace s → ℂ} {U : Set (ComplexSpace s)} {args : Fin s → PacketFormula (d + 1) n m k}
-    (wf : Stage.wellFormed Y B (.analytic s g U args)) (atSlot : Fin s → Fin (P.next.count + 1))
-    (hv : ∀ i, EqOn (P.next.field (atSlot i)).value (value Y (args i)) (P.next.cores (atSlot i)).realDomain) :
-    ∃ (ordinary : Set (Space n)) (free : Set (Space k))
-      (within : ∀ i, Inside (P.next.cores i) ordinary free),
-      let C := recut (P.next.cores 0) ordinary free (within 0)
-      ∃ (_regime : PacketRegimeWitness C) (A : PacketTuple C s)
-        (coeff : ∀ i, ZeroCoefficientData (A.core i)) (H : RegularOperation A coeff) (rm : Room A H.domain),
-        ReserveDraft.PreparedRecorded C (fun i => recut (P.next.cores i) ordinary free (within i)) ∧
-        A.core = (fun i => recut (P.next.cores (atSlot i)) ordinary free (within (atSlot i))) ∧
-        (∀ i, (A.core i).tree.array.IsPositive) ∧ H.value = g ∧ H.domain = U ∧
-        rm.ordinary = ordinary ∧ rm.free = free ∧
-        PacketRestriction (P.next.cores 0) (core H rm) ∧
-        Calculation.analyticStep (P.next.cores 0) (fun i => P.next.cores (atSlot i)) g U (core H rm) := by
-  exact exists_analyticOperation_of_preparedRecorded_on_tail P.next.field P.next.regime P.points old sameRoom wf atSlot hv
-
-#print axioms analytic_commonProduct_of_occurrences_on_tail
-#print axioms analytic_commonProduct_of_preparedRecorded
-#print axioms exists_analyticOperation_of_occurrences_on_tail
-#print axioms exists_analyticOperation_of_preparedRecorded_on_tail
-#print axioms exists_analyticOperation_of_preparedRecorded
 
 end Hilbert16.CleanRoom.PacketFormula

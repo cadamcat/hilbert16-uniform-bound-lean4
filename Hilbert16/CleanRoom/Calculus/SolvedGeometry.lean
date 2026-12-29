@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.BandEstimates
 import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnGeometry
 import Hilbert16.CleanRoom.Calculus.ColumnPointReads
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.SetupNesting
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The angular geometry of determinations close to a regular one on the bands
 
 Determinations given on the bands of a geometry, close to a regular determination of the plane, have an angular
@@ -18,7 +8,6 @@ the collars of the passed bands, when every determination of the plane which agr
 and is closer to it than the given one on that band reads the point.
 Source: `02-flags.tex:352–407,581–774`; `03-separation.tex:114–147,276–277`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -121,8 +110,5 @@ theorem exists_solvedGeometry : ∃ κ : ℝ, 1 ≤ κ ∧ ∀ {m k : ℕ} {F : 
       past upward small joins
       (reads j (Or.inl rfl) _ ⟨whole z.re sign j, close z.re sign j⟩)
       (fun p hp => reads p (Or.inr hp) _ ⟨whole z.re sign p, close z.re sign p⟩)
-
-#print axioms CloseOff.background_close
-#print axioms exists_solvedGeometry
 
 end Hilbert16.CleanRoom

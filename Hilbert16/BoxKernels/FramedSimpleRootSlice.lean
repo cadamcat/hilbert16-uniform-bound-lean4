@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FramedSimpleRoot
 /-!
 # One-coordinate reading of a framed simple-root state slice
@@ -78,5 +74,3 @@ theorem framed_simple_root_state_slice_fderiv_ne_zero
   exact hfd
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.framed_simple_root_state_slice_fderiv_ne_zero

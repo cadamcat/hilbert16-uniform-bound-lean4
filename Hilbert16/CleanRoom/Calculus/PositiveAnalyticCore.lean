@@ -1,45 +1,9 @@
 import Hilbert16.AnalyticOperations.LiftedComposition
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.HolomorphicRealUniqueness
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoefficientWords
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedTerminalCoefficients
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.FormalArray
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.FormalTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.TerminalRawCoefficient
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.TerminalSources
-import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
-import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.HolomorphicRealUniqueness
 import Hilbert16.IndependentDerivatives.Pending.DerivItemListsFacts
-import Hilbert16.IndependentDerivatives.Pending.DerivItemListsOpen
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
+import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedTerminalCoefficients
+import Hilbert16.CleanRoom.Calculus.DerivativeMember
 /-! # A regular analytic operation on positive members: the output packet
 
 A holomorphic `G` on an open set `U` around the limiting tuple of finitely many members of a common frame `C` gives a
@@ -58,7 +22,6 @@ The output satisfies the specification `Calculation.analyticStep` of the analyti
 members restrict (`PositiveAnalytic.core_analyticStep`).
 Source: `04-calculus.tex:185–241,245–285,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -361,17 +324,6 @@ structure Room (A : PacketTuple C s) (U : Set (ComplexSpace s)) where
   frame : productSet ordinary free ⊆ C.realDomain
   members : ∀ i, productSet ordinary free ⊆ (A.core i).realDomain
   admitted : ∀ x ∈ productSet ordinary free, (fun i => (A.core i).realFunction x) ∈ U
-
-/-- The room with no free point is admitted. -/
-def Room.empty (A : PacketTuple C s) (U : Set (ComplexSpace s)) : Room A U where
-  ordinary := univ
-  free := ∅
-  ordinary_open := isOpen_univ
-  contains := mem_univ b
-  free_open := isOpen_empty
-  frame _ hx := hx.2.elim
-  members _ _ hx := hx.2.elim
-  admitted _ hx := hx.2.elim
 
 variable (H : RegularOperation A B) (room : Room A H.domain)
 
@@ -722,35 +674,12 @@ def core : PacketCore Tag F n b where
   transitionDomains_budget :=
     IndependentDerivatives.derivTransitionLists_budget C (readLists A) (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H)
 
-theorem core_tree : (core H room).tree = Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H := rfl
-
-theorem core_raw (sign : Bool) (α : PacketLabel m) : (core H room).raw sign α = raw H sign α := rfl
-
-theorem core_central : (core H room).central = central H := rfl
-
-theorem core_realDomain : (core H room).realDomain = productSet room.ordinary room.free := rfl
-
 /-! ### The specification of the analytic node -/
 
 /-- The zero coefficient of each member at the ordinary point is the value of its positive zero estimate there. -/
 theorem limit_value (i : Fin s) :
     (B i).zero.value (fun j => (b j : ℂ)) = ((A.core i).coefficient true 0).value (fun j => (b j : ℂ)) :=
   (zero_real_eventuallyEq i).self_of_nhds
-
-/-- A holomorphic operation on an open set containing the members' zero coefficients at the ordinary point is a
-regular operation on them. Source: `04-calculus.tex:197–209,623–630`. -/
-def operation (A : PacketTuple C s) (B : ∀ i, ZeroCoefficientData (A.core i)) (G : ComplexSpace s → ℂ)
-    (U : Set (ComplexSpace s)) (open_ : IsOpen U) (analytic : AnalyticOnNhd ℂ G U)
-    (limit : (fun i => ((A.core i).coefficient true 0).value (fun j => (b j : ℂ))) ∈ U) :
-    RegularOperation A B where
-  domain := U
-  domain_open := open_
-  value := G
-  analytic := analytic
-  limiting_tuple := by
-    convert limit using 1
-    funext i
-    exact limit_value i
 
 /-- The formal coefficients of the output are the coefficient rule of the analytic node.
 Source: `04-calculus.tex:245–285,636–647`. -/
@@ -793,10 +722,5 @@ theorem core_analyticStep (X : PacketCore Tag F n b) (compatible : Compatible X 
     · exact fun y hy => mem_iInter.mp (interior_subset ((r.mem_domain H.domain y).mp hy).1).1 i
     · intro y hy
       exact ⟨(interior_subset ((r.mem_domain H.domain y).mp hy).1).2, value_of_zero hμ r H.value y⟩
-
-#print axioms atlas
-#print axioms core
-#print axioms core_coefficient
-#print axioms core_analyticStep
 
 end Hilbert16.CleanRoom.PositiveAnalytic

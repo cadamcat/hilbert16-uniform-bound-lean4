@@ -1,32 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallRegimeSubsequence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryRegimeSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteFlowOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedSlopeData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeEndpointData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryCallData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryCutData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryPieceIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryPieceOperations
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryPieces
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedZeroSlopeSecondaryPieceOperations
 /-! # Four ordinary operations retain the three actual source rooms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint
@@ -68,16 +47,5 @@ theorem mixed_zero_slope_secondary_operations {D : MixedZeroSlopeEndpointData U}
            room := fun left => terminalCallRoom_subsequence (D.source left).call
              (fun n => D.secondaryArguments T.cutData.cut (T.subsequence n) left)
              σ hσ.tendsto_atTop (T.room left) }⟩
-
-theorem MixedZeroSlopeSecondaryOperationData.value_identity {D : MixedZeroSlopeEndpointData U}
-    {T : MixedZeroSlopeSecondaryCallData D} (O : MixedZeroSlopeSecondaryOperationData T)
-    (n : ℕ) (i : Bool × Bool) :
-    (O.operation i).operation.value
-      (D.secondaryPieceArguments T.cutData.cut (T.subsequence (O.subsequence n)) i.1 i.2) =
-      K.solution (D.originalPoint (T.subsequence (O.subsequence n)))
-        (D.secondaryPieceTime T.cutData.cut (T.subsequence (O.subsequence n)) i.1 i.2 1) :=
-  (O.operation i).secondaryPiece_identity D T.cutData.cut T.cutData.positive.le
-    (T.subsequence (O.subsequence n)) i.1 i.2 (T.tail (O.subsequence n) i.1).1.le
-    (ball_subset_ball (by linarith [(O.operation i).operation.radius_positive]) (O.admitted n i))
 
 end Hilbert16.RawPackets

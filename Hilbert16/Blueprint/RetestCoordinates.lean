@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.TaylorRetest
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Retained-coordinate retests and primitive descent diagrams
 
@@ -176,26 +160,6 @@ structure PrimitiveRetestDiagram {a m n k m' n' k' : ℕ} {K : ScalarKernel a}
       ((R.increment j).tree.array sign).coeff ν
   coefficient_identity : ∀ sign ν,
     (extraction.apply sign ν).germ = (P'.core.tree.array sign).coeff ν
-
-/-- An actual primitive descent diagram transports zero leaf germs. -/
-theorem PrimitiveRetestDiagram.preserves_zero
-    {a m n k m' n' k' : ℕ} {K : ScalarKernel a}
-    {F : FlagSignature m k} {F' : FlagSignature m' k'} {b : Space n} {b' : Space n'}
-    {model : PrimitiveCertificate K} {C : RealFlagCoordinates F n b}
-    {D : RealFlagCoordinates F' n' b'} {A : PrimitiveFlagMap model C}
-    {A' : PrimitiveFlagMap model D} {R : PrimitiveRetest A A'}
-    {word : List (Fin a)} {P : PrimitivePacketConstruction A word}
-    {P' : PrimitivePacketConstruction A' word} (T : PrimitiveRetestDiagram R P P')
-    (hzero : P.core.tree.array.IsZero) : P'.core.tree.array.IsZero := by
-  have hs : ∀ sign ν,
-      ((pairedArrayInChart T.sourceContext P.core.tree.array) sign).coeff ν = 0 := by
-    intro sign ν
-    apply ComplexChartGerm.ext
-    exact hzero sign ν
-  have ht := T.extraction.map_zero hs
-  intro sign ν
-  rw [← T.coefficient_identity sign ν, congrFun (congrFun ht sign) ν]
-  rfl
 
 /-- The model library chooses one packet construction for every admissible
 flag test and ambient derivative, and supplies its actual retest diagrams.

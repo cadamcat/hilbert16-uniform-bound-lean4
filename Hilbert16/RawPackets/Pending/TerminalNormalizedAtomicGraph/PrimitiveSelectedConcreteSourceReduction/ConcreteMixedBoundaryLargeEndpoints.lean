@@ -1,45 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallRegimeSubsequence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeActualCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeAnalytic
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeAuxiliarySelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeCallAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeEndpointData
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeEndpointFields
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeEndpointPath
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeEndpointSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeEndpointSources
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryReferenceCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWFieldRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWOriginalLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteBoxes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteEndpointReanchor
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedBoundaryLargeGlue
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedIntegerSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-! # Divergent boundary endpoints with concrete plans
 
 Both endpoint fields use the integer source factory. The reduction keeps
@@ -48,7 +9,6 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–789,838–87
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -111,15 +71,6 @@ theorem mixed_boundary_large_endpoint_sources_forward
   exact ⟨hpaths n left t ht, F.endpoint_derivative left (Q'.admitted n) hδ _ t ht,
     F.endpoint_domain left (Q'.admitted n) hδ _ t ht⟩
 
-theorem mixed_boundary_large_endpoint_sources_concrete
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (middle : F.MiddleCallRoom) :
-    ∃ T : MixedBoundaryLargeEndpointData F,
-      ∀ left, PrimitiveLibraryConcretePlanSources (T.source left).library := by
-  obtain ⟨T, forward⟩ := mixed_boundary_large_endpoint_sources_forward F admitted working middle
-  exact ⟨T, fun left => (forward left).concretePlans⟩
-
 theorem boundary_large_forward_reduction_from_source
     (hQ : PrimitiveLibraryForwardPlanSources F.source.library)
     (admitted : ∀ n, sequence n ∈ K.domain)
@@ -133,20 +84,5 @@ theorem boundary_large_forward_reduction_from_source
   obtain ⟨T, hsrc⟩ := mixed_boundary_large_endpoint_sources_forward F admitted working middle
   exact boundary_large_reduction_from_endpoint_with_librarySources F
     (fun L => PrimitiveLibraryForwardPlanSources L) hQ T hsrc admitted words
-
-theorem boundary_large_reduction_from_source
-    (hQ : PrimitiveLibraryConcretePlanSources F.source.library)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) := by
-  have middle := F.actual_middle_call_room admitted
-  obtain ⟨T, hsrc⟩ := mixed_boundary_large_endpoint_sources_concrete F admitted working middle
-  exact boundary_large_reduction_from_endpoint F hQ T hsrc admitted words
-
-#print axioms boundary_large_forward_reduction_from_source
 
 end Hilbert16.RawPackets

@@ -1,17 +1,7 @@
 import Hilbert16.FlagPaths.CapBound
 import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.EntireCap
-import Hilbert16.FlagPaths.EntireCapDefs
-import Hilbert16.FlagPaths.Pending.CapVerticalConversion
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets of a cap with fixed tuning -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -126,8 +116,5 @@ theorem fixedCap_vertical_jets {N p : ℕ} {U : Set ℝ} (openU : IsOpen U)
     (by simpa only [capLambda, M] using (cap_min_bound (S := N) (P := p)
       (one_le_two.trans inputLarge) y₂ f₁ hK logy gap₁ minGap)) hrN
   exact capJets.trans (convert.trans (le_of_eq (by rw [plog_mul ((p + 1) * N) N])))
-
-#print axioms fixedCap_eventual_separation
-#print axioms fixedCap_vertical_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

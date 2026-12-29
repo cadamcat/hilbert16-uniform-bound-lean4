@@ -1,8 +1,6 @@
 import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Hilbert16.Preparation.ParameterUnitDescent
 import Hilbert16.Preparation.PolynomialFamilyDescent
-import Hilbert16.Preparation.Statements
 /-!
 # Real preparation from complex factorization data
 

@@ -1,16 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.ODEDependence
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedLipschitz
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Uniqueness and analytic transfer of undamped mixed passages
 
@@ -205,8 +195,5 @@ theorem MixedRoom.transfer_analytic :
       (hΦ _ ⟨hx₀V.2, right_mem_Icc.mpr zero_le_one⟩) hpair
     exact analyticAt_pi_iff.mp hcomp 0
   exact han.congr hloc
-
-#print axioms MixedRoom.solution_unique
-#print axioms MixedRoom.transfer_analytic
 
 end Hilbert16.TerminalAnnuli

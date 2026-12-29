@@ -1,19 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.InheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSources
 /-! # Source rates of polynomial formation
 
 The retained fraction in the joint source estimate can be at least one
@@ -22,7 +9,6 @@ lower bound in terms of the original operands' numerical rates.
 Source: 03-separation.tex:174–205; 04-calculus.tex:245–313,407–452.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -136,8 +122,5 @@ def FrameSourceContract.withPrecision
         (Bctx.source_cost_lower src.member src.sign src.band src.atom src.requested
           src.word src.word_requested src.direction src.index))
   __ := D
-
-#print axioms common_join_room_retained_half
-#print axioms FrameSourceContract.withPrecision
 
 end Hilbert16.FramePolynomial

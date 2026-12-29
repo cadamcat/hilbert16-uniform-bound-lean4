@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Recomputing real flag logarithms after changing the ordinary background -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -104,9 +100,5 @@ theorem FreePath.withReferenceBackground_followsFreeRules (P : FreePath F)
     referenceLogWithBackground_free P background (Set.mem_range_self l)
   simpa only [FollowsFreeRules, GlobalFreeNodeRule, FreePath.scale, FreePath.withReferenceBackground,
     free] using rules
-
-#print axioms FreePath.withReferenceBackground
-#print axioms FreePath.withReferenceBackground_log_eq
-#print axioms FreePath.withReferenceBackground_followsFreeRules
 
 end Hilbert16.CleanRoom

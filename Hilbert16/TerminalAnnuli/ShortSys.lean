@@ -1,26 +1,10 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
+import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.LitGraph
 import Hilbert16.TerminalAnnuli.LitSystem
-import Hilbert16.TerminalAnnuli.LiteralCharts
+import Hilbert16.TerminalAnnuli.LitAtlas
 import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.ShortLetter
 import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepIdentity
-import Hilbert16.TerminalAnnuli.StepOp
-import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Letter systems for short logarithmic letters
 
@@ -51,10 +35,6 @@ abbrev shortAtlas : LogChartAtlas P' := litAtlas L0 hu
 
 /-- System parameter dimension. -/
 abbrev shortPDim : ℕ := logParamCount (shortAtlas L0 hu) (k := k) (r := r)
-
-/-- Auxiliary dimension: chart aux plus four log ties plus output. -/
-abbrev shortADim : ℕ :=
-  ((L0.aux i + L0.aux j) + 5)
 
 /-- The call family: none (zero kernel, everything call-free). -/
 abbrev shortNoCalls (D : ℕ) : Fin 0 → PrimitiveCall D := noCalls D
@@ -346,17 +326,6 @@ theorem contParamE (s : Fin D.spec.ordinaryDimension) :
   simp only [paramE, TerminalExpression.eval]
   exact continuous_apply _
 
-/-- The bundle room point is continuous. -/
-theorem contBundleRoom :
-    Continuous (bundleRoom (bundleShort (Qc := Qc) L0 hu i j D R hR)) :=
-  (mixedEquiv _ _ _).symm.continuous.comp
-    ((contLenE L0 hu i j).prodMk
-      ((contSlopeE L0 hu i j D).prodMk
-        ((continuous_pi_iff.mpr fun l => contAmpLE L0 hu i j D l).prodMk
-          ((continuous_pi_iff.mpr fun l => contAmpHE L0 hu i j D R hR l).prodMk
-            (continuous_const.prodMk
-              (continuous_pi_iff.mpr fun s => contParamE L0 hu i j D s))))))
-
 end Tower
 
 section UglobS
@@ -364,14 +333,6 @@ section UglobS
 variable {cc : ℕ} {Qc : Fin cc → PrimitiveCall ((shortPDim L0 hu (k := k) (r := r)) +
   (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))}
 variable (B : StepBox D.spec) (R : ℝ) (hR : 0 < R) (N : ℕ)
-
-/-- Bundle step-rate values are continuous. -/
-theorem contRateLXB (k : ℕ) (l : Fin D.spec.left.count) :
-    Continuous (fun z => ((rateLeftX
-      (bundleShort (Qc := Qc) L0 hu i j D R hR) N k l)).eval z) := by
-  simp only [rateLeftX, bundleShort, TerminalExpression.eval]
-  exact (((continuous_const.mul (contLenE L0 hu i j)).add
-    (continuous_const.mul (contSlopeE L0 hu i j D))).mul continuous_const)
 
 /-- Substituted length margins are continuous. -/
 theorem contSubLen :
@@ -388,14 +349,6 @@ theorem contSubLen :
     exact continuous_const.add (continuous_const.mul hc)
   · simp only [mLenPosX, posOne_eval, TerminalExpression.eval]
     exact continuous_const.add hc
-
-/-- Bundle step-rate (right) values are continuous. -/
-theorem contRateRXB (k : ℕ) (l : Fin D.spec.right.count) :
-    Continuous (fun z => ((rateRightX
-      (bundleShort (Qc := Qc) L0 hu i j D R hR) N k l)).eval z) := by
-  simp only [rateRightX, bundleShort, TerminalExpression.eval]
-  exact (((continuous_const.mul (contLenE L0 hu i j)).add
-    (continuous_const.mul (contSlopeE L0 hu i j D))).mul continuous_const)
 
 /-- Step-rate (right) margins are continuous. -/
 theorem contRateRM (k : ℕ) (l : Fin D.spec.right.count) :
@@ -494,7 +447,6 @@ theorem contSubParam (l : Fin D.spec.ordinaryDimension) :
 def UdriftN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   ⋂ l, {z : Space _ | 0 < ((mDriftNeg (Qc := Qc) L0 hu i j D R l)).eval z}
 
-
 def UdriftP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   ⋂ l, {z : Space _ | 0 < ((mDriftPos (Qc := Qc) L0 hu i j D R l)).eval z}
 
@@ -502,14 +454,11 @@ def UdriftP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i
 def UrateLN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mRateLNeg (bundleShort (Qc := Qc) L0 hu i j D R hR) R N k.val l)).eval z})
 
-
 def UrateLP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mRateLPos (bundleShort (Qc := Qc) L0 hu i j D R hR) R N k.val l)).eval z})
 
-
 def UrateRN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mRateRNeg (bundleShort (Qc := Qc) L0 hu i j D R hR) R N k.val l)).eval z})
-
 
 def UrateRP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mRateRPos (bundleShort (Qc := Qc) L0 hu i j D R hR) R N k.val l)).eval z})
@@ -518,14 +467,11 @@ def UrateRP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i
 def UsubLN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   {z : Space _ | 0 < ((mLenNegX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) N)).eval z}
 
-
 def UsubLP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   {z : Space _ | 0 < ((mLenPosX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) N)).eval z}
 
-
 def UsubSN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   {z : Space _ | 0 < ((mSlopeNegX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) N)).eval z}
-
 
 def UsubSP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   {z : Space _ | 0 < ((mSlopePosX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) N)).eval z}
@@ -534,14 +480,11 @@ def UsubSP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i 
 def UsubEN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mLeftNegX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) R hR N k.val l)).eval z})
 
-
 def UsubEP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mLeftPosX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) R hR N k.val l)).eval z})
 
-
 def UsubRN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mRightNegX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) R hR N k.val l)).eval z})
-
 
 def UsubRP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ k : Fin N, ⋂ l, {z : Space _ | 0 < ((mRightPosX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) R hR N k.val l)).eval z})
@@ -550,14 +493,12 @@ def UsubRP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i 
 def UsubPN : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ l, {z : Space _ | 0 < ((mParamNegX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) l)).eval z})
 
-
 def UsubPP : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (⋂ l, {z : Space _ | 0 < ((mParamPosX (P := Qc) B (bundleShort (Qc := Qc) L0 hu i j D R hR) l)).eval z})
 
 /-- Global margin set. -/
 def Uglob : Set (Space ((shortPDim L0 hu (k := k) (r := r)) + (4 + (((L0.aux i + L0.aux j)) + (4 + 1))))) :=
   (((((((((((((((UdriftN L0 hu i j D R (Qc := Qc) ∩ UdriftP L0 hu i j D R (Qc := Qc)) ∩ UrateLN L0 hu i j D R hR N (Qc := Qc)) ∩ UrateLP L0 hu i j D R hR N (Qc := Qc)) ∩ UrateRN L0 hu i j D R hR N (Qc := Qc)) ∩ UrateRP L0 hu i j D R hR N (Qc := Qc)) ∩ UsubLN L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubLP L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubSN L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubSP L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubEN L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubEP L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubRN L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubRP L0 hu i j D B R hR N (Qc := Qc)) ∩ UsubPN L0 hu i j D B R hR (Qc := Qc)) ∩ UsubPP L0 hu i j D B R hR (Qc := Qc))
-
 
 theorem Uglob_open : IsOpen (Uglob (Qc := Qc) L0 hu i j D B R hR N) := by
   have hDN : IsOpen (UdriftN L0 hu i j D R (Qc := Qc)) := by
@@ -736,42 +677,6 @@ theorem opBall_of_mem_Vtower (m l : ℕ) (hlm : l < m) (hmN : m ≤ N)
   · exact hIN
   · intro j
     exact ⟨Set.mem_iInter.mp hP.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 j, Set.mem_iInter.mp hP.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 j⟩
-
-/-- The step box scaling is continuous. -/
-theorem contScale : Continuous (B.scale ·) := by
-  have e : ∀ x, B.scale x = (mixedEquiv _ _ _).symm
-      (sLen D.spec x / B.wL, sSl D.spec x / B.wW, B.wE⁻¹ • sE D.spec x,
-        B.wE⁻¹ • sH D.spec x, (sIn D.spec x - D.spec.stateCenter) / B.wZ,
-        B.wP⁻¹ • (sPar D.spec x - D.spec.parameterCenter)) := by
-    intro x
-    simp only [StepBox.scale, mkMixed]
-  have tC : Continuous (fun x : MixedPoint D.spec =>
-      (sLen D.spec x / B.wL, sSl D.spec x / B.wW, B.wE⁻¹ • sE D.spec x,
-        B.wE⁻¹ • sH D.spec x, (sIn D.spec x - D.spec.stateCenter) / B.wZ,
-        B.wP⁻¹ • (sPar D.spec x - D.spec.parameterCenter))) := by
-    simp only [div_eq_mul_inv]
-    have cL : Continuous (fun x : MixedPoint D.spec => sLen D.spec x * B.wL⁻¹) :=
-      (mixedLength_cont _ _ _).mul continuous_const
-    have cW : Continuous (fun x : MixedPoint D.spec => sSl D.spec x * B.wW⁻¹) :=
-      (mixedSlope_cont _ _ _).mul continuous_const
-    have cE : Continuous (fun x : MixedPoint D.spec => B.wE⁻¹ • sE D.spec x) :=
-      Continuous.const_smul (mixedLeft_cont _ _ _) B.wE⁻¹
-    have cH : Continuous (fun x : MixedPoint D.spec => B.wE⁻¹ • sH D.spec x) :=
-      Continuous.const_smul (mixedRight_cont _ _ _) B.wE⁻¹
-    have cZ : Continuous (fun x : MixedPoint D.spec =>
-        (sIn D.spec x - D.spec.stateCenter) * B.wZ⁻¹) :=
-      ((mixedInput_cont _ _ _).sub continuous_const).mul continuous_const
-    have cP : Continuous (fun x : MixedPoint D.spec =>
-        B.wP⁻¹ • (sPar D.spec x - D.spec.parameterCenter)) :=
-      Continuous.const_smul ((mixedParam_cont _ _ _).sub continuous_const) B.wP⁻¹
-    exact cL.prodMk (cW.prodMk (cE.prodMk (cH.prodMk (cZ.prodMk cP))))
-  have eC : (B.scale ·) = (mixedEquiv _ _ _).symm ∘ (fun x : MixedPoint D.spec =>
-      (sLen D.spec x / B.wL, sSl D.spec x / B.wW, B.wE⁻¹ • sE D.spec x,
-        B.wE⁻¹ • sH D.spec x, (sIn D.spec x - D.spec.stateCenter) / B.wZ,
-        B.wP⁻¹ • (sPar D.spec x - D.spec.parameterCenter))) :=
-    funext e
-  rw [eC]
-  exact (mixedEquiv _ _ _).symm.continuous.comp tC
 
 /-- Drift-rate margins put the drift in the exp-operation ball. -/
 theorem driftBallX (y : Space _) (l : Fin D.spec.right.count)

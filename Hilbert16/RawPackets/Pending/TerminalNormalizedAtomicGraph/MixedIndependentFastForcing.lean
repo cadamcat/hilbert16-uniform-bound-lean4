@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteBoxes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteProfiles
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIndependentForcing
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedSchwarz
-import Hilbert16.TerminalModels.StableRealField
 /-! # Compact fast-layer bounds for the independent mixed forcing -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

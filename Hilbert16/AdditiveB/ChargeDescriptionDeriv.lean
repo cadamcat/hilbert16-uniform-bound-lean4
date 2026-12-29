@@ -1,12 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
 /-!
 # One derivative of a charge description
 
@@ -40,10 +32,6 @@ lemma ratioClockRoom_three (threshold slope angle : ℝ) (upper : Bool) :
     ratioClockRoom 3 threshold slope angle upper =
       additiveWideClockRoom threshold slope angle upper := rfl
 
-lemma ratioClockRoom_four (threshold slope angle : ℝ) (upper : Bool) :
-    ratioClockRoom 4 threshold slope angle upper =
-      additiveAClockRoom threshold slope angle upper := rfl
-
 lemma mem_slitPlane_of_sector {α : ℝ} (hα : 0 < α) {upper : Bool} {z : ℂ}
     (hz : -(α * z.re) < (if upper then z.im else -z.im)) : z ∈ Complex.slitPlane := by
   rw [Complex.mem_slitPlane_iff]
@@ -54,28 +42,11 @@ lemma mem_slitPlane_of_sector {α : ℝ} (hα : 0 < α) {upper : Bool} {z : ℂ}
   have hmul : α * z.re ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hα.le hre
   linarith
 
-lemma mem_slitPlane_of_innerRoom {θ α : ℝ} (hθ : 0 < θ) {upper : Bool} {q : ℂ}
-    (hq : q ∈ additiveInnerRoom θ α upper) : q ∈ Complex.slitPlane := by
-  rw [Complex.mem_slitPlane_iff]
-  exact Or.inl (lt_trans hθ hq.1)
-
 lemma mem_slitPlane_of_ratioClockRoom {ratio θ s α : ℝ} (hθ : 0 < θ) (hα : 0 < α)
     {upper : Bool} {p : ℂ × ℂ} (hp : p ∈ ratioClockRoom ratio θ s α upper) :
     p.1 ∈ Complex.slitPlane ∧ p.2 ∈ Complex.slitPlane :=
   ⟨by rw [Complex.mem_slitPlane_iff]; exact Or.inl (lt_trans hθ hp.1),
    mem_slitPlane_of_sector hα hp.2.2.2.2⟩
-
-lemma isOpen_additiveInnerRoom (θ α : ℝ) (upper : Bool) :
-    IsOpen (additiveInnerRoom θ α upper) := by
-  refine (isOpen_lt continuous_const Complex.continuous_re).inter ?_
-  refine isOpen_lt (continuous_const.mul Complex.continuous_re).neg ?_
-  cases upper with
-  | false =>
-    simp only [Bool.false_eq_true, ite_false]
-    exact Complex.continuous_im.neg
-  | true =>
-    simp only [ite_true]
-    exact Complex.continuous_im
 
 lemma innerRoom_ball_subset {θ₁ α₁ θ₂ α₂ s₁ s₂ : ℝ} (hθ₁ : 1 ≤ θ₁) (hθ : θ₁ < θ₂)
     (hα₂ : 0 < α₂) (hα : α₂ < α₁) (hs₂ : 1 ≤ s₂) (hs : s₂ < s₁) :
@@ -811,22 +782,6 @@ lemma hasDerivAt_finset_sum {ι : Type*} (s : Finset ι) (f : ι → ℂ → ℂ
     rw [Finset.sum_insert ha]
     exact hfun ▸ hadd
 
-lemma hasFDerivAt_finset_sum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    {ι : Type*} (s : Finset ι) (f : ι → E → ℂ) (f' : ι → E →L[ℂ] ℂ) (x : E)
-    (hf : ∀ i ∈ s, HasFDerivAt (f i) (f' i) x) :
-    HasFDerivAt (fun y => ∑ i ∈ s, f i y) (∑ i ∈ s, f' i) x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using hasFDerivAt_const (0 : ℂ) x
-  | insert a s ha ih =>
-    have h1 := hf a (Finset.mem_insert_self a s)
-    have h2 := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-    have hadd := h1.add h2
-    have hfun : (fun y => f a y + ∑ i ∈ s, f i y) = (fun y => ∑ i ∈ insert a s, f i y) := by
-      funext y; simp [Finset.sum_insert ha]
-    rw [Finset.sum_insert ha]
-    exact hfun ▸ hadd
-
 lemma norm_deriv_le_of_doubled_ball {g : ℂ → ℂ} {c : ℂ} {r B : ℝ} (hr : 0 < r)
     (hg : DifferentiableOn ℂ g (Metric.ball c (2 * r)))
     (hB : ∀ u ∈ Metric.ball c (2 * r), ‖g u‖ ≤ B)
@@ -1379,9 +1334,6 @@ lemma pi_add_smul_single_eq_update {r : ℕ} (ζ : Fin r → ℂ) (i : Fin r) (t
   · subst hli; simp
   · simp [Pi.single_eq_of_ne hli, Function.update_of_ne hli]
 
-lemma chargePower_zero (d : ℕ) (z : ℂ) : chargePower d 0 z = 1 := by
-  simp [chargePower]
-
 lemma chargePower_neg_d {d : ℕ} (hd : 0 < d) (z : ℂ) :
     chargePower d (-(d : ℤ)) z = z⁻¹ := by
   have hd_ne : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
@@ -1462,19 +1414,6 @@ lemma hasDerivAt_inv_pow_slice {z : ℂ} (hz : z ≠ 0) (v : ℂ) (j : ℕ) :
     simp only [zero_mul, add_zero, div_eq_mul_inv, ← inv_pow]
     rw [sq, pow_succ, pow_succ]
     ring
-
-lemma hasDerivAt_chargeExp_slice (n : ℕ) (q Q v_q v_Q : ℂ) :
-    HasDerivAt (fun t : ℂ => Complex.exp (-(n : ℂ) * ((Q + t * v_Q) - (q + t * v_q))))
-      ((n : ℂ) * (v_q - v_Q) * Complex.exp (-(n : ℂ) * (Q - q))) 0 := by
-  have h1 : HasDerivAt (fun t : ℂ => Q + t * v_Q) v_Q 0 := by
-    simpa using ((hasDerivAt_id (0 : ℂ)).mul_const v_Q).const_add Q
-  have h2 : HasDerivAt (fun t : ℂ => q + t * v_q) v_q 0 := by
-    simpa using ((hasDerivAt_id (0 : ℂ)).mul_const v_q).const_add q
-  have h3 : HasDerivAt (fun t : ℂ => -(n : ℂ) * ((Q + t * v_Q) - (q + t * v_q)))
-      (-(n : ℂ) * (v_Q - v_q)) 0 := (h1.sub h2).const_mul (-(n : ℂ))
-  refine h3.cexp.congr_deriv ?_
-  simp only [zero_mul, add_zero]
-  ring
 
 lemma chargePrefactor_mul_inv_q {d : ℕ} (hd : 0 < d) (π : ℤ × ℤ × ℕ × ℕ)
     {q : ℂ} (hq : q ≠ 0) (Q : ℂ) :
@@ -6825,62 +6764,6 @@ lemma ratioClockRoom_eventually_subset {r₁ θ₁ s₁ α₁ r₂ θ₂ s₂ α
         (q, Q) ∈ ratioClockRoom r₁ θ₁ s₁ α₁ upper := by
   obtain ⟨δ, T₀, hδ, _, hball⟩ := ratioClockRoom_ball_subset hr₁ hr hθ₁ hθ hs hα₂ hα
   exact ⟨T₀, fun upper q Q hqQ hQT => hball upper hqQ hQT (q, Q) (Metric.mem_ball_self hδ)⟩
-
-def chargeDescription_mono {a d : ℕ}
-    {radius radius' : ℝ} (hr' : 0 < radius') (hr_le : radius' ≤ radius)
-    {clocks clocks' : Bool → Set (ℂ × ℂ)}
-    (hcl : ∃ T_cl : ℝ, ∀ (upper : Bool) {q Q : ℂ},
-      (q, Q) ∈ clocks' upper → T_cl < ‖Q‖ → (q, Q) ∈ clocks upper)
-    {inner inner' : Bool → Set ℂ} (hin : ∀ upper, inner' upper ⊆ inner upper)
-    {room room' : Set (ComplexSpace a)} (hrm : room' ⊆ room)
-    {spread spread' : ℝ} (hsp' : 0 < spread') (hsp_le : spread' ≤ spread)
-    {F F' : ℂ → ℂ → ComplexSpace a → ℂ} (hF_eq : F = F')
-    (B : AdditiveChargeDescriptionFull d radius clocks inner room spread F) :
-    AdditiveChargeDescriptionFull d radius' clocks' inner' room' spread' F' :=
-  let piece (upper : Bool) (n : ℕ) (π : ℤ × ℤ × ℕ × ℕ) :
-      KernelPiece a radius' (inner' upper) room' spread' :=
-    KernelPiece.mono hr' hr_le (hin upper) hrm hsp' hsp_le (KernelPiece.ofBase B upper n π)
-  { prefactors := B.prefactors
-    fringe := B.fringe
-    fringe_analytic := fun upper n π => (piece upper n π).fringe_analytic
-    fringe_gevrey := fun upper n π => (piece upper n π).fringe_gevrey
-    fringe_remainder := fun upper K => by
-      obtain ⟨T_cl, hT_cl⟩ := hcl
-      obtain ⟨prop₀, hprop₀, hrem⟩ := B.fringe_remainder upper K
-      refine ⟨prop₀, hprop₀, fun prop hprop_pos hprop_le => ?_⟩
-      obtain ⟨T, decay, constant, hdec, hconst, hb⟩ := hrem prop hprop_pos hprop_le
-      refine ⟨max T T_cl, decay, constant, hdec, hconst,
-        fun q Q hqQ hQT w hw R hR_low hR_up J hJ_low hJ_up => ?_⟩
-      have hR_nn : 0 ≤ R := by nlinarith [norm_nonneg Q, hR_low, hsp']
-      have hR_low_base : ‖Q‖ ≤ 4 * spread * R := by nlinarith [hR_low, hsp_le, hR_nn]
-      have hR_up_base : R ≤ 4 * spread * ‖Q‖ := by nlinarith [hR_up, hsp_le, norm_nonneg Q]
-      rw [← hF_eq]
-      exact hb q Q (hT_cl upper hqQ (lt_of_le_of_lt (le_max_right _ _) hQT))
-        (lt_of_le_of_lt (le_max_left _ _) hQT) w (hrm hw) R hR_low_base hR_up_base J hJ_low hJ_up
-    formal := B.formal
-    formal_analytic := fun upper n π => (piece upper n π).formal_analytic
-    formal_bound := fun upper n π => (piece upper n π).formal_bound
-    inner_formal := fun upper n π => (piece upper n π).inner_formal
-    infinite := B.infinite
-    infinite_analytic := fun upper n π => (piece upper n π).infinite_analytic
-    infinite_anchor := fun upper n π => (piece upper n π).infinite_anchor
-    infinite_formal := fun upper n π => (piece upper n π).infinite_formal
-    boundedPrefactors := B.boundedPrefactors
-    boundedFormal := B.boundedFormal
-    boundedFormal_analytic := fun upper n π κ =>
-      (B.boundedFormal_analytic upper n π κ).mono (Set.prod_mono (hin upper) hrm)
-    bounded_transition := fun upper n B_q N hN => by
-      obtain ⟨T_cl, hT_cl⟩ := hcl
-      obtain ⟨prop₀, hprop₀, htr⟩ := B.bounded_transition upper n B_q N hN
-      refine ⟨prop₀, hprop₀, fun prop hprop_pos hprop_le => ?_⟩
-      obtain ⟨T, constant, hconst, hb⟩ := htr prop hprop_pos hprop_le
-      refine ⟨max T T_cl, constant, hconst,
-        fun q Q hqQ hqB hQT w hw R hR_low hR_up J hJ_low hJ_up => ?_⟩
-      have hR_nn : 0 ≤ R := by nlinarith [norm_nonneg Q, hR_low, hsp']
-      have hR_low_base : ‖Q‖ ≤ 4 * spread * R := by nlinarith [hR_low, hsp_le, hR_nn]
-      have hR_up_base : R ≤ 4 * spread * ‖Q‖ := by nlinarith [hR_up, hsp_le, norm_nonneg Q]
-      exact hb q Q (hT_cl upper hqQ (lt_of_le_of_lt (le_max_right _ _) hQT)) hqB
-        (lt_of_le_of_lt (le_max_left _ _) hQT) w (hrm hw) R hR_low_base hR_up_base J hJ_low hJ_up }
 
 def wordJetKappa (m k : ℕ) : ℝ :=
   if k = 0 then 3 else 4 - ((m - k : ℕ) : ℝ) / (2 * (m : ℝ) ^ 2)

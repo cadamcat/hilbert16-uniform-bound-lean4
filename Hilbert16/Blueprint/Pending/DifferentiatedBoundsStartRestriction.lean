@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.Systems
 /-! # Later angular starts for packet data -/
 
 noncomputable section
@@ -263,16 +252,6 @@ private theorem startRestriction_collar_subset
     ((Q.family.test i).geometry.room sign j).collar ⊆ ((A.test i).geometry.room sign j).collar := by
   intro z hz
   rw [(Q.tests i).collars sign j] at hz
-  exact hz.1
-
-private theorem startRestriction_fringe_subset
-    {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {s a : ι → ℝ}
-    (Q : ControlledPacketStartRestriction A s a) (i : ι) (sign : Bool) (j : Fin m) :
-    ((Q.family.test i).geometry.room sign j).fringe ⊆ ((A.test i).geometry.room sign j).fringe := by
-  intro z hz
-  rw [(Q.tests i).fringes sign j] at hz
   exact hz.1
 
 private theorem geometryScale_eq

@@ -1,8 +1,6 @@
 import Hilbert16.Preparation.GermMaximalIdeal
-import Hilbert16.Preparation.GermPullback
-import Hilbert16.Preparation.Germs
 import Hilbert16.Preparation.MonomialDivision
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.GermPullback
 /-!
 # Monomial division in the analytic germ ring
 

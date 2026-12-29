@@ -1,46 +1,9 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.BoxPath
 import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.Pending.ActionDeriv
-import Hilbert16.PowerAnnuli.Additive.Pending.GammaConst
-import Hilbert16.PowerAnnuli.Additive.Pending.ResidFlow
-import Hilbert16.PowerAnnuli.Additive.Pending.ResidualDeriv
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.PowerAnnuli.LayerLarge.Field
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyActionRoom
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyActionTime
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyDomainOpen
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyLargerRoom
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyValueAnalytic
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyValueReal
-import Hilbert16.PowerAnnuli.LayerLarge.Point
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Spec
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerSolution
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.ZeroBase
-import Hilbert16.TerminalModels.BoundedActionRoot
-import Hilbert16.TerminalModels.BoundedActionTime
-import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
+import Hilbert16.PowerAnnuli.Additive.Pending.ResidFlow
 /-!
 # Residual layer passages along actual paths: `ly_path_solution`
 -/

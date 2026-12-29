@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TagEvaluation
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.ImplicitRoots.Defects
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # The evaluation of a core at the determinations of a test
 
 A flag evaluation gives a determination for every band. With one more determination for the terminal labels, every raw
@@ -16,7 +7,6 @@ representative with the determination of its band. When beyond a threshold the i
 such domains, this is an evaluation of the core, with the given bands and cutoffs.
 Source: `03-separation.tex:78–112`; `04-calculus.tex:46–57,90–109,141–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -125,8 +115,6 @@ def markedEvaluation (seed : PacketFlagEvaluation C T) (last : Bool → Tag) (H 
 variable (seed : PacketFlagEvaluation C T) (last : Bool → Tag) (H : RateThreshold m)
   (ready : ∀ᶠ u in atTop, H.Ready T.path u) (covered : ∀ z : ℂ, T.InWindow H z.re → MarkedAt C T seed.lift last z)
 
-theorem markedEvaluation_flag : (markedEvaluation seed last H ready covered).flag = seed := rfl
-
 /-- The marked evaluation covers all requested occurrences beyond the threshold. -/
 theorem markedEvaluation_cover {z : ℂ} (hz : T.InWindow H z.re) :
     T.CoverAt (markedEvaluation seed last H ready covered).domain (markedEvaluation seed last H ready covered).backgroundRawDomain z := by
@@ -136,8 +124,5 @@ theorem markedEvaluation_cover {z : ℂ} (hz : T.InWindow H z.re) :
   · exact ⟨room_mem (T.ownerRegion_subset_domain _ _ _ region), mem_tagDomain ((covered z hz).background v asked l node owned region)⟩
 
 end Marks
-
-#print axioms markedEvaluation
-#print axioms markedEvaluation_cover
 
 end Hilbert16.CleanRoom

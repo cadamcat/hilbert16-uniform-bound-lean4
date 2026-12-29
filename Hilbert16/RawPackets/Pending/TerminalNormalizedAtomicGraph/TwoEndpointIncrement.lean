@@ -2,7 +2,6 @@ import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExponentialTailLimit
 /-! # State increments controlled by two endpoint layers -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric

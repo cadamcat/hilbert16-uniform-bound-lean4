@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.ExistsTailTargets
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `OrdinaryPacketLimit.tendsto_regime_jet_error`

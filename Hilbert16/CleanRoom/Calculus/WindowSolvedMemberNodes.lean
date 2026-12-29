@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NodePays
-import Hilbert16.CleanRoom.Calculus.NodeServed
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedMemberBands
-import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
-import Hilbert16.CleanRoom.Calculus.SolvedMemberSteps
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.WindowAtlasReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFringeReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
 import Hilbert16.CleanRoom.Calculus.WindowSolvedMemberBands
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
 /-! # The nodes of all bands of one member, fixed before its items
 
 The nodes of a member are those of each of its atlases (its own and those of its backgrounds), of each sign and of each band, with the
@@ -37,7 +9,6 @@ finitely many demands at them, the node of every band pays the demands on far en
 these items with their further ones and the steps which the node reads are read.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306,494–537,889–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -234,8 +205,5 @@ theorem member_bands (X : WindowSheetService G V mark branch J ρ O A (N + 1)) {
     rwa [nodeJacobian_last h] at hb
 
 end WindowSheetService
-
-#print axioms window_member_nodes_at
-#print axioms WindowSheetService.member_bands
 
 end Hilbert16.CleanRoom.Series

@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.InterpolantStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # One modulus of the interpolant jets at every time
 
 When the amplitudes of the members of trial data are at most one vanishing modulus at their anchors, the positive real
@@ -17,7 +8,6 @@ amplitudes below that modulus form one family, and its modulus serves every such
 Source: `04-calculus.tex:46–57,660–664,735–786`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,8 +72,5 @@ theorem exists_interpolantJetModuli (S : OrdinaryInterpolationScheme Q) (μ : Va
   obtain ⟨c, rfl⟩ : ∃ c, a = c + 1 := ⟨a - 1, by omega⟩
   simp only [Nat.add_sub_cancel]
   exact bound c D small i j u
-
-#print axioms exists_interpolantJetModulus
-#print axioms exists_interpolantJetModuli
 
 end Hilbert16.CleanRoom

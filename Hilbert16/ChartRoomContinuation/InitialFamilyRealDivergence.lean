@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialFamilyMixedRealJets
-import Hilbert16.FlagPaths.RealCalc
 /-! # Divergence of real references, rates and gaps in a selected family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -55,7 +48,5 @@ theorem initialFamily_real_divergence
   · intro j l jl
     apply tendsto_atTop.2
     exact fun goal => (above goal).mono (fun u h => h.2 j l jl)
-
-#print axioms initialFamily_real_divergence
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

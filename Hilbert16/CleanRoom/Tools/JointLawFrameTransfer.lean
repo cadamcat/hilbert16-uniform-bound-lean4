@@ -1,22 +1,13 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
 /-! # Targets, regimes and determinations of two scalars on one frame
 
 Two scalars of one frame have the same backgrounds, logarithms, real lifts and free domain. The selected real
 points of one of them which lie in the ordinary domain of the other are selected points of the other, with the
 same marks and flag. Source: `03-separation.tex:78–112,1146–1166,1288–1299`; `04-calculus.tex:90–118,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -132,11 +123,5 @@ def SameFrame.flag (same : SameFrame K L) {T : PacketTest F n b R} (e : PacketFl
   logarithm_identity := e.logarithm_identity
   cutoffDomain c := Seed.domain (L.cutoff c) T.input (e.lift true K.firstBand)
   cutoff c := Seed.along (L.cutoff c) T.input (e.lift true K.firstBand)
-
-#print axioms SameFrame.targets
-#print axioms SameFrame.regime
-#print axioms SameFrame.regime_tail
-#print axioms SameFrame.regime_exists
-#print axioms SameFrame.flag
 
 end Hilbert16.CleanRoom.JointGrowth

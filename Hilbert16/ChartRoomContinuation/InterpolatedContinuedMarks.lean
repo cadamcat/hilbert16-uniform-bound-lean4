@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ContinuedChartMark
 import Hilbert16.ChartRoomContinuation.InterpolatedMemberChartRange
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
+import Hilbert16.ChartRoomContinuation.ContinuedChartMark
 /-! # One continued mark for every interpolated chart room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -62,7 +46,5 @@ theorem InterpolatedMember.continuedMark_on_room (I : InterpolatedMember E t)
   rw [show complexOrdinaryPart (t.input z) = t.ordinary.value z from
     complexOrdinaryPart_chartInput t.path t.ordinary.value z]
   exact range
-
-#print axioms InterpolatedMember.continuedMark_on_room
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

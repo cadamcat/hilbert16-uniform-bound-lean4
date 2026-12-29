@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFieldAt
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
 import Hilbert16.Blueprint.Elimination.StableNormalizationWitnessGoal
-import Hilbert16.Blueprint.PrimitiveModels
 noncomputable section
 
 namespace Hilbert16.Blueprint.Elimination
@@ -233,7 +224,5 @@ theorem zero_stable_normalization_proof : ZeroStableNormalizationStatement := by
     simp [zeroStableSlope]
 
 example : ZeroStableNormalizationStatement := zero_stable_normalization_proof
-
-#print axioms zero_stable_normalization_proof
 
 end Hilbert16.Blueprint.Elimination

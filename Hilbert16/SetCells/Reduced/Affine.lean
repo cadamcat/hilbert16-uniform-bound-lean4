@@ -1,11 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.ReducedOn
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
 import Hilbert16.SetCells.Reduced.WritingOps
+import Hilbert16.SetCells.Reduced.ReducedOn
 /-!
 # Fiberwise affine changes of the last coordinate
 

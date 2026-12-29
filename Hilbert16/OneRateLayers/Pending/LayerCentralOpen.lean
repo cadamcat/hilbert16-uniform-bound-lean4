@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ClockSectorOpen
-import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
 /-!
 # Openness of the central domain
 -/
@@ -150,12 +139,6 @@ private theorem isOpen_clockSector_any (T κ : ℝ) : IsOpen (clockSector T κ) 
       exact ⟨hqre, by linarith⟩
   rw [heq]
   exact hfirst.inter hrest
-
-private theorem isOpen_layerPassage (Φ : LayerComplexPassage B) :
-    IsOpen (layerPassageDomain Φ) := by
-  unfold layerPassageDomain
-  exact (isOpen_clockSector_any Φ.sectorThreshold Φ.sectorSlope).prod
-    (isOpen_layerBoundedBox S (2 * B.amplitude) (2 * B.inputRadius) (2 * B.parameterRadius))
 
 private theorem isOpen_layerCentralPassage (Φ : LayerComplexPassage B) :
     IsOpen (layerCentralPassageDomain Φ) := by

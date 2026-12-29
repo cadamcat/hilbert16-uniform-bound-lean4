@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Literal logarithmic atlases
 
@@ -27,9 +24,6 @@ structure LogTieSpec where
   hA : cA = 1 ∨ cA = -1
   hB : cB = 1 ∨ cB = -1
   swap : Bool
-
-theorem LogTieSpec.sq_one {c : ℚ} (h : c = 1 ∨ c = -1) : (c : ℝ) * c = 1 := by
-  rcases h with h | h <;> simp [h]
 
 theorem LogTieSpec.ne_zero {c : ℚ} (h : c = 1 ∨ c = -1) : (c : ℝ) ≠ 0 := by
   rcases h with h | h <;> simp [h]
@@ -117,8 +111,5 @@ def baseWitness (L : LiteralChartPresentation P) (hu : ∀ x ∈ P.region, 0 < (
       ite_false, Rat.cast_one, one_mul]
     exact ⟨by rw [h1], by rw [h2]⟩
   covered := fun V hV z hz => L.covered_pos hu V hV z hz
-
-#print axioms litAtlas
-#print axioms baseWitness
 
 end Hilbert16.TerminalAnnuli

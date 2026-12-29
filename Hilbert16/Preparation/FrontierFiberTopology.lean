@@ -1,8 +1,6 @@
-import Hilbert16.Preparation.CellTopology
-import Hilbert16.Preparation.FiberCellFamilies
 import Hilbert16.Preparation.FrontierTopology
+import Hilbert16.Preparation.FiberCellFamilies
 import Hilbert16.Preparation.Refinement
-import Hilbert16.Preparation.Statements
 /-!
 # Empty interior of planar fiber-frontier unions
 

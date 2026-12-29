@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.PhysicalCharts
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 import Hilbert16.ScalarSubdivision.RationalFields
+import Hilbert16.ScalarSubdivision.PolynomialRoots
 /-! # Polynomial denominators in the actual shifted physical clocks -/
 
 noncomputable section
@@ -98,10 +94,5 @@ theorem verticalPiece_nonzero_clock_fiber {d a : ℕ} (A : PolynomialFieldFamily
   rw [fiber_verticalClockPolynomial, add_sub_cancel_right]
   intro hzero
   exact verticalPiece_denominator_ne A p z hz (by rw [hzero]; simp)
-
-#print axioms fiber_horizontalClockPolynomial
-#print axioms fiber_verticalClockPolynomial
-#print axioms horizontalPiece_nonzero_clock_fiber
-#print axioms verticalPiece_nonzero_clock_fiber
 
 end Hilbert16.ScalarSubdivision

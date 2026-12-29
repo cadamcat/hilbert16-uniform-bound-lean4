@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.PhysicalCharts
 /-! # Exchanging clock and state
 
@@ -100,14 +97,5 @@ def swapPiece (Q : ScalarIdentityPiece A)
       Prod.mk.eta]
     have hτ0 : (Q.coordinate (Fin.append p (planeCoordinates z))).1 ≠ 0 := hτ.ne'
     field_simp
-
-theorem swapPiece_region (Q : ScalarIdentityPiece A) (hpos) (hE) :
-    (swapPiece Q hpos hE).region = Q.region := rfl
-
-theorem swapPiece_coordinate (Q : ScalarIdentityPiece A) (hpos) (hE) (x : Space (a + 2)) :
-    (swapPiece Q hpos hE).coordinate x = ((Q.coordinate x).2, (Q.coordinate x).1) := rfl
-
-theorem swapPiece_scalar (Q : ScalarIdentityPiece A) (hpos) (hE) :
-    (swapPiece Q hpos hE).scalar = swapScalar Q := rfl
 
 end Hilbert16.ResonantRedo

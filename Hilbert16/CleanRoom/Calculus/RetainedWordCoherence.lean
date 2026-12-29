@@ -1,13 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
 import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 /-! # Coherence of the packets of derivative words -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -31,7 +27,5 @@ theorem retainedWordPacket_coherence (hm : 0 < m) (D : PacketData C) {order : â„
   cases word with
   | nil => exact root plan
   | cons slot word => exact coherence_of_injective_lift _ Function.injective_id plan
-
-#print axioms retainedWordPacket_coherence
 
 end Hilbert16.CleanRoom.JointGrowth

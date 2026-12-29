@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ColumnJets
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.NativeContourAtCut
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContourThresholds
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.SmallerSideRooms
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.LevelThreshold
+import Hilbert16.CleanRoom.Calculus.ColumnJets
+import Hilbert16.CleanRoom.Calculus.NativeContourAtCut
+import Hilbert16.CleanRoom.Calculus.SmallerSideRooms
 /-! # Tests of side power two on the paths of a controlled family
 
 Beyond one common threshold every member whose side power exceeds an outer one has a second test: the same free
@@ -26,7 +11,6 @@ power two. Its rooms lie inside the rooms of the member.
 Source: `02-flags.tex:338–364,581–697,729–774,793–835`; `03-separation.tex:91–147`;
 `04-calculus.tex:46–77,675–687,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -174,26 +158,5 @@ theorem controlledFamily_loweredTests_atParameters (anchors : PacketRegimeWitnes
   · change (G.determination sign j).background z l = _
     rw [determination]
     exact taylorDetermination_background A i z l
-
-/-- The common parameters of the original rooms can be kept when lowering
-the side power. -/
-theorem controlledFamily_loweredTests (anchors : PacketRegimeWitness C) (A : ControlledPacketTests F b R ι)
-    (order : 2 ≤ R.jetOrder) (taylor : 7 ≤ R.taylorOrder)
-    (tuned : ∀ i, TunedFreeRules (A.test i).path) {p : AngularParameters m}
-    (angular : ∀ i, (A.test i).InAngularRoomsAt p) {outer : ℝ} (outer2 : 2 < outer) :
-    ∃ (H : RateThreshold m) (K : ℝ) (power : ℕ) (error : VanishingModulus), CommonFar A H ∧
-      ∀ i s, (A.test i).workingAnchor - R.backstep ≤ s → (∀ u, s < u → H.Ready (A.test i).path u) →
-        outer < (A.test i).geometry.sidePower → ∃ T, LoweredTest A i p K power error s T := by
-  cases isEmpty_or_nonempty ι with
-  | inl h => exact ⟨⟨[]⟩, 0, 0, A.geometry_error, fun _ h => absurd h List.not_mem_nil,
-      fun i => isEmptyElim i⟩
-  | inr h =>
-    obtain ⟨i₀⟩ := h
-    exact controlledFamily_loweredTests_atParameters anchors A order taylor tuned (p := p)
-      (fun i => (angular i).2.1.le) (fun i j => ((angular i).1 j).le)
-      (fun j => ((angular i₀).1 j).symm.le.trans ((A.test i₀).join_epsilon_guard j)) outer2
-
-#print axioms controlledFamily_loweredTests_atParameters
-#print axioms controlledFamily_loweredTests
 
 end Hilbert16.CleanRoom

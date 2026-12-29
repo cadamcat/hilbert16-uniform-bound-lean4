@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
 /-! # Extending independent directions by the prescribed direct variation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -76,10 +65,5 @@ theorem extension_frozen (fixed : ∀ v i, J v (Fin.natAdd D.n (D.oldFree i)) = 
   obtain ⟨j, eq⟩ := R.frozen_covered i
   rw [← eq, ← select_free R.ordinary R.free (R.extendDirections J d v) (D.oldFree j)]
   exact (congrFun (R.extended J d v) _).trans (fixed v j)
-
-#print axioms extended
-#print axioms unselected
-#print axioms unit_extension
-#print axioms extension_frozen
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayPair

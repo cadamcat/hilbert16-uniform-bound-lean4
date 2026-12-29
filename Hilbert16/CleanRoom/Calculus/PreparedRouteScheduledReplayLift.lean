@@ -1,64 +1,13 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExecutionCharge
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseReplay
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayHistory
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExecutionSlot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCompletion
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExecutionCharge
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayForward
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPlan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPosition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayReadout
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayState
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTail
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleEquation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAlignment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorExecution
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLeaves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLineAfter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseReplay
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInventory
 /-! # Differentiated Taylor comparison from the marked position -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -184,8 +133,6 @@ theorem lift (replay : ScheduledAfterSolve E used p) (laws : ScheduledPreparedRo
         (step.scalarMap 0).map (old (R.final.input y)) (Fin.castAdd K (Fin.castAdd 1 z))) x‖ ≤ _
     simp only [oldValue]
     exact h z j hj
-
-#print axioms lift
 
 end ScheduledAfterSolve
 

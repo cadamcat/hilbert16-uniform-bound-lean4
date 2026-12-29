@@ -1,20 +1,8 @@
 import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.PreparedPairComparability
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.OMinimal.CellClosure
-import Hilbert16.SetCells.OMinimal.Definability
 import Hilbert16.SetCells.OMinimal.GoodPoints
-import Hilbert16.SetCells.OMinimal.Statements
-import Hilbert16.SetCells.Reduced.Claims
 import Hilbert16.SetCells.Reduced.Corollaries
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Main
-import Hilbert16.SetCells.Reduced.Writing
+import Hilbert16.SetCells.OMinimal.CellClosure
 /-!
 # Generic analyticity of definable functions
 
@@ -698,4 +686,3 @@ theorem genericAnalyticity_of_reduced : OMinimal.GenericAnalyticity := by
     exact (hφeq j y hy).symm
 
 end Hilbert16.SetCells.Reduced
-

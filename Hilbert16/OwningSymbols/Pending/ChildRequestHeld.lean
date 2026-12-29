@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-! # Held demands of a selected child request
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -62,8 +53,5 @@ theorem childReq_keepsMainEntryPrefixesAt {L R : PacketRequest m n k b}
   subst k
   exact childReq_keepsHeldEntryPrefixesAt (L := { L with retainedJoins := {j} })
     (R := R) paid i π a (Finset.mem_singleton_self j) before
-
-#print axioms childReq_heldDemandsKept
-#print axioms childReq_keepsMainEntryPrefixesAt
 
 end Hilbert16.OwningSymbols

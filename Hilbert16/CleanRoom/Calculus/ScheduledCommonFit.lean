@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseFit
-import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledChildList
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledChildWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonWords
 import Hilbert16.CleanRoom.Calculus.ScheduledFitHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledPlainGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledWordProbes
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonWords
 /-! # Common analytic geometry from the scalar comparisons
 
 Use the zero-prefix window and the deleted children on the original
@@ -32,7 +11,6 @@ chart. Only the finite orders, physical starts and side weights
 are then needed at a new derivative order.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -70,8 +48,5 @@ theorem commonFit_of_scalar (fixed : CommonFrameRooms V near)
   obtain ⟨D, rate, pos, carried, selected⟩ := children e
   exact ⟨rate, pos, commonChildWindows fixed low high (T.background e) (T.logarithm e)
     (ReadsAtMarks.atPower low high.le (reads e)) carried sat selected⟩
-
-#print axioms commonBandwiseFit
-#print axioms commonFit_of_scalar
 
 end Hilbert16.CleanRoom.PositiveAnalytic

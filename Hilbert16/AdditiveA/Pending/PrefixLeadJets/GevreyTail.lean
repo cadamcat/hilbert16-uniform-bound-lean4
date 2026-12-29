@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Tails of Gevrey polynomials below their optimal order -/
 
 noncomputable section

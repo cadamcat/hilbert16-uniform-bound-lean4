@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 /-! # Normalization at zero profiles on a common analytic neighborhood -/
 
@@ -118,10 +116,5 @@ theorem exists_normalizedProfileField (E : BoundedAnalyticField (n + r))
   rw [normalizedProfileValue, if_neg (hDD hz).2.2, div_eq_mul_inv, norm_mul]
   exact mul_le_mul (E.bounded z (hDD hz).1) (hb 0 z hz).2 (norm_nonneg _)
     E.bound_positive.le
-
-#print axioms normalizedProfileValue_zero
-#print axioms normalizedProfileValue_analytic
-#print axioms normalizedProfileValue_factorization
-#print axioms exists_normalizedProfileField
 
 end Hilbert16.ScalarSubdivision

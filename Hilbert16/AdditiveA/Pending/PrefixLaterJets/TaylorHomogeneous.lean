@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Taylor coefficients of homogeneous functions -/
 
 noncomputable section

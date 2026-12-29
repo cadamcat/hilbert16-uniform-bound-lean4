@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.PhysicalScalarSmoothness
 import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
 /-! # Smooth scalar fields on actual coordinate images -/
@@ -49,8 +47,5 @@ theorem scalarCoordinateValue_contDiffOn (P : ScalarIdentityPiece A) (p : Space 
   intro q hq
   obtain ⟨z, hz, rfl⟩ := (scalarCoordinateDomain_mem_iff P p q).mp hq
   exact (ScalarIdentityPiece.scalar_contDiffAt P p hz).contDiffWithinAt
-
-#print axioms ScalarIdentityPiece.scalar_contDiffAt
-#print axioms scalarCoordinateValue_contDiffOn
 
 end Hilbert16.ScalarSubdivision

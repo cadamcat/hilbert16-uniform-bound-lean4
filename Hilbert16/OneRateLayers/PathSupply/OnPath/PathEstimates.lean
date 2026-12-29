@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.PathSupply.OnPath.Estimates
 import Hilbert16.OneRateLayers.PathSupply.OnPath.Shift
 /-!

@@ -1,50 +1,15 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
+import Hilbert16.Separation.Pending.TerminalRequestRoomFits
+import Hilbert16.CleanRoom.Calculus.TerminalChildOldJoinClock
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalChain
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalAdvanceCut
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalEndCut
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalPrefixCut
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalRootCut
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
 import Hilbert16.CleanRoom.Calculus.TerminalTrackedCompose
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedLeafPlan
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafItemRoom
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.ChildRequestRoomFits
-import Hilbert16.Separation.Pending.TerminalRequestRoomFits
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
 /-! # Terminal comparison on a finite prepared chain
 
 Source: `03-separation.tex:91–112,142–172,1065–1166,1211–1299,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors
@@ -197,8 +162,5 @@ theorem leafAtWorkingCut
   have terminal := read Q state cap capPos angles (fun i => anchor (i + N)) late
   exact (TerminalReadsOn.of_successor (fun i => (same i).1) (fun i => (same i).2.2.1) inside terminal).mono_distance
     (le_add_of_nonneg_right shift0)
-
-#print axioms leafAfterWorkingPrefix
-#print axioms leafAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors

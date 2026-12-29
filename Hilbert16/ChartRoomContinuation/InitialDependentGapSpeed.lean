@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialAffineGapSpeed
-import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealCalc
 /-! # The relative speed between consecutive dependent nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -85,7 +81,5 @@ theorem initialPath_dependent_relative_gap_exists
         _ ≤ _ := le_mul_of_one_le_right (by positivity) (rates lead)
   exact (initialPath_affine_relative_gap P i j lead smoothβ gap control).trans
     (mul_le_mul_of_nonneg_left (ordered _ _ leadOrder) (by norm_num))
-
-#print axioms initialPath_dependent_relative_gap_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

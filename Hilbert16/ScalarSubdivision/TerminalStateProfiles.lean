@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 import Hilbert16.ScalarSubdivision.StateProfileArguments
+import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 /-! # Actual terminal arguments with pure-time profiles -/
 
 noncomputable section
@@ -70,14 +66,5 @@ theorem terminalStateArguments_fiber_continuous (P : ScalarIdentityPiece A)
         ScalarProfiles.value, Real.rpow_eq_pow, Real.one_rpow, mul_one] using hm
   · simpa only [terminalStateArguments, stateProfileArguments, Fin.append_right] using
       (P.coordinate_analytic p z hz).continuousAt.snd
-
-theorem ScalarProfiles.pureTime_value (X : ScalarProfiles a) (hpure : ∀ j, X.statePower j = 0)
-    (p : Space a) (τ z : ℝ) : X.value p τ z = X.value p τ 1 := by
-  funext j
-  simp only [ScalarProfiles.value, hpure j, Rat.cast_zero, Real.rpow_eq_pow, Real.rpow_zero]
-
-#print axioms terminalStateArguments_definable
-#print axioms terminalStateArguments_fiber_continuous
-#print axioms ScalarProfiles.pureTime_value
 
 end Hilbert16.ScalarSubdivision

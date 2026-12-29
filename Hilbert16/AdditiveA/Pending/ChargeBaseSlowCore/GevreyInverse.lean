@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InverseCoefficients
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.TruncatedInverse
-import Hilbert16.Blueprint.Controls
 /-! # Inverse of a Gevrey perturbation of the identity -/
 
 noncomputable section

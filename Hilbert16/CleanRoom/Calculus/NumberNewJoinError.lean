@@ -1,25 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
 import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The join error at the new join of the family-level child coupling, at a displayed precision
 
@@ -197,73 +178,5 @@ private theorem piece_difference_isolation {R : PacketRequest m n k b} {T : Pack
       ← child_label_next_prefix p ell a hp]
   rw [hjetP, hjetN, Hilbert16.ChildIsolation.childIsolation_empty_scalar sign p ell a S ⟨hz, hw⟩,
     E.logarithm_identity sign p p z hz.1, BandDetermination.scale]
-
-/-- The new-join errors of the family-level child coupling, with one constant and the precision
-`isolationRate a ε δ κ`. Source: 03-separation.tex:1065–1102,1336–1427. -/
-theorem exists_uniform_new_join_error_at {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : UniformPrefixFamily D p ell) (a : ℝ) (hp : p.val + 1 < m)
-    (U : UniformEarlierUpgrades P a) (ε : ℝ) (hε : 0 < ε)
-    (hsmall : ∀ c (hc : c ∈ earlierChildSet C p ell a),
-      2 * ε ≤ (U c hc).epsilon ∧ 4 * (a - c) * ε ≤ (U c hc).precision)
-    {R'' : PacketRequest m n k b} (S' : ControlledHistoryFamily D R'')
-    (hrefines : (childRequestAt C P.request p ell a ε hε).Refines R'')
-    {shift : ℝ} (hshift : 0 ≤ shift)
-    (hrel : P.source.Successor shift S') (hexpr : ExpressionsKept P.source.family S'.family)
-    (δ : ℝ) (hδ : 0 < δ)
-    (hδtree : ∀ sign t, t ∈ C.tree.children sign p (prefixCoefficients ell p) → a < t →
-      t < max 0 (childBudget a) + 1 → a + δ ≤ t)
-    (κ : ℝ) (hκ : 0 < κ)
-    (hκU : ∀ c (hc : c ∈ earlierChildSet C p ell a), κ ≤ (5 / 8) * (U c hc).precision) :
-    ∃ H₀ : RateThreshold m, familyGate S'.family H₀ ∧ ∃ K c : ℝ, 0 < K ∧ 0 < c ∧
-      c = isolationRate a (S'.geometry.epsilon p) δ κ ∧
-      ∀ H : RateThreshold m, ThresholdAbove S'.family H H₀ →
-      ∀ q sign (piece : ∀ j : Fin m, j ≤ ⟨p.val + 1, hp⟩ → FormulaEvaluation (S'.evaluation q)
-          (coupledFormula sign j ⟨p.val + 1, hp⟩ (Function.update ell p a))
-          (((S'.family.test q).geometry.room sign j).domain ∩
-            (S'.evaluation q).domain sign ⟨j.castSucc, prefixCoefficients (Function.update ell p a) j⟩)) (z : ℂ),
-        z ∈ ((S'.family.test q).geometry.room sign p).collar →
-        (S'.family.test q).InWindow H z.re →
-        ‖(piece p (by change p.val ≤ p.val + 1; omega)).jet [] z -
-            (piece ⟨p.val + 1, hp⟩ le_rfl).jet [] z‖ ≤
-          K * Real.exp (-c * (S'.family.test q).path.joinCost p z.re) := by
-  classical
-  obtain ⟨isoEval, K, c, hK, hc, hceq, cpos, hiso⟩ :=
-    uniform_child_isolation_estimate_at P a hp U ε hε hsmall S' hrefines hshift hrel hexpr δ hδ hδtree κ hκ hκU
-  let bound : ℕ × ℝ → Prop := fun x =>
-    (S'.family.test x.1).path.anchor + cpos ≤ x.2 →
-    S'.bounds.threshold.Ready (S'.family.test x.1).path x.2 →
-    (S'.family.test x.1).workingAnchor - R''.backstep ≤ x.2 → ∀ sign (z : ℂ),
-    z ∈ ((S'.family.test x.1).geometry.room sign p).collar → z.re = x.2 →
-      ‖(isoEval x.1 sign).jet [] z‖ ≤
-        K * Real.exp (-c * (S'.family.test x.1).path.joinCost p x.2)
-  obtain ⟨H₀, hgate, -, hbound⟩ :=
-    (eventually_readyFilter_iff S'.family bound).mp hiso
-  -- the earlier-child upgrades hold one position after the anchor: one clock comparison of the family
-  obtain ⟨tc, htc_mem, htc_eq⟩ := P.clock
-  let joint : RateThreshold m :=
-    ⟨H₀.comparisons ++ S'.bounds.threshold.comparisons ++ [(tc.1, cpos)]⟩
-  refine ⟨joint, ?_, K, c, hK, hc, hceq, ?_⟩
-  · intro e he
-    rcases List.mem_append.mp he with he | he
-    · exact (List.mem_append.mp he).elim (hgate e) (S'.bounds.threshold_expressions e)
-    · rw [List.mem_singleton] at he
-      subst he
-      exact hexpr tc htc_mem
-  intro H hAbove q sign piece z hz hzready
-  have hr := hAbove q z.re hzready.2
-  have hready : H₀.Ready (S'.family.test q).path z.re :=
-    fun e he => hr e (List.mem_append_left _ (List.mem_append_left _ he))
-  have hw : (S'.family.test q).InWindow S'.bounds.threshold z.re :=
-    ⟨hzready.1, fun e he => hr e (List.mem_append_left _ (List.mem_append_right _ he))⟩
-  have hpos : (S'.family.test q).path.anchor + cpos ≤ z.re := by
-    have h := hr (tc.1, cpos) (List.mem_append_right _ (List.mem_singleton_self _))
-    rw [htc_eq] at h
-    change cpos ≤ z.re - (S'.family.test q).path.anchor at h
-    linarith
-  rw [piece_difference_isolation hp sign piece (isoEval q sign) hz hw]
-  exact hbound q z.re (commonStart_lt_of_collar hz) hready hpos hw.2 hzready.1 sign z hz rfl
-
-#print axioms uniform_child_isolation_estimate_at
-#print axioms exists_uniform_new_join_error_at
 
 end Hilbert16.CleanRoom

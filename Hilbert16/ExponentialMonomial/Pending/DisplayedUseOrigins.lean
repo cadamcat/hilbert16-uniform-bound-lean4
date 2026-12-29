@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Caller origins of displayed uses
 
 Source: 03-separation.tex:91–98,132–147; 04-calculus.tex:141–158,299–306,315–354.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.ExponentialMonomial
 
@@ -122,10 +111,5 @@ theorem displayedSourceUse_origin
           (List.mem_append_right _ (List.mem_append_left _ (List.mem_append_right _
             (List.mem_flatMap.mpr ⟨v, old, factor⟩)))), factor⟩)
     · exact (fresh (List.mem_append_right _ (List.mem_append_right _ terminal))).elim
-
-#print axioms displayedMainUse_origin
-#print axioms displayedOutputLabel_origin
-#print axioms displayedSourceLabel_origin
-#print axioms displayedSourceUse_origin
 
 end Hilbert16.ExponentialMonomial

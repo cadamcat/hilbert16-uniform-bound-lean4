@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
 import Hilbert16.Separation.GoodPhase
 /-! # Join collars retained by a narrowed coupled response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,7 +63,5 @@ theorem FlagPacketResponse.joinCollar_subset (O : FlagPacketResponse A seed)
   change |signedHeight sign z - (T.geometry.room sign j).good z.re| < (T.geometry.room sign j).collarWidth z.re
   rw [← good]
   exact hz.2.trans_le width
-
-#print axioms FlagPacketResponse.joinCollar_subset
 
 end Hilbert16.CleanRoom

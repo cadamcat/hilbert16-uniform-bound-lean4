@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 import Hilbert16.OrdinaryPacketPackages.Passive.Words
 /-! # Pushed and pulled derivative words of a passive extension -/
 

@@ -1,51 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenOLetter
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3Zero
 import Hilbert16.TerminalAnnuli.LGBase
-import Hilbert16.TerminalAnnuli.LGData
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LGLetter
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MG1
-import Hilbert16.TerminalAnnuli.MG3
-import Hilbert16.TerminalAnnuli.MO1
-import Hilbert16.TerminalAnnuli.MO2
-import Hilbert16.TerminalAnnuli.MO3
-import Hilbert16.TerminalAnnuli.MO4
-import Hilbert16.TerminalAnnuli.MO5
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.TerminalAnnuli.GenLayerLetter
 import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepFlow
+import Hilbert16.TerminalAnnuli.MO5
 /-!
 # Mixed-trimmed one-rate letters: letter systems
 
@@ -244,7 +202,5 @@ theorem o_system_exists (hΔ : 0 < Δ) (h1 : RoomFit M1) (h2 : RoomFit M2) :
   obtain ⟨Bf, Nf, Rf, hRf, Bb, Nb, Rb, hRb, R', hR', hfit⟩ :=
     exists_moFit L0 hu (N := N) (Z := Z) (LO := LO) hΔ h1 h2
   exact ⟨moSystem L0 hu i j N Z D M1 M2 LO M hthr lib Δ Bf Nf Rf hRf Bb Nb Rb hRb R' hR' hfit hΔ⟩
-
-#print axioms o_system_exists
 
 end Hilbert16.TerminalAnnuli

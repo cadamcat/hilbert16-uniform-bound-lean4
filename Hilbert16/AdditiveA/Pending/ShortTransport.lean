@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.ConjugateGronwall
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-! # Transport along a segment away from the origin -/
 
 noncomputable section

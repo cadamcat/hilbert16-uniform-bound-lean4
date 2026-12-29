@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PureTimeContact
 /-! # Finite physical contact charts for a nonsmall time argument -/
 
@@ -54,19 +49,5 @@ theorem exists_pureTimeContactPieces (P : ScalarIdentityPiece A) {B : Set (Space
   have hbaseline := mul_pos (hk i) (contactScale_positive hbne (r : ℝ))
   have h := (div_lt_iff₀ hbaseline).mp hi.2
   nlinarith
-
-theorem pureTimeContactPiece_small_argument (P : ScalarIdentityPiece A)
-    {B : Set (Space a)} {b : Space a → ℝ} (hb : GloballySubanalyticOn B b)
-    (hbne : ∀ p ∈ B, b p ≠ 0) (r : ℚ) {k : ℝ} (hk : 0 < k) (η : ℝ)
-    (x : Space (a + 2)) (hx : x ∈ (pureTimeContactPiece P hb r k η).region) :
-    0 < ((pureTimeContactPiece P hb r k η).coordinate x).1 /
-      (k * contactScale (b (fun i => x (Fin.castAdd 2 i))) (r : ℝ)) ∧
-      ((pureTimeContactPiece P hb r k η).coordinate x).1 /
-        (k * contactScale (b (fun i => x (Fin.castAdd 2 i))) (r : ℝ)) < η :=
-  contactClockPiece_small_argument P (contactBaseline_definable hb r k)
-    (fun p hp => mul_pos hk (contactScale_positive (hbne p hp) (r : ℝ))) η x hx
-
-#print axioms exists_pureTimeContactPieces
-#print axioms pureTimeContactPiece_small_argument
 
 end Hilbert16.ScalarSubdivision

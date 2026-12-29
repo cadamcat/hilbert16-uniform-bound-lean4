@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.Pending.StateGlueLocal
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.StateGlue
 import Hilbert16.Separation.StateSeams
+import Hilbert16.Blueprint.FlagCalculus.SourcesData
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
 /-! # The cut reaching the side of the outer band
 
 The inner pieces stop at their good contours. The last piece
@@ -21,7 +9,6 @@ reaches the closed side on which the improved estimate is
 available. The gluing equals this piece near the outer edge.
 Source: `03-separation.tex:115–172,270–294,435–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -114,9 +101,5 @@ theorem wedgeSign_on_side (past : T.geometry.commonStart < z.re)
     linarith [((T.geometry.room s p).ordered _ started).2.1,
       (T.geometry.room s p).collar_positive _ started, (T.geometry.room s p).side_positive _ started]
   exact ⟨wedgeSign_of_pos (((T.geometry.room s p).collar_small _ started).1.trans low), low⟩
-
-#print axioms sideCut_frontier
-#print axioms sideCover
-#print axioms sideOuterPiece
 
 end Hilbert16.CleanRoom.Route

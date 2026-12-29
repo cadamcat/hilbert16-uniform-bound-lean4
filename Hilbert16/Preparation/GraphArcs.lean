@@ -2,10 +2,7 @@ import Mathlib.Analysis.Analytic.Within
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Preparation.Cells
-import Hilbert16.Preparation.DefinableCoordinates
 import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
 /-!
 # Regular analytic graph arcs
 

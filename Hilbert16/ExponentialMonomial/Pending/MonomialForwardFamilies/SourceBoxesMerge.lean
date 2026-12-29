@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.Pending.MonomialForwardFamilies.SourceLabelsMergeSubset
-import Hilbert16.ExponentialMonomial.Pending.MonomialForwardFamilies.SourceUsesMergeSubset
 import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.RoomCut
+import Hilbert16.ExponentialMonomial.Pending.MonomialForwardFamilies.SourceUsesMergeSubset
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial

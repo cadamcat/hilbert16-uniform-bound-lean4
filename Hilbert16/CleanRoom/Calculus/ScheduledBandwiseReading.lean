@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRuleReply
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledBandCleanup
 import Hilbert16.CleanRoom.Calculus.ScheduledWordWindow
+import Hilbert16.CleanRoom.Calculus.ScheduledBandCleanup
 /-! # Operand readings from fixed children and the word window
 
 The interior estimate needs only the requested derivatives. For each
@@ -28,7 +13,6 @@ only the angle of its own band.
 Source: `03-separation.tex:132–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -70,7 +54,5 @@ theorem analyticOperandReads_of_fixedChildren (H : RegularOperation A B)
   obtain ⟨K, far, nonneg, names, small⟩ :=
     decay e (fun i => Em i e) (bounds e) (canonical e) t ht next ⟨a, (Finset.mem_filter.mp old).1, neg⟩
   exact clean_of_fixedChildren H family e (bounds e) (canonical e) pos t ht (angle _) nonneg names small
-
-#print axioms analyticOperandReads_of_fixedChildren
 
 end Hilbert16.CleanRoom.PositiveAnalytic

@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
 noncomputable section
 
@@ -156,17 +155,5 @@ theorem periodicExtension_isSolution
   change HasDerivAt F (V.toFun (F t)) t
   rw [hFt]
   exact hderiv
-
-/-- Package a segment and its endpoint return as a global periodic trajectory. -/
-theorem exists_global_periodic_solution_of_segment
-    {V : PolynomialVectorField} {γ : ℝ → Plane} {T : ℝ}
-    (hT : 0 < T) (hsegment : ∀ t ∈ Icc 0 T,
-      HasDerivAt γ (V.toFun (γ t)) t) (hreturn : γ T = γ 0) :
-    ∃ Γ : ℝ → Plane, IsSolution V Γ ∧ Function.Periodic Γ T ∧
-      ∀ t ∈ Icc 0 T, Γ t = γ t := by
-  refine ⟨periodicExtension γ T, periodicExtension_isSolution hT hsegment hreturn,
-    periodicExtension_periodic γ hT, ?_⟩
-  intro t ht
-  exact periodicExtension_eq_of_mem_Icc γ hT hreturn ht
 
 end Hilbert16.Flows

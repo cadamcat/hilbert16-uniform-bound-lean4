@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Restriction.Core
 /-!
 # Evaluations, atoms and formulas of a restricted core
@@ -124,9 +118,6 @@ def toAtom : PacketAtom C → PacketAtom D.core
 @[simp] theorem toAtom_ofAtom (a : PacketAtom D.core) : D.toAtom (D.ofAtom a) = a := by
   cases a <;> rfl
 
-theorem ofAtom_function (a : PacketAtom D.core) : (D.ofAtom a).function = a.function := by
-  cases a <;> rfl
-
 theorem toAtom_function (a : PacketAtom C) : (D.toAtom a).function = a.function := by
   cases a <;> rfl
 
@@ -136,22 +127,6 @@ theorem toAtom_domain (E : PacketEvaluation C T) (a : PacketAtom C) :
 
 theorem ofAtom_domain (E : PacketEvaluation D.core T) (a : PacketAtom D.core) :
     (D.ofAtom a).domain (D.ofEval E) = a.domain E := by
-  cases a <;> rfl
-
-theorem toAtom_lift (E : PacketEvaluation C T) (a : PacketAtom C) :
-    ((D.toAtom a).evaluation (D.toEval E)).lift = (a.evaluation E).lift := by
-  cases a <;> rfl
-
-theorem ofAtom_lift (E : PacketEvaluation D.core T) (a : PacketAtom D.core) :
-    ((D.ofAtom a).evaluation (D.ofEval E)).lift = (a.evaluation E).lift := by
-  cases a <;> rfl
-
-theorem toAtom_jet (E : PacketEvaluation C T) (a : PacketAtom C) :
-    ((D.toAtom a).evaluation (D.toEval E)).jet = (a.evaluation E).jet := by
-  cases a <;> rfl
-
-theorem ofAtom_jet (E : PacketEvaluation D.core T) (a : PacketAtom D.core) :
-    ((D.ofAtom a).evaluation (D.ofEval E)).jet = (a.evaluation E).jet := by
   cases a <;> rfl
 
 /-- Formulas of the old core are formulas of the restricted core. -/

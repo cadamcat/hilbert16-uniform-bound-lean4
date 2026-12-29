@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFieldTaylor
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.FormalBasics
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.ChargeTransformAnalytic
-import Hilbert16.OneRateLayers.Pending.CompositionCoefficient
-import Hilbert16.OneRateLayers.Pending.EvalLastCongr
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
-import Hilbert16.OneRateLayers.Pending.LayerTaylorZero
-import Hilbert16.OneRateLayers.Pending.ParamDerivCoefficient
-import Hilbert16.OneRateLayers.Pending.ScaleCoefficient
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 import Hilbert16.OneRateLayers.ResidualSeries
+import Hilbert16.OneRateLayers.Pending.CompositionCoefficient
+import Hilbert16.OneRateLayers.Pending.ChargeTransformAnalytic
+import Hilbert16.OneRateLayers.Pending.EvalLastCongr
+import Hilbert16.OneRateLayers.Pending.LayerTaylorZero
+import Hilbert16.OneRateLayers.Pending.ScaleCoefficient
 /-!
 # Taylor coefficients of the terms of the normalization residual
 

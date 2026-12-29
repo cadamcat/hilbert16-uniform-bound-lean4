@@ -99,8 +99,4 @@ theorem eval (hP : ContinuousPolynomialCoefficients P) (N : ℕ)
 
 end ContinuousPolynomialCoefficients
 
-#print axioms finiteCoefficientPolynomial_reconstruct
-#print axioms finiteCoefficientPolynomial_ne_zero
-#print axioms ContinuousPolynomialCoefficients.eval
-
 end Hilbert16.ScalarSubdivision

@@ -1,19 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.OrdinaryCoefficientComplex
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawPrefixSupport
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoefficientWords
-import Hilbert16.Blueprint.FlagCalculus.Analytic.TupleIncrementSupport
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
 /-! # Terminal Taylor words and locally vanishing coefficient products -/
 
 noncomputable section
@@ -90,47 +76,5 @@ theorem coefficientProduct_complex_zero (A : PacketTuple C s) (sign : Bool)
   obtain ⟨q, hq⟩ := hzero
   filter_upwards [inputCoefficient_complex_zero A sign (color q) (word.get q) hq] with x hx
   exact Finset.prod_eq_zero (Finset.mem_univ q) hx
-
-/-- Every extra terminal raw word has a zero input germ in each coloring,
-so its actual coefficient product vanishes locally in complex variables. -/
-theorem extra_terminal_word_product_zero (A : PacketTuple C s) (sign : Bool)
-    (μ : Space m) (word : List (Retest.FlagExponent m))
-    (hraw : word ∈ rawPrefixCoefficientWords A sign (Fin.last m) μ)
-    (hformal : word ∉ analyticCoefficientWords A sign (exponentOfCoordinates m μ))
-    (color : Fin word.length → Fin s) :
-    (fun x : ComplexSpace n => ∏ q : Fin word.length,
-      ((A.core (color q)).coefficient sign (exponentCoordinates m (word.get q))).value x)
-        =ᶠ[𝓝 (fun j => (b j : ℂ))] (fun _ => 0) := by
-  classical
-  have hr := (mem_rawPrefixCoefficientWords A sign (Fin.last m) μ word).mp hraw
-  have hnot : ¬ ∀ ν ∈ word, ν ∈ tupleIncrementSupport A sign := by
-    intro h
-    exact hformal ((mem_analyticCoefficientWords A sign _ word).mpr ⟨h, hr.2⟩)
-  push_neg at hnot
-  obtain ⟨ν, hν, hn⟩ := hnot
-  obtain ⟨q, hq⟩ := List.mem_iff_get.mp hν
-  apply coefficientProduct_complex_zero A sign word color
-  refine ⟨q, ?_⟩
-  rw [hq]
-  by_contra hc
-  exact hn ⟨(hr.1 ν hν).1, color q, hc⟩
-
-/-- An excluded coloring contains a factor whose own terminal path is
-absent, hence contributes only a locally zero ordinary product. -/
-theorem excluded_terminal_coloring_product_zero (A : PacketTuple C s) (sign : Bool)
-    (word : List (Retest.FlagExponent m)) (color : Fin word.length → Fin s)
-    (hc : color ∉ rawPrefixColorings A sign (Fin.last m) word) :
-    (fun x : ComplexSpace n => ∏ q : Fin word.length,
-      ((A.core (color q)).coefficient sign (exponentCoordinates m (word.get q))).value x)
-        =ᶠ[𝓝 (fun j => (b j : ℂ))] (fun _ => 0) := by
-  classical
-  have hn : ¬ ∀ q : Fin word.length, reachableRawPrefix (A.core (color q)).tree
-      sign (le_refl m) (exponentCoordinates m (word.get q)) := by
-    intro h
-    apply hc
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩
-  obtain ⟨q, hq⟩ := not_forall.mp hn
-  exact coefficientProduct_complex_zero A sign word color
-    ⟨q, coefficient_zero_of_not_reachable (A.core (color q)).tree sign (word.get q) hq⟩
 
 end Hilbert16.AnalyticOperations

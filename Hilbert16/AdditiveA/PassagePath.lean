@@ -1,18 +1,11 @@
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.InnerRoom
 import Hilbert16.AdditiveA.Pending.InverseAction
+import Hilbert16.AdditiveA.Pending.PrincipalLog
+import Hilbert16.AdditiveA.Pending.PassageSectorWide
+import Hilbert16.AdditiveA.Pending.InnerRoom
 import Hilbert16.AdditiveA.Pending.InverseActionDeriv
 import Hilbert16.AdditiveA.Pending.LogDivSector
-import Hilbert16.AdditiveA.Pending.PassageSectorWide
 import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveA.Pending.PrincipalLog
 import Hilbert16.AdditiveA.Pending.SegmentGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The passage path of the damped additive passage
 

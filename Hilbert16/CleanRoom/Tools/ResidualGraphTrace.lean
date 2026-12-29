@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Tools.AffineInsertionShape
 import Hilbert16.CleanRoom.Tools.SingleResidualTrace
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-! # The single residual graph through a protected saturation
 
 Among newly inserted scale nodes, every dependent logarithmic row
@@ -12,7 +7,6 @@ coefficient has modulus one. The final free residual, if present,
 is the smallest of the new scales. Source: `02-flags.tex:159–188`,
 `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -33,33 +27,6 @@ def ResidualGraph {m k : ℕ} (F : FlagSignature m k) (S : Set (Fin m))
     (¬ nextAdded S i j → F.coefficient i j = 0))
 
 variable {m k n : ℕ} {F : FlagSignature m k} {A : OrdinaryFlag F n}
-
-/-- The first one-residual insertion has at most one added scale. -/
-theorem RetainingExtension.residualGraph_of_single (E : RetainingExtension A)
-    (last : Option (Fin E.freeCount))
-    (kept : ∀ u, u ∈ range F.freeNode → E.oldNode u ∈ range E.signature.freeNode)
-    (new : ∀ j, j ∉ range E.oldNode ↔ ∃ a, last = some a ∧ j = E.signature.freeNode a) :
-    ResidualGraph E.signature (range E.oldNode) last := by
-  refine ⟨?_,?_,?_⟩
-  · intro a
-    rw [new]
-    constructor
-    · rintro ⟨b,hb,eq⟩
-      rw [E.signature.freeNode.injective eq]
-      exact hb
-    · exact fun h => ⟨a,h,rfl⟩
-  · intro a ha j hj
-    obtain ⟨b,hb,eq⟩ := (new j).mp hj
-    have same := Option.some.inj (hb.symm.trans ha)
-    rw [eq,same]
-  · intro i j dep hj
-    have old : i ∈ range E.oldNode := by
-      by_contra fresh
-      obtain ⟨b,_,e⟩ := (new i).mp fresh
-      exact dep ⟨b,e.symm⟩
-    obtain ⟨u,rfl⟩ := old
-    have origDep : u ∉ range F.freeNode := fun hu => dep (kept u hu)
-    exact ⟨fun h => (h.1 ⟨u,rfl⟩).elim,fun _ => E.no_new_old_terms u origDep j hj⟩
 
 namespace FreeResidualInsertion
 
@@ -242,9 +209,5 @@ theorem preservesGraph {E : RetainingExtension A} {start : Option (Fin k)}
     exact h
 
 end SingleResidualTrace
-
-#print axioms RetainingExtension.residualGraph_of_single
-#print axioms FreeResidualInsertion.preserves_residualGraph
-#print axioms SingleResidualTrace.preservesGraph
 
 end Hilbert16.FlagSequences

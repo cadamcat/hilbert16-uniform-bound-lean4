@@ -1,21 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
 import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryGap
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
 /-! # Lower real rates of the explicit free logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -139,9 +126,5 @@ theorem initialPath_adjacent_free_gap_growth {m k : ℕ} {F : FlagSignature m k}
   have rates (a : Fin k) := (floor a).trans (initialPath_free_rate_ge_log P rules past floor a)
   obtain ⟨A, q, B, tuning, rule⟩ := rules
   exact initialAdjacentFree_growth_of_rule A q P B tuning l next adjacent (rule l) past (fun a _ => rates a)
-
-#print axioms initialPath_tower_rate_ge_log
-#print axioms initialPath_free_rate_ge_log
-#print axioms initialPath_adjacent_free_gap_growth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,9 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
 import Hilbert16.SetCells.Reduced.RSets
 import Hilbert16.SetCells.Reduced.ReducedOnNN
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Constructing prepared writings
 

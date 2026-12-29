@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Joint continuity of the polygon arguments

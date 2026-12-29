@@ -1,29 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FrameMaps.Pending.MapRecipe
-import Hilbert16.FramePolynomial.Atom
 import Hilbert16.FramePolynomial.GuardedPlan
+import Hilbert16.FrameMaps.Pending.MapRecipe
 import Hilbert16.FramePolynomial.PayloadCore
 import Hilbert16.FramePolynomial.Pending.FramePolyRecipe
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
 import Hilbert16.FramePolynomial.Recipes
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Literal source-seed recipes on a prepared frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial

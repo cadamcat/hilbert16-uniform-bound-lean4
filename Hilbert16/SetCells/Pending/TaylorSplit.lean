@@ -1,5 +1,3 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.AnalyticDefs
 import Hilbert16.SetCells.Series.TaylorSplitProof
 /-!
 # Splitting a power series along the product of two variables

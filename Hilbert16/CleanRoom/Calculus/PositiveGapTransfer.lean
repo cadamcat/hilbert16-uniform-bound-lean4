@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
 /-! # From the zero-prefix raw of the band before to that of the band, by the gap
 
 On the fringe of a band `b` before the last, the gap of the response bounds the word jets of the zero-prefix raw of `b`
@@ -25,7 +10,6 @@ Far out the scale of `b` is at least `exp f / (1 + f) ^ N` with `f` the logarith
 the logarithm `g ≤ f` of a later node; so the decay weighted by a later node passes too.
 Source: `04-calculus.tex:95–109,494–537,569–575` (the gap transitions); `03-separation.tex:1128–1147,1335–1354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,24 +63,6 @@ theorem norm_next_jet_le_of_gapOn {asked : PacketRequest m n k b} {O : FlagPacke
     _ ≤ ‖Y‖ + ‖Y - X‖ := norm_sub_le _ _
     _ ≤ ‖Y‖ + M := by linarith [h, hMexp]
 
-
-theorem norm_next_jet_le_of_gap {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed} {M p : ℝ}
-    {far : RateThreshold m} (hp : 0 < p) (hM : 0 < M)
-    (gap : ∀ word ∈ asked.derivatives, ∀ i sign (j : Fin m), ∀ z,
-      z ∈ ((O.family.test i).geometry.room sign j).fringe →
-      ForwardTarget A far i z →
-      ‖((O.evaluation i).raw sign ⟨j.castSucc, 0⟩).jet word z -
-        nextZeroPrefixJet (O.evaluation i) (C.coefficient true 0).value sign j word z‖ ≤ M * Real.exp
-          (-p * (((O.family.test i).geometry.determination sign j).scale j z).re))
-    {word : List (ComplexDerivativeSlot (n + k))} (hword : word ∈ asked.derivatives) {i : ι} {sign : Bool}
-    {bnd j : Fin m} (hj : bnd.val + 1 = j.val) {z : ℂ}
-    (fringe : z ∈ ((O.family.test i).geometry.room sign bnd).fringe)
-    (target : ForwardTarget A far i z) :
-    ‖((O.evaluation i).raw sign ⟨j.castSucc, 0⟩).jet word z‖ ≤
-      ‖((O.evaluation i).raw sign ⟨bnd.castSucc, 0⟩).jet word z‖ + M :=
-  norm_next_jet_le_of_gapOn hp hM (on := fun _ _ => True)
-    (fun w hw i sign j z fringe target _ => gap w hw i sign j z fringe target) hword hj fringe target trivial
-
 /-- Along target points of the fringe of a band `bnd` before the band `j = bnd + 1`, eventually bounded word jets of the
 zero-prefix raw of `bnd` give eventually bounded word jets of the zero-prefix raw of `j`, by the gap of the
 response. -/
@@ -115,17 +81,6 @@ theorem bounded_next_of_gapOn {asked : PacketRequest m n k b} {O : FlagPacketRes
   filter_upwards [fringe, target far common, hB] with q hfr htg hb
   have := norm_next_jet_le_of_gapOn hp hM gap hword hj hfr htg (inside q)
   linarith
-
-
-theorem bounded_next_of_gap {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    (gaps : ZeroPrefixGaps asked O) {word : List (ComplexDerivativeSlot (n + k))} (hword : word ∈ asked.derivatives)
-    {sign : Bool} {bnd j : Fin m} (hj : bnd.val + 1 = j.val) (i : ℕ → ι) (z : ℕ → ℂ)
-    (fringe : ∀ᶠ q in atTop, z q ∈ ((O.family.test (i q)).geometry.room sign bnd).fringe)
-    (target : ∀ far : RateThreshold m, CommonFar A far →
-      ∀ᶠ q in atTop, ForwardTarget A far (i q) (z q))
-    (bounded : ∃ B : ℝ, ∀ᶠ q in atTop, ‖((O.evaluation (i q)).raw sign ⟨bnd.castSucc, 0⟩).jet word (z q)‖ ≤ B) :
-    ∃ B : ℝ, ∀ᶠ q in atTop, ‖((O.evaluation (i q)).raw sign ⟨j.castSucc, 0⟩).jet word (z q)‖ ≤ B :=
-  bounded_next_of_gapOn (gaps.on (fun _ _ => True)) hword hj i z fringe (fun _ => trivial) target bounded
 
 /-- Along target points of the fringe of a band `bnd` before the band `j = bnd + 1`, ready at the levels `q`, the decay
 of the word jets of the zero-prefix raw of `bnd` weighted by `exp (w f_l)` at a node `l` from `j` on gives the same
@@ -196,27 +151,5 @@ theorem freeDecay_next_of_gapOn {asked : PacketRequest m n k b} {O : FlagPacketR
         add_le_add hdec (mul_le_mul_of_nonneg_left hgap hE)
     _ ≤ η / 2 + η / 2 := by linarith [hab]
     _ = η := by ring
-
-
-theorem freeDecay_next_of_gap {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    (gaps : ZeroPrefixGaps asked O) {word : List (ComplexDerivativeSlot (n + k))} (hword : word ∈ asked.derivatives)
-    {sign : Bool} {bnd j : Fin m} (hj : bnd.val + 1 = j.val) {node : Fin m} (hnode : j ≤ node) (weight : ℝ)
-    (i : ℕ → ι) (z : ℕ → ℂ)
-    (fringe : ∀ q, z q ∈ ((O.family.test (i q)).geometry.room sign bnd).fringe)
-    (target : ∀ far : RateThreshold m, CommonFar A far →
-      ∀ᶠ q in atTop, ForwardTarget A far (i q) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (A.test (i q)).path (z q).re)
-    (decay : ∀ η : ℝ, 0 < η → ∀ᶠ q in atTop,
-      Real.exp (weight * (O.family.test (i q)).path.referenceLog node (z q).re) *
-        ‖((O.evaluation (i q)).raw sign ⟨bnd.castSucc, 0⟩).jet word (z q)‖ ≤ η) :
-    ∀ η : ℝ, 0 < η → ∀ᶠ q in atTop,
-      Real.exp (weight * (O.family.test (i q)).path.referenceLog node (z q).re) *
-        ‖((O.evaluation (i q)).raw sign ⟨j.castSucc, 0⟩).jet word (z q)‖ ≤ η :=
-  freeDecay_next_of_gapOn (gaps.on (fun _ _ => True)) hword hj hnode weight i z fringe (fun _ => trivial) target ready decay
-
-#print axioms nextZeroPrefixJet_of_lt
-#print axioms norm_next_jet_le_of_gap
-#print axioms bounded_next_of_gap
-#print axioms freeDecay_next_of_gap
 
 end Hilbert16.CleanRoom

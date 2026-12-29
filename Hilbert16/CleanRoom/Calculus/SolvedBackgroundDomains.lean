@@ -2,13 +2,6 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # The background domains of the items of a core
 
 A transition of a core may use, in each background atlas, the terminal children below its budget at the zero prefix and at its own
@@ -17,7 +10,6 @@ background atlases, are finitely many open neighbourhoods of the ordinary point,
 domains listed for the items of the core, a room which fits the new items of a request also fits their background labels.
 Source: `03-separation.tex:91–105`; `04-calculus.tex:46–57,141–158,280–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -170,7 +162,5 @@ theorem backgroundRoomFits_of_fits {R R' R'' : PacketRequest m n k b} (fit : Ord
       refine List.mem_append_right _ (List.mem_flatMap.mpr ⟨l, List.mem_finRange l, ?_⟩)
       rw [dif_pos hj]
       exact List.mem_map.mpr ⟨a, Finset.mem_toList.mpr (mem_terms_iff.mpr ⟨hc, ha⟩), rfl⟩
-
-#print axioms backgroundRoomFits_of_fits
 
 end Hilbert16.CleanRoom.Series

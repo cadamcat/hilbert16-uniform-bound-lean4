@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedContourGapModulus
-import Hilbert16.CleanRoom.Calculus.PreparedGoodGapControl
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.PreparedContourGapModulus
 /-! # The common scale-ratio modulus on actual prepared contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -104,7 +95,5 @@ theorem controlledFamily_preparedGapRatio (anchors : PacketRegimeWitness C)
       (Or.inl freeI)))).trans (le_add_of_nonneg_left (by
         dsimp only [oldConstant]
         exact mul_nonneg (by have := A.commonBound_positive; positivity) (A.geometry_error.nonnegative t)))
-
-#print axioms controlledFamily_preparedGapRatio
 
 end Hilbert16.CleanRoom

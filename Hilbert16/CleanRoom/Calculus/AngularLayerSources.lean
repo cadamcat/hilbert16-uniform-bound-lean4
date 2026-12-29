@@ -1,45 +1,5 @@
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularLayerPathSourceRate
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
-import Hilbert16.OneRateLayers.Pending.SourceLoss.CostLarge
-import Hilbert16.OneRateLayers.Pending.SourceLoss.NormalizationLoss
-import Hilbert16.OneRateLayers.Pending.SourceLoss.RawLoss
-import Hilbert16.OneRateLayers.Pending.SourceLoss.RuleLoss
-import Hilbert16.OneRateLayers.Pending.SourceLoss.ScaleLossAllRooms
 /-! # Source decompositions at the paid layer precision
 
 The analytic raw classes contribute no source. A weighted raw
@@ -49,7 +9,6 @@ the threshold without changing this precision.
 Source: 07-regular.tex:511–529,535–557; 04-calculus.tex:455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -332,9 +291,5 @@ theorem layer_sources_of_defect_with_precision (X : LayerChargeDescription Φ) (
   have h := layer_sources_of_defect_at_rates X C hC A word R' T seed E' hrooms hE window
     (fun _ => c₀) hc₀ (fun _ _ => le_rfl) hdef
   exact eventuallyInThreshold_mono h fun _ _ ⟨source, rate, _⟩ => ⟨source, rate⟩
-
-#print axioms layer_sources_of_defect_at_rates
-
-#print axioms layer_sources_of_defect_with_precision
 
 end Hilbert16.OneRateLayers

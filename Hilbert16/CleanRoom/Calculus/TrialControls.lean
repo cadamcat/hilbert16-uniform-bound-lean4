@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.SolvedCores
 /-! # The controls of a request over the trials of an old one
 
 The families of a new request over a graph are carried to the old functions by old trials. These trials satisfy an old working request
@@ -17,7 +9,6 @@ when the numerical controls of the new request follow those of the old one: larg
 joins, a smaller backstep, and an ordinary room whose image on the graph lies well inside the old one.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:36–77,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series

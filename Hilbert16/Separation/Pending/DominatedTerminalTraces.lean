@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyComparisons
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
 import Hilbert16.Separation.TerminalNegativity
+import Hilbert16.Separation.BiasDomination
 /-!
 Negative terminal traces for a bias that also dominates the geometry and
 correction errors by the fixed factor `nonfinalBiasDomination Q`.

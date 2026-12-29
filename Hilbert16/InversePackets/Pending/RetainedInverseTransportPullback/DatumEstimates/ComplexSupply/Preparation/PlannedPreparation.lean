@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Paying the numerical controls of a fixed planned output
 
@@ -15,7 +8,6 @@ raising its jet and Taylor orders. Its labels, joins, words, uses, transitions,
 normalizations, ordinary room and ordinary domain requirements are unchanged.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -71,26 +63,5 @@ theorem plannedPreparation_orders {n' : ℕ} {b' : Space n'} (R : PacketRequest 
     (P : PacketRequest m n' k b') (N : ℕ) :
     N ≤ (plannedPreparation R P N).jetOrder ∧ N ≤ (plannedPreparation R P N).taylorOrder :=
   ⟨Nat.le_max_right _ _, Nat.le_max_right _ _⟩
-
-/-- Planned output controls are those of the planned numerical controls only:
-two plans with the same numerical controls ask the same of an input.
-Source: 04-calculus.tex:46–52,223–231,356–402. -/
-theorem plannedOutputControls_of_numericalControlsSame {C₀ C₁ : PacketCore Tag F n b}
-    {D₀ : PacketData C₀} {D₁ : PacketData C₁} {R₀ R₁ Q : PacketRequest m n k b}
-    (h : (D₁.plan R₁).working.NumericalControlsSame (D₀.plan R₀).working) :
-    PlannedOutputControls D₁ R₁ Q ↔ PlannedOutputControls D₀ R₀ Q := by
-  unfold PlannedOutputControls
-  rw [h.minimumSideWeight, h.maximumJoinEpsilon, h.angularBufferPowers,
-    h.safeIntervalLength, h.collarWindowConstant, h.jetOrder, h.taylorOrder, h.backstep]
-
-/-- Planned output controls pass to an input with the same numerical
-controls. Source: 04-calculus.tex:223–231. -/
-theorem PlannedOutputControls.of_numerical {C : PacketCore Tag F n b} {D : PacketData C}
-    {R Q Q' : PacketRequest m n k b} (h : Q'.NumericalControlsSame Q)
-    (hQ : PlannedOutputControls D R Q) : PlannedOutputControls D R Q' := by
-  unfold PlannedOutputControls at hQ ⊢
-  rw [h.minimumSideWeight, h.maximumJoinEpsilon, h.angularBufferPowers,
-    h.safeIntervalLength, h.collarWindowConstant, h.jetOrder, h.taylorOrder, h.backstep]
-  exact hQ
 
 end Hilbert16.InversePackets.DatumEstimates

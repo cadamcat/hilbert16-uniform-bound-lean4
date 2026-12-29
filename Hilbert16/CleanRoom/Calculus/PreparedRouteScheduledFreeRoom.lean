@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.RegimeNear
-import Hilbert16.CleanRoom.RoomNear
-import Hilbert16.CleanRoom.SolveRoom
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # Room for small absolute displacements of the inserted free variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -107,10 +91,5 @@ theorem FreeRoomAt.solved {q : ℕ} {u : Space q}
     (fun i => by simpa only [Fin.append_right] using near i)
   rw [Stage.Solution.eraseGraphState_append] at mem
   simpa only [Fin.append_right] using (((step.slots 0).core.real_domain_product _).mp mem).2
-
-#print axioms FreeRoomAt.of_all
-#print axioms FreeRoomAt.transfer
-#print axioms FreeRoomAt.adjust
-#print axioms FreeRoomAt.solved
 
 end Hilbert16.CleanRoom

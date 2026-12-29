@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
 import Hilbert16.OrdinaryPacketPackages.Affine.Requests
+import Hilbert16.OrdinaryPacketPackages.Affine.Plans
 /-! # Ordinary domain requirements of pulled requests
 
 A pulled request carries the requirements of the old request pulled back by the affine ordinary

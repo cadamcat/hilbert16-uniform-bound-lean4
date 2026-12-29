@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ColumnTaylorClose
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
+import Hilbert16.Blueprint.Dynamics
 import Hilbert16.CleanRoom.Tools.JointLawRoomComparison
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # The rooms of a family in the rooms of other tests on its paths
 
 A family in the angular rooms of a finite request has common join angles, one side weight and thin rooms. Another test
@@ -20,7 +10,6 @@ common threshold of the family every room of the member at this column lies in t
 Source: `02-flags.tex:352–364,581–634,659–697,735–774`; `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:46–77,663–694,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -273,9 +262,5 @@ theorem controlledFamily_roomsInWider (A : ControlledPacketTests F b R ι) (angu
       rw [div_le_div_iff₀ oPos gPos]
       linarith
   exact compared.room_subset j inside
-
-#print axioms controlledBackgrounds_close
-#print axioms angularConstant_ge_four
-#print axioms controlledFamily_roomsInWider
 
 end Hilbert16.CleanRoom.JointGrowth

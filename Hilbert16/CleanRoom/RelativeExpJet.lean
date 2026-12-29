@@ -1,10 +1,9 @@
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.HitLogJets
-import Hilbert16.CleanRoom.LogJetBound
-import Hilbert16.CleanRoom.ReverseWords
-import Hilbert16.EliminationCharts.ReplayAtoms
-import Hilbert16.EliminationNumerics.MonomialTools
+import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
+import Hilbert16.CleanRoom.RawStack
+import Hilbert16.CleanRoom.StoreCompare
+import Hilbert16.CleanRoom.FlagLogBound
+import Hilbert16.CleanRoom.ScaleLogJets
+import Hilbert16.CleanRoom.TrackingChange
 /-! # Logarithmic losses in a differentiated exponential
 
 In the chain rule for an exponential use its value at the
@@ -13,7 +12,6 @@ cancels the divisor exactly. The remaining factors have only
 the logarithmic loss of the specified finite jet.
 Source: `05-elimination.tex:120–131,156–173,264–281,283–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -59,7 +57,5 @@ theorem LogJetBound.relative_jet (word : List (Fin n)) (jets : LogJetBound S w w
   unfold D L
   rw [mul_pow]
   ring
-
-#print axioms LogJetBound.relative_jet
 
 end Hilbert16.CleanRoom

@@ -27,13 +27,6 @@ theorem exists_outer_monomial_margins (m : ℕ) {R M ε : ℝ}
     linarith
   · nlinarith
 
-theorem outer_scale_bound_of_far {S s K H ρ r : ℝ} (hs : 0 ≤ s) (hρ : 0 ≤ ρ)
-    (hcomparison : S ≤ K * s) (hH : 2 * K ≤ ρ * H) (hfar : H * s ≤ r) :
-    S ≤ ρ * r / 2 := by
-  have h1 := mul_le_mul_of_nonneg_right hH hs
-  have h2 := mul_le_mul_of_nonneg_left hfar hρ
-  nlinarith
-
 theorem exists_outer_threshold {K ρ : ℝ} (hK : 1 ≤ K) (hρ : 0 < ρ) :
     ∃ H : ℝ, 1 < H ∧ 2 * K ≤ ρ * H := by
   refine ⟨2 * K / ρ + 2, ?_, ?_⟩
@@ -41,9 +34,5 @@ theorem exists_outer_threshold {K ρ : ℝ} (hK : 1 ≤ K) (hρ : 0 < ρ) :
     linarith
   · have hcancel : ρ * (2 * K / ρ) = 2 * K := by field_simp
     nlinarith
-
-#print axioms exists_outer_monomial_margins
-#print axioms outer_scale_bound_of_far
-#print axioms exists_outer_threshold
 
 end Hilbert16.ScalarSubdivision

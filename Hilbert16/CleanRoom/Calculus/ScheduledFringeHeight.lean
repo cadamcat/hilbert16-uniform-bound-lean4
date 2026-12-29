@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
 /-! # Distance from the good contour to the owning fringe
 
 Positivity of the real scale bounds the increase in phase after
@@ -9,7 +6,6 @@ the good contour. The lower bound on angular speed converts the
 remaining angular margin to a height difference.
 Source: `02-flags.tex:581–630`, `03-separation.tex:115–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -66,7 +62,5 @@ theorem fringeHeight (hit : z ∈ (G.room s j).domain)
   have h := mul_le_mul_of_nonneg_right small pos.le
   rw [mul_assoc (2 : ℝ), div_mul_cancel₀ _ pos.ne'] at h
   linarith
-
-#print axioms fringeHeight
 
 end Hilbert16.CleanRoom.Route

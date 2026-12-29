@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.TerminalModels.ChartClockBoxes
-import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
 import Hilbert16.TerminalModels.ContactChartPieces
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.ContactRootFactor
 /-! # Definability of the contact baseline arguments -/
 

@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedOriginFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.OpenSymbolDemandFloor
-import Hilbert16.OwningSymbols.Pending.SymbolDemandItemFits
-import Hilbert16.OwningSymbols.Pending.SymbolDemandMono
-import Hilbert16.OwningSymbols.Pending.SymbolDemandShape
-import Hilbert16.OwningSymbols.Pending.SymbolDemandSpec
-import Hilbert16.OwningSymbols.Pending.SymbolEvalWeaken
-import Hilbert16.OwningSymbols.Pending.SymbolEvaluation
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.SymbolEstimates
 import Hilbert16.OwningSymbols.SymbolSourceOrigins
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.OwningSymbols.Pending.SymbolEvalWeaken
+import Hilbert16.OwningSymbols.SymbolEstimates
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedOriginFactors
 /-! # Full symbol-band root estimates with retained source origins
 
 Source: 03-separation.tex:91–205; 04-calculus.tex:101–158,356–402,407–452.

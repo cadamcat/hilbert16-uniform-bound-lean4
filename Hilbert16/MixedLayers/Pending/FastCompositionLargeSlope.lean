@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
 import Hilbert16.MixedLayers.FastMeroConstant
 import Hilbert16.MixedLayers.FastMeroFibers
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.FastFiberOneLargeSlope
-import Hilbert16.MixedLayers.Pending.FiberCompositionSeries
-import Hilbert16.MixedLayers.Pending.FieldRowNorm
-import Hilbert16.MixedLayers.Pending.KnormFiberSer
-import Hilbert16.MixedLayers.Pending.KnormLiftF
-import Hilbert16.MixedLayers.Pending.KnormVcomp
 /-!
 # The fiber substitution coefficients at a large slope
 -/

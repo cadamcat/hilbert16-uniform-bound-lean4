@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.FastProfiles
 /-! # A linear fast-profile bound for the original additive field
 
@@ -9,7 +8,6 @@ inequality on the same independent analytic room supplies the linear bound.
 Source: 10-terminal.tex:973–1004.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Metric Hilbert16.Blueprint

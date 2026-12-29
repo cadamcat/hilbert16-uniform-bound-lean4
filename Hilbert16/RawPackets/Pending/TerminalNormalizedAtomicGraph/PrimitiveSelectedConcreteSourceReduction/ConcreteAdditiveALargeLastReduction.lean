@@ -1,59 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveACompositionDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointOrdinaryResidualArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieceControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieces
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointStateArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAFullComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleFlowIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleInputSmall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleRoomTransport
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleClockIdentities
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphJets
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointArgumentData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointProjection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveALargeLastValue
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAOneCall
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAPackedOutput
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteCallSources
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcretePackedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ProjectedEndpointExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceCallGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableEventualRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.TransferStateGraphDefs
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveALargeLastValue
 /-! # Large last residual appended to the packed graph
 
 The restricted graph supplies the residual arguments. Their source call is
@@ -61,7 +7,6 @@ the large packed family, and its value is the kernel transfer.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:742–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs
@@ -153,18 +98,6 @@ theorem additiveA_large_last_reduction_with_sources {d calls : ℕ}
     (fun x hx => hTvalue x (hMbase.symm ▸ hx))
     (fun word x hx => hTjets word x (hMbase.symm ▸ hx))
     hTregimes L large words
-
-theorem additiveA_large_last_concrete_reduction :
-    type_of% (@additiveA_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)) :=
-  @additiveA_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources)
-
-theorem additiveA_large_last_forward_reduction :
-    type_of% (@additiveA_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)) :=
-  @additiveA_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources)
 
 include cohortSources concretePlans in
 theorem additiveA_large_first_large_last_reduction_with_sources
@@ -272,18 +205,6 @@ theorem additiveA_large_first_large_last_reduction_with_sources
     value data hinput (fun x hx => additiveA_large_last_transfer C Qm A hA pieces sequence hpieces
       hlast (hcompF hx)) sequence htailF (fun x hx => (hcompF hx).1.1.1) roomL hregimes L large words
 
-theorem additiveA_large_first_large_last_reduction :
-    type_of% (@additiveA_large_first_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources) (fun h => h)) :=
-  @additiveA_large_first_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources) (fun h => h)
-
-theorem additiveA_large_first_large_last_forward_reduction :
-    type_of% (@additiveA_large_first_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources) (fun h => h.concretePlans)) :=
-  @additiveA_large_first_large_last_reduction_with_sources
-      (fun L => PrimitiveLibraryForwardPlanSources L) (fun h => h.forwardCohorts.cohortSources) (fun h => h.concretePlans)
-
 include cohortSources concretePlans in
 theorem additiveA_large_first_large_last_from_realizes_with_sources
     {center : Space (S.ordinaryDimension + S.slow.count + 2)}
@@ -357,12 +278,6 @@ theorem additiveA_large_first_large_last_from_realizes_with_sources
     (additiveACompositionDomain_open C Qm A hA pieces) (fun x hx => hx.1.1) hop hendpoint sequence
     hadmitted roomE Qm hQm hmiddle htail (additiveAMiddleRoomOfEventuallyEq Qm _ _ heq room) pieces
     hfirst Qr DL opL hlast hnew hpieces (fun _ hx => hx) L large words
-
-theorem additiveA_large_first_large_last_from_realizes :
-    type_of% (@additiveA_large_first_large_last_from_realizes_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources) (fun h => h)) :=
-  @additiveA_large_first_large_last_from_realizes_with_sources
-      (fun L => PrimitiveLibraryConcretePlanSources L) (fun h => h.cohortSources) (fun h => h)
 
 theorem additiveA_large_first_large_last_forward_from_realizes :
     type_of% (@additiveA_large_first_large_last_from_realizes_with_sources

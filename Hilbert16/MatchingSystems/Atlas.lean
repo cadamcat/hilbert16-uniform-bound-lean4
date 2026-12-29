@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Elimination.AbsoluteClosure
-import Hilbert16.Blueprint.Matching.WordData.ComponentSeparation
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
-import Hilbert16.Blueprint.Matching.WordData.TargetRegular
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Matching.WordData.WordMinorChart
-import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.MatchingSystems.MinorCharts
-import Hilbert16.MatchingSystems.Minors
+import Hilbert16.Blueprint.Matching.WordData.ComponentSeparation
+import Hilbert16.Blueprint.Matching.WordData.TargetRegular
 /-!
 # The regular matching atlas
 
@@ -95,5 +88,3 @@ theorem Hilbert16.Blueprint.Packages.regular_matching_atlas_proof {d : ℕ} (A :
         exact chartRepresentation_injection A hcomponents (e.symm k) hx hy hcomp }
   refine ⟨B, fun k => ?_⟩
   exact chartSystem_absoluteZeroClosure _ _ (hzero _)
-
-#print axioms Hilbert16.Blueprint.Packages.regular_matching_atlas_proof

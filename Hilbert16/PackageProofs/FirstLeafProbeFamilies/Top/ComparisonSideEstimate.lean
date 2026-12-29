@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideGeometry
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideScales
 /-!
 # A pointwise side cosine estimate

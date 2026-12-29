@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
 import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Reading a served trial at its shorter cut
 
 The trial is first served on the longer interval. Cutting the actual
@@ -26,7 +12,6 @@ at the trial point.
 Source: `02-flags.tex:288–322`; `04-calculus.tex:34–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -119,8 +104,5 @@ def WindowFrameServing.later (S : WindowFrameServing C mark power W X)
     (held : ∀ i, start i ≤ (S.actual.test i).geometry.commonStart) :
     WindowFrameServing C mark power W (X.later start old before) :=
   { S with started := held }
-
-#print axioms WindowFrameServing.atRefinedCut
-#print axioms WindowFrameServing.atReadingCut
 
 end Hilbert16.CleanRoom

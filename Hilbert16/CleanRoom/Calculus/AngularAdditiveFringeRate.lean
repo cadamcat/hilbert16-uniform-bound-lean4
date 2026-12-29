@@ -1,23 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.FrozenFringeDifference
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.OuterFringeExtractDifference
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.ParamExtractLinear
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.ParamExtractSub
-import Hilbert16.AdditiveA.Pending.PrefixWeightedScaleBase
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # The prescribed rate of the additive outer fringe extraction
 
 The frozen neighbouring-bin difference provides the exponent.
@@ -27,7 +8,6 @@ costs a fixed factor in the exponent.
 Source: 06-additive.tex:1436–1460; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -526,7 +506,5 @@ theorem additivePrefix_outerFringeExtract_sub_bound_atRate (hmodel : IsAdditiveM
   rw [hcd]
   change _ = _ * Real.exp (-(cd₀ * Real.exp (-(1 / 8)) * Real.exp (outerLeadLog hmodel G x₀).re))
   ring
-
-#print axioms additivePrefix_outerFringeExtract_sub_bound_atRate
 
 end Hilbert16.AdditiveA

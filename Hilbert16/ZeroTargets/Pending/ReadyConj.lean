@@ -48,6 +48,4 @@ theorem eventually_ready_of_pointwise {m k : ℕ} {F : FlagSignature m k}
   have hmain := gen H.comparisons h
   exact hmain
 
-#print axioms eventually_ready_of_pointwise
-
 end Hilbert16.ZeroTargets

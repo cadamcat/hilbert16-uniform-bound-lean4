@@ -1,36 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredDerivativeTerms
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredProductSource
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredTailFloor
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeContributions
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeMultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.MultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedProductTerm
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.Pending.DerivLabelBounds
-import Hilbert16.OwningSymbols.Pending.DerivOccurrences
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
 /-! # Derivative label bounds with a common measured source rate
 
 At each Leibniz split the same supported source is used for the loss
@@ -40,7 +9,6 @@ rates of both the cutoff and the join terms.
 Source: 03-separation.tex:174–205; 04-calculus.tex:245–268,356–402,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -674,95 +642,5 @@ theorem derivLabelBounds_with_measuredLabelSources_and_count_exists (R : PacketR
     obtain ⟨a, hi, hs, hb, hm, hc, hp, hl, act⟩ :=
       (item i sign j α ha w hw dir q).property.2 theta ⟨hT, hS⟩
     exact ⟨a, hi, hs, hb, hm, hc, hp, hl, fun z hz => act z hz.2⟩
-
-/-- The measured source floors of the selected derivative labels. -/
-theorem derivLabelBounds_with_measuredLabelSources_exists (R : PacketRequest m n k b) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (L : ∀ a, TailEvalOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas (E a))
-    (Ls : ∀ a q (h : p ≤ q), TailEvalOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas (E a))
-    (L' : ∀ a, TailEvalOn (tailRequested p π R) (derivAtlas T slot σ) (E a))
-    (hL : ∀ a, DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (hD : ∀ a, DerivEvalDomains π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (TB : TailBoundsOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas A E B L)
-    (TBs : ∀ q (h : p ≤ q), Blueprint.TailBoundsOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas A E B (fun a => Ls a q h))
-    (paid : ∀ q hq, DerivativeMultiplierControl (symAtlas T.atlas σ) p π q (tailRequested p π R)
-      TB.toTailLabelBoundsOn (TBs q hq))
-    {rate : Bool → (j : Fin m) → Space j.val → ℝ} {symbolRate : ℝ}
-    (measuredTail : ∃ r, r < 1 ∧ TailSourceFloorsByLabel TB.toTailLabelBoundsOn r rate)
-    (measuredSymbols : ∀ q hq, ∃ r, r < 1 ∧
-      TailSourceFloor (derivativeSymbolLabels (TBs q hq) (paid q hq).pointwise) r symbolRate)
-    (symbolBudget : ∀ sign j α, rate sign j α ≤ symbolRate)
-    (mixedBudget : ∀ sign (j : Fin m) (α a b' : Space j.val) (q : Fin m) (depth : q.val < j.val),
-      (a, b') ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign j.castSucc α →
-      UnderPrefix p π ⟨j.castSucc, a⟩ → UnderPrefix q 0 ⟨j.castSucc, b'⟩ →
-      a ⟨q.val, depth⟩ ≠ 0 → rate sign j α ≤ rate sign j a) :
-    ∃ LB : TailLabelBoundsOn (tailRequested p π R) (derivAtlas T slot σ) A E B L',
-      (∃ r, B.joinReserve ≤ r ∧ r < 1 ∧ TailSourceFloorsByLabel LB r rate) ∧
-      ∀ theta : ℝ,
-        TailSourceFactorOutput B TB.toTailLabelBoundsOn theta →
-        (∀ q hq, SharedTailSourceFactorOutput B (TBs q hq) theta) →
-        TailSourceFactorOutput B LB (theta * B.joinReserve) := by
-  obtain ⟨out, _, floor, factors⟩ := derivLabelBounds_with_measuredLabelSources_and_count_exists
-    T slot σ R A E B L Ls L' hL hD TB TBs paid measuredTail measuredSymbols symbolBudget mixedBudget
-  exact ⟨out, floor, factors⟩
-
-set_option maxHeartbeats 5000000 in
-/-- Select the derivative bounds and the measured floor on the same
-finite sums. The product allowance is chosen after the finite inputs
-and before its loss thresholds. -/
-theorem derivLabelBounds_with_measuredSources_exists (R : PacketRequest m n k b) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (L : ∀ a, TailEvalOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas (E a))
-    (Ls : ∀ a q (h : p ≤ q), TailEvalOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas (E a))
-    (L' : ∀ a, TailEvalOn (tailRequested p π R) (derivAtlas T slot σ) (E a))
-    (hL : ∀ a, DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (hD : ∀ a, DerivEvalDomains π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (TB : TailBoundsOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas A E B L)
-    (TBs : ∀ q (h : p ≤ q), Blueprint.TailBoundsOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas A E B (fun a => Ls a q h))
-    (paid : ∀ q hq, DerivativeMultiplierControl (symAtlas T.atlas σ) p π q (tailRequested p π R)
-      TB.toTailLabelBoundsOn (TBs q hq)) {rate : ℝ}
-    (measuredTail : ∃ r, r < 1 ∧ TailSourceFloor TB.toTailLabelBoundsOn r rate)
-    (measuredSymbols : ∀ q hq, ∃ r, r < 1 ∧
-      TailSourceFloor (derivativeSymbolLabels (TBs q hq) (paid q hq).pointwise) r rate) :
-    ∃ LB : TailLabelBoundsOn (tailRequested p π R) (derivAtlas T slot σ) A E B L',
-      (∃ r, B.joinReserve ≤ r ∧ r < 1 ∧ TailSourceFloor LB r rate) ∧
-      ∀ theta : ℝ,
-        TailSourceFactorOutput B TB.toTailLabelBoundsOn theta →
-        (∀ q hq, SharedTailSourceFactorOutput B (TBs q hq) theta) →
-        TailSourceFactorOutput B LB (theta * B.joinReserve) := by
-  exact derivLabelBounds_with_measuredLabelSources_exists T slot σ R A E B L Ls L' hL hD
-    TB TBs paid (rate := fun _ _ _ => rate) measuredTail measuredSymbols (fun _ _ _ => le_rfl)
-    (fun _ _ _ _ _ _ _ _ _ _ _ => le_rfl)
-
-/-- The selected differentiated tail retains the fraction determined by
-the available input reserve, including when only the relative factors
-of its own input tails are given. -/
-theorem derivLabelBounds_with_reserveFactors_exists (R : PacketRequest m n k b) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (L : ∀ a, TailEvalOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas (E a))
-    (Ls : ∀ a q (h : p ≤ q), TailEvalOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas (E a))
-    (L' : ∀ a, TailEvalOn (tailRequested p π R) (derivAtlas T slot σ) (E a))
-    (hL : ∀ a, DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (hD : ∀ a, DerivEvalDomains π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (TB : TailBoundsOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas A E B L)
-    (TBs : ∀ q (h : p ≤ q), Blueprint.TailBoundsOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas A E B (fun a => Ls a q h))
-    (paid : ∀ q hq, DerivativeMultiplierControl (symAtlas T.atlas σ) p π q (tailRequested p π R)
-      TB.toTailLabelBoundsOn (TBs q hq)) :
-    ∃ LB : TailLabelBoundsOn (tailRequested p π R) (derivAtlas T slot σ) A E B L',
-      ∀ theta : ℝ, TailSourceFactorOutput B TB.toTailLabelBoundsOn theta →
-        (∀ q hq, SharedTailSourceFactorOutput B (TBs q hq) theta) →
-        TailSourceFactorOutput B LB (theta * B.joinReserve) := by
-  have zero {U : PacketRequest m n k b} {V : PacketAtlas Tag F n b}
-      {ev : ∀ i, TailEvalOn U V (E i)} (X : TailLabelBoundsOn U V A E B ev) : TailSourceFloor X 0 0 := by
-    intro i sign j α ha word hw dir q
-    simp
-  obtain ⟨bounds, _, retained⟩ := derivLabelBounds_with_measuredSources_exists T slot σ R A E B
-    L Ls L' hL hD TB TBs paid (rate := 0) ⟨0, zero_lt_one, zero TB.toTailLabelBoundsOn⟩
-    (fun q hq => ⟨0, zero_lt_one, zero (derivativeSymbolLabels (TBs q hq) (paid q hq).pointwise)⟩)
-  exact ⟨bounds, retained⟩
-
-#print axioms derivLabelBounds_with_measuredLabelSources_exists
-#print axioms derivLabelBounds_with_measuredSources_exists
-#print axioms derivLabelBounds_with_reserveFactors_exists
 
 end Hilbert16.OwningSymbols

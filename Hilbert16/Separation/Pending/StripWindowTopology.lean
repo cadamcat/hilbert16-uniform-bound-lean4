@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.MetricSpace.Bounded
 /-!
 # Topology of a region between two continuous graphs
 

@@ -1,14 +1,5 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
 
 /-!
 # `LayerFormalNormalization.drift_positive_charge`

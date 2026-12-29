@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.Trigonometric
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationJets
 /-!

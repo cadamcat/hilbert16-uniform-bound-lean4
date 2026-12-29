@@ -1,13 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawContinuousSideRoot
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlope
 import Hilbert16.CleanRoom.Tools.JointLawSideBarrierAtPaidSide
-import Hilbert16.FlagContours.Room
 /-! # A continuous side with a prescribed lower power -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -75,7 +71,5 @@ theorem exists_continuous_shiftedSide (G : AngularGeometry P) (sign : Bool) (j :
   · obtain ⟨height, zero⟩ := roots u ((lt_add_one start).trans_le late)
     rw [show selected u = root u from congrArg root (max_eq_right late)]
     exact ⟨height, neg_eq_zero.mp zero⟩
-
-#print axioms exists_continuous_shiftedSide
 
 end Hilbert16.CleanRoom.JointGrowth

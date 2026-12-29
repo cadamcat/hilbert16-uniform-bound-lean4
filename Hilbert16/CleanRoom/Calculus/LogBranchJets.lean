@@ -1,13 +1,11 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.WideBranchJets
-import Hilbert16.ImplicitRoots.Frames
 /-! # The real branch in the free logarithms
 
 In the logarithms of the free scales the derivatives of a function with far jets are bounded in the ordinary
 directions, and those with a free direction are smaller than every power of the earliest free scale.
 Source: `04-calculus.tex:46–77,540–605,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -234,8 +232,5 @@ theorem CoreSquare.FarJets.logs {g : Space (n + k) → Space q} {d : ℕ} {K wei
             rw [add_mul, Real.exp_add]
             ring
         _ ≤ ε := old
-
-#print axioms logInput_smooth
-#print axioms CoreSquare.FarJets.logs
 
 end Hilbert16.CleanRoom

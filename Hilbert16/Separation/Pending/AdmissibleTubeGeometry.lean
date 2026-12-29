@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.FreeTubeGeometry
 import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.TubeGeometry
 /-!
 # The wide tube for every admissible preceding node
 Source: 03-separation.tex:959–1058; 02-flags.tex:288–336.

@@ -1,37 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryTaylorFromVerticalRemainder
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
+import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
+import Hilbert16.CleanRoom.ExponentialSamples
+import Hilbert16.CleanRoom.FactorPayment
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
+import Hilbert16.CleanRoom.Calculus.OrdinaryTaylorFromVerticalRemainder
+import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
 /-! # Value Taylor control on the tested angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -84,5 +61,4 @@ theorem ordinaryTaylorAt_of_derivativeTaylor (A : ControlledPacketTests F b R ι
     simpa only [realJet, Function.iterate_one, Nat.add_sub_cancel] using
       comparison M 1 (taylor.trans (le_max_right _ _)) le_rfl positive
 
-#print axioms ordinaryTaylorAt_of_derivativeTaylor
 end Hilbert16.CleanRoom.JointGrowth

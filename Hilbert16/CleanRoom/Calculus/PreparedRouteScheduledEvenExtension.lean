@@ -1,32 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExtensionCost
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainSteps
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlainTaylor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSectionHits
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # The stores before solving the center equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -84,8 +62,5 @@ theorem before_scale (x : Space (n+1+k)) (hx : x ∈ C.center.ambient.endpoint.f
     (j : Fin m) : C.center.ambient.endpoint.field.scale x j = (Y 0).scale x j :=
   (C.center.read.storedMap.current_scale x hx j).trans
     (C.sum.storedMap.current_scale x (C.center.read.storedMap.admissible x hx) j)
-
-#print axioms before_extension
-#print axioms before_scale
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter

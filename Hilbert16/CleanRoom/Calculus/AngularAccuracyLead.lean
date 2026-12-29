@@ -1,7 +1,9 @@
-import Hilbert16.CleanRoom.Calculus.AngularReadLeads
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.Calculus.RateFamily
 /-! # The lead for estimates at a prescribed accuracy -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

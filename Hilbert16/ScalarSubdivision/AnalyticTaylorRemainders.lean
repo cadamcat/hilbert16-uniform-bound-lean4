@@ -92,8 +92,4 @@ theorem bounded_analytic_taylor_remainder {F : ℂ → ℂ} {R M : ℝ} (hR : 0 
   · simpa only [frontier_ball (0 : ℂ) (ne_of_gt hρ)] using hsphere
   · rwa [closure_ball (0 : ℂ) (ne_of_gt hρ)]
 
-#print axioms complexTaylorSum_analytic
-#print axioms analytic_taylor_remainder
-#print axioms bounded_analytic_taylor_remainder
-
 end Hilbert16.ScalarSubdivision

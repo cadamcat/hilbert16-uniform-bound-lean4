@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateScalarFactors
 import Hilbert16.ScalarSubdivision.StateTerminalRooms
+import Hilbert16.ScalarSubdivision.StateScalarFactors
 import Hilbert16.ScalarSubdivision.TerminalStateProfiles
 /-! # Actual terminal subdivisions on mixed argument-room unions -/
 
@@ -99,7 +90,5 @@ theorem terminalRoomSubdivision {d a n : ℕ} {A : PolynomialFieldFamily d a}
           exact hnear (ordinary (fun j => x (Fin.castAdd 2 j)))
             (X.value (fun j => x (Fin.castAdd 2 j)) ((D.piece k).coordinate x).1 1)
             ((D.piece k).coordinate x).2 Y hx.2 hY
-
-#print axioms terminalRoomSubdivision
 
 end Hilbert16.ScalarSubdivision

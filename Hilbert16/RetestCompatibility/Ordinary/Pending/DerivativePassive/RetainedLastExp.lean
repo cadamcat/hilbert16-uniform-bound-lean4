@@ -2,20 +2,9 @@ import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
+import Hilbert16.OwningSymbols.TailItems
 import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Retaining the coefficients of a final-band background exponential -/
 
 noncomputable section
@@ -92,10 +81,6 @@ theorem retainedLastExp_atlas (C : PacketCore Tag F n b) (D : PacketData C)
     (expBackgroundLastTailCoreOf C D p hp0 hlast l).atlas =
       (retainedLastExpTail_exists C D p hp0 hlast l).choose.atlas :=
   (retainedLastExpTail_exists C D p hp0 hlast l).choose_spec.2.1.symm
-
-#print axioms expBackgroundLastTailCoreOf_readsItems
-#print axioms expBackgroundLastTailCoreOf_readsBeforeCeiling
-#print axioms retainedLastExpTail_exists_items
 
 /-- The demand of the terminal exponential tail names only the domains of its request. Source: 04-calculus.tex:141–158,315–354. -/
 theorem expBackgroundLastTailCoreOf_keepsNamed (C : PacketCore Tag F n b) (D : PacketData C)

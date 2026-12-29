@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
-import Hilbert16.CleanRoom.Calculus.ScheduledHeldItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-! # Held demands of the selected operands
 
 An old member can occur several times in a finite calculation. Its
@@ -27,7 +9,6 @@ original request. Coverage at held joins passes to this union.
 Source: `03-separation.tex:115–147,191–205`;
 `04-calculus.tex:34–77,223–241,291–313,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -89,27 +70,6 @@ theorem _root_.Hilbert16.Blueprint.HeldEntryPrefixes.joinInputs (h : HeldEntryPr
   · exact (List.mem_append.mp mem).elim (u' x) (u x)
   · exact (List.mem_append.mp mem).elim (t' x) (t x)
 
-theorem _root_.Hilbert16.Blueprint.HeldDemandsKept.join (left : HeldDemandsKept R Q) (right : HeldDemandsKept R W) :
-    HeldDemandsKept R (joinDemands Q W) :=
-  ⟨fun some => Finset.union_subset (right.words some) (left.words some),
-    left.items.joinInputs right.items, left.entries.joinInputs right.entries⟩
-
-theorem _root_.Hilbert16.Blueprint.HeldDemandsKept.of_paid (held : HeldDemandsKept R Q)
-    (paid : R.Refines W) (joins : W.retainedJoins = R.retainedJoins) : HeldDemandsKept W Q :=
-  ⟨fun some => (held.words (joins ▸ some)).trans paid.2.2.1,
-    held.items.ofEarlier paid joins, held.entries.ofEarlier paid joins⟩
-
-theorem _root_.Hilbert16.Blueprint.HeldDemandsKept.gather {α : Type} (controls base : PacketRequest m n k b)
-    (need : α → PacketRequest m n k b) (readers : List α)
-    (paid : ∀ i ∈ readers, HeldDemandsKept (controls.withItems base) (need i)) :
-    HeldDemandsKept (controls.withItems base) (gatherDemands base need readers) := by
-  induction readers with
-  | nil => exact ⟨fun _ => Finset.Subset.rfl, ⟨fun _ _ _ h _ => h, fun _ _ _ h _ => h, fun _ _ _ h => Or.inl h,
-    fun _ _ _ h _ fresh => (fresh h).elim, fun _ _ _ h _ => h⟩,
-    fun _ _ => ⟨fun _ h fresh => (fresh h).elim, fun _ h fresh => (fresh h).elim, fun _ h fresh => (fresh h).elim⟩⟩
-  | cons i rest ih =>
-    exact (paid i List.mem_cons_self).join (ih fun j hj => paid j (List.mem_cons_of_mem _ hj))
-
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListRule
@@ -128,44 +88,5 @@ def KeepsHeld : Prop :=
     (rule.Closed R ∧ R.retainedJoins = O.retainedJoins ∧ ListsFixedZeros Z.core R) →
     LaterRequestExtension (O.withItems R) Q → HeldDemandsKept (O.withItems R) Q →
     HeldDemandsKept (O.withItems (rule.need (rule.operand o) R)) (rule.need (rule.operand o) (rule.next Q))
-
-/-- The selected readers of an old operand collectively preserve the
-words and items on the held domains. -/
-theorem gatheredHeld (preserves : rule.KeepsHeld)
-    (S : PreparedListAnswerData V Y G) (place : Fin w → Option (Fin v))
-    (A : ScheduledLongAnswer S w) (P : Set (Fin w)) (R : ListRequest m n k w b)
-    (on : (rule.extendScheduledData S place).On A P)
-    (later : ∀ e ∈ P, LaterRequestExtension (((rule.extendScheduledData S place).working A).member e) (R.member e))
-    (kept : ∀ e ∈ P, HeldDemandsKept (((rule.extendScheduledData S place).working A).member e) (R.member e))
-    (asks : ListRequest m n k v b)
-    (items : ∀ x, asks.items x = gatherDemands ((S.working A.inner).items x)
-      (fun e => rule.asked x (place e) (R.member e)) (rule.readersOf place P x))
-    (x : Fin v) : HeldDemandsKept ((S.working A.inner).member x) (asks.member x) := by
-  have hold := HeldDemandsKept.gather (S.working A.inner).controls ((S.working A.inner).items x)
-    (fun e => rule.asked x (place e) (R.member e)) (rule.readersOf place P x)
-  change HeldDemandsKept _ (asks.controls.withItems (asks.items x))
-  rw [items]
-  refine HeldDemandsKept.withItems asks.controls (hold ?_)
-  intro e he
-  simp only [readersOf, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq] at he
-  obtain ⟨present, o, at_x⟩ := he
-  have paid := (on.2 e present).1
-  have fitted := (on.2 e present).2.1
-  rcases h : place e with _ | y
-  · rw [h] at at_x paid fitted
-    obtain rfl : rule.operand o = x := at_x
-    have old := paid o
-    have needed := preserves o (S.working A.inner).controls (A.items e) (R.member e) fitted.1
-      (later e present) (kept e present)
-    have lowered : ((S.working A.inner).controls.withItems (rule.need (rule.operand o) (A.items e))).Refines
-        ((S.working A.inner).member (rule.operand o)) :=
-      ⟨old.1, subset_rfl, old.2.2.1, old.2.2.2.1, le_rfl, fun _ => le_rfl, old.2.2.2.2.2.2.1,
-        old.2.2.2.2.2.2.2.1, le_rfl, le_rfl, le_rfl, subset_rfl, subset_rfl, old.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
-    exact needed.of_paid lowered rfl
-  · rw [h] at at_x paid
-    obtain rfl : y = x := at_x
-    exact (kept e present).of_paid paid rfl
-
-#print axioms gatheredHeld
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

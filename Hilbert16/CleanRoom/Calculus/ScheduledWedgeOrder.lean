@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.RawLogarithms
 /-! # Nested good contours and later cuts
 
 Work on one analytic correction of each scale. Its restriction to
@@ -14,7 +8,6 @@ of the next level outside the preceding open wedge is in the new
 band, even on the previous good contour.
 Source: `03-separation.tex:115–147,270–294,435–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -54,15 +47,6 @@ theorem wedgeSign_on_edge (past : T.geometry.commonStart < z.re)
     (edge : signedHeight s z = (T.geometry.room s q).good z.re) : wedgeSign z = s :=
   wedgeSign_of_pos (edge.trans_gt ((T.geometry.room s q).collar_small _ (by rwa [T.geometry.common_start])).1)
 
-theorem closedGood (past : T.geometry.commonStart < z.re)
-    (top : signedHeight (wedgeSign z) z ≤ (T.geometry.room (wedgeSign z) p).good z.re) :
-    ∀ s, signedHeight s z ≤ (T.geometry.room s p).good z.re := by
-  intro t
-  by_cases pos : 0 < signedHeight t z
-  · rwa [← wedgeSign_of_pos pos]
-  exact (not_lt.mp pos).trans
-    ((T.geometry.room t p).collar_small _ (by rwa [T.geometry.common_start])).1.le
-
 theorem nextBandOutside (next : q.val + 1 = p.val) (past : T.geometry.commonStart < z.re)
     (high : signedHeight (wedgeSign z) z ≤ (T.geometry.room (wedgeSign z) p).good z.re)
     (low : (T.geometry.room (wedgeSign z) q).good z.re ≤ signedHeight (wedgeSign z) z) :
@@ -82,9 +66,5 @@ theorem nextBandOutside (next : q.val + 1 = p.val) (past : T.geometry.commonStar
   change signedHeight t z ≤ (T.geometry.room t p).good z.re at high
   change z ∈ (T.geometry.room t p).belowSide
   exact ⟨⟨started, lower, by linarith⟩, by linarith⟩
-
-#print axioms goodCut_mono
-#print axioms WedgeCoordinate.later
-#print axioms nextBandOutside
 
 end Hilbert16.CleanRoom.Route

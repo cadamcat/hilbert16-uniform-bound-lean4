@@ -1,42 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.Pending.FreeSymbolAtlas
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeArrays
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # Later owning symbols vanish in an earlier free slot
 
 A dependent logarithm is a combination of the later exponentials plus its background, and the background of a band does not
@@ -45,7 +9,6 @@ formally zero: its affine part is built only from the later affine parts, from t
 whose ordinary germs have no derivative in a free slot, and from the slot constants of the other free nodes, which vanish.
 Source: `04-calculus.tex:315–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -317,7 +280,5 @@ decreasing_by
 theorem retainedSymbols_freeSlot_zero (C : PacketCore Tag F n b) (D : PacketData C) (l₀ : Fin k) (im : Bool) (j : Fin m)
     (hj : F.freeNode l₀ < j) : (retainedSymbols C D j (Fin.natAdd n l₀, im)).atlas.tree.array.IsZero :=
   retainedOwningTail_freeSlot_zero C D l₀ im j hj
-
-#print axioms retainedSymbols_freeSlot_zero
 
 end Hilbert16.RetestCompatibility.DerivativePassive

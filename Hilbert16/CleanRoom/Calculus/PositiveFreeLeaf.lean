@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveCoupledZero
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePoint
-import Hilbert16.PacketCalculus.LiftedEvaluation
 import Hilbert16.Separation.TerminalComparisonPackage
+import Hilbert16.CleanRoom.Calculus.PositiveInsidePoint
 /-! # The terminal value at a leaf with one positive exponent
 
 At a leaf whose only nonzero exponent is `a` at one band `r`, the coupled piece of a band `j ≤ r` is the zero-prefix
@@ -25,7 +11,6 @@ zero-prefix raw by a constant times `exp (-a Re Z_r)` at points clear of the pre
 in the zero-subtree estimate.
 Source: `03-separation.tex:270–294,1409–1427`; `04-calculus.tex:588–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -207,67 +192,6 @@ theorem terminalIsolation_value_last {D : PacketData C} {V : PacketPathSupply C 
     coupledFormula_lastZero_jet hj hell ((I.next.coupled.packet () sign).piece j hj) ⟨room, by rw [hprefix]; exact raw⟩,
     hfree]
 
-/-- A convergent value equal to `w exp (a Z)` eventually bounds `w` by `(|L| + 1) exp (-a Re Z)`, with `L` the
-limit. -/
-theorem eventually_norm_le_exp_of_tendsto {x w Z : ℕ → ℂ} {a : ℝ} {L : ℂ} (lim : Tendsto x atTop (𝓝 L))
-    (eq : ∀ᶠ q in atTop, x q = w q * Complex.exp ((a : ℂ) * Z q)) :
-    ∀ᶠ q in atTop, ‖w q‖ ≤ (‖L‖ + 1) * Real.exp (-a * (Z q).re) := by
-  have small : ∀ᶠ q in atTop, ‖x q‖ < ‖L‖ + 1 := lim.norm.eventually (gt_mem_nhds (lt_add_one _))
-  filter_upwards [small, eq] with q hq heq
-  rw [heq, norm_mul, Complex.norm_exp, Complex.re_ofReal_mul] at hq
-  calc ‖w q‖ = ‖w q‖ * Real.exp (a * (Z q).re) * Real.exp (-a * (Z q).re) := by
-        rw [mul_assoc, ← Real.exp_add, show a * (Z q).re + -a * (Z q).re = 0 by ring, Real.exp_zero, mul_one]
-    _ ≤ (‖L‖ + 1) * Real.exp (-a * (Z q).re) := mul_le_mul_of_nonneg_right hq.le (Real.exp_pos _).le
-
-/-- Along anchored points of the inner terminal domains of a terminal family at a leaf with one exponent `a` at a band
-`r` before the last band with real limit `t`, placed in the room of a band `j ≤ r` at or below the inner
-edge of its collar and clear of the collar of band `j - 1`, the zero-prefix raws of band `j` are eventually at most
-`(|c| + 1) exp (-a Re Z_r)`, with `c` the terminal coefficient at `t`. Source: `03-separation.tex:1409–1427`; `04-calculus.tex:588–605`. -/
-theorem eventually_raw_le_of_single {D : PacketData C} {V : PacketPathSupply C D} {p r : Fin m}
-    {last : p.val + 1 = m} {a : ℝ} (T : ControlledTerminalFamily V p (Pi.single r a : Space m) 0 last) {t : Space n}
-    (limits : TerminalWindowLimits T t) (sign : Bool) {j : Fin m} (hjr : j ≤ r)
-    (hrp : r < p) (z : ℕ → ℂ) (domain : ∀ q, z q ∈ T.domain q) (anchor : ∀ q, (z q).re = T.anchor q)
-    (selects : ∀ q, T.value q (z q) = (T.isolated q).value sign (z q))
-    (room : ∀ q, z q ∈ ((T.isolated q).next.test.geometry.room sign j).domain)
-    (below : ∀ q, j < p → signedHeight sign (z q) ≤ ((T.isolated q).next.test.geometry.room sign j).good (z q).re -
-      ((T.isolated q).next.test.geometry.room sign j).collarWidth (z q).re)
-    (clear : ∀ q, ∀ h : 0 < j.val,
-      z q ∉ ((T.isolated q).next.test.geometry.room sign ⟨j.val - 1, by omega⟩).collar)
-    (coupled : ∀ q, z q ∈ coupledDomain (T.isolated q).next.test.geometry sign p)
-    (window : ∀ q, (T.isolated q).next.test.InWindow (T.isolated q).next.coupled.bounds.threshold (z q).re)
-    (raw : ∀ q, z q ∈ ((T.isolated q).next.evaluation ()).domain sign ⟨j.castSucc, 0⟩) :
-    ∀ᶠ q in atTop, ‖(((T.isolated q).next.evaluation ()).raw sign ⟨j.castSucc, 0⟩).jet [] (z q)‖ ≤
-      (‖T.coefficient true t‖ + 1) * Real.exp (-a * (((T.isolated q).next.test.geometry.determination sign j).scale r (z q)).re) := by
-  have lim := limits.inner_limit z domain anchor
-  exact eventually_norm_le_exp_of_tendsto lim (Eventually.of_forall fun q => by
-    rw [selects q]
-    exact terminalIsolation_value_single (T.isolated q) sign hjr hrp (room q) (below q) (clear q) (coupled q)
-      (window q) (raw q))
-
-/-- The same at the leaf with zero prefix and last exponent `a`: the zero-prefix raws of a band `j ≤ p` are eventually
-at most `(|c| + 1) exp (-a Re Z_p)`. Source: `03-separation.tex:1409–1427`; `04-calculus.tex:588–605`. -/
-theorem eventually_raw_le_of_last {D : PacketData C} {V : PacketPathSupply C D} {p : Fin m}
-    {last : p.val + 1 = m} {a : ℝ} (T : ControlledTerminalFamily V p (0 : Space m) a last) {t : Space n}
-    (limits : TerminalWindowLimits T t) (sign : Bool) {j : Fin m} (hj : j ≤ p)
-    (z : ℕ → ℂ) (domain : ∀ q, z q ∈ T.domain q) (anchor : ∀ q, (z q).re = T.anchor q)
-    (selects : ∀ q, T.value q (z q) = (T.isolated q).value sign (z q))
-    (room : ∀ q, z q ∈ ((T.isolated q).next.test.geometry.room sign j).domain)
-    (below : ∀ q, j < p → signedHeight sign (z q) ≤ ((T.isolated q).next.test.geometry.room sign j).good (z q).re -
-      ((T.isolated q).next.test.geometry.room sign j).collarWidth (z q).re)
-    (clear : ∀ q, ∀ h : 0 < j.val,
-      z q ∉ ((T.isolated q).next.test.geometry.room sign ⟨j.val - 1, by omega⟩).collar)
-    (coupled : ∀ q, z q ∈ coupledDomain (T.isolated q).next.test.geometry sign p)
-    (window : ∀ q, (T.isolated q).next.test.InWindow (T.isolated q).next.coupled.bounds.threshold (z q).re)
-    (raw : ∀ q, z q ∈ ((T.isolated q).next.evaluation ()).domain sign ⟨j.castSucc, 0⟩) :
-    ∀ᶠ q in atTop, ‖(((T.isolated q).next.evaluation ()).raw sign ⟨j.castSucc, 0⟩).jet [] (z q)‖ ≤
-      (‖T.coefficient true t‖ + 1) * Real.exp (-a * (((T.isolated q).next.test.geometry.determination sign j).scale p (z q)).re) := by
-  have lim := limits.inner_limit z domain anchor
-  exact eventually_norm_le_exp_of_tendsto lim (Eventually.of_forall fun q => by
-    rw [selects q]
-    exact terminalIsolation_value_last (fun _ _ => rfl) (T.isolated q) sign hj (room q) (below q) (clear q) (coupled q)
-      (window q)
-      (raw q))
-
 /-- The values of a terminal family on its inner domains are eventually bounded: by the Cauchy windows the corrected
 values are bounded and differ from the values by at most a constant times `exp (-left)`, and the left edges follow
 the anchors to infinity. Source: `03-separation.tex:1128–1209`. -/
@@ -347,21 +271,5 @@ theorem exists_raw_le_of_last {D : PacketData C} {V : PacketPathSupply C D} {p :
       rw [selects q]
       exact terminalIsolation_value_last hell (T.isolated q) sign hj (room q) (below q) (clear q) (coupled q) (window q)
         (raw q))⟩
-
-#print axioms mem_atoms_sum
-#print axioms prefixCoefficients_single
-#print axioms eval_normalization_single
-#print axioms eval_coupledFormula_single
-#print axioms coupledFormula_single_jet
-#print axioms mem_coupledClosedInterior_of_clear
-#print axioms terminalIsolation_value_single
-#print axioms terminalIsolation_value_last
-#print axioms eventually_norm_le_exp_of_tendsto
-#print axioms eventually_raw_le_of_single
-#print axioms eventually_raw_le_of_last
-#print axioms exists_terminal_value_bound
-#print axioms eventually_norm_le_exp_of_bounded
-#print axioms exists_raw_le_of_single
-#print axioms exists_raw_le_of_last
 
 end Hilbert16.CleanRoom

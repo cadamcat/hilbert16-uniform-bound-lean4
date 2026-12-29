@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Pending.RestrictedAtlas
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The chosen restricted background atlas
 
@@ -52,7 +41,5 @@ theorem restrictedAtlas_other_domain (C : PacketCore Tag F n b) (l p : Fin m) (�
     (r : ((restrictedAtlas C l p π).raw sign α).Representative) :
     ((restrictedAtlas C l p π).raw sign α).domain r = Set.univ :=
   (restrictedAtlas_exists C l p π).choose_spec.2.2.2.2 sign α off r
-
-#print axioms restrictedAtlas_other_domain
 
 end Hilbert16.OwningSymbols

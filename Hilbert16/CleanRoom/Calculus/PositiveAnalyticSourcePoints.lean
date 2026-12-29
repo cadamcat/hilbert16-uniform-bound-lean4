@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossPoints
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawDecomposition
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
 /-! # The factors at an output source point
 
 At a nonzero point of an output source in its paid region, the source it comes from is active:
@@ -33,7 +10,6 @@ weight. At a frame source the frame's own losses give its factors, with its join
 the common one.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -181,10 +157,5 @@ theorem outputSource_point {i : ι} {sign : Bool} {j : Fin m} {Hth : RateThresho
       exact hownC.cutoff_rule_loss t c' rr hrr hd hl cos hc hμ word (h.2.2.1 hw) z hz' hr
 
 end Point
-
-#print axioms factorsAt_of_own
-#print axioms joinFactorsAt_of_own
-#print axioms joinFactorsAt_mono_weight
-#print axioms outputSource_point
 
 end Hilbert16.CleanRoom.PositiveAnalytic

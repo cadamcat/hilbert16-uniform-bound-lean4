@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortAdm
 import Hilbert16.TerminalAnnuli.ShortAvoid
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepAct
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepOp
-import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Completeness, admission and avoidance of margin towers
 
@@ -233,9 +217,5 @@ theorem exists_gFit (M : MixedRoom S) (Lmax R0 : ℝ) (hL : 0 < Lmax) (h0 : 0 �
     have := Finset.single_le_sum (fun l (_ : l ∈ Finset.univ) => htR l) (Finset.mem_univ l)
     show tR l < _
     linarith
-
-#print axioms gV_complete
-#print axioms gV_actual
-#print axioms exists_gFit
 
 end Hilbert16.TerminalAnnuli

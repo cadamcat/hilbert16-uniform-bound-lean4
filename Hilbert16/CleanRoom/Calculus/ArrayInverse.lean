@@ -1,15 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.RingTheory.HahnSeries.Summable
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Conditioning
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-! # The inverse of a nonnegative matrix of arrays
 
 A nonnegative array whose leading coefficient has the reciprocal `v` has as inverse `v` times the sum of the powers of
@@ -19,7 +10,6 @@ adjugate. So the coefficient rules of a regular equation need one reciprocal, th
 zero prefix.
 Source: `04-calculus.tex:356–402,968–977,1018–1049`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -52,9 +42,6 @@ def supportSubring (R : Type*) [CommRing R] (M : AddSubmonoid (FlagExponent m)) 
     rw [← e]
     exact M.add_mem (hX α hα) (hY β hβ)
 
-theorem mem_supportSubring {M : AddSubmonoid (FlagExponent m)} {X : CoefficientArray m R} :
-    X ∈ supportSubring R M ↔ ∀ ν, X.coeff ν ≠ 0 → ν ∈ M := Iff.rfl
-
 /-- The arrays with coefficients in a subring. -/
 def coefficientSubring (m : ℕ) (S : Subring R) : Subring (CoefficientArray m R) where
   carrier := {X | ∀ ν, X.coeff ν ∈ S}
@@ -73,9 +60,6 @@ def coefficientSubring (m : ℕ) (S : Subring R) : Subring (CoefficientArray m R
   mul_mem' {X Y} hX hY ν := by
     rw [CoefficientArray.coeff_mul]
     exact S.sum_mem fun p _ => S.mul_mem (hX _) (hY _)
-
-theorem mem_coefficientSubring {S : Subring R} {X : CoefficientArray m R} :
-    X ∈ coefficientSubring m S ↔ ∀ ν, X.coeff ν ∈ S := Iff.rfl
 
 theorem constantHom_mem_support (M : AddSubmonoid (FlagExponent m)) (c : R) :
     CoefficientArray.constantHom m R c ∈ supportSubring R M := fun ν h => by
@@ -336,8 +320,6 @@ def linearPart (j : Fin m) : Matrix (Fin q) (Fin q) (CoefficientArray m R) :=
 Source: `04-calculus.tex:968–977,1018–1049`. -/
 def solve (v : R) : ArrayRules m q R := { ρ with inverse := fun j => matrixReciprocal v (ρ.linearPart j) }
 
-theorem solve_D (v : R) : (ρ.solve v).D = ρ.D := rfl
-
 variable {ρ}
 
 theorem headSlice_nonneg {j : Fin m} {X : CoefficientArray m R} (hX : Nonneg X) : Nonneg (headSlice j 0 X) := by
@@ -406,8 +388,5 @@ theorem linearPart_nonneg (first : ∀ j i, ρ.symbol j i ∈ supportSubring R (
   D_nonneg first l (headSlice_nonneg (positive r))
 
 end ArrayRules
-
-#print axioms matrixReciprocal_mul
-#print axioms ArrayRules.linearPart_leading
 
 end Hilbert16.CleanRoom.Series

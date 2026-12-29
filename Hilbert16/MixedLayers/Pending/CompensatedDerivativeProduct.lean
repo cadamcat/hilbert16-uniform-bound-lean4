@@ -1,6 +1,4 @@
 import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.SnormAdd
 import Hilbert16.MixedLayers.Pending.SnormCMul
 import Hilbert16.MixedLayers.Pending.SnormMul

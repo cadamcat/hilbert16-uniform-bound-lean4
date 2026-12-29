@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 namespace Hilbert16.Blueprint
 
 /-- First prove commonStart>=0: if it were negative, choose u halfway

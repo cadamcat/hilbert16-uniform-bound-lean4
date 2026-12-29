@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarPoints
 import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmission
-import Hilbert16.CleanRoom.Calculus.RealPathInput
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # The bound on a single marked real ray
 
 A far atlas read can have an ordinary neighbourhood depending on
@@ -26,7 +10,6 @@ the word. Each path eventually returns to that neighbourhood.
 The first mark identifies the representative used by the read.
 Source: `04-calculus.tex:46–77,95–109,494–605,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -94,7 +77,5 @@ theorem sideRay (regime : PacketRegimeWitness C) (read : AtlasFarReads V.chart C
   obtain ⟨r, bound⟩ := exists_rep
   rw [evaluation_jet_at_representative _ entry r w]
   exact bound
-
-#print axioms sideRay
 
 end Hilbert16.CleanRoom.Route

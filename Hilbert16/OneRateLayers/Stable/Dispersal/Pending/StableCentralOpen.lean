@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ClockSectorOpen
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
 import Hilbert16.OneRateLayers.Pending.LayerCentralOpen
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # Openness of the central domain
 
@@ -161,12 +147,6 @@ private theorem isOpen_stableCentralPassage (Φ : StableComplexPassage B) :
   unfold stableCentralPassageDomain
   exact (isOpen_clockSector_any Φ.sectorThreshold Φ.sectorSlope).prod
     (isOpen_stableBoundedBox S (3 / 2 * B.inputRadius) (3 / 2 * B.parameterRadius))
-
-private theorem isOpen_stablePassage (Φ : StableComplexPassage B) :
-    IsOpen (stablePassageDomain Φ) := by
-  unfold stablePassageDomain
-  exact (isOpen_clockSector_any Φ.sectorThreshold Φ.sectorSlope).prod
-    (isOpen_stableBoundedBox S (2 * B.inputRadius) (2 * B.parameterRadius))
 
 private theorem ordinaryDomain_parts (Y : StableChartData A E) {w : ComplexSpace n}
     (hw : w ∈ Y.ordinaryDomain) :

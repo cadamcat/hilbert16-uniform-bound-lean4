@@ -1,39 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.OldAnswerReads
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
 import Hilbert16.CleanRoom.Calculus.ScheduledCleanupList
-import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialNegative
-import Hilbert16.CleanRoom.Calculus.SolvedTrimmedWindows
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowOldAnswerReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetMarks
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The primary marked reply pays the raw part of sheet cleanup
 
 The old answer supplies the original transitions with all their
@@ -41,7 +11,6 @@ working coefficients. Only the negative children require the
 second comparison. Its jets are read at the primary marks.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:101–127,494–537,839–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -105,9 +74,5 @@ theorem WindowSheetService.cleanedSteps_of_primary
   rw [(old x).logarithm_frame, frameCut.logarithm] at steps
   exact ⟨next, same, fun i t ht owned clear high target => steps i t ht owned
     ⟨clear.past, clear.upward, clear.usable, clear.above⟩ high target⟩
-
-#print axioms TrialChildJets.withItems
-#print axioms TrialChildJets.sameTests
-#print axioms WindowSheetService.cleanedSteps_of_primary
 
 end Hilbert16.CleanRoom.Series

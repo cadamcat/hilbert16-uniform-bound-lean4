@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ConjSymm
 import Hilbert16.PowerAnnuli.Additive.ResidualBase
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.ConjSymm
 /-!
 # The pure part of a normalized factor near a real center
 -/

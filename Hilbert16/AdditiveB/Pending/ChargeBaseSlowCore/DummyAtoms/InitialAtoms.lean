@@ -1,44 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanAdd
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomSpanMul
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.BoxMono
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.Basic
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.CauchyEval
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.PureLeftState
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyInitial
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParam
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParamComp
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParamDeriv
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerTransformZero
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerParam
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualPureLeft
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.TransferDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Parametric inner inverse and atomicity of initial dummy-charge coefficients
 

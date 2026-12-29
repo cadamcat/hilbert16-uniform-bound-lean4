@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ChainFactors
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FrameCoverage
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalChainCoefficientAbsorption
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
+import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSources
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalChainCoefficientAbsorption
 /-!
 # Polynomial raw sources from joint frame estimates
 
@@ -226,33 +198,6 @@ theorem frameNumericalJointRawSourceLists_with_tail (lam : ℝ) (hlam : 0 < lam)
     have pos := (S.source q).precision_positive
     exact (by simp [logPlusNorm] : logPlusNorm (0 : ℂ) = 0).le.trans
       (add_nonneg (mul_nonneg (mul_nonneg (sub_nonneg.mpr hlam1.le) pos.le) charge.le) hc)
-
-/-- Read the same selected polynomial source estimates.
-Source: 04-calculus.tex:407–452. -/
-theorem frameNumericalJointRawSourceLists (lam : ℝ) (hlam : 0 < lam) (hlam1 : lam < 1) :
-    ∃ (H : RateThreshold m) (c : ℝ), 0 ≤ c ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1) ∧
-      (∀ i v, H.Ready (T.test i).path v → B.commonThreshold.Ready (T.test i).path v) ∧
-      ∀ i sign (j : Fin m) (α : Space j.val) (hα : R.RequestedMainLabel sign ⟨j.castSucc, α⟩)
-        (word : List (ComplexDerivativeSlot (n + k))) (hw : word ∈ R.derivatives)
-        (direction : DefectDirection (n + k)),
-      ∃ terms : List (FrameProductSourceTerm A p
-          (Tout := T.weaken (PacketRequest.frameOverlay_refines_right hRO) rfl)
-          Bins Output i sign j H lam c),
-        terms.length ≤ polyChainCount (polyRequestMaxFiberCard A p (polyGrowthLabels R))
-          (2 ^ (R.derivatives.sup List.length)) p *
-            (Finset.univ.sup fun e : Fin s => (Bins e).sourceCount) ∧
-        (∀ z ∈ (T.test i).mainRegion R H sign j α,
-          z ∈ (Output i).domain sign ⟨j.castSucc,α⟩ ∧
-          liftedDefect ((Output i).raw sign ⟨j.castSucc, α⟩) word direction z =
-            (terms.map fun t => t.term.value z).sum) ∧
-        (j.val = 0 → terms.length = 0) := by
-  obtain ⟨H, c, nonnegative, names, ready, _, lists⟩ :=
-    frameNumericalJointRawSourceLists_with_tail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-      lam hlam hlam1
-  exact ⟨H, c, nonnegative, names, ready, lists⟩
-
-#print axioms frameNumericalJointRawSourceLists_with_tail
 
 end RawLists
 

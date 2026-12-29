@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.FinalProxyFamily
 import Hilbert16.Separation.HolomorphicProxiesPackage
 import Hilbert16.Separation.NonfinalProxyFamily
 /-
@@ -55,6 +48,3 @@ theorem coupled_growth_propagation_proof (G : CoupledFamily A E p ell)
   exact ⟨⟨raw⟩, Separation.exists_coupled_proxy_growth G Q B raw⟩
 
 end Hilbert16.Blueprint
-
-#print axioms Hilbert16.Blueprint.coupled_holomorphic_proxies_proof
-#print axioms Hilbert16.Blueprint.coupled_growth_propagation_proof

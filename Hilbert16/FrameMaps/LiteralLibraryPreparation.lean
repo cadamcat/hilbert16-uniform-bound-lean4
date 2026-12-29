@@ -1,41 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
+import Hilbert16.FrameMaps.Pending.MapRecipe
 import Hilbert16.FrameMaps.Pending.ExtensionKeepsHeld
 import Hilbert16.FrameMaps.Pending.KeepsJoins
 import Hilbert16.FrameMaps.Pending.MapEstimates
-import Hilbert16.FrameMaps.Pending.MapRecipe
 import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.Recipes
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.RequestUnion
 /-! # Map extensions at their literal library preparation
 
 Source: 03-separation.tex:91–112,149–204; 04-calculus.tex:95–127,245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FrameMaps
 open Hilbert16.Blueprint Hilbert16.FramePolynomial
@@ -154,34 +126,5 @@ theorem frameLibrary_extend_map_literal_with_recipes {C : PacketCore Tag F n b} 
     cases o with
     | none => exact LiteralSeedRecipe.map (L.recipe c) hc Y M w prepare' refines' hsrc (source c) actual
     | some i => exact LiteralSeedRecipe.mono (L.recipe i) hprep (source i)
-
-/-- The map extension retains the previous library's preparation and growth. -/
-theorem frameLibrary_extend_map_literal {C : PacketCore Tag F n b} {D : PacketData C} {β : Type}
-    {Src : β → SeededFrameAtom C} {prepare : PacketRequest m n k b → PacketRequest m n k b}
-    {refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R)}
-    {ι : Type} {W : ι → FrameAtom C} (L : FrameLibraryData D Src prepare refines W) (c : ι)
-    {P : PacketCore Tag F n b} (hc : (W c).core = P) (Y : FrameAtom C)
-    (M : PreparedPacketEvaluationMap P Y.core) (hM : PreparedScaleLossTransport M)
-    (hYcutoff : ∀ c r s, (Y.core.cutoff c).value r = (Y.core.cutoff c).value s)
-    (hMinv : M.GrowthControlInvariant) (hLinv : L.GrowthControlInvariant) :
-    let prepare' := frameMapLibraryPreparation M (L.growthBound c) prepare
-    ∃ refines' : ∀ R : PacketRequest m n k b, R.Refines (prepare' R),
-      (∀ R, (prepare R).Refines (prepare' R) ∧
-        (M.prepare (M.raised (L.growthBound c) R)).Refines (prepare' R) ∧
-        (prepare (M.prepare (M.raised (L.growthBound c) R))).Refines (prepare' R)) ∧
-      ∃ L' : FrameLibraryData D Src prepare' refines' (fun o => Option.elim o Y W),
-        L'.GrowthControlInvariant ∧
-        L'.contextSource = L.contextSource ∧
-        L'.contextGrowthBound = L.contextGrowthBound ∧
-        L'.plannedSeeds = L.plannedSeeds ∧
-        (∀ i, L'.growthBound (some i) = L.growthBound i) ∧
-        L'.growthBound none = (fun R => M.growthTransport R (L.growthBound c (M.prepare R))) ∧
-        ∀ i, (L'.recipe (some i)).sourceCount = (L.recipe i).sourceCount ∧
-          HEq (L'.recipe (some i)).source (L.recipe i).source := by
-  obtain ⟨refines', hprep, L', hinv, hcontext, hcontextGrowth, hseeds, hold, hnew, hrecipe, _⟩ :=
-    frameLibrary_extend_map_literal_with_recipes L c hc Y M hM hYcutoff hMinv hLinv
-  exact ⟨refines', hprep, L', hinv, hcontext, hcontextGrowth, hseeds, hold, hnew, hrecipe⟩
-
-
 
 end Hilbert16.FrameMaps

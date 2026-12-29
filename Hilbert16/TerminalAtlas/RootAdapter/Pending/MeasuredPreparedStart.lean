@@ -1,36 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
 import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOperations
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptRecut
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
-import Hilbert16.FramePolynomial.Atom
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredNativeRecipe
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativePreparedStart
+import Hilbert16.CleanRoom.Calculus.ScheduledSweptRecut
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptNativeRecipe
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativePreparedStart
 /-! # The recorded scalar on a measured primitive library -/
 
-set_option autoImplicit false
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
 
@@ -65,16 +43,5 @@ def measuredStartLists (F : FlagSignature m k) (b : Space n) : NativeStartLists 
   restrict := by
     rintro v L T ⟨V, near, order, law⟩ O W context inside nonempty regime
     exact ⟨V.recut context, near, order, law.recut context inside nonempty regime⟩
-
-/-- The selected scalar has a scheduled record, including the three
-selectors for the same finite list. -/
-theorem measuredStartLists_recorded {L : PacketCore (FlagLift F) F n b}
-    (receipt : (measuredStartLists F b).receipt L) :
-    ScheduledPreparedRecorded L (fun _ : Fin 1 => L) := by
-  obtain ⟨_, _, _, law⟩ := receipt
-  exact law.recorded (fun _ => subset_rfl)
-
-#print axioms measuredStartLists
-#print axioms measuredStartLists_recorded
 
 end Hilbert16.CleanRoom.Refinement

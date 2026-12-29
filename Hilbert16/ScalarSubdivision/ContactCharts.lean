@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactBins
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PreparedClock
+import Hilbert16.ScalarSubdivision.ContactBins
 /-! # Actual scalar charts on relative contact-clock bins -/
 
 noncomputable section
@@ -95,24 +88,5 @@ theorem contactClockPiece_small_argument (P : ScalarIdentityPiece A)
   exact ⟨div_pos (sub_pos.mpr hx.2.2.1) hp, (div_lt_iff₀ hp).mpr (by
     have h := hx.2.2.2
     nlinarith)⟩
-
-theorem contactClockPiece_power (P : ScalarIdentityPiece A)
-    {B : Set (Space a)} {c : Space a → ℝ} (hc : GloballySubanalyticOn B c)
-    (hcpos : ∀ p ∈ B, 0 < c p) (η : ℝ) (x : Space (a + 2))
-    (hx : x ∈ contactBinRegion P B c η) (amplitude r : ℝ) :
-    let baseline := c (fun i => x (Fin.castAdd 2 i))
-    let θ := ((contactClockPiece P hc η).coordinate x).1
-    θ / (P.coordinate x).1 * (amplitude * Real.rpow (P.coordinate x).1 r) =
-      amplitude * Real.rpow baseline (r - 1) * θ * Real.rpow (1 + θ / baseline) (r - 1) := by
-  let baseline := c (fun i => x (Fin.castAdd 2 i))
-  have hbase : 0 < baseline := hcpos _ hx.2.1
-  have hθ : 0 < (P.coordinate x).1 - baseline := sub_pos.mpr hx.2.2.1
-  have h := contact_power_identity hbase hθ amplitude r
-  simpa only [add_sub_cancel, contactClockPiece, clockChangePiece, clockChangeCoordinate,
-    signedClock, one_mul] using h
-
-#print axioms contactClockPiece
-#print axioms contactClockPiece_small_argument
-#print axioms contactClockPiece_power
 
 end Hilbert16.ScalarSubdivision

@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
+import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthPrice
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthTailControls
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberTails
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.CleanRoom.OwningArrays
 /-! # The finite plan of owning tails for solved growth
 
 The kept item sets supply the pair of tail requests at any finite
@@ -34,7 +9,6 @@ reserving the demand lengths and controls of its finitely many parts
 at the finitely many orders they can read.
 Source: `03-separation.tex:91–112,191–205`; `04-calculus.tex:95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -109,8 +83,5 @@ theorem exists_control_bounds (W : PacketRequest m n k b) (N : ℕ) (g : PacketR
   exact ⟨length, level⟩
 
 end MemberGrowthTails
-
-#print axioms MemberSetting.growthTails
-#print axioms MemberGrowthTails.exists_control_bounds
 
 end Hilbert16.CleanRoom.Series

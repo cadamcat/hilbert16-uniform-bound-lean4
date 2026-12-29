@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PreparedExceptionalModulus
 import Hilbert16.CleanRoom.Calculus.PreparedExceptionalUniformModulus
 /-! # Exceptional bounds from the actual marked incoming rate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -73,7 +70,5 @@ theorem nativeExceptionalEstimates_of_markedRates (F : FlagSignature m k) {A₀ 
         simpa [mark] using gap.1
       rw [FreePath.exceptional, mark] at huge ⊢
       exact exceptional_offset_speed_lower (P.uncapped_positive i offset mark).le KLarge huge offsetSpeed
-
-#print axioms nativeExceptionalEstimates_of_markedRates
 
 end Hilbert16.CleanRoom

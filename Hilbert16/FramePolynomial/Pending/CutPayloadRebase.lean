@@ -1,67 +1,17 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.BackgroundFitTransport
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CanonicalFamilyOrigin
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutFamilyOrigin
-import Hilbert16.FramePolynomial.CutPayloadCertifiedAt
-import Hilbert16.FramePolynomial.CutRebaseHeld
-import Hilbert16.FramePolynomial.CutRequestOriginAt
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.ItemGuardFamily
-import Hilbert16.FramePolynomial.LaterSourceRequest
 import Hilbert16.FramePolynomial.PayloadAimedFamilies
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadRequestAvailability
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
 import Hilbert16.FramePolynomial.Pending.CutPayloadSuccessorAt
-import Hilbert16.FramePolynomial.Pending.CutRequestOriginAtGeometry
 import Hilbert16.FramePolynomial.Pending.CutRequestSuccessorAt
+import Hilbert16.FramePolynomial.CutRebaseHeld
 import Hilbert16.FramePolynomial.Pending.FrameOverlayReachedRequest
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.LaterSourceRequestControls
 import Hilbert16.FramePolynomial.Pending.LaterSourceRequestFit
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Responses
-import Hilbert16.FramePolynomial.Plan
 import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.FramePolynomial.RequestAvailability
-import Hilbert16.FramePolynomial.RequestHistory
-import Hilbert16.FramePolynomial.RetainedTransitions
-import Hilbert16.FramePolynomial.SelectedSourceGuard
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Certified rebasing of retained polynomial payload families
 
 Source: 03-separation.tex:91–112,1211–1287,1335–1354;
 04-calculus.tex:34–77,95–127,288–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus Hilbert16.OneRateLayers.PathSupply
@@ -334,10 +284,5 @@ theorem framePolyCutPayload_certifiedBackgroundLater
     (D.uniform_forward_anchors.certified_background O S₀ original)
     background
     hRJ.2.2.2.2.2.2.1 hRJ.2.2.2.1
-
-#print axioms framePolyCutPayload_rebase
-#print axioms framePolyCutPayload_rebaseDomains
-#print axioms framePolyCutPayload_certifiedBackground
-#print axioms framePolyCutPayload_certifiedBackgroundLater
 
 end Hilbert16.FramePolynomial

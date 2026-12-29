@@ -1,37 +1,12 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 /-! # Keep the actual precision in an extended list reply -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 6500000
 noncomputable section
 
@@ -294,29 +269,6 @@ theorem extendedReplyWithin_of_rates_with_precision {precision : rule.ReplyPreci
     fun i z target d hd => target.2.2 d (List.mem_append_right _ hd), fun e i u after target good => ?_⟩
   have before : ForwardTarget A far i u := ⟨target.1, target.2.1, fun d hd => target.2.2 d (List.mem_append_left _ hd)⟩
   exact (raised e).column i u fun x => columnsB x i u after before good
-
-
-theorem extendedReply_of_rates_with_precision {precision : rule.ReplyPrecision}
-    (reply : rule.ReplyWithPrecision precision) (source join : Fin v → ℝ) (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → Option (Fin v))
-    (items : Fin (N + 1) → PacketRequest m n k b) (paid : ∀ e, rule.Paid S a (items e) (pick e))
-    (controlled : ∀ e, rule.Controlled S a (pick e) (items e))
-    (on : S.On a {x | ∃ e o, rule.member (pick e) o = x}) {ι : Type}
-    (A : ControlledPacketTests F b (S.working a).controls ι) (angular : A.InAngularRooms) (carried : V.carrier.Carries A)
-    (rates : CommonFar A A.threshold) (oldReply : S.ReplyWithPrecisionOn a A source join)
-    (seed : ∀ e i, PacketFlagEvaluation (extendedList Y Z (pick e)).core ((A.withItems (items e)).test i))
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift)
-    (cuts : ∀ e, WorkingCuts (extendedList Y Z (pick e)).core ((S.working a).controls.withItems (items e)))
-    (chosen : ∀ e, rule.Cuts S a (items e) (pick e) (cuts e)) (δ : ℝ) (hδ : 0 < δ) :
-    ListReplyWithPrecision (⟨(S.working a).controls, items⟩ : ListRequest m n k (N + 1) b) A (fun e => extendedList Y Z (pick e))
-      cuts seed (fun e => extendedGrowth G g (pick e)) (fun _ => (S.good a).sets δ)
-      (fun e => (rule.occurrencePrecision a precision (pick e) (items e) source join).1)
-      (fun e => (rule.occurrencePrecision a precision (pick e) (items e) source join).2) := by
-  exact rule.extendedReplyWithin_of_rates_with_precision S (precision := precision) (@reply) source join a pick
-    items paid controlled on A angular carried rates (width := (S.working a).controls.safeIntervalLength)
-    (@oldReply) seed lifts cuts chosen δ hδ
-
-#print axioms extendedReplyWithin_of_rates_with_precision
-#print axioms extendedReply_of_rates_with_precision
 
 end ListRule
 

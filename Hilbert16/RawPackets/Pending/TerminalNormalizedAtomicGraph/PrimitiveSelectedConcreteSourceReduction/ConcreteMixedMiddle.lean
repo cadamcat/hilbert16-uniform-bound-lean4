@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.RawPackets.CanonicalLibraryConcretePlanSources
 import Hilbert16.RawPackets.MixedForwardLibraryAdmissions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalAnnuli.MixedAdmitted
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
 /-! # Mixed middle libraries with concrete plan sources
 
 The canonical mixed factory already builds the concrete plan. These
@@ -22,7 +10,6 @@ Source: 08-mixed.tex:54–65,209–1423; 10-terminal.tex:973–1029;
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.BoxKernels
@@ -58,20 +45,5 @@ theorem mixed_undamped_middle_source_with_forwardPlanSources (S : MixedSpec)
     ⟨ha, by change M.inRad ≤ B.inputRadius; rw [hi]; exact min_le_left _ _,
       by change M.pSlack ≤ B.parameterRadius; rw [hp]; exact min_le_left _ _⟩
   exact ⟨⟨hdamp, M, L, hL.forwardCohorts.cohortSources⟩, hL⟩
-
-theorem mixed_damped_middle_source_with_concretePlanSources (S : MixedSpec)
-    (hdamp : S.damped = true) :
-    ∃ Q : MixedDampedMiddleSource S, PrimitiveLibraryConcretePlanSources Q.library := by
-  obtain ⟨Q, source⟩ := mixed_damped_middle_source_with_forwardPlanSources S hdamp
-  exact ⟨Q, source.concretePlans⟩
-
-theorem mixed_undamped_middle_source_with_concretePlanSources (S : MixedSpec)
-    (hdamp : S.damped = false) :
-    ∃ Q : MixedUndampedMiddleSource S, PrimitiveLibraryConcretePlanSources Q.library := by
-  obtain ⟨Q, source⟩ := mixed_undamped_middle_source_with_forwardPlanSources S hdamp
-  exact ⟨Q, source.concretePlans⟩
-
-#print axioms mixed_damped_middle_source_with_forwardPlanSources
-#print axioms mixed_undamped_middle_source_with_forwardPlanSources
 
 end Hilbert16.RawPackets

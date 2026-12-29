@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedSchwarz
 /-!
 # Total state variation of an undamped mixed passage
@@ -205,9 +203,5 @@ theorem mixed_tube_variation (S : MixedSpec) (L W amp C b : ℝ) (hb1 : b ≤ 1)
   rw [← mul_sub]
   apply mul_le_mul_of_nonneg_left _ hC
   linarith
-
-#print axioms displacement_le_of_deriv_le
-#print axioms fastMask_profiles_le
-#print axioms mixed_tube_variation
 
 end Hilbert16.TerminalAnnuli

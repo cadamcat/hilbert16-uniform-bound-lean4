@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.MixedLayers.SmallNormalDefs
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
 noncomputable section
 
 namespace Hilbert16.MixedLayers

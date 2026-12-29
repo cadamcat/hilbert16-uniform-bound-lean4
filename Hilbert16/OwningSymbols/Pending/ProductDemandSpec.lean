@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.FiniteRequestUnion
 import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.FactorRequests
 import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
 /-!
 # Bookkeeping of the product demand
 
@@ -119,65 +106,6 @@ private theorem productDemand_union_raise (X Y : PacketRequest m n k b) (W : ℝ
   · simp only [unionReq, PacketRequest.raiseSideWeight]
   · simp only [unionReq, PacketRequest.raiseSideWeight]
   · simp only [unionReq, PacketRequest.raiseSideWeight]
-
-/-- A nonnegative sum vanishes only when both summands do. -/
-private theorem productDemand_sum_zero {p : Fin m} {π π' : Space p.val}
-    (hπ : ∀ i, 0 ≤ π i) (hπ' : ∀ i, 0 ≤ π' i) {i : Fin p.val}
-    (hz : (π + π') i = 0) : π i = 0 ∧ π' i = 0 := by
-  have hs : π i + π' i = 0 := hz
-  constructor
-  · apply le_antisymm
-    · calc
-        π i = -(π' i) := eq_neg_of_add_eq_zero_left hs
-        _ ≤ 0 := neg_nonpos.mpr (hπ' i)
-    · exact hπ i
-  · apply le_antisymm
-    · calc
-        π' i = -(π i) := eq_neg_of_add_eq_zero_right hs
-        _ ≤ 0 := neg_nonpos.mpr (hπ i)
-    · exact hπ' i
-
-/-- The requested part of a prefix tail request is a zero-prefix tail request. -/
-private theorem productDemand_tail_zero {p : Fin m} {ρ : Space p.val}
-    {R : PacketRequest m n k b} (hR : PrefixTailRequest p ρ R) :
-    ZeroPrefixTailRequest p ρ (tailRequested p ρ R) := by
-  refine ⟨fun sign α hα => ?_, fun t ht => ⟨(hR.2 t ht).1, fun l hl hz =>
-    ((hR.2 t ht).2 l hl).trans hz⟩⟩
-  simp only [tailRequested, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hα
-  rcases hα with hα | hα | hα
-  · exact hR.1 sign α hα
-  · cases hα
-    exact le_rfl
-  · cases hα
-    exact le_rfl
-
-/-- A zero-prefix demand for `π` is one for `π + π'` when both prefixes are nonnegative. -/
-private theorem productDemand_zero_left {p : Fin m} {π π' : Space p.val}
-    {R : PacketRequest m n k b} (hπ : ∀ i, 0 ≤ π i) (hπ' : ∀ i, 0 ≤ π' i)
-    (h : ZeroPrefixTailRequest p π R) : ZeroPrefixTailRequest p (π + π') R := by
-  refine ⟨h.1, fun t ht => ⟨(h.2 t ht).1, fun l hl hz => ?_⟩⟩
-  exact (h.2 t ht).2 l hl (productDemand_sum_zero hπ hπ' hz).1
-
-/-- A zero-prefix demand for `π'` is one for `π + π'` when both prefixes are nonnegative. -/
-private theorem productDemand_zero_right {p : Fin m} {π π' : Space p.val}
-    {R : PacketRequest m n k b} (hπ : ∀ i, 0 ≤ π i) (hπ' : ∀ i, 0 ≤ π' i)
-    (h : ZeroPrefixTailRequest p π' R) : ZeroPrefixTailRequest p (π + π') R := by
-  refine ⟨h.1, fun t ht => ⟨(h.2 t ht).1, fun l hl hz => ?_⟩⟩
-  exact (h.2 t ht).2 l hl (productDemand_sum_zero hπ hπ' hz).2
-
-/-- A union of zero-prefix tail requests is a zero-prefix tail request. -/
-private theorem productDemand_union_zero {p : Fin m} {ρ : Space p.val}
-    {X Y : PacketRequest m n k b} (hX : ZeroPrefixTailRequest p ρ X)
-    (hY : ZeroPrefixTailRequest p ρ Y) : ZeroPrefixTailRequest p ρ (unionReq X Y) := by
-  refine ⟨fun sign α hα => ?_, fun t ht => ?_⟩
-  · simp only [unionReq, Finset.mem_union] at hα
-    rcases hα with hα | hα
-    · exact hX.1 sign α hα
-    · exact hY.1 sign α hα
-  · simp only [unionReq, List.mem_append] at ht
-    rcases ht with ht | ht
-    · exact hX.2 t ht
-    · exact hY.2 t ht
 
 /-- Guarded uses pass to the requested part, which keeps the domain uses. -/
 private theorem productDemand_tail_guarded {p : Fin m} {ρ : Space p.val}

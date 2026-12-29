@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BarrierDerivative
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.FreeCorrections
-import Hilbert16.Separation.InwardBias
 import Hilbert16.Separation.Pending.FirstBandCorrection
-import Hilbert16.Separation.Pending.FirstBandLogAnalytic
-import Hilbert16.Separation.TerminalBarrier
 /-!
 At the first band the terminal inward barrier is the biased determination
 barrier, and its complex derivative is given by the chain rule.

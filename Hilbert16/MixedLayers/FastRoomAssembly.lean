@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastGraphBound
 import Hilbert16.MixedLayers.FastInputNorm
-import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastRoomConstants
-import Hilbert16.MixedLayers.FastRoomGap
-import Hilbert16.MixedLayers.FastSeries
+import Hilbert16.OneRateLayers.Pending.LayerMajorantWeights
 import Hilbert16.MixedLayers.Pending.RoomConstants
 import Hilbert16.MixedLayers.Pending.RoomQPos
 import Hilbert16.MixedLayers.Pending.RoomWeights
 import Hilbert16.MixedLayers.Pending.SnormCoeff
-import Hilbert16.MixedLayers.RoomPos
-import Hilbert16.OneRateLayers.Pending.LayerMajorantWeights
 /-!
 # The fast-damping room
 

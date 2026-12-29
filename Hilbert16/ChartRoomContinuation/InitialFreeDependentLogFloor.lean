@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialBoundaryChainBounds
-import Hilbert16.ChartRoomContinuation.InitialBoundaryLinkBounds
-import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryGap
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundarySupply
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
 /-! # A logarithm-gap floor at the start of a dependent block -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -106,8 +97,5 @@ theorem initialFreeDependent_log_floor_exists {m k : ℕ} (F : FlagSignature m k
   have slow := mul_nonneg xPositive.le (Real.exp_pos (u - P.anchor)).le
   change P.referenceLog j u ≤ T / 2 at bracket
   linarith only [bracket, value, slow, towerLarge, towerSq, fTarget]
-
-#print axioms initialFreeDependent_boundary_control_exists
-#print axioms initialFreeDependent_log_floor_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

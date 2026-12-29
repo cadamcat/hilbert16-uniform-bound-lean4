@@ -1,27 +1,7 @@
 import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.InsertedFloor
-import Hilbert16.CleanRoom.PromotedFloor
-import Hilbert16.CleanRoom.Tools.AffineAddedRows
-import Hilbert16.CleanRoom.Tools.InitialPromotionChain
-import Hilbert16.CleanRoom.Tools.InitialResidualShape
-import Hilbert16.CleanRoom.Tools.NormalizedSaturationTrace
 import Hilbert16.CleanRoom.Tools.RawBalancedFloor
-import Hilbert16.CleanRoom.Tools.ResidualBackgroundTrace
-import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.FreeExtensionSaturation
-import Hilbert16.FlagSequences.FreeNodeCounts
-import Hilbert16.FlagSequences.InitialPromotion
-import Hilbert16.FlagSequences.OrdinaryPromotion
-import Hilbert16.FlagSequences.ProtectedBlocks
-import Hilbert16.FlagSequences.ProtectedSaturation
-import Hilbert16.FlagSequences.SaturationProgress
+import Hilbert16.CleanRoom.Tools.InitialPromotionChain
 /-! # The raw one-residual floor with its actual normalized chain
 
 The numerical floor retains its exact single residual, the
@@ -29,7 +9,6 @@ coefficients of the logarithmic chain, and the precise ordinary
 background of each added dependent row. Source:
 `02-flags.tex:159–188`, `05-elimination.tex:103–117,138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.FloorPromotion
@@ -154,6 +133,5 @@ theorem raw_chain_floor (sat : Saturated A.sequence) : Nonempty (RawChainFloor A
     · refine Or.inr ⟨first,fresh,unit,order,?_⟩
       change E.residualLinear.comp (ordinaryCoordinateProjection D.retainedOrdinary) = 0
       rw [linear,ContinuousLinearMap.zero_comp]
-#print axioms raw_chain_floor
 
 end Hilbert16.CleanRoom.FloorPromotion

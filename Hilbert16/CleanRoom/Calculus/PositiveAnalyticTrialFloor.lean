@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
 import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
+import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
 import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The consecutive floor on served analytic trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -56,7 +48,5 @@ theorem exists_floor_of_servedTrials (reference : ControlledPacketTests F b₁ R
     rw [(reference.test i).geometry_backstep]
     exact inReference.trans_le later
   exact transfer i u pastReference past (ray i start inReference ready u later)
-
-#print axioms exists_floor_of_servedTrials
 
 end Hilbert16.CleanRoom.PositiveAnalytic

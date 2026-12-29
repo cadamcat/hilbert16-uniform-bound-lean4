@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Uniform lower thresholds for join costs -/
-
-set_option autoImplicit false
 
 noncomputable section
 

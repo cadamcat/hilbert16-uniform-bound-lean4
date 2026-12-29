@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.ArgsBundle
 import Hilbert16.TerminalAnnuli.LBData
-import Hilbert16.TerminalAnnuli.LBGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ShortAct
-import Hilbert16.TerminalAnnuli.ShortDom
-import Hilbert16.TerminalAnnuli.ShortGraph
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Assembly of letter systems with explicit ties
 
@@ -79,10 +67,6 @@ abbrev lbG2 : RegularGraph (shortPDim L0 hu (k := k) (r := r) + 4)
 /-- The auxiliary values at a first-stage graph point. -/
 def lbVB (x : Space (shortPDim L0 hu (k := k) (r := r) + 4)) : Space nb := fun q =>
   (I.ψB q).eval (lbSysB L0 hu i j nb na (Fin.append x ((shortStage1 L0 hu i j).branch x)))
-
-theorem lbStageB_branch (x : Space (shortPDim L0 hu (k := k) (r := r) + 4)) :
-    (lbStageB L0 hu i j nb na I.Ext I.Ext_open I.ψB I.ψB_reg).branch x =
-      Fin.append ((shortStage1 L0 hu i j).branch x) (lbVB L0 hu i j nb na I x) := rfl
 
 theorem lbG2_branch (x : Space (shortPDim L0 hu (k := k) (r := r) + 4)) :
     (lbG2 L0 hu i j nb na I).branch x =

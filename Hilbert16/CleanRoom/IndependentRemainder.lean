@@ -1,13 +1,8 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SmoothJetNorm
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderComposition
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.TupleJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.TaylorPrecision
 /-! # Taylor error bounds in the independent complex coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -60,7 +55,5 @@ theorem independent_remainder (minimum : ℕ) (op : IsOpen U) (hol : AnalyticOnN
   apply norm_iteratedFDeriv_tuple_le_coordinate_jets openS smooth mem i (Real.exp_pos _).le
   intro j color
   exact derivatives j (List.ofFn color) (by simpa using hi) (by simpa using le)
-
-#print axioms independent_remainder
 
 end Hilbert16.CleanRoom.Calculation

@@ -1,7 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
 /-! # Bounded holomorphic fields under independent contact substitutions -/
 
@@ -104,10 +102,5 @@ theorem contactAnalyticField_real_value {n : ℕ} (r : Fin n → ℝ)
   change (g.value (contactComplexArgumentMap r (complexify x))).re = _
   rw [contactComplexArgumentMap_real r x hx]
   rfl
-
-#print axioms contactComplexArgumentMap_analytic
-#print axioms contactAnalyticField
-#print axioms contactAnalyticField_zero_section
-#print axioms contactAnalyticField_real_value
 
 end Hilbert16.TerminalModels

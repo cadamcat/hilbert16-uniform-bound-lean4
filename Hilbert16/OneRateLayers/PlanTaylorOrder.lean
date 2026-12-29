@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 /-! # Reserving a finite Taylor order in a packet plan
 
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77`.
@@ -45,11 +40,6 @@ theorem raisePlanTaylorOrder_taylorOrder {C : PacketCore Tag F n b}
     {R : PacketRequest m n k b} (P : PlannedPacketRequest C R) (q : ℕ) :
     q ≤ (raisePlanTaylorOrder P q).working.taylorOrder :=
   le_max_right _ _
-
-theorem raisePlanTaylorOrder_working {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (P : PlannedPacketRequest C R) (q : ℕ) :
-    (raisePlanTaylorOrder P q).working =
-      { P.working with taylorOrder := max P.working.taylorOrder q } := rfl
 
 /-- A later extension remains a later extension after its Taylor order is raised. -/
 theorem raisePlanTaylorOrder_later {C : PacketCore Tag F n b}

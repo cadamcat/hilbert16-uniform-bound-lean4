@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.TerminalModels.AnnulusFieldFamily
-import Hilbert16.TerminalModels.AnnulusFramed
 import Hilbert16.TerminalModels.AnnulusMasterField
-import Hilbert16.TerminalModels.ContactClockPowers
 /-! # One frame for every later annulus built on the master field
 
 The ordinary arguments of the master field range over a compact set: the
@@ -271,7 +257,5 @@ theorem master_family_framed {d a : ℕ} {A : PolynomialFieldFamily d a}
       rw [hW]
       rw [Real.norm_eq_abs] at h
       linarith
-
-#print axioms master_family_framed
 
 end Hilbert16.TerminalModels

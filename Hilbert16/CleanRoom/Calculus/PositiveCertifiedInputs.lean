@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveCertifiedKeep
 import Hilbert16.CleanRoom.Calculus.PositiveDerivTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Inputs, rates and readiness carried to a certified test
 
 Tests on the same packet path have the same inputs and rates, so a terminal isolation whose next test runs on the path
@@ -15,7 +9,6 @@ response has the inputs of its seed family. Points ready at the levels `q` are e
 rate and gap expressions, as the certified families ask of their points.
 Source: `02-flags.tex:288–336`; `03-separation.tex:78–112,1335–1354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,10 +40,5 @@ theorem eventually_ready_of_levels {P : ℕ → FreePath F} {u : ℕ → ℝ}
   obtain ⟨q₀, hq₀⟩ := exists_level_ready (F := F) rateGap
   filter_upwards [eventually_ge_atTop ⌈q₀⌉₊] with q hq
   exact hq₀ q ((Nat.le_ceil q₀).trans (by exact_mod_cast hq)) (P q) (u q) (ready q)
-
-#print axioms input_eq_of_samePacketPath
-#print axioms input_eq_of_sameInputs
-#print axioms rate_eq_of_sameInputs
-#print axioms eventually_ready_of_levels
 
 end Hilbert16.CleanRoom

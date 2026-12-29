@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateGapScaling
-import Hilbert16.ExponentialMonomial.Pending.FringeDeterminationBudget
 import Hilbert16.ExponentialMonomial.Pending.FringeScaleLowerBound
-import Hilbert16.ExponentialMonomial.Pending.RateGapBudgetSmall
-import Hilbert16.ExponentialMonomial.ScaleModulus
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateGapScaling
 /-! # Exponential decay of the actual adjacent scale differences -/
 
 noncomputable section

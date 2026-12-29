@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.HeightBounds
 import Hilbert16.FlagSequences.UniformBackgrounds
-import Hilbert16.Separation.Flags
 import Hilbert16.Separation.HeightBlocks
 /-!
 # Finite exponential envelopes for background variations
@@ -106,9 +101,5 @@ theorem background_exponential_envelope {m k : ℕ} {F : FlagSignature m k}
             (Real.exp_log (V.positive t.1 t.2 i)).symm
           _ ≤ Real.exp (Real.exp (X t)) := Real.exp_le_exp.mpr hlog
   exact aux (m - i.val) i rfl
-
-#print axioms exp_iterate_mono_count
-#print axioms eventually_affine_le_exp
-#print axioms background_exponential_envelope
 
 end Hilbert16.FlagSequences

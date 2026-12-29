@@ -1,36 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The common ordinary limiting germs of positive retested slots -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -71,36 +43,5 @@ theorem SameStage.zero_coefficients {sub : ℕ → ℕ} {compare : Fin (E.d + 1)
   change ((fun t : Space D.n => (W.value t : ℂ)) : Germ (𝓝 D.b) ℂ) =
     ((fun t : Space D.n => (U.value (t ∘ p.ordinary) : ℂ)) : Germ (𝓝 D.b) ℂ)
   exact Germ.coe_eq.mpr (limits.mono fun _ eq => congrArg Complex.ofReal eq)
-
-#print axioms SameStage.zero_coefficients
-
-/-- A fixed implication between the slot comparisons can be applied
-on the current charts and at each matched earlier position.
-Source: `04-calculus.tex:1121–1133`. -/
-theorem Chronological.of_slot_implication {sub : ℕ → ℕ} {before after : SlotComparison source}
-    (prior : p.Chronological sub before)
-    (imp : ∀ (U W : ScheduledPreparedEndpoint source) (g : ScheduledPreparedRetention U W) i,
-      before U W g i → after U W g i) :
-    p.Chronological sub after := by
-  obtain ⟨stage, passive, skip, bound, selected, matched⟩ := prior
-  refine ⟨⟨stage.strict, stage.anchors, stage.clock, stage.common,
-    fun i => imp E D p i (stage.arrays i)⟩, passive, skip, bound, selected, ?_⟩
-  apply matched.imp
-  intro old new pair
-  obtain ⟨g, seq, stage, slots, instruction, clock, deep, inputs⟩ := pair
-  exact ⟨g, seq, ⟨stage.strict, stage.anchors, stage.clock, stage.common,
-    fun i => imp old.before new.before g i (stage.arrays i)⟩, slots, instruction, clock, deep, inputs⟩
-
-/-- An exact signed retest also gives the ordinary limiting comparisons
-along the same selected recipe.
-Source: `04-calculus.tex:1090–1101,1121–1133`. -/
-theorem Chronological.zero_coefficients {sub : ℕ → ℕ} (prior : p.Chronological sub) :
-    p.Chronological sub (fun _ _ g => g.zeroCoefficients) := by
-  refine prior.of_slot_implication fun _ _ g i arrays side => ?_
-  have coeff := arrays.1 side 0
-  rw [show raiseExponent g.node 0 = 0 from (raiseExponentAdd g.node).map_zero] at coeff
-  exact coeff
-
-#print axioms Chronological.zero_coefficients
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

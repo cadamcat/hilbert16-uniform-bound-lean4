@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CentreComparison
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.LogBranchJets
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.TaylorProducts
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # One root for each complex input in the first band
 
 In the first band all sheets carry the real determination of the old chart, and the sheets of different
@@ -16,7 +8,6 @@ which has almost the given complex value at the height of the input. The Taylor 
 agree far inside the ball where the old equations have a single zero, so the root is unique.
 Source: `04-calculus.tex:95–109,664–669,825–855,889–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -252,22 +243,6 @@ theorem curveRoot_unique_cross (n k M broad : ℕ) (orders : broad + 2 ≤ M) {p
   rw [sub_self, norm_zero]
   positivity
 
-/-- Two recorded roots of one determination whose curves have almost the same complex values, and near free
-logarithms, are equal. Source: `04-calculus.tex:825–855,889–939`. -/
-theorem curveRoot_unique (n k M broad : ℕ) (orders : broad + 2 ≤ M) {power K ρ : ℝ} (power0 : 0 ≤ power) (K1 : 1 ≤ K)
-    (ρ0 : 0 ≤ ρ) :
-    ∃ height : ℝ, 0 < height ∧ ∀ {Tag : Type} {m q : ℕ} {F : FlagSignature m k} (X : CentreScheme F n q),
-      X.order = M → X.broad = broad → X.power = power → X.height ≤ height → X.Regular K →
-      ∀ (E : Fin q → LiftedFunction Tag ((n + q) + k)) (t : Tag) (w : ComplexSpace (n + k)) (x₀ x₁ : ComplexSpace q)
-        (v₀ v₁ size₀ size₁ : ℝ) (γ₀ γ₁ : ℝ → Space (n + k)), v₁ ≤ v₀ → CurveRoot X E t w x₀ v₀ size₀ γ₀ →
-        CurveRoot X E t w x₁ v₁ size₁ γ₁ → (∀ l, |γ₁ 0 (Fin.natAdd n l) - γ₀ 0 (Fin.natAdd n l)| ≤ 1) →
-        (∀ l, ‖realTaylor M (fun t => (γ₁ t (Fin.natAdd n l) : ℂ)) 0 v₁ -
-          realTaylor M (fun t => (γ₀ t (Fin.natAdd n l) : ℂ)) 0 v₀‖ ≤
-            ρ * v₀ ^ M * Real.exp (power * γ₀ 0 (Fin.natAdd n l))) → x₀ = x₁ := by
-  obtain ⟨height, height0, unique⟩ := curveRoot_unique_cross n k M broad orders power0 K1 ρ0
-  exact ⟨height, height0, fun X order_ broad_ power_ height_ regular E t w x₀ x₁ v₀ v₁ size₀ size₁ γ₀ γ₁ le root₀ root₁ =>
-    unique X order_ broad_ power_ height_ regular E E t t w x₀ x₁ v₀ v₁ size₀ size₁ γ₀ γ₁ le root₀ root₁ root₁.zero⟩
-
 /-- A first-band root is a zero of its equations. -/
 theorem FirstBandRoot.zero {X : CentreScheme F n q} {E : Fin q → LiftedFunction Tag ((n + q) + k)} {t : Tag}
     {w : ComplexSpace (n + k)} {x : ComplexSpace q} (h : FirstBandRoot X E t w x) : ZeroAt E t w x := by
@@ -350,11 +325,5 @@ theorem firstBandRoot_unique (n k M broad : ℕ) (orders : broad + 2 ≤ M) {pow
   obtain ⟨height, height0, unique⟩ := firstBandRoot_unique_cross n k M broad orders power0 K1
   exact ⟨height, height0, fun X order_ broad_ power_ height_ regular E t w x x' h h' =>
     unique X order_ broad_ power_ height_ regular E E t t w x x' h h' h'.zero h.zero⟩
-
-#print axioms FarCurve.rescale
-#print axioms curveRoot_unique_cross
-#print axioms curveRoot_unique
-#print axioms firstBandRoot_unique_cross
-#print axioms firstBandRoot_unique
 
 end Hilbert16.CleanRoom

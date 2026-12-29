@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.DivergentKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.StableRoom.Kernel
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteStableLibrary
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableBoundaryReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableFastTimeOperation
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableGraphRooms
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableLargeCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualTransfer
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalModels.StableCoordinates
 /-! # Divergent stable reductions retaining concrete plan sources
 
 The residual library is the canonical one. Its concrete plan is kept on
@@ -32,7 +10,6 @@ Source: 07-regular.tex:41–45,119–129; 10-terminal.tex:890–945,973–1029;
 11-counting.tex:724–778,838–871; 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -96,32 +73,6 @@ theorem stable_large_clock_forward_residual_source {a : ℕ} {K : ScalarKernel a
   rw [hlayout]
   exact ⟨hq, hn.2.2.trans (half_lt_self Q.room.amp_pos), hparam⟩
 
-/-- Project the concrete plans on the same selected library. -/
-theorem stable_large_clock_concrete_residual_source {a : ℕ} {K : ScalarKernel a} {S : StableSpec}
-    (C : StableCertificate K S) (sequence : ℕ → Space a)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (v : ℝ) (η : Space S.ordinaryDimension)
-    (input_limit : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop (𝓝 v))
-    (parameter_limit : Tendsto (fun n => (C.layout (sequence n)).2.2) atTop (𝓝 η)) :
-    ∃ (b : StableResidualField S η) (Q : StableResidualSource b) (A : ℝ), 0 < A ∧
-      PrimitiveLibraryConcretePlanSources Q.library ∧
-      ∃ op : BoundedAnalyticOperation (S.ordinaryDimension + 1 + 1),
-        (∀ x ∈ K.domain, A ≤ (C.layout x).1 →
-          stableInverseClockArguments C x ∈ Metric.ball op.center op.radius →
-          op.value (stableInverseClockArguments C x) = K.solution x (A / (C.layout x).1)) ∧
-        Tendsto (fun n => stableInverseClockArguments C (sequence n)) atTop (𝓝 op.center) ∧
-        Tendsto (fun n => (C.layout (sequence n)).1 - A) atTop atTop ∧
-        Tendsto (fun n => stableResidualParameter (C.layout (sequence n)).2.2
-          (A / (C.layout (sequence n)).1)) atTop (𝓝 (stableResidualParameter η 0)) ∧
-        Tendsto (fun n => K.solution (sequence n) (A / (C.layout (sequence n)).1)) atTop
-          (𝓝 (v * Real.exp (-A))) ∧
-        |v * Real.exp (-A)| < Q.room.amp ∧
-        ∀ᶠ n in atTop, stableResidualArguments C A (sequence n) ∈ Q.room.kernel.domain := by
-  obtain ⟨b, Q, A, hA, forward, residual⟩ :=
-    stable_large_clock_forward_residual_source C sequence admitted large v η input_limit parameter_limit
-  exact ⟨b, Q, A, hA, forward.concretePlans, residual⟩
-
 theorem stable_large_clock_forward_normalized_call {a : ℕ} {K : ScalarKernel a} {S : StableSpec}
     (C : StableCertificate K S) (sequence : ℕ → Space a)
     (admitted : ∀ n, sequence n ∈ K.domain)
@@ -169,31 +120,6 @@ theorem stable_large_clock_forward_normalized_call {a : ℕ} {K : ScalarKernel a
     hargs.eventually (Metric.ball_mem_nhds _ op.radius_positive)] with n hn hq hop
   exact ⟨hn, hop, stable_residual_transfer_identity C b Q A hA.le
     (sequence n) (admitted n) hq hn⟩
-
-/-- Project the concrete plans on the same selected library. -/
-theorem stable_large_clock_concrete_normalized_call {a : ℕ} {K : ScalarKernel a} {S : StableSpec}
-    (C : StableCertificate K S) (sequence : ℕ → Space a)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (v : ℝ) (η : Space S.ordinaryDimension)
-    (input_limit : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop (𝓝 v))
-    (parameter_limit : Tendsto (fun n => (C.layout (sequence n)).2.2) atTop (𝓝 η)) :
-    ∃ (b : StableResidualField S η) (Q : StableResidualSource b) (A : ℝ), 0 < A ∧
-      PrimitiveLibraryConcretePlanSources Q.library ∧
-      ∃ op : BoundedAnalyticOperation (S.ordinaryDimension + 1 + 1),
-        (∀ x ∈ K.domain, A ≤ (C.layout x).1 →
-          stableInverseClockArguments C x ∈ Metric.ball op.center op.radius →
-          op.value (stableInverseClockArguments C x) = K.solution x (A / (C.layout x).1)) ∧
-        Tendsto (fun n => stableInverseClockArguments C (sequence n)) atTop (𝓝 op.center) ∧
-        Nonempty (LargeTerminalCallRoom Q.call
-          (fun n => stableResidualArguments C A (sequence n))) ∧
-        ∀ᶠ n in atTop, stableResidualArguments C A (sequence n) ∈ Q.room.kernel.domain ∧
-          stableInverseClockArguments C (sequence n) ∈ Metric.ball op.center op.radius ∧
-          Q.room.kernel.transfer (stableResidualArguments C A (sequence n)) =
-            K.transfer (sequence n) := by
-  obtain ⟨b, Q, A, hA, forward, residual⟩ :=
-    stable_large_clock_forward_normalized_call C sequence admitted large v η input_limit parameter_limit
-  exact ⟨b, Q, A, hA, forward.concretePlans, residual⟩
 
 theorem stable_large_clock_forward_boundary_reduction {a : ℕ} {K : ScalarKernel a} {S : StableSpec}
     (C : StableCertificate K S) (sequence : ℕ → Space a)
@@ -263,23 +189,6 @@ theorem stable_large_clock_forward_boundary_reduction {a : ℕ} {K : ScalarKerne
     change Nonempty (TerminalCallSequenceRegime (stableResidualGraphCall Q) z)
     exact ⟨.large newRoom⟩
 
-/-- Project the concrete plans on the same selected library. -/
-theorem stable_large_clock_concrete_boundary_reduction {a : ℕ} {K : ScalarKernel a} {S : StableSpec}
-    (C : StableCertificate K S) (sequence : ℕ → Space a)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (v : ℝ) (η : Space S.ordinaryDimension)
-    (input_limit : Tendsto (fun n => (C.layout (sequence n)).2.1) atTop (𝓝 v))
-    (parameter_limit : Tendsto (fun n => (C.layout (sequence n)).2.2) atTop (𝓝 η))
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence, R.rewriting.callCount = 1 ∧
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) := by
-  obtain ⟨R, count, forward, regimes⟩ :=
-    stable_large_clock_forward_boundary_reduction C sequence admitted large v η input_limit parameter_limit words
-  exact ⟨R, count, fun j => (forward j).concretePlans, regimes⟩
-
 /-- A divergent original stable clock has a one-call reduction whose library
 keeps its concrete plan and whose regime is the actual large chamber.
 Source: 07-regular.tex:41–45; 10-terminal.tex:846–945,973–1029;
@@ -318,24 +227,5 @@ theorem stable_large_clock_forwardPlan_source_reduction {a : ℕ} {K : ScalarKer
     admissible := B.admissible
     alternative := B.alternative }
   exact ⟨R, hcount, hsources, hregimes⟩
-
-/-- Project the concrete plans on the same selected library. -/
-theorem stable_large_clock_concretePlan_source_reduction {a : ℕ} {K : ScalarKernel a}
-    {S : StableSpec} (C : StableCertificate K S) (sequence : ℕ → Space a)
-    (admitted : ∀ n, sequence n ∈ K.domain)
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence, R.rewriting.callCount = 1 ∧
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) := by
-  obtain ⟨R, count, forward, regimes⟩ :=
-    stable_large_clock_forwardPlan_source_reduction C sequence admitted large words
-  exact ⟨R, count, fun j => (forward j).concretePlans, regimes⟩
-
-#print axioms stable_large_clock_forward_residual_source
-#print axioms stable_large_clock_forward_normalized_call
-#print axioms stable_large_clock_forward_boundary_reduction
-#print axioms stable_large_clock_forwardPlan_source_reduction
 
 end Hilbert16.RawPackets

@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationAssembly
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Original
+import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationAssembly
 /-! # Affine constraints of the ordinary chart tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -104,8 +96,5 @@ theorem initialSelectedOrdinary_affine_and_zero
       rw [row, preserves (M e) (fun w => sub_eq_zero.mp ((row (T.ordinary.value w) e).symm.trans (oldRows w e))),
         sub_self]
     exact ⟨newRows, fun u => U.real_agreement u (realDomain u) ▸ newRows (u : ℂ)⟩
-
-#print axioms originalAuxiliaryInterpolation_preservesAffine
-#print axioms initialSelectedOrdinary_affine_and_zero
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

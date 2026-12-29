@@ -1,12 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialAffineGapSpeed
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.TowerCompare
+import Hilbert16.Blueprint.FreeRuleData
 /-! # The relative speed at a dependent-to-free transition -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -128,8 +124,5 @@ theorem initialPath_dependent_free_relative_gap_exists
     freeNonnegative bg bgRate freeGap freeSpeed
   exact (initialPath_affine_relative_gap P i j lead smooth gap control).trans
     (mul_le_mul_of_nonneg_left (ordered _ _ leadOrder) (by norm_num))
-
-#print axioms initialPath_dependent_free_affine_control_exists
-#print axioms initialPath_dependent_free_relative_gap_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

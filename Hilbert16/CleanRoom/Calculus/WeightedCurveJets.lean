@@ -1,11 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ImplicitRoots.Frames
 import Hilbert16.ImplicitRoots.RealJets
 /-! # Finite chain rules with coordinate-dependent path weights -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -66,36 +64,5 @@ theorem weightedCurveJet_le (F : CoordFrame W ι)
     (derivative c.length (c.length_pos positiveOrder) c.length_le)
 
 open Hilbert16.Blueprint Set
-
-private theorem scalarJet_eq_dirJet {n : ℕ} (word : List (ComplexDerivativeSlot n))
-    (f : ComplexSpace n → ℂ) :
-    complexIndependentJet word f = dirJet (word.map (complexFrame n).vec) f := by
-  induction word with
-  | nil => rfl
-  | cons a word ih => simp only [complexIndependentJet, List.map_cons, dirJet, ih, complexFrame]
-
-/-- The old representative's independent jets give the weighted bound
-for one actual vertical derivative. Source: `04-calculus.tex:588–605,856–869`. -/
-theorem weightedComplexCurve_realJet_le {n : ℕ}
-    {f : ℝ → ComplexSpace n} {g : ComplexSpace n → ℂ} {t : ℝ} {a : ℕ}
-    (positive : 0 < a) (curve : ContDiffAt ℝ a f t)
-    {D : Set (ComplexSpace n)} (domain : IsOpen D) (target : f t ∈ D)
-    (smooth : ContDiffOn ℝ a g D)
-    (weight : ComplexDerivativeSlot n → ℝ) {K : ℝ}
-    (pathJet : ∀ r, 1 ≤ r → r ≤ a → ∀ i,
-      |(complexFrame n).coord i (iteratedFDeriv ℝ r f t (fun _ => 1))| ≤ weight i)
-    (derivative : ∀ r, 1 ≤ r → r ≤ a → ∀ word : Fin r → ComplexDerivativeSlot n,
-      (∏ k, weight (word k)) * ‖complexIndependentJet (List.ofFn word) g (f t)‖ ≤ K) :
-    ‖realJet a (g ∘ f) t‖ ≤
-      (∑ c : OrderedFinpartition a, (Fintype.card (ComplexDerivativeSlot n) : ℝ) ^ c.length) * K := by
-  simpa only [realJet, ← iteratedDeriv_eq_iterate, iteratedDeriv_eq_iteratedFDeriv] using
-    weightedCurveJet_le (complexFrame n) positive curve (smooth.contDiffAt (domain.mem_nhds target))
-      weight pathJet (fun r hr hle word => by
-        rw [← dirJet_ofFn domain smooth (complexFrame n).vec word hle target, ← scalarJet_eq_dirJet]
-        exact derivative r hr hle word)
-
-#print axioms weightedFrame_apply_le
-#print axioms weightedCurveJet_le
-#print axioms weightedComplexCurve_realJet_le
 
 end Hilbert16.CleanRoom

@@ -1,84 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularNativeMarkedData
-import Hilbert16.CleanRoom.Calculus.AngularOwnAnswerReceipt
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.ForwardAnswersRead
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
 import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.PreparedReplyClassRooms
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCanonicalRecord
-import Hilbert16.CleanRoom.Calculus.PreparedWindowCertify
-import Hilbert16.CleanRoom.Calculus.PreparedWindowDatum
-import Hilbert16.CleanRoom.Calculus.PreparedWindowHistories
-import Hilbert16.CleanRoom.Calculus.PreparedWindowInside
-import Hilbert16.CleanRoom.Calculus.PreparedWindowListedAngular
-import Hilbert16.CleanRoom.Calculus.PreparedWindowReadyContinuation
-import Hilbert16.CleanRoom.Calculus.PreparedWindowRebase
-import Hilbert16.CleanRoom.Calculus.PreparedWindowStarts
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedWindowWords
 import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledReadyFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledShortFirst
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowMember
-import Hilbert16.CleanRoom.Calculus.ScheduledWorkingPlans
-import Hilbert16.CleanRoom.Calculus.SelectedSharedPreparedList
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFrameContinuation
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawLocalWindowLift
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawTrackedLiftFirst
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
-import Hilbert16.CleanRoom.Tools.JointLawZeroCoefficients
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.Calculus.ScheduledShortFirst
 /-! # The marked read of a positive member on a common ordinary room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -197,7 +123,5 @@ theorem FiniteListLaw.markedRead_of_commonRoom (law : FiniteListLaw V near order
     certifiedBoundedThrough_of_localLifts within later targets probes order coherence lifts,
     fun hm symbols minimum => insideCoreMark_of_windowHistoriesWith (minimum := minimum) later targets probes
       order coherence window backgroundJets lifts hm S (fun _ => symbols)⟩
-
-#print axioms FiniteListLaw.markedRead_of_commonRoom
 
 end Hilbert16.CleanRoom.JointGrowth

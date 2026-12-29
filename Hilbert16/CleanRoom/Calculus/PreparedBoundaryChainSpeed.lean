@@ -1,9 +1,7 @@
 import Hilbert16.CleanRoom.Calculus.PreparedFreeBoundaryRelative
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 import Hilbert16.CleanRoom.Calculus.PreparedLeadingLower
 /-! # The real relative gap across a leading chain -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -55,27 +53,5 @@ theorem freeBoundary_rateBounds_of_leadingChain {a C K : ℝ}
   refine ⟨freeBoundary_relative_gap_speed yOne offset valueBound (ready d le_rfl).2 tower.2.2, ?_⟩
   rw [← Real.exp_add, show f d / 4 + f d / 4 = f d / 2 by ring] at formal
   linarith only [formal]
-
-/-- The tower's logarithmic speed pays the relative boundary comparison.
-Source: `02-flags.tex:327–336,449–467`. -/
-theorem freeBoundary_relativeSpeed_of_leadingChain {a C K : ℝ}
-    (ha : 0 < a) (Cnonneg : 0 ≤ C) (hK : 0 < K) (N : ℕ) :
-    ∃ floor : ℝ, ∀ u v x : ℝ, floor ≤ u → 1 ≤ v → 0 ≤ x →
-      v ≤ K * u * (1 + Real.log u) ^ N →
-      ∀ (d : ℕ) (f s : ℕ → ℝ),
-        (∀ j ≤ d, max 1 (2 * Real.log (8 / a)) ≤ f j ∧ 1 ≤ s j) →
-        (a * Real.exp u ≤ f 0 ∧ f 0 ≤ C * Real.exp u) →
-        (a * (Real.exp u * v) ≤ s 0 ∧ s 0 ≤ C * Real.exp u * v) →
-        (∀ j < d, (a * Real.exp (f j) ≤ f (j + 1) ∧ f (j + 1) ≤ C * Real.exp (f j)) ∧
-          (a * (Real.exp (f j) * s j) ≤ s (j + 1) ∧ s (j + 1) ≤ C * Real.exp (f j) * s j)) →
-        let Y := (Real.exp^[d]) (Real.exp u ^ 2)
-        let W := freeBoundaryTowerDerivative (Real.exp u) v d
-        (2 * Y * W + x - s d) / (Y ^ 2 + x - f d) ≤ 4 * s d := by
-  obtain ⟨floor, serve⟩ := freeBoundary_rateBounds_of_leadingChain ha Cnonneg hK N
-  refine ⟨floor, fun u v x late vOne offset vBound d f s ready first firstSpeed step => ?_⟩
-  exact (serve u v x late vOne offset vBound d f s ready first firstSpeed step).1
-
-#print axioms freeBoundary_rateBounds_of_leadingChain
-#print axioms freeBoundary_relativeSpeed_of_leadingChain
 
 end Hilbert16.CleanRoom

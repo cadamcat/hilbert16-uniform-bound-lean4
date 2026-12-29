@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialMatchedBufferedAlignedSide
 import Hilbert16.ChartRoomContinuation.InitialMatchedBufferedCloseSide
 import Hilbert16.ChartRoomContinuation.InitialPastHalfOriginalSide
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
+import Hilbert16.ChartRoomContinuation.InitialMatchedBufferedAlignedSide
 /-! # The buffered upper edge at a matched chart sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -63,7 +52,5 @@ theorem initialMatchedChart_below_admissible_power_upper
       ⟨inside, le_of_not_gt (fun h => close (.inr h)), le_of_not_ge (fun h => close (.inl h))⟩
     exact initialMatchedChart_below_buffered_upper_of_aligned_side E T rooms inside bufferLe
       G rate reference compatible (aligned sign j near)
-
-#print axioms initialMatchedChart_below_admissible_power_upper
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

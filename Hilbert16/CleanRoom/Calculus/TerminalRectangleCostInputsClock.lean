@@ -1,36 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalTubeTaylorClock
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.FirstChildRealTaylor
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.RectangleJoinCosts
-import Hilbert16.Separation.RectangleSmallReferenceCosts
-import Hilbert16.Separation.ReferenceChildRates
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SmallReferenceTaylor
-import Hilbert16.Separation.SourceGeometry
+import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
 /-! # Clock bounds of the rectangle source preparations
 
 Source: `03-separation.tex:959–1058,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -484,14 +457,5 @@ theorem exists_joinSource_preceding_reference_bound_clockWithin (Q : CoupledQuan
   exact (mul_le_mul_of_nonneg_left (hjoin i j (previousLevel p hp) z.re hu hready hjprev)
     G.sourcePrecision_positive.le).trans
     ((mul_le_mul_of_nonneg_right (G.source_cost i sign q) hnonneg).trans hcost)
-
-#print axioms exists_dependent_leading_value_threshold_clockWithin
-#print axioms exists_dependent_child_log_rate_threshold_clockWithin
-#print axioms exists_band_dependent_first_child_real_error_threshold_clockWithin
-#print axioms exists_small_reference_real_error_threshold_clockWithin
-#print axioms exists_rate_ratio_half_gap_threshold_clockWithin
-#print axioms exists_active_cutoffSource_cost_threshold_clockWithin
-#print axioms exists_joinCost_antitone_threshold_clockWithin
-#print axioms exists_joinSource_preceding_reference_bound_clockWithin
 
 end Hilbert16.CleanRoom

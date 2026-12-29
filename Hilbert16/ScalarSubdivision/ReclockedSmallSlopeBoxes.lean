@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.GuardedInnerExtensions
 import Hilbert16.ScalarSubdivision.ReclockedUniformBoxes
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # Actual small-slope inner boxes in a compatible Euler clock -/
 
 noncomputable section
@@ -53,7 +42,5 @@ theorem exists_reclockedSmallSlopeInnerBox (C : RegularCriticalBranch P B n θ) 
     horder, hradius⟩
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_reclockedSmallSlopeInnerBox
 
 end Hilbert16.ScalarSubdivision

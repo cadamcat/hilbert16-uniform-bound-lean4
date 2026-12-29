@@ -1,34 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabelGerms
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SolvedMarkGerms
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
+import Hilbert16.CleanRoom.Calculus.ChartBarrier
+import Hilbert16.CleanRoom.Calculus.RecordedGraph
+import Hilbert16.CleanRoom.Calculus.SeriesLabelGerms
+import Hilbert16.CleanRoom.Calculus.SheetGraph
+import Hilbert16.CleanRoom.Calculus.RootCore
 /-! # The recorded first-sheet mark and the central raw
 
 Every recorded first sheet has the one real determination of the
@@ -37,7 +13,6 @@ of two represented first sheets. At later depths the root normalization
 leaves the old raw functions used by the label rules.
 Source: `04-calculus.tex:90–109,223–241,675–687,905–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -109,9 +84,6 @@ theorem rootSeries_readsAtMarks (sheets : SheetsAtMarks H.graph V V')
     (fun c => sameGerms_of_bands fun a => old _ _ (readsAtMarks_bands (equations c)) r a)
     (fun s => old _ _ symbols r s) core
   exact ⟨raws, backgrounds, core⟩
-
-#print axioms SheetGraph.first_representative_mark
-#print axioms rootSeries_readsAtMarks
 
 end Series
 

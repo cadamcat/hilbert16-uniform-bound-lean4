@@ -1,24 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorDisks
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.ChartRoomContinuation.AuxiliaryChartGeometryFamily
 import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartGeometryFamily
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartPathDerivBound
 import Hilbert16.OneRateLayers.PathSupply.Pending.LateOrdinaryTest
-import Hilbert16.PackageProofs.RetainedContours.Construction.StartRestrictedGeometry
 /-! # Controlled test families along a selected chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -463,8 +450,5 @@ theorem ChartPathContext.exists_retainedChartTest
   exact ⟨B, S, late, threshold, start, path, value, input, chart, epsilon.trans kept.1,
     fun sign j => by rw [rooms]; exact kept.2 sign j,
     fun sign j => (det sign j).trans (heq_of_eq (oldDet sign j).symm), range, logs⟩
-
-#print axioms ChartPathContext.exists_auxiliaryChartTestFamily
-#print axioms ChartPathContext.exists_retainedChartTest
 
 end Hilbert16.OneRateLayers.PathSupply

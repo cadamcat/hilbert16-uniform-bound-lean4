@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamiliesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
+import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.JoinDecay
+import Hilbert16.CleanRoom.Calculus.SolvedBackgroundDomains
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -30,38 +14,7 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
 namespace Packages
 
-/-- Construct the exponential ordinary probes with uniform finite-jet bounds
-on their full forward domains, and carry out the finite first-leaf calculation
-with jointly selected collars, residual precisions, source bounds and safe
-left columns. The resulting constants are common over each anchor family.
-Choose or restrict the finite histories together; arbitrary previously chosen
-pointwise witnesses need not have common requests or bounds. Later smaller
-ordinary rooms are used only after each individual path returns to them.
-Source: 03-separation.tex:1128–1166,1198–1209,1288–1299,1335–1427. -/
-theorem separation_first_leaf_probe_families (C : PacketCore Tag F n b) (D : PacketData C)
-    (ν : Retest.FlagExponent m) (first : FirstPairedExponent C ν)
-    (construct : FirstLeafIsolationConstruction C D ν) :
-    ∃ V : PacketPathSupply C D, Nonempty (FirstLeafProbeSupply V ν) := by
-  exact Hilbert16.PackageProofs.FirstLeafProbeFamilies.separation_first_leaf_probe_families_proof C D ν first construct
-
 end Packages
-
-/-- Terminal comparison on the actual open probe room gives equality of the
-paired germs at exactly the original first exponent. -/
-theorem first_leaf_probe_germ_comparison {V : PacketPathSupply C D}
-    {ν : Retest.FlagExponent m} (S : FirstLeafProbeSupply V ν) :
-    (C.tree.array true).coeff ν = (C.tree.array false).coeff ν := by
-  have h := terminal_germ_comparison S.toTerminalProbeSupply
-  simpa only [Function.update_eq_self, exponentOfCoordinates_coordinates] using h
-
-/-- Finite first-leaf isolation, common probes and the terminal maximum
-principle compose to identify the two actual ordinary analytic germs. -/
-theorem first_leaf_lateral_germs (D : PacketData C) {ν : Retest.FlagExponent m}
-    (first : FirstPairedExponent C ν) :
-    (C.tree.array true).coeff ν = (C.tree.array false).coeff ν := by
-  obtain ⟨V, ⟨S⟩⟩ := Packages.separation_first_leaf_probe_families C D ν first
-    (first_leaf_isolation_construction first)
-  exact first_leaf_probe_germ_comparison S
 
 /-- Values of two representatives of the same lifted function coincide
 at the same independent input. -/
@@ -118,13 +71,5 @@ theorem FirstLeafIsolation.normalized_at_target {V : PacketPathSupply C D}
     exact heq.trans (RepresentativeAt.value_cast_function eqn (T.logarithm q j))
   rw [I.normalization true z inner domain r L]
   simp only [PacketTargets.normalizedValue, PacketTargets.actualValue, hr, hL]
-
-#print axioms first_leaf_isolation_construction
-#print axioms Packages.separation_first_leaf_probe_families
-#print axioms first_leaf_probe_germ_comparison
-#print axioms first_leaf_lateral_germs
-#print axioms RepresentativeAt.value_eq_of_eq
-#print axioms RepresentativeAt.value_cast_function
-#print axioms FirstLeafIsolation.normalized_at_target
 
 end Hilbert16.Blueprint

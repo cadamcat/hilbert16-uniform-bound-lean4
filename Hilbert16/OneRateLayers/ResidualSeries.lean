@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalIndex
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.FormalSeriesCoefficient
 import Hilbert16.OneRateLayers.Pending.ParamDerivCoefficient
+import Hilbert16.OneRateLayers.Pending.FormalSeriesCoefficient
 import Hilbert16.OneRateLayers.Pending.RetainedSummable
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # Taylor coefficients of the reduced series
 
@@ -176,49 +158,6 @@ theorem chargeTransform_apply_selected (N : LayerFormalNormalization R) (K J : �
     (x : OneRatePoint S.ordinaryDimension) (Z : ComplexSpace (layerFastDimension S + 1)) :
     chargeTransform N K J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _)) =
       layerSelectedSeries S N.transform (chargeRetained S K) J x Z := rfl
-
-theorem chargeFullDrift_apply_selected (N : LayerFormalNormalization R) (K J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) (Z : ComplexSpace (layerFastDimension S + 1)) :
-    chargeFullDrift N K J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _)) =
-      layerSelectedSeries S N.drift (fun μ => chargeRetained S K μ ∧ 1 ≤ layerLeftCharge S μ) J x Z :=
-  rfl
-
-theorem chargePureTransform_apply_selected (N : LayerFormalNormalization R) (J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) (Z : ComplexSpace (layerFastDimension S + 1)) :
-    chargePureTransform N J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _)) =
-      layerSelectedSeries S N.transform (chargePure S) J x Z := rfl
-
-theorem chargeMixedTransform_apply_selected (N : LayerFormalNormalization R) (K J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) (Z : ComplexSpace (layerFastDimension S + 1)) :
-    chargeMixedTransform N K J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _)) =
-      layerSelectedSeries S N.transform (fun μ => chargeRetained S K μ ∧ ¬ chargePure S μ) J x Z :=
-  rfl
-
-theorem chargeTransform_eq_selected (N : LayerFormalNormalization R) (K J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) :
-    (fun Z : ComplexSpace (layerFastDimension S + 1) =>
-        chargeTransform N K J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _))) =
-      layerSelectedSeries S N.transform (chargeRetained S K) J x := rfl
-
-theorem chargeFullDrift_eq_selected (N : LayerFormalNormalization R) (K J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) :
-    (fun Z : ComplexSpace (layerFastDimension S + 1) =>
-        chargeFullDrift N K J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _))) =
-      layerSelectedSeries S N.drift (fun μ => chargeRetained S K μ ∧ 1 ≤ layerLeftCharge S μ) J x :=
-  rfl
-
-theorem chargePureTransform_eq_selected (N : LayerFormalNormalization R) (J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) :
-    (fun Z : ComplexSpace (layerFastDimension S + 1) =>
-        chargePureTransform N J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _))) =
-      layerSelectedSeries S N.transform (chargePure S) J x := rfl
-
-theorem chargeMixedTransform_eq_selected (N : LayerFormalNormalization R) (K J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) :
-    (fun Z : ComplexSpace (layerFastDimension S + 1) =>
-        chargeMixedTransform N K J x (fun i => Z (Fin.castAdd 1 i)) (Z (Fin.last _))) =
-      layerSelectedSeries S N.transform (fun μ => chargeRetained S K μ ∧ ¬ chargePure S μ) J x :=
-  rfl
 
 /-- Pure indices are retained. -/
 theorem chargeRetained_of_pure (S : LayerSpec) (K : ℕ) {μ : LayerFastIndex S}

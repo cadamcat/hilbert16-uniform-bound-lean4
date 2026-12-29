@@ -1,33 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.Pending.TailRequestedMono
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.Working
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.VerticalPhase
 import Hilbert16.PacketCalculus.PolyAssemblyBase
+import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Tails from band expansions
 
@@ -192,21 +166,6 @@ private theorem unionReq_raiseSideWeight (X Y : PacketRequest m n k b) (W : ℝ)
     unionReq (X.raiseSideWeight W) (Y.raiseSideWeight W) = (unionReq X Y).raiseSideWeight W := by
   simp only [unionReq, PacketRequest.raiseSideWeight, roomInter, max_pair]
 
-private theorem unionReq_zero {i : Fin m} {π : Space i.val} {X Y : PacketRequest m n k b}
-    (hX : ZeroPrefixTailRequest i π X) (hY : ZeroPrefixTailRequest i π Y) :
-    ZeroPrefixTailRequest i π (unionReq X Y) := by
-  refine ⟨?_, ?_⟩
-  · intro sign α hα
-    rw [unionReq_labels, Finset.mem_union] at hα
-    rcases hα with hα | hα
-    · exact hX.1 sign α hα
-    · exact hY.1 sign α hα
-  · intro t ht
-    rw [unionReq_transitions, List.mem_append] at ht
-    rcases ht with ht | ht
-    · exact hX.2 t ht
-    · exact hY.2 t ht
-
 private theorem unionReq_guarded {X Y : PacketRequest m n k b} (hX : TailUsesGuarded X)
     (hY : TailUsesGuarded Y) : TailUsesGuarded (unionReq X Y) := by
   intro u hu hnone
@@ -260,17 +219,6 @@ private theorem joinReqs_taylorOrder (base : PacketRequest m n k b)
   | cons p ps ih =>
     rw [joinReqs_cons]
     exact ih _ (by rw [unionReq_taylorOrder, hbase, hps p ((List.mem_cons_self : p ∈ p :: ps)), max_self])
-      (fun q hq => hps q (List.mem_cons_of_mem p hq))
-
-private theorem joinReqs_zero {i : Fin m} {π : Space i.val} (base : PacketRequest m n k b)
-    (ps : List (PacketRequest m n k b)) (hbase : ZeroPrefixTailRequest i π base)
-    (hps : ∀ p ∈ ps, ZeroPrefixTailRequest i π p) :
-    ZeroPrefixTailRequest i π (joinReqs base ps) := by
-  induction ps generalizing base with
-  | nil => simpa [joinReqs] using hbase
-  | cons p ps ih =>
-    rw [joinReqs_cons]
-    exact ih _ (unionReq_zero hbase (hps p ((List.mem_cons_self : p ∈ p :: ps))))
       (fun q hq => hps q (List.mem_cons_of_mem p hq))
 
 private theorem joinReqs_guarded (base : PacketRequest m n k b) (ps : List (PacketRequest m n k b))
@@ -573,25 +521,6 @@ private theorem tailRequested_raise (i : Fin m) (π : Space i.val) (R : PacketRe
     (W : ℝ) :
     tailRequested i π (R.raiseSideWeight W) = (tailRequested i π R).raiseSideWeight W := rfl
 
-private theorem zeroPrefix_of_child {i : Fin m} {hi : i.val + 1 < m} {π : Space i.val} {a : ℝ}
-    {S : PacketRequest m n k b}
-    (h : ZeroPrefixTailRequest ⟨i.val + 1, hi⟩ (Fin.snoc π a) S) :
-    ZeroPrefixTailRequest i π S := by
-  refine ⟨?_, ?_⟩
-  · intro sign α hα
-    exact Nat.le_trans (Nat.le_succ i.val) (h.1 sign α hα)
-  · intro t ht
-    obtain ⟨hband, hpref⟩ := h.2 t ht
-    refine ⟨(Fin.le_def).mpr (Nat.le_trans (Nat.le_succ i.val) ((Fin.le_def).mp hband)), ?_⟩
-    intro l hl hz
-    have hl' : l.val < i.val + 1 := Nat.lt_succ_of_lt hl
-    have hbandv : i.val + 1 ≤ t.band.val := (Fin.le_def).mp hband
-    have hlt : l.val < t.band.val := Nat.lt_of_lt_of_le hl' hbandv
-    have hidx : l = ⟨l.val, hlt⟩ := Fin.ext rfl
-    have hsn := snoc_eq_pi π a hl hl'
-    rw [hidx]
-    exact hpref ⟨l.val, hlt⟩ hl' (by simpa [hsn] using hz)
-
 /-- The band coordinate that a main use selects in the child tails. -/
 private def bandFitKeyUse (i : Fin m) (u : PacketDomainUse m) : Option ℝ :=
   if h : u.backgroundNode = none ∧ i.val < u.label.1.val then
@@ -887,14 +816,6 @@ private theorem tailRequested_labels_subset {L R : PacketRequest m n k b}
   · exact Or.inl (h hx)
   · exact Or.inr (Or.inl hx)
   · exact Or.inr (Or.inr hx)
-
-private theorem tailRequested_ge {L R : PacketRequest m n k b} (i : Fin m) (π : Space i.val)
-    (h : L.GrowthExtension R) :
-    (tailRequested i π L).GrowthExtension (tailRequested i π R) := by
-  rcases h.refines with ⟨hl, hj, hd, hu, hw, he, ht, hn, hjet, htaylor, hb, hs, hg⟩
-  exact ⟨⟨tailRequested_labels_subset hl i π, hj, hd, hu, hw, he, ht, hn, hjet, htaylor, hb, hs, hg⟩,
-    h.retainedJoins, h.derivatives, h.maximumJoinEpsilon, h.normalizations, h.jetOrder, h.taylorOrder,
-    h.backstep, h.angularBufferPowers, h.safeIntervalLength, h.collarWindowConstant⟩
 
 private theorem childReq_ge (i : Fin m) (π : Space i.val) (a : ℝ) {L R : PacketRequest m n k b}
     (h : L.GrowthExtension R) :
@@ -1327,7 +1248,6 @@ new part adds beyond `P` are added beyond `demand E₀` (clauses 1–3 there) or
 List, under each item of `R`
 that generates key `a`, `Lst_a`, the base lists of the items of `childReq i π a` at it, and the roots' `C.labelDomains`. Source: 04-calculus.tex:101–127,141–158; Source: 03-separation.tex:91–98,1146–1162; 04-calculus.tex:46–77,95–127,280–313. -/
 
-
 /-! ## Item lists of a band demand
 
 A band-`i` demand joins the requested tail, the root estimates and the child demands at the
@@ -1492,7 +1412,6 @@ private theorem bandFit_labelTerminal_nhds (C : PacketCore Tag F n b) (x : Bool 
     subst hU
     exact bandFit_coeff_nhds _
   · simp at hU
-
 
 /-- Children of one node strictly below a bound form a finite set. -/
 private theorem bandFit_children_strictly_below_finite
@@ -1758,42 +1677,6 @@ The base lists of the big list at an item are those of the root estimates at it,
 child demand at the key it generates, and the child's item-free floor at that key.
 Source: 03-separation.tex:91–98,1146–1162; 04-calculus.tex:46–77,95–127,280–313. -/
 
-private theorem bandFit_mem_baseTransition_empty (C : PacketCore Tag F n b) (X₀ : ItemDomainLists m n b)
-    (Xs : ℝ → ItemDomainLists m n b) (Lsts : ℝ → List (Set (ComplexSpace n)))
-    (hLsts : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → U ∈ nhds (fun j => (b j : ℂ)))
-    (hLstsOpen : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → IsOpen U)
-    (i : Fin m) (t : TransitionRequest m) {U : Set (ComplexSpace n)}
-    (hU : U ∈ (ItemDomainLists.empty).baseTransition C t) :
-    U ∈ (bandFitLists C X₀ Xs Lsts hLsts hLstsOpen i).baseTransition C t := by
-  have hU' : U ∈ PacketRequest.transitionWindowDomains C t ++ C.transitionDomains t := by
-    simpa [ItemDomainLists.empty, ItemDomainLists.baseTransition] using hU
-  unfold ItemDomainLists.baseTransition
-  exact List.mem_append_left _ hU'
-
-private theorem bandFit_mem_baseLabel_empty (C : PacketCore Tag F n b) (X₀ : ItemDomainLists m n b)
-    (Xs : ℝ → ItemDomainLists m n b) (Lsts : ℝ → List (Set (ComplexSpace n)))
-    (hLsts : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → U ∈ nhds (fun j => (b j : ℂ)))
-    (hLstsOpen : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → IsOpen U)
-    (i : Fin m) (x : Bool × PacketLabel m) {U : Set (ComplexSpace n)}
-    (hU : U ∈ (ItemDomainLists.empty).baseLabel C x) :
-    U ∈ (bandFitLists C X₀ Xs Lsts hLsts hLstsOpen i).baseLabel C x := by
-  have hU' : U ∈ PacketRequest.labelTerminalDomains C x ++ C.labelDomains x := by
-    simpa [ItemDomainLists.empty, ItemDomainLists.baseLabel] using hU
-  unfold ItemDomainLists.baseLabel
-  exact List.mem_append_left _ hU'
-
-private theorem bandFit_mem_baseUse_empty (C : PacketCore Tag F n b) (X₀ : ItemDomainLists m n b)
-    (Xs : ℝ → ItemDomainLists m n b) (Lsts : ℝ → List (Set (ComplexSpace n)))
-    (hLsts : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → U ∈ nhds (fun j => (b j : ℂ)))
-    (hLstsOpen : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → IsOpen U)
-    (i : Fin m) (u : PacketDomainUse m) {U : Set (ComplexSpace n)}
-    (hU : U ∈ (ItemDomainLists.empty).baseUse C u) :
-    U ∈ (bandFitLists C X₀ Xs Lsts hLsts hLstsOpen i).baseUse C u := by
-  have hU' : U ∈ PacketRequest.labelTerminalDomains C (u.sign, u.label) ++ C.useDomains u := by
-    simpa [ItemDomainLists.empty, ItemDomainLists.baseUse] using hU
-  unfold ItemDomainLists.baseUse
-  exact List.mem_append_left _ hU'
-
 private theorem bandFit_mem_baseTransition_X₀ (C : PacketCore Tag F n b) (X₀ : ItemDomainLists m n b)
     (Xs : ℝ → ItemDomainLists m n b) (Lsts : ℝ → List (Set (ComplexSpace n)))
     (hLsts : ∀ (a : ℝ) (U : Set (ComplexSpace n)), U ∈ Lsts a → U ∈ nhds (fun j => (b j : ℂ)))
@@ -1951,18 +1834,6 @@ private theorem bandFit_newBase_X₀ (C : PacketCore Tag F n b) (X₀ : ItemDoma
   · exact Or.inr (Or.inl ⟨x, hx, hnot, bandFit_mem_baseLabel_X₀ C X₀ Xs Lsts hLsts hLstsOpen i x hU⟩)
   · exact Or.inr (Or.inr ⟨u, hu, hnot, bandFit_mem_baseUse_X₀ C X₀ Xs Lsts hLsts hLstsOpen i u hU⟩)
 
-/-- A demand that fits item by item on the smaller lists fits on the bigger ones. -/
-private theorem DemandItemFits_of_newBase {C : PacketCore Tag F n b} {X Y : ItemDomainLists m n b}
-    {L R P P' : PacketRequest m n k b}
-    (hXY : ∀ (U : Set (ComplexSpace n)),
-      PacketRequest.NewBaseItemDomain C Y L R U → PacketRequest.NewBaseItemDomain C X L R U)
-    (h : DemandItemFits C Y L R P P') : DemandItemFits C X L R P P' := by
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  exact ⟨fun sign α hα hN => hXY _ (h1 sign α hα hN),
-    fun U hU hUP hUR => hXY _ (h2 U hU hUP hUR),
-    fun U hU => hXY _ (h3 U hU),
-    fun V W hV hW hWV hcl => h4 V W hV hW hWV (fun U hU => hcl U (hXY U hU))⟩
-
 /-- The child's part of a band-`i` request with the ordinary domain requirements dropped: an
 item-free request over the child's roots when the request has no item at that key. -/
 private def bandFreeChild (i : Fin m) (π : Space i.val) (L : PacketRequest m n k b) (a : ℝ) :
@@ -1983,27 +1854,10 @@ private theorem bandFreeChild_requirements (i : Fin m) (π : Space i.val)
     (L : PacketRequest m n k b) (a : ℝ) :
     (bandFreeChild i π L a).ordinaryDomainRequirements = [] := rfl
 
-private theorem bandFreeChild_room (i : Fin m) (π : Space i.val) (L : PacketRequest m n k b)
-    (a : ℝ) : (bandFreeChild i π L a).ordinary = L.ordinary := rfl
-
 private theorem bandFreeChild_isPrefix (i : Fin m) (hi : i.val + 1 < m) (π : Space i.val) (a : ℝ)
     (L : PacketRequest m n k b) :
     PrefixTailRequest ⟨i.val + 1, hi⟩ (Fin.snoc π a) (bandFreeChild i π L a) :=
   childReq_isPrefix i hi π a L
-
-private theorem bandFreeChild_isPrefixBand (i : Fin m) (π : Space i.val)
-    (L : PacketRequest m n k b) (a : ℝ) : PrefixTailRequest i π (bandFreeChild i π L a) := by
-  refine ⟨?_, ?_⟩
-  · intro sign α hα
-    rw [bandFreeChild_labels] at hα
-    obtain ⟨hlt, _⟩ := (Finset.mem_filter.mp hα).2
-    exact Nat.le_of_lt hlt
-  · intro t ht
-    rw [bandFreeChild_transitions] at ht
-    obtain ⟨hband, hπ, _⟩ := of_decide_eq_true (List.mem_filter.mp ht).2
-    refine ⟨(Fin.le_def).mpr (Nat.le_of_lt hband), ?_⟩
-    intro l hl
-    exact hπ ⟨l.val, hl⟩
 
 private theorem bandFreeChild_labels_empty {i : Fin m} {π : Space i.val}
     {L : PacketRequest m n k b} {a : ℝ} (ha : a ∉ bandChildKeys i L) :
@@ -2576,7 +2430,6 @@ private theorem bandDemand_itemFits {C : PacketCore Tag F n b} {D : PacketData C
             (bandFreeChild_itemFree haL)).2.2.2 V W hVE hWE hWV (hclFloor a ha haL)
           exact hsmall hz.2
 
-
 /-- The labels of the requested tail: the request's own labels with the two roots. -/
 private theorem tailRequested_labels_eq (i : Fin m) (π : Space i.val) (E : PacketRequest m n k b) :
     (tailRequested i π E).labels = E.labels ∪ PacketRequest.rootPair i π := rfl
@@ -3107,13 +2960,6 @@ private def blankRaw {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
   lift := labelLift E sign α
   jet := fun _ _ => 0
   locally_represented := fun _ hz => hz.elim
-
-private def useRegion {R : PacketRequest m n k b} (T : PacketTest F n b R) (u : PacketDomainUse m) :
-    Set ℂ :=
-  match u.region with
-  | .band => (T.geometry.room u.sign u.owner).domain
-  | .collar => (T.geometry.room u.sign u.owner).collar
-  | .fringe => (T.geometry.room u.sign u.owner).fringe
 
 /-- Evaluate the coefficient at its current band and the attached tail at each later prefix.
 See 04-calculus.tex:95–109,245–261,288–304,356–402. -/
@@ -3799,17 +3645,6 @@ private theorem bandEval_dom_child {C : PacketCore Tag F n b} {D : PacketData C}
   unfold bandEval
   simp only [if_neg hband, dif_pos hlt, dif_pos hin, dif_pos ha]
 
-private theorem bandEval_lift_re {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} {π : Space i.val} {root : Bool → LiftedFunction Tag (n + k)}
-    {BD : BandData C D i hi π root} (BA : BandAtlas BD) (RE : BandRootEstimates BA)
-    (R : PacketRequest m n k b) (hR : PrefixTailRequest i π R) (W : PacketRequest m n k b)
-    (hW : (bandDemand BA RE R hR).Refines W) {T : PacketTest F n b W} (E : PacketEvaluation C T)
-    (sign : Bool) (α : PacketLabel m) (hband : α.1.val = i.val) :
-    ((bandEval BA RE R hR W hW T E).raw sign α).lift =
-      ((reEval BA RE R hR W hW T E).raw sign α).lift := by
-  unfold bandEval
-  simp only [dif_pos hband, eqRaw_lift]
-
 private theorem bandEval_lift_child {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
     {hi : i.val + 1 < m} {π : Space i.val} {root : Bool → LiftedFunction Tag (n + k)}
     {BD : BandData C D i hi π root} (BA : BandAtlas BD) (RE : BandRootEstimates BA)
@@ -3907,7 +3742,6 @@ private theorem bandChild_loss {i : Fin m} {π : Space i.val} {R W : PacketReque
   rcases used with hu | ⟨h, hl⟩
   · exact Or.inl (bandChild_occurrence hi hu hin)
   · exact Or.inr ⟨h, child_label_requested (later_label_mem hl hin.1) hin⟩
-
 
 /-- Assemble full band bounds from the same explicit root and child bounds.
 The thresholds include all child comparisons. Each source term keeps its
@@ -4742,13 +4576,5 @@ theorem bandTailCoreOf_keepsOrders
     {BD : BandData C D i hi π root} (BA : BandAtlas BD) (RE : BandRootEstimates BA)
     : (bandTailCoreOf BA RE).KeepsOrders :=
   fun R hR => ⟨bandDemand_jet BA RE R hR, bandDemand_taylor BA RE R hR⟩
-
-/-- Band data with a grafted atlas and its band estimates give a tail with that
-atlas. Source: 03-separation.tex:91–205; 04-calculus.tex:101–127,356–390. -/
-theorem tailCore_of_band {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} {π : Space i.val} {root : Bool → LiftedFunction Tag (n + k)}
-    {BD : BandData C D i hi π root} (BA : BandAtlas BD) (RE : BandRootEstimates BA) :
-    ∃ T : PacketTailCore C D i π root, T.atlas = BA.atlas ∧ T.KeepsOrders := by
-  exact ⟨bandTailCoreOf BA RE, rfl, fun R hR => ⟨bandDemand_jet BA RE R hR, bandDemand_taylor BA RE R hR⟩⟩
 
 end Hilbert16.OwningSymbols

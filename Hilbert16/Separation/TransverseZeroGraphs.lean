@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
 import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.ZeroCrossings
 import Hilbert16.Separation.ZeroGraphs
+import Hilbert16.Separation.ZeroCrossings
 /-!
 Transverse downward zeros give continuous corrected sides without global
 slice monotonicity. The entire positive graph region and its analytic
@@ -215,6 +205,3 @@ theorem exists_coupled_outer_graphs_of_transverse_zeros (G : CoupledFamily A E p
       simpa only [atHeight_signedHeight] using hpositive
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.continuousOn_zero_of_ordered_signs
-#print axioms Hilbert16.Separation.exists_coupled_outer_graphs_of_transverse_zeros

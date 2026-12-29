@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.ChildRequest
+import Hilbert16.Separation.TerminalRequest
 import Hilbert16.Separation.Pending.TerminalNextPrefix
-import Hilbert16.Separation.Pending.TerminalRequestExtension
 import Hilbert16.Separation.Pending.TerminalRequestNext
 import Hilbert16.Separation.Pending.TerminalRoom
-import Hilbert16.Separation.TerminalRequest
 /-!
 # The terminal prefix on a later state
 

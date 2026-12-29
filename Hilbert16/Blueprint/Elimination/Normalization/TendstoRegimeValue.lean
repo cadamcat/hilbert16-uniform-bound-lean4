@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.Elimination.Normalization.TendstoRegimeValueError
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `OrdinaryPacketLimit.tendsto_regime_value`

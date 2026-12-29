@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Move
 import Hilbert16.CleanRoom.OrdinaryPull
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
 /-! # A common ordinary affine change on a real packet -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -41,7 +31,5 @@ theorem Move.affine_pull (X : RealPacketField Tag F n b) :
     exact Stage.ordinaryGerms_pullback _ (affineOrdinaryMap_analytic b c L c)
       (affineOrdinaryMap_base b c L)
       (affineTree_coeff (c := c) (L := L) (X.core.backgroundAtlas i).tree)
-
-#print axioms Move.affine_pull
 
 end Hilbert16.CleanRoom

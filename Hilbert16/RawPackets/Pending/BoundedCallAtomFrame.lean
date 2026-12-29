@@ -1,32 +1,11 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.MonomialPacket
-import Hilbert16.FrameMaps.OrdinaryFunctionDomainPreparation
 import Hilbert16.FrameMaps.Pending.DisplayedMapScaleAssembly
-import Hilbert16.FrameMaps.Pending.ScaledOrdinaryFunction
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.FrameMaps.OrdinaryFunctionDomainPreparation
 /-! # Jets of bounded-clock calls on the atomic frame
 
 Source: 11-counting.tex:854–862; 10-terminal.tex:64–80,846–946; 04-calculus.tex:95–158,623–652.
@@ -623,120 +602,6 @@ set, the regularity of the atomic presentation puts the arguments in the kernel 
 the kernel transfer agree on the open set `room ∩ kernel.domain` around them, so their independent jets
 agree there, and the identity of the call's arguments gives the value.
 Source: 11-counting.tex:854–862,670–702; 10-terminal.tex:64–80,846–946; 04-calculus.tex:95–158,623–652. -/
-/-- **Bounded-clock calls.** A jet of a call with the ordinary analytic input alternative is an
-ordinary analytic packet of the context (its normalized formula is a packet constant in the free
-inputs) with a full map from the context carrying the factor-transport sidecar (the ordinary-analytic
-map kind).
-Source: 11-counting.tex:854–862; 10-terminal.tex:64–80,846–946; 04-calculus.tex:95–158,623–652. -/
-theorem boundedCallAtom_map_with_source {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (X : AtomicMapContext H) (i : Fin A.count) (j : Fin T.callCount)
-    (word : List (Fin (T.call j).argumentCount)) (hi : A.atom i = .primitive j word)
-    (hj : (H.input j).IsOrdinary) :
-    ∃ Y : AtomicMapAtom X (.primitive j word),
-      ∃ arguments : Space H.ordinaryCount → Space (T.call j).argumentCount,
-        AnalyticOnNhd ℝ arguments H.coordinates.ordinaryDomain ∧
-        (∀ x ∈ H.coordinates.domain,
-          (T.call j).arguments (H.map x) =
-            arguments (fun l => x (Fin.castAdd H.freeCount l))) ∧
-        ∃ room : Set (Space (T.call j).argumentCount), IsOpen room ∧
-          (∀ t ∈ H.coordinates.ordinaryDomain, arguments t ∈ room) ∧
-          ∃ extension : Space (T.call j).argumentCount → ℝ,
-            AnalyticOnNhd ℝ extension room ∧
-            Set.EqOn extension (T.call j).primitive.kernel.transfer
-              (room ∩ (T.call j).primitive.kernel.domain) ∧
-            ∃ (D : Set (Space H.ordinaryCount)) (g : Space H.ordinaryCount → ℝ),
-              D = H.coordinates.ordinaryDomain ∩ arguments ⁻¹' room ∧
-              g = (fun t => independentJet word extension (arguments t)) ∧
-              IsOpen D ∧ AnalyticOnNhd ℝ g D ∧
-              ∃ (U : Set (ComplexSpace H.ordinaryCount))
-                (Gc : ComplexSpace H.ordinaryCount → ℂ), IsOpen U ∧
-                (∀ t ∈ D, (fun l => (t l : ℂ)) ∈ U) ∧
-                AnalyticOnNhd ℂ Gc U ∧
-                (∀ t : Space H.ordinaryCount, (fun l => (t l : ℂ)) ∈ U →
-                  t ∈ D ∧ Gc (fun l => (t l : ℂ)) = (g t : ℂ)) ∧
-                (∀ x ∈ X.field.core.realDomain,
-                  (fun l => (x (Fin.castAdd H.freeCount l) : ℂ)) ∈ U) ∧
-                ∃ hf₀ : AnalyticAt ℝ g H.point,
-                  OrdinaryFunctionSourceConstruction X.field U Gc g hf₀ Y.field := by
-  classical
-  cases hin : H.input j with
-  | primitive input identity =>
-      rw [hin] at hj
-      simp only [Hilbert16.Blueprint.TerminalCallFlagInput.IsOrdinary] at hj
-  | ordinary arguments analytic identity room room_open argsInRoom extension extension_analytic
-      extension_identity =>
-    -- the ordinary points of the chart whose arguments lie in the room of the extension
-    let D : Set (Space H.ordinaryCount) :=
-      H.coordinates.ordinaryDomain ∩ arguments ⁻¹' room
-    have hDopen : IsOpen D :=
-      analytic.continuousOn.isOpen_inter_preimage H.coordinates.ordinary_open room_open
-    -- the call's analytic extension, as a function of the ordinary coordinates
-    let g : Space H.ordinaryCount → ℝ :=
-      fun t => independentJet word extension (arguments t)
-    have hganalytic : AnalyticOnNhd ℝ g D := by
-      intro t ht
-      exact AnalyticAt.comp (g := independentJet word extension) (f := arguments) (x := t)
-        (BoundedCallExtension.analytic_independentJet word _
-          (extension_analytic (arguments t) ht.2))
-        (analytic t ht.1)
-    -- a holomorphic extension of `g` on an open set containing the ordinary points of `D`
-    obtain ⟨U, Gc, hUopen, hDU, hGanalytic, hGreal⟩ :=
-      BoundedCallExtension.realAnalytic_complexExtension_open hDopen hganalytic
-    have hGdiff : DifferentiableOn ℂ Gc U := hGanalytic.differentiableOn
-    have hreal : ∀ t : Space H.ordinaryCount, (fun l => (t l : ℂ)) ∈ U →
-        Gc (fun l => (t l : ℂ)) = (g t : ℂ) := fun t ht => (hGreal t ht).2
-    -- the complexified ordinary part of every real point of the context lies in `U`
-    have hroom : ∀ x ∈ X.field.core.realDomain,
-        (fun l => (x (Fin.castAdd H.freeCount l) : ℂ)) ∈ U := by
-      intro x hx
-      have hxr := X.room x hx
-      exact hDU (fun l => x (Fin.castAdd H.freeCount l))
-        ⟨H.roomOrdinary_subset hxr.1, argsInRoom _ (H.roomOrdinary_subset hxr.1)⟩
-    -- the frame of the context is kept, with the holomorphic value `g` on the context
-    obtain ⟨Q, hQflag, hQatlas, hQbg, hQlog, hQlift, hQfree, hQdom, hQval, M, hM, hQcutoff, hf₀, hsource⟩ :=
-      Hilbert16.FrameMaps.exists_scaledOrdinaryFunction_with_source X.field H.coordinates X.flag U hUopen Gc
-        hGdiff g hreal hroom
-    refine ⟨{ field := Q
-              flag := hQflag
-              cutoff_values := hQcutoff
-              backgroundAtlas := hQatlas
-              background := hQbg
-              logarithm := hQlog
-              lift := hQlift
-              free_domain := hQfree
-              input_room := fun x hx => by rw [hQdom]; exact hx
-              value := ?_
-              map := ⟨M, hM⟩ }, arguments, analytic, identity, room, room_open,
-      argsInRoom, extension, extension_analytic, extension_identity, D, g, rfl, rfl,
-      hDopen, hganalytic, U, Gc, hUopen, hDU, hGanalytic, hGreal, hroom, hf₀, hsource⟩
-    intro x hx hsel
-    have hxr := X.room x hx
-    have hxd : x ∈ H.coordinates.domain :=
-      ⟨H.roomOrdinary_subset hxr.1, H.roomFree_subset hxr.2⟩
-    -- at a selected point the call's arguments lie in the kernel domain
-    have hreg := A.regular i (H.map x) (H.target_room x hxr.1 hxr.2 hsel)
-    rw [hi] at hreg
-    -- the arguments of the ordinary part of `x` lie in the open set `room ∩ kernel.domain`
-    have hp : arguments (fun l => x (Fin.castAdd H.freeCount l)) ∈
-        room ∩ (T.call j).primitive.kernel.domain := by
-      refine ⟨argsInRoom _ (H.roomOrdinary_subset hxr.1), ?_⟩
-      rw [← identity x hxd]
-      exact hreg
-    -- there the extension agrees with the kernel transfer, so their independent jets agree
-    have hnhds : extension =ᶠ[𝓝 (arguments (fun l => x (Fin.castAdd H.freeCount l)))]
-        (T.call j).primitive.kernel.transfer :=
-      Filter.eventually_of_mem
-        ((room_open.inter (T.call j).primitive.kernel.domain_open).mem_nhds hp)
-        (fun y hy => extension_identity hy)
-    have h1 := hQval x (by rw [hQdom]; exact hx)
-    rw [h1]
-    show independentJet word extension (arguments (fun l => x (Fin.castAdd H.freeCount l))) =
-      independentJet word (T.call j).primitive.kernel.transfer ((T.call j).arguments (H.map x))
-    rw [identity x hxd]
-    exact (BoundedCallExtension.independentJet_eventuallyEq word hnhds).eq_of_nhds
 
 /-- Bounded-call jets retain the actual ordinary evaluation map and its
 preparation domain certificate together with all normalized-extension,
@@ -855,32 +720,5 @@ theorem boundedCallAtom_map_with_domainPullbacks {a n m extra : ℕ} {S : OpenSy
       independentJet word (T.call j).primitive.kernel.transfer ((T.call j).arguments (H.map x))
     rw [identity x hxd]
     exact (BoundedCallExtension.independentJet_eventuallyEq word hnhds).eq_of_nhds
-
-
-/-- A bounded-clock call with ordinary analytic inputs has a full map from the context.
-Source: 11-counting.tex:854–862; 10-terminal.tex:64–80,846–946; 04-calculus.tex:95–158,623–652. -/
-theorem boundedCallAtom_map {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (X : AtomicMapContext H) (i : Fin A.count) (j : Fin T.callCount)
-    (word : List (Fin (T.call j).argumentCount)) (hi : A.atom i = .primitive j word)
-    (hj : (H.input j).IsOrdinary) :
-    Nonempty (AtomicMapAtom X (.primitive j word)) := by
-  obtain ⟨Y, _⟩ := boundedCallAtom_map_with_source H X i j word hi hj
-  exact ⟨Y⟩
-
-/-- The full-map construction on a primitive chart-frame context.
-Source: 11-counting.tex:838–871; 04-calculus.tex:95–158,623–652. -/
-theorem boundedCallAtom_frame {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (X : AtomicFrameContext H) (i : Fin A.count) (j : Fin T.callCount)
-    (word : List (Fin (T.call j).argumentCount)) (hi : A.atom i = .primitive j word)
-    (hj : (H.input j).IsOrdinary) :
-    Nonempty (AtomicFrameAtom X (.primitive j word)) := by
-  obtain ⟨Y⟩ := boundedCallAtom_map H X.toMapContext i j word hi hj
-  exact ⟨Y.toFrameAtom⟩
 
 end Hilbert16.RawPackets

@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ArgsAdmit
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.ClockBounds
 import Hilbert16.TerminalAnnuli.L2RevOuter
-import Hilbert16.TerminalAnnuli.L2ReverseFields
-import Hilbert16.TerminalAnnuli.L2ReverseRates
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2SpecData
+import Hilbert16.TerminalAnnuli.ClockBounds
 import Hilbert16.TerminalAnnuli.L2TrimCancel
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Backward trim admission via the reversed spec
 
@@ -158,7 +144,5 @@ theorem bwd_admit (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
       hβmax.le hε hprof hcapH
   exact argsFrom_mem_domain D.reverse M2 _ _ _ _ _ _ hLr hκr hAr hslope hleft
     hright hEbound hHbound hη
-
-#print axioms bwd_admit
 
 end Hilbert16.TerminalAnnuli

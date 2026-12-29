@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.DerivAtlas
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandAnalytic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.OwningSymbols.DerivAtlasDef
 import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Evaluations of derivative tails
 
@@ -81,24 +57,6 @@ private def constantOn {d : ℕ} (c : ℂ) (t : Tag) (D : Set ℂ)
 private lemma constantOn_lift {d : ℕ} (c : ℂ) (t : Tag) (D : Set ℂ)
     (input : ℂ → ComplexSpace d) :
     (constantOn c t D input).lift = t := rfl
-
-/-- Moving a lifted evaluation along an equality of domains. -/
-private def castDomainEvaluation {d : ℕ} {g : LiftedFunction Tag d} {D D' : Set ℂ}
-    {input : ℂ → ComplexSpace d} (h : D = D') (E : LiftedEvaluation g D input) :
-    LiftedEvaluation g D' input :=
-  h ▸ E
-
-private lemma castDomainEvaluation_lift {d : ℕ} {g : LiftedFunction Tag d} {D D' : Set ℂ}
-    {input : ℂ → ComplexSpace d} (h : D = D') (E : LiftedEvaluation g D input) :
-    (castDomainEvaluation h E).lift = E.lift := by
-  cases h
-  rfl
-
-private lemma castDomainEvaluation_jet {d : ℕ} {g : LiftedFunction Tag d} {D D' : Set ℂ}
-    {input : ℂ → ComplexSpace d} (h : D = D') (E : LiftedEvaluation g D input) :
-    (castDomainEvaluation h E).jet = E.jet := by
-  cases h
-  rfl
 
 /-- Moving a lifted evaluation along an equality of lifted functions. -/
 private def castFunctionEvaluation {d : ℕ} {g g' : LiftedFunction Tag d} {D : Set ℂ}

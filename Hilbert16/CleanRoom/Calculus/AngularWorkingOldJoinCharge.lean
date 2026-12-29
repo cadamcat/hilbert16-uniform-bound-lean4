@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalChildOldJoinClock
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingOldIdentity
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.PackageProofs.ChildUpgradeTransport.Identities
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.JoinSourceDecay
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.OldJoinAbsorption
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.OldPieceGrowth
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathReadiness
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.TerminalWorkingOldIdentity
 /-! # Inherited joins of the advanced child family -/
 
 noncomputable section
@@ -253,7 +232,5 @@ theorem exists_working_old_join_errors_withRate {D : PacketData C} {p : Fin m} {
     holds q sign j hj z hz (higher q z.re ready)⟩
 
 end Uniform
-
-#print axioms exists_working_old_join_errors_withRate
 
 end Hilbert16.CleanRoom

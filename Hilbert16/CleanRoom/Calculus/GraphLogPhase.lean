@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphBackgroundPathDefect
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
-import Hilbert16.Separation.RateDefects
 /-! # The uniform horizontal phase at actual served good contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -173,7 +163,5 @@ theorem graph_horizontal_phase_on_served_bands (B : DifferentiatedPacketBounds A
     _ ≤ Real.exp x * Real.exp (max dD dV * x) :=
       mul_le_mul_of_nonneg_right scale (Real.exp_pos _).le
     _ = _ := by rw [← Real.exp_add]; congr 1; ring
-
-#print axioms graph_horizontal_phase_on_served_bands
 
 end Hilbert16.CleanRoom

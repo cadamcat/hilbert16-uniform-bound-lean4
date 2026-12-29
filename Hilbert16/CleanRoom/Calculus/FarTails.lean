@@ -1,22 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarFamily
 import Hilbert16.CleanRoom.Calculus.FarPaths
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
-import Hilbert16.CleanRoom.Calculus.RegularFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
+import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.TargetProduct
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.RegularFamily
+import Hilbert16.CleanRoom.Calculus.FarPoints
 /-! # Tails of target sequences from free inputs far along the paths
 
 The free inputs of a target sequence are the free scales of its saturated flag (`PacketTargets.point_natAdd_eq_scale`).
@@ -28,7 +15,6 @@ therefore keep a tail of every target sequence: the member of a late index is at
 the threshold of the family is ready (`FarPathFree.freeTails`).
 Source: `02-flags.tex:33–71,288–350,467–493`; `03-separation.tex:78–112`; `04-calculus.tex:34–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,7 +47,5 @@ theorem FarPathFree.freeTails {W : Set (Space k)} (far : FarPathFree F b W) (hm 
     rw [point, working, logs l, Real.exp_log (A.flag.positive _ _), A.point_natAdd_eq_scale]
   rw [same]
   exact h
-
-#print axioms FarPathFree.freeTails
 
 end Hilbert16.CleanRoom

@@ -1,32 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayReadout
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySpan
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorAlignment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorExecution
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLeaves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorLineAfter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Initial positions and independent coordinates after replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,14 +76,6 @@ theorem extra_coordinates (i : Fin D.n) (j : Fin X.result.n) (eq : i.val = j.val
   have point : X.graph.result.anchors = M.anchors := X.graph.anchors
   rw [point]
   exact (coord _).symm.trans (congrFun (M.exact_hit _) _)
-
-#print axioms initial
-#print axioms fixed
-#print axioms sends
-#print axioms node
-#print axioms free
-#print axioms free_sample
-#print axioms extra_coordinates
 
 end ScheduledTaylorExecution
 end Hilbert16.CleanRoom.Route

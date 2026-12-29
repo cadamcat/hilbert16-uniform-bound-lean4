@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Old packet estimates with their selected finite truncations
 
@@ -35,16 +30,5 @@ structure PlannedPacketEstimates (D : PacketData C) where
   background : ∀ R ι A h E l sign j t ht matchAt,
     ((response R ι A h E).bounds.background_transition l sign j t ht matchAt).truncation =
       (D.plan R).backgroundTruncation l sign j t ht matchAt
-
-/-- Full packet data that asks no rooms of its families carries its planned estimates: they are the
-uniformity of its finite requests on controlled families. (Data asking rooms, such as chart-backed
-data, has planned responses only on families in those rooms.)
-Source: 04-calculus.tex:46–77,228–231. -/
-def PacketData.plannedEstimates (D : PacketData C)
-    (hD : ∀ R ι (A : ControlledPacketTests F b (D.plan R).working ι), D.familyRooms R ι A) :
-    PlannedPacketEstimates D where
-  response R ι A h := D.planned_response R ι A h (hD R ι A)
-  transition R ι A h := D.planned_transition R ι A h (hD R ι A)
-  background R ι A h := D.planned_background R ι A h (hD R ι A)
 
 end Hilbert16.Blueprint

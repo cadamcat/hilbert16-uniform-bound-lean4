@@ -1,8 +1,6 @@
-import Hilbert16.TerminalModels.BoundedActionInverse
-import Hilbert16.TerminalModels.BoundedActionProfiles
 import Hilbert16.TerminalModels.BoundedActionTime
 import Hilbert16.TerminalModels.ComplexActionInverse
-import Hilbert16.TerminalModels.ComplexActionUniqueness
+import Hilbert16.TerminalModels.BoundedActionProfiles
 /-! # Holomorphic action time and its exact real restriction -/
 
 noncomputable section
@@ -111,9 +109,5 @@ theorem complexActionForcingCoefficient_real (w : (ℝ × ℝ) × ℝ)
   rw [complexActionTime_real w hw]
   simp only [actionComplexify, boundedActionForcingCoefficient, Complex.ofReal_div,
     Complex.ofReal_add]
-
-#print axioms analyticOnNhd_complexActionTime
-#print axioms complexActionTime_real
-#print axioms complexActionForcingCoefficient_real
 
 end Hilbert16.TerminalModels

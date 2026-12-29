@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawGrowth
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Request-dependent growth of frame polynomials
 
@@ -38,37 +25,6 @@ def frameRawGrowthRequest (A : PacketTuple C s) (p : PacketPolynomial s)
   { L with
     labels := L.labels ∪ polySourceLabels A p L
     domainUses := L.domainUses ++ polySourceDomainUses A p L.domainUses }
-
-/-- Raw growth reads the selected input prefix at the original use's
-owner, so a held growth request uses only its paid inputs. -/
-theorem frameRawGrowthRequest_heldItemsCovered (A : PacketTuple C s) (p : PacketPolynomial s)
-    {R Q : PacketRequest m n k b} (kept : HeldItemsCovered R Q) :
-    HeldItemsCovered (frameRawGrowthRequest A p R) (frameRawGrowthRequest A p Q) := by
-  classical
-  refine ⟨?_, ?_, kept.normalizations, ?_, kept.earlierTransitions⟩
-  · intro j held x asked touches
-    rcases Finset.mem_union.mp asked with literal | mapped
-    · exact Finset.mem_union_left _ (kept.labels j held x literal touches)
-    · obtain ⟨key, listed, raw⟩ := Finset.mem_biUnion.mp mapped
-      obtain ⟨β, hβ, rfl⟩ := Finset.mem_image.mp raw
-      exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
-        ⟨key, kept.labels j held key listed touches, Finset.mem_image_of_mem _ hβ⟩)
-  · intro j held u asked touches
-    rcases List.mem_append.mp asked with literal | mapped
-    · exact List.mem_append_left _ (kept.uses j held u literal touches)
-    · obtain ⟨v, original, used⟩ := List.mem_flatMap.mp mapped
-      have same : u.owner = v.owner ∧ u.region = v.region := by
-        split at used
-        · exact (List.not_mem_nil used).elim
-        · obtain ⟨β, _, rfl⟩ := List.mem_map.mp used
-          exact ⟨rfl, rfl⟩
-      rw [same.1, same.2] at touches
-      exact List.mem_append_right _ (List.mem_flatMap.mpr
-        ⟨v, kept.uses j held v original touches, used⟩)
-  · intro j held t transition before fresh
-    exact Finset.mem_union_left _ (kept.transitions j held t transition before fresh)
-
-#print axioms frameRawGrowthRequest_heldItemsCovered
 
 /-- The source-label growth request depends only on the request's growth shape. -/
 theorem frameRawGrowthRequest_sameShape (A : PacketTuple C s) (p : PacketPolynomial s)
@@ -113,14 +69,6 @@ def framePolyGrowthBound (A : PacketTuple C s) (p : PacketPolynomial s)
     (G : Fin s → PacketRequest m n k b → ℝ) (G₀ : PacketRequest m n k b → ℝ)
     (L : PacketRequest m n k b) : ℝ :=
   polyGrowthConst A p (polyGrowthLabels L) L.derivatives (framePolyInputGrowth A p G L) 1 + |G₀ L| + 1
-
-theorem framePolyGrowthBound_positive (A : PacketTuple C s) (p : PacketPolynomial s)
-    (G : Fin s → PacketRequest m n k b → ℝ) (G₀ : PacketRequest m n k b → ℝ)
-    (L : PacketRequest m n k b) : 0 < framePolyGrowthBound A p G G₀ L := by
-  have := polyGrowthConst_nonneg A p (polyGrowthLabels L) L.derivatives (framePolyInputGrowth A p G L) one_pos
-  have := abs_nonneg (G₀ L)
-  dsimp [framePolyGrowthBound]
-  linarith
 
 /-- Shape-invariant prescribed growth gives shape-invariant polynomial growth. -/
 theorem framePolyGrowthBound_sameShape (A : PacketTuple C s) (p : PacketPolynomial s)

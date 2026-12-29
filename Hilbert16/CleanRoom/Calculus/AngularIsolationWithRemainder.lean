@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.NumberLaterTerms
-import Hilbert16.CleanRoom.Calculus.NumberNewJoinError
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
 import Hilbert16.CleanRoom.Calculus.TerminalNewJoinCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.OwningSymbols.Pending.JoinCostThreshold
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
 /-! # The isolation sum with separately controlled remainder terms
 
 The transition tail fixes the collar contribution. Each other child may
@@ -36,7 +8,6 @@ earlier cost. Source: 03-separation.tex:1053–1102,1378–1380;
 04-calculus.tex:417–429,504–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -122,28 +93,6 @@ theorem WorkingCutRemainder.of_gap_and_other_or_zero {D : PacketData C} {R : Pac
       exact mul_nonneg (hK.trans_le (le_max_left _ _)).le (Real.exp_pos _).le
   · exact (earlier before ready forward sign t child different (lt_of_not_ge gap) budget z collar time domain).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le)
-
-theorem WorkingCutRemainder.of_gap_and_other {D : PacketData C} {R : PacketRequest m n k b}
-    (S : ControlledHistoryFamily D R) (p : Fin m) (ell : Space m) (a δ κ : ℝ)
-    (hp : p.val + 1 < m) (hδ : 0 < δ) (hzero : [] ∈ R.derivatives)
-    (earlierReady : ℕ × ℝ → Prop)
-    (labels : ∀ sign t, t ∈ C.tree.children sign p (prefixCoefficients ell p) → a + δ ≤ t →
-      t < max 0 (childBudget a) + 1 → (sign, PacketLabel.child p (prefixCoefficients ell p) t) ∈ R.labels)
-    (other : ∃ K : ℝ, 0 < K ∧
-      ∀ᶠ x in readyFilter S.family,
-        earlierReady x → S.bounds.threshold.Ready (S.family.test x.1).path x.2 →
-        (S.family.test x.1).workingAnchor - R.backstep ≤ x.2 →
-        ∀ sign t, t ∈ C.tree.children sign p (prefixCoefficients ell p) → t ≠ a → t < a + δ →
-          t < max 0 (childBudget a) + 1 →
-          ∀ z ∈ ((S.family.test x.1).geometry.room sign p).collar, z.re = x.2 →
-            z ∈ (S.evaluation x.1).domain sign (PacketLabel.child p (prefixCoefficients ell p) t) →
-            ‖Complex.exp (((a - t : ℝ) : ℂ) * ((S.family.test x.1).geometry.determination sign p).scale p z) *
-              ((S.evaluation x.1).raw sign (PacketLabel.child p (prefixCoefficients ell p) t)).jet [] z‖ ≤
-              K * Real.exp (-(min (S.geometry.epsilon p * δ / 16) κ) *
-                (S.family.test x.1).path.joinCost p x.2)) :
-    WorkingCutRemainder S p ell a δ κ earlierReady :=
-  WorkingCutRemainder.of_gap_and_other_or_zero S p ell a δ κ hp hδ hzero earlierReady
-    (fun _ sign t child gap budget absent => (absent (labels sign t child gap budget)).elim) other
 
 theorem child_isolation_estimate_atNamedContours_withRemainder {D : PacketData C} {p : Fin m} {ell : Space m}
     (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m)
@@ -438,28 +387,6 @@ theorem child_isolation_estimate_atNamedContours_withRemainder {D : PacketData C
     _ = constant * Real.exp (-precision * J) := hfactor
     _ = constant * Real.exp (-precision * Path.joinCost p x.2) := by rw [hJeq]
 
-/-- The selected request in a nested family pays the finite isolation demands. -/
-theorem child_isolation_estimate_on_workingCut_withRemainder {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m)
-    {R'' : PacketRequest m n k b} (S' : ControlledHistoryFamily D R'')
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (hrefines : (childRequestAt C P.request p ell a requestAngle requestAnglePos).Refines R'')
-    (δ κ : ℝ) (hδ : 0 < δ) (hκ : 0 < κ)
-    (earlierReady : ℕ × ℝ → Prop)
-    (remainder : WorkingCutRemainder S' p ell a δ κ earlierReady) :
-    ∃ (evaluation : ∀ q sign, FormulaEvaluation (S'.evaluation q)
-        (childIsolationFormula C sign p ell a) ((S'.family.test q).admittedRegion S'.bounds.threshold sign p .collar))
-      (K c : ℝ), 0 < K ∧ 0 < c ∧ c = isolationRate a (S'.geometry.epsilon p) δ κ ∧
-      ∀ᶠ x in readyFilter S'.family,
-        earlierReady x →
-        S'.bounds.threshold.Ready (S'.family.test x.1).path x.2 →
-        (S'.family.test x.1).workingAnchor - R''.backstep ≤ x.2 → ∀ sign (z : ℂ),
-        z ∈ ((S'.family.test x.1).geometry.room sign p).collar → z.re = x.2 →
-          ‖(evaluation x.1 sign).jet [] z‖ ≤
-            K * Real.exp (-c * (S'.family.test x.1).path.joinCost p x.2) := by
-  exact child_isolation_estimate_atNamedContours_withRemainder P a hp S' requestAnglePos (childRequestAtNamed_refinesExceptAngles hrefines.exceptAngles)
-    δ κ hδ hκ earlierReady remainder
-
 open private piece_difference_isolation from Hilbert16.CleanRoom.Calculus.NumberNewJoinError
 
 /-- The measured difference of the two coupled pieces at the newly
@@ -524,26 +451,5 @@ theorem exists_new_join_error_atNamedContours_withRemainder {D : PacketData C} {
     fun e he => hr e (List.mem_append_right _ he)
   rw [piece_difference_isolation hp sign piece (isoEval q sign) hz hw]
   exact hbound q z.re (commonStart_lt_of_collar hz) hready earlierReady hw.2 hzready.1 sign z hz rfl
-
-/-- The selected request in a nested family pays the finite isolation demands. -/
-theorem exists_new_join_error_atWorkingCut_withRemainder {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) (a : ℝ) (hp : p.val + 1 < m)
-    {R'' : PacketRequest m n k b} (S' : ControlledHistoryFamily D R'')
-    {requestAngle : ℝ} (requestAnglePos : 0 < requestAngle)
-    (hrefines : (childRequestAt C P.request p ell a requestAngle requestAnglePos).Refines R'')
-    (earlier : RateThreshold m) (earlierNames : familyGate S'.family earlier)
-    {upgradeClock : ℝ} (earlierBound : ClockValuesAtMost earlier upgradeClock)
-    {vNew vOwn : ℝ} (newClock : ClockValuesAtMost S'.bounds.threshold vNew)
-    (ownClock : ClockValuesAtMost S'.family.threshold vOwn)
-    (δ κ : ℝ) (hδ : 0 < δ) (hκ : 0 < κ)
-    (remainder : WorkingCutRemainder S' p ell a δ κ
-      (fun x => earlier.Ready (S'.family.test x.1).path x.2)) :
-    WorkingCutNewJoinError S' p ell a hp δ κ (max (max vOwn vNew) upgradeClock) := by
-  exact exists_new_join_error_atNamedContours_withRemainder P a hp S' requestAnglePos (childRequestAtNamed_refinesExceptAngles hrefines.exceptAngles)
-    earlier earlierNames earlierBound newClock ownClock δ κ hδ hκ remainder
-
-#print axioms WorkingCutRemainder.of_gap_and_other_or_zero
-#print axioms exists_new_join_error_atNamedContours_withRemainder
-#print axioms exists_new_join_error_atWorkingCut_withRemainder
 
 end Hilbert16.CleanRoom

@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 /-! # Subfamilies of the original controlled packet tests -/
 
 namespace Hilbert16.Blueprint
@@ -26,8 +23,5 @@ def ControlledFamily.reindex {n : ℕ} {b : Space n} {N : ℕ} {ι κ : Type}
     {b : Space n} {R : PacketRequest m n k b} {ι κ : Type}
     (A : ControlledPacketTests F b R ι) (index : κ → ι) (i : κ) :
     (A.reindex index).test i = A.test (index i) := rfl
-
-#print axioms ControlledPacketTests.reindex
-#print axioms ControlledFamily.reindex
 
 end Hilbert16.Blueprint

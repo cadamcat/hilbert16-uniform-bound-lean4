@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.CertifiedThroughTheta
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
+import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # Responses with the angular positive estimates, the leads chosen with the family
 
 The replies on one family: every family in the rooms of the continuation which the chart of the datum carries in the
@@ -37,7 +10,6 @@ later request asks, with the lead, the bound and the decay chosen with the famil
 (`RepliesAfter`). The outer choices are those of `PositiveAngularReplies`, with one room before the derivative words.
 Source: `03-separation.tex:91–147,263–265`; `04-calculus.tex:34–77,128–134,197–205,223–231,494–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -184,15 +156,5 @@ def PositiveAngularRepliesAfterAtUsing (mode : TerminalStripMode) (certified zer
               ({sign := sign, label := ⟨(⟨j.val + 1, h⟩ : Fin m).castSucc, 0⟩,
                 backgroundNode := none, owner := j, region := .fringe} : PacketDomainUse m) ∈ W.domainUses) →
             RepliesAfterUsing mode D continuation mark Q request' cut lead
-
-/-- The replies with the leads chosen with the family, for a datum certified through points with fixed angles of the
-bands before. -/
-def PositiveAngularRepliesAfter {C : PacketCore Tag F n b} (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  PositiveAngularRepliesAfterAt (CertifiedThroughTheta D) (ZeroPrefixBranches C) D continuation mark
-
-#print axioms RepliesAfter
-#print axioms PositiveAngularRepliesAfterAt
-#print axioms PositiveAngularRepliesAfter
 
 end Hilbert16.CleanRoom

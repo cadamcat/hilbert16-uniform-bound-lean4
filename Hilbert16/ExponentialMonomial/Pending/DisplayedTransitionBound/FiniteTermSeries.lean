@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepFactorMinimum
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalPositiveSupport
-import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinBasic
-import Hilbert16.ExponentialMonomial.Pending.TaylorMinExponentLowerBound
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Finite extracted term factors and nonpositive adjusted cutoffs -/
 
 noncomputable section

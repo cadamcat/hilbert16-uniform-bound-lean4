@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RationalCorrectionArguments
 import Hilbert16.ScalarSubdivision.RationalCorrectionField
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # Exact leading and clock units in bounded rational scalar fields -/
 
 noncomputable section
@@ -24,17 +18,6 @@ def rationalPrefactorFunction (E : RealComplexStrongUnits U) (C : RationalCorrec
   E.value C.leading (correctionUnitArguments z) /
     E.value denominator (correctionUnitArguments z) /
     E.value oldClock (correctionUnitArguments z) * rationalCorrectionFunction E C z
-
-theorem rationalPrefactorFunction_analyticAt (E : RealComplexStrongUnits U)
-    (C : RationalCorrectionData s N q) (denominator oldClock : Fin s)
-    (z : ComplexSpace (n + (q + q) + (N + q)))
-    (hY : correctionUnitArguments z ∈ E.domain) (hP : correctionPoleArguments z = 0) :
-    AnalyticAt ℂ (rationalPrefactorFunction E C denominator oldClock) z := by
-  have hv (k : Fin s) : AnalyticAt ℂ (fun w => E.value k (correctionUnitArguments w)) z :=
-    AnalyticAt.comp (f := @correctionUnitArguments ℂ n N q) (x := z)
-      (E.analytic k _ hY) (correctionUnitArguments_analytic z)
-  exact (((hv _).div (hv _) (E.nonzero _ _ hY)).div (hv _) (E.nonzero _ _ hY)).mul
-    (rationalCorrectionFunction_analyticAt E C z hY hP)
 
 theorem rationalPrefactorFunction_real (E : RealComplexStrongUnits U)
     (C : RationalCorrectionData s N q) (denominator oldClock : Fin s)
@@ -110,10 +93,5 @@ theorem exists_rationalPrefactorField (E : RealComplexStrongUnits U)
     change (rationalPrefactorFunction E C denominator oldClock (complexify x)).im = 0
     have h := congrArg Complex.im (rationalPrefactorFunction_real E C denominator oldClock x (hGY hx))
     simpa only [Complex.ofReal_im] using h
-
-#print axioms rationalPrefactorFunction_analyticAt
-#print axioms rationalPrefactorFunction_real
-#print axioms rationalPrefactorFunction_baseline_nonzero
-#print axioms exists_rationalPrefactorField
 
 end Hilbert16.ScalarSubdivision

@@ -1,58 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.MixedLayers.Charge.Chart
+import Hilbert16.OneRateLayers.Pending.InitialUses
+import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
 import Hilbert16.MixedLayers.Charge.Plan
 import Hilbert16.MixedLayers.ChartBounds
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.InnerBox
-import Hilbert16.MixedLayers.Weighted.Pending.BinCover
-import Hilbert16.MixedLayers.Weighted.Pending.BinPartition
-import Hilbert16.MixedLayers.Weighted.Pending.BinRangeContainment
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightFar
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSmooth
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSupport
 import Hilbert16.MixedLayers.Weighted.Pending.FarBins
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedDomainOpen
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueSmooth
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
+import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
 import Hilbert16.OneRateLayers.ChartCoveredCases
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
 /-! # Coverage of weighted charts at fixed finite controls -/
 
 noncomputable section
@@ -806,5 +759,3 @@ theorem MixedWeightedChart.controlledCoverage
             htag (T.input z) hdom
 
 end Hilbert16.MixedLayers
-
-#print axioms Hilbert16.MixedLayers.MixedWeightedChart.controlledCoverage

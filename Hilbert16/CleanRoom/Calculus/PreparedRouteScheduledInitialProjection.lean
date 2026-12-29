@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # Evaluation of the initial chart on common ordinary neighborhoods -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -82,28 +65,6 @@ theorem append (previous : Nonempty (E.InitialProjection I l))
   · intro x i j eq small
     obtain ⟨u, same, coords⟩ := ord x i small
     exact coords.trans (prior.passive _ u j (same.symm.trans eq) (same ▸ small))
-
-/-- The selected projected ordinary inputs tend to the original
-ordinary limit, regardless of earlier reference corrections. -/
-theorem tendsto_ordinary (J : D.InitialProjection I l) :
-    Tendsto (fun a => packetOrdinaryInput (J.input (D.anchors.point a))) atTop (𝓝 I.b) := by
-  apply Metric.tendsto_nhds.mpr
-  intro ε pos
-  obtain ⟨r, hr, room⟩ := J.sends _ (half_pos pos)
-  filter_upwards [room, J.strict.tendsto_atTop.eventually
-    (I.anchors.ordinary_converges.eventually (ball_mem_nhds _ (half_pos pos)))] with a ha old
-  have inside := ha (show D.anchors.point a ∈ D.sourceBall r a from
-    ⟨mem_ball_self hr, fun _ => rfl⟩)
-  have short : dist (packetOrdinaryInput (J.input (D.anchors.point a)))
-      (packetOrdinaryInput (I.anchors.point (J.index a))) < ε / 2 := by
-    apply (dist_pi_lt_iff (half_pos pos)).mpr
-    intro j
-    exact (dist_le_pi_dist (J.input (D.anchors.point a)) (I.anchors.point (J.index a))
-      (Fin.castAdd I.k j)).trans_lt (mem_ball.mp inside.1)
-  exact (dist_triangle _ _ _).trans_lt ((add_lt_add short (mem_ball.mp old)).trans_eq (add_halves ε))
-
-#print axioms append
-#print axioms tendsto_ordinary
 
 end InitialProjection
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

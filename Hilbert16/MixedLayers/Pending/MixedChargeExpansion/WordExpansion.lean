@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseExpansion
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeJetCalculus
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.FunctionJetBound
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.FunctionJets
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.LowChargeJets
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.TailBallGeometry
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.TailJets
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
 /-! # Exponential passage-tail bounds for all derivative words -/
 
 noncomputable section

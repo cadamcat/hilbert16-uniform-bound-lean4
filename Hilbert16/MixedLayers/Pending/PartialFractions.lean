@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
 import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Partial fractions of a product of simple linear factors
 -/

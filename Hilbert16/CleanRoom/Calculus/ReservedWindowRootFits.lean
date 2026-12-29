@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRoot
 import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
+import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
+import Hilbert16.CleanRoom.Calculus.PreparedWindowSuccessorReply
+import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
+import Hilbert16.CleanRoom.Calculus.ReservedWindowContinuation
+import Hilbert16.CleanRoom.Calculus.TerminalRootClock
 /-! # The finite ordinary room fits at a first-negative exponent -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.Cleanup
 
@@ -76,7 +64,5 @@ theorem earlier_zeroSubtree_of_firstNegative (positive : C.tree.array.IsPositive
       · rw [ext j hjp, Pi.zero_apply]
         exact hjneg
   exact positive sign ν (by simpa only [exponentOfCoordinates_coordinates, exponentOfCoordinates_zero] using lower)
-
-#print axioms earlier_zeroSubtree_of_firstNegative
 
 end Hilbert16.CleanRoom.Cleanup

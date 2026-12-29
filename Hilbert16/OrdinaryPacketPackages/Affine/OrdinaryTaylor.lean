@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
 /-! # Finite ordinary Taylor extraction under an affine change -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates

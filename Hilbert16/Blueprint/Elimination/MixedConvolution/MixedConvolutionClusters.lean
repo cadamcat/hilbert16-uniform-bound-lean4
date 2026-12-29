@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.Convolution
 
 /-!

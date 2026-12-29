@@ -1,7 +1,5 @@
 import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
-import Hilbert16.ScalarSubdivision.NormalizedCoefficientCompactness
 import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
 /-! # Continuous bounded-degree numerators for rational jets -/
 
 noncomputable section
@@ -92,11 +90,5 @@ theorem finiteComplexCoefficientPolynomial_coefficients_continuous (M : ℕ) :
         ((finiteComplexCoefficientPolynomial_degree c).trans_lt (by omega))
     simp_rw [heq]
     exact continuous_const
-
-#print axioms rationalJetNumerator_degree
-#print axioms ContinuousPolynomialCoefficients.rationalJetNumerator
-#print axioms inversePolePolynomial_coefficients_continuous
-#print axioms finiteComplexCoefficientPolynomial_ne_zero
-#print axioms finiteComplexCoefficientPolynomial_coefficients_continuous
 
 end Hilbert16.ScalarSubdivision

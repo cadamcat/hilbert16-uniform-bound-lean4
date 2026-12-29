@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.StateArgumentBalls
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 import Hilbert16.ScalarSubdivision.StateRootRooms
 /-! # Nonvanishing and regular-root terminal argument rooms -/
 
@@ -107,8 +102,5 @@ theorem exists_stateTerminalRoom {n r : ℕ} (E : BoundedAnalyticField (n + r + 
   · obtain ⟨R, hR⟩ := exists_stateRootRoom E q hD hz hc hm hε
     exact ⟨R.toTerminalRoom, hR⟩
   · exact exists_stateNozeroRoom E q hD hz hε
-
-#print axioms exists_stateNozeroRoom
-#print axioms exists_stateTerminalRoom
 
 end Hilbert16.ScalarSubdivision

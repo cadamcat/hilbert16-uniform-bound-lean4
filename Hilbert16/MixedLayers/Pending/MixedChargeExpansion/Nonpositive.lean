@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.ContourPieces
+import Hilbert16.MixedLayers.ComparableRaw
 import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundExistsJetBound
 import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
 /-! # Passage bounds below nonpositive charges -/
 
 noncomputable section

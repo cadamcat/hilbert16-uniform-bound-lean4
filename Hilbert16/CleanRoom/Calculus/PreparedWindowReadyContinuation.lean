@@ -1,36 +1,16 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ContinuationNewCertification
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveZeroGerms
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedRetarget
-import Hilbert16.CleanRoom.Calculus.PreparedWindowAngularDatum
+import Hilbert16.CleanRoom.Calculus.ContinuationNewCertification
+import Hilbert16.CleanRoom.Calculus.PreparedWindowInside
+import Hilbert16.CleanRoom.Tools.JointLawTrackedLiftFirst
 import Hilbert16.CleanRoom.Calculus.PreparedWindowDatum
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexSupplyAssembly
-import Hilbert16.CleanRoom.Tools.JointLawFrameContinuation
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawFrameLifts
-import Hilbert16.CleanRoom.Tools.JointLawFrameReplyInputs
-import Hilbert16.CleanRoom.Tools.JointLawUniformLeftSlack
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.MemberFrame
+import Hilbert16.CleanRoom.Calculus.OneCeilingFrameDatum
+import Hilbert16.CleanRoom.Calculus.PositiveZeroGerms
+import Hilbert16.CleanRoom.Calculus.ForwardAnswersRead
+import Hilbert16.CleanRoom.Calculus.PreparedWindowCertify
+import Hilbert16.CleanRoom.Calculus.PreparedWindowRebase
 /-! # The prepared input on the actual bounded-window continuation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.OwnAnswers
@@ -87,7 +67,5 @@ theorem windowHistories_nativeReadyContinuation
   have markedS : MarkedSamples V.mark S.rooms S.evaluations S.ready :=
     MarkedSamples.withAnchorProduction (V := V) (S := old) markedOld production rfl
   exact ⟨S, markedS, forward, capped, fun _ _ h => h⟩
-
-#print axioms windowHistories_nativeReadyContinuation
 
 end Hilbert16.CleanRoom.JointGrowth.OwnAnswers

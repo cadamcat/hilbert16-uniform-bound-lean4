@@ -33,7 +33,4 @@ theorem pureScale_logarithmic_derivative {C t : ℝ} (hC : C ≠ 0) (ht : 0 < t)
   rw [Real.rpow_sub ht, Real.rpow_one]
   field_simp
 
-#print axioms real_rpow_analyticAt
-#print axioms pureScale_logarithmic_derivative
-
 end Hilbert16.ScalarSubdivision

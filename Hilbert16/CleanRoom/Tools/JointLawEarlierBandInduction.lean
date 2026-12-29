@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.TargetFamilies
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-! # The successive boundary comparisons of the retained bands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -92,7 +89,5 @@ theorem earlierBand_boundaries_from_sideComparisons
   intro j
   obtain ⟨entering, lower, covered, clear, _⟩ := loop j.val j rfl
   exact ⟨entering, lower, covered, clear⟩
-
-#print axioms earlierBand_boundaries_from_sideComparisons
 
 end Hilbert16.CleanRoom.JointGrowth

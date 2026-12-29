@@ -1,37 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeAimed
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeProbes
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeStarts
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticPreparedRebase
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawCarriedReplies
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialCertifiedStart
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRebaseOnPreparedReply
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
+import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeProbes
+import Hilbert16.CleanRoom.Tools.JointLawAnalyticPreparedRebase
+import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
+import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeAimed
 /-! # The datum of a scalar with answered requests
 
 The anchors, probes, aimed families and later families of the context give those of the new scalar, with the
@@ -39,7 +12,6 @@ estimates of its answered requests. The later families are prepared on the conte
 Source: `03-separation.tex:91–112,142–172,191–205,1131–1166,1211–1299,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241,288–304,704–794`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -192,11 +164,6 @@ theorem receipts (lifts : Nonempty (RoomComplexPathSupply Out (S.datum regime pr
   apply certifiedStartRestrictions_of_cofinalTransport Ctx.uniform_forward_anchors _ S.base (fun _ _ => Iff.rfl)
   intro h start anchor Q laterStart laterAnchor
   exact AnsweredHistory.onStartRestriction h Q laterStart laterAnchor
-
-#print axioms families
-#print axioms production
-#print axioms datum
-#print axioms receipts
 
 end AnsweredSetup
 

@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.ChildCollarChoice
-import Hilbert16.Separation.ChildRequest
+import Hilbert16.Separation.Pending.ChildNextPrefix
 import Hilbert16.Separation.Pending.ChildCollarChoiceNext
 import Hilbert16.Separation.Pending.ChildEpsilon
-import Hilbert16.Separation.Pending.ChildNextPrefix
-import Hilbert16.Separation.Pending.ChildRequestExtension
 /-!
 # The coupling at the next level on the later state
 

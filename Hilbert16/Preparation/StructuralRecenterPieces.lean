@@ -1,13 +1,5 @@
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.FarPreparedFamilyCenterChange
-import Hilbert16.Preparation.GeneralPreparedFamilyCenterChange
-import Hilbert16.Preparation.PreparedFamilyRestriction
 import Hilbert16.Preparation.PreparedPairComparability
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.FarPreparedFamilyCenterChange
 /-!
 # Recentering on structural pieces
 

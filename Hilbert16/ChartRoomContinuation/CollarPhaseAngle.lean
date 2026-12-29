@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Angles determined by individual points of a good collar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PackageProofs.RetainedContours
@@ -153,24 +148,5 @@ theorem _root_.Hilbert16.Blueprint.BandRoom.regions_of_good_height {sign : Bool}
     simpa only [height, sub_self, abs_zero] using collar
   · change B.good z.re - B.collarWidth z.re < signedHeight sign z
     linarith only [height, collar]
-
-/-- Choosing the angle from the phase at a point puts it in the good collar. -/
-theorem mem_collar_of_phase_angle (H : PathEstimates P D N width start) (wide : 4 ≤ width)
-    (G : AngularGeometry P) (det : ∀ sign j, G.determination sign j = D sign j)
-    (sign : Bool) (j : Fin m) {z : ℂ} (past : start < z.re) (geometryPast : G.commonStart < z.re)
-    (geometryError : G.error.value z.re ≤ 1 / 2) (error : H.error.value z.re < 1)
-    (height : |signedHeight sign z| < width / P.rate j z.re)
-    (phase : th (D sign j) sign j z.re (signedHeight sign z) ∈ Ioo 0 (Real.pi / 2))
-    (angle : G.epsilon j = P.rate j z.re * Real.cos (th (D sign j) sign j z.re (signedHeight sign z))) :
-    z ∈ (G.room sign j).collar := by
-  have roomPast : (G.room sign j).start < z.re := (G.common_start sign j).symm ▸ geometryPast
-  exact ((G.room sign j).regions_of_good_height roomPast
-    (good_height_of_phase_angle H wide G det sign j past geometryPast geometryError
-      error height phase angle)).2.1
-
-#print axioms collar_phase_angle
-#print axioms good_height_of_phase_angle
-#print axioms BandRoom.regions_of_good_height
-#print axioms mem_collar_of_phase_angle
 
 end Hilbert16.PackageProofs.RetainedContours

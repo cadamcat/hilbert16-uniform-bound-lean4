@@ -1,43 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ReplyKeepsJoins
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorReceipts
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledFittedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleAdmission
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleReading
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.ScheduledAnchorReceipts
+import Hilbert16.CleanRoom.Calculus.ScheduledFittedReply
 /-! # The native offers of a scheduled member
 
 The old datum first reads its admission with the extra reserve. Its
@@ -46,7 +9,6 @@ working reply, including the estimates of every paid subrequest.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan
@@ -180,8 +142,5 @@ theorem nativeResponses (forward : FullForwardData ctx)
       have before : ((read.test i).geometry.room sign j).start < u := congrFun sameTest i ▸ ha
       exact (keeps.2 i sign j u ho before).trans
         (congrArg (fun T => (T.geometry.room sign j).good u) (congrFun sameTest i).symm)
-
-#print axioms replyOnOffer
-#print axioms nativeResponses
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan

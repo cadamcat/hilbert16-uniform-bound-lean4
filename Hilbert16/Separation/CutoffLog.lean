@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.SourceGeometry
 /-!
 Common polynomial-buffer lower bounds for supported dependent cutoff
 logarithms on the entire coupled domain, in §3, lines 379–411 and 765–794.
@@ -192,9 +180,3 @@ theorem exists_supported_cutoff_log_threshold (G : CoupledFamily A E p ell)
     (activeSource_below_own_side Q hz hnonzero).le hready hr hrj hjchild hpositive hbefore
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.dependent_log_ge_half_buffer_of_tail
-#print axioms Hilbert16.Separation.common_buffer_le_owning
-#print axioms Hilbert16.Separation.common_buffer_le_later
-#print axioms Hilbert16.Separation.exists_inward_cutoff_log_threshold
-#print axioms Hilbert16.Separation.exists_supported_cutoff_log_threshold

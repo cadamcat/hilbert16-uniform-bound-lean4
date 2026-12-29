@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 import Hilbert16.ScalarSubdivision.ContactAnalyticField
 /-! # Bounded analytic fields near compact real argument families -/
 
@@ -40,7 +36,5 @@ theorem exists_boundedAnalyticField_on_compact {N : ℕ}
     bounded := fun x hx => (hL _ ⟨x, hx.1, rfl⟩).trans (le_max_right _ _)
     real_values := fun x hx => hreal x hx.2 },
     rfl, fun _ hx => hx.2, fun x hx => ⟨hCO ⟨x, hx, rfl⟩, hKU x hx⟩⟩
-
-#print axioms exists_boundedAnalyticField_on_compact
 
 end Hilbert16.ScalarSubdivision

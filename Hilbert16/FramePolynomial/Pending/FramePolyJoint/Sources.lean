@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RetainedSourceProduct
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.Blueprint.Pending.RetainedSourceProduct
 /-! # Supported sources under the cutoff injections of a frame polynomial
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:305–313,407–452.
@@ -129,25 +118,6 @@ def frameInputSource (e : Fin s) {sign : Bool} {j : Fin m} {H H' : RateThreshold
     (PacketRequest.frameOverlay_refines_right hRO) rfl T (source e)
     (framePolyOverlayEvaluation A p R X O hsrc hXO hRO T context source bands) hready src
     (frameInputMechanism_region A p R X O hsrc hXO hRO T context source bands e sign src.mechanism)
-
-/-- A context source times a controlled factor keeps the same cutoff or join and cost,
-with the stated retained precision and prefactor. -/
-theorem frameContextRetainedProduct {sign : Bool} {j : Fin m} {H H' : RateThreshold m}
-    (hready : ∀ u, H'.Ready T.path u → H.Ready T.path u)
-    (src : PacketSource context sign j H) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (hlam1 : lam ≤ 1) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, H'.Ready T.path z.re → src.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) :
-    ∃ dst : PacketSource
-        (framePolyOverlayEvaluation A p R X O hsrc hXO hRO T context source bands) sign j H',
-      dst.mechanism = frameMechanismMap Sum.inl src.mechanism ∧
-      dst.value = (fun z => f z * src.value z) ∧ dst.cost = src.cost ∧
-      dst.costLower = src.costLower ∧ dst.precision = lam * src.precision ∧
-      dst.prefactor = src.prefactor * Real.exp c :=
-  PacketSource.retainedProduct
-    (frameContextSource A p R X O hsrc hXO hRO T context source bands hready src)
-    f lam hlam hlam1 c (fun z hz => hf z (T.weaken_domain_subset
-      (PacketRequest.frameOverlay_refines_right hRO) hz))
 
 /-- An input source times a controlled factor keeps the same cutoff or join and cost,
 with the stated retained precision and prefactor. -/

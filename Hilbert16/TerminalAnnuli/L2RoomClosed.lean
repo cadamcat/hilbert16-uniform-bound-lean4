@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.LogField
 /-!
 # Room of logarithmic fields around limiting centers
 
@@ -95,7 +91,5 @@ theorem logField_room_closed {nL nR r k : ℕ} (σ : Fin nL ⊕ Fin nR ≃ Fin r
     simp only [logArgs0, wOrd_append]
     exact append3_dist_lt _ _ _ c (by linarith) hord
       (hXc 0 (fun j => by simp; positivity)) hlast
-
-#print axioms logField_room_closed
 
 end Hilbert16.TerminalAnnuli

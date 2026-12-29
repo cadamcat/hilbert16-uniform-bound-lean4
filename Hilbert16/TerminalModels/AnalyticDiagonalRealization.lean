@@ -1,8 +1,4 @@
 import Hilbert16.TerminalModels.AnalyticDiagonal
-import Hilbert16.TerminalModels.CoordinateEuler
-import Hilbert16.TerminalModels.DiagonalWords
-import Hilbert16.TerminalModels.MultilinearCoordinates
-import Hilbert16.TerminalModels.SeriesMultipliers
 /-! # Rational diagonal decomposition of actual analytic functions -/
 
 noncomputable section
@@ -71,25 +67,5 @@ theorem analytic_diagonal_realizes_series (f : (Fin n → 𝕜) → 𝕜)
       simp [P, analyticDiagonalPrimitiveSeries, coordinateSeries, coordinateExpansion,
         diagonalPrimitiveMultiplier, diagonalWordWeight, hlam]
     exact hconst.symm.trans hzero
-
-/-- Rational diagonal inversion gives actual analytic functions with their
-Fréchet Euler derivatives. The identities hold on a common neighborhood,
-before any physical endpoint ties are imposed.
-Source: 10-terminal.tex:97–122. -/
-theorem analytic_diagonal_decomposition (f : (Fin n → 𝕜) → 𝕜)
-    (hf : AnalyticAt 𝕜 f 0) (r : Fin n → ℚ) (lam : ℚ) :
-    ∃ H R : (Fin n → 𝕜) → 𝕜, AnalyticAt 𝕜 H 0 ∧ AnalyticAt 𝕜 R 0 ∧
-      (∀ᶠ x in 𝓝 0,
-        f x = (lam : 𝕜) * H x +
-          fderiv 𝕜 H x (eulerDirection (fun j => (r j : 𝕜)) x) + R x ∧
-        fderiv 𝕜 R x (eulerDirection (fun j => (r j : 𝕜)) x) = -(lam : 𝕜) * R x) ∧
-      (lam = 0 → H 0 = 0) := by
-  obtain ⟨p, hp⟩ := hf
-  exact ⟨(analyticDiagonalPrimitiveSeries p r lam).sum,
-    (analyticDiagonalResonanceSeries p r lam).sum,
-    analytic_diagonal_realizes_series f p hp r lam⟩
-
-#print axioms analytic_diagonal_realizes_series
-#print axioms analytic_diagonal_decomposition
 
 end Hilbert16.TerminalModels

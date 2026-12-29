@@ -1,4 +1,3 @@
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
 import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
 /-!
 # Exponential growth over polynomial and affine losses

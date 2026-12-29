@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Kernels
 import Hilbert16.Rotation.LocalRealization
-import Hilbert16.Rotation.Reduction
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-! # Finite selection of hyperbolic cycles by constant rotation -/
 
 noncomputable section

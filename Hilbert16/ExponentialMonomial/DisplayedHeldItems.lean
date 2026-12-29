@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
-set_option autoImplicit false
 
 noncomputable section
 
@@ -178,33 +166,5 @@ theorem displayedSourceLabels_of_heldItems (kept : HeldItemsCovered R Q)
     rw [same] at touch
     exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
       ⟨x, displayedOutputLabels_of_heldItems C γ scaleCoeff kept held selected touch, needed⟩)
-
-/-- The whole guard pays the displayed output labels. -/
-theorem displayedOutputLabels_kept (kept : HeldDemandsKept R Q)
-    {j : Fin m} (held : j ∈ R.retainedJoins) {x : Bool × PacketLabel m}
-    (used : x ∈ displayedOutputLabels F C γ scaleCoeff Q)
-    (touch : x.2.1.val ≤ j.val + 1 ∨ x.2.1.val = m) :
-    x ∈ displayedOutputLabels F C γ scaleCoeff R :=
-  displayedOutputLabels_of_heldItems C γ scaleCoeff kept.items held used touch
-
-/-- The whole guard pays the displayed source uses. -/
-theorem displayedSourceUses_kept (kept : HeldDemandsKept R Q)
-    {j : Fin m} (held : j ∈ R.retainedJoins) {u : PacketDomainUse m}
-    (used : u ∈ displayedSourceUses F C γ scaleCoeff Q)
-    (touch : u.owner ≤ j ∨ (u.owner.val = j.val + 1 ∧ u.region = .band)) :
-    u ∈ displayedSourceUses F C γ scaleCoeff R :=
-  displayedSourceUses_of_heldItems C γ scaleCoeff kept.items held used touch
-
-/-- The whole guard pays the displayed source labels. -/
-theorem displayedSourceLabels_kept (kept : HeldDemandsKept R Q)
-    {j : Fin m} (held : j ∈ R.retainedJoins) {y : Bool × PacketLabel m}
-    (used : y ∈ displayedSourceLabels F C γ scaleCoeff Q)
-    (touch : y.2.1.val ≤ j.val + 1 ∨ y.2.1.val = m) :
-    y ∈ displayedSourceLabels F C γ scaleCoeff R :=
-  displayedSourceLabels_of_heldItems C γ scaleCoeff kept.items held used touch
-
-#print axioms displayedSourceLabels_of_heldItems
-#print axioms displayedOutputLabels_of_heldItems
-#print axioms displayedSourceUses_of_heldItems
 
 end Hilbert16.ExponentialMonomial

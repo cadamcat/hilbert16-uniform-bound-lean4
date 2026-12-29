@@ -1,7 +1,5 @@
 import Mathlib.RingTheory.HahnSeries.Multiplication
-import Hilbert16.Retest.FlagInsertion
 import Hilbert16.Retest.InsertionTransport
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Formal coefficient arrays and insertion algebra
 
@@ -67,10 +65,5 @@ theorem FlagInsertion.coeff_seriesRingHom {R : Type u} [Semiring R]
     change 0 = Function.extend e.map x.coeff 0 g
     exact
       (Function.extend_apply' (f := e.map) x.coeff (0 : FlagExponent n → R) g hg).symm
-
-#print axioms CoefficientArray.toHahnSeries
-#print axioms CoefficientArray.refine
-#print axioms FlagInsertion.seriesRingHom
-#print axioms FlagInsertion.coeff_seriesRingHom
 
 end Hilbert16.Retest

@@ -1,18 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.GeomArguments
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.ScaleNodeLog
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # The five analytic small arguments at the geometric point -/
 
 noncomputable section
@@ -23,13 +10,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers
 
 variable {a m n k : ℕ} {K : ScalarKernel a} {model : PrimitiveCertificate K}
   {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
-
-private theorem sum_real_smul (s : ℝ) (c : Fin m → ℝ) (Z : Fin m → ℂ) :
-    ∑ l, ((s * c l : ℝ) : ℂ) * Z l = (s : ℂ) * ∑ l, ((c l : ℝ) : ℂ) * Z l := by
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  push_cast
-  ring
 
 private theorem flagShiftFrom_zero_eq (E : FlagChartExtension D) (ν : Space m)
     (x : ComplexSpace (n + k)) :

@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.TaylorPoly
+import Hilbert16.CleanRoom.Calculus.StripFamily
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A controlled family with rate and gap comparisons only
 
 The common far thresholds of a controlled family are thresholds in the rate and gap inequalities. A family
@@ -26,7 +9,6 @@ comparison bounds the ordinary derivatives on all rooms, so the same tests form 
 lists only its rate and gap comparisons. Bounds along this family are bounds along the original one.
 Source: `02-flags.tex:338–364`; `04-calculus.tex:46–77,110–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.RateFamily
@@ -196,10 +178,5 @@ theorem losses (B : DifferentiatedPacketBounds (rateFamily A) E) : NumericalSour
   obtain ⟨nonneg, paid⟩ := tail K₀ ⟨B.threshold.comparisons ++ G.comparisons⟩ le_rfl
     fun _ h => List.mem_append_right _ h
   exact ⟨K₀, G, nonneg, rates comparisons, lossBounds (paid fun _ h => List.mem_append_left _ h)⟩
-
-#print axioms exists_derivative_bound
-#print axioms rateFamily
-#print axioms bounds
-#print axioms losses
 
 end Hilbert16.CleanRoom.RateFamily

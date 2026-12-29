@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
 import Hilbert16.Separation.FringeLeftHeights
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SlopeWeights
 /-!
 The weight exp(g)/g' exceeds every fixed coefficient uniformly on a common
 forward threshold. Its product with the actual target barrier controls the
@@ -186,11 +176,3 @@ theorem bounded_central_weight_mul_barrier_ge_joinCost (B : CoupledProxyFamily G
     _ ≤ _ := hscaled
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.original_commonStart_lt_of_proxy_mem
-#print axioms Hilbert16.Separation.rate_pos_of_proxy_mem
-#print axioms Hilbert16.Separation.precedingGapSpeed_le_common_polylog
-#print axioms Hilbert16.Separation.exists_bounded_weight_floor
-#print axioms Hilbert16.Separation.exp_precedingGap_mul_scale
-#print axioms Hilbert16.Separation.bounded_fringe_weight_mul_barrier_ge_joinCost
-#print axioms Hilbert16.Separation.bounded_central_weight_mul_barrier_ge_joinCost

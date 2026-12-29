@@ -1,16 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Restriction
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedMembers
 import Hilbert16.FramePolynomial.Pending.RetainedCrossEvent
 /-!
 # Joint restriction with a common payable join weight
@@ -81,40 +68,5 @@ def frameRetainedJointEstimates :
 
 local notation "Joint" => frameRetainedJointEstimates T hQ hS B reserve lam w hle hres1 hres
   hlam1 hw hweight hroom
-
-/-- Growth, evaluations, the common threshold and the enlarged reserves are explicit. -/
-theorem frameRetainedJointEstimates_data :
-    (Joint).growthBound = B.growthBound ∧
-    (∀ e i, (Joint).evaluation e i = (B.evaluation e i).weaken hsq) ∧
-    (Joint).commonThreshold = B.commonThreshold ∧
-    (∀ e, (Joint).bounds e = RB e) ∧
-    (∀ e, ((Joint).bounds e).joinReserve = reserve) ∧
-    (∀ e e', (Joint).crossJoinWeight e e' = w) :=
-  ⟨rfl, fun _ _ => rfl, rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl⟩
-
-/-- A restricted member's actual source index read in the original joint family. -/
-def frameRetainedJointIndex (e : Fin u)
-    (src : PacketSourceIndex ((Joint).bounds e).toUniformPacketBounds) :
-    PacketSourceIndex (B.bounds e).toUniformPacketBounds :=
-  Old e src
-
-/-- Joint restriction preserves the cost, cost lower bound, precision and join index; a paid point
-of the restricted source is paid for the original source. -/
-theorem frameRetainedJointIndex_data (e : Fin u)
-    (src : PacketSourceIndex ((Joint).bounds e).toUniformPacketBounds) :
-    let old := frameRetainedJointIndex T hQ hS B reserve lam w hle hres1 hres hlam1 hw hweight hroom e src
-    old.member = src.member ∧ old.sign = src.sign ∧ old.band = src.band ∧
-    src.active ⊆ old.active ∧ old.term.cost = src.term.cost ∧
-    old.term.costLower = src.term.costLower ∧ old.term.precision = src.term.precision ∧
-    old.term.mechanism.joinIndex = src.term.mechanism.joinIndex :=
-  ⟨rfl, rfl, rfl,
-    (FrameRestriction.retainedIndex_data T hso hsq rfl rfl rfl rfl (B.bounds e) reserve (hle e)
-      hres1 src).2.2.2.1,
-    rfl, rfl, rfl, rfl⟩
-
-/-- The actual cutoff lifts of every original member are retained. -/
-theorem frameRetainedJointEstimates_cutoff_lifts (e : Fin u) (i : ι) :
-    HEq (fun c => (((Joint).evaluation e i).cutoff c).lift)
-      (fun c => ((B.evaluation e i).cutoff c).lift) := HEq.rfl
 
 end Hilbert16.FramePolynomial

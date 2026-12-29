@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BlockBoundary
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FreeGapPaths
-import Hilbert16.Separation.FreeScaleTaylor
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.TowerTaylor
 import Hilbert16.Separation.TowerTaylorStep
-import Hilbert16.Separation.UncappedFreeTube
+import Hilbert16.Separation.BoundaryFreeIdentity
+import Hilbert16.Separation.TowerTaylor
 /-!
 The boundary-free tower has arbitrary linear-model accuracy on a fixed
 preceding-rate tube. Its actual parent derivative pays the tower's final
@@ -285,6 +267,3 @@ theorem exists_boundary_preceding_free_tube_approximation (B : CoupledProxyFamil
   exact ⟨hnorm, coordinate_errors_le_of_norm_linear_remainder hnorm⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.tower_tube_payment
-#print axioms Hilbert16.Separation.exists_boundary_preceding_free_tube_approximation

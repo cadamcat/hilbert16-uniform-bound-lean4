@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSmooth
 import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
 import Hilbert16.MixedLayers.Weighted.Pending.Motion
-import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightPartition
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagScalesAnalytic
 /-!
 # Bin-modulus logarithm regularity and oscillation for weighted chart partitions
 

@@ -1,24 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
 import Hilbert16.CleanRoom.Tools.JointLawProfiledAnchorTaylor
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
+import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
+import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
+import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 /-! # The polynomial anchor states with their native context histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackGrowth
-import Hilbert16.CleanRoom.Calculus.LeftSlackRules
 /-! # Backward estimates for the explicitly tuned free gaps
 
 The lower bound of the tuning at its comparison column controls the
@@ -10,7 +6,6 @@ second argument of the cap throughout the forward domain.
 Source: `02-flags.tex:289–336,389–404`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -95,8 +90,5 @@ theorem adjacentRuleCases {A₀ : FlagSequence F} {q : ℕ} {B : ℝ} {tuning : 
         rw [chain0, adjacent])
     rw [same] at first
     exact (first ⟨next, rfl⟩).elim
-
-#print axioms cap_gap_back_of_tuning
-#print axioms adjacentRuleCases
 
 end Hilbert16.CleanRoom.LeftSlack

@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialStripData
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
 /-! # Ordinary profiles on cofinal families of smaller rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -151,9 +139,5 @@ theorem SelectedHistoryFamily.slowStrips_onCofinal
   rw [anchors q] at past
   obtain ⟨inside, rate⟩ := bound (index q) z past height
   exact ⟨domains q inside, values q ▸ rate⟩
-
-#print axioms SelectedHistoryFamily.valueOffsetProfile_onIndex
-#print axioms SelectedHistoryFamily.slowValueOffsetProfile_onCofinal
-#print axioms SelectedHistoryFamily.slowStrips_onCofinal
 
 end Hilbert16.Blueprint

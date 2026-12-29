@@ -1,39 +1,13 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
 import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.BandTailRootPadding
-import Hilbert16.OwningSymbols.Pending.PreparedRootPaddingTransfer
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
+import Hilbert16.OwningSymbols.Pending.PreparedRootPaddingTransfer
+import Hilbert16.OwningSymbols.Pending.BandTailRootPadding
 /-! # Announced roots of the retained owning symbols
 
 Source: 04-calculus.tex:101–127,245–268,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -65,7 +39,5 @@ theorem retainedOwningTail_rootPaddingItems (C : PacketCore Tag F n b) (D : Pack
     intro R hR
     apply bandDemand_rootPadding_items _ _ R hR
     exact symbolDemand_tailRequested C p step R
-
-#print axioms retainedOwningTail_rootPaddingItems
 
 end Hilbert16.RetestCompatibility.DerivativePassive

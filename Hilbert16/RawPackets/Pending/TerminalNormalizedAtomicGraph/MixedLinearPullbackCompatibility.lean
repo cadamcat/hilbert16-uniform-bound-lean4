@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerLinearExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LinearCallFreePullback
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSourceExpressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLinearExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedOppositeProfileExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedSmallExponential
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedStripExpressions
-import Hilbert16.TerminalAnnuli.MixedLayout
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSourceExpressions
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LinearCallFreePullback
 /-! # The independent mixed endpoint formulas support linear substitution -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.TerminalAnnuli
@@ -99,10 +87,5 @@ theorem mixedStripExpressions_linearCompatible {b : ℕ} (ι : Fin a ↪ Fin b)
         (terminalLinearExpression_linearCompatible _)
   · exact hz
   · exact fun _ => liftCallFreeTerminal_linearCompatible ι _ (terminalLinearExpression_linearCompatible _)
-
-theorem mixedLeftStripExpressions_linearCompatible (A : ℝ) :
-    ∀ j, linearPullbackCompatible (mixedLeftStripExpressions C N A j) :=
-  mixedStripExpressions_linearCompatible C N (Function.Embedding.refl _) A true _
-    (terminalLinearExpression_linearCompatible _)
 
 end Hilbert16.RawPackets

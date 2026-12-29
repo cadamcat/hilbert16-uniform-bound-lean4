@@ -1,40 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectAims
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPhase
 import Hilbert16.CleanRoom.Calculus.ScheduledItemContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedLater
-import Hilbert16.CleanRoom.Calculus.TrackedReceding
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectPhase
 /-! # The native state of a scheduled scalar
 
 When the items permit continuation, read the phase at the next
@@ -43,7 +11,6 @@ give the marked contours and the collar inclusions at held joins.
 Source: `02-flags.tex:288–364,581–634`; `03-separation.tex:91–147,191–205,1211–1287`;
 `04-calculus.tex:34–77,95–158,223–241,704–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -73,9 +40,6 @@ def state (h : DirectWindowState near P) : PacketPathState C :=
 def ofCohort {a : P.Answer} {rate : ℝ} (Q : ScheduledWindowCohort P near a rate) (q : ℕ) :
     DirectWindowState near P :=
   ⟨a, _, _, Q.bounds.reindex (fun _ : Unit => q), (Q.tracked.member q).members⟩
-
-theorem state_ofCohort {a : P.Answer} {rate : ℝ} (Q : ScheduledWindowCohort P near a rate) (q : ℕ) :
-    (ofCohort Q q).state = Q.state q := rfl
 
 variable {T₀ : Type} {n₀ : ℕ} {b₀ : Space n₀} {C₀ : PacketCore T₀ F n₀ b₀}
 
@@ -180,10 +144,6 @@ theorem continues (select : P.ItemContinuation) (S : RoomService V near) (anchor
     have old := L.collars 0 sign j here point
     rw [first.collars sign j] at old
     exact old.1
-
-
-#print axioms state_ofCohort
-#print axioms continues
 
 end DirectWindowState
 

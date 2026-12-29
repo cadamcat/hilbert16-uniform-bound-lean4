@@ -1,30 +1,13 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
 import Hilbert16.IndependentDerivatives.SourceControls.FactorsBeforeCeiling
 import Hilbert16.IndependentDerivatives.SourceControls.InstalledSeriesTransport
-import Hilbert16.IndependentDerivatives.SourceControls.SumTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailAlgebraItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
 /-! # Source factors of tail series before the angular ceiling
 
 At a fixed exponent the series operations use finitely many coefficient
 tails, each at requests fixed up to their numerical controls. Their sums
 and products therefore retain positive factors before the angular ceiling.
 Source: `04-calculus.tex:245–313,315–354,407–432`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.IndependentDerivatives
 
@@ -171,11 +154,5 @@ theorem derivativeSeries_factorsBeforeCeiling (C : PacketCore Tag F n b) (D : Pa
     (fixed : ∀ q h, TailFactorsBeforeCeiling (σ q h slot).toPacketTailCore) :
     (derivativeSeries C D i hi slot σ sources l).FactorsBeforeCeiling :=
   fun a => derivativeSeriesOf_factorsBeforeCeiling C D i hi slot σ sources l a fixed
-
-#print axioms TailSeries.zero_factorsBeforeCeiling
-#print axioms TailSeries.geom_factorsBeforeCeiling
-#print axioms TailSeries.exp_factorsBeforeCeiling
-#print axioms backgroundSeries_factorsBeforeCeiling
-#print axioms derivativeSeries_factorsBeforeCeiling
 
 end Hilbert16.OwningSymbols

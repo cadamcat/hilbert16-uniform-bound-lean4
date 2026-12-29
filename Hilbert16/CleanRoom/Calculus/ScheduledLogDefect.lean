@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledJetDefect
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
+import Hilbert16.CleanRoom.Calculus.ScheduledJetDefect
 import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.RateDefects
 /-! # The correction of a band logarithm
 
 Use the largest retained real logarithm at the point. The triangular
@@ -19,7 +9,6 @@ background source estimate. No comparisons between the complex
 scales at different determinations are needed.
 Source: `03-separation.tex:337–415,435–499`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -99,7 +88,5 @@ theorem logarithmDefectEstimate (B : DifferentiatedPacketBounds A E) (rates : Co
   rw [pathDefect_congr same]
   exact price i sign j (.background sign j r) (Or.inr (Or.inl ⟨r, rfl⟩)) [] empty l later z
     ⟨⟨hz, T.cut_le_re_of_mem_room hz.1, base i _ ready⟩, trivial⟩ ready
-
-#print axioms logarithmDefectEstimate
 
 end Hilbert16.CleanRoom.Route

@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
 import Hilbert16.CleanRoom.Calculus.PreparedNonadjacentGapBounds
 /-! # The finite jet of a signed angular gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,8 +88,5 @@ theorem BandDetermination.secondDeriv_eq_realAcceleration (D : BandDetermination
   change deriv (deriv (fun v => (P.referenceLog i v : ℂ))) u = _ at jet
   rw [first, second] at jet
   exact jet.symm
-
-#print axioms BandDetermination.norm_gapJet_le_of_adjacent
-#print axioms BandDetermination.secondDeriv_eq_realAcceleration
 
 end Hilbert16.CleanRoom

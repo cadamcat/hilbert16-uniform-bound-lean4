@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
 import Hilbert16.ChartRoomContinuation.InitialDependentFreeRelativeGap
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
+import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
 /-! # Lower real growth across a dependent-to-free transition -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -58,7 +53,5 @@ theorem initialDependentFree_growth_exists
       (((smoothLog j) 1).differentiable (by norm_num) u)).symm.trans gap.deriv_eq
   rw [value, rate]
   exact initialAffine_half_growth smoothLog smooth control costPaid
-
-#print axioms initialDependentFree_growth_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

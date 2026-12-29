@@ -1,15 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.Pending.InnerGoodBandPiece
+import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.Pending.InnerGoodImBound
 import Hilbert16.Separation.Pending.InnerGoodProxyDomain
 /-!
@@ -31,9 +24,6 @@ open scoped Topology
 namespace Hilbert16.Separation
 
 section Elementary
-
-theorem lateralSign_mul_self (sign : Bool) : lateralSign sign * lateralSign sign = 1 := by
-  cases sign <;> simp [lateralSign]
 
 theorem abs_lateralSign (sign : Bool) : |lateralSign sign| = 1 := by
   cases sign <;> simp [lateralSign]
@@ -341,7 +331,6 @@ theorem rate_le_one_add_pow (geometry : AngularGeometry P) {sign : Bool} {j l : 
     _ = Cb * (1 + f) ^ (N + 1) := by ring
 
 end Phase
-
 
 section Margin
 
@@ -739,26 +728,4 @@ theorem inner_barrier_angle_of_proxies_within (G : CoupledFamily A E p ell)
   exact proxy_angle_of_margin (abs_lateralSign sign) hlift hw2 hwre hreal' hψ hψ0 hψμ hμerr
     (by rw [hzim]; exact hμtilt) ha₀
 
-/-- `inner_barrier_angle_of_proxies_within` without the bound of its width. -/
-theorem inner_barrier_angle_of_proxies (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (q : Fin m) (hq : q < p) :
-    ∃ (a₀ s : ℝ) (H : RateThreshold m), 0 < a₀ ∧ 0 ≤ s ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i z, (A.test i).workingAnchor - R.backstep + s ≤ z.re → H.Ready (A.test i).path z.re →
-      (∀ sign, signedHeight sign z ≤ ((A.test i).geometry.room sign q).good z.re) →
-      |((Q.inner_proxies hp).logarithm i q z).im| < Real.pi / 2 ∧
-      |((Q.inner_proxies hp).logarithm i q z).re - (A.test i).path.referenceLog q z.re| ≤ 1 ∧
-      Real.exp (a₀ * z.re) / 2 * ((Q.inner_proxies hp).scale i q z).re ≤
-        ((Q.inner_proxies hp).scale i q z * Complex.exp ((a₀ : ℂ) * z)).re := by
-  obtain ⟨a₀, s, H, ha₀, hs, -, hH, h⟩ := inner_barrier_angle_of_proxies_within G Q hp q hq
-  exact ⟨a₀, s, H, ha₀, hs, hH, h⟩
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cos_half_le_cos_add
-#print axioms Hilbert16.Separation.norm_sub_le_exp_neg_re
-#print axioms Hilbert16.Separation.signedPhase_increment_le
-#print axioms Hilbert16.Separation.band_phase_margin
-#print axioms Hilbert16.Separation.proxy_angle_of_margin
-#print axioms Hilbert16.Separation.inner_barrier_angle_of_proxies
-#print axioms Hilbert16.Separation.inner_barrier_angle_of_proxies_within

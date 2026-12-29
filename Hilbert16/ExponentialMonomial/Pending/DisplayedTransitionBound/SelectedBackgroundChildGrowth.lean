@@ -1,20 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Growth of a selected background coefficient on its incoming fringe
 
 Source: 03-separation.tex:142–155; 04-calculus.tex:141–158,299–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -69,7 +59,5 @@ theorem selectedBackgroundChild_fringe_growth_at_margin
     exact margin i sign j next z hz window.2 readyMargin _
       (raw.trans (add_le_add (mul_le_mul_of_nonneg_right (le_abs_self K) scale)
         (mul_le_mul_of_nonneg_right (le_abs_self K) entering)))
-
-#print axioms selectedBackgroundChild_fringe_growth_at_margin
 
 end Hilbert16.ExponentialMonomial

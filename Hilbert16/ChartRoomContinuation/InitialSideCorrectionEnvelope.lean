@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.SmallJetWindows
 /-! # Common bounds for local side corrections -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -42,7 +41,5 @@ theorem initialSideCorrection_exists
       have zero : correction i u = 0 := by simp only [correction, max_eq_left off, mul_zero]
       rw [zero]
       exact (ω.windowSup 1 (1 / 100) (by norm_num)).nonnegative u
-
-#print axioms initialSideCorrection_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.Rules
 import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
 /-!
 # Real control at the last node and at uncapped free nodes
 -/
@@ -28,26 +18,6 @@ variable {m k : ℕ} {F : FlagSignature m k} {A : FlagSequence F} {B : ℝ}
 variable [FirstZero V]
 
 /-! ### Asymptotics of the anchor data -/
-
-/-- Logarithmic gaps of the selected scales diverge along the subsequence. -/
-theorem tendsto_gapAt (X : ExplicitFlagPaths A B) {i j : Fin m} (hij : i < j) :
-    Tendsto (fun q => gapAt A (X.subsequence q) i j) atTop atTop := by
-  have h1 : Tendsto (fun q => A.scale q j / A.scale q i) atTop (𝓝[>] 0) :=
-    tendsto_nhdsWithin_iff.2 ⟨A.hierarchy i j hij,
-      Eventually.of_forall fun q => div_pos (A.positive q j) (A.positive q i)⟩
-  have h2 := (Real.tendsto_log_nhdsGT_zero.comp h1).comp X.strictMono.tendsto_atTop
-  have h3 := tendsto_neg_atBot_atTop.comp h2
-  refine h3.congr fun q => ?_
-  simp only [Function.comp_apply, gapAt]
-  rw [Real.log_div (A.positive _ j).ne' (A.positive _ i).ne']
-  ring
-
-/-- On the range, `e^(u - a) ≥ e^(-B)`. -/
-theorem exp_sub_anchor_ge {q : ℕ} {u : ℝ} (hu : startOf V q < u) :
-    Real.exp (-B) ≤ Real.exp (u - anchorOf V q) := by
-  apply Real.exp_le_exp.2
-  have : startOf V q = anchorOf V q - B := rfl
-  linarith
 
 /-- An exponential gap with positive anchor value is large far out on every path. -/
 theorem expGap_large {x₀ : ℕ → ℝ} (hx : ∀ q, 0 < x₀ q) (M : ℝ) :

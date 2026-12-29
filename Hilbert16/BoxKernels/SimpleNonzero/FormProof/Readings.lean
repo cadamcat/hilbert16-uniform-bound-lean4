@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Basic
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Data
 import Hilbert16.BoxKernels.SimpleZero.FormProof.BranchData
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 /-!
 # Real readings of the additive action data of a root branch
 

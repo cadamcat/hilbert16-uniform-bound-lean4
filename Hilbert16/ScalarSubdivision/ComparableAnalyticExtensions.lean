@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ComparableMeetingData
 import Hilbert16.ScalarSubdivision.ComparableRationalPolynomials
-import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Rational analytic extensions on actual comparable-bin bases -/
 
 noncomputable section
@@ -82,8 +65,5 @@ theorem PreparedPoleBand.comparableBinExtension_analytic
       (Metric.ball 0 (2 * δ)) :=
   admittedRationalExtension_analytic _ _ _ _
     (E.comparableMeetingBase_denominator_ne P c hH hpos hsep r center δ hδ) (Fin.snoc p t)
-
-#print axioms PreparedPoleBand.comparableMeetingBase_denominator_ne
-#print axioms PreparedPoleBand.comparableBinExtension_analytic
 
 end Hilbert16.ScalarSubdivision

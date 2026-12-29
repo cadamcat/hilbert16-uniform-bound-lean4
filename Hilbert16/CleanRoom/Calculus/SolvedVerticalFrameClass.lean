@@ -1,29 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchWindowJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClasses
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomBranchWindowJets
 import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
+import Hilbert16.CleanRoom.Calculus.RoomBranchWindowJets
 /-! # Vertical branch jets from the selected old frame class -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,7 +50,5 @@ theorem exists_roomBranchWindowJets_of_nativeFrameClasses (X : WideSquare S W)
   have sameBase : requested.SameBeforeCeiling (roomOldRequest (q := q) (u := u) base) :=
     ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, taylorBase, rfl, rfl, rfl, rfl, rfl⟩
   exact vertical Q (same.symm.trans (sameBase.trans sameQ)) caps
-
-#print axioms exists_roomBranchWindowJets_of_nativeFrameClasses
 
 end Hilbert16.CleanRoom

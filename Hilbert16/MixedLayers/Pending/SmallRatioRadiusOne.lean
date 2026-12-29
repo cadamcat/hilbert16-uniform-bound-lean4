@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.SmallCostDefs
 import Hilbert16.MixedLayers.SmallNormalDefs
 noncomputable section
 

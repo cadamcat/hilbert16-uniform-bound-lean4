@@ -1,16 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiBound
 import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiComp
-import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiDifferentiable
-import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiIdentity
 import Hilbert16.PackageProofs.PathEstimates.Construction.CxFree
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.ProductJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealClasses
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # The two vertical jets of an entire cap at one column
 
 The cap of an exponential gap has two regimes. When the gap is small against the cap value,
@@ -21,7 +12,6 @@ the tuning of the cap is used.
 Source: `02-flags.tex:305–322,426–447,519–552`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -314,9 +304,5 @@ theorem capFun_remainder (hx : 0 < x₀) (hτ : 0 < τ) (u : ℝ) :
     linarith only [h]
 
 end Real
-
-#print axioms smallCap_vertical
-#print axioms capFun_two_jets
-#print axioms capFun_remainder
 
 end Hilbert16.CleanRoom

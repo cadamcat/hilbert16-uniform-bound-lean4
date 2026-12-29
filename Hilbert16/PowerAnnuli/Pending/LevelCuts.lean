@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
 import Hilbert16.PowerAnnuli.LevelCut
-import Hilbert16.PowerAnnuli.PieceCut
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
 /-!
 # Cuts of a piece at finitely many levels
 

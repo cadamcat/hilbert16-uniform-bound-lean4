@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TaylorRetest
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Terminal coefficient germs of the primitive library
 
@@ -23,7 +10,6 @@ specified ambient kernel derivative. Each retest must give the same
 Taylor extraction as the source germ formula.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -58,8 +44,6 @@ def Valid (L : PrimitiveTable model) : Prop :=
       (∀ sign j ν, ((T.increment sign j).coeff ν).germ =
         ((R.increment j).tree.array sign).coeff ν) ∧
       ∀ sign ν, (T.apply sign ν).germ = ((L m' n' k' F' b' D A' word) sign).coeff ν
-
-#print axioms Valid
 
 end PrimitiveTable
 end Hilbert16.CleanRoom

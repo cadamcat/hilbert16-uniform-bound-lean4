@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberCuts
 /-! # The growth of a child on the fringe of its parent
@@ -15,7 +10,6 @@ bounded by the growth of the next band on the admitted fringe of its parent wher
 (`PositiveAnalytic.child_raw_growth_on_fringe`).
 Source: `02-flags.tex:581–634`; `04-calculus.tex:288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -59,6 +53,3 @@ theorem child_raw_growth_on_fringe (P : PacketLabelGrowthAt A E L H K) (i : ι) 
     ⟨⟨fringe_subset_next_belowSide (A.test i).geometry sign j h hz.1, hz.2⟩, hd⟩
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fringe_subset_next_belowSide
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.child_raw_growth_on_fringe

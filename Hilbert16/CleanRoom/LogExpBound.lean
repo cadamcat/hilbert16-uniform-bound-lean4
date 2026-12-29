@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.LogJetBound
-import Hilbert16.EliminationNumerics.MonomialTools
 /-! # Exponentiation of a triangular row
 
 A bound on the anchor scale and a vanishing displacement of its
@@ -8,7 +6,6 @@ logarithm give a bound throughout the prescribed ball. The chain rule
 then bounds all the required derivatives of the scale there.
 Source: `05-elimination.tex:120–131,156–173,508–526`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LogJetBound
@@ -77,8 +74,5 @@ theorem exp_at_center {z : ℕ → Space n} {c : ℝ} {p : ℕ} (h : LogJetBound
   calc Real.exp (f x) ≤ Real.exp (Real.log 2 + f (z i)) := Real.exp_le_exp.mpr le
     _ = 2 * Real.exp (f (z i)) := by rw [Real.exp_add, Real.exp_log (by norm_num)]
     _ ≤ 2 * B * (1 + |Real.log (w i)|) := by rw [mul_assoc]; gcongr
-
-#print axioms exp_of_bound
-#print axioms exp_at_center
 
 end Hilbert16.CleanRoom.LogJetBound

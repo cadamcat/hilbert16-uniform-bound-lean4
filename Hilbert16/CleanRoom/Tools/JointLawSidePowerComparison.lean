@@ -2,7 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Hilbert16.FlagContours.Trig
 /-! # The real polynomial correction as the side power decreases -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours
@@ -91,7 +90,5 @@ theorem sideCorrection_antitone {z : ℂ}
     (Complex.exp z / Complex.exp ((K : ℂ) * Complex.log z)).re
   rw [copy K, copy L]
   exact anti origin chosen ordered
-
-#print axioms sideCorrection_antitone
 
 end Hilbert16.FlagContours

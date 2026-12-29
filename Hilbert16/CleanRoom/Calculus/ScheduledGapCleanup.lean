@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCleanupRepliesAt
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularParts
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedGaps
-import Hilbert16.CleanRoom.Calculus.PositiveCutChildren
-import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
-import Hilbert16.CleanRoom.Calculus.PositiveGaps
-import Hilbert16.CleanRoom.Calculus.PositiveJetsInterior
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
+import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFixedSeedInside
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedPreparedReplies
 import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
 import Hilbert16.CleanRoom.Calculus.ScheduledGapNegative
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.Retest.FormalArray
 /-! # Cleaning the two zero-prefix transitions of each band
 
 Use growth only on the fixed child inventory. The margin for the
@@ -39,7 +12,6 @@ all the requested derivatives.
 Source: `03-separation.tex:91–147`,
 `04-calculus.tex:34–77,494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -143,9 +115,5 @@ theorem angularOfGapInterior (presence : ZeroPrefixPresence O)
   simpa only [Option.map_some, max_eq_right pos] using result
 
 end Interior
-
-#print axioms GapDomains.cleanupOn
-#print axioms GapDomains.cleanup
-#print axioms angularOfGapInterior
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.CleanRoom.Calculus.RoomService
+import Hilbert16.CleanRoom.Tools.JointLawListRule
+import Hilbert16.MixedLayers.Weighted.Plan
 /-! # The plans of a weighted chart
 
 The request plans of a weighted chart are source plans with the jet order raised to two, on rooms fitted into the box
@@ -28,7 +12,6 @@ and the data before the ceiling, and raise the jet order at most to two and the 
 laws of chart plans with the floors two and zero, as for the plans of a charge chart with the floors zero.
 Source: `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:34–77,128–158`; `08-mixed.tex:1138–1225`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -99,13 +82,5 @@ theorem weightedPlan_floor : ∃ jet taylor : ℕ, ∀ R : PacketRequest m n k b
   ⟨2, 0, fun R => ⟨⟨X.plan_jetOrder array R, Nat.zero_le _⟩, le_rfl, le_max_left _ _⟩⟩
 
 end MixedWeightedChart
-
-#print axioms MixedWeightedChart.weightedPlan_lowerAngles
-#print axioms MixedWeightedChart.weightedPlan_closed
-#print axioms MixedWeightedChart.weightedPlan_named
-#print axioms MixedWeightedChart.weightedPlan_sameItems
-#print axioms MixedWeightedChart.weightedPlan_sameListItems
-#print axioms MixedWeightedChart.weightedPlan_before
-#print axioms MixedWeightedChart.weightedPlan_floor
 
 end Hilbert16.MixedLayers

@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeStarts
-import Hilbert16.CleanRoom.Tools.JointLawExactCertifiedStart
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialReplyHistoryExact
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
+import Hilbert16.CleanRoom.Tools.JointLawExactCertifiedStart
 /-! # Exact analytic histories on a common prescribed start restriction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -74,7 +61,5 @@ theorem analyticHistories_on_startRestriction
     growth := fun L paid => framePolyLabelGrowth_reindex Q.controlled.family Q.evaluation (fun _ => q) L _
       (Q.growth L _ (grows L paid)) }
   exact ⟨moved, fun _ => ⟨rfl, rfl⟩⟩
-
-#print axioms analyticHistories_on_startRestriction
 
 end Hilbert16.CleanRoom.JointGrowth

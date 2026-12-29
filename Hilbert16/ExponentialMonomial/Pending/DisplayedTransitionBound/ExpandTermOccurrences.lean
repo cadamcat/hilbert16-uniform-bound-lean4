@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateValue
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepFactorMinimum
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveCoefficientCongruence
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalPositiveSupport
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TruncatedProductValues
-import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateValue
-import Hilbert16.ExponentialMonomial.Pending.TaylorMinExponentLowerBound
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Exact expansion values with an individual cutoff for each factor occurrence -/
 
 noncomputable section

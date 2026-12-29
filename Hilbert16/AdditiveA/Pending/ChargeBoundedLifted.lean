@@ -1,14 +1,8 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeLifted
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeInfiniteBound
 import Hilbert16.AdditiveA.Pending.ChargeLiftedProfile
+import Hilbert16.AdditiveA.Pending.ChargeInfiniteBound
 import Hilbert16.AdditiveA.Pending.ChargeLiftedReal
 import Hilbert16.AdditiveA.Pending.LogCurveVanishing
 import Hilbert16.AdditiveA.Pending.LogMonomialCoeff
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The bounded inner clock transition in a lifted logarithm of the outer clock -/
 
 noncomputable section

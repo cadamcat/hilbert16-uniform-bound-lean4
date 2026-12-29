@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
-import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
 import Hilbert16.OrdinaryPacketPackages.Pending.InitialSourceBaseDomainPullback
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 import Hilbert16.OwningSymbols.RequestUnion
 /-! # Finite domain pullbacks through different source trees -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.OrdinaryPacketPackages

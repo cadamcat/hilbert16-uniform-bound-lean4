@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PreparedAbsoluteComparison
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
 import Hilbert16.ScalarSubdivision.TimeContactSelection
+import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
+import Hilbert16.ScalarSubdivision.PreparedAbsoluteComparison
 /-! # Bounds for the complete normalized pure-time argument tuple -/
 
 noncomputable section
@@ -50,7 +41,5 @@ theorem scaledPreparedMonomials_bounded {C : Set (Space (a + 1))}
       ScaledRationalScalarData.preparationData_coefficient] at hk
     exact hk.trans ((mul_le_mul_of_nonneg_left (hb _ hx.2 k)
       (zero_le_one.trans hK)).trans (le_max_right _ _))
-
-#print axioms scaledPreparedMonomials_bounded
 
 end Hilbert16.ScalarSubdivision

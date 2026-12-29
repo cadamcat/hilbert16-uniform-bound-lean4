@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ExponentialMembershipBelow
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateMembershipBelow
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SeriesMembershipBelow
 import Hilbert16.ExponentialMonomial.Pending.TaylorPositiveExpansionCoefficients
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateMembershipBelow
 /-! # Literal occurrences in positive band expansions -/
 
 noncomputable section

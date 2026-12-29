@@ -1,16 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
 import Hilbert16.CleanRoom.Calculus.SheetReads
 /-! # Prepared fringes at adjacent bands
 Source: `03-separation.tex:115–147`; `04-calculus.tex:795–812,971–996`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,9 +48,5 @@ covered by the prepared reference. -/
 theorem PreparedBeforeData.retainsFringe_of_terminal_retained (P : PreparedBeforeData A reserve nonnegative)
     (held : ∀ j : Fin m, j.val + 1 = m → j ∈ R.retainedJoins) : P.RetainsFringe :=
   P.retainsFringe_of_terminal fun _ _ j last _ fringe => P.retainedFringe (held j last) fringe
-
-#print axioms PreparedBeforeData.nextFringe
-#print axioms PreparedBeforeData.retainsFringe_of_terminal
-#print axioms PreparedBeforeData.retainsFringe_of_terminal_retained
 
 end Hilbert16.CleanRoom

@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
 import Hilbert16.CleanRoom.Calculus.CurvePath
 import Hilbert16.CleanRoom.Calculus.WindowStep
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # A correction near one real column
 
 A smooth vector on an open set is cut off near a vertical segment. The cut vector is smooth on the plane, agrees with the
@@ -10,7 +7,6 @@ given one near the inner part of the segment, and its two vertical jets are boun
 given jets are small against the widths of the two margins.
 Source: `02-flags.tex:352–364,581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -208,7 +204,5 @@ theorem exists_columnPatch : ∃ c : ℝ, 1 ≤ c ∧ ∀ {m : ℕ} (G : ℂ →
       rw [show α x.re = 1 from windowStep_one (by linarith) (by linarith) hre.1.le hre.2.le,
         show κ x.im = 1 from windowStep_one low high him.1.le him.2.le, one_mul]
     rw [hx, one, one_smul]
-
-#print axioms exists_columnPatch
 
 end Hilbert16.CleanRoom

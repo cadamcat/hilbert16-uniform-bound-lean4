@@ -1,16 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealImplicitPathEquation
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationNumerics.Blocks
 import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.ImplicitRoots.ImplicitBounds
 import Hilbert16.ImplicitRoots.RealJets
 /-! # Time derivatives of the real branch on a local path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -162,7 +155,5 @@ theorem realBranch_timeJet_le {M Q : ℝ} (hM : 0 ≤ M) (hQ : 0 ≤ Q)
     _ ≤ _ := mul_le_mul_of_nonneg_right (markSeq_mono M K 1 1 Q within) (nonneg u hu)
 
 end TimePath
-
-#print axioms realBranch_timeJet_le
 
 end Hilbert16.CleanRoom

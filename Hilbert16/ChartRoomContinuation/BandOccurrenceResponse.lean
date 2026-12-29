@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartResponseFamily
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartTestFamily
-import Hilbert16.ChartRoomContinuation.AuxiliaryResponseCollars
-import Hilbert16.ChartRoomContinuation.CollarPhaseAngle
 import Hilbert16.ChartRoomContinuation.SamplePreservingRootTailFamily
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.ChartRoomContinuation.AuxiliaryResponseCollars
 /-! # Response regions for the occurrences of a band label -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -288,32 +271,5 @@ theorem AuxiliaryChartResponseFamily.exists_band_occurrences_towards
     subst j
     exact tail.tail i sign z rootPast inside
   · exact fun l hz => sweep sign l z sweepPast hz
-
-/-- The original response and one family of auxiliary responses supply all
-owner regions needed for a nonterminal label at each point of the late band.
-Source: `03-separation.tex:91–147` and `04-calculus.tex:95–109,128–158`. -/
-theorem AuxiliaryChartResponseFamily.exists_band_occurrences
-    (U : AuxiliaryChartResponseFamily P J T i θ)
-    (tail : SamplePreservingRootTailFamily E O column)
-    (X : ChartPathContext E (T.test i).path (T.test i).ordinary.value)
-    (oldDet : ∀ sign j, (T.test i).geometry.determination sign j =
-      chartDetermination E (T.test i).path (T.test i).ordinary.value X.region X.region_open X.analytic)
-    (theta : θ ≤ 1 / 2) (small : ∀ j, θ ≤ (T.test i).geometry.epsilon j / 4)
-    (half : ∀ j, (T.test i).geometry.epsilon j ≤ 1 / 2)
-    (keptJoins : ∀ j, j ∈ W.retainedJoins) :
-    ∃ S : ℝ, ∀ sign j z, S < z.re → z ∈ (tail.family.test i).ownerRegion sign j .band →
-      BandOccurrencesAt (tail.family.test i) (O.family.test i) sign j z ∨
-        ∃ e, BandOccurrencesAt (tail.family.test i) (U.response.family.test e) sign j z := by
-  exact U.exists_band_occurrences_towards O.family.test tail (O.family.test i).geometry.commonStart
-    le_rfl (fun sign j u hu old =>
-      have c := O.contours i sign j u (((O.family.test i).geometry.common_start sign j).symm ▸ hu) old
-      ⟨c.1.2 (keptJoins j), c.2⟩) X oldDet theta small half
-
-#print axioms BandOccurrencesAt.main
-#print axioms BandOccurrencesAt.background
-#print axioms AuxiliaryChartResponseFamily.exists_band_occurrences
-#print axioms AuxiliaryChartResponseFamily.exists_band_occurrences_towards
-#print axioms AngularGeometry.exists_rootTailGeometry_towards
-#print axioms exists_samplePreservingRootTailFamily_towards
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

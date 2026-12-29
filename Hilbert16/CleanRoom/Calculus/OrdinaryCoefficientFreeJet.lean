@@ -1,11 +1,12 @@
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.PaidAdjacentGap
+import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
+import Hilbert16.Blueprint.FlagCalculus.ActualSourceFormulas
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.Calculus.RateFamily
+import Hilbert16.Blueprint.Pending.ResponseDeterminations
+import Hilbert16.FramePolynomial.ResponseWindows
 /-! # Free derivatives of ordinary coefficient representatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -77,7 +78,5 @@ theorem ordinaryCoefficientExtension_jet_eq_zero_of_free {n k : ℕ} (f : Comple
       change fderiv ℝ (complexIndependentJet rest (ordinaryCoefficientExtension f)) x _ = 0
       rw [hrest]
       simp [fderiv_const_apply]
-
-#print axioms ordinaryCoefficientExtension_jet_eq_zero_of_free
 
 end Hilbert16.CleanRoom

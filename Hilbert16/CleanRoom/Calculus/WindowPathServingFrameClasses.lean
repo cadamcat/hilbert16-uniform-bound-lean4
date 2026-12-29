@@ -1,30 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClasses
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
-import Hilbert16.CleanRoom.Calculus.RecordedPathComparison
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowPathServingFromNative
 import Hilbert16.CleanRoom.Calculus.WindowPreparedComparison
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The recorded comparison using the frame classes of its chosen requests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,8 +50,5 @@ theorem SheetGraph.windowPathServed_of_nativeFrameClasses (G : SheetGraph X L we
       weight0 G.outer_side G.side_top (by linarith [G.outer_large, G.outer_side]) _ frame (native _)
   · exact preparedWindowBranchSchedule_of_nativeFrameClasses X S.contextData.regime G.room G.wide le_rfl G.sharp
       (by norm_num) (by norm_num) (le_refl 4) (by norm_num) _ frame (native _)
-
-#print axioms preparedWindowBranchSchedule_of_nativeFrameClasses
-#print axioms SheetGraph.windowPathServed_of_nativeFrameClasses
 
 end Hilbert16.CleanRoom

@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartResponse
 import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.Separation.JoinEnvelope
 /-! # Raising the existing comparisons of a controlled family -/
 
 noncomputable section

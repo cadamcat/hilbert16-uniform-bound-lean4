@@ -1,27 +1,7 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BandTerms
-import Hilbert16.CleanRoom.DerivativeTerms
 import Hilbert16.CleanRoom.GraftTerms
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
 /-! # Terminal coefficients of the background exponential -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -74,8 +54,5 @@ theorem AtlasTerms.last_exponential (C : PacketCore T F n b) (D : PacketData C)
     unfold LeafCoef.fn
     exact HasTerms.exponential_leaf C p l sign _ _
   · exact HasTerms.constant 0
-
-#print axioms HasTerms.exponential_leaf
-#print axioms AtlasTerms.last_exponential
 
 end Hilbert16.CleanRoom.Calculation

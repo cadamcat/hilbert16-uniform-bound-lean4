@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Taylor coefficients of a slot power times an analytic function -/
 
 noncomputable section

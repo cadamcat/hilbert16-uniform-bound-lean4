@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.PreparedWindowTracking
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
 /-! # The bounded point certificate in the prepared scalar room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -58,8 +37,5 @@ theorem OwnAnswers.certifiedBoundedThrough_of_localLifts {service : RoomService 
       V.mark :=
   certifiedBoundedThrough_windowHistories P service regime within regime later targets probes order coherence
     (fun R => WindowTrackedLiftThrough.mono (lifts R) (within.1 R))
-
-#print axioms WindowTrackedLiftThrough.mono
-#print axioms OwnAnswers.certifiedBoundedThrough_of_localLifts
 
 end Hilbert16.CleanRoom.JointGrowth

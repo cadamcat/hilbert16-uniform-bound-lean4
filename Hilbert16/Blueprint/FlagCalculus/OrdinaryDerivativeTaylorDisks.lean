@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorAnalytic
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Differentiated Taylor control from disks along vertical columns -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -82,8 +76,6 @@ theorem OrdinaryDerivativeTaylor.of_derivativeDisks {m n N : ℕ} {ι : Type} {b
   · exact norm_ordinary_differentiatedTaylor_le O.domain_open analytic u v column q p pq center
       (fun t ht => jets (q + 1) (Nat.succ_pos q) (Nat.succ_le_succ order) t ht)
 
-#print axioms OrdinaryDerivativeTaylor.of_derivativeDisks
-
 /-- A forward strip supplies fixed-radius disks whenever the angular rooms
 leave a common margin at the left edge and both horizontal edges. -/
 theorem OrdinaryDerivativeTaylor.of_forwardStrip {m n N : ℕ} {ι : Type} {b : Space n}
@@ -117,8 +109,6 @@ theorem OrdinaryDerivativeTaylor.of_forwardStrip {m n N : ℕ} {ι : Type} {b : 
     _ ≤ |w.im - z.im| + |z.im| := abs_add_le _ _
     _ < width := by linarith
 
-#print axioms OrdinaryDerivativeTaylor.of_forwardStrip
-
 /-- Bound a singleton's differentiated comparisons after moving its room
 strictly past the strip start and inside half the usable width. -/
 theorem PacketTest.ordinaryDerivativeTaylor_of_derivativeHalfStrip {m n k : ℕ}
@@ -147,7 +137,5 @@ theorem PacketTest.ordinaryDerivativeTaylor_of_derivativeHalfStrip {m n k : ℕ}
     have horizontally : gap ≤ (floor - left) / 2 := min_le_left _ _
     have vertically : gap ≤ fullWidth / 2 := min_le_right _ _
     exact ⟨by linarith, by linarith⟩
-
-#print axioms PacketTest.ordinaryDerivativeTaylor_of_derivativeHalfStrip
 
 end Hilbert16.Blueprint

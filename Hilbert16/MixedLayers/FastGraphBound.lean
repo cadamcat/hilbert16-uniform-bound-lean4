@@ -1,26 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ChargeSetsLower
-import Hilbert16.MixedLayers.Pending.CompositionSeries
-import Hilbert16.MixedLayers.Pending.FastGraphDivisor
-import Hilbert16.MixedLayers.Pending.FastGraphFix
 import Hilbert16.MixedLayers.Pending.FieldRowNorm
+import Hilbert16.MixedLayers.Pending.SnormVcompStrict
+import Hilbert16.MixedLayers.Pending.FastGraphFix
+import Hilbert16.MixedLayers.Pending.FastGraphDivisor
+import Hilbert16.MixedLayers.Pending.CompositionSeries
+import Hilbert16.MixedLayers.FastChartBasics
+import Hilbert16.MixedLayers.Pending.ChargeSetsLower
 import Hilbert16.MixedLayers.Pending.SnormDegLE
 import Hilbert16.MixedLayers.Pending.SnormLeCoeff
 import Hilbert16.MixedLayers.Pending.SnormMonoSet
-import Hilbert16.MixedLayers.Pending.SnormVcompStrict
 /-!
 # The output graph contraction in the weighted coefficient norm
 

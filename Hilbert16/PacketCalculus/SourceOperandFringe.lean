@@ -1,31 +1,13 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Polynomial operands on the selected incoming fringe
 
 Source: 03-separation.tex:91–147; 04-calculus.tex:95–109,245–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -73,16 +55,6 @@ def polyOperandFringe (sign : Bool) (j : Fin m) : Set ℂ := by
         (polyOperandEvaluation A evalMap p W Q hMO E e).domain u.sign u.label
       else Set.univ
 
-theorem polyOperandFringe_open (sign : Bool) (j : Fin m) :
-    IsOpen (polyOperandFringe A evalMap p W Q hMO E sign j) := by
-  classical
-  refine (T.geometry.room sign j).isOpen_domain.inter (isOpen_iInter_of_finite fun e => ?_)
-  apply isOpen_biInter_finset
-  intro u _
-  split
-  · exact (polyOperandEvaluation A evalMap p W Q hMO E e).domain_open _ _
-  · exact isOpen_univ
-
 theorem polyOperandFringe_mem (sign : Bool) (j : Fin m) {z : ℂ}
     (hz : z ∈ (T.geometry.room sign j).fringe)
     (reads : PolyOperandReadsAt A evalMap p W Q hMO E z) :
@@ -109,10 +81,5 @@ theorem polyOperandFringe_subset (sign : Bool) (j : Fin m) (e : Fin s)
   simpa only [ite_eq_left selected] using item
 
 end Operand
-
-#print axioms source_child_fringe_use
-#print axioms polyOperandFringe_open
-#print axioms polyOperandFringe_mem
-#print axioms polyOperandFringe_subset
 
 end Hilbert16.PacketCalculus

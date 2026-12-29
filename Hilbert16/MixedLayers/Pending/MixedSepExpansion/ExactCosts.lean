@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
 import Hilbert16.MixedLayers.Pending.SmallResiduePolynomial
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallResidueDefs
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
 /-!
 # Exact costs and the slope groups of a collision cluster
 -/
@@ -26,57 +19,6 @@ theorem exactCost_eq_main_add_detuning {r : ℕ} (cost : MixedCostList r) (c₀ 
   push_cast
   field_simp [hL]
   <;> ring
-
-theorem cluster_exactCost_eq_iff {r : ℕ} (cost : MixedCostList r) (c₀ ν : ℝ)
-    (L H : ℂ) (hL : L ≠ 0) (hH : H ≠ 0) (j j' : Fin (r + 1))
-    (hj : j ∈ mixedCollisionCluster cost c₀ ν)
-    (hj' : j' ∈ mixedCollisionCluster cost c₀ ν) :
-    mixedExactCosts cost L ((c₀ : ℂ) * L + H) j =
-      mixedExactCosts cost L ((c₀ : ℂ) * L + H) j' ↔ (cost j).2 = (cost j').2 := by
-  have hνj : mixedMainCost cost c₀ j = ν := by simpa [mixedCollisionCluster] using hj
-  have hνj' : mixedMainCost cost c₀ j' = ν := by simpa [mixedCollisionCluster] using hj'
-  rw [exactCost_eq_main_add_detuning cost c₀ L H hL j,
-    exactCost_eq_main_add_detuning cost c₀ L H hL j', hνj, hνj', add_right_inj]
-  constructor
-  · intro h
-    have hc : ((cost j).2 : ℂ) = ((cost j').2 : ℂ) :=
-      mul_right_cancel₀ (div_ne_zero hH hL) h
-    exact_mod_cast hc
-  · intro h
-    rw [h]
-
-theorem slopeGroup_eq_exactCost_fiber {r : ℕ} (cost : MixedCostList r) (c₀ ν : ℝ)
-    (L H : ℂ) (hL : L ≠ 0) (hH : H ≠ 0) (j : Fin (r + 1))
-    (hj : j ∈ mixedCollisionCluster cost c₀ ν)
-    (hsep : ∀ j' : Fin (r + 1), j' ∉ mixedCollisionCluster cost c₀ ν →
-      mixedExactCosts cost L ((c₀ : ℂ) * L + H) j' ≠
-        mixedExactCosts cost L ((c₀ : ℂ) * L + H) j) :
-    mixedSlopeGroup cost c₀ ν (cost j).2 =
-      Finset.univ.filter (fun j' => mixedExactCosts cost L ((c₀ : ℂ) * L + H) j' =
-        mixedExactCosts cost L ((c₀ : ℂ) * L + H) j) := by
-  classical
-  ext j'
-  simp only [mixedSlopeGroup, Finset.mem_filter, Finset.mem_univ, true_and]
-  constructor
-  · rintro ⟨hj', hB⟩
-    exact (cluster_exactCost_eq_iff cost c₀ ν L H hL hH j' j hj' hj).mpr hB
-  · intro heq
-    have hj' : j' ∈ mixedCollisionCluster cost c₀ ν := by
-      by_contra h
-      exact hsep j' h heq
-    exact ⟨hj', (cluster_exactCost_eq_iff cost c₀ ν L H hL hH j' j hj' hj).mp heq⟩
-
-theorem multiplicity_eq_slopeGroup_card {r : ℕ} (cost : MixedCostList r) (c₀ ν : ℝ)
-    (L H : ℂ) (hL : L ≠ 0) (hH : H ≠ 0) (j : Fin (r + 1))
-    (hj : j ∈ mixedCollisionCluster cost c₀ ν)
-    (hsep : ∀ j' : Fin (r + 1), j' ∉ mixedCollisionCluster cost c₀ ν →
-      mixedExactCosts cost L ((c₀ : ℂ) * L + H) j' ≠
-        mixedExactCosts cost L ((c₀ : ℂ) * L + H) j) :
-    convolutionMultiplicity (mixedExactCosts cost L ((c₀ : ℂ) * L + H))
-        (mixedExactCosts cost L ((c₀ : ℂ) * L + H) j) =
-      (mixedSlopeGroup cost c₀ ν (cost j).2).card := by
-  unfold convolutionMultiplicity
-  rw [slopeGroup_eq_exactCost_fiber cost c₀ ν L H hL hH j hj hsep]
 
 theorem exactCost_ne_of_outside_cluster {r : ℕ} (cost : MixedCostList r) (c₀ ν R : ℝ)
     (L H : ℂ) (hdom : (L, H) ∈ mixedClusterDomain cost c₀ ν R)
@@ -101,16 +43,6 @@ theorem exactCost_ne_of_outside_cluster {r : ℕ} (cost : MixedCostList r) (c₀
   rw [hshift j', hshift j, hνj, sub_self, Complex.ofReal_zero, zero_mul, zero_add] at heq'
   rw [heq'] at hout
   exact (not_lt_of_ge hin.le) hout
-
-theorem multiplicity_eq_slopeGroup_card_on_clusterDomain {r : ℕ} (cost : MixedCostList r)
-    (c₀ ν R : ℝ) (L H : ℂ) (hH : H ≠ 0)
-    (hdom : (L, H) ∈ mixedClusterDomain cost c₀ ν R) (j : Fin (r + 1))
-    (hj : j ∈ mixedCollisionCluster cost c₀ ν) :
-    convolutionMultiplicity (mixedExactCosts cost L ((c₀ : ℂ) * L + H))
-        (mixedExactCosts cost L ((c₀ : ℂ) * L + H) j) =
-      (mixedSlopeGroup cost c₀ ν (cost j).2).card := by
-  exact multiplicity_eq_slopeGroup_card cost c₀ ν L H hdom.1 hH j hj
-    (fun j' hj' => exactCost_ne_of_outside_cluster cost c₀ ν R L H hdom j j' hj hj')
 
 theorem poleRoom_of_clusterDomain {r : ℕ} (cost : MixedCostList r) (c₀ ν R : ℝ)
     (L H : ℂ) (hdom : (L, H) ∈ mixedClusterDomain cost c₀ ν R)

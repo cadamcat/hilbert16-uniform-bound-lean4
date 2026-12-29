@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Hilbert16.TerminalModels.AnalyticRootChart
-import Hilbert16.TerminalModels.StateEuler
 /-! # Exact analytic translations by a moving scalar root -/
 
 noncomputable section
@@ -44,20 +43,6 @@ theorem rootTranslate_untranslate (j : Fin n) (root : (Fin n → ℝ) → ℝ)
     dsimp [rootUntranslate]
     abel
   simp only [rootTranslate, harg, root_state_add j root hroot]
-  classical
-  ext i
-  by_cases hi : i = j
-  · subst i; simp; ring
-  · simp [hi]
-
-theorem rootUntranslate_translate (j : Fin n) (root : (Fin n → ℝ) → ℝ)
-    (hroot : ∀ x, root (zeroState j x) = root x) (c y : Fin n → ℝ) :
-    rootUntranslate j root c (rootTranslate j root c y) = y := by
-  have hrootT : root (rootTranslate j root c y) = root (c + y) :=
-    root_state_add j root hroot (c + y) (root (c + y) - c j)
-  unfold rootUntranslate
-  rw [hrootT]
-  simp only [rootTranslate]
   classical
   ext i
   by_cases hi : i = j
@@ -179,9 +164,5 @@ theorem rootTranslate_zero_inverse_slice (j : Fin n) (root : (Fin n → ℝ) →
   by_cases hi : i = j
   · subst i; simp
   · simp [hi]
-
-#print axioms rootTranslate_untranslate
-#print axioms rootUntranslate_fderiv
-#print axioms rootTranslate_fderiv
 
 end Hilbert16.TerminalModels

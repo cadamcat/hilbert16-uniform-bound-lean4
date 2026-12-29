@@ -2,29 +2,15 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.PreparedPolynomialHeld
 import Hilbert16.PacketCalculus.SourcePrefixRestriction
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Entering prefixes of polynomial source requests
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -347,9 +333,5 @@ theorem polyOrdinarySourceRequest_afterClosure_keepsHeld (A : PacketTuple C s)
     (zeros.1.trans (polyTransitionClosure_refines A p R).1)
     (polyTransitionClosure_heldDemandsKept A p kept)
   exact ⟨polyOrdinarySourceRequest_afterClosure_heldItems A p kept.items, paid.entries⟩
-
-#print axioms polyTransitionClosure_heldDemandsKept
-#print axioms polySourceRequest_heldDemandsKept
-#print axioms polyOrdinarySourceRequest_afterClosure_keepsHeld
 
 end Hilbert16.PacketCalculus

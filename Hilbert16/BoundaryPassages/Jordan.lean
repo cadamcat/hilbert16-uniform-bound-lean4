@@ -1,7 +1,5 @@
 import Schoenflies.JordanClosed
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Hilbert16.BoundaryPassages.Crossings
-import Hilbert16.Challenge
 /-! # Jordan separation for simple periodic planar curves -/
 
 noncomputable section
@@ -68,9 +66,5 @@ theorem periodicInside_frontier {z : ℝ → Plane} {T : ℝ} (hT : 0 < T)
   change frontier (planeToEuclidean.toHomeomorph ⁻¹' _) = _
   rw [← planeToEuclidean.toHomeomorph.preimage_frontier, hsep.frontier_inside]
   exact planeToEuclidean.injective.preimage_image _
-
-#print axioms periodic_curve_isJordanCurve
-#print axioms periodic_curve_isSeparating
-#print axioms periodicInside_frontier
 
 end Hilbert16.BoundaryPassages

@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Flows.LocalAnalyticFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionScalarField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointActionAnalytic
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastArguments
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteTrajectory
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
 /-! # Independent ordinary arguments of finite endpoint operations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -35,28 +24,9 @@ def additiveAEndpointFiniteArguments (A : ℝ) (right : Bool) (x : Space a) :
     Space (S.ordinaryDimension + S.slow.count + 3 + 1) :=
   Fin.cons (additiveAEndpointActionState C A right x 0) (additiveAEndpointActionParameters C A right x)
 
-theorem additiveAEndpointFiniteArguments_analytic (A : ℝ) (hA : 1 < A) (right : Bool) :
-    AnalyticOnNhd ℝ (additiveAEndpointFiniteArguments C A right) (additiveAMiddleCutDomain C A) := by
-  intro x hx
-  have hp := additiveAEndpointActionParameters_analytic C A hA right x hx
-  have hv := additiveAEndpointInitialState_analytic C A hA right x hx
-  apply AnalyticAt.pi
-  intro j
-  refine Fin.cases ?_ (fun i => ?_) j
-  · simpa only [additiveAEndpointFiniteArguments, Fin.cons_zero] using hv
-  · simpa only [additiveAEndpointFiniteArguments, Fin.cons_succ, Function.comp_def, ContinuousLinearMap.proj_apply] using
-      ((ContinuousLinearMap.proj i : Space (S.ordinaryDimension + S.slow.count + 3) →L[ℝ] ℝ).analyticAt _).comp hp
-
 def additiveAEndpointFiniteOpenDomain (A : ℝ) (right : Bool)
     (op : BoundedAnalyticOperation (S.ordinaryDimension + S.slow.count + 3 + 1)) : Set (Space a) :=
   additiveAMiddleCutDomain C A ∩ additiveAEndpointFiniteArguments C A right ⁻¹' Metric.ball op.center op.radius
-
-theorem additiveAEndpointFiniteOpenDomain_open (A : ℝ) (hA : 1 < A) (right : Bool)
-    (op : BoundedAnalyticOperation (S.ordinaryDimension + S.slow.count + 3 + 1)) :
-    IsOpen (additiveAEndpointFiniteOpenDomain C A right op) := by
-  have ha : ContinuousOn (additiveAEndpointFiniteArguments C A right) (additiveAMiddleCutDomain C A) :=
-    fun x hx => (additiveAEndpointFiniteArguments_analytic C A hA right x hx).continuousAt.continuousWithinAt
-  exact ha.isOpen_inter_preimage (additiveAMiddleCutDomain_open C A) Metric.isOpen_ball
 
 /-- A finite normalized analytic flow agrees with the actual original
 endpoint trajectory on its whole common old independent argument domain.

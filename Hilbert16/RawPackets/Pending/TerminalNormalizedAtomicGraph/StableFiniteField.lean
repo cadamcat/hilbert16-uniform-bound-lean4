@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableFastTimeFlow
-import Hilbert16.TerminalModels.RealFactorCharts
-import Hilbert16.TerminalModels.StableRealField
 /-! # Ordinary analytic stable fields on compact independent boxes -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Metric Hilbert16.Blueprint Hilbert16.TerminalModels

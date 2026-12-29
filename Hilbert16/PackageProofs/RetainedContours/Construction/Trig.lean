@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Pi.Bounds
 /-!
@@ -44,22 +42,6 @@ theorem cos_bounds_near_vertical {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ ≤ π / 2)
   have hc : cos θ = sin (π / 2 - θ) := (sin_pi_div_two_sub θ).symm
   rw [hc]
   exact ⟨mul_le_sin (by linarith) (by linarith), sin_le (by linarith)⟩
-
-/-- Below the level `arccos c`, the cosine stays at least `c`. -/
-theorem le_cos_of_le_arccos {c θ : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
-    (hθ0 : -(π / 2) ≤ θ) (hθ : θ ≤ arccos c) : min c (cos θ) ≤ cos θ ∧
-      (0 ≤ θ → c ≤ cos θ) := by
-  refine ⟨min_le_right _ _, fun h => ?_⟩
-  have hπ : arccos c ≤ π := arccos_le_pi c
-  have := cos_le_cos_of_nonneg_of_le_pi h hπ hθ
-  rwa [cos_arccos (by linarith) hc1] at this
-
-theorem cos_arccos_of {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : cos (arccos c) = c :=
-  cos_arccos (by linarith) hc1
-
-theorem arccos_mem {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
-    0 < arccos c ∧ arccos c < π / 2 :=
-  ⟨arccos_pos.2 hc1, arccos_lt_pi_div_two.2 hc0⟩
 
 /-- Distance of `arccos c` below `π/2`. -/
 theorem pi_div_two_sub_arccos {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :

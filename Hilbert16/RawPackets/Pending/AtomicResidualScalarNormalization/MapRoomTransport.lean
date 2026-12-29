@@ -1,29 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameGrowthControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FrameMaps.FiniteMapDomainPreparation
-import Hilbert16.FrameMaps.LiteralLibraryPreparation
-import Hilbert16.FramePolynomial.PreparationDomainPullbacks
 import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransport
+import Hilbert16.FrameMaps.FiniteMapDomainPreparation
 import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportAlgebra
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportDef
 /-! # Room transport through finite map libraries
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–127,245–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.ResidualNormalization
 open Set Hilbert16.Blueprint Hilbert16.FramePolynomial Hilbert16.FrameMaps

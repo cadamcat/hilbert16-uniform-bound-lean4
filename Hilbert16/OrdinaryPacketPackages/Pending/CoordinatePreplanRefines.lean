@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceRadiusAnti
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages

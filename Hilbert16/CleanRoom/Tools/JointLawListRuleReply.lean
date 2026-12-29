@@ -1,41 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendRequests
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
 import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
 /-! # The joint reply of a longer list, at own demands
 
 An answered request replies on lists with repetitions. Every occurrence of the new scalar gets its own occurrences of
@@ -43,7 +12,6 @@ the operands, at the cutoffs which are supplied for this occurrence. One reply o
 the new scalar and the other members on the same family, each at its own demands.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,223–241,245–354,356–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -250,10 +218,6 @@ theorem extendedReply (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → Option (F
     (rateGapInput_rates A rates regular) seed lifts cuts chosen δ hδ).of_rates
 
 end ListRule
-
-#print axioms ListRule.occurrence
-#print axioms ListRule.extendedReply_of_rates
-#print axioms ListRule.extendedReply
 
 end Hilbert16.CleanRoom.JointGrowth
 
@@ -517,8 +481,5 @@ theorem extendedReply_of_rates (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → 
   exact (raised e).column i u fun x => columnsB x i u after before good
 
 end PreparedListRule
-
-#print axioms PreparedListRule.occurrence
-#print axioms PreparedListRule.extendedReply_of_rates
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

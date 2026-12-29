@@ -1,8 +1,6 @@
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayMatrix
 /-! # Power cost of the full inverse -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -65,7 +63,5 @@ theorem scheduled_compensated_power (Y : E × ℝ →L[ℝ] E) (W : E × ℝ →
   obtain ⟨good, bound⟩ := scheduled_compensated_inverse Y W regular (mul_pos hc pos) lower
   exact ⟨good, bound.trans (scheduled_inverse_power pos unit hc hk N (norm_nonneg _)
     (norm_nonneg _) (norm_nonneg _) inv column row)⟩
-
-#print axioms scheduled_compensated_power
 
 end Hilbert16.CleanRoom.Route

@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedLayout
 import Hilbert16.TerminalAnnuli.MixedMargins
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.TerminalAnnuli.MixedExistence
+import Hilbert16.TerminalAnnuli.MixedLayout
 import Hilbert16.TerminalAnnuli.MixedTransfer
 /-!
 # The undamped mixed kernel and its normal-form certificate
@@ -157,9 +150,5 @@ def certificate (hdamp : S.damped = false) : MixedCertificate M.kernel S where
     rfl
 
 end MixedRoom
-
-#print axioms MixedRoom.kernel
-#print axioms MixedRoom.stateRoom
-#print axioms MixedRoom.certificate
 
 end Hilbert16.TerminalAnnuli

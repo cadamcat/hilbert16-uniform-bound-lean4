@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateStable.Analytic
-import Hilbert16.OneRateStable.Arrays
-import Hilbert16.OneRateStable.Composition
 import Hilbert16.OneRateStable.Pending.NagumoDeriv
-import Hilbert16.OneRateStable.Recursion
 /-!
 # Weighted majorants of the stable coefficients
 

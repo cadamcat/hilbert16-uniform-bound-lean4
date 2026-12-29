@@ -1,37 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLarge
-import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLargePoint
-import Hilbert16.CleanRoom.Calculus.NumberGapWindows
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
+import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLarge
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffGtEngine
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceGaps
-import Hilbert16.Separation.SourceWindows
 /-! # Source ratios with a fixed clock allowance
 
 The source cost is compared on the same readiness inventory. The real
 floors and the size constraints on the target use only rate and gap
 comparisons. Source: `03-separation.tex:521–795,1335–1427`.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -511,7 +486,5 @@ theorem exists_large_slope_ratio_cutoff_gt_of_window_of_speed_clockWithin (G : C
       hpositive hchildbefore hρ hcompc hD20 Ns L₀ hNs (hspeed i) hLf2 hLg2 hκ2eq hSrS hSmax1 hCpeq hαeq hβeq hαpos hcα hacoefpos
       hK5eq hTw hTls hK3' hacommon hposa hzcommon hmz hxa hx hxz hxbig hbar hcosp hcost hJ1 hfσ0
       hlevD hlogD2 ht0 htTw htTls hg0' hg0 hregime
-
-#print axioms exists_large_slope_ratio_cutoff_gt_of_window_of_speed_clockWithin
 
 end Hilbert16.CleanRoom

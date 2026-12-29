@@ -1,6 +1,4 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.MixedLayers.Pending.PolydiscTaylor
 import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.OneRateLayers.TripleCoefficients

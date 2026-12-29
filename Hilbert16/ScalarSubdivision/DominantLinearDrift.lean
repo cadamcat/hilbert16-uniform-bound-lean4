@@ -46,7 +46,4 @@ theorem dominant_linear_drift_upper {G : ℂ → ℂ} {A M β H : ℝ} {γ z : �
       add_le_add (mul_le_mul_of_nonneg_right hscale hM) le_rfl
     _ = _ := by ring
 
-#print axioms dominant_linear_drift_derivative
-#print axioms dominant_linear_drift_upper
-
 end Hilbert16.ScalarSubdivision

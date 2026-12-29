@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.ComponentMultipliers
-import Hilbert16.ProjectionCount.FiberComponentCount
-import Hilbert16.ProjectionCount.MultiplierClosure
-import Hilbert16.ProjectionCount.MultiplierExpressions
-import Hilbert16.ProjectionCount.MultiplierRegularity
-import Hilbert16.ProjectionCount.MultiplierSystem
-import Hilbert16.ProjectionCount.MultiplierTilts
 import Hilbert16.ProjectionCount.SquareFibers
+import Hilbert16.ProjectionCount.ComponentMultipliers
+import Hilbert16.ProjectionCount.MultiplierClosure
 /-!
 # Counting equation components by multiplier solutions
 
@@ -122,10 +116,3 @@ theorem exists_ae_square_fiber_bound_of_lower_parameter_bound {b n : ℕ}
   exact fun t => (hp t).trans (hN p)
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.component_eq_connectedComponentIn_of_mem
-#print axioms Hilbert16.ProjectionCount.retainedMultiplierCoordinates_append_slice
-#print axioms Hilbert16.ProjectionCount.square_equationSlice_components_encard_le_multiplierSolutions
-#print axioms Hilbert16.ProjectionCount.ae_equationSlice_components_encard_le_regularMultiplier_fiber
-#print axioms Hilbert16.ProjectionCount.ae_square_fiber_encard_le_regularMultiplier_fiber
-#print axioms Hilbert16.ProjectionCount.exists_ae_square_fiber_bound_of_lower_parameter_bound

@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `mixedChartLeftCharge`

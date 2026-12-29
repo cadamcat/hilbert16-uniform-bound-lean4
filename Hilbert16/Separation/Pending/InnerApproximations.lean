@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackgroundSensitivity
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.InnerFullGlue
 import Hilbert16.Separation.Pending.InnerLateralGlue
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SecondaryCosine
+import Hilbert16.Separation.Pending.InnerFullGlue
 /-!
 # The level-`q` gluing against each band determination
 

@@ -1,23 +1,12 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.DisplayedTailDemandLaws
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Held demands of the displayed monomial tail
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.IndependentDerivatives
@@ -44,8 +33,5 @@ theorem displayedMonomialTailCoreOf_preservesZeroAtOrBeyond (C : PacketCore Tag 
     (scaleRep : ∀ sign l h, OrdinaryCoefficient n b (scale sign l h)) :
     (displayedMonomialTailCoreOf C D p positive γ zero scale scaleRep).PreservesRequestPrefixAtOrBeyond j 0 :=
   PacketTailCore.preservesZeroAtOrBeyond_of_displayedDemand _ earlier γ zero scale scaleRep (fun _ _ => rfl)
-
-#print axioms displayedMonomialTailCoreOf_heldWithZeros
-#print axioms displayedMonomialTailCoreOf_preservesZeroAtOrBeyond
 
 end Hilbert16.IndependentDerivatives

@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
 /-! # Exact projections through logarithmic coordinate changes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -74,17 +69,6 @@ def FaithfulLinearLogExtension {s k n : ℕ} {F : FlagSignature s k}
     (B' : Space E.ordinaryCount →L[ℝ] Space E.scaleCount) : Prop :=
   MapsTo (retainedCoordinateProjection E) (LinearFlagGraph E.signature B') (LinearFlagGraph F B) ∧
     InjOn (retainedCoordinateProjection E) (LinearFlagGraph E.signature B')
-
-/-- A selected tuple lies on its same ordinary logarithmic graph.
-Source: 02-flags.tex:25–49,109–133. -/
-theorem LinearFlagBackground.selected_mem {s k n : ℕ} {F : FlagSignature s k}
-    {A : OrdinaryFlag F n} {B : Space n →L[ℝ] Space s}
-    (h : LinearFlagBackground A B) (q : ℕ) :
-    Fin.append (A.ordinary q) (A.sequence.scale q) ∈ LinearFlagGraph F B := by
-  rw [linearFlagGraph_append]
-  intro i hi
-  rw [← h.1 q]
-  exact A.sequence.exact_dependency q i hi
 
 /-- Retained projections compose on the actual independent coordinate tuples.
 Source: 02-flags.tex:120–158. -/

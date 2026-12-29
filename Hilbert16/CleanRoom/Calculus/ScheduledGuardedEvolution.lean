@@ -1,37 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledContextSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledGuardedAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledGuardedRebase
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledSampleSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
 import Hilbert16.CleanRoom.Calculus.ScheduledSelectedChart
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticPreparedRebase
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Continuation
+import Hilbert16.CleanRoom.Calculus.ScheduledGuardedRebase
 /-! # Continuation of the paid native and sample states
 
 At a held join the native projection keeps its items. The selected
@@ -41,7 +14,6 @@ family instead uses the common displacement of its native projection.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,356–432,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -102,8 +74,5 @@ theorem ScheduledPreparedListAnswers.paidMembers
     intro a Q extension held entries
     obtain ⟨next, pays, advance, joins, keep⟩ := serve.scalar shape e a.1 Q extension held entries
     exact ⟨(next, a.2), pays, advance, joins, keep⟩) receipts.2.2.1
-
-#print axioms ScheduledNativePlan.paidContinuations
-#print axioms ScheduledPreparedListAnswers.paidMembers
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

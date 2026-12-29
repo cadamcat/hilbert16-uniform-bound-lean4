@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.ExactZeroCharts.FlagSubsequence
 /-
 Zero root targets: subsequence extraction and target comap.
@@ -46,8 +42,6 @@ theorem strictMono_pair_of_tendsto_atTop {f : ℕ → ℕ} (hf : Tendsto f atTop
       exact (hg (sub n)).2)
   exact ⟨sub, h1, h2⟩
 
-#print axioms strictMono_pair_of_tendsto_atTop
-
 /-- Restrict packet targets to a strictly monotone subsequence. -/
 def targetsComap {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
@@ -69,7 +63,5 @@ def targetsComap {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n
   flag_saturated := saturated_comap T.flag hsub T.flag_saturated
   flag_scale := fun q i => T.flag_scale (sub q) i
   flag_background := fun q i => T.flag_background (sub q) i
-
-#print axioms targetsComap
 
 end Hilbert16.ZeroTargets

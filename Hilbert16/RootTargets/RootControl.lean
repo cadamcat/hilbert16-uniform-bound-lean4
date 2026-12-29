@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootFamily
-import Hilbert16.RootTargets.RootFormula
 import Hilbert16.RootTargets.RootGeometry
+import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.RootTargets.RootOverlap
-import Hilbert16.RootTargets.RootPacket
+import Hilbert16.RootTargets.RootFamily
 /-
 Finite-request control for a first-band coupling.
 
@@ -156,7 +146,5 @@ def rootQuantitativeControl
   forward_ready := fun hpos => False.elim (Nat.ne_of_gt hpos hp)
   central_overlap := fun hpos => False.elim (Nat.ne_of_gt hpos hp)
   inner_proxies := fun hpos => False.elim (Nat.ne_of_gt hpos hp)
-
-#print axioms rootQuantitativeControl
 
 end Hilbert16.RootTargets

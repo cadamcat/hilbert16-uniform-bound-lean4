@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.BackgroundLeaves
 import Hilbert16.FramePolynomial.BackgroundRooms
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 /-! # Containment of the fixed background coefficient rooms -/
 
 noncomputable section

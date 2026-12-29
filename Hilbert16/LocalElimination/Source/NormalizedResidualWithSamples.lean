@@ -1,46 +1,14 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacketTupleEvalMap
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.TaylorFormal
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
 import Hilbert16.LocalElimination.Source.CanonicalMonomialMapSamples
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.CanonicalMonomialSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.PerResidual
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
 /-! # Residual normalization retaining the local sample maps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalModels.TerminalRecipe
@@ -165,8 +133,5 @@ def normalizedResidualWithSamples
   by_cases zero : (source.raw j).core.tree.array.IsZero
   · exact ⟨unchangedMapResidual source j (eval j) zero, ⟨raw j⟩⟩
   · exact shiftedResidualWithSamples source j δ (lower j) (eval j) (raw j)
-
-#print axioms shiftedResidualWithSamples
-#print axioms normalizedResidualWithSamples
 
 end Hilbert16.TerminalModels.TerminalRecipe

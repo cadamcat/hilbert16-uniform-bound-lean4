@@ -1,36 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ColumnPoints
+import Hilbert16.OwningSymbols.Pending.TailRequestedItemFits
 import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.OpenTailRequestedFloor
-import Hilbert16.OwningSymbols.Pending.TailRequestedFloor
-import Hilbert16.OwningSymbols.Pending.TailRequestedItemFits
 import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.OwningSymbols.Pending.TailRequestedShape
-import Hilbert16.OwningSymbols.Tails
 import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Constant tails
 
@@ -413,17 +386,6 @@ private theorem constTail_jet_log_le (p : Fin m) (π : Space p.val) (c : ℂ)
   | cons _ _ =>
     simp only [constTailJet, logPlusNorm_zero]
     exact logPlusNorm_nonneg c
-
-private def constTailPick (p : Fin m) (α : PacketLabel m) : Fin m :=
-  if h : α.1.val < m then ⟨α.1.val, h⟩ else p
-
-private theorem constTailPick_castSucc (p : Fin m) (j : Fin m) (α : Space j.val) :
-    constTailPick p ⟨j.castSucc, α⟩ = j := by
-  have hlt : (j.castSucc).val < m := j.isLt
-  unfold constTailPick
-  rw [dite_eq_left hlt]
-  apply Fin.ext
-  rfl
 
 private def constTailTag {W : PacketRequest m n k b} {T : PacketTest F n b W}
     {C : PacketCore Tag F n b} (E : PacketEvaluation C T) (sign : Bool) (α : PacketLabel m) : Tag :=
@@ -1043,13 +1005,5 @@ def constTailCoreOf (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
 theorem constTailCoreOf_keepsOrders (C : PacketCore Tag F n b) (D : PacketData C)
     (p : Fin m) (π : Space p.val) (c : ℂ) : (constTailCoreOf C D p π c).KeepsOrders :=
   fun _ _ => ⟨rfl, rfl⟩
-
-/-- A constant is a tail under every prefix: its tree has the single exponent
-with coordinates `π` before band `p` and zero from band `p` on.
-Source: 04-calculus.tex:101–127,245–277. -/
-theorem tailConst_exists (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
-    (π : Space p.val) (c : ℂ) :
-    ∃ T : PacketTailCore C D p π (fun _ => liftedConstant Tag (n + k) c), T.KeepsOrders :=
-  ⟨constTailCoreOf C D p π c, constTailCoreOf_keepsOrders C D p π c⟩
 
 end Hilbert16.OwningSymbols

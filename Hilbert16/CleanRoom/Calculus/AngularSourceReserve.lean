@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Reserve for the supported source estimates
 
 The numerical loss estimates do not read the reserve. Increasing it below
@@ -13,7 +8,6 @@ a fixed total allowance to be divided among finitely many multiplications.
 Source: 03-separation.tex:174–205; 04-calculus.tex:407–429,513–527.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -102,8 +96,5 @@ theorem exists_source_retention (N : ℕ) {θ : ℝ} (hθ : θ < 1) :
     nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) N) low.le]
   dsimp [r]
   linarith
-
-#print axioms Hilbert16.Blueprint.SourceControlledPacketBounds.raiseReserve
-#print axioms exists_source_retention
 
 end Hilbert16.CleanRoom

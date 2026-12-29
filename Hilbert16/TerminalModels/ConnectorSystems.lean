@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.TerminalModels.ConnectorCoordinateExpressions
-import Hilbert16.TerminalModels.ConnectorHomogeneityStatement
-import Hilbert16.TerminalModels.ConnectorKernels
 import Hilbert16.TerminalModels.ConnectorLiftedGraphs
-import Hilbert16.TerminalModels.ConnectorPresentation
-import Hilbert16.TerminalModels.ConnectorPresentations
+import Hilbert16.TerminalModels.ConnectorHomogeneityStatement
 import Hilbert16.TerminalModels.ConnectorSystemCoordinates
 import Hilbert16.TerminalModels.ConnectorSystemDomains
-import Hilbert16.TerminalModels.LiteralArithmetic
-import Hilbert16.TerminalModels.VectorTriangularGraphStatement
 /-! # Finite literal systems for normalized ordinary connector letters -/
 
 noncomputable section
@@ -206,7 +194,5 @@ def connectorExpressionSystem (htri : vectorTriangularGraphClaim) (hhom : connec
       intro p e extra hz
       simp only [connectorOpenSystem, connectorSystemExtra_append, connectorSystemArguments_append,
         connectorSystemRegroup_append, connectorPresentation_kernel] }
-
-#print axioms connectorExpressionSystem
 
 end Hilbert16.TerminalModels

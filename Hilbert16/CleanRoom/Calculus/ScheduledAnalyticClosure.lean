@@ -1,22 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticDemands
-import Hilbert16.CleanRoom.Calculus.ScheduledCloseChildren
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # Closed analytic requests on the selected product
 
 The parent and all matching main and background children used at
@@ -26,7 +10,6 @@ the entering prefixes and the requested derivative words.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:141–158,245–306,417–429,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -70,16 +53,5 @@ theorem memberRequest_items_held (closed : ClosedDemands (core H rm) Q)
     exact ⟨labels, fun u mem fresh => uses u (childUses_covered H rm closed u mem)
       (fun old => fresh (List.mem_append_left _ old)), transitions⟩
   exact memberRequest_of_childUses A tree keep prefixes
-
-theorem memberRequest_held (closed : ClosedDemands (core H rm) Q)
-    (held : HeldDemandsKept R Q) (entries : HeldEntryPrefixes R Q) :
-    HeldDemandsKept (memberRequest A tree R) (memberRequest A tree Q) ∧
-      HeldEntryPrefixes (memberRequest A tree R) (memberRequest A tree Q) := by
-  obtain ⟨items, entry⟩ := memberRequest_items_held H rm closed held.2 entries
-  exact ⟨⟨memberRequest_wordsKept A tree held.words, items, entry⟩, entry⟩
-
-#print axioms childUses_covered
-#print axioms memberRequest_items_held
-#print axioms memberRequest_held
 
 end Hilbert16.CleanRoom.PositiveAnalytic

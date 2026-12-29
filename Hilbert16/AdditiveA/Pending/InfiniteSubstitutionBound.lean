@@ -1,23 +1,4 @@
 import Hilbert16.AdditiveA.InfiniteConstruction
-import Hilbert16.AdditivePrimitives.RadialBounds
-import Hilbert16.AdditivePrimitives.RadialEstimates
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroPositiveArguments
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The substitution remainder of the nonprimitive infinite jets -/
 
 noncomputable section

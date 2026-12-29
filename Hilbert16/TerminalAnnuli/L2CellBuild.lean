@@ -1,37 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.CompLetter
-import Hilbert16.TerminalAnnuli.L2BigRoom
-import Hilbert16.TerminalAnnuli.L2CellSpec
-import Hilbert16.TerminalAnnuli.L2CenterSet
-import Hilbert16.TerminalAnnuli.L2LibRoom
-import Hilbert16.TerminalAnnuli.L2LongCover
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2RoomClosed
 import Hilbert16.TerminalAnnuli.L2ShortCase
-import Hilbert16.TerminalAnnuli.L2SpecData
+import Hilbert16.TerminalAnnuli.L2CenterSet
 import Hilbert16.TerminalAnnuli.L2TrimLen
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogField
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
+import Hilbert16.TerminalAnnuli.L2CellSpec
+import Hilbert16.TerminalAnnuli.L2LibRoom
 import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortLetter
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # One cell of the bounded-slope logarithmic catalog
 
@@ -323,8 +298,5 @@ theorem l2_cell (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
       hCmax hnear hδ (by rw [hM1s]; exact hslopeC) (by rw [hM2s]; exact hslopeC)
       (by rw [hMs]; exact hslopeC) hη1 hη2 hη hlong
     exact ⟨_, hmemC i j, hL⟩
-
-#print axioms logSpec_fast_cards
-#print axioms l2_cell
 
 end Hilbert16.TerminalAnnuli

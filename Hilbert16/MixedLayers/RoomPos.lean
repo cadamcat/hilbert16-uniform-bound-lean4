@@ -1,6 +1,4 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Positive room functions

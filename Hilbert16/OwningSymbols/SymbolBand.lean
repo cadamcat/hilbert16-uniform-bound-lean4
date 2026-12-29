@@ -1,63 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledSeriesTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeSeriesInputSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RateIncrementSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ScaleSeriesSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesAdd
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesConstant
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesEuler
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesExponential
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesFiniteSum
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesGeometric
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesProduct
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesScale
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandMono
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandShape
-import Hilbert16.OwningSymbols.Pending.BackgroundDemandSpec
-import Hilbert16.OwningSymbols.Pending.BackgroundEvalWeaken
-import Hilbert16.OwningSymbols.Pending.BackgroundGrowth
-import Hilbert16.OwningSymbols.Pending.BackgroundItemFits
-import Hilbert16.OwningSymbols.Pending.BackgroundLabelBounds
-import Hilbert16.OwningSymbols.Pending.BackgroundTransitions
-import Hilbert16.OwningSymbols.Pending.LeafRoomMono
-import Hilbert16.OwningSymbols.Pending.LeafRoomSpec
-import Hilbert16.OwningSymbols.Pending.OpenBackgroundDemandFloor
-import Hilbert16.OwningSymbols.Pending.OwningFirstCentral
-import Hilbert16.OwningSymbols.Pending.OwningIndependence
-import Hilbert16.OwningSymbols.Pending.RestrictedAtlasFormula
-import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.RateIncrementSources
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeSeriesInputSources
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.ScaleSeriesSources
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesEuler
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesGeometric
 /-!
 # The band series of a dependent owning symbol
 
@@ -253,10 +199,6 @@ def symbolBandData :
     ⟨owningSymbolFormula C sign i slot, owningDerivative_local_formula C sign i slot⟩
   root_independent := fun sign => owningDerivative_independent C sign i slot
   first := fun h => owningDerivative_first_central C i h slot
-
-theorem symbolBandData_nonneg :
-    ∀ sign a, a ∈ (symbolBandData C D i hi slot σ hsource).children sign → 0 ≤ a :=
-  fun _ a ha => (symbolSeries C D i hi slot σ hsource).nonneg a ha
 
 end
 

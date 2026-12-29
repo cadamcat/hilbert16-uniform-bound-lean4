@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawLaterBands
+import Hilbert16.CleanRoom.Calculus.TrackedTests
 import Hilbert16.CleanRoom.Tools.JointLawLaterContours
-import Hilbert16.CleanRoom.Tools.JointLawLoweredSideRooms
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Later tracked tests inside the earlier rooms
 
 Tracked tests are served at a later request on the same path objects. After the sides are moved inward and one common
@@ -26,7 +10,6 @@ delay, the later rooms lie inside the earlier ones, and the joins which keep the
 Source: `02-flags.tex:581–634,659–697`; `03-separation.tex:43–54,91–112,142–147,191–205,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -253,7 +236,5 @@ theorem Tracked.exists_inside (S : RoomService V near) (anchors : PacketRegimeWi
     linarith [start i]
   · exact (kept i).1.trans ((facts₃ i).2.2.sidePower.trans (parameters i).2)
   · exact (facts i).2.2.2.1.trans ((facts₃ i).2.2.epsilon.trans (eps₂ i))
-
-#print axioms Tracked.exists_inside
 
 end Hilbert16.CleanRoom.JointGrowth

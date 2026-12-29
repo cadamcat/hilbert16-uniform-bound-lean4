@@ -1,10 +1,26 @@
 import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.SourceData
+import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.Blueprint.FlagCalculus.Positive.PositivePacketEstimates
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
+import Hilbert16.OrdinaryProducers.SectionCore
+import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
+import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoefficientWords
+import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
+import Hilbert16.Blueprint.Elimination.ProductRestriction.ProductRestriction
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
+import Hilbert16.Blueprint.AffineOrdinaryInputs
+import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
 import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.RetestCompatibility.Ordinary.SourceRecipe
+import Hilbert16.ExponentialMonomial.TaylorFormal
+import Hilbert16.OrdinaryPacketPackages.Sharp.Core
+import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.Blueprint.FlagCalculus.CertifiedBackgroundTransport
+import Hilbert16.Blueprint.RealLiftFiniteBoundsCopies
+import Hilbert16.OrdinaryPacketPackages.Restriction.Core
+import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
+import Hilbert16.Blueprint.FlagCalculus.ScalarGraphSources
+import Hilbert16.TerminalAtlas.InitialChartCore
 
 /-!
 # `monotone_exp_iterate'`

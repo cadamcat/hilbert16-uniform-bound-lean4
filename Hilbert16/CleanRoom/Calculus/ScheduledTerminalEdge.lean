@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.SuccessorFamilies
 /-! # A single scheduled step of terminal comparison
 
 The displacement is chosen from the finite demand and its lead.
@@ -30,7 +12,6 @@ stays on the same marked paths, with the same strip box.
 Source: `03-separation.tex:91–112,142–172,1065–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -101,7 +82,5 @@ theorem ScheduledPhaseSelection.advanceStrip {a : P.Answer} {ask : PacketRequest
   by_cases used : j ∈ (P.working a).retainedJoins
   · exact (kept j used).le
   · exact (by linarith [(narrow j used).1, (bounds j).1] : angle j ≤ eps j)
-
-#print axioms ScheduledPhaseSelection.advanceStrip
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

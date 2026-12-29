@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledActiveSquare
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleActive
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleCompose
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleDirections
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleIndices
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSinglePack
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledActiveSquare
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleValues
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Recovery of physical variations through a thickness equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -83,8 +63,5 @@ theorem recover (pass : p.Passive) (last : z.val+1 = E.n)
     exact (L.inverse.le_of_opNorm_le bound _).trans
       (mul_le_mul_of_nonneg_left le ((norm_nonneg _).trans bound))
 
-
-#print axioms parameter_active
-#print axioms recover
 
 end Hilbert16.CleanRoom.Route.ScheduledRatioGraph

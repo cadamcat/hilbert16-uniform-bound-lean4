@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Scalar strip data for the initial passive lift -/
 
 namespace Hilbert16.OrdinaryPacketPackages

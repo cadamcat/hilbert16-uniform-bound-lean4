@@ -1,30 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartResponseFamily
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartTestFamily
-import Hilbert16.ChartRoomContinuation.BandOccurrenceGrowth
 import Hilbert16.ChartRoomContinuation.BandOccurrenceResponse
+import Hilbert16.ChartRoomContinuation.BandOccurrenceGrowth
 import Hilbert16.ChartRoomContinuation.RetainedChartResponse
-import Hilbert16.ChartRoomContinuation.SamplePreservingRootTailFamily
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
 /-! # Exact growth from the retained and auxiliary chart responses -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -245,9 +224,5 @@ theorem labelGrowth_on_samplePreservingBranchTail
     exact ((atPoint sign j α word hw z win band).2 l requested paid).1
   · intro _ sign j α l requested word hw z fringe win paid
     exact ((atPoint sign j α word hw z win (BandRoom.fringe_subset_belowSide _ fringe)).2 l requested paid).2 fringe
-
-#print axioms response_growth_at_occurrence
-#print axioms exists_samplePreservingBranchTails
-#print axioms labelGrowth_on_samplePreservingBranchTail
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

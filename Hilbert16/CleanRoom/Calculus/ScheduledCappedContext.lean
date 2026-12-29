@@ -1,46 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularCappedScalarLater
 import Hilbert16.CleanRoom.Calculus.AngularPreparedNativeWindowDatum
 import Hilbert16.CleanRoom.Calculus.AngularScheduledScalarSeed
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordValues
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRebase
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedWindowHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeRegistration
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecording
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
+import Hilbert16.CleanRoom.Calculus.ScheduledFixedWindowHistory
 import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRebaseOnPreparedReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarSelection
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.Separation.SuccessorFamilies
 /-! # A capped native source at the initial scalar
 
 The earlier datum may be chosen at the common cap of the finite
@@ -50,7 +14,6 @@ names and all actual join contours.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,505–537,662–673,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -103,7 +66,5 @@ theorem PreparedListAnswers.exists_cappedContext
     fun e he => ⟨e, he, rfl⟩, fun e he => ⟨e, he, rfl⟩, fun i =>
       ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, le_rfl, le_rfl, (Q.tracked.lifts i).symm,
         le_rfl, rfl, fun _ _ _ _ => rfl⟩⟩
-
-#print axioms PreparedListAnswers.exists_cappedContext
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

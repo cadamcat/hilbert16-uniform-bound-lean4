@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
 /-! # Good columns inside a prescribed ready interval
 
@@ -13,8 +6,6 @@ The middle third of a ready interval leaves space for the two adjoining
 windows of a good column. The band-window reads stay within the original
 interval.
 Source: `03-separation.tex:149–172`, `04-calculus.tex:101–127`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -45,7 +36,5 @@ theorem MeetsCurves.goodColumn_in_readyInterval
     ready v ⟨by linarith [hv.1], by linarith [hv.2]⟩
   refine ⟨u, ⟨by linarith [middle.1], by linarith [middle.2]⟩, good.column, fun j hj active v hv close => ?_⟩
   exact good.window j hj active v ⟨by linarith [hv.1, middle.1], by linarith [hv.2, middle.2]⟩ close
-
-#print axioms MeetsCurves.goodColumn_in_readyInterval
 
 end Hilbert16.CleanRoom

@@ -1,42 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
+import Hilbert16.OneRateLayers.Stable.ChargeDefs
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartRoomThresholds
 import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
 import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.GevreyWeightedSum
-import Hilbert16.OneRateLayers.Pending.LaterTransitionJets
-import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LatePrefixFinite
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LeafBridgeAssembly
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalCoefficient
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalLeafBall
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedBidisk
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalCoefficient
+import Hilbert16.OneRateLayers.Pending.LaterTransitionJets
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitionDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 set_option maxHeartbeats 1600000
 
 /-!

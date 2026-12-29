@@ -1,41 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FiberTube
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExponentialMonomial.SeriesTail
+import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
 /-! # Recorded sheets from reads at the working cut
 Source: `04-calculus.tex:825–939,948–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -157,9 +128,5 @@ theorem exists_roomFamilySheets_readingRoom {S : RealSquarePacketSystem P} {W : 
     exists_roomFamilySheets_readingRoom_atRadius X anchors room B scheme exponent fine centred low mid deep M1
       src tagged ρ0 seams openRoot inRoot openRead inRead
   exact ⟨V, jets, ρ, opened, germ, ρ0, @read⟩
-
-#print axioms exists_roomFamilySheets_atCut
-#print axioms exists_roomFamilySheets_readingRoom_atRadius
-#print axioms exists_roomFamilySheets_readingRoom
 
 end Hilbert16.CleanRoom

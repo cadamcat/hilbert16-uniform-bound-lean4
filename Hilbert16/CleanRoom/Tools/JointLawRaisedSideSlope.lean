@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.InitialRoomLogSlope
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSidePhase
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.SideDeriv
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDerivPart1
 /-! # The vertical derivative of the raised side inside the old band -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -179,6 +172,4 @@ theorem raisedSide_barrier_derivative_bounds (G : AngularGeometry P) {sign : Boo
   raisedSide_barrier_derivative_bounds_at_power G G.sidePower_lower G.sidePower_upper
     past weight ratioPos smaller error large inside sine later
 
-#print axioms raisedSide_barrier_derivative_bounds_at_power
-#print axioms raisedSide_barrier_derivative_bounds
 end Hilbert16.CleanRoom.JointGrowth

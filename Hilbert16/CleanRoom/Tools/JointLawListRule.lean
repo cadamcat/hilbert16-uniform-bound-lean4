@@ -1,34 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
 import Hilbert16.CleanRoom.Tools.JointLawListMembers
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
 import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
 /-! # Rules which add one scalar to a list
 
 A scalar over the frame of a list is computed from finitely many members. A finite demand on the scalar is first closed
@@ -41,7 +17,6 @@ reply of the old list replies for the longer one.
 Source: `03-separation.tex:91–112,132–205,1107–1115,1146–1162`;
 `04-calculus.tex:34–77,95–158,223–241,245–354,356–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -58,9 +33,6 @@ structure PacketRequest.SameListItems (R R' : PacketRequest m n k b) : Prop wher
   transitions : R'.transitions = R.transitions
   normalizations : R'.normalizations = R.normalizations
   ordinaryDomainRequirements : R'.ordinaryDomainRequirements = R.ordinaryDomainRequirements
-
-theorem PacketRequest.SameItems.listItems {R R' : PacketRequest m n k b} (h : R.SameItems R') : R.SameListItems R' :=
-  ⟨h.labels, h.retainedJoins, h.domainUses, h.transitions, h.normalizations, h.ordinaryDomainRequirements⟩
 
 /-- Members with the same items and controls with the same selected joins have the same items of a list. -/
 theorem PacketRequest.withItems_sameListItems {Q Q' S : PacketRequest m n k b} (joins : Q'.retainedJoins = Q.retainedJoins) :
@@ -120,13 +92,6 @@ def moveCut {P P' : Fin m → PacketAtlas Tag F n b} (h : P = P') {l : Fin m} {s
 theorem moveCut_terms {P P' : Fin m → PacketAtlas Tag F n b} (h : P = P') {l : Fin m} {sign : Bool} {j : Fin m} {B : ℝ}
     (τ : PrefixTruncation (P l).tree sign j 0 B) : (moveCut h τ).terms = τ.terms := by
   subst h
-  rfl
-
-theorem moveCut_trans {P P' P'' : Fin m → PacketAtlas Tag F n b} (h : P = P') (h' : P' = P'') {l : Fin m} {sign : Bool}
-    {j : Fin m} {B : ℝ} (τ : PrefixTruncation (P l).tree sign j 0 B) :
-    moveCut h' (moveCut h τ) = moveCut (h.trans h') τ := by
-  subst h
-  subst h'
   rfl
 
 /-- Two scalars over one frame have the same background atlases. -/
@@ -382,8 +347,5 @@ theorem cuts_canonical (a : S.Answer) (R : PacketRequest m n k b) : ∀ (q : Opt
   | none, _, _, _, _, _ => rfl
 
 end ListRule
-
-#print axioms ListRule.cuts_chosen
-#print axioms ListRule.cuts_canonical
 
 end Hilbert16.CleanRoom.JointGrowth

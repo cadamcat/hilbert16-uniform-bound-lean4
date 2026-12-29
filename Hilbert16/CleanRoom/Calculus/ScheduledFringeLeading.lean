@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeRatio
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-! # The leading child of a large cutoff logarithm
 
 The positive leading coefficient pays a fixed fraction of
@@ -19,7 +7,6 @@ of every retained scale is at least the reciprocal speed
 of the preceding band.
 Source: `03-separation.tex:379–411,959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -99,7 +86,5 @@ theorem fringeLeading (h : FringePhase (A.test i).geometry s j q z.re M) (big : 
       mul_le_mul (coef r c positive) (leadingScale h big later low width) (Real.exp_pos _).le (by positivity)
     _ = a * (F.coefficient r c / 2 * x c) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left total a0.le
-
-#print axioms fringeLeading
 
 end Hilbert16.CleanRoom.Route

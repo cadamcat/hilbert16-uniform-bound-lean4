@@ -1,14 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeVertical
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RawLogarithms
 /-! # From the real anchor through the good contours
 
 The sum of the vertical lengths up to a point is its height.
 There is just one change of determination at each intervening join.
 Source: `03-separation.tex:315–411,959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -66,7 +62,5 @@ theorem verticalReal_bound (later : q ≤ l) (past : G.commonStart < u) (accurat
       rw [← step, Nat.cast_add, Nat.cast_one]
       ring
   exact claim q.val q rfl le_rfl v mem pos height
-
-#print axioms verticalReal_bound
 
 end Hilbert16.CleanRoom.Route

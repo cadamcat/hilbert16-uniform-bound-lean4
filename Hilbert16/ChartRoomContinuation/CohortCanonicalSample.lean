@@ -1,49 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartSampleAtoms
-import Hilbert16.ChartRoomContinuation.CohortPayloadEvaluation
-import Hilbert16.ChartRoomContinuation.CohortRetainedMarks
-import Hilbert16.ChartRoomContinuation.CohortRoomRawEvaluation
 import Hilbert16.ChartRoomContinuation.CohortWorkingRooms
-import Hilbert16.ChartRoomContinuation.InterpolatedMemberChartRange
-import Hilbert16.ChartRoomContinuation.SampleRawGerms
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FrameEvaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.FrameBackgroundEvaluation
+import Hilbert16.ChartRoomContinuation.CohortRetainedMarks
 /-! # Cohort samples with local copies at the selected chart marks -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -81,52 +39,6 @@ local notation "src" => (fun R => frameContextSourceRequest X.packet.core
 local notation "Datum" => atomicFramePolyPayload_contextualData P hstates prepare refines W L prepareWords A index hindex p Z fit
 local notation "Admission" => atomicFramePolyPayload_evaluations P hstates prepare refines W L prepareWords A index hindex p Z fit
 
-/-- On the selected bands the chart's own logarithm marks supply the
-context and polynomial evaluations. The result uses those marks
-throughout the bands, including the neighborhoods of the sample input.
-Source: `04-calculus.tex:90–158,223–241,245–313,795–817`. -/
-theorem atomicFramePayload_evaluation_of_selectedChartRooms
-    (restrictions : PlannedResponseStartRestrictions D)
-    {Q R : Req} {κ : Type}
-    {B : ControlledPacketTests H.signature H.point ((Datum).plan Q).working κ}
-    {B' : ControlledPacketTests H.signature H.point ((Datum).plan R).working κ}
-    {points : κ → ℂ} {K : ComplexPathLiftControl}
-    (out : SelectedRooms («D» := Datum) X.extension B B' points K)
-    (logs : ∀ i sign j z, z ∈ ((B'.test i).geometry.room sign j).domain →
-      ChartLogRegion (B'.test i).path j z) :
-    ∃ evaluation : ∀ i, PacketEvaluation (framePolyPayloadCore A p Z) (B'.test i),
-      (Admission).accepts R κ B' evaluation ∧
-        ∀ i sign j, (evaluation i).lift sign j = flagBandLift (B'.test i).path j := by
-  let J := framePolyPayloadContextRequest A p Z prepare src R
-  let family := frameTestsRetype (S := (framePolyPayloadControlPlan A p Z R).working)
-    (Q := ((D).plan J).working) B'
-  have chart (i : κ) : ChartTestRooms X.extension (family.test i) := out.rooms.1 i
-  have inside (i : κ) (sign : Bool) (j : Fin H.scaleCount) :
-      ((family.test i).geometry.room sign j).domain ⊆
-        chartFramePreimage (family.test i) X.extension.domain := by
-    obtain ⟨I⟩ := out.interpolated i
-    exact I.room_subset_chartFramePreimage sign j
-  obtain ⟨threshold, numeric, coverage⟩ := X.packet.family_coverage J family chart
-  have selected (i : κ) : ∃ evaluation : PacketEvaluation X.packet.core (family.test i),
-      ChartFrameBackgroundEvaluation X.extension X.packet.regular evaluation ∧
-        ∀ sign j, evaluation.lift sign j = flagBandLift (B'.test i).path j := by
-    let flag := chartFramePacket_flagEvaluation X.packet (family.test i)
-      (B'.free_rules i) (chart i) (fun sign j _ hz => (inside i sign j hz).2) (logs i)
-    obtain ⟨cut, _, ready, _⟩ := PlannedFrom.coverage_cut (family.test i) threshold numeric
-    have eventual : ∀ᶠ u in atTop, threshold.Ready (family.test i).path u :=
-      (eventually_gt_atTop cut).mono (fun u hu => ready u hu)
-    obtain ⟨raw⟩ := chartFrame_rawEvaluation_on_rooms_of_retag (atomicContext_rawRetag P)
-      X.packet.regular X.packet.backgroundAtlas_frame flag (fun _ => some (family.test i).path)
-      threshold (coverage i) eventual (inside i)
-    obtain ⟨evaluation, lift, background⟩ := frameBackgroundEvaluation_exists X.extension X.packet.regular
-      X.packet.backgroundAtlas_frame (family.test i) (inside i) (flag.extend raw)
-    exact ⟨evaluation, background, fun sign j => congrFun (congrFun lift sign) j⟩
-  choose context background keep using selected
-  obtain ⟨evaluation, admitted, lift⟩ := atomicFramePayload_evaluation_of_selectedContext
-    P hstates prepare refines W L prepareWords A index hindex p Z fit restrictions R B'
-    context out.rooms.1 background
-  exact ⟨evaluation, admitted, fun i sign j => (congrFun (congrFun (lift i) sign) j).trans (keep i sign j)⟩
-
 /-- A local copy of each requested raw germ at the selected mark suffices
 for sample incidence and chart admission. Source: `04-calculus.tex:90–122,223–241,663–694`. -/
 theorem atomicFramePayload_sampleAtoms_of_selected_germs
@@ -157,8 +69,5 @@ theorem atomicFramePayload_sampleAtoms_of_selected_germs
   exact ⟨ev, ⟨fun i a ha => (result i a ha (incident i a ha)).1,
     fun i a ha => (result i a ha (incident i a ha)).2⟩,
     ⟨context, background, fun i => (original i).trans (lift i).symm, members⟩⟩
-
-#print axioms atomicFramePayload_evaluation_of_selectedChartRooms
-#print axioms atomicFramePayload_sampleAtoms_of_selected_germs
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

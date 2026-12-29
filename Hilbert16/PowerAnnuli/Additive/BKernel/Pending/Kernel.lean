@@ -1,27 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.DampedMixed.Pending.FlowDeriv
 import Hilbert16.Flows.AnalyticImplicit
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
 import Hilbert16.PowerAnnuli.Additive.BKernel.Passage
-import Hilbert16.PowerAnnuli.Additive.BKernel.Pending.EndBounds
-import Hilbert16.PowerAnnuli.Additive.BKernel.Pending.ProfileBounds
-import Hilbert16.PowerAnnuli.PowerAdmitCert
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.Preparation.Statements
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedVariation
-import Hilbert16.TerminalAnnuli.ScalarExistence
-import Hilbert16.TerminalModels.BoundedActionTime
 /-!
 # The residual additive kernel of a room and its certificate
 -/
@@ -285,12 +266,6 @@ private def intervalIntegralOperator (a b : ℝ) (hab : a ≤ b) :
       _ ≤ (b - a) * ‖f‖ := by
         rw [abs_of_nonneg (sub_nonneg.mpr t.2.1), mul_comm (b - a)]
         exact mul_le_mul_of_nonneg_left (sub_le_sub_right t.2.2 a) (norm_nonneg f)
-
-omit [CompleteSpace E] in
-private theorem norm_intervalIntegralOperator_le (a b : ℝ) (hab : a ≤ b) :
-    ‖intervalIntegralOperator (E := E) a b hab‖ ≤ b - a := by
-  rw [intervalIntegralOperator]
-  exact LinearMap.mkContinuous_norm_le _ (sub_nonneg.mpr hab) _
 
 omit [CompleteSpace E] in
 @[simp]
@@ -857,26 +832,6 @@ private theorem exists_lipschitzOnWith_ball_of_analyticAt
   obtain ⟨K, s, hs, hLip⟩ := hf.contDiffAt.exists_lipschitzOnWith
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hs
   exact ⟨r, hr, K, hLip.mono hball⟩
-
-/-- The endpoint of the local Picard path depends analytically on parameters, initial state, and
-duration. -/
-private theorem analyticAt_scaledPicardEndpoint
-    {q₀ : P × ℝ × X} {g : ((P × X) × ℝ) → UnitIntervalPath X}
-    (hg : AnalyticAt ℝ g 0) :
-    AnalyticAt ℝ (scaledPicardEndpoint q₀ g) 0 := by
-  let s₁ : Set.Icc (0 : ℝ) 1 := ⟨1, by norm_num⟩
-  have hfst : AnalyticAt ℝ (fun a : (P × X) × ℝ => a.1) 0 := analyticAt_fst
-  have hsnd : AnalyticAt ℝ (fun a : P × X => a.2) 0 := analyticAt_snd
-  have hdx : AnalyticAt ℝ (fun a : (P × X) × ℝ => a.1.2) 0 :=
-    hsnd.comp_of_eq hfst rfl
-  have hevalCLM : AnalyticAt ℝ
-      (ContinuousMap.evalCLM ℝ s₁ : UnitIntervalPath X →L[ℝ] X) (g 0) :=
-    (ContinuousMap.evalCLM ℝ s₁ : UnitIntervalPath X →L[ℝ] X).analyticAt (g 0)
-  have heval : AnalyticAt ℝ (fun a : (P × X) × ℝ => g a s₁) 0 := by
-    exact hevalCLM.comp_of_eq hg rfl
-  change AnalyticAt ℝ
-    (fun a : (P × X) × ℝ => q₀.2.2 + a.1.2 + g a s₁) 0
-  exact ((analyticAt_const (v := q₀.2.2) (x := (0 : (P × X) × ℝ))).add hdx).add heval
 
 /-- At zero parameter, state, and duration increment, the endpoint is the initial state. -/
 private theorem scaledPicardEndpoint_at_zero
@@ -3036,4 +2991,3 @@ theorem AddBRoom.exists_kernel {S : AdditiveBSpec} (M : AddBRoom S) :
     exact AddBRoom.state_mem (S := S) M hxM ht htri
 
 end Hilbert16.PowerAnnuli
-

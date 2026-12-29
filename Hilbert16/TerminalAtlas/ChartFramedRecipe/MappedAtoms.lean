@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
 import Hilbert16.LocalElimination.Source.AtomicMapSamples
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.AtomicMapPackets
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.Recipe
-import Hilbert16.TerminalAtlas.RetainedAtomicContext
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
+import Hilbert16.RawPackets.Pending.AtomicMapPackets
 /-! # Chart sources of bounded-clock atomic packets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas
@@ -193,19 +164,5 @@ def chartFramedAtomSelection
     (hsmall : ∀ i j word, A.atom i = .primitive j word → (H.input j).IsOrdinary) :
     ChartFramedAtomSelection H :=
   (chartFramedAtomSelectionWithSources H hsmall).val
-
-/-- The selected packet retains the chart-framed constructions of its
-literal context and every literal atomic field. -/
-theorem exists_atomicMapPackets_chartFramed
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (hsmall : ∀ i j word, A.atom i = .primitive j word → (H.input j).IsOrdinary) :
-    ∃ D : TerminalAtomicPacketData A,
-      Nonempty (ChartFramedFieldRecipe D.context) ∧
-      ∀ i : Fin A.count, Nonempty (ChartFramedFieldRecipe (D.atomic i)) := by
-  let D := chartFramedAtomSelection H hsmall
-  exact ⟨D.packet, ⟨D.context_recipe⟩, fun i => ⟨D.atom_recipe i⟩⟩
 
 end Hilbert16.TerminalAtlas

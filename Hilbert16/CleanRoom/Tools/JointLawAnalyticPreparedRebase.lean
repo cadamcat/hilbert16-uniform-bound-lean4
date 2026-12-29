@@ -1,27 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Realization
 import Hilbert16.CleanRoom.Tools.JointLawAnalyticExactStarts
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialRebaseOnPreparedReply
-import Hilbert16.CleanRoom.Tools.JointLawReplyCommonShift
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawSuccessorsFromFixedReply
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
+import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
 /-! # The common analytic continuation from its prepared later reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -177,8 +160,5 @@ theorem PreparedCofinalAnalyticRebaseReplies.rebaseWithDomains
       True :=
   PreparedCofinalAnalyticRebaseReplies.rebaseWithDomains_withSidePower growth readHistory stateRead baseRead
     (fun old h native request _ => store old h native request) prepare
-
-#print axioms PreparedCofinalAnalyticRebaseReplies.rebaseWithDomains_withSidePower
-#print axioms PreparedCofinalAnalyticRebaseReplies.rebaseWithDomains
 
 end Hilbert16.CleanRoom.JointGrowth

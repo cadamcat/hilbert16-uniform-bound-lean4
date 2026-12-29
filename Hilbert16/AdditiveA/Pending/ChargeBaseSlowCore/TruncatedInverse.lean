@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.Blueprint.Controls
 /-! # Inverses of the truncations of a Gevrey perturbation of the identity -/
 
 noncomputable section

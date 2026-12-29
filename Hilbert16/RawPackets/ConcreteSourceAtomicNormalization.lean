@@ -1,32 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.MixedForwardCohortSources
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.AtomicNormalization.Atoms
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.DivergentGraphSuppliers
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallRegimeSubsequence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallRegimes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.GeneralGraphFlattening
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.GraphExtensionCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCalls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphPullback
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Atomic normalization of an actual divergent terminal graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers
@@ -243,20 +221,6 @@ private theorem terminal_atomic_normalization_with_librarySources
 
   · exact sources
 
-/-- A produced divergent graph has an atomic normalization with strict
-ordinary limits. The original zero sequence pays anchor admission.
-Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:704–789,838–879. -/
-theorem terminal_atomic_normalization_of_concrete_source_graph
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    (G : OpenSystem.Generated S extra) (sequence : ℕ → Space (a+n+extra))
-    (hzero : ∀ q, sequence q ∈ G.zeros) (T : DivergentTerminalGraph G sequence)
-    (regimes : ∀ j, Nonempty (TerminalCallSequenceRegime (T.call j) (terminalGraphSequence T)))
-    (sources : ∀ j, PrimitiveLibraryConcretePlanSources (T.call j).primitive.library) :
-    ∃ N : NormalizedTerminalAtomicGraph G sequence,
-      ∀ j, PrimitiveLibraryConcretePlanSources (N.graph.call j).primitive.library :=
-  terminal_atomic_normalization_with_librarySources (fun L => PrimitiveLibraryConcretePlanSources L)
-    G sequence hzero T regimes (fun j => (sources j).cohortSources) sources
-
 /-- Normalizing the enlarged graph retains both forward and concrete plans on
 the libraries of its actual flattened calls.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:838–879. -/
@@ -270,7 +234,5 @@ theorem terminal_atomic_normalization_of_forward_plan_graph
       ∀ j, PrimitiveLibraryForwardPlanSources (N.graph.call j).primitive.library :=
   terminal_atomic_normalization_with_librarySources (fun L => PrimitiveLibraryForwardPlanSources L)
     G sequence hzero T regimes (fun j => (sources j).forwardCohorts.cohortSources) sources
-
-#print axioms terminal_atomic_normalization_of_forward_plan_graph
 
 end Hilbert16.RawPackets

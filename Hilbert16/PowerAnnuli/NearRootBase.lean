@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.PowerAnnuli.OrdinaryBall
-import Hilbert16.PowerAnnuli.SwapBase
 import Hilbert16.PowerAnnuli.UnitDefinable
 import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Data of the near-root box of the power-swap annulus
 

@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-!
 # Independent mixed-kernel coordinates
 
@@ -99,11 +98,5 @@ theorem mixedInput_cont (e h p : ℕ) : Continuous (mixedInput e h p) := by
 theorem mixedParam_cont (e h p : ℕ) : Continuous (mixedParam e h p) := by
   unfold mixedParam
   continuity
-
-#print axioms blockSplit
-#print axioms spaceOne
-#print axioms mixedLength_cont
-#print axioms mixedSlope_cont
-#print axioms mixedParam_cont
 
 end Hilbert16.TerminalAnnuli

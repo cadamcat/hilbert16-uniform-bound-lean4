@@ -1,24 +1,6 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SmoothJetNorm
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.TupleJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCoefBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticJetBounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.Retest.PrefixSupport
 /-! # Tools for the sources of the output raws
 
 A supported source restricted to a set by its indicator is a supported source with the same
@@ -29,7 +11,6 @@ constant; in particular the derivatives of the operation along the members' zero
 the coefficient bound of the defect identity wherever that tuple is controlled.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:101–127,245–285,288–306,632–647`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -220,10 +201,5 @@ theorem exists_coeffJetBound (H : RegularOperation A B) {y₀ : ComplexSpace s} 
     exact hbase i w h1 h2
   exact ⟨hK y V (T.input z) hV hx hy hyU hyb hjets (Sum.inl p) v hv,
     fun i => hK y V (T.input z) hV hx hy hyU hyb hjets (Sum.inr (p, i)) v hv⟩
-
-#print axioms restrictSource
-#print axioms requestedMainLabel_source
-#print axioms exists_family_jet_bound
-#print axioms exists_coeffJetBound
 
 end Hilbert16.CleanRoom.PositiveAnalytic

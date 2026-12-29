@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ProfileRegularity
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.ContactBoxForm
 import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
+import Hilbert16.ScalarSubdivision.ActualScalarDefinability
+import Hilbert16.ScalarSubdivision.ProfileRegularity
 /-! # One contact chart as a scalar piece
 
 A contact bin is cut by the chart clock. Membership in one pre-chosen chart
@@ -351,26 +336,5 @@ theorem contactChartPiece_region {P : ScalarIdentityPiece A} {ε : ℝ}
     {room : ℝ} (_hroom : 0 < room) :
     (contactChartPiece N hc _hcpos ρ _hordinary _hcoeff chartCenter _hroom).region =
       contactChartRegion N hc ρ chartCenter room := rfl
-
-theorem contactChartPiece_in_chart {P : ScalarIdentityPiece A} {ε : ℝ}
-    (N : TerminalBoxForm P ε) {B : Set (Space a)} {c : Space a → ℝ}
-    (hc : GloballySubanalyticOn B c) (_hcpos : ∀ p ∈ B, 0 < c p) (ρ : ℝ)
-    (_hordinary : ∀ k, GloballySubanalyticOn B (fun p => N.factor.ordinary p k))
-    (_hcoeff : ∀ j, GloballySubanalyticOn B (fun p => N.profiles.coefficient j p))
-    (chartCenter : ComplexSpace (N.factor.ordinaryCount + N.profiles.count + 1))
-    {room : ℝ} (_hroom : 0 < room) :
-    ∀ x ∈ contactChartRegion N hc ρ chartCenter room,
-      complexify (contactBinImage N c hc ρ x) ∈ ball (Fin.snoc chartCenter (0 : ℂ)) room :=
-  fun _ hx => hx.2
-
-#print axioms globallySubanalytic_iInter_fin
-#print axioms globallySubanalytic_complex_coordinate_ball
-#print axioms globallySubanalytic_complex_ball
-#print axioms contactBinImage_coordinate_definable
-#print axioms contactChartRegion_definable
-#print axioms contactBinImage_fiber_continuous
-#print axioms contactChartRegion_fiber_open
-#print axioms contactChartPiece_region
-#print axioms contactChartPiece_in_chart
 
 end Hilbert16.TerminalModels

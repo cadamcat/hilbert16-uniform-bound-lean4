@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.DriftConstants
 import Hilbert16.PowerAnnuli.Additive.Pending.DriftBound
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.LogBase
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Residual path: `residual_drift`
 

@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Presence of the zero-prefix raws on a response
 
 A response which is started and ready at the forward targets of a common far threshold keeps, at the targets of one
@@ -20,7 +10,6 @@ present on the usable bands and the next one on the owning fringe. The response 
 working anchors; a request with an earlier backstep reads the same targets.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:40–77,101–109,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,11 +101,5 @@ theorem zeroPrefixPresence_of_reply (O : FlagPacketResponse A seed)
   · exact (cover i z target).1 _ _ (.inl ⟨j, 0, rfl, labels sign j, hz⟩)
   · exact (cover i z target).1 _ _
       (.inr ⟨_, uses sign j h, rfl, rfl, rfl, .inr (.inl ⟨rfl, rfl⟩), hz⟩)
-
-#print axioms Hilbert16.Blueprint.FlagPacketResponse.ready_iff
-#print axioms ResponseAtTargets.from_backstep
-#print axioms exists_response_window
-#print axioms exists_response_cover
-#print axioms zeroPrefixPresence_of_reply
 
 end Hilbert16.CleanRoom

@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.RateDefects
 /-!
 Selected join cutoffs extend smoothly by zero and one beyond their collars.
 The constant half-collar buffers preserve all derivatives at both edges,
@@ -139,57 +131,4 @@ theorem extendedJoinCutoff_eventuallyEq_on_collar (G : CoupledFamily A E p ell)
   filter_upwards [(inner_collar_isOpen (A.test i).geometry sign j hjnext).mem_nhds hz] with w hw
   exact extendedJoinCutoff_eq_on_collar G hj hw
 
-/-- The actual extension is smooth on the entire common forward half-plane,
-including both collar edges. -/
-theorem contDiffOn_extendedJoinCutoff (G : CoupledFamily A E p ell)
-    (i : ι) (sign : Bool) (j : Fin m) (hj : j < p) :
-    ContDiffOn ℝ (⊤ : ℕ∞) (extendedJoinCutoff G i sign j hj)
-      {z : ℂ | (A.test i).geometry.commonStart < z.re} := by
-  intro z hstart
-  have hs : ((A.test i).geometry.room sign j).start < z.re := by
-    rwa [(A.test i).geometry.common_start]
-  have hw := ((A.test i).geometry.room sign j).collar_positive z.re hs
-  by_cases hleft : signedHeight sign z < ((A.test i).geometry.room sign j).good z.re -
-      ((A.test i).geometry.room sign j).collarWidth z.re / 2
-  · exact ((contDiffAt_const : ContDiffAt ℝ (⊤ : ℕ∞) (fun _ : ℂ => (0 : ℂ)) z).congr_of_eventuallyEq
-      (extendedJoinCutoff_eventuallyEq_zero G hj hstart hleft)).contDiffWithinAt
-  · by_cases hright : ((A.test i).geometry.room sign j).good z.re +
-        ((A.test i).geometry.room sign j).collarWidth z.re / 2 < signedHeight sign z
-    · exact ((contDiffAt_const : ContDiffAt ℝ (⊤ : ℕ∞) (fun _ : ℂ => (1 : ℂ)) z).congr_of_eventuallyEq
-        (extendedJoinCutoff_eventuallyEq_one G hj hstart hright)).contDiffWithinAt
-    · have hcollar := mem_collar_of_between_edges ((A.test i).geometry.room sign j) hs
-        (by have := le_of_not_gt hleft; linarith) (by have := le_of_not_gt hright; linarith)
-      have hjnext : j.val + 1 < m := by have := p.isLt; change j.val < p.val at hj; omega
-      have hχ := ((G.packet i sign).joinRule j hj).smooth.contDiffAt
-        ((inner_collar_isOpen (A.test i).geometry sign j hjnext).mem_nhds hcollar)
-      exact (hχ.congr_of_eventuallyEq
-        (extendedJoinCutoff_eventuallyEq_on_collar G hj hcollar)).contDiffWithinAt
-
-/-- The extended cutoff has no derivative defect outside its original
-collar on the common forward half-plane. -/
-theorem pathDefect_extendedJoinCutoff_eq_zero_off_collar (G : CoupledFamily A E p ell)
-    {i : ι} {sign : Bool} {j : Fin m} (hj : j < p) {z : ℂ}
-    (hstart : (A.test i).geometry.commonStart < z.re)
-    (hz : z ∉ ((A.test i).geometry.room sign j).collar) :
-    pathDefect (extendedJoinCutoff G i sign j hj) z = 0 := by
-  have hs : ((A.test i).geometry.room sign j).start < z.re := by
-    rwa [(A.test i).geometry.common_start]
-  have hw := ((A.test i).geometry.room sign j).collar_positive z.re hs
-  by_cases hleft : signedHeight sign z ≤ ((A.test i).geometry.room sign j).good z.re -
-      ((A.test i).geometry.room sign j).collarWidth z.re
-  · rw [pathDefect_congr (extendedJoinCutoff_eventuallyEq_zero G hj hstart (by linarith))]
-    exact pathDefect_eq_zero_of_differentiableAt (differentiableAt_const (0 : ℂ))
-  · have hright : ((A.test i).geometry.room sign j).good z.re +
-        ((A.test i).geometry.room sign j).collarWidth z.re ≤ signedHeight sign z := by
-      by_contra h
-      exact hz (mem_collar_of_between_edges _ hs (lt_of_not_ge hleft) (lt_of_not_ge h))
-    rw [pathDefect_congr (extendedJoinCutoff_eventuallyEq_one G hj hstart (by linarith))]
-    exact pathDefect_eq_zero_of_differentiableAt (differentiableAt_const (1 : ℂ))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.extendedJoinCutoff_eq_on_collar
-#print axioms Hilbert16.Separation.extendedJoinCutoff_eventuallyEq_zero
-#print axioms Hilbert16.Separation.extendedJoinCutoff_eventuallyEq_one
-#print axioms Hilbert16.Separation.contDiffOn_extendedJoinCutoff
-#print axioms Hilbert16.Separation.pathDefect_extendedJoinCutoff_eq_zero_off_collar

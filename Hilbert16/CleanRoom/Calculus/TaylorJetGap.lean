@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Vertical jets of Taylor polynomials of two orders
 
@@ -6,7 +5,6 @@ The vertical jets of two Taylor polynomials of one real reference differ by the 
 bounded real jets they are of the size of the first omitted power of the height.
 Source: `04-calculus.tex:46–57,795–811`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -44,7 +42,5 @@ theorem realJet_realTaylor_gap (f : ℝ → ℂ) (u : ℝ) {v C : ℝ} {lo hi a 
   rw [this]
   ring_nf
   exact le_rfl
-
-#print axioms realJet_realTaylor_gap
 
 end Hilbert16.CleanRoom

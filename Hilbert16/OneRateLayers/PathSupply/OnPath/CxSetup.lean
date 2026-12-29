@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.RealInduction
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
 /-!
 # Vertical segments in the angular ranges
 
@@ -72,9 +67,6 @@ theorem rate_continuous (q : ℕ) (j : Fin m) : Continuous ((V.path q).rate j) :
   have h := (V.path q).referenceLog_smooth j
   exact (h.of_le (show ((1 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) by exact_mod_cast le_top)).continuous_deriv
     le_rfl
-
-theorem rangeOf_eq (q : ℕ) (j : Fin m) :
-    rangeOf V q j = verticalRegion (startOf V q) (fun u => V.width / (V.path q).rate j u) := rfl
 
 /-- The identity theorem on the part of an angular range beyond a point after
 which the rate is positive: a formula analytic there that agrees with a free

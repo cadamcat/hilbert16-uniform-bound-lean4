@@ -1,21 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.LetterSystems
 import Hilbert16.TerminalAnnuli.CompIn6
 import Hilbert16.TerminalAnnuli.CompIn8
-import Hilbert16.TerminalAnnuli.CompLetter
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepFlow
 /-!
 # Existence of trimmed-letter systems
 
@@ -94,7 +79,5 @@ theorem comp_system_exists (M : MixedRoom D.spec)
     Nonempty (TerminalLetterSystem (compPresentation (shortAtlas L0 hu) i j D M1 M2 Δ M)) := by
   obtain ⟨Bf, Nf, Rf, hRf, Bb, Nb, Rb, hRb, R', hR', hfit⟩ := exists_compFit D M1 M2 Δ hΔ h1 h2
   exact ⟨compSystem L0 hu i j D M1 M2 M lib Δ Bf Nf Rf hRf Bb Nb Rb hRb R' hR' hfit hΔ⟩
-
-#print axioms comp_system_exists
 
 end Hilbert16.TerminalAnnuli

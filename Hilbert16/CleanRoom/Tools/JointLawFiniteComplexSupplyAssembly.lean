@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
 import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Assemble a complex continuation at its chosen ready inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -109,7 +95,5 @@ def FiniteComplexInputPreparation.toRoomComplexPathSupply
   planned := fun _ _ ready => (P.ready_spec ready).2.2.2.2.2.2.1
   controlled_response := responses
   lifts := samples
-
-#print axioms FiniteComplexInputPreparation.toRoomComplexPathSupply
 
 end Hilbert16.CleanRoom.JointGrowth

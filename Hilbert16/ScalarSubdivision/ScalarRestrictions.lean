@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Restricting actual scalar charts to open definable subregions -/
 
 noncomputable section
@@ -43,8 +39,5 @@ def restrictScalarPiece {d a : ℕ} {A : PolynomialFieldFamily d a}
   clock_velocity p z hz := P.clock_velocity p z (hsub hz)
   clock_nonzero x hx := P.clock_nonzero x (hsub hx)
   field_identity p z hz := P.field_identity p z (hsub hz)
-
-#print axioms globallySubanalytic_lt
-#print axioms restrictScalarPiece
 
 end Hilbert16.ScalarSubdivision

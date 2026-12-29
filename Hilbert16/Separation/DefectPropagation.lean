@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
 import Hilbert16.Separation.RateDefects
 /-!
@@ -213,9 +212,3 @@ theorem exists_band_defect_multiplier {m k : ℕ} (F : FlagSignature m k) :
       _ = _ := mul_comm _ _
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.triangular_recurrence_bound
-#print axioms Hilbert16.Separation.band_logarithm_defect_le_polynomial
-#print axioms Hilbert16.Separation.triangular_multiplier_le_exp
-#print axioms Hilbert16.Separation.band_scale_norm_le_exp
-#print axioms Hilbert16.Separation.exists_band_defect_multiplier

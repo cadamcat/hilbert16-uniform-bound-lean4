@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Tools.JointLawRetunedAngularGeometry
 import Hilbert16.CleanRoom.Tools.JointLawRetunedFreePath
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
 /-! # Angular rooms for a later tuning anchor
 
 A free path moved to a later tuning anchor expresses the uncapped amplitudes of its free nodes at the new anchor, as the
@@ -16,7 +11,6 @@ read with the constant of the geometry, once the new anchor lies at least two pa
 Source: `02-flags.tex:288–336,429–487,793–834`; `03-separation.tex:91–112,1092–1103`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -75,13 +69,6 @@ theorem FollowsFreeRules.retuneFree (rules : FollowsFreeRules P) (a : ℝ) (afte
   obtain ⟨A, q, B, tuning, rule⟩ := rules
   obtain ⟨A', B', selected⟩ := exists_retunedRules rule a after
   exact ⟨A', q, B', tuning, fun l => (selected l).retuneFree⟩
-
-/-- A later tuning anchor keeps the tunings. Source: `02-flags.tex:305–336,793–835`. -/
-theorem TunedFreeRules.retuneFree (rules : TunedFreeRules P) (a : ℝ) (after : P.start < a) :
-    TunedFreeRules (P.retuneFree a after) := by
-  obtain ⟨A, q, B, tuning, rule, small⟩ := rules
-  obtain ⟨A', B', selected⟩ := exists_retunedRules rule a after
-  exact ⟨A', q, B', tuning, fun l => (selected l).retuneFree, small⟩
 
 /-- A later tuning anchor keeps the explicit rules down to the same cut: the column of the tunings moves with the anchor
 and stays where it was. Source: `02-flags.tex:288–336,429–487`. -/
@@ -338,32 +325,5 @@ def AngularGeometry.retuneLater (G : AngularGeometry P) (rules : FollowsFreeRule
     (after : P.start < a) (later : P.anchor ≤ a) (far : 2 ≤ a) : AngularGeometry (P.retuneFree a after) :=
   G.retuneOfExceptionalBounds a after (P.freeAmplitudes a) (P.freeAmplitudes_positive a)
     (G.retuneLater_bounds rules a after later far).1 (G.retuneLater_bounds rules a after later far).2
-
-/-- The angular geometry of a free path moved to a later tuning anchor, at least two past the origin: the constant, the
-rooms, the contours and the determinations stay. Source: `02-flags.tex:288–305,581–630,793–834`;
-`03-separation.tex:91–112,142–172,1092–1103`. -/
-theorem AngularGeometry.exists_retuneLater (G : AngularGeometry P) (rules : FollowsFreeRules P) (a : ℝ)
-    (after : P.start < a) (later : P.anchor ≤ a) (far : 2 ≤ a) :
-    ∃ B : AngularGeometry (P.retuneFree a after),
-      B.room = G.room ∧ B.commonStart = G.commonStart ∧ B.constant = G.constant ∧ B.sideWeight = G.sideWeight ∧
-      B.sidePower = G.sidePower ∧ B.epsilon = G.epsilon ∧ B.error = G.error ∧ B.jetOrder = G.jetOrder ∧
-      B.polylogPower = G.polylogPower ∧ B.bufferPower = G.bufferPower ∧ B.sideDefining = G.sideDefining ∧
-      ∀ sign j, (B.determination sign j).logarithm = (G.determination sign j).logarithm ∧
-        (B.determination sign j).background = (G.determination sign j).background :=
-  ⟨G.retuneLater rules a after later far, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, fun _ _ => ⟨rfl, rfl⟩⟩
-
-#print axioms FreePath.freeAmplitudes_positive
-#print axioms FreePath.retuneFree_uncapped_free
-#print axioms FreePath.retuneFree_uncapped_other
-#print axioms GlobalFreeNodeRule.retuneFree
-#print axioms FollowsFreeRules.retuneFree
-#print axioms TunedFreeRules.retuneFree
-#print axioms ExplicitRulesTo.retuneFree
-#print axioms FreePath.exceptional_le_retuneFree
-#print axioms FreePath.rate_smallest_eq
-#print axioms AngularGeometry.uncapped_rate_lower
-#print axioms AngularGeometry.retuneLater_bounds
-#print axioms AngularGeometry.retuneLater
-#print axioms AngularGeometry.exists_retuneLater
 
 end Hilbert16.Blueprint

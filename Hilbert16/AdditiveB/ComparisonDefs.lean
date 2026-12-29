@@ -1,16 +1,7 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Data.Pi.Interval
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Comparison regions and linear difference majorants of the residual coefficients
 
@@ -91,10 +82,6 @@ def residualDifferenceBound (S : AdditiveBSpec)
       else 0,
      if additiveImbalance S μ = 0 ∧ 0 < additiveLeftCharge S μ then
         residualCompositionLinear S F β δ μ else 0)
-
-/-- The total left degree of a fast index. -/
-def residualLeftDegree {S : AdditiveBSpec} (μ : AdditiveFastIndex S) : ℕ :=
-  ∑ i, residualLeftPart μ i
 
 /-- The total degree of one side of a fast index (`true`: left, `false`: right). It indexes the
 state reservoirs of the comparisons: a balanced drift factor of positive charge has both sides

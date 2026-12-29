@@ -1,14 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedNativeAnalyticStrip
 /-! # The common background bound on native logarithmic disks -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,10 +83,5 @@ theorem preparedLogDisk_subset_nativeStrip {width f u : ℝ} (widthPositive : 0 
   have imag := (Complex.abs_im_le_norm (z - (u : ℂ))).trans (distance.trans radius)
   rw [Complex.sub_im, Complex.ofReal_im, sub_zero] at imag
   exact imag.trans_lt (by linarith only [widthPositive])
-
-#print axioms FlagChartExtension.background_bound_on_compact
-#print axioms ControlledBackground.value_eq_reference_on_real
-#print axioms BandDetermination.nativeStrip_realBackground
-#print axioms preparedLogDisk_subset_nativeStrip
 
 end Hilbert16.CleanRoom

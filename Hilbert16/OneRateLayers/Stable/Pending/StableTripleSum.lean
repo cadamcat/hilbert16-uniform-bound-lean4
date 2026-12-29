@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 import Hilbert16.OneRateLayers.Stable.ReducedDefs
 noncomputable section
 

@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.MultiplierDeterminant
-import Hilbert16.ProjectionCount.MultiplierExpressions
-import Hilbert16.ProjectionCount.MultiplierRegularity
 import Hilbert16.ProjectionCount.MultiplierSystem
-import Hilbert16.ProjectionCount.MultiplierTilts
 import Hilbert16.ProjectionCount.SurjectiveCharts
 /-!
 # Regular multiplier tilts on rectangular fibers
@@ -128,7 +122,3 @@ theorem exists_rectangular_regularMultiplierSystem_fiber_eq_on_countable
   exact h.exists
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.ae_regular_rectangular_multiplier_fiber
-#print axioms Hilbert16.ProjectionCount.ae_rectangular_regularMultiplierSystem_fiber_eq
-#print axioms Hilbert16.ProjectionCount.exists_rectangular_regularMultiplierSystem_fiber_eq_on_countable

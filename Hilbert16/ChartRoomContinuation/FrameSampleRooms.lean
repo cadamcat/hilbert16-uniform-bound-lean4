@@ -1,47 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ChartRoomSelectionFromAdmissibleGeometry
-import Hilbert16.ChartRoomContinuation.ChartTrialCompactRange
 import Hilbert16.ChartRoomContinuation.CohortFamilyAdmissibleBands
 import Hilbert16.ChartRoomContinuation.CohortFamilyChartAuxiliaryEstimates
-import Hilbert16.ChartRoomContinuation.CohortRealBackgroundBounds
-import Hilbert16.ChartRoomContinuation.CohortSamplePathAtCut
-import Hilbert16.ChartRoomContinuation.InitialAdmissibleChartGeometry
-import Hilbert16.ChartRoomContinuation.InitialAdmissibleIncidentPacketTests
-import Hilbert16.ChartRoomContinuation.InitialOrdinarySelection
-import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 /-! # The selected rooms of a chart frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -221,23 +182,5 @@ theorem frameSampleRoomsAtWithInputControls_of_admissible_bands
       rw [pathEq]
       have gap := (le_max_left _ _).trans (gaps i l a (points i).re (column i) la)
       linarith only [gap]
-
-/-- The selected rooms, chart preimages and logarithms of the sample family. -/
-theorem frameSampleRoomsAt_of_admissible_bands
-    {a m n k : ℕ} {Kr : ScalarKernel a} {F : FlagSignature m k} {b : Space n}
-    {model : PrimitiveCertificate Kr} {C : RealFlagCoordinates F n b}
-    {A : PrimitiveFlagMap model C} {word : List (Fin a)} {E : FlagChartExtension C}
-    {V : Set (Space k)} (P : ChartFramePacket A word E V) : FrameSampleRoomsAt P := by
-  intro admission copies R Q ready ι T Ev background cover rooms taylor atoms order μ
-  obtain ⟨K, H, available, family⟩ := frameSampleRoomsAtWithInputControls_of_admissible_bands P
-    admission copies R Q ready ι T Ev background cover rooms taylor atoms order μ
-  refine ⟨K, H, available, ?_⟩
-  intro points anchors jets numerical tested incident nonreal angular inside
-  obtain ⟨B, selected, range, logs, _⟩ :=
-    family points anchors jets numerical tested incident nonreal angular inside
-  exact ⟨B, selected, range, logs⟩
-
-#print axioms frameSampleRoomsAt_of_admissible_bands
-#print axioms frameSampleRoomsAtWithInputControls_of_admissible_bands
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

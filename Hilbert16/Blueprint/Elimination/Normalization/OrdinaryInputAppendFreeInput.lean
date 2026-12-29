@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `RealPacketField.ordinaryInput_append_freeInput`

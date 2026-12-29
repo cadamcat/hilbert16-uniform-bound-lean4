@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ThinnerRooms
 import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 import Hilbert16.CleanRoom.Tools.JointLawThinnerRooms
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 /-! # Thinning a reference family before a scheduled reading
 
 Choose the depth of the first band and increase the buffer power
@@ -20,7 +12,6 @@ estimates persist on the smaller rooms.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–147,276–277`;
 `04-calculus.tex:34–77,95–127,223–241,663–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -110,12 +101,6 @@ theorem first (positive : ∀ i u, 0 < δ i u) (i : ι) (sign : Bool) (j : Fin m
   change -δ i u ≤ ((T.geometry i).room sign j).lower u
   rw [(T.narrow i).first sign j zero u]
   exact (rayEdge_bounds (fun u _ => positive i u) ((T.narrow i).start.symm.trans_lt past)).2.trans (le_max_right _ _)
-
-#print axioms exists_on
-#print axioms angular
-#print axioms carried
-#print axioms buffer
-#print axioms first
 
 end ThinAdmission
 

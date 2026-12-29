@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Family
-import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Growth
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
 /-! # Certificates and exact states of polynomial families -/
 
 noncomputable section
@@ -93,9 +70,6 @@ theorem startFloor (hf : S.StartFloor) :
   unfold SelectedHistoryFamily.StartFloor
   simp only [familyStart reads zeros hPY hPZ hjoins S hg]
   exact hf
-
-theorem slowStrips (hf : S.SlowStrips) :
-    (family reads zeros hPY hPZ hjoins S hg).SlowStrips := hf
 
 theorem valueOffsetProfile (x : ℕ → Space n) (center : ℕ → ℝ)
     (hf : S.ValueOffsetProfile x center) :

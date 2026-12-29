@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorAvailability
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelValues
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowStore
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAnalyticNativeHistories
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
 /-! # Registration at the actual reference of a scheduled answer
 
 The comparison names, input paths, angles, and marks of the earlier
@@ -38,7 +9,6 @@ states used in the separation calculation.
 Source: `03-separation.tex:91–112,142–147,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -127,10 +97,6 @@ theorem historyStore (regime : PacketRegimeWitness Out) (prepare : B.Rebases adv
     P seed schedule regime room within ten backgrounds windows
     (B.tails advance regime prepare order coherence) rate
     (fun h present => B.record advance (fun t hz => inside (P.ordinary h t hz)) (sources h present))
-
-#print axioms historyStore
-#print axioms record
-#print axioms tails
 
 end ScheduledNativePlan
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

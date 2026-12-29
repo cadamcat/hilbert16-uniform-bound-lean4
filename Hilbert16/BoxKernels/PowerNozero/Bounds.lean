@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.ClockPath
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Bounds on power-clock passages of actual box paths
 
@@ -103,8 +98,5 @@ theorem clock_profiles_actual {t₁ t₂ : ℝ} (h₁ : t₁ ∈ Icc α β) (h�
   rw [← hsu, hone, hone]
   exact clockProfiles_at _ _ _ hlam' _ _ _ _ hB (hτpos t₁ h₁) (hτpos t₂ h₂) (hτpos s (hsub hs))
     (sub_ne_zero.mpr (Ne.symm hvne))
-
-#print axioms clock_increment_le
-#print axioms clock_profiles_actual
 
 end Hilbert16.BoxKernels

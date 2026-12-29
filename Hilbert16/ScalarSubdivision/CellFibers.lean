@@ -67,7 +67,4 @@ theorem analyticOn_open_clock_fiber {n : ℕ} {C : Set (Space (n + 1))}
   intro t ht
   exact AnalyticOn.analyticAt (hopen.mem_nhds ht) hcomp
 
-#print axioms analyticCell_open_clock_or_graph
-#print axioms analyticOn_open_clock_fiber
-
 end Hilbert16.ScalarSubdivision

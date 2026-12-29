@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Finite preparation for retaining the original test -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -82,14 +71,6 @@ theorem initialChartRetainedInputReady_two_height_order (D : PacketData Core)
     max D.coherenceOrder 1 + 10 ≤ (D.plan Q).working.taylorOrder :=
   h.2.2.2.2.trans (D.plan Q).refines.2.2.2.2.2.2.2.2.2.1
 
-/-- The order on the working input suffices for interpolation with fixed
-lower jets. Source: `04-calculus.tex:697–711,779–786`. -/
-theorem initialChartRetainedInputReady_taylor (D : PacketData Core)
-    {R Q : PacketRequest m n k b} (h : initialChartRetainedInputReady D R Q) :
-    max D.coherenceOrder 1 + 2 ≤ (D.plan Q).working.taylorOrder :=
-  (Nat.add_le_add (le_refl _) (by decide : 2 ≤ 10)).trans
-    (initialChartRetainedInputReady_two_height_order D h)
-
 /-- The retargeted output test is obtained from the actual working input
 of the ready request, including its full angular rooms.
 Source: 04-calculus.tex:34–42,46–77. -/
@@ -97,9 +78,5 @@ theorem initialChartRetainedInputReady_working (D : PacketData Core)
     {R Q : PacketRequest m n k b} (h : initialChartRetainedInputReady D R Q) :
     (D.plan R).working.Refines (D.plan Q).working :=
   h.2.2.2.1.trans (D.plan Q).refines
-
-#print axioms initialChartRetainedInputReady_exists
-#print axioms initialChartRetainedInputReady_enlarge
-#print axioms initialChartRetainedInputReady_working
 
 end Hilbert16.LocalElimination

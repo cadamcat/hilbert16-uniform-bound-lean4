@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
 /-! # Prefix and last coordinates of exponent vectors
 
 The exponent vectors of the next layer are additively the pairs of a prefix and a last real
@@ -9,7 +7,6 @@ coordinate. A lexicographically positive vector of the next layer has a nonnegat
 its prefix is zero only when its last coordinate is positive.
 Source: `03-separation.tex:62–76`; `04-calculus.tex:245–285`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -48,15 +45,6 @@ theorem exponentOfCoordinates_add_eq (m : ℕ) (x y : Space m) :
     exponentCoordinates m (exponentOfCoordinates m x + exponentOfCoordinates m y)
   rw [exponentCoordinates_add_eq, exponentCoordinates_ofCoordinates,
     exponentCoordinates_ofCoordinates, exponentCoordinates_ofCoordinates]
-
-theorem exponentOfCoordinates_eq_zero_iff (m : ℕ) (x : Space m) :
-    exponentOfCoordinates m x = 0 ↔ x = 0 := by
-  constructor
-  · intro h
-    have := congrArg (exponentCoordinates m) h
-    rwa [exponentCoordinates_ofCoordinates, exponentCoordinates_zero_eq] at this
-  · rintro rfl
-    exact exponentOfCoordinates_zero m
 
 /-- The prefix of an exponent vector of the next layer. -/
 def prefixProjection (j : ℕ) : Retest.FlagExponent (j + 1) →+ Retest.FlagExponent j where
@@ -203,8 +191,5 @@ theorem child_label_eq {m : ℕ} (j : Fin m) (α : Space j.val) (c : ℝ) :
       exponentCoordinates (j.val + 1) (childExponent j.val α c)⟩ : PacketLabel m) := by
   rw [childExponent_coordinates]
   rfl
-
-#print axioms childExponent_pos_iff
-#print axioms eq_childExponent
 
 end Hilbert16.CleanRoom.PositiveAnalytic

@@ -1,10 +1,5 @@
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 /-! # Finite product bounds for small complex corrections -/
 
 noncomputable section
@@ -101,8 +96,5 @@ theorem complex_product_correction_bounds {ι : Type*} (s : Finset ι)
     · simp only [Finset.prod_insert hi, Finset.card_insert_of_notMem hi,
         Nat.cast_add, Nat.cast_one, pow_succ]
       nlinarith
-
-#print axioms norm_complex_prod_le_two_pow
-#print axioms complex_product_correction_bounds
 
 end Hilbert16.ScalarSubdivision

@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.CompArgs
 import Hilbert16.TerminalAnnuli.CompLetter
 import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.LogSubarc
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.Passages
-import Hilbert16.TerminalAnnuli.TransverseRegular
 /-!
 # Actual subarcs represented by trimmed logarithmic letters
 
@@ -100,8 +75,6 @@ theorem bwd_state_deriv (D : LogSpecData nL nR r k) (M1 : MixedRoom D.spec)
   intro h0
   rw [h0, mul_zero] at this
   exact zero_ne_one this
-
-#print axioms bwd_state_deriv
 
 /-- An actual subarc with admitted trimmed ends is represented by the trimmed
 letter. -/
@@ -278,7 +251,5 @@ theorem comp_terminal_subarc (C : LogChartAtlas P) (i j : Fin C.count) {ε : ℝ
     ext <;> simp
   rw [hsmul, map_smul, hpartial, smul_eq_mul] at hval
   exact mul_ne_zero (inv_ne_zero hupos.ne') hbv hval
-
-#print axioms comp_terminal_subarc
 
 end Hilbert16.TerminalAnnuli

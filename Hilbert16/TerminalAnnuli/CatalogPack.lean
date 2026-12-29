@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.L2CellSpec
-import Hilbert16.TerminalAnnuli.L2SpecData
 /-!
 # From covering letter lists to terminal catalogs
 
@@ -34,7 +29,5 @@ theorem catalog_of_covering (letters : List TerminalLetter)
   refine ⟨⟨n, hn⟩, ?_⟩
   rw [List.get_eq_getElem, heq]
   exact hrep
-
-#print axioms catalog_of_covering
 
 end Hilbert16.TerminalAnnuli

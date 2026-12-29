@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.Construction
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.ConstructionLimits
-import Hilbert16.FlagPaths.ConstructionPackage
-import Hilbert16.FlagPaths.PathConstruction
 import Hilbert16.FlagPaths.Pending.GlobalRuleAt
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
+import Hilbert16.FlagPaths.PathConstruction
 /-! # Regular sequences
 
 The construction of the free paths reads three properties of a selected sequence only: a free node of a
@@ -23,7 +10,6 @@ They also hold for sequences whose heights are not separated, like the values of
 their anchors.
 Source: `02-flags.tex:51–71,288–350,467–493`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagPaths
@@ -188,9 +174,6 @@ theorem exists_paths (hA : RegularBlocks A) (hm : 0 < m) {B : ℝ} (hB : 0 ≤ B
       ∀ q, CleanRoom.TunedFreeRules (X.path q) := by
   obtain ⟨X, q₀, sub, tuned, -, -⟩ := exists_globalPaths hA hm hB
   exact ⟨X, q₀, sub, tuned⟩
-
-#print axioms exists_globalPaths
-#print axioms exists_paths
 
 end RegularBlocks
 

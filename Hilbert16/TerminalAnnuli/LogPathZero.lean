@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.LogTransfer
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.Blueprint.Subdivision.ScalarForms
+import Hilbert16.Blueprint.Terminal.Presentations
+import Hilbert16.EndpointIntegrals.EndpointIdentities
+import Hilbert16.TerminalAnnuli.LogLetter
 /-!
 # Logarithmic letters vanish along actual paths
 
@@ -163,7 +149,5 @@ theorem log_mismatch_zero_on_path (C : LogChartAtlas P) (i j : Fin C.count) {ε 
   rw [htr, logOutput, hΥR, hΥL, hA0, hθβ, show W (θ α) = v α from hleft α hαI,
     show W (θ β) = v β from hleft β hβI]
   ring
-
-#print axioms log_mismatch_zero_on_path
 
 end Hilbert16.TerminalAnnuli

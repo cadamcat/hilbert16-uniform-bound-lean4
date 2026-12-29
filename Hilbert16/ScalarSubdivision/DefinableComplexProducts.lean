@@ -1,9 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.DefinableComplexProductsGoal
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
 /-! # Definability of finite complex products by real coordinates
 
 This file proves that real and imaginary coordinates of a finite product of
@@ -51,7 +46,5 @@ theorem definable_complex_products : DefinableComplexProductsStatement := by
     apply ih B hB (fun k => f k.succ)
     intro k
     exact hf k.succ
-
-#print axioms Hilbert16.ScalarSubdivision.definable_complex_products
 
 end Hilbert16.ScalarSubdivision

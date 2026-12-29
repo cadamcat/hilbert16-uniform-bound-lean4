@@ -42,7 +42,4 @@ theorem translatedNumerator_ne_zero_of_jet (N D : Polynomial ℝ)
   apply hjet
   rw [hnear.iteratedDeriv_eq n, iteratedDeriv_const, if_neg (ne_of_gt hn)]
 
-#print axioms rational_eventually_constant_of_translatedNumerator_eq_zero
-#print axioms translatedNumerator_ne_zero_of_jet
-
 end Hilbert16.ScalarSubdivision

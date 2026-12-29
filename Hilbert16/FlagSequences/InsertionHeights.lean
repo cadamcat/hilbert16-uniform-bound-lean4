@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagSequences.Extensions
 import Hilbert16.FlagSequences.HeightBounds
 /-!
@@ -65,27 +63,5 @@ theorem insertion_residual_smallLog {m k n : ℕ} {F : FlagSignature m k}
     SmallLog (fun q => I.flag.sequence.scale q j) (T ∘ I.subsequence) :=
   smallLog_of_log_bound (I.flag.sequence.diverges j)
     (hT.comp I.strictMono.tendsto_atTop) (insertion_residual_log_bound I hT hheight j hj)
-
-/-- Further residual insertions preserve a stopping criterion already met by
-the parent, with the original reference restricted along the actual selection.
-Source: 02-flags.tex:132–148,165–177. -/
-theorem insertion_residual_smallLog_of_parent {m k n : ℕ} {F : FlagSignature m k}
-    {A : OrdinaryFlag F n} {selected : Fin k} (I : LogarithmInsertion A selected)
-    {T : ℕ → ℝ} (hT : Tendsto T atTop atTop)
-    (hsmall : SmallLog (fun q => A.sequence.scale q (F.freeNode selected)) T)
-    (j : Fin I.scaleCount) (hj : j ∉ Set.range I.oldNode) :
-    SmallLog (fun q => I.flag.sequence.scale q j) (T ∘ I.subsequence) := by
-  apply (hsmall.subsequence I.subsequence I.strictMono).log_residual
-    (fun q => A.sequence.positive (I.subsequence q) (F.freeNode selected))
-    ((A.sequence.diverges (F.freeNode selected)).comp I.strictMono.tendsto_atTop)
-    (I.flag.sequence.diverges j) (hT.comp I.strictMono.tendsto_atTop)
-  obtain ⟨C, hC, hresidual⟩ := I.residual_bound
-  exact ⟨C, hC, hresidual.mono (fun q hq => hq j hj)⟩
-
-#print axioms heightBound_of_sameHeight
-#print axioms insertion_residual_height
-#print axioms insertion_residual_log_bound
-#print axioms insertion_residual_smallLog
-#print axioms insertion_residual_smallLog_of_parent
 
 end Hilbert16.FlagSequences

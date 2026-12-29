@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.RootCore
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.Retest.FormalArray
 /-! # The root representative used by a solved member -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -109,15 +95,5 @@ def SolvedMembers.withOperandRoot (useCentral : Bool) :
   logarithm := X.logarithm
   realLift := X.realLift
   freeDomain := X.freeDomain
-
-set_option maxHeartbeats 1500000 in
-/-- At the signed representative the selected atom is the original one. -/
-theorem SolvedMembers.withOperandRoot_signed (lists : Fin v → ItemDomainLists m n b) (e : Fin v) :
-    (X.withOperandRoot false).atom lists e = X.atom lists e :=
-  rfl
-
-#print axioms coreWithRoot_signed
-#print axioms coreWithRoot_central
-#print axioms SolvedMembers.withOperandRoot_signed
 
 end Hilbert16.CleanRoom.Series

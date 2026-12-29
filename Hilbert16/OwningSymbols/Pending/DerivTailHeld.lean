@@ -1,21 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.OperandFiberBeforeOwner
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.OwningSymbols.Pending.OperandFiberBeforeOwner
 /-! # Held demands of a derivative tail
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–268,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -141,8 +130,5 @@ theorem derivTailRequest_held (slot : ComplexDerivativeSlot (n + k))
     obtain ⟨t, ht, hu⟩ := List.mem_flatMap.mp selected
     have band := tailTransition_band V S p π hu
     exact List.mem_flatMap.mpr ⟨t, kept.earlierTransitions j joined t ht (band ▸ earlier), hu⟩
-
-#print axioms derivTailTransitionParent_held
-#print axioms derivTailRequest_held
 
 end Hilbert16.OwningSymbols

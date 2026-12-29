@@ -1,48 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFiniteLabelChoices
 import Hilbert16.CleanRoom.Calculus.ScheduledFiniteLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledFinitePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
 import Hilbert16.CleanRoom.Calculus.ScheduledMarkedNativeHistories
-import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.ScheduledWordInitial
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelValues
-import Hilbert16.CleanRoom.Calculus.ZeroLeafRootRooms
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # The initial answer of a finite label schedule
 
 The working cut of the selected list occurrence is fixed before the
@@ -51,7 +15,6 @@ Source: 03-separation.tex:91–112,142–147,1211–1224;
 04-calculus.tex:34–77,199–241,505–534.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -90,8 +53,6 @@ theorem PreparedListAnswerData.exists_finiteScalarSeed (S : PreparedListAnswerDa
   exact ⟨paidU.trans payment, joins.trans joinsU,
     payment.refines.2.2.2.2.2.2.2.2.2.2.2.2.1.trans insideU,
     orderU.trans payment.refines.2.2.2.2.2.2.2.2.2.1⟩
-
-#print axioms PreparedListAnswerData.exists_finiteScalarSeed
 
 set_option maxHeartbeats 6500000 in
 /-- Select and fit the entire calculation for one first-negative label
@@ -174,7 +135,5 @@ theorem PreparedListAnswerData.exists_fittedNegativeLabelSchedule (S : PreparedL
       choices.exists_fittedSchedule source (shape e) rebox backgrounds windows
     exact ⟨ν, neg, prefixEq, earlier, U, O', jets, cap, positive, seed', schedule', sub, low, room, inside, bounds,
       joins'.trans joins, order.trans_eq order'.symm, serve⟩
-
-#print axioms PreparedListAnswerData.exists_fittedNegativeLabelSchedule
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

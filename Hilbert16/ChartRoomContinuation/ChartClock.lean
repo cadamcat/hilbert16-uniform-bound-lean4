@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 /-! # The common clock on the real chart ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -21,7 +20,5 @@ theorem referenceLog_eventually_ge_clock {m k : ℕ} {F : FlagSignature m k}
       (G.gap_diverges i P.smallestNode hi').eventually_ge_atTop 0] with u hu hgap
     rw [← P.smallest_log u hu]
     exact sub_nonneg.mp hgap
-
-#print axioms referenceLog_eventually_ge_clock
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

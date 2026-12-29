@@ -1,17 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The retained owning symbols read only items
 
@@ -21,7 +9,6 @@ band, every retained owning tail and every retained owning symbol reads only the
 the ceiling.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,315–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -84,9 +71,5 @@ decreasing_by
 theorem retainedSymbols_keepsNamed (C : PacketCore Tag F n b) (D : PacketData C) (j : Fin m)
     (slot : ComplexDerivativeSlot (n + k)) : (retainedSymbols C D j slot).KeepsNamed :=
   SymbolTail.toSymbol_keepsNamed (retainedOwningTail_keepsNamed C D j slot)
-
-#print axioms retainedSymbols_readsItems
-#print axioms retainedSymbols_readsBeforeCeiling
-#print axioms retainedSymbols_keepsNamed
 
 end Hilbert16.RetestCompatibility.DerivativePassive

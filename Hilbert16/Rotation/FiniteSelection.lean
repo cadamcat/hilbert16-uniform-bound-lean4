@@ -1,8 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Lattice.Fold
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
-import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.LocalOrbits
 /-!
 # Finite selection from local rotation data

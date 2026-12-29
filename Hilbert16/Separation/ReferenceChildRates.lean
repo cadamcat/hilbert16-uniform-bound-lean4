@@ -1,16 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
 import Hilbert16.Separation.FirstChildRealTaylor
-import Hilbert16.Separation.FringeLeftHeights
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SecondaryCosine
 /-!
 The leading exponential controls its dependent real reference value.
 Its child's rate is therefore bounded by a fixed polynomial in the
@@ -166,8 +155,3 @@ theorem child_rate_le_log_comparison_of_three_halves
     (by rw [mul_pow]; ring)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_dependent_leading_value_threshold
-#print axioms Hilbert16.Separation.child_rate_le_log_parent_of_exp_bound
-#print axioms Hilbert16.Separation.exists_dependent_child_log_rate_threshold
-#print axioms Hilbert16.Separation.child_rate_le_log_comparison_of_three_halves

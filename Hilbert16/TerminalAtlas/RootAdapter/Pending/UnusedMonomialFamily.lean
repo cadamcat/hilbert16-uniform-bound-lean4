@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveMonomialTerminal
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # The displayed monomial at a node of zero exponent
 
 On a chart the backgrounds are functions of the ordinary input. They have the
@@ -38,7 +13,6 @@ same scales. At a node of zero exponent the raw function of the zero child is
 therefore that of the parent.
 Source: `04-calculus.tex:141–158,315–354,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -289,16 +263,6 @@ theorem displayedCore_rawUnused {Tag : Type} {m₀ : ℕ} {node : Fin m₀ ↪o 
   obtain ⟨tag,E,reg,atlas⟩ := frame
   subst tag
   exact fun j inserted => displayedCore_unusedFamily C (eq_of_heq atlas) γ coeff rep (unused j inserted) O
-
-/-- The operands of a tuple have the chart backgrounds of its carrier.
-Source: `04-calculus.tex:95–109,245–264`. -/
-theorem _root_.Hilbert16.CleanRoom.RootFrame.of_operand {Tag : Type} {s : ℕ} {C : PacketCore Tag F n b}
-    (frame : CleanRoom.RootFrame D C) (A : PacketTuple C s) (i : Fin s) : CleanRoom.AtlasFrame D (A.core i) := by
-  obtain ⟨tag,E,reg,_,atlas,_⟩ := frame
-  exact ⟨tag,E,reg,(heq_of_eq (A.backgroundAtlas i)).trans atlas⟩
-
-#print axioms displayedCore_unusedFamily
-#print axioms displayedCore_rawUnused
 
 end Chart
 

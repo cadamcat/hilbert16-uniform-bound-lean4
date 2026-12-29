@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3InverseUse
 import Hilbert16.TerminalAnnuli.L3SetupOf
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.TerminalAnnuli.L3FactorField
 /-!
 # Straightening cells of a scalar factor
 
@@ -107,25 +100,5 @@ def l3CellOf (f : ScalarFactor a r) (q : Space f.ordinaryCount)
     (fun z _ _ => symmField_conj f.field z) (complexify q) (conjV_complexify q)
     (cell_center_dist f q S0) (cell_norm f q hq hnorm S0) D D_pos Ws β β_slow βmax
     βmax_nonneg β_le
-
-theorem l3CellOf_F (f : ScalarFactor a r) (q : Space f.ordinaryCount)
-    (hq : dist (cellCenter (r := r) q) f.center ≤ 3 * f.radius / 2)
-    (hnorm : f.field.realValue (Fin.append (Fin.append q (0 : Space r))
-      (fun _ : Fin 1 => (0 : ℝ))) = 1)
-    (S0 : Finset (Fin r)) (D : ℕ) (D_pos : 0 < D) (Ws : Fin S0.card → ℤ) (β : Fin r → ℝ)
-    (β_slow : ∀ i, β ((S0.orderIsoOfFin rfl i).1) = slowBeta S0 D Ws i)
-    (βmax : ℝ) (βmax_nonneg : 0 ≤ βmax) (β_le : ∀ j, |β j| ≤ βmax) :
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).F =
-      symmField f.field ∧
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).ρ = f.radius / 4 ∧
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).o0 = complexify q ∧
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).D = D ∧
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).Ws = Ws ∧
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).β = β ∧
-    (l3CellOf f q hq hnorm S0 D D_pos Ws β β_slow βmax βmax_nonneg β_le).βmax = βmax :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms l3CellOf
-#print axioms l3CellOf_F
 
 end Hilbert16.TerminalAnnuli

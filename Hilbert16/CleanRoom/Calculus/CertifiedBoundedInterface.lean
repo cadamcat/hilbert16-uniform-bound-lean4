@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWindowPoints
-import Hilbert16.CleanRoom.Calculus.PathCalibrationWindow
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.PathCalibrationWindow
 /-! # Certified point samples and local terminal windows
 
 The requested room, angles, orders and lead are fixed before the input
@@ -37,8 +21,6 @@ thresholds for selecting columns read rates and gaps, and may vary
 independently of the lead. The box and angle conditions allow equality
 and the point clauses leave the selected lifts unchanged.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 

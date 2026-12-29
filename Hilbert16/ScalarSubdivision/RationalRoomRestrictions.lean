@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.RationalDataDefinability
 import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
 /-! # Exact rational disk certificates on physical chart restrictions -/
 
 noncomputable section
@@ -69,11 +64,5 @@ def RationalDiskData.restrictTo {R : RationalScalarData P M q} {ρ : ℝ}
     rw [hcoord]
     exact D.state_small x (hsub hx)
   denominator_regular := D.denominator_regular
-
-#print axioms clockBasePoint_eq_of_coordinate_eq
-#print axioms RationalScalarData.restrictTo
-#print axioms RationalScalarData.restrictTo_definable
-#print axioms RationalScalarData.restrictTo_numerator_ne
-#print axioms RationalDiskData.restrictTo
 
 end Hilbert16.ScalarSubdivision

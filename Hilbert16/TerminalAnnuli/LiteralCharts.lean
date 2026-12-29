@@ -1,9 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Finite literal chart presentations of prepared pieces
@@ -31,11 +26,6 @@ namespace Hilbert16.TerminalAnnuli
 open Hilbert16.Blueprint Set
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
-
-/-- The two coordinate functions as a finite family for preparation. -/
-def coordFamily (P : ScalarIdentityPiece A) :
-    Fin 2 → Hilbert16.Preparation.Space (a + 2) → ℝ :=
-  ![fun x => (P.coordinate x).1, fun x => (P.coordinate x).2]
 
 /-- The empty family of primitive calls. -/
 abbrev noCalls (D : ℕ) : Fin 0 → PrimitiveCall D := fun i => Fin.elim0 i
@@ -89,14 +79,6 @@ structure LiteralChartPresentation {d a : ℕ} {A : PolynomialFieldFamily d a}
     Fin.append (A.parameter V) (planeCoordinates z) ∈ P.region →
       ∃ j, Fin.append (param V) (planeCoordinates z) ∈ (chart j).graph.base
 
-/-- The proposed preparation package: every prepared annulus piece has a
-finite literal chart presentation.
-Source: 09-subdivision.tex:192–197,233–254,662–666,746–764;
-11-counting.tex:304–336. -/
-def LiteralChartPresentationStatement : Prop :=
-  ∀ (d a : ℕ) (A : PolynomialFieldFamily d a) (P : ScalarIdentityPiece A) (ε : ℝ),
-    AnnulusForm P ε → Nonempty (LiteralChartPresentation P)
-
 namespace LiteralChartPresentation
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
@@ -129,16 +111,6 @@ theorem posDomain_open (j : Fin L.count) : IsOpen (L.posDomain j) := by
   rw [e]
   exact h1.inter h2
 
-/-- Any function analytic on the positive half-line, applied to a positive
-slot, is analytic on the positive part of the chart. Applied to the clock and
-state slots this gives the logarithmic chart (`Real.log`) and the swapped
-power chart (`τ ^ λ`, `u ^ (1 - m)`). -/
-theorem map_analytic (j : Fin L.count) (k : Fin (L.aux j)) {f : ℝ → ℝ}
-    (hf : AnalyticOnNhd ℝ f (Ioi 0))
-    (hk : ∀ x ∈ L.posDomain j, 0 < L.slot j k x) :
-    AnalyticOnNhd ℝ (fun x => f (L.slot j k x)) (L.posDomain j) := fun x hx =>
-  (hf _ (hk x hx)).comp (L.slot_analytic j k x hx.1)
-
 /-- On the piece, the clock slot is the prepared clock. -/
 theorem slot_clock (V : PolynomialVectorField) (hV : V.DegreeLE d) (j : Fin L.count) (z : Plane)
     (hz : Fin.append (A.parameter V) (planeCoordinates z) ∈ P.region)
@@ -167,40 +139,6 @@ theorem covered_pos (hu : ∀ x ∈ P.region, 0 < (P.coordinate x).2)
   · rw [L.slot_state V hV j z hz hj]
     exact hu _ hz
 
-/-- The logarithmic chart atlas of a literal chart presentation. -/
-def logAtlas (hu : ∀ x ∈ P.region, 0 < (P.coordinate x).2) : LogChartAtlas P where
-  sign := 1
-  sign_cases := Or.inl rfl
-  paramCount := L.paramCount
-  param := L.param
-  count := L.count
-  domain := L.posDomain
-  domain_open := L.posDomain_open
-  clock := fun j x => Real.log (L.slot j (L.clockSlot j) x)
-  state := fun j x => Real.log (L.slot j (L.stateSlot j) x)
-  clock_analytic := fun j x hx =>
-    (analyticAt_log hx.2.1).comp (L.slot_analytic j (L.clockSlot j) x hx.1)
-  state_analytic := fun j x hx =>
-    (analyticAt_log hx.2.2).comp (L.slot_analytic j (L.stateSlot j) x hx.1)
-  identity := by
-    intro V hV j z hz hd
-    obtain ⟨h1, h2⟩ := L.identity V hV j z hz hd.1
-    refine ⟨?_, ?_⟩
-    · simp only [slot, h1, Rat.cast_one, one_mul]
-    · simp only [slot, h2]
-  covered := by
-    intro V hV z hz
-    obtain ⟨j, hj⟩ := L.covered V hV z hz
-    obtain ⟨h1, h2⟩ := L.identity V hV j z hz hj
-    refine ⟨j, hj, ?_, ?_⟩
-    · simp only [slot, h1]
-      exact P.positive_clock _ hz
-    · simp only [slot, h2]
-      exact hu _ hz
-
 end LiteralChartPresentation
-
-#print axioms LiteralChartPresentation.logAtlas
-#print axioms LiteralChartPresentation.covered_pos
 
 end Hilbert16.TerminalAnnuli

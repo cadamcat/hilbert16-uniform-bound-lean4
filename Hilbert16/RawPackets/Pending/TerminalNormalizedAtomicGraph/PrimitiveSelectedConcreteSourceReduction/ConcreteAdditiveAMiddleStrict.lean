@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleDecayEnvelope
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleInputSmall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleStrictControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleClockIdentities
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveMiddleProfiles
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddle
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
 /-! # Concrete plan sources at the strict middle margins
 
 The same source is fixed before the scale. Its concrete plan is retained
@@ -26,7 +10,6 @@ Source: 10-terminal.tex:316–330,973–1029; 11-counting.tex:724–778;
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -131,36 +114,5 @@ theorem additiveA_original_middle_forward_strict_controls {a : ℕ} {K : ScalarK
     exact ((div_lt_div_iff_of_pos_right hApos).mpr
       ((C.admitted _).mp (admitted n)).2.2.1).trans
         (hδsmall.trans (half_lt_self Q.room.amp_pos))
-
-theorem additiveA_original_middle_concrete_strict_controls {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec}
-    (C : AdditiveACertificate K S)
-    (working : (PrimitiveCertificate.additiveA S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain) (limit : Space a)
-    (converges : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).withoutClocks
-      (sequence n)) atTop (𝓝 limit))
-    (ratio : Tendsto (fun n => (C.layout (sequence n)).2.1 / (C.layout (sequence n)).1)
-      atTop atTop) :
-    ∃ (η₀ : Space S.ordinaryDimension) (hη₀ : ‖η₀ - S.parameterCenter‖ ≤ C.parameterSlack)
-      (Q : AdditiveAMiddleSource (additiveARecenteredSpec S η₀ C.parameterSlack C.parameterSlack_small hη₀)),
-      PrimitiveLibraryConcretePlanSources Q.library ∧
-      ∃ (A δ₀ : ℝ) (χ₀ : Space S.slow.count), 8 < A ∧ Q.room.thr < A * C.threshold ∧
-      Tendsto (fun n => (C.layout (sequence n)).2.2.2.2.2) atTop (𝓝 η₀) ∧
-      Tendsto (fun n => additiveMiddleDelta A (C.layout (sequence n)).2.2.1) atTop (𝓝 δ₀) ∧
-      Tendsto (fun n => additiveReanchoredSlow S.slow (C.layout (sequence n)).1
-        (C.layout (sequence n)).2.1 (additiveMiddleInner A (C.layout (sequence n)).1)
-        (additiveMiddleOuter A (C.layout (sequence n)).1 (C.layout (sequence n)).2.1
-          (C.layout (sequence n)).2.2.1) (C.layout (sequence n)).2.2.2.1) atTop (𝓝 χ₀) ∧
-      |δ₀| < Q.room.amp / 2 ∧ ‖χ₀‖ < Q.room.amp / 2 ∧
-      Tendsto (fun n => additiveMiddleOuter A (C.layout (sequence n)).1
-        (C.layout (sequence n)).2.1 (C.layout (sequence n)).2.2.1 /
-          additiveMiddleInner A (C.layout (sequence n)).1) atTop atTop ∧
-      (∀ᶠ n in atTop, ∀ v : ℝ, |v| < Q.room.amp →
-        additiveAMiddleArguments C Q A (sequence n) v ∈ Q.room.kernel.domain) ∧
-      ∀ᶠ n in atTop, |additiveAMiddleInput C A (sequence n)| < Q.room.amp / 2 := by
-  obtain ⟨η₀, hη₀, Q, hQ, hrest⟩ :=
-    additiveA_original_middle_forward_strict_controls C working sequence admitted limit converges ratio
-  exact ⟨η₀, hη₀, Q, hQ.concretePlans, hrest⟩
-
-#print axioms additiveA_original_middle_forward_strict_controls
 
 end Hilbert16.RawPackets

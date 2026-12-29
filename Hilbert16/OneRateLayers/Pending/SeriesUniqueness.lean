@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Analytic.Uniqueness
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
 import Hilbert16.OneRateLayers.NormalResidualDefs
 /-!
 # Uniqueness of multi-index power series

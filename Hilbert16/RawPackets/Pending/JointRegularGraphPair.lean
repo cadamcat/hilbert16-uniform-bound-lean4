@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.Graphs.FiniteJetGraphs
 /-! # Joining two regular implicit graphs over their common original inputs -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs

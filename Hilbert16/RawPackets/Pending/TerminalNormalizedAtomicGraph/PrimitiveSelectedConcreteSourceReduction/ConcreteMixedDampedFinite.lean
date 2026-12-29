@@ -1,33 +1,10 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.DivergentKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.StableRoom.Kernel
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedFastOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedFastSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedResidualExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedResidualRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMixedDampedFast
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedResidualRewriting
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableGraphRooms
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalModels.StableCoordinates
 /-! # Complete source-backed boundary reductions at bounded mixed length -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -133,49 +110,5 @@ theorem mixed_damped_finite_length_reduction_with_librarySources
   · intro j
     change Nonempty (TerminalCallSequenceRegime (stableResidualGraphCall Q) z)
     exact ⟨.large newRoom⟩
-
-/-- Keep the concrete plan in the one-call rewriting. -/
-theorem mixed_damped_finite_length_concretePlan_reduction {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (sequence : ℕ → Space a)
-    (admitted : ∀ n, sequence n ∈ K.domain) (L : ℝ) (limit : Space a)
-    (data : S.damped = true ∧ 0 ≤ L ∧
-      Tendsto (fun n => (C.layout (sequence n)).1) atTop (𝓝 L) ∧
-      Tendsto (fun n => (C.layout (sequence n)).2.1) atTop atTop ∧
-      ∃ b : MixedDampedSlowField S
-          (mixedDampedParameter S L (C.layout limit).2.2.1 (C.layout limit).2.2.2.1
-            (C.layout limit).2.2.2.2.2),
-        ∃ B : StableResidualField b.spec b.spec.parameterCenter, ∃ Q : StableResidualSource B,
-          PrimitiveLibraryConcretePlanSources Q.library ∧
-          Tendsto (fun n => mixedDampedSlowParameters C (sequence n)) atTop
-            (𝓝 b.spec.parameterCenter) ∧
-          Tendsto (fun n => K.input (sequence n)) atTop (𝓝 (C.layout limit).2.2.2.2.1) ∧
-          |(C.layout limit).2.2.2.2.1| < S.stateRadius ∧
-          (∀ A : ℝ, Tendsto (fun n => (C.layout (sequence n)).2.1 - A) atTop atTop ∧
-            Tendsto (fun n => stableResidualParameter (mixedDampedSlowParameters C (sequence n))
-              (A / (C.layout (sequence n)).2.1)) atTop
-                (𝓝 (stableResidualParameter (p := mixedDampedParameterCount S)
-                  b.spec.parameterCenter 0))) ∧
-          ∃ D : ℝ, 0 < D ∧ ∃ op : BoundedAnalyticOperation (mixedDampedParameterCount S + 1 + 1),
-            op.center = (stableLayout (mixedDampedParameterCount S)).symm
-              (0, (C.layout limit).2.2.2.2.1, b.spec.parameterCenter) ∧
-            op.value op.center = (C.layout limit).2.2.2.2.1 * Real.exp (-D) ∧
-            (∀ x ∈ K.domain, D ≤ (C.layout x).2.1 →
-              mixedDampedFastArguments C x ∈ Metric.ball op.center op.radius →
-              op.value (mixedDampedFastArguments C x) = K.solution x (D / (C.layout x).2.1)) ∧
-            Tendsto (fun n => mixedDampedFastArguments C (sequence n)) atTop (𝓝 op.center) ∧
-            Tendsto (fun n => K.solution (sequence n) (D / (C.layout (sequence n)).2.1)) atTop
-              (𝓝 ((C.layout limit).2.2.2.2.1 * Real.exp (-D))) ∧
-            |(C.layout limit).2.2.2.2.1 * Real.exp (-D)| < Q.room.amp ∧
-            (∀ᶠ n in atTop, D ≤ (C.layout (sequence n)).2.1 ∧
-              mixedDampedFastArguments C (sequence n) ∈ Metric.ball op.center op.radius ∧
-              mixedDampedResidualArguments C D (sequence n) ∈ Q.room.kernel.domain) ∧
-            Nonempty (LargeTerminalCallRoom Q.call
-              (fun n => mixedDampedResidualArguments C D (sequence n))))
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence, R.rewriting.callCount = 1 ∧
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j) (kernelBoundaryGraphSequence R)) :=
-  mixed_damped_finite_length_reduction_with_librarySources (fun L => PrimitiveLibraryConcretePlanSources L)
-    C sequence admitted L limit data words
 
 end Hilbert16.RawPackets

@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.ClockValue
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.InnerLevels
 import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.Pending.CoshBarrier
-import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
-import Hilbert16.Separation.Pending.InnerLateralGrowth
 import Hilbert16.Separation.Pending.InnerLateralSafe
-import Hilbert16.Separation.Pending.InnerProxyRealParts
 /-!
 The box step of the safe-column improvement at an inner level. On a safe column
 `u` whose exceptional constant `D = D_q` is large, the maximum principle on the
@@ -676,23 +658,5 @@ theorem innerLevelSafe_box_within (G : CoupledFamily A E p ell)
             _ = (K₁ + (K₁ * (1 + Cextra) + 2)) * (M.scale i r z).re := by ring
             _ = (K₁ * (2 + Cextra) + 2) * (M.scale i r z).re := by ring
       _ ≤ K * (M.scale i r z).re := mul_le_mul_of_nonneg_right hKbig hRe0
-
-/-- `innerLevelSafe_box_within` without the bounds of the widths. -/
-theorem innerLevelSafe_box (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (q : Fin m) (hq : q < p)
-    (hgrowth : InnerLevelGrowth G (Q.inner_proxies hp) q hq) :
-    ∃ (K s : ℝ) (Hz : RateThreshold m), 0 < K ∧ 0 ≤ s ∧
-      (∀ e ∈ Hz.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i u, (A.test i).workingAnchor - R.backstep + s ≤ u → Hz.Ready (A.test i).path u →
-      SafeColumn (E i) G.bounds.threshold G.bounds.constant u →
-      (A.test i).path.scale (innerNext p q hq) u /
-          Real.rpow ((A.test i).path.referenceLog (innerNext p q hq) u)
-            ((A.test i).geometry.sidePower + 3) < (A.test i).path.exceptional q →
-      ∀ z ∈ innerGoodDomain (A.test i).geometry q, z.re = u →
-        logPlusNorm (fullCoupledValue G i z) ≤
-          K * ((Q.inner_proxies hp).scale i (innerNext p q hq) z).re := by
-  obtain ⟨S_g, h⟩ := hgrowth.within
-  obtain ⟨K, s, Hz, hK, hs, -, hHz, hh⟩ := innerLevelSafe_box_within G Q hp q hq h
-  exact ⟨K, s, Hz, hK, hs, hHz, hh⟩
 
 end Hilbert16.Separation

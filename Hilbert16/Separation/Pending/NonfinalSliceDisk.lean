@@ -1,21 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.DerivativeAlgebra
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.DerivativeBounds
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
 import Hilbert16.Separation.OuterPhase
 import Hilbert16.Separation.Pending.NonfinalZeroMargin
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.AngularClosure
 /-!
 If the determination barrier has positive real part β at a slice point strictly
 between the good contour and the side, and the geometry error near the slice is

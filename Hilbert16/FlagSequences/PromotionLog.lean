@@ -1,9 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.Separation.Flags
 /-!
 # The logarithm of a vanishing signed coordinate
 
@@ -123,11 +119,5 @@ theorem promotionRecovery_analytic {n m : ℕ} (sign : Bool) (c : Space m)
     promotionRecovery sign c residual constant (Fin.append t z) =
       lateralSign sign * Real.exp (-(∑ i, c i * z i) - (residual t + constant)) := by
   simp only [promotionRecovery, Fin.append_right, Fin.append_left]
-
-#print axioms signed_abs_identity
-#print axioms signed_exponential_recovery
-#print axioms vanishing_coordinate_log_diverges
-#print axioms divergent_affine_leading
-#print axioms promotionRecovery_analytic
 
 end Hilbert16.FlagSequences

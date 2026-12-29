@@ -1,44 +1,13 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalCappedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalReadAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalSelectedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalSourcesAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.TerminalTrackedPlan
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.TerminalSelectedAtWorkingCut
+import Hilbert16.CleanRoom.Calculus.TerminalReadAtWorkingCut
 /-! # The last-band comparison on the prepared successor
 
 Source: `03-separation.tex:91–112,1118–1147,1380–1394,1410–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors
@@ -153,7 +122,5 @@ theorem terminalAtWorkingCut
   have readyTerminal := workingCutTerminalFamilyOn_of_sources QP hzero K compact room roomOfCoefficient
     step hclock sources (fun q => anchor (index q)) pastTail
   exact TerminalReadsOn.of_tail (terminalReadsOn_of_workingCutFamily QP hzero K _ cap (le_max_left _ _) oldEpsilon readyTerminal)
-
-#print axioms terminalAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors

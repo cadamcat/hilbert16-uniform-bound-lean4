@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveA.Pending.SlowIntegral
 /-! # Integrals of sums of slow profiles along an action segment -/
 

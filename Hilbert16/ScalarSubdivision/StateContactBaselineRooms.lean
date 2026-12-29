@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ContactBaselineCloseness
-import Hilbert16.ScalarSubdivision.ContactBaselineClosenessGoal
 import Hilbert16.ScalarSubdivision.ContactBaselineDomains
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
 /-! # Compact contact baselines inside paired coefficient-state domains -/
 
 noncomputable section
@@ -45,7 +42,5 @@ theorem compact_state_contact_baseline_room {n : ℕ}
   refine ⟨((fun j => B j * Real.rpow (1 + y) (r j)), s), hactual, ?_⟩
   rw [dist_prod_same_right, dist_eq_norm]
   simpa only [norm_sub_rev] using h
-
-#print axioms compact_state_contact_baseline_room
 
 end Hilbert16.ScalarSubdivision

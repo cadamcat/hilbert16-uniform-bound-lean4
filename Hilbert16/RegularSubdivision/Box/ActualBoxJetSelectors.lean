@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.GlobalBoxJetSelectors
-import Hilbert16.RegularSubdivision.Box.PreparedBoxJetSelectors
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.PhysicalScalarJets
-import Hilbert16.ScalarSubdivision.PreparedBoxScaleRegularity
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.UniformBoxRestriction
+import Hilbert16.RegularSubdivision.Box.GlobalBoxJetSelectors
 /-! # Exact actual jet margins on generic open box selectors -/
 
 noncomputable section
@@ -44,24 +34,5 @@ theorem preparedBoxJetSelectorPiece_margins_reg (P : ScalarIdentityPiece A) (B :
   · intro j
     rw [← physicalScalarJet_abs_eq_norm P B hx.1.1 j.val]
     exact hx.2.2 j
-
-/-- Generic selectors preserve the same actual box extension, order,
-larger disk and scalar coordinates. Source: 09-subdivision.tex:355–419. -/
-def preparedBoxJetSelectorBox_reg (P : ScalarIdentityPiece A) (B : UniformBoxForm P)
-    {C : Set (Space (a + 1))} (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (Q : PreparedFamily C (boxScalePreparationData P B)) (ε : ℕ → ℝ) (i : ℕ) :
-    UniformBoxForm (preparedBoxJetSelectorPiece_reg P B hC hopen Q ε i) :=
-  UniformBoxForm.restrictTo (definablyScaledBox P B) (fun _ hx => hx.1.1) rfl rfl
-
-theorem preparedBoxJetSelectorBox_order_reg (P : ScalarIdentityPiece A) (B : UniformBoxForm P)
-    {C : Set (Space (a + 1))} (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (Q : PreparedFamily C (boxScalePreparationData P B)) (ε : ℕ → ℝ) (i : ℕ) :
-    (preparedBoxJetSelectorBox_reg P B hC hopen Q ε i).order = B.order := rfl
-
-#print axioms preparedBoxJetSelectorPiece_margins_reg
-#print axioms preparedBoxJetSelectorBox_reg
-#print axioms preparedBoxJetSelectorBox_order_reg
 
 end Hilbert16.ScalarSubdivision

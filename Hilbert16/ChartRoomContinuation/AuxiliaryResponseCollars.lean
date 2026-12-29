@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartResponseFamily
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartTestFamily
-import Hilbert16.ChartRoomContinuation.CollarPhaseAngle
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.AuxiliaryChartResponseFamily
+import Hilbert16.ChartRoomContinuation.CollarPhaseAngle
 /-! # Good contours through the points of the given collars -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -114,9 +100,5 @@ theorem AuxiliaryChartResponseFamily.exists_good_height_on_collars
   have contours := U.response.contours e sign j z.re
     ((G'.common_start sign j).symm ▸ responsePast) ((G.common_start sign j).symm ▸ seedStart)
   exact ⟨e, responsePast, (contours.1.2 (U.joins j)).trans sameHeight⟩
-
-#print axioms AuxiliaryChartResponseFamily.exists_good_height_on_collars
-#print axioms BandRoom.regions_of_good_height
-#print axioms good_height_of_phase_angle
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

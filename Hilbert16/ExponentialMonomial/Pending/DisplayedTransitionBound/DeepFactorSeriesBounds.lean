@@ -1,31 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.AtlasChildSeries
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorSeriesJets
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ParentFactorMargin
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SelectedBackgroundChildRoom
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorSeriesJets
 /-! # Uniform bounds for deep factor series at the paid parent margin -/
 
 noncomputable section
@@ -162,7 +138,5 @@ theorem displayedDeepFactorSeries_uniform_bound
       dsimp [D]
       linarith
     exact hbound.mono (mul_le_mul_of_nonneg_right hcD (Real.exp_nonneg _))
-
-#print axioms displayedDeepFactorSeries_uniform_bound
 
 end Hilbert16.ExponentialMonomial

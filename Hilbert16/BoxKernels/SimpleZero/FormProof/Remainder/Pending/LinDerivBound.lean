@@ -1,11 +1,4 @@
 import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
 /-!
 # Cauchy bound for the partial derivatives of the linearizer

@@ -1,40 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
 import Hilbert16.ScalarSubdivision.FarProfileSubdivision
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalNumeratorCuts
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedAllSmallProfiles
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedNumerators
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.BoxRecursion
 import Hilbert16.ScalarSubdivision.UniformAllSmallFar
+import Hilbert16.ScalarSubdivision.RestrictedSubdivision
 /-! # Complete far subdivisions into normalized annuli and contact charts -/
 
 noncomputable section
@@ -158,32 +125,5 @@ theorem PreparedPoleBand.far_annulus_or_contact_subdivision_above
         exact ((hmixed x (hmem x hx).1).1 z).trans_le (min_le_right δ μ)
       · intro z
         exact ((hmixed x (hmem x hx).1).2 z).trans_le (min_le_right δ μ)
-
-theorem PreparedPoleBand.far_annulus_or_contact_subdivision
-    (E : PreparedPoleBand f F j i (poleBandRetainedData F j i earlier))
-    (G : FixedPoleHalfplanes (F.base j.val) (F.pole j.val))
-    (P : ScalarIdentityPiece A) (hpos : ∀ x ∈ P.region, 0 < (P.coordinate x).2)
-    (hscalar : ∀ x ∈ P.region,
-      P.scalar (fun l => x (Fin.castAdd 2 l)) (P.coordinate x) =
-        (poleBandNumerator f F j i (clockBasePoint P x)).eval (P.coordinate x).2 /
-          (translatedPolynomial (fiberPolynomial g (clockBasePoint P x))
-            ((regularPoleBandCenters F j).center i.1 (clockBasePoint P x)) (stateSign i.2)).eval
-              (P.coordinate x).2)
-    (V : ∀ c : OpenStratifiedClockCell E.preparation,
-      RealComplexStrongUnits (E.preparation.prepared c.val).unit)
-    {ε η μ : ℝ} (hε : 0 < ε) (hη : 0 < η) (hμ : 0 < μ) :
-    ∃ H : ℝ, 1 < H ∧ ∀ (c : OpenStratifiedClockCell E.preparation)
-      (b : Fin (Fintype.card (RadiusIndex (F.degree j.val)
-        (max f.totalDegree g.totalDegree))) → Bool),
-      (∃ r, ∀ v ∈ E.preparation.cell c.val, poleBandCoefficients f F j i r v ≠ 0) →
-      ∃ D : ScalarPieceSubdivision (farRadiusPiece _ (E.physicalRadiusFamily P c) H b),
-        ∀ k, Nonempty (AnnulusForm (D.piece k) ε) ∨ E.IsFarContactChild P c b η μ (D.piece k) := by
-  obtain ⟨H, _, hH, hD⟩ :=
-    E.far_annulus_or_contact_subdivision_above G P hpos hscalar V 0 hε hη hμ
-  exact ⟨H, hH, hD⟩
-
-#print axioms ScalarPieceSubdivision.exists_refine_property
-#print axioms PreparedPoleBand.far_annulus_or_contact_subdivision_above
-#print axioms PreparedPoleBand.far_annulus_or_contact_subdivision
 
 end Hilbert16.ScalarSubdivision

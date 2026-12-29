@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalAnnuli.L2Rates
 import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Center separation from the frame rate margin
@@ -47,7 +42,5 @@ theorem l2sep_at_region_point (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm 
   have heq := l2Rate_signedAmp C N (fun i => x (Fin.castAdd 2 i)) j
   rw [heq, abs_mul, hsign, one_mul]
   exact h0
-
-#print axioms l2sep_at_region_point
 
 end Hilbert16.TerminalAnnuli

@@ -1,38 +1,15 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.CompLetter
-import Hilbert16.TerminalAnnuli.L2BwdAdmit
-import Hilbert16.TerminalAnnuli.L2CheckAdmit
-import Hilbert16.TerminalAnnuli.L2CompClose
-import Hilbert16.TerminalAnnuli.L2FwdAdmit
-import Hilbert16.TerminalAnnuli.L2KSign
-import Hilbert16.TerminalAnnuli.L2MainAdmit
-import Hilbert16.TerminalAnnuli.L2PathPack
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2Sign
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.L2TrimDisp
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.TerminalAnnuli.SubarcClock
 import Hilbert16.TerminalAnnuli.Passages
 import Hilbert16.TerminalAnnuli.PathClock
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.L2CompClose
+import Hilbert16.TerminalAnnuli.L2BwdAdmit
+import Hilbert16.TerminalAnnuli.L2MainAdmit
+import Hilbert16.TerminalAnnuli.L2TrimDisp
+import Hilbert16.TerminalAnnuli.L2FwdAdmit
+import Hilbert16.TerminalAnnuli.L2CheckAdmit
+import Hilbert16.TerminalAnnuli.L2PathPack
 /-!
 # Long increasing subarcs are represented by trimmed letters
 
@@ -283,8 +260,5 @@ theorem l2_long_cover (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
       _ hcv2 hEnds Z hZc hcap1E hcap1H hnear hδ hslope1 hη1
   exact comp_case_closed C N hm1 hc0 D M1 M2 Δ hΔ M hDa hDβ hDF lib sysC V curve start finish
     h θL vL θR vR rfl rfl rfl rfl hκ hκ' hFwd hBwd hMain hCheck
-
-#print axioms l2_path_disp
-#print axioms l2_long_cover
 
 end Hilbert16.TerminalAnnuli

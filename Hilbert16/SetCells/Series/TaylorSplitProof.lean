@@ -1,8 +1,6 @@
 import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.AnalyticDefs
 import Hilbert16.SetCells.Series.SplitSeries
-import Hilbert16.SetCells.Series.SplitWords
-import Hilbert16.TerminalModels.MultilinearCoordinates
 /-!
 # Splitting a power series along the product of two variables
 

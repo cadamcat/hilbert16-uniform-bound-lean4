@@ -1,22 +1,6 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFactory
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.CleanRoom.Calculus.ScaleSeries
 import Hilbert16.CleanRoom.FormalChildren
-import Hilbert16.CleanRoom.GraphArrays
-import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-! # The coefficient rules of a regular substitution over any ring
 
 The re-expansion of an array along a solved sheet uses at each owning depth the slices of the array and of the
@@ -27,7 +11,6 @@ relation between arrays over two rings which is a subring, and is kept by the de
 and the inverses, is kept by the whole recursion.
 Source: `04-calculus.tex:245–277,356–402,1018–1049,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -364,8 +347,5 @@ theorem run (ν : Space m) (s n : ℕ) (le : s + n ≤ p) {X X'} (h : (X, X') �
 end Kept
 
 end Relation
-
-#print axioms ArrayRules.run
-#print axioms Kept.run
 
 end Hilbert16.CleanRoom.Series

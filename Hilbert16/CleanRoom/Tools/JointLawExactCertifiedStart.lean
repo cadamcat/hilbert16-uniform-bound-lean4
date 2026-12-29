@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
 import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
+import Hilbert16.CleanRoom.Tools.JointLawCofinalTransportCertificate
 /-! # Exact certified histories at prescribed later starts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -74,5 +64,4 @@ theorem exactFamily_on_startRestriction_with_certificate
     exact exactGrowth.mpr (Hilbert16.FramePolynomial.framePolyLabelGrowth_reindex Q.controlled.family Q.evaluation
       (fun _ : Unit => q) L _ keep)
 
-#print axioms exactFamily_on_startRestriction_with_certificate
 end Hilbert16.CleanRoom.JointGrowth

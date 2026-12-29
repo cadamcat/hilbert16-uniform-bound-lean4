@@ -1,64 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InterpolantContext
-import Hilbert16.ChartRoomContinuation.MatchingCoveredGrowth
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
 import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.PreparedCohortRecipes
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.NestedChartContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.Histories
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputRooms
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.DifferentiatedBounds
+import Hilbert16.ChartRoomContinuation.MatchingCoveredGrowth
 /-! # Assembly of chart-room continuation from its remaining constructions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -265,94 +215,6 @@ def FrameSamplesWithCoverage : Prop :=
     {V : Set (Space k)} (P : ChartFramePacket A word E V),
     FrameSamplesWithCoverageAt P
 
-/-- The payload and its context use the same selected ordinary interpolants
-and the same retained bands and lifts. The payload calculation supplies the
-requested local atoms and differentiated bounds on the selected tests.
-Source: `03-separation.tex:91–112,141–147`, `04-calculus.tex:223–241,245–313,695–817`. -/
-def PayloadSamples : Prop :=
-  ∀ {a n m extra s : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {presentation : TerminalAtomicPresentation T}
-    {H : AtomicFrameChart presentation} {X : AtomicFrameContext H}
-    (P : AtomicFrameCohort X)
-    (hstates : ∀ h, ∃ Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-      (X.packet.data.availability.state h).request = (X.packet.data.plan Q).working)
-    (prepare : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point →
-      PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point)
-    (refines : ∀ R : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-      R.Refines (prepare R))
-    {ι : Type} (W : ι → FrameAtom X.packet.core)
-    (L : FrameLibraryData X.packet.data (atomicFramePayloadSource P) prepare refines W)
-    (prepareWords : PreparationReadsWords prepare)
-    (A : PacketTuple X.packet.core s) (index : Fin s → ι)
-    (hindex : ∀ e, (W (index e)).core = A.core e)
-    (p : PacketPolynomial s) (Z : ItemDomainLists H.scaleCount H.ordinaryCount H.point)
-    (fit : FramePolyPayloadLaterFit prepare A p Z
-      (fun e => L.growthBound (index e)) L.contextGrowthBound),
-  AtomicFrameCohortConcretePlanSources P →
-  PlannedResponseStartRestrictions X.packet.data →
-  let D := atomicFramePolyPayload_contextualData P hstates prepare refines W L prepareWords A index hindex p Z fit
-  let valid := atomicFramePolyPayload_evaluations P hstates prepare refines W L prepareWords A index hindex p Z fit
-  ∀ (R Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point),
-    FramePolyPayloadReady X.packet.data hstates (atomicFramePayloadSource P) prepare refines
-      W L prepareWords A index hindex p Z fit R Q → ∀ (κ : Type)
-    (B : ControlledPacketTests _ H.point (D.plan Q).working κ)
-    (Ev : ∀ i, PacketEvaluation _ (B.test i)),
-    valid.accepts Q κ B Ev → B.Covers (D.plan Q).comparisons → FixedChartRooms X.extension B.test →
-    OrdinaryTaylorControl B (D.plan Q).working.taylorOrder →
-    ∀ atoms, D.coherenceOrder ≤ (D.plan R).working.jetOrder →
-    ∀ μ : VanishingModulus, SampleSelection (R := R) B Ev atoms μ fun K points =>
-      ∃ (B' : ControlledPacketTests _ H.point (D.plan R).working κ)
-        (Fv : ∀ i, PacketEvaluation _ (B'.test i)),
-          SelectedRooms X.extension B B' points K ∧ SampleAtoms Ev Fv atoms points ∧
-          valid.accepts R κ B' Fv ∧ Nonempty (DifferentiatedPacketBounds B' Fv) ∧
-          ∀ i L', L'.Refines (D.plan R).working →
-            PacketLabelGrowth (B'.reindex (fun _ : Unit => i)) (fun _ => Fv i) L'
-              (D.uniform_forward_anchors.growthBound L')
-
-/-- The selected payload test and evaluation retain the original local
-atoms and the cohort's admission. The history is registered from those
-seeds at the selected request.
-Source: `03-separation.tex:91–112,142–147,1211–1218`,
-`04-calculus.tex:46–77,223–241,245–313,695–817`. -/
-def CohortSampleAdmissions : Prop :=
-  ∀ {a n m extra s : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {presentation : TerminalAtomicPresentation T}
-    {H : AtomicFrameChart presentation} {X : AtomicFrameContext H}
-    (P : AtomicFrameCohort X)
-    (hstates : ∀ h, ∃ Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-      (X.packet.data.availability.state h).request = (X.packet.data.plan Q).working)
-    (prepare : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point →
-      PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point)
-    (refines : ∀ R : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-      R.Refines (prepare R))
-    {ι : Type} (W : ι → FrameAtom X.packet.core)
-    (L : FrameLibraryData X.packet.data (atomicFramePayloadSource P) prepare refines W)
-    (prepareWords : PreparationReadsWords prepare)
-    (A : PacketTuple X.packet.core s) (index : Fin s → ι)
-    (hindex : ∀ e, (W (index e)).core = A.core e)
-    (p : PacketPolynomial s) (Z : ItemDomainLists H.scaleCount H.ordinaryCount H.point)
-    (fit : FramePolyPayloadLaterFit prepare A p Z
-      (fun e => L.growthBound (index e)) L.contextGrowthBound),
-  AtomicFrameCohortConcretePlanSources P →
-  PlannedResponseStartRestrictions X.packet.data →
-  let D := atomicFramePolyPayload_contextualData P hstates prepare refines W L prepareWords A index hindex p Z fit
-  let valid := atomicFramePolyPayload_evaluations P hstates prepare refines W L prepareWords A index hindex p Z fit
-  ∀ (R Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point),
-    FramePolyPayloadReady X.packet.data hstates (atomicFramePayloadSource P) prepare refines
-      W L prepareWords A index hindex p Z fit R Q → ∀ (κ : Type)
-    (B : ControlledPacketTests _ H.point (D.plan Q).working κ)
-    (Ev : ∀ i, PacketEvaluation _ (B.test i)),
-    valid.accepts Q κ B Ev → B.Covers (D.plan Q).comparisons → FixedChartRooms X.extension B.test →
-    OrdinaryTaylorControl B (D.plan Q).working.taylorOrder →
-    ∀ atoms, D.coherenceOrder ≤ (D.plan R).working.jetOrder →
-    ∀ μ : VanishingModulus, SampleSelection (R := R) B Ev atoms μ fun K points =>
-      ∃ (B' : ControlledPacketTests _ H.point (D.plan R).working κ)
-        (Fv : ∀ i, PacketEvaluation _ (B'.test i)),
-          SelectedRooms X.extension B B' points K ∧ SampleAtoms Ev Fv atoms points ∧
-          valid.accepts R κ B' Fv
-
 /-- The exact tests and lifts of a chosen payload family are represented in
 one supply with the payload's label growth. Source: `03-separation.tex:91–112,1211–1218`,
 `04-calculus.tex:34–77,288–313`. -/
@@ -364,47 +226,6 @@ def SelectedPayloadHistory (D : PacketData Core) {R : PacketRequest m n k b}
     ∀ i, (supply.state (history i)).request = (D.plan R).working ∧
       HEq ((supply.state (history i)).family.test ()) (B.test i) ∧
       ((supply.state (history i)).evaluation ()).lift = (Ev i).lift
-
-/-- Select the payload interpolation and its history together after the
-sample points have been given. Source: `03-separation.tex:91–112,1211–1218`,
-`04-calculus.tex:46–77,223–241,291–313,695–817`. -/
-def PayloadSamplesWithHistories : Prop :=
-  ∀ {a n m extra s : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {presentation : TerminalAtomicPresentation T}
-    {H : AtomicFrameChart presentation} {X : AtomicFrameContext H}
-    (P : AtomicFrameCohort X)
-    (hstates : ∀ h, ∃ Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-      (X.packet.data.availability.state h).request = (X.packet.data.plan Q).working)
-    (prepare : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point →
-      PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point)
-    (refines : ∀ R : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-      R.Refines (prepare R))
-    {ι : Type} (W : ι → FrameAtom X.packet.core)
-    (L : FrameLibraryData X.packet.data (atomicFramePayloadSource P) prepare refines W)
-    (prepareWords : PreparationReadsWords prepare)
-    (A : PacketTuple X.packet.core s) (index : Fin s → ι)
-    (hindex : ∀ e, (W (index e)).core = A.core e)
-    (p : PacketPolynomial s) (Z : ItemDomainLists H.scaleCount H.ordinaryCount H.point)
-    (fit : FramePolyPayloadLaterFit prepare A p Z
-      (fun e => L.growthBound (index e)) L.contextGrowthBound),
-  AtomicFrameCohortConcretePlanSources P →
-  PlannedResponseStartRestrictions X.packet.data →
-  let D := atomicFramePolyPayload_contextualData P hstates prepare refines W L prepareWords A index hindex p Z fit
-  let valid := atomicFramePolyPayload_evaluations P hstates prepare refines W L prepareWords A index hindex p Z fit
-  ∀ (R Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point),
-    FramePolyPayloadReady X.packet.data hstates (atomicFramePayloadSource P) prepare refines
-      W L prepareWords A index hindex p Z fit R Q → ∀ (κ : Type)
-    (B : ControlledPacketTests _ H.point (D.plan Q).working κ)
-    (Ev : ∀ i, PacketEvaluation _ (B.test i)),
-    valid.accepts Q κ B Ev → B.Covers (D.plan Q).comparisons → FixedChartRooms X.extension B.test →
-    OrdinaryTaylorControl B (D.plan Q).working.taylorOrder →
-    ∀ atoms, D.coherenceOrder ≤ (D.plan R).working.jetOrder →
-    ∀ μ : VanishingModulus, SampleSelection (R := R) B Ev atoms μ fun K points =>
-      ∃ (B' : ControlledPacketTests _ H.point (D.plan R).working κ)
-        (Fv : ∀ i, PacketEvaluation _ (B'.test i)),
-          SelectedRooms X.extension B B' points K ∧ SampleAtoms Ev Fv atoms points ∧
-          valid.accepts R κ B' Fv ∧ SelectedPayloadHistory D B' Fv
 
 /-- The estimates for a selected interpolant give its fitted retained chart room.
 Source: `04-calculus.tex:695–786,795–812`. -/
@@ -529,15 +350,6 @@ theorem initialChartRoomLifts_of_selection
   exact ⟨assembleLift out sample order supply (fun i => add (s i) (selected i)) agrees,
     rfl, out.rooms, out.angles, out.bands, allFit, out.zero, out.affine⟩
 
-#print axioms initialChartRoomLifts_of_selection
-
-private theorem initialAssembly (estimates : InterpolatedPathEstimates) (select : InitialSamples)
-    (C : RealFlagCoordinates F n b) (hm : 0 < m) (E : FlagChartExtension C) :
-    InitialChartRoomLifts C hm E :=
-  initialChartRoomLifts_of_selection C hm E
-    (fun B i rooms I => retainedRoom estimates ⟨C.flag, C.flag_saturated⟩ B i rooms I)
-    (select C hm E)
-
 /-- The selected frame can register each tested state with its exact
 request-level growth on the same datum.
 Source: `03-separation.tex:91–112,1211–1287`, `04-calculus.tex:34–77,288–310`. -/
@@ -569,36 +381,6 @@ def FrameChartRoomContinuation : Prop :=
       ChartRoomLifts P.data E
         ⟨fun _ _ _ eval => ∀ i, ChartFrameBackgroundEvaluation E P.regular (eval i)⟩
         (initialChartRetainedInputReady P.data)
-
-/-- The cohort arm of chart-room continuation. -/
-def CohortChartRoomContinuation : Prop :=
-  ∀ {a n m extra s : ℕ} {S : OpenSystem a n m}
-        {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-        {T : DivergentTerminalGraph G sequence} {presentation : TerminalAtomicPresentation T}
-        {H : AtomicFrameChart presentation} {X : AtomicFrameContext H}
-        (P : AtomicFrameCohort X)
-        (hstates : ∀ h, ∃ Q : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-          (X.packet.data.availability.state h).request = (X.packet.data.plan Q).working)
-        (prepare : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point →
-          PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point)
-        (refines : ∀ R : PacketRequest H.scaleCount H.ordinaryCount H.freeCount H.point,
-          R.Refines (prepare R))
-        {ι : Type} (W : ι → FrameAtom X.packet.core)
-        (L : FrameLibraryData X.packet.data (atomicFramePayloadSource P) prepare refines W)
-        (prepareWords : PreparationReadsWords prepare)
-        (A : PacketTuple X.packet.core s) (index : Fin s → ι)
-        (hindex : ∀ e, (W (index e)).core = A.core e)
-        (p : PacketPolynomial s) (Z : ItemDomainLists H.scaleCount H.ordinaryCount H.point)
-        (fit : FramePolyPayloadLaterFit prepare A p Z
-          (fun e => L.growthBound (index e)) L.contextGrowthBound),
-      AtomicFrameCohortConcretePlanSources P →
-      PlannedResponseStartRestrictions X.packet.data →
-      ChartRoomLifts
-        (atomicFramePolyPayload_contextualData P hstates prepare refines W L prepareWords A index hindex p Z fit)
-        X.extension
-        (atomicFramePolyPayload_evaluations P hstates prepare refines W L prepareWords A index hindex p Z fit)
-        (FramePolyPayloadReady X.packet.data hstates (atomicFramePayloadSource P) prepare refines
-          W L prepareWords A index hindex p Z fit)
 
 /-- Register the selected frame samples on their original datum. -/
 theorem frameChartRoomLifts_of_covered_samples (estimates : InterpolatedPathEstimates)
@@ -645,49 +427,5 @@ theorem frameChartRoomLifts_of_covered_samples (estimates : InterpolatedPathEsti
     exact ⟨rfl, HEq.rfl, lifts i⟩
   exact ⟨assembleLift out sample order supply history agrees, rfl, out.rooms, out.angles,
     frame', ⟨growth, out.bands⟩, out.zero, out.affine⟩
-
-/-- Assemble a single frame using the uniformly available sample construction. -/
-theorem frameChartRoomLifts_of_samples (estimates : InterpolatedPathEstimates) (select : FrameSamplesWithCoverage)
-    {a : ℕ} {Kr : ScalarKernel a} {model : PrimitiveCertificate Kr}
-    {A : PrimitiveFlagMap model C} {word : List (Fin a)} {V : Set (Space k)}
-    (P : ChartFramePacket A word E V)
-    (admission : ∀ (R : PacketRequest m n k b) (ι : Type)
-      (T : ControlledPacketTests F b (P.data.plan R).working ι),
-      P.data.familyRooms R ι T ↔ ∀ i, ChartTestRooms E (T.test i))
-    (copies : ∀ sign α, let g := P.core.raw sign α
-      ∀ (tag : FlagLift F) (r : g.Representative), ∃ rep : g.Representative,
-        g.tag rep = tag ∧ g.domain rep = g.domain r ∧ g.value rep = g.value r)
-    (registered : ChartFrameGrowthSupply P) :
-    ChartRoomLifts P.data E ⟨fun _ _ _ eval => ∀ i, ChartFrameBackgroundEvaluation E P.regular (eval i)⟩
-      (initialChartRetainedInputReady P.data) :=
-  frameChartRoomLifts_of_covered_samples estimates P (select P) admission copies registered
-
-/-- The selected payload samples with their histories give the cohort arm. -/
-theorem cohortChartRoomContinuation_of_samplesWithHistories
-    (payload : PayloadSamplesWithHistories) : CohortChartRoomContinuation := by
-  intro a n m extra s S G sequence T presentation H X P hstates prepare refines ι W L prepareWords A index
-    hindex p Z fit sources restrictions R Q ready κ B Ev accepts cover rooms taylor atoms order μ
-  obtain ⟨K, threshold, supported, selectFamily⟩ :=
-    payload P hstates prepare refines W L prepareWords A index hindex p Z fit sources restrictions
-      R Q ready κ B Ev accepts cover rooms taylor atoms order μ
-  refine ⟨K, threshold, supported, ?_⟩
-  intro points past small late domains atomsOld _occurrences nonreal angular inside
-  obtain ⟨B', Fv, out, sample, valid, supply, history, growth, agrees⟩ :=
-    selectFamily points past small late domains atomsOld nonreal angular inside
-  exact ⟨assembleLift out sample order supply history agrees, rfl, out.rooms, out.angles,
-    valid, ⟨growth, out.bands⟩, out.zero, out.affine⟩
-
-/-- Assemble the three chart continuations on their corresponding cores. -/
-theorem chartRoom_continuation_of_arms (estimates : InterpolatedPathEstimates)
-    (initial : InitialSamples) (frame : FrameChartRoomContinuation)
-    (cohort : CohortChartRoomContinuation) : ChartRoomContinuation := by
-  refine ⟨initialAssembly estimates initial, frame, ?_⟩
-  intro a n m extra s S G sequence T presentation H X P hstates prepare refines ι W L prepareWords A index
-    hindex p Z fit sources restrictions _
-  exact cohort P hstates prepare refines W L prepareWords A index hindex p Z fit sources restrictions
-
-#print axioms frameChartRoomLifts_of_samples
-#print axioms cohortChartRoomContinuation_of_samplesWithHistories
-#print axioms chartRoom_continuation_of_arms
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

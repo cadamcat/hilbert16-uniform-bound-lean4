@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
-import Hilbert16.CleanRoom.Calculus.ThinnerRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
+import Hilbert16.CleanRoom.Calculus.ThinnerRooms
 /-! # The initial chart on a native contour, read at the lift of the free logarithm
 
 A contour on the native determination of the chart becomes a packet test after the two laterals are
@@ -20,7 +11,6 @@ chart is evaluated at the lift which the free logarithm alone determines.
 Source: `02-flags.tex:581–619,659–697`; `03-separation.tex:114–120`; `04-calculus.tex:93–122,223–241,751–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -146,8 +136,5 @@ theorem canonicalNativeChartTest (E : FlagChartExtension C)
   obtain ⟨evaluation, lift, mark⟩ := supplies R T rules rooms chart logs
   exact ⟨G', thin.determination.trans determination, thin.start, thin.sideWeight, thin.sidePower, thin.epsilon,
     thin.constant, thin.error, thin.polylogPower, thin.bufferPower, thin.domains, lowest, T, rfl, evaluation, HEq.rfl, rfl, rfl, rooms, lift, mark⟩
-
-#print axioms RootFrame.canonicalFrame
-#print axioms canonicalNativeChartTest
 
 end Hilbert16.CleanRoom

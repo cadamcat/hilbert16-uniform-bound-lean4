@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveRoom
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveUniform
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveMap
 /-! # The common real neighborhood of the selected paired solves -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -171,7 +147,5 @@ theorem solved_common {before sub : ℕ → ℕ} {compare : Fin (dU + 1) → Pro
   have maps := p.solved_input_eq old new out x inU.1.1.1.1 oldSource oldBall
     (project x (new.branch.value x)) atInput
   exact ⟨p.solved_atPoint old new out x inU.1.1.1.1 inU.1.1.1.2 nodes slots maps atInput, maps⟩
-
-#print axioms solved_common
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

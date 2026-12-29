@@ -2,7 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 /-! # The real relative speed at a free-to-dependent boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -121,17 +120,6 @@ theorem freeBoundaryTower_bounds_of_lowerChain {z v : ℝ} (d : ℕ) (f s : ℕ 
           _ ≤ _ := Real.exp_le_exp.mpr next
   exact bounds d le_rfl
 
-/-- The same tower bounds pay its logarithmic speed.
-Source: `02-flags.tex:327–336,461–467`. -/
-theorem freeBoundaryTower_logSpeed_le_chain {z v : ℝ} (d : ℕ) (f s : ℕ → ℝ)
-    (baseValue : z ^ 2 ≤ Real.exp (f 0 / 4))
-    (baseDerivative : 2 * z ^ 2 * v ≤ Real.exp (f 0 / 4))
-    (firstRate : 2 * v ≤ s 0)
-    (rowGrowth : ∀ j < d, 8 * Real.exp (f j / 4) ≤ f (j + 1) ∧
-      Real.exp (f j / 4) ≤ s (j + 1)) :
-    freeBoundaryTowerDerivative z v d ≤ (Real.exp^[d]) (z ^ 2) * s d := by
-  exact (freeBoundaryTower_bounds_of_lowerChain d f s baseValue baseDerivative firstRate rowGrowth).2.2
-
 /-- Across the boundary, the positive uncapped offset adds equally to
 the logarithm and the speed. The relative gap is therefore bounded by
 four times the next speed once that speed pays the tower's logarithmic
@@ -156,10 +144,5 @@ theorem freeBoundary_relative_gap_speed {Y W x f s : ℝ} (yOne : 1 ≤ Y)
     _ ≤ (4 * s) * (Y ^ 2 / 2 + x) := by
       nlinarith only [mul_nonneg offset (show 0 ≤ 4 * s - 1 by linarith only [nextSpeed])]
     _ ≤ _ := mul_le_mul_of_nonneg_left lower (by positivity)
-
-#print axioms freeBoundaryTower_bounds_of_lowerChain
-#print axioms freeBoundaryTower_base_from_polylog
-#print axioms freeBoundaryTower_logSpeed_le_chain
-#print axioms freeBoundary_relative_gap_speed
 
 end Hilbert16.CleanRoom

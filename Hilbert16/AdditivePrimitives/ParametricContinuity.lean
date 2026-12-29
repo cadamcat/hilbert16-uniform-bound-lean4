@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 /-!
 # Joint continuity of jets of parametric analytic families
 

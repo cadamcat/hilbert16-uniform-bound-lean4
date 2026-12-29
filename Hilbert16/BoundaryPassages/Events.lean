@@ -1,21 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Topology.Algebra.Module.Equiv
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Interfaces.BoundaryFiberFiniteness
-import Hilbert16.Blueprint.Subdivision.Boundary.BoundaryEvents
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
-import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
-import Hilbert16.Blueprint.Subdivision.Boundary.Transverse
 import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Subdivision.Boundary.BoundaryEvents
 noncomputable section
 
 namespace Hilbert16.BoundaryPassages
@@ -233,8 +220,6 @@ theorem scalar_boundary_events_of_finiteness
   · intro p j
     exact boundaryPiece_representation (A.field p) (hW p) (hpiece p j)
 
-#print axioms scalar_boundary_events_of_finiteness
-
 end Hilbert16.BoundaryPassages
 
 namespace Hilbert16.Blueprint.Packages
@@ -246,7 +231,5 @@ theorem scalar_boundary_events_proof {d a : ℕ} {A : PolynomialFieldFamily d a}
     ∃ N : ℕ, Nonempty (BoundaryEvents A
       (fun p => {z | Fin.append p (planeCoordinates z) ∈ S.boundary}) N) :=
   BoundaryPassages.scalar_boundary_events_of_finiteness boundary_fiber_finiteness S
-
-#print axioms scalar_boundary_events_proof
 
 end Hilbert16.Blueprint.Packages

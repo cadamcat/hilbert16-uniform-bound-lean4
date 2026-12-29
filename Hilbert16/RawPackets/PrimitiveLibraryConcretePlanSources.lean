@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 /-! # Concrete plan sources on a primitive library's selected arrays
@@ -16,7 +10,6 @@ same library's packet constructor.
 Source: `04-calculus.tex:90–158,245–313`; `11-counting.tex:838–871`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

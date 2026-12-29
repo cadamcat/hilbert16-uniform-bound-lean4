@@ -1,36 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ExactZeroPrefix
 import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedInputs
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeJetsParts
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeWordBounds
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveSideParts
 import Hilbert16.CleanRoom.Calculus.PreparedNegativeRate
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.WindowWorkingWordValueReads
-import Hilbert16.CleanRoom.Calculus.ZeroLeafPreparedWordTests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # Negative word values at configured cleanup points
 
 At a forward target the response and its seed have the same rates and
@@ -41,7 +12,6 @@ Source: 03-separation.tex:91–112,1236–1264,1335–1392;
 04-calculus.tex:46–77,494–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -120,7 +90,5 @@ theorem CoreConfiguration.negativeValuesAtOn_of_workingWords {hm : 0 < m}
     filter_upwards [estimate] with q h
     have eq := (band (q + N)).2
     simpa only [CoreConfiguration.joinAt, eq, i, z] using h
-
-#print axioms CoreConfiguration.negativeValuesAtOn_of_workingWords
 
 end Hilbert16.CleanRoom

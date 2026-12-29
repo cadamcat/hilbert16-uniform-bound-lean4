@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Algebra.BigOperators.Fin
 /-!
 # Root multiplicities of a monic polynomial without subleading term
 -/

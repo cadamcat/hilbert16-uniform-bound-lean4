@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationTarget
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
 /-! # The real affine rows of an auxiliary interpolation correction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -65,7 +58,5 @@ theorem initialAuxiliaryCorrection_rowKernel
   intro z
   rw [row, ez, oz]
   simp
-
-#print axioms initialAuxiliaryCorrection_rowKernel
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

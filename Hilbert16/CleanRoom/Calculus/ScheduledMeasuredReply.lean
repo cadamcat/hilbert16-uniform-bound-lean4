@@ -1,40 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
 import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # Precision at the working cuts of scheduled operands
 
 The longer answer uses the same admitted family as its operands.
@@ -44,7 +10,6 @@ the precision of any occurrence or its short sweep windows.
 Source: `03-separation.tex:91–112,142–172,191–205`;
 `04-calculus.tex:34–77,223–241,291–313,356–432,505–537`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 6500000
 noncomputable section
 
@@ -266,9 +231,6 @@ theorem measuredReply {precision : rule.ReplyPrecision}
   have before : ForwardTarget A far i u := ⟨target.1, target.2.1, fun d hd => target.2.2 d (List.mem_append_left _ hd)⟩
   exact (raised e).column i u fun x => columnsB x i u after before good
 
-
-#print axioms measuredOccurrence
-#print axioms measuredReply
 
 end ListRule
 

@@ -1,32 +1,12 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.FlagPaths.CapBound
 import Hilbert16.FlagPaths.EntireCap
-import Hilbert16.FlagPaths.EntireCapDefs
+import Hilbert16.OneRateLayers.PathSupply.OnPath.CxDependent
 import Hilbert16.FlagPaths.Pending.CapSector
 import Hilbert16.FlagPaths.Pending.CapThreshold
 import Hilbert16.FlagPaths.Pending.CapVerticalConversion
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxCapAux
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxSetup
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxValues
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
 /-!
 # Vertical control at capped free nodes
 
@@ -56,121 +36,6 @@ theorem exp_half_le_two : Real.exp (1 / 2) ≤ 2 := by
   have h2 : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
     rw [← Real.exp_add]; norm_num
   nlinarith [Real.exp_pos (1 / 2)]
-
-/-- The pointwise comparison in the comparable regime. -/
-theorem cap_im_small {x y η g fi Λi Λc fc W w C : ℝ} {P : ℕ} (_hx : 0 < x) (hy : 0 < y)
-    (hηlow : y * Real.exp (-(1 / 2)) ≤ η) (hηup : η ≤ y * Real.exp (1 / 2))
-    (hc1 : x / 2 < η) (hc2 : η < 2 * x) (hg : min x y / 2 ≤ g) (hfi : g ≤ fi)
-    (hΛi : fi / 2 ≤ Λi) (hw : |w| ≤ W / Λi) (hW : 0 < W) (hΛc : Λc ≤ C * fc * plog P fc)
-    (hthr : 32 * W * (C * fc * plog P fc) ≤ y) (_hΛc0 : 0 ≤ Λc) : |w| * Λc ≤ 1 / 2 := by
-  have he1 : Real.exp (1 / 2) ≤ 2 := exp_half_le_two
-  have he2 : 1 / 2 ≤ Real.exp (-(1 / 2)) := by
-    rw [Real.exp_neg]; rw [le_inv_comm₀ (by norm_num) (Real.exp_pos _)]; linarith
-  have hy4 : y < 4 * x := by nlinarith
-  have hx4 : x < 4 * y := by nlinarith
-  have hmin : y / 4 ≤ min x y := by
-    rcases le_total x y with h | h
-    · rw [min_eq_left h]; linarith
-    · rw [min_eq_right h]; linarith
-  have hΛ : y / 16 ≤ Λi := by linarith
-  have hΛpos : 0 < Λi := by linarith
-  have h1 : |w| * Λi ≤ W := by rwa [le_div_iff₀ hΛpos] at hw
-  have h2 : |w| * (y / 16) ≤ W := le_trans (mul_le_mul_of_nonneg_left hΛ (abs_nonneg w)) h1
-  set D := C * fc * plog P fc
-  have h3 : |w| * Λc ≤ |w| * D := mul_le_mul_of_nonneg_left hΛc (abs_nonneg w)
-  have h5 : |w| * (32 * W * D) ≤ |w| * y := mul_le_mul_of_nonneg_left hthr (abs_nonneg w)
-  have h6 : |w| * y ≤ 16 * W := by linarith
-  have h7 : W * (32 * (|w| * D)) ≤ W * 16 := by nlinarith
-  have h8 : 32 * (|w| * D) ≤ 16 := le_of_mul_le_mul_left h7 hW
-  linarith
-
-/-- Vertical jets of a cap `(1/X + 1/Y)⁻¹` under non-cancellation. -/
-theorem cap_vjets {U : Set ℝ} (hU : IsOpen U) {Xv Yv : ℝ → ℂ} {x y L : ℝ} (hx : 0 < x) (hy : 0 < y)
-    (hL : 0 ≤ L) (hXs : VSm (fun w => (Xv w)⁻¹) U) (hYs : VSm (fun w => (Yv w)⁻¹) U)
-    (hX0 : ∀ w ∈ U, Xv w ≠ 0) (hY0 : ∀ w ∈ U, Yv w ≠ 0)
-    (hXn : ∀ w ∈ U, ‖Xv w‖ = x)
-    (hYlow : ∀ w ∈ U, y * Real.exp (-(1 / 2)) ≤ ‖Yv w‖) (hYup : ∀ w ∈ U, ‖Yv w‖ ≤ y * Real.exp (1 / 2))
-    (hNC : ∀ w ∈ U, 1 / 3 * (‖Xv w‖⁻¹ + ‖Yv w‖⁻¹) ≤ ‖(Xv w)⁻¹ + (Yv w)⁻¹‖)
-    (hXd : ∀ w ∈ U, ∀ t, 1 ≤ t → t ≤ S → ‖iteratedDeriv t (fun w => (Xv w)⁻¹) w‖ ≤ ‖(Xv w)⁻¹‖)
-    (hYd : ∀ w ∈ U, ∀ t, 1 ≤ t → t ≤ S →
-      ‖iteratedDeriv t (fun w => (Yv w)⁻¹) w‖ ≤ ‖(Yv w)⁻¹‖ * L) :
-    VJ S (6 * min x y * ((S.factorial : ℝ) * 4 ^ S * (1 + (3 + 6 * min 1 (x / y) * L)) ^ S))
-      (fun w => ((Xv w)⁻¹ + (Yv w)⁻¹)⁻¹) U := by
-  have he1 : Real.exp (1 / 2) ≤ 2 := exp_half_le_two
-  have he0 := Real.exp_pos (1 / 2)
-  set H : ℝ → ℂ := fun w => (Xv w)⁻¹ + (Yv w)⁻¹
-  have hHs : VSm H U := hXs.add hYs
-  have hYpos : ∀ w ∈ U, 0 < ‖Yv w‖ := fun w hw => norm_pos_iff.2 (hY0 w hw)
-  have hHpos : ∀ w ∈ U, 1 / 3 * (x⁻¹ + ‖Yv w‖⁻¹) ≤ ‖H w‖ := fun w hw => by
-    have := hNC w hw; rwa [hXn w hw] at this
-  have hHne : ∀ w ∈ U, H w ≠ 0 := by
-    intro w hw h0
-    have := hHpos w hw
-    rw [h0, norm_zero] at this
-    have : 0 < 1 / 3 * (x⁻¹ + ‖Yv w‖⁻¹) := by have := hYpos w hw; positivity
-    linarith
-  have hmin1 : 0 ≤ min 1 (x / y) := le_min zero_le_one (by positivity)
-  have hM0 : 0 ≤ 3 + 6 * min 1 (x / y) * L := by positivity
-  apply VJ.inv hU hHs hHne hM0
-  · intro w hw t h1 h2
-    have hYw := hYpos w hw
-    rw [show H = (fun w => (Xv w)⁻¹) + (fun w => (Yv w)⁻¹) from rfl,
-      iteratedDeriv_add (hXs.contDiffAt hU hw t) (hYs.contDiffAt hU hw t)]
-    have hb := hHpos w hw
-    have hXinv : ‖(Xv w)⁻¹‖ = x⁻¹ := by rw [norm_inv, hXn w hw]
-    have hYinv : ‖(Yv w)⁻¹‖ = ‖Yv w‖⁻¹ := norm_inv _
-    -- `‖1/Y‖ ≤ 6 min(1, x/y) ‖H‖`
-    have hY1 : ‖Yv w‖⁻¹ ≤ 3 * ‖H w‖ := by
-      have : 0 ≤ x⁻¹ := by positivity
-      linarith
-    have hY2 : ‖Yv w‖⁻¹ ≤ 6 * (x / y) * ‖H w‖ := by
-      have hx1 : x⁻¹ ≤ 3 * ‖H w‖ := by
-        have : 0 ≤ ‖Yv w‖⁻¹ := by positivity
-        linarith
-      have hratio : ‖Yv w‖⁻¹ ≤ 2 * (x / y) * x⁻¹ := by
-        rw [show 2 * (x / y) * x⁻¹ = 2 / y by field_simp]
-        rw [inv_le_comm₀ hYw (by positivity)]
-        have := hYlow w hw
-        have he2 : 1 / 2 ≤ Real.exp (-(1 / 2)) := by
-          rw [Real.exp_neg, le_inv_comm₀ (by norm_num) (Real.exp_pos _)]; linarith
-        rw [inv_div]
-        nlinarith
-      have : 0 ≤ 2 * (x / y) := by positivity
-      nlinarith
-    have hYm : ‖Yv w‖⁻¹ ≤ 6 * min 1 (x / y) * ‖H w‖ := by
-      rcases le_total 1 (x / y) with h | h
-      · rw [min_eq_left h]; nlinarith [norm_nonneg (H w)]
-      · rw [min_eq_right h]; exact hY2
-    calc ‖iteratedDeriv t (fun w => (Xv w)⁻¹) w + iteratedDeriv t (fun w => (Yv w)⁻¹) w‖
-        ≤ ‖(Xv w)⁻¹‖ + ‖(Yv w)⁻¹‖ * L :=
-          (norm_add_le _ _).trans (add_le_add (hXd w hw t h1 h2) (hYd w hw t h1 h2))
-      _ ≤ 3 * ‖H w‖ + 6 * min 1 (x / y) * ‖H w‖ * L := by
-          rw [hXinv, hYinv]
-          have : x⁻¹ ≤ 3 * ‖H w‖ := by
-            have : 0 ≤ ‖Yv w‖⁻¹ := by positivity
-            linarith
-          have := mul_le_mul_of_nonneg_right hYm hL
-          linarith
-      _ = (3 + 6 * min 1 (x / y) * L) * ‖H w‖ := by ring
-  · intro w hw
-    have hb := hHpos w hw
-    have hYw := hYpos w hw
-    have hpos : 0 < 1 / 3 * (x⁻¹ + ‖Yv w‖⁻¹) := by positivity
-    have h1 : ‖H w‖⁻¹ ≤ (1 / 3 * (x⁻¹ + ‖Yv w‖⁻¹))⁻¹ := inv_anti₀ hpos hb
-    refine h1.trans ?_
-    rw [inv_le_comm₀ hpos (by positivity)]
-    have hYup' : ‖Yv w‖ ≤ 2 * y := le_trans (hYup w hw) (by nlinarith)
-    rcases le_total x y with h | h
-    · rw [min_eq_left h]
-      have : (6 * x)⁻¹ ≤ 1 / 3 * x⁻¹ := by
-        rw [mul_inv]; nlinarith [inv_pos.2 hx]
-      have : 0 ≤ ‖Yv w‖⁻¹ := by positivity
-      linarith
-    · rw [min_eq_right h]
-      have h2 : (2 * y)⁻¹ ≤ ‖Yv w‖⁻¹ := inv_anti₀ hYw hYup'
-      have : (6 * y)⁻¹ = 1 / 3 * (2 * y)⁻¹ := by field_simp; ring
-      have : 0 ≤ x⁻¹ := by positivity
-      nlinarith
 
 /-- The threshold making the child's rate negligible against the cap value. -/
 theorem eventually_cap_threshold (W C : ℝ) (P : ℕ) :

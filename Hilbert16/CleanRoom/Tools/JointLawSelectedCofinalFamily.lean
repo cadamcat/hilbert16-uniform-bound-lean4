@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
 import Hilbert16.PackageProofs.TerminalIsolation.RaisedBounds
+import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
 /-! # Cofinal selections of actual history families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -65,9 +57,5 @@ theorem SelectedHistoryFamily.reindexCofinal_labelGrowth (S : SelectedHistoryFam
 theorem SelectedHistoryFamily.reindexCofinal_exact (S : SelectedHistoryFamily V rate R)
     (index : ℕ → ℕ) (cofinal : Tendsto index atTop atTop) (exactStates : S.Exact) :
     (S.reindexCofinal index cofinal).Exact := fun i => exactStates (index i)
-
-#print axioms SelectedHistoryFamily.reindexCofinal
-#print axioms SelectedHistoryFamily.reindexCofinal_labelGrowth
-#print axioms SelectedHistoryFamily.reindexCofinal_exact
 
 end Hilbert16.Blueprint

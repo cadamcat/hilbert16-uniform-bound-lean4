@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
 /-! # Differentiated bounds of a restricted core read on the old core
 
 The restricted core keeps the raw functions, backgrounds, logarithms, cutoffs, labels and coefficients of the old core and only cuts
@@ -20,7 +7,6 @@ its real domains, and the evaluations are copied field by field. So bounds of th
 core on the same family, with the same sources, safe columns, losses and joins.
 Source: `03-separation.tex:93–103,132–147,187–204`; `04-calculus.tex:245–313,407–424`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -87,10 +73,6 @@ private def backSource {E : PacketEvaluation D.core T} {sign : Bool} {j : Fin m}
   precision := S.precision
   precision_positive := S.precision_positive
   estimate := S.estimate
-
-private theorem backToAtom_domain {E : PacketEvaluation D.core T} (a : PacketAtom C) :
-    (D.toAtom a).domain E = a.domain (D.ofEval E) := by
-  cases a <;> rfl
 
 private theorem backLiftedDefect {E : PacketEvaluation D.core T} (a : PacketAtom C)
     (word : List (ComplexDerivativeSlot (n + k))) (dir : DefectDirection (n + k)) :
@@ -412,11 +394,6 @@ theorem ofLabelGrowth (D : ProductRoom C) {E : ∀ i, PacketEvaluation D.core (A
     (h : PacketLabelGrowth A E L K) : PacketLabelGrowth A (fun i => D.ofEval (E i)) L K := by
   obtain ⟨H, hH, hg⟩ := h
   exact ⟨H, hH, ⟨hg.raw_growth, hg.side_growth, hg.background_raw_growth, hg.background_raw_side⟩⟩
-
-theorem ofEval_lift (D : ProductRoom C) {T : PacketTest F n b R} (E : PacketEvaluation D.core T) : (D.ofEval E).lift = E.lift := rfl
-
-#print axioms ofDifferentiatedBounds
-#print axioms ofLabelGrowth
 
 end ProductRoom
 

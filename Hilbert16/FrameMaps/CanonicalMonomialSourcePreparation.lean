@@ -1,39 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCoherence
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedRegime
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.MonomialOutputBounds
-import Hilbert16.ExponentialMonomial.MonomialPacket
-import Hilbert16.ExponentialMonomial.Pending.DisplayedPlannedEstimates
-import Hilbert16.ExponentialMonomial.TaylorFormal
 import Hilbert16.FrameMaps.Pending.DisplayedMapScaleAssembly
 import Hilbert16.FramePolynomial.PreparationDomainPullbacks
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Canonical exponential monomials retaining their actual preparation
 
 Source: 03-separation.tex:91–112,174–204; 04-calculus.tex:315–354,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FrameMaps
 open Hilbert16.Blueprint Hilbert16.PacketCalculus Hilbert16.Retest Hilbert16.ExponentialMonomial

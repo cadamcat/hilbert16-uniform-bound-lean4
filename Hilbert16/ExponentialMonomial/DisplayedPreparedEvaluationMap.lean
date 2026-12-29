@@ -1,35 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.PreparedBoundsOutputTrans
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRoomFit
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMapShape
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.GrowthTransfer
-import Hilbert16.PacketCalculus.Pending.BoundsTransfer
 import Hilbert16.PreparationRooms.Pending.Displayed
+import Hilbert16.ExponentialMonomial.MonomialAvailability
+import Hilbert16.ExponentialMonomial.DisplayedRoomFit
+import Hilbert16.PacketCalculus.GrowthTransfer
+import Hilbert16.ExponentialMonomial.Pending.DisplayedMapShape
 /-! # Prepared evaluation of the displayed monomial -/
 
 noncomputable section
@@ -147,7 +122,5 @@ def displayedPreparedEvaluationMap (F : FlagSignature m k) (C : PacketCore Tag F
   prepare_held := displayedSourceRequest_keepsHeld C γ scaleCoeff scaleRep
   prepare_roomFit := displayedPrepare_roomFit F C γ scaleCoeff scaleRep
   prepare_keepsIn := displayedPrepare_keepsIn F C γ scaleCoeff scaleRep
-
-#print axioms displayedPreparedEvaluationMap
 
 end Hilbert16.ExponentialMonomial

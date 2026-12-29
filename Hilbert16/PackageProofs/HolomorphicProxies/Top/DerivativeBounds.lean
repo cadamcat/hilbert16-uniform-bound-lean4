@@ -1,8 +1,7 @@
 import Mathlib.Analysis.Complex.Liouville
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.AnalyticSubtraction
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SubtractiveBarrier
+import Hilbert16.Blueprint.FlagGeometry
 /-!
 # Uniform derivative bounds for the power correction and bias
 

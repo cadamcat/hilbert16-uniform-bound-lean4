@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeaf
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PackageProofs.FirstLeafIsolation.Top.Normalization
 import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # Leading terms under insertion of zero exponent coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -117,8 +111,5 @@ theorem selector_germ_zero_iff (e : Fin n ↪ Fin N) {x : Space n} {y : Space N}
     have hz : Quotient.out f =ᶠ[𝓝 x] fun _ => (0 : ℂ) := Germ.coe_eq.mp (hout.trans h)
     have limit : Tendsto L (𝓝 y) (𝓝 x) := hL ▸ L.continuous.tendsto y
     exact Germ.coe_eq.mpr (limit.eventually hz)
-
-#print axioms raiseExponent_strictMono
-#print axioms selector_germ_zero_iff
 
 end Hilbert16.CleanRoom

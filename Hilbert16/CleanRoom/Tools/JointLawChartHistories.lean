@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.AimedProfiles
 /-! # The histories and the target families of a served chart
 
 The states of the scalar of the frame are the tracked tests at answered requests. They continue on their own paths, and
@@ -30,7 +11,6 @@ their anchors are taken inside every affine subspace which contains the targets.
 Source: `02-flags.tex:288–407,429–487,581–697`; `03-separation.tex:78–112,142–172,1107–1115,1131–1166,1211–1299,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241,288–304,663–694,704–794`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -145,10 +125,6 @@ theorem AimedTests.exists_evaluation {x : ℕ → Space n} {p : ℕ → Space k}
 
 /-! ### Tests through targets -/
 
-/-- The first bands of the chart and of a target are the same. -/
-theorem firstBand_eq (T : PacketTargets C R) : T.firstBand = V.chart.firstBand :=
-  Fin.ext (T.firstBand_zero.trans V.chart.firstBand_zero.symm)
-
 theorem AimedTests.target_lift {T : PacketTargets C R} {σ : ℕ → ℕ} {lead : ℕ → ℝ}
     (X : AimedTests V near W (fun q j => T.point (σ q) (Fin.castAdd k j)) (fun q l => T.flag.scale (σ q) (F.freeNode l)) lead)
     (q : ℕ) (sign : Bool) (band : Fin m) (zero : band.val = 0) : (X.seed q).lift sign band = T.lift (σ q) := by
@@ -213,10 +189,6 @@ theorem exists_anchorFamily (P : ScalarAnswers V.carrier C growth) (a : P.Answer
   rw [atAnchor q] at h
   rw [h, T.point_eq]
 
-#print axioms exists_testsAtTargets
-#print axioms exists_testsBeforeTargets
-#print axioms exists_anchorFamily
-
 end Hilbert16.CleanRoom.JointGrowth
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -262,8 +234,5 @@ theorem AimedTests.exists_evaluation_of_reserved {x : ℕ → Space n} {p : ℕ 
           (A.test q).CoverAt (E q).domain (E q).backgroundRawDomain z :=
   Tracked.exists_evaluation_of_reserved P a X.tracked X.angular X.taylor V.room le_rfl X.side_power
     (fun q => weakenFlag (X.seed q) (refines_replyReference (P.working a) (P.reserve_nonnegative a))) X.lifts
-
-#print axioms Tracked.exists_evaluation_of_reserved
-#print axioms AimedTests.exists_evaluation_of_reserved
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

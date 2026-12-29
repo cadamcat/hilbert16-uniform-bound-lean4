@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
 import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Fiber Taylor coefficients of the formal fiber change are analytic -/
 
 noncomputable section

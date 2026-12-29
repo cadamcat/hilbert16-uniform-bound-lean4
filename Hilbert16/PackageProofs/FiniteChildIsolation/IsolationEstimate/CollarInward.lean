@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.ContourOrder
 /-!
 # CollarInward
@@ -14,13 +12,6 @@ open scoped Topology BigOperators
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {V : PacketPathSupply C D}
   {P : FreePath F}
-
-theorem norm_le_exp_of_logPlusNorm_le {x : ℂ} {L : ℝ} (h : logPlusNorm x ≤ L) : ‖x‖ ≤ Real.exp L := by
-  have hpos : 0 < max (1 : ℝ) ‖x‖ := zero_lt_one.trans_le (le_max_left _ _)
-  calc
-    ‖x‖ ≤ max 1 ‖x‖ := le_max_right _ _
-    _ = Real.exp (Real.log (max 1 ‖x‖)) := (Real.exp_log hpos).symm
-    _ ≤ _ := Real.exp_le_exp.mpr h
 
 theorem collar_inward_next {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
     (geometry : AngularGeometry P) {sign : Bool} {j : Fin m} (hj : j.val + 1 < m)

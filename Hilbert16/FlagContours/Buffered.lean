@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Contour
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
 /-!
 # Buffered contours for compatible band determinations
 
@@ -186,5 +180,3 @@ theorem buffered_contours_of_compatible {P : FreePath F} {D : Bool → Fin m →
     (fun j hj => min_eq_left hj)⟩
 
 end Hilbert16.FlagContours
-
-#print axioms Hilbert16.FlagContours.buffered_contours_of_compatible

@@ -1,16 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.LayerRoomConcretePlanSources
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedRoom
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.PrimitiveLibrarySourceRetention
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-! # Rectified layer sources with the concrete plan retained
 
 The numerical room is chosen from the same early bounds as the cohort
@@ -20,7 +12,6 @@ Source: 07-regular.tex:68–183,334–679; 04-calculus.tex:95–158;
 10-terminal.tex:973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.TerminalAnnuli
@@ -42,12 +33,5 @@ theorem layer_rectified_source_with_forwardPlanSources (R : LayerRectifiedFieldR
   obtain ⟨L, hL, _⟩ := hlib M hM (by rw [hMt]) hMa (by rw [hMi]; exact min_le_left _ _)
     (by rw [hMp]; exact min_le_left _ _)
   exact ⟨⟨M, hM, by rw [hMt]; exact hθ, L, hL.forwardCohorts.cohortSources⟩, hL⟩
-
-theorem layer_rectified_source_with_concretePlanSources (R : LayerRectifiedFieldRoom S η W V) :
-    ∃ Q : LayerRectifiedSource R, PrimitiveLibraryConcretePlanSources Q.library := by
-  obtain ⟨Q, forward⟩ := layer_rectified_source_with_forwardPlanSources R
-  exact ⟨Q, forward.concretePlans⟩
-
-#print axioms layer_rectified_source_with_forwardPlanSources
 
 end Hilbert16.RawPackets

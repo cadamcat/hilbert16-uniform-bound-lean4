@@ -1,6 +1,4 @@
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Regrouping finite Taylor values by their exact exponents -/
 
 noncomputable section

@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.ForwardStops
-import Hilbert16.Separation.LeftHeights
-import Hilbert16.Separation.RateTransport
 /-!
 Backward reference windows retain a large preceding slope. Ordered path
 rates compare the reference increments, and logarithmic rate transport
@@ -164,11 +161,3 @@ theorem exists_backward_preceding_window (geometry : AngularGeometry P)
     (fun w hw => herror w ⟨htu.trans hw.1, hw.2⟩) (hdrop u hu).2 hlarge, hdrop u hu⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.strictMonoOn_referenceLog_gap
-#print axioms Hilbert16.Separation.referenceLog_increment_le_of_le
-#print axioms Hilbert16.Separation.path_rate_ratio_le_mul_exp_reference_drop
-#print axioms Hilbert16.Separation.one_add_precedingSlope_eq_rate_ratio
-#print axioms Hilbert16.Separation.precedingSlope_ge_of_reference_drop
-#print axioms Hilbert16.Separation.exists_backward_referenceLog_drop
-#print axioms Hilbert16.Separation.exists_backward_preceding_window

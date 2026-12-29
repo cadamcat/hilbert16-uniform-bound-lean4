@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GermTransfer
 import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The inner edge of the owning fringe
 
 On a fixed column the comparison threshold is unchanged.
@@ -13,7 +8,6 @@ Approach the edge vertically inside the fringe. A representative
 at the limiting point gives the same germ jets nearby.
 Source: `03-separation.tex:115–172`, `04-calculus.tex:494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -89,8 +83,5 @@ theorem AtFringeEdge.germBound (T : PacketTest F n b R)
     exact greater.not_ge (by simpa only [lift w inside] using bound w fringe same)
   · rw [germJet, dite_eq_right rep, norm_zero]
     exact (Real.exp_pos _).le
-
-#print axioms AtFringeEdge.approach
-#print axioms AtFringeEdge.germBound
 
 end Hilbert16.CleanRoom.Route

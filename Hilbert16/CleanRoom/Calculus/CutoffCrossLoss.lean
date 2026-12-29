@@ -1,22 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.GraphCrossLoss
 import Hilbert16.CleanRoom.Calculus.GraphEnteringLoss
-import Hilbert16.CleanRoom.Calculus.GraphNumericalSourceEvents
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.ResponseNumerical
 /-! # Cross losses at cutoff sources between packets at different demands
 
 At a cutoff source the loss factors of every other packet are read at points at or below the side of the source's band.
@@ -24,7 +9,6 @@ Only the cutoff clause of the scale control of the other packet is used, togethe
 the source. The two packets may have different finite demands on one controlled family.
 Source: `03-separation.tex:149–158,174–191`; `04-calculus.tex:407–415`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -176,10 +160,5 @@ theorem OwnEstimates.crossLosses_of_cutoffs (B : OwnEstimates W A L)
 end List
 
 end JointGrowth
-
-#print axioms GraphBandScaleDomination.cutoffControl
-#print axioms NumericalChartFrameCrossControl.cutoffControl
-#print axioms cutoff_cross_loss_items
-#print axioms JointGrowth.OwnEstimates.crossLosses_of_cutoffs
 
 end Hilbert16.CleanRoom

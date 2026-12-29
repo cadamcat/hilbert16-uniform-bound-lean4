@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerBounds
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
 import Hilbert16.ScalarSubdivision.DominantLinearDrift
 /-! # Actual inner-field bounds in the large-slope regime -/
 
@@ -85,7 +78,5 @@ theorem large_slope_inner_bounds (C : RegularCriticalBranch P B n θ)
         (by simpa only [Complex.norm_real, Real.norm_eq_abs] using hdom) hz
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.large_slope_inner_bounds
 
 end Hilbert16.ScalarSubdivision

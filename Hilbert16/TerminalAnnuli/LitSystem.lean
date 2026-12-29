@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalAnnuli.LitStage
 /-!
 # Letter systems from finite expressions
@@ -121,50 +117,6 @@ section Complete
 
 variable {N a1 n1 m1 a2 n2 m2 T : ℕ}
 
-/-- A domain cut out by two pulled-back chart systems and tail margins. -/
-def chartMarginDomain (S1 : OpenSystem a1 n1 m1) (S2 : OpenSystem a2 n2 m2)
-    (π1 : Space N →L[ℝ] Space (a1 + n1)) (π2 : Space N →L[ℝ] Space (a2 + n2))
-    (t : Fin T → Space N → ℝ) : Set (Space N) :=
-  {z | π1 z ∈ S1.domain ∧ π2 z ∈ S2.domain ∧ ∀ i, 0 < t i z}
-
-/-- The margins of such a domain: chart margins, then tail margins. -/
-def chartMarginVec (S1 : OpenSystem a1 n1 m1) (S2 : OpenSystem a2 n2 m2)
-    (π1 : Space N →L[ℝ] Space (a1 + n1)) (π2 : Space N →L[ℝ] Space (a2 + n2))
-    (t : Fin T → Space N → ℝ) (z : Space N) : Space (S1.marginCount + (S2.marginCount + T)) :=
-  Fin.append (fun j => S1.margin j (π1 z)) (Fin.append (fun j => S2.margin j (π2 z)) (fun i => t i z))
-
-/-- Tail margins whose continuity only needs the charts and earlier margins
-give a positive-margin complete domain. -/
-theorem chartMarginDomain_complete (S1 : OpenSystem a1 n1 m1) (S2 : OpenSystem a2 n2 m2)
-    (π1 : Space N →L[ℝ] Space (a1 + n1)) (π2 : Space N →L[ℝ] Space (a2 + n2))
-    (t : Fin T → Space N → ℝ)
-    (ht : ∀ i (b : Space N), π1 b ∈ S1.domain → π2 b ∈ S2.domain →
-      (∀ j : Fin T, j < i → 0 < t j b) → ContinuousAt (t i) b)
-    (z : ℕ → Space N) (b : Space N) (hz : ∀ k, z k ∈ chartMarginDomain S1 S2 π1 π2 t)
-    (hlim : Tendsto z atTop (𝓝 b))
-    (hm : ∀ j, ∃ c : ℝ, 0 < c ∧ ∀ k, c ≤ chartMarginVec S1 S2 π1 π2 t (z k) j) :
-    b ∈ chartMarginDomain S1 S2 π1 π2 t := by
-  have h1 : π1 b ∈ S1.domain := by
-    refine S1.positive_margin_complete (fun k => π1 (z k)) (π1 b) (fun k => (hz k).1)
-      ((π1.continuous.tendsto b).comp hlim) fun j => ?_
-    obtain ⟨c, hc, hck⟩ := hm (Fin.castAdd _ j)
-    exact ⟨c, hc, fun k => by simpa [chartMarginVec] using hck k⟩
-  have h2 : π2 b ∈ S2.domain := by
-    refine S2.positive_margin_complete (fun k => π2 (z k)) (π2 b) (fun k => (hz k).2.1)
-      ((π2.continuous.tendsto b).comp hlim) fun j => ?_
-    obtain ⟨c, hc, hck⟩ := hm (Fin.natAdd _ (Fin.castAdd _ j))
-    exact ⟨c, hc, fun k => by simpa [chartMarginVec] using hck k⟩
-  refine ⟨h1, h2, fun i => ?_⟩
-  refine WellFoundedLT.induction (motive := fun i => 0 < t i b) i fun i ih => ?_
-  have hc : ContinuousAt (t i) b := ht i b h1 h2 fun j hj => ih j hj
-  obtain ⟨c, hc0, hck⟩ := hm (Fin.natAdd _ (Fin.natAdd _ i))
-  have hck' : ∀ k, c ≤ t i (z k) := fun k => by simpa [chartMarginVec] using hck k
-  have hlim' : Tendsto (fun k => t i (z k)) atTop (𝓝 (t i b)) := hc.tendsto.comp hlim
-  exact lt_of_lt_of_le hc0 (ge_of_tendsto hlim' (Eventually.of_forall hck'))
-
 end Complete
-
-#print axioms LetterExprData.toSystem
-#print axioms chartMarginDomain_complete
 
 end Hilbert16.TerminalAnnuli

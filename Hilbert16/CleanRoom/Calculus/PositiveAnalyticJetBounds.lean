@@ -1,9 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SmoothJetNorm
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.TupleJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 /-! # Derivatives of the operation along a tuple with bounded jets
 
@@ -13,7 +8,6 @@ bounded independent jets up to a fixed order. The constant depends only on the b
 orders and the bound of the tuple's jets.
 Source: `04-calculus.tex:288–306,632–647`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -122,8 +116,5 @@ theorem exists_coefficient_jet_bound {U : Set (ComplexSpace s)} (hU : IsOpen U)
   calc (w.length.factorial : ℝ) * Cmax * D ^ w.length ≤ (r.factorial : ℝ) * Cmax * D ^ r := by
         apply mul_le_mul (mul_le_mul_of_nonneg_right hfac hCmax0) hpow (by positivity)
           (by positivity)
-
-#print axioms exists_iteratedFDeriv_bound
-#print axioms exists_coefficient_jet_bound
 
 end Hilbert16.CleanRoom.PositiveAnalytic

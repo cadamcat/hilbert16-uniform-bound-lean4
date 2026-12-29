@@ -1,55 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.OneRateLayers.Pending.InitialUses
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Bounds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.WeakenSame
 import Hilbert16.CleanRoom.CurveSweeps
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.WeightedCurves.OverlayGoodColumns
-import Hilbert16.CleanRoom.WeightedCurves.WeightedCurveSweeps
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RestrictRawRooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.ControlledCoverage
-import Hilbert16.MixedLayers.Weighted.Pending.FamilyCoverageOfControls
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.ScaleDomination
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomRawBounds
-import Hilbert16.MixedLayers.Weighted.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.RawEvaluation
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.SafeColumns.CollarWindow
-import Hilbert16.SafeColumns.Collars
-import Hilbert16.SafeColumns.Columns
+import Hilbert16.CleanRoom.Calculus.WeakenSame
 /-! # Bounds of a weighted chart at the demands of a plan, safe on the curve safe sets
 
 On every family of controls which pay a plan of a weighted chart, at the demands of the plan, with tests in the chart
@@ -64,7 +19,6 @@ rooms and re-evaluated with the backgrounds of the frame, and the bounds are tho
 columns are read on the curve safe sets by `MixedWeightedChart.overlay_safeAt_of_curveSafe`.
 Source: `08-mixed.tex:579–644,1138–1225,1285–1297`; `03-separation.tex:91–112,149–205`; `04-calculus.tex:90–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -328,9 +282,5 @@ theorem MixedWeightedChart.weighted_plannedBounds (X : MixedWeightedChart word A
       constructor <;> linarith
     exact windows j hj hact v hmem hwin
   exact main T (T.weaken_self _).symm flag
-
-#print axioms entering_window_close
-#print axioms MixedWeightedChart.exists_seed_of_flag
-#print axioms MixedWeightedChart.weighted_plannedBounds
 
 end Hilbert16.MixedLayers

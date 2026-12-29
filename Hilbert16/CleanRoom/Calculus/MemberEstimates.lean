@@ -1,53 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.DefectSources
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.MarkEvaluation
-import Hilbert16.CleanRoom.Calculus.MemberPoints
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PointBounds
 import Hilbert16.CleanRoom.Calculus.PointReply
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.ServedTransitions
-import Hilbert16.CleanRoom.Calculus.SolvedBandBounds
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedJoins
 import Hilbert16.CleanRoom.Calculus.SolvedMemberBounds
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.OrdinaryPacketPackages.Sharp.Core
-import Hilbert16.OrdinaryPacketPackages.Sharp.Logistic
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.PrefixSupport
 /-! # The estimates of a solved member at the marks of the free paths
 
 The sheets of the graph are read on the bands at the marks of the free paths, and two adjacent sheets at these marks serve the
@@ -57,7 +15,6 @@ transitions with the canonical truncations, at one threshold. The old items come
 finitely many demands at them.
 Source: `03-separation.tex:78–205`; `04-calculus.tex:46–158,280–306,494–537,905–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -81,11 +38,6 @@ variable (D : PullRoom G) {Mark : Type} (path : G.Lift → Mark) (C : PacketCore
 local notation "solved" => listedCore (seriesCore G D path C clean hC inside marks) tag direction lists
 
 variable {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι}
-
-/-- The evaluation of a solved member has the determinations of its seed. -/
-theorem solvedEvaluation_lift (seed : ∀ i, PacketFlagEvaluation solved (A.test i)) (last : ι → Bool → G.Lift) {H : RateThreshold m}
-    (common : CommonFar A H) (marked : ∀ i (z : ℂ), (A.test i).InWindow H z.re → MarkedAt solved (A.test i) (seed i).lift (last i) z)
-    (i : ι) : (solvedEvaluation D path C clean hC inside marks tag direction lists seed last common marked i).lift = (seed i).lift := rfl
 
 /-- The global cutoff of the evaluation of a solved member has the jets of the cutoff of its seed. -/
 theorem solvedEvaluation_cutoff (seed : ∀ i, PacketFlagEvaluation solved (A.test i)) (last : ι → Bool → G.Lift) {H : RateThreshold m}
@@ -202,52 +154,6 @@ theorem exists_member_estimates_lists (logs : ∀ sign j, C.logarithm sign j j =
   exact trans lists W words ι A tlabels cover cover' seed last common marked (fun i x h => toH (toH₁ h)) pmark germs main back terminal nodes
     cuts mainCuts backCuts c₁ one₁
 
-/-- The estimates of an evaluated solved member from the sheets read and served at the marks of the free paths.
-Source: `03-separation.tex:78–205`; `04-calculus.tex:46–158,280–306,494–537,905–1105`. -/
-theorem exists_member_estimates (logs : ∀ sign j, C.logarithm sign j j = S.context.logarithm sign j j) {gain c : ℝ} (gain0 : 0 < gain)
-    (c0 : 0 < c) (low : ∀ sign (j : Fin m), ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g) :
-    ∃ (keptJ : Finset (OldItem m q)) (kept : TransitionRequest m → Finset (OldItem m q)),
-      ∃ β : ℝ, 0 < β ∧ ∀ N : ℕ,
-      ∃ (XJ : Finset (Demand m n k q)) (X : TransitionRequest m → Finset (Demand m n k q)),
-        (∀ d ∈ XJ, d.Within keptJ) ∧ (∀ t, ∀ d ∈ X t, d.Within (kept t)) ∧
-        ∀ (W : PacketRequest m n k b), (∀ w ∈ W.derivatives, w.length ≤ N) → ∀ (ι : Type) (A : ControlledPacketTests F b W ι),
-          A.InAngularRooms → m + 3 ≤ W.taylorOrder → ∀ {Y Y' : Finset (Bool × PacketLabel m)},
-          TransitionLabels D path C clean hC inside marks tag direction lists W Y Y' → LabelsOf W Y Y' →
-          ∀ {t t' : Finset (OldItem m q)} {N' : ℕ} {K p M : ℝ}, 0 < K → 0 < p →
-          (∀ y ∈ Y, coverItems (contextSymbols S) C.toPacketAtlas clean hC y.1 y.2 ⊆ t) →
-          (∀ l, ∀ y ∈ Y', coverItems (contextSymbols S) (C.backgroundAtlas l) true (fun _ => C.background_positive l) y.1 y.2 ⊆ t') →
-          LabelsGrow C.toPacketAtlas clean hC G c Y t N N' →
-          (∀ l, LabelsGrow (C.backgroundAtlas l) true (fun _ => C.background_positive l) G c Y' t' N N') →
-          (∀ l sign (j : Fin m) (D' : Set ℂ) (input : ℂ → ComplexSpace (n + k))
-            (V : LiftedEvaluation ((solved).background sign j l) D' input) (z : ℂ), z ∈ D' → ∀ K mass : ℝ, 0 < K →
-              SheetRead (contextSymbols S) (C.backgroundAtlas l) true {.raw .main 0} N' c K K mass sign j.castSucc V.lift (input z) →
-                ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N → ‖V.jet w z‖ ≤ Real.exp (bandConstant N' K)) →
-          (∀ E : ∀ i, PacketEvaluation solved (A.test i), TerminalBounded E M) →
-          ∀ (seed : ∀ i, PacketFlagEvaluation solved (A.test i)) (last : ι → Bool → G.Lift) {H : RateThreshold m} (common : CommonFar A H)
-            (pmark : ι → Bool → Fin m → G.Lift), (∀ i sign (j : Fin m) z, z ∈ ((A.test i).geometry.room sign j).belowSide →
-              H.Ready (A.test i).path z.re → SameGerms solved sign j ((seed i).lift sign j) (pmark i sign j) ((A.test i).input z) ∧
-                SameGerms solved sign j (pmark i sign j) ((seed i).lift sign j) ((A.test i).input z)) →
-          BandsRead C.toPacketAtlas clean A pmark t N' H c K (bandSize A K) (bandMass A K p) →
-          (∀ l, BandsRead (C.backgroundAtlas l) true A pmark t' N' H c K (bandSize A K) (bandMass A K p)) →
-          (∀ l, BandsRead (C.backgroundAtlas l) true A pmark {.raw .main 0} N' H c K (fun _ _ _ _ => K) (bandMass A K p)) →
-          (∀ i, TerminalCovered D path C clean hC inside marks tag direction lists (A.test i) (last i) Y Y' H) →
-          (∀ sign (j : Fin m), j.val + 1 < m → ∀ i z, z ∈ ((A.test i).geometry.room sign j).fringe → H.Ready (A.test i).path z.re →
-            ∀ l, ServedPoint (contextSymbols S) (C.backgroundAtlas l) true gain c XJ sign j (pmark i sign j)
-              (nextMark (pmark i) (last i) sign j) ((A.test i).input z)) →
-          (∀ t ∈ W.transitions, FringeServed C clean A pmark last H gain c (X t) t.sign t.band) →
-          ∀ (cuts : WorkingCuts solved W),
-            (∀ t ht, cuts.truncation t ht = sourcePrefixTruncation (solved).tree t.sign t.band t.prefixValues t.budget) →
-            (∀ l sign j t ht matchAt, cuts.backgroundTruncation l sign j t ht matchAt =
-              sourcePrefixTruncation ((solved).backgroundAtlas l).tree sign j 0 t.budget) →
-            ∃ (marked : ∀ i (z : ℂ), (A.test i).InWindow H z.re → MarkedAt solved (A.test i) (seed i).lift (last i) z)
-              (H' : RateThreshold m) (c' joinPrecision : ℝ), (∀ i u, H'.Ready (A.test i).path u → H.Ready (A.test i).path u) ∧
-              CommonFar A H' ∧ 1 ≤ c' ∧ 0 < joinPrecision ∧
-              MemberBounds (solvedEvaluation D path C clean hC inside marks tag direction lists seed last common marked) H' c' (min (p / 2) β) joinPrecision ∧
-              ∀ c₁, 1 ≤ c₁ → PointTransitions A
-                (solvedEvaluation D path C clean hC inside marks tag direction lists seed last common marked) H' c₁ cuts := by
-  obtain ⟨keptJ, kept, -, β, β0, stage⟩ := exists_member_estimates_lists D path C clean hC inside marks tag direction logs gain0 c0 low
-  exact ⟨keptJ, kept, β, β0, fun N => by obtain ⟨XJ, X, withinJ, within, h⟩ := stage N; exact ⟨XJ, X, withinJ, within, h lists⟩⟩
-
 end Core
 
 section List
@@ -320,74 +226,6 @@ theorem listReplyWithin_of_members_withPrecisions {C : PacketCore Tag F n b} {W 
   obtain ⟨u, hu, column⟩ := cols i a after ready
   exact ⟨u, hu, column e⟩
 
-/-- A finite collection of member estimates gives a joint reply on the
-chosen short windows. -/
-theorem listReplyWithin_of_members {C : PacketCore Tag F n b} {W : ListRequest m n k v b} {A : ControlledPacketTests F b W.controls ι}
-    {L : Fin v → FrameAtom C} {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    {width : ℝ} (rooms : A.InAngularRooms) (order : m + 3 ≤ W.controls.taylorOrder)
-    (E : ∀ e i, PacketEvaluation (L e).core ((A.withItems (W.items e)).test i))
-    (lifts : ∀ e i, (E e i).lift = (seed e i).lift)
-    (agree : ∀ e i c word z, z ∈ (E e i).cutoffDomain c → z ∈ (seed e i).cutoffDomain c →
-      ((E e i).cutoff c).jet word z = ((seed e i).cutoff c).jet word z)
-    {H : Fin v → RateThreshold m} {c p : Fin v → ℝ} (commonH : ∀ e, CommonFar A (H e)) (c0 : ∀ e, 0 ≤ c e) (p0 : ∀ e, 0 < p e)
-    (members : ∀ e, MemberBounds (E e) (H e) (c e) (p e))
-    {c₁ : ℝ} (transitions : ∀ e, PointTransitions (A.withItems (W.items e)) (E e) (H e) c₁ (cuts e))
-    {Hc : RateThreshold m} {cc : ℝ} (commonC : CommonFar A Hc)
-    (columns : ∀ i a, (A.test i).geometry.commonStart < a →
-      (∀ u ∈ Icc a (a + W.controls.safeIntervalLength), Hc.Ready (A.test i).path u) →
-        ∃ u ∈ Icc a (a + W.controls.safeIntervalLength), ∀ e, SafeColumn (E e i) Hc cc u)
-    (rule : ∀ e, (L e).core.Cutoff) (live : ∀ e i, Live (E e i) (rule e)) {M : ℝ}
-    (rules : ∀ e i c z, z ∈ (E e i).cutoffDomain c → ∀ w ∈ (W.items e).derivatives, ‖((E e i).cutoff c).jet w z‖ ≤ M)
-    (growth : ∀ e Q, Q.Refines (W.member e) → PacketLabelGrowth (A.withItems (W.items e)) (E e) Q (G e Q))
-    {far : RateThreshold m} (common : CommonFar A far)
-    (good : ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u → ForwardTarget A far i u →
-      GoodWindows (A.test i) W.controls.collarWindowConstant
-        (Icc (u - width) (u + width))
-        (packetRealSourcePath (A.test i)) (Good (seed e i).lift) u → SafeColumn (E e i) Hc cc u) :
-    ListReplyWithin W A L cuts seed G Good width := by
-  obtain ⟨floor, positive, lower⟩ := exists_positive_floor p p0
-  obtain ⟨J, _, read⟩ := listReplyWithin_of_members_withPrecisions rooms order E lifts agree commonH c0
-    positive lower p0 members transitions commonC columns rule live rules growth common good
-  exact ⟨J, read⟩
-
-/-- The member estimates give a list reply on the working request’s safe window. -/
-theorem listReply_of_members {C : PacketCore Tag F n b} {W : ListRequest m n k v b} {A : ControlledPacketTests F b W.controls ι}
-    {L : Fin v → FrameAtom C} {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (rooms : A.InAngularRooms) (order : m + 3 ≤ W.controls.taylorOrder)
-    (E : ∀ e i, PacketEvaluation (L e).core ((A.withItems (W.items e)).test i))
-    (lifts : ∀ e i, (E e i).lift = (seed e i).lift)
-    (agree : ∀ e i c word z, z ∈ (E e i).cutoffDomain c → z ∈ (seed e i).cutoffDomain c →
-      ((E e i).cutoff c).jet word z = ((seed e i).cutoff c).jet word z)
-    {H : Fin v → RateThreshold m} {c p : Fin v → ℝ} (commonH : ∀ e, CommonFar A (H e)) (c0 : ∀ e, 0 ≤ c e) (p0 : ∀ e, 0 < p e)
-    (members : ∀ e, MemberBounds (E e) (H e) (c e) (p e))
-    {c₁ : ℝ} (transitions : ∀ e, PointTransitions (A.withItems (W.items e)) (E e) (H e) c₁ (cuts e))
-    {Hc : RateThreshold m} {cc : ℝ} (commonC : CommonFar A Hc)
-    (columns : ∀ i a, (A.test i).geometry.commonStart < a →
-      (∀ u ∈ Icc a (a + W.controls.safeIntervalLength), Hc.Ready (A.test i).path u) →
-        ∃ u ∈ Icc a (a + W.controls.safeIntervalLength), ∀ e, SafeColumn (E e i) Hc cc u)
-    (rule : ∀ e, (L e).core.Cutoff) (live : ∀ e i, Live (E e i) (rule e)) {M : ℝ}
-    (rules : ∀ e i c z, z ∈ (E e i).cutoffDomain c → ∀ w ∈ (W.items e).derivatives, ‖((E e i).cutoff c).jet w z‖ ≤ M)
-    (growth : ∀ e Q, Q.Refines (W.member e) → PacketLabelGrowth (A.withItems (W.items e)) (E e) Q (G e Q))
-    {far : RateThreshold m} (common : CommonFar A far)
-    (good : ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u → ForwardTarget A far i u →
-      GoodWindows (A.test i) W.controls.collarWindowConstant
-        (Icc (u - W.controls.safeIntervalLength) (u + W.controls.safeIntervalLength))
-        (packetRealSourcePath (A.test i)) (Good (seed e i).lift) u → SafeColumn (E e i) Hc cc u) :
-    ListReply W A L cuts seed G Good :=
-  listReplyWithin_of_members (width := W.controls.safeIntervalLength) rooms order E lifts agree commonH c0 p0
-    members transitions commonC columns rule live rules growth common good
-
 end List
-
-#print axioms exists_member_estimates
-#print axioms exists_member_estimates_lists
-#print axioms listReplyWithin_of_members_withPrecisions
-#print axioms listReplyWithin_of_members
-#print axioms listReply_of_members
-#print axioms exists_solvedEvaluation_rules
 
 end Hilbert16.CleanRoom.Series

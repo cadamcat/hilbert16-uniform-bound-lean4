@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.ShortLetter
 /-!
 # Short power-clock letters of nozero boxes: presentations
 
@@ -59,17 +52,6 @@ def shortArgsRaw (lam : ℚ) (ρ : Fin r → ℚ) (B : ℝ) (Cf : Space r) (O : 
       (Real.rpow τR (lam : ℝ) * Real.rpow τL ((-lam : ℚ) : ℝ))
       (fun j => Cf j * Real.rpow τL (ρ j : ℝ)) O)
     (fun _ : Fin 1 => zL)
-
-theorem blk1_shortArgsRaw (lam : ℚ) (ρ : Fin r → ℚ) (B : ℝ) (Cf : Space r) (O : Space k)
-    (τL zL τR : ℝ) : blk1 _ 1 (shortArgsRaw lam ρ B Cf O τL zL τR) =
-      clockPar (B * Real.rpow τR (lam : ℝ) - B * Real.rpow τL (lam : ℝ))
-        (Real.rpow τR (lam : ℝ) * Real.rpow τL ((-lam : ℚ) : ℝ))
-        (fun j => Cf j * Real.rpow τL (ρ j : ℝ)) O := by
-  simp [shortArgsRaw]
-
-theorem blk2_shortArgsRaw (lam : ℚ) (ρ : Fin r → ℚ) (B : ℝ) (Cf : Space r) (O : Space k)
-    (τL zL τR : ℝ) : blk2 _ 1 (shortArgsRaw lam ρ B Cf O τL zL τR) 0 = zL := by
-  simp [shortArgsRaw]
 
 theorem shortArgsRaw_analytic {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (lam : ℚ) (ρ : Fin r → ℚ) {B τL zL τR : X → ℝ} {Cf : X → Space r} {O : X → Space k} {x : X}
@@ -164,7 +146,5 @@ def shortPresentation : TerminalPresentation (lpDim L0 r k + 4) 0 where
   tied_identity := fun _ _ => by
     show _ = _ - 0
     rw [sub_zero]
-
-#print axioms shortPresentation
 
 end Hilbert16.BoxKernels

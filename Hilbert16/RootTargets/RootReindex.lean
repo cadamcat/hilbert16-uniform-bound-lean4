@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
+import Hilbert16.RootTargets.RootFamily
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
+import Hilbert16.RootTargets.RootAnalytic
 import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 import Hilbert16.Blueprint.FlagCalculus.ReindexedTests
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketDesign.Bridge
-import Hilbert16.RootTargets.RootAnalytic
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootFamily
 /-
 Subfamilies of a first-band coupling and its analytic package.
 
@@ -55,17 +42,6 @@ def reindexCoupled (G : CoupledFamily A E p ell) (σ : κ → ι) :
   source_cost := fun j sign q => G.source_cost (σ j) sign q
   join_precision := fun j sign => G.join_precision (σ j) sign
   join_constant := fun j sign => G.join_constant (σ j) sign
-
-/-- The root coupling of a restricted family is the restricted root
-coupling. -/
-theorem rootCoupledFamily_reindex
-    (hp : p.val = 0)
-    (hlabel : ∀ sign, (sign, PacketLabel.root m) ∈ R.labels)
-    (B : DifferentiatedPacketBounds A E) (σ : κ → ι) :
-    rootCoupledFamily (A.reindex σ) (fun j => E (σ j)) hp
-        hlabel (B.onSubfamily σ) =
-      reindexCoupled (rootCoupledFamily A E hp hlabel B) σ :=
-  rfl
 
 /-- A far threshold restricted to a subfamily. -/
 def reindexFar {G : CoupledFamily A E p ell} (H : CoupledFarThreshold G)
@@ -202,10 +178,5 @@ def reindexSelected {G : CoupledFamily A E p ell}
   tests := fun j => H.tests (σ j)
   values := fun j sign => H.values (σ j) sign
   lifts := fun j => H.lifts (σ j)
-
-#print axioms reindexProxy
-#print axioms reindexRatios
-#print axioms reindexPackage
-#print axioms reindexSelected
 
 end Hilbert16.RootTargets

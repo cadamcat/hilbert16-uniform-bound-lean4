@@ -1,15 +1,10 @@
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BranchAvoidance
 import Hilbert16.Separation.Correction
 import Hilbert16.Separation.Decay
-import Hilbert16.Separation.TwoStageMaximum
 import Hilbert16.Separation.WeightedCorrection
+import Hilbert16.Separation.TwoStageMaximum
 /-!
 The actual retained proxy logarithms are coercive on the entire closed
 coupled domain. The common bounded imaginary strip turns escape in norm
@@ -89,7 +84,3 @@ theorem proxy_logarithm_coercive_on_cut_closure (B : CoupledProxyFamily G)
   exact ⟨R, fun z hz hnorm => hR z (closure_mono inter_subset_left hz) hnorm⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_logarithm_coercive_on_closure
-#print axioms Hilbert16.Separation.diffContOnCl_proxy_logarithm_cut
-#print axioms Hilbert16.Separation.proxy_logarithm_coercive_on_cut_closure

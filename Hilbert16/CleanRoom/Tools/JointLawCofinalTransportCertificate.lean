@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
 /-! # Transport certificates that retain their original source family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -32,12 +26,6 @@ def UniformForwardAnchorProduction.CofinalTransportCertificate
       (index : ℕ → ℕ) (cofinal : Tendsto index atTop atTop),
       (S.reindexCofinal index cofinal).ImageAlong base S' ∧ U.certified R S) ∧ S'.LabelGrowth growth
 
-theorem UniformForwardAnchorProduction.TransportCertificate.cofinal
-    {S' : SelectedHistoryFamily V' rate' R'} (h : U.TransportCertificate base rate' growth R' S') :
-    U.CofinalTransportCertificate base S' growth := by
-  obtain ⟨⟨R, S, image, certified⟩, labels⟩ := h
-  exact ⟨⟨R, S, id, tendsto_id, image, certified⟩, labels⟩
-
 /-- Retain the source image when a later family keeps the projected
 histories and the comparison threshold verbatim.
 Source: 03-separation.tex:91–112,142–147,191–204; 04-calculus.tex:46–77,95–122. -/
@@ -52,13 +40,6 @@ theorem SelectedHistoryFamily.ImageAlong.of_projected_threshold
     exact ⟨f, threshold.symm ▸ member, same⟩
   · intro e present
     exact image.2.2 e (threshold ▸ present)
-
-theorem UniformForwardAnchorProduction.TransportCertificate.of_projected_threshold
-    {S' T' : SelectedHistoryFamily V' rate' R'} (certificate : U.TransportCertificate base rate' growth R' S')
-    (projected : ∀ i, base (T'.history i) = base (S'.history i)) (threshold : T'.family.threshold = S'.family.threshold)
-    (labels : T'.LabelGrowth growth) : U.TransportCertificate base rate' growth R' T' := by
-  obtain ⟨⟨R, S, image, certified⟩, _⟩ := certificate
-  exact ⟨⟨R, S, SelectedHistoryFamily.ImageAlong.of_projected_threshold U base image projected threshold, certified⟩, labels⟩
 
 theorem UniformForwardAnchorProduction.CofinalTransportCertificate.of_projected_threshold
     {S' T' : SelectedHistoryFamily V' rate' R'} (certificate : U.CofinalTransportCertificate base S' growth)
@@ -75,10 +56,5 @@ theorem UniformForwardAnchorProduction.CofinalTransportCertificate.reindex
   obtain ⟨⟨R, S, outer, outerCofinal, ⟨history, forward, backward⟩, certified⟩, labels⟩ := h
   exact ⟨⟨R, S, outer ∘ index, outerCofinal.comp cofinal, ⟨fun i => history (index i), forward, backward⟩,
     certified⟩, S'.reindexCofinal_labelGrowth index cofinal labels⟩
-
-#print axioms UniformForwardAnchorProduction.TransportCertificate.cofinal
-#print axioms UniformForwardAnchorProduction.TransportCertificate.of_projected_threshold
-#print axioms UniformForwardAnchorProduction.CofinalTransportCertificate.of_projected_threshold
-#print axioms UniformForwardAnchorProduction.CofinalTransportCertificate.reindex
 
 end Hilbert16.Blueprint

@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.Separation.TailNarrowing
 /-!
 # Openness of coupled and terminal coupled domains
 
@@ -114,29 +109,11 @@ theorem isOpen_coupledDomain (geometry : AngularGeometry P) (sign : Bool) (p : F
     exact (geometry.room sign j).isOpen_domain_TerminalOpenDomain.inter
       (isOpen_lt hheight ((geometry.room sign p).continuous_side.comp Complex.continuous_re))
 
-/-- Every reference rate `P.rate i` on a `FreePath` is continuous. -/
-theorem FreePath.continuous_rate (P : FreePath F) (i : Fin m) :
-    Continuous (P.rate i) :=
-  (P.referenceLog_smooth i).continuous_deriv (by simp)
-
 /-- Continuous terminal collar width equal to `epsilon p / (constant * (P.rate p u) ^ 2)`
 on the active ray `(geometry.room sign p).start < u`. -/
 def terminalOpenCollarWidth (geometry : AngularGeometry P) (p : Fin m) (u : ℝ) : ℝ :=
   geometry.epsilon p /
     (geometry.constant * (max (1 / geometry.constant) (P.rate p u)) ^ 2)
-
-theorem continuous_terminalOpenCollarWidth (geometry : AngularGeometry P) (p : Fin m) :
-    Continuous (terminalOpenCollarWidth geometry p) := by
-  unfold terminalOpenCollarWidth
-  have hmax : Continuous (fun u => max (1 / geometry.constant) (P.rate p u)) :=
-    continuous_const.max (P.continuous_rate p)
-  refine continuous_const.div (continuous_const.mul (hmax.pow 2)) ?_
-  intro u
-  have hpos_c : 0 < geometry.constant := geometry.constant_positive
-  have hpos_inv : 0 < 1 / geometry.constant := one_div_pos.mpr hpos_c
-  have hpos_max : 0 < max (1 / geometry.constant) (P.rate p u) :=
-    lt_of_lt_of_le hpos_inv (le_max_left _ _)
-  exact ne_of_gt (mul_pos hpos_c (sq_pos_of_pos hpos_max))
 
 theorem terminalOpenCollarWidth_eq_of_start_lt (geometry : AngularGeometry P)
     (sign : Bool) (p : Fin m) {u : ℝ} (hu : (geometry.room sign p).start < u) :
@@ -506,100 +483,5 @@ theorem terminalOpenTailNarrowing_side (geometry : AngularGeometry P) (p : Fin m
       (geometry.room sign j).side := by
   simp [terminalOpenTailNarrowing, Hilbert16.Separation.tailAngularNarrowing,
     Hilbert16.Separation.tailAngularGeometry, Hilbert16.Separation.tailBandRoom]
-
-theorem terminalOpenTailNarrowing_collar_subset (geometry : AngularGeometry P) (p : Fin m)
-    (last : p.val + 1 = m) (start : ℝ) (hstart : geometry.commonStart ≤ start)
-    (sign : Bool) (j : Fin m) :
-    ((terminalOpenTailNarrowing geometry p last start hstart).geometry.room sign j).collar ⊆
-      ((Hilbert16.Separation.tailAngularNarrowing geometry p start hstart).geometry.room sign j).collar := by
-  intro z hz
-  refine ⟨(terminalOpenTailNarrowing_domain geometry p last start hstart sign j).subset hz.1, ?_⟩
-  have hu : (geometry.room sign j).start < z.re := by
-    rw [geometry.common_start]
-    exact hstart.trans_lt hz.1.1
-  have hle := terminalOpenBandRoom_collarWidth_le geometry p sign j hu
-  have hlt : |signedHeight sign z - (geometry.room sign j).good z.re| <
-      (terminalOpenBandRoom geometry p sign j).collarWidth z.re := by
-    simpa [terminalOpenTailNarrowing, Hilbert16.Separation.tailAngularNarrowing,
-      Hilbert16.Separation.tailAngularGeometry, Hilbert16.Separation.tailBandRoom] using hz.2
-  exact hlt.trans_le hle
-
-theorem terminalOpenTailNarrowing_coupledDomain (geometry : AngularGeometry P) (p : Fin m)
-    (last : p.val + 1 = m) (start : ℝ) (hstart : geometry.commonStart ≤ start)
-    (sign : Bool) :
-    coupledDomain (terminalOpenTailNarrowing geometry p last start hstart).geometry sign p =
-      coupledDomain (Hilbert16.Separation.tailAngularNarrowing geometry p start hstart).geometry sign p := by
-  have h1 := Hilbert16.Separation.tailAngularGeometry_coupledDomain
-    (terminalOpenGeometry geometry p last) p start hstart sign
-  have h2 := Hilbert16.Separation.tailAngularGeometry_coupledDomain geometry p start hstart sign
-  change coupledDomain
-      (Hilbert16.Separation.tailAngularGeometry (terminalOpenGeometry geometry p last) start hstart)
-      sign p =
-    coupledDomain (Hilbert16.Separation.tailAngularGeometry geometry start hstart) sign p
-  rw [h1, h2, terminalOpenGeometry_coupledDomain]
-
-theorem terminalOpenTailNarrowing_terminalCoupledDomain_subset
-    (geometry : AngularGeometry P) (p : Fin m) (last : p.val + 1 = m)
-    (start : ℝ) (hstart : geometry.commonStart ≤ start) (sign : Bool) :
-    terminalCoupledDomain (terminalOpenTailNarrowing geometry p last start hstart).geometry sign p ⊆
-      terminalCoupledDomain (Hilbert16.Separation.tailAngularNarrowing geometry p start hstart).geometry sign p := by
-  rintro z ⟨hcoupled, hterm⟩
-  have hcoupled' : z ∈ coupledDomain
-      (Hilbert16.Separation.tailAngularNarrowing geometry p start hstart).geometry sign p := by
-    rwa [← terminalOpenTailNarrowing_coupledDomain geometry p last start hstart sign]
-  refine ⟨hcoupled', ?_⟩
-  obtain ⟨_, hcut⟩ :=
-    (Hilbert16.Separation.tailAngularGeometry_coupledDomain geometry p start hstart sign).subset hcoupled'
-  have hu : (geometry.room sign p).start < z.re := by
-    rw [geometry.common_start]
-    exact hstart.trans_lt hcut
-  have hle := terminalOpenCollarWidth_le geometry sign p hu
-  have hlt : signedHeight sign z <
-      (geometry.room sign p).good z.re + terminalOpenCollarWidth geometry p z.re := by
-    simpa [terminalOpenTailNarrowing, Hilbert16.Separation.tailAngularNarrowing,
-      Hilbert16.Separation.tailAngularGeometry, Hilbert16.Separation.tailBandRoom,
-      terminalOpenGeometry, terminalOpenBandRoom] using hterm
-  change signedHeight sign z <
-    (geometry.room sign p).good z.re + (geometry.room sign p).collarWidth z.re
-  linarith
-
-/-- The terminal coupled domain of `terminalOpenTailNarrowing` is unconditionally open. -/
-theorem isOpen_terminalCoupledDomain_terminalOpenTailNarrowing
-    (geometry : AngularGeometry P) (p : Fin m) (last : p.val + 1 = m)
-    (start : ℝ) (hstart : geometry.commonStart ≤ start) (sign : Bool) :
-    IsOpen (terminalCoupledDomain
-      (terminalOpenTailNarrowing geometry p last start hstart).geometry sign p) := by
-  unfold terminalCoupledDomain
-  have hcoupled : IsOpen (coupledDomain
-      (terminalOpenTailNarrowing geometry p last start hstart).geometry sign p) :=
-    isOpen_coupledDomain _ sign p
-  have hheight : Continuous (signedHeight sign) :=
-    continuous_const.mul Complex.continuous_im
-  have hcw : (((terminalOpenTailNarrowing geometry p last start hstart).geometry.room sign p).collarWidth) =
-      terminalOpenCollarWidth geometry p := by
-    simp [terminalOpenTailNarrowing, Hilbert16.Separation.tailAngularNarrowing,
-      Hilbert16.Separation.tailAngularGeometry, Hilbert16.Separation.tailBandRoom,
-      terminalOpenGeometry, terminalOpenBandRoom]
-  have hgood : (((terminalOpenTailNarrowing geometry p last start hstart).geometry.room sign p).good) =
-      (geometry.room sign p).good :=
-    terminalOpenTailNarrowing_good geometry p last start hstart sign p
-  have hterm : IsOpen {z : ℂ | signedHeight sign z <
-      ((terminalOpenTailNarrowing geometry p last start hstart).geometry.room sign p).good z.re +
-        ((terminalOpenTailNarrowing geometry p last start hstart).geometry.room sign p).collarWidth z.re} := by
-    rw [hgood, hcw]
-    exact isOpen_lt hheight
-      (((geometry.room sign p).continuous_good.add
-        (continuous_terminalOpenCollarWidth geometry p)).comp Complex.continuous_re)
-  exact hcoupled.inter hterm
-
-#print axioms BandRoom.isOpen_domain_TerminalOpenDomain
-#print axioms AngularGeometry.collarWidth_eq_good_sub_next_lower
-#print axioms isOpen_coupledDomain
-#print axioms FreePath.continuous_rate
-#print axioms continuous_terminalOpenCollarWidth
-#print axioms terminalOpenTailNarrowing
-#print axioms terminalOpenTailNarrowing_coupledDomain
-#print axioms terminalOpenTailNarrowing_terminalCoupledDomain_subset
-#print axioms isOpen_terminalCoupledDomain_terminalOpenTailNarrowing
 
 end Hilbert16.Blueprint

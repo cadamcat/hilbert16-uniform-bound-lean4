@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Interpolant
 noncomputable section
 

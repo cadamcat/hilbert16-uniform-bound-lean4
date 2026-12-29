@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedLaterOnCoveredRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedLaterOnCoveredRoom
 /-! # Announced controls for the finite derivative classes -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
@@ -49,28 +36,5 @@ structure ScheduledPreparedListAnswers.AnnouncesControls (S : ScheduledPreparedL
         ∃ next, LaterAnswerSelected S.toPreparedListAnswerData a part R next ∧
           (S.working next).controls.jetOrder ≤ bound ∧ (S.working next).controls.taylorOrder ≤ bound ∧
           S.toPreparedListAnswerData.RepliesAtControls next part family controls
-
-/-- A list with one uniform pair of controls may announce it at every
-finite class. The original selectors still supply the witnesses. -/
-theorem ScheduledPreparedListAnswers.announcesControls_of_uniform
-    (S : ScheduledPreparedListAnswers V L G) (controls : ScheduledReplyControls V)
-    (reply : ∀ (family : ScheduledFamilyBounds m) a part, S.On a part → S.toPreparedListAnswerData.RepliesAtControls a part family controls) :
-    S.AnnouncesControls where
-  initial R family := by
-    obtain ⟨cls⟩ := S.initial R
-    exact ⟨cls, controls, cls.selectsAt_of_answers family controls (fun a on => reply family a univ on)⟩
-  held a part _ nonempty on family := by
-    refine ⟨controls, (S.working a).controls.maximumJoinEpsilon,
-      (S.working a).controls.maximumJoinEpsilon_positive, fun _ _ => le_rfl, ?_⟩
-    intro Q _ _ _ later words
-    obtain ⟨next, selected⟩ := S.later a part Q nonempty on later words
-    exact ⟨next, selected, reply family next part selected.1⟩
-  joinless a part nonempty on free R₀ T family := by
-    obtain ⟨bound, select⟩ := S.later_bounded a part nonempty on free R₀ T
-    refine ⟨bound, controls, fun R same items jet taylor advance => ?_⟩
-    obtain ⟨next, selected, nextJet, nextTaylor⟩ := select R same.retainedJoins items jet taylor advance
-    exact ⟨next, selected, nextJet, nextTaylor, reply family next part selected.1⟩
-
-#print axioms ScheduledPreparedListAnswers.announcesControls_of_uniform
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

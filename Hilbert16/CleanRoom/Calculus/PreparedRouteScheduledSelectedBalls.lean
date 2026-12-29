@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
 /-! # Aligning the independent inputs after an ordinary change -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -59,7 +46,5 @@ theorem sends_selection (σ : Fin D.n → Fin E.n) (τ : Fin D.k → Fin E.k)
   | right i =>
     rw [select_free]
     exact close i
-
-#print axioms sends_selection
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

@@ -3,29 +3,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.OrdinaryCoefficientFreeJet
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveJetsInterior
-import Hilbert16.CleanRoom.Calculus.PositiveRootSides
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.ScaleModulus
-import Hilbert16.ExponentialMonomial.ScaleModulusNumerical
-import Hilbert16.PackageProofs.TerminalIsolation.CentralGeometry
-import Hilbert16.Retest.FormalArray
 /-! # Free decay on the usable bands from the free decay inside the contours
 
 After a free derivative of earliest free index `l`, the zero-prefix raws of the bands up to the node of `l` decay
@@ -35,7 +15,6 @@ of the free scale since the logarithms are ordered; the next raw decays inside i
 at most the node of `l`, and otherwise does not depend on the free input `l` at all, nor does the ordinary
 exponent-zero germ. Source: `04-calculus.tex:577–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -158,9 +137,6 @@ theorem raw_jet_eq_zero_of_later {R : PacketRequest m n k b} {T : PacketTest F n
   · subst hi
     simp
   · simp [Function.update_of_ne hi, Pi.single_eq_of_ne hi]
-
-#print axioms jet_eq_zero_of_invariant
-#print axioms raw_jet_eq_zero_of_later
 
 /-- Where the logarithm comparisons with one more buffer power are ready, the real part of the band scale is at least
 the square of the band logarithm, and the logarithm is at least `X`. Source: `02-flags.tex:602–630`. -/
@@ -325,20 +301,5 @@ theorem zeroPrefixFreeDecay_of_insideUsingOn {asked : PacketRequest m n k b} (O 
     rw [raw_jet_root_sides (O.evaluation i) sign hj0 (dom₀ i sign j z usable target.right.right)
       (dom₀ i (!sign) j z usable' target.right.right)]
     exact upper i (!sign) j hj z usable' pos'.le target hL ready
-
-theorem zeroPrefixFreeDecay_of_insideUsing {asked : PacketRequest m n k b} (O : FlagPacketResponse A seed)
-    {fixed : Option ℝ}
-    (inside : ZeroPrefixFreeDecayInside asked O fixed) (gaps : ZeroPrefixGaps asked O)
-    (presence : ZeroPrefixPresence O) : ZeroPrefixFreeDecay asked O fixed :=
-  zeroPrefixFreeDecay_of_insideUsingOn O inside (gaps.on (fun _ _ => True)) (fun _ _ _ _ => trivial) presence
-
-theorem zeroPrefixFreeDecay_of_inside {asked : PacketRequest m n k b} (O : FlagPacketResponse A seed)
-    (inside : ZeroPrefixFreeDecayInside asked O) (gaps : ZeroPrefixGaps asked O)
-    (presence : ZeroPrefixPresence O) : ZeroPrefixFreeDecay asked O :=
-  zeroPrefixFreeDecay_of_insideUsing (fixed := none) O inside gaps presence
-
-
-#print axioms scale_ge_sq_of_logScaleThreshold
-#print axioms zeroPrefixFreeDecay_of_inside
 
 end Hilbert16.CleanRoom

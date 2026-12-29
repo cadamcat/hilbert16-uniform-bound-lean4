@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledHeldInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Correcting an approximate stationary variation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -51,7 +42,5 @@ theorem scheduled_stationary {q : ℕ} (L : Space (D.n+D.k) →L[ℝ] Space (E.n
       (pow_le_pow_of_le_one pos.le low (by omega)) hk.le))
       ((W.le_of_opNorm_le forward _).trans (mul_le_mul_of_nonneg_left move ha.le)))
 
-
-#print axioms scheduled_stationary
 
 end Hilbert16.CleanRoom.Route

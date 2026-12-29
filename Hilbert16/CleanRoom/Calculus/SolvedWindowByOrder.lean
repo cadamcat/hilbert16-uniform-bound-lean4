@@ -1,42 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowGaps
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedSlotWindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.SolvedWindowFrameClass
-import Hilbert16.CleanRoom.Calculus.SolvedWindowFrameOfClasses
 import Hilbert16.CleanRoom.Calculus.SolvedWindowGapsOfFrameClasses
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
+import Hilbert16.CleanRoom.Calculus.SolvedWindowFrameClass
+import Hilbert16.CleanRoom.Calculus.SolvedSlotWindowBackgrounds
 import Hilbert16.CleanRoom.Calculus.WindowBoundedOrders
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowRoomTrials
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # A common ordinary room for solved window requests of fixed orders
 
 The order of the vertical read is fixed before the request. The ordinary
@@ -44,7 +13,6 @@ room and the angle ceiling can then be chosen before the ordinary strip.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,223–241,663–694,795–869,927–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -190,32 +158,6 @@ theorem roomChart_windowServesAtOrders (G : SheetGraph X L weight)
     G.roomChart_windowServesAtOrders_atUniformJets σ slot bgCover logCover baseGt baseLe weight0 frame native
       old jetOrder taylorOrder
   exact ⟨cap, near, positive, room, backgrounds, fun Q hj ht below => ⟨jets, serve Q hj ht below⟩⟩
-
-/-- At a fixed side power the reference jet order is uniform over the allowed requests. -/
-theorem roomChart_windowServesAtOrders_withUniformJets (G : SheetGraph X L weight)
-    (σ : G.SheetRoom) {Z : PacketCore G.graph.Lift F n b} (slot : G.RoomSlot σ Z)
-    (bgCover : ∀ sign j l, LocalLiftedInclusion (solvedBackgrounds G sign j l) (Z.background sign j l))
-    (logCover : ∀ sign j l, LocalLiftedInclusion (solvedLogarithms G sign j l) (Z.logarithm sign j l))
-    {basePower : ℝ} (baseGt : 2 < basePower) (baseLe : basePower ≤ 2 + (min 4 G.outer - 2) / 3)
-    (weight0 : 0 ≤ weight) {depth : RayDepth W.chart}
-    (frame : NativeWindowFrameClasses W G.old G.order G.power depth)
-    (native : ∀ words, NativeWindowEquationSelections S W G.old G.power words)
-    (old : ∀ J, ∃ near : Set (ComplexSpace (n + q)), IsOpen near ∧ complexify (Fin.append b u) ∈ near ∧
-      WindowBackgroundsIn W.chart near J) (jetOrder taylorOrder : ℕ) :
-    ∃ (cap : Fin m → ℝ) (near : Set (ComplexSpace n)) (jets : ℕ), (∀ j, 0 < cap j) ∧ RealNeighbourhood Z near ∧
-      WindowBackgroundsIn Z near 7 ∧
-      ∀ Q : PacketRequest m n k b, Q.jetOrder ≤ jetOrder → Q.taylorOrder = taylorOrder →
-        (∀ j, Q.maximumJoinEpsilon j ≤ cap j) →
-          WindowServesRoomsWith Z (fun φ sign j => pathMark G.old S.context.firstBand φ sign j) 7
-            basePower near (G.firstRayDepth Z) jets Q := by
-  exact G.roomChart_windowServesAtOrders_atUniformJets σ slot bgCover logCover baseGt baseLe weight0
-    frame native old jetOrder taylorOrder
-
-#print axioms roomChart_windowServesAtOrders_withUniformJets
-#print axioms roomChart_windowServesAtOrders_atUniformJets_forPowers
-#print axioms roomChart_windowServesAtOrders_atUniformJets
-#print axioms WindowBackgroundsIn.of_order_le
-#print axioms roomChart_windowServesAtOrders
 
 end SheetGraph
 

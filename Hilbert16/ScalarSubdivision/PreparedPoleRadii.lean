@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.PreparedZeroPatterns
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
 import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.PreparedZeroPatterns
 /-! # Active radii and their pure scales in prepared physical charts -/
 
 noncomputable section
@@ -51,23 +36,6 @@ def PreparedPoleBand.radiusScale (E : PreparedPoleBand f F j i earlier)
   (E.preparation.prepared c).coefficient (poleBandRadiusSlot f F j m r) p *
     Real.rpow τ ((E.preparation.prepared c).exponent (poleBandRadiusSlot f F j m r) : ℝ)
 
-/-- Every radius is either identically dormant or strictly positive on
-its prepared cell, so subsequent divisions use only active radii. -/
-theorem PreparedPoleBand.radius_status (E : PreparedPoleBand f F j i earlier)
-    (c : Fin E.preparation.count)
-    (r : RadiusIndex (F.degree j.val) (max f.totalDegree g.totalDegree)) :
-    (∀ v ∈ E.preparation.cell c,
-      radiusFamily (poleBandDisplacement F j i) (poleBandCoefficients f F j i) r v = 0) ∨
-    (∀ v ∈ E.preparation.cell c,
-      0 < radiusFamily (poleBandDisplacement F j i) (poleBandCoefficients f F j i) r v) := by
-  have h := PreparedFamily.datum_zero_or_nonzero (E.preparation.prepared c)
-    (poleBandRadiusSlot f F j m r)
-  simp only [poleBandJointData_radius] at h
-  rcases h with h | h
-  · exact Or.inl h
-  · exact Or.inr (fun v hv => lt_of_le_of_ne
-      (radiusFamily_nonnegative _ _ r v) (Ne.symm (h v hv)))
-
 variable {d : ℕ} {A : PolynomialFieldFamily d a}
 
 /-- One constant compares every radius to its pure monomial scale in
@@ -95,8 +63,5 @@ theorem PreparedPoleBand.radius_comparison (E : PreparedPoleBand f F j i earlier
     (E.preparation.definableCell c.val) c.property (E.preparation.prepared c.val)
       (poleBandRadiusSlot f F j m r) x hx] at h
   exact h
-
-#print axioms PreparedPoleBand.radius_status
-#print axioms PreparedPoleBand.radius_comparison
 
 end Hilbert16.ScalarSubdivision

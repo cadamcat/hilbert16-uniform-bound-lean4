@@ -1,13 +1,4 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenter
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitBounds
 /-! # The non-owning transition estimate of a composed series
 
 Every requested derivative of a parent coefficient of the composed series minus the retained
@@ -16,7 +7,6 @@ changes, and an exponentially small contribution of the weighted next coefficien
 retained exponents.
 Source: `04-calculus.tex:280–306,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -137,7 +127,5 @@ theorem nonowning_jet_le (hV : IsOpen V) (hf : AnalyticOnNhd ℂ f U) (N K₀ : 
         ≤ ∑ _l ∈ Hs, highConstant s N r K (∑ i, ((L' i).card : ℝ)) Mw *
             Real.exp (-budget * T) := Finset.sum_le_sum hterm
       _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
-
-#print axioms nonowning_jet_le
 
 end Hilbert16.CleanRoom.PositiveAnalytic

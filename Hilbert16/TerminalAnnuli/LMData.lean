@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.LGBase
 import Hilbert16.TerminalAnnuli.LGData
 import Hilbert16.TerminalAnnuli.LMGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Letter-specific data of letter systems with three auxiliary stages
 

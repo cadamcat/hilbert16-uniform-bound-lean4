@@ -1,20 +1,10 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.ScalarSubdivision.DefinableRationalPowers
+import Hilbert16.Preparation.DefinableComposition
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableImages
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.BoxRegularity
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.ProfileRegularity
 import Hilbert16.TerminalModels.BoxDataChoice
 /-! # Regular data of an annulus with its exponents and amplitude kept
 

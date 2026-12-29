@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
 import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.FactorRequests
-import Hilbert16.OwningSymbols.Pending.ProductDemandFloor
 import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.RoomCut
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-! # Open floors for product demands -/
 
 noncomputable section
@@ -120,11 +98,6 @@ private theorem productFloor_factorRequest_itemFree {p : Fin m} {π π' : Space 
           simp [PacketRequest.rootPair, hqroot.1]
       · simp [factorRequest, huses, htrans, factorTransitionUses]
       · simp [factorRequest, htrans]
-
-private theorem productFloor_rootLevel_ne_terminal {p : Fin m} {μ : Space p.val} :
-    (⟨p.castSucc, μ⟩ : PacketLabel m).1.val ≠ m := by
-  simp only [Fin.val_castSucc]
-  exact (Nat.ne_of_lt p.isLt)
 
 private theorem productFloor_rootPair_not_terminal {p : Fin m} {μ : Space p.val}
     {sign : Bool} {α : PacketLabel m}
@@ -524,6 +497,5 @@ theorem productLeafDemand_open_floor (T₁ : PacketTailCore C D p π g)
       hWV.trans hVball
     exact ⟨fun x hx => hselectedLarger ⟨hQroom.1 hx, hVball hx⟩,
       fun x hx => hselectedSmaller ⟨hQroom.2 hx, hWball hx⟩⟩
-
 
 end Hilbert16.OwningSymbols

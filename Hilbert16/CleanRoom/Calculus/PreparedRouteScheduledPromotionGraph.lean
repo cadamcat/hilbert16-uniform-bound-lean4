@@ -1,34 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledExactSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthGraph
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The transverse graph and ordinary unit after a scheduled promotion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -59,13 +33,6 @@ theorem Calibrated.solve (U : R.Calibrated) (laws : ScheduledPreparedRouteLaws s
 
 variable {U : R.Calibrated} (G : U.Solution i)
 
-/-- The selected graph can be retested after further insertions.
-If the old corrections fixed all the free inputs, this property is
-kept. Otherwise the automatic cuts still give the free room. -/
-theorem Calibrated.Solution.replay_control (old : E.chain.FixedFreeAlong id ∨ E.NoCut) :
-    G.result.chain.FixedFreeAlong id ∨ G.result.NoCut :=
-  (R.replay_control old).imp G.fixed G.uncut
-
 /-- The graph removes the last old ordinary degree. A free residual
 lowers the ordinary count, and a bounded one preserves it. -/
 theorem Calibrated.Solution.degree :
@@ -73,14 +40,6 @@ theorem Calibrated.Solution.degree :
   have size := G.size
   have count := G.count
   rcases R.degree with ⟨_, _⟩ | ⟨_, _⟩ <;> omega
-
-/-- The composite clock reads the old physical indices including
-both the saturation and the last implicit solve. -/
-theorem Calibrated.Solution.physical_clock :
-    G.result.chain.index = E.chain.index ∘ (R.clock ∘ R.selected ∘ G.chart.subsequence) := by
-  refine G.index.trans ?_
-  funext a
-  exact R.samples.clock (G.chart.subsequence a)
 
 /-- All the old slots are read at the same old hit, on the full
 composite clock including the promotion and both stores. -/
@@ -115,12 +74,5 @@ theorem Calibrated.Solution.ordinary_remainder (transverse : ScheduledTransverse
     simp [Pi.single_apply, ite_mul]
     exact G.ordinary x l j rfl
   · exact ⟨0, fun x => by simp [zero]⟩
-
-#print axioms Calibrated.solve
-#print axioms Calibrated.Solution.replay_control
-#print axioms Calibrated.Solution.degree
-#print axioms Calibrated.Solution.physical_clock
-#print axioms Calibrated.Solution.samples
-#print axioms Calibrated.Solution.ordinary_remainder
 
 end Hilbert16.CleanRoom.Route.ScheduledPromotionReplay

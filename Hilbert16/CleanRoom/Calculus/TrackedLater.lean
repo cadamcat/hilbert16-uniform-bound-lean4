@@ -1,40 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawLoweredSideRooms
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
+import Hilbert16.CleanRoom.Calculus.TrackedInside
 import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The later request on tracked tests
 
 Tracked tests continue at every later request on the same path objects. The later rooms lie inside the earlier ones, the
@@ -43,7 +11,6 @@ rooms. The side power decreases strictly and stays above two.
 Source: `02-flags.tex:352–364,389–407,581–634,659–697`; `03-separation.tex:43–54,91–112,142–147,191–205,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -301,8 +268,5 @@ theorem Tracked.later (S : RoomService V near) (anchors : PacketRegimeWitness C�
         ∀ i, (A.test i).geometry.commonStart + wait ≤ (B.test i).geometry.commonStart :=
   T.later_with_phase S anchors forward angular E lifts large high powers shorter held bound jet taylor below
     (horizontalPhase_belowSide P a word) fit room values wait
-
-#print axioms Tracked.later_with_phase
-#print axioms Tracked.later
 
 end Hilbert16.CleanRoom.JointGrowth

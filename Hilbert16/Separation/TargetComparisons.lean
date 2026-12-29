@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.EndpointDensity
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.SourceEscape
+import Hilbert16.Separation.BranchAvoidance
 /-!
 Target comparisons for the positive proxy barrier `x = Re L_p`: at central
 targets `x ≍ e^{f_p(u)}`. Source: §3, lines 529–534 and 556–573.
@@ -295,6 +275,3 @@ theorem exists_proxy_central_comparisons (B : CoupledProxyFamily G) :
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_logarithm_re_upper
-#print axioms Hilbert16.Separation.exists_proxy_central_comparisons

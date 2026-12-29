@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CompactRealRationalCoefficients
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.NormalizedFirstOrderTerminalContact
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoxJets
 import Hilbert16.ScalarSubdivision.PoleFreeDiskNormalization
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
+import Hilbert16.ScalarSubdivision.NormalizedFirstOrderTerminalContact
 import Hilbert16.ScalarSubdivision.PreparedScaledContactTerminal
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.PureTimeContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Complete terminal subdivisions of first-order rational boxes -/
 
 noncomputable section
@@ -89,7 +64,5 @@ theorem RationalDiskData.normalized_first_order_terminal_subdivision
   obtain ⟨j, l, hk⟩ := hH k
   rw [hk]
   exact hG j l
-
-#print axioms RationalDiskData.normalized_first_order_terminal_subdivision
 
 end Hilbert16.ScalarSubdivision

@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.Liouville
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Cauchy bounds of small Taylor coefficients on a slot polydisc -/
 

@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.Pending.GoodSlopeOfPhase
 /-! # Rate and cost stability on the horizontal projection
@@ -8,7 +7,6 @@ error. On a short interval this controls the variation of the
 reference logarithm and then of the join cost in both directions.
 Source: `02-flags.tex:305–336,581–634`, `03-separation.tex:959–1058`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -88,10 +86,6 @@ theorem cost (h : FringeInterval G j u r) (near : |t - u| ≤ r) :
   rw [← mul_div_assoc, div_le_div_iff₀ q p]
   nlinarith [mul_le_mul_of_nonneg_right (le (P.referenceLog j u) (P.referenceLog j t) (by linarith)) q.le,
     mul_le_mul_of_nonneg_left lower (Real.exp_pos (P.referenceLog j t)).le, mul_pos (Real.exp_pos (P.referenceLog j t)) p]
-
-#print axioms rate
-#print axioms reference
-#print axioms cost
 
 end FringeInterval
 end Hilbert16.CleanRoom.Route

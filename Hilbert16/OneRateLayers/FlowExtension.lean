@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ComplexExtension.StrongUnit
 import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
 /-!
 # Complex extension of a regular base flow
@@ -83,9 +79,6 @@ theorem oneRateEncode_real (p : ℕ) (s z : ℝ) (η : Space p) :
   · rfl
   · rfl
   · rfl
-
-theorem oneRateDecode_cons (p : ℕ) (s z : ℝ) (η : Space p) :
-    oneRateDecode p (Fin.cons s (Fin.cons z η) : Fin (p + 2) → ℝ) = (η, s, z) := rfl
 
 theorem oneRate_dist_encode_lt {p : ℕ} {x : OneRatePoint p} {s z : ℝ} {η : Space p} {ρ : ℝ}
     (hρ : 0 < ρ) (h1 : ‖x.1 - (s : ℂ)‖ < ρ) (h2 : ‖x.2.1 - (z : ℂ)‖ < ρ)

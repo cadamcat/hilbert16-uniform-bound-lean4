@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.PackageProofs.TerminalIsolation.LogDefectWeights
 import Hilbert16.PackageProofs.TerminalIsolation.LogNormAlgebra
 /-!

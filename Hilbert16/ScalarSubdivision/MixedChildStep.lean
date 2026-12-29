@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
 /-! # Mixed terminal and rank subdivisions of every child -/
 
 noncomputable section
@@ -30,7 +29,5 @@ theorem exists_terminal_or_rank_of_mixed_children
   obtain ⟨k, l, hj⟩ := hR j
   rw [hj]
   exact hE k l
-
-#print axioms exists_terminal_or_rank_of_mixed_children
 
 end Hilbert16.ScalarSubdivision

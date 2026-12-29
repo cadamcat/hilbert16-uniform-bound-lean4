@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Margins
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixInput
-import Hilbert16.BoxKernels.SimpleZero.MixLetter
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.BoxKernels.SimpleZero.MixSys
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.ShortTower
 /-!
 # Damped mixed letters: the letter system and the terminal letter
 

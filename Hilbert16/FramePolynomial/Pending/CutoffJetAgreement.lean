@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 /-! # Jet agreement for single-valued cutoff functions
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:90–127,407–429.

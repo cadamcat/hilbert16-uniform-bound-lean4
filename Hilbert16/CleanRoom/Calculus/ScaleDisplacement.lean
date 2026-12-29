@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.AllRoomScales
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Numerics
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ReferenceBounds
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.RoomSegment
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ScaleVariation
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawScaleTaylor
 /-! # The real scales of a band above the real axis
 
 On a controlled family the determination of each band reads one free path and Taylor realizations of one real background.
@@ -20,7 +8,6 @@ small multiple of the angle at their own rate. The free logarithms are followed 
 the dependent ones through their exact rows. The determinations of different bands are not assumed equal.
 Source: `02-flags.tex:288–364,581–697`; `04-calculus.tex:46–77,110–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -419,8 +406,5 @@ theorem exists_displacement (A : ControlledPacketTests F b R ι) {η : ℝ} (pos
     have h3 := mul_le_mul_of_nonneg_left eη (mul_nonneg v0 rl.le)
     dsimp only [N] at h2
     nlinarith
-
-#print axioms free_displacement
-#print axioms exists_displacement
 
 end Hilbert16.CleanRoom.ScaleLoss

@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialDependentLogFloors
 import Hilbert16.ChartRoomContinuation.InitialFamilyDependentFreeLogFloor
 import Hilbert16.ChartRoomContinuation.InitialFamilyOldGapFloor
 import Hilbert16.ChartRoomContinuation.InitialFreeDependentLogFloor
 /-! # Common forward logarithm and gap floors for chart paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -157,7 +150,5 @@ theorem initialFamily_mixed_log_floors_exists
   rw [Nat.sub_self] at floors
   exact ⟨fun j => (le_max_right _ _).trans (floors.1 j (Nat.zero_le _)),
     fun j l order => (le_max_right _ _).trans (floors.2 j l (Nat.zero_le _) order)⟩
-
-#print axioms initialFamily_mixed_log_floors_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,42 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
 import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffineStarts
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Overlay
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateBounds
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRawJets
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateTransition
+import Hilbert16.CleanRoom.AffineStarts
 /-! # Coordinate bounds retaining fixed numerical source losses and cross factors
 
 The bounds keep the numerical source losses of the base, transport its cross factors with one offset, and use the
 canonical truncations of the coordinate tree and the background truncations of the base.
 Source: 03-separation.tex:91–205; 04-calculus.tex:90–158,210–285,407–452. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -518,7 +490,5 @@ theorem coordinate_boundsOfBase_transport (P : RealPacketField Tag F n b) (j : F
     (fun t ht => (coordinate_uniformTransition P j hPO A_base E_base t ht Hm (K := C₀) hC₀nn cover).choose_spec),
     fun _ _ _ _ _ _ _ => rfl⟩
 
-
-#print axioms coordinate_boundsOfBase_transport
 
 end Hilbert16.OrdinaryPacketPackages

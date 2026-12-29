@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Tails
 /-! # Adding the two roots keeps equal shapes equal -/
 

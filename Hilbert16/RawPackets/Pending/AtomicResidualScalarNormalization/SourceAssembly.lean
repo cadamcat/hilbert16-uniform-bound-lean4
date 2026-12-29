@@ -1,47 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Atom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.TaylorFormal
 import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.SquaresField
 import Hilbert16.RawPackets.ResidualMonomialLibraries
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationFrame.ShiftedCentral
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationFrame.ShiftedFacts
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationFrame.Tuple
 /-! # Sourced normalization from jointly selected complete packets
 
 Source: 04-calculus.tex:245–354,407–429; 11-counting.tex:872–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.ResidualNormalization
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
@@ -216,57 +184,5 @@ def normalizationSourceFromPackets
       exact index_core j
     · simp only [Sum.elim_inr, Sum.elim_inl]
       rfl
-
-/-- Assemble the same chosen source and retain its normalization recipe. -/
-theorem normalizationSource_of_packets
-    (source : TerminalRawPacketData T)
-    (hstates : ∀ h, ∃ R₀ : PacketRequest source.scaleCount source.ordinaryCount
-        source.freeCount source.point,
-      (source.context.data.availability.state h).request =
-        (source.context.data.plan R₀).working)
-    {β ι : Type} (Src : β → SeededFrameAtom source.context.core)
-    {prepare : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point →
-      PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point}
-    {refines : ∀ R : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point,
-      R.Refines (prepare R)}
-    {W : ι → FrameAtom source.context.core}
-    (L : FrameLibraryData source.context.data Src prepare refines W)
-    (index : Fin T.equationCount → ι)
-    (index_core : ∀ j, (W (index j)).core = (source.raw j).core)
-    (δ : Retest.FlagExponent source.scaleCount)
-    (hδ : ∀ j sign ν, ν < δ → ((source.raw j).core.tree.array sign).coeff ν = 0)
-    (Mon : ∀ j : Fin T.equationCount, MonomialPacket (source.raw j).core
-      (exponentCoordinates source.scaleCount (-δ)))
-    (hMonUnit : ∀ j, (Mon j).formalUnit = Hilbert16.ExponentialMonomial.taylorUnit
-      (source.raw j).core (exponentCoordinates source.scaleCount (-δ)))
-    {prep₁ : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point →
-      PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point}
-    {ref₁ : ∀ R : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point,
-      R.Refines (prep₁ R)}
-    (L₁ : FrameLibraryData source.context.data Src prep₁ ref₁
-      (Sum.elim W (fun j => residualMonomialAtom source j (Mon j))))
-    (hprep₁ : ∀ R, (prepare R).Refines (prep₁ R))
-    (Pp : ∀ j : Fin T.equationCount,
-      FramePolynomialPacket (frameMonomialTuple source δ Mon) (frameMonomialPoly T.equationCount j))
-    {prep₂ : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point →
-      PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point}
-    {ref₂ : ∀ R : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point,
-      R.Refines (prep₂ R)}
-    (L₂ : FrameLibraryData source.context.data Src prep₂ ref₂
-      (Sum.elim (Sum.elim W (fun j => residualMonomialAtom source j (Mon j))) (fun j => (Pp j).atom)))
-    (hprep₂ : ∀ R, (prep₁ R).Refines (prep₂ R))
-    (Q : FramePolynomialPacket (polynomialFamilyTuple Pp) (squaresPolynomial T.equationCount))
-    {prep₃ : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point →
-      PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point}
-    {ref₃ : ∀ R : PacketRequest source.scaleCount source.ordinaryCount source.freeCount source.point,
-      R.Refines (prep₃ R)}
-    (L₃ : FrameLibraryData source.context.data Src prep₃ ref₃
-      (Sum.elim (Sum.elim (Sum.elim W (fun j => residualMonomialAtom source j (Mon j)))
-        (fun j => (Pp j).atom)) (fun _ : Fin 1 => Q.atom)))
-    (hprep₃ : ∀ R, (prep₂ R).Refines (prep₃ R)) :
-    Nonempty (ScalarNormalizationSourceData source
-      (.library hstates Src prepare refines W L index index_core)) :=
-  ⟨normalizationSourceFromPackets source hstates Src L index index_core δ hδ Mon hMonUnit
-    L₁ hprep₁ Pp L₂ hprep₂ Q L₃ hprep₃⟩
 
 end Hilbert16.RawPackets.ResidualNormalization

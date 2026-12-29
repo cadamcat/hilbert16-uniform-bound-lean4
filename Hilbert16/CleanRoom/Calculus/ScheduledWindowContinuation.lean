@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
-import Hilbert16.CleanRoom.Calculus.AngularPrescribedWindowRays
-import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowAngles
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
-import Hilbert16.CleanRoom.Calculus.ScheduledNestedWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
+import Hilbert16.CleanRoom.Calculus.ScheduledNestedWindow
 /-! # Cutoff continuation of a recorded schedule
 
 The prescribed vector fixes the new rays. One delay serves every
@@ -35,7 +7,6 @@ previous family on those rays, retaining the earlier collars.
 Source: `03-separation.tex:91–112,142–147,191–205,1335–1354`;
 `04-calculus.tex:42–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -109,8 +80,5 @@ theorem ScheduledWindowRecording.continuation
     room regime backgrounds window register lead
   obtain ⟨weight, side, serve⟩ := vectors angle angle0 capped power sideFloor low high
   exact ⟨shift, weight, shift0, later, side, serve⟩
-
-#print axioms ScheduledWindowRecording.fixedAdvance
-#print axioms ScheduledWindowRecording.continuation
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

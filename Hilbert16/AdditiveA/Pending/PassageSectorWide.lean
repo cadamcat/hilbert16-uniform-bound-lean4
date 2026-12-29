@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.LogLinear
 set_option maxHeartbeats 2000000
 
 /-! # The endpoint of the inverse action stays in the lateral polygon -/

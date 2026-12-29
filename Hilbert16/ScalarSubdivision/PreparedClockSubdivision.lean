@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDensity
 import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.RegularClockBands
@@ -101,25 +93,5 @@ theorem preparedClockSubdivision_piece_cast (P : ScalarIdentityPiece A)
         preparedClockSubdivisionPiece P D Q k := by
   unfold preparedClockSubdivision
   rfl
-
-def preparedClockCover (S : ScalarCover A) (N : Fin S.count → ℕ)
-    (B : Fin S.count → Set (Space (a + 1))) (D : ∀ j, AnalyticCellPartition (B j))
-    (f : ∀ j, Fin (N j) → Space (a + 1) → ℝ)
-    (Q : ∀ j k, PreparedFamily ((D j).cell k) (f j))
-    (hbase : ∀ j x, x ∈ (S.piece j).region → clockBasePoint (S.piece j) x ∈ B j) :
-    ScalarCover A :=
-  assembledCover S (fun j => preparedClockSubdivision (S.piece j) (D j) (Q j) (hbase j))
-
-def preparedClockRefinement (S : ScalarCover A) (N : Fin S.count → ℕ)
-    (B : Fin S.count → Set (Space (a + 1))) (D : ∀ j, AnalyticCellPartition (B j))
-    (f : ∀ j, Fin (N j) → Space (a + 1) → ℝ)
-    (Q : ∀ j k, PreparedFamily ((D j).cell k) (f j))
-    (hbase : ∀ j x, x ∈ (S.piece j).region → clockBasePoint (S.piece j) x ∈ B j) :
-    ScalarCoverRefinement S (preparedClockCover S N B D f Q hbase) :=
-  assembledRefinement S (fun j => preparedClockSubdivision (S.piece j) (D j) (Q j) (hbase j))
-
-#print axioms openClockCells_dense
-#print axioms preparedClockSubdivision_piece_cast
-#print axioms preparedClockRefinement
 
 end Hilbert16.ScalarSubdivision

@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.WeightedHeights
 /-!
 The source-cost ratio pays for the weighted source-height supremum above
@@ -95,7 +87,3 @@ theorem norm_value_le_of_source_ratio (B : CoupledProxyFamily G)
       hweight hratio)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.weightedSourceHeights_le_target_fraction
-#print axioms Hilbert16.Separation.norm_value_le_of_fractional_heights
-#print axioms Hilbert16.Separation.norm_value_le_of_source_ratio

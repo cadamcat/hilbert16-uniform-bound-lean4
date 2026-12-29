@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
 import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Tails
 /-! # Source factors for full band-root bounds
 
 Source: 03-separation.tex:91–112,174–204; 04-calculus.tex:356–402,407–452.

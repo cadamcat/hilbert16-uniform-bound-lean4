@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialSmallerHeightCorrection
 import Hilbert16.ChartRoomContinuation.InterpolationInitialTaylorAtHeight
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
+import Hilbert16.ChartRoomContinuation.InitialSmallerHeightCorrection
 /-! # The complete Taylor residual at a smaller auxiliary height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -100,7 +86,5 @@ theorem initialInterpolant_residual_at_smaller_height
     _ ≤ ‖target - series‖ + ‖initial - series‖ + ‖correction‖ :=
       (norm_sub_le _ _).trans (add_le_add (norm_sub_le _ _) le_rfl)
     _ ≤ _ := (add_le_add (add_le_add targetError initialError) correctionError).trans_eq (by ring)
-
-#print axioms initialInterpolant_residual_at_smaller_height
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

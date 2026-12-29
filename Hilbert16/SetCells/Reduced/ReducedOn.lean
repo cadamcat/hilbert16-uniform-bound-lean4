@@ -1,9 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.CommonCenter
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Writing
 /-!
 # Functions reduced on a set
 

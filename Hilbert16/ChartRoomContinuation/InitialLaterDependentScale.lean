@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialMixedGapComparison
 /-! # Dependent scales after a free node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -104,8 +101,5 @@ theorem initialFree_barrier_difference_le
     ring
   rw [difference, abs_mul, abs_neg, abs_of_nonneg weight]
   exact (mul_le_mul_of_nonneg_left sum weight).trans_eq (by ring)
-
-#print axioms initialFree_laterDependent_log_le_half_exists
-#print axioms initialFree_barrier_difference_le
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

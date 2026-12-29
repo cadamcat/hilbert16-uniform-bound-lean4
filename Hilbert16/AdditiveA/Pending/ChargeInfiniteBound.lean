@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Bounds on the infinite-anchor jets of charge data -/
 
 noncomputable section

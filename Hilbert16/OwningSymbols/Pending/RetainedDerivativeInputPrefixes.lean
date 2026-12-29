@@ -1,21 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
 import Hilbert16.OwningSymbols.Pending.DerivRequests
 import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
 /-! # The common prefixes of the retained derivative's input requests
 
 Source: 04-calculus.tex:101–127,245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -140,8 +129,5 @@ theorem derivSymbolRequest_underZeroPrefix (V : PacketAtlas Tag F n b)
   · intro t asked
     obtain ⟨_, _, selected⟩ := List.mem_flatMap.mp asked
     exact transition selected
-
-#print axioms derivTailRequest_underPrefix
-#print axioms derivSymbolRequest_underZeroPrefix
 
 end Hilbert16.OwningSymbols

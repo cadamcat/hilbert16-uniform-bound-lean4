@@ -1,13 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Basic
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Data
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Readings
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.BranchData
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.TubeOpen
 /-!
 # Additive action readings: `nz_readings`

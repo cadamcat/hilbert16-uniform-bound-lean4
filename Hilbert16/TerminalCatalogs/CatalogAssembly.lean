@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Subdivision.Boundary.BoundaryEvents
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
-import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
-import Hilbert16.Blueprint.Subdivision.Boundary.Transverse
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricLetter
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricTemplates
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricWordRepresentation
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoundaryPassages.Boundary
-import Hilbert16.BoundaryPassages.Counting
-import Hilbert16.BoundaryPassages.Templates
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.CatalogPassages
 import Hilbert16.TerminalModels.CatalogRepresentations
 /-! # Assembly of finite terminal catalogs from actual boundary events
@@ -117,7 +98,5 @@ theorem terminal_catalog_assembly_proof {d a : ℕ} {A : PolynomialFieldFamily d
       ((Fintype.equivFin I).symm (Fintype.equivFin I (chosen j)))) V R.curve
         (R.time j.castSucc) (R.time j.succ))
     simpa only [Equiv.symm_apply_apply] using hterminal j
-
-#print axioms terminal_catalog_assembly_proof
 
 end Hilbert16.Blueprint.Packages

@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.VcompTrunc
 import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 /-!

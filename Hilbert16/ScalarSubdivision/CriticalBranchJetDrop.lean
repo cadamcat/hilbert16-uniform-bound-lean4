@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerData
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalBranchRemainders
 import Hilbert16.ScalarSubdivision.InnerJetPerturbations
-import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
-import Hilbert16.ScalarSubdivision.ScaledTaylorRemainders
 /-! # Actual lower-order inner jets in the small-slope regime -/
 
 noncomputable section
@@ -92,7 +83,5 @@ theorem small_slope_inner_jet_drop (C : RegularCriticalBranch P B n θ)
     mul_le_mul_of_nonneg_left hbound (abs_nonneg (C.innerLeading q h s))
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.small_slope_inner_jet_drop
 
 end Hilbert16.ScalarSubdivision

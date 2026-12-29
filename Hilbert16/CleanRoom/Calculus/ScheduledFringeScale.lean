@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
 /-! # The next real scale on the extension beyond a collar
 
 Pay the scale at the original good contour by the later-scale
@@ -11,7 +6,6 @@ estimate. Variation of the cosine then costs an exponentially
 small multiple of the join cost in the gap of reference logarithms.
 Source: `02-flags.tex:581–630`, `03-separation.tex:556–573,1053–1115`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.FringePhase
@@ -75,7 +69,5 @@ theorem nextScale (h : FringePhase G s j q u M) (low : (G.room s j).good u ≤ v
   refine (mul_le_mul_of_nonneg_left (sub_le_iff_le_add'.mp diff) (Real.exp_pos y).le).trans ?_
   rw [mul_add]
   exact add_le_add prior extra
-
-#print axioms nextScale
 
 end Hilbert16.CleanRoom.Route.FringePhase

@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
-import Hilbert16.ChartRoomContinuation.InitialAffineJets
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealPaths
+import Hilbert16.ChartRoomContinuation.InitialAffineJets
 /-! # Finite-order real jets of dependent logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -84,8 +81,5 @@ theorem initialDependent_jets_exists {m k : ℕ} {F : FlagSignature m k} {i : Fi
     (contDiff_pi.mp P.referenceBackground_smooth i).of_le (by exact_mod_cast le_top)
   exact JetsAt.congr (fun v hv => P.dependent_agreement i v hv dependent) past
     (estimate P β u smooth logs gaps rates ordered jets bg)
-
-#print axioms initialAffine_jets_from_later_exists
-#print axioms initialDependent_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

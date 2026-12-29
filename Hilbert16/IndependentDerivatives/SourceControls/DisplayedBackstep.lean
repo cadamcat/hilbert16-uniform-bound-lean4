@@ -1,26 +1,9 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 /-! # A displayed monomial on a longer backward interval
 
 Source: 03-separation.tex:91–112,1380–1392 and 04-calculus.tex:46–77,288–313,315–354.

@@ -1,21 +1,8 @@
 import Mathlib.Analysis.Complex.AbsMax
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.ComplexCorrectionPackage
-import Hilbert16.Separation.Continuity
 import Hilbert16.Separation.DefectCorrection
 import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedDefects
 /-!
 Finite-area Cauchy correction followed by the bounded maximum principle.
 Holomorphic exponential weights give propagation estimates on admitted
@@ -226,49 +213,4 @@ theorem exists_bounded_proxy_weighted_transfer (Q : CoupledQuantitativeControl G
   dsimp only [K]
   nlinarith only [hM]
 
-/-- A pulled-back hyperbolic-sine rectangle weight gives a positive
-fraction of its amplitude one unit past its left edge. The coordinate
-may be noninjective; all source and frontier conditions concern its
-actual pullback domain. -/
-theorem exists_bounded_proxy_rectangle_transfer (Q : CoupledQuantitativeControl G)
-    (B : CoupledProxyFamily G) :
-    ∃ K : ℝ, 0 < K ∧ ∀ (i : ι) (U : Set ℂ) (φ : ℂ → ℂ)
-      (κ left amplitude θ M boundary : ℝ),
-      IsOpen U → Bornology.IsBounded U →
-      U ⊆ B.domain i ∩ {w : ℂ | (A.test i).workingAnchor - R.backstep < w.re} →
-      (∀ z ∈ closure U, B.far.threshold.Ready (A.test i).path z.re) →
-      DiffContOnCl ℂ φ U → 0 < κ → 0 ≤ amplitude → θ < Real.pi / 2 →
-      0 ≤ M → 0 ≤ boundary →
-      (∀ sign z, z ∈ U → z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        ∀ q : Fin (G.packet i sign).sourceCount,
-          ‖Complex.exp (stripWeight κ left amplitude (φ z)) *
-            ((G.packet i sign).source q).value z‖ ≤ M) →
-      (∀ z ∈ frontier U, ‖B.value i z‖ *
-        Real.exp (stripWeight κ left amplitude (φ z)).re ≤ boundary) →
-      ∀ z ∈ closure U, (φ z).re = left + 1 → |κ * (φ z).im| ≤ θ →
-        ‖B.value i z‖ ≤ (boundary + K * M) *
-          Real.exp (-(amplitude * Real.sinh κ * Real.cos θ)) := by
-  obtain ⟨K, hK, htransfer⟩ := exists_bounded_proxy_weighted_transfer Q B
-  refine ⟨K, hK, ?_⟩
-  intro i U φ κ left amplitude θ M boundary hU hbounded hadmit hcready hφ
-    hκ hA hθ hM hboundary hsource hfrontier z hz hx hy
-  have hstrip : Differentiable ℂ (stripWeight κ left amplitude) :=
-    fun w => (analyticAt_stripWeight κ left amplitude w).differentiableAt
-  have hw : DiffContOnCl ℂ (fun w => stripWeight κ left amplitude (φ w)) U :=
-    ⟨fun w hw => DifferentiableAt.comp_differentiableWithinAt
-      (f := φ) (g := stripWeight κ left amplitude) w (hstrip (φ w)) (hφ.1 w hw),
-      hstrip.continuous.comp_continuousOn hφ.2⟩
-  have hweight := (stripWeight_re_target_lower hκ hA hθ hx hy).1
-  exact (htransfer i U (fun w => stripWeight κ left amplitude (φ w)) M boundary
-    hU hbounded hadmit hcready hw hM hsource hfrontier z hz).trans
-      (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (neg_le_neg hweight))
-        (add_nonneg hboundary (mul_nonneg hK.le hM)))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_finite_area_defect_correction
-#print axioms Hilbert16.Separation.exists_bounded_domain_defect_bound
-#print axioms Hilbert16.Separation.exists_weighted_bounded_domain_bound
-#print axioms Hilbert16.Separation.norm_weighted_proxy_defect_le_source_count
-#print axioms Hilbert16.Separation.exists_bounded_proxy_weighted_transfer
-#print axioms Hilbert16.Separation.exists_bounded_proxy_rectangle_transfer

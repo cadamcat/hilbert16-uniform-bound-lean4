@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeJoin
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeSubseq
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
 /-! # The common threshold for the individual negative child jets
 
 The subsequence estimate has a fixed exponent. Failure at successive
@@ -22,7 +8,6 @@ one subsequence. The resulting threshold precedes the choice of
 normalization for each band.
 Source: `03-separation.tex:1335–1354`, `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreConfiguration
@@ -60,7 +45,5 @@ theorem exists_child_level (c : CoreConfiguration D S room words) {rate : ℝ} {
   exact (ok a mem neg u sub).trans
     (mul_le_mul_of_nonneg_right (enough.trans (by exact_mod_cast (mono.id_le q).trans (Nat.le_add_right _ L)))
       (Real.exp_pos _).le)
-
-#print axioms exists_child_level
 
 end Hilbert16.CleanRoom.CoreConfiguration

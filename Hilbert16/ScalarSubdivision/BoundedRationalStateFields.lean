@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
 import Hilbert16.ScalarSubdivision.ContactAnalyticField
 import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Joint bounded analytic fields for finite rational coefficient data -/
@@ -76,37 +72,5 @@ theorem rationalStateFunction_arguments (M q : ℕ) (c : Space (M + 1)) (b : Spa
   rw [rationalStateFunction, rationalStateNumerator_complexify, rationalStateDenominator_complexify,
     ← Complex.ofReal_div]
   simp only [stateProfileArguments, Fin.append_left, Fin.append_right]
-
-/-- A compact regular coefficient-state family has one joint bounded
-analytic rational field on an open complex neighborhood of the whole
-family. Source: 09-subdivision.tex:384–401,433–450. -/
-theorem exists_boundedRationalStateField (M q : ℕ)
-    {K : Set (Space ((M + 1) + (q + 1) + 1))} (hK : IsCompact K)
-    (hregular : ∀ x ∈ K, rationalStateDenominator M q (complexify x) ≠ 0) :
-    ∃ E : BoundedAnalyticField ((M + 1) + (q + 1) + 1),
-      E.value = rationalStateFunction M q ∧ E.domain ⊆ rationalStateDomain M q ∧
-        ∀ x ∈ K, complexify x ∈ E.domain := by
-  have hC := hK.image (complexify_continuous _)
-  have hCD : complexify '' K ⊆ rationalStateDomain M q := by
-    rintro _ ⟨x, hx, rfl⟩
-    exact hregular x hx
-  obtain ⟨O, hCO, hO, hb⟩ :=
-    Metric.exists_isOpen_isBounded_image_of_isCompact_of_forall_continuousAt hC
-      (fun x hx => (rationalStateFunction_analytic M q x (hCD hx)).continuousAt)
-  obtain ⟨L, hL⟩ := hb.exists_norm_le
-  refine ⟨{
-    domain := O ∩ rationalStateDomain M q
-    domain_open := hO.inter (rationalStateDomain_open M q)
-    value := rationalStateFunction M q
-    analytic := fun x hx => rationalStateFunction_analytic M q x hx.2
-    bound := max 1 L
-    bound_positive := zero_lt_one.trans_le (le_max_left _ _)
-    bounded := fun x hx => (hL _ ⟨x, hx.1, rfl⟩).trans (le_max_right _ _)
-    real_values := fun x _ => rationalStateFunction_real M q x },
-    rfl, fun _ hx => hx.2, fun x hx => ⟨hCO ⟨x, hx, rfl⟩, hregular x hx⟩⟩
-
-#print axioms rationalStateFunction_analytic
-#print axioms rationalStateFunction_arguments
-#print axioms exists_boundedRationalStateField
 
 end Hilbert16.ScalarSubdivision

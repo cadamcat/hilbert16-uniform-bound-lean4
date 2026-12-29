@@ -1,10 +1,6 @@
-import Hilbert16.CleanRoom.Calculus.PreparedCapCorrectionDisk
 import Hilbert16.CleanRoom.Calculus.PreparedCapLargeDisk
-import Hilbert16.CleanRoom.Calculus.PreparedEntireCapDisk
-import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
 /-! # The prepared disk of a capped free logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,7 +66,5 @@ theorem preparedLogDisk_add_capped {L g : ℂ → ℂ} {center : ℂ} {f next x 
       rw [mul_add]
       exact add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) (zero_le_one.trans nextLarge))
         (mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le_one.trans gapLarge))
-
-#print axioms preparedLogDisk_add_capped
 
 end Hilbert16.CleanRoom

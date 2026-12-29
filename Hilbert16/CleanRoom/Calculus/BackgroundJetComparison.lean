@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Comparison of controlled backgrounds at one column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,9 +77,5 @@ theorem controlledBackground_reference_derivative_le (A : ControlledPacketTests 
   rw [ref, show realJet 1 (fun u => (f u : ℂ)) = deriv (fun u => (f u : ℂ)) by simp [realJet],
     smooth.hasDerivAt.ofReal_comp.deriv, Complex.norm_real, Real.norm_eq_abs] at bound
   exact bound
-
-#print axioms controlledBackground_jetDifference_le
-#print axioms controlledBackground_difference_le
-#print axioms controlledBackground_reference_derivative_le
 
 end Hilbert16.CleanRoom

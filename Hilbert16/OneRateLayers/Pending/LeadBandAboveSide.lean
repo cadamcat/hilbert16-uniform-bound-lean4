@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 import Hilbert16.Separation.GoodPhase
 /-!

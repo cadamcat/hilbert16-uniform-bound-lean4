@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceRadiusKeys
-import Hilbert16.OrdinaryPacketPackages.Pending.SourceCutRadius
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -107,8 +89,5 @@ theorem coordinatePreplan_newLabel_fits (P : RealPacketField Tag F n b) (j : Fin
       · exact listed (keyDomain_mem_coordinateTransitionLists P.core t generated key)
       · exact (listed (keyBall_mem_coordinateTransitionLists P.core t generated)).trans
           (Metric.ball_subset_ball (keyRadius_three_le P.core _))
-
-#print axioms coordinatePreplan_newUse_fits
-#print axioms coordinatePreplan_newLabel_fits
 
 end Hilbert16.OrdinaryPacketPackages

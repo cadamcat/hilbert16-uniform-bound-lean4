@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Pending.GuardedPartMono
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.OwningSymbols.Pending.UnionReqMono
 import Hilbert16.OwningSymbols.Tails
+import Hilbert16.IndependentDerivatives.Pending.GuardedPartMono
 /-!
 # The preparation by a root tail is monotone
 

@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
 import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.Retest.PrefixSupport
 /-! # Restriction from a symbol's first band to an earlier depth
 
 Before a symbol starts, its root demand is fixed. Include the
@@ -21,7 +10,6 @@ for a request with no transitions before that band.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -99,9 +87,6 @@ theorem atEntry (le : r ≤ t) (h : I.AtEntry L t)
   · intro z mem fresh _
     have new : z ∉ L.transitions := fun old => fresh (R.transitions z old)
     exact R.project (h.transitions z mem new (later _ mem)) le id
-
-#print axioms project
-#print axioms atEntry
 
 end EarlierReserve
 

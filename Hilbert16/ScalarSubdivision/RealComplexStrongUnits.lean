@@ -1,12 +1,5 @@
 import Mathlib.Topology.MetricSpace.Thickening
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Interfaces.StrongUnitComplexExtension
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 /-! # Complex strong units with reality on their entire real domain -/
 
 noncomputable section
@@ -125,9 +118,5 @@ theorem PreparedFamily.realComplexStrongUnits {a N : ℕ} {C : Set (Space (a + 1
   exact realComplexStrongUnits_of_extension
     Hilbert16.Blueprint.Packages.strong_unit_complex_extension Q.unit hW hcube
     (fun i => (hu i).1) (fun i => (hu i).2)
-
-#print axioms argumentCube_dilation_room
-#print axioms realComplexStrongUnits_of_extension
-#print axioms PreparedFamily.realComplexStrongUnits
 
 end Hilbert16.ScalarSubdivision

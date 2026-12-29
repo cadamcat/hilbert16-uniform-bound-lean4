@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.LayerTransitionDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerRawValue
-import Hilbert16.Retest.FormalArray
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerPrefixUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerRawBeforeLeadingNode
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
 /-! # The unused zero child at a nonterminal layer cut
 
 Before the leading layer band the central passage remains the same.
@@ -38,7 +11,6 @@ After the leading band the zero extension of the prefix gives the
 same extraction. Both values are read on the supplied representatives.
 Source: `04-calculus.tex:1107–1137`, `05-elimination.tex:1038–1051`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -118,7 +90,5 @@ theorem layerCore_unused_nonterminal_germ (X : LayerChargeDescription Φ) (fit :
     · have nonempty : child.2 ≠ 0 := fun h => empty (zero.mp h)
       simp only [ite_eq_right empty, ite_eq_right nonempty] at left right ⊢
       exact ⟨left, right, Eventually.of_forall fun _ => rfl⟩
-
-#print axioms layerCore_unused_nonterminal_germ
 
 end Hilbert16.OneRateLayers

@@ -1,33 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
 import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFringes
-import Hilbert16.CleanRoom.Calculus.ScheduledGapCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNegative
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
 import Hilbert16.CleanRoom.Calculus.ScheduledSideCollar
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Retest.FormalArray
 /-! # The parent jet at a good collar in the induction on children
 
 The common delay accounts for all earlier bands at once. The
@@ -36,7 +10,6 @@ the nonnegative children.
 Source: `03-separation.tex:115–172,435–499,1335–1374`,
 `04-calculus.tex:494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -83,7 +56,5 @@ theorem priorCollar (regime : PacketRegimeWitness C) (read : AtlasFarReads V.cha
     within marks short wide (pay.2.2.1 empty) (pay.2.2.1 hw) (gapInventory_labels pay)
     (inside.trans (domains.coefficients true)) presence lead0 (earlierGaps estimates hw) tol
   exact ⟨B, H, price, common, fun i => bound i d.sign⟩
-
-#print axioms priorCollar
 
 end Hilbert16.CleanRoom.Route

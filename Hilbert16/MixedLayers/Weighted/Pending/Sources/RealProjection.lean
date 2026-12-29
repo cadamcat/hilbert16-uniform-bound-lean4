@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 /-! # Independent jets after taking real coordinates -/

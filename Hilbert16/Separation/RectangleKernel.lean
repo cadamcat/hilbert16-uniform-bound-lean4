@@ -152,7 +152,3 @@ theorem rectangleBoundaryIntegral_sub_inv_of_notMem {a b c d : ℝ} {w : ℂ}
       (⟨a, c⟩ : ℂ) (⟨b, d⟩ : ℂ) hdiff
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.rectangleBoundaryIntegral_inv_of_contains_zero
-#print axioms Hilbert16.Separation.rectangleBoundaryIntegral_sub_inv_of_mem
-#print axioms Hilbert16.Separation.rectangleBoundaryIntegral_sub_inv_of_notMem

@@ -1,40 +1,24 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.OneRateLayers.FlagAtlas
 import Hilbert16.OneRateLayers.FlagExtraction
+import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
+import Hilbert16.OneRateLayers.FlagAtlas
+import Hilbert16.OneRateLayers.Pending.FlagRealLogValue
+import Hilbert16.ExactZeroCharts.CentralLift
 import Hilbert16.OneRateLayers.Pending.ConstantCoeffExponent
 import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
 import Hilbert16.OneRateLayers.Pending.FlagFreeLogExp
 import Hilbert16.OneRateLayers.Pending.FlagLogAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagLogDependent
 import Hilbert16.OneRateLayers.Pending.FlagLogDomainOpen
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
 import Hilbert16.OneRateLayers.Pending.FlagRealBackgroundAnalytic
 import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
 import Hilbert16.OneRateLayers.Pending.FlagRealDomainOpen
 import Hilbert16.OneRateLayers.Pending.FlagRealLogDomain
-import Hilbert16.OneRateLayers.Pending.FlagRealLogValue
 import Hilbert16.OneRateLayers.Pending.FlagRealScalePos
 import Hilbert16.OneRateLayers.Pending.FlagReferenceCovered
 import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
 import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
 import Hilbert16.OneRateLayers.Pending.PrimitiveJetAnalytic
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-!
 # The chart part of a primitive flag atlas
 

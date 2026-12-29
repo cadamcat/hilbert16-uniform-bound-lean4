@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
+import Hilbert16.Blueprint.FlagCalculus.RawTaylorFibers
 import Hilbert16.Blueprint.FlagCalculus.JointUnknownJets
 import Hilbert16.Blueprint.FlagCalculus.LiftedOwningCoefficients
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorTensors
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.RawTaylorFibers
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Actual finite Taylor coefficients of original raw functions
 
@@ -141,59 +131,5 @@ def liftedRawOwningTaylorCoefficient : LiftedFunction Tag ((n + q) + k) where
   value := OwningRawTaylorRepresentative.value
   smooth := OwningRawTaylorRepresentative.smooth
   overlap := fun R T htag => R.overlap T htag
-
-/-- Actual original child and correction samples give an actual common
-coefficient representative, using only the finite enumerated factors. -/
-def rawOwningTaylorRepresentativeAt (lift : Tag) (v : ComplexSpace ((n + q) + k))
-    (raw : ∀ p : OwningRawTaylorIndex P C sign band oldPrefix g,
-      RepresentativeAt (C.raw sign (PacketLabel.child band oldPrefix (ofLex p.val.1).1)) lift v)
-    (increment : ∀ (p : OwningRawTaylorIndex P C sign band oldPrefix g)
-      (t : Fin p.val.2.length) (i : Fin q),
-      RepresentativeAt (liftedOwningCoefficient P sign band (ofLex (p.val.2.get t)).1 i) lift v) :
-    RepresentativeAt (liftedRawOwningTaylorCoefficient P C sign band oldPrefix g) lift v := by
-  let R : OwningRawTaylorRepresentative P C sign band oldPrefix g := {
-    lift := lift
-    raw := fun p => (raw p).representative
-    raw_lift := fun p => (raw p).same_lift
-    increment := fun p t i => (increment p t i).representative
-    increment_lift := fun p t i => (increment p t i).same_lift }
-  refine ⟨R, (R.mem_domain v).mpr (fun p => ⟨(raw p).contains, fun t i => (increment p t i).contains⟩), rfl⟩
-
-/-- The value is exactly the original unknown-derivative formula with
-its reciprocal factorial and fixed correction coefficients. Every input
-is independent; the outer root is substituted only afterward. -/
-theorem rawOwningTaylorRepresentativeAt_value (lift : Tag)
-    (y : ComplexSpace (n + k)) (x : ComplexSpace q)
-    (raw : ∀ p : OwningRawTaylorIndex P C sign band oldPrefix g,
-      RepresentativeAt (C.raw sign (PacketLabel.child band oldPrefix (ofLex p.val.1).1))
-        lift (ordinaryGraphInput y x))
-    (increment : ∀ (p : OwningRawTaylorIndex P C sign band oldPrefix g)
-      (t : Fin p.val.2.length) (i : Fin q),
-      RepresentativeAt (liftedOwningCoefficient P sign band (ofLex (p.val.2.get t)).1 i)
-        lift (ordinaryGraphInput y x)) :
-    (rawOwningTaylorRepresentativeAt P C sign band oldPrefix g lift (ordinaryGraphInput y x)
-      raw increment).value =
-        ∑ p : OwningRawTaylorIndex P C sign band oldPrefix g,
-          ∑ color : Fin p.val.2.length → Fin q,
-            ((1 / (p.val.2.length.factorial : ℂ)) * unknownWirtingerJet (List.ofFn color)
-              (fun u => (C.raw sign (PacketLabel.child band oldPrefix (ofLex p.val.1).1)).value
-                (raw p).representative (ordinaryGraphInput y u)) x) *
-              ∏ t, (increment p t (color t)).value := by
-  classical
-  change (∑ p : OwningRawTaylorIndex P C sign band oldPrefix g, _) = _
-  apply Finset.sum_congr rfl
-  intro p _
-  apply Finset.sum_congr rfl
-  intro color _
-  exact congrArg (fun a : ℂ => ((1 / (p.val.2.length.factorial : ℂ)) * a) *
-    ∏ t, (increment p t (color t)).value)
-      (originalUnknownJet_value _ (raw p).representative (List.ofFn color) y x (raw p).contains)
-
-#print axioms OwningRawTaylorRepresentative.domain_open
-#print axioms OwningRawTaylorRepresentative.smooth
-#print axioms OwningRawTaylorRepresentative.overlap
-#print axioms liftedRawOwningTaylorCoefficient
-#print axioms rawOwningTaylorRepresentativeAt
-#print axioms rawOwningTaylorRepresentativeAt_value
 
 end Hilbert16.Blueprint

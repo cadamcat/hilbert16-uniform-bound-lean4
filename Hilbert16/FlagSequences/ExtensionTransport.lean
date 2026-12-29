@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.Extensions
 /-!
 # Transport through exact flag extensions
@@ -70,9 +67,5 @@ theorem retained_ordinary_projection {m k n : ℕ} {F : FlagSignature m k}
       A.ordinary (D.subsequence q) := by
   ext i
   exact D.retained_values q i
-
-#print axioms composeFlagExtension
-#print axioms ordinaryCoordinateProjection
-#print axioms retained_ordinary_projection
 
 end Hilbert16.FlagSequences

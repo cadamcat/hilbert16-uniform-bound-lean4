@@ -1,49 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerLeafBridge
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomGerm
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomOpen
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationOrdinary
-import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
-import Hilbert16.OneRateLayers.Pending.LayerBoxRoomGerm
 import Hilbert16.OneRateLayers.Pending.LayerEvaluation
-import Hilbert16.OneRateLayers.Pending.LayerExponentPos
-import Hilbert16.OneRateLayers.Pending.LayerRoomOpen
-import Hilbert16.OneRateLayers.Pending.LayerValueAnalytic
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # The terminal coefficients of the extracted layer array
 -/
@@ -65,26 +20,6 @@ private theorem lfa_matches_bound {C : RealFlagCoordinates F n b} {E : FlagChart
     ∃ N : ℕ, ∀ β : Fin P.count → ℕ, P.Matches m le_rfl ν β → β i ≤ N := by
   obtain ⟨N, hN⟩ := ((P.matches_finite m le_rfl ν).image fun β => β i).bddAbove
   exact ⟨N, fun β hβ => hN (Set.mem_image_of_mem _ hβ)⟩
-
-/-- The charge filter: a formal term whose charge differs from the floor charge of the exponent has
-zero coefficient at that exponent. Source: `07-regular.tex:433–503`. -/
-private theorem lfa_term_zero_of_charge (X : LayerChargeDescription Φ) {C : LayerCertificate K S}
-    (word : List (Fin a)) (A : PrimitiveFlagMap (.layer S C) D) (ν : Space m) (p q r : ℕ)
-    (hne : p + q ≠ layerCharge A ν) :
-    (formalDecay D (A.clockExpression 0) ^ p *
-        (formalClock D (A.clockExpression 0) * formalDecay D (A.clockExpression 0)) ^ q *
-          Ring.inverse (formalClock D (A.clockExpression 0)) ^ r).coeff (exponentOfCoordinates m ν) = 0 := by
-  have hA : layerLeadCoeff A ≠ 0 := (layerLeadCoeff_pos A).ne'
-  apply (layer_flagEvaluation X C word A).2.2.2.2 p q r ν
-  intro h
-  apply hne
-  unfold layerCharge
-  rw [dif_pos (layerLeadNode A).isLt]
-  have hx : ν ⟨(layerLeadNode A).val, (layerLeadNode A).isLt⟩ / layerLeadCoeff A = (p + q : ℕ) := by
-    rw [show ν ⟨(layerLeadNode A).val, (layerLeadNode A).isLt⟩ = ν (layerLeadNode A) from rfl, h]
-    push_cast
-    field_simp
-  rw [hx, Nat.floor_natCast]
 
 open Classical in
 /-- Band-`m` extraction when every small argument is early: the matching sum of Taylor coefficients
@@ -1474,6 +1409,5 @@ theorem layerExtractedArray_coeff_eq (X : LayerChargeDescription Φ) (C : LayerC
   rw [hLHS, hLHS2]
   exact (Finset.sum_congr rfl fun j _ =>
     lfa_slice X hC word A ν (layerCharge A ν) j hbY).trans hRHS.symm
-
 
 end Hilbert16.OneRateLayers

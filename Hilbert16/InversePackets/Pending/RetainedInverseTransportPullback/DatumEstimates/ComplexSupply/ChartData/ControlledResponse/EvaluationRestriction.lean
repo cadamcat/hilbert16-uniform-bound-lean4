@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketRealizations
 /-! # Restricting full evaluations to smaller rooms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 open Set Hilbert16.Blueprint
@@ -55,8 +50,6 @@ def restrictPacketFlagEvaluation {Tag : Type} {m n k : ℕ} {F : FlagSignature m
     exact E.logarithm_identity sign j l z (hdomain sign j hz)
   cutoffDomain := E.cutoffDomain
   cutoff := fun c => restrictLiftedEvaluation subset_rfl hinput (E.cutoff c)
-
-#print axioms restrictPacketFlagEvaluation
 
 /-- Full evaluations restrict along unchanged independent inputs and retained
 band determinations; all raw, terminal and cutoff lifts persist.

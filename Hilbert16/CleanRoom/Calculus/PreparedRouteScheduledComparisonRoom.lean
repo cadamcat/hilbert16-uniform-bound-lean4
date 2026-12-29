@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFreeComponent
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRoomIn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.Root
 /-! # A common room for the lifted expressions and the earlier positions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,10 +86,5 @@ theorem component_room (same : p.SameStage sub compare) (uncut : E.NoCut) (refin
       simp only [project, Fin.append_right, p.originalFree i]
       exact hx.2 i
   exact convex.isPreconnected.subset_connectedComponentIn here inside
-
-#print axioms component_open
-#print axioms component_readings
-#print axioms project_dist
-#print axioms component_room
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

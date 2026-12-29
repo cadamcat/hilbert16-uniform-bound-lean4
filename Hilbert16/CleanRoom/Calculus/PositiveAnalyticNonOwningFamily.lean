@@ -1,40 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.PolynomialSubstitutionJets
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderComposition
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFiberSums
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticJetBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningAt
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenterBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitBounds
-import Hilbert16.CleanRoom.IndependentRemainder
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFiberSums
 /-! # The non-owning transitions of the analytic output on a controlled family
 
 At a prefix of a band, the output's transition has one finite truncation, the source truncation
@@ -47,7 +12,6 @@ transitions are requested at a budget that exceeds the requested one by the grow
 longest completed word of the prefix.
 Source: `03-separation.tex:132–147`; `04-calculus.tex:245–313,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -712,9 +676,5 @@ theorem nonowning_uniformTransition (H : RegularOperation A B) (rm : Room A H.do
     _ = Kout * Real.exp (-M * Tsc) := by
         rw [hKoutdef]
         ring
-
-#print axioms scale_numerics
-#print axioms nonowningLossRate_eq
-#print axioms nonowning_uniformTransition
 
 end Hilbert16.CleanRoom.PositiveAnalytic

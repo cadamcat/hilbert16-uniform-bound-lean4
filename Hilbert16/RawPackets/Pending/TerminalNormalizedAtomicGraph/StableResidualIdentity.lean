@@ -1,17 +1,10 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.LocalAnalyticFlow
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.TerminalModels.RealFactorCharts
-import Hilbert16.TerminalModels.StableKernel
-import Hilbert16.TerminalModels.StableRealField
 /-! # Exact independent reconstruction from residual stable flows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

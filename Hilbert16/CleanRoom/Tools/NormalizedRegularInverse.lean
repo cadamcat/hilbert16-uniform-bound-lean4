@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Tools.BoundedCurveComposition
-import Hilbert16.CleanRoom.Tools.SinglePartJet
 /-! # The transverse normalized jet of a regular inverse coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -106,7 +104,5 @@ theorem normalized_regular_inverse_jets (f : A → ℝ) (g : ℕ → ℝ → A) 
     apply (div_eq_iff ha).mpr
     rw [jet]
     ring
-
-#print axioms normalized_regular_inverse_jets
 
 end Hilbert16.CleanRoom

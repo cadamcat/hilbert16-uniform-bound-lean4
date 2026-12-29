@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularScheduledRoomTransport
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledFiniteLabelChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledFinitePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # One box and one set of caps for the finite derivative calculation
 
 After selection take the intersection of the finitely many ordinary
@@ -29,7 +7,6 @@ ceilings. Every earlier join is then held at its exact angle.
 Source: `03-separation.tex:91–112,142–147,191–205,1053–1115`;
 `04-calculus.tex:34–77,223–241,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -240,9 +217,5 @@ theorem FiniteLabelChoices.exists_fittedSchedule {seed : P.Answer} {ell : Space 
     change (P'.working (map old)).maximumJoinEpsilon j ≤ limit j
     rw [chosen]
     exact (min_le_right _ _).trans (withinLimit j)
-
-#print axioms FinitePhasePrefix.onWindow
-#print axioms FiniteLabelChoices.onWindow
-#print axioms FiniteLabelChoices.exists_fittedSchedule
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

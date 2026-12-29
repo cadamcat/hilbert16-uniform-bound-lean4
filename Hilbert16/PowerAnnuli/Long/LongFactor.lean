@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.LayerSpec
 /-!
 # The factor of a long power passage
@@ -153,8 +150,5 @@ theorem longFactor_realValue (F : BoundedAnalyticField (k + r + 1)) (e : ℝ) (�
   show (Complex.exp ((e : ℂ) * lfZ r k _) * F.value (lfArgs β _)).re = _
   rw [hargs, hz, ← Complex.ofReal_mul, ← Complex.ofReal_exp, Complex.re_ofReal_mul]
   rfl
-
-#print axioms longFactor
-#print axioms longFactor_realValue
 
 end Hilbert16.PowerAnnuli

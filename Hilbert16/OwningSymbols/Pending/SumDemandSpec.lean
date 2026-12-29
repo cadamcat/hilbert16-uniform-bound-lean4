@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 import Hilbert16.OwningSymbols.Pending.SummandRequests
 import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
 /-!
 # The demand of a sum tail
 
@@ -60,27 +47,6 @@ private theorem max_raise_union (x y w : ℝ) :
     · exact le_trans (le_max_left y w) (le_max_right (max x w) (max y w))
     · exact le_trans (le_max_right x w) (le_max_left (max x w) (max y w))
 
-open Classical in
-private theorem tailRequested_prefix {p : Fin m} {π : Space p.val}
-    {R : PacketRequest m n k b} (hR : PrefixTailRequest p π R) :
-    PrefixTailRequest p π (tailRequested p π R) := by
-  refine ⟨?_, hR.2⟩
-  intro sign α hα
-  rcases Finset.mem_union.mp hα with hα | hα
-  · exact hR.1 sign α hα
-  · rcases Finset.mem_insert.mp hα with hα | hα
-    · have hsign : sign = true := congrArg Prod.fst hα
-      have hlabel : α = ⟨p.castSucc, π⟩ := congrArg Prod.snd hα
-      subst hsign
-      subst hlabel
-      simp [Fin.val_castSucc]
-    · have hα := Finset.mem_singleton.mp hα
-      have hsign : sign = false := congrArg Prod.fst hα
-      have hlabel : α = ⟨p.castSucc, π⟩ := congrArg Prod.snd hα
-      subst hsign
-      subst hlabel
-      simp [Fin.val_castSucc]
-
 private theorem tailRequested_loose (p : Fin m) (π : Space p.val)
     (R : PacketRequest m n k b) :
     RequestControlsLoose (tailRequested p π R) R where
@@ -114,21 +80,6 @@ private theorem tailRequested_growthExtension {p : Fin m} {π : Space p.val}
   rcases Finset.mem_union.mp hx with hx | hx
   · exact Finset.mem_union_left _ (hl hx)
   · exact Finset.mem_union_right _ hx
-
-open Classical in
-private theorem unionReq_zeroPrefix {p : Fin m} {π : Space p.val}
-    {X Y : PacketRequest m n k b} (hX : ZeroPrefixTailRequest p π X)
-    (hY : ZeroPrefixTailRequest p π Y) :
-    ZeroPrefixTailRequest p π (unionReq X Y) := by
-  refine ⟨?_, ?_⟩
-  · intro sign α hα
-    rcases Finset.mem_union.mp hα with hα | hα
-    · exact hX.1 sign α hα
-    · exact hY.1 sign α hα
-  · intro t ht
-    rcases List.mem_append.mp ht with ht | ht
-    · exact hX.2 t ht
-    · exact hY.2 t ht
 
 private theorem unionReq_guarded {X Y : PacketRequest m n k b}
     (hX : TailUsesGuarded X) (hY : TailUsesGuarded Y) :

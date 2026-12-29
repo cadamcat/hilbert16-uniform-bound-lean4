@@ -1,5 +1,4 @@
 import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
-import Hilbert16.ScalarSubdivision.RationalJetNonvanishing
 /-! # Stability of the lower inner jets under a small drift -/
 
 noncomputable section
@@ -91,10 +90,5 @@ theorem inner_polynomial_jet_lower_bound_stable
     simpa only [Complex.norm_real, Real.norm_eq_abs] using abs_le.mpr ht
   exact (inner_perturbation_jet_distance n (innerMonicPolynomial d) E β (t : ℂ)
     htH hE hsmall).trans hbudget
-
-#print axioms finite_jet_lower_bound_of_close
-#print axioms linear_drift_jet_bound
-#print axioms inner_perturbation_jet_distance
-#print axioms inner_polynomial_jet_lower_bound_stable
 
 end Hilbert16.ScalarSubdivision

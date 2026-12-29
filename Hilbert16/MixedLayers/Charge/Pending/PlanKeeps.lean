@@ -1,30 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.InnerBox
 import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.Retest.FormalArray
 /-! # Kept rooms of the charge-chart plans -/
 
 noncomputable section
@@ -101,54 +79,6 @@ private theorem mem_leafComponentRoom_of {Tag : Type} {F : FlagSignature m k}
     by_cases h : l.2.1 = Fin.last m
     · rw [dif_pos h]
       exact hlab l hl h
-    · rw [dif_neg h]
-      exact Set.mem_univ _
-
-/-- The connected component of the germ point in an open set meeting an open set is open and
-contains the germ point. -/
-private theorem comp_open_mem_factor {n : ℕ} {b : Space n} {D U : Set (ComplexSpace n)}
-    (hD : IsOpen D) (hU : IsOpen U) (hb : (fun j => (b j : ℂ)) ∈ D)
-    (hbU : (fun j => (b j : ℂ)) ∈ U) :
-    IsOpen (connectedComponentIn (D ∩ U) (fun j => (b j : ℂ))) ∧
-      (fun j => (b j : ℂ)) ∈ connectedComponentIn (D ∩ U) (fun j => (b j : ℂ)) :=
-  ⟨(hD.inter hU).connectedComponentIn, mem_connectedComponentIn ⟨hb, hbU⟩⟩
-
-/-- The connected terminal coefficient room of a request inside an open set around the germ point
-is an open neighbourhood of the germ point. -/
-private theorem leafComponentRoom_isOpen_mem {Tag : Type} {F : FlagSignature m k}
-    (A : PacketAtlas Tag F n b) (W : PacketRequest m n k b) {U : Set (ComplexSpace n)}
-    (hU : IsOpen U) (hb : (fun j => (b j : ℂ)) ∈ U) :
-    IsOpen (leafComponentRoom A W U) ∧ (fun j => (b j : ℂ)) ∈ leafComponentRoom A W U := by
-  unfold leafComponentRoom
-  refine ⟨IsOpen.inter (Set.Finite.isOpen_biInter (List.finite_toSet W.domainUses)
-      (fun u _ => ?_)) (isOpen_biInter_finset (fun l _ => ?_)),
-    ⟨Set.mem_iInter₂.mpr (fun u _ => ?_), Set.mem_iInter₂.mpr (fun l _ => ?_)⟩⟩
-  · try dsimp only
-    by_cases h : u.label.1 = Fin.last m
-    · rw [dif_pos h]
-      exact (comp_open_mem_factor (A.coefficient u.sign (leafExponent u.label h)).domain_open hU
-        (A.coefficient u.sign (leafExponent u.label h)).contains_germ hb).1
-    · rw [dif_neg h]
-      exact isOpen_univ
-  · try dsimp only
-    by_cases h : l.2.1 = Fin.last m
-    · rw [dif_pos h]
-      exact (comp_open_mem_factor (A.coefficient l.1 (l.2.terminalExponent h)).domain_open hU
-        (A.coefficient l.1 (l.2.terminalExponent h)).contains_germ hb).1
-    · rw [dif_neg h]
-      exact isOpen_univ
-  · try dsimp only
-    by_cases h : u.label.1 = Fin.last m
-    · rw [dif_pos h]
-      exact (comp_open_mem_factor (A.coefficient u.sign (leafExponent u.label h)).domain_open hU
-        (A.coefficient u.sign (leafExponent u.label h)).contains_germ hb).2
-    · rw [dif_neg h]
-      exact Set.mem_univ _
-  · try dsimp only
-    by_cases h : l.2.1 = Fin.last m
-    · rw [dif_pos h]
-      exact (comp_open_mem_factor (A.coefficient l.1 (l.2.terminalExponent h)).domain_open hU
-        (A.coefficient l.1 (l.2.terminalExponent h)).contains_germ hb).2
     · rw [dif_neg h]
       exact Set.mem_univ _
 
@@ -247,5 +177,3 @@ theorem plan_keeps (R₀ R' : PacketRequest m n k b)
 end MixedChargeChart
 
 end Hilbert16.MixedLayers
-
-#print axioms Hilbert16.MixedLayers.MixedChargeChart.plan_keeps

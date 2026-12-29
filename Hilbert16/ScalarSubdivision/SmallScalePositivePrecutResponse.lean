@@ -1,47 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientIndexWeights
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalNumeratorNonvanishing
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PrecutCoefficientAnnuli
-import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
-import Hilbert16.ScalarSubdivision.PrecutOuterGeometry
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PureTimeContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.SmallScaleContactAnnuli
-import Hilbert16.ScalarSubdivision.SmallScaleContactCharts
-import Hilbert16.ScalarSubdivision.SmallScaleInnerOuter
 import Hilbert16.ScalarSubdivision.SmallScalePositiveAnnuli
 /-! # Small-scale responses from the fixed full-branch rooms -/
 
@@ -63,18 +19,6 @@ theorem coefficientCorrectionStateWeight_cast
           (Finset.univ.erase (0 : Fin (q0 + 1))).card)) h) j) := by
   subst h
   rfl
-
-/-- State powers agree when two profile indices have the same value
-and both bounds are the profile count. -/
-theorem ScalarProfiles.statePower_cast_nat {a : ℕ} (X : ScalarProfiles a) {n0 n1 : ℕ}
-    (h0 : n0 = X.count) (h1 : n1 = X.count) (i0 : Fin n0) (i1 : Fin n1)
-    (hv : (i0 : ℕ) = (i1 : ℕ)) :
-    (X.statePower (Fin.cast h0 i0) : ℝ) = (X.statePower (Fin.cast h1 i1) : ℝ) := by
-  apply congrArg
-  apply congrArg
-  apply Fin.ext
-  rw [Fin.val_cast, Fin.val_cast]
-  exact hv
 
 variable {d a M q m n : ℕ} {A : PolynomialFieldFamily d a}
     {s : ScalarBoxState A} {θ : ℝ}
@@ -345,92 +289,6 @@ theorem exists_smallScalePositive_of_signed_baseline_all
   dsimp only at happ
   exact happ hmem
 
-/-- The signed baseline family is the missing hypothesis of the small
-positive annulus-or-rank split. Source: 09-subdivision.tex:467–493,540–583. -/
-theorem exists_smallScalePositive_of_signed_baseline
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    (hsub : s.piece.region ⊆ s.piece.region)
-    (hcoord : s.piece.coordinate = s.piece.coordinate)
-    (hscalar : s.piece.scalar = s.piece.scalar)
-    (η₀ : ℝ) {ρ₀ : ℝ}
-    (D : RationalDiskData ((R.restrictTo hsub hcoord hscalar).signedNear C.center η₀
-      (stateSign_sign true)) ρ₀)
-    (hN : ∀ x ∈ (signedNearCenterPiece s.piece C.center η₀ (stateSign_sign true)).region,
-      ((R.restrictTo hsub hcoord hscalar).signedNear C.center η₀ (stateSign_sign true)).numerator
-        (clockBasePoint (signedNearCenterPiece s.piece C.center η₀
-          (stateSign_sign true)) x) ≠ 0)
-    (cell : OpenClockCell F.partition)
-    (E : RealComplexStrongUnits (F.prepared cell.val).unit)
-    (r : Fin (max M q + 1)) (hr : r.val = n + 1)
-    {η δKernel δTime δProfile : ℝ} (hη : 0 < η) (hη1 : η ≤ 1)
-    (hδKernel : 0 < δKernel) (hηδ : η ≤ δKernel)
-    (hδTime : 0 < δTime) (hδProfile : 0 < δProfile)
-    (hδTime_le : δTime ≤ δProfile)
-    (hn : 0 < n) (hselected : n + 1 ≤ s.box.order) (hη₀ : 0 < η₀)
-    {ε : ℝ}
-    (weights : Fin ((F.signedNormalizedProjection cell.val true).argumentCount +
-      ((Finset.univ.erase r).card +
-        (Finset.univ.erase (0 : Fin (q + 1))).card)) → ℝ)
-    (roomS : CoefficientScalarRoom
-      (F.signedNormalizedProjection_units cell.val true E)
-      (scaledCoefficientCorrectionData (max M q) q r)
-      (F.signedNormalizedProjection cell.val true).argumentExponent
-      (ordinaryPureData (F.signedNormalizedProjection cell.val true).argumentCoefficient
-        (F.signedNormalizedProjection cell.val true).argumentExponent)
-      weights ε δProfile)
-    (hweights : ∀ j, weights j =
-      ((preparedCoefficientCorrectionProfiles (D.normalizedData hN)
-        (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ true D hN cell.val) r).statePower
-        j : ℝ))
-    {S0 : Set (Space (F.prepared cell.val).argumentCount)}
-    (roomK : CoefficientKernelRoom
-      (F.signedNormalizedProjection_units cell.val true E)
-      (scaledCoefficientCorrectionData (max M q) q r)
-      (preparedExponentClockPower (F.signedNormalizedProjection cell.val true) r : ℝ)
-      (fun i => ((F.signedNormalizedProjection cell.val true).argumentExponent i : ℝ))
-      (preparedMixedClockPower (F.signedNormalizedProjection cell.val true) r)
-      (coefficientContactStateWeight (max M q) q r) S0 ε δKernel)
-    {ρ : ℝ} (D0 : RationalDiskData R ρ)
-    (hN0 : ∀ x ∈ s.piece.region, R.numerator (clockBasePoint s.piece x) ≠ 0)
-    (hroom : ∀ v ∈ C.center.base, |C.center.center v| < ρ)
-    (hbase0 : C.center.base ⊆ D0.base)
-    (hηρ : η₀ ≤ ρ / 4)
-    (hN' : ∀ x ∈ (signedNearCenterPiece s.piece C.center η₀ (stateSign_sign true)).region,
-      (R.signedNear C.center η₀ (stateSign_sign true)).numerator
-        (clockBasePoint (signedNearCenterPiece s.piece C.center η₀
-          (stateSign_sign true)) x) ≠ 0)
-    (hmem : let L := signedNearCenterPiece s.piece C.center η₀ (stateSign_sign true)
-      let N := F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ true D hN cell.val
-      let T := preparedClockPiece L (F.partition.definableCell cell.val) cell.property N
-      ∀ (H δScale ηSmall : ℝ),
-        let O := smallScaleOuterPiece C.positiveCenterPiece
-          (F.partition.definableCell cell.val) cell.property (F.prepared cell.val)
-          (RegularCriticalBranch.radiusIndex n
-            (signedNormalizationCount M q + (signedNormalizationCount M q + m)))
-          (H := H) δScale ηSmall
-        ∀ (j : Fin N.argumentCount) (c : ℝ),
-          let baseline := fun p : Space a =>
-            c * contactScale (N.argumentCoefficient j p) (N.argumentExponent j : ℝ)
-          ∀ x ∈ (intersectScalarPiece
-            (pureTimeContactPiece T (N.argumentDefinable j) (N.argumentExponent j) c η) O).region,
-            preparedCoefficientContactBaseline (D.normalizedData hN) N baseline
-              (fun i => x (Fin.castAdd 2 i)) ∈ S0) :
-    ∃ δ ηSmall : ℝ, 0 < δ ∧ 0 < ηSmall ∧
-      ((∀ v ∈ F.partition.cell cell.val, C.radius v = 0) ∨
-        ∃ Rsub : ScalarPieceSubdivision
-            (smallScalePositivePiece C.positiveCenterPiece
-              (F.partition.definableCell cell.val) cell.property (F.prepared cell.val)
-              (RegularCriticalBranch.radiusIndex n
-                (signedNormalizationCount M q + (signedNormalizationCount M q + m)))
-              δ ηSmall),
-          ∀ j, terminalScalarPiece (Rsub.piece j) ε ∨
-            ∃ t : ScalarBoxState A, t.piece = Rsub.piece j ∧ t.rank < s.rank) := by
-  obtain ⟨δ, ηSmall, hδ, hηSmall, Rsub, hRsub⟩ :=
-    exists_smallScalePositive_of_signed_baseline_all F hsub hcoord hscalar η₀ D hN
-      cell E r hr hη hη1 hδKernel hηδ hδTime hδProfile hδTime_le hn hselected hη₀
-      weights roomS hweights roomK D0 hN0 hroom hbase0 hηρ hN' hmem
-  exact ⟨δ, ηSmall, hδ, hηSmall, Or.inr ⟨Rsub, hRsub⟩⟩
-
 theorem exists_smallScalePositive_prepared_response_all
     (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
     {ρ η₀ : ℝ} (D0 : RationalDiskData R ρ)
@@ -519,41 +377,5 @@ theorem exists_smallScalePositive_prepared_response_all
     (strong cell.val) r hr hcontactη hcontactη_one hδProfile hcontactη_kernel
     hδTime hδProfile hδTimeProfile hn hselected hη₀
     weights roomS hweights roomK D0 hN0 hroom hbase0 hηρ hNraw hmem
-
-/-- The full preparation fixes scalar and contact rooms before displacement;
-the far-child baseline family then supplies the small positive response.
-Source: 09-subdivision.tex:467–493,540–583,563–571. -/
-theorem exists_smallScalePositive_prepared_response
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    {ρ η₀ : ℝ} (D0 : RationalDiskData R ρ)
-    (hN0 : ∀ x ∈ s.piece.region, R.numerator (clockBasePoint s.piece x) ≠ 0)
-    (hroom : ∀ v ∈ C.center.base, |C.center.center v| < ρ)
-    (hbase0 : C.center.base ⊆ D0.base)
-    (hη₀ : 0 < η₀) (hηρ : η₀ ≤ ρ / 4)
-    (cell : OpenClockCell F.partition)
-    (r : Fin (max M q + 1)) (hr : r.val = n + 1)
-    (hn : 0 < n) (hselected : n + 1 ≤ s.box.order)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ ηSmall : ℝ, 0 < δ ∧ 0 < ηSmall ∧
-      ((∀ v ∈ F.partition.cell cell.val, C.radius v = 0) ∨
-        ∃ D : ScalarPieceSubdivision
-            (smallScalePositivePiece C.positiveCenterPiece
-              (F.partition.definableCell cell.val) cell.property (F.prepared cell.val)
-              (RegularCriticalBranch.radiusIndex n
-                (signedNormalizationCount M q + (signedNormalizationCount M q + m)))
-              δ ηSmall),
-          ∀ j, terminalScalarPiece (D.piece j) ε ∨
-            ∃ t : ScalarBoxState A, t.piece = D.piece j ∧ t.rank < s.rank) := by
-  obtain ⟨δ, ηSmall, hδ, hηSmall, D, hD⟩ :=
-    exists_smallScalePositive_prepared_response_all F D0 hN0 hroom hbase0 hη₀ hηρ
-      cell r hr hn hselected hε
-  exact ⟨δ, ηSmall, hδ, hηSmall, Or.inr ⟨D, hD⟩⟩
-
-#print axioms signed_correction_stateWeight_eq_profile
-#print axioms signedChoice_farChild_pureTime_baseline
-#print axioms exists_smallScalePositive_of_signed_baseline_all
-#print axioms exists_smallScalePositive_of_signed_baseline
-#print axioms exists_smallScalePositive_prepared_response_all
-#print axioms exists_smallScalePositive_prepared_response
 
 end Hilbert16.ScalarSubdivision

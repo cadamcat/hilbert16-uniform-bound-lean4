@@ -102,8 +102,4 @@ theorem exists_dominant_numeratorTerm {N : ℕ} (c : Fin (N + 1) → ℝ)
   intro hz
   simp [numeratorTerm, hz] at hr
 
-#print axioms numeratorTerm_ratio
-#print axioms exists_dominant_weight
-#print axioms exists_dominant_numeratorTerm
-
 end Hilbert16.ScalarSubdivision

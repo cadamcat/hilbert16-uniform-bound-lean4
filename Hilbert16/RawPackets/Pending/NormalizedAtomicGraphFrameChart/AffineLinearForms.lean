@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearArguments
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
 /-! # Exact primary linear forms on retained real charts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

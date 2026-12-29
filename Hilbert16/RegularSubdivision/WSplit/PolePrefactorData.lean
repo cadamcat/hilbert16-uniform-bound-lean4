@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
 import Hilbert16.RegularSubdivision.WSplit.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinableComplexProductsGoal
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleGeometry
 import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.TranslatedPoleProducts
+import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
 /-! # Finite denominator prefactors retained before joint preparation -/
 
 noncomputable section
@@ -159,20 +130,6 @@ theorem preparedPoleBandWithPrefactors_of_products_w {m : ℕ}
   preparedPoleBand_w f F j i _
     (poleBandRetainedData_definable_of_products_w hProducts F j i earlier hearlier)
 
-theorem poleBandPrefactor_definable_w
-    (F : RegularPolynomialFactorizations_w g) (j : OpenPoleBand_w F)
-    (i : Fin (poleBandCenterCount_w F j) × Bool) (large : Fin (F.degree j.val) → Bool) :
-    GloballySubanalyticOn (F.base j.val) (fun v => (poleBandPrefactor_w F j i large v).re) :=
-  poleBandPrefactor_definable_of_products_w definable_complex_products F j i large
-
-theorem poleBandRetainedData_definable_w {m : ℕ}
-    (F : RegularPolynomialFactorizations_w g) (j : OpenPoleBand_w F)
-    (i : Fin (poleBandCenterCount_w F j) × Bool) (earlier : Fin m → Space (a + 1) → ℝ)
-    (hearlier : ∀ k, GloballySubanalyticOn (F.base j.val) (earlier k))
-    (k : Fin (poleBandPrefactorCount_w F j + (1 + m))) :
-    GloballySubanalyticOn (F.base j.val) (poleBandRetainedData_w F j i earlier k) :=
-  poleBandRetainedData_definable_of_products_w definable_complex_products F j i earlier hearlier k
-
 theorem preparedPoleBandWithPrefactors_w {m : ℕ}
     (f : PolyFamily_w (a + 1))
     (F : RegularPolynomialFactorizations_w g) (j : OpenPoleBand_w F)
@@ -180,12 +137,5 @@ theorem preparedPoleBandWithPrefactors_w {m : ℕ}
     (hearlier : ∀ k, GloballySubanalyticOn (F.base j.val) (earlier k)) :
     Nonempty (PreparedPoleBand_w f F j i (poleBandRetainedData_w F j i earlier)) :=
   preparedPoleBandWithPrefactors_of_products_w definable_complex_products f F j i earlier hearlier
-
-#print axioms poleBandPrefactor_definable_of_products_w
-#print axioms poleBandRetainedData_denominator_w
-#print axioms preparedPoleBandWithPrefactors_of_products_w
-#print axioms poleBandPrefactor_definable_w
-#print axioms poleBandRetainedData_definable_w
-#print axioms preparedPoleBandWithPrefactors_w
 
 end Hilbert16.ScalarSubdivision

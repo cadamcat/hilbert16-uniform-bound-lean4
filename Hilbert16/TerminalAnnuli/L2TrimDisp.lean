@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ClockBounds
 import Hilbert16.TerminalAnnuli.L2DispBound
-import Hilbert16.TerminalAnnuli.L2Displacement
-import Hilbert16.TerminalAnnuli.L2EndSum
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Subinterval displacements are uniformly `O(ε)`
 
@@ -69,7 +61,5 @@ theorem l2_sub_disp_le (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
   have hC₀ : 0 ≤ |A0| * K := mul_nonneg (abs_nonneg _) hK
   have hC₁ : 0 ≤ 2 / (m / 2) := by positivity
   exact displacement_Oε_arith _ _ _ _ _ _ _ hC₀ hC₁ hS1 hS2 hdisp
-
-#print axioms l2_sub_disp_le
 
 end Hilbert16.TerminalAnnuli

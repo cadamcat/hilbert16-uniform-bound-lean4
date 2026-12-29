@@ -1,14 +1,5 @@
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.ExtractBridge
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TermTransition
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TransitionEarly
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagTransition
 /-! # The transition of one prefactor term with early perturbations -/
 
 noncomputable section

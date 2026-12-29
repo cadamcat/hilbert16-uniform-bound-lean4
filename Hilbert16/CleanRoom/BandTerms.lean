@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # Current scales on two corresponding determinations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -96,10 +86,6 @@ theorem owning (C : PacketCore T F n b) (sign : Bool) (j : Fin m)
     (slot : ComplexDerivativeSlot (n+k)) :
     HasTerms C sign j.castSucc (owningDerivativeFunction C sign j slot) :=
   ⟨[], fun _ _ _ h _ => h.owning slot⟩
-
-#print axioms scale
-#print axioms monomial
-#print axioms owning
 
 end HasTerms
 end Hilbert16.CleanRoom.Calculation

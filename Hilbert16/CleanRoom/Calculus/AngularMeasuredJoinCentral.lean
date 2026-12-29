@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
+import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
 import Hilbert16.CleanRoom.Calculus.AbsoluteCentralJoinRatios
 import Hilbert16.CleanRoom.Calculus.AngularJoinBaseline
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.GapDynamics
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
 /-! # Source ratios with a fixed clock allowance
 
 The source cost is compared on the same readiness inventory. The real
 floors and the size constraints on the target use only rate and gap
 comparisons. Source: `03-separation.tex:521–795,1335–1427`.
 -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -559,33 +537,5 @@ theorem exists_bounded_central_slope_ratio_join_baseline_of_window_absolute_with
     _ ≤ _ := by
       simpa only [one_mul] using
         join_baseline_ratio_core_absolute (σ := 1) B ht hmech hz hnz herrz herrBz hfp6 htp hΔZ hΦ0 hcond₁ hcond₂
-
-
-/-- The selected-join baseline with its original comparison factor. -/
-theorem exists_bounded_central_slope_ratio_join_baseline_of_window_absolute_clockWithin (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G)
-    (far : CoupledFarThreshold G) {v : ℝ}
-    (farClock : ClockValuesAtMost far.threshold v) (proxyClock : ClockValuesAtMost B.far.threshold v) :
-    ∀ ρ low high : ℝ, 0 < ρ → 0 < low → low ≤ high →
-      ∃ H : CoupledFarThreshold G, ClockValuesAtMost H.threshold v ∧
-        (∀ i u, H.threshold.Ready (A.test i).path u → far.threshold.Ready (A.test i).path u) ∧
-        ∀ i (hp : 0 < p.val) a, a ∈ centralCoupledTargets B i →
-          H.threshold.Ready (A.test i).path a.re →
-          low ≤ precedingSlope (A.test i).path p hp a.re →
-          precedingSlope (A.test i).path p hp a.re ≤ high →
-          ∀ sourceSign q z, z ∈ coupledDomain (B.narrowing i).geometry sourceSign p →
-            ((G.packet i sourceSign).source q).value z ≠ 0 → ρ * B.x i a ≤ B.x i z →
-            ∀ (t : Fin m) (ht : t < (G.packet i sourceSign).sourceBand q),
-            ((G.packet i sourceSign).source q).mechanism = .join t ht →
-            boundedCentralJoinFactor 1 B.comparison ρ high (∑ j, Q.epsilon j) *
-              Real.exp (precedingGap (A.test i).path p hp a.re) /
-              precedingGapSpeed (A.test i).path p hp a.re * B.x i z ≤
-                (A.test i).path.joinCost t z.re := by
-  simpa only [ite_self, one_mul] using
-    exists_bounded_central_slope_ratio_join_baseline_of_window_absolute_withOlderFactor_clockWithin G Q B far farClock proxyClock one_pos
-      (fun _ _ _ _ _ _ h => Real.one_le_exp (by linarith))
-
-#print axioms exists_bounded_central_slope_ratio_join_baseline_of_window_absolute_withOlderFactor_clockWithin
-#print axioms exists_bounded_central_slope_ratio_join_baseline_of_window_absolute_clockWithin
 
 end Hilbert16.CleanRoom

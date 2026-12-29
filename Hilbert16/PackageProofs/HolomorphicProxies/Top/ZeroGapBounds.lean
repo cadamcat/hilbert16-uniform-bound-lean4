@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.DerivativeControl
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
 /-!
 # Quantitative distance of a zero from the good contour
 

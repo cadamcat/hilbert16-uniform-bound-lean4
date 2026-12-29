@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.BackgroundEnvelope
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.UniformBackgrounds
 /-!
 # Uniform separation below a fixed higher free scale
 
@@ -74,9 +69,5 @@ theorem variation_free_before {m k : ℕ} {F : FlagSignature m k}
       exact (lt_asymm hij hji)
     simp only [variation_free_value V i hi]
     exact different_height_variation_ratio A V hA.1 i j hij hdifferent M hM
-
-#print axioms different_height_iterate_ratio
-#print axioms different_height_variation_ratio
-#print axioms variation_free_before
 
 end Hilbert16.FlagSequences

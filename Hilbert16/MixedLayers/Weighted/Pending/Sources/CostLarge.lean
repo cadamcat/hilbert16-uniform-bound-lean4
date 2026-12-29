@@ -1,13 +1,5 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.RetainedScales
-import Hilbert16.OneRateLayers.ChartResponse
 /-! # Numerical lower bounds for cutoff costs -/
 
 noncomputable section

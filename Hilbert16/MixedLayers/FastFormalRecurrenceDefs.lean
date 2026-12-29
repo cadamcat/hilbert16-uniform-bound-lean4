@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
 import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastSeries
 /-! # Finite inverse-slope coefficient recurrences of the graph and input -/
 
 noncomputable section

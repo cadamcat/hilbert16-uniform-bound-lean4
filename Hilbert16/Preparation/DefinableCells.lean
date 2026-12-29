@@ -1,6 +1,4 @@
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.Statements
 /-!
 # Definability of analytic cylindrical cells
 

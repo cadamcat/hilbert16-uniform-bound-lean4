@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableKernel
 import Hilbert16.TerminalModels.StableMargins
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.TerminalModels.StableKernel
 /-!
 # Stable kernels on smaller admitted boxes
 

@@ -1,34 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LeadingTargets
 import Hilbert16.CleanRoom.Calculus.PositiveTargetValue
-import Hilbert16.CleanRoom.Calculus.RealCentralDerivative
-import Hilbert16.CleanRoom.Calculus.RealOrdinaryDerivative
 import Hilbert16.CleanRoom.Calculus.RealOrdinaryJetErrors
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
 import Hilbert16.CleanRoom.Calculus.ZeroTargets
 import Hilbert16.EliminationCenterPackages.Pending.CommonRefinement
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The real ordinary limits of the actual positive determinations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -160,8 +141,5 @@ def realOrdinaryLimit (P : RealPacketField Tag F n b) (datum : PacketData P.core
   obtain ⟨working, grows, inside⟩ := Hilbert16.EliminationCharts.request_refine_ordinary_neighborhood
     O (ball b r) isOpen_ball (mem_ball_self pos)
   exact ⟨working, growing.trans grows, inside, fun T => tends (T.weaken grows)⟩
-
-#print axioms realOrdinaryTargetJets
-#print axioms realOrdinaryLimit
 
 end Hilbert16.CleanRoom

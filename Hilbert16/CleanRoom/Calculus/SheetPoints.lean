@@ -1,35 +1,8 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.ColumnResidual
-import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FiberTube
-import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
 import Hilbert16.CleanRoom.Calculus.LocalImplicitJets
-import Hilbert16.CleanRoom.Calculus.OldTubeEquation
 import Hilbert16.CleanRoom.Calculus.OrdinaryCoefficientFreeJet
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.RecordedSheets
-import Hilbert16.CleanRoom.FirstFreeSlot
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.ImplicitRoots.ComplexJets
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.Retest.FormalArray
 /-! # The derivatives of a sheet at one point
 
 The equations of a band are read at one determination near a point of a sheet: their derivatives are bounded, those
@@ -37,7 +10,6 @@ in the free directions are small in the scale of any free direction which they c
 have the strict margin. The derivatives of the sheet then have the same bounds.
 Source: `04-calculus.tex:101–109,588–605,839–869,889–961`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -195,104 +167,6 @@ theorem bandField_unknown {sign : Bool} {j : Fin m} {tag : Tag} {y : ComplexSpac
   rw [same, inclusions_add] at total
   exact total.fderiv.symm
 
-/-- The angular reads of the equations of a square at one point near the germ.
-Source: `04-calculus.tex:101–109,494–605,839–869`. -/
-theorem CoreSquare.squareRead (S : CoreSquare P) {N : ℕ} (N1 : 1 ≤ N) :
-    ∃ r η : ℝ, 0 < r ∧ 0 < η ∧ ∀ {Q : PacketRequest m (n + q) k (Fin.append b u)},
-      (∀ word : List (ComplexDerivativeSlot ((n + q) + k)), word.length ≤ N → word ∈ Q.derivatives) →
-      ∀ {M weight ε : ℝ} {logs : Fin k → ℝ} {sign : Bool} {j : Fin m} {tag : Tag} {Y : ComplexSpace ((n + q) + k)},
-        0 ≤ M → 0 ≤ weight → 0 ≤ ε → ε ≤ η → (∀ l, 0 ≤ logs l) → (∀ l l', F.freeNode l ≤ F.freeNode l' → logs l' ≤ logs l) →
-        (ordinaryProjectionCLM (n + q) k) Y ∈ ball (complexify (Fin.append b u)) r →
-        (∀ c, ∃ ρ : RepresentativeAt ((S.core c).raw sign ⟨j.castSucc, 0⟩) tag Y,
-          BandRead (S.core c) Q M weight ε logs ρ) →
-        SquareRead P sign j tag N (max M ε) weight ε logs Y := by
-  obtain ⟨r, η, r0, η0, margin⟩ := squareMargin P
-  refine ⟨r, η, r0, η0, ?_⟩
-  intro Q words M weight ε logs sign j tag Y M0 weight0 ε0 small logs0 logOrder near reads
-  choose ρ good using reads
-  have germ (c : Fin q) := S.bandField_germ (ρ c)
-  have jet (word : List (ComplexDerivativeSlot ((n + q) + k))) (c : Fin q) :
-      complexVectorJet word (bandField P sign j tag) Y c =
-        complexIndependentJet word (((S.core c).raw sign ⟨j.castSucc, 0⟩).value (ρ c).representative) Y :=
-    (jet_congr_germ (germ c) word).eq_of_nhds
-  -- the first free direction of a word
-  have split (word : List (ComplexDerivativeSlot ((n + q) + k))) (short : word.length ≤ N) (c : Fin q) :
-      (OrdinaryDerivativeWord word ∧
-        ‖complexIndependentJet word (((S.core c).raw sign ⟨j.castSucc, 0⟩).value (ρ c).representative) Y‖ ≤ M) ∨
-      ∃ l, EarliestFreeDerivative (F := F) word l ∧ (F.freeNode l < j →
-          complexIndependentJet word (((S.core c).raw sign ⟨j.castSucc, 0⟩).value (ρ c).representative) Y = 0) ∧
-        (j ≤ F.freeNode l → Real.exp (weight * logs l) *
-          ‖complexIndependentJet word (((S.core c).raw sign ⟨j.castSucc, 0⟩).value (ρ c).representative) Y‖ ≤ ε) := by
-    rcases Calculation.first_free_slot F word with only | ⟨l, first⟩
-    · exact .inl ⟨only, (good c).ordinary word (words word short) only⟩
-    · refine .inr ⟨l, first, fun early => ?_, fun kept => (good c).free word (words word short) l first kept⟩
-      obtain ⟨imaginary, member⟩ := first.1
-      exact Hilbert16.AnalyticOperations.complexIndependentJet_discarded_free ((S.core c).raw sign ⟨j.castSucc, 0⟩) _ _
-        ((S.core c).raw_independent sign ⟨j.castSucc, 0⟩) (ρ c).representative word l imaginary member early (ρ c).contains
-  have smooth : ContDiffAt ℝ (⊤ : ℕ∞) (bandField P sign j tag) Y := contDiffAt_pi.mpr fun c =>
-    ((((S.core c).raw sign ⟨j.castSucc, 0⟩).smooth _).contDiffAt
-      ((((S.core c).raw sign ⟨j.castSucc, 0⟩).domain_open _).mem_nhds (ρ c).contains)).congr_of_eventuallyEq (germ c)
-  have largeN : 0 ≤ max M ε := M0.trans (le_max_left _ _)
-  refine ⟨fun c => ?_, smooth, fun word short => ?_, fun word short l hit kept => ?_, fun word short l hit early => ?_, ?_⟩
-  · have move : ∀ {A A' : PacketAtlas Tag F (n + q) (Fin.append b u)}, A = A' →
-        RepresentativeAt (A.raw sign ⟨j.castSucc, 0⟩) tag Y → Nonempty (RepresentativeAt (A'.raw sign ⟨j.castSucc, 0⟩) tag Y) := by
-      rintro A _ rfl r
-      exact ⟨r⟩
-    exact move (S.atlas c) (ρ c)
-  · refine (pi_norm_le_iff_of_nonneg largeN).mpr fun c => ?_
-    rw [jet]
-    rcases split word short c with ⟨_, h⟩ | ⟨l, _, early, kept⟩
-    · exact h.trans (le_max_left _ _)
-    · rcases lt_or_ge (F.freeNode l) j with h | h
-      · rw [early h, norm_zero]; exact largeN
-      · refine le_trans ?_ ((kept h).trans (le_max_right _ _))
-        exact le_mul_of_one_le_left (norm_nonneg _) (Real.one_le_exp (mul_nonneg weight0 (logs0 l)))
-  · rw [← le_div_iff₀' (Real.exp_pos _)]
-    refine (pi_norm_le_iff_of_nonneg (div_nonneg ε0 (Real.exp_pos _).le)).mpr fun c => ?_
-    rw [le_div_iff₀' (Real.exp_pos _), jet]
-    obtain ⟨⟨i, imaginary⟩, member, at_⟩ := hit
-    obtain rfl : i = Fin.natAdd (n + q) l := at_
-    rcases split word short c with ⟨only, _⟩ | ⟨l', first, zero, kept'⟩
-    · have := only _ member
-      simp only [Fin.val_natAdd] at this
-      omega
-    · have before := first.2 l imaginary member
-      rcases lt_or_ge (F.freeNode l') j with h | h
-      · rw [zero h, norm_zero, mul_zero]; exact ε0
-      · refine le_trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (norm_nonneg _)) (kept' h)
-        exact mul_le_mul_of_nonneg_left (logOrder _ _ before) weight0
-  · funext c
-    rw [jet]
-    obtain ⟨⟨i, imaginary⟩, member, at_⟩ := hit
-    obtain rfl : i = Fin.natAdd (n + q) l := at_
-    exact Hilbert16.AnalyticOperations.complexIndependentJet_discarded_free ((S.core c).raw sign ⟨j.castSucc, 0⟩) _ _
-      ((S.core c).raw_independent sign ⟨j.castSucc, 0⟩) (ρ c).representative word l imaginary member early (ρ c).contains
-  · obtain ⟨y, x, rfl⟩ : ∃ y x, Y = ordinaryGraphInput y x :=
-      ⟨(ordinaryGraphPair Y).1, (ordinaryGraphPair Y).2, (ordinaryGraphInput_pair Y).symm⟩
-    rw [bandField_unknown smooth]
-    have move : ∀ {A A' : PacketAtlas Tag F (n + q) (Fin.append b u)}, A = A' →
-        (∃ ρ : RepresentativeAt (A.raw sign ⟨j.castSucc, 0⟩) tag (ordinaryGraphInput y x),
-          ∀ (a : Fin q) (imaginary : Bool),
-            ‖complexIndependentJet [(Fin.castAdd k (Fin.natAdd n a), imaginary)]
-                ((A.raw sign ⟨j.castSucc, 0⟩).value ρ.representative) (ordinaryGraphInput y x) -
-              complexIndependentJet [(Fin.castAdd k (Fin.natAdd n a), imaginary)]
-                (ordinaryCoefficientExtension (A.coefficient true 0).value) (ordinaryGraphInput y x)‖ ≤ η) →
-        ∃ ρ : RepresentativeAt (A'.raw sign ⟨j.castSucc, 0⟩) tag (ordinaryGraphInput y x),
-          ∀ (a : Fin q) (imaginary : Bool),
-            ‖complexIndependentJet [(Fin.castAdd k (Fin.natAdd n a), imaginary)]
-                ((A'.raw sign ⟨j.castSucc, 0⟩).value ρ.representative) (ordinaryGraphInput y x) -
-              complexIndependentJet [(Fin.castAdd k (Fin.natAdd n a), imaginary)]
-                (ordinaryCoefficientExtension (A'.coefficient true 0).value) (ordinaryGraphInput y x)‖ ≤ η := by
-      rintro A _ rfl h
-      exact h
-    have moved (c : Fin q) := move (S.atlas c) ⟨ρ c, fun a imaginary =>
-      ((good c).close [(Fin.castAdd k (Fin.natAdd n a), imaginary)] (words _ (by simpa using N1)) (by
-        intro slot hs
-        rw [List.mem_singleton.mp hs]
-        exact (Fin.natAdd n a).isLt)).trans small⟩
-    choose ρ' paid using moved
-    exact margin ρ' near paid
-
 /-- The angular reads of the equations of a square at one point near the germ, with one radius for every order.
 Source: `04-calculus.tex:101–109,494–605,839–869`. -/
 theorem CoreSquare.squareRead_uniform (S : CoreSquare P) :
@@ -445,8 +319,5 @@ theorem exists_sheetJets {N : ℕ} (N1 : 1 ≤ N) {M : ℝ} (M0 : 0 ≤ M) :
     refine norm_le_zero_iff.mp (le_of_forall_pos_le_add fun δ δ0 => ?_)
     have := small (δ / C) (div_pos δ0 C0)
     rwa [mul_div_cancel₀ _ C0.ne', ← zero_add δ] at this
-
-#print axioms exists_sheetJets
-#print axioms CoreSquare.squareRead_uniform
 
 end Hilbert16.CleanRoom

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.CauchyJetBounds
-import Hilbert16.ScalarSubdivision.RealHolomorphicJets
 import Hilbert16.ScalarSubdivision.ScalarChartRooms
+import Hilbert16.ScalarSubdivision.CauchyJetBounds
 /-! # Real jets and uniform variation of an actual scalar box -/
 
 noncomputable section
@@ -90,11 +88,5 @@ theorem boxRealJet_variation (B : UniformBoxForm P)
   simp only [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
   unfold boxJetVariationConstant
   ring
-
-#print axioms UniformBoxForm.extension_im_eq_zero
-#print axioms UniformBoxForm.jet_im_eq_zero
-#print axioms boxRealJet_abs_eq_norm
-#print axioms boxRealJet_hasDerivAt
-#print axioms boxRealJet_variation
 
 end Hilbert16.ScalarSubdivision

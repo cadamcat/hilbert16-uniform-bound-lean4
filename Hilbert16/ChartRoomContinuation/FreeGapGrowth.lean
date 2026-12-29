@@ -1,28 +1,9 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.FreeDependentBoundaryLimits
 import Hilbert16.ChartRoomContinuation.InterpolatedFreeJets
-import Hilbert16.FlagPaths.RealBoundary
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
-import Hilbert16.Separation.BlockBoundary
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.FreeGapPaths
 /-! # Real growth at free chart nodes and their adjacent gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -138,9 +119,5 @@ theorem interpolatedPath_free_dependent_gap_half_growth
     (tendsto_order.mp limit).2 (1 / 2) (by norm_num)] with u free pos rate small
   have bound := (div_lt_iff₀ (zero_lt_one.trans_le rate)).mp small
   linarith
-
-#print axioms interpolatedPath_free_free_gap_growth
-#print axioms interpolatedPath_free_growth
-#print axioms interpolatedPath_free_dependent_gap_half_growth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

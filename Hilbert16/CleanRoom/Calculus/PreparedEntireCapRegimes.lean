@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedEntireCapCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedEntireCapDisk
 /-! # The two analytic regimes of the retained cap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,9 +92,5 @@ theorem norm_entireCap_of_small_displacement {x y : ℝ} {h b : ℂ}
     _ ≤ _ := by
       have pay := mul_le_mul_of_nonneg_left cap (show 0 ≤ 4 * Real.exp 1 by positivity)
       linarith only [mul_le_mul_of_nonneg_left bound (show (0 : ℝ) ≤ 2 by norm_num), pay]
-
-#print axioms norm_entireCap_small_ratio
-#print axioms exp_half_terminal_le_twice_entireCap
-#print axioms norm_entireCap_of_small_displacement
 
 end Hilbert16.CleanRoom

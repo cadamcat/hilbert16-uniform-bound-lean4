@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedCriticalCoefficientData
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Open physical large-radius restrictions on prepared critical branches -/
 
 noncomputable section
@@ -134,20 +118,6 @@ theorem preparedLargeRadiusRegion_fiber_open (C : RegularCriticalBranch P B n θ
   · intro hx
     exact ⟨hx.1.1.1, hx.1.1.2, fun j => (hx.1.2 j).2, hx.2.2⟩
 
-def preparedLargeRadiusPiece (C : RegularCriticalBranch P B n θ)
-    (earlier : Fin m → Space (a + 1) → ℝ) {V : Set (Space (a + 1))}
-    (hV : V ⊆ C.center.base) (hdef : GloballySubanalytic V)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ V})
-    (Q : PreparedFamily V (C.preparationData earlier)) (δ R : ℝ) : ScalarIdentityPiece A :=
-  restrictScalarPiece (preparedClockPiece C.positiveCenterPiece hdef hopen Q)
-    (C.preparedLargeRadiusRegion V δ R) (fun _ hx => hx.1)
-    (C.preparedLargeRadiusRegion_fiber_open earlier hV hdef hopen Q δ R)
-    (C.preparedLargeRadiusRegion_definable hV hdef hopen δ R)
-
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.preparedLargeRadiusRegion_definable
-#print axioms RegularCriticalBranch.preparedLargeRadiusRegion_fiber_open
-#print axioms RegularCriticalBranch.preparedLargeRadiusPiece
 
 end Hilbert16.ScalarSubdivision

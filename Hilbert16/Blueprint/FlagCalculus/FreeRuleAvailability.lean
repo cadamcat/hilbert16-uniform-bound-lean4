@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.Pending.GlobalFreeRuleTransport
-import Hilbert16.Blueprint.Systems
 /-!
 # Free continuation rules of the selected paths
 

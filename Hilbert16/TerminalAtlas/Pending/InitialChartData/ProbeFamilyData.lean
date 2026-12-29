@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.PathEstimates
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.PathStart
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeProbeTests
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ForwardFamilyCommonStarts
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeControlledGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeGeometrySpec
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeOrderData
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbePaths
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeVariations
 /-! # Actual probe families with every-order common chart starts -/
 
 noncomputable section

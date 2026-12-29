@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `MixedTreeLibrarySize`

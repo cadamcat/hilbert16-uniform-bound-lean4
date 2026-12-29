@@ -1,14 +1,10 @@
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Held words and items
 
 A restriction to one band prefix keeps the paid words and items at a held
 join. It drops the shorter labels, so its entering prefixes are read apart.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:280–304.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.OwningSymbols
 

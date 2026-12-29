@@ -1,7 +1,6 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Hilbert16.Preparation.CoordinateDivision
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic division by a coordinate monomial
 

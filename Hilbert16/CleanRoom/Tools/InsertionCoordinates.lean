@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Retest.FlagInsertion
 /-! # Exponent insertion at prescribed retained nodes
 
@@ -7,7 +6,6 @@ A strictly ordered embedding of the retained nodes gives a zero
 extension of the successive-prefix exponent vector.
 Source: `02-flags.tex:94–130`, `04-calculus.tex:1107–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -91,7 +89,5 @@ theorem exists_flagInsertion_on (m M : ℕ) (node : Fin m ↪o Fin M) :
         apply new ν l
         rintro ⟨i,rfl⟩
         exact absent ⟨i,(hit i).symm⟩
-
-#print axioms exists_flagInsertion_on
 
 end Hilbert16.CleanRoom

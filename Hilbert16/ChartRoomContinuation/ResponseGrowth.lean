@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 /-! # Growth of a chart response under smaller demands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -61,7 +50,5 @@ theorem plannedResponse_growth_of_refines
     PacketLabelGrowth O.family O.evaluation L (D.uniform_forward_anchors.growthBound L) :=
   labelGrowth_of_growthExtensions D.uniform_forward_anchors.growthBound_sameShape
     (D.planned_growth R ι A cover rooms seed) refines
-
-#print axioms plannedResponse_growth_of_refines
 
 end Hilbert16.OneRateLayers

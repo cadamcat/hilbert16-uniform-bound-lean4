@@ -1,68 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeGerms
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
-import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PrunedMembers
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolGerms
 import Hilbert16.CleanRoom.Calculus.RetainedSymbolMarks
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.Pending.DerivativeCore
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RetainedTailHeld
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The law of a list with the derivative of a member
 
 The independent derivative of a member in one slot (`derivativeAtom`) is the core of a construction chosen with its
@@ -83,7 +20,6 @@ and the germs of the derivative follow, `DerivativeRule.keptAtom_marksFree`, `De
 (`DerivativeRule.keptPruned`).
 Source: `03-separation.tex:91–112,132–205,1107–1115`; `04-calculus.tex:34–77,95–158,356–402,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -181,18 +117,6 @@ theorem retainedTail_keepsOrders (P : FrameAtom C) (D : PacketData P.core)
   (derivativeTailCoreOf_spec _ slot _ hroot control).2 (fun _ _ => ⟨rfl, rfl⟩)
     fun q _ R _ => (retainedOwningTail P.core D q slot).keeps R _
 
-/-- The derivative of the root tail of a member with the retained symbols of a slot keeps the orders: the root tail asks
-only the root, and the retained symbols keep the orders. Source: `04-calculus.tex:101–127,245–313,356–402`. -/
-theorem keptTail_keepsOrders (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
-    (slot : ComplexDerivativeSlot (n + k)) (hm : 0 < m)
-    (hroot : ∀ sign, reachableRawPrefix (packetTailCoreOfBase P.core law.choose hm).atlas.tree sign
-      (Nat.le_of_lt (⟨0, hm⟩ : Fin m).isLt) (0 : Space 0))
-    (control : DerivativeProductControl (packetTailCoreOfBase P.core law.choose hm) slot
-      (fun q (_ : (⟨0, hm⟩ : Fin m) ≤ q) => Calculation.symbols P.core law q slot)) :
-    (derivativeTailCoreOf (packetTailCoreOfBase P.core law.choose hm) slot
-      (fun q (_ : (⟨0, hm⟩ : Fin m) ≤ q) => Calculation.symbols P.core law q slot) hroot control).KeepsOrders :=
-  retainedTail_keepsOrders P law.choose slot hm hroot control
-
 /-- Atoms on one frame with the same core are equal. -/
 theorem frameAtom_ext {Z Z' : FrameAtom C} (h : Z.core = Z'.core) : Z = Z' := by
   cases Z
@@ -224,19 +148,6 @@ theorem retainedPrepare_items (P : FrameAtom C) (D : PacketData P.core)
     (fun q => retainedSymbols_itemsRead P.core D q slot)
     (fun q => retainedSymbols_ceilingRead P.core D q slot)
 
-/-- The preparation of the explicit derivative reads only the items of a request and agrees before the ceiling for
-requests which agree before the ceiling: the retained symbols do. Source: `03-separation.tex:91–112,1107–1116`;
-`04-calculus.tex:34–77,95–127,356–402`. -/
-theorem keptPrepare_items (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
-    (slot : ComplexDerivativeSlot (n + k)) :
-    (∀ R R' : PacketRequest m n k b, R.SameItems R' →
-      ((keptConstruction P law slot).evaluationMap.prepare R).SameItems
-        ((keptConstruction P law slot).evaluationMap.prepare R')) ∧
-    (∀ R R' : PacketRequest m n k b, R.SameBeforeCeiling R' →
-      ((keptConstruction P law slot).evaluationMap.prepare R).SameBeforeCeiling
-        ((keptConstruction P law slot).evaluationMap.prepare R')) :=
-  retainedPrepare_items P law.choose slot
-
 /-- The preparation of the explicit derivative keeps the orders of the request. -/
 theorem retainedPrepare_orders (P : FrameAtom C) (D : PacketData P.core)
     (slot : ComplexDerivativeSlot (n + k)) (R : PacketRequest m n k b) :
@@ -247,22 +158,6 @@ theorem retainedPrepare_orders (P : FrameAtom C) (D : PacketData P.core)
       (keptControl P.core D (bands_positive P) (retainedSymbols P.core D) slot
         (retainedSymbolSources P.core D slot)))) R
   exact ⟨jet.le, taylor.le⟩
-
-/-- The preparation of the explicit derivative keeps the orders of the request. -/
-theorem keptPrepare_orders (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
-    (slot : ComplexDerivativeSlot (n + k)) (R : PacketRequest m n k b) :
-    ((keptConstruction P law slot).evaluationMap.prepare R).jetOrder ≤ R.jetOrder ∧
-      ((keptConstruction P law slot).evaluationMap.prepare R).taylorOrder ≤ R.taylorOrder :=
-  retainedPrepare_orders P law.choose slot R
-
-/-- The facts of the explicit derivative of a member which its operand map asks and which are open: the chosen dependent owning
-tails of the member read the items of a list of their requests whatever their rooms, so that its preparation keeps the items
-of a list, the named ordinary domains among them (`retainedKeptPrepare_listItems`; the words come from
-`rootPrepare_listShape`). The derivative keeps the member's safe columns.
-Source: `03-separation.tex:91–112,132–205`; `04-calculus.tex:95–127,288–354,356–402,407–429`. -/
-structure Leaves (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
-    (slot : ComplexDerivativeSlot (n + k)) : Prop where
-  dependent : Hilbert16.RetestCompatibility.DerivativePassive.DependentListItemsRead P.core law.choose
 
 /-- The explicit derivative of a member is computed from the member by the loose evaluation map of its construction, with
 the cutoffs of the member and the closure of its demands. Source: `04-calculus.tex:95–127,288–354,356–402,407–452`. -/
@@ -285,12 +180,6 @@ def retainedOperandMap {P : FrameAtom C} {D : PacketData P.core}
   estimates R O paid A E growth B grows side := by
     obtain ⟨evaluation, estimates, reads⟩ := retainedKeptEstimates (slot := slot) R O paid A E growth B grows side
     exact ⟨evaluation, estimates, reads⟩
-
-/-- The explicit derivative of a member is computed from the member by the loose evaluation map of its construction, with
-the cutoffs of the member and the closure of its demands. Source: `04-calculus.tex:95–127,288–354,356–402,407–452`. -/
-def operandMap {P : FrameAtom C} {law : Hilbert16.LocalElimination.ComplexDatumLaw P.core}
-    {slot : ComplexDerivativeSlot (n + k)} (leaves : Leaves P law slot) : OperandMap P (keptAtom P law slot) :=
-  retainedOperandMap (slot := slot) leaves.dependent
 
 /-- The children of the tree of the explicit derivative: those of the member and those of its products with the symbols. -/
 theorem keptChildren (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
@@ -325,46 +214,6 @@ theorem keptPruned {P : FrameAtom C} {law : Hilbert16.LocalElimination.ComplexDa
   · exact fun i => member sign _ _ (pruned sign j a ha i)
   · exact fun i => product q hq sign _ _ (rawProductTree_zero_reachable _ _ sign j ha i)
 
-/-- The facts which the law of the longer list asks of the explicit derivative itself and which are open: the chosen
-atlases of the free nodes and the chosen restricted background atlases cover the whole space off their roots. Then the
-terminal raws of the retained owning symbols keep the marks (`retainedSymbols_marks`), and so do those of the derivative
-(`keptAtom_marksFree`); the germs in each band are a theorem (`keptAtom_sameGerms_of_member`).
-Source: `03-separation.tex:101–103,1107–1115`; `04-calculus.tex:90–109,223–241,356–402,662–673`. -/
-structure ListLeaves (P : FrameAtom C) (law : Hilbert16.LocalElimination.ComplexDatumLaw P.core)
-    (slot : ComplexDerivativeSlot (n + k)) : Prop where
-  free : FreeDomains P.core law.choose
-  restricted : RestrictedDomains P.core
-
 end DerivativeRule
-
-/-- The law of a finite list passes to the list with the independent derivative of a member in one slot appended, over the
-same chart, neighbourhood and number of real jets, when the derivative keeps its tail, given the open leaves.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,223–241,356–432`. -/
-theorem FiniteListLaw.appendDerivative {Tag : Type} {m n k v : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ} {Y : Fin v → FrameAtom C}
-    (law : FiniteListLaw V near order Y) (x : Fin v) (datum : Hilbert16.LocalElimination.ComplexDatumLaw (Y x).core)
-    (slot : ComplexDerivativeSlot (n + k)) (kept : DerivativeRule.KeptTail (Y x) datum slot)
-    (leaves : DerivativeRule.Leaves (Y x) datum slot) (list : DerivativeRule.ListLeaves (Y x) datum slot) :
-    FiniteListLaw V near order (Fin.snoc (α := fun _ => FrameAtom C) Y (derivativeAtom (Y x) datum slot)) := by
-  rw [kept.atom]
-  have bg : ∀ l, TerminalMarksFree ((Y x).core.backgroundAtlas l) := fun l => by
-    rw [(Y x).backgroundAtlas_frame]
-    exact law.background_marks l
-  exact law.operand (DerivativeRule.operandMap leaves) (DerivativeRule.keptAtom_marksFree (law.marks x)
-      fun q => retainedSymbols_marks (Y x).core datum.choose list.free q slot bg list.restricted)
-    (fun _ _ _ _ _ _ same => DerivativeRule.keptAtom_sameGerms_of_member same)
-    (DerivativeRule.keptConstruction (Y x) datum slot).primitiveLift_injective subset_rfl
-    (DerivativeRule.keptPruned (law.zero_pruned x))
-
-#print axioms DerivativeRule.rootPrepare_listShape
-#print axioms DerivativeRule.rootPrepare_orders
-#print axioms DerivativeRule.keptTail_keepsOrders
-#print axioms DerivativeRule.KeptTail.atom
-#print axioms DerivativeRule.keptPrepare_items
-#print axioms DerivativeRule.keptPrepare_orders
-#print axioms DerivativeRule.operandMap
-#print axioms DerivativeRule.keptChildren
-#print axioms DerivativeRule.keptPruned
-#print axioms FiniteListLaw.appendDerivative
 
 end Hilbert16.CleanRoom.JointGrowth

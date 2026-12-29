@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalClockBands
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.MarginCriticalRootGraphs
 import Hilbert16.ScalarSubdivision.RationalCriticalBranches
-import Hilbert16.ScalarSubdivision.RationalCriticalRootGraphs
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.MarginCriticalRootGraphs
 /-! # Actual full critical branches on valid open clock bases -/
 
 noncomputable section
@@ -94,10 +79,5 @@ theorem fullCriticalBranch_center (D : RationalDiskData R ρ)
     (D.fullCriticalBranch hN B hR k hθ G j).center = graphClockBandCenter G j := rfl
 
 end RationalDiskData
-
-#print axioms RationalDiskData.fullCriticalRootGraphs_of_refinement
-#print axioms RationalDiskData.fullCriticalRootGraphs
-#print axioms RationalDiskData.fullCriticalBranch
-#print axioms RationalDiskData.fullCriticalBranch_center
 
 end Hilbert16.ScalarSubdivision

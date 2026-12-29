@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialExceptionalLargeSpeed
 /-! # Exceptional bounds under a change of side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -79,8 +77,5 @@ theorem initialExceptional_transfer_at_free_predecessor
       add_le_add (mul_le_mul_of_nonneg_right constant nonnegative)
         (mul_le_mul_of_nonneg_left comparable (G.error.nonnegative z.re))
     _ = _ := by ring
-
-#print axioms initialSide_height_error_le
-#print axioms initialExceptional_transfer_at_free_predecessor
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

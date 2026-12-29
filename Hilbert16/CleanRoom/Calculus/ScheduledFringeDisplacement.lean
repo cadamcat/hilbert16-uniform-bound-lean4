@@ -1,18 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeVariation
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeWalk
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # The real scale displacement at an entering fringe
 
 Use the vertical estimate up to the point, including the jumps
 of the retained logarithm at all preceding good contours.
 Source: `02-flags.tex:355–360,389–404`, `03-separation.tex:959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -69,7 +61,5 @@ theorem FringePhase.displacement (h : FringePhase G s j q z.re M) (ctrl : G.cons
   rw [Real.exp_add]
   unfold fringeMultiplier
   ring
-
-#print axioms FringePhase.displacement
 
 end Hilbert16.CleanRoom.Route

@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 /-! # The angular estimates of a positive scalar from their parts
 
 The angular packet bounds which a request asks of a response, from the presence of the zero-prefix raws, the bounded
@@ -25,7 +9,6 @@ and convergent ordinary jets, the decay after a free derivative and the gaps of 
 fringe, at one far threshold made of theirs.
 Source: `04-calculus.tex:46–77,197–205,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,22 +78,6 @@ theorem targetAngularPacketBounds_of_partsUsingOn {asked : PacketRequest m n k b
     refine (gap word hw i sign j z hz (conv L₁ target).1.right.right.right.right (past i z after)).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_nonneg _)
 
-theorem targetAngularPacketBounds_of_partsUsing {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    {L₁ : ℝ} (presence : ZeroPrefixPresence O) (jets : ZeroPrefixJetBounds asked O L₁)
-    {fixed : Option ℝ}
-    (limits : ZeroPrefixJetLimits asked O fixed) (decay : ZeroPrefixFreeDecay asked O fixed) (gaps : ZeroPrefixGaps asked O) :
-    TargetAngularPacketBoundsAfter asked (max 0 L₁) O (fixed.map (max 0)) :=
-  targetAngularPacketBounds_of_partsUsingOn presence jets limits decay (gaps.on (fun _ _ => True)) (fun _ _ _ => trivial)
-
-theorem targetAngularPacketBounds_of_parts {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    {L₁ : ℝ} (presence : ZeroPrefixPresence O) (jets : ZeroPrefixJetBounds asked O L₁)
-    (limits : ZeroPrefixJetLimits asked O) (decay : ZeroPrefixFreeDecay asked O) (gaps : ZeroPrefixGaps asked O) :
-    TargetAngularPacketBoundsAfter asked (max 0 L₁) O :=
-  targetAngularPacketBounds_of_partsUsing (fixed := none) presence jets limits decay gaps
-
-
 end Parts
-
-#print axioms targetAngularPacketBounds_of_parts
 
 end Hilbert16.CleanRoom

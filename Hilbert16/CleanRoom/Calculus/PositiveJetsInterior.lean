@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveRootSides
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.PackageProofs.TerminalIsolation.CentralGeometry
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # Ordinary jets on the usable bands from the jets inside the contours
 
 The leading separation bounds the zero-prefix raws and gives their limits inside the chosen contours. On the owning
@@ -31,7 +7,6 @@ fringe of band `j` the gap to the next zero-prefix raw is exponentially small, a
 of band `j + 1`; at the last band the next raw is the exponent-zero germ. So the bounds and the limits pass from the
 inside of the contours to the whole usable bands. Source: `04-calculus.tex:561–575`; `02-flags.tex:581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -176,14 +151,6 @@ theorem zeroPrefixJetBounds_of_insideOn {asked : PacketRequest m n k b} (O : Fla
       (dom₀ i (!sign) j z usable' target.right)]
     exact upper word hword ordinary i (!sign) j z usable' pos'.le target.left hL
 
-
-theorem zeroPrefixJetBounds_of_inside {asked : PacketRequest m n k b} (O : FlagPacketResponse A seed) {L₁ : ℝ}
-    (inside : ZeroPrefixJetBoundsInside asked O L₁) (gaps : ZeroPrefixGaps asked O)
-    (presence : ZeroPrefixPresence O)
-    (coefficients : closure R.ordinary.larger ⊆ (C.coefficient true 0).domain) :
-    ZeroPrefixJetBounds asked O L₁ :=
-  zeroPrefixJetBounds_of_insideOn O inside (gaps.on (fun _ _ => True)) (fun _ _ _ => trivial) presence coefficients
-
 /-- The limits of the ordinary jets on the usable bands, from the limits inside the contours and the gaps.
 Source: `04-calculus.tex:561–575`. -/
 theorem zeroPrefixJetLimits_of_insideUsingOn {asked : PacketRequest m n k b} (O : FlagPacketResponse A seed)
@@ -249,21 +216,5 @@ theorem zeroPrefixJetLimits_of_insideUsingOn {asked : PacketRequest m n k b} (O 
     rw [raw_jet_root_sides (O.evaluation i) sign hj0 (dom₀ i sign j z usable target.right)
       (dom₀ i (!sign) j z usable' target.right)]
     exact upper i (!sign) j z usable' pos'.le target.left hL ready
-
-theorem zeroPrefixJetLimits_of_insideUsing {asked : PacketRequest m n k b} (O : FlagPacketResponse A seed)
-    {fixed : Option ℝ}
-    (inside : ZeroPrefixJetLimitsInside asked O fixed) (gaps : ZeroPrefixGaps asked O)
-    (presence : ZeroPrefixPresence O) : ZeroPrefixJetLimits asked O fixed :=
-  zeroPrefixJetLimits_of_insideUsingOn O inside (gaps.on (fun _ _ => True)) (fun _ _ _ _ => trivial) presence
-
-theorem zeroPrefixJetLimits_of_inside {asked : PacketRequest m n k b} (O : FlagPacketResponse A seed)
-    (inside : ZeroPrefixJetLimitsInside asked O) (gaps : ZeroPrefixGaps asked O)
-    (presence : ZeroPrefixPresence O) : ZeroPrefixJetLimits asked O :=
-  zeroPrefixJetLimits_of_insideUsing (fixed := none) O inside gaps presence
-
-
-#print axioms scale_ge_of_logScaleThreshold
-#print axioms zeroPrefixJetBounds_of_inside
-#print axioms zeroPrefixJetLimits_of_inside
 
 end Hilbert16.CleanRoom

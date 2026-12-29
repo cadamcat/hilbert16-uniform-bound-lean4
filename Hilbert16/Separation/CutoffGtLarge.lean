@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffGtEngine
-import Hilbert16.Separation.CutoffGtLargePoint
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.LargeSlopeLeading
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceEscape
+import Hilbert16.Separation.CutoffGtLargePoint
 import Hilbert16.Separation.SourceGaps
-import Hilbert16.Separation.SourceWindows
-import Hilbert16.Separation.TargetComparisons
 /-!
 Large-slope source ratios at central targets for cutoff sources whose leading
 child lies beyond the outer index. Every earlier index pays a diverging gap
@@ -775,5 +753,3 @@ theorem exists_large_slope_ratio_cutoff_gt_of_window (G : CoupledFamily A E p el
       hlevD hlogD2 ht0 htTw htTls hg0' hg0 hregime
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_large_slope_ratio_cutoff_gt_of_window

@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.CutoffControlGrowth
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
 import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.DefectSources
 import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.CutoffControlGrowth
 /-! # The reply of a list from estimates at points
 
 When every member of a list has estimates at points on one controlled family, with common safe columns, the list has its joint
@@ -28,7 +11,6 @@ reply: the bounds of every member with the given truncations, one threshold, and
 sources of every other one.
 Source: `03-separation.tex:78–205`; `04-calculus.tex:46–158,407–489,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -117,64 +99,5 @@ theorem listReplyWithin_of_points_withPrecisions {W : ListRequest m n k v b} {A 
     exact ⟨u, hu, fun e => SafeColumn.mono (column e) (weaker e i) (constant e)⟩
   · exact common.append (commonH.append commonT)
   · exact ((RateThreshold.ready_append far _).mp target.2.2).2
-
-/-- The joint reply of a list from estimates at one common precision. -/
-theorem listReplyWithin_of_points {W : ListRequest m n k v b} {A : ControlledPacketTests F b W.controls ι} {L : Fin v → FrameAtom C}
-    {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    {width : ℝ} (rooms : A.InAngularRooms) (order : m + 3 ≤ W.controls.taylorOrder)
-    (E : ∀ e i, PacketEvaluation (L e).core ((A.withItems (W.items e)).test i))
-    (lifts : ∀ e i, (E e i).lift = (seed e i).lift)
-    (agree : ∀ e i c word z, z ∈ (E e i).cutoffDomain c → z ∈ (seed e i).cutoffDomain c →
-      ((E e i).cutoff c).jet word z = ((seed e i).cutoff c).jet word z)
-    {H : RateThreshold m} {c p : ℝ} (commonH : CommonFar A H) (points : ∀ e, PointEstimates (A.withItems (W.items e)) (E e) H c p)
-    (transitions : ∀ e, PointTransitions (A.withItems (W.items e)) (E e) H c (cuts e))
-    (rule : ∀ e, (L e).core.Cutoff) (live : ∀ e i, Live (E e i) (rule e)) {M : ℝ}
-    (rules : ∀ e i c z, z ∈ (E e i).cutoffDomain c → ∀ w ∈ (W.items e).derivatives, ‖((E e i).cutoff c).jet w z‖ ≤ M)
-    (columns : ∀ i a, (A.test i).geometry.commonStart < a →
-      (∀ u ∈ Icc a (a + W.controls.safeIntervalLength), H.Ready (A.test i).path u) →
-        ∃ u ∈ Icc a (a + W.controls.safeIntervalLength), ∀ e, SafeColumn (E e i) H c u)
-    (growth : ∀ e Q, Q.Refines (W.member e) → PacketLabelGrowth (A.withItems (W.items e)) (E e) Q (G e Q))
-    {far : RateThreshold m} (common : CommonFar A far)
-    (good : ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u → ForwardTarget A far i u →
-      GoodWindows (A.test i) W.controls.collarWindowConstant
-        (Icc (u - width) (u + width))
-        (packetRealSourcePath (A.test i)) (Good (seed e i).lift) u → SafeColumn (E e i) H c u) :
-    ListReplyWithin W A L cuts seed G Good width := by
-  obtain ⟨J, _, reply⟩ := listReplyWithin_of_points_withPrecisions rooms order E lifts agree commonH points
-    (fun e => (points e).precision) transitions rule live rules columns growth common good
-  exact ⟨J, reply⟩
-
-/-- The point estimates give a list reply on the working request’s safe window. -/
-theorem listReply_of_points {W : ListRequest m n k v b} {A : ControlledPacketTests F b W.controls ι} {L : Fin v → FrameAtom C}
-    {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (rooms : A.InAngularRooms) (order : m + 3 ≤ W.controls.taylorOrder)
-    (E : ∀ e i, PacketEvaluation (L e).core ((A.withItems (W.items e)).test i))
-    (lifts : ∀ e i, (E e i).lift = (seed e i).lift)
-    (agree : ∀ e i c word z, z ∈ (E e i).cutoffDomain c → z ∈ (seed e i).cutoffDomain c →
-      ((E e i).cutoff c).jet word z = ((seed e i).cutoff c).jet word z)
-    {H : RateThreshold m} {c p : ℝ} (commonH : CommonFar A H) (points : ∀ e, PointEstimates (A.withItems (W.items e)) (E e) H c p)
-    (transitions : ∀ e, PointTransitions (A.withItems (W.items e)) (E e) H c (cuts e))
-    (rule : ∀ e, (L e).core.Cutoff) (live : ∀ e i, Live (E e i) (rule e)) {M : ℝ}
-    (rules : ∀ e i c z, z ∈ (E e i).cutoffDomain c → ∀ w ∈ (W.items e).derivatives, ‖((E e i).cutoff c).jet w z‖ ≤ M)
-    (columns : ∀ i a, (A.test i).geometry.commonStart < a →
-      (∀ u ∈ Icc a (a + W.controls.safeIntervalLength), H.Ready (A.test i).path u) →
-        ∃ u ∈ Icc a (a + W.controls.safeIntervalLength), ∀ e, SafeColumn (E e i) H c u)
-    (growth : ∀ e Q, Q.Refines (W.member e) → PacketLabelGrowth (A.withItems (W.items e)) (E e) Q (G e Q))
-    {far : RateThreshold m} (common : CommonFar A far)
-    (good : ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u → ForwardTarget A far i u →
-      GoodWindows (A.test i) W.controls.collarWindowConstant
-        (Icc (u - W.controls.safeIntervalLength) (u + W.controls.safeIntervalLength))
-        (packetRealSourcePath (A.test i)) (Good (seed e i).lift) u → SafeColumn (E e i) H c u) :
-    ListReply W A L cuts seed G Good :=
-  listReplyWithin_of_points (width := W.controls.safeIntervalLength) rooms order E lifts agree commonH points
-    transitions rule live rules columns growth common good
-
-#print axioms listReplyWithin_of_points_withPrecisions
-#print axioms listReplyWithin_of_points
-#print axioms listReply_of_points
 
 end Hilbert16.CleanRoom.ScaleLoss

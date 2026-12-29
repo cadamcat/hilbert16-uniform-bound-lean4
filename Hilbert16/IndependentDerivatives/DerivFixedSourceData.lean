@@ -1,44 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSourceOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSupportedSource
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWindow
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.PolyAssembly
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.Retest.JetProduct
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSupportedSource
 /-!
 # Fixed source data of the derivative core
 
@@ -158,14 +121,7 @@ private theorem derivOutputLogarithm_jet_eq {C : PacketCore Tag F n b} {D : Pack
       ((E_base i).logarithm sign j l).jet w z :=
   (hspec.2.2.2.1 R O hPO (A_base.test i) (E_base i) sign j l w z).2
 
-
 /-! ## Transporting sources, atoms and loss control to the derivative core -/
-
-/-- Casting a type element down and back up returns it. -/
-private theorem cast_symm_cast {α β : Sort u} (h : α = β) (a : α) :
-    cast h.symm (cast h a) = a := by
-  cases h
-  rfl
 
 /-- Casting a type element up and back down returns it. -/
 private theorem cast_cast_symm {α β : Sort u} (h : α = β) (c : β) :
@@ -228,27 +184,6 @@ private theorem sourceMechanismCast_region {C : PacketCore Tag F n b}
       simp only [sourceMechanismCast, SourceMechanism.region, hCD', hCJ']
   | join node earlier =>
     exact congrArg BandRoom.collar (T.weaken_room_of_backstep hRO hback sign node)
-
-
-
-/-- `liftedDefect` depends only on the jet family at the point. -/
-private theorem liftedDefect_congr_on_jet {d : ℕ} {Tag : Type} {g₁ g₂ : LiftedFunction Tag d}
-    {D₁ D₂ : Set ℂ} {I : ℂ → ComplexSpace d}
-    {L₁ : LiftedEvaluation g₁ D₁ I} {L₂ : LiftedEvaluation g₂ D₂ I}
-    (hD : IsOpen D₁)
-    (hjet : ∀ (u : List (ComplexDerivativeSlot d)) {y : ℂ}, y ∈ D₁ → L₁.jet u y = L₂.jet u y)
-    (word : List (ComplexDerivativeSlot d)) (direction : DefectDirection d) {z : ℂ}
-    (hz : z ∈ D₁) :
-    liftedDefect L₁ word direction z = liftedDefect L₂ word direction z := by
-  cases direction with
-  | independent jj => simp only [liftedDefect, hjet _ hz]
-  | path =>
-      simp only [liftedDefect]
-      have hev : L₁.jet word =ᶠ[𝓝 z] L₂.jet word := by
-        filter_upwards [hD.mem_nhds hz] with y hy
-        exact hjet word hy
-      rw [hev.fderiv_eq]
-
 
 /-! ## Independence of the transition composite on the atom representatives -/
 
@@ -379,13 +314,6 @@ private def transitionComposite {d : ℕ} (p : ComplexSpace d → ℂ)
     ComplexSpace d → ℂ :=
   fun y => p y - ∑ a ∈ terms, Complex.exp (-(a : ℂ) * Complex.exp (r y)) * cs a y
 
-/-- With no retained children the transition composite is its parent. -/
-private theorem transitionComposite_empty {d : ℕ} (p : ComplexSpace d → ℂ)
-    (cs : ℝ → ComplexSpace d → ℂ) (r : ComplexSpace d → ℂ) :
-    transitionComposite p cs r ∅ = p := by
-  funext y
-  simp [transitionComposite]
-
 /-- The jets of the transition composite at a point depend only on the jets of its
 parent, exponent and children at that point. -/
 private theorem jetEqAt_transitionComposite {d : ℕ} {U : Set (ComplexSpace d)}
@@ -428,8 +356,6 @@ private theorem jetEqAt_transitionComposite {d : ℕ} {U : Set (ComplexSpace d)}
       (fun y => ∑ a ∈ terms, Complex.exp (-(a : ℂ) * Complex.exp (r' y)) * cs' a y) U :=
     ContDiffOn.sum fun a ha => ContDiffOn.mul (hWc' a) (hc' a ha)
   exact jetEqAt_sub hU hp hp' hSc hSc' hx hpe hS
-
-
 
 /-! ## An evaluation of the transition formula from an evaluation of the core -/
 
@@ -886,211 +812,6 @@ private theorem normalization_local_of_jets {C0 : PacketCore Tag F n b}
   exact normalization_jetEqAt (L := fun l y => v (PacketAtom.logarithm sign j l) y) (L' := Rf)
     (hW.inter hU) ν hxU' (fun l => hcontr _ (List.mem_ofFn.mpr ⟨l, rfl⟩))
     (fun l => (hRc l).mono Set.inter_subset_right) hJl word
-
-/-- The retained-truncation composite formula `atom pA - ∑ exp(-a exp(log)) * atom (cA a)`. -/
-private def compositeFormula {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ) : PacketFormula C0 :=
-  PacketFormula.sub (.atom pA) (PacketFormula.sum (terms.map (fun a : ℝ => .mul
-    (.exp (.mul (.constant (-(a : ℂ))) (.exp (.atom (.logarithm sign j j)))))
-    (.atom (cA a)))))
-
-/-- Evaluation of the composite formula is the parent minus the weighted children. -/
-private theorem compositeFormula_eval_eq {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ)
-    (v : PacketAtom C0 → ComplexSpace (n + k) → ℂ) (x : ComplexSpace (n + k)) :
-    (compositeFormula sign j pA cA terms).eval v x = v pA x -
-      ((terms.map fun (a : ℝ) => Complex.exp (-(a : ℂ) * Complex.exp (v (.logarithm sign j j) x)) *
-          v (cA a) x).sum) := by
-  simp only [compositeFormula, PacketFormula.sub, PacketFormula.neg, PacketFormula.eval,
-    packetFormula_eval_sum, List.map_map, Function.comp_def, neg_one_mul, sub_eq_add_neg]
-
-/-- The atoms of the composite formula are the parent, the logarithm and the children. -/
-private theorem compositeFormula_atoms_mem {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ) (a : PacketAtom C0)
-    (ha : a ∈ (compositeFormula sign j pA cA terms).atoms) :
-    a = pA ∨ a = .logarithm sign j j ∨ ∃ c ∈ terms, a = cA c := by
-  have hs : a ∈ (PacketFormula.atom pA).atoms ++ (PacketFormula.sum (terms.map (fun c : ℝ =>
-      PacketFormula.mul (.exp (.mul (.constant (-(c : ℂ))) (.exp (.atom (.logarithm sign j j)))))
-        (.atom (cA c))))).atoms := by
-    have h := ha
-    unfold compositeFormula PacketFormula.sub PacketFormula.neg at h
-    simpa [PacketFormula.atoms] using h
-  rcases List.mem_append.mp hs with h1 | h2
-  · exact Or.inl (by simpa [PacketFormula.atoms] using h1)
-  · obtain ⟨g, hg, hag⟩ := (mem_atoms_sum a _).mp h2
-    obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hg
-    have h3 : a = .logarithm sign j j ∨ a = cA c := by simpa [PacketFormula.atoms] using hag
-    rcases h3 with h3 | h3
-    · exact Or.inr (Or.inl h3)
-    · exact Or.inr (Or.inr ⟨c, hc, h3⟩)
-
-/-- The regularity of the composite formula is unconditional. -/
-private theorem compositeFormula_regular {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ)
-    (v : PacketAtom C0 → ComplexSpace (n + k) → ℂ) (x : ComplexSpace (n + k)) :
-    (compositeFormula sign j pA cA terms).RegularAt v x := by
-  simp [compositeFormula, PacketFormula.sub, PacketFormula.neg, PacketFormula.RegularAt,
-    regular_sum]
-
-/-- Local formula of a composite transition formula `pA - ∑ exp(-a exp(log)) cA a` of an
-evaluation, when the parent, logarithm and children have jets at a point equal to those of a
-composite of smooth functions near it. -/
-private theorem composite_local_of_jets {C0 : PacketCore Tag F n b} {R' : PacketRequest m n k b}
-    {T : PacketTest F n b R'} (E' : PacketEvaluation C0 T) (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : Finset ℝ)
-    (hparent : (T.geometry.room sign j).fringe ⊆ pA.domain E')
-    (hchild : ∀ c ∈ terms, (T.geometry.room sign j).fringe ⊆ (cA c).domain E')
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign j).fringe)
-    (Pf Rf : ComplexSpace (n + k) → ℂ) (Cf : ℝ → ComplexSpace (n + k) → ℂ)
-    (U : Set (ComplexSpace (n + k))) (hU : IsOpen U) (hxU : T.input z ∈ U)
-    (hPc : ContDiffOn ℝ (⊤ : ℕ∞) Pf U) (hRc : ContDiffOn ℝ (⊤ : ℕ∞) Rf U)
-    (hCc : ∀ c ∈ terms, ContDiffOn ℝ (⊤ : ℕ∞) (Cf c) U)
-    (hpar : ∀ w, (pA.evaluation E').jet w z = complexIndependentJet w Pf (T.input z))
-    (hlog : ∀ w, (E'.logarithm sign j j).jet w z = complexIndependentJet w Rf (T.input z))
-    (hchl : ∀ c ∈ terms, ∀ w, ((cA c).evaluation E').jet w z =
-      complexIndependentJet w (Cf c) (T.input z)) :
-    ∃ (W : Set (ComplexSpace (n + k))) (v : PacketAtom C0 → ComplexSpace (n + k) → ℂ),
-      IsOpen W ∧ T.input z ∈ W ∧
-      (∀ a ∈ (compositeFormula sign j pA cA terms.toList).atoms,
-        ∃ r : a.function.Representative, a.function.tag r = (a.evaluation E').lift ∧
-          W ⊆ a.function.domain r ∧ Set.EqOn (v a) (a.function.value r) W) ∧
-      (∀ x ∈ W, (compositeFormula sign j pA cA terms.toList).RegularAt v x) ∧
-      ∀ word, complexIndependentJet word
-          ((compositeFormula sign j pA cA terms.toList).eval v) (T.input z) =
-        complexIndependentJet word (transitionComposite Pf Cf Rf terms) (T.input z) := by
-  classical
-  -- the chosen atoms: the parent, the logarithm and the children
-  let A : List (PacketAtom C0) := pA :: PacketAtom.logarithm sign j j ::
-    terms.toList.map cA
-  have hfA : ∀ a ∈ (compositeFormula sign j pA cA terms.toList).atoms, a ∈ A := by
-    intro a ha
-    rcases compositeFormula_atoms_mem sign j pA cA terms.toList a ha with rfl | rfl | ⟨c, hc, rfl⟩
-    · exact List.mem_cons_self
-    · exact List.mem_cons_of_mem _ List.mem_cons_self
-    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map_of_mem hc))
-  have hatom : ∀ a ∈ A, ∃ r : a.function.Representative,
-      T.input z ∈ a.function.domain r ∧ a.function.tag r = (a.evaluation E').lift ∧
-      ∀ word, (a.evaluation E').jet word z =
-        complexIndependentJet word (a.function.value r) (T.input z) := by
-    intro a ha
-    have hza : z ∈ a.domain E' := by
-      rcases List.mem_cons.mp ha with rfl | ha
-      · exact hparent hz
-      rcases List.mem_cons.mp ha with rfl | ha
-      · exact hz.1
-      obtain ⟨c, hc, rfl⟩ := List.mem_map.mp ha
-      exact hchild c (Finset.mem_toList.mp hc) hz
-    exact liftedEvaluation_rep_at (a.evaluation E') hza
-  choose r hr using hatom
-  let dom : PacketAtom C0 → Set (ComplexSpace (n + k)) := fun a =>
-    if h : a ∈ A then a.function.domain (r a h) else Set.univ
-  let v : PacketAtom C0 → ComplexSpace (n + k) → ℂ := fun a =>
-    if h : a ∈ A then a.function.value (r a h) else fun _ => 0
-  let W : Set (ComplexSpace (n + k)) := ⋂ a ∈ A.toFinset, dom a
-  have hdom_open : ∀ a, IsOpen (dom a) := by
-    intro a
-    dsimp only [dom]
-    split_ifs
-    · exact a.function.domain_open _
-    · exact isOpen_univ
-  have hW : IsOpen W := isOpen_biInter_finset fun a _ => hdom_open a
-  have hxW : T.input z ∈ W := by
-    refine Set.mem_iInter₂.mpr fun a ha => ?_
-    have ha' : a ∈ A := List.mem_toFinset.mp ha
-    simp only [dom, dif_pos ha']
-    exact (hr a ha').1
-  have hWdom : ∀ a (ha : a ∈ A), W ⊆ a.function.domain (r a ha) := by
-    intro a ha x hx
-    have hx' := Set.mem_iInter₂.mp hx a (List.mem_toFinset.mpr ha)
-    simpa only [dom, dif_pos ha] using hx'
-  have hvW : ∀ a (ha : a ∈ A), Set.EqOn (v a) (a.function.value (r a ha)) W := by
-    intro a ha x _
-    simp only [v, dif_pos ha]
-  have hvcij : ∀ a (ha : a ∈ A) (w : List (ComplexDerivativeSlot (n + k))),
-      complexIndependentJet w (v a) (T.input z) = (a.evaluation E').jet w z := by
-    intro a ha w
-    rw [(hr a ha).2.2 w]
-    exact cIJ_congr_on_open hW (hvW a ha) w hxW
-  have hmemP : pA ∈ A := List.mem_cons_self
-  have hmemL : PacketAtom.logarithm sign j j ∈ A := List.mem_cons_of_mem _ List.mem_cons_self
-  have hmemC : ∀ c ∈ terms, cA c ∈ A := fun c hc =>
-    List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_map_of_mem (Finset.mem_toList.mpr hc)))
-  have hcontr : ∀ a (ha : a ∈ A), ContDiffOn ℝ (⊤ : ℕ∞) (v a) (W ∩ U) := by
-    intro a ha
-    exact ((a.function.smooth (r a ha)).mono (fun x hx => hWdom a ha hx.1)).congr
-      (fun x hx => hvW a ha hx.1)
-  refine ⟨W, v, hW, hxW, ?_, ?_, ?_⟩
-  · intro a ha
-    exact ⟨r a (hfA a ha), (hr a (hfA a ha)).2.1, hWdom a (hfA a ha), hvW a (hfA a ha)⟩
-  · intro x _
-    exact compositeFormula_regular sign j pA cA terms.toList v x
-  intro word
-  have hxU' : T.input z ∈ W ∩ U := ⟨hxW, hxU⟩
-  have hU' : IsOpen (W ∩ U) := hW.inter hU
-  have hJp : JetEqAt (v pA) Pf (T.input z) :=
-    fun w => by rw [hvcij _ hmemP w]; exact hpar w
-  have hJL : JetEqAt (v (PacketAtom.logarithm sign j j)) Rf (T.input z) :=
-    fun w => by rw [hvcij _ hmemL w]; exact hlog w
-  have hJC : ∀ c ∈ terms, JetEqAt (fun y => v (cA c) y) (Cf c) (T.input z) := fun c hc w => by
-    show complexIndependentJet w (v (cA c)) _ = _
-    rw [hvcij _ (hmemC c hc) w]
-    exact hchl c hc w
-  have hVpc := hcontr _ hmemP
-  have hVLc := hcontr _ hmemL
-  have hVCc : ∀ c ∈ terms, ContDiffOn ℝ (⊤ : ℕ∞) (fun y => v (cA c) y) (W ∩ U) := fun c hc =>
-    hcontr _ (hmemC c hc)
-  have hcomp := jetEqAt_transitionComposite (p := v pA) (p' := Pf)
-    (r := v (PacketAtom.logarithm sign j j)) (r' := Rf)
-    (cs := fun c y => v (cA c) y) (cs' := Cf)
-    (terms := terms) hU' hVpc (hPc.mono Set.inter_subset_right) hVLc
-    (hRc.mono Set.inter_subset_right) hVCc (fun c hc => (hCc c hc).mono Set.inter_subset_right)
-    hxU' hJp hJL hJC
-  have hfe : (compositeFormula sign j pA cA terms.toList).eval v =
-      transitionComposite (v pA) (fun c y => v (cA c) y) (v (PacketAtom.logarithm sign j j)) terms := by
-    funext y
-    rw [compositeFormula_eval_eq]
-    simp only [transitionComposite]
-    congr 1
-    exact Finset.sum_map_toList _ _
-  rw [hfe]
-  exact hcomp word
-
-/-- The parent, the logarithm and a child are atoms of the composite formula. -/
-private theorem compositeFormula_mem_parent {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ) :
-    pA ∈ (compositeFormula sign j pA cA terms).atoms := by
-  unfold compositeFormula PacketFormula.sub PacketFormula.neg
-  simp [PacketFormula.atoms]
-
-private theorem compositeFormula_mem_log {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ) (c : ℝ) (hc : c ∈ terms) :
-    (PacketAtom.logarithm sign j j : PacketAtom C0) ∈
-      (compositeFormula sign j pA cA terms).atoms := by
-  unfold compositeFormula PacketFormula.sub PacketFormula.neg
-  refine List.mem_append_right _ ?_
-  refine (mem_atoms_sum _ _).mpr ⟨_, List.mem_map_of_mem hc, ?_⟩
-  simp [PacketFormula.atoms]
-
-private theorem compositeFormula_mem_child {C0 : PacketCore Tag F n b} (sign : Bool) (j : Fin m)
-    (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : List ℝ) (c : ℝ) (hc : c ∈ terms) :
-    cA c ∈ (compositeFormula sign j pA cA terms).atoms := by
-  unfold compositeFormula PacketFormula.sub PacketFormula.neg
-  refine List.mem_append_right _ ?_
-  refine (mem_atoms_sum _ _).mpr ⟨_, List.mem_map_of_mem hc, ?_⟩
-  simp [PacketFormula.atoms]
-
-/-- The composite formula's evaluation is the composite of its valuations. -/
-private theorem compositeFormula_eval_transitionComposite {C0 : PacketCore Tag F n b}
-    (sign : Bool) (j : Fin m) (pA : PacketAtom C0) (cA : ℝ → PacketAtom C0) (terms : Finset ℝ)
-    (v : PacketAtom C0 → ComplexSpace (n + k) → ℂ) :
-    (compositeFormula sign j pA cA terms.toList).eval v =
-      transitionComposite (v pA) (fun c y => v (cA c) y)
-        (v (PacketAtom.logarithm sign j j)) terms := by
-  funext y
-  rw [compositeFormula_eval_eq]
-  simp only [transitionComposite]
-  congr 1
-  exact Finset.sum_map_toList _ _
 
 /-- The output evaluation has the packet evaluation's background raw domains, at every label. -/
 private theorem derivOutputBackgroundRawDomain_eq {C : PacketCore Tag F n b} {D : PacketData C}
@@ -2008,61 +1729,6 @@ theorem derivFixedSourceData_with_source_controls {C : PacketCore Tag F n b} {D 
     derivFixedSourceData_of_tailBounds hm T' core htree hcut hbatlas hbackground hlog hcutoff
       ev hspec hdom hfringe stable hPO ι A_base E_base B K hgrowth hside TB hfactor hTBtrunc
   exact ⟨TB, W, hfactor, hTBtrunc, hjoin, hprecision, hreserve, horigins _ hfactor⟩
-
-/-- Fix the derivative output's source decompositions, costs, precisions,
-normalizations and reserved join room before any numerical loss event.
-Source: 03-separation.tex:174–204; 04-calculus.tex:356–402,407–489. -/
-theorem derivFixedSourceData_with_joinPrecision {C : PacketCore Tag F n b} {D : PacketData C} (hm : 0 < m)
-    {g : Bool → LiftedFunction Tag (n + k)} (T' : PacketTailCore C D ⟨0, hm⟩ 0 g)
-    (theta : PacketRequest m n k b → ℝ)
-    (hcontrols : SourceTruncatedTailFactorTransport T' theta) (stable : TailBackstepStable T') (core : PacketCore Tag F n b) (htree : core.tree = T'.atlas.tree)
-    (hcut : core.Cutoff = C.Cutoff)
-    (hbatlas : core.backgroundAtlas = C.backgroundAtlas) (hbackground : core.background = C.background)
-    (hlog : core.logarithm = C.logarithm) (hcutoff : ∀ c, core.cutoff c = C.cutoff (cast hcut c))
-    (ev : PreparedOverlayEvaluate C core (rootPrepare hm T') (rootPrepare_refines hm T'))
-    (hspec : DerivEvaluateSpec hm T' core hcut ev) (hdom : DerivEvaluateDomains hm T' core ev)
-    (hfringe : FringeCovered hm T')
-    {R O : PacketRequest m n k b} (hPO : (rootPrepare hm T' R).Refines O)
-    (ι : Type) (A_base : ControlledPacketTests F b O ι)
-    (E_base : ∀ i, PacketEvaluation C (A_base.test i)) (K : ℝ)
-    (B : DifferentiatedPacketBounds A_base E_base)
-    (hK : PacketLabelGrowth A_base E_base (rootPrepare hm T' R) K)
-    (hS : derivSideNeed hm T' R K ≤ R.minimumSideWeight) :
-    ∃ W : DerivFixedSourceOutput ((rootPrepare_refines hm T' R).trans hPO)
-      A_base E_base B core hcut
-      (fun i => preparedOverlayEvaluation (rootPrepare hm T')
-        (rootPrepare_refines hm T') ev hPO (E_base i)),
-      W.uniform.joinPrecision = B.joinPrecision := by
-  obtain ⟨_, W, _, _, hjoin, _⟩ := derivFixedSourceData_with_source_controls hm T' theta
-    hcontrols stable core htree hcut hbatlas hbackground hlog hcutoff ev hspec hdom hfringe
-    hPO ι A_base E_base K B hK hS
-  exact ⟨W, hjoin⟩
-
-/-- Fix the derivative source data and normalization witnesses before a numerical loss level.
-Source: 03-separation.tex:174–204; 04-calculus.tex:356–402,407–489. -/
-theorem derivFixedSourceData_exists {C : PacketCore Tag F n b} {D : PacketData C} (hm : 0 < m)
-    {g : Bool → LiftedFunction Tag (n + k)} (T' : PacketTailCore C D ⟨0, hm⟩ 0 g)
-    (theta : PacketRequest m n k b → ℝ)
-    (hcontrols : SourceTruncatedTailFactorTransport T' theta) (stable : TailBackstepStable T') (core : PacketCore Tag F n b) (htree : core.tree = T'.atlas.tree)
-    (hcut : core.Cutoff = C.Cutoff)
-    (hbatlas : core.backgroundAtlas = C.backgroundAtlas) (hbackground : core.background = C.background)
-    (hlog : core.logarithm = C.logarithm) (hcutoff : ∀ c, core.cutoff c = C.cutoff (cast hcut c))
-    (ev : PreparedOverlayEvaluate C core (rootPrepare hm T') (rootPrepare_refines hm T'))
-    (hspec : DerivEvaluateSpec hm T' core hcut ev) (hdom : DerivEvaluateDomains hm T' core ev)
-    (hfringe : FringeCovered hm T')
-    {R O : PacketRequest m n k b} (hPO : (rootPrepare hm T' R).Refines O)
-    (ι : Type) (A_base : ControlledPacketTests F b O ι)
-    (E_base : ∀ i, PacketEvaluation C (A_base.test i)) (K : ℝ)
-    (B : DifferentiatedPacketBounds A_base E_base)
-    (hK : PacketLabelGrowth A_base E_base (rootPrepare hm T' R) K)
-    (hS : derivSideNeed hm T' R K ≤ R.minimumSideWeight) :
-    Nonempty (DerivFixedSourceOutput ((rootPrepare_refines hm T' R).trans hPO)
-      A_base E_base B core hcut
-      (fun i => preparedOverlayEvaluation (rootPrepare hm T')
-        (rootPrepare_refines hm T') ev hPO (E_base i))) := by
-  obtain ⟨W, -⟩ := derivFixedSourceData_with_joinPrecision hm T' theta hcontrols stable core htree hcut hbatlas
-    hbackground hlog hcutoff ev hspec hdom hfringe hPO ι A_base E_base K B hK hS
-  exact ⟨W⟩
 
 /-- The fixed tail's numerical raw losses transfer to the derivative evaluation.
 Both the base factors and its full current-scale bounds are passed to the tail.

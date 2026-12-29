@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.VariationCapControl
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
-import Hilbert16.OneRateLayers.PathSupply.PathStart
-import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantRoomDrift
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedPaths
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedTestGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.GaussianProfileBounds
 /-! # A controlled aimed family with exact path and context provenance -/
 
 noncomputable section
@@ -313,49 +291,5 @@ theorem exists_aimedControlledFamily_geometry_sidePower
   refine ⟨q₀, Tf, le_max_left _ _, fun e he => hT₀k e he, hforward, ?_⟩
   intro i
   exact ⟨sidePower i, ht i⟩
-
-/-- The actual aimed tests form a controlled family before choosing coverage
-or packet evaluations, while retaining their full original geometry.
-Source: 02-flags.tex:288 to 336, 429–487; 03-separation.tex:91 to 112, 1335–1392;
-04-calculus.tex:46 to 88, 704–790. -/
-theorem exists_aimedControlledFamily_geometry
-    (R : PacketRequest m n k b) (T : PacketTargets (initialChartCore C hm E V hV hVsub) R) (σ₀ : ℕ → ℕ)
-    {A' : FlagSequence F} (hA' : Saturated A')
-    (X₀ : ExplicitFlagPaths A' (seedBackstep R))
-    (hX₀_glob : X₀.GlobalRules)
-    (P : ℕ → FreePath F) (hP : AimedChartPaths R T σ₀ X₀ P)
-    (Sup : ChartVariationSupply E X₀ (aimedOrdinary T σ₀ X₀)) (hSup : Sup.path = P)
-    {J : ℕ} (hJ : 1 ≤ J) (V : ControlledPathVariations X₀ J) (hVw : V.width = Sup.width)
-    (hVp : V.path = Sup.path) (hVf : V.first = Sup.first)
-    (hVd : ∀ q sign j, V.determination q sign j =
-      chartDetermination E (V.path q) (aimedOrdinary T σ₀ X₀ q) (Sup.region q)
-        (Sup.region_open q) (Sup.analytic q))
-    (U : UniformPathEstimates V (R.jetOrder + R.taylorOrder))
-    (UC : UniformContourConstruction U R.minimumSideWeight 2
-      (aimedCeiling R))
-    (hUC : ∀ q h, (UC.construction q h).geometry.commonStart =
-        (V.path q).anchor - seedBackstep R / 2 ∧
-      (UC.construction q h).geometry.sideWeight =
-        max R.minimumSideWeight (AimedContours.dominanceWeight F))
-    : ∃ (q₀ : ℕ) (Tf : ControlledPacketTests F b R ℕ),
-      UC.first ≤ q₀ ∧
-      (∀ e ∈ Tf.threshold.comparisons, StandardKind e.1) ∧
-      Tf.UniformForwardThresholds ∧
-      (∀ i,
-        let q := i + q₀
-        let t := Tf.test i
-        AimedGeometrySpec R T σ₀ X₀ UC q t ∧
-      (∀ sign j z, z ∈ (t.geometry.room sign j).domain → ChartLogRegion t.path j z) ∧
-      (∃ (hs' : (V.path q).start ≤ (V.path q).anchor - R.backstep)
-        (hsa' : (V.path q).anchor - R.backstep < (V.path q).anchor),
-        t.path = FreePath.withStart (V.path q)
-          ((V.path q).anchor - R.backstep) hs' hsa') ∧
-      ∃ Cx : ChartPathContext E t.path t.ordinary.value, Cx.region = Sup.region q ∧
-        ∀ sign j, t.geometry.determination sign j =
-          chartDetermination E t.path t.ordinary.value Cx.region Cx.region_open Cx.analytic) := by
-  obtain ⟨q₀, Tf, first, kind, forward, geometry⟩ :=
-    exists_aimedControlledFamily_geometry_sidePower R T σ₀ hA' X₀ hX₀_glob
-      P hP Sup hSup hJ V hVw hVp hVf hVd U UC hUC
-  exact ⟨q₀, Tf, first, kind, forward, fun i => (geometry i).2⟩
 
 end Hilbert16.TerminalAtlas.InitialChartData

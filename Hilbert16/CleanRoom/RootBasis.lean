@@ -1,33 +1,14 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.Realization
 import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.RootSyntax
 import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
+import Hilbert16.CleanRoom.PrimitiveTable
 /-!
 # Realization of the initial finite scalar library
 
@@ -37,7 +18,6 @@ node, all representatives use the tag of the result, and the same
 operands give the two Hahn series and the independent real function.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -111,25 +91,6 @@ theorem recut_recut_eq {K : PacketCore Tag F n b} {U U' : Set (Space n)} {W W' :
 theorem PrimitiveTable.cutFreeTails_self (K : PacketCore Tag F n b) :
     PrimitiveTable.CutFreeTails K K.freeDomain :=
   fun A => Eventually.of_forall fun q => ((K.real_domain_product _).mp (A.point_admissible q)).2
-
-theorem PrimitiveTable.CutFreeTails.mono {K : PacketCore Tag F n b} {W W' : Set (Space k)}
-    (h : PrimitiveTable.CutFreeTails K W) (sub : W ⊆ W') : PrimitiveTable.CutFreeTails K W' :=
-  fun A => (h A).mono fun _ hq => sub hq
-
-theorem PrimitiveTable.CutFreeTails.inter {K : PacketCore Tag F n b} {W W' : Set (Space k)}
-    (h : PrimitiveTable.CutFreeTails K W) (h' : PrimitiveTable.CutFreeTails K W') :
-    PrimitiveTable.CutFreeTails K (W ∩ W') :=
-  fun A => (h A).and (h' A)
-
-/-- The occurrence on the full rooms of a chart packet. -/
-theorem PrimitiveTable.Realized.of_heq {a : ℕ} {K : ScalarKernel a} {model : PrimitiveCertificate K}
-    {L : PrimitiveTable model} {input : PrimitiveFlagMap model C} {word : List (Fin a)}
-    {E : FlagChartExtension C} {V : Set (Space k)} {Q : PacketCore Tag F n b} (valid : L.Valid)
-    (array : Q.tree.array = L m n k F b C input word) (U : ChartFramePacket input word E V) (same : HEq Q U.core)
-    (uniform : FullForwardData U.data) : L.Realized input word Q :=
-  ⟨valid, array, E, V, U, U.core.ordinaryDomain, U.core.freeDomain, inside_self U.core,
-    PrimitiveTable.cutFreeTails_self U.core, same.trans (heq_of_eq (recut_self U.core (inside_self U.core)).symm),
-    uniform⟩
 
 namespace RootExpression
 
@@ -240,13 +201,5 @@ theorem RootExpression.ordinary.analytic_at {g : Space n → ℝ} {G : ComplexSp
   apply ((Q.central_holomorphic r _ inside).comp hs).congr
   filter_upwards [room] with y hy
   simpa only [Function.comp_apply,slice,Fin.append_left] using h.1 r (slice y) hy
-
-#print axioms RootExpression.ordinary.analytic_at
-#print axioms RootFrame.of_restriction
-#print axioms RootExpression.built
-#print axioms inside_self
-#print axioms recut_recut_eq
-#print axioms PrimitiveTable.cutFreeTails_self
-#print axioms PrimitiveTable.Realized.of_heq
 
 end Hilbert16.CleanRoom

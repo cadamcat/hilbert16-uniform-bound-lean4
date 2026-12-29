@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Complemented
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.LagrangeMultipliers
-import Hilbert16.ProjectionCount.LocalComponentMinima
-import Hilbert16.ProjectionCount.RegularLevelChart
 /-!
 # Smooth charts for surjective equation derivatives
 
@@ -157,8 +155,3 @@ theorem surjective_component_lagrange_multipliers
     (surjective_zero_component_minimum_isLocalMinOn hU F hF x hx hzero hreg φ hC hxC hmin)
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.exists_surjective_zero_level_chart
-#print axioms Hilbert16.ProjectionCount.surjective_zero_component_mem_nhdsWithin
-#print axioms Hilbert16.ProjectionCount.surjective_zero_component_minimum_isLocalMinOn
-#print axioms Hilbert16.ProjectionCount.surjective_component_lagrange_multipliers

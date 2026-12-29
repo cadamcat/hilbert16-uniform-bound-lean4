@@ -1,10 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionField
 import Hilbert16.TerminalModels.BoundedActionPhysicalTies
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
+import Hilbert16.TerminalModels.BoundedActionField
 /-! # Exact physical fields in the independent bounded-action clock -/
 
 noncomputable section
@@ -132,9 +128,5 @@ theorem actionNormalizedField_physical {a n : ℕ} (sigma : ℝ) (reverse : Bool
   rw [← hfield]
   dsimp only [w]
   ring
-
-#print axioms hasDerivAt_actionPhysicalClock
-#print axioms actionProfiles_physical
-#print axioms actionNormalizedField_physical
 
 end Hilbert16.TerminalModels

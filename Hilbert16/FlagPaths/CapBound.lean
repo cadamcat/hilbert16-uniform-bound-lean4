@@ -1,7 +1,4 @@
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.Separation.FreeGapPaths
 /-!
 # The logarithmic absorption bound of a cap
 

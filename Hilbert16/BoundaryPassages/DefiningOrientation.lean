@@ -1,11 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
-import Hilbert16.BoundaryPassages.Jordan
 import Hilbert16.BoundaryPassages.LocalDefiningFunctions
-import Hilbert16.BoundaryPassages.LocalStraightening
-import Hilbert16.BoundaryPassages.OrientedSides
-import Hilbert16.BoundaryPassages.PassageGeometry
-import Hilbert16.Challenge
 /-! # Constancy of the inward orientation of a regular curve -/
 
 noncomputable section
@@ -147,10 +141,5 @@ theorem regular_periodic_defining_functions : RegularPeriodicDefiningFunctions :
   rcases huniform with ht | hf
   · exact hcoherent true (fun s => ht (mem_univ s))
   · exact hcoherent false (fun s => hf (mem_univ s))
-
-#print axioms normalize_positive_annihilator
-#print axioms local_defining_orientations_disjoint
-#print axioms local_defining_orientation_persists
-#print axioms regular_periodic_defining_functions
 
 end Hilbert16.BoundaryPassages

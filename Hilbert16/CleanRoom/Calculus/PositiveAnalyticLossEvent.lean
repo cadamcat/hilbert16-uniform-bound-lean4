@@ -1,26 +1,5 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossPoints
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
 /-! # The source-loss event of the output
 
 For every positive level the output's sources lose at most the level times their cost plus a
@@ -30,7 +9,6 @@ those of the members' cross losses at a level smaller by the longest completed w
 dominates the constants of these events and the loss constants of the requested raws.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:59–70,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -183,9 +161,5 @@ theorem output_lossEvent (U : UniformPacketBounds (fam.weaken h htay) Out)
         (fun y _ => rawLossConstant_nonneg A _ (Kco y) hK₁ y.1 y.2.1 y.2.2) hx).trans hKp')
 
 end Event
-
-#print axioms finThreshold
-#print axioms eventually_choose
-#print axioms output_lossEvent
 
 end Hilbert16.CleanRoom.PositiveAnalytic

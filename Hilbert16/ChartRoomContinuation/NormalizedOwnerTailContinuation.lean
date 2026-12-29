@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ChartFrameGrowthRegistration
 import Hilbert16.ChartRoomContinuation.NormalizedOwnerTailState
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.NestedChartContinuation
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Continuation
 /-! # Later growth on retained chart paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -163,7 +145,5 @@ theorem chartFrameGrowthSupply_of_owner_tails
     chartFramePacket_ownerTailState_continue P admission copies s selected.1 R later
   exact ⟨s', ⟨retained, growth⟩, step.1, fun sign j h _ z hz after => step.2.1 sign j h z hz after,
     step.2.2⟩
-
-#print axioms chartFrameGrowthSupply_of_owner_tails
 
 end Hilbert16.InversePackets.DatumEstimates

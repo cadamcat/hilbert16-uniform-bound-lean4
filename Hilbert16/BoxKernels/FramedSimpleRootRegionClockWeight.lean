@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FramedSimpleRootLinearizerClockWeight
 /-!
 # Clock linearizer and profile weight at a region point
@@ -91,5 +86,3 @@ theorem exists_framed_simple_root_region_clock_weight
   exact hlin p Y ⟨x, hx, rfl, hclose⟩ hmem
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root_region_clock_weight

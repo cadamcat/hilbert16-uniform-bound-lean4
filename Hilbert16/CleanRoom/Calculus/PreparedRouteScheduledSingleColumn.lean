@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleRow
 import Hilbert16.CleanRoom.RetainedCoordinates
 /-! # The transverse column of a one-coordinate replacement -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -53,8 +51,5 @@ theorem scheduled_replacement_inverse {N M : ℕ} (p : Fin N → Fin M) (z : Fin
   intro A
   exact scheduled_one_row_inverse A z keep (div_pos hc pos) hw unit
     (scheduled_transverse_column p z ξ _ column fresh L eq pos bound direct)
-
-#print axioms scheduled_transverse_column
-#print axioms scheduled_replacement_inverse
 
 end Hilbert16.CleanRoom.Route

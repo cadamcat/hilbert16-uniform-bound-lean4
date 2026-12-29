@@ -1,7 +1,4 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 /-!
 # Inverting a resonance operator by circle averages
 
@@ -200,14 +197,6 @@ theorem torusEuler_sum {ι : Type*} (s : Finset ι) {f : ι → ComplexSpace m �
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [coordDeriv_sum s hf, Finset.mul_sum]
-
-theorem torusEuler_congr {f g : ComplexSpace m → ℂ} (hU : IsOpen U)
-    (hfg : ∀ y ∈ U, f y = g y) {x : ComplexSpace m} (hx : x ∈ U) :
-    torusEuler W f x = torusEuler W g x := by
-  have heq : f =ᶠ[𝓝 x] g := by
-    filter_upwards [hU.mem_nhds hx] with y hy using hfg y hy
-  unfold torusEuler coordDeriv
-  rw [heq.fderiv_eq]
 
 end EulerLinear
 

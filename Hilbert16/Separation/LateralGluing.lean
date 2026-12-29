@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 The actual coupled value and retained rates on the union of the two
 lateral domains, with their original local formulas and value defect.
@@ -131,18 +123,6 @@ theorem fullCoupledValue_exact_defect (Q : CoupledQuantitativeControl G)
   rw [fderiv_fullCoupledValue Q hz]
   exact (G.packet i sign).exact_defect z hz hwin
 
-/-- Actual source sums from both sides agree wherever their coupled
-domains overlap; the individual source enumerations need not agree. -/
-theorem coupled_source_sums_eq_on_overlap (Q : CoupledQuantitativeControl G)
-    {i : ι} {z : ℂ}
-    (hz : z ∈ coupledDomain (A.test i).geometry true p ∩
-      coupledDomain (A.test i).geometry false p)
-    (hwin : (A.test i).InWindow G.bounds.threshold z.re) :
-    (∑ q, ((G.packet i true).source q).value z) =
-      ∑ q, ((G.packet i false).source q).value z :=
-  (fullCoupledValue_exact_defect Q hz.1 hwin).symm.trans
-    (fullCoupledValue_exact_defect Q hz.2 hwin)
-
 /-- Every retained full rate is exactly the actual lateral rate. -/
 theorem fullCoupledRate_eqOn (Q : CoupledQuantitativeControl G) (i : ι) (sign : Bool)
     (l : Fin m) (hl : p ≤ l) :
@@ -173,12 +153,3 @@ theorem continuousOn_fullCoupledValue_closure (Q : CoupledQuantitativeControl G)
   fun z hz => (contDiffOn_fullCoupledValue Q i z (hV hz) (hwin z hz)).continuousAt.continuousWithinAt
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.lateralGlue_eqOn
-#print axioms Hilbert16.Separation.contDiffOn_lateralGlue
-#print axioms Hilbert16.Separation.fullCoupledDomain_isOpen
-#print axioms Hilbert16.Separation.contDiffOn_fullCoupledValue
-#print axioms Hilbert16.Separation.fullCoupledValue_exact_defect
-#print axioms Hilbert16.Separation.coupled_source_sums_eq_on_overlap
-#print axioms Hilbert16.Separation.contDiffOn_fullCoupledRate
-#print axioms Hilbert16.Separation.continuousOn_fullCoupledValue_closure

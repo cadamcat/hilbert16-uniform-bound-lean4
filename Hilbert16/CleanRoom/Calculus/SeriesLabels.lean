@@ -1,40 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.CalculatedArrays
-import Hilbert16.CleanRoom.Calculus.ArrayLeading
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ArrayRunLeading
-import Hilbert16.CleanRoom.Calculus.FormalRules
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixLeaves
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixReads
-import Hilbert16.CleanRoom.Calculus.SeriesTerminal
+import Hilbert16.CleanRoom.Calculus.LabelPull
 import Hilbert16.CleanRoom.Calculus.SeriesTransition
-import Hilbert16.CleanRoom.FormalChildren
-import Hilbert16.CleanRoom.GraphArrays
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ArrayRunLeading
 /-! # The solved core of the re-expanded raw functions
 
 The re-expanded raw function of a label reads finitely many old raw functions. On their common domain, where the
@@ -46,7 +17,6 @@ are nonnegative. Every zero prefix has its zero child, with its own re-expanded 
 its zero prefixes.
 Source: `04-calculus.tex:90–158,233–236,494–499,571–573,1018–1049,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -126,17 +96,6 @@ theorem readSet_spec (sign : Bool) (x : PacketLabel m) :
 theorem readSet_prefixes (sign : Bool) (p : Fin (m + 1)) :
     FiniteReadPrefixes p (fun α => readSet symbols A clean hA sign ⟨p, α⟩) :=
   (exists_readSetFamily symbols A clean hA sign p).choose_spec.1
-
-theorem exists_readSet (sign : Bool) (x : PacketLabel m) : ∃ K : Finset (Source m q × Space x.1.val),
-    Reads (regularPoints symbols A sign x.1) K (seriesValue symbols A clean sign x.1 x.2) ∧
-      (∀ ν, x = PacketLabel.leaf m ν → ∀ (ρ : Reading (sourceAtlas symbols A) sign x.1),
-        ∀ w ∈ rawDomain K ρ ∩ regularPoints symbols A sign x.1 ρ,
-          ordinaryPart (n + q) k w ∈ (leafCoefficient symbols A clean hA sign ν).domain →
-            seriesValue symbols A clean sign x.1 x.2 ρ w = (leafCoefficient symbols A clean hA sign ν).value (ordinaryPart (n + q) k w)) ∧
-      ↑K ⊆ oldLabels symbols A clean sign x.1 ∧ Reads (fun _ => univ) K (zeroJacobian symbols A sign x.1) :=
-  ⟨_, readSet_spec symbols A clean hA sign x⟩
-
-#print axioms readSet_prefixes
 
 /-- A label reads only old raw functions which the re-expansion reads. -/
 theorem readSet_old (sign : Bool) (x : PacketLabel m) :
@@ -342,16 +301,9 @@ def seriesLabels : LabelFunctions G A where
       exact out (Or.inl (Or.inl nz))
     exact congrFun (congrFun zero ρ.val) x
 
-theorem seriesLabels_array :
-    (seriesLabels symbols A clean hA G).tree.array = (pureGraphArray symbols G.ordinary A.tree 0).array := rfl
-
 /-- The raw functions of a positive scalar at the zero prefixes before the last depth are kept. -/
 theorem seriesLabels_zero (positive : A.tree.array.IsPositive) (sign : Bool) (j : Fin m) :
     (seriesLabels symbols A true (fun _ => positive) G).raw sign ⟨j.castSucc, 0⟩ = A.raw sign ⟨j.castSucc, 0⟩ :=
   labelRaw_kept symbols A true _ sign (Or.inr ⟨rfl, j, rfl⟩)
-
-#print axioms seriesLabels
-#print axioms solvedArray_leading
-#print axioms seriesChildren_nonneg
 
 end Hilbert16.CleanRoom.Series

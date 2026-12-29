@@ -1,13 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.Pending.InnerGoodImBound
 import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
 /-! # The free-logarithm barrier on a tail of the members
 
@@ -17,8 +9,6 @@ tail of the members of a family with uniform clock-free forward thresholds they 
 on, whatever the level: the barrier holds from the working anchor on, with no shift and no anchor clock. The rate is
 the same explicit expression in the common bound and the angle of the control.
 Source: `03-separation.tex:435–500,1065–1147,1335–1374`. -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -193,8 +183,5 @@ theorem terminal_freeLog_barrier_tail {R : PacketRequest m n k b} {A : Controlle
     rw [← hscale]
     exact hfloor.trans (hquot.trans hret')
   exact ⟨hangle.1, hangle.2.1, hangle.2.2, hre⟩
-
-#print axioms terminal_scale_eq_exp_freeLog'
-#print axioms terminal_freeLog_barrier_tail
 
 end Hilbert16.CleanRoom

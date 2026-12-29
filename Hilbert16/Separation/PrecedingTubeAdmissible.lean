@@ -1,28 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.BoundedWeights
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.QuarterWeights
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.LargeSlopeCentral.ExponentialGap
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.PackageProofs.WideRectangleUpgrade.TransitionParameters
 import Hilbert16.Separation.FreeTubeGeometry
-import Hilbert16.Separation.TubeGeometry
 /-!
 # Members whose preceding node admits the wide tube
 

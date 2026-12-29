@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 noncomputable section
 
 namespace Hilbert16.MixedLayers

@@ -1,24 +1,9 @@
-import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Data.Fin.Tuple.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.TriangularAnalytic
 import Hilbert16.RootTargets.RootEvaluation
-import Hilbert16.RootTargets.RootFormula
-import Hilbert16.RootTargets.RootGeometry
+import Hilbert16.PacketCalculus.TriangularAnalytic
 /-
 The first-band coupled packet is the raw root jet.
 
@@ -69,69 +54,6 @@ theorem holomorphic_coordinate_defect {f : ℂ → ℂ} {z : ℂ}
   have hI := (fderiv ℂ f z).map_smul Complex.I (1 : ℂ)
   simpa only [smul_eq_mul, mul_one, sub_eq_zero] using hI
 
-/-- On the first-band coupled domain the formula jet is the raw root jet, and
-that jet is holomorphic. -/
-theorem rootCoupledFormulaEvaluation_analyticAt (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0) (ell : Space m)
-    (hraw : (T.geometry.room sign p).domain ⊆
-      E.domain sign ⟨p.castSucc, prefixCoefficients ell p⟩)
-    {z : ℂ} (hz : z ∈ coupledDomain T.geometry sign p) :
-    AnalyticAt ℂ ((rootCoupledFormulaEvaluation E sign hp ell hraw).jet []) z := by
-  have hlabel : (⟨p.castSucc, prefixCoefficients ell p⟩ : PacketLabel m) =
-      PacketLabel.root m := zero_band_raw_label hp ell
-  have hzroom : z ∈ (T.geometry.room sign p).domain := by
-    rw [coupledDomain_eq_below_side T.geometry sign hp] at hz
-    exact hz.1
-  have hrootdom : z ∈ E.domain sign (PacketLabel.root m) := by
-    rw [← hlabel]
-    exact hraw hzroom
-  obtain ⟨W, r, hW, hzW, -, hloc⟩ :=
-    (E.raw sign (PacketLabel.root m)).locally_represented z hrootdom
-  have hopen : IsOpen (W ∩ coupledDomain T.geometry sign p) :=
-    hW.inter (isOpen_coupledDomain_root T.geometry sign hp)
-  have hzU : z ∈ W ∩ coupledDomain T.geometry sign p := ⟨hzW, hz⟩
-  have hagree : (E.raw sign (PacketLabel.root m)).jet [] =ᶠ[𝓝 z]
-      fun w => (C.raw sign (PacketLabel.root m)).value r (T.input w) := by
-    filter_upwards [hopen.mem_nhds hzU] with w hw
-    have hwroom : w ∈ (T.geometry.room sign p).domain := by
-      rw [coupledDomain_eq_below_side T.geometry sign hp] at hw
-      exact hw.2.1
-    have hwD : w ∈ E.domain sign (PacketLabel.root m) := by
-      rw [← hlabel]
-      exact hraw hwroom
-    exact (hloc w ⟨hw.1, hwD⟩).2 []
-  have hin : T.input z ∈ (C.raw sign (PacketLabel.root m)).domain r :=
-    (hloc z ⟨hzW, hrootdom⟩).1
-  have hrep : AnalyticAt ℂ
-      ((C.raw sign (PacketLabel.root m)).value r ∘ T.input) z :=
-    (raw_root_analytic C.toPacketAtlas sign r (T.input z) hin).comp
-      (packetInput_analytic (T.room_ordinary_range hzroom).1
-        (T.geometry.path_domain sign p hzroom))
-  have hroot : AnalyticAt ℂ ((E.raw sign (PacketLabel.root m)).jet []) z :=
-    hrep.congr hagree.symm
-  have hfun : (rootCoupledFormulaEvaluation E sign hp ell hraw).jet [] =
-      (E.raw sign (PacketLabel.root m)).jet [] := by
-    funext w
-    rw [rootCoupledFormulaEvaluation_jet, hlabel]
-  exact hroot.congr hfun.symm.eventuallyEq
-
-/-- The raw root jet itself is holomorphic on the first-band coupled domain. -/
-theorem root_raw_jet_analyticAt (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0)
-    (hraw : (T.geometry.room sign p).domain ⊆ E.domain sign (PacketLabel.root m))
-    {z : ℂ} (hz : z ∈ coupledDomain T.geometry sign p) :
-    AnalyticAt ℂ ((E.raw sign (PacketLabel.root m)).jet []) z := by
-  have hrawLabel : (T.geometry.room sign p).domain ⊆
-      E.domain sign ⟨p.castSucc, prefixCoefficients (0 : Space m) p⟩ := by
-    rw [zero_band_raw_label hp (0 : Space m)]
-    exact hraw
-  have hAn := rootCoupledFormulaEvaluation_analyticAt E sign hp (0 : Space m) hrawLabel hz
-  have hfun : (rootCoupledFormulaEvaluation E sign hp (0 : Space m) hrawLabel).jet [] =
-      (E.raw sign (PacketLabel.root m)).jet [] := by
-    funext w
-    rw [rootCoupledFormulaEvaluation_jet, zero_band_raw_label hp (0 : Space m)]
-  exact hAn.congr hfun.eventuallyEq
-
 /-- The raw root jet is holomorphic at each point of the first-band coupled domain where the
 evaluation represents the raw root. Source: 03-separation.tex:91–112,270–294. -/
 theorem root_raw_jet_analyticAt_of_mem (E : PacketEvaluation C T) (sign : Bool)
@@ -173,18 +95,6 @@ theorem formulaEvaluation_jet_of_index_on {E : PacketEvaluation C T} {sign : Boo
   subst h
   rfl
 
-/-- Moving the piece index back to the first band does not change recorded jets. -/
-theorem formulaEvaluation_jet_of_index {E : PacketEvaluation C T} {sign : Bool}
-    {p j : Fin m} (ell : Space m)
-    (h : j = p)
-    (Ev : FormulaEvaluation E (coupledFormula sign p p ell) (T.geometry.room sign p).domain)
-    (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    (Eq.ndrec (motive := fun x =>
-        FormulaEvaluation E (coupledFormula sign x p ell) (T.geometry.room sign x).domain)
-      Ev h.symm).jet word z = Ev.jet word z := by
-  subst h
-  rfl
-
 /-- First-band scales are real-smooth on the coupled domain. -/
 theorem root_scale_contDiffOn (sign : Bool) {p : Fin m} (hp : p.val = 0) (l : Fin m) :
     ContDiffOn ℝ 1 ((T.geometry.determination sign p).scale l)
@@ -200,26 +110,6 @@ theorem root_scale_contDiffOn (sign : Bool) {p : Fin m} (hp : p.val = 0) (l : Fi
     (Complex.contDiff_exp (𝕜 := ℝ) (n := ((⊤ : ℕ∞) : WithTop ℕ∞))).comp_contDiffOn hlog
   unfold BandDetermination.scale
   exact (hscale.of_le (by simp : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))).mono hsub
-
-/-- The zero-prefix formula on the first-band room. -/
-def rootBandFormulaEvaluation (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0)
-    (hraw : (T.geometry.room sign p).domain ⊆ E.domain sign (PacketLabel.root m)) :
-    FormulaEvaluation E (coupledFormula sign p p (0 : Space m))
-      (T.geometry.room sign p).domain :=
-  rootCoupledFormulaEvaluation E sign hp (0 : Space m) (by
-    rw [zero_band_raw_label hp (0 : Space m)]
-    exact hraw)
-
-/-- The zero-prefix formula jet is the raw root jet. -/
-theorem rootBandFormulaEvaluation_jet_apply (E : PacketEvaluation C T) (sign : Bool)
-    {p : Fin m} (hp : p.val = 0)
-    (hraw : (T.geometry.room sign p).domain ⊆ E.domain sign (PacketLabel.root m))
-    (z : ℂ) :
-    (rootBandFormulaEvaluation E sign hp hraw).jet [] z =
-      (E.raw sign (PacketLabel.root m)).jet [] z := by
-  unfold rootBandFormulaEvaluation
-  rw [rootCoupledFormulaEvaluation_jet, zero_band_raw_label hp (0 : Space m)]
 
 /-- The two lateral raw root jets agree wherever the evaluation represents both: they share the
 central representative and the root lift. Source: 03-separation.tex:114–120,270–294. -/
@@ -362,19 +252,5 @@ def rootCoupledPacket (E : PacketEvaluation C T) (sign : Bool) {p : Fin m}
         ((rootValue_analyticAt E hp hz (hdom z hz hwin)).differentiableAt)
       rw [Finset.univ_eq_empty, Finset.sum_empty]
       exact hzero }
-
-#print axioms packetInput_analytic
-#print axioms holomorphic_coordinate_defect
-#print axioms rootCoupledFormulaEvaluation_analyticAt
-#print axioms root_raw_jet_analyticAt
-#print axioms formulaEvaluation_jet_of_index
-#print axioms rootBandFormulaEvaluation_jet_apply
-#print axioms root_scale_contDiffOn
-#print axioms root_raw_jet_analyticAt_of_mem
-#print axioms formulaEvaluation_jet_of_index_on
-#print axioms root_raw_jets_eq_of_mem
-#print axioms rootValue_eq
-#print axioms rootValue_analyticAt
-#print axioms rootCoupledPacket
 
 end Hilbert16.RootTargets

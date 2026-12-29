@@ -121,19 +121,6 @@ theorem CoordFrame.norm_apply_le_marked [DecidableEq ι] (Fr : CoordFrame W ι) 
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
         push_cast; ring
 
-/-- Bound for a real linear map by its values on frame vectors. -/
-theorem CoordFrame.norm_clm_le (Fr : CoordFrame W ι) (ℓ : W →L[ℝ] Y) {B : ℝ} (hB : 0 ≤ B)
-    (h : ∀ i, ‖ℓ (Fr.vec i)‖ ≤ B) (w : W) :
-    ‖ℓ w‖ ≤ (Fintype.card ι : ℝ) * B * ‖w‖ := by
-  conv_lhs => rw [Fr.decompose w, map_sum]
-  refine (norm_sum_le _ _).trans ?_
-  calc ∑ i, ‖ℓ (Fr.coord i w • Fr.vec i)‖ ≤ ∑ _i : ι, ‖w‖ * B := by
-        refine Finset.sum_le_sum fun i _ => ?_
-        rw [map_smul, norm_smul, Real.norm_eq_abs]
-        exact mul_le_mul (Fr.coord_le i w) (h i) (norm_nonneg _) (norm_nonneg _)
-    _ = (Fintype.card ι : ℝ) * B * ‖w‖ := by
-        rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
-
 /-- The standard frame of `Fin n → ℝ`. -/
 def realFrame (n : ℕ) : CoordFrame (Fin n → ℝ) (Fin n) where
   vec j := Pi.single j 1

@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CompactProfileBaselineMargins
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledUnitBaselines
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
+import Hilbert16.ScalarSubdivision.CompactProfileBaselineMargins
 import Hilbert16.ScalarSubdivision.TerminalStateProfiles
 /-! # Actual prepared margins on compact zero-profile baselines -/
 
@@ -91,7 +73,5 @@ theorem preparedScaled_compact_baseline_margin {C : Set (Space (a + 1))}
   refine ⟨δ, hδ, hK, ?_, hgood⟩
   intro v hv
   exact hKW v (hsub hv)
-
-#print axioms preparedScaled_compact_baseline_margin
 
 end Hilbert16.ScalarSubdivision

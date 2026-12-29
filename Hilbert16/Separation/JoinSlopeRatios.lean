@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.JoinRatios
 import Hilbert16.Separation.SourceWindows
-import Hilbert16.Separation.TargetComparisons
 /-!
 Selected-join sources in the large-slope regime: a central target forces the
 source into a short backward window, where the outer gap keeps a fixed
@@ -333,6 +319,3 @@ theorem exists_large_slope_ratio_join_of_window (G : CoupledFamily A E p ell)
   exact join_source_ratio_core B ht hmech hz hnz herrz herrBz hfp6 htp hΔ hΦ0 hcond₁ hcond₂
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_poly_le_exp_half
-#print axioms Hilbert16.Separation.exists_large_slope_ratio_join_of_window

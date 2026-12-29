@@ -1,40 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffineAnswers
-import Hilbert16.CleanRoom.AffineListed
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineAnswers
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineControls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineFamily
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWindowService
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredRecord
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineControls
+import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredRecord
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWindowService
 /-! # The common frame and measured precision on an affine chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -115,10 +85,5 @@ theorem MeasuredOn.affine (measured : MeasuredOn V Y) :
     affinePreparedAnswerData (c := c) L answers short,
     affinePreparedAnswerData_short (c := c) L answers short,
     affine_uniformFloors (c := c) L answers short full⟩
-
-#print axioms affine_commonFrameRooms
-#print axioms affine_fullFloor
-#print axioms affine_uniformFloors
-#print axioms MeasuredOn.affine
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft

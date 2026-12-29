@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.RealAnchors
 /-! # The real reference background in chart rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -34,7 +29,5 @@ theorem referenceBackground_eventually_eq_chart
   have reference := Hilbert16.Separation.band_background_eq_reference_on_real
     (A := A) i true first l inside
   exact congrArg Complex.re (reference.symm.trans chart)
-
-#print axioms referenceBackground_eventually_eq_chart
 
 end Hilbert16.OneRateLayers

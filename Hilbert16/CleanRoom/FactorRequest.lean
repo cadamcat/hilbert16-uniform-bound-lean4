@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FactorAtoms
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.LocalElimination.TestLaws
 /-! # Finite preparation of the derivative operands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -62,16 +53,5 @@ theorem factorUse_mem {R W : PacketRequest m n k b}
   apply List.mem_append_right
   exact List.mem_flatMap.mpr ⟨(s,α),ha,List.mem_flatMap.mpr
     ⟨v,hv,List.mem_map.mpr ⟨j,by simpa [owners] using owner,rfl⟩⟩⟩
-
-theorem requested_of_refines {R W : PacketRequest m n k b} (h : R.Refines W)
-    {w : Bool × PacketLabel m} (hw : w ∈ requestedLabels R) :
-    w ∈ requestedLabels W := by
-  rcases List.mem_append.mp hw with a | b
-  · exact List.mem_append_left _ (Finset.mem_toList.mpr (h.1 (Finset.mem_toList.mp a)))
-  · obtain ⟨u,hu,rfl⟩ := List.mem_map.mp b
-    exact List.mem_append_right _ (List.mem_map.mpr ⟨u,h.2.2.2.1 u hu,rfl⟩)
-
-#print axioms factorRequest_extends
-#print axioms factorUse_mem
 
 end Hilbert16.CleanRoom.Calculation

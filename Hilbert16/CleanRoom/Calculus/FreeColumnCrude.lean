@@ -1,17 +1,5 @@
 import Hilbert16.CleanRoom.Calculus.CapGapColumn
 import Hilbert16.CleanRoom.Calculus.FreeColumnDescent
-import Hilbert16.PackageProofs.PathEstimates.Construction.CapVerticalBounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxCapAux
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxFree
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxTower
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealClasses
-import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # Finite jets of all orders of the free logarithms off the axis
 
 Besides the two controlled vertical jets, a finite request reads jets of higher order of the
@@ -20,7 +8,6 @@ Such a bound follows from the free rules alone, in every order.
 Source: `02-flags.tex:389–424,508–552`; `04-calculus.tex:46–57`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -217,8 +204,5 @@ theorem tower_below {K : ℝ} (hK : 0 ≤ K) (q n : ℕ) :
   have level := clevel_bounds (by norm_num : 1 ≤ 2) doubled (by linarith only [f1] : (1 : ℝ) ≤ 2 * f) hK
     doubledJets doubledReal zero short levels
   exact fun s hs => (level s hs.le).2 hs
-
-#print axioms capGap_crude
-#print axioms tower_below
 
 end Hilbert16.CleanRoom

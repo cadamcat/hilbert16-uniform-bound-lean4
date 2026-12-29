@@ -28,8 +28,6 @@ theorem realJet_two_ofReal {h : ℝ → ℝ} (hh : ContDiff ℝ (⊤ : ℕ∞) h
 
 variable {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
 
-theorem rate_eq_deriv (P : FreePath F) (i : Fin m) : P.rate i = deriv (P.referenceLog i) := rfl
-
 /-- The rate changes at most at polynomial-logarithmic multiples of the logarithm. -/
 theorem abs_deriv_rate_le (geometry : AngularGeometry P) (i : Fin m)
     (horder : 2 ≤ geometry.jetOrder) {u : ℝ} (hu : geometry.commonStart < u) :

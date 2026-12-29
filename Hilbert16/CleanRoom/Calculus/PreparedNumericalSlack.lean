@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Room for a numerical contour start before a worked column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -68,7 +63,5 @@ theorem CommonFar.ready_with_left_slack {A : ControlledPacketTests F b R ι}
     have h := (le_max_right (max (T.workingAnchor - R.backstep) lower) (t - ε / 2)).trans afterLeft.le
     linarith
   exact ⟨s, cut, lowerBound, prior, fun u hu => (persist a s cut.le (close distance) u hu).2⟩
-
-#print axioms CommonFar.ready_with_left_slack
 
 end Hilbert16.CleanRoom

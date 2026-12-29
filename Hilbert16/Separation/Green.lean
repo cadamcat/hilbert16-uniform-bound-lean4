@@ -1,6 +1,6 @@
 import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Interchange
 import Hilbert16.Separation.RectangleKernel
+import Hilbert16.Separation.Interchange
 /-!
 The rectangle Cauchy–Green identity for the area Cauchy transform of an
 integrable, essentially bounded source. Absolute kernel integrability justifies
@@ -139,6 +139,3 @@ theorem rectangleBoundaryIntegral_areaCauchyTransform {source : ℂ → ℂ} {A 
   field_simp
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.intervalIntegral_areaCauchyTransform
-#print axioms Hilbert16.Separation.rectangleBoundaryIntegral_areaCauchyTransform

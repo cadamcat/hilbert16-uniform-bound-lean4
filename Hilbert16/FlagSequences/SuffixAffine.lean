@@ -95,10 +95,4 @@ theorem log_ratio_zero_of_scale_ratio {ι : Type u} {l : Filter ι} (x y : ι �
   apply h.congr' (Eventually.of_forall fun t => ?_)
   field_simp [(hx t).ne']
 
-#print axioms suffix_affine_limit
-#print axioms divergent_of_positive_ratio
-#print axioms ratio_zero_of_log_gap
-#print axioms divergent_log_div_self
-#print axioms log_ratio_zero_of_scale_ratio
-
 end Hilbert16.FlagSequences

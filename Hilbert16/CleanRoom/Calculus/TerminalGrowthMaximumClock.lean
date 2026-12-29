@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthCorrectionClock
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthLevelsClock
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoshBarrier
-import Hilbert16.Separation.Pending.InnerBarrierMaximum
-import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
-import Hilbert16.Separation.Pending.InnerGoodSlab
-import Hilbert16.Separation.Pending.InnerLateralGrowth
-import Hilbert16.Separation.Pending.InnerSafeBox
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.ProxyGrowth
-import Hilbert16.Separation.UniformFamilies
 /-! # The inner maximum principles with bounded clocks
 
 The growth and safe-column estimates read their sources on common rays
@@ -956,8 +928,5 @@ theorem innerLevelSafe_box_within_clockWithin (G : CoupledFamily A E p ell)
             _ = (K₁ + (K₁ * (1 + Cextra) + 2)) * (M.scale i r z).re := by ring
             _ = (K₁ * (2 + Cextra) + 2) * (M.scale i r z).re := by ring
       _ ≤ K * (M.scale i r z).re := mul_le_mul_of_nonneg_right hKbig hRe0
-
-#print axioms innerLevelGrowth_within_of_prior_clockWithin
-#print axioms innerLevelSafe_box_within_clockWithin
 
 end Hilbert16.CleanRoom

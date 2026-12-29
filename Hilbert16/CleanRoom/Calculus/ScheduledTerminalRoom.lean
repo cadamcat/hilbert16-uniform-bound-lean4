@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
-import Hilbert16.CleanRoom.Calculus.PositiveZeroEarlierRooms
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
 import Hilbert16.CleanRoom.Calculus.ZeroLeafRootRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafItemRoom
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.TerminalRequestRoomFits
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.TerminalRequestAt
+import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
 /-! # A terminal comparison room chosen before fitting the strip
 
 A finite set of terminal coefficients and earlier siblings fixes a
@@ -36,7 +8,6 @@ the root, intermediate steps, and the final two collars fit.
 Source: `03-separation.tex:91–112,142–172,1065–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -77,7 +48,5 @@ theorem exists_scheduledTerminalRoom (Out : PacketCore Tag F n b) (ell : Space m
   have within : closure R.ordinary.larger ⊆ K := by rw [same]; exact closed.trans small
   exact terminalRequestAt_roomFits R _ R.ordinary within room.1 (room.2.2 (packetLastBand Out))
     (items.2.2.1 R R.ordinary)
-
-#print axioms exists_scheduledTerminalRoom
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

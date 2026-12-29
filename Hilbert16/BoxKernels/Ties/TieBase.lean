@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LitGraph
 import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.ShortFit
 /-!
 # Chart products and slot ties over a general letter base
@@ -80,9 +76,6 @@ def tgLgv : Space 4 := fun t =>
   stageInv (T.kind t)
     (tgTie L0 i j T t (Fin.append x (Fin.append (tgBI L0 i ι x) (tgBJ L0 j ι x))))
 
-theorem tgChartsProd_branch :
-    (tgChartsProd L0 i j ι).branch x = Fin.append (tgBI L0 i ι x) (tgBJ L0 j ι x) := rfl
-
 theorem tgStage1_branch :
     (tgStage1 L0 i j T ι).branch x =
       Fin.append (Fin.append (tgBI L0 i ι x) (tgBJ L0 j ι x)) (tgLgv L0 i j T ι x) := rfl
@@ -92,6 +85,5 @@ theorem tgTie_val (u : Space (L0.aux i)) (v : Space (L0.aux j)) (t : Fin 4) :
   simp [tgTie]
 
 end Branch
-
 
 end Hilbert16.BoxKernels

@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MixedLayers.Pending.ConeConvolution
 import Hilbert16.MixedLayers.Pending.ConvolutionClustered
-import Hilbert16.MixedLayers.Pending.ConvolutionContour
-import Hilbert16.MixedLayers.Pending.NormalizedCircle
+import Hilbert16.MixedLayers.Pending.ConeConvolution
 /-!
 # Pieces of the high-residue estimate
 -/

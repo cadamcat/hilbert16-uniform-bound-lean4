@@ -1,22 +1,6 @@
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.Basic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyAtoms.Basic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.TransferDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Explicit evaluation of the dummy-charge Cauchy coefficients
 
@@ -34,13 +18,6 @@ open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 open scoped BigOperators
 
 /-! ### 1. Linearity, monomials, and `O(P^{K+1})` vanishing for `cauchyTaylorCoeff` -/
-
-theorem cauchyTaylorCoeff_congr_sphere {ρ : ℝ} (hρ : 0 ≤ ρ) {f g : ℂ → ℂ}
-    (hfg : EqOn f g (Metric.sphere (0 : ℂ) ρ)) (j : ℕ) :
-    cauchyTaylorCoeff ρ f j = cauchyTaylorCoeff ρ g j := by
-  unfold cauchyTaylorCoeff
-  congr 1
-  exact circleIntegral.integral_congr hρ fun w hw => by rw [hfg hw]
 
 theorem cauchyTaylorCoeff_zero_fun (ρ : ℝ) (j : ℕ) :
     cauchyTaylorCoeff ρ (fun _ => 0) j = 0 := by
@@ -85,18 +62,6 @@ theorem cauchyTaylorCoeff_add {ρ : ℝ} (hρ : 0 < ρ) {f g : ℂ → ℂ}
     ext w; ring
   rw [hfun, circleIntegral.integral_add (circleIntegrable_inv_pow_mul hρ hf j)
     (circleIntegrable_inv_pow_mul hρ hg j), mul_add]
-
-theorem cauchyTaylorCoeff_sub {ρ : ℝ} (hρ : 0 < ρ) {f g : ℂ → ℂ}
-    (hf : ContinuousOn f (Metric.sphere (0 : ℂ) ρ))
-    (hg : ContinuousOn g (Metric.sphere (0 : ℂ) ρ)) (j : ℕ) :
-    cauchyTaylorCoeff ρ (fun w => f w - g w) j =
-      cauchyTaylorCoeff ρ f j - cauchyTaylorCoeff ρ g j := by
-  unfold cauchyTaylorCoeff
-  have hfun : (fun w : ℂ => w⁻¹ ^ (j + 1) * (f w - g w)) =
-      fun w => w⁻¹ ^ (j + 1) * f w - w⁻¹ ^ (j + 1) * g w := by
-    ext w; ring
-  rw [hfun, circleIntegral.integral_sub (circleIntegrable_inv_pow_mul hρ hf j)
-    (circleIntegrable_inv_pow_mul hρ hg j), mul_sub]
 
 theorem cauchyTaylorCoeff_finset_sum {ι : Type*} {ρ : ℝ} (hρ : 0 < ρ) (s : Finset ι)
     (F : ι → ℂ → ℂ) (hF : ∀ i ∈ s, ContinuousOn (F i) (Metric.sphere (0 : ℂ) ρ)) (j : ℕ) :
@@ -275,10 +240,6 @@ private lemma mem_weightedFinset_iff {k : ℕ} (wt : Fin k → ℕ) (hwt : ∀ i
         Finset.single_le_sum (f := fun l => wt l * m l) (fun _ _ => Nat.zero_le _)
           (Finset.mem_univ i)
     _ ≤ K := h
-
-theorem mem_dummyLeftIndices_iff (S : AdditiveBSpec) (K : ℕ) (m : Fin S.left.count → ℕ) :
-    m ∈ dummyLeftIndices S K ↔ (∑ i, S.left.weight i * m i) ≤ K :=
-  mem_weightedFinset_iff S.left.weight S.left.positive K m
 
 theorem mem_dummyRightIndices_iff (S : AdditiveBSpec) (K : ℕ) (n : Fin S.right.count → ℕ) :
     n ∈ dummyRightIndices S K ↔ (∑ i, S.right.weight i * n i) ≤ K :=
@@ -776,39 +737,6 @@ theorem innerChargeCoeff_eq {S : AdditiveBSpec} (T : AdditiveBResidualTransforma
         T.rightTail true n' upper ‖q‖ (16 * R) x_in y.2.2.1 * fastMonomial H_base n'
       else 0 := fun n' _ => cauchyTaylorCoeff_monomial hρ _ _ j
   rw [Finset.sum_congr rfl hmon, ← Finset.sum_filter]
-
-/-- At `j = 0`, `innerChargeCoeff` is the pure-left transformation `T.rightTail true 0`. -/
-theorem innerChargeCoeff_zero_eq {S : AdditiveBSpec} (T : AdditiveBResidualTransformation S)
-    (K : ℕ) (upper : Bool) {R : ℝ} {q Q : ℂ} {y : AdditiveBBoundedPoint S} {v : ℂ}
-    (hq_th : T.geometry.threshold < ‖q‖) (h4qR : 4 * ‖q‖ < 16 * R)
-    (hdom : passagePointB S q Q q y v ∈ additiveBParameterDomain T.geometry S
-      T.profileRadius T.parameterRadius T.stateRadius upper ‖q‖ (16 * R))
-    (hE : ‖y.2.2.1‖ < T.fastRadius)
-    (hH_ball : ∀ P ∈ Metric.ball (0 : ℂ) (2 * dummyRadius T K Q),
-      ‖innerRightProfilesB S q Q y.2.2.2.1 P‖ < T.fastRadius) :
-    innerChargeCoeff T K upper R q Q y 0 v =
-      T.rightTail true 0 upper ‖q‖ (16 * R) (passagePointB S q Q q y v) y.2.2.1 := by
-  rw [innerChargeCoeff_eq T K upper hq_th h4qR hdom hE hH_ball (Nat.zero_le K)]
-  have hfilter : (dummyRightIndices S K).filter (fun n' => (∑ i, S.right.weight i * n' i) = 0) =
-      {0} := by
-    ext n'
-    rw [Finset.mem_filter, Finset.mem_singleton, mem_dummyRightIndices_iff]
-    constructor
-    · rintro ⟨_, h0⟩
-      funext i
-      have hi : n' i ≤ ∑ l, S.right.weight l * n' l := by
-        calc n' i = 1 * n' i := (one_mul _).symm
-          _ ≤ S.right.weight i * n' i := Nat.mul_le_mul_right _ (S.right.positive i)
-          _ ≤ ∑ l, S.right.weight l * n' l :=
-              Finset.single_le_sum (f := fun l => S.right.weight l * n' l)
-                (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
-      exact Nat.eq_zero_of_le_zero (hi.trans h0.le)
-    · rintro rfl
-      simp
-  rw [hfilter, Finset.sum_singleton]
-  have hmon0 : fastMonomial (innerRightProfilesB S q Q y.2.2.2.1 1) 0 = 1 := by
-    unfold fastMonomial; simp
-  rw [hmon0, mul_one]
 
 /-- Explicit state Taylor expansion of `innerChargeCoeff` for `j ≤ K`. -/
 theorem stateTaylorCoeff_innerChargeCoeff_eq {S : AdditiveBSpec}

@@ -1,11 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarPaths
 import Hilbert16.LocalElimination.TestLaws
 /-! # Common free rooms of finitely many forward sources -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -29,21 +27,5 @@ theorem ForwardFreeSet.inter_iInter {m n k : ℕ} {F : FlagSignature m k} {b : S
     (parent : ForwardFreeSet F b U) (members : ∀ i, ForwardFreeSet F b (V i)) :
     ForwardFreeSet F b (U ∩ ⋂ i, V i) :=
   Hilbert16.CleanRoom.FarPathFree.inter parent (Hilbert16.CleanRoom.FarPathFree.iInter members)
-
-/-- The exact joint chart frame inherits its forward room from its
-parent and the free room selected for each primitive atom.
-Source: 03-separation.tex:78–112; 04-calculus.tex:90–158. -/
-theorem forwardFreeRoom_of_cohortFreeRoom {Tag I : Type} [Fintype I]
-    {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {K : PacketCore Tag F n b}
-    {U : Set (Space k)} {V : I → Set (Space k)}
-    (room : K.freeDomain = U ∩ ⋂ i, V i)
-    (parent : ForwardFreeSet F b U) (members : ∀ i, ForwardFreeSet F b (V i)) :
-    RootForwardFreeRoom K := by
-  change ForwardFreeSet F b K.freeDomain
-  rw [room]
-  exact parent.inter_iInter members
-
-#print axioms ForwardFreeSet.inter_iInter
-#print axioms forwardFreeRoom_of_cohortFreeRoom
 
 end Hilbert16.LocalElimination

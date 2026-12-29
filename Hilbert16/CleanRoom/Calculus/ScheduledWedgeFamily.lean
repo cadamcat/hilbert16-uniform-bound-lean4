@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeAbsorption
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeMaximum
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeRaw
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeAbsorption
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeRoom
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # The common growth data on an arbitrary late cut
 
 The finite set of retained scales, the entering collars and the
@@ -36,7 +11,6 @@ backward choices of safe columns use one numerical threshold.
 Source: `03-separation.tex:149–172,435–499,1335–1374`,
 `04-calculus.tex:34–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -121,7 +95,5 @@ theorem JetWeight.wedgeFamily (W : JetWeight F p) (regime : PacketRegimeWitness 
     obtain ⟨late, below⟩ := (innerGoodDomain_slab_closure T.geometry j past).1 z mem
     have hit := nextBandOutside (T := T) next (past.trans_le late) (below _) edge.ge
     exact (raw j le z mem hit).entering q next u chosen big edge window
-
-#print axioms JetWeight.wedgeFamily
 
 end Hilbert16.CleanRoom.Route

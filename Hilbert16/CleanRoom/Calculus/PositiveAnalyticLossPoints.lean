@@ -1,35 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawSourceTools
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceFamilies
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLossData
 /-! # The output's raws at one source point
 
 At a point where the members' letters of an output raw lose at most `ε' U + K'`, the output raw
@@ -40,7 +10,6 @@ output label is demanded and lies in its loss domain; at a join of an earlier no
 prefix of a demanded later label lies in its room. At a join point the join cost is positive.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:101–127,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -284,15 +253,5 @@ theorem letters_of_join_factors {i : ι} {node : Fin m} {z : ℂ} {V : ℝ}
     (hwords w hw) ((fam.test i).weaken_domain_subset h hroom) (hzP.2 e _ hβ)
 
 end Output
-
-#print axioms rawLossConstant_nonneg
-#print axioms joinCost_nonneg_of_collar
-#print axioms source_mem_collar
-#print axioms exists_rawCoeffBound
-#print axioms sourceRequest_mainLossDemandAt
-#print axioms readAt_of_lossDemand
-#print axioms output_raw_loss_point
-#print axioms letters_of_cutoff_factors
-#print axioms letters_of_join_factors
 
 end Hilbert16.CleanRoom.PositiveAnalytic

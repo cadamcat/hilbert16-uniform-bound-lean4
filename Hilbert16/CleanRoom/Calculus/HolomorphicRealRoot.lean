@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The holomorphic root germ through an admitted real root -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -100,7 +94,5 @@ theorem holomorphicRoot_of_realBranch (P : RealRegularImplicitProblem p q) (B : 
     with t tie one ht
   apply one.mp
   rw [tie, B.equation t ht, map_zero]
-
-#print axioms holomorphicRoot_of_realBranch
 
 end Hilbert16.CleanRoom

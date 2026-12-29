@@ -1,15 +1,8 @@
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.Stable.PassageSetup
 import Hilbert16.OneRateLayers.Pending.RealClockSector
 import Hilbert16.OneRateLayers.Stable.PassageFields
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # The complexified stable passage at real arguments
 -/

@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceWindows
-import Hilbert16.Separation.TargetComparisons
 /-! # Bounded-slope cutoff ratios before the outer index, with the factor one
 
 The bounded-slope ratios of cutoff sources whose leading child lies before the outer index, at preceding-fringe and
@@ -26,8 +6,6 @@ at central targets (`exists_bounded_slope_ratio_cutoff_lt_of_window`,
 `exists_bounded_central_slope_ratio_cutoff_lt_of_window`), with their factor displayed: it is one
 (`exists_bounded_slope_ratio_cutoff_lt_of_window_one`, `exists_bounded_central_slope_ratio_cutoff_lt_of_window_one`).
 Source: `03-separation.tex:535–543, 574–616, 632–700`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -406,8 +384,5 @@ theorem exists_bounded_central_slope_ratio_cutoff_lt_of_window_one (G : CoupledF
     _ = Real.exp (g0 + fp + Real.log B.comparison) := by
         rw [Real.exp_add, Real.exp_add, Real.exp_log hcompB]; ring
     _ ≤ _ := (Real.exp_le_exp.mpr hexpo).trans hcost
-
-#print axioms exists_bounded_slope_ratio_cutoff_lt_of_window_one
-#print axioms exists_bounded_central_slope_ratio_cutoff_lt_of_window_one
 
 end Hilbert16.CleanRoom

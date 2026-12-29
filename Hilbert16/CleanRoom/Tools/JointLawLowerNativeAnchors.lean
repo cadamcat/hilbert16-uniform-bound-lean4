@@ -1,24 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawLowerProfileTaylor
 import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
 import Hilbert16.CleanRoom.Tools.JointLawProfiledAnchorTaylor
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialNumericalAnchors
+import Hilbert16.CleanRoom.Tools.JointLawLowerProfileTaylor
 /-! # The profiled native anchors at a weaker finite request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -138,6 +127,4 @@ theorem nativeAnchorsOnWeakerRequest_profile (I : IndependentAnchorTests targets
   · intro q j u after
     exact rates q j u (((I.family.test q).commonStart_le_weakenCut fit).trans_lt after)
 
-#print axioms nativeAnchorsOnWeakerRequest_profile
-#print axioms nativeAnchorsOnWeakerRequest
 end Hilbert16.CleanRoom.JointGrowth

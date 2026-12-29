@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CenteredRationalBins
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.RationalAnalytic
 import Hilbert16.ScalarSubdivision.RationalDataDefinability
+import Hilbert16.ScalarSubdivision.CenteredRationalBins
 import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalPolynomialDefinability
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact rational disks on constant recentered state bins -/
 
 noncomputable section
@@ -97,11 +85,5 @@ def centeredBin (D : RationalDiskData R ρ) (c δ : ℝ) {r : ℝ}
       _ ≤ 2 * ρ := hroom
 
 end RationalDiskData
-
-#print axioms translatedPolynomial_one_ne_zero
-#print axioms RationalScalarData.centeredBin
-#print axioms RationalScalarData.centeredBin_definable
-#print axioms RationalScalarData.centeredBin_numerator_ne
-#print axioms RationalDiskData.centeredBin
 
 end Hilbert16.ScalarSubdivision

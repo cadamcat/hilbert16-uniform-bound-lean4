@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeMaximum
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeUpper
-import Hilbert16.Separation.RateDefects
 /-! # Transfer from a good collar to a more vertical point
 
 The disc can cross the upper edge of the selected collar.
@@ -11,7 +7,6 @@ Only the part of the disc above the join uses a source bound.
 Source: `03-separation.tex:115–147,959–1058,1335–1374`,
 `04-calculus.tex:407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -83,7 +78,5 @@ theorem fringeTransfer (nonneg : 0 ≤ K) :
   refine Or.inr ⟨arc, ?_⟩
   rw [show c * V / 2 / 32 = c * P.joinCost j z.re / 64 by unfold V; ring]
   exact (good w cl).2.2.1
-
-#print axioms fringeTransfer
 
 end Hilbert16.CleanRoom.Route

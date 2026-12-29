@@ -1,43 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Pending.PreparedBoundsOutputTrans
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.ExponentialMonomial.MonomialSkeleton
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputConstants
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputOrigins
-import Hilbert16.ExponentialMonomial.SourceControls.NumericalLosses
-import Hilbert16.FrameMaps.Pending.DisplayedFactorTransport
-import Hilbert16.FrameMaps.Pending.NumericalFactorRetarget
-import Hilbert16.PacketCalculus.FormalRateTranslation
 import Hilbert16.PacketCalculus.Pending.BoundsTransfer
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.FrameMaps.Pending.DisplayedFactorTransport
+import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputConstants
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
+import Hilbert16.FrameMaps.Pending.NumericalFactorRetarget
 /-! # Fixed numerical factor transport of the displayed monomial map
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:288–354,407–429.
@@ -134,7 +101,5 @@ theorem displayedMap_scaleTransport (C : PacketCore Tag F n b) (γ : Space m)
   obtain ⟨out, bounds, pairs, _, _⟩ := displayedMap_scaleTransport_retains_numerical C γ
     scaleCoeff scaleRep ι R O hPO A_base E_base K B hG hside
   exact ⟨out, bounds, pairs⟩
-
-#print axioms displayedMap_scaleTransport_retains_numerical
 
 end Hilbert16.FrameMaps

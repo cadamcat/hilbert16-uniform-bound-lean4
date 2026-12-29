@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Defects
 import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.PacketCalculus.LiftedDerivatives
+import Hilbert16.OrdinaryPacketPackages.Affine.Defects
 /-!
 # Source decompositions under an affine ordinary change
 
@@ -36,7 +21,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} (b c : Space n)
   (L : Space n ≃L[ℝ] Space n)
 
 local notation "Slot" => ComplexDerivativeSlot (n + k)
-
 
 /-- An evaluation jet is real-differentiable where its domain is open and the
 path input is real-differentiable. -/
@@ -163,10 +147,6 @@ variable {R : PacketRequest m n k b} {T : PacketTest F n b R}
 
 theorem oldAtom_domain (E : PacketEvaluation C T) (a : PacketAtom (affineCore b c L C)) :
     a.domain (pullEvaluation b c L E) = (oldAtom b c L a).domain E := by
-  cases a <;> rfl
-
-theorem oldAtom_lift (E : PacketEvaluation C T) (a : PacketAtom (affineCore b c L C)) :
-    (a.evaluation (pullEvaluation b c L E)).lift = ((oldAtom b c L a).evaluation E).lift := by
   cases a <;> rfl
 
 theorem oldAtom_liftedDefect (E : PacketEvaluation C T) (a : PacketAtom (affineCore b c L C))

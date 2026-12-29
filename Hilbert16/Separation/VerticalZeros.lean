@@ -1,19 +1,6 @@
 import Mathlib.Topology.Order.IntermediateValue
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RawLogGluing
 import Hilbert16.Separation.RealBarrier
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.TerminalNegativity
+import Hilbert16.Separation.AngularClosure
 /-!
 The corrected barriers have positive real-ray values and negative germs at
 both original outer sides under one common threshold. Continuity then gives
@@ -202,9 +189,3 @@ theorem exists_inward_coupled_corrections_with_vertical_zeros
     hgerm
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_zero_mem_Ioo_of_pos_of_eventually_neg
-#print axioms Hilbert16.Separation.continuousOn_inwardBiasedCoupledBarrier
-#print axioms Hilbert16.Separation.exists_coupled_vertical_zero
-
-#print axioms Hilbert16.Separation.exists_inward_coupled_corrections_with_vertical_zeros

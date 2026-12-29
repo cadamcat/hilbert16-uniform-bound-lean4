@@ -1,65 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.ChargeAbsentRoomGrowth
-import Hilbert16.AdditiveA.Pending.ChargePlanBackground
-import Hilbert16.AdditiveA.Pending.ChargeRootRoomGrowth
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.OverlayPlan
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RawBoundsWithThreshold
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RestrictRawRooms
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SourcesAtPlan
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.TransitionsAtPlan
-import Hilbert16.AdditiveA.Pending.PrefixCoverage
-import Hilbert16.AdditiveA.Pending.PrefixRawRetag
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NumericalEnteringCostsOfCutoff
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AdditiveChartPlans
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
 import Hilbert16.CleanRoom.Calculus.WeakenSame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.RawBoundsPlanned
-import Hilbert16.OneRateLayers.Pending.RawSafeEveryWindow
-import Hilbert16.OneRateLayers.Pending.RoomGrowthCover
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.RawEvaluation
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The packet of additive charge data as a primitive leaf
 
 The plans of additive charge data on their explicit prefix data truncate every transition at its source prefix. The
@@ -72,7 +12,6 @@ plan laws, the packet of the canonical additive chart dispersal, whose prefix da
 frame is a primitive leaf.
 Source: `06-additive.tex:1209–1748`; `03-separation.tex:91–112,149–204`; `04-calculus.tex:34–77,90–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -353,25 +292,5 @@ theorem canonicalAdditive_dispersalLeaf (hmodel : IsAdditiveModel model) (X : Ad
     (G : PrimitiveFlagMap model D) (word : List (Fin a)) :
     DispersalLeaf (Hilbert16.RawPackets.canonicalAdditiveChartDispersal hmodel X G word) :=
   ⟨canonicalAdditive_planLaws hmodel X G word, additive_plannedBoundsPremise hmodel X G word (flagChartRegular _)⟩
-
-/-- **The packet of additive charge data in its chart frame is a primitive leaf**: its core is the core of the raw jet
-on the explicit prefix data, and it has chart plans and the named bounds. -/
-theorem exists_canonicalAdditiveChartLeaf (hmodel : IsAdditiveModel model) (X : AdditiveChargeData K model)
-    (G : PrimitiveFlagMap model D) (word : List (Fin a)) :
-    ∃ U : ChartFramePacket G word (additiveChartExtension G)
-        (Hilbert16.RawPackets.canonicalAdditiveChartDispersal hmodel X G word).freeDomain,
-      U.core = (additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-          (additiveMap_nodes_pos hmodel G) ∧ ChartPlans U ∧ PlannedChartBounds U := by
-  obtain ⟨U, hcore, -, -, -, -, plans, bounds⟩ := (canonicalAdditive_dispersalLeaf hmodel X G word).exists_chartLeaf
-  exact ⟨U, hcore, plans, bounds⟩
-
-#print axioms prefixTruncation_eq_of_cutoff
-#print axioms additive_sourcePrefixTruncation_local
-#print axioms additive_columnRawBounds_truncated
-#print axioms exists_additiveSeed_of_flag
-#print axioms additive_plannedBounds
-#print axioms additive_plannedBoundsPremise
-#print axioms canonicalAdditive_dispersalLeaf
-#print axioms exists_canonicalAdditiveChartLeaf
 
 end Hilbert16.CleanRoom.JointGrowth

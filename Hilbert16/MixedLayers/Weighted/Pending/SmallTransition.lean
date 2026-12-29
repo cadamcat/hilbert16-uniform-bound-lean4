@@ -1,87 +1,35 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Complex.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastPreChartData
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.DepthConvert
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ClockRowUpper
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ArcDecay
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorConvolution
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ClockFacts
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.Jets
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ColConstBound
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.CommonEdge
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TreeRegroup
 import Hilbert16.MixedLayers.Pending.ConvolutionSeparated
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallActualDefs
-import Hilbert16.MixedLayers.SmallActualSumDefs
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallCentralPassage.Expansion
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.SmallResidueDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FringeCosine
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.NearExpProduct
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.NearExpProductHalf
 import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.NearExpRatio
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ArcDecay
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ChargeCut
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ChargeLattice
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ClockFacts
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ClockRowUpper
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ClockRows
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ClocksCenter
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ColConstBound
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ColDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ColumnCut
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.CommonEdge
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ConeDistance
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ConeSector
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ConeSectorOff
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ConeWidth
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.DepthConvert
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ExpIntegral
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.Jets
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.LargeArcBound
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.LatticeShift
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.PoleProduct
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.PolygonMargin
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RayDefs
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RayForm
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RegroupFinite
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RetainedSlot
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RetainedSummable
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RoomBase
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.RoomShift
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorConvolution
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SectorDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ShiftedDefs
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ShiftedSlots
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SideRow
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SideShift
@@ -89,22 +37,8 @@ import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SlopeProduct
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SlotsBall
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SlotsCentre
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.SlotsExp
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TailDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TreeRegroup
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TreeTailSum
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ValueShift
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -113,252 +47,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.On
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
-
-private theorem smallTransition_flagScaleVector_fixed (F : FlagSignature m k) (B : ComplexSpace m)
-    (X : ComplexSpace k) :
-    flagScaleStep F B X (flagScaleVector F B X) = flagScaleVector F B X := by
-  classical
-  unfold flagScaleVector
-  funext i
-  let T := flagScaleStep F B X
-  have hcoord : ∀ μ v, ∀ hv : v < m, m - v = μ → ∀ d, μ ≤ d →
-      (T^[d] 0) ⟨v, hv⟩ = (T^[d + 1] 0) ⟨v, hv⟩ := by
-    intro μ
-    induction μ using Nat.strong_induction_on with
-    | h μ ih =>
-      intro v hv hmeasure d hd
-      cases d with
-      | zero => omega
-      | succ d' =>
-        rw [Function.iterate_succ_apply' T d' 0,
-          Function.iterate_succ_apply' T (d' + 1) 0]
-        by_cases hfree : (⟨v, hv⟩ : Fin m) ∈ Set.range F.freeNode
-        · simp [T, flagScaleStep, hfree]
-        · have hsum :
-            (∑ j, (F.coefficient ⟨v, hv⟩ j : ℂ) * ((T^[d'] 0) j)) =
-              (∑ j, (F.coefficient ⟨v, hv⟩ j : ℂ) * ((T^[d' + 1] 0) j)) := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            by_cases hzero : F.coefficient ⟨v, hv⟩ j = 0
-            · simp [hzero]
-            · have hlt : v < j.val := by
-                by_contra hn
-                have hle : j.val ≤ v := Nat.le_of_not_gt hn
-                have htri := F.triangular ⟨v, hv⟩ j (Fin.le_iff_val_le_val.mpr hle)
-                exact hzero htri
-              have hmeasure' : m - j.val < μ := by omega
-              have hstep : m - j.val ≤ d' := by omega
-              have hrec := ih (m - j.val) hmeasure' j.val j.isLt rfl d' hstep
-              rw [hrec]
-          simp [T, flagScaleStep, hfree, hsum]
-  have hstable := hcoord (m - i.val) i.val i.isLt rfl m (by omega)
-  rw [Function.iterate_succ_apply' T m 0] at hstable
-  exact hstable.symm
-
-private theorem smallTransition_flagScales_dependent_eq {E : FlagChartExtension D}
-    (x : ComplexSpace (n + k)) {i : Fin m} (hi : i ∉ Set.range F.freeNode) :
-    flagScales E x i =
-      Complex.exp (∑ l, (F.coefficient i l : ℂ) * flagScales E x l +
-        E.background (complexOrdinaryPart x) i) := by
-  have hfixed := congrFun (smallTransition_flagScaleVector_fixed F (E.background (complexOrdinaryPart x))
-    (complexFreePart x)) i
-  simpa [flagScales, flagScaleStep, hi] using hfixed.symm
-
-private theorem smallTransition_binModulus_mem_binRange {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) {x₀ x : ComplexSpace (n + k)} {p : ℤ} {ε₀ : ℝ}
-    (hε₀ : 0 ≤ ε₀)
-    (hεlog : (1 + ∑ i : Fin m, ∑ l : Fin m, |F.coefficient i l|) * ε₀ ≤ Real.log 2)
-    (hB : ‖(fastExtension D).background (complexOrdinaryPart x) g.ratioNode -
-        (fastExtension D).background (complexOrdinaryPart x₀) g.ratioNode‖ ≤ ε₀)
-    (hZ : ∀ l : Fin m, g.leadingNode 0 ≤ l →
-        ‖flagScales (fastExtension D) x l - flagScales (fastExtension D) x₀ l‖ ≤ ε₀)
-    (hbin₀ : binModulus (fastExtension D) g.ratioNode x₀ ∈
-        Set.Icc ((2 : ℝ) ^ (p - 1)) ((2 : ℝ) ^ (p + 1))) :
-    binModulus (fastExtension D) g.ratioNode x ∈ binRange p ∧
-      (2 : ℝ) ^ (p - 3) < binModulus (fastExtension D) g.ratioNode x ∧
-      binModulus (fastExtension D) g.ratioNode x < (2 : ℝ) ^ (p + 3) := by
-  classical
-  let E := fastExtension D
-  let k₀ := g.ratioNode
-  let Z := flagScales E x
-  let Z₀ := flagScales E x₀
-  have hkx : Z k₀ = Complex.exp (∑ l, (F.coefficient k₀ l : ℂ) * Z l +
-      E.background (complexOrdinaryPart x) k₀) :=
-    smallTransition_flagScales_dependent_eq x g.ratio_dependent
-  have hkx₀ : Z₀ k₀ = Complex.exp (∑ l, (F.coefficient k₀ l : ℂ) * Z₀ l +
-      E.background (complexOrdinaryPart x₀) k₀) :=
-    smallTransition_flagScales_dependent_eq x₀ g.ratio_dependent
-  let Δ : ℂ := (∑ l, (F.coefficient k₀ l : ℂ) * (Z l - Z₀ l)) +
-      (E.background (complexOrdinaryPart x) k₀ - E.background (complexOrdinaryPart x₀) k₀)
-  have hsum_eq :
-      (∑ l, (F.coefficient k₀ l : ℂ) * Z l + E.background (complexOrdinaryPart x) k₀) =
-        (∑ l, (F.coefficient k₀ l : ℂ) * Z₀ l + E.background (complexOrdinaryPart x₀) k₀) + Δ := by
-    dsimp [Δ]
-    have hcongr : ∑ l : Fin m, (F.coefficient k₀ l : ℂ) * Z₀ l +
-        ∑ l : Fin m, (F.coefficient k₀ l : ℂ) * (Z l - Z₀ l) =
-        ∑ l : Fin m, (F.coefficient k₀ l : ℂ) * Z l := by
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl (fun l _ => by ring)
-    linear_combination -hcongr
-  have hZexp : Z k₀ = Z₀ k₀ * Complex.exp Δ := by
-    rw [hkx, hkx₀, hsum_eq, Complex.exp_add]
-  have hmod_eq : binModulus E k₀ x = binModulus E k₀ x₀ * Real.exp Δ.re := by
-    change ‖Z k₀‖ = ‖Z₀ k₀‖ * Real.exp Δ.re
-    rw [hZexp, norm_mul, Complex.norm_exp]
-  have hterm_le : ∀ l : Fin m,
-      ‖(F.coefficient k₀ l : ℂ) * (Z l - Z₀ l)‖ ≤ |F.coefficient k₀ l| * ε₀ := by
-    intro l
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-    by_cases hle : l ≤ k₀
-    · rw [F.triangular k₀ l hle, abs_zero, zero_mul, zero_mul]
-    · have hlt : k₀ < l := not_le.mp hle
-      have hlead : g.leadingNode 0 ≤ l := le_of_lt (lt_trans g.leading_lt_ratio hlt)
-      exact mul_le_mul_of_nonneg_left (hZ l hlead) (abs_nonneg _)
-  have hsum_norm :
-      ‖∑ l : Fin m, (F.coefficient k₀ l : ℂ) * (Z l - Z₀ l)‖ ≤
-        (∑ i : Fin m, ∑ l : Fin m, |F.coefficient i l|) * ε₀ := by
-    calc
-      ‖∑ l : Fin m, (F.coefficient k₀ l : ℂ) * (Z l - Z₀ l)‖ ≤
-          ∑ l : Fin m, ‖(F.coefficient k₀ l : ℂ) * (Z l - Z₀ l)‖ := norm_sum_le _ _
-      _ ≤ ∑ l : Fin m, |F.coefficient k₀ l| * ε₀ := Finset.sum_le_sum (fun l _ => hterm_le l)
-      _ = (∑ l : Fin m, |F.coefficient k₀ l|) * ε₀ := (Finset.sum_mul _ _ _).symm
-      _ ≤ (∑ i : Fin m, ∑ l : Fin m, |F.coefficient i l|) * ε₀ := by
-        refine mul_le_mul_of_nonneg_right ?_ hε₀
-        exact Finset.single_le_sum (f := fun i : Fin m => ∑ l : Fin m, |F.coefficient i l|)
-          (fun i _ => Finset.sum_nonneg (fun l _ => abs_nonneg (F.coefficient i l)))
-          (Finset.mem_univ k₀)
-  have hΔnorm : ‖Δ‖ ≤ Real.log 2 := by
-    calc
-      ‖Δ‖ ≤ ‖∑ l : Fin m, (F.coefficient k₀ l : ℂ) * (Z l - Z₀ l)‖ +
-          ‖E.background (complexOrdinaryPart x) k₀ - E.background (complexOrdinaryPart x₀) k₀‖ :=
-        norm_add_le _ _
-      _ ≤ (∑ i : Fin m, ∑ l : Fin m, |F.coefficient i l|) * ε₀ + ε₀ := add_le_add hsum_norm hB
-      _ = (1 + ∑ i : Fin m, ∑ l : Fin m, |F.coefficient i l|) * ε₀ := by ring
-      _ ≤ Real.log 2 := hεlog
-  have hΔre_abs : |Δ.re| ≤ Real.log 2 := (Complex.abs_re_le_norm Δ).trans hΔnorm
-  have hΔre_low : -Real.log 2 ≤ Δ.re := neg_le_of_abs_le hΔre_abs
-  have hΔre_high : Δ.re ≤ Real.log 2 := le_of_abs_le hΔre_abs
-  have hexp_low : (2 : ℝ)⁻¹ ≤ Real.exp Δ.re := by
-    calc
-      (2 : ℝ)⁻¹ = (Real.exp (Real.log 2))⁻¹ := by rw [Real.exp_log (by norm_num)]
-      _ = Real.exp (-Real.log 2) := (Real.exp_neg _).symm
-      _ ≤ Real.exp Δ.re := Real.exp_le_exp.mpr hΔre_low
-  have hexp_high : Real.exp Δ.re ≤ 2 := by
-    calc
-      Real.exp Δ.re ≤ Real.exp (Real.log 2) := Real.exp_le_exp.mpr hΔre_high
-      _ = 2 := Real.exp_log (by norm_num)
-  have ht₀_nonneg : 0 ≤ binModulus E k₀ x₀ := norm_nonneg _
-  have hmod_low : (2 : ℝ) ^ (p - 2) ≤ binModulus E k₀ x := by
-    have hp : (2 : ℝ) ^ (p - 2) = (2 : ℝ) ^ (p - 1) * (2 : ℝ)⁻¹ := by
-      have : p - 2 = (p - 1) - 1 := by ring
-      rw [this, zpow_sub₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_one, div_eq_mul_inv]
-    rw [hmod_eq, hp]
-    exact mul_le_mul hbin₀.1 hexp_low (by norm_num) ht₀_nonneg
-  have hmod_high : binModulus E k₀ x ≤ (2 : ℝ) ^ (p + 2) := by
-    have hp : (2 : ℝ) ^ (p + 2) = (2 : ℝ) ^ (p + 1) * 2 := by
-      have : p + 2 = (p + 1) + 1 := by ring
-      rw [this, zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_one]
-    rw [hmod_eq, hp]
-    exact mul_le_mul hbin₀.2 hexp_high (Real.exp_pos _).le (by positivity)
-  have hlt_low : (2 : ℝ) ^ (p - 3) < (2 : ℝ) ^ (p - 2) :=
-    zpow_lt_zpow_right₀ (by norm_num : (1 : ℝ) < 2) (by omega)
-  have hlt_high : (2 : ℝ) ^ (p + 2) < (2 : ℝ) ^ (p + 3) :=
-    zpow_lt_zpow_right₀ (by norm_num : (1 : ℝ) < 2) (by omega)
-  exact ⟨⟨hmod_low, hmod_high⟩, lt_of_lt_of_le hlt_low hmod_low, lt_of_le_of_lt hmod_high hlt_high⟩
-
-private theorem smallTransition_extraWeight_ge_clockRow_sum {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) :
-    4 * (∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0 ≤ fastExtraWeight g := by
-  classical
-  let s₀ : FastSlotIndex g := ⟨FastSlot.charge, trivial⟩
-  let l₀ : Fin m := g.leadingNode 0
-  have hl₀_pos : 0 < g.leadingCoeff 0 := g.leading_pos 0
-  have hexp : ∀ l : Fin m,
-      fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l = g.clockRow 0 l := by
-    intro l
-    have hcw : fastChargeWeight 1 = 1 := by unfold fastChargeWeight; norm_num
-    simp [s₀, fastSlotExponent, hcw, smallOmega]
-  have hexp₀ : |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l₀| = g.leadingCoeff 0 := by
-    rw [hexp l₀]
-    exact abs_of_pos hl₀_pos
-  have hsum_s₀ :
-      ∑ l : Fin m, |g.clockRow 0 l| / g.leadingCoeff 0 ≤
-        ∑ l : Fin m, ∑ l' : Fin m,
-          |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l| /
-            |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l'| := by
-    refine Finset.sum_le_sum (fun l _ => ?_)
-    have hmem : l₀ ∈ (Finset.univ : Finset (Fin m)) := Finset.mem_univ l₀
-    have hle := Finset.single_le_sum
-      (f := fun l' : Fin m => |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l| /
-        |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l'|)
-      (fun l' _ => div_nonneg (abs_nonneg _) (abs_nonneg _)) hmem
-    simpa [hexp l, hexp₀] using hle
-  have hsum_all :
-      ∑ l : Fin m, ∑ l' : Fin m,
-          |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l| /
-            |fastSlotExponent g (smallOmega S : ℝ) 1 s₀.1 l'| ≤
-        ∑ s : FastSlotIndex g, ∑ l : Fin m, ∑ l' : Fin m,
-          |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l| /
-            |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l'| := by
-    have hle := Finset.single_le_sum
-      (f := fun s : FastSlotIndex g => ∑ l : Fin m, ∑ l' : Fin m,
-        |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l| /
-          |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l'|)
-      (fun s _ => Finset.sum_nonneg (fun l _ => Finset.sum_nonneg (fun l' _ =>
-        div_nonneg (abs_nonneg _) (abs_nonneg _)))) (Finset.mem_univ s₀)
-    simpa [s₀, fastSlotExponent, fastChargeWeight] using hle
-  unfold fastExtraWeight
-  have hdiv : 4 * (∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0 =
-      4 * (∑ l : Fin m, |g.clockRow 0 l| / g.leadingCoeff 0) := by
-    rw [← Finset.sum_div]
-    ring
-  rw [hdiv]
-  exact mul_le_mul_of_nonneg_left (hsum_s₀.trans hsum_all) (by norm_num)
-
-private theorem smallTransition_sideWeight_sufficiency {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) {N ε s X Y K : ℝ}
-    (hε : 0 < ε) (hN : ε < N)
-    (hs : max 1 (N / ε) * (2 + fastExtraWeight g) ≤ s)
-    (hY : 0 ≤ Y) (hbuf : s * Y ≤ X) :
-    4 * N * (∑ l : Fin m, |g.clockRow 0 l|) * Y ≤ ε * g.leadingCoeff 0 * X ∧
-      (N - 3 * ε / 4) * g.leadingCoeff 0 * X - (N - ε / 2) * K ≤
-        (N - ε / 2) * (g.leadingCoeff 0 * X - (∑ l : Fin m, |g.clockRow 0 l|) * Y - K) := by
-  let c := ∑ l : Fin m, |g.clockRow 0 l|
-  let A_L := g.leadingCoeff 0
-  have hA_pos : 0 < A_L := g.leading_pos 0
-  have hc_nonneg : 0 ≤ c := Finset.sum_nonneg (fun l _ => abs_nonneg _)
-  have hEW_nonneg : 0 ≤ fastExtraWeight g := fastExtraWeight_nonneg g
-  have hmax : N / ε ≤ max 1 (N / ε) := le_max_right 1 (N / ε)
-  have hNε_pos : 0 < N / ε := div_pos (lt_trans hε hN) hε
-  have h4c : 4 * c ≤ A_L * (2 + fastExtraWeight g) := by
-    have h1 := (div_le_iff₀ hA_pos).mp (smallTransition_extraWeight_ge_clockRow_sum g)
-    have h2 : fastExtraWeight g * A_L ≤ (2 + fastExtraWeight g) * A_L := by nlinarith
-    linarith
-  have hs_lower : (N / ε) * (4 * c) ≤ s * A_L := by
-    calc
-      (N / ε) * (4 * c) ≤ (N / ε) * (A_L * (2 + fastExtraWeight g)) :=
-        mul_le_mul_of_nonneg_left h4c hNε_pos.le
-      _ = ((N / ε) * (2 + fastExtraWeight g)) * A_L := by ring
-      _ ≤ (max 1 (N / ε) * (2 + fastExtraWeight g)) * A_L := by
-        refine mul_le_mul_of_nonneg_right ?_ hA_pos.le
-        exact mul_le_mul_of_nonneg_right hmax (by linarith)
-      _ ≤ s * A_L := mul_le_mul_of_nonneg_right hs hA_pos.le
-  have h4NcY : 4 * N * c * Y ≤ ε * A_L * X := by
-    have h1 : (N / ε) * (4 * c) * Y ≤ s * A_L * Y :=
-      mul_le_mul_of_nonneg_right hs_lower hY
-    have h2 : s * A_L * Y = A_L * (s * Y) := by ring
-    have h3 : A_L * (s * Y) ≤ A_L * X := mul_le_mul_of_nonneg_left hbuf hA_pos.le
-    have h4 : (N / ε) * (4 * c) * Y ≤ A_L * X := h1.trans (h2.trans_le h3)
-    have h5 := mul_le_mul_of_nonneg_left h4 hε.le
-    have h6 : ε * ((N / ε) * (4 * c) * Y) = 4 * N * c * Y := by
-      field_simp [hε.ne']
-    linarith
-  refine ⟨h4NcY, ?_⟩
-  have hNpos : 0 < N := lt_trans hε hN
-  have hsub : (N - ε / 2) * c * Y ≤ N * c * Y := by
-    nlinarith [mul_nonneg hc_nonneg hY]
-  have hbound : 4 * ((N - ε / 2) * c * Y) ≤ ε * A_L * X := by linarith
-  linarith
 
 section SmallTailLibrary
 
@@ -520,7 +208,6 @@ private theorem stTail_sector (r : ℕ) (a : Fin (r + 1) → ℂ) (L V u w : ℂ
   · rw [if_pos (hiff.mpr hP), if_pos hP]
   · rw [if_neg (fun h => hP (hiff.mp h)), if_neg hP]
 
-
 /-! ### Library part RB: the partition of the tail residues into three sectors -/
 
 private theorem stTail_cost_inj {r : ℕ} (A B : Fin (r + 1) → ℝ) (h : ℂ) (hhim : h.im ≠ 0) {i j : Fin (r + 1)}
@@ -602,7 +289,6 @@ private theorem stTail_sum_and_comm {r : ℕ} (a : Fin (r + 1) → ℂ) (F : ℂ
   · rw [if_neg hc, if_neg (fun ⟨j, h1, h3, h2⟩ => hc ⟨j, h1, h2, h3⟩)]
 
 /-! ### Library part RE: generic contour facts -/
-
 
 private theorem stTailR₀_le_one (μ : ℝ) (h : ℂ) : stTailR₀ μ h ≤ 1 := min_le_left _ _
 
@@ -1000,10 +686,6 @@ private theorem StCore.norm_pos (H : StCore A B h L f K₀ μ) : 0 < ‖h‖ := 
 
 private theorem StCore.sig_pos (H : StCore A B h L f K₀ μ) : 0 < |h.im| := abs_pos.mpr H.hhim
 
-private theorem StCore.sig_le (H : StCore A B h L f K₀ μ) : |h.im| ≤ |h.im| / ‖h‖ := by
-  rw [le_div_iff₀ H.norm_pos]
-  have := H.hh1; have := H.sig_pos; nlinarith
-
 /-- A ray in the direction `-h` from the vertex `-α - β h`, on which the near poles are at distance
 `|A - α| s_α` (`s_α = |Im h| / ‖h‖`). -/
 private theorem stCore_rayU (H : StCore A B h L f K₀ μ) {α β Y₀ a b : ℝ} (hY₀ : 0 ≤ Y₀) (hαY : α ≤ Y₀)
@@ -1200,7 +882,6 @@ private theorem stCore_big_arc (H : StCore A B h L f K₀ μ) {E : ℝ} (V u w :
 
 end Core
 
-
 /-! ### Library part SB: the contour identities of a column pair and of the slanted sector -/
 
 section Identities
@@ -1351,7 +1032,6 @@ private theorem stCol_slant (ha : ∀ j, a j = (A j : ℂ) + h * (B j : ℂ)) (h
 
 end Identities
 
-
 /-! ### Library part SC: the column partition of the tail residues -/
 
 private theorem stCol_column_sum (Bj : ℝ) (n K q : ℕ) (hq : 0 < q) (C : ℝ → ℝ) (x : ℂ) :
@@ -1452,7 +1132,6 @@ private theorem stCol_partition {r : ℕ} (A B : Fin (r + 1) → ℝ) (h : ℂ) 
     rw [if_neg (fun hc => by linarith [hc.1]), if_pos ⟨hT j hgt, by linarith⟩,
       if_neg (fun hc => hnK hc.1)]
     ring
-
 
 /-! ### Library part SD: the tail estimate of one tree with a column cut -/
 
@@ -1558,7 +1237,6 @@ private theorem stCol_norm_combo3 (σ : ℂ) (hσ : ‖σ‖ = 1) (x₁ x₂ x�
   linarith
 
 end Bounds
-
 
 /-! ### Library part SE: the bounds of the slanted sector and of the columns, and the tail estimate -/
 
@@ -1835,8 +1513,6 @@ private theorem stCol_le (H : StColHyp A B h L f K₀ K' μ A₀ βT E₀ Cmax q
 
 end Final
 
-
-
 /-! ### Library part TA: the column hypotheses of one tree from its cost structure -/
 
 /-- The column cut of a bin: `C x = (M - σ x + 1/2)/q`. -/
@@ -1935,8 +1611,6 @@ private theorem stTree_hyp (hcost : MixedSmallCostControl S) (T : OrderedMixedTr
       apply mul_pos _ (by linarith); linarith
     nlinarith
 
-
-
 /-! ### Library part TB: the tree sum of the tail estimates -/
 
 /-- The retained residues of one tree below the cut `A₀` and the column cut `C`. -/
@@ -1990,8 +1664,6 @@ private theorem stTrees_le (G : MixedTreeCoefficients S) {x : MixedCoefficientPo
   have := stCol_le (H T)
   unfold stRetained
   convert this using 3
-
-
 
 /-! ### Library part TC: the choice of the cuts for a depth -/
 
@@ -2047,9 +1719,6 @@ private theorem stCuts_exist (hcost : MixedSmallCostControl S) {N δ : ℝ} (hN 
     have := Nat.cast_nonneg (α := ℝ) ⌈mixedNegativeSlopeConstant S⌉₊; linarith
   · simp only [hK', Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
     have := Nat.le_ceil (mixedNegativeSlopeConstant S); linarith
-
-
-
 
 /-! ### Library part TD: the presentation sum at a point is the free output plus the retained residues -/
 
@@ -2206,7 +1875,6 @@ private theorem stCore_identity (R : MixedSmallResidueCalculus) (hC : MixedSmall
   simp only [f, c]
   split_ifs <;> ring
 
-
 open Classical in
 /-- The core bound at a point: the tree output minus the closed-form presentation values of the charges below `N` is
 at most the common tail constant times the majorant sum times `e^{E₀}`, under the column hypotheses of every tree. -/
@@ -2241,13 +1909,6 @@ private theorem stCore_le (G : MixedTreeCoefficients S) (R : MixedSmallResidueCa
       ∑' T : OrderedMixedTree S, T.term L W pt -
         ∑' T : OrderedMixedTree S, T.weight pt * stRetained T A₀ (stCut S M) (W / L) L := by ring
   rw [e]; exact h2
-
-
-
-
-
-
-
 
 /-! ### Library part TE: the transition at a clock pair near a fringe pair -/
 
@@ -3716,8 +3377,6 @@ private theorem ftSum_re_le_sm (c : Space m) (lead : Fin m) (hlow : ∀ l, l < l
   have h2 : rem.re ≤ R₀ := (Complex.re_le_norm rem).trans hrem
   linarith
 
-
-
 /-! ### Library part QC: the cosine gap at the far fringe -/
 
 /-- Off the straight sector the two leading phases differ by at most sixty degrees. -/
@@ -4340,8 +3999,6 @@ private theorem smallFringe_clock_gap {A : PrimitiveFlagMap (.mixed S C) D}
   refine ⟨hfact1, hfact2, hfact3, hfact4, ?_, ?_, hfact7⟩
   · rw [hbinmod]; exact hratio.1
   · rw [hbinmod]; exact hratio.2
-
-
 
 /-! ### Library part QD: the transition at points near a fringe clock pair -/
 
@@ -5380,7 +5037,6 @@ private theorem fastCentral_cover_clocks_smc {A : PrimitiveFlagMap (.mixed S C) 
   rw [hord_input]
   exact (κ.box_sub hwbox).2
 
-
 end SmallBallLibrary
 
 section SmallAssembly
@@ -6000,7 +5656,6 @@ private theorem stBox_mono {S : MixedSpec} {a i p : ℝ} (ha : 0 ≤ a) (hi : 0 
   obtain ⟨h1, h2, h3, h4⟩ := hx
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-
 /-! ### Library part WC: the assembly on the balls -/
 
 /-- `log ‖Z‖ ≤ |log 2 - log A| + log ‖V‖` from `A ‖Z‖ ≤ 2 ‖V‖`. -/
@@ -6071,7 +5726,6 @@ private theorem stFinsum_eq {A : PrimitiveFlagMap (.mixed S C) D} (g : MixedUnba
   refine Finset.sum_congr rfl (fun ν hν => ?_)
   rw [dif_pos (hF0 ν hν), smallValueShift_pointAt_zero_eq g ε ε' ν (hF0 ν hν) ((hFiff ν).mp hν).1 p x v]
   rfl
-
 
 set_option maxHeartbeats 8000000 in
 open Classical in
@@ -6603,7 +6257,6 @@ private theorem smallShiftedTransitionBalls_of_im {G : MixedTreeCoefficients S} 
       _ ≤ max Kt (max P.outputBound 0) := (le_max_left _ _).trans (le_max_right _ _)
       _ ≤ max Kt (max P.outputBound 0) * Real.exp (-((N - ε) * g.leadingCoeff 0 *
             (flagScales (fastExtension D) x (g.leadingNode 0)).re)) := le_mul_of_one_le_right hK0 hexp1
-
 
 end SmallAssembly
 

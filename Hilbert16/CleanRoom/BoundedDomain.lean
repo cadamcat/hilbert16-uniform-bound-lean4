@@ -1,18 +1,14 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PositiveWords
-import Hilbert16.CleanRoom.Root
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.DerivativeLaw
+import Hilbert16.CleanRoom.Unit
+import Hilbert16.CleanRoom.OrdinaryBox
 /-! # Transport of a real bound on a common domain
 
 The old ordinary neighborhood can be cut down inside the open
 ordinary domain. The free inputs of its anchors are unchanged.
 Source: `04-calculus.tex:197–205,561–586`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -40,7 +36,5 @@ theorem PacketFormula.BoundedNear.of_domain_eq {f g : Space (n + k) → ℝ}
       ((P.core.real_domain_product _).mp (A.admissible i)).2⟩
   rw [← eq inside]
   exact hi _ (Metric.ball_subset_ball (min_le_left _ _) ht)
-
-#print axioms PacketFormula.BoundedNear.of_domain_eq
 
 end Hilbert16.CleanRoom

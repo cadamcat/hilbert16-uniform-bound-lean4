@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
 import Hilbert16.Separation.FinalTerminal
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
 /-!
 Points below an inward final side lie between both inward side graphs.
 Root clipping supplies the opposite-side margin at negative root heights;
@@ -133,7 +121,3 @@ theorem exists_final_terminal_raw_error (G : CoupledFamily A E p ell)
       (mul_le_mul_of_nonneg_left (hmodulus z hfloor) (by norm_num))
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.mem_side_graph_of_rootClippedRoom_below
-#print axioms Hilbert16.Separation.final_barriers_pos_below_side
-#print axioms Hilbert16.Separation.exists_final_terminal_raw_error

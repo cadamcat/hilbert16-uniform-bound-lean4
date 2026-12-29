@@ -1,25 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialCappedExceptionalRoom
+import Hilbert16.ChartRoomContinuation.InitialNoncappedExceptionalForward
 import Hilbert16.ChartRoomContinuation.InitialFamilyLaterDependentScale
 import Hilbert16.ChartRoomContinuation.InitialFreeNoDatumCapOwner
-import Hilbert16.ChartRoomContinuation.InitialNoncappedExceptionalForward
-import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartCap
 /-! # Common exceptional estimates in the selected angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -135,7 +121,5 @@ theorem initialFamily_room_exceptional_exists
       (mul_le_mul_of_nonneg_left (A.geometry_error_bound i u pastOld.le) αNonnegative).trans
         (le_add_of_nonneg_right ((realError 6).nonnegative _))
     exact result.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right errorLe retainedNonnegative))
-
-#print axioms initialFamily_room_exceptional_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

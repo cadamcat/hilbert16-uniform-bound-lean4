@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ChartRoomContinuation.AuxiliaryBandRooms
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Pointwise
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Rooms
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
 /-! # Real-part estimates on the doubled-angle collars and fringes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours.Setup
@@ -237,9 +224,5 @@ theorem auxiliary_fringe_ratio (sign : Bool) {j i l : Fin m} (hji : j < i) (hil 
   calc
     _ ≤ _ := result
     _ = _ := by ring
-
-#print axioms auxiliary_good_cost
-#print axioms auxiliary_join_cost
-#print axioms auxiliary_fringe_ratio
 
 end Hilbert16.FlagContours.Setup

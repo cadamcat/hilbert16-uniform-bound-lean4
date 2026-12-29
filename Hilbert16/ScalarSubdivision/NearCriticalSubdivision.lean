@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.CenterSignSubdivision
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalClockBands
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.FullCriticalCandidateThresholds
-import Hilbert16.ScalarSubdivision.FullMarginCriticalBranches
 import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
+import Hilbert16.ScalarSubdivision.FullCriticalCandidateThresholds
 /-! # Finite physical subdivisions near full critical branches -/
 
 noncomputable section
@@ -100,8 +84,5 @@ theorem RationalDiskData.full_branch_near_subdivision_thresholds (D : RationalDi
   refine ⟨S, fun l => ?_⟩
   obtain ⟨j, hj⟩ := hS l
   exact ⟨j, by simpa only [D.fullCriticalBranch_center] using hj⟩
-
-#print axioms exists_nearGraphSubdivision
-#print axioms RationalDiskData.full_branch_near_subdivision_thresholds
 
 end Hilbert16.ScalarSubdivision

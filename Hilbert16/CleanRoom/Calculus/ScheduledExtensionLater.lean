@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
 import Hilbert16.CleanRoom.Calculus.ScheduledGatherBackground
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
 import Hilbert16.CleanRoom.Calculus.ScheduledLaterShape
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.Retest.FormalArray
 /-! # The later selectors of a scheduled list extension
 
 The longer answer retains the ordinary room whenever the demands
@@ -38,7 +9,6 @@ bound on both orders along to that same union.
 Source: `03-separation.tex:91–112,132–147,191–205`;
 `04-calculus.tex:34–77,223–241,291–313,409–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListRule
@@ -386,58 +356,5 @@ theorem extendedScheduledLater (S : PreparedListAnswerData V Y G) (place : Fin w
             (fun _ h => h) small.transitions
         exact all.over h'.2.1
     exact fits_demands result ⟨subset_rfl, subset_rfl, fun _ h => h, fun _ h => h, subset_rfl, fun _ h => h⟩
-
-/-- The extension of a scheduled list uses the actual cuts of the
-longer answer. The held clause follows from preservation by the rule
-at its closed demands. -/
-def extendScheduled (S : ScheduledPreparedListAnswers V Y G) (place : Fin w → Option (Fin v))
-    (injective : Function.Injective place) (preserves : rule.KeepsHeld) (background : rule.KeepsBackground) :
-    ScheduledPreparedListAnswers V (fun e => extendedList Y Z (place e)) (fun e => extendedGrowth G g (place e)) where
-  toPreparedListAnswerData := rule.extendScheduledData S.toPreparedListAnswerData place
-  initial := rule.scheduledInitial place S
-  later A P R some on extension held := by
-    obtain ⟨e₁, he₁⟩ := some
-    obtain ⟨a', I', on', own, paid, joins, room, -⟩ := rule.extendedScheduledLater S.toPreparedListAnswerData place injective A.inner A.items P R
-      ⟨e₁, he₁⟩ on.1 (fun e he => (on.2 e he).1) (fun e he => (on.2 e he).2.1) (fun e he => (on.2 e he).2.2) extension True (fun _ => background)
-      (fun _ => True)
-      fun asks items _ _ _ _ later => by
-        obtain ⟨a', on', each, joins', kept⟩ :=
-          S.later A.inner (rule.reads place P) asks ⟨_, mem_reads (rule := rule) he₁ rfl rule.top⟩ on.1 later
-            (fun x _ => rule.gatheredHeld preserves S.toPreparedListAnswerData place A P R on extension held asks items x)
-        exact ⟨a', on', each, joins', fun fit bg => kept fit (bg trivial), trivial⟩
-    exact ⟨⟨a', I'⟩, ⟨on', own⟩, paid, joins, fun fit bg => room fit (fun _ => bg)⟩
-  later_bounded A P some on joinless R₀ T := by
-    obtain ⟨e₁, he₁⟩ := some
-    -- the asks of the old list at the items of the given request
-    let asks₀ : ListRequest m n k v b := ⟨R₀.controls, fun x => gatherDemands ((S.working A.inner).items x)
-      (fun e => rule.asked x (place e) (R₀.member e)) (rule.readersOf place P x)⟩
-    obtain ⟨bound, serve⟩ := S.later_bounded A.inner (rule.reads place P)
-      ⟨_, mem_reads (rule := rule) he₁ rfl rule.top⟩ on.1 joinless asks₀ (T + w * T)
-    refine ⟨bound, fun R joinsR same jetR taylorR extension => ?_⟩
-    have memberSame (e : Fin w) (he : e ∈ P) : (R₀.member e).SameListItems (R.member e) := by
-      change (R₀.controls.withItems (R₀.items e)).SameListItems (R.controls.withItems (R.items e))
-      rw [same e he]
-      exact PacketRequest.withItems_sameListItems joinsR
-    have memberWords (e : Fin w) (he : e ∈ P) : (R.member e).derivatives = (R₀.member e).derivatives :=
-      (congrArg PacketRequest.derivatives (same e he) : (R.items e).derivatives = (R₀.items e).derivatives)
-    have askedSame (x : Fin v) : gatherDemands ((S.working A.inner).items x)
-        (fun e => rule.asked x (place e) (R.member e)) (rule.readersOf place P x) = asks₀.items x := by
-      refine gatherDemands_congr _ _ fun e he X => rule.asked_join_congr x (place e) (memberSame e ?_)
-        (memberWords e ?_) X <;>
-      · simp only [readersOf, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq] at he
-        exact he.1
-    have orders : max R.controls.jetOrder R.controls.taylorOrder + w * max R.controls.jetOrder R.controls.taylorOrder ≤
-        T + w * T := Nat.add_le_add (max_le jetR taylorR) (Nat.mul_le_mul_left _ (max_le jetR taylorR))
-    obtain ⟨a', I', on', own, paid, joins, room, jet, taylor⟩ := rule.extendedScheduledLater S.toPreparedListAnswerData place injective A.inner A.items P R
-      ⟨e₁, he₁⟩ on.1 (fun e he => (on.2 e he).1) (fun e he => (on.2 e he).2.1) (fun e he => (on.2 e he).2.2) extension True (fun _ => background)
-      (fun a' => (S.working a').controls.jetOrder ≤ bound ∧ (S.working a').controls.taylorOrder ≤ bound)
-      fun asks items _ joinsAsks jetAsks taylorAsks later => by
-        obtain ⟨next, ⟨onNext, payment, joins, room⟩, bounds⟩ := serve asks (joinsAsks.trans joinsR)
-          (fun x _ => (items x).trans (askedSame x)) (jetAsks.trans orders) (taylorAsks.trans orders) later
-        exact ⟨next, onNext, payment, joins, fun fit bg => room fit (bg trivial), bounds⟩
-    exact ⟨⟨a', I'⟩, ⟨⟨on', own⟩, paid, joins, fun fit bg => room fit (fun _ => bg)⟩, jet, taylor⟩
-
-#print axioms extendedScheduledLater
-#print axioms extendScheduled
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

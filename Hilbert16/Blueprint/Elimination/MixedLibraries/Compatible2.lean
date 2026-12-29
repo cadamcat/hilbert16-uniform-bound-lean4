@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
 import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
 
 /-!
 # `MixedTreeLibrarySize.Compatible`

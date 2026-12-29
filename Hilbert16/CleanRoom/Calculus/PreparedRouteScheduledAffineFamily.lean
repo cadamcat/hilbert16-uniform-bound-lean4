@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.OrdinaryTaylor
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineOrdinaryDrift
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
 /-! # The quantitative class of affine reference families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -99,8 +82,6 @@ theorem affineDerivativeTaylorWith {R : PacketRequest m n k b} {ι : Type}
       (mul_nonneg hK (pow_nonneg (abs_nonneg v) _))).trans_eq (by ring)
 
 
-#print axioms affineDerivativeTaylorWith
-
 end Hilbert16.OrdinaryPacketPackages
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -143,8 +124,5 @@ theorem scheduledFamily_affine_push {family : ScheduledFamilyBounds m}
   · exact add_le_add le_rfl (mul_le_mul_of_nonneg_left jets pos)
   · intro w u
     exact mul_le_mul_of_nonneg_left (small w u) pos
-
-#print axioms affineFamilyBounds
-#print axioms scheduledFamily_affine_push
 
 end Hilbert16.CleanRoom.AffineListed

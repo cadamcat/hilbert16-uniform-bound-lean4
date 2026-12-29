@@ -1,11 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.Rotation.Basic
-import Hilbert16.Rotation.ContinuousVariation
 import Hilbert16.Rotation.Jacobian
-import Hilbert16.Rotation.Variational
 /-!
 # Rotation variation along polynomial trajectories
 
@@ -18,23 +12,6 @@ noncomputable section
 namespace Hilbert16.Rotation
 
 open Hilbert16.Blueprint Set
-
-/-- The parameter derivative of the constant-rotation family is its fixed quarter-turn field. -/
-theorem hasDerivAt_rotate_parameter (V : PolynomialVectorField) (z : Plane) (μ : ℝ) :
-    HasDerivAt (fun ν => (rotate V ν).toFun z) (quarterTurn (V.toFun z)) μ := by
-  simpa [rotate_toFun, quarterTurn] using
-    ((hasDerivAt_const μ (V.toFun z).1).sub
-      ((hasDerivAt_id μ).mul_const (V.toFun z).2)).prodMk
-      ((hasDerivAt_const μ (V.toFun z).2).add
-        ((hasDerivAt_id μ).mul_const (V.toFun z).1))
-
-/-- The cross product with the parameter derivative is independent of the rotation parameter. -/
-theorem determinant_rotated_parameter (V : PolynomialVectorField) (z : Plane) (μ : ℝ) :
-    determinant ((rotate V μ).toFun z) (quarterTurn (V.toFun z)) =
-      (V.toFun z).1 ^ 2 + (V.toFun z).2 ^ 2 := by
-  rw [rotate_toFun]
-  simp [determinant, quarterTurn]
-  ring
 
 /-- Polynomial divergence is a continuous scalar function on the plane. -/
 theorem continuous_divergence (V : PolynomialVectorField) : Continuous (divergence V) := by

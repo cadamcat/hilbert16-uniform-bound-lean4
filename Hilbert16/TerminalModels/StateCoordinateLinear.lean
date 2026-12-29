@@ -101,6 +101,4 @@ def stateCoordinateEquiv (j : Fin n) (L : (Fin n → 𝕜) →L[𝕜] 𝕜)
     (stateCoordinateLinear j (stateCoordinateInverseForm j L))
     (stateCoordinate_inverse_left j L hL) (stateCoordinate_inverse_right j L hL)
 
-#print axioms stateCoordinateEquiv
-
 end Hilbert16.TerminalModels

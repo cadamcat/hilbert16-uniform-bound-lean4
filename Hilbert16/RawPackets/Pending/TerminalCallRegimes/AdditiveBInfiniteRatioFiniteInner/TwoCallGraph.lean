@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ArgumentBlockCoordinates
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CallIndexLift
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CentralArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CutLogGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.GuardedGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.LeftOperationExpressions
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.RightArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.SubdivisionArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphDerivative
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionRooms
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LocalRegularGraphExtension
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 /-! # One finite graph with both independent source calls and the final strip
 
 Both copied argument blocks are independent throughout the ambient domain.
@@ -26,7 +6,6 @@ Source admission and the final ordinary ball are imposed before graph ties.
 Source: 10-terminal.tex:890–945; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Graphs Hilbert16.PowerAnnuli
@@ -95,14 +74,5 @@ theorem twoCallGraph_expression_regular (reference : ℝ)
 theorem twoCallGraph_old_domain (reference : ℝ) (rightOp : BoundedAnalyticOperation (segmentCount S)) :
     (twoCallGraph C k T hT leftOp pc pr reference rightOp).base ⊆ K.domain :=
   fun _ hx => hx.1.1.1.1
-
-theorem twoCallFamily_sources
-    (hc : PrimitiveLibraryChartCohortSources pc.library)
-    (hr : PrimitiveLibraryChartCohortSources pr.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (twoCallFamily (a := a) (S := S) pc pr j).primitive.library := by
-  intro j
-  fin_cases j
-  · exact hc
-  · exact hr
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

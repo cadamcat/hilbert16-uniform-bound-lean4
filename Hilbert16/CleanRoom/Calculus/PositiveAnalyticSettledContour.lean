@@ -1,39 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAskedGrowth
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.FormulaSelect
+import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
+import Hilbert16.CleanRoom.Tools.JointLawAskedGrowth
 /-! # List replies at settled analytic contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -74,8 +47,6 @@ theorem settledControls_eq_of_later {W : PacketRequest m n k b}
   subst labels joins uses words transitions normalizations jet taylor buffers safe collar ordinary named backstep
   congr 1
 
-#print axioms settledControls_eq_of_later
-
 variable {side : ℝ} {cap : Fin m → ℝ} {positive : ∀ j, 0 < cap j}
 
 /-- Reading a test at weaker contour guards keeps its entire angular
@@ -115,8 +86,6 @@ def settledContourUniform {A : ControlledPacketTests F b (settledControls R side
     sources := fun i sign j a ha word hw direction =>
       let D := B.sources i sign j a ha word hw direction
       { D with source := fun q => { D.source q with } } }
-
-#print axioms settledContourUniform
 
 private def originalContourSource {A : ControlledPacketTests F b (settledControls R side cap positive) ι}
     {E : ∀ i, PacketEvaluation C ((originalContourFamily A).test i)}
@@ -186,8 +155,6 @@ def settledContourDifferentiated {A : ControlledPacketTests F b (settledControls
     { U with evaluation := fun i => { U.evaluation i with } }
   differentiated_background_join := B.differentiated_background_join
 
-#print axioms settledContourDifferentiated
-
 abbrev settledListRequest (W : ListRequest m n k v b) (side : ℝ) (cap : Fin m → ℝ)
     (positive : ∀ j, 0 < cap j) : ListRequest m n k v b :=
   ⟨settledControls W.controls side cap positive, W.items⟩
@@ -216,42 +183,11 @@ theorem laterExtension_fromSettledContour {W : PacketRequest m n k b}
   exact later_iff.mpr ⟨⟨controls, fun j held => (settled.angle j).trans (original.ceilings j held)⟩,
     ⟨demands, kept.new_normalizations, kept.joined⟩⟩
 
-#print axioms laterExtension_fromSettledContour
-
 /-- Retype the chosen finite truncations at the same demands with settled
 contour guards. Their terms and all the background truncations are kept. -/
 def settledContourCuts {K : PacketCore Tag F n b} (cuts : WorkingCuts K R) :
     WorkingCuts K (settledControls R side cap positive) :=
   { cuts with }
-
-/-- The old coefficient, background and named-domain fits are read at
-the settled guards on their original ordinary room.
-Source: `03-separation.tex:91–112,142–147`; `04-calculus.tex:46–77,141–158`. -/
-theorem settledContourFits {K : PacketCore Tag F n b}
-    (fit : FitsAll K R.ordinary R ∧ BackgroundRoomFits K (PacketRequest.empty R.ordinary) R ∧ RoomInRequirements R) :
-    let O := settledControls R side cap positive
-    FitsAll K O.ordinary O ∧ BackgroundRoomFits K (PacketRequest.empty O.ordinary) O ∧ RoomInRequirements O :=
-  fit
-
-/-- The settled working request of a selected old answer keeps the
-canonical choices of its members and all their ordinary fits. -/
-theorem ListAnswers.fits_atSettledContour {V : ServedChart C} {L : Fin v → FrameAtom C}
-    {G : Fin v → PacketRequest m n k b → ℝ} (S : ListAnswers V L G)
-    (a : S.Answer) (e : Fin v) (on : S.On a {e}) (side : ℝ) (cap : Fin m → ℝ)
-    (positive : ∀ j, 0 < cap j) :
-    let O := settledListRequest (S.working a) side cap positive
-    let cuts : WorkingCuts (L e).core (O.member e) :=
-      settledContourCuts (side := side) (positive := positive) (S.cuts a e on)
-    LaterRequestExtension ((S.working a).member e) (O.member e) ∧
-      (∀ t ht, (cuts.truncation t ht).terms =
-        (sourcePrefixTruncation (L e).core.tree t.sign t.band t.prefixValues t.budget).terms) ∧
-      FitsAll (L e).core O.controls.ordinary (O.member e) ∧
-      BackgroundRoomFits (L e).core (PacketRequest.empty O.controls.ordinary) (O.member e) ∧
-      RoomInRequirements (O.member e) :=
-  ⟨settledContour_later ((S.working a).member e) side cap positive, S.cuts_canonical a e on,
-    settledContourFits (side := side) (positive := positive) (S.fits a e on)⟩
-
-#print axioms ListAnswers.fits_atSettledContour
 
 private theorem settledContourGrowth {A : ControlledPacketTests F b (settledControls R side cap positive) ι}
     {E : ∀ i, PacketEvaluation C ((originalContourFamily A).test i)}
@@ -262,36 +198,6 @@ private theorem settledContourGrowth {A : ControlledPacketTests F b (settledCont
     PacketLabelGrowth A (fun i => settledContourEvaluation (positive := positive) (T := A.test i) (E i)) Q (G Q) := by
   obtain ⟨H, comparison, estimates⟩ := labelGrowth_of_asked shape growth items.labels items.uses items.words items.transitions
   exact ⟨H, comparison, { estimates with }⟩
-
-/-- The selected old list reply pays the label growth at the settled
-contour guards on the identical path and angular geometry. The growth
-constant depends on the finite shape of the new ask.
-Source: `03-separation.tex:91–112,142–147,191–205` and
-`04-calculus.tex:34–77,95–158,288–304`. -/
-theorem listReply_growth_atSettledContour (W : ListRequest m n k v b) {L : Fin v → FrameAtom C}
-    (A : ControlledPacketTests F b (settledControls W.controls side cap positive) ι)
-    (cuts : ∀ e, WorkingCuts (L e).core (W.member e))
-    (seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i))
-    (G : Fin v → PacketRequest m n k b → ℝ)
-    (shape : ∀ e P Q, P.SameGrowthShape Q → G e P = G e Q)
-    (good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k)))
-    (reply : ListReply W (originalContourFamily A) L cuts (fun e i =>
-      originalContourSeed (R := W.member e) (positive := positive)
-        (T := (A.withItems (W.items e)).test i) (seed e i)) G good) :
-    ∃ J : OwnEstimates W (originalContourFamily A) L,
-      ∀ e Q, Q.Refines ((settledListRequest W side cap positive).member e) →
-        PacketLabelGrowth (A.withItems (W.items e)) (fun i =>
-          settledContourEvaluation (R := W.member e) (positive := positive)
-            (T := (A.withItems (W.items e)).test i) (J.evaluation e i))
-          Q (G e Q) := by
-  obtain ⟨J, _, _, _, _, growth, _⟩ := reply
-  refine ⟨J, ?_⟩
-  intro e Q paid
-  have d := demands_of_member (refines_iff.mp paid).2
-  exact settledContourGrowth (R := W.member e) (A := A.withItems (W.items e)) (shape e) (growth e)
-    ⟨d.labels, d.words, d.uses, d.transitions, d.normalizations, d.named⟩
-
-#print axioms listReply_growth_atSettledContour
 
 private def settledContourOwn {W : ListRequest m n k v b} {L : Fin v → FrameAtom C}
     {A : ControlledPacketTests F b (settledControls W.controls side cap positive) ι}
@@ -348,8 +254,6 @@ theorem listReplyWithinAt_atSettledContour (W : ListRequest m n k v b) {L : Fin 
   · intro e i u start atTarget windows
     exact { safe e i u start atTarget { windows with } with }
 
-#print axioms listReplyWithinAt_atSettledContour
-
 theorem listReplyWithin_atSettledContour (W : ListRequest m n k v b) {L : Fin v → FrameAtom C}
     (A : ControlledPacketTests F b (settledControls W.controls side cap positive) ι)
     (cuts : ∀ e, WorkingCuts (L e).core (W.member e))
@@ -365,44 +269,10 @@ theorem listReplyWithin_atSettledContour (W : ListRequest m n k v b) {L : Fin v 
   obtain ⟨J, within⟩ := reply
   exact ⟨settledContourOwn (A := A) J, listReplyWithinAt_atSettledContour W A cuts seed G shape good within⟩
 
-/-- Read the old list's full response at the settled contour guards. The
-new request uses the old cuts, retained angles and backstep, and the
-family uses the same tests and seed evaluations.
-Source: `03-separation.tex:91–112,142–147,191–205` and
-`04-calculus.tex:34–77,95–158,407–429`. -/
-theorem listReply_atSettledContour (W : ListRequest m n k v b) {L : Fin v → FrameAtom C}
-    (A : ControlledPacketTests F b (settledControls W.controls side cap positive) ι)
-    (cuts : ∀ e, WorkingCuts (L e).core (W.member e))
-    (seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i))
-    (G : Fin v → PacketRequest m n k b → ℝ)
-    (shape : ∀ e P Q, P.SameGrowthShape Q → G e P = G e Q)
-    (good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k)))
-    (reply : ListReply W (originalContourFamily A) L cuts (fun e i =>
-      originalContourSeed (R := W.member e) (positive := positive)
-        (T := (A.withItems (W.items e)).test i) (seed e i)) G good) :
-    ListReply (settledListRequest W side cap positive) A L (fun e => { cuts e with }) seed G good :=
-  listReplyWithin_atSettledContour W A cuts seed G shape good
-    (width := W.controls.safeIntervalLength) reply
-
-#print axioms listReplyWithin_atSettledContour
-#print axioms listReply_atSettledContour
-
 private theorem refinesWithBackstep (R : PacketRequest m n k b) {back : ℝ} (longer : R.backstep ≤ back) :
     R.Refines (R.withBackstep back longer) :=
   ⟨subset_rfl, subset_rfl, subset_rfl, fun _ h => h, le_rfl, fun _ => le_rfl,
     fun _ h => h, subset_rfl, le_rfl, le_rfl, longer, subset_rfl, subset_rfl, fun _ h => h⟩
-
-/-- Forgetting contour guards and cutting back an admitted family
-produce the same reading tests in either order.
-Source: `04-calculus.tex:34–77,795–855`. -/
-theorem originalContourFamily_weakenBackstep {back : ℝ} (longer : R.backstep ≤ back)
-    (A : ControlledPacketTests F b ((settledControls R side cap positive).withBackstep back longer) ι) :
-    originalContourFamily (R := R) (side := side) (positive := positive)
-        (A.weaken (refinesWithBackstep (settledControls R side cap positive) longer) rfl) =
-      (originalContourFamily (R := R.withBackstep back longer) (side := side) (positive := positive) A).weaken
-        (refinesWithBackstep R longer) rfl := rfl
-
-#print axioms originalContourFamily_weakenBackstep
 
 /-- Read the old reply at the same good-window width on the literal
 restriction of the admitted family, preserving both cuts.
@@ -464,38 +334,5 @@ theorem listReply_atSettledContour_fromAdmission (V : ServedChart C)
       ListReply (settledListRequest W side cap positive) reading L (fun e => { cuts e with }) seed G good :=
   listReplyWithin_atSettledContour_fromAdmission V W L G shape cuts good longer
     (width := W.controls.safeIntervalLength) reply reference rooms carried
-
-#print axioms listReplyWithin_atSettledContour_fromAdmission
-#print axioms listReply_atSettledContour_fromAdmission
-
-/-- Read a selected old answer at the settled contour guards using its
-original response, cuts, and real good sets. The answer's reading cut
-is the cut of both requests.
-Source: `03-separation.tex:91–112,142–147,191–205` and
-`04-calculus.tex:34–77,95–158,407–429`. -/
-theorem ListAnswers.reply_atSettledContour {V : ServedChart C} {L : Fin v → FrameAtom C}
-    {G : Fin v → PacketRequest m n k b → ℝ} (S : ListAnswers V L G)
-    (shape : ∀ e P Q, P.SameGrowthShape Q → G e P = G e Q)
-    (a : S.Answer) {u : ℕ} (index : Fin (u + 1) → Fin v) (on : S.On a (range index))
-    (A : ControlledPacketTests F b (settledControls (S.working a).controls side cap positive) ι)
-    (rooms : A.InAngularRooms) (carried : V.carrier.Carries A)
-    (seed : ∀ e i, PacketFlagEvaluation (L (index e)).core ((A.withItems ((S.working a).items (index e))).test i))
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift) (δ : ℝ) (positiveδ : 0 < δ) :
-    ListReply (settledListRequest ((S.working a).select index) side cap positive) A (fun e => L (index e))
-      (fun e => { S.cuts a (index e) (S.on_subset a _ _ (singleton_subset_iff.mpr (mem_range_self e)) on) with })
-      seed (fun e => G (index e)) (fun _ => (S.good a).sets δ) := by
-  let old := originalContourFamily (positive := positive) A
-  have oldRooms : old.InAngularRooms := by
-    obtain ⟨p, weight, h⟩ := rooms
-    exact ⟨p, (le_max_left _ _).trans weight, h⟩
-  have oldCarried : V.carrier.Carries old :=
-    ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩
-  have reply := S.reply a index on ι old oldRooms oldCarried
-    (fun e i => originalContourSeed (R := (S.working a).member (index e)) (positive := positive)
-      (T := (A.withItems ((S.working a).items (index e))).test i) (seed e i)) lifts δ positiveδ
-  exact listReply_atSettledContour ((S.working a).select index) A _ seed _
-    (fun e => shape (index e)) _ reply
-
-#print axioms ListAnswers.reply_atSettledContour
 
 end Hilbert16.CleanRoom.JointGrowth

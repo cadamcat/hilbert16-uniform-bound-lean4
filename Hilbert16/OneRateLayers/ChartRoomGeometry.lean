@@ -1,20 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.Pending.FlagScalesInput
 import Hilbert16.OneRateLayers.ChartDispersal
-import Hilbert16.OneRateLayers.ChartRoomThresholds
+import Hilbert16.OneRateLayers.Pending.GapComparisons
 import Hilbert16.OneRateLayers.Pending.BelowGoodLaterRatio
 import Hilbert16.OneRateLayers.Pending.ChartPrimaryAlgebra
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
 import Hilbert16.OneRateLayers.Pending.LeadBandAboveSide
 import Hilbert16.OneRateLayers.Pending.LeadBandBelowSide
 import Hilbert16.OneRateLayers.Pending.NearRayLaterRatio
 import Hilbert16.OneRateLayers.Pending.NextRoomAboveSide
-import Hilbert16.Separation.GoodPhase
 /-!
 # Side dominance of a primary combination on chart rooms
 

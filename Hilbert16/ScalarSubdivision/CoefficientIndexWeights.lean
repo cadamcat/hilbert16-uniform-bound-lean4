@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
 import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
 /-! # Coefficient profile weights fixed by degree indices -/
 
 noncomputable section
@@ -69,19 +63,6 @@ def preparedExponentClockPower {a M q : ℕ} {V : Set (Space (a + 1))}
 variable {d a M q : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
     {V : Set (Space (a + 1))}
 
-theorem preparedCoefficientMixedProfiles_stateWeight
-    (R : ScaledRationalScalarData P M q)
-    (Q : PreparedFamily V R.preparationData) (r : Fin (M + 1))
-    (k : Fin (preparedCoefficientMixedProfiles R Q r).count) :
-    ((preparedCoefficientMixedProfiles R Q r).statePower k : ℝ) =
-      coefficientMixedStateWeight M q r k := by
-  dsimp only [preparedCoefficientMixedProfiles, appendScalarProfiles,
-    preparedNumeratorCoefficientProfiles, preparedDenominatorCoefficientProfiles,
-    numeratorProfiles, coefficientMixedStateWeight] at k ⊢
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) k
-  · simp only [Fin.append_left, Rat.cast_sub, Rat.cast_natCast]
-  · simp only [Fin.append_right, Fin.val_zero, Nat.cast_zero, sub_zero, Rat.cast_natCast]
-
 theorem preparedCoefficientCorrectionProfiles_stateWeight
     (R : ScaledRationalScalarData P M q)
     (Q : PreparedFamily V R.preparationData) (r : Fin (M + 1))
@@ -128,10 +109,5 @@ theorem preparedCoefficientMixedProfiles_clockPower_cast
   refine Fin.addCases (fun j => ?_) (fun j => ?_) k
   · simp only [Fin.append_left, Rat.cast_sub]
   · simp only [Fin.append_right, Rat.cast_sub]
-
-#print axioms preparedCoefficientMixedProfiles_stateWeight
-#print axioms preparedCoefficientCorrectionProfiles_stateWeight
-#print axioms preparedCoefficientContactProfiles_stateWeight
-#print axioms preparedCoefficientMixedProfiles_clockPower_cast
 
 end Hilbert16.ScalarSubdivision

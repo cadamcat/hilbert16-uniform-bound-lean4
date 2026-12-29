@@ -1,44 +1,16 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
 import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
 import Hilbert16.MixedLayers.SmallCentralPassage.Expansion
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralAnalytic
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition
+import Hilbert16.MixedLayers.Weighted.Pending.SmallZeroRates
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralBall
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralCover
+import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralReal
+import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralAnalytic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralIndependent
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralReal
-import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralRealMem
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralReference
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPassageBox
 import Hilbert16.MixedLayers.Weighted.Pending.SmallPassageExists
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.SmallZeroRates
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
 /-!
 # Existence of the central data of the small-damping pre-chart
 -/
@@ -94,15 +66,5 @@ theorem exists_mixedSmallCentralData_with_passage (G : MixedTreeCoefficients S) 
       obtain ⟨H, hH, hT⟩ := hb W hW M pw εm
       exact ⟨H, hH, fun T t₁ t₂ t₃ t₄ t₅ t₆ sign z hz hR p Wb hWb hbin hsc x hx =>
         hT T t₁ t₂ t₃ t₄ t₅ t₆ sign z hz hR p Wb hWb hbin hsc x hx⟩ }, P, rfl⟩
-
-/-- Project the chart data of the same selected passage. -/
-theorem exists_mixedSmallCentralData (G : MixedTreeCoefficients S) (Q : MixedClusterCalculus)
-    (I : MixedSmallInputs G) (hC : (mixedTreeSize G).Compatible C) (word : List (Fin a))
-    {A : PrimitiveFlagMap (.mixed S C) D} (g : MixedUnbalancedGeometry A 0) (κ : MixedSmallConstants g G) :
-    Nonempty (MixedSmallCentralData word g G I κ) := by
-  obtain ⟨Z, _⟩ := exists_mixedSmallCentralData_with_passage G Q I hC word g κ
-  exact ⟨Z⟩
-
-#print axioms exists_mixedSmallCentralData_with_passage
 
 end Hilbert16.MixedLayers

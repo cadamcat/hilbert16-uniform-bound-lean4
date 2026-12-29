@@ -1,33 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
-import Hilbert16.CleanRoom.Calculus.RegularRealControl
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxDependent
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxGood
 import Hilbert16.FlagPaths.CxInduction
-import Hilbert16.FlagPaths.CxSetup
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealAffine
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.CleanRoom.Calculus.RegularRealControl
 /-! # Vertical control of the paths of a regular sequence
 
 Source: `02-flags.tex:389–407,505–553`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagPaths.RegularBlocks
@@ -199,7 +175,5 @@ theorem cgood_all (hA : RegularBlocks A) (hJ : 1 ≤ J) (hS2 : 2 ≤ S) (hSJ : S
     ∀ i : Fin m, CGood V S i := by
   have hall := good_all (V := V) hA (by omega) hSJ
   exact node_induction fun i ih => cgood_step hall hA hJ hS2 hSJ i ih
-
-#print axioms cgood_all
 
 end Hilbert16.FlagPaths.RegularBlocks

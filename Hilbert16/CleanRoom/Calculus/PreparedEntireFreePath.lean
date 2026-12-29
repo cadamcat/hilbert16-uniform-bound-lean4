@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 /-! # Holomorphic continuation of the retained free rules -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -106,8 +102,5 @@ def FreePath.entireContinuation (P : FreePath F) (rules : FollowsFreeRules P) : 
 Source: `02-flags.tex:289–336,389–392`. -/
 theorem FreePath.entireContinuation_followsFreeRules (P : FreePath F) (rules : FollowsFreeRules P) :
     FollowsFreeRules (FreePath.entireContinuation P rules) := rules
-
-#print axioms FreePath.analytic_freeLog_of_followsFreeRules
-#print axioms FreePath.entireContinuation_followsFreeRules
 
 end Hilbert16.CleanRoom

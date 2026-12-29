@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtGoodContour
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # The angular space between a retained good contour and its raised side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -80,8 +77,5 @@ theorem raisedSide_clearance (G : AngularGeometry P) (sign : Bool) (j : Fin m) (
   rw [div_div, show (4 : ℝ) * ((3 * Real.exp 1) * (P.rate j u) ^ 2) =
     (12 * Real.exp 1) * (P.rate j u) ^ 2 by ring] at h
   exact h
-
-#print axioms side_clearance_of_margin
-#print axioms raisedSide_clearance
 
 end Hilbert16.CleanRoom.JointGrowth

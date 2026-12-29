@@ -1,17 +1,7 @@
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Data.Fin.Tuple.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.ExponentialTranslation
 /-!
 # Holomorphic current scales
@@ -259,34 +249,4 @@ theorem firstBand_atom_sourceDefect_zero {C : PacketCore Tag F n b}
     exact LiftedEvaluation.analyticSourceDefect_zero (E.backgroundRaw l sign ⟨j.castSucc, α⟩)
       hholo sign j hdom word direction hz
 
-/-- When a `UniformPacketBounds` witness has `sourceCount = 0`, every requested
-source object has zero source defect on its source region: the admitted part of its owning band
-where it is demanded. Source: 03-separation.tex:174–205; 04-calculus.tex:101–127. -/
-theorem UniformPacketBounds.sourceDefect_zero_of_sourceCount_zero
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    (B : UniformPacketBounds A E) (hcount : B.sourceCount = 0)
-    (i : ι) (sign : Bool) (j : Fin m) (a : PacketAtom C)
-    (ha : RequestedSourceObject R sign j a)
-    (word : List (ComplexDerivativeSlot (n + k))) (hw : word ∈ R.derivatives)
-    (direction : DefectDirection (n + k))
-    {z : ℂ} (hz : z ∈ (A.test i).sourceRegion B.threshold sign j a) :
-    liftedDefect (a.evaluation (E i)) word direction z = 0 := by
-  have hle := B.source_count i sign j a ha word hw direction
-  rw [hcount, Nat.le_zero] at hle
-  have hexact := (B.sources i sign j a ha word hw direction).exact_sum z hz
-  rw [hexact]
-  apply Finset.sum_eq_zero
-  intro q _
-  exact Fin.elim0 (hle ▸ q)
-
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.raw_root_analytic
-#print axioms Hilbert16.PacketCalculus.zero_prefix_root
-#print axioms Hilbert16.PacketCalculus.first_background_analytic
-#print axioms Hilbert16.PacketCalculus.triangular_scales_analytic
-#print axioms Hilbert16.PacketCalculus.analyticOnNhd_complexIndependentJet
-#print axioms Hilbert16.PacketCalculus.LiftedEvaluation.analyticSourceDefect_zero
-#print axioms Hilbert16.PacketCalculus.firstBand_atom_sourceDefect_zero
-#print axioms Hilbert16.PacketCalculus.UniformPacketBounds.sourceDefect_zero_of_sourceCount_zero

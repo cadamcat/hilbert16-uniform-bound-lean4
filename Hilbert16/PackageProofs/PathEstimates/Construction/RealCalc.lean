@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.PackageProofs.PathEstimates.Construction.DerivBounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.ExponentialJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.InverseJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.LineDerivatives
 /-!
 # Polylogarithmic jet bounds for real functions
 
@@ -66,24 +63,14 @@ def Smooth (g : ℝ → ℝ) : Prop := ∀ n : ℕ, ContDiff ℝ n g
 theorem Smooth.contDiffAt {g : ℝ → ℝ} (hg : Smooth g) (n : ℕ) (u : ℝ) : ContDiffAt ℝ n g u :=
   (hg n).contDiffAt
 
-theorem Smooth.add {f g : ℝ → ℝ} (hf : Smooth f) (hg : Smooth g) : Smooth (fun t => f t + g t) :=
-  fun n => (hf n).add (hg n)
-
 theorem Smooth.sub {f g : ℝ → ℝ} (hf : Smooth f) (hg : Smooth g) : Smooth (fun t => f t - g t) :=
   fun n => (hf n).sub (hg n)
-
-theorem Smooth.mul {f g : ℝ → ℝ} (hf : Smooth f) (hg : Smooth g) : Smooth (fun t => f t * g t) :=
-  fun n => (hf n).mul (hg n)
 
 theorem Smooth.exp {f : ℝ → ℝ} (hf : Smooth f) : Smooth (fun t => Real.exp (f t)) :=
   fun n => Real.contDiff_exp.comp (hf n)
 
 theorem Smooth.const_mul {f : ℝ → ℝ} (hf : Smooth f) (c : ℝ) : Smooth (fun t => c * f t) :=
   fun n => contDiff_const.mul (hf n)
-
-theorem Smooth.const (c : ℝ) : Smooth (fun _ => c) := fun _ => contDiff_const
-
-theorem Smooth.id : Smooth (fun t : ℝ => t) := fun _ => contDiff_id
 
 theorem JetsAt.mono {S : ℕ} {C C' : ℝ} {P P' : ℕ} {g : ℝ → ℝ} {u : ℝ} (h : JetsAt S C P g u)
     (hC : C ≤ C') (hP : P ≤ P') (hg : 1 ≤ g u) : JetsAt S C' P' g u := by
@@ -131,37 +118,5 @@ theorem abs_iteratedDeriv_exp_le {h : ℝ → ℝ} (hh : Smooth h) (n : ℕ) (u 
     (fun t ht1 htn => by rw [norm_iteratedDeriv_ofReal hh]; exact hM t ht1 htn)
   rwa [← Complex.ofReal_exp, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (Real.exp_pos _)] at this
-
-/-- Real Leibniz bound for the inverse of a positive function. -/
-theorem abs_iteratedDeriv_inv_le {h : ℝ → ℝ} (hh : Smooth h) (hpos : ∀ t, 0 < h t) (n : ℕ)
-    (u : ℝ) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ t, 1 ≤ t → t ≤ n → |iteratedDeriv t h u| ≤ M * h u) :
-    |iteratedDeriv n (fun t => (h t)⁻¹) u| ≤
-      (h u)⁻¹ * ((n.factorial : ℝ) * 4 ^ n * (1 + M) ^ n) := by
-  have hsm : Smooth (fun t => (h t)⁻¹) := fun k =>
-    (hh k).inv (fun t => (hpos t).ne')
-  rw [← norm_iteratedDeriv_ofReal hsm]
-  have hfun : (fun t => (((h t)⁻¹ : ℝ) : ℂ)) = fun t => ((h t : ℂ))⁻¹ := by
-    funext t; rw [Complex.ofReal_inv]
-  rw [hfun]
-  have hH : ∀ k : ℕ, ContDiffOn ℝ k (fun t => (h t : ℂ)) univ := fun k =>
-    (Complex.ofRealCLM.contDiff.comp (hh k)).contDiffOn
-  have := norm_iteratedDeriv_inv_le (𝕜 := ℝ) isOpen_univ hH
-    (fun t _ => Complex.ofReal_ne_zero.2 (hpos t).ne') (mem_univ u) n hM0
-    (fun t ht1 htn => by
-      rw [norm_iteratedDeriv_ofReal hh, Complex.norm_real, Real.norm_eq_abs,
-        abs_of_pos (hpos u)]
-      exact hM t ht1 htn)
-  rwa [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (hpos u)] at this
-
-/-- Real Leibniz bound for products. -/
-theorem abs_iteratedDeriv_mul_le {f g : ℝ → ℝ} (hf : Smooth f) (hg : Smooth g) (n : ℕ) (u : ℝ) :
-    |iteratedDeriv n (fun t => f t * g t) u| ≤
-      ∑ i ∈ Finset.range (n + 1),
-        (n.choose i : ℝ) * |iteratedDeriv i f u| * |iteratedDeriv (n - i) g u| := by
-  rw [show (fun t => f t * g t) = f * g from rfl,
-    iteratedDeriv_mul (hf.contDiffAt n u) (hg.contDiffAt n u)]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans (le_of_eq ?_)
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [abs_mul, abs_mul, Nat.abs_cast]
 
 end Hilbert16.PackageProofs.PathEstimates

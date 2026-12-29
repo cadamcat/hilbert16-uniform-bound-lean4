@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Good-contour points on the owning fringe -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,18 +39,5 @@ theorem goodPointAfter {R : PacketRequest m n k b} (T : PacketTest F n b R)
   refine ⟨hre, room, B.fringe_subset_belowSide room, ?_⟩
   rw [height]
   exact small.1
-
-/-- Strictly past the prepared cut the good contour belongs to its owning fringe.
-Source: `02-flags.tex:581–597`; `04-calculus.tex:46–53`. -/
-theorem goodPoint {R : PacketRequest m n k b} (T : PacketTest F n b R) (sign : Bool) (j : Fin m)
-    {u : ℝ} (late : T.workingAnchor - R.backstep < u) :
-    (atHeight sign u ((T.geometry.room sign j).good u)).re = u ∧
-      atHeight sign u ((T.geometry.room sign j).good u) ∈ (T.geometry.room sign j).fringe ∧
-      atHeight sign u ((T.geometry.room sign j).good u) ∈ usablePacketBand T sign j ∧
-      0 < signedHeight sign (atHeight sign u ((T.geometry.room sign j).good u)) :=
-  goodPointAfter T sign j ((T.geometry.common_start sign j).trans_lt (T.geometry_backstep.trans_lt late))
-
-#print axioms goodPointAfter
-#print axioms goodPoint
 
 end Hilbert16.CleanRoom

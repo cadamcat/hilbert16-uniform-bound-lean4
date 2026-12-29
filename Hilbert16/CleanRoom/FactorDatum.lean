@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FactorForward
-import Hilbert16.CleanRoom.FactorPlan
-import Hilbert16.CleanRoom.FactorRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.FactorForward
 /-! # The source datum after finite preparation for the mixed derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -82,11 +66,5 @@ def factorRooms : SupplyRooms C (factorDatum C law i) where
 
 def factorEvaluations : DatumEvaluationRooms C (factorDatum C law i) where
   accepts R := law.choose_spec.1.some.evaluations.accepts (factorRequest C law i R)
-
-#print axioms factorDatum
-#print axioms factorDatum_starts
-#print axioms factorDatum_rebase
-#print axioms factorDatum_growth
-#print axioms factorRooms
 
 end Hilbert16.CleanRoom.Calculation

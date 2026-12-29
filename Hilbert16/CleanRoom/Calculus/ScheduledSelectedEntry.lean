@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 /-! # The finite union of old requests at the entering band
 
 Each active member can use all of its own fixed factors and the
@@ -16,7 +11,6 @@ transition which it requires is on the very same band.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -80,8 +74,5 @@ theorem KeptItems.selectedEntry (before : ∀ I, (KeptItems.ofMembers K).Asked W
     intro t' ht' lt
     rw [(KeptItems.ofMembers K).band e x t t' ht'] at lt
     exact (not_lt_of_ge deep lt).elim
-
-#print axioms KeptItems.reservedAt
-#print axioms KeptItems.selectedEntry
 
 end Hilbert16.CleanRoom.Series

@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
-import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
 import Hilbert16.IndependentDerivatives.Pending.DerivItemListsFacts
 import Hilbert16.IndependentDerivatives.Pending.DerivItemListsOpen
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.Retest.FormalArray
 /-!
 # The core of an independent derivative
 
@@ -356,31 +339,5 @@ theorem derivativeCore_exists_captured (C : PacketCore Tag F n b) (D : PacketDat
   exact ⟨(derivativeTailCore C D hm slot T' X).central.domain r, r,
     (derivativeTailCore C D hm slot T' X).central.domain_open r, hx, subset_rfl, rfl, subset_rfl,
     fun _ _ => rfl⟩
-
-
-/-- Existence of the derivative core with its geometric and numerical clauses. -/
-theorem derivativeCore_exists (C : PacketCore Tag F n b) (D : PacketData C) (hm : 0 < m)
-    (slot : ComplexDerivativeSlot (n + k))
-    (T' : PacketTailCore C D ⟨0, hm⟩ 0
-      (fun sign => liftedIndependentJet (C.raw sign (rootLabel hm)) [slot]))
-    (X : ItemDomainLists m n b) :
-    ∃ core : PacketCore Tag F n b,
-      core.tree = T'.atlas.tree ∧ core.raw = T'.atlas.raw ∧
-      core.backgroundAtlas = C.backgroundAtlas ∧ core.background = C.background ∧
-      core.logarithm = C.logarithm ∧ core.realLift = C.realLift ∧
-      core.realDomain = C.realDomain ∧ core.freeDomain = C.freeDomain ∧
-      core.firstBand = C.firstBand ∧ core.Cutoff = C.Cutoff ∧ HEq core.cutoff C.cutoff ∧
-      Function.Injective core.primitiveLift ∧
-      (∀ t, core.transitionDomains t = derivTransitionLists C X T'.atlas.tree t) ∧
-      (∀ x, core.labelDomains x = derivLabelLists C X x) ∧
-      (∀ u, core.useDomains u = derivUseLists C X u) ∧
-      ∀ r x, x ∈ core.central.domain r →
-        ∃ (W : Set (ComplexSpace (n + k))) (r' : C.central.Representative),
-          IsOpen W ∧ x ∈ W ∧ W ⊆ core.central.domain r ∧
-          C.central.tag r' = core.central.tag r ∧ W ⊆ C.central.domain r' ∧
-          Set.EqOn (core.central.value r)
-            (complexIndependentJet [slot] (C.central.value r')) W := by
-  obtain ⟨core, -, hcore⟩ := derivativeCore_exists_captured C D hm slot T' X
-  exact ⟨core, hcore⟩
 
 end Hilbert16.IndependentDerivatives

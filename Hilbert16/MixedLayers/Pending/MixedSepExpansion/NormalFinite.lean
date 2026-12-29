@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalConstructors
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalFamily
 /-! # Finite additions to normally convergent families -/
 
 noncomputable section

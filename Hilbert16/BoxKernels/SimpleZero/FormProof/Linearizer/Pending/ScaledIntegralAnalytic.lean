@@ -1,6 +1,5 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
 /-!
 # Analytic scaled integrals

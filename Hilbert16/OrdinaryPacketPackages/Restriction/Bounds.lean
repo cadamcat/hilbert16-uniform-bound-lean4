@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedCoreSourceLoss
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
 noncomputable section
 namespace Hilbert16.OrdinaryPacketPackages
 namespace ProductRoom

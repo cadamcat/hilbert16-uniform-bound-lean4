@@ -1,34 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularCappedScalarCutoffs
-import Hilbert16.CleanRoom.Calculus.AngularScheduledMarkedAssembly
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
+import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
+import Hilbert16.CleanRoom.Calculus.PreparedRouteCanonicalRecord
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.AngularMarkedScheduleData
 /-! # Cutoff replies at the selected scheduled answers
 
 The finite schedule has already selected every occurrence. The
@@ -37,7 +11,6 @@ admissions. New choices remain with the list selectors.
 Source: `03-separation.tex:132–147,191–205,1335–1354`;
 `04-calculus.tex:34–77,223–241,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -197,9 +170,5 @@ def ScheduledScalarData.withAngularCap (P : ScheduledScalarData carrier Out grow
     exact scheduled_cutoffs_after_capping P shape cap positive
       a parameters.epsilon (P.cutoffs a parameters.epsilon) B ⟨parameters, guard, controls⟩ carried
       (fun i => funext (controls i).1) seed
-
-#print axioms PreparedListAnswerData.scheduledScalar
-#print axioms ScheduledScalarData.withCarrier
-#print axioms ScheduledScalarData.withAngularCap
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

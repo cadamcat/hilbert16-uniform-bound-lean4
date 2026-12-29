@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The rooms of a member inside those of a wider test at a far column
 
 A member of a family in the angular rooms, with buffers above eight and backgrounds controlled to order ten, lies at far
@@ -13,7 +9,6 @@ controlled to order ten as well. Beyond one common threshold, every point of a r
 the room of the test with the same sign and band.
 Source: `02-flags.tex:352–364,581–634,659–697,735–774`; `03-separation.tex:91–112,191–205`; `04-calculus.tex:795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -81,7 +76,5 @@ theorem controlledFamily_bandsAt (A : ControlledPacketTests F b R ι) (angular :
         exact h.symm) (constant sign j l) ((A.background_bound i sign j l).trans bound)
     rw [abs_lateral] at close
     exact close
-
-#print axioms controlledFamily_bandsAt
 
 end Hilbert16.CleanRoom.JointGrowth

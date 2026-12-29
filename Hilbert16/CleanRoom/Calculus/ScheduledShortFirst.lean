@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularOwnAnswerReceipt
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledWorkingPlans
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 /-! # Short first columns in the primitive chart
 
 The starting request may ask for a long safe interval. A column in
@@ -20,7 +9,6 @@ fixed time allowance used in band propagation.
 Source: `03-separation.tex:91–112,149–172,435–499`,
 `04-calculus.tex:34–77,101–127,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.OwnAnswers
@@ -51,8 +39,5 @@ theorem shortFirst_classes {ceiling : ℕ → Fin m → ℝ} (classes : P.ClassO
   obtain ⟨T, fixed, paid, agree⟩ := classes
   exact ⟨fun R => T (shortColumnRequest R), fun _ _ h => fixed _ _ (shortColumn_same h),
     fun R => paid (shortColumnRequest R), fun _ _ h => agree _ _ (shortColumn_same h)⟩
-
-#print axioms shortFirst_width
-#print axioms shortFirst_classes
 
 end Hilbert16.CleanRoom.JointGrowth.OwnAnswers

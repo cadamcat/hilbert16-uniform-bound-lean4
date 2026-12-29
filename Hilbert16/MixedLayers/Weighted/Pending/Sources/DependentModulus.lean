@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Endpoint
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FarAbsorption
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.GapAbsorption
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Numerics
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ReferenceBounds
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.RowLoss
+import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.GapAbsorption
+import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ReferenceBounds
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
 /-! # Modulus domination on dependent prefix rooms -/
 
 noncomputable section

@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.Calculus.PreparedCapLargeDisk
 import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 /-! # The cap calibrated at the actual real column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -77,9 +76,5 @@ theorem FreePath.cap_formula_at (P : FreePath F) (l next child : Fin k) {t x₀ 
   dsimp only [X, Y]
   simp only [sub_self, Complex.exp_zero, mul_one, Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_one,
     Complex.ofReal_exp, Complex.ofReal_div, Complex.ofReal_neg]
-
-#print axioms FreePath.freeLog_ofReal
-#print axioms FreePath.cap_tuning_lower_at
-#print axioms FreePath.cap_formula_at
 
 end Hilbert16.CleanRoom

@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.SharedAngularRooms
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAnchorMargins
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtOldContour
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideGeometry
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideWidthPayments
-import Hilbert16.FlagContours.Slice
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.ReadinessClosure
 /-! # Quantitative coupled rooms at the raised side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -351,8 +342,5 @@ theorem exists_inwardSideRooms (G : AngularGeometry P) {cut w c : ℝ} {power : 
   obtain ⟨S, widths, floor⟩ := PaidInwardSideFamily.toRooms G cutInside weight constant buffer G.sidePower_lower G.sidePower_upper
     (fun j u past => ⟨(paid j u past).1, (paid j u past).2.2⟩) profile
   exact ⟨S, fun sign j u past => ⟨(widths sign j u past).1, (widths sign j u past).2.1⟩, floor⟩
-
-#print axioms PaidInwardSideFamily.toRooms
-#print axioms exists_inwardSideRooms
 
 end Hilbert16.CleanRoom.JointGrowth

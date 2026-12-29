@@ -1,33 +1,11 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeSheets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ColumnJets
-import Hilbert16.CleanRoom.Calculus.ColumnTaylor
+import Hilbert16.Blueprint.FlagCalculus.TrialResiduals
 import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.SheetHeights
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.TestColumns
-import Hilbert16.CleanRoom.Calculus.VerticalAnalyticTaylor
-import Hilbert16.CleanRoom.Calculus.VerticalTrialTaylor
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.TriangularAnalytic
+import Hilbert16.CleanRoom.Calculus.ColumnTaylor
 /-! # Taylor accuracy of the recorded sheets along a column
 
 The recorded sheets of one mark, read along a vertical column, differ from the Taylor polynomial of the real branch
@@ -36,7 +14,6 @@ sheets of adjacent bands differ by a power of the height. So the difference and 
 the Taylor polynomial.
 Source: `04-calculus.tex:664–669,856–887,971–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -332,9 +309,5 @@ theorem sheetColumn_jet_le (unique : RecordsUnique P X) {R : PacketRequest m n k
     (by positivity) (by positivity) first0
     ((smoothZero.of_le (by exact_mod_cast le_top)).congr_of_eventuallyEq ownZero) zero interior step v0 target low
   rwa [residualCurveJet_congr (germ (columnHeights_of_room T target.1) recorded)] at final
-
-#print axioms vectorColumn_jet_le
-#print axioms recordedColumn_germ
-#print axioms sheetColumn_jet_le
 
 end Hilbert16.CleanRoom

@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGeometry
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.RawLogarithms
 /-! # The band at a point of the closed wedge
 
 Use the first good contour which reaches the point. If it is
@@ -10,7 +7,6 @@ not the first band then the preceding contour lies strictly
 below the point, and the band starts below that contour.
 Source: `03-separation.tex:115–147,270–294,435–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -63,8 +59,5 @@ theorem wedgeBandInside (past : G.commonStart < z.re) (height : 0 ≤ signedHeig
     cases t <;> cases s <;> simp_all only [signedHeight, lateralSign, Bool.false_eq_true, ↓reduceIte,
       one_mul, neg_one_mul, neg_neg, not_true_eq_false]
   linarith [((G.room t p).collar_small z.re (by rwa [G.common_start])).1]
-
-#print axioms wedgeCover
-#print axioms wedgeBandInside
 
 end Hilbert16.CleanRoom.Route

@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.InwardRooms
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.ReplacementRooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-!
 # Complete native geometry for an inward side
 

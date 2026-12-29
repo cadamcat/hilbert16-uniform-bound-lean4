@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.TerminalModels.ContactBoxFactor
-import Hilbert16.TerminalModels.ContactBoxForm
-import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
 import Hilbert16.TerminalModels.ContactChartPieces
-import Hilbert16.TerminalModels.ContactEulerFields
-import Hilbert16.TerminalModels.ContactFactorRooms
 /-! # Nozero terminal box on one contact chart
 
 The chart piece is the part of a contact bin whose rescaled argument lies in
@@ -245,73 +230,5 @@ theorem exists_contact_chart_factor_on_piece {P : ScalarIdentityPiece A} {ε ρ 
         have hx := hx.1
         have hsmall := contactClockPiece_small_argument P hc hcpos ρ x hx
         exact absurd (lt_trans hsmall.1 hsmall.2) hρ
-
-/-- One chart piece of a nozero box is a nozero terminal box at tolerance `η`
-once the bin width is at most `η`. -/
-theorem contactChart_terminal_box {P : ScalarIdentityPiece A} {ε η ρ : ℝ}
-    (N : TerminalBoxForm P ε) {B : Set (Space a)} {c : Space a → ℝ}
-    (hc : GloballySubanalyticOn B c) (hcpos : ∀ p ∈ B, 0 < c p) (hρη : ρ ≤ η)
-    (hordinary : ∀ k, GloballySubanalyticOn B (fun p => N.factor.ordinary p k))
-    (hcoeff : ∀ j, GloballySubanalyticOn B (fun p => N.profiles.coefficient j p))
-    (chartCenter : ComplexSpace (N.factor.ordinaryCount + N.profiles.count + 1))
-    {room : ℝ} (hroom : 0 < room)
-    (hball : ball (Fin.snoc chartCenter (0 : ℂ)) (4 * room) ⊆
-      (contactEulerField ((N.clockPower : ℝ) - 1)
-        (boxContactWeight (o := N.factor.ordinaryCount) N.profiles)
-        N.factor.field).domain)
-    (hnozero : ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ x ∈ P.region,
-      c₀ ≤ |N.factor.value (fun j => x (Fin.castAdd 2 j))
-        (N.profiles.value (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 1)
-        (P.coordinate x).2|) :
-    Nonempty (TerminalBoxForm
-      (contactChartPiece N hc hcpos ρ hordinary hcoeff chartCenter hroom) η) := by
-  obtain ⟨factor, _, _, _, hscalar, hfactorRoom, hnew⟩ :=
-    exists_contact_chart_factor_on_piece N hc hcpos chartCenter room hroom hball
-  have hcoord :
-      (contactChartPiece N hc hcpos ρ hordinary hcoeff chartCenter hroom).coordinate =
-        (contactClockPiece P hc ρ).coordinate := rfl
-  have hsc :
-      (contactChartPiece N hc hcpos ρ hordinary hcoeff chartCenter hroom).scalar =
-        (contactClockPiece P hc ρ).scalar := rfl
-  exact ⟨{
-    profiles := relativeClockProfile c
-    pure_time := fun _ => rfl
-    factor := factor
-    amplitude := fun p => N.amplitude p * (c p) ^ ((N.clockPower : ℝ) - 1)
-    amplitude_positive := fun x hx => by
-      rw [contactChartPiece_region N hc hcpos ρ hordinary hcoeff chartCenter hroom] at hx
-      exact mul_pos (N.amplitude_positive x hx.1.1)
-        (Real.rpow_pos_of_pos (hcpos _ hx.1.2.1) _)
-    clockPower := 1
-    profile_small := fun x hx j => by
-      rw [contactChartPiece_region N hc hcpos ρ hordinary hcoeff chartCenter hroom] at hx
-      rw [hcoord]
-      have hsmall := contactClockPiece_small_argument P hc hcpos ρ x hx.1
-      rw [relativeClockProfile_value]
-      have hpos : 0 < ((contactClockPiece P hc ρ).coordinate x).1 /
-          c (fun i => x (Fin.castAdd 2 i)) := hsmall.1
-      rw [abs_of_pos hpos]
-      exact lt_of_lt_of_le hsmall.2 hρη
-    room := fun x hx => by
-      rw [contactChartPiece_region N hc hcpos ρ hordinary hcoeff chartCenter hroom] at hx
-      exact hfactorRoom x hx
-    identity := fun x hx => by
-      rw [contactChartPiece_region N hc hcpos ρ hordinary hcoeff chartCenter hroom] at hx
-      rw [hcoord, hsc]
-      have hs := hscalar x hx
-      dsimp only at hs
-      dsimp only
-      rw [hs, relativeClockProfile_value, Rat.cast_one, Real.rpow_eq_pow, Real.rpow_one]
-      congr 1
-    alternative := by
-      obtain ⟨c₀, hc₀, hbound⟩ := hnozero
-      obtain ⟨c₁, hc₁, _, hvalueBound⟩ := hnew c₀ hc₀ hbound
-      refine Or.inl ⟨c₁, hc₁, fun x hx => ?_⟩
-      rw [contactChartPiece_region N hc hcpos ρ hordinary hcoeff chartCenter hroom] at hx
-      exact hvalueBound x hx
-  }⟩
-
-#print axioms exists_contact_chart_factor_on_piece
-#print axioms contactChart_terminal_box
 
 end Hilbert16.TerminalModels

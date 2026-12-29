@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Analytic.Constructions
 /-! # Cauchy bounds for words of fixed complex directions -/
 
 noncomputable section

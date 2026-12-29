@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.DependentBackgroundGaps
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.PromotionLog
-import Hilbert16.FlagSequences.SuffixAffine
 /-! # Ordered parent scales from an ordered suffix -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -146,28 +139,5 @@ theorem orderedScales_of_freeComparisons {ι : Type} {m k : ℕ} {F : FlagSignat
           exact ratio_zero_of_log_gap _ _ (positive i) (positive j)
             (divergent_of_positive_ratio head' lead' normalized)
   exact fun i => step _ i rfl
-
-/-- Changing bounded ordinary backgrounds along a new path preserves
-the scale hierarchy when the only free node is last. The independent
-free scale may diverge along any filter. Source: 02-flags.tex:197–259. -/
-theorem orderedScales_of_lastFree {ι : Type} {m k : ℕ} {F : FlagSignature m k}
-    (A : FlagSequence F)
-    (last : ∀ i ∈ range F.freeNode, ∀ j : Fin m, j ≤ i)
-    {l : Filter ι} (scale : Fin m → ι → ℝ) (background : Fin m → ι → ℝ)
-    (positive : ∀ i t, 0 < scale i t)
-    (freeDiverges : ∀ i ∈ range F.freeNode, Tendsto (scale i) l atTop)
-    (dependency : ∀ i ∉ range F.freeNode, ∀ᶠ t in l,
-      Real.log (scale i t) = (∑ j, F.coefficient i j * scale j t) + background i t)
-    (bounded : ∀ i, ∃ B : ℝ, ∀ᶠ t in l, |background i t| ≤ B) :
-    ∀ i, Tendsto (scale i) l atTop ∧
-      ∀ j, i < j → Tendsto (fun t => scale j t / scale i t) l (𝓝 0) := by
-  refine orderedScales_of_freeComparisons A scale background positive freeDiverges dependency bounded ?_ ?_
-  · intro i d hi next _
-    exact (not_lt_of_ge (last i hi d) (show i.val < d.val by omega)).elim
-  · intro _ j p _ hj jp _
-    exact (not_lt_of_ge (last j hj p) jp).elim
-
-#print axioms orderedScales_of_freeComparisons
-#print axioms orderedScales_of_lastFree
 
 end Hilbert16.LocalElimination

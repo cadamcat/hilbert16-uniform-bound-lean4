@@ -1,25 +1,10 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Elimination.AbsoluteClosure
 import Hilbert16.Blueprint.Matching.Assembly.RegularMatchingAtlas
-import Hilbert16.Blueprint.Matching.WordData.MatchingComponentSeparation
-import Hilbert16.Blueprint.Matching.WordData.MatchingOpenWordSystems
-import Hilbert16.Blueprint.Matching.WordData.MatchingTargetRank
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
-import Hilbert16.Blueprint.Matching.WordData.UsesCatalog
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Subdivision.Covers.FiniteScalarBoxInduction
-import Hilbert16.Blueprint.Subdivision.Covers.InitialForms
 import Hilbert16.Blueprint.Subdivision.Covers.RationalScalarSubdivision
-import Hilbert16.Blueprint.Subdivision.Covers.Regular3
-import Hilbert16.Blueprint.Subdivision.Covers.ResonanceSubdivision
+import Hilbert16.Blueprint.Matching.WordData.MatchingOpenWordSystems
 import Hilbert16.Blueprint.Subdivision.Covers.ResonantScalarRedo
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricTemplates
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Presentations
+import Hilbert16.Blueprint.Subdivision.Covers.FiniteScalarBoxInduction
+import Hilbert16.Blueprint.Matching.WordData.MatchingComponentSeparation
+import Hilbert16.Blueprint.Matching.WordData.MatchingTargetRank
 
 /-!
 # `matching_systems`

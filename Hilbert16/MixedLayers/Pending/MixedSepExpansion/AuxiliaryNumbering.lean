@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryResidueNormal
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.Monomials
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalConstructors
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalFamily
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalFinite
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RecipeNumbering
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # Reindexing the auxiliary seed by the actual separated numbering -/
 
 noncomputable section

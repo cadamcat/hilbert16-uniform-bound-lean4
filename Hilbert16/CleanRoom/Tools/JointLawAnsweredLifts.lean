@@ -1,49 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredSamples
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawEvaluationAtSample
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawNativeSampleInput
 import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialLinkedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawRealAxisTests
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRetainedContinuation
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSupplyWithExistingHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomTaylor
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Tools.JointLawAnsweredSamples
 /-! # Lifts of an answered scalar from an admitted evaluation of the context
 
 The lift of the context at the chosen samples carries the answer of the output request. The lift is evaluated at the
 marks of its free paths, and the listed atoms of the new scalar keep their domains and germs at the samples.
 Source: `03-separation.tex:78–112,142–172,187–205,1211–1287`; `04-calculus.tex:34–77,90–158,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -227,8 +190,6 @@ theorem lifts_of_offer {V : RoomComplexPathSupply C Ctx} {mark : (ℂ → Fin k 
       supply, history, supplyGrowth, stored⟩
   exact ⟨L, rfl, ⟨angular, B, rfl, (S.chart_carries R B).mpr held⟩, Or.inr accepted, ⟨supplyGrowth, inRooms⟩, zeros, constraints⟩
 
-#print axioms lifts_of_offer
-
 end AnsweredSetup
 
 end Hilbert16.CleanRoom.JointGrowth
@@ -243,80 +204,5 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {W q : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι}
   {seed : ∀ i, PacketFlagEvaluation C (A.test i)}
   {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag}
-
-/-- The reading of an actual marked lift at the selected scalar answer.
-The native request pays the admission before the literal working cut is taken. -/
-def MarkedScalarReading (P : PreparedScalarAnswers Ctx.carrier Out growth) (a : P.Answer)
-    (offer : NativeSampleInput V q A seed) (points : ι → ℂ) (K : ComplexPathLiftControl)
-    (L : ComplexPacketLiftFamily offer.native offer.evaluation [] points K)
-    (req : L.request = nativeAnchorDemand (P.admission a)) : Prop :=
-  let fit : (P.admission a).Refines (Ctx.plan L.request).working :=
-    req.symm ▸ ((nativeAnchorDemand_refines (P.admission a)).trans
-      (Ctx.plan (nativeAnchorDemand (P.admission a))).refines)
-  let B := testsOnRealAxis (fullRoomWeakenFamily L.family fit K.constant L.common_bound)
-  let T := P.reading a B
-  ∃ (E : ∀ i, PacketEvaluation Out (T.test i)) (_ : DifferentiatedPacketBounds T E),
-    (∀ i, (E i).lift = (L.evaluation i).lift) ∧
-    (∀ i, (T.test i).input (points i) = (A.test i).input (points i)) ∧
-    (∀ i, (T.test i).workingAnchor ≤ (points i).re) ∧
-    (∀ i, (T.test i).workingAnchor - (P.working a).backstep < (points i).re) ∧
-    ∀ Q, Q.Refines (P.working a) → PacketLabelGrowth T E Q (growth Q)
-
-/-- Choose the native lift at the admission of the selected answer. The
-ordinary room premise belongs to that native request and the same samples. -/
-theorem PreparedScalarAnswers.marked_lifts (P : PreparedScalarAnswers Ctx.carrier Out growth) (a : P.Answer)
-    (same : SameFrame C Out) (offer : NativeSampleInput V q A seed)
-    (marked : MarkedSamples mark V.rooms V.evaluations V.ready)
-    (ready : V.ready (nativeAnchorDemand (P.admission a)) q)
-    (enough : (Ctx.plan q).working.taylorOrder ≤ W.taylorOrder)
-    (coherence : Ctx.coherenceOrder ≤ (Ctx.plan (nativeAnchorDemand (P.admission a))).working.jetOrder)
-    (roomControls : ∀ R (B : ControlledPacketTests F b (Ctx.plan R).working ι),
-      V.rooms.familyRoom R ι B → B.InAngularRooms ∧ Ctx.carrier.Carries B)
-    (μ : VanishingModulus) :
-    ∃ (K : ComplexPathLiftControl) (H : RateThreshold m),
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ points : ι → ℂ, (∀ i, (A.test i).workingAnchor ≤ (points i).re) →
-        (∀ i j d, 0 < d → d ≤ W.taylorOrder →
-          ‖realJet d (fun u => ((A.test i).ordinary.real_reference u j : ℂ)) (points i).re‖ ≤
-            μ.value (points i).re) →
-        (∀ i, H.Ready (A.test i).path (points i).re) → (∀ i, (points i).im ≠ 0) →
-        (∀ i, ∃ sign j, points i ∈ ((A.test i).geometry.room sign j).domain) →
-        (∀ i, (fun j => ((A.test i).ordinary.real_reference (points i).re j : ℂ)) ∈
-          (Ctx.plan (nativeAnchorDemand (P.admission a))).working.ordinary.smaller) →
-        ∃ (L : ComplexPacketLiftFamily offer.native offer.evaluation [] points K)
-          (req : L.request = nativeAnchorDemand (P.admission a)),
-          (∀ i, (L.evaluation i).lift = mark (offer.native.test i).path.freeLog) ∧
-            MarkedScalarReading P a offer points K L req := by
-  obtain ⟨K, H, names, lift⟩ := offer.marked_lifts marked ready enough [] coherence μ
-  refine ⟨K, H, names, fun points anchors jets rates nonreal incident ordinary => ?_⟩
-  obtain ⟨L, req, room, _, _, _, marks, _, _⟩ := lift points anchors jets rates
-    (fun _ _ h => (List.not_mem_nil h).elim) (fun _ _ h => (List.not_mem_nil h).elim)
-    nonreal incident ordinary
-  refine ⟨L, req, marks, ?_⟩
-  unfold MarkedScalarReading
-  let fit : (P.admission a).Refines (Ctx.plan L.request).working :=
-    req.symm ▸ ((nativeAnchorDemand_refines (P.admission a)).trans
-      (Ctx.plan (nativeAnchorDemand (P.admission a))).refines)
-  let B₀ := fullRoomWeakenFamily L.family fit K.constant L.common_bound
-  let B := testsOnRealAxis B₀
-  let T := P.reading a B
-  obtain ⟨angular, carried⟩ := roomControls L.request L.family room
-  have angularB : B.InAngularRooms := testsOnRealAxis_angular
-    (ControlledPacketTests.InAngularRooms.of_refines fit (fun _ => rfl) angular)
-  have carriedB : Ctx.carrier.Carries B := testsOnRealAxis_carried
-    (CarriedFamily.weaken carried fit (fun _ => rfl))
-  let flags₀ (i : ι) : PacketFlagEvaluation Out (B₀.test i) := same.flag (weakenFlag (L.evaluation i).flag fit)
-  let flags (i : ι) : PacketFlagEvaluation Out (B.test i) := { flags₀ i with }
-  let readingSeeds (i : ι) : PacketFlagEvaluation Out (T.test i) :=
-    weakenFlag (flags i) (refines_replyReference (P.working a) (P.reserve_nonnegative a))
-  obtain ⟨G, bounds, lifts, grows⟩ := P.onFamily a B angularB carriedB readingSeeds
-  refine ⟨G, bounds, lifts, ?_, L.anchor, fun i => (sub_lt_self _ (P.working a).backstep_positive).trans_le (L.anchor i), grows⟩
-  intro i
-  have original : (offer.native.test i).input (points i) = (A.test i).input (points i) := by
-    unfold PacketTest.input
-    rw [offer.free i, offer.ordinary i]
-  exact (L.input i).trans original
-
-#print axioms PreparedScalarAnswers.marked_lifts
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

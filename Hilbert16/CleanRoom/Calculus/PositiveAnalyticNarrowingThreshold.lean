@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLabelGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeightedChildren
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PackageProofs.SourceRatios.BandComparisons
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The narrowing past one threshold of a family
 
 On the owning fringe of a band the next band's determination is close to the band's at the next node: the two
@@ -29,7 +16,6 @@ So past one threshold in the expressions of a controlled family the closeness pl
 `η Re Z_(j,j)` (`PositiveAnalytic.exists_narrowing_threshold`), which is the far condition of the narrowing.
 Source: `02-flags.tex:735–767,793–805`; `03-separation.tex:124–132`; `04-calculus.tex:141–158,291–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -399,12 +385,3 @@ theorem memberRequest_zeroChildDemand_admitted (tree : PacketTree m n b) {S L : 
 end Demand
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_far_reference
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.referenceLog_antitone_of_adjacent
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.exists_narrowing_threshold
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.weighted_children_of_growth
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_childDemand
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_childDemand_admitted
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_zeroChildDemand
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_zeroChildDemand_admitted

@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerBounds
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchJetDrop
 import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
+import Hilbert16.ScalarSubdivision.CriticalBranchInnerBounds
+import Hilbert16.ScalarSubdivision.CriticalBranchJetDrop
 import Hilbert16.ScalarSubdivision.GuardedInnerExtensions
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # Actual uniform inner boxes of lower jet order -/
 
 noncomputable section
@@ -114,7 +106,5 @@ theorem exists_smallSlopeInnerBox (C : RegularCriticalBranch P B n θ) (hn : 0 <
         1 (innerScalingSlope s (clockBasePoint P x)) one_ne_zero hslope _ (abs_le.mp hstate.le)
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_smallSlopeInnerBox
 
 end Hilbert16.ScalarSubdivision

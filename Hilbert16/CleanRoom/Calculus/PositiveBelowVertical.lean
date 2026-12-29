@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The rooms lie before the vertical direction
 
 Below its side the room of a band lies before the vertical direction of its own scale: from the good contour, where
@@ -16,7 +15,6 @@ be a fixed number rather than one above the family's bound of the angular widths
 (`ControlledPacketTests.exists_height_le_fixed`).
 Source: `02-flags.tex:581–600,636–655`; `03-separation.tex:959–1058`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -188,50 +186,5 @@ theorem AngularGeometry.abs_im_mul_rate_lt_pi {P : FreePath F} (Gm : AngularGeom
   have hh0 : 0 < signedHeight sign z := ((Gm.room sign j).collar_small z.re hstart).1.trans_le hgood
   rw [im_eq_lateralSign_mul_signedHeight sign z, abs_mul, abs_lateralSign, one_mul, abs_of_pos hh0]
   exact AngularGeometry.signedHeight_mul_rate_lt_pi Gm hz.1 hgood hz.2.2 herr
-
-/-- A controlled family has one real level past which, at the points of the rooms of its members above a good contour
-and below the side, the absolute height times the rate of the band is below `π`: the level is where the common error
-modulus is at most `1 / 2`. -/
-theorem ControlledPacketTests.exists_below_vertical {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) :
-    ∃ U : ℝ, ∀ (i : ι) (sign : Bool) (j : Fin m) (z : ℂ), z ∈ ((A.test i).geometry.room sign j).domain →
-      ((A.test i).geometry.room sign j).good z.re ≤ signedHeight sign z →
-      signedHeight sign z ≤ ((A.test i).geometry.room sign j).side z.re → U ≤ z.re →
-      |z.im| * (A.test i).path.rate j z.re < Real.pi := by
-  obtain ⟨U, hU⟩ := eventually_atTop.mp
-    (A.geometry_error.tends_zero.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)))
-  refine ⟨U, fun i sign j z hz hgood hside hzU => ?_⟩
-  have herr : (A.test i).geometry.error.value z.re ≤ 1 / 2 :=
-    (A.geometry_error_le_of_mem_room hz).trans (hU z.re hzU)
-  have hstart : ((A.test i).geometry.room sign j).start < z.re := hz.1
-  have hh0 : 0 < signedHeight sign z :=
-    (((A.test i).geometry.room sign j).collar_small z.re hstart).1.trans_le hgood
-  have habs : |z.im| = signedHeight sign z := by
-    rw [im_eq_lateralSign_mul_signedHeight sign z, abs_mul, abs_lateralSign, one_mul, abs_of_pos hh0]
-  rw [habs]
-  exact AngularGeometry.signedHeight_mul_rate_lt_pi (A.test i).geometry hz hgood hside herr
-
-/-- The height of a rectangle over the targets above a good contour and below the side can be any fixed `W` with
-`π ≤ 2 W`, past the level of the family: `|Im z| ≤ 2 W / Λ_j`. In the dependent preceding-fringe transfer this replaces
-the width above the family's bound of the angular widths. Source: `03-separation.tex:959–1058`. -/
-theorem ControlledPacketTests.exists_height_le_fixed {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) :
-    ∃ U : ℝ, ∀ (W : ℝ), Real.pi ≤ 2 * W → ∀ (i : ι) (sign : Bool) (j : Fin m) (z : ℂ),
-      z ∈ ((A.test i).geometry.room sign j).fringe →
-      ((A.test i).geometry.room sign j).good z.re ≤ signedHeight sign z → U ≤ z.re →
-      |z.im| ≤ 2 * W / (A.test i).path.rate j z.re := by
-  obtain ⟨U, hU⟩ := ControlledPacketTests.exists_below_vertical A
-  refine ⟨U, fun W hW i sign j z hz hgood hzU => ?_⟩
-  have hΛ : 0 < (A.test i).path.rate j z.re := (A.test i).geometry.rates_positive sign j z.re hz.1.1
-  rw [le_div_iff₀ hΛ]
-  exact ((hU i sign j z hz.1 hgood hz.2.2 hzU).trans_le hW).le
-
-#print axioms lateralSign_mul_self
-#print axioms abs_sub_lateralSign
-#print axioms atHeight_re_signedHeight
-#print axioms AngularGeometry.signedHeight_mul_rate_lt_pi
-#print axioms AngularGeometry.abs_im_mul_rate_lt_pi
-#print axioms ControlledPacketTests.exists_below_vertical
-#print axioms ControlledPacketTests.exists_height_le_fixed
 
 end Hilbert16.CleanRoom

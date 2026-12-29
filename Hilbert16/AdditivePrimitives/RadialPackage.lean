@@ -1,24 +1,6 @@
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.RadialBounds
-import Hilbert16.AdditivePrimitives.RadialCompact
-import Hilbert16.AdditivePrimitives.RadialComparison
-import Hilbert16.AdditivePrimitives.RadialEstimates
 import Hilbert16.AdditivePrimitives.RadialInner
-import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
+import Hilbert16.AdditivePrimitives.RadialCompact
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.NormalizedRadialPrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialWordPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Normalized radial primitives
 
@@ -318,7 +300,5 @@ theorem additive_normalized_radial_primitives_proof {S : SlowProfileList} {p len
       _ ≤ K ^ (J + 1) * ((J.factorial : ℝ) * q ^ ((radialJetWeight S word : ℝ) - J)) :=
           mul_le_mul_of_nonneg_right (hc'.trans hKJ) hfac0
       _ = _ := by simp only [Real.rpow_eq_pow]; ring
-
-#print axioms additive_normalized_radial_primitives_proof
 
 end Hilbert16.Blueprint.Packages

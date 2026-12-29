@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Polygon membership from the obstacle inequality -/
 
 noncomputable section

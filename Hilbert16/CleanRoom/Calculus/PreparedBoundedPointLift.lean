@@ -1,39 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
 import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointSource
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.ReservedChosenCompanionLeaves
+import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Place finite terminal leaves on the exact selected samples
 
 The lift and its terminal comparison use the same prepared starting
@@ -42,7 +9,6 @@ Source: `03-separation.tex:91–112,1211–1299,1335–1392`;
 `04-calculus.tex:46–77,695–817`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -237,55 +203,6 @@ theorem preparedBoundedJoint_of_liftWith {hm : 0 < m} (Dc : DerivativeChain C hm
     (fun w => (refinesWord w).2.2) fromLift
 
 set_option maxHeartbeats 6500000 in
-/-- The terminal radius fixes the finite ask. Choose one admitted root
-and its companion answers for that ask, and only then sample the family.
-Source: `03-separation.tex:91–112,142–172,1211–1287,1335–1392`;
-`04-calculus.tex:42–77,223–241,494–605,695–817`. -/
-theorem preparedBoundedJoint_of_chosenLift {hm : 0 < m} (Dc : DerivativeChain C hm)
-    (L : ℕ) (leaves : Set (List (ComplexDerivativeSlot (n + k)) × Space m × ℝ)) (finite : leaves.Finite)
-    (length : ∀ x ∈ leaves, x.1.length ≤ L)
-    (zero : ∀ x ∈ leaves, ∀ (p : Fin m) (c : ℝ), c < x.2.1 p →
-      ZeroSubtree (Dc.packet x.1).tree (PacketLabel.child p (prefixCoefficients x.2.1 p) c))
-    (choose : ∀ Q : PacketRequest m n k b, Q.retainedJoins = ∅ →
-      ∃ (P : PreparedTerminalSuccessors D) (a : P.Answer)
-        (readRoot : ControlledHistoryFamily D (P.request a) → Prop),
-        PreparedBoundedPointLiftWith P a readRoot mark ∧
-        ∃ (T : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ L → PreparedTerminalSuccessors (Dc.data w))
-          (aw : ∀ w hw, (T w hw).Answer),
-          (∀ w hw, Q.Refines ((T w hw).request (aw w hw)) ∧ ((T w hw).request (aw w hw)).retainedJoins = ∅ ∧
-            ((T w hw).request (aw w hw)).backstep = (P.request a).backstep) ∧
-          ∀ (S : ControlledHistoryFamily D (P.request a)), P.admits a S → readRoot S →
-            ClockValuesAtMost S.family.threshold 0 →
-            ∀ w hw, ∃ U : ControlledHistoryFamily (Dc.data w) ((T w hw).request (aw w hw)),
-              (T w hw).admits (aw w hw) U ∧ FamilyFollows U S ∧ ClockValuesAtMost U.family.threshold 0) :
-    ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (θ : Fin m → ℝ) (lead Lc : ℝ),
-      IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < θ j) ∧
-      ∀ (room : Set (ComplexSpace n)) (words : PacketRequest m n k b) (c : CoreConfiguration D continuation room words),
-        room ⊆ U → c.Marked mark → TerminalStripMode.familyWithin .bounded c.A → wordBound c.request' ≤ L →
-        jets ≤ c.request'.jetOrder → jets ≤ c.request'.taylorOrder → side ≤ (D.plan c.Q).working.minimumSideWeight →
-        (∀ j, (D.plan c.Q).working.maximumJoinEpsilon j ≤ θ j) →
-        PreparedBoundedJointAlong c Dc leaves lead Lc := by
-  obtain ⟨r, hr, readyAll⟩ :=
-    PreparedTerminalSuccessors.finiteLeavesOnChosenCompanions (D := D) Dc leaves finite length zero
-  let Q : PacketRequest m n k b := PacketRequest.empty (concentricRoom b (half_pos hr))
-  have boxQ : Q.ordinary.larger ⊆ Metric.closedBall (fun j => (b j : ℂ)) r := by
-    intro x hx
-    have d : dist x (complexify b) < 2 * (r / 2) := Metric.mem_ball.mp hx
-    exact Metric.mem_closedBall.mpr (by unfold complexify at d; linarith)
-  obtain ⟨P, a, readRoot, lift, T, aw, fits, companions⟩ := choose Q rfl
-  obtain ⟨Lc, _, fromLift⟩ := readyAll (fun S => P.admits a S ∧ readRoot S) T aw
-    (fun x hx => (fits x.1 (length x hx)).2.1)
-    (fun x hx => (fits x.1 (length x hx)).1.2.2.2.2.2.2.2.2.2.2.2.2.1.trans boxQ)
-    (fun S held clock => companions S held.1 held.2 clock)
-  let Rw (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ L}) :=
-    (T w.val w.property).request (aw w.val w.property)
-  refine preparedBoundedJoint_of_placedLift Dc P a readRoot lift L leaves length Lc Rw
-    (fun w => (fits w.val w.property).2.2) ?_
-  intro S held earlier clock
-  obtain ⟨U, follows, terminal⟩ := fromLift S ⟨held, earlier⟩ clock
-  exact ⟨fun w => U w.val w.property, fun w => follows w.val w.property, terminal⟩
-
-set_option maxHeartbeats 6500000 in
 /-- Fix the admitted seed and all word requests before taking the bounded
 samples. Their family and the placed leaves share the selected input. -/
 theorem preparedBoundedJoint_of_liftUsing {hm : 0 < m} (Dc : DerivativeChain C hm)
@@ -342,10 +259,5 @@ theorem preparedBoundedJoint_of_lift
   intro R joins
   obtain ⟨P, a, pays, held, lift⟩ := initial R joins
   exact ⟨P, a, pays, held, True.intro, lift⟩
-
-#print axioms preparedBoundedJoint_of_chosenLift
-#print axioms preparedBoundedJoint_of_liftWith
-#print axioms preparedBoundedJoint_of_liftUsing
-#print axioms preparedBoundedJoint_of_lift
 
 end Hilbert16.CleanRoom.JointGrowth

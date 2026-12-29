@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GoodSmooth
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-! # A signed angular room beginning at the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -94,7 +85,5 @@ theorem initialSetup_room_at_start
         linarith only [h₁, h₂] }
   exact ⟨B, rfl, rfl, fun u late => ⟨lowerEq u late, goodEq j u late, sideEq j u late,
     upperEq j u late, rfl, rfl⟩⟩
-
-#print axioms initialSetup_room_at_start
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

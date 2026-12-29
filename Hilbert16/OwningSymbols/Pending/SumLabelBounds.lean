@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ColumnPoints
 import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
 import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
+import Hilbert16.Blueprint.Pending.TailSourceMultipliers
 /-!
 # Label bounds of sum tails
 
@@ -489,22 +473,5 @@ def sumLabelBoundsData {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
         hjoin sign l α hjl ha' word hw hzdom hz2
       rw [hjet hzS]
       simpa using sum_logPlusNorm_loss h1 h2 }
-
-/-- The two summand witnesses on a common family give the full label
-bounds of their sum. Source: 04-calculus.tex:245–313,407–453. -/
-theorem sumLabelBounds_exists {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g h : Bool → LiftedFunction Tag (n + k)}
-    (T₁ : PacketTailCore C D p π g) (T₂ : PacketTailCore C D p π h)
-    (R : PacketRequest m n k b) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-    (B : DifferentiatedPacketBounds A E)
-    (L₁ : ∀ a, TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas (E a))
-    (L₂ : ∀ a, TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas (E a))
-    (Ls : ∀ a, TailEvalOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) (E a))
-    (hL : ∀ a, SumEvalSpec (L₁ a) (L₂ a) (Ls a))
-    (TB₁ : TailBoundsOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas A E B L₁)
-    (TB₂ : TailBoundsOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas A E B L₂) :
-    Nonempty (TailLabelBoundsOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) A E B Ls) :=
-  ⟨sumLabelBoundsData T₁ T₂ R A E B L₁ L₂ Ls hL TB₁ TB₂⟩
 
 end Hilbert16.OwningSymbols

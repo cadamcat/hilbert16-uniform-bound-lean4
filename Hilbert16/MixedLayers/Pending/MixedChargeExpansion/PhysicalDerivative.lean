@@ -1,13 +1,6 @@
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.CoefficientSlices
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.RecipeShape
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # The product rule for one physical-clock recipe term -/
 
 noncomputable section

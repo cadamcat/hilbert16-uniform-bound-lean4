@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.DoubleBinWindowDefect
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Independent defects of doubly bin-weighted finite sums of products -/
 
 noncomputable section

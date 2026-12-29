@@ -2,35 +2,12 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraPreparation
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
-import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeExtensions
 import Hilbert16.CleanRoom.Calculus.ScheduledPolynomialPreparation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
+import Hilbert16.CleanRoom.Calculus.ScheduledNativeExtensions
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedAlgebra
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.JointRequestKeepsHeld
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolynomialSourceEntries
+import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeInputs
 /-! # The finite preparations of the formula calculation
 
 Each source plan lists its transition parents, matching children
@@ -40,7 +17,6 @@ polynomial arguments read the same old occurrence.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:95–158,185–241,245–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -72,8 +48,5 @@ theorem algebraItems (P : RealPacketField Tag F n b) : AlgebraItems P where
         (fun _ _ sub => sub) (fun _ => rfl) (zeros.of_core P.core) kept
     · intro R Q zeros kept
       exact frameJointRequest_heldDemandsKept X p (G ∘ pick) (G c) (zeros.of_core P.core) kept
-
-#print axioms sourcePlanPreserves
-#print axioms algebraItems
 
 end Hilbert16.CleanRoom.Route

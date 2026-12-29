@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ChargeMonotone
+import Hilbert16.MixedLayers.Pending.ToStateMul
 import Hilbert16.MixedLayers.Pending.FastInputLogAnalytic
 import Hilbert16.MixedLayers.Pending.OperationSeries
-import Hilbert16.MixedLayers.Pending.ProductAnalytic
-import Hilbert16.MixedLayers.Pending.ProductCongr
-import Hilbert16.MixedLayers.Pending.ProductSeries
+import Hilbert16.MixedLayers.FastChartSeries
 import Hilbert16.MixedLayers.Pending.TaylorProduct
-import Hilbert16.MixedLayers.Pending.ToStateMul
-import Hilbert16.MixedLayers.Pending.VcompTrunc
 /-!
 # State Taylor coefficients of the input unit
 -/

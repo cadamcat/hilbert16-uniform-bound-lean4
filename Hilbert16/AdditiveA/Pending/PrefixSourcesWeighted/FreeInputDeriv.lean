@@ -1,11 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 /-!
 # Derivatives of the free input coordinates along the path
 

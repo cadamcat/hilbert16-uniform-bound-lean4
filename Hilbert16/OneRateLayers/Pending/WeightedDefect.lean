@@ -1,48 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthDefect
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.LayerTransitionDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
 import Hilbert16.OneRateLayers.Pending.LayerRawValue
-import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FirstChild
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ReferenceBounds
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.OneRateLayers.Pending.WeightedBidisk
 import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.JoinEnvelope
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthDefect
 /-!
 # Anti-Cauchy–Riemann defects of the weighted prefix functions
 -/
@@ -218,26 +180,6 @@ private theorem room_scale_re_positive {m k : ℕ} {F : FlagSignature m k}
   have hpos : 0 < P.scale j z.re / (1 + P.referenceLog j z.re) ^ G.bufferPower :=
     div_pos (Real.exp_pos _) (pow_pos hden _)
   exact hpos.trans_le (G.retained_buffer sign j j z le_rfl ⟨hstart, hrest⟩)
-
-private lemma le_max_exp (a b c d e f : ℝ) : b ≤ max a (max b (max c (max d (max e f)))) :=
-  le_trans (le_max_left _ _) (le_max_right _ _)
-
-private lemma le_max_logS (a b c d e f : ℝ) : c ≤ max a (max b (max c (max d (max e f)))) :=
-  le_trans (le_max_left _ _) (le_trans (le_max_right _ _) (le_max_right _ _))
-
-private lemma le_max_logC (a b c d e f : ℝ) : d ≤ max a (max b (max c (max d (max e f)))) :=
-  le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))
-
-private lemma le_max_poly (a b c d e f : ℝ) : e ≤ max a (max b (max c (max d (max e f)))) :=
-  le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _)
-      (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))))
-
-private lemma le_max_free (a b c d e f : ℝ) : f ≤ max a (max b (max c (max d (max e f)))) :=
-  le_trans (le_max_right _ _)
-    (le_trans (le_max_right _ _)
-      (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))))
 
 /-- `K (1 + x) ^ N ≤ exp x` once `x` passes an explicit factorial threshold. -/
 private lemma mul_pow_le_exp (K : ℝ) (N : ℕ) (hK : 0 ≤ K) {x : ℝ}
@@ -1518,6 +1460,5 @@ theorem layer_weightedDefect_bound (X : LayerChargeDescription Φ) (C : LayerCer
       dsimp [K']
       linarith
     exact hsum.trans (mul_le_mul_of_nonneg_right hfactor (Real.exp_pos _).le)
-
 
 end Hilbert16.OneRateLayers

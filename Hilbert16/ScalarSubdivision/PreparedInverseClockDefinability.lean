@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
 /-! # Definable inverse prepared clocks on admitted bases -/
 
@@ -72,8 +66,5 @@ theorem PreparedFamily.originalClockPoint_scale_definable
     simpa using globallySubanalytic_polynomialGraphOn hB (MvPolynomial.X (Fin.last a))
   exact globallySubanalyticOn_mul (PreparedFamily.originalClockPoint_coefficient_definable Q hB hbase k)
     (globallySubanalyticOn_rpow_rat ht hpos (Q.exponent k))
-
-#print axioms PreparedFamily.originalClockPoint_definable
-#print axioms PreparedFamily.originalClockPoint_scale_definable
 
 end Hilbert16.ScalarSubdivision

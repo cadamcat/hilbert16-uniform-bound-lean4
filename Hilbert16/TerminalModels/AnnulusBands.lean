@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.AnnulusBandCells
-import Hilbert16.TerminalModels.AnnulusCells
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusLater
-import Hilbert16.TerminalModels.AnnulusSmallError
-import Hilbert16.TerminalModels.AnnulusSmallPart
-import Hilbert16.TerminalModels.AnnulusStrips
-import Hilbert16.TerminalModels.AnnulusWeightBin
 import Hilbert16.TerminalModels.AnnulusWeightStrip
-import Hilbert16.TerminalModels.CommonCoarserFrame
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.Pending.FramedPieceFormMono
 /-! # Later frames of non-resonant monomial annuli
 
 For a later tolerance the annulus is cut, in the logarithmic coordinates of
@@ -526,8 +498,5 @@ theorem annulus_nonresonant_later_frame {P : ScalarIdentityPiece A} {ε : ℝ} (
     obtain ⟨h1, h2, h3, h4⟩ := hw x hx
     exact ⟨h1, h2, h3, fun k hk => (h4 k hk).trans_le (hle (hKW j) (hKWK j)),
       weighted_resonance_margin N hres hno_second hrate j hj x (hsub i hx)⟩
-
-#print axioms annulus_band_cover
-#print axioms annulus_nonresonant_later_frame
 
 end Hilbert16.TerminalModels

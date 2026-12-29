@@ -1,25 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
-import Hilbert16.CleanRoom.Tools.JointLawRetainedTransitionAvailability
+import Hilbert16.CleanRoom.JointLaw
+import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Loss
 import Hilbert16.CleanRoom.Tools.JointLawWeakenedHistorySupply
 import Hilbert16.CleanRoom.Tools.JointLawWeakeningSampleLift
-import Hilbert16.ExponentialMonomial.MonomialAvailability
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Complex samples on already continued evaluations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -110,8 +96,5 @@ theorem sampleLifts_onExistingHistories
     packetTest_weaken_heq (requests i) rfl (tests i) (view i).paid.refines fit.refines
   exact liftsOnWeakenedEvaluation A E fit.refines covers order (withWeakenedHistories supply) stored
     (withWeakenedHistories_growth supply growth) (fun _ => rfl) weakened marks atoms
-
-#print axioms PacketLabelGrowth.onFullRoomWeakening
-#print axioms sampleLifts_onExistingHistories
 
 end Hilbert16.CleanRoom.JointGrowth

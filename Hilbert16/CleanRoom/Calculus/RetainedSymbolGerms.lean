@@ -1,103 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeGerms
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
 import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundReachable
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundTail
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.PrefixTail
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ZeroTail
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.BackgroundAtlas
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.Pending.TailZero
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
 /-! # The retained owning symbols have the germs of the scalar, band by band
 
 The raws of the tails of the calculus in one band are formed from the functions of the scalar in that band: its raws, the raws
@@ -109,7 +12,6 @@ descending from the last band, of every retained owning symbol (`retainedSymbols
 member has the same germs in a band wherever the member has (`DerivativeRule.keptAtom_sameGerms_of_member`).
 Source: `04-calculus.tex:90–109,141–158,223–241,245–313,315–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -222,9 +124,6 @@ theorem tailRoot_sameGermAt {π : Space p.val} {g : Bool → LiftedFunction Tag 
   exact hT sign p t t' y same _ rfl
 
 theorem zeroTailCoreOf_germs (π : Space p.val) : AtlasGerms C (OwningSymbols.zeroTailCoreOf C D p π).atlas :=
-  fun _ _ _ _ _ _ _ _ => sameGermAt_constant _ _ _ _
-
-theorem zeroTailCoreOf_germs' (π : Space p.val) : AtlasGerms C (IndependentDerivatives.zeroTailCoreOf C D p π).atlas :=
   fun _ _ _ _ _ _ _ _ => sameGermAt_constant _ _ _ _
 
 theorem constTailCoreOf_germs (π : Space p.val) (c : ℂ) : AtlasGerms C (constTailCoreOf C D p π c).atlas :=
@@ -763,17 +662,5 @@ theorem keptAtom_sameGerms_of_member {C : PacketCore Tag F n b} {P : FrameAtom C
   keptAtom_sameGerms member fun q β _ hβ => retainedSymbols_germs P.core law.choose q slot sign j t t' y member β hβ
 
 end DerivativeRule
-
-#print axioms retainedSymbols_germs
-#print axioms DerivativeRule.keptAtom_sameGerms_of_member
-#print axioms sameGermAt_taylorLifted
-#print axioms TailSeries.exp_germs
-#print axioms bandTailCoreOf_germs
-#print axioms congrTailCoreOf_germs
-#print axioms displayedMonomialTailCoreOf_germs
-#print axioms sameGermAt_owningDerivative
-#print axioms normalTailCoreOf_germs
-#print axioms productTailCoreOf_germs
-#print axioms CoefTail.sum_germs
 
 end Hilbert16.CleanRoom.JointGrowth

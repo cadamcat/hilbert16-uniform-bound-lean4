@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
 import Hilbert16.Blueprint.Subdivision.Covers.Regular3
-import Hilbert16.Blueprint.Subdivision.Covers.ResonanceSubdivision
-import Hilbert16.Blueprint.Subdivision.Covers.RootStateRoom
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FramedScalarCover
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.TerminalModels.BoxDataChoice
-import Hilbert16.TerminalModels.BoxNormalization
-import Hilbert16.TerminalModels.CommonCoarserFrame
-import Hilbert16.TerminalModels.LaterFrameAnnulus
-import Hilbert16.TerminalModels.LaterFrameBasic
 import Hilbert16.TerminalModels.LaterFrameNozero
-import Hilbert16.TerminalModels.LaterFrameRootAssembly
-import Hilbert16.TerminalModels.LaterFrameRootCore
+import Hilbert16.TerminalModels.BoxNormalization
+import Hilbert16.TerminalModels.LaterFrameAnnulus
 import Hilbert16.TerminalModels.Pending.FramedCoverAssembly
-import Hilbert16.TerminalModels.Pending.FramedPieceFormMono
-import Hilbert16.TerminalModels.TerminalTolerance
 /-! # The terminal analytic frame
 
 The one-redo preparation fixes the resonant rate margin. Each prepared piece
@@ -108,7 +87,5 @@ theorem terminal_analytic_frame_proof {d a : ℕ} {A : PolynomialFieldFamily d a
     ⟨refinementTrans R.refinement (assembledRefinement R.cover D)⟩, ?_⟩
   exact framed_cover_of_piece_forms R.cover F η D
     (fun j k => (hD j k).mono (hF j))
-
-#print axioms terminal_analytic_frame_proof
 
 end Hilbert16.Blueprint.Packages

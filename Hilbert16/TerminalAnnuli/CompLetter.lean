@@ -1,31 +1,10 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.CompArgs
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.LogTransfer
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.Passages
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.ScalarForms
+import Hilbert16.EndpointIntegrals.EndpointIdentities
+import Hilbert16.TerminalAnnuli.CompArgs
+import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Trimmed logarithmic letters
 
@@ -186,8 +165,5 @@ theorem comp_mismatch_zero_on_path {ε : ℝ} (N : AnnulusForm P ε) (hm : N.sta
   show compOutput C i j D M1 M2 Δ y - M.solution (compArgs C i j D M1 Δ y) 1 = 0
   rw [hmain, compOutput, hcv1, hcv2, hA0, hΘL, hΘR]
   ring
-
-#print axioms compPresentation
-#print axioms comp_mismatch_zero_on_path
 
 end Hilbert16.TerminalAnnuli

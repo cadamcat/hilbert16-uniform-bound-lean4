@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionLater
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionReply
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherBackground
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalEntries
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
-import Hilbert16.CleanRoom.Calculus.ScheduledLaterShape
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
+import Hilbert16.CleanRoom.Calculus.ScheduledInternalEntries
+import Hilbert16.CleanRoom.Calculus.ScheduledExtensionWindows
+import Hilbert16.CleanRoom.Calculus.ScheduledExtensionLater
 /-! # The short-window precision on a list extended by a finite rule
 
 The old answer is chosen on the union of demands of the active
@@ -37,7 +10,6 @@ The rule then spends a fixed part of this bound on the new member.
 Source: `03-separation.tex:91–112,142–172,191–205`,
 `04-calculus.tex:34–77,223–241,291–313,356–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListRule
@@ -106,7 +78,5 @@ theorem uniformFloors_extend (injective : Function.Injective place)
             (fun x _ => rule.gatheredEntries preserves S place A P R on extension held entries asks items x)
           exact ⟨next, onNext, payment, joins, fun fit _ => room fit, receipt⟩
     exact ⟨⟨a', I'⟩, ⟨⟨on', own⟩, paid, joins, fun fit => room fit False.elim⟩, extend _ P read, bounded⟩
-
-#print axioms uniformFloors_extend
 
 end Hilbert16.CleanRoom.JointGrowth.ListRule

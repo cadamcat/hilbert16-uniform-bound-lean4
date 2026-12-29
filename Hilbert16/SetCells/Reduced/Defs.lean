@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Sign.Basic
-import Mathlib.Topology.MetricSpace.Bounded
 import Hilbert16.Preparation.Statements
 /-!
 # Reduced functions
@@ -78,12 +77,5 @@ def R : (n : ℕ) → (Space n → ℝ) → Prop
   | 0 => fun _ => True
   | n + 1 => fun f => ∃ (k : ℕ) (C : Fin k → Set (Space (n + 1))),
       (∀ i, RCyl (R n) (C i)) ∧ (∀ z, ∃ i, z ∈ C i) ∧ ∀ i, Nonempty (Writing (R n) (C i) f)
-
-theorem R_zero (f : Space 0 → ℝ) : R 0 f := trivial
-
-theorem R_succ_iff {n : ℕ} (f : Space (n + 1) → ℝ) :
-    R (n + 1) f ↔ ∃ (k : ℕ) (C : Fin k → Set (Space (n + 1))),
-      (∀ i, RCyl (R n) (C i)) ∧ (∀ z, ∃ i, z ∈ C i) ∧
-        ∀ i, Nonempty (Writing (R n) (C i) f) := Iff.rfl
 
 end Hilbert16.SetCells.Reduced

@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DeletedChildInner
 import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
 import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
 import Hilbert16.CleanRoom.Calculus.WindowWorkingLabelValue
 import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelRoomChoice
 import Hilbert16.CleanRoom.Calculus.ZeroLeafPreparedWordTests
@@ -26,7 +15,6 @@ Source: 03-separation.tex:91–112,1236–1264,1335–1392;
 04-calculus.tex:95–127,245–313,494–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -69,17 +57,6 @@ private theorem WindowNegativeLabelValuesFromWhere.resize {mark : (ℂ → Compl
   apply (estimate i z hz (by linarith)
     (innerVerticalAt_of_smaller_angle_larger_weight (B.test i) room narrow heavier inner)).trans
   exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith [mul_nonneg (sub_nonneg.mpr rate) join])) (by positivity)
-
-private theorem WindowNegativeLabelValuesFrom.resize {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    {U U' : Set (ComplexSpace n)} {jets jets' : ℕ} {side side' : ℝ} {ceil ceil' : Fin m → ℝ}
-    {lead lead' angle angle' weight weight' power decay decay' : ℝ} {sign : Bool} {p : Fin m}
-    {α : Space (p.val + 1)} {carrier : FamilyCarrier C}
-    (values : WindowNegativeLabelValuesFrom mark U jets side ceil lead angle weight power decay sign p α carrier)
-    (box : U' ⊆ U) (order : jets ≤ jets') (sideLe : side ≤ side') (angles : ∀ j, ceil' j ≤ ceil j)
-    (later : lead ≤ lead') (narrow : angle' ≤ angle) (heavier : weight ≤ weight') (rate : decay' ≤ decay) :
-    WindowNegativeLabelValuesFrom mark U' jets' side' ceil' lead' angle' weight' power decay' sign p α carrier :=
-  WindowNegativeLabelValuesFromWhere.resize (admission := fun {_ _} A _ => carrier.Carries A)
-    values box order sideLe angles later narrow heavier rate
 
 set_option maxHeartbeats 6500000 in
 /-- The selected values for the finitely many read labels have one common
@@ -125,29 +102,5 @@ theorem exists_window_working_word_label_values_from_admission {hm : 0 < m} (Dc 
     (sideLe (Set.mem_range_self t)) (fun j => fitAngles j t (Set.mem_univ _))
     ((leadLe (Set.mem_range_self t)).trans (le_max_right _ _)) (angleLe t (Set.mem_univ _))
     (weightLe (Set.mem_range_self t)) (rateLe t (Set.mem_univ _))
-
-set_option maxHeartbeats 6500000 in
-/-- The selected values for the finitely many read labels have one common
-room, angle, side power, rate and lead. -/
-theorem exists_window_working_word_label_values_from {hm : 0 < m} (Dc : DerivativeChain C hm) (N : ℕ)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) (power : ℝ)
-    (carrier : ∀ w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N}, FamilyCarrier (Dc.packet w.val))
-    (prepare : ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N})
-      (α : ReadNegativeChild Dc N w.val),
-      ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-        (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-        0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧ WindowNegativeLabelValuesFrom mark U jets side ceil
-          lead angle weight power decay α.sign α.band α.coefficients (carrier w)) :
-    ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (ceil : Fin m → ℝ)
-      (lead angle weight decay : ℝ), IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < ceil j) ∧
-      0 ≤ lead ∧ 0 < angle ∧ 0 < decay ∧
-      ∀ (w : {w : List (ComplexDerivativeSlot (n + k)) // w.length ≤ N}) (α : ReadNegativeChild Dc N w.val),
-        WindowNegativeLabelValuesFrom mark U jets side ceil lead angle weight power decay
-          α.sign α.band α.coefficients (carrier w) :=
-  exists_window_working_word_label_values_from_admission Dc N mark power
-    (fun w {_ _} A _ => (carrier w).Carries A) prepare
-
-#print axioms exists_window_working_word_label_values_from_admission
-#print axioms exists_window_working_word_label_values_from
 
 end Hilbert16.CleanRoom.Cleanup

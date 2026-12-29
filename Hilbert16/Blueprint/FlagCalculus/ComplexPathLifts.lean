@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.InterpolationTests
 import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Complete-path lifts through complex independent inputs
 
@@ -101,12 +93,6 @@ structure PacketComplexPathSupply (C : PacketCore Tag F n b) (D : PacketData C) 
           (∀ i a, a ∈ atoms → points i ∈ a.domain (E i)) →
             Nonempty (ComplexPacketLiftFamily A E atoms points K)
 
-/-- Complex-point continuation at every actual packet, including packets
-formed by independent differentiation. -/
-def PacketComplexPathSupplyTheorem : Prop :=
-  ∀ (Tag : Type) (m n k : ℕ) (F : FlagSignature m k) (b : Space n)
-    (C : PacketCore Tag F n b) (D : PacketData C), Nonempty (PacketComplexPathSupply C D)
-
 /-- A path evaluation supplies an actual ambient representative at its point,
 with every jet taken before path substitution. -/
 theorem LiftedEvaluation.sample_representative {s : ℕ} {g : LiftedFunction Tag s}
@@ -116,40 +102,5 @@ theorem LiftedEvaluation.sample_representative {s : ℕ} {g : LiftedFunction Tag
       ∀ word, E.jet word z = complexIndependentJet word (g.value r.representative) (input z) := by
   obtain ⟨W, r, _, hW, hlift, hrep⟩ := E.locally_represented z hz
   exact ⟨⟨r, (hrep z ⟨hW, hz⟩).1, hlift⟩, (hrep z ⟨hW, hz⟩).2⟩
-
-/-- The local germ identity compares values at the exact original input. -/
-theorem ComplexPacketLiftFamily.representative_values
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b (D.plan R).working ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {atoms : List (PacketAtom C)}
-    {points : ι → ℂ} {K : ComplexPathLiftControl}
-    (L : ComplexPacketLiftFamily A E atoms points K) (i : ι) (a : PacketAtom C)
-    (ha : a ∈ atoms)
-    (r : RepresentativeAt a.function ((a.evaluation (E i)).lift) ((A.test i).input (points i)))
-    (r' : RepresentativeAt a.function ((a.evaluation (L.evaluation i)).lift)
-      ((L.family.test i).input (points i))) : r.value = r'.value := by
-  change a.function.value r.representative ((A.test i).input (points i)) =
-    a.function.value r'.representative ((L.family.test i).input (points i))
-  exact (L.germs i a ha r r').eq_of_nhds.trans
-    (congrArg (a.function.value r'.representative) (L.input i).symm)
-
-/-- Exact zeroth independent jets transport through the chosen finite-jet
-interpolants, with no inference from formal arrays or pointwise bounds. -/
-theorem ComplexPacketLiftFamily.zeroth_jet
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b (D.plan R).working ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {atoms : List (PacketAtom C)}
-    {points : ι → ℂ} {K : ComplexPathLiftControl}
-    (L : ComplexPacketLiftFamily A E atoms points K) (i : ι) (a : PacketAtom C)
-    (ha : a ∈ atoms) (hz : points i ∈ a.domain (E i)) :
-    (a.evaluation (E i)).jet [] (points i) =
-      (a.evaluation (L.evaluation i)).jet [] (points i) := by
-  obtain ⟨r, hr⟩ := (a.evaluation (E i)).sample_representative hz
-  obtain ⟨r', hr'⟩ := (a.evaluation (L.evaluation i)).sample_representative (L.domains i a ha)
-  exact (hr []).trans ((L.representative_values i a ha r r').trans (hr' []).symm)
-
-#print axioms LiftedEvaluation.sample_representative
-#print axioms ComplexPacketLiftFamily.representative_values
-#print axioms ComplexPacketLiftFamily.zeroth_jet
 
 end Hilbert16.Blueprint

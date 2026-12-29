@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFieldAt
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalPolynomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
 import Hilbert16.OneRateStable.Arrays
-import Hilbert16.OneRateStable.Index
 import Hilbert16.OneRateStable.Pending.FinTwoAntidiagonal
 /-!
 # The stable composition coefficient as an array formula

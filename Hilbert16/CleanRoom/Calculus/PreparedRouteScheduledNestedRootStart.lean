@@ -1,42 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFlagComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNestedRootClock
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNestedRootRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNestedRootTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
+import Hilbert16.CleanRoom.Calculus.PreparedRouteNestedRootClock
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.FlagOperations
+import Hilbert16.CleanRoom.Calculus.PreparedRouteNestedRootTerminal
 /-! # The common initial room of nested prepared retests -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -173,8 +141,5 @@ theorem scheduled_nested_root_chronological
   · intro j
     exact prepared_nested_terminal_germs old.tested.2.2.property.2.2.2.1.1
       new.tested.2.2.property.2.2.2.1.1
-
-#print axioms scheduled_nested_root_retention
-#print axioms scheduled_nested_root_chronological
 
 end Hilbert16.CleanRoom.Route

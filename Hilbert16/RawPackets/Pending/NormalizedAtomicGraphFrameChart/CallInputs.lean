@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FlagSequences.Extensions
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AdditiveInputs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ArgumentRoomReaders
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.MixedInputProducer
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.NonmixedCallInputs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.NormalizedChambers
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.OrdinaryLimits
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.StableLayerInputs
 import Hilbert16.RawPackets.TerminalMixedRatioRegimes
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # All actual normalized call inputs on the retained chart -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences

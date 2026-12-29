@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.AnalyticProfileSmallness
-import Hilbert16.ScalarSubdivision.CompactProfileRooms
 import Hilbert16.ScalarSubdivision.StateIndependentFactor
+import Hilbert16.ScalarSubdivision.CompactProfileRooms
 /-! # Finite normalized scalar factors with uniform profile estimates -/
 
 noncomputable section
@@ -75,25 +69,5 @@ theorem exists_profileScalarFactors_explicit {a n r : ℕ} (E : BoundedAnalyticF
       exact hρ
   · simp_rw [hvalue]
     exact (hsmall (ordinary p) hp X hXη).2
-
-theorem exists_profileScalarFactors {a n r : ℕ} (E : BoundedAnalyticField (n + r))
-    (ordinary : Space a → Space n) (s : Fin r → ℝ) {S : Set (Space n)}
-    (hS : IsCompact S)
-    (hSD : ∀ y ∈ S, complexify (Fin.append y (0 : Space r)) ∈ E.domain)
-    (hzero : ∀ y, fieldProfileValue E y 0 = 1) {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ ε ∧ ∃ q : ℕ, ∃ f : Fin q → ScalarFactor a r,
-      (∀ k p X z, (f k).value p X z = fieldProfileValue E (ordinary p) X) ∧
-      (∀ k p, (f k).value p 0 0 = 1) ∧
-      ∀ p, ordinary p ∈ S → ∀ X : Space r, ‖X‖ < δ →
-        (∀ j, |X j| < ε) ∧
-        (∃ k, complexify ((f k).arguments p X 0) ∈ Metric.ball (f k).center (f k).radius) ∧
-        ∀ k, |(f k).value p X 0 - 1| +
-          |∑ j, s j * X j * fderiv ℝ (fun Y => (f k).value p Y 0) X (Pi.single j 1)| < ε := by
-  obtain ⟨δ, hδ, hδε, q, f, _, hv, hn, hb⟩ :=
-    exists_profileScalarFactors_explicit E ordinary s hS hSD hzero hε
-  exact ⟨δ, hδ, hδε, q, f, hv, hn, hb⟩
-
-#print axioms exists_profileScalarFactors_explicit
-#print axioms exists_profileScalarFactors
 
 end Hilbert16.ScalarSubdivision

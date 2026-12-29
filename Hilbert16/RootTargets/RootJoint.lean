@@ -1,43 +1,11 @@
 import Mathlib.Topology.MetricSpace.Thickening
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.ReindexedTests
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Pending.BackstepTestTransport
-import Hilbert16.Blueprint.Pending.GoodCollarMargin
-import Hilbert16.Blueprint.Pending.IndependentAnchorDivergence
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSameGeometry
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSameGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.RootTargets.RootAnalytic
 import Hilbert16.RootTargets.RootColumns
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootFamily
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootSupply
-import Hilbert16.RootTargets.RootThreshold
+import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
 import Hilbert16.RootTargets.RootUniform
-import Hilbert16.RootTargets.RootWidths
+import Hilbert16.RootTargets.RootSupply
+import Hilbert16.Blueprint.Pending.IndependentAnchorDivergence
 /-
 Joint family, backstep enlargement and chosen-proxy goodness.
 
@@ -209,18 +177,6 @@ def jointRaisedUniform {Rq : PacketRequest m n k b} {ι : Type}
         (by rwa [(A.test i).geometry.common_start])
   }⟩
 
-/-- A smaller backstep begins strictly inside each member's forward range.
-Source: 03-separation.tex:1335–1374. -/
-theorem jointTailMargin {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} (J : RootJointFamily S)
-    (bs : ℝ) (hbs : bs < J.Rq.backstep) :
-    ∃ N : ℕ, ∀ q, (J.A.test (q + N)).geometry.commonStart <
-      (J.A.test (q + N)).workingAnchor - bs := by
-  refine ⟨0, fun q => ?_⟩
-  rw [(J.A.test (q + 0)).geometry_backstep]
-  exact sub_lt_sub_left hbs _
-
 /-- The backstep of the root family: the request's own backstep, which was
 fixed before the family and already clears the reduction length.
 Source: 03-separation.tex:1378–1395. -/
@@ -240,15 +196,6 @@ theorem jointTargetBackstep_le {D : PacketData C}
 def jointTailCount {D : PacketData C}
     {targets : PacketTargets C (D.plan (rootRequest D)).working}
     {S : RootAnchorSupply D targets} (_J : RootJointFamily S) : ℕ := 0
-
-/-- The backstep margin of every member, from its own test. -/
-theorem jointTailMargin_spec {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} (J : RootJointFamily S) (q : ℕ) :
-    (J.A.test (q + jointTailCount J)).geometry.commonStart =
-      (J.A.test (q + jointTailCount J)).workingAnchor -
-        jointTargetBackstep J :=
-  (J.A.test (q + jointTailCount J)).geometry_backstep
 
 /-- The tail shift into joint indices. -/
 def jointTailShift {D : PacketData C}
@@ -270,29 +217,6 @@ def jointTailEvals {D : PacketData C}
     {S : RootAnchorSupply D targets} (J : RootJointFamily S) :
     ∀ q, PacketEvaluation C ((jointTailFamily J).test q) :=
   fun q => J.E (jointTailShift J q)
-
-/-- The selected backstep is the request's own backstep, so the original
-tail member supplies all the required agreements.
-Source: 03-separation.tex:91–112,1335–1374, 04-calculus.tex:46–77. -/
-theorem jointEnlargeTest_exists {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} (J : RootJointFamily S) (q : ℕ) :
-    ∃ T' : PacketTest F n b
-      (J.Rq.withBackstep (jointTargetBackstep J) (jointTargetBackstep_le J)),
-      T'.path = (J.A.test (jointTailShift J q)).path ∧
-      T'.workingAnchor =
-        (J.A.test (jointTailShift J q)).workingAnchor ∧
-      T'.ordinary.domain =
-        (J.A.test (jointTailShift J q)).ordinary.domain ∧
-      T'.ordinary.value =
-        (J.A.test (jointTailShift J q)).ordinary.value ∧
-      T'.ordinary.real_reference =
-        (J.A.test (jointTailShift J q)).ordinary.real_reference ∧
-      HEq T'.geometry
-        (J.A.test (jointTailShift J q)).geometry ∧
-      T'.ordinary.halfWidth =
-        (J.A.test (jointTailShift J q)).ordinary.halfWidth := by
-  exact ⟨J.A.test (jointTailShift J q), rfl, rfl, rfl, rfl, rfl, HEq.rfl, rfl⟩
 
 /-- The enlarged tests. -/
 def jointEnlargeTests {D : PacketData C}
@@ -320,15 +244,6 @@ theorem jointEnlarge_spec {D : PacketData C}
       (J.A.test (jointTailShift J q)).geometry := by
   exact ⟨rfl, rfl, rfl, rfl, rfl, HEq.rfl⟩
 
-/-- Each enlarged test keeps the ordinary width of its tail member.
-Source: 04-calculus.tex:46–77. -/
-theorem jointEnlarge_halfWidth_eq {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} (J : RootJointFamily S) (q : ℕ) :
-    (jointEnlargeTests J q).ordinary.halfWidth =
-      (J.A.test (jointTailShift J q)).ordinary.halfWidth :=
-  rfl
-
 /-- Enlarged inputs agree: only ordinary value and free logarithm are read. -/
 theorem jointEnlarge_input_eq {D : PacketData C}
     {targets : PacketTargets C (D.plan (rootRequest D)).working}
@@ -338,17 +253,6 @@ theorem jointEnlarge_input_eq {D : PacketData C}
   funext z
   dsimp [PacketTest.input]
   rw [(jointEnlarge_spec J q).2.2.2.1, (jointEnlarge_spec J q).1]
-
-/-- Geometry constants survive heterogeneous equality. -/
-theorem jointEnlarge_constant_eq {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} (J : RootJointFamily S) (q : ℕ)
-    {P1 P2 : FreePath F} (hp : P1 = P2)
-    {G1 : AngularGeometry P1} {G2 : AngularGeometry P2} (hg : HEq G1 G2) :
-    G1.constant = G2.constant := by
-  subst hp
-  cases hg
-  rfl
 
 /-- Geometry powers survive heterogeneous equality. -/
 theorem jointEnlarge_polylog_eq {D : PacketData C}
@@ -403,24 +307,6 @@ theorem jointEnlarge_commonStart_eq
   cases hg
   rfl
 
-/-- Geometry polylogarithmic powers survive heterogeneous equality. -/
-theorem jointEnlarge_polylogPower_eq
-    {P1 P2 : FreePath F} (hp : P1 = P2)
-    {G1 : AngularGeometry P1} {G2 : AngularGeometry P2} (hg : HEq G1 G2) :
-    G1.polylogPower = G2.polylogPower := by
-  subst hp
-  cases hg
-  rfl
-
-/-- Geometry buffer powers survive heterogeneous equality. -/
-theorem jointEnlarge_bufferPower_eq
-    {P1 P2 : FreePath F} (hp : P1 = P2)
-    {G1 : AngularGeometry P1} {G2 : AngularGeometry P2} (hg : HEq G1 G2) :
-    G1.bufferPower = G2.bufferPower := by
-  subst hp
-  cases hg
-  rfl
-
 /-- Reindex the original controlled tests at the unchanged backstep. -/
 def jointEnlargeFamily {D : PacketData C}
     {targets : PacketTargets C (D.plan (rootRequest D)).working}
@@ -428,88 +314,6 @@ def jointEnlargeFamily {D : PacketData C}
     ControlledPacketTests F b
       (J.Rq.withBackstep (jointTargetBackstep J) (jointTargetBackstep_le J)) ℕ :=
   jointTailFamily J
-
-private def jointLiftedTransport {d : ℕ} {g : LiftedFunction Tag d}
-    {D D' : Set ℂ} {input input' : ℂ → ComplexSpace d}
-    (hD : D' = D) (hinput : input' = input)
-    (E : LiftedEvaluation g D input) : LiftedEvaluation g D' input' where
-  lift := E.lift
-  jet := E.jet
-  locally_represented := by
-    subst hD
-    subst hinput
-    exact E.locally_represented
-
-/-- Evaluation transport along path, input and geometry equalities. Only
-rooms and inputs are observed, so ordinary domain/value/reference
-equalities suffice. -/
-def jointTransportEval {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} (J : RootJointFamily S) (q : ℕ)
-    {T : PacketTest F n b J.Rq} {U : PacketTest F n b
-      (J.Rq.withBackstep (jointTargetBackstep J) (jointTargetBackstep_le J))}
-    (hp : U.path = T.path) (hinput : U.input = T.input)
-    (hg : HEq U.geometry T.geometry)
-    (E : PacketEvaluation C T) : PacketEvaluation C U where
-  domain := E.domain
-  domain_open := E.domain_open
-  raw := fun sign α => jointLiftedTransport rfl hinput (E.raw sign α)
-  coverageThreshold := backstepCoverageThreshold T E.coverageThreshold
-  coverage_ready := by
-    rw [hp]
-    exact backstepCoverageThreshold_eventually E.coverage_ready
-  requested_band := fun sign j α hl =>
-    (backstep_admitted hp hg).trans (E.requested_band sign j α hl)
-  lift := E.lift
-  root_lifts := E.root_lifts
-  raw_lift := E.raw_lift
-  background := fun sign j l =>
-    have hroom := congrArg BandRoom.domain (geometry_room_eq hp hg sign j)
-    jointLiftedTransport hroom hinput (E.background sign j l)
-  logarithm := fun sign j l =>
-    have hroom := congrArg BandRoom.domain (geometry_room_eq hp hg sign j)
-    jointLiftedTransport hroom hinput (E.logarithm sign j l)
-  background_lift := E.background_lift
-  logarithm_lift := E.logarithm_lift
-  background_identity := by
-    intro sign j l z hz
-    have hroom := congrArg BandRoom.domain (geometry_room_eq hp hg sign j)
-    have hzT : z ∈ (T.geometry.room sign j).domain := by rwa [← hroom]
-    have hbg := E.background_identity sign j l z hzT
-    have hdet := geometry_determination_background_eq hp hg sign j l z
-    exact hbg.trans hdet.symm
-  logarithm_identity := by
-    intro sign j l z hz
-    have hroom := congrArg BandRoom.domain (geometry_room_eq hp hg sign j)
-    have hzT : z ∈ (T.geometry.room sign j).domain := by rwa [← hroom]
-    have hlog := E.logarithm_identity sign j l z hzT
-    have hdet := geometry_determination_logarithm_eq hp hg sign j l z
-    exact hlog.trans (hdet.symm)
-  backgroundRawDomain := E.backgroundRawDomain
-  backgroundRawDomain_open := E.backgroundRawDomain_open
-  backgroundRaw := fun l sign α =>
-    jointLiftedTransport rfl hinput (E.backgroundRaw l sign α)
-  backgroundRaw_lift := E.backgroundRaw_lift
-  terminalLift := E.terminalLift
-  raw_terminal_lift := E.raw_terminal_lift
-  backgroundRaw_terminal_lift := E.backgroundRaw_terminal_lift
-  background_zero_prefix := by
-    intro l sign j
-    have hroom := congrArg BandRoom.domain (geometry_room_eq hp hg sign j)
-    rw [hroom]
-    exact E.background_zero_prefix l sign j
-  background_zero_value := by
-    intro l sign j word z hz
-    have hroom := congrArg BandRoom.domain (geometry_room_eq hp hg sign j)
-    have hzT : z ∈ (T.geometry.room sign j).domain := by rwa [← hroom]
-    exact E.background_zero_value l sign j word z hzT
-  requested_domains := by
-    intro u hu ho
-    have h := E.requested_domains u hu ho
-    cases hn : u.backgroundNode <;> simp only [hn] at h ⊢ <;>
-      exact (backstep_admitted hp hg).trans h
-  cutoffDomain := E.cutoffDomain
-  cutoff := fun c => jointLiftedTransport rfl hinput (E.cutoff c)
 
 /-- The selected backstep is unchanged, so the enlarged family uses the
 original evaluations on the same tests. Source: 03-separation.tex:91–112,1335–1374. -/
@@ -683,165 +487,5 @@ def rootEnlargedRaised {D : PacketData C}
     J.sideWeight En.side_weight_bound J.epsilon J.epsilon_positive
     En.epsilon_fixed En.hlabel En.hzeroth En.hfirst En.hsideweight
     En.hjetorder
-
-/-- Chosen-proxy goodness on the enlarged family: narrowing start before
-the anchor, backstep eligibility, the fractional proxy-`x` bound at every
-search-selected column, and the remaining shape fields (barrier regularity,
-height bounds, frontier) for that same proxy. This is the consumer-side
-joint form of the proxy repair: a good constructed proxy cannot be
-substituted into properties of an opaquely chosen one.
-Source: 03-separation.tex:321–433,807–817,888–898. -/
-structure JointProxyGoodness {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} {J : RootJointFamily S}
-    (En : RootEnlargedFamily J)
-    (P : RootAnalyticPackage (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2) where
-  narrow_start : ∀ q, (P.proxy.narrowing q).geometry.commonStart <
-    ((jointEnlargeFamily J).test q).workingAnchor
-  eligible : ∀ q, ((jointEnlargeFamily J).test q).BackstepEligible
-    P.growth.far.threshold
-  fraction : ∀ (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P),
-    ∀ q, ∃ ρ : ℝ, ρ < 1 ∧
-      sSup (leftProxyHeights P.proxy q (rootColumn search q)) ≤
-        ρ * P.proxy.x q (((jointEnlargeFamily J).test q).workingAnchor) ∧
-      0 < P.proxy.x q (((jointEnlargeFamily J).test q).workingAnchor)
-  barrier_regular : ∀ (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P) (q : ℕ),
-    DiffContOnCl ℂ (P.proxy.barrier q)
-      (P.proxy.domain q ∩ {w : ℂ | rootColumn search q < w.re})
-  heights_bounded : ∀ (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P) (q : ℕ),
-    BddAbove (leftProxyHeights P.proxy q (rootColumn search q))
-  heights_nonempty : ∀ (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P) (q : ℕ),
-    (leftProxyHeights P.proxy q (rootColumn search q)).Nonempty
-  height_nonnegative : ∀ (search : FirstBandColumnSearch
-      (jointEnlargeFamily J) (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P)
-      (q : ℕ),
-    0 ≤ sSup (leftProxyHeights P.proxy q (rootColumn search q))
-  frontier : ∀ (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P) (q : ℕ)
-      (z : ℂ),
-    z ∈ frontier (P.proxy.domain q ∩
-      {w : ℂ | rootColumn search q < w.re}) →
-      z.re = rootColumn search q ∨ P.proxy.x q z = 0
-
-/-- With the narrowing-start clause, each anchor lies in the narrowed true
-coupled domain.
-Source: ForwardEligibility.lean:140; 03-separation.tex:807–817. -/
-theorem joint_narrowed_of_goodness {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} {J : RootJointFamily S}
-    {En : RootEnlargedFamily J}
-    {P : RootAnalyticPackage (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2}
-    (G : JointProxyGoodness En P) (q : ℕ) :
-    ((((jointEnlargeFamily J).test q).workingAnchor : ℝ) : ℂ) ∈
-      coupledDomain ((P.proxy.narrowing q).geometry) true C.firstBand :=
-  real_mem_coupled_domain _ true C.firstBand _ (G.narrow_start q)
-
-/-- With the fractional height clause at the search-selected column, the
-strict left-height inequality holds.
-Source: 03-separation.tex:888–898. -/
-theorem joint_beyond_of_goodness {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} {J : RootJointFamily S}
-    {En : RootEnlargedFamily J}
-    {P : RootAnalyticPackage (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2}
-    (G : JointProxyGoodness En P)
-    (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P)
-    (q : ℕ) :
-    sSup (leftProxyHeights P.proxy q (rootColumn search q)) <
-      P.proxy.x q ((((jointEnlargeFamily J).test q).workingAnchor : ℝ)) := by
-  obtain ⟨ρ, hρ, hle, hpos⟩ := G.fraction search q
-  have hlt : ρ * P.proxy.x q
-      (((jointEnlargeFamily J).test q).workingAnchor) <
-      1 * P.proxy.x q
-        (((jointEnlargeFamily J).test q).workingAnchor) :=
-    mul_lt_mul_of_pos_right hρ hpos
-  rw [one_mul] at hlt
-  exact lt_of_le_of_lt hle hlt
-
-/-- With the eligibility clause, forward readiness holds on every placed
-column, through the proved reduction.
-Source: 03-separation.tex:807–817. -/
-theorem joint_ready_forward_of_goodness {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} {J : RootJointFamily S}
-    {En : RootEnlargedFamily J}
-    {P : RootAnalyticPackage (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2}
-    (G : JointProxyGoodness En P) (column : ℕ → ℝ)
-    (hplace : ∀ q, ((jointEnlargeFamily J).test q).workingAnchor -
-      (J.Rq.withBackstep (jointTargetBackstep J)
-        (jointTargetBackstep_le J)).backstep ≤ column q) :
-    ∀ q u, column q ≤ u →
-      P.growth.far.threshold.Ready ((jointEnlargeFamily J).test q).path u :=
-  shape_ready_forward_of_eligible (A := jointEnlargeFamily J)
-    (E := jointEnlargeEvals J) (hp := C.firstBand_zero)
-    (B := (rootEnlargedRaised En).1)
-    (U := (rootEnlargedRaised En).2) (P := P) column hplace
-    (fun q => G.eligible q)
-
-/-- The column search from the cleared backstep and eligibility: the gap
-is the post-constants backstep choice, and readiness on the fixed window
-follows from the eligible ray.
-Source: 03-separation.tex:807–817,1335–1374. -/
-theorem jointSearchOfGoodness {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} {J : RootJointFamily S}
-    {En : RootEnlargedFamily J}
-    {P : RootAnalyticPackage (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2}
-    (G : JointProxyGoodness En P) :
-    FirstBandColumnSearch (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2 P where
-  gap := ⟨J.rateConstant, J.rateConstant_positive, En.rate_bound, En.backstep_cleared⟩
-  readiness := fun q u hu => by
-    rw [Set.mem_Icc] at hu
-    exact (G.eligible q).2 u (by linarith [hu.1])
-
-/-- The column shape from the same proxy: barrier, heights and frontier
-are the chosen-proxy remainder, and forward readiness follows from
-eligibility on the search-selected column.
-Source: 03-separation.tex:807–817. -/
-theorem jointShapeOfGoodness {D : PacketData C}
-    {targets : PacketTargets C (D.plan (rootRequest D)).working}
-    {S : RootAnchorSupply D targets} {J : RootJointFamily S}
-    {En : RootEnlargedFamily J}
-    {P : RootAnalyticPackage (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2}
-    (search : FirstBandColumnSearch (jointEnlargeFamily J)
-      (jointEnlargeEvals J) C.firstBand_zero
-      (rootEnlargedRaised En).1 (rootEnlargedRaised En).2 P)
-    (G : JointProxyGoodness En P) :
-    FirstBandColumnShape (jointEnlargeFamily J) (jointEnlargeEvals J)
-      C.firstBand_zero (rootEnlargedRaised En).1
-      (rootEnlargedRaised En).2 P (rootColumn search) where
-  barrier_regular := G.barrier_regular search
-  ready_forward := joint_ready_forward_of_goodness G (rootColumn search)
-    (fun q => by linarith [(rootColumn_spec search q).1.1])
-  heights_bounded := G.heights_bounded search
-  heights_nonempty := G.heights_nonempty search
-  height_nonnegative := G.height_nonnegative search
-  frontier := G.frontier search
 
 end Hilbert16.RootTargets

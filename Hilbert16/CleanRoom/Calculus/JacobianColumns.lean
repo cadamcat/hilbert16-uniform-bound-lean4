@@ -1,8 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.CleanRoom.Calculus.ComplexUnknownJacobian
+import Hilbert16.ImplicitRoots.RealBranch
 /-! # Operator bounds from independent real and imaginary partials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -49,41 +48,5 @@ theorem unknownJacobian_norm_le_of_columns {q : ℕ} (L : ComplexSpace q →L[�
       norm_sum_le _ _
     _ ≤ ∑ _ : Fin q, 2 * (ε * ‖x‖) := Finset.sum_le_sum fun j _ => bound j
     _ = 2 * q * ε * ‖x‖ := by simp; ring
-
-/-- Fix one componentwise accuracy before testing the old equations.
-It pays the same contraction margin at every member where the old
-independent partials satisfy that accuracy.
-Source: `04-calculus.tex:825–855,889–906`. -/
-theorem unknownJacobian_component_margin {q : ℕ} (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ D : ComplexSpace q →L[ℝ] ComplexSpace q,
-      (∀ j, ‖(J.toContinuousLinearMap - D) (Pi.single j (1 : ℂ))‖ ≤ ε) →
-      (∀ j, ‖(J.toContinuousLinearMap - D) (Pi.single j Complex.I)‖ ≤ ε) →
-      ‖ContinuousLinearMap.id ℝ (ComplexSpace q) - J.symm.toContinuousLinearMap.comp D‖ ≤ (1 / 2 : ℝ) := by
-  let K := ‖J.symm.toContinuousLinearMap‖
-  let ε := (1 / 2 : ℝ) / ((K + 1) * (2 * q + 1))
-  have K_nonneg : 0 ≤ K := norm_nonneg _
-  have divisor_pos : 0 < (K + 1) * (2 * (q : ℝ) + 1) := by positivity
-  have ε_pos : 0 < ε := div_pos (by norm_num) divisor_pos
-  refine ⟨ε, ε_pos, fun D real imaginary => ?_⟩
-  have identity : ContinuousLinearMap.id ℝ (ComplexSpace q) - J.symm.toContinuousLinearMap.comp D =
-      J.symm.toContinuousLinearMap.comp (J.toContinuousLinearMap - D) := by
-    apply ContinuousLinearMap.ext
-    intro x
-    change x - J.symm (D x) = J.symm (J x - D x)
-    simp
-  rw [identity]
-  calc
-    _ ≤ K * ‖J.toContinuousLinearMap - D‖ := ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ K * (2 * q * ε) := by
-      exact mul_le_mul_of_nonneg_left (unknownJacobian_norm_le_of_columns _ ε_pos.le real imaginary) K_nonneg
-    _ ≤ (K + 1) * ((2 * q + 1) * ε) := by
-      refine mul_le_mul (le_add_of_nonneg_right zero_le_one) ?_ (by positivity) (by positivity)
-      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) ε_pos.le
-    _ = (1 / 2 : ℝ) := by
-      unfold ε
-      field_simp [show K + 1 ≠ 0 by positivity, show 2 * (q : ℝ) + 1 ≠ 0 by positivity]
-
-#print axioms unknownJacobian_norm_le_of_columns
-#print axioms unknownJacobian_component_margin
 
 end Hilbert16.CleanRoom

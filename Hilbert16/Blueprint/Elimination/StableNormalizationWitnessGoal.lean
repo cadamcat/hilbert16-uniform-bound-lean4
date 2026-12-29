@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFieldAt
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # A stable normalization for zero forcing -/
 
 namespace Hilbert16.Blueprint.Elimination

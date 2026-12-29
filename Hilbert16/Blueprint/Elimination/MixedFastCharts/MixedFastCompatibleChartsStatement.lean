@@ -1,8 +1,6 @@
 import Mathlib.Util.TermReduce
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # The statement of `mixed_fast_compatible_charts`

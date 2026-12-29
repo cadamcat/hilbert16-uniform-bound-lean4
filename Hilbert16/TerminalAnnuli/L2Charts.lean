@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.EndpointIntegrals.EndpointIdentities
 import Hilbert16.TerminalAnnuli.L2Orientation
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Atlas chart selection for actual subarcs
 
@@ -46,7 +39,5 @@ theorem subarc_charts (C : LogChartAtlas P)
     exact hi
   · rw [rightPt_letter, rightEndpoint_endpointPair]
     exact hj
-
-#print axioms subarc_charts
 
 end Hilbert16.TerminalAnnuli

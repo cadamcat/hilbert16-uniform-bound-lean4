@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.NearestCharts
 import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PolynomialRoots
+import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
 /-! # Finite nearest-pole subdivisions across all regular clock bands -/
 
 noncomputable section
@@ -134,9 +123,5 @@ theorem polePieceSubdivision_piece_cast {d a : ℕ} {A : PolynomialFieldFamily d
       (Fin.cast (polePieceSubdivision_count P F hnonzero).symm k) = poleSubdivisionPiece P F k := by
   unfold polePieceSubdivision
   rfl
-
-#print axioms polePieceSubdivision_piece_cast
-#print axioms regularPoleBandCenters
-#print axioms polePieceSubdivision
 
 end Hilbert16.ScalarSubdivision

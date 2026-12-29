@@ -1,36 +1,10 @@
-import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.FormalDefs
-import Hilbert16.AdditiveB.FormalParts
 import Hilbert16.AdditiveB.LateralDefs
-import Hilbert16.AdditiveB.MajorantDefs
+import Hilbert16.AdditiveB.Pending.ResidualFieldCauchy
+import Hilbert16.AdditiveB.FormalParts
 import Hilbert16.AdditiveB.Pending.DerivDoubledBall
 import Hilbert16.AdditiveB.Pending.FormalTaylorPure
 import Hilbert16.AdditiveB.Pending.MajorantComposition
 import Hilbert16.AdditiveB.Pending.MajorantEvalClosed
-import Hilbert16.AdditiveB.Pending.ResidualFieldCauchy
-import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Uniform bounds of the formal defects on small disks of `h` -/
 
 noncomputable section
@@ -363,16 +337,6 @@ private lemma ringFastPolynomial_coeff {R : Type*} [CommSemiring R] {n : ℕ}
       rw [hsum] at hμN
       exact hN hμN
     simp [hnot]
-
-private lemma ringFastPolynomial_coeff_of_degree_le {R : Type*} [CommSemiring R] {n : ℕ}
-    (N : ℕ) (c : (Fin n → ℕ) → R) (e : Fin n → ℕ)
-    (he : additiveFastDegree e ≤ N) :
-    (ringFastPolynomial N c).coeff (Finsupp.equivFunOnFinite.symm e) = c e := by
-  rw [ringFastPolynomial_coeff]
-  have h : (∑ i, (Finsupp.equivFunOnFinite.symm e) i) ≤ N := by
-    simpa [additiveFastDegree] using he
-  simp only [h, ↓reduceIte]
-  rfl
 
 private lemma eval₂Hom_fastLast_monomial_ring {R : Type*} [CommRing R] {n : ℕ}
     (P : MvPolynomial (Fin n) R) (ν : Fin (n + 1) →₀ ℕ) (c : R) :
@@ -2746,7 +2710,6 @@ private lemma norm_residualFormalDriftConvolution_uniform {S : AdditiveBSpec}
         MvPolynomial.eval y (U * U) / f ^ additiveFastDegree μ := hconv'
     _ ≤ Z ^ 2 / f ^ additiveFastDegree μ := hdiv
     _ = Z ^ 2 * (f⁻¹) ^ additiveFastDegree μ := by rw [div_eq_mul_inv, inv_pow]
-
 
 /-- On the doubled formal box, for every order `J ≥ 1` and `‖h‖ ≤ 1 / (K₂ J)`, the transport defect
 of the truncated formal transformation at every imbalanced index of a request's block, and the

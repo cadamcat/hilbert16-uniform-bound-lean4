@@ -1,10 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantAnalytic
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantReal
-import Hilbert16.PackageProofs.PathEstimates.Construction.TaylorPoly
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply

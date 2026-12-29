@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.RawRules
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRing
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The coefficient operations below a fixed prefix
 
 An earlier Euler derivative of a remaining array is zero. Only
@@ -15,7 +8,6 @@ The input to each Taylor collision and each inverse is sliced at
 the current node before differentiating.
 Source: `04-calculus.tex:245–306,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -109,8 +101,5 @@ theorem tailRing_D (scalar : ∀ c i, ρ.scalar c ∈ D i)
           rw [atJ, Complex.ofReal_zero, map_zero, zero_mul]
       rw [zero, zero_mul]
       exact (tailRing m s H D).zero_mem
-
-#print axioms PrefixAt.slice
-#print axioms tailRing_D
 
 end Hilbert16.CleanRoom.Series

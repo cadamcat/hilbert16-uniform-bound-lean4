@@ -1,22 +1,10 @@
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.DampedMixed.Domain
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
 import Hilbert16.RawPackets.CanonicalLibraryConcretePlanSources
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedField
 /-! # Actual damped mixed source rooms from the proved canonical factories -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.BoxKernels Hilbert16.TerminalAnnuli
@@ -57,26 +45,5 @@ def MixedDampedMiddleSource.primitive {S : MixedSpec} (Q : MixedDampedMiddleSour
     library := Q.library
     state_room := Q.room.stateRoom
     working_room := mixed_damped_numerical_working_room Q.room Q.damped }
-
-/-- The proved mixed tree, convolution and fast-chart factories construct
-one damped kernel with sources on its actual canonical library. No source
-or library is supplied as an input.
-Source: 08-mixed.tex:54–65,209–1423; 10-terminal.tex:973–1029. -/
-theorem mixed_damped_middle_source_exists (S : MixedSpec) (hdamp : S.damped = true) :
-    Nonempty (MixedDampedMiddleSource S) := by
-  obtain ⟨B,hB⟩ := mixed_library_family_with_concretePlanSources S
-  obtain ⟨M,ha,hi,hp⟩ := DampedRoom.exists_le (S.damped_center hdamp) B.amplitude
-    (min B.inputRadius (S.stateRadius/2)) (min B.parameterRadius (S.parameterRadius/2))
-    B.amplitude_positive (lt_min B.input_positive (half_pos S.stateRadius_positive))
-    ((min_le_right _ _).trans_lt (half_lt_self S.stateRadius_positive))
-    (lt_min B.parameter_positive (half_pos S.parameterRadius_positive))
-    ((min_le_right _ _).trans_lt (half_lt_self S.parameterRadius_positive))
-  obtain ⟨L,hL⟩ := hB _ M.kernel (M.certificate hdamp)
-    ⟨ha,by change M.inRad ≤ B.inputRadius; rw [hi]; exact min_le_left _ _,
-      by change M.pSlack ≤ B.parameterRadius; rw [hp]; exact min_le_left _ _⟩
-  exact ⟨⟨hdamp,M,L,hL.cohortSources⟩⟩
-
-theorem MixedDampedMiddleSource.primitive_sources {S : MixedSpec} (Q : MixedDampedMiddleSource S) :
-    PrimitiveLibraryChartCohortSources Q.primitive.library := Q.sources
 
 end Hilbert16.RawPackets

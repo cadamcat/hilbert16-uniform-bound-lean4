@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CoupledFamilyAssembly
 import Hilbert16.Separation.Pending.CoupledFamilyConstants
 /-!
 # The coupled family of finitely many packets
@@ -40,10 +32,5 @@ def familyOfPackets [Finite ι] (B : DifferentiatedPacketBounds A E)
     (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec h))).2.2.2.2.2.1
     (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec h))).2.2.2.2.2.2.1
     (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec h))).2.2.2.2.2.2.2
-
-/-- The family's bounds and packets are the given ones. -/
-theorem familyOfPackets_packet [Finite ι] (B : DifferentiatedPacketBounds A E)
-    (packet : ∀ i sign, CoupledPacket (E i) sign p ell B.threshold) (i : ι) (sign : Bool) :
-    (familyOfPackets B packet).packet i sign = packet i sign := rfl
 
 end Hilbert16.Separation

@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnalyticKernels
 import Hilbert16.TerminalModels.ClockUniqueness
 /-! # Identification of actual scalar kernel transfers by uniqueness -/
@@ -44,7 +42,5 @@ theorem scalar_kernel_transfer_eq {a : ℕ} (K : ScalarKernel a)
   have hend : z 1 = K.solution p 1 := congrArg Prod.snd heq
   rw [K.transfer_identity p hp]
   exact hend.symm
-
-#print axioms scalar_kernel_transfer_eq
 
 end Hilbert16.TerminalModels

@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.ReadyCutsMargin
 /-!
 # Forward cuts a bounded distance after the working anchors
@@ -81,28 +74,5 @@ theorem exists_coupled_ready_cuts_bounded_window (Q : CoupledQuantitativeControl
       · rw [max_eq_left hle']
         exact le_trans (by linarith) (le_max_left _ _)
   linarith
-
-/-- At a positive depth, ready cuts above a floor with half-unit start margins whose real starts lie
-within one allowance after the working anchors once these are far.
-Source: 03-separation.tex:91–112,321–433,1380–1392. -/
-theorem exists_coupled_ready_cuts_bounded (Q : CoupledQuantitativeControl G) (hp : 0 < p.val)
-    (base : CoupledFarThreshold G) (cutFloor : ℝ) :
-    ∃ (far : CoupledFarThreshold G) (K T : ℝ),
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ cut start : ℝ,
-        cutFloor ≤ cut ∧ max (A.test i).geometry.commonStart cut + 1 / 2 ≤ start ∧
-        start ≤ max ((A.test i).workingAnchor + K) T ∧
-        (∀ u, cut ≤ u → far.threshold.Ready (A.test i).path u) ∧
-        ((A.test i).BackstepEligible far.threshold →
-          cut = (A.test i).workingAnchor - R.backstep - 1 ∧
-          start < max ((A.test i).workingAnchor - R.backstep)
-            ((A.test i).geometry.commonStart + 1)) := by
-  obtain ⟨far, K, T, hbase, hcuts⟩ := exists_coupled_ready_cuts_bounded_window Q base cutFloor
-  refine ⟨far, K, T, hbase, fun i => ?_⟩
-  obtain ⟨cut, start, h₁, h₂, h₃, h₄, h₅, -⟩ := hcuts i
-  refine ⟨cut, start, h₁, h₂, h₃ hp, h₄, fun h => ?_⟩
-  rw [(A.test i).geometry_backstep,
-    max_eq_right (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 1))]
-  exact h₅ h
 
 end Hilbert16.Separation

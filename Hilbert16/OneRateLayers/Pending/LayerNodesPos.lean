@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.OneRateLayers.LayerRawDefs
 /-!
 # A layer flag map has a node

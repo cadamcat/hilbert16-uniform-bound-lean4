@@ -1,31 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteBoundedJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
-import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
+import Hilbert16.CleanRoom.Calculus.TerminalRatiosClock
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredSourceBaseline
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredLateCutoffClock
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredJoinBounded
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredEarlyCutoffClock
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredEqualCutoffClock
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredJoinBounded
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredJoinCentral
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredLateCutoffClock
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredSourceBaseline
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalRatiosClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.SlopeRatios
-import Hilbert16.Separation.WeightedHeights
 /-! # The measured bounded-slope source ratios
 
 A fixed numerical floor pays the critical sources. The other cutoffs
@@ -34,7 +13,6 @@ weighted cost retains the precision of the active source.
 Source: 03-separation.tex:521–700,1335–1427.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -46,30 +24,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
   {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
   {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-
-/-- The mechanisms whose bounded-slope comparison reads a fixed physical floor. -/
-def BoundedCriticalMechanism (p : Fin m) {j : Fin m} (mechanism : SourceMechanism C j) : Prop :=
-  match mechanism with
-  | .join _ _ => True
-  | .cutoff _ r _ _ _ _ _ =>
-    ∃ child : Fin m, p < child ∧ 0 < F.coefficient r child ∧ ∀ l, l < child → F.coefficient r l = 0
-
-/-- At bounded slope, joins and cutoffs with a later leading child can
-read a prescribed product of precision and baseline multiplier. -/
-def BoundedCriticalSource (G : CoupledFamily A E p ell)
-    (i : ι) (sign : Bool) (q : Fin (G.packet i sign).sourceCount) : Prop :=
-  BoundedCriticalMechanism p ((G.packet i sign).source q).mechanism
-
-/-- The measured floor on the active critical sources of the coupled packet. -/
-def BoundedCriticalSourceFloor (G : CoupledFamily A E p ell) (r : ℝ) : Prop :=
-  ∀ i sign q z, ((G.packet i sign).source q).value z ≠ 0 → BoundedCriticalSource G i sign q →
-    r ≤ ((G.packet i sign).source q).precision * ((G.packet i sign).source q).costLower
-
-/-- The measured floor on the active gluing sources. -/
-def JoinSourceFloor (G : CoupledFamily A E p ell) (r : ℝ) : Prop :=
-  ∀ i sign q z, ((G.packet i sign).source q).value z ≠ 0 →
-    ∀ j, ((G.packet i sign).source q).mechanism.joinIndex = some j →
-      r ≤ ((G.packet i sign).source q).precision * ((G.packet i sign).source q).costLower
 
 /-- The physical floor on sources of the immediately preceding seam. -/
 def PrecedingJoinSourceFloor (G : CoupledFamily A E p ell) (r : ℝ) : Prop :=
@@ -101,15 +55,6 @@ theorem PrecedingJoinSourceFloor.withGain {r gain : ℝ}
   · subst j
     rw [if_neg (lt_irrefl _), one_mul]
     exact paid i sign hp q z active jIndex
-
-theorem BoundedCriticalSourceFloor.joinSourceFloor {d : ℝ} (paid : BoundedCriticalSourceFloor G d) :
-    JoinSourceFloor G d := by
-  intro i sign q z active j hj
-  apply paid i sign q z active
-  unfold BoundedCriticalSource BoundedCriticalMechanism
-  cases hm : ((G.packet i sign).source q).mechanism with
-  | join t ht => trivial
-  | cutoff => simp [hm, SourceMechanism.joinIndex] at hj
 
 private theorem measured_cost_of_far_ratio (B : CoupledProxyFamily G)
     {i : ι} {sign : Bool} {q : Fin (G.packet i sign).sourceCount} {z : ℂ}
@@ -251,56 +196,6 @@ theorem exists_bounded_slope_source_ratio_measured_clockWithin_withOlderGain (G 
     dsimp only [x]
     unfold boundedJoinFactor
     ring
-/-- The measured source ratio when every join already has a fixed floor. -/
-theorem exists_bounded_slope_source_ratio_measured_clockWithin_of_joinFloor (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (far : CoupledFarThreshold G)
-    {v : ℝ} (farClock : ClockValuesAtMost far.threshold v) (proxyClock : ClockValuesAtMost B.far.threshold v)
-    (controlClock : ClockValuesAtMost Q.far.threshold v)
-    (e : ℝ) (he : 0 < e) (heps : ∀ i j, j < p → e ≤ (A.test i).geometry.epsilon j)
-    {d : ℝ} (hd : 0 < d) (paid : JoinSourceFloor G d) :
-    ∀ ρ M : ℝ, 0 < ρ → 0 < M →
-      ∃ H : CoupledFarThreshold G, ClockValuesAtMost H.threshold v ∧
-        (∀ i u, H.threshold.Ready (A.test i).path u → far.threshold.Ready (A.test i).path u) ∧
-        ∀ i sign (hp : 0 < p.val) a,
-          a ∈ precedingFringeTargets B i sign hp → H.threshold.Ready (A.test i).path a.re →
-          precedingSlope (A.test i).path p hp a.re ≤ M →
-          ∀ sourceSign q z, z ∈ coupledDomain (B.narrowing i).geometry sourceSign p →
-            (A.test i).geometry.commonStart + 1 ≤ z.re →
-            ((G.packet i sourceSign).source q).value z ≠ 0 → ρ * B.x i a ≤ B.x i z →
-            boundedSlopeFactor d B.comparison ρ M (∑ j, Q.epsilon j) e *
-              Real.exp (precedingGap (A.test i).path p hp a.re) /
-              precedingGapSpeed (A.test i).path p hp a.re * B.x i z ≤
-                ((G.packet i sourceSign).source q).precision * ((G.packet i sourceSign).source q).cost z :=
-  exists_bounded_slope_source_ratio_measured_clockWithin_withOlderGain G Q B far farClock proxyClock controlClock e he heps hd one_pos
-    (fun _ _ _ _ _ _ h => Real.one_le_exp (by linarith))
-    (fun i sign _ q z active j _ hm => by
-      simpa only [ite_self, one_mul] using paid i sign q z active j hm)
-
-
-/-- The measured ratio on the bounded-slope fringe. -/
-theorem exists_bounded_slope_source_ratio_measured_clockWithin (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (far : CoupledFarThreshold G)
-    {v : ℝ} (farClock : ClockValuesAtMost far.threshold v) (proxyClock : ClockValuesAtMost B.far.threshold v)
-    (controlClock : ClockValuesAtMost Q.far.threshold v)
-    (e : ℝ) (he : 0 < e) (heps : ∀ i j, j < p → e ≤ (A.test i).geometry.epsilon j)
-    {d : ℝ} (hd : 0 < d) (paid : BoundedCriticalSourceFloor G d) :
-    ∀ ρ M : ℝ, 0 < ρ → 0 < M →
-      ∃ H : CoupledFarThreshold G, ClockValuesAtMost H.threshold v ∧
-        (∀ i u, H.threshold.Ready (A.test i).path u → far.threshold.Ready (A.test i).path u) ∧
-        ∀ i sign (hp : 0 < p.val) a,
-          a ∈ precedingFringeTargets B i sign hp → H.threshold.Ready (A.test i).path a.re →
-          precedingSlope (A.test i).path p hp a.re ≤ M →
-          ∀ sourceSign q z, z ∈ coupledDomain (B.narrowing i).geometry sourceSign p →
-            (A.test i).geometry.commonStart + 1 ≤ z.re →
-            ((G.packet i sourceSign).source q).value z ≠ 0 → ρ * B.x i a ≤ B.x i z →
-            boundedSlopeFactor d B.comparison ρ M (∑ j, Q.epsilon j) e *
-              Real.exp (precedingGap (A.test i).path p hp a.re) /
-              precedingGapSpeed (A.test i).path p hp a.re * B.x i z ≤
-                ((G.packet i sourceSign).source q).precision * ((G.packet i sourceSign).source q).cost z :=
-  exists_bounded_slope_source_ratio_measured_clockWithin_of_joinFloor G Q B far farClock proxyClock controlClock e he heps hd paid.joinSourceFloor
-
-#print axioms exists_bounded_slope_source_ratio_measured_clockWithin_withOlderGain
-#print axioms exists_bounded_slope_source_ratio_measured_clockWithin_of_joinFloor
 
 /-- The measured ratio on the bounded-slope central part, with a floor only on gluing sources. -/
 theorem exists_bounded_central_slope_source_ratio_measured_clockWithin_withOlderGain (G : CoupledFamily A E p ell)
@@ -447,58 +342,5 @@ theorem exists_bounded_central_slope_source_ratio_measured_clockWithin_withOlder
     dsimp only [x]
     unfold boundedCentralJoinFactor
     ring
-/-- The measured source ratio when every join already has a fixed floor. -/
-theorem exists_bounded_central_slope_source_ratio_measured_clockWithin_of_joinFloor (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (far : CoupledFarThreshold G)
-    {v : ℝ} (farClock : ClockValuesAtMost far.threshold v) (proxyClock : ClockValuesAtMost B.far.threshold v)
-    (e : ℝ) (he : 0 < e) (heps : ∀ i j, j < p → e ≤ (A.test i).geometry.epsilon j)
-    {d : ℝ} (hd : 0 < d) (paid : JoinSourceFloor G d) :
-    ∀ ρ low high : ℝ, 0 < ρ → 0 < low → low ≤ high →
-      ∃ H : CoupledFarThreshold G, ClockValuesAtMost H.threshold v ∧
-        (∀ i u, H.threshold.Ready (A.test i).path u → far.threshold.Ready (A.test i).path u) ∧
-        ∀ i (hp : 0 < p.val) a, a ∈ centralCoupledTargets B i →
-          H.threshold.Ready (A.test i).path a.re →
-          low ≤ precedingSlope (A.test i).path p hp a.re →
-          precedingSlope (A.test i).path p hp a.re ≤ high →
-          ∀ sourceSign q z, z ∈ coupledDomain (B.narrowing i).geometry sourceSign p →
-            (A.test i).geometry.commonStart + 1 ≤ z.re →
-            ((G.packet i sourceSign).source q).value z ≠ 0 → ρ * B.x i a ≤ B.x i z →
-            boundedCentralSlopeFactor d B.comparison ρ high (∑ j, Q.epsilon j) e *
-              Real.exp (precedingGap (A.test i).path p hp a.re) /
-              precedingGapSpeed (A.test i).path p hp a.re * B.x i z ≤
-                ((G.packet i sourceSign).source q).precision * ((G.packet i sourceSign).source q).cost z :=
-  exists_bounded_central_slope_source_ratio_measured_clockWithin_withOlderGain G Q B far farClock proxyClock e he heps hd one_pos
-    (fun _ _ _ _ _ _ h => Real.one_le_exp (by linarith))
-    (fun i sign _ q z active j _ hm => by
-      simpa only [ite_self, one_mul] using paid i sign q z active j hm)
-
-
-/-- The measured ratio on the bounded-slope central part. -/
-theorem exists_bounded_central_slope_source_ratio_measured_clockWithin (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (B : CoupledProxyFamily G) (far : CoupledFarThreshold G)
-    {v : ℝ} (farClock : ClockValuesAtMost far.threshold v) (proxyClock : ClockValuesAtMost B.far.threshold v)
-    (e : ℝ) (he : 0 < e) (heps : ∀ i j, j < p → e ≤ (A.test i).geometry.epsilon j)
-    {d : ℝ} (hd : 0 < d) (paid : BoundedCriticalSourceFloor G d) :
-    ∀ ρ low high : ℝ, 0 < ρ → 0 < low → low ≤ high →
-      ∃ H : CoupledFarThreshold G, ClockValuesAtMost H.threshold v ∧
-        (∀ i u, H.threshold.Ready (A.test i).path u → far.threshold.Ready (A.test i).path u) ∧
-        ∀ i (hp : 0 < p.val) a, a ∈ centralCoupledTargets B i →
-          H.threshold.Ready (A.test i).path a.re →
-          low ≤ precedingSlope (A.test i).path p hp a.re →
-          precedingSlope (A.test i).path p hp a.re ≤ high →
-          ∀ sourceSign q z, z ∈ coupledDomain (B.narrowing i).geometry sourceSign p →
-            (A.test i).geometry.commonStart + 1 ≤ z.re →
-            ((G.packet i sourceSign).source q).value z ≠ 0 → ρ * B.x i a ≤ B.x i z →
-            boundedCentralSlopeFactor d B.comparison ρ high (∑ j, Q.epsilon j) e *
-              Real.exp (precedingGap (A.test i).path p hp a.re) /
-              precedingGapSpeed (A.test i).path p hp a.re * B.x i z ≤
-                ((G.packet i sourceSign).source q).precision * ((G.packet i sourceSign).source q).cost z :=
-  exists_bounded_central_slope_source_ratio_measured_clockWithin_of_joinFloor G Q B far farClock proxyClock e he heps hd paid.joinSourceFloor
-
-#print axioms exists_bounded_central_slope_source_ratio_measured_clockWithin_withOlderGain
-#print axioms exists_bounded_central_slope_source_ratio_measured_clockWithin_of_joinFloor
-
-#print axioms exists_bounded_slope_source_ratio_measured_clockWithin
-#print axioms exists_bounded_central_slope_source_ratio_measured_clockWithin
 
 end Hilbert16.CleanRoom

@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.FirstBandBarrierDerivative
 import Hilbert16.Separation.HolomorphicProxiesPackage
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.NonfinalProxyFamily
-import Hilbert16.Separation.Pending.DominatedOuterBandControl
 import Hilbert16.Separation.Pending.FinalProxyFamilyControls
-import Hilbert16.Separation.Pending.NonfinalProxyAssembly
 import Hilbert16.Separation.Pending.NonfinalProxyAssemblyControls
 import Hilbert16.Separation.Pending.NonfinalProxyAssemblyMarginControls
 import Hilbert16.Separation.Pending.ProxyNarrowingControlsOfMembers
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 /-!
 # Holomorphic proxies with common narrowing controls
 
@@ -102,5 +87,3 @@ theorem exists_controlled_coupled_proxy_family (G : CoupledFamily A E p ell)
       exact ⟨B, hB, fun _ => hK⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_controlled_coupled_proxy_family

@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolDemands
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeJetsParts
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeSubseq
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.SymbolDemand
+import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolDemands
 /-! # Negative-prefix jets from the values of the derivative packets
 
 The value estimates furnish one rate for the finite derivative request. The
@@ -24,7 +7,6 @@ symbols in the Leibniz terms grow at the preceding scale. The angle converts
 that growth to an arbitrarily small exponent at the join cost, uniformly in
 the family. Source: `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,7 +53,5 @@ theorem negativeChildDecayAfter_of_wordValues (hm : 0 < m) (D : PacketData C)
     (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
   have hmul := mul_le_mul_of_nonneg_right realWithin θpos.le
   nlinarith
-
-#print axioms negativeChildDecayAfter_of_wordValues
 
 end Hilbert16.CleanRoom

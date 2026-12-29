@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.TreeSupportFinite
-import Hilbert16.ExponentialMonomial.TaylorChildren
 import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
+import Hilbert16.ExponentialMonomial.TaylorChildren
+import Hilbert16.ExponentialMonomial.Pending.TreeSupportFinite
 /-!
 # The Taylor tree of an exponential monomial
 
@@ -171,7 +161,5 @@ def taylorTree (C : PacketCore Tag F n b) (γ : Space m) : PacketTree m n b wher
     change leafGerm C sign (leafTerms C γ sign (exponentCoordinates m (exponentOfCoordinates m ν))) = 0
     rw [exponentCoordinates_ofCoordinates, leafTerms_nil_of_not_child C γ sign ν j hj]
     rfl
-
-#print axioms taylorTree
 
 end Hilbert16.ExponentialMonomial

@@ -1,36 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
 import Hilbert16.CleanRoom.Calculus.FringeReads
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OldComparisonJacobian
-import Hilbert16.CleanRoom.Calculus.OldJacobianFromTerminal
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SheetDemands
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.TerminalJacobianColumns
 import Hilbert16.CleanRoom.Calculus.TerminalJets
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Bounds at the terminal depth
 
 At the terminal depth the sources are ordinary coefficients: holomorphic functions of the ordinary coordinates. On a compact set in their
@@ -39,7 +12,6 @@ equations in the unknowns is close to the limiting Jacobian. The terminal sheet 
 compact sets.
 Source: `03-separation.tex:91–98`; `04-calculus.tex:90–109,210–220,407–415,675–687,889–906,943–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -211,9 +183,5 @@ theorem exists_terminal_margin : ∃ r > 0, ∀ sign (w : ComplexSpace ((n + q) 
     exact (le_of_eq (congrArg (fun v => ‖limitJacobian P (Pi.single j (if im then Complex.I else 1)) i - v‖) value)).trans
       ((columns sign).2 w hw i j im)
   exact (margin _ (fun j => column j false) fun j => column j true).le
-
-#print axioms subset_coefficientRoom
-#print axioms exists_leaves_bound
-#print axioms exists_terminal_margin
 
 end Hilbert16.CleanRoom.Series

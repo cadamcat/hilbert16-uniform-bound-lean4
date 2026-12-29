@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.Agreement
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ReferenceLocality
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Chart room predicates depend on the complex test -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -26,21 +12,6 @@ open Hilbert16.Blueprint Hilbert16.OneRateLayers
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : RealFlagCoordinates F n b}
-
-/-- Chart rooms read the complex ordinary value, free path and angular
-geometry. Their membership is independent of the real reference outside the
-ordinary domain. Source: 03-separation.tex:78–112; 04-calculus.tex:108–133. -/
-theorem chartTestRooms_referenceLocal {R S : PacketRequest m n k b}
-    (E : FlagChartExtension C) (T : PacketTest F n b R) (U : PacketTest F n b S)
-    (h : PacketRoomAgreement T U) : ChartTestRooms E T ↔ ChartTestRooms E U := by
-  cases T
-  cases U
-  cases h with
-  | mk hpath hdomain hvalue hstart hwidth hanchor hgeometry =>
-    cases hpath
-    cases hgeometry
-    dsimp only at hvalue
-    simp only [ChartTestRooms, hvalue]
 
 /-- The primitive chart room predicate, before choosing a continuation.
 Source: 04-calculus.tex:108–133. -/
@@ -51,17 +22,6 @@ def chartTestwiseRooms {P : PacketCore Tag F n b} (D : PacketData P)
       D.familyRooms R ι A ↔ ∀ i, ChartTestRooms E (A.test i)) : TestwiseRooms P D where
   room _ T := ChartTestRooms E T
   family_iff := hrooms
-
-/-- The actual primitive chart room constructor is reference-local.
-Source: 03-separation.tex:78–112; 04-calculus.tex:108–133. -/
-theorem chartTestwiseRooms_referenceLocal {P : PacketCore Tag F n b} (D : PacketData P)
-    (E : FlagChartExtension C)
-    (hrooms : ∀ (R : PacketRequest m n k b) (ι : Type)
-      (A : ControlledPacketTests F b (D.plan R).working ι),
-      D.familyRooms R ι A ↔ ∀ i, ChartTestRooms E (A.test i)) :
-    (chartTestwiseRooms D E hrooms).ReferenceLocal := by
-  intro R T U h
-  exact chartTestRooms_referenceLocal E T U h
 
 /-- A controlled chart family uses one side parameter and one vector
 of join angles throughout. The test guards put these within the request

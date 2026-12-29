@@ -1,11 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.GoodPhase
 /-! # The auxiliary good height for an entering-collar sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -137,8 +135,5 @@ theorem initialBand_auxiliary_good_separation
       mul_le_mul tangentGapBound tangentSum (mul_nonneg aPositive.le small.1.le)
         ((sub_nonneg.mpr ag.le).trans tangentGap)
     _ = _ := by ring
-
-#print axioms initialTan_sq_sub_ge_height_gap
-#print axioms initialBand_auxiliary_good_separation
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

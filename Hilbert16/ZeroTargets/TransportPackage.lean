@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ZeroTargets.ChildTransport
 import Hilbert16.ZeroTargets.Pending.TransportFar
 import Hilbert16.ZeroTargets.Pending.TransportRegion
-import Hilbert16.ZeroTargets.SelectedTest
 /-
 Zero subtrees: the child-upgrade transport package.
 
@@ -137,8 +122,6 @@ def childUpgrade_of_childNarrowing {Tag : Type} {m n k : ℕ}
     rw [← samePacketPath_joinCost_eq _ _ I.same_path p z.re] at hb2
     exact hb2
 
-#print axioms childUpgrade_of_childNarrowing
-
 end Hilbert16.ZeroTargets
 
 namespace Hilbert16.Blueprint.Packages
@@ -162,7 +145,5 @@ theorem separation_child_upgrade_transport_proof
     Nonempty (EarlierChildUpgrade G a) := by
   obtain ⟨far, hstarts, hready⟩ := exists_childTransport_far I B upgrade
   exact ⟨childUpgrade_of_childNarrowing I B upgrade zero far hstarts hready⟩
-
-#print axioms separation_child_upgrade_transport_proof
 
 end Hilbert16.Blueprint.Packages

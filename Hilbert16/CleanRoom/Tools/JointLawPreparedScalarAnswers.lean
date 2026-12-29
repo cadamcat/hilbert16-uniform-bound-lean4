@@ -1,21 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
 import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Reserved scalar replies -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -58,24 +47,6 @@ theorem PreparedScalarAnswers.later_background {chart : FamilyCarrier C} {growth
   obtain ⟨a', paid, _, _, fitted⟩ := P.later a Q later
   exact backgroundRoomFits_of_answer (P.background a') paid.refines (fitted fit).1
 
-/-- The selected scalar and all its earlier demands serve at reserve zero. -/
-def scalarAnswers_zero {chart : FamilyCarrier C} {growth : PacketRequest m n k b → ℝ}
-    (S : ScalarAnswers chart Out growth) : PreparedScalarAnswers chart Out growth where
-  Answer := S.Answer
-  working := S.working
-  cuts := S.cuts
-  ordinary := S.ordinary
-  background := S.background
-  later := S.later
-  reserve _ := 0
-  reserve_nonnegative _ := le_rfl
-  reply a ι reference angular carried seed := by
-    let fit := refines_replyReference (S.working a) (reserve := 0) le_rfl
-    let A := reference.weaken fit rfl
-    exact S.reply a ι A
-      (ControlledPacketTests.InAngularRooms.of_refines fit (fun _ => rfl) angular)
-      (CarriedFamily.weaken carried fit (fun _ => rfl)) seed
-
 variable {chart : FamilyCarrier C} {growth : PacketRequest m n k b → ℝ}
   (P : PreparedScalarAnswers chart Out growth)
 
@@ -85,7 +56,5 @@ abbrev PreparedScalarAnswers.admission (a : P.Answer) : PacketRequest m n k b :=
 abbrev PreparedScalarAnswers.reading (a : P.Answer) {ι : Type}
     (B : ControlledPacketTests F b (P.admission a) ι) :=
   B.weaken (refines_replyReference (P.working a) (P.reserve_nonnegative a)) rfl
-
-#print axioms scalarAnswers_zero
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

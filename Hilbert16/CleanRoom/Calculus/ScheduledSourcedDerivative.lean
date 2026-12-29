@@ -1,40 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.RecordedCalculation
-import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraReads
-import Hilbert16.CleanRoom.Calculus.ScheduledAtomStore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeChart
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedStore
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.DerivativeRule
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeChart
 /-! # Reading a real derivative on the extended chart -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -76,7 +48,5 @@ theorem Sourced.derivative (sources : S.Sourced V order)
   obtain ⟨formed⟩ := H.derivative close operands x datum (j, false)
   exact readAtSameProduct input common out formed (core.symm ▸ cut)
     (core.symm ▸ Calculation.derivative_real_identity law j value)
-
-#print axioms Sourced.derivative
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState

@@ -1,43 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
+import Hilbert16.CleanRoom.Calculus.TerminalUpgradeOnTail
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalChildCut
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalOuterShapeClock
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedEarlier
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeOnTail
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingDonor
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.SubtreePrelim
 /-! # Earlier-child estimates on prepared successors
 
 Source: `03-separation.tex:91–112,142–172,1065–1116,1211–1287,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors
@@ -192,7 +161,5 @@ theorem earlierAtWorkingCut
     freeRules zero zero' v0 shift0 (fun i => (same i).2.1) listedParent parentClock proxyClock packetClock (fun j => (inner j).1)
     (fun j => (inner j).2) he (fun i j _ => angles i j) hacoef coeff coupling.coupled.sourcePrecision_positive le_rfl le_rfl
   exact ⟨N + J, Q, upgrade, tail, max_le_max bounds leadBound⟩
-
-#print axioms earlierAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors

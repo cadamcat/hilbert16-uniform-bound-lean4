@@ -1,9 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FramedSimpleRootLinearizerScaled
 /-!
 # Clock coefficient in a framed simple-root state contribution
@@ -81,5 +76,3 @@ theorem exists_framed_simple_root_linearizer_clock
   exact hscale (N.amplitude p * Real.rpow τ (N.clockPower : ℝ))
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root_linearizer_clock

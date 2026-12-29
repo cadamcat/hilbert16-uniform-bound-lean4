@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundSeedOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ExponentialPowerOccurrence
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Literal argument occurrences of a dependent rate difference -/
 
 noncomputable section
@@ -44,11 +39,6 @@ theorem rateArgument_later_occurrence (F : FlagSignature m k) (K : BandChildren 
   refine ⟨⟨q, by simp⟩, by simp, ?_⟩
   simp only [dite_eq_left hlq]
   exact List.mem_map.mpr ⟨(a, σ), hσ, rfl⟩
-
-theorem rateArgument_background_occurrence (F : FlagSignature m k) (K : BandChildren m d) (M : ℝ)
-    (l : Fin m) (a : ℝ) (σ : TaylorTerm m (d + 1))
-    (hσ : (a, σ) ∈ backgroundIncrement K l) : (a, σ) ∈ rateArgument F K M l :=
-  List.mem_append_right _ hσ
 
 /-- Multiplication by the dependent scale adds no raw atlas factor. -/
 theorem rateDifference_exponential_occurrence (F : FlagSignature m k) (K : BandChildren m d)

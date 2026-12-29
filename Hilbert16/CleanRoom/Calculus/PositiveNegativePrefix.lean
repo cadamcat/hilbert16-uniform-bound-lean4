@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCoupledZero
 import Hilbert16.CleanRoom.Calculus.PositiveFreeLeaf
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePoint
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The raw at a prefix from a terminal family at a leaf with that prefix
 
 At a leaf whose exponents vanish from a band `j` to the last band, the coupled piece of band `j` is the raw of band `j`
@@ -30,7 +10,6 @@ negative prefix the leaf is negative for every last exponent, so its subtree is 
 needed: the raws at negative prefixes decay faster than any fixed exponential of the last scale.
 Source: `03-separation.tex:270–294,1128–1209`; `04-calculus.tex:504–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,10 +81,6 @@ theorem terminalIsolation_value_prefix {D : PacketData C} {V : PacketPathSupply 
       (mem_coupledClosedInterior_of_clear _ sign j p room below clear) domain window,
     coupledFormula_prefix_jet later ((I.next.coupled.packet () sign).piece j hj) ⟨room, raw⟩, hfree]
 
-#print axioms eval_coupledFormula_prefix
-#print axioms coupledFormula_prefix_jet
-#print axioms terminalIsolation_value_prefix
-
 /-- Along points of the inner terminal domains of a terminal family at a leaf whose exponents vanish from a band `j` to
 the last band, with last exponent `a`, placed in the room of band `j` at or below the inner edge of its collar and clear
 of the collar of band `j - 1`, the raws of band `j` at the prefix of the leaf are eventually at most `M exp (-a Re Z_p)`
@@ -133,8 +108,6 @@ theorem exists_raw_le_of_prefix {D : PacketData C} {V : PacketPathSupply C D} {p
       rw [selects q]
       exact terminalIsolation_value_prefix (T.isolated q) sign hj later (room q) (below q) (clear q) (coupled q)
         (window q) (raw q))⟩
-
-#print axioms exists_raw_le_of_prefix
 
 /-- The coupled formula of band `j` at a leaf whose exponents from `j` to `p` are one entry `a` at a band `r` with
 `j ≤ r < p` is the raw of band `j` at the prefix of the leaf times `exp (a exp L_r)`. -/
@@ -244,52 +217,5 @@ theorem exists_raw_le_of_prefix_single {D : PacketData C} {V : PacketPathSupply 
       rw [selects q]
       exact terminalIsolation_value_prefix_single (T.isolated q) sign hjr hrp later (room q) (below q) (clear q)
         (coupled q) (window q) (raw q))⟩
-
-#print axioms eval_coupledFormula_prefix_single
-#print axioms coupledFormula_prefix_single_jet
-#print axioms terminalIsolation_value_prefix_single
-#print axioms exists_raw_le_of_prefix_single
-
-/-- An exponent whose first nonzero coordinate is negative has a zero coefficient in a positive packet. -/
-theorem coeff_eq_zero_of_first_negative (positive : C.tree.array.IsPositive) (sign : Bool)
-    (ν : Retest.FlagExponent m) (r : Fin m) (zeros : ∀ i < r, exponentCoordinates m ν i = 0)
-    (negative : exponentCoordinates m ν r < 0) : (C.tree.array sign).coeff ν = 0 := by
-  have lower := exponentOfCoordinates_lt_of_first_difference (exponentCoordinates m ν) 0 r
-    (fun i hi => by rw [zeros i hi, Pi.zero_apply]) (by rw [Pi.zero_apply]; exact negative)
-  exact positive sign ν (by simpa only [exponentOfCoordinates_coordinates, exponentOfCoordinates_zero] using lower)
-
-/-- In a positive packet, every earlier child of a leaf whose first nonzero coordinate is negative has a zero
-subtree: below that coordinate the earlier children are negative children of zero prefixes, and from it on the prefix
-is already negative. Source: `04-calculus.tex:494–537`. -/
-theorem earlier_zeroSubtree_of_first_negative (positive : C.tree.array.IsPositive) {ν : Retest.FlagExponent m}
-    (r : Fin m) (zeros : ∀ i < r, exponentCoordinates m ν i = 0) (negative : exponentCoordinates m ν r < 0)
-    (p : Fin m) (a : ℝ) (ha : a < exponentCoordinates m ν p) :
-    ZeroSubtree C.tree (PacketLabel.child p (prefixCoefficients (exponentCoordinates m ν) p) a) := by
-  intro sign ν' extension
-  set e := exponentCoordinates m ν with he
-  have coord : ∀ i : Fin m, i < p → exponentCoordinates m ν' i = e i := fun i hi => by
-    have hi' : i.val < p.val := hi
-    have member := extension (⟨i.val, by omega⟩ : Fin (p.val + 1))
-    change exponentCoordinates m ν' i =
-      (Fin.snoc (prefixCoefficients e p) a : Space (p.val + 1)) ((⟨i.val, hi'⟩ : Fin p.val).castSucc) at member
-    rw [Fin.snoc_castSucc] at member
-    exact member
-  have coordp : exponentCoordinates m ν' p = a := by
-    have active := extension (Fin.last p.val)
-    change exponentCoordinates m ν' p = (Fin.snoc (prefixCoefficients e p) a : Space (p.val + 1))
-      (Fin.last p.val) at active
-    rw [Fin.snoc_last] at active
-    exact active
-  rcases lt_trichotomy r p with hrp | rfl | hpr
-  · exact coeff_eq_zero_of_first_negative positive sign ν' r
-      (fun i hi => (coord i (lt_trans hi hrp)).trans (zeros i hi)) (by rw [coord r hrp]; exact negative)
-  · exact coeff_eq_zero_of_first_negative positive sign ν' r (fun i hi => (coord i hi).trans (zeros i hi))
-      (by rw [coordp]; linarith)
-  · exact coeff_eq_zero_of_first_negative positive sign ν' p
-      (fun i hi => (coord i hi).trans (zeros i (lt_trans hi hpr)))
-      (by rw [coordp]; have := zeros p hpr; linarith)
-
-#print axioms coeff_eq_zero_of_first_negative
-#print axioms earlier_zeroSubtree_of_first_negative
 
 end Hilbert16.CleanRoom

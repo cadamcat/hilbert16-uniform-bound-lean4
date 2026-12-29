@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # Openness, star shape and monotonicity of a lateral polygon -/
 
 noncomputable section

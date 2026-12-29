@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.Pending.FlagLogFree
-import Hilbert16.OneRateLayers.Pending.FlagLogUnique
 import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
 /-! # Initial chart evaluations on rebuilt angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -30,28 +20,6 @@ private theorem ordinaryPart_input (T : PacketTest F n b R) (z : ℂ) :
   funext j
   simp [complexOrdinaryPart, PacketTest.input]
 
-private theorem sameFreeInput (free : U.path.freeLog = T.path.freeLog) (z : ℂ)
-    (l : Fin k) : U.input z (Fin.natAdd n l) = T.input z (Fin.natAdd n l) := by
-  simp [PacketTest.input, free]
-
-private theorem freeLogDomain_input (free : U.path.freeLog = T.path.freeLog)
-    (tag : FlagLift F) (z : ℂ) :
-    U.input z ∈ flagFreeLogDomain tag ↔ T.input z ∈ flagFreeLogDomain tag := by
-  have coord := sameFreeInput free z
-  cases tag with
-  | none =>
-    change (∀ l, U.input z (Fin.natAdd n l) ∈ Complex.slitPlane) ↔
-      (∀ l, T.input z (Fin.natAdd n l) ∈ Complex.slitPlane)
-    simp only [coord]
-  | some old =>
-    simp only [flagFreeLogDomain, mem_ofPred_eq, pathSlowCoordinate, coord]
-
-private theorem freeLog_input (free : U.path.freeLog = T.path.freeLog)
-    (tag : FlagLift F) (z : ℂ) :
-    flagFreeLog tag (U.input z) = flagFreeLog tag (T.input z) := by
-  funext l
-  cases tag <;> simp only [flagFreeLog, pathSlowCoordinate, sameFreeInput free z]
-
 /-- A tag covers a band when it recovers the selected free logarithms on
 the whole room. The condition concerns only the independent free inputs.
 Source: 03-separation.tex:106–109; 04-calculus.tex:141–173. -/
@@ -59,38 +27,6 @@ def InitialChartBandTagValid (U : PacketTest F n b Q) (sign : Bool) (j : Fin m)
     (tag : FlagLift F) : Prop :=
   ∀ z ∈ (U.geometry.room sign j).domain,
     U.input z ∈ flagFreeLogDomain tag ∧ flagFreeLog tag (U.input z) = U.path.freeLog z
-
-/-- In a rebuilt band, the old tag still recovers the free logarithms
-wherever the original band covered the same parameter.
-Source: 03-separation.tex:106–109; 04-calculus.tex:141–173,663–674. -/
-theorem initialChart_retainedBandTag
-    (seed : PacketFlagEvaluation Core T) (free : U.path.freeLog = T.path.freeLog)
-    (sign : Bool) (j : Fin m)
-    (inside : (U.geometry.room sign j).domain ⊆ (T.geometry.room sign j).domain) :
-    InitialChartBandTagValid U sign j (seed.lift sign j) := by
-  intro z newRoom
-  have oldRoom := inside newRoom
-  have oldLog (l : Fin m) :
-      T.input z ∈ flagLogDomain E (seed.lift sign j) ∧
-        flagLogarithms E (seed.lift sign j) (T.input z) l =
-          (T.geometry.determination sign j).logarithm l z := by
-    obtain ⟨W, rep, _, hzW, htag, hlocal⟩ :=
-      (seed.logarithm sign j l).locally_represented z oldRoom
-    have hrep : rep = seed.lift sign j := htag.trans (seed.logarithm_lift sign j l)
-    obtain ⟨hdom, hvalue⟩ := hlocal z ⟨hzW, oldRoom⟩
-    change T.input z ∈ flagLogDomain E rep at hdom
-    have hzero := hvalue []
-    change (seed.logarithm sign j l).jet [] z = flagLogarithms E rep (T.input z) l at hzero
-    subst rep
-    exact ⟨hdom, hzero.symm.trans (seed.logarithm_identity sign j l z oldRoom)⟩
-  refine ⟨(freeLogDomain_input free _ z).2 (oldLog ⟨0, hm⟩).1.1, ?_⟩
-  rw [freeLog_input free _ z, free]
-  funext l
-  have hl := (oldLog (F.freeNode l)).2
-  unfold flagLogarithms at hl
-  rw [flagLogVector_free] at hl
-  exact hl.trans ((T.geometry.determination sign j).free_identity z
-    (T.geometry.domain_inside sign j oldRoom) l)
 
 private theorem bandLogarithms_at_tag (rooms : ChartTestRooms E U)
     (chart : Q.ordinary.larger ⊆ E.domain) (sign : Bool) (j : Fin m) (tag : FlagLift F)
@@ -158,20 +94,5 @@ def initialChart_flagEvaluationAt (tags : Bool → Fin m → FlagLift F)
   change (flagBackgroundRaw E l ⟨j.castSucc, 0⟩).value (tags sign j) (U.input z) = _
   rw [FlagRawJet.flagBackgroundRaw_zero, ordinaryPart_input]
   exact (rooms.1 sign j z hz l).symm
-
-/-- Rebuild the full flag seed at the old tags when the new angular rooms
-stay inside the old ones.
-Source: 03-separation.tex:106–109; 04-calculus.tex:108–122,141–173. -/
-def initialChart_retainedFlagEvaluation
-    (seed : PacketFlagEvaluation Core T) (free : U.path.freeLog = T.path.freeLog)
-    (rooms : ChartTestRooms E U) (chart : Q.ordinary.larger ⊆ E.domain)
-    (inside : ∀ sign j, (U.geometry.room sign j).domain ⊆ (T.geometry.room sign j).domain) :
-    PacketFlagEvaluation Core U :=
-  initialChart_flagEvaluationAt seed.lift seed.root_lifts rooms chart
-    (fun sign j => initialChart_retainedBandTag seed free sign j (inside sign j))
-
-#print axioms initialChart_retainedBandTag
-#print axioms initialChart_flagEvaluationAt
-#print axioms initialChart_retainedFlagEvaluation
 
 end Hilbert16.LocalElimination

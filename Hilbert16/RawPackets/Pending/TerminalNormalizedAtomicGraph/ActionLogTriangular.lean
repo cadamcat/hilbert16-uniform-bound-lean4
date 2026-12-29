@@ -3,7 +3,6 @@ import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalFullComposition
 /-! # Triangular regularity of logarithmic action equations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
-import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.FreeColumnCrude
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedNativePathEstimates
 import Hilbert16.CleanRoom.Calculus.ProvisionalMarks
-import Hilbert16.CleanRoom.Calculus.TrialRealColumn
+import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
 import Hilbert16.CleanRoom.Calculus.TrialRealJets
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxDerived
-import Hilbert16.PackageProofs.PathEstimates.Construction.ExponentialJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
-import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
-import Hilbert16.PackageProofs.PathEstimates.LogarithmDefect
 /-! # The path estimates of a smooth determination on a trial path
 
 The real columns and the vertical jets of a determination with a smooth background give the
@@ -29,7 +10,6 @@ jets, its real value and its real first jet, and for a defect which vanishes on 
 Source: `02-flags.tex:352–407,495–552,793–835`; `04-calculus.tex:46–77`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -447,8 +427,5 @@ theorem trialPathEstimates (F : FlagSignature m k) {K M width : ℝ} (hK : 1 ≤
   exact assemble P D start Kx Ex pathStart clockStart rules whole diverges rateDiverges gapDiverges
     (fun u past => col u past (le_max_left _ _))
     (fun u past => real P u (col u past (le_max_right _ _)) (data u past))
-
-#print axioms trialPathEstimates_of_jets
-#print axioms trialPathEstimates
 
 end Hilbert16.CleanRoom

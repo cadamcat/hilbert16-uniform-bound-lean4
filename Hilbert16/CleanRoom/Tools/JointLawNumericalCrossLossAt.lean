@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.RetestTerminalGerms
+import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
 /-! # Numerical cross loss at a fixed comparison cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FrameMaps
@@ -100,5 +91,4 @@ theorem numericalCrossLossAt_mono
       (path_joinCost_nonneg (A.test src.member) src.sign src.band j
         (PacketSourceIndex.mem_room_of_mem_active hz)) (loss.2 j hj z hz (ready z.re cut))
 
-#print axioms numericalCrossLossAt_mono
 end Hilbert16.FrameMaps

@@ -1,23 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ResponseJoinCollars
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
 import Hilbert16.RawPackets.Pending.FrameAtomFlagSeed
+import Hilbert16.CleanRoom.Calculus.ResponseJoinCollars
+import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
+import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
+import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
 /-! # The polynomial state at a continued context request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -63,7 +50,5 @@ theorem PolynomialStateOnContext.of_context_readback
   ⟨concatenatePath path state.path, anchor.trans state.anchor, start.trans state.start,
     state.lifts.trans lift, fun j => (state.angles j).trans (angle j),
     fun sign j u later => (state.good sign j u later).trans (good sign j u (state.start.trans_lt later))⟩
-
-#print axioms PolynomialStateOnContext.of_context_readback
 
 end Hilbert16.CleanRoom.JointGrowth

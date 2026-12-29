@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
 import Hilbert16.Blueprint.Pending.DifferentiatedBoundsStartRestriction
+import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
 import Hilbert16.Blueprint.Pending.LabelGrowthStartRestriction
 import Hilbert16.Blueprint.Pending.PacketEvaluationStartRestriction
-import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.Systems
 /-! # Later angular starts for packet data -/
 
 noncomputable section

@@ -1,12 +1,7 @@
 import Hilbert16.ChartRoomContinuation.InitialCappedLargeVertical
 import Hilbert16.ChartRoomContinuation.InitialCappedVerticalSector
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.VertCalc
 /-! # Finite vertical jets of a cap in the left logarithm's scale -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -52,7 +47,5 @@ theorem initialCap_vertical_polynomial_exists {J K W : ℝ} (realCap : 0 ≤ J) 
     _ ≤ C * left * left ^ power :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left gapBelow nonnegative) (by positivity)
     _ = _ := by rw [pow_succ]; ring
-
-#print axioms initialCap_vertical_polynomial_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

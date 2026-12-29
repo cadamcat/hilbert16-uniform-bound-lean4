@@ -1,45 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticLater
 import Hilbert16.CleanRoom.Calculus.ScheduledFreeSources
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeRegistration
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceLayer
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 /-! # Native sources for an analytic occurrence
 
 For the new output use its frame operand. For a copied entry use
@@ -49,7 +15,6 @@ the entire earlier admission.
 Source: `03-separation.tex:91–112,142–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,223–241,407–432,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -131,8 +96,5 @@ theorem scheduledAnalyticJoinless {ctx : PacketData C} (sources : S.FreeSources 
       subset_rfl, le_rfl, advance.2.1, rfl⟩
   exact Q.hasSource_of_earlier same rfl rfl le_rfl subset_rfl fit
     (register area sub b₀ joins within jet taylor)
-
-#print axioms scheduledAnalyticLocalSources
-#print axioms scheduledAnalyticJoinless
 
 end Hilbert16.CleanRoom.PositiveAnalytic

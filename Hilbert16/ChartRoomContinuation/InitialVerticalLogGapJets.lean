@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
+import Hilbert16.ChartRoomContinuation.InitialVerticalNodeInduction
 import Hilbert16.ChartRoomContinuation.InitialVerticalAdjacentGapStep
 import Hilbert16.ChartRoomContinuation.InitialVerticalGapsFromAdjacent
-import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.ChartRoomContinuation.InitialVerticalNodeInduction
-import Hilbert16.ChartRoomContinuation.InitialVerticalSliceCloseness
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Common vertical jets of logarithms and their differences -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -93,7 +86,5 @@ theorem initialVerticalLogGap_jets_exists {m k : ℕ} {F : FlagSignature m k}
   have degree : gapPower a ≤ power :=
     (Finset.single_le_sum (fun b _ => Nat.zero_le (gapPower b)) (Finset.mem_univ a)).trans (Nat.le_add_left _ _)
   exact bound.mono (budget (gapNonnegative a) constant degree (one.trans (gaps i j after)))
-
-#print axioms initialVerticalLogGap_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

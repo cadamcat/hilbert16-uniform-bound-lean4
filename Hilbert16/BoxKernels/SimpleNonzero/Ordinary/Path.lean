@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.LetterDef
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Room
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.Challenge
-import Hilbert16.TerminalModels.AnalyticKernels
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ScalarKernelUniqueness
-import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableKernel
 /-!
 # Ordinary passages along actual paths of a root branch
 

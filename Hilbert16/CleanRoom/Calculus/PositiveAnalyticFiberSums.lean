@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticExponents
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningAt
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningAt
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitBounds
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
 /-! # Fiber sums of weighted next letters
 
 The weighted next letters over a projected letter are the member's weighted children at that
@@ -21,7 +9,6 @@ the zero prefix the zero child carries weight one. The split constant of a growi
 is controlled by its power of the growth.
 Source: `04-calculus.tex:245–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -141,9 +128,5 @@ theorem splitConstant_le_scale (s r K₀ : ℕ) {ℓ A E M : ℝ} (hℓ : 0 ≤ 
         exact mul_le_mul_of_nonneg_left hpow hℓk
     _ = (s : ℝ) ^ k * ((2 : ℝ) ^ r * (ℓ ^ k * ((2 : ℝ) ^ r * A) ^ k) * (1 + k)) * E ^ K₀ := by
         ring
-
-#print axioms transitionRemainderJet_fiber
-#print axioms transitionRemainderJet_zero_fiber
-#print axioms splitConstant_le_scale
 
 end Hilbert16.CleanRoom.PositiveAnalytic

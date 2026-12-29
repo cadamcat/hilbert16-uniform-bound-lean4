@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.FarProfileBounds
-import Hilbert16.ScalarSubdivision.PhysicalNumeratorCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedNumerators
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedProfileBounds
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
 import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.PreparedProfileBounds
 /-! # A common tolerance for the finite physical far subdivision -/
 
 noncomputable section
@@ -95,23 +76,5 @@ theorem PreparedPoleBand.far_profile_subdivision_above (E : PreparedPoleBand f F
     exact (E.far_pole_profiles_small P hpos c hHpos b x hx.1 l).trans hpole
   · intro l
     exact (hnum c H δ b r x hx l).trans hnumerator
-
-theorem PreparedPoleBand.far_profile_subdivision (E : PreparedPoleBand f F j i earlier)
-    (P : ScalarIdentityPiece A) (hpos : ∀ x ∈ P.region, 0 < (P.coordinate x).2)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ H δ : ℝ, 1 < H ∧ 0 < δ ∧
-      ∀ (c : OpenStratifiedClockCell E.preparation)
-        (b : Fin (Fintype.card (RadiusIndex (F.degree j.val)
-          (max f.totalDegree g.totalDegree))) → Bool),
-        (∃ r, ∀ v ∈ E.preparation.cell c.val, poleBandCoefficients f F j i r v ≠ 0) →
-        ∃ D : ScalarPieceSubdivision (farRadiusPiece _ (E.physicalRadiusFamily P c) H b),
-          ∀ k, ∃ r,
-            D.piece k = dominantNumeratorPiece _ (E.farNumeratorFamily P c H b) δ r ∧
-            ∀ x ∈ (D.piece k).region, E.FarProfilesSmall P c b r ε x := by
-  obtain ⟨H, δ, _, hH, hδ, hD⟩ := E.far_profile_subdivision_above P hpos 0 hε
-  exact ⟨H, δ, hH, hδ, hD⟩
-
-#print axioms PreparedPoleBand.far_profile_subdivision_above
-#print axioms PreparedPoleBand.far_profile_subdivision
 
 end Hilbert16.ScalarSubdivision

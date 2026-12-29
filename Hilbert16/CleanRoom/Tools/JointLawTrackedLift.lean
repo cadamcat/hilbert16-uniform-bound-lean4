@@ -1,52 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.EarlierAnchor
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.FixedLag
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RateGapLevels
-import Hilbert16.CleanRoom.Calculus.RecedingLagAll
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCarriedLater
-import Hilbert16.CleanRoom.Tools.JointLawColumnAgreement
-import Hilbert16.CleanRoom.Tools.JointLawDepthPositive
-import Hilbert16.CleanRoom.Tools.JointLawLiftThinnerFamily
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawServedLiftAnchored
 import Hilbert16.CleanRoom.Tools.JointLawSidePointApart
-import Hilbert16.CleanRoom.Tools.JointLawTrackedLiftPoints
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
+import Hilbert16.CleanRoom.Calculus.FixedLag
+import Hilbert16.CleanRoom.Tools.JointLawLiftThinnerFamily
+import Hilbert16.CleanRoom.Tools.JointLawServedLiftAnchored
+import Hilbert16.CleanRoom.Calculus.RateGapLevels
+import Hilbert16.CleanRoom.Tools.JointLawDepthPositive
 /-! # Tracked lifts through the points of a carried family
 
 The served lift through two points of one vertical line, as the tracked lift reads it, gives for every carried family
@@ -62,7 +23,6 @@ tracked, within the controls, forward ready, and certified at the points.
 Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–112,115–117,1211–1299,1335–1392`;
 `04-calculus.tex:34–77,663–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -173,9 +133,6 @@ private theorem signedHeight_atHeight' (sign : Bool) (u v : ℝ) : signedHeight 
 
 private theorem atHeight_re' (sign : Bool) (u v : ℝ) : (atHeight sign u v).re = u := by
   simp [atHeight]
-
-private theorem im_eq_zero_of_signedHeight {sign : Bool} {z : ℂ} (h : signedHeight sign z = 0) : z.im = 0 := by
-  cases sign <;> simp_all [signedHeight, lateralSign]
 
 /-- The side point of the band before lies in the room of that band at the height of its side, which is positive. -/
 private theorem sidePoint_room {R : PacketRequest m n k b} (T : PacketTest F n b R) (sign : Bool) {j : Fin m}
@@ -685,7 +642,5 @@ theorem exists_trackedLift (S : RoomService V near) {depth : RayDepth V.chart} {
       exact low
     · unfold PacketTest.input
       rw [sVal, ordinary₂, free]
-
-#print axioms exists_trackedLift
 
 end Hilbert16.CleanRoom.JointGrowth

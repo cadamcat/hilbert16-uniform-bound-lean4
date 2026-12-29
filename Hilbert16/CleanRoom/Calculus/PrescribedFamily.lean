@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.HolomorphicDetermination
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContourThresholds
-import Hilbert16.CleanRoom.Calculus.PreparedNativeRealTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
 import Hilbert16.CleanRoom.Calculus.ServedMember
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.StripTrialBackground
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.HolomorphicDetermination
 /-! # A controlled family with prescribed backgrounds at far real points
 
 The free paths of a controlled family with tuned caps carry any bounded holomorphic backgrounds on a
@@ -43,7 +16,6 @@ holomorphic backgrounds on the strip. The finite jets of the given family pay it
 Source: `02-flags.tex:289–364,581–697,729–835`; `04-calculus.tex:46–77,675–687,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -327,52 +299,6 @@ theorem StripEstimates.prescribedMembers_atLower (anchors : PacketRegimeWitness 
     exact (congrFun (congrFun (background σ i) z) l).symm
   · exact startS.trans (atLower cutL readyL)
 
-/-- One common threshold serves the prescribed backgrounds at every far real column of a tuned family. Source:
-`02-flags.tex:289–364,581–697,729–835`; `04-calculus.tex:46–77,675–687,795–812`. -/
-theorem StripEstimates.prescribedMembers (anchors : PacketRegimeWitness C₀)
-    (A : ControlledPacketTests F b₁ R₁ ι) (W : PacketRequest m n k b) {size width : ℝ}
-    (supplied : StripEstimates A (W.jetOrder + W.taylorOrder) width)
-    (shorter : R₁.backstep < W.backstep) (tuned : ∀ a, TunedFreeRules (A.test a).path)
-    (large : 0 < size) (positive : 0 < width) :
-    ∃ (H : RateThreshold m) (weight constant bound : ℝ) (power : ℕ) (error : VanishingModulus),
-      CommonFar A H ∧ 0 < bound ∧ W.minimumSideWeight ≤ weight ∧
-      ∀ a (time lower : ℝ) (g : ℂ → ComplexSpace m), H.Ready (A.test a).path time → lower < time →
-        (A.test a).workingAnchor - R₁.backstep ≤ lower →
-        AnalyticOnNhd ℂ g (interpolationStrip width) →
-        (∀ z ∈ interpolationStrip width, ∀ l, ‖g z l‖ ≤ size) → (∀ (t : ℝ) l, (g t l).im = 0) →
-        ∀ O : OrdinaryTest n b W.jetOrder, O.domain = interpolationStrip width →
-          MapsTo O.value (interpolationStrip width) W.ordinary.larger → O.start ≤ lower →
-          Nonempty (PrescribedMember W (A.test a).path O g lower time width weight constant bound power error) := by
-  obtain ⟨H, weight, constant, bound, power, error, common, positiveBound, requested, serve⟩ :=
-    StripEstimates.prescribedMembers_atLower anchors A W supplied shorter tuned large positive
-  exact ⟨H, weight, constant, bound, power, error, common, positiveBound, requested,
-    fun a time lower g ready before after analytic bounded real O oDomain oRange afterO =>
-      (serve a time lower g ready before after analytic bounded real O oDomain oRange afterO).nonempty⟩
-
-/-- One common threshold serves the prescribed backgrounds at every far real column of a tuned family whose jets reach the
-orders of the request. Source: `02-flags.tex:289–364,581–697,729–835`; `04-calculus.tex:46–77,675–687,795–812`. -/
-theorem controlledFamily_prescribedMembers (anchors : PacketRegimeWitness C₀)
-    (A : ControlledPacketTests F b₁ R₁ ι) (W : PacketRequest m n k b)
-    (second : 2 ≤ R₁.jetOrder) (orders : W.jetOrder + W.taylorOrder + 2 ≤ R₁.jetOrder + R₁.taylorOrder)
-    (shorter : R₁.backstep < W.backstep) (tuned : ∀ a, TunedFreeRules (A.test a).path)
-    {size width : ℝ} (large : 0 < size) (positive : 0 < width) :
-    ∃ (H : RateThreshold m) (weight constant bound : ℝ) (power : ℕ) (error : VanishingModulus),
-      CommonFar A H ∧ 0 < bound ∧ W.minimumSideWeight ≤ weight ∧
-      ∀ a (time lower : ℝ) (g : ℂ → ComplexSpace m), H.Ready (A.test a).path time → lower < time →
-        (A.test a).workingAnchor - R₁.backstep ≤ lower →
-        AnalyticOnNhd ℂ g (interpolationStrip width) →
-        (∀ z ∈ interpolationStrip width, ∀ l, ‖g z l‖ ≤ size) → (∀ (t : ℝ) l, (g t l).im = 0) →
-        ∀ O : OrdinaryTest n b W.jetOrder, O.domain = interpolationStrip width →
-          MapsTo O.value (interpolationStrip width) W.ordinary.larger → O.start ≤ lower →
-          Nonempty (PrescribedMember W (A.test a).path O g lower time width weight constant bound power error) :=
-  StripEstimates.prescribedMembers anchors A W
-    (StripEstimates.of_orders anchors A second tuned (W.jetOrder + W.taylorOrder) (by omega) positive) shorter tuned
-    large positive
-
-#print axioms StripEstimates.prescribedMembers_atLower
-#print axioms StripEstimates.prescribedMembers
-#print axioms controlledFamily_prescribedMembers
-
 /-- The members with prescribed backgrounds at any far real columns form one controlled family in
 angular rooms. A member starts at its lower end where that end lies past the cut and the threshold is ready there. Its
 rates and gaps after its start exceed every level which those of the given family pay.
@@ -564,9 +490,5 @@ theorem controlledFamily_prescribedFamily (anchors : PacketRegimeWitness C₀)
   obtain ⟨B, rooms, taylor, data, _, levels⟩ :=
     member κ index time lower g O same range started slow ready before after analytic bounded real
   exact ⟨B, rooms, taylor, data, levels⟩
-
-#print axioms StripEstimates.prescribedFamily_atLower
-#print axioms StripEstimates.prescribedFamily
-#print axioms controlledFamily_prescribedFamily
 
 end Hilbert16.CleanRoom

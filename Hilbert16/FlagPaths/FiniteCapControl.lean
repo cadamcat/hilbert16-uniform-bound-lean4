@@ -1,18 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
+import Hilbert16.FlagPaths.FamilyCapControl
 /-! # Capped gaps on a finite selection of independent paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.FamilyCapControl

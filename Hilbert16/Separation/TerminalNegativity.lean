@@ -1,20 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyComparisons
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 import Hilbert16.Separation.TerminalBarrier
 /-!
 A common holomorphic inward bias dominates the actual terminal trace
@@ -240,8 +223,3 @@ theorem exists_inward_coupled_corrections_with_negative_terminal_traces
   rwa [← heq]
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.continuousAt_terminalInwardBarrier
-#print axioms Hilbert16.Separation.terminalInwardBarrier_decrease
-#print axioms Hilbert16.Separation.terminalInwardBarrier_germ_at_side
-#print axioms Hilbert16.Separation.exists_inward_coupled_corrections_with_negative_terminal_traces

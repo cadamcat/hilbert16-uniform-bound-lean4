@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.MixedLayout
 /-!
@@ -129,9 +127,5 @@ theorem layerParam_coord_analytic (e h p : ℕ) (k : Fin p) :
     fun x => x (Fin.natAdd 1 (Fin.natAdd e (Fin.natAdd h (Fin.natAdd 1 k)))) := rfl
   rw [heq]
   exact ((ContinuousLinearMap.proj _) : Space (1 + (e + (h + (1 + p)))) →L[ℝ] ℝ).analyticOnNhd univ
-
-#print axioms layerEquiv
-#print axioms layerRate_analytic
-#print axioms layerParam_coord_analytic
 
 end Hilbert16.TerminalAnnuli

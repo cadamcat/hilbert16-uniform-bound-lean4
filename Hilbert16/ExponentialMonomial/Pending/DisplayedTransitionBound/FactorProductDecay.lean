@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductAlgebra
-import Hilbert16.ExponentialMonomial.SubJetBounds
 /-! # Support-based decay of a finite factor-product error -/
 
 noncomputable section

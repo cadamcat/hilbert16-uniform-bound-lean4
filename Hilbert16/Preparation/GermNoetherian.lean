@@ -3,12 +3,8 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Hilbert16.Preparation.GermCoordinateEquiv
-import Hilbert16.Preparation.GermLocalRing
-import Hilbert16.Preparation.GermMonomialDivision
 import Hilbert16.Preparation.GermRegularQuotient
-import Hilbert16.Preparation.Germs
 import Hilbert16.Preparation.RegularLastCoordinate
-import Hilbert16.Preparation.Statements
 /-!
 # Noetherianity of real analytic germ rings
 

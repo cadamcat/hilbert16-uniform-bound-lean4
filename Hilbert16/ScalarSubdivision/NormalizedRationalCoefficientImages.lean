@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CompactRationalJets
-import Hilbert16.ScalarSubdivision.CompactRealRationalCoefficients
-import Hilbert16.ScalarSubdivision.NormalizedCoefficientCompactness
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
 import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
+import Hilbert16.ScalarSubdivision.CompactRealRationalCoefficients
+import Hilbert16.ScalarSubdivision.RationalDiskData
 /-! # Actual normalized rational coefficient images and their closures -/
 
 noncomputable section
@@ -57,24 +46,6 @@ theorem normalizedRationalCoefficientState_identity {M q : ℕ} (N D : Polynomia
     RationalScalarData.eval_eq_sum_coeff _ ((normalizedRationalNumerator_degree M N D).trans hN),
     RationalScalarData.eval_eq_sum_coeff _ ((normalizedRationalDenominator_degree D).trans hD)]
 
-/-- The closure of an actual normalized coefficient image remains inside
-a compact regular set. Numerator normalization and the original real
-denominator identity are retained. Source: 09-subdivision.tex:326–340. -/
-theorem closure_normalizedRationalCoefficientImage_subset
-    {X : Type*} (M q l : ℕ) (N D : X → Polynomial ℝ) (u : X → Fin l → ℂ)
-    (z : X → ℝ) (V : Set X) {B r : ℝ} (hB : 0 ≤ B)
-    (hNdegree : ∀ x ∈ V, (N x).natDegree ≤ M)
-    (hN : ∀ x ∈ V, N x ≠ 0) (hD : ∀ x ∈ V, (D x).eval 0 ≠ 0)
-    (hfactor : ∀ x ∈ V,
-      (normalizedRationalDenominator (D x)).map Complex.ofRealHom = inversePolePolynomial (u x))
-    (hu : ∀ x ∈ V, ∀ k, ‖u x k‖ ≤ B) (hz : ∀ x ∈ V, |z x| ≤ r) :
-    closure ((fun x => normalizedRationalCoefficientState M q (N x) (D x) (z x)) '' V) ⊆
-      compactRealRationalCoefficients M q l B r := by
-  apply (compactRealRationalCoefficients_isCompact M q l B r).isClosed.closure_subset_iff.mpr
-  rintro _ ⟨x, hx, rfl⟩
-  exact normalizedRationalCoefficientState_mem (N x) (D x) (hNdegree x hx) (hN x hx)
-    (hD x hx) (u x) (hfactor x hx) hB (hu x hx) (hz x hx)
-
 variable {d a M q : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
   {R : RationalScalarData P M q} {ρ : ℝ}
 
@@ -94,10 +65,5 @@ theorem RationalDiskData.normalized_actual (D : RationalDiskData R ρ)
   rw [normalizedRationalCoefficientState_identity _ _ (R.numerator_degree _) (R.denominator_degree _),
     ← rationalCoefficientNormalization_identity _ _ (R.numerator_degree _) hN
       (D.denominator_center_ne (D.base_actual x hx)), complexRational_real, R.actual x hx]
-
-#print axioms normalizedRationalCoefficientState_mem
-#print axioms normalizedRationalCoefficientState_identity
-#print axioms closure_normalizedRationalCoefficientImage_subset
-#print axioms RationalDiskData.normalized_actual
 
 end Hilbert16.ScalarSubdivision

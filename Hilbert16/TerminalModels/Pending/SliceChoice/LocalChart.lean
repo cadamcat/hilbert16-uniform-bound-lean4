@@ -2,8 +2,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 noncomputable section
 
 namespace Hilbert16.TerminalModels.SliceChoice

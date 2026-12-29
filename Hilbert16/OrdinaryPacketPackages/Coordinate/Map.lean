@@ -1,28 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.KeepsHeld
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Overlay
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateBounds
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateGrowth
+import Hilbert16.OrdinaryPacketPackages.Coordinate.KeepsHeld
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePrepareRoomFit
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateGrowth
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePrepareShape
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRequestFacts
 import Hilbert16.PreparationRooms.Pending.Coordinate
 /-!
 # The prepared evaluation map of the ordinary coordinate leaf

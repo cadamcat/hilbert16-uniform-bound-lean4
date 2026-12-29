@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandFunctions
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
 /-!

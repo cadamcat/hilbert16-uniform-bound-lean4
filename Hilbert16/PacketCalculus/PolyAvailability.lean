@@ -1,102 +1,19 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.LaterWordJoinLoose
-import Hilbert16.Blueprint.Pending.LaterWordJoinRefinesRight
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Pending.OverlayLaterStep
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.EnteringExceptionalFringe
-import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolyInputSourceRemainders
-import Hilbert16.PacketCalculus.Pending.PolyMapShape
-import Hilbert16.PacketCalculus.Pending.PolyPrepareKeepsIn
-import Hilbert16.PacketCalculus.Pending.PolyPrepareRoomFit
-import Hilbert16.PacketCalculus.Pending.PolyRawJoinLoss
-import Hilbert16.PacketCalculus.Pending.PolyRawSources
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
+import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.PacketCalculus.Pending.PolyRawTransitions
-import Hilbert16.PacketCalculus.Pending.PolySideNeedRaise
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.Pending.PolySourceExpansionGrowth
-import Hilbert16.PacketCalculus.Pending.PolySourceMargin
-import Hilbert16.PacketCalculus.Pending.PolyTerminalChildrenWeighted
-import Hilbert16.PacketCalculus.Pending.SourceChildPairWeighted
-import Hilbert16.PacketCalculus.Pending.SourceControlRootTransitions
-import Hilbert16.PacketCalculus.Pending.SourceFactorRemainderProducts
-import Hilbert16.PacketCalculus.Pending.SourceNonterminalExpansionProduct
-import Hilbert16.PacketCalculus.Pending.SourceNonterminalFactorErrorBound
-import Hilbert16.PacketCalculus.Pending.SourceNonterminalOmittedPairBound
-import Hilbert16.PacketCalculus.Pending.SourceNonterminalProductBound
-import Hilbert16.PacketCalculus.Pending.SourceNonterminalProductRemainder
-import Hilbert16.PacketCalculus.Pending.SourceNonterminalProductRetained
-import Hilbert16.PacketCalculus.Pending.SourcePairFiniteBounds
-import Hilbert16.PacketCalculus.Pending.SourcePairJetBounds
-import Hilbert16.PacketCalculus.Pending.SourceParentGrowth
-import Hilbert16.PacketCalculus.Pending.SourceProductFactorSources
-import Hilbert16.PacketCalculus.Pending.SourceProductFiniteBounds
-import Hilbert16.PacketCalculus.Pending.SourceProductOmittedGap
-import Hilbert16.PacketCalculus.Pending.SourceProductRegroup
-import Hilbert16.PacketCalculus.Pending.SourceRemainderAdd
-import Hilbert16.PacketCalculus.Pending.SourceRemainderConstant
-import Hilbert16.PacketCalculus.Pending.SourceRemainderInduction
-import Hilbert16.PacketCalculus.Pending.SourceRemainderInput
-import Hilbert16.PacketCalculus.Pending.SourceRemainderMul
-import Hilbert16.PacketCalculus.Pending.SourceTerminalExpansionProduct
-import Hilbert16.PacketCalculus.Pending.SourceTerminalFactorErrorBound
-import Hilbert16.PacketCalculus.Pending.SourceTerminalOmittedPairBound
-import Hilbert16.PacketCalculus.Pending.SourceTerminalProductBound
-import Hilbert16.PacketCalculus.Pending.SourceTerminalProductRemainder
-import Hilbert16.PacketCalculus.Pending.SourceTerminalProductRetained
-import Hilbert16.PacketCalculus.Pending.TerminalPairJetBounds
-import Hilbert16.PacketCalculus.Pending.WeightedSourceExpansionProduct
-import Hilbert16.PacketCalculus.Pending.WordPairExchange
-import Hilbert16.PacketCalculus.PolyAssembly
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.PolyBounds
-import Hilbert16.PacketCalculus.PolyRawInput
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PolynomialMapCoverage
+import Hilbert16.PacketCalculus.Pending.PolyRawSources
 import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.PolynomialPreparationKeepsHeld
+import Hilbert16.PacketCalculus.Pending.PolyPrepareKeepsIn
+import Hilbert16.PacketCalculus.Pending.PolyRawJoinLoss
+import Hilbert16.PacketCalculus.Pending.PolySideNeedRaise
+import Hilbert16.PacketCalculus.PolynomialMapCoverage
 import Hilbert16.PacketCalculus.PolynomialTransitionOrigins
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.SourceProductPairs
-import Hilbert16.PreparationRooms.Kept
 /-!
 # Output bounds of the polynomial packet from the base bounds
 -/
@@ -300,20 +217,6 @@ abbrev polyRaise (R : PacketRequest m n k b) : ℝ :=
   polySideNeed (polySourceTuple A evalMap) p (polySrc A p D R)
     (D.uniform_forward_anchors.growthBound (polyPrep A evalMap p D R))
 
-theorem polyPrep_refines_base (R : PacketRequest m n k b) :
-    (polyPrep A evalMap p D R).Refines (polyBaseRequest A evalMap p D R) :=
-  (polyPrepared_growthExtension_base A evalMap p D R).refines
-
-theorem polyPrep_raised (R : PacketRequest m n k b) :
-    (polyOrdinaryEvaluationMap (polySourceTuple A evalMap) p).prepare
-        ((polySrc A p D R).raiseSideWeight (polyRaise A evalMap p D R)) =
-      polyBaseRequest A evalMap p D R :=
-  polyOrdinaryEvaluationMap_raiseSideWeight _ p _ _
-
-theorem polyPreparedPlan_working (R : PacketRequest m n k b) :
-    (polyPreparedPlan A evalMap p D R).working =
-      (polySrc A p D R).overlay (D.plan (polyBaseRequest A evalMap p D R)).working := rfl
-
 /-- The control request lists the fixed zero items of the core. -/
 theorem polySrc_zeros (R : PacketRequest m n k b) : ListsFixedZeros C (polySrc A p D R) :=
   listsFixedZeros_polyControlWorking A p D R
@@ -343,10 +246,6 @@ variable (A : PacketTuple C s) (evalMap : ∀ i, LooseEvaluationMap C (A.core i)
 /-- The raised control request at which the transports are applied. -/
 abbrev polyRaised (R : PacketRequest m n k b) : PacketRequest m n k b :=
   (polySrc A p D R).raiseSideWeight (polyRaise A evalMap p D R)
-
-/-- The raised control request of the plan is the raised demand of its control request. -/
-theorem polyRaised_eq_demand (R : PacketRequest m n k b) :
-    polyRaised A evalMap p D R = polyDemand A evalMap p D (polySrc A p D R) := rfl
 
 /-- Selected history state of the polynomial plan. Its `request` is the control demand already
 chosen: the control request of the plan for an initial family, and the later request itself
@@ -426,10 +325,6 @@ theorem polyDemandPrep_growthExtension_next (Q R' : PacketRequest m n k b) :
   rw [polyDemandPrep_eq]
   exact ⟨PacketRequest.Refines.raiseSideWeight (laterWordRequestJoin_refines_right Q _) _,
     rfl, Finset.subset_union_right, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-theorem polyRaised_refines (R : PacketRequest m n k b) :
-    R.Refines (polyRaised A evalMap p D R) :=
-  (polyControlPlan A p D R).refines.trans (PacketRequest.growthExtension_raiseSideWeight _ _).refines
 
 theorem polyRaised_growthExtension (R : PacketRequest m n k b) :
     R.GrowthExtension (polyRaised A evalMap p D R) :=
@@ -663,18 +558,5 @@ def polyOrdinaryAvailability (A : PacketTuple C s)
         (M.evaluateOverlay hPO' (I_C.evaluation q)).lift
       exact (M.evaluateOverlay_lift (history q).prep_refines _).trans
         ((hh q).2.2.2.1.trans (M.evaluateOverlay_lift hPO' _).symm)
-
-/-- Independent anchor tests for `polyOrdinaryTerminalCore A p`, from the
-base independent tests at the raised base request.
-Source: 04-calculus.tex:245–313,704–794. -/
-theorem polyOrdinaryIndependentTests (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) (D : PacketData C)
-    (reads : ∀ i, PreparationReadsWords (evalMap i).prepare) (R : PacketRequest m n k b)
-    (targets : PacketTargets (polyOrdinaryTerminalCore A p)
-      (polyPreparedPlan A evalMap p D R).working) :
-    Nonempty (IndependentAnchorTests targets (polyPreparedPlan A evalMap p D R).comparisons) := by
-  obtain ⟨I, _⟩ := (polyOrdinaryAvailability A evalMap p D reads).through_anchors R targets
-  exact ⟨I⟩
 
 end Hilbert16.PacketCalculus

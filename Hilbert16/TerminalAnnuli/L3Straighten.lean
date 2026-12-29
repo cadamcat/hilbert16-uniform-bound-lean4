@@ -1,7 +1,4 @@
-import Hilbert16.AdditivePrimitives.Holomorphy
 import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
 /-!
 # Diagonal straightening by circle averages
 
@@ -70,7 +67,5 @@ theorem torus_straighten (hU : IsOpen U) (hinv : TorusInvariant W U)
       (fun θ hθ => norm_invKernel_le 1 0 hθ) hMf hx
     unfold straightPrim
     simpa using this
-
-#print axioms torus_straighten
 
 end Hilbert16.TerminalAnnuli

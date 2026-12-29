@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedCeilingAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
+import Hilbert16.CleanRoom.Calculus.RetainedCeilingAnswers
+import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
+import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
 /-! # The angular ceilings of the old working answers
 
 For each active member impose a ceiling on the free angles at its
@@ -36,7 +13,6 @@ angle already retained by the parent is unchanged.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,223–241,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -136,10 +112,5 @@ theorem UniformFloors.belowFree (positive : ∀ i t j, 0 < ceiling i t j)
     have prev : j ∉ J := fun h => free ((paid i hi).2.1.2.1 h)
     exact ((refines_iff.mp (paid i hi).1.refines).1.angle j).trans
       ((lowerAnglesOutside_of_not_mem R.controls J cap low prev).trans (all i _ (max_le orders.1.1 orders.1.2) j))
-
-#print axioms commonCeiling
-#print axioms belowFree
-#print axioms ShortWindows.belowFree
-#print axioms UniformFloors.belowFree
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

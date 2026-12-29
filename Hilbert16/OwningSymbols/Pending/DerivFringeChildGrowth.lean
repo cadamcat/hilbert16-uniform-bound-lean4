@@ -1,22 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Tails
 import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Growth of a derivative child on its transition fringe
 
 Source: 03-separation.tex:132–147; 04-calculus.tex:288–313,356–402.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.OwningSymbols
 
@@ -107,7 +95,5 @@ theorem deriv_later_child_norm_bound_of_use
       rw [Real.exp_log positive]
       exact le_max_right _ _
     exact normBound.trans (Real.exp_le_exp.mpr hmargin')
-
-#print axioms deriv_later_child_norm_bound_of_use
 
 end Hilbert16.OwningSymbols

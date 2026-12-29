@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.Large.LargeActual
-import Hilbert16.PowerAnnuli.Large.LargePresentation
 import Hilbert16.PowerAnnuli.Large.LargeSubarc
 import Hilbert16.PowerAnnuli.LayerLarge.LetterData
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Residual layer letters: `lyArgs_actual`
 -/

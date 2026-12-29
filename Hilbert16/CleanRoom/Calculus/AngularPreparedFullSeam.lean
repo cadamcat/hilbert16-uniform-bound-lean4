@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCollarRemainder
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The finite sibling seam at any prefix
 
 All earlier children of the finite budget are scheduled at their own
@@ -27,7 +11,6 @@ Source: 03-separation.tex:1053–1115,1211–1255;
 04-calculus.tex:504–534.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -73,7 +56,5 @@ theorem preparedSuccessorCollarControl_fullEarlier
       · exact Or.inr child
       · exact Or.inl child
     exact (absent ((Set.Finite.mem_toFinset _).mpr present)).elim
-
-#print axioms preparedSuccessorCollarControl_fullEarlier
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

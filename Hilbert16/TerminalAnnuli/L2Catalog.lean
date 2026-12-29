@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.CatalogPack
-import Hilbert16.TerminalAnnuli.ChartDynamics
 import Hilbert16.TerminalAnnuli.L2CellBuild
-import Hilbert16.TerminalAnnuli.L2CenterSet
-import Hilbert16.TerminalAnnuli.L2Orientation
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # The bounded-slope logarithmic catalog
 
@@ -105,28 +91,5 @@ theorem l2_regime_letters (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε
       linarith
     obtain ⟨L, hL, hrep⟩ := h2 V h.degree curve start finish h hlo hhi hinc'
     exact ⟨L, List.mem_append_right _ hL, hrep⟩
-
-/-- The bounded-slope logarithmic catalog, given a finite logarithmic chart
-atlas and the finite expression systems of its letters in both clock
-orientations, when every field of the piece is in the bounded-slope regime. -/
-theorem l2_catalog (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
-    (F : TerminalAnalyticFrame) (hfit : N.FitsFrame F)
-    (hm1 : N.statePower = 1) (hc0 : N.clockPower = 0)
-    (cs Cs : ℝ) (hcs : 0 < cs)
-    (hreg : ∀ x ∈ P.region, cs ≤ |N.amplitude (fun i => x (Fin.castAdd 2 i))| ∧
-      |N.amplitude (fun i => x (Fin.castAdd 2 i))| ≤ Cs)
-    (hsm : L2Small N F cs Cs) (Lit : L2LiteralSystems C N)
-    (LitNeg : L2LiteralSystems C.neg N) :
-    Nonempty (TerminalPieceCatalog P) := by
-  obtain ⟨l, hl⟩ := l2_regime_letters C N F hfit hm1 hc0 cs Cs hcs hsm Lit LitNeg
-  refine catalog_of_covering l (fun V curve start finish h => ?_)
-  have hxs := h.admissible start (left_mem_Icc.mpr h.ordered.le)
-  have hr := hreg _ hxs
-  rw [append_castAdd_param] at hr
-  exact hl V curve start finish h hr.1 hr.2
-
-#print axioms l2_atlas_cover
-#print axioms l2_regime_letters
-#print axioms l2_catalog
 
 end Hilbert16.TerminalAnnuli

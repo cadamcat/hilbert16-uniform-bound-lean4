@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Topology.Order.IntermediateValue
 /-!
 # A simple real root of `g(t) = t` near one
 

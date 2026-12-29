@@ -1,11 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
 import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
 /-! # Enlarging item lists by complete context payloads
@@ -13,7 +6,6 @@ import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–127.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint

@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.AuxiliaryBandEstimates
-import Hilbert16.ChartRoomContinuation.AuxiliaryBandRooms
-import Hilbert16.FlagContours.Band
 import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Rooms
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Angular geometry with doubled good-contour levels -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours.Setup
@@ -261,7 +247,5 @@ def auxiliaryGeometry (hc : BandCompatible H T.S0) {S : ℝ} (hS : T.S0 < S)
       rw [show (98 / 100) / L = (98 / 100) * (1 / L) by ring] at edge
       have rate : 0 < 1 / L := one_div_pos.mpr ((T.reg late).rate_pos' j)
       linarith only [baseGood, edge, rate, T.cw_pos j late] }
-
-#print axioms auxiliaryGeometry
 
 end Hilbert16.FlagContours.Setup

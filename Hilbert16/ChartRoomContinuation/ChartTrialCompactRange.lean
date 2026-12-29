@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialCompactRange
 /-! # The initial chart's common compact interpolation range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -49,7 +35,5 @@ theorem chartInterpolationRange_exists (E : FlagChartExtension C) (O : OrdinaryR
   obtain ⟨range, compact, chart, inRoom, tolerance, positive, contains⟩ :=
     chartInterpolation_compact_region_of_room E O realInside
   exact ⟨⟨range, compact, chart, inRoom, tolerance, positive, contains⟩⟩
-
-#print axioms chartInterpolationRange_exists
 
 end Hilbert16.InversePackets.DatumEstimates

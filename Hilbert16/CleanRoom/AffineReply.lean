@@ -1,43 +1,4 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AffineRetype
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawAffineForward
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
-import Hilbert16.OrdinaryPacketPackages.Affine.Bounds
-import Hilbert16.OrdinaryPacketPackages.Affine.Coefficients
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.DifferentiatedData
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Growth
-import Hilbert16.OrdinaryPacketPackages.Affine.Inverse
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineSourceLoss
 /-! # The list reply of an affine change
 
 A family of the new point pushes to a family of the old point, with the pushed seeds. The old reply on the pushed
@@ -48,7 +9,6 @@ sources and the cutoff factors pass, with the constant of the factors raised by 
 of the pulled words. The given family is the family with the round-trip tests, so the reply holds on the given family.
 Source: `03-separation.tex:78–205`; `04-calculus.tex:46–77,95–134,407–429,1077–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -67,12 +27,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b c : Space n} (L :
 /-- The pulled list request: the controls and every item pulled back. -/
 def pullList {v : ℕ} (W : ListRequest m n k v b) : ListRequest m n k v c :=
   ⟨pullRequest b c L W.controls, fun e => pullRequest b c L (W.items e)⟩
-
-theorem pullList_member {v : ℕ} (W : ListRequest m n k v b) (e : Fin v) :
-    (pullList (c := c) L W).member e = pullRequest b c L (W.member e) := rfl
-
-theorem pullList_select {u v : ℕ} (W : ListRequest m n k v b) (index : Fin u → Fin v) :
-    (pullList (c := c) L W).select index = pullList (c := c) L (W.select index) := rfl
 
 /-- A truncation of a tree read on its affine change, which has the same children. -/
 def affineTruncation {Tr : PacketTree m n b} {sign : Bool} {j : Fin m} {α : Space j.val} {M : ℝ}
@@ -117,31 +71,6 @@ theorem lossBounds_mono {d : ℕ} {p : Space d} {R : PacketRequest m d k p} {ι 
       later_join_normalization_loss := fun src j hj r hr band word hw z hz hready hn =>
         h.later_join_normalization_loss src j hj r hr band word hw z hz (ready _ _ hready) hn
       join_factor_loss := fun src j hj z hz hready => h.join_factor_loss src j hj z hz (ready _ _ hready) }
-
-/-- The raws of a pulled request have no exceptional growth at a point where the old raws have none, with the pulled
-constant, when the scales are at least one there. -/
-theorem pull_columnGrowth {Q R : PacketRequest m n k b} {C : PacketCore Tag F n b} {T : PacketTest F n b Q}
-    {E : PacketEvaluation C T} {K K' : ℝ} {z : ℂ} (h : ColumnGrowth R E K z)
-    (hs : ∀ sign (j : Fin m), z ∈ (T.geometry.room sign j).belowSide →
-      1 ≤ ((T.geometry.determination sign j).scale j z).re)
-    (hK' : pulledConstant L (pullRequest b c L R).derivatives (max K 1) ≤ K') :
-    ColumnGrowth (pullRequest b c L R) (pullEvaluation b c L E) K' z where
-  raw sign j α word hw hz hdem hdom := by
-    have hs' := hs sign j hz
-    have hpos : (0 : ℝ) < max K 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-    have hb := logPlusNorm_expand_absorb_zero L _ word z hpos hs' (max_wordMass_le L hw)
-      (add_log_le_pulledConstant L _ hpos) (fun σ hσ =>
-        (h.raw sign j α _ (mem_derivatives_of_pull b c L hw hσ) hz hdem hdom).trans
-          (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)))
-    exact hb.trans (mul_le_mul_of_nonneg_right hK' (by linarith))
-  background sign j α l hl word hw hz hdem hdom := by
-    have hs' := hs sign j hz
-    have hpos : (0 : ℝ) < max K 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-    have hb := logPlusNorm_expand_absorb_zero L _ word z hpos hs' (max_wordMass_le L hw)
-      (add_log_le_pulledConstant L _ hpos) (fun σ hσ =>
-        (h.background sign j α l hl _ (mem_derivatives_of_pull b c L hw hσ) hz hdem hdom).trans
-          (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)))
-    exact hb.trans (mul_le_mul_of_nonneg_right hK' (by linarith))
 
 section Members
 
@@ -410,20 +339,6 @@ theorem flag_cutoff_jet_of_heq {R : PacketRequest m n k c} {K : PacketCore Tag F
   cases h
   rfl
 
-/-- A list reply passes to an equal family with the corresponding seeds. -/
-theorem listReply_of_eq {v : ℕ} {W : ListRequest m n k v c} {ι : Type} {K : PacketCore Tag F n c}
-    {Ys : Fin v → FrameAtom K} {X Y : ControlledPacketTests F c W.controls ι} (h : X = Y)
-    {cuts : ∀ e, WorkingCuts (Ys e).core (W.member e)}
-    {seedX : ∀ e i, PacketFlagEvaluation (Ys e).core ((X.withItems (W.items e)).test i)}
-    {seedY : ∀ e i, PacketFlagEvaluation (Ys e).core ((Y.withItems (W.items e)).test i)}
-    (hs : ∀ e i, HEq (seedX e i) (seedY e i)) {G : Fin v → PacketRequest m n k c → ℝ}
-    {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))} :
-    ListReply W X Ys cuts seedX G Good → ListReply W Y Ys cuts seedY G Good := by
-  subst h
-  have : seedX = seedY := funext fun e => funext fun i => eq_of_heq (hs e i)
-  subst this
-  exact id
-
 theorem affine_sourcePath {W : PacketRequest m n k b} (T : PacketTest F n c (pullRequest b c L W)) (t : ℝ) :
     affinePacketInput k b c L (packetRealSourcePath (pullPacketTest b c L (pushPacketTest b c L T)) t) =
       packetRealSourcePath (pushPacketTest b c L T) t := by
@@ -437,73 +352,6 @@ section Reply
 variable {v : ℕ} {C : PacketCore Tag F n b} {W : ListRequest m n k v b} {ι : Type}
   {A : ControlledPacketTests F c (pullRequest b c L W.controls) ι} {Ys : Fin v → FrameAtom C}
 
-set_option maxHeartbeats 1000000 in
-/-- The reply of a list on a family of the new point, from the old reply on the pushed family with the pushed seeds. -/
-theorem pull_listReply {cuts : ∀ e, WorkingCuts (Ys e).core (W.member e)}
-    (seed : ∀ e i, PacketFlagEvaluation (affineCore b c L (Ys e).core)
-      ((A.withItems (pullRequest b c L (W.items e))).test i))
-    {G : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (h : ListReply W (pushControlled b c L A) Ys cuts
-      (fun e i => Hilbert16.OrdinaryPacketPackages.pushFlagEvaluation b c L (W := W.member e)
-        (T := (A.withItems (pullRequest b c L (W.items e))).test i) (seed e i)) G Good) :
-    ListReply (pullList (c := c) L W) A (fun e => affineFrameAtom L (Ys e)) (fun e => affineCuts L (cuts e)) seed
-      (fun e S => pulledGrowth c L S (G e (pushRequest b c L S)))
-      (fun lift o => affinePacketInput k b c L ⁻¹' Good lift o) := by
-  have htest : ∀ e i, ((roundFamily L A).withItems (pullRequest b c L (W.items e))).test i =
-      (A.withItems (pullRequest b c L (W.items e))).test i := fun e i => by rw [roundFamily_eq]
-  let seedR : ∀ e i, PacketFlagEvaluation (affineCore b c L (Ys e).core)
-      (((roundFamily L A).withItems (pullRequest b c L (W.items e))).test i) := fun e i =>
-    cast (congrArg (PacketFlagEvaluation (affineCore b c L (Ys e).core)) (htest e i)).symm (seed e i)
-  have hseed : ∀ e i, HEq (seedR e i) (seed e i) := fun e i => cast_heq _ _
-  refine listReply_of_eq (roundFamily_eq L A) hseed ?_
-  obtain ⟨J, hlift, hcut, htr, hbtr, hgrowth, far, hfar, hready, hcol⟩ := h
-  have floorReady : ∀ i (z : ℂ), ForwardTarget (roundFamily L A)
-      (withLogFloor far (logFloor (pushControlled b c L A))) i z →
-      ForwardTarget (pushControlled b c L A) far i z := fun i z hz => ⟨hz.1, hz.2.1, (withLogFloor_ready hz.2.2).1⟩
-  refine ⟨pullOwnEstimates L J, ?_, ?_, ?_, ?_, ?_, withLogFloor far (logFloor (pushControlled b c L A)),
-    commonFar_withLogFloor hfar _, ?_, ?_⟩
-  · intro e i
-    exact (hlift e i).trans (flag_lift_of_heq (htest e i) (hseed e i)).symm
-  · intro e i r word z hz hz'
-    have hdom : z ∈ (seed e i).cutoffDomain r := by
-      rw [← flag_cutoffDomain_of_heq (htest e i) (hseed e i)]
-      exact hz'
-    refine Eq.trans ?_ (congrFun (congrFun (flag_cutoff_jet_of_heq (htest e i) (hseed e i) r).symm word) z)
-    change expandJet L ((J.evaluation e i).cutoff r).jet word z = _
-    rw [expandJet_congr L (fun w => hcut e i r w z hz hdom) word]
-    exact expandJet_expandJet_symm L _ word z
-  · intro e t ht
-    exact congrArg (affineTruncation (c := c) L) (htr e t ht)
-  · intro e l sign j t ht matchAt
-    exact congrArg (affineTruncation (c := c) L) (hbtr e l sign j t ht matchAt)
-  · intro e Q hQ
-    exact retypeLabelGrowth L (pullLabelGrowth b c L
-      (hgrowth e (pushRequest b c L Q) ((pushRequest_refines hQ).trans (push_pull_refines (W.member e)))))
-  · intro i z hz
-    have base := hready i z (floorReady i z hz)
-    intro comparison hc
-    rcases List.mem_append.mp hc with left | right
-    · exact base comparison left
-    · exact hz.2.2 comparison (List.mem_append_right _ right)
-  · intro e i u start target good
-    refine pull_safeColumn L (J.bounds e) i u (hcol e i u start (floorReady i u target)
-      ⟨?_, fun j hj active v hv window => ?_⟩)
-    · have hgood := good.column
-      change affinePacketInput k b c L (packetRealSourcePath (pullPacketTest b c L (pushPacketTest b c L (A.test i)))
-        u) ∈ Good (seedR e i).lift none at hgood
-      rw [affine_sourcePath, flag_lift_of_heq (htest e i) (hseed e i)] at hgood
-      exact hgood
-    · have hgood := good.window j hj active v hv window
-      change affinePacketInput k b c L (packetRealSourcePath (pullPacketTest b c L (pushPacketTest b c L (A.test i)))
-        v) ∈ Good (seedR e i).lift (some j) at hgood
-      rw [affine_sourcePath, flag_lift_of_heq (htest e i) (hseed e i)] at hgood
-      exact hgood
-
 end Reply
-
-#print axioms pull_lossFactorsAt
-#print axioms pull_cutoffFactorControl
-#print axioms pullOwnEstimates
-#print axioms pull_listReply
 
 end Hilbert16.CleanRoom.AffineListed

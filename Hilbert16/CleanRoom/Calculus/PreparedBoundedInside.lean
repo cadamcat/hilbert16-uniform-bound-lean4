@@ -1,51 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedSource
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveFreeJoint
 import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveJointCases
-import Hilbert16.CleanRoom.Calculus.PositiveJointFixed
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveJointWiring
-import Hilbert16.CleanRoom.Calculus.PositiveLimitJoint
-import Hilbert16.CleanRoom.Calculus.PositiveReadFixed
-import Hilbert16.CleanRoom.Calculus.PositiveRetainedWiring
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PositiveWordRepresentatives
-import Hilbert16.CleanRoom.Calculus.PositiveZeroCoefficients
 import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointReads
-import Hilbert16.CleanRoom.Calculus.PreparedBoundedJointSource
-import Hilbert16.CleanRoom.Calculus.PreparedLeafFamilies
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.CleanRoom.Calculus.PositiveZeroCoefficients
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
+import Hilbert16.CleanRoom.Calculus.PositiveWordRepresentatives
+import Hilbert16.CleanRoom.Calculus.BoundedWordStrips
 /-! # The angular inside estimates from the chosen scalar answers
 
 The finite leaf set is determined by the words, the symbol growth
@@ -55,7 +13,6 @@ families.
 Source: `03-separation.tex:91–112,142–172,1211–1299,1335–1427`; `04-calculus.tex:494–605`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -164,26 +121,5 @@ theorem insideCoreMark_of_preparedBoundedWith {minimum : Option ℝ} (hm : 0 < m
     (cert.mono fun _ hx => includes (Or.inl (readLeaves_mono (Set.singleton_subset_iff.mpr
       (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _)))) hx)))
   exact ⟨bounds, limits, free⟩
-
-theorem insideCoreMark_of_preparedBounded (hm : 0 < m)
-    (symbols : ∀ positive, GrowthFixedByWords D continuation (retainedChain hm C D positive))
-    (prepared : ∀ positive (L : ℕ)
-      (leaves : Set (List (ComplexDerivativeSlot (n + k)) × Space m × ℝ)), leaves.Finite →
-      (∀ x ∈ leaves, x.1.length ≤ L) →
-      (∀ x ∈ leaves, ∀ (p : Fin m) (t : ℝ), t < x.2.1 p →
-        ZeroSubtree (retainedWordPacket hm C D x.1).1.tree
-          (PacketLabel.child p (prefixCoefficients x.2.1 p) t)) →
-      ∃ (U : Set (ComplexSpace n)) (jets : ℕ) (side : ℝ) (θ : Fin m → ℝ) (lead Lc : ℝ),
-        IsOpen U ∧ complexify b ∈ U ∧ (∀ j, 0 < θ j) ∧
-        ∀ (room : Set (ComplexSpace n)) (words : PacketRequest m n k b) (c : CoreConfiguration D continuation room words),
-          room ⊆ U → c.Marked mark → TerminalStripMode.familyWithin .bounded c.A → wordBound c.request' ≤ L →
-          jets ≤ c.request'.jetOrder → jets ≤ c.request'.taylorOrder → side ≤ (D.plan c.Q).working.minimumSideWeight →
-          (∀ j, (D.plan c.Q).working.maximumJoinEpsilon j ≤ θ j) →
-          PreparedBoundedJointAlong c (retainedChain hm C D positive) leaves lead Lc) :
-    InsideCoreMarkUsing .bounded D continuation mark :=
-  insideCoreMark_of_preparedBoundedWith (minimum := none) hm symbols prepared
-
-
-#print axioms insideCoreMark_of_preparedBounded
 
 end Hilbert16.CleanRoom.JointGrowth

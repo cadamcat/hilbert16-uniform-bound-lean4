@@ -1,18 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Long.LongFactor
-import Hilbert16.PowerAnnuli.Long.LongLayer
 import Hilbert16.PowerAnnuli.Pending.UnitClockDynamics
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
+import Hilbert16.PowerAnnuli.Long.LongLayer
 /-!
 # One-rate passages along actual paths of power annuli
 
@@ -221,7 +211,5 @@ theorem long_main_transfer (N : AnnulusData P ε) (hc : N.clockPower = 1)
   have h1 := hu (right_mem_Icc.mpr zero_le_one)
   rw [hW1] at h1
   exact h1.symm
-
-#print axioms long_main_transfer
 
 end Hilbert16.PowerAnnuli

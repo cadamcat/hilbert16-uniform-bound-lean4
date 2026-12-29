@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Hilbert16.AdditiveA.Pending.ConjugateGronwall
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-! # Transport along a radial leg in logarithmic time -/
 
 noncomputable section

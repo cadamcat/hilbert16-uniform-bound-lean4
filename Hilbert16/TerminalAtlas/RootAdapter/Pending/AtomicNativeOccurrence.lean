@@ -3,36 +3,12 @@ import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.TerminalAtlas.RootAdapter.Leaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
+import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.TracedRetestPacket
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
+import Hilbert16.TerminalAtlas.RootAdapter.Leaves
 /-! # The native replay of the selected original occurrence
 
 The selected atomic call supplies a complete chart packet on its
@@ -40,7 +16,6 @@ original core. The occurrence keeps that packet's coefficient table
 and its native replay under the projected arguments.
 Source: `04-calculus.tex:95–127,1107–1137`, `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -93,7 +68,5 @@ theorem AtomicCallConcretePlanSource.completeOccurrence_table (Q : AtomicCallCon
 /-- Its packet realizes the original field on the already selected core. -/
 theorem AtomicCallConcretePlanSource.completeOccurrence_realizes (Q : AtomicCallConcretePlanSource H E V) :
     Q.completeOccurrence.Realizes Q.field.core := Q.exists_completeOccurrence.choose_spec.2
-
-#print axioms AtomicCallConcretePlanSource.completeOccurrence_realizes
 
 end Hilbert16.RawPackets

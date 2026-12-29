@@ -1,32 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.Additive.Family
 import Hilbert16.PowerAnnuli.Additive.Letter
-import Hilbert16.PowerAnnuli.Additive.Pending.FrameUnitDen
-import Hilbert16.PowerAnnuli.Additive.Pending.PointAdmitted
 import Hilbert16.PowerAnnuli.Additive.Pending.ResidualDrift
 import Hilbert16.PowerAnnuli.Additive.Pending.ResidualFamily
-import Hilbert16.PowerAnnuli.Additive.Pending.WeightBetween
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.Additive.SubarcPath
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.LogBase
+import Hilbert16.PowerAnnuli.Additive.Pending.FrameUnitDen
+import Hilbert16.PowerAnnuli.Additive.Pending.PointAdmitted
 import Hilbert16.PowerAnnuli.LogLargeBase
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # The additive cover of large-weight logarithmic annuli
 

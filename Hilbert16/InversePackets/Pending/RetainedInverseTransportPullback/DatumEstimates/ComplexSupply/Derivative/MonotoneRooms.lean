@@ -1,8 +1,6 @@
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Monotone bounded ordinary refinements
 
 Distance to the complement selects smaller balls monotonically. This keeps
@@ -10,7 +8,6 @@ ordinary-room nesting when finite derivative requests are refined.
 Source: 04-calculus.tex:46–77,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -36,21 +33,6 @@ theorem derivativeRoomRadius_positive {U : Set (Hilbert16.Blueprint.ComplexSpace
   · exact lt_min zero_lt_one ((hU.isClosed_compl.notMem_iff_infDist_pos h).mp
       (by simpa only [Set.mem_compl_iff, not_not] using hp))
   · exact zero_lt_one
-
-/-- Narrowing a room can only decrease its selected radius. -/
-theorem derivativeRoomRadius_mono {U V : Set (Hilbert16.Blueprint.ComplexSpace n)}
-    (h : U ⊆ V) (p : Hilbert16.Blueprint.ComplexSpace n) :
-    derivativeRoomRadius U p ≤ derivativeRoomRadius V p := by
-  classical
-  by_cases hV : Vᶜ.Nonempty
-  · have hU : Uᶜ.Nonempty := hV.mono (Set.compl_subset_compl.mpr h)
-    simp only [derivativeRoomRadius, if_pos hU, if_pos hV]
-    exact min_le_min_left 1
-      (infDist_le_infDist_of_subset (Set.compl_subset_compl.mpr h) hV)
-  · simp only [derivativeRoomRadius, if_neg hV]
-    split_ifs
-    · exact min_le_left _ _
-    · exact le_rfl
 
 /-- The selected open ball lies inside the original room. -/
 theorem derivativeRoomRadius_ball_subset (U : Set (Hilbert16.Blueprint.ComplexSpace n))
@@ -111,22 +93,5 @@ theorem derivativeMonotoneRoom_larger_subset (R : Hilbert16.Blueprint.OrdinaryRo
     ⟨R.contains_germ, hb⟩
   change 2 * (derivativeRoomRadius (R.smaller ∩ U) (fun j => (b j : ℂ)) / 4) ≤ _
   linarith
-
-/-- Both ordinary boxes vary monotonically with the input's smaller box. -/
-theorem derivativeMonotoneRoom_mono (R Q : Hilbert16.Blueprint.OrdinaryRoom n b)
-    (U : Set (Hilbert16.Blueprint.ComplexSpace n)) (hU : IsOpen U)
-    (hb : (fun j => (b j : ℂ)) ∈ U) (h : Q.smaller ⊆ R.smaller) :
-    (derivativeMonotoneRoom Q U hU hb).smaller ⊆ (derivativeMonotoneRoom R U hU hb).smaller ∧
-    (derivativeMonotoneRoom Q U hU hb).larger ⊆ (derivativeMonotoneRoom R U hU hb).larger := by
-  have hr := derivativeRoomRadius_mono (U := Q.smaller ∩ U) (V := R.smaller ∩ U)
-    (fun _ hx => ⟨h hx.1, hx.2⟩) (fun j => (b j : ℂ))
-  constructor
-  · apply ball_subset_ball
-    change derivativeRoomRadius (Q.smaller ∩ U) _ / 4 ≤ derivativeRoomRadius (R.smaller ∩ U) _ / 4
-    linarith
-  · apply ball_subset_ball
-    change 2 * (derivativeRoomRadius (Q.smaller ∩ U) _ / 4) ≤
-      2 * (derivativeRoomRadius (R.smaller ∩ U) _ / 4)
-    linarith
 
 end Hilbert16.InversePackets.DatumEstimates

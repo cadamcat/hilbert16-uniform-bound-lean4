@@ -1,38 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorUnit
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorUnitLoss
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorUnitStore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUnitInverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.CorrectionInverse
-import Hilbert16.CleanRoom.FlagModerate
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.HalfExponent
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTaylorUnitStore
 /-! # The corrected reciprocal on the receiving chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -95,7 +66,5 @@ theorem ScheduledPreparedFormationOn.taylor_unit_inverse (formation : ScheduledP
   have actual : value E.slots f x =
       reverseTaylor slot depth (monomialValue D.field γ) (M.map x) / monomialValue D.field γ (M.map x) := eq x hx
   rw [inverse, factor, actual, inv_div, div_eq_mul_inv, mul_right_comm, mul_inv_cancel₀ nz.ne', one_mul]
-
-#print axioms ScheduledPreparedFormationOn.taylor_unit_inverse
 
 end Hilbert16.CleanRoom.Route

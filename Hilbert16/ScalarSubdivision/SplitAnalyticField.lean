@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.PureTimeSplit
 import Hilbert16.ScalarSubdivision.RealProfileNormalization
+import Hilbert16.ScalarSubdivision.PureTimeSplit
 /-! # Bounded analytic fields after splitting pure-time coordinates -/
 
 noncomputable section
@@ -54,13 +49,6 @@ def splitPureField {n m : ℕ} (E : BoundedAnalyticField (n + m)) (r : Fin n →
     rw [splitArgumentMap_complexify] at hx
     exact E.real_values _ hx
 
-theorem splitPureField_realValue {n m : ℕ} (E : BoundedAnalyticField (n + m))
-    (r : Fin n → ℚ) (x : Space (n + (n + m))) :
-    (splitPureField E r).realValue x = E.realValue (splitArgumentMap r x) := by
-  change (E.value (splitArgumentMap r (complexify x))).re = _
-  rw [splitArgumentMap_complexify]
-  rfl
-
 /-- Exact real normalization needs reality and nonvanishing only at the
 zero-profile baseline. Its algebraic identity holds for every profile
 tuple. Source: 09-subdivision.tex:238–261. -/
@@ -80,9 +68,5 @@ theorem normalizedField_factorization_at_baseline {n m : ℕ}
     (complexify (Fin.append y X)) (by rwa [hbase]))
   rw [Complex.mul_re, hreal, zero_mul, sub_zero, hbase, ← hG] at h
   exact h
-
-#print axioms splitArgumentMap_analytic
-#print axioms splitPureField
-#print axioms normalizedField_factorization_at_baseline
 
 end Hilbert16.ScalarSubdivision

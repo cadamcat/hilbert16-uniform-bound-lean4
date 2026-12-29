@@ -1,26 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.CalculatedArrays
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
 import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.Retest.FormalArray
 /-! # The central function at the root
 
 The first band has one common function for both signs, the central one. In an atlas the raw functions of the two signs at the root are
@@ -28,7 +9,6 @@ restrictions of it. Here the raw functions at the root are replaced by the centr
 at every point of the first band, also below the real ray of one sign, as soon as the function of the other sign is read there.
 Source: `02-flags.tex:581–634`; `03-separation.tex:276–277`; `04-calculus.tex:90–109,233–241,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -88,9 +68,6 @@ def rootCore (C : PacketCore Tag F n b) : PacketCore Tag F n b :=
       rw [rootRaw_root C.toPacketAtlas sign (show (PacketLabel.root m).1 = 0 from rfl)]
       exact ⟨C.realCentral x hx⟩ }
 
-theorem rootCore_raw_root (C : PacketCore Tag F n b) (sign : Bool) {α : PacketLabel m} (h : α.1 = 0) :
-    (rootCore C).raw sign α = C.central := rootRaw_root _ sign h
-
 theorem rootCore_raw_of_ne (C : PacketCore Tag F n b) (sign : Bool) {α : PacketLabel m} (h : α.1 ≠ 0) :
     (rootCore C).raw sign α = C.raw sign α := rootRaw_of_ne _ sign h
 
@@ -131,26 +108,6 @@ variable {q : ℕ} {u : Space q} {P : OrdinaryImplicitProblem Tag F n q b u} {S 
   (clean : Bool) (hQ : clean = true → Q.core.tree.array.IsPositive)
   (inside : ∀ y ∈ G.realDomain, realOrdinaryGraphInput y (B.value y) ∈ Q.core.realDomain)
 
-/-- The solved slot of an old scalar, with the central function at the root. -/
-def rootSlot : PacketCore G.Lift F n b :=
-  seriesCore G (graphPullRoom G) path (rootCore Q.core) clean hQ inside fun y hy => by
-    change Q.core.realLift _ = _
-    rw [restrict.lift]
-    exact (G.real_lift y hy.1 hy.2).symm
-
-/-- It is a pulled slot of the old scalar. Source: `04-calculus.tex:210–241,905–953,1068–1105`. -/
-theorem rootSlot_slot : PulledSlot G Q (rootSlot G path Q restrict clean hQ inside) :=
-  have h := seriesSlot_slot G path Q restrict clean hQ inside
-  ⟨h.central, h.background, h.logarithm, h.lift, h.room, h.cofinal, h.forget, h.real, h.zero, h.leading⟩
-
-/-- Its array is the calculated one. -/
-theorem rootSlot_calculated : CalculatedScalar G Q (rootSlot G path Q restrict clean hQ inside) := rfl
-
 end Slot
-
-#print axioms rootCore
-#print axioms root_signs
-#print axioms rootSlot_slot
-#print axioms rootSlot_calculated
 
 end Hilbert16.CleanRoom.Series

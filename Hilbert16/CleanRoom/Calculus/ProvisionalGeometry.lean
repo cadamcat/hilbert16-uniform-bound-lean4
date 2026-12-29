@@ -1,40 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.FirstBandDepth
-import Hilbert16.CleanRoom.Calculus.FirstBandSlack
-import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.GapBoundBands
-import Hilbert16.CleanRoom.Calculus.ProvisionalBands
-import Hilbert16.CleanRoom.Calculus.ProvisionalFirstTube
-import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.SetupNesting
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedGeometry
 import Hilbert16.CleanRoom.Calculus.SolvedPhaseRegion
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.TestSheets
 import Hilbert16.CleanRoom.Calculus.TrialColumnClose
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
 /-! # The geometry of the solved determinations of a provisional member
 
 One constant of the columns and one rate and logarithm level serve all provisional members of given contour settings.
@@ -47,7 +12,6 @@ determinations are close, and it reads a point as every determination close to t
 Source: `02-flags.tex:288–407,581–774`; `03-separation.tex:114–147,276–277`;
 `04-calculus.tex:46–77,675–687,795–855,905–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

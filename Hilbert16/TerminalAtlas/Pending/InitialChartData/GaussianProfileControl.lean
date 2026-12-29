@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Pending.SeedJets
 import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.GaussianProfileBounds
+import Hilbert16.OneRateLayers.PathSupply.Pending.SeedJets
 /-! # Common Taylor controls of the scalar Gaussian profiles -/
 
 noncomputable section

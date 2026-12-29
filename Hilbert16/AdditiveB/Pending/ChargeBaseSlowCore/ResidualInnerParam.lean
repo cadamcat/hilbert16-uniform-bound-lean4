@@ -1,27 +1,8 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParam
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryBound
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryLink
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryFormal
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryAnchor
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryBound
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryFormal
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualEntryLink
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The fixed-right tails at the inner endpoint as parametric inner families -/
 
 noncomputable section

@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedAngularModulus
-import Hilbert16.PackageProofs.RetainedContours.Construction.Contour
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 /-! # A common numerical regime for prepared contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,7 +108,5 @@ theorem preparedContour_regime_of_logGapFloor (m : ℕ) {C w εmin : ℝ}
       nlinarith only [weight.le]
     exact (mul_le_mul_of_nonneg_right weightLe ratioNonnegative).trans
       (by simpa only [mul_comm ratio weightGap] using paid)
-
-#print axioms preparedContour_regime_of_logGapFloor
 
 end Hilbert16.CleanRoom

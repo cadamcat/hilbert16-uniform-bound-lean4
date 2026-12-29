@@ -1,33 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
+import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundChildGrowth
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundChildWeights
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundTransitionJets
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointBackgroundChildren
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
 /-!
 # Canonical background transitions from joint frame estimates
 
@@ -185,7 +163,5 @@ theorem frameJointBackgroundTransitions
     frameJointBackgroundTransitions_with_terminal_tail A p R X O hsrc hbg hXO hRO T Z seed B
       c₀ hc₀ inp hinp hseed G₀ hG₀ hside
   exact ⟨H, K, hK, hprov, ready, truncations⟩
-
-#print axioms frameJointBackgroundTransitions_with_terminal_tail
 
 end Hilbert16.FramePolynomial

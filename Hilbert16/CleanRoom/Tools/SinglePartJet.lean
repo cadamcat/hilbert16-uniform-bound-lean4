@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Tools.StrictCurveComposition
 /-! # The single-part contribution in the composition formula -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OrderedFinpartition
@@ -35,5 +34,3 @@ theorem eq_indiscrete {j : ℕ} (hj : 0 < j) (c : OrderedFinpartition j) (one : 
   rfl
 
 end OrderedFinpartition
-
-#print axioms OrderedFinpartition.eq_indiscrete

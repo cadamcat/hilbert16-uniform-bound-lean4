@@ -1,9 +1,5 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveA.Pending.LateralDecomposition
 import Hilbert16.AdditiveA.Pending.StarPrimitive
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # Primitives on the standard extended polygons with analytic parameters -/
 
 noncomputable section

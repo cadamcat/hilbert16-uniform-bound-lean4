@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.TerminalAnnuli.L2Sep
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Nearby-slope rates for the bounded-slope logarithmic regime
 
@@ -86,7 +83,5 @@ theorem l2_rate_nearby (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
       rw [hρc_abs] at hsepj
       exact hsepj
     linarith
-
-#print axioms l2_rate_nearby
 
 end Hilbert16.TerminalAnnuli

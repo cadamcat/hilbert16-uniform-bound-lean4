@@ -3,28 +3,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawReplyDemandParts
-import Hilbert16.Retest.FormalArray
 /-! # The ordinary box for a later analytic reading
 
 When the caller fits, the old coefficient domains together with the
@@ -34,7 +14,6 @@ done before asking the operands for their actual answer.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,141–158,245–306,417–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -109,8 +88,5 @@ theorem scheduledAnalyticRoomKept (A A' : ScheduledAnalyticAnswer S w) (P : Set 
   rw [items e he] at mem
   apply (fits e he).2.1 U _ fresh
   cases h : place e <;> rw [h] at mem <;> exact mem
-
-#print axioms scheduledAnalyticBox
-#print axioms scheduledAnalyticRoomKept
 
 end Hilbert16.CleanRoom.PositiveAnalytic

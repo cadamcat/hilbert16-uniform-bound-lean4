@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.InsertionTransport
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateSlots
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedStableSlotExponents
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
 /-! # Exact transport of the stable presentation support
 
 Every retained ratio has its inserted old exponent. Every inserted ratio
@@ -22,7 +8,6 @@ The two generated monoids are therefore related by exact insertion.
 Source: `03-separation.tex:62–76`, `04-calculus.tex:1107–1137`,
 `07-regular.tex:433–459`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -89,7 +74,5 @@ theorem stableExponentMonoid_retest (R : PrimitiveRetest A A')
   change (AddSubmonoid.closure (R.insertion.map '' range generator) : Set (Retest.FlagExponent M)) =
     (AddSubmonoid.closure (range generator') : Set (Retest.FlagExponent M))
   rw [generators]
-
-#print axioms stableExponentMonoid_retest
 
 end Hilbert16.OneRateLayers

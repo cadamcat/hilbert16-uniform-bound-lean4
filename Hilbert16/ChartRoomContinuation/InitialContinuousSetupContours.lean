@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialPhaseBracketAtCut
-import Hilbert16.ChartRoomContinuation.InitialPhaseLevelsAtCut
 import Hilbert16.ChartRoomContinuation.InitialShiftedSideAtCut
-import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.InitialPhaseBracketAtCut
 /-! # Continuous phase contours and sides at the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -69,7 +60,5 @@ theorem initialSetup_contours_at_cut
     linarith only [h, old.2.2, new.2.2.2]
   exact ⟨good, side, upper, shifted, contGood, contSide, contUpper, contShifted,
     fun u late => ⟨goodEq u late, sideEq u late, upperEq u late, shiftedEq u late⟩⟩
-
-#print axioms initialSetup_contours_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

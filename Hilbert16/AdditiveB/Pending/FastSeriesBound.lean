@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Fixed-side fast series with summable majorants -/
 
 noncomputable section

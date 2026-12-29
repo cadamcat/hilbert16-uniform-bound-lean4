@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.EnteringAffineAux
-import Hilbert16.OneRateLayers.Pending.EnteringExceptionalLog
-import Hilbert16.OneRateLayers.Pending.EnteringGuardBand
 /-! # Guarded entering allowances from a valid dependent cutoff -/
 
 noncomputable section

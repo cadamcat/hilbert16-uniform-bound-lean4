@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastFormalRecurrenceDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.FastTriangularFix
 import Hilbert16.MixedLayers.Pending.PowerSeriesPrefixPower
+import Hilbert16.MixedLayers.Pending.FastTriangularFix
 noncomputable section
 
 namespace Hilbert16.MixedLayers

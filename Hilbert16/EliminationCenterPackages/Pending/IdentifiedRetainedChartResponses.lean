@@ -1,37 +1,5 @@
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCenterPackages.Pending.NativeRetainedResponseStates
 import Hilbert16.EliminationCenterPackages.Pending.RestrictedRetainedChartResponses
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.AtlasRegime
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
 import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
 /-! # Retained response states under primitive identification
 
@@ -41,7 +9,6 @@ survive, including after a subsequent chart restriction.
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -128,55 +95,5 @@ variable {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalizatio
   {B : LayerLibrarySize N} {Φ : LayerComplexPassage B} {a : ℕ} {K K1 : ScalarKernel a}
   {model1 : PrimitiveCertificate K1}
   {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
-
-/-- Original native layer data and a primitive identity supply the identified
-source, its retained recipe and its complete selected-datum state image.
-Source: 07-regular.tex:558–612; 04-calculus.tex:95–122. -/
-theorem layer_identified_registeredRetainedResponses
-    (X : LayerChargeDescription Φ) (C : LayerCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    (A1 : PrimitiveFlagMap model1 D) (word1 : List (Fin a))
-    (hAgreement : PrimitiveJetAgreement A word A1 word1) :
-    let original := layerChartDispersal X C hC A word (layer_chartColumnStructure X C hC A word)
-    let Y := original.reidentifyPrimitive A1 word1 hAgreement
-    RetainedChartCohortPlannedResponses Y.toFlagRawJet Y.nodes_pos Y.plan Y.growthBound ∧
-      ∃ W : PacketRegimeWitness Y.core, RegisteredRetainedSourceResponses Y W := by
-  let original := layerChartDispersal X C hC A word (layer_chartColumnStructure X C hC A word)
-  let Y := original.reidentifyPrimitive A1 word1 hAgreement
-  have recipe := original.cohortRetainedResponses_reidentifyPrimitive A1 word1 hAgreement
-    (layer_cohortRetainedResponses X C hC A word)
-  obtain ⟨W⟩ := (Y.toFlagRawJet.toAtlas Y.nodes_pos).nonempty_regime
-  exact ⟨recipe, W, retainedChartRecipe_registeredResponses Y W recipe⟩
-
-/-- Identify the native source first, then construct an allowed smaller chart
-with its same retained recipe and complete response-state registration.
-All source and regime choices precede every later finite request.
-Source: 03-separation.tex:91–112; 04-calculus.tex:95–122;
-07-regular.tex:558–612. -/
-theorem layer_identified_restricted_registeredRetainedResponses
-    (X : LayerChargeDescription Φ) (C : LayerCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    (A1 : PrimitiveFlagMap model1 D) (word1 : List (Fin a))
-    (hAgreement : PrimitiveJetAgreement A word A1 word1)
-    {E' : FlagChartExtension D}
-    (shrink : ((layerChartDispersal X C hC A word (layer_chartColumnStructure X C hC A word)
-      ).reidentifyPrimitive A1 word1 hAgreement).toFlagRawJet.ChartShrink E') :
-    let original := (layerChartDispersal X C hC A word (layer_chartColumnStructure X C hC A word)
-      ).reidentifyPrimitive A1 word1 hAgreement
-    ∃ Y : ChartDispersal A1 word1 (layerExtractedArray X C A word) E',
-      Y.freeDomain = shrink.free ∧ Y.toFlagRawJet = shrink.jet ∧
-      HEq Y.plan (original.restrictPlan shrink) ∧ Y.growthBound = original.growthBound ∧
-      Y.growthJetOrder = original.growthJetOrder ∧ Y.growthSideWeight = original.growthSideWeight ∧
-      RetainedChartCohortPlannedResponses Y.toFlagRawJet Y.nodes_pos Y.plan Y.growthBound ∧
-      ∃ W : PacketRegimeWitness Y.core, RegisteredRetainedSourceResponses Y W := by
-  let original := (layerChartDispersal X C hC A word (layer_chartColumnStructure X C hC A word)
-    ).reidentifyPrimitive A1 word1 hAgreement
-  obtain ⟨recipe, _⟩ := layer_identified_registeredRetainedResponses X C hC A word
-    A1 word1 hAgreement
-  obtain ⟨Y, hfree, hjet, hplan, hgrowth, hjetOrder, hsideWeight, recipeY⟩ :=
-    original.exists_restrict_with_retainedCohortSource shrink recipe
-  obtain ⟨W⟩ := (Y.toFlagRawJet.toAtlas Y.nodes_pos).nonempty_regime
-  exact ⟨Y, hfree, hjet, hplan, hgrowth, hjetOrder, hsideWeight, recipeY,
-    W, retainedChartRecipe_registeredResponses Y W recipeY⟩
 
 end Hilbert16.OneRateLayers

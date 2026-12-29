@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Regime
 import Hilbert16.FlagContours.SideDeriv
-import Hilbert16.FlagContours.Slice
 /-! # A quantitative slope of the side barrier near the vertical direction -/
 
 noncomputable section

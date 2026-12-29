@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
-import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Topology.Order.IntermediateValue
 /-!
 # Reparametrization of a passage by a regular clock
 
@@ -115,7 +113,5 @@ theorem clock_reparam {θ v θ' G : ℝ → ℝ} {α β : ℝ} (hαβ : α < β)
   have hcomp := hvd.comp (θ s) hψd
   rw [mul_assoc, mul_inv_cancel₀ (hθ0 s hs), mul_one] at hcomp
   exact hcomp
-
-#print axioms clock_reparam
 
 end Hilbert16.TerminalAnnuli

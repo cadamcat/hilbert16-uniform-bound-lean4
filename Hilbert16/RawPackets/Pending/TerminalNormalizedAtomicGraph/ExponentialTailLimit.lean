@@ -1,11 +1,9 @@
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FastHalflineLimit
 /-! # A finite endpoint for a trajectory with an exponentially small tail -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric

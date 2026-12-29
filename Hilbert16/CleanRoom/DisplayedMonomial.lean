@@ -1,20 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.DisplayedMonomialCore
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Operations
 import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawOperationDone
+import Hilbert16.CleanRoom.Tools.JointLawSampleLocalRawDomains
 import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
 /-! # The displayed monomial on the retained real product -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -36,8 +26,6 @@ theorem success {Z : PacketCore Tag F n b} (cut : PacketRestriction (X 0) Z)
   have found : ∃ K, Done X A v spec K := ⟨Z, done_of_core X A v spec cut inside record value rule⟩
   rw [run, dite_eq_left found]
   rfl
-
-#print axioms success
 
 end Calculation
 

@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.ExponentialTranslation
 import Hilbert16.RootTargets.RootGeometry
+import Hilbert16.PacketCalculus.ExponentialTranslation
 /-
 The first-band coupled formula is the raw root packet.
 
@@ -53,8 +47,5 @@ theorem root_coupledFormula_eval (sign : Bool) {j p : Fin m} (hp : p.val = 0)
   unfold coupledFormula
   simp only [PacketFormula.eval]
   rw [hnorm, mul_one]
-
-#print axioms zero_band_raw_label
-#print axioms root_coupledFormula_eval
 
 end Hilbert16.RootTargets

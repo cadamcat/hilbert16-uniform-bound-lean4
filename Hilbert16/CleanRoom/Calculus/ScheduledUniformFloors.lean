@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledExtensionInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedLaterOnCoveredRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
 import Hilbert16.CleanRoom.Calculus.ScheduledUnreservedClasses
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
 /-! # Source floors carried by a finite list construction
 
 The primitive estimates fix a positive source floor on each finite
@@ -28,7 +9,6 @@ quantitative bounds may be known only after the chart is fixed.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,101–127,407–429,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -111,10 +91,5 @@ theorem _root_.Hilbert16.CleanRoom.JointGrowth.ListAnswers.uniformFloors
     intro R joins items jet taylor advance _ _
     obtain ⟨next, selected, paid, bounded⟩ := serve R joins items jet taylor advance
     exact ⟨next, selected, paid.replies pos part, bounded, Nat.cast_nonneg bound⟩
-
-#print axioms PreparedListAnswerData.FullFloor.mono
-#print axioms PreparedListAnswerData.UniformFloors.schedule
-#print axioms PreparedListAnswerData.UniformFloors.announces
-#print axioms JointGrowth.ListAnswers.uniformFloors
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,14 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.Flows.ODEDependence
-import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.CompactUniqueness
+import Hilbert16.Flows.ODEDependence
 import Hilbert16.Rotation.PolynomialVariation
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-!
 # Analytic transfers for the rotation parameter
 
@@ -28,11 +22,6 @@ private def fromCoordinates (x : Space 2) : Plane := (x 0, x 1)
 private theorem fromCoordinates_toCoordinates (x : Plane) :
     fromCoordinates (Hilbert16.Flows.planeCoordinates x) = x := by
   simp [fromCoordinates, Hilbert16.Flows.planeCoordinates]
-
-private theorem toCoordinates_fromCoordinates (x : Space 2) :
-    Hilbert16.Flows.planeCoordinates (fromCoordinates x) = x := by
-  funext i
-  fin_cases i <;> simp [fromCoordinates, Hilbert16.Flows.planeCoordinates]
 
 /-- The rotated polynomial vector field is jointly analytic in parameter and state. -/
 theorem analyticAt_rotation_family (V : PolynomialVectorField) (p : ℝ × Plane) :

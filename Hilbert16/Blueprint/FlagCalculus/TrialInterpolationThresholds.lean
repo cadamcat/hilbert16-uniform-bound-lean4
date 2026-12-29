@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
 import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Uniform far thresholds for the original trial interpolants -/
 
 noncomputable section
@@ -105,40 +97,5 @@ theorem interpolationAmplitude_le_envelope (S : OrdinaryInterpolationScheme Q)
   exact add_le_add (add_le_add (trialBumpScale_offset S D)
     (interpolationJetSize_le_modulus D jets hj))
       (mul_le_mul_of_nonneg_left hpow (by linarith [Q.targetError_nonnegative]))
-
-/-- One far threshold precedes EVERY actual datum and target. The output
-retains the original data and the explicit adaptive bump scales, so later
-source constructions use these same functions and jets.
-Source: 04-calculus.tex:702–711,765–786,847–855. -/
-theorem trialInterpolation_far_threshold (S : OrdinaryInterpolationScheme Q)
-    (jets heights : VanishingModulus) :
-    ∃ start : ℝ, ∀ (ι : Type) (data : ι → OrdinaryInterpolationDatum Q),
-      (∀ i a, 0 < a → a ≤ Q.matchOrder → ‖(data i).jet a‖ ≤ jets.value (data i).anchor) →
-      (∀ i, |(data i).height| ≤ heights.value (data i).anchor) →
-      (∀ i, start ≤ (data i).anchor) →
-        ∃ I : OrdinaryInterpolationFamilyInput S ι,
-          I.datum = data ∧ I.bumpScale = fun i => trialBumpScale S (data i) := by
-  have ha := (trialAmplitudeEnvelope S jets heights).tends_zero.eventually
-    (gt_mem_nhds S.radius_positive)
-  have hh := heights.tends_zero.eventually (gt_mem_nhds S.radius_positive)
-  obtain ⟨start, hstart⟩ := eventually_atTop.mp (ha.and hh)
-  refine ⟨start, ?_⟩
-  intro ι data hj hheight hafter
-  exact ⟨{
-    datum := data
-    bumpScale := fun i => trialBumpScale S (data i)
-    bump_positive := fun i => trialBumpScale_positive S (data i)
-    bump_le := fun i => trialBumpScale_le S (data i)
-    height_small := fun i => (hheight i).trans_lt (hstart _ (hafter i)).2
-    amplitude_small := fun i => (interpolationAmplitude_le_envelope S (data i) jets heights
-      (hj i) (hheight i)).trans_lt (hstart _ (hafter i)).1
-    small := trialAmplitudeEnvelope S jets heights
-    amplitude_bound := fun i => interpolationAmplitude_le_envelope S (data i) jets heights
-      (hj i) (hheight i) }, rfl, rfl⟩
-
-#print axioms trialBumpScale_offset
-#print axioms interpolationJetSize_le_modulus
-#print axioms trialAmplitudeEnvelope
-#print axioms trialInterpolation_far_threshold
 
 end Hilbert16.Blueprint

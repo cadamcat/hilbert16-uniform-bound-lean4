@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.MixedLayers.Pending.PolydiscTaylor
-import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.SeriesUniqueness
 /-!
 # Taylor coefficients of a convergent multi-index power series

@@ -1,26 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteBoundedJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
-import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffLtBounded
-import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
-import Hilbert16.CleanRoom.Calculus.NumberCutoffEqLarge
 import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLarge
+import Hilbert16.CleanRoom.Calculus.AbsoluteBoundedJoinRatios
+import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
 import Hilbert16.CleanRoom.Calculus.NumberCutoffSlopeRatios
-import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.SecondaryCosine
+import Hilbert16.CleanRoom.Calculus.AbsoluteCentralJoinRatios
+import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffLtBounded
+import Hilbert16.CleanRoom.Calculus.NumberCutoffEqLarge
 import Hilbert16.Separation.SlopeRatios
 /-! # Bounded-slope source ratios over the mechanisms, with the factor displayed
 
@@ -30,8 +14,6 @@ the selected-join factor, one for cutoffs whose leading child is at most the out
 whose leading child lies beyond it. It reads the source precision, the barrier comparison, `ρ`, the slope bound, the
 sum of the angles and a common lower bound `e` of the angles; no constant of the members' geometries
 (`exists_bounded_slope_source_ratio_explicit`). Source: `03-separation.tex:535–541, 574–700`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -309,9 +291,5 @@ theorem exists_bounded_central_slope_source_ratio_explicit (G : CoupledFamily A 
   | join t ht =>
     exact (hmono _ (min_le_left _ _)).trans
       (hjoin i hp a ha hr₁.1 hlowa hslope sourceSign q z hz hnz hx t ht hmech)
-
-#print axioms exists_bounded_slope_source_ratio_explicit
-#print axioms exists_bounded_central_slope_source_ratio_explicit
-#print axioms exists_large_slope_source_ratio_explicit
 
 end Hilbert16.CleanRoom

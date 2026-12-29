@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
 import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
+import Hilbert16.MixedLayers.UnbalancedGeometryDefs
 import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.Retest.FlagInsertion
 /-! # The retained nodes of an unbalanced mixed chart
 
 The primary clocks retain their rows. The two leading logarithm
@@ -16,7 +8,6 @@ rows then determine the ratio row, and its first positive coordinate
 determines the retirement node. The same three cuts are retained.
 Source: `05-elimination.tex:100–182`, `08-mixed.tex:105–127,1166–1183,1395–1408`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -120,7 +111,5 @@ theorem retest_unbalanced_geometry_nodes (R : PrimitiveRetest A A') (d : Fin 2)
     (fun l => (congrFun newRow _).trans (R.exponent_coordinates _ l))
     (fun l outside => (congrFun newRow _).trans (R.exponent_zero_elsewhere _ l outside))
     old.retirement_pos old.retirement_before new.retirement_pos new.retirement_before⟩
-
-#print axioms retest_unbalanced_geometry_nodes
 
 end Hilbert16.MixedLayers

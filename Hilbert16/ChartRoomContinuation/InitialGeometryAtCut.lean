@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-! # Angular geometry from contours extended to the cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -220,7 +211,5 @@ def initialSetup_geometry_at_cut
     first_lower := fun j root sign u hu => by
       rw [(compare sign j u hu).1, (compare (!sign) j u hu).2.1]
       exact (shifted u hu).first_lower j root sign u (midBefore u hu) }
-
-#print axioms initialSetup_geometry_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

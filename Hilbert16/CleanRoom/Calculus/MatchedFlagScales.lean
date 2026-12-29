@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
 import Hilbert16.CleanRoom.Calculus.OldReads
 /-! # Flag scales at matched trial inputs
@@ -13,7 +8,6 @@ compares their scales even when the trials have different cuts.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:95–109,223–241`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -56,8 +50,5 @@ theorem scale_eq_of_matched_flags
     (T.geometry.determination sign j).scale l z =
       (A.geometry.determination sign j).scale l w :=
   congrArg Complex.exp (logarithm_eq_of_matched_flags E E' ht ha input mark l)
-
-#print axioms logarithm_eq_of_matched_flags
-#print axioms scale_eq_of_matched_flags
 
 end Hilbert16.CleanRoom.Series

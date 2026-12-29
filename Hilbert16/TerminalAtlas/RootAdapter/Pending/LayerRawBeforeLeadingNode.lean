@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixRaw
 import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerRawIndependent
-import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
 import Hilbert16.OneRateLayers.Pending.LeadTransitionValue
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
 /-! # The raw functions up to the leading layer band
 
@@ -40,7 +13,6 @@ monoid contains zero. Its raw function is the central passage, and
 every other prefix in these bands has the zero raw function.
 Source: `07-regular.tex:433–459`, `03-separation.tex:62–76`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -99,7 +71,5 @@ theorem layerCore_raw_before_leading (X : LayerChargeDescription Φ) (fit : B.Co
       by_contra active
       exact zero (present.mp active)
     rw [ite_eq_left absent, ite_eq_right zero]
-
-#print axioms layerCore_raw_before_leading
 
 end Hilbert16.OneRateLayers

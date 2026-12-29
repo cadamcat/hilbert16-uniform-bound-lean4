@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `lateralSlowProfiles`

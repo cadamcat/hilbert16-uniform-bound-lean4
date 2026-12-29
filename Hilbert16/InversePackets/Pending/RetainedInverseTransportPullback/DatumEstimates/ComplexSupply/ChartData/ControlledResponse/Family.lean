@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSubRooms
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSubRooms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.ChartCut
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
 /-! # A controlled response family with retained ordinary tests -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 open Set Hilbert16.Blueprint
@@ -187,7 +176,5 @@ Source: 03-separation.tex:91–112; 04-calculus.tex:46–77. -/
 theorem narrowedResponse_exists (rs : FlagPacketResponse B seed) : Nonempty (NarrowedResponse rs) :=
   let ⟨W, _⟩ := narrowedResponse_exists_retaining_samples rs
   ⟨W⟩
-
-#print axioms narrowedResponse_exists_retaining_samples
 
 end Hilbert16.InversePackets.DatumEstimates.ControlledResponse

@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AffineChartVertical
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartBackgroundVertical
-import Hilbert16.ChartRoomContinuation.ChartLogarithmAxis
-import Hilbert16.ChartRoomContinuation.ChartVerticalNode
 import Hilbert16.ChartRoomContinuation.DependentGapVertical
-import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Uniform
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
+import Hilbert16.ChartRoomContinuation.ChartVerticalNode
 /-! # The vertical induction step at a dependent chart node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -151,7 +127,5 @@ theorem interpolatedPath_dependent_vertical {N : ℕ} (hN : 2 ≤ N) {d : Fin m}
     _ ≤ C₀ * (2 ^ q / lam * ((P).referenceLog d u * plog q ((P).referenceLog d u))) :=
       mul_le_mul_of_nonneg_left bound C₀nonneg
     _ = _ := by ring
-
-#print axioms interpolatedPath_dependent_vertical
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

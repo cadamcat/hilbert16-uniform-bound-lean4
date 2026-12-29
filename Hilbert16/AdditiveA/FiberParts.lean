@@ -1,12 +1,6 @@
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Data of the fiber recursion around the lateral graph
 

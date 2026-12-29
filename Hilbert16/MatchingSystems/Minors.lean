@@ -1,13 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Hilbert16.Blueprint.Matching.WordData.CyclicNext
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
 /-!
 # Maximal minors and cyclic transfer matrices
 

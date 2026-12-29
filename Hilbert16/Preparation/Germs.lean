@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Topology.Germ
 import Hilbert16.Preparation.Statements
 /-!
@@ -36,12 +35,6 @@ abbrev AnalyticGerm (n : ℕ) := analyticGermRing n
 /-- The analytic germ represented by an analytic function. -/
 def analyticGermOf {n : ℕ} (f : Space n → ℝ) (hf : AnalyticAt ℝ f 0) :
     AnalyticGerm n := ⟨f, f, hf, rfl⟩
-
-/-- Equality of analytic germs is equality on a neighborhood of the origin. -/
-theorem analyticGermOf_eq_iff {n : ℕ} (f g : Space n → ℝ)
-    (hf : AnalyticAt ℝ f 0) (hg : AnalyticAt ℝ g 0) :
-    analyticGermOf f hf = analyticGermOf g hg ↔ f =ᶠ[𝓝 (0 : Space n)] g := by
-  exact Subtype.ext_iff.trans Germ.coe_eq
 
 /-- Evaluation of an analytic germ at its base point. -/
 def analyticGermValue (n : ℕ) : AnalyticGerm n →+* ℝ :=

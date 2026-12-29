@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.FastFormalRecurrenceDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.FormalGraphFixed
 import Hilbert16.MixedLayers.Pending.FormalInputConstant
 import Hilbert16.MixedLayers.Pending.FormalInputNormalization

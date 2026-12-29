@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringPreparedTargets
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
+import Hilbert16.CleanRoom.Calculus.EnteringPreparedTargets
 import Hilbert16.CleanRoom.Calculus.PreparedSheetServingReserve
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prepared target family and its ordinary reply
 
 The original target of the Taylor interpolation is also the complex
@@ -31,7 +14,6 @@ Source: `03-separation.tex:91–147`;
 `04-calculus.tex:34–77,795–855,889–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -107,7 +89,5 @@ theorem ReferenceTrials.PreparedWindowTrialData.exists_reserved_targets {depth :
     have read := trials.jets (pick a) 0 (Nat.zero_le _) l
     simp only [realJet, Function.iterate_zero, id_eq] at read
     exact Complex.ofReal_injective read
-
-#print axioms ReferenceTrials.PreparedWindowTrialData.exists_reserved_targets
 
 end Hilbert16.CleanRoom

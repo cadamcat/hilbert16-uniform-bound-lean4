@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
-import Hilbert16.ExponentialMonomial.SubJetBounds
 /-! # Constant bounds for exponentials of uniformly bounded arguments -/
 
 noncomputable section

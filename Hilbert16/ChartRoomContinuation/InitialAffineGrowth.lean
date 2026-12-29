@@ -1,8 +1,6 @@
 import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
 /-! # Lower real growth of affine exponential rows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -60,8 +58,5 @@ theorem initialAffine_growth_control_exists {m : ℕ} (c : Fin m → ℝ) (lead 
     have product := mul_le_mul_of_nonneg_left rate
       (show 0 ≤ c lead / 8 * Real.exp (f lead u) by positivity)
     simpa only [mul_one, mul_assoc] using product
-
-#print axioms initialAffine_half_growth
-#print axioms initialAffine_growth_control_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

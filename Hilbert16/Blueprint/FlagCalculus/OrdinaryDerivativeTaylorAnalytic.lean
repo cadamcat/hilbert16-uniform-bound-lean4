@@ -1,11 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ImplicitRoots.RealJetBridge
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Differentiated Taylor control from strip derivatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -141,9 +138,5 @@ theorem OrdinaryDerivativeTaylor.of_complexJets {m n N : ℕ} {b : Space n} {ι 
   OrdinaryDerivativeTaylor.of_complexJetsOnSegments ordinary rooms M B nonneg segment
     (fun i sign band j u v inside p pos order t ht =>
       bound i j p pos order _ (segment i sign band u v inside t ht))
-
-#print axioms norm_ordinary_differentiatedTaylor_le
-#print axioms OrdinaryDerivativeTaylor.of_complexJetsOnSegments
-#print axioms OrdinaryDerivativeTaylor.of_complexJets
 
 end Hilbert16.Blueprint

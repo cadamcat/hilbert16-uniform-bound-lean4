@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.PolynomialStrata
 /-! # Separate zero rational numerators without changing the current clock -/
 
@@ -51,7 +43,5 @@ theorem exists_zeroOrNonzeroRationalSubdivision
   · right
     intro x hx
     exact hn _ hx.2
-
-#print axioms exists_zeroOrNonzeroRationalSubdivision
 
 end Hilbert16.ScalarSubdivision

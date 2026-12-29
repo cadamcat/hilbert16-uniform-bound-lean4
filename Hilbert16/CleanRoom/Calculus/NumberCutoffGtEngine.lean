@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.CutoffGtEngine
-import Hilbert16.Separation.CutoffGtGaps
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.CutoffGtSmall
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.PointTaylor
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceWindows
 /-! # The cutoff engine beyond the outer index for a given lower bound of the angles
 
 Below its join an inner band keeps the owning cosine margin `e/2` over the rate for every common lower bound `e` of the
@@ -26,8 +7,6 @@ angles (`owning_cosine_on_upper_collar_of_lower`, `inner_owning_cosine_of_lower`
 cutoff sources whose leading child lies beyond the outer index then has the gap constant
 `cutoffGtSmallConstant (e / 2)` (`exists_cutoff_gt_engine_of_lower`): it reads the angles from below, and no constant
 of the members' geometries. Source: `03-separation.tex:640–700`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology BigOperators
@@ -345,9 +324,5 @@ theorem exists_cutoff_gt_engine_of_lower (Q : CoupledQuantitativeControl G) (B :
       (fun l hl hlp => hown i sign _ z (lt_of_le_of_lt (hlater l hl) hlp) hband hheight
         (Q.source_owned i sign q z (lt_of_le_of_lt (hlater l hl) hlp) hzo hnz) herr2)
       hxbig hΦ0 hΦ
-
-#print axioms owning_cosine_on_upper_collar_of_lower
-#print axioms inner_owning_cosine_of_lower
-#print axioms exists_cutoff_gt_engine_of_lower
 
 end Hilbert16.CleanRoom

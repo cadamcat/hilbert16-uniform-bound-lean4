@@ -1,42 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.Pending.UniformTerminalSource
+import Hilbert16.Separation.Pending.UniformTerminalCoupling
+import Hilbert16.Separation.Pending.UniformShiftWindow
 import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
-import Hilbert16.Retest.FormalArray
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.Pending.CoupledRealValue
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.Pending.TerminalRequestExtension
+import Hilbert16.Separation.TerminalIsolationSuccessor
 import Hilbert16.Separation.Pending.TerminalRequestRoomFits
 import Hilbert16.Separation.Pending.UniformCouplingOfExact
-import Hilbert16.Separation.Pending.UniformShiftWindow
-import Hilbert16.Separation.Pending.UniformTerminalCoupling
-import Hilbert16.Separation.Pending.UniformTerminalFacts
-import Hilbert16.Separation.Pending.UniformTerminalSource
 import Hilbert16.Separation.StrongerFarControl
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalIsolationSuccessor
-import Hilbert16.Separation.TerminalRequest
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.TerminalIsolation
 /-!
 # The uniform terminal isolation: one controlled terminal family
 
@@ -74,15 +43,6 @@ private theorem samePacketPath_of_heq_ends {R₀ R₁ R₂ R₃ : PacketRequest 
   cases e₀
   cases e₁
   rw [eq_of_heq h₀, eq_of_heq h₁]
-  exact h
-
-private theorem samePacketPath_family_of_heq {R₀ R₁ R₂ : PacketRequest m n k b}
-    {T₀ : PacketTest F n b R₀} {T₁ : PacketTest F n b R₁}
-    {T₂ : PacketTest F n b R₂}
-    (h : SamePacketPath T₀ T₁) (e : R₁ = R₂) (h₂ : HEq T₁ T₂) :
-    SamePacketPath T₀ T₂ := by
-  cases e
-  obtain rfl := eq_of_heq h₂
   exact h
 
 private theorem samePacketPath_of_heq_family {R₀ R₁ R₂ : PacketRequest m n k b}

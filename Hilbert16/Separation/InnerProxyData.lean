@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.LogLift
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SeamExtension
 /-!
 # Inner proxies of a coupling: inputs and glued functions
 
@@ -139,14 +123,6 @@ structure InnerProxyInputs (G : CoupledFamily A E p ell) where
       (∀ e ∈ H.comparisons, e.1 = RateExpression.sinceAnchor →
         (A.test i).path.anchor + e.2 ≤ u) →
       H.Ready (A.test i).path u
-
-/-- The forward readiness of the inputs as a distance after the common start. -/
-theorem InnerProxyInputs.forward_ready_onset {G : CoupledFamily A E p ell} (I : InnerProxyInputs G)
-    (hp : 0 < p.val) (H : RateThreshold m)
-    (hH : ∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) :
-    ∃ s : ℝ, 0 ≤ s ∧ ∀ i u, (A.test i).geometry.commonStart + s ≤ u →
-      H.Ready (A.test i).path u :=
-  A.forward_onset_of_far H (I.forward_ready hp H hH)
 
 /-- A quantitative control supplies the inner inputs. -/
 def CoupledQuantitativeControl.innerProxyInputs {G : CoupledFamily A E p ell}

@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # The zero packets inserted at the zero prefixes
 
 The cleanup keeps the raw zero-prefix packets and inserts a zero packet where there is none. A packet whose tree is
@@ -20,7 +11,6 @@ vanishing jets at every lifted point (`germJet_eq_zero_of_vanishes`) and along e
 (`LiftedEvaluation.jet_eq_zero_of_vanishes`). The zero branch at every zero prefix gives a pruned tree
 (`zeroPrefixPruned_of_branches`, beside the definition). Source: `04-calculus.tex:494–499,571–573`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,16 +72,6 @@ theorem germJet_eq_zero_of_vanishes {d : ℕ} {g : LiftedFunction Tag d} (hg : R
     filter_upwards [(g.domain_open _).mem_nhds hr.some.contains] with y hy using hg _ y hy
   · rfl
 
-/-- A vanishing raw has vanishing jets along every evaluation, on its domain. -/
-theorem LiftedEvaluation.jet_eq_zero_of_vanishes {d : ℕ} {g : LiftedFunction Tag d} {D : Set ℂ}
-    {input : ℂ → ComplexSpace d} (E : LiftedEvaluation g D input) (hg : RawVanishes g) {z : ℂ} (hz : z ∈ D)
-    (w : List (ComplexDerivativeSlot d)) : E.jet w z = 0 := by
-  obtain ⟨W, r, _, hzW, _, hw⟩ := E.locally_represented z hz
-  obtain ⟨hin, hjet⟩ := hw z ⟨hzW, hz⟩
-  rw [hjet w]
-  refine complexIndependentJet_eq_zero_of_eventually ?_ w
-  filter_upwards [(g.domain_open r).mem_nhds hin] with y hy using hg r y hy
-
 /-- The zero label is a child of the zero prefix one band up. -/
 theorem PacketLabel.child_zero_zero {d : ℕ} (hd : d < m) :
     PacketLabel.child (⟨d, hd⟩ : Fin m) (0 : Space d) 0 = ⟨⟨d + 1, by omega⟩, 0⟩ := by
@@ -103,13 +83,6 @@ theorem PacketLabel.child_zero_zero {d : ℕ} (hd : d < m) :
 namespace ZeroPrefixPruned
 
 variable {C : PacketCore Tag F n b}
-
-/-- In a tree pruned at its zero prefixes, the children of a zero prefix which is not reachable are absent, and so their
-raws vanish. -/
-theorem child_vanishes (pruned : ZeroPrefixPruned C) {sign : Bool} {j : Fin m}
-    (unreach : ¬ reachableRawPrefix C.tree sign j.isLt.le (0 : Space j.val)) (a : ℝ) :
-    RawVanishes (C.raw sign (PacketLabel.child j 0 a)) :=
-  C.absent_raw sign j 0 a fun ha => unreach (pruned sign j a ha)
 
 /-- In a tree pruned at its zero prefixes, the raw at a zero label which is not reachable vanishes: it is the absent
 child zero of the zero prefix one band up. -/
@@ -128,15 +101,5 @@ theorem zeroRaw_vanishes (pruned : ZeroPrefixPruned C) {sign : Bool} {e : Fin (m
     exact key
 
 end ZeroPrefixPruned
-
-#print axioms reachableRawPrefix_zero_succ
-#print axioms complexIndependentJet_eventuallyEq_of
-#print axioms complexIndependentJet_zero_fun
-#print axioms complexIndependentJet_eq_zero_of_eventually
-#print axioms germJet_eq_zero_of_vanishes
-#print axioms LiftedEvaluation.jet_eq_zero_of_vanishes
-#print axioms PacketLabel.child_zero_zero
-#print axioms ZeroPrefixPruned.child_vanishes
-#print axioms ZeroPrefixPruned.zeroRaw_vanishes
 
 end Hilbert16.CleanRoom

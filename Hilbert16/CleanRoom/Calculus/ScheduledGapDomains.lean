@@ -1,25 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveGaps
-import Hilbert16.CleanRoom.Calculus.PositiveZeroGerms
 import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Tools.JointLawZeroCoefficients
-import Hilbert16.Retest.FormalArray
 /-! # The finite domains of the zero-prefix transitions
 
 All the transition budgets used for the adjacent gaps are one.
@@ -27,7 +10,6 @@ The coefficient neighbourhood and the margin for the side estimate
 can therefore be fixed before asking for any derivatives.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:34–77,494–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -88,12 +70,5 @@ theorem gapTransition_budget {t : TransitionRequest m}
   obtain ⟨_, _, h⟩ := List.mem_flatMap.mp mem
   obtain ⟨_, _, rfl⟩ := List.mem_map.mp h
   rfl
-
-#print axioms gapDomains
-#print axioms gapInventory_labels
-#print axioms gapInventory_next
-#print axioms gapInventory_child
-#print axioms GapDomains.fit
-#print axioms gapTransition_budget
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

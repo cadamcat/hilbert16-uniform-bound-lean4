@@ -1,58 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.FirstRatesBelow
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.StripHardConstants
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawColumnAgreement
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawEarlyTargetStrips
-import Hilbert16.CleanRoom.Tools.JointLawLaterAnchoredFamily
-import Hilbert16.CleanRoom.Tools.JointLawLaterRetunedGeometry
-import Hilbert16.CleanRoom.Tools.JointLawLiftBands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreePath
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawServedLiftFamily
+import Hilbert16.CleanRoom.Tools.JointLawLaterAnchoredFamily
 import Hilbert16.CleanRoom.Tools.JointLawTwoPointStrips
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.FirstRatesBelow
+import Hilbert16.CleanRoom.Calculus.StripHardConstants
 /-! # Served lifts through two points tuned at their working anchors
 
 A carried family slow on its whole forward range is lifted at two far complex points of one vertical line by served and
@@ -63,7 +13,6 @@ the moved anchors, and their derivatives on one strip are at most one vanishing 
 Source: `02-flags.tex:288–364,581–697,793–834`; `03-separation.tex:78–112,191–205,1092–1103,1211–1218`;
 `04-calculus.tex:34–77,223–241,660–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,8 +38,6 @@ theorem ExplicitPath.retuneFree {P : FreePath F} {cut : ℝ} (h : ExplicitPath P
     exact start l u later forward
   · change a - (B + a - P.anchor) ≤ cut
     linarith
-
-#print axioms ExplicitPath.retuneFree
 
 end Hilbert16.CleanRoom
 
@@ -850,8 +797,6 @@ theorem exists_servedLiftTwo_anchored (S : RoomService V near) {depth : RayDepth
       rw [Complex.ofReal_im, abs_zero]
       exact O.width_positive
 
-#print axioms exists_servedLiftTwo_anchored
-
 end Hilbert16.CleanRoom.JointGrowth
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -861,100 +806,5 @@ open Set Hilbert16.Blueprint
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {V : ServedChart C} {near box : Set (ComplexSpace n)}
   {growth : PacketRequest m n k b → ℝ} {ι : Type}
-
-/-- Reanchor and retune the admitted lift before reading the answer. The
-marked sample has the same input and lies strictly after the reading cut. -/
-theorem TrackedRays.reanchor_reserved (P : PreparedScalarAnswers V.carrier C growth) (a : P.Answer)
-    {B : ControlledPacketTests F b (P.admission a) ι} {O : StripTests n b ι} (T : TrackedRays V near B O box)
-    (rules : ∀ i, ExplicitRulesTo (B.test i).path ((B.test i).workingAnchor - (P.admission a).backstep))
-    (explicit : ∀ i, ∃ t, ExplicitPath (B.test i).path t)
-    (angular : B.InAngularRooms) (taylor : Nonempty (OrdinaryTaylorControl B (P.admission a).taylorOrder))
-    {p : ℝ} (low : 2 < p) (high : p ≤ V.power) (power : ∀ i, (B.test i).geometry.sidePower = p)
-    (seed : ∀ i, PacketFlagEvaluation C (B.test i))
-    (lifts : ∀ i, (seed i).lift = V.mark (B.test i).path.freeLog)
-    (shift : ι → ℝ) (later : ∀ i, (B.test i).workingAnchor ≤ shift i) (far : ∀ i, 2 ≤ shift i)
-    (clock : ∀ e ∈ B.threshold.comparisons, e.1.ClockFree ∨ e.1 = RateExpression.sinceAnchor)
-    (μ : VanishingModulus)
-    (slow : ∀ i j r, 0 < r → r ≤ max (P.admission a).jetOrder (P.admission a).taylorOrder → ∀ u : ℝ,
-      shift i - (P.admission a).backstep ≤ u →
-      ‖realJet r (fun v => ((B.test i).ordinary.real_reference v j : ℂ)) u‖ ≤ μ.value u)
-    (sample : ι → ℂ) (clear : ∀ i, shift i - (P.working a).backstep < (sample i).re) :
-    ∃ B' : ControlledPacketTests F b (P.admission a) ι,
-      (∀ i, (B'.test i).path.anchor = shift i) ∧
-      (∀ i, ((P.reading a B').test i).input (sample i) = (B.test i).input (sample i)) ∧
-      (∀ i, ((P.reading a B').test i).geometry.commonStart < (sample i).re) ∧
-      ∃ E : ∀ i, PacketEvaluation C ((P.reading a B').test i),
-        Nonempty (DifferentiatedPacketBounds (P.reading a B') E) ∧
-        TrackedMembers V near growth (P.reading a B') E ∧
-        ∀ i, (E i).lift = (seed i).lift := by
-  obtain ⟨R, flags, rooms, bound, _, marks⟩ :=
-    contextTests_reanchor_at_order B angular seed taylor shift later
-  have farR (i : ι) : 2 ≤ (R.family.test i).workingAnchor := (R.tests i).anchor.symm ▸ far i
-  have clockR : ∀ e ∈ R.family.threshold.comparisons, e.1.ClockFree ∨ e.1 = RateExpression.sinceAnchor :=
-    fun e h => clock e (R.threshold ▸ h)
-  have slowR (i : ι) (j : Fin n) (r : ℕ) (positive : 0 < r)
-      (order : r ≤ max (P.admission a).jetOrder (P.admission a).taylorOrder)
-      (u : ℝ) (past : (R.family.test i).workingAnchor - (P.admission a).backstep ≤ u) :
-      ‖realJet r (fun v => ((R.family.test i).ordinary.real_reference v j : ℂ)) u‖ ≤ μ.value u := by
-    rw [(R.tests i).ordinary]
-    rw [(R.tests i).anchor] at past
-    exact slow i j r positive order u past
-  let B' := R.family.retuneLater farR clockR μ
-    (fun i j r positive order u past => slowR i j r positive (order.trans (le_max_left _ _)) u past)
-  have raysR : TrackedRays V near R.family O box := T.of_later (fun i => (R.tests i).path)
-    (fun i => (R.tests i).ordinary.trans (T.ordinary i))
-    (fun i => by rw [(R.tests i).anchor]; exact sub_le_sub_right (later i) _)
-  have rays' : TrackedRays V near B' O box :=
-    ⟨raysR.whole, raysR.references, raysR.compact, raysR.inside, raysR.range,
-      raysR.slow, raysR.ordinary, raysR.started⟩
-  have explicit' (i : ι) : ∃ t, ExplicitPath (B'.test i).path t := by
-    obtain ⟨t, h⟩ := explicit i
-    rw [← (R.tests i).path] at h
-    exact ⟨t, h.retuneFree _ _⟩
-  have rules' (i : ι) : ExplicitRulesTo (B'.test i).path ((B'.test i).workingAnchor - (P.admission a).backstep) := by
-    have old := rules i
-    rw [← (R.tests i).path] at old
-    have moved := old.mono (show (B.test i).workingAnchor - (P.admission a).backstep ≤
-        (R.family.test i).workingAnchor - (P.admission a).backstep by
-      rw [(R.tests i).anchor]
-      exact sub_le_sub_right (later i) _)
-    exact moved.retuneFree _ _
-  have angular' : B'.InAngularRooms := by
-    obtain ⟨q, side, inRooms⟩ := rooms
-    exact ⟨q, side, inRooms⟩
-  have taylor' : Nonempty (OrdinaryTaylorControl B' (P.admission a).taylorOrder) := by
-    obtain ⟨H⟩ := bound
-    exact ⟨⟨H.constant, H.constant_positive, fun _ => μ, H.real_jet_bound,
-      fun _ i j r positive order u _ past _ => slowR i j r positive (order.trans (le_max_right _ _)) u past,
-      H.comparison⟩⟩
-  let flags' (i : ι) : PacketFlagEvaluation C (B'.test i) :=
-    { lift := (flags i).lift
-      root_lifts := (flags i).root_lifts
-      background := (flags i).background
-      logarithm := (flags i).logarithm
-      background_lift := (flags i).background_lift
-      logarithm_lift := (flags i).logarithm_lift
-      background_identity := (flags i).background_identity
-      logarithm_identity := (flags i).logarithm_identity
-      cutoffDomain := (flags i).cutoffDomain
-      cutoff := (flags i).cutoff }
-  have lifts' (i : ι) : (flags' i).lift = V.mark (B'.test i).path.freeLog := by
-    change (flags i).lift = V.mark (R.family.test i).path.freeLog
-    rw [(marks i).1, (R.tests i).path]
-    exact lifts i
-  obtain ⟨E, bounds, tracked⟩ := TrackedRays.members_of_reserved P a rays' rules' explicit' angular' taylor' low high
-    (fun i => (R.tests i).sidePower.trans (power i)) flags' lifts'
-  refine ⟨B', fun i => (R.tests i).anchor, fun i => ?_, fun i => ?_, E, bounds, tracked, fun i => ?_⟩
-  · change (R.family.test i).input (sample i) = (B.test i).input (sample i)
-    exact congrFun (R.tests i).input (sample i)
-  · rw [((P.reading a B').test i).geometry_backstep]
-    change (R.family.test i).workingAnchor - (P.working a).backstep < (sample i).re
-    rw [(R.tests i).anchor]
-    exact clear i
-  · rw [tracked.lifts i, lifts i]
-    change V.mark (R.family.test i).path.freeLog = V.mark (B.test i).path.freeLog
-    rw [(R.tests i).path]
-
-#print axioms TrackedRays.reanchor_reserved
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

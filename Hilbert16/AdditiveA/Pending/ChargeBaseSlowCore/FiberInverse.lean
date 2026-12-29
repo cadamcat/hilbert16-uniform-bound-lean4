@@ -1,22 +1,6 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FiberBound
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.GevreyInverse
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.TransformFormal
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.LateralFormalArguments
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The formal inverse of the lateral fiber change -/
 
 noncomputable section

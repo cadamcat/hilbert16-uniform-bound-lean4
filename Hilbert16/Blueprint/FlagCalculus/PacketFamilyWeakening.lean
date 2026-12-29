@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.StartRestrictedGeometry
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
 import Hilbert16.FlagPaths.FamilyCapControl
+import Hilbert16.Blueprint.FlagCalculus.CutRestriction
+import Hilbert16.Blueprint.PacketBounds
 /-!
 # Weakening of finite demands and prepared transports
 
@@ -493,9 +485,5 @@ theorem ControlledPacketTests.weaken_self {R : PacketRequest m n k b} {ι : Type
   cases A
   simp only [ControlledPacketTests.weaken]
   congr
-
-#print axioms restrictAngularGeometry_self
-#print axioms PacketTest.weaken_self
-#print axioms ControlledPacketTests.weaken_self
 
 end Hilbert16.Blueprint

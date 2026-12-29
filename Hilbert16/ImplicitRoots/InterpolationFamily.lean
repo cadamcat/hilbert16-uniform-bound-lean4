@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationFunctions
+import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
 import Hilbert16.ImplicitRoots.InterpolationTail
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
 /-!
 # Common control of the selected interpolants
 
@@ -340,7 +323,5 @@ theorem ordinary_interpolation_controlled_family_proof {n : ℕ} {b : Space n}
     actual_test := fun _ => rfl
     common_bound := rfl
     no_backgrounds := rfl }⟩
-
-#print axioms Hilbert16.Blueprint.Packages.ordinary_interpolation_controlled_family_proof
 
 end Hilbert16.Blueprint.Packages

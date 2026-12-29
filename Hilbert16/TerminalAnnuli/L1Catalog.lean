@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
 import Hilbert16.TerminalAnnuli.L3Catalog
-import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.SwapData
-import Hilbert16.TerminalAnnuli.SwapPiece
 /-!
 # The large-amplitude logarithmic letters
 
@@ -68,7 +57,5 @@ theorem l1_regime_letters (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε
     rw [append_castAdd_param] at this
     exact inv_ne_zero this
   exact hlet V curve start finish (swap_subarc N hm hc hε2 h) hne hA
-
-#print axioms l1_regime_letters
 
 end Hilbert16.TerminalAnnuli

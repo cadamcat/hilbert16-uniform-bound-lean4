@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegimeBall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # The common ordinary neighborhoods of the selected samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -59,13 +45,6 @@ theorem source_ordinary : Tendsto packetOrdinaryInput D.sourceFilter (𝓝 D.b) 
       (dist_le_pi_dist x (D.anchors.point a) (Fin.castAdd D.k j)).trans_lt (mem_ball.mp hx.1)
   exact (dist_triangle _ _ _).trans_lt ((add_lt_add short (mem_ball.mp close)).trans_eq (add_halves ε))
 
-theorem source_of_radius {ρ : ℕ → ℝ} (small : Tendsto ρ atTop (𝓝 0))
-    {test : Space (D.n + D.k) → Prop} (event : ∀ᶠ x in D.sourceFilter, test x) :
-    ∀ᶠ a in atTop, ∀ x ∈ D.sourceBall (ρ a) a, test x := by
-  obtain ⟨r, hr, all⟩ := D.source_eventually.mp event
-  filter_upwards [all, small.eventually (gt_mem_nhds hr)] with a ha tiny x hx
-  exact ha x (sourceBall_mono tiny.le a hx)
-
 variable {D}
 
 theorem NoCut.source_inside (uncut : D.NoCut) :
@@ -76,9 +55,5 @@ theorem NoCut.source_test (uncut : D.NoCut) {test : Space (D.n + D.k) → Prop}
     ∀ᶠ x in D.sourceFilter, test x := by
   obtain ⟨r, hr, room⟩ := uncut.regime_ball test all
   exact D.source_eventually.mpr ⟨r, hr, room.mono fun a h x hx => (h x hx).2⟩
-
-#print axioms source_ordinary
-#print axioms source_of_radius
-#print axioms NoCut.source_test
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

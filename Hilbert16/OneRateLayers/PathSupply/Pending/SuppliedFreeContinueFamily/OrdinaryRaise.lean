@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
+import Hilbert16.Blueprint.FlagGeometry
 /-! # Ordinary tests read at a higher order on a later strip -/
 
 noncomputable section

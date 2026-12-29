@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawDecomposition
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
 /-! # The fixed source-loss data of the output
 
 The output's normalizations are the frame's, weakened; its join weight is the common join weight of
@@ -28,7 +9,6 @@ precisions: since the largest reserve is at most the square of the output's, eve
 output source is paid by the output's reserve.
 Source: `03-separation.tex:187–204`, `04-calculus.tex:101–127,147–158,407–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -171,19 +151,6 @@ def outputLossData (U : UniformPacketBounds (fam.weaken h htay) Out)
   join_precision_room s node hj :=
     outputSourceOf_join_room H rm h hB htay fam E Em window ready covers J cB (hU s) hj
 
-theorem outputLossData_normalization_jet (U : UniformPacketBounds (fam.weaken h htay) Out)
-    (hU : ∀ s : PacketSourceIndex U, OutputSourceOf H rm h htay fam E Em window ready covers J
-      J.context cB (outputReserve J) s.member s.sign s.band s.atom s.term)
-    (i : ι) (sign : Bool) (r : NormalizationRequest m) (hr : r ∈ R.normalizations) :
-    ((outputLossData H rm h hB htay fam E Em window ready covers J cB U hU).normalization i sign r
-      hr).jet = (J.context.fixedSourceLossData.normalization i sign r (h.2.2.2.2.2.2.2.1 hr)).jet :=
-  rfl
-
 end Data
-
-#print axioms maxReserve_le_sq
-#print axioms outputSourceOf_join_room
-#print axioms outputLossData
-#print axioms outputLossData_normalization_jet
 
 end Hilbert16.CleanRoom.PositiveAnalytic

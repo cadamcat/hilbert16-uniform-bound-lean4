@@ -1,24 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeColumn
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRates
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeSlopes
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeColumn
 /-! # One numerical threshold for the discs of the controlled family
 
 The centre pays one unit of backward room. The entire horizontal
 projection then has the same analytic and geometric estimates.
 Source: `02-flags.tex:305–336,581–634`, `03-separation.tex:959–1058,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -75,7 +63,5 @@ theorem fringeColumns (B : DifferentiatedPacketBounds A E) (rates : CommonFar A 
     exact slopes i t (past t (next _ ht)) ((RateThreshold.ready_append J G).mp (rl t ht).1).2 s
   intro t ht
   exact ⟨next t ht, clock t ht, ((RateThreshold.ready_append J G).mp (rl t ht).1).1⟩
-
-#print axioms fringeColumns
 
 end Hilbert16.CleanRoom.Route

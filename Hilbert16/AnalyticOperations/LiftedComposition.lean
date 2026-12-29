@@ -1,11 +1,7 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
 import Hilbert16.AnalyticOperations.Pending.LiftedHolomorphic
+import Hilbert16.AnalyticOperations.Pending.LiftedSmooth
 import Hilbert16.AnalyticOperations.Pending.LiftedOverlap
 import Hilbert16.AnalyticOperations.Pending.LiftedRoom
-import Hilbert16.AnalyticOperations.Pending.LiftedSmooth
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 /-!
 # Actual lifted analytic composition
 

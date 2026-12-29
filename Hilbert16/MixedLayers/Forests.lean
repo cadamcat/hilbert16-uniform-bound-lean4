@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.CarlemanBasic
 /-!
 # Ordered forests of mixed field events

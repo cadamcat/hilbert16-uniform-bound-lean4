@@ -1,37 +1,13 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListCopies
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.ListedLaw
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ListedLaw
+import Hilbert16.CleanRoom.Calculus.PreparedRecorded
+import Hilbert16.CleanRoom.Calculus.MemberFrame
 /-! # A swept list recorded over the frame of a selected member -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -90,25 +66,6 @@ theorem SweptListedLaw.toMember (law : SweptListedLaw C Y) (p : Fin v)
   exact ⟨V.toMember (Y p) inside, near, order, finite.toMember p inside members, one,
     ⟨regime⟩, ⟨p, rfl⟩, G, shape, answers.toMember (Y p) inside, short.toMember (Y p) inside⟩
 
-/-- The selected scalar and anchor regime give both records from one
-list. The prepared record keeps the short-window answers at reserve
-zero.
-Source: `04-calculus.tex:141–158,185–241,1107–1144` and
-`05-elimination.tex:233–262`. -/
-theorem SweptListedLaw.recordedMember (law : SweptListedLaw C Y) (p : Fin v)
-    (room : ∀ i, (Y i).core.realDomain = (Y p).core.realDomain)
-    (regime : PacketRegimeWitness (Y p).core) :
-    Recorded (Y p).core (fun _ : Fin 1 => (Y p).core) ∧
-      ReserveDraft.PreparedRecorded (Y p).core (fun _ : Fin 1 => (Y p).core) := by
-  let members := fun i => (Y i).toMember (Y p)
-  have swept := law.toMember p (fun i => (room i).le) regime
-  have listed := swept.listed
-  have joint := listed.jointLaw
-  have covers (i : Fin v) : (Y p).core.realDomain ⊆ (members i).core.realDomain := (room i).ge
-  exact ⟨⟨v, members, fun _ => p, fun _ => rfl, covers, listed, listed.recutsListed, joint⟩,
-    ReserveDraft.PreparedRecorded.of_unreserved
-      ⟨v, members, fun _ => p, fun _ => rfl, covers, swept, joint⟩⟩
-
 /-- When a selected member holds the rooms of the full list, its
 singleton keeps the swept answers and the given anchor regime.
 Source: `04-calculus.tex:141–158,185–241,1107–1144` and
@@ -126,12 +83,5 @@ theorem SweptListedLaw.recordedSingleton (law : SweptListedLaw C Y) (p : Fin v)
   exact ⟨⟨1, singleton, id, fun _ => rfl, fun _ => subset_rfl, listed, listed.recutsListed, joint⟩,
     ReserveDraft.PreparedRecorded.of_unreserved
       ⟨1, singleton, id, fun _ => rfl, fun _ => subset_rfl, swept, joint⟩⟩
-
-#print axioms ListAnswers.ShortWindows.comap
-#print axioms SweptListedLaw.comap
-#print axioms ListAnswers.ShortWindows.toMember
-#print axioms SweptListedLaw.toMember
-#print axioms SweptListedLaw.recordedMember
-#print axioms SweptListedLaw.recordedSingleton
 
 end Hilbert16.CleanRoom.JointGrowth

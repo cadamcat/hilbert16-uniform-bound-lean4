@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.MasterChildRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleProductCoefficients
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleProductSeriesCoefficients
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.UniformOmittedJets
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Positive finite cutoff errors paid by raw factor counts -/
 
 noncomputable section
@@ -167,47 +139,5 @@ theorem nonterminalScaleProductSeries_cutoff_of_factor_cost
       (fun p hp => (hWs p).mul (hGs p hp)) hxU
       (mul_nonneg hC0 (Real.exp_nonneg _)) hterms
     exact htail.mono (le_of_eq (by dsimp only [D]; ring))
-
-/-- A common raw factor count gives the corresponding special case of
-an exponent-dependent factor cost. Zero coefficients need no count bound. -/
-theorem nonterminalScaleProductSeries_cutoff_uniform
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    {R Q : PacketRequest m n k b}
-    (h_src : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    {ι : Type} (A : ControlledPacketTests F b Q ι)
-    (E : ∀ i, PacketEvaluation C (A.test i)) (B : DifferentiatedPacketBounds A E)
-    (K : ℝ) (hG : PacketLabelGrowth A E (displayedSourceRequest F C γ scaleCoeff scaleRep R) K)
-    (t : TransitionRequest m) (ht : t ∈ R.transitions) (hnext : t.band.val + 1 < m)
-    (P : TaylorSeries m (t.band.val + 1)) (hpoly : TaylorSeries.ScaleProducts F P)
-    (hP : TaylorSeries.FactorsWithin
-      (deepChildFactorSet (deepChildren C γ scaleCoeff scaleRep h_src A E B t ht)
-        (displayedTerms C γ t.sign t.band t.prefixValues)) P)
-    (Nf : ℕ) (M eta epsilon etaW : ℝ) (heta : 0 < eta) (heps : 0 < epsilon) (hW : 0 < etaW)
-    (hcount : ∀ p ∈ P, p.2.coeff ≠ 0 → p.2.factors.length ≤ Nf)
-    (hside : 2 * (|K| + 1) / eta ≤ Q.minimumSideWeight) :
-    ∃ (H : RateThreshold m) (D : ℝ), 0 ≤ D ∧
-      (∀ e ∈ H.comparisons, ∃ v ∈ A.threshold.comparisons, e.1 = v.1) ∧
-      ∀ (idx : ι) (word : List (ComplexDerivativeSlot (n + k))), word ∈ R.derivatives →
-        ∀ z ∈ ((A.test idx).geometry.room t.sign t.band).fringe,
-        (A.test idx).InWindow B.threshold z.re → H.Ready (A.test idx).path z.re →
-        ∀ (s : CurrentRoom C t.sign t.band), s.lift = (E idx).lift t.sign t.band →
-          (A.test idx).input z ∈ s.domain →
-        ∀ (terms : List (TaylorTerm m (t.band.val + 1)))
-          (S : TaylorRoom C t.sign ⟨t.band.val + 1, hnext⟩ terms),
-          S.room.lift = (E idx).lift t.sign ⟨t.band.val + 1, hnext⟩ →
-          (A.test idx).input z ∈ S.domain →
-        deepChildFactorSet (deepChildren C γ scaleCoeff scaleRep h_src A E B t ht)
-          (displayedTerms C γ t.sign t.band t.prefixValues) ⊆ termFactors terms →
-        SubJetBound (fun x => TaylorSeries.value (S.valuation x) (s.scaleValue t.band x) P -
-          TaylorSeries.value (S.valuation x) (s.scaleValue t.band x) (TaylorSeries.truncate M P))
-          ((A.test idx).input z) word (D * Real.exp (-(M - (Nf : ℝ) * eta - epsilon - etaW) *
-            (((A.test idx).geometry.determination t.sign t.band).scale t.band z).re)) := by
-  apply nonterminalScaleProductSeries_cutoff_of_factor_cost C γ scaleCoeff scaleRep h_src A E B K hG
-    t ht hnext P hpoly hP M eta ((Nf : ℝ) * eta) epsilon etaW heta heps hW ?_ hside
-  intro p hp hpM hc
-  have hn : (p.2.factors.length : ℝ) ≤ Nf := Nat.cast_le.mpr (hcount p hp hc)
-  nlinarith
 
 end Hilbert16.ExponentialMonomial

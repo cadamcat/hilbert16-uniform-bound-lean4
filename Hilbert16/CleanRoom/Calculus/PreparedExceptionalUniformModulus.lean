@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedExceptionalModulus
 /-! # Exceptional bounds for every power on the same ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -52,7 +50,5 @@ theorem preparedExceptional_allPowers {C : ℝ} (Cnonnegative : 0 ≤ C) :
       _ ≤ K p * (preparedExceptionalModulus.value u * Real.exp f) :=
         mass.trans ((le_mul_iff_one_le_right (zero_lt_one.trans_le (KOne p))).mpr EOne)
       _ = _ := (mul_assoc _ _ _).symm
-
-#print axioms preparedExceptional_allPowers
 
 end Hilbert16.CleanRoom

@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveLimit
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Graph
 import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolveLimit
 /-! # A common ordinary ball for the prepared roots -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -89,7 +72,5 @@ theorem root_uniform (W : PacketRegimeWitness (step.slots 0).core)
     exact far j (demand j) (mem_ball.mpr (by simpa only [y, o, clock j] using near))
   obtain ⟨N, late⟩ := eventually_atTop.mp contradiction
   exact late N le_rfl
-
-#print axioms root_uniform
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft.ScheduledPreparedRegularStep

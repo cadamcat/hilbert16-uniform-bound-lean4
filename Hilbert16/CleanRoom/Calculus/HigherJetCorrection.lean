@@ -11,7 +11,6 @@ by a power of `z - z̄₀`, and of its conjugate; the conjugate summand vanishes
 coefficients of the polynomial solve a triangular system whose diagonal is the value of the factor in front at `z₀`.
 Source: `04-calculus.tex:695–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -471,17 +470,5 @@ theorem norm_higherCorrection_coeff_le (L K : ℕ) (u : ℝ) {v : ℝ} (v0 : 0 <
         rw [← power]
         unfold higherConstant
         ring
-
-#print axioms iteratedDeriv_centredPoly
-#print axioms jetCoeff_spec
-#print axioms iteratedDeriv_higherCorrection
-#print axioms higherCorrection_jets
-#print axioms higherCorrection_star
-#print axioms higherCorrection_realJet_eq_zero
-#print axioms norm_iteratedDeriv_higherFactor_le
-#print axioms pow_le_norm_higherFactor
-#print axioms norm_jetCoeff_le
-#print axioms norm_higherCorrection_le
-#print axioms norm_higherCorrection_coeff_le
 
 end Hilbert16.CleanRoom

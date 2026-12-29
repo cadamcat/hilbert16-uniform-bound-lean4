@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceTransitions
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.MonomialEstimates
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawTransitions
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.MonomialFormula
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-!
 # Explicit background transition jets and canonical truncation corrections
 

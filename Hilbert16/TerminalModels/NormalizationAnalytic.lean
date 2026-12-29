@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.AffinePolynomials
-import Hilbert16.TerminalModels.ConnectorKernels
 import Hilbert16.TerminalModels.ConnectorNormalization
 /-! # Analytic dependence of independent connector coefficient ties -/
 
@@ -69,7 +66,5 @@ theorem normalizedConnector_analytic {d : ℕ}
   · simp only [if_neg hside]
     exact (((hsign.mul hradius).div hv_an hv).mul
       (affineCoefficient_analytic state x y _ radius b hstate hx hy hdelta hradius _ _))
-
-#print axioms normalizedConnector_analytic
 
 end Hilbert16.TerminalModels

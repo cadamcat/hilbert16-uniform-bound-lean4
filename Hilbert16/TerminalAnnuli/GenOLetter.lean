@@ -1,39 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenCompLetter
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenMixedSubarc
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.LayerArgsFrom
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerTrims
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
 import Hilbert16.TerminalAnnuli.Passages
+import Hilbert16.TerminalAnnuli.GenCompLetter
+import Hilbert16.TerminalAnnuli.GenMixedSubarc
 /-!
 # Mixed-trimmed one-rate letters over generalized atlases
 
@@ -278,8 +248,5 @@ theorem gO_zero_on_path (hΔ : 0 < Δ) (hF : LayerFit LO aq)
     M.kernel.transfer (gOMain G i j T L aq D M1 Δ LO y) = 0
   rw [M.kernel_transfer, hmain, gOOutput, hcv1, hcv2, hphat, hΘL, hΘR]
   ring
-
-#print axioms gOPresentation
-#print axioms gO_zero_on_path
 
 end Hilbert16.TerminalAnnuli

@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInvert
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseDifferential
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # An inverse estimate on all physical directions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -102,8 +93,5 @@ theorem scheduled_physical_inverse {q N : ℕ} (position : Fin (E.n+E.k) → Fin
     exact ((U.le_of_opNorm_le unit x).trans_eq (one_mul _)).trans
       ((A.inverse.le_of_opNorm_le bound _).trans (mul_le_mul_of_nonneg_left estimate
         ((norm_nonneg _).trans bound)))
-
-#print axioms ScheduledRecovers.comp
-#print axioms scheduled_physical_inverse
 
 end Hilbert16.CleanRoom.Route

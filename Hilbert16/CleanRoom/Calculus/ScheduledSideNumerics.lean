@@ -1,6 +1,4 @@
 import Hilbert16.CleanRoom.Calculus.ScheduledSideGauge
-import Hilbert16.Separation.InnerBarrier
-import Hilbert16.Separation.JoinEnvelope
 /-! # The power correction is small on the good collar
 
 The speed grows at most as the reference logarithm times a
@@ -8,7 +6,6 @@ polylogarithm. The power correction therefore costs a vanishing
 fraction of the join cost, uniformly in the speed.
 Source: `02-flags.tex:305–322,581–634`, `03-separation.tex:379–433,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -66,7 +63,5 @@ theorem sideGaugeSmall (hD : 0 < D) (hc : 0 ≤ C) (tol : 0 < δ) (N : ℕ) :
   refine (sideGaugeBounds S pos deep).2.trans ((div_le_iff₀ (sq_pos_of_pos lpos)).mpr ?_)
   change S.re * L + 2 * ‖S‖ ≤ _
   linarith [mul_le_mul_of_nonneg_right first lpos.le]
-
-#print axioms sideGaugeSmall
 
 end Hilbert16.CleanRoom.Route

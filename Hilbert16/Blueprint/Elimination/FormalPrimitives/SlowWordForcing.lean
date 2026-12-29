@@ -1,9 +1,5 @@
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordPolynomials
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `slowWordForcing`

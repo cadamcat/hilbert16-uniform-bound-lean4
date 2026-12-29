@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FamilyFringeScale
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.FringeScaleBounds
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.Pending.GapComparisons
 /-! # Common modulus bounds for evaluated band scales -/
 
 noncomputable section

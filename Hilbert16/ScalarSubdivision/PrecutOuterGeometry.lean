@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ActualCoefficientAnnuli
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientProfileBounds
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PrecutProfileComparison
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
 import Hilbert16.ScalarSubdivision.SignedOuterCoefficientRatios
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.PrecutProfileComparison
 /-! # Outer monomial margins chosen before a displacement cutoff -/
 
 noncomputable section
@@ -37,66 +10,6 @@ namespace Hilbert16.ScalarSubdivision
 open Set Hilbert16.Blueprint
 
 variable {d a M q : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
-
-/-- A selected numerator index past the degree bound does not exist.
-Source: 09-subdivision.tex:433–477. -/
-theorem no_outer_degree_index {n : ℕ} (h : max M q < n + 1) :
-    ¬ ∃ r : Fin (max M q + 1), r.val = n + 1 := by
-  rintro ⟨r, hr⟩
-  have hrlt := r.isLt
-  omega
-
-/-- Every polynomial within the signed degree bound has zero coefficient
-at an index beyond that bound. Source: 09-subdivision.tex:433–477. -/
-theorem outer_numerator_coeff_eq_zero {n : ℕ} (h : max M q < n + 1)
-    {N : Polynomial ℝ} (hN : N.natDegree ≤ max M q) : N.coeff (n + 1) = 0 :=
-  Polynomial.coeff_eq_zero_of_natDegree_lt (hN.trans_lt h)
-
-theorem RationalScalarData.signedNear_outer_coeff_eq_zero (R : RationalScalarData P M q)
-    (center : ClockBandCenter a) (η : ℝ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-    {n : ℕ} (h : max M q < n + 1) (v : Space (a + 1)) :
-    ((R.signedNear center η hσ).numerator v).coeff (n + 1) = 0 :=
-  outer_numerator_coeff_eq_zero h ((R.signedNear center η hσ).numerator_degree v)
-
-/-- A degree below the outer index remains zero after normalization.
-Source: 09-subdivision.tex:433–477,540–561. -/
-theorem RationalDiskData.normalized_outer_coeff_eq_zero
-    {R : RationalScalarData P M q} {ρ : ℝ} (D : RationalDiskData R ρ)
-    (hN : ∀ x ∈ P.region, R.numerator (clockBasePoint P x) ≠ 0)
-    {n : ℕ} (h : M < n + 1) (v : Space (a + 1)) :
-    ((D.normalizedData hN).numerator v).coeff (n + 1) = 0 :=
-  Polynomial.coeff_eq_zero_of_natDegree_lt
-    (((D.normalizedData hN).numerator_degree v).trans_lt h)
-
-/-- No nonempty chart keeps a nonzero outer coefficient past the degree.
-Source: 09-subdivision.tex:540–561. -/
-theorem RationalDiskData.no_nonempty_outer_leading_chart
-    {R : RationalScalarData P M q} {ρ : ℝ} (D : RationalDiskData R ρ)
-    (hN : ∀ x ∈ P.region, R.numerator (clockBasePoint P x) ≠ 0)
-    {n : ℕ} (h : M < n + 1) {S : ScalarIdentityPiece A}
-    (hne : ∃ x, x ∈ S.region) :
-    ¬ ∀ x ∈ S.region,
-      ((D.normalizedData hN).numerator (clockBasePoint P x)).coeff (n + 1) ≠ 0 := by
-  intro hall
-  obtain ⟨x, hx⟩ := hne
-  exact hall x hx (D.normalized_outer_coeff_eq_zero hN h (clockBasePoint P x))
-
-/-- A signed-near disk of degree `max M q` has the same empty outer chart.
-Source: 09-subdivision.tex:540–561. -/
-theorem RationalDiskData.signedNear_no_nonempty_outer_leading_chart
-    {R : RationalScalarData P M q} {ρ : ℝ} (D : RationalDiskData R ρ)
-    (C : ClockBandCenter a) (η : ℝ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-    (hbase : C.base ⊆ D.base)
-    (hcenter : ∀ v ∈ C.base, |C.center v| < ρ) (hη : η ≤ ρ / 4)
-    (hN : ∀ x ∈ (signedNearCenterPiece P C η hσ).region,
-      (R.signedNear C η hσ).numerator
-        (clockBasePoint (signedNearCenterPiece P C η hσ) x) ≠ 0)
-    {n : ℕ} (h : max M q < n + 1) {S : ScalarIdentityPiece A}
-    (hne : ∃ x, x ∈ S.region) :
-    ¬ ∀ x ∈ S.region,
-      (((D.signedNear C η hσ hbase hcenter hη).normalizedData hN).numerator
-        (clockBasePoint (signedNearCenterPiece P C η hσ) x)).coeff (n + 1) ≠ 0 :=
-  (D.signedNear C η hσ hbase hcenter hη).no_nonempty_outer_leading_chart hN h hne
 
 /-- Restriction does not change the signed-near numerator or denominator.
 Source: 09-subdivision.tex:407–419. -/
@@ -361,73 +274,5 @@ theorem actualCoefficientMixedRatios_of_signedNear_disk
 variable {m n : ℕ} {Q : ScalarIdentityPiece A} {B : UniformBoxForm P} {θ : ℝ}
     {C : RegularCriticalBranch P B n θ} {R : RationalScalarData P M q}
     {earlier : Fin m → Space (a + 1) → ℝ} {ρ : ℝ}
-
-/-- The original cell fixes one ratio tolerance. Outer monomial margins
-for that tolerance, and the comparison of later actual profiles with it,
-are both chosen before any child disk.
-Source: 09-subdivision.tex:433–477,563–571. -/
-theorem FullCriticalPreparation.exists_precut_outer_margins
-    (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center earlier))
-    (c : OpenClockCell F.partition) (D : RationalDiskData R ρ)
-    (hN : ∀ x ∈ P.region, R.numerator (clockBasePoint P x) ≠ 0)
-    (hroom : ∀ v ∈ C.center.base, |C.center.center v| < ρ)
-    {K ε : ℝ} (hK : 0 ≤ K) (hε : 0 < ε) :
-    ∃ μ α δ : ℝ, 0 < μ ∧ 0 < α ∧ α ≤ 1 ∧ 0 < δ ∧ δ < min ρ B.radius / 4 ∧ δ ≤ 1 ∧
-      (∀ (ν : ℝ) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (ρ' : ℝ)
-        (D' : RationalDiskData (R.signedNear C.center ν hσ) ρ')
-        (hN' : ∀ x ∈ (signedNearCenterPiece P C.center ν hσ).region,
-          (R.signedNear C.center ν hσ).numerator
-            (clockBasePoint (signedNearCenterPiece P C.center ν hσ) x) ≠ 0)
-        (v : Space (a + 1)), v ∈ C.center.base → v ∈ D'.base →
-        (∀ k ≤ q, |((D'.normalizedData hN').denominator v).coeff k| ≤ K) →
-        ∀ r : ℝ, 0 < r → r < δ → r < 2 * ρ' → C.radius v ≤ α * r / 2 →
-          let N := (D'.normalizedData hN').numerator v
-          let Q := (D'.normalizedData hN').denominator v
-          N.coeff (n + 1) ≠ 0 ∧
-            (∀ k, k ≠ n + 1 → |N.coeff k / N.coeff (n + 1)| * r ^ k / r ^ (n + 1) < μ) ∧
-            ∀ k, 0 < k → k ≤ q → |Q.coeff k| * r ^ k < μ) ∧
-      ∀ (hsub : Q.region ⊆ P.region) (hcoord : Q.coordinate = P.coordinate)
-        (hscalar : Q.scalar = P.scalar) (η₀ : ℝ) (b : Bool) {ρ₀ : ℝ}
-        (D₀ : RationalDiskData ((R.restrictTo hsub hcoord hscalar).signedNear C.center η₀
-          (stateSign_sign b)) ρ₀)
-        (hN₀ : ∀ x ∈ (signedNearCenterPiece Q C.center η₀ (stateSign_sign b)).region,
-          ((R.restrictTo hsub hcoord hscalar).signedNear C.center η₀
-            (stateSign_sign b)).numerator
-            (clockBasePoint (signedNearCenterPiece Q C.center η₀ (stateSign_sign b)) x) ≠ 0)
-        (r : Fin (max M q + 1)) (x : Space (a + 2)),
-        x ∈ preparedClockRegion (signedNearCenterPiece Q C.center η₀ (stateSign_sign b))
-          (F.partition.cell c.val) →
-        (∀ k, |actualCoefficientMixedRatios (D₀.normalizedData hN₀) r x k| < μ) →
-        ∀ k, |(preparedCoefficientMixedProfiles (D₀.normalizedData hN₀)
-          (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D₀ hN₀ c.val) r).value
-            (fun j => x (Fin.castAdd 2 j))
-            ((preparedClockPiece (signedNearCenterPiece Q C.center η₀ (stateSign_sign b))
-              (F.partition.definableCell c.val) c.property
-              (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D₀ hN₀ c.val)).coordinate
-                x).1
-            ((signedNearCenterPiece Q C.center η₀ (stateSign_sign b)).coordinate x).2 k| < ε := by
-  obtain ⟨μ, hμ, hprofile⟩ := F.exists_precut_mixed_profile_tolerance c hε
-  obtain ⟨α, δ, hα, hαone, hδ, hδroom, hδone, hratios⟩ :=
-    C.exists_signed_outer_coefficient_ratios D hN hroom hK hμ
-  exact ⟨μ, α, δ, hμ, hα, hαone, hδ, hδroom, hδone, hratios, hprofile⟩
-
-#print axioms no_outer_degree_index
-#print axioms outer_numerator_coeff_eq_zero
-#print axioms RationalScalarData.signedNear_outer_coeff_eq_zero
-#print axioms RationalDiskData.normalized_outer_coeff_eq_zero
-#print axioms RationalDiskData.no_nonempty_outer_leading_chart
-#print axioms RationalDiskData.signedNear_no_nonempty_outer_leading_chart
-#print axioms RationalScalarData.signedNear_restrictTo_numerator_eq
-#print axioms RationalScalarData.signedNear_restrictTo_denominator_eq
-#print axioms RationalScalarData.signedNear_restrictTo_normalizedNumerator_eq
-#print axioms RationalScalarData.signedNear_restrictTo_normalizedDenominator_eq
-#print axioms signedNearCenterPiece_coordinate_of_coordinate_eq
-#print axioms signedNearCenterPiece_clockBasePoint_of_coordinate_eq
-#print axioms signedNearCenterPiece_clockBase_mem
-#print axioms signedNearCenterPiece_canonical_state_bounds
-#print axioms actualCoefficientMixedRatios_of_signedNear_outer
-#print axioms actualCoefficientMixedRatios_of_signedNear_disk
-#print axioms actualCoefficientMixedRatios_of_outer_index
-#print axioms FullCriticalPreparation.exists_precut_outer_margins
 
 end Hilbert16.ScalarSubdivision

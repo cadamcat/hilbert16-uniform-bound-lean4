@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveCollarsBelow
-import Hilbert16.CleanRoom.Calculus.PositivePointPlacement
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # Collars of a second geometry below points above the side of a given one
 
 Along the vertical line of a point of a band of a given geometry the phase increases, so above the side its cosine is
@@ -18,7 +13,6 @@ inside the given room the point itself is compared along the given vertical line
 `j - 2` of the third geometry when `T`'s side cosines are small (`collar_two_below_point`).
 Source: `03-separation.tex:44–50,106–112,244–251,1288–1299`; `02-flags.tex:581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -281,12 +275,5 @@ theorem collar_two_below_point {P₁ P₂ : FreePath F} (T : AngularGeometry P�
   have hstT : T.commonStart < z.re := T.commonStart_lt_of_mem_room hzT
   have below := collars_below_sides T X sign hstT hstX logsTX rateX (by linarith) errX cosT i le_rfl
   exact above_collar_two_below T X sign hij hzT below
-
-#print axioms cos_phase_antitone
-#print axioms cos_phase_le_side
-#print axioms above_collar_of_point
-#print axioms above_collar_above_side
-#print axioms collar_below_point_above_side
-#print axioms collar_two_below_point
 
 end Hilbert16.CleanRoom

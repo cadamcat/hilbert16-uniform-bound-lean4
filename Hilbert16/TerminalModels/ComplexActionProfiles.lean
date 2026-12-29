@@ -1,6 +1,3 @@
-import Hilbert16.TerminalModels.BoundedActionInverse
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
 import Hilbert16.TerminalModels.ComplexActionTime
 /-! # Holomorphic endpoint-anchored action powers -/
 
@@ -99,10 +96,5 @@ theorem complexActionEndProfile_real (r : ℝ) (w : (ℝ × ℝ) × ℝ)
     ← Complex.ofReal_log hy.le, ← Complex.ofReal_mul, ← Complex.ofReal_exp,
     ← Real.rpow_def_of_pos hy]
   rfl
-
-#print axioms analyticOnNhd_complexActionStartProfile
-#print axioms analyticOnNhd_complexActionEndProfile
-#print axioms complexActionStartProfile_real
-#print axioms complexActionEndProfile_real
 
 end Hilbert16.TerminalModels

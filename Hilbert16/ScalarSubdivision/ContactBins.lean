@@ -77,8 +77,4 @@ theorem contact_power_identity {t θ : ℝ} (ht : 0 < t) (hθ : 0 < θ)
       rw [contact_clock_factorization ht, Real.mul_rpow (le_of_lt ht) (le_of_lt hratio)]
       ring
 
-#print axioms exists_contact_baselines
-#print axioms contact_bin_shift
-#print axioms contact_power_identity
-
 end Hilbert16.ScalarSubdivision

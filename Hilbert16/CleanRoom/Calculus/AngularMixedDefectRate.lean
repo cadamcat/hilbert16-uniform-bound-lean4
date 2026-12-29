@@ -1,26 +1,5 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMixedDefectLabel
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.FiniteDecay
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.FiniteRequests
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.NoSource
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.InitialUses
 /-! # The common prescribed rate of mixed defects
 
 The finite label set and the finite derivative order fix a positive
@@ -29,7 +8,6 @@ zero defect. The estimates are uniform from the combined threshold.
 Source: 08-mixed.tex:707–768,1041–1071,1185–1222; 04-calculus.tex:42–77.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers.MixedWeightedChart.DefectBoundAux
@@ -188,7 +166,5 @@ theorem defectBound_of_labels (X : MixedWeightedChart word A) (array : PairedArr
   intro Kbound H hK retained sign j α requested
   have member : (sign, ⟨j.castSucc, α⟩) ∈ L := Finset.mem_toList.mpr (mem_requestedMainLabels.mpr requested)
   exact all Kbound H hK retained _ member sign j α rfl
-
-#print axioms defectBound_of_labels
 
 end Hilbert16.MixedLayers.MixedWeightedChart.DefectBoundAux

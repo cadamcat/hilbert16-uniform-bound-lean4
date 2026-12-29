@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.ExpressionSubstitution
 /-!
 # Flattening generated analytic systems
@@ -153,9 +152,3 @@ theorem absoluteZeroClosure_of_substitutions {a n m b k l : ℕ}
   exact σ.finite_isolatedPoints_of_flatten B G hB hBzero hS
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.isIsolated_preimage_homeomorph_iff
-#print axioms Hilbert16.ProjectionCount.ExpressionSubstitution.flatten_domain_iff
-#print axioms Hilbert16.ProjectionCount.ExpressionSubstitution.flatten_zeros_iff
-#print axioms Hilbert16.ProjectionCount.ExpressionSubstitution.finite_isolatedPoints_of_flatten
-#print axioms Hilbert16.ProjectionCount.absoluteZeroClosure_of_substitutions

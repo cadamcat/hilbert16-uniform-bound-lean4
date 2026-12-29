@@ -1,31 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.InterpolantSlowWith
-import Hilbert16.CleanRoom.Calculus.InterpolantStrips
 import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TwoSidedInterpolation
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.InterpolationFamily
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.SelectedAffine
+import Hilbert16.CleanRoom.Calculus.TwoSidedInterpolation
 /-! # Target interpolation with small jets on the original anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -365,8 +342,5 @@ theorem exists_windowTargetStrips_ball (c : Space r) {near : Set (ComplexSpace r
   obtain ⟨O, width, range, hits, jets, start, _, window, global⟩ :=
     make κ point v target nonreal low near bounded error
   exact ⟨O, width, fun a z hz => subset_closure (range a hz), hits, jets, start, window, global⟩
-
-#print axioms exists_windowTargetStrips_room
-#print axioms exists_windowTargetStrips_ball
 
 end Hilbert16.CleanRoom

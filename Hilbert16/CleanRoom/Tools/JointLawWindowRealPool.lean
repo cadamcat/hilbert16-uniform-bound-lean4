@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFrameOrder
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
 import Hilbert16.CleanRoom.Tools.JointLawBoundedWindowRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawMatchedWindowFrames
 import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WindowFrameOrder
 /-! # The real-column service of a common family of two-point strips -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -207,9 +182,5 @@ theorem exists_windowRealTrialPool {mark : (ℂ → Fin k → ℂ) → Bool → 
   obtain ⟨least, least0, X, H, far, gap, D, common, D0, point, sign, band, primary, secondary, jets, slow,
     _, points⟩ := make A references controls order jet taylor explicit room inside larger sep sep0
   exact ⟨least, least0, X, H, far, gap, D, common, D0, point, sign, band, primary, secondary, jets, slow, points⟩
-
-#print axioms exists_windowRealTrialPool_inRoom
-
-#print axioms exists_windowRealTrialPool
 
 end Hilbert16.CleanRoom.JointGrowth

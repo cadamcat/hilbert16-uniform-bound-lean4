@@ -1,6 +1,3 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.PowerAnnuli.Additive.ResidualBase
 /-!
@@ -197,4 +194,3 @@ theorem rateEuler_pureMask {k r : ℕ} (rt : Fin r → ℚ) (b : Fin r → ℚ)
     ring
 
 end Hilbert16.PowerAnnuli
-

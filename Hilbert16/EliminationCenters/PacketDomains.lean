@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-!
 # Ordinary and real domains of packet fields
 
@@ -52,8 +48,5 @@ theorem freeDomain_nonempty_of_witness {P : RealPacketField Tag F n b}
   have hmem := A.admissible 0
   have hprod := (P.core.real_domain_product _).mp hmem
   exact ⟨_, hprod.2⟩
-
-#print axioms ordinary_subset_of_real_subset
-#print axioms freeDomain_nonempty_of_witness
 
 end Hilbert16.EliminationCenters

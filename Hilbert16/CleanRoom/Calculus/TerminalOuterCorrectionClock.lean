@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterRateClock
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Envelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.LogLift
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.UniformDecay
 /-! # Compatible analytic rates and logarithms on ready cuts
 
 The common error estimates for the Cauchy correction and its logarithm
@@ -27,7 +6,6 @@ apply on prescribed forward cuts while preserving the original clock allowance.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -229,9 +207,5 @@ theorem exists_compatible_retained_corrections_on_ready_cuts_clockWithin (G : Co
     rw [hdifference z, norm_neg]
     exact hcutBound z
 
-
-#print axioms exists_fullCoupledRate_correction_threshold_on_ready_cuts_clockWithin
-#print axioms exists_fullCoupledRate_correction_common_error_on_ready_cuts_clockWithin
-#print axioms exists_compatible_retained_corrections_on_ready_cuts_clockWithin
 
 end Hilbert16.CleanRoom

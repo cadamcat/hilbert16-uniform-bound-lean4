@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
 import Hilbert16.CleanRoom.Calculus.PreparedNativeLineJets
 import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Holomorphic backgrounds on a strip as trial backgrounds
 
 A background which is holomorphic and bounded on a strip has the vertical jets, the real first jet
@@ -13,7 +9,6 @@ and the vanishing defect which the path estimates of a trial read on the inner h
 Source: `02-flags.tex:338–364`; `04-calculus.tex:46–57,705–711,747–786`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -25,9 +20,6 @@ variable {m k : ℕ} {F : FlagSignature m k}
 
 /-- The bound of the first two vertical jets on the inner half of a strip. -/
 def stripJetBound (M width : ℝ) : ℝ := M * (4 / width) + 2 * M * (4 / width) ^ 2
-
-theorem stripJetBound_nonneg {M width : ℝ} (hM : 0 ≤ M) (positive : 0 < width) : 0 ≤ stripJetBound M width := by
-  unfold stripJetBound; positivity
 
 theorem trialBackground_of_strip {P : FreePath F} {D : BandDetermination P} {M width : ℝ} (hM : 0 ≤ M)
     (positive : 0 < width) (domain : D.domain = interpolationStrip width)
@@ -117,8 +109,5 @@ theorem strip_defect {P : FreePath F} {D : BandDetermination P} {width : ℝ}
   simp only [ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.toSpanSingleton_apply, one_smul, smul_eq_mul,
     zero_mul, ← mul_assoc, Complex.I_mul_I]
   simp
-
-#print axioms trialBackground_of_strip
-#print axioms strip_defect
 
 end Hilbert16.CleanRoom

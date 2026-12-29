@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.ScheduledAtomStore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartFormulaFormation
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
 /-! # Storing an occurrence on an unchanged ordinary product
 
 The entry is kept on the actual chart of the calculation. When
@@ -31,8 +8,6 @@ the ordinary domain is unchanged there is no need to discard any
 initial anchors. The longer list keeps the selected source data
 of all the earlier occurrences.
 Source: `04-calculus.tex:191–241,356–432,623–652,1068–1087`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -55,15 +30,6 @@ def Sourced (S : ScheduledPreparedState Y B) (V : ServedChart (Y 0).core) (order
 def SourcedRead (S : ScheduledPreparedState Y B) (V : ServedChart (Y 0).core)
     (order : ℕ) (v : Space (n + k) → ℝ) : Prop :=
   ∃ read : S.CalculationRead v, read.next.Sourced V order
-
-theorem Sourced.listed (input : S.Sourced V order) : S.ListedBelow V order := by
-  obtain ⟨X, _⟩ := input
-  exact ⟨X.power, X.low, X.high, X.near, X.count, X.members, X.index, X.member_eq, X.room, X.law⟩
-
-theorem SourcedRead.read {v : Space (n + k) → ℝ} (input : S.SourcedRead V order v) :
-    S.ReadsOnChart V order v := by
-  obtain ⟨read, sources⟩ := input
-  exact ⟨read, sources.listed⟩
 
 theorem sourced_of_selection (p : ℝ) (low : 2 < p) (high : p ≤ V.power)
     {near : ℕ → Set (ComplexSpace n)} {C : PacketCore Tag F n b} {chart : ServedChart C}
@@ -164,8 +130,5 @@ theorem readAtSameProduct (input : S.ChartOperands V order)
     subst K
     rfl
   exact aligned (congrArg RealPacketField.core first.symm) frame
-
-#print axioms sourced_initial
-#print axioms readAtSameProduct
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState

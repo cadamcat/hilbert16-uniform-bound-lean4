@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePremise
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveNegativePrefix
-import Hilbert16.CleanRoom.Calculus.PositivePrefixSource
-import Hilbert16.CleanRoom.Calculus.PositiveReadBound
 import Hilbert16.CleanRoom.Calculus.PositiveReadPlace
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
+import Hilbert16.CleanRoom.Calculus.PositiveNegativePrefix
+import Hilbert16.CleanRoom.Calculus.PositiveReadBound
 /-! # Values and bounds read on placed terminal families along one sequence
 
 Along one sequence of usable target points of a band `b` of the response, terminal families at the leaves read by the
@@ -35,7 +12,6 @@ word jets of the zero-prefix raw of `b` of the response are eventually bounded (
 No position of the points against the fringe of `b` is used, so the band may be the band of the points or the band
 before it. Source: `03-separation.tex:1128–1209,1335–1354`; `04-calculus.tex:494–537,561–571`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -148,8 +124,5 @@ theorem CoreConfiguration.bounded_of_zeroPlaced (c : CoreConfiguration D continu
   have cl := c.supplyClauses_of_placed Dc cover word (T.isolated q) (usable q) (target q) herr (per q).2.1
   rw [cl.2.2.2.1, cl.2.2.2.2.1]
   exact hq
-
-#print axioms CoreConfiguration.valuesAt_of_placed
-#print axioms CoreConfiguration.bounded_of_zeroPlaced
 
 end Hilbert16.CleanRoom

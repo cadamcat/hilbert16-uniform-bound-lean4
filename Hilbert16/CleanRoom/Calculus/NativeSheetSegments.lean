@@ -1,13 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.SegmentTrials
 import Hilbert16.CleanRoom.Calculus.SheetPoints
 import Hilbert16.CleanRoom.Calculus.SheetService
 import Hilbert16.CleanRoom.Calculus.SolvedSheetPlacement
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
 /-! # The segment trial between two recorded sheets
 
 Both roots have the same real branch Taylor centre at the target
@@ -16,7 +12,6 @@ Jacobian along their whole segment.
 Source: `04-calculus.tex:839–855,889–977,1060–1084`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -51,8 +46,5 @@ theorem read_native_sheet_segment {x₀ x₁ : ComplexSpace q}
         (segmentAt (ordinaryGraphInput (T.input z) x₀) (ordinaryGraphInput (T.input z) x₁) t) := by
   rw [← ordinaryGraphInput_segment]
   exact ⟨norm_segmentAt_sub_le between outer inner, close _ (norm_segmentAt_sub_le between inside₀ inside₁)⟩
-
-#print axioms ordinaryGraphInput_segment
-#print axioms read_native_sheet_segment
 
 end Hilbert16.CleanRoom.Series

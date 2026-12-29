@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.Systems
 import Hilbert16.GeneratorJets.SplitStatements
 /-!
 # Projection jets and finite word membership.
@@ -265,28 +262,5 @@ theorem jet_agree {d : ℕ} (w : List (Fin d)) (f g : Blueprint.Space d → ℝ)
   exact key x hxU
 
 end ProjectionJets
-
-/-- C2a bridge. -/
-theorem C2a_proof : projectionJetOldStatement (a := a) (n := n) (m := m) (extra := extra)
-    (S := S) := by
-  intro F w x hall
-  obtain ⟨w', hlen, hfun⟩ := ProjectionJets.jet_comp_old F w hall
-  exact ⟨w', hlen, hfun x⟩
-
-/-- C2b bridge. -/
-theorem C2b_proof : projectionJetExtraStatement (a := a) (n := n) (m := m) (extra := extra)
-    (S := S) := by
-  intro F w x hex
-  exact ProjectionJets.jet_comp_extra F w x hex
-
-/-- M7 bridge. -/
-theorem M7_proof : wordsThroughMemStatement := by
-  intro r w N h
-  exact ProjectionJets.wordsThrough_mem w N h
-
-/-- M6 bridge. -/
-theorem M6_proof : jetAgreeStatement := by
-  intro d w f g x h
-  exact ProjectionJets.jet_agree w f g x h
 
 end Hilbert16.GeneratorJets

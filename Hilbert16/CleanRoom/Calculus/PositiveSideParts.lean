@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveSideClear
 import Hilbert16.CleanRoom.Calculus.PositiveSideCosine
 import Hilbert16.CleanRoom.Calculus.PositiveTwoPoint
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The clauses of the side point read on the given response
 
 Along members of the response of a configuration at points ready at the levels `q`, past the common start, eventually
@@ -23,7 +10,6 @@ are at least `q`, and the error has a common vanishing modulus. A second geometr
 at the point, the side point in its room and a small error, then meets all clauses of the side point.
 Source: `02-flags.tex:581–634,672–690`; `03-separation.tex:44–50,106–112`; `04-calculus.tex:50–54`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -78,31 +64,5 @@ theorem CoreConfiguration.eventually_side_parts (c : CoreConfiguration D continu
     exact (hp (i q)).1 j
   rw [div_le_iff₀ (hqpos.trans_le hrate), hepsj]
   linarith [hqe j]
-
-#print axioms CoreConfiguration.eventually_side_parts
-
-/-- The clauses of the side point at a band from their parts: those of the given geometry (its error, its angle over
-its rate, its side cosine below half a lower bound of the angle of the second geometry) and those of the second
-geometry (the side point in its room, the same rate and band logarithms, its error, and its angle at least `51 / 20`
-times the given one). Source: `03-separation.tex:44–50,106–112`. -/
-theorem sidePointClauses_of_parts {P P' : FreePath F} (O : AngularGeometry P) (G : AngularGeometry P') (sign : Bool)
-    (i : Fin m) (z : ℂ) {ε₀ : ℝ}
-    (wRoom : atHeight sign z.re ((O.room sign i).side z.re) ∈ (G.room sign i).domain)
-    (sameW : (O.determination sign i).logarithm i (atHeight sign z.re ((O.room sign i).side z.re)) =
-      (G.determination sign i).logarithm i (atHeight sign z.re ((O.room sign i).side z.re)))
-    (hrate : P'.rate i z.re = P.rate i z.re)
-    (sideCos : P.rate i z.re * Real.cos (lateralSign sign *
-      ((O.determination sign i).logarithm i (atHeight sign z.re ((O.room sign i).side z.re))).im) ≤ ε₀ / 2)
-    (sameZ : z ∈ (O.room sign i).domain → z ∈ (G.room sign i).domain →
-      (O.determination sign i).logarithm i z = (G.determination sign i).logarithm i z)
-    (large : ε₀ ≤ G.epsilon i) (ratio : 51 / 20 * O.epsilon i ≤ G.epsilon i) (hpos : 0 < P.rate i z.re)
-    (errO : O.error.value z.re ≤ 1 / 10) (errG : G.error.value z.re ≤ 1 / 10)
-    (cosO : O.epsilon i / P.rate i z.re ≤ 1 / 2) :
-    SidePointClauses O G sign i z := by
-  refine ⟨wRoom, sameW, hrate, sideCos.trans (by linarith), sameZ, ?_, errO, errG, cosO⟩
-  rw [hrate, ← mul_div_assoc]
-  exact div_le_div_of_nonneg_right ratio hpos.le
-
-#print axioms sidePointClauses_of_parts
 
 end Hilbert16.CleanRoom

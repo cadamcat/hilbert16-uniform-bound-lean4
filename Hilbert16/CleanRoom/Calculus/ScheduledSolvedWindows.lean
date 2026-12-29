@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowComparisonNativeGraph
-import Hilbert16.CleanRoom.Calculus.WindowRoomCompatibility
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceTrialOrder
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The common geometric service at a regular successor
 
 Only the old equation occurrences and the finite geometric order
@@ -33,7 +11,6 @@ enter the two comparison schedules. The same selections supply the
 new chart windows and their ordinary restrictions.
 Source: `04-calculus.tex:34–77,662–694,795–869,927–939,1077–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,8 +56,5 @@ theorem SheetGraph.scheduledSolvedWindows (G : SheetGraph X L weight)
   have windows := G.chartWindowService_on_solvedChart slot chart marks identifies powerFit
     S.contextData.regime weight0 frame native previous.1
   exact ⟨G.windowComparisonGraph_of_nativeFrameClasses weight0 frame native, windows, windows.preparedRooms⟩
-
-#print axioms JointGrowth.ChartWindowService.preparedRooms
-#print axioms SheetGraph.scheduledSolvedWindows
 
 end Hilbert16.CleanRoom

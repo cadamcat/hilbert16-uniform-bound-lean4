@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TargetFamiliesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.FirstLeafItemRoom
-import Hilbert16.Separation.Pending.FirstLeafPlan
 import Hilbert16.Separation.Pending.FirstLeafRooms
-import Hilbert16.Separation.Pending.FirstLeafSeedRequest
 import Hilbert16.Separation.Pending.FirstLeafTargetWindowExists
-import Hilbert16.Separation.Pending.FirstLeafTerminalRoom
+import Hilbert16.Separation.Pending.FirstLeafPlan
+import Hilbert16.Separation.Pending.FirstLeafSeedRequest
 import Hilbert16.Separation.Pending.TargetsAlong
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
 /-!
 # The first-leaf target plan from the common core
 

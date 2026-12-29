@@ -1,22 +1,11 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepExpansionSupport
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
-import Hilbert16.ExponentialMonomial.Raw
 import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.DisplayedItems
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepExpansionSupport
 /-! # Earlier prefixes of factors in a Taylor expansion
 
 Source: 04-calculus.tex:280–304,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -116,9 +105,5 @@ theorem displayedTerms_factor_restrict (C : PacketCore Tag F n b) (γ : Space m)
       (f.1, f.2 ∘ Fin.castLE before) ∈ termFactors (displayedTerms C γ sign i (x ∘ Fin.castLE before)) := by
   rw [termFactors_displayedTerms_eq] at mem ⊢
   exact labelTerms_factor_restrict C γ sign i.val j.val j.isLt.le x before f mem
-
-#print axioms labelTerms_factor_restrict
-#print axioms labelTerms_factor_zero_on_path
-#print axioms displayedTerms_factor_restrict
 
 end Hilbert16.ExponentialMonomial

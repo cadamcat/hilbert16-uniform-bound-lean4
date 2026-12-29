@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L3CoverData
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3LayerFit
-import Hilbert16.TerminalAnnuli.L3LayerRoom
 import Hilbert16.TerminalAnnuli.L3LayerRoom2
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
 /-!
 # One-rate rooms of small-slope cells at one-rate centers
 
@@ -73,7 +63,5 @@ theorem l3_o_cell_rooms (T : L3Setup k r S0)
       hA sR hsR slack hslack ρη hρη0 hρη hAmax ρX hρX0 hfast hslow).spec
     hbase θ a i p hθ ha hi hiR hp hpR
   exact ⟨M, hpos, lib, hθM, hampM, hinM, hpsM⟩
-
-#print axioms l3_o_cell_rooms
 
 end Hilbert16.TerminalAnnuli

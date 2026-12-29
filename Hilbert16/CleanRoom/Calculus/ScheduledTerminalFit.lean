@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularFiniteWindowFit
 import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.AngularScheduledRoomTransport
-import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
 import Hilbert16.CleanRoom.Calculus.PreparedChartWindowService
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalInventory
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalMember
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPlacement
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawLocalWindowLift
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Fitting all terminal visits of one occurrence
 
 The ordinary box and cap may be decreased to meet those of the
@@ -41,7 +13,6 @@ and each subsequent terminal step on one datum.
 Source: `03-separation.tex:91–112,142–172,1065–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -176,7 +147,5 @@ theorem ScheduledTerminalLeaves.fit
     D, carrier, rate, records _ (fits _ seedUsed), windows _ seedUsed, max 0 bound, le_max_left _ _, ?_⟩⟩
   intro S state ell he
   exact (place ⟨ell, he⟩ S state).mono ((above (Set.mem_range_self _)).trans (le_max_right _ _))
-
-#print axioms ScheduledTerminalLeaves.fit
 
 end Hilbert16.CleanRoom.Route

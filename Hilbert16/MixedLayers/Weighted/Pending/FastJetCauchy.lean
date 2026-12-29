@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 noncomputable section
 
 namespace Hilbert16.MixedLayers

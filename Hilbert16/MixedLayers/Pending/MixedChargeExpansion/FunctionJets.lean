@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePassage
 import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeJetCalculus
-import Hilbert16.MixedLayers.Pending.TreeCountable
 /-! # Word jets of analytic functions and actual charge functions -/
 
 noncomputable section
@@ -41,21 +32,6 @@ theorem functionJet_eq_mixedComplexJet {S : MixedSpec} {d : ℕ} {K : ScalarKern
   induction word with
   | nil => rfl
   | cons j rest ih => simp only [functionJet, mixedComplexJet, ih]
-
-/-- Equality near every point of an open set is preserved under word jets. -/
-theorem functionJet_congr {S : MixedSpec} {d : ℕ} {K : ScalarKernel d}
-    (C : MixedCertificate K S) (word : List (Fin d))
-    {f g : ((ℂ × ℂ) × MixedCoefficientPoint S) → ℂ}
-    {U : Set ((ℂ × ℂ) × MixedCoefficientPoint S)} (hU : IsOpen U) (hfg : EqOn f g U) :
-    EqOn (functionJet C word f) (functionJet C word g) U := by
-  induction word with
-  | nil => exact hfg
-  | cons j rest ih =>
-    intro z hz
-    have he : functionJet C rest f =ᶠ[𝓝 z] functionJet C rest g :=
-      Filter.eventually_of_mem (hU.mem_nhds hz) (fun w hw => ih hw)
-    change fderiv ℂ (functionJet C rest f) z _ = fderiv ℂ (functionJet C rest g) z _
-    rw [he.fderiv_eq]
 
 /-- The analytic charge calculus identifies every word jet with its numbered recipe. -/
 theorem functionJet_charge_eq {S : MixedSpec} {d : ℕ} {K : ScalarKernel d}

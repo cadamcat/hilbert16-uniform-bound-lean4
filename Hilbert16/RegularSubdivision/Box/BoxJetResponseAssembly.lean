@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Box.ActualBoxJetSelectors
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
 import Hilbert16.RegularSubdivision.Box.DescendingJetThresholds
-import Hilbert16.RegularSubdivision.Box.GlobalBoxJetSelectors
-import Hilbert16.RegularSubdivision.Box.PreparedBoxJetSelectors
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.PhysicalScalarJets
-import Hilbert16.ScalarSubdivision.PreparedBoxScaleRegularity
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
 /-! # Global physical subdivisions from local jet responses -/
 
 noncomputable section
@@ -102,7 +88,5 @@ theorem UniformBoxForm.subdivision_of_jet_responses_reg
   obtain ⟨j, v, hv⟩ := hU l
   rw [hv]
   exact hT j v
-
-#print axioms UniformBoxForm.subdivision_of_jet_responses_reg
 
 end Hilbert16.ScalarSubdivision

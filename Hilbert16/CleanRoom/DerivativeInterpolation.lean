@@ -1,39 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.DerivativeAdmission
-import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.DerivativePathGrowth
-import Hilbert16.CleanRoom.DerivativePathSupply
-import Hilbert16.CleanRoom.DerivativePaths
-import Hilbert16.CleanRoom.DerivativeReadiness
 import Hilbert16.CleanRoom.DerivativeTarget
-import Hilbert16.CleanRoom.FactorContinuation
-import Hilbert16.CleanRoom.FactorDatum
-import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.RetainedDerivative
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardAimed
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.DerivativePathGrowth
+import Hilbert16.CleanRoom.DerivativeReadiness
 /-! # Interpolating the selected derivative on the original histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -129,7 +98,5 @@ theorem derivative_interpolation (held : LiftedPrefix L)
         (family.test q).mem_weaken_domain_of_backstep (derivative_inputs C law i R) rfl
           (held.bands q s j ((A.test q).weaken_domain_subset (derivative_inputs C law i Q) hz))⟩,
       rfl,fun _ => ⟨rfl,rfl⟩⟩
-
-#print axioms derivative_interpolation
 
 end Hilbert16.CleanRoom.Calculation

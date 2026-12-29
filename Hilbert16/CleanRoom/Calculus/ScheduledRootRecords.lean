@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The initial chart and its eligible retests -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -38,7 +25,5 @@ structure ScheduledRootRecords {Tag : Type} {m n k : ℕ} {F : FlagSignature m k
     P.Positive → FloorPlan.eligible S free →
     ∃ test : Joint.PreparedTested (P := P) (A := A) recipe.frame.1 recipe.expression S free,
       ScheduledPreparedRecorded test.field.core (fun _ : Fin 1 => test.field.core)
-
-#print axioms ScheduledRootRecords
 
 end Hilbert16.CleanRoom.Route

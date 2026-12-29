@@ -1,22 +1,4 @@
 import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.Pending.ExponentInsertNeg
-import Hilbert16.OneRateLayers.Pending.OrdinaryAnalytic
-import Hilbert16.OneRateLayers.Pending.RetestMonomial
-import Hilbert16.OneRateLayers.Pending.RetestMul
-import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
-import Hilbert16.OneRateLayers.RetestGerm
-import Hilbert16.OneRateLayers.RetestTransport
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FlagInsertion
 /-!
 # The retest transport of the formal exponential of a primary clock
 -/

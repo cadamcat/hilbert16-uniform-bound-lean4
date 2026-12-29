@@ -1,8 +1,4 @@
-import Hilbert16.TerminalModels.AnalyticDiagonal
 import Hilbert16.TerminalModels.AnalyticDiagonalRealization
-import Hilbert16.TerminalModels.CoordinateEuler
-import Hilbert16.TerminalModels.DiagonalWords
-import Hilbert16.TerminalModels.MultilinearCoordinates
 /-! # Analytic Euler primitives normalized on the whole zero-state slice -/
 
 noncomputable section
@@ -111,7 +107,5 @@ theorem analytic_state_euler_primitive (f : (Fin n → 𝕜) → 𝕜)
   have heq : f x = x j * fderiv 𝕜 H x (Pi.single j 1) + R x := by
     simpa only [Rat.cast_zero, zero_mul, zero_add, hdir, map_smul, smul_eq_mul] using hx.1
   simpa only [hRx, add_zero] using heq
-
-#print axioms analytic_state_euler_primitive
 
 end Hilbert16.TerminalModels

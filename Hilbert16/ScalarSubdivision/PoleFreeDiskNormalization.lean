@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CompactRealRationalCoefficients
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
 import Hilbert16.ScalarSubdivision.NormalizedScaledCoefficientData
 import Hilbert16.ScalarSubdivision.PoleFreeDenominatorFactors
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Compact coefficient normalization from retained pole-free disks -/
 
 noncomputable section
@@ -76,9 +64,5 @@ theorem RationalDiskData.normalizedData_compact_regular_of_poleFree
   let S := D.shrink hr (by linarith [D.radius_positive]) hstate
   exact S.normalizedData_compact_regular hN u le_rfl
     (inv_nonneg.mpr (by linarith [D.radius_positive])) hsmall hfactor hu
-
-#print axioms RationalDiskData.exists_inversePoleFamily
-#print axioms RationalDiskData.normalizedData_coefficients_bounded_of_poleFree
-#print axioms RationalDiskData.normalizedData_compact_regular_of_poleFree
 
 end Hilbert16.ScalarSubdivision

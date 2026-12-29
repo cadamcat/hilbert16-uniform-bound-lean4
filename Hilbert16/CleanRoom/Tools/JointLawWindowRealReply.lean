@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedPoints
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWindowPathReply
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealPaths
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The selected scalar reply of the common real-column family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -95,38 +71,5 @@ theorem _root_.Hilbert16.CleanRoom.PointRays.exists_windowRealReply_withGeometry
   rw [show answer.family.test u = B.test u from congrArg (fun A => A.test u) family, (tests u).1]
   exact ⟨rfl, rfl, rfl, fun _ _ => rfl, Y.ordinary u, Y.free_log u, Y.anchor u, Y.marks u, Y.free_reference u,
     rfl, rfl, rfl, Y.joins u, Y.side_power u⟩
-
-/-- The selected real-column reply with its original test comparisons. -/
-theorem _root_.Hilbert16.CleanRoom.PointRays.exists_windowRealReply {R₁ : PacketRequest m n k b}
-    {A : ControlledPacketTests F b R₁ ι} {O : StripTests n b ι} {far : RateThreshold m} {gap : ℝ}
-    {point : κ → RealPoint V.chart A O far gap}
-    (P : ScalarAnswers V.carrier C growth) (a : P.Answer)
-    (Y : PointRays V.chart V.mark V.power (P.working a) A O far point)
-    (explicit : ∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep))
-    (compact : IsCompact box) (inside : box ⊆ near) (range : ∀ i, MapsTo (O.value i) (interpolationStrip O.width) box)
-    (slow : O.SlowAbout (fun i => (A.test i).path.anchor) O.start) :
-    ∃ (B : ControlledPacketTests F b (P.working a) κ) (E : ∀ u, PacketEvaluation C (B.test u)),
-      Nonempty (DifferentiatedPacketBounds B E) ∧ WindowTrackedFamily V near growth B E ∧ BoundedTestStrips B.test ∧
-      CommonFar B B.threshold ∧
-      ∀ u, (B.test u).geometry.commonStart = (Y.actual.test u).geometry.commonStart ∧
-        (B.test u).geometry.error = (Y.actual.test u).geometry.error ∧
-        (B.test u).geometry.sideWeight = (Y.actual.test u).geometry.sideWeight ∧
-        (∀ sign j, ((B.test u).geometry.room sign j).domain = ((Y.actual.test u).geometry.room sign j).domain) ∧
-        (B.test u).ordinary = O.test (P.working a).jetOrder (point u).member ∧
-        (B.test u).path.freeLog = (A.test (point u).member).path.freeLog ∧
-        (B.test u).path.anchor = (A.test (point u).member).path.anchor ∧
-        (B.test u).path.uncappedAnchor = freeMarks (A.test (point u).member).path ∧
-        (∀ l, (B.test u).path.referenceLog (F.freeNode l) = (A.test (point u).member).path.referenceLog (F.freeNode l)) ∧
-        (B.test u).path.referenceBackground = (Y.actual.test u).path.referenceBackground ∧
-        (B.test u).path.referenceLog = (Y.actual.test u).path.referenceLog ∧
-        (B.test u).path.rate = (Y.actual.test u).path.rate := by
-  obtain ⟨B, E, bounds, tracked, strip, common, read⟩ :=
-    Y.exists_windowRealReply_withGeometry P a explicit compact inside range slow
-  refine ⟨B, E, bounds, tracked, strip, common, fun u => ?_⟩
-  obtain ⟨start, error, weight, rooms, ordinary, free, anchor, marks, reference, background, logs, rate, _⟩ := read u
-  exact ⟨start, error, weight, rooms, ordinary, free, anchor, marks, reference, background, logs, rate⟩
-
-#print axioms PointRays.exists_windowRealReply_withGeometry
-#print axioms PointRays.exists_windowRealReply
 
 end Hilbert16.CleanRoom.JointGrowth

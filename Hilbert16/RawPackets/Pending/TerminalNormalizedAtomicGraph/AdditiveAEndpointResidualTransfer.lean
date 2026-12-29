@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointInitialSource
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointResidualFlowIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.TerminalModels.StableCoordinates
 /-! # The same endpoint source reconstructs its actual remaining transfer -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -54,20 +41,5 @@ theorem additiveA_endpoint_residual_solution_identity
     <;> ring
   · exact congrArg (fun w => w.2.2) (additiveAEndpointResidualArguments_layout C b B Q A right D x)
   · exact congrArg (fun w => w.2.1) (additiveAEndpointResidualArguments_layout C b B Q A right D x)
-
-/-- This transfer ends at the actual old endpoint state, preserving the
-original input, middle states and old transfer ties for both orientations. -/
-theorem additiveA_endpoint_residual_transfer_identity
-    (working : (PrimitiveCertificate.additiveA S C).WorkingRoom)
-    (A : ℝ) (hA : 1 < A) (right : Bool) (D : ℝ) (hD : 0 ≤ D)
-    (x : Space a) (hx : x ∈ additiveAMiddleCutDomain C A)
-    (hDT : D ≤ additiveAEndpointActionLength C A right x)
-    (hy : additiveAEndpointResidualArguments C A right D x ∈ Q.room.kernel.domain) :
-    Q.room.kernel.transfer (additiveAEndpointResidualArguments C A right D x) =
-      additiveAEndpointActionState C A right x 1 := by
-  have hid := additiveA_endpoint_residual_solution_identity C b B Q working A hA right D hD x hx hDT hy
-    1 (by constructor <;> norm_num)
-  exact (Q.room.kernel.transfer_identity _ hy).trans
-    (by simpa only [mul_one, add_sub_cancel] using hid)
 
 end Hilbert16.RawPackets

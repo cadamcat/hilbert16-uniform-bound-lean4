@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDensity
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.RegularClockBands
 /-! # Open clock bands of complete finite critical candidate families -/
 
@@ -32,16 +24,6 @@ def graphClockBandCenter {a : ℕ} {X : Set (Space (a + 1 + 1))}
   center_definable := G.definable j.val
   center_analytic := G.analytic j.val
 
-def ClockBandCenter.restrict {a : ℕ} (C : ClockBandCenter a)
-    (U : Set (Space (a + 1))) (hU : GloballySubanalytic U) (hsub : U ⊆ C.base)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ U}) : ClockBandCenter a where
-  base := U
-  base_definable := hU
-  fiber_open := hopen
-  center := C.center
-  center_definable := globallySubanalyticOn_mono C.center_definable hU hsub
-  center_analytic := C.center_analytic.mono hsub
-
 /-- Omitting the finite clock-graph obstructions leaves dense physical
 coverage by actual open clock branches. Any pointwise candidate condition
 is retained, including its derivative margin and root displacement.
@@ -65,9 +47,5 @@ theorem finiteAnalyticGraphBands_dense {d a : ℕ} {A : PolynomialFieldFamily d 
   have hj' : Fin.snoc p (P.coordinate (Fin.append p (planeCoordinates z))).1 ∈ G.base j := by
     simpa only [clockBasePoint_append] using hj
   exact ⟨hz, ⟨j, cellClockObstruction_open (G.baseCell j) p _ hj' (havoid j)⟩, hj, hH⟩
-
-#print axioms graphClockBandCenter
-#print axioms ClockBandCenter.restrict
-#print axioms finiteAnalyticGraphBands_dense
 
 end Hilbert16.ScalarSubdivision

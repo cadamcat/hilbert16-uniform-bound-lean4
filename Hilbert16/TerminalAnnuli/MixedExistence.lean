@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedLipschitz
 import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.ScalarExistence
 /-!
 # Clamped Picard construction of undamped mixed passages
 
@@ -165,8 +159,5 @@ theorem mixed_exists_solution {S : MixedSpec} (M : MixedRoom S) (x : MixedPoint 
     simp only [hg, htc_id t ht, hcl, scalarClamp_eq_self _ _ hab hin]
   rw [← hgy]
   exact hy t ht
-
-#print axioms mixedStateDomain_mem
-#print axioms mixed_exists_solution
 
 end Hilbert16.TerminalAnnuli

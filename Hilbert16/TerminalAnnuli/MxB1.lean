@@ -1,22 +1,9 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3ShiftOp
 import Hilbert16.TerminalAnnuli.L3Zero
 import Hilbert16.TerminalAnnuli.LGAvoid
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
 import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.MxBOp
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Straightened short letters: tie expressions
 

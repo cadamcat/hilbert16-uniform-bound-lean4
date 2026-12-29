@@ -1,17 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorFibers
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.OwningExponentWords
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawOwningWords
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
 /-! # Every original positive child in the completed Taylor fibers -/
 
 noncomputable section

@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
 import Hilbert16.CleanRoom.Calculus.ScaleLoss
 import Hilbert16.OneRateLayers.Pending.EnteringExceptionalLog
 import Hilbert16.OneRateLayers.Pending.EnteringGuardBand
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The cutoffs which a band admits
 
 A band admits a cutoff at an earlier dependent node whose children are retained by the band, with an optional cosine of a
@@ -19,7 +10,6 @@ cutoffs. Far out, each of these costs dominates the scales of all rooms at the p
 bands which are entered there.
 Source: `03-separation.tex:149–158,174–205`; `04-calculus.tex:110–127,407–489`; `02-flags.tex:793–805`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -177,8 +167,5 @@ theorem exists_exceptional_loss (A : ControlledPacketTests F b R ι) (rooms : A.
         Real.log_le_log (zero_lt_one.trans_le (one.log _)) size
     _ = Real.log Q + X := by rw [Real.log_mul (by linarith) (Real.exp_pos _).ne', Real.log_exp]
     _ = _ := by dsimp only [X]; ring
-
-#print axioms exists_reference_loss
-#print axioms exists_exceptional_loss
 
 end Hilbert16.CleanRoom.ScaleLoss

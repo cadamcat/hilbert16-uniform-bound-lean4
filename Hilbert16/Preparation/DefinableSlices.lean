@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.DefinablePolynomialPullback
-import Hilbert16.Preparation.Statements
 /-!
 # Fixed-parameter restrictions of definable functions
 

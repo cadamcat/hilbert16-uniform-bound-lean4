@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Retained polynomial constructions of terminal residual fields
 
@@ -69,13 +51,6 @@ def free_domain (P : PolynomialRealization A p Q D) : Q.freeDomain = C.freeDomai
   match P with
   | .mapped op => op.free_domain
   | .framed op => op.free_domain
-
-/-- Retain a map precisely when the chosen operation supplied one. -/
-def evaluationMap? (P : PolynomialRealization A p Q D) :
-    Option (PreparedPacketEvaluationMap C Q) :=
-  match P with
-  | .mapped op => some op.evaluationMap
-  | .framed _ => none
 
 end PolynomialRealization
 

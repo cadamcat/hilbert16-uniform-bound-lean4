@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.SideIndependentProxyComparison
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterBandClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterPositivityClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterZerosClock
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.OuterBandBarrier
-import Hilbert16.Separation.Pending.DominatedOuterBandControl
-import Hilbert16.Separation.ProxyComparisons
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
+import Hilbert16.CleanRoom.Calculus.SideIndependentProxyComparison
 /-! # Comparison of the outer proxy barrier
 
 The same comparison factor works throughout the corrected cut.
@@ -31,7 +7,6 @@ The cut and side estimates preserve the numerical clock allowance.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -499,10 +474,5 @@ theorem exists_inward_coupled_corrections_with_outer_band_control_dominated_expl
     exact mul_le_mul_of_nonneg_right
       (add_le_add le_rfl (mul_le_mul_of_nonneg_right hW (Nat.cast_nonneg m)))
       (delta.nonnegative z.re)
-
-#print axioms exists_fullCoupled_comparison_threshold_explicit_clockWithin
-#print axioms exists_inward_coupled_corrections_with_inner_positivity_explicit_clockWithin
-#print axioms exists_inward_coupled_corrections_with_inner_positivity_dominated_explicit_clockWithin
-#print axioms exists_inward_coupled_corrections_with_outer_band_control_dominated_explicit_clockWithin
 
 end Hilbert16.CleanRoom

@@ -205,11 +205,3 @@ theorem scalePowerBarrier_subtractive_decrease {L bias : ℂ} {K : ℝ}
   linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_inverseLogPower_le
-#print axioms Hilbert16.Separation.norm_inverseLogPower_sub_le
-#print axioms Hilbert16.Separation.subtractiveLogLift_properties
-#print axioms Hilbert16.Separation.continuousAt_subtractiveLogLift
-#print axioms Hilbert16.Separation.scalePowerBarrier_subtractive_control
-#print axioms Hilbert16.Separation.norm_scalePowerBarrier_subtractive_sub_le
-#print axioms Hilbert16.Separation.scalePowerBarrier_subtractive_decrease

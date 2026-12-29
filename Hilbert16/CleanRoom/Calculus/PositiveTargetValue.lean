@@ -1,25 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The real target limit from the first paired exponent -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -158,7 +144,5 @@ theorem realPositiveTarget_value (P : RealPacketField Tag F n b) (positive : P.P
       intro a
       have ord : P.ordinaryInput (T.point a) ∈ U := room _ (T.ordinary_range a)
       rw [Function.comp_apply, targetWeakening_values, realTarget, (inside ord).2, sub_zero]
-
-#print axioms realPositiveTarget_value
 
 end Hilbert16.CleanRoom

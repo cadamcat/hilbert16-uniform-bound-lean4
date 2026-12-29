@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorDisks
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftStrip
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ServedExplicitPaths
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Drift and Taylor constants of strip families
 
 The vertical drift of the ordinary values on the rooms and the differentiated Taylor remainders of the ordinary tests
@@ -23,7 +11,6 @@ data form one family, indexed by all of them, and its constants serve every fami
 Source: `04-calculus.tex:46–57,746–786`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -173,46 +160,5 @@ theorem StripTests.SlowAfter.upTo {ι : Type} {O : StripTests n b ι} {start : �
   refine ⟨sumModulus small N, fun a positive le i j u past => ?_⟩
   obtain ⟨c, rfl⟩ : ∃ c, a = c + 1 := ⟨a - 1, by omega⟩
   exact (bound c i j u past).trans (le_sumModulus small (by omega) u)
-
-/-- A served family whose trials are slow after starts at most the trial starts is slow on its whole forward range.
-Source: `04-calculus.tex:46–57,660–664,735–760`. -/
-theorem FrameServing.slowForward {Tag : Type} {C : PacketCore Tag F n b}
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} {near : Set (ComplexSpace n)} {order : ℕ}
-    {W : PacketRequest m n k b} {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {κ : Type}
-    {A : ControlledPacketTests F b₁ R₁ κ} {X : FrameTrials C near order A} (S : FrameServing C mark power W X)
-    {start : κ → ℝ} (slow : X.tests.SlowAfter start) (le : ∀ i, start i ≤ X.start i) : SlowForward S.actual := by
-  obtain ⟨μ, bound⟩ := slow.upTo W.taylorOrder
-  refine ⟨μ, fun i j a positive high u late => ?_⟩
-  have reference : (S.actual.test i).ordinary.real_reference = X.tests.reference i := by
-    rw [S.ordinary i, X.tests.test_reference]
-  rw [reference]
-  refine bound a positive high i j u ((le i).trans ((S.started i).trans ?_))
-  rw [(S.actual.test i).geometry_backstep]
-  exact late
-
-/-- A served family over an explicit reference family is explicit from its working starts, when the served paths start
-no later. Source: `02-flags.tex:288–336,429–487`; `04-calculus.tex:795–855`. -/
-theorem FrameServing.explicitAll {Tag : Type} {C : PacketCore Tag F n b}
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} {near : Set (ComplexSpace n)} {order : ℕ}
-    {W : PacketRequest m n k b} {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {κ : Type}
-    {A : ControlledPacketTests F b₁ R₁ κ} {X : FrameTrials C near order A} (S : FrameServing C mark power W X)
-    (explicit : ∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep))
-    (start : ∀ i, (S.actual.test i).path.start ≤ (A.test i).path.start) :
-    ∀ i, ExplicitPath (S.actual.test i).path ((S.actual.test i).workingAnchor - W.backstep) := by
-  intro i
-  refine S.explicit (explicit i) (start i) (A.test i).path_backstep ?_
-  rw [← (S.actual.test i).geometry_backstep]
-  exact (X.start_after i).trans (S.started i)
-
-#print axioms capControlWith_of_free
-#print axioms le_sumModulus
-#print axioms StripTests.SlowAfter.upTo
-#print axioms FrameServing.slowForward
-#print axioms FrameServing.explicitAll
-#print axioms exists_ordinaryDriftWith
-#print axioms exists_ordinaryTaylorWith
-#print axioms exists_stripDriftWith
-#print axioms exists_stripTaylorWith
-#print axioms StripTests.HasBounds.totalBound_le
 
 end Hilbert16.CleanRoom

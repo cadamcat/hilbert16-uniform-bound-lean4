@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Box.PreparedOuterCutoff
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedOuterDomains
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 import Hilbert16.ScalarSubdivision.SmallScaleInnerOuter
 /-! # Small positive center states inside the signed near-center clock -/
 
@@ -86,8 +72,5 @@ theorem smallScaleOuter_mem_signedNear_clock_reg
   have hsmall : x ∈ smallScalePositiveRegion C.positiveCenterPiece Q i δ η := hx.1
   exact positiveCenter_small_state_mem_signedNear_clock_reg C η₀ hη hsmall.1
     hsmall.2.1 hsmall.2.2.1
-
-#print axioms positiveCenter_small_state_mem_signedNear_clock_reg
-#print axioms smallScaleOuter_mem_signedNear_clock_reg
 
 end Hilbert16.ScalarSubdivision

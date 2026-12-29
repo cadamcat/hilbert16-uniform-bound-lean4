@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchWindowJets
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowGaps
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSheetsFromNative
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSolvedGaps
-import Hilbert16.CleanRoom.Calculus.PreparedWindowClassGaps
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SolvedVerticalFrameClass
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowSheetsFromNative
+import Hilbert16.CleanRoom.Calculus.PreparedWindowClassGaps
 /-! # The short sheet and vertical gap reads on the selected old frame classes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -93,7 +71,5 @@ theorem exists_preparedRoomWindowGaps_of_nativeFrameClasses (G : SheetGraph X L 
   intro actual same actualCaps
   have orderActual : actual.taylorOrder = T := same.taylorOrder.trans order
   simpa only [keep, K, orderActual] using gaps actual same actualCaps
-
-#print axioms exists_preparedRoomWindowGaps_of_nativeFrameClasses
 
 end Hilbert16.CleanRoom.SheetGraph

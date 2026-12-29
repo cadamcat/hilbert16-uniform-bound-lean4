@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.MixedLayers.Pending.PolydiscTaylor
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
+import Hilbert16.MixedLayers.Pending.PolydiscTaylor
+import Hilbert16.OneRateLayers.NormalResidualDefs
+import Hilbert16.MixedLayers.PolydiscCauchy
 /-!
 # Remainder of the multi-index Taylor polynomial
 -/

@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # Monotone signed phases on band slices
 
@@ -173,24 +170,5 @@ theorem ec_good_phase_eq_arccos (geometry : AngularGeometry P) {sign : Bool}
   have hpi : ecPhase geometry sign j j u ((geometry.room sign j).good u) ≤ Real.pi := by
     simpa [ecPhase] using hphase.2.le.trans (by linarith [Real.pi_pos])
   rw [← Real.arccos_cos h0 hpi, hcos]
-
-/-- Phase distance is bounded by the norm of the logarithm difference. -/
-theorem phase_distance_le {P1 : FreePath F} (Ha : AngularGeometry P) (Hb : AngularGeometry P1)
-    (sign : Bool) (j l : Fin m) (u v : ℝ) :
-    |ecPhase Ha sign j l u v - ecPhase Hb sign j l u v| ≤
-      ‖(Ha.determination sign j).logarithm l (atHeight sign u v) -
-        (Hb.determination sign j).logarithm l (atHeight sign u v)‖ := by
-  have hs : |lateralSign sign| = 1 := by cases sign <;> simp [lateralSign]
-  have heq : ecPhase Ha sign j l u v - ecPhase Hb sign j l u v =
-      lateralSign sign * (((Ha.determination sign j).logarithm l (atHeight sign u v) -
-        (Hb.determination sign j).logarithm l (atHeight sign u v))).im := by
-    simp only [ecPhase, Complex.sub_im]
-    ring
-  rw [heq, abs_mul, hs, one_mul]
-  exact Complex.abs_im_le_norm _
-
-/-- The absolute imaginary coordinate is the unsigned height. -/
-theorem abs_im_atHeight (sign : Bool) (u v : ℝ) : |(atHeight sign u v).im| = |v| := by
-  cases sign <;> simp [atHeight, lateralSign]
 
 end Hilbert16.PackageProofs.FirstLeafProbeFamilies.CollarComparison.Goods

@@ -1,9 +1,7 @@
 import Hilbert16.Preparation.CellSubpartitions
 import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.PreparedFamilyRestriction
 import Hilbert16.Preparation.SetCellRefinement
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.PreparedFamilyRestriction
 /-!
 # Prepared cell partitions from prepared covers
 

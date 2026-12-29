@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BackgroundSensitivity
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.DerivativeBudget
-import Hilbert16.Separation.FinalMargins
-import Hilbert16.Separation.FreeScaleTaylor
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RealAnchors
-import Hilbert16.Separation.RemainderOscillation
+import Hilbert16.Separation.FreeScaleTaylor
 /-!
 Raw triangular scales retain quadratic Taylor control with a weighted
 first-order background error. Exponential comparison uses only endpoint
@@ -448,14 +432,3 @@ theorem exists_band_scale_quadratic_taylor_threshold (Q : CoupledQuantitativeCon
   simpa only [δ, rawScaleTaylorError, mul_assoc] using hraw
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_exp_sub_real_linear_le
-#print axioms Hilbert16.Separation.norm_band_background_linear_remainder_le
-#print axioms Hilbert16.Separation.norm_band_dependent_log_linear_remainder_le
-
-#print axioms Hilbert16.Separation.norm_band_scale_linear_remainder_le
-#print axioms Hilbert16.Separation.norm_band_scale_linear_remainder_le_of_free_bounds
-
-#print axioms Hilbert16.Separation.path_rate_ge_exp_of_common_start
-#print axioms Hilbert16.Separation.rawScaleTaylorError
-#print axioms Hilbert16.Separation.exists_band_scale_quadratic_taylor_threshold

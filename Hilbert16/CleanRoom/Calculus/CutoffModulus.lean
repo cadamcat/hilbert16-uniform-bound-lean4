@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DeterminationComparison
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.OneRateLayers.Pending.LeadBandAboveSide
-import Hilbert16.OneRateLayers.Pending.LeadBandBelowSide
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Endpoint
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FarAbsorption
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.GapAbsorption
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Numerics
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.CutoffGtCosines
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.LargeSlopeCosines
-import Hilbert16.Separation.OuterPhase
+import Hilbert16.CleanRoom.Calculus.DeterminationComparison
 /-! # The modulus of an earlier dependent scale
 
 In one determination of a controlled family the real part of a retained scale dominates those of the later ones, at any
@@ -26,7 +7,6 @@ height above the real axis. The modulus of an earlier dependent scale, whose row
 scale of the band: near the band by the displacement of the row, and far from it by its leading real part.
 Source: `02-flags.tex:581–727`; `04-calculus.tex:455–489`; `08-mixed.tex:1185–1214`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -353,8 +333,5 @@ theorem exists_modulus (A : ControlledPacketTests F b R ι) (rooms : A.InAngular
     have hfar := hYfar y ((level Yfar (by simp)).log s)
     change value ≤ X + 1 at hvalue
     linarith
-
-#print axioms exists_later_ratio
-#print axioms exists_modulus
 
 end Hilbert16.CleanRoom.ScaleLoss

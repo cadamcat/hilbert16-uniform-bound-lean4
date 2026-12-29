@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.CoverAssembly
 /-! # Actual finite physical subdivisions by all radius alternatives -/
 
 noncomputable section
@@ -99,10 +95,5 @@ theorem radiusCutSubdivision_cases (P : ScalarIdentityPiece A)
   cases (radiusCutEnumeration R).symm k' with
   | inl b => exact Or.inl ⟨b, rfl⟩
   | inr r => exact Or.inr ⟨r, rfl⟩
-
-#print axioms farRadiusPiece
-#print axioms comparableRadiusPiece
-#print axioms radiusCutSubdivision
-#print axioms radiusCutSubdivision_cases
 
 end Hilbert16.ScalarSubdivision

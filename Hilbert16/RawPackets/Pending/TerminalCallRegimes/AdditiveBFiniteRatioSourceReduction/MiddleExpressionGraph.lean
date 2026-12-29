@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ActualMiddleExpressions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleExpressionBase
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentTransfer
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitKernelRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-! # The same source-backed middle call on its actual regular graph
 
 Literal graph equations retain all original coordinates, signed controls
@@ -24,7 +11,6 @@ and its full normalized room are transported by exact argument equality.
 Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:742–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint
@@ -48,18 +34,6 @@ theorem embeddedSegmentCall_arguments (x : Space a) (y : Space (segmentCount S))
     (embeddedSegmentCall (a := a) Q).arguments (Fin.append x y) = y := by
   ext i
   exact Fin.append_right x y i
-
-theorem middleExpressionGraph_equations :
-    ∀ z ∈ (middleExpressionGraph C δ M hδ hM T reference op Q).ambient, ∀ k,
-      (terminalExplicitGraphExpression (fun _ : Fin 1 => embeddedSegmentCall (a := a) Q)
-        (middleArgumentExpressions C δ M hδ hM T reference op) k).RegularAt z ∧
-      (terminalExplicitGraphExpression (fun _ : Fin 1 => embeddedSegmentCall (a := a) Q)
-        (middleArgumentExpressions C δ M hδ hM T reference op) k).eval z =
-          (middleExpressionGraph C δ M hδ hM T reference op Q).equation z k := by
-  intro z hz k
-  refine ⟨terminalExplicitGraphExpression_regular _ _ z k (hz.1.1.2 k), ?_⟩
-  rw [terminalExplicitGraphExpression_eval]
-  rfl
 
 def middleExpressionGraph_room (hT : 0 ≤ T)
     (hidentity : ∀ y ∈ K.domain, ∀ u : ℝ, 0 ≤ u → u + T ≤ additiveBActionLength C y →

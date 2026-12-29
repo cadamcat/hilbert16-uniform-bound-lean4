@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.MixedLayers.TerminalDescent
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagSum
 import Hilbert16.RawPackets.ChartFrameCohortSource
 /-! # Leading clock order in undamped mixed passages
 
@@ -15,7 +9,6 @@ leading node for the second clock.
 Source: `08-mixed.tex:105–111,209–770`; `02-flags.tex:17–49`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

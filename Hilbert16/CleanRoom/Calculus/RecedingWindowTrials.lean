@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.RateGapLevels
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftCofinal
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
 /-! # Receding starting columns for the bounded two-point trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -98,7 +84,5 @@ theorem WindowLiftReference.select_readyWindows_along {s : ℝ} {s0 : 0 < s} {de
     refine RateThreshold.ready_of_rateGapLevel common' (L := (q : ℝ)) (fun e he => (low e he).trans ?_)
       ((facts q).2.2.2.2.2.2.2.2.2.2.2 t ht).2
     exact_mod_cast late
-
-#print axioms WindowLiftReference.select_readyWindows_along
 
 end Hilbert16.CleanRoom.JointGrowth

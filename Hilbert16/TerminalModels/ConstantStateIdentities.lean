@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 /-! # First integrals and local analytic expressions for constant scalar states -/
 
 noncomputable section
@@ -53,8 +50,5 @@ theorem analytic_germ_terminal_expression {n : ℕ} (f : Space n → ℝ)
   refine ⟨op, rfl, rfl, ?_⟩
   intro x hx
   exact ⟨rfl, ⟨fun _ => trivial, hx⟩⟩
-
-#print axioms constant_scalar_first_integral
-#print axioms analytic_germ_terminal_expression
 
 end Hilbert16.TerminalModels

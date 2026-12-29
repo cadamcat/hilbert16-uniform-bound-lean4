@@ -2,25 +2,11 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthPrice
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthTailPlan
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 import Hilbert16.CleanRoom.Calculus.SolvedMemberSettings
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
 import Hilbert16.CleanRoom.Calculus.SolvedTerminalMargin
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
 /-! # The common Jacobian bound and fixed growth prices of a solved list
 
 Choose the regularity constant of the limiting Jacobian and the settings
@@ -29,7 +15,6 @@ reads only each finite request's shape.
 Source: `04-calculus.tex:210–241,839–869,943–977,1086–1105`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -71,8 +56,5 @@ theorem exists_solved_settings (frameCut : PacketRestriction S.context Co) (X : 
   obtain ⟨c, c0, η, η0, regular⟩ := exists_regularBelow S (limitJacobian P)
   choose M same using fun e => exists_memberSetting frameCut X e c0
   exact ⟨M, η, η0, fun e => (same e).symm ▸ regular⟩
-
-#print axioms MemberSetting.solvedPrice_sameShape
-#print axioms exists_solved_settings
 
 end Hilbert16.CleanRoom.Series

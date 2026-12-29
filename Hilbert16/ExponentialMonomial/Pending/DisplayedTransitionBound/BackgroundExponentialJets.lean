@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.BackgroundIncrementValue
 import Hilbert16.ExponentialMonomial.Pending.BackgroundIncrementUniformJets
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BoundedExponentialJets
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.CurrentMonomial
 /-! # Uniformly bounded actual scalar background exponentials -/
 
 noncomputable section

@@ -1,22 +1,5 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.JetBoundDef
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
 import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-!
 # Constant multiples of band approximations
 
@@ -57,9 +40,6 @@ outside the support vanishes on its domains (`TailSeries.absent_value`). -/
 
 private theorem scale_support_eq (s : TailSeries C D i hi) (κ : ℂ) :
     (s.scale κ).support = s.support := rfl
-
-private theorem scale_terms_eq (s : TailSeries C D i hi) (κ : ℂ) (c₀ : ℝ) :
-    (s.scale κ).terms c₀ = s.terms c₀ := rfl
 
 private theorem scale_coef_fn_eq (s : TailSeries C D i hi) (κ : ℂ) {a : ℝ}
     (ha : a ∈ s.support) (sign : Bool) :

@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
 /-!
 # Independence of current tail scales
 
@@ -88,6 +82,3 @@ theorem tail_monomial_independent (R : CurrentRoom C sign band) (γ : Space m)
 end CurrentRoom
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.tail_scales_independent
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.tail_monomial_independent

@@ -1,10 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialExceptionalUpperAnyPower
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
+import Hilbert16.FlagPaths.RealCalc
 /-! # Exceptional bounds from scalar logarithmic gap estimates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -46,8 +44,5 @@ theorem initialExceptional_widen_datum
     Real.log (2 + P.rate ⟨j.val - 1, by omega⟩ u) ≤ C * P.enteringExceptional j + rest :=
   bound.trans (add_le_add
     (le_mul_of_one_le_left (Setup.enteringExceptional_nonneg P j) one) le_rfl)
-
-#print axioms initialExceptional_moduli_of_log_gaps
-#print axioms initialExceptional_widen_datum
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

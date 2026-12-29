@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartReferenceProjectionJets
 import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.OneRateLayers.PathSupply.Pending.LineJet
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.OneRateLayers.ChartDispersalDefs
+import Hilbert16.OneRateLayers.PathSupply.Pending.ChartReferenceProjectionJets
+import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.OneRateLayers.PathSupply.Pending.TaylorRemainder
 /-!

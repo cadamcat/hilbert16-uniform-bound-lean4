@@ -1,6 +1,4 @@
 import Hilbert16.TerminalAnnuli.L2KSign
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 /-!
 # Reverse-spec projections and the reversed sign
 
@@ -27,8 +25,6 @@ theorem reverse_κ : D.reverse.κ = -D.κ := rfl
 
 theorem reverse_lower : D.reverse.lower = D.lower := rfl
 
-theorem reverse_slope : D.reverse.slope = D.slope := rfl
-
 /-- The reversed sign signs the negated slope. -/
 theorem reverse_sign (A0 : ℝ) (hκ' : (D.κ : ℝ) * A0 = |A0|) :
     ((D.reverse.κ : ℚ) : ℝ) * (-A0) = |-A0| := by
@@ -36,8 +32,5 @@ theorem reverse_sign (A0 : ℝ) (hκ' : (D.κ : ℝ) * A0 = |A0|) :
   push_cast
   rw [show (-(D.κ : ℝ)) * (-A0) = (D.κ : ℝ) * A0 by ring, hκ']
   exact (abs_neg _).symm
-
-#print axioms reverse_κ
-#print axioms reverse_sign
 
 end Hilbert16.TerminalAnnuli

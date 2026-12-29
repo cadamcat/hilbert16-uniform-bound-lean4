@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.NumberLaterTerms
-import Hilbert16.CleanRoom.Calculus.NumberNewJoinError
 import Hilbert16.CleanRoom.Calculus.TerminalEarlierTermsCut
-import Hilbert16.CleanRoom.Calculus.TerminalNewJoinClock
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.OwningSymbols.Pending.JoinCostThreshold
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.NumberNewJoinError
 /-! # The fresh join inside its selected working window
 Source: `03-separation.tex:91–112,1065–1116,1335–1392`.
 -/
@@ -512,7 +484,5 @@ theorem exists_new_join_error_atWorkingCut {D : PacketData C} {p : Fin m} {ell :
     exact hr e (List.mem_append_right _ (List.mem_flatMap.2 ⟨t, by simp, he⟩))
   rw [piece_difference_isolation hp sign piece (isoEval q sign) hz hw]
   exact hbound q z.re (commonStart_lt_of_collar hz) hready earlierReady hw.2 hzready.1 sign z hz rfl
-
-#print axioms exists_new_join_error_atWorkingCut
 
 end Hilbert16.CleanRoom

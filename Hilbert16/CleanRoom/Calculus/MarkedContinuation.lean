@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The continuation of packet data at the marks
 
 The terminal raw functions of a packet are ordinary coefficients and can be read at any mark. The families of packet
@@ -19,7 +9,6 @@ test at the marks of its free path. The marks of the given evaluation can be oth
 path is a mark, whose domain can end at the rooms of the given family.
 Source: `03-separation.tex:78–112,1211–1218`; `04-calculus.tex:46–52,90–158,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -108,7 +97,5 @@ structure RetainedContinuation (data : PacketData C) (mark : (ℂ → Fin k → 
     A.InAngularRooms ∧ data.carrier.Carries A
   histories : CarriedHistories data data.pathSupply
   continued : ∃ V : RoomComplexPathSupply C data, MarkedSamples mark V.rooms V.evaluations V.ready
-
-#print axioms RetainedContinuation
 
 end Hilbert16.CleanRoom.JointGrowth

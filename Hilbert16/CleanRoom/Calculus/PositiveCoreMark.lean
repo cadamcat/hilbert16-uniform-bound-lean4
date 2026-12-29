@@ -1,54 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.PositiveAngularAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularParts
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedGaps
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCutChildren
-import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
-import Hilbert16.CleanRoom.Calculus.PositiveInsideCore
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveJetsInterior
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeAsked
-import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
 import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PositiveWithinAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveZeroPackets
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeJoin
+import Hilbert16.CleanRoom.Calculus.PositiveWithinFamily
+import Hilbert16.CleanRoom.Calculus.PositiveAngularParts
+import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
 /-! # The analytic core for a datum certified through points at a mark function
 
 The analytic core and its part inside the contours with the datum certified through points at a mark function
@@ -63,7 +18,6 @@ follows from
 the statement on sequences of marked configurations.
 Source: `03-separation.tex:91–147,222–265,1211–1427`; `04-calculus.tex:34–77,128–134,494–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,59 +25,6 @@ namespace Hilbert16.CleanRoom
 open Set Filter Hilbert16.Blueprint Hilbert16.InversePackets.DatumEstimates Hilbert16.PacketCalculus
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-
-/-- The analytic core for a datum certified through points at a mark function, on families whose seeds are marked. -/
-def PositiveAnalyticCoreMark (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  CertifiedThrough D mark →
-  Hilbert16.FramePolynomial.RebaseWithRoomInclusions D.availability D.uniform_forward_anchors.rateConstant
-    D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True →
-  C.tree.array.IsPositive → ZeroPrefixPruned C →
-  ∀ request : PacketRequest m n k b, OrdinaryRequirementsAtGerm request →
-    ∀ asked : Finset (List (ComplexDerivativeSlot (n + k))), ∃ (J : ℕ) (E : List (PacketRequest m n k b))
-      (room : Set (ComplexSpace n)) (lead : ℝ),
-    IsOpen room ∧ complexify b ∈ room ∧
-    ∀ words : PacketRequest m n k b, KeepsLabels request words → words.derivatives ⊆ asked →
-      J ≤ words.jetOrder → J ≤ words.taylorOrder →
-    ∃ lower : ℝ, ∀ bound : ℕ, ∃ ceiling : Fin m → ℝ, (∀ j, 0 < ceiling j) ∧
-      ∀ request' : PacketRequest m n k b, words.SameBeforeCeiling request' →
-        (∀ j ∈ request'.retainedJoins, request'.maximumJoinEpsilon j ≤ ceiling j) →
-        GapTransitionsAtJoins request' →
-        ∃ angle gapBudget : ℝ, 0 < angle ∧ 0 < gapBudget ∧
-          ∀ demand Q : PacketRequest m n k b,
-            let W := (D.plan Q).working
-            request'.RefinesExceptAngles demand → continuation.ready demand Q →
-            request'.Refines W → W.jetOrder ≤ bound → W.taylorOrder ≤ bound →
-            closure W.ordinary.larger ⊆ room →
-            lower ≤ W.minimumSideWeight →
-            (∀ j, j ∉ request'.retainedJoins → W.maximumJoinEpsilon j ≤ angle) →
-            (∀ sign, closure W.ordinary.larger ⊆ (C.coefficient sign 0).domain) →
-            EqOn (C.coefficient true 0).value (C.coefficient false 0).value (closure W.ordinary.larger) →
-            (∀ sign (j : Fin m), (sign, (⟨j.castSucc, 0⟩ : PacketLabel m)) ∈ W.labels) →
-            (∀ e ∈ E, JointGrowth.DemandsIn e W) →
-            ∀ (ι : Type) (A : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation C (A.test i)),
-              A.Covers (D.plan Q).comparisons → A.InAngularRooms → D.carrier.Carries A →
-              (∃ K : FamilyControls m, A.WithinControls K) →
-              (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-              Blueprint.FamilyCapControl A.test → continuation.rooms.familyRoom Q ι A →
-              OrdinaryTaylorControl A W.taylorOrder → (∀ e ∈ A.threshold.comparisons, RateGapExpression e.1) →
-              ∀ O : FlagPacketResponse A seed, O.KeepsJoins →
-                continuation.evaluations.accepts Q ι O.family O.evaluation →
-                continuation.rooms.familyRoom Q ι O.family →
-                Nonempty (OrdinaryTaylorControl O.family W.taylorOrder) → PlannedCuts (D.plan Q) O →
-                (∃ far : RateThreshold m, CommonFar A far ∧ ResponseAtTargets O far) →
-                (∀ L : PacketRequest m n k b, L.GrowthExtension Q → ∃ H : RateThreshold m,
-                  (∀ e ∈ H.comparisons, RateGapExpression e.1) ∧
-                  PacketLabelGrowthAt O.family O.evaluation L H (D.uniform_forward_anchors.growthBound L)) →
-                (∀ L : PacketRequest m n k b, L.labels ⊆ W.labels → (∀ u ∈ L.domainUses, u ∈ W.domainUses) →
-                  L.derivatives ⊆ W.derivatives → (∀ t ∈ L.transitions, t ∈ W.transitions) → ∃ H : RateThreshold m,
-                  (∀ e ∈ H.comparisons, RateGapExpression e.1) ∧
-                  PacketLabelGrowthAt O.family O.evaluation L H (D.uniform_forward_anchors.growthBound L)) →
-                NegativeChildrenSmall (D.plan Q) request'
-                    (fun t => t ∈ request'.transitions ∨ t.budget ≤ gapBudget) O ∧
-                  (ZeroPrefixGaps request' O →
-                    ZeroPrefixJetBoundsInside request' O lead ∧ ZeroPrefixJetLimitsInside request' O ∧
-                      ZeroPrefixFreeDecayInside request' O)
 
 /-- The gap estimate can start before the interior estimate by a
 fixed amount, allowing a safe column on the intervening interval.
@@ -183,68 +84,6 @@ def PositiveAnalyticCoreMarkWithStart (earlier : ℝ → ℝ) (mode : TerminalSt
                     ZeroPrefixJetBoundsInside request' O lead ∧
                   ZeroPrefixJetLimitsInside request' O (if mode.fixedLead then some lead else none) ∧
                       ZeroPrefixFreeDecayInside request' O (if mode.fixedLead then some lead else none))
-
-abbrev PositiveAnalyticCoreMarkWith (mode : TerminalStripMode) (fromLead : Bool)
-    (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  PositiveAnalyticCoreMarkWithStart id mode fromLead D continuation mark
-
-/-- The original analytic core reads the gaps throughout the forward domain. -/
-abbrev PositiveAnalyticCoreMarkUsing (mode : TerminalStripMode) (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  PositiveAnalyticCoreMarkWith mode false D continuation mark
-
-/-- The part of the analytic core inside the contours for a datum certified through points at a mark function, on
-families whose seeds are marked. -/
-def InsideCoreMark (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  CertifiedThrough D mark →
-  Hilbert16.FramePolynomial.RebaseWithRoomInclusions D.availability D.uniform_forward_anchors.rateConstant
-    D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True →
-  C.tree.array.IsPositive → ZeroPrefixPruned C →
-  ∀ request : PacketRequest m n k b, OrdinaryRequirementsAtGerm request →
-    ∀ asked : Finset (List (ComplexDerivativeSlot (n + k))), ∃ (J : ℕ) (E : List (PacketRequest m n k b))
-      (room : Set (ComplexSpace n)) (lead : ℝ),
-    IsOpen room ∧ complexify b ∈ room ∧
-    ∀ words : PacketRequest m n k b, KeepsLabels request words → words.derivatives ⊆ asked →
-      J ≤ words.jetOrder → J ≤ words.taylorOrder →
-    ∃ lower : ℝ, ∀ bound : ℕ, ∃ ceiling : Fin m → ℝ, (∀ j, 0 < ceiling j) ∧
-      ∀ request' : PacketRequest m n k b, words.SameBeforeCeiling request' →
-        (∀ j ∈ request'.retainedJoins, request'.maximumJoinEpsilon j ≤ ceiling j) →
-        GapTransitionsAtJoins request' →
-        ∃ angle : ℝ, 0 < angle ∧
-          ∀ demand Q : PacketRequest m n k b,
-            let W := (D.plan Q).working
-            request'.RefinesExceptAngles demand → continuation.ready demand Q →
-            request'.Refines W → W.jetOrder ≤ bound → W.taylorOrder ≤ bound →
-            closure W.ordinary.larger ⊆ room →
-            lower ≤ W.minimumSideWeight →
-            (∀ j, j ∉ request'.retainedJoins → W.maximumJoinEpsilon j ≤ angle) →
-            (∀ sign, closure W.ordinary.larger ⊆ (C.coefficient sign 0).domain) →
-            EqOn (C.coefficient true 0).value (C.coefficient false 0).value (closure W.ordinary.larger) →
-            (∀ sign (j : Fin m), (sign, (⟨j.castSucc, 0⟩ : PacketLabel m)) ∈ W.labels) →
-            (∀ e ∈ E, JointGrowth.DemandsIn e W) →
-            ∀ (ι : Type) (A : ControlledPacketTests F b W ι) (seed : ∀ i, PacketFlagEvaluation C (A.test i)),
-              A.Covers (D.plan Q).comparisons → A.InAngularRooms → D.carrier.Carries A →
-              (∃ K : FamilyControls m, A.WithinControls K) →
-              (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-              Blueprint.FamilyCapControl A.test → continuation.rooms.familyRoom Q ι A →
-              OrdinaryTaylorControl A W.taylorOrder → (∀ e ∈ A.threshold.comparisons, RateGapExpression e.1) →
-              ∀ O : FlagPacketResponse A seed, O.KeepsJoins →
-                continuation.evaluations.accepts Q ι O.family O.evaluation →
-                continuation.rooms.familyRoom Q ι O.family →
-                Nonempty (OrdinaryTaylorControl O.family W.taylorOrder) → PlannedCuts (D.plan Q) O →
-                (∃ far : RateThreshold m, CommonFar A far ∧ ResponseAtTargets O far) →
-                (∀ L : PacketRequest m n k b, L.GrowthExtension Q → ∃ H : RateThreshold m,
-                  (∀ e ∈ H.comparisons, RateGapExpression e.1) ∧
-                  PacketLabelGrowthAt O.family O.evaluation L H (D.uniform_forward_anchors.growthBound L)) →
-                (∀ L : PacketRequest m n k b, L.labels ⊆ W.labels → (∀ u ∈ L.domainUses, u ∈ W.domainUses) →
-                  L.derivatives ⊆ W.derivatives → (∀ t ∈ L.transitions, t ∈ W.transitions) → ∃ H : RateThreshold m,
-                  (∀ e ∈ H.comparisons, RateGapExpression e.1) ∧
-                  PacketLabelGrowthAt O.family O.evaluation L H (D.uniform_forward_anchors.growthBound L)) →
-                ZeroPrefixGaps request' O →
-                ZeroPrefixJetBoundsInside request' O lead ∧ ZeroPrefixJetLimitsInside request' O ∧
-                  ZeroPrefixFreeDecayInside request' O
 
 /-- The lead for the inside estimates, with an optional lower bound from cleanup. -/
 abbrev InteriorLead (minimum : Option ℝ) : Type :=
@@ -314,54 +153,6 @@ abbrev InsideCoreMarkWith (mode : TerminalStripMode) (minimum : Option ℝ)
     (D : PacketData C) (continuation : RoomComplexPathSupply C D)
     (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
   InsideCoreMarkWithStart id mode minimum D continuation mark
-
-/-- The inside estimates when the gaps are known throughout the forward domain. -/
-abbrev InsideCoreMarkUsing (mode : TerminalStripMode) (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  InsideCoreMarkWith mode none D continuation mark
-
-/-- The analytic core at a mark function from its two parts. -/
-theorem positiveAnalyticCoreMark_of_partsUsing {mode : TerminalStripMode} {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (negative : NegativeCoreAsked D continuation) (inside : InsideCoreMarkUsing mode D continuation mark) :
-    PositiveAnalyticCoreMarkUsing mode D continuation mark := by
-  intro through rebase positive branches request germ asked
-  obtain ⟨JN, EN, roomN, openN, germN, wordsN⟩ := negative positive branches request germ asked
-  obtain ⟨JI, EI, roomI, leadI, openI, germI, wordsI⟩ := inside through rebase positive branches request germ asked
-  refine ⟨max JN JI, EN ++ EI, roomN ∩ roomI, leadI, openN.inter openI, ⟨germN, germI⟩,
-    fun words keeps inside jet taylor => ?_⟩
-  obtain ⟨lowerN, boundN⟩ :=
-    wordsN words keeps inside ((le_max_left _ _).trans jet) ((le_max_left _ _).trans taylor)
-  obtain ⟨lowerI, boundI⟩ :=
-    wordsI words keeps inside ((le_max_right _ _).trans jet) ((le_max_right _ _).trans taylor)
-  refine ⟨max lowerN lowerI, fun bound => ?_⟩
-  obtain ⟨ceilN, posN, laterN⟩ := boundN bound
-  obtain ⟨ceilI, posI, laterI⟩ := boundI bound
-  refine ⟨fun j => min (ceilN j) (ceilI j), fun j => lt_min (posN j) (posI j),
-    fun request' before retained joinGaps => ?_⟩
-  obtain ⟨angleN, gapN, angleNpos, gapNpos, serveN⟩ :=
-    laterN request' before (fun j hj => (retained j hj).trans (min_le_left _ _)) joinGaps
-  obtain ⟨angleI, angleIpos, serveI⟩ :=
-    laterI request' before (fun j hj => (retained j hj).trans (min_le_right _ _)) joinGaps
-  refine ⟨min angleN angleI, gapN, lt_min angleNpos angleIpos,
-    gapNpos, ?_⟩
-  intro demand Q W refines ready working jetBound taylorBound closed side angles coefficients agree labels demands ι A
-    seed covers angular carried within marks cap rooms taylor rateGap O keepsO accepts roomsO taylorO cuts atTargets
-    growthO askedO
-  exact ⟨serveN demand Q refines ready working jetBound taylorBound (closed.trans inter_subset_left)
-      ((le_max_left _ _).trans side) (fun j hj => (angles j hj).trans (min_le_left _ _))
-      coefficients agree labels (fun e he => demands e (List.mem_append_left _ he)) ι A seed covers angular carried
-      cap rooms taylor rateGap O keepsO accepts roomsO taylorO cuts atTargets askedO,
-    serveI demand Q refines ready working jetBound taylorBound (closed.trans inter_subset_right)
-      ((le_max_right _ _).trans side) (fun j hj => (angles j hj).trans (min_le_right _ _))
-      coefficients agree labels (fun e he => demands e (List.mem_append_right _ he)) ι A seed covers angular carried
-      within marks cap rooms taylor rateGap O keepsO accepts roomsO taylorO cuts atTargets growthO askedO⟩
-
-theorem positiveAnalyticCoreMark_of_parts {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (negative : NegativeCoreAsked D continuation) (inside : InsideCoreMark D continuation mark) :
-    PositiveAnalyticCoreMark D continuation mark :=
-  positiveAnalyticCoreMark_of_partsUsing (mode := .slow) negative inside
 
 /-- The strictly positive terminal children of the zero prefixes below a bound are finitely many, so their coefficient
 domains contain one open neighbourhood of the germ. Source: `04-calculus.tex:46–50,494–537`. -/
@@ -553,40 +344,6 @@ theorem positiveAngularReplies_of_coreMarkWithStart {earlier : ℝ → ℝ} (le 
     cases mode <;> rfl
   exact sameLead ▸ bounds
 
-theorem positiveAngularReplies_of_coreMarkWith {mode : TerminalStripMode} {fromLead : Bool} {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (forwardKeeps : ForwardContinuation D continuation)
-    (fixed : fromLead = true → mode.fixedLead = true) (core : PositiveAnalyticCoreMarkWith mode fromLead D continuation mark) :
-    PositiveAngularRepliesAfterAtUsing mode (mode.through D mark) (ZeroPrefixPruned C) D continuation mark :=
-  positiveAngularReplies_of_coreMarkWithStart (earlier := id) (fun _ => le_rfl) forwardKeeps fixed core
-
-theorem positiveAngularReplies_of_coreMarkUsing {mode : TerminalStripMode} {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (forwardKeeps : ForwardContinuation D continuation) (core : PositiveAnalyticCoreMarkUsing mode D continuation mark) :
-    PositiveAngularRepliesAfterAtUsing mode (mode.through D mark) (ZeroPrefixPruned C) D continuation mark :=
-  positiveAngularReplies_of_coreMarkWith forwardKeeps (fun h => by cases h) core
-
-
-theorem positiveAngularReplies_of_coreMark {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (forwardKeeps : ForwardContinuation D continuation) (core : PositiveAnalyticCoreMark D continuation mark) :
-    PositiveAngularRepliesAfterAt (CertifiedThrough D mark) (ZeroPrefixPruned C) D continuation mark := by
-  intro forward through rebase positive branches request germ asked
-  obtain ⟨J, E, room, lead, opened, contains, lead0, reply⟩ :=
-    positiveAngularReplies_of_coreMarkUsing (mode := .slow) forwardKeeps core forward through rebase positive branches
-      request germ asked
-  refine ⟨J, E, room, opened, contains, fun words keeps uses jet taylor => ?_⟩
-  obtain ⟨lower, atBound⟩ := reply words keeps uses jet taylor
-  refine ⟨lower, fun bound => ?_⟩
-  obtain ⟨ceiling, positiveCeiling, atRequest⟩ := atBound bound
-  refine ⟨ceiling, positiveCeiling, fun R before angleFit gaps => ?_⟩
-  obtain ⟨cut, angle, gap, η, angle0, gap0, η0, _, terms, serve⟩ := atRequest R before angleFit gaps
-  refine ⟨cut, angle, gap, η, angle0, gap0, η0, terms, ?_⟩
-  intro demand Q W refines ready working jetBound taylorBound fit closed side angles demands growthUses gapClause
-    coefficients agree labels nextUses
-  exact ⟨lead, lead0, serve demand Q refines ready working jetBound taylorBound fit closed side angles demands growthUses
-    gapClause coefficients agree labels nextUses⟩
-
 /-- The seeds of a configuration are marked by the free logarithms of its members. -/
 def CoreConfiguration.Marked {D : PacketData C} {continuation : RoomComplexPathSupply C D} {room : Set (ComplexSpace n)}
     {words : PacketRequest m n k b} (c : CoreConfiguration D continuation room words)
@@ -648,90 +405,10 @@ theorem insideCoreMark_of_sequencesWithStart {earlier : ℝ → ℝ}
   exact ⟨zeroPrefixJetBoundsInside_of_sequences bounds, zeroPrefixJetLimitsInside_of_sequencesUsing mode.fixedLead limits,
     zeroPrefixFreeDecayInside_of_sequencesUsing mode.fixedLead free⟩
 
-
 theorem insideCoreMark_of_sequencesWith {mode : TerminalStripMode} {minimum : Option ℝ} {D : PacketData C} {continuation : RoomComplexPathSupply C D}
     {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
     (sequences : InsideSequencesWithStart id mode minimum D continuation mark) :
     InsideCoreMarkWith mode minimum D continuation mark :=
   insideCoreMark_of_sequencesWithStart sequences
-
-theorem insideCoreMark_of_sequencesUsing {mode : TerminalStripMode} {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (sequences : mode.through D mark →
-      Hilbert16.FramePolynomial.RebaseWithRoomInclusions D.availability D.uniform_forward_anchors.rateConstant
-        D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True →
-      C.tree.array.IsPositive → ZeroPrefixPruned C →
-      ∀ request : PacketRequest m n k b, OrdinaryRequirementsAtGerm request →
-        ∀ asked : Finset (List (ComplexDerivativeSlot (n + k))), ∃ (J : ℕ) (E : List (PacketRequest m n k b))
-          (room : Set (ComplexSpace n)) (lead : ℝ),
-        IsOpen room ∧ complexify b ∈ room ∧
-        ∀ words : PacketRequest m n k b, KeepsLabels request words → words.derivatives ⊆ asked →
-          J ≤ words.jetOrder → J ≤ words.taylorOrder →
-        ∃ lower : ℝ, ∀ bound : ℕ,
-          ∃ (ceiling : Fin m → ℝ) (angle : ℝ), (∀ j, 0 < ceiling j) ∧ 0 < angle ∧
-          ∀ c : CoreConfiguration D continuation room words, c.bound = bound → c.Marked mark → c.Grown → c.Asked →
-            mode.familyWithin c.A → c.Demands E →
-            lower ≤ (D.plan c.Q).working.minimumSideWeight →
-            (∀ j ∈ c.request'.retainedJoins, c.request'.maximumJoinEpsilon j ≤ ceiling j) →
-            (∀ j, j ∉ c.request'.retainedJoins → (D.plan c.Q).working.maximumJoinEpsilon j ≤ angle) →
-            ZeroPrefixGaps c.request' c.O →
-            InsideBoundSequences c.request' c.O lead ∧ InsideLimitSequences c.request' c.O lead ∧
-              InsideFreeSequences c.request' c.O lead) :
-    InsideCoreMarkUsing mode D continuation mark :=
-  insideCoreMark_of_sequencesWith (minimum := none) sequences
-
-
-theorem insideCoreMark_of_sequences {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (sequences : CertifiedThrough D mark →
-      Hilbert16.FramePolynomial.RebaseWithRoomInclusions D.availability D.uniform_forward_anchors.rateConstant
-        D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True →
-      C.tree.array.IsPositive → ZeroPrefixPruned C →
-      ∀ request : PacketRequest m n k b, OrdinaryRequirementsAtGerm request →
-        ∀ asked : Finset (List (ComplexDerivativeSlot (n + k))), ∃ (J : ℕ) (E : List (PacketRequest m n k b))
-          (room : Set (ComplexSpace n)) (lead : ℝ),
-        IsOpen room ∧ complexify b ∈ room ∧
-        ∀ words : PacketRequest m n k b, KeepsLabels request words → words.derivatives ⊆ asked →
-          J ≤ words.jetOrder → J ≤ words.taylorOrder →
-        ∃ lower : ℝ, ∀ bound : ℕ,
-          ∃ (ceiling : Fin m → ℝ) (angle : ℝ), (∀ j, 0 < ceiling j) ∧ 0 < angle ∧
-          ∀ c : CoreConfiguration D continuation room words, c.bound = bound → c.Marked mark → c.Grown → c.Asked →
-            c.Within → c.Demands E →
-            lower ≤ (D.plan c.Q).working.minimumSideWeight →
-            (∀ j ∈ c.request'.retainedJoins, c.request'.maximumJoinEpsilon j ≤ ceiling j) →
-            (∀ j, j ∉ c.request'.retainedJoins → (D.plan c.Q).working.maximumJoinEpsilon j ≤ angle) →
-            ZeroPrefixGaps c.request' c.O →
-            InsideBoundSequences c.request' c.O lead ∧ InsideLimitSequences c.request' c.O lead ∧
-              InsideFreeSequences c.request' c.O lead) :
-    InsideCoreMark D continuation mark :=
-  insideCoreMark_of_sequencesUsing (mode := .slow) sequences
-
-/-- The angular replies of the text from the deleted children and the part inside the contours at the mark function. -/
-theorem positiveAngularReplies_of_partsMark {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (forwardKeeps : ForwardContinuation D continuation) (negative : NegativeCoreAsked D continuation)
-    (inside : InsideCoreMark D continuation mark) : PositiveAngularReplies D continuation mark :=
-  positiveAngularReplies_of_afterAt
-    (positiveAngularReplies_of_coreMark forwardKeeps (positiveAnalyticCoreMark_of_parts negative inside))
-
-/-- Positive angular bounds and cleaned transitions on a selected family with bounded forward jets.
-The inputs keep Taylor control and the fixed-window moduli at the original anchors.
-Source: `04-calculus.tex:46–77,197–205,494–605`. -/
-theorem positiveAngularReplies_of_boundedPartsMark {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag}
-    (forwardKeeps : ForwardContinuation D continuation) (negative : NegativeCoreAsked D continuation)
-    (inside : InsideCoreMarkUsing .bounded D continuation mark) :
-    PositiveAngularRepliesAfterAtUsing .bounded (CertifiedBoundedThrough D mark) (ZeroPrefixPruned C)
-      D continuation mark :=
-  positiveAngularReplies_of_coreMarkUsing forwardKeeps (positiveAnalyticCoreMark_of_partsUsing negative inside)
-
-#print axioms positiveAngularReplies_of_boundedPartsMark
-#print axioms PositiveAnalyticCoreMark
-#print axioms InsideCoreMark
-#print axioms positiveAnalyticCoreMark_of_parts
-#print axioms exists_terminalChildren_room
-#print axioms positiveAngularReplies_of_coreMark
-#print axioms insideCoreMark_of_sequences
-#print axioms positiveAngularReplies_of_partsMark
 
 end Hilbert16.CleanRoom

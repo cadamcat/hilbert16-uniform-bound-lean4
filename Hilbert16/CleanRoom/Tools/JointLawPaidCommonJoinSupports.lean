@@ -1,8 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Tools.JointLawReplyOnCommonSubrooms
+import Hilbert16.CleanRoom.Calculus.FiniteFamilyTargets
+import Hilbert16.CleanRoom.Calculus.UnionLiftedEvaluation
+import Hilbert16.CleanRoom.Tools.JointLawRetainedRoomEvaluation
+import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 /-! # Paid seam supports inside the common angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -19,5 +20,4 @@ theorem BandRoom.mem_collar_of_past_of_margin {sign : Bool} (T : BandRoom sign) 
   have width : 0 < T.sideWidth z.re := T.side_positive z.re past
   exact ⟨⟨past, by linarith, by linarith⟩, small⟩
 
-#print axioms BandRoom.mem_collar_of_past_of_margin
 end Hilbert16.CleanRoom.JointGrowth

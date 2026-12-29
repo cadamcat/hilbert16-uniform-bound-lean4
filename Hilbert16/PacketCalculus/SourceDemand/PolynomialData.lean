@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.SourceDemand.CanonicalRequests
-import Hilbert16.PacketCalculus.SourceDemand.CapSensitivity
-import Hilbert16.PacketCalculus.SourceDemand.Pending.CapturedBackground
 import Hilbert16.PacketCalculus.SourceDemand.Pending.CapturedCoherence
 import Hilbert16.PacketCalculus.SourceDemand.Pending.CapturedForwardAnchors
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
+import Hilbert16.PacketCalculus.SourceDemand.Pending.CapturedBackground
 import Hilbert16.PacketCalculus.SourceDemand.Pending.CapturedTransition
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsRefines
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialAvailability
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialGrowth
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialPlan
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialRequests
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialResponse
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialSeeds
 /-!
 # Polynomial data with a captured base demand
 
@@ -85,24 +56,5 @@ def polyCapturedOrdinaryPacketData (A : PacketTuple C s)
   planned_growth := by
     intro R ι A' h hr E L hL
     exact polyCapturedPlannedGrowth A evalMap p D R ι A' h hr E L hL
-
-/-- A polynomial packet using the captured-data constructor and the original
-prepared polynomial evaluation map. -/
-def polyCapturedPolynomialPacket (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) (D : PacketData C)
-    (hsame : ∀ i (R : PacketRequest m n k b), ((evalMap i).prepare R).ControlsSame R)
-    (hinv : ∀ (i : Fin s) (L L' : PacketRequest m n k b), L.SameGrowthShape L' →
-      (∀ K, (evalMap i).growthTransport L K = (evalMap i).growthTransport L' K) ∧
-        ((evalMap i).prepare L).SameGrowthShape ((evalMap i).prepare L')) : PolynomialPacket A p where
-  core := polyOrdinaryTerminalCore A p
-  data := polyCapturedOrdinaryPacketData A evalMap p D
-    (fun i => PreparationReadsWords.of_controlsSame (hsame i))
-  path_supply := (polyCapturedOrdinaryPacketData A evalMap p D
-    (fun i => PreparationReadsWords.of_controlsSame (hsame i))).availability
-  evaluationMap := polyOrdinaryPreparedMap (polySourceTuple A evalMap) p hsame hinv
-  free_domain := polyOrdinaryTerminalCore_free_domain A p
-  actual := polyOrdinaryCentralOperation A p
-  formal := polyOrdinaryTerminalCore_formal A p
 
 end Hilbert16.PacketCalculus.SourceDemand

@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.History
 import Hilbert16.CleanRoom.RegimeTransfer
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
 /-! # Regimes through free inputs displaced by bounded amounts
 
 The free inputs are the free scales themselves, and the dependent
@@ -20,7 +8,6 @@ relations by bounded amounts. The bounded-background stability of the
 selected flag then gives a regime again along a subsequence.
 Source: `02-flags.tex:192–259`, `05-elimination.tex:96–98,495–506`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -355,11 +342,5 @@ theorem ordinary_free_box (A : PacketRegimeWitness C) (P : Space (n + k) → Pro
   have := hQ Q le_rfl
   rw [hB] at this
   exact hP (s Q) this
-
-#print axioms freeShift_free
-#print axioms tendsto_ratio_shift
-#print axioms tendsto_log_ratio_shift
-#print axioms regimeAt_of_free_near
-#print axioms ordinary_free_box
 
 end Hilbert16.CleanRoom

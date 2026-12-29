@@ -1,26 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DistinctCenterRecenterCovers
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Pending.RootBoxField
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinableLimits
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
+import Hilbert16.Preparation.DefinableComposition
+import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.BoxDataChoice
-import Hilbert16.TerminalModels.ContactChartPieces
+import Hilbert16.Preparation.DistinctCenterRecenterCovers
+import Hilbert16.RegularSubdivision.Pending.RootBoxField
 /-! # The definable set of simple roots with a state room
 
 For candidate parameter-only data `(p, o, b)` of a terminal box, a profile
@@ -58,9 +42,6 @@ theorem globallySubanalytic_forall_tuple {n m : ℕ} {S : Set (Space (n + m))}
   convert (globallySubanalytic_exists_tuple hS.compl).compl using 1
   ext u
   simp
-
-theorem forall_space_one_iff (Φ : ℝ → Prop) : (∀ t : Space 1, Φ (t 0)) ↔ ∀ w, Φ w :=
-  ⟨fun h w => h (fun _ => w), fun h t => h (t 0)⟩
 
 theorem globallySubanalytic_of_iff {n : ℕ} {S T : Set (Space n)} (hS : GloballySubanalytic S)
     (h : ∀ x, x ∈ S ↔ x ∈ T) : GloballySubanalytic T :=
@@ -149,17 +130,9 @@ section Transport
 
 variable {N k n : ℕ} {B : Set (Space N)} {F : Space N → Space (a + k + n + n + 1)}
 
-theorem coords_tupP (hF : ∀ i, GloballySubanalyticOn B (fun s => F s i)) :
-    ∀ i, GloballySubanalyticOn B (fun s => tupP k n (F s) i) :=
-  fun i => hF (Fin.castAdd 1 (Fin.castAdd n (Fin.castAdd n (Fin.castAdd k i))))
-
 theorem coords_tupO (hF : ∀ i, GloballySubanalyticOn B (fun s => F s i)) :
     ∀ i, GloballySubanalyticOn B (fun s => tupO k n (F s) i) :=
   fun i => hF (Fin.castAdd 1 (Fin.castAdd n (Fin.castAdd n (Fin.natAdd a i))))
-
-theorem coords_tupB (hF : ∀ i, GloballySubanalyticOn B (fun s => F s i)) :
-    ∀ i, GloballySubanalyticOn B (fun s => tupB k n (F s) i) :=
-  fun i => hF (Fin.castAdd 1 (Fin.castAdd n (Fin.natAdd (a + k) i)))
 
 theorem coords_tupY (hF : ∀ i, GloballySubanalyticOn B (fun s => F s i)) :
     ∀ i, GloballySubanalyticOn B (fun s => tupY k n (F s) i) :=

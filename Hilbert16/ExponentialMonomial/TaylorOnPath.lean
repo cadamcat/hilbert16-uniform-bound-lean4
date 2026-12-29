@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.TaylorBounds
 import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-!
 # The on-path terms of the Taylor tree
 
@@ -66,13 +64,6 @@ theorem positive_smul (c : ℂ) {x : TaylorSeries m d} (hx : Positive x) : Posit
 theorem positive_truncate (M : ℝ) {x : TaylorSeries m d} (hx : Positive x) :
     Positive (truncate M x) := fun p hp => hx p (List.mem_of_mem_filter hp)
 
-theorem positive_mul_left {x y : TaylorSeries m d} (hx : Positive x) (hy : LowerBound 0 y) :
-    Positive (mul x y) := by
-  intro p hp
-  obtain ⟨p₁, h₁, p₂, h₂, he⟩ := mem_mul hp
-  rw [he]
-  exact add_pos_of_pos_of_nonneg (hx p₁ h₁) (hy p₂ h₂)
-
 theorem positive_mul_right {x y : TaylorSeries m d} (hx : LowerBound 0 x) (hy : Positive y) :
     Positive (mul x y) := by
   intro p hp
@@ -94,8 +85,6 @@ theorem positive_expSubOne (M : ℝ) {x : TaylorSeries m d} (hx : Positive x) :
 theorem coeffAt_append (c : ℝ) (x y : TaylorSeries m d) :
     coeffAt c (x ++ y) = coeffAt c x ++ coeffAt c y := by
   simp [coeffAt, List.filter_append]
-
-theorem coeffAt_nil (c : ℝ) : coeffAt c ([] : TaylorSeries m d) = [] := rfl
 
 theorem coeffAt_zero_of_positive {x : TaylorSeries m d} (hx : Positive x) : coeffAt 0 x = [] := by
   unfold coeffAt

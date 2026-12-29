@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # Selecting prepared data with the common clock and argument tuple -/
@@ -50,18 +45,6 @@ def PreparedFamily.selectData (Q : PreparedFamily C f) (s : Fin K → Fin N)
     rw [← hg k]
     exact Q.representation (s k) z hz
 
-/-- The projected preparation gives exactly the same physical Euler
-clock piece, including its scalar multiplier.
-Source: 09-subdivision.tex:78–105,466–470. -/
-theorem preparedClockPiece_selectData {d : ℕ} {A : PolynomialFieldFamily d a}
-    (P : ScalarIdentityPiece A)
-    (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (Q : PreparedFamily C f) (s : Fin K → Fin N)
-    (g : Fin K → Space (a + 1) → ℝ) (hg : ∀ k, f (s k) = g k) :
-    preparedClockPiece P hC hopen (PreparedFamily.selectData Q s g hg) =
-      preparedClockPiece P hC hopen Q := rfl
-
 /-- Every selected unit retains the same complex domain and common
 reciprocal bound as the original full preparation. -/
 def RealComplexStrongUnits.select {n : ℕ} {U : Fin N → Space n → ℝ}
@@ -78,9 +61,5 @@ def RealComplexStrongUnits.select {n : ℕ} {U : Fin N → Space n → ℝ}
   bound_one := E.bound_one
   bounded k := E.bounded (s k)
   all_real_eq k := E.all_real_eq (s k)
-
-#print axioms PreparedFamily.selectData
-#print axioms preparedClockPiece_selectData
-#print axioms RealComplexStrongUnits.select
 
 end Hilbert16.ScalarSubdivision

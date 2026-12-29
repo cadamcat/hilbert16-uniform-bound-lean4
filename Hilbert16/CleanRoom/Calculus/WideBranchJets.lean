@@ -1,36 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.SampledPacketTimeJets
-import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.CleanRoom.Calculus.WideReads
 import Hilbert16.CleanRoom.Calculus.WideRoom
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationNumerics.Blocks
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.ImplicitBounds
-import Hilbert16.ImplicitRoots.RealJets
 /-! # The derivatives of the real branch over a far region
 
 The ordinary derivatives of the real branch of a square are bounded at all far points, and its derivatives
 in a free direction are smaller than every power of the earliest free scale in them.
 Source: `04-calculus.tex:46–77,540–605,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -256,8 +231,5 @@ theorem branchFarJets (S : CoreSquare P) {A : FlagSequence F} (sat : Saturated A
       FarJets B.value d K weight ε (Fin.append c p) p :=
   S.branchFarJets_on sat room B positive read openV nonneg
     (fun y hy => near _ hy.1 _ (room.root_room B (source hy))) source
-
-#print axioms branchFarJets_on
-#print axioms branchFarJets
 
 end Hilbert16.CleanRoom.CoreSquare

@@ -1,31 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.AnchorLoss
+import Hilbert16.Blueprint.PacketBounds
+import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.PiBound
+import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.BackgroundBound
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.FinalBound
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.LeadDominates
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.PiBound
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance.PowExpHalf
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.GoodPhase
 /-!
 # Source dominance on the room of the band
 

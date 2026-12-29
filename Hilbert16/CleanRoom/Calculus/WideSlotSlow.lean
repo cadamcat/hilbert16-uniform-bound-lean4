@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SlowCharts
-import Hilbert16.CleanRoom.Calculus.WideBranchRays
 import Hilbert16.CleanRoom.Calculus.WideReads
 import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
 /-! # The backgrounds of the wide chart of the solved slots are slow
 
 The real backgrounds of the wide chart are those of the context chart of the wide frame at the wide real branch, and
@@ -27,7 +7,6 @@ the free room of the wide chart lies in the free room of the wide square. So the
 pass to the wide chart along the rays of the wide branch.
 Source: `04-calculus.tex:46–77,663–694,795–855,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,7 +49,5 @@ theorem wideChartCore_slow (anchors : PacketRegimeWitness C₀) : SlowBackground
   rfl
 
 end SheetGraph
-
-#print axioms SheetGraph.wideChartCore_slow
 
 end Hilbert16.CleanRoom

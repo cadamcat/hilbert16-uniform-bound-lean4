@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCoordinates
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCorrectedHits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReferenceLine
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonCoordinates
 /-! # Retained inputs and old scales under a change of reference -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -90,11 +76,5 @@ theorem scale_germs (pass : g.Passive) (same : g.sameInsertion r)
   filter_upwards [(U.input.continuous.continuousAt (x := x)).eventually le, ri] with y hy ky i e b he hb
   exact U.old_scales pass same hy ky i e b he hb
 
-
-#print axioms old_inputs
-#print axioms old_scales
-#print axioms inverse_inputs
-#print axioms correction
-#print axioms scale_germs
 
 end Hilbert16.CleanRoom.Route.ScheduledSameChart

@@ -1,9 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Rotation.OrbitWitness
-import Hilbert16.Rotation.ReturnChart
-import Hilbert16.Rotation.Section
 import Hilbert16.Rotation.SectionDeterminant
 import Hilbert16.Rotation.StateVariation
 /-! # Spatial variations of the analytic rotation return chart -/

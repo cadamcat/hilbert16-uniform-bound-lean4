@@ -1,44 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.RootTargets.RootAnalytic
-import Hilbert16.RootTargets.RootAnchor
-import Hilbert16.RootTargets.RootAssembly
 import Hilbert16.RootTargets.RootColumns
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootEnvelope
-import Hilbert16.RootTargets.RootFamily
+import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
+import Hilbert16.RootTargets.RootAssembly
 import Hilbert16.RootTargets.RootJoint
-import Hilbert16.RootTargets.RootPlan
 import Hilbert16.RootTargets.RootReindex
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootSupply
-import Hilbert16.ZeroTargets.TargetSubseq
+import Hilbert16.RootTargets.RootAnchor
 /-
 Zero-root target families on a final tail.
 
@@ -350,11 +315,5 @@ def rootTailTargetFamily (D : PacketData C) (R : PacketRequest m n k b)
       root_proxy_anchor_eq_actual C.firstBand_zero En.hlabel B' P.proxy
         targets' q q (hanchor_input q) (hanchor_lift q) (hdom q)
         (rootNarrowedOfGood H.good q) }
-
-#print axioms rootSearchOfGood
-#print axioms rootShapeOfGood
-#print axioms rootBeyondOfGood
-#print axioms rootTailGood
-#print axioms rootTailTargetFamily
 
 end Hilbert16.RootTargets

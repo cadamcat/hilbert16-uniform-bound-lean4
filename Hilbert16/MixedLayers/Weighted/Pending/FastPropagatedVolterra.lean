@@ -1,7 +1,4 @@
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
 /-!
 # Volterra equations with a stable propagator and analytic parameters
 -/

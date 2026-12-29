@@ -1,45 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.CertifiedWindowRecut
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.ReservedWindowReadingRecut
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRetainedComparisons
 import Hilbert16.CleanRoom.Calculus.ReservedWindowWorkingSeed
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ReservedWindowRetainedComparisons
+import Hilbert16.CleanRoom.Calculus.ReservedWindowReadingRecut
 /-! # The prepared working seed at the certified columns -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -173,101 +137,5 @@ theorem WindowTrackedPath.exists_certified_seed_withTrack
   intro q
   rw [family]
   exact readCut q
-
-/-- The certified seed retains its literal earlier admission. -/
-theorem WindowTrackedPath.exists_certified_seed_withReference
-    (P : PreparedScalarAnswers V.carrier C growth)
-    (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
-    (joins : ∀ R, (P.working (first R)).retainedJoins = R.retainedJoins)
-    (service : RoomService V near) (regime : PacketRegimeWitness C₀)
-    (within : ∀ R, (P.working (first R)).ordinary.larger ⊆ near)
-    (below : ∀ a, service.Below (P.admission a)) (a : P.Answer)
-    {B : ControlledPacketTests F b (P.admission a) ℕ} {O : StripTests n b ℕ}
-    (T : WindowTrackedPath V near B O box) (angular : B.InAngularRooms)
-    (taylor : Nonempty (OrdinaryTaylorControl B (P.admission a).taylorOrder))
-    {p : ℝ} (low : 2 < p) (high : p ≤ V.power)
-    (power : ∀ i, (B.test i).geometry.sidePower = p)
-    (seed : ∀ q, PacketFlagEvaluation C (B.test q))
-    (E : ∀ q, PacketEvaluation C ((P.reading a B).test q))
-    (same : ∀ q, (seed q).lift = (E q).lift) (lifts : ∀ q, (E q).lift = V.mark (B.test q).path.freeLog)
-    (shape : ∀ e ∈ B.threshold.comparisons, RateGapExpression e.1)
-    (forward : ∀ H : RateThreshold m, (∀ e ∈ H.comparisons, RateGapExpression e.1) →
-      ∀ᶠ q in atTop, ∀ u, (B.test q).geometry.commonStart + 1 ≤ u → H.Ready (B.test q).path u)
-    (far : Tendsto (fun q => (B.test q).workingAnchor) atTop atTop)
-    (rate : ∀ q (j : Fin m) u, (B.test q).geometry.commonStart + 2 < u →
-      (B.test q).path.referenceLog j u ≤ 2 * (B.test q).path.rate j u)
-    {input : ℕ → PacketTest F n b W} {marks : ℕ → Bool → Fin m → Tag}
-    {sign : Bool} {j : Fin m} {z : ℕ → ℂ}
-    (calibrated : ∀ q, CertifiedPathWindow (input q) (B.test q))
-    (points : ∀ q, CertifiedPointClauses (input q) (marks q) ((P.reading a B).test q) (E q) sign j (z q))
-    (past : ∀ q, ((P.reading a B).test q).geometry.commonStart + 2 < (z q).re) :
-    let H := P.windowHistoryStates first paid joins service regime within below
-    ∃ S : SelectedHistoryFamily H.availability 2 (P.working a),
-      S.Exact ∧ S.bounds.threshold.ClockFree ∧
-      (∀ q, (S.history q : PreparedTrackedState near P).answer = a) ∧
-      S.GrowthAt (P.working a) growth ∧ S.family.threshold.ClockFree ∧
-      WindowTrackedFamily V near growth S.family S.evaluation ∧
-      (∀ q, CertifiedPathWindow (input q) (S.family.test q)) ∧
-      (∀ q, CertifiedPointClauses (input q) (marks q) (S.family.test q) (S.evaluation q) sign j (z q)) ∧
-      (∀ q, PacketTestStartRestriction ((P.reading a B).test q) (S.family.test q)
-        (((P.reading a B).test q).geometry.commonStart + 2) ((B.test q).workingAnchor + 2)) ∧
-      ∃ U : ControlledPacketTests F b (P.admission a) ℕ,
-        S.family = P.reading a U ∧ U.InAngularRooms ∧ V.carrier.Carries U := by
-  obtain ⟨S, exactS, bounds, answers, grow, clock, tracked, _, window, point, cut, admitted⟩ :=
-    WindowTrackedPath.exists_certified_seed_withTrack P first paid joins service regime within below a T angular taylor
-      low high power seed E same lifts shape forward far rate calibrated points past
-  exact ⟨S, exactS, bounds, answers, grow, clock, tracked, window, point, cut, admitted⟩
-
-#print axioms WindowTrackedPath.exists_certified_seed_withTrack
-
-set_option maxHeartbeats 4500000 in
-/-- Move the admitted and literal starts two units along their common
-free paths before recording the seed. The new start retains the certified
-values, marks and preceding-side comparisons at every selected column.
-Source: `03-separation.tex:91–112,142–172,1335–1392`;
-`04-calculus.tex:42–77,795–817`. -/
-theorem WindowTrackedPath.exists_certified_seed_atAdmission
-    (P : PreparedScalarAnswers V.carrier C growth)
-    (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
-    (joins : ∀ R, (P.working (first R)).retainedJoins = R.retainedJoins)
-    (service : RoomService V near) (regime : PacketRegimeWitness C₀)
-    (within : ∀ R, (P.working (first R)).ordinary.larger ⊆ near)
-    (below : ∀ a, service.Below (P.admission a)) (a : P.Answer)
-    {B : ControlledPacketTests F b (P.admission a) ℕ} {O : StripTests n b ℕ}
-    (T : WindowTrackedPath V near B O box) (angular : B.InAngularRooms)
-    (taylor : Nonempty (OrdinaryTaylorControl B (P.admission a).taylorOrder))
-    {p : ℝ} (low : 2 < p) (high : p ≤ V.power)
-    (power : ∀ i, (B.test i).geometry.sidePower = p)
-    (seed : ∀ q, PacketFlagEvaluation C (B.test q))
-    (E : ∀ q, PacketEvaluation C ((P.reading a B).test q))
-    (same : ∀ q, (seed q).lift = (E q).lift) (lifts : ∀ q, (E q).lift = V.mark (B.test q).path.freeLog)
-    (shape : ∀ e ∈ B.threshold.comparisons, RateGapExpression e.1)
-    (forward : ∀ H : RateThreshold m, (∀ e ∈ H.comparisons, RateGapExpression e.1) →
-      ∀ᶠ q in atTop, ∀ u, (B.test q).geometry.commonStart + 1 ≤ u → H.Ready (B.test q).path u)
-    (far : Tendsto (fun q => (B.test q).workingAnchor) atTop atTop)
-    (rate : ∀ q (j : Fin m) u, (B.test q).geometry.commonStart + 2 < u →
-      (B.test q).path.referenceLog j u ≤ 2 * (B.test q).path.rate j u)
-    {input : ℕ → PacketTest F n b W} {marks : ℕ → Bool → Fin m → Tag}
-    {sign : Bool} {j : Fin m} {z : ℕ → ℂ}
-    (calibrated : ∀ q, CertifiedPathWindow (input q) (B.test q))
-    (points : ∀ q, CertifiedPointClauses (input q) (marks q) ((P.reading a B).test q) (E q) sign j (z q))
-    (past : ∀ q, ((P.reading a B).test q).geometry.commonStart + 2 < (z q).re) :
-    let H := P.windowHistoryStates first paid joins service regime within below
-    ∃ S : SelectedHistoryFamily H.availability 2 (P.working a),
-      S.Exact ∧ S.bounds.threshold.ClockFree ∧
-      (∀ q, (S.history q : PreparedTrackedState near P).answer = a) ∧
-      S.GrowthAt (P.working a) growth ∧ S.family.threshold.ClockFree ∧
-      WindowTrackedFamily V near growth S.family S.evaluation ∧
-      (∀ q, CertifiedPathWindow (input q) (S.family.test q)) ∧
-      (∀ q, CertifiedPointClauses (input q) (marks q) (S.family.test q) (S.evaluation q) sign j (z q)) ∧
-      ∀ q, PacketTestStartRestriction ((P.reading a B).test q) (S.family.test q)
-        (((P.reading a B).test q).geometry.commonStart + 2) ((B.test q).workingAnchor + 2) := by
-  obtain ⟨S, exactS, bounds, answers, grow, clock, tracked, window, point, cut, _⟩ :=
-    WindowTrackedPath.exists_certified_seed_withReference P first paid joins service regime within below a T angular taylor
-      low high power seed E same lifts shape forward far rate calibrated points past
-  exact ⟨S, exactS, bounds, answers, grow, clock, tracked, window, point, cut⟩
-
-#print axioms WindowTrackedPath.exists_certified_seed_withReference
-#print axioms WindowTrackedPath.exists_certified_seed_atAdmission
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

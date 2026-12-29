@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ActualDecay
 import Hilbert16.TerminalAnnuli.ActualDisplacement
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
 import Hilbert16.TerminalAnnuli.L3Schwarz
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
 # Estimates along straightened paths
 
@@ -186,9 +179,5 @@ theorem straight_displacement (aq βq : Fin r → ℚ) (ord : Space k) (χ : Spa
   exact displacement_bound (by linarith) hK hcl0 hcr0 hW' hF
 
 end L3Setup
-
-#print axioms L3Setup.straight_displacement
-#print axioms L3Setup.realValue_fast_le
-#print axioms L3Setup.left_fast_decay
 
 end Hilbert16.TerminalAnnuli

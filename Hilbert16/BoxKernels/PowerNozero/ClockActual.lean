@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.Bounds
-import Hilbert16.BoxKernels.PowerNozero.BoxPath
 import Hilbert16.BoxKernels.PowerNozero.ClockCover
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.ClockPath
-import Hilbert16.BoxKernels.PowerNozero.ClockSet
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Actual power-clock passage arguments
 
@@ -144,22 +132,6 @@ theorem nozero_clock_increment {m : ℝ} (hm : 0 < m) (center : Space a → ℝ)
   have hl := abs_nonneg (N.clockPower : ℝ)
   nlinarith
 
-include hlam hV hγ hreg in
-/-- Actual passage arguments lie in the compact argument set. -/
-theorem actual_mem_clockSet {m : ℝ} (hm : 0 < m) (center : Space a → ℝ)
-    (hcen : ∀ x ∈ P.region,
-      |(P.coordinate x).2 - center (fun i => x (Fin.castAdd 2 i))| < ε ∧
-      m ≤ |N.factor.value (fun j => x (Fin.castAdd 2 j))
-        (N.profiles.value (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 1)
-        (P.coordinate x).2|)
-    {t₁ t₂ : ℝ} (h₁ : t₁ ∈ Icc α β) (h₂ : t₂ ∈ Icc α β) (hne : t₁ ≠ t₂) (Λ : ℝ)
-    (hΛ : |(N.clockPower : ℝ) * (Real.log (chartAlong P V γ t₂).1 -
-      Real.log (chartAlong P V γ t₁).1)| ≤ Λ) :
-    Fin.append (clockAt N V γ t₁ t₂) (fun _ : Fin 1 => (chartAlong P V γ t₁).2) ∈
-      clockSet N (2 * ε * |(N.clockPower : ℝ)| / m) Λ :=
-  actual_mem_clockSet_inc N hlam V hV γ α β hγ hreg _ h₁ h₂ hne Λ
-    (nozero_clock_increment N hlam V hV γ α β hγ hreg hm center hcen h₁ h₂) hΛ
-
 /-- The reversed power-clock passage between two times is the passage in the
 other order. -/
 theorem clockAt_rev (C : ClockFlowData N.profiles.count N.factor.ordinaryCount)
@@ -185,8 +157,5 @@ theorem clockAt_rev (C : ClockFlowData N.profiles.count N.factor.ordinaryCount)
     have : (chartAlong P V γ t₁).1 ^ (N.profiles.clockPower j : ℝ) ≠ 0 :=
       (Real.rpow_pos_of_pos h₁ _).ne'
     field_simp
-
-#print axioms actual_mem_clockSet
-#print axioms clockAt_rev
 
 end Hilbert16.BoxKernels

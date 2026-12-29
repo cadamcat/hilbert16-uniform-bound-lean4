@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ContactProfileSmallness
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.ContactRationalField
-import Hilbert16.ScalarSubdivision.ContactScalarKernels
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedContactBaselines
 import Hilbert16.ScalarSubdivision.PreparedContactInput
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.ContactScalarKernels
+import Hilbert16.ScalarSubdivision.PreparedContactBaselines
+import Hilbert16.ScalarSubdivision.ContactProfileSmallness
 /-! # Uniform normalized contact factors for actual prepared tuples -/
 
 noncomputable section
@@ -109,7 +89,5 @@ theorem PreparedPoleBand.exists_contactFactors (E : PreparedPoleBand f F j i ear
   have hnorm := hsmall baseline (E.mixedProfiles_state_ne c.val r large) p θ ht hθ hyone
     (hy.trans_le (min_le_right _ _)) u (by simpa only [hsum] using hX)
   exact hb _ hB _ hnorm
-
-#print axioms PreparedPoleBand.exists_contactFactors
 
 end Hilbert16.ScalarSubdivision

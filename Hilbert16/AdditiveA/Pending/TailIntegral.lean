@@ -1,6 +1,5 @@
 import Hilbert16.AdditivePrimitives.ImproperParametric
 import Hilbert16.AdditivePrimitives.InwardIntegral
-import Hilbert16.Blueprint.Controls
 /-! # Weighted tail integrals and parametric integrability from bounds -/
 
 noncomputable section

@@ -1,29 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawAppendRequests
 import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Reserved replies of finite lists -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -128,50 +109,9 @@ abbrev PreparedListAnswers.admission {V : ServedChart C} {Y : Fin v → FrameAto
     {G : Fin v → PacketRequest m n k b → ℝ} (S : PreparedListAnswers V Y G) (a : S.Answer) :=
   replyReferenceRequest (S.working a).controls (S.reserve a) (S.reserve_nonnegative a)
 
-/-- The selected answer reads a refinement of its admission at the literal working cut. -/
-theorem PreparedListAnswers.reply_on_admission (S : PreparedListAnswers V L G) (a : S.Answer)
-    {u : ℕ} (index : Fin (u + 1) → Fin v) (on : S.On a (range index))
-    (B : ControlledPacketTests F b W ι) (fit : (S.admission a).Refines W)
-    (order : (S.admission a).taylorOrder = W.taylorOrder)
-    (angular : B.InAngularRooms) (carried : V.carrier.Carries B) :
-    let A := B.weaken ((refines_replyReference (S.working a).controls (S.reserve_nonnegative a)).trans fit) order
-    ∀ (seed : ∀ e i, PacketFlagEvaluation (L (index e)).core ((A.withItems ((S.working a).items (index e))).test i)),
-      (∀ e e' i, (seed e i).lift = (seed e' i).lift) → ∀ δ : ℝ, 0 < δ →
-        ListReply ((S.working a).select index) A (fun e => L (index e))
-          (fun e => S.cuts a (index e) (S.on_subset a _ _ (singleton_subset_iff.mpr (mem_range_self e)) on)) seed
-          (fun e => G (index e)) (fun _ => (S.good a).sets δ) := by
-  have reply := S.reply a index on ι (B.weaken fit order)
-    (ControlledPacketTests.InAngularRooms.of_refines fit (fun _ => rfl) angular)
-    (CarriedFamily.weaken carried fit (fun _ => rfl))
-  dsimp only at reply
-  rw [family_weaken_trans B (refines_replyReference (S.working a).controls (S.reserve_nonnegative a)) fit rfl order] at reply
-  exact reply
-
-#print axioms PreparedListAnswers.reply_on_admission
-#print axioms ListAnswers.withPreparedReply
-
-/-- The common answer and ordinary room chosen for the datum plans of one request. -/
-structure PreparedListJointPlan (S : PreparedListAnswers V L G) (D : ∀ e, PacketData (L e).core)
-    (R : PacketRequest m n k b) where
-  answer : S.Answer
-  common : PacketRequest m n k b
-  room : OrdinaryRoom n b
-  on : S.On answer univ
-  same : ∀ e, (S.working answer).member e = common
-  small : room.smaller ⊆ common.ordinary.smaller
-  large : room.larger ⊆ common.ordinary.larger
-  pays : PaysFiniteRequest R common
-  datum_working : ∀ e, ((D e).plan R).working = common.withRoom room
-
 namespace PreparedListJointPlan
 
 variable {S : PreparedListAnswers V L G} {D : ∀ e, PacketData (L e).core}
-
-abbrev working (P : PreparedListJointPlan S D R) : PacketRequest m n k b := P.common.withRoom P.room
-
-theorem datum_fit (P : PreparedListJointPlan S D R) (e : Fin v) : ((D e).plan R).working.Refines P.working := by
-  rw [P.datum_working e]
-  exact PacketRequest.refines_refl _
 
 end PreparedListJointPlan
 

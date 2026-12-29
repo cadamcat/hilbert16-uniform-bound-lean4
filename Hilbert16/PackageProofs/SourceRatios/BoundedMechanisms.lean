@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PackageProofs.SourceRatios.CutoffGtTargets
+import Hilbert16.PackageProofs.SourceRatios.CutoffEqTargets
 import Hilbert16.PackageProofs.SourceRatios.BoundedCentralJoinRatios
 import Hilbert16.PackageProofs.SourceRatios.BoundedFringeJoinRatios
-import Hilbert16.PackageProofs.SourceRatios.CutoffEqTargets
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtTargets
 import Hilbert16.PackageProofs.SourceRatios.CutoffLtCentral
 import Hilbert16.PackageProofs.SourceRatios.CutoffLtFringe
-import Hilbert16.PackageProofs.SourceRatios.DomainStart
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
-import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
-import Hilbert16.PackageProofs.SourceRatios.Targets
 /-!
 # Bounded source ratios over all source mechanisms
 

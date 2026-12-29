@@ -1,50 +1,14 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.AtomicPayloadSupply
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.PayloadAnchorLaws
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.PreparedCohortRecipes
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.AtomicCohortRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPayloadNumericalReplies
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedResponsePath
+import Hilbert16.FramePolynomial.AtomicPayloadSupply
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPayloadNumericalReplies
 /-! # Uniform data for prepared atomic polynomial payloads
 
 Source: `03-separation.tex:91–112,1211–1287`, `04-calculus.tex:46–77,223–241,245–313`.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 2500000
 noncomputable section
 
@@ -118,7 +82,5 @@ theorem atomicFramePolyPayload_uniformDatumLaw
     framePolyCutPayload_rebaseDomains_onData X.packet.data hstates Src prepare refines W L prepareWords A index hindex p Z fit rebases,
     framePolyCutPayload_labelGrowth X.packet.data hstates Src prepare refines W L prepareWords A index hindex p Z fit,
     fullForwardData_of_numericalReplies payload payloadRates replies⟩
-
-#print axioms atomicFramePolyPayload_uniformDatumLaw
 
 end Hilbert16.FramePolynomial

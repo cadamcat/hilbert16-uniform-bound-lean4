@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientAnnulusCoverage
-import Hilbert16.ScalarSubdivision.CoefficientProfileBounds
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PrecutCoefficientAnnuli
-import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
 import Hilbert16.ScalarSubdivision.PrecutProfileComparison
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
+import Hilbert16.ScalarSubdivision.CoefficientAnnulusCoverage
+import Hilbert16.ScalarSubdivision.PrecutCoefficientAnnuli
 /-! # Pre-cut annuli from pure-time and mixed profile bounds -/
 
 noncomputable section
@@ -94,8 +65,6 @@ theorem precut_room_annulus_of_profile_bounds
         (S.coordinate x).1 (S.coordinate x).2 hδ (fun k hk => hpure x hx k hk)
         (fun k => hmixed x hx k)
 
-#print axioms precut_room_annulus_of_profile_bounds
-
 /-- A ratio tolerance fixed on the full cell makes later mixed profiles
 small enough for the same annulus subdivision. The pure-time bound stays
 on the subpiece. Source: 09-subdivision.tex:115–146,243–261,384–401,563–571. -/
@@ -143,8 +112,6 @@ theorem precut_room_annulus_of_ratio_bounds
   rw [hpiece]
   exact hprof
 
-#print axioms precut_room_annulus_of_ratio_bounds
-
 /-- Nonzero pure-time weights below the pre-cut tolerance are the product
 bounds of the ratio annulus. Source: 09-subdivision.tex:115–146,563–571. -/
 theorem precut_room_annulus_of_time_weights
@@ -190,7 +157,5 @@ theorem precut_room_annulus_of_time_weights
     rw [abs_mul, abs_of_pos hpos]
     simpa only [timeArgumentWeight] using htime x hx k hk
   · exact hratio
-
-#print axioms precut_room_annulus_of_time_weights
 
 end Hilbert16.ScalarSubdivision

@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.ExponentialMonomial.BandProduct
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.ExponentialMonomial.DependentPower
 /-! # Trees pruned at their zero prefixes
 
 The cleanup keeps the raw zero-prefix packets and inserts a zero packet where there is none
@@ -12,7 +8,6 @@ The cleanup keeps the raw zero-prefix packets and inserts a zero packet where th
 prefix with a child is reachable) already carries these zero packets. The zero branch at every zero prefix gives a
 pruned tree (`zeroPrefixPruned_of_branches`). Source: `04-calculus.tex:494–499,571–573`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -30,7 +25,5 @@ def ZeroPrefixPruned (C : PacketCore Tag F n b) : Prop :=
 theorem zeroPrefixPruned_of_branches {C : PacketCore Tag F n b} (branches : ZeroPrefixBranches C) :
     ZeroPrefixPruned C :=
   fun sign _ _ _ _ => branches sign _
-
-#print axioms zeroPrefixPruned_of_branches
 
 end Hilbert16.CleanRoom

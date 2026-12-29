@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.PackageProofs.PathEstimates.Construction.AffineSum
-import Hilbert16.PackageProofs.PathEstimates.Construction.Blocks
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealInduction
 import Hilbert16.PackageProofs.PathEstimates.Construction.RealPaths
-import Hilbert16.PackageProofs.PathEstimates.Construction.Tail
-import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
+import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCap
 import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Propagation
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRegime
+import Hilbert16.PackageProofs.PathEstimates.Construction.AffineSum
+import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
 /-!
 # Row bounds uniformly over a tail of anchors
 
@@ -120,87 +112,5 @@ open scoped Topology
 
 variable {m k : ℕ} {F : FlagSignature m k} {A : FlagSequence F} {B : ℝ}
   {X : ExplicitFlagPaths A B} {J N : ℕ} {V : ControlledPathVariations X J}
-
-/-- Row bounds hold uniformly on a tail of anchors. -/
-theorem uniform_rows (hA : Saturated A) (hJ : 1 ≤ J) :
-    Tail (startOf V) (fun q u => RowBounds F (V.path q) (rowConst F) u) := by
-  have hall : ∀ i, Good V 1 i := good_all hA le_rfl hJ
-  set a := invLeadMass F + 1 with ha
-  have ha0 : 0 < a := by have := invLeadMass_nonneg F; linarith
-  obtain ⟨X1, hX1⟩ := eventually_atTop.1 (eventually_wt_log_le a (4 * rowConst F) ha0)
-  -- uniform facts
-  have hlead : Tail (startOf V) (fun q u => ∀ i (hi : i ∉ Set.range F.freeNode),
-      3 / 4 * F.coefficient i (leadingOf i hi) * Real.exp (pathLog V q (leadingOf i hi) u) ≤
-        pathLog V q i u) := by
-    apply Tail.all; intro i
-    by_cases hi : i ∉ Set.range F.freeNode
-    · exact ((hall i).leading hi).mono fun q u _ h hi' => h.1
-    · exact Tail.of_forall fun q u _ hi' => absurd hi' hi
-  have hgap : Tail (startOf V) (fun q u => ∀ p : Fin m × Fin m, p.1 < p.2 →
-      0 ≤ gapFun V q p.1 p.2 u) := by
-    apply Tail.all; intro p
-    by_cases hp : p.1 < p.2
-    · exact ((hall p.1).gap_large p.2 hp 0).mono fun q u _ h _ => h
-    · exact Tail.of_forall fun q u _ h => absurd h hp
-  have hexp : Tail (startOf V) (fun q u => ∀ i, Real.exp u ≤ pathLog V q i u) :=
-    Tail.all fun i => (hall i).exp_le
-  have hst := Tail.start_ge (tendsto_startOf V) (max X1 1)
-  refine (((hlead.and hgap).and hexp).and hst).mono fun q u hu ⟨⟨⟨hl, hg⟩, he⟩, hs⟩ => ?_
-  intro i hi l hcl
-  set ld := leadingOf i hi with hld
-  have hLC : LeadingChild F i ld := leadingChild_leadingOf hi
-  have hcpos : 0 < F.coefficient i ld := hLC.2.2.1
-  have hlel : ld ≤ l := by
-    by_contra h
-    exact hcl (hLC.2.2.2 l (lt_of_not_ge h))
-  have hfl_le : (V.path q).referenceLog l u ≤ (V.path q).referenceLog ld u := by
-    rcases hlel.lt_or_eq with h | h
-    · have := hg (ld, l) h; simp only [gapFun, pathLog] at this; linarith
-    · rw [h]
-  have hfx : ∀ i', max X1 1 ≤ (V.path q).referenceLog i' u := by
-    intro i'
-    have h1 := he i'
-    have h2 : max X1 1 ≤ Real.exp u := by
-      have := Real.add_one_le_exp u; linarith
-    exact h2.trans h1
-  have hfi1 : 1 ≤ (V.path q).referenceLog i u := (le_max_right _ _).trans (hfx i)
-  have hfl1 : 1 ≤ (V.path q).referenceLog l u := (le_max_right _ _).trans (hfx l)
-  have hli := hl i hi
-  simp only [pathLog] at hli
-  rw [← hld] at hli
-  -- `e^{f_ld} ≤ (4/(3c)) f_i`
-  have hexpld : Real.exp ((V.path q).referenceLog ld u) ≤
-      4 / (3 * F.coefficient i ld) * (V.path q).referenceLog i u := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
-    linarith
-  have hinv := inv_lead_le F hcpos
-  have hmass := row_mass_le F i
-  have hmass0 : 0 ≤ ∑ l', |F.coefficient i l'| := Finset.sum_nonneg fun _ _ => abs_nonneg _
-  constructor
-  · -- `e^{f_l + 1} Σ|c| ≤ rowConst f_i`
-    have h1 : Real.exp ((V.path q).referenceLog l u + 1) ≤
-        Real.exp 1 * (4 / (3 * F.coefficient i ld) * (V.path q).referenceLog i u) := by
-      rw [Real.exp_add, mul_comm]
-      exact mul_le_mul_of_nonneg_left ((Real.exp_le_exp.2 hfl_le).trans hexpld) (by positivity)
-    unfold rowConst
-    calc Real.exp ((V.path q).referenceLog l u + 1) * (∑ l', |F.coefficient i l'|)
-        ≤ Real.exp 1 * (4 / (3 * F.coefficient i ld) * (V.path q).referenceLog i u) *
-          (∑ i', ∑ l', |F.coefficient i' l'|) :=
-          mul_le_mul h1 hmass hmass0 (by positivity)
-      _ ≤ Real.exp 1 * (invLeadMass F * (V.path q).referenceLog i u) *
-          (∑ i', ∑ l', |F.coefficient i' l'|) := by
-          apply mul_le_mul_of_nonneg_right _ (le_trans hmass0 hmass)
-          apply mul_le_mul_of_nonneg_left _ (Real.exp_pos 1).le
-          exact mul_le_mul_of_nonneg_right hinv (by linarith)
-      _ = _ := by ring
-  · -- `4 rowConst wt(f_l) ≤ √f_i`
-    apply hX1 _ ((le_max_left _ _).trans (hfx i)) _ hfl1
-    calc (V.path q).referenceLog l u ≤ (V.path q).referenceLog ld u := hfl_le
-      _ ≤ Real.log (4 / (3 * F.coefficient i ld) * (V.path q).referenceLog i u) := by
-          rw [← Real.exp_le_exp, Real.exp_log (by positivity)]; exact hexpld
-      _ ≤ Real.log (a * (V.path q).referenceLog i u) := by
-          apply Real.log_le_log (by positivity)
-          apply mul_le_mul_of_nonneg_right _ (by linarith)
-          rw [ha]; linarith
 
 end Hilbert16.PackageProofs.UniformContours

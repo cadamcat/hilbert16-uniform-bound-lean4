@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.CleanRoom.Tools.AffineAddedRows
 import Hilbert16.CleanRoom.Tools.AffineInsertionShape
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.FreeNodeResolution
-import Hilbert16.FlagSequences.FreeSetResolution
-import Hilbert16.FlagSequences.HeightBlockResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.HeightDecisions
-import Hilbert16.FlagSequences.InsertionHeights
-import Hilbert16.FlagSequences.LogComparisons
-import Hilbert16.FlagSequences.LogarithmInsertion
-import Hilbert16.FlagSequences.LogarithmicCuts
-import Hilbert16.FlagSequences.ProtectedBlocks
-import Hilbert16.FlagSequences.SaturationProgress
 /-! The finite protected saturation with its exact normalized
 logarithm conversions and cofinal selections recorded. Source:
 `02-flags.tex:132–188`, `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -210,12 +190,5 @@ theorem protected_saturation_trace (N : ℕ) :
         exact hcut i j hi hj (hnone i) hheight
       · intro j hj
         exact (hkept j hj).1
-
-#print axioms RetainingTrace.addedAffineRows
-#print axioms resolve_free_node_trace
-#print axioms resolve_free_set_trace
-#print axioms resolve_height_block_trace
-#print axioms saturate_dependent_height_block_trace
-#print axioms protected_saturation_trace
 
 end Hilbert16.FlagSequences

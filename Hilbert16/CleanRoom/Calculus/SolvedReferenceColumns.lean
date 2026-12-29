@@ -1,21 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CurveLogJets
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.CurveColumns
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.SafeColumns.Columns
 /-! # Safe points on the real references of solved tests
 
 The carried ordinary tests themselves give the real curves for the
@@ -24,7 +9,6 @@ inside the new safe interval, so a ready new interval contains a
 detuned column of the old length.
 Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:101–127,1077–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -113,21 +97,5 @@ theorem CurveSweeps.reference_columns_atDetuning {σ : Type} [Finite σ] (S : Cu
   have safe := good (e.symm c) q
   rw [same] at safe
   simpa only [Equiv.apply_symm_apply, period, offset, packetRealSourcePath, freePathInput] using safe
-
-/-- The centre of a ready interval of at least three old lengths
-contains a column detuned for the old sweeps. -/
-theorem CurveSweeps.exists_reference_columns {σ : Type} [Finite σ] (S : CurveSweeps C σ) :
-    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ {R : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι} {δ : ℝ}, δ ≤ δ₀ →
-      S.order ≤ R.jetOrder → S.order ≤ R.taylorOrder → (∀ i, TunedFreeRules (A.test i).path) →
-      FrameReferences C A → closure R.ordinary.larger ⊆ S.near →
-      ∀ len : ℝ, 0 < len → 3 * len ≤ R.safeIntervalLength →
-      ∃ H : RateThreshold m, CommonFar A H ∧ ∀ i (a : ℝ), (A.test i).geometry.commonStart < a →
-        (∀ t ∈ Icc a (a + R.safeIntervalLength), H.Ready (A.test i).path t) →
-        ∃ u ∈ Icc (a + len) (a + 2 * len), packetRealSourcePath (A.test i) u ∈ S.SafeFor (fun _ => True) δ :=
-  ⟨S.columnDetuning, S.columnDetuning_positive, S.reference_columns_atDetuning⟩
-
-#print axioms CurveSweeps.reference_columns_atDetuning
-#print axioms FrameReferences.realCurveAt
-#print axioms CurveSweeps.exists_reference_columns
 
 end Hilbert16.CleanRoom

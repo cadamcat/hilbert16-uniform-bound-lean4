@@ -1,40 +1,12 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NarrowingStartColumns.Part1
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberBoundedSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberLargeSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberRateBounds
 import Hilbert16.CleanRoom.Calculus.NumberRectangleUpgrades
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.NumberStoppedRectangle
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.NumberZeroUpgradeBound
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalRatioRecordClock
-import Hilbert16.CleanRoom.Calculus.TerminalSlopeSuppressionClock
+import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
 import Hilbert16.CleanRoom.Calculus.TerminalStoppedRectangleClock
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.OuterPacket
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.PrecedingTubeAdmissible
+import Hilbert16.CleanRoom.Calculus.TerminalRatioRecordClock
 /-! # The weighted upgrade with a numerical clock allowance
 
 Source: `03-separation.tex:909–1058,1396–1407`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -444,9 +416,5 @@ theorem preceding_upgrade_of_weighted_ge_within_clockWithin (G : CoupledFamily A
         (min (largeSlopeSourceFactor N c₀ (1 / 4) acoef (∑ r, ∑ l, |F.coefficient r l|)) 1 / 2) 1) * Real.exp 1)
       hσ₀ hε₀ he
     exact rate_quotient_le (mul_le_mul hW2 hf hf₀.le hW0) (mul_nonneg hW0 (hf₀.le.trans hf)) hsrcB hsrc
-
-#print axioms exists_bounded_slope_raw_suppression_displayed_clockWithin
-#print axioms admissible_preceding_transition_upgrade_within_clockWithin
-#print axioms preceding_upgrade_of_weighted_ge_within_clockWithin
 
 end Hilbert16.CleanRoom

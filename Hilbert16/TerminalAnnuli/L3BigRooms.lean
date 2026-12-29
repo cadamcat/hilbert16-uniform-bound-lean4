@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MixedAdmitted
-import Hilbert16.TerminalAnnuli.MixedExistence
 import Hilbert16.TerminalAnnuli.RoomFit
 /-!
 # Large mixed rooms of logarithmic specs and their reverses
@@ -96,7 +94,5 @@ theorem big_rooms (D : LogSpecData nL nR r k) (b i p m : ℝ) (hb : 0 < b)
   · rw [hp1]; exact hpF
   · rw [hi2]; exact hiF
   · rw [hp2]; exact hpF
-
-#print axioms big_rooms
 
 end Hilbert16.TerminalAnnuli

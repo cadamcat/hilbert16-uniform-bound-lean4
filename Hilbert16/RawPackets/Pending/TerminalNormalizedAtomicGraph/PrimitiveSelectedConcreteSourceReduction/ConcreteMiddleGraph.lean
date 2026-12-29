@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlExpressions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlFunctions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.EndpointPair
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleCoordinates
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleExpressionBase
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleExpressionGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRoomRestriction
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentTransfer
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMiddleRegime
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlSelection
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleExpressionGraph
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRoomRestriction
 /-! # The actual middle argument graph from original additive data
 
 The original sequence constructs its scalar controls, endpoint operations,
@@ -30,7 +10,6 @@ literal regular graph and independent source-backed middle call internally.
 Source: 10-terminal.tex:530–555,890–945,973–1029; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint
@@ -101,40 +80,5 @@ theorem original_middle_forward_expression_graph {a : ℕ} {K : ScalarKernel a} 
   · intro n
     exact ⟨(hN (n + N) (Nat.le_add_left _ _)).2.2.2.1,
       (hN (n + N) (Nat.le_add_left _ _)).2.2.2.2.2⟩
-
-theorem original_middle_concrete_expression_graph {a : ℕ} {K : ScalarKernel a} {S : AdditiveBSpec}
-    (C : AdditiveBCertificate K S)
-    (workingRoom : (PrimitiveCertificate.additiveB S C).WorkingRoom)
-    (x : ℕ → Space a) (hx : ∀ n, x n ∈ K.domain)
-    (hq : Tendsto (fun n => (C.layout (x n)).1) atTop atTop)
-    (M : ℝ) (hMlim : Tendsto (fun n => additiveBActionLength C (x n) /
-      (C.layout (x n)).1) atTop (𝓝 M)) :
-    ∃ (σ : ℕ → ℕ) (reference : ℝ) (χ : Space S.slow.count) (η : Space S.ordinaryDimension)
-      (δ₀ : ℝ) (R : SegmentFieldRoom S reference χ η δ₀ M) (Q : SegmentKernel R) (T : ℝ),
-      StrictMono σ ∧ PrimitiveLibraryConcretePlanSources Q.library ∧ 0 < T ∧
-      ∃ (δ : ℝ) (hδ : |δ| < 1 / 4) (hM : 0 ≤ M)
-        (leftOp rightOp : BoundedAnalyticOperation (segmentCount S)),
-        let G := middleExpressionGraph C δ M hδ hM T reference leftOp Q
-        (∀ n, x (σ n) ∈ G.base) ∧
-        Nonempty (LargeTerminalCallRoom (embeddedSegmentCall (a := a) Q)
-          (fun n => Fin.append (x (σ n)) (G.branch (x (σ n))))) ∧
-        Tendsto (fun n => controlArguments C (x (σ n)) T) atTop (𝓝 (controlCenter δ M)) ∧
-        Tendsto (fun n => segmentPoint C (x (σ n)) 0 0 T) atTop (𝓝 leftOp.center) ∧
-        Tendsto (fun n => segmentPoint C (x (σ n)) 0
-          (additiveBActionLength C (x (σ n)) - T) T) atTop (𝓝 rightOp.center) ∧
-        (∀ op ∈ [leftOp, rightOp], ∀ y ∈ K.domain, ∀ u : ℝ,
-          0 ≤ u → u + T ≤ additiveBActionLength C y →
-          segmentPoint C y 0 u T ∈ Metric.ball op.center op.radius →
-          op.value (segmentPoint C y 0 u T) = additiveBActionState C y (u + T)) ∧
-        ∀ n, (∀ t ∈ Icc (0 : ℝ) 1,
-          |additiveBActionState C (x (σ n))
-            (T + (additiveBActionLength C (x (σ n)) - 2 * T) * t) - reference| <
-              R.spec.base.stateBound) ∧
-          Q.room.kernel.transfer (segmentPoint C (x (σ n)) reference T
-            (additiveBActionLength C (x (σ n)) - 2 * T)) =
-          additiveBActionState C (x (σ n)) (additiveBActionLength C (x (σ n)) - T) - reference := by
-  obtain ⟨σ, reference, χ, η, δ₀, R, Q, T, hσ, hQ, hrest⟩ :=
-    original_middle_forward_expression_graph C workingRoom x hx hq M hMlim
-  exact ⟨σ, reference, χ, η, δ₀, R, Q, T, hσ, hQ.concretePlans, hrest⟩
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

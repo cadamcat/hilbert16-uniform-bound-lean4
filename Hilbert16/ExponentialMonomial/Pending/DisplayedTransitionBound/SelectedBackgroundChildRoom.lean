@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
 import Hilbert16.ExponentialMonomial.TaylorRoomPoint
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.Separation.CollarDefects
 /-! # The common Taylor room at a selected coefficient occurrence
 
 Source: 03-separation.tex:115–147; 04-calculus.tex:95–109,141–158,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -56,8 +42,5 @@ theorem selectedBackgroundChild_room_subJetBound
   rw [TaylorRoom.factor_jet_at E S lift point ⟨f, selected⟩
     (selectedBackgroundChild_domain E refines cover demand) u]
   exact Hilbert16.Separation.norm_le_exp_of_logPlusNorm_le (growth u subword)
-
-#print axioms selectedBackgroundChild_domain
-#print axioms selectedBackgroundChild_room_subJetBound
 
 end Hilbert16.ExponentialMonomial

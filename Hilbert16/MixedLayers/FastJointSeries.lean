@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastSeries
 /-!
 # Joint fast/fiber series
 

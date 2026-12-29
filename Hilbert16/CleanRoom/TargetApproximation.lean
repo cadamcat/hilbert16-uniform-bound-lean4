@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AnalyticInput
-import Hilbert16.CleanRoom.Calculus.LeadingTargets
-import Hilbert16.CleanRoom.Calculus.PositiveTargetValue
-import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.CleanRoom.OrdinaryLimit
 import Hilbert16.CleanRoom.TargetBox
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Positive operands near their limiting values on all free tails -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Target
@@ -75,7 +52,5 @@ theorem close_to_constant (cut : PacketRestriction C Q.core) (law : ComplexDatum
   change dist (Q.value x) (L.value (Q.ordinaryInput x)) < ε/2 at close
   rw [eq] at close
   exact (dist_triangle _ _ _).trans_lt ((add_lt_add close small).trans_eq (add_halves ε))
-
-#print axioms close_to_constant
 
 end Hilbert16.CleanRoom.Target

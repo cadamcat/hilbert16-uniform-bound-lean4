@@ -1,22 +1,11 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ConstantProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.CoefficientTailPrefixes
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.TailAlgebra
 import Hilbert16.OwningSymbols.TailSeries
+import Hilbert16.OwningSymbols.Pending.CoefficientTailPrefixes
 /-! # The common prefixes of the finite coefficient preparations of a band series
 
 Source: 04-calculus.tex:245–268,280–304,356–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -55,25 +44,6 @@ theorem childRoot_underZeroPrefix (earlier : j ≤ i) (a : ℝ) :
 private theorem ordinaryRoot_underZeroPrefix (earlier : j ≤ i) :
     UnderPrefix j 0 (⟨(⟨i.val + 1, hi⟩ : Fin m).castSucc, 0⟩ : PacketLabel m) :=
   ⟨Fin.le_iff_val_le_val.mp (next_le (hi := hi) earlier), fun _ => rfl⟩
-
-theorem zero_preservesZeroRequestPrefix (earlier : j ≤ i) :
-    (zero C D i hi).PreservesZeroRequestPrefix j :=
-  fun a => coefTailZero_preservesRequestPrefix (childRoot_underZeroPrefix earlier a)
-
-theorem add_preservesZeroRequestPrefix (earlier : j ≤ i) {x y : TailSeries C D i hi}
-    (left : x.PreservesZeroRequestPrefix j) (right : y.PreservesZeroRequestPrefix j) :
-    (x.add y).PreservesZeroRequestPrefix j :=
-  fun a => sumTailCoreOf_preservesRequestPrefix _ _ (left a) (right a)
-    (childRoot_underZeroPrefix earlier a)
-
-theorem listSum_preservesZeroRequestPrefix (earlier : j ≤ i) (xs : List (TailSeries C D i hi))
-    (each : ∀ x ∈ xs, x.PreservesZeroRequestPrefix j) :
-    (listSum C D i hi xs).PreservesZeroRequestPrefix j := by
-  induction xs with
-  | nil => exact zero_preservesZeroRequestPrefix earlier
-  | cons x xs ih =>
-    exact add_preservesZeroRequestPrefix earlier (each x List.mem_cons_self)
-      (ih fun y hy => each y (List.mem_cons_of_mem _ hy))
 
 theorem later_preservesZeroRequestPrefix (earlier : j ≤ i)
     {x : CoefTail C D (⟨i.val + 1, hi⟩ : Fin m) 0}
@@ -119,15 +89,6 @@ theorem posPart_preservesZeroRequestPrefix (earlier : j ≤ i) {x : TailSeries C
   · exact coefTailZero_preservesRequestPrefix (childRoot_underZeroPrefix earlier a)
   · exact kept a
 
-theorem euler_preservesZeroRequestPrefix (earlier : j ≤ i) {x : TailSeries C D i hi}
-    (kept : x.PreservesZeroRequestPrefix j) : x.euler.PreservesZeroRequestPrefix j := by
-  intro a
-  change coefKeepsZeroPrefix j (x.euler.coef a)
-  dsimp only [euler]
-  split
-  · next mem => exact constantMul_preservesZeroRequestPrefix earlier a (x.nonneg a mem.1) (kept a)
-  · exact coefTailZero_preservesRequestPrefix (childRoot_underZeroPrefix earlier a)
-
 theorem mul_preservesZeroRequestPrefix (earlier : j ≤ i) {x y : TailSeries C D i hi}
     (control : x.ProductControl y)
     (left : x.PreservesZeroRequestPrefix j) (right : y.PreservesZeroRequestPrefix j) :
@@ -164,20 +125,11 @@ theorem locSum_preservesZeroRequestPrefix (earlier : j ≤ i) (x : ℕ → TailS
   obtain ⟨d, _, rfl⟩ := List.mem_map.mp mem
   exact each d a
 
-theorem geom_preservesZeroRequestPrefix (earlier : j ≤ i) {x : TailSeries C D i hi}
-    (kept : x.PreservesZeroRequestPrefix j) (positive : x.Positive)
-    (control : ∀ d, x.PowerControl d) : (x.geom positive control).PreservesZeroRequestPrefix j :=
-  locSum_preservesZeroRequestPrefix earlier _ (fun d => pow_preservesZeroRequestPrefix earlier kept d
-    (control d)) _ _ _
-
 theorem exp_preservesZeroRequestPrefix (earlier : j ≤ i) {x : TailSeries C D i hi}
     (kept : x.PreservesZeroRequestPrefix j) (positive : x.Positive)
     (control : ∀ d, x.PowerControl d) : (x.exp positive control).PreservesZeroRequestPrefix j :=
   locSum_preservesZeroRequestPrefix earlier _ (fun d => scale_preservesZeroRequestPrefix earlier _
     (pow_preservesZeroRequestPrefix earlier kept d (control d))) _ _ _
-
-#print axioms geom_preservesZeroRequestPrefix
-#print axioms exp_preservesZeroRequestPrefix
 
 end TailSeries
 end Hilbert16.OwningSymbols

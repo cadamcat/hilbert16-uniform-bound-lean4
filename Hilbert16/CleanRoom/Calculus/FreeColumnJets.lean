@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.CapGapColumn
 import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.PackageProofs.PathEstimates.Construction.CapVerticalBounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxDerived
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxTower
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # Two vertical jets of the free logarithms at one column
 
 Every free path that follows the global continuation rules has, at a column where its real
@@ -24,7 +12,6 @@ backstep of the rules do not enter.
 Source: `02-flags.tex:288–336,389–404,426–552`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -224,11 +211,5 @@ theorem freeTrace_deriv_zero (P : FreePath F) (rules : FollowsFreeRules P) {u : 
   have h := outer.comp (0 : ℝ) line
   rw [mul_comm]
   exact h.deriv
-
-#print axioms tower_vertical
-#print axioms trace_close
-#print axioms freeTrace_smooth
-#print axioms freeTrace_zero
-#print axioms freeTrace_deriv_zero
 
 end Hilbert16.CleanRoom

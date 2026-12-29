@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Complex local identity from agreement on real inputs
 
 Source: `08-mixed.tex:1381–1405`. -/

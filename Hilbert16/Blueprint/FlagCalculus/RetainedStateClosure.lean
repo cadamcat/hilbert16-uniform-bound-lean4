@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RetainedPacketStates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AnchorAboveBackstep
 import Hilbert16.Blueprint.Pending.IdentityRetainedPacketState
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Pending.AnchorAboveBackstep
 /-! # Complete continuations of retained finite states -/
 
 namespace Hilbert16.Blueprint
@@ -352,7 +343,3 @@ theorem adjoin_retained_packet_states_proof : type_of% @RetainedStateClosure.adj
   @RetainedStateClosure.adjoin_retained_states
 
 end Hilbert16.Blueprint
-
-#print axioms Hilbert16.Blueprint.RetainedStateClosure.adjoin_retained_states
-
-#print axioms Hilbert16.Blueprint.adjoin_retained_packet_states_proof

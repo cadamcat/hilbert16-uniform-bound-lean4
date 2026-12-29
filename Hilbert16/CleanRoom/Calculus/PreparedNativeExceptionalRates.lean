@@ -1,12 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedAdjacentFreeExceptional
-import Hilbert16.CleanRoom.Calculus.PreparedMarkedExceptional
 import Hilbert16.CleanRoom.Calculus.PreparedNativeLineJets
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
+import Hilbert16.CleanRoom.Calculus.PreparedMarkedExceptional
 /-! # The exceptional-rate bounds of the selected native flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -140,9 +137,5 @@ theorem nativeExceptionalEstimates (F : FlagSignature m k) {C anchorFloor : ℝ}
   have terminal : j ≤ P.smallestNode := Fin.le_def.mpr (by have := P.smallest_last; have := j.isLt; omega)
   have clock : Real.exp t ≤ P.referenceLog j t := (P.smallest_log t past).symm.le.trans (order _ _ terminal).1
   exact pay P t j jPositive anchor (floors j).1 clock (zero_le_one.trans (floors i).2) gap
-
-#print axioms nativeExceptionalRates_of_freeRates
-#print axioms nativeExceptionalRates
-#print axioms nativeExceptionalEstimates
 
 end Hilbert16.CleanRoom

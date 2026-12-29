@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.SpecificLimits.Basic
 /-! # The rescaled displacement in the regular derivative coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -48,8 +46,5 @@ theorem displacement_limit (w d h s : ℕ → ℝ) {g u K : ℝ}
   apply ((slope.inv₀ nonzero).mul input).congr'
   filter_upwards [estimates,slope.eventually_ne nonzero] with a est ne
   rw [est.1,mul_div_assoc,inv_mul_cancel_left₀ ne]
-
-#print axioms divided_difference
-#print axioms displacement_limit
 
 end Hilbert16.CleanRoom.VisibleCenter

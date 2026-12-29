@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 /-! # Height blocks of a signature
 
@@ -10,7 +9,6 @@ So when a saturated sequence exists, a dependent node followed by a free one has
 child: the signature has the block shape.
 Source: `02-flags.tex:17–71,305–320`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -109,8 +107,5 @@ theorem blockShape_of_saturated {A : FlagSequence F} (saturated : Saturated A) :
     sameHeight_trans (sameHeight_symm (sameHeight_of_leading A lead dj js)) (sameHeight_of_leading A lead de es)
   have order := (saturated.2 j e dependent free same).1
   exact absurd ej (not_le.mpr order)
-
-#print axioms sameHeight_of_leading
-#print axioms blockShape_of_saturated
 
 end Hilbert16.CleanRoom.LeftSlack

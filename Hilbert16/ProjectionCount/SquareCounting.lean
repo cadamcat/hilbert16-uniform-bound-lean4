@@ -1,9 +1,8 @@
 import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
+import Hilbert16.ProjectionCount.SquareFibers
 import Hilbert16.ProjectionCount.FiberPersistence
 import Hilbert16.ProjectionCount.MultiplierComponentCount
 import Hilbert16.ProjectionCount.SquareBaseCase
-import Hilbert16.ProjectionCount.SquareFibers
 /-!
 # Uniform counting for regular square analytic systems
 
@@ -39,5 +38,3 @@ theorem square_uniformComponentBound {a n : ℕ} (S : OpenSystem a n n)
       exact square_fiber_bound_of_ae_retained S hreg N hN p t
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.square_uniformComponentBound

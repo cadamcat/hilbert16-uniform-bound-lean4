@@ -82,11 +82,6 @@ theorem expressionDomain_isOpen (e : Expression S extra) :
       tauto
   | differentiate j f hf => exact hf
 
-/-- Generated expressions are smooth on their regular domains. -/
-theorem expression_contDiffOn (e : Expression S extra) :
-    ContDiffOn ℝ ∞ e.eval (expressionDomain e) :=
-  (expression_analyticOnNhd e).contDiffOn_of_completeSpace
-
 /-- Finitely many regularity and strict margin restrictions define an open set. -/
 theorem generated_domain_isOpen (G : Generated S extra) : IsOpen G.domain := by
   classical
@@ -115,23 +110,4 @@ theorem generated_domain_isOpen (G : Generated S extra) : IsOpen G.domain := by
   exact (hsource.inter (isOpen_biInter_finset fun e _ => expressionDomain_isOpen e)).inter
     (isOpen_biInter_finset fun e _ => hpositive e)
 
-/-- Every retained generated equation is analytic on the generated domain. -/
-theorem generated_equation_analytic (G : Generated S extra)
-    (e : Expression S extra) (he : e ∈ G.equations) :
-    AnalyticOnNhd ℝ e.eval G.domain :=
-  fun _ hz => expression_analyticAt e hz.1 (hz.2.1 e he)
-
-/-- Every retained generated margin is analytic on the generated domain. -/
-theorem generated_margin_analytic (G : Generated S extra)
-    (e : Expression S extra) (he : e ∈ G.margins) :
-    AnalyticOnNhd ℝ e.eval G.domain :=
-  fun _ hz => expression_analyticAt e hz.1 (hz.2.2 e he).1
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.expression_analyticAt
-#print axioms Hilbert16.ProjectionCount.expressionDomain_isOpen
-#print axioms Hilbert16.ProjectionCount.expression_contDiffOn
-#print axioms Hilbert16.ProjectionCount.generated_domain_isOpen
-#print axioms Hilbert16.ProjectionCount.generated_equation_analytic
-#print axioms Hilbert16.ProjectionCount.generated_margin_analytic

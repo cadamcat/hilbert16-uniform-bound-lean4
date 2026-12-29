@@ -1,8 +1,4 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.NormalResidualDefs
 /-!
 # Taylor coefficients after a diagonal scaling
 -/

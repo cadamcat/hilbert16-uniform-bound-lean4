@@ -1,9 +1,6 @@
 import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical jets of a gap comparable to its left logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -36,7 +33,5 @@ theorem initialVerticalGap_jets_of_comparable {N p : ℕ} {U : Set ℝ} (openU :
     _ ≤ (2 * B) * (2 ^ p / fraction * ((f - g) * plog p (f - g))) :=
       mul_le_mul_of_nonneg_left scaled (by positivity)
     _ = _ := by ring
-
-#print axioms initialVerticalGap_jets_of_comparable
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

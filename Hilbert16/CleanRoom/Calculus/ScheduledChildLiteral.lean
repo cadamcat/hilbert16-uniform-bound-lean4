@@ -1,45 +1,14 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmittedLiteralCleanup
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNativeCleanup
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
 import Hilbert16.CleanRoom.Calculus.ScheduledChildTransfer
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Negative child estimates on the admitted analytic window
 
 Read the selected gap reply at the trial for each point of the
 owning fringe, with its normalizing join cost unchanged.
 Source: `04-calculus.tex:42–77,95–109,494–537,839–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -121,7 +90,5 @@ theorem childDecay_of_admittedLiteralWindowTrials
     words jets gate common (place sign j) inputs oldMark germGate germCommon germs lower late ?_
   intro a
   rw [tests, P.path]
-
-#print axioms childDecay_of_admittedLiteralWindowTrials
 
 end Hilbert16.CleanRoom.PositiveAnalytic

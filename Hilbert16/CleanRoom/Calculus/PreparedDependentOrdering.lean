@@ -1,9 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 /-! # The leading coefficient of a dependent gap on the selected flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -117,19 +115,5 @@ theorem FlagSequence.dependentGapLeading (A : FlagSequence F) {i j : Fin m}
   change F.coefficient i f - F.coefficient j f = 0 at equal
   rw [leading.2.2.2 f (fc.trans ce)] at equal
   linarith only [fPositive, equal]
-
-#print axioms FlagSequence.dependentGapLeading
-
-/-- Read the positive first coefficient from the flag sequence that
-supplies the selected free path. Source: `02-flags.tex:240–247,288–336`. -/
-theorem FreePath.dependentGapLeading_of_followsFreeRules (P : FreePath F) (rules : FollowsFreeRules P)
-    {i j : Fin m} (ordered : i < j) (depI : i ∉ range F.freeNode) (depJ : j ∉ range F.freeNode) :
-    ∃ c : Fin m, i < c ∧ 0 < F.coefficient i c - F.coefficient j c ∧
-      (∀ l, l < c → F.coefficient i l - F.coefficient j l = 0) ∧
-      ∀ e, LeadingChild F i e → e ≤ c := by
-  obtain ⟨A, _, _, _, _⟩ := rules
-  exact FlagSequence.dependentGapLeading A ordered depI depJ
-
-#print axioms FreePath.dependentGapLeading_of_followsFreeRules
 
 end Hilbert16.CleanRoom

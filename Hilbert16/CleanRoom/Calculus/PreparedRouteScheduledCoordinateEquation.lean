@@ -1,38 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BoundedSums
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionEquation
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.LogRemainder
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RegularSlot
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Tools.JointLawLiveFormation
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The prepared equation for an explicit transverse coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -129,7 +97,5 @@ theorem scheduled_coordinate_equation (H : ScheduledPreparedChain source free Y 
     change _ - (Pi.single (Fin.last n) (1 : ℝ) : Space (n+1)) fresh.castSucc ≠ 0
     rwa [Pi.single_eq_of_ne sep, sub_zero]
   exact ⟨read, positive, Stage.regular_slot read.stored (Fin.last (d+1)) eqAn both zero derivative⟩
-
-#print axioms scheduled_coordinate_equation
 
 end Hilbert16.CleanRoom.Route

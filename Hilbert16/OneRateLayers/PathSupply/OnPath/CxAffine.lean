@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxSetup
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
+import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
 /-!
 # Vertical control of affine exponential sums
 

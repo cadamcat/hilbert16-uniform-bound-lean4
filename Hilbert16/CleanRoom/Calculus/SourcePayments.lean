@@ -1,20 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PointReply
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedJoins
-import Hilbert16.CleanRoom.Calculus.SourceFinite
 import Hilbert16.CleanRoom.Calculus.SourceSteps
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.PointReply
 /-! # The payments of all sources from the payments of their packets
 
 There are finitely many sources: the scalar, the equations and the owning derivative symbols. When the packet of every source pays
@@ -22,7 +11,6 @@ its raw functions at the labels read from some items, each at its own threshold 
 and one set of constants.
 Source: `03-separation.tex:115–205`; `04-calculus.tex:59–71,95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -73,23 +61,5 @@ theorem exists_sourcesPaid_at_floor {T : ControlledPacketTests F (Fin.append b u
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.card_eq_fintype_card]
   exact RawsPaid.source symbols A₀
     ((paid s).mono subset_rfl le_rfl (fun i x h => ready h s) (hκ s) (K0 s) (hK s) (floor_le s))
-
-/-- The payments of the packets of all sources at their own thresholds and constants pay all sources at one threshold and one set of
-constants. Source: `03-separation.tex:115–205`; `04-calculus.tex:59–71,95–127,356–402`. -/
-theorem exists_sourcesPaid {T : ControlledPacketTests F (Fin.append b u) O ι} {mark : ι → Bool → Fin m → Tag} {t : Finset (OldItem m q)}
-    {d : ℕ} (H : Source m q → RateThreshold m) (κ K p : Source m q → ℝ) (common : ∀ s, CommonFar T (H s)) (K0 : ∀ s, 0 ≤ K s)
-    (p0 : ∀ s, 0 < p s)
-    (paid : ∀ s, RawsPaid T mark (packetAtlas symbols A₀ s) (itemLabels symbols A₀ clean t s) d (H s) (κ s) (K s) (p s)) :
-    ∃ (H' : RateThreshold m) (κ' K' p' : ℝ), CommonFar T H' ∧ (∀ {P : FreePath F} {x : ℝ}, H'.Ready P x → ∀ s, (H s).Ready P x) ∧
-      0 ≤ κ' ∧ (∀ κb : ℝ, (∀ s, |κ s| ≤ κb) → κ' ≤ Nat.card (Source m q) * κb) ∧ 0 < K' ∧ 0 < p' ∧
-      SourcesPaid symbols A₀ clean T mark t d H' κ' K' p' := by
-  obtain ⟨floor, positive, floor_le⟩ := exists_positive_floor p p0
-  obtain ⟨H', κ', K', common', ready, κ0, bound, K0', estimates⟩ :=
-    exists_sourcesPaid_at_floor H κ K p common K0 floor_le paid
-  exact ⟨H', κ', K', floor, common', ready, κ0, bound, K0', positive, estimates⟩
-
-#print axioms exists_common_threshold_of_finite
-#print axioms exists_sourcesPaid_at_floor
-#print axioms exists_sourcesPaid
 
 end Hilbert16.CleanRoom.Series

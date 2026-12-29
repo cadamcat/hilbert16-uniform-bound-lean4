@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.OneRateLayers.PassageSetup
 /-! # Polynomial clock bounds and fixed comparable sectors -/
 
 noncomputable section

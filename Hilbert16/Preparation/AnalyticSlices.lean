@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Analytic.Linear
 import Hilbert16.Preparation.Statements
 /-!
 # Analytic parameter slices

@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.OneRateLayers.TripleCoefficients
+import Hilbert16.MixedLayers.PolydiscCauchy
 /-!
 # Vanishing of inverse-clock coefficients from an order bound
 -/

@@ -1,47 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalCappedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalReadAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalSelectedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalSourcesAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedPlan
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
 /-! # The final comparison of a scheduled terminal visit
 
 The inherited clock and the answer's safe interval determine
@@ -50,7 +9,6 @@ angle cap at the last band.
 Source: `03-separation.tex:91–112,142–172,1118–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -181,8 +139,5 @@ theorem ScheduledTerminalVisit.readLast {seed : P.Answer} (visit : ScheduledTerm
   have readyTerminal := workingCutTerminalFamilyOn_of_sources QP hzero K compact room roomOfCoefficient
     step hclock sources (fun q => anchor (index q)) pastTail
   exact TerminalReadsOn.of_tail (terminalReadsOn_of_workingCutFamily QP hzero K _ cap (le_max_left _ _) oldEpsilon readyTerminal)
-
-#print axioms TerminalPrefixAt.tail
-#print axioms ScheduledTerminalVisit.readLast
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

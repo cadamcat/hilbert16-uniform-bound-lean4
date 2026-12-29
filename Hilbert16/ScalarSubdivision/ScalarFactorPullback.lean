@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # Parameter pullback of scalar factors with fixed analytic rooms -/
 
@@ -50,10 +46,5 @@ theorem parameterPullbackFactor_id {b n r : ℕ}
       stateIndependentFactor E g center radius hradius hroom := by
   rw [parameterPullbackFactor_stateIndependent]
   rfl
-
-#print axioms parameterPullbackFactor
-#print axioms parameterPullbackFactor_value
-#print axioms parameterPullbackFactor_stateIndependent
-#print axioms parameterPullbackFactor_id
 
 end Hilbert16.ScalarSubdivision

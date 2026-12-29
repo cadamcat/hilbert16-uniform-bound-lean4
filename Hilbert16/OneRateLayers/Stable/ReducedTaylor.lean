@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
 import Hilbert16.OneRateLayers.Pending.ReducedIndexSum
-import Hilbert16.OneRateLayers.Pending.TripleRemainder
-import Hilbert16.OneRateLayers.Pending.TripleVanishCharge
-import Hilbert16.OneRateLayers.Pending.TripleVanishOrder
-import Hilbert16.OneRateLayers.ReducedTaylor
 import Hilbert16.OneRateLayers.Stable.PassageFields
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Pending.TripleVanishCharge
 import Hilbert16.OneRateLayers.Stable.ReducedDefs
-import Hilbert16.OneRateLayers.TripleCoefficients
+import Hilbert16.OneRateLayers.ReducedTaylor
 /-!
 # Taylor expansion of the reduced endpoint family of a stable passage
 

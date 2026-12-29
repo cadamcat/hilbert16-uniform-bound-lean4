@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Analytic parameter dependence of the field's Taylor coefficients
 -/
@@ -217,10 +212,6 @@ private theorem mixedAppend_empty {n : ℕ} (x : ComplexSpace n) :
   rw [hz, Fin.append_elim0]
   funext i
   simp
-
-private theorem mixedAppend_empty_apply {n : ℕ} (x : ComplexSpace n) (i : Fin n) :
-    Fin.append x (0 : ComplexSpace 0) i = x i := by
-  rw [mixedAppend_empty]
 
 /- Proof sketch. On the open set where `‖E‖, ‖H‖ < S.profileRadius`, `‖v‖ < S.stateRadius`
 and `‖η - center‖ < S.parameterRadius` (in the damped model `S.stateCenter = 0`,

@@ -1,38 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredContinuation
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredRebase
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
+import Hilbert16.CleanRoom.Tools.JointLawAnsweredContinuation
+import Hilbert16.CleanRoom.Tools.JointLawAnsweredRebase
 import Hilbert16.CleanRoom.Tools.JointLawTerminalMarks
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The packet data of the members of a list
 
 A member of a list with answered requests is a scalar over the packet data of the frame. Its packet data have the
@@ -40,7 +11,6 @@ histories, anchors, families, later families and complex lifts of the frame, and
 are evaluated at the marks of the free paths, where the member has the same germs as at the given marks.
 Source: `03-separation.tex:78–112,1131–1166,1211–1299,1335–1392`; `04-calculus.tex:34–77,90–158,223–241,695–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -144,9 +114,5 @@ theorem ListAnswers.datums_exist (S : ListAnswers V L G) (datum : FrameDatum V c
     on R, same R, ?_, ?_, paid R, joins R, fun e => working e R⟩⟩
   · exact ((nativeAnchorDemand_refines (W R)).trans (context.plan _).refines).2.2.2.2.2.2.2.2.2.2.2.1
   · exact ((nativeAnchorDemand_refines (W R)).trans (context.plan _).refines).2.2.2.2.2.2.2.2.2.2.2.2.1
-
-#print axioms ListAnswers.initial_overPlan
-#print axioms ListAnswers.setup_exists
-#print axioms ListAnswers.datums_exist
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,26 +1,11 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeGate
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeLog
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeRaw
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeSource
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.RateDefects
 /-! # Growth and defect at the same numerical threshold
 
 Choose the phase margin after the loss in the logarithms.
 The same small parameter pays the raw growth and the clock.
 Source: `03-separation.tex:959–1058,1335–1374`, `04-calculus.tex:455–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -87,7 +72,5 @@ theorem fringePrices (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A
   unfold δ T
   field_simp
   <;> ring
-
-#print axioms fringePrices
 
 end Hilbert16.CleanRoom.Route

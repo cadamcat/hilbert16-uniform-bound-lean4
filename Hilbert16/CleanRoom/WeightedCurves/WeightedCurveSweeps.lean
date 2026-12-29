@@ -1,34 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
 import Hilbert16.CleanRoom.WeightedCurves.ChartColumns
-import Hilbert16.CleanRoom.WeightedCurves.ColumnSlope
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
 import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.SweepColumnDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.Separation.RealAnchors
+import Hilbert16.CleanRoom.WeightedCurves.ColumnSlope
 /-! # The real sweeps of a weighted chart along the slow real curves of its core
 
 A slow real curve of the core of a weighted chart over the free path of a member of a controlled family is a real
@@ -185,16 +160,6 @@ theorem MixedWeightedChart.background_eq_real (X : MixedWeightedChart word A) (a
     X.extension.background (complexify (fun j => y (Fin.castAdd k j))) l =
       (((X.jet array).toCore X.nodes_pos).realBackgroundFunction y l : ℂ) :=
   X.extension.real_agreement _ room.1 l
-
-/-- The weighted packet's own curves are controlled columns on the native box. -/
-theorem MixedWeightedChart.curve_columnControlled (X : MixedWeightedChart word A) (array : PairedArray m n b)
-    {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {ι : Type} (B : ControlledPacketTests F b₁ R₁ ι) (i : ι)
-    {box : Set (ComplexSpace n)} (hbox : box ⊆ X.boxRoom) {M : ℝ} (x : ℝ → Space n) {a L : ℝ}
-    (hstart : (B.test i).geometry.commonStart < a)
-    (hcurve : ∀ u ∈ Icc a (a + L), RealCurveAt ((X.jet array).toCore X.nodes_pos) (B.test i).path x box 2 M u) :
-    SweepColumnControlled (X.baseExtension.restrict X.radius X.radius_pos) X.boxRoom (max B.commonBound |M|)
-      B.polylogBound B.geometry_error (Ioo a (a + L)) ⟨(B.test i).path, (B.test i).geometry, x⟩ :=
-  X.curve_columnControlled_at B i hbox x hstart (fun y hy _ l => X.background_eq_real array y hy l) hcurve
 
 /-- A chart comparison is a rate or gap expression. -/
 private theorem rateGap_of_chartComparison {e : RateExpression m × ℝ} (h : ChartComparison e) :
@@ -355,35 +320,5 @@ theorem MixedWeightedChart.curveSweeps_value_realSource (X : MixedWeightedChart 
             c.1.1.2.val (T.input (v : ℂ)))).re := by
   rw [PacketTest.input_eq_complexify_realSource T cut]
   rfl
-
-/-- **The weighted labels are safe where the sweeps are.** If the real source input of a test past its cut is
-`2δ`-safe for the sweeps of the weighted chart whose owners a predicate chooses, then for every weighted label of the
-working request up to the bin node on a chosen band, the pole ratio at the input of the test, times each multiple, is
-at distance at least `2δ` from each point of its lattice. With the predicate true this is every weighted label; with
-the predicate `· = j` the labels of band `j`.
-Source: `08-mixed.tex:579–644,1285–1297`; `03-separation.tex:149–172`. -/
-theorem MixedWeightedChart.curveSweeps_safe_labels (X : MixedWeightedChart word A) (columns : X.ColumnSweeps)
-    (array : PairedArray m n b) (R : PacketRequest m n k b) {W : PacketRequest m n k b} (T : PacketTest F n b W)
-    {v δ : ℝ} (cut : T.workingAnchor - W.backstep < v) (chosen : Fin m → Prop)
-    (safe : packetRealSourcePath T v ∈
-      (X.curveSweeps columns array R).SafeFor (fun c => chosen ((X.curveSweeps columns array R).owner c)) δ) :
-    ∀ sign (j : Fin m) (α : Space j.val), (sign, ⟨j.castSucc, α⟩) ∈ (X.plan array R).working.labels →
-      X.LabelWeighted array sign j α → j ≤ X.binNode → chosen j → ∀ (hν : 0 ≤ X.charge α)
-        (l : Fin (X.poleLattices _ hν j.val).count) (q : ℤ),
-        2 * δ ≤ |(X.poleLattices _ hν j.val).multiple l *
-            ((X.poleRatio _ hν).value ((X.basePres _ hν).pointAt j.val (T.input (v : ℂ)))).re -
-          ((X.poleLattices _ hν j.val).offset l + (X.poleLattices _ hν j.val).period l * q)| := by
-  intro sign j α hmem hw hbin hch hν l q
-  let c : X.CurveSweepIndex array R := ⟨⟨(⟨(sign, ⟨j.castSucc, α⟩), mem_requestedMainLabels.mpr (Or.inl hmem)⟩, j), rfl, hw, hbin, hν⟩, l⟩
-  simp only [CurveSweeps.SafeFor, Set.mem_ofPred_eq] at safe
-  have h := safe c hch q
-  rw [MixedWeightedChart.curveSweeps_value_realSource X columns array R T cut c] at h
-  exact h
-
-#print axioms MixedWeightedChart.curveSweepsAt
-#print axioms MixedWeightedChart.curveSweeps
-#print axioms PacketTest.input_eq_complexify_realSource
-#print axioms MixedWeightedChart.curveSweeps_value_realSource
-#print axioms MixedWeightedChart.curveSweeps_safe_labels
 
 end Hilbert16.MixedLayers

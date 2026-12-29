@@ -1,5 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.FramePolynomial.ContextRequestSuccessor
 import Hilbert16.FramePolynomial.History
-import Hilbert16.FramePolynomial.RetainedTransitions
 import Hilbert16.OwningSymbols.RequestUnion
+import Hilbert16.FramePolynomial.RetainedTransitions

@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
 import Hilbert16.CleanRoom.Calculus.SheetFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedFarPoints
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.SolvedBands
+import Hilbert16.CleanRoom.Calculus.BoundedRows
 /-! # Common thresholds of the far columns of a family
 
 The rate and gap part of a threshold is common to every family, and readiness for it gives the rate and gap
@@ -32,7 +9,6 @@ Beyond one common threshold the upward points of the usable bands of a family se
 over the real branch, and the logarithms of determinations close to those of the geometries are close to them.
 Source: `04-calculus.tex:46–77,675–687,795–849`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,32 +57,6 @@ variable {Tag : Type} {q : ℕ} {u : Space q}
 namespace SheetGraph
 
 variable (G : SheetGraph X L weight)
-
-/-- Beyond one common threshold, the upward points of the usable bands of a family served by the graph are far
-targets over the real branch. Source: `04-calculus.tex:46–77,675–687,795–849`. -/
-theorem farUpward_threshold {Q : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b Q ι}
-    {V : Set (Space n)} (fam : G.Family A) (fit : G.InBox Q V) {far : RateThreshold m} (common : CommonFar A far)
-    {Φ : ι → Bool → Fin m → ℂ → Prop}
-    (solved : ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-      ChartTarget S.context.freeDomain A far i z → BranchColumn W.chart G.room G.wide V (A.test i) z.re →
-      packetRealSourcePath (A.test i) z.re ∈ G.actual.problem.sourceDomain → Φ i sign j z) :
-    ∃ H : RateThreshold m, CommonFar A H ∧ ∀ i sign j z, H.Ready (A.test i).path z.re →
-      z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z → Φ i sign j z := by
-  obtain ⟨farP, commonP, points⟩ := fam.exists_points fit
-  refine ⟨⟨far.comparisons ++ (farP.comparisons ++ (rateGapPart A.threshold).comparisons)⟩,
-    common.append (commonP.append (commonFar_rateGapPart A A.threshold)), fun i sign j z ready usable upward => ?_⟩
-  obtain ⟨readyFar, ready'⟩ := (RateThreshold.ready_append far
-    ⟨farP.comparisons ++ (rateGapPart A.threshold).comparisons⟩).mp ready
-  obtain ⟨readyP, readyRG⟩ := (RateThreshold.ready_append farP (rateGapPart A.threshold)).mp ready'
-  have cut : (A.test i).workingAnchor - Q.backstep < z.re := (A.test i).cut_lt_re_of_mem_room usable.1
-  have range : Blueprint.complexify ((A.test i).ordinary.real_reference z.re) ∈ Q.ordinary.larger := by
-    have h := (A.test i).room_ordinary_range
-      ((A.test i).root_ray_of_cut_lt S.context.firstBand S.context.firstBand_zero sign cut)
-    rw [(A.test i).ordinary.real_agreement z.re h.1] at h
-    exact h.2
-  have point := points far i sign j z usable upward readyP readyFar range
-  exact solved i sign j z usable upward ⟨⟨cut.le, rateGapPart_ready readyRG, readyFar⟩, range, fam.free i z.re cut.le⟩
-    point.column point.inside
 
 end SheetGraph
 

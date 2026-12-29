@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Tools.JointLawLoweredSideRooms
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Lower-power side rooms on the whole selected family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -56,7 +46,5 @@ theorem selectedFamily_onLoweredSideRooms_after_common_delay
   unfold SamePacketPath
   rw [(kept i).1, (kept i).2.1]
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms selectedFamily_onLoweredSideRooms_after_common_delay
 
 end Hilbert16.CleanRoom.JointGrowth

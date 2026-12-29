@@ -1,20 +1,6 @@
 import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.SmallTaylorCauchy
 import Hilbert16.OneRateLayers.Pending.SmallTaylorExpansion
-import Hilbert16.Retest.FormalArray
 /-!
 # The flag evaluation of a normally convergent series, coefficient by coefficient
 -/

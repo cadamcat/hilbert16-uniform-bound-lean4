@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.SampleLogarithms
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 import Hilbert16.Separation.GoodPhase
+import Hilbert16.ChartRoomContinuation.SampleLogarithms
 /-! # Exact good-contour matching at the auxiliary chart point -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -77,7 +66,5 @@ theorem initialBand_good_height_eq_of_matched_chart_point
     ⟨(neg_lt_zero.mpr radiusPositive).trans cPositive, cBound.trans broad⟩
   exact (th_strictMonoOn estimates sign (le_refl j) pathLate pathError).injOn newInside oldInside
     (phaseAtOld.trans matched).symm
-
-#print axioms initialBand_good_height_eq_of_matched_chart_point
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

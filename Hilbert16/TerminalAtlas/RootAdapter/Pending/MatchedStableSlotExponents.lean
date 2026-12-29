@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
-import Hilbert16.OneRateLayers.Pending.RetestScaleRow
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateSlots
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateUnusedExponents
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateSlots
 /-! # The shift exponents of the retained stable argument slots
 
 The primary row and all dependent rows at its used nodes are inserted
@@ -19,7 +8,6 @@ old rows. The leading product, inverse clock, and used ratios take the
 same differences of those rows as before the insertion.
 Source: `04-calculus.tex:1107–1124`, `07-regular.tex:433–459`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -96,7 +84,5 @@ theorem stableExponent_retest_retained (R : PrimitiveRetest A A')
       · simp [used, keptClock]
   · rw [R.exponent_zero_elsewhere _ _ kept]
     exact stableExponent_retest_unused R l kept _
-
-#print axioms stableExponent_retest_retained
 
 end Hilbert16.OneRateLayers

@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PaidFringeTransfer
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
 import Hilbert16.Separation.RectangleEdges
-import Hilbert16.Separation.RectangleFrontier
-import Hilbert16.Separation.StripWeight
 /-!
 The dependent preceding-fringe transfer with only real end columns left
 to estimate. All sources and coordinate edges are paid using common
@@ -151,5 +137,3 @@ theorem exists_dependent_precedingFringe_real_column_transfer
   exact hbound
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_dependent_precedingFringe_real_column_transfer

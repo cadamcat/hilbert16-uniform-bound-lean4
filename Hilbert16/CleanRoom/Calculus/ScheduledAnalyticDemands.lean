@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGuard
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticTransitions
-import Hilbert16.CleanRoom.Calculus.ScheduledEntryGuard
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledGuardTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The common analytic demand at the frame and each argument
 
 After closing the child requests, the analytic operation asks the
@@ -28,7 +12,6 @@ and the later ones have announced factor prefixes.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:245–306,417–429,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -38,11 +21,6 @@ open Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
 variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} (A : PacketTuple C s) {R Q : PacketRequest m n k b}
-
-theorem memberRequest_wordsKept (tree : PacketTree m n b) (words : WordsKept R Q) :
-    WordsKept (memberRequest A tree R) (memberRequest A tree Q) := by
-  intro joins w hw
-  exact mem_wordsUpTo.mpr ((mem_wordsUpTo.mp hw).trans (Finset.sup_mono (words joins)))
 
 set_option maxHeartbeats 1300000 in
 theorem memberRequest_of_childUses (tree : PacketTree m n b)
@@ -89,8 +67,5 @@ theorem memberRequest_of_childUses (tree : PacketTree m n b)
     obtain ⟨t, used, member⟩ := List.mem_flatMap.mp generated
     exact List.mem_append_right _ (List.mem_flatMap.mpr
       ⟨t, held.earlierTransitions j hj _ used (memberTransition_band member ▸ earlier), member⟩)
-
-#print axioms memberRequest_wordsKept
-#print axioms memberRequest_of_childUses
 
 end Hilbert16.CleanRoom.PositiveAnalytic

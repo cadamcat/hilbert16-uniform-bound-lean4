@@ -1,10 +1,6 @@
 import Mathlib.Data.Finset.Lattice.Fold
 import Hilbert16.Retest.FormalArray
 import Hilbert16.Retest.ImplicitCorrection
-import Hilbert16.Retest.ImplicitFiber
-import Hilbert16.Retest.IncrementAlphabet
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Finite replay of implicit coefficient recursion
 
@@ -149,61 +145,5 @@ theorem implicitReplay_eq_correction (hB : PrefixLeftFinite B)
           implicitCorrectionCoeff hB hpos weight g
         rw [implicitCoefficientFunctional_eq_zero_of_not_mem hB hpos weight _ hg,
           implicitCorrectionCoeff_of_not_mem hB hpos weight hg]
-
-/-- A replay from a coefficient function supported in the positive seed
-semigroup stays in that semigroup at every finite depth. -/
-theorem support_implicitReplay_subset (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R)
-    (initial : FlagExponent n → R)
-    (hinit : Function.support initial ⊆ positiveClosureAlphabet B) (m : ℕ) :
-    Function.support (implicitReplay hB hpos weight initial m) ⊆ positiveClosureAlphabet B := by
-  cases m with
-  | zero => exact hinit
-  | succ m =>
-      intro g hg
-      by_contra hnot
-      exact hg (implicitCoefficientFunctional_eq_zero_of_not_mem hB hpos weight _ hnot)
-
-/-- Starting from zero, every finite replay is an actual valid array. -/
-def implicitReplayArray (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R)
-    (m : ℕ) : CoefficientArray n R where
-  coeff := implicitReplay hB hpos weight 0 m
-  prefixLeftFinite := (hB.positiveClosureAlphabet hpos).mono
-    (support_implicitReplay_subset hB hpos weight 0 (by intro g hg; exact False.elim (hg rfl)) m)
-
-/-- A replay array has the exact implicit coefficient once its depth bound
-has been reached. -/
-theorem coeff_implicitReplayArray_eq (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R)
-    (g : FlagExponent n) (m : ℕ) (hm : implicitReplayDepth hB hpos g ≤ m) :
-    (implicitReplayArray hB hpos weight m).coeff g = (implicitCorrection hB hpos weight).coeff g :=
-  implicitReplay_eq_correction hB hpos weight 0 g m hm
-
-/-- One support-dependent finite depth serves every coefficient of a fixed
-finite request, for all nonlinear coefficient weights. -/
-theorem implicitReplayArray_agree_finite (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R)
-    (request : Finset (FlagExponent n)) (m : ℕ)
-    (hm : request.sup (implicitReplayDepth hB hpos) ≤ m) :
-    Set.EqOn (implicitReplayArray hB hpos weight m).coeff
-      (implicitCorrection hB hpos weight).coeff (request : Set (FlagExponent n)) := by
-  intro g hg
-  exact coeff_implicitReplayArray_eq hB hpos weight g m ((Finset.le_sup hg).trans hm)
-
-#print axioms implicitReplayDepthOn
-#print axioms implicitReplayDepthOn_eq
-#print axioms implicitReplayDepthOn_pos
-#print axioms implicitReplayDepthOn_lt
-#print axioms implicitReplayDepth_pos
-#print axioms implicitReplay_eq_correction_on
-#print axioms implicitReplay_eq_correction
-#print axioms support_implicitReplay_subset
-#print axioms implicitReplayArray
-#print axioms coeff_implicitReplayArray_eq
-#print axioms implicitReplayArray_agree_finite
 
 end Hilbert16.Retest

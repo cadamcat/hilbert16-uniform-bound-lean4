@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.SourceTuples
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.BandOccurrenceResponse
 /-! # Exact growth at covered band occurrences -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -108,7 +99,5 @@ theorem BandOccurrencesAt.transfer_growth (growth : PacketLabelGrowthAt A Ev L H
     · intro fringe
       simpa only [scale] using growth.background_raw_side i sign j α l requested word hw z
         (occurrence.own .fringe fringe) window next
-
-#print axioms BandOccurrencesAt.transfer_growth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

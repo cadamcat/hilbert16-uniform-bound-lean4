@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Free inputs far along the paths of controlled families
 
@@ -24,7 +20,6 @@ to finite intersections (`FarPathFree.inter`, `FarPathFree.iInter`); the positiv
 some time on (`FarPathFree.eventually`).
 Source: `02-flags.tex:288–336`; `03-separation.tex:78–112`; `04-calculus.tex:46–72`; `07-regular.tex:593–603`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,36 +90,5 @@ theorem farPathFree_positive (F : FlagSignature m k) (b : Space n) : FarPathFree
     rw [Complex.exp_re, (A.test i).path.freeLog_real u ((A.test i).path_backstep.trans_lt past) j,
       Real.cos_zero, mul_one]
     exact Real.exp_pos _⟩⟩
-
-/-- At one refinement with a common far threshold for every controlled family of every request refining it, every
-member of such a family keeps its free input in the set from some time on. Source: `04-calculus.tex:46–72`. -/
-theorem farPath_family_eventually {W : Set (Space k)} {R' : PacketRequest m n k b}
-    (families : ∀ (R'' : PacketRequest m n k b) (ι : Type) (A : ControlledPacketTests F b R'' ι), R'.Refines R'' →
-      ∃ far : RateThreshold m, CommonFar A far ∧
-        ∀ (i : ι) (u : ℝ), (A.test i).workingAnchor - R''.backstep < u → far.Ready (A.test i).path u →
-          (fun j : Fin k => (Complex.exp ((A.test i).path.freeLog u j)).re) ∈ W)
-    {Q : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b Q ι) (w : R'.Refines Q) (i : ι) :
-    ∃ s : ℝ, ∀ u : ℝ, s < u → (fun j : Fin k => (Complex.exp ((A.test i).path.freeLog u j)).re) ∈ W := by
-  obtain ⟨far, common, inside⟩ := families Q ι A w
-  obtain ⟨s, hs⟩ := eventually_atTop.mp ((common.eventually_ready i).and
-    (eventually_gt_atTop ((A.test i).workingAnchor - Q.backstep)))
-  exact ⟨s, fun u hu => inside i u (hs u hu.le).2 (hs u hu.le).1⟩
-
-/-- Far free inputs keep every member of every controlled family of a request refining the refinement from some time
-on. Source: `04-calculus.tex:46–72`. -/
-theorem FarPathFree.eventually {W : Set (Space k)} (h : FarPathFree F b W) (R : PacketRequest m n k b) :
-    ∃ R' : PacketRequest m n k b, R.Refines R' ∧ ∀ {Q : PacketRequest m n k b} {ι : Type}
-      (A : ControlledPacketTests F b Q ι), R'.Refines Q → ∀ i, ∃ s : ℝ, ∀ u : ℝ, s < u →
-        (fun j : Fin k => (Complex.exp ((A.test i).path.freeLog u j)).re) ∈ W := by
-  obtain ⟨R', refines, families⟩ := h R
-  exact ⟨R', refines, fun {Q} {ι} A w i => farPath_family_eventually families A w i⟩
-
-#print axioms FarPathFree.mono
-#print axioms farPathFree_univ
-#print axioms FarPathFree.inter
-#print axioms FarPathFree.iInter
-#print axioms farPathFree_positive
-#print axioms farPath_family_eventually
-#print axioms FarPathFree.eventually
 
 end Hilbert16.CleanRoom

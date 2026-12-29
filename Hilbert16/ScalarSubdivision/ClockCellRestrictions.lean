@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.CoefficientClockSubdivision
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
 /-! # Dense clock-cell restrictions with unchanged scalar coordinates -/
 
 noncomputable section
@@ -43,7 +35,5 @@ theorem exists_clockCellRestrictionSubdivision (P : ScalarIdentityPiece A)
   change Fin.append p (planeCoordinates z) ∈ (piece (e j)).region
   simp only [piece, e.symm_apply_apply]
   exact hj
-
-#print axioms exists_clockCellRestrictionSubdivision
 
 end Hilbert16.ScalarSubdivision

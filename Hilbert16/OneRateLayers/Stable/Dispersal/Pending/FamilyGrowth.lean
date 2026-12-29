@@ -1,79 +1,12 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
+import Hilbert16.OneRateLayers.Stable.ChargeDefs
 import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.CoveredGrowth
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.Pending.BackgroundBound
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.BelowGoodLaterRatio
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FamilyGrowth
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.LeadBandBelowSide
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.ShiftBound
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.BoxNear
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ChartDataRoomOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LatePointMotion
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LatePrefixFinite
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixDomainOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableBoxOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockPrimary
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRawValue
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ThetaMotion
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedBidisk
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
 import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawLabels
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
+import Hilbert16.OneRateLayers.Pending.BelowGoodLaterRatio
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRawValue
+import Hilbert16.OneRateLayers.Pending.FamilyGrowth
 /-!
 # Label growth of a stable jet on every controlled family
 
@@ -166,61 +99,8 @@ private theorem familyGrowth_stableCentralJet_eq (X : StableChargeDescription Φ
   refine ⟨hdom', fun word' => ?_⟩
   rw [hjet word', hval]
 
-
-
-
 section FamilyGrowthNumericBounds
 variable {C₀ : RealFlagCoordinates F n b}
-
-private theorem familyGrowth_exists_log_absorb (A c P : ℝ) (hP : 0 < P) :
-    ∃ T₀ K₀ : ℝ, 1 ≤ T₀ ∧ 0 ≤ K₀ ∧ ∀ L G s : ℝ, T₀ ≤ L → s ≤ 4 →
-      Real.exp L / (P * Real.rpow L (s + 1)) ≤ G → A + c * L ≤ K₀ * G := by
-  refine ⟨max 1 (P * (Nat.factorial 7 : ℝ)), |A| + |c|, le_max_left _ _, by positivity, ?_⟩
-  intro L G s hL hs hG
-  have hL1 : (1 : ℝ) ≤ L := le_trans (le_max_left _ _) hL
-  have hLP : P * (Nat.factorial 7 : ℝ) ≤ L := le_trans (le_max_right _ _) hL
-  have hL0 : 0 < L := by linarith
-  -- `P * L ^ 6 ≤ exp L` for `L ≥ T₀`, from `L ^ 7 / 7! ≤ exp L`.
-  have hexp : P * L ^ 6 ≤ Real.exp L := by
-    have h1 : L ^ 7 / (Nat.factorial 7 : ℝ) ≤ Real.exp L :=
-      Real.pow_div_factorial_le_exp L hL0.le 7
-    have hF : (0 : ℝ) < (Nat.factorial 7 : ℝ) := by
-      exact_mod_cast Nat.factorial_pos 7
-    have h2 : P * L ^ 6 * (Nat.factorial 7 : ℝ) ≤ L ^ 7 := by
-      calc P * L ^ 6 * (Nat.factorial 7 : ℝ)
-          = (P * (Nat.factorial 7 : ℝ)) * L ^ 6 := by ring
-        _ ≤ L * L ^ 6 := mul_le_mul_of_nonneg_right hLP (by positivity)
-        _ = L ^ 7 := by ring
-    have h3 : P * L ^ 6 ≤ L ^ 7 / (Nat.factorial 7 : ℝ) := (le_div_iff₀ hF).mpr h2
-    exact le_trans h3 h1
-  -- `rpow L (s + 1) ≤ L ^ 5` for `s ≤ 4` and `L ≥ 1`.
-  have hr : Real.rpow L (s + 1) ≤ L ^ 5 := by
-    have h := Real.rpow_le_rpow_of_exponent_le hL1 (show s + 1 ≤ (5 : ℝ) by linarith)
-    have h5 : L ^ (5 : ℝ) = L ^ 5 := by
-      rw [show (5 : ℝ) = ((5 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    exact h.trans_eq h5
-  have hQ : 0 < Real.rpow L (s + 1) := Real.rpow_pos_of_pos hL0 _
-  have hPQ : 0 < P * Real.rpow L (s + 1) := mul_pos hP hQ
-  have hG' : Real.exp L ≤ G * (P * Real.rpow L (s + 1)) :=
-    (div_le_iff₀ hPQ).mp hG
-  have hG0 : 0 ≤ G := le_trans (div_nonneg (Real.exp_pos L).le hPQ.le) hG
-  have hGR : G * (P * Real.rpow L (s + 1)) ≤ G * (P * L ^ 5) :=
-    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hr hP.le) hG0
-  have hPL5 : 0 < P * L ^ 5 := mul_pos hP (pow_pos hL0 5)
-  have hLG : L ≤ G := by
-    refine le_of_mul_le_mul_right ?_ hPL5
-    calc L * (P * L ^ 5) = P * L ^ 6 := by ring
-      _ ≤ Real.exp L := hexp
-      _ ≤ G * (P * Real.rpow L (s + 1)) := hG'
-      _ ≤ G * (P * L ^ 5) := hGR
-  have hA : A ≤ |A| * L :=
-    le_trans (le_abs_self A) (le_mul_of_one_le_right (abs_nonneg A) hL1)
-  have hc' : c * L ≤ |c| * L := mul_le_mul_of_nonneg_right (le_abs_self c) hL0.le
-  have hK : 0 ≤ |A| + |c| := by positivity
-  calc A + c * L ≤ |A| * L + |c| * L := add_le_add hA hc'
-    _ = (|A| + |c|) * L := by ring
-    _ ≤ (|A| + |c|) * G := mul_le_mul_of_nonneg_left hLG hK
-
 
 private theorem familyGrowth_log_absorb (A c P : ℝ) (hP : 0 < P) :
     ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ L G s : ℝ, T₀ ≤ L → s ≤ 4 →
@@ -269,7 +149,6 @@ private theorem familyGrowth_log_absorb (A c P : ℝ) (hP : 0 < P) :
   calc A + c * L ≤ |A| * L + |c| * L := add_le_add hA hc'
     _ = (|A| + |c|) * L := by ring
     _ ≤ (|A| + |c|) * G := mul_le_mul_of_nonneg_left hLG hK
-
 
 private theorem familyGrowth_chart_ratio_dominance_belowSide (i : Fin m) (K : ℝ) (hK : 0 ≤ K) (ε : VanishingModulus) :
     ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ChartComparison e) ∧
@@ -385,9 +264,7 @@ private theorem familyGrowth_chart_ratio_dominance_belowSide (i : Fin m) (K : �
     rw [flagScales_input_eq_scale E T hdom hbg l, flagScales_input_eq_scale E T hdom hbg j]
     exact leadBand_ratio_belowSide T.geometry hil hdom hside hK hKw
 
-
 end FamilyGrowthNumericBounds
-
 
 section FamilyGrowthScaleAndBuffer
 
@@ -597,7 +474,6 @@ private theorem familyGrowth_enteringExceptional_nonneg (P : FreePath F) (j : Fi
   split_ifs with hj
   · exact familyGrowth_exceptional_nonneg P ⟨j.val - 1, by omega⟩
   · exact le_rfl
-
 
 end FamilyGrowthScaleAndBuffer
 
@@ -821,10 +697,7 @@ private theorem familyGrowth_complexIndependentJet_bound_of_ball {f : ComplexSpa
     rw [List.length_cons]
     exact hcauchy
 
-
-
 end FamilyGrowthComplexJetCauchy
-
 
 section FamilyGrowthStableCentralAnalyticOuter
 variable {C : StableCertificate K S}
@@ -1103,9 +976,7 @@ private theorem familyGrowth_analyticAt_stableCentral_outer (Φ : StableComplexP
   have hjet := analyticAt_stableComplexJet_outer (K := K) (C := C) Φ word (Y.point x) hp
   exact hjet.comp hpoint
 
-
 end FamilyGrowthStableCentralAnalyticOuter
-
 
 section FamilyGrowthStablePointMotion
 open scoped Topology
@@ -1827,9 +1698,7 @@ theorem familyGrowth_stablePoint_motion {C : StableCertificate K S} (A : Primiti
       _ < δ := hLdStrict
   exact ⟨hOrdDomain, hclockBound, hboundedBound⟩
 
-
 end FamilyGrowthStablePointMotion
-
 
 section FamilyGrowthStablePrefixIdentity
 variable {C : StableCertificate K S}
@@ -1906,9 +1775,7 @@ private theorem familyGrowth_stablePrefixJet_eq (X : StableChargeDescription Φ)
     simpa only [evBranch] using familyGrowth_liftedEvaluation_cast_jet hcoreBranch (Ev.raw sign label) word' z
   exact hjetTransport.symm.trans hjetPrefix
 
-
 end FamilyGrowthStablePrefixIdentity
-
 
 section FamilyGrowthStableAbsent
 
@@ -1992,8 +1859,6 @@ private lemma familyGrowth_stableCore_absent_raw_value_zero (X : StableChargeDes
     congrFun (familyGrowth_liftedFunction_value_transport hfg r) x
   exact hvalue.trans ((stableCore X C hC A word).absent_raw sign j pref c hnot r' x hx')
 
-
-
 private theorem familyGrowth_stableAbsentRawJet_zero (X : StableChargeDescription Φ)
     (C : StableCertificate K S) (hC : B.Compatible C)
     (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
@@ -2027,7 +1892,6 @@ private theorem familyGrowth_stableAbsentRawJet_zero (X : StableChargeDescriptio
 
 end FamilyGrowthStableAbsent
 
-
 section FamilyGrowthStableBackgroundBound
 
 private theorem familyGrowth_stableComplexIndependentJet_const_zero {d : ℕ}
@@ -2042,7 +1906,6 @@ private theorem familyGrowth_stableComplexIndependentJet_const_zero {d : ℕ}
       change fderiv ℝ (fun _ : ComplexSpace d => (0 : ℂ)) x _ = 0
       rw [fderiv_const_apply]
       rfl
-
 
 private theorem familyGrowth_stableBackgroundJetBound (X : StableChargeDescription Φ)
     (C : StableCertificate K S) (hC : B.Compatible C)
@@ -2088,7 +1951,6 @@ private theorem familyGrowth_stableBackgroundJetBound (X : StableChargeDescripti
       simp [flagBackgroundRaw, ExactZeroCharts.holomorphicLiftedFunction, hzero]
     rw [hzeroFun, familyGrowth_stableComplexIndependentJet_const_zero]
     simp
-
 
 end FamilyGrowthStableBackgroundBound
 
@@ -2267,148 +2129,6 @@ private theorem stableComplexJet_bound_of_ball
       exact hcauchy
 
 /- Proof sketch. Set `δ₀ := min (1/2) (min (B.inputRadius / 2) (B.parameterRadius / 2)) > 0`. The product ball of radius `δ₀` around an admissible point lies in the wider passage domain: its clock coordinate is within distance `1` of the sector point, and each bounded coordinate moves by at most half its radius. The output is analytic and bounded there. Iterated Cauchy estimates along the fixed directions `stableDirection (C.layout (Pi.single j 1))`, whose norms are bounded by their finite sum `V`, give the bound `max 0 Φ.outputBound * ((1 + V) * (word.length + 1) / δ₀) ^ word.length`. -/
-/-- The passage jets of a fixed word are bounded at points whose clock is within `1/2` of the passage sector and whose bounded arguments lie in the box of radii `3/2` times the library radii. -/
-private theorem familyGrowth_stable_exists_jet_bound (Φ : StableComplexPassage B) (C : StableCertificate K S)
-    (word : List (Fin a)) :
-    ∃ M : ℝ, ∀ q₀ ∈ clockSector Φ.sectorThreshold Φ.sectorSlope, ∀ p : ℂ × StableBoundedPoint S,
-      ‖p.1 - q₀‖ < 1 / 2 →
-      p.2 ∈ stableBoundedBox S (3 / 2 * B.inputRadius) (3 / 2 * B.parameterRadius) →
-        ‖stableComplexJet Φ C word p‖ ≤ M := by
-  let ρ : ℝ := min (1 / 2) (min (B.inputRadius / 2) (B.parameterRadius / 2))
-  let δ : ℝ := ρ / ((word.length : ℝ) + 1)
-  let V : ℝ := ∑ j : Fin a, ‖stableDirection (C.layout (Pi.single j 1))‖
-  let M : ℝ := max 0 Φ.outputBound
-  have hρ : 0 < ρ := by
-    dsimp [ρ]
-    exact lt_min (by norm_num) (lt_min (by linarith [B.input_positive])
-      (by linarith [B.parameter_positive]))
-  have hρhalf : ρ ≤ 1 / 2 := by
-    dsimp [ρ]
-    exact min_le_left _ _
-  have hρinput : ρ ≤ B.inputRadius / 2 := by
-    dsimp [ρ]
-    exact le_trans (min_le_right _ _) (min_le_left _ _)
-  have hρparameter : ρ ≤ B.parameterRadius / 2 := by
-    dsimp [ρ]
-    exact le_trans (min_le_right _ _) (min_le_right _ _)
-  have hδ : 0 < δ := by
-    dsimp [δ]
-    exact div_pos hρ (by positivity)
-  have hremain : 0 < ρ - (word.length : ℝ) * δ := by
-    dsimp [δ]
-    have hn : 0 ≤ (word.length : ℝ) := Nat.cast_nonneg _
-    have hden : 0 < (word.length : ℝ) + 1 := by positivity
-    have hratio : (word.length : ℝ) / ((word.length : ℝ) + 1) < 1 := by
-      apply (div_lt_one hden).2
-      linarith
-    have hmul := mul_lt_mul_of_pos_left hratio hρ
-    have heq : (word.length : ℝ) *
-        (ρ / ((word.length : ℝ) + 1)) =
-        ρ * ((word.length : ℝ) / ((word.length : ℝ) + 1)) := by ring
-    rw [heq]
-    linarith
-  have hV : 0 ≤ V := by
-    dsimp [V]
-    exact Finset.sum_nonneg fun j _ => norm_nonneg _
-  have hdir : ∀ j : Fin a, ‖stableDirection (C.layout (Pi.single j 1))‖ ≤ V := by
-    intro j
-    dsimp [V]
-    exact Finset.single_le_sum
-      (s := Finset.univ)
-      (f := fun i : Fin a => ‖stableDirection (C.layout (Pi.single i 1))‖)
-      (fun i _ => norm_nonneg _)
-      (Finset.mem_univ j)
-  refine ⟨M * ((1 + V) / δ) ^ word.length, ?_⟩
-  intro q₀ hq₀ p hpclock hpbox
-  have hball : Metric.ball p ρ ⊆
-      clockSector Φ.outerThreshold Φ.outerSlope ×ˢ
-        stableBoundedBox S (2 * B.inputRadius) (2 * B.parameterRadius) := by
-    intro y hy
-    have hdist : dist y p < ρ := Metric.mem_ball.mp hy
-    have hclockdist : dist y.1 p.1 ≤ dist y p := by
-      rw [dist_eq_norm, dist_eq_norm]
-      calc
-        ‖y.1 - p.1‖ = ‖(y - p).1‖ := by rfl
-        _ ≤ ‖y - p‖ := norm_fst_le _
-    have hboxdist : dist y.2 p.2 ≤ dist y p := by
-      rw [dist_eq_norm, dist_eq_norm]
-      calc
-        ‖y.2 - p.2‖ = ‖(y - p).2‖ := by rfl
-        _ ≤ ‖y - p‖ := norm_snd_le _
-    have hinputdist : dist y.2.1 p.2.1 ≤ dist y p := by
-      calc
-        dist y.2.1 p.2.1 ≤ dist y.2 p.2 := by
-          rw [dist_eq_norm, dist_eq_norm]
-          calc
-            ‖y.2.1 - p.2.1‖ = ‖(y.2 - p.2).1‖ := by rfl
-            _ ≤ ‖y.2 - p.2‖ := norm_fst_le _
-        _ ≤ dist y p := hboxdist
-    have hparameterdist : dist y.2.2 p.2.2 ≤ dist y p := by
-      calc
-        dist y.2.2 p.2.2 ≤ dist y.2 p.2 := by
-          rw [dist_eq_norm, dist_eq_norm]
-          calc
-            ‖y.2.2 - p.2.2‖ = ‖(y.2 - p.2).2‖ := by rfl
-            _ ≤ ‖y.2 - p.2‖ := norm_snd_le _
-        _ ≤ dist y p := hboxdist
-    have hpbox' : ‖p.2.1‖ < (3 / 2 : ℝ) * B.inputRadius ∧
-        ‖p.2.2 - complexify S.parameterCenter‖ <
-          (3 / 2 : ℝ) * B.parameterRadius := by
-      simpa [stableBoundedBox] using hpbox
-    have hinputnear : ‖y.2.1 - p.2.1‖ < B.inputRadius / 2 := by
-      have h' : dist y.2.1 p.2.1 < ρ := lt_of_le_of_lt hinputdist hdist
-      rw [dist_eq_norm] at h'
-      exact lt_of_lt_of_le h' hρinput
-    have hparameternear : ‖y.2.2 - p.2.2‖ < B.parameterRadius / 2 := by
-      have h' : dist y.2.2 p.2.2 < ρ := lt_of_le_of_lt hparameterdist hdist
-      rw [dist_eq_norm] at h'
-      exact lt_of_lt_of_le h' hρparameter
-    have hyinput : ‖y.2.1‖ < 2 * B.inputRadius := by
-      calc
-        ‖y.2.1‖ ≤ ‖y.2.1 - p.2.1‖ + ‖p.2.1‖ := by
-          calc
-            ‖y.2.1‖ = ‖(y.2.1 - p.2.1) + p.2.1‖ := by congr 1; abel
-            _ ≤ ‖y.2.1 - p.2.1‖ + ‖p.2.1‖ := norm_add_le _ _
-        _ < B.inputRadius / 2 + (3 / 2 : ℝ) * B.inputRadius :=
-          add_lt_add hinputnear hpbox'.1
-        _ = 2 * B.inputRadius := by ring
-    have hyparameter : ‖y.2.2 - complexify S.parameterCenter‖ <
-        2 * B.parameterRadius := by
-      calc
-        ‖y.2.2 - complexify S.parameterCenter‖ ≤
-            ‖y.2.2 - p.2.2‖ + ‖p.2.2 - complexify S.parameterCenter‖ := by
-          calc
-            ‖y.2.2 - complexify S.parameterCenter‖ =
-                ‖(y.2.2 - p.2.2) + (p.2.2 - complexify S.parameterCenter)‖ :=
-                  by congr 1; abel
-            _ ≤ ‖y.2.2 - p.2.2‖ +
-                ‖p.2.2 - complexify S.parameterCenter‖ := norm_add_le _ _
-        _ < B.parameterRadius / 2 + (3 / 2 : ℝ) * B.parameterRadius :=
-          add_lt_add hparameternear hpbox'.2
-        _ = 2 * B.parameterRadius := by ring
-    have hclock : y.1 ∈ clockSector Φ.outerThreshold Φ.outerSlope := by
-      apply Φ.sector_margin q₀ hq₀
-      apply Metric.mem_ball.mpr
-      have hpdist : dist p.1 q₀ = ‖p.1 - q₀‖ := by rw [dist_eq_norm]
-      calc
-        dist y.1 q₀ ≤ dist y.1 p.1 + dist p.1 q₀ := dist_triangle _ _ _
-        _ < 1 := by rw [hpdist]; linarith [hclockdist.trans_lt hdist, hpclock, hρhalf]
-    exact ⟨hclock, ⟨hyinput, hyparameter⟩⟩
-  have hana : AnalyticOnNhd ℂ (Function.uncurry Φ.output) (Metric.ball p ρ) := by
-    intro y hy
-    exact Φ.outer_analytic y (hball hy)
-  have hbnd : ∀ y ∈ Metric.ball p ρ,
-      ‖Function.uncurry Φ.output y‖ ≤ M := by
-    intro y hy
-    calc
-      ‖Function.uncurry Φ.output y‖ ≤ Φ.outputBound := Φ.output_bounded y (hball hy)
-      _ ≤ M := le_max_right _ _
-  have hcenter : p ∈ Metric.ball p (ρ - (word.length : ℝ) * δ) := by
-    apply Metric.mem_ball.mpr
-    simpa using hremain
-  have hjet := stableComplexJet_bound_of_ball Φ C hana hbnd hδ hV hdir word hcenter
-  exact hjet
-
 
 end FamilyGrowthPassageJetBound
 
@@ -2796,7 +2516,6 @@ private theorem familyGrowth_centralGrowthEstimate (X : StableChargeDescription 
   have hjetId := hcentralJet.2 w'
   rw [hjetId]
   simpa [f, stableChartData_point] using hlogbound
-
 
 section FamilyGrowthStableTaylorBound
 open scoped Topology
@@ -3465,10 +3184,7 @@ private theorem familyGrowth_stableValue_smallTaylorCoeff_bound (X : StableCharg
           congrArg (fun x : ℝ => valueBound * x) hprod
         _ = M := rfl
 
-
-
 end FamilyGrowthStableTaylorBound
-
 
 section FamilyGrowthStablePrefixLateBall
 open scoped Topology
@@ -3664,95 +3380,9 @@ private theorem familyGrowth_stablePrefixLate_ball (X : StableChargeDescription 
           gcongr
       _ = |Mb d β| * K₁' ^ (∑ t, β t) * Real.exp c * Real.exp (c * s) := by ring
 
-
 end FamilyGrowthStablePrefixLateBall
 
-
 section FamilyGrowthStableLateConstants
-
-private theorem familyGrowth_exists_familyGrowth_lateBallConstants (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (word : List (Fin a)) (A : PrimitiveFlagMap (.stable S C) D)
-    (j : Fin m) (α : Space j.val)
-    (hl : (stableLeadNode A).val < j.val) (hσ : stableInverseIndex A < j.val) :
-    ∃ p : ℝ × ℝ × ℝ × ℝ, 1 ≤ p.1 ∧ 0 < p.2.1 ∧ 0 ≤ p.2.2.1 ∧ 0 ≤ p.2.2.2 ∧
-      ∀ W s : ℝ, 1 ≤ W → 0 ≤ s →
-        ∀ x₀ ∈ stablePrefixDomain X C word (stableChartData A) j.val,
-          (∀ l, j ≤ l → ‖flagScales (stableChartExtension A) x₀ l‖ ≤ W) →
-          (∀ l, j ≤ l → |(flagScales (stableChartExtension A) x₀ l).re| ≤ s) →
-          AnalyticOnNhd ℂ (stablePrefixValue X C word (stableChartData A) j.val j.isLt.le α)
-            (Metric.ball x₀ (p.2.1 * Real.exp (-(p.2.2.2 * s)) / (p.1 * W) ^ (m + 1))) ∧
-          ∀ x ∈ Metric.ball x₀ (p.2.1 * Real.exp (-(p.2.2.2 * s)) / (p.1 * W) ^ (m + 1)),
-            ‖stablePrefixValue X C word (stableChartData A) j.val j.isLt.le α x‖ ≤
-              p.2.2.1 * Real.exp (p.2.2.2 * s) := by
-  obtain ⟨C₀, ε₀, M, c, hC₀, hε₀, hM, hc, hball⟩ := familyGrowth_stablePrefixLate_ball X C word A j α hl hσ
-  exact ⟨(C₀, ε₀, M, c), hC₀, hε₀, hM, hc, hball⟩
-
-/-- The selected ball constants of a label, with harmless defaults off the
-late-prefix range. -/
-private noncomputable def familyGrowth_lateBallConstants (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (word : List (Fin a)) (A : PrimitiveFlagMap (.stable S C) D)
-    (j : Fin m) (α : Space j.val) : ℝ × ℝ × ℝ × ℝ := by
-  classical
-  exact if h : (stableLeadNode A).val < j.val ∧ stableInverseIndex A < j.val then
-    Classical.choose (familyGrowth_exists_familyGrowth_lateBallConstants X C word A j α h.1 h.2)
-  else (1, 1, 0, 0)
-
-/-- The properties of the selected ball constants on the late-prefix range. -/
-private theorem familyGrowth_familyGrowth_lateBallConstants_spec (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (word : List (Fin a)) (A : PrimitiveFlagMap (.stable S C) D)
-    (j : Fin m) (α : Space j.val)
-    (hl : (stableLeadNode A).val < j.val) (hσ : stableInverseIndex A < j.val) :
-    1 ≤ (familyGrowth_lateBallConstants X C word A j α).1 ∧
-    0 < (familyGrowth_lateBallConstants X C word A j α).2.1 ∧
-    0 ≤ (familyGrowth_lateBallConstants X C word A j α).2.2.1 ∧
-    0 ≤ (familyGrowth_lateBallConstants X C word A j α).2.2.2 ∧
-    ∀ W s : ℝ, 1 ≤ W → 0 ≤ s →
-      ∀ x₀ ∈ stablePrefixDomain X C word (stableChartData A) j.val,
-        (∀ l, j ≤ l → ‖flagScales (stableChartExtension A) x₀ l‖ ≤ W) →
-        (∀ l, j ≤ l → |(flagScales (stableChartExtension A) x₀ l).re| ≤ s) →
-        AnalyticOnNhd ℂ (stablePrefixValue X C word (stableChartData A) j.val j.isLt.le α)
-          (Metric.ball x₀ ((familyGrowth_lateBallConstants X C word A j α).2.1 *
-            Real.exp (-((familyGrowth_lateBallConstants X C word A j α).2.2.2 * s)) /
-            ((familyGrowth_lateBallConstants X C word A j α).1 * W) ^ (m + 1))) ∧
-        ∀ x ∈ Metric.ball x₀ ((familyGrowth_lateBallConstants X C word A j α).2.1 *
-            Real.exp (-((familyGrowth_lateBallConstants X C word A j α).2.2.2 * s)) /
-            ((familyGrowth_lateBallConstants X C word A j α).1 * W) ^ (m + 1)),
-          ‖stablePrefixValue X C word (stableChartData A) j.val j.isLt.le α x‖ ≤
-            (familyGrowth_lateBallConstants X C word A j α).2.2.1 *
-              Real.exp ((familyGrowth_lateBallConstants X C word A j α).2.2.2 * s) := by
-  unfold familyGrowth_lateBallConstants
-  rw [dif_pos (show (stableLeadNode A).val < j.val ∧ stableInverseIndex A < j.val from ⟨hl, hσ⟩)]
-  exact Classical.choose_spec (familyGrowth_exists_familyGrowth_lateBallConstants X C word A j α hl hσ)
-
-/-- The selected ball constants of a raw packet label, read through its band
-and prefix. -/
-private noncomputable def familyGrowth_lateLabelConstants (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (word : List (Fin a)) (A : PrimitiveFlagMap (.stable S C) D)
-    (l : Bool × PacketLabel m) : ℝ × ℝ × ℝ × ℝ := by
-  classical
-  exact match l.2 with
-  | ⟨j', α⟩ =>
-    if h : j'.val < m then familyGrowth_lateBallConstants X C word A ⟨j'.val, h⟩ α else (1, 1, 0, 0)
-
-/-- The default and selected ball constants are nonnegative where needed. -/
-private theorem familyGrowth_familyGrowth_lateLabelConstants_bounds (X : StableChargeDescription Φ)
-    (C : StableCertificate K S) (word : List (Fin a)) (A : PrimitiveFlagMap (.stable S C) D)
-    (l : Bool × PacketLabel m) :
-    1 ≤ (familyGrowth_lateLabelConstants X C word A l).1 ∧
-    0 < (familyGrowth_lateLabelConstants X C word A l).2.1 ∧
-    0 ≤ (familyGrowth_lateLabelConstants X C word A l).2.2.1 ∧
-    0 ≤ (familyGrowth_lateLabelConstants X C word A l).2.2.2 := by
-  classical
-  rcases l with ⟨sign, j', α⟩
-  dsimp only [familyGrowth_lateLabelConstants]
-  split_ifs with h
-  · dsimp only [familyGrowth_lateBallConstants]
-    split_ifs with h2
-    · obtain ⟨h1, h2', h3, h4, -⟩ := Classical.choose_spec
-        (familyGrowth_exists_familyGrowth_lateBallConstants X C word A ⟨j'.val, h⟩ α h2.1 h2.2)
-      exact ⟨h1, h2', h3, h4⟩
-    · norm_num
-  · norm_num
 
 /-- A norm bound by an exponential gives the same bound for `log⁺`. -/
 private theorem familyGrowth_logPlusNorm_le_of_norm_le_exp {x : ℂ} {t : ℝ} (ht : 0 ≤ t)
@@ -3762,7 +3392,6 @@ private theorem familyGrowth_logPlusNorm_le_of_norm_le_exp {x : ℂ} {t : ℝ} (
   exact max_le (by simpa using Real.one_le_exp ht) h
 
 /- After the first index of the inverse leading clock, the raw jets of the stable prefix are estimated by Cauchy on the balls provided by `familyGrowth_stablePrefixLate_ball`; the inward buffer absorbs the resulting dependence on the reference logarithm. -/
-
 
 end FamilyGrowthStableLateConstants
 
@@ -3967,7 +3596,6 @@ private theorem familyGrowth_stableLateGrowthEstimate (X : StableChargeDescripti
   rw [hrawjet]
   simpa [f] using hlogBound
 
-
 section FamilyGrowthStableWeightedPrep
 variable {C : StableCertificate K S}
 
@@ -3986,36 +3614,6 @@ private lemma familyGrowth_flagFirstIndex_eq_of_leading {q : ℕ} {ν : Space q}
   unfold flagFirstIndex
   rw [dif_pos hex]
   exact heq
-
-private theorem familyGrowth_stablePrimaryFirstIndex (A : PrimitiveFlagMap (.stable S C) D) :
-    flagFirstIndex (stablePrimary A).coefficient = (stableLeadNode A).val := by
-  have hspec := (stablePrimary A).positive_leading.choose_spec
-  have hpos : 0 < (stablePrimary A).coefficient (stableLeadNode A) := by
-    simpa only [stableLeadNode] using hspec.1
-  have hzero : ∀ l : Fin m, l < stableLeadNode A → (stablePrimary A).coefficient l = 0 := by
-    simpa only [stableLeadNode] using hspec.2
-  exact familyGrowth_flagFirstIndex_eq_of_leading (stableLeadNode A) (ne_of_gt hpos) hzero
-
-private theorem familyGrowth_stablePrimarySubLeadFirstIndex (A : PrimitiveFlagMap (.stable S C) D) :
-    flagFirstIndex (fun l : Fin m => (stablePrimary A).coefficient l -
-      F.coefficient (stableLeadNode A) l) = (stableLeadNode A).val := by
-  let i := stableLeadNode A
-  have hspec := (stablePrimary A).positive_leading.choose_spec
-  have hpos : 0 < (stablePrimary A).coefficient i := by
-    simpa only [i, stableLeadNode] using hspec.1
-  have hrow : F.coefficient i i = 0 := F.triangular i i le_rfl
-  have hne : (fun l : Fin m => (stablePrimary A).coefficient l - F.coefficient i l) i ≠ 0 := by
-    simp only [Pi.sub_apply, hrow, sub_zero]
-    exact ne_of_gt hpos
-  have hzero : ∀ l : Fin m, l < i →
-      (fun q : Fin m => (stablePrimary A).coefficient q - F.coefficient i q) l = 0 := by
-    intro l hli
-    have h1 : (stablePrimary A).coefficient l = 0 := by
-      have hz := hspec.2 l (by simpa only [i, stableLeadNode] using hli)
-      exact hz
-    have h2 : F.coefficient i l = 0 := F.triangular i l (Fin.le_of_lt hli)
-    simp [Pi.sub_apply, h1, h2]
-  simpa [i] using familyGrowth_flagFirstIndex_eq_of_leading i hne hzero
 
 private theorem familyGrowth_stableLeadRow (A : PrimitiveFlagMap (.stable S C) D) :
     ∃ σ : Fin m, stableInverseIndex A = σ.val ∧ (stableLeadNode A).val < σ.val ∧
@@ -4439,7 +4037,6 @@ private theorem familyGrowth_complexIndependentJet_bound_of_polarization {d : �
         rw [one_div, inv_pow, div_eq_mul_inv]
     _ ≤ M * (2 / δ) ^ word.length := mul_le_mul_of_nonneg_left hpow hM0
 
-
 end FamilyGrowthStablePolarizedJetBound
 
 private theorem familyGrowth_stable_exists_expPolarBall_logJetBound {d : ℕ} (N : ℕ) (ε M c : ℝ)
@@ -4587,7 +4184,6 @@ private theorem familyGrowth_stable_exists_expPolarBall_logJetBound {d : ℕ} (N
         dsimp only [K]
         have hAs : 0 ≤ A * s := mul_nonneg hA0 hs
         linarith [hAs, hB0]
-
 
 private theorem familyGrowth_stablePrefixWeighted_logJetBound (X : StableChargeDescription Φ)
     (C : StableCertificate K S) (word : List (Fin a))
@@ -5128,7 +4724,6 @@ private theorem familyGrowth_stableWeightedGrowthEstimate (X : StableChargeDescr
 
 end FamilyGrowthStableWeightedGrowthEstimate
 
-
 private theorem familyGrowth_stableLateConstants_exists (X : StableChargeDescription Φ)
     (C : StableCertificate K S) (hC : B.Compatible C)
     (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
@@ -5346,7 +4941,6 @@ private theorem familyGrowth_stablePrefixData_eq_weighted (X : StableChargeDescr
   have hnotP : ¬ stableInverseIndex A < p.2.1.val := hnot
   rw [dif_pos hidx, dif_pos hLeadP, dif_neg hnotP]
   rfl
-
 
 /-- Label growth of the stable jet on every controlled family with chart background evaluations, at a constant
 depending only on the smaller request. Source: `07-regular.tex:528–533,568–600`.
@@ -5749,6 +5343,5 @@ theorem stable_familyLabelGrowth (X : StableChargeDescription Φ) (C : StableCer
     have hready := ready i _ hwindow
     exact hbackgroundBelow i sign j α l hreq w' hw z
       (BandRoom.fringe_subset_belowSide _ hz) hready
-
 
 end Hilbert16.OneRateLayers

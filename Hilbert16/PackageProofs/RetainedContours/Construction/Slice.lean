@@ -3,9 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Complex.RealDeriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 # Band logarithms on signed vertical lines
 
@@ -97,10 +95,6 @@ def rl (L : BandDetermination P) (σ : Bool) (i : Fin m) (u s : ℝ) : ℝ :=
 def vline (L : BandDetermination P) (i : Fin m) (u : ℝ) (v : ℝ) : ℂ :=
   L.logarithm i ((u : ℂ) + Complex.I * v)
 
-theorem lg_eq_vline (L : BandDetermination P) (σ : Bool) (i : Fin m) (u s : ℝ) :
-    lg L σ i u s = vline L i u (lateralSign σ * s) := by
-  simp [lg, vline, atHeight]
-
 theorem lg_eq (L : BandDetermination P) (σ : Bool) (i : Fin m) (u s : ℝ) :
     lg L σ i u s = (rl L σ i u s : ℂ) + Complex.I * ((lateralSign σ * th L σ i u s : ℝ) : ℂ) := by
   have h : lateralSign σ * th L σ i u s = (lg L σ i u s).im := by
@@ -116,10 +110,6 @@ theorem exp_lg_re (L : BandDetermination P) (σ : Bool) (i : Fin m) (u s : ℝ) 
     rw [th, ← mul_assoc, lateralSign_sq, one_mul]
   rw [h]
   cases σ <;> simp [lateralSign]
-
-theorem norm_exp_lg (L : BandDetermination P) (σ : Bool) (i : Fin m) (u s : ℝ) :
-    ‖Complex.exp (lg L σ i u s)‖ = Real.exp (rl L σ i u s) := by
-  rw [Complex.norm_exp]; rfl
 
 /-! ### Smoothness on the domain -/
 
@@ -149,10 +139,6 @@ theorem lg_hasDerivAt (L : BandDetermination P) (σ : Bool) (i : Fin m) {u s : �
       (fderiv ℝ (L.logarithm i) (atHeight σ u s) (Complex.I * (lateralSign σ : ℂ))) s :=
   HasFDerivAt.comp_hasDerivAt (f := fun t : ℝ => atHeight σ u t) s
     (logarithm_differentiableAt L i hz).hasFDerivAt (hasDerivAt_atHeight σ u s)
-
-theorem lg_continuousAt (L : BandDetermination P) (σ : Bool) (i : Fin m) {u s : ℝ}
-    (hz : atHeight σ u s ∈ L.domain) : ContinuousAt (lg L σ i u) s :=
-  (lg_hasDerivAt L σ i hz).continuousAt
 
 /-- The derivative of the signed phase is the vertical derivative of `Im L`. -/
 theorem th_hasDerivAt (L : BandDetermination P) (σ : Bool) (i : Fin m) {u s : ℝ}
@@ -256,18 +242,5 @@ theorem th_speed (H : PathEstimates P D N width start) (σ : Bool) {j i : Fin m}
   refine ⟨_, th_hasDerivAt (D σ j) σ i hmem, ?_⟩
   have h := H.angular_speed σ j i _ hji ((mem_angularRange_atHeight σ).2 ⟨hu, hs⟩)
   rwa [atHeight_re] at h
-
-theorem lg_speed (H : PathEstimates P D N width start) (σ : Bool) {j i : Fin m} (hji : j ≤ i)
-    {u s : ℝ} (hu : start < u) (hs : |s| < width / P.rate j u) :
-    ∃ d, HasDerivAt (lg (D σ j) σ i u) d s ∧
-      ‖d‖ ≤ H.constant * P.referenceLog i u *
-        (1 + Real.log (P.referenceLog i u)) ^ H.polylogPower := by
-  have hmem := mem_det H σ j hu hs
-  refine ⟨_, lg_hasDerivAt (D σ j) σ i hmem, ?_⟩
-  rw [norm_deriv_lg (D σ j) σ i hmem]
-  have h := H.vertical_jets σ j i 1 _ hji le_rfl (by norm_num)
-    ((mem_angularRange_atHeight σ).2 ⟨hu, hs⟩)
-  simp only [atHeight_re, atHeight_im, realJet, Function.iterate_one] at h
-  exact h
 
 end Hilbert16.PackageProofs.RetainedContours

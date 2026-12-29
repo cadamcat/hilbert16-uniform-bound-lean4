@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowing
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # The weighted children of a member on the owning fringe
 
 A child of a band, weighted by `W_j ^ c`, loses at most twice a rate `η` of its exponent `c` where its jets grow at
@@ -23,7 +11,6 @@ band's determination plus its entering cost, `K` the growth constant of the memb
 (`PositiveAnalytic.narrowed_children_of_growth`, from `PositiveAnalytic.child_raw_loss_on_fringe`).
 Source: `04-calculus.tex:141–158,291–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -167,6 +154,3 @@ theorem narrowed_children_of_growth {L : PacketRequest m n k b} {Hg : RateThresh
   exact (norm_le_exp_logPlusNorm _).trans (Real.exp_le_exp.mpr hloss)
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.weighted_children_of_narrowed
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.narrowed_children_of_growth

@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.PreparedPureScales
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.ShiftedPureStateScaling
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # Physical state charts for pure representatives on prepared cells -/
 
 noncomputable section
@@ -72,29 +61,5 @@ theorem preparedStatePiece_coordinate (P : ScalarIdentityPiece A)
   rw [PreparedFamily.pureRepresentative_eq_clockScale Q i hx.2]
   simp only [clockBasePoint_eq, Fin.init_snoc, Fin.snoc_last]
   rfl
-
-/-- The full scalar identity includes both the Euler multiplier and
-the exact rational scale drift. Source: 09-subdivision.tex:479–493. -/
-theorem preparedStatePiece_scalar_actual (P : ScalarIdentityPiece A)
-    (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (Q : PreparedFamily C f) (i : Fin N)
-    (hne : ∀ p ∈ parameterBase C, Q.coefficient i p ≠ 0)
-    {x : Space (a + 2)} (hx : x ∈ preparedClockRegion P C) :
-    let p := fun j : Fin a => x (Fin.castAdd 2 j)
-    let R := preparedStatePiece P hC hopen Q i hne
-    R.scalar p (R.coordinate x) =
-      (((P.coordinate x).1 - Q.center p) / (P.coordinate x).1) *
-        P.scalar p (P.coordinate x) / PreparedFamily.pureRepresentative Q i (clockBasePoint P x) -
-          (Q.exponent i : ℝ) * (R.coordinate x).2 := by
-  dsimp only
-  rw [preparedClockPiece_pureRepresentative P hC hopen Q i x hx]
-  exact shiftedPureStatePiece_scalar_actual _ _ _ _ _ _ _ hx
-
-#print axioms preparedClockCoefficient_definable
-#print axioms preparedStateScalingDomain
-#print axioms preparedStatePiece
-#print axioms preparedStatePiece_coordinate
-#print axioms preparedStatePiece_scalar_actual
 
 end Hilbert16.ScalarSubdivision

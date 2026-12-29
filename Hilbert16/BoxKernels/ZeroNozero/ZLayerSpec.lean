@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.BaseLayer.BaseKernel
 import Hilbert16.BoxKernels.BaseLayer.SmallBaseFlow
 /-!
@@ -363,10 +362,5 @@ theorem spec_base_realValue (t z : ℝ) (η : Space (k + 2)) :
   zBaseField_realValue L.factor L.bmax L.bmax_pos t z η
 
 end ZLayerData
-
-#print axioms zLayerField
-#print axioms zLayerField_realValue
-#print axioms zBaseField_realValue
-#print axioms ZLayerData.spec
 
 end Hilbert16.BoxKernels

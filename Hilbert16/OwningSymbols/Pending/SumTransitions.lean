@@ -1,45 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.SummandRequests
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
 import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
+import Hilbert16.OwningSymbols.NeedCeiling
 /-!
 # Transitions of sum tails
 
@@ -212,26 +177,6 @@ private theorem weighted_child_jet_norm_le_of_bound
       exact hterm qp hqp)
   simpa only [List.length_map, wordSplits_card, Nat.cast_pow, Nat.cast_ofNat, mul_assoc]
     using h
-
-private lemma outputSourceTerm_mem_summandTruncation
-    (V₁ V₂ : PacketAtlas Tag F n b) (t : TransitionRequest m) {a : ℝ}
-    (ha : a ∈ (sourcePrefixTruncation (addPacketTrees V₁.tree V₂.tree)
-      t.sign t.band t.prefixValues t.budget).terms)
-    (hchild : a ∈ V₁.tree.children t.sign t.band t.prefixValues) :
-    a ∈ (sourcePrefixTruncation V₁.tree t.sign t.band t.prefixValues
-      (summandBudget t.budget)).terms := by
-  have hout := ((sourcePrefixTruncation (addPacketTrees V₁.tree V₂.tree)
-    t.sign t.band t.prefixValues t.budget).exact_terms a).mp ha
-  have hcutOut : (sourcePrefixTruncation (addPacketTrees V₁.tree V₂.tree)
-      t.sign t.band t.prefixValues t.budget).cutoff = summandBudget t.budget := by
-    simp [sourcePrefixTruncation, summandBudget]
-  rw [(sourcePrefixTruncation V₁.tree t.sign t.band t.prefixValues
-    (summandBudget t.budget)).exact_terms]
-  refine ⟨hchild, ?_⟩
-  rw [hcutOut] at hout
-  exact lt_trans hout.2
-    (sourcePrefixTruncation V₁.tree t.sign t.band t.prefixValues
-      (summandBudget t.budget)).deeper
 
 private lemma summandTruncation_mem_sumSourceChildren
     (V₁ V₂ V : PacketAtlas Tag F n b) (t : TransitionRequest m) {a : ℝ}
@@ -2366,37 +2311,6 @@ theorem sumTransitions_canonical_backstep :
   intro a ha
   exact ((τ.exact_terms a).mp ha).2
 
-/-- Project the transition estimate for the fixed finite request.
-Source: 04-calculus.tex:245–313. -/
-theorem sumTransitions_with_canonical_exists :
-    ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (hR : PrefixTailRequest p π R)
-        {W : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-        (B : DifferentiatedPacketBounds A E)
-        (L₁ : ∀ a, TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas (E a))
-        (L₂ : ∀ a, TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas (E a))
-        (Ls : ∀ a, TailEvalOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) (E a)),
-        (∀ a, SumEvalSpec (L₁ a) (L₂ a) (Ls a)) →
-        TailBoundsOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas A E B L₁ →
-        TailBoundsOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas A E B L₂ →
-        ∀ K : ℝ, PacketLabelGrowth A E (sumLeafDemand T₁ T₂ R hR) K →
-          TailLabelGrowth (summandRequest T₁.atlas T₂.atlas R) (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas A L₁
-            (T₁.growth (summandRequest T₁.atlas T₂.atlas R) K) →
-          TailLabelGrowth (summandRequest T₁.atlas T₂.atlas R) (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas A L₂
-            (T₂.growth (summandRequest T₁.atlas T₂.atlas R) K) →
-          need R K ≤ R.minimumSideWeight →
-          (sumLeafDemand T₁ T₂ R hR).Refines W →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (tailRequested p π R).transitions,
-              { tr : TailTransitionOn (tailRequested p π R)
-                  (sumAtlas T₁.atlas T₂.atlas) A E Ls t H K' //
-                tr.truncation = sourcePrefixTruncation (sumAtlas T₁.atlas T₂.atlas).tree
-                  t.sign t.band t.prefixValues t.budget }) := by
-  obtain ⟨need, raised, _, -, transitions⟩ := sumTransitions_canonical_backstep T₁ T₂
-  exact ⟨need, raised, transitions⟩
-
 /-- The sum transition estimate obtained by forgetting only the stored canonical
 truncation identity. Source: 04-calculus.tex:280–313. -/
 theorem sumTransitions_backstep :
@@ -2431,34 +2345,6 @@ theorem sumTransitions_backstep :
   obtain ⟨H, hH, K', ⟨tr⟩⟩ := supply R hR A E B L₁ L₂ Ls hSum
     TB₁ TB₂ K hK hG₁ hG₂ hside hW
   exact ⟨H, hH, K', ⟨fun t ht => (tr t ht).val⟩⟩
-
-/-- Project the transition estimate for the fixed finite request.
-Source: 04-calculus.tex:245–313. -/
-theorem sumTransitions_exists :
-    ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (hR : PrefixTailRequest p π R)
-        {W : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-        (B : DifferentiatedPacketBounds A E)
-        (L₁ : ∀ a, TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas (E a))
-        (L₂ : ∀ a, TailEvalOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas (E a))
-        (Ls : ∀ a, TailEvalOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) (E a)),
-        (∀ a, SumEvalSpec (L₁ a) (L₂ a) (Ls a)) →
-        TailBoundsOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas A E B L₁ →
-        TailBoundsOn (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas A E B L₂ →
-        ∀ K : ℝ, PacketLabelGrowth A E (sumLeafDemand T₁ T₂ R hR) K →
-          TailLabelGrowth (summandRequest T₁.atlas T₂.atlas R) (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₁.atlas A L₁
-            (T₁.growth (summandRequest T₁.atlas T₂.atlas R) K) →
-          TailLabelGrowth (summandRequest T₁.atlas T₂.atlas R) (tailRequested p π (summandRequest T₁.atlas T₂.atlas R)) T₂.atlas A L₂
-            (T₂.growth (summandRequest T₁.atlas T₂.atlas R) K) →
-          need R K ≤ R.minimumSideWeight →
-          (sumLeafDemand T₁ T₂ R hR).Refines W →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (tailRequested p π R).transitions,
-              TailTransitionOn (tailRequested p π R) (sumAtlas T₁.atlas T₂.atlas) A E Ls t H K') := by
-  obtain ⟨need, raised, _, -, transitions⟩ := sumTransitions_backstep T₁ T₂
-  exact ⟨need, raised, transitions⟩
 
 end
 

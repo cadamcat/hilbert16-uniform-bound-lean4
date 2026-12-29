@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Hilbert16.Preparation.Germs
-import Hilbert16.Preparation.Statements
 /-!
 # The local ring of real analytic germs
 
@@ -22,17 +21,6 @@ def analyticGermConst (n : ℕ) : ℝ →+* AnalyticGerm n where
 @[simp]
 theorem analyticGermValue_const (n : ℕ) (c : ℝ) :
     analyticGermValue n (analyticGermConst n c) = c := rfl
-
-/-- Evaluation is a retraction of the constant embedding. -/
-theorem analyticGermValue_comp_const (n : ℕ) :
-    (analyticGermValue n).comp (analyticGermConst n) = RingHom.id ℝ := by
-  ext
-  rfl
-
-theorem analyticGermConst_injective (n : ℕ) :
-    Function.Injective (analyticGermConst n) :=
-  (show Function.LeftInverse (analyticGermValue n) (analyticGermConst n)
-    from fun _ => rfl).injective
 
 theorem analyticGermValue_surjective (n : ℕ) :
     Function.Surjective (analyticGermValue n) :=

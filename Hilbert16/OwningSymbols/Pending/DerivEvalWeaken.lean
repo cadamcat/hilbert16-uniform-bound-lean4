@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivAtlasDef
 import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.PrefixLabels
+import Hilbert16.OwningSymbols.DerivAtlasDef
 /-!
 # Derivative tail evaluations have the domains of the tail and symbol evaluations
 

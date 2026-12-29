@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-!
 # Triangular real scales from ordinary backgrounds
 

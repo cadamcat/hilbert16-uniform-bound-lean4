@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.ContactAnalyticFields
-import Hilbert16.TerminalModels.ContactBoxFactor
-import Hilbert16.TerminalModels.ContactBoxScalar
-import Hilbert16.TerminalModels.ContactChartBoxes
 import Hilbert16.TerminalModels.ContactEulerFields
-import Hilbert16.TerminalModels.ContactFactorRooms
+import Hilbert16.TerminalModels.ContactChartBoxes
 import Hilbert16.TerminalModels.RescaledRootFields
 import Hilbert16.TerminalModels.RootChartCover
 /-! # The contact chart factor in terms of the original factor

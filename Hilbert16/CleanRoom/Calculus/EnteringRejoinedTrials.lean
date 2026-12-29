@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinAfter
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.GoodPhase
 /-! # Rejoining a controlled family at one prescribed angle
 
 Move each trial's start beyond its numerical preparations, and rejoin its
@@ -15,7 +10,6 @@ their representatives still come from the original controlled family.
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:91–124`;
 `04-calculus.tex:46–77,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -156,27 +150,5 @@ theorem exists_rejoined_trials_from (A : ControlledPacketTests F b R ι) (angula
     refine ⟨shapeStart i, ?_, fun sign u hu => ((shapeTail i).2.2.2.2.2.2 sign u hu).1⟩
     rw [shapeAngles i]
     simp
-
-/-- Rejoin a family at cuts strictly past the preparation columns. -/
-theorem exists_rejoined_trials_at_cuts (A : ControlledPacketTests F b R ι) (angular : A.InAngularRooms)
-    (p : Fin m) {ε : ℝ} (ε0 : 0 < ε) (angleSmall : ∀ i, 4 * ε ≤ (A.test i).geometry.epsilon p)
-    (s S : ι → ℝ) (start : ∀ i, (A.test i).geometry.commonStart ≤ s i) (cut : ∀ i, s i < S i)
-    (error : ∀ i u, s i < u → (A.test i).geometry.error.value u ≤ 1 / 100)
-    (fast : ∀ i u, s i < u → 2 ≤ (A.test i).path.rate p u ∧
-      4 * (A.test i).geometry.epsilon p ≤ (A.test i).path.rate p u)
-    (side : ∀ i sign u, s i < u →
-      (A.test i).path.rate p u * Real.cos (signedPhase (A.test i).geometry sign p p u (((A.test i).geometry.room sign p).side u)) ≤ ε / 4)
-    (bufferSmall : ∀ i sign u, s i < u → ((A.test i).geometry.room sign p).sideWidth u ≤
-      ε / (8 * ((A.test i).path.rate p u) ^ 2)) :
-    ∃ D : RejoinedTrialData A, D.family.InAngularRooms ∧
-      ∀ i, (D.geometry i).commonStart = S i ∧ (D.geometry i).epsilon p = ε ∧
-        ∀ sign u, S i < u →
-          ((D.geometry i).room sign p).collarWidth u = ε / (4 * ((A.test i).path.rate p u) ^ 2) := by
-  obtain ⟨D, rooms, _, _, _, _, collar⟩ := exists_rejoined_trials_from A angular p ε0 angleSmall s S start
-    (fun i => (cut i).le) (fun i => Or.inl (cut i)) error fast side bufferSmall
-  exact ⟨D, rooms, collar⟩
-
-#print axioms exists_rejoined_trials_from
-#print axioms exists_rejoined_trials_at_cuts
 
 end Hilbert16.CleanRoom

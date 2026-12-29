@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.DefectSources
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.GraphFactorRegions
 import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.GraphFactorRegions
 /-! # Losses at cutoff sources from growth alone
 
 When all sources of a scalar are cutoffs, with costs at least those of the admitted cutoffs of their band, the losses of
@@ -24,7 +10,6 @@ every scalar on the same family follow from its growth: far out the scales of al
 against the costs, and the normalizations are exponentials of the scales. No formula of the scalar is used.
 Source: `03-separation.tex:174–205`; `04-calculus.tex:46–77,115–122,407–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -239,9 +224,5 @@ theorem exists_own_losses {K : PacketCore Tag F n b} {E : ∀ i, PacketEvaluatio
     join_normalization_loss := fun src j h => (no src h).elim
     later_join_normalization_loss := fun src j h => (no src h).elim
     join_factor_loss := fun src j h => (no src h).elim }
-
-#print axioms exists_factor_losses
-#print axioms exists_cross_losses
-#print axioms exists_own_losses
 
 end Hilbert16.CleanRoom.ScaleLoss

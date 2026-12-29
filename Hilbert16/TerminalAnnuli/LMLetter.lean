@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LGBase
 import Hilbert16.TerminalAnnuli.LGLetter
-import Hilbert16.TerminalAnnuli.LMData
-import Hilbert16.TerminalAnnuli.LMGraph
 import Hilbert16.TerminalAnnuli.LMSys
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LitSystem
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ShortDom
-import Hilbert16.TerminalAnnuli.ShortGraph
 /-!
 # Letter expression data with three auxiliary stages
 
@@ -338,7 +319,5 @@ def lmData : LetterExprData L where
 
 /-- The terminal letter system of the letter. -/
 def lmSystem : TerminalLetterSystem L := (lmData L0 hu i j nb nc nd na ι I).toSystem
-
-#print axioms lmSystem
 
 end Hilbert16.TerminalAnnuli

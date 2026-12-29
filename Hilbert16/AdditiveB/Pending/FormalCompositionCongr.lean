@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveB.FormalDefs
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 /-! # The ring composition coefficient of a degree uses only lower coefficients -/
 
 noncomputable section

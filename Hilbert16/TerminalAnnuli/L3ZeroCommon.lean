@@ -1,33 +1,5 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerSubarc
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3LayerZero
-import Hilbert16.TerminalAnnuli.L3PathCalc
 import Hilbert16.TerminalAnnuli.L3PathLinks
-import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3ShiftDeriv
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Common facts for vanishing of straightened letters
 
@@ -141,10 +113,5 @@ theorem l3_clock_links (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     ampF V eL eR
   exact ⟨by rw [hΘL0, (C.identity V hV i eL hL hdomL).1],
     by rw [hΘR0, (C.identity V hV j eR hR hdomR).1]⟩
-
-#print axioms kappa_facts
-#print axioms L3Setup.bAt_ge
-#print axioms L3Setup.field_zero_one
-#print axioms l3_clock_links
 
 end Hilbert16.TerminalAnnuli

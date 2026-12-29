@@ -1,40 +1,14 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionPacket
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.FrameMaps.LiteralOrdinarySourcePreparation
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameParts
 import Hilbert16.RawPackets.AtomicMapPreparationSources
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.BoundedCallAtomFrame
-import Hilbert16.RawPackets.Pending.OrdinaryAnalyticAtomFrame
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Mapped ordinary atoms with their actual ordinary representative cores -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets.AtomicMapPreparation
@@ -113,8 +87,5 @@ theorem boundedCallAtom_literalSource (i : Fin A.count) (j : Fin T.callCount)
   exact ⟨Z, .boundedCall hj ⟨Z.map.val, rfl, scale, pullbacks, arguments, analytic, id, room,
     openRoom, argsInRoom, extension, analyticExtension, extensionEq, D, g, dom, formula,
     openD, analyticG, U, V, openU, hU, analyticV, real, fieldRoom, hf, receipt⟩, I, core⟩
-
-#print axioms ordinaryAnalyticAtom_literalSource
-#print axioms boundedCallAtom_literalSource
 
 end Hilbert16.RawPackets.AtomicMapPreparation

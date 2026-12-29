@@ -1,37 +1,9 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveA.Pending.FlagEvaluationSeries
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.Pending.CoefficientProduct
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoeff
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoordinate
 import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationOrdinary
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.PolynomialCoefficient
-import Hilbert16.OneRateLayers.Pending.SeriesCoefficient
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.OneRateLayers.Pending.FlagEvaluationAdd
+import Hilbert16.OneRateLayers.Pending.FlagEvaluationCoordinate
 /-!
 # Germ and flag-evaluation algebra for the terminal identity
 
@@ -391,35 +363,6 @@ theorem teTaylor_sum {p : ℕ} {ι : Type*} (s : Finset ι)
       rw [Finset.sum_insert ha]
     rw [hfun, teTaylor_add _ _ y β (hf a (Finset.mem_insert_self a s)) hs,
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi), Finset.sum_insert ha]
-
-theorem teTaylor_analytic {p : ℕ} {s : ℝ} {W : Set (ComplexSpace n)}
-    {f : (Fin p → ℂ) × ComplexSpace n → ℂ} (hs : 0 < s)
-    (hf : AnalyticOnNhd ℂ f (Metric.ball 0 s ×ˢ W)) (hbW : complexify b ∈ W)
-    (β : Fin p → ℕ) :
-    AnalyticAt ℝ (fun t : Space n => smallTaylorCoeff f (0, complexify t) β) b := by
-  have hD : AnalyticAt ℂ (iteratedFDeriv ℂ (multiIndexList β).length f) (0, complexify b) :=
-    (hf.iteratedFDeriv (multiIndexList β).length) (0, complexify b)
-      ⟨Metric.mem_ball_self hs, hbW⟩
-  have hL : AnalyticAt ℂ (fun z => smallTaylorCoeff f z β) (0, complexify b) :=
-    (((ContinuousMultilinearMap.apply ℂ (fun _ : Fin (multiIndexList β).length =>
-        (Fin p → ℂ) × ComplexSpace n) ℂ
-        (fun r => ((Pi.single ((multiIndexList β).get r) 1 : Fin p → ℂ),
-          (0 : ComplexSpace n)))).analyticAt _).comp hD).div_const
-  let Φ : Space n →L[ℝ] (Fin p → ℂ) × ComplexSpace n :=
-    (ContinuousLinearMap.inr ℝ (Fin p → ℂ) (ComplexSpace n)).comp (teComplexifyCLM n)
-  have hΦ : ∀ t : Space n, Φ t = (0, complexify t) := by
-    intro t
-    refine Prod.ext rfl ?_
-    simp [Φ, teComplexifyCLM_apply]
-  have hΦb : AnalyticAt ℝ (fun z => smallTaylorCoeff f z β) (Φ b) := by
-    rw [hΦ b]
-    exact hL.restrictScalars
-  have key : (fun t : Space n => smallTaylorCoeff f (0, complexify t) β) =
-      (fun z => smallTaylorCoeff f z β) ∘ Φ := by
-    funext t
-    rw [Function.comp_apply, hΦ t]
-  rw [key]
-  exact hΦb.comp (Φ.analyticAt b)
 
 /-- Taylor coefficients at a point depend only on the function near the point. -/
 theorem teTaylor_congr {p : ℕ} {f g : (Fin p → ℂ) × ComplexSpace n → ℂ}
@@ -937,13 +880,6 @@ theorem teMatches_last_iff (P : FlagPresentation E) (α : Space m) (β : Fin P.c
     have hl := congrFun h l
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hl
     simpa using hl
-
-theorem teFiber_finite (P : FlagPresentation E) (μ : FlagExponent m) :
-    {β : Fin P.count → ℕ | P.productExponent β = μ}.Finite := by
-  refine (P.matches_finite m le_rfl (exponentCoordinates m μ)).subset ?_
-  intro β hβ
-  rw [Set.mem_setOf_eq, teMatches_last_iff, exponentOfCoordinates_coordinates]
-  exact hβ
 
 private theorem teEval_plf (P : FlagPresentation E)
     (h : (Fin P.count → ℂ) × ComplexSpace n → ℂ) :

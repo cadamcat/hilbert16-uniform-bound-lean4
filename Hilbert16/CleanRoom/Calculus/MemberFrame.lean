@@ -1,31 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
 import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The law of a list read at one of its members
 
 The members of a list share the background atlas, the backgrounds, the logarithms, the real lift and the free domain of
@@ -37,7 +16,6 @@ the frame with the same lifts. So the law of a list passes to the frame of a mem
 members (`FiniteListLaw.toMember`, `ListedLaw.toMember`).
 Source: `03-separation.tex:78–112,1211–1287`; `04-calculus.tex:34–77,223–241,280–313,663–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -188,37 +166,6 @@ theorem ListedLaw.toMember {L : Fin v → FrameAtom C} (h : ListedLaw C L) (p : 
 
 namespace ReserveDraft
 
-/-- Keep the earlier reference and literal answer over the frame of a listed member. -/
-def PreparedListAnswers.toMember {L : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ} (S : PreparedListAnswers V L G)
-    (P : FrameAtom C) (inside : P.core.realDomain ⊆ C.realDomain) :
-    PreparedListAnswers (V.toMember P inside) (fun e => (L e).toMember P) G where
-  Answer := S.Answer
-  working := S.working
-  On := S.On
-  on_subset := S.on_subset
-  cuts := S.cuts
-  cuts_canonical := S.cuts_canonical
-  ordinary := S.ordinary
-  fits := S.fits
-  initial := S.initial
-  later := S.later
-  later_bounded := S.later_bounded
-  good := S.good
-  reserve := S.reserve
-  reserve_nonnegative := S.reserve_nonnegative
-  reply a _ index on ι A angular carried seed marks δ hδ :=
-    (S.reply a index on ι A angular carried seed marks δ hδ).toMember
-
-#print axioms PreparedListAnswers.toMember
-
 end ReserveDraft
-
-#print axioms Hilbert16.Blueprint.PacketFlagEvaluation.ofMember
-#print axioms Hilbert16.CleanRoom.ServedChart.toMember
-#print axioms ListAnswers.toMember
-#print axioms RoomService.toMember
-#print axioms ReadsAtMarks.toMember
-#print axioms FiniteListLaw.toMember
-#print axioms ListedLaw.toMember
 
 end Hilbert16.CleanRoom.JointGrowth

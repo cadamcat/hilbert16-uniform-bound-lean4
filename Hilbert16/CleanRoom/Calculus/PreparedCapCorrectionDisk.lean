@@ -1,9 +1,6 @@
-import Hilbert16.CleanRoom.Calculus.PreparedEntireCapCorrection
 import Hilbert16.CleanRoom.Calculus.PreparedEntireCapRegimes
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskVariation
 /-! # The finite jet of a small cap increment on the child's disk -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -143,9 +140,5 @@ theorem preparedCapCorrection_jet_of_paid_radius {L : ℂ → ℂ} {center z : �
   rw [div_eq_mul_inv, ← inv_pow, inverse, mul_pow, ← pow_mul]
   have pay := mul_le_mul_of_nonneg_right pays xNonnegative
   linarith only [pay]
-
-#print axioms preparedCap_polylog_mul_exp_le_one
-#print axioms preparedCapCorrection_control_on_disk
-#print axioms preparedCapCorrection_jet_of_paid_radius
 
 end Hilbert16.CleanRoom

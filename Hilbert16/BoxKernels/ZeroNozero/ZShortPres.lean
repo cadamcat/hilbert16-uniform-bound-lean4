@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
 import Hilbert16.BoxKernels.ZeroNozero.LogPath
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.ShortLetter
 /-!
 # Short logarithmic-clock letters of nozero boxes: presentations
 
@@ -142,7 +130,5 @@ def zShortPresentation : TerminalPresentation (lpDim L0 r k + 4) 0 where
   tied_identity := fun _ _ => by
     show _ = _ - 0
     rw [sub_zero]
-
-#print axioms zShortPresentation
 
 end Hilbert16.BoxKernels

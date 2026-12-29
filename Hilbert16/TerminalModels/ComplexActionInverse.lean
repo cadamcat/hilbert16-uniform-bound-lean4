@@ -101,8 +101,4 @@ theorem complexActionCoordinate_real (p : ℝ × ℝ) (hp : p ∈ boundedActionD
     (by simpa only [Set.mem_setOf_eq, Complex.ofReal_re] using hr.1)
   rw [hs.2, complexLogAction_real _ _ (lt_trans (by norm_num) hr.1), hr.2.1]
 
-#print axioms complex_action_local_root
-#print axioms analyticOnNhd_complexActionCoordinate
-#print axioms complexActionCoordinate_real
-
 end Hilbert16.TerminalModels

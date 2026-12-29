@@ -1,17 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentPolynomialJets
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryPolynomialJets
+import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentPolynomialJets
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.VertCalc
 /-! # The finite-order vertical jet step at a free node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -80,7 +73,5 @@ theorem initialFreeVertical_polynomial_step_exists {m k : ℕ} {F : FlagSignatur
     have bound : VJ N (|(1 : ℝ)| * Real.exp u) (L i) U :=
       VJ.congr openU same (vexp_jets (S := N) 1 u U)
     simpa only [abs_one, one_mul, real, pow_one] using bound
-
-#print axioms initialFreeVertical_polynomial_step_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

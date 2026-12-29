@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.LogComparisons
-import Hilbert16.FlagSequences.LogarithmInsertion
 /-!
 # Controlled dependent nodes during logarithmic refinement
 
@@ -85,10 +79,5 @@ def FreeResidualInsertion.controlled {m k n : ℕ} {F : FlagSignature m k}
           N, extension_heightBound_retained I.toFlagExtension hheight⟩
       · exact Or.inl ⟨i, hi, rfl⟩
     · exact (hj (I.new_free j hold)).elim
-
-#print axioms ControlledFlagExtension.refl
-#print axioms ControlledFlagExtension.restrict
-#print axioms ControlledFlagExtension.trans
-#print axioms FreeResidualInsertion.controlled
 
 end Hilbert16.FlagSequences

@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.AnalyticImplicit
 import Hilbert16.Flows.AnalyticReturn
 import Hilbert16.Rotation.LocalOrbits

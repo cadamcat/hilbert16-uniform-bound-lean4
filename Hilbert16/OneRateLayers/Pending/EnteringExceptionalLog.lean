@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Entering-exceptional constants are logarithmic in the preceding reference logarithm -/
 
 noncomputable section

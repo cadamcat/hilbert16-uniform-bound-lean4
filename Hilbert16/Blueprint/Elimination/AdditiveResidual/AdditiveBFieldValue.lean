@@ -1,9 +1,6 @@
 import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additiveBFieldValue`

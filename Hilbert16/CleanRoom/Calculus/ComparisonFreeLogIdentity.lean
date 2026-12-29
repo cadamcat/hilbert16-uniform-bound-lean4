@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 /-! # The common entire free path of two comparison tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,20 +43,5 @@ theorem GraphEvaluationFamily.freeLog_eq
     (B : GraphEvaluationFamily source oldFree A far) (i : ι) :
     (B.actual.test i).path.freeLog = (A.test i).path.freeLog :=
   FreePath.freeLog_eq_of_commonDomain _ _ (B.actual.free_rules i) (A.free_rules i) (B.free_log_eq i)
-
-/-- The identifying jets of a pair of served tests are exactly those of
-the original pair. Later starts do not change these comparisons.
-Source: `04-calculus.tex:223–231,927–939`. -/
-theorem GraphEvaluationFamily.jetEquivalent_iff
-    (B : GraphEvaluationFamily source oldFree A far)
-    (B' : GraphEvaluationFamily source' oldFree' A' far')
-    (i : ι) (i' : ι') (r : ℕ) (z : ℂ) :
-    TestsJetEquivalent r (B.actual.test i) (B'.actual.test i') z ↔
-      TestsJetEquivalent r (A.test i) (A'.test i') z := by
-  simp only [TestsJetEquivalent, B.freeLog_eq i, B'.freeLog_eq i', B.ordinary_eq i, B'.ordinary_eq i']
-
-#print axioms FreePath.freeLog_eq_of_commonDomain
-#print axioms GraphEvaluationFamily.freeLog_eq
-#print axioms GraphEvaluationFamily.jetEquivalent_iff
 
 end Hilbert16.CleanRoom

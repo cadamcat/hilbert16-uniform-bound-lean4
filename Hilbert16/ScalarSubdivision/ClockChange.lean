@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.SignedClock
 /-! # Physical scalar charts after a change of Euler center -/
 
@@ -110,8 +106,5 @@ theorem clockChangePiece_scalar (P : ScalarIdentityPiece A) (c : Space a → ℝ
       (q.1 - c p) / q.1 * P.scalar p q := by
   change clockChangeScalar P c σ p (signedClock (c p) σ q) = _
   rw [clockChangeScalar, signedClock_leftInverse (c p) hσ q, signedClock_multiplier _ hσ]
-
-#print axioms clockChangePiece
-#print axioms clockChangePiece_scalar
 
 end Hilbert16.ScalarSubdivision

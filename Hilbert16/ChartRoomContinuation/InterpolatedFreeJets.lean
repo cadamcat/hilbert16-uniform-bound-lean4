@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.RealBoundaryChain
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealCapJets
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
-import Hilbert16.Separation.BlockBoundary
 import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.FreeGapPaths
+import Hilbert16.FlagPaths.RealBoundaryChain
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
 /-! # Real jets at a retained free chart node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -133,7 +121,5 @@ theorem interpolatedPath_free_jets
       simpa only [pow_two] using jtop.mul jtop topPositive topPositive topSmooth topSmooth KtNonneg KtNonneg
     exact JetsAt.congr eq hu (sqJets.add_expGap (by nlinarith)
       (fun r => (topSmooth r).pow 2) inputPos)
-
-#print axioms interpolatedPath_free_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

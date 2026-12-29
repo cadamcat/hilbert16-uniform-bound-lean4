@@ -1,8 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComposition
 import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Absolute values and positive algebraic roots of definable functions -/
 
 noncomputable section
@@ -72,8 +68,5 @@ theorem globallySubanalyticOn_sqrt (hf : GloballySubanalyticOn B f)
     GloballySubanalyticOn B (fun x => Real.sqrt (f x)) := by
   simpa only [Real.sqrt_eq_rpow, Real.rpow_eq_pow, one_div, Nat.cast_ofNat] using
     globallySubanalyticOn_rpow_inv_nat 2 (by decide) hf hpos
-
-#print axioms globallySubanalyticOn_abs
-#print axioms globallySubanalyticOn_rpow_inv_nat
 
 end Hilbert16.ScalarSubdivision

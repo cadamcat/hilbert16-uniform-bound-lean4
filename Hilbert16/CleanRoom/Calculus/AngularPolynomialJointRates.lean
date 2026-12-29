@@ -1,44 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPolynomialSourceRates
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSourceLosses
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.InheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalRawSourceContract
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourceContractJoinRoom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourcePrecision
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ThresholdSources
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.CleanRoom.Calculus.AngularPolynomialSourceRates
 /-! # A joint polynomial preparation at a prescribed lower rate
 
 The actual joint source contract and the canonical cuts are used on
@@ -46,7 +7,6 @@ the same evaluated polynomial over the operand block.
 Source: 03-separation.tex:174–205; 04-calculus.tex:245–313,407–452.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -168,8 +128,5 @@ theorem polynomialBlock_withRates
   change r / 2 ≤ Q.sources.sourcePrecision
   rw [exactSource]
   exact div_le_div_of_nonneg_right (le_max_left _ _) (by norm_num)
-
-#print axioms preparation_with_sourceRate
-#print axioms polynomialBlock_withRates
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,44 +1,7 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ParametersBox
-import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.GeomProfileCongr
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualAnchorWide
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualCongr
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerDefs
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualAnchorWide
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.ResidualInnerPointMem
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
 /-! # The residual tails at the inner point and at the actual inner endpoint -/
 
 noncomputable section
@@ -48,24 +11,6 @@ namespace Hilbert16.AdditiveB
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 open Hilbert16.AdditiveA (additiveInnerRoom InnerValid chargeArguments chargePower)
 open scoped BigOperators
-
-/-- The numerator of `e D`, for a rational `e ≥ 0` whose denominator divides `D`, is the natural number `e D`. -/
-private lemma residualEntry_natCast_mul (e : ℚ) (D : ℕ) (hD : e.den ∣ D) (he : 0 ≤ e) :
-    (((e * (D : ℚ)).num.toNat : ℕ) : ℂ) = (e : ℂ) * (D : ℂ) := by
-  obtain ⟨m, rfl⟩ := hD
-  have h1 : e * ((e.den * m : ℕ) : ℚ) = ((e.num * (m : ℤ) : ℤ) : ℚ) := by
-    push_cast
-    rw [← mul_assoc, Rat.mul_den_eq_num]
-  have hnum : 0 ≤ e.num * (m : ℤ) := mul_nonneg (Rat.num_nonneg.mpr he) (by positivity)
-  have h2 : (((e * ((e.den * m : ℕ) : ℚ)).num.toNat : ℕ) : ℂ) =
-      ((e.num * (m : ℤ) : ℤ) : ℂ) := by
-    rw [h1, Rat.num_intCast]
-    exact_mod_cast Int.toNat_of_nonneg hnum
-  have h3 := congrArg (fun t : ℚ => (t : ℂ)) h1
-  push_cast at h3
-  rw [h2]
-  push_cast
-  exact h3.symm
 
 /-- Every slow denominator divides the common denominator of the model. -/
 private lemma residualEntry_denominator_dvd_slow (S : AdditiveBSpec) (j : Fin S.slow.count) :

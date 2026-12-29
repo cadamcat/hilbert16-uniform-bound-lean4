@@ -1,7 +1,6 @@
 import Mathlib.Topology.Order.Compact
 import Hilbert16.BoundaryPassages.Jordan
 import Hilbert16.BoundaryPassages.PassageGeometry
-import Hilbert16.Challenge
 /-! # Uniform side changes and oriented intersections -/
 
 noncomputable section
@@ -94,8 +93,5 @@ theorem uniform_exit_frontier_preimage_subsingleton {U : Set Plane} (hU : IsOpen
     (show -b ∈ (fun t : ℝ => -t) '' I ∩ (fun t => γ (-t)) ⁻¹' frontier U
       from ⟨⟨b, hb.1, rfl⟩, by simpa only [Set.mem_preimage, neg_neg] using hb.2⟩)
   exact neg_injective hab
-
-#print axioms uniform_entry_frontier_preimage_subsingleton
-#print axioms uniform_exit_frontier_preimage_subsingleton
 
 end Hilbert16.BoundaryPassages

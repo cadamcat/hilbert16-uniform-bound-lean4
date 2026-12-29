@@ -1,48 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.DerivativeItems
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolGrowth
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WordSymbolDemands
 import Hilbert16.CleanRoom.Calculus.WordSymbolGrowth
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RetainedTailHeld
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailSide
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSide
 /-! # Bounds for the owning symbols along a derivative word
 
@@ -51,7 +10,6 @@ has both growth and uniform coverage on the resulting evaluation, once the worki
 maps and the symbol. The side needs read the finite items and orders before the angular ceiling.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:245–313,356–402,513–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -204,41 +162,6 @@ theorem wordSymbol_germ_bound_on_preceding_fringe_at_rate
   rw [lifts, geometry] at estimate
   exact estimate
 
-/-- The unit exponent specializes the same owning-symbol read. -/
-theorem wordSymbol_germ_bound_on_preceding_fringe
-    (w : List (ComplexDerivativeSlot (n + k))) (slot : ComplexDerivativeSlot (n + k)) (l : Fin m)
-    {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A.threshold)
-    (R : PacketRequest m n k b) (tail : TailRequest l R) (guarded : TailUsesGuarded R)
-    (backstep : R.backstep = W.backstep) (sideEq : R.minimumSideWeight = W.minimumSideWeight)
-    (hW : (wordPrepared hm C D w ((wordSymbol hm C D w slot l).demand R tail)).Refines W)
-    {K : ℝ} (growth : PacketLabelGrowth A E (wordPrepared hm C D w ((wordSymbol hm C D w slot l).demand R tail)) K)
-    (sideWord : (wordEvaluationMap hm C D w).sideNeed ((wordSymbol hm C D w slot l).demand R tail) K ≤
-      W.minimumSideWeight)
-    (sideSymbol : (wordSymbol hm C D w slot l).sideNeed R
-      (wordGrowth hm C D w ((wordSymbol hm C D w slot l).demand R tail) K) ≤ W.minimumSideWeight)
-    (sideFringe : 2 * ((wordSymbol hm C D w slot l).growth R
-      (wordGrowth hm C D w ((wordSymbol hm C D w slot l).demand R tail) K) + 1) ≤ W.minimumSideWeight) :
-    ∃ (H : RateThreshold m) (M : ℝ), 0 ≤ M ∧ CommonFar A H ∧
-      ∀ i sign (j : Fin m) (hj : j.val + 1 < m) (α : Space (j.val + 1)),
-        (sign, (⟨(⟨j.val + 1, hj⟩ : Fin m).castSucc, α⟩ : PacketLabel m)) ∈ R.labels →
-        ∀ u ∈ R.derivatives, ∀ z, z ∈ ((A.test i).geometry.room sign j).fringe →
-        (A.test i).InWindow H z.re →
-        ‖germJet ((wordSymbol hm C D w slot l).atlas.raw sign ⟨(⟨j.val + 1, hj⟩ : Fin m).castSucc, α⟩)
-          ((E i).lift sign ⟨j.val + 1, hj⟩) ((A.test i).input z) u‖ ≤
-          M * Real.exp ((((A.test i).geometry.determination sign j).scale j z).re) := by
-  simpa only [one_mul] using
-    wordSymbol_germ_bound_on_preceding_fringe_at_rate hm C D w slot l A E B rates R tail guarded backstep sideEq
-      hW growth sideWord sideSymbol one_pos (by simpa only [div_one] using sideFringe)
-
 end Symbol
-
-#print axioms wordEvaluationMap_prepare
-#print axioms wordEvaluationMap_growth
-#print axioms retainedKept_sideBeforeCeiling
-#print axioms wordEvaluationMap_sideBeforeCeiling
-#print axioms wordSymbol_germ_bound_on_preceding_fringe_at_rate
-#print axioms wordSymbol_germ_bound_on_preceding_fringe
 
 end Hilbert16.CleanRoom.JointGrowth

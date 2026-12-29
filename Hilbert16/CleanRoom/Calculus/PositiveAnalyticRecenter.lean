@@ -1,7 +1,4 @@
 import Mathlib.Data.Nat.Choose.Sum
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 /-! # Re-centering a finite Taylor polynomial
 
@@ -12,7 +9,6 @@ sum of the Taylor polynomials of the derivatives at the scalar increment. The id
 any commutative algebra over the complex numbers.
 Source: `04-calculus.tex:280–306,632–647`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -321,9 +317,5 @@ theorem polyAlg_recenter (N : ℕ) {f : ComplexSpace s → ℂ} {y : ComplexSpac
   ring
 
 end Recenter
-
-#print axioms coordinateJet_perm_at
-#print axioms sum_colorings_add
-#print axioms polyAlg_recenter
 
 end Hilbert16.CleanRoom.PositiveAnalytic

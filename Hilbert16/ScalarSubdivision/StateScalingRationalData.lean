@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RescaledRational
 import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.ScalarSubdivision.StateScalingGeometry
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.RescaledRational
 /-! # Actual rational scalar data after state scaling -/
 
 noncomputable section
@@ -66,8 +61,5 @@ def RationalScalarData.stateScaling (R : RationalScalarData P M q)
     simpa only [stateScalingPiece_clockBasePoint, clockBasePoint_eq, Fin.init_snoc, Fin.snoc_last,
       stateScalingPiece, stateScalingCoordinate, Hilbert16.ScalarSubdivision.stateScaling,
       v, p, τ, u, γ] using h
-
-#print axioms stateScalingPiece_clockBasePoint
-#print axioms RationalScalarData.stateScaling
 
 end Hilbert16.ScalarSubdivision

@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ClockBall
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.DirectionalCauchy
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.GroupedJetBound
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.GroupedRemainder
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighNormalDomain
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.LowChargeCalculus
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RemainderIdentityDomain
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RemainderJetIdentity
-import Hilbert16.MixedLayers.Rooms
 /-! # The positive-cutoff separated expansion for every word -/
 
 noncomputable section

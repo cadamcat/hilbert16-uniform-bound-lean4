@@ -1,46 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.MovingCenterRationalData
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockRationalDisks
 import Hilbert16.ScalarSubdivision.PreparedInnerCore
+import Hilbert16.RegularSubdivision.Box.BoxRecursion
+import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
 import Hilbert16.ScalarSubdivision.PreparedInverseClockDomains
-import Hilbert16.ScalarSubdivision.PreparedPureScales
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.RationalAnalytic
 import Hilbert16.ScalarSubdivision.RationalClockCoefficientDefinability
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ReclockedRationalData
-import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.ShiftedPureStateScaling
-import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.ScalarSubdivision.StateScalingRationalData
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Rational scalar and pole-free disk data on prepared inner core pieces -/
 
 noncomputable section
@@ -272,13 +234,5 @@ theorem innerCoreRational_definable_reg {δ H : ℝ} (hH : 0 < H) (hroom : δ * 
   exact ⟨hR3.1.mono hbase_def hbase_sub, hR3.2.mono hbase_def hbase_sub⟩
 
 end ScalarBoxState_reg
-
-#print axioms PreparedFamily.clockScale_definableOn_reg
-#print axioms PreparedFamily.clockScale_logDeriv_definableOn_reg
-#print axioms preparedScaleCutoffBase_definable_reg
-#print axioms preparedInnerClockBase_definable_reg
-#print axioms ScalarBoxState_reg.innerCoreRationalData_reg
-#print axioms ScalarBoxState_reg.innerCoreDiskData_reg
-#print axioms ScalarBoxState_reg.innerCoreRational_definable_reg
 
 end Hilbert16.ScalarSubdivision

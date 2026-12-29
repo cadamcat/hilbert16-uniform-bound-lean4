@@ -1,37 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.BranchWindowJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.RoomBranchWindowJets
-import Hilbert16.CleanRoom.Calculus.RoomServing
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.SolvedVerticalFrameClass
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowHigherJetTrials
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
 /-! # The vertical comparison on a fixed neighborhood
 
 The ordinary interpolation trials and the range of the real branch
@@ -41,7 +10,6 @@ the side weight have to be chosen.
 Source: `03-separation.tex:91–112,142–147`,
 `04-calculus.tex:46–77,795–869,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,7 +62,5 @@ theorem WideSquare.commonVertical (X : WideSquare S V.toWideChart)
   exact exists_branchWindowJets_led X S.contextData.regime room B lead0
     (WindowServesRequestAt.raise (WindowServesStartsAt.requestAt (WindowServesRoomsAt.startsAt paid)) raised)
     taylorQ insideQ trialsS trialsG ρ0 ball₂ keep K (Nat.le_succ _) branch
-
-#print axioms WideSquare.commonVertical
 
 end Hilbert16.CleanRoom

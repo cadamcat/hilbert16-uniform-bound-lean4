@@ -1,20 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.PrefixBallInfiniteInner
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P1Defs
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.AdditiveA.Pending.PrefixBallInfiniteInner
 /-! # The replacement of the finite-anchor kernels by infinite-anchor jets -/
 
 noncomputable section

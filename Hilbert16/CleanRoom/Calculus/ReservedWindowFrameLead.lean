@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
+import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A common frame lead for finitely many reserved request classes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -64,24 +50,5 @@ theorem exists_reservedWindowFrameLead {Key : Type} (keys : Finset Key)
   have common : WindowServesRoomsAt C mark order power (room key) depth (orders key) W' side bound :=
     paid.raiseLead le Subset.rfl
   exact ⟨side, common, common.startsAt⟩
-
-/-- For the finite reserved keys a backstep chosen after the lead uses
-that very lead on the unchanged class.
-Source: `04-calculus.tex:46–77,199–202,223–241,795–855`. -/
-theorem exists_reservedWindowFrameLead_withBackstep {Key : Type} (keys : Finset Key)
-    (representative : Key → PacketRequest m n k b) (room : Key → Set (ComplexSpace n)) (orders : Key → ℕ)
-    (served : ∀ key ∈ keys, WindowServesRoomsWith C mark order power (room key) depth (orders key) (representative key)) :
-    ∃ lead : ℝ, 0 ≤ lead ∧ ∀ key ∈ keys, ∀ (back : ℝ) (longer : (representative key).backstep ≤ back),
-      ∃ side : ℝ, WindowServesStartsAt C mark order power (room key) (orders key)
-        ((representative key).withBackstep back longer) side lead := by
-  obtain ⟨lead, lead0, all⟩ := exists_reservedWindowFrameLead keys representative room orders served
-  refine ⟨lead, lead0, fun key here back longer => ?_⟩
-  obtain ⟨side, _, starts⟩ := all key here ((representative key).withBackstep back longer)
-    (sameBeforeCeiling_withBackstep (representative key) back longer) (fun _ => le_rfl)
-  exact ⟨side, starts⟩
-
-#print axioms WindowServesRoomsAt.raiseLead
-#print axioms exists_reservedWindowFrameLead
-#print axioms exists_reservedWindowFrameLead_withBackstep
 
 end Hilbert16.CleanRoom.JointGrowth

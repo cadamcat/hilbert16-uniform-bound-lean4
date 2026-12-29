@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.AuxiliaryInitialFormula
-import Hilbert16.ImplicitRoots.InterpolationFunctions
 /-! # Finite coefficient bound for the auxiliary correction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -67,7 +62,5 @@ theorem auxiliaryInterpolation_size_le
       rw [norm_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg nonnegative]
       dsimp [s]
       ring
-
-#print axioms auxiliaryInterpolation_size_le
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

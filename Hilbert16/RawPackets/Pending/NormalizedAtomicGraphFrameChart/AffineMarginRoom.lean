@@ -1,16 +1,11 @@
 import Mathlib.Topology.Order.Compact
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.LogRelations
 import Hilbert16.FlagSequences.SuffixAffine
 import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ChartUniformScales
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ProductRoom
-import Hilbert16.Separation.Flags
 /-! # Fixed ordinary rooms for affine clock margins -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

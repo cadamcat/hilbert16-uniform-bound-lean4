@@ -1,12 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 /-! # Reciprocal factors with small logarithmic derivatives -/
 
 noncomputable section
@@ -51,8 +45,5 @@ theorem reciprocal_correction_bounds (f : ℂ → ℂ) (u : ℂ) {δ : ℝ}
     have hsq : ‖(1 - f u)⁻¹‖ ^ 2 ≤ (4 : ℝ) := by
       exact (pow_le_pow_left₀ (norm_nonneg _) hnorm 2).trans_eq (by norm_num)
     exact (mul_le_mul hlog hsq (by positivity) hδ).trans_eq (by ring)
-
-#print axioms reciprocal_one_sub_norm_bound
-#print axioms reciprocal_correction_bounds
 
 end Hilbert16.ScalarSubdivision

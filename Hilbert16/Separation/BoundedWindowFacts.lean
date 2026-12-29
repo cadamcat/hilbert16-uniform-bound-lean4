@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GapPersistence
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
-import Hilbert16.Separation.TargetComparisons
 /-!
 Source-point facts for targets with bounded slope. A bounded drop of the outer
 logarithm by `D + log((1+r₀)/r₀)` confines the source to a short backward
@@ -686,7 +664,3 @@ theorem exists_bounded_central_slope_ratio_cutoff_lt_of_window (G : CoupledFamil
     _ ≤ _ := (Real.exp_le_exp.mpr hexpo).trans hcost
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_bounded_window_level
-#print axioms Hilbert16.Separation.exists_bounded_slope_ratio_cutoff_lt_of_window
-#print axioms Hilbert16.Separation.exists_bounded_central_slope_ratio_cutoff_lt_of_window

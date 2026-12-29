@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
 import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.Retest.FormalArray
 /-! # The transition lists of the coordinate core grow with the budget -/
 
 noncomputable section

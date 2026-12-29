@@ -1,27 +1,13 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.NormalTails
 import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.FactorRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
 import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.OwningSymbols.Pending.FactorRequestUnderPrefix
 /-! # The common prefixes of sum and product demands
 
 Source: 04-calculus.tex:245–268,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -79,8 +65,5 @@ theorem productLeafDemand_underPrefix (T₁ : PacketTailCore C D p π g)
   have all := requestUnderPrefix_unionReq
     (requestUnderPrefix_unionReq (tailRequested_underPrefix input root) firstDemand) secondDemand
   exact ⟨all.labels, all.uses, all.transitions⟩
-
-#print axioms sumLeafDemand_underPrefix
-#print axioms productLeafDemand_underPrefix
 
 end Hilbert16.OwningSymbols

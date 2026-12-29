@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.RawTerminal
 import Hilbert16.CleanRoom.Calculus.SheetPoints
 import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.Retest.FormalArray
 /-! # The common ordinary room of the terminal equations
 
 A compact ball at the limiting graph input pays the derivative
@@ -20,7 +10,6 @@ neighbourhood of the input germ into its interior.
 Source: `04-calculus.tex:675–687,889–906,1060–1084`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -58,7 +47,5 @@ theorem exists_solved_terminal_margin (L : OrdinaryImplicitLimit P) :
   obtain ⟨s, s0, fit⟩ := Metric.mem_nhds_iff.mp mem
   exact ⟨ρ, ball _ s, ρ0, isOpen_ball, mem_ball_self s0, fun t ht => fit ht,
     fun sign w hw => margin sign w (closedBall_subset_ball (half_lt_self r0) hw)⟩
-
-#print axioms exists_solved_terminal_margin
 
 end Hilbert16.CleanRoom.Series

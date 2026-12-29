@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxSetup
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxValues
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealAffine
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealBlockEnd
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
 /-!
 # Vertical control at dependent nodes
 -/
@@ -284,4 +264,3 @@ theorem cgood_dependent (hall : âˆ€ i, Good V S i) (hA : Saturated A) (hJ : 1 â‰
       _ = _ := by ring
 
 end Hilbert16.OneRateLayers.PathSupply.OnPath
-

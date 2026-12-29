@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastNormDefs
 import Hilbert16.MixedLayers.FastRoomGap
-import Hilbert16.MixedLayers.FastSeries
+import Hilbert16.MixedLayers.FastChartSeries
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
+import Hilbert16.MixedLayers.FastNormDefs
 /-! # Diagonal and compensated operators for inverse-slope coefficients -/
 
 noncomputable section

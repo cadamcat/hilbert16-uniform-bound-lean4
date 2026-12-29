@@ -114,17 +114,4 @@ theorem real_localHomeomorph_injOn_connectedComponent [T2Space X]
   obtain ⟨W, hW, hxW, hWi⟩ := real_localHomeomorph_exists_clopen_injective hf x
   exact hWi.mono (hW.connectedComponent_subset hxW)
 
-/-- A real local homeomorphism is injective on any preconnected subset of its
-Hausdorff domain, with no global connectedness assumption on the domain. -/
-theorem real_localHomeomorph_injOn_of_isPreconnected [T2Space X]
-    (hf : IsLocalHomeomorph f) {s : Set X} (hs : IsPreconnected s) : s.InjOn f := by
-  intro x hx y hy hxy
-  exact real_localHomeomorph_injOn_connectedComponent hf x
-    mem_connectedComponent (hs.subset_connectedComponent hx hy) hxy
-
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.real_localHomeomorph_injOn_union
-#print axioms Hilbert16.ProjectionCount.real_localHomeomorph_exists_clopen_injective
-#print axioms Hilbert16.ProjectionCount.real_localHomeomorph_injOn_connectedComponent
-#print axioms Hilbert16.ProjectionCount.real_localHomeomorph_injOn_of_isPreconnected

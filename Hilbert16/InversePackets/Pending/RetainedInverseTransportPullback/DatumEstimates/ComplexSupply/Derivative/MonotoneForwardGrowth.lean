@@ -1,35 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneAvailability
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
 /-! # Selected families and growth on monotone derivative plans
 
 Source: 03-separation.tex:91–112,1146–1166,1288–1299,1335–1374;
 04-calculus.tex:46–77,245–313,704–790.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.DerivativeMonotoneForward
@@ -159,13 +136,6 @@ theorem growthTransport_sameShape {gt : PacketRequest m n k b → ℝ → ℝ}
   obtain ⟨h1, h2⟩ := hinv L L' h
   rw [h1 (g (prep L)), hg (prep L) (prep L') h2]
 
-theorem requestedBackground_of_uses {L L' : PacketRequest m n k b}
-    (hu : L.domainUses = L'.domainUses) {sign : Bool} {j : Fin m} {α : Space j.val} {l : Fin m}
-    (h : RequestedBackgroundLabel L sign j α l) : RequestedBackgroundLabel L' sign j α l := by
-  unfold RequestedBackgroundLabel at h ⊢
-  rw [← hu]
-  exact h
-
 /-- Label growth at one constant passes to a request of the same shape. -/
 theorem labelGrowth_of_sameShape {Q : PacketCore Tag F n b}
     {R L L' : PacketRequest m n k b} {ι : Type}
@@ -250,6 +220,5 @@ theorem growthExtension_items_raised (D : PacketData C) (K : DerivativeConstruct
   rcases derivRaised_item_superset D K { R' with ordinary := ρ.ordinary } with ⟨hl, hu, ht, hd⟩
   rcases hL.refines with ⟨hl', -, hd', hu', -, -, ht', -, -, -, -, -, -, -⟩
   exact ⟨hl'.trans hl, fun u h => hu u (hu' u h), fun t h => ht t (ht' t h), hd'.trans hd⟩
-
 
 end Hilbert16.InversePackets.DatumEstimates.DerivativeMonotoneForward

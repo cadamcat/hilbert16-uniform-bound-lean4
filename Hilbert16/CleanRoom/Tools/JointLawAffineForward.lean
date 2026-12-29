@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
-import Hilbert16.OrdinaryPacketPackages.Affine.Bounds
-import Hilbert16.OrdinaryPacketPackages.Affine.Coefficients
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Data
 import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.DifferentiatedData
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Growth
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineSourceLoss
+import Hilbert16.CleanRoom.Calculus.UniformForwardData
+import Hilbert16.OrdinaryPacketPackages.Affine.Data
 /-! # Forward estimates for the datum of an affine ordinary change -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -126,10 +102,5 @@ theorem fullForwardDatum_affine (P : AffineDatumSource Tag F n b) (h : FullForwa
   obtain ⟨H, far, targets, losses⟩ := h.2 Q ι B covers rooms seeds caps ⟨taylorOld⟩
   exact ⟨withLogFloor H (logFloor O.family), commonFar_withLogFloor far _,
     pull_responseAtTargets L O targets, pull_responseSourceLosses L O losses⟩
-
-theorem fullForwardData_affine (P : RealPacketField Tag F n b) (h : FullForwardData P.data) :
-    FullForwardData (pullData b c L P) := fullForwardDatum_affine L (AffineDatumSource.ofReal P) h
-
-#print axioms fullForwardData_affine
 
 end Hilbert16.CleanRoom

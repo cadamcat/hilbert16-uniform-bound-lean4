@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.PathEstimateWitness
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
 import Hilbert16.Blueprint.Pending.AngularControlsSameGeometry
-import Hilbert16.Blueprint.Pending.AngularControlsSingleScale
-import Hilbert16.Blueprint.Systems
 /-! # Choosing common angular controls for transported packet families -/
 
 noncomputable section
@@ -36,16 +32,5 @@ def domainRestrictionAngularControls
     (buffer : ℕ) (buffer_bound : ∀ i, (tests' i).geometry.bufferPower ≤ buffer) :
     PacketFamilyAngularControls tests' :=
   Classical.choice (angularControls_domainRestriction tests tests' control path domains power power_bound buffer buffer_bound)
-
-/-- A one-scale family's positive entering-band floor is vacuous.
-Source: 02-flags.tex:793–805,824–834; 04-calculus.tex:46–70. -/
-def singleScaleAngularControls {n : ℕ} {b : Space n}
-    {R : PacketRequest 1 n 1 b} {ι : Type}
-    (tests : ι → PacketTest singleFreeSignature n b R)
-    (power : ℕ) (power_bound : ∀ i, (tests i).geometry.polylogPower ≤ power)
-    (buffer : ℕ) (buffer_bound : ∀ i, (tests i).geometry.bufferPower ≤ buffer) :
-    PacketFamilyAngularControls tests :=
-  Classical.choice (angularControls_singleScale tests power power_bound buffer buffer_bound)
-
 
 end Hilbert16.Blueprint

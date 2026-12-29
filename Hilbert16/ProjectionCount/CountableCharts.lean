@@ -1,7 +1,5 @@
 import Mathlib.Topology.Compactness.Lindelof
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.RegularLevelChart
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Countable charts for regular equation levels
 
@@ -84,5 +82,3 @@ theorem exists_countable_zero_level_charts {r n : ℕ} {U : Set (Space (r + n))}
   exact ⟨⟨i, hic⟩, hzi⟩
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.exists_countable_zero_level_charts

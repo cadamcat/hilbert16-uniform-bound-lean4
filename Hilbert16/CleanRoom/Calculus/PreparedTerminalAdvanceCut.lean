@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalChildCut
+import Hilbert16.CleanRoom.Calculus.TerminalTrackedAdvance
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalEarlierCut
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalPrefixCut
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedAdvance
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The selected prefix at the next prepared band
 
 Source: `03-separation.tex:91–112,142–172,1065–1116,1211–1287,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors
@@ -138,7 +111,5 @@ theorem advanceAtWorkingCut
     have h := rooms i sign j
     rw [tail.testField (fun t => (t.geometry.room sign j).domain), Nat.add_assoc] at h
     exact h
-
-#print axioms advanceAtWorkingCut
 
 end Hilbert16.CleanRoom.JointGrowth.PreparedTerminalSuccessors

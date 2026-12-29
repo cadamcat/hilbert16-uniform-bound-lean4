@@ -7,7 +7,6 @@ the bottom edge has the estimate from the transition. On the
 remaining circular arc the weight has strictly negative real part.
 Source: `03-separation.tex:959–1058`, `04-calculus.tex:407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -67,8 +66,5 @@ theorem fringeGauge_bound (pos : 0 < r) (near : ‖v - z‖ ≤ r)
   intro eq
   rw [eq, div_self pos.ne']
   nlinarith
-
-#print axioms fringeGauge_analytic
-#print axioms fringeGauge_bound
 
 end Hilbert16.CleanRoom.Route

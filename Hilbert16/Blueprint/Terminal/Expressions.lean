@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 /-!
 # Finite expressions in independent terminal kernels
 

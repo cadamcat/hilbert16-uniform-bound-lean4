@@ -1,13 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.GraphFreeInputs
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.EntireFreePath
 /-! # The real flag rates on a common comparison ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -74,33 +70,5 @@ theorem rateExpression_eqOn_ray (log : ∀ j, EqOn (P.referenceLog j) (Q.referen
 
 variable {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι}
   {oldSource : Set (Space (n + k))} {oldFree : Set (Space k)} {far : RateThreshold m}
-
-/-- On the served real ray inside the old source, the comparison and the reference
-give identical values for every named threshold, including anchor clocks.
-Source: `04-calculus.tex:46–77,795–811,839–855`. -/
-theorem GraphEvaluationFamily.ready_iff_on_actual_ray (B : GraphEvaluationFamily oldSource oldFree A far)
-    (i : ι) (source : ∀ u, (B.actual.test i).workingAnchor - W.backstep < u →
-      packetRealSourcePath (A.test i) u ∈ oldSource)
-    {u : ℝ} (onRay : (B.actual.test i).workingAnchor - W.backstep ≤ u) (H : RateThreshold m) :
-    H.Ready (B.actual.test i).path u ↔ H.Ready (A.test i).path u := by
-  have aStart := (B.actual.test i).path_backstep
-  have rStart := (A.test i).path_backstep.trans (B.reference_late i le_rfl)
-  have bg : EqOn (B.actual.test i).path.referenceBackground (A.test i).path.referenceBackground
-      (Ioi ((B.actual.test i).workingAnchor - W.backstep)) := fun v hv =>
-    B.real_background_eq i v (B.reference_late i hv.le) (source v hv)
-  have log := referenceLog_eqOn_ray aStart rStart (B.freeLog_eq_global i) bg
-  have same (e : RateExpression m) : e.eval (B.actual.test i).path u = e.eval (A.test i).path u :=
-    rateExpression_eqOn_ray log (B.free_anchor_eq i) e onRay
-  constructor
-  · intro h e he
-    rw [← same e.1]
-    exact h e he
-  · intro h e he
-    rw [same e.1]
-    exact h e he
-
-#print axioms referenceLog_eqOn_ray
-#print axioms rateExpression_eqOn_ray
-#print axioms GraphEvaluationFamily.ready_iff_on_actual_ray
 
 end Hilbert16.CleanRoom

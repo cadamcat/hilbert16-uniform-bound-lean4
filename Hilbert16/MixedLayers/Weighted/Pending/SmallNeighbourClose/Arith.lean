@@ -76,12 +76,6 @@ private theorem snba_poly_exp_bounded (U : ℝ) (hU : 0 ≤ U) (L N : ℕ) {a : 
             mul_le_mul_of_nonneg_left h8 h7
           _ = (1 + U) ^ N * 2 ^ (N + L) * (1 + (Nat.factorial (N + L) : ℝ) * (2 / a) ^ (N + L)) := by ring
 
-/-- The natural cast of a predecessor is at least the predecessor. -/
-private theorem snba_cast_sub_one (n : ℕ) : (n : ℝ) - 1 ≤ ((n - 1 : ℕ) : ℝ) := by
-  rcases Nat.eq_zero_or_pos n with h | h
-  · subst h; simp
-  · rw [Nat.cast_sub h]; simp
-
 /-- The leading-band absorption: for `t ≥ 1`, `Λ ≥ log 16` and a cost at most `B t K (K + Λ/ω)`, the omitted-charge
 factor `(6 e^{-Λ})^{⌊ε t⌋ + 2}` pays `t^L` and `exp (a · cost)`. Source: `08-mixed.tex:1032–1048,1185–1190`. -/
 theorem smallNeighbour_lead_arith (ε ω Kr Bc : ℝ) (L : ℕ) (hε : 0 < ε) (hω : 0 < ω) (hKr : 0 < Kr)

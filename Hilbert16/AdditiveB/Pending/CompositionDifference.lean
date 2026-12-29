@@ -1,14 +1,4 @@
 import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The linear majorant of a difference of two composition coefficients -/
 
 noncomputable section
@@ -530,28 +520,6 @@ private theorem finiteFastPolynomial_scaled_coeff {n : ℕ} (N : ℕ)
         (finiteFastPolynomial N c).coeff a * ∏ i, s i ^ a i := by
   intro a
   dsimp [finiteFastPolynomial]
-  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun μ _ => ?_
-  rw [MvPolynomial.coeff_monomial, MvPolynomial.coeff_monomial]
-  split_ifs with he
-  · have heq : (fun i => (μ i).val) = (fun i => a i) := by
-      ext i
-      have h2 := congrArg (fun f : Fin n →₀ ℕ => f i) he
-      rw [Finsupp.coe_equivFunOnFinite_symm] at h2
-      exact h2
-    congr 2
-    ext i
-    congr 1
-    exact congrFun heq i
-  · simp
-
-private theorem realFastPolynomial_scaled_coeff {n : ℕ} (N : ℕ)
-    (c : (Fin n → ℕ) → ℝ) (s : Fin n → ℝ) :
-    ∀ a : Fin n →₀ ℕ,
-      (realFastPolynomial N (fun ν => c ν * ∏ i, s i ^ ν i)).coeff a =
-        (realFastPolynomial N c).coeff a * ∏ i, s i ^ a i := by
-  intro a
-  dsimp [realFastPolynomial]
   rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun μ _ => ?_
   rw [MvPolynomial.coeff_monomial, MvPolynomial.coeff_monomial]

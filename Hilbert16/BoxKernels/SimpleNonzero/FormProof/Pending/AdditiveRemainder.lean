@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Basic
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Data
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Additive action step: `exists_additive_remainder`
 -/
@@ -38,7 +33,6 @@ namespace AdditiveProfile
 
 open Filter
 open scoped Topology
-
 
 /-- The uniform inverse radius. -/
 def diagExpRadius (R M L βmax : ℝ) : ℝ :=
@@ -606,7 +600,6 @@ theorem diag_exp_inverse {k s : ℕ} (β : Fin s → ℝ) (βmax : ℝ) (hβmax 
     rcases hΨspec (o, diagExpChange β h o X) hw with ⟨-, -, -, huniq, -, -⟩
     exact (huniq X hX rfl).symm
 
-
   · intro w hw hoReal hYReal
     exact (hΨspec w (by simpa [D, ρ] using hw)).2.2.2.2.2 hoReal hYReal
 
@@ -669,7 +662,6 @@ theorem lipschitz_of_bounded_ball {E : Type*} [NormedAddCommGroup E] [NormedSpac
       _ ≤ M + M := add_le_add (hM x hxb) (hM y hyb)
       _ = (4 * M / R) * (R / 2) := by field_simp; ring
       _ ≤ (4 * M / R) * ‖x - y‖ := mul_le_mul_of_nonneg_left hbig (by positivity)
-
 
 @[simp] theorem last_pack {k r : ℕ} (o : ComplexSpace k) (X : ComplexSpace r) (z : ℂ) :
     mkArgC o X z (Fin.last _) = z := by
@@ -747,12 +739,6 @@ theorem analyticAt_pack {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 theorem analyticAt_ord {k r : ℕ} (w : ComplexSpace (k + r + 1)) :
     AnalyticAt ℂ (argOrdC (k := k) (r := r)) w := by
-  apply AnalyticAt.pi
-  intro i
-  exact (ContinuousLinearMap.proj (R := ℂ) _).analyticAt w
-
-theorem analyticAt_prof {k r : ℕ} (w : ComplexSpace (k + r + 1)) :
-    AnalyticAt ℂ (argProfC (k := k) (r := r)) w := by
   apply AnalyticAt.pi
   intro i
   exact (ContinuousLinearMap.proj (R := ℂ) _).analyticAt w
@@ -1352,6 +1338,5 @@ theorem exists_additive_remainder (D : ℕ) (Q Λ : Finset ℚ)
     dsimp only [F]
     rw [hZeq, hp0, hWeq shift hshiftread, hWeq rest hrestread, hWeq L.bbar L.bbar_read]
     exact transport_identity L hlam0 pot rest shift hw hz₂ hX₂
-
 
 end Hilbert16.BoxKernels

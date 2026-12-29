@@ -1,7 +1,6 @@
 import Hilbert16.EliminationCenterPackages.Pending.TaylorBound
 /-! # The uniform Taylor bound from the scaled lower coefficients -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -51,7 +50,5 @@ theorem normalized_taylor_bound {f : ℝ → ℝ} {U : Set ℝ}
     _ = K * (∑ q ∈ Finset.range (p+1), B^q) * σ^p := by
       rw [Finset.sum_range_succ,← Finset.sum_mul,← Finset.mul_sum]
       ring
-
-#print axioms normalized_taylor_bound
 
 end Hilbert16.CleanRoom.VisibleCenter

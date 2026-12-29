@@ -1,23 +1,10 @@
 import Hilbert16.AnalyticOperations.TerminalCleanup.Pending.NegativeCoefficient
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.SelectedCleanup
-import Hilbert16.ExponentialMonomial.Pending.OrdinaryCoefficientRoomZero
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.RateFamily
 /-! # Vanishing of the actual negative children at the terminal band -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,8 +80,5 @@ theorem terminalNegativeChild_jet_eq_zero (positive : C.tree.array.IsPositive)
   | cons a rest =>
     exact Hilbert16.PacketCalculus.complexIndependentJet_const (a :: rest) 0 (T.input z)
       (List.cons_ne_nil _ _)
-
-#print axioms terminalNegativeChild_value_eq_zero
-#print axioms terminalNegativeChild_jet_eq_zero
 
 end Hilbert16.CleanRoom

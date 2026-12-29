@@ -52,6 +52,4 @@ theorem compact_state_profile_variation {n r : ℕ}
   have h := hOQ (show (q, (X, t)) ∈ O ×ˢ Q from ⟨hKO hq, hmem⟩)
   exact ⟨h.1.1, h.2⟩
 
-#print axioms compact_state_profile_variation
-
 end Hilbert16.ScalarSubdivision

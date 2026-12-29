@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.Units
 /-!
 # Uniform margins around the argument cube

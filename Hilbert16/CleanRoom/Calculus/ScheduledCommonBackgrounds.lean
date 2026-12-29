@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.RoomFamily
 import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SolvedSlotWindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
 /-! # The common background neighborhood at a solved slot
 
 Intersect the ordinary domain of the recut with the old neighborhood
@@ -33,7 +11,6 @@ once. Every order of the real branch then uses the same smaller
 ordinary room of the graph.
 Source: `04-calculus.tex:46–77,223–241,663–694,795–869,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -78,7 +55,5 @@ theorem commonBackgrounds (points : X.square.CommonPointReads)
   refine points.backgrounds squareRoom S.contextData.regime G.room G.wide Z source freeInside (fun x hx => ?_) squareBounds
   rw [slot.background x hx, X.context]
   rfl
-
-#print axioms commonBackgrounds
 
 end Hilbert16.CleanRoom.SheetGraph

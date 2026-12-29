@@ -1,33 +1,19 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Atom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.ContextSources
+import Hilbert16.FrameMaps.Pending.MapRecipe
 import Hilbert16.Blueprint.Matching.ReferenceCoverage
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FrameMaps.Pending.FramePolynomialFamily
-import Hilbert16.FrameMaps.Pending.LibraryCover
+import Hilbert16.FramePolynomial.RequestAvailability
 import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
+import Hilbert16.FrameMaps.Pending.MapEstimates
+import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Atom
+import Hilbert16.FrameMaps.Pending.KeepsJoins
+import Hilbert16.FramePolynomial.Pending.FramePolyRoom
+import Hilbert16.FramePolynomial.Pending.FramePolyEstimates
+import Hilbert16.FramePolynomial.Pending.FramePolyRecipe
+import Hilbert16.FrameMaps.Pending.ExtensionKeepsHeld
 /-!
 # Polynomial residuals on one atomic packet frame: the chart route
 
@@ -89,88 +75,6 @@ def frameLiteralTuple {s : ℕ} {coordinates : RealFlagCoordinates F n b}
   logarithm := fun i => (leaf i).logarithm
   lift := fun i => (leaf i).lift
   free_domain := fun i => (leaf i).free_domain
-
-/-- A real polynomial packet of literal leaves on the frame is a real field on the context chart
-with the same core, the same flag, a room inside the context's and the polynomial value (the
-argument of `polynomial_literal_packet`, for a frame polynomial packet).
-Source: 04-calculus.tex:245–354; 11-counting.tex:854–871. -/
-theorem frame_polynomial_literal_field {s : ℕ}
-    (coordinates : RealFlagCoordinates F n b)
-    (context : RealPacketField Tag F n b)
-    (context_flag : FieldFlagIdentity context coordinates)
-    (leaf : Fin s → FrameLiteralLeaf coordinates context)
-    (p : PacketPolynomial s) (hp : polynomialIsReal p)
-    (poly : FramePolynomialPacket (frameLiteralTuple leaf) p) :
-    ∃ Q : FrameLiteralLeaf coordinates context, Q.field.core = poly.core ∧
-      Q.field.core.realDomain ⊆ context.core.realDomain ∧
-      ∀ x ∈ Q.field.core.realDomain,
-        Q.field.value x =
-          polynomialRealEval p (fun i => (leaf i).field.value x) := by
-  classical
-  let tuple : PacketTuple context.core s := frameLiteralTuple leaf
-  let f : Space (n + k) → ℝ :=
-    fun x => polynomialRealEval p (fun i => (leaf i).field.value x)
-  have hargs : ∀ x (hx : x ∈ poly.core.realDomain),
-      (fun i => ((tuple.core i).realCentral x (poly.actual.input_room i hx)).value) =
-        fun i => ((leaf i).field.value x : ℂ) := by
-    intro x hx
-    funext i
-    exact (leaf i).field.actual x (poly.actual.input_room i hx)
-  have hfun_eq : ∀ x ∈ poly.core.realDomain, poly.core.realFunction x = (f x : ℂ) := by
-    intro x hx
-    rw [← poly.core.realFunction_identity x hx, poly.actual.real_identity x hx,
-      hargs x hx, polynomialRealEval_spec p hp]
-  have him : ∀ x ∈ poly.core.realDomain, (poly.core.realFunction x).im = 0 := by
-    intro x hx
-    rw [hfun_eq x hx]
-    simp
-  let Qfield : RealPacketField Tag F n b :=
-    RealPacketField.ofCore poly.core poly.data him
-  have hflag : FieldFlagIdentity Qfield coordinates := by
-    refine ⟨poly.actual.restriction.real_subset.trans context_flag.domain, ?_, ?_, ?_⟩
-    · intro x hx
-      funext i
-      have hxC : x ∈ context.core.realDomain := poly.actual.restriction.real_subset hx
-      have hlog := restriction_realLogarithm_eq poly.actual.restriction hx i
-      have hctx := congrFun (context_flag.scales x hxC) i
-      have hctxscale : context.scale x i =
-          Real.exp ((context.core.realLogarithm x hxC i).value.re) := by
-        simp only [RealPacketField.scale, dif_pos hxC]
-      rw [hctxscale] at hctx
-      have hQ : Qfield.scale x i =
-          Real.exp ((Qfield.core.realLogarithm x hx i).value.re) := by
-        simp only [RealPacketField.scale, dif_pos hx]
-      rw [hQ]
-      simp only [Qfield, RealPacketField.ofCore]
-      rw [hlog]
-      exact hctx
-    · intro x hx i
-      have hxC : x ∈ context.core.realDomain := poly.actual.restriction.real_subset hx
-      have hbg := restriction_realBackground_eq poly.actual.restriction hx i
-      simp only [Qfield, RealPacketField.ofCore]
-      rw [hbg]
-      exact context_flag.backgrounds x hxC i
-    · obtain ⟨R⟩ := packet_request_exists m n k b
-      exact PacketRestriction.reference_covered context_flag poly.actual.restriction R
-  refine ⟨{
-    field := Qfield
-    flag := hflag
-    backgroundAtlas := poly.actual.restriction.backgroundAtlas
-    background := poly.actual.restriction.background
-    logarithm := poly.actual.restriction.logarithm
-    lift := poly.actual.restriction.lift
-    free_domain := poly.free_domain
-  }, rfl, ?_, ?_⟩
-  · intro x hx
-    have hx' : x ∈ poly.core.realDomain := by
-      simpa [Qfield, RealPacketField.ofCore] using hx
-    exact poly.actual.restriction.real_subset hx'
-  intro x hx
-  have hx' : x ∈ poly.core.realDomain := by
-    simpa [Qfield, RealPacketField.ofCore] using hx
-  have hv := RealPacketField.ofCore_value (C := poly.core) (D := poly.data)
-    (real := him) hfun_eq hx'
-  simpa [Qfield, f] using hv
 
 end Literal
 

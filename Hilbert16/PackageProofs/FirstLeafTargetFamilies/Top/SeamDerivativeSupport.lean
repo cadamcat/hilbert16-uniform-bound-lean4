@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SeamDerivatives
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SeamValues
 /-!
 # Cutoff derivatives vanish away from the active transition
 

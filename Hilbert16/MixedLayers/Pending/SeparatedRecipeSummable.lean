@@ -1,47 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.ContourPieces
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Pending.RegimeFacts
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
 import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.MixedLayers.Pending.MixedChartPieces
 /-! # Summability of the separated recipe jets -/
 
 noncomputable section
@@ -85,15 +44,6 @@ private theorem sep_exponentOfCoordinates_sub (x y : Space m) :
       exponentOfCoordinates m x - exponentOfCoordinates m y := by
   rw [sub_eq_add_neg, sep_exponentOfCoordinates_add, sep_exponentOfCoordinates_neg,
     sub_eq_add_neg]
-
-private theorem sep_exponentOfCoordinates_nat_smul (q : ℕ) (x : Space m) :
-    exponentOfCoordinates m ((q : ℝ) • x) = q • exponentOfCoordinates m x := by
-  induction q with
-  | zero => simp [exponentOfCoordinates_zero]
-  | succ q ih =>
-      rw [Nat.cast_succ, add_smul, sep_exponentOfCoordinates_add, ih]
-      simp only [one_smul]
-      rw [← succ_nsmul]
 
 private theorem sep_coordinates_add (x y : FlagExponent m) :
     exponentCoordinates m (x + y) = exponentCoordinates m x + exponentCoordinates m y := by
@@ -1079,14 +1029,6 @@ private theorem sep_flagConstant_const_sub (x y : ℂ) :
   unfold flagConstant
   rw [← map_sub, sep_ordinaryGermAt_const_sub]
 
-private theorem sep_const_mul_single (c : ℂ) (g : FlagExponent m) (r : ComplexOrdinaryGerm b) :
-    flagConstant m (fun _ => c) * CoefficientArray.single g r =
-      CoefficientArray.single g (ordinaryGermAt b (fun _ => c) * r) := by
-  rw [show flagConstant m (fun _ => c) = CoefficientArray.single 0
-      (ordinaryGermAt b (fun _ => c)) by
-        simp [flagConstant, CoefficientArray.single_zero_exponent],
-    CoefficientArray.single_mul_single, zero_add]
-
 private theorem sep_formalClock_sub {r : ℕ} (primary : Fin r → PrimaryCombination D)
     (i j : Fin r) (c : ℝ) :
     formalClock D (ClockExpression.primary (primary := primary) i) -
@@ -1578,22 +1520,6 @@ private theorem sep_gapMainCost_decomp {S : MixedSpec} {c₀ : ℝ} (T : Ordered
   congr 1
   split_ifs <;> simp
 
-private theorem sep_optionPiece_nat {N : ℕ} (gapVal parentVal : ℕ) (child : Option (Fin N)) :
-    ∃ k : ℕ,
-      ((match child with
-        | none => if gapVal ≤ parentVal then (1 : ℚ) else (0 : ℚ)
-        | some i => if i.val < gapVal ∧ gapVal ≤ parentVal then (1 : ℚ) else (0 : ℚ)) : ℚ) =
-        (k : ℚ) := by
-  cases child with
-  | none =>
-      by_cases h : gapVal ≤ parentVal
-      · exact ⟨1, by simp [h]⟩
-      · exact ⟨0, by simp [h]⟩
-  | some i =>
-      by_cases h : i.val < gapVal ∧ gapVal ≤ parentVal
-      · exact ⟨1, by simp [h]⟩
-      · exact ⟨0, by simp [h]⟩
-
 private theorem sep_list_nat (l : List ℚ) (hl : ∀ a ∈ l, ∃ k : ℕ, a = (k : ℚ)) :
     ∃ k : ℕ, l.sum = (k : ℚ) := by
   induction l with
@@ -1603,18 +1529,6 @@ private theorem sep_list_nat (l : List ℚ) (hl : ∀ a ∈ l, ∃ k : ℕ, a = 
       obtain ⟨kt, ht⟩ := ih (fun b hb => hl b (List.mem_cons_of_mem _ hb))
       refine ⟨ka + kt, ?_⟩
       simp [ha, ht]
-
-private theorem sep_finset_nat {ι : Type*} (s : Finset ι) (f : ι → ℚ)
-    (hf : ∀ i ∈ s, ∃ k : ℕ, f i = (k : ℚ)) : ∃ k : ℕ, ∑ i ∈ s, f i = (k : ℚ) := by
-  classical
-  induction s using Finset.induction with
-  | empty => exact ⟨0, by simp⟩
-  | insert a s ha ih =>
-      obtain ⟨ka, hka⟩ := hf a (Finset.mem_insert_self a s)
-      obtain ⟨ks, hks⟩ := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-      refine ⟨ka + ks, ?_⟩
-      rw [Finset.sum_insert ha, hka, hks]
-      norm_cast
 
 private theorem sep_homogeneousCost_nat {S : MixedSpec} (T : OrderedMixedTree S)
     (g : Fin (T.eventCount + 1)) : ∃ k : ℕ, T.homogeneousCost g = (k : ℚ) := by
@@ -2530,20 +2444,6 @@ private theorem sep_ratioRay_fiber_finite (r : FlagExponent m) (hr : 0 < r)
     simp
   rw [← hset]
   exact hf
-
-private theorem sep_finite_tripleSum_fiber {I J L : Type*}
-    {A B C : Set (FlagExponent m)}
-    (hA : PrefixLeftFinite A) (hB : PrefixLeftFinite B) (hC : PrefixLeftFinite C)
-    (f : I → FlagExponent m) (g : J → FlagExponent m) (h : L → FlagExponent m)
-    (hf : ∀ i, f i ∈ A) (hg : ∀ j, g j ∈ B) (hh : ∀ l, h l ∈ C)
-    (hfi : ∀ x, {i | f i = x}.Finite) (hgj : ∀ x, {j | g j = x}.Finite)
-    (hhl : ∀ x, {l | h l = x}.Finite) (z : FlagExponent m) :
-    {p : (I × J) × L | f p.1.1 + g p.1.2 + h p.2 = z}.Finite := by
-  let fg : I × J → FlagExponent m := fun p => f p.1 + g p.2
-  have hfg : ∀ p, fg p ∈ A + B := fun p => ⟨f p.1, hf p.1, g p.2, hg p.2, rfl⟩
-  have hfgfiber : ∀ x, {p : I × J | fg p = x}.Finite := fun x =>
-    sep_finite_pairSum_fiber hA.isPWO hB.isPWO f g hf hg hfi hgj x
-  exact sep_finite_pairSum_fiber (hA.add hB).isPWO hC.isPWO fg h hfg hh hfgfiber hhl z
 
 private theorem sep_prefixLeftFinite_chargeSlices {α : Type*} :
     ∀ {m : ℕ} (i : Fin m) (I : Set α) (head : α → ℝ)

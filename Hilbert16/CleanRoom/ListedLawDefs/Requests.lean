@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Requests which pay a finite request
 
@@ -7,7 +6,6 @@ The payment of a finite request by a chosen request (`PaysFiniteRequest`), which
 (`Hilbert16.CleanRoom.JointLaw`) and the law of a list both read; the theorems about it stay with the joint law.
 Source: `03-separation.tex:91–112,142–172,191–204`; `04-calculus.tex:34–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

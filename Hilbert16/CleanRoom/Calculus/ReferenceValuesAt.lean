@@ -8,7 +8,6 @@ column have the same real logarithms and rates there.
 Source: `02-flags.tex:338–364,735–747`; `04-calculus.tex:795–803`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -56,7 +55,5 @@ theorem FreePath.log_rate_eq_at {P Q : FreePath F} (free : Q.freeLog = P.freeLog
           Hilbert16.PackageProofs.BackgroundSensitivity.rate_eq_of_dependent P node hP, slope i]
         exact congrArg (· + _) (Finset.sum_congr rfl fun l _ => rateTerm l)
   exact fun i => key _ i rfl
-
-#print axioms FreePath.log_rate_eq_at
 
 end Hilbert16.CleanRoom

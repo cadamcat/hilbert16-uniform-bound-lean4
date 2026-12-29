@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.ColumnPoints
 import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Normalization of tails
 
@@ -310,11 +289,6 @@ private def pathTree (T : PacketTree m n b) (p : Fin m) (π : Space p.val)
   array := T.array
   absent_leaf := pathTree_absent_leaf T p π hsupp
 
-private theorem pathTree_array (T : PacketTree m n b) (p : Fin m) (π : Space p.val)
-    (hsupp : ∀ sign ν, (T.array sign).coeff ν ≠ 0 →
-      ∀ (j : Fin m) (hj : j.val < p.val), exponentCoordinates m ν j = π ⟨j.val, hj⟩) :
-    (pathTree T p π hsupp).array = T.array := rfl
-
 private theorem pathTree_children (T : PacketTree m n b) (p : Fin m) (π : Space p.val)
     (hsupp : ∀ sign ν, (T.array sign).coeff ν ≠ 0 →
       ∀ (j : Fin m) (hj : j.val < p.val), exponentCoordinates m ν j = π ⟨j.val, hj⟩)
@@ -365,16 +339,6 @@ private theorem pathCoefficient_on {V : PacketAtlas Tag F n b} {p : Fin m}
       ∀ (j : Fin m) (hj : j.val < p.val), exponentCoordinates m ν j = π ⟨j.val, hj⟩}
     {sign : Bool} {ν : Space m} (h : OnPrefixPath p π (PacketLabel.leaf m ν)) :
     pathCoefficient V p π hsupp sign ν = V.coefficient sign ν := by
-  classical
-  simp only [pathCoefficient]
-  rw [dite_eq_left h]
-
-private theorem pathCoefficient_value_on {V : PacketAtlas Tag F n b} {p : Fin m}
-    {π : Space p.val}
-    {hsupp : ∀ sign ν, (V.tree.array sign).coeff ν ≠ 0 →
-      ∀ (j : Fin m) (hj : j.val < p.val), exponentCoordinates m ν j = π ⟨j.val, hj⟩}
-    {sign : Bool} {ν : Space m} (h : OnPrefixPath p π (PacketLabel.leaf m ν)) :
-    (pathCoefficient V p π hsupp sign ν).value = (V.coefficient sign ν).value := by
   classical
   simp only [pathCoefficient]
   rw [dite_eq_left h]
@@ -861,7 +825,6 @@ private theorem normalSources_off {C : PacketCore Tag F n b} {D : PacketData C} 
   unfold normalSources
   rw [dif_neg hp]
 
-
 private theorem onPrefixPath_self {p : Fin m} {π : Space p.val} :
     OnPrefixPath p π ⟨p.castSucc, π⟩ := by
   intro l _
@@ -1282,46 +1245,6 @@ theorem normalTailBoundsOf_source_index {C : PacketCore Tag F n b} {D : PacketDa
     subst U
     exact fun q => Fin.elim0 q
 
-/-- The entire source function is inherited on the prefix path. -/
-theorem normalTailBoundsOf_sources_on {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g : Bool → LiftedFunction Tag (n + k)} (T : PacketTailCore C D p π g)
-    {R : PacketRequest m n k b} (hR : PrefixTailRequest p π R) {W : PacketRequest m n k b}
-    (hW : (T.demand R hR).Refines W) {ι : Type} (A : ControlledPacketTests F b W ι)
-    (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (TB : TailBoundsOn (tailRequested p π R) T.atlas A E B
-      (fun a => T.evaluate R hR W hW (A.test a) (E a)))
-    (i : ι) (sign : Bool) (j : Fin m) (α : Space j.val)
-    (hα : (tailRequested p π R).RequestedMainLabel sign ⟨j.castSucc, α⟩)
-    (word : List (ComplexDerivativeSlot (n + k)))
-    (hw : word ∈ (tailRequested p π R).derivatives) (direction : DefectDirection (n + k))
-    (hp : OnPrefixPath p π ⟨j.castSucc, α⟩) :
-    ((normalTailBoundsOf T hR hW A E B TB).sources i sign j α hα word hw direction).count =
-        (TB.sources i sign j α hα word hw direction).count ∧
-      HEq ((normalTailBoundsOf T hR hW A E B TB).sources i sign j α hα word hw direction).source
-        (TB.sources i sign j α hα word hw direction).source := by
-  change (normalSources T hR hW A E B TB i sign j α hα word hw direction).count = _ ∧
-    HEq (normalSources T hR hW A E B TB i sign j α hα word hw direction).source _
-  rw [normalSources_on (T := T) (TB := TB) hα word hw direction hp]
-  exact ⟨rfl, HEq.rfl⟩
-
-/-- Off the prefix path the normalized source list is empty. -/
-theorem normalTailBoundsOf_sources_off {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g : Bool → LiftedFunction Tag (n + k)} (T : PacketTailCore C D p π g)
-    {R : PacketRequest m n k b} (hR : PrefixTailRequest p π R) {W : PacketRequest m n k b}
-    (hW : (T.demand R hR).Refines W) {ι : Type} (A : ControlledPacketTests F b W ι)
-    (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (TB : TailBoundsOn (tailRequested p π R) T.atlas A E B
-      (fun a => T.evaluate R hR W hW (A.test a) (E a)))
-    (i : ι) (sign : Bool) (j : Fin m) (α : Space j.val)
-    (hα : (tailRequested p π R).RequestedMainLabel sign ⟨j.castSucc, α⟩)
-    (word : List (ComplexDerivativeSlot (n + k)))
-    (hw : word ∈ (tailRequested p π R).derivatives) (direction : DefectDirection (n + k))
-    (hp : ¬ OnPrefixPath p π ⟨j.castSucc, α⟩) :
-    ((normalTailBoundsOf T hR hW A E B TB).sources i sign j α hα word hw direction).count = 0 := by
-  change (normalSources T hR hW A E B TB i sign j α hα word hw direction).count = 0
-  rw [normalSources_off (T := T) (TB := TB) hα word hw direction hp]
-  rfl
-
 /- Proof sketch. New tree: the same array; children `{π_j}` at the path labels of
 bands `j < p` (`OnPrefixPath`), the old children at the path labels of bands
 `j ≥ p`, `∅` off the path. `children_left_finite` is inherited; `absent_leaf` from
@@ -1337,16 +1260,5 @@ band labels). Bounds: the old ones on the path labels; off the path the demanded
 labels (band `≥ p`, other prefix) have zero jets, zero defects (no sources) and
 zero losses, and no demanded transition is off the path (its prefix begins with
 `π`), so the truncations at the transitions use unchanged children. -/
-/-- Every tail has a normal atlas with the same tree array and the same raws
-under the prefix. Source: 03-separation.tex:62–76,238–253. -/
-theorem tailNormal_exists {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
-    {π : Space p.val} {g : Bool → LiftedFunction Tag (n + k)} (T : PacketTailCore C D p π g) :
-    ∃ T' : PacketTailCore C D p π g, T'.atlas.tree.array = T.atlas.tree.array ∧
-      NormalAtlas p π T'.atlas ∧
-      (∀ sign α, UnderPrefix p π α → T'.atlas.raw sign α = T.atlas.raw sign α) ∧
-      (T.KeepsOrders → T'.KeepsOrders) := by
-  refine ⟨normalTail T, pathAtlas_array T, pathAtlas_normal T, ?_, fun h => h⟩
-  intro sign α h
-  exact pathAtlas_raw_on (T := T) (onPrefixPath_of_under h)
 
 end Hilbert16.OwningSymbols

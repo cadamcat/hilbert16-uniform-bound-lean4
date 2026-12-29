@@ -1,9 +1,5 @@
-import Hilbert16.ScalarSubdivision.CompactRationalJets
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
 import Hilbert16.ScalarSubdivision.NormalizedRationalJets
-import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
 import Hilbert16.ScalarSubdivision.PolynomialFamilyEvaluation
-import Hilbert16.ScalarSubdivision.RationalAnalytic
 import Hilbert16.ScalarSubdivision.RationalJetFormula
 import Hilbert16.ScalarSubdivision.RealHolomorphicJets
 /-! # Real state jets of arbitrary normalized rational numerators -/
@@ -64,8 +60,5 @@ theorem normalized_real_rational_realJet_lower_bound (M l : ℕ)
   rw [hfun] at hb
   simpa only [complexRational_iteratedDeriv_real N D hF
     (show |z| < 2 * ρ by linarith), Complex.norm_real, Real.norm_eq_abs] using hb
-
-#print axioms complexRational_iteratedDeriv_real
-#print axioms normalized_real_rational_realJet_lower_bound
 
 end Hilbert16.ScalarSubdivision

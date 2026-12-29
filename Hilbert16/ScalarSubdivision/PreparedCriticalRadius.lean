@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.ShiftedPureStateScaling
 /-! # Pure radius scales of full regular critical branches -/
 
 noncomputable section
@@ -86,10 +73,5 @@ theorem preparedRadiusScale_slope_ratio (C : RegularCriticalBranch P B n θ)
     clockDerivative, Fin.init_snoc, Fin.snoc_last] using h
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.positiveCenterPiece_clockBasePoint
-#print axioms RegularCriticalBranch.prepared_radius_dichotomy
-#print axioms RegularCriticalBranch.preparedRadiusScale_eq
-#print axioms RegularCriticalBranch.preparedRadiusScale_slope_ratio
 
 end Hilbert16.ScalarSubdivision

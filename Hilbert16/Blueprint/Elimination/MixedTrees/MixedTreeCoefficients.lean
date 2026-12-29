@@ -1,17 +1,9 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
+import Hilbert16.Blueprint.Elimination.MixedTrees.Term
 import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `MixedTreeCoefficients`

@@ -1,31 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.GenMixedLetter
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3MxBase
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
 import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Single trimmed mixed letters of a small-slope cell
 
@@ -114,7 +87,5 @@ theorem l3_m_single (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
   exact l3_m_rep C N Lit Z hm hc hε hs R hRβ o0r ho0r pc Amax hA Rz ρη ρX hRz hρη0
     hρX0 hρη hρX hAmax M1 M2 hamp1 hamp2 hmax1 hmax2 hpc1 hpc2 hfit1 hfit2 βmin hβmin M lib ΔW
     hΔW V curve start finish h i j PD hord ho1 ho2 hsgn hampM hmaxM hηM hlong Tmax hTmax htmax
-
-#print axioms l3_m_single
 
 end Hilbert16.TerminalAnnuli

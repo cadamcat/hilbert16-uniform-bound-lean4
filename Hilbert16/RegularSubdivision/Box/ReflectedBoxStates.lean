@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
+import Hilbert16.ScalarSubdivision.StateReflection
 import Hilbert16.RegularSubdivision.Box.BoxRecursion
 import Hilbert16.ScalarSubdivision.RationalClockCoefficientDefinability
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalDiskTransforms
-import Hilbert16.ScalarSubdivision.ReflectedRationalData
 import Hilbert16.ScalarSubdivision.ReflectedUniformBoxes
-import Hilbert16.ScalarSubdivision.StateReflection
 /-! # Reflection of actual box states with inherited absolute bounds -/
 
 noncomputable section
@@ -41,8 +35,5 @@ def reflectedBoxState_reg (s : ScalarBoxState_reg A) : ScalarBoxState_reg A wher
     exact hbound x hx (-z) (by simpa only [Metric.mem_ball, dist_zero_right, norm_neg] using hz)
 
 theorem reflectedBoxState_rank_reg (s : ScalarBoxState_reg A) : (reflectedBoxState_reg s).rank_reg = s.rank_reg := rfl
-
-#print axioms reflectedBoxState_reg
-#print axioms reflectedBoxState_rank_reg
 
 end Hilbert16.ScalarSubdivision

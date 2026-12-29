@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FringeCosine
 import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.MixedLayers.Weighted.Pending.FastTransitionShifted.FringeCosine
 /-!
 # Fringe scale real-part bound against scale modulus
 

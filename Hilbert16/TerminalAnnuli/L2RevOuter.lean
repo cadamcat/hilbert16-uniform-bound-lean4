@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L2Amp
-import Hilbert16.TerminalAnnuli.L2ReverseFields
 import Hilbert16.TerminalAnnuli.L2ReverseRates
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 /-!
 # Backward outer amplitudes mirror forward profiles
 
@@ -71,7 +63,5 @@ theorem l2_rev_outer_amp_lt (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P 
     rw [e2]
   rw [eA, eB, hθR, hvR]
   exact h
-
-#print axioms l2_rev_outer_amp_lt
 
 end Hilbert16.TerminalAnnuli

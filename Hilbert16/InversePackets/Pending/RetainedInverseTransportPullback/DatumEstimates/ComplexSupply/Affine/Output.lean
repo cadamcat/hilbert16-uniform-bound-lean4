@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Tests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Data
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
 import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.OrdinaryPacketPackages.Affine.Data
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Tests
 /-!
 # Complex-point lifts carried to the transported datum
 
@@ -31,7 +16,6 @@ through the old one.
 Source: 04-calculus.tex:34–41,185–241,663–794.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.AffineSupply
@@ -70,11 +54,6 @@ def pullLiftControl (b c : Space n) (L : Space n ≃L[ℝ] Space n) (K : Complex
   geometryError := K.geometryError
   polylogPower := K.polylogPower
   bufferPower := K.bufferPower
-
-/-- A representative at one lift is a representative at an equal lift. -/
-def relift {s : ℕ} {g : LiftedFunction Tag s} {l l' : Tag} {x : ComplexSpace s}
-    (r : RepresentativeAt g l x) (h : l = l') : RepresentativeAt g l' x :=
-  ⟨r.representative, r.contains, r.same_lift.trans h⟩
 
 /-- The tests carried to the new germ point stay in every real affine ordinary
 subspace through the new germ point containing the new test, in their complex

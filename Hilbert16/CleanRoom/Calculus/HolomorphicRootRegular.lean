@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # Complex regularity through an admitted real root -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,8 +96,5 @@ theorem complexUnknownJacobian_regular_near (P : RealRegularImplicitProblem p q)
   obtain ⟨e, he⟩ := invertible
   rw [← he]
   exact e.bijective
-
-#print axioms complexUnknownJacobian_invertible
-#print axioms complexUnknownJacobian_regular_near
 
 end Hilbert16.CleanRoom

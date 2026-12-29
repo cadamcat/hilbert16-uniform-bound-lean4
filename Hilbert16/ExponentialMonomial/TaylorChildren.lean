@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-!
 # Children of the Taylor tree of an exponential monomial
 
@@ -125,19 +120,11 @@ theorem prefixOf_init (ν : Space m) (d : ℕ) (hd : d + 1 ≤ m) :
 theorem prefixOf_last (ν : Space m) (d : ℕ) (hd : d + 1 ≤ m) :
     prefixOf ν (d + 1) hd (Fin.last d) = ν ⟨d, hd⟩ := rfl
 
-theorem prefixOf_full (ν : Space m) : prefixOf ν m le_rfl = ν := rfl
-
-theorem prefixOf_takePrefix (ν : Space m) (j : Fin m) :
-    prefixOf ν j.val j.isLt.le = PacketLabel.takePrefix ν j := rfl
-
 theorem labelTerms_succ (C : PacketCore Tag F n b) (γ : Space m) (sign : Bool) (d : ℕ)
     (hd : d + 1 ≤ m) (α : Space (d + 1)) :
     labelTerms C γ sign (d + 1) hd α =
       BandExpansion.childTerms F (fun M => coreChildren C sign d hd M) (coreKidShift C sign d hd)
         hd (α (Fin.last d)) (labelTerms C γ sign d (Nat.le_of_succ_le hd) (Fin.init α)) := rfl
-
-theorem childTerms_nil {d : ℕ} (K : ℝ → BandChildren m d) (kidShift : TaylorTerm m d → ℝ)
-    (hd : d < m) (c : ℝ) : BandExpansion.childTerms F K kidShift hd c [] = [] := rfl
 
 /-- Once a prefix has no terms, neither has any longer prefix of the same point. -/
 theorem labelTerms_prefix_nil (C : PacketCore Tag F n b) (γ : Space m) (sign : Bool)

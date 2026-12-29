@@ -1,15 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Pointwise
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.Side
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 # The vertical derivative of the side barrier
 

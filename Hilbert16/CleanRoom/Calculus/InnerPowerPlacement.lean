@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BarrierVertical
-import Hilbert16.CleanRoom.Calculus.FringeInner
-import Hilbert16.CleanRoom.Calculus.InnerSidePlacement
-import Hilbert16.CleanRoom.Calculus.KeptRoomPoints
-import Hilbert16.CleanRoom.Calculus.PowerTermBase
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
+import Hilbert16.CleanRoom.Calculus.FringeInner
+import Hilbert16.CleanRoom.Calculus.PowerTermBase
 /-! # The inner part at a power and its placement
 
 The inner vertical part of a band at an angle `θ`, a weight `A₁` and a power `K₁` between `2` and `4`: the band phase
@@ -27,7 +13,6 @@ later geometry of side power at least `K₁`, above its collar, under the condit
 geometries of the chain have power at least `K₁`.
 Source: `02-flags.tex:581–634,672–690`; `03-separation.tex:50–56,1065–1116`; `04-calculus.tex:505–532`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -182,11 +167,6 @@ def InnerVerticalAt (T : PacketTest F n b R) (θ A₁ K₁ : ℝ) (sign : Bool) 
   Real.cos (((T.geometry.determination sign j).logarithm j z).im) ≤ θ / T.path.rate j z.re ∧
     -1 ≤ ((T.geometry.determination sign j).barrier j A₁ K₁ z).re
 
-/-- The inner vertical part is the inner part at the power `2`. -/
-theorem innerVertical_iff_at (T : PacketTest F n b R) (θ A₁ : ℝ) (sign : Bool) (j : Fin m) (z : ℂ) :
-    InnerVertical T θ A₁ sign j z ↔ InnerVerticalAt T θ A₁ 2 sign j z :=
-  Iff.rfl
-
 /-- **The fringe of a test in the inner part at a power.** At a point of the fringe of a band with error at most
 `1 / 10` and reference logarithm at least `11`, a test whose band angle is at most half of `θ`, whose side weight is at
 least `A₁` and whose side power is at most `K₁ ≤ 4` has the point in the inner part at `θ`, `A₁` and `K₁`. -/
@@ -256,46 +236,5 @@ theorem EarlierChildUpgrade.placed_at_base {D : PacketData C} {V : PacketPathSup
     errT logT gapT cosZ inner hK₁ powerX hstX rooms logs rateX angle errX rateεX large'
   rw [hz] at hfr
   exact ⟨hfr, habove, hready⟩
-
-#print axioms EarlierChildUpgrade.placed_at_base
-#print axioms innerVerticalAt_of_mem_fringe
-
-/-- **The placement at a point, at a power.** As `UniformChildUpgrade.placed_at`, with the inner part at a power `K₁`
-at least `2` and at most the side power of the selected geometry. -/
-theorem UniformChildUpgrade.placed_at_base {D : PacketData C} {p : Fin m} {ell : Space m}
-    {P : UniformPrefixFamily D p ell} {c : ℝ} (U : UniformChildUpgrade P c) (q : ℕ) {sign : Bool}
-    {R R' : PacketRequest m n k b} {O : PacketTest F n b R} (EO : PacketEvaluation C O) {T : PacketTest F n b R'}
-    (ET : PacketEvaluation C T) {z : ℂ} {θ A₁ K₁ : ℝ}
-    (hzO : z ∈ (O.geometry.room sign p).domain) (h0 : 0 ≤ signedHeight sign z)
-    (innerO : InnerVerticalAt O θ A₁ K₁ sign p z) (hK₁ : 2 ≤ K₁)
-    (powerX : K₁ ≤ (U.upgrade q).selected.geometry.sidePower)
-    (hzT : z ∈ (T.geometry.room sign p).domain) (hinput : T.input z = O.input z) (hlift : ET.lift = EO.lift)
-    (hrate : T.path.rate p z.re = O.path.rate p z.re)
-    (errT : T.geometry.error.value z.re ≤ 1 / 10) (logT : 11 ≤ T.path.referenceLog p z.re)
-    (gapT : ∀ i, p < i → 4 * m * (U.upgrade q).selected.geometry.sideWeight *
-      Real.exp (T.path.referenceLog i z.re - T.path.referenceLog p z.re + 1 / 5) ≤ 1)
-    (hstart : (P.member q).test.geometry.commonStart < z.re)
-    (hready : (U.upgrade q).far.threshold.Ready (P.member q).test.path z.re)
-    (rooms : ((U.upgrade q).selected.geometry.room sign p).domain ⊆ (T.geometry.room sign p).domain)
-    (logs : ∀ l, ∀ w ∈ ((U.upgrade q).selected.geometry.room sign p).domain,
-      ((U.upgrade q).selected.geometry.determination sign p).logarithm l w =
-        (T.geometry.determination sign p).logarithm l w)
-    (rateX : ((D.pathSupply.state (U.upgrade q).contourHistory).family.test ()).path.rate p z.re =
-      T.path.rate p z.re)
-    (angle : θ ≤ (U.upgrade q).selected.geometry.epsilon p / 2)
-    (errX : (U.upgrade q).selected.geometry.error.value z.re ≤ 1 / 10)
-    (rateεX : 2 * (U.upgrade q).selected.geometry.epsilon p ≤
-      ((D.pathSupply.state (U.upgrade q).contourHistory).family.test ()).path.rate p z.re)
-    (large : (U.upgrade q).selected.geometry.error.value z.re + 1 <
-      (A₁ - (U.upgrade q).selected.geometry.sideWeight) * ∑ i ∈ Finset.univ.filter (p < ·),
-        ((T.geometry.determination sign p).scale i z).re) :
-    z ∈ ((U.upgrade q).selected.geometry.room sign p).fringe ∧
-      ((U.upgrade q).selected.geometry.room sign p).good z.re +
-          ((U.upgrade q).selected.geometry.room sign p).collarWidth z.re < signedHeight sign z ∧
-      (U.upgrade q).far.threshold.Ready (P.member q).test.path z.re := by
-  exact EarlierChildUpgrade.placed_at_base (U.upgrade q) EO ET hzO h0 innerO hK₁ powerX hzT hinput hlift
-    hrate errT logT gapT hstart hready rooms logs rateX angle errX rateεX large
-
-#print axioms UniformChildUpgrade.placed_at_base
 
 end Hilbert16.CleanRoom.Cleanup

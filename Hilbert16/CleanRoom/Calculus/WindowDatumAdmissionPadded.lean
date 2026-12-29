@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.WindowDatumAdmissionExact
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowLowerAdmission
-import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
+import Hilbert16.CleanRoom.Calculus.WindowDatumAdmissionExact
 /-! # A common earlier frame for different datum reserves -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -66,7 +54,5 @@ theorem WindowFrameServing.exists_admittedReading_fromCommonReserve
   change (long.actual.test i).workingAnchor - (W.backstep + r) + r =
     (long.actual.test i).workingAnchor - (W.backstep + padding) + padding
   ring
-
-#print axioms WindowFrameServing.exists_admittedReading_fromCommonReserve
 
 end Hilbert16.CleanRoom

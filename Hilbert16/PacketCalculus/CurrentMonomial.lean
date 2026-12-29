@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.TriangularAnalytic
 /-!
 # Lifted current monomials
@@ -141,11 +137,6 @@ def currentMonomial (C : PacketCore Tag F n b) (γ : Space m) :
   smooth := fun R => R.monomial_smooth γ
   overlap := fun R S h => R.monomial_overlap S h γ
 
-theorem currentMonomial_holomorphic (C : PacketCore Tag F n b) (γ : Space m)
-    (R : (currentMonomial C γ).Representative) :
-    AnalyticOnNhd ℂ ((currentMonomial C γ).value R) ((currentMonomial C γ).domain R) :=
-  R.first_monomial_analytic γ
-
 /-- Every original real point supplies a genuine common room. -/
 def realCurrentRoom (C : PacketCore Tag F n b) (x : Space (n + k))
     (hx : x ∈ C.realDomain) : CurrentRoom C true C.firstBand where
@@ -174,10 +165,3 @@ theorem realMonomialAt_value (C : PacketCore Tag F n b) (γ : Space m)
       Complex.exp (-∑ i, (γ i : ℂ) * Complex.exp (C.realLogarithm x hx i).value) := rfl
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.flag_equations
-#print axioms Hilbert16.PacketCalculus.CurrentRoom.first_scales_analytic
-#print axioms Hilbert16.PacketCalculus.currentMonomial
-#print axioms Hilbert16.PacketCalculus.currentMonomial_holomorphic
-#print axioms Hilbert16.PacketCalculus.realCurrentRoom_contains
-#print axioms Hilbert16.PacketCalculus.realMonomialAt_value

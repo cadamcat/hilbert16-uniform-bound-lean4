@@ -1,29 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.SelectedBoundedBandReads
-import Hilbert16.CleanRoom.Calculus.SelectedBoundedPreparedReplies
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PositiveRepliesAfter
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedPreparedReplies
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedBandReads
 /-! # The angular response at a carried family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -51,7 +31,5 @@ theorem RepliesAfterUsing.on_boundedFamily {Q R : PacketRequest m n k b}
   obtain ⟨O, keeps, _, _, _, _, _, _, bounds, cleaned⟩ :=
     reply ι A seed (full.covers Q A) admission.1 admission.2.1 ⟨controls, within⟩ marks A.cap_control room taylor rates
   exact ⟨O, keeps, bounds, cleaned⟩
-
-#print axioms RepliesAfterUsing.on_boundedFamily
 
 end Hilbert16.CleanRoom

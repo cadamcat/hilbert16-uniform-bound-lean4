@@ -1,47 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeContributions
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeMultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.MultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ProductSourceRetention
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedProductTerm
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.DerivAtlasDef
 import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.DerivOccurrences
-import Hilbert16.OwningSymbols.Pending.SourceLossCut
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeMultiplierControl
+import Hilbert16.IndependentDerivatives.SourceControls.SourceRetention
+import Hilbert16.OwningSymbols.Pending.SourceLossCut
 /-!
 # Label bounds of derivative tails
 
@@ -57,12 +18,6 @@ open Set Filter
 open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-private theorem bandRoom_isOpen {sign : Bool} (B : BandRoom sign) : IsOpen B.domain := by
-  have height : Continuous (signedHeight sign) := continuous_const.mul Complex.continuous_im
-  exact (isOpen_lt continuous_const Complex.continuous_re).inter
-    ((isOpen_lt (B.continuous_lower.comp Complex.continuous_re) height).inter
-      (isOpen_lt height (B.continuous_upper.comp Complex.continuous_re)))
 
 private theorem jet_transport {d : ℕ} {g g' : LiftedFunction Tag d} {D : Set ℂ}
     {input : ℂ → ComplexSpace d} (h : g = g') (E : LiftedEvaluation g D input)
@@ -94,29 +49,6 @@ private theorem sameLift_jet_eq {d : ℕ} {g : LiftedFunction Tag d} {D₁ D₂ 
       ⟨r₂, (hloc₂ z ⟨hz₂W, hz₂⟩).1, htag₂.trans hlift.symm⟩ word
   exact h1.trans (hrep.trans h2.symm)
 
-/-- An additive `log 2` is absorbed once the scale is at least one and the
-exceptional term is nonnegative. -/
-private theorem logPlusNorm_growth_absorb {K S E : ℝ} (hE : 0 ≤ E) (hS : (1 : ℝ) ≤ S)
-    {z w : ℂ} (hz : logPlusNorm z ≤ K * S + K * E) (hw : logPlusNorm w ≤ K * S + K * E) :
-    logPlusNorm (z + w) ≤ (K + Real.log 2) * S + (K + Real.log 2) * E := by
-  have hKL : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)
-  have henv : max (logPlusNorm z) (logPlusNorm w) ≤ K * S + K * E := max_le hz hw
-  have hone : (1 : ℝ) ≤ S + E := le_trans hS (le_add_of_nonneg_right hE)
-  have hmul : Real.log 2 * 1 ≤ Real.log 2 * (S + E) :=
-    mul_le_mul_of_nonneg_left hone hKL
-  have habs : Real.log 2 + (K * S + K * E) ≤
-      (K + Real.log 2) * S + (K + Real.log 2) * E := by
-    have hL : K * S + K * E = K * (S + E) := by ring
-    have hR : (K + Real.log 2) * S + (K + Real.log 2) * E =
-        (K + Real.log 2) * (S + E) := by ring
-    rw [hL, hR]
-    linarith [hmul]
-  calc
-    logPlusNorm (z + w) ≤ Real.log 2 + max (logPlusNorm z) (logPlusNorm w) :=
-      logPlusNorm_add_le z w
-    _ ≤ Real.log 2 + (K * S + K * E) := add_le_add le_rfl henv
-    _ ≤ (K + Real.log 2) * S + (K + Real.log 2) * E := habs
-
 /-- Jets of a sum of lifted functions split on the common domain. -/
 private theorem addJet_eq {d : ℕ} {F G : LiftedFunction Tag d} (r : AddRep F G)
     (word : List (ComplexDerivativeSlot d)) {x : ComplexSpace d}
@@ -136,19 +68,6 @@ private theorem addJet_eq {d : ℕ} {F G : LiftedFunction Tag d} (r : AddRep F G
   · intro u y hy
     exact smooth_jets_differentiable (G.value r.repG) (G.domain r.repG)
       (G.domain_open r.repG) (G.smooth r.repG) u y hy.2
-
-/-- Jets of a constant lifted function. -/
-private theorem constJet_eq {d : ℕ} (c : ℂ) (r : Tag)
-    (word : List (ComplexDerivativeSlot d)) (x : ComplexSpace d) :
-    complexIndependentJet word ((liftedConstant Tag d c).value r) x =
-      if word = [] then c else 0 := by
-  have hval : (liftedConstant Tag d c).value r = fun _ => c := rfl
-  rw [hval]
-  by_cases hw : word = []
-  · subst hw
-    rfl
-  · rw [ite_eq_right hw]
-    exact complexIndependentJet_const word c x hw
 
 /-- A constant factor passes through every independent jet. -/
 private theorem constMulJet_eq {d : ℕ} {g : LiftedFunction Tag d} (c : ℂ)
@@ -271,27 +190,6 @@ private theorem foldJet_eq {d : ℕ} (P : Fin m → LiftedFunction Tag d)
               foldContrib P qs r.repG word x :=
             congrArg (fun t => complexIndependentJet word ((P q).value r.repF) x + t) htail
 
-/-- Path defects agree when every jet agrees on an open neighborhood. -/
-private theorem liftedDefect_jet_eq {d : ℕ}
-    {g₁ g₂ : LiftedFunction Tag d} {D₁ D₂ : Set ℂ} {input : ℂ → ComplexSpace d}
-    (V₁ : LiftedEvaluation g₁ D₁ input) (V₂ : LiftedEvaluation g₂ D₂ input)
-    {U : Set ℂ} (hU : IsOpen U) {z : ℂ} (hz : z ∈ U)
-    (hjet : ∀ u : List (ComplexDerivativeSlot d), ∀ w ∈ U, V₁.jet u w = V₂.jet u w)
-    (word : List (ComplexDerivativeSlot d)) (direction : DefectDirection d) :
-    liftedDefect V₁ word direction z = liftedDefect V₂ word direction z := by
-  cases direction with
-  | independent m₀ =>
-    change V₁.jet ((m₀, true) :: word) z - Complex.I * V₁.jet ((m₀, false) :: word) z =
-      V₂.jet ((m₀, true) :: word) z - Complex.I * V₂.jet ((m₀, false) :: word) z
-    rw [hjet _ z hz, hjet _ z hz]
-  | path =>
-    have heq : V₁.jet word =ᶠ[𝓝 z] V₂.jet word := by
-      filter_upwards [hU.mem_nhds hz] with w hw
-      exact hjet word w hw
-    change fderiv ℝ (V₁.jet word) z Complex.I - Complex.I * fderiv ℝ (V₁.jet word) z 1 =
-      fderiv ℝ (V₂.jet word) z Complex.I - Complex.I * fderiv ℝ (V₂.jet word) z 1
-    rw [heq.fderiv_eq]
-
 private theorem ready_of_superset {m k : ℕ} {F : FlagSignature m k}
     {H H' : RateThreshold m} {P : FreePath F} {u : ℝ}
     (hsub : ∀ e ∈ H.comparisons, e ∈ H'.comparisons) (h : H'.Ready P u) :
@@ -326,26 +224,6 @@ private theorem complexIndependentJet_zero {d : ℕ}
     rfl
   · exact complexIndependentJet_const word 0 x hw
 
-private theorem complexIndependentJet_mul_zero_left {d : ℕ}
-    (g : ComplexSpace d → ℂ) (word : List (ComplexDerivativeSlot d))
-    (x : ComplexSpace d) :
-    complexIndependentJet word (fun y => (0 : ℂ) * g y) x = 0 := by
-  have hfun : (fun y => (0 : ℂ) * g y) = fun _ => (0 : ℂ) := by
-    funext y
-    rw [zero_mul]
-  rw [hfun]
-  exact complexIndependentJet_zero word x
-
-private theorem complexIndependentJet_mul_zero_right {d : ℕ}
-    (g : ComplexSpace d → ℂ) (word : List (ComplexDerivativeSlot d))
-    (x : ComplexSpace d) :
-    complexIndependentJet word (fun y => g y * (0 : ℂ)) x = 0 := by
-  have hfun : (fun y => g y * (0 : ℂ)) = fun _ => (0 : ℂ) := by
-    funext y
-    rw [mul_zero]
-  rw [hfun]
-  exact complexIndependentJet_zero word x
-
 /-- Jets are unchanged by transporting a lifted function along a definitional rewrite. -/
 private theorem fn_jet_cast {d : ℕ} {g g' : LiftedFunction Tag d} (h : g = g')
     (r : g.Representative) (word : List (ComplexDerivativeSlot d))
@@ -369,64 +247,6 @@ private theorem fn_tag_cast {d : ℕ} {g g' : LiftedFunction Tag d} (h : g = g')
 private theorem norm_le_exp_logPlus (z : ℂ) : ‖z‖ ≤ Real.exp (logPlusNorm z) := by
   rw [logPlusNorm, Real.exp_log (lt_of_lt_of_le zero_lt_one (le_max_left (1 : ℝ) ‖z‖))]
   exact le_max_right 1 ‖z‖
-
-/-- A source multiplied by a factor of controlled logarithmic size keeps the
-same mechanism and cost, with a fixed fraction of the precision. -/
-private theorem source_retainedProduct {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} {E : PacketEvaluation C T}
-    {sign : Bool} {j : Fin m} {H : RateThreshold m}
-    (s : PacketSource E sign j H) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (_hlam1 : lam ≤ 1) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, H.Ready T.path z.re → s.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * s.precision * s.cost z + c) :
-    ∃ s' : PacketSource E sign j H, s'.mechanism = s.mechanism ∧
-      s'.value = (fun z => f z * s.value z) ∧ s'.cost = s.cost ∧
-      s'.costLower = s.costLower ∧ s'.precision = lam * s.precision ∧
-      s'.prefactor = s.prefactor * Real.exp c := by
-  refine ⟨{ mechanism := s.mechanism,
-             value := fun z => f z * s.value z,
-             support := ?_,
-             cost := s.cost,
-             costLower := s.costLower,
-             costLower_positive := s.costLower_positive,
-             cost_comparison := ?_,
-             cost_positive := ?_,
-             prefactor := s.prefactor * Real.exp c,
-             prefactor_positive := mul_pos s.prefactor_positive (Real.exp_pos c),
-             precision := lam * s.precision,
-             precision_positive := mul_pos hlam s.precision_positive,
-             estimate := ?_ }, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
-  · intro z hz
-    exact s.support (fun h => hz (by simp [h]))
-  · intro z hz hReady hne
-    exact s.cost_comparison z hz hReady (fun h => hne (by simp [h]))
-  · intro z hz hReady hne
-    exact s.cost_positive z hz hReady (fun h => hne (by simp [h]))
-  · intro z hz hReady
-    by_cases hv : s.value z = 0
-    · simp only [hv, mul_zero, norm_zero]
-      exact le_of_lt (mul_pos (mul_pos s.prefactor_positive (Real.exp_pos c))
-        (Real.exp_pos _))
-    · have hfnorm : ‖f z‖ ≤ Real.exp ((1 - lam) * s.precision * s.cost z + c) :=
-        (norm_le_exp_logPlus (f z)).trans (Real.exp_le_exp.mpr (hf z hz hReady hv))
-      rw [norm_mul]
-      calc ‖f z‖ * ‖s.value z‖
-          ≤ Real.exp ((1 - lam) * s.precision * s.cost z + c) *
-              (s.prefactor * Real.exp (-s.precision * s.cost z)) :=
-            mul_le_mul hfnorm (s.estimate z hz hReady) (norm_nonneg _)
-              (Real.exp_pos _).le
-        _ = s.prefactor * Real.exp (((1 - lam) * s.precision * s.cost z + c) +
-              (-s.precision * s.cost z)) := by
-            rw [show Real.exp ((1 - lam) * s.precision * s.cost z + c) *
-                  (s.prefactor * Real.exp (-s.precision * s.cost z)) =
-                s.prefactor * (Real.exp ((1 - lam) * s.precision * s.cost z + c) *
-                  Real.exp (-s.precision * s.cost z)) by ring,
-              ← Real.exp_add]
-        _ = (s.prefactor * Real.exp c) * Real.exp (-(lam * s.precision) * s.cost z) := by
-            rw [show ((1 - lam) * s.precision * s.cost z + c) + (-s.precision * s.cost z)
-                = -(lam * s.precision) * s.cost z + c by ring,
-              Real.exp_add]
-            ring
 
 /-- The retained product named by `source_retainedProduct`. -/
 @[reducible] private def retainedSource {C : PacketCore Tag F n b}
@@ -666,12 +486,6 @@ private def derivPiece (sign : Bool) (label : PacketLabel m) (q : Fin m) :
     LiftedFunction Tag (n + k) :=
   liftedRawProduct (weightFamily T.atlas p π q)
     (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign label.1 label.2
-
-/-- The mixed fold at an output band label. -/
-private def derivFold (sign : Bool) (j : Fin m) (α : Space j.val) :
-    LiftedFunction Tag (n + k) :=
-  (derivBands (p := p) j).foldr (fun q acc => liftedAdd (derivPiece T slot σ sign ⟨j.castSucc, α⟩ q) acc)
-    (liftedConstant Tag (n + k) 0)
 
 /-- The mixed fold at an output label. -/
 private def derivFoldAt (sign : Bool) (x : PacketLabel m) :
@@ -925,20 +739,6 @@ private theorem mem_derivBands {j q : Fin m} (hq : q ∈ derivBands (p := p) j) 
   have hband : p ≤ q := by
     simpa only [bandsFrom, Finset.mem_filter, Finset.mem_univ, true_and] using hmem
   exact ⟨hband, of_decide_eq_true hlt⟩
-
-private theorem derivBands_empty {j : Fin m} (h : j.val ≤ p.val) : derivBands (p := p) j = [] := by
-  apply List.eq_nil_iff_forall_not_mem.mpr
-  intro q hq
-  obtain ⟨hpq, hlt⟩ := mem_derivBands hq
-  exact lt_irrefl q.val (lt_of_lt_of_le hlt (le_trans h (Fin.le_def.mp hpq)))
-
-/-- A list of length zero contributes nothing under `flatMap`. The nil rewrite
-stays on the list variable, so the mapped function may depend on that list. -/
-private theorem flatMap_length_of_length_zero {α β : Type} (l : List α) {f : α → List β}
-    (h : l.length = 0) : (List.flatMap f l).length = 0 := by
-  have hempty : l = [] := List.eq_nil_of_length_eq_zero h
-  subst hempty
-  simp [List.flatMap_nil, List.length_nil]
 
 open Classical
 
@@ -1218,13 +1018,6 @@ private theorem le_foldr_max {l : List ℝ} {a : ℝ} (ha : a ∈ l) : a ≤ l.f
       · exact le_max_left _ _
       · exact le_trans (ih ha) (le_max_right _ _)
 
-private theorem foldr_max_nonneg (l : List ℝ) : 0 ≤ l.foldr max 0 := by
-  induction l with
-  | nil => simp
-  | cons a l ih =>
-      simp only [List.foldr_cons]
-      exact le_trans ih (le_max_right _ _)
-
 private theorem logPlusNorm_add_parts (a b : ℂ) :
     logPlusNorm (a + b) ≤ Real.log 2 + logPlusNorm a + logPlusNorm b := by
   have hmax : max (logPlusNorm a) (logPlusNorm b) ≤ logPlusNorm a + logPlusNorm b := by
@@ -1261,18 +1054,6 @@ private theorem absorb_add {A B S E : ℝ} (hS : (1 : ℝ) ≤ S) (hE : 0 ≤ E)
   have hAS : A ≤ A * S := by nlinarith
   nlinarith [mul_nonneg hA hE]
 
-/-- An output label of the derivative request is a label of the tail request. -/
-private theorem output_label_tail (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m} (hα : (sign, x) ∈ (tailRequested p π R).labels) :
-    (sign, x) ∈
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).labels := by
-  classical
-  simp only [tailRequested, Finset.mem_union] at hα ⊢
-  rcases hα with hα | hα
-  · refine Or.inl ?_
-    simp only [derivTailRequest, Finset.mem_union]
-    exact Or.inl (Or.inl hα)
-  · exact Or.inr hα
-
 /-- The selected common thresholds suffice for the complete domain of the
 derivative, including uses on the preceding fringe. Source: 03-separation.tex:91–147
 and 04-calculus.tex:95–109,245–313,356–402. -/
@@ -1307,25 +1088,6 @@ private theorem derivative_cover {ι : Type} {W : PacketRequest m n k b}
       ((deriv_right_occurrence (x := x) (pr := pr) T.atlas (symAtlas T.atlas σ)
         R hq hl hpr hp).main h)
 
-/-- A label strictly above the owning band already belongs to the original request. -/
-private theorem high_label_mem (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m} (hα : (sign, x) ∈ (tailRequested p π R).labels)
-    (hhigh : p.val < x.1.val) : (sign, x) ∈ R.labels := by
-  classical
-  simp only [tailRequested, Finset.mem_union] at hα
-  rcases hα with hα | hroot
-  · exact hα
-  · exfalso
-    have hval : x.1.val = p.val := by
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hroot
-      rcases hroot with h | h
-      · have h1 : x.1 = (⟨p.castSucc, π⟩ : PacketLabel m).1 :=
-          congrArg (fun t : Bool × PacketLabel m => t.2.1) h
-        exact congrArg (Fin.val : Fin (m + 1) → ℕ) h1
-      · have h1 : x.1 = (⟨p.castSucc, π⟩ : PacketLabel m).1 :=
-          congrArg (fun t : Bool × PacketLabel m => t.2.1) h
-        exact congrArg (Fin.val : Fin (m + 1) → ℕ) h1
-    exact lt_irrefl _ (hval ▸ hhigh)
-
 private theorem slot_derivative_mem (R : PacketRequest m n k b)
     {word : List (ComplexDerivativeSlot (n + k))} (hw : word ∈ R.derivatives) :
     word ++ [slot] ∈
@@ -1347,71 +1109,6 @@ private theorem sub_derivative_symbol (R : PacketRequest m n k b) {q : Fin m}
     (hv : List.Sublist v word) :
     v ∈ (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R).derivatives :=
   R.derivatives_sublist word hw v hv
-
-/-- Derivative sets are unchanged by adding the requested root labels. -/
-private theorem tail_derivatives_eq (R : PacketRequest m n k b) :
-    (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).derivatives =
-      (tailRequested p π
-        (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).derivatives := by
-  unfold tailRequested
-  rfl
-
-private theorem symbol_derivatives_eq (q : Fin m) (R : PacketRequest m n k b) :
-    (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R).derivatives =
-      (requestedTailRequest q
-        (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)).derivatives := by
-  unfold requestedTailRequest
-  rfl
-
-/-- A contributing left fiber label is requested of the tail. -/
-private theorem fiber_tail_mem (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m} {q : Fin m} (hα : (sign, x) ∈ R.labels) (hq : p ≤ q)
-    (hql : q.val < x.1.val) (pr : Space x.1.val × Space x.1.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign x.1 x.2)
-    (hU1 : UnderPrefix p π ⟨x.1, pr.1⟩) (_hU2 : UnderPrefix q 0 ⟨x.1, pr.2⟩) :
-    (sign, ⟨x.1, pr.1⟩) ∈
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).labels := by
-  classical
-  have hlist : (sign, (⟨x.1, pr.1⟩ : PacketLabel m)) ∈
-      derivTailFiberLabels T.atlas (symAtlas T.atlas σ) p π (sign, x) := by
-    unfold derivTailFiberLabels
-    refine List.mem_flatMap.mpr ⟨q, ?_, ?_⟩
-    · refine List.mem_filter.mpr ⟨Finset.mem_toList.mpr ?_, decide_eq_true ?_⟩
-      · simp only [bandsFrom, Finset.mem_filter, Finset.mem_univ, true_and]
-        exact hq
-      · exact hql
-    · refine List.mem_map.mpr ⟨pr, ?_, rfl⟩
-      refine List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, decide_eq_true ?_⟩
-      exact hU1
-  have hfin : (sign, (⟨x.1, pr.1⟩ : PacketLabel m)) ∈
-      (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).labels := by
-    simp only [derivTailRequest, Finset.mem_union]
-    exact Or.inl (Or.inr (List.mem_toFinset.mpr
-      (List.mem_flatMap.mpr ⟨(sign, x), Finset.mem_toList.mpr hα, hlist⟩)))
-  exact Finset.mem_union_left _ hfin
-
-/-- A contributing right fiber label is requested of the symbol at band `q`. -/
-private theorem fiber_symbol_mem (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m} {q : Fin m} (hα : (sign, x) ∈ R.labels) (_hq : p ≤ q)
-    (hql : q.val < x.1.val) (pr : Space x.1.val × Space x.1.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign x.1 x.2)
-    (_hU1 : UnderPrefix p π ⟨x.1, pr.1⟩) (hU2 : UnderPrefix q 0 ⟨x.1, pr.2⟩) :
-    (sign, ⟨x.1, pr.2⟩) ∈
-      (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)).labels := by
-  classical
-  have hlist : (sign, (⟨x.1, pr.2⟩ : PacketLabel m)) ∈
-      derivSymbolFiberLabels T.atlas (symAtlas T.atlas σ) p π q (sign, x) := by
-    unfold derivSymbolFiberLabels
-    split_ifs with hlt
-    · refine List.mem_map.mpr ⟨pr, ?_, rfl⟩
-      refine List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, decide_eq_true ?_⟩
-      exact hU2
-    · exact absurd hql hlt
-  have hfin : (sign, (⟨x.1, pr.2⟩ : PacketLabel m)) ∈
-      (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R).labels := by
-    simp only [derivSymbolRequest, Finset.mem_union]
-    refine Or.inl ?_
-    refine List.mem_toFinset.mpr ?_
-    refine List.mem_flatMap.mpr ⟨(sign, x), Finset.mem_toList.mpr hα, hlist⟩
-  exact Finset.mem_union_left _ hfin
 
 /-- One fiber coordinate is at most the request's mixed-growth majorant. -/
 private theorem coord_abs_le_extra (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m} (hα : (sign, x) ∈ tailGrowthLabels R)
@@ -1528,11 +1225,6 @@ private theorem split_count_le (R : PacketRequest m n k b)
 private def lambdaBudget (R : PacketRequest m n k b) : ℝ :=
   Real.log (max (1 : ℝ) (derivGrowthExtra T slot σ R))
 
-private theorem lam_budget_le (R : PacketRequest m n k b) {c : ℂ}
-    (h : logPlusNorm c ≤ Real.log (max (1 : ℝ) (derivGrowthExtra T slot σ R))) :
-    logPlusNorm c ≤ lambdaBudget T slot σ R := by
-  simpa [lambdaBudget] using h
-
 private theorem lambdaBudget_nonneg (R : PacketRequest m n k b) : 0 ≤ lambdaBudget T slot σ R := by
   unfold lambdaBudget
   exact Real.log_nonneg (le_max_left (1 : ℝ) _)
@@ -1543,10 +1235,6 @@ private theorem derivBands_length_nat (j : Fin m) : (derivBands (p := p) j).leng
     ((bandsFrom p).toList)).trans ?_
   rw [Finset.length_toList]
   simpa only [Fintype.card_fin] using Finset.card_le_univ (bandsFrom p)
-
-private theorem derivBands_length_le (j : Fin m) :
-    ((derivBands (p := p) j).length : ℝ) ≤ m :=
-  Nat.cast_le.mpr (derivBands_length_nat j)
 
 private theorem fiber_card_le_extra (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m} (hα : (sign, x) ∈ tailGrowthLabels R) (q : Fin m) :
     ((mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign x.1 x.2).card : ℝ) ≤
@@ -2828,13 +2516,6 @@ private theorem foldr_min_pos {l : List ℝ} {b : ℝ} (hb : 0 < b) (hl : ∀ a 
     exact lt_min (hl a List.mem_cons_self)
       (ih (fun x hx => hl x (List.mem_cons_of_mem a hx)))
 
-private theorem le_foldr_nat_max_init {l : List ℕ} {b : ℕ} : b ≤ l.foldr Nat.max b := by
-  induction l with
-  | nil => simp
-  | cons a l ih =>
-    simp only [List.foldr_cons]
-    exact le_trans ih (Nat.le_max_right _ _)
-
 private theorem le_foldr_nat_max_mem {l : List ℕ} {a b : ℕ} (ha : a ∈ l) :
     a ≤ l.foldr Nat.max b := by
   induction l with
@@ -2844,45 +2525,6 @@ private theorem le_foldr_nat_max_mem {l : List ℕ} {a b : ℕ} (ha : a ∈ l) :
     rcases List.mem_cons.mp ha with rfl | ha
     · exact Nat.le_max_left _ _
     · exact le_trans (ih ha) (Nat.le_max_right _ _)
-
-private theorem nat_sum_le_length_mul (l : List ℕ) (B : ℕ) (h : ∀ a ∈ l, a ≤ B) :
-    l.sum ≤ l.length * B := by
-  induction l with
-  | nil => simp
-  | cons a t ih =>
-    simp only [List.sum_cons, List.length_cons]
-    have ha : a ≤ B := h a List.mem_cons_self
-    have ht : t.sum ≤ t.length * B :=
-      ih (fun b hb => h b (List.mem_cons_of_mem a hb))
-    have hsum : B + t.length * B = (t.length + 1) * B := by
-      rw [Nat.add_comm, ← Nat.succ_mul, Nat.succ_eq_add_one]
-    exact (Nat.add_le_add ha ht).trans (le_of_eq hsum)
-
-private theorem flatMap_length_le {α β : Type} (l : List α) (f : α → List β) (B : ℕ)
-    (h : ∀ a ∈ l, (f a).length ≤ B) : (l.flatMap f).length ≤ l.length * B := by
-  rw [List.length_flatMap]
-  refine le_trans (nat_sum_le_length_mul _ B ?_) ?_
-  · intro n hn
-    rcases List.mem_map.mp hn with ⟨a, ha, rfl⟩
-    exact h a ha
-  · simp [List.length_map]
-
-private theorem attach_flatMap_length_le {α β : Type} (l : List α)
-    (f : {x // x ∈ l} → List β) (B : ℕ) (h : ∀ a, (f a).length ≤ B) :
-    (l.attach.flatMap f).length ≤ l.length * B := by
-  rw [List.length_flatMap]
-  refine le_trans (nat_sum_le_length_mul _ B ?_) ?_
-  · intro n hn
-    rcases List.mem_map.mp hn with ⟨a, _, rfl⟩
-    exact h a
-  · simp [List.length_map, List.length_attach]
-
-private theorem finset_flatMap_length_le {α β : Type} (s : Finset α) (f : α → List β) (B : ℕ)
-    (h : ∀ a ∈ s, (f a).length ≤ B) : (s.toList.flatMap f).length ≤ s.card * B := by
-  refine le_trans (flatMap_length_le s.toList f B ?_) ?_
-  · intro a ha
-    exact h a (Finset.mem_toList.mp ha)
-  · simp [Finset.length_toList]
 
 private theorem indepDefect_add
     (f g : List (ComplexDerivativeSlot (n + k)) → ℂ → ℂ)
@@ -2956,20 +2598,6 @@ private theorem pathDefect_finset {ι : Type} (s : Finset ι) (φ : ι → ℂ �
       simp [Finset.sum_insert ha]
     rw [hfun, pathDefect_add (hφ a (Finset.mem_insert_self a s))
       (differentiable_finsetSum s φ hsub), ih hsub, Finset.sum_insert ha]
-
-private theorem sum_fin_get {α : Type} (l : List α) (f : α → ℂ) :
-    ∑ q : Fin l.length, f (l.get q) = (l.map f).sum := by
-  induction l with
-  | nil => simp
-  | cons a l ih =>
-    simp only [List.length_cons, List.map_cons, List.sum_cons, Fin.sum_univ_succ,
-      List.get_cons_zero]
-    have htail : ∑ i : Fin l.length, f ((a :: l).get i.succ) =
-        ∑ i : Fin l.length, f (l.get i) := by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      simp
-    rw [htail, ih]
 
 private theorem indepDefect_list {α : Type} (l : List α)
     (φ : α → List (ComplexDerivativeSlot (n + k)) → ℂ → ℂ)
@@ -3479,11 +3107,6 @@ private theorem pair_split_sum {ι : Type} {W : PacketRequest m n k b}
         refine List.map_congr_left ?_
         intro s _
         rw [lifted_eq_path]
-
-private theorem sum_attach_map {α : Type} (l : List α) (f : α → ℂ) :
-    ((l.attach.map fun i => f i.1).sum) = (l.map f).sum := by
-  have hmap : (l.attach.map fun i => f i.1) = l.map f := List.attach_map_val (l := l) (f := f)
-  rw [hmap]
 
 /-- Below the owning band an unreachable label has no slot term, so its derivative raw is the
 zero function and every jet of it vanishes. -/
@@ -4188,49 +3811,6 @@ theorem derivLabelBounds_with_source_controls_exists (R : PacketRequest m n k b)
     obtain ⟨a, hi, hs, hb, hm, hc, hp, hl, act⟩ :=
       (item i sign j α ha w hw dir q).retained theta ⟨hT, hS⟩
     exact ⟨a, hi, hs, hb, hm, hc, hp, hl, fun z hz => act z hz.2⟩
-
-/-- Label bounds on the selected domain with the two multiplier estimates
-at each live split, 03-separation.tex:174–205 and 04-calculus.tex:356–402,407–429. -/
-theorem derivLabelBounds_exists (R : PacketRequest m n k b) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (L : ∀ a, TailEvalOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas (E a))
-    (Ls : ∀ a q (h : p ≤ q), TailEvalOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas (E a))
-    (L' : ∀ a, TailEvalOn (tailRequested p π R) (derivAtlas T slot σ) (E a))
-    (hL : ∀ a, DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (hD : ∀ a, DerivEvalDomains π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a))
-    (TB : TailBoundsOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas A E B L)
-    (TBs : ∀ q (h : p ≤ q), Blueprint.TailBoundsOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas A E B (fun a => Ls a q h))
-    (paid : ∀ q hq, DerivativeMultiplierControl (symAtlas T.atlas σ) p π q (tailRequested p π R)
-      TB.toTailLabelBoundsOn (TBs q hq)) :
-    Nonempty (TailLabelBoundsOn (tailRequested p π R) (derivAtlas T slot σ) A E B L') := by
-  obtain ⟨LB, _⟩ := derivLabelBounds_with_source_controls_exists T slot σ R A E B L Ls L' hL hD TB TBs paid
-  exact ⟨LB⟩
-
-/-- At one point the jet of a derivative raw is at most a multiple of the scale when the slot jet of the tail raw and the jets of
-the factors of its mixed fibers are; the multiple depends only on the request and the bound of the factors.
-Source: 04-calculus.tex:95–127,356–402. -/
-theorem exists_derivJet_point_bound (R : PacketRequest m n k b) (K : ℝ) : ∃ K' : ℝ,
-    ∀ {ι : Type} {W : PacketRequest m n k b} {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-      {S₁ S : PacketRequest m n k b} {S₂ : Fin m → PacketRequest m n k b}
-      (L : TailEvalOn S₁ T.atlas E) (Ls : ∀ q (h : p ≤ q), TailEvalOn (S₂ q) (σ q h).atlas E)
-      (L' : TailEvalOn S (derivAtlas T slot σ) E), DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) L Ls L' →
-      ∀ {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val}, (tailRequested p π R).RequestedMainLabel sign ⟨d, μ⟩ →
-      ∀ word ∈ R.derivatives, ∀ {z : ℂ}, z ∈ L'.domain sign ⟨d, μ⟩ → ∀ s : ℝ, 0 ≤ K → 1 ≤ s →
-      logPlusNorm ((L.raw sign ⟨d, μ⟩).jet (word ++ [slot]) z) ≤ K * s →
-      (∀ (q : Fin m) (hq : p ≤ q), q.val < d.val → ∀ pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign d μ,
-        UnderPrefix p π ⟨d, pr.1⟩ → UnderPrefix q 0 ⟨d, pr.2⟩ → ∀ v : List (ComplexDerivativeSlot (n + k)), List.Sublist v word →
-          logPlusNorm ((L.raw sign ⟨d, pr.1⟩).jet v z) ≤ K * s ∧
-            logPlusNorm (((Ls q hq).raw sign ⟨d, pr.2⟩).jet v z) ≤ K * s) →
-      logPlusNorm ((L'.raw sign ⟨d, μ⟩).jet word z) ≤ K' * s := by
-  refine ⟨derivLogConstant T slot σ R K, ?_⟩
-  intro ι W A a E S₁ S S₂ L Ls L' hL sign d μ hα word hword z hz s hK hs hslot hfactors
-  have h := derivJet_log_le T slot σ R L Ls L' hL hα word hword hz K s 0 hK hs le_rfl (by simpa using hslot)
-    (fun q hq hql pr hpr hU1 hU2 v hv => by simpa using (hfactors q hq hql pr hpr hU1 hU2 v hv).1)
-    (fun q hq hql pr hpr hU1 hU2 v hv => by simpa using (hfactors q hq hql pr hpr hU1 hU2 v hv).2)
-  simpa using h
-
-#print axioms derivLabelBounds_with_source_controls_exists
-#print axioms derivLabelBounds_exists
 
 end
 

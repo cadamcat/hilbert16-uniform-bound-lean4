@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalClockBands
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.FullMarginCriticalBranches
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearCriticalSubdivision
 import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
+import Hilbert16.ScalarSubdivision.BoxRecursion
+import Hilbert16.ScalarSubdivision.NearCriticalSubdivision
 import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
 /-! # Finite signed physical refinements near a fixed critical family -/
 
@@ -92,8 +79,5 @@ theorem RationalDiskData.full_branch_signed_subdivision_thresholds (D : Rational
   refine ⟨T, fun l => ?_⟩
   obtain ⟨j, σ, hσ, hj⟩ := hT l
   exact ⟨j, σ, hσ, by simpa only [D.fullCriticalBranch_center] using hj⟩
-
-#print axioms ScalarPieceSubdivision.exists_signedNear_refinement
-#print axioms RationalDiskData.full_branch_signed_subdivision_thresholds
 
 end Hilbert16.ScalarSubdivision

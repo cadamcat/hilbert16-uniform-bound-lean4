@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SourceKernel
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Independent rooms of residual additive source calls
 
 A strict ordinary limit lies in one open nonclock ball. Two affine clock
@@ -14,7 +9,6 @@ positive margins on the retained infinite-ratio sequence.
 Source: 10-terminal.tex:973–1029; 11-counting.tex:724–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint Hilbert16.PowerAnnuli

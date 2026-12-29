@@ -1,26 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
 import Hilbert16.CleanRoom.Tools.JointLawListRecut
 import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.FramePolynomial.Atom
 /-! # The rules of the law of a list
 
 The law of a list over a served chart with one ceiling of the angles (`ListedLaw`) passes to a polynomial
@@ -29,7 +14,6 @@ The law of a list over a served chart with one ceiling of the angles (`ListedLaw
 which keeps the frame (`ListedLaw.select`): the same chart, ceiling and regime serve the new list.
 Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,223–241,245–354,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -48,22 +32,6 @@ theorem ListedLaw.polynomial {Y : Fin v → FrameAtom C} (h : ListedLaw C Y) (X 
   rw [Fin.snoc_castSucc]
   exact core
 
-/-- The law of a list passes to a monomial in the scales of a member. -/
-theorem ListedLaw.monomial {Y : Fin v → FrameAtom C} (h : ListedLaw C Y) (member : Fin v) (γ : Space m) :
-    ListedLaw C (Fin.snoc (α := fun _ => FrameAtom C) Y (monomialAtom (Y member) γ)) := by
-  obtain ⟨V, near, order, law, one, regime, c₀, core⟩ := h
-  refine ⟨V, near, order, law.monomial member γ, one, regime, Fin.castSucc c₀, ?_⟩
-  rw [Fin.snoc_castSucc]
-  exact core
-
-/-- The law of a list passes to an ordinary coordinate of the frame. -/
-theorem ListedLaw.coordinate (P : RealPacketField Tag F n b) {Y : Fin v → FrameAtom P.core} (h : ListedLaw P.core Y)
-    (j : Fin n) : ListedLaw P.core (Fin.snoc (α := fun _ => FrameAtom P.core) Y (coordinateAtom P j)) := by
-  obtain ⟨V, near, order, law, one, regime, c₀, core⟩ := h
-  refine ⟨V, near, order, law.coordinate P c₀ core j, one, regime, Fin.castSucc c₀, ?_⟩
-  rw [Fin.snoc_castSucc]
-  exact core
-
 /-- The law of a list passes to the recut of the list to smaller rooms, with a regime of the recut frame. -/
 theorem ListedLaw.recut {Y : Fin v → FrameAtom C} (h : ListedLaw C Y) {U : Set (Space n)} {X : Set (Space k)}
     (context : Inside C U X) (inside : ∀ e, Inside (Y e).core U X) (nonempty : X.Nonempty)
@@ -76,17 +44,5 @@ theorem ListedLaw.recut {Y : Fin v → FrameAtom C} (h : ListedLaw C Y) {U : Set
     subst h
     rfl
   exact ⟨V.recut context, near, order, law.recut context inside nonempty, one, regime, c₀, same _ (inside c₀) core⟩
-
-/-- The law of a list passes to every part of the list which keeps the frame. -/
-theorem ListedLaw.select {Y : Fin v → FrameAtom C} (h : ListedLaw C Y) {u : ℕ} (index : Fin u ↪ Fin v)
-    (frame : ∃ c, (Y (index c)).core = C) : ListedLaw C fun e => Y (index e) := by
-  obtain ⟨V, near, order, law, one, regime, -, -⟩ := h
-  exact ⟨V, near, order, law.select index, one, regime, frame⟩
-
-#print axioms ListedLaw.polynomial
-#print axioms ListedLaw.monomial
-#print axioms ListedLaw.coordinate
-#print axioms ListedLaw.recut
-#print axioms ListedLaw.select
 
 end Hilbert16.CleanRoom.JointGrowth

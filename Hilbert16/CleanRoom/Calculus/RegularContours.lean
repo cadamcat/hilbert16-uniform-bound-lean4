@@ -1,30 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
 import Hilbert16.CleanRoom.Calculus.RegularPathEstimates
-import Hilbert16.CleanRoom.Calculus.RegularRealControl
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Compat
-import Hilbert16.FlagContours.Contour
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Propagation
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Uniform
-import Hilbert16.FlagContours.UniformError
-import Hilbert16.FlagContours.UniformRegime
-import Hilbert16.FlagContours.UniformRows
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
 import Hilbert16.OneRateLayers.PathSupply.SeedContours
 import Hilbert16.OneRateLayers.PathSupply.SeedKinds
 /-! # Uniform contours of the paths of a regular sequence
@@ -32,7 +6,6 @@ import Hilbert16.OneRateLayers.PathSupply.SeedKinds
 The contour construction and the common far comparisons read the uniform real control of the paths only.
 Source: `02-flags.tex:581–727`; `03-separation.tex:91–109`; `04-calculus.tex:59–72`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagPaths.RegularBlocks
@@ -366,8 +339,5 @@ theorem tail_ready {m k : ℕ} {F : FlagSignature m k} {A' : FlagSequence F} {B 
     (fun e : {e | e ∈ H.comparisons} =>
       standardKind_tail_large V hA hJ (hH e.1 e.2) e.1.2)
   exact h.mono fun q u _ hq e he => hq ⟨e, he⟩
-
-#print axioms exists_uniformContours
-#print axioms tail_ready
 
 end Hilbert16.FlagPaths.RegularBlocks

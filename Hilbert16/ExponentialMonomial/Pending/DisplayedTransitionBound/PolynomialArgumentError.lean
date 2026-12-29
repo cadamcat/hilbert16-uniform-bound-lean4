@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PolynomialPerturbation
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PowerBoundaryJets
-import Hilbert16.ExponentialMonomial.RemainderJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.ExponentialTranslation
 /-! # Finite exponential cutoffs with a separate argument error -/
 
 noncomputable section

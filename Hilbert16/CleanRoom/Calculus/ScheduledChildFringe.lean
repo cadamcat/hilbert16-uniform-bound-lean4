@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.ScheduledChildIsolate
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
-import Hilbert16.CleanRoom.Calculus.ScheduledChildWindowBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
 import Hilbert16.CleanRoom.Calculus.ScheduledFringePropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The entire fringe of the chosen negative child
 
 Use the same selected family for isolation and propagation.
@@ -30,7 +9,6 @@ The minimum old angle fixes the rate before the derivative
 orders and the starting thresholds.
 Source: `03-separation.tex:959–1115,1335–1374`, `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.ChildWindowBounds
@@ -89,7 +67,5 @@ theorem fringe (h : ChildWindowBounds V d R P O rate lead price η ε)
   exact (collar i v mem ⟨(A.test i).cut_le_re_of_mem_room (O.domain_subset i d.sign d.band mem.1),
     RateThreshold.Ready.rateReady ra, rg⟩ later).trans
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (Real.exp_pos _).le)
-
-#print axioms fringe
 
 end Hilbert16.CleanRoom.Route.ChildWindowBounds

@@ -63,16 +63,4 @@ theorem poleRatio_prepared (pole : ℂ) (C U : ℝ) (γ : ℚ) (large : Bool)
   · exact poleRatio_prepared_small pole C U γ hτ u (hp rfl) hrep
   · exact poleRatio_prepared_large pole C U γ τ u hrep
 
-theorem poleProfileUnit_norm_large {pole : ℂ} (hp : pole ≠ 0) (U : ℝ) :
-    ‖poleProfileUnit pole U true‖ = |U| := by
-  simp [poleProfileUnit, norm_mul, poleDirection_norm hp]
-
-theorem poleProfileUnit_norm_small {pole : ℂ} (hp : pole ≠ 0) (U : ℝ) :
-    ‖poleProfileUnit pole U false‖ = |U|⁻¹ := by
-  simp [poleProfileUnit, norm_div, poleDirection_norm hp]
-
-#print axioms poleDirection_polar
-#print axioms poleRatio_prepared
-#print axioms poleProfileUnit_norm_small
-
 end Hilbert16.ScalarSubdivision

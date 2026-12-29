@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveFringeCost
-import Hilbert16.CleanRoom.Calculus.PositiveInsideGap
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeNormal
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
 import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
 import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # The angle of a negative term at the gap budget
 
 A single angle at each band absorbs the shift of every deleted
@@ -23,7 +11,6 @@ constant of the jet estimate enters only the numerical threshold.
 Source: `03-separation.tex:91–147`,
 `04-calculus.tex:34–77,407–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -111,20 +98,5 @@ theorem TargetChildJetsOn.gapNormalized {on : ι → ℂ → Prop}
   exact le_normalized_of_decay L0 (packetTestScale_nonneg T s j z fringe.1) bound
     (T.geometry.epsilon_positive j).le v0 (gapAngle_loss s j ha (T.geometry.epsilon_positive j).le small')
     (by rw [mul_comm rate]; exact cost)
-
-theorem TargetChildJets.gapNormalized (children : TargetChildJets O R rate lead) (pos : 0 < rate)
-    (tests : O.family.test = A.test) (small : ∀ j, W.maximumJoinEpsilon j ≤ gapAngle K rate j) :
-    ∃ gate : RateThreshold m, CommonFar A gate ∧
-      ∀ i s (j : Fin m) z, j.val + 1 < m → z ∈ ((O.family.test i).geometry.room s j).fringe →
-        ForwardTarget A gate i z → lead ≤ familyLead A i z →
-        ∀ a ∈ K.tree.children s j 0, a < 0 → ∀ w ∈ R.derivatives,
-          ‖((O.evaluation i).raw s (PacketLabel.child j 0 a)).jet w z‖ ≤
-            Real.exp (-(1 + 1 - a) * (((O.family.test i).geometry.determination s j).scale j z).re) := by
-  exact TargetChildJetsOn.gapNormalized (on := fun i z => lead ≤ familyLead A i z) children pos tests small
-
-#print axioms TargetChildJetsOn.gapNormalized
-#print axioms gapAngle_pos
-#print axioms gapAngle_loss
-#print axioms TargetChildJets.gapNormalized
 
 end Hilbert16.CleanRoom

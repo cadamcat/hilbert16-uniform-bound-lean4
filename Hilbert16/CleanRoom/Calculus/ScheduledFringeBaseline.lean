@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeRoom
-import Hilbert16.OwningSymbols.Pending.JoinCostThreshold
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RawLogarithms
 /-! # The source baseline outside the entering collar
 
 No earlier join is active above this edge. The cosine of every
@@ -16,7 +7,6 @@ retained index has the additional margin needed to pay for a
 secondary cutoff on the short extension.
 Source: `03-separation.tex:174–205,959–1004`, `04-calculus.tex:455–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -68,7 +58,5 @@ theorem fringeBaseline (h : FringePhase T.geometry s j q z.re M)
       rw [atHeight_signedHeight] at angle
       exact common.trans (mul_le_mul_of_nonneg_left
         ((le_add_of_nonneg_left (one_div_pos.mpr (h.positive q)).le).trans angle.le) (Real.exp_pos _).le)
-
-#print axioms fringeBaseline
 
 end Hilbert16.CleanRoom.Route

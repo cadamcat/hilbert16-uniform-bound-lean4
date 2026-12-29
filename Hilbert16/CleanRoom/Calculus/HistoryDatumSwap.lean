@@ -1,41 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Move
 import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinedRoot
 import Hilbert16.CleanRoom.Refinement
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The stage calculation under a replacement of installed root data -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -112,7 +80,5 @@ def StageChain.replaceRootDatum {free : Fin k₀ ↪o Fin k} (H : StageChain cer
 def StageHistory.replaceRootDatum (H : StageHistory certificate Y B) :
     StageHistory (rootCertificate_replaceInstalledDatum certificate D S) Y B :=
   ⟨H.oldFree, H.chain.replaceRootDatum certificate D S⟩
-
-#print axioms StageHistory.replaceRootDatum
 
 end Hilbert16.CleanRoom

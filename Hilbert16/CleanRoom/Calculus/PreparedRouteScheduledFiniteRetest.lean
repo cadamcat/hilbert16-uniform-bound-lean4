@@ -1,43 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAdjust
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayMoves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPrefix
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySolve
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySolve
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPrefix
 /-! # The finite retest along the original free inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -143,8 +108,6 @@ theorem replay_fixedFree (H : ScheduledPreparedChain source free Y B)
       (∀ a, S.chain.index (u a) = H.index (v a)) → g.ReplayAt H.endpoint u v := by
   exact H.replay_controlled laws covered hv (Or.inl fixed)
 
-#print axioms replay_controlled
-
 /-- Retesting a history with only its original free inputs gives exact
 projected samples on a single selection and preserves both leading
 germs at every reached position.
@@ -162,9 +125,5 @@ theorem retest_original_free (H : ScheduledPreparedChain source free Y B)
   obtain ⟨D, p, w, hw, ins, whole, hit, keep⟩ :=
     H.replay_fixedFree laws covered hv (H.fixedFreeAlong_of_surjective all v) g first hu tick
   exact ⟨D, p, w, hw, ins, whole.leading laws.formation, hit, keep⟩
-
-#print axioms fixedFreeAlong_of_surjective
-#print axioms replay_fixedFree
-#print axioms retest_original_free
 
 end Hilbert16.CleanRoom.ScheduledPreparedChain

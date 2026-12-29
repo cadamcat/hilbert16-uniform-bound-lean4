@@ -1,30 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledRawAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolParent
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolProjection
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolRequestEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.Retest.PrefixSupport
 /-! # The announcements of later symbol parents
 
 An announcement for a deeper parent may use a fixed factor or a
@@ -34,7 +8,6 @@ announcements themselves satisfy the same condition.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -106,7 +79,5 @@ theorem symbolParent_entry (h : ProjectsInto T r T₀ T₁) (small : r < m) (lt 
     exact (List.not_mem_nil mem).elim
   · intro t mem
     exact (List.not_mem_nil mem).elim
-
-#print axioms symbolParent_entry
 
 end Hilbert16.CleanRoom.Series

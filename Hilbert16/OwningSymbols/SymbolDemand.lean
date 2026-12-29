@@ -1,17 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.OutputEstimates
 /-!
 # The band demand of a dependent owning symbol
 
@@ -158,8 +146,6 @@ theorem symbolDemand_heldDemandsKept (C : PacketCore Tag F n b) (i : Fin m)
     rcases mem with listed | ⟨old, listed, copy⟩
     · exact Or.inl (retained hj listed before)
     · exact Or.inr ⟨old, retained hj listed ((symbolExtraTransitions_band old t copy).symm ▸ before), copy⟩
-
-#print axioms symbolDemand_heldDemandsKept
 
 /-- A symbol asks for the transitions of the owning band and their
 deeper versions. Both come from the same input transition.

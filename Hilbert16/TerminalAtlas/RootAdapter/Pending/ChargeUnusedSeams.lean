@@ -1,47 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.LaterTransition
-import Hilbert16.MixedLayers.Charge.Pending.TransitionEvaluation
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.Raw
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.TransitionDefs
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
 import Hilbert16.MixedLayers.Charge.Transitions
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
 import Hilbert16.MixedLayers.Weighted.Pending.TransitionBeforeLead
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PresentationIgnoredSlots
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
 /-! # The unused transitions of a charge chart
 
 Before the leading node the central function is kept on the zero prefix.
@@ -50,7 +14,6 @@ extraction passes a node which the value does not read. At the terminal label
 the plan's ordinary room reads that extraction from the coefficient germ.
 Source: `04-calculus.tex:95–109,245–268,1107–1137`, `08-mixed.tex:209–517`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -291,9 +254,5 @@ theorem unused_on_plan {m₀ : ℕ} (node : Fin m₀ ↪o Fin m) (leadRetained :
       (test.admittedRegion_subset_domain E.coverageThreshold _ _ _ admitted) parent child
 
 end MixedChargeChart
-
-#print axioms MixedChargeChart.unused_main_beforeLead
-#print axioms MixedChargeChart.unused_main_afterLead
-#print axioms MixedChargeChart.unused_on_plan
 
 end Hilbert16.MixedLayers

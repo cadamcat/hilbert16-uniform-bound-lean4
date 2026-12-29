@@ -2,28 +2,7 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedCentralWorkingBuilder
-import Hilbert16.CleanRoom.Calculus.PreparedFittedSolvedAnswer
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The ceilings of a finite part of the solved list
 
 Fix one neighborhood of the ordinary base and the individual prices
@@ -31,7 +10,6 @@ at each band. Take the minimum only over the active part. The orders,
 reserve and cutoff floor of a trial can still vary with its full demand.
 Source: `03-separation.tex:132–147,191–205`, `04-calculus.tex:34–77,417–429,494–537,943–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -113,10 +91,5 @@ theorem PreparedCentralWorkingSelectionWithReserve.narrow
   exact ⟨near, jets, reserve, opened, centre, sub, fit, order, fun h => charge (keep h), mono, pos,
     fun a on demand jet taylor same safe below =>
       serve a on demand jet taylor same safe (fun j => (below j).trans (le _ j))⟩
-
-#print axioms TrialPrices.ceiling_pos
-#print axioms TrialPrices.ceiling_le
-#print axioms TrialPrices.le_ceiling
-#print axioms PreparedCentralWorkingSelectionWithReserve.narrow
 
 end Hilbert16.CleanRoom.Series

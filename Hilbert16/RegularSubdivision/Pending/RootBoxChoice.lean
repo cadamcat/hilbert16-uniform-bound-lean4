@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.Covers.Regular
-import Hilbert16.Blueprint.Subdivision.Covers.RootStateRoom
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Pending.RootBoxField
-import Hilbert16.RegularSubdivision.Pending.RootBoxGood
-import Hilbert16.RegularSubdivision.Pending.RootBoxSet
 import Hilbert16.RegularSubdivision.Pending.RootBoxWitness
-import Hilbert16.RegularSubdivision.RegularRoomSubdivision
-import Hilbert16.TerminalModels.BoxDataChoice
-import Hilbert16.TerminalModels.Pending.DefinableChoice
+import Hilbert16.Blueprint.Subdivision.Covers.Regular
 /-! # Definable parameter-only data of a terminal box with a state room
 
 A terminal box whose simple-root branch keeps its state room has a

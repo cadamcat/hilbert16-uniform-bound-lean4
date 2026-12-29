@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.CleanRoom.Tools.JointLawChartHistories
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 import Hilbert16.PacketCalculus.ValueOffsetProfiles
-import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
+import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
+import Hilbert16.CleanRoom.Tools.JointLawChartHistories
 /-! # The forward families of a served chart
 
 The availability of the scalar of the frame has the tracked states as its histories. A selected family is certified when it
@@ -39,7 +10,6 @@ their speeds.
 Source: `02-flags.tex:288–407,429–487,581–697`; `03-separation.tex:78–112,142–172,1107–1166,1211–1299,1335–1392`;
 `04-calculus.tex:34–77,95–158,223–241,288–304,663–694,704–794`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -310,12 +280,6 @@ theorem trackedHistories_probes {K : Set (ComplexSpace n)} (nbhd : K ∈ 𝓝 (f
 /-- The probes and the aimed families of the histories. -/
 theorem trackedHistories_probesAndAims : (P.trackedHistories S regime within).ProbesAndAims :=
   ⟨fun _ _ nbhd => trackedHistories_probes nbhd, trackedHistories_aimed⟩
-
-#print axioms PacketTargets.along
-#print axioms trackedHistories
-#print axioms trackedHistories_targets
-#print axioms trackedHistories_aimed
-#print axioms trackedHistories_probesAndAims
 
 end OwnAnswers
 

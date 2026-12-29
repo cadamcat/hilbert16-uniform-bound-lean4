@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagSequences.HeightBounds
 import Hilbert16.FlagSequences.HeightDecisions
 import Hilbert16.FlagSequences.InsertionHeights
 /-!
@@ -117,12 +115,5 @@ theorem sameHeight_of_heightBound_lowerLog {m k : ℕ} {F : FlagSignature m k}
     SameHeight A i j := by
   exact ⟨⟨N + 1, hu.eventual_tower (A.diverges j)⟩,
     ⟨1, hl.reference_tower (A.diverges i) (A.diverges j)⟩⟩
-
-#print axioms LowerLog.subsequence
-#print axioms LowerLog.not_smallLog
-#print axioms select_log_comparison
-#print axioms HeightBound.eventual_tower
-#print axioms LowerLog.reference_tower
-#print axioms sameHeight_of_heightBound_lowerLog
 
 end Hilbert16.FlagSequences

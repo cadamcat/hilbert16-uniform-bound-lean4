@@ -1,26 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWActualDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWFieldRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWOriginalLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWRates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerMiddleProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerOriginalField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerProfiles
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerTrajectory
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRationalCharges
 /-! # Actual middle trajectories in independent one-rate coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint
@@ -70,21 +52,5 @@ theorem mixedIntegerMiddleTrajectory_derivative {a : ℕ} {K : ScalarKernel a} {
       _ = _ := by rw [hclock]
   rw [hid] at hd
   simpa only [Function.comp_def, t] using hd
-
-/-- The middle trajectory keeps both old source-domain preimages. No
-entry into a new small state ball is inferred from this broad admission.
-Source: 10-terminal.tex:973–1029. -/
-theorem mixedIntegerMiddleTrajectory_source_domain {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (rates : MixedBoundedWRateData S) (N : MixedChargeNormalization S)
-    (A v : ℝ) (hA : 0 ≤ A) (x : Space a) (hx : x ∈ K.domain)
-    (hcut : 2*A ≤ N.clock (C.layout x).1) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
-    complexify (mixedIntegerMiddleArguments C N A x s
-      (mixedIntegerGaugeTrajectory C v x (layerMiddleTime (A/N.clock (C.layout x).1) s))) ∈
-      mixedIntegerToGauge S ⁻¹' mixedBoundedWDomain S v := by
-  have hL := ((C.admitted x).mp hx).1
-  have ht := layerMiddleTime_mem (layerMiddleShift_mem hA (N.clock_positive hL) hcut) hs
-  change mixedIntegerToGauge S (complexify _) ∈ mixedBoundedWDomain S v
-  rw [mixedIntegerToGauge_real, mixedIntegerMiddleArguments_original C N A v x s hL.ne']
-  exact mixedBoundedWActualArguments_domain C rates v x hx _ _ ht (C.trajectory_room x hx _ ht)
 
 end Hilbert16.RawPackets

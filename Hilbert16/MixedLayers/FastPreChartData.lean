@@ -1,29 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastCentralPassage.Room
 import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastInverseSlopeDisk
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
 import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.PoleDefs
+import Hilbert16.MixedLayers.Pending.MixedChartPieces
 import Hilbert16.MixedLayers.Weighted.PreChart
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
+import Hilbert16.MixedLayers.Weighted.FastPresentationValues
+import Hilbert16.MixedLayers.FastInverseSlopeDisk
 /-!
 # Data of the fast-damping pre-chart
 

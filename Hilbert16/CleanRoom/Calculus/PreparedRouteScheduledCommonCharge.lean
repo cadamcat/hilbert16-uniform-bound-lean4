@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChargeScale
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceSequences
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FlagModerate
-import Hilbert16.CleanRoom.NormalizationSizes
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationNormalization.LeadingNormalization
-import Hilbert16.Retest.PrefixSupport
 /-! # A common monomial bound before storing a leading division -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -91,8 +72,5 @@ theorem scheduled_leading_charge (uncut : E.NoCut) {start : ℕ} {β : Space E.m
     monomialValue E.field δ x ^ 1 ≤ (Factors.exponential (-exponentCoordinates E.m ν) (E.field.scale x))⁻¹
   rw [pow_one, Factors.exponential_neg, inv_inv]
   exact ⟨(le.trans tiny).trans ((one_le_inv₀ positive).mpr tiny), le⟩
-
-#print axioms scheduled_common_charge
-#print axioms scheduled_leading_charge
 
 end Hilbert16.CleanRoom.Route

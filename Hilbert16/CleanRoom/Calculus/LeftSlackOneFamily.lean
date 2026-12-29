@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.LeftSlackDependent
-import Hilbert16.CleanRoom.Calculus.LeftSlackExplicitCap
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackRules
-import Hilbert16.CleanRoom.Calculus.LeftSlackSums
-import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
 import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
+import Hilbert16.CleanRoom.Calculus.LeftSlackExplicitCap
 /-! # The left slack of one family
 
 On one controlled family whose consecutive gaps are at least one after the common starts, every consecutive gap is read a
@@ -26,7 +12,6 @@ difference being excluded at the column itself. The backgrounds are bounded by t
 every common far threshold is read a fixed step before the columns.
 Source: `02-flags.tex:17–71,288–336,389–404`; `04-calculus.tex:34–77,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -450,10 +435,5 @@ theorem back_consecutive_of_explicit (shape : BlockShape F) (nonneg : 0 ≤ c) (
       (fun t' h' le => ih t' (by omega) h')
 
 end Step
-
-#print axioms background_le
-#print axioms back_step
-#print axioms back_consecutive
-#print axioms back_consecutive_of_explicit
 
 end Hilbert16.CleanRoom.LeftSlack

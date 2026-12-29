@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleDirections
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSinglePack
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Composition of a first-order substitution with earlier physical inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -113,11 +95,5 @@ theorem composed_derivative (pass : p.Passive) (last : z.val+1 = E.n)
     exact (ContinuousLinearMap.differentiableAt _).comp x an.differentiableAt
   rw [eq.fderiv_eq, fderiv_comp x smooth diff, ContinuousLinearMap.comp_assoc,
     G.projection_derivative p z B pass last hx, ContinuousLinearMap.comp_assoc]
-
-#print axioms slice_motion
-#print axioms include_unit
-#print axioms include_free
-#print axioms projection_derivative
-#print axioms composed_derivative
 
 end Hilbert16.CleanRoom.Route.ScheduledRatioGraph

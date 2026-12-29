@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.TaylorScaling
 import Hilbert16.CleanRoom.TaylorSlope
 /-! # The rescaled Taylor limit at a visible center -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -48,8 +47,5 @@ theorem value_limit {m : ℕ} (hm : 1 < m) (c : ℕ → ℕ → ℝ) (G w h s : 
   have finite := scaled_sum_limit hm c h s gap lower top step
   have error := error_limit m (fun a => G a - sum a) h s remainder small step
   simpa only [sum,sub_div,sub_add_cancel,zero_add] using error.add finite
-
-#print axioms error_limit
-#print axioms value_limit
 
 end Hilbert16.CleanRoom.VisibleCenter

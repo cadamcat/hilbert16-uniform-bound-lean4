@@ -1,27 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseSlope
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
 /-! # Recognition of a physical input from its transverse value -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -91,8 +72,5 @@ theorem recover (uncut : D.NoCut) {s : ℕ → ℕ} (strict : StrictMono s)
   filter_upwards [strict.tendsto_atTop.eventually room, left _ hr, right _ hr, ordinary, free, same]
     with a h hx hy ho hf eq
   exact h _ hx _ hy ho hf eq
-
-#print axioms unique_on_balls
-#print axioms recover
 
 end Hilbert16.CleanRoom.Route.ScheduledTransverse

@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.DefectPropagation
 import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.ProxyPhaseStrip
 import Hilbert16.Separation.SideWidth
 /-!
 Actual corrected logarithms retain their free and triangular identities,
@@ -341,41 +331,4 @@ theorem norm_proxy_dependent_residual_le_error (B : CoupledProxyFamily G)
         1 + flagCoefficientNormSum F) (B.error.nonnegative z.re))
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) hwidth _) A.commonBound_positive.le))
 
-/-- Removing the retained affine scale sum leaves an actual analytic
-function on a neighborhood of the full proxy closure. -/
-theorem analyticOnNhd_proxy_triangular_remainder (B : CoupledProxyFamily G)
-    (i : ι) (r : Fin m) (hindex : p.val ≤ r.val + 1) :
-    AnalyticOnNhd ℂ (fun z => B.logarithm i r z -
-      ∑ l ∈ Finset.univ.filter (r < ·), (F.coefficient r l : ℂ) * B.scale i l z)
-        (closure (B.domain i)) := by
-  have hlogIndex : p ≤ r ∨ r.val + 1 = p.val := by
-    by_cases h : p ≤ r
-    · exact Or.inl h
-    · right
-      change ¬ p.val ≤ r.val at h
-      omega
-  intro z hz
-  apply (B.logarithm_holomorphic i r hlogIndex z hz).sub
-  apply Finset.analyticAt_fun_sum
-  intro l hl
-  have hrl := (Finset.mem_filter.mp hl).2
-  have hpl : p ≤ l := by
-    change r.val < l.val at hrl
-    change p.val ≤ l.val
-    omega
-  exact analyticAt_const.mul (B.scale_holomorphic i l hpl z hz)
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.sum_flag_coefficients_eq_later
-#print axioms Hilbert16.Separation.norm_affine_interpolation_sub_le
-#print axioms Hilbert16.Separation.continuous_realTaylor_vertical
-#print axioms Hilbert16.Separation.proxy_domain_subset_path
-#print axioms Hilbert16.Separation.norm_band_background_sub_realTaylor
-#print axioms Hilbert16.Separation.norm_proxy_free_logarithm_sub_freePath
-#print axioms Hilbert16.Separation.norm_proxy_dependent_sub_realTaylor
-
-#print axioms Hilbert16.Separation.coupledIdentityError
-#print axioms Hilbert16.Separation.norm_proxy_dependent_residual_le_error
-#print axioms Hilbert16.Separation.analyticOnNhd_proxy_triangular_remainder
-#print axioms Hilbert16.Separation.le_of_named_proxy_pieces

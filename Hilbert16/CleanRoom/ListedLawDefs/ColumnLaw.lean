@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Definitions of safe columns read on the real input
 
@@ -16,7 +7,6 @@ real curves at a column, the curves met by a set of real inputs, and column grow
 (`Hilbert16.CleanRoom.JointLaw`); the theorems about them stay in `Hilbert16.CleanRoom.Calculus.ColumnLaw`.
 Source: `03-separation.tex:149–172`; `04-calculus.tex:101–127,1077–1087`; `08-mixed.tex:579–644,1285–1297`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

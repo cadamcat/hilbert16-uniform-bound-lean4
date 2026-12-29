@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-!
 # The background demand is monotone in the request
 
@@ -62,15 +54,5 @@ theorem backgroundCutLabels_mono (p : Fin m) (π : Space p.val) {L R : PacketReq
     (h : L.Refines R) : backgroundCutLabels p π L ⊆ backgroundCutLabels p π R :=
   Finset.union_subset_union (Finset.union_subset_union_left h.1)
     (backgroundTerminalKeys_mono h.2.2.2.1)
-
-theorem backgroundRoomDemand_heldDemandsKept {Tag : Type} {F : FlagSignature m k}
-    (V : PacketAtlas Tag F n b) (l p : Fin m) (π : Space p.val) {R Q : PacketRequest m n k b}
-    (kept : WordsItemsKept R Q) :
-    WordsItemsKept (backgroundRoomDemand V l p π R) (backgroundRoomDemand V l p π Q) := by
-  obtain ⟨words, ⟨labels, uses, normalizations, transitions, earlier⟩⟩ :=
-    backgroundDemand_heldDemandsKept l p π kept
-  exact ⟨words, labels, uses, normalizations, transitions, earlier⟩
-
-#print axioms backgroundRoomDemand_heldDemandsKept
 
 end Hilbert16.OwningSymbols

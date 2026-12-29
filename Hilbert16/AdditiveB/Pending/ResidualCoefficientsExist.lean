@@ -1,34 +1,12 @@
-import Hilbert16.AdditiveA.LateralParts
+import Hilbert16.AdditiveB.Pending.ResidualFieldTaylor
+import Hilbert16.AdditiveB.Pending.ResidualSolve
 import Hilbert16.AdditiveB.Pending.CompositionAnalytic
 import Hilbert16.AdditiveB.Pending.CompositionCongr
 import Hilbert16.AdditiveB.Pending.DriftProductAnalytic
 import Hilbert16.AdditiveB.Pending.DriftProductCongr
 import Hilbert16.AdditiveB.Pending.ResidualDomainOpen
-import Hilbert16.AdditiveB.Pending.ResidualFieldTaylor
 import Hilbert16.AdditiveB.Pending.ResidualPureIncrement
-import Hilbert16.AdditiveB.Pending.ResidualSolve
 import Hilbert16.AdditiveB.Pending.ResidualStage
-import Hilbert16.AdditiveB.ResidualParts
-import Hilbert16.AdditiveB.ResidualRecursion
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBDriftProduct
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The actual residual coefficient system exists -/
 
 noncomputable section

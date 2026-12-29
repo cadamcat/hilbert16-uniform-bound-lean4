@@ -2,19 +2,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
 import Hilbert16.CleanRoom.Calculus.ChartRing
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledTransitionMask
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.NodeDemands
 /-! # Restricting the two adjacent readings of one implicit step
 
 Use the same finite prefix test on both sheets. A retained input has
@@ -23,7 +13,6 @@ every child read as zero. The equations and the derivative symbols
 at zero are retained throughout.
 Source: `04-calculus.tex:95–109,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -150,10 +139,6 @@ theorem meets (d : Demand m n k q)
     split_ifs with on
     · exact read (by intro o ho; obtain rfl := Option.some.inj ho; exact on) lt hs hν
     · exact smallZero _ _ _ _
-
-#print axioms exact_restrict
-#print axioms remainder
-#print axioms meets
 
 end NodeSelection
 

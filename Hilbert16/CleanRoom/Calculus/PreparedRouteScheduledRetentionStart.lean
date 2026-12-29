@@ -1,38 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRetestStart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
 import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
 /-! # Signed arrays and physical hits at an eligible scheduled retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -110,8 +79,6 @@ theorem scheduledSelectedRootRetention_chronological :
       selected.anchorMap.current_scale x hx, fun _ => selected.anchorMap.actual_pullback x hx⟩
   · exact prepared_retest_terminal_germs S _ _ selected.tested.2.2.property.2.2.2.1.1
 
-#print axioms scheduledSelectedRootRetention_chronological
-
 /-- The selected native root test also retains both signed arrays in
 every original dependent background. This is the background comparison
 used when the first paired regular solve is reached.
@@ -120,8 +87,6 @@ theorem scheduledSelectedRootRetention_backgrounds :
     (scheduledSelectedRootRetention records uniform positive recorded S free eligible selected scheduled).BackgroundArrays := by
   intro i _
   exact prepared_retest_terminal_germs S _ _ (selected.tested.2.2.property.2.2.2.2.1 i)
-
-#print axioms scheduledSelectedRootRetention_backgrounds
 
 /-- The selected test for an eligible saturation supplies one comparison
 of the scalar and all original dependent backgrounds. Both readings use
@@ -136,7 +101,5 @@ theorem ScheduledRootRecords.retainedStart :
   exact ⟨test, served,
     scheduledSelectedRootRetention_chronological records uniform positive recorded S free eligible test served,
     scheduledSelectedRootRetention_backgrounds records uniform positive recorded S free eligible test served⟩
-
-#print axioms ScheduledRootRecords.retainedStart
 
 end Hilbert16.CleanRoom.Route

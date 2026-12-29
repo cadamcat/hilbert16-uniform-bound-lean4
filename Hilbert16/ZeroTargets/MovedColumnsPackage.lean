@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.SourceEnvelopePackage
-import Hilbert16.ZeroTargets.AnalyticDepth
-import Hilbert16.ZeroTargets.ChildColumns.MovedChildColumns
-import Hilbert16.ZeroTargets.MovedChildWindow
-import Hilbert16.ZeroTargets.Pending.MovedChildCopyExists
-import Hilbert16.ZeroTargets.Pending.MovedColumnsOfCopy
 import Hilbert16.ZeroTargets.Pending.MovedWindowChoice
+import Hilbert16.ZeroTargets.Pending.MovedColumnsOfCopy
+import Hilbert16.ZeroTargets.Pending.MovedChildCopyExists
 /-!
 Zero subtrees: moved left columns of an isolated child, from the child's proxies
 and growth, an admissible moved window, the moved copy and its columns.

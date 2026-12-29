@@ -1,30 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.WeightedCurves.WeightedSafeInterval
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # The real curves of carried tests
 
 The carried references give the chart input and its background along the
 real ray. The ordinary Taylor control of that test bounds its real jets.
 Source: `04-calculus.tex:46–57,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -101,8 +83,5 @@ theorem ServedChart.sweptColumns (V : ServedChart C) (A : ControlledPacketTests 
   exact columns i (A.test i).ordinary.real_reference a start fun u hu =>
     ⟨ready u hu, V.realCurveAt A carried control subset_closure taylor i u
       ((A.test i).geometry_backstep.symm.trans_lt (start.trans_le hu.1))⟩
-
-#print axioms ServedChart.realCurveAt
-#print axioms ServedChart.sweptColumns
 
 end Hilbert16.CleanRoom

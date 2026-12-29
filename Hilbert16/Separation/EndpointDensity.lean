@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.CoupledRegions
 /-!
 The strict named interiors and collars cover the coupled domain away from
@@ -102,6 +100,3 @@ theorem le_of_vertical_compl_finite {U : Set ℂ} {f : ℂ → ℝ} {z : ℂ} {c
   simpa only [hlinez] using ge_of_tendsto hlim hevent
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.coupledDomain_cover_away_endpoints
-#print axioms Hilbert16.Separation.le_of_vertical_compl_finite

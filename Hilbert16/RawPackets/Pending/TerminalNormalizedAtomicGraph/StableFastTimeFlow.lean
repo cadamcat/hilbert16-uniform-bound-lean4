@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.TerminalModels.RealFactorCharts
 import Hilbert16.TerminalModels.StableRealField
 /-! # Analytic fixed fast-time segments of stable passages -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

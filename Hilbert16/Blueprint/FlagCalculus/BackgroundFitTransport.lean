@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # Background fits of prepared later requests
 
 A transported family reads its certified source family on the prepared requests.
@@ -16,8 +7,6 @@ one: an item which the source state already had is paid by the certificate of
 the source room, and every other item is new for the prepared request.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–53,141–158,280–304.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -84,8 +73,5 @@ theorem backgroundRoomFits_of_source {P : PacketCore Tag F n b}
   · exact Or.inr (Or.inl ⟨u, uses u hu, List.not_mem_nil, demand⟩)
   · exact Or.inr (Or.inr (Or.inl ⟨t, transitions t ht, List.not_mem_nil, terms⟩))
   · exact Or.inr (Or.inr (Or.inl ⟨t, transitions t ht, List.not_mem_nil, active.1, terms⟩))
-
-#print axioms backgroundRoomFits_of_prepared
-#print axioms backgroundRoomFits_of_source
 
 end Hilbert16.Blueprint

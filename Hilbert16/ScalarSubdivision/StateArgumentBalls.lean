@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Real coordinate bounds in complex state-argument balls -/
 
@@ -42,7 +39,5 @@ theorem stateProfileArguments_ball_iff {n r : ℕ} (y y₀ : Space n)
           Fin.append_right, Pi.zero_apply, Complex.ofReal_zero, sub_zero, Complex.norm_real] using hk
     · simpa only [Pi.sub_apply, complexify, stateProfileArguments, Fin.append_right,
         ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs] using hz
-
-#print axioms stateProfileArguments_ball_iff
 
 end Hilbert16.ScalarSubdivision

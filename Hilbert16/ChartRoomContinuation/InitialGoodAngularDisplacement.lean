@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Good-contour displacement on the broad angular range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -74,7 +69,5 @@ theorem initialBand_good_height_le_on_angular_range
     have height := (mul_le_mul_iff_right₀ (half_pos ratePositive)).mp (gain.trans phaseBound)
     exact sub_le_iff_le_add'.mp height
   · exact (le_of_not_ge rises).trans (le_add_of_nonneg_right nonnegative)
-
-#print axioms initialBand_good_height_le_on_angular_range
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

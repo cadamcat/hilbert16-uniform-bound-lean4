@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Large.LargeActual
-import Hilbert16.PowerAnnuli.Large.LargeCompact
-import Hilbert16.PowerAnnuli.Large.ProdStep
 import Hilbert16.PowerAnnuli.Long.LongActual
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.StepActual
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Backward trims along actual paths: `path_trim_backward`
 -/

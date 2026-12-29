@@ -1,34 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
 import Hilbert16.MixedLayers.FastGraphBound
 import Hilbert16.MixedLayers.FastJointDefs
-import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastRoomGap
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ChargeSetsLower
-import Hilbert16.MixedLayers.Pending.FastInputDivisor
-import Hilbert16.MixedLayers.Pending.FastInputSeries
 import Hilbert16.MixedLayers.Pending.ImbalanceGap
 import Hilbert16.MixedLayers.Pending.JnormAdd
+import Hilbert16.MixedLayers.FastJointNorm
 import Hilbert16.MixedLayers.Pending.JnormDegLE
 import Hilbert16.MixedLayers.Pending.JnormFieldDeriv
 import Hilbert16.MixedLayers.Pending.JnormFieldRow
 import Hilbert16.MixedLayers.Pending.JnormMonoSet
 import Hilbert16.MixedLayers.Pending.JnormMul
 import Hilbert16.MixedLayers.Pending.JnormMulStrict
-import Hilbert16.MixedLayers.Pending.SnormLeCoeff
 import Hilbert16.MixedLayers.Pending.SnormTransfer
 /-!
 # The input contraction in the weighted coefficient norm

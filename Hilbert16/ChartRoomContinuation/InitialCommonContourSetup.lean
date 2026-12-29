@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 /-! # The common numerical floor for a fourth-power contour setup -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -55,7 +52,5 @@ theorem initialCommon_contourSetup_exists (m : ℕ) {C w θ : ℝ} (Cnonnegative
       big := fun j => refLarge _ ((le_max_left _ _).trans (references j u late))
       gap := fun j l order => gapLarge _ ((le_max_right _ _).trans (gaps j l u late order)) } }
   exact ⟨S, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-#print axioms initialCommon_contourSetup_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

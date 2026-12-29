@@ -1,8 +1,4 @@
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Positive triangular exponent rewrites
 
@@ -171,17 +167,6 @@ theorem coeff_reindex_map [Zero R] (a : CoefficientArray n R)
     (a.reindex e).coeff (e.addEquiv g) = a.coeff g := by
   simp only [coeff_reindex, e.addEquiv.symm_apply_apply]
 
-/-- Reindexing carries the entire actual support to its exact image. -/
-theorem support_reindex [Zero R] (a : CoefficientArray n R)
-    (e : TriangularExponentChange n) :
-    Function.support (a.reindex e).coeff = e.addEquiv '' Function.support a.coeff := by
-  ext g
-  constructor
-  · intro hg
-    exact ⟨e.addEquiv.symm g, hg, e.addEquiv.apply_symm_apply g⟩
-  · rintro ⟨h, hh, rfl⟩
-    simpa only [Function.mem_support, coeff_reindex_map] using hh
-
 /-- Reindexing one leaf moves its exponent and keeps its coefficient. -/
 theorem reindex_single [Zero R] (e : TriangularExponentChange n) (g : FlagExponent n) (r : R) :
     (single g r).reindex e = single (e.addEquiv g) r := by
@@ -227,16 +212,6 @@ def arrayRingHom (e : TriangularExponentChange n) :
     apply CoefficientArray.toHahnSeries_injective
     simp only [CoefficientArray.toHahnSeries_reindex, CoefficientArray.toHahnSeries_mul, map_mul]
 
-/-- No coefficient identity is lost under a triangular rewrite. -/
-theorem arrayRingHom_injective (e : TriangularExponentChange n) :
-    Function.Injective (e.arrayRingHom : CoefficientArray n R → CoefficientArray n R) := by
-  intro a b hab
-  apply CoefficientArray.ext
-  funext g
-  have hg := congrArg (fun v : CoefficientArray n R => v.coeff (e.addEquiv g)) hab
-  change (a.reindex e).coeff (e.addEquiv g) = (b.reindex e).coeff (e.addEquiv g) at hg
-  simpa only [CoefficientArray.coeff_reindex_map] using hg
-
 end TriangularExponentChange
 
 namespace CoefficientArray
@@ -269,56 +244,6 @@ theorem coeff_affineReindex (a : CoefficientArray n R) (e : TriangularExponentCh
     (a.affineReindex e b).coeff g = a.coeff (e.addEquiv.symm (g - b)) := by
   rw [affineReindex, coeff_shift, coeff_reindex]
 
-/-- Exact affine reindexing retains every old germ, including at negative
-raw exponents and negative translations. -/
-theorem coeff_affineReindex_map (a : CoefficientArray n R) (e : TriangularExponentChange n)
-    (b g : FlagExponent n) :
-    (a.affineReindex e b).coeff (b + e.addEquiv g) = a.coeff g := by
-  rw [coeff_affineReindex, add_sub_cancel_left, e.addEquiv.symm_apply_apply]
-
-/-- The actual affine support is its exact image, not a selected bound. -/
-theorem support_affineReindex (a : CoefficientArray n R) (e : TriangularExponentChange n)
-    (b : FlagExponent n) :
-    Function.support (a.affineReindex e b).coeff =
-      (fun g => b + e.addEquiv g) '' Function.support a.coeff := by
-  rw [affineReindex, support_shift, support_reindex, Set.image_image]
-
-/-- A fixed affine rewrite preserves coefficient addition and zero. -/
-def affineReindexHom (e : TriangularExponentChange n) (b : FlagExponent n) :
-    CoefficientArray n R →+ CoefficientArray n R where
-  toFun a := a.affineReindex e b
-  map_zero' := by
-    change shift b (e.arrayRingHom 0) = 0
-    rw [map_zero, shift_zero_array]
-  map_add' a d := by
-    change shift b (e.arrayRingHom (a + d)) = _
-    rw [map_add, shift_add]
-    rfl
-
-/-- Affine extraction cannot identify different source arrays. -/
-theorem affineReindexHom_injective (e : TriangularExponentChange n) (b : FlagExponent n) :
-    Function.Injective (affineReindexHom e b : CoefficientArray n R → CoefficientArray n R) := by
-  intro a d had
-  apply ext
-  funext g
-  have hg := congrArg (fun v : CoefficientArray n R => v.coeff (b + e.addEquiv g)) had
-  change (a.affineReindex e b).coeff (b + e.addEquiv g) =
-    (d.affineReindex e b).coeff (b + e.addEquiv g) at hg
-  simpa only [coeff_affineReindex_map] using hg
-
 end CoefficientArray
-
-#print axioms TriangularExponentChange.addEquiv
-#print axioms TriangularExponentChange.strictMono
-#print axioms TriangularExponentChange.positive
-#print axioms TriangularExponentChange.prefixLeftFinite
-#print axioms CoefficientArray.support_reindex
-#print axioms CoefficientArray.reindex_single
-#print axioms TriangularExponentChange.arrayRingHom
-#print axioms TriangularExponentChange.arrayRingHom_injective
-#print axioms CoefficientArray.reindex_shift
-#print axioms CoefficientArray.support_affineReindex
-#print axioms CoefficientArray.affineReindexHom
-#print axioms CoefficientArray.affineReindexHom_injective
 
 end Hilbert16.Retest

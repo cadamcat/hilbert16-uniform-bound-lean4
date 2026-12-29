@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedNativeSampleCut
-import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
-import Hilbert16.CleanRoom.Tools.JointLawSourceRoomReadback
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
 import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleSource
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Angular admission of the visible native sample family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -84,7 +69,5 @@ theorem VisibleNativeSampleSource.inAngularRooms (B : VisibleNativeSampleSource 
     cutoffLift := fun i c => alignedInputEvaluation_lift (input i) ((seed i).cutoff c) Set.Subset.rfl
     cutoffJets := fun i c word =>
       congrFun (alignedInputEvaluation_jet (input i) ((seed i).cutoff c) Set.Subset.rfl) word }, angles⟩
-
-#print axioms VisibleNativeSampleSource.inAngularRooms
 
 end Hilbert16.CleanRoom.JointGrowth

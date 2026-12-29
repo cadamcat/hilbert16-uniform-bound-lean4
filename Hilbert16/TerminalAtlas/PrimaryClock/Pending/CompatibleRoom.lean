@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.BoxKernels.StableRoom.Kernel
 import Hilbert16.TerminalAtlas.PrimaryClock.StableSourceData
-import Hilbert16.TerminalModels.StableRealField
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas.PrimaryClock

@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StartComparison
-import Hilbert16.EliminationNumerics.MonomialAnchors
-import Hilbert16.EliminationNumerics.Monomials
-import Hilbert16.Retest.PrefixSupport
 /-! # Logarithmic control of all scales from the first width index onward -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -95,8 +79,5 @@ theorem NoCut.width_scale_bound (uncut : D.NoCut)
   have sign := neg_le_abs L
   dsimp only [L] at *
   nlinarith
-
-#print axioms NoCut.scales_large
-#print axioms NoCut.width_scale_bound
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

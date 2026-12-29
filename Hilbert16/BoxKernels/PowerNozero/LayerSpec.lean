@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.ZeroBase
 /-!
 # One-rate layer specs of nozero boxes with nonzero time exponent
@@ -206,9 +202,5 @@ theorem spec_base_zero : ∀ w, L.spec.base.field.realValue w = 0 := fun w =>
   zeroField_realValue _ w
 
 end BoxLayerData
-
-#print axioms boxLayerField
-#print axioms boxLayerField_realValue
-#print axioms BoxLayerData.spec
 
 end Hilbert16.BoxKernels

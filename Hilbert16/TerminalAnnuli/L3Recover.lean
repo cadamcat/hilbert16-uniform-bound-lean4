@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.TerminalAnnuli.L3Factor
 import Hilbert16.TerminalAnnuli.L3FactorDef
 import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Inverse
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3StraightData
 /-!
 # Recovering the original factor from straightened profiles
 
@@ -78,8 +71,5 @@ theorem value_straighten (o : ComplexSpace k) (ho : o ∈ ball T.o0 (T.δ / 2)) 
   rw [wo_append, wy_append, T.recover o ho X hXs hY, T.recover_slow o ho X hXs hY]
 
 end L3Setup
-
-#print axioms L3Setup.recover
-#print axioms L3Setup.value_straighten
 
 end Hilbert16.TerminalAnnuli

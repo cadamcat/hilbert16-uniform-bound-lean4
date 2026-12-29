@@ -1,10 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.EndpointIntegrals.FlowConstancy
 /-!
 # Transverse regularity of chart mismatches
 
@@ -44,19 +39,6 @@ theorem log_chart_hasFDerivAt {g : Plane → Plane} {z : Plane} {g' : Plane →L
     have h2 := h1.log hu.ne'
     convert h2 using 1
 
-/-- In a regular chart, `d log u - c d log τ` never vanishes. -/
-theorem log_chart_combination_ne_zero {g' : Plane →L[ℝ] Plane} (hbij : Function.Surjective g')
-    {τ u : ℝ} (hu : 0 < u) (c : ℝ) :
-    u⁻¹ • (ContinuousLinearMap.snd ℝ ℝ ℝ).comp g' -
-      c • (τ⁻¹ • (ContinuousLinearMap.fst ℝ ℝ ℝ).comp g') ≠ 0 := by
-  intro h
-  obtain ⟨w, hw⟩ := hbij ((0 : ℝ), (1 : ℝ))
-  have h1 := congrArg (fun L : Plane →L[ℝ] ℝ => L w) h
-  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
-    hw, smul_eq_mul, mul_zero, mul_one, sub_zero, ContinuousLinearMap.zero_apply] at h1
-  exact (inv_pos.mpr hu).ne' h1
-
 /-- A nonzero functional killing a vector transverse to a clock is nonzero on
 the complementary transverse direction. -/
 theorem functional_perp_ne_zero (ℓ : Plane →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (horizontal : Bool)
@@ -85,8 +67,5 @@ theorem functional_perp_ne_zero (ℓ : Plane →L[ℝ] ℝ) (hℓ : ℓ ≠ 0) (
     ext <;> simp
   rw [hw, map_add, map_smul, map_smul, hbasis.1, hbasis.2]
   simp
-
-#print axioms log_chart_combination_ne_zero
-#print axioms functional_perp_ne_zero
 
 end Hilbert16.TerminalAnnuli

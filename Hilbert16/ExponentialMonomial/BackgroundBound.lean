@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.ScaleModulus
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.ProxyIdentities
 import Hilbert16.Separation.QuadraticBackground
+import Hilbert16.ExponentialMonomial.ScaleModulus
 /-!
 # Bounded backgrounds on a band room
 
@@ -138,8 +131,6 @@ theorem norm_band_background_le (A : ControlledPacketTests F b R ι) (i : ι) (s
         add_le_add (hbg.trans (mul_le_mul_of_nonneg_left hpow hA.le)) htaylor
     _ = (R.taylorOrder + 2 : ℝ) * A.commonBound := by ring
 
-#print axioms norm_band_background_le
-
 /-- On a whole band room the imaginary part is at most the square of the
 geometry constant: the angular width is at most the constant over the rate,
 and the rate is at least the reference logarithm over the constant, which
@@ -220,7 +211,5 @@ theorem norm_band_background_le_room (A : ControlledPacketTests F b R ι) (i : �
         (R.taylorOrder + 1 : ℝ) * (A.commonBound * M ^ (R.taylorOrder + 1)) :=
         add_le_add (hbg.trans hrem) htaylor
     _ = (R.taylorOrder + 2 : ℝ) * A.commonBound * M ^ (R.taylorOrder + 1) := by ring
-
-#print axioms norm_band_background_le_room
 
 end Hilbert16.ExponentialMonomial

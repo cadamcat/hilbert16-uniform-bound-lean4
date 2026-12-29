@@ -1,23 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.GuardedCore
-import Hilbert16.FramePolynomial.ItemGuardAnchorCopy
-import Hilbert16.FramePolynomial.ItemGuardCore
 import Hilbert16.FramePolynomial.PayloadCore
+import Hilbert16.FramePolynomial.ItemGuardAnchorCopy
 /-! # Anchor tests retaining the same polynomial evaluations
 
 Source: 03-separation.tex:78–112; 04-calculus.tex:34–77,95–127,245–313,704–794.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -44,15 +32,6 @@ def framePolyPayloadAnchorCopy {C : PacketCore Tag F n b}
     (I : IndependentAnchorTests (framePolyPayloadSourceTargets A p Z T) expressions) :
     IndependentAnchorTests T expressions :=
   ItemGuard.anchorCopy (framePolyGuardedCore A p) (framePolyPayloadLists A p Z) (ItemGuard.anchorCopy (framePolyCore A p) (framePolyInitialSourceDomains A p) I)
-
-theorem framePolyPayloadAnchorCopy_subsequence {C : PacketCore Tag F n b}
-    (A : PacketTuple C s) (p : PacketPolynomial s) (Z : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {T : PacketTargets (framePolyPayloadCore A p Z) R}
-    {expressions : List (RateExpression m)}
-    (I : IndependentAnchorTests (framePolyPayloadSourceTargets A p Z T) expressions) :
-    (framePolyPayloadAnchorCopy A p Z I).subsequence = I.subsequence :=
-  (ItemGuard.anchorCopy_subsequence (framePolyGuardedCore A p) (framePolyPayloadLists A p Z) _).trans
-    (ItemGuard.anchorCopy_subsequence (framePolyCore A p) (framePolyInitialSourceDomains A p) I)
 
 /-- The copied tests are literally the original family. -/
 theorem framePolyPayloadAnchorCopy_family {C : PacketCore Tag F n b}
@@ -82,17 +61,6 @@ theorem framePolyPayloadEvaluation_lift {C : PacketCore Tag F n b}
     itemGuardEvaluation_lift (framePolyGuardedCore A p) (framePolyPayloadLists A p Z) _ sign j).trans
     (funext fun sign => funext fun j =>
       itemGuardEvaluation_lift (framePolyCore A p) (framePolyInitialSourceDomains A p) E sign j)
-
-/-- The evaluations are the copied evaluations of the original tests. -/
-theorem framePolyPayloadAnchorCopy_evaluation {C : PacketCore Tag F n b}
-    (A : PacketTuple C s) (p : PacketPolynomial s) (Z : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {T : PacketTargets (framePolyPayloadCore A p Z) R}
-    {expressions : List (RateExpression m)}
-    (I : IndependentAnchorTests (framePolyPayloadSourceTargets A p Z T) expressions) :
-    HEq (framePolyPayloadAnchorCopy A p Z I).evaluation (fun q => framePolyPayloadEvaluation A p Z
-      (framePolyGuardedEvaluation A p (I.evaluation q))) :=
-  ItemGuard.anchorCopyTwice_evaluation (framePolyCore A p) (framePolyInitialSourceDomains A p)
-    (framePolyPayloadLists A p Z) I
 
 def framePolyPayloadAnchorCopy_geometry {C : PacketCore Tag F n b}
     (A : PacketTuple C s) (p : PacketPolynomial s) (Z : ItemDomainLists m n b)

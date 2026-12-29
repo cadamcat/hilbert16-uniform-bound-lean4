@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
 /-! # Evaluations at other terminal marks
 
 The terminal raw functions of a packet are ordinary coefficients, read at any mark: every representative has one at
@@ -23,7 +11,6 @@ estimates of the evaluation at the new marks (`PositiveAnalytic.retagBounds`), a
 members are joint estimates with the members at the frame's terminal marks (`PositiveAnalytic.retagJoint`).
 Source: `03-separation.tex:106–109`; `04-calculus.tex:90–109,141–158,245–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -347,7 +334,3 @@ def retagJoint (tf : ι → Bool → Tag) (marks : ∀ e, TerminalMarksFree (A.c
 end Joint
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.retagUniform
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.retagDifferentiated
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.retagJoint

@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.Pending.ReadyCutsBounded
 /-! # Ready cuts for the outer proxies
 
@@ -16,7 +7,6 @@ comparisons enters the relative distance to a late working anchor.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -142,8 +132,5 @@ theorem exists_coupled_ready_cuts_bounded_window_clockWithin (Q : CoupledQuantit
         exact le_trans (by linarith) (le_max_left _ _)
   linarith
 
-
-#print axioms exists_coupled_ready_cuts_margin_window_clockWithin
-#print axioms exists_coupled_ready_cuts_bounded_window_clockWithin
 
 end Hilbert16.CleanRoom

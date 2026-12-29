@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 /-! # The real polylogarithmic speed of the free boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,8 +93,5 @@ theorem freeBoundary_gap_polylog_speed {Y W x f s C : ℝ} (power : ℕ)
     _ ≤ gap := by linarith only [lower, sq_nonneg Y]
     _ ≤ _ := by simpa only [mul_one] using mul_le_mul_of_nonneg_left (one_le_pow₀ logOne) (zero_le_one.trans gapOne)
   linarith only [speedY, pay, squarePay, offsetPay, nextSpeed]
-
-#print axioms freeBoundaryTower_polylog_speed
-#print axioms freeBoundary_gap_polylog_speed
 
 end Hilbert16.CleanRoom

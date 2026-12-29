@@ -2,45 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
 import Hilbert16.CleanRoom.Tools.JointLawFreeRecutData
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
 import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutLaw
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.RestrictionTransport.EvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.RestrictionTransport.ResponseInputs
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.Retest.FormalArray
 /-! # Joint laws on smaller free rooms with an unchanged ordinary request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages.ProductRoom
@@ -364,8 +329,5 @@ theorem jointLaw_recut_all {U : Set (Space n)} {V : Set (Space k)}
       (fun e => frame_recut_regime (Y e) context (inside e) B) ordinary old
   | succ n =>
     exact jointLaw_recut_of_context_regime 0 context inside B old
-
-#print axioms jointLaw_on_free_product
-#print axioms jointLaw_recut_all
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,29 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanShape
 import Hilbert16.OwningSymbols.Pending.PreparedNextHeld
+import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
 /-! # The held demands of the next derivative request
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–313,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -57,7 +40,5 @@ theorem derivativeMonotoneNextRequest_held {Q R L : PacketRequest m n k b}
     rfl Finset.Subset.rfl zeros (derivativeMonotoneSrc_held (K := K) kept)).raiseSideWeight
       (derivativeMonotoneRaise D K L)
   exact ⟨derivativeMonotoneNextRequest_wordsKept reads refines kept.words, items.1, items.2⟩
-
-#print axioms derivativeMonotoneNextRequest_held
 
 end Hilbert16.InversePackets.DatumEstimates

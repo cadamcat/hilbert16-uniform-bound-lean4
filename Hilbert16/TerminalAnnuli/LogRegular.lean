@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.LogSubarc
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
 import Hilbert16.TerminalAnnuli.TransverseRegular
+import Hilbert16.TerminalAnnuli.GenericSubarc
 /-!
 # Right-endpoint regularity of logarithmic letter mismatches
 
@@ -104,7 +91,5 @@ theorem log_right_regular (C : LogChartAtlas P) (i j : Fin C.count) {ε : ℝ}
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, hΘw, hΥw, smul_zero,
     sub_zero, ContinuousLinearMap.zero_apply] at hval
   exact inv_ne_zero hupos.ne' hval
-
-#print axioms log_right_regular
 
 end Hilbert16.TerminalAnnuli

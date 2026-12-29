@@ -1,6 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Images of finite definable tuples on their actual domains -/
 
 namespace Hilbert16.ScalarSubdivision
@@ -30,7 +28,5 @@ theorem globallySubanalytic_definable_image {n m : ℕ} {B : Set (Space n)}
     exact ⟨x, hx, fun _ => ⟨hx, rfl⟩⟩
   · rintro ⟨x, hx, hxy⟩
     exact ⟨x, hx, funext (fun j => (hxy j).2.symm)⟩
-
-#print axioms globallySubanalytic_definable_image
 
 end Hilbert16.ScalarSubdivision

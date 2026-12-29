@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
 /-! # Bounded ordinary strips along selected continuations -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -32,8 +26,5 @@ theorem BoundedTestStrips.readback (bounded : BoundedTestStrips test) (index : �
 theorem BoundedTestStrips.reindex (bounded : BoundedTestStrips test) (index : κ → ι) :
     BoundedTestStrips (fun i => test (index i)) :=
   bounded.readback index (fun _ => rfl) (fun _ _ h => h) (fun _ => le_rfl)
-
-#print axioms BoundedTestStrips.readback
-#print axioms BoundedTestStrips.reindex
 
 end Hilbert16.CleanRoom

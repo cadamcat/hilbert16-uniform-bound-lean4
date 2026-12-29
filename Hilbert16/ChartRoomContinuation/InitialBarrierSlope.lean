@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDerivPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # A quantitative side barrier derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -60,7 +52,5 @@ theorem initialBarrier_deriv_upper (hR : Regime H C Pw w εmin u) (hC : H.consta
             hθ hcos
           rwa [← hX] at this
   linarith
-
-#print axioms initialBarrier_deriv_upper
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

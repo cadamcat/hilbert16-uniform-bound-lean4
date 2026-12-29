@@ -1,40 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.RequestShape
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
+import Hilbert16.Blueprint.Pending.PacketStartRestriction
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedProduction
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Restriction of the selected working histories to later starts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -133,61 +105,5 @@ open scoped Topology
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {V : ServedChart C} {near : Set (ComplexSpace n)}
   {growth : PacketRequest m n k b → ℝ}
-
-/-- The certified prepared history can be restricted at any prescribed
-later start on its own selected path. Its evaluations and bounds restrict
-with it. Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77`. -/
-theorem PreparedScalarAnswers.windowForwardProduction_starts
-    (P : PreparedScalarAnswers V.carrier C growth)
-    (shape : ∀ R R', R.SameGrowthShape R' → growth R = growth R')
-    (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
-    (joins : ∀ R, (P.working (first R)).retainedJoins = R.retainedJoins)
-    (service : RoomService V near) (regime : PacketRegimeWitness C)
-    (within : ∀ R, (P.working (first R)).ordinary.larger ⊆ near) (below : ∀ a, service.Below (P.admission a))
-    (window : ∀ (T : ℕ) (W : PacketRequest m n k b), W.jetOrder ≤ T → W.taylorOrder ≤ T →
-      (∀ j, W.maximumJoinEpsilon j ≤ service.ceiling T j) →
-      ∃ (depth : RayDepth V.chart) (jets : ℕ), WindowServesRoomsWith V.chart V.mark V.order V.power near depth jets W)
-    (backgrounds : WindowBackgroundsIn V.chart near V.order) :
-    CertifiedFamilyStartRestrictions (P.windowForwardProduction shape first paid joins service regime within below window backgrounds) := by
-  rintro _ old s anchor ⟨a, rfl, held⟩ hs moved starts
-  obtain ⟨Q⟩ := packet_start_restriction_proof C (P.working a) ℕ old.family old.evaluation old.bounds s anchor hs moved starts
-  let cut := Q.controlled
-  let bounds := Q.differentiated.bounds
-  have tracked := held.of_startRestriction Q hs moved
-  have cuts (i : ℕ) := cut.tests i
-  have after (i : ℕ) : (old.family.test i).geometry.commonStart ≤ (cut.family.test i).geometry.commonStart :=
-    (hs i).trans (cuts i).start.symm.le
-  have forward : cut.family.UniformClockFreeThresholds := by
-    intro H free comparisons backstep paidBackstep
-    obtain ⟨N, ready⟩ := old.forward H free (cut.threshold ▸ comparisons) backstep paidBackstep
-    refine ⟨N, fun i late u past => ?_⟩
-    rw [(cuts i).path]
-    apply ready i late u
-    rw [(cuts i).anchor] at past
-    exact (sub_le_sub_right (moved i) backstep).trans past
-  obtain ⟨controls⟩ := familyControls_of_angular tracked.angular
-  let H := P.windowHistoryStates first paid joins service regime within below
-  let next : SelectedHistoryFamily H.availability 2 (P.working a) :=
-    { family := cut.family
-      evaluation := Q.evaluation
-      bounds := bounds
-      history := fun i =>
-        (⟨a, cut.family.reindex (fun _ : Unit => i), fun _ => Q.evaluation i,
-          bounds.reindex (fun _ : Unit => i), (tracked.member i).members⟩ :
-          PreparedTrackedState near P)
-      request := fun _ => rfl
-      tests := fun _ => HEq.rfl
-      lifts := fun _ => rfl
-      forward := forward
-      clock_split := fun e he => old.clock_split e (cut.threshold ▸ he)
-      controls := controls
-      anchors_far := tendsto_atTop_mono (fun i => (moved i).trans (cuts i).anchor.ge) old.anchors_far
-      rate := fun i j u past => by
-        rw [(cuts i).path]
-        exact old.rate i j u ((after i).trans_lt past) }
-  exact ⟨next, ⟨a, rfl, tracked⟩, cuts, fun i => (Q.agreement i).lifts, cut.threshold⟩
-
-#print axioms WindowTrackedFamily.of_startRestriction
-#print axioms PreparedScalarAnswers.windowForwardProduction_starts
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

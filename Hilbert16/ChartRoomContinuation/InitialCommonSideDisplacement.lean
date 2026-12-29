@@ -1,15 +1,9 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialExceptionalRoomTransfer
 import Hilbert16.ChartRoomContinuation.InitialSideComparisonBounds
+import Hilbert16.ChartRoomContinuation.InitialExceptionalRoomTransfer
 import Hilbert16.ChartRoomContinuation.SideBarrierSlope
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Displacement of an outer side under a barrier perturbation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -110,8 +104,5 @@ theorem initialSetup_level_one_le_of_small_barrier
     (T.hε j).1 (T.hε j).2 T.hεmin sign j T.hK2 height cosine
   have product := mul_le_mul_of_nonneg_left cosine (Real.exp_pos (P.referenceLog j u)).le
   linarith only [lower, product, residual, budget]
-
-#print axioms initialSetup_barrier_secant_above_level_one
-#print axioms initialSetup_level_one_le_of_small_barrier
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

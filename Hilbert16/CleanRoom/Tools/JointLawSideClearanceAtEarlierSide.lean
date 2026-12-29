@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Slice
 /-! # Clearance at the earlier working side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -37,5 +36,4 @@ theorem AngularGeometry.side_le_of_earlier_barrier
     new.inward_positive sign j z inside (by simpa only [z, signedHeight_atHeight, atHeight_re] using beyond)
   exact (not_le_of_gt positive) (barrier inside)
 
-#print axioms AngularGeometry.side_le_of_earlier_barrier
 end Hilbert16.Blueprint

@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RealInputs
-import Hilbert16.CleanRoom.RegionCalculus
 import Hilbert16.CleanRoom.RegionFormula
 /-! # Replacing operands of a finite formula at a matched position -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PacketFormula
@@ -191,8 +183,5 @@ theorem substitute_cost (B : ℕ → ℕ) (f : PacketFormula d n m k) :
       rw [Nat.sub_sub]
       exact Nat.sub_le_sub_left (Nat.le_succ _) A
     exact ⟨near.of_le le_rfl acc unit, grow⟩
-
-#print axioms OperandBounds.mono
-#print axioms substitute_cost
 
 end Hilbert16.CleanRoom.PacketFormula

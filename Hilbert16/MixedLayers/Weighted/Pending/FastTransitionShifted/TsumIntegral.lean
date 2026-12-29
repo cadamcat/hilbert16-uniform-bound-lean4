@@ -1,4 +1,3 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 /-!
 # Exchanging a dominated series with an integral over the unit interval

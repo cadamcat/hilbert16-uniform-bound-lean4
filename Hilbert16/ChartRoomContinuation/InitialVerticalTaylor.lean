@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.CxDerived
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.Uniform
-import Hilbert16.FlagPaths.VertCalc
 /-! # Common angular errors from vertical Taylor bounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -67,8 +64,5 @@ theorem initialVerticalGapTaylor_exists {B W : ℝ} (rateCap : 0 ≤ B) (wide : 
   have bound := arith_gap rateCap one rate (zero_le_one.trans fOne) width gapRate
     (plog_nonneg one p) poly (by positivity)
   exact (taylor_consequences order smooth jets zero speed inside).2.1.trans bound
-
-#print axioms initialVerticalTaylor_exists
-#print axioms initialVerticalGapTaylor_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

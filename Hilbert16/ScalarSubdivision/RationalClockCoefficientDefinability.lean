@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalPolynomialDefinability
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ReclockedRationalData
 import Hilbert16.ScalarSubdivision.ReflectedRationalData
-import Hilbert16.ScalarSubdivision.StateReflection
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.ReclockedRationalData
 /-! # Definable rational coefficients under reflection and clock changes -/
 
 noncomputable section
@@ -59,8 +47,5 @@ theorem RationalScalarData.clockChange_definable (R : RationalScalarData P M q)
   have hd := DefinablePolynomialFamily.comp_tuple hV
     (fun j v => previousClockBase c σ v j) htuple hmap hR.2
   exact ⟨(DefinablePolynomialFamily.C hV (globallySubanalyticOn_div hst hclock)).mul hV hn, hd⟩
-
-#print axioms RationalScalarData.reflection_definable
-#print axioms RationalScalarData.clockChange_definable
 
 end Hilbert16.ScalarSubdivision

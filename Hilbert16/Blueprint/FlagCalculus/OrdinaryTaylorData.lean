@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Ordinary finite Taylor data on named forward regions -/
 
 namespace Hilbert16.Blueprint

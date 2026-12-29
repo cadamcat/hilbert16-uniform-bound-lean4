@@ -1,9 +1,4 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `StableFormalEquations`

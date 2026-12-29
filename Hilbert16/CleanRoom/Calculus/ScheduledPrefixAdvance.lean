@@ -1,12 +1,5 @@
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixCollision
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRing
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixStep
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ScheduledPrefixCollision
 /-! # Fixing the next prefix of a coefficient calculation
 
 At the next depth the retained array and the finitely many remaining
@@ -16,7 +9,6 @@ with this requirement fixed.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:245–306,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -92,9 +84,5 @@ theorem PrefixInputs.advance (input : PrefixInputs ρ v s H D)
     exact symPaid ⟨i, late⟩ r U (fun _ hz => mem_iInter.mp (mem_iInter.mp hz.2.2 ⟨i, late⟩) r)
   · intro r
     exact eqPaid r U (fun _ hz => mem_iInter.mp hz.2.1 r)
-
-#print axioms PrefixAt.advance
-#print axioms CommonInput.advance
-#print axioms PrefixInputs.advance
 
 end Hilbert16.CleanRoom.Series

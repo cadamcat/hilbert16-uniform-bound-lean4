@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledSideEstimate
 import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSafe
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSmall
-import Hilbert16.Separation.InnerLevels
+import Hilbert16.CleanRoom.Calculus.ScheduledSideEstimate
 /-! # Growth up to the lateral edges
 
 The correction used through the side has its own analytic scale.
@@ -20,7 +8,6 @@ On the inner wedge both corrected scales approximate the same
 determination, so only a constant factor is lost in the exponent.
 Source: `03-separation.tex:435–499,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -88,8 +75,5 @@ theorem WedgeData.sideGrowth (D : WedgeData T p a K B Z g safe)
   exact ⟨inner.1.trans (Real.exp_le_exp.mpr (add_le_add paid
     (mul_le_mul_of_nonneg_right (by change M ≤ P; linarith) loss))),
     fun chosen => (inner.2 chosen).trans (Real.exp_le_exp.mpr paid)⟩
-
-#print axioms SideGeometry.compare
-#print axioms WedgeData.sideGrowth
 
 end Hilbert16.CleanRoom.Route

@@ -1,58 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparableFlag
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.ContourPieces
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientAnalytic
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseExpansion
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientAnalytic
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeSeriesDerivative
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAggregate
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterCoefficientBound
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterSeries
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.FunctionJets
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetCoefficientAnalytic
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetCoefficientBound
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.LowChargeJets
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Nonpositive
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.NormalMajorant
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Reconstruction
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.TreeTaylor
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.WordExpansion
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 /-!
 # Pieces of the charge expansion of a comparable mixed passage
 -/
@@ -75,14 +26,6 @@ private def mcLeft (S : MixedSpec) (c₀ : ℝ) (μ : MixedFastIndex S) : ℝ :=
 /-- Right contribution of one event to the main costs of a tree. -/
 private def mcRight (S : MixedSpec) (c₀ : ℝ) (μ : MixedFastIndex S) : ℝ :=
   ∑ j : Fin S.right.count, S.right.rate c₀ j * ((μ (Fin.natAdd S.left.count j) : ℕ) : ℝ)
-
-private theorem mcLeft_nonneg {S : MixedSpec} {c₀ : ℝ} (hr : ∀ j, 0 < S.left.rate c₀ j)
-    (μ : MixedFastIndex S) : 0 ≤ mcLeft S c₀ μ :=
-  Finset.sum_nonneg fun j _ => mul_nonneg (hr j).le (Nat.cast_nonneg _)
-
-private theorem mcRight_nonneg {S : MixedSpec} {c₀ : ℝ} (hr : ∀ j, 0 < S.right.rate c₀ j)
-    (μ : MixedFastIndex S) : 0 ≤ mcRight S c₀ μ :=
-  Finset.sum_nonneg fun j _ => mul_nonneg (hr j).le (Nat.cast_nonneg _)
 
 private theorem mcHom_nonneg {S : MixedSpec} (T : OrderedMixedTree S) (g : Fin (T.eventCount + 1)) :
     0 ≤ T.homogeneousCost g := by
@@ -127,38 +70,6 @@ private theorem mcCost_eq {S : MixedSpec} {c₀ : ℝ} (T : OrderedMixedTree S) 
       ring
   · split_ifs <;> simp
 
-/-- Every event of a tree carries a fast factor, so its left and right contributions add up to at
-least the fast lower bound. -/
-private theorem mcEvent_fast {S : MixedSpec} {c₀ : ℝ}
-    (hrates : (∀ j, 0 < S.left.rate c₀ j) ∧ ∀ j, 0 < S.right.rate c₀ j)
-    (hfast : (∀ j ∈ S.left.fast, S.fastLower ≤ S.left.rate c₀ j) ∧
-      ∀ j ∈ S.right.fast, S.fastLower ≤ S.right.rate c₀ j)
-    (T : OrderedMixedTree S) (p : Fin T.eventCount) :
-    S.fastLower ≤ mcLeft S c₀ (T.index p) + mcRight S c₀ (T.index p) := by
-  have hL := mcLeft_nonneg hrates.1 (T.index p)
-  have hR := mcRight_nonneg hrates.2 (T.index p)
-  rcases T.fast_event p with ⟨j, hj, hpos⟩ | ⟨j, hj, hpos⟩
-  · have hle : S.left.rate c₀ j * ((T.index p (Fin.castAdd S.right.count j) : ℕ) : ℝ) ≤ mcLeft S c₀ (T.index p) :=
-      Finset.single_le_sum (f := fun i : Fin S.left.count =>
-        S.left.rate c₀ i * ((T.index p (Fin.castAdd S.right.count i) : ℕ) : ℝ))
-        (fun i _ => mul_nonneg (hrates.1 i).le (Nat.cast_nonneg _)) (Finset.mem_univ j)
-    have hone : (1 : ℝ) ≤ ((T.index p (Fin.castAdd S.right.count j) : ℕ) : ℝ) := by
-      exact_mod_cast hpos
-    have hr := (hrates.1 j).le
-    have h1 : S.left.rate c₀ j ≤ S.left.rate c₀ j * ((T.index p (Fin.castAdd S.right.count j) : ℕ) : ℝ) := by
-      nlinarith
-    linarith [hfast.1 j hj]
-  · have hle : S.right.rate c₀ j * ((T.index p (Fin.natAdd S.left.count j) : ℕ) : ℝ) ≤ mcRight S c₀ (T.index p) :=
-      Finset.single_le_sum (f := fun i : Fin S.right.count =>
-        S.right.rate c₀ i * ((T.index p (Fin.natAdd S.left.count i) : ℕ) : ℝ))
-        (fun i _ => mul_nonneg (hrates.2 i).le (Nat.cast_nonneg _)) (Finset.mem_univ j)
-    have hone : (1 : ℝ) ≤ ((T.index p (Fin.natAdd S.left.count j) : ℕ) : ℝ) := by
-      exact_mod_cast hpos
-    have hr := (hrates.2 j).le
-    have h1 : S.right.rate c₀ j ≤ S.right.rate c₀ j * ((T.index p (Fin.natAdd S.left.count j) : ℕ) : ℝ) := by
-      nlinarith
-    linarith [hfast.2 j hj]
-
 /-- Counting the events `a ≤ p < b`. -/
 private theorem mcCount {r : ℕ} (a b : ℕ) (hb : b ≤ r) :
     ∑ p : Fin r, (if a ≤ (p : ℕ) ∧ (p : ℕ) < b then (1 : ℝ) else 0) = ((b - a : ℕ) : ℝ) := by
@@ -169,60 +80,6 @@ private theorem mcCount {r : ℕ} (a b : ℕ) (hb : b ≤ r) :
     simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
     omega
   rw [hf, Nat.card_Ico]
-
-/-- Pair bound for ordered gaps. -/
-private theorem mcPair_le {S : MixedSpec} {c₀ : ℝ}
-    (hrates : (∀ j, 0 < S.left.rate c₀ j) ∧ ∀ j, 0 < S.right.rate c₀ j)
-    (hfast : (∀ j ∈ S.left.fast, S.fastLower ≤ S.left.rate c₀ j) ∧
-      ∀ j ∈ S.right.fast, S.fastLower ≤ S.right.rate c₀ j)
-    (hc₀ : 0 ≤ c₀) (T : OrderedMixedTree S) (g g' : Fin (T.eventCount + 1)) (hgg : (g : ℕ) ≤ (g' : ℕ)) :
-    S.fastLower * (((g' : ℕ) : ℝ) - ((g : ℕ) : ℝ)) ≤ mixedMainCost T.cost c₀ g + mixedMainCost T.cost c₀ g' := by
-  rw [mcCost_eq, mcCost_eq]
-  have hpt : ∀ p : Fin T.eventCount,
-      S.fastLower * (if (g : ℕ) ≤ (p : ℕ) ∧ (p : ℕ) < (g' : ℕ) then (1 : ℝ) else 0) ≤
-        (if (g : ℕ) ≤ (p : ℕ) then mcLeft S c₀ (T.index p) else mcRight S c₀ (T.index p)) +
-        (if (g' : ℕ) ≤ (p : ℕ) then mcLeft S c₀ (T.index p) else mcRight S c₀ (T.index p)) := by
-    intro p
-    have hf := mcEvent_fast hrates hfast T p
-    have hL := mcLeft_nonneg hrates.1 (T.index p)
-    have hR := mcRight_nonneg hrates.2 (T.index p)
-    by_cases h1 : (g : ℕ) ≤ (p : ℕ) <;> by_cases h2 : (g' : ℕ) ≤ (p : ℕ)
-    · rw [if_neg (by omega), if_pos h1, if_pos h2, mul_zero]
-      linarith
-    · rw [if_pos (show (g : ℕ) ≤ (p : ℕ) ∧ (p : ℕ) < (g' : ℕ) by constructor <;> omega), if_pos h1,
-        if_neg h2, mul_one]
-      exact hf
-    · exact absurd (by omega) h1
-    · rw [if_neg (by omega), if_neg h1, if_neg h2, mul_zero]
-      linarith
-  have hsum := Finset.sum_le_sum (fun p (_ : p ∈ (Finset.univ : Finset (Fin T.eventCount))) => hpt p)
-  rw [← Finset.mul_sum, Finset.sum_add_distrib, mcCount (g : ℕ) (g' : ℕ) (by omega),
-    Nat.cast_sub hgg] at hsum
-  have hhom : 0 ≤ (if S.damped then c₀ * (T.homogeneousCost g : ℝ) else 0) +
-      (if S.damped then c₀ * (T.homogeneousCost g' : ℝ) else 0) := by
-    split_ifs
-    · have h1 : (0 : ℝ) ≤ (T.homogeneousCost g : ℝ) := Rat.cast_nonneg.2 (mcHom_nonneg T g)
-      have h2 : (0 : ℝ) ≤ (T.homogeneousCost g' : ℝ) := Rat.cast_nonneg.2 (mcHom_nonneg T g')
-      nlinarith
-    · norm_num
-  linarith
-
-/-- Symmetric pair bound for the main costs of a tree. -/
-private theorem mcPair {S : MixedSpec} {c₀ : ℝ}
-    (hrates : (∀ j, 0 < S.left.rate c₀ j) ∧ ∀ j, 0 < S.right.rate c₀ j)
-    (hfast : (∀ j ∈ S.left.fast, S.fastLower ≤ S.left.rate c₀ j) ∧
-      ∀ j ∈ S.right.fast, S.fastLower ≤ S.right.rate c₀ j)
-    (hc₀ : 0 ≤ c₀) (T : OrderedMixedTree S) (g g' : Fin (T.eventCount + 1)) :
-    S.fastLower * |((g : ℕ) : ℝ) - ((g' : ℕ) : ℝ)| ≤ mixedMainCost T.cost c₀ g + mixedMainCost T.cost c₀ g' := by
-  rcases le_total (g : ℕ) (g' : ℕ) with h | h
-  · have hr : ((g : ℕ) : ℝ) ≤ ((g' : ℕ) : ℝ) := by exact_mod_cast h
-    have := mcPair_le hrates hfast hc₀ T g g' h
-    rw [abs_sub_comm, abs_of_nonneg (by linarith)]
-    exact this
-  · have hr : ((g' : ℕ) : ℝ) ≤ ((g : ℕ) : ℝ) := by exact_mod_cast h
-    have := mcPair_le hrates hfast hc₀ T g' g h
-    rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ ((g : ℕ) : ℝ) - ((g' : ℕ) : ℝ))]
-    linarith
 
 /-- A finite set of gaps whose indices are pairwise within `t` has at most `⌊t⌋₊ + 1` elements. -/
 private theorem mcSpread {r : ℕ} (s : Finset (Fin (r + 1))) {t : ℝ}
@@ -243,26 +100,6 @@ private theorem mcSpread {r : ℕ} (s : Finset (Fin (r + 1))) {t : ℝ}
   have := Finset.card_le_card hsub
   rw [Finset.card_map, Nat.card_Icc] at this
   omega
-
-/-- The cluster of gaps at one main charge has at most `⌊2ν/λ⌋₊ + 1` gaps. -/
-private theorem mcCluster_card {S : MixedSpec} {c₀ : ℝ}
-    (hrates : (∀ j, 0 < S.left.rate c₀ j) ∧ ∀ j, 0 < S.right.rate c₀ j)
-    (hfast : (∀ j ∈ S.left.fast, S.fastLower ≤ S.left.rate c₀ j) ∧
-      ∀ j ∈ S.right.fast, S.fastLower ≤ S.right.rate c₀ j)
-    (hc₀ : 0 ≤ c₀) (T : OrderedMixedTree S) (ν : ℝ) :
-    (mixedCollisionCluster T.cost c₀ ν).card ≤ ⌊2 * ν / S.fastLower⌋₊ + 1 := by
-  apply mcSpread
-  intro j hj j' hj'
-  have hj1 : mixedMainCost T.cost c₀ j = ν := by simpa [mixedCollisionCluster] using hj
-  have hj2 : mixedMainCost T.cost c₀ j' = ν := by simpa [mixedCollisionCluster] using hj'
-  have hab := mcPair hrates hfast hc₀ T j j'
-  rw [hj1, hj2] at hab
-  have hlam := S.fastLower_positive
-  rw [le_div_iff₀ hlam]
-  have h3 : S.fastLower * (((j : ℕ) : ℝ) - ((j' : ℕ) : ℝ)) ≤
-      S.fastLower * |((j : ℕ) : ℝ) - ((j' : ℕ) : ℝ)| :=
-    mul_le_mul_of_nonneg_left (le_abs_self _) hlam.le
-  linarith
 
 private theorem mcLeft_nonneg_nn {S : MixedSpec} {c₀ : ℝ} (hr : ∀ j, 0 ≤ S.left.rate c₀ j)
     (μ : MixedFastIndex S) : 0 ≤ mcLeft S c₀ μ :=

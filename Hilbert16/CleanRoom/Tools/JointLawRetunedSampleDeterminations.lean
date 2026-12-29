@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawAdmittedNativeSampleCut
-import Hilbert16.CleanRoom.Tools.JointLawReplyJets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Common determinations on the retuned native sample rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -40,8 +31,6 @@ theorem PacketFlagEvaluation.determinations_at_equal_input
     have jet := (E.background sign j l).sameSourceJetAt (V.background sign j l) same input present native []
     exact (E.background_identity sign j l z present).symm.trans (jet.trans (V.background_identity sign j l z native))
 
-#print axioms PacketFlagEvaluation.determinations_at_equal_input
-
 end Hilbert16.Blueprint
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -67,7 +56,5 @@ theorem AdmittedNativeSampleCutReply.determinations (S : AdmittedNativeSampleCut
     rw [S.free i, S.ordinary i]
   exact ((S.evaluation i).flag).determinations_at_equal_input (seed i)
     sign j (S.marks i sign j) input native (S.inside i sign j native)
-
-#print axioms AdmittedNativeSampleCutReply.determinations
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,7 +1,5 @@
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.Statements
 /-!
 # Rational powers of positive definable functions
 

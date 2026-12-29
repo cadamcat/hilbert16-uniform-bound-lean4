@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.JetFiltration
 import Hilbert16.CleanRoom.Calculus.SegmentTaylor
@@ -10,7 +9,6 @@ all derivatives, so the labels and transitions which pay an order do not depend 
 stages have a common later one. Therefore the orders form again a filtration of the ring of families.
 Source: `03-separation.tex:91–112,1107–1115`; `04-calculus.tex:101–109,291–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -92,16 +90,6 @@ theorem same (h : Order H Λ X M u) (eq : ∀ i y, u i y = v i y) : Order H Λ X
   rwa [← this]
 
 include Q in
-theorem sum {ι : Type*} (S : Finset ι) {u : ι → I → ComplexSpace d → ℂ} (h : ∀ j ∈ S, Order H Λ X M (u j)) :
-    Order H Λ X M (∑ j ∈ S, u j) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => exact zero M
-  | insert j S hj ih =>
-    rw [Finset.sum_insert hj]
-    exact (h j (Finset.mem_insert_self j S)).add Q (ih fun l hl => h l (Finset.mem_insert_of_mem hl))
-
-include Q in
 theorem smul (h : Order H Λ X M u) (c : ℂ) : Order H Λ X M fun i y => c * u i y := by
   obtain ⟨t, h⟩ := h
   exact ⟨t, fun N => (h N).smul (Q.large t) c⟩
@@ -134,10 +122,6 @@ end Order
 namespace Negligible
 
 variable (Q : Stages H Λ)
-
-theorem order (h : Negligible H Λ X u) (M : ℝ) : Order H Λ X M u := by
-  obtain ⟨t, h⟩ := h
-  exact ⟨t, fun N => h N M⟩
 
 theorem zero : Negligible H Λ X (0 : I → ComplexSpace d → ℂ) := ⟨⊥, fun N M => JetOrder.zero N M⟩
 
@@ -175,8 +159,5 @@ theorem wirt (h : Negligible H Λ X u) (c : Fin d) : Negligible H Λ X fun i => 
   exact ⟨t, fun N M => (h (N + 1) M).wirt (Q.large t) c⟩
 
 end Negligible
-
-#print axioms Order.mul
-#print axioms Negligible.mul_order
 
 end Hilbert16.CleanRoom.Series

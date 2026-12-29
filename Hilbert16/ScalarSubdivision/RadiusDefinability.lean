@@ -1,8 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableOperations
 import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.RadiusList
 /-! # Definable pole moduli, directions and coefficient balance radii -/
 
@@ -44,14 +40,5 @@ theorem globallySubanalyticOn_pole_directions {n : ℕ} {B : Set (Space n)}
       GloballySubanalyticOn B (fun x => (f x).im / ‖f x‖) := by
   have hnorm := globallySubanalyticOn_complex_norm hre him
   exact ⟨globallySubanalyticOn_div hre hnorm, globallySubanalyticOn_div him hnorm⟩
-
-theorem normalized_pole_norm (z : ℂ) (hz : z ≠ 0) :
-    ‖z / (‖z‖ : ℂ)‖ = 1 := by
-  rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg z),
-    div_self (norm_ne_zero_iff.mpr hz)]
-
-#print axioms globallySubanalyticOn_complex_norm
-#print axioms globallySubanalyticOn_balanceRadius
-#print axioms globallySubanalyticOn_pole_directions
 
 end Hilbert16.ScalarSubdivision

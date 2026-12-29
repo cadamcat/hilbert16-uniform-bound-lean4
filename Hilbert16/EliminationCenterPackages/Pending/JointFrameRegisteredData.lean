@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.JointFrameStateRegistration
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
 /-! # Registered native sources of a joint packet datum
 
 A joint packet retains the native dispersal that constructed its datum.
@@ -16,7 +9,6 @@ Source: 03-separation.tex:78–112; 04-calculus.tex:46–77,93–158;
 11-counting.tex:838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.EliminationCenterPackages
 

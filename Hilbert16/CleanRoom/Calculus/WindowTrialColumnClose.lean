@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnTaylorClose
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.CurveTrials
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedGeometry
 import Hilbert16.CleanRoom.Calculus.TrialColumnClose
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowFrameMembers
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Comparisons along columns of anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -161,7 +145,5 @@ theorem WindowFrameTrials.solved_reads (Y : WindowFrameTrials C near order A) (s
     (fun p _ D close => trial _ D (fun x _ => by rw [close.1]; exact mem_univ x) rfl rates
       (Y.closeOff_column seven i hN hK M0 before agree jets close Cg0 deep (gap (Y.sign i) p) hL narrow (Y.sign i)))
   exact ⟨h.1, fun p hp => h.2 p hp⟩
-
-#print axioms WindowFrameTrials.solved_reads
 
 end Hilbert16.CleanRoom

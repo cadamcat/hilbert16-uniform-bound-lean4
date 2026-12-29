@@ -1,37 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCleanedRemainder
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFiberTerms
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLastBand
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberCutData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowing
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowingThreshold
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberCutData
 /-! # The members' owning data at the canonical cut
 
 The members' owning data (`PositiveAnalytic.OwningMemberInputs`) read their weighted children at a rate fixed by the gap of
@@ -45,7 +14,6 @@ children (`PositiveAnalytic.owningCutRate`) is then fixed by the trees, the oper
 last band by the terminal children (`PositiveAnalytic.owningMemberInputs_at_band`).
 Source: `03-separation.tex:46–54,132–147`; `04-calculus.tex:245–313,494–499`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -424,13 +392,3 @@ theorem owningMemberInputs_at_band (H : RegularOperation A B) {sign : Bool} {j :
     exact owningMemberInputs_last_bounds fam E Bd h htay H hj' ht words (positive hj') zeroDemand (fits hj')
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.transitionRemainderJet_sdiff
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningLossRate_le_one
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningCutBudget_ge
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningCutRate_pos
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningCutRate_le_one
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningMemberInputs_of_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningMemberInputs_of_growth_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningMemberInputs_last_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningMemberInputs_at_band

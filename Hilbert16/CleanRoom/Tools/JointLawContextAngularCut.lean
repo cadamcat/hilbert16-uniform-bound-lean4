@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
 import Hilbert16.CleanRoom.Tools.JointLawSourceRoomReadback
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Buffered angular rooms of a selected context family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -142,6 +131,4 @@ theorem contextTests_cutAngularRooms_at_member_parameters (A : ControlledPacketT
     contextTests_cutAngularRooms_at_member_parameters_with_ordinary A flags
   exact ⟨B, E, inRoom, paths, readback, taylor, background, log⟩
 
-#print axioms contextTests_cutAngularRooms_at_member_parameters_with_ordinary
-#print axioms contextTests_cutAngularRooms_at_member_parameters
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,48 +1,9 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.CoefficientIdentity
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.SourceDemand.CapSensitivity
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialRequests
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
+import Hilbert16.PacketCalculus.PolyPacket
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # Identity transitions of a polynomial packet
 
 A polynomial in packets which do not use a node has an identity transition
@@ -52,7 +13,6 @@ the plan keeps the ordinary values in a ball inside the domain of the terminal
 coefficient, and the identity theorem on that ball gives the equality.
 Source: `04-calculus.tex:46–77,95–109,245–313,1109–1113,1133–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PacketCalculus
@@ -228,46 +188,6 @@ theorem test_ordinary_in_frame {K : PacketCore (FlagLift F) F n b} {E : FlagChar
     funext i
     simp [complexOrdinaryPart,PacketTest.input]
   exact value ▸ contains
-
-/-- The datum of a polynomial packet has identity transitions at the unused
-nodes, on all its histories and all its planned replies.
-Source: `04-calculus.tex:46–77,95–109,245–313,1109–1113,1133–1136`. -/
-theorem polyOrdinaryPacketData_unused (A : PacketTuple C s) (evalMap : ∀ i, LooseEvaluationMap C (A.core i))
-    (p : PacketPolynomial s) (B : PacketData C)
-    (reads : ∀ i, PreparationReadsWords (evalMap i).prepare) (node : Fin m₀ ↪o Fin m) {E : FlagChartExtension D}
-    {reg : FlagChartRegular E} (frame : RootFrame D (polyOrdinaryTerminalCore A p))
-    (atlas : HEq (polyOrdinaryTerminalCore A p).backgroundAtlas (flagFrameBackgroundAtlas E reg))
-    (chart : E.domain ⊆ Metric.ball (complexify b) ρ)
-    (operands : ∀ i, RawUnused node (A.core i).coefficientFamily (Metric.ball (complexify b) ρ)) :
-    (∀ h, Unused node (((polyOrdinaryPacketData A evalMap p B reads).availability.state h).evaluation ())) ∧
-      ∀ R (T : PacketTest F n b ((polyOrdinaryPacketData A evalMap p B reads).plan R).working)
-        (Ev : PacketEvaluation (polyOrdinaryTerminalCore A p) T), Unused node Ev := by
-  have prepared (S : PacketRequest m n k b) :
-      ((polyOrdinaryEvaluationMap (polySourceTuple A evalMap) p).prepare S).ordinary.larger ⊆
-        (polyOrdinarySourceRequest A p (polyTransitionClosure A p S)).ordinary.larger :=
-    (commonSourcePreparation (polySourceTuple A evalMap)
-      (polyOrdinarySourceRequest A p (polyTransitionClosure A p S))).refines.2.2.2.2.2.2.2.2.2.2.2.2.1
-  constructor
-  · intro h
-    let h' : PolyHistory A evalMap p B := h
-    refine polySource_unused A p node rfl frame operands (S := polyDemand A evalMap p B h'.request)
-      (W := h'.workingRequest) rfl
-      (Subset.trans h'.prep_refines.2.2.2.2.2.2.2.2.2.2.2.2.1 (prepared _)) (fun sign j z hz => chart ?_) _
-    exact test_ordinary_in_frame atlas (((polyOrdinaryPacketData A evalMap p B reads).availability.state h).evaluation ())
-      sign j z hz
-  · intro R T Ev
-    let U := SourceDemand.withUniformCaps R 1 zero_lt_one
-    have base : ((polyOrdinaryEvaluationMap (polySourceTuple A evalMap) p).prepare (polyControlPlan A p B U).working).Refines
-        (polyBaseRequest A evalMap p B U) := (polyPrepared_growthExtension_base A evalMap p B U).refines
-    refine polySource_unused A p node rfl frame operands (S := (polyControlPlan A p B U).working)
-      (W := ((polyOrdinaryPacketData A evalMap p B reads).plan R).working) rfl
-      (fun w hw => prepared _ (base.2.2.2.2.2.2.2.2.2.2.2.2.1
-        ((B.plan (SourceDemand.polyCapturedBaseRequest A evalMap p B R)).refines.2.2.2.2.2.2.2.2.2.2.2.2.1 hw)))
-      (fun sign j z hz => chart (test_ordinary_in_frame atlas Ev sign j z hz)) Ev
-
-#print axioms polyOrdinary_unusedSeam
-#print axioms polySource_unused
-#print axioms polyOrdinaryPacketData_unused
 
 end Datum
 

@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
 import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.FlagExtraction
 /-!
 # The flag evaluation of a function of small arguments
 

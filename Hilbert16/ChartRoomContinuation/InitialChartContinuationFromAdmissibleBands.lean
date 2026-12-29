@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.InitialSamplesFromAdmissibleBands
 import Hilbert16.ChartRoomContinuation.MixedBoundsFromRuns
-import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
+import Hilbert16.ChartRoomContinuation.InitialSamplesFromAdmissibleBands
 /-! # Initial chart-room lifts from admissible bands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -27,7 +20,5 @@ theorem initialChartRoomLifts_from_admissible_bands
     (fun B i rooms I => chartRetainedTestRoom_of_estimates B i rooms I
       (interpolatedPathEstimates_of_saturated E B i I C.flag_saturated))
     (initialSamples_from_admissible_bands C hm E)
-
-#print axioms initialChartRoomLifts_from_admissible_bands
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

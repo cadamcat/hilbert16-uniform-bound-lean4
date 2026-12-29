@@ -1,15 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.OldLinearCoordinates
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ClockAnalytic
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CutLogExpressions
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.LogClockValues
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPowerExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
 /-! # Signed powers and reciprocals on the logarithmic cut graph
 
 Every signed power is one fixed affine exponential in retained log
@@ -17,7 +12,6 @@ coordinates. Original independent coefficients remain linear factors.
 Source: 10-terminal.tex:890–945; 11-counting.tex:734–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -37,12 +31,6 @@ def cutLogReciprocalExpression {a : ℕ} (i : Fin 7) : CallFreeTerminalExpressio
 
 theorem cutLogOldCoordinate_regular {a n : ℕ} (L : Space a →L[ℝ] Space n) (i : Fin n)
     (z : Space (a + 7)) : (cutLogOldCoordinate L i).RegularAt z := terminalLinearExpression_regular _ _
-
-theorem cutLogPowerExpression_regular {a : ℕ} (i j : Fin 7) (r : ℚ) (z : Space (a + 7)) :
-    (cutLogPowerExpression i j r).RegularAt z := trivial
-
-theorem cutLogReciprocalExpression_regular {a : ℕ} (i : Fin 7) (z : Space (a + 7)) :
-    (cutLogReciprocalExpression i).RegularAt z := trivial
 
 variable {a : ℕ} {K : ScalarKernel a} {S : AdditiveBSpec} (C : AdditiveBCertificate K S)
 

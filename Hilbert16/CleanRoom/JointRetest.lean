@@ -1,23 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.JointOccurrences
+import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.JointRebuild
 import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The prescribed extension of one fixed occurrence tree -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -88,9 +74,5 @@ def Test {T : Type} (erase : Fin (m+1) → T → Tag)
 def Tested : Type 1 :=
   (T : Type) × (erase : Fin (m+1) → T → Tag) ×
     {K : PacketCore T S.signature S.ordinaryCount S.flag.ordinaryLimit // Joint.Test flag e S free erase K}
-
-#print axioms Rebuilt
-#print axioms Test
-#print axioms Tested
 
 end Hilbert16.CleanRoom.Joint

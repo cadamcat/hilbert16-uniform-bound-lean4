@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RateGapResponse
+import Hilbert16.OneRateLayers.ChartDispersalDefs
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ResponseFamilyComparisons
 /-! # Rate and gap comparisons on the original primitive tests
 
@@ -19,7 +8,6 @@ tests using the original rates and gaps. After calculating its reply the
 other requested comparisons can still be recorded in the output family.
 Source: `04-calculus.tex:46–77,110–122`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -175,29 +163,5 @@ theorem numericalPlannedReplyWithJoins_of_rateGapOrdinaryGrowth
   obtain ⟨O, cuts, labelGrowth, keeps⟩ := planned R ι N (planRates.covers N) admitted seed
   exact ⟨restoreResponse O, cuts, fun L h => restoreResponse_growth O L _ (labelGrowth L h),
     fun h => keeps h, restoreResponse_numerical O⟩
-
-/-- A numerical reply with the original finite cuts and growth constants. -/
-theorem numericalPlannedReply_of_rateGapOrdinaryGrowth
-    {holds : ∀ (R : PacketRequest m n k b) (ι : Type),
-      (ι → PacketTest F n b (plan R).working) → Prop}
-    (planned : PlannedResponsesOn core plan (fun R ι A => holds R ι A.test) growthBound)
-    (R : PacketRequest m n k b) (A : ControlledPacketTests F b (plan R).working ι)
-    (planRates : PlanRateGap (plan R).toQuantitativePacketPlan) (admitted : holds R ι A.test)
-    (seed : ∀ i, PacketFlagEvaluation core (A.test i)) (ordinary : RateGapOrdinaryGrowth A) :
-    ∃ O : FlagPacketResponse A seed, PlannedCuts (plan R) O ∧
-      (∀ L : PacketRequest m n k b, L.GrowthExtension R →
-        PacketLabelGrowth O.family O.evaluation L (growthBound L)) ∧
-      ∃ H, CommonFar A H ∧ ResponseAtTargets O H ∧ ResponseSourceLosses O := by
-  obtain ⟨O, cuts, growth, _, numerical⟩ :=
-    numericalPlannedReplyWithJoins_of_rateGapOrdinaryGrowth (keep := True) (holds := holds)
-      (fun R' ι' B hB room E => by
-        obtain ⟨O, transition, background, growth, keeps⟩ := planned R' ι' B hB room E
-        exact ⟨O, ⟨transition, background⟩, growth, fun _ => keeps⟩)
-      R A planRates admitted seed ordinary
-  exact ⟨O, cuts, growth, numerical⟩
-
-#print axioms RateGapOrdinaryGrowth
-#print axioms numericalPlannedReplyWithJoins_of_rateGapOrdinaryGrowth
-#print axioms numericalPlannedReply_of_rateGapOrdinaryGrowth
 
 end Hilbert16.CleanRoom

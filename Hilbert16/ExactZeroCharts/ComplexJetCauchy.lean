@@ -1,11 +1,4 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 /-!
 # Cauchy estimates for independent complex jets on balls
@@ -241,12 +234,5 @@ theorem complexIndependentJet_bound_of_ball {f : ComplexSpace d → ℂ}
     rw [hpow] at hcauchy
     rw [List.length_cons]
     exact hcauchy
-
-#print axioms fderiv_slice_deriv
-#print axioms fderiv_real_eq_complex_apply
-#print axioms complexIndependentJet_cons_slice
-#print axioms analyticOnNhd_complexIndependentJet
-#print axioms norm_slot_direction
-#print axioms complexIndependentJet_bound_of_ball
 
 end Hilbert16.ExactZeroCharts

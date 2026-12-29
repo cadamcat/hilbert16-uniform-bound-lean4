@@ -1,6 +1,5 @@
 import Mathlib.Topology.Order.Compact
 import Hilbert16.Separation.GrowthMaximum
-import Hilbert16.Separation.Maximum
 /-!
 A coercive continuous real part is bounded below on a closed domain.
 A constant shift therefore makes a holomorphic barrier nonnegative,
@@ -96,8 +95,3 @@ theorem exists_global_exponential_bound_of_tail {S : Set ℂ} {f : ℂ → ℂ} 
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_nonnegative_shift_of_coercive_re
-#print axioms Hilbert16.Separation.exists_nonnegative_coercive_holomorphic_shift
-#print axioms Hilbert16.Separation.norm_le_of_bounded_of_coercive_holomorphic_barrier
-#print axioms Hilbert16.Separation.exists_global_exponential_bound_of_tail

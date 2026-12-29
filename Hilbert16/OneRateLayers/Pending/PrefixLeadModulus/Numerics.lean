@@ -1,4 +1,4 @@
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ScalarBounds
+import Hilbert16.Blueprint.FlagGeometry
 /-! # Numerical thresholds for an early leading-modulus comparison -/
 
 noncomputable section

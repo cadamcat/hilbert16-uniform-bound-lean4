@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.ProfileNormalization
 /-! # Exact real amplitudes in normalization at zero profiles -/
 
 noncomputable section
@@ -40,26 +35,6 @@ theorem zeroProfile_realValue_nonzero (E : BoundedAnalyticField (n + r))
   · exact hzero
   · exact E.real_values _ hy
 
-/-- The nonzero real value at zero profiles is retained exactly as an
-ordinary-parameter amplitude. Source: 09-subdivision.tex:238–261. -/
-theorem normalizedField_real_factorization (E G : BoundedAnalyticField (n + r))
-    (hG : G.value = normalizedProfileValue E) (y : Space n) (X : Space r)
-    (hz : complexify (Fin.append y X) ∈ profileNormalizationDomain E) :
-    fieldProfileValue E y X = fieldProfileValue E y 0 * fieldProfileValue G y X := by
-  have hbase : profileBase n r (complexify (Fin.append y X)) =
-      complexify (Fin.append y (0 : Space r)) := by
-    rw [complexify_append, profileBase_append, complexify_append, complexify_zero]
-  have hreal : (E.value (profileBase n r (complexify (Fin.append y X)))).im = 0 := by
-    rw [hbase]
-    apply E.real_values
-    change complexify (Fin.append y (0 : Space r)) ∈ E.domain
-    rw [← hbase]
-    exact hz.2.1
-  have h := congrArg Complex.re
-    (normalizedProfileValue_factorization E (complexify (Fin.append y X)) hz.2.2)
-  rw [Complex.mul_re, hreal, zero_mul, sub_zero, hbase, ← hG] at h
-  exact h
-
 /-- A compact ordinary parameter family with a nonzero zero-profile
 value has one normalized bounded analytic field on a neighborhood of the
 entire zero slice. Source: 09-subdivision.tex:138–146,238–261. -/
@@ -87,10 +62,5 @@ theorem exists_normalizedField_on_zeroSlice (E : BoundedAnalyticField (n + r))
       exact hn y hy
   obtain ⟨G, hSG, hGD, hG⟩ := exists_normalizedProfileField E (hS.image hJ) hJD
   exact ⟨G, hG, fun y hy => hSG ⟨y, hy, rfl⟩, hGD⟩
-
-#print axioms normalizedField_zero
-#print axioms zeroProfile_realValue_nonzero
-#print axioms normalizedField_real_factorization
-#print axioms exists_normalizedField_on_zeroSlice
 
 end Hilbert16.ScalarSubdivision

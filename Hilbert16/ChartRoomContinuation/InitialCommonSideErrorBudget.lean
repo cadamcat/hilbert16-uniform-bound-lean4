@@ -1,7 +1,6 @@
 import Hilbert16.ChartRoomContinuation.InitialSidePerturbationBudget
 /-! # A common error budget for a corrected side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -60,7 +59,5 @@ theorem initialCommonSide_error_budget_exists
   rw [eq, div_le_div_iff₀ (by positivity) (by positivity)]
   have nonneg : 0 ≤ Real.exp f * (c * (1 + f) ^ n) := by positivity
   nlinarith only [nonneg]
-
-#print axioms initialCommonSide_error_budget_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

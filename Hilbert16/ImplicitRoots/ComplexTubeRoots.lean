@@ -1,13 +1,7 @@
 import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.Center
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
 import Hilbert16.ImplicitRoots.Contraction
+import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
 /-!
 # Regular roots in a convex comparison tube
 
@@ -224,7 +218,5 @@ theorem complex_comparison_tube_roots_proof {p q N : ℕ} (P : ComplexTubeEquati
     actual_jacobian := fun y hy => (tubeJacobian_spec T H hy).1.symm
     inverse_bound := fun y hy => (tubeJacobian_spec T H hy).2
     first_derivative := fun y hy => (tubeRoot_local T H hy).2 }⟩
-
-#print axioms Hilbert16.Blueprint.Packages.complex_comparison_tube_roots_proof
 
 end Hilbert16.Blueprint.Packages

@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Monotonicity of the bounded boxes and charge rooms -/
 
 noncomputable section
@@ -19,12 +13,6 @@ theorem additiveBBoundedBox_mono (S : AdditiveBSpec) {r r' σ σ' ρ ρ' : ℝ} 
   intro y hy
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hy
   exact ⟨h1.trans_le hr, h2.trans_le hr, h3.trans_le hr, h4.trans_le hr, h5.trans_le hσ, h6.trans_le hρ⟩
-
-/-- Larger radii give a larger charge room. -/
-theorem additiveBChargeRoom_mono {a : ℕ} {K : ScalarKernel a} {S : AdditiveBSpec} (C : AdditiveBCertificate K S)
-    {r r' σ σ' ρ ρ' : ℝ} (hr : r ≤ r') (hσ : σ ≤ σ') (hρ : ρ ≤ ρ') :
-    additiveBChargeRoom C r σ ρ ⊆ additiveBChargeRoom C r' σ' ρ' :=
-  fun _ hw => additiveBBoundedBox_mono S hr hσ hρ hw
 
 /-- The complexified bounded-point map is additive. -/
 theorem additiveBComplexBounded_add {a : ℕ} {K : ScalarKernel a}

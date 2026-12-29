@@ -1,20 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.GrowthLabels
 import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.NormalTails
 import Hilbert16.OwningSymbols.RequestUnion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
 import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.OwningSymbols.GrowthLabels
 /-!
 # Factor requests of a product of tails
 
@@ -197,8 +187,6 @@ theorem factorRequest_heldDemandsKept (V₁ V₂ : PacketAtlas Tag F n b) (left 
     simp only [factorRequest, List.mem_flatMap, List.mem_map] at mem ⊢
     obtain ⟨old, mem, q, hq, rfl⟩ := mem
     exact ⟨old, kept.2.earlierTransitions j hj old mem before, q, hq, rfl⟩
-
-#print axioms factorRequest_heldDemandsKept
 
 /-- A size bound for the fibers and words of a request: it bounds the logarithm of
 the number of Leibniz terms of the product raws at all label occurrences.

@@ -1,11 +1,6 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.DSlope
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.PowerAnnuli.Large.ProdStep
 import Hilbert16.PowerAnnuli.Short.ShortCompact
-import Hilbert16.PowerAnnuli.Short.StepFlow
+import Hilbert16.PowerAnnuli.Large.ProdStep
 /-!
 # The compact set of large-weight arguments
 

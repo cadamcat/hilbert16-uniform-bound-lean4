@@ -4,22 +4,11 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
 import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PreparationRooms.Pending.OfItemwise
-import Hilbert16.Retest.FormalArray
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -199,7 +188,5 @@ theorem payloadPolySource_keepsIn (A : PacketTuple C s) (p : PacketPolynomial s)
     exact Metric.mem_ball.mpr (dist_lt_polySourceRadius_transitionClosure A p hnew hz
       (by norm_num : (0 : ℝ) ≤ 2) (by norm_num : (1 : ℝ) ≤ 2)
       (Metric.mem_ball.mp (hl hz).2))
-
-#print axioms payloadPolySource_keepsIn
 
 end Hilbert16.FramePolynomial

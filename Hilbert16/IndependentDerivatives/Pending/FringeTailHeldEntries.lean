@@ -1,31 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
 import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.FactorEntryPrefixNext
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-! # Entering prefixes of the derivative's fringe requests
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:291–313,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.IndependentDerivatives
@@ -160,10 +141,5 @@ theorem fringeTailCoreOf_heldWithZeros {C : PacketCore Tag F n b} {D : PacketDat
     exact ⟨label, fringeTailSourceRequest_terminal T.atlas R selected last, last⟩
   · intro R hR u used earlier
     exact (Nat.not_lt_zero _ (Fin.lt_def.mp earlier)).elim
-
-#print axioms fringeTailCoreOf_heldWithZeros
-
-#print axioms fringeTailSourceRequest_heldEntryPrefixes
-#print axioms fringeTailSourceRequest_heldOwnedEntryPrefixes
 
 end Hilbert16.IndependentDerivatives

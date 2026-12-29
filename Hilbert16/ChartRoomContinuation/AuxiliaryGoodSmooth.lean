@@ -1,13 +1,8 @@
 import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.AuxiliaryGoodContour
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.GoodUnique
+import Hilbert16.FlagContours.Trig
 /-! # Smoothness of the auxiliary good contour -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -105,52 +100,5 @@ theorem cosineLevel_contDiffOn
     simp only [equation, (root v hv).2.2.2.2, cos_eq, sub_self]
   exact contDiffAt_of_continuous_level smooth equationVertical (mul_ne_zero (neg_ne_zero.mpr sin_ne)
     dpos.ne') (continuous.continuousAt (isOpen_Ioi.mem_nhds hu)) level
-
-/-- A smooth auxiliary good contour for twice the original cosine parameter
-lies more than two original collar widths inward of the original good contour.
-Source: `02-flags.tex:581–597,636–655,672–690`,
-`03-separation.tex:114–118,1074–1092`. -/
-theorem exists_smooth_good_contour_below_collar
-    {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    {D : Bool → Fin m → BandDetermination P} {N : ℕ} {width start : ℝ}
-    (H : PathEstimates P D N width start) (wide : 4 ≤ width)
-    (G : AngularGeometry P) (det : ∀ sign j, G.determination sign j = D sign j)
-    (sign : Bool) (j : Fin m) (floor : ℝ) :
-    ∃ S : ℝ, floor ≤ S ∧ ∃ g : ℝ → ℝ, ContDiffOn ℝ (⊤ : ℕ∞) g (Ioi S) ∧
-      ∀ u, S < u → 0 < g u ∧
-        g u < (G.room sign j).good u - 2 * (G.room sign j).collarWidth u ∧
-        Real.cos (th (D sign j) sign j u (g u)) = 2 * G.epsilon j / P.rate j u := by
-  obtain ⟨S, floor_le, g, continuous, root⟩ :=
-    exists_good_contour_below_collar H wide G det sign j floor
-  obtain ⟨U, late⟩ := eventually_atTop.mp (show
-      ∀ᶠ u in atTop, H.error.value u < 1 ∧ G.error.value u ≤ 1 / 2 ∧
-        2 * G.epsilon j < P.rate j u from by
-    filter_upwards [H.error.tends_zero.eventually (gt_mem_nhds zero_lt_one),
-      G.error.tends_zero.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / 2 by norm_num)),
-      (G.rate_diverges j).eventually (eventually_gt_atTop (2 * G.epsilon j))] with u ha hb hc
-    exact ⟨ha, hb, hc⟩)
-  let S' := max S (max U (max start G.commonStart))
-  have SS' : S ≤ S' := le_max_left _ _
-  have merged : max U (max start G.commonStart) ≤ S' := le_max_right _ _
-  have US' : U ≤ S' := (le_max_left _ _).trans merged
-  have startS' : start ≤ S' := (le_max_left _ _).trans ((le_max_right _ _).trans merged)
-  have goodS' : G.commonStart ≤ S' := (le_max_right _ _).trans ((le_max_right _ _).trans merged)
-  refine ⟨S', floor_le.trans SS', g, ?_, fun u hu => root u (SS'.trans_lt hu)⟩
-  refine cosineLevel_contDiffOn H sign j (c := 2 * G.epsilon j)
-    startS' (continuous.mono (Ioi_subset_Ioi SS')) ?_
-  intro u hu
-  obtain ⟨herr, hold, hrate⟩ := late u (US'.trans hu.le)
-  obtain ⟨pos, smaller, cos_eq⟩ := root u (SS'.trans_lt hu)
-  obtain ⟨_, top, _⟩ := good_contour_facts G det sign j (goodS'.trans_lt hu) hold
-  have rate := rate_pos H j (startS'.trans_lt hu)
-  have collar := (G.room sign j).collar_positive u
-    ((G.common_start sign j).symm ▸ goodS'.trans_lt hu)
-  refine ⟨?_, herr, div_pos (mul_pos two_pos (G.epsilon_positive j)) rate,
-    (div_lt_one rate).2 hrate, cos_eq⟩
-  rw [abs_of_pos pos]
-  exact (lt_of_lt_of_le smaller (by linarith)).trans
-    (top.trans (div_lt_div_of_pos_right (Real.pi_lt_four.trans_le wide) rate))
-
-#print axioms exists_smooth_good_contour_below_collar
 
 end Hilbert16.OneRateLayers.PathSupply

@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.RawReadings
 /-! # The finite index set of a scalar, its equations and their symbols -/
 
-set_option autoImplicit false
-
 namespace Hilbert16.CleanRoom.Series
 
 /-- A code of a source by finitely many values. -/

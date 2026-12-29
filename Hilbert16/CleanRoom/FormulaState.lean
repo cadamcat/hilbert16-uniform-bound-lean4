@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
 import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 /-! # The retained product of a formula calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PacketFormula
@@ -241,28 +219,7 @@ def thenChange (left : S.Change) (right : left.next.Change) : S.Change :=
 variable {S} (change : S.Change)
 
 abbrev keep := change.trace.retention.keep
-abbrev keep_zero : change.keep 0 = 0 := change.trace.retention.keep_zero
-abbrev original : change.next.original = change.keep ∘ S.original := change.trace.retention.original
 abbrev context : PacketRestriction (S.cores 0) (change.next.cores 0) := change.trace.retention.context
-abbrev skipped := change.trace.retention.skipped
-abbrev points (a : ℕ) : change.next.regime.point a = S.regime.point (a + change.skipped) :=
-  change.trace.retention.points a
-abbrev retained (i : Fin (S.count + 1)) {U V} (inside : Inside (change.next.cores (change.keep i)) U V) :=
-  change.trace.retention.retained i inside
-abbrev value (i : Fin (S.count + 1)) : (change.next.field (change.keep i)).value = (S.field i).value :=
-  change.trace.retention.value i
-abbrev listed := change.trace.retention.listed
-abbrev listedOn := change.trace.retention.listedOn
-
-variable (S) in
-theorem kept_tree (change : S.Change) (i : Fin (S.count + 1)) :
-    (change.next.cores (change.keep i)).tree = (S.cores i).tree := by
-  let C := change.next.cores (change.keep i)
-  have room : Inside C C.ordinaryDomain C.freeDomain :=
-    ⟨C.ordinaryDomain_open, C.ordinary_contains, C.freeDomain_open, fun x hx => (C.real_domain_product x).mpr hx⟩
-  obtain ⟨_, same⟩ := change.retained i room
-  have trees := congrArg (fun K : PacketCore Tag F n b => K.tree) same
-  exact trees
 
 end Change
 
@@ -307,22 +264,6 @@ theorem append_result {v : Space (n + k) → ℝ} {spec : PacketCore Tag F n b �
     (append S Q done).result S = done.field := by
   change appendedFields S.stage done (Fin.last (S.count + 1)) = done.field
   exact Fin.snoc_last _ _
-
-/-- Every field in the new state has the room of the actual selected output. -/
-theorem append_domains {v : Space (n + k) → ℝ} {spec : PacketCore Tag F n b → Prop}
-    (Q : PacketCore Tag F n b) (done : Calculation.Done S.cores S.regime v spec Q)
-    (i : Fin ((append S Q done).change.next.count + 1)) :
-    ((append S Q done).change.next.cores i).ordinaryDomain = Q.ordinaryDomain ∧
-      ((append S Q done).change.next.cores i).freeDomain = Q.freeDomain := by
-  change Fin (S.count + 1 + 1) at i
-  change (appendedFields S.stage done i).core.ordinaryDomain = Q.ordinaryDomain ∧
-    (appendedFields S.stage done i).core.freeDomain = Q.freeDomain
-  induction i using Fin.lastCases with
-  | last => simp only [appendedFields, Fin.snoc_last, Calculation.Done.field, realize, and_self]
-  | cast i => rw [appendedCore]; exact ⟨rfl, rfl⟩
-
-#print axioms append
-#print axioms append_domains
 
 end CurrentState
 

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFixedItems
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolGuard
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolReserve
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
 /-! # The fixed zero items at a retained symbol
 
 The symbol reservation includes zero labels also at the terminal
@@ -18,7 +8,6 @@ owning tail are consequently available in that reservation.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:141–158,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -47,8 +36,5 @@ theorem withZeros_refines_symbol (C : PacketCore Tag F n b) (R : PacketRequest m
 theorem prepared_symbol_items {C : PacketCore Tag F n b} {R Q : PacketRequest m n k b}
     (paid : HeldPreparationItems (withZeros C R) Q) : HeldPreparationItems (withSymbolZeros C R) Q :=
   paid.monoEarlier (withZeros_refines_symbol C R) Finset.Subset.rfl
-
-#print axioms withZeros_refines_symbol
-#print axioms prepared_symbol_items
 
 end Hilbert16.CleanRoom.Series

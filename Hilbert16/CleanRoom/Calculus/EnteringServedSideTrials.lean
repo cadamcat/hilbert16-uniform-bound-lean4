@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinReady
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.EnteringServedTrials
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
+import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
+import Hilbert16.CleanRoom.Calculus.EnteringServedTrials
 import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.GoodPhase
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,7 +59,5 @@ theorem exists_sideRejoin_at_columns (actual : ControlledPacketTests F b W κ) (
     (fun i sign t ht => (payAt i t ht).2.2.1 sign) (fun i sign t ht => (payAt i t ht).2.2.2 sign)
   exact ⟨D, rooms, fun i => ⟨(found i).1, (found i).2.1, fun sign t ht =>
     (found i).2.2 sign t ((found i).1.symm.trans_lt ht)⟩⟩
-
-#print axioms exists_sideRejoin_at_columns
 
 end Hilbert16.CleanRoom

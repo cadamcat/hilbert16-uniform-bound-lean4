@@ -1,6 +1,4 @@
-import Mathlib.Analysis.Complex.Trigonometric
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBump
-import Hilbert16.Blueprint.PacketTests
 
 /-!
 # `interpolationBasis`

@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
 /-! # Choosing a reserve with the initial working class -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -51,11 +42,5 @@ theorem PreparedListAnswers.initialClassesWith_of_fixed (S : PreparedListAnswers
   refine ⟨room, bound, model, key, opened, centre, fun R' same below => ?_⟩
   obtain ⟨a, W, on, common, extension, joins, covers, jet, taylor, sameClass⟩ := choose R' same below
   exact ⟨a, W, on, common, extension, joins, covers, jet, taylor, sameClass, all a⟩
-
-theorem ListAnswers.initialClassesWithReserveBound_withPreparedReply (S : ListAnswers V L G) :
-    (ListAnswers.withPreparedReply S).InitialClassesWithReserveBound :=
-  (ListAnswers.withPreparedReply S).initialClassesWith_of_fixed 0 (fun _ => le_rfl)
-
-#print axioms ListAnswers.initialClassesWithReserveBound_withPreparedReply
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

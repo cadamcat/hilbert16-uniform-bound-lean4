@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # Copies of members of a list
 
 The answered requests of a list answer every list of its members, also with repetitions (`ListAnswers.comap`). A later
@@ -30,7 +9,6 @@ member, and the later extension keeps the join. So the law of a finite list pass
 (`FiniteListLaw.comap`), in particular to the list with a copy of a member appended (`FiniteListLaw.snoc_member`).
 Source: `03-separation.tex:91–112,1211–1254`; `04-calculus.tex:34–77,223–241,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -302,27 +280,5 @@ theorem FiniteListLaw.comap {V : ServedChart C} {near : Set (ComplexSpace n)} {o
     fun e => law.coherent (index e),
     ⟨fun e => G (index e), fun e => shape (index e), ⟨S.comap index⟩⟩, fun e => law.inside (index e),
     fun e => law.zero_pruned (index e)⟩
-
-/-- The law of a finite list passes to the list with a copy of a member appended.
-Source: `04-calculus.tex:223–241,407–432`. -/
-theorem FiniteListLaw.snoc_member {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ}
-    {L : Fin v → FrameAtom C} (law : FiniteListLaw V near order L) (i : Fin v) :
-    FiniteListLaw V near order (Fin.snoc (α := fun _ => FrameAtom C) L (L i)) := by
-  have same : (Fin.snoc (α := fun _ => FrameAtom C) L (L i) : Fin (v + 1) → FrameAtom C) =
-      fun e => L (Fin.snoc (α := fun _ => Fin v) (fun j => j) i e) := by
-    funext e
-    induction e using Fin.lastCases with
-    | last => rw [Fin.snoc_last (α := fun _ => FrameAtom C), Fin.snoc_last (α := fun _ => Fin v)]
-    | cast e =>
-      rw [Fin.snoc_castSucc (α := fun _ => FrameAtom C), Fin.snoc_castSucc (α := fun _ => Fin v)]
-  rw [same]
-  exact law.comap _
-
-#print axioms allItems_iff
-#print axioms later_allItems
-#print axioms fits_allItems
-#print axioms ListAnswers.comap
-#print axioms FiniteListLaw.comap
-#print axioms FiniteListLaw.snoc_member
 
 end Hilbert16.CleanRoom.JointGrowth

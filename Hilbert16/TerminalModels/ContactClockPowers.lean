@@ -79,8 +79,4 @@ theorem contact_euler_power_identity (A lam baseline t : ℝ)
       rw [hpow]
       ring
 
-#print axioms exists_contact_power_room
-#print axioms contact_profile_power_identity
-#print axioms contact_euler_power_identity
-
 end Hilbert16.TerminalModels

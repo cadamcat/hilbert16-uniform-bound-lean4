@@ -2,29 +2,13 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.Pending.PolyScopedGrowth
-import Hilbert16.PacketCalculus.SourceChildScopedEval
-import Hilbert16.PacketCalculus.SourceOperandFringe
-import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.Blueprint.FrameOverlay
 /-! # Scoped evaluations of polynomial frame children
 
 Source: 03-separation.tex:132–147; 04-calculus.tex:95–109,245–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -197,10 +181,5 @@ theorem frameSubFringeEvaluation_growth (i : ι) (t : TransitionRequest m)
   exact polyRawScopedEval_growth A (T.test i) Cin ent c hc hent t.sign next q α D
     ((context i).lift t.sign next) P E lifts (fun _ used => used) labels listed word words hw
     z hz hlow (fun e he β used v hv => hIn e he β used v hv)
-
-#print axioms frameSubFringeEvaluation_growth
-#print axioms frameSourceChildFringePrefixes
-#print axioms frameRawFringeDomain_mem
-#print axioms frameSubFringeEvaluation
 
 end Hilbert16.FramePolynomial

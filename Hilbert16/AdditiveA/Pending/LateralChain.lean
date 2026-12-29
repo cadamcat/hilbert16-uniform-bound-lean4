@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.LateralParts
 import Hilbert16.AdditiveA.LateralPaths
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # Monotone chains from a vertex in the standard extended polygons -/
 
 noncomputable section

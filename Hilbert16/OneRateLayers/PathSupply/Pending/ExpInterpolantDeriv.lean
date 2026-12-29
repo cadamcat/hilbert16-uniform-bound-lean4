@@ -1,8 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Interpolant
 /-! # Derivatives of Gaussian interpolants on the unit strip -/
 

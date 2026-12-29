@@ -1,20 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
+import Hilbert16.PackageProofs.TerminalIsolation.PieceCentral
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedChild
+import Hilbert16.CleanRoom.Calculus.TerminalChildOldJoinClock
+import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
+import Hilbert16.CleanRoom.Calculus.TerminalUpgradeReindex
+import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
 import Hilbert16.CleanRoom.Calculus.TerminalTrackedPlan
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.NumberNewJoinError
 /-! # Terminal readings along the selected prefix chain
 
 At each finite refinement, the cofinal restriction preserves lifts and
@@ -23,7 +14,6 @@ can be read at the marks of the first certified family.
 Source: `03-separation.tex:91–112,1211–1299,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -68,8 +58,5 @@ theorem TerminalReadsOn.mono_distance {S : ControlledHistoryFamily D R} {anchor 
     TerminalReadsOn S ell anchor cap L' := by
   obtain ⟨J, T, anchors, paths, lifts, window, rooms, angles, backstep, labels⟩ := read
   exact ⟨J, T, anchors, paths, lifts, window, rooms, angles, backstep.trans le, labels⟩
-
-#print axioms TerminalReadsOn.of_successor
-#print axioms TerminalReadsOn.mono_distance
 
 end Hilbert16.CleanRoom

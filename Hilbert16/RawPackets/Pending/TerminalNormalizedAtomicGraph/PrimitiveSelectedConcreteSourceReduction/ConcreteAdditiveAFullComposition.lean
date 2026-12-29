@@ -1,52 +1,10 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.PacketDesign.Pending.IndependentJetCongr
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveACompleteKernelGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveACompositionDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointLargeCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointParameterBox
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieceControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieces
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAFirstStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAFirstTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAFullComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleFlowIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleInputSmall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSourceField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalFullComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalLastArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalLastTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalMiddleArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalMiddleCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalMiddleStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAEndpointPieces
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleChamber
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleEndpoint
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleEndpointComplete
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleEndpointInitial
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleEndpointNormalized
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMiddlePackedReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAMiddleChamber
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAEndpointPieces
 /-! # Concrete plans on the full additive composition
 
 The open composed formula uses the pieces already chosen. The middle
@@ -55,7 +13,6 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–87
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -137,31 +94,9 @@ theorem additiveA_original_full_composition_with_sources (C : AdditiveACertifica
   · exact fun x hx => additiveA_full_composition C Q A hAone P (sequence ∘ σ) hReal hx
   · exact fun word x hx => additiveA_composition_old_jets C Q A hAone P (sequence ∘ σ) hReal word hx
 
-theorem additiveA_original_full_concrete_composition :
-    type_of% (@additiveA_original_full_composition_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)) :=
-  @additiveA_original_full_composition_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)
-
 theorem additiveA_original_full_forward_composition :
     type_of% (@additiveA_original_full_composition_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)) :=
   @additiveA_original_full_composition_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)
-
-def additiveA_remaining_full_concrete {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec}
-    (C : AdditiveACertificate K S)
-    (working : (PrimitiveCertificate.additiveA S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain) (limit : Space a)
-    (converges : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).withoutClocks
-      (sequence n)) atTop (𝓝 limit))
-    (ratio : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).clock 1 (sequence n) /
-      (PrimitiveCertificate.additiveA S C).clock 0 (sequence n)) atTop atTop)
-    (selected : Tendsto (fun n => (PrimitiveCertificate.additiveA S C).clock 0 (sequence n)) atTop atTop ∨
-      ∃ q : ℝ, 1 < q ∧ Tendsto (fun n => (PrimitiveCertificate.additiveA S C).clock 0 (sequence n))
-        atTop (𝓝 q)) := by
-  exact additiveA_original_full_concrete_composition C sequence
-    (additiveA_middle_endpoint_complete_concrete_sources C working sequence
-      (additiveA_middle_endpoint_normalized_concrete_sources C working sequence
-        (additiveA_middle_endpoint_initial_concrete_sources C working sequence
-          (additiveA_middle_endpoint_concrete_sources C working sequence
-            (additiveA_remaining_middle_chamber C working sequence admitted limit converges ratio selected)))))
 
 def additiveA_remaining_full_forward {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec}
     (C : AdditiveACertificate K S)
@@ -180,7 +115,5 @@ def additiveA_remaining_full_forward {a : ℕ} {K : ScalarKernel a} {S : Additiv
         (additiveA_middle_endpoint_initial_forward_sources C working sequence
           (additiveA_middle_endpoint_forward_sources C working sequence
             (additiveA_remaining_forward_middle_chamber C working sequence admitted limit converges ratio selected)))))
-
-#print axioms additiveA_remaining_full_forward
 
 end Hilbert16.RawPackets

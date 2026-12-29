@@ -1,12 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.FamilyCoupling
 import Hilbert16.Separation.Pending.UniformSideRateCos
-import Hilbert16.Separation.UniformFamilies
 /-!
 # A more vertical collar clears the old collar, uniformly
 
@@ -36,10 +29,6 @@ private theorem ec_atHeight_im (sign : Bool) (u v : ℝ) :
 private theorem ec_signedHeight_atHeight (sign : Bool) (u v : ℝ) :
     signedHeight sign (atHeight sign u v) = v := by
   cases sign <;> simp [signedHeight, atHeight, lateralSign]
-
-private theorem ec_atHeight_signedHeight (sign : Bool) (z : ℂ) :
-    atHeight sign z.re (signedHeight sign z) = z := by
-  cases sign <;> apply Complex.ext <;> simp [signedHeight, atHeight, lateralSign]
 
 private theorem ec_atHeight_mem_band_iff {sign : Bool} (room : BandRoom sign) (u v : ℝ) :
     atHeight sign u v ∈ room.domain ↔
@@ -822,7 +811,6 @@ theorem uniform_quarter_collar_clears {R : PacketRequest m n k b} (A : Controlle
       mul_le_mul_of_nonneg_left hle' hpos
     exact lt_irrefl _ (hphaseSide.trans_le (hbound'.trans hmul))
   exact ⟨by simpa [gO, gN] using hsep, by simpa [gN, sideO] using hsideGap⟩
-
 
 /-- The actual new collar clears the old collar and stays below the old side.
 Source: 03-separation.tex:1080–1092; 02-flags.tex:581–597. -/

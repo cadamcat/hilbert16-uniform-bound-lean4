@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 import Hilbert16.CleanRoom.Calculus.NumberGapWindows
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.JoinRatios
 import Hilbert16.Separation.JoinSlopeRatios
-import Hilbert16.Separation.SourceWindows
 /-! # The large-slope join ratio with a relative gap speed which is a number
 
 The ratio of a selected-join source to a central target of large slope (`exists_large_slope_ratio_join_of_window`)
@@ -25,8 +9,6 @@ the outer gap, that is through the relative gap speed. Where that speed is at mo
 past a level `L₀` of the next logarithm and of the gap, the exponent is `e^{-N D}/4`
 (`exists_large_slope_ratio_join_of_window_of_speed`): the level is reached on the window because the threshold lifts
 the target gap above `L₀ e^{C D}`. Source: `02-flags.tex:380–497`; `03-separation.tex:544–548, 617–630, 700–712`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -42,9 +24,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 `D` the logarithm of the central comparison times the barrier comparison over `ρ`. -/
 noncomputable def largeSlopeFactor (N comparison ρ : ℝ) : ℝ :=
   Real.exp (-(N * max 0 (Real.log (proxyCentralComparison comparison * comparison / ρ)))) / 4
-
-theorem largeSlopeFactor_pos (N comparison ρ : ℝ) : 0 < largeSlopeFactor N comparison ρ := by
-  unfold largeSlopeFactor; positivity
 
 /-- The exponent decreases as the barrier comparison grows. -/
 theorem largeSlopeFactor_anti {N comparison comparison' ρ : ℝ} (hN : 0 ≤ N) (hρ : 0 < ρ) (hc : 0 < comparison)
@@ -393,8 +372,5 @@ theorem exists_large_slope_ratio_join_of_window_of_speed (G : CoupledFamily A E 
       _ = G.sourcePrecision / 2 * (Real.exp (J / 4) * Real.exp (J / 4)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hJt' (by positivity)
   exact join_source_ratio_core B ht hmech hz hnz herrz herrBz hfp6 htp hΔ hΦ0 hcond₁ hcond₂
-
-#print axioms largeSlopeFactor_anti
-#print axioms exists_large_slope_ratio_join_of_window_of_speed
 
 end Hilbert16.CleanRoom

@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthTransportShape
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolyPlannedEstimates
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.SourceDemand.CanonicalRequests
-import Hilbert16.PacketCalculus.SourceDemand.CapSensitivity
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsGrowthExtension
-import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsSelf
-import Hilbert16.PacketCalculus.SourceDemand.Pending.UniformCapsGrowthExtension
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialPlan
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialRequests
 import Hilbert16.PacketCalculus.SourceDemand.PolynomialResponse
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialSeeds
+import Hilbert16.PacketCalculus.SourceDemand.Pending.UniformCapsGrowthExtension
 /-!
 # Request growth on captured polynomial responses
 

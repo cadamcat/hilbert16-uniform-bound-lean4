@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedNativeExceptionalRates
-import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.StripTrialBackground
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrialRealColumn
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
+import Hilbert16.CleanRoom.Calculus.StripTrialBackground
+import Hilbert16.CleanRoom.Calculus.PreparedNativeExceptionalRates
 /-! # Path estimates of a trial on a tuned free path
 
 A trial of a chart runs over a free path of a controlled family with another real background. The
@@ -26,7 +10,6 @@ the estimates which the contour construction reads.
 Source: `02-flags.tex:289–336,352–407,409–552,793–835`; `04-calculus.tex:46–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -83,9 +66,6 @@ theorem RunsBeyond.at {old Q : FreePath F} {M : ℝ} {J : ℕ} {s : ℝ} (h : Ru
 
 theorem RunsBeyond.tuned {old Q : FreePath F} {M : ℝ} {J : ℕ} {s : ℝ} (h : RunsBeyond old M J Q s)
     (t : TunedFreeRules old) : TunedFreeRules Q := t.of_same_free h.free h.anchor h.marks h.real
-
-theorem RunsOver.at {old Q : FreePath F} {M : ℝ} {J : ℕ} (h : RunsOver old M J Q) (t : ℝ) : RunsAt old M Q t :=
-  ⟨h.free, h.start, h.anchor, h.marks, h.value t⟩
 
 theorem RunsOver.tuned {old Q : FreePath F} {M : ℝ} {J : ℕ} (h : RunsOver old M J Q) (t : TunedFreeRules old) :
     TunedFreeRules Q := t.of_same_free h.free h.anchor h.marks h.real
@@ -204,22 +184,5 @@ theorem controlledFamily_runsAt_column (anchors : PacketRegimeWitness C)
   obtain ⟨K, p, K1, KA, pA, columns⟩ :=
     controlledFamily_runsAt_column_uniform (F := F) anchors hM A.commonBound A.polylogBound
   exact ⟨K, p, K1, KA, pA, columns A order le_rfl le_rfl⟩
-
-/-- The real column of a path which runs over a member, at every column beyond a common threshold.
-Source: `02-flags.tex:366–387,409–505,793–835`; `04-calculus.tex:46–77,795–812`. -/
-theorem controlledFamily_runsOver_column (anchors : PacketRegimeWitness C)
-    (A : ControlledPacketTests F b R ι) (order : 2 ≤ R.jetOrder) {M : ℝ} (hM : 0 < M) (J : ℕ) :
-    ∃ (K : ℝ) (p : ℕ), 1 ≤ K ∧ A.commonBound ≤ K ∧ A.polylogBound ≤ p ∧
-      ∀ floor : ℝ, ∃ H : RateThreshold m, CommonFar A H ∧
-      ∀ a t, (A.test a).workingAnchor - R.backstep < t → H.Ready (A.test a).path t →
-        ∀ Q : FreePath F, RunsOver (A.test a).path M J Q → TrialColumn Q t floor K p := by
-  obtain ⟨K, p, K1, KA, pA, columns⟩ := controlledFamily_runsAt_column anchors A order hM
-  refine ⟨K, p, K1, KA, pA, fun floor => ?_⟩
-  obtain ⟨H, common, serve⟩ := columns floor
-  exact ⟨H, common, fun a t late ready Q over => serve a t late ready Q (over.at t)⟩
-
-#print axioms controlledFamily_runsAt_column_uniform
-#print axioms controlledFamily_runsAt_column
-#print axioms controlledFamily_runsOver_column
 
 end Hilbert16.CleanRoom

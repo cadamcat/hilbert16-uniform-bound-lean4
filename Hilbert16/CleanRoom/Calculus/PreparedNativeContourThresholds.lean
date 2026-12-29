@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
 import Hilbert16.CleanRoom.Calculus.PreparedNativeGapModulus
 import Hilbert16.CleanRoom.Calculus.PreparedNativeRealTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Common numerical thresholds for a native contour -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,8 +61,5 @@ theorem nativeContour_errors_after (angular exceptional ratio : VanishingModulus
     (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 4))
   obtain ⟨clock, earlier⟩ := eventually_atTop.mp (jets.and all)
   exact ⟨clock, fun u hu => ⟨(earlier u hu.le).1.le, (earlier u hu.le).2⟩⟩
-
-#print axioms controlledFamily_preparedContourThresholds
-#print axioms nativeContour_errors_after
 
 end Hilbert16.CleanRoom

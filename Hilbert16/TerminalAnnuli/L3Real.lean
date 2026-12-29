@@ -1,7 +1,4 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
@@ -79,9 +76,5 @@ theorem im_eq_zero_of_conj {g : ComplexSpace m → ℂ} (x : Space m)
   have := congrArg Complex.im hg
   simp only [Complex.conj_im] at this
   linarith
-
-#print axioms torusIntegral_conj
-#print axioms straightAvg_conj
-#print axioms straightPrim_conj
 
 end Hilbert16.TerminalAnnuli

@@ -2,33 +2,15 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallDomains
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Raw
 import Hilbert16.OrdinaryPacketPackages.Pending.PolynomialSourceBaseDomainPullback
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-!
 # The polynomial initial source plan's ordinary domains
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–127,245–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -137,7 +119,5 @@ theorem polynomialInitialSource_domains_exists
     exact polyCore_pays_leafRequirement A p X used old original
   · intro U used
     exact polyCore_pays_originalBase A p X (pullback K L U (pay.2.2 U used))
-
-#print axioms polynomialInitialSource_domains_exists
 
 end Hilbert16.OrdinaryPacketPackages

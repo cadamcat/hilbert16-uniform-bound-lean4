@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
 import Hilbert16.CleanRoom.Calculus.SetupNesting
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
+import Hilbert16.CleanRoom.Calculus.TubeLogs
 import Hilbert16.CleanRoom.Calculus.TagEvaluation
 import Hilbert16.CleanRoom.Calculus.TagInclusion
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TubeLogs
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The flag evaluation of the solved chart along a test of the solved determinations
 
 A chart whose backgrounds and logarithms are those of the old chart pulled back along the band sheets of the graph
@@ -29,7 +12,6 @@ logarithms of the solved determinations; at the points of the first band in the 
 by the flag identities and the agreement on the ray.
 Source: `02-flags.tex:288–364`; `04-calculus.tex:90–127,141–158,223–241,905–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

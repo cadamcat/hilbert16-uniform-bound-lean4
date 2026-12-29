@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.BoundaryFreeTube
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CappedFreeTube
-import Hilbert16.Separation.EntireCapDefs
 import Hilbert16.Separation.EntireCappedTube
-import Hilbert16.Separation.TubeGeometry
+import Hilbert16.Separation.BoundaryFreeTube
 import Hilbert16.Separation.UncappedTubeGeometry
 /-!
 Closed preceding tubes for all original free continuation rules have
@@ -149,6 +135,3 @@ theorem exists_preceding_free_tube_geometry_of_rule (B : CoupledProxyFamily G)
       (hBM.trans hslope) hheight
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_boundary_preceding_free_tube_geometry
-#print axioms Hilbert16.Separation.exists_preceding_free_tube_geometry_of_rule

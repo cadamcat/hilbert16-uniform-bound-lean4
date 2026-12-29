@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryEnvelope
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTail
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.LaurentMajorant
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalConstructors
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalFamily
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryEnvelope
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.SeedCoefficientBound
-import Hilbert16.MixedLayers.SeparatedRecipe
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalConstructors
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.LaurentMajorant
 /-! # Normal convergence of the auxiliary residue array -/
 
 noncomputable section

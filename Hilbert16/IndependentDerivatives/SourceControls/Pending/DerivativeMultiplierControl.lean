@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeContributions
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.MultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.DerivOccurrences
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
 import Hilbert16.PacketCalculus.OutputEstimates
+import Hilbert16.OwningSymbols.Pending.DerivOccurrences
 /-! # The factors multiplying a derivative source
 
 Source: 03-separation.tex:91–112,174–205 and 04-calculus.tex:245–268,356–402,407–429.

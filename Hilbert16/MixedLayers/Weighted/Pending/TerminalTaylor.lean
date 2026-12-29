@@ -1,15 +1,7 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 /-! # Finite terminal extraction and Taylor coefficient estimates
 
 Source: `08-mixed.tex:1240–1246,1375–1400`; `07-regular.tex:478–509`. -/

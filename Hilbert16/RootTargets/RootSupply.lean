@@ -1,12 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootSelection
 /-
 Selected first-band couplings along anchor histories.
 
@@ -41,56 +33,5 @@ structure RootAnchorSupply (D : PacketData C)
     (tests.family.test q)
   lift_eq : ∀ q, ((D.pathSupply.state (history q)).evaluation ()).lift =
     (tests.evaluation q).lift
-
-/-- The packet data supplies one such anchor history. -/
-def rootAnchorSupply (D : PacketData C)
-    (targets : PacketTargets C
-      (D.plan (rootRequest D)).working) :
-    RootAnchorSupply D targets :=
-  Classical.choice <| by
-    obtain ⟨tests, history, h⟩ :=
-      D.availability.through_anchors (rootRequest D) targets
-    exact ⟨{
-      tests := tests
-      history := history
-      request := fun q => (h q).1
-      test_heq := fun q => (h q).2.1
-      lift_eq := fun q => (h q).2.2 }⟩
-
-/-- The selected first-band family of those anchor histories. -/
-def rootAnchorSelection (D : PacketData C)
-    (targets : PacketTargets C
-      (D.plan (rootRequest D)).working)
-    (S : RootAnchorSupply D targets)
-    (B : DifferentiatedPacketBounds S.tests.family
-      (rootHistoryEvaluation S.history S.request S.test_heq))
-    (U0 : ∀ q, FirstBandUniformData
-      ((D.pathSupply.state (S.history q)).family)
-      ((D.pathSupply.state (S.history q)).evaluation)
-      ((D.pathSupply.state (S.history q)).bounds)) :
-    SelectedCoupledFamily D.pathSupply
-      (rootHistoryFamily S.history S.request S.test_heq
-        (emptyJoinRoot_working_label D) B) :=
-  rootHistorySelection S.history S.request S.test_heq
-    (emptyJoinRoot_working_label D) (emptyJoinRoot_working_joins D) B U0
-
-/-- The same selection after each history threshold has been raised past
-every room start. The raised side margin is the frozen good-collar margin.
-The leading buffer is the empty-join side-weight bound. -/
-def rootAnchorSelectionRaised (D : PacketData C)
-    (targets : PacketTargets C
-      (D.plan (rootRequest D)).working)
-    (S : RootAnchorSupply D targets)
-    (B : DifferentiatedPacketBounds S.tests.family
-      (rootHistoryEvaluation S.history S.request S.test_heq)) :
-    SelectedCoupledFamily D.pathSupply
-      (rootHistoryFamily S.history S.request S.test_heq
-        (emptyJoinRoot_working_label D) B) :=
-  rootHistorySelectionRaised S.history S.request S.test_heq
-    (emptyJoinRoot_working_label D) (emptyJoinRoot_working_joins D) rfl B
-
-#print axioms rootAnchorSupply
-#print axioms rootAnchorSelection
-#print axioms rootAnchorSelectionRaised
 
 end Hilbert16.RootTargets

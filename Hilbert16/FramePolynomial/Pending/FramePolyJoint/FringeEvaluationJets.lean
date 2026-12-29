@@ -1,24 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FringeEvaluation
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Jets of the polynomial frame child evaluation
 
 Source: 04-calculus.tex:245–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -94,7 +80,5 @@ theorem frameSubFringeEvaluation_mul_jet (f g : PacketPolynomial s) (α : Space 
     (fun fib => frameSubFringeEvaluation_lift A X O hXO T source context bands i t hj f fib.val.1 (left fib))
     (fun fib => frameSubFringeEvaluation_lift A X O hXO T source context bands i t hj g fib.val.2 (right fib))
     word z hz
-
-#print axioms frameSubFringeEvaluation_mul_jet
 
 end Hilbert16.FramePolynomial

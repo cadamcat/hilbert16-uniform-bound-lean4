@@ -1,26 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedEarlyUnusedSeams
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedFinalUnusedSeam
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedNonterminalUnusedSeam
@@ -32,7 +13,6 @@ node and uses the corresponding unchanged raw formula. The frame
 supplies the comparison for each retained background.
 Source: `04-calculus.tex:1107–1137`, `08-mixed.tex:1138–1225`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -81,7 +61,5 @@ theorem MixedWeightedChart.unused_on_plan (X : MixedWeightedChart word A)
           simp only [bandStage, afterBin, beforeChild, decide_false]
       exact X.unused_main_in_extraction_regime X.array E t.sign t.band t.prefixValues after nonterminalChild
         sameLimit sameStage (supportUnused _ inserted _) (exponentUnused _ inserted) parent child
-
-#print axioms MixedWeightedChart.unused_on_plan
 
 end Hilbert16.MixedLayers

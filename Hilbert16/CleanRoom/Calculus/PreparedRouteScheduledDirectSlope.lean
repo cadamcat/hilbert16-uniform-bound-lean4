@@ -1,32 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteResidualUpper
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCalibratedPromotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentChart
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWeights
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledResidualBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledResidualDirection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRowPartials
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledWidthScales
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.ResidualPartials
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Tools.DirectChainNumeric
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledResidualBounds
+import Hilbert16.CleanRoom.Calculus.PreparedRouteResidualUpper
 /-! # The direct logarithmic derivative on an ordinary neighborhood -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -128,8 +104,5 @@ theorem Calibrated.direct_slope (U : R.Calibrated) (h : R.Replacement ξ)
     simp only [Pi.zero_apply, zero_mul, Finset.sum_const_zero, sub_zero, abs_neg, abs_mul, unit, one_mul]
   rw [value]
   exact fresh i hi
-
-#print axioms Replacement.chain_bounds
-#print axioms Calibrated.direct_slope
 
 end Hilbert16.CleanRoom.Route.ScheduledPromotionReplay

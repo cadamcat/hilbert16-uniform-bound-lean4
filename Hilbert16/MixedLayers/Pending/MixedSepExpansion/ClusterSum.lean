@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.CoefficientSums
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ContourExpansion
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RecipeConvergence
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.UniformSeries
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedRecipe
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RecipeConvergence
 /-! # The full residue array as a sum of analytic charge clusters -/
 
 noncomputable section

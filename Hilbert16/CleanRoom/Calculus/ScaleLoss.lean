@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.BandSeparation
 import Hilbert16.CleanRoom.Calculus.CutoffModulus
-import Hilbert16.CleanRoom.Calculus.DeterminationComparison
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.CollarCosine
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FarAbsorption
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.CutoffGtCosines
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
 /-! # The scales of every room at a cutoff source
 
 On every controlled family in angular rooms, far out, the cost of a cutoff at a dependent node, whose children are retained
@@ -23,7 +8,6 @@ by its band, dominates the real parts and the logarithmic sizes of all retained 
 point. No chart is assumed: the determinations of different bands are compared by their Taylor controls.
 Source: `04-calculus.tex:407–489`; `03-separation.tex:174–205`; `08-mixed.tex:1185–1214`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -394,11 +378,5 @@ theorem exists_scale_loss (A : ControlledPacketTests F b R ι) (rooms : A.InAngu
     have previous := h₂ r hr i sign' j' j z rj adjacent before hz hz' (level L₂ (by simp)) node hc
     change ((G.determination sign' j').scale j' z).re ≤ η * cutoffCost (G.determination sign' j) r node z at previous
     linarith
-
-#print axioms exists_two_bands
-#print axioms exists_own_scale
-#print axioms exists_current
-#print axioms exists_previous
-#print axioms exists_scale_loss
 
 end Hilbert16.CleanRoom.ScaleLoss

@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.SeparatedRecipe
 import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
 import Hilbert16.MixedLayers.SmallPreChartBase
 /-!
 # The terms of the separated recipe carried by a small-damping presentation

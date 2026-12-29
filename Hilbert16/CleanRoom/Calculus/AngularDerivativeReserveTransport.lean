@@ -1,40 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredDerivativeLabel
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredTailFloor
 import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeContributions
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeMultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SharedTailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Pending.DerivDemandSpec
-import Hilbert16.OwningSymbols.Pending.DerivEvaluation
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.DerivTransitions
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # The reserve fraction on the actual differentiated tail
 
 The supported source sum and the canonical transition truncations use
@@ -43,7 +8,6 @@ fixed by the finite request. Source: 03-separation.tex:91–112,174–205;
 04-calculus.tex:245–313,356–402,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -301,9 +265,5 @@ theorem derivativeTailReserveTransport
   rw [pow_succ]
   exact rate
 
-
-#print axioms derivativeTailBoundsFromInputs_with_labelCharges
-#print axioms derivativeTailBoundsFromInputs_with_reserve
-#print axioms derivativeTailReserveTransport
 
 end Hilbert16.CleanRoom

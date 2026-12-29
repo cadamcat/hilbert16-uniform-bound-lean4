@@ -1,75 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
 import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NumericalEnteringCostsEmpty
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
 import Hilbert16.CleanRoom.Calculus.MixedChargeChartPlans
-import Hilbert16.CleanRoom.Calculus.WeakenSame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Coverage
 import Hilbert16.MixedLayers.Charge.Dispersal
-import Hilbert16.MixedLayers.Charge.InnerBox
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.BackgroundGrowth
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.CanonicalNormalization
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.HolomorphicSources
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RawAnalytic
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RestrictRawRooms
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.UnweakenTransition
-import Hilbert16.MixedLayers.Charge.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.Transitions
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartDefectDomain
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.RawEvaluation
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.RawPlanning
-import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WeakenSame
 /-! # The packet of a mixed charge chart as a primitive leaf
 
 The plans of a mixed charge chart truncate every transition at its source prefix. The column bounds on the frame
@@ -82,7 +17,6 @@ source, their cross control and every ready column after the common start safe. 
 dispersal of a charge chart in its chart frame is a primitive leaf.
 Source: `08-mixed.tex:438–517,1138–1423`; `03-separation.tex:91–112,149–204`; `04-calculus.tex:34–77,90–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -573,15 +507,5 @@ of chart plans and the named bounds. -/
 theorem charge_dispersalLeaf (X : MixedChargeChart G c₀ word A) (array : PairedArray m n b)
     (harray : array = X.array) : DispersalLeaf (X.dispersal array harray) :=
   ⟨mixedChargePlan_laws X array, charge_plannedBoundsPremise X array harray (flagChartRegular _)⟩
-
-#print axioms bounds_without_sources_keeping
-#print axioms bounds_normalization_keeping
-#print axioms charge_remove_sources_keeping
-#print axioms charge_overlay_transitions_source
-#print axioms charge_overlay_bounds_truncated
-#print axioms exists_chargeSeed_of_flag
-#print axioms charge_plannedBounds
-#print axioms charge_plannedBoundsPremise
-#print axioms charge_dispersalLeaf
 
 end Hilbert16.CleanRoom.JointGrowth

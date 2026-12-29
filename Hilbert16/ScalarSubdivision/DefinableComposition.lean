@@ -1,4 +1,3 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Composition of definable functions on their actual domains -/
 
@@ -42,8 +41,5 @@ theorem globallySubanalyticOn_comp_tuple {n m : ℕ} {B : Set (Space n)}
   convert h using 1
   ext q
   simp only [B', mem_setOf_eq, Fin.append_left, Fin.append_right, and_assoc]
-
-#print axioms globallySubanalytic_definable_preimage
-#print axioms globallySubanalyticOn_comp_tuple
 
 end Hilbert16.ScalarSubdivision

@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.CanonicalCoefficientGerms
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.ImplicitPolynomialRefinement
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorTensors
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Blueprint.FlagCalculus.OwningTruncations
-import Hilbert16.Blueprint.FlagCalculus.RawTruncationRefinement
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.Blueprint.FlagCalculus.RawCoefficientGerms
+import Hilbert16.Blueprint.FlagCalculus.CoefficientAtomSupport
 /-!
 # Canonical owning seeds from the full original raw supports
 
@@ -75,38 +63,6 @@ namespace FiniteOwningTruncations
 
 variable {P} {sign : Bool} {band : Fin m} {budget : ℝ}
 
-/-- Every actual old finite truncation agrees with the full original
-seed set on its entire retained budget. -/
-theorem full_seeds_congr_below (T : FiniteOwningTruncations P sign band budget) :
-    ∀ g ≤ owningExponent budget,
-      g ∈ T.seeds.support ↔ g ∈ (fullOwningSeeds P sign band).support := by
-  intro g hg
-  rw [T.mem_seeds, fullOwningSeeds_mem]
-  have hbudget : (ofLex g).1 ≤ budget :=
-    Prod.Lex.monotone_fst (g : ℝ ×ₗ PUnit) (toLex (budget, PUnit.unit)) hg
-  constructor
-  · intro ha
-    obtain ⟨hp, i, hi, _⟩ := (T.mem_terms _).mp ha
-    exact ⟨hp, i, hi⟩
-  · rintro ⟨hp, i, hi⟩
-    exact T.retains_below_budget i hi hp hbudget
-
-/-- The finite-room coefficient compiler computes the same formula as
-the full original owning support, with no infinite numerical series.
-Source: 04-calculus.tex:1038–1048,1089–1105. -/
-theorem coefficient_polynomial_full (T : FiniteOwningTruncations P sign band budget)
-    (g : Retest.FlagExponent 1) (hg : g ≤ owningExponent budget) (i : Fin q) :
-    owningCoefficientPolynomial T.seeds g i =
-      owningCoefficientPolynomial (fullOwningSeeds P sign band) g i :=
-  owningCoefficientPolynomial_congr_below T.full_seeds_congr_below g hg i
-
 end FiniteOwningTruncations
-
-#print axioms fullOwningSeedValues
-#print axioms fullOwningSeedValues_left_finite
-#print axioms fullOwningSeeds
-#print axioms fullOwningSeeds_mem
-#print axioms FiniteOwningTruncations.full_seeds_congr_below
-#print axioms FiniteOwningTruncations.coefficient_polynomial_full
 
 end Hilbert16.Blueprint

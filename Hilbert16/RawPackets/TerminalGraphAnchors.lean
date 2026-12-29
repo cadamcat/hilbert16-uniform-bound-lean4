@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Admission of the enlarged zero-sequence anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFieldFamily
-import Hilbert16.TerminalModels.AnnulusGrid
-import Hilbert16.TerminalModels.AnnulusMasterField
-import Hilbert16.TerminalModels.AnnulusRootZone
-import Hilbert16.TerminalModels.AnnulusZoneChart
-import Hilbert16.TerminalModels.AnnulusZoneCover
 import Hilbert16.TerminalModels.AnnulusZoneField
-import Hilbert16.TerminalModels.AnnulusZonePoint
-import Hilbert16.TerminalModels.AnnulusZoneSlope
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameRootAssembly
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.Pending.LaterFrameSubdivision
-import Hilbert16.TerminalModels.SeedRootBox
+import Hilbert16.TerminalModels.AnnulusZoneCover
 /-! # The resonance zone is a union of prepared simple-root boxes
 
 In the resonant weighted chart, cut the zone by finitely many balls of the
@@ -354,7 +326,5 @@ theorem annulus_zone_root_box {P : ScalarIdentityPiece A} {ε : ℝ} (hε : 0 < 
       rfl)
   obtain ⟨F, hF⟩ := prepared_root_box_later_frame one_pos R
   exact ⟨F, fun η hη hηε => hF η hη (hηε.trans (by linarith))⟩
-
-#print axioms annulus_zone_root_box
 
 end Hilbert16.TerminalModels

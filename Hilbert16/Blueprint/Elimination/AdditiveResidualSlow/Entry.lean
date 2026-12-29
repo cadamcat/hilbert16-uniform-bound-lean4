@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `AdditiveBResidualTransformation.entry`

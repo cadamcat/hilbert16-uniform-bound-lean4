@@ -1,30 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneAvailability
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneHistories
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneNextRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotonePlan
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardGrowth
 /-! # Exact states and geometry of selected derivative histories
 
 Source: 03-separation.tex:91–112,1211–1287; 04-calculus.tex:46–77,95–127,245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.DerivativeMonotoneForward
@@ -80,17 +60,6 @@ theorem cast_family_collar {R R' : PacketRequest m n k b}
     ((fam.test ()).geometry.room sign j).collar =
       (((hR ▸ fam).test ()).geometry.room sign j).collar := by
   subst hR
-  rfl
-
-theorem pathState_eq_heq {Q : PacketCore Tag F n b} {s t : PacketPathState Q}
-    (hr : s.request = t.request) (hf : HEq s.family t.family) (he : HEq s.evaluation t.evaluation)
-    (hb : HEq s.bounds t.bounds) : s = t := by
-  cases s
-  cases t
-  cases hr
-  cases hf
-  cases he
-  cases hb
   rfl
 
 /-- A path state whose request, family and evaluation match a one-point family is that
@@ -242,6 +211,5 @@ theorem refines_raise_copy {L R : PacketRequest m n k b} (h : L.Refines R) (W : 
     (L.raiseSideWeight W).Refines (R.raiseSideWeight W) := by
   rcases h with ⟨hl, hj, hd, hu, hw, he, ht, hn, hjet, hT, hb, hs, hg, hreq⟩
   exact ⟨hl, hj, hd, hu, max_le_max hw le_rfl, he, ht, hn, hjet, hT, hb, hs, hg, hreq⟩
-
 
 end Hilbert16.InversePackets.DatumEstimates.DerivativeMonotoneForward

@@ -1,30 +1,11 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.CompLetter
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenMixedArgs
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
+import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.ScalarForms
+import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.TerminalAnnuli.Passages
+import Hilbert16.TerminalAnnuli.CompLetter
+import Hilbert16.TerminalAnnuli.GenMixedArgs
 /-!
 # Trimmed mixed letters over generalized atlases
 
@@ -146,8 +127,5 @@ theorem gM_zero_on_path (hΔW : 0 < ΔW)
     M.kernel.transfer (gMCompArgs G i j T L aq D M1 ΔW κ y) = 0
   rw [M.kernel_transfer, hmain, gMOutput, hcv1, hcv2, hphat, hΘL, hΘR]
   ring
-
-#print axioms gMPresentation
-#print axioms gM_zero_on_path
 
 end Hilbert16.TerminalAnnuli

@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
 import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Serving anchor-window trials from their starts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -45,18 +32,6 @@ def WindowServesStartsAtWith (K : PacketCore Tag F n b) (mark : (ℂ → Fin k �
             ∀ step : ℝ, lead ≤ step → ∀ a, X.LeadsBy far step (index a) →
               (S.actual.test a).geometry.commonStart = X.start (index a)
 
-/-- Without an extra conclusion, the service is the original start service. -/
-theorem WindowServesStartsAt.with_trivial
-    {K : PacketCore Tag F n b} {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    {near : Set (ComplexSpace n)} {jets : ℕ} {W : PacketRequest m n k b} {side lead : ℝ}
-    (h : WindowServesStartsAt K mark order power near jets W side lead) :
-    WindowServesStartsAtWith K mark order power near jets W side lead (fun {_} _ => True) := by
-  intro n₁ b₁ R₁ ι A sides joins jet taylor short angular explicit inner less powers near' X held fit
-  obtain ⟨far, common, admit⟩ := h A sides joins jet taylor short angular explicit inner less powers X held fit
-  refine ⟨far, common, fun κ index ready => ?_⟩
-  obtain ⟨S, starts, pays⟩ := admit κ index ready
-  exact ⟨S, trivial, starts, pays⟩
-
 /-- The selected room service also supplies a bound for the actual side
 weights when its start receipt is used. -/
 theorem WindowServesRoomsAt.startsAt_withSide
@@ -72,7 +47,5 @@ theorem WindowServesRoomsAt.startsAt_withSide
   refine ⟨far, common, fun κ index ready => ?_⟩
   obtain ⟨S, bounds, late, exactStart⟩ := admit κ index ready
   exact ⟨S, bounds.weight, late, exactStart⟩
-
-#print axioms WindowServesRoomsAt.startsAt_withSide
 
 end Hilbert16.CleanRoom.JointGrowth

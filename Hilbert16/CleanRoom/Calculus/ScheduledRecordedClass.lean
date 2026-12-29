@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
 import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseFit
 import Hilbert16.CleanRoom.Calculus.ScheduledFitHistory
 import Hilbert16.CleanRoom.Calculus.ScheduledTrackedWindows
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 /-! # Reusing the analytic reservation at a later inventory
 
 For the selected occurrence the derivative list and the old
@@ -24,7 +8,6 @@ transition budgets determine the room and the held ceilings.
 All other demands are free to vary.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic.BandwiseFit
@@ -99,9 +82,5 @@ theorem earlier {P : Set (Fin w)} {e : Fin w} (active : e ∈ P)
     ∀ j ∈ A.controls.retainedJoins, A.controls.maximumJoinEpsilon j ≤ ceiling f (R.items e) j at result
   rw [same e active] at result
   exact result
-
-#print axioms tracked
-#print axioms atPart
-#print axioms earlier
 
 end Hilbert16.CleanRoom.PositiveAnalytic.BandwiseFit

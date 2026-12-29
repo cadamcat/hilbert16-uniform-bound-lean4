@@ -1,26 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarReads
 import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.CleanRoom.Calculus.FarReads
 import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
 /-! # Scalars over a far region of a wide chart
 
 The selected regime of a chart enters every product of an ordinary neighbourhood and a far region. Reads of a root
 raw over far regions give its real reads on one product room, and the scalar over such a room is real.
 Source: `02-flags.tex:33–71,305–322`; `04-calculus.tex:46–77,95–127,210–241,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,8 +81,5 @@ theorem wideCore_real {D K : PacketCore Tag F n b} {ρ T : ℝ} {hU : IsOpen (ba
     rw [wideCore_agrees rfl h₃ h₂ h₁]
     exact real x h₁
   exact fun x hx => analytic.eqOn_zero_of_preconnected_of_eventuallyEq_zero joined here zero hx
-
-#print axioms regime_enters
-#print axioms wideCore_real
 
 end Hilbert16.CleanRoom

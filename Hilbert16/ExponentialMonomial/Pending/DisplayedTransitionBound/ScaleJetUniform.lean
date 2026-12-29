@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.WeightedFactorUniform
-import Hilbert16.ExponentialMonomial.ScaleJets
 import Hilbert16.ExponentialMonomial.ScaleModulus
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.WeightedFactorUniform
 import Hilbert16.PacketCalculus.Pending.CurrentScaleValueAtInput
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Uniform small fringe losses for scales in retained rooms -/
 
 noncomputable section

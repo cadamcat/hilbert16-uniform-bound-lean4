@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagContours.Compat
-import Hilbert16.FlagContours.Propagation
 import Hilbert16.FlagContours.UniformRegime
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealInduction
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.TowerCompare
 /-!
 # Row bounds uniformly over a tail of anchors
 

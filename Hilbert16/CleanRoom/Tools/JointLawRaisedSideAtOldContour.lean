@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.ScaleThreshold
-import Hilbert16.FlagContours.Band
 /-! # The raised-weight barrier at the original side contour -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -76,8 +70,5 @@ theorem finalBand_barrier_weight_independent {P : FreePath F} (D : BandDetermina
     have later := (Finset.mem_filter.mp hl).2
     exact (by have := l.isLt; omega : ¬ j.val < l.val) later
   simp [BandDetermination.barrier, empty]
-
-#print axioms raisedSide_barrier_negative_at_old_side
-#print axioms finalBand_barrier_weight_independent
 
 end Hilbert16.CleanRoom.JointGrowth

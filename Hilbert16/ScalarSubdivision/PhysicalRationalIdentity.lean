@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
 import Hilbert16.ScalarSubdivision.PhysicalPoleRational
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # The translated rational identity at actual physical points -/
 
 noncomputable section
@@ -51,7 +40,5 @@ theorem poleBandPiece_scalar_rational_at {d a : ℕ} {A : PolynomialFieldFamily 
   have h := poleBandPiece_scalar_rational P f g hR F j i p τ u hd
   rw [hb] at h
   exact h
-
-#print axioms poleBandPiece_scalar_rational_at
 
 end Hilbert16.ScalarSubdivision

@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RationalCorrectionCoordinates
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
 import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
+import Hilbert16.ScalarSubdivision.RationalCorrectionCoordinates
 /-! # Reconstruction of the exact coefficient correction on physical points -/
 
 noncomputable section
@@ -140,8 +126,5 @@ theorem preparedCoefficientCorrectionFunction_value (R : ScaledRationalScalarDat
   rw [hZY, hZX, hZD]
   dsimp only [scaledCoefficientCorrectionData, preparedNumeratorCoefficientProfiles, preparedDenominatorCoefficientProfiles]
   rw [hnum, hden]
-
-#print axioms numeratorProfiles_sum_units
-#print axioms preparedCoefficientCorrectionFunction_value
 
 end Hilbert16.ScalarSubdivision

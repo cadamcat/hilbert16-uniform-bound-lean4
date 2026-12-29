@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonRoom
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # Recovering an independent reference with one prescribed extra coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -73,9 +60,5 @@ theorem scheduled_near_of_extra (only : ∀ i, i ∉ range p.position → i = ξ
     simpa only [Function.comp_apply, ScheduledPreparedRetention.project, Fin.append_right,
       p.originalFree] using eq
 
-
-#print axioms scheduled_only_extra
-#print axioms scheduled_dist_of_extra
-#print axioms scheduled_near_of_extra
 
 end Hilbert16.CleanRoom.Route

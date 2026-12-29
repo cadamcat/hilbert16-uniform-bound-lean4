@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.MonomialFormula
 /-!
 # Real values of current monomials
@@ -56,26 +53,4 @@ theorem realMonomialAt_realFunction (C : PacketCore Tag F n b) (γ : Space m)
   simp only [real_scale_complex, realMonomialFunction, Complex.ofReal_exp,
     Complex.ofReal_neg, Complex.ofReal_sum, Complex.ofReal_mul]
 
-theorem realMonomialFunction_positive (C : PacketCore Tag F n b) (γ : Space m)
-    (x : Space (n + k)) : 0 < (realMonomialFunction C γ x).re :=
-  Real.exp_pos _
-
-theorem realMonomialFunction_real (C : PacketCore Tag F n b) (γ : Space m)
-    (x : Space (n + k)) : (realMonomialFunction C γ x).im = 0 := rfl
-
-theorem realMonomialFunction_ne_zero (C : PacketCore Tag F n b) (γ : Space m)
-    (x : Space (n + k)) : realMonomialFunction C γ x ≠ 0 := by
-  intro h
-  have h' := congrArg Complex.re h
-  have := realMonomialFunction_positive C γ x
-  simp only [Complex.zero_re] at h'
-  linarith
-
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.real_scale_complex
-#print axioms Hilbert16.PacketCalculus.realMonomialFunction_analytic
-#print axioms Hilbert16.PacketCalculus.realMonomialAt_realFunction
-#print axioms Hilbert16.PacketCalculus.realMonomialFunction_positive
-#print axioms Hilbert16.PacketCalculus.realMonomialFunction_real
-#print axioms Hilbert16.PacketCalculus.realMonomialFunction_ne_zero

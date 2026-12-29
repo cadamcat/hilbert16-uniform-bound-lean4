@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L3FrameCell
 import Hilbert16.TerminalAnnuli.L3FrameData
 import Hilbert16.TerminalAnnuli.L3MixAdmit
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Frame rate data of small-slope cells
 
@@ -89,7 +79,5 @@ def l3FrameRates (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε) (F : Te
     exact h
   β_slow := fun j hj => h00 j (by simpa [zeroClock] using hj)
   β_le := fun j => l2_beta_boundD N F hfit j
-
-#print axioms l3FrameRates
 
 end Hilbert16.TerminalAnnuli

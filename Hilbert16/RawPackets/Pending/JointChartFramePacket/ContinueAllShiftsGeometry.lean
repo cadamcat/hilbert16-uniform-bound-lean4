@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.ContinueAllShiftsGeometryData
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.ContinueAllShiftsGeometryOfData
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FamilyStarts
 noncomputable section
 
 namespace Hilbert16.RawPackets.FrameDispersal

@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.TaylorRaws
 /-! # Background provenance of transition uses -/
 
 noncomputable section
@@ -29,7 +22,5 @@ theorem backgroundTransitionUses_background {Tag : Type} {m n k : ℕ}
   · obtain ⟨_, _, listed⟩ := List.mem_flatMap.mp factorChildren
     obtain ⟨_, _, rfl⟩ := List.mem_map.mp listed
     exact Option.some_ne_none _
-
-#print axioms backgroundTransitionUses_background
 
 end Hilbert16.ExponentialMonomial

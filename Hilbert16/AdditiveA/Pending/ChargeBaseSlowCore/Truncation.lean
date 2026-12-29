@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Factors
-import Hilbert16.Blueprint.Controls
 /-! # The truncated charge sum against the fringe sum built from the factors -/
 
 noncomputable section

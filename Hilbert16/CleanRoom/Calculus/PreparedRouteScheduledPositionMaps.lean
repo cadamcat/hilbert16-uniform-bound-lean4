@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.RegionCompose
-import Hilbert16.CleanRoom.RegionFamilyD
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
 /-! # Mapping a cut power ball into an earlier product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -69,7 +54,5 @@ theorem ForwardJets.maps (jets : E.ForwardJets f 1)
   rw [pow_one]
   exact (dist_triangle _ (f (z a)) _).trans_lt ((add_lt_add left ((div_lt_iff₀ pos).mp shift)).trans_eq
     (by rw [← add_mul, add_halves]))
-
-#print axioms ForwardJets.maps
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

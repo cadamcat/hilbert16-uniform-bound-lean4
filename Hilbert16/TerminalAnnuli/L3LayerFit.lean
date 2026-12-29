@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L3Factor
 import Hilbert16.TerminalAnnuli.L3Flat
 import Hilbert16.TerminalAnnuli.L3Index
 import Hilbert16.TerminalAnnuli.L3Phi0
 import Hilbert16.TerminalAnnuli.LayerTrims
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
 /-!
 # One-rate indices of straightening cells
 
@@ -73,15 +70,6 @@ def l3Idx (βq : Fin r → ℚ) (κ : ℚ) :
   β := βq
   κ := κ
 
-/-- The reversed one-rate index. -/
-def l3IdxRev (βq : Fin r → ℚ) (κ : ℚ) :
-    LogLayerIdx (posSet aq).card (negSet aq).card S0.card r where
-  τ := triEquiv (posSet aq) (negSet aq) S0
-    (fun j => by rcases sets_cover aq S0 hS0 j with h | h | h <;> tauto)
-    (neg_pos_disjoint aq).symm (pos_slow_disjoint aq S0 hS0) (neg_slow_disjoint aq S0 hS0)
-  β := βq
-  κ := -κ
-
 variable (βq : Fin r → ℚ) (κ : ℚ)
 
 theorem l3Idx_left (i : Fin (negSet aq).card) :
@@ -95,26 +83,6 @@ theorem l3Idx_right (i : Fin (posSet aq).card) :
   have h := ((posSet aq).orderIsoOfFin rfl i).2
   simp only [posSet, Finset.mem_filter, Finset.mem_univ, true_and] at h
   exact h
-
-theorem l3Idx_slow (s : Fin S0.card) :
-    (l3Idx aq S0 hS0 βq κ).τ (.inr (.inr s)) = (S0.orderIsoOfFin rfl s).1 := rfl
-
-theorem l3IdxRev_left (i : Fin (posSet aq).card) :
-    -aq ((l3IdxRev aq S0 hS0 βq κ).τ (.inl i)) < 0 := by
-  have h : 0 < aq ((posSet aq).orderIsoOfFin rfl i).1 :=
-    (Finset.mem_filter.mp ((posSet aq).orderIsoOfFin rfl i).2).2
-  show -aq ((posSet aq).orderIsoOfFin rfl i).1 < 0
-  linarith
-
-theorem l3IdxRev_right (i : Fin (negSet aq).card) :
-    0 < -aq ((l3IdxRev aq S0 hS0 βq κ).τ (.inr (.inl i))) := by
-  have h : aq ((negSet aq).orderIsoOfFin rfl i).1 < 0 :=
-    (Finset.mem_filter.mp ((negSet aq).orderIsoOfFin rfl i).2).2
-  show 0 < -aq ((negSet aq).orderIsoOfFin rfl i).1
-  linarith
-
-theorem l3IdxRev_slow (s : Fin S0.card) :
-    (l3IdxRev aq S0 hS0 βq κ).τ (.inr (.inr s)) = (S0.orderIsoOfFin rfl s).1 := rfl
 
 end Index
 
@@ -144,8 +112,5 @@ theorem layerFit_of (L : LogLayerData nL nR S0.card r k) (a : Fin r → ℚ)
   ⟨wL_eq, wR_eq, hleft, hright, hslow, T.layerFlat_of L hfac hτs⟩
 
 end L3Setup
-
-#print axioms l3Idx
-#print axioms L3Setup.layerFlat_of
 
 end Hilbert16.TerminalAnnuli

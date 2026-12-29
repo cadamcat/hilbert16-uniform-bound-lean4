@@ -1,11 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Complex.Exponential
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.MixedLayers.CarlemanBasic
+import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-!
 # Powers of a scalar solution solve the Carleman system
 -/

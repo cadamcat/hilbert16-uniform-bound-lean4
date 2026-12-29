@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.FormulaSyntax
 import Hilbert16.CleanRoom.LogRemainder
 /-! # Finite sums and products on ordinary neighborhoods -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PacketFormula.BoundedNear
@@ -45,9 +44,5 @@ theorem sum {ι : Type} (s : Finset ι) (v : ι → Space (n+k) → ℝ)
     simp only [Finset.sum_insert fresh]
     exact (bounds i (Finset.mem_insert_self _ _)).add
       (ih fun j hj => bounds j (Finset.mem_insert_of_mem hj))
-
-#print axioms add
-#print axioms mul
-#print axioms sum
 
 end Hilbert16.CleanRoom.PacketFormula.BoundedNear

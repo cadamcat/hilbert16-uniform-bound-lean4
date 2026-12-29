@@ -1,19 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskCutoff
-import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedAngularGapJets
-import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedNativeBackgroundDisk
-import Hilbert16.CleanRoom.Calculus.PreparedNativeComparableGapDisk
-import Hilbert16.CleanRoom.Calculus.PreparedNativeDependentDisk
 import Hilbert16.CleanRoom.Calculus.PreparedNativeFreeGapJets
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
+import Hilbert16.CleanRoom.Calculus.PreparedNativeDependentDisk
+import Hilbert16.CleanRoom.Calculus.PreparedAngularGapJets
+import Hilbert16.CleanRoom.Calculus.PreparedNativeComparableGapDisk
 /-! # Common finite jets of the actual native signed gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -161,7 +153,5 @@ theorem nativeGapJets (F : FlagSignature m k) {width M C : ℝ} (widthPositive :
       rw [re]
       exact fun i j ordered => floorOne.trans (gaps i j ordered)) (by rw [re]; exact adjacent) i j kept ordered
   simpa only [re] using result
-
-#print axioms nativeGapJets
 
 end Hilbert16.CleanRoom

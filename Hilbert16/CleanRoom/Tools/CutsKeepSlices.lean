@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
 import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreAnchors
-import Hilbert16.CleanRoom.Tools.RoomHistory
-import Hilbert16.CleanRoom.Transport
+import Hilbert16.CleanRoom.Tools.AddedRows
+import Hilbert16.CleanRoom.PolynomialCore
 /-! # Explicit cuts which keep the slices about their anchors
 
 An explicit cut keeps the slices about its anchors when, for one fixed radius,
@@ -37,7 +17,6 @@ about the old anchors, since the retention carries the original free inputs of
 the new chart to those of the old one.
 Source: `05-elimination.tex:624–626`, `04-calculus.tex:1121–1125`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -56,63 +35,6 @@ def KeepsSlices {k₀ k : ℕ} (free : Fin k₀ → Fin k) (room W : Set (Space 
   ∃ R : ℝ, 0 < R ∧ ∀ᶠ a in atTop, room ∩ sliceBox free (y a) R ⊆ W
 
 variable {k₀ k kE kD : ℕ}
-
-/-- A smaller radius gives a smaller slice. -/
-theorem sliceBox_mono {free : Fin k₀ → Fin k} {y : Space k} {R R' : ℝ} (h : R' ≤ R) :
-    sliceBox free y R' ⊆ sliceBox free y R :=
-  fun _ hv => ⟨hv.1.trans_le h, hv.2⟩
-
-/-- A cut to the union of the unit balls about the selected anchors keeps the
-slices. -/
-theorem keepsSlices_of_ballUnion {free : Fin k₀ → Fin k} {room W : Set (Space k)} {y : ℕ → Space k}
-    (h : room ∩ ⋃ a : ℕ, ball (y a) 1 ⊆ W) : KeepsSlices free room W y :=
-  ⟨1, one_pos, Eventually.of_forall fun a _ hv => h ⟨hv.1, mem_iUnion.mpr ⟨a, mem_ball.mpr hv.2.1⟩⟩⟩
-
-/-- A cut intersected with a set which holds the slices of the free room keeps
-them. -/
-theorem KeepsSlices.inter {free : Fin k₀ → Fin k} {room W S : Set (Space k)} {y : ℕ → Space k}
-    (h : KeepsSlices free room W y) (hS : KeepsSlices free room S y) : KeepsSlices free room (W ∩ S) y := by
-  obtain ⟨R₁, h₁, e₁⟩ := h
-  obtain ⟨R₂, h₂, e₂⟩ := hS
-  refine ⟨min R₁ R₂, lt_min h₁ h₂, ?_⟩
-  filter_upwards [e₁, e₂] with a a₁ a₂ v hv
-  exact ⟨a₁ ⟨hv.1, sliceBox_mono (min_le_left _ _) hv.2⟩, a₂ ⟨hv.1, sliceBox_mono (min_le_right _ _) hv.2⟩⟩
-
-/-- A cut keeps the slices of a smaller free room. -/
-theorem KeepsSlices.of_room {free : Fin k₀ → Fin k} {room room' W : Set (Space k)} {y : ℕ → Space k}
-    (h : KeepsSlices free room W y) (sub : room' ⊆ room) : KeepsSlices free room' W y := by
-  obtain ⟨R, hR, e⟩ := h
-  exact ⟨R, hR, e.mono fun _ ha v hv => ha ⟨sub hv.1, hv.2⟩⟩
-
-/-- A replay of an old cut keeps the slices: the new cut is the preimage of the
-old one in the new free room, the old cut keeps the slices of the old free room,
-and the old free room holds the slices about the old anchors. -/
-theorem keepsSlices_replay {freeE : Fin k₀ → Fin kE} {freeD : Fin k₀ → Fin kD} (π : Fin kE → Fin kD)
-    (oldFree : ∀ i, π (freeE i) = freeD i)
-    {roomE W : Set (Space kE)} {roomD : Set (Space kD)} {x : ℕ → Space kE} {y : ℕ → Space kD}
-    {sub : ℕ → ℕ} (hsub : Tendsto sub atTop atTop)
-    (hit : ∀ᶠ a in atTop, (fun j => y a (π j)) = x (sub a))
-    (old : KeepsSlices freeE roomE W x)
-    (oldRoom : ∃ R : ℝ, 0 < R ∧ ∀ᶠ a in atTop, sliceBox freeE (x a) R ⊆ roomE) :
-    KeepsSlices freeD roomD (roomD ∩ (fun v => v ∘ π) ⁻¹' W) y := by
-  obtain ⟨R₁, h₁, e₁⟩ := old
-  obtain ⟨R₂, h₂, e₂⟩ := oldRoom
-  refine ⟨min R₁ R₂, lt_min h₁ h₂, ?_⟩
-  filter_upwards [hit, hsub.eventually e₁, hsub.eventually e₂] with a ha a₁ a₂ v hv
-  refine ⟨hv.1, ?_⟩
-  have near : dist (v ∘ π) (x (sub a)) < min R₁ R₂ := by
-    rw [← ha]
-    refine (dist_pi_lt_iff (lt_min h₁ h₂)).mpr fun j => ?_
-    exact (dist_le_pi_dist v (y a) (π j)).trans_lt hv.2.1
-  have fixed : ∀ i, (v ∘ π) (freeE i) = x (sub a) (freeE i) := by
-    intro i
-    rw [← ha]
-    change v (π (freeE i)) = y a (π (freeE i))
-    rw [oldFree i]
-    exact hv.2.2 i
-  have inRoom : v ∘ π ∈ roomE :=
-    a₂ ⟨near.trans_le (min_le_right _ _), fixed⟩
-  exact a₁ ⟨inRoom, near.trans_le (min_le_left _ _), fixed⟩
 
 namespace StageChain
 
@@ -140,11 +62,5 @@ def cutsKeepSlices : {Tag : Type} → {n d : ℕ} → {b : Space n} →
   | _,_,_,_,_,_,.subsequence H _ _ => cutsKeepSlices H
 
 end StageChain
-
-#print axioms sliceBox_mono
-#print axioms keepsSlices_of_ballUnion
-#print axioms KeepsSlices.inter
-#print axioms KeepsSlices.of_room
-#print axioms keepsSlices_replay
 
 end Hilbert16.CleanRoom

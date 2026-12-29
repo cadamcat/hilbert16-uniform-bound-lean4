@@ -1,9 +1,6 @@
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Compact
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.JoinEnvelope
 /-
 Room-width powers and readiness past one common start.
@@ -362,87 +359,5 @@ theorem exists_member_room_ready_threshold {ι : Type}
     rw [hexpr] at hlevel
     change level ≤ P.referenceLog j0 u at hlevel
     linarith
-
-/-- A higher numerical threshold, using only the family's comparison
-expressions, is ready only after every member's common start, once the
-smallest reference logarithm is bounded on each compact initial interval. -/
-theorem exists_family_room_ready_threshold {ι : Type}
-    (A : ControlledPacketTests F b R ι) (base : RateThreshold m)
-    (hbase : ∀ e ∈ base.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1)
-    (M : ℝ)
-    (hbound : ∀ i u,
-      u ∈ Ioc (A.test i).path.start (A.test i).geometry.commonStart →
-      (A.test i).path.referenceLog (A.test i).path.smallestNode u ≤ M) :
-    ∃ H : RateThreshold m,
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      (∀ i u, H.Ready (A.test i).path u → base.Ready (A.test i).path u) ∧
-      (∀ i u, (A.test i).path.start < u → H.Ready (A.test i).path u →
-        ∀ sign j, ((A.test i).geometry.room sign j).start < u) := by
-  let level := M + 1
-  let H := raiseComparisonThreshold base A.threshold level
-  refine ⟨H, ?_, ?_, ?_⟩
-  · intro e he
-    rcases List.mem_append.mp he with he | he
-    · exact hbase e he
-    · obtain ⟨t, ht, rfl⟩ := List.mem_map.mp he
-      exact ⟨t, ht, rfl⟩
-  · intro i u hu
-    exact raiseComparisonThreshold_ready_base hu
-  · intro i u hstart hready sign j
-    rw [(A.test i).geometry.common_start]
-    by_contra hle
-    have huI : u ∈ Ioc (A.test i).path.start (A.test i).geometry.commonStart :=
-      ⟨hstart, le_of_not_gt hle⟩
-    have hlogle := hbound i u huI
-    obtain ⟨e, he, hexpr⟩ := A.logarithm_comparisons (A.test i).path.smallestNode
-    have hlevel := raiseComparisonThreshold_level hready he
-    rw [hexpr] at hlevel
-    change level ≤ (A.test i).path.referenceLog (A.test i).path.smallestNode u at hlevel
-    linarith
-
-/-- One raised threshold forces this member past its common start, and one
-reference power then bounds both the side width and the collar width. -/
-theorem exists_ready_member_widths {ι : Type}
-    (A : ControlledPacketTests F b R ι) (i : ι) :
-    ∃ (H : RateThreshold m) (W : ℕ),
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      (∀ u, (A.test i).path.start < u → H.Ready (A.test i).path u →
-        ∀ sign j, ((A.test i).geometry.room sign j).start < u) ∧
-      (∀ u, (A.test i).path.start < u → H.Ready (A.test i).path u →
-        ∀ sign j,
-          1 / ((1 + (A.test i).path.referenceLog j u) ^ W *
-              (A.test i).path.rate j u) ≤
-            ((A.test i).geometry.room sign j).sideWidth u ∧
-          1 / ((1 + (A.test i).path.referenceLog j u) ^ W *
-              (A.test i).path.rate j u) ≤
-            ((A.test i).geometry.room sign j).collarWidth u) := by
-  obtain ⟨H, hExpr, _, hReady⟩ :=
-    exists_member_room_ready_threshold A i A.threshold fun e he => ⟨e, he, rfl⟩
-  let G := (A.test i).geometry
-  obtain ⟨Ws, hWs⟩ :=
-    exists_side_width_power (F := F) (Bpow := G.bufferPower) (C := G.constant)
-  obtain ⟨Wc, hWc⟩ := exists_collar_width_power G
-  refine ⟨H, max Ws Wc, hExpr, hReady, ?_⟩
-  intro u hstart hH sign j
-  have hroom : (G.room sign j).start < u := hReady u hstart hH sign j
-  have hside := hWs G (le_refl _) (le_refl _) sign j u hroom
-  have hcollar := hWc sign j u hroom
-  have href : 1 < (A.test i).path.referenceLog j u :=
-    G.reference_positive sign j j u hroom
-  have hbase : (1 : ℝ) ≤ 1 + (A.test i).path.referenceLog j u := by linarith
-  have hrate : 0 < (A.test i).path.rate j u := G.rates_positive sign j u hroom
-  exact ⟨one_div_reference_antitone (P := (A.test i).path) hbase hrate
-      (le_max_left _ _) hside,
-    one_div_reference_antitone (P := (A.test i).path) hbase hrate
-      (le_max_right _ _) hcollar⟩
-
-#print axioms exists_log_poly_power
-#print axioms exists_side_width_power
-#print axioms exists_collar_width_power
-#print axioms exists_collar_width_power_uniform
-#print axioms one_div_reference_antitone
-#print axioms exists_member_room_ready_threshold
-#print axioms exists_family_room_ready_threshold
-#print axioms exists_ready_member_widths
 
 end Hilbert16.RootTargets

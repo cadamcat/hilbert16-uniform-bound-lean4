@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.RegularRealControl
 import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.CleanRoom.Calculus.EarlierColumnTower
 import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.InterleavedFlags
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
-import Hilbert16.CleanRoom.Calculus.RegularRealControl
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealBlockEnd
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.Tail
 /-! # Explicit paths with receding anchors
 
 Let a regular sequence carry a height separated sequence in its even places and a saturated one in its odd places.
@@ -31,7 +12,6 @@ the capped rules with small tunings. The same paths about the earlier columns ar
 through the late terms of the even part the growing times after their anchors.
 Source: `02-flags.tex:17–71,288–350,429–493`; `03-separation.tex:911–919,959–980`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -558,13 +538,5 @@ theorem exists_recedingPaths {E S : FlagSequence F} (sat : Saturated S) (limit :
   rw [anchorEq, (X_fam q).through_anchor (n_seq q), Real.exp_log (A₀.positive _ _)]
   change A₀.scale (σ₀ q) _ = _
   rw [hA₀_even q]
-
-#print axioms chainLength_eq_of_chain
-#print axioms capOwner_odd
-#print axioms Hilbert16.FlagPaths.RegularBlocks.succ_free_of_capOwner
-#print axioms last_referenceLog
-#print axioms towerX_pos_at
-#print axioms cappedGap_at
-#print axioms exists_recedingPaths
 
 end Hilbert16.CleanRoom

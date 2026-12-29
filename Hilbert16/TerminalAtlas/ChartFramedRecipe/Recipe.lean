@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.InitialChartField
-import Hilbert16.TerminalAtlas.InitialChartFieldOf
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.InitialContextPolynomial
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SemanticZeroConstruction
 /-!
 # Finite field recipes with their original chart sources
 
@@ -31,7 +14,6 @@ Source: 04-calculus.tex:90–158,245–354,1107–1144;
 11-counting.tex:838–894.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas

@@ -27,6 +27,4 @@ theorem trim_cancelled_lt (χj aR β vL vR A0 L z Z ε βmax Mamp : ℝ)
     mul_le_mul_of_nonneg_left hexp hε
   exact lt_of_le_of_lt (hle.trans hleZ) hcap
 
-#print axioms trim_cancelled_lt
-
 end Hilbert16.TerminalAnnuli

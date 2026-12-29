@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCollarPhases
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BarrierBounds
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.JoinRatios
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SourceEscape
+import Hilbert16.CleanRoom.Calculus.AbsoluteCollarPhases
 /-! # Selected-join sources against the proxy barrier, by a number
 
 The comparison of a selected-join source with the proxy barrier on a join collar (`proxy_barrier_le_on_collar`,
@@ -20,8 +7,6 @@ The comparison of a selected-join source with the proxy barrier on a join collar
 the constant of the member's geometry: the barrier is at most `6 e^{f_p + 1} (ε + Λ_t - Λ_p)/Λ_t` up to the absolute
 errors, and the scalar conditions of the core comparison read no constant of the geometry.
 Source: `03-separation.tex:617–630`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -179,8 +164,5 @@ theorem join_source_ratio_core_absolute (B : CoupledProxyFamily G) {i : ι} {sig
     (mul_le_mul_of_nonneg_right (G.source_cost i sign q) hJpos.le).trans hcost
   have hΦx := mul_le_mul_of_nonneg_left hxle hΦ
   linarith
-
-#print axioms proxy_barrier_le_on_collar_absolute
-#print axioms join_source_ratio_core_absolute
 
 end Hilbert16.CleanRoom

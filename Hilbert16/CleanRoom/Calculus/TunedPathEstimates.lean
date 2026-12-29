@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedNativeExceptionalRates
-import Hilbert16.CleanRoom.Calculus.PreparedNativeRealTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TrialRealColumn
-import Hilbert16.CleanRoom.Calculus.TrialRealJets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
 /-! # The path estimates of trials on the tuned paths of a family
 
 The constants, the exponents and the moduli are chosen from the family, the background bound and
@@ -26,7 +6,6 @@ the finite order, before the member, its background and its start.
 Source: `02-flags.tex:289–336,352–407,409–552,793–835`; `04-calculus.tex:46–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -161,8 +140,5 @@ theorem controlledFamily_tunedPathEstimates (anchors : PacketRegimeWitness C)
     controlledFamily_tunedPathEstimates_uniform (F := F) anchors hM positive N A.commonBound A.polylogBound A.anchorFloor
   obtain ⟨H, common, estimates⟩ := uniform A order orders tuned le_rfl le_rfl le_rfl
   exact ⟨H, clock, constant, power, error, exceptional, common, positiveC, estimates⟩
-
-#print axioms controlledFamily_tunedPathEstimates_uniform
-#print axioms controlledFamily_tunedPathEstimates
 
 end Hilbert16.CleanRoom

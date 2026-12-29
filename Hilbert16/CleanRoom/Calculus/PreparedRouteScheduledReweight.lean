@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.RegionCalculus
 /-! # Exact readings of the current width on a tail -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -30,8 +27,5 @@ theorem GrowIn.same_width (h : GrowIn a ρ power slice order target f) (eq : ρ 
   refine ⟨c, K, hc, hK, ?_⟩
   filter_upwards [bound, eq] with i hi same
   simpa only [region, same] using hi
-
-#print axioms NearIn.same_width
-#print axioms GrowIn.same_width
 
 end Hilbert16.CleanRoom

@@ -1,33 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.InnerBox
-import Hilbert16.MixedLayers.Weighted.Pending.BinTransitionJoint
 import Hilbert16.MixedLayers.Weighted.PoleDefs
+import Hilbert16.MixedLayers.Charge.Plan
 import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.PlanRoom
+import Hilbert16.MixedLayers.Weighted.Pending.BinTransitionJoint
+import Hilbert16.MixedLayers.Weighted.InnerBox
 /-!
 # Plans of a weighted charge chart
 
@@ -132,18 +108,6 @@ def finalDegreeWeight (t : TransitionRequest m) : ℝ := by
       (1 + ∑ s, if P.Current t.band.val s then |P.exponent s t.band|⁻¹ else 0)
   else 0
 
-theorem finalDegreeWeight_nonneg (t : TransitionRequest m) : 0 ≤ X.finalDegreeWeight t := by
-  classical
-  unfold finalDegreeWeight
-  split_ifs with h
-  · have h2 : 0 ≤ ∑ s, ∑ l, |(X.basePres _ h.1).exponent s l| :=
-      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
-    have h3 : 0 ≤ ∑ s, (if (X.basePres _ h.1).Current t.band.val s then
-        |(X.basePres _ h.1).exponent s t.band|⁻¹ else 0) :=
-      Finset.sum_nonneg fun s _ => by split_ifs <;> positivity
-    positivity
-  · exact le_rfl
-
 /-- The final-band value and Cauchy reserve for a finite request.
 Source: `02-flags.tex:602–615`; `08-mixed.tex:1132–1134,1138–1225`. -/
 def finalDegreeSideWeight (W : PacketRequest m n k b) : ℝ :=
@@ -192,8 +156,6 @@ theorem plan_held :
   obtain ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩ :=
     buildInitialSourcePlan_keepsHeld ((X.jet array).toCore X.nodes_pos) zeros kept
   exact ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩
-
-#print axioms plan_held
 
 theorem plan_jetOrder (R' : PacketRequest m n k b) : 2 ≤ (X.plan array R').working.jetOrder :=
   raisePlanJetOrder_jetOrder _ 2
@@ -254,8 +216,6 @@ theorem label_sideWeight (R' : PacketRequest m n k b) {l : Bool × PacketLabel m
     (hl : l ∈ (X.plan array R').working.labels) :
     X.labelWeight l ≤ (X.plan array R').working.minimumSideWeight :=
   X.requested_sideWeight array R' (Or.inl hl)
-
-#print axioms requested_sideWeight
 
 /-- Requested labels whose raw function is the central function. -/
 def LabelCentral (sign : Bool) (j : Fin m) (α : Space j.val) : Prop :=

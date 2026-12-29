@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LeadingTargets
-import Hilbert16.EliminationCharts.FinitePacketRequestProof
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Formal uniqueness of a real zero packet on its actual room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,60 +59,5 @@ theorem PacketData.constantOrdinaryTargets (D : PacketData C) (R : PacketRequest
       flag_scale := T.flag_scale
       flag_background := T.flag_background }
   exact ⟨T',ordinary⟩
-
-/-- A packet with zero actual values on its real room cannot have a
-nonzero leading ordinary germ. The probes vary the ordinary input on an
-open neighborhood, so this is equality of germs and of full arrays. -/
-theorem PacketData.formalZero_of_realZero_of_leading (D : PacketData C)
-    (leading : ¬ C.tree.array.IsZero → LeadingSeparation C)
-    (zero : ∀ x ∈ C.realDomain, C.realFunction x = 0) : C.tree.array.IsZero := by
-  classical
-  by_contra nonzero
-  obtain ⟨ν,nonzeroLeaf,first,matched,limits⟩ := leading nonzero
-  obtain ⟨R⟩ := Hilbert16.EliminationCharts.packet_request_nonempty_proof m n k b
-  obtain ⟨R',refines,domain,limit⟩ := limits R
-  obtain ⟨U,opened,base,targets⟩ := PacketData.constantOrdinaryTargets D R'
-  have vanishes : ∀ t ∈ U, (C.coefficient true (exponentCoordinates m ν)).value (fun j => (t j : ℂ)) = 0 := by
-    intro t ht
-    obtain ⟨T,ordinary⟩ := targets t ht
-    have actual (q : ℕ) : T.actualValue q = 0 := by
-      change (T.central q).value = 0
-      rw [RepresentativeAt.value_eq_of_eq (T.central q) (C.realCentral _ (T.point_admissible q)) (T.lift_real q) rfl,
-        C.realFunction_identity]
-      exact zero _ (T.point_admissible q)
-    have coefficient (q : ℕ) : T.coefficientValue ν q =
-        (C.coefficient true (exponentCoordinates m ν)).value (fun j => (t j : ℂ)) := by
-      unfold PacketTargets.coefficientValue
-      congr 1
-      funext j
-      rw [ordinary q j]
-    have normzero (q : ℕ) : T.normalizedValue ν q = 0 := by
-      simp [PacketTargets.normalizedValue,actual q]
-    have convergence := limit T
-    have eq : (fun q => T.normalizedValue ν q - T.coefficientValue ν q) =
-        fun _ => -(C.coefficient true (exponentCoordinates m ν)).value (fun j => (t j : ℂ)) := by
-      funext q
-      rw [normzero q,coefficient q,zero_sub]
-    rw [eq] at convergence
-    have valueZero := tendsto_nhds_unique tendsto_const_nhds convergence
-    exact neg_eq_zero.mp valueZero
-  have trueZero : (C.tree.array true).coeff ν = 0 := by
-    apply Subtype.ext
-    rw [← exponentOfCoordinates_coordinates m ν, ← (C.coefficient true (exponentCoordinates m ν)).coefficient_germ]
-    apply Germ.coe_eq.mpr
-    filter_upwards [opened.mem_nhds base] with x hx
-    exact vanishes x hx
-  obtain ⟨sign,nonzeroCoeff⟩ := nonzeroLeaf
-  cases sign with
-  | true => exact nonzeroCoeff trueZero
-  | false => exact nonzeroCoeff (matched.symm.trans trueZero)
-
-/-- A real-zero packet has a zero complete signed coefficient array. -/
-theorem PacketData.formalZero_of_realZero (D : PacketData C)
-    (zero : ∀ x ∈ C.realDomain, C.realFunction x = 0) : C.tree.array.IsZero :=
-  PacketData.formalZero_of_realZero_of_leading D (realLeadingSeparation D) zero
-
-#print axioms PacketData.constantOrdinaryTargets
-#print axioms PacketData.formalZero_of_realZero
 
 end Hilbert16.CleanRoom

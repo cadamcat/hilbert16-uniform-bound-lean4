@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.BackgroundItems
-import Hilbert16.FramePolynomial.ContextBaseGuardCore
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.GeneratedSourceRequest
-import Hilbert16.FramePolynomial.Pending.ContextBaseGuardNewItemFit
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.OrdinaryPacketPackages.Pending.PolynomialInitialSourceDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.Retest.FormalArray
-set_option autoImplicit false
+import Hilbert16.FramePolynomial.Pending.ContextBaseGuardNewItemFit
+import Hilbert16.FramePolynomial.GeneratedSourceRequest
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -78,7 +51,5 @@ theorem framePolyGeneratedContextGuard_fit {C : PacketCore Tag F n b}
       · exact List.mem_append_left _ (List.mem_append_right _
           (List.mem_append_left _ (List.mem_append_left _ hU)))
     · exact List.mem_append_right _ hU
-
-#print axioms framePolyGeneratedContextGuard_fit
 
 end Hilbert16.FramePolynomial

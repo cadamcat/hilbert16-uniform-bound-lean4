@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Pending.FieldComplex
 import Hilbert16.MixedLayers.Pending.FieldSchwarz
 import Hilbert16.MixedLayers.Pending.ProfileIntegral
-import Hilbert16.MixedLayers.Pending.ProfileNorm
 /-!
 # The actual mixed solution stays near its expansion state
 -/
@@ -128,13 +123,6 @@ private def mixedG (S : MixedSpec) {a : ℕ} (K : ScalarKernel a) (x : Space a) 
     (complexify (mixedProfiles S.left L W s e))
     (complexify (mixedProfiles S.right L W (1 - s) d)))
       (fun _ : Fin 1 => (K.solution x s : ℂ))) (complexify η))
-
-private lemma damping_term_eq (S : MixedSpec) (W : ℝ) (u : ℂ) (z : ℝ) :
-    (if S.damped then -(W : ℂ) * u else 0) =
-      -((if S.damped then (W : ℂ) else 0)) * (u - (if S.damped then 0 else (z : ℂ))) := by
-  by_cases hd : S.damped
-  · simp [hd]
-  · simp [hd]
 
 private def mixedIntegrand (S : MixedSpec) (L : ℝ) (s : ℝ) : ℝ :=
   L * (Real.exp (-(S.fastLower / 2 * L * s)) + Real.exp (-(S.fastLower / 2 * L * (1 - s))))

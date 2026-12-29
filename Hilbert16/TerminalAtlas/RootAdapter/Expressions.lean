@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketLateralCentralFormula
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Root
 import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # Realization of the terminal polynomial and shift expressions
@@ -41,7 +14,6 @@ from the common polynomial tuple.
 Source: `04-calculus.tex:95–109,245–354`, `11-counting.tex:838–879`.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 1200000
 noncomputable section
 
@@ -131,27 +103,5 @@ theorem project_product {X : PacketCore Tag F n b} {Y : Fin s → PacketCore Tag
   intro r x hx
   obtain ⟨W, rep, hW, hit, room, tag, formula⟩ := op.2.1 r x hx
   exact ⟨W, fun l => rep (![i,j] l), hW, hit, room, fun l => tag _, formula⟩
-
-/-- A normalizing product uses the actual old residual and its chosen
-monomial; the unchanged alternative keeps the residual itself.
-Source: `04-calculus.tex:245–354`, `11-counting.tex:870–879`. -/
-theorem normalized {ν : Retest.FlagExponent m} (flag : FieldFlagIdentity P C)
-    (op : ResidualNormalizationRecipe P ν Q) {f : RootExpression C} (h : f.realizes P) :
-    ∃ γ : Option (Space m), (f.shift γ).realizes Q := by
-  cases op with
-  | unchanged => exact ⟨none, h⟩
-  | @shifted ν Q recipe =>
-    let γ := exponentCoordinates m (-ν)
-    let M := canonicalMonomialConstruction P γ recipe.monomial recipe.taylor_unit
-    have prod := project_product _ _ (joint_of_realization recipe.realization)
-    refine ⟨some γ, of_joint ![f,.monomial γ] prod ?_⟩
-    intro i
-    fin_cases i
-    · have hP := core_value h
-      rw [← recipe.raw_core] at hP
-      exact hP
-    · have hM := core_value (monomial flag M)
-      rw [M.core, ← recipe.monomial_core] at hM
-      exact hM
 
 end Hilbert16.TerminalAtlas.RootAdapter

@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryAnalytic
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTail
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
-import Hilbert16.MixedLayers.SeparatedRecipe
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryAnalytic
 /-! # A continuous envelope for the finite head and geometric tail -/
 
 noncomputable section
@@ -18,12 +14,6 @@ def auxiliaryEnvelope {S : MixedSpec} (c₀ : ℝ) (ν : mixedTreeChargeSet S c�
     (‖auxiliaryExponential c₀ ν B z‖ * ‖z 3‖ ^ l +
       ∑ e ∈ Finset.Icc (-(c : ℤ)) (c : ℤ),
         ‖auxiliaryMonomial z (mixedSeparatedMonomial c₀ (some (ν, B, l, e)))‖ / r ^ e)
-
-theorem auxiliaryEnvelope_nonneg {S : MixedSpec} (c₀ : ℝ) (ν : mixedTreeChargeSet S c₀)
-    (Bs : Finset ℚ) (c : ℕ) {r : ℝ} (hr : 0 < r) (z : Fin 6 → ℂ) :
-    0 ≤ auxiliaryEnvelope c₀ ν Bs c r z := by
-  unfold auxiliaryEnvelope
-  positivity
 
 theorem auxiliaryEnvelope_continuousAt {S : MixedSpec} (c₀ : ℝ) (ν : mixedTreeChargeSet S c₀)
     (Bs : Finset ℚ) (c : ℕ) (r : ℝ) (z : Fin 6 → ℂ) (hL : z 3 ≠ 0) (hH : z 5 ≠ 0) :

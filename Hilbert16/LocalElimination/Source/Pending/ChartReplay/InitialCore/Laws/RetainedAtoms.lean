@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RetainedTerminalEvaluation
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedEvaluation
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
 /-! # The constant atlas at the original atom determinations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -126,7 +114,5 @@ theorem initialChart_evaluation_retaining_atoms
     have contains : T.input point ∈ a.function.domain r'.representative :=
       sample ▸ r'.contains
     exact Hilbert16.Blueprint.RepresentativeAt.same_germ r ⟨r'.representative, contains, htag⟩
-
-#print axioms initialChart_evaluation_retaining_atoms
 
 end Hilbert16.LocalElimination

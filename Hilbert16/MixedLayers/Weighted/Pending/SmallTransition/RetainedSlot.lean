@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.SmallActualDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
 import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.SmallResidueDefs
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
 /-!
 # One retained term of the presentation in residue form
 -/

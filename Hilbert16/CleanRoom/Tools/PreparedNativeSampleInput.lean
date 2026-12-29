@@ -1,22 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
+import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleTest
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
-import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleTest
 import Hilbert16.CleanRoom.Tools.JointLawSampleOccurrence
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Native evaluations at the sampled anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -142,8 +131,5 @@ def NativeSampleAtAnchor.onSameMarks {flags flags' : ∀ i, PacketFlagEvaluation
     NativeSampleAtAnchor V q A flags' :=
   { offer with marks := fun i sign j => (congrFun (congrFun (marks i) sign) j).trans (offer.marks i sign j) }
 
-
-#print axioms NativeSampleAtAnchor.marked_lifts
-#print axioms NativeSampleAtAnchor.onSameMarks
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.Pending.InnerLateralGlue
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootLogarithms
-import Hilbert16.Separation.RootNarrowing
 /-!
 # Level-`q` gluing on the root-clipped lateral union
 
@@ -136,5 +125,3 @@ theorem innerFullGlue_local (G : CoupledFamily A E p ell) (i : ι) (q : Fin m) (
       ((innerLateralGlue_local G i sign q hq _).2.2 (hlogSmooth sign)).mono (hsub sign))
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.innerFullGlue_local

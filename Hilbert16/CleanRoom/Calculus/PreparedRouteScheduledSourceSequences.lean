@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # Sequence tests on a fixed independent neighborhood -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -51,8 +39,5 @@ theorem source_of_sequences {test : Space (D.n + D.k) → Prop}
 
 theorem near_self (D : ScheduledPreparedEndpoint source) : D.NearSamples id D.anchors.point :=
   fun _ pos => Eventually.of_forall fun _ => ⟨mem_ball_self pos, fun _ => rfl⟩
-
-#print axioms source_of_sequences
-#print axioms near_self
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

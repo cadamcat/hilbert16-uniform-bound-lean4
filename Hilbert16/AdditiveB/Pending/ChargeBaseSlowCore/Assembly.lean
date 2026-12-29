@@ -1,6 +1,3 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Defs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.FormalAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.FormalBound
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.FringeAnalytic
@@ -10,9 +7,7 @@ import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InfiniteAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InfiniteAnchor
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InfiniteFormal
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerExpansion
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Terms
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Truncation
-import Hilbert16.Blueprint.Controls
 /-!
 # The residual slow core from slow expansions of the charge coefficients
 

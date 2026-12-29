@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.WeightedCurves.SweepColumn
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SweepColumnDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.CleanRoom.WeightedCurves.SweepColumn
 /-! # The slope of the pole sweeps of a weighted chart along real columns
 
 Along a real column controlled on an open window (`SweepColumnControlled`), each positive-multiple sweep of the
@@ -1040,7 +1025,5 @@ theorem MixedWeightedChart.column_slope (X : MixedWeightedChart word A)
     Ku Lu Knum Lnum Kden Lden δ Cy hKu0 hLu0 hKnum0 hLnum0 hKden0 hLden0 hδ0 hCy0 rfl
     Knt Lnt hKnt0 hLnt0 hKntb hLntb Kdt Ldt hKdt0 hLdt0 hKdtb hLdtb rfl rfl rfl rfl
     hT hu0O hc''0 hgapR hΛpos hΛj1 Du hdU hUb hDUb hy_all
-
-#print axioms MixedWeightedChart.column_slope
 
 end Hilbert16.MixedLayers

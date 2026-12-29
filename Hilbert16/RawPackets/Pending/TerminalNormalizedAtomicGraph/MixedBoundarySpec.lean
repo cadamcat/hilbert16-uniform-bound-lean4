@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryShiftedRates
 /-! # The same analytic field in zero-slope mixed rate coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

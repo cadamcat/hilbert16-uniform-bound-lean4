@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
 import Hilbert16.CleanRoom.Calculus.ScheduledEarlierPayments
-import Hilbert16.CleanRoom.Calculus.ScheduledNestedCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledParentReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledRawAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.Retest.PrefixSupport
 /-! # The announced prefix of each old transition and each later label
 
 Main and equation transitions come from an item at the signed band
@@ -30,7 +8,6 @@ start. The same projection proves the corresponding fact for labels.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -174,10 +151,6 @@ theorem addedLabels {depth : Set ℕ} (y : Bool × PacketLabel m) (mem : y ∈ p
   rcases (mem_parentLabels_iff.mp mem).2 with ⟨same, main⟩ | ⟨i, same, eq⟩
   · exact R.of_factor h (Or.inl ⟨same, rfl⟩) main le.le
   · exact R.of_factor h (Or.inr ⟨i, same, rfl⟩) eq le.le
-
-#print axioms transitions
-#print axioms laterLabels
-#print axioms addedLabels
 
 end ReservedFactors
 

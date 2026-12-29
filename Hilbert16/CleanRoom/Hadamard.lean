@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ParamIntegral
 import Hilbert16.CleanRoom.PowerDerivs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Differences of a smooth function as an integral of its derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -60,8 +58,5 @@ theorem sub_eq_integral_fderiv {g : Space s → ℝ} {V : Set (Space s)}
       ((cont t ht).clm_apply continuousWithinAt_const)))
   rw [ContinuousLinearMap.intervalIntegral_apply int, ftc]
   simp [φ]
-
-#print axioms norm_iteratedFDeriv_pi_le
-#print axioms sub_eq_integral_fderiv
 
 end Hilbert16.CleanRoom

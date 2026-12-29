@@ -1,10 +1,5 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Polygonal paths from an inner endpoint to the zero-data vertex of the fiber change
 

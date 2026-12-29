@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.ConstructionLimits
-import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
 /-! # The far region of a level
 
 The far region is open, decreases with the level, and the selected scales of a saturated sequence enter every far
 region. Source: `02-flags.tex:33–71,305–336,467–493`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -145,9 +135,5 @@ theorem saturated_farFree {S : FlagSequence F} (sat : Saturated S) (T : ℝ) :
     · exact Eventually.of_forall fun _ a b' c' => absurd ⟨a, b', c'⟩ h
   filter_upwards [h₂, h₃, h₄, h₅] with q a₂ a₃ a₄ a₅
   exact ⟨fun l => S.positive q _, a₂, a₃, a₄, a₅⟩
-
-#print axioms isOpen_farFree
-#print axioms farFree_mono
-#print axioms saturated_farFree
 
 end Hilbert16.CleanRoom

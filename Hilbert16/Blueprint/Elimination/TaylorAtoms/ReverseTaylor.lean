@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `reverseTaylor`

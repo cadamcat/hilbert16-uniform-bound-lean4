@@ -4,30 +4,8 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularFiniteWindowFit
-import Hilbert16.CleanRoom.Calculus.AngularScheduledRoomTransport
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawLocalWindowLift
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # Fitting the scheduled cutoff answers into one window
 
 The finite schedule has a maximum order. Use its window and restrict
@@ -35,7 +13,6 @@ all of its selected cuts to one ordinary box inside that window.
 Source: `03-separation.tex:91–112,142–147,1053–1115`;
 `04-calculus.tex:34–77,223–241,505–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -59,9 +36,6 @@ structure ScheduledSourceBounds (m : ℕ) {n : ℕ} (b : Space n) where
   contains : Blueprint.complexify b ∈ area
   ceiling : Fin m → ℝ
   positive : ∀ j, 0 < ceiling j
-
-def ScheduledSourceBounds.unit (m : ℕ) {n : ℕ} (b : Space n) : ScheduledSourceBounds m b :=
-  ⟨univ, isOpen_univ, mem_univ _, fun _ => 1, fun _ => one_pos⟩
 
 /-- Choose one window neighbourhood, one ordinary room and one angle
 cap for the entire label calculation. -/
@@ -106,8 +80,6 @@ theorem ScheduledScalarData.windowFit (P : ScheduledScalarData carrier Out growt
   have own : O.smaller ⊆ O.larger := fun _ z => O.closure_inside (subset_closure z)
   exact ⟨own.trans small, small.trans fun _ z => (P.working h).ordinary.closure_inside (subset_closure z),
     fun Q jet taylor low => (read i Q jet taylor (fun j => (low j).trans (min_le_left _ _))).monoRoom inter_subset_left⟩
-
-
 
 /-- Keep the phase choice when both working cuts are reboxed and their
 admissible angles are capped. -/
@@ -325,10 +297,5 @@ theorem ScheduledNegativeLabel.exists_fittedSchedule {seed : P.Answer} {ell : Sp
     change (P'.working (map old)).maximumJoinEpsilon j ≤ cap j
     rw [chosen]
     exact min_le_right _ _
-
-#print axioms ScheduledPhaseSelection.onWindow
-#print axioms ScheduledPrefix.onWindow
-#print axioms ScheduledNegativeLabel.onWindow
-#print axioms ScheduledNegativeLabel.exists_fittedSchedule
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

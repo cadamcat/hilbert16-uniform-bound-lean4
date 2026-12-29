@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BoundedCut
 import Hilbert16.CleanRoom.Calculus.LeadingTargets
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.OrdinaryLimit
-import Hilbert16.CleanRoom.Room
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 /-! # The real bound and ordinary limit of a prepared result -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -54,8 +38,5 @@ Source: `04-calculus.tex:197–205,561–586`. -/
 theorem ordinary_limit (positive : (read.next.fields read.slot).Positive) :
     Nonempty (OrdinaryPacketLimit (read.next.fields read.slot)) :=
   limit_of_positive _ (read.next.ready.1.complex read.slot) positive
-
-#print axioms positive_of_bound
-#print axioms ordinary_limit
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState.Reading

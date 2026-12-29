@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPositionNumber
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixReselect
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixSelect
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReselection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSelectedCopy
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSelectedPath
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Retaining a complete matched calculation after a single initial selection -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -107,19 +86,10 @@ theorem reselect_literal {compare : SlotComparison source}
   rw [points, clock]
   exact aligned (a + N) (Nat.le_add_left _ _)
 
-theorem stable_arrays : StableUnderSelection (source := source) (fun _ _ g => g.arrays) :=
-  fun _ _ _ _ _ _ _ h => h
-
 theorem stable_leading : StableUnderSelection (source := source) (fun _ _ g => g.LeadingComparison) :=
   fun _ _ _ _ _ _ _ h => ⟨h.limits, h.vanishing, h.first⟩
 
 theorem stable_zero : StableUnderSelection (source := source) (fun _ _ g => g.zeroCoefficients) :=
   fun _ _ _ _ _ _ _ h => h
-
-#print axioms reselect_literal
-#print axioms stable_arrays
-#print axioms stable_leading
-#print axioms stable_zero
-#print axioms chronological_reselect
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

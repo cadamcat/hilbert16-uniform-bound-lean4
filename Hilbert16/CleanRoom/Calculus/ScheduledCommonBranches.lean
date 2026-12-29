@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchPointReads
 import Hilbert16.CleanRoom.Calculus.FixedWindowEquationBranchReads
-import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.PreparedWindowBranchReadPlan
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonSheets
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBandReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowSideReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Branch point readings at every order on one room
 
 Only the common equation and side neighborhoods enter the choice
@@ -30,7 +10,6 @@ of interpolation radius. Each finite reading then supplies its own
 lead, step and reserve.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:46–77,795–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -78,7 +57,5 @@ theorem commonBranchWindows (G : SheetGraph X L weight) (services : G.CommonBran
     exact D.sideReads A sides joins (sideJets.trans jet) (sideJets.trans taylor) short angular explicit
       inner less powers trials (sub.trans sideRoom)
   exact read Q equations D.equationAngles inside D.sideFits D.equationBackFits D.sideLeadFits D.equationSpan D.sideSpan
-
-#print axioms commonBranchWindows
 
 end Hilbert16.CleanRoom.SheetGraph

@@ -1,32 +1,16 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Preparation.CubeReducedWritings
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.DistinctCenterRecenterCovers
-import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.PreparedCellPartitions
-import Hilbert16.Preparation.PreparedFamilyAppend
 import Hilbert16.Preparation.PreparedFamilyRestriction
-import Hilbert16.Preparation.SetCellRefinement
+import Hilbert16.Blueprint.Kernels
+import Hilbert16.SetCells.Reduced.Generic
+import Hilbert16.SetCells.OMinimal.Decomposition
+import Hilbert16.Preparation.CubeReducedWritings
 import Hilbert16.Preparation.SignSplitRecenterCovers
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.Isolation
 import Hilbert16.Preparation.VanishingFamilyCovers
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
-import Hilbert16.SetCells.OMinimal.Decomposition
-import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.Corollaries
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Generic
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Main
-import Hilbert16.SetCells.Reduced.Writing
 /-!
 # Simultaneous globally subanalytic preparation package
 
@@ -188,21 +172,6 @@ theorem exists_single_definable_prepared_cover_of_setcells
   refine ⟨e ⟨i, k⟩, ?_⟩
   simpa only [pieceI, Equiv.symm_apply_apply] using hzk
 
-/-- Single-function globally subanalytic preparation on a finite definable cover
-of the punctured scalar domain.
-Source: 09-subdivision.tex:23–47; refs/lion-rolin-1997-aif-1583.txt:187–202 (Théorème 1);
-refs/opris-2023-jla-450.txt:714–726 (Definition 2.14). -/
-theorem exists_single_definable_prepared_cover
-    {n : ℕ} (X : Set (Space (n + 1))) (g : Space (n + 1) → ℝ)
-    (hX : GloballySubanalytic X) (hg : GloballySubanalyticOn X g) :
-    ∃ (J : ℕ) (A : Fin J → Set (Space (n + 1))),
-      (∀ k, GloballySubanalytic (A k)) ∧
-      (∀ z ∈ {z ∈ X | z (Fin.last n) ≠ 0}, ∃ k, z ∈ A k) ∧
-      ∀ k, Nonempty (PreparedFamily (A k) (fun (_ : Fin 1) => g)) :=
-  exists_single_definable_prepared_cover_of_setcells
-    compatible_analytic_cell_decomposition_of_setcells
-    exists_definable_reduced_writing_cover_of_setcells X g hX hg
-
 /-- Merging two prepared families on a common globally subanalytic domain by
 combining `exists_sign_split_recenter_cover` and `PreparedFamily.append` on the
 three structural pieces with `exists_distinct_center_recenter_prepared_cover` on
@@ -349,20 +318,6 @@ theorem exists_simultaneous_prepared_cover_of_setcells
       rw [Equiv.symm_apply_apply]
       exact hzl
 
-/-- Finite simultaneous definable prepared cover of the punctured domain for any
-finite globally subanalytic family, by induction on the family size `N`.
-Source: 09-subdivision.tex:23–47; refs/opris-2023-jla-450.txt:730–733 (Fact 2.15). -/
-theorem exists_simultaneous_prepared_cover
-    {n N : ℕ} (X : Set (Space (n + 1))) (f : Fin N → Space (n + 1) → ℝ)
-    (hX : GloballySubanalytic X) (hf : ∀ i, GloballySubanalyticOn X (f i)) :
-    ∃ (J : ℕ) (A : Fin J → Set (Space (n + 1))),
-      (∀ k, GloballySubanalytic (A k)) ∧
-      (∀ z ∈ {z ∈ X | z (Fin.last n) ≠ 0}, ∃ k, z ∈ A k) ∧
-      ∀ k, Nonempty (PreparedFamily (A k) f) :=
-  exists_simultaneous_prepared_cover_of_setcells
-    compatible_analytic_cell_decomposition_of_setcells
-    exists_definable_reduced_writing_cover_of_setcells X f hX hf
-
 /-- Simultaneous preparation deduced unconditionally from
 `CompatibleAnalyticCellDecomposition` and `DefinableReducedWritingCover`. -/
 theorem simultaneous_preparation_of_setcells
@@ -400,17 +355,5 @@ theorem simultaneous_preparation_proof : Preparation.SimultaneousPreparation :=
   simultaneous_preparation_of_setcells
     compatible_analytic_cell_decomposition_of_setcells
     exists_definable_reduced_writing_cover_of_setcells
-
-#print axioms Hilbert16.SetCells.Reduced.R_definable
-#print axioms Hilbert16.SetCells.Reduced.rset_globallySubanalytic
-#print axioms Hilbert16.SetCells.Reduced.R_analytic_off
-#print axioms Hilbert16.SetCells.Reduced.rset_boundary_small
-#print axioms Hilbert16.SetCells.Reduced.genericAnalyticity_of_reduced
-#print axioms Hilbert16.Preparation.R_definable_from_preparation
-#print axioms Hilbert16.Preparation.rset_globallySubanalytic_from_preparation
-#print axioms Hilbert16.Preparation.simultaneous_preparation_of_setcells
-#print axioms Hilbert16.Blueprint.Packages.simultaneous_preparation_proof
-#print axioms Hilbert16.Preparation.compatible_analytic_cell_decomposition_of_setcells
-#print axioms Hilbert16.Preparation.exists_definable_reduced_writing_cover_of_setcells
 
 end Hilbert16.Blueprint.Packages

@@ -1,10 +1,8 @@
 import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Complex.Liouville
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 /-!
 # Real jets of holomorphic functions, Cauchy estimates and vertical Taylor bounds
 

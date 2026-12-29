@@ -1,31 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularForwardRayThreshold
 import Hilbert16.CleanRoom.Calculus.AngularMarkedCarriage
 import Hilbert16.CleanRoom.Calculus.AngularReanchorFamily
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.LeftSlackSteps
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.FarPoints
 /-! # Marked recuts at a fixed distance from the reading columns
 
 A farther rate and gap threshold pays the free-ray fit from each
@@ -34,7 +12,6 @@ Source: 02-flags.tex:288–336,352–364,389–419;
 03-separation.tex:91–112; 04-calculus.tex:42–77,735–817.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -148,7 +125,5 @@ theorem exists_markedRecutsBeforeColumns (V : ServedChart K)
   refine ⟨N, reanchor, ?_, ⟨controls', updated⟩⟩
   exact V.carries_of_markedFreeRay background logarithm room fit markedSeed
     (fun q => mark (i (q + N))) updated.explicit (fun q => powers (i (q + N))) taylor far
-
-#print axioms exists_markedRecutsBeforeColumns
 
 end Hilbert16.CleanRoom

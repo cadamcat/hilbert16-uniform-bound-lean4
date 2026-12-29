@@ -1,18 +1,7 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BarrierDerivative
-import Hilbert16.Separation.FinalDerivative
-import Hilbert16.Separation.FreeBias
 import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.SmallestLog
-import Hilbert16.Separation.TerminalBarrier
+import Hilbert16.Separation.FinalDerivative
 /-!
 Quantitative vertical margins for the final corrected side. The explicit
 final exponential model gives a derivative bound on its original room.
@@ -139,7 +128,3 @@ theorem norm_deriv_terminalInwardBarrier_smallest_le (Q : CoupledQuantitativeCon
     _ ≤ _ := by nlinarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.smallest_rate_eq_exp
-#print axioms Hilbert16.Separation.good_scale_re_lower
-#print axioms Hilbert16.Separation.norm_deriv_terminalInwardBarrier_smallest_le

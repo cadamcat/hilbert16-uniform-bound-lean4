@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedMargins
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # The damped mixed admitted domain, its margins and its field
 

@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledCloseChildren
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.Retest.FormalArray
 /-! # Operand demands closed only under the matching truncations
 
 At a later transition the rule needs the children of the requested
@@ -34,7 +9,6 @@ the earlier requests is therefore unchanged when the new items fit.
 Source: `03-separation.tex:91–112,132–147,191–205,1146–1162`;
 `04-calculus.tex:34–77,141–158,223–241,291–313,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -111,9 +85,5 @@ theorem derivativeListsChildDomains {S : OwningDerivativeSymbols C} {slot : Comp
   · exact Or.inl (Or.inr ⟨a, mem_sourcePrefixTruncation.mpr ⟨ha, lt⟩, rfl⟩)
   · rw [K.restriction.backgroundAtlas] at ha
     exact Or.inr ⟨l, by simp, s, by cases s <;> simp, j, by simp, a, mem_sourcePrefixTruncation.mpr ⟨ha, lt⟩, rfl⟩
-
-#print axioms ordinaryRoomFits_closeChildren
-#print axioms matchingClosure
-#print axioms derivativeListsChildDomains
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,31 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.LetterDef
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Path
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.ActionLower
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.PointMem
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Readings
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Small
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Subarc
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.Covers
-import Hilbert16.BoxKernels.SimpleZero.Form
+import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.ActionLower
 import Hilbert16.BoxKernels.SimpleZero.MixSmallCover
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Damped additive letters cover the large-action subarcs
 

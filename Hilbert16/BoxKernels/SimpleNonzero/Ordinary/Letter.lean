@@ -1,22 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Room
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
 import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalModels.AnalyticKernels
-import Hilbert16.TerminalModels.StableKernel
+import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
+import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Room
 /-!
 # Ordinary letters of a root branch: presentations
 

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.ScalarSubdivision.RealHolomorphicJets
 /-! # Uniform state jet estimates on smaller holomorphic disks -/
 
@@ -62,9 +61,5 @@ theorem cauchy_inner_jet_variation {F : ℂ → ℂ} {R M : ℝ} (hR : 0 < R)
     simpa only [Metric.mem_closedBall, dist_zero_right] using hv
   · simpa only [Metric.mem_closedBall, dist_zero_right] using hz
   · simpa only [Metric.mem_closedBall, dist_zero_right] using hw
-
-#print axioms cauchy_state_jet_bound
-#print axioms cauchy_inner_jet_bound
-#print axioms cauchy_inner_jet_variation
 
 end Hilbert16.ScalarSubdivision

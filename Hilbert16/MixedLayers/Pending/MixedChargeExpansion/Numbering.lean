@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # Reindexing the comparable charge functions -/
 
 noncomputable section

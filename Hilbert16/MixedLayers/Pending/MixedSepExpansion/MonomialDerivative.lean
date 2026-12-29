@@ -2,9 +2,6 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.JetInvariants
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.RecipeNumbering
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # The eleven-piece derivative rule for separated clock monomials -/
 
 noncomputable section

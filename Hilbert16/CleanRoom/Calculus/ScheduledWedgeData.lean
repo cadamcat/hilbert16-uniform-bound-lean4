@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeMaximum
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # The estimates used at successive good contours
 
 On a fixed path we use one corrected function and the restrictions
@@ -20,7 +9,6 @@ the starting bounds and the logarithmic boxes are uniform over
 the family.
 Source: `03-separation.tex:435–499,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -88,8 +76,5 @@ theorem WedgeData.first (D : WedgeData T node a K B S g safe) (le : p ≤ node) 
   intro z hz _
   obtain ⟨after, below⟩ := (innerGoodDomain_slab_closure T.geometry p D.past).1 z hz
   exact D.raw p le z hz (firstBelowGood root (D.past.trans_le after) (wedgeSign_height z) (below _))
-
-#print axioms WedgeData.first
-#print axioms wedgeLoss_nonneg
 
 end Hilbert16.CleanRoom.Route

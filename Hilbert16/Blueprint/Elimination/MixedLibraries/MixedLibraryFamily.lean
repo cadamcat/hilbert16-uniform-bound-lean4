@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedConvolutionClusters
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastCompatibleCharts
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibrarySize
 import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedRetestableLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedUndampedRetestableLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedUndampedRetestableLibrary
 
 /-!
 # `mixed_library_family`

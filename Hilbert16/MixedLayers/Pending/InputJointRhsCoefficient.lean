@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
 import Hilbert16.MixedLayers.FastHomologicalDefs
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.JointProductSeries
 import Hilbert16.MixedLayers.Pending.ProductCongr
-import Hilbert16.MixedLayers.Pending.ProductSeries
 import Hilbert16.MixedLayers.Pending.TaylorDeriv
 import Hilbert16.MixedLayers.Pending.TaylorProduct
 noncomputable section

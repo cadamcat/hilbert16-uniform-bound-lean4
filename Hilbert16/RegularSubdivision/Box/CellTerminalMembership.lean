@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.BoxRecursion
 import Hilbert16.RegularSubdivision.Box.CriticalLowerCoefficientThresholds
-import Hilbert16.RegularSubdivision.Box.TerminalChildStep
-import Hilbert16.RegularSubdivision.BoxRegularity
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
 import Hilbert16.ScalarSubdivision.LargeScaleRadius
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
 import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
+import Hilbert16.RegularSubdivision.Box.BoxRecursion
 /-! # Large-scale cell points inside a signed-near terminal piece -/
 
 noncomputable section
@@ -136,20 +117,5 @@ theorem largeScale_signedNear_mem_terminal_reg
   have hradiusP : δ < C.radius (clockBasePoint P x) := by
     rwa [C.positiveCenterPiece_clockBasePoint x] at hradius
   exact hmem x hxL hbase hradiusP hdisp hjets
-
-/-- The intersection of a terminal piece with any chart, taken in the
-terminal coordinate, still subdivides into terminal children.
-Source: 09-subdivision.tex:384–401,540–583. -/
-theorem exists_terminal_on_intersection_reg
-    {T Q : ScalarIdentityPiece A} (ε : ℝ) (D : ScalarPieceSubdivision T)
-    (hD : ∀ k, RegBox (D.piece k) ε) :
-    ∃ E : ScalarPieceSubdivision (intersectScalarPiece T Q),
-      ∀ l, terminalScalarPiece_reg (E.piece l) ε :=
-  exists_terminal_of_terminal_subdivision_reg ε D hD (intersectScalarPiece T Q)
-    (fun _ hx => hx.2)
-
-#print axioms positiveCenter_smallState_mem_signedNear_reg
-#print axioms largeScale_signedNear_mem_terminal_reg
-#print axioms exists_terminal_on_intersection_reg
 
 end Hilbert16.ScalarSubdivision

@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.MixedLayers.PolydiscCauchy
 import Hilbert16.OneRateLayers.NormalResidualDefs
 /-!
@@ -47,9 +45,6 @@ private def sliceCoordCLM (n : ℕ) : ComplexSpace (n + 1) →L[ℂ] ComplexSpac
   ContinuousLinearMap.prod
     (ContinuousLinearMap.pi fun i => ContinuousLinearMap.proj (Fin.castAdd 1 i))
     (ContinuousLinearMap.proj (Fin.last n))
-
-private theorem sliceCoordCLM_apply (n : ℕ) (Z : ComplexSpace (n + 1)) :
-    sliceCoordCLM n Z = (fun i => Z (Fin.castAdd 1 i), Z (Fin.last n)) := rfl
 
 private def slice_snocCLM (n : ℕ) :
     ComplexSpace n →L[ℂ] ComplexSpace (n + 1) :=

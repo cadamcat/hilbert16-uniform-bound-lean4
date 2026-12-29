@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 /-! # The free rules on the real ray
 
@@ -9,7 +8,6 @@ lies a fixed multiple of `e^{u - a}` above the next node; a cap node lies above 
 logarithm of its terminal node plus `x₀ e^{u - a}`.
 Source: `02-flags.tex:288–336,389–392`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -39,11 +37,6 @@ theorem cexp_iterate_ofReal (n : ℕ) (r : ℝ) : (Complex.exp^[n]) (r : ℂ) = 
 
 variable (P : FreePath F) {u : ℝ} (hu : P.start < u)
 include hu
-
-/-- The last free node is the clock. -/
-theorem last_real {l : Fin k} (rule : ∀ z : ℂ, P.freeLog z l = Complex.exp z) :
-    P.referenceLog (F.freeNode l) u = Real.exp u := by
-  rw [P.free_agreement l u hu, rule, ← Complex.ofReal_exp, Complex.ofReal_re]
 
 /-- A chain node lies a fixed multiple of `e^{u - a}` above the next node. -/
 theorem chain_real {l next : Fin k} {gap : ℝ}
@@ -76,12 +69,5 @@ theorem tower_real {l terminal : Fin k} {length : ℕ} {x₀ : ℝ}
   rw [P.free_agreement l u hu, rule, freeLog_ofReal P hu terminal, cexp_ofReal_sub, ← Complex.ofReal_exp,
     ← Complex.ofReal_pow, cexp_iterate_ofReal, ← Complex.ofReal_pow, ← Complex.ofReal_mul, ← Complex.ofReal_add,
     Complex.ofReal_re]
-
-#print axioms freeLog_ofReal
-#print axioms cexp_iterate_ofReal
-#print axioms last_real
-#print axioms chain_real
-#print axioms cap_real
-#print axioms tower_real
 
 end Hilbert16.CleanRoom.LeftSlack

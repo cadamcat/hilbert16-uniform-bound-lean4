@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartSeries
 import Hilbert16.MixedLayers.FastFormalOperatorDefs
 import Hilbert16.MixedLayers.FastFormalRecurrenceDefs
-import Hilbert16.MixedLayers.FastSeries
 noncomputable section
 
 namespace Hilbert16.MixedLayers

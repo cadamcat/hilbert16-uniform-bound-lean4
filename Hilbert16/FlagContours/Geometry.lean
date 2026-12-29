@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Pending.FirstLower
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
 import Hilbert16.FlagContours.Rooms
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.FlagContours.Pending.FirstLower
 /-!
 # Assembly of the angular geometry
 

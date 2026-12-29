@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationAssembly
-import Hilbert16.ChartRoomContinuation.InitialNearHeightAuxiliaryCoefficients
 import Hilbert16.ChartRoomContinuation.InitialSmallerHeightResidual
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
+import Hilbert16.ChartRoomContinuation.InitialNearHeightAuxiliaryCoefficients
 /-! # Uniform exact interpolation at a smaller comparable height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -122,7 +108,5 @@ theorem uniformNearHeightInterpolation_on_vertical_window_exists
   refine ⟨D', J', anchor, height, primary, jets, auxiliary, ?_, rows (abs_pos.mp gPositive) separated, ?_⟩
   · simpa only [max_eq_left smaller] using amplitude
   · simpa only [max_eq_left smaller, windowEq] using window
-
-#print axioms uniformNearHeightInterpolation_on_vertical_window_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

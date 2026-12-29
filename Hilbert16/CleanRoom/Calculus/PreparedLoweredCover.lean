@@ -1,25 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
 import Hilbert16.CleanRoom.Calculus.LoweredTests
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PatchedDetermination
-import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedTaylorDetermination
-import Hilbert16.CleanRoom.Calculus.SmallerSideRooms
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Room coverage for a prepared test of side power two
 Source: 02-flags.tex:581–619,636–697; 04-calculus.tex:46–77,795–812.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,7 +88,5 @@ theorem PreparedBeforeData.exists_loweredCover {A : ControlledPacketTests F b R 
       low.side_power large low.constant_ge low.buffer_eq (join i) start ?_ ?_ sign j z point h₁ tame⟩
   · exact fun σ l u hu => widths σ l u ((Q.geometry.common_start σ l).trans_lt hu)
   · exact fun σ l zero u hu => lowest σ l zero u ((Q.geometry.common_start σ l).trans_lt hu)
-
-#print axioms PreparedBeforeData.exists_loweredCover
 
 end Hilbert16.CleanRoom

@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BoundedCriterion
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.EliminationCharts.PacketReferenceTargets
 /-! # The real bound after restriction to the calculated product room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -64,7 +51,5 @@ theorem positive_on_cut (cut : PacketRestriction C P.core)
     (bound : PacketFormula.BoundedNear A.point b v) : P.Positive := by
   obtain ⟨B,small⟩ := bound.on_cut cut value
   exact positive_of_local_bound P B small leading
-
-#print axioms positive_on_cut
 
 end Hilbert16.CleanRoom

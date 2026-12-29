@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
+import Hilbert16.TerminalAtlas.OrdinaryBackgroundScale
 import Hilbert16.OneRateLayers.Pending.FlagLogDependent
 import Hilbert16.OneRateLayers.Pending.FlagLogFree
-import Hilbert16.TerminalAtlas.OrdinaryBackgroundScale
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas

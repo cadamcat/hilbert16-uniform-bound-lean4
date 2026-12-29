@@ -1,30 +1,12 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRayReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTrialReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowOfBandReads
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRayReads
 /-! # The analytic window from positive-height trials
 
 At a real point the trial estimates pass to the limit at the chart mark.
 Below the ray the root raw and its opposite sign have the same germ.
 Source: `03-separation.tex:115–130,276–277`; `04-calculus.tex:197–205,540–605,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -82,7 +64,5 @@ theorem zeroPrefixWindow_of_trialReads (H : RegularOperation A B)
     intro y realPart upward inRoom
     exact positiveRead i e sign j y (by simpa only [realPart] using win) upward inRoom
   simpa only [point] using readRay
-
-#print axioms zeroPrefixWindow_of_trialReads
 
 end Hilbert16.CleanRoom.PositiveAnalytic

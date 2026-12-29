@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixLetter
-import Hilbert16.BoxKernels.SimpleZero.MixedPath
 /-!
 # Damped mixed letters: raw kernel arguments in logarithmic clocks
 

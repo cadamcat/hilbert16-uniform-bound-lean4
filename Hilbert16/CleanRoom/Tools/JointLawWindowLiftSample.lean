@@ -1,27 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWindowInputRead
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ServedCertifiedWindow
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.UsableWindowColumns
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSidePointApart
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
 import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
 /-! # Eligible bounded trials on the original sample columns -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -132,8 +115,5 @@ theorem WindowLiftReference.exists_trialTarget {s : ℝ} {s0 : 0 < s} {depth : R
           exact separation.2⟩ }
     exact ⟨target, rfl, rfl, rfl, rfl, re, unchanged, fun _ _ => rfl⟩
   · exact ⟨U₀, rfl, rfl, rfl, rfl, re, unchanged, fun hj high => (earlier ⟨hj, high⟩).elim⟩
-
-#print axioms realColumn_tendsto_of_rateGapFar
-#print axioms WindowLiftReference.exists_trialTarget
 
 end Hilbert16.CleanRoom.JointGrowth

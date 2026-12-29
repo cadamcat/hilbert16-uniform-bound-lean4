@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.CoordinateJets
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # Jets of the current scales on a common room
@@ -256,7 +249,5 @@ theorem currentRoom_scale_subJetBound (R : CurrentRoom C sign band)
             exact (mul_le_mul_of_nonneg_left hval' (Nat.cast_nonneg _)).trans hfacM
         _ = Λ ^ ((E' + 1) * w.length + 1) := by rw [← pow_mul, pow_succ]
         _ ≤ Λ ^ (q ^ (m - i.val)) := pow_mono_one hΛ1 hexpo
-
-#print axioms currentRoom_scale_subJetBound
 
 end Hilbert16.ExponentialMonomial

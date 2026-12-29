@@ -1,27 +1,7 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticDefectCalculus
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningAt
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticDefectCalculus
 /-! # The defects of the raws of the analytic output
 
 A raw of the output is a finite sum of derivatives of the holomorphic operation at the members'
@@ -33,7 +13,6 @@ same identity holds for the defect along the path, since both sides are combinat
 independent defects with the conjugate derivatives of the input.
 Source: `04-calculus.tex:101–127,407–452,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -369,10 +348,5 @@ theorem raw_defect_at (H : RegularOperation A B) (rm : Room A H.domain)
       (hzb _ _ (get_mem_wordLetters p q)) hinput uv.2]
 
 end Evaluation
-
-#print axioms inputDefect_completed_value
-#print axioms jet_inputDefect_completed_value
-#print axioms nested_sum_mul_comm
-#print axioms raw_defect_at
 
 end Hilbert16.CleanRoom.PositiveAnalytic

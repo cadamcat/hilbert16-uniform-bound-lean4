@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Root
 import Hilbert16.CleanRoom.StageMaps
 /-!
 # Evaluation of finite charts
@@ -13,7 +8,6 @@ selections of the successive operations. The exact chart uses this
 map, the computed scalar in slot zero, and this sequence of indices.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

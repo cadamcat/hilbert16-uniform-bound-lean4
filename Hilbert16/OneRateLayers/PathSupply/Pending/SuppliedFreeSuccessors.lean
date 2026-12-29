@@ -1,19 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleTransport
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
 import Hilbert16.OneRateLayers.PathSupply.Pending.SeedSupplyFreeRules
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
 /-! # Successor families of the selected chart states -/
@@ -60,7 +46,5 @@ theorem suppliedFreeState_successors (X : ChartDispersal A word array E) :
     · rw [hord]
       exact ((S.family.test q).room_ordinary_range hz).2
     · exact hS
-
-#print axioms suppliedFreeState_successors
 
 end Hilbert16.OneRateLayers.ChartDispersal

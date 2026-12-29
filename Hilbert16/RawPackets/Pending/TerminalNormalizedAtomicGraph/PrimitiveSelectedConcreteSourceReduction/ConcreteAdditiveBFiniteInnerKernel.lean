@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBLibrarySize
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.AdditiveBExplicitFamilyConcretePlanSources
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.SourceKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalSourceRooms.AdditiveBBudgetWithSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
+import Hilbert16.RawPackets.AdditiveBExplicitFamilyConcretePlanSources
 /-! # A concrete plan on the finite-inner residual kernel
 
 The residual specification still chooses the same numerical kernel.
@@ -28,7 +9,6 @@ Source: 06-additive.tex:62–103,129–170; 10-terminal.tex:973–1029;
 11-counting.tex:724–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.PowerAnnuli
@@ -95,11 +75,5 @@ theorem residualSourceKernel_with_forwardPlan (S : AdditiveBSpec) :
     · rwa [hp']
   obtain ⟨L, hsourceL⟩ := hB _ K C hcompatible
   exact ⟨⟨K, C, hL, hroom, hsource, hunique, L, hsourceL.concretePlans.cohortSources⟩, hsourceL⟩
-
-theorem residualSourceKernel_with_concretePlan (S : AdditiveBSpec) :
-    ∃ Q : ResidualSourceKernel S, PrimitiveLibraryConcretePlanSources Q.library :=
-  (residualSourceKernel_with_forwardPlan S).imp fun _ h => h.concretePlans
-
-#print axioms residualSourceKernel_with_forwardPlan
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

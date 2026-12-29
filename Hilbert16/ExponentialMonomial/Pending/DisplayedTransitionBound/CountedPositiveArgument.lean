@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveSeedOccurrence
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Retained power counts force positive coefficient decay -/
 
 noncomputable section

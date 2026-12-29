@@ -1,36 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LeadTransitionValue
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRawIndependent
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LeadTransitionValue
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableSourcesAssembly
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawLabels
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SupportTreeUnusedPrefix
 /-! # The raw functions up to the leading stable band
 
@@ -40,7 +12,6 @@ monoid contains zero. Its raw function is the central passage, and
 every other prefix in these bands has the zero raw function.
 Source: `07-regular.tex:433–459`, `03-separation.tex:62–76`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -99,7 +70,5 @@ theorem stableCore_raw_before_leading (X : StableChargeDescription Φ) (fit : B.
       by_contra active
       exact zero (present.mp active)
     rw [ite_eq_left absent, ite_eq_right zero]
-
-#print axioms stableCore_raw_before_leading
 
 end Hilbert16.OneRateLayers

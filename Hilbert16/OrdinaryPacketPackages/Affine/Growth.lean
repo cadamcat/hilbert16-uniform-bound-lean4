@@ -1,10 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
 /-!
 # Growth of combinations of jets on the band proper
 

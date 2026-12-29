@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringServedSideTrials
 import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.RequestRooms.AngularRooms
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -50,7 +37,5 @@ theorem exists_entering_sideRejoin (shape : LeftSlack.BlockShape F) (floor : Flo
   exact ⟨(paid i).1, (S₀.ready_iff common (index i)).mpr (paid i).2⟩
 
 end WindowFrameServing
-
-#print axioms WindowFrameServing.exists_entering_sideRejoin
 
 end Hilbert16.CleanRoom

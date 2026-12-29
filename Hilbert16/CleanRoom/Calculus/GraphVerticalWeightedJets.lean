@@ -1,12 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.GraphVerticalJetEstimate
-import Hilbert16.ImplicitRoots.FaaDiBruno
 import Hilbert16.ImplicitSymbols.Jets
+import Hilbert16.ImplicitRoots.FaaDiBruno
 /-! # Vertical derivatives with separate payments for the free inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -97,7 +95,5 @@ theorem graphVerticalJetNorm_le_weighted {d a : ℕ} {f : ComplexSpace d → ℂ
           (pow_le_pow_right₀ (le_max_left _ _) p.length_le)
       exact mul_le_mul_of_nonneg_right power M0
     _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-
-#print axioms graphVerticalJetNorm_le_weighted
 
 end Hilbert16.CleanRoom

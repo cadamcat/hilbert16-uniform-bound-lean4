@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Kernel
 import Hilbert16.BoxKernels.DampedMixed.Margins
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.BoxKernels.PowerNozero.ShortSys
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.MixLetter
 import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.BoxKernels.SimpleZero.MixedPath
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.MixedLayout
 /-!
 # Damped mixed letters of a linearized zero-exponent box: letter systems
 

@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdmittedCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestCorrectionLift
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPrefixLeading
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestReselection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZeroLimits
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSelectedCopy
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdmittedCorrection
 /-! # Exact corrected samples on the prescribed old chronology -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -124,7 +101,5 @@ theorem correct_prescribed_history {compare : SlotComparison source}
     exact add_eq_left.mpr (p.liftCorrection_addedFree _ added)
   · rw [exactPoint, dist_eq_norm, add_sub_cancel_left]
     exact p.norm_liftCorrection_le _
-
-#print axioms correct_prescribed_history
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

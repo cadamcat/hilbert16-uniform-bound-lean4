@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.RetainedBufferWeights
-import Hilbert16.CleanRoom.Calculus.SelectedAngularWindowReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
+import Hilbert16.CleanRoom.Calculus.AngularRooms
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 /-! # Band reads at anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -31,133 +11,6 @@ open Filter Set Hilbert16.Blueprint
 open scoped Topology
 
 variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-
-theorem JointGrowth.WindowServesStartsAt.bandReadAt {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ}
-    {power : ℝ} {near₀ : Set (ComplexSpace n)} {jets : ℕ} {K : PacketCore Tag F n b}
-    (background : K.background = C.background) (logarithm : K.logarithm = C.logarithm) {R W : PacketRequest m n k b}
-    (into : R.Refines W) {lead : ℝ} (reads : AngularSelectedWindowReadsLed K C power mark R W lead)
-    {side back : ℝ}
-    (families : JointGrowth.WindowServesStartsAt C mark order power near₀ jets W side back) :
-    ∀ {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {ι : Type} (A : ControlledPacketTests F b₁ R₁ ι),
-        side ≤ R₁.minimumSideWeight → (∀ j, R₁.maximumJoinEpsilon j ≤ W.maximumJoinEpsilon j / 4) → jets ≤ R₁.jetOrder →
-        jets ≤ R₁.taylorOrder → R₁.backstep < R.backstep → A.InAngularRooms →
-        (∀ i, TunedFreeRules (A.test i).path) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep)) →
-        ∀ inner : ℝ, inner < power → (∀ i, (A.test i).geometry.sidePower ≤ inner) →
-        ∀ {near : Set (ComplexSpace n)} (X : WindowFrameTrials C near order A), X.box ⊆ W.ordinary.larger ∩ near₀ →
-          ∃ (start : RateThreshold m) (M p : ℝ), CommonFar A start ∧ 0 < M ∧ 0 < p ∧
-          ∀ weight ε : ℝ, 0 < ε → ∃ far : RateThreshold m, CommonFar A far ∧
-            ∀ i, far.Ready (A.test i).path (X.point i).re →
-              ∀ step : ℝ, back ≤ step → X.LeadsBy start step i →
-              X.start i + lead < (X.point i).re →
-              ∃ r : RepresentativeAt (K.raw (X.sign i) ⟨(X.band i).castSucc, 0⟩)
-                  (mark (A.test i).path.freeLog (X.sign i) (X.band i)) (X.input i),
-                BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) (X.point i).re) r ∧
-                (((A.test i).geometry.room (X.sign i) (X.band i)).good (X.point i).re -
-                    ((A.test i).geometry.room (X.sign i) (X.band i)).collarWidth (X.point i).re <
-                      signedHeight (X.sign i) (X.point i) →
-                  BandSeam K R (ε * Real.exp (-weight * (A.test i).path.referenceLog (X.band i) (X.point i).re))
-                    (mark (A.test i).path.freeLog) r ∧ OwnSeam C K R M p (mark (A.test i).path.freeLog) r) := by
-  classical
-  have longer : R.backstep ≤ W.backstep := into.2.2.2.2.2.2.2.2.2.2.1
-  intro n₁ b₁ R₁ ι A weight joins jet taylor shorter angular tuned explicit inner less powers near X fit
-  obtain ⟨first, commonFirst, admits⟩ := families A weight (fun j => by linarith [joins j]) jet taylor
-    (shorter.trans_le longer) angular explicit inner less powers X (fit.trans inter_subset_right) (fit.trans inter_subset_left)
-  let κ := {i // X.ServedWith first back i}
-  obtain ⟨S, _, startS⟩ := admits κ Subtype.val fun a => a.property
-  let seed (a : κ) : PacketFlagEvaluation K (S.actual.test a) :=
-    Seed.onFrame background logarithm (S.seed a) ((S.seed a).lift true C.firstBand)
-  obtain ⟨M, p, M0, p0, final⟩ := reads S.actual seed S.angular S.taylor
-    (S.chartCarries (fun a => (explicit a.val).rulesTo)
-      fun a l => Hilbert16.CleanRoom.FreePath.monotoneOn_freeReferenceLog _ (explicit a.val).rulesTo.tuned.follows l)
-    (fun a => (S.lifts a).trans (congrArg mark (S.free_log a)).symm)
-  refine ⟨first, M, p, commonFirst, M0, p0, fun weight ε hε => ?_⟩
-  obtain ⟨late, commonLate, read⟩ := final weight ε hε
-  choose absorb commonAbsorb absorbs using fun j : Fin m =>
-    retainedBuffer_absorbs_exp_numerical S.actual j j le_rfl weight p0 (div_pos hε M0)
-  obtain ⟨small, commonSmall, use⟩ := exists_commonFar_finite S.actual absorb commonAbsorb
-  refine ⟨⟨first.comparisons ++ (late.comparisons ++ small.comparisons)⟩, fun e he => ?_,
-    fun i ready step le leads before => ?_⟩
-  · rcases List.mem_append.mp he with h | h
-    · exact commonFirst e h
-    · rcases List.mem_append.mp h with h | h
-      · exact commonLate e h
-      · exact commonSmall e h
-  have here : X.ServedWith first back i :=
-    WindowFrameTrials.ServedWith.of_leads (fun e he => ready e (List.mem_append_left _ he)) le leads
-  let a : κ := ⟨i, here⟩
-  have target := S.target_of_ready commonLate a fun e he =>
-    ready e (List.mem_append_right _ (List.mem_append_left _ he))
-  have tiny := (S.target_of_ready commonSmall a fun e he =>
-    ready e (List.mem_append_right _ (List.mem_append_right _ he))).2.2
-  have clear := S.clearPoint a
-  have startEq : (S.actual.test a).geometry.commonStart = X.start i := startS step le a leads
-  have leadOk : (S.actual.test a).workingAnchor - W.backstep + lead < (X.point i).re := by
-    rw [← (S.actual.test a).geometry_backstep, startEq]
-    exact before
-  obtain ⟨r, good, seam⟩ := read a (X.sign i) (X.band i) (X.point i) clear leadOk target
-  have place : (S.actual.test a).input (X.point i) = X.input i := S.input_point a
-  have lifts : (S.seed a).lift = mark (A.test i).path.freeLog := S.lifts a
-  have usable : X.point i ∈ ((S.actual.test a).geometry.room (X.sign i) (X.band i)).domain := (S.usable a).1
-  have logs : (fun l => (S.actual.test a).path.referenceLog (F.freeNode l) (X.point i).re) =
-      fun l => (A.test i).path.referenceLog (F.freeNode l) (X.point i).re := funext fun l => S.logarithm_eq a _
-  have own : (S.actual.test a).path.referenceLog (X.band i) (X.point i).re =
-      (A.test i).path.referenceLog (X.band i) (X.point i).re := S.logarithm_eq a _
-  -- the owning scale pays every power of the reference scale
-  have error : M * Real.exp (-p * (((S.actual.test a).geometry.determination (X.sign i) (X.band i)).scale (X.band i)
-      (X.point i)).re) ≤ ε * Real.exp (-weight * (A.test i).path.referenceLog (X.band i) (X.point i).re) := by
-    have h := absorbs (X.band i) a (X.sign i) (X.band i) (X.point i) le_rfl usable (use _ _ _ tiny)
-    rw [own, le_div_iff₀ M0] at h
-    rw [neg_mul weight, Real.exp_neg, ← div_eq_mul_inv, le_div_iff₀ (Real.exp_pos _)]
-    calc
-      _ = Real.exp (weight * (A.test i).path.referenceLog (X.band i) (X.point i).re) *
-          Real.exp (-p * (((S.actual.test a).geometry.determination (X.sign i) (X.band i)).scale (X.band i)
-            (X.point i)).re) * M := by ring
-      _ ≤ ε := h
-  -- the own scale is the exponential of the own logarithm of the chart
-  have ownSeam : BandSeam K R (M * Real.exp (-p * (((S.actual.test a).geometry.determination (X.sign i) (X.band i)).scale
-      (X.band i) (X.point i)).re)) (seed a).lift r → OwnSeam C K R M p (seed a).lift r := by
-    intro h f
-    obtain ⟨V, r₁, openV, hz, tag, value⟩ := ((S.seed a).logarithm (X.sign i) (X.band i) (X.band i)).locally_represented
-      (X.point i) usable
-    obtain ⟨dom, jets⟩ := value (X.point i) ⟨hz, usable⟩
-    have same : f.value = ((S.actual.test a).geometry.determination (X.sign i) (X.band i)).logarithm (X.band i) (X.point i) := by
-      have h := (jets []).symm.trans ((S.seed a).logarithm_identity (X.sign i) (X.band i) (X.band i) (X.point i) usable)
-      refine Eq.trans ?_ h
-      exact (C.logarithm (X.sign i) (X.band i) (X.band i)).overlap f.representative r₁ (f.same_lift.trans
-        (tag.trans ((S.seed a).logarithm_lift (X.sign i) (X.band i) (X.band i))).symm) ⟨f.contains, dom⟩
-    have scale : Complex.exp f.value =
-        ((S.actual.test a).geometry.determination (X.sign i) (X.band i)).scale (X.band i) (X.point i) := by rw [same]; rfl
-    rw [scale]
-    refine ⟨?_, h⟩
-    have L := (S.actual.test a).geometry.reference_positive (X.sign i) (X.band i) (X.band i) (X.point i).re usable.1
-    refine le_trans ?_ ((S.actual.test a).geometry.retained_buffer (X.sign i) (X.band i) (X.band i) (X.point i) le_rfl usable)
-    exact div_nonneg (Real.exp_pos _).le (pow_nonneg (by linarith) _)
-  -- move the read to the reference member
-  have moved : ∀ (t : Bool → Fin m → Tag) (Y : ComplexSpace (n + k)), t = mark (A.test i).path.freeLog → Y = X.input i →
-      ∀ r : RepresentativeAt (K.raw (X.sign i) ⟨(X.band i).castSucc, 0⟩) (t (X.sign i) (X.band i)) Y,
-        BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) (X.point i).re) r →
-        (((A.test i).geometry.room (X.sign i) (X.band i)).good (X.point i).re -
-            ((A.test i).geometry.room (X.sign i) (X.band i)).collarWidth (X.point i).re <
-              signedHeight (X.sign i) (X.point i) →
-          BandSeam K R (ε * Real.exp (-weight * (A.test i).path.referenceLog (X.band i) (X.point i).re)) t r ∧
-            OwnSeam C K R M p t r) →
-        ∃ r : RepresentativeAt (K.raw (X.sign i) ⟨(X.band i).castSucc, 0⟩)
-            (mark (A.test i).path.freeLog (X.sign i) (X.band i)) (X.input i),
-          BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) (X.point i).re) r ∧
-          (((A.test i).geometry.room (X.sign i) (X.band i)).good (X.point i).re -
-              ((A.test i).geometry.room (X.sign i) (X.band i)).collarWidth (X.point i).re <
-                signedHeight (X.sign i) (X.point i) →
-            BandSeam K R (ε * Real.exp (-weight * (A.test i).path.referenceLog (X.band i) (X.point i).re))
-              (mark (A.test i).path.freeLog) r ∧ OwnSeam C K R M p (mark (A.test i).path.freeLog) r) := by
-    rintro _ _ rfl rfl r h₁ h₂
-    exact ⟨r, h₁, h₂⟩
-  have good' : BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) (X.point i).re) r := by
-    rw [← logs]
-    exact good
-  exact moved (seed a).lift _ lifts place r good' fun high =>
-    ⟨BandSeam.weaken (seam (S.above a _ high)) error, ownSeam (seam (S.above a _ high))⟩
-
 
 def JointWindowBandReadsIn (C : PacketCore Tag F n b) (mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag) (order : ℕ) (power : ℝ)
     (K : Fin s → PacketCore Tag F n b) (R : PacketRequest m n k b) (side back : ℝ) (join : Fin m → ℝ) (jets : ℕ)
@@ -280,8 +133,5 @@ theorem JointGrowth.WindowServesRequestAt.bandReads_at {mark : (ℂ → Fin k �
     obtain ⟨r, good, seam⟩ := read e i (use (some e) _ _ ready) step ((sumLe back0 e).trans le')
       ((leads.weaken fun e he => List.mem_append_right _ he).mono (useStart e)) (by linarith)
     exact ⟨r, good.weaken (Mle e), fun high => ⟨(seam high).1, (seam high).2.weaken (M0 e).le (Mle e) (slower e)⟩⟩
-
-#print axioms JointGrowth.WindowServesStartsAt.bandReadAt
-#print axioms JointGrowth.WindowServesRequestAt.bandReads_at
 
 end Hilbert16.CleanRoom

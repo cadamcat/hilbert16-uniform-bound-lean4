@@ -1,40 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
+import Hilbert16.ScalarSubdivision.ResonantWeighting
 import Hilbert16.RegularSubdivision.Init.InitialScalarCover
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
 import Hilbert16.RegularSubdivision.WSplit.RegularPoles
 import Hilbert16.RegularSubdivision.WSplit.WeightedBandBase
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientStrata
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalPoleRational
-import Hilbert16.ScalarSubdivision.PhysicalScalarData
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedInverseClockDomains
-import Hilbert16.ScalarSubdivision.RationalClockCoefficientDefinability
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ReclockedRationalData
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Rational band data of a weighted pole-band piece
 
 A prepared pole-band piece is the prepared clock piece of a nearest-center

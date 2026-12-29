@@ -1,10 +1,5 @@
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Complex.Liouville
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
 import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.Pending.ClusterEstimatePieces
 import Hilbert16.MixedLayers.Pending.NormalizedCircle

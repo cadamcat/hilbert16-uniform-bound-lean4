@@ -1,26 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PreparedChartMarkedRecut
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
 /-! # The finite plan classes on an ordinary product restriction
 
 Cut the demanded room before choosing the earlier class. The room
@@ -30,7 +10,6 @@ its ordinary room is cut once more.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,223–241,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -84,10 +63,5 @@ theorem DatumReceipts.on_product (data : DatumReceipts ctx) :
     fullForwardData_restrictedData D ctx regime full⟩
   intro history label refined
   exact D.toLabelGrowth (growth history label refined)
-
-#print axioms ScheduledPlanClasses.on_product
-#print axioms ScheduledHalfInputs.on_product
-#print axioms product_plan_inputs
-#print axioms DatumReceipts.on_product
 
 end Hilbert16.CleanRoom.JointGrowth

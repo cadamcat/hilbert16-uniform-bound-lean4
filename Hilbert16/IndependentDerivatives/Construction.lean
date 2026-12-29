@@ -1,64 +1,17 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.EvalSpec
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailTransport
+import Hilbert16.IndependentDerivatives.RootHeldWithZeros
 import Hilbert16.IndependentDerivatives.Pending.DerivBoundsTransport
-import Hilbert16.IndependentDerivatives.Pending.DerivEvaluate
-import Hilbert16.IndependentDerivatives.Pending.DerivGrowthTransport
+import Hilbert16.IndependentDerivatives.SourceControls.TailTransport
 import Hilbert16.IndependentDerivatives.Pending.DerivRoomFit
 import Hilbert16.IndependentDerivatives.Pending.DerivativeCore
-import Hilbert16.IndependentDerivatives.Pending.DifferentiatedPositive
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.FringeTailHeldEntries
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.Pending.RootTailShape
-import Hilbert16.IndependentDerivatives.RootHeldWithZeros
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWindow
+import Hilbert16.IndependentDerivatives.Pending.DerivEvaluate
+import Hilbert16.IndependentDerivatives.Pending.DerivGrowthTransport
+import Hilbert16.IndependentDerivatives.Pending.DifferentiatedPositive
+import Hilbert16.IndependentDerivatives.Pending.FringeTailHeldEntries
+import Hilbert16.IndependentDerivatives.Pending.RootTailShape
 import Hilbert16.IndependentDerivatives.SourceControls.RootBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailTransport
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PreparationRooms.Kept
 import Hilbert16.PreparationRooms.Pending.OfItemwise
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Independent derivatives of packets
 
@@ -308,40 +261,6 @@ private theorem derivativeEvaluationMap_exists_with_sources (C : PacketCore Tag 
       fun R O h T E c => ⟨(hspec.2.2.2.2 R O h T E c).1, hcutLift R O h T E c⟩,
       derivativeEvaluation_covers hm T' core hcut ev hspec hdom stable⟩⟩
 
-/-- The loose evaluation map of the derivative core: a request is prepared by the
-demand of the derivative tail (the slot-extended words, the mixed fibers and the
-symbols' demands); the derivative raws are evaluated by the derivative tail and
-everything else by the packet's evaluation; growth and differentiated bounds are
-transported from the tail's request-level growth and tail bounds (transitions back
-to uniform transitions of the core). The derivative tail keeps the factors
-of the sources used in its product rule.
-Source: 04-calculus.tex:95–127,245–313,356–402,407–429. -/
-theorem derivativeEvaluationMap_exists (C : PacketCore Tag F n b) (D : PacketData C)
-    (hm : 0 < m) (slot : ComplexDerivativeSlot (n + k))
-    (T' : PacketTailCore C D ⟨0, hm⟩ 0
-      (fun sign => liftedIndependentJet (C.raw sign (rootLabel hm)) [slot]))
-    (core : PacketCore Tag F n b) (htree : core.tree = T'.atlas.tree)
-    (hraw : core.raw = T'.atlas.raw) (hbatlas : core.backgroundAtlas = C.backgroundAtlas)
-    (hbackground : core.background = C.background) (hlog : core.logarithm = C.logarithm)
-    (hfirst : core.firstBand = C.firstBand) (hcut : core.Cutoff = C.Cutoff)
-    (hcutoff : HEq core.cutoff C.cutoff) (theta : PacketRequest m n k b → ℝ)
-    (hcontrols : SourceTruncatedTailFactorTransport T' theta) (stable : TailBackstepStable T')
-    (hfringe : FringeCovered hm T') (hfit : PreparationRoomFit C core (rootPrepare hm T'))
-    (hkept : PreparationKeepsFittedRoomsIn core (rootPrepare hm T'))
-    (hheld : PreparationKeepsHeld C (rootPrepare hm T'))
-    (hshape : ∀ L L' : PacketRequest m n k b, L.SameGrowthShape L' →
-      (∀ K, derivGrowthConst hm T' L K = derivGrowthConst hm T' L' K) ∧
-        (rootPrepare hm T' L).SameGrowthShape (rootPrepare hm T' L')) :
-    ∃ M : LooseEvaluationMap C core, M.prepare = rootPrepare hm T' ∧
-      SourceBoundsTransport M.prepare M.refines M.evaluateOn M.sideNeed ∧
-      ∀ R T E c, (M.evaluate R T E).cutoffDomain c = E.cutoffDomain (cast hcut c) ∧
-        ∀ word z, ((M.evaluate R T E).cutoff c).jet word z =
-          (E.cutoff (cast hcut c)).jet word z := by
-  obtain ⟨M, hprep, hbounds, hcutoffEval, _⟩ :=
-    derivativeEvaluationMap_exists_with_sources C D hm slot T' core htree hraw hbatlas hbackground
-      hlog hfirst hcut hcutoff theta hcontrols stable hfringe hfit hkept hheld hshape
-  exact ⟨M, hprep, hbounds, hcutoffEval⟩
-
 /-- The finite preparation of the differentiated root tail keeps the held
 demands, with the fixed zero items of the packet.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:95–127,280–304,356–402. -/
@@ -354,13 +273,6 @@ def DerivativeTailHeld {C : PacketCore Tag F n b} (D : PacketData C) (S : Owning
       (fun q (_ : (⟨0, hm⟩ : Fin m) ≤ q) => S q slot)),
     (derivativeTailCoreOf (packetTailCoreOfBase C D hm) slot
       (fun q (_ : (⟨0, hm⟩ : Fin m) ≤ q) => S q slot) reachable control).HeldWithZeros
-
-/-- A packet core has a first band, so there is no packet without bands. -/
-theorem derivativeConstruction_noBands (C : PacketCore Tag F n b) (D : PacketData C)
-    (S : OwningDerivativeSymbols C) (slot : ComplexDerivativeSlot (n + k)) (hm : m = 0) :
-    Nonempty (DerivativeConstruction C S slot) := by
-  subst hm
-  exact C.firstBand.elim0
 
 /-- At the first band all symbols participate in the finite product rule.
 Source: 04-calculus.tex:356–402. -/
@@ -483,34 +395,5 @@ theorem derivativeConstruction_exists_with_sources (C : PacketCore Tag F n b) (D
   change core.raw sign α = _
   rw [hraw]
   exact derivativeTail_mixed C D hm S slot sign α
-
-/-- The derivative construction retains the root tail that determines its core.
-Source: 04-calculus.tex:95–127,356–402. The differentiated symbols retain the source bounds
-at this slot and the same finite formulas on a longer backward interval,
-03-separation.tex:1380–1392 and 04-calculus.tex:46–77,356–402,407–429. -/
-theorem derivativeConstruction_exists_captured (C : PacketCore Tag F n b) (D : PacketData C)
-    (S : OwningDerivativeSymbols C)
-    (slot : ComplexDerivativeSlot (n + k))
-    (hsource : ∀ q, ∃ theta : PacketRequest m n k b → ℝ, (∀ R, 0 < theta R) ∧
-      Hilbert16.IndependentDerivatives.OwningSymbolFactorTransport (S q slot) theta ∧
-      Hilbert16.IndependentDerivatives.SymbolBackstepStable (S q slot))
-    (hheld : DerivativeTailHeld D S slot) :
-    ∃ K : DerivativeConstruction C S slot, DerivativeCoreCaptured D slot K.core := by
-  obtain ⟨K, hK⟩ := derivativeConstruction_exists_with_sources C D S slot hsource hheld
-  exact ⟨K, hK.coreCaptured⟩
-
-/-- A derivative construction exists for each fixed independent slot.
-Source: `04-calculus.tex:356–402`. The differentiated symbols retain the source bounds
-at this slot and the same finite formulas on a longer backward interval,
-03-separation.tex:1380–1392 and 04-calculus.tex:46–77,356–402,407–429. -/
-theorem derivativeConstruction_exists (C : PacketCore Tag F n b) (D : PacketData C)
-    (S : OwningDerivativeSymbols C) (slot : ComplexDerivativeSlot (n + k))
-    (hsource : ∀ q, ∃ theta : PacketRequest m n k b → ℝ, (∀ R, 0 < theta R) ∧
-      Hilbert16.IndependentDerivatives.OwningSymbolFactorTransport (S q slot) theta ∧
-      Hilbert16.IndependentDerivatives.SymbolBackstepStable (S q slot))
-    (hheld : DerivativeTailHeld D S slot) :
-    Nonempty (DerivativeConstruction C S slot) := by
-  obtain ⟨K, _⟩ := derivativeConstruction_exists_captured C D S slot hsource hheld
-  exact ⟨K⟩
 
 end Hilbert16.IndependentDerivatives

@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.TerminalModels.ComplexActionProfiles
 /-!
 # Residual layer field: `lyValue_zero_layers`
 -/

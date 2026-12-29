@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 /-! # A finite chain rule bound linear in the outer error -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,7 +46,5 @@ theorem scheduled_compose_jets
     _ ≤ (count * D ^ order + 1) * C := by
       rw [add_mul, one_mul, mul_comm C, ← mul_assoc]
       exact le_add_of_nonneg_right hC
-
-#print axioms scheduled_compose_jets
 
 end Hilbert16.CleanRoom

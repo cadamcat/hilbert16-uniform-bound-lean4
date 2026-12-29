@@ -37,7 +37,4 @@ theorem signedState_fderiv_ne_zero {φ : Plane → Plane} {x : Plane}
   have himage : (signedShearLinear σ (deriv c (φ x).1) (L v)).2 = 1 := congrArg Prod.snd hv
   linarith
 
-#print axioms positive_of_interior_nonneg_of_fderiv_ne_zero
-#print axioms signedState_fderiv_ne_zero
-
 end Hilbert16.ScalarSubdivision

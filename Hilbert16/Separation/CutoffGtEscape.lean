@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffGtEngine
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
 import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.Separation.CutoffGtEngine
 /-!
 Escape of cutoff sources whose leading child lies beyond the outer index, and
 the assembled escape of every supported source against the proxy barrier.
@@ -280,6 +264,3 @@ theorem exists_supportedSource_escape_barrier (G : CoupledFamily A E p ell)
     exact hjoin i sign q t ht hmech z hz h₁.1 hnonzero
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_cutoffSource_escape_barrier_leading_gt
-#print axioms Hilbert16.Separation.exists_supportedSource_escape_barrier

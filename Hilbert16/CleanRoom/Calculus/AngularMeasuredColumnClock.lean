@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredRectanglePayment
 import Hilbert16.CleanRoom.Calculus.AngularRectangleClockMeasured
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberColumnTransfer
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
 import Hilbert16.CleanRoom.Calculus.TerminalRectangleTransferClock
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.RectangleFrontier
-import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedHeights
 /-! # The measured rectangle on real columns
 
 The strip weight uses the precision of the critical sources. The
@@ -34,7 +9,6 @@ are preserved.
 Source: 03-separation.tex:959–1053,1363–1389.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -277,8 +251,5 @@ theorem exists_dependent_precedingFringe_measured_real_column_transfer_clockWith
     ring
   rw [hexponent] at hbound
   exact hbound
-
-#print axioms exists_dependent_precedingFringe_paid_measured_transfer_clockWithin
-#print axioms exists_dependent_precedingFringe_measured_real_column_transfer_clockWithin
 
 end Hilbert16.CleanRoom

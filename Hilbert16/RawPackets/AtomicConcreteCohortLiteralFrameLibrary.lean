@@ -1,39 +1,15 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.NumericalColumn.ChartFrameLibraryJoinLiteral
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryJoin
-import Hilbert16.Blueprint.Pending.ChartFrameLibrarySeeds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicCohortFrameLibrary
-import Hilbert16.RawPackets.AtomicFrameCohort
 import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.Blueprint.NumericalColumn.ChartFrameLibraryJoinLiteral
 /-! # Libraries retaining the literal preparation of their original members
 
 Source: `03-separation.tex:78–112,149–204`;
 `04-calculus.tex:90–158,280–313`; `11-counting.tex:838–871`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.RawPacketCovers

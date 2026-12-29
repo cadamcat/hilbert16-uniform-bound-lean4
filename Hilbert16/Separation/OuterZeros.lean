@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrier
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.VerticalZeros
+import Hilbert16.Separation.InnerBarrier
 /-!
 The actual corrected barrier is positive at the preserved outer good
 contour and negative near the original side. Its vertical zeros can
@@ -260,9 +245,3 @@ theorem exists_inward_coupled_corrections_with_outer_zeros
     hgoodPositive.1 hgerm
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_zero_mem_Ioo_of_pos_of_eventually_neg_between
-#print axioms Hilbert16.Separation.height_mem_outer_interior_of_ge_good
-#print axioms Hilbert16.Separation.exists_coupled_outer_vertical_zero
-
-#print axioms Hilbert16.Separation.exists_inward_coupled_corrections_with_outer_zeros

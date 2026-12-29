@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.Pending.GoodSlopeOfPhase
 import Hilbert16.Separation.RateDefects
 /-! # A small slope for the good contour
@@ -11,7 +9,6 @@ lower bound on the vertical derivative.
 Source: `02-flags.tex:355–364,581–597`, `03-separation.tex:270–294`,
 `04-calculus.tex:101–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -105,7 +102,5 @@ theorem fringeSlope (past : (G.room s j).start < u) (accurate : G.error.value u 
   apply (mul_le_mul_iff_left₀ r0).mp
   change |a| * r ≤ _
   linarith [mul_le_mul_of_nonneg_left vert (abs_nonneg a)]
-
-#print axioms fringeSlope
 
 end Hilbert16.CleanRoom.Route

@@ -1,11 +1,5 @@
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.NeighborBox
 import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Profile jets from bounds on the profile box -/
 
 noncomputable section

@@ -1,17 +1,11 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
+import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 /-! # Finite plans from chosen truncations
 
 A working request with its truncations is a plan of every request which it pays.
 Source: `03-separation.tex:91–98,132–147`; `04-calculus.tex:46–57,141–158,280–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -37,7 +31,5 @@ def WorkingCuts.plan (cuts : WorkingCuts K W) (paid : PaysFiniteRequest R W) : P
   backgroundTruncation := cuts.backgroundTruncation
   backgroundTruncation_terms := cuts.backgroundTruncation_terms
   background_child_use := cuts.background_child_use
-
-#print axioms WorkingCuts.plan
 
 end Hilbert16.CleanRoom.JointGrowth

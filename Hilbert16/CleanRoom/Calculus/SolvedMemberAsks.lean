@@ -1,26 +1,10 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
+import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
 import Hilbert16.CleanRoom.Calculus.SolvedMemberItems
 import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedMemberSteps
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.Retest.PrefixSupport
 /-! # Where the old members ask the steps which the nodes of one member read
 
 The old items of a new member ask, at the old member of the same index, the transitions of the main source of their transition items
@@ -30,7 +14,6 @@ for the tail requests of the context member, with those at the zero prefix at bu
 request of kept items then asks every step which the nodes of the member read.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306,494–537,1009–1093`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -206,8 +189,5 @@ theorem member_asks {W : Fin v → PacketRequest m (n + q) k (Fin.append b u)}
         exact ⟨Fin.le_def.mpr (Nat.lt_succ_iff.mp atBand), read.2⟩
 
 end Asks
-
-#print axioms symbolTransitions_tail
-#print axioms member_asks
 
 end Hilbert16.CleanRoom.Series

@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.InnerSourceCosines
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.Pending.InnerSourceCosineCollar
-import Hilbert16.Separation.PrecedingTubeAdmissible
 import Hilbert16.Separation.RectangleLaterCutoffLogs
-import Hilbert16.Separation.SecondaryCosine
+import Hilbert16.Separation.Pending.InnerSourceCosineCollar
 import Hilbert16.Separation.SmallReferenceTaylor
 /-!
 Small-reference cutoff sources pay the preceding rectangle scale.
@@ -313,8 +298,3 @@ theorem exists_small_reference_cutoffSource_preceding_proxy_bound
     _ ≤ _ := hsource
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_half_exp_gap_ge_one_add_polylog_bound
-#print axioms Hilbert16.Separation.exists_rate_ratio_half_gap_threshold
-#print axioms Hilbert16.Separation.exists_small_reference_cutoffSource_reference_bound
-#print axioms Hilbert16.Separation.exists_small_reference_cutoffSource_preceding_proxy_bound

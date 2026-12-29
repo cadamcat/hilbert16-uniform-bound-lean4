@@ -1,49 +1,15 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.SourceRetention
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
 import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.GrowthLabels
+import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
 import Hilbert16.OwningSymbols.LiftedConstants
+import Hilbert16.IndependentDerivatives.SourceControls.SourceRetention
+import Hilbert16.OwningSymbols.GrowthLabels
 import Hilbert16.OwningSymbols.Pending.SourceLossCut
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OrdinaryArithmetic
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The background exponential on the last band
 
@@ -366,14 +332,6 @@ private def listSum (C : PacketCore Tag F n b) (p : Fin m) (l : Fin m) (sign : B
     List (LeafCoef C p l sign) → LeafCoef C p l sign
   | [] => zero C p l sign
   | X :: Xs => add X (listSum C p l sign Xs)
-
-private theorem listSum_ord_domain :
-    ∀ (Xs : List (LeafCoef C p l sign)) (x : ComplexSpace n),
-      (∀ X ∈ Xs, x ∈ X.ord.domain) → x ∈ (listSum C p l sign Xs).ord.domain
-  | [], _, _ => Set.mem_univ _
-  | X :: Xs, x, h =>
-    ⟨h X List.mem_cons_self,
-      listSum_ord_domain Xs x (fun Y hY => h Y (List.mem_cons_of_mem _ hY))⟩
 
 private theorem listSum_ord_value :
     ∀ (Xs : List (LeafCoef C p l sign)) (x : ComplexSpace n),
@@ -1059,13 +1017,6 @@ private theorem packetRequest_eq_of_data {A B : PacketRequest m n k b}
 private def labelLeafCoord (p : Fin m) (α : PacketLabel m) : ℝ :=
   if h : p.val < α.1.val then α.2 ⟨p.val, h⟩ else 0
 
-private lemma labelLeafCoord_leaf (p : Fin m) (ν : Space m) :
-    labelLeafCoord p (PacketLabel.leaf m ν) = ν p := by
-  unfold labelLeafCoord
-  have hlt : p.val < (PacketLabel.leaf m ν).1.val := p.isLt
-  rw [dite_eq_left hlt]
-  rfl
-
 private def deeperTransition (t : TransitionRequest m) : TransitionRequest m :=
   { t with budget := t.budget + 1 }
 
@@ -1197,13 +1148,6 @@ private theorem lastExpRadius_le_of_refines (C : PacketCore Tag F n b) (p l : Fi
   intro a ha
   obtain ⟨sb, hsb, rfl⟩ := List.mem_map.mp ha
   exact lastExpRadius_le_of_mem C p l R (lastExpAtoms_subset_of_refines C p l h sb hsb)
-
-private theorem lastExpDemand_refines (C : PacketCore Tag F n b) (p l : Fin m)
-    (R : PacketRequest m n k b) : R.Refines (lastExpDemand C p l R) := by
-  refine ⟨Finset.subset_union_left, subset_rfl, subset_rfl,
-    fun u hu => List.mem_append_left _ hu, le_rfl, fun _ => le_rfl,
-    fun t ht => List.mem_append_left _ ht, subset_rfl, le_rfl, le_rfl, le_rfl,
-    Set.inter_subset_left, Set.inter_subset_left, fun _ h => h⟩
 
 private theorem lastExpDemand_guarded (C : PacketCore Tag F n b) (p l : Fin m)
     (R : PacketRequest m n k b) (hG : TailUsesGuarded R) :
@@ -2217,7 +2161,6 @@ private theorem lastExpDemand_floor (C : PacketCore Tag F n b) (p l : Fin m) :
     · show W ⊆ E.ordinary.smaller ∩ Metric.ball (germPoint b) (lastExpRadius C p l E)
       exact Set.subset_inter hW ((hWV.trans hVb).trans (Metric.ball_subset_ball hr0))
 
-
 /-!
 ## Section 5b: Evaluation of the last-band exponential tail
 -/
@@ -2248,17 +2191,6 @@ private lemma repValue_jet_of_representative {d : ℕ} (g : LiftedFunction Tag d
     simp only [repValue, dite_eq_left hne]
   rw [hfun]
   exact representative_jet_eq g hne.some r word
-
-private lemma packetRegion_subset_domain {W : PacketRequest m n k b}
-    (T : PacketTest F n b W) (sign : Bool) (j : Fin m) (region : PacketRegion) :
-    (match region with
-      | .band => (T.geometry.room sign j).domain
-      | .collar => (T.geometry.room sign j).collar
-      | .fringe => (T.geometry.room sign j).fringe) ⊆ (T.geometry.room sign j).domain := by
-  cases region with
-  | band => intro z hz; exact hz
-  | collar => intro z hz; exact hz.1
-  | fringe => intro z hz; exact hz.1
 
 private lemma complexIndependentJet_const_zero
     (word : List (ComplexDerivativeSlot (n + k))) (x : ComplexSpace (n + k)) :
@@ -2420,21 +2352,6 @@ private lemma lastExpEvalDomain_leaf_of_zero_before (C : PacketCore Tag F n b) (
   rw [ite_eq_right hne, dite_eq_left h2]
   rfl
 
-private lemma lastExpEvalDomain_leaf_of_not_zero_before (C : PacketCore Tag F n b) (p l : Fin m)
-    {W : PacketRequest m n k b} {T : PacketTest F n b W} (E : PacketEvaluation C T)
-    (sign : Bool) (ν : Space m) (h : ¬ ∀ (j : Fin m), j.val < p.val → ν j = 0) :
-    lastExpEvalDomain C p l E sign (PacketLabel.leaf m ν) = Set.univ := by
-  have hne : PacketLabel.leaf m ν ≠ ⟨p.castSucc, (0 : Space p.val)⟩ := by
-    intro heq
-    have : m = p.val := congrArg (fun x : PacketLabel m => x.1.val) heq
-    exact Nat.ne_of_gt p.isLt this
-  have h2 : ¬ ((PacketLabel.leaf m ν).1.val = m ∧
-      ∀ (j : Fin (PacketLabel.leaf m ν).1.val), j.val < p.val → (PacketLabel.leaf m ν).2 j = 0) := by
-    rintro ⟨_, hzero⟩
-    exact h fun j hj => hzero ⟨j.val, j.isLt⟩ hj
-  unfold lastExpEvalDomain
-  rw [ite_eq_right hne, dite_eq_right h2]
-
 private lemma leafCoefDomain_open (C : PacketCore Tag F n b) (p l : Fin m)
     {W : PacketRequest m n k b} {T : PacketTest F n b W} (E : PacketEvaluation C T)
     (sign : Bool) (X : LeafCoef C p l sign) : IsOpen (leafCoefDomain C p l E sign X) := by
@@ -2509,42 +2426,6 @@ private lemma lastExpEvalRaw_band_other_jet (C : PacketCore Tag F n b) (p l : Fi
     exact Nat.ne_of_lt j.isLt hm
   unfold lastExpEvalRaw
   rw [dite_eq_right h, dite_eq_right h2]
-  rfl
-
-private lemma lastExpEvalRaw_leaf_jet_of_zero_before (C : PacketCore Tag F n b) (p l : Fin m)
-    {W : PacketRequest m n k b} {T : PacketTest F n b W} (E : PacketEvaluation C T)
-    (sign : Bool) (ν : Space m) (h : ∀ (j : Fin m), j.val < p.val → ν j = 0)
-    (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    (lastExpEvalRaw C p l E sign (PacketLabel.leaf m ν)).jet word z =
-      complexIndependentJet word
-        (fun y => ((lastExpSeries C p l sign).coef (ν p)).ord.value (ordinaryProjection y))
-        (T.input z) := by
-  have hne : PacketLabel.leaf m ν ≠ ⟨p.castSucc, (0 : Space p.val)⟩ := by
-    intro heq
-    have : m = p.val := congrArg (fun x : PacketLabel m => x.1.val) heq
-    exact Nat.ne_of_gt p.isLt this
-  have h2 : (PacketLabel.leaf m ν).1.val = m ∧
-      ∀ (j : Fin (PacketLabel.leaf m ν).1.val), j.val < p.val → (PacketLabel.leaf m ν).2 j = 0 :=
-    ⟨rfl, fun j hj => h ⟨j.val, j.isLt⟩ hj⟩
-  unfold lastExpEvalRaw
-  rw [dite_eq_right hne, dite_eq_left h2]
-  rfl
-
-private lemma lastExpEvalRaw_leaf_jet_of_not_zero_before (C : PacketCore Tag F n b) (p l : Fin m)
-    {W : PacketRequest m n k b} {T : PacketTest F n b W} (E : PacketEvaluation C T)
-    (sign : Bool) (ν : Space m) (h : ¬ ∀ (j : Fin m), j.val < p.val → ν j = 0)
-    (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    (lastExpEvalRaw C p l E sign (PacketLabel.leaf m ν)).jet word z = 0 := by
-  have hne : PacketLabel.leaf m ν ≠ ⟨p.castSucc, (0 : Space p.val)⟩ := by
-    intro heq
-    have : m = p.val := congrArg (fun x : PacketLabel m => x.1.val) heq
-    exact Nat.ne_of_gt p.isLt this
-  have h2 : ¬ ((PacketLabel.leaf m ν).1.val = m ∧
-      ∀ (j : Fin (PacketLabel.leaf m ν).1.val), j.val < p.val → (PacketLabel.leaf m ν).2 j = 0) := by
-    rintro ⟨_, hzero⟩
-    exact h fun j hj => hzero ⟨j.val, j.isLt⟩ hj
-  unfold lastExpEvalRaw
-  rw [dite_eq_right hne, dite_eq_right h2]
   rfl
 
 private lemma lastExpEvalRaw_lift (C : PacketCore Tag F n b) (p l : Fin m)
@@ -5240,35 +5121,6 @@ private lemma lastExpLeaf_uniform_lossOffset (C : PacketCore Tag F n b) (p l : F
   refine ⟨lossOffset, hlossOffset0, fun sign' α hα word hw i j sign z hz => ?_⟩
   exact h_all (sign', α) (Finset.mem_toList.mpr hα) word hw i j sign z hz
 
-private lemma entering_collar_belowSide {P : FreePath F} (G : AngularGeometry P)
-    {sign : Bool} {j : Fin m} (hj : 0 < j.val) {z : ℂ}
-    (hzc : z ∈ (G.room sign ⟨j.val - 1, by omega⟩).collar)
-    (hzd : z ∈ (G.room sign j).domain) :
-    z ∈ (G.room sign j).belowSide := by
-  let j₀ : Fin m := ⟨j.val - 1, by omega⟩
-  have hj₀_lt : j₀.val + 1 < m := by
-    show j.val - 1 + 1 < m
-    omega
-  have hj_eq : (⟨j₀.val + 1, hj₀_lt⟩ : Fin m) = j :=
-    Fin.ext (by show j.val - 1 + 1 = j.val; omega)
-  have hu₀ : (G.room sign j₀).start < z.re := hzc.1.1
-  have huj : (G.room sign j).start < z.re := hzd.1
-  have hcommon : G.commonStart < z.re := by
-    rw [← G.common_start sign j]
-    exact huj
-  have hsh_collar : signedHeight sign z <
-      (G.room sign j₀).good z.re + (G.room sign j₀).collarWidth z.re := by
-    have := (abs_lt.mp hzc.2).2
-    linarith
-  have hord₀ := ((G.room sign j₀).ordered z.re hu₀).2.1
-  have hsidepos₀ := (G.room sign j₀).side_positive z.re hu₀
-  have hnested := G.contours_nested sign j₀ hj₀_lt z.re hcommon
-  rw [hj_eq] at hnested
-  have hordj := ((G.room sign j).ordered z.re huj).2.1
-  have hcolposj := (G.room sign j).collar_positive z.re huj
-  have hsideposj := (G.room sign j).side_positive z.re huj
-  exact ⟨hzd, by linarith⟩
-
 private theorem expBackground_loss_point (C : PacketCore Tag F n b) (p l : Fin m)
     {W : PacketRequest m n k b} {ι : Type}
     (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
@@ -5610,17 +5462,6 @@ private theorem lastExpLabelBounds_with_source_controls (C : PacketCore Tag F n 
       fun z hz => active z
       ((A.test a).ownerRegion_onTail_subset
         (lastExpEval C p hp0 hlast l R W hW (A.test a) (E a)).room sign j .band hz.1.1.1).1 hz.1.1.2.2 hz.2⟩
-
-private theorem lastExpLabelBounds (C : PacketCore Tag F n b) (p : Fin m) (hp0 : 0 < p.val)
-    (hlast : p.val + 1 = m) (l : Fin m) (R : PacketRequest m n k b)
-    (W : PacketRequest m n k b) (hW : (lastExpDemand C p l R).Refines W)
-    (ι : Type) (A : ControlledPacketTests F b W ι)
-    (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E)
-    (K : ℝ) (hK : PacketLabelGrowth A E (lastExpDemand C p l R) K) :
-    Nonempty (TailLabelBoundsOn (tailRequested p 0 R) (lastExpAtlas C p hp0 hlast l) A E B
-      (fun a => lastExpEval C p hp0 hlast l R W hW (A.test a) (E a))) := by
-  obtain ⟨LB, _⟩ := lastExpLabelBounds_with_source_controls C p hp0 hlast l R W hW ι A E B K hK
-  exact ⟨LB⟩
 
 /-! ## Section 6a: SubJetBound Calculus and Exponential Taylor Remainder Jets -/
 
@@ -6066,27 +5907,6 @@ private theorem subJetBound_mul {d : ℕ} {U : Set (ComplexSpace d)} (hU : IsOpe
     _ ≤ (2 : ℝ) ^ w.length * (MF * MG) := mul_le_mul_of_nonneg_right hpow hMFG
     _ = (2 : ℝ) ^ w.length * MF * MG := by ring
 
-private theorem subJetBound_finset_sum {α : Type*} [DecidableEq α] {d : ℕ}
-    {U : Set (ComplexSpace d)} (hU : IsOpen U)
-    (s : Finset α) (f : α → ComplexSpace d → ℂ) (M : α → ℝ)
-    (hf : ∀ a ∈ s, ContDiffOn ℝ (⊤ : ℕ∞) (f a) U)
-    {x : ComplexSpace d} (hx : x ∈ U) {w : List (ComplexDerivativeSlot d)}
-    (hb : ∀ a ∈ s, SubJetBound (f a) x w (M a)) :
-    SubJetBound (fun y => ∑ a ∈ s, f a y) x w (∑ a ∈ s, M a) := by
-  induction s using Finset.induction_on with
-  | empty =>
-    simpa using subJetBound_zero x w
-  | @insert a s ha ih =>
-    have hfa : ContDiffOn ℝ (⊤ : ℕ∞) (f a) U := hf a (Finset.mem_insert_self a s)
-    have hfs : ContDiffOn ℝ (⊤ : ℕ∞) (fun y => ∑ b ∈ s, f b y) U :=
-      ContDiffOn.sum fun b hb_mem => hf b (Finset.mem_insert_of_mem hb_mem)
-    have hba : SubJetBound (f a) x w (M a) := hb a (Finset.mem_insert_self a s)
-    have hbs : SubJetBound (fun y => ∑ b ∈ s, f b y) x w (∑ b ∈ s, M b) :=
-      ih (fun b hb_mem => hf b (Finset.mem_insert_of_mem hb_mem))
-         (fun b hb_mem => hb b (Finset.mem_insert_of_mem hb_mem))
-    have hadd := subJetBound_add hU hfa hfs hx hba hbs
-    simpa [Finset.sum_insert ha] using hadd
-
 private theorem subJetBound_exp {d : ℕ} {U : Set (ComplexSpace d)} (hU : IsOpen U)
     {F : ComplexSpace d → ℂ} (hF : ContDiffOn ℝ (⊤ : ℕ∞) F U)
     {x : ComplexSpace d} (hx : x ∈ U) {w : List (ComplexDerivativeSlot d)}
@@ -6315,19 +6135,6 @@ private theorem subJetBound_exp_sub_taylor {d : ℕ} {U : Set (ComplexSpace d)} 
           _ = (2 : ℝ) ^ ((w ++ [s]).length ^ 2) * (max 1 M) ^ (w ++ [s]).length * M ^ D *
               Real.exp M := by rw [hlen, pow_succ]; ring
       exact hb'.trans hstep
-
-private theorem subJetBound_exp_sub_one {d : ℕ} {U : Set (ComplexSpace d)} (hU : IsOpen U)
-    {f : ComplexSpace d → ℂ} (hf : ContDiffOn ℝ (⊤ : ℕ∞) f U)
-    {x : ComplexSpace d} (hx : x ∈ U) {w : List (ComplexDerivativeSlot d)}
-    {M : ℝ} (hM : 0 ≤ M) (bf : SubJetBound f x w M) :
-    SubJetBound (fun y => Complex.exp (f y) - 1) x w
-      (((2 : ℝ) ^ (w.length ^ 2)) * (max 1 M) ^ w.length * M * Real.exp M) := by
-  have h1 : (fun y => Complex.exp (f y) - 1) =
-      fun y => Complex.exp (f y) - exponentialTaylor 1 (f y) := by
-    funext y
-    simp [exponentialTaylor]
-  rw [h1]
-  simpa using subJetBound_exp_sub_taylor hU hf hx 1 hM bf
 
 /-! ## Section 6b: Leaf Weights and Partial Sums of Leaf Series -/
 
@@ -6593,12 +6400,6 @@ private def SeriesAtomsIn {C : PacketCore Tag F n b} {p l : Fin m} {sign : Bool}
     (S : LeafSeries C p l sign) (P : ℝ) (L : List ℝ) : Prop :=
   ∀ a < P, ∀ b₀ ∈ (S.coef a).atoms, b₀ ∈ L
 
-private theorem seriesAtomsIn_mono_list {C : PacketCore Tag F n b} {p l : Fin m} {sign : Bool}
-    {S : LeafSeries C p l sign} {P : ℝ} {L₁ L₂ : List ℝ}
-    (h : SeriesAtomsIn S P L₁) (hsub : ∀ b₀ ∈ L₁, b₀ ∈ L₂) :
-    SeriesAtomsIn S P L₂ :=
-  fun a ha b₀ hb₀ => hsub b₀ (h a ha b₀ hb₀)
-
 private theorem seriesAtomsIn_lastBackgroundSeries (C : PacketCore Tag F n b) (p l : Fin m)
     (sign : Bool) (P : ℝ) :
     SeriesAtomsIn (lastBackgroundSeries C p l sign) P (lastExpCutoffAtoms C p l sign P) := by
@@ -6637,19 +6438,6 @@ private theorem seriesAtomsIn_scale {C : PacketCore Tag F n b} {p l : Fin m} {si
   split_ifs at hb₀ with ha_supp
   · simp only [LeafCoef.mul, LeafCoef.const, List.nil_append] at hb₀
     exact h a ha b₀ hb₀
-  · simp [LeafCoef.zero] at hb₀
-
-private theorem seriesAtomsIn_mulCoef {C : PacketCore Tag F n b} {p l : Fin m} {sign : Bool}
-    {X : LeafCoef C p l sign} {S : LeafSeries C p l sign} {P : ℝ} {L : List ℝ}
-    (hX : ∀ b₀ ∈ X.atoms, b₀ ∈ L) (hS : SeriesAtomsIn S P L) :
-    SeriesAtomsIn (LeafSeries.mulCoef X S) P L := by
-  intro a ha b₀ hb₀
-  dsimp only [LeafSeries.mulCoef] at hb₀
-  split_ifs at hb₀ with ha_supp
-  · simp only [LeafCoef.mul, List.mem_append] at hb₀
-    rcases hb₀ with hb₀ | hb₀
-    · exact hX b₀ hb₀
-    · exact hS a ha b₀ hb₀
   · simp [LeafCoef.zero] at hb₀
 
 private theorem seriesAtomsIn_mul {C : PacketCore Tag F n b} {p l : Fin m} {sign : Bool}
@@ -8350,17 +8138,5 @@ theorem expBackgroundLastTailCoreOf_factorTransport (C : PacketCore Tag F n b)
       (fun _ => (1 / 2 : ℝ)) := by
   intro R hR hG W hW ι A E B K hK hside
   exact lastExpBounds_with_source_controls C p hp0 hlast l R hR W hW ι A E B K hK
-
-/-- On the last band the background `b_{l,p}` expands in powers of `W_p` with ordinary leaf
-coefficients `β_a` (the leaves of the background atlas), so `e^{b_{l,p}} = e^{β_0}
-exp(∑_{a>0} W_p^a β_a)` has ordinary leaf coefficients (finite sums of products of the `β_a`
-and `e^{β_0}`), and its terminal transitions are those of the background with the finite
-exponential remainder. Source: 04-calculus.tex:141–158,315–354; 03-separation.tex:62–76. -/
-theorem expBackgroundTail_last (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
-    (hp0 : 0 < p.val) (hlast : p.val + 1 = m) (l : Fin m) :
-    ∃ T : PacketTailCore C D p 0 (fun sign => liftedExp (C.background sign p l)),
-      T.KeepsOrders := by
-  exact ⟨expBackgroundLastTailCoreOf C D p hp0 hlast l,
-    expBackgroundLastTailCoreOf_keepsOrders C D p hp0 hlast l⟩
 
 end Hilbert16.OwningSymbols

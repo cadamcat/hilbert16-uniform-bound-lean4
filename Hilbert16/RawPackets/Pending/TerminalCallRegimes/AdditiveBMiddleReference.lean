@@ -1,14 +1,7 @@
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Topology.MetricSpace.Sequences
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.AdditiveActionCoordinate
-import Hilbert16.TerminalModels.BoundedActionBounds
-import Hilbert16.TerminalModels.BoundedActionInverse
 import Hilbert16.TerminalModels.BoundedActionTime
+import Hilbert16.TerminalModels.BoundedActionBounds
 /-!
 # A middle reference for residual additive passages
 
@@ -18,8 +11,6 @@ are fixed before the accuracy and the finite action cut are chosen.
 Source: 06-additive.tex:146–168; 10-terminal.tex:517–555,973–1029;
 11-counting.tex:724–767.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 

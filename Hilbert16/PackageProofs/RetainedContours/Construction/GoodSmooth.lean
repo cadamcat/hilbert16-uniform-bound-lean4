@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEst
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-!
 The good contour of the construction is smooth past its start. It is the root of
 the band phase equation `θ(u, v) = arccos (ε_j / Λ_j(u))` in the height `v`,

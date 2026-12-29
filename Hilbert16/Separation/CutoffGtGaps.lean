@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodTail
 import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.GoodPhase
 /-!
 Two pointwise inputs for cutoff sources whose leading child lies beyond the
 outer index. Below the good contour the owning cosine keeps its good margin;
@@ -162,6 +154,3 @@ theorem exists_inner_owning_cosine (Q : CoupledQuantitativeControl G) :
     exact hle.trans h
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inner_owning_cosine
-#print axioms Hilbert16.Separation.owning_cosine_on_upper_collar

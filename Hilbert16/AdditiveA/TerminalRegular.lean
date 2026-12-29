@@ -1,13 +1,5 @@
-import Hilbert16.AdditiveA.Pending.InnerClockLimit
-import Hilbert16.AdditiveA.Pending.TerminalAnalytic
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.AdditiveA.TerminalPositive
 import Hilbert16.AdditiveA.TerminalSummable
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.AdditiveA.Pending.TerminalAnalytic
 /-!
 # Regularity of the additive terminal arrays
 

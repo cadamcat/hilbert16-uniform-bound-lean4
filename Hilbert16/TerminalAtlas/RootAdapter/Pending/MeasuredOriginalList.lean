@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.InitialChartTraceList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptMember
 import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnAppend
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ConcreteRawRetagging
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredOriginalBounds
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredPreparedStart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalSweptBounds
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
 /-! # One list on the selected original primitive chart
 
 The finite original calls have one ordinary and free room. Their
@@ -40,7 +13,6 @@ actual raw cores join the constant chart on that room with their
 native column windows. Source: `04-calculus.tex:95–127,223–241`,
 `11-counting.tex:838–879`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -114,8 +86,5 @@ theorem measuredListed_originalCalls {r : ℕ} (Q : Fin r → AtomicCallConcrete
       | cast i =>
         rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
         exact retained i
-
-#print axioms measuredListed_appendOriginalCall
-#print axioms measuredListed_originalCalls
 
 end Hilbert16.CleanRoom.Refinement

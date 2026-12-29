@@ -1,18 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.TerminalIsolation.PreparedData
-import Hilbert16.RootTargets.RootThreshold
 import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-!
 # Elementary facts about the terminal source constants
@@ -167,25 +152,12 @@ theorem basic (I : TerminalSourceInputs G a last) :
 theorem sourcePrecision_pos (I : TerminalSourceInputs G a last) : 0 < I.sourcePrecision :=
   I.basic.2.2.1
 
-theorem sourcePrecision_le_half (I : TerminalSourceInputs G a last) :
-    I.sourcePrecision ≤ G.coupled.sourcePrecision / 2 :=
-  I.basic.2.2.2.1
-
-theorem sourcePrecision_le_old (I : TerminalSourceInputs G a last) (sign : Bool)
-    (q : Fin (G.coupled.packet () sign).sourceCount) :
-    I.sourcePrecision ≤ (I.oldSource sign q).precision :=
-  I.basic.2.2.2.2.1 sign q
-
 theorem terminalConstant_pos (I : TerminalSourceInputs G a last) : 0 < I.terminalConstant :=
   I.basic.2.2.2.2.2.1
 
 theorem commonBound_le_terminalConstant (I : TerminalSourceInputs G a last) :
     G.coupled.commonBound * Real.exp I.sourceFactor ≤ I.terminalConstant :=
   I.basic.2.2.2.2.2.2.1
-
-theorem jetInflation_le_terminalConstant (I : TerminalSourceInputs G a last) :
-    I.jetInflation ≤ I.terminalConstant :=
-  I.basic.2.2.2.2.2.2.2.1
 
 theorem start_lt_leftEdge (I : TerminalSourceInputs G a last) :
     G.test.path.start < I.leftEdge :=
@@ -225,10 +197,6 @@ theorem prefix_domain (I : TerminalSourceInputs G a last) {sign : Bool} {z : ℂ
   (I.evaluation sign).atom_domains (.raw sign ⟨p.castSucc, prefixCoefficients ell p⟩)
     (by simp [childIsolationFormula, PacketFormula.sub, PacketFormula.neg, PacketFormula.atoms])
     ⟨hz, I.inWindow_of_leftEdge hl.le⟩
-
-theorem innerShift_le_fieldLeft (I : TerminalSourceInputs G a last) :
-    I.innerShift ≤ I.fieldLeft :=
-  I.basic.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem terminalConstant_le_fieldConstant (I : TerminalSourceInputs G a last) :
     I.terminalConstant ≤ I.fieldConstant :=

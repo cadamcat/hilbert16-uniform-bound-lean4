@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeMember
 import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraChart
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedItems
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledOperandItems
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
-import Hilbert16.ExponentialMonomial.Pending.MonomialForwardFamilies.SourceLabelsMergeSubset
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Map
 /-! # Held requests of the elementary formula operations
 
 At a coordinate or polynomial, first restore the demands of the
@@ -37,7 +13,6 @@ output transitions and takes the factor uses from the prepared input.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:141–158,245–354,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -109,10 +84,5 @@ theorem monomial_heldInputs (P : FrameAtom C) (γ : Space m)
   exact mergeHeld prepared
     (displayedSourceLabels_merge_subset F P.core γ (scaleCoeffs P) (scaleReps P) Q Q)
     (displayedSourceUses_merge_subset F P.core γ (scaleCoeffs P) (scaleReps P) Q Q) rfl rfl rfl
-
-#print axioms sourceNext_held
-#print axioms coordinate_heldInputs
-#print axioms mergeHeld
-#print axioms monomial_heldInputs
 
 end Hilbert16.CleanRoom.JointGrowth

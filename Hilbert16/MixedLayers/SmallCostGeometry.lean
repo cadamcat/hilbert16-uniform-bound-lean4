@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Pending.HomogeneousCostBound
-import Hilbert16.MixedLayers.Pending.PrimaryLeadingLimit
+import Hilbert16.MixedLayers.Pending.SmallReferenceRatio
 import Hilbert16.MixedLayers.Pending.SmallCostGap
 import Hilbert16.MixedLayers.Pending.SmallCostLattice
 import Hilbert16.MixedLayers.Pending.SmallCostMain
@@ -21,11 +9,6 @@ import Hilbert16.MixedLayers.Pending.SmallNegativeCostSlope
 import Hilbert16.MixedLayers.Pending.SmallOuterJetDisk
 import Hilbert16.MixedLayers.Pending.SmallPoleDisk
 import Hilbert16.MixedLayers.Pending.SmallRateData
-import Hilbert16.MixedLayers.Pending.SmallReferenceRatio
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallResidueDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
 /-! # Cost lattices and shrinking coefficient disks at small slopes -/
 
 noncomputable section

@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorBounds
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ColumnResidual
-import Hilbert16.CleanRoom.Calculus.GraphVerticalJetEstimate
-import Hilbert16.CleanRoom.Calculus.HistoryResidual
 import Hilbert16.CleanRoom.Calculus.VerticalAnalyticTaylor
-import Hilbert16.CleanRoom.Calculus.VerticalResidualCuts
-import Hilbert16.DifferentialClearing.TaylorResidual
 /-! # Taylor's theorem along the bands of a column
 
 Functions of the height are given band by band on one column. They are flat at the real axis to one order, have
@@ -16,7 +10,6 @@ bounded derivatives of this order on their bands, and differ on the good collars
 powers of the height. Then every derivative has the size of the remaining power of the height.
 Source: `02-flags.tex:581–634`; `03-separation.tex:115–147`; `04-calculus.tex:664–669,835–889,971–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -168,7 +161,5 @@ theorem columnPieces_jet_le {Q : FreePath F} (G : AngularGeometry Q) {sign : Boo
   refine h.trans (mul_le_mul_of_nonneg_right ?_ (pow_nonneg v0.le _))
   have count : ((m * (N - a) : ℕ) : ℝ) ≤ ((m * N : ℕ) : ℝ) := by exact_mod_cast Nat.mul_le_mul_left m (Nat.sub_le N a)
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right count D0)
-
-#print axioms columnPieces_jet_le
 
 end Hilbert16.CleanRoom

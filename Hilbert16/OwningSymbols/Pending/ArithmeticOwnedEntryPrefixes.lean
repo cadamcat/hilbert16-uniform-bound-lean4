@@ -1,23 +1,12 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.AncestorsAnnounced
 import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
 /-! # Held entering prefixes of summand and background requests
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -143,8 +132,5 @@ theorem backgroundDemand_keepsOwnedEntryPrefixes (node p : Fin m) (π : Space p.
       have paid := transitionEntry_mem_of_ownedEntryPrefixes join kept input listed new owner
       exact (congrArg (fun l : PacketLabel m => (t.sign, l) ∈ (backgroundDemand node p π L).labels)
         same).mpr (Finset.mem_union_left _ paid)
-
-#print axioms summandRequest_keepsOwnedEntryPrefixes
-#print axioms backgroundDemand_keepsOwnedEntryPrefixes
 
 end Hilbert16.OwningSymbols

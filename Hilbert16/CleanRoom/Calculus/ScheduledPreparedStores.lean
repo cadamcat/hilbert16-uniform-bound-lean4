@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AnchoredMap
 import Hilbert16.CleanRoom.Calculus.PreparedRouteAlignedFormation
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # Formula stores and finite evaluations on scheduled products -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 noncomputable section
@@ -153,7 +137,6 @@ theorem stored_rawReady : ScheduledPreparedRawReady read.stored := by
 theorem storedContext : PacketRestriction (Y 0).core (read.stored 0).core :=
   read.stored_zero.symm ▸ read.next.context
 
-
 /-- An old slot keeps its actual value on the new product.
 Source: `04-calculus.tex:223–241,623–652`; `05-elimination.tex:48–67`. -/
 theorem stored_old_value (i : Fin (d + 1)) :
@@ -175,10 +158,6 @@ theorem stored_result_value :
   rw [read.stored_zero] at hx
   rw [read.stored_last]
   exact read.value hx
-
-#print axioms storedMap
-#print axioms stored_rawReady
-#print axioms stored_ready
 
 end Reading
 end ScheduledPreparedState
@@ -223,41 +202,6 @@ theorem stored_core (i : Fin (d + 1)) :
   rw [Fin.append_left]
   exact evaluation.state.original_core i
 
-/-- The evaluated slot keeps its original index and its value throughout
-the final product. -/
-theorem result_value (i : Fin s) :
-    EqOn (evaluation.fields (Fin.natAdd (d + 1) i)).value (value Y (formulas i))
-      (evaluation.fields 0).core.realDomain := by
-  unfold fields
-  rw [evaluation.slot_zero]
-  unfold slot
-  rw [Fin.append_right]
-  exact evaluation.values i
-
-/-- The numerical square may read the entire evaluated list, including
-repeated slots, from the exact selected prepared record. -/
-theorem ready :
-    ScheduledPreparedRecorded (evaluation.fields 0).core (fun i => (evaluation.fields i).core) ∧
-      (evaluation.fields 0).Positive ∧
-      Compatible (evaluation.fields 0).core (fun i => (evaluation.fields i).core) ∧
-      ∀ i, (evaluation.fields i).core.realDomain = (evaluation.fields 0).core.realDomain := by
-  have head : evaluation.fields 0 = evaluation.state.fields 0 := by rw [fields, evaluation.slot_zero]
-  have ready := evaluation.state.ready
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [head]
-    exact ready.1.select evaluation.slot
-  · rw [head]
-    exact ready.2.1
-  · rw [head]
-    exact fun i => ready.2.2.1 (evaluation.slot i)
-  · intro i
-    rw [head]
-    exact ready.2.2.2 (evaluation.slot i)
-
 end ScheduledPreparedEvaluation
-
-#print axioms ScheduledPreparedEvaluation.ready
-#print axioms ScheduledPreparedEvaluation.context
-#print axioms ScheduledPreparedEvaluation.result_value
 
 end Hilbert16.CleanRoom.PacketFormula

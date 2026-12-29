@@ -1,26 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.ExpressionRegularity
 import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.GeneratorJets.CoreDefs
-import Hilbert16.GeneratorJets.GraphCombinators
-import Hilbert16.GeneratorJets.ProjectionJets
 import Hilbert16.GeneratorJets.RootGraphs
-import Hilbert16.GeneratorJets.SplitStatements
+import Hilbert16.Blueprint.Matching.ExpressionRegularity
+import Hilbert16.GeneratorJets.ProjectionJets
 import Hilbert16.GeneratorJets.WordBounds
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.MatchingSystems.TerminalCalculus
 /-!
 # Corner rewriting reindexing and old-expression substitution.
 
@@ -1088,12 +1072,6 @@ def Q_rpow : Fin (Fintype.card (CombinedIdx E G C)) →
   fun k => ⟨_, (combinedCallsFin E G C k).primitive,
     (combinedCallsFin E G C k).slot.trans (midEmb_rpow E G C)⟩
 
-/-- Lift preserves old coordinates. -/
-private theorem liftM_rpow_first (x : Blueprint.Space (a + n + extra))
-    (i : Fin (a + n + extra)) :
-    liftM_rpow E G C x (Fin.castAdd (addC_rpow E G C) i) = x i := by
-  simp [liftM_rpow, Fin.append_left]
-
 /-- Mid embedding computation for old block. -/
 private theorem midEmb_rpow_inl (i : Fin (a + n + extra)) :
     midEmb_rpow E G C (Fin.castAdd (branchAdded E G C) i) =
@@ -1743,7 +1721,6 @@ private theorem jetExprMgRpow_regular (j : Fin S.marginCount) (w : List (Fin (a 
   simp only [jetExprMgRpow]
   exact elimRpow_regular E G C _ _ x hM hreg
 
-
 end RpowElim
 
 namespace AnalyticStage
@@ -2368,7 +2345,6 @@ noncomputable def nodeAt {D qn : ℕ} {Q : Fin qn → Blueprint.PrimitiveCall D}
           if h : k < a then nodeAt (args ⟨k, h⟩) rest else none
       | _ => none
 
-
 /-- Length-bound proof from word membership. -/
 private theorem wLenProof {w : List (Fin (a + n + extra))}
     (h : w ∈ RpowElim.allBigWords G) : w.length ≤ G.demandOrder :=
@@ -2623,31 +2599,6 @@ theorem valPosV_apply (v : ValIdx E G C) :
       Fin.natAdd (branchAdded E G C) (Fin.natAdd (RpowElim.rd E G C)
         (Fin.natAdd (atotV E G C) (valSlot E G C v))) := by
   simp only [valPosV, Function.Embedding.trans_apply, Fin.natAddEmb_apply]
-
-/-- Value-stage block positions in the stage-2 adjoined block. -/
-def occBlockFull2 (v : ValIdx E G C) :
-    Fin (arityV E G C v) ↪ Fin (addC_full2 E G C) :=
-  (occBlockV E G C v).trans
-    ((Fin.castAddEmb (vtot E G C)).trans
-      ((Fin.natAddEmb (RpowElim.rd E G C)).trans
-        (Fin.natAddEmb (branchAdded E G C))))
-
-/-- Value-stage block positions compute. -/
-private theorem occBlockFull2_apply (v : ValIdx E G C) (l : Fin (arityV E G C v)) :
-    occBlockFull2 E G C v l =
-      Fin.natAdd (branchAdded E G C) (Fin.natAdd (RpowElim.rd E G C)
-        (Fin.castAdd (vtot E G C) (occBlockV E G C v l))) := by
-  simp only [occBlockFull2, Function.Embedding.trans_apply, Fin.castAddEmb_apply,
-    Fin.natAddEmb_apply]
-
-/-- Stage-2 lifts expose value-stage block values. -/
-private theorem liftM_full2_analytic (x : Blueprint.Space (a + n + extra))
-    (v : ValIdx E G C) (l : Fin (arityV E G C v)) :
-    liftM_full2 E G C x (Fin.natAdd (a + n + extra) (occBlockFull2 E G C v l)) =
-      ((valArgV E G C v l).eval (RpowElim.liftM_rpow E G C x)) := by
-  rw [occBlockFull2_apply]
-  simp only [liftM_full2, Fin.append_right, Fin.append_left]
-  exact analyticValsV_block E G C x v l
 
 /-- Stage-2 lifts expose values at value positions. -/
 private theorem liftM_full2_val (x : Blueprint.Space (a + n + extra))
@@ -3087,56 +3038,6 @@ private theorem subtermAt_child_ana {D qn : ℕ} {Q : Fin qn → Blueprint.Primi
   have hl : l.val < a := l.isLt
   simp [subtermAt, hl]
 
-/-- Rpow-extra positions land in the branch or root region. -/
-private theorem embRpowExtra2_mem (t : Fin (RpowElim.addC_rpow E G C)) :
-    (embRpowExtra2 E G C t).val < branchAdded E G C + RpowElim.rd E G C := by
-  obtain ⟨u, hu⟩ : ∃ u : Fin (branchAdded E G C) ⊕ Fin (RpowElim.rd E G C),
-      finSumFinEquiv u = t :=
-    ⟨_, Equiv.apply_symm_apply _ _⟩
-  cases u with
-  | inl b =>
-      have ht : t = Fin.castAdd (RpowElim.rd E G C) b := by
-        rw [← hu]
-        exact finSumFinEquiv_apply_left _
-      rw [ht, embRpowExtra2_inl]
-      simp only [Fin.val_castAdd]
-      have hb := b.isLt
-      omega
-  | inr u =>
-      have ht : t = Fin.natAdd (branchAdded E G C) u := by
-        rw [← hu]
-        exact finSumFinEquiv_apply_right _
-      rw [ht, embRpowExtra2_inr]
-      simp only [Fin.val_natAdd, Fin.val_castAdd]
-      have huu := u.isLt
-      omega
-
-/-- Rpow-space positions land outside the block/value region. -/
-private theorem embRpowFull2_mem
-    (s : Fin ((a + n + extra) + RpowElim.addC_rpow E G C)) :
-    (embRpowFull2 E G C s).val <
-      (a + n + extra) + (branchAdded E G C + RpowElim.rd E G C) := by
-  obtain ⟨t, ht⟩ : ∃ t : Fin (a + n + extra) ⊕ Fin (RpowElim.addC_rpow E G C),
-      finSumFinEquiv t = s :=
-    ⟨_, Equiv.apply_symm_apply _ _⟩
-  cases t with
-  | inl i =>
-      have hs : s = Fin.castAdd (RpowElim.addC_rpow E G C) i := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_left _
-      rw [hs, embRpowFull2_inl]
-      simp only [Fin.val_castAdd]
-      have hi := i.isLt
-      omega
-  | inr t =>
-      have hs : s = Fin.natAdd (a + n + extra) t := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_right _
-      rw [hs, embRpowFull2_inr]
-      simp only [Fin.val_natAdd]
-      have hmem := embRpowExtra2_mem E G C t
-      omega
-
 /-- Remapped coefficients are supported on the embedding image. -/
 private theorem remapFullCoeff2_mem
     (cf : Blueprint.Space ((a + n + extra) + RpowElim.addC_rpow E G C))
@@ -3150,35 +3051,6 @@ private theorem remapFullCoeff2_mem
   apply Finset.sum_eq_zero
   intro s _
   exact if_neg (hc s)
-
-/-- Stage-2 primitive slots land in old or branch positions. -/
-private theorem Q_full2_slot_mem (k : Fin (Fintype.card (CombinedIdx E G C)))
-    (l : Fin ((Q_full2 E G C k).argumentCount)) :
-    ((Q_full2 E G C k).slot l).val < (a + n + extra) + branchAdded E G C := by
-  have hsl : (Q_full2 E G C k).slot l =
-      midEmb_full2 E G C ((combinedCallsFin E G C k).slot l) := rfl
-  obtain ⟨t, ht⟩ : ∃ t : Fin (a + n + extra) ⊕ Fin (branchAdded E G C),
-      finSumFinEquiv t = (combinedCallsFin E G C k).slot l :=
-    ⟨_, Equiv.apply_symm_apply _ _⟩
-  cases t with
-  | inl i =>
-      have hs : (combinedCallsFin E G C k).slot l =
-          Fin.castAdd (branchAdded E G C) i := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_left _
-      rw [hsl, hs, midEmb_full2_inl]
-      simp only [Fin.val_castAdd]
-      have hi := i.isLt
-      omega
-  | inr b =>
-      have hs : (combinedCallsFin E G C k).slot l =
-          Fin.natAdd (a + n + extra) b := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_right _
-      rw [hsl, hs, midEmb_full2_inr]
-      simp only [Fin.val_natAdd, Fin.val_castAdd]
-      have hb := b.isLt
-      omega
 
 /-- Embedded rpow positions as a finite set. -/
 noncomputable def embRangeFin : Finset (Fin ((a + n + extra) + addC_full2 E G C)) :=
@@ -3394,119 +3266,6 @@ private theorem elimA_gen_afree
   | analytic a op args ih =>
       simp only [elimA_gen]
       split <;> trivial
-
-/-- Eliminated evaluations agree on the embedded range and deeper values.
-Every coordinate the output can mention is either an embedded rpow position
-or a value coordinate supplied by the slot map. -/
-private theorem elimA_agree
-    (slotOf : List ℕ → Option (Fin (addC_full2 E G C)))
-    (d : ℕ)
-    (hslot : ∀ (r : List ℕ) (s : Fin (addC_full2 E G C)),
-      slotOf r = some s →
-      Fin.natAdd (a + n + extra) s ∈ deepValFin E G C d)
-    (e : Blueprint.TerminalExpression (RpowElim.Q_rpow E G C))
-    (pre : List ℕ)
-    (z₁ z₂ : Blueprint.Space ((a + n + extra) + addC_full2 E G C))
-    (hagree : ∀ j ∈ embRangeFin E G C ∪ deepValFin E G C d, z₁ j = z₂ j) :
-    (elimA_gen E G C slotOf e pre).eval z₁ =
-    (elimA_gen E G C slotOf e pre).eval z₂ := by
-  induction e generalizing pre with
-  | constant c => rfl
-  | coordinate i =>
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      exact hagree _ (Finset.mem_union.mpr (Or.inl
-        (Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩)))
-  | primitive k w =>
-      have hargs : (Q_full2 E G C k).arguments z₁ =
-          (Q_full2 E G C k).arguments z₂ := by
-        funext l
-        obtain ⟨s, _, hs⟩ :=
-          Finset.mem_image.mp (Qslot_mem_embRange E G C k l)
-        have hmem : (Q_full2 E G C k).slot l ∈
-            embRangeFin E G C ∪ deepValFin E G C d :=
-          Finset.mem_union.mpr (Or.inl
-            (Finset.mem_image.mpr ⟨s, Finset.mem_univ s, hs⟩))
-        have heq := hagree _ hmem
-        simpa [Blueprint.PrimitiveCall.arguments] using heq
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      rw [hargs]
-  | affineExponential c cf =>
-      have hvan : ∀ (z : Blueprint.Space ((a + n + extra) + addC_full2 E G C))
-          (j' : Fin ((a + n + extra) + addC_full2 E G C)),
-          j' ∉ embRangeFin E G C →
-          remapFullCoeff2 E G C cf j' * z j' = 0 := by
-        intro z j' hj'
-        have hz : remapFullCoeff2 E G C cf j' = 0 := by
-          by_contra hne
-          obtain ⟨s, hs⟩ := remapFullCoeff2_mem E G C cf j' hne
-          exact hj' (Finset.mem_image.mpr ⟨s, Finset.mem_univ s, hs⟩)
-        rw [hz, zero_mul]
-      have hsum1 : (∑ j' : Fin ((a + n + extra) + addC_full2 E G C),
-            remapFullCoeff2 E G C cf j' * z₁ j')
-          = ∑ j' ∈ embRangeFin E G C,
-            remapFullCoeff2 E G C cf j' * z₁ j' := by
-        exact (Finset.sum_subset (Finset.subset_univ (embRangeFin E G C))
-          (fun x _ hx => hvan z₁ x hx)).symm
-      have hsum2 : (∑ j' : Fin ((a + n + extra) + addC_full2 E G C),
-            remapFullCoeff2 E G C cf j' * z₂ j')
-          = ∑ j' ∈ embRangeFin E G C,
-            remapFullCoeff2 E G C cf j' * z₂ j' := by
-        exact (Finset.sum_subset (Finset.subset_univ (embRangeFin E G C))
-          (fun x _ hx => hvan z₂ x hx)).symm
-      have hpoint : ∀ j' ∈ embRangeFin E G C, z₁ j' = z₂ j' := by
-        intro j' hj'
-        exact hagree _ (Finset.mem_union.mpr (Or.inl hj'))
-      have hsum : (∑ j' : Fin ((a + n + extra) + addC_full2 E G C),
-            remapFullCoeff2 E G C cf j' * z₁ j')
-          = ∑ j' : Fin ((a + n + extra) + addC_full2 E G C),
-            remapFullCoeff2 E G C cf j' * z₂ j' := by
-        rw [hsum1, hsum2]
-        apply Finset.sum_congr rfl
-        intro x hx
-        rw [hpoint x hx]
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      rw [hsum]
-  | rationalPower i q =>
-      have hmem : embRpowFull2 E G C i ∈
-          embRangeFin E G C ∪ deepValFin E G C d :=
-        Finset.mem_union.mpr (Or.inl
-          (Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩))
-      have he : z₁ (embRpowFull2 E G C i) = z₂ (embRpowFull2 E G C i) :=
-        hagree _ hmem
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      rw [he]
-  | add f g ihf ihg =>
-      have h1 : (elimA_gen E G C slotOf f (pre ++ [0])).eval z₁ =
-          (elimA_gen E G C slotOf f (pre ++ [0])).eval z₂ := ihf _
-      have h2 : (elimA_gen E G C slotOf g (pre ++ [1])).eval z₁ =
-          (elimA_gen E G C slotOf g (pre ++ [1])).eval z₂ := ihg _
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      rw [h1, h2]
-  | mul f g ihf ihg =>
-      have h1 : (elimA_gen E G C slotOf f (pre ++ [0])).eval z₁ =
-          (elimA_gen E G C slotOf f (pre ++ [0])).eval z₂ := ihf _
-      have h2 : (elimA_gen E G C slotOf g (pre ++ [1])).eval z₁ =
-          (elimA_gen E G C slotOf g (pre ++ [1])).eval z₂ := ihg _
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      rw [h1, h2]
-  | inv f ih =>
-      have h1 : (elimA_gen E G C slotOf f (pre ++ [4])).eval z₁ =
-          (elimA_gen E G C slotOf f (pre ++ [4])).eval z₂ := ih _
-      simp only [elimA_gen, Blueprint.TerminalExpression.eval]
-      rw [h1]
-  | analytic ar op args =>
-      cases hslotpre : slotOf pre with
-      | some s =>
-        have hmem : Fin.natAdd (a + n + extra) s ∈
-            embRangeFin E G C ∪ deepValFin E G C d :=
-          Finset.mem_union.mpr (Or.inr (hslot _ _ hslotpre))
-        have he : z₁ (Fin.natAdd (a + n + extra) s) =
-            z₂ (Fin.natAdd (a + n + extra) s) :=
-          hagree _ hmem
-        simp only [elimA_gen, hslotpre, Blueprint.TerminalExpression.eval]
-        exact he
-      | none =>
-        simp only [elimA_gen, hslotpre, Blueprint.TerminalExpression.eval]
 
 section QuotSupportSection
 open Classical
@@ -4464,35 +4223,6 @@ private theorem bw_refine :
 noncomputable def cornerBCC (j : UsedOld E) :=
   Classical.choice (C.bounded j.1 j.2)
 
-/-- Branch coordinates converge along any refinement of the corner subsequence. -/
-private theorem branchTuple_converges (φ : ℕ → ℕ) (hφ : StrictMono φ) :
-    ∃ blim : Blueprint.Space (branchAdded E G C),
-      Tendsto (fun q => branchTuple E G C (sequence (C.subsequence (φ q)))) atTop
-        (nhds blim) := by
-  classical
-  have hper : ∀ c : BranchCoords E G C,
-      Tendsto (fun q => branchTuple E G C (sequence (C.subsequence (φ q)))
-        (branchPos E G C c)) atTop
-        (nhds ((cornerBCC E G C c.1).limit (Fin.natAdd _ c.2))) := by
-    rintro ⟨j, m⟩
-    have hconv := (cornerBCC E G C (⟨j, m⟩ : BranchCoords E G C).1).converges.comp
-      hφ.tendsto_atTop
-    have hcoord := ((continuous_apply
-      (Fin.natAdd _ (⟨j, m⟩ : BranchCoords E G C).2)).tendsto _).comp hconv
-    simpa [Function.comp_def, Function.comp_apply, branchTuple_pos, oldArgs,
-      Fin.append_right] using hcoord
-  have hpos : ∀ b : Fin (branchAdded E G C),
-      branchPos E G C ((Fintype.equivFin (BranchCoords E G C)).symm b) = b := by
-    intro b
-    simp only [branchPos, Equiv.toEmbedding_apply]
-    exact Equiv.apply_symm_apply _ _
-  refine ⟨fun b => (cornerBCC E G C ((Fintype.equivFin (BranchCoords E G C)).symm b).1).limit
-    (Fin.natAdd _ ((Fintype.equivFin (BranchCoords E G C)).symm b).2), ?_⟩
-  rw [tendsto_pi_nhds]
-  intro b
-  have h := hper ((Fintype.equivFin (BranchCoords E G C)).symm b)
-  rwa [hpos b] at h
-
 /-- Root values converge along any refinement with convergent branches. -/
 private theorem rootVals_converges (φ : ℕ → ℕ) (hφ : StrictMono φ)
     (blim : Blueprint.Space (branchAdded E G C))
@@ -4689,30 +4419,6 @@ private theorem liftM_full2_converges :
   have hall := tendsto_append hx h1234
   exact hall
 
-/-- Base points converge along the fixed refinement. -/
-private theorem seqPhi_converges :
-    Tendsto (fun q => sequence (C.subsequence (limPhi E G C q))) atTop
-      (nhds C.originalLimit) :=
-  C.original_converges.comp (limPhi_mono E G C).tendsto_atTop
-
-/-- Old arguments converge to old arguments of the original limit. -/
-private theorem oldArgs_lim (j : UsedOld E) :
-    Tendsto (fun q => oldArgs E j (sequence (C.subsequence (limPhi E G C q)))) atTop
-      (nhds (oldArgs E j C.originalLimit)) := by
-  have hx := seqPhi_converges E G C
-  have horig : Continuous (S.original extra) := by
-    unfold Blueprint.OpenSystem.original
-    exact continuous_pi fun _ => continuous_apply _
-  have hargs : Continuous (fun y : Blueprint.Space (a + n) =>
-      (E.call j.1).arguments y) := by
-    unfold Blueprint.PrimitiveCall.arguments
-    exact continuous_pi fun _ => continuous_apply _
-  have hcont : Continuous (fun x : Blueprint.Space (a + n + extra) =>
-      oldArgs E j x) := by
-    unfold oldArgs
-    exact hargs.comp horig
-  exact (hcont.tendsto _).comp hx
-
 /-- Corner limits agree with old arguments of the original limit on old blocks. -/
 private theorem bccOld_char (j : UsedOld E) (i : Fin (E.call j.1).argumentCount) :
     (cornerBCC E G C j).limit (finSumFinEquiv (Sum.inl i)) =
@@ -4854,19 +4560,6 @@ private theorem combinedArgs_lim_apply (j : UsedOld E)
       (embCorner E G C j (((cornerRewriting E G C j).call k').slot l)) =
     (cornerBCC E G C j).limit (((cornerRewriting E G C j).call k').slot l)
   exact midCornerBCC_emb E G C j (((cornerRewriting E G C j).call k').slot l)
-
-/-- Canonical transported Q-arguments tuple over rewriting indices. -/
-noncomputable def QargsR (j : UsedOld E)
-    (k' : Fin (cornerRewriting E G C j).callCount) :
-    Blueprint.Space (((cornerRewriting E G C j).call k').argumentCount) :=
-  fun l => (Q_full2 E G C (combinedIdx E G C j k')).arguments (limFull E G C)
-    (transportQ E G C j k' l)
-
-/-- Test whether direct combined counts are definitionally equal. -/
-private theorem count_direct_test (j : UsedOld E)
-    (k' : Fin (cornerRewriting E G C j).callCount) :
-    (combinedCalls E G C ⟨j, k'⟩).argumentCount =
-      (((cornerRewriting E G C j).call k').argumentCount) := rfl
 
 end LimitStage
 
@@ -5278,189 +4971,6 @@ private theorem rpowFree_subterm {D qn : ℕ} {Q : Fin qn → Blueprint.Primitiv
             simp only [RpowFree] at h
             exact ih _ _ (h ⟨k, hl⟩) hsub
           · simp [subtermAt, hl] at hsub
-
-/-- Nested elimination plus quotients for a subterm argument (generic in the
-jet top; slots are inherited through extended paths). -/
-private theorem blockQuotientAux
-    (top : Blueprint.TerminalExpression (RpowElim.Q_rpow E G C))
-    (slotOfTop : List ℕ → Option (Fin (addC_full2 E G C)))
-    (hslotTop : ∀ (x : Blueprint.Space (a + n + extra)) (hM : JetReduction.BaseM E G C x)
-      (p : List ℕ) (ar : ℕ) (op : Blueprint.BoundedAnalyticOperation ar)
-      (args : Fin ar → Blueprint.TerminalExpression (RpowElim.Q_rpow E G C)),
-      subtermAt top p = some (Blueprint.TerminalExpression.analytic ar op args) →
-      ∃ s, slotOfTop p = some s ∧
-      liftM_full2 E G C x (Fin.natAdd (a + n + extra) s) =
-        op.value (fun l => (args l).eval (RpowElim.liftM_rpow E G C x)))
-    (hTopFree : RpowFree top)
-    (hTopReg : ∀ (x : Blueprint.Space (a + n + extra))
-      (hM : JetReduction.BaseM E G C x),
-      top.RegularAt (RpowElim.liftM_rpow E G C x))
-    (arg : Blueprint.TerminalExpression (RpowElim.Q_rpow E G C))
-    (pre : List ℕ) (hsub : subtermAt top pre = some arg) :
-    ∃ num den : Blueprint.Space ((a + n + extra) + addC_full2 E G C) → ℝ,
-    ∃ W : Set (Blueprint.Space ((a + n + extra) + addC_full2 E G C)),
-      AnalyticAt ℝ num (LimitStage.limFull E G C) ∧
-      AnalyticAt ℝ den (LimitStage.limFull E G C) ∧
-      IsOpen W ∧ LimitStage.limFull E G C ∈ W ∧
-      ∀ x : Blueprint.Space (a + n + extra),
-        JetReduction.BaseM E G C x → liftM_full2 E G C x ∈ W →
-        arg.RegularAt (RpowElim.liftM_rpow E G C x) →
-        (arg.eval (RpowElim.liftM_rpow E G C x) =
-          num (liftM_full2 E G C x) / den (liftM_full2 E G C x) ∧
-          den (liftM_full2 E G C x) ≠ 0) := by
-  have hArgFree : RpowFree arg := rpowFree_subterm _ _ pre hTopFree hsub
-  have hArgReg : ∀ (x : Blueprint.Space (a + n + extra))
-      (hM : JetReduction.BaseM E G C x),
-      arg.RegularAt (RpowElim.liftM_rpow E G C x) := by
-    intro x hM
-    exact LimitStage.regularAt_subterm _ _ pre _ (hTopReg x hM) hsub
-  have hslotArg : ∀ (x : Blueprint.Space (a + n + extra))
-      (hM : JetReduction.BaseM E G C x)
-      (p : List ℕ) (ar : ℕ) (op : Blueprint.BoundedAnalyticOperation ar)
-      (args : Fin ar → Blueprint.TerminalExpression (RpowElim.Q_rpow E G C)),
-      subtermAt arg p = some (Blueprint.TerminalExpression.analytic ar op args) →
-      ∃ s, (fun q => slotOfTop (pre ++ q)) p = some s ∧
-      liftM_full2 E G C x (Fin.natAdd (a + n + extra) s) =
-        op.value (fun l => (args l).eval (RpowElim.liftM_rpow E G C x)) := by
-    intro x hM p ar op args hsub2
-    have hcomp : subtermAt top (pre ++ p) =
-        subtermAt arg p := by
-      have h := subtermAt_append top pre p
-      rw [hsub, Option.bind_some] at h
-      exact h
-    have htop := hslotTop x hM (pre ++ p) ar op args (hcomp ▸ hsub2)
-    obtain ⟨s, hs1, hs2⟩ := htop
-    exact ⟨s, hs1, hs2⟩
-  set Ef : Blueprint.TerminalExpression (Q_full2 E G C) :=
-    elimA_gen E G C (fun q => slotOfTop (pre ++ q)) arg [] with hE
-  have hEsub : subtermAt arg ([] : List ℕ) = some arg := by
-    simp [subtermAt]
-  have hEeval : ∀ (x : Blueprint.Space (a + n + extra))
-      (hM : JetReduction.BaseM E G C x),
-      Ef.eval (liftM_full2 E G C x) =
-        arg.eval (RpowElim.liftM_rpow E G C x) := by
-    intro x hM
-    exact elimA_gen_eval E G C arg (fun q => slotOfTop (pre ++ q)) arg
-      ([] : List ℕ) x hEsub (hslotArg x hM)
-  have hEreg : ∀ (x : Blueprint.Space (a + n + extra))
-      (hM : JetReduction.BaseM E G C x),
-      Ef.RegularAt (liftM_full2 E G C x) := by
-    intro x hM
-    exact elimA_gen_regular E G C arg (fun q => slotOfTop (pre ++ q)) arg
-      ([] : List ℕ) x (hArgReg x hM) hEsub (hslotArg x hM)
-  have hEfree : RpowFree Ef :=
-    elimA_gen_rpowFree E G C _ _ hArgFree _
-  have hEafree : AnalyticFree Ef :=
-    elimA_gen_afree E G C _ _ _
-  obtain ⟨num, den, W, hnumA, hdenA, hWO, hWM, hID⟩ :=
-    quotients_exist E G C Ef hEfree hEafree
-  refine ⟨num, den, W, hnumA, hdenA, hWO, hWM, fun x hM hW hR => ?_⟩
-  obtain ⟨hEq, hne⟩ := hID x hM hW (hEreg x hM)
-  have hEv := hEeval x hM
-  have hEq2 : arg.eval (RpowElim.liftM_rpow E G C x) =
-      num (liftM_full2 E G C x) / den (liftM_full2 E G C x) := by
-    rw [← hEv]
-    exact hEq
-  exact ⟨hEq2, hne⟩
-
-/-- Quotient data for one value-block argument, via nested elimination. -/
-private theorem blockQuotient (v : ValIdx E G C) (l : Fin (arityV E G C v)) :
-    ∃ num den : Blueprint.Space ((a + n + extra) + addC_full2 E G C) → ℝ,
-    ∃ W : Set (Blueprint.Space ((a + n + extra) + addC_full2 E G C)),
-      AnalyticAt ℝ num (LimitStage.limFull E G C) ∧
-      AnalyticAt ℝ den (LimitStage.limFull E G C) ∧
-      IsOpen W ∧ LimitStage.limFull E G C ∈ W ∧
-      ∀ x : Blueprint.Space (a + n + extra),
-        JetReduction.BaseM E G C x → liftM_full2 E G C x ∈ W →
-        ((valArgV E G C v l).eval (RpowElim.liftM_rpow E G C x) =
-          num (liftM_full2 E G C x) / den (liftM_full2 E G C x) ∧
-          den (liftM_full2 E G C x) ≠ 0) := by
-  cases v with
-  | inl wj =>
-      obtain ⟨j, w, ⟨p, hmem⟩⟩ := wj
-      obtain ⟨ar, op, args, hsubA⟩ := LimitStage.paths_mem_analytic
-        (RpowElim.jetExprEqRpow E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)) p hmem
-      have hsome : valDataEq E G C j w p = some ⟨ar, op, args⟩ :=
-        _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataEq_correct E G C j w p ar op args hsubA
-      have har : arityV E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩) = ar :=
-        LimitStage.arityV_eq_inl E G C j w p hmem ar op args hsome
-      have harg : ∀ x : Blueprint.Space (a + n + extra),
-          (valArgV E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩) l).eval
-          (RpowElim.liftM_rpow E G C x) =
-          ((args (Fin.cast har l)).eval
-            (RpowElim.liftM_rpow E G C x)) := by
-        intro x
-        have hval := LimitStage.valArgV_eval_inl E G C j w p hmem ar op args hsome x l
-        simpa using hval
-      -- extended path to the argument inside the jet top
-      have hlt : (Fin.cast har l).val < ar := by
-        have := l.isLt
-        simpa [har] using this
-      have hpre : subtermAt
-          (RpowElim.jetExprEqRpow E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (p ++ [(Fin.cast har l).val]) =
-          some (args (Fin.cast har l)) :=
-        subtermAt_child_ana _ _ _ _ _ ⟨(Fin.cast har l).val, hlt⟩ hsubA
-      obtain ⟨num, den, W, hnumA, hdenA, hWO, hWM, hID⟩ :=
-        blockQuotientAux E G C
-          (RpowElim.jetExprEqRpow E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.slotOfEq E G C j w)
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.hslotEq E G C j w)
-          (RpowElim.jetExprEqRpow_free E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (fun x hM => RpowElim.jetExprEqRpow_regular E G C j w.1
-            (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2) x hM)
-          (args (Fin.cast har l)) (p ++ [(Fin.cast har l).val]) hpre
-      refine ⟨num, den, W, hnumA, hdenA, hWO, hWM, fun x hM hW => ?_⟩
-      have hR : (args (Fin.cast har l)).RegularAt
-          (RpowElim.liftM_rpow E G C x) := by
-        have hRtop := RpowElim.jetExprEqRpow_regular E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2) x hM
-        exact LimitStage.regularAt_subterm _ _ _ _ hRtop hpre
-      obtain ⟨hEq, hne⟩ := hID x hM hW hR
-      rw [← harg x] at hEq
-      exact ⟨hEq, hne⟩
-  | inr wj =>
-      obtain ⟨j, w, ⟨p, hmem⟩⟩ := wj
-      obtain ⟨ar, op, args, hsubA⟩ := LimitStage.paths_mem_analytic
-        (RpowElim.jetExprMgRpow E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)) p hmem
-      have hsome : valDataMg E G C j w p = some ⟨ar, op, args⟩ :=
-        _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataMg_correct E G C j w p ar op args hsubA
-      have har : arityV E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩) = ar :=
-        LimitStage.arityV_eq_inr E G C j w p hmem ar op args hsome
-      have harg : ∀ x : Blueprint.Space (a + n + extra),
-          (valArgV E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩) l).eval
-          (RpowElim.liftM_rpow E G C x) =
-          ((args (Fin.cast har l)).eval
-            (RpowElim.liftM_rpow E G C x)) := by
-        intro x
-        have hval := LimitStage.valArgV_eval_inr E G C j w p hmem ar op args hsome x l
-        simpa using hval
-      have hlt : (Fin.cast har l).val < ar := by
-        have := l.isLt
-        simpa [har] using this
-      have hpre : subtermAt
-          (RpowElim.jetExprMgRpow E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (p ++ [(Fin.cast har l).val]) =
-          some (args (Fin.cast har l)) :=
-        subtermAt_child_ana _ _ _ _ _ ⟨(Fin.cast har l).val, hlt⟩ hsubA
-      obtain ⟨num, den, W, hnumA, hdenA, hWO, hWM, hID⟩ :=
-        blockQuotientAux E G C
-          (RpowElim.jetExprMgRpow E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.slotOfMg E G C j w)
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.hslotMg E G C j w)
-          (RpowElim.jetExprMgRpow_free E G C j w.1 (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (fun x hM => RpowElim.jetExprMgRpow_regular E G C j w.1
-            (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2) x hM)
-          (args (Fin.cast har l)) (p ++ [(Fin.cast har l).val]) hpre
-      refine ⟨num, den, W, hnumA, hdenA, hWO, hWM, fun x hM hW => ?_⟩
-      have hR : (args (Fin.cast har l)).RegularAt
-          (RpowElim.liftM_rpow E G C x) := by
-        have hRtop := RpowElim.jetExprMgRpow_regular E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2) x hM
-        exact LimitStage.regularAt_subterm _ _ _ _ hRtop hpre
-      obtain ⟨hEq, hne⟩ := hID x hM hW hR
-      rw [← harg x] at hEq
-      exact ⟨hEq, hne⟩
 
 /-- An analytic extension of one primitive transfer gives local quotients
 with an explicit analyticity domain. -/
@@ -6125,26 +5635,6 @@ private theorem jetQuotMg_exists (j : Fin S.marginCount) (w : JetWord G) :
 noncomputable def jetQuotMg (j : Fin S.marginCount) (w : JetWord G) : QuotTriple E G C :=
   Classical.choose (jetQuotMg_exists E G C j w)
 
-/-- Block-argument quotients repackaged for clean choice. -/
-private theorem blockQuot_exists (s : BlockIdx E G C) :
-    ∃ t : QuotTriple E G C,
-      AnalyticAt ℝ t.1 (LimitStage.limFull E G C) ∧
-      AnalyticAt ℝ t.2.1 (LimitStage.limFull E G C) ∧
-      IsOpen t.2.2 ∧ LimitStage.limFull E G C ∈ t.2.2 ∧
-      ∀ x : Blueprint.Space (a + n + extra),
-        JetReduction.BaseM E G C x →
-        liftM_full2 E G C x ∈ t.2.2 →
-        ((valArgV E G C s.1 s.2).eval (RpowElim.liftM_rpow E G C x) =
-          t.1 (liftM_full2 E G C x) / t.2.1 (liftM_full2 E G C x) ∧
-          t.2.1 (liftM_full2 E G C x) ≠ 0) := by
-  obtain ⟨num, den, W, hA1, hA2, hO, hM, hID⟩ :=
-    QuotientStage.blockQuotient E G C s.1 s.2
-  exact ⟨⟨num, den, W⟩, hA1, hA2, hO, hM, hID⟩
-
-/-- Chosen block-argument quotient triple. -/
-noncomputable def blockQuot (s : BlockIdx E G C) : QuotTriple E G C :=
-  Classical.choose (blockQuot_exists E G C s)
-
 /-- BaseM as a set is open (finite intersection of opens). -/
 private theorem baseM_open :
     IsOpen { x : Blueprint.Space (a + n + extra) | JetReduction.BaseM E G C x } := by
@@ -6186,9 +5676,6 @@ private theorem liftM_posBranch (x : Blueprint.Space (a + n + extra))
       (branchTuple E G C x) b := by
   simp only [posBranch, liftM_full2, Fin.append_right, Fin.append_left]
 
-
-
-
 /-- Branch-block equations (rewriting equations pulled back along old arguments). -/
 noncomputable def eqBranch (z : Blueprint.Space ((a + n + extra) + addC_full2 E G C)) :
     Blueprint.Space (branchAdded E G C) :=
@@ -6206,11 +5693,6 @@ noncomputable def eqBranch (z : Blueprint.Space ((a + n + extra) + addC_full2 E 
 def posRoot (k : Fin (RpowElim.rd E G C)) :
     Fin ((a + n + extra) + addC_full2 E G C) :=
   Fin.natAdd (a + n + extra) (rootPosFull2 E G C k)
-
-/-- Mid base coordinate as an explicit base function (for root equations). -/
-noncomputable def midCoord (k : Fin (RpowElim.rd E G C))
-    (x : Blueprint.Space (a + n + extra)) : ℝ :=
-  (Fin.append x (branchTuple E G C x)) (RpowElim.rootBase E G C k)
 
 /-- Root-block equations (positive B-th roots of mid base coordinates). -/
 noncomputable def eqRoot (z : Blueprint.Space ((a + n + extra) + addC_full2 E G C)) :
@@ -6296,215 +5778,6 @@ private theorem preimage_inter_open {D D' : ℕ} (f : Blueprint.Space D → Blue
   have hmemU : f x ∈ U := hxU
   exact Filter.inter_mem ((hcont x hx).preimage_mem_nhds (hU.mem_nhds hmemU))
     (hs.mem_nhds hxs)
-
-/-- BaseM set for openness reasoning. -/
-private theorem baseM_set_eq :
-    { x : Blueprint.Space (a + n + extra) | JetReduction.BaseM E G C x } =
-    (⋂ j : UsedOld E, ((fun x : Blueprint.Space (a + n + extra) => oldArgs E j x) ⁻¹'
-      (cornerRewriting E G C j).graph.base)) ∩ G.domain := by
-  ext x
-  unfold JetReduction.BaseM
-  simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage,
-    Set.mem_inter_iff]
-
-/-- Old arguments are globally continuous. -/
-private theorem oldArgs_continuous (j : UsedOld E) :
-    Continuous (fun x : Blueprint.Space (a + n + extra) => oldArgs E j x) := by
-  have horig : Continuous (S.original extra) := by
-    continuity
-  have hargs : Continuous (fun y : Blueprint.Space (a + n) =>
-      (E.call j.1).arguments y) := by
-    continuity
-  unfold oldArgs
-  exact hargs.comp horig
-
-/-- Branch tuples are continuous on the base set. -/
-private theorem branchTuple_continuousOn :
-    ContinuousOn (fun x : Blueprint.Space (a + n + extra) => branchTuple E G C x)
-      { x | JetReduction.BaseM E G C x } := by
-  rw [continuousOn_pi]
-  intro b
-  have hpos : branchPos E G C ((Fintype.equivFin (BranchCoords E G C)).symm b) = b := by
-    simp only [branchPos, Equiv.toEmbedding_apply]
-    exact Equiv.apply_symm_apply _ _
-  -- composition function with explicit projections (no destructuring)
-  have hcomp : ContinuousOn
-      (fun x : Blueprint.Space (a + n + extra) =>
-        (cornerRewriting E G C ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.branch
-          (oldArgs E ((Fintype.equivFin (BranchCoords E G C)).symm b).1 x)
-          ((Fintype.equivFin (BranchCoords E G C)).symm b).2)
-      { x | JetReduction.BaseM E G C x } := by
-    have hana := (cornerRewriting E G C
-        ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.branch_analytic
-    have hcont : ContinuousOn
-        (fun y : Blueprint.Space
-            (E.call ((Fintype.equivFin (BranchCoords E G C)).symm b).1.1).argumentCount =>
-          (cornerRewriting E G C
-            ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.branch y)
-        (cornerRewriting E G C
-          ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.base :=
-      hana.continuousOn
-    have happ : ContinuousOn
-        (fun z : Blueprint.Space _ => z ((Fintype.equivFin (BranchCoords E G C)).symm b).2)
-        (Set.univ) :=
-      (continuous_apply _).continuousOn
-    have hbr : ContinuousOn
-        (fun y : Blueprint.Space
-            (E.call ((Fintype.equivFin (BranchCoords E G C)).symm b).1.1).argumentCount =>
-          (cornerRewriting E G C
-            ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.branch y
-            ((Fintype.equivFin (BranchCoords E G C)).symm b).2)
-        (cornerRewriting E G C
-          ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.base :=
-      happ.comp hcont (fun y _ => Set.mem_univ _)
-    have hold : ContinuousOn
-        (fun x : Blueprint.Space (a + n + extra) =>
-          oldArgs E ((Fintype.equivFin (BranchCoords E G C)).symm b).1 x)
-        { x | JetReduction.BaseM E G C x } :=
-      (oldArgs_continuous E
-        ((Fintype.equivFin (BranchCoords E G C)).symm b).1).continuousOn
-    have hmaps : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-        JetReduction.BaseM E G C x },
-        oldArgs E ((Fintype.equivFin (BranchCoords E G C)).symm b).1 x ∈
-        (cornerRewriting E G C
-          ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.base := by
-      intro x hx
-      exact hx.1 ((Fintype.equivFin (BranchCoords E G C)).symm b).1
-    have hcomp2 := hbr.comp hold hmaps
-    exact hcomp2
-  -- transfer to branchTuple coordinate via pointwise equality (reals, no motive issue)
-  refine hcomp.congr ?_
-  intro x hx
-  show branchTuple E G C x b =
-    (cornerRewriting E G C ((Fintype.equivFin (BranchCoords E G C)).symm b).1).graph.branch
-      (oldArgs E ((Fintype.equivFin (BranchCoords E G C)).symm b).1 x)
-      ((Fintype.equivFin (BranchCoords E G C)).symm b).2
-  have h1 : branchTuple E G C x b =
-      branchTuple E G C x
-        (branchPos E G C ((Fintype.equivFin (BranchCoords E G C)).symm b)) := by
-    rw [hpos]
-  rw [h1]
-  -- branchPos (symm b) unfolds to equivFin (symm b); eta-normalize for the lemma
-  show branchTuple E G C x
-      (branchPos E G C ⟨((Fintype.equivFin (BranchCoords E G C)).symm b).1,
-        ((Fintype.equivFin (BranchCoords E G C)).symm b).2⟩) = _
-  rw [branchTuple_pos]
-
-/-- Root values are continuous on the base set. -/
-private theorem rootVals_continuousOn :
-    ContinuousOn (fun x : Blueprint.Space (a + n + extra) => RpowElim.rootVals E G C x)
-      { x | JetReduction.BaseM E G C x } := by
-  rw [continuousOn_pi]
-  intro k
-  have hmid : ContinuousOn
-      (fun x : Blueprint.Space (a + n + extra) =>
-        (Fin.append x (branchTuple E G C x)) (RpowElim.rootBase E G C k))
-      { x | JetReduction.BaseM E G C x } := by
-    obtain ⟨t, ht⟩ : ∃ t : Fin (a + n + extra) ⊕ Fin (branchAdded E G C),
-        finSumFinEquiv t = RpowElim.rootBase E G C k :=
-      ⟨_, Equiv.apply_symm_apply _ _⟩
-    cases t with
-    | inl i =>
-        have hk : RpowElim.rootBase E G C k = Fin.castAdd (branchAdded E G C) i := by
-          rw [← ht]
-          exact finSumFinEquiv_apply_left _
-        have hfun : (fun x : Blueprint.Space (a + n + extra) =>
-            (Fin.append x (branchTuple E G C x)) (RpowElim.rootBase E G C k)) =
-            (fun x : Blueprint.Space (a + n + extra) => x i) := by
-          funext x
-          rw [hk, Fin.append_left]
-        rw [hfun]
-        exact (continuous_apply i).continuousOn
-    | inr b =>
-        have hk : RpowElim.rootBase E G C k = Fin.natAdd (a + n + extra) b := by
-          rw [← ht]
-          exact finSumFinEquiv_apply_right _
-        have hfun : (fun x : Blueprint.Space (a + n + extra) =>
-            (Fin.append x (branchTuple E G C x)) (RpowElim.rootBase E G C k)) =
-            (fun x : Blueprint.Space (a + n + extra) => branchTuple E G C x b) := by
-          funext x
-          rw [hk, Fin.append_right]
-        rw [hfun]
-        have hcoord : ContinuousOn
-            ((fun y : Blueprint.Space (branchAdded E G C) => y b) ∘
-             (fun x : Blueprint.Space (a + n + extra) => branchTuple E G C x))
-            { x | JetReduction.BaseM E G C x } :=
-          (continuous_apply b).continuousOn.comp (branchTuple_continuousOn E G C)
-            (fun x _ => Set.mem_univ _)
-        exact hcoord
-  have hrpow : Continuous (fun t : ℝ => Real.rpow t ((1 : ℝ) / RpowElim.rootB E G C k)) := by
-    have hnn : (0 : ℝ) ≤ (1 : ℝ) / (RpowElim.rootB E G C k) := by
-      positivity
-    exact Real.continuous_rpow_const hnn
-  have hcomp := hrpow.continuousOn.comp hmid (fun x _ => Set.mem_univ _)
-  exact hcomp
-
-/-- Finite appends preserve continuity on a set. -/
-private theorem continuousOn_append {m₁ m₂ : ℕ} {f₁ : Blueprint.Space (a + n + extra) → Blueprint.Space m₁}
-    {f₂ : Blueprint.Space (a + n + extra) → Blueprint.Space m₂}
-    (h₁ : ContinuousOn f₁ { x | JetReduction.BaseM E G C x })
-    (h₂ : ContinuousOn f₂ { x | JetReduction.BaseM E G C x }) :
-    ContinuousOn (fun x => Fin.append (f₁ x) (f₂ x))
-      { x | JetReduction.BaseM E G C x } := by
-  rw [continuousOn_pi]
-  intro i
-  obtain ⟨t, ht⟩ : ∃ t : Fin m₁ ⊕ Fin m₂, finSumFinEquiv t = i :=
-    ⟨_, Equiv.apply_symm_apply _ _⟩
-  cases t with
-  | inl j =>
-      have hi : i = Fin.castAdd m₂ j := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_left _
-      have hfun : (fun x : Blueprint.Space (a + n + extra) =>
-          Fin.append (f₁ x) (f₂ x) (Fin.castAdd m₂ j)) =
-          (fun x : Blueprint.Space (a + n + extra) => f₁ x j) := by
-        funext x
-        exact (Fin.append_left _ _) j
-      have hcoord : ContinuousOn
-          (fun x : Blueprint.Space (a + n + extra) => f₁ x j)
-          { x | JetReduction.BaseM E G C x } := by
-        have hcomp2 : ContinuousOn
-            ((fun y : Blueprint.Space m₁ => y j) ∘ f₁)
-            { x | JetReduction.BaseM E G C x } :=
-          (continuous_apply j).continuousOn.comp h₁ (fun x _ => Set.mem_univ _)
-        exact hcomp2
-      rw [hi]
-      simpa [hfun] using hcoord
-  | inr j =>
-      have hi : i = Fin.natAdd m₁ j := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_right _
-      have hfun : (fun x : Blueprint.Space (a + n + extra) =>
-          Fin.append (f₁ x) (f₂ x) (Fin.natAdd m₁ j)) =
-          (fun x : Blueprint.Space (a + n + extra) => f₂ x j) := by
-        funext x
-        exact (Fin.append_right _ _) j
-      have hcoord : ContinuousOn
-          (fun x : Blueprint.Space (a + n + extra) => f₂ x j)
-          { x | JetReduction.BaseM E G C x } := by
-        have hcomp2 : ContinuousOn
-            ((fun y : Blueprint.Space m₂ => y j) ∘ f₂)
-            { x | JetReduction.BaseM E G C x } :=
-          (continuous_apply j).continuousOn.comp h₂ (fun x _ => Set.mem_univ _)
-        exact hcomp2
-      rw [hi]
-      simpa [hfun] using hcoord
-
-/-- Rpow-stage lifts are continuous on the base set. -/
-private theorem liftM_rpow_continuousOn :
-    ContinuousOn (fun x : Blueprint.Space (a + n + extra) =>
-      RpowElim.liftM_rpow E G C x)
-      { x | JetReduction.BaseM E G C x } := by
-  have hx : ContinuousOn (fun x : Blueprint.Space (a + n + extra) => x)
-      { x | JetReduction.BaseM E G C x } :=
-    continuous_id.continuousOn
-  have hbr := branchTuple_continuousOn E G C
-  have hrt := rootVals_continuousOn E G C
-  -- liftM_rpow x = append x (append branch roots); reassociate via append lemmas
-  have hinner := continuousOn_append E G C hbr hrt
-  have hall := continuousOn_append E G C hx hinner
-  -- hall is about append-nested functions; convert to liftM_rpow via defeq
-  exact hall
 
 /-- Value arguments are regular at rpow lifts over the base. -/
 private theorem valArgV_regular (v : ValIdx E G C) (l : Fin (arityV E G C v))
@@ -6605,247 +5878,6 @@ private theorem valArgV_regular (v : ValIdx E G C) (l : Fin (arityV E G C v))
           simp [hsome] at a
       rw [hval]
       exact harg
-
-/-- Analytic block values are continuous on the base set. -/
-private theorem analyticValsV_continuousOn :
-    ContinuousOn (fun x : Blueprint.Space (a + n + extra) => analyticValsV E G C x)
-      { x | JetReduction.BaseM E G C x } := by
-  rw [continuousOn_pi]
-  intro b
-  obtain ⟨⟨v, l⟩, hb⟩ :=
-    (Fintype.equivFin (Σ v : ValIdx E G C, Fin (arityV E G C v))).surjective b
-  have hocc : occBlockV E G C v l =
-      (Fintype.equivFin _) ⟨v, l⟩ := occBlockV_apply E G C v l
-  have hfun : (fun x : Blueprint.Space (a + n + extra) =>
-      analyticValsV E G C x b) =
-      (fun x : Blueprint.Space (a + n + extra) =>
-        (valArgV E G C v l).eval (RpowElim.liftM_rpow E G C x)) := by
-    funext x
-    have hb2 : b = (Fintype.equivFin _) ⟨v, l⟩ := hb.symm
-    rw [hb2, ← hocc]
-    exact analyticValsV_block E G C x v l
-  rw [hfun]
-  -- eval is analytic (hence continuous) at each rpow lift over the base
-  have hevalOn : ContinuousOn
-      ((valArgV E G C v l).eval)
-      (RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x }) := by
-    intro y hy
-    obtain ⟨x, hxM, rfl⟩ := hy
-    have hR := valArgV_regular E G C v l x hxM
-    have hA := Hilbert16.MatchingSystems.TerminalExpression.analyticAt_eval
-      (valArgV E G C v l) hR
-    exact hA.continuousAt.continuousWithinAt
-  have hlift := liftM_rpow_continuousOn E G C
-  have hmaps : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-      JetReduction.BaseM E G C x },
-      RpowElim.liftM_rpow E G C x ∈
-      RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x } := by
-    intro x hx
-    exact Set.mem_image_of_mem _ hx
-  exact hevalOn.comp hlift hmaps
-
-/-- Analytic values are continuous on the base set. -/
-private theorem valVals_continuousOn :
-    ContinuousOn (fun x : Blueprint.Space (a + n + extra) => valVals E G C x)
-      { x | JetReduction.BaseM E G C x } := by
-  rw [continuousOn_pi]
-  intro b
-  obtain ⟨v, hb⟩ := (Fintype.equivFin (ValIdx E G C)).surjective b
-  have heq : valSlot E G C v = b := hb
-  have hfun : (fun x : Blueprint.Space (a + n + extra) => valVals E G C x b) =
-      (fun x : Blueprint.Space (a + n + extra) =>
-        valVals E G C x (valSlot E G C v)) := by
-    rw [heq]
-  rw [hfun]
-  cases v with
-  | inl wj =>
-      obtain ⟨j, w, ⟨p, hmem⟩⟩ := wj
-      obtain ⟨ar, op, args, hsubA⟩ := LimitStage.paths_mem_analytic
-        (RpowElim.jetExprEqRpow E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)) p hmem
-      have hsome : _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataEq
-          E G C j w p = some ⟨ar, op, args⟩ :=
-        _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataEq_correct
-          E G C j w p ar op args hsubA
-      have hval : ∀ x : Blueprint.Space (a + n + extra),
-          valVals E G C x (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)) =
-          op.value (fun l : Fin ar => (args l).eval
-            (RpowElim.liftM_rpow E G C x)) := by
-        intro x
-        have hvs := valVals_slot_eq E G C x j w p hmem
-        rw [hsome] at hvs
-        simpa [Option_map_getD_some] using hvs
-      have htuple : ContinuousOn
-          (fun x : Blueprint.Space (a + n + extra) => fun l : Fin ar =>
-            (args l).eval (RpowElim.liftM_rpow E G C x))
-          { x | JetReduction.BaseM E G C x } := by
-        rw [continuousOn_pi]
-        intro l
-        have hRtop := RpowElim.jetExprEqRpow_regular E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)
-        -- regularity of this argument via descent from the analytic node
-        have hnode : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-            JetReduction.BaseM E G C x },
-            (Blueprint.TerminalExpression.analytic ar op args).RegularAt
-              (RpowElim.liftM_rpow E G C x) := by
-          intro x hM
-          exact LimitStage.regularAt_subterm _ _ p _
-            (hRtop x hM) hsubA
-        have hreg : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-            JetReduction.BaseM E G C x },
-            (args l).RegularAt (RpowElim.liftM_rpow E G C x) := by
-          intro x hM
-          have hn := hnode x hM
-          simp only [Blueprint.TerminalExpression.RegularAt] at hn
-          exact hn.1 l
-        have hevalOn : ContinuousOn ((args l).eval)
-            (RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x }) := by
-          intro y hy
-          obtain ⟨x, hxM, rfl⟩ := hy
-          have hR := hreg x hxM
-          have hA := Hilbert16.MatchingSystems.TerminalExpression.analyticAt_eval
-            (args l) hR
-          exact hA.continuousAt.continuousWithinAt
-        have hlift := liftM_rpow_continuousOn E G C
-        have hmaps : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-            JetReduction.BaseM E G C x },
-            RpowElim.liftM_rpow E G C x ∈
-            RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x } := by
-          intro x hx
-          exact Set.mem_image_of_mem _ hx
-        exact hevalOn.comp hlift hmaps
-      have hop : ContinuousOn op.value
-          (Metric.ball op.center op.radius) := by
-        have hsub : Metric.ball op.center op.radius ⊆
-            Metric.ball op.center (2 * op.radius) :=
-          Metric.ball_subset_ball (by linarith [op.radius_positive])
-        exact op.analytic.continuousOn.mono hsub
-      have hball : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-          JetReduction.BaseM E G C x },
-          (fun l : Fin ar => (args l).eval
-            (RpowElim.liftM_rpow E G C x)) ∈
-          Metric.ball op.center op.radius := by
-        intro x hM
-        have hRtop := RpowElim.jetExprEqRpow_regular E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2) x hM
-        have hnode := LimitStage.regularAt_subterm
-          (RpowElim.jetExprEqRpow E G C j w.1
-            (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (Blueprint.TerminalExpression.analytic ar op args) p
-          (RpowElim.liftM_rpow E G C x) hRtop hsubA
-        simp only [Blueprint.TerminalExpression.RegularAt] at hnode
-        exact hnode.2
-      have hcomp := hop.comp htuple hball
-      have hfun2 : (fun x : Blueprint.Space (a + n + extra) =>
-          valVals E G C x (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩))) =
-          (fun x : Blueprint.Space (a + n + extra) =>
-            op.value (fun l : Fin ar => (args l).eval
-              (RpowElim.liftM_rpow E G C x))) :=
-        funext hval
-      rw [hfun2]
-      exact hcomp
-  | inr wj =>
-      obtain ⟨j, w, ⟨p, hmem⟩⟩ := wj
-      obtain ⟨ar, op, args, hsubA⟩ := LimitStage.paths_mem_analytic
-        (RpowElim.jetExprMgRpow E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)) p hmem
-      have hsome : _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataMg
-          E G C j w p = some ⟨ar, op, args⟩ :=
-        _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataMg_correct
-          E G C j w p ar op args hsubA
-      have hval : ∀ x : Blueprint.Space (a + n + extra),
-          valVals E G C x (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)) =
-          op.value (fun l : Fin ar => (args l).eval
-            (RpowElim.liftM_rpow E G C x)) := by
-        intro x
-        have hvs := valVals_slot_eq_mg E G C x j w p hmem
-        rw [hsome] at hvs
-        simpa [Option_map_getD_some] using hvs
-      have htuple : ContinuousOn
-          (fun x : Blueprint.Space (a + n + extra) => fun l : Fin ar =>
-            (args l).eval (RpowElim.liftM_rpow E G C x))
-          { x | JetReduction.BaseM E G C x } := by
-        rw [continuousOn_pi]
-        intro l
-        have hRtop := RpowElim.jetExprMgRpow_regular E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)
-        have hnode : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-            JetReduction.BaseM E G C x },
-            (Blueprint.TerminalExpression.analytic ar op args).RegularAt
-              (RpowElim.liftM_rpow E G C x) := by
-          intro x hM
-          exact LimitStage.regularAt_subterm _ _ p _
-            (hRtop x hM) hsubA
-        have hreg : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-            JetReduction.BaseM E G C x },
-            (args l).RegularAt (RpowElim.liftM_rpow E G C x) := by
-          intro x hM
-          have hn := hnode x hM
-          simp only [Blueprint.TerminalExpression.RegularAt] at hn
-          exact hn.1 l
-        have hevalOn : ContinuousOn ((args l).eval)
-            (RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x }) := by
-          intro y hy
-          obtain ⟨x, hxM, rfl⟩ := hy
-          have hR := hreg x hxM
-          have hA := Hilbert16.MatchingSystems.TerminalExpression.analyticAt_eval
-            (args l) hR
-          exact hA.continuousAt.continuousWithinAt
-        have hlift := liftM_rpow_continuousOn E G C
-        have hmaps : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-            JetReduction.BaseM E G C x },
-            RpowElim.liftM_rpow E G C x ∈
-            RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x } := by
-          intro x hx
-          exact Set.mem_image_of_mem _ hx
-        exact hevalOn.comp hlift hmaps
-      have hop : ContinuousOn op.value
-          (Metric.ball op.center op.radius) := by
-        have hsub : Metric.ball op.center op.radius ⊆
-            Metric.ball op.center (2 * op.radius) :=
-          Metric.ball_subset_ball (by linarith [op.radius_positive])
-        exact op.analytic.continuousOn.mono hsub
-      have hball : ∀ x ∈ { x : Blueprint.Space (a + n + extra) |
-          JetReduction.BaseM E G C x },
-          (fun l : Fin ar => (args l).eval
-            (RpowElim.liftM_rpow E G C x)) ∈
-          Metric.ball op.center op.radius := by
-        intro x hM
-        have hRtop := RpowElim.jetExprMgRpow_regular E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2) x hM
-        have hnode := LimitStage.regularAt_subterm
-          (RpowElim.jetExprMgRpow E G C j w.1
-            (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2))
-          (Blueprint.TerminalExpression.analytic ar op args) p
-          (RpowElim.liftM_rpow E G C x) hRtop hsubA
-        simp only [Blueprint.TerminalExpression.RegularAt] at hnode
-        exact hnode.2
-      have hcomp := hop.comp htuple hball
-      have hfun2 : (fun x : Blueprint.Space (a + n + extra) =>
-          valVals E G C x (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩))) =
-          (fun x : Blueprint.Space (a + n + extra) =>
-            op.value (fun l : Fin ar => (args l).eval
-              (RpowElim.liftM_rpow E G C x))) :=
-        funext hval
-      rw [hfun2]
-      exact hcomp
-
-/-- Stage-2 lifts are continuous on the base set. -/
-private theorem liftM_full2_continuousOn :
-    ContinuousOn (fun x : Blueprint.Space (a + n + extra) => liftM_full2 E G C x)
-      { x | JetReduction.BaseM E G C x } := by
-  have hx : ContinuousOn (fun x : Blueprint.Space (a + n + extra) => x)
-      { x | JetReduction.BaseM E G C x } :=
-    continuous_id.continuousOn
-  have hbr := branchTuple_continuousOn E G C
-  have hrt := rootVals_continuousOn E G C
-  have hbl := analyticValsV_continuousOn E G C
-  have hvl := valVals_continuousOn E G C
-  have h34 := continuousOn_append E G C hbl hvl
-  have h234 := continuousOn_append E G C hrt h34
-  have h1234 := continuousOn_append E G C hbr h234
-  have hall := continuousOn_append E G C hx h1234
-  exact hall
 
 /-- Old arguments are analytic on any set. -/
 private theorem oldArgs_analyticOnNhd (j : UsedOld E)
@@ -7911,87 +6943,6 @@ private theorem eqRoot_analyticOnNhd :
   rw [e1]
   exact hu.sub ht
 
-/-- Block evaluations are analytic on the block-regularity ambient. -/
-private theorem blockEval_analyticOnNhd (s : BlockIdx E G C) :
-    AnalyticOnNhd ℝ (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-      blockEval E G C s z)
-      (ambientBlockReg E G C) := by
-  have hmember : ∀ z ∈ ambientBlockReg E G C,
-      z ∈ (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-        RpowElim.liftM_rpow E G C
-          (fun i : Fin (a + n + extra) =>
-            z (Fin.castAdd (addC_full2 E G C) i))) ⁻¹'
-        { y | (valArgV E G C s.1 s.2).RegularAt y } ∩ oldPartBase E G C := by
-    intro z hz
-    simp only [ambientBlockReg, Set.mem_inter_iff, Set.mem_iInter] at hz
-    exact hz.1 s
-  have hinner : AnalyticOnNhd ℝ
-      (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-        RpowElim.liftM_rpow E G C
-          (fun i : Fin (a + n + extra) =>
-            z (Fin.castAdd (addC_full2 E G C) i)))
-      (ambientBlockReg E G C) := by
-    have hbase : AnalyticOnNhd ℝ
-        (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-          RpowElim.liftM_rpow E G C
-            (fun i : Fin (a + n + extra) =>
-              z (Fin.castAdd (addC_full2 E G C) i)))
-        (oldPartBase E G C) := by
-      have hlift := liftM_rpow_analyticOnNhd E G C
-      have hold : AnalyticOnNhd ℝ
-          (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-            fun i : Fin (a + n + extra) =>
-              z (Fin.castAdd (addC_full2 E G C) i))
-          (oldPartBase E G C) :=
-        ((Hilbert16.Graphs.firstBlockCLM (a + n + extra)
-          (addC_full2 E G C)).analyticOnNhd _).mono (Set.subset_univ _)
-      exact hlift.comp hold (fun z hz => hz)
-    exact hbase.mono Set.inter_subset_right
-  have heval : AnalyticOnNhd ℝ ((valArgV E G C s.1 s.2).eval)
-      (RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x }) := by
-    intro y hy
-    obtain ⟨x, hxM, rfl⟩ := hy
-    have hR := valArgV_regular E G C s.1 s.2 x hxM
-    exact Hilbert16.MatchingSystems.TerminalExpression.analyticAt_eval
-      (valArgV E G C s.1 s.2) hR
-  have hmaps : ∀ z ∈ ambientBlockReg E G C,
-      RpowElim.liftM_rpow E G C
-        (fun i : Fin (a + n + extra) =>
-          z (Fin.castAdd (addC_full2 E G C) i)) ∈
-        RpowElim.liftM_rpow E G C '' { x | JetReduction.BaseM E G C x } := by
-    intro z hz
-    obtain ⟨hreg, hbase⟩ := hmember z hz
-    exact Set.mem_image_of_mem _ hbase
-  have hcomp := heval.comp hinner hmaps
-  have hfun : (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-      blockEval E G C s z) =
-      ((valArgV E G C s.1 s.2).eval ∘
-        (fun z => RpowElim.liftM_rpow E G C
-          (fun i : Fin (a + n + extra) =>
-            z (Fin.castAdd (addC_full2 E G C) i)))) := rfl
-  rw [hfun]
-  exact hcomp
-
-/-- Block equations are analytic on the block-regularity ambient. -/
-private theorem eqBlock_analyticOnNhd :
-    AnalyticOnNhd ℝ (eqBlock E G C) (ambientBlockReg E G C) := by
-  apply AnalyticOnNhd.pi
-  intro b
-  obtain ⟨s, hb⟩ := (Fintype.equivFin
-    (Σ v : ValIdx E G C, Fin (arityV E G C v))).surjective b
-  have heq : (Fintype.equivFin
-      (Σ v : ValIdx E G C, Fin (arityV E G C v))).symm b = s := by
-    rw [← hb, Equiv.symm_apply_apply]
-  have hval : (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-      eqBlock E G C z b) =
-      (fun z => z (posBlock E G C s) - blockEval E G C s z) := by
-    funext z
-    simp only [eqBlock, heq]
-  rw [hval]
-  exact ((ContinuousLinearMap.proj (posBlock E G C s) :
-    Blueprint.Space ((a + n + extra) + addC_full2 E G C) →L[ℝ] ℝ).analyticOnNhd _).sub
-    (blockEval_analyticOnNhd E G C s)
-
 /-- Value equations are analytic on the value-ball ambient. -/
 private theorem eqVal_analyticOnNhd :
     AnalyticOnNhd ℝ (eqVal E G C) (ambientValBall E G C) := by
@@ -8159,51 +7110,6 @@ private theorem eqVal_analyticOnNhd :
         (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)) :
         Blueprint.Space ((a + n + extra) + addC_full2 E G C) →L[ℝ] ℝ).analyticOnNhd _).sub
         (by simpa [Function.comp_def] using hcomp)
-
-/-- Appending zero tuples gives zero. -/
-private theorem append_zero_eq {m₁ m₂ : ℕ} :
-    Fin.append (0 : Blueprint.Space m₁) (0 : Blueprint.Space m₂) = 0 := by
-  funext i
-  obtain ⟨t, ht⟩ : ∃ t : Fin m₁ ⊕ Fin m₂, finSumFinEquiv t = i :=
-    ⟨_, Equiv.apply_symm_apply _ _⟩
-  cases t with
-  | inl j =>
-      have hi : i = Fin.castAdd m₂ j := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_left _
-      simp [hi]
-  | inr j =>
-      have hi : i = Fin.natAdd m₁ j := by
-        rw [← ht]
-        exact finSumFinEquiv_apply_right _
-      simp [hi]
-
-/-- Combined equations are analytic on the graph ambient. -/
-private theorem graphEquation_analyticOnNhd :
-    AnalyticOnNhd ℝ (graphEquation E G C) (graphAmbient E G C) := by
-  have sBr : graphAmbient E G C ⊆ ambientBranch E G C := by
-    intro z hz
-    simp only [graphAmbient, Set.mem_inter_iff] at hz
-    exact hz.1
-  have sBl : graphAmbient E G C ⊆ ambientBlockReg E G C := by
-    intro z hz
-    simp only [graphAmbient, Set.mem_inter_iff] at hz
-    exact hz.2.1
-  have sVl : graphAmbient E G C ⊆ ambientValBall E G C := by
-    intro z hz
-    simp only [graphAmbient, Set.mem_inter_iff] at hz
-    exact hz.2.2.1
-  have h1 : AnalyticOnNhd ℝ (eqBranch E G C) (graphAmbient E G C) :=
-    (eqBranch_analyticOnNhd E G C).mono sBr
-  have h2 : AnalyticOnNhd ℝ (eqRoot E G C) (graphAmbient E G C) :=
-    (eqRoot_analyticOnNhd E G C).mono (Set.subset_univ _)
-  have h3 : AnalyticOnNhd ℝ (eqBlock E G C) (graphAmbient E G C) :=
-    (eqBlock_analyticOnNhd E G C).mono sBl
-  have h4 : AnalyticOnNhd ℝ (eqVal E G C) (graphAmbient E G C) :=
-    (eqVal_analyticOnNhd E G C).mono sVl
-  have hall := analyticOnNhd_append h1
-    (analyticOnNhd_append h2 (analyticOnNhd_append h3 h4))
-  exact hall
 
 /-- Branch equations as a function of old and branch parts only. -/
 noncomputable def branchEqOf (xo : Blueprint.Space (a + n + extra))
@@ -8414,15 +7320,6 @@ private theorem graphAmbient_open : IsOpen (graphAmbient E G C) :=
   (ambientBranch_open E G C).inter
     ((ambientBlockReg_open E G C).inter
       ((ambientValBall_open E G C).inter (ambientRootPos_open E G C)))
-
-private theorem blockW_open (s : BlockIdx E G C) :
-    IsOpen (blockQuot E G C s).2.2 :=
-  (Classical.choose_spec (blockQuot_exists E G C s)).2.2.1
-
-/-- Block W membership of the full limit. -/
-private theorem blockW_mem (s : BlockIdx E G C) :
-    LimitStage.limFull E G C ∈ (blockQuot E G C s).2.2 :=
-  (Classical.choose_spec (blockQuot_exists E G C s)).2.2.2.1
 
 /-- The graph base is the base predicate (direct equations need no W-restriction;
 tied holds globally on the base by definitional eval agreements). -/
@@ -8777,46 +7674,6 @@ private theorem eqRoot_tied (x : Blueprint.Space (a + n + extra))
   rw [hred, hu, ht, hpow, sub_self]
   rfl
 
-/-- Block equations vanish at lifts on the base. -/
-private theorem eqBlock_tied (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) :
-    eqBlock E G C (liftM_full2 E G C x) = 0 := by
-  funext b
-  obtain ⟨s, hb⟩ := (Fintype.equivFin
-    (Σ v : ValIdx E G C, Fin (arityV E G C v))).surjective b
-  have heq : (Fintype.equivFin
-      (Σ v : ValIdx E G C, Fin (arityV E G C v))).symm b = s := by
-    rw [← hb, Equiv.symm_apply_apply]
-  have hval : eqBlock E G C (liftM_full2 E G C x) b =
-      (liftM_full2 E G C x) (posBlock E G C s) - blockEval E G C s
-        (liftM_full2 E G C x) := by
-    simp only [eqBlock, heq]
-  rw [hval]
-  have hold : (fun i : Fin (a + n + extra) => (liftM_full2 E G C x)
-      (Fin.castAdd (addC_full2 E G C) i)) = x :=
-    funext (liftM_full2_first E G C x)
-  have hBE : blockEval E G C s (liftM_full2 E G C x) =
-      ((valArgV E G C s.1 s.2).eval (RpowElim.liftM_rpow E G C x)) := by
-    simp only [blockEval, hold]
-  have hPB : (liftM_full2 E G C x) (posBlock E G C s) =
-      ((valArgV E G C s.1 s.2).eval (RpowElim.liftM_rpow E G C x)) := by
-    have h1 := liftM_posBlock E G C x s
-    have h2 := analyticValsV_block E G C x s.1 s.2
-    rw [h1]
-    exact h2
-  rw [hPB, hBE, sub_self]
-  rfl
-
-/-- Combined equations vanish at lifts on the base. -/
-private theorem graphEquation_tied (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) :
-    graphEquation E G C (liftM_full2 E G C x) = 0 := by
-  have h1 := eqBranch_tied E G C x hM
-  have h2 := eqRoot_tied E G C x hM
-  have h3 := eqBlock_tied E G C x hM
-  have h4 := eqVal_tied E G C x hM
-  simp only [graphEquation, h1, h2, h3, h4, append_zero_eq]
-
 /-- Old-part coordinates of a split tuple. -/
 private theorem split_old (x : Blueprint.Space (a + n + extra))
     (y : Blueprint.Space (addC_full2 E G C)) (i : Fin (a + n + extra)) :
@@ -8829,59 +7686,6 @@ private theorem split_branch (x : Blueprint.Space (a + n + extra))
     (Fin.append x y) (posBranch E G C b) =
       y (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b) := by
   simp only [posBranch, Fin.append_right]
-
-/-- Root coordinates of a split tuple. -/
-private theorem split_root (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C)) (k : Fin (RpowElim.rd E G C)) :
-    (Fin.append x y) (posRoot E G C k) = y (rootPosFull2 E G C k) := by
-  simp only [posRoot, Fin.append_right]
-
-/-- Equation zeros split into the four blocks. -/
-private theorem zero_branch (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C))
-    (hzero : graphEquation E G C (Fin.append x y) = 0) :
-    eqBranch E G C (Fin.append x y) = 0 := by
-  funext b
-  have h := congrFun hzero
-    (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b)
-  simp only [graphEquation, Fin.append_left, Pi.zero_apply] at h
-  exact h
-
-/-- Root equation zeros. -/
-private theorem zero_root (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C))
-    (hzero : graphEquation E G C (Fin.append x y) = 0) :
-    eqRoot E G C (Fin.append x y) = 0 := by
-  funext k
-  have h := congrFun hzero (Fin.natAdd (branchAdded E G C)
-    (Fin.castAdd (atotV E G C + vtot E G C) k))
-  simp only [graphEquation, Pi.zero_apply] at h
-  rw [Fin.append_right, Fin.append_left] at h
-  exact h
-
-/-- Block equation zeros. -/
-private theorem zero_block (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C))
-    (hzero : graphEquation E G C (Fin.append x y) = 0) :
-    eqBlock E G C (Fin.append x y) = 0 := by
-  funext b
-  have h := congrFun hzero (Fin.natAdd (branchAdded E G C)
-    (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))
-  simp only [graphEquation, Pi.zero_apply] at h
-  rw [Fin.append_right, Fin.append_right, Fin.append_left] at h
-  exact h
-
-/-- Value equation zeros. -/
-private theorem zero_val (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C))
-    (hzero : graphEquation E G C (Fin.append x y) = 0) :
-    eqVal E G C (Fin.append x y) = 0 := by
-  funext b
-  have h := congrFun hzero (Fin.natAdd (branchAdded E G C)
-    (Fin.natAdd (RpowElim.rd E G C) (Fin.natAdd (atotV E G C) b)))
-  simp only [graphEquation, Pi.zero_apply] at h
-  rw [Fin.append_right, Fin.append_right, Fin.append_right] at h
-  exact h
 
 /-- Old arguments read from a split tuple agree with `oldArgs`. -/
 private theorem split_oldArgs (x : Blueprint.Space (a + n + extra))
@@ -9129,58 +7933,6 @@ theorem uniq_takeR (x : Blueprint.Space (a + n + extra))
     hpow.trans hrv_pow.symm
   exact (pow_left_inj₀ hu_nn (le_of_lt hv_pos)
     (by omega : RpowElim.rootB E G C k ≠ 0)).mp hBeq
-
-/-- Block tail of a zero equals the analytic-argument values. -/
-private theorem uniq_takeBl (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C))
-    (hzero : graphEquation E G C (Fin.append x y) = 0) :
-    (fun b : Fin (atotV E G C) => y (Fin.natAdd (branchAdded E G C)
-      (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))) =
-      analyticValsV E G C x := by
-  have hBl0 := zero_block E G C x y hzero
-  funext b
-  obtain ⟨s, hb⟩ := (Fintype.equivFin
-    (Σ v : ValIdx E G C, Fin (arityV E G C v))).surjective b
-  have heq : (Fintype.equivFin
-      (Σ v : ValIdx E G C, Fin (arityV E G C v))).symm b = s := by
-    rw [← hb, Equiv.symm_apply_apply]
-  have hz0 := congrFun hBl0 b
-  have e1 : eqBlock E G C (Fin.append x y) b =
-      (Fin.append x y) (posBlock E G C s) -
-        blockEval E G C s (Fin.append x y) := by
-    simp only [eqBlock, heq]
-  rw [e1] at hz0
-  have hocc : occBlockV E G C s.1 s.2 = b := by
-    rw [occBlockV_apply]
-    have heta : (⟨s.1, s.2⟩ :
-        Σ v : ValIdx E G C, Fin (arityV E G C v)) = s := rfl
-    rw [heta]
-    exact hb
-  have hPB : (Fin.append x y) (posBlock E G C s) =
-      y (Fin.natAdd (branchAdded E G C)
-        (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b))) := by
-    have hpos : posBlock E G C s =
-        Fin.natAdd (a + n + extra) (Fin.natAdd (branchAdded E G C)
-          (Fin.natAdd (RpowElim.rd E G C)
-            (Fin.castAdd (vtot E G C) (occBlockV E G C s.1 s.2)))) := rfl
-    rw [hpos, Fin.append_right, hocc]
-  have hold : (fun i : Fin (a + n + extra) => (Fin.append x y)
-      (Fin.castAdd (addC_full2 E G C) i)) = x :=
-    funext (split_old E G C x y)
-  have hBE : blockEval E G C s (Fin.append x y) =
-      ((valArgV E G C s.1 s.2).eval (RpowElim.liftM_rpow E G C x)) := by
-    simp only [blockEval, hold]
-  have hAV : analyticValsV E G C x b =
-      ((valArgV E G C s.1 s.2).eval (RpowElim.liftM_rpow E G C x)) := by
-    rw [← hocc]
-    exact analyticValsV_block E G C x s.1 s.2
-  have hyb : y (Fin.natAdd (branchAdded E G C)
-      (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b))) =
-      blockEval E G C s (Fin.append x y) := by
-    have hsub := sub_eq_zero.mp hz0
-    rw [hPB] at hsub
-    exact hsub
-  rw [hyb, hBE, ← hAV]
 
 /-- Value coordinate of a zero equals the lifted value, from block agreement
 at its argument slots. Per-value core shared by the compiler uniqueness
@@ -9733,53 +8485,6 @@ theorem split3 (v : Blueprint.Space (atotV E G C + vtot E G C)) :
       simp only [Fin.val_natAdd]
       omega
     rw [← hnat, Fin.append_right]
-
-/-- Zeros in the ambient are the graph branches. -/
-private theorem graph_unique (x : Blueprint.Space (a + n + extra))
-    (hx : x ∈ graphBase E G C) (y : Blueprint.Space (addC_full2 E G C))
-    (hy : Fin.append x y ∈ graphAmbient E G C)
-    (hzero : graphEquation E G C (Fin.append x y) = 0) :
-    y = graphBranch E G C x := by
-  have hM : JetReduction.BaseM E G C x := graphBase_mem E G C x hx
-  have hB := uniq_takeB E G C x hM y hy (zero_branch E G C x y hzero)
-  have hR := uniq_takeR E G C x y hy (zero_root E G C x y hzero) hB
-  have hBl := uniq_takeBl E G C x y hzero
-  have hV := uniq_takeV E G C x y (zero_val E G C x y hzero) hBl
-  have hRw : (fun r : Fin (RpowElim.rd E G C + (atotV E G C + vtot E G C)) =>
-      y (Fin.natAdd (branchAdded E G C) r)) =
-      Fin.append (RpowElim.rootVals E G C x)
-        (Fin.append (analyticValsV E G C x) (valVals E G C x)) := by
-    have h2 := split2 E G C (fun r => y (Fin.natAdd (branchAdded E G C) r))
-    have hR' : (fun k : Fin (RpowElim.rd E G C) =>
-        y (Fin.natAdd (branchAdded E G C)
-          (Fin.castAdd (atotV E G C + vtot E G C) k))) =
-        RpowElim.rootVals E G C x := hR
-    have hBlV : (fun s : Fin (atotV E G C + vtot E G C) =>
-        y (Fin.natAdd (branchAdded E G C)
-          (Fin.natAdd (RpowElim.rd E G C) s))) =
-        Fin.append (analyticValsV E G C x) (valVals E G C x) := by
-      have h3 := split3 E G C (fun s => y (Fin.natAdd (branchAdded E G C)
-        (Fin.natAdd (RpowElim.rd E G C) s)))
-      have hBl' : (fun b : Fin (atotV E G C) =>
-          y (Fin.natAdd (branchAdded E G C)
-            (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))) =
-          analyticValsV E G C x := hBl
-      have hV' : (fun t : Fin (vtot E G C) =>
-          y (Fin.natAdd (branchAdded E G C)
-            (Fin.natAdd (RpowElim.rd E G C) (Fin.natAdd (atotV E G C) t)))) =
-          valVals E G C x := hV
-      rw [hBl', hV'] at h3
-      exact h3
-    rw [hR', hBlV] at h2
-    exact h2
-  have h1 := split1 E G C y
-  rw [hB, hRw] at h1
-  have hG : graphBranch E G C x =
-      Fin.append (branchTuple E G C x)
-        (Fin.append (RpowElim.rootVals E G C x)
-          (Fin.append (analyticValsV E G C x) (valVals E G C x))) := rfl
-  rw [hG]
-  exact h1
 
 /-- Projection to the branch block. -/
 noncomputable def takeBCLM : Blueprint.Space (addC_full2 E G C) →L[ℝ]
@@ -10500,97 +9205,6 @@ private theorem valRow_hasFDerivAt (x : Blueprint.Space (a + n + extra))
       rw [hbridge]
       exact hcomp
 
-/-- Block rows project the analytic-argument block. -/
-noncomputable def blockRow (b : Fin (atotV E G C)) :
-    Blueprint.Space (addC_full2 E G C) →L[ℝ] ℝ :=
-  ContinuousLinearMap.proj
-    (Fin.natAdd (branchAdded E G C)
-      (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))
-
-/-- Block-row derivatives. -/
-private theorem blockRow_hasFDerivAt (x : Blueprint.Space (a + n + extra))
-    (b : Fin (atotV E G C)) :
-    HasFDerivAt (fun y : Blueprint.Space (addC_full2 E G C) =>
-        graphEquation E G C (Fin.append x y)
-          (Fin.natAdd (branchAdded E G C)
-            (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b))))
-      (blockRow E G C b) (graphBranch E G C x) := by
-  have hfun : (fun y : Blueprint.Space (addC_full2 E G C) =>
-      graphEquation E G C (Fin.append x y)
-        (Fin.natAdd (branchAdded E G C)
-          (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))) =
-      (fun y => eqBlock E G C (Fin.append x y) b) := by
-    funext y
-    simp only [graphEquation]
-    rw [Fin.append_right, Fin.append_right, Fin.append_left]
-  rw [hfun]
-  obtain ⟨s, hb⟩ := (Fintype.equivFin
-    (Σ v : ValIdx E G C, Fin (arityV E G C v))).surjective b
-  have heq : (Fintype.equivFin
-      (Σ v : ValIdx E G C, Fin (arityV E G C v))).symm b = s := by
-    rw [← hb, Equiv.symm_apply_apply]
-  have e1 : ∀ y : Blueprint.Space (addC_full2 E G C),
-      eqBlock E G C (Fin.append x y) b =
-        (Fin.append x y) (posBlock E G C s) -
-          blockEval E G C s (Fin.append x y) := by
-    intro y
-    simp only [eqBlock, heq]
-  have hocc : occBlockV E G C s.1 s.2 = b := by
-    rw [occBlockV_apply]
-    have heta : (⟨s.1, s.2⟩ :
-        Σ v : ValIdx E G C, Fin (arityV E G C v)) = s := rfl
-    rw [heta]
-    exact hb
-  have hPB : (fun y : Blueprint.Space (addC_full2 E G C) =>
-      (Fin.append x y) (posBlock E G C s)) =
-      ⇑(blockRow E G C b) := by
-    funext y
-    have hpos : posBlock E G C s =
-        Fin.natAdd (a + n + extra) (Fin.natAdd (branchAdded E G C)
-          (Fin.natAdd (RpowElim.rd E G C)
-            (Fin.castAdd (vtot E G C) (occBlockV E G C s.1 s.2)))) := rfl
-    simp only [blockRow]
-    rw [hpos, Fin.append_right, hocc]
-    rfl
-  have hold : (fun y : Blueprint.Space (addC_full2 E G C) =>
-      (RpowElim.liftM_rpow E G C
-        (fun i : Fin (a + n + extra) => (Fin.append x y)
-          (Fin.castAdd (addC_full2 E G C) i)))) =
-      fun _ => RpowElim.liftM_rpow E G C x := by
-    funext y
-    congr 1
-    funext i
-    exact split_old E G C x y i
-  have hBE : (fun y : Blueprint.Space (addC_full2 E G C) =>
-      blockEval E G C s (Fin.append x y)) =
-      fun _ => ((valArgV E G C s.1 s.2).eval
-        (RpowElim.liftM_rpow E G C x)) := by
-    funext y
-    simp only [blockEval]
-    rw [show (fun i : Fin (a + n + extra) => (Fin.append x y)
-        (Fin.castAdd (addC_full2 E G C) i)) = x from
-      funext (split_old E G C x y)]
-  have hfun2 : (fun y : Blueprint.Space (addC_full2 E G C) =>
-      eqBlock E G C (Fin.append x y) b) =
-      (fun y => (Fin.append x y) (posBlock E G C s)) -
-      (fun y => blockEval E G C s (Fin.append x y)) := by
-    funext y
-    simp only [e1 y, Pi.sub_apply]
-  rw [hfun2, hPB]
-  have hconst : HasFDerivAt (fun y : Blueprint.Space (addC_full2 E G C) =>
-      blockEval E G C s (Fin.append x y))
-      (0 : Blueprint.Space (addC_full2 E G C) →L[ℝ] ℝ)
-      (graphBranch E G C x) := by
-    rw [hBE]
-    exact hasFDerivAt_const _ _
-  have hsub := HasFDerivAt.sub (blockRow E G C b).hasFDerivAt hconst
-  have hder : ((blockRow E G C b) -
-      (0 : Blueprint.Space (addC_full2 E G C) →L[ℝ] ℝ)) =
-      blockRow E G C b := sub_zero _
-  rw [hder] at hsub
-  exact hsub
-
-
 /-- Branch-only part of a root base coordinate (linear in the tail). -/
 noncomputable def rootDt (k : Fin (RpowElim.rd E G C)) :
     Blueprint.Space (addC_full2 E G C) →L[ℝ] ℝ :=
@@ -10647,59 +9261,6 @@ private theorem rootDt_branch (k : Fin (RpowElim.rd E G C))
   simp only [hcond]
   rw [Finset.sum_ite_eq]
   simp only [Finset.mem_univ, if_true]
-
-/-- Root base coordinates read from a split tuple. -/
-private theorem split_rootBase (x : Blueprint.Space (a + n + extra))
-    (y : Blueprint.Space (addC_full2 E G C)) (k : Fin (RpowElim.rd E G C)) :
-    (Fin.append
-      (fun i : Fin (a + n + extra) => (Fin.append x y)
-        (Fin.castAdd (addC_full2 E G C) i))
-      (fun b : Fin (branchAdded E G C) => (Fin.append x y)
-        (posBranch E G C b)))
-      (RpowElim.rootBase E G C k) =
-      (Fin.append x (fun b : Fin (branchAdded E G C) =>
-        y (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b)))
-      (RpowElim.rootBase E G C k) := by
-  obtain ⟨t, htk⟩ : ∃ t : Fin (a + n + extra) ⊕ Fin (branchAdded E G C),
-      finSumFinEquiv t = RpowElim.rootBase E G C k :=
-    ⟨_, Equiv.apply_symm_apply _ _⟩
-  cases t with
-  | inl i =>
-      have hk : RpowElim.rootBase E G C k = Fin.castAdd (branchAdded E G C) i := by
-        rw [← htk]
-        exact finSumFinEquiv_apply_left _
-      have hL : (Fin.append
-          (fun i : Fin (a + n + extra) => (Fin.append x y)
-            (Fin.castAdd (addC_full2 E G C) i))
-          (fun b : Fin (branchAdded E G C) => (Fin.append x y)
-            (posBranch E G C b)))
-          (Fin.castAdd (branchAdded E G C) i) =
-          (Fin.append x y) (Fin.castAdd (addC_full2 E G C) i) :=
-        Fin.append_left _ _ _
-      have hRr : (Fin.append x (fun b : Fin (branchAdded E G C) =>
-          y (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b)))
-          (Fin.castAdd (branchAdded E G C) i) = x i :=
-        Fin.append_left _ _ _
-      rw [hk, hL, hRr]
-      exact split_old E G C x y i
-  | inr b =>
-      have hk : RpowElim.rootBase E G C k = Fin.natAdd (a + n + extra) b := by
-        rw [← htk]
-        exact finSumFinEquiv_apply_right _
-      have hL : (Fin.append
-          (fun i : Fin (a + n + extra) => (Fin.append x y)
-            (Fin.castAdd (addC_full2 E G C) i))
-          (fun b : Fin (branchAdded E G C) => (Fin.append x y)
-            (posBranch E G C b)))
-          (Fin.natAdd (a + n + extra) b) =
-          (Fin.append x y) (posBranch E G C b) :=
-        Fin.append_right _ _ _
-      have hRr : (Fin.append x (fun b : Fin (branchAdded E G C) =>
-          y (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b)))
-          (Fin.natAdd (a + n + extra) b) =
-          y (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b) :=
-        Fin.append_right _ _ _
-      rw [hk, hL, hRr, split_branch]
 
 /-- Graph branches expose root values at root positions. -/
 private theorem graphBranch_root (x : Blueprint.Space (a + n + extra))
@@ -10870,91 +9431,6 @@ noncomputable def branchRowOf (x : Blueprint.Space (a + n + extra))
     (cornerDeriv E G C c.1 x) ∘L (restrictBlock E G C c.1) ∘L
     takeBCLM E G C)
 
-/-- Full derivative rows by appended block. -/
-noncomputable def fullRow (x : Blueprint.Space (a + n + extra)) :
-    Fin (addC_full2 E G C) → (Blueprint.Space (addC_full2 E G C) →L[ℝ] ℝ) :=
-  Fin.addCases (fun b => branchRowOf E G C x b)
-    (Fin.addCases (fun k => rootRow E G C x k)
-      (Fin.addCases (fun b => blockRow E G C b)
-        (fun t => valRow E G C x ((Fintype.equivFin (ValIdx E G C)).symm t))))
-
-/-- Full stage-2 derivative. -/
-noncomputable def fullDeriv (x : Blueprint.Space (a + n + extra)) :
-    (Blueprint.Space (addC_full2 E G C) →L[ℝ]
-      Blueprint.Space (addC_full2 E G C)) :=
-  ContinuousLinearMap.pi (fullRow E G C x)
-
-/-- Every full-row coordinate has the block derivative. -/
-private theorem fullRow_hasFDerivAt (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) (i : Fin (addC_full2 E G C)) :
-    HasFDerivAt (fun y : Blueprint.Space (addC_full2 E G C) =>
-        graphEquation E G C (Fin.append x y) i)
-      ((ContinuousLinearMap.proj i).comp (fullDeriv E G C x))
-      (graphBranch E G C x) := by
-  refine Fin.addCases (fun b => ?_) (fun r => ?_) i
-  · have hD : (ContinuousLinearMap.proj
-        (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b)).comp
-        (fullDeriv E G C x) = branchRowOf E G C x b := by
-      simp only [fullDeriv, ContinuousLinearMap.proj_pi, fullRow,
-        Fin.addCases_left]
-    rw [hD]
-    exact branchRow_hasFDerivAt E G C x hM b
-  · refine Fin.addCases (fun k => ?_) (fun s => ?_) r
-    · have hD : (ContinuousLinearMap.proj
-          (Fin.natAdd (branchAdded E G C)
-            (Fin.castAdd (atotV E G C + vtot E G C) k))).comp
-          (fullDeriv E G C x) = rootRow E G C x k := by
-        simp only [fullDeriv, ContinuousLinearMap.proj_pi, fullRow,
-          Fin.addCases_right, Fin.addCases_left]
-      rw [hD]
-      exact rootRow_hasFDerivAt E G C x k
-    · refine Fin.addCases (fun b => ?_) (fun t => ?_) s
-      · have hD : (ContinuousLinearMap.proj
-            (Fin.natAdd (branchAdded E G C)
-              (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))).comp
-            (fullDeriv E G C x) = blockRow E G C b := by
-          simp only [fullDeriv, ContinuousLinearMap.proj_pi, fullRow,
-            Fin.addCases_right, Fin.addCases_right, Fin.addCases_left]
-        rw [hD]
-        exact blockRow_hasFDerivAt E G C x b
-      · have hvt : valSlot E G C
-            ((Fintype.equivFin (ValIdx E G C)).symm t) = t := by
-          show (Fintype.equivFin (ValIdx E G C))
-            ((Fintype.equivFin (ValIdx E G C)).symm t) = t
-          exact Equiv.apply_symm_apply _ _
-        have hD : (ContinuousLinearMap.proj
-            (Fin.natAdd (branchAdded E G C)
-              (Fin.natAdd (RpowElim.rd E G C) (Fin.natAdd (atotV E G C) t)))).comp
-            (fullDeriv E G C x) =
-            valRow E G C x ((Fintype.equivFin (ValIdx E G C)).symm t) := by
-          simp only [fullDeriv, ContinuousLinearMap.proj_pi, fullRow,
-            Fin.addCases_right, Fin.addCases_right, Fin.addCases_right]
-        rw [hD]
-        have H := valRow_hasFDerivAt E G C x hM
-          ((Fintype.equivFin (ValIdx E G C)).symm t)
-        rw [hvt] at H
-        exact H
-
-/-- Takes commute with the derivative through corner derivatives. -/
-private theorem takeB_fullDeriv (x : Blueprint.Space (a + n + extra))
-    (w : Blueprint.Space (addC_full2 E G C)) :
-    takeBCLM E G C (fullDeriv E G C x w) =
-      branchDerivCLM E G C x (takeBCLM E G C w) := by
-  funext b
-  simp only [takeBCLM_apply, fullDeriv, ContinuousLinearMap.pi_apply, fullRow,
-    Fin.addCases_left, branchRowOf, branchDeriv_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply]
-
-
-/-- Block takes are fixed by the derivative. -/
-private theorem takeBl_fullDeriv (x : Blueprint.Space (a + n + extra))
-    (w : Blueprint.Space (addC_full2 E G C)) :
-    takeBlCLM E G C (fullDeriv E G C x w) = takeBlCLM E G C w := by
-  funext b
-  simp only [takeBlCLM_apply, fullDeriv, ContinuousLinearMap.pi_apply, fullRow,
-    Fin.addCases_right, Fin.addCases_right, Fin.addCases_left, blockRow,
-    ContinuousLinearMap.proj_apply]
-
 /-- Value-slot surjectivity. -/
 private theorem valSlot_surjective (t : Fin (vtot E G C)) :
     ∃ v : ValIdx E G C, valSlot E G C v = t := by
@@ -10962,72 +9438,6 @@ private theorem valSlot_surjective (t : Fin (vtot E G C)) :
   show (Fintype.equivFin (ValIdx E G C))
     ((Fintype.equivFin (ValIdx E G C)).symm t) = t
   exact Equiv.apply_symm_apply _ _
-
-/-- Branch takes agree on derivative-agreeing points. -/
-private theorem takeB_inj_part (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x)
-    (u v : Blueprint.Space (addC_full2 E G C))
-    (huv : fullDeriv E G C x u = fullDeriv E G C x v) :
-    takeBCLM E G C u = takeBCLM E G C v := by
-  have h1 := congrArg (takeBCLM E G C) huv
-  rw [takeB_fullDeriv E G C x u, takeB_fullDeriv E G C x v] at h1
-  exact (branchDeriv_bijective E G C x (fun j => (hM.1 j))).1 h1
-
-/-- Block takes agree on derivative-agreeing points. -/
-private theorem takeBl_inj_part (x : Blueprint.Space (a + n + extra))
-    (u v : Blueprint.Space (addC_full2 E G C))
-    (huv : fullDeriv E G C x u = fullDeriv E G C x v) :
-    takeBlCLM E G C u = takeBlCLM E G C v := by
-  have h1 := congrArg (takeBlCLM E G C) huv
-  rw [takeBl_fullDeriv E G C x u, takeBl_fullDeriv E G C x v] at h1
-  exact h1
-
-/-- Root rows read the scaled root take minus the branch term. -/
-private theorem D_root_app (x : Blueprint.Space (a + n + extra))
-    (w : Blueprint.Space (addC_full2 E G C)) (k : Fin (RpowElim.rd E G C)) :
-    (fullDeriv E G C x w) (Fin.natAdd (branchAdded E G C)
-      (Fin.castAdd (atotV E G C + vtot E G C) k)) =
-      ((RpowElim.rootB E G C k) •
-        ((RpowElim.rootVals E G C x k) ^ ((RpowElim.rootB E G C k) - 1))) *
-        ((takeRCLM E G C w) k) - (rootDt E G C k w) := by
-  simp only [fullDeriv, ContinuousLinearMap.pi_apply, fullRow,
-    Fin.addCases_right, Fin.addCases_left, rootRow, sub_apply, smul_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply,
-    takeRCLM_apply, smul_eq_mul]
-
-/-- Root takes agree on derivative-agreeing points. -/
-private theorem takeR_inj_part (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x)
-    (u v : Blueprint.Space (addC_full2 E G C))
-    (huv : fullDeriv E G C x u = fullDeriv E G C x v)
-    (hB : takeBCLM E G C u = takeBCLM E G C v) :
-    takeRCLM E G C u = takeRCLM E G C v := by
-  funext k
-  have hk := congrFun huv (Fin.natAdd (branchAdded E G C)
-    (Fin.castAdd (atotV E G C + vtot E G C) k))
-  simp only [D_root_app] at hk
-  have hDt : rootDt E G C k u = rootDt E G C k v := by
-    simp only [rootDt, sum_apply]
-    apply Finset.sum_congr rfl
-    intro b _
-    by_cases hc : (RpowElim.rootBase E G C k = Fin.natAdd (a + n + extra) b)
-    · rw [if_pos hc]
-      simp only [ContinuousLinearMap.proj_apply]
-      exact congrFun hB b
-    · rw [if_neg hc]
-      simp
-  have hscale : (RpowElim.rootB E G C k) •
-      ((RpowElim.rootVals E G C x k) ^ ((RpowElim.rootB E G C k) - 1)) ≠ 0 :=
-    ne_of_gt (rootScale_pos E G C x hM k)
-  rw [hDt] at hk
-  have hmul : ((RpowElim.rootB E G C k) •
-      ((RpowElim.rootVals E G C x k) ^ ((RpowElim.rootB E G C k) - 1))) *
-      ((takeRCLM E G C u) k) =
-      ((RpowElim.rootB E G C k) •
-        ((RpowElim.rootVals E G C x k) ^ ((RpowElim.rootB E G C k) - 1))) *
-        ((takeRCLM E G C v) k) := by
-    linarith [hk]
-  exact mul_left_cancel₀ hscale hmul
 
 /-- Value rows reduce through looked-up analytic data (equation branch). -/
 private theorem valRow_red_inl (x : Blueprint.Space (a + n + extra))
@@ -11086,144 +9496,6 @@ private theorem valRow_red_inr (x : Blueprint.Space (a + n + extra))
   next h =>
     simp [hsome] at h
 
-/-- Full-derivative value rows land in value rows. -/
-private theorem D_val_app_general (x : Blueprint.Space (a + n + extra))
-    (w : Blueprint.Space (addC_full2 E G C)) (v' : ValIdx E G C) :
-    (fullDeriv E G C x w) (Fin.natAdd (branchAdded E G C)
-      (Fin.natAdd (RpowElim.rd E G C)
-        (Fin.natAdd (atotV E G C) (valSlot E G C v')))) =
-      valRow E G C x v' w := by
-  have hvs : (Fintype.equivFin (ValIdx E G C)).symm (valSlot E G C v') = v' := by
-    show (Fintype.equivFin (ValIdx E G C)).symm
-      ((Fintype.equivFin (ValIdx E G C)) v') = v'
-    exact Equiv.symm_apply_apply _ _
-  simp only [fullDeriv, ContinuousLinearMap.pi_apply, fullRow,
-    Fin.addCases_right, Fin.addCases_right, Fin.addCases_right, hvs]
-
-
-/-- Value takes agree on derivative-agreeing points. -/
-private theorem takeV_inj_part (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x)
-    (u v : Blueprint.Space (addC_full2 E G C))
-    (huv : fullDeriv E G C x u = fullDeriv E G C x v)
-    (hBl : takeBlCLM E G C u = takeBlCLM E G C v) :
-    takeVCLM E G C u = takeVCLM E G C v := by
-  funext t
-  obtain ⟨v', hv⟩ := valSlot_surjective E G C t
-  rw [← hv]
-  cases v' with
-  | inl wj =>
-      obtain ⟨j, w, ⟨p, hmem⟩⟩ := wj
-      obtain ⟨ar, op, args, hsubA⟩ := LimitStage.paths_mem_analytic
-        (RpowElim.jetExprEqRpow E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)) p hmem
-      have hsome : _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataEq
-          E G C j w p = some ⟨ar, op, args⟩ :=
-        _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataEq_correct
-          E G C j w p ar op args hsubA
-      have har : arityV E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩) = ar :=
-        LimitStage.arityV_eq_inl E G C j w p hmem ar op args hsome
-      -- D-row equation in takeV-minus-Dop form.
-      have eD : ∀ d : Blueprint.Space (addC_full2 E G C),
-          (fullDeriv E G C x d) (Fin.natAdd (branchAdded E G C)
-            (Fin.natAdd (RpowElim.rd E G C)
-              (Fin.natAdd (atotV E G C)
-                (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩))))) =
-          (takeVCLM E G C d) (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)) -
-            (fderiv ℝ op.value (fun l : Fin ar => (args l).eval
-              (RpowElim.liftM_rpow E G C x)))
-              (fun l : Fin ar => (takeBlCLM E G C d)
-                (occBlockV E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)
-                  (Fin.cast har.symm l))) := by
-        intro d
-        have s1 := D_val_app_general E G C x d (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)
-        -- s1 : D-row = valRow-app. Rewrite goal LHS via s1, then unfold valRow.
-        rw [s1]
-        -- goal: valRow-app = takeV-minus-Dop. Unfold valRow via general reduction.
-        have s2 := valRow_red_inl E G C x j w p hmem ar op args hsome har
-        -- s2 : valRow CLM = PROJ - DOPCOMP. Rewrite (as CLM head) then distribute.
-        rw [s2]
-        rfl
-      -- Instantiate at u and v, combine with huv.
-      have eDu := eD u
-      have eDv := eD v
-      have hDrow := congrFun huv (Fin.natAdd (branchAdded E G C)
-        (Fin.natAdd (RpowElim.rd E G C)
-          (Fin.natAdd (atotV E G C)
-            (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)))))
-      rw [eDu, eDv] at hDrow
-      -- Dop parts agree via block takes.
-      have hDop : (fderiv ℝ op.value (fun l : Fin ar => (args l).eval
-          (RpowElim.liftM_rpow E G C x)))
-          (fun l : Fin ar => (takeBlCLM E G C u)
-            (occBlockV E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)
-              (Fin.cast har.symm l))) =
-          (fderiv ℝ op.value (fun l : Fin ar => (args l).eval
-            (RpowElim.liftM_rpow E G C x)))
-          (fun l : Fin ar => (takeBlCLM E G C v)
-            (occBlockV E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)
-              (Fin.cast har.symm l))) := by
-        congr 1
-        funext l
-        exact congrFun hBl _
-      -- Cancel to takeV equality.
-      have htake : (takeVCLM E G C u) (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)) =
-          (takeVCLM E G C v) (valSlot E G C (Sum.inl ⟨j, w, ⟨p, hmem⟩⟩)) := by
-        linarith [hDrow, hDop]
-      exact htake
-  | inr wj =>
-      obtain ⟨j, w, ⟨p, hmem⟩⟩ := wj
-      obtain ⟨ar, op, args, hsubA⟩ := LimitStage.paths_mem_analytic
-        (RpowElim.jetExprMgRpow E G C j w.1
-          (_root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.wLenProof G w.2)) p hmem
-      have hsome : _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataMg
-          E G C j w p = some ⟨ar, op, args⟩ :=
-        _root_.Hilbert16.GeneratorJets.ReindexCorner.AnalyticStage.valDataMg_correct
-          E G C j w p ar op args hsubA
-      have har : arityV E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩) = ar :=
-        LimitStage.arityV_eq_inr E G C j w p hmem ar op args hsome
-      have eD : ∀ d : Blueprint.Space (addC_full2 E G C),
-          (fullDeriv E G C x d) (Fin.natAdd (branchAdded E G C)
-            (Fin.natAdd (RpowElim.rd E G C)
-              (Fin.natAdd (atotV E G C)
-                (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩))))) =
-          (takeVCLM E G C d) (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)) -
-            (fderiv ℝ op.value (fun l : Fin ar => (args l).eval
-              (RpowElim.liftM_rpow E G C x)))
-              (fun l : Fin ar => (takeBlCLM E G C d)
-                (occBlockV E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)
-                  (Fin.cast har.symm l))) := by
-        intro d
-        have s1 := D_val_app_general E G C x d (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)
-        rw [s1]
-        have s2 := valRow_red_inr E G C x j w p hmem ar op args hsome har
-        rw [s2]
-        rfl
-      have eDu := eD u
-      have eDv := eD v
-      have hDrow := congrFun huv (Fin.natAdd (branchAdded E G C)
-        (Fin.natAdd (RpowElim.rd E G C)
-          (Fin.natAdd (atotV E G C)
-            (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)))))
-      rw [eDu, eDv] at hDrow
-      have hDop : (fderiv ℝ op.value (fun l : Fin ar => (args l).eval
-          (RpowElim.liftM_rpow E G C x)))
-          (fun l : Fin ar => (takeBlCLM E G C u)
-            (occBlockV E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)
-              (Fin.cast har.symm l))) =
-          (fderiv ℝ op.value (fun l : Fin ar => (args l).eval
-            (RpowElim.liftM_rpow E G C x)))
-          (fun l : Fin ar => (takeBlCLM E G C v)
-            (occBlockV E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)
-              (Fin.cast har.symm l))) := by
-        congr 1
-        funext l
-        exact congrFun hBl _
-      have htake : (takeVCLM E G C u) (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)) =
-          (takeVCLM E G C v) (valSlot E G C (Sum.inr ⟨j, w, ⟨p, hmem⟩⟩)) := by
-        linarith [hDrow, hDop]
-      exact htake
-
 /-- Takes determine the full stage-2 vector (four-block partition). -/
 private theorem takes_eq (u v : Blueprint.Space (addC_full2 E G C))
     (hB : takeBCLM E G C u = takeBCLM E G C v)
@@ -11244,93 +9516,10 @@ private theorem takes_eq (u v : Blueprint.Space (addC_full2 E G C))
       · have h := congrFun hV t
         simpa [takeVCLM_apply] using h
 
-/-- The full stage-2 derivative is injective on the base. -/
-private theorem fullDeriv_injective (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) :
-    Function.Injective (fullDeriv E G C x) := by
-  intro u v huv
-  have hB := takeB_inj_part E G C x hM u v huv
-  have hBl := takeBl_inj_part E G C x u v huv
-  have hR := takeR_inj_part E G C x hM u v huv hB
-  have hV := takeV_inj_part E G C x hM u v huv hBl
-  exact takes_eq E G C u v hB hR hBl hV
-
-/-- The full stage-2 derivative is bijective on the base (finite-dimensional). -/
-private theorem fullDeriv_bijective (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) :
-    Function.Bijective (fullDeriv E G C x) := by
-  have hinj : Function.Injective (fullDeriv E G C x) :=
-    fullDeriv_injective E G C x hM
-  have hlinj : Function.Injective ((fullDeriv E G C x).toLinearMap) := hinj
-  have hsurj_lin : Function.Surjective ((fullDeriv E G C x).toLinearMap) :=
-    LinearMap.surjective_of_injective hlinj
-  have hsurj : Function.Surjective (fullDeriv E G C x) := by
-    intro y
-    obtain ⟨w, hw⟩ := hsurj_lin y
-    exact ⟨w, hw⟩
-  exact ⟨hinj, hsurj⟩
-
-/-- The combined graph has the full derivative at the branch point. -/
-private theorem graph_hasFDerivAt (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) :
-    HasFDerivAt (fun y : Blueprint.Space (addC_full2 E G C) =>
-      graphEquation E G C (Fin.append x y))
-      (fullDeriv E G C x) (graphBranch E G C x) :=
-  hasFDerivAt_pi'.2 (fullRow_hasFDerivAt E G C x hM)
-
-/-- The Fréchet derivative equals the full stage-2 derivative. -/
-private theorem graph_fderiv_eq (x : Blueprint.Space (a + n + extra))
-    (hM : JetReduction.BaseM E G C x) :
-    fderiv ℝ (fun y : Blueprint.Space (addC_full2 E G C) =>
-      graphEquation E G C (Fin.append x y)) (graphBranch E G C x) =
-      (fullDeriv E G C x : Blueprint.Space (addC_full2 E G C) →L[ℝ]
-        Blueprint.Space (addC_full2 E G C)) :=
-  (graph_hasFDerivAt E G C x hM).fderiv
-
-/-- The graph Jacobian is bijective on the base (regularity). -/
-private theorem graph_regular (x : Blueprint.Space (a + n + extra))
-    (hx : x ∈ graphBase E G C) :
-    Function.Bijective (fderiv ℝ
-      (fun y : Blueprint.Space (addC_full2 E G C) =>
-        graphEquation E G C (Fin.append x y))
-      (graphBranch E G C x)) := by
-  have hM : JetReduction.BaseM E G C x := graphBase_mem E G C x hx
-  rw [graph_fderiv_eq E G C x hM]
-  exact fullDeriv_bijective E G C x hM
-
-/-- The stage-2 triangular regular graph over the base. -/
-noncomputable def graph : Blueprint.RegularGraph (a + n + extra) (addC_full2 E G C) where
-  base := graphBase E G C
-  base_open := graphBase_open E G C
-  branch := graphBranch E G C
-  branch_analytic := by
-    simpa [graphBase] using graphBranch_analyticOnNhd E G C
-  equation := graphEquation E G C
-  ambient := graphAmbient E G C
-  ambient_open := graphAmbient_open E G C
-  equation_analytic := graphEquation_analyticOnNhd E G C
-  tied := by
-    intro x hx
-    have hM : JetReduction.BaseM E G C x := graphBase_mem E G C x hx
-    have hmem : liftM_full2 E G C x ∈ graphAmbient E G C :=
-      liftM_mem_graphAmbient E G C x hM
-    have htied : graphEquation E G C (liftM_full2 E G C x) = 0 :=
-      graphEquation_tied E G C x hM
-    have heq : Fin.append x (graphBranch E G C x) = liftM_full2 E G C x := rfl
-    rw [heq]
-    exact ⟨hmem, htied⟩
-  regular := graph_regular E G C
-  unique := graph_unique E G C
-
 /-- Root equations are analytic at the stage-2 limit (polynomial, everywhere). -/
 private theorem eqRoot_analyticAt_limFull :
     AnalyticAt ℝ (eqRoot E G C) (LimitStage.limFull E G C) :=
   (eqRoot_analyticOnNhd E G C) _ (Set.mem_univ _)
-
-/-- Old arguments equal old coordinates through slots (definitional). -/
-private theorem oldArgs_eq (j : UsedOld E) (x : Blueprint.Space (a + n + extra))
-    (i : Fin (E.call j.1).argumentCount) :
-    oldArgs E j x i = x (Fin.castAdd extra (((E.call j.1).slot) i)) := rfl
 
 /-- Stage-2 limits preserve old coordinates. -/
 private theorem limFull_old (i : Fin (a + n + extra)) :
@@ -11776,105 +9965,8 @@ private theorem eqVal_analyticAt_limFull :
           Blueprint.Space ((a + n + extra) + addC_full2 E G C) →L[ℝ] ℝ).analyticAt _
       exact hproj.sub hcomp
 
-/-- Stage-2 limit projects to the original limit on old coordinates. -/
-private theorem limFull_base_eq :
-    (fun i : Fin (a + n + extra) =>
-      (LimitStage.limFull E G C) (Fin.castAdd (addC_full2 E G C) i)) =
-      C.originalLimit :=
-  funext (limFull_old E G C)
-
-/-- The stage-2 limit lies in the block-regularity ambient when the original
-limit satisfies the base predicate. This isolates the exact missing
-hypothesis for boundary corners: `BaseM` is open, so limits of base points
-need not lie in it. -/
-private theorem limFull_mem_ambientBlockReg
-    (hM : JetReduction.BaseM E G C C.originalLimit) :
-    LimitStage.limFull E G C ∈ ambientBlockReg E G C := by
-  have hbase : (fun i : Fin (a + n + extra) =>
-      (LimitStage.limFull E G C) (Fin.castAdd (addC_full2 E G C) i)) =
-      C.originalLimit :=
-    funext (limFull_old E G C)
-  simp only [ambientBlockReg, oldPartBase, Set.mem_inter_iff, Set.mem_iInter,
-    Set.mem_preimage, Set.mem_setOf_eq]
-  refine ⟨fun s => ⟨?_, ?_⟩, ?_⟩
-  · rw [hbase]
-    exact valArgV_regular E G C s.1 s.2 C.originalLimit hM
-  · rw [hbase]
-    exact hM
-  · rw [hbase]
-    exact hM
-
-/-- Block equations are analytic at the stage-2 limit under the base
-hypothesis (conditional version; the unconditional stump needs the missing
-`BaseM` hypothesis above). -/
-private theorem eqBlock_analyticAt_limFull_of_baseM
-    (hM : JetReduction.BaseM E G C C.originalLimit) :
-    AnalyticAt ℝ (eqBlock E G C) (LimitStage.limFull E G C) :=
-  (eqBlock_analyticOnNhd E G C) _
-    (limFull_mem_ambientBlockReg E G C hM)
-
 /- Unconditional block limit-analyticity would need `BaseM` at a
 possibly-boundary original limit; see `eqBlock_analyticAt_limFull_of_baseM`. -/
-
-/-- Combined graph equation is analytic at the stage-2 limit under the base
-hypothesis. -/
-private theorem graphEquation_analyticAt_limFull_of_baseM
-    (hM : JetReduction.BaseM E G C C.originalLimit) :
-    AnalyticAt ℝ (graphEquation E G C) (LimitStage.limFull E G C) := by
-  apply AnalyticAt.pi
-  intro i
-  refine Fin.addCases (fun b => ?_) (fun r => ?_) i
-  · have h : AnalyticAt ℝ (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-        eqBranch E G C z b) (LimitStage.limFull E G C) :=
-      analyticAt_pi_iff.mp (eqBranch_analyticAt_limFull E G C) b
-    have heq : (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-        graphEquation E G C z (Fin.castAdd (RpowElim.rd E G C + (atotV E G C + vtot E G C)) b)) =
-        (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-          eqBranch E G C z b) := by
-      funext z
-      simp only [graphEquation, Fin.append_left]
-    rw [heq]
-    exact h
-  · refine Fin.addCases (fun k => ?_) (fun s => ?_) r
-    · have h : AnalyticAt ℝ (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-          eqRoot E G C z k) (LimitStage.limFull E G C) :=
-        analyticAt_pi_iff.mp (eqRoot_analyticAt_limFull E G C) k
-      have heq : (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-          graphEquation E G C z (Fin.natAdd (branchAdded E G C)
-            (Fin.castAdd (atotV E G C + vtot E G C) k))) =
-          (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-            eqRoot E G C z k) := by
-        funext z
-        simp only [graphEquation, Fin.append_right, Fin.append_left]
-      rw [heq]
-      exact h
-    · refine Fin.addCases (fun b => ?_) (fun t => ?_) s
-      · have h : AnalyticAt ℝ (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-            eqBlock E G C z b) (LimitStage.limFull E G C) :=
-          analyticAt_pi_iff.mp (eqBlock_analyticAt_limFull_of_baseM E G C hM) b
-        have heq : (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-            graphEquation E G C z (Fin.natAdd (branchAdded E G C)
-              (Fin.natAdd (RpowElim.rd E G C) (Fin.castAdd (vtot E G C) b)))) =
-            (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-              eqBlock E G C z b) := by
-          funext z
-          simp only [graphEquation, Fin.append_right, Fin.append_right,
-            Fin.append_left]
-        rw [heq]
-        exact h
-      · have h : AnalyticAt ℝ (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-            eqVal E G C z t) (LimitStage.limFull E G C) :=
-          analyticAt_pi_iff.mp (eqVal_analyticAt_limFull E G C) t
-        have heq : (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-            graphEquation E G C z (Fin.natAdd (branchAdded E G C)
-              (Fin.natAdd (RpowElim.rd E G C) (Fin.natAdd (atotV E G C) t)))) =
-            (fun z : Blueprint.Space ((a + n + extra) + addC_full2 E G C) =>
-              eqVal E G C z t) := by
-          funext z
-          simp only [graphEquation, Fin.append_right, Fin.append_right,
-            Fin.append_right]
-        rw [heq]
-        exact h
 
 /-- Common quotient neighborhood (finite intersections of quotient `W`s). -/
 noncomputable def liftedNeighborhood : Set
@@ -11918,18 +10010,6 @@ theorem graphBase_mem_public (x : Blueprint.Space (a + n + extra))
 theorem graphBranch_analyticOnNhd_public :
     AnalyticOnNhd ℝ (graphBranch E G C) { x | JetReduction.BaseM E G C x } :=
   graphBranch_analyticOnNhd E G C
-
-/-- Stage-2 limits preserve old coordinates. -/
-theorem limFull_old_public (i : Fin (a + n + extra)) :
-    (LimitStage.limFull E G C) (Fin.castAdd (addC_full2 E G C) i) =
-      C.originalLimit i :=
-  limFull_old E G C i
-
-/-- Stage-2 limits expose branch coordinates. -/
-theorem limFull_branch_public (b : Fin (branchAdded E G C)) :
-    (LimitStage.limFull E G C) (posBranch E G C b) =
-      (LimitStage.limBranch E G C) b :=
-  limFull_branch E G C b
 
 /-- Branch equations are analytic at the stage-2 limit. -/
 theorem eqBranch_analyticAt_limFull_public :
@@ -12013,21 +10093,6 @@ theorem jetQuotMg_spec (j : Fin S.marginCount) (w : JetWord G) :
           (jetQuotMg E G C j w).2.1 (liftM_full2 E G C x) ∧
         (jetQuotMg E G C j w).2.1 (liftM_full2 E G C x) ≠ 0) :=
   Classical.choose_spec (jetQuotMg_exists E G C j w)
-
-/-- Chosen block-argument quotient data. -/
-theorem blockQuot_spec (s : BlockIdx E G C) :
-    AnalyticAt ℝ (blockQuot E G C s).1 (LimitStage.limFull E G C) ∧
-    AnalyticAt ℝ (blockQuot E G C s).2.1 (LimitStage.limFull E G C) ∧
-    IsOpen (blockQuot E G C s).2.2 ∧
-    LimitStage.limFull E G C ∈ (blockQuot E G C s).2.2 ∧
-    ∀ x : Blueprint.Space (a + n + extra),
-      JetReduction.BaseM E G C x →
-      liftM_full2 E G C x ∈ (blockQuot E G C s).2.2 →
-      ((valArgV E G C s.1 s.2).eval (RpowElim.liftM_rpow E G C x) =
-        (blockQuot E G C s).1 (liftM_full2 E G C x) /
-          (blockQuot E G C s).2.1 (liftM_full2 E G C x) ∧
-        (blockQuot E G C s).2.1 (liftM_full2 E G C x) ≠ 0) :=
-  Classical.choose_spec (blockQuot_exists E G C s)
 
 /-- Quotient quadruple type (triple plus analyticity domain). -/
 abbrev QuotQuad : Type :=

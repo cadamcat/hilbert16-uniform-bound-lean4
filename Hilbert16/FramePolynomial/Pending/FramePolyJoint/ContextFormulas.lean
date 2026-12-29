@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.InheritedSources
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-!
 # Context formulas on the polynomial frame
 
@@ -161,13 +146,5 @@ def frameContextFormulaEvaluation {f : PacketFormula C}
     · intro word
       rw [contextFormula_eval, hcomp]
       exact hjet word
-
-/-- The formula transport copies its jet function literally. -/
-theorem frameContextFormulaEvaluation_jet {f : PacketFormula C}
-    {fout : PacketFormula (framePolyCore A p)} (heq : frameContextFormula A p f = fout)
-    (hn : ∀ a ∈ f.atoms, ∀ sign α, a ≠ .raw sign α) {D : Set ℂ}
-    (V : FormulaEvaluation context f D) :
-    (frameContextFormulaEvaluation A p R X O hsrc hXO hRO T context source bands heq hn V).jet = V.jet :=
-  rfl
 
 end Hilbert16.FramePolynomial

@@ -1,48 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.RawPackets.Pending.FrameAtomFlagSeed
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
+import Hilbert16.CleanRoom.Calculus.MarkReads
+import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 /-! # A scalar which is computed from one member of a list
 
 A loose evaluation map gives the estimates of a scalar from those of one operand on the same family, at a prepared
@@ -52,7 +13,6 @@ backgrounds are those of the operand. When the demands on the scalar have a clos
 transitions, the map is a rule which adds the scalar to a list.
 Source: `03-separation.tex:91–112,132–205,1107–1115,1146–1162`; `04-calculus.tex:34–77,95–158,288–402,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -409,11 +369,5 @@ theorem FiniteListLaw.operand {V : ServedChart C} {near : Set (ComplexSpace n)} 
     FiniteListLaw V near order (Fin.snoc (α := fun _ => FrameAtom C) Y Z) :=
   law.append Z marks (fun sign j t t' y frame h => germs sign j t t' y frame (h x)) (coherence_of_injective_lift Z.core injective)
     (fun G shape => ⟨_, f.growth_sameShape (shape x), ⟨f.rule G (shape x)⟩⟩) (inside.trans (law.inside x)) pruned
-
-#print axioms OperandOutput.read
-#print axioms ListMember.of_operand
-#print axioms OperandMap.member_exists
-#print axioms OperandMap.rule
-#print axioms FiniteListLaw.operand
 
 end Hilbert16.CleanRoom.JointGrowth

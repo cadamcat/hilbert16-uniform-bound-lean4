@@ -1,15 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.BandSegments
 import Hilbert16.CleanRoom.Calculus.EarlierStart
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.Separation.GoodPhase
 /-! # The prescribed good height at the terminal free node
 Source: `02-flags.tex:289–296,581–619`; `03-separation.tex:115–124`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,8 +77,5 @@ theorem eq_terminalFreeGoodHeight (G : AngularGeometry P) (rules : FollowsFreeRu
   unfold terminalFreeGoodHeight
   rw [invert, phaseEq, mul_div_cancel_left₀ _ (Real.exp_pos t).ne',
     Real.arcsin_sin (by linarith [Real.pi_pos] : -(Real.pi / 2) ≤ v) angle.le]
-
-#print axioms terminalFreeGoodHeight_continuous
-#print axioms eq_terminalFreeGoodHeight
 
 end Hilbert16.CleanRoom

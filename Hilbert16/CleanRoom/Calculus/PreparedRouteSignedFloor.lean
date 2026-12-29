@@ -1,21 +1,12 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDeferredFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteDeferredInsertion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Calculus.PreparedRouteLeadingFromReading
+import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
+import Hilbert16.CleanRoom.Calculus.PreparedRouteRetest
+import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
+import Hilbert16.CleanRoom.ZeroDimensional
+import Hilbert16.CleanRoom.Direction
 /-! # The eligible flag of a signed transverse promotion -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -27,19 +18,6 @@ open scoped Topology
 variable {T : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {P : RealPacketField T F n b} {A : PacketRegimeWitness P.core}
   {source : RootCertificate P A} {later : LaterWordsFamily}
-
-/-- Take the currently reached chart as the active reference before
-realizing the floor. No new active records precede this realization.
-Source: `05-elimination.tex:636–647,687–703,725–729`. -/
-def PreparedDeferredStart.identity (X : PreparedEndpoint later source) : PreparedDeferredStart X where
-  chart := X
-  physical := (AnchoredPacketMap.identity (X.slots 0) X.anchors).toRealPacketMap
-  clock := id
-  strict := strictMono_id
-  root_clock := rfl
-  root_map := fun _ _ => rfl
-  count := 0
-  record := Fin.elim0
 
 /-- Choose the sign and the numerical magnitude on the same strict
 clock before building any saturation. Source: `05-elimination.tex:103–155`. -/
@@ -69,27 +47,5 @@ theorem prepared_signed_width (v : ℕ → ℝ)
     · have positive : 0 < v (s a) := by simpa [lateralSign] using h
       simp [lateralSign, abs_of_pos positive]
   exact ⟨sign, s, strict, δ, recover⟩
-
-/-- Realize the absolute transverse values by an eligible saturation
-of the same signed reference chart. Source:
-`05-elimination.tex:103–155,725–729,819–825,836–845`. -/
-theorem prepared_signed_floor_flag (X : PreparedEndpoint later source) (v : ℕ → ℝ)
-    (zero : Tendsto v atTop (𝓝 0)) (ne : ∀ᶠ a in atTop, v a ≠ 0) :
-    ∃ (sign : Bool) (s : ℕ → ℕ) (strict : StrictMono s) (δ : NumericalWidth),
-      (∀ a, v (s a) = lateralSign sign * δ.value a) ∧
-      ∃ plan : PreparedFloorFlag
-        (PreparedDeferredStart.identity (X.chain.subsequence s strict).endpoint) δ,
-        ∀ a,
-          v (s (plan.extension.subsequence a)) = lateralSign sign *
-            Real.exp (-(∑ j, plan.exponent j * plan.extension.flag.sequence.scale a j) -
-              (plan.constant + ∑ j, plan.remainder j * plan.extension.flag.ordinary a j)) := by
-  obtain ⟨sign, s, strict, δ, recover⟩ := prepared_signed_width v zero ne
-  obtain ⟨plan⟩ := prepared_floor_flag_exists
-    (PreparedDeferredStart.identity (X.chain.subsequence s strict).endpoint) δ
-  exact ⟨sign, s, strict, δ, recover, plan,
-    fun a => (recover _).trans (congrArg (lateralSign sign * ·) (plan.exact_width a).symm)⟩
-
-#print axioms prepared_signed_width
-#print axioms prepared_signed_floor_flag
 
 end Hilbert16.CleanRoom.Route

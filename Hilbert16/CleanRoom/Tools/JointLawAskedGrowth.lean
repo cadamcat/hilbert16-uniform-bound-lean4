@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 /-! # Growth at the requests which a working request asks
 
@@ -17,7 +10,6 @@ request with the shape of the asked one and the other controls of the working re
 request and has the constant of the asked one.
 Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:95–109,288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -57,8 +49,5 @@ theorem labelGrowth_of_asked {R W L : PacketRequest m n k b} {ι : Type} {A : Co
   obtain ⟨H, hH, g⟩ := grow (askedShape W L) (askedShape_refines labels uses words transitions)
   rw [shapes L (askedShape W L) (askedShape_sameGrowthShape W L)]
   exact ⟨H, hH, ⟨g.raw_growth, g.side_growth, g.background_raw_growth, g.background_raw_side⟩⟩
-
-#print axioms askedShape_refines
-#print axioms labelGrowth_of_asked
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawExactPlanJoins
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
 import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
+import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 /-! # Packet data over the chart of a frame
 
 Two scalars of one frame have the same real scales and backgrounds at their common real points. So the chart of one of
@@ -32,7 +10,6 @@ the chart carries in the angular rooms, and these are the families of its packet
 Source: `02-flags.tex:33–71,597–617,659–697`; `03-separation.tex:91–112,132–205`;
 `04-calculus.tex:36–77,95–127,223–241,280–313,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -166,14 +143,6 @@ def CarriedForwardReplies (chart : FamilyCarrier C) (plan : ∀ R, PlannedPacket
         (∀ L, L.Refines (plan R).working → PacketLabelGrowth O.family O.evaluation L (growth L)) ∧
         ∃ H, CommonFar A H ∧ ResponseAtTargets O H ∧ ResponseSourceLosses O
 
-/-- Replies which grow below the working request grow at the growth extensions of the request. -/
-theorem CarriedForwardReplies.planned {chart : FamilyCarrier C} {plan : ∀ R, PlannedPacketRequest C R}
-    {growth : PacketRequest m n k b → ℝ} (reply : CarriedForwardReplies chart plan growth) :
-    CarriedPlannedReplies chart plan growth := by
-  intro R ι A held seed
-  obtain ⟨O, cuts, keeps, grows, forward⟩ := reply R ι A held seed
-  exact ⟨O, cuts, keeps, fun L ext => grows L (ext.refines.trans (plan R).refines), forward⟩
-
 /-- Replies at the working requests of the plans are replies at the demands of the caller. -/
 theorem CarriedWorkingReplies.planned {chart : FamilyCarrier C} (same : SameFrame C Out)
     {plan : ∀ R, PlannedPacketRequest Out R} {growth : PacketRequest m n k b → ℝ}
@@ -228,12 +197,5 @@ theorem packetDatumOnCarriedHistories_forward (chart : FamilyCarrier C) (regime 
     rw [fixedGrowth]
     exact available
   · exact ⟨rate, fun R ι A _ rooms seed _ _ => (replies R ι A rooms seed).choose_spec.2.2.2⟩
-
-#print axioms CarriedForwardReplies.planned
-#print axioms Hilbert16.Blueprint.FamilyCarrier.onFrame
-#print axioms Hilbert16.Blueprint.FamilyCarrier.onFrame_carries
-#print axioms CarriedWorkingReplies.onNativeRooms
-#print axioms packetDatumOnCarriedHistories
-#print axioms packetDatumOnCarriedHistories_forward
 
 end Hilbert16.CleanRoom.JointGrowth

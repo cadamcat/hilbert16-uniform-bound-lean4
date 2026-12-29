@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.PreparedInitialReserveClass
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
 /-! # Prepared list answers for a finite derivative schedule -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -163,25 +141,5 @@ def PreparedListAnswers.schedule (S : PreparedListAnswers V L G)
     obtain ⟨next, onNext, paid, nextJoins, covered, nextJet, nextTaylor⟩ :=
       select R joins items jet taylor advance
     exact ⟨next, ⟨onNext, paid, nextJoins, fun fits _ => covered fits⟩, nextJet, nextTaylor⟩
-
-/-- The word inventory of the initial request is paid at every occurrence
-of the selected answer, with precisely the selected held angles. -/
-theorem ScheduledInitialClass.select_withWords {R Q : PacketRequest m n k b}
-    (cls : ScheduledInitialClass A R) (same : R.SameBeforeCeiling Q)
-    (below : ∀ j ∈ Q.retainedJoins, Q.maximumJoinEpsilon j ≤ cls.ceiling j) :
-    ∃ a W, A.On a univ ∧ (∀ e, (A.working a).member e = W) ∧ PaysFiniteRequest Q W ∧
-      W.retainedJoins = Q.retainedJoins ∧ (∀ j ∈ Q.retainedJoins, W.maximumJoinEpsilon j = Q.maximumJoinEpsilon j) ∧
-      R.derivatives ⊆ W.derivatives ∧ cls.room ⊆ W.ordinary.larger ∧
-      W.jetOrder ≤ cls.orderBound ∧ W.taylorOrder ≤ cls.orderBound ∧
-      cls.model.SameBeforeCeiling W ∧ A.reserve a ≤ cls.reserveBound := by
-  obtain ⟨a, W, on, common, advance, joins, covered, jet, taylor, model, reserve⟩ := cls.select Q same below
-  have pay := pays_of_later advance
-  refine ⟨a, W, on, common, pay, joins, fun j held => ?_, ?_, covered, jet, taylor, model, reserve⟩
-  · exact le_antisymm (pay.refines.2.2.2.2.2.1 j) (advance.2.1 j held)
-  · rw [← same.derivatives]
-    exact pay.refines.2.2.1
-
-#print axioms PreparedListAnswers.schedule
-#print axioms ScheduledInitialClass.select_withWords
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

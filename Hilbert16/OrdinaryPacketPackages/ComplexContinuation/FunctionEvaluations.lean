@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.ComplexContinuation.FunctionSourcePlans
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Atlas
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Projection
+import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 /-! # Full evaluations of an ordinary function on retained source representatives -/
 
 noncomputable section
@@ -129,17 +118,5 @@ def functionEvaluationInRoom (I : FunctionSource.Input n b)
     cutoffDomains := rfl
     cutoffs := HEq.rfl
     sample := fun _ _ _ hz hdom hvalue => ⟨hz, hdom, hvalue⟩ }
-
-/-- Evaluate the actual function on its finite source plan. The plan's
-closed room was chosen before the test and supplies admission on every
-requested band, collar and fringe. No new function-domain or sample-range
-premise is required. Source: 03-separation.tex:91–112;
-04-calculus.tex:95–158,210–241,623–652. -/
-def functionSourceEvaluation (I : FunctionSource.Input n b)
-    (P : RealPacketField Tag F n b) (R : PacketRequest m n k b)
-    (T : PacketTest F n b (functionSourcePlan I P R).working)
-    (E : PacketEvaluation P.core T) : FunctionFiniteEvaluation I P T E :=
-  functionEvaluationInRoom I P T E
-    (fun _ hz => (functionSourcePlan I P R).holomorphic_room (subset_closure hz))
 
 end Hilbert16.OrdinaryPacketPackages.ComplexContinuation

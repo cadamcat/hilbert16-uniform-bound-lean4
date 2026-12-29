@@ -1,34 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
 import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ClockSectorBounds
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
 import Hilbert16.OneRateLayers.Pending.GapComparisons
+import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
+import Hilbert16.MixedLayers.Pending.TreeCountable
+import Hilbert16.MixedLayers.SeparatedChart
+import Hilbert16.OneRateLayers.ChartRoomGeometry
+import Hilbert16.OneRateLayers.Pending.ClockSectorBounds
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -175,27 +151,6 @@ private theorem clockSector_of_bounds_local (a b K threshold slope : ℝ) (p : �
   refine ⟨?_, ?_⟩
   · linarith
   · linarith
-
-/-- The comparisons `L_i - L_l ≥ 0` of the leading reference logarithm `L_i` against every later node `l`
-(local copy of the gap comparisons of `OneRateLayers.ChartRoomThresholds`, same expression shape). -/
-private def leadGapComparisons (m : ℕ) (i : Fin m) : List (RateExpression m × ℝ) :=
-  (List.finRange m).filterMap fun l =>
-    if i < l then some (.add (.logarithm i) (.mul (.constant (-1)) (.logarithm l)), 0) else none
-
-private theorem mem_leadGapComparisons {m : ℕ} {i l : Fin m} (hil : i < l) :
-    (RateExpression.add (.logarithm i) (.mul (.constant (-1)) (.logarithm l)), (0 : ℝ)) ∈
-      leadGapComparisons m i := by
-  unfold leadGapComparisons
-  rw [List.mem_filterMap]
-  exact ⟨l, List.mem_finRange l, by simp [hil]⟩
-
-private theorem leadGap_chartComparison {m : ℕ} (i : Fin m) {e : RateExpression m × ℝ}
-    (he : e ∈ leadGapComparisons m i) : ChartComparison e := by
-  unfold leadGapComparisons at he
-  obtain ⟨l, -, hl⟩ := List.mem_filterMap.mp he
-  split_ifs at hl with hil
-  cases hl
-  exact Or.inr ⟨i, l, hil, rfl⟩
 
 /-- A primary combination on a band room is bounded by the sum of the absolute values of its coefficients,
 times `e`, times the leading reference scale: the terms below the leading node vanish. Private copy of

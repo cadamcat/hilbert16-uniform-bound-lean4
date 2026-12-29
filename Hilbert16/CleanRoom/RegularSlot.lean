@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.SolveRegular
-import Hilbert16.CleanRoom.Square
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # A regular scalar equation in the last coordinate
 
 The one-by-one Jacobian of the limiting equation acts by the
 last partial derivative of its exponent-zero coefficient.
 Source: `04-calculus.tex:197–221,675–687`, `05-elimination.tex:710–724`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -48,7 +38,5 @@ theorem regular_slot (Y : Fin (d+1) → RealPacketField Tag F (n+1) (Fin.append 
     rw [read x,read y] at eq
     exact (repr x).trans ((congrArg (· • e) (mul_right_cancel₀ nz eq)).trans (repr y).symm)
   exact ⟨inj,LinearMap.injective_iff_surjective.mp inj⟩
-
-#print axioms regular_slot
 
 end Hilbert16.CleanRoom.Stage

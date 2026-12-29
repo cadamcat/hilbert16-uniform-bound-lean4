@@ -1,12 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableLimits
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
+import Hilbert16.ScalarSubdivision.ClockBandCharts
 /-! # Definability of the actual clock derivative of moving centers -/
 
 noncomputable section
@@ -94,8 +89,5 @@ theorem ClockBandCenter.derivative_definable {a : ℕ} (C : ClockBandCenter a) :
   intro x hx
   exact (C.value_analytic (Fin.init x) (x (Fin.last a))
     (by simpa only [mem_setOf_eq, Fin.snoc_init_self] using hx)).differentiableAt
-
-#print axioms globallySubanalyticOn_clockDerivative
-#print axioms ClockBandCenter.derivative_definable
 
 end Hilbert16.ScalarSubdivision

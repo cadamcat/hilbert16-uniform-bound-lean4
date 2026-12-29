@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.JoinSlopeRatios
-import Hilbert16.Separation.SourceWindows
 /-!
 Second-order dynamics of the outer rate and the outer gap on the real ray:
 both vary by bounded factors over short windows, and `e^g/g'` increases
@@ -28,8 +26,6 @@ theorem realJet_two_ofReal {h : ℝ → ℝ} (hh : ContDiff ℝ (⊤ : ℕ∞) h
   exact ((hdd u).hasDerivAt.ofReal_comp).deriv
 
 variable {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-
-theorem rate_eq_deriv (P : FreePath F) (i : Fin m) : P.rate i = deriv (P.referenceLog i) := rfl
 
 /-- The rate changes at most at polynomial-logarithmic multiples of the logarithm. -/
 theorem abs_deriv_rate_le (geometry : AngularGeometry P) (i : Fin m)
@@ -358,10 +354,3 @@ theorem join_speed_le_preceding (geometry : AngularGeometry P) {t q : Fin m} (ht
       _ = _ := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.abs_deriv_gapSpeed_le
-#print axioms Hilbert16.Separation.abs_log_rate_sub_le
-#print axioms Hilbert16.Separation.abs_log_gapSpeed_sub_le
-#print axioms Hilbert16.Separation.gap_sub_log_speed_le
-#print axioms Hilbert16.Separation.gap_drop_le_of_slope
-#print axioms Hilbert16.Separation.exists_mul_polylog_le_exp_half

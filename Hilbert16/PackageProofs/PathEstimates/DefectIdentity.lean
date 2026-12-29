@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
 /-! # The antiholomorphic defect of the triangular logarithms -/

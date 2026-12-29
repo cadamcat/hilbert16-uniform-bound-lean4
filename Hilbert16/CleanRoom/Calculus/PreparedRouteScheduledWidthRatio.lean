@@ -1,26 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWidth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Comparing a current monomial at two nearby reference points -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -90,8 +72,5 @@ theorem NearSamples.width_ratio (near : D.NearSamples s x) (grows : StrictMono s
   rw [← dist_eq_norm (y a) (x a)] at estimate
   refine estimate.trans ((mul_le_mul_of_nonneg_left bound hc.le).trans_eq ?_)
   rw [← mul_assoc, show c * K = ε / 2 from div_mul_cancel₀ _ pos.ne']
-
-#print axioms NoCut.monomial_decay
-#print axioms NearSamples.width_ratio
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

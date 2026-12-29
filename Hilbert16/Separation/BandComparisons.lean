@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BackgroundSensitivity
 import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SecondaryCosine
 /-!
 Background differences propagate quantitatively through the actual
 triangular logarithms. On a selected join collar this gives the adjacent
@@ -213,7 +203,3 @@ theorem exists_adjacent_band_join_estimate (G : CoupledFamily A E p ell)
   exact ⟨hlog.trans_eq heq, fun h => (hscale h).trans_eq heq⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.band_logarithm_sub_le_polynomial
-#print axioms Hilbert16.Separation.exists_band_difference_multiplier
-#print axioms Hilbert16.Separation.exists_adjacent_band_join_estimate

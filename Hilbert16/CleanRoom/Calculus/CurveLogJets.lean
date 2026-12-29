@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LogBranchJets
-import Hilbert16.ImplicitRoots.Frames
 /-! # Derivatives of a function with far jets along a curve in the free logarithms
 
 A curve of ordinary inputs and free logarithms whose ordinary jets are bounded and whose free jets are bounded by a
@@ -9,7 +7,6 @@ at most one, and the derivatives of a function whose free derivatives are smalle
 earliest free scale are bounded. Faà di Bruno's bound then bounds every derivative of the function along the curve.
 Source: `04-calculus.tex:46–77,540–605,675–687,825–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -20,9 +17,6 @@ open scoped Topology ContDiff
 /-- Coordinatewise rescaling by nonzero factors. -/
 def diagonalEquiv {N : ℕ} (w : Fin N → ℝ) (h : ∀ j, w j ≠ 0) : Space N ≃L[ℝ] Space N :=
   (LinearEquiv.piCongrRight fun j => LinearEquiv.smulOfNeZero ℝ ℝ (w j) (h j)).toContinuousLinearEquiv
-
-theorem diagonalEquiv_apply {N : ℕ} (w : Fin N → ℝ) (h : ∀ j, w j ≠ 0) (v : Space N) (j : Fin N) :
-    diagonalEquiv w h v j = w j * v j := rfl
 
 theorem diagonalEquiv_symm_apply {N : ℕ} (w : Fin N → ℝ) (h : ∀ j, w j ≠ 0) (v : Space N) (j : Fin N) :
     (diagonalEquiv w h).symm v j = (w j)⁻¹ * v j := rfl
@@ -303,7 +297,5 @@ theorem curve_logJets_le {g : Space (n + k) → Space q} {γ : ℝ → Space (n 
     exact h
   rw [same] at bound
   exact bound
-
-#print axioms curve_logJets_le
 
 end Hilbert16.CleanRoom

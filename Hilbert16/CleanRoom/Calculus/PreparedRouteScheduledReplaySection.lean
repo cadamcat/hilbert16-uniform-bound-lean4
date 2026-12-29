@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAt
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPassive
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestPairedMove
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.ReplayPassive
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
 /-! # Matched zero sections at the retained last ordinary input -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -141,7 +122,5 @@ theorem replayAt_section_pair (p : ScheduledPreparedRetention HU.endpoint HW.end
     change new.along.choose.point a (Fin.castAdd KW i) = BW.point (new.clock a) (Fin.castAdd KW j)
     rw [new.along.choose_spec, same]
     simp only [Move.sample, Function.comp_apply, Move.remove, Fin.append_left]
-
-#print axioms replayAt_section_pair
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

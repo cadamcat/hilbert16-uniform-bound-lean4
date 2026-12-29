@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.PathEstimates
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.PathStart
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedControlledGeometry
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedOrderData
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedPaths
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedTestGeometry
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.AimedVariations
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.FamilyCommonStarts
 /-! # Actual aimed families with every-order common chart starts -/
 
 noncomputable section

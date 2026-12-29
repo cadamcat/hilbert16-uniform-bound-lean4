@@ -1,17 +1,11 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
 import Hilbert16.OwningSymbols.SumDefs
 /-! # Prefixes of requests in sums of tails
 
 Source: 04-calculus.tex:245–268,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -55,7 +49,5 @@ theorem summandRequest_underPrefix (V₁ V₂ : PacketAtlas Tag F n b)
   · intro t asked
     obtain ⟨origin, listed, rfl⟩ := List.mem_map.mp asked
     exact h.transitions origin listed
-
-#print axioms summandRequest_underPrefix
 
 end Hilbert16.OwningSymbols

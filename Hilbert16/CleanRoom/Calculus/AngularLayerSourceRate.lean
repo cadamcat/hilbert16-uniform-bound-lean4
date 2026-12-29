@@ -1,34 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LayerPlanLaws
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus
-import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent
-import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent.RoomInputs
 /-! # The request-level precision of independent layer defects
 
 The polarized bidisk constants are chosen label by label from the
@@ -38,7 +8,6 @@ the current scale to the leading modulus absorbs the prefactor loss.
 Source: 07-regular.tex:511–526; 04-calculus.tex:42–77,101–127.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -270,56 +239,5 @@ theorem layer_independentDefect_rate_on_labels
             K * Real.exp (-(c₀ * ‖flagScales (layerChartExtension A) ((T.test i).input z) (layerLeadNode A)‖)) :=
   layer_independentDefect_rate_of_bidisk X C hC A word labels
     (IndepBidisk.layerPrefixWeighted_bidisk X C word A) inputDefect_jet_bound_polarized
-
-/-- Specialize the local rates to requests with all their labels in the fixed set. -/
-theorem layer_independentDefect_rate_of_labels
-    (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    (labels : Finset (Bool × PacketLabel m)) :
-    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ (R' : PacketRequest m n k b),
-      requestedMainLabels (layerRequestPlan X C hC A word R').working ⊆ labels → ∀ {ι : Type}
-      (T : ControlledPacketTests F b (layerRequestPlan X C hC A word R').working ι),
-      (∀ i, ChartTestRooms (layerChartExtension A) (T.test i)) →
-      EventuallyInThreshold T fun K H =>
-      ∀ i sign (j : Fin m) (α : Space j.val),
-        (layerRequestPlan X C hC A word R').working.RequestedMainLabel sign ⟨j.castSucc, α⟩ →
-        layerLabelPrefix X C A word sign j α → j.val ≤ layerInverseIndex A →
-        ∀ word' ∈ (layerRequestPlan X C hC A word R').working.derivatives, ∀ l : Fin (n + k),
-        ∀ z, z ∈ ((T.test i).geometry.room sign j).domain → H.Ready (T.test i).path z.re →
-          ‖inputDefect l (complexIndependentJet word'
-              (layerPrefixValue X C word (layerChartData A) j.val j.isLt.le α)) ((T.test i).input z)‖ ≤
-            K * Real.exp (-(c₀ * ‖flagScales (layerChartExtension A) ((T.test i).input z) (layerLeadNode A)‖)) := by
-  obtain ⟨rate, ratePos, read⟩ := layer_independentDefect_rate_on_labels X C hC A word labels
-  refine ⟨rate, ratePos, ?_⟩
-  intro R' included ι T rooms
-  exact eventuallyInThreshold_mono (read R' T rooms) fun _ _ h i sign j α mem =>
-    h i sign j α mem (included (mem_requestedMainLabels.mpr mem))
-
-/-- The layer's independent defect exponent is chosen from the finite
-labels and their polarized chart bounds before the test family.
-The buffer bound and the order affect readiness and prefactors.
-Source: 07-regular.tex:511–526; 04-calculus.tex:42–77,101–127. -/
-theorem layer_independentDefect_requestRate
-    (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    (R' : PacketRequest m n k b) :
-    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ {ι : Type}
-      (T : ControlledPacketTests F b (layerRequestPlan X C hC A word R').working ι),
-      (∀ i, ChartTestRooms (layerChartExtension A) (T.test i)) →
-      EventuallyInThreshold T fun K H =>
-      ∀ i sign (j : Fin m) (α : Space j.val),
-        (layerRequestPlan X C hC A word R').working.RequestedMainLabel sign ⟨j.castSucc, α⟩ →
-        layerLabelPrefix X C A word sign j α → j.val ≤ layerInverseIndex A →
-        ∀ word' ∈ (layerRequestPlan X C hC A word R').working.derivatives, ∀ l : Fin (n + k),
-        ∀ z, z ∈ ((T.test i).geometry.room sign j).domain → H.Ready (T.test i).path z.re →
-          ‖inputDefect l (complexIndependentJet word'
-              (layerPrefixValue X C word (layerChartData A) j.val j.isLt.le α)) ((T.test i).input z)‖ ≤
-            K * Real.exp (-(c₀ * ‖flagScales (layerChartExtension A) ((T.test i).input z) (layerLeadNode A)‖)) := by
-  obtain ⟨rate, positive, read⟩ :=
-    layer_independentDefect_rate_of_labels X C hC A word (requestedMainLabels (layerRequestPlan X C hC A word R').working)
-  exact ⟨rate, positive, fun T rooms => read R' Finset.Subset.rfl T rooms⟩
-
-#print axioms layer_independentDefect_rate_of_labels
-#print axioms layer_independentDefect_requestRate
 
 end Hilbert16.OneRateLayers

@@ -1,25 +1,9 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.WordData.CyclicNext
-import Hilbert16.Blueprint.Matching.WordData.Endpoints
-import Hilbert16.Blueprint.Matching.WordData.FirstPoint
-import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
-import Hilbert16.Blueprint.Matching.WordData.WordEndpointPair
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Matching.WordData.WordMinorChart
-import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.Flows.RealAnalyticFlow
-import Hilbert16.MatchingSystems.FiberCharts
-import Hilbert16.MatchingSystems.LinkVariation
 import Hilbert16.MatchingSystems.TargetRank
-import Hilbert16.MatchingSystems.WordGeometry
-import Hilbert16.Rotation.PolynomialVariation
+import Hilbert16.Blueprint.Matching.WordData.FirstPoint
+import Hilbert16.Blueprint.Matching.WordData.WordMinorChart
+import Hilbert16.MatchingSystems.FiberCharts
 /-!
 # Fiber points near a target representation
 

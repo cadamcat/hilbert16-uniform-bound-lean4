@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RateTransport
-import Hilbert16.Separation.RectangleEarlyCutoffCosts
-import Hilbert16.Separation.RectangleJoinCosts
-import Hilbert16.Separation.RectangleLargeReferenceCosts
-import Hilbert16.Separation.RectanglePayment
 import Hilbert16.Separation.RectangleSmallReferenceCosts
-import Hilbert16.Separation.StripWeight
+import Hilbert16.Separation.RectanglePayment
+import Hilbert16.Separation.RectangleLargeReferenceCosts
 /-!
 One common lower cost bound for every actual source on a dependent
 preceding rectangle. The first positive child selects the cutoff estimate;
@@ -183,6 +167,3 @@ theorem exists_preceding_rectangle_paid_sources
     norm_exp_weight_mul_proxy_source_le_commonBound B hz hpayment⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_source_preceding_proxy_cost_bound
-#print axioms Hilbert16.Separation.exists_preceding_rectangle_paid_sources

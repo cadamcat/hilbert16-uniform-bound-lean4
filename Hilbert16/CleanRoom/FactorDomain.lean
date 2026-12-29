@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FactorAtoms
 import Hilbert16.CleanRoom.FactorRequest
-import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeEvaluation
 /-! # Common open domains of the selected derivative operands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -100,8 +90,5 @@ theorem requested_factorDomain (paid : (factorRequest C law i R).Refines W)
       simp only [List.mem_cons,List.not_mem_nil,or_false,eq] at hl
       rcases hl with rfl | rfl <;> exact hz.1
     · contradiction
-
-#print axioms factorDomain_open
-#print axioms requested_factorDomain
 
 end Hilbert16.CleanRoom.Calculation

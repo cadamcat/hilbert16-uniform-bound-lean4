@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prescribed rates of a chart reply
 
 The growth estimate and safe-column read use the same bounds
@@ -28,7 +8,6 @@ as the rates and transition cuts of the planned reply.
 Source: 03-separation.tex:91–112,142–205; 04-calculus.tex:42–77,90–158,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -122,7 +101,5 @@ theorem ChartFramePacket.replyWithin_atPrecision {U : ChartFramePacket G word E 
       (.of_full small.growthDemand (.of_bounds D.toUniformPacketBounds))
   · intro i u after ready good
     exact safe i u after ready good
-
-#print axioms ChartFramePacket.replyWithin_atPrecision
 
 end Hilbert16.CleanRoom.JointGrowth

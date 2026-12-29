@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteBoxes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteExtendedTrajectory
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteExtension
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteExtendedTrajectory
 /-! # Ordinary analytic operations on broad mixed flow neighborhoods -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint

@@ -1,32 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.FarContactSubdivision
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PhysicalPoleRational
-import Hilbert16.ScalarSubdivision.PhysicalScalarData
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PolePrefactorData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedInitialForms
-import Hilbert16.ScalarSubdivision.RationalJetFormulaGoal
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Initial forms on signed nearest-pole charts -/
 
 noncomputable section
@@ -104,9 +76,5 @@ theorem nearestCenterPiece_initialForms
   rw [hc]
   exact E.prepared_initialForms hformula hupper G Q hpos hscalar hden
     (nearestCenterPiece_displaced_pole_distance P F j i) hε c
-
-#print axioms nearestCenterPiece_displaced_pole_norm
-#print axioms nearestCenterPiece_displaced_pole_distance
-#print axioms nearestCenterPiece_initialForms
 
 end Hilbert16.ScalarSubdivision

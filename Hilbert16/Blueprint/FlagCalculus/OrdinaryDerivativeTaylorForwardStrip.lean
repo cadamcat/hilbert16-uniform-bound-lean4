@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorAnalytic
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Differentiated Taylor control on a narrower forward strip -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -38,8 +33,6 @@ theorem OrdinaryForwardUnitStrip.restrictForward {n N N' : ℕ} {ι κ : Type} {
   intro i z front thin
   obtain ⟨inside, derivative⟩ := strip (index i) z (by linarith [later i]) thin
   exact ⟨domain i z (by linarith) inside, by rw [value i]; exact derivative⟩
-
-#print axioms OrdinaryForwardUnitStrip.restrictForward
 
 /-- A common first derivative bound on the same ordinary tests' forward unit
 strips supplies every fixed differentiated Taylor estimate on the narrower
@@ -136,7 +129,5 @@ theorem OrdinaryDerivativeTaylor.of_forwardUnitStrip {m n N : ℕ} {b : Space n}
     intro t ht
     obtain ⟨after, small⟩ := segment t ht
     exact jets (q + 1) (by omega) (Nat.succ_le_succ order) _ after small
-
-#print axioms OrdinaryDerivativeTaylor.of_forwardUnitStrip
 
 end Hilbert16.Blueprint

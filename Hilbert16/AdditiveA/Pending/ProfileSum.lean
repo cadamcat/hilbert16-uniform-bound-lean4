@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The principal slow profiles are bounded by a sum of modulus powers -/
 
 noncomputable section

@@ -1,39 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
 import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.FastBall
 import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotFactor
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
 import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The slope of the real lattice sweeps
 -/
@@ -1855,17 +1825,6 @@ private theorem fastPole_small_exp (K δ μ Z : ℝ) (hK : 0 ≤ K) (hδ : 0 < �
   have h2 : K * (μ / 2 * Z * Real.exp (-(μ / 2 * Z))) ≤ K := mul_le_of_le_one_right hK hE
   have h3 : K * Real.exp (-(μ / 2 * Z)) * (μ / 2 * Z) = K * (μ / 2 * Z * Real.exp (-(μ / 2 * Z))) := by ring
   linarith
-
-/-- Points of the chart ball of the fast extension lie in the restricted chart domain. -/
-private theorem fastPole_ball_mem_restrict {A : PrimitiveFlagMap (.mixed S C) D} {g : MixedUnbalancedGeometry A 1}
-    {Φ : MixedFastChartLibrary S} (κc : MixedFastConstants g Φ) {w : ComplexSpace n}
-    (hw : w ∈ Metric.ball (fun i => (b i : ℂ)) κc.radius) :
-    w ∈ ((fastExtension D).restrict κc.radius κc.radius_pos).domain := by
-  have hw4 : w ∈ Metric.ball (fun i => (b i : ℂ)) (4 * κc.radius) :=
-    Metric.ball_subset_ball (by linarith [κc.radius_pos]) hw
-  have h := κc.ball_inside hw4
-  simp only [MixedChartData.ordinaryDomain, Set.mem_inter_iff] at h
-  exact ⟨h.1.1.1, hw⟩
 
 /-- The real ray after the common start of a controlled chart test lies in its ordinary domain, its ordinary values there
 lie in the box, and the chart backgrounds there are the real reference backgrounds. Copy of the real-column lemma of the

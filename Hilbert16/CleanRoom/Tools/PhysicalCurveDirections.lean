@@ -1,16 +1,8 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Comparison
-import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.StoreCompare
 import Hilbert16.CleanRoom.Tools.AffineJetDirection
+import Hilbert16.CleanRoom.StoreCompare
 /-! # Directional curves in the retained independent inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,46 +40,6 @@ variable {T : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
 namespace CommonInputs
 
-/-- The projection of the augmented start reads all inputs except
-its last ordinary coordinate. Removing that last component from a
-vector is bounded by the norm of the projected vector. -/
-theorem transverse_remainder_norm (proj : CommonInputs J I 1)
-    (keep : ∀ i, (proj.ordinary i).val = i.val) (x : Space (I.n+I.k)) :
-    let j := Fin.castAdd I.k (Fin.cast proj.count.symm (Fin.last J.n))
-    ‖x - x j • Pi.single j (1:ℝ)‖ ≤ ‖proj.project x‖ := by
-  classical
-  dsimp only
-  let j := Fin.castAdd I.k (Fin.cast proj.count.symm (Fin.last J.n))
-  refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i => ?_
-  by_cases eq : i=j
-  · subst i
-    change |x j - x j * (Pi.single j (1:ℝ) : Space (I.n+I.k)) j| ≤ ‖proj.project x‖
-    simp
-  · have read : ∃ q : Fin (J.n+J.k), proj.project x q = x i := by
-      induction i using Fin.addCases with
-      | left i =>
-        have bound : i.val < J.n := by
-          have ii := i.isLt
-          have dim := proj.count
-          by_contra! h
-          apply eq
-          exact congrArg (Fin.castAdd I.k) (Fin.ext (by change i.val = J.n; omega))
-        let a : Fin J.n := ⟨i.val,bound⟩
-        have same : proj.ordinary a = i := Fin.ext (keep a)
-        refine ⟨Fin.castAdd J.k a,?_⟩
-        simp [CommonInputs.project,same]
-      | right i =>
-        refine ⟨Fin.natAdd J.n (Fin.cast proj.free i),?_⟩
-        simp [CommonInputs.project]
-    obtain ⟨q,hq⟩ := read
-    change ‖x i - x j * (Pi.single j (1:ℝ) : Space (I.n+I.k)) i‖ ≤ ‖proj.project x‖
-    rw [Pi.single_eq_of_ne eq,mul_zero,sub_zero,← hq]
-    exact norm_le_pi_norm _ q
-
 end CommonInputs
-
-#print axioms iteratedDeriv_directional
-#print axioms iteratedDeriv_linear_postcomp
-#print axioms CommonInputs.transverse_remainder_norm
 
 end Hilbert16.CleanRoom

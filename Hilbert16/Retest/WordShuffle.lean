@@ -1,7 +1,6 @@
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.List.Count
 import Hilbert16.Retest.JetProduct
-import Hilbert16.Retest.Support
 import Hilbert16.Retest.TaylorWordProduct
 /-!
 # Ordered shuffle multiplicities for coefficient words
@@ -181,12 +180,5 @@ theorem shuffle_factorial_ratio (m n : ℕ) :
     exact_mod_cast hn
   rw [← mul_div_assoc, ← mul_assoc, hr,
     div_self (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))]
-
-#print axioms length_wordShuffles
-#print axioms wordShuffles_multiplicity
-#print axioms sum_mem_wordShuffles
-#print axioms letters_mem_wordShuffles
-#print axioms finite_pairedCoefficientWords
-#print axioms shuffle_factorial_ratio
 
 end Hilbert16.Retest

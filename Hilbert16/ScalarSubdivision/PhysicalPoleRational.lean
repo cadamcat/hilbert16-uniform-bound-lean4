@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalCharts
-import Hilbert16.ScalarSubdivision.PoleBandData
 import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RationalFields
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
+import Hilbert16.ScalarSubdivision.PoleBandData
 import Hilbert16.ScalarSubdivision.ShiftedDenominators
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact Euler numerators in the physical and signed pole charts -/
 
 noncomputable section
@@ -97,10 +83,5 @@ theorem poleBand_translated_denominator_ne {d a : ℕ} {A : PolynomialFieldFamil
     rcases stateSign_sign i.2 with hs | hs <;> rw [hs] <;> ring
   rw [heq]
   exact hD
-
-#print axioms horizontalPiece_scalar_fibers
-#print axioms verticalPiece_scalar_fibers
-#print axioms poleBandPiece_scalar_rational
-#print axioms poleBand_translated_denominator_ne
 
 end Hilbert16.ScalarSubdivision

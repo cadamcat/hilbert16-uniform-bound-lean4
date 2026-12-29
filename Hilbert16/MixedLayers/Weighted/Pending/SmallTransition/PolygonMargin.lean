@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallCentralPassage.Expansion
 import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.MixedLayers.SmallCentralPassage.Expansion
 /-!
 # The polygon margin at far fringe points of the leading band of the small slope
 
@@ -42,7 +17,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.On
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
-
 
 /-! Copied helper block: fringe cosine bound (private copy). -/
 section FringeCosineCopy
@@ -292,86 +266,9 @@ private theorem fringe_cos_phase_le {m k : ℕ} {F : FlagSignature m k} {P : Fre
         g (signedHeight sign z)) / 2))
     linarith
 
-
 end FringeCosineCopy
 
 /-! Copied helper block: box, gap and phase helpers (private copies). -/
-private theorem fastExtraWeight_ge_clockRow_sum_sm {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) :
-    4 * (∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0 ≤ fastExtraWeight g := by
-  classical
-  let s₀ : FastSlotIndex g := ⟨FastSlot.charge, trivial⟩
-  let l₀ : Fin m := g.leadingNode 0
-  have hl₀_pos : 0 < g.leadingCoeff 0 := g.leading_pos 0
-  have hexp : ∀ l : Fin m,
-      fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l = g.clockRow 0 l := by
-    intro l
-    have hcw : fastChargeWeight 1 = 1 := by unfold fastChargeWeight; norm_num
-    simp [s₀, fastSlotExponent, hcw]
-  have hexp₀ : |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l₀| = g.leadingCoeff 0 := by
-    rw [hexp l₀]
-    exact abs_of_pos hl₀_pos
-  have hsum_s₀ :
-      ∑ l : Fin m, |g.clockRow 0 l| / g.leadingCoeff 0 ≤
-        ∑ l : Fin m, ∑ l' : Fin m,
-          |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l| /
-            |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l'| := by
-    refine Finset.sum_le_sum (fun l _ => ?_)
-    have hmem : l₀ ∈ (Finset.univ : Finset (Fin m)) := Finset.mem_univ l₀
-    have hle := Finset.single_le_sum
-      (f := fun l' : Fin m => |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l| /
-        |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l'|)
-      (fun l' _ => div_nonneg (abs_nonneg _) (abs_nonneg _)) hmem
-    simpa [hexp l, hexp₀] using hle
-  have hsum_all :
-      ∑ l : Fin m, ∑ l' : Fin m,
-          |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l| /
-            |fastSlotExponent g (fastOmega S : ℝ) 1 s₀.1 l'| ≤
-        ∑ s : FastSlotIndex g, ∑ l : Fin m, ∑ l' : Fin m,
-          |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l| /
-            |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l'| := by
-    refine Finset.single_le_sum
-      (f := fun s : FastSlotIndex g => ∑ l : Fin m, ∑ l' : Fin m,
-        |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l| /
-          |fastSlotExponent g (fastOmega S : ℝ) 1 s.1 l'|)
-      (fun s _ => ?_) (Finset.mem_univ s₀)
-    exact Finset.sum_nonneg (fun l _ => Finset.sum_nonneg (fun l' _ =>
-      div_nonneg (abs_nonneg _) (abs_nonneg _)))
-  unfold fastExtraWeight
-  have hdiv : 4 * (∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0 =
-      4 * (∑ l : Fin m, |g.clockRow 0 l| / g.leadingCoeff 0) := by
-    rw [← Finset.sum_div]
-    ring
-  rw [hdiv]
-  exact mul_le_mul_of_nonneg_left (hsum_s₀.trans hsum_all) (by norm_num)
-
-private theorem exp_ge_mul_pow_eventually_local_sm (q : ℕ) (B : ℝ) :
-    ∃ x₀ : ℝ, 1 ≤ x₀ ∧ ∀ x ≥ x₀, B * x ^ q ≤ Real.exp x := by
-  have hpow := Real.tendsto_exp_div_pow_atTop q
-  obtain ⟨x₁, hx₁⟩ := Filter.eventually_atTop.1 (hpow.eventually_ge_atTop B)
-  refine ⟨max x₁ 1, le_max_right _ _, fun x hx => ?_⟩
-  have hx₁x : x₁ ≤ x := (le_max_left _ _).trans hx
-  have hx1 : 1 ≤ x := (le_max_right _ _).trans hx
-  have hxpow_pos : 0 < x ^ q := pow_pos (by linarith) q
-  exact (le_div_iff₀ hxpow_pos).1 (hx₁ x hx₁x)
-
-private theorem exp_div_one_add_pow_eventually_ge_local'_sm (p : ℕ) (B : ℝ) :
-    ∃ x₀ : ℝ, 1 ≤ x₀ ∧ ∀ x ≥ x₀, B ≤ Real.exp x / (1 + x) ^ p := by
-  obtain ⟨x₀, hx₀1, hx₀⟩ := exp_ge_mul_pow_eventually_local_sm p (B * (2 : ℝ) ^ p)
-  refine ⟨x₀, hx₀1, fun x hx => ?_⟩
-  have hx1 : 1 ≤ x := hx₀1.trans hx
-  have hden_pos : 0 < (1 + x) ^ p := pow_pos (by linarith) p
-  rw [le_div_iff₀ hden_pos]
-  have hden_le : (1 + x) ^ p ≤ (2 * x) ^ p :=
-    pow_le_pow_left₀ (by linarith) (by linarith) p
-  rcases le_or_gt 0 B with hB | hB
-  · calc
-      B * (1 + x) ^ p ≤ B * (2 * x) ^ p := mul_le_mul_of_nonneg_left hden_le hB
-      _ = B * (2 : ℝ) ^ p * x ^ p := by rw [mul_pow]; ring
-      _ ≤ Real.exp x := hx₀ x hx
-  · have hneg : B * (1 + x) ^ p ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hB.le hden_pos.le
-    linarith [Real.exp_pos x]
 
 private theorem exists_clock_box_bound_local_sm {A : PrimitiveFlagMap (.mixed S C) D}
     {g : MixedUnbalancedGeometry A 0} {Gt : MixedTreeCoefficients S}
@@ -407,28 +304,6 @@ private theorem exists_clock_box_bound_local_sm {A : PrimitiveFlagMap (.mixed S 
   match c with
   | ⟨0, _⟩ => exact (hB₀ w hw).trans ((le_max_left B₀ B₁).trans (le_max_right 1 _))
   | ⟨1, _⟩ => exact (hB₁ w hw).trans ((le_max_right B₀ B₁).trans (le_max_right 1 _))
-
-private theorem charge_sideWeight_le_fastExtraWeight_local_sm {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) :
-    4 * ∑ l : Fin m, |if l = g.leadingNode 0 then 0
-      else g.clockRow 0 l / g.clockRow 0 (g.leadingNode 0)| ≤ fastExtraWeight g := by
-  have hpos : 0 < g.leadingCoeff 0 := g.leading_pos 0
-  have hle : ∑ l : Fin m, |if l = g.leadingNode 0 then 0
-      else g.clockRow 0 l / g.clockRow 0 (g.leadingNode 0)| ≤
-        (∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0 := by
-    rw [Finset.sum_div]
-    refine Finset.sum_le_sum (fun l _ => ?_)
-    split_ifs
-    · rw [abs_zero]
-      exact div_nonneg (abs_nonneg _) hpos.le
-    · rw [abs_div]
-      change |g.clockRow 0 l| / |g.leadingCoeff 0| ≤ |g.clockRow 0 l| / g.leadingCoeff 0
-      rw [abs_of_pos hpos]
-  have hmain := fastExtraWeight_ge_clockRow_sum_sm g
-  have h4 := mul_le_mul_of_nonneg_left hle (by norm_num : (0 : ℝ) ≤ 4)
-  have hrew : 4 * ((∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0) =
-      4 * (∑ l : Fin m, |g.clockRow 0 l|) / g.leadingCoeff 0 := by ring
-  linarith
 
 private def laterGapComparisons_local_sm (m : ℕ) (a : Fin m) (g₀ : ℝ) :
     List (RateExpression m × ℝ) :=
@@ -470,103 +345,6 @@ private theorem sum_leading_split_local_sm (c : Space m) (lead : Fin m)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hnot
     have hlt : l < lead := lt_of_le_of_ne (le_of_not_gt hnot) hl
     simp [hlow l hlt]
-
-private theorem clock_norm_approx_local_sm {P : FreePath F} (G : AngularGeometry P)
-    {sign : Bool} {j lead : Fin m} {z : ℂ} (hj : j ≤ lead)
-    (hz : z ∈ (G.room sign j).domain) (herr : G.error.value z.re ≤ 1)
-    {c : Space m} (hlead_pos : 0 < c lead) (hlow : ∀ l, l < lead → c l = 0)
-    {rem : ℂ} {R₀ : ℝ} (hrem : ‖rem‖ ≤ R₀)
-    (hlog_lead : 1 + Real.log (max 1 (64 * R₀ / c lead)) ≤ P.referenceLog lead z.re)
-    (hgap : ∀ l : Fin m, lead < l →
-      2 + Real.log (max 1 (64 * (∑ q : Fin m, |c q|) / c lead)) ≤
-        P.referenceLog lead z.re - P.referenceLog l z.re) :
-    ‖(∑ l : Fin m, (c l : ℂ) * (G.determination sign j).scale l z + rem) -
-        (c lead : ℂ) * (G.determination sign j).scale lead z‖ ≤
-      (1 / 32 : ℝ) * ‖(c lead : ℂ) * (G.determination sign j).scale lead z‖ := by
-  let B := G.determination sign j
-  let u := z.re
-  let Z : Fin m → ℂ := fun l => B.scale l z
-  have hlead_norm : ‖(c lead : ℂ) * Z lead‖ = c lead * ‖Z lead‖ := by
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hlead_pos.le]
-  have hZlead_norm : ‖Z lead‖ = Real.exp ((B.logarithm lead z).re) := by
-    simp [Z, BandDetermination.scale, Complex.norm_exp]
-  have hang_lead := G.angular_real sign j lead z hj hz
-  have hre_lead_lower : P.referenceLog lead u - 1 ≤ (B.logarithm lead z).re := by
-    have h1 := (abs_le.mp hang_lead).1
-    linarith
-  have hrem_bound : ‖rem‖ ≤ (1 / 64 : ℝ) * (c lead * ‖Z lead‖) := by
-    have hmax_pos : 0 < max 1 (64 * R₀ / c lead) := lt_of_lt_of_le one_pos (le_max_left _ _)
-    have hexp_le : max 1 (64 * R₀ / c lead) ≤ ‖Z lead‖ := by
-      rw [hZlead_norm, ← Real.exp_log hmax_pos]
-      exact Real.exp_le_exp.mpr (by linarith [hlog_lead, hre_lead_lower])
-    have hdiv_le : 64 * R₀ / c lead ≤ ‖Z lead‖ := (le_max_right _ _).trans hexp_le
-    have hmul : 64 * R₀ ≤ c lead * ‖Z lead‖ := by
-      have := (div_le_iff₀ hlead_pos).mp hdiv_le
-      linarith
-    linarith
-  let Sc : ℝ := ∑ q : Fin m, |c q|
-  have hSc_pos : 0 < Sc := by
-    have hle : |c lead| ≤ Sc :=
-      Finset.single_le_sum (fun q _ => abs_nonneg (c q)) (Finset.mem_univ lead)
-    linarith [abs_of_pos hlead_pos]
-  have hlater_term : ∀ l ∈ Finset.univ.filter (lead < ·),
-      ‖(c l : ℂ) * Z l‖ ≤ |c l| * ((c lead / (64 * Sc)) * ‖Z lead‖) := by
-    intro l hl
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hl
-    have hjl : j ≤ l := hj.trans hl.le
-    have hang_l := G.angular_real sign j l z hjl hz
-    have hre_l_upper : (B.logarithm l z).re ≤ P.referenceLog l u + 1 := by
-      have h2 := (abs_le.mp hang_l).2
-      linarith
-    have hgap_l := hgap l hl
-    have hmax_pos : 0 < max 1 (64 * Sc / c lead) := lt_of_lt_of_le one_pos (le_max_left _ _)
-    have hre_ineq : (B.logarithm l z).re + Real.log (max 1 (64 * Sc / c lead)) ≤
-        (B.logarithm lead z).re := by
-      linarith
-    have hexp_ineq : ‖Z l‖ * max 1 (64 * Sc / c lead) ≤ ‖Z lead‖ := by
-      have hZl_norm : ‖Z l‖ = Real.exp ((B.logarithm l z).re) := by
-        simp [Z, BandDetermination.scale, Complex.norm_exp]
-      rw [hZl_norm, hZlead_norm, ← Real.exp_log hmax_pos, ← Real.exp_add]
-      exact Real.exp_le_exp.mpr hre_ineq
-    have hZl_mul : ‖Z l‖ * (64 * Sc / c lead) ≤ ‖Z lead‖ := by
-      calc
-        ‖Z l‖ * (64 * Sc / c lead) ≤ ‖Z l‖ * max 1 (64 * Sc / c lead) :=
-          mul_le_mul_of_nonneg_left (le_max_right _ _) (norm_nonneg _)
-        _ ≤ ‖Z lead‖ := hexp_ineq
-    have hZl_bound : ‖Z l‖ ≤ (c lead / (64 * Sc)) * ‖Z lead‖ := by
-      have hpos : 0 < 64 * Sc / c lead := by positivity
-      have h1 : ‖Z l‖ ≤ ‖Z lead‖ / (64 * Sc / c lead) := (le_div_iff₀ hpos).mpr hZl_mul
-      have h2 : ‖Z lead‖ / (64 * Sc / c lead) = (c lead / (64 * Sc)) * ‖Z lead‖ := by
-        field_simp
-      linarith
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left hZl_bound (abs_nonneg _)
-  have hlater_sum : ‖∑ l ∈ Finset.univ.filter (lead < ·), (c l : ℂ) * Z l‖ ≤
-      (1 / 64 : ℝ) * (c lead * ‖Z lead‖) := by
-    calc
-      ‖∑ l ∈ Finset.univ.filter (lead < ·), (c l : ℂ) * Z l‖ ≤
-          ∑ l ∈ Finset.univ.filter (lead < ·), ‖(c l : ℂ) * Z l‖ := norm_sum_le _ _
-      _ ≤ ∑ l ∈ Finset.univ.filter (lead < ·), |c l| * ((c lead / (64 * Sc)) * ‖Z lead‖) :=
-          Finset.sum_le_sum hlater_term
-      _ ≤ ∑ l : Fin m, |c l| * ((c lead / (64 * Sc)) * ‖Z lead‖) := by
-          apply Finset.sum_le_univ_sum_of_nonneg
-          intro l
-          exact mul_nonneg (abs_nonneg _) (mul_nonneg (by positivity) (norm_nonneg _))
-      _ = Sc * ((c lead / (64 * Sc)) * ‖Z lead‖) := by
-          dsimp [Sc]
-          rw [Finset.sum_mul]
-      _ = (1 / 64 : ℝ) * (c lead * ‖Z lead‖) := by
-          have : Sc ≠ 0 := hSc_pos.ne'
-          field_simp
-  have hsplit : (∑ l : Fin m, (c l : ℂ) * Z l + rem) - (c lead : ℂ) * Z lead =
-      (∑ l ∈ Finset.univ.filter (lead < ·), (c l : ℂ) * Z l) + rem := by
-    rw [sum_leading_split_local_sm c lead hlow Z]
-    ring
-  change ‖(∑ l : Fin m, (c l : ℂ) * Z l + rem) - (c lead : ℂ) * Z lead‖ ≤
-    (1 / 32 : ℝ) * ‖(c lead : ℂ) * Z lead‖
-  rw [hsplit, hlead_norm]
-  linarith [norm_add_le (∑ l ∈ Finset.univ.filter (lead < ·), (c l : ℂ) * Z l) rem,
-    hlater_sum, hrem_bound]
 
 private theorem positive_cos_phase_bound_local'_sm {θ : ℝ} (hcos : 0 < Real.cos θ)
     (hbound : |θ| < 3 * Real.pi / 2) : θ ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
@@ -770,7 +548,6 @@ private theorem retained_phase_principal_on_band_sm {P : FreePath F} (G : Angula
   have hphaseTarget := positive_cos_phase_propagates_local'_sm hphaseContinuous hcosSlice hphase₀
   change ((G.determination sign i).logarithm kb (atHeight sign u v)).im ∈ _ at hphaseTarget
   rwa [hzline] at hphaseTarget
-
 
 /-! Copied helper block: cover of the leading ball (private copy). -/
 private lemma exp_ge_mul_pow_eventually_smc (q : ℕ) (B : ℝ) :
@@ -1336,8 +1113,6 @@ private theorem fastCentral_cover_clocks_smc {A : PrimitiveFlagMap (.mixed S C) 
   refine ⟨?_, hfinish₀.1, hfinish₁.1, hfinish₀.2⟩
   rw [hord_input]
   exact (κ.box_sub hwbox).2
-
-
 
 /-! ### Helpers for the sign argument at the fringe -/
 

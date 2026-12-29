@@ -1,8 +1,5 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.FormalGraphGevrey
 import Hilbert16.AdditiveA.Pending.FormalSlopeAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The slope truncation residual vanishes to the truncation order -/
 
 noncomputable section

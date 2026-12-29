@@ -1,6 +1,4 @@
 import Hilbert16.ExponentialMonomial.Pending.TaylorMinExponentLowerBound
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 noncomputable section
 
 open Classical

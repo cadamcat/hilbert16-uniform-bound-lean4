@@ -1,33 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.GeneratorPositive
-import Hilbert16.AdditiveA.Pending.ChargeFamilySummable
-import Hilbert16.AdditiveA.Pending.ChargeSupport
-import Hilbert16.AdditiveA.Pending.ExponentAdd
-import Hilbert16.AdditiveA.Pending.ExponentLeading
-import Hilbert16.AdditiveA.Pending.ExponentLeadingConverse
-import Hilbert16.AdditiveA.Pending.LateMul
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.AdditiveA.TerminalPositive
 import Hilbert16.AdditiveA.TerminalSummable
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.HomogeneousTaylor
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Coefficients of the canonical terminal array of charge data, large inner clock
 

@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.FlagOperations
+import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 /-! # Successive eligible extensions of a prepared flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -153,9 +145,5 @@ theorem prepared_compose_eligible {u : Fin k ↪o Fin S.freeCount} {v : Fin S.fr
   refine ⟨fun i => ?_, rows_give_ordinary_backgrounds headCenter rows, offset, centered, rows⟩
   change D.oldNode (S.oldNode (F.freeNode i)) = D.signature.freeNode (v (u i))
   rw [old.1, new.1]
-
-#print axioms prepared_compose_saturation
-#print axioms prepared_saturation_ordinary_limit
-#print axioms prepared_compose_eligible
 
 end Hilbert16.CleanRoom.Route

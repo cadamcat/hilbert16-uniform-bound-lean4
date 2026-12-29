@@ -1,37 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularChildDemandAtContours
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
 import Hilbert16.CleanRoom.Calculus.AngularFramedNestedDonor
 import Hilbert16.CleanRoom.Calculus.AngularPreparedChildSelection
-import Hilbert16.CleanRoom.Calculus.AngularPreparedSelectedSeam
-import Hilbert16.CleanRoom.Calculus.AngularWorkingPrefixState
-import Hilbert16.CleanRoom.Calculus.NumberChainRates
-import Hilbert16.CleanRoom.Calculus.NumberEarlierUpgrades
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordValues
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingEarlierNumbers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CutoffEnvelope
 /-! # The donor of a selected finite sibling
 
 All preceding children are paid at their own contours. The entering
@@ -40,7 +8,6 @@ Source: 03-separation.tex:1053–1115,1211–1265,1357–1427;
 04-calculus.tex:504–534.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -108,35 +75,5 @@ theorem PreparedChildContourOn.exists_workingDonor
     step Q O side eps state fit siblings (fun i j order hj => state.request.symm ▸ closed i j order (state.request ▸ hj))
       (fun j hj => B.retained j (state.request ▸ hj)) (fun j hj => B.narrowed j (fun h => hj (state.request.symm ▸ h))) le_rfl
   exact ⟨N, M, Q', donor, T, upgrade, tail, donorTail, kept, ⟨precision, angle, time.trans (le_max_right _ _)⟩, advance, geometry⟩
-
-set_option maxHeartbeats 6000000 in
-/-- Read the donor at the chosen contour, using only the numerical
-precision of its fresh seam. Neither the old family nor the old
-sources are required to have a common positive lower bound. -/
-theorem PreparedChildContour.exists_workingDonor
-    (B : PreparedChildContour P R p ell a hp eps numbers)
-    (zero : ZeroSubtree C.tree (PacketLabel.child p (prefixCoefficients ell p) a))
-    (O : OrdinaryRoom n b) (room : O.larger ⊆ R.ordinary.larger)
-    (closed : ∀ i j : Fin m, i ≤ j → j ∈ R.retainedJoins → i ∈ R.retainedJoins)
-    (old side power : ℝ) (old0 : 0 ≤ old) (powerLow : 2 < power) (powerHigh : power ≤ P.chart.power) :
-    ∃ (next : EarlierUpgradeNumbers) (shift weight : ℝ), 0 ≤ shift ∧ 0 ≤ next.clock ∧
-      ∀ Q : TerminalWorkingPrefix P.datum p ell,
-        WindowWorkingPrefixWithCharges P.chart P.near G O R old side power 0 eps Q →
-        ∀ U : WorkingEarlierUpgrades Q a,
-          (∀ c (hc : c ∈ earlierChildSet C p ell a), (numbers c).PaysWorking (U c hc)) →
-          ∃ (N M : ℕ) (Q' : TerminalWorkingPrefix P.datum p ell)
-            (donor T : TerminalWorkingPrefix P.datum ⟨p.val + 1, hp⟩ (Function.update ell p a))
-            (upgrade : WorkingChildUpgrade Q' a),
-            WorkingPrefixTail Q Q' (M + N) ∧ WorkingPrefixTail donor T M ∧
-            WindowWorkingPrefixWithCharges P.chart P.near G O R old side power 0 eps Q' ∧
-            next.PaysWorking upgrade ∧ CofinalRoomAdvance Q.source donor.source N shift ∧
-            ∀ i, (upgrade.upgrade i).contourHistory = T.source.history i ∧ p < (upgrade.upgrade i).contourLevel ∧
-              (upgrade.upgrade i).selected.geometry.sideWeight = weight ∧ power ≤ (upgrade.upgrade i).selected.geometry.sidePower := by
-  exact PreparedChildContourOn.exists_workingDonor B
-    (PreparedWindowWordFrame.recordedCutoffContinuation P B.answer B.phase) (PreparedWindowWordFrame.trackedCertificatesOnTails P) P.regime
-    zero O room closed old side power old0 powerLow powerHigh
-
-#print axioms PreparedChildContourOn.exists_workingDonor
-#print axioms PreparedChildContour.exists_workingDonor
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-!
 # A primitive on a disk by radial integration

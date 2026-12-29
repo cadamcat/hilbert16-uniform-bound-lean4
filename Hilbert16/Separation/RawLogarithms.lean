@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.SeamExtension
-import Hilbert16.Separation.SourceGeometry
 /-!
 Finite interpolation of the prescribed lateral logarithms on their actual
 coupled domains. Ordered collars and their constant buffers retain local
@@ -290,33 +280,4 @@ theorem pathDefect_rawLateralLog_on_closed_piece (G : CoupledFamily A E p ell)
       pathDefect (((A.test i).geometry.determination sign j).logarithm l) z :=
   pathDefect_congr (rawLateralLog_eventuallyEq_on_closed_piece G hjp hz l)
 
-/-- Differentiation on a selected collar retains its exact cutoff term and
-both original logarithm defects. -/
-theorem pathDefect_rawLateralLog_on_collar (G : CoupledFamily A E p ell)
-    {i : ι} {sign : Bool} {j : Fin m} {z : ℂ} (hj : j < p)
-    (hz : z ∈ ((A.test i).geometry.room sign j).collar) (l : Fin m) :
-    pathDefect (rawLateralLog G i sign l) z =
-      (1 - ((G.packet i sign).joinRule j hj).value z) *
-        pathDefect (((A.test i).geometry.determination sign j).logarithm l) z +
-      ((G.packet i sign).joinRule j hj).value z *
-        pathDefect (((A.test i).geometry.determination sign ⟨j.val + 1, by omega⟩).logarithm l) z +
-      (((A.test i).geometry.determination sign ⟨j.val + 1, by omega⟩).logarithm l z -
-        ((A.test i).geometry.determination sign j).logarithm l z) *
-          pathDefect ((G.packet i sign).joinRule j hj).value z := by
-  have hjnext : j.val + 1 < m := by have := p.isLt; change j.val < p.val at hj; omega
-  have hnext := (collar_inward_next (A.test i).geometry hjnext hz).1
-  have hχ := ((G.packet i sign).joinRule j hj).smooth.contDiffAt
-    ((inner_collar_isOpen (A.test i).geometry sign j hjnext).mem_nhds hz)
-  rw [pathDefect_congr (rawLateralLog_eventuallyEq_on_collar G hj hz l)]
-  exact pathDefect_interpolation (hχ.differentiableAt (by simp))
-    (band_logarithm_differentiableAt (A.test i).geometry hz.1 l)
-    (band_logarithm_differentiableAt (A.test i).geometry hnext l)
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.collar_edges_separated
-#print axioms Hilbert16.Separation.rawLateralLog_eventuallyEq_on_closed_piece
-#print axioms Hilbert16.Separation.rawLateralLog_eventuallyEq_on_collar
-#print axioms Hilbert16.Separation.contDiffOn_rawLateralLog
-#print axioms Hilbert16.Separation.pathDefect_rawLateralLog_on_closed_piece
-#print axioms Hilbert16.Separation.pathDefect_rawLateralLog_on_collar

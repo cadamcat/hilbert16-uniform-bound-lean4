@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.Box.PreparedCriticalIdentities
-import Hilbert16.RegularSubdivision.Box.PreparedSmallSlopeBoxes
 import Hilbert16.RegularSubdivision.Box.ReclockedSlopeBoxes
-import Hilbert16.RegularSubdivision.Box.ReclockedSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
+import Hilbert16.RegularSubdivision.Box.PreparedCriticalIdentities
 import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedRestrictedCharts
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedSlopeSubdivision
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.SlopeRegimeSubdivision
-import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.ScalarSubdivision.UniformBoxRestriction
 /-! # The three actual uniform boxes on a common prepared inner domain -/
 
 noncomputable section
@@ -203,9 +179,5 @@ theorem exists_preparedInnerSlopeBoxes_reg (C : RegularCriticalBranch P B n θ) 
   exact ⟨F, hr, InnerBoxRegimeAlternative_reg.toAlternative_reg hcase⟩
 
 end RegularCriticalBranch
-
-#print axioms InnerBoxRegimeAlternative_reg.toAlternative_reg
-#print axioms RegularCriticalBranch.exists_preparedInnerSlopeBoxes_with_regime_reg
-#print axioms RegularCriticalBranch.exists_preparedInnerSlopeBoxes_reg
 
 end Hilbert16.ScalarSubdivision

@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.CompactAnalyticFields
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
 import Hilbert16.ScalarSubdivision.StateContactArguments
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Bounded contact fields around paired ordinary and state baselines -/
 
 noncomputable section
@@ -89,9 +83,5 @@ theorem exists_stateContactLeadingField (E : BoundedAnalyticField (n + 1))
     (stateContactDomain_open E r) _ (stateContactLeadingFunction_analytic E power r)
       hreal (hS.image hJ) (by rintro _ ⟨v, hv, rfl⟩; exact hbase v hv)
   exact ⟨F, hF, hFD, fun v hv => hKF _ ⟨v, hv, rfl⟩⟩
-
-#print axioms stateContactLeadingFunction_analytic
-#print axioms stateContactLeadingFunction_zero
-#print axioms exists_stateContactLeadingField
 
 end Hilbert16.ScalarSubdivision

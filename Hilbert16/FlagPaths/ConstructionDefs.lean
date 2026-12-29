@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
 import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
 /-!
 # The explicit free paths
 

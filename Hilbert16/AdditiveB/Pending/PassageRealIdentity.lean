@@ -1,19 +1,6 @@
 import Mathlib.Analysis.ODE.Gronwall
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.Pending.InverseAction
-import Hilbert16.AdditiveB.PassageDefs
-import Hilbert16.AdditiveB.Pending.PassageActionRoom
-import Hilbert16.AdditiveB.Pending.PassageFieldBounds
-import Hilbert16.AdditiveB.Pending.PassagePathRegular
 import Hilbert16.AdditiveB.Pending.PassageProfileBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.AdditiveB.Pending.PassageFieldBounds
 /-! # The complex residual passage at real arguments is the real transfer -/
 
 noncomputable section

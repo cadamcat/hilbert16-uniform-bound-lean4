@@ -1,43 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedListReplyAtReference
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendRequests
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
 import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListRule
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
+import Hilbert16.CleanRoom.Calculus.PreparedListReplyAtReference
 /-! # Replies on a longer list at the selected scheduled answers
 
 The calculation at a given answer only uses the cuts, the chosen
@@ -46,7 +9,6 @@ therefore be given separately, with the old joins held fixed.
 Source: `03-separation.tex:91–112,142–205`;
 `04-calculus.tex:34–77,223–241,245–354,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -308,9 +270,6 @@ theorem scheduledReply_of_rates (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) →
 
 end PreparedListRule
 
-#print axioms PreparedListRule.scheduledOccurrence
-#print axioms PreparedListRule.scheduledReply_of_rates
-
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListRule
@@ -367,7 +326,5 @@ theorem scheduledReply_atReference (rule : PreparedListRule V Y G Z g)
     seed lifts cuts chosen δ hδ
   exact ListReply.of_rates (W := ⟨(S.working a).controls, items⟩) (A := A)
     (rates := readRates) (growth := readRegular) out
-
-#print axioms scheduledReply_atReference
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListRule

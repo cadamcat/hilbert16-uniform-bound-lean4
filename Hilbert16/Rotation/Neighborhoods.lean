@@ -1,7 +1,6 @@
 import Mathlib.Topology.Separation.Hausdorff
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
 /-!
 # Disjoint isolating neighborhoods of finitely many cycles

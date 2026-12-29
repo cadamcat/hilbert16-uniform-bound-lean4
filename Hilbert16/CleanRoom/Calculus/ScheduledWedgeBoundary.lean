@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeProximity
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFinish
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeProximity
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # The stopping contour and the common root jet
 
 At the good contour the last comparison bounds the corrected
@@ -23,7 +11,6 @@ determination applies on both sides.
 Source: `03-separation.tex:435–481,1197–1209`,
 `04-calculus.tex:34–77,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -75,8 +62,5 @@ theorem JetWeight.Near.atSide (near : W.Near E w a η g) (le : j ≤ p)
   cases s
   · rwa [rootJet_eq E first (read true (room _)) (read false (room _)) w] at close
   · exact close
-
-#print axioms JetWeight.Near.boundary
-#print axioms JetWeight.Near.atSide
 
 end Hilbert16.CleanRoom.Route

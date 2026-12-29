@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringFrameTrial
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.EnteringSideWindowReads
-import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.OwningSymbols.ColumnPoints
 /-! # The old column point on a rejoined window
 
 The rejoined room keeps the side of the served test. Its predecessor
@@ -20,7 +10,6 @@ Source: `03-separation.tex:115–124,149–172`;
 `04-calculus.tex:101–127,795–812,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,7 +70,5 @@ theorem WindowFrameServing.rejoined_column_of_entering (S : WindowFrameServing C
   change signedHeight (X.sign i) (X.point i) ≤ ((D.geometry i).room (X.sign i) j).side (X.point i).re
   rw [D.same_side]
   exact (S.usable i).2
-
-#print axioms WindowFrameServing.rejoined_column_of_entering
 
 end Hilbert16.CleanRoom

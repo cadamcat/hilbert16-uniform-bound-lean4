@@ -1,9 +1,7 @@
 import Mathlib.Util.TermReduce
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 
 /-!
 # The statement of `terminal_logarithmic_annuli`

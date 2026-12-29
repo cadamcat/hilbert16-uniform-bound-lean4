@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.BranchData
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.OnBranch
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.RealizedGap
-import Hilbert16.BoxKernels.SimpleZero.FormProof.RootHyp
-import Hilbert16.BoxKernels.ZeroNozero.LogPath
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Branch readings: `brPhys_size`
 -/

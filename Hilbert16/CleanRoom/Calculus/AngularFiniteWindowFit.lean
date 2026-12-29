@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawLocalWindowLift
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Fitting the window services of a finite calculation
 
 The ordinary neighbourhood and the angle cap are selected for the
@@ -22,7 +12,6 @@ Source: 03-separation.tex:91–112,142–147,191–205;
 04-calculus.tex:34–77,199–241,795–817.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -74,8 +63,5 @@ theorem exists_windowFit_of_finiteAdmissions {σ : Type} [Fintype σ]
     Finset.le_sup (f := fun i => max (request i).jetOrder (request i).taylorOrder) (Finset.mem_univ _)
   exact (serve Q (jet.trans_le ((le_max_left _ _).trans large))
     (taylor.trans_le ((le_max_right _ _).trans large)) angles).monoRoom inter_subset_right
-
-#print axioms WindowServesRoomsWith.monoRoom
-#print axioms exists_windowFit_of_finiteAdmissions
 
 end Hilbert16.CleanRoom.JointGrowth

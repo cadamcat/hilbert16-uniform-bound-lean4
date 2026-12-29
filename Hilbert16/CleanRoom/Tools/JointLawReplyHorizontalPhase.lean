@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
 /-! # Horizontal phase bounds on retained response domains -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -44,8 +37,5 @@ theorem FlagPacketResponse.uniformHorizontalPhase {seed : ∀ i, PacketFlagEvalu
     (O : FlagPacketResponse A seed) (phase : UniformHorizontalPhase A) : UniformHorizontalPhase O.family :=
   uniformHorizontalPhase_of_restriction phase O.domain_subset (fun q => (O.same_inputs q).2.1.symm)
     O.family_logarithm
-
-#print axioms uniformHorizontalPhase_of_restriction
-#print axioms FlagPacketResponse.uniformHorizontalPhase
 
 end Hilbert16.CleanRoom

@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
 /-! # Intersections of angular rooms beyond a selected column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -170,8 +169,5 @@ theorem BandRoom.tailIntersection_regions {sign : Bool} (A B : BandRoom sign) (U
     refine ⟨part.1, ?_, part.2⟩
     rw [good z.re after]
     exact (sub_le_sub_left width _).trans_lt h.2.1
-
-#print axioms BandRoom.tailIntersection_regions
-#print axioms BandRoom.tailIntersection_keeps_sample
 
 end Hilbert16.Blueprint

@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.FormalTransform
 import Hilbert16.AdditiveA.Pending.PolyCoeffFacts
-import Hilbert16.AdditiveA.Pending.PolyMajorant
 /-! # The fiber majorant recursion is non-singular -/
 
 noncomputable section

@@ -1,30 +1,14 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastAdmissibilityDefs
 import Hilbert16.MixedLayers.FastCoefficientRegularity
-import Hilbert16.MixedLayers.FastRecipe
+import Hilbert16.MixedLayers.Pending.FastRecipeIndexSupport
 import Hilbert16.MixedLayers.Pending.FastFormalFamily
 import Hilbert16.MixedLayers.Pending.FastRecipeCoefficientAnalytic
 import Hilbert16.MixedLayers.Pending.FastRecipeDetuningUnit
-import Hilbert16.MixedLayers.Pending.FastRecipeIndexSupport
 import Hilbert16.MixedLayers.Pending.FastRecipeJetEnvelope
 import Hilbert16.MixedLayers.Pending.FastRecipeJetSummable
 import Hilbert16.MixedLayers.Pending.FastRecipeRoomMem
 import Hilbert16.MixedLayers.Pending.FastRecipeRoomOpen
 import Hilbert16.MixedLayers.Pending.RecipeJetCoefficientAnalytic
 import Hilbert16.MixedLayers.Pending.RecipeOrdinaryComposition
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
 /-!
 # Admissibility of full-chart terminal recipes
 

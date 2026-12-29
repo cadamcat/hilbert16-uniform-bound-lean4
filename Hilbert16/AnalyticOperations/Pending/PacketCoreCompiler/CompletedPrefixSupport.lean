@@ -1,14 +1,4 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawPrefixSupport
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
 /-! # Finite raw Taylor fibers retaining preceding zero paths -/
 
 noncomputable section

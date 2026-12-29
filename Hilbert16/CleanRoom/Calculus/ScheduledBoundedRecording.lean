@@ -1,34 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledCalibratedSeeds
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowSampler
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowStore
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.CleanRoom.Tools.JointLawWindowReferenceService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Bounded sampled points of a scheduled datum
 
 For the initial joinless demand fix a single answer and its
@@ -38,7 +9,6 @@ before taking the prescribed lead.
 Source: `03-separation.tex:91–112,142–172,1335–1354`,
 `04-calculus.tex:42–77,735–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -101,7 +71,5 @@ theorem ScheduledScalarData.JoinlessRecordings.bounded
   exact CalibratedWindowSeeds.bounded (D := D) (CalibratedWindowSeeds.ofRateEq rate
     (points B fit weight (fun j => by linarith [angles j]) ((le_max_right _ _).trans jet)
       ((le_max_right _ _).trans taylor) held.buffers held.explicit marks lifts))
-
-#print axioms ScheduledScalarData.JoinlessRecordings.bounded
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

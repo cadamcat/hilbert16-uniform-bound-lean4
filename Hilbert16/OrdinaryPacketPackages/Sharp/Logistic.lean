@@ -1,8 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Topology.Algebra.Polynomial
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 /-!
 # A logistic cutoff in one real input direction

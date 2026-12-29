@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
 import Hilbert16.CleanRoom.Calculus.PositiveZeroEarlierRooms
 import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.BackgroundChildrenRoom
-import Hilbert16.Separation.Pending.ChildRequestRoomFits
 /-! # The ordinary room of a chain to a negative label
 
 The finite item domains of a prefix chain and the terminal coefficient domains of its background
@@ -28,7 +7,6 @@ children contain one small ball about the ordinary germ. This supplies the root 
 for chains to negative labels.
 Source: `03-separation.tex:91–98,1065–1116,1146–1162,1211–1256`; `04-calculus.tex:505–511`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -74,5 +52,3 @@ theorem exists_chainRootFits_room (C : PacketCore Tag F n b) (ν : Retest.FlagEx
       exact main.trans (domains U (leafChain_child_mem C R' ell p c (Set.mem_insert_iff.mpr hc) ε hε hU))
 
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.exists_chainRootFits_room

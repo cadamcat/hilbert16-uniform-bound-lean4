@@ -1,36 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.FlagPaths.RealGood
+import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogReal
 import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.FrameCore
-import Hilbert16.CleanRoom.Calculus.InitialSlowBackgrounds
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.RootChartServed
 import Hilbert16.CleanRoom.Calculus.RootMarkReads
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogReal
-import Hilbert16.TerminalModels.RealFactorCharts
+import Hilbert16.CleanRoom.Calculus.InitialSlowBackgrounds
 /-! # The wide frame of the initial chart
 
 The backgrounds of the initial chart are functions of the ordinary input, and its logarithms at the principal
@@ -38,7 +12,6 @@ determination are the triangular logarithms of the free inputs. They are real at
 frame is served over a whole far region, whatever the free room of the initial scalar is.
 Source: `02-flags.tex:25–71,305–336`; `04-calculus.tex:46–77,141–158,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -154,40 +127,5 @@ theorem RootFrame.roomService_frame {K : PacketCore Tag F n b} (h : RootFrame C 
     exact .of_all (fun T => 9 + 2 * T) fun T p low high W jet taylor => (serve p low.le high W).moreJets (by omega)
   exact ⟨V, _, .of_parts (V := V) first slow opened contains one.serviceRooms, one.mono inter_subset_right,
     frame, HEq.rfl, rfl, rfl, fun raws chart => reads chart raws⟩
-
-/-- The frame of the initial chart has a served chart with one neighbourhood for all finite requests, whose rooms are
-served at all angles and so below the one ceiling one (`OneCeilingRooms`). When its own raw functions do not depend on
-the mark, it is read at the marks of the free paths.
-Source: `02-flags.tex:25–71,305–336`; `03-separation.tex:91–112`; `04-calculus.tex:34–39,46–77,141–158,223–241,660–694`. -/
-theorem RootFrame.roomService_oneCeiling {K : PacketCore Tag F n b} (h : RootFrame C K)
-    (anchors : PacketRegimeWitness C₀) :
-    ∃ (V : ServedChart K) (near : Set (ComplexSpace n)), JointGrowth.RoomService V near ∧
-      JointGrowth.OneCeilingRooms V near ∧
-      ((∀ sign α t t' y, JointGrowth.SameGermAt (K.raw sign α) t t' y) →
-        ∀ chart : FamilyCarrier K, JointGrowth.ReadsAtMarks chart V.mark K) := by
-  obtain ⟨V, near, service, one, _, _, _, _, reads⟩ := h.roomService_frame anchors
-  exact ⟨V, near, service, one, reads⟩
-
-/-- The frame of the initial chart has a served chart with one neighbourhood for all finite requests. When its own raw
-functions do not depend on the mark, it is read at the marks of the free paths.
-Source: `02-flags.tex:25–71,305–336`; `03-separation.tex:91–112`; `04-calculus.tex:46–77,141–158,223–241,663–694`. -/
-theorem RootFrame.roomService {K : PacketCore Tag F n b} (h : RootFrame C K) (anchors : PacketRegimeWitness C₀) :
-    ∃ (V : ServedChart K) (near : Set (ComplexSpace n)), JointGrowth.RoomService V near ∧
-      ((∀ sign α t t' y, JointGrowth.SameGermAt (K.raw sign α) t t' y) →
-        ∀ chart : FamilyCarrier K, JointGrowth.ReadsAtMarks chart V.mark K) := by
-  obtain ⟨V, near, service, -, reads⟩ := h.roomService_oneCeiling anchors
-  exact ⟨V, near, service, reads⟩
-
-/-- The frame of the initial chart is wide. Source: `02-flags.tex:25–71,305–336`; `04-calculus.tex:46–77,141–158,663–694`. -/
-theorem RootFrame.wideFrame {K : PacketCore Tag F n b} (h : RootFrame C K) (anchors : PacketRegimeWitness C₀) :
-    WideFrame K := by
-  obtain ⟨V, _, _⟩ := h.roomService anchors
-  exact ⟨V.toWideChart⟩
-
-#print axioms rootFrameRoom
-#print axioms RootFrame.roomService_frame
-#print axioms RootFrame.roomService_oneCeiling
-#print axioms RootFrame.roomService
-#print axioms RootFrame.wideFrame
 
 end Hilbert16.CleanRoom

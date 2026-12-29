@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.PacketCalculus.LocalExponentSupport
-import Hilbert16.Retest.ArrayDerivation
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeSlotSymbols
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # Zero subtrees of the derivative packets of free words
 
 At an exponent which vanishes through the node of a free input, the formal derivative of a positive packet has no slot term in
@@ -28,7 +11,6 @@ through the node. A later derivative keeps such a zero subtree in every slot, an
 free input is this one has it.
 Source: `04-calculus.tex:315–402,494–537,588–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -174,7 +156,5 @@ theorem retainedWordPacket_zeroSubtree (C : PacketCore Tag F n b) (D : PacketDat
         rw [hz sign κ hκ, coefficientSlotDerivative_zero]
       · intro i _ sign ν μ _ hν
         exact hz sign ν hν
-
-#print axioms retainedWordPacket_zeroSubtree
 
 end Hilbert16.CleanRoom.JointGrowth

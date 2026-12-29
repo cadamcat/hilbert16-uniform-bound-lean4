@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
 import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinBasic
 import Hilbert16.ExponentialMonomial.TaylorPolynomialSeries
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Complete exponential polynomials retain the original atlas factors -/
 
 noncomputable section

@@ -1,24 +1,11 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DeterminationComparison
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Numerics
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.Thresholds
-import Hilbert16.OneRateLayers.Pending.SourceLoss.RoomSeparation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 /-! # Separation of the angular rooms of a controlled family
 
 Far out, a band room of positive index meets no room of the other side, and on its own side only the rooms of indices at
 least the previous one. The determinations of two bands are compared by their Taylor controls, so no chart is assumed.
 Source: `02-flags.tex:581–634`; `03-separation.tex:114–147`; `04-calculus.tex:110–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -289,8 +276,5 @@ theorem exists_separation (A : ControlledPacketTests F b R ι) (rooms : A.InAngu
   have hKE : 0 ≤ M * (K * Emax + 1) := mul_nonneg hM0.le (by have := mul_nonneg hK0.le hEmax0; linarith)
   dsimp only [g] at hgapg
   linarith
-
-#print axioms exists_rate_le_sq
-#print axioms exists_separation
 
 end Hilbert16.CleanRoom.ScaleLoss

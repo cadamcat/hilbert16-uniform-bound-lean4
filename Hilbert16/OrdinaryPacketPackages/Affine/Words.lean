@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Jets
 /-!
 # Derivative words under an affine change of ordinary inputs

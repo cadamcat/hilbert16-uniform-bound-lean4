@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Factor demand below its single source preparation -/
 
 noncomputable section
@@ -75,7 +64,5 @@ theorem displayedFactorDemand_growthExtension_source
   · exact hctrl.angularBufferPowers
   · exact hctrl.safeIntervalLength
   · exact hctrl.collarWindowConstant
-
-#print axioms displayedFactorDemand_growthExtension_source
 
 end Hilbert16.ExponentialMonomial

@@ -1,32 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PhysicalRealPoleFactors
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleRatioProfiles
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.PreparedPoleDirections
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RationalCorrectionArguments
-import Hilbert16.ScalarSubdivision.RationalCorrectionCoordinates
+import Hilbert16.ScalarSubdivision.PhysicalRealPoleFactors
 import Hilbert16.ScalarSubdivision.RationalCorrectionField
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.RationalCorrectionCoordinates
 /-! # Exact independent rational corrections on prepared physical charts -/
 
 noncomputable section
@@ -191,8 +168,5 @@ theorem PreparedPoleBand.correctionFunction_representation
   rw [E.correctionFormula_representation P c r large R T x hx hp,
     Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_one, ← hgroup] at h
   exact h
-
-#print axioms PreparedPoleBand.correctionFormula_representation
-#print axioms PreparedPoleBand.correctionFunction_representation
 
 end Hilbert16.ScalarSubdivision

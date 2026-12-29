@@ -1,8 +1,4 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateStable.Package
 
 /-!

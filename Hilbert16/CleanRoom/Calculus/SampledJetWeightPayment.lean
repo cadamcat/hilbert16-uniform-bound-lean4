@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.WeightedCurveJets
 /-! # Absorbing the factors in the sampled mixed jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -84,7 +83,5 @@ theorem sampledJetWeight_payment {N k a d : ℕ} (word : Fin a → Fin N) (order
       _ ≤ M ^ d * η := mul_le_mul_of_nonneg_left (freeDerivative l atWord earliest) (by positivity)
       _ ≤ (M ^ d * max C 1) * η := mul_le_mul_of_nonneg_right
         (le_mul_of_one_le_right (pow_nonneg hM _) (le_max_right _ _)) hη
-
-#print axioms sampledJetWeight_payment
 
 end Hilbert16.CleanRoom

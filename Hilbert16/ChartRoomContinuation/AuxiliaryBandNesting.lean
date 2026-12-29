@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Band
 import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
 /-! # Nesting with an increased good-contour cosine level -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours.Setup
@@ -150,8 +140,5 @@ theorem upr_lt_auxiliary_next (hc : BandCompatible H T.S0) (sign : Bool)
     exact T.arccos_level_le_pi_div_two hu j 3
   exact (T.th_lt_iff hu sign (le_refl j) (T.abs_lroot_le sign j 3 hu) hsa).mp
     (phaseUpr.trans phasePast)
-
-#print axioms auxiliary_collar_lower
-#print axioms upr_lt_auxiliary_next
 
 end Hilbert16.FlagContours.Setup

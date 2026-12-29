@@ -1,41 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
 import Hilbert16.CleanRoom.Calculus.SheetPoints
 import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
 import Hilbert16.CleanRoom.Calculus.SolvedLabelSets
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TerminalReads
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.Retest.FormalArray
 /-! # The terminal labels of a solved member over its room
 
 A terminal label of the solved core is the old raw pulled along the terminal sheet, cut to the inputs whose ordinary part lies in the
@@ -44,7 +12,6 @@ ordinary value of the test lies in that domain. The terminal labels which a requ
 request, so a room which fits the request puts the ordinary values of its tests in their coefficient domains.
 Source: `03-separation.tex:91–98`; `04-calculus.tex:46–57,90–109,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -175,9 +142,5 @@ theorem newLabel_of_mainLabelsOf {W : PacketRequest m n k b} {sign : Bool} {ν :
     exact Or.inr (Or.inr ⟨t, ht, List.not_mem_nil, a, mem.2, Or.inl ⟨rfl, mem.1, hα.symm⟩⟩)
 
 end Core
-
-#print axioms terminalCovered_of_pulled
-#print axioms terminalCovered_of_leaf_rooms
-#print axioms newLabel_of_mainLabelsOf
 
 end Hilbert16.CleanRoom.Series

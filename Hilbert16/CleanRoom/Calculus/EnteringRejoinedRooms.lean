@@ -9,7 +9,6 @@ are supplied at their selected phases.
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:115–118`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -140,7 +139,5 @@ def AngularGeometry.rejoinedRooms (G : AngularGeometry P) (B : (sign : Bool) →
       signedHeight sign (u : ℂ) < (B sign j).upper (u : ℂ).re
     rw [height, Complex.ofReal_re, first sign j root]
     exact ⟨late, by simpa [height] using ray, by linarith [order.2.1, order.2.2, good.1]⟩
-
-#print axioms AngularGeometry.rejoinedRooms
 
 end Hilbert16.CleanRoom

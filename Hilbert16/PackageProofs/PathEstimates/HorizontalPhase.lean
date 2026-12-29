@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.PathEstimates.LogarithmDefect
 /-! # Horizontal phase from the antiholomorphic defect and the vertical real speed -/
 

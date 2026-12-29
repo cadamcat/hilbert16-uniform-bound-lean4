@@ -1,10 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.LowPaths
 import Hilbert16.AdditiveB.Pending.SegmentTransport
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # The weighted transport kernel on the low part of the polygon -/
 
 noncomputable section

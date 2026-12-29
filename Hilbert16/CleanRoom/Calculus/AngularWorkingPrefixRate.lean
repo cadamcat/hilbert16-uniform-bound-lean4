@@ -1,26 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TerminalPrefixReindex
-import Hilbert16.CleanRoom.Calculus.TerminalRecouplingClock
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.RootTargets.RootReindex
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The source precision of a cofinal working prefix
 
 Source: 03-separation.tex:91–112,1236–1287,1335–1427;
 04-calculus.tex:46–77,504–537. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -66,7 +50,5 @@ theorem TerminalWorkingPrefix.exists_on_cofinal_withJoinRate (P : TerminalWorkin
   · exact congrArg (fun G => G.sourcePrecision) sameCoupled
   · intro i sign
     exact congrArg (fun G => (G.packet i sign).joinPrecision) sameCoupled
-
-#print axioms TerminalWorkingPrefix.exists_on_cofinal_withJoinRate
 
 end Hilbert16.CleanRoom

@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
 import Hilbert16.Separation.SourceGeometry
 /-!
 The coupled growth bound at the first band.
@@ -191,6 +177,3 @@ theorem exists_coupled_raw_growth_root (G : CoupledFamily A E p ell)
   exact ⟨g⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_coupled_raw_growth_root
-#print axioms Hilbert16.Separation.exists_coupled_raw_growth_root_within

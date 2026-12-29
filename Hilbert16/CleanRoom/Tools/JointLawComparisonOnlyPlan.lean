@@ -1,21 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.RetestLastExpArithmetic
+import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
 /-! # Comparison of flag germs without raw demands
 
 Coherence of a core at every plan contains a plan without transitions, raw labels and comparison names. So it compares
 the flag germs of arbitrary controlled families, at the orders of their own requests.
 Source: 04-calculus.tex:95–109,223–241,662–673,927–939. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -155,9 +146,5 @@ theorem coreFlagGerms_of_coherence_onAllPlans (order : ℕ)
     (sameDomainB.symm ▸ there) readyA readyB first second
 
 end Core
-
-#print axioms comparisonOnlyPlan_working
-#print axioms comparisonOnlyPlan_names
-#print axioms coreFlagGerms_of_coherence_onAllPlans
 
 end Hilbert16.CleanRoom.JointGrowth

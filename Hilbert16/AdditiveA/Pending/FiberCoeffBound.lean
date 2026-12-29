@@ -1,11 +1,5 @@
 import Mathlib.Analysis.Complex.TaylorSeries
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalTransform
 import Hilbert16.AdditiveA.FormalTransformGevrey
-import Hilbert16.AdditiveA.Pending.CoefficientCauchy
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Gevrey bounds of the fiber Taylor coefficients of the formal fiber change -/
 
 noncomputable section

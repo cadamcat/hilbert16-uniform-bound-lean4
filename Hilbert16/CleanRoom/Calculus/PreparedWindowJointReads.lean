@@ -1,33 +1,13 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
 import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowBandReads
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowPreparedTrialServing
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Joint band reads on prepared trials
 Source: `04-calculus.tex:46–77,95–122,197–205,795–855,948–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -121,41 +101,5 @@ theorem PreparedReferenceData.jointBandReadsAtWindowTrial (P : PreparedReference
       exact low
     · have last : j.val + 1 = m := by have := j.isLt; omega
       exact terminal i last h
-
-/-- The selected prepared family has the same explicit earlier reference. -/
-theorem PreparedBeforeData.jointBandReadsAtWindowTrial (P : PreparedBeforeData A reserve nonnegative) (index : κ → ι)
-    (reads : JointWindowBandReadsIn C mark order power K R side back join jets box lead) (shape : LeftSlack.BlockShape F)
-    (weight : side ≤ R₁.minimumSideWeight) (joins : ∀ j, R₁.maximumJoinEpsilon j ≤ join j)
-    (jet : jets ≤ R₁.jetOrder) (taylor : jets ≤ R₁.taylorOrder) (shorter : R₁.backstep + reserve < R.backstep)
-    (angular : (P.reference.reindex index).InAngularRooms) {inner : ℝ} (less : inner < power)
-    (powers : ∀ i, (P.reference.test (index i)).geometry.sidePower ≤ inner)
-    (X : WindowFrameTrials C near order (P.reference.reindex index)) (fit : X.box ⊆ box)
-    {span step : ℝ} (step0 : 0 ≤ step) (backStep : back ≤ step) (long : lead < span) (span0 : 0 ≤ span)
-    (room : span + step + 1 < reserve) (start : ∀ i, X.start i = (X.point i).re - span)
-    (slowStep : X.tests.SlowAbout (fun i => (P.reference.test (index i)).path.anchor) (fun i => X.start i - step))
-    (ordinary : ∀ i t, X.start i - step < t → X.tests.reference i t ∈ C.ordinaryDomain)
-    (ray : ∀ i, FreeRay C (P.reference.test (index i)).path (X.start i - step))
-    (usable : ∀ i, X.point i ∈ usablePacketBand (A.test (index i)) (X.sign i) (X.band i))
-    (terminal : ∀ i, (X.band i).val + 1 = m →
-      ((A.test (index i)).geometry.room (X.sign i) (X.band i)).good (X.point i).re -
-          ((A.test (index i)).geometry.room (X.sign i) (X.band i)).collarWidth (X.point i).re < signedHeight (X.sign i) (X.point i) →
-      ((P.reference.test (index i)).geometry.room (X.sign i) (X.band i)).good (X.point i).re -
-          ((P.reference.test (index i)).geometry.room (X.sign i) (X.band i)).collarWidth (X.point i).re < signedHeight (X.sign i) (X.point i)) :
-    ∃ M p : ℝ, 0 < M ∧ 0 < p ∧ ∀ w ε : ℝ, 0 < ε → ∃ gate : RateThreshold m, CommonFar (A.reindex index) gate ∧
-      ∀ i, (A.test (index i)).workingAnchor - R₁.backstep ≤ (X.point i).re → gate.Ready (A.test (index i)).path (X.point i).re →
-        (∀ sign, mark (A.test (index i)).path.freeLog sign C.firstBand =
-          C.realLift (freePathInput (A.test (index i)).path (X.tests.reference i) (X.point i).re)) ∧
-        ∀ e, ∃ r : RepresentativeAt ((K e).raw (X.sign i) ⟨(X.band i).castSucc, 0⟩)
-            (mark (A.test (index i)).path.freeLog (X.sign i) (X.band i)) (X.input i),
-          BandRead (K e) R M w ε (fun l => (A.test (index i)).path.referenceLog (F.freeNode l) (X.point i).re) r ∧
-          (((A.test (index i)).geometry.room (X.sign i) (X.band i)).good (X.point i).re -
-              ((A.test (index i)).geometry.room (X.sign i) (X.band i)).collarWidth (X.point i).re < signedHeight (X.sign i) (X.point i) →
-            BandSeam (K e) R (ε * Real.exp (-w * (A.test (index i)).path.referenceLog (X.band i) (X.point i).re))
-              (mark (A.test (index i)).path.freeLog) r ∧ OwnSeam C (K e) R M p (mark (A.test (index i)).path.freeLog) r) :=
-  P.toPreparedReferenceData.jointBandReadsAtWindowTrial index reads shape weight joins jet taylor shorter angular less powers
-    X fit step0 backStep long span0 room start slowStep ordinary ray usable terminal
-
-#print axioms PreparedReferenceData.jointBandReadsAtWindowTrial
-#print axioms PreparedBeforeData.jointBandReadsAtWindowTrial
 
 end Hilbert16.CleanRoom

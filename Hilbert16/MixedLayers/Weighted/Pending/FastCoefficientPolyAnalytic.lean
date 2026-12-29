@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Analytic.Constructions
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.PrimitiveModels
 noncomputable section
 
 namespace Hilbert16.MixedLayers

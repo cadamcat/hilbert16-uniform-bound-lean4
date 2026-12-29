@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.ScheduledCalibratedSeeds
-import Hilbert16.CleanRoom.Calculus.ScheduledCutoffSuccessors
-import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLabelValues
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
+import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
+import Hilbert16.CleanRoom.Calculus.ScheduledLabelSeed
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowSampler
-import Hilbert16.CleanRoom.Calculus.ScheduledWordStores
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
 /-! # One datum for all recorded answers of the finite schedule
 
 At the seed use the fitted column family. At each later occurrence
@@ -31,7 +9,6 @@ continue its exact state along the prescribed contours.
 Source: `03-separation.tex:91–112,142–147,1211–1255,1335–1354`;
 `04-calculus.tex:42–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -86,7 +63,5 @@ theorem ScheduledHistoryStore.of_windowRecordings
   · intro W ι A carried s s0 reference fit weight angles jet taylor buffer explicit marks lifts
     exact CofinalWindowSeedsWithControls.ofRateEq rate
       (points reference fit weight angles jet taylor buffer explicit marks lifts).cofinal
-
-#print axioms ScheduledHistoryStore.of_windowRecordings
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

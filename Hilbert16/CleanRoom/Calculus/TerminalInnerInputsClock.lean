@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GoodCollarMargin
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.TerminalIsolation.SeamOverlap
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootWidths
-import Hilbert16.Separation.CoupledFamilyAssembly
 import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.StatePacket
 import Hilbert16.Separation.Pending.UniformInnerInputs
-import Hilbert16.Separation.RootLogarithms
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.SuccessorFamilies
 /-! # The initial inner proxy inputs at the coupled bounds
 
 The inner proxy inputs use only the coupled packet's bounds at this stage.
@@ -247,7 +224,5 @@ theorem exists_uniform_inner_inputs_at_bounds {D : PacketData C} {R : PacketRequ
     forward_ready := fun _hp H hgate =>
       CoupledQuantitativeControl.forward_ready_of_clock_split S.family S.forward S.clock_split H hgate
   }, rfl⟩
-
-#print axioms exists_uniform_inner_inputs_at_bounds
 
 end Hilbert16.CleanRoom

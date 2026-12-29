@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.InheritedSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSources
 /-!
 # Source provenance under stronger numerical thresholds
 
@@ -82,25 +70,6 @@ def FrameSourceContract.strengthen
   source_precision := D.source_precision
   source_prefactor := D.source_prefactor
   source_cost_lower := D.source_cost_lower
-
-/-- Strengthening retains the uniform constants and every numerical source datum exactly. -/
-theorem FrameSourceContract.strengthen_data
-    (hready : ∀ i x, H'.Ready (Tout.test i).path x → H.Ready (Tout.test i).path x)
-    (D : FrameSourceContract A p Bctx Bin Eout H lam c) :
-    (D.strengthen hready).sourceCount = D.sourceCount ∧
-    (D.strengthen hready).sourcePrecision = D.sourcePrecision ∧
-    (D.strengthen hready).prefactorBound = D.prefactorBound ∧
-    ∀ i sign j a ha word hw direction,
-      ((D.strengthen hready).sources i sign j a ha word hw direction).count =
-        (D.sources i sign j a ha word hw direction).count ∧
-      ∀ q,
-        let t := ((D.strengthen hready).sources i sign j a ha word hw direction).source q
-        let t₀ := (D.sources i sign j a ha word hw direction).source q
-        t.mechanism = t₀.mechanism ∧ t.value = t₀.value ∧ t.cost = t₀.cost ∧
-        t.costLower = t₀.costLower ∧ t.precision = t₀.precision ∧ t.prefactor = t₀.prefactor := by
-  refine ⟨rfl, rfl, rfl, ?_⟩
-  intros
-  exact ⟨rfl, fun _ => ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
 
 /-- The same weight and reserve pay the same actual precisions after strengthening. -/
 theorem FrameSourceContract.strengthen_join_room

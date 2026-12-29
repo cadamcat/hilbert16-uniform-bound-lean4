@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Enumeration of the independent physical rows -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -108,14 +101,6 @@ def slice (z : Fin E.n) : ScheduledRatioGraph.Slice E z q where
   axis := (X.ordinary z).choose
   last := (X.ordinary z).choose_spec
   column := by rw [X.single, (X.ordinary z).choose_spec]
-
-#print axioms exists_rows
-#print axioms read
-#print axioms off
-#print axioms frozen
-#print axioms unit
-#print axioms single
-#print axioms slice
 
 end ScheduledActiveRows
 

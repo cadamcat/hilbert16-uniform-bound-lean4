@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
 import Hilbert16.CleanRoom.Calculus.HolomorphicDetermination
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.ImplicitRoots.InterpolationScheme
 /-! # Holomorphic backgrounds with prescribed finite real jets
 
 Bounded finite real jets at one real point are the jets of a holomorphic function on a fixed strip.
@@ -20,7 +8,6 @@ ordinary interpolation gives it, after the jets are scaled into its range.
 Source: `04-calculus.tex:46–57,675–687,695–786`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -154,7 +141,5 @@ theorem exists_prescribedJets (J : ℕ) {W M : ℝ} (width : 0 < W) (positive : 
     congr 1
     dsimp only [jet]
     rw [if_pos low, ← mul_assoc, inv_mul_cancel₀ spos.ne', one_mul]
-
-#print axioms exists_prescribedJets
 
 end Hilbert16.CleanRoom

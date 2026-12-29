@@ -1,20 +1,6 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastPoleInverseFirst
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotExponent
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Matching multi-indices of the late bands have bounded inverse-ratio degree
 -/
@@ -118,12 +104,6 @@ private theorem flagFirstIndex_pos {m : ℕ} {x : Space m}
     exact ((not_lt_of_ge hpos.le) hlex).elim
   · exact (hne heq).elim
   · exact hpos'
-
-private theorem flag_index_eq_of_lt {m : ℕ} {x : Space m} {i : ℕ}
-    (hi : i < m) (h : flagFirstIndex x = i) :
-    (⟨flagFirstIndex x, by omega⟩ : Fin m) = ⟨i, hi⟩ := by
-  apply Fin.ext
-  exact h
 
 private theorem matched_inverse_domination
     {count j r : ℕ} (e : Fin count → Space m)

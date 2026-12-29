@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
 import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.GaussianStrips
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialStripData
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
-import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.GaussianSquares
-import Hilbert16.PacketCalculus.ValueOffsetProfiles
 /-! # The value-offset profile of tests through given points
 
 The ordinary values of the tests through given real points are the ordinary point plus one scalar Gaussian times the
@@ -25,7 +8,6 @@ offset of the given point. The Gaussian has value one at the time of the point, 
 complex jets are bounded on the rooms, and its slope tends to zero along the family.
 Source: `02-flags.tex:338–364,429–487`; `03-separation.tex:93–112,1146–1166`; `04-calculus.tex:46–57,704–794`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -190,10 +172,5 @@ theorem anchorProfile (X : AimedTests V near W x p (fun _ => 0)) {T : PacketTarg
   exact h.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le order) (by norm_num))
 
 end AimedTests
-
-#print axioms AimedTests.slowProfile
-#print axioms AimedTests.slowStrips
-#print axioms AimedTests.approaches
-#print axioms AimedTests.anchorProfile
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,12 +1,6 @@
 import Hilbert16.AdditiveA.Pending.DerivCauchy
-import Hilbert16.AdditiveA.Pending.SegmentNorm
 import Hilbert16.AdditiveA.Pending.TransformQuadratic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.SegmentNorm
 /-! # The fiber change is Lipschitz in the fiber coordinate -/
 
 noncomputable section

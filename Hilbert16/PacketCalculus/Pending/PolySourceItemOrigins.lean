@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Origins of the finite polynomial source items
 
@@ -140,8 +133,5 @@ theorem mem_polySourceStep_uses {A : PacketTuple C s} {p : PacketPolynomial s}
       · exact Or.inl (Or.inl (Or.inr ⟨v, (literal v).mpr (Or.inr ⟨t, ht, hv⟩), hmap⟩))
     · exact Or.inl (Or.inr ⟨_, (listed _).mpr (Or.inr ⟨t, ht, rfl⟩), hband⟩)
     · exact Or.inr ⟨t, ht, hcut⟩
-
-#print axioms mem_polySourceStep_labels
-#print axioms mem_polySourceStep_uses
 
 end Hilbert16.PacketCalculus

@@ -1,12 +1,7 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Inverse
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
 import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # The inverse straightened profile change
 
@@ -141,7 +136,5 @@ theorem shiftProd_inverse (c : ComplexSpace (k + r + 1)) (ρ : ℝ) (hρ : 0 < �
           mul_le_mul_of_nonneg_left (norm_append_sub_le o o X X' rfl) (by positivity)
 
 end
-
-#print axioms shiftProd_inverse
 
 end Hilbert16.TerminalAnnuli

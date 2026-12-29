@@ -2,7 +2,6 @@ import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.Defs
 import Hilbert16.SetCells.Reduced.Pullback
 import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Writing
 /-!
 # Operations on prepared writings
 

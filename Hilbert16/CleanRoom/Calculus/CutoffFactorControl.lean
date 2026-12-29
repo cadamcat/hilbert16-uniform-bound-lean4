@@ -1,11 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 /-! # The cutoff control of differentiated bounds
 
 The factors of bounds at a point at or below the side of a band are affine in every bound of the scales of the rooms at
@@ -13,7 +6,6 @@ that point and of the entering constants there. This is the part of the scale co
 sources read.
 Source: `03-separation.tex:149–158,174–191`; `04-calculus.tex:407–415`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,7 +40,5 @@ theorem CutoffFactorControl.mono {H H' : RateThreshold m} (control : CutoffFacto
   exact ⟨κ, c, hκ, hc, fun i sign j z V below ready => cutoff i sign j z V below (stronger i _ ready)⟩
 
 end Control
-
-#print axioms CutoffFactorControl.mono
 
 end Hilbert16.CleanRoom

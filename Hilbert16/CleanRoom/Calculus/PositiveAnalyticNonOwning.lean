@@ -1,15 +1,4 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteTaylorExpansion
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.WeightedProductJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenter
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenterBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSeries
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitBounds
 /-! # The non-owning transition of a composed series
 
 On an open room, a parent coefficient of the composed series minus the retained weighted
@@ -18,7 +7,6 @@ beyond the retained exponents. The split is bounded by the recentering changes a
 changes; each weighted next coefficient beyond the retained exponents is exponentially small.
 Source: `04-calculus.tex:280–306,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -351,9 +339,5 @@ theorem nonowning_identity (N : ℕ) (π : Γ' →+ Γ) (c : Γ' →+ ℝ) (Z : 
   simp only
   rw [hparent x hx, hS, ← hsplitEq, hsplitF, Finset.sum_congr rfl hhighEq]
   ring
-
-#print axioms weighted_coeff_eq
-#print axioms weightedCoeff_jet_le
-#print axioms nonowning_identity
 
 end Hilbert16.CleanRoom.PositiveAnalytic

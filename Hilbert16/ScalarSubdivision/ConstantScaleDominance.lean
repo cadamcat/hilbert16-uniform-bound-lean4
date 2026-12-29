@@ -75,10 +75,4 @@ theorem coefficientScaleRadius_leading_constant_weight {n : ℕ} {leading : ℝ}
   have heq : leading / lower 0 * (lower 0 / leading) = 1 := by field_simp
   rw [heq, abs_one]
 
-#print axioms coefficientScaleRadius_constant_attained
-#print axioms coefficientScaleRadius_constant_pow
-#print axioms coefficientScaleRadius_constant_ne_zero
-#print axioms coefficientScaleRadius_constant_weights
-#print axioms coefficientScaleRadius_leading_constant_weight
-
 end Hilbert16.ScalarSubdivision

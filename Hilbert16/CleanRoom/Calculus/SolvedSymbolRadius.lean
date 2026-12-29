@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
 import Hilbert16.CleanRoom.Calculus.SolvedMemberTails
-import Hilbert16.CleanRoom.Calculus.SourceFinite
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.Retest.PrefixSupport
 /-! # One radius for the old coefficient rooms
 
 Finitely many atlases have one ball about the germ inside their coefficient rooms at the leaves of finitely many exponents and at
@@ -26,7 +12,6 @@ part keeps their items and supplies a ball inside the coefficient rooms of all t
 which the old items of the part read.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77,95–127,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -136,9 +121,6 @@ def withSymbolRadius (symbolSet : Finset (OldItem m q) → List (Bool × Fin m) 
 
 variable (symbolSet : Finset (OldItem m q) → List (Bool × Fin m) → ItemSet m)
 
-theorem withSymbolRadius_transitions (T : Finset (OldItem m q)) (bands : List (Bool × Fin m)) :
-    (withSymbolRadius symbols C β symbolSet T bands).transitions = (symbolSet T bands).transitions := rfl
-
 /-- A demand kept by an item set of the symbols is kept by it with the radius added. -/
 theorem DemandKept.withSymbolRadius {T : Finset (OldItem m q)} {bands : List (Bool × Fin m)} {N : ℕ} {c : Space N}
     {D : PacketRequest m N k c} (h : DemandKept (symbolSet T bands) D) :
@@ -180,10 +162,5 @@ theorem symbolRooms_withSymbolRadius (clean : Bool) (T : Finset (OldItem m q)) (
   exact List.mem_flatMap.mpr ⟨(j, i, im), Finset.mem_toList.mpr (Finset.mem_univ _), hτ⟩
 
 end Symbols
-
-#print axioms exists_ball_subset_coefficientRooms
-#print axioms rawRooms_withSymbolRadius
-#print axioms symbolRooms_withSymbolRadius
-#print axioms DemandKept.withSymbolRadius
 
 end Hilbert16.CleanRoom.Series

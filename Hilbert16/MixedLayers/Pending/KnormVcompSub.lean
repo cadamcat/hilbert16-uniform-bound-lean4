@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.KnormMul
 import Hilbert16.MixedLayers.Pending.KnormPow
-import Hilbert16.MixedLayers.Pending.SnormAdd
 import Hilbert16.MixedLayers.Pending.SnormVcomp
 /-!
 # Substitution minus its constant row in the joint fiber norm

@@ -1,69 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFittedRealPool
-import Hilbert16.CleanRoom.Calculus.AngularPreparedControls
-import Hilbert16.CleanRoom.Calculus.BoundedHistoryRates
-import Hilbert16.CleanRoom.Calculus.BoundedHistoryReadiness
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWindowInputRead
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ClippedFreeCalibration
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.RateGapLevels
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RecedingWindowTrials
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRealReply
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.ScheduledCalibratedSeeds
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowSeed
-import Hilbert16.CleanRoom.Calculus.ServedCertifiedWindow
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawLiftBands
 import Hilbert16.CleanRoom.Tools.JointLawLiftFamilyReindex
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftSample
-import Hilbert16.CleanRoom.Tools.JointLawWindowRealGeometry
-import Hilbert16.CleanRoom.Tools.JointLawWindowRealPool
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.AngularFittedRealPool
+import Hilbert16.CleanRoom.Calculus.RecedingWindowTrials
+import Hilbert16.CleanRoom.Calculus.ScheduledWindowSeed
 /-! # Cofinal sampling of the scheduled marked reply
 
 Choose the family of real-column trials with its jet and angular
@@ -72,7 +10,6 @@ are read on the original strips at the reserved working distance.
 Source: `03-separation.tex:91–112,142–172,1211–1255,1335–1354`;
 `04-calculus.tex:42–77,735–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -401,7 +338,5 @@ theorem ScheduledWindowRecording.calibrated
     fun q => ?_, read, stored⟩
   rw [← (S.family.test q).geometry_backstep, starts q]
   exact leadAt q
-
-#print axioms ScheduledWindowRecording.calibrated
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

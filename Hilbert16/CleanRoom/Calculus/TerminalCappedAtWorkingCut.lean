@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.PositiveCappedTerminalFamily
 import Hilbert16.CleanRoom.Calculus.TerminalSourcesAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.Pending.CoupledRealValue
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalIsolationSuccessor
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.TerminalIsolation
 /-! # Terminal isolation at the working cut
 Source: `03-separation.tex:91–112,435–500,1118–1147,1335–1427`.
 -/
@@ -327,7 +302,5 @@ theorem workingCutTerminalFamilyOn_of_sources {D : PacketData C} {ell : Space m}
     rw [PT.coupling.selection.request (q + N)]
     exact recoupling.labels sign j hj
 
-
-#print axioms workingCutTerminalFamilyOn_of_sources
 
 end Hilbert16.Separation

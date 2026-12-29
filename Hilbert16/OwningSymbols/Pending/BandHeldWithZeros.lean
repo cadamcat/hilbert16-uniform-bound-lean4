@@ -1,27 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.FiniteRequestHeld
 import Hilbert16.OwningSymbols.Pending.BandHeldInAmbient
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandTailCore
 import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.OwningSymbols.FiniteRequestHeld
 /-! # Held band demand with the core's fixed zero items
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -91,7 +76,5 @@ theorem bandDemand_heldItemsCovered_withZeros (BA : BandAtlas BD) (RE : BandRoot
         rw [owner, region]
         exact touches
       exact (childReq_noHeldUse_of_newKey oldJoin kept fresh near asked).elim
-
-#print axioms bandDemand_heldItemsCovered_withZeros
 
 end Hilbert16.OwningSymbols

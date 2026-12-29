@@ -1,9 +1,6 @@
 import Mathlib.Util.TermReduce
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # The statement of `mixed_tree_coefficients`

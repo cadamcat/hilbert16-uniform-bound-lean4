@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
 import Hilbert16.CleanRoom.Tools.JointLawEarlyTargetStrips
 import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Positive depth on the real rays of a carried family
 
 A carried family in the angular rooms, whose ordinary values lie in the smaller box of a request, is carried by strip
@@ -33,7 +13,6 @@ the members at the columns. So the depth of the chart at the real inputs of the 
 the paths where one common far threshold is ready.
 Source: `02-flags.tex:288–291`; `04-calculus.tex:34–77,223–241,663–713,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -186,8 +165,5 @@ theorem exists_depthPositive (S : RoomService V near) {depth : RayDepth V.chart}
   obtain ⟨jets₂, positive⟩ := exists_depthPositiveWith S (depth := depth) anchors
   obtain ⟨c, c0, rest⟩ := positive (jets₁ := jets₁) W ⟨side₀, lead₀, lead0, families⟩ within
   exact ⟨max (max jets₂ (2 * jets₁ + 2)) 2, c, c0, rest⟩
-
-#print axioms exists_depthPositiveWith
-#print axioms exists_depthPositive
 
 end Hilbert16.CleanRoom.JointGrowth

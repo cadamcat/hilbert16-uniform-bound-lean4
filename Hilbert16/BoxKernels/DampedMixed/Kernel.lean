@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryFamily
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Domain
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.BoxKernels.DampedMixed.Pending.WorkingRoom
-import Hilbert16.BoxKernels.DampedMixed.Room
 import Hilbert16.TerminalAnnuli.MixedAdmitted
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedMargins
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.BoxKernels.DampedMixed.Pending.WorkingRoom
 /-!
 # The damped mixed kernel, its certificate and its library
 
@@ -70,8 +51,6 @@ def kernel : ScalarKernel (1 + (1 + (S.left.count + (S.right.count + (1 + S.ordi
   transfer := fun x => M.solution x 1
   transfer_identity := fun _ _ => rfl
   transfer_analytic := M.transfer_analytic
-
-theorem kernel_domain : M.kernel.domain = M.domain := rfl
 
 theorem kernel_transfer (x : MixedPoint S) : M.kernel.transfer x = M.solution x 1 := rfl
 
@@ -185,15 +164,5 @@ def admitted (hdamp : S.damped = true)
   working_room := M.workingRoom_bounds
 
 end DampedRoom
-
-/-- The fixed library input room of a damped spec admits every smaller room's
-kernel. Uses the frozen mixed library family as a named input. -/
-theorem damped_room_library (S : MixedSpec) (hdamp : S.damped = true) :
-    ∃ a i p : ℝ, 0 < a ∧ 0 < i ∧ 0 < p ∧ ∀ M : DampedRoom S, M.amp ≤ a → M.inRad ≤ i →
-      M.pSlack ≤ p → Nonempty (RetestablePrimitiveLibrary (.mixed S (M.certificate hdamp))) := by
-  obtain ⟨B, hB⟩ := mixed_library_family S
-  exact ⟨B.amplitude, B.inputRadius, B.parameterRadius, B.amplitude_positive,
-    B.input_positive, B.parameter_positive,
-    fun M ha hi hp => hB _ M.kernel (M.certificate hdamp) ⟨ha, hi, hp⟩⟩
 
 end Hilbert16.BoxKernels

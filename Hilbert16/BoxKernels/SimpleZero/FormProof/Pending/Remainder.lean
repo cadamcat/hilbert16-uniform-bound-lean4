@@ -1,16 +1,8 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Defs
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.LinDerivBound
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.LinLower
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.ProfileInverse
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.RemAnalytic
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.RemReal
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.LinDerivBound
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.ProfileInverse
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.LinLower
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.RemAnalytic
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Remainder.Pending.StateInverse
 /-!
 # Uniform linearization step: `exists_remainder`

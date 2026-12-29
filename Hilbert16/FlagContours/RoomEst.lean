@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Pointwise
-import Hilbert16.FlagContours.Regime
 import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.Side
-import Hilbert16.FlagContours.SideDeriv
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
 /-!
 # Estimates in one working room
 

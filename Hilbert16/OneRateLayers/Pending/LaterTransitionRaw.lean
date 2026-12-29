@@ -2,46 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerLeafBridge
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.LayerTransitionDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
 import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.LatePrefixFinite
+import Hilbert16.OneRateLayers.LayerRawJet
 import Hilbert16.OneRateLayers.Pending.LayerTerminalCoefficient
-import Hilbert16.OneRateLayers.Pending.LayerValueWide
-import Hilbert16.OneRateLayers.Pending.LeafBridgeAssembly
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.LayerTransitionDefs
 /-!
 # Raw functions and degree sums of a layer transition after the leading band
 
@@ -77,20 +41,6 @@ theorem layerCharge_snoc_of_lead_lt {C : LayerCertificate K S}
     ext
     rfl
   rw [hcast, Fin.snoc_castSucc]
-
-theorem transitionBudget_le_maxTransitionBudget {m n k : ℕ} {b : Space n}
-    (W : PacketRequest m n k b) {t : TransitionRequest m} (ht : t ∈ W.transitions) :
-    max 0 t.budget ≤ maxTransitionBudget W := by
-  unfold maxTransitionBudget
-  generalize W.transitions = l at ht ⊢
-  induction l with
-  | nil => simp at ht
-  | cons u l ih =>
-      simp only [List.mem_cons] at ht
-      simp only [List.foldr]
-      rcases ht with rfl | ht
-      · exact le_max_left _ _
-      · exact le_max_of_le_right (ih ht)
 
 theorem exists_pow_mul_exp_neg_bound (P : ℕ) {c : ℝ} (hc : 0 < c) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x : ℝ, 0 ≤ x → (1 + x) ^ P * Real.exp (-(c * x)) ≤ K := by
@@ -134,32 +84,6 @@ theorem exists_pow_mul_exp_neg_bound (P : ℕ) {c : ℝ} (hc : 0 < c) :
   rcases lt_or_ge x R with h | h
   · exact (hx₀max ⟨hx, le_of_lt h⟩).trans (le_max_right _ _)
   · exact (hRle x h).trans (le_max_left _ _)
-
-theorem exists_poly_exp_absorb (A₁ A₂ : ℝ) (hA₁ : 0 ≤ A₁) (hA₂ : 0 ≤ A₂)
-    (P Q : ℕ) {d₁ d₂ d₀ : ℝ} (hd₁ : d₀ < d₁) (hd₂ : d₀ < d₂) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ r : ℝ, 0 ≤ r →
-      (A₁ * ((1 + r) ^ P * Real.exp (-(d₁ * r))) + A₂ * Real.exp (-(d₂ * r))) *
-        (1 + r) ^ Q ≤ K * Real.exp (-(d₀ * r)) := by
-  obtain ⟨K₁, hK₁0, hK₁⟩ := exists_pow_mul_exp_neg_bound (P + Q) (sub_pos.mpr hd₁)
-  obtain ⟨K₂, hK₂0, hK₂⟩ := exists_pow_mul_exp_neg_bound Q (sub_pos.mpr hd₂)
-  refine ⟨A₁ * K₁ + A₂ * K₂, add_nonneg (mul_nonneg hA₁ hK₁0) (mul_nonneg hA₂ hK₂0),
-    fun r hr => ?_⟩
-  have hsplit : Real.exp (-(d₁ * r)) = Real.exp (-((d₁ - d₀) * r)) * Real.exp (-(d₀ * r)) := by
-    rw [← Real.exp_add]; congr 1; ring
-  have hsplit₂ : Real.exp (-(d₂ * r)) = Real.exp (-((d₂ - d₀) * r)) * Real.exp (-(d₀ * r)) := by
-    rw [← Real.exp_add]; congr 1; ring
-  have h1 : A₁ * ((1 + r) ^ (P + Q) * Real.exp (-((d₁ - d₀) * r))) ≤ A₁ * K₁ :=
-    mul_le_mul_of_nonneg_left (hK₁ r hr) hA₁
-  have h2 : A₂ * ((1 + r) ^ Q * Real.exp (-((d₂ - d₀) * r))) ≤ A₂ * K₂ :=
-    mul_le_mul_of_nonneg_left (hK₂ r hr) hA₂
-  calc (A₁ * ((1 + r) ^ P * Real.exp (-(d₁ * r))) + A₂ * Real.exp (-(d₂ * r))) * (1 + r) ^ Q
-      = Real.exp (-(d₀ * r)) * (A₁ * ((1 + r) ^ (P + Q) * Real.exp (-((d₁ - d₀) * r))) +
-          A₂ * ((1 + r) ^ Q * Real.exp (-((d₂ - d₀) * r)))) := by
-        rw [hsplit, hsplit₂, pow_add]; ring
-    _ ≤ Real.exp (-(d₀ * r)) * (A₁ * K₁ + A₂ * K₂) := by
-        refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
-        linarith
-    _ = (A₁ * K₁ + A₂ * K₂) * Real.exp (-(d₀ * r)) := by ring
 
 theorem layerRawFun_of_later_parent (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
     (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a)) (t : TransitionRequest m)
@@ -317,15 +241,6 @@ private def t₂ : Fin (m + 3) := ⟨2, by omega⟩
 private theorem t₀_zero : (t₀ : Fin (m + 3)) = 0 := by ext; rfl
 private theorem t₁_one : (t₁ : Fin (m + 3)) = 1 := by ext; rfl
 private theorem t₂_two : (t₂ : Fin (m + 3)) = 2 := by ext; rfl
-
-private theorem layerBandWeight_late (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (word : List (Fin a)) (A : PrimitiveFlagMap (.layer S C) D) (E : FlagChartExtension D)
-    (j κ d : ℕ) (x : ComplexSpace (n + k)) (hσ : layerInverseIndex A < j) :
-    layerBandWeight X C word A E j κ d x = 1 := by
-  dsimp [layerBandWeight]
-  split_ifs with hj
-  · exfalso; omega
-  · rfl
 
 private theorem layerExponent_two (A : PrimitiveFlagMap (.layer S C) D) :
     layerExponent A t₂ = F.coefficient (layerLeadNode A) := by
@@ -633,14 +548,6 @@ private theorem real_eq_zero_of_all_small_pow_bounds {a B δ : ℝ} {n : ℕ}
       _ < a := by linarith
   exact (lt_irrefl a) this
 
-private theorem tsum_eq_sum_range {f : ℕ → ℂ} (Dd : ℕ) (hzero : ∀ d > Dd, f d = 0) :
-    (∑' d : ℕ, f d) = ∑ d ∈ Finset.range (Dd + 1), f d := by
-  apply tsum_eq_sum
-  intro d hd
-  rw [Finset.mem_range, not_lt] at hd
-  apply hzero
-  omega
-
 private theorem extract_eq_zero_of_smallTaylorCoeff_zero
     (P : FlagPresentation E) (j : ℕ) (hj : j ≤ m) (α : Space j)
     (hfin : {β | P.Matches j hj α β}.Finite) (x : ComplexSpace (n + k))
@@ -784,7 +691,6 @@ private theorem layerValue_smallTaylorCoeff_late_zero
   have hzero := real_eq_zero_of_all_small_pow_bounds
     (norm_nonneg _) hB_const hρ_pos hn hbound
   exact norm_eq_zero.mp hzero
-
 
 end LatePointVanishing
 

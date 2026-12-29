@@ -1,64 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
+import Hilbert16.RawPackets.PrimitiveChartSource
 import Hilbert16.FramePolynomial.RetainedCohortOperand
 import Hilbert16.LocalElimination.Source.SelectedSquareContextLaw
 import Hilbert16.LocalElimination.Source.TerminalScalarParent
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicConcreteCohortFrameContextSources
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFramePacketConstruction
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicMapPreparationSources
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
 import Hilbert16.RawPackets.ConcreteChartFramedRawSelection
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.RootAdapter.Assembly
-import Hilbert16.TerminalAtlas.RootAdapter.Expressions
 import Hilbert16.TerminalAtlas.RootAdapter.Leaves
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.AtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
+import Hilbert16.TerminalAtlas.RootAdapter.Assembly
 /-! # Constructed residuals on a single original flag chart
 
 Use the concrete chart packet at a large primitive input. At a bounded
@@ -67,7 +19,6 @@ frame is retained at the same independent coordinates as the operands.
 Source: `04-calculus.tex:90–122,185–241,245–354`, `11-counting.tex:838–894`.
 -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 

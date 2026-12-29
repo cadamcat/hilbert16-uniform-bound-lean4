@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 import Hilbert16.ScalarSubdivision.SignedShear
 /-! # State reflection of actual physical scalar charts -/
@@ -81,7 +77,5 @@ theorem stateReflectionPiece_coordinate (P : ScalarIdentityPiece A) (x : Space (
 
 theorem stateReflectionPiece_scalar (P : ScalarIdentityPiece A) (p : Space a) (τ u : ℝ) :
     (stateReflectionPiece P).scalar p (τ, u) = -P.scalar p (τ, -u) := rfl
-
-#print axioms stateReflectionPiece
 
 end Hilbert16.ScalarSubdivision

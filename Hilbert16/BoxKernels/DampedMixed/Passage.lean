@@ -1,21 +1,4 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.DampedMixed.Domain
 import Hilbert16.BoxKernels.DampedMixed.Room
-import Hilbert16.Flows.ODEDependence
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedLipschitz
-import Hilbert16.TerminalAnnuli.MixedProjections
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
-import Hilbert16.TerminalAnnuli.MixedUnique
-import Hilbert16.TerminalAnnuli.ScalarExistence
 /-!
 # Damped mixed passages: existence, uniqueness and analytic transfer
 

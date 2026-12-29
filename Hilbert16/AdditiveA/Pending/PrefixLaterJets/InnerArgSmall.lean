@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The last charge argument is small on the inner room -/
 
 noncomputable section

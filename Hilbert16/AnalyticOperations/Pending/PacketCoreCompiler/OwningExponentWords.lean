@@ -1,7 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawPrefixSupport
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.PrefixSupport
 /-! # Positive exponent words at an owning zero prefix -/
 
 noncomputable section

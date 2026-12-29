@@ -1,11 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SourceGeometry
 /-!
 Angular narrowings with clipped rooms retain the clipped lateral domains.
 Their full union is exactly the region between both inward side graphs,
@@ -130,6 +125,3 @@ theorem fullCoupledDomain_eq_inward_graph (N : AngularNarrowing geometry p)
         exact hz.2 false
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.angularNarrowing_coupled_subset_rootClipped
-#print axioms Hilbert16.Separation.fullCoupledDomain_eq_inward_graph

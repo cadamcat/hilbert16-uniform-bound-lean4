@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeSuccessors
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeExactGrowth
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeGrowthAt
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeSuccessors
 /-! # Same-path rebase of the selected chart states -/
 
 noncomputable section
@@ -55,7 +40,5 @@ theorem suppliedFreeState_rebase (X : ChartDispersal A word array E)
   exact ⟨S', hex, hfl, hsucc, hkept, hclock, hphase,
     ⟨suppliedFreeState_exactGrowth X V hV S' hex, hstarts⟩,
     suppliedFreeState_exactGrowthAt X V hV S' hex R' (X.plan R').refines⟩
-
-#print axioms suppliedFreeState_rebase
 
 end Hilbert16.OneRateLayers.ChartDispersal

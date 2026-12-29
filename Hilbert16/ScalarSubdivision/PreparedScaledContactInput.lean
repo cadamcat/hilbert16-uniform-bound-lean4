@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
 import Hilbert16.ScalarSubdivision.PreparedScaledRationalIdentity
 import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 import Hilbert16.ScalarSubdivision.StateContactArguments
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
 /-! # Exact normalized coefficient inputs in a contact clock -/
 
 noncomputable section
@@ -79,9 +65,5 @@ theorem preparedScaledContactFunction_value {C : Set (Space (a + 1))}
     rw [preparedScaledContactInput, stateContactArguments_complexify, stateContactParameter_arguments]
   rw [hp]
   exact contactComplexPower_real _ _ (by positivity)
-
-#print axioms preparedScaledCoefficientInput_pure
-#print axioms preparedScaledContactInput_identity
-#print axioms preparedScaledContactFunction_value
 
 end Hilbert16.ScalarSubdivision

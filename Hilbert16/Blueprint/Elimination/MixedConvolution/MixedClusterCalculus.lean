@@ -1,13 +1,10 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
+import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
+import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
 import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `MixedClusterCalculus`

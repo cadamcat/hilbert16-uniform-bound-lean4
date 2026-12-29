@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Room service on trials slow after their starts -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -125,10 +110,6 @@ theorem WindowBackgroundsIn.slowBackgroundsIn {J : ℕ}
   refine ⟨jets, ?_⟩
   intro n₁ b₁ R₁ ι A hj ht tuned O box compact fit range slow
   exact serve A hj ht tuned O box compact fit range (slow.slowAbout _)
-
-#print axioms WindowServesRoomsAt.servesRoomsAt
-#print axioms WindowServesRoomsWith.servesRoomsWith
-#print axioms WindowBackgroundsIn.slowBackgroundsIn
 
 end JointGrowth
 end Hilbert16.CleanRoom

@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedCapCorrectionDisk
-import Hilbert16.CleanRoom.Calculus.PreparedEntireCapDisk
 /-! # Finite jets of the actual small capped gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -78,8 +76,5 @@ theorem preparedCapSmall_norm_jet {L : ℂ → ℂ} {center z : ℂ} {f x y C : 
     _ ≤ _ := by
       have pay := mul_le_mul_of_nonneg_left lower (show 0 ≤ 2 * (1 + Real.exp 1) by positivity)
       linarith only [pay]
-
-#print axioms iteratedDeriv_explicitFreeIncrement
-#print axioms preparedCapSmall_norm_jet
 
 end Hilbert16.CleanRoom

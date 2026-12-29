@@ -1,22 +1,8 @@
-import Hilbert16.AdditiveA.FormalParts
+import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
 import Hilbert16.AdditiveA.FormalSeries
 import Hilbert16.AdditiveA.NeighborComparison
 import Hilbert16.AdditiveA.Pending.InfiniteOfFormal
 import Hilbert16.AdditiveA.Pending.RadialOfFormal
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Slow coefficients of the actual additive graph and fiber functions
 
@@ -87,7 +73,5 @@ theorem additive_a_slow_coefficients_proof :
   · exact le_of_eq hFρ.symm
   · exact le_of_eq hFr.symm
   · exact le_of_eq hFη.symm
-
-#print axioms additive_a_slow_coefficients_proof
 
 end Hilbert16.Blueprint.Packages

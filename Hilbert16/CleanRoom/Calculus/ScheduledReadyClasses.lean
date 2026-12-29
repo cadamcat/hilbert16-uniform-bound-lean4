@@ -2,34 +2,9 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawFrameReplyInputs
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawReplyDemandParts
-import Hilbert16.CleanRoom.Tools.JointLawZeroCoefficients
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
 /-! # Reserved working classes at marked replies
 
 Close a fixed word request under all its finite uses before taking the
@@ -39,7 +14,6 @@ the extra finite demands have been added.
 Source: `03-separation.tex:91–112,142–147,191–205,1335–1354`;
 `04-calculus.tex:34–77,223–241,407–429,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -150,7 +124,5 @@ theorem ScheduledReadyClasses.retained (ready : ScheduledReadyClasses D S) (germ
     · exact (agree z (closed hz)).1
   · intro z hz
     exact (agree z (closed hz)).2.2
-
-#print axioms ScheduledReadyClasses.retained
 
 end Hilbert16.CleanRoom.JointGrowth

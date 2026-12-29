@@ -43,6 +43,4 @@ theorem sign_preserved (kap : ℝ) (hkap : kap = 1 ∨ kap = -1)
     · rw [abs_of_neg hA0neg]; ring
     · rw [abs_of_neg hA0neg]; ring
 
-#print axioms sign_preserved
-
 end Hilbert16.TerminalAnnuli

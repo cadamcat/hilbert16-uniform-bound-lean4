@@ -1,34 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.GraphLogPhase
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The horizontal phase at a scheduled working cut
 
 Apply the own phase estimate to the earlier admission and read it
 on the selected working cut. Only the empty word is required.
 Source: `02-flags.tex:352–364,389–407,581–597`; `04-calculus.tex:34–77,101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -81,7 +57,5 @@ theorem ScheduledScalarData.horizontalPhase {chart : FamilyCarrier C} {growth : 
   rw [family] at result window
   exact result inside ⟨past.le, window⟩ ((A.geometry_error_bound i z.re past.le).trans (small z.re late))
     fun l le => orderedLogs_le ordered le
-
-#print axioms ScheduledScalarData.horizontalPhase
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

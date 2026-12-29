@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Graphs.FiniteJetGraphs
 
 /-!
 # `ScalarCoverRefinement`

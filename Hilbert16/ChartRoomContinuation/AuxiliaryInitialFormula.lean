@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBump
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
-import Hilbert16.ImplicitRoots.InterpolationAnchor
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationJets
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Auxiliary interpolation within the finite initial formula -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -141,7 +125,5 @@ theorem auxiliaryInterpolation_initial_formula
     change auxiliaryInterpolationCoefficients c D.height r coeff ev od a = coeff a
     simp only [auxiliaryInterpolationCoefficients, Pi.add_apply, Pi.single_eq_of_ne evenNe,
       Pi.single_eq_of_ne oddNe, Pi.single_eq_of_ne nextEvenNe, Pi.single_eq_of_ne nextOddNe, add_zero]
-
-#print axioms auxiliaryInterpolation_initial_formula
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

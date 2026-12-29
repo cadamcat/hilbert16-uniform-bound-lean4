@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthFinalClock
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthLevelsClock
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthMaximumClock
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.InnerGrowth
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.Pending.ReferenceBackstep
 /-! # Clock bounds for growth across the coupled bands -/
 
 noncomputable section
@@ -126,5 +109,3 @@ theorem exists_coupled_raw_growth_clockWithin (G : CoupledFamily A E p ell)
     · simpa only [coupledGrowthClockBound, if_neg hp] using gc
 
 end Hilbert16.CleanRoom
-
-#print axioms Hilbert16.CleanRoom.exists_coupled_raw_growth_clockWithin

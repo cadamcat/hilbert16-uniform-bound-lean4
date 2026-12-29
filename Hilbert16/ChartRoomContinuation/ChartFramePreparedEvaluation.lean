@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FrameEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # Prepared chart evaluations with eventual coverage -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers
@@ -168,7 +151,5 @@ theorem chartFramePacket_evaluation_eventually (Q : ChartFramePacket A word E V)
     obtain ⟨r, jet⟩ := (backgroundRaw l sign α).sample_representative hz
     exact (jet word').trans (backgroundJet l sign α word' z r)
 
-
-#print axioms chartFramePacket_evaluation_eventually
 
 end Hilbert16.InversePackets.DatumEstimates

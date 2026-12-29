@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.PromotionLog
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineLinearForms
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearArguments
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
-import Hilbert16.Separation.Flags
+import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineLinearForms
 /-! # Actual primary combinations and bounded linear ordinary inputs -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences

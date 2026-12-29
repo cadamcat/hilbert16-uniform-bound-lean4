@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveB.ChargeDescription
 import Hilbert16.AdditiveB.ChargeDescriptionDeriv
-import Hilbert16.Blueprint.Controls
 /-!
 # Kernel pieces with a ratio cap
 

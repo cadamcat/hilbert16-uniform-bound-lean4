@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.PrimitiveRoomSlice
 import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
 import Hilbert16.CleanRoom.Tools.ProjectedRetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.MixedLayers.Pending.PrimaryLeadingLimit
 /-! # Passive replay of the original primitive arguments
 
@@ -24,7 +11,6 @@ rows. All primitive clocks and bounded arguments are then obtained by
 the same retained-coordinate projection.
 Source: `04-calculus.tex:1107–1136`, `08-mixed.tex:105–127`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -329,7 +315,5 @@ theorem replay_primitive_map {model : PrimitiveCertificate K}
   intro t _ s _
   change input.arguments (coordinatePullback S.retainedOrdinary free (Fin.append t s)) = _
   simp only [coordinatePullback_append,ordinary_value,Function.comp_def]
-
-#print axioms replay_primitive_map
 
 end Hilbert16.CleanRoom

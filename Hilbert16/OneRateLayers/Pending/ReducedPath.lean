@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
-import Hilbert16.OneRateLayers.Pending.DriftBounds
 import Hilbert16.OneRateLayers.Pending.DriftFieldRegular
-import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
-import Hilbert16.OneRateLayers.ReducedSystemDefs
+import Hilbert16.OneRateLayers.Pending.DriftBounds
 /-!
 # The holomorphic solution of the reduced drift
 -/

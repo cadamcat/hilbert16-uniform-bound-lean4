@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.TerminalRawJet
-import Hilbert16.MixedLayers.Weighted.Plan
 import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.MixedLayers.Weighted.Pending.TerminalRawJet
 /-! # Terminal logarithmic losses at room points -/
 
 noncomputable section
@@ -65,8 +51,6 @@ theorem terminal_loss_bound (X : MixedWeightedChart word A) (array : PairedArray
   unfold logPlusNorm
   exact Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left 1 _))
     (max_le (le_max_left 1 Kt₀) (hnorm.trans (le_max_right 1 Kt₀)))
-
-#print axioms terminal_loss_bound
 
 end MixedWeightedChart.SourceFactory
 

@@ -1,29 +1,6 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixBallFormal
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.LaterValues
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P1Defs
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P3Case
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P3Truncation
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P5Family
 import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixTransitionDefs
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
 /-! # The transition at the replacement of the finite-anchor kernels by infinite-anchor jets -/
 
 noncomputable section

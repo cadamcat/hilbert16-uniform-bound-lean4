@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
 import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 /-!
 # Local sheets of a glued old equation
 
@@ -147,8 +139,5 @@ theorem local_complex_tube_tested_sheet {N : ℕ} {T : ComplexTubeTrial E N}
       (B.value y) (B.room y (hsource hy))
     apply B.unique z (hsource hz) (B.value y) hroom
     rw [heq, B.equation y (hsource hy)]
-
-#print axioms LocallyLiftedTubeEquations.representative_value
-#print axioms local_complex_tube_tested_sheet
 
 end Hilbert16.Blueprint

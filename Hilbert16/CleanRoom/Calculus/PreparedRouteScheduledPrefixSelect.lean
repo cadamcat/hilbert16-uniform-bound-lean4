@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Selecting every earlier prefix with its own clock -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -65,8 +55,6 @@ theorem selection_full {ps qs : List (ScheduledPreparedPosition source N)}
     refine ⟨first, positions.imp ?_⟩
     rintro I J ⟨B, H, eq, pts, chart, clock, deeper⟩
     exact ⟨B, H, eq, pts, chart, clock, deeper n⟩
-
-#print axioms selection_full
 
 end ScheduledPreparedPosition
 

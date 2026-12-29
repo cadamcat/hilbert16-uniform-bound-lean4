@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # Fitting the boundaries of a retained angular family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -158,8 +155,5 @@ theorem AngularGeometry.exists_rooms_inside_older
   refine ⟨B, start, det, side, power, angle, constant, error, order, logPower, buffer, ?_⟩
   rw [bands]
   exact fun sign j => ⟨inside sign j, older sign j, rfl, rfl, rfl, rfl, lowerG sign j, fun _ => min_le_left _ _⟩
-
-#print axioms AngularGeometry.lower_le_of_previous_collar
-#print axioms AngularGeometry.exists_rooms_inside_older
 
 end Hilbert16.Blueprint

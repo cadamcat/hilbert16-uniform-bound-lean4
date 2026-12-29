@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Forests
 /-!
 # Removing the latest event keeps an ordered forest

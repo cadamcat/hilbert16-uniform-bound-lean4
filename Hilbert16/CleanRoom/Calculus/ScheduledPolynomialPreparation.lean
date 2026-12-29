@@ -1,26 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraPreparation
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedItems
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialDemands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialMember
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
 /-! # The polynomial demand on a selected list
 
 The context and each operand use the same closed output request.
@@ -30,7 +10,6 @@ only the input source request.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:141–158,245–313,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -64,7 +43,5 @@ theorem polynomialKeepsHeld (X : PacketTuple C s) (p : PacketPolynomial s) (c : 
   split_ifs
   · exact joint closed.2.2 next
   · exact input closed.2.2 next
-
-#print axioms polynomialKeepsHeld
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,24 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.PowerAnnuli.ClockPowerChange
-import Hilbert16.PowerAnnuli.GeneralSwap
-import Hilbert16.PowerAnnuli.OrdinaryBall
-import Hilbert16.PowerAnnuli.Pending.DataSwapBall
-import Hilbert16.PowerAnnuli.Pending.FormDataBallRoom
-import Hilbert16.PowerAnnuli.PieceCut
 import Hilbert16.PowerAnnuli.PowerPresentations
+import Hilbert16.PowerAnnuli.Pending.DataSwapBall
 import Hilbert16.PowerAnnuli.UnitCuts
-import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.SwapData
 /-!
 # Skeleton for the terminal power-annulus package
 
@@ -223,8 +206,3 @@ theorem terminal_power_annuli_proof (F : TerminalAnalyticFrame) :
     · exact h1 hε e1 N hfit hm hc L hA
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.PowerAnnuli.power_cover_P1
-#print axioms Hilbert16.PowerAnnuli.power_cover_P2
-#print axioms Hilbert16.PowerAnnuli.power_cover_P3
-#print axioms Hilbert16.Blueprint.Packages.terminal_power_annuli_proof

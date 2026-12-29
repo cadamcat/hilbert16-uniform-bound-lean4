@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.FamilyCommonSafeColumns.Bounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.CurveColumns
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
+import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
 import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
 /-! # Safe windows on a trial through a detuned real column
 
@@ -20,7 +10,6 @@ keeps the good windows at a smaller detuning, using the speed estimates on
 its own real ray. Source: `02-flags.tex:842–917`; `03-separation.tex:149–172`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -93,7 +82,5 @@ theorem GoodSweeps.goodWindows_of_column (S : GoodSweeps C) {δ len Cw : ℝ}
   change 2 * (δ / 2) ≤ |valueT - pole|
   have column : 2 * δ ≤ |valueU - pole| := detuned c trivial q
   linarith only [moves, difference, column, δ0]
-
-#print axioms GoodSweeps.goodWindows_of_column
 
 end Hilbert16.CleanRoom

@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
 /-! # Ready columns stay ready
@@ -9,7 +6,6 @@ The logarithms and the gaps of a path of a controlled family grow along its forw
 common threshold therefore passes a second one at all later times.
 Source: `02-flags.tex:338–364,409–419`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,8 +84,5 @@ theorem CommonFar.exists_readyRay (A : ControlledPacketTests F b R ι) {far : Ra
     simpa only [RateExpression.eval, neg_one_mul, ← sub_eq_add_neg] using h
   · have h := (divide ((gaps j l lt).trans (wide j l lt))).trans (G.real_gap_bounds true j j l t (started j) lt).1
     simpa only [RateExpression.eval, neg_one_mul, ← sub_eq_add_neg] using h
-
-#print axioms referenceLog_grows
-#print axioms CommonFar.exists_readyRay
 
 end Hilbert16.CleanRoom

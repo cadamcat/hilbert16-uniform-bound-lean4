@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumberEarlierTerms
-import Hilbert16.CleanRoom.Calculus.TerminalEarlierCollarCut
 import Hilbert16.CleanRoom.Calculus.TerminalEarlierTermsCut
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.OwningSymbols.Pending.JoinCostThreshold
-import Hilbert16.Separation.Pending.ReadyFilterAtTop
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Weighted selected children at the next working cut
 
 All selected earlier children use one bound on the actual successor
@@ -167,7 +149,5 @@ theorem selected_earlier_child_terms_decay_atWorkingCut {D : PacketData C} {p : 
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hdecay) E.constant_positive.le
     _ ≤ K * Real.exp (-κ * J) :=
         mul_le_mul_of_nonneg_right hconst (Real.exp_pos _).le
-
-#print axioms selected_earlier_child_terms_decay_atWorkingCut
 
 end Hilbert16.CleanRoom

@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 /-! # Requests of the same shape have the same representative -/
 
 noncomputable section

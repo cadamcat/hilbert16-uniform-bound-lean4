@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.AnalyticBallRealDerivatives
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.Blueprint.Controls
 /-! # Derivative estimates for the actual analytic Taylor remainder -/
 
 noncomputable section

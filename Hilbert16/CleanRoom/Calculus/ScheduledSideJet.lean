@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeJet
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeJoined
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeProximity
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFamily
+import Hilbert16.CleanRoom.Calculus.ScheduledSideCorrection
 /-! # Correction of a jet up to both side edges
 
 Only earlier joins have to be crossed. At the final edge use
@@ -37,7 +8,6 @@ continuity of the outer piece instead of a gap there.
 Source: `03-separation.tex:270–294,337–411,435–481,1197–1209`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -96,7 +66,5 @@ theorem JetWeight.sideJet (W : JetWeight F p)
     rwa [← mul_sub, sub_sub_sub_cancel_right]
   exact (norm_sub_le_norm_sub_add_norm_sub _ (W.joined (σ i) (O.evaluation i) w z) _).trans
     ((add_le_add (close z) near).trans_eq (add_halves _))
-
-#print axioms JetWeight.sideJet
 
 end Hilbert16.CleanRoom.Route

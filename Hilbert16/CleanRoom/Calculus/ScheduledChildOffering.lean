@@ -1,41 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmittedLiteralCleanup
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralTrialCover
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildOffer
-import Hilbert16.CleanRoom.Calculus.ScheduledChildReference
-import Hilbert16.CleanRoom.Calculus.ScheduledChildWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameLead
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A common marked estimate at every smaller reading angle
 
 The covering family uses fixed positive join angles. Its jet
@@ -43,7 +7,6 @@ orders and lead may depend on the word. The smaller target
 angles and ordinary room are independent of this choice.
 Source: `03-separation.tex:91–147,1335–1354`, `04-calculus.tex:46–77,494–537,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -128,7 +91,5 @@ theorem DeletedChild.Offering.atPower (offers : d.Offering V O cap rate w)
       ((le_max_left _ _).trans tHigh) high powers X.box_near inWorking
   exact DeletedChild.Offer.transfer (offer x) gaps pay rates tests marks background logarithm carried P index reading common
     (place d.sign d.band) inputs refs admitted floor late
-
-#print axioms DeletedChild.Offering.atPower
 
 end Hilbert16.CleanRoom.Route

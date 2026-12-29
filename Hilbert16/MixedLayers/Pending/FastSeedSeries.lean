@@ -1,14 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
 import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.OperationSeries
+import Hilbert16.MixedLayers.FastChartBasics
 /-!
 # The unnormalized linear fiber is an exponential
 -/

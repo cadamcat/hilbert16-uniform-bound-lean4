@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Operations
 import Hilbert16.CleanRoom.RawTerms
-import Hilbert16.IndependentDerivatives.Assembly
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The finite operands of the differentiated raw atlas -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -46,9 +22,6 @@ variable {C : PacketCore T F n b} {V : PacketAtlas T F n b}
 
 theorem scalar (C : PacketCore T F n b) : AtlasTerms C C.toPacketAtlas :=
   fun _ _ α => HasTerms.scalar α
-
-theorem background (C : PacketCore T F n b) (i : Fin m) : AtlasTerms C (C.backgroundAtlas i) :=
-  fun _ _ α => HasTerms.background i α
 
 theorem restrict (h : AtlasTerms C V) (p : Fin m) (π : Space p.val)
     (sign : Bool) (j : Fin (m + 1)) (α : Space j.val) :
@@ -124,7 +97,5 @@ theorem derivative_terms (C : PacketCore T F n b) (law : ComplexDatumLaw C)
   rw [complexDerivative_raw]
   exact (AtlasTerms.scalar C).derivative (S := fun q => (symbols C law q i).atlas)
     terms C.firstBand 0 i sign j α
-
-#print axioms derivative_terms
 
 end Hilbert16.CleanRoom.Calculation

@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Lattice poles and retained rational clock ratios -/
 
@@ -77,12 +76,6 @@ Source: `08-mixed.tex:120–126,1170–1175`. -/
 def RationalPoleRatio.Regular {d n : ℕ} (Q : RationalPoleRatio d n)
     (y : (Fin d → ℂ) × ComplexSpace n) : Prop :=
   y.1 Q.inverseSlot ≠ 0 ∧ 1 + ∑ t, Q.denominator t y.2 * y.1 t ≠ 0
-
-/-- The product domain on which the retained ratio is an ordinary analytic quotient.
-Source: `08-mixed.tex:664–675,1170–1175`. -/
-def RationalPoleRatio.regularDomain {d n : ℕ} (Q : RationalPoleRatio d n)
-    (U : Set (ComplexSpace n)) : Set ((Fin d → ℂ) × ComplexSpace n) :=
-  {y | y.2 ∈ U ∧ Q.Regular y}
 
 /-- A fixed pole-preserving factor in an independent-input Cauchy radius.
 Source: `08-mixed.tex:646–650,664–675,1299–1303`. -/

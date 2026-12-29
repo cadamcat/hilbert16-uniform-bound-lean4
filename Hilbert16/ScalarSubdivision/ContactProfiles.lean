@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ContactBins
 import Hilbert16.ScalarSubdivision.ContactCharts
 import Hilbert16.ScalarSubdivision.RationalProfiles
 /-! # Exact mixed profiles under the contact-clock change -/
@@ -64,36 +61,5 @@ theorem contactMixedProfiles_identity {a : ℕ} (X : ScalarProfiles a)
     Real.rpow_zero, mul_one]
   rw [contact_clock_factorization ht, Real.mul_rpow ht.le hy.le]
   ring
-
-/-- The contact-clock multiplier and every old profile are retained
-exactly. The leading time power is one, and the remaining clock factors
-depend only on the single small contact argument.
-Source: 09-subdivision.tex:122–137. -/
-theorem contact_profile_field_identity {a : ℕ} (X : ScalarProfiles a)
-    (baseline : Space a → ℝ) (hs : ∀ j, X.statePower j ≠ 0) (p : Space a)
-    {θ : ℝ} (ht : 0 < baseline p) (hθ : 0 < θ)
-    (A power u : ℝ) (m : ℤ) (F : Space X.count → ℝ) :
-    θ / (baseline p + θ) * (A * Real.rpow (baseline p + θ) power * u ^ m *
-      F (X.value p (baseline p + θ) u)) =
-      A * Real.rpow (baseline p) (power - 1) * θ * u ^ m *
-        (Real.rpow (1 + θ / baseline p) (power - 1) *
-          F (fun j => (contactMixedProfiles X baseline hs).value p θ u j *
-            Real.rpow (1 + θ / baseline p) (X.clockPower j : ℝ))) := by
-  have hargs : X.value p (baseline p + θ) u =
-      fun j => (contactMixedProfiles X baseline hs).value p θ u j *
-        Real.rpow (1 + θ / baseline p) (X.clockPower j : ℝ) :=
-    funext (contactMixedProfiles_identity X baseline hs p ht hθ u)
-  rw [hargs]
-  calc
-    _ = (θ / (baseline p + θ) * (A * Real.rpow (baseline p + θ) power)) * u ^ m *
-        F (fun j => (contactMixedProfiles X baseline hs).value p θ u j *
-          Real.rpow (1 + θ / baseline p) (X.clockPower j : ℝ)) := by
-      simp only [mul_assoc]
-      rfl
-    _ = _ := by rw [contact_power_identity ht hθ]; ring
-
-#print axioms contactMixedProfiles_identity
-#print axioms contactClockProfiles_value
-#print axioms contact_profile_field_identity
 
 end Hilbert16.ScalarSubdivision

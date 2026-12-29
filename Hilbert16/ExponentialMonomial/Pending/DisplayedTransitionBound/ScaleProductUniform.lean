@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepSeriesFringe
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepSeriesRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateTranslationExponent
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleJetUniform
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleProductCoefficients
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RateTranslationExponent
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepSeriesRoom
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleProductValues
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SelectedBackgroundChildGrowth
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SelectedBackgroundChildRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepSeriesFringe
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScalarSubJetBound
 /-! # Uniform coefficient bounds with cost proportional to atlas factor count -/
 
 noncomputable section
@@ -199,7 +173,5 @@ theorem scaleProductCoefficient_fringe_subJetBound_uniform
           _ = _ := by rw [hexp]
       _ ≤ D * Real.exp (((τ.factors.length : ℝ) * eta + epsilon) * u) :=
         mul_le_mul hconst hbnd (Real.exp_nonneg _) hD
-
-#print axioms scaleProductCoefficient_fringe_subJetBound_uniform
 
 end Hilbert16.ExponentialMonomial

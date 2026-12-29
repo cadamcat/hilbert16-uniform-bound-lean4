@@ -1,12 +1,7 @@
 import Hilbert16.Preparation.CellSubpartitions
-import Hilbert16.Preparation.Cells
-import Hilbert16.Preparation.DefinableCoordinates
 import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.GraphPartitionTests
 import Hilbert16.Preparation.GraphProjectionCompatibility
-import Hilbert16.Preparation.GraphProjections
 import Hilbert16.Preparation.PolynomialSignPartitions
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic function refinement from cell decomposition of sets
 

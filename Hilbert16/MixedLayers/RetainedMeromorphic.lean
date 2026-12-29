@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.PolynomialGeometricLoss
+import Hilbert16.MixedLayers.SmallCoefficientBounds
 import Hilbert16.MixedLayers.Pending.RealAffineAngle
-import Hilbert16.MixedLayers.Pending.ReciprocalJetDerivative
-import Hilbert16.MixedLayers.Pending.ReciprocalJetNorm
 import Hilbert16.MixedLayers.Pending.RetainedAngularMargin
 import Hilbert16.MixedLayers.Pending.RetainedComponent
 import Hilbert16.MixedLayers.Pending.RetainedHighMargin
@@ -16,13 +10,6 @@ import Hilbert16.MixedLayers.Pending.RetainedPoleOrder
 import Hilbert16.MixedLayers.Pending.RetainedProduct
 import Hilbert16.MixedLayers.Pending.RetainedRealMargin
 import Hilbert16.MixedLayers.Pending.RightSectorAffine
-import Hilbert16.MixedLayers.Pending.SmallInnerJetBound
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallCoefficientBounds
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallResidueDefs
 /-! # Meromorphic residue bounds with a fixed pole order -/
 
 noncomputable section

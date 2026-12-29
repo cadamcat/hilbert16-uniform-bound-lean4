@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BackgroundJetComparison
-import Hilbert16.CleanRoom.Calculus.ProvisionalMarks
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.TunedPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.ImplicitRoots.RealJetBridge
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BackgroundLowerOrder
 /-! # The backgrounds of a served member
 
@@ -18,7 +8,6 @@ finite real jets agree. The path keeps the marks of its free nodes and gives up 
 Source: `02-flags.tex:338–364,735–747`; `04-calculus.tex:46–57,695–709,795–812,927–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -130,8 +119,5 @@ theorem runsOver_of_native {old Q : FreePath F} {J N : ℕ} {M width : ℝ} (pos
       simpa using positive⟩).trans small
     rw [reference, congrFun (Hilbert16.ImplicitRoots.realJet_ofReal r _) t, Complex.norm_real, Real.norm_eq_abs] at h
     exact h
-
-#print axioms controlledFamily_backgrounds_close
-#print axioms runsOver_of_native
 
 end Hilbert16.CleanRoom

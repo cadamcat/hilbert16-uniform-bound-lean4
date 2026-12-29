@@ -1,11 +1,5 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.FiberInvAnalytic
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
 import Hilbert16.AdditiveA.Pending.FormalSlopeAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.FiberInvAnalytic
 /-! # The formal fiber coefficients are analytic -/
 
 noncomputable section

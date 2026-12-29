@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusStrips
 import Hilbert16.TerminalModels.AnnulusWeightBin
 import Hilbert16.TerminalModels.AnnulusWeightWindows
-import Hilbert16.TerminalModels.RpowLipschitz
 /-! # The fast, slow and non-resonant forms of a weighted bin
 
 With `ρ = A u_c^(m-1)` and `Z = ρ τ^λ'`, the weighted field is

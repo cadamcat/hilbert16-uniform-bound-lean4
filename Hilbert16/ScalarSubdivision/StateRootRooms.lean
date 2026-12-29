@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.LocalStateRootCharts
 import Hilbert16.ScalarSubdivision.StateArgumentBalls
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 import Hilbert16.ScalarSubdivision.StateRootSelection
 /-! # Analytic argument rooms with coherent regular root choices -/
 
@@ -99,7 +94,5 @@ theorem exists_stateRootRoom {n r : ℕ} (E : BoundedAnalyticField (n + r + 1))
         _ ≤ δ := by linarith [hbδ2]
     have hactual := hroot y (hy.trans_le hbδ) Y hYnorm
     exact ⟨hactual.1, hactual.2.1⟩
-
-#print axioms exists_stateRootRoom
 
 end Hilbert16.ScalarSubdivision

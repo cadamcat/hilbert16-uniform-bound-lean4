@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Normed.Group.Basic
 /-! # Telescoping along a dyadic chain of anchors -/
 
 noncomputable section

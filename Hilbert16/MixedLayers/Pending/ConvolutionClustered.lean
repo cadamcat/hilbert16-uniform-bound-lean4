@@ -1,21 +1,12 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
+import Hilbert16.MixedLayers.Pending.ConvolutionContour
+import Hilbert16.MixedLayers.Pending.PartialFractions
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
 import Hilbert16.MixedLayers.Pending.CircleAffine
 import Hilbert16.MixedLayers.Pending.CircleExpInvPow
 import Hilbert16.MixedLayers.Pending.CircleExpInvPowOut
-import Hilbert16.MixedLayers.Pending.ConvolutionContour
-import Hilbert16.MixedLayers.Pending.NormalizedCircle
-import Hilbert16.MixedLayers.Pending.PartialFractions
 /-!
 # The whole-cluster formula
 -/

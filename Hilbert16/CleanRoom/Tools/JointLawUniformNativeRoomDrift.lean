@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteFamilyTargets
 import Hilbert16.CleanRoom.Tools.JointLawLaterDomainSlack
 /-! # Uniform vertical drift after a common forward shift -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -39,5 +34,4 @@ theorem _root_.Hilbert16.Blueprint.ControlledPacketTests.UniformClockFreeThresho
     have paid : u₀ + A.anchorFloor + R.backstep ≤ c := le_max_right _ _
     linarith
 
-#print axioms ControlledPacketTests.UniformClockFreeThresholds.exists_common_delay
 end Hilbert16.CleanRoom.JointGrowth

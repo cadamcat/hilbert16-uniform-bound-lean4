@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.InnerSidePlacement
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # The fringe of a band lies in the inner part far out
 
 The use of the value leaf. Where the error of a geometry is below one, every point of the fringe of a band has band
@@ -16,7 +12,6 @@ of `θ` and whose side weight is at least `A₁` has its fringe, where the error
 `A₁` and its own side power; at the side power `2` this is `InnerVertical`.
 Source: `02-flags.tex:581–634`; `03-separation.tex:40–56`; `04-calculus.tex:505–532`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -175,26 +170,4 @@ end Geometry
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {R : PacketRequest m n k b}
 
-/-- The inner vertical part of a band of a test: the band phase has cosine at most `θ` over the rate, and the barrier
-of the band at the side weight `A₁` and the side power `2` is at least `-1`. -/
-def InnerVertical (T : PacketTest F n b R) (θ A₁ : ℝ) (sign : Bool) (j : Fin m) (z : ℂ) : Prop :=
-  Real.cos (((T.geometry.determination sign j).logarithm j z).im) ≤ θ / T.path.rate j z.re ∧
-    -1 ≤ ((T.geometry.determination sign j).barrier j A₁ 2 z).re
-
-/-- **The fringe of a test of side power `2` in the inner vertical part.** At a point of the fringe of a band where
-the error is below one, a test of side power `2` whose band angle is at most half of `θ` and whose side weight is at
-least `A₁` has the point in the inner vertical part at `θ` and `A₁`. -/
-theorem innerVertical_of_mem_fringe (T : PacketTest F n b R) {sign : Bool} {j : Fin m} {z : ℂ}
-    (hz : z ∈ (T.geometry.room sign j).fringe) (herr : T.geometry.error.value z.re < 1) {θ A₁ : ℝ}
-    (hθ : 2 * T.geometry.epsilon j ≤ θ) (hA : A₁ ≤ T.geometry.sideWeight) (hpower : T.geometry.sidePower = 2) :
-    InnerVertical T θ A₁ sign j z := by
-  have h := inner_of_mem_fringe T.geometry hz herr hθ hA
-  rw [hpower] at h
-  exact h
-
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.cos_phase_le_of_mem_fringe
-#print axioms Hilbert16.CleanRoom.Cleanup.barrier_re_ge_of_mem_belowSide
-#print axioms Hilbert16.CleanRoom.Cleanup.inner_of_mem_fringe
-#print axioms Hilbert16.CleanRoom.Cleanup.innerVertical_of_mem_fringe

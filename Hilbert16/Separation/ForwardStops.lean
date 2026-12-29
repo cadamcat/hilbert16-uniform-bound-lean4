@@ -1,10 +1,6 @@
 import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.LeftHeights
 import Hilbert16.Separation.RateTransport
-import Hilbert16.Separation.ReadinessClosure
 /-!
 Forward stopping columns for the preceding logarithmic coordinate.
 A continuous slope stays above its stopping value until the first crossing,
@@ -111,8 +107,3 @@ theorem exists_forward_preceding_stop (geometry : AngularGeometry P)
   · exact Or.inr (by simpa only [hright] using hbX)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_first_stop_on_Icc
-#print axioms Hilbert16.Separation.continuousOn_precedingSlope
-#print axioms Hilbert16.Separation.exists_referenceLog_exit
-#print axioms Hilbert16.Separation.exists_forward_preceding_stop

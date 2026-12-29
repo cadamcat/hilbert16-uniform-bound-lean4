@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.RootClipping
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.RootClosure
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
+import Hilbert16.PackageProofs.HolomorphicProxies.Top.RootClipping
 /-!
 A corrected barrier on the closed region between inward side graphs
 extends to a defining function on every original clipped room. The old

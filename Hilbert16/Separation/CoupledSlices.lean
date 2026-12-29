@@ -1,15 +1,6 @@
 import Mathlib.Data.Finset.Max
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.OuterPacket
-import Hilbert16.Separation.SourceGeometry
 /-!
 Actual vertical admission in coupled domains and the holomorphic logarithm
 at the preceding index. The bands fill each interval from the real ray
@@ -92,14 +83,6 @@ def outerSideStrip (geometry : AngularGeometry P) (p : Fin m) : Set ℂ :=
   {z | geometry.commonStart < z.re ∧
     -(geometry.room false p).side z.re < z.im ∧ z.im < (geometry.room true p).side z.re}
 
-/-- Actual side continuity makes their full intermediate strip open. -/
-theorem isOpen_outerSideStrip (geometry : AngularGeometry P) (p : Fin m) :
-    IsOpen (outerSideStrip geometry p) :=
-  (isOpen_lt continuous_const Complex.continuous_re).inter
-    ((isOpen_lt (((geometry.room false p).continuous_side.comp Complex.continuous_re).neg)
-      Complex.continuous_im).inter
-      (isOpen_lt Complex.continuous_im ((geometry.room true p).continuous_side.comp Complex.continuous_re)))
-
 /-- The strip between the actual sides is admitted in the full coupled
 union, with the physical sign choosing a lateral determination. -/
 theorem outerSideStrip_subset_fullCoupledDomain (geometry : AngularGeometry P) (p : Fin m) :
@@ -117,22 +100,6 @@ variable {Tag : Type} {n : ℕ} {b : Space n} {C : PacketCore Tag F n b}
   {R : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι}
   {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
   {G : CoupledFamily A E p ell}
-
-/-- Every inward vertical segment on its physical side is admitted in
-the actual narrowed proxy domain, including its real endpoint. -/
-theorem proxy_vertical_segment_mem_domain (B : CoupledProxyFamily G)
-    {i : ι} {sign : Bool} {z : ℂ}
-    (hz : z ∈ coupledDomain (B.narrowing i).geometry sign p)
-    {v : ℝ} (hv : v ∈ Icc 0 (signedHeight sign z)) :
-    atHeight sign z.re v ∈ B.domain i := by
-  have hside := coupledDomain_below_outer_side (B.narrowing i).geometry hz
-  obtain ⟨j, _, hband, _⟩ := hz
-  have hstart : (B.narrowing i).geometry.commonStart < z.re := by
-    simpa only [(B.narrowing i).geometry.common_start] using hband.1
-  refine ⟨sign, mem_coupledDomain_of_nonneg_height_lt_side (B.narrowing i).geometry
-    (by simpa only [atHeight_re] using hstart) ?_ ?_⟩
-  · simpa only [signedHeight_atHeight] using hv.1
-  · simpa only [signedHeight_atHeight, atHeight_re] using hv.2.trans_lt hside
 
 /-- The existing actual preceding logarithm is analytic on a neighborhood
 of the whole proxy closure. -/
@@ -152,80 +119,4 @@ theorem diffContOnCl_proxy_preceding_logarithm (B : CoupledProxyFamily G)
   have h := analyticOnNhd_proxy_preceding_logarithm B i hp
   exact ⟨h.differentiableOn.mono (hU.trans subset_closure), h.continuousOn.mono (closure_mono hU)⟩
 
-/-- On an actual preceding-fringe target the existing preceding proxy
-is close to the exact pure outer logarithm, with its original error. -/
-theorem norm_preceding_logarithm_sub_outer_on_fringe (B : CoupledProxyFamily G)
-    {i : ι} {sign : Bool} (hp : 0 < p.val) {z : ℂ}
-    (hz : z ∈ precedingFringeTargets B i sign hp) :
-    ‖B.logarithm i (previousLevel p hp) z -
-      ((A.test i).geometry.determination sign p).logarithm (previousLevel p hp) z‖ ≤ B.error.value z.re := by
-  have hindex : p ≤ previousLevel p hp ∨ (previousLevel p hp).val + 1 = p.val := by
-    right
-    dsimp only [previousLevel]
-    omega
-  have h := B.logarithm_approximation i (previousLevel p hp) z hindex ⟨sign, hz.1⟩
-  rw [B.raw_log_piece i sign p (previousLevel p hp) z le_rfl
-    (precedingFringeTargets_mem_outer_interior B hp hz) hz.1] at h
-  exact h
-
-/-- On the real ray the actual preceding proxy is close to the selected
-real reference logarithm. The only errors are the original geometric and
-proxy errors, with no new correction or lift choice. -/
-theorem norm_preceding_logarithm_sub_reference_on_real (B : CoupledProxyFamily G)
-    (i : ι) (hp : 0 < p.val) {u : ℝ} (hu : (B.narrowing i).geometry.commonStart < u) :
-    ‖B.logarithm i (previousLevel p hp) u -
-      ((A.test i).path.referenceLog (previousLevel p hp) u : ℂ)‖ ≤
-        (A.test i).geometry.error.value u + B.error.value u := by
-  have hz := (real_mem_coupledDomain_iff (B.narrowing i).geometry true p u).mpr hu
-  have hold := (B.narrowing i).coupled_subset true hz
-  have hstart : (A.test i).geometry.commonStart < u :=
-    (real_mem_coupledDomain_iff (A.test i).geometry true p u).mp hold
-  have hrootStart : ((A.test i).geometry.room true C.firstBand).start < u := by
-    rwa [(A.test i).geometry.common_start]
-  have hroot := (A.test i).geometry.root_ray C.firstBand C.firstBand_zero true u hrootStart
-  have hpiece : (u : ℂ) ∈ coupledInterior (A.test i).geometry true C.firstBand p := by
-    refine ⟨hroot, ?_, ?_⟩
-    · intro h
-      rw [C.firstBand_zero] at h
-      omega
-    · intro _
-      have hsmall := ((A.test i).geometry.room true C.firstBand).collar_small u hrootStart
-      simpa only [signedHeight, Complex.ofReal_im, mul_zero, Complex.ofReal_re] using
-        (show 0 < ((A.test i).geometry.room true C.firstBand).good u -
-          ((A.test i).geometry.room true C.firstBand).collarWidth u by linarith)
-  have hrootp : C.firstBand ≤ p := by change C.firstBand.val ≤ p.val; rw [C.firstBand_zero]; omega
-  have hrootprev : C.firstBand ≤ previousLevel p hp := by
-    change C.firstBand.val ≤ (previousLevel p hp).val
-    rw [C.firstBand_zero]
-    exact Nat.zero_le _
-  have hindex : p ≤ previousLevel p hp ∨ (previousLevel p hp).val + 1 = p.val := by
-    right
-    dsimp only [previousLevel]
-    omega
-  have hproxy := B.logarithm_approximation i (previousLevel p hp) u hindex ⟨true, hz⟩
-  rw [B.raw_log_piece i true C.firstBand (previousLevel p hp) u hrootp hpiece hz] at hproxy
-  have hreal := (A.test i).geometry.angular_real true C.firstBand (previousLevel p hp) u hrootprev hroot
-  have him := (A.test i).geometry.angular_imaginary true C.firstBand (previousLevel p hp) u hrootprev hroot
-  simp only [Complex.ofReal_re, Complex.ofReal_im, abs_zero, zero_mul, mul_zero, sub_zero] at hreal him
-  have hraw : ‖((A.test i).geometry.determination true C.firstBand).logarithm (previousLevel p hp) u -
-      ((A.test i).path.referenceLog (previousLevel p hp) u : ℂ)‖ ≤ (A.test i).geometry.error.value u := by
-    calc
-      _ ≤ _ := Complex.norm_le_abs_re_add_abs_im _
-      _ ≤ (A.test i).geometry.error.value u + 0 := by
-        simpa only [Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im, sub_zero] using
-          add_le_add hreal him
-      _ = _ := add_zero _
-  exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans
-    ((add_le_add hproxy hraw).trans_eq (add_comm _ _))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.mem_coupledDomain_of_nonneg_height_lt_good
-#print axioms Hilbert16.Separation.mem_coupledDomain_of_nonneg_height_lt_side
-#print axioms Hilbert16.Separation.isOpen_outerSideStrip
-#print axioms Hilbert16.Separation.outerSideStrip_subset_fullCoupledDomain
-#print axioms Hilbert16.Separation.proxy_vertical_segment_mem_domain
-#print axioms Hilbert16.Separation.analyticOnNhd_proxy_preceding_logarithm
-#print axioms Hilbert16.Separation.diffContOnCl_proxy_preceding_logarithm
-#print axioms Hilbert16.Separation.norm_preceding_logarithm_sub_outer_on_fringe
-#print axioms Hilbert16.Separation.norm_preceding_logarithm_sub_reference_on_real

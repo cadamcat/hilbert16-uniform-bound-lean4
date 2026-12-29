@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies
-import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Family
-import Hilbert16.PacketCalculus.PolyAvailability
 import Hilbert16.PacketCalculus.SourceDemand.PolynomialAvailability
 import Hilbert16.PacketCalculus.SourceDemand.PolynomialGrowth
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialPlan
 /-!
 # Selected families of the two polynomial availabilities
 

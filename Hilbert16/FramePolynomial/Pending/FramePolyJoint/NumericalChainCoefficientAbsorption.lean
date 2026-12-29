@@ -1,24 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalPairCut
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ChainFactors
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalPairCut
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # One numerical cut for polynomial coefficient absorption -/
 
 noncomputable section
@@ -181,38 +164,5 @@ theorem frameNumericalChainCoefficientAbsorption_with_tail {s : ℕ} (A : Packet
     mul_le_mul_of_nonneg_right (hinv.trans hprec) hU.le
   dsimp only [c]
   nlinarith
-
-/-- The selected common cut absorbs the polynomial coefficients into
-the unretained source precision at each active source.
-Source: 04-calculus.tex:305–313,407–452. -/
-theorem frameNumericalChainCoefficientAbsorption {s : ℕ} (A : PacketTuple C s)
-    (p : PacketPolynomial s) (Nf : ℝ) (K : ℕ) (hNf : 0 ≤ Nf)
-    (lam : ℝ) (hlam : lam < 1) :
-    ∃ (H : RateThreshold m) (c : ℝ), 0 ≤ c ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1) ∧
-      (∀ i v, H.Ready (T.test i).path v → B.commonThreshold.Ready (T.test i).path v) ∧
-      ∀ e' (src : PacketSourceIndex (B.bounds e').toUniformPacketBounds)
-        (inp : Fin s → Fin u) (L : Tag) (P : Space src.band.val → Prop) (D : Set ℂ)
-        (E_in : ∀ e β, P β →
-          LiftedEvaluation ((A.core e).raw src.sign ⟨src.band.castSucc, β⟩)
-            D (T.test src.member).input)
-        (hL : ∀ e β hβ, (E_in e β hβ).lift = L)
-        (_hjet : ∀ e β hβ word z, (E_in e β hβ).jet word z =
-          ((B.evaluation (inp e) src.member).raw src.sign ⟨src.band.castSucc, β⟩).jet word z)
-        (W : List (ComplexDerivativeSlot (n + k)))
-        (_hW : ∀ v, v.Sublist W → v ∈ R.derivatives)
-        (π : Space src.band.val)
-        (hπ : ∀ β ∈ polyRawSourcePrefixes A src.sign p src.band.castSucc π, P β),
-        (polyMaxFiberCard A src.sign p src.band.castSucc π : ℝ) ≤ Nf →
-        ∀ (w : List (ComplexDerivativeSlot (n + k))), w.Sublist W → w.length ≤ K →
-        ∀ t ∈ polyChainFactors A src.sign src.band (T.test src.member) L P E_in hL p π hπ w,
-        ∀ z, z ∈ src.active → H.Ready (T.test src.member).path z.re → z ∈ D →
-          (∀ β, P β → (T.test src.member).MainDemandAt R src.sign ⟨src.band.castSucc,β⟩ z) →
-          logPlusNorm (t.coef z) ≤ (1 - lam) * src.term.precision * src.term.cost z + c := by
-  obtain ⟨H, c, nonnegative, names, ready, _, absorption⟩ :=
-    frameNumericalChainCoefficientAbsorption_with_tail B A p Nf K hNf lam hlam
-  exact ⟨H, c, nonnegative, names, ready, absorption⟩
-
-#print axioms frameNumericalChainCoefficientAbsorption_with_tail
 
 end Hilbert16.FramePolynomial

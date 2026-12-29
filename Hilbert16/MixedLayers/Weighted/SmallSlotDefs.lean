@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
 import Hilbert16.MixedLayers.UnbalancedGeometryDefs
+import Hilbert16.MixedLayers.SmallChargeDefs
 import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-!
 # Small arguments of the small-damping charge presentations
 

@@ -1,26 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
-import Hilbert16.PackageProofs.TerminalIsolation.Narrowing.Domains
-import Hilbert16.PackageProofs.TerminalIsolation.PreparedData
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RootTargets.RootEvaluation
 import Hilbert16.RootTargets.RootFormula
+import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
 /-!
 Zero subtrees: the normalization identity of a terminal isolation at a first leaf.
 Source: 03-separation.tex:1118–1147,1288–1299.
@@ -34,56 +13,6 @@ open Set Filter Hilbert16.Blueprint
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {V : PacketPathSupply C D}
-
-/-- Restrict the terminal narrowing far enough to read the first piece
-throughout the remaining domain, with the original values and sources.
-Source: 03-separation.tex:91–112,1118–1136,1288–1299. -/
-theorem exists_terminal_in_window {p : Fin m} {ell : Space m} {a : ℝ} {last : p.val + 1 = m}
-    {G : SelectedCoupledPrefix V p ell} {earlier : EarlierTerminalZero G a}
-    (I : TerminalIsolation G a last earlier) :
-    ∃ J : TerminalIsolation G a last earlier, ∀ sign z,
-      z ∈ terminalCoupledDomain J.narrowing.geometry sign p →
-      J.next.test.InWindow J.next.coupled.bounds.threshold z.re := by
-  let left := max I.narrowing.geometry.commonStart
-    (max I.left (I.next.test.workingAnchor - I.next.request.backstep))
-  have hs : I.narrowing.geometry.commonStart ≤ left := le_max_left _ _
-  have hl : I.left ≤ left := (le_max_left _ _).trans (le_max_right _ _)
-  have hw : I.next.test.workingAnchor - I.next.request.backstep ≤ left :=
-    (le_max_right _ _).trans (le_max_right _ _)
-  let N := Hilbert16.PackageProofs.TerminalIsolation.terminalTailNarrowing I.narrowing left hs
-  have hc (sign : Bool) : terminalCoupledDomain N.geometry sign p =
-      terminalCoupledDomain I.narrowing.geometry sign p ∩ {z | left < z.re} :=
-    Hilbert16.PackageProofs.TerminalIsolation.terminalTail_domain I.narrowing left hs sign
-  have hd (sign : Bool) : terminalCoupledDomain N.geometry sign p ⊆
-      terminalCoupledDomain I.narrowing.geometry sign p :=
-    fun _ hz => ((hc sign).subset hz).1
-  have hcol (sign : Bool) : (N.geometry.room sign p).collar ⊆
-      (I.narrowing.geometry.room sign p).collar := fun _ hz =>
-    (Hilbert16.PackageProofs.TerminalIsolation.terminalTail_collar I.narrowing left hs sign hz).1
-  let J : TerminalIsolation G a last earlier := {
-    I with
-    narrowing := N
-    domain_open := fun sign => by
-      rw [hc]
-      exact (I.domain_open sign).inter (isOpen_lt continuous_const Complex.continuous_re)
-    smooth := fun sign => (I.smooth sign).mono (hd sign)
-    overlap := fun z hz => I.overlap ⟨hd true hz.1, hd false hz.2⟩
-    left := left
-    left_after_start := I.left_after_start.trans_le hl
-    ready_forward := fun u hu => I.ready_forward u (hl.trans hu)
-    value_preserved := fun sign u hu => I.value_preserved sign u (hl.trans_lt hu)
-    ray_covered := fun sign u hu => (hc sign).superset ⟨I.ray_covered sign u (hl.trans_lt hu), hu⟩
-    boundary_covered := fun sign u hu => subset_closure
-      (Hilbert16.PackageProofs.TerminalIsolation.goodContour_mem_terminalDomain N.geometry sign p hu)
-    bounded := fun sign z hz hu => I.bounded sign z (hd sign hz) (hl.trans_lt hu)
-    evaluation := fun sign => (I.evaluation sign).restrict (hcol sign)
-    isolation := fun sign w h z hz hu => I.isolation sign w h z (hcol sign hz) (hl.trans_lt hu)
-    boundary_error := fun sign u hu => I.boundary_error sign u (hl.trans_lt hu)
-    exact_defect := fun sign z hz hu => I.exact_defect sign z (hd sign hz) (hl.trans_lt hu) }
-  refine ⟨J, ?_⟩
-  intro sign z hz
-  have hz' : left < z.re := ((hc sign).subset hz).2
-  exact ⟨hw.trans hz'.le, I.far.packet_ready () z.re (I.ready_forward _ (hl.trans hz'.le))⟩
 
 /- The first interior piece supplies every factor except the terminal one. -/
 theorem terminal_first_leaf_normalization {ν : Retest.FlagExponent m}

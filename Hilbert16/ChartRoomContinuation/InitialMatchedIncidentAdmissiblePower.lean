@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialChartBandComparison
 import Hilbert16.ChartRoomContinuation.InitialMatchedBufferedUpperAllCases
-import Hilbert16.ChartRoomContinuation.InitialOrdinarySelection
-import Hilbert16.ChartRoomContinuation.InitialPastHalfOriginalSide
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 /-! # Incident bands for the initial polynomial chart geometry -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -87,7 +74,5 @@ theorem initialMatchedChart_incident_admissible_power
     (S.start_lt late) newLate angle matched (oldError.trans (by norm_num)) newError
     ((S.err_le late).trans (by norm_num)) freeLog rateOne Knonneg Lnonneg constantBound anglePositive angleBound
     order ready weighted background auxiliary collar rootLower upper
-
-#print axioms initialMatchedChart_incident_admissible_power
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

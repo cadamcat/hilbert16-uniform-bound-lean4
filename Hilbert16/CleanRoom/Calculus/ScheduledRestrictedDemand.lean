@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedNode
 import Hilbert16.CleanRoom.Calculus.ScheduledTransitionInventory
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionMask
 /-! # Finite old transition demands with controlled projections
 
 Only the demands on retained exponents are passed to the actual node.
@@ -21,7 +9,6 @@ On the restricted readings, the omitted demands hold identically and
 the entire differentiated expression agrees with its original value.
 Source: `04-calculus.tex:95–109,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -61,7 +48,5 @@ theorem restricted_transition_demands (α : Space j.castSucc.val) {cutoff : ℝ}
       U.meets z d fun keep => hD d (Finset.mem_filter.mpr ⟨hd, keep⟩)) w hw
     simp only [U, NodeSelection.restrict, nodeSelection_parent, nodeSelection_child] at result
     exact result
-
-#print axioms restricted_transition_demands
 
 end Hilbert16.CleanRoom.Series

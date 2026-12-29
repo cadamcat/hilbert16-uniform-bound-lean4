@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastFormalOperatorDefs
-import Hilbert16.MixedLayers.Pending.CompositionCongr
 import Hilbert16.MixedLayers.Pending.FastBetaInverseSlopeGerm
 import Hilbert16.MixedLayers.Pending.FastFiberUniformGerm
-import Hilbert16.MixedLayers.Pending.IteratedDerivSndAnalytic
 noncomputable section
 
 namespace Hilbert16.MixedLayers

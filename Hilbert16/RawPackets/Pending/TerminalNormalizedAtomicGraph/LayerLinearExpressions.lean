@@ -1,15 +1,11 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerOriginalOrdinaryComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
-import Hilbert16.TerminalAnnuli.LayerCoordinates
 import Hilbert16.TerminalAnnuli.MixedCoordinates
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerOrdinaryComposition
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerSourceRoomTransport
 /-! # Finite expressions for the independent layer coordinate blocks -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.TerminalAnnuli

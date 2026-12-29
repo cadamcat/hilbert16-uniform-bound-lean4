@@ -1,15 +1,9 @@
 import Mathlib.Analysis.Analytic.ChangeOrigin
-import Mathlib.Topology.Compactness.Compact
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.Flows.AnalyticDependence
-import Hilbert16.Flows.AnalyticImplicit
-import Hilbert16.Flows.AnalyticReturn
-import Hilbert16.Flows.Basic
 import Hilbert16.Flows.ODEDependence
+import Hilbert16.Flows.AnalyticReturn
 /-! # Physical endpoint flow germs -/
 
 noncomputable section
@@ -40,10 +34,6 @@ def rightEndpointCLM : Space 4 →L[ℝ] Plane where
 theorem leftEndpoint_analyticAt (e : Space 4) :
     AnalyticAt ℝ leftEndpoint e :=
   leftEndpointCLM.analyticAt e
-
-theorem rightEndpoint_analyticAt (e : Space 4) :
-    AnalyticAt ℝ rightEndpoint e :=
-  rightEndpointCLM.analyticAt e
 
 def physicalClockCLM (horizontal : Bool) : Plane →L[ℝ] ℝ :=
   if horizontal then ContinuousLinearMap.fst ℝ ℝ ℝ
@@ -539,7 +529,5 @@ theorem endpoint_flow_germ_proof (V : PolynomialVectorField) (curve : ℝ → Pl
       · exact ht.1
       · linarith [ht.2, hτ_up]
     exact htube_reg (leftEndpoint x) hV t ht_tube
-
-#print axioms Hilbert16.Blueprint.Packages.endpoint_flow_germ_proof
 
 end Hilbert16.Blueprint.Packages

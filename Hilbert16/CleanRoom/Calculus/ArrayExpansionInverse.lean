@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.CleanRoom.Calculus.ArrayExpansion
 import Hilbert16.CleanRoom.Calculus.ArrayExpansionRules
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The inverse of an expanded array
 
 Let a nonnegative array at depth `p` with invertible leading coefficient expand in a nonnegative array at depth
@@ -15,7 +7,6 @@ proof is by induction on the exponent: the terms of the product with a smaller e
 remaining term is the leading coefficient times the coefficient in question.
 Source: `04-calculus.tex:291–313,1018–1049`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -187,7 +178,5 @@ theorem Expands.inverse {d d' e e' : CoefficientArray m A} (E : Expands Q p d d'
   convert this using 1
   change e.coeff ν - y = v * (d.coeff 0 * (e.coeff ν - y)) + (v * d.coeff 0 - 1) * y
   linear_combination -hproj ν
-
-#print axioms Expands.inverse
 
 end Hilbert16.CleanRoom.Series

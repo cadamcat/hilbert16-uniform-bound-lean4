@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 /-! # The finite shape of a repeated source plan
 
 Source: 03-separation.tex:91–147,191–205; 04-calculus.tex:101–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -58,23 +44,5 @@ theorem buildInitialSourcePlan_overlay_sameShape (C : PacketCore Tag F n b)
   have twice := buildInitialSourcePlan_items_idempotent C R
   obtain ⟨labels, uses, transitions, words⟩ := buildInitialSourcePlan_sameShape C same
   exact ⟨labels.trans twice.1, uses.trans twice.2, transitions, words⟩
-
-/-- A request which pays the lists of a source plan has the fixed zero items of
-every core on the same flag. -/
-theorem fixedZeros_of_sourcePlan (C E : PacketCore Tag F n b) {R Q : PacketRequest m n k b}
-    (labels : (buildInitialSourcePlan E R).working.labels ⊆ Q.labels)
-    (uses : ∀ u ∈ (buildInitialSourcePlan E R).working.domainUses, u ∈ Q.domainUses) :
-    fixedZeroLabels m ⊆ Q.labels ∧ ∀ u ∈ fixedZeroUses C, u ∈ Q.domainUses := by
-  classical
-  refine ⟨fun x fixed => labels ((buildInitialSourcePlan_withZeros_refines E R).1
-    (Finset.mem_union_right _ fixed)), fun u fixed => ?_⟩
-  have band : C.firstBand = E.firstBand := Fin.ext (C.firstBand_zero.trans E.firstBand_zero.symm)
-  have fixed' : u ∈ fixedZeroUses E := by
-    simpa only [fixedZeroUses, fixedZeroTerminalBackgroundUses, band] using fixed
-  exact uses u (buildInitialSourcePlan_fixedZeroUse E R fixed')
-
-#print axioms buildInitialSourcePlan_sameShape
-#print axioms buildInitialSourcePlan_overlay_sameShape
-#print axioms fixedZeros_of_sourcePlan
 
 end Hilbert16.OrdinaryPacketPackages

@@ -1,21 +1,10 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedColumnGapUpper
-import Hilbert16.CleanRoom.Calculus.PreparedColumnRateLower
-import Hilbert16.CleanRoom.Calculus.PreparedColumnRateUpper
 import Hilbert16.CleanRoom.Calculus.PreparedNativeExceptionalRates
 import Hilbert16.CleanRoom.Calculus.PreparedNativePathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.PreparedColumnRateLower
 /-! # Common numerical real inputs for native paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -177,7 +166,5 @@ theorem controlledFamily_preparedNativeRealInputs (anchors : PacketRegimeWitness
       fun i j ord => (le_max_left _ _).trans (data.2 i j ord).1,
       leading a u (late u past) (use H₇ (by simp [cuts]) u past) β smooth (bg u),
       signed a u (late u past) (use H₈ (by simp [cuts]) u past) β smooth (bg u)⟩
-
-#print axioms controlledFamily_preparedNativeRealInputs
 
 end Hilbert16.CleanRoom

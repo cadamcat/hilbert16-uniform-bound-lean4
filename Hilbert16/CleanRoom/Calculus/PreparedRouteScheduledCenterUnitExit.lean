@@ -1,31 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterOutput
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPhysicalRows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterReady
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRepresents
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterSumBound
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterUnit
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterRequest
 /-! # The visible unit exit on an arbitrary active chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -48,16 +25,9 @@ variable {T Tag : Type} {m₀ k₀ n₀ m n k d : ℕ} {F₀ : FlagSignature m�
 
 open Hilbert16.FlagSequences ScheduledComparedLift
 
-
 namespace Request
 
 variable {R} {j : Fin (E.d+1)} (h : R.Request j (values V))
-
-include h in
-theorem value_ready :
-    ∃ (q : ℕ) (S : Rows V q) (N : ℕ), R.Ready S (fun a => |scheduledSamples E j a|) N := by
-  obtain ⟨q, S, N, ready⟩ := h.ready
-  exact ⟨q, S, N, ready.congr (h.samples.mono fun _ eq => congrArg (fun r : ℝ => |r|) eq.symm)⟩
 
 include h in
 /-- The visible unit exit preserves the actual physical inverse
@@ -78,8 +48,5 @@ theorem unit (formation : ScheduledPreparedFormationOn source) (G : ScheduledLea
   rw [hx]
 
 end Request
-
-#print axioms Request.value_ready
-#print axioms Request.unit
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

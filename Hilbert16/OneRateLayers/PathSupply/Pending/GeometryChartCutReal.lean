@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.BandRoomCut
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms

@@ -1,40 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.BackgroundBound
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorRoomPoint
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.ExpBackgroundEval
-import Hilbert16.OwningSymbols.LiftedConstants
+import Hilbert16.PacketCalculus.BelowSideScale
 import Hilbert16.OwningSymbols.Pending.ExpBackgroundGrowth
 import Hilbert16.OwningSymbols.Pending.ExpBackgroundSources
-import Hilbert16.OwningSymbols.Pending.WordBoundShape
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BelowSideScale
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Separation.CollarDefects
 /-!
 # Label bounds of the background exponential
 
@@ -73,17 +39,6 @@ private theorem belowSide_scale_ge_family {W : PacketRequest m n k b} {ι : Type
     mul_le_mul_of_nonneg_left (A.geometry_bound a) (by positivity)
   exact (div_le_div_of_nonneg_left (Real.exp_pos _).le
     (mul_pos (by positivity) hconst) hden).trans hlow
-
-/-- Entering collars of a band lie below its side. -/
-private theorem entering_collar_belowSide {P : FreePath F} (G : AngularGeometry P) {sign : Bool}
-    {j : Fin m} (h : 0 < j.val) {z : ℂ}
-    (hzc : z ∈ (G.room sign ⟨j.val - 1, by omega⟩).collar) (hzd : z ∈ (G.room sign j).domain) :
-    z ∈ (G.room sign j).belowSide := by
-  have hj : (j.val - 1) + 1 < m := by omega
-  have hside := (Hilbert16.Separation.collar_inward_next G (j := ⟨j.val - 1, by omega⟩) hj hzc).2.2
-  have he : (⟨(j.val - 1) + 1, hj⟩ : Fin m) = j := Fin.ext (by simp only; omega)
-  rw [he] at hside
-  exact ⟨hzd, hside.le⟩
 
 /-- An additive constant is absorbed by a scale bounded below by `δ`. -/
 private theorem scale_absorbs (c0 δ Y coeff : ℝ) (hδ : 0 < δ) (hc0 : 0 ≤ c0) (hY : δ ≤ Y)
@@ -548,23 +503,6 @@ theorem expBackgroundLabelBounds_with_source_controls_exists :
     exact ⟨s, hm, hs, hj, mech, cost, prec, lower,
       fun z hz => active z
         (orig a sign j .band hz.1.1.1).1 hz.1.1.2.2 hz.2⟩
-
-/-- Label bounds of the background exponential along every family with the packet's
-differentiated bounds. Source: 03-separation.tex:91–205; 04-calculus.tex:101–127,403–489. -/
-theorem expBackgroundLabelBounds_exists
-    (hsrc : type_of% (expBackgroundSources_exists C D p hp hp0 l next control)) :
-    ∀ (BA : BandAtlas (expBackgroundBandData C D p hp hp0 l next control)) (R : PacketRequest m n k b)
-      (hR : PrefixTailRequest p 0 R), TailUsesGuarded R →
-      ∀ (W : PacketRequest m n k b) (hW : (symbolDemand C p hp R).Refines W)
-      (ι : Type) (A : ControlledPacketTests F b W ι)
-      (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-      PacketLabelGrowth A E (symbolDemand C p hp R) K →
-        Nonempty (TailLabelBoundsOn (bandPart p 0 R) BA.atlas A E B
-          (fun a => expBackgroundEval C D p hp hp0 l next control BA R hR W hW (A.test a) (E a))) := by
-  intro BA R hR hG W hW ι A E B K hK
-  obtain ⟨LB, _⟩ := expBackgroundLabelBounds_with_source_controls_exists C D p hp hp0 l next control
-    BA R hR hG W hW ι A E B K hK
-  exact ⟨LB⟩
 
 end
 

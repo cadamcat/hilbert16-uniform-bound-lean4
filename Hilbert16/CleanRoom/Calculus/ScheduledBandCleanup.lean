@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedCleanup
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # The angle needed to delete negative children on one band
 
 Every canonical cutoff is positive. Its negative terms are therefore
@@ -26,7 +10,6 @@ when other bands acquire new terms or larger budgets.
 Source: `03-separation.tex:132–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -55,14 +38,6 @@ theorem analyticBandCeiling_retained (cap : TransitionRequest m → ℝ)
   have move := later_iff.mp later
   exact analyticBandCeiling_band cap Q O j fun t band =>
     ⟨fun mem => move.2.joined t mem (band.symm ▸ held), move.2.transitions t⟩
-
-theorem cleanupCeiling_retained (A : PacketTuple C s) (rate : Fin m → ℝ)
-    (later : LaterRequestExtension O Q)
-    (old : ∀ j ∈ O.retainedJoins, O.maximumJoinEpsilon j ≤ analyticBandCeiling (cleanupCeiling A rate) O j) :
-    ∀ j ∈ O.retainedJoins, Q.maximumJoinEpsilon j ≤ analyticBandCeiling (cleanupCeiling A rate) Q j := by
-  intro j hj
-  rw [analyticBandCeiling_retained _ later hj]
-  exact ((refines_iff.mp later.1).1.angle j).trans (old j hj)
 
 theorem clean_of_fixedChildren (H : RegularOperation A B)
     (family : ControlledPacketTests F b O ι) (e : Fin s)
@@ -99,9 +74,5 @@ theorem clean_of_fixedChildren (H : RegularOperation A B)
     (fun i => (family.test i).join_epsilon_guard t.band) (cleanupRateRoom_of_bandCeiling A ht angle)
   rw [read] at clean
   exact ⟨M, gate, positive, named, clean⟩
-
-#print axioms negativeTerms_eq
-#print axioms cleanupCeiling_retained
-#print axioms clean_of_fixedChildren
 
 end Hilbert16.CleanRoom.PositiveAnalytic

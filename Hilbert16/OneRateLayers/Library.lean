@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateLayerRetestableLibraryStatement
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveControlledFamilyEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.ChargeDescription
 import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ComplexPassage
 import Hilbert16.OneRateLayers.Dispersal
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 import Hilbert16.RawPackets.PrimitiveControlledFamilyEstimates
+import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateLayerRetestableLibraryStatement
 /-!
 # One-rate layer primitive libraries
 
@@ -68,7 +45,5 @@ theorem one_rate_layer_retestable_library_proof :
           exact Hilbert16.LocalElimination.PrimitiveSource.primitiveArrayControlledFamilyEstimates_of_origin
             (.layer X C hC A word) }
     every_column := fun m n k F b D A word => hsafe m n k F b D A word }⟩
-
-#print axioms Hilbert16.Blueprint.Packages.one_rate_layer_retestable_library_proof
 
 end Hilbert16.Blueprint.Packages

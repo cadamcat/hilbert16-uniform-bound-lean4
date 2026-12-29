@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonContinuationFamily
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.DifferentiatedBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanContinuation
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.SelectedFamilyFacts
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.StateContinuation
 /-! # Uniform continuation with canonical bounds and exact selected histories -/
 
 noncomputable section
@@ -152,32 +133,6 @@ theorem fittedFamily_continue_sidePower (C : RealFlagCoordinates F n b) (hm : 0 
     rw [hTTf]
     exact List.mem_append_right _ (List.mem_singleton.2 rfl)
   · exact hstartsAll.reindex index
-
-/-- A family with common later-order starts continues on its exact old paths
-and ordinary functions at every sufficiently large common shift.
-Source: 03-separation.tex:1211 to 1299. -/
-theorem fittedFamily_continue (C : RealFlagCoordinates F n b) (hm : 0 < m)
-    (E : FlagChartExtension C) {V : Set (Space k)} (hV : IsOpen V)
-    (hVsub : V ⊆ C.freeDomain) {R : PacketRequest m n k b}
-    (S : SelectedHistoryFamily (fittedAvailability C hm E hV hVsub) 2 R)
-    (R' : PacketRequest m n k b) (hr : LaterRequestExtension R R')
-    (hval : ∀ q sign j z, z ∈ ((S.family.test q).geometry.room sign j).domain →
-      (S.family.test q).ordinary.value z ∈ R'.ordinary.larger)
-    (hkeep : (initialChartFittedPlan C E hm hV hVsub R').working.ordinary = R'.ordinary)
-    (hstarts : ChartFamilyStarts E S.family.test) :
-    ∃ minShift : ℝ, 0 ≤ minShift ∧
-      (initialChartFittedPlan C E hm hV hVsub R').working.backstep ≤ R.backstep + minShift ∧
-      ∀ shift : ℝ, minShift ≤ shift →
-      ∃ S' : SelectedHistoryFamily (fittedAvailability C hm E hV hVsub) 2
-          (initialChartFittedPlan C E hm hV hVsub R').working,
-        S'.Exact ∧ S'.StartFloor ∧ S.Successor shift S' ∧ ExpressionsKept S.family S'.family ∧
-        (∃ t ∈ S'.family.threshold.comparisons, t.1 = RateExpression.sinceAnchor) ∧
-        UniformHorizontalPhase S'.family ∧ ChartFamilyStarts E S'.family.test := by
-  obtain ⟨ms, nonnegative, backstep, family⟩ :=
-    fittedFamily_continue_sidePower C hm E hV hVsub S R' hr hval hkeep hstarts
-  refine ⟨ms, nonnegative, backstep, fun shift sufficient => ?_⟩
-  obtain ⟨T, exactHistory, floor, next, kept, clock, phase, starts, _⟩ := family shift sufficient
-  exact ⟨T, exactHistory, floor, next, kept, clock, phase, starts⟩
 
 /-- Continue the same selected histories with angular domains contained in
 the corresponding old ones.

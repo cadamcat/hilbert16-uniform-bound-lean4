@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
 /-! # Bounded analytic coefficient corrections around compact baselines -/
 
 noncomputable section
@@ -93,9 +89,5 @@ theorem exists_coefficientRationalField (E : RealComplexStrongUnits U)
   change (coefficientRationalFunction E C (complexify x)).im = 0
   have h := congrArg Complex.im (coefficientRationalFunction_real E C x hx.2.1)
   simpa only [Complex.ofReal_im] using h
-
-#print axioms coefficientRationalFunction_analyticAt
-#print axioms coefficientRationalFunction_baseline_nonzero
-#print axioms exists_coefficientRationalField
 
 end Hilbert16.ScalarSubdivision

@@ -1,69 +1,20 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Atom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedRegime
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.FrameMaps.FiniteMapDomainPreparation
-import Hilbert16.FramePolynomial.FinitePayloadLibraryData
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadLawSupplier
-import Hilbert16.FramePolynomial.PayloadPacketOfData
-import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.MapRoomTransport
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.PolynomialRoomTransport
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.ProductData
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportDef
-import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.SourceAssembly
 import Hilbert16.RawPackets.ResidualMonomialLibraries
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalAtomicUniformSupplier
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationFrame.Tuple
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.ProductData
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.SourceAssembly
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.MapRoomTransport
 /-! # Uniform data on the exact retained source normalization
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:245–354,407–429;
 11-counting.tex:872–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.ResidualNormalization
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.CleanRoom Hilbert16.FramePolynomial
@@ -161,7 +112,5 @@ theorem normalizationSource_of_roomTransport_with_uniform_square
   change LiteralSeedRecipe Src maps context (L₂.recipe (Sum.inr e))
   rw [← context₂]
   exact retained (Sum.inr e)
-
-#print axioms normalizationSource_of_roomTransport_with_uniform_square
 
 end Hilbert16.RawPackets.ResidualNormalization

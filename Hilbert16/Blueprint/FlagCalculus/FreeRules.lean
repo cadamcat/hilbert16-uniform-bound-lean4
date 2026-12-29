@@ -1,7 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
+import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
+import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Uniform
+import Hilbert16.PackageProofs.PathEstimates.HorizontalPhase
+import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Shift
+import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
+import Hilbert16.PackageProofs.RetainedContours.Construction.StartRestrictedGeometry
+import Hilbert16.PackageProofs.RetainedContours.Construction.GoodUnique
+import Mathlib.Data.NNReal.Basic
 /-! # Free-node formulas independent of the selected path domain -/
 
 noncomputable section
@@ -26,9 +30,6 @@ def FlagSignature.SmallTuning {m k : ℕ} (F : FlagSignature m k) (t : ℝ) : Pr
 
 theorem FlagSignature.SmallTuning.le_one {m k : ℕ} {F : FlagSignature m k} {t : ℝ} (h : F.SmallTuning t) : t ≤ 1 :=
   h.1
-
-theorem FlagSignature.smallTuning_zero {m k : ℕ} (F : FlagSignature m k) : F.SmallTuning 0 :=
-  ⟨zero_le_one, fun _ _ h => by rw [mul_zero]; exact h.le⟩
 
 /-- Tunings tending to zero are eventually small. -/
 theorem FlagSignature.eventually_smallTuning {m k : ℕ} (F : FlagSignature m k) {α : Type*} {f : Filter α}

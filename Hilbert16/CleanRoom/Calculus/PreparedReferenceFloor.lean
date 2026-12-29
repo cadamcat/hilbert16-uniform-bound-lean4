@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedAdjacentFreeGap
-import Hilbert16.CleanRoom.Calculus.PreparedDependentOrdering
-import Hilbert16.CleanRoom.Calculus.PreparedDependentRelativeGap
 import Hilbert16.CleanRoom.Calculus.PreparedFreeBoundaryFloor
-import Hilbert16.CleanRoom.Calculus.PreparedNonadjacentGapBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRealLowerRate
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
+import Hilbert16.CleanRoom.Calculus.PreparedDependentRelativeGap
 import Hilbert16.CleanRoom.Calculus.PreparedSaturatedBoundary
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.PreparedNonadjacentGapBounds
 /-! # Common numerical floors on a prepared real flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -759,15 +746,5 @@ theorem controlledFamily_preparedExceptionalRateSources (anchors : PacketRegimeW
           let P := FreePath.withReferenceBackground (A.test a).path β smooth
           ∀ i j, j.val = i.val + 1 → PreparedExceptionalRateSource P i j t :=
   controlledFamily_preparedColumn_of_later anchors A hM (fun i => preparedExceptionalRateSource A i hM)
-
-#print axioms controlledFamily_preparedExceptionalRateSources
-#print axioms controlledFamily_preparedAdjacentGapScales
-#print axioms controlledFamily_preparedLeadingValues
-#print axioms controlledFamily_preparedDependentGap_exponential
-#print axioms controlledFamily_preparedReferenceFloor
-#print axioms controlledFamily_preparedAllFloors
-#print axioms controlledFamily_preparedRealDivergence
-#print axioms controlledFamily_preparedRelativeSpeed
-#print axioms controlledFamily_preparedGapLower
 
 end Hilbert16.CleanRoom

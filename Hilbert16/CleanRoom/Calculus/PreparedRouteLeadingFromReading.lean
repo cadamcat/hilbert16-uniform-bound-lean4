@@ -1,33 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.CleanRoom.Calculus.CanonicalPositive
-import Hilbert16.CleanRoom.Calculus.LeadingTargets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.CleanRoom.FormulaResult
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Tools.RetestFormalZeroUniqueness
+import Hilbert16.CleanRoom.BackgroundNeighborhood
+import Hilbert16.CleanRoom.Calculus.PreparedRouteStore
+import Hilbert16.CleanRoom.Calculus.PreparedRouteHistory
 import Hilbert16.CleanRoom.Tools.RetestSharedRealLeading
-import Hilbert16.CleanRoom.Tools.RetestSharedRealTargets
-import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
+import Hilbert16.CleanRoom.Calculus.RecordedCalculation
 import Hilbert16.EliminationNormalization.LeadingNormalization
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The leading normalization read from the actual prepared field -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -40,12 +22,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C Q : PacketCore Tag F n b}
-
-private theorem target_actual_real {R : PacketRequest m n k b} (T : PacketTargets Q R) (a : ℕ) :
-    T.actualValue a = Q.realFunction (T.point a) := by
-  unfold PacketTargets.actualValue
-  rw [RepresentativeAt.value_eq_of_eq (T.central a) (Q.realCentral _ (T.point_admissible a))
-    (T.lift_real a) rfl, Q.realFunction_identity]
 
 private theorem germ_from_coefficient_values (X : PacketCore Tag F n b) (ν : FlagExponent m) :
     ((fun t : Space n => (X.coefficient true (exponentCoordinates m ν)).value
@@ -181,19 +157,5 @@ theorem leading_shift_of_scaled_room (D : PacketData C) (E : PacketData Q)
   cases sign
   · exact pairQ.symm.trans (coeff.trans paired)
   · exact coeff
-
-/-- The leading normalization has first paired exponent zero on the
-common real room. Source: `05-elimination.tex:687–705`. -/
-theorem leading_zero_of_normalized_room (D : PacketData C) (E : PacketData Q)
-    (room : Q.realDomain ⊆ C.realDomain)
-    (scale : ∀ x ∈ Q.realDomain, C.realScaleFunction x = Q.realScaleFunction x)
-    (background : ∀ x ∈ Q.realDomain, C.realBackgroundFunction x = Q.realBackgroundFunction x)
-    (ν : FlagExponent m) (first : FirstPairedExponent C ν)
-    (normalized : ∀ x ∈ Q.realDomain, Q.realFunction x =
-      (Real.exp (∑ j, exponentCoordinates m ν j * Q.realScaleFunction x j) : ℂ) * C.realFunction x) :
-    FirstPairedExponent Q 0 ∧ ∀ sign, (Q.tree.array sign).coeff 0 = (C.tree.array sign).coeff ν := by
-  simpa only [sub_self] using leading_shift_of_scaled_room D E room scale background ν ν first normalized
-
-#print axioms leading_shift_of_scaled_room
 
 end Hilbert16.CleanRoom.Route

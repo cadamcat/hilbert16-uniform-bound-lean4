@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Selection of regular real roots in fixed state intervals -/
 
 noncomputable section
@@ -28,7 +26,5 @@ theorem selectedStateRoot_spec {n r : ℕ} (E : BoundedAnalyticField (n + r + 1)
       margin ≤ |stateFieldDerivative E ((y, X), selectedStateRoot E center radius margin y X)| :=
     Classical.epsilon_spec hroot
   exact ⟨h.2.1, h.2.2, abs_lt.mpr ⟨by linarith [h.1.1], by linarith [h.1.2]⟩⟩
-
-#print axioms selectedStateRoot_spec
 
 end Hilbert16.ScalarSubdivision

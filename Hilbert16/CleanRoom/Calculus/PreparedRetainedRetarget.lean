@@ -1,28 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceTransitions
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.AffineSourceTransitions
 import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.Retest.FormalArray
 /-! # Transport of selected preparation across a common plan -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -60,27 +40,5 @@ theorem PreparedRetainedReplyInputsWith.of_commonPlan
     exact ⟨paid.1, ready demand Q paid.2.1, paid.2.2⟩
   · rw [plan]
     exact equal
-
-/-- Transport a fit that depends only on the working request. -/
-theorem PreparedRetainedReplyInputsWith.of_commonPlan_unary
-    {Key : Type} {region : Key → Set (ComplexSpace n)} {fits : Key → PacketRequest m n k b → Prop}
-    (prepared : PreparedRetainedReplyInputsWith D S region (fun key _ working => fits key working))
-    (plan : D'.plan = D.plan)
-    (growth : D'.uniform_forward_anchors.growthBound = D.uniform_forward_anchors.growthBound)
-    (ready : ∀ R Q, S.ready R Q → S'.ready R Q) :
-    PreparedRetainedReplyInputsWith D' S' region (fun key _ working => fits key working) :=
-  prepared.of_commonPlan (fits := fun key _ working => fits key working) plan growth ready
-
-theorem PreparedRetainedReplyInputsByClass.of_commonPlan
-    (prepared : PreparedRetainedReplyInputsByClass D S)
-    (plan : D'.plan = D.plan)
-    (growth : D'.uniform_forward_anchors.growthBound = D.uniform_forward_anchors.growthBound)
-    (ready : ∀ R Q, S.ready R Q → S'.ready R Q) :
-    PreparedRetainedReplyInputsByClass D' S' :=
-  PreparedRetainedReplyInputsWith.of_commonPlan prepared plan growth ready
-
-#print axioms PreparedRetainedReplyInputsWith.of_commonPlan
-#print axioms PreparedRetainedReplyInputsWith.of_commonPlan_unary
-#print axioms PreparedRetainedReplyInputsByClass.of_commonPlan
 
 end Hilbert16.CleanRoom

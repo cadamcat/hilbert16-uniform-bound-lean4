@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledJetDefect
 import Hilbert16.CleanRoom.Calculus.ScheduledJetPrice
-import Hilbert16.CleanRoom.Calculus.ScheduledJetWeight
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.CleanRoom.Calculus.ScheduledSlabInput
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.RateDefects
 /-! # Uniform estimates for the weighted jet difference
 
 The jet and the centered logarithm use the source decomposition
@@ -28,7 +9,6 @@ fixed additional power of the retained scale.
 Source: `03-separation.tex:149–205,337–415,435–499`,
 `04-calculus.tex:407–489,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -94,7 +74,5 @@ theorem JetWeight.bandEstimates (W : JetWeight F node) (O : FlagPacketResponse A
   · intro i z below ready vertical
     obtain ⟨clock, rb, _⟩ := controls i z below ready
     exact W.vertical B retained hw label below clock rb vertical M0 (term _ _ _ z below.1)
-
-#print axioms JetWeight.bandEstimates
 
 end Hilbert16.CleanRoom.Route

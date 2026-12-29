@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.TaylorGerm
 /-!
 # The zero constant array
 -/

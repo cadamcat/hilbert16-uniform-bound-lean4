@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
 import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Restricting the length of a prepared interval
 Source: `02-flags.tex:288–322,502–508`; `04-calculus.tex:34–77`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -63,8 +51,5 @@ theorem PreparedBeforeData.RetainsFringe.smallerReserve {P : PreparedBeforeData 
   have kept := fringe i sign j here
   have usable : z ∈ usablePacketBand (A.test i) sign j := ⟨here.1, here.2.2⟩
   exact ⟨((P.smallerReserve small0 le).usable i sign j usable).1, kept.2⟩
-
-#print axioms PreparedBeforeData.smallerReserve
-#print axioms PreparedBeforeData.RetainsFringe.smallerReserve
 
 end Hilbert16.CleanRoom

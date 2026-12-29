@@ -1,38 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedLeafBridge
 import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ClockSlots
 import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ClockUnitFunctions
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ExponentialMonomial
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedFlag
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 noncomputable section
-
 
 namespace Hilbert16.MixedLayers.SeparatedFieldsLeaf
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.OneRateLayers
-
 
 private abbrev sa_coord := @(existing% Hilbert16.MixedLayers.mlb_sa_coord from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
 private abbrev sa_mul := @(existing% Hilbert16.MixedLayers.mlb_sa_mul from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
@@ -54,18 +26,6 @@ theorem unitL_formal (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν : 0
       (leafPresentation X ν hν).flagEvaluation (clockUnitL X.baseData (X.baseRooms.size ν))) *
         scaleInverse D (mixedLeadNode A) := by ring
     _ = _ := by rw [unitL_scale X ν hν]
-
-theorem unitH_formal (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν : 0 ≤ ν) :
-    (leafPresentation X ν hν).flagEvaluation (clockUnitH X.baseData c₀ (X.baseRooms.size ν)) =
-      formalDetuning A c₀ * scaleInverse D (mixedDetuningNode A c₀) := by
-  calc
-    _ = (formalScale D (mixedDetuningNode A c₀) * scaleInverse D (mixedDetuningNode A c₀)) *
-      (leafPresentation X ν hν).flagEvaluation (clockUnitH X.baseData c₀ (X.baseRooms.size ν)) := by
-      rw [formalScale_mul_scaleInverse, one_mul]
-    _ = (formalScale D (mixedDetuningNode A c₀) *
-      (leafPresentation X ν hν).flagEvaluation (clockUnitH X.baseData c₀ (X.baseRooms.size ν))) *
-        scaleInverse D (mixedDetuningNode A c₀) := by ring
-    _ = _ := by rw [unitH_scale X ν hν]
 
 theorem unitH_inverse_formal (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν : 0 ≤ ν) :
     Ring.inverse ((leafPresentation X ν hν).flagEvaluation

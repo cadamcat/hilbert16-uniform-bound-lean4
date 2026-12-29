@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.PowerAnnuli.Large.ProdStep
-import Hilbert16.PowerAnnuli.Short.StepFlow
 /-!
 # Product-step trims as maps of the logarithmic state
 

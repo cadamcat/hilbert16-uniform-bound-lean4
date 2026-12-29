@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.WeightedCurveJets
-import Hilbert16.ImplicitRoots.Frames
 /-! # Weighted mixed jets with a specified retained coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,8 +67,5 @@ theorem weightedMixedJet_le_marked (F : CoordFrame W ι)
   obtain ⟨e, support⟩ := supported c
   exact weightedFrame_apply_le_marked F _ _ weight marked e nonnegative
     (coordinates c) support (derivative c.length (c.length_pos positiveOrder) c.length_le)
-
-#print axioms weightedFrame_apply_le_marked
-#print axioms weightedMixedJet_le_marked
 
 end Hilbert16.CleanRoom

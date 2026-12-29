@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 import Hilbert16.ScalarSubdivision.CompactRationalNozeroFields
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 /-! # Nozero margins on compact ordinary-state families -/
 
 noncomputable section
@@ -73,8 +67,5 @@ theorem compact_state_profile_nonvanishing {n r : ℕ}
     fun q hq => hmargin _ ⟨q, hq, rfl⟩
   obtain ⟨δ, hδ, hbound⟩ := compact_state_profile_nozero_margin E hK hKD hc hm
   exact ⟨c / 2, δ, half_pos hc, hδ, hbound⟩
-
-#print axioms compact_state_profile_nozero_margin
-#print axioms compact_state_profile_nonvanishing
 
 end Hilbert16.ScalarSubdivision

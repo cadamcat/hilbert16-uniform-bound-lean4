@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffFringe
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffLog
-import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SecondaryCosine
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
 import Hilbert16.PackageProofs.SourceRatios.JoinDamping
 import Hilbert16.PackageProofs.SourceRatios.JoinEstimates
 import Hilbert16.PackageProofs.SourceRatios.ProxyLogarithms
-import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
 /-!
 Escape of the supported source costs against the positive proxy barrier:
 `U/x → ∞` uniformly on the supported sources of a fixed coupled calculation.

@@ -23,10 +23,6 @@ namespace ExpLin
 
 variable {X : Type*} {Λ f g : X → ℝ}
 
-theorem of_le (hΛ : ∀ x, 0 ≤ Λ x) {a : ℝ} (ha : 0 ≤ a) (h : ∀ x, f x ≤ Real.exp (a * Λ x)) :
-    ExpLin Λ f :=
-  ⟨a, ha, h⟩
-
 theorem mono (hfg : ∀ x, f x ≤ g x) (hg : ExpLin Λ g) : ExpLin Λ f := by
   obtain ⟨a, ha, h⟩ := hg
   exact ⟨a, ha, fun x => (hfg x).trans (h x)⟩
@@ -37,15 +33,6 @@ theorem const (hΛ : ∀ x, 1 ≤ Λ x) (c : ℝ) : ExpLin Λ (fun _ => c) := by
   have h2 := Real.add_one_le_exp (|c| * Λ x)
   have h3 := le_abs_self c
   linarith
-
-theorem self (hΛ : ∀ x, 0 ≤ Λ x) : ExpLin Λ Λ := by
-  refine ⟨1, zero_le_one, fun x => ?_⟩
-  rw [one_mul]
-  linarith [Real.add_one_le_exp (Λ x)]
-
-theorem exp_of_le (hΛ : ∀ x, 0 ≤ Λ x) {a : ℝ} (ha : 0 ≤ a) (h : ∀ x, g x ≤ a * Λ x) :
-    ExpLin Λ (fun x => Real.exp (g x)) :=
-  ⟨a, ha, fun x => Real.exp_le_exp.mpr (h x)⟩
 
 theorem mul (hΛ : ∀ x, 0 ≤ Λ x) (hf0 : ∀ x, 0 ≤ f x) (hf : ExpLin Λ f) (hg : ExpLin Λ g) :
     ExpLin Λ (fun x => f x * g x) := by
@@ -89,48 +76,6 @@ theorem list_sum {ι : Type*} (hΛ : ∀ x, 1 ≤ Λ x) (L : List ι) {f : ι �
   | cons i L ih =>
     simp only [List.map_cons, List.sum_cons]
     exact add hΛ (hf i List.mem_cons_self) (ih fun j hj => hf j (List.mem_cons_of_mem _ hj))
-
-theorem finset_sum {ι : Type*} (hΛ : ∀ x, 1 ≤ Λ x) (s : Finset ι) {f : ι → X → ℝ}
-    (hf : ∀ i ∈ s, ExpLin Λ (f i)) : ExpLin Λ (fun x => ∑ i ∈ s, f i x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using const hΛ 0
-  | insert a s ha ih =>
-    simp only [Finset.sum_insert ha]
-    exact add hΛ (hf a (Finset.mem_insert_self _ _))
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-/-- Restriction to a smaller set of situations. -/
-theorem comp {Y : Type*} (φ : Y → X) (hf : ExpLin Λ f) : ExpLin (Λ ∘ φ) (f ∘ φ) := by
-  obtain ⟨a, ha, h⟩ := hf
-  exact ⟨a, ha, fun y => h (φ y)⟩
-
-/-- A larger size keeps the bound. -/
-theorem size_mono {Λ' : X → ℝ} (hΛ : ∀ x, 0 ≤ Λ x) (hΛΛ' : ∀ x, Λ x ≤ Λ' x)
-    (hf : ExpLin Λ f) : ExpLin Λ' f := by
-  obtain ⟨a, ha, h⟩ := hf
-  exact ⟨a, ha, fun x => (h x).trans (Real.exp_le_exp.mpr
-    (mul_le_mul_of_nonneg_left (hΛΛ' x) ha))⟩
-
-/-- A size dominated by a multiple keeps the bound. -/
-theorem size_le_mul {Λ' : X → ℝ} {c : ℝ} (hc : 0 ≤ c) (hΛΛ' : ∀ x, Λ x ≤ c * Λ' x)
-    (hf : ExpLin Λ f) : ExpLin Λ' f := by
-  obtain ⟨a, ha, h⟩ := hf
-  refine ⟨a * c, mul_nonneg ha hc, fun x => (h x).trans (Real.exp_le_exp.mpr ?_)⟩
-  calc a * Λ x ≤ a * (c * Λ' x) := mul_le_mul_of_nonneg_left (hΛΛ' x) ha
-    _ = a * c * Λ' x := by ring
-
-/-- The logarithmic norm of an exponentially linear norm grows linearly. -/
-theorem logPlusNorm_le {v : X → ℂ} (hΛ : ∀ x, 0 ≤ Λ x) (hv : ExpLin Λ (fun x => ‖v x‖)) :
-    ∃ a : ℝ, 0 ≤ a ∧ ∀ x, logPlusNorm (v x) ≤ a * Λ x := by
-  obtain ⟨a, ha, h⟩ := hv
-  refine ⟨a, ha, fun x => ?_⟩
-  unfold logPlusNorm
-  have h1 : max 1 ‖v x‖ ≤ Real.exp (a * Λ x) :=
-    max_le (Real.one_le_exp (mul_nonneg ha (hΛ x))) (h x)
-  calc Real.log (max 1 ‖v x‖) ≤ Real.log (Real.exp (a * Λ x)) :=
-        Real.log_le_log (lt_of_lt_of_le zero_lt_one (le_max_left _ _)) h1
-    _ = a * Λ x := Real.log_exp _
 
 end ExpLin
 

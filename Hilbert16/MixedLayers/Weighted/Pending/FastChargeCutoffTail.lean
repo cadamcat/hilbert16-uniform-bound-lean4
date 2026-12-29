@@ -1,36 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleMargin
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartStateArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputCoordinate
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputDetuningSubstitution
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail.CauchyCoeff
 import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail.DiskMargin
 import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail.ExpLipschitz
 import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail.UnitCongr
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 /-!
 # Omitted charges of neighbouring cutoff charts
 
@@ -508,13 +480,11 @@ private theorem mixedStateComposition_add_const_of_open (Sp : MixedSpec)
   · intro hnot
     exact (hnot (Finset.HasAntidiagonal.mem_antidiagonal.mpr (add_zero α₀))).elim
 
-
 end CutoffCopied
 
 section CutoffWeighted
 
 variable {d : ℕ}
-
 
 /-- Convolution powers of a nonnegative array on multi-indices. -/
 private def cutoffPow (w : (Fin d →₀ ℕ) → ℝ≥0∞) : ℕ → (Fin d →₀ ℕ) → ℝ≥0∞
@@ -914,15 +884,6 @@ private theorem cutoff_summable_half_pow (d : ℕ) :
       rw [heq]
       obtain ⟨s, hs⟩ := hProd
       exact ((Equiv.hasSum_iff e.symm).mpr hs).summable
-
-private theorem cutoff_half_tsum (d : ℕ) :
-    (∑' α : Fin d →₀ ℕ, ENNReal.ofReal (1 / 2) ^ (∑ i, α i)) =
-      ENNReal.ofReal (∑' ν : Fin d → ℕ, (1 / 2 : ℝ) ^ additiveFastDegree ν) := by
-  rw [ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) (cutoff_summable_half_pow d),
-    cutoff_tsum_reindex]
-  refine tsum_congr fun α => ?_
-  rw [ENNReal.ofReal_pow (by norm_num)]
-  rfl
 
 end
 
@@ -2433,7 +2394,6 @@ private theorem cutoff_main {S : MixedSpec} (h : S.damped = true) (Φ : MixedFas
           linarith only [hR]
 
 end
-
 
 /-- Neighbouring cutoff charts at a point of the larger chart domain with pole margin `δ` and a pole-free detuning disk
 of the radius of the damping argument: their charge-`r` terms differ by `K (1 + ‖c‖ + δ⁻¹)^P ‖D‖^{⌊N/ω⌋ - 1}`, uniformly

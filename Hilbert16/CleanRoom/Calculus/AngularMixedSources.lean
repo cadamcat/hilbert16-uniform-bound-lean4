@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMixedDefectRate
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.Sources
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.PointEvents
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.RuleLoss
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.Supported
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
 /-! # The prescribed precision of mixed cutoff sources
 
 The source decompositions and their normalizations are fixed before
@@ -36,7 +8,6 @@ the supplied defect exponent.
 Source: 08-mixed.tex:1185–1222; 04-calculus.tex:455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -187,7 +158,5 @@ theorem MixedWeightedChart.eventualSources_of_defect_with_precision (X : MixedWe
     MixedWeightedChart.SourceFactory.input_dimension_positive F X.nodes_pos⟩
   exact MixedWeightedChart.SourceFactory.assemble_fixed_sources_with_precision X array harray R' T hrooms seed E' hE
     c (coordinateRule_real_derivative_ne c) c₀ P hc₀ hPpos H ready bound
-
-#print axioms MixedWeightedChart.eventualSources_of_defect_with_precision
 
 end Hilbert16.MixedLayers

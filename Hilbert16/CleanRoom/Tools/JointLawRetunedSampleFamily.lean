@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
 import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleTest
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
+import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
 /-! # A controlled native sample family at a shorter backstep -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -218,7 +206,5 @@ theorem controlledFamily_retuneForShorterBackstep (A : ControlledPacketTests F b
       realTaylor N (fun w => ((test i).ordinary.real_reference w j : ℂ)) u v‖ ≤ _
     rw [ordinary i]
     exact T.comparison i sign band j u v ((charts i sign band).1 point) ((cuts i) ▸ past)
-
-#print axioms controlledFamily_retuneForShorterBackstep
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinBumpDerivatives
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SmoothJetNorm
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Real independent jets of locally finite bin sums -/
 
 noncomputable section

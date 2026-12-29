@@ -1,7 +1,6 @@
 import Hilbert16.FlagPaths.TowerCompare
 /-! # Uniform exponential comparison along a leading chain -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -75,7 +74,5 @@ theorem initialBoundary_chain_bounds {a b : ℝ} (aPositive : 0 < a) (bNonnegati
         _ ≤ Real.exp fast / 2 := by
           rw [fastDouble]
           nlinarith only [mul_le_mul_of_nonneg_right fastExp (Real.exp_pos (fast / 2)).le]
-
-#print axioms initialBoundary_chain_bounds
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

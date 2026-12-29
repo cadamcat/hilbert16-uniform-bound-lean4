@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveABoundedClockReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveBoundedClockReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBoundedClockReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedClockReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.CallFreeConcrete
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableBoundedClockReduction
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveABoundedClockReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedClockReduction
 /-! # Bounded-clock reductions have no primitive call
 
 Each bounded original clock extends by an ordinary analytic operation.
@@ -21,7 +11,6 @@ The resulting rewriting has no call, so the concrete-plan obligation is
 vacuous. Source: 10-terminal.tex:973–1029; 11-counting.tex:772–789.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

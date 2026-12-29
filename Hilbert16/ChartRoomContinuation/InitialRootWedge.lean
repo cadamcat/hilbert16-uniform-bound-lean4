@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart3
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Side
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The short wedge across the real ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -95,7 +83,5 @@ theorem initialBand_unit_height_buffer
     div_le_div_of_nonneg_left (Real.exp_pos _).le (mul_pos (by norm_num) powerPositive)
       (mul_le_mul_of_nonneg_right (by linarith [T.Cg_ge.1]) powerPositive.le)
   exact ⟨retained, inward, (add_le_add_right decrease _).trans buffer⟩
-
-#print axioms initialBand_unit_height_buffer
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -161,6 +161,3 @@ theorem norm_le_of_holomorphic_correction_of_eventual_angles
     _ = C + 2 * E := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_le_of_real_locus_bound_of_eventual_angles
-#print axioms Hilbert16.Separation.norm_le_of_holomorphic_correction_of_eventual_angles

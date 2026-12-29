@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.FrameSampleRooms
 import Hilbert16.ChartRoomContinuation.SamplePreservingRootTailFamily
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.NestedChartContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # The selected sample rooms on the restricted root tails -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -105,7 +90,5 @@ theorem SelectedRooms.on_root_tails {R Q : PacketRequest m n k b}
   · intro i
     exact interpolatedMember_of_same_data (H.interpolated i).some (tail.path i)
       (congrArg OrdinaryTest.value (tail.ordinary i)) (tail.determination i)
-
-#print axioms SelectedRooms.on_root_tails
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

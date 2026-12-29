@@ -1,45 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.GermTransfer
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.MarkEvaluation
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
 import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.GermTransfer
 /-! # The sizes and the defects of a solved member on the bands
 
 At read sheets the solved member is evaluated beyond a threshold in the rates and gaps. On every band its raw functions and those of
@@ -47,7 +9,6 @@ its backgrounds lie below the exponential of a multiple of the size of the band,
 The defects of all of them lie below a multiple of the defects of the band, at half of the old precision.
 Source: `03-separation.tex:78–112,149–205`; `04-calculus.tex:46–77,90–158,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -103,25 +64,6 @@ theorem solved_background (sign : Bool) (j l : Fin m) : (solved).background sign
   congrArg ((G.atDepth sign j.castSucc).pullback G.erase) ((C.background_raw_identity sign j l).trans
     (labelRaw_kept (contextSymbols S) (C.backgroundAtlas l) true (fun _ => C.background_positive l) sign
       (x := ⟨j.castSucc, 0⟩) (Or.inr ⟨rfl, j, rfl⟩)).symm)
-
-/-- The backgrounds over read sheets on which the old backgrounds are bounded. Source: `04-calculus.tex:59–71,95–127,494–537`. -/
-theorem exists_flat_growth {c : ℝ} (c0 : 0 < c) (N : ℕ) : ∃ N', ∀ l sign (j : Fin m) (D' : Set ℂ) (input : ℂ → ComplexSpace (n + k))
-    (V : LiftedEvaluation ((solved).background sign j l) D' input) (z : ℂ), z ∈ D' → ∀ K mass : ℝ, 0 < K →
-      SheetRead (contextSymbols S) (C.backgroundAtlas l) true {.raw .main 0} N' c K K mass sign j.castSucc V.lift (input z) →
-        ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N → ‖V.jet w z‖ ≤ Real.exp (bandConstant N' K) := by
-  classical
-  choose N' bounds using fun x : Fin m × Bool × Fin m => kept_growth (G := G) (contextSymbols S) (C.backgroundAtlas x.1) true
-    (fun _ => C.background_positive x.1) c0 x.2.1 (x := ⟨x.2.2.castSucc, 0⟩) (Or.inr ⟨rfl, x.2.2, rfl⟩) N
-  refine ⟨Finset.univ.sup N', fun l sign j D' input V z hz K mass K0 read w hw => ?_⟩
-  have le : N' (l, sign, j) ≤ Finset.univ.sup N' := Finset.le_sup (Finset.mem_univ _)
-  have le' : (N' (l, sign, j) : ℝ) ≤ (Finset.univ.sup N' : ℕ) := by exact_mod_cast le
-  obtain ⟨far, hK, _⟩ := band_number (σ := 1) K0 le_rfl (Finset.univ.sup N')
-  rw [mul_one] at far hK
-  have up : Real.exp (bandConstant (Finset.univ.sup N') K / ((Finset.univ.sup N' : ℕ) + 1)) ≤
-      Real.exp (bandConstant (Finset.univ.sup N') K / (N' (l, sign, j) + 1)) :=
-    Real.exp_le_exp.mpr (div_le_div_of_nonneg_left (bandConstant_pos _ K0).le (by positivity) (by linarith))
-  exact bounds (l, sign, j) _ (solved_background D path C clean hC inside marks tag direction lists sign j l) D' input V z hz K K mass _
-    (read.mono subset_rfl le le_rfl le_rfl le_rfl) (le'.trans far) (hK.trans up) (hK.trans up) w hw
 
 /-- The backgrounds over read sheets of every order beyond one, on which the old backgrounds are bounded.
 Source: `04-calculus.tex:59–71,95–127,494–537`. -/
@@ -296,9 +238,5 @@ theorem exists_band_estimates {c : ℝ} (c0 : 0 < c) {Y Y' : Finset (Bool × Pac
     exact (flat l sign j _ _ V' z inV' K _ K0 flatRead w long).trans three
 
 end Core
-
-#print axioms exists_flat_growth
-#print axioms exists_flat_growth_ge
-#print axioms exists_band_estimates
 
 end Hilbert16.CleanRoom.Series

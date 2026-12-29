@@ -1,19 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.WordData.CyclicNext
-import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
-import Hilbert16.Blueprint.Matching.WordData.WordEndpointPair
 import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.MatchingSystems.LocalTarget
-import Hilbert16.MatchingSystems.WordGeometry
 /-!
 # Compilation of terminal letter systems into word matching systems
 
@@ -921,4 +908,3 @@ def compileWordMatchingSystem (hk : 2 ≤ k) : WordMatchingSystem where
 end LetterWordData
 
 end Hilbert16.MatchingWords
-

@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.BoundedSeedFamily
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RequestGrowth
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.StateContinuation
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.RequestGrowth
 /-! # Selected histories and retained-path availability on a bare chart -/
 
 noncomputable section

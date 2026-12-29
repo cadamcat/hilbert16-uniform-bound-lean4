@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.DefinableCoordinates
 import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.Statements
 /-!
 # Restricting definable scalar functions
 

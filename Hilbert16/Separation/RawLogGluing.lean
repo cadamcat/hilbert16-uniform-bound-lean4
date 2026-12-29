@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.RawLogDecay
-import Hilbert16.Separation.RawLogarithms
 import Hilbert16.Separation.RootLogarithms
 import Hilbert16.Separation.RootNarrowing
 /-!
@@ -189,12 +179,3 @@ theorem exists_fullRawLog_defect_decay (G : CoupledFamily A E p ell)
     ((rootClippedNarrowing (A.test i).geometry p).coupled_subset sign hz) hanchor hready
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.rootClipped_coupledDomain_eq_inter
-#print axioms Hilbert16.Separation.rootClipped_coupledDomain_isOpen
-#print axioms Hilbert16.Separation.rawLateralLog_eq_on_rootClipped_overlap
-#print axioms Hilbert16.Separation.contDiffOn_fullRawLog
-#print axioms Hilbert16.Separation.fullRawLog_on_piece
-#print axioms Hilbert16.Separation.fullRawLog_on_collar
-#print axioms Hilbert16.Separation.pathDefect_fullRawLog
-#print axioms Hilbert16.Separation.exists_fullRawLog_defect_decay

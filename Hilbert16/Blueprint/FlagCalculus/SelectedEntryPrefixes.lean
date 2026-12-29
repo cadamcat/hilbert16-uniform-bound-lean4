@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Entering prefixes of a selected path
 
@@ -14,8 +9,6 @@ these items restrict to a shorter prefix of the same path, and the request
 before the continuation already lists those prefixes.
 Source: 03-separation.tex:132–147,1065–1111,1207–1255.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -94,9 +87,5 @@ theorem HeldDemandsKept.of_items_subset {R Q : PacketRequest m n k b}
     fun _ _ t mem _ fresh => (fresh (transitions t mem)).elim, fun _ _ t mem _ => transitions t mem⟩
   entries := fun _ _ => ⟨fun _ mem fresh => (fresh (labels mem)).elim,
     fun u mem fresh => (fresh (uses u mem)).elim, fun t mem fresh => (fresh (transitions t mem)).elim⟩
-
-#print axioms PacketLabel.child_atDepth
-#print axioms HeldEntryPrefixes.of_selectedPath
-#print axioms HeldDemandsKept.of_items_subset
 
 end Hilbert16.Blueprint

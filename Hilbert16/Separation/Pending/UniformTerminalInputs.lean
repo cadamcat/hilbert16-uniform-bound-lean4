@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Pending.ForwardReadyClock
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.Pending.ReferenceBackstep
 import Hilbert16.Separation.Pending.UniformTerminalCutoff
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SourceEnvelopePackage
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Separation.Pending.ForwardReadyClock
 import Hilbert16.ZeroTargets.Pending.TerminalBarrierOfReady
 import Hilbert16.ZeroTargets.Pending.TerminalInputsBasic
-import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
-import Hilbert16.ZeroTargets.TerminalIsolation
-import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-!
 # Terminal source inputs of the late members with common constants
 
@@ -69,13 +42,6 @@ private theorem uniform_member_property {D : PacketData C} {ell : Space m}
     (hQ : Q (P.source.family.test q)) : Q (P.member q).test :=
   packetTest_property_of_request_heq (P.coupling.selection.request q)
     (P.coupling.selection.tests q) Q hQ
-
-private theorem uniform_family_property {D : PacketData C} {ell : Space m}
-    (P : UniformPrefixFamily D (packetLastBand C) ell) (q : ℕ)
-    (Q : ∀ {R : PacketRequest m n k b}, PacketTest F n b R → Prop)
-    (hQ : Q (P.member q).test) : Q (P.source.family.test q) :=
-  packetTest_property_of_request_heq (P.coupling.selection.request q).symm
-    (HEq.symm (P.coupling.selection.tests q)) Q hQ
 
 set_option maxHeartbeats 0 in
 /-- Terminal source inputs of the late members of a uniform terminal family with common bounds.

@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 /-!
 # Numerical factor bounds at packet sources
 
@@ -97,7 +88,6 @@ def FixedCrossLossEvent {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
       (∀ e ∈ U'.threshold.comparisons, e ∈ H.comparisons) →
       ∀ src : PacketSourceIndex U', NumericalCrossLossAt U D src H epsilon K weight))
 
-
 /-- A fixed linear numerical factor transport on fixed input and output
 witnesses. Its coefficients precede all later loss levels and constants;
 current join weights are retained. Source: 04-calculus.tex:407–429. -/
@@ -124,25 +114,5 @@ def NumericalCrossFactorTransport {Tag : Type} {m n k : ℕ} {F : FlagSignature 
     (∀ eta c : ℝ, 0 ≤ eta → 0 ≤ c → ∀ w i sign (j : Fin m) z,
       NumericalJoinLossFactorsAt U D eta c w i sign j z →
       NumericalJoinLossFactorsAt U' D' (kappa * eta) (kappa * c + c0) w i sign j z)
-
-/-- Cross losses at one fixed ordered pair, with the current join losses paid
-from the precision of the packet supplying the source. The weight and its
-reserve inequality precede every numerical loss cut.
-Source: 03-separation.tex:187–204; 04-calculus.tex:416–429. -/
-structure SourceCrossLossBounds {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C C' : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {ι : Type} {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)}
-    {E' : ∀ i, PacketEvaluation C' (A.test i)}
-    (B : SourceControlledPacketBounds A E) (B' : SourceControlledPacketBounds A E') where
-  joinWeight : ℝ
-  joinWeight_nonnegative : 0 ≤ joinWeight
-  join_precision_room : ∀ (src : PacketSourceIndex B'.toUniformPacketBounds) j,
-    src.term.mechanism.joinIndex = some j →
-      joinWeight * (A.test src.member).geometry.constant *
-          (A.test src.member).geometry.epsilon j ≤
-        B'.fixedSourceLossData.joinReserve * (src.term.precision * src.term.costLower)
-  event : FixedCrossLossEvent B.toUniformPacketBounds B.fixedSourceLossData
-    B'.toUniformPacketBounds joinWeight
 
 end Hilbert16.Blueprint

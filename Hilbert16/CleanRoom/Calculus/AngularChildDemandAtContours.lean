@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
 import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Finite demands of the child at its selected contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,12 +36,6 @@ theorem childRequestAtNamed_refines (C : PacketCore Tag F n b) (R : PacketReques
     · exact Finset.mem_union.mpr (Or.inl old)
     · exact Finset.mem_union.mpr (Or.inr (Finset.mem_union.mpr (Or.inl selected)))
   · exact (childRequestAt C R p ell a ε positive).refines_refl.2
-
-/-- The selected raw labels and transition budgets in the smaller
-request do not depend on the derivative core's formal remainder terms. -/
-theorem childRequestAtNamed_eq (C K : PacketCore Tag F n b) (R : PacketRequest m n k b)
-    (p : Fin m) (ell : Space m) (a ε : ℝ) (positive : 0 < ε) :
-    childRequestAtNamed C R p ell a ε positive = childRequestAtNamed K R p ell a ε positive := rfl
 
 theorem childRequestAtNamed_refinesExceptAngles {R W : PacketRequest m n k b}
     {p : Fin m} {ell : Space m} {a ε : ℝ} {positive : 0 < ε}
@@ -279,9 +255,5 @@ theorem working_child_request_facts_atNamedContours {D : PacketData C} {p : Fin 
       change j.val < p.val + 1
       change j.val < p.val at hbefore
       omega
-
-#print axioms childRequestAtNamed_refines
-#print axioms childRequestAtNamed_eq
-#print axioms working_child_request_facts_atNamedContours
 
 end Hilbert16.CleanRoom

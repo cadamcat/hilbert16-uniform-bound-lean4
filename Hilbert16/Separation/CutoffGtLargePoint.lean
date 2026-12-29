@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffGtCosines
 import Hilbert16.Separation.CutoffGtEngine
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 import Hilbert16.Separation.LargeSlopeCosines
 import Hilbert16.Separation.LargeSlopeLog
-import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.SourceWindows
 /-!
 Pointwise facts for cutoff sources whose leading child lies beyond the outer
 index, in the regime of a large leading child: the barrier is at most the
@@ -187,5 +168,3 @@ theorem exists_cutoff_gt_large_point (Q : CoupledQuantitativeControl G) (B : Cou
     (by linarith)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_cutoff_gt_large_point

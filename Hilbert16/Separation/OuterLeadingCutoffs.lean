@@ -1,24 +1,6 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.BarrierBounds
-import Hilbert16.Separation.BelowGoodRatio
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.BoundedWindowFacts
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.ProxyPhaseStrip
 import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.SourceGeometry
+import Hilbert16.Separation.BoundedWindowFacts
 /-!
 Cutoff sources whose leading child is the outer index. The selected large
 side weight absorbs the signed later coefficients, so the log-cost is at
@@ -558,6 +540,3 @@ theorem outer_side_expression_ge_buffer (Q : CoupledQuantitativeControl G) {δ T
     linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.dependent_log_ge_outer_side_expression
-#print axioms Hilbert16.Separation.packet_rate_near_own_band

@@ -1,18 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.UniformForwardData
+import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
+import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
+import Hilbert16.CleanRoom.Tools.JointLawResponseGeometryOrder
+import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
 import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawHighNativeCommonCut
 import Hilbert16.CleanRoom.Tools.JointLawSampleOccurrence
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Interpolation from an admitted native evaluation on the same inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

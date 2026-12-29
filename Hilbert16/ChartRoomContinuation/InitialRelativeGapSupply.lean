@@ -1,13 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
-import Hilbert16.ChartRoomContinuation.InitialDependentFreeRelativeGap
-import Hilbert16.ChartRoomContinuation.InitialDependentGapSpeed
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundarySupply
-import Hilbert16.FlagPaths.RealCalc
+import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
+import Hilbert16.ChartRoomContinuation.InitialDependentGapSpeed
+import Hilbert16.ChartRoomContinuation.InitialDependentFreeRelativeGap
 /-! # Common relative gap bounds for consecutive nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -97,7 +93,5 @@ theorem initialPath_relative_gaps_exists {m k : ℕ} {F : FlagSignature m k} (A 
       (fun s => ⟨allFloors _ ((le_max_right _ _).trans (references s).1) i, (references s).2⟩)
       (fun s t order => allFloors _ ((le_max_right _ _).trans (gaps s t order)) i) rateOne ordered
       backgrounds velocities (caps i h)
-
-#print axioms initialPath_relative_gaps_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

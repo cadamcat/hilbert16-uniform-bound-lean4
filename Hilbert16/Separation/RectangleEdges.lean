@@ -1,32 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.BoundedWeights
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.QuarterWeights
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.LargeSlopeCentral.ExponentialGap
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.PackageProofs.WideRectangleUpgrade.TransitionParameters
-import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.PaidFringeTransfer
-import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.StripWeight
 /-!
 Rectangle parameters with a positive target margin and a strict exponent
 gap on the full right edge. Central suppression pays that edge uniformly
@@ -192,8 +164,3 @@ theorem exists_proxy_coordinate_edge_weighted_bound
     exact (Real.exp_pos _).le
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_rectangle_weight_parameters
-#print axioms Hilbert16.Separation.exists_full_right_edge_weight_bound
-#print axioms Hilbert16.Separation.norm_mul_exp_le_one_of_weight_le
-#print axioms Hilbert16.Separation.exists_proxy_coordinate_edge_weighted_bound

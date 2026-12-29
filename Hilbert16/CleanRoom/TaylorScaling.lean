@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Hilbert16.CleanRoom.Multiplicity
 /-! # Scaling the ordinary Taylor polynomial at a derivative center -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -62,8 +60,5 @@ theorem scaled_sum_limit {m : ℕ} (hm : 1 < m) (c : ℕ → ℕ → ℝ) (h s :
   refine Tendsto.add (tendsto_finsetSum _ ?_) ((top.mul (step.pow m)).div_const _)
   intro i hi
   exact ((lower i (Finset.mem_range.mp hi)).mul (step.pow i)).div_const _
-
-#print axioms scaled_sum
-#print axioms scaled_sum_limit
 
 end Hilbert16.CleanRoom.VisibleCenter

@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.AuxiliaryBandRooms
 import Hilbert16.ChartRoomContinuation.AuxiliaryGeometry
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Rooms
 import Hilbert16.OneRateLayers.PathSupply.Pending.BandRoomCut
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # The chart-size upper cut of the auxiliary rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagContours.Setup
@@ -185,7 +174,5 @@ theorem exists_auxiliaryChartGeometry (hc : BandCompatible H T.S0) {S : ℝ} (hS
     have rate := (T.reg (hS.trans hu)).rate_pos' j
     rw [show 2 / P.rate j u = 2 * (1 / P.rate j u) by ring] at base
     linarith only [base, one_div_pos.mpr rate]
-
-#print axioms exists_auxiliaryChartGeometry
 
 end Hilbert16.FlagContours.Setup

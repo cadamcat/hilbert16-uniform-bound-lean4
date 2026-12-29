@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3BigRooms
 import Hilbert16.TerminalAnnuli.L3CellFacts
 import Hilbert16.TerminalAnnuli.L3CoverData
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
 /-!
 # Mixed rooms of small-slope cell specs at slope centers
 
@@ -247,7 +226,5 @@ theorem l3_m_cell_rooms (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
       (by show (1 / 4 : ℝ) < 1 / 3; norm_num)
       (by show 2 * (frameDelta F / 4 / 2) ≤ frameDelta F / 4; linarith)
   exact ⟨M1, M2, M, lib, h1, h2, hp1, hm1, hp2, hm2, hMi, hMp, hMs, hf1, hf2⟩
-
-#print axioms l3_m_cell_rooms
 
 end Hilbert16.TerminalAnnuli

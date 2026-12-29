@@ -1,35 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledLeadingDivision
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestZero
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The leading exponent and both leading germs after retesting -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -134,16 +108,5 @@ theorem AtPoint.monomial {x : Space (D.n + D.k)} (atPoint : p.AtPoint x)
     extendScaleCoefficient_sum]
   exact congrArg (fun t : ℝ => Real.exp (-t)) (Finset.sum_congr rfl fun j _ =>
     congrArg (exponentCoordinates E.m ν j * ·) (atPoint.scale j))
-
-/-- The selected monomial values agree on the same cofinal clock. -/
-theorem SameStage.monomial (same : p.SameStage sub compare) (ν : FlagExponent E.m) :
-    ∀ᶠ a in atTop, D.field.monomial (raiseExponent p.node ν) (D.anchors.point a) =
-      E.field.monomial ν (E.anchors.point (sub a)) := by
-  filter_upwards [same.germs, same.anchors] with a onRoom hit
-  rw [onRoom.self_of_nhds.monomial, hit]
-
-#print axioms SameStage.monomial
-#print axioms SameStage.normalized_coefficients
-#print axioms SameStage.leading
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

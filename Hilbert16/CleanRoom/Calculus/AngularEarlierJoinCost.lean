@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRectangleClockCases
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.SourceEscape
 /-! # The cost of earlier gluing sources
 
 A gluing source strictly below the preceding level has a growing
@@ -23,8 +6,6 @@ logarithmic gap from that level. On a common forward threshold its cost
 pays any fixed multiple of the preceding join cost.
 Source: `03-separation.tex:521–541,776–795,959–998`.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -165,8 +146,5 @@ theorem exists_joinSource_preceding_proxy_withOlderFactor_clockWithin
     exact (mul_le_mul_of_nonneg_left previous N0.le).trans (gains i j r z.re after (floorReady i z.re ready) before)
   · subst j
     simpa only [lt_irrefl, if_false, one_mul] using previous
-
-#print axioms exists_earlier_joinCost_arbitrary_clockWithin
-#print axioms exists_joinSource_preceding_proxy_withOlderFactor_clockWithin
 
 end Hilbert16.CleanRoom

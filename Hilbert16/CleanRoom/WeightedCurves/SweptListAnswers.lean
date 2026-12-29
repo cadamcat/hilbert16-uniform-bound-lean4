@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Finite answers with native short column windows
 
 An answered list carries its good-window estimates on the middle-third
@@ -25,7 +7,6 @@ width of the safe interval. A constant chart has these estimates on
 every real input.
 Source: `03-separation.tex:149–172`; `04-calculus.tex:101–127,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -64,7 +45,5 @@ theorem ListAnswers.shortWindows_of_empty (S : ListAnswers V L G) (empty : ∀ a
     rw [empty a]
     exact ⟨by simp only [GoodSweeps.sets_empty, mem_univ],
       fun j _ _ u _ _ => by simp only [GoodSweeps.sets_empty, mem_univ]⟩
-
-#print axioms ListAnswers.shortWindows_of_empty
 
 end Hilbert16.CleanRoom.JointGrowth

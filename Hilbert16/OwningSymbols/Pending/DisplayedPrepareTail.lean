@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedTail
 import Hilbert16.ExponentialMonomial.Pending.BackgroundTransitionUsesBackground
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-!
 # The displayed source request keeps guarded uses
 
@@ -111,7 +100,5 @@ theorem displayedPrepare_guarded (C : PacketCore Tag F n b) (γ : Space m)
         (u.owner.val + 1 = u.label.1.val ∧ u.region = .fringe) ∨ u.label.1.val = m
   intro u hu hnone
   exact displayedSourceUses_guarded F C γ scaleCoeff hR hu hnone
-
-#print axioms displayedPrepare_guarded
 
 end Hilbert16.OwningSymbols

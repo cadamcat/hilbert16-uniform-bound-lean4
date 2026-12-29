@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
 import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
 /-! # The later terms of the divisor at a good collar
 
 On the collar the analytic scales differ from the actual
@@ -15,7 +7,6 @@ determinations by at most one. Estimate the owning scale and
 all later scales at the same point of the same band.
 Source: `02-flags.tex:581–630`, `03-separation.tex:379–433,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -71,8 +62,5 @@ theorem SideGeometry.cost (sc : SideGeometry T p a S) (late : a < z.re)
   have small : (D.scale r z).re ≤ δ * V := (le_abs_self _).trans
     ((T.geometry.later_join_cost s p r z before hz).trans (mul_le_mul_of_nonneg_right accurate pos))
   linarith [near r before.le]
-
-#print axioms collarSide
-#print axioms SideGeometry.cost
 
 end Hilbert16.CleanRoom.Route

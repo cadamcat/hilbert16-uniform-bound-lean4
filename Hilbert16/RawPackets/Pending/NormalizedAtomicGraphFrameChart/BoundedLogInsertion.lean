@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.FreeNodeCounts
-import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.FlagSequences.LogarithmInsertion
-import Hilbert16.FlagSequences.RelationReplacement
-import Hilbert16.FlagSequences.ScalarElimination
-import Hilbert16.PackageProofs.FiniteSaturation.ExactTransport
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 /-! # Ordinary logarithmic residuals with their coordinate projection -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences

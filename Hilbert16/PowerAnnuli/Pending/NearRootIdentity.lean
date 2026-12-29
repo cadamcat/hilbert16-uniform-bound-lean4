@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.ScalarSubdivision.StateScalingGeometry
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The scalar identity of the near-root box
 

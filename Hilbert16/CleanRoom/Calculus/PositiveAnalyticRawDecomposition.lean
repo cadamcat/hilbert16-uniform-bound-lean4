@@ -1,36 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCoefBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawSourceTools
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceFamilies
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberLosses
 /-! # The source decomposition of an output raw on one test
 
 On a test of the weakened family, the defect of a requested output raw at a requested word is the
@@ -42,7 +11,6 @@ of their precisions and their prefactors times one fixed factor, and are nonzero
 points of the members' sources.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:101–127,245–285,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -177,16 +145,6 @@ def MemberSourceOf (i : ι) (sign : Bool) (j : Fin m) {Hth : RateThreshold m}
           Real.exp c ∧
       ∀ z, src.value z ≠ 0 → z ∈ (⟨i, sign, j, atom, hreq, word', hw', dir', r⟩ :
         PacketSourceIndex (J.member e).toUniformPacketBounds).active
-
-theorem memberSourceOf_strengthen (i : ι) (sign : Bool) (j : Fin m) {H₀ H₁ : RateThreshold m}
-    (hReady : ∀ u, H₁.Ready ((fam.weaken h htay).test i).path u →
-      H₀.Ready ((fam.weaken h htay).test i).path u)
-    {src : PacketSource (Out i) sign j H₀} {lam c : ℝ}
-    (hs : MemberSourceOf H rm h htay fam E Em window ready covers J i sign j src lam c) :
-    MemberSourceOf H rm h htay fam E Em window ready covers J i sign j
-      (sourceStrengthen hReady src) lam c := by
-  obtain ⟨e, atom, hreq, w', hw', d', r, h1, h2, h3, h4, h5, h6⟩ := hs
-  exact ⟨e, atom, hreq, w', hw', d', r, h1, h2, h3, h4, h5, h6⟩
 
 variable {Hw : RateThreshold m} (W : ZeroPrefixWindow H fam Em Hw (R.derivatives.sup List.length))
   (hwords : ∀ w : List (ComplexDerivativeSlot (n + k)),
@@ -448,7 +406,5 @@ theorem output_raw_decomposition (sign : Bool) (j : Fin m) (α : Space j.val)
           (letter_mem_sourcePrefixes A sign j.castSucc α p q') hzP, hv'⟩
 
 end Output
-
-#print axioms output_raw_decomposition
 
 end Hilbert16.CleanRoom.PositiveAnalytic

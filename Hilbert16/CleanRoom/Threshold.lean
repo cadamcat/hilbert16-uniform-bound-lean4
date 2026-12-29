@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
 import Hilbert16.CleanRoom.Recursion
 /-! # The two numerical alternatives for a deferred floor -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -27,10 +25,6 @@ theorem Visible.reindex (h : Visible δ v) (s : ℕ → ℕ) (hs : StrictMono s)
     Visible (alongFloor δ s hs) (v ∘ s) := by
   obtain ⟨N,pos,bound⟩ := h
   exact ⟨N, pos, hs.tendsto_atTop.eventually bound⟩
-
-theorem negligible_reindex (h : FloorNegligible δ v) (s : ℕ → ℕ) (hs : StrictMono s) :
-    FloorNegligible (alongFloor δ s hs) (v ∘ s) :=
-  fun N => hs.tendsto_atTop.eventually (h N)
 
 /-- If no tail is negligible, some fixed floor power witnesses
 visibility throughout a selected subsequence. -/
@@ -61,8 +55,5 @@ theorem Visible.not_negligible (visible : Visible δ v) : ¬ FloorNegligible δ 
 theorem Visible.nonzero (h : Visible δ v) : ∀ᶠ i in atTop, v i ≠ 0 := by
   obtain ⟨K,_,hl⟩ := h
   exact hl.mono fun i hi => abs_pos.mp ((pow_pos (δ.positive i) K).trans_le hi)
-
-#print axioms floor_alternative
-#print axioms Visible.not_negligible
 
 end Hilbert16.CleanRoom

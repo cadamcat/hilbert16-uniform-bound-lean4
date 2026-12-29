@@ -40,6 +40,4 @@ theorem analytic_inverse_at (f : E → F) (c : E) (hf : AnalyticAt 𝕜 f c)
   · exact R.eventually_left_inverse hc
   · exact R.eventually_right_inverse' hc
 
-#print axioms analytic_inverse_at
-
 end Hilbert16.TerminalModels

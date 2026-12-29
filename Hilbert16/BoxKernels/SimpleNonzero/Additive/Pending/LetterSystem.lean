@@ -1,36 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Spec
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.BoxKernels.SimpleZero.MixTerminal
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortTower
 noncomputable section
 
 namespace Hilbert16.BoxKernels
@@ -1395,18 +1366,6 @@ private theorem addSysGraphBasePoint_eq (lib : RetestablePrimitiveLibrary
   have hv : addSysGraphV G L0 i j lib xp e = (0 : Space 0) := Subsingleton.elim _ _
   rw [hv]
   rfl
-
-private theorem addSysGraphPoint_eq (lib : RetestablePrimitiveLibrary
-    (.additiveA (nonzeroAddSpec Fm hlam G.σ G.hσ G.ω0 G.hω0) G.M.certificate))
-    (xp : Space (lpDim L0 N.profiles.count N.factor.ordinaryCount)) (e : Space 4) :
-    addSysGraphPoint G L0 i j lib xp e =
-      tgPt L0 i j (lpDim L0 N.profiles.count N.factor.ordinaryCount) 0 (addSysNA N)
-        xp e
-        (tgBI L0 i (lpι L0 N.profiles.count N.factor.ordinaryCount) (Fin.append xp e))
-        (tgBJ L0 j (lpι L0 N.profiles.count N.factor.ordinaryCount) (Fin.append xp e))
-        (tgLgv L0 i j (boxTie L0 i j true) (lpι L0 N.profiles.count N.factor.ordinaryCount)
-          (Fin.append xp e)) (addSysGraphV G L0 i j lib xp e)
-        (addSysGraphW G L0 i j lib xp e) := rfl
 
 private def addSysInput (lib : RetestablePrimitiveLibrary
     (.additiveA (nonzeroAddSpec Fm hlam G.σ G.hσ G.ω0 G.hω0) G.M.certificate)) :

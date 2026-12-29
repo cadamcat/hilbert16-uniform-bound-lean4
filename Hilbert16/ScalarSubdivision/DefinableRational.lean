@@ -1,8 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableComposition
 import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Rational operations and extension of definable functions -/
 
 noncomputable section
@@ -73,8 +70,5 @@ theorem globallySubanalyticOn_indicator (hf : GloballySubanalyticOn B f) :
     (Fin.init q ∈ B ∧ q (Fin.last n) = f (Fin.init q)) ∨
       (Fin.init q ∉ B ∧ MvPolynomial.eval q (MvPolynomial.X (Fin.last n)) = 0)
   by_cases hb : Fin.init q ∈ B <;> simp [hb]
-
-#print axioms globallySubanalyticOn_div
-#print axioms globallySubanalyticOn_indicator
 
 end Hilbert16.ScalarSubdivision

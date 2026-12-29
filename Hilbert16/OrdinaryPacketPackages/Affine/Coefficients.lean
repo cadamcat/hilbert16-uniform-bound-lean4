@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Defects
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
 import Hilbert16.OrdinaryPacketPackages.Affine.Formulas
-import Hilbert16.OrdinaryPacketPackages.Affine.Growth
-import Hilbert16.OrdinaryPacketPackages.Affine.Jets
-import Hilbert16.OrdinaryPacketPackages.Affine.Sources
 /-!
 # Coefficient bounds and absorbed growth under an affine change
 

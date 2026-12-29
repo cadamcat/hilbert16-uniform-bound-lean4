@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-!
 # The entering speed of a band along a path that follows the free-node rules
 -/
@@ -134,11 +129,6 @@ private theorem freeRulesAuxPolyGrowth (K M : ℝ) (hK : 0 ≤ K) (hM : 0 ≤ M)
     mul_le_mul hxK hpow (pow_nonneg hbase0 pw) (mul_nonneg (by linarith) hexpos.le)
   calc x * (1 + Real.log x) ^ pw ≤ ((K + M + 1) * Real.exp f) * ((1 + L) ^ pw * (1 + f) ^ pw) := hxpow
     _ = (K + M + 1) * (1 + L) ^ pw * Real.exp f * (1 + f) ^ pw := by ring
-
-/-- Iterates of the exponential are positive after the first step. -/
-private theorem freeRulesAuxExpIterPos (n : ℕ) (y : ℝ) : 0 < Real.exp^[n + 1] y := by
-  rw [Function.iterate_succ_apply']
-  exact Real.exp_pos _
 
 /-- The exponential iterate undoes the logarithm iterate on positive values. -/
 private theorem freeRulesAuxExpIterLog (n : ℕ) (x : ℝ) (hx : ∀ k, k ≤ n → 0 < Real.log^[k] x) :

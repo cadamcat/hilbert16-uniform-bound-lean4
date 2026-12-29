@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.KeptRoomPoints
-import Hilbert16.CleanRoom.Calculus.PositiveCaseRooms
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedInputs
 import Hilbert16.CleanRoom.Calculus.PositiveCertifiedSource
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePremise
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
+import Hilbert16.CleanRoom.Calculus.PositiveCaseRooms
 import Hilbert16.CleanRoom.Calculus.PositivePointAbove
 import Hilbert16.CleanRoom.Calculus.PositiveReadPlace
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveSideClear
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.FlagContours.Slice
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # The leaves placed at one point of a member, read through one certified test
 
 At a point `z` of band `j` of a member, one certified test `T` carries the input, the lifts, the rates and the reference
@@ -45,7 +18,6 @@ contour plus collar of band `j - 1` of the next test of a leaf of a first set: i
 is placed at band `j - 1` (`CoreConfiguration.placed_of_quarter`).
 Source: `03-separation.tex:44–50,78–112,244–251,1065–1147,1211–1299,1409–1427`; `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -513,12 +485,5 @@ theorem CoreConfiguration.placed_of_quarter (c : CoreConfiguration D continuatio
     liftX.trans (funext fun s => funext fun l => (c.O.lifts i₀ s l).symm), window,
     rawDom i (Or.inr hij) (terminal_belowSide_of_narrowing I' hip₂.le roomN
       (by linarith [(I'.narrowing.geometry.room sign i).collar_positive z.re roomN.1])), clear⟩, place⟩
-
-#print axioms CertifiedPointAt.side_clause
-#print axioms rateGapLevelThreshold_ready_of_at
-#print axioms source_room_of_root
-#print axioms CoreConfiguration.placed_of_above
-#print axioms CoreConfiguration.fringe_of_below
-#print axioms CoreConfiguration.placed_of_quarter
 
 end Hilbert16.CleanRoom

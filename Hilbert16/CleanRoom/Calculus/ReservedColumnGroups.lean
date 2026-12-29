@@ -1,62 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
 import Hilbert16.CleanRoom.Calculus.EarlierSolvedColumnFamilyReply
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.MemberColumnDemands
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.QuietSheetColumn
 import Hilbert16.CleanRoom.Calculus.ReservedEnteringColumnReads
-import Hilbert16.CleanRoom.Calculus.RootCore
-import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
 import Hilbert16.CleanRoom.Calculus.SolvedColumnGroups
-import Hilbert16.CleanRoom.Calculus.SolvedColumnMarks
-import Hilbert16.CleanRoom.Calculus.SolvedLabelGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedPoints
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The prepared old reply at the paired sheet columns
 Source: `03-separation.tex:91–124,149–172`; `04-calculus.tex:42–77,101–127,795–855,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -208,7 +159,6 @@ theorem exists_column_groups_withEarlier
   by_cases eq : (X.point i).re = column i
   · exact mono i (dominates none) (read none i eq (ready atI none) good')
   · exact mono i (dominates _) (read (some (prev i)) i ⟨rfl, eq⟩ (ready atI _) good')
-
 
 /-- All the rejoined column groups use the same earlier family to
 pay the sweep order and reply at the selected old working request. -/
@@ -384,66 +334,5 @@ theorem exists_quiet_reads_of_column_groups_reserved_withEarlier (on : law.On a 
   by_cases eq : (X.point i).re = column i
   · exact (read none i eq (ready atI none) good' s).mono (below i) (dominates none)
   · exact (read (some (prev i)) i ⟨rfl, eq⟩ (ready atI _) good' s).mono (below i) (dominates _)
-
-
-/-- Split the paired reads by the predecessor of their entering
-window and take the common price of the actual old replies. -/
-theorem exists_quiet_reads_of_column_groups_reserved (on : law.On a univ)
-    (native : WindowSheetService G V mark branch J ρ (law.working a).controls A (d + 1))
-    (erased : ∀ φ sign j, G.erase (mark φ sign j) = V.mark φ sign j)
-    {reserve : ℝ} (nonnegative : 0 ≤ reserve)
-    (fit : (law.working a).controls.Refines (reserveRequest law a nonnegative))
-    (reserved : WindowFrameServing V.chart V.mark V.power (reserveRequest law a nonnegative) X)
-    (before : ∀ i, (reserved.actual.test i).workingAnchor - (law.working a).controls.backstep < (X.point i).re)
-    (carriedLong : V.carrier.Carries reserved.actual)
-    (oldReply : ∀ {ν : Type} (E : ControlledPacketTests F (Fin.append b u) (reserveRequest law a nonnegative) ν),
-      E.InAngularRooms → V.carrier.Carries E → law.RepliesOnTrials a (E.weaken fit rfl))
-    (shape : LeftSlack.BlockShape F) (floorLong : FloorAfterStarts reserved.actual)
-    {δ : ℝ} (δ0 : 0 < δ)
-    (jet : (law.good a).sweeps.order ≤ (law.working a).controls.jetOrder)
-    (taylor : (law.good a).sweeps.order ≤ (law.working a).controls.taylorOrder)
-    (box : X.box ⊆ (law.good a).sweeps.near)
-    (equation : Fin q → Fin v) (atlas : ∀ r, (old (equation r)).core.toPacketAtlas = (P.equation r).toPacketAtlas)
-    (contextRoom : ProductRoom S.context) (context : (old ctx).core = contextRoom.core)
-    (request : MemberColumnDemands (S := S) old (law.working a) g e ctx equation clean t d)
-    (source : κ → ι) (paths : ∀ i, (A'.test i).path = (A.test (source i)).path)
-    (column : κ → ℝ) {Hp : RateThreshold m} (commonPrior : CommonFar A Hp) {K p : ℝ} (K0 : 0 ≤ K)
-    (prior : ∀ s, BandsRead (memberAtlas (rootCore (old e).core) s) (memberClean clean s) A
-      (fun i => mark (A.test i).path.freeLog) t d Hp c K (bandSize A K) (bandMass A K p))
-    {span : ℝ} (startLong : ∀ i, (reserved.actual.test i).geometry.commonStart = (X.point i).re - (span + reserve))
-    (long : 3 * (law.working a).controls.safeIntervalLength + 9 < span)
-    (sides : ∀ i, (A.test (source i)).geometry.sidePower ≤ V.power)
-    (angles : Fin m → ℝ) (positiveAngle : ∀ j, 0 < angles j)
-    (setAngle : ∀ i j, (A.test (source i)).geometry.epsilon j = angles j)
-    (ceilings : ∀ j, 4 * angles j ≤ (law.working a).controls.maximumJoinEpsilon j)
-    (windowConstant : Q.collarWindowConstant ≤ (law.working a).controls.collarWindowConstant)
-    (past : ∀ i, (A.test (source i)).geometry.commonStart < column i)
-    (distance : ∀ i, |column i - (X.point i).re| ≤ (law.working a).controls.safeIntervalLength ∧
-      |column i - (X.point i).re| ≤ 1)
-    (sameColumn : ∀ i, X.tests.reference i (column i) = compositeOldReference (A'.test i) branch (column i))
-    (background : ∀ i, (reserved.actual.test i).path.referenceBackground (column i) =
-      (A.test (source i)).path.referenceBackground (column i))
-    (positive : ∀ i, 0 < (X.band i).val)
-    (free : ∀ i, (⟨(X.band i).val - 1, by omega⟩ : Fin m) ∈ range F.freeNode)
-    (below : ∀ i, X.point i ∈ ((A.test (source i)).geometry.room (X.sign i) (X.band i)).belowSide)
-    (point : ∀ i, ColumnPoint (A.test (source i)) (column i) (X.sign i) (X.band i) (X.point i))
-    (sheet : ∀ i, MarkedColumnSheet native (source i) (X.sign i) (X.band i) (X.point i))
-    (input : ∀ i, X.input i = (G.atDepth (X.sign i) (X.band i).castSucc).graphInput (sheet i).sheet.representative
-      ((A.test (source i)).input (X.point i))) :
-    ∃ (H : RateThreshold m) (price : ℝ), CommonFar A' H ∧ 0 < price ∧
-      ∀ i, H.Ready (A'.test i).path (X.point i).re →
-        realOrdinaryGraphInput (packetRealSourcePath (A'.test i) (column i)) (branch (packetRealSourcePath (A'.test i) (column i))) ∈
-          (law.good a).sets δ none →
-        ∀ s, QuietReadAt (memberAtlas (rootCore (old e).core) s) (memberClean clean s) (A.test (source i))
-          (mark (A.test (source i)).path.freeLog) t d c price (X.sign i) (X.band i) (X.point i) :=
-  exists_quiet_reads_of_column_groups_reserved_withEarlier law on native erased nonnegative fit reserved before carriedLong
-    oldReply shape floorLong δ0 reserved.actual (fun _ => rfl) (fun _ => le_rfl) jet taylor
-    (fun i => (carriedLong.tuned i).tuned) box equation atlas contextRoom context request source paths column commonPrior
-    K0 prior startLong long sides angles positiveAngle setAngle ceilings windowConstant past distance sameColumn background
-    positive free below point sheet input
-
-#print axioms exists_column_groups_withEarlier
-#print axioms exists_quiet_reads_of_column_groups_reserved_withEarlier
-#print axioms exists_quiet_reads_of_column_groups_reserved
 
 end Hilbert16.CleanRoom.Series

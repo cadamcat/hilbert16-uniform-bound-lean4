@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Hilbert16.TerminalModels.StateEuler
 /-! # Joint analytic division by a state coordinate -/
 
@@ -39,7 +38,5 @@ theorem analytic_state_factor (f : (Fin n → 𝕜) → 𝕜) (j : Fin n)
     (Fin n → 𝕜) →L[𝕜] 𝕜) : (Fin n → 𝕜) → 𝕜) * u) 0 (Pi.single j 1)
   rw [hd.fderiv]
   simp [ContinuousLinearMap.smul_apply, u]
-
-#print axioms analytic_state_factor
 
 end Hilbert16.TerminalModels

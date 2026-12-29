@@ -1,29 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinRangeContainment
+import Hilbert16.MixedLayers.Weighted.Raw
+import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.PointwiseBound
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.ChartInputs
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.Evaluation
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.NeighbourJets
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.PointwiseBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedJetIdentity
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Weighted defects at an input in three active bins -/
 
 noncomputable section

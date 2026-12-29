@@ -3,7 +3,6 @@ import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedM
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedSlopeCone
 /-! # Divergent affine margins for independent undamped clock cones -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

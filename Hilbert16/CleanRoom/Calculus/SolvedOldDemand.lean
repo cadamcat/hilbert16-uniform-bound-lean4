@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledParentReservations
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBandPaid
 import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.Retest.PrefixSupport
 /-! # The old demand of a solved member
 
 The old items of a new member are those of the member itself and those of each of its items. At the old members they are asked as
@@ -29,7 +13,6 @@ node, and the symbols at the context member as given. The old demand of finitely
 derivatives up to a length.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306,356–402,494–537,1009–1093`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -471,11 +454,5 @@ theorem back_uses_asked (l : Fin m) (sign : Bool) (j : Fin m) (α : Space j.val)
   exact (hIn e).uses _ (uses_background_of_eq symbols C clean e equation ctx symbolSet β rfl _ (mem_backgroundUses hoT read))
 
 end Asks
-
-#print axioms MemberKept.ofOld
-#print axioms MemberKept.holds_request
-#print axioms main_labels_asked
-#print axioms equation_labels_asked
-#print axioms back_uses_asked
 
 end Hilbert16.CleanRoom.Series

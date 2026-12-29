@@ -1,22 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.Extensions
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.LocalElimination.Source.ParentChamberRoom
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineLinearForms
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRealChart
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.NormalizedChambers
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # The forward chamber of a normalized terminal graph -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -86,43 +75,5 @@ theorem normalizedGraph_maximalChamber_with_forwardFreeSet
       retainedAffineMap_linear_affine D E C dependent logs (callChamberLinear (N.calls i.1) i.2)
     exact forwardFreeSet_of_maximalChamber C radius ordinary positive f lower affine
       (tail.mono fun _ hq => hq.2)
-
-/-- Read the selected chamber law on any core of that same room. -/
-theorem normalizedGraph_maximalChamber
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    (N : NormalizedTerminalAtomicGraph G sequence)
-    (D : LinearFlagReduction (terminalGraphSequence N.graph)) (E : RetainingExtension D.flag)
-    (C : RealFlagCoordinates E.signature E.ordinaryCount E.flag.ordinaryLimit)
-    (full : C.freeDomain = positiveFreeDomain E.freeCount)
-    (dependent : ∀ i, E.oldNode i ∉ range E.signature.freeNode)
-    (logs : ∀ i j, E.signature.coefficient (E.oldNode i) j ≠ 0 →
-      j ∉ range E.signature.freeNode)
-    (hit : ∀ q, retainedAffineMap D E C (C.reference q) =
-      terminalGraphSequence N.graph (D.subsequence (E.subsequence q)))
-    (ordinaryRoom : Set (Space E.ordinaryCount)) (openRoom : IsOpen ordinaryRoom)
-    (memRoom : E.flag.ordinaryLimit ∈ ordinaryRoom) :
-    ∃ r : ℝ, 0 < r ∧
-      Metric.closedBall E.flag.ordinaryLimit r ⊆ C.ordinaryDomain ∩ ordinaryRoom ∧
-      ∃ U : Set (Space E.freeCount), IsOpen U ∧ U ⊆ C.freeDomain ∧
-        (∀ᶠ q in atTop,
-          (fun j => C.reference q (Fin.castAdd E.freeCount j)) ∈ Metric.ball E.flag.ordinaryLimit r ∧
-          (fun j => C.reference q (Fin.natAdd E.ordinaryCount j)) ∈ U) ∧
-        (∀ t ∈ Metric.closedBall E.flag.ordinaryLimit r, ∀ s ∈ U, ∀ j,
-          ∀ i : Fin (callChamberCount (N.calls j)),
-            callChamberLower (N.calls j) i <
-              callChamberLinear (N.calls j) i (retainedAffineMap D E C (Fin.append t s))) ∧
-        ∀ {Tag : Type} (K : PacketCore Tag E.signature E.ordinaryCount E.flag.ordinaryLimit),
-          K.freeDomain = U → RootForwardFreeRoom K := by
-  obtain ⟨r, pos, inside, U, openU, subsetU, tail, chambers, forward⟩ :=
-    normalizedGraph_maximalChamber_with_forwardFreeSet N D E C full dependent logs hit
-      ordinaryRoom openRoom memRoom
-  refine ⟨r, pos, inside, U, openU, subsetU, tail, chambers, ?_⟩
-  intro Tag K room
-  change ForwardFreeSet _ _ K.freeDomain
-  rwa [room]
-
-#print axioms normalizedGraph_maximalChamber_with_forwardFreeSet
-#print axioms normalizedGraph_maximalChamber
 
 end Hilbert16.LocalElimination

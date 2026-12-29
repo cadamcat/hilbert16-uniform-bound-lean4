@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawReplyAnchorClock
 /-! # A common anchor shift beyond a selected reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,8 +53,5 @@ theorem FlagPacketResponse.uniformClockFreeThresholds (O : FlagPacketResponse A 
   have earlier := sub_le_sub_right (FlagPacketResponse.workingAnchor_le_of_domain O q) backstep
   exact (PacketTest.SameInputs.ready_iff (O.same_inputs q) cut u).mpr
     (ready q late u (earlier.trans past))
-
-#print axioms ResponseAtTargets.exists_common_reply_shift
-#print axioms FlagPacketResponse.uniformClockFreeThresholds
 
 end Hilbert16.CleanRoom

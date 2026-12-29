@@ -1,35 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
 import Hilbert16.CleanRoom.Calculus.ArrayLeading
-import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.FormalRules
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
 import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.GraphArrays
-import Hilbert16.CleanRoom.GraphPartials
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.EliminationNumerics.Blocks
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The leaves of a solved scalar have the coefficients of the formal graph array
 
 The formal derivatives of the coefficient rules are the derivatives of ordinary germs in the unknowns, and the
@@ -39,7 +11,6 @@ the ordinary germs are related. A re-expanded raw function at a leaf represents 
 recursion.
 Source: `04-calculus.tex:210–220,356–402,968–977,1018–1049,1068–1076,1090–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -280,71 +251,5 @@ theorem leafInverse (clean : Bool) :
       rw [values _ hd]
       exact congrArg _ (hK.value ρ x ⟨rawDomain_anti Finset.subset_union_right ρ hx.1, trivial⟩ (sub hd))
   exact ⟨v, inverse, hv⟩
-
-#print axioms leafInverse
-
-/-- At a leaf a re-expanded raw function represents the coefficient of the recursion over ordinary germs.
-Source: `04-calculus.tex:1068–1076,1090–1105`. -/
-theorem series_represents (clean : Bool) (hA : clean = true → A.tree.array.IsPositive) (ν : Space m) :
-    ∃ (K : Finset (Source m q × Space (Fin.last m).val))
-      (c : OrdinaryCoefficient (n + q) (Fin.append b u) (((formalRules symbols sign).run ν 0 m (A.tree.array sign)).coeff 0)),
-      ↑K ⊆ oldLabels symbols A clean sign (Fin.last m) ∧ Represents (regularPoints symbols A sign (Fin.last m)) K
-        (seriesValue symbols A clean sign (Fin.last m) ν) (((formalRules symbols sign).run ν 0 m (A.tree.array sign)).coeff 0) c := by
-  classical
-  have base := regular_open symbols A sign (Fin.last m) clean
-  have equation {Ω : Reading (sourceAtlas symbols A) sign (Fin.last m) → Set (ComplexSpace ((n + q) + k))}
-      (base : ∃ K : Finset (Source m q × Space (Fin.last m).val), ↑K ⊆ oldLabels symbols A clean sign (Fin.last m) ∧
-        ∀ ρ, IsOpen (rawDomain K ρ ∩ Ω ρ)) (r : Fin q) :
-      ((openRules symbols A sign (Fin.last m)).equation r, (formalRules symbols sign).equation r) ∈
-        pairArrays m (leafRing (b := Fin.append b u) _ Ω base) :=
-    leaf_raw (At := sourceAtlas symbols A) (.equation r) _ (formalRules_positive symbols sign r)
-      fun ν hν => mem_oldLabels symbols A (s := .equation r) trivial hν
-  have deriv {Ω : Reading (sourceAtlas symbols A) sign (Fin.last m) → Set (ComplexSpace ((n + q) + k))}
-      (base : ∃ K : Finset (Source m q × Space (Fin.last m).val), ↑K ⊆ oldLabels symbols A clean sign (Fin.last m) ∧
-        ∀ ρ, IsOpen (rawDomain K ρ ∩ Ω ρ)) (i : Fin q)
-      (f : Readings (sourceAtlas symbols A) sign (Fin.last m)) (g : ComplexOrdinaryGerm (Fin.append b u))
-      (h : (f, g) ∈ leafRing _ Ω base) : ((openRules symbols A sign (Fin.last m)).deriv i f, (formalRules symbols sign).deriv i g) ∈
-        leafRing _ Ω base := by
-    rw [formalRules_deriv]
-    exact leaf_deriv (Fin.natAdd n i) h
-  obtain ⟨v, inverse, hv⟩ := leafInverse symbols A sign clean
-  have symbol (j : Fin m) (i : Fin q) : ((openRules symbols A sign (Fin.last m)).symbol j i, (formalRules symbols sign).symbol j i) ∈
-      pairArrays m (leafRing (b := Fin.append b u) _ (regularPoints symbols A sign (Fin.last m)) base) := by
-    rw [openRules_symbol symbols A sign (Fin.last m) (show j.val < (Fin.last m).val from j.isLt), formalRules_symbol]
-    have raw (im : Bool) := leaf_raw (At := sourceAtlas symbols A) (sign := sign) (base := base) (.symbol j i im) (firstExponents j)
-      (mem := fun ν hν => mem_oldLabels symbols A (s := .symbol j i im) (show j.val < (Fin.last m).val from j.isLt) hν)
-      fun ν hν => by
-        obtain ⟨h1, h2⟩ := (symbols j (unknownDerivativeSlot n k i im)).support sign ν hν
-        refine ⟨coordinates_ext fun l => ?_, h2⟩
-        rw [cut_coordinates, coordinates_zero]
-        split_ifs with hl
-        · exact h1 l hl
-        · rfl
-    have const (a : ℂ) := pair_constant (m := m) (leaf_const (At := sourceAtlas symbols A) (sign := sign) (base := base)
-      (b := Fin.append b u) a)
-    exact pair_mul _ (const (1 / 2)) (pair_sub _ (raw false) (pair_mul _ (const Complex.I) (raw true)))
-  have kept := kept_coefficients (leafRing _ (regularPoints symbols A sign (Fin.last m)) base) (ρ := openRules symbols A sign (Fin.last m))
-    (ρ' := formalRules symbols sign) rfl (fun c => leaf_const c) (deriv base) symbol (equation base)
-    (openRules_first symbols A sign (Fin.last m)) (formalRules_first symbols sign) (openRules_positive symbols A sign (Fin.last m))
-    (formalRules_positive symbols sign) hv m
-  rw [formalRules_solve symbols sign inverse] at kept
-  have main := kept.run ν 0 m (by simp) (leaf_raw (At := sourceAtlas symbols A) .main (mainLabels m clean)
-      (mem := fun μ hμ => mem_oldLabels symbols A (s := .main) trivial hμ) fun μ hμ => by
-    cases clean with
-    | false => trivial
-    | true =>
-      change 0 ≤ μ
-      by_contra neg
-      exact hμ (hA rfl sign μ (not_le.mp neg))) 0
-  have label : exponentCoordinates m (ofPrefix (Fin.last m) ν) = ν := by
-    funext l
-    rw [ofPrefix_coordinates, dite_eq_left (show l.val < (Fin.last m).val from l.isLt)]
-    rfl
-  unfold seriesValue seriesArray
-  rw [label]
-  exact main
-
-#print axioms formalRules_solve
-#print axioms series_represents
 
 end Hilbert16.CleanRoom.Series

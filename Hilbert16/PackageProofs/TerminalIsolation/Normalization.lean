@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.TerminalIsolation.TerminalCoordinate
 /-!
 # Holomorphic normalization at the terminal coordinate
 
@@ -41,15 +34,6 @@ theorem terminalNormalizer_smooth (lf : Fin k) (a : ℝ) :
   AnalyticOnNhd.contDiffOn_of_completeSpace (n := (1 : ℕ∞))
     (AnalyticOnNhd.restrictScalars (𝕜 := ℝ) (terminalNormalizer_analytic lf a))
 
-/-- The band normalization uses the actual free multiplier. -/
-theorem terminalNormalizer_eq_band (geometry : AngularGeometry P)
-    {p : Fin m} {lf : Fin k} (hlf : F.freeNode lf = p) (a : ℝ)
-    (sign : Bool) (j : Fin m) {z : ℂ} (hz : z ∈ (geometry.room sign j).domain) :
-    terminalNormalizer P lf a z =
-      Complex.exp ((a : ℂ) * (geometry.determination sign j).scale p z) := by
-  rw [terminal_scale_eq_free geometry hlf sign j hz]
-  rfl
-
 /-- Every point of the coupled domain lies on the original path domain. -/
 theorem coupledDomain_subset_path (geometry : AngularGeometry P) (sign : Bool) (p : Fin m) :
     coupledDomain geometry sign p ⊆ P.domain := by
@@ -72,17 +56,5 @@ theorem normalized_coupled_smooth (G : CoupledFamily A E p ell)
     ((terminalNormalizer_smooth lf a).contDiffAt
       ((A.test i).path.domain_open.mem_nhds
         (coupledDomain_subset_path (A.test i).geometry sign p hz)))
-
-/-- Both normalized lateral values agree on their actual common domain. -/
-theorem normalized_coupled_overlap (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (i : ι) (lf : Fin k) (a : ℝ) :
-    Set.EqOn
-      (fun z => (G.packet i true).value z * terminalNormalizer (A.test i).path lf a z)
-      (fun z => (G.packet i false).value z * terminalNormalizer (A.test i).path lf a z)
-      (coupledDomain (A.test i).geometry true p ∩
-        coupledDomain (A.test i).geometry false p) := by
-  intro z hz
-  exact congrArg (fun v => v * terminalNormalizer (A.test i).path lf a z)
-    (Q.value_overlap i hz)
 
 end Hilbert16.PackageProofs.TerminalIsolation

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # A tilt for the corrected scale throughout a wedge
 
 A unit additive correction leaves at least half the cosine margin
@@ -12,7 +10,6 @@ bands. The comparison uses the principal logarithm in the right
 half-plane.
 Source: `02-flags.tex:581–630`, `03-separation.tex:315–433,435–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -104,8 +101,5 @@ theorem retainedTilt (G : AngularGeometry P) :
     have paid := (le_div_iff₀ (mul_pos four_pos G.constant_positive)).mp (lower j (mem_univ _))
     rw [← mul_div_assoc, ← mul_div_assoc, div_le_div_iff_of_pos_right speed]
     linarith
-
-#print axioms correctedScale
-#print axioms retainedTilt
 
 end Hilbert16.CleanRoom.Route

@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Numerical readiness on the full forward ray -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -161,8 +157,5 @@ theorem CommonFar.first_persistent_column {A : ControlledPacketTests F b R ι}
   have minimum : sInf S ∈ S := closed.csInf_mem nonempty lower
   exact ⟨sInf S, minimum.1, minimum.2, fun t start ready => csInf_le lower ⟨start, ready⟩,
     persistent a (sInf S) minimum.1 minimum.2⟩
-
-#print axioms CommonFar.persistent_logarithm_threshold
-#print axioms CommonFar.first_persistent_column
 
 end Hilbert16.CleanRoom

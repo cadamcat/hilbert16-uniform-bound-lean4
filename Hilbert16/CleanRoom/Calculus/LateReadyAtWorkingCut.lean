@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # Late threshold dominance past the working cut -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Separation
 
@@ -27,7 +19,5 @@ theorem lateFarDominance_atWorkingCut (S : ControlledHistoryFamily D R)
   refine ⟨N, fun q hq u started _ => late q hq u ?_⟩
   rw [(S.family.test q).geometry_backstep] at started
   linarith
-
-#print axioms lateFarDominance_atWorkingCut
 
 end Hilbert16.Separation

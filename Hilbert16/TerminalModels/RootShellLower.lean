@@ -1,8 +1,4 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.RootShellBoxes
 /-! # Lower bounds for factors on state shells around a simple root
 
@@ -117,37 +113,6 @@ theorem uIcc_subset_ball_of_mem {ρc R : ℝ} {u v : ℝ}
       exact hw
     exact hconv.segment_subset hv hu hseg
 
-/-- Root proximity bootstrap: a small factor value at the center and a
-derivative lower bound on a ball containing the root a priori give a refined
-root bound. -/
-theorem root_proximity_of_center_bound {k n : ℕ}
-    (F : BoundedAnalyticField (k + n + 1)) (β : Space k) (X : Space n)
-    (ρX ρc R : ℝ) {c bound : ℝ} (hc : 0 < c)
-    (hzero : F.realValue (Fin.append (Fin.append β X) (fun _ : Fin 1 => ρX)) = 0)
-    (hmem : ∀ w ∈ Metric.ball ρc R, complexify (Fin.append (Fin.append β X)
-      (fun _ : Fin 1 => w)) ∈ F.domain)
-    (hderiv : ∀ w ∈ Metric.ball ρc R, c / 2 ≤ |deriv (fun w =>
-      F.realValue (Fin.append (Fin.append β X) (fun _ : Fin 1 => w))) w|)
-    (hprior : ρX ∈ Metric.ball ρc R)
-    (hcenter : |F.realValue (Fin.append (Fin.append β X)
-      (fun _ : Fin 1 => ρc))| ≤ bound) :
-    |ρX - ρc| ≤ 2 * bound / c := by
-  have hsub : uIcc ρX ρc ⊆ Metric.ball ρc R :=
-    uIcc_subset_ball_of_mem hprior (mem_ball_self (by
-      have := pos_of_mem_ball hprior
-      linarith))
-  have hmem' : ∀ w ∈ uIcc ρX ρc, complexify (Fin.append (Fin.append β X)
-      (fun _ : Fin 1 => w)) ∈ F.domain :=
-    fun w hw => hmem w (hsub hw)
-  have hbound := mvt_abs_lower_bound (m := c / 2)
-    (factor_value_continuousOn_state F β X hmem')
-    ((factor_value_differentiableOn_state F β X hmem').mono interior_subset)
-    (fun w hw => hderiv w (hsub (interior_subset hw)))
-  rw [hzero, sub_zero, abs_sub_comm _ ρX] at hbound
-  have hX : c / 2 * |ρX - ρc| ≤ bound := hbound.trans hcenter
-  rw [le_div_iff₀ hc]
-  nlinarith [hX, hc, abs_nonneg (ρX - ρc)]
-
 /-- Shell lower bound: on a shell `σ ≤ |z - ρc| ≤ 2σ` about the chart center,
 with the genuine root within `σ/4` of the center and the derivative margin on
 the `3σ` ball, the factor keeps margin `cσ/4`. -/
@@ -188,19 +153,5 @@ theorem shell_factor_lower_bound {k n : ℕ}
     linarith
   calc c * σ / 4 ≤ c / 2 * |z - ρX| := by nlinarith [abs_nonneg (z - ρX)]
     _ ≤ |F.realValue (Fin.append (Fin.append β X) (fun _ : Fin 1 => z))| := hbound
-
-/-- Factor arguments near admitted arguments stay inside the doubled ball:
-room for baseline and nearby-state arguments from room at realized ones. -/
-theorem factor_args_mem_double_ball {a r : ℕ} (f : ScalarFactor a r)
-    (p : Space a) (X X' : Space r) (z z' : ℝ)
-    (hroom : complexify (f.arguments p X z) ∈ ball f.center f.radius)
-    (hclose : dist (complexify (f.arguments p X' z')) (complexify (f.arguments p X z)) ≤
-      f.radius) :
-    complexify (f.arguments p X' z') ∈ ball f.center (2 * f.radius) := by
-  have hroom' : dist (complexify (f.arguments p X z)) f.center < f.radius := hroom
-  have h := dist_triangle (complexify (f.arguments p X' z'))
-    (complexify (f.arguments p X z)) f.center
-  show dist (complexify (f.arguments p X' z')) f.center < 2 * f.radius
-  linarith [h, hclose, hroom']
 
 end Hilbert16.TerminalModels

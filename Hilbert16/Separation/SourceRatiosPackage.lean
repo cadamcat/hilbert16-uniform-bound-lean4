@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffGtEscape
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SlopeRatios
 import Hilbert16.Separation.TargetComparisons
+import Hilbert16.Separation.CutoffGtEscape
+import Hilbert16.Separation.SlopeRatios
 /-!
 Cost-to-barrier source ratios for a positive holomorphic proxy barrier,
 in the bounded-slope and large-slope target regimes, together with the
@@ -267,5 +246,3 @@ theorem separation_source_ratios_proof (G : CoupledFamily A E p ell)
       exact ⟨H, hH, h⟩ }⟩
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.separation_source_ratios_proof

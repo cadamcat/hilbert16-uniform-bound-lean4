@@ -2,14 +2,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
-import Hilbert16.BoxKernels.PowerNozero.LongPres
-import Hilbert16.BoxKernels.PowerNozero.MainPath
 import Hilbert16.BoxKernels.PowerNozero.Pending.BoxLayerRoom
+import Hilbert16.BoxKernels.PowerNozero.LongPres
 import Hilbert16.BoxKernels.PowerNozero.Pending.RatWeight
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # Box layer specs at centers and their library rooms
 
@@ -155,9 +150,5 @@ theorem exists_room_lib {r k : ℕ} (L : BoxLayerData r k) :
   refine ⟨M, hthr, by rw [hMt]; exact hθ, ?_⟩
   exact hlib M hthr (le_of_eq hMt.symm) hMa (by rw [hMi]; exact min_le_left _ _)
     (by rw [hMp]; exact min_le_left _ _)
-
-#print axioms boxLayerAt
-#print axioms exists_room_lib
-#print axioms centerSet_isCompact
 
 end Hilbert16.BoxKernels

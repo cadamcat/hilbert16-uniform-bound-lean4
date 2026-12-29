@@ -1,6 +1,4 @@
 import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.VertCalc
 /-!
 # Consequences of vertical jet bounds
 

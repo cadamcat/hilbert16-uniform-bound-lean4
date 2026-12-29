@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Matching first-band logarithms
 
@@ -143,4 +138,3 @@ theorem firstBand_logarithms_eq (E : PacketEvaluation C T) {z : ℂ}
   band_logarithms_eq_of_background_eq T.geometry hz hz' (firstBand_backgrounds_eq E hz hz') l
 
 end Hilbert16.PackageProofs.HolomorphicProxies
-

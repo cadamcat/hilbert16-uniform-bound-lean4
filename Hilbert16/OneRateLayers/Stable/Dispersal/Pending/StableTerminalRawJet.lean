@@ -1,39 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.PlanRoom
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableRawLeaf
+import Hilbert16.OneRateLayers.PlanRoom
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalCoefficient
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableTerminalLeafBall
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableLeafBridge
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FormalArray
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
+import Hilbert16.OneRateLayers.Pending.InitialUses
 /-! # Requested jets of the terminal raws of a stable jet -/
 
 noncomputable section
@@ -196,19 +166,5 @@ theorem stable_terminal_requestedRawJet_bound (X : StableChargeDescription Φ) (
     (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _) (mem_requestedMainLabels.mpr hlab)
   rw [hjetEq]
   exact hjet.trans (h1.trans h2)
-
-/-- The terminal jet bound for explicitly listed labels. -/
-theorem stable_terminal_rawJet_bound (X : StableChargeDescription Φ) (C : StableCertificate K S)
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (R : PacketRequest m n k b) :
-    ∃ Kt : ℝ, 0 ≤ Kt ∧ ∀ sign (α : PacketLabel m), α.1 = Fin.last m →
-      (sign, α) ∈ (stableRequestPlan X C hC A word R).working.labels →
-      ∀ wd ∈ (stableRequestPlan X C hC A word R).working.derivatives,
-      ∀ (r : ((stableJet X C hC A word).raw sign α).Representative) (x : ComplexSpace (n + k)),
-        x ∈ ((stableJet X C hC A word).raw sign α).domain r →
-        complexOrdinaryPart x ∈ (stableRequestPlan X C hC A word R).working.ordinary.larger →
-        ‖complexIndependentJet wd (((stableJet X C hC A word).raw sign α).value r) x‖ ≤ Kt := by
-  obtain ⟨K, nonnegative, bounded⟩ := stable_terminal_requestedRawJet_bound X C hC A word R
-  exact ⟨K, nonnegative, fun sign α terminal listed => bounded sign α terminal (Or.inl listed)⟩
 
 end Hilbert16.OneRateLayers

@@ -1,28 +1,14 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
+import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
+import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
 import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
 import Hilbert16.OwningSymbols.Pending.BandUseOrigins
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-! # Held requests of the last background exponential
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -176,11 +162,5 @@ theorem lastExpDemand_earlierUsesFrom (C : PacketCore Tag F n b) (p l : Fin m)
     · exact (lt_irrefl _ earlier).elim
     · exact ⟨v, (List.mem_filter.mp mem).1, rfl, rfl⟩
     · exact (lt_irrefl _ earlier).elim
-
-#print axioms lastExpDemand_heldDemandsKept
-#print axioms lastExpDemand_underZeroPrefix
-#print axioms lastExpDemand_keepsOwnedEntryPrefixes
-#print axioms lastExpDemand_terminalLabelsFrom
-#print axioms lastExpDemand_earlierUsesFrom
 
 end Hilbert16.OwningSymbols

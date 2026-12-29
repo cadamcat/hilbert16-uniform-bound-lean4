@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.SelectedOldOperands
 import Hilbert16.CleanRoom.Calculus.StageGraphConsumer
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Root
 /-! # A joint request for stored scalars and old raw expressions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SelectedOldOperands
@@ -41,8 +33,5 @@ def withStored (old : SelectedOldOperands H size) : SelectedOldOperands H ((d + 
 @[simp] theorem withStored_field_right (old : SelectedOldOperands H size) (i : Fin size) :
     old.withStored.field (Fin.natAdd (d + 1) i) = old.field i := by
   simp only [field, withStored, Fin.addCases_right]
-
-#print axioms withStored_field_left
-#print axioms withStored_field_right
 
 end Hilbert16.CleanRoom.SelectedOldOperands

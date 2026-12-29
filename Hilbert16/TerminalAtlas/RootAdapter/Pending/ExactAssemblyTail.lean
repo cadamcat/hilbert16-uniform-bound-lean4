@@ -1,34 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
 import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.FixedFrameOccurrenceMetadata
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedFrameSquare
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
 /-! # The prescribed tails of the selected scalar recipes
 
 The recorded scalar assembly uses the same normalized field as the
@@ -37,7 +13,6 @@ frame, where the original primitive indices or bounded sources specify
 the formula.
 Source: `04-calculus.tex:1107–1137`, `11-counting.tex:864–894,911–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas.RootAdapter
@@ -163,7 +138,5 @@ theorem fixed_square_on_original_tail
     (D.signature.trans rF) (D.point.trans rb) (D.tag.trans rtag) scalar points
   exact ⟨old,V,fixed,scalar,regime,atReference,flag,frame,atlas,
     fun i => room.trans (Y i).input_room,fun i => (congrFun atomEq i).symm,expressionEq,fixedOccurrence.trans occurrences⟩
-
-#print axioms fixed_square_on_original_tail
 
 end Hilbert16.TerminalAtlas.RootAdapter

@@ -1,12 +1,4 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.SignedClock
 import Hilbert16.TerminalModels.ChartClockBoxes
 import Hilbert16.TerminalModels.ContactEulerFields
 /-! # Euler scalar on a contact chart of a terminal box
@@ -158,8 +150,5 @@ theorem contactClock_box_euler {P : ScalarIdentityPiece A} {ε : ℝ}
     (boxContactWeight (o := N.factor.ordinaryCount) N.profiles)
     (boxContactBase N.profiles (N.factor.ordinary p) (fun k => N.profiles.coefficient k p) z)
     N.factor.field hbase hθ
-
-#print axioms box_arguments_eq_weighted
-#print axioms contactClock_box_euler
 
 end Hilbert16.TerminalModels

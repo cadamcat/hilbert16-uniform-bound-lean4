@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
 import Hilbert16.ScalarSubdivision.NearestRegions
+import Hilbert16.ScalarSubdivision.FiberInteriors
 import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.RegularStateCuts
 /-! # Physical nearest-center charts with actual frontier coverage -/
 
 noncomputable section
@@ -180,20 +170,5 @@ theorem nearestCenterPiece_nearest (P : ScalarIdentityPiece A) (C : ClockBandCen
     (i : Fin q × Bool) (x : Space (a + 2)) (hx : x ∈ (nearestCenterPiece P C i).region)
     (k : Fin q) : |centerDisplacement P C i.1 x| ≤ |centerDisplacement P C k x| :=
   sq_le_sq.mp ((physicalFiberInterior_subset _ hx).2.1 k)
-
-def poleClockBandCenters {a : ℕ} {f : MvPolynomial (Fin (a + 1 + 1)) ℝ}
-    (F : RegularPolynomialFactorizations f) (j : Fin F.count)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ F.base j}) :
-    ClockBandCenters a (F.degree j) where
-  base := F.base j
-  base_definable := F.baseDefinable j
-  fiber_open := hopen
-  center := fun k v => (F.pole j k v).re
-  center_definable := F.pole_real_definable j
-  center_analytic k v hv := (Complex.reCLM.analyticAt _).comp_analyticWithinAt (F.pole_analytic j k v hv)
-
-#print axioms nearestCenterPiece
-#print axioms nearestCenterPiece_covers
-#print axioms nearestCenterPiece_nearest
 
 end Hilbert16.ScalarSubdivision

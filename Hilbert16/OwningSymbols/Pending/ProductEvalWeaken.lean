@@ -1,13 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.NormalTails
 import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.PacketCalculus.RawProductFunctions
 /-!
 # Product tail evaluations have the domains of their factors
 

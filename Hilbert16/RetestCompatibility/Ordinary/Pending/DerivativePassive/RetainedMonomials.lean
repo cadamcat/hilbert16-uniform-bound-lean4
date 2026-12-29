@@ -1,43 +1,8 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.IndependentDerivatives.SourceControls.LeafTailItems
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.MonomialTail
-import Hilbert16.OwningSymbols.Pending.DisplayedBoundsLoss
-import Hilbert16.OwningSymbols.Pending.DisplayedPrepareItemFits
-import Hilbert16.OwningSymbols.Pending.DisplayedPrepareMono
 import Hilbert16.OwningSymbols.Pending.DisplayedPrepareTail
-import Hilbert16.OwningSymbols.Pending.DisplayedRawFormula
-import Hilbert16.OwningSymbols.Pending.OpenDisplayedPrepareFloor
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.PreparedLoss
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.IndependentDerivatives.SourceControls.LeafTailItems
+import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeTransport
 /-! # Prepared subtree tails with retained formal coefficients -/
 
 noncomputable section
@@ -52,33 +17,6 @@ open private restrictedPacketAtlas
   from Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-/-- Restrict the prepared atlas to its prefix with the same coefficient functions.
-Source: 04-calculus.tex:95–127,245–313. -/
-theorem retainedPreparedTail_exists (C : PacketCore Tag F n b) (D : PacketData C)
-    {Q : PacketCore Tag F n b} (M : PreparedPacketEvaluationMap C Q)
-    (stable : PreparedDomainsStable M) (p : Fin m)
-    (hp : 0 < p.val) (π : Space p.val)
-    (hguard : ∀ R : PacketRequest m n k b, TailUsesGuarded R → TailUsesGuarded (M.prepare R))
-    (hformula : ∀ sign α, UnderPrefix p π α → α.1.val ≠ m →
-      ∃ f : PacketFormula C, LocalPacketFormula C (Q.raw sign α) f)
-    (hlog : Q.logarithm = C.logarithm) (hbounds : LinearLossTransport M)
-    (hmono : ∀ R R' : PacketRequest m n k b, R.Refines R' → (M.prepare R).Refines (M.prepare R'))
-    (hfits : ∃ X : ItemDomainLists m n b, ∀ R R' : PacketRequest m n k b, R.Refines R' →
-      DemandItemFits C X R R' (M.prepare (tailRequested p π R)) (M.prepare (tailRequested p π R')))
-    (hfloor : ∃ Lst : List (Set (ComplexSpace n)), (∀ U ∈ Lst, U ∈ nhds (fun j => (b j : ℂ))) ∧
-      (∀ U ∈ Lst, IsOpen U) ∧
-      ∀ E : PacketRequest m n k b, E.ItemFree (PacketRequest.rootPair p π) →
-        DemandFloor C Lst E (M.prepare (tailRequested p π E)))
-    {g : Bool → LiftedFunction Tag (n + k)} (hg : ∀ sign, Q.raw sign ⟨p.castSucc, π⟩ = g sign) :
-    ∃ T : PacketTailCore C D p π g, T.KeepsOrders ∧ T.atlas = restrictedPacketAtlas Q p π ∧
-      ∀ sign ν, (T.atlas.tree.array sign).coeff ν =
-        if ∀ (j : Fin m) (hj : j.val < p.val),
-            exponentCoordinates m ν j = π ⟨j.val, hj⟩ then
-          (Q.tree.array sign).coeff ν else 0 := by
-  exact ⟨preparedSubtreeTailCoreOf C D M stable p hp π hguard hformula hlog hbounds hmono hfits hfloor hg,
-    preparedSubtreeTailCoreOf_keepsOrders C D M stable p hp π hguard hformula hlog hbounds hmono hfits hfloor hg,
-    rfl, preparedSubtreeTailCoreOf_coeff C D M stable p hp π hguard hformula hlog hbounds hmono hfits hfloor hg⟩
 
 /-- The displayed monomial at the selected scale germs, with exactly
 the zero-prefix restriction. Source: 04-calculus.tex:245–268,315–354. -/

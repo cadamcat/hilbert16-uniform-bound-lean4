@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.L2LogBase
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogTransfer
 import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.L2LogBase
 /-!
 # Orientation split of actual subarcs
 
@@ -43,7 +36,5 @@ theorem subarc_orientation (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P �
   · right
     exact hdec (left_mem_Icc.mpr h.ordered.le) (right_mem_Icc.mpr h.ordered.le)
       h.ordered
-
-#print axioms subarc_orientation
 
 end Hilbert16.TerminalAnnuli

@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.PassageDefs
 import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.Pending.InverseActionDeriv
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Derivative of the passage path -/
 
 noncomputable section

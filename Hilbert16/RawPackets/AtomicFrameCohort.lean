@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameRealized
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.ChartFrameCohortSource
-import Hilbert16.RawPackets.ChartFrameRawSource
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.FrameCohortResponseInstallation
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
 /-! # Retained finite cohorts of atomic chart contexts
 
 The original member cores, their retyped frame atoms and the installed common
@@ -27,7 +9,6 @@ Source: `03-separation.tex:78–112`; `04-calculus.tex:46–77,90–158`;
 `11-counting.tex:838–871`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers

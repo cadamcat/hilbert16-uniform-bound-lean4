@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
 import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PreparationSelection
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
 /-! # The fixed common preparation on later actual signed restrictions -/
 
 noncomputable section
@@ -77,34 +55,14 @@ variable (F : FullCriticalPreparation C (jointSignedNormalizedEarlier R C.center
       ((R.restrictTo hsub hcoord hscalar).signedNear C.center η (stateSign_sign b)).numerator
         (clockBasePoint (signedNearCenterPiece Q C.center η (stateSign_sign b)) x) ≠ 0)
 
-theorem FullCriticalPreparation.actualSignedNormalizedProjection_clock
-    (c : OpenClockCell F.partition) :
-    preparedClockPiece (signedNearCenterPiece Q C.center η (stateSign_sign b))
-      (F.partition.definableCell c.val) c.property
-      (F.actualSignedNormalizedProjection hsub hcoord hscalar η b D hN c.val) =
-    preparedClockPiece (signedNearCenterPiece Q C.center η (stateSign_sign b))
-      (F.partition.definableCell c.val) c.property (F.prepared c.val) := rfl
-
 def FullCriticalPreparation.actualSignedNormalizedProjection_units
     (c : Fin F.partition.count) (E : RealComplexStrongUnits (F.prepared c).unit) :
     RealComplexStrongUnits (F.actualSignedNormalizedProjection hsub hcoord hscalar η b D hN c).unit :=
   E.select (normalizedSignedSlot n m M q b)
 
-theorem FullCriticalPreparation.actualSignedNormalizedProjection_exponent
-    (c : Fin F.partition.count) (k : Fin (signedNormalizationCount M q)) :
-    (F.actualSignedNormalizedProjection hsub hcoord hscalar η b D hN c).exponent k =
-      (F.prepared c).exponent (normalizedSignedSlot n m M q b k) := rfl
-
 theorem FullCriticalPreparation.actualSignedNormalizedProjection_arguments
     (c : Fin F.partition.count) (p : Space a) (τ : ℝ) :
     preparationArguments (F.actualSignedNormalizedProjection hsub hcoord hscalar η b D hN c) p τ =
       preparationArguments (F.prepared c) p τ := rfl
-
-#print axioms RationalDiskData.signed_normalized_preparationData_restrict_eq
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_clock
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_units
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_exponent
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_arguments
 
 end Hilbert16.ScalarSubdivision

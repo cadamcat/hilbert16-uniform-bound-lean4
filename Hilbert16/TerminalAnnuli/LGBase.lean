@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ShortFit
 import Hilbert16.TerminalAnnuli.ShortGraph
-import Hilbert16.TerminalAnnuli.ShortSys
+import Hilbert16.TerminalAnnuli.ShortFit
 /-!
 # Chart products and logarithmic ties over a general letter base
 
@@ -76,9 +69,6 @@ def lgLgv : Space 4 := fun t =>
   stageInv (some (shortCoef L0 hu t))
     (lgTie L0 hu i j t (Fin.append x (Fin.append (lgBI L0 i ι x) (lgBJ L0 j ι x))))
 
-theorem lgChartsProd_branch :
-    (lgChartsProd L0 i j ι).branch x = Fin.append (lgBI L0 i ι x) (lgBJ L0 j ι x) := rfl
-
 theorem lgStage1_branch :
     (lgStage1 L0 hu i j ι).branch x =
       Fin.append (Fin.append (lgBI L0 i ι x) (lgBJ L0 j ι x)) (lgLgv L0 hu i j ι x) := rfl
@@ -124,7 +114,5 @@ theorem lgLgv_val :
     rfl
 
 end Branch
-
-#print axioms lgLgv_val
 
 end Hilbert16.TerminalAnnuli

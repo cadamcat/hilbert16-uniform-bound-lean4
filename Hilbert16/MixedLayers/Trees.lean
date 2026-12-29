@@ -1,24 +1,7 @@
 import Hilbert16.Blueprint.Elimination.MixedTrees.Mass
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients2Statement
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Pending.MajorantDouble
-import Hilbert16.MixedLayers.Pending.TreeWeightAnalytic
-import Hilbert16.MixedLayers.Pending.TreeWeightBound
 import Hilbert16.MixedLayers.TreeExpansion
-import Hilbert16.MixedLayers.TreeGeometric
-import Hilbert16.MixedLayers.TreeIdentification
-import Hilbert16.MixedLayers.TreeMajorant
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients2Statement
+import Hilbert16.MixedLayers.Pending.TreeWeightAnalytic
 /-!
 # Ordered-tree coefficients of the mixed scalar fields
 
@@ -176,7 +159,5 @@ Source: `08-mixed.tex:209–343,363–382,1491–1508`. -/
 theorem mixed_tree_coefficients_proof :
     delta% @_root_.Hilbert16.Blueprint.Packages.mixed_tree_coefficients_wiredStatement :=
   Hilbert16.MixedLayers.exists_explicit_mixedTreeCoefficients
-
-#print axioms Hilbert16.Blueprint.Packages.mixed_tree_coefficients_proof
 
 end Hilbert16.Blueprint.Packages

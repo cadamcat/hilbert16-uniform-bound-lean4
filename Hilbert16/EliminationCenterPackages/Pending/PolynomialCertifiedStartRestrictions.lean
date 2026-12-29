@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
 import Hilbert16.Blueprint.Pending.PacketStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCenterPackages.Pending.CertifiedFamilyStartGrowth
+import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Growth
+import Hilbert16.PacketCalculus.PolyPacket
 import Hilbert16.EliminationCenterPackages.Pending.PolynomialCertifiedStartRestrictions.Image
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.PacketCalculus.PolynomialNextRequest
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialAvailability
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialGrowth
-import Hilbert16.PacketCalculus.SourceDemand.PolynomialPlan
 /-! # Later angular starts for certified polynomial families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.EliminationCenterPackages

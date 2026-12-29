@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialMatchedGoodHeight
 import Hilbert16.ChartRoomContinuation.InitialOrdinarySelection
 import Hilbert16.ChartRoomContinuation.InitialUpperHalfEntry
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # Incident bands at a matched chart sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -91,7 +82,5 @@ theorem initialBand_incident_of_chart_comparison
         (fun l _ => rateOne l) Knonneg Lnonneg constantBound anglePositive (angleBound _) order
         (ready _).1 (ready _).2 (fun i _ hi => weighted i hi) (background sign j.castSucc)
         (collar sign j) (lt_of_not_ge close)
-
-#print axioms initialBand_incident_of_chart_comparison
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

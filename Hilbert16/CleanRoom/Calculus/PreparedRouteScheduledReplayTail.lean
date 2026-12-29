@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
 /-! # The calculation following a specified center equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -119,10 +104,6 @@ theorem append {f : Space (E.n+E.k) → Space (D.n+D.k)} {s : ℕ → ℕ}
     · obtain rfl := List.mem_singleton.mp last'
       exact fun h _ => solved h
 
-#print axioms append
-
 end ScheduledReplayTail
-
-#print axioms ScheduledAfterSolve.extend
 
 end Hilbert16.CleanRoom.Route

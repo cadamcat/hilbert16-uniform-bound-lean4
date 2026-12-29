@@ -1,50 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
 import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
+import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.FramePolynomial.Pending.CanonicalFramePolyPath.Design.ConstructedTransportInputs
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
-import Hilbert16.RawPackets.AtomicFramePacketConstruction
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.RawPackets.TerminalConcretePlanSourceChart
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.RootAdapter.JointInput
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLargeTerminalAssembly
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredPreparedStart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativePreparedStart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalBoundedScalarUniform
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedUniformLargeCandidate
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSelection
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSourceSelection
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalBoundedScalarUniform
 /-! # The measured initial record in a divergent terminal regime -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -91,7 +54,5 @@ theorem terminalRegime_hasMeasuredNativeStart
   obtain ⟨D, s, strict, anchors⟩ := exists_scalarAssembly_recipe_on_tail raw.packet N.normalization N.recipe
   exact ⟨selected.graph, raw, raw.constructCommonSystem ⟨N, D⟩,
     terminalRecipe_hasMeasuredNativeStart candidate room D s strict anchors uniform sources⟩
-
-#print axioms terminalRegime_hasMeasuredNativeStart
 
 end Hilbert16.FramePolynomial

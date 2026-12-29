@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.RationalScalarData
 import Hilbert16.ScalarSubdivision.StateReflection
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Finite rational scalar data under state reflection -/
 
 noncomputable section
@@ -38,8 +34,5 @@ def RationalScalarData.reflection (R : RationalScalarData P M q) :
       Polynomial.eval_neg, eval_translatedPolynomial, eval_translatedPolynomial]
     simp only [stateReflectionPiece_coordinate, zero_add, neg_one_mul, neg_neg]
     rw [neg_div, ← R.actual x hx]
-
-#print axioms stateReflectionPiece_clockBasePoint
-#print axioms RationalScalarData.reflection
 
 end Hilbert16.ScalarSubdivision

@@ -60,6 +60,4 @@ theorem finite_coefficientWords [AddCommMonoid Γ] [LinearOrder Γ]
     intro l hl
     exact hg (hl.2 ▸ hsum l hl.1)
 
-#print axioms finite_coefficientWords
-
 end Hilbert16.Retest

@@ -2,42 +2,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPolynomialBlockReads
 import Hilbert16.CleanRoom.Calculus.AngularPolynomialJointRates
-import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawContextBackgrounds
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialMember
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FrameMaps.Pending.NumericalCrossLossTransport
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointBackgroundChildren
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # The polynomial member at the actual operand rates
 
 Choose a common operand lower rate before the evaluated family.
@@ -46,7 +13,6 @@ Source: 03-separation.tex:91–112,174–205;
 04-calculus.tex:95–158,245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -213,7 +179,5 @@ theorem polynomialMember_exists_withRates (A : PacketTuple C s) (p : PacketPolyn
         fun word z => (read.cutoff i _ word z).trans ((inputCutoffs e c).2 word z)⟩
   · exact fun t ht => (read.transition t ht ht).trans (cuts.1 t ht)
   · exact fun l sign j t ht matchAt => (read.background l sign j t ht ht matchAt).trans (cuts.2 l sign j t ht matchAt)
-
-#print axioms polynomialMember_exists_withRates
 
 end Hilbert16.CleanRoom.JointGrowth

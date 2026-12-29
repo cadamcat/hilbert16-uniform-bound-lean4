@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixForward
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixMotion
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Root
 /-! # Propagation of a prescribed record error through an earlier map -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -47,7 +36,5 @@ theorem scheduled_close_prefix (ok : E.NoCut) {s : ℕ → ℕ} (strict : Strict
   rw [mul_assoc]
   exact (h _ ⟨mem_ball.mpr hit, fixed j⟩ _ mem).2.1.trans (mul_le_mul_of_nonneg_left le hK.le)
 
-
-#print axioms scheduled_close_prefix
 
 end Hilbert16.CleanRoom.Route

@@ -1,6 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 /-! # Finite Taylor expansion of actual weighted child sums -/
 
 noncomputable section

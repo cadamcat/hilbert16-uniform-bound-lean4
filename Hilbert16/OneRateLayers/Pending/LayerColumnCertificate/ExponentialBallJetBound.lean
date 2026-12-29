@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 /-! # Logarithmic jet bounds on exponential-radius balls -/
 

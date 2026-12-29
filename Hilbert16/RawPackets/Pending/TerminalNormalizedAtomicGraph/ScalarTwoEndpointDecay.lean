@@ -1,8 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ScalarDampedIntegral
 /-! # Damped decay with forcing from two exponentially thin endpoints -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set

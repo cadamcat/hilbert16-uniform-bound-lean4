@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Connected.LocallyConnected
 /-!
 # Uniqueness of holomorphic functions from real agreement along an imaginary segment
 -/

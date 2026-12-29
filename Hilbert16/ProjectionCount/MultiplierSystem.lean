@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.ExpressionAnalytic
 import Hilbert16.ProjectionCount.MultiplierDeterminant
-import Hilbert16.ProjectionCount.MultiplierExpressions
-import Hilbert16.ProjectionCount.MultiplierRegularity
-import Hilbert16.ProjectionCount.RetainedProjection
 /-!
 # Admissible regular multiplier systems
 
@@ -200,9 +196,3 @@ theorem ae_regularMultiplierSystem_fiber_eq {b r n : ℕ} (S : OpenSystem (b + r
   exact (regularMultiplierSystem_fiber_eq S directions ell q).trans hq
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.regularMultiplierDomain_complete
-#print axioms Hilbert16.ProjectionCount.regularMultiplierSystem
-#print axioms Hilbert16.ProjectionCount.regularMultiplierSystem_zeros
-#print axioms Hilbert16.ProjectionCount.regularMultiplierSystem_rowRegular
-#print axioms Hilbert16.ProjectionCount.ae_regularMultiplierSystem_fiber_eq

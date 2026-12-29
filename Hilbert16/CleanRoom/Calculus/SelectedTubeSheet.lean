@@ -2,15 +2,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
 import Hilbert16.CleanRoom.Calculus.TubeTrialAt
-import Hilbert16.ImplicitRoots.ComplexTubeRoots
 /-! # The selected sheet of one comparison tube
 
 On a tube whose old equations are read at one determination, the contraction leaves one zero in
@@ -20,7 +13,6 @@ of the path-marked graph after shrinking its domain.
 Source: `04-calculus.tex:825–855,889–939,998–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -110,45 +102,5 @@ theorem closedBall_in_tube_near {p : ℕ} {tube : Set (ComplexSpace p × Complex
     linarith
   rw [cthickening_closedBall positive.le size, mem_closedBall, dist_eq_norm]
   linarith
-
-/-- The contracted sheet of a one-determination tube is a selected sheet at its mark, once the
-prescribed ball at the sample lies in the tube and contains the root strictly.
-Source: `04-calculus.tex:825–855,889–939,998–1004`. -/
-theorem selectedSheet_of_tube (balls : RootBalls n k q) (mark : PathLift Tag k)
-    {E : ComplexTubeEquation (n + k) q} (chart : LocallyLiftedTubeEquations P sign band E)
-    (lift : chart.lift = mark.1) {y : ComplexSpace (n + k)} (source : y ∈ E.sourceDomain)
-    (sheet : TestedSheet P sign band y) (same : sheet.lift = mark.1)
-    (centre : ContinuousAt (balls.centre mark.2) y) (radius : ContinuousAt (balls.radius mark.2) y)
-    (room : ∀ x, ‖x - balls.centre mark.2 y‖ ≤ balls.radius mark.2 y → (y, x) ∈ E.tube)
-    (strict : ‖sheet.graph y - balls.centre mark.2 y‖ < balls.radius mark.2 y) :
-    ∃ chosen : TestedSheet P sign band y, SelectedSheet S balls sign band mark chosen ∧
-      chosen.graph = sheet.graph ∧ chosen.domain ⊆ sheet.domain := by
-  have size : 0 ≤ balls.radius mark.2 y := (norm_nonneg _).trans strict.le
-  have graphContinuous : ContinuousAt sheet.graph y :=
-    sheet.graph_smooth.continuousOn.continuousAt (sheet.domain_open.mem_nhds sheet.contains)
-  have inside : ∀ᶠ w in 𝓝 y, ‖sheet.graph w - balls.centre mark.2 w‖ < balls.radius mark.2 w :=
-    (graphContinuous.sub centre).norm.eventually_lt radius strict
-  have sourceNear : ∀ᶠ w in 𝓝 y, w ∈ E.sourceDomain := E.source_open.mem_nhds source
-  have sheetNear : ∀ᶠ w in 𝓝 y, w ∈ sheet.domain := sheet.domain_open.mem_nhds sheet.contains
-  obtain ⟨D, paid, openD, hit⟩ := _root_.mem_nhds_iff.mp
-    (((closedBall_in_tube_near E.tube_open centre radius size room).and inside).and (sourceNear.and sheetNear))
-  have single (w : ComplexSpace (n + k)) (hw : w ∈ D) :
-      SingleZero (fun i => (P.equation i).raw sign ⟨band.castSucc, 0⟩) mark.1 w
-        (balls.centre mark.2 w) (balls.radius mark.2 w) := by
-    intro x x' hx hx' zero zero'
-    have tube := (paid hw).1.1 x hx
-    have tube' := (paid hw).1.1 x' hx'
-    exact Hilbert16.ImplicitRoots.tube_unique E (paid hw).2.1 tube tube'
-      (liftedTube_equation_eq_zero chart tube (lift ▸ zero)) (liftedTube_equation_eq_zero chart tube' (lift ▸ zero'))
-  refine ⟨shrinkTestedSheet sheet D openD (fun w hw => (paid hw).2.2) hit,
-    ⟨same, fun w hw => (paid hw).1.2.le, single, ?_⟩, rfl, fun w hw => (paid hw).2.2⟩
-  intro first w hw x x' hx hx' zero zero'
-  have atFirst : band.val = 0 := by rw [first]; exact S.context.firstBand_zero
-  apply single w hw x x' hx hx'
-  · exact lift ▸ liftedTube_zero_of_central chart atFirst ((paid hw).1.1 x hx) (lift.symm ▸ zero)
-  · exact lift ▸ liftedTube_zero_of_central chart atFirst ((paid hw).1.1 x' hx') (lift.symm ▸ zero')
-
-#print axioms closedBall_in_tube_near
-#print axioms selectedSheet_of_tube
 
 end Hilbert16.CleanRoom

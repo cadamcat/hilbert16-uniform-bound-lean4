@@ -1,14 +1,6 @@
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
 import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedOutsideCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Analytic whole-cluster contributions
 
@@ -140,14 +132,6 @@ private def clusterIntegrand {r : ℕ} (cost : MixedCostList r) (c₀ ν radius 
   let x2 := w 1
   z * (Complex.exp z * mixedOutsideCluster cost c₀ ν (z / x1) (x2 / x1) /
     (∏ j ∈ mixedCollisionCluster cost c₀ ν, (z + ((cost j).2 : ℂ) * x2)))
-
-private lemma clusterIntegrand_eval (r : ℕ) (cost : MixedCostList r) (c₀ ν radius : ℝ)
-    (x : ℂ × ℂ) :
-    normalizedCircleIntegral radius (fun z =>
-      Complex.exp z * mixedOutsideCluster cost c₀ ν (z / x.1) (x.2 / x.1) /
-        (∏ j ∈ mixedCollisionCluster cost c₀ ν, (z + ((cost j).2 : ℂ) * x.2))) =
-    ∫ t in (0 : ℝ)..1, clusterIntegrand cost c₀ ν radius t (toCS x) := by
-  rfl
 
 private lemma preimage_toCS_U {r : ℕ} (cost : MixedCostList r) (c₀ ν radius : ℝ) :
     toCS ⁻¹' (fromCS ⁻¹' (mixedClusterDomain cost c₀ ν radius)) =

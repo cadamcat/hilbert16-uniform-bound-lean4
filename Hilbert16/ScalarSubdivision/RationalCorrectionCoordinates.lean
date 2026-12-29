@@ -1,7 +1,5 @@
 import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PoleRatioProfiles
 import Hilbert16.ScalarSubdivision.PreparedPoleDirections
-import Hilbert16.ScalarSubdivision.RationalProfiles
 /-! # Real coordinate identities for exact prepared pole corrections -/
 
 noncomputable section
@@ -35,9 +33,5 @@ theorem numeratorCorrection_eq_nonleading_sum {N : ℕ} (c : Fin (N + 1) → ℝ
   unfold numeratorCorrection
   rw [← Finset.sum_coe_sort]
   exact h.symm
-
-#print axioms poleProfileUnit_mul_re
-#print axioms poleProfileUnit_mul_im
-#print axioms numeratorCorrection_eq_nonleading_sum
 
 end Hilbert16.ScalarSubdivision

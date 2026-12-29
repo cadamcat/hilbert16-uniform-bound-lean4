@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-
 Stronger numerical thresholds preserve supported sources and safe columns.
 
@@ -312,14 +305,5 @@ def differentiatedPacketBounds_of_stronger (B : DifferentiatedPacketBounds A Ev)
       exact hNum.later_join_normalization_loss (sourceToOld s) j
         (by simpa [hterm s, packetSource_of_stronger] using hj) r hrule hjlt word hword z
         (hactive s hz) hr hdomain
-
-#print axioms packetSource_of_stronger
-#print axioms sourceDecomposition_of_stronger
-#print axioms safeColumn_of_stronger
-#print axioms uniformTransition_of_stronger
-#print axioms uniformBackgroundTransition_of_stronger
-#print axioms uniformBackgroundLabelTransition_of_stronger
-#print axioms uniformPacketBounds_of_stronger
-#print axioms differentiatedPacketBounds_of_stronger
 
 end Hilbert16.RootTargets

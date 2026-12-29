@@ -2,18 +2,9 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawAskedFromReplies
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.Retest.FormalArray
 /-! # Parts of a demand which pays the inputs of the replies
 
 The inputs of the replies of a datum (`ReplyInputsAt`) read, besides the request, the fringe uses of the children which a
@@ -23,7 +14,6 @@ request, so a demand which asks them is fixed with the data of the request befor
 smaller one whose closure lies in a given neighbourhood of the ordinary point.
 Source: `03-separation.tex:91–112,132–147`; `04-calculus.tex:46–50,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -191,19 +181,5 @@ theorem replyDemand_sameBeforeCeiling (C : PacketCore Tag F n b) {R R' : PacketR
     (replyDemand C R room positive E).SameBeforeCeiling (replyDemand C R' room positive' E) :=
   appendFiniteDemand_sameBeforeCeiling (replyBase_sameBeforeCeiling C h room positive positive')
     (List.forall₂_same.mpr fun e _ => PacketRequest.SameBeforeCeiling.refl e)
-
-#print axioms replyBase_sameBeforeCeiling
-#print axioms replyBase_angle_le
-#print axioms replyBase_angle_off
-#print axioms replyBase_angle_on
-#print axioms replyBase_refinesExceptAngles
-#print axioms replyDemand_refinesExceptAngles
-#print axioms replyDemand_sameBeforeCeiling
-#print axioms childUse_mem
-#print axioms childUsesBelow_congr
-#print axioms childDomains_eventually
-#print axioms zeroLabel_mem
-#print axioms zeroFringeUse_mem
-#print axioms exists_roomWithin
 
 end Hilbert16.CleanRoom.JointGrowth

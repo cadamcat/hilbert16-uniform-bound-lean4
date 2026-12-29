@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.ShiftedPureStateScaling
 /-! # Physical continuity supplied by exact prepared representations -/
 
 noncomputable section
@@ -71,8 +61,5 @@ theorem preparedClockDatum_continuous (P : ScalarIdentityPiece A)
   intro z hz
   simpa only [g, arguments, T, Fin.append_left] using
     preparedClockPiece_representation P hC hopen Q i (Fin.append p (planeCoordinates z)) hz
-
-#print axioms preparedClockScale_continuous
-#print axioms preparedClockDatum_continuous
 
 end Hilbert16.ScalarSubdivision

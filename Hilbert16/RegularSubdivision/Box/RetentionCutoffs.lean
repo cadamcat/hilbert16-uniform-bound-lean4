@@ -64,9 +64,4 @@ theorem exists_finite_exponent_cutoff_reg {I : Type*} [Fintype I] (γ : I → �
     _ < g / b := hpow s hs hsδ
     _ ≤ |(γ j : ℝ)| / b := div_le_div_of_nonneg_right (hfloor j hj) hb.le
 
-#print axioms finite_nonzero_exponent_floor_reg
-#print axioms exists_power_cutoff_reg
-#print axioms slope_gt_of_small_leading_reg
-#print axioms exists_finite_exponent_cutoff_reg
-
 end Hilbert16.ScalarSubdivision

@@ -1,59 +1,10 @@
-import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ChargeSeries
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.NeighborCore
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.PassageExistence
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrTail
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.GraphAnchorWide
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrCongr
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrDefs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrPath
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrTail
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrTrunc
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerPointMem
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.PrincipalArgs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.SlopeTruncationDeriv
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.SlowPartDeriv
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Split
-import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.AdditiveA.Pending.ProfilesAgree
-import Hilbert16.AdditiveA.Pending.SlopeLipschitz
-import Hilbert16.AdditiveA.Pending.TransformCurve
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALinearSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAWorkingPoint
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.LateralFormalArguments
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Neighbouring anchors of the slow increment -/
 
 noncomputable section
@@ -579,7 +530,6 @@ private lemma mem_uIcc_of_segment (R q : ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ
     · calc (1 - t) * R + t * q ≤ (1 - t) * R + t * R := by nlinarith [ht.1, ht.2]
         _ = R := by ring
 
-
 /-- Neighbouring anchors, path bracket: the difference of the two slope primitives (with their charge actions) at the inner
 point, minus their difference at the real anchor, is exponentially small in the anchor. The two primitives have outer moduli
 `innerOuterModulus L R ≤ innerOuterModulus L R' ≤ 2 innerOuterModulus L R` and the derivative of the slow part along the path is
@@ -813,9 +763,6 @@ private theorem incrAnchor_first {S : AdditiveASpec}
     linarith [hseg1, hseg2]
   refine le_trans htot ?_
   exact incrAnchor_first_geom_bound L hKn.le hcg hPg hR1
-
-private lemma nat_factorial_le_pow (n : ℕ) : (n.factorial : ℝ) ≤ (n : ℝ) ^ n := by
-  exact_mod_cast Nat.factorial_le_pow n
 
 private lemma deriv_bound_aux {X n K K₁ C c Kt : ℝ} (hn : 0 < n) (hc : 0 < c) (_hX : 0 ≤ X) (hK1 : 0 ≤ K₁)
     (hC : 0 ≤ C) (hKt : Kt = K ^ 2 + (K₁ + C) / c) (hA : 1 ≤ c * n → X ≤ K ^ 2 * n⁻¹)

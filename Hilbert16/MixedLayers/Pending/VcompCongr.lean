@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.AgreeMul
 /-!
 # Agreement of substitutions on lower sets

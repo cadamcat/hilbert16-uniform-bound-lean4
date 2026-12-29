@@ -1,7 +1,6 @@
 import Hilbert16.FlagSequences.Directions
 /-! # Joint finite selection of nonnegative clock-ratio limits -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter

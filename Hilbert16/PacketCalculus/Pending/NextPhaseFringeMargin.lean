@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.ExponentialMonomial.Pending.FringeDeterminationClose
 import Hilbert16.PacketCalculus.Pending.EnteringExceptionalFringe
@@ -192,7 +187,5 @@ theorem next_phase_growth_at_margin {Tag : Type} {m n k : ℕ}
             eta * (((A.test i).geometry.determination sign j).scale j z).re + K := by
   obtain ⟨H, numerical, estimate⟩ := next_phase_growth_at_margin_numerical B K hK eta heta hside
   exact ⟨H, numerical.expressions, estimate⟩
-
-#print axioms next_phase_growth_at_margin_numerical
 
 end Hilbert16.PacketCalculus.SourceAlgebra

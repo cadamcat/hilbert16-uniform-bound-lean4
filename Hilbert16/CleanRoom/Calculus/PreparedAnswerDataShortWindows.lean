@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 import Hilbert16.CleanRoom.Calculus.PreparedShortWindows
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Short windows for the selected answer data -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -46,19 +29,5 @@ structure PreparedListAnswerData.ShortWindows (S : PreparedListAnswerData V L G)
       ListReplyWithin ((S.working a).select index) A (fun e => L (index e))
         (fun e => S.cuts a (index e) (S.on_subset a _ _ (singleton_subset_iff.mpr (mem_range_self e)) on)) seed
         (fun e => G (index e)) (fun _ => (S.good a).sets δ) ((S.working a).controls.safeIntervalLength / 3)
-
-/-- The selected answers carry the same short-window replies when
-viewed through their finite answer data. -/
-theorem PreparedListAnswers.ShortWindows.answerData {S : PreparedListAnswers V L G}
-    (short : S.ShortWindows) : S.answerData.ShortWindows :=
-  ⟨short.fits, short.orders, short.reply⟩
-
-/-- Recover the short-window reply of a list from its answer data. -/
-theorem PreparedListAnswers.ShortWindows.ofAnswerData {S : PreparedListAnswers V L G}
-    (short : S.answerData.ShortWindows) : S.ShortWindows :=
-  ⟨short.fits, short.orders, short.reply⟩
-
-#print axioms PreparedListAnswers.ShortWindows.answerData
-#print axioms PreparedListAnswers.ShortWindows.ofAnswerData
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

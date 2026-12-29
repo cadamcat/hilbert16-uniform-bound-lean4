@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinWindowDerivatives
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.SmoothJetNorm
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Independent jets of two bin sums -/
 
 noncomputable section

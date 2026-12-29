@@ -1,48 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.OfRestrictionSmaller
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DataPlan
 import Hilbert16.IndependentDerivatives.DerivHistories
-import Hilbert16.IndependentDerivatives.DerivItemLists
 import Hilbert16.IndependentDerivatives.Pending.DerivOutputFit
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
 import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.RaisedOverlay
-import Hilbert16.Retest.FormalArray
 /-! # Forward family clauses of the derivative packet -/
 
 noncomputable section
@@ -82,152 +41,6 @@ private def keepRoomJoin (Q S' : PacketRequest m n k b) : PacketRequest m n k b 
 @[simp] private theorem keepRoomJoin_requirements (Q S' : PacketRequest m n k b) :
     (keepRoomJoin Q S').ordinaryDomainRequirements =
       Q.ordinaryDomainRequirements ++ S'.ordinaryDomainRequirements := rfl
-
-/-- A later extension into the prepared-room join. The room inclusions are the prepared
-request's, in place of the shrunk room used by `LaterRequestExtension.of_controlsLoose`.
-Source: `03-separation.tex:132–147,1107–1115`, `04-calculus.tex:291–313`. -/
-private theorem laterExtension_onPreparedRoom {W Q R' S' : PacketRequest m n k b}
-    (hWQ : W.NumericalControlsSame Q) (hS'R' : RequestControlsLoose S' R')
-    (hr : LaterRequestExtension W R')
-    (hsmall : S'.ordinary.smaller ⊆ Q.ordinary.smaller)
-    (hlarge : S'.ordinary.larger ⊆ Q.ordinary.larger) (kept : Q.KeepsJoinedTransitions S') :
-    LaterRequestExtension Q (keepRoomJoin Q S') := by
-  rcases hr with ⟨hWR, hWR_epsilon, hWR_angular, hWR_safe, hWR_collar, hWR_normalizations, _⟩
-  rcases hWR with
-    ⟨hlabels, hretained, hderivatives, huses, hside, hepsilon, htransitions,
-      hnormalizations, hjet, htaylor, hbackstep, _hsmaller, _hlarger, _⟩
-  have hQ_retained : Q.retainedJoins ⊆ S'.retainedJoins := by
-    rw [← hWQ.retainedJoins, hS'R'.retainedJoins]
-    exact hretained
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · refine ⟨Finset.subset_union_left, hQ_retained, Finset.subset_union_left,
-      (fun _ hu => List.mem_append_left _ hu), ?_, ?_,
-      (fun _ ht => List.mem_append_left _ ht), ?_, ?_, ?_, ?_,
-      hsmall, hlarge, fun _ hU => List.mem_append_left _ hU⟩
-    · change Q.minimumSideWeight ≤ S'.minimumSideWeight
-      rw [← hWQ.minimumSideWeight, hS'R'.minimumSideWeight]
-      exact hside
-    · intro j
-      change S'.maximumJoinEpsilon j ≤ Q.maximumJoinEpsilon j
-      rw [hS'R'.maximumJoinEpsilon, ← hWQ.maximumJoinEpsilon]
-      exact hepsilon j
-    · change Q.normalizations ⊆ S'.normalizations
-      rw [← hWQ.normalizations, hS'R'.normalizations]
-      exact hnormalizations
-    · change Q.jetOrder ≤ S'.jetOrder
-      exact (le_trans (by rw [← hWQ.jetOrder]; exact hjet) hS'R'.jetOrder)
-    · change Q.taylorOrder ≤ S'.taylorOrder
-      exact (le_trans (by rw [← hWQ.taylorOrder]; exact htaylor) hS'R'.taylorOrder)
-    · change Q.backstep ≤ S'.backstep
-      rw [← hWQ.backstep, hS'R'.backstep]
-      exact hbackstep
-  · intro j hj
-    change Q.maximumJoinEpsilon j ≤ S'.maximumJoinEpsilon j
-    rw [← hWQ.maximumJoinEpsilon, hS'R'.maximumJoinEpsilon]
-    apply hWR_epsilon j
-    rw [hWQ.retainedJoins]
-    exact hj
-  · intro p hp
-    change p ∈ S'.angularBufferPowers
-    rw [← hWQ.angularBufferPowers] at hp
-    rw [hS'R'.angularBufferPowers]
-    exact hWR_angular p hp
-  · change S'.safeIntervalLength ≤ Q.safeIntervalLength
-    rw [hS'R'.safeIntervalLength, ← hWQ.safeIntervalLength]
-    exact hWR_safe
-  · change Q.collarWindowConstant ≤ S'.collarWindowConstant
-    rw [← hWQ.collarWindowConstant, hS'R'.collarWindowConstant]
-    exact hWR_collar
-  · intro r hr hnot j hj l hlj
-    have hrR : r ∈ R'.normalizations := hS'R'.normalizations ▸ hr
-    have hnotW : r ∉ W.normalizations := by
-      intro hm
-      apply hnot
-      rw [← hWQ.normalizations]
-      exact hm
-    have hjW : j ∈ W.retainedJoins := by
-      rw [hWQ.retainedJoins]
-      exact hj
-    exact hWR_normalizations r hrR hnotW j hjW l hlj
-  · intro t ht hj
-    exact (List.mem_append.mp ht).elim id (fun entry => kept t entry hj)
-
-/-- A room fit at `R` is a room fit at the overlay of `R` on a request that `R` refines.
-The overlay keeps `R`'s items and `O`'s room, and `O`'s room is the smaller one. -/
-private theorem roomFits_overlay_of_refines {P : PacketCore Tag F n b}
-    {R R' O : PacketRequest m n k b} (h : OrdinaryRoomFits P R R') (hRO : R.Refines O) :
-    OrdinaryRoomFits P (R.overlay O) R' := by
-  obtain ⟨hlab, hreq, hitems⟩ := h
-  rcases hRO with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hlarger, hreqO⟩
-  have hroom : closure (R.overlay O).ordinary.larger ⊆ closure R.ordinary.larger :=
-    closure_mono (by simpa [PacketRequest.overlay] using hlarger)
-  refine ⟨?_, ?_, ?_⟩
-  · intro sign α hα hnew
-    have hnewR : PacketRequest.NewLabel P R R' sign α := by
-      simpa [PacketRequest.NewLabel, PacketRequest.overlay] using hnew
-    exact (hroom.trans (hlab sign α hα hnewR))
-  · intro U hU hnot
-    have hnotR : U ∉ R.ordinaryDomainRequirements := by
-      intro hUR
-      exact hnot (hreqO U hUR)
-    exact hroom.trans (hreq U hU hnotR)
-  · intro U hU
-    have hUR : PacketRequest.NewItemDomain P R R' U := by
-      simpa [PacketRequest.NewItemDomain, PacketRequest.overlay] using hU
-    exact hroom.trans (hitems U hUR)
-
-/-- Replacing the ordinary room by itself does not change a request. -/
-private theorem withRoom_self (R : PacketRequest m n k b) :
-    R.withRoom R.ordinary = R := rfl
-
-/-- Preparation of a raised derivative request cuts the ordinary box into the request's
-smaller box: the source plan already does, and preparation only shrinks the box. -/
-private theorem derivRaised_prepare_larger_subset_smaller
-    (D : PacketData C) (K : DerivativeConstruction C S slot) (R : PacketRequest m n k b) :
-    (K.evaluationMap.prepare (derivRaised D K R)).ordinary.larger ⊆ R.ordinary.smaller := by
-  rcases K.evaluationMap.refines (derivRaised D K R) with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, hlarger, _⟩
-  have hsrc : (derivSrc K R).ordinary.larger ⊆ R.ordinary.smaller :=
-    (buildInitialSourcePlan K.core R).ordinary_range
-  intro z hz
-  exact hsrc (by simpa [derivRaised, PacketRequest.raiseSideWeight] using hlarger hz)
-
-/-- In positive ordinary dimension an ordinary room's larger box does not sit inside its
-smaller box: that would make the smaller box a nonempty compact clopen set. -/
-private theorem ordinary_larger_not_subset_smaller {n : ℕ} (hn : 0 < n) {b : Space n}
-    (O : OrdinaryRoom n b) : ¬ O.larger ⊆ O.smaller := by
-  intro hsub
-  have hclosed : IsClosed O.smaller := isClosed_of_closure_subset (O.closure_inside.trans hsub)
-  have huniv : O.smaller = Set.univ :=
-    IsClopen.eq_univ ⟨hclosed, O.smaller_open⟩ ⟨fun j => (b j : ℂ), O.contains_germ⟩
-  have hcompact : IsCompact (Set.univ : Set (ComplexSpace n)) := by
-    simpa [huniv, closure_univ] using O.compact_closure
-  let f : ComplexSpace n → ℝ := fun z => (z ⟨0, hn⟩).re
-  have hf : Continuous f := Complex.continuous_re.comp (continuous_apply _)
-  have hsurj : Set.range f = Set.univ := by
-    ext r
-    constructor
-    · intro _
-      trivial
-    · intro _
-      exact ⟨fun _ => (r : ℂ), rfl⟩
-  have hReal : IsCompact (Set.univ : Set ℝ) := by
-    rw [← hsurj, ← Set.image_univ]
-    exact hcompact.image hf
-  exact (not_compactSpace_iff.mpr (inferInstance : NoncompactSpace ℝ))
-    (isCompact_univ_iff.mp hReal)
-
-/-- A later request with the same ordinary room does not contain that room's larger box
-in the prepared box of its raised derivative request. -/
-private theorem sameRoom_larger_not_in_prepared
-    (D : PacketData C) (K : DerivativeConstruction C S slot)
-    {R R' : PacketRequest m n k b} (hn : 0 < n) (hord : R'.ordinary = R.ordinary) :
-    ¬ R.ordinary.larger ⊆
-      (K.evaluationMap.prepare (derivRaised D K R')).ordinary.larger := by
-  intro h
-  have hsmall := derivRaised_prepare_larger_subset_smaller D K R'
-  rw [hord] at hsmall
-  exact ordinary_larger_not_subset_smaller hn R.ordinary (h.trans hsmall)
 
 /-- The source plan of a request `L` with the labels, uses and transitions of the source plan of
 `r` is closed under itself: its labels and uses lie in those of `L`. -/
@@ -508,17 +321,6 @@ private theorem cast_family_collar {R R' : PacketRequest m n k b}
     ((fam.test ()).geometry.room sign j).collar =
       (((hR ▸ fam).test ()).geometry.room sign j).collar := by
   subst hR
-  rfl
-
-private theorem pathState_eq_heq {Q : PacketCore Tag F n b} {s t : PacketPathState Q}
-    (hr : s.request = t.request) (hf : HEq s.family t.family) (he : HEq s.evaluation t.evaluation)
-    (hb : HEq s.bounds t.bounds) : s = t := by
-  cases s
-  cases t
-  cases hr
-  cases hf
-  cases he
-  cases hb
   rfl
 
 /-- A path state whose request, family and evaluation match a one-point family is that
@@ -1659,21 +1461,6 @@ private theorem deriv_rebase (D : PacketData C) (K : DerivativeConstruction C S 
   refine ⟨R'', a1, a2, a3, a4, a5, minShift, hmin, hback, fun shift hshift => ?_⟩
   obtain ⟨S', x1, x2, x3, x4, x5, x6, x7, x8, -⟩ := hfam shift hshift
   exact ⟨S', x1, x2, x3, x4, x5, x6, x7, x8⟩
-
-/-- The derivative datum keeps the rebase with nested angular rooms of its packet's datum: the rebased family is the
-image of the packet's rebased family, whose rooms it has, and the certified family has the rooms of the packet's family
-it is the image of. Source: `03-separation.tex:91–112,1211–1299`; `04-calculus.tex:245–313`. -/
-theorem deriv_rebaseRooms (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (reads : PreparationReadsWords K.evaluationMap.prepare)
-    (hD : RebaseRoomsClause D.availability D.uniform_forward_anchors.rateConstant
-      D.uniform_forward_anchors.growthBound D.uniform_forward_anchors.certified True) :
-    RebaseRoomsClause (derivAvailability_def D K reads)
-      D.uniform_forward_anchors.rateConstant (derivGrowthBound D K)
-      (D.uniform_forward_anchors.TransportCertificate (V' := derivAvailability_def D K reads)
-        DerivHistory.baseHistory D.uniform_forward_anchors.rateConstant (derivGrowthBound D K)) True :=
-  deriv_rebaseWith D K reads True hD
-
-
 
 /-- The family clauses of the derivative packet.
 Source: 03-separation.tex:91–105,1148–1166,1211–1299,1335–1374; 04-calculus.tex:245–313. -/

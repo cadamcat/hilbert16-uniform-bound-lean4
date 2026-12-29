@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PreparedMarkedExceptional
 import Hilbert16.CleanRoom.Calculus.SolvedLabelGrowth
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.OwningSymbols.ColumnPoints
 /-! # The column bounds already paid by ordinary growth
 
 The fringe estimate has no exceptional term. In a band where that term
@@ -22,7 +10,6 @@ the separate trial far out.
 Source: `03-separation.tex:149–172`; `04-calculus.tex:101–127,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -125,9 +112,5 @@ theorem safeColumns_of_expensive_reads {H H₀ : RateThreshold m} {K K₀ : ℝ}
     have index : (⟨j.val - 1 + 1, next⟩ : Fin m) = j := Fin.ext (by simp; omega)
     rw [index] at below
     exact band i u chosen sign j z below ready (Or.inr ⟨pos, active, collar, short⟩)
-
-#print axioms column_growth_of_ordinary
-#print axioms free_predecessor_of_expensive_column
-#print axioms safeColumns_of_expensive_reads
 
 end Hilbert16.CleanRoom.Series

@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
 import Hilbert16.BoxKernels.SimpleNonzero.Cut
 import Hilbert16.BoxKernels.SimpleNonzero.Pending.ClockNotConst
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.Statements
 /-!
 # Splitting a box with nonzero time exponent at two levels of `B τ^λ`
 

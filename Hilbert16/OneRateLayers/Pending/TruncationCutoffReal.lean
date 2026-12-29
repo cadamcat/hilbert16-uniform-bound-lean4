@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.LayerPresentation
 import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.LayerPresentation
 /-!
 # The truncation cutoffs are real with values in the unit interval
 -/

@@ -1,22 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.Pending.DerivPlannedEstimates
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ExtendedEvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ForwardResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SaturatedEvaluation
 /-! # Source domains retained in full derivative evaluations
 
 Intersecting the derivative's raw domains with those of its admitted source
@@ -24,7 +7,6 @@ keeps every required region and leaves all independent jets unchanged.
 Source: 04-calculus.tex:93–109,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -108,29 +90,6 @@ theorem derivativeSourceIntersection_coverAt (h : W.Refines O)
   ⟨fun sign α used => ⟨he.1 sign α used, hs.1 sign α used⟩,
     fun v hv l hl ho hz => ⟨he.2 v hv l hl ho hz, hs.2 v hv l hl ho hz⟩⟩
 
-/-- Every derivative raw sample retains the corresponding actual source
-raw domain, including terminal labels and labels absent from the tree. -/
-theorem derivativeSourceIntersection_source_domain (h : W.Refines O)
-    (source : PacketEvaluation C T) (E : PacketEvaluation Q (T.weaken h))
-    (sign : Bool) (α : PacketLabel m) :
-    (derivativeSourceIntersection h source E).domain sign α ⊆ source.domain sign α :=
-  inter_subset_right
-
-/-- Background raw samples retain their full source domains as well. -/
-theorem derivativeSourceIntersection_source_background_domain (h : W.Refines O)
-    (source : PacketEvaluation C T) (E : PacketEvaluation Q (T.weaken h))
-    (l : Fin m) (sign : Bool) (α : PacketLabel m) :
-    (derivativeSourceIntersection h source E).backgroundRawDomain l sign α ⊆
-      source.backgroundRawDomain l sign α := inter_subset_right
-
-/-- All ambient jets, including cutoff jets, are literally unchanged. -/
-theorem derivativeSourceIntersection_atom_jet (h : W.Refines O)
-    (source : PacketEvaluation C T) (E : PacketEvaluation Q (T.weaken h))
-    (a : PacketAtom Q) (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    (a.evaluation (derivativeSourceIntersection h source E)).jet word z =
-      (a.evaluation E).jet word z := by
-  cases a <;> rfl
-
 /-- Every atom retains its actual determination. -/
 theorem derivativeSourceIntersection_atom_lift (h : W.Refines O)
     (source : PacketEvaluation C T) (E : PacketEvaluation Q (T.weaken h))
@@ -139,54 +98,6 @@ theorem derivativeSourceIntersection_atom_lift (h : W.Refines O)
       (a.evaluation E).lift := by
   cases a <;> rfl
 
-/-- The sampled representative survives saturation followed by source
-intersection when the old continuation retained that source sample. -/
-theorem derivativeSourceIntersection_raw_sample (h : W.Refines O)
-    (source : PacketEvaluation C T) (E : PacketEvaluation Q (T.weaken h))
-    (cutoffTags : Q.Cutoff → Tag) {R₀ : PacketRequest m n k b}
-    {T₀ : PacketTest F n b R₀} (old : PacketEvaluation Q T₀)
-    (sign : Bool) (α : PacketLabel m) {z : ℂ} (hz : z ∈ old.domain sign α)
-    (htag : (old.raw sign α).lift = (E.raw sign α).lift)
-    (hinput : T.input z = T₀.input z)
-    (hbase : z ∈ T.ordinary.domain ∩ T.path.domain)
-    (hsource : z ∈ source.domain sign α) :
-    z ∈ (derivativeSourceIntersection h source
-      (derivativeSaturatedEvaluation E cutoffTags)).domain sign α := by
-  refine ⟨?_, hsource⟩
-  exact derivativeRepresentativeDomain_transfer (T := T.weaken h)
-    (old.raw sign α) hz htag hinput hbase
-
 variable {S : OwningDerivativeSymbols C} {slot : ComplexDerivativeSlot (n + k)}
-
-/-- The actual response factory supplies the full evaluations with retained
-source domains. Its existing estimates are not projected to these evaluations
-until their domain-restriction transport has been proved. -/
-def derivativeSourceRestrictedResponseEvaluation (D : PacketData C)
-    (K : DerivativeConstruction C S slot) (R : PacketRequest m n k b) (ι : Type)
-    (A : ControlledPacketTests F b (derivPlan D K R).working ι)
-    (h : A.Covers (derivPlan D K R).comparisons) (hr : derivFamilyRooms D K R ι A)
-    (E : ∀ i, PacketFlagEvaluation K.core (A.test i)) :
-    ∀ i, PacketEvaluation K.core
-      (((derivPlannedBaseResponse D K R ι A h hr E).family.test i).weaken
-        (PacketRequest.overlay_refines_right
-          ((K.evaluationMap.refines _).trans (derivativeForward_refines D K R)))) :=
-  let source := derivPlannedBaseResponse D K R ι A h hr E
-  fun i => derivativeSourceIntersection
-    (PacketRequest.overlay_refines_right
-      ((K.evaluationMap.refines _).trans (derivativeForward_refines D K R)))
-    (source.evaluation i)
-    (K.evaluationMap.evaluateOverlay (derivativeForward_refines D K R) (source.evaluation i))
-
-/-- The concrete response evaluations carry the original source's raw
-sample domains, with no additional source-coverage hypothesis. -/
-theorem derivativeSourceRestrictedResponseEvaluation_source_domain (D : PacketData C)
-    (K : DerivativeConstruction C S slot) (R : PacketRequest m n k b) (ι : Type)
-    (A : ControlledPacketTests F b (derivPlan D K R).working ι)
-    (h : A.Covers (derivPlan D K R).comparisons) (hr : derivFamilyRooms D K R ι A)
-    (E : ∀ i, PacketFlagEvaluation K.core (A.test i)) (i : ι)
-    (sign : Bool) (α : PacketLabel m) :
-    (derivativeSourceRestrictedResponseEvaluation D K R ι A h hr E i).domain sign α ⊆
-      ((derivPlannedBaseResponse D K R ι A h hr E).evaluation i).domain sign α :=
-  inter_subset_right
 
 end Hilbert16.InversePackets.DatumEstimates

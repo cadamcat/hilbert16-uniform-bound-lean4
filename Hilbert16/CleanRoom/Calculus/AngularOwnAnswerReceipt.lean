@@ -1,30 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.OneCeilingFrameDatum
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 /-! # Receipts for the selected scalar answers
 
 Source: 03-separation.tex:91–112,1236–1287,1335–1427;
 04-calculus.tex:46–77,504–537. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -141,30 +120,5 @@ theorem ListAnswers.ownAnswers_exist_oneWithReceiptAndPlans {L : Fin v → Frame
     rw [read R, read R']
     have fixed : W₀ (X R'.unitControls) = W₀ (X R.unitControls) := by rw [h.unitControls_eq]
     exact (agree R).symm.trans (fixed ▸ agree R')
-
-/-- The answers of a member with the core of the frame, at requests whose ordinary rooms lie in a given open set about the
-ordinary point, with Taylor orders at least ten, and with all angles below a given positive ceiling which is the same for
-every bound of the orders. The orders of the answers are bounded on the requests which agree with a given one before the
-ceiling of its angles.
-Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,494–537`. -/
-theorem ListAnswers.ownAnswers_exist_oneWithReceipt {L : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ}
-    (S : ListAnswers V L G) (shapes : ∀ e P Q, P.SameGrowthShape Q → G e P = G e Q) (c₀ : Fin v)
-    (core : (L c₀).core = C) {near : Set (ComplexSpace n)} (opened : IsOpen near) (contains : complexify b ∈ near)
-    (ceiling : ℕ → Fin m → ℝ) (positive : ∀ T j, 0 < ceiling T j) (one : ∀ T, ceiling T = ceiling 0)
-    (receipt : ∀ Out : PacketCore Tag F n b, ScalarAnswers V.carrier Out (G c₀) → Prop)
-    (paidReceipt : receipt (L c₀).core ((S.scalar shapes rfl c₀).below (ceiling 0))) :
-    ∃ P : OwnAnswers V (G c₀), (∀ R, (P.answers.working (P.first R)).ordinary.larger ⊆ near) ∧
-      (∀ a, BelowCeilings ceiling (P.answers.working a)) ∧
-      (∀ R, 10 ≤ (P.answers.working (P.first R)).taylorOrder) ∧
-      (∀ R : PacketRequest m n k b, ∃ bound : ℕ, ∀ R', R.SameBeforeCeiling R' →
-        (P.answers.working (P.first R')).jetOrder ≤ bound ∧ (P.answers.working (P.first R')).taylorOrder ≤ bound) ∧
-      (∀ R : PacketRequest m n k b, ∃ W₀ : PacketRequest m n k b, ∀ R', R.SameBeforeCeiling R' →
-        W₀.SameBeforeCeiling (P.answers.working (P.first R'))) ∧ P.ClassOrders ceiling ∧ receipt C P.answers := by
-  obtain ⟨P, within, below, orders, bounds, agree, classes, paid, _⟩ :=
-    S.ownAnswers_exist_oneWithReceiptAndPlans shapes c₀ core opened contains ceiling positive one receipt paidReceipt
-  exact ⟨P, within, below, orders, bounds, agree, classes, paid⟩
-
-#print axioms ListAnswers.ownAnswers_exist_oneWithReceiptAndPlans
-#print axioms ListAnswers.ownAnswers_exist_oneWithReceipt
 
 end Hilbert16.CleanRoom.JointGrowth

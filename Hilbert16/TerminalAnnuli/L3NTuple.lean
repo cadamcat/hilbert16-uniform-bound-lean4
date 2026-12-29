@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3GridM
-import Hilbert16.TerminalAnnuli.L3GridO
-import Hilbert16.TerminalAnnuli.L3MxBase
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3PathPack
 import Hilbert16.TerminalAnnuli.L3RouteFacts
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # One-rate tuples of interior stretches
 
@@ -111,7 +95,5 @@ theorem l3_layer_tuple_mem (C : LogChartAtlas P) {ε : ℝ} {N : AnnulusData P �
       (R.β_le _) hd1 hd2 hy1 hy2 hβm hZ
   · rw [hWe]; exact hW0
   · rw [hWe]; exact hW
-
-#print axioms l3_layer_tuple_mem
 
 end Hilbert16.TerminalAnnuli

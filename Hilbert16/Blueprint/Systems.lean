@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Data.Fin.Tuple.Basic
 import Hilbert16.Challenge
 /-!
 # Open analytic systems and retained differential closure
@@ -134,12 +132,6 @@ def UniformComponentBound (S : OpenSystem a n m) : Prop :=
   ∃ N : ℕ, ∀ p : Space a, (components (S.fiber p)).encard ≤ N
 
 end OpenSystem
-
-/-- The local real-analytic input used only at a finite extension point. -/
-def LocalAnalyticFiniteness : Prop :=
-  ∀ (n m : ℕ) (f : Space n → Space m) (b : Space n), AnalyticAt ℝ f b →
-    ∃ W : Set (Space n), IsOpen W ∧ b ∈ W ∧
-      (isolatedPoints {x | f x = 0} ∩ W).Finite
 
 /-- A locally unique graph together with all original open restrictions.
 Its image is a graph in the full enlarged ambient space. -/

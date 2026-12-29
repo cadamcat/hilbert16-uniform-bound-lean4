@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Complex.Schwarz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Schwarz bound for undamped mixed fields
@@ -318,5 +315,3 @@ theorem mixedSchwarz_bound (S : MixedSpec)
       rw [← hReq]
       exact hSch
     exact hre.trans hfin
-
-#print axioms mixedSchwarz_bound

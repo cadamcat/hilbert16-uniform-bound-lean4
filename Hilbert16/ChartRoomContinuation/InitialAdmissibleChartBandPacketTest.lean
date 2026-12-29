@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialChartBandGeometry
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartDomainOpen
+import Hilbert16.ChartRoomContinuation.InitialChartBandGeometry
 /-! # The packet test attached to a corrected chart band -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -92,8 +82,5 @@ theorem initialAdmissibleChartBandPacketTest_chart_rooms
     have zero : j = 0 := Fin.ext hj
     subst j
     exact rootLower sign u hu
-
-#print axioms initialAdmissibleChartBandPacketTest
-#print axioms initialAdmissibleChartBandPacketTest_chart_rooms
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

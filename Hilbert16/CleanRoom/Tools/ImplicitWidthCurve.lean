@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Hilbert16.CleanRoom.Tools.StrictCurveTopTerm
 /-! # The transverse jet of an actual implicit thickness equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -115,8 +114,5 @@ theorem implicit_width_curve_jets (f : A → ℝ) (g : ℕ → ℝ → A) (h : �
     have result : Tendsto (fun a => c a * H q a + err a) atTop (𝓝 0) := by
       simpa only [zero_mul,zero_add] using (cLimit.mul hlim).add errLimit
     exact result.congr fun a => (top' a).symm
-
-#print axioms iteratedDeriv_mul_parameter
-#print axioms implicit_width_curve_jets
 
 end Hilbert16.CleanRoom

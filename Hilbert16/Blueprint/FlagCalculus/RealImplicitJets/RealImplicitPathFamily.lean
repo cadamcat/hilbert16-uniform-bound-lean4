@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealImplicitPathEquation
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealVectorIndependentJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `RealImplicitPathFamily`

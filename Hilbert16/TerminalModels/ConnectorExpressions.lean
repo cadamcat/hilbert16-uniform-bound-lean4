@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalModels.AffinePolynomials
-import Hilbert16.TerminalModels.ConnectorKernels
 import Hilbert16.TerminalModels.ConnectorNormalization
 import Hilbert16.TerminalModels.LiteralArithmetic
 /-! # Literal polynomial coefficient formulas for ordinary connectors -/
@@ -119,8 +115,5 @@ theorem normalizedConnectorExpression_regular (d : ℕ)
       trivial, trivial⟩
   · exact ⟨⟨⟨hsgn, hr⟩, hvinv⟩,
       affineCoefficientExpression_regular d state x y _ radius _ _ z hs hx hy hh hr⟩
-
-#print axioms normalizedConnectorExpression_eval
-#print axioms normalizedConnectorExpression_regular
 
 end Hilbert16.TerminalModels

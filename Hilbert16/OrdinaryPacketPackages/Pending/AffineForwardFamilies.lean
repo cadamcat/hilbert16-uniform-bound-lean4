@@ -1,40 +1,9 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RequirementMapMono
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Targets
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.OrdinaryPacketPackages.Pending.AffineRebase
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineJoinItemFit
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineJoinRequirementFit
 import Hilbert16.OrdinaryPacketPackages.Pending.AffinePullItemFit
 import Hilbert16.OrdinaryPacketPackages.Pending.AffinePullRequirementFit
-import Hilbert16.OrdinaryPacketPackages.Pending.AffineRebase
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.Retest.FormalArray
 /-! # Forward family clauses of the affinely transported packet -/
 
 noncomputable section
@@ -170,24 +139,6 @@ private def pullRegimeBack (P : AffineDatumSource Tag F n b)
     change (affineRepresentativeAt
       (P.core.realBackground (affinePacketInput k b c L (A.point q)) (A.admissible q) i)).value.re = _
     rw [affineRepresentativeAt_value]
-
-private theorem laterRequestExtension_trans {R S T : PacketRequest m n k b}
-    (hRS : LaterRequestExtension R S) (hST : LaterRequestExtension S T) :
-    LaterRequestExtension R T := by
-  rcases hRS with ⟨hRS, heRS, hbRS, hsRS, hcRS, hnRS, tRS⟩
-  rcases hST with ⟨hST, heST, hbST, hsST, hcST, hnST, tST⟩
-  refine ⟨refines_trans hRS hST, ?_, ?_, ?_, ?_, ?_,
-    fun t ht hj => tRS t (tST t ht (hRS.2.1 hj)) hj⟩
-  · intro j hj
-    exact le_trans (heRS j hj) (heST j (hRS.2.1 hj))
-  · intro q hq
-    exact hbST q (hbRS q hq)
-  · exact le_trans hsST hsRS
-  · exact le_trans hcRS hcST
-  · intro r hrT hrR j hj l hl
-    by_cases hrS : r ∈ S.normalizations
-    · exact hnRS r hrS hrR j hj l hl
-    · exact hnST r hrT hrS j (hRS.2.1 hj) l hl
 
 private theorem affineOrdinaryMap_inverse_real (t : Space n) :
     affineOrdinaryMap b c L (affineOrdinaryMap c b L.symm t) = t := by
@@ -863,6 +814,5 @@ theorem pull_forwardFamilies (P : AffineDatumSource Tag F n b) :
     · exact pullSelectedFamily_slowValueOffsetProfile b c L P S₀
         (x := fun q i => Told.point (σ q) (Fin.castAdd k i))
         (x' := fun q i => T.point (σ q) (Fin.castAdd k i)) hxA hVOPA
-
 
 end Hilbert16.OrdinaryPacketPackages

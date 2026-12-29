@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialCommonSideErrorBudget
-import Hilbert16.ChartRoomContinuation.InitialExceptionalRoomTransfer
 import Hilbert16.ChartRoomContinuation.InitialFreeOldSideResidual
 import Hilbert16.ChartRoomContinuation.InitialFreeRoomScaleComparison
-import Hilbert16.ChartRoomContinuation.InitialFreeSideDisplacement
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.InitialCommonSideErrorBudget
 /-! # The common exceptional estimate at a capped free transition -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -111,7 +96,5 @@ theorem initialFreeRoom_exceptional_upper_exists
   exact initialExceptional_transfer_at_free_predecessor G (D sign j) freeLog.symm uncapped
     positive prevFree oldInside vReal pathLate le_rfl (Setup.enteringExceptional_nonneg P j)
     (by simpa only [BandDetermination.scale, sameLog] using comparable)
-
-#print axioms initialFreeRoom_exceptional_upper_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

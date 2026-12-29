@@ -1,14 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.FrozenDoubleFormalBound
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.FrozenInnerFormalBound
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.OptimalGevreySum
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Neighbouring frozen double formal sums in the outer order -/
 
 noncomputable section

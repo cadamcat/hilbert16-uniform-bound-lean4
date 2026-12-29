@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveCoupledZero
 /-! # The glued value inside one band, at one point
 
@@ -13,7 +8,6 @@ collar, where the glued value lies within the difference of the two adjacent pie
 glued value is the piece of the band up to the gap of the previous band on its collar only.
 Source: `03-separation.tex:270–294,1288–1299`; `04-calculus.tex:561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -84,9 +78,5 @@ theorem norm_coupled_value_sub_piece_succ_le {R : PacketRequest m n k b} {T : Pa
       rw [abs_lt]
       constructor <;> linarith
     exact (coupled_value_sub_next_le P j hj collar domain window).trans (gap collar)
-
-#print axioms coupled_value_eq_piece_of_closedInterior
-#print axioms coupled_value_eq_piece_zero
-#print axioms norm_coupled_value_sub_piece_succ_le
 
 end Hilbert16.CleanRoom

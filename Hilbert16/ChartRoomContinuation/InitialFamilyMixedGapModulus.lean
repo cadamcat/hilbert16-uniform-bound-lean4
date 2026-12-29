@@ -1,14 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialCommonGapRatio
-import Hilbert16.ChartRoomContinuation.InitialFamilyMixedLogFloors
 import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
+import Hilbert16.ChartRoomContinuation.InitialFamilyMixedLogFloors
+import Hilbert16.ChartRoomContinuation.InitialCommonGapRatio
 /-! # A common logarithm-gap modulus on the forward chart ranges -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -42,7 +36,5 @@ theorem initialFamily_mixed_gap_modulus_exists
   obtain ⟨error, U, ratio⟩ := initialCommon_gapRatio_exists admissible floors constant p
   exact ⟨error, U, fun i P u late past oldCut freeLog rules backgrounds j l order =>
     ratio u _ late ⟨i, P, j, l, past, oldCut, freeLog, rules, backgrounds, order, rfl⟩⟩
-
-#print axioms initialFamily_mixed_gap_modulus_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

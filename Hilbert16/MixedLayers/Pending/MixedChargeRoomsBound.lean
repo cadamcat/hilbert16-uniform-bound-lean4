@@ -1,54 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedEventCoefficient
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparableFlag
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.Pending.ContourPieces
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
 import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
+import Hilbert16.MixedLayers.ComparableDispersal
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 /-!
 # Room data of the charge presentations from the sorted-cost estimates
 -/
@@ -688,50 +640,6 @@ private theorem norm_fderiv_ball_le_local {E : Type*} [NormedAddCommGroup E] [No
     have key := norm_fderiv_le_of_sphere_bound_local (by positivity : (0 : ℝ) < R / 2) hv hdiff hsph
     calc ‖fderiv ℂ f w v‖ ≤ M * ‖v‖ / (R / 2) := key
       _ = 2 * M * ‖v‖ / R := by field_simp
-
-/-- Iterated directional derivatives of a holomorphic function, along a list of directions, are bounded
-on the ball of radius `R / 2 ^ n` by a constant depending only on `n` times the bound and the directions,
-divided by `R ^ n`. -/
-private theorem iterated_fderiv_bound_local {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    (n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (vs : List E), vs.length = n → ∀ (f : E → ℂ) (z : E) (R M : ℝ),
-      0 < R → AnalyticOnNhd ℂ f (Metric.ball z R) → (∀ u ∈ Metric.ball z R, ‖f u‖ ≤ M) →
-      ∀ w ∈ Metric.ball z (R / 2 ^ n),
-        ‖vs.foldl (fun g v => fun u => fderiv ℂ g u v) f w‖ ≤ C * M * (vs.map (‖·‖)).prod / R ^ n := by
-  induction n with
-  | zero =>
-    refine ⟨1, zero_le_one, fun vs hvs f z R M hR hf hM w hw => ?_⟩
-    have hvs0 : vs = [] := List.eq_nil_of_length_eq_zero hvs
-    subst hvs0
-    have hwR : w ∈ Metric.ball z R := by
-      simpa using hw
-    simpa using hM w hwR
-  | succ n ih =>
-    obtain ⟨C, hC0, hC⟩ := ih
-    refine ⟨C * 2 ^ (n + 1), by positivity, fun vs hvs f z R M hR hf hM w hw => ?_⟩
-    cases vs with
-    | nil => simp at hvs
-    | cons v rest =>
-      have hrest : rest.length = n := by simpa using hvs
-      have hball : Metric.ball z (R / 2) ⊆ Metric.ball z R := Metric.ball_subset_ball (by linarith)
-      have hg : AnalyticOnNhd ℂ (fun u => fderiv ℂ f u v) (Metric.ball z (R / 2)) := by
-        have hfd : AnalyticOnNhd ℂ (fun u => fderiv ℂ f u) (Metric.ball z R) := hf.fderiv
-        have hap : AnalyticOnNhd ℂ (ContinuousLinearMap.apply ℂ ℂ v) Set.univ :=
-          (ContinuousLinearMap.apply ℂ ℂ v).analyticOnNhd _
-        exact (hap.comp hfd (fun _ _ => Set.mem_univ _)).mono hball
-      have hgb : ∀ u ∈ Metric.ball z (R / 2), ‖fderiv ℂ f u v‖ ≤ 2 * M * ‖v‖ / R := fun u hu =>
-        norm_fderiv_ball_le_local hR hf hM hu v
-      have hw' : w ∈ Metric.ball z ((R / 2) / 2 ^ n) := by
-        rw [div_div, ← pow_succ']
-        simpa [pow_succ] using hw
-      have key := hC rest hrest (fun u => fderiv ℂ f u v) z (R / 2) (2 * M * ‖v‖ / R)
-        (by positivity) hg hgb w hw'
-      have hpow : (R / 2) ^ n = R ^ n / 2 ^ n := div_pow R 2 n
-      rw [hpow] at key
-      have hR0 : R ≠ 0 := hR.ne'
-      simp only [List.foldl_cons, List.map_cons, List.prod_cons]
-      refine le_trans key (le_of_eq ?_)
-      field_simp
-      ring
 
 /-- A size of a monomial: the sum of the absolute values of its rates and of its natural exponents, plus one. -/
 private def monoWeight (μ : MixedMonomial) : ℝ :=
@@ -1930,7 +1838,6 @@ private theorem mixedTreeClusterSum_analyticOn_local {S : MixedSpec}
       exact mul_nonneg (div_nonneg (mul_nonneg hK₁ hK0) (pow_nonneg hρ₀.le q))
         (div_nonneg (G.majorant_nonnegative T) (by exact_mod_cast (Nat.factorial_pos _).le))
 
-
 /-- The coefficient of the comparable recipe at the number of a term. -/
 private theorem mixedComparableRecipe_coefficient_numbering_local {S : MixedSpec}
     [Countable (OrderedMixedTree S)] (c₀ : ℝ) (i : MixedComparableIndex S c₀) :
@@ -2743,7 +2650,6 @@ theorem chargeSummand_setup_local {S : MixedSpec} [Countable (OrderedMixedTree S
     · rw [norm_zero]
       exact mul_nonneg (mul_nonneg hKB0 (by linarith)) (hW0 _)
   
-
 /-- Analyticity of the charge value of the jet recipe on the wide room. -/
 theorem mixedChargeValue_analyticOn_big {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {D : RealFlagCoordinates F n b} {S : MixedSpec} {a : ℕ} {K : ScalarKernel a}

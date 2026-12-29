@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.CurrentCost
-import Hilbert16.Separation.CollarPhases
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 import Hilbert16.Separation.LargeSlopeCosines
-import Hilbert16.Separation.OuterPhase
 /-! # Cosine comparisons on entering overlaps -/
 
 noncomputable section

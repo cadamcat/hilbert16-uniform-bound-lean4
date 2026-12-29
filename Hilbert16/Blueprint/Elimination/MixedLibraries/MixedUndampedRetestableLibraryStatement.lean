@@ -1,11 +1,6 @@
 import Mathlib.Util.TermReduce
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 
 /-!
 # The statement of `mixed_undamped_retestable_library`

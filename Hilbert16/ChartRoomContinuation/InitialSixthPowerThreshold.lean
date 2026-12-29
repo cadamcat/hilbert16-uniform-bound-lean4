@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialOuterThreshold
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 /-! # A common threshold for the sixth-power upper edge -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -77,34 +72,5 @@ theorem initialSixthPowerThreshold_exists_of_floors
     have numerical := ready _ (List.mem_append_right _ (List.mem_append_right _ hgap))
     change gapFloor ≤ f + (-1) * (A.test a).path.referenceLog i u at numerical
     linarith only [numerical]
-
-/-- The original comparison expressions can demand all the column bounds
-used to retain samples above an original side of buffer exponent at least seven.
-Source `02-flags.tex:602–619,659–697`, `03-separation.tex:91–112`,
-and `04-calculus.tex:795–812`. -/
-theorem initialSixthPowerThreshold_exists
-    {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (first : Fin m) (C M : ℝ) (constant : 0 < C) :
-    ∃ threshold : RateThreshold m, familyGate A threshold ∧
-      ∀ a u, (A.test a).workingAnchor ≤ u → threshold.Ready (A.test a).path u →
-        (A.test a).geometry.error.value u ≤ 1 / 100 ∧
-        ∀ j, let f := (A.test a).path.referenceLog j u
-          10 ≤ f ∧ C * M ≤ 1 + f ∧ C * (1 + f) ^ 6 ≤ Real.exp f ∧
-            ∀ i, j ≤ i → (A.test a).path.referenceLog i u ≤ f := by
-  obtain ⟨threshold, gate, bounds⟩ :=
-    initialSixthPowerThreshold_exists_of_floors A first C M 10 0 constant
-  refine ⟨threshold, gate, fun a u anchor ready => ?_⟩
-  obtain ⟨error, column⟩ := bounds a u anchor ready
-  refine ⟨error, fun j => ?_⟩
-  obtain ⟨reference, sep, expBound, gaps⟩ := column j
-  refine ⟨(le_max_left _ _).trans reference, sep, expBound, fun i order => ?_⟩
-  rcases order.eq_or_lt with same | strict
-  · subst i
-    exact le_rfl
-  · exact sub_nonneg.mp (gaps i strict)
-
-#print axioms initialSixthPowerThreshold_exists_of_floors
-#print axioms initialSixthPowerThreshold_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

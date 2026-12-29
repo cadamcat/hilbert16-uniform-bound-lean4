@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AffinePathJets
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
+import Hilbert16.ChartRoomContinuation.AffinePathJets
 import Hilbert16.ChartRoomContinuation.InterpolatedBackgroundJets
-import Hilbert16.FlagPaths.RealCalc
 /-! # Real jets at a selected dependent chart node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -45,7 +37,5 @@ theorem interpolatedPath_dependent_jets
     smooth positive.le remainder
     (fun u hu => t.path.dependent_agreement d u hu child.1)
     (interpolatedPath_dependent_limits E t I child).1
-
-#print axioms interpolatedPath_dependent_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

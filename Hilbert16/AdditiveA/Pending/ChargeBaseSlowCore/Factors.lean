@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.Blueprint.Controls
 /-!
 # Outer and inner factors of one charge coefficient of the damped passage
 

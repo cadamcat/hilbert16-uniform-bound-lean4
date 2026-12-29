@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.BackgroundFitTransport
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.DerivHistories
 import Hilbert16.IndependentDerivatives.Pending.DerivForwardFamilies
 /-! # Background fits on certified derivative families
 
@@ -97,8 +81,5 @@ theorem derivCertified_background_later (D : PacketData C) (K : DerivativeConstr
     (D.uniform_forward_anchors.certified_background R₀ T₀ hc) paid
     (fun t ht => List.mem_append_right _ (lists.2.2.2.2.2.2.1 t ht))
     (fun u hu => List.mem_append_right _ (lists.2.2.2.1 u hu))
-
-#print axioms derivCertified_background
-#print axioms derivCertified_background_later
 
 end Hilbert16.IndependentDerivatives

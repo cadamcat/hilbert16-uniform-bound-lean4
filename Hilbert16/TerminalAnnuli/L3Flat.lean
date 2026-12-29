@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
 import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3Slow
 import Hilbert16.TerminalAnnuli.L3SpecData
 /-!
 # The flat straightened factor
@@ -160,12 +154,6 @@ theorem flat_realValue_eq (x : Space (k + r + 1)) (hx : complexify x ∈ T.dom) 
   unfold BoundedAnalyticField.realValue
   have := T.flat_eq _ hx
   exact congrArg Complex.re this
-
-#print axioms flatField
-#print axioms flat_one
-#print axioms flat_eq
-#print axioms flat_realValue_one
-#print axioms flat_realValue_eq
 
 end L3Setup
 

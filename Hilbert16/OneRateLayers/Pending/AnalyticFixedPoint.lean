@@ -1,6 +1,5 @@
-import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.OneRateLayers.ComparisonDefs
 import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
+import Hilbert16.OneRateLayers.ComparisonDefs
 /-!
 # Holomorphic fixed points of contractions
 -/

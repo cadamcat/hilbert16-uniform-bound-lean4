@@ -93,8 +93,4 @@ def connectorSystemRegroup (d : ℕ) : Space (connectorSystemDimension d) →L[�
   ext j
   simp [lastBlockCLM, connectorSystemRegroup, connectorSystemExtra]
 
-theorem connectorSystemExtra_argument (d : ℕ) (z : Space (connectorSystemDimension d))
-    (j : Fin (connectorDimension d + 1)) :
-    connectorSystemExtra d z (connectorArgumentSlot d j) = connectorSystemArguments d z j := rfl
-
 end Hilbert16.TerminalModels

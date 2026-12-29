@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.StateSeams
 import Hilbert16.Separation.UniformFamilies
 /-!
 # Family-level coupling data (region-local carriers, not frozen)

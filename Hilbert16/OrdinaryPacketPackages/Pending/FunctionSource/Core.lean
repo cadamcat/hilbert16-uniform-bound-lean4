@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Items
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsNhds
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsOpen
+import Hilbert16.OrdinaryPacketPackages.Restriction.Core
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateTransitionListsBudget
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Atlas
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsNhds
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateItemListsOpen
 /-! # The function core on the retained packet flag -/
 
 noncomputable section

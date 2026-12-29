@@ -1,11 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.RationalScalarData
 import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Uniform denominator margins for actual scaled rational coefficients -/
 
@@ -51,9 +44,5 @@ theorem ScaledRationalScalarData.actual_denominator_margin (R : ScaledRationalSc
   obtain ⟨η, hη, hm⟩ := compact_rational_denominator_margin M q hK hregular
   refine ⟨η, hη, fun x hx => ?_⟩
   simpa only [R.coefficientState_denominator x] using hm _ (hactual x hx)
-
-#print axioms compact_rational_denominator_margin
-#print axioms ScaledRationalScalarData.coefficientState_denominator
-#print axioms ScaledRationalScalarData.actual_denominator_margin
 
 end Hilbert16.ScalarSubdivision

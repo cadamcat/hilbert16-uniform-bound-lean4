@@ -1,48 +1,4 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AffineReply
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Taylor
-import Hilbert16.OrdinaryPacketPackages.Affine.Coefficients
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Responses
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The answers of a list carried by an affine change
 
 The answers of a list over a served chart give answers of the list of the affine changes over the affine served chart.
@@ -56,7 +12,6 @@ request is the pulled constant of the old growth constant of its push.
 Source: `03-separation.tex:91–112,132–172,187–205,1146–1162`;
 `04-calculus.tex:34–77,95–134,223–241,280–313,407–429,1068–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -199,12 +154,6 @@ theorem roomInRequirements_pull {W : PacketRequest m n k b} (h : RoomInRequireme
 
 /-! ### Requests -/
 
-theorem sameItems_push {R R' : PacketRequest m n k c} (h : R.SameItems R') :
-    (pushRequest b c L R).SameItems (pushRequest b c L R') :=
-  ⟨h.labels, h.retainedJoins, h.domainUses, h.transitions, h.normalizations,
-    congrArg (affineRoom c b L.symm) h.ordinary,
-    congrArg (List.map (complexAffineOrdinary c b L.symm ⁻¹' ·)) h.ordinaryDomainRequirements⟩
-
 theorem sameBeforeCeiling_pull {R R' : PacketRequest m n k b} (h : R.SameBeforeCeiling R') :
     (pullRequest b c L R).SameBeforeCeiling (pullRequest b c L R') :=
   ⟨h.labels, h.retainedJoins, h.domainUses, congrArg (pullWords L) h.derivatives, h.transitions, h.normalizations,
@@ -232,9 +181,6 @@ def liftRequest (W₀ : PacketRequest m n k b) (R : PacketRequest m n k c) : Pac
 /-- The lifted list request. -/
 def liftList {v : ℕ} (W : ListRequest m n k v b) (R : ListRequest m n k v c) : ListRequest m n k v b :=
   ⟨liftRequest L W.controls R.controls, fun e => liftRequest L (W.items e) (R.items e)⟩
-
-theorem liftList_member {v : ℕ} (W : ListRequest m n k v b) (R : ListRequest m n k v c) (e : Fin v) :
-    (liftList L W R).member e = liftRequest L (W.member e) (R.member e) := rfl
 
 theorem later_lift {W₀ : PacketRequest m n k b} {R : PacketRequest m n k c}
     (h : LaterRequestExtension (pullRequest b c L W₀) R) : LaterRequestExtension W₀ (liftRequest L W₀ R) := by
@@ -336,27 +282,6 @@ theorem realCurve_affine {K : PacketCore Tag F n b} {P : FreePath F} {x : ℝ �
     rw [← freePathInput_affine L P x u]
     exact h.background
 
-/-- Good inputs which every old curve meets are met, pulled back, by every curve of the affine chart. -/
-theorem meetsCurves_affine {K : PacketCore Tag F n b}
-    {Good : (ℂ → Fin k → ℂ) → Option (Fin m) → Set (Space (n + k))}
-    {near : Set (ComplexSpace n)} {order : ℕ} {length Cw : ℝ} (h : MeetsCurves K Good near order length Cw) :
-    MeetsCurves (affineCore b c L K) (fun f o => affinePacketInput k b c L ⁻¹' Good f o)
-      (complexAffineOrdinary b c L ⁻¹' near) order length Cw := by
-  intro n₁ b₁ R₁ ι A hj ht htuned box hbox hsub M
-  obtain ⟨far, hfar, hmeet⟩ := h A hj ht htuned (complexAffineOrdinary b c L '' box)
-    (hbox.image (complexAffineOrdinary_continuous b c L)) (by rintro _ ⟨y, hy, rfl⟩; exact hsub hy)
-    (‖L.toContinuousLinearMap‖ * M)
-  refine ⟨far, hfar, fun i x a hstart hcurve => ?_⟩
-  obtain ⟨u, hu, good⟩ := hmeet i (fun s => affineOrdinaryMap b c L (x s)) a hstart
-    (fun v hv => ⟨(hcurve v hv).1, realCurve_affine L (hcurve v hv).2⟩)
-  refine ⟨u, hu, ⟨?_, fun j hj active v hv window => ?_⟩⟩
-  · have hv' := good.column
-    rw [← freePathInput_affine L (A.test i).path x u] at hv'
-    exact hv'
-  · have hv' := good.window j hj active v hv window
-    rw [← freePathInput_affine L (A.test i).path x v] at hv'
-    exact hv'
-
 /-- The sweeps of a chart read through the affine change. -/
 def affineSweeps {K : PacketCore Tag F n b} {σ : Type} (S : CurveSweeps K σ) :
     CurveSweeps (affineCore b c L K) σ where
@@ -434,168 +359,6 @@ theorem pulledGrowth_shape {G : Fin v → PacketRequest m n k b → ℝ}
   unfold pulledGrowth
   rw [shape e _ _ hpush, h.2.2.2]
 
-/-- The answers of a list carried to the affine change. -/
-def affineAnswers {V : ServedChart C} {Y : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ}
-    (X : ListAnswers V Y G) :
-    ListAnswers (affineServedChart (c := c) L V) (fun e => affineFrameAtom L (Y e))
-      (fun e Q => pulledGrowth c L Q (G e (pushRequest b c L Q))) where
-  Answer := X.Answer
-  working a := pullList (c := c) L (X.working a)
-  On := X.On
-  on_subset := X.on_subset
-  cuts a e h := affineCuts L (X.cuts a e h)
-  cuts_canonical a e h t ht := X.cuts_canonical a e h t ht
-  ordinary a e h t ht := by
-    have ht' : (fun j => (affineOrdinaryMap b c L t j : ℂ)) ∈ (X.working a).controls.ordinary.larger := by
-      have e1 := complexAffineOrdinary_real b c L t
-      change complexAffineOrdinary b c L (fun j => (t j : ℂ)) ∈ (X.working a).controls.ordinary.larger at ht
-      rw [e1] at ht
-      exact ht
-    exact X.ordinary a e h _ ht'
-  fits a e h := by
-    obtain ⟨h1, h2, h3⟩ := X.fits a e h
-    have room : closure (complexAffineOrdinary b c L ⁻¹' (X.working a).controls.ordinary.larger) ⊆
-        complexAffineOrdinary b c L ⁻¹' closure (X.working a).controls.ordinary.larger := by
-      rw [closure_preimage_affine]
-    exact ⟨ordinaryRoomFits_affine L (S := PacketRequest.empty (X.working a).controls.ordinary)
-        (S' := { (X.working a).member e with ordinaryDomainRequirements := [] }) rfl rfl rfl rfl rfl rfl room
-        (fun U hU => absurd hU List.not_mem_nil) h1,
-      backgroundRoomFits_affine L (S := PacketRequest.empty (X.working a).controls.ordinary)
-        (S' := (X.working a).member e) rfl rfl rfl rfl room h2, roomInRequirements_pull L h3⟩
-  initial R := by
-    obtain ⟨ceiling, hceil, serve⟩ := X.initial (pushRequest b c L R)
-    refine ⟨ceiling, hceil, fun Rw hsame => ?_⟩
-    obtain ⟨room, hopen, hmem, bound, W₀, h⟩ := serve (pushRequest b c L Rw) (sameItems_push L hsame)
-    refine ⟨complexAffineOrdinary b c L ⁻¹' room, hopen.preimage (complexAffineOrdinary_continuous b c L),
-      complexify_affine_mem L hmem, bound, pullRequest b c L W₀, fun R' hR' hle => ?_⟩
-    obtain ⟨a, W, hOn, hW, hlater, hret, hroom, hj, ht, hW₀⟩ :=
-      h (pushRequest b c L R') (sameBeforeCeiling_push L hR') hle
-    exact ⟨a, pullRequest b c L W, hOn, fun e => congrArg (pullRequest b c L) (hW e), later_pull_push L hlater, hret,
-      preimage_mono hroom, hj, ht, sameBeforeCeiling_pull L hW₀⟩
-  later a P R hP hOn hlater := by
-    obtain ⟨a', hOn', h1, h2, h3⟩ := X.later a P (liftList L (X.working a) R) hP hOn
-      (fun e he => later_lift L (W₀ := (X.working a).member e) (hlater e he))
-    refine ⟨a', hOn', fun e he => ⟨pays_lift L (W₀ := (X.working a).member e) (R := R.member e) (h1 e he).1, later_pull L (h1 e he).2⟩, h2, fun hfit => ?_⟩
-    obtain ⟨hl, hf⟩ := h3 (fun e he => fits_lift L (W₀ := (X.working a).member e) (hfit e he))
-    exact ⟨larger_lift L (O := R.controls.ordinary) hl,
-      fun e he => fits_pull L (W₀ := (X.working a).member e) (O := R.controls.ordinary) (hf e he)⟩
-  later_bounded a P hP hOn hret R₀ T := by
-    obtain ⟨bound, hb⟩ := X.later_bounded a P hP hOn hret (liftList L (X.working a) R₀) T
-    refine ⟨bound, fun R hR hitems hj ht hlater => ?_⟩
-    obtain ⟨a', hOn', h1, h2, h3, hj', ht'⟩ := hb (liftList L (X.working a) R) hR
-      (fun e he => by
-        change liftRequest L ((X.working a).items e) (R.items e) = liftRequest L ((X.working a).items e) (R₀.items e)
-        rw [hitems e he]) hj ht
-      (fun e he => later_lift L (W₀ := (X.working a).member e) (hlater e he))
-    refine ⟨a', hOn', fun e he => ⟨pays_lift L (W₀ := (X.working a).member e) (R := R.member e) (h1 e he).1, later_pull L (h1 e he).2⟩, h2, fun hfit => ?_, hj', ht'⟩
-    obtain ⟨hl, hf⟩ := h3 (fun e he => fits_lift L (W₀ := (X.working a).member e) (hfit e he))
-    exact ⟨larger_lift L (O := R.controls.ordinary) hl,
-      fun e he => fits_pull L (W₀ := (X.working a).member e) (O := R.controls.ordinary) (hf e he)⟩
-  good a := affineGoodSweeps (b := b) (c := c) L (X.good a)
-  reply a u index on ι A hA hcarry seed hseed δ hδ := by
-    have h := X.reply a index on ι (pushControlled b c L A) (inAngularRooms_push L hA) (carries_push L hcarry)
-      (fun e i => Hilbert16.OrdinaryPacketPackages.pushFlagEvaluation b c L
-        (W := ((X.working a).select index).member e)
-        (T := (A.withItems (pullRequest b c L ((X.working a).items (index e)))).test i) (seed e i)) hseed δ hδ
-    have key := pull_listReply L (W := (X.working a).select index) seed h
-    have same : (fun _ : Bool → Fin m → Tag => (affineGoodSweeps (b := b) (c := c) L (X.good a)).sets δ) =
-        fun lift o => affinePacketInput k b c L ⁻¹' (fun _ : Bool → Fin m → Tag => (X.good a).sets δ) lift o := by
-      funext lift o
-      exact affineGoodSweeps_sets L (X.good a) δ o
-    first
-      | (rw [same]; exact key)
-      | exact same ▸ key
-      | exact same.symm ▸ key
-
-open Hilbert16.CleanRoom.JointGrowth.ReserveDraft in
-/-- Push the selected admission through the affine change and read its literal working family. -/
-def affinePreparedAnswers {V : ServedChart C} {Y : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ}
-    (X : PreparedListAnswers V Y G) :
-    PreparedListAnswers (affineServedChart (c := c) L V) (fun e => affineFrameAtom L (Y e))
-      (fun e Q => pulledGrowth c L Q (G e (pushRequest b c L Q))) where
-  Answer := X.Answer
-  working a := pullList (c := c) L (X.working a)
-  On := X.On
-  on_subset := X.on_subset
-  cuts a e h := affineCuts L (X.cuts a e h)
-  cuts_canonical a e h t ht := X.cuts_canonical a e h t ht
-  ordinary a e h t ht := by
-    have ht' : (fun j => (affineOrdinaryMap b c L t j : ℂ)) ∈ (X.working a).controls.ordinary.larger := by
-      have e1 := complexAffineOrdinary_real b c L t
-      change complexAffineOrdinary b c L (fun j => (t j : ℂ)) ∈ (X.working a).controls.ordinary.larger at ht
-      rw [e1] at ht
-      exact ht
-    exact X.ordinary a e h _ ht'
-  fits a e h := by
-    obtain ⟨h1, h2, h3⟩ := X.fits a e h
-    have room : closure (complexAffineOrdinary b c L ⁻¹' (X.working a).controls.ordinary.larger) ⊆
-        complexAffineOrdinary b c L ⁻¹' closure (X.working a).controls.ordinary.larger := by
-      rw [closure_preimage_affine]
-    exact ⟨ordinaryRoomFits_affine L (S := PacketRequest.empty (X.working a).controls.ordinary)
-        (S' := { (X.working a).member e with ordinaryDomainRequirements := [] }) rfl rfl rfl rfl rfl rfl room
-        (fun U hU => absurd hU List.not_mem_nil) h1,
-      backgroundRoomFits_affine L (S := PacketRequest.empty (X.working a).controls.ordinary)
-        (S' := (X.working a).member e) rfl rfl rfl rfl room h2, roomInRequirements_pull L h3⟩
-  initial R := by
-    obtain ⟨ceiling, hceil, serve⟩ := X.initial (pushRequest b c L R)
-    refine ⟨ceiling, hceil, fun Rw hsame => ?_⟩
-    obtain ⟨room, hopen, hmem, bound, W₀, h⟩ := serve (pushRequest b c L Rw) (sameItems_push L hsame)
-    refine ⟨complexAffineOrdinary b c L ⁻¹' room, hopen.preimage (complexAffineOrdinary_continuous b c L),
-      complexify_affine_mem L hmem, bound, pullRequest b c L W₀, fun R' hR' hle => ?_⟩
-    obtain ⟨a, W, hOn, hW, hlater, hret, hroom, hj, ht, hW₀⟩ :=
-      h (pushRequest b c L R') (sameBeforeCeiling_push L hR') hle
-    exact ⟨a, pullRequest b c L W, hOn, fun e => congrArg (pullRequest b c L) (hW e), later_pull_push L hlater, hret,
-      preimage_mono hroom, hj, ht, sameBeforeCeiling_pull L hW₀⟩
-  later a P R hP hOn hlater := by
-    obtain ⟨a', hOn', h1, h2, h3⟩ := X.later a P (liftList L (X.working a) R) hP hOn
-      (fun e he => later_lift L (W₀ := (X.working a).member e) (hlater e he))
-    refine ⟨a', hOn', fun e he => ⟨pays_lift L (W₀ := (X.working a).member e) (R := R.member e) (h1 e he).1, later_pull L (h1 e he).2⟩, h2, fun hfit => ?_⟩
-    obtain ⟨hl, hf⟩ := h3 (fun e he => fits_lift L (W₀ := (X.working a).member e) (hfit e he))
-    exact ⟨larger_lift L (O := R.controls.ordinary) hl,
-      fun e he => fits_pull L (W₀ := (X.working a).member e) (O := R.controls.ordinary) (hf e he)⟩
-  later_bounded a P hP hOn hret R₀ T := by
-    obtain ⟨bound, hb⟩ := X.later_bounded a P hP hOn hret (liftList L (X.working a) R₀) T
-    refine ⟨bound, fun R hR hitems hj ht hlater => ?_⟩
-    obtain ⟨a', hOn', h1, h2, h3, hj', ht'⟩ := hb (liftList L (X.working a) R) hR
-      (fun e he => by
-        change liftRequest L ((X.working a).items e) (R.items e) = liftRequest L ((X.working a).items e) (R₀.items e)
-        rw [hitems e he]) hj ht
-      (fun e he => later_lift L (W₀ := (X.working a).member e) (hlater e he))
-    refine ⟨a', hOn', fun e he => ⟨pays_lift L (W₀ := (X.working a).member e) (R := R.member e) (h1 e he).1, later_pull L (h1 e he).2⟩, h2, fun hfit => ?_, hj', ht'⟩
-    obtain ⟨hl, hf⟩ := h3 (fun e he => fits_lift L (W₀ := (X.working a).member e) (hfit e he))
-    exact ⟨larger_lift L (O := R.controls.ordinary) hl,
-      fun e he => fits_pull L (W₀ := (X.working a).member e) (O := R.controls.ordinary) (hf e he)⟩
-  good a := affineGoodSweeps (b := b) (c := c) L (X.good a)
-  reserve := X.reserve
-  reserve_nonnegative := X.reserve_nonnegative
-  reply a u index on ι B hB hcarry seed hseed δ hδ := by
-    let W := (X.working a).controls
-    let A := B.weaken (refines_replyReference (pullRequest b c L W) (X.reserve_nonnegative a)) rfl
-    let Wₑ := replyReferenceRequest W (X.reserve a) (X.reserve_nonnegative a)
-    have h := X.reply a index on ι (pushControlled b c L (W := Wₑ) B)
-      (inAngularRooms_push L hB) (carries_push L hcarry)
-      (fun e i => Hilbert16.OrdinaryPacketPackages.pushFlagEvaluation b c L
-        (W := ((X.working a).select index).member e)
-        (T := (A.withItems (pullRequest b c L ((X.working a).items (index e)))).test i) (seed e i)) hseed δ hδ
-    have key := pull_listReply L (W := (X.working a).select index) seed h
-    have same : (fun _ : Bool → Fin m → Tag => (affineGoodSweeps (b := b) (c := c) L (X.good a)).sets δ) =
-        fun lift o => affinePacketInput k b c L ⁻¹' (fun _ : Bool → Fin m → Tag => (X.good a).sets δ) lift o := by
-      funext lift o
-      exact affineGoodSweeps_sets L (X.good a) δ o
-    first
-      | (rw [same]; exact key)
-      | exact same ▸ key
-      | exact same.symm ▸ key
-
-#print axioms affinePreparedAnswers
-
 end Answers
-
-#print axioms ordinaryRoomFits_affine
-#print axioms fits_lift
-#print axioms fits_pull
-#print axioms meetsCurves_affine
-#print axioms carries_push
-#print axioms affineAnswers
 
 end Hilbert16.CleanRoom.AffineListed

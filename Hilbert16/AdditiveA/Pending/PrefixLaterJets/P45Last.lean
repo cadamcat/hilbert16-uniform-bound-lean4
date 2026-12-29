@@ -1,27 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixBallFormal
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.LastValues
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P45Family
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P4Truncation
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P5Family
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P5Truncation
-import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # The transition at the inner first index with prefix-value children up to the last band -/
 
 noncomputable section

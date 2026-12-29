@@ -1,6 +1,3 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
 import Hilbert16.ScalarSubdivision.RationalAnalytic
 /-! # Exact positive-scale normalization of rational state fields -/
@@ -102,9 +99,5 @@ theorem normalizedRationalNumerator_definable {n : ℕ} {B : Set (Space n)}
     (hN : DefinablePolynomialFamily B N) (hD : DefinablePolynomialFamily B D) (M : ℕ) :
     DefinablePolynomialFamily B (fun v => normalizedRationalNumerator M (N v) (D v)) :=
   coefficientNormalizedPolynomial_definable hB (centerNormalizedPolynomial_definable hB hN hD) M
-
-#print axioms rationalCoefficientNormalization_identity
-#print axioms normalizedRationalNumerator_scale
-#print axioms rationalCoefficientScale_definable
 
 end Hilbert16.ScalarSubdivision

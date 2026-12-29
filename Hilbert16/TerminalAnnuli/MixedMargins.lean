@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.TerminalAnnuli.MixedProjections
 /-!
@@ -122,9 +119,6 @@ theorem mixedMargin_rightRate_analytic (j : Fin S.right.count) :
     (analyticOnNhd_const.mul
       ((mixedSlope_analytic _ _ _).mono (subset_univ _)))
 
-#print axioms mixedMargin_scalar_analytic
-#print axioms mixedMargin_leftRate_analytic
-
 /-- Fast left margins are analytic. -/
 theorem mixedMargin_fastL_analytic (j : Fin S.left.fast.card) :
     AnalyticOnNhd ℝ (fun x : Space
@@ -234,9 +228,6 @@ theorem mixedMargin_analytic (j : Fin (mixedMarginCount S)) :
         mixedMarginVec S amp inRad pSlack maxSlope x j)
       (undampedMixedDomain S amp inRad pSlack maxSlope) :=
   (mixedMargin_analytic_univ S amp inRad pSlack maxSlope j).mono (subset_univ _)
-
-#print axioms mixedMargin_analytic_univ
-#print axioms mixedMargin_analytic
 
 /-- Square margins encode absolute bounds. -/
 theorem square_margin_iff (r x : ℝ) (hr : 0 < r) :
@@ -404,8 +395,5 @@ theorem mixedMargin_complete (hamp : 0 < amp) (hinRad : 0 < inRad)
       (mixedMargin_analytic_univ S amp inRad pSlack maxSlope j).continuousOn
   exact hc.trans_le (ge_of_tendsto (hcont.continuousAt.tendsto.comp hlim)
     (Filter.Eventually.of_forall hbound))
-
-#print axioms mixedMargin_mem_iff
-#print axioms mixedMargin_complete
 
 end MixedMargins

@@ -1,9 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.CommonCenter
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Products, inverses and powers of reduced functions
 
@@ -43,14 +38,5 @@ theorem R_succ_coord (i : Fin (n + 1)) : R (n + 1) (fun z => z i) := by
   refine Fin.lastCases ?_ (fun j => ?_) i
   · exact R_succ_last hB
   · exact R_succ_lift hB (hB.coord j)
-
-omit hB in
-theorem R_succ_congr {f g : Space (n + 1) → ℝ} (hf : R (n + 1) f) (h : ∀ z, f z = g z) :
-    R (n + 1) g := by
-  have : f = g := funext h
-  rwa [← this]
-
-theorem R_succ_neg {f : Space (n + 1) → ℝ} (hf : R (n + 1) f) : R (n + 1) (fun z => -f z) :=
-  R_succ_congr (R_succ_mul hB (R_succ_const hB (-1)) hf) (fun z => by ring)
 
 end Hilbert16.SetCells.Reduced

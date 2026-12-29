@@ -1,6 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.BandRoomCut
+import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 noncomputable section
 
@@ -560,8 +559,5 @@ theorem AngularGeometry.exists_chartCut {m k : ℕ} {F : FlagSignature m k} {P :
   obtain ⟨B, start, det, weight, power, angle, constant, error, jets, logPower, buffer, rooms, width, root, _, _⟩ :=
     AngularGeometry.exists_chartCut_with_source_controls G
   exact ⟨B, start, det, weight, power, angle, constant, error, jets, logPower, buffer, rooms, width, root⟩
-
-#print axioms AngularGeometry.exists_chartCut_retainingCollars
-#print axioms AngularGeometry.exists_chartCut_with_source_controls
 
 end Hilbert16.OneRateLayers.PathSupply

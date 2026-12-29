@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.VerticalLog
-import Hilbert16.Separation.BackgroundSensitivity
 /-! # A rate-weighted real displacement of a retained scale -/
 
 noncomputable section

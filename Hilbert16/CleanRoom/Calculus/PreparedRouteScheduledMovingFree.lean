@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceJets
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
 /-! # Ordinary limiting values with moving inserted records -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -98,7 +80,5 @@ theorem NearSamples.moving_free (near : D.NearSamples s z) (hs : StrictMono s)
     exact convex.norm_image_sub_le_of_norm_fderiv_le (fun u hu => (check u hu).1.differentiableAt)
       bound (within (D.anchors.point (s a)) ⟨mem_ball_self hr, fun _ => rfl⟩) (within _ close)
   simpa only [sub_add_cancel, zero_add] using vanish.add original
-
-#print axioms NearSamples.moving_free
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

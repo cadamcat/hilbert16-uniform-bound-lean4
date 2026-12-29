@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledReadyClasses
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Selecting the numerical input of a marked class
 
 The fixed working plan has a positive retained-angle allowance and a
@@ -20,7 +9,6 @@ on each of the requested joins.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -85,7 +73,5 @@ theorem ScheduledHalfInputs.readyClasses (input : ScheduledHalfInputs S) (plans 
   by_cases hj : j ∈ U.retainedJoins
   · exact (exactAngle j hj).le
   · exact (refines.2.2.2.2.2.1 j).trans_eq (ite_eq_right hj)
-
-#print axioms ScheduledHalfInputs.readyClasses
 
 end Hilbert16.CleanRoom.JointGrowth

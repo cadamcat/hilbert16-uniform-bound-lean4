@@ -1,27 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
 import Hilbert16.CleanRoom.Calculus.ScheduledGuardedAdvance
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Literal responses on the reserved fitted room
 
 The selected cutoff response retains its planned cuts after fitting
@@ -30,7 +7,6 @@ marks and all label bounds of the paid working request.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan
@@ -88,9 +64,5 @@ theorem fittedEvaluation (R : PacketRequest m n k b) {ι : Type}
     cases eq
     exact ⟨G, bounds, fun i => funext fun sign => funext (lifts i sign), measured⟩
   exact move same O.evaluation O.bounds O.lifts grows
-
-#print axioms projects
-#print axioms literalReplies
-#print axioms fittedEvaluation
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.ScheduledNativePlan

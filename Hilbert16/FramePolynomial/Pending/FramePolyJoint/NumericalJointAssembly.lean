@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberConstructors
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberCrossEvent
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Joint estimates from fixed numerical frame members
 
 Source: 03-separation.tex:149–204; 04-calculus.tex:407–429.

@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.Pending.TerminalCauchyWindowsExist
 import Hilbert16.Separation.Pending.TerminalInnerLimit
 import Hilbert16.Separation.Pending.TerminalRealLimit

@@ -6,7 +6,6 @@ fixed fast exponential. The constant depends on the requested power.
 Source: 06-additive.tex:146–168; 10-terminal.tex:1002–1005.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter

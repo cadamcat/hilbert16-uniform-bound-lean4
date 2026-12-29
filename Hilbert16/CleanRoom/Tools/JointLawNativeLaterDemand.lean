@@ -1,15 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-! # A later request inherited by the selected native history -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -59,6 +54,4 @@ theorem nativeLaterDemand_extension (native : U.Refines W) (joins : W.retainedJo
     rw [joins]
     exact Finset.union_eq_left.mpr later.1.2.1
 
-#print axioms nativeLaterDemand_pays
-#print axioms nativeLaterDemand_extension
 end Hilbert16.CleanRoom.JointGrowth

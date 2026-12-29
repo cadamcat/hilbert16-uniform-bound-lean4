@@ -41,6 +41,4 @@ theorem finset_strong_induction {α : Type} [LinearOrder α] {S : Finset α}
   rw [Finset.mem_filter] at hmem
   exact hmem.2 hmP
 
-#print axioms finset_strong_induction
-
 end Hilbert16.ZeroTargets

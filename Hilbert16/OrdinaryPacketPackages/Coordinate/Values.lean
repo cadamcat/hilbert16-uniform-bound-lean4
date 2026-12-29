@@ -1,16 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
 import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
 /-!
 # Values and tree of the ordinary coordinate leaf
 

@@ -1,31 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularKeepSelectedPrefix
 import Hilbert16.CleanRoom.Calculus.PositiveWithinFamily
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.WindowInsideTailAtWeight
+import Hilbert16.CleanRoom.Calculus.PreparedWindowLater
 import Hilbert16.CleanRoom.Calculus.WindowRaySamplesWithSide
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.SelectedRoomWeightTail
 /-! # Serving bounded strips at prescribed contours
 
 The ray samples use the selected angles. On the cofinal subfamily the
@@ -35,7 +15,6 @@ Source: 02-flags.tex:581–634,659–697; 03-separation.tex:91–112,142–147;
 04-calculus.tex:34–77,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -250,62 +229,5 @@ theorem WindowTrackedPath.exists_paid_retained_tail_at_vector {V : ServedChart C
     refine ⟨path i, ?_, (parameters (i + N₃)).2, eps₂ (i + N₃), (parameters (i + N₃)).1⟩
     have waitLe : wait ≤ gap := by dsimp only [gap]; linarith [le_max_left wait 0]
     exact (add_le_add le_rfl waitLe).trans (start₂ (i + N₃))
-
-set_option maxHeartbeats 4000000 in
-/-- Use the angles requested by the selected answer itself. -/
-theorem WindowTrackedPath.exists_paid_retained_tail_at_angles {V : ServedChart C} {near : Set (ComplexSpace n)} {history weight : ℝ}
-    (history0 : 0 ≤ history) {A : ControlledPacketTests F b R ℕ}
-    {O : StripTests n b ℕ} {box : Set (ComplexSpace n)} (T : WindowTrackedPath V near A O box)
-    (serve : WindowRaySamplesWithSide V near W history weight A O box)
-    (forward : A.UniformClockFreeThresholds) (far : Tendsto (fun i => (A.test i).workingAnchor) atTop atTop)
-    (E : ∀ i, PacketFlagEvaluation C (A.test i)) (lifts : ∀ i, (E i).lift = V.mark (A.test i).path.freeLog)
-    {K : ℝ} (low : 2 ≤ K) (high : K ≤ V.power) {joins : Finset (Fin m)}
-    (closedBefore : ∀ i j : Fin m, i ≤ j → j ∈ joins → i ∈ joins)
-    (held : ∀ i j, j ∈ joins → W.maximumJoinEpsilon j = (A.test i).geometry.epsilon j) (wait : ℝ) :
-    ∃ (N : ℕ) (index : ℕ → ℕ) (B : ControlledPacketTests F b W ℕ) (seed : ∀ i, PacketFlagEvaluation C (B.test i)),
-      (∀ q, index q = q + N) ∧
-      LaterTests joins (A.reindex index) (fun i => E (index i)) B seed (max wait 0 + history + W.backstep + 3) ∧
-      WindowTrackedPath V near B (O.reindex index) box ∧ B.InAngularRooms ∧ CommonFar B B.threshold ∧
-      Nonempty (OrdinaryTaylorControl B W.taylorOrder) ∧
-      (∀ i sign j, j ∈ joins → ∀ u, (B.test i).geometry.commonStart < u →
-        ((B.test i).geometry.room sign j).collarWidth u ≤ ((A.test (index i)).geometry.room sign j).collarWidth u) ∧
-      ∀ i, (B.test i).path = (A.test (index i)).path ∧
-        (A.test (index i)).geometry.commonStart + wait ≤ (B.test i).geometry.commonStart ∧
-        (B.test i).geometry.sidePower = K ∧ (B.test i).geometry.epsilon = W.maximumJoinEpsilon ∧
-        (B.test i).geometry.sideWeight = weight := by
-  obtain ⟨N, index, B, seed, indices, tests, tracked, angular, rates, taylor, collars, _, shape⟩ :=
-    T.exists_paid_retained_tail_at_vector history0 W.maximumJoinEpsilon W.maximumJoinEpsilon_positive serve
-      forward far E lifts low high closedBefore held wait
-  exact ⟨N, index, B, seed, indices, tests, tracked, angular, rates, taylor, collars, shape⟩
-
-/-- Read the prescribed working angles, keeping the old initial segment
-of selected joins. The bound on the time shift is common to the family. -/
-theorem WindowTrackedPath.exists_retained_tail_at_angles {V : ServedChart C} {near : Set (ComplexSpace n)} {history weight : ℝ}
-    (history0 : 0 ≤ history) {A : ControlledPacketTests F b R ℕ}
-    {O : StripTests n b ℕ} {box : Set (ComplexSpace n)} (T : WindowTrackedPath V near A O box)
-    (serve : WindowRaySamplesWithSide V near W history weight A O box)
-    (forward : A.UniformClockFreeThresholds) (far : Tendsto (fun i => (A.test i).workingAnchor) atTop atTop)
-    (E : ∀ i, PacketFlagEvaluation C (A.test i)) (lifts : ∀ i, (E i).lift = V.mark (A.test i).path.freeLog)
-    {K : ℝ} (low : 2 ≤ K) (high : K ≤ V.power) {joins : Finset (Fin m)}
-    (closedBefore : ∀ i j : Fin m, i ≤ j → j ∈ joins → i ∈ joins)
-    (held : ∀ i j, j ∈ joins → W.maximumJoinEpsilon j = (A.test i).geometry.epsilon j) (wait : ℝ) :
-    ∃ (N : ℕ) (index : ℕ → ℕ) (B : ControlledPacketTests F b W ℕ) (seed : ∀ i, PacketFlagEvaluation C (B.test i)),
-      (∀ q, index q = q + N) ∧
-      LaterTests joins (A.reindex index) (fun i => E (index i)) B seed (max wait 0 + history + W.backstep + 3) ∧
-      WindowTrackedPath V near B (O.reindex index) box ∧ B.InAngularRooms ∧ CommonFar B B.threshold ∧
-      (∀ i sign j, j ∈ joins → ∀ u, (B.test i).geometry.commonStart < u →
-        ((B.test i).geometry.room sign j).collarWidth u ≤ ((A.test (index i)).geometry.room sign j).collarWidth u) ∧
-      ∀ i, (B.test i).path = (A.test (index i)).path ∧
-        (A.test (index i)).geometry.commonStart + wait ≤ (B.test i).geometry.commonStart ∧
-        (B.test i).geometry.sidePower = K ∧ (B.test i).geometry.epsilon = W.maximumJoinEpsilon ∧
-        (B.test i).geometry.sideWeight = weight := by
-  obtain ⟨N, index, B, seed, indices, tests, tracked, angular, far, _, collars, shape⟩ :=
-    T.exists_paid_retained_tail_at_angles history0 serve forward far E lifts low high closedBefore held wait
-  exact ⟨N, index, B, seed, indices, tests, tracked, angular, far, collars, shape⟩
-
-#print axioms WindowTrackedPath.exists_paid_retained_tail_at_vector
-#print axioms WindowRaySamplesAtAngles.of_weaken
-#print axioms WindowTrackedPath.exists_paid_retained_tail_at_angles
-#print axioms WindowTrackedPath.exists_retained_tail_at_angles
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 /-!
 # Analyticity of a prepared factor along its state coordinate
@@ -49,5 +48,3 @@ theorem analyticAt_factor_state_slice
     (f := fun x : Space 1 => f.arguments p Y (x 0)) (x := fun _ => z) hreal hembed
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.analyticAt_factor_state_slice

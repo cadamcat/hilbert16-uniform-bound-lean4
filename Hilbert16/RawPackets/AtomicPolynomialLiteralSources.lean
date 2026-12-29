@@ -1,53 +1,14 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
-import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionPacket
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
 import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.FrameMaps.LiteralOrdinarySourcePreparation
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicMapPreparationSources
 import Hilbert16.RawPackets.AtomicOrdinaryLiteralSources
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.AffineExponentialFinalDomains
-import Hilbert16.RawPackets.Pending.CoordinateAtomFinalDomains
-import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.PolynomialFieldDomains
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # Mapped polynomial atoms with their actual ordinary and monomial cores -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets.AtomicMapPreparation
@@ -244,8 +205,5 @@ theorem affineExponentialAtom_literalSource (c : ℝ) (v : Space ((a + n + extra
   fin_cases i
   · exact literal₀
   · exact Or.inl ⟨I, core₁⟩
-
-#print axioms coordinateAtom_literalSource
-#print axioms affineExponentialAtom_literalSource
 
 end Hilbert16.RawPackets.AtomicMapPreparation

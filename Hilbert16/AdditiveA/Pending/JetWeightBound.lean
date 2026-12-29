@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The radial weight of a jet word is at most linear in its length -/
 
 noncomputable section

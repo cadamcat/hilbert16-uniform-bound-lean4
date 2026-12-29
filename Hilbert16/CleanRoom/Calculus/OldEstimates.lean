@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.OldDemands
 import Hilbert16.CleanRoom.Calculus.RateDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.Retest.PrefixSupport
 /-! # One finite request pays all demands of a node
 
 For finitely many old items one chooses first a budget for the old transitions and finitely many labels. For a finite set of
@@ -24,7 +10,6 @@ Every point of the node beyond this distance, where the estimates hold, meets al
 the requests of a list are answered.
 Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -296,20 +281,5 @@ theorem request_pays_closed {gain p : ℝ} (c : ℝ) (gain0 : 0 < gain) (le : ga
       refine (bound w' (hw'.trans ((Finset.le_sup (f := words) hd).trans hN))).trans ?_
       exact hfar₁ _ s ν B w M rfl lt small _ ((hT (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hd))).trans far)
     | _ => exact (h trivial).elim
-
-#print axioms primitives_paid
-/-- Finitely many old items have a budget, labels for the old transitions and labels for the raw functions. Every finite set of
-demands at these items is then paid by one finite request with these labels: a number of derivatives, a power and an order of the
-defects; then a constant; then a distance.
-Source: `03-separation.tex:91–147,1107–1115`; `04-calculus.tex:46–77,95–127,280–306`. -/
-theorem request_pays {gain p : ℝ} (c : ℝ) (gain0 : 0 < gain) (le : gain ≤ p) (t : Finset (OldItem m q)) :
-    ∃ (β : ℝ) (Z Y : Finset (Source m q × FlagExponent m)), ∀ X : Finset (Demand m n k q), (∀ d ∈ X, d.Within t) →
-      ∃ (N : ℕ) (δ : ℝ) (a : ℝ), 0 < δ ∧ ∀ K : ℝ, ∃ far : ℝ, ∀ z : NodePoint symbols A sign j, z.Exact → far ≤ z.scale →
-        z.Estimates clean N δ a β p c K Y Z → ∀ d ∈ X, z.Meets clean gain c d := by
-  obtain ⟨β, extra, _, pay⟩ := request_pays_closed (symbols := symbols) (A := A) (sign := sign) (j := j) clean c gain0 le t
-  exact ⟨β, transitionLabels t, rawLabels (t ∪ extra), pay t (fun _ _ _ h => h)⟩
-
-#print axioms request_pays_closed
-#print axioms request_pays
 
 end Hilbert16.CleanRoom.Series

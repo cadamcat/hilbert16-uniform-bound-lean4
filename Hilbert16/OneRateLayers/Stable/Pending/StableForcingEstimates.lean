@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.Stable.PassageFields
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # Estimates for the forcing of a stable passage
 -/

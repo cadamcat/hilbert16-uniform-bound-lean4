@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixIterated
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDirectBoth
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.RetainedCoordinates
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDirectBoth
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixIterated
 /-! # Transport of a calibrated monomial and its direct derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -113,12 +95,5 @@ theorem direct {ν : FlagExponent E.m} {ξ : Fin (E.n+E.k)} {c : ℝ}
   exact h.trans_eq (congrArg (fun t : ℝ => |t|) v.symm)
 
 end ScheduledWidthProjection
-
-#print axioms ScheduledWidthProjection.injective
-#print axioms ScheduledWidthProjection.value
-#print axioms ScheduledWidthProjection.ratio
-#print axioms ScheduledWidthProjection.independent
-#print axioms ScheduledWidthProjection.amplitude
-#print axioms ScheduledWidthProjection.direct
 
 end Hilbert16.CleanRoom.Route

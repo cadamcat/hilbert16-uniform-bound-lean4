@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.NumericalWeightThreshold
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
+import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
+import Hilbert16.CleanRoom.Calculus.PositiveChildren
 /-! # Weighting a deleted child with normalized jets
 
 A deleted child whose jets along all subwords of a word are at most `exp (-κ Re Z_j)` on the owning fringe gives, after
@@ -21,7 +8,6 @@ multiplication by the weight `W_j ^ a`, a weighted child jet at most the polynom
 `exp (-(a + κ - η) Re Z_j)`, at the forward targets of one common far threshold of the response. The weight factor is
 independent of the member and the point. Source: `04-calculus.tex:301–309,513–534`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -123,7 +109,5 @@ theorem normalizedChild_bound (O : FlagPacketResponse A seed)
     _ = childWeightFactor F t.band word a B * Real.exp (-(a + κ - η) * S) := by
         rw [list_sum_mul']
         rfl
-
-#print axioms normalizedChild_bound
 
 end Hilbert16.CleanRoom

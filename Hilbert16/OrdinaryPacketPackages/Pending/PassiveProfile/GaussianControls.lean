@@ -1,11 +1,5 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
-import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.GaussianTaylor
 /-! # Common scalar controls for narrow Gaussian domains -/
 
 noncomputable section

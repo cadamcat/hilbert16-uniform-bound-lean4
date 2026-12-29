@@ -1,26 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.PrefixBands
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.Retest.FormalArray
 /-!
 # Independent defects in the discarded free coordinates vanish
 
@@ -190,19 +168,5 @@ theorem additivePrefix_earlyFreeDefect_zero_on_domain (hmodel : IsAdditiveModel 
       (complexIndependentJet w (additivePrefixValue hmodel X G word sign j.val j.isLt.le α))
       (hinv w) (T.input z) 1]
   simp
-
-/-- The early free-coordinate defect vanishes on the domain of a listed raw. -/
-theorem additivePrefix_earlyFreeDefect_zero (hmodel : IsAdditiveModel model)
-    (X : AdditiveChargeData K model) (G : PrimitiveFlagMap model D) (word : List (Fin a))
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (Ev : PacketEvaluation
-      ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).toCore
-        (additiveMap_nodes_pos hmodel G)) T)
-    (sign : Bool) (j : Fin m) (α : Space j.val) (_hα : (sign, ⟨j.castSucc, α⟩) ∈ R.labels)
-    (hp : additiveLabelPrefix hmodel X G word (additivePrefixData_mk hmodel X G word) sign j α)
-    (w : List (ComplexDerivativeSlot (n + k))) (q : Fin k) (hq : (F.freeNode q).val < j.val)
-    {z : ℂ} (hz' : z ∈ Ev.domain sign ⟨j.castSucc, α⟩) :
-    liftedDefect (Ev.raw sign ⟨j.castSucc, α⟩) w (.independent (Fin.natAdd n q)) z = 0 :=
-  additivePrefix_earlyFreeDefect_zero_on_domain hmodel X G word Ev sign j α hp w q hq hz'
 
 end Hilbert16.AdditiveA

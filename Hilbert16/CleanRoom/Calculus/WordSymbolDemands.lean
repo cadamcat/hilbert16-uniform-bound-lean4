@@ -1,27 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
 import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.RetainedTailHeld
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.PointStrips
 /-! # The symbol demands of the words, fixed by the words
 
 The jets of the owning symbols of the packets of the words are read on the response of the packet. The symbol of band `l` at a
@@ -39,7 +20,6 @@ by one order and one open neighbourhood of the germ (`exists_wordSymbolDemands_t
 on the working request.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,95–127,245–313,356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -244,11 +224,5 @@ theorem wordSymbolDemand_refines_of_thresholds (C : PacketCore Tag F n b) (D : P
   exact wordSymbolDemand_refines hm C D Λ d w slot l inW (hJ.1.trans jet) (hJ.2.1.trans taylor)
     ((subset_closure.trans W.ordinary.closure_inside).trans inside)
     (inside.trans (subset_closure.trans (wordSymbolDemand hm C D Λ d w slot l).ordinary.closure_inside))
-
-#print axioms refines_of_sameBeforeCeiling
-#print axioms wordPrepared_sameBeforeCeiling
-#print axioms wordSymbolDemand_refines
-#print axioms exists_wordSymbolDemands_thresholds
-#print axioms wordSymbolDemand_refines_of_thresholds
 
 end Hilbert16.CleanRoom.JointGrowth

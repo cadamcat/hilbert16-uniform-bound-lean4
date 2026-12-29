@@ -1,27 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
 import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.SegmentTrials
 import Hilbert16.CleanRoom.Calculus.SheetPoints
 import Hilbert16.CleanRoom.Calculus.SheetService
 import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TubeRootWith
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The common Jacobian bound on a served sheet segment
 
 In the comparison tube the old marked raws are the actual equation.
@@ -30,7 +16,6 @@ points of both sheets and of the segment between them.
 Source: `04-calculus.tex:825–855,889–939,943–977,1060–1084`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -114,34 +99,5 @@ theorem equationsClose_of_tubeRoot {W : PacketRequest m n k b}
     rw [linear, eq_limitingJacobian jacobian real, limitJacobian]
   rw [← lift]
   exact equationsClose_of_localTube L source (wide x inside) same
-
-/-- Once both values lie in the same higher Taylor ball, the Jacobian
-bound holds along their entire interpolation segment. -/
-theorem equationsClose_on_tube_segment {W : PacketRequest m n k b}
-    {branch : Space (n + k) → Space q} {test : PacketTest F n b W} {sign : Bool} {j : Fin m} {z : ℂ}
-    {mark : Tag} {N broad : ℕ} {broadRadius C : ℝ} {value : ComplexSpace (n + k) → ComplexSpace q}
-    (h : TubeRootWith S branch (squareRealLinearization P) test sign j z mark N broad broadRadius C value)
-    {x₀ x₁ : ComplexSpace q} (first : ‖x₀ - branchTaylor branch test (N - 1) z‖ ≤ |z.im| ^ broad)
-    (last : ‖x₁ - branchTaylor branch test (N - 1) z‖ ≤ |z.im| ^ broad)
-    {t : ℝ} (between : t ∈ Icc (0 : ℝ) 1) :
-    EquationsClose P (limitJacobian P) sign j mark (ordinaryGraphInput (test.input z) (segmentAt x₀ x₁ t)) := by
-  let center := branchTaylor branch test (N - 1) z
-  have simplex : segmentAt x₀ x₁ t - center = (1 - t) • (x₀ - center) + t • (x₁ - center) := by
-    simp only [segmentAt, sub_smul, one_smul, smul_sub]
-    abel
-  have sum : ‖segmentAt x₀ x₁ t - center‖ ≤ |z.im| ^ broad := calc
-    _ ≤ (1 - t) * ‖x₀ - center‖ + t * ‖x₁ - center‖ := by
-      rw [simplex]
-      exact (norm_add_le _ _).trans_eq (by
-        rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr between.2), Real.norm_of_nonneg between.1])
-    _ ≤ (1 - t) * |z.im| ^ broad + t * |z.im| ^ broad :=
-      add_le_add (mul_le_mul_of_nonneg_left first (sub_nonneg.mpr between.2)) (mul_le_mul_of_nonneg_left last between.1)
-    _ = _ := by ring
-  exact equationsClose_of_tubeRoot h sum
-
-#print axioms eq_limitingJacobian
-#print axioms equationsClose_of_localTube
-#print axioms equationsClose_of_tubeRoot
-#print axioms equationsClose_on_tube_segment
 
 end Hilbert16.CleanRoom.Series

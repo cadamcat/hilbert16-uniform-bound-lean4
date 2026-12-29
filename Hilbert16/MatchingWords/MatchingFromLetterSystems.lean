@@ -1,31 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.WordData.CyclicNext
-import Hilbert16.Blueprint.Matching.WordData.Endpoints
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
 import Hilbert16.Blueprint.Matching.WordData.UsesCatalog
-import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
-import Hilbert16.Blueprint.Matching.WordData.WordEndpointPair
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricLetter
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricTemplates
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricWordRepresentation
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.MatchingSystems.Atlas
-import Hilbert16.MatchingSystems.LinkVariation
-import Hilbert16.MatchingSystems.LocalTarget
-import Hilbert16.MatchingSystems.MinorCharts
-import Hilbert16.MatchingSystems.WordGeometry
 import Hilbert16.MatchingWords.Compilation
 /-!
 # Matching word atlas from letter systems
@@ -363,7 +338,5 @@ theorem matching_from_letter_systems_proof {d a : ℕ} {A : PolynomialFieldFamil
     (systems : ∀ j, TerminalLetterSystem (C.letter j).presentation) :
     ∃ W : OpenWordAtlas d, W.UsesCatalog T C :=
   ⟨openWordAtlasFromLetterSystems d T C systems, openWordAtlas_usesCatalog T C systems⟩
-
-#print axioms matching_from_letter_systems_proof
 
 end Hilbert16.Blueprint.Packages

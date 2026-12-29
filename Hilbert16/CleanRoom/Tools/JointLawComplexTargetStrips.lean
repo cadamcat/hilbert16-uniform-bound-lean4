@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.Tools.JointLawEarlyTargetStrips
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Original
 /-! # Strip tests through the ordinary values of a family at points of its rooms
 
 A family with common Taylor control of its ordinary tests is read at points of its rooms of small height by strip tests:
@@ -22,7 +10,6 @@ the point, below the order of the control. The ordinary room, the least step bac
 family, before the points; the tests start as far before the points as asked. They keep every
 real affine equation of the ordinary values of their members. Source: `04-calculus.tex:46–57,663–713,729–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -204,40 +191,5 @@ theorem controlledFamily_targetStrips_after (A : ControlledPacketTests F b R ι)
   obtain ⟨μ, small⟩ := forward
   exact after μ (fun a j e positive high => small (member a) j e positive (high.trans taylor) (point a).re
     (room_point_columns A (member a) (rooms a)).2) heights
-
-/-- The ordinary values of a Taylor-controlled family at points of its rooms of small height, with real inputs in the smaller
-part of an ordinary room, are taken by strip tests with values in the larger part, with the real jets of the members at the
-columns of the points, and with the real affine equations of their members.
-Source: `04-calculus.tex:46–57,663–713,729–786`. -/
-theorem controlledFamily_targetStrips (A : ControlledPacketTests F b R ι) {M : ℕ}
-    (H : OrdinaryTaylorControl A M) (two : 2 ≤ M) (room : OrdinaryRoom n b) :
-    ∃ back least : ℝ, 0 < back ∧ back ≤ 1 ∧ 0 < least ∧
-      ∀ (κ : Type) (shift : κ → ℝ), (∀ a, 0 ≤ shift a) → ∀ (member : κ → ι) (point : κ → ℂ) (sign : κ → Bool)
-        (band : κ → Fin m),
-        (∀ a, (point a).im ≠ 0) → (∀ a, |(point a).im| ≤ least) →
-        (∀ a, point a ∈ ((A.test (member a)).geometry.room (sign a) (band a)).domain) →
-        (∀ a, complexify ((A.test (member a)).ordinary.real_reference (point a).re) ∈ room.smaller) →
-        ∃ O : StripTests n b κ, O.width = back ∧
-          (∀ a, MapsTo (O.value a) (interpolationStrip O.width) room.larger) ∧
-          (∀ a, point a ∈ interpolationStrip O.width ∧
-            O.value a (point a) = (A.test (member a)).ordinary.value (point a)) ∧
-          (∀ a e, e ≤ M - 2 → ∀ j, realJet e (fun s => (O.reference a s j : ℂ)) (point a).re =
-            realJet e (fun s => ((A.test (member a)).ordinary.real_reference s j : ℂ)) (point a).re) ∧
-          (∀ a, O.start a = (point a).re - back - shift a) ∧
-          (∀ a (d : ℕ) (M : Fin d → Fin n → ℝ), (∀ z, OrdinaryConstraint b M ((A.test (member a)).ordinary.value z)) →
-            ∀ z, OrdinaryConstraint b M (O.value a z)) ∧
-          (ShiftReach (fun a => (point a).re) shift (fun a => (A.test (member a)).path.anchor) →
-            (∀ L : ℝ, ∃ modulus : VanishingModulus, ∀ a, |(point a).re - (A.test (member a)).path.anchor| ≤ L →
-              |(point a).im| ≤ modulus.value (point a).re) →
-            O.SlowAbout (fun a => (A.test (member a)).path.anchor) O.start) := by
-  obtain ⟨back, least, backPos, backLe, leastPos, make⟩ := controlledFamily_targetStrips_after A H two room
-  refine ⟨back, least, backPos, backLe, leastPos, fun κ shift shiftNonneg member point sign band nonreal low rooms real => ?_⟩
-  obtain ⟨O, width, range, hits, jets, start, affine, slow, -⟩ :=
-    make κ shift shiftNonneg member point sign band nonreal low rooms real
-  exact ⟨O, width, range, hits, jets, start, affine, slow⟩
-
-#print axioms controlledFamily_targetStrips_afterAt
-#print axioms controlledFamily_targetStrips_after
-#print axioms controlledFamily_targetStrips
 
 end Hilbert16.CleanRoom.JointGrowth

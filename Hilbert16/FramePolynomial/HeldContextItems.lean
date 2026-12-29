@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.FiniteRequestUnion
-set_option autoImplicit false
+import Hilbert16.Blueprint.FrameOverlay
 
 namespace Hilbert16.FramePolynomial
 
@@ -147,27 +140,5 @@ theorem frameLibraryPreparation_heldInContext {S O Q : PacketRequest m n k b}
     exact held.2.transitions j (joins ▸ joined)
   · intro j joined
     exact held.2.earlierTransitions j (joins ▸ joined)
-
-/-- If both selected preparations renew at the same joins, their finite
-union pays the renewed items of both preparations.
-Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:291–313. -/
-theorem frameLibraryPreparation_unionHeld {P S Q T : PacketRequest m n k b}
-    (joins : P.retainedJoins = S.retainedJoins)
-    (left : HeldDemandsKept P Q) (right : HeldDemandsKept S T) :
-    HeldDemandsKept (unionReq P S) (unionReq Q T) := by
-  have leftJoins : (unionReq P S).retainedJoins = P.retainedJoins := by
-    change P.retainedJoins ∪ S.retainedJoins = P.retainedJoins
-    rw [← joins, Finset.union_self]
-  have rightJoins : (unionReq P S).retainedJoins = S.retainedJoins := leftJoins.trans joins
-  exact heldDemandsKept_union
-    (frameLibraryPreparation_heldInContext (Hilbert16.OwningSymbols.unionReq_refines_left P S)
-      leftJoins left)
-    (frameLibraryPreparation_heldInContext (Hilbert16.OwningSymbols.unionReq_refines_right P S)
-      rightJoins right)
-
-#print axioms frameLibraryPreparation_heldInContext
-#print axioms frameLibraryPreparation_unionHeld
-
-#print axioms heldDemandsKept_contextUnion
 
 end Hilbert16.FramePolynomial

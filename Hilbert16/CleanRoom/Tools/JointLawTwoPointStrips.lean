@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
-import Hilbert16.CleanRoom.Calculus.TwoPointStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 import Hilbert16.CleanRoom.Tools.JointLawComplexTargetStrips
-import Hilbert16.CleanRoom.Tools.JointLawEarlyTargetStrips
 import Hilbert16.CleanRoom.Tools.JointLawServedLift
+import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
 /-! # Strip tests through the ordinary values of a family at two points of one vertical line
 
 A family with common Taylor control of its ordinary tests is read at two points of its rooms on one vertical line by
@@ -27,7 +12,6 @@ heights and the corrected tests stay in the ordinary room. The ordinary room, th
 are fixed with the family and the separation, before the points.
 Source: `03-separation.tex:78–91`; `04-calculus.tex:46–57,663–713,729–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -220,49 +204,5 @@ theorem controlledFamily_twoPointStrips_after (A : ControlledPacketTests F b R �
     have := sizeω a
     change 3 * ψ.size a ≤ 3 * ω'.value (u a)
     linarith
-
-/-- The ordinary values of a Taylor-controlled family at two points of its rooms on one vertical line, the second equal
-to the first or apart from it relative to a power `s` of its height, are taken by strip tests with values in the larger part of an ordinary room, with the real
-jets of the members at the column below the order `N`, and with the real affine equations of their members.
-Source: `03-separation.tex:78–91`; `04-calculus.tex:46–57,663–713,729–786`. -/
-theorem controlledFamily_twoPointStrips (A : ControlledPacketTests F b R ι) {M : ℕ} (H : OrdinaryTaylorControl A M)
-    (N s : ℕ) (order : N + s + 3 ≤ M) (room : OrdinaryRoom n b) {sep : ℝ} (sep0 : 0 < sep) :
-    ∃ back least : ℝ, 0 < back ∧ back ≤ 1 ∧ 0 < least ∧
-      ∀ (κ : Type) (shift : κ → ℝ), (∀ a, 0 ≤ shift a) → ∀ (member : κ → ι) (point second : κ → ℂ)
-        (sign sign' : κ → Bool) (band band' : κ → Fin m),
-        (∀ a, (point a).im ≠ 0) → (∀ a, |(point a).im| ≤ least) →
-        (∀ a, point a ∈ ((A.test (member a)).geometry.room (sign a) (band a)).domain) →
-        (∀ a, (second a).re = (point a).re) → (∀ a, |(second a).im| ≤ least) →
-        (∀ a, second a ∈ ((A.test (member a)).geometry.room (sign' a) (band' a)).domain) →
-        (∀ a, second a = point a ∨
-          ((second a).im ≠ 0 ∧ sep * |(second a).im| ^ s ≤ |(point a).im ^ 2 - (second a).im ^ 2|)) →
-        (∀ a, complexify ((A.test (member a)).ordinary.real_reference (point a).re) ∈ room.smaller) →
-        ∃ O : StripTests n b κ, O.width = back ∧
-          (∀ a, MapsTo (O.value a) (interpolationStrip O.width) room.larger) ∧
-          (∀ a, point a ∈ interpolationStrip O.width ∧
-            O.value a (point a) = (A.test (member a)).ordinary.value (point a)) ∧
-          (∀ a, second a ∈ interpolationStrip O.width ∧
-            O.value a (second a) = (A.test (member a)).ordinary.value (second a)) ∧
-          (∀ a e, e < N → ∀ j, realJet e (fun s => (O.reference a s j : ℂ)) (point a).re =
-            realJet e (fun s => ((A.test (member a)).ordinary.real_reference s j : ℂ)) (point a).re) ∧
-          (∀ a, O.start a = (point a).re - back - shift a) ∧
-          (∀ a (d : ℕ) (Mx : Fin d → Fin n → ℝ),
-            (∀ z, OrdinaryConstraint b Mx ((A.test (member a)).ordinary.value z)) →
-            ∀ z, OrdinaryConstraint b Mx (O.value a z)) ∧
-          (ShiftReach (fun a => (point a).re) shift (fun a => (A.test (member a)).path.anchor) →
-            (∀ L : ℝ, ∃ modulus : VanishingModulus, ∀ a, |(point a).re - (A.test (member a)).path.anchor| ≤ L →
-              |(point a).im| ≤ modulus.value (point a).re) →
-            (∀ L : ℝ, ∃ modulus : VanishingModulus, ∀ a, |(point a).re - (A.test (member a)).path.anchor| ≤ L →
-              |(second a).im| ≤ modulus.value (point a).re) →
-            O.SlowAbout (fun a => (A.test (member a)).path.anchor) O.start) := by
-  obtain ⟨back, least, backPos, backLe, leastPos, make⟩ := controlledFamily_twoPointStrips_after A H N s order room sep0
-  refine ⟨back, least, backPos, backLe, leastPos, fun κ shift shift0 member point second sign sign' band band'
-    nonreal low rooms vertical low' rooms' cases real => ?_⟩
-  obtain ⟨O, width, range, first, secondV, jets, start, affine, slow, -⟩ :=
-    make κ shift shift0 member point second sign sign' band band' nonreal low rooms vertical low' rooms' cases real
-  exact ⟨O, width, range, first, secondV, jets, start, affine, slow⟩
-
-#print axioms controlledFamily_twoPointStrips_after
-#print axioms controlledFamily_twoPointStrips
 
 end Hilbert16.CleanRoom.JointGrowth

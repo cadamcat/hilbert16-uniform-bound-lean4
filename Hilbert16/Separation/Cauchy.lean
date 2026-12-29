@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 /-!
 The area Cauchy transform and its uniform norm estimate. Splitting the kernel at
@@ -115,6 +114,3 @@ theorem exists_areaCauchyTransform_bound :
     _ = C / Real.pi * (A + ∫ w : ℂ, ‖a w‖) := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_cauchyKernel_integral_bound
-#print axioms Hilbert16.Separation.exists_areaCauchyTransform_bound

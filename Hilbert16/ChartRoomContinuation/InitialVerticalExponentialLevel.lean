@@ -1,12 +1,6 @@
-import Hilbert16.FlagPaths.CxDerived
 import Hilbert16.FlagPaths.CxTower
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 /-! # The first exponential level with polynomial vertical jet bounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -66,7 +60,5 @@ theorem initialVerticalExponentialLevel_exists {K W : ℝ} (cap : 0 ≤ K) (widt
   · intro w hw
     rw [Complex.norm_exp, ← Real.exp_add, add_comm 1]
     exact Real.exp_le_exp.mpr (reBound w hw)
-
-#print axioms initialVerticalExponentialLevel_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

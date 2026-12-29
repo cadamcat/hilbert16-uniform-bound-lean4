@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetainedCopy
-import Hilbert16.CleanRoom.FloorEligibility
 import Hilbert16.CleanRoom.Tools.PrimitiveFlagRebase
-import Hilbert16.FlagSequences.FlagOperations
 /-! # The same added coordinates on the current and primitive flags -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -73,7 +66,5 @@ theorem scheduled_flag_rebase (S : FlagSaturation O) (f : Fin k ↪o Fin S.freeC
     exact ha _ (S.flag.selected_inside a)
   · filter_upwards [previous j same] with u hu z hz
     exact (retainedCopy_fresh ok j unused _).trans (hu z hz.1)
-
-#print axioms scheduled_flag_rebase
 
 end Hilbert16.CleanRoom.Route

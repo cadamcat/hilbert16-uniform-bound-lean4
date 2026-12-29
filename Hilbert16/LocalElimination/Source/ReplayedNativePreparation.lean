@@ -1,51 +1,13 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
+import Hilbert16.RawPackets.JointFrameLists
 import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Realization
 import Hilbert16.FramePolynomial.ConcreteFittedPlan
-import Hilbert16.FramePolynomial.Pending.CrossCoreSourceDomains
 import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.FitTools
-import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.NativeMembers
-import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.NativeRetention
-import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.RoomRetention
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 import Hilbert16.LocalElimination.Source.ReplayedFrameLibrary
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OrdinaryPacketPackages.Pending.ConcreteChartPlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalFixedRooms
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.JointFrameLists
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
+import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.NativeRetention
 import Hilbert16.RawPackets.Pending.AtomicResidualPacketData.PreparationFits
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Transfers
-import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
-import Hilbert16.Retest.FormalArray
 /-! # Room controls of the selected native replay preparation
 
 The original primitive traces determine the joint context's fixed
@@ -53,7 +15,6 @@ source guards and its later fitted rooms, on the literal finite
 preparation of this chart.
 Source: `03-separation.tex:91–112`, `04-calculus.tex:95–127,1107–1129`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 4000000
 noncomputable section
 
@@ -443,12 +404,5 @@ theorem replayedNativePreparation_controls
         fun z hz => ⟨by simpa only [wholeRoom o] using hz,ih.2 hz⟩⟩
   rw [literal L]
   exact foldRooms order
-
-#print axioms replayedNativePreparation_domains
-#print axioms replayedNativeContext_keeps
-#print axioms replayedNativeMember_fits
-#print axioms replayedNativeMember_keeps
-#print axioms replayedNativeContext_chart_room
-#print axioms replayedNativePreparation_controls
 
 end Hilbert16.CleanRoom

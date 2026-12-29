@@ -5,7 +5,6 @@ import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
 /-! # Explicit regular graphs of ordinary terminal operations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs

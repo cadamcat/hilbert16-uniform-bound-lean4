@@ -4,7 +4,6 @@ import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 import Hilbert16.CleanRoom.Calculus.VerticalTaylorJet
 /-! # The vertical Taylor polynomial of a real reference germ -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -38,7 +37,5 @@ theorem analytic_verticalJet_matches_realTaylor {f : ℂ → ℂ} {g : ℝ → �
   simp only [one_pow, mul_one, zero_add, one_mul] at realJetEq
   simp_rw [vertical]
   rw [jet, ← realJetEq, atReal, realTaylor_signedJet N a order]
-
-#print axioms analytic_verticalJet_matches_realTaylor
 
 end Hilbert16.CleanRoom

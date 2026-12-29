@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.StateScaling
 import Hilbert16.ScalarSubdivision.UniformBoxRestriction
 /-! # Actual prepared charts on arbitrary open physical subregions -/
 
@@ -47,18 +36,5 @@ def preparedRestrictedStatePiece : ScalarIdentityPiece A :=
   clockChangePiece (stateScalingPiece P (PreparedFamily.clockScale Q i) D) Q.center Q.sideSign
     (clockChangeDomain_afterStateScaling _ D Q.center Q.side
       (preparedClockDomain P hV hopen Q) hsub)
-
-theorem preparedRestrictedStatePiece_coordinate :
-    (preparedRestrictedStatePiece P hV hopen Q i hne R hsub).coordinate =
-      (preparedStatePiece P hV hopen Q i hne).coordinate := rfl
-
-theorem preparedRestrictedStatePiece_scalar :
-    (preparedRestrictedStatePiece P hV hopen Q i hne R hsub).scalar =
-      (preparedStatePiece P hV hopen Q i hne).scalar := rfl
-
-#print axioms preparedRestrictedScalingDomain
-#print axioms preparedRestrictedStatePiece
-#print axioms preparedRestrictedStatePiece_coordinate
-#print axioms preparedRestrictedStatePiece_scalar
 
 end Hilbert16.ScalarSubdivision

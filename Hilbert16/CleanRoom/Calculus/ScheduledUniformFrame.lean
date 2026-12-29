@@ -1,29 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
 import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReplyTransport
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The common source bounds on a change of head
 
 Changing the first member within the same frame leaves the working
 answers, ordinary rooms and trial bounds unchanged.
 Source: `04-calculus.tex:34–77,199–241,905–953,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -55,7 +37,5 @@ theorem UniformFloors.sameFrame (floors : S.UniformFloors) (frame : Series.SameF
     intro R joins items jet taylor advance held entries
     obtain ⟨next, selected, floor, bounded⟩ := select R joins items jet taylor advance held entries
     exact ⟨next, selected, floor.sameFrame frame, bounded⟩
-
-#print axioms UniformFloors.sameFrame
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

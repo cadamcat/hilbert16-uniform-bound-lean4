@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialCappedPolynomialJets
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentVerticalRules
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.VertCalc
 /-! # Polynomial vertical jet bounds at consecutive free nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -109,7 +100,5 @@ theorem initialFreeAdjacent_vertical_polynomial_exists {J K : ℝ} (realCap : 0 
       (pow_le_pow_right₀ leftOne (le_max_left _ _))) verticalCap
   rw [show C * f ^ power = K * f ^ power + G * f ^ power by dsimp [C]; ring]
   exact add_le_add nodeBudget le_rfl
-
-#print axioms initialFreeAdjacent_vertical_polynomial_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

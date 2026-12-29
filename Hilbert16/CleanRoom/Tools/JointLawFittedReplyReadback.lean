@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawFittedFamilyReadiness
 import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
 import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 /-! # Numerical comparisons of a fitted reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -52,7 +46,5 @@ theorem fittedReply_readback (readback : RoomComparisonReadback native A)
   · obtain ⟨t, ht, htClock⟩ := clock
     obtain ⟨r, hr, tr⟩ := toReply t ht
     exact ⟨r, hr, tr.symm.trans htClock⟩
-
-#print axioms fittedReply_readback
 
 end Hilbert16.CleanRoom.JointGrowth

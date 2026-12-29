@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.GeneratorJets.CoreDefs
 import Hilbert16.GeneratorJets.SplitStatements
-import Hilbert16.MatchingSystems.TerminalCalculus
 /-!
 # Primitive-order and call bounds for iterated symbolic derivatives.
 
@@ -322,20 +317,5 @@ theorem iterated_calls (e : Blueprint.TerminalExpression P) (w : List (Fin D)) :
       exact Finset.Subset.trans (usedCalls_partialDeriv _ _) ih
 
 end TerminalOrder
-
-/-- C1a bridge. -/
-theorem C1a_proof : partialDerivOrderStatement := by
-  intro D calls P e i
-  exact TerminalOrder.partialDeriv_order e i
-
-/-- C1b bridge. -/
-theorem C1b_proof : iteratedPartialDerivOrderStatement := by
-  intro D calls P e w
-  exact TerminalOrder.iterated_order e w
-
-/-- C1c bridge. -/
-theorem C1c_proof : iteratedPartialDerivCallsStatement := by
-  intro D calls P e w
-  exact TerminalOrder.iterated_calls e w
 
 end Hilbert16.GeneratorJets

@@ -1,12 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Restrictions of families with common cap estimates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.FamilyCapControl
@@ -78,12 +73,5 @@ theorem reindex (h : FamilyCapControl T) (σ : ι' → ι)
   obtain ⟨cf, cr⟩ := free_agreement _ _ (same i) old hs (free c lt.le le_rfl)
   rw [← ef, ← er, ← cf, ← cr]
   exact hU (σ i) u hu old.le
-
-/-- An all-free signature has no dependent predecessor.
-Source: 02-flags.tex:305–322,470–487. -/
-theorem all_free (tests : ι → PacketTest F n b R)
-    (free : ∀ j, j ∈ range F.freeNode) : FamilyCapControl tests := by
-  intro d _ _ _ _ lead
-  exact (lead.1 (free d)).elim
 
 end Hilbert16.Blueprint.FamilyCapControl

@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The integrating factor of the lateral transport operator -/
 
 noncomputable section

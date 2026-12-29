@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialFamilyDependentFreeGapComparison
 import Hilbert16.ChartRoomContinuation.InitialGapJets
 import Hilbert16.ChartRoomContinuation.InitialGapJetsFromAdjacent
-import Hilbert16.ChartRoomContinuation.InitialMixedGapComparison
 import Hilbert16.ChartRoomContinuation.InitialRetainedFreeRealControls
-import Hilbert16.FlagPaths.RealCalc
 /-! # Common finite jets of the ordered real logarithm gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -140,7 +132,5 @@ theorem initialFamily_mixed_gap_jets_exists
     (Finset.single_le_sum (fun l _ => cap l) (Finset.mem_univ j))
     (Finset.single_le_sum (fun l _ => Nat.zero_le (q l)) (Finset.mem_univ j))
     (gapOne j ⟨j.val + 1, h⟩ (Fin.lt_def.mpr (Nat.lt_succ_self j.val)))
-
-#print axioms initialFamily_mixed_gap_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

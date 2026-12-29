@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Extension
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Families
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.GraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Joining
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Polynomials
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Renaming
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Rescaling
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphDerivative
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
 /-! # Clearing inverse equations with the original nonzero guard -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers Hilbert16.Graphs

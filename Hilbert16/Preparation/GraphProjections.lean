@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.CellBases
 import Hilbert16.Preparation.GraphProjectionStatement
-import Hilbert16.Preparation.Statements
 /-!
 # Projection of analytic graph partitions
 
@@ -68,7 +67,5 @@ theorem graph_partition_projection_proof : GraphPartitionProjection := by
   refine ⟨E, rfl, ?_⟩
   intro i
   exact ⟨i, rfl⟩
-
-#print axioms graph_partition_projection_proof
 
 end Hilbert16.Preparation

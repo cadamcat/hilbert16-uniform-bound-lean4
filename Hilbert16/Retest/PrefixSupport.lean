@@ -76,6 +76,4 @@ theorem PrefixLeftFinite.isPWO {n : ℕ} {A : Set (FlagExponent n)}
       exact ⟨hmem k, hf.antitone (Nat.zero_le k)⟩
     exact Set.PartiallyWellOrderedOn.subsetProdLex hhead (fun a => ih (hA.2 a))
 
-#print axioms PrefixLeftFinite.isPWO
-
 end Hilbert16.Retest

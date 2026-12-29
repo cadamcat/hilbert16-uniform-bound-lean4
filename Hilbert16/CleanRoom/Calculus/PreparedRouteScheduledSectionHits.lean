@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledDerivativeSection
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSolvedInputs
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # The projected and exact hits of the derivative section -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -62,10 +34,6 @@ def input := (C.step.scalarMap 0).map
 
 theorem strict : StrictMono C.clock := C.read.storedMap.strictMono.comp C.step.strict
 
-theorem index : C.history.index = H.index ∘ C.clock := rfl
-
-theorem initial : C.history.initial = H.initial := rfl
-
 theorem graphRecipe (graph : H.endpoint.GraphRecipe) : C.history.endpoint.GraphRecipe :=
   C.ambient.graphRecipe_implicit C.step
     (H.graphRecipe_absorb _ (derivative_power_wellFormed i (Fin.last n) p) C.read C.positive graph)
@@ -78,8 +46,6 @@ theorem projected (a : ℕ) :
 theorem input_admissible (x : Space (n + k)) (hx : x ∈ (C.step.slots 0).core.realDomain) :
     C.input x ∈ (Y 0).core.realDomain :=
   C.read.storedMap.admissible _ ((C.step.scalarMap 0).admissible x hx)
-
-theorem root_map (x : Space (n + k)) : C.history.rootMap.map x = H.rootMap.map (C.input x) := rfl
 
 theorem read_slot (j : Fin (d + 1)) (x : Space (n + k)) (hx : x ∈ (C.step.slots 0).core.realDomain) :
     (C.step.slots j.castSucc).value x = (Y j).value (C.input x) :=
@@ -135,12 +101,5 @@ theorem exact_tail (graph : H.endpoint.GraphRecipe) (through : H.Through)
   refine ⟨s, grows, reached, C.history.graphRecipe_subsequence s grows (C.graphRecipe graph),
     rfl, rfl, fun a => ?_⟩
   exact (hits a).trans (C.read.storedMap.exact_hit _)
-
-#print axioms graphRecipe
-#print axioms projected
-#print axioms read_slot
-#print axioms derivative_zero
-#print axioms input_limits
-#print axioms exact_tail
 
 end Hilbert16.CleanRoom.Route.ScheduledDerivativeSection

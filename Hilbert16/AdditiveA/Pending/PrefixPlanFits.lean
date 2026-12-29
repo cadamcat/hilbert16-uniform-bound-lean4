@@ -1,27 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.Retest.FormalArray
 /-! # Room fit of the additive plans -/
 
 noncomputable section
@@ -135,5 +113,3 @@ theorem additivePrefixPlan_fits (hmodel : IsAdditiveModel model)
     exact absurd hU (fits_not_newItemDomain _ _ _ _ (by rfl) (by rfl) (by rfl))
 
 end Hilbert16.AdditiveA
-
-#print axioms Hilbert16.AdditiveA.additivePrefixPlan_fits

@@ -3,8 +3,6 @@ import Mathlib.Data.Complex.Basic
 import Lean.Elab.Tactic.Omega
 /-! # Finite lists in polynomial source decompositions -/
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace Hilbert16.PacketCalculus

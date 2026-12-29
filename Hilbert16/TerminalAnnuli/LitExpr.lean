@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalAnnuli.LiteralCharts
+import Hilbert16.MatchingSystems.TerminalCalculus
 /-!
 # Relabeled call-free expressions and functions given by regular expressions
 
@@ -94,89 +92,6 @@ namespace LitOn
 
 variable {D c : ℕ} {P : Fin c → PrimitiveCall D} {U V : Set (Space D)} {g h : Space D → ℝ}
 
-theorem mono (hg : LitOn P U g) (hVU : V ⊆ U) : LitOn P V g := by
-  obtain ⟨E, hE⟩ := hg
-  exact ⟨E, fun z hz => hE z (hVU hz)⟩
-
-theorem congr (hg : LitOn P U g) (hgh : ∀ z ∈ U, g z = h z) : LitOn P U h := by
-  obtain ⟨E, hE⟩ := hg
-  exact ⟨E, fun z hz => ⟨(hE z hz).1, (hE z hz).2.trans (hgh z hz)⟩⟩
-
-theorem const (U : Set (Space D)) (a : ℝ) : LitOn P U (fun _ => a) :=
-  ⟨.constant a, fun _ _ => ⟨trivial, rfl⟩⟩
-
-theorem coord (U : Set (Space D)) (j : Fin D) : LitOn P U (fun z => z j) :=
-  ⟨.coordinate j, fun _ _ => ⟨trivial, rfl⟩⟩
-
-theorem add (hg : LitOn P U g) (hh : LitOn P U h) : LitOn P U (fun z => g z + h z) := by
-  obtain ⟨E, hE⟩ := hg
-  obtain ⟨F, hF⟩ := hh
-  exact ⟨.add E F, fun z hz => ⟨⟨(hE z hz).1, (hF z hz).1⟩, by
-    simp only [TerminalExpression.eval, (hE z hz).2, (hF z hz).2]⟩⟩
-
-theorem mul (hg : LitOn P U g) (hh : LitOn P U h) : LitOn P U (fun z => g z * h z) := by
-  obtain ⟨E, hE⟩ := hg
-  obtain ⟨F, hF⟩ := hh
-  exact ⟨.mul E F, fun z hz => ⟨⟨(hE z hz).1, (hF z hz).1⟩, by
-    simp only [TerminalExpression.eval, (hE z hz).2, (hF z hz).2]⟩⟩
-
-theorem smul (a : ℝ) (hg : LitOn P U g) : LitOn P U (fun z => a * g z) :=
-  (const U a).mul hg
-
-theorem neg (hg : LitOn P U g) : LitOn P U (fun z => -g z) :=
-  ((smul (-1) hg)).congr fun z _ => by ring
-
-theorem sub (hg : LitOn P U g) (hh : LitOn P U h) : LitOn P U (fun z => g z - h z) :=
-  (hg.add hh.neg).congr fun z _ => by ring
-
-theorem inv (hg : LitOn P U g) (h0 : ∀ z ∈ U, g z ≠ 0) : LitOn P U (fun z => (g z)⁻¹) := by
-  obtain ⟨E, hE⟩ := hg
-  exact ⟨.inv E, fun z hz => ⟨⟨(hE z hz).1, by rw [(hE z hz).2]; exact h0 z hz⟩, by
-    simp only [TerminalExpression.eval, (hE z hz).2]⟩⟩
-
-theorem sum {n : ℕ} {g : Fin n → Space D → ℝ} (hg : ∀ k, LitOn P U (g k)) :
-    LitOn P U (fun z => ∑ k, g k z) := by
-  induction n with
-  | zero => exact (const U 0).congr fun z _ => by simp
-  | succ n ih =>
-      have h1 := ih (g := fun k => g (Fin.castSucc k)) (fun k => hg _)
-      exact (h1.add (hg (Fin.last n))).congr fun z _ => by rw [Fin.sum_univ_castSucc]
-
-/-- Affine exponentials of coordinates. -/
-theorem affineExp (U : Set (Space D)) (a : ℝ) (w : Space D) :
-    LitOn P U (fun z => Real.exp (a + ∑ j, w j * z j)) :=
-  ⟨.affineExponential a w, fun _ _ => ⟨trivial, rfl⟩⟩
-
-/-- Rational powers of a positive coordinate. -/
-theorem rpowCoord (j : Fin D) (q : ℚ) (hpos : ∀ z ∈ U, 0 < z j) :
-    LitOn P U (fun z => Real.rpow (z j) (q : ℝ)) :=
-  ⟨.rationalPower j q, fun z hz => ⟨hpos z hz, rfl⟩⟩
-
-/-- The transfer of a primitive call at its retained argument slots. -/
-theorem primitive (j : Fin c)
-    (hdom : ∀ z ∈ U, (P j).arguments z ∈ (P j).primitive.kernel.domain) :
-    LitOn P U (fun z => (P j).primitive.kernel.transfer ((P j).arguments z)) :=
-  ⟨.primitive j [], fun z hz => ⟨hdom z hz, rfl⟩⟩
-
-/-- A bounded analytic operation of expressions with values in its smaller ball. -/
-theorem analytic {a : ℕ} (op : BoundedAnalyticOperation a) {g : Fin a → Space D → ℝ}
-    (hg : ∀ k, LitOn P U (g k))
-    (hball : ∀ z ∈ U, (fun k => g k z) ∈ Metric.ball op.center op.radius) :
-    LitOn P U (fun z => op.value (fun k => g k z)) := by
-  choose E hE using hg
-  refine ⟨.analytic a op E, fun z hz => ⟨⟨fun k => (hE k z hz).1, ?_⟩, ?_⟩⟩
-  · have : (fun k => (E k).eval z) = fun k => g k z := funext fun k => (hE k z hz).2
-    simp only [this]
-    exact hball z hz
-  · have : (fun k => (E k).eval z) = fun k => g k z := funext fun k => (hE k z hz).2
-    simp only [TerminalExpression.eval, this]
-
-/-- A relabeled call-free expression. -/
-theorem ofLift {D₀ : ℕ} (f : Fin D₀ → Fin D) (e : LiteralExpression D₀)
-    (hreg : ∀ z ∈ U, e.RegularAt (fun j => z (f j))) :
-    LitOn P U (fun z => e.eval (fun j => z (f j))) :=
-  ⟨liftFree f e, fun z hz => ⟨(liftFree_regularAt f e z).mpr (hreg z hz), liftFree_eval f e z⟩⟩
-
 /-- A function given by a regular expression is analytic on an open set. -/
 theorem analyticOn (hg : LitOn P U g) (hU : IsOpen U) : AnalyticOnNhd ℝ g U := by
   obtain ⟨E, hE⟩ := hg
@@ -186,16 +101,7 @@ theorem analyticOn (hg : LitOn P U g) (hU : IsOpen U) : AnalyticOnNhd ℝ g U :=
   filter_upwards [hU.mem_nhds hz] with y hy
   exact (hE y hy).2
 
-/-- A function given by a regular expression is continuous on the set. -/
-theorem continuousOn (hg : LitOn P U g) (hU : IsOpen U) : ContinuousOn g U :=
-  (hg.analyticOn hU).continuousOn
-
 end LitOn
-
-/-- Regular everywhere: the given expression is regular at every point. -/
-theorem LitOn.continuous {D c : ℕ} {P : Fin c → PrimitiveCall D} {g : Space D → ℝ}
-    (hg : LitOn P univ g) : Continuous g :=
-  continuousOn_univ.mp (hg.continuousOn isOpen_univ)
 
 section Avoids
 
@@ -235,11 +141,6 @@ theorem avoidsCoord_inv {E : TerminalExpression P} {s : Fin D}
   intro x y hxy
   simp only [TerminalExpression.eval, hE x y hxy]
 
-theorem avoidsCoord_rpow {j s : Fin D} {q : ℚ} (h : j ≠ s) :
-    AvoidsCoord (P := P) (.rationalPower j q) s := by
-  intro x y hxy
-  simp only [TerminalExpression.eval, hxy j h]
-
 theorem avoidsCoord_affine {a : ℝ} {w : Space D} {s : Fin D} (hw : w s = 0) :
     AvoidsCoord (P := P) (.affineExponential a w) s := by
   intro x y hxy
@@ -274,10 +175,5 @@ theorem avoidsCoord_primitive {j : Fin c} {word : List (Fin (P j).argumentCount)
   exact hxy _ (h k)
 
 end Avoids
-
-#print axioms liftFree_eval
-#print axioms liftFree_regularAt
-#print axioms LitOn.analytic
-#print axioms LitOn.analyticOn
 
 end Hilbert16.TerminalAnnuli

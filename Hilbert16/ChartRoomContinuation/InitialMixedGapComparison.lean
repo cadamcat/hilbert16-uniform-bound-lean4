@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialDependentFreeRelativeGap
 import Hilbert16.ChartRoomContinuation.InitialFreeDependentLogFloor
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
 /-! # Comparisons of mixed adjacent gaps with their left logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -92,8 +87,5 @@ theorem initialDependentFree_gap_comparison_exists
       _ ≤ _ := mul_le_mul_of_nonneg_left lower bPositive.le
   rw [div_mul_eq_mul_div, div_le_iff₀ sumPositive]
   nlinarith only [financed]
-
-#print axioms initialFreeDependent_gap_comparison_exists
-#print axioms initialDependentFree_gap_comparison_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

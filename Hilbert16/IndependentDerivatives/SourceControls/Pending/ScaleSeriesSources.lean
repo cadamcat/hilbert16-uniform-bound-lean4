@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesLater
-import Hilbert16.IndependentDerivatives.SourceControls.ScaleTailProduction
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
 import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # Source controls for the original symbol-band series
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:315–354,356–402,407–452.

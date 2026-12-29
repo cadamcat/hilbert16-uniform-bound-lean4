@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCells
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-! # Definable choice in the last coordinate -/
 
 noncomputable section

@@ -1,23 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
-import Hilbert16.CleanRoom.Tools.JointLawLowerNativeAnchors
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAnchorMargins
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAnchorTail
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideGeometry
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideRooms
 import Hilbert16.CleanRoom.Tools.JointLawRetainedRoomAnchors
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawLowerNativeAnchors
+import Hilbert16.CleanRoom.Tools.JointLawRaisedSideRooms
 /-! # Profiled native anchors at a common raised side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -223,7 +210,5 @@ theorem nativeAnchorsOnRaisedCommonSides (I : IndependentAnchorTests targets nam
       rw [value q (fun D => (D.room sign j).good u)]
       rw [start q] at past
       exact (S q).good sign j u past
-
-#print axioms nativeAnchorsOnRaisedCommonSides
 
 end Hilbert16.CleanRoom.JointGrowth

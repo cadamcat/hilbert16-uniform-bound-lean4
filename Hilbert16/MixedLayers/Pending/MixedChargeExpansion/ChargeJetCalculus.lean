@@ -1,26 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Connected
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientAnalytic
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeSeriesDerivative
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeTermAnalytic
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAnalytic
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.CountableAnalytic
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetNormalConvergence
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.RecipeShape
-import Hilbert16.MixedLayers.Pending.MixedCoefficientBoxOpen
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeTermAnalytic
 /-! # Actual analyticity and directional derivatives of charge recipe jets -/
 
 noncomputable section

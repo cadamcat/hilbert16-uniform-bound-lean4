@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ForwardCuts
+import Hilbert16.Separation.ProxyCorrections
 import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
 /-!
 Ready cuts whose real start keeps half a unit from the room start and from
 the cut. An eligible member keeps the cut one spare unit before its backstep
@@ -85,24 +77,5 @@ theorem exists_coupled_ready_cuts_margin_window (base : CoupledFarThreshold G) (
     intro a ha hr
     have := csInf_le hbdd ⟨ha, hr⟩
     linarith
-
-/-- Ready cuts with a half-unit margin from the room start and the cut. -/
-theorem exists_coupled_ready_cuts_margin (base : CoupledFarThreshold G) (cutFloor : ℝ) :
-    ∃ far : CoupledFarThreshold G,
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ cut start : ℝ,
-        cutFloor ≤ cut ∧ max (A.test i).geometry.commonStart cut + 1 / 2 ≤ start ∧
-        (∀ u, cut ≤ u → far.threshold.Ready (A.test i).path u) ∧
-        ((A.test i).BackstepEligible far.threshold →
-          cut = (A.test i).workingAnchor - R.backstep - 1 ∧
-          start < max ((A.test i).workingAnchor - R.backstep)
-            ((A.test i).geometry.commonStart + 1)) := by
-  obtain ⟨far, hbase, hcuts⟩ := exists_coupled_ready_cuts_margin_window base cutFloor
-  refine ⟨far, hbase, fun i => ?_⟩
-  obtain ⟨cut, start, h₁, h₂, h₃, h₄, -⟩ := hcuts i
-  refine ⟨cut, start, h₁, h₂, h₃, fun h => ?_⟩
-  rw [(A.test i).geometry_backstep,
-    max_eq_right (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 1))]
-  exact h₄ h
 
 end Hilbert16.Separation

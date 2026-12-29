@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixRaw
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Restriction to announced raw factors
 
 Leave the representatives of the selected exponents unchanged and
@@ -25,7 +7,6 @@ those terms. The finite prefix calculation identifies every output
 whose projected inputs are retained, as a function on all points.
 Source: `04-calculus.tex:245–306,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -120,10 +101,5 @@ theorem seriesValue_restricted (clean : Bool) :
     exact funext fun x => congrArg Inv.inv (congrFun (zeroJacobian_restrict symbols A sign p base ρ) x)
   · intro s hs ν label i admit keep _ use ρ
     exact ρ.restrict_value s _ (by rw [ofPrefix_prefixOf, label.1.1]; exact use ν admit)
-
-#print axioms Reading.restrict_value
-#print axioms Reading.restrict_zero
-#print axioms zeroJacobian_restrict
-#print axioms seriesValue_restricted
 
 end Hilbert16.CleanRoom.Series

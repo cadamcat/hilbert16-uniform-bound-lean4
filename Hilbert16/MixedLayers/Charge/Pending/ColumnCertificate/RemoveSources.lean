@@ -1,12 +1,5 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Empty source lists for vanishing packet defects -/
 
 noncomputable section
@@ -78,21 +71,5 @@ theorem DifferentiatedPacketBounds.exists_without_sources_on_region {Tag : Type}
       background_label_transition := D.background_label_transition
       differentiated_background_join := D.differentiated_background_join },
     rfl, rfl, rfl, rfl⟩
-
-/-- Whole-room vanishing implies vanishing at each admitted source point.
-Source: 03-separation.tex:174–205 and 04-calculus.tex:101–127. -/
-theorem DifferentiatedPacketBounds.exists_without_sources {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {core : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}
-    {Ev : ∀ i, PacketEvaluation core (T.test i)} (D : DifferentiatedPacketBounds T Ev)
-    (hzero : ∀ i sign j a, RequestedSourceObject R sign j a →
-      ∀ w ∈ R.derivatives, ∀ direction z, z ∈ ((T.test i).geometry.room sign j).domain →
-        D.threshold.Ready (T.test i).path z.re →
-        liftedDefect (a.evaluation (Ev i)) w direction z = 0) :
-    ∃ D' : DifferentiatedPacketBounds T Ev,
-      D'.threshold = D.threshold ∧ D'.constant = D.constant ∧
-      D'.normalization = D.normalization ∧ D'.sourceCount = 0 :=
-  D.exists_without_sources_on_region fun i sign j a ha w hw direction z hz =>
-    hzero i sign j a ha w hw direction z (BandRoom.belowSide_subset_domain _ hz.1.1) hz.1.2.2
 
 end Hilbert16.Blueprint

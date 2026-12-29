@@ -1,40 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawEvaluationAtSample
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawRealAxisTests
-import Hilbert16.CleanRoom.Tools.JointLawRetainedContinuation
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
+import Hilbert16.CleanRoom.Tools.JointLawChartRebase
 import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
+import Hilbert16.CleanRoom.Tools.JointLawEvaluationAtSample
+import Hilbert16.CleanRoom.Tools.JointLawRealAxisTests
 /-! # Lifts of the packet data of a frame through served tests
 
 The tracked histories of the frame hold every served and tracked test of a first answer. An evaluated family in the
@@ -43,7 +14,6 @@ the served tests at its points: the lifted family is evaluated at the marks of i
 states, and the listed atoms keep their domains and germs at the points, since the frame is read at the marks.
 Source: `03-separation.tex:78–112,142–172,1211–1287`; `04-calculus.tex:34–77,90–158,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -238,8 +208,6 @@ theorem markedLift_of_tracked {data : PacketData C}
     ⟨labels, fun i sign j here => (facts i).2.2.2.2.2.2.2.1 sign j here⟩, served,
     fun i => (liftE i).trans (marksB i), zeros, constraints⟩
 
-#print axioms markedLift_of_tracked
-
 set_option maxHeartbeats 4000000 in
 /-- An evaluated family in the angular rooms, carried by the chart, explicit from its cuts, with a left slack and thin
 first rooms, of a request whose backstep is beyond a bound fixed with the output, is
@@ -296,47 +264,6 @@ theorem frame_thinLiftsWith (S : RoomService V near) (regime : PacketRegimeWitne
       obtain ⟨p, -, high, power⟩ := tracked.power
       exact V.carrier_carries.mpr ⟨tracked.rules, fun i => (power i).trans_le high, rays.references, tracked.taylor⟩
     exact ⟨B, G, bounds, tracked, (familyAdmittedAt_zero _ B).mpr ⟨tracked.angular, carriedB⟩, facts⟩
-
-#print axioms frame_thinLiftsWith
-
-/-- An evaluated family in the angular rooms, carried by the chart, explicit from its cuts, with a left slack and thin
-first rooms, of a request whose backstep is beyond a bound fixed with the output, is
-lifted at the ready output request by served and tracked tests, at the marks of its free paths, at some number of jets.
-Source: `03-separation.tex:78–112,142–172,1211–1287`; `04-calculus.tex:34–77,90–158,223–241,663–713,751–817`. -/
-theorem frame_thinLifts (S : RoomService V near) (regime : PacketRegimeWitness C) (within : P.FirstRoomsIn S)
-    (orders : ∀ R, 10 ≤ (P.plan R).working.taylorOrder) {depth : RayDepth V.chart}
-    (serve : ∀ W : PacketRequest m n k b, S.Below W → ServesRoomsIn V.chart V.mark V.order V.power near depth W)
-    (atMarks : ReadsAtMarks V.carrier V.mark C) (main : TerminalMarksFree C.toPacketAtlas)
-    (backgrounds : ∀ l, TerminalMarksFree (C.backgroundAtlas l))
-    (later : (P.trackedHistories S regime within).LaterFamilies) (targets : (P.trackedHistories S regime within).TargetFamilies)
-    (probes : (P.trackedHistories S regime within).ProbesAndAims) (order : ℕ) (coherence : PacketCoherence C order P.plan)
-    (accepts : DatumEvaluationRooms C ((P.trackedHistories S regime within).datum regime later targets probes order coherence))
-    (again : ∀ R {κ : Type} (B : ControlledPacketTests F b (P.plan R).working κ) (G : ∀ i, PacketEvaluation C (B.test i)),
-      MarkedHistories (data := (P.trackedHistories S regime within).datum regime later targets probes order coherence)
-        V.mark R B G → accepts.accepts R κ B G)
-    (R : PacketRequest m n k b) :
-    ∃ (jets : ℕ) (side back : ℝ), (P.plan R).working.backstep ≤ back ∧ ∀ (Q : PacketRequest m n k b) {ι : Type}
-      (A : ControlledPacketTests F b (P.plan Q).working ι) (E : ∀ i, PacketEvaluation C (A.test i)),
-      jets ≤ (P.plan Q).working.jetOrder → jets ≤ (P.plan Q).working.taylorOrder →
-      side ≤ (P.plan Q).working.minimumSideWeight →
-      (∀ j, 2 * (P.plan Q).working.maximumJoinEpsilon j ≤ (P.plan R).working.maximumJoinEpsilon j) →
-      back < (P.plan Q).working.backstep → 12 ≤ (P.plan Q).working.taylorOrder →
-      order + 2 ≤ (P.plan Q).working.taylorOrder → A.InAngularRooms → V.carrier.Carries A →
-      (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - (P.plan Q).working.backstep)) → SlackThinRooms depth A →
-      ∀ atoms : List (PacketAtom C), order ≤ (P.plan R).working.jetOrder → ∀ μ : VanishingModulus,
-        ∃ (K : ComplexPathLiftControl) (H : RateThreshold m),
-          (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-          ∀ points : ι → ℂ, SamplePoints (data := (P.trackedHistories S regime within).datum regime later targets probes
-              order coherence) R A E atoms μ H points →
-            MarkedLift V.mark (frameRooms S regime within later targets probes order coherence) accepts R A E atoms
-              points K := by
-  obtain ⟨side₀, lead₀, jets₁, lead0, families⟩ := serve _ (within.2 (P.first R))
-  obtain ⟨jets₂, lifts⟩ := frame_thinLiftsWith S regime within orders atMarks main backgrounds later targets probes order
-    coherence accepts again (depth := depth)
-  obtain ⟨side, back, backLe, rest⟩ := lifts R (jets₁ := jets₁) ⟨side₀, lead₀, lead0, families⟩
-  exact ⟨max jets₂ (2 * jets₁ + 2), side, back, backLe, rest⟩
-
-#print axioms frame_thinLifts
 
 end OwnAnswers
 

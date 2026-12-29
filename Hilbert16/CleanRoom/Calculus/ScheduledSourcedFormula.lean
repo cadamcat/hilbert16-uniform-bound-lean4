@@ -1,38 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.ScheduledAtomStore
-import Hilbert16.CleanRoom.Calculus.ScheduledChartFormulaFormation
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedStore
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Store
+import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
 /-! # Formula induction retaining the actual source and marked service
 
 Every intermediate result remains available to the following
 operands at its stored slot. The final state of a finite evaluation
 uses one chart and one source record for all the computations.
 Source: `04-calculus.tex:185–241,245–432,505–537,623–652,1068–1087`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -192,9 +165,5 @@ theorem SourcedFormulaSteps.service (laws : SourcedFormulaSteps V B order)
   choose select pay using fun t (fs : Fin t → PacketFormula (d + 1) n m k)
     (valid : ∀ i, Stage.wellFormed Y B (fs i)) => laws.evaluateList ready initial fs valid
   exact ⟨⟨ready, V, near, order, stored, select⟩, rfl, rfl, rfl, pay⟩
-
-#print axioms SourcedFormulaSteps.evaluate
-#print axioms SourcedFormulaSteps.evaluateList
-#print axioms SourcedFormulaSteps.service
 
 end Hilbert16.CleanRoom.PacketFormula

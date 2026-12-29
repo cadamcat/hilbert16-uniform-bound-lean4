@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedInputs
-import Hilbert16.CleanRoom.Calculus.PositiveCertifiedSource
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
 import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
 import Hilbert16.CleanRoom.Calculus.PositiveSideCosineLevel
-import Hilbert16.CleanRoom.Calculus.PositiveSideParts
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
 /-! # Small errors and side cosines along the joint transport
 
 Along a subsequence of inside points ready at the levels `q`, with certified tests at the points within bounds of
@@ -28,7 +12,6 @@ band, and so are those of the certified tests. The tests are ready at one level 
 they carry the reference logarithms and rates of the members at the points (`exists_level_side_rate_cos`).
 Source: `02-flags.tex:581–597,672–690`; `03-separation.tex:1080–1092,1211–1299`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -94,7 +77,5 @@ theorem CoreConfiguration.eventually_joint_small (c : CoreConfiguration D contin
         (rateGapLevelThreshold_ready_mono hQq (ready (ψ q)))
     exact hQ (Tt q).path (Tt q).geometry (bounds q).1 (bounds q).2.1 (bounds q).2.2 u readyT
       (by linarith) sign l hstTl
-
-#print axioms CoreConfiguration.eventually_joint_small
 
 end Hilbert16.CleanRoom

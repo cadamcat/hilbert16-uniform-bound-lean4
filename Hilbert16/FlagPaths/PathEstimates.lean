@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.Estimates
 /-!
 # The path-estimate package
@@ -18,7 +16,5 @@ theorem flag_path_estimates_proof {m k : ℕ} {F : FlagSignature m k}
       Nonempty (UniformPathEstimates V N) :=
   ⟨N + 2, le_rfl, fun _ => Hilbert16.FlagPaths.uniform_estimates (S := N + 2) hA (by omega)
     (by omega) le_rfl (by omega)⟩
-
-#print axioms Hilbert16.Blueprint.Packages.flag_path_estimates_proof
 
 end Hilbert16.Blueprint.Packages

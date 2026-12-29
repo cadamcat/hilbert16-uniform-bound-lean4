@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.LinearReduction
-import Hilbert16.FlagSequences.LogarithmInsertion
-import Hilbert16.FlagSequences.ScalarElimination
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.BoundedLogInsertion
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.BoundedLogProjection
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.UnboundedLogInsertion
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.UnboundedLogProjection
 /-! # Logarithm insertion retaining the ordinary backgrounds and inverse -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.FlagSequences

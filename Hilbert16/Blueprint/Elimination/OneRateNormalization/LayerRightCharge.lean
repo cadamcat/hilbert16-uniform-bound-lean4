@@ -1,6 +1,4 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `layerRightCharge`

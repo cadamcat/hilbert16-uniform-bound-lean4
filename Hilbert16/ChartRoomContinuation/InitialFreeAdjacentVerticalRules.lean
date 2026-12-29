@@ -1,20 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
+import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
 /-! # The real and vertical formulas for a free adjacent gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -84,7 +73,5 @@ theorem initialFreeAdjacent_vertical_rules {m k : ℕ} {F : FlagSignature m k}
       rw [D.free_identity z mem.1 l, D.free_identity z mem.1 next, formula z mem.2,
         add_sub_cancel_left, show z - (P.anchor : ℂ) = _ from clock w]
       rfl
-
-#print axioms initialFreeAdjacent_vertical_rules
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

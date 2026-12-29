@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.BackgroundFitTransport
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
-import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Family
 import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Properties
 import Hilbert16.PacketCalculus.Pending.PolyForwardFamilies.Requests
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
 /-! # Background fits on certified polynomial families
 
 The certified source state pays the background items which it already lists.
@@ -135,8 +110,5 @@ theorem certified_background_later {R : PacketRequest m n k b}
   have lists := (M.refines Q).trans joined
   exact backgroundRoomFits_of_prepared (C := C) (Y := Y) (B := J) rfl (closure_mono large)
     (D.uniform_forward_anchors.certified_background Y S₀ hc) paid lists.2.2.2.2.2.2.1 lists.2.2.2.1
-
-#print axioms certified_background
-#print axioms certified_background_later
 
 end Hilbert16.PacketCalculus.PolyForwardFamilies

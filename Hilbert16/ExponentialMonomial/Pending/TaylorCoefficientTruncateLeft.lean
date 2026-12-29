@@ -1,7 +1,4 @@
-import Hilbert16.ExponentialMonomial.TaylorBounds
 import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Removing left product terms that cannot reach a given exponent -/
 
 noncomputable section

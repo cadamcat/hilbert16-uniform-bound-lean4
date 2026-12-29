@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Matching.WordData.ComponentSeparation
-import Hilbert16.Blueprint.Matching.WordData.Endpoints
-import Hilbert16.Blueprint.Matching.WordData.FirstPoint
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
-import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Matching.WordData.WordMinorChart
-import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.MatchingSystems.FiberCharts
-import Hilbert16.MatchingSystems.FlowBox
 import Hilbert16.MatchingSystems.LocalTarget
-import Hilbert16.MatchingSystems.WordGeometry
+import Hilbert16.MatchingSystems.FlowBox
 import Hilbert16.Rotation.Neighborhoods
 /-!
 # Regular fiber components separate hyperbolic orbits
@@ -39,9 +26,6 @@ def firstPointCLM (W : WordMatchingSystem) : Space (2 * W.links + W.auxiliary) �
     (ContinuousLinearMap.pi fun i =>
       ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (2 * W.links + W.auxiliary) => ℝ)
         (Fin.castAdd W.auxiliary i))
-
-theorem firstPointCLM_apply (W : WordMatchingSystem) (y : Space (2 * W.links + W.auxiliary)) :
-    firstPointCLM W y = W.firstPoint y := rfl
 
 /-- A connected component of a regular minor fiber through a target keeps its first endpoint
 on the target orbit. -/
@@ -200,5 +184,3 @@ theorem Hilbert16.Blueprint.Packages.matching_component_separation_proof {d : �
     exact ⟨z, T, hz, hT, hper, hnc, himg⟩
   exact Hilbert16.Rotation.periodic_orbits_eq_of_inter_nonempty hCp hDp
     (⟨_, h1, h2⟩ : (C ∩ D).Nonempty)
-
-#print axioms Hilbert16.Blueprint.Packages.matching_component_separation_proof

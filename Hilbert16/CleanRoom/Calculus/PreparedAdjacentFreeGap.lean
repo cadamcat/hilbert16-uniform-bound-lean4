@@ -1,10 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedEntireCapRate
 /-! # Real gap speed between successive free nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -113,7 +110,5 @@ theorem FreePath.adjacentFreeGap_rateBounds (P : FreePath F) (rules : FollowsFre
     have dep := (links zero).1
     rw [initial, matchNode] at dep
     exact (dep (mem_range_self next)).elim
-
-#print axioms FreePath.adjacentFreeGap_rateBounds
 
 end Hilbert16.CleanRoom

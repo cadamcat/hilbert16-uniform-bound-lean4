@@ -1,30 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
 import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendRequests
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The short windows on an earlier trial admission
 
 Only the fixed answer and its literal reading at the given reserve
 are needed for the paired columns.
 Source: `04-calculus.tex:42–77,101–127,223–241,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -62,7 +42,5 @@ theorem PreparedListAnswerData.ShortWindows.reply_at_larger_reserve {S : Prepare
   rw [family_weaken_trans reference (refines_replyReference (S.working a).controls (S.reserve_nonnegative a))
     fit rfl rfl] at reply
   exact reply
-
-#print axioms PreparedListAnswerData.ShortWindows.reply_at_larger_reserve
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

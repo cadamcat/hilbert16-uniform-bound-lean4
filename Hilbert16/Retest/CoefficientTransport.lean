@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Group.Pi.Basic
 import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Transport by finite coefficient extraction
 
@@ -48,8 +47,5 @@ theorem coefficientTransport_congr {A B : Set (FlagExponent n)}
   intro p hp
   have hpfiber : p ∈ taylorCoefficientFiber A B g := by simpa using hp
   exact congrArg (jet p) (h hpfiber.1)
-
-#print axioms coefficientTransport
-#print axioms coefficientTransport_congr
 
 end Hilbert16.Retest

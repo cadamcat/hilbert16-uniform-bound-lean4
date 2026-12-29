@@ -1,8 +1,4 @@
 import Hilbert16.AdditivePrimitives.FormalSlow
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Canonical formal slow primitives on the half boxes -/
 
 noncomputable section

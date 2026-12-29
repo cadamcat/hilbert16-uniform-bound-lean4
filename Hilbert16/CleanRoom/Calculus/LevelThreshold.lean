@@ -1,13 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Levels of the rates, the reference logarithms and their gaps
 
 Levels of the rates, the reference logarithms and their gaps are common thresholds of every family, and readiness for
 them gives the levels. Source: `04-calculus.tex:46–77,795–849`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

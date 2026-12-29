@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Elimination.AbsoluteClosure
-import Hilbert16.Blueprint.Matching.WordData.ComponentSeparation
-import Hilbert16.Blueprint.Matching.WordData.OpenWordAtlas
-import Hilbert16.Blueprint.Matching.WordData.TargetRegular
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MatchingSystems.Atlas
 
 /-!

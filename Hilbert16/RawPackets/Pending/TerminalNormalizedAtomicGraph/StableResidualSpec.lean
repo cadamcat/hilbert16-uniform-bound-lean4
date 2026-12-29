@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.HolomorphicStableRoom
 import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.TerminalModels.HolomorphicStableRoom
 /-! # Independent stable families after an initial fast segment -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCharts.AdjustedPacketBackgrounds
 import Hilbert16.EliminationCharts.AsymptoticScaleCuts
-import Hilbert16.EliminationCharts.BackgroundSaturation
-import Hilbert16.EliminationCharts.PacketPerturbationHierarchy
-import Hilbert16.EliminationCharts.PacketPerturbations
 /-!
 # Saturated actual packet regimes under vanishing perturbations
 
@@ -107,7 +98,3 @@ theorem packet_perturbation_regime (A : PacketRegimeWitness C)
       exact hbackground q i }, fun _ => rfl⟩
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.packetHybridFlag
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_selected_saturated_flag
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_regime

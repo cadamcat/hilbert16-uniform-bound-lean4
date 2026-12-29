@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 /-! # Comparisons of the values at certified response points
 
@@ -12,7 +6,6 @@ scales of the seed at the same physical point.
 Source: `03-separation.tex:91–112,1211–1299`; `04-calculus.tex:46–77,93–122,494–537`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,18 +47,5 @@ theorem CertifiedValuePointClauses.of_same_inputs
   exact ⟨input.trans sameInput, mark.trans marks,
     fun l => (rate l).trans (by unfold FreePath.rate; rw [same.2.1]),
     fun l => (logs l).trans (congrFun (congrFun same.2.1 l) z.re), room, error⟩
-
-/-- At the same point a response reads the calibrated input, lift and
-rate scales of its seed. -/
-theorem FlagPacketResponse.certifiedValuePointClauses {R R₀ : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {seed : ∀ i, PacketFlagEvaluation C (A.test i)}
-    (O : FlagPacketResponse A seed) (i : ι) {T : PacketTest F n b R₀} {ET : PacketEvaluation C T}
-    {sign : Bool} {j : Fin m} {z : ℂ}
-    (h : CertifiedValuePointClauses (A.test i) (seed i).lift T ET sign j z) :
-    CertifiedValuePointClauses (O.family.test i) (O.evaluation i).lift T ET sign j z :=
-  h.of_same_inputs (O.same_inputs i) (funext fun s => funext fun l => (O.lifts i s l).symm)
-
-#print axioms CertifiedValuePointClauses.of_same_inputs
-#print axioms FlagPacketResponse.certifiedValuePointClauses
 
 end Hilbert16.CleanRoom

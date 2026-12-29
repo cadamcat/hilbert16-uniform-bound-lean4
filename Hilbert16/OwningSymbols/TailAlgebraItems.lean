@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LeafRoomDemand
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.Pending.TailZero
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.SumAtlasDef
 import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailItems
 import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.RawProductTree
+import Hilbert16.OwningSymbols.TailItems
 /-! # Coefficient tails and tail series whose demands read only items
 
 The zero and constant tails ask for the request of their root, the sum and product tails join it with the demands of their
@@ -37,7 +9,6 @@ builds its coefficients from these by casts, sums and products. So all of them r
 the data fixed before the ceiling, when their parts do.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,157–158,245–313,315–354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -45,7 +16,6 @@ namespace Hilbert16.OwningSymbols
 open Hilbert16.Blueprint Hilbert16.IndependentDerivatives
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
 
 section RequestsX
 
@@ -278,15 +248,6 @@ end TailSeries
 end SeriesX
 
 section RequestsN
-
-theorem leafRoomRequest_namedWithin (V : PacketAtlas Tag F n b) (R : PacketRequest m n k b) :
-    (leafRoomRequest V R).NamedWithin R := fun _ h => h
-
-theorem leafRoomRequestAll_namedWithin (Vs : List (PacketAtlas Tag F n b)) (R : PacketRequest m n k b) :
-    (leafRoomRequestAll Vs R).NamedWithin R := by
-  induction Vs with
-  | nil => exact PacketRequest.NamedWithin.refl R
-  | cons V Vs ih => exact (leafRoomRequest_namedWithin V _).trans ih
 
 theorem summandRequest_namedWithin (V₁ V₂ : PacketAtlas Tag F n b) (R : PacketRequest m n k b) :
     (summandRequest V₁ V₂ R).NamedWithin R := fun _ h => h
@@ -589,10 +550,5 @@ theorem exp_readsBeforeCeiling {x : TailSeries C D i hi} {hx : x.Positive} {cont
 end TailSeries
 
 end SeriesC
-
-#print axioms productTailCoreOf_readsItems
-#print axioms productTailCoreOf_readsBeforeCeiling
-#print axioms TailSeries.geom_readsItems
-#print axioms TailSeries.exp_readsBeforeCeiling
 
 end Hilbert16.OwningSymbols

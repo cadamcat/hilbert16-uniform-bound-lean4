@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastNormOps
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ExpTaylorCoeff
-import Hilbert16.MixedLayers.Pending.InvTaylorCoeff
 import Hilbert16.MixedLayers.Pending.OperationSeries
-import Hilbert16.MixedLayers.Pending.SnormAdd
-import Hilbert16.MixedLayers.Pending.SnormOne
+import Hilbert16.MixedLayers.FastNormOps
+import Hilbert16.MixedLayers.Pending.InvTaylorCoeff
+import Hilbert16.MixedLayers.Pending.ExpTaylorCoeff
 /-!
 # The reciprocal and the exponential in the weighted norm
 

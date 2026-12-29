@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SourceGeometry
 /-!
 # The inner proxy domain lies in the glued domains
 
@@ -104,5 +98,3 @@ theorem innerProxyDomain_subset_rootClipped {m k : ℕ} {F : FlagSignature m k} 
   exact ⟨hcoupled, hclip⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.innerProxyDomain_subset_rootClipped

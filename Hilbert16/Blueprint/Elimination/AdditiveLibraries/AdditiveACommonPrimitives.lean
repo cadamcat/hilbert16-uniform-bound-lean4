@@ -1,14 +1,7 @@
 import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
 import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.CanonicalInfinitePrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.NormalizedRadialPrimitives
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.Elimination.InfinitePrimitives.CanonicalInfinitePrimitives
 
 /-!
 # `AdditiveACommonPrimitives`

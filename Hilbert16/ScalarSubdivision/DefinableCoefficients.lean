@@ -1,8 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableOperations
 import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PolynomialRoots
 /-! # Definable coefficients of polynomial families -/
 
@@ -100,8 +96,5 @@ theorem fiberPolynomial_definable {n : ℕ} (f : MvPolynomial (Fin (n + 1)) ℝ)
   · simpa only [Fin.snoc_last] using DefinablePolynomialFamily.constant hB Polynomial.X
   · simpa only [Fin.snoc_castSucc, MvPolynomial.eval_X] using
       DefinablePolynomialFamily.C hB (globallySubanalytic_polynomialGraphOn hB (MvPolynomial.X j))
-
-#print axioms DefinablePolynomialFamily.eval₂
-#print axioms fiberPolynomial_definable
 
 end Hilbert16.ScalarSubdivision

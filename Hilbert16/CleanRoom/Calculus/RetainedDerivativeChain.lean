@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
+import Hilbert16.CleanRoom.Calculus.ZeroSubtreeWords
 import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
 import Hilbert16.CleanRoom.Calculus.PositiveFreeJoint
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.SymbolChildren
-import Hilbert16.CleanRoom.Calculus.ZeroSubtreeWords
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The derivative chain of the words
 
 The packets of the words, each the kept derivative of the packet before it with the retained owning symbols of that packet,
@@ -28,7 +11,6 @@ retained symbol at its own band under the zero prefix are nonnegative. After the
 of the word has the zero subtree under the zero prefix through the node of that input.
 Source: `04-calculus.tex:315–402,494–537,588–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -78,10 +60,5 @@ Source: `04-calculus.tex:588–592`. -/
 theorem retainedChain_freeZeroSubtrees (hm : 0 < m) (C : PacketCore Tag F n b) (D : PacketData C)
     (positive : C.tree.array.IsPositive) : FreeZeroSubtrees (retainedChain hm C D positive) :=
   fun w l earliest => retainedChain_zeroSubtree hm C D positive w l earliest
-
-#print axioms retainedWordPacket_logarithm
-#print axioms retainedChain
-#print axioms retainedChain_zeroSubtree
-#print axioms retainedChain_freeZeroSubtrees
 
 end Hilbert16.CleanRoom

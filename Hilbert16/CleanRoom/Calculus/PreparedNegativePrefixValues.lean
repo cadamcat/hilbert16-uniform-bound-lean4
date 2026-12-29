@@ -1,43 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularNativeMarkedData
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
 import Hilbert16.CleanRoom.Calculus.FormationPreparedJoint
-import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
+import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
 import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Negative-prefix values at selected marked members -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.Route
 
@@ -81,48 +49,5 @@ def PreparedMarkedRead {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : S
   PreparedRetainedReplyInputsInReservedClasses D continuation ∧
     MarkedSamples V.mark continuation.rooms continuation.evaluations continuation.ready ∧
     (∀ hm : 0 < m, PreparedMarkedNativeSchedules V D hm)
-
-/-- A common lower bound for cutoff source precision, both at the recorded
-cost and after comparison with its baseline.
-Source: `03-separation.tex:174–204`; `04-calculus.tex:46–77,407–432`. -/
-def ResponseCutoffPrecisionAtLeast
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {seed : ∀ i, PacketFlagEvaluation C (A.test i)}
-    (O : FlagPacketResponse A seed) (floor : ℝ) : Prop :=
-  ∀ i sign j a ha word hw direction q,
-    let source := (O.bounds.sources i sign j a ha word hw direction).source q
-    match source.mechanism with
-    | .cutoff .. => floor ≤ source.precision ∧ floor ≤ source.precision * source.costLower
-    | .join .. => True
-
-/-- The cleanup rate on a marked response with source-loss bounds. The rate
-and angle use the finite request and its given cutoff precision floor.
-Source: `04-calculus.tex:407–432,505–537,540–558`. -/
-def NegativeRateBelowLastAfterWithSourceLosses
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} (D : PacketData C) (continuation : RoomComplexPathSupply C D)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) : Prop :=
-  C.tree.array.IsPositive → ZeroPrefixPruned C → ∀ request : PacketRequest m n k b, OrdinaryRequirementsAtGerm request →
-    ∀ asked : Finset (List (ComplexDerivativeSlot (n + k))), ∃ (J : ℕ) (E : List (PacketRequest m n k b))
-      (room : Set (ComplexSpace n)) (lead : ℝ), IsOpen room ∧ Hilbert16.Blueprint.complexify b ∈ room ∧ 0 ≤ lead ∧
-      ∀ words : PacketRequest m n k b, KeepsLabels request words → words.derivatives ⊆ asked →
-        J ≤ words.jetOrder → J ≤ words.taylorOrder →
-        ∀ floor : ℝ, 0 < floor →
-        ∃ c₀ θ₀ sideFloor : ℝ, 0 < c₀ ∧ 0 < θ₀ ∧
-          ∀ c : CoreConfiguration D continuation room words, c.AnglesBelow θ₀ →
-            sideFloor ≤ (D.plan c.Q).working.minimumSideWeight → c.Demands E → c.Asked →
-            c.Marked mark → TerminalStripMode.familyWithin .bounded c.A →
-            ResponseSourceLosses c.O → ResponseCutoffPrecisionAtLeast c.O floor →
-            c.ChildDecayAtOn c₀ (fun p => lead ≤ familyLead c.A p.i p.z)
-
-/-- The negative-prefix estimates of a selected marked member are read on its
-bounded responses with source-loss bounds.
-Source: `04-calculus.tex:407–432,505–537,540–558`. -/
-def PreparedNegativePrefixValues : Prop :=
-  ∀ {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C K : PacketCore Tag F n b} (V : ServedChart K)
-    (D : PacketData C) (continuation : RoomComplexPathSupply C D) (_hm : 0 < m),
-    PreparedMarkedRead V D continuation → NegativeRateBelowLastAfterWithSourceLosses D continuation V.mark
 
 end Hilbert16.CleanRoom.Route

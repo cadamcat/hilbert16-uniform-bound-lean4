@@ -1,18 +1,9 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AffinePathJets
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.DependentDifferenceLimits
+import Hilbert16.ChartRoomContinuation.AffinePathJets
 import Hilbert16.ChartRoomContinuation.InterpolatedBackgroundJets
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
 /-! # Real jets of the gap between selected dependent chart nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -62,7 +53,5 @@ theorem interpolatedPath_dependent_gap_jets
     (fun l hl => sub_eq_zero.mpr (before l hl)) leadPositive
     (fun l hl => later l (leadLater.trans_le hl)) ((smooth d).sub (smooth e))
     (mul_nonneg (by norm_num) positive.le) remainder gap limit
-
-#print axioms interpolatedPath_dependent_gap_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

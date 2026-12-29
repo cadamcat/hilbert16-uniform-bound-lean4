@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.L2Admit
 import Hilbert16.TerminalAnnuli.L2Displacement
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
 /-!
 # Trimmed end amplitudes via one-sided decay
 
@@ -119,8 +112,5 @@ theorem l2_trimmed_right_le (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P 
       B₀ * Real.exp (-(m / 4) * Δ) :=
     mul_le_mul_of_nonneg_right (hend j hj) hexp
   exact le_trans hdec hfin
-
-#print axioms l2_trimmed_left_le
-#print axioms l2_trimmed_right_le
 
 end Hilbert16.TerminalAnnuli

@@ -1,17 +1,6 @@
 import Hilbert16.AdditiveB.Packets
 import Hilbert16.AdditiveB.Pending.ResidualLibraryAperture
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBLibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 /-!
 # The residual additive retestable library
 
@@ -63,7 +52,5 @@ theorem additive_b_retestable_library_proof :
   · exact hamplitude.trans (hBa ▸ mul_le_mul_of_nonneg_right (min_le_left _ _) hm)
   · exact hinput.trans (hBi ▸ mul_le_mul_of_nonneg_right (min_le_left _ _) ho)
   · exact hparameter.trans (hBp ▸ mul_le_mul_of_nonneg_right (min_le_left _ _) ho)
-
-#print axioms additive_b_retestable_library_proof
 
 end Hilbert16.Blueprint.Packages

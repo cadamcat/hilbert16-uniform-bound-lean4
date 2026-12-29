@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
 import Hilbert16.RawPackets.ConcreteSourceAtomicNormalization
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
 import Hilbert16.RawPackets.TerminalConcreteSourceDivergentGraph
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Terminal charts retaining concrete provenance on their selected libraries -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.RawPacketCovers
@@ -40,18 +31,5 @@ theorem terminal_forward_source_frame_chart_exists
   obtain ⟨H, room, coverage⟩ :=
     normalized_atomic_graph_frame_chart_with_forwardFreeSet N hzero
   exact ⟨N, H, room, coverage, concrete⟩
-
-theorem terminal_concrete_source_frame_chart_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
-    (sequence : ℕ → Space (a+n+extra)) (hzero : ∀ q, sequence q ∈ G.zeros)
-    (hcorner : ¬ Nonempty (BoundedTerminalJetCorner E G sequence)) :
-    ∃ N : NormalizedTerminalAtomicGraph G sequence,
-      ∃ H : AtomicFrameChart N.presentation,
-        ∀ j, PrimitiveLibraryConcretePlanSources (N.graph.call j).primitive.library := by
-  obtain ⟨N, H, _, _, sources⟩ := terminal_forward_source_frame_chart_exists E G sequence hzero hcorner
-  exact ⟨N, H, fun j => (sources j).concretePlans⟩
-
-#print axioms terminal_forward_source_frame_chart_exists
 
 end Hilbert16.RawPackets

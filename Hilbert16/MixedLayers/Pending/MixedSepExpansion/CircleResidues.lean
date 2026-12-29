@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionMultiplicity
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionOutsideProduct
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.MixedLayers.Pending.CircleExpInvPow
-import Hilbert16.MixedLayers.Pending.CircleExpInvPowOut
-import Hilbert16.MixedLayers.Pending.ConvolutionSeparated
 import Hilbert16.MixedLayers.Pending.HighEstimatePieces
-import Hilbert16.MixedLayers.Pending.PartialFractionCoeff
-import Hilbert16.MixedLayers.Pending.PartialFractions
+import Hilbert16.MixedLayers.Pending.ConvolutionSeparated
 /-! # A localized residue formula for an exact convolution -/
 
 noncomputable section

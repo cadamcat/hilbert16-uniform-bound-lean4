@@ -1,14 +1,8 @@
-import Hilbert16.AnalyticOperations.FormalArray
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.Positive.PositivePacketEstimates
+import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoefficientWords
+import Hilbert16.Retest.SemigroupSupport
+import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
 import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
 /-! # Finite Taylor words of reachable positive raw prefixes -/
 
 noncomputable section
@@ -121,24 +115,5 @@ abbrev RawPrefixTaylorIndex (A : PacketTuple C s) (sign : Bool)
     (d : Fin (m + 1)) (μ : Space d.val) :=
   Σ word : ↥(rawPrefixCoefficientWords A sign d μ),
     ↥(rawPrefixColorings A sign d word.val)
-
-/-- Every indexed raw factor lies on a reachable original prefix. -/
-theorem rawPrefixTaylorIndex_reachable (A : PacketTuple C s) (sign : Bool)
-    (d : Fin (m + 1)) (μ : Space d.val) (p : RawPrefixTaylorIndex A sign d μ)
-    (q : Fin p.1.val.length) :
-    reachableRawPrefix (A.core (p.2.val q)).tree sign (Nat.le_of_lt_succ d.isLt)
-      (exponentCoordinates d.val (p.1.val.get q)) := by
-  classical
-  exact (Finset.mem_filter.mp p.2.property).2 q
-
-/-- An indexed prefix is a sum of the actual strict-positive raw
-increments, so it belongs to their additive closure. -/
-theorem rawPrefixTaylorIndex_mem_closure (A : PacketTuple C s) (sign : Bool)
-    (d : Fin (m + 1)) (μ : Space d.val) (p : RawPrefixTaylorIndex A sign d μ) :
-    exponentOfCoordinates d.val μ ∈ AddSubmonoid.closure (rawPositivePrefixSupport A sign d) := by
-  have hp := (mem_rawPrefixCoefficientWords A sign d μ p.1.val).mp p.1.property
-  rw [← hp.2]
-  exact (AddSubmonoid.closure (rawPositivePrefixSupport A sign d)).list_sum_mem
-    (fun ν hν => AddSubmonoid.subset_closure (hp.1 ν hν))
 
 end Hilbert16.AnalyticOperations

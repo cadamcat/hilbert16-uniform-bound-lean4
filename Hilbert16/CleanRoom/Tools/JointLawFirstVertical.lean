@@ -1,20 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
 /-! # Ordinary growth from the first vertical comparison
 
 The first real slopes and the differentiated linear Taylor errors of a controlled family bound its ordinary growth in
 the rooms without elapsed time. Source: `02-flags.tex:338–364`; `04-calculus.tex:46–62,110–127,746–784`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -109,9 +100,5 @@ theorem firstVerticalComparison_of_derivativeTaylor (A : ControlledPacketTests F
   exact ⟨jets 1 le_rfl (le_max_left _ _),
     by simpa only [show 1 + 1 - 1 = (1 : ℕ) by decide, pow_one]
       using comparison 1 1 (le_max_left _ _) le_rfl le_rfl⟩
-
-#print axioms ordinaryRoomGrowth_nil_of_first_vertical
-#print axioms rateGapOrdinaryGrowth_of_first_vertical
-#print axioms firstVerticalComparison_of_derivativeTaylor
 
 end Hilbert16.CleanRoom.JointGrowth

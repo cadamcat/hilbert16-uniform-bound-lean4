@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticJets
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
 /-! # Request-level growth of an analytic function of the ordinary coordinates
 
 The raw jets of the words of a finite set of words are bounded by the bound of the derivatives up to the longest
@@ -23,7 +10,6 @@ raws are those of the frame. So on a family of the frame whose prepared labels g
 `|K|` plus that constant of the words of the request (`OrdinaryAnalytic.Datum.growthOfBase`).
 Source: `03-separation.tex:93–103`; `04-calculus.tex:210–285,288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -167,8 +153,5 @@ theorem growthOfBase :
       _ ≤ (|K| + c) * S := mul_le_mul_of_nonneg_right (by linarith [hc0]) hS.le
 
 end Datum
-
-#print axioms Datum.raw_logPlusNorm_le
-#print axioms Datum.growthOfBase
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

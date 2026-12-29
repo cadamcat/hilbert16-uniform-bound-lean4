@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.AdditiveA.PrefixShiftsBase
 /-! # Expansion of a power of a sum by logarithmic choices -/
 
 noncomputable section

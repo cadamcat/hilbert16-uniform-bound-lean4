@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.TerminalModels.BoundedScalarExistence
 import Hilbert16.TerminalModels.StableScalarExistence
 noncomputable section
 

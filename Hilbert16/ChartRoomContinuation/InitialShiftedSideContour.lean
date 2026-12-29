@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialShiftedSideLevelTwo
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.MonoRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # A continuous side with a small defining-function correction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -76,7 +66,5 @@ theorem initialSetup_exists_shifted_side
   have h := anti u hu ⟨lower.le, upper.le⟩ ⟨oldLower.le, oldUpper.le⟩ order
   change barrier u (T.side sign j u) = 0 at oldZero
   linarith only [h, oldZero, rootValue, (shiftBounds u hu).1]
-
-#print axioms initialSetup_exists_shifted_side
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

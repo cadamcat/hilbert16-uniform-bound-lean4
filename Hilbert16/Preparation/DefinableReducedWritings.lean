@@ -1,26 +1,10 @@
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Hilbert16.Preparation.CompactAnalyticDefinability
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DefinableRationalPowers
-import Hilbert16.Preparation.DefinableReciprocal
-import Hilbert16.Preparation.DefinableRestriction
 import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.LocalAnalyticDefinability
 import Hilbert16.Preparation.PreparedCellPartitions
+import Hilbert16.Preparation.DefinableRationalPowers
+import Hilbert16.Preparation.CompactAnalyticDefinability
+import Hilbert16.Preparation.DefinableReciprocal
 import Hilbert16.Preparation.PreparedPairComparability
-import Hilbert16.Preparation.SetCellRefinement
-import Hilbert16.Preparation.Statements
 /-!
 # Definable reduced writings and preparation upgrade
 
@@ -379,9 +363,6 @@ def rightBlock {a b : ℕ} (v : Space (a + b)) : Space b :=
 def leftBlockCLM (a b : ℕ) : Space (a + b) →L[ℝ] Space a :=
   ContinuousLinearMap.pi (fun i => ContinuousLinearMap.proj (Fin.castAdd b i))
 
-def rightBlockCLM (a b : ℕ) : Space (a + b) →L[ℝ] Space b :=
-  ContinuousLinearMap.pi (fun j => ContinuousLinearMap.proj (Fin.natAdd a j))
-
 @[simp] theorem leftBlock_append {a b : ℕ} (u : Space a) (w : Space b) :
     leftBlock (Fin.append u w) = u := by
   funext i
@@ -429,35 +410,6 @@ def CloseReducedWriting.restrict {n : ℕ} {C D : Set (Space (n + 1))}
     rcases W.hclose with h0 | ⟨ε, hε0, hε1, hcl⟩
     ·refine Or.inl (fun p ⟨t, ht⟩ => h0 p ⟨t, hDC ht⟩)
     · exact Or.inr ⟨ε, hε0, hε1, fun z hz => hcl z (hDC hz)⟩
-
-/-- Restrict a `CubeReducedWriting` to a subset. -/
-def CubeReducedWriting.restrict {n : ℕ} {C D : Set (Space (n + 1))}
-    {f : Space (n + 1) → ℝ} (W : CubeReducedWriting C f) (hDC : D ⊆ C) :
-    CubeReducedWriting D f where
-  θ := W.θ
-  s := W.s
-  A := W.A
-  r := W.r
-  M := W.M
-  c := W.c
-  q := W.q
-  V := W.V
-  O := W.O
-  hθ := W.hθ
-  hs := W.hs
-  hsign := fun z hz => W.hsign z (hDC hz)
-  hclose := by
-    rcases W.hclose with h0 | ⟨ε, hε0, hε1, hcl⟩
-    · refine Or.inl (fun p ⟨t, ht⟩ => h0 p ⟨t, hDC ht⟩)
-    · exact Or.inr ⟨ε, hε0, hε1, fun z hz => hcl z (hDC hz)⟩
-  hA := W.hA
-  hc := W.hc
-  hO := W.hO
-  hcube := W.hcube
-  hV := W.hV
-  hVpos := W.hVpos
-  hbdd := fun z hz => W.hbdd z (hDC hz)
-  heq := fun z hz => W.heq z (hDC hz)
 
 /-- Replace the center of a `DefinableReducedWriting` by an everywhere-equal function
 on the domain when `θ` agrees with `θ'` on `Fin.init '' C`. -/

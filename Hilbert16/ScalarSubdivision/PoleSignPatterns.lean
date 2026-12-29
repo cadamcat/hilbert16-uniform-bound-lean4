@@ -1,7 +1,6 @@
 import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.CoefficientStrata
 import Hilbert16.ScalarSubdivision.ConjugateGrouping
-import Hilbert16.ScalarSubdivision.ConjugatePoleMultisets
 /-! # Fixed real-root and conjugate-pair index sets on sign strata -/
 
 noncomputable section
@@ -84,8 +83,5 @@ theorem FixedPoleHalfplanes.product_grouping {α : Type} {q : ℕ} {B : Set α}
   rw [G.real_multiset p hp, G.upper_multiset p hp] at h
   simp only [poleTupleMultiset, Multiset.map_map, Function.comp_def] at h
   exact h
-
-#print axioms fixedPoleHalfplanes
-#print axioms FixedPoleHalfplanes.product_grouping
 
 end Hilbert16.ScalarSubdivision

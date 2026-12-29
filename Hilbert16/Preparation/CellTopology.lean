@@ -1,5 +1,4 @@
 import Mathlib.Topology.LocallyClosed
-import Mathlib.Topology.Constructions
 import Hilbert16.Preparation.Statements
 /-!
 # Local closedness of analytic cells

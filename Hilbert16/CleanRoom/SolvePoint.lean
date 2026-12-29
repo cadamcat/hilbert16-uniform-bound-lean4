@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.BranchGraph
 import Hilbert16.CleanRoom.SolveGraphs
 /-! # Pointwise inputs of the root comparison
@@ -13,7 +10,6 @@ the field difference at one of them plus the variation of the center
 jets along the segment between them.
 Source: `04-calculus.tex:675–687`, `05-elimination.tex:319–332,528–556`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -66,9 +62,5 @@ theorem branch_dist_le_of_zero {p q : ℕ} {P : RealRegularImplicitProblem p q}
   rw [hG, sub_zero, mul_assoc]
   exact mul_le_mul_of_nonneg_left (P.linearization.symm.toContinuousLinearMap.le_opNorm _)
     zero_le_two
-
-#print axioms norm_iteratedFDeriv_sub_le_segment
-#print axioms norm_iteratedFDeriv_sub_two_points
-#print axioms branch_dist_le_of_zero
 
 end Hilbert16.CleanRoom

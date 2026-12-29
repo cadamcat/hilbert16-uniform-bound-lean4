@@ -1,12 +1,5 @@
 import Mathlib.Analysis.Calculus.Taylor
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
 import Hilbert16.CleanRoom.Calculus.HorizontalPointStrips
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # The real Taylor error between two entering columns
 
 An ordinary trial matches the real composite branch jets through a
@@ -15,7 +8,6 @@ derivative on the short segment give the error needed to prescribe the
 real input at the safe column.
 Source: `03-separation.tex:149–172`; `04-calculus.tex:101–127,695–786,839–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -103,8 +95,5 @@ theorem horizontalPointStrips_of_real_jets {r : ℕ} {c : Space r} {κ : Type} (
   · intro t _
     have h := (O.jet_bound a j (N + 3) t).trans (le_max_right 0 _)
     simpa only [Hilbert16.ImplicitRoots.realJet_ofReal, Complex.norm_real, Real.norm_eq_abs] using h
-
-#print axioms horizontal_error_of_matched_jets
-#print axioms horizontalPointStrips_of_real_jets
 
 end Hilbert16.CleanRoom

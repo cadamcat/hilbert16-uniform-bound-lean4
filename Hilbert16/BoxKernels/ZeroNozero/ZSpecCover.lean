@@ -2,14 +2,9 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.BaseLayer.BaseKernel
-import Hilbert16.BoxKernels.BaseLayer.BaseRoom
-import Hilbert16.BoxKernels.PowerNozero.LongPres
-import Hilbert16.BoxKernels.PowerNozero.Pending.RatWeight
 import Hilbert16.BoxKernels.PowerNozero.SpecCover
 import Hilbert16.BoxKernels.ZeroNozero.Pending.ZRooms
-import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
 /-!
 # Zero-exponent layer specs at centers and their library rooms
 
@@ -226,8 +221,5 @@ theorem zLayerAt_small (c : ℝ × Space (N.factor.ordinaryCount + 2))
   rw [zbmax_bound]
   have := N.factor.radius_positive
   linarith
-
-#print axioms zLayerAt
-#print axioms exists_zroom_lib
 
 end Hilbert16.BoxKernels

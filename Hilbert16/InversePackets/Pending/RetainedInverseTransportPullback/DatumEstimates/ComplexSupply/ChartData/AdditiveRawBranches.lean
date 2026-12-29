@@ -1,26 +1,6 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.PrefixShifts
 import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.Retest.FormalArray
 /-! # Representative transport for the canonical additive raw jet -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -58,22 +38,5 @@ theorem additivePrefixJet_representations (hmodel : IsAdditiveModel model)
   · exact ⟨fun _ _ => ⟨rfl, rfl⟩, fun t _ => ⟨t, rfl, rfl, rfl⟩⟩
   · unfold additivePrefixRaw
     split_ifs <;> exact ⟨fun _ _ => ⟨rfl, rfl⟩, fun t _ => ⟨t, rfl, rfl, rfl⟩⟩
-
-/-- Representatives of the canonical additive jet have the same ambient
-function germ, including at different determination tags.
-Source: 04-calculus.tex:93–100,663–674; 06-additive.tex:1209–1434. -/
-theorem additivePrefixJet_germs (hmodel : IsAdditiveModel model)
-    (X : AdditiveChargeData K model) (G : PrimitiveFlagMap model D) (word : List (Fin a))
-    (sign : Bool) (α : PacketLabel m) {s t : FlagLift F} {x y : ComplexSpace (n + k)}
-    (r : RepresentativeAt
-      ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).raw sign α) s x)
-    (r' : RepresentativeAt
-      ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).raw sign α) t y) :
-    ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).raw sign α).value
-      r.representative =ᶠ[𝓝 x]
-      ((additivePrefixJet hmodel X G word (additivePrefixData_mk hmodel X G word)).raw sign α).value
-        r'.representative :=
-  Filter.EventuallyEq.of_eq
-    ((additivePrefixJet_representations hmodel X G word sign α).1 r.representative r'.representative).2
 
 end Hilbert16.InversePackets.DatumEstimates

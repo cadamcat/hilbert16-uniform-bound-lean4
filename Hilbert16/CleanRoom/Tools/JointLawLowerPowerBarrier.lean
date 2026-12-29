@@ -4,7 +4,6 @@ import Hilbert16.FlagContours.Band
 import Hilbert16.FlagContours.SideDeriv
 /-! # The side barrier at a smaller power and a larger weight -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -33,7 +32,5 @@ theorem barrierRe_le_of_decreased_power_and_raised_weight (G : BandDetermination
   change _ - newWeight * (∑ l ∈ Finset.univ.filter (j < ·), (G.scale l z).re) - _ ≤
     _ - oldWeight * (∑ l ∈ Finset.univ.filter (j < ·), (G.scale l z).re) - _
   linarith only [margin, coupled]
-
-#print axioms barrierRe_le_of_decreased_power_and_raised_weight
 
 end Hilbert16.CleanRoom.JointGrowth

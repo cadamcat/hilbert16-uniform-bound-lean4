@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.PreparedWindowAdmission
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The common numbers of the selected bounded prefix
 
 The controlled prefix retains the exact selected histories and the side and
@@ -27,7 +9,6 @@ seam bounds of their finite request. A cofinal tail keeps the working cuts.
 Source: 03-separation.tex:91–112,142–172,1211–1287,1335–1392.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,7 +63,5 @@ theorem WindowWorkingPrefixWithCharges.on_tail {O : OrdinaryRoom n b} {R : Packe
     tail.control_threshold.symm ▸ state.control_clock, tail.bounds_threshold.symm ▸ state.packet_clock,
     state.family_clock, state.marked.reindex _, ⟨strip.reindex _, box, tracked.reindex _, contain⟩,
     anglesQ, sideQ, powerQ, fun i sign => (state.join_bound (i + N) sign).trans_eq (same i sign).symm⟩
-
-#print axioms WindowWorkingPrefixWithCharges.on_tail
 
 end Hilbert16.CleanRoom

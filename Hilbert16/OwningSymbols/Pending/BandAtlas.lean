@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Grafted band atlases
 
@@ -33,9 +19,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
 private theorem exponentCoordinates_zero (m : ℕ) (ν : FlagExponent (m + 1)) :
     exponentCoordinates (m + 1) ν 0 = (ofLex ν).1 := rfl
-
-private theorem exponentCoordinates_succ (m : ℕ) (ν : FlagExponent (m + 1)) (j : Fin m) :
-    exponentCoordinates (m + 1) ν j.succ = exponentCoordinates m (ofLex ν).2 j := rfl
 
 private theorem exponentCoordinates_toLex_zero (m : ℕ) (c : ℝ) (y : FlagExponent m) :
     exponentCoordinates (m + 1) (toLex (c, y)) 0 = c := rfl
@@ -143,8 +126,6 @@ private theorem prefixLeftFinite_family :
             exact hc hpre
           rw [this]
           exact PrefixLeftFinite.of_finite finite_empty
-
-
 
 private def zeroLiftedFunction (Tag : Type) (N : ℕ) : LiftedFunction Tag N where
   Representative := Tag
@@ -1031,16 +1012,5 @@ theorem bandAtlas_exists {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin 
 
 /- Proof sketch. `⟨graftedBandAtlas BD, _⟩`: its tree's children are `graftedChildren BD` (above), whose first branch
 (`j.val < i.val` and the prefix is `π`'s) is `{π ⟨j.val, hj⟩}`; `Set.mem_singleton`. -/
-/-- The grafted band atlas has the fixed prefix `π` as a branch below the band: at each band `j < i`, on the prefix of
-`π`, the child `π j`. Source: 03-separation.tex:62–76; 04-calculus.tex:245–313,356–390. -/
-theorem bandAtlas_exists_path {C : PacketCore Tag F n b} {D : PacketData C} {i : Fin m}
-    {hi : i.val + 1 < m} {π : Space i.val} {root : Bool → LiftedFunction Tag (n + k)}
-    (BD : BandData C D i hi π root) :
-    ∃ BA : BandAtlas BD, ∀ sign (j : Fin m) (hj : j.val < i.val),
-      π ⟨j.val, hj⟩ ∈ BA.atlas.tree.children sign j (fun l => π ⟨l.val, lt_trans l.isLt hj⟩) := by
-  refine ⟨graftedBandAtlas BD, fun sign j hj => ?_⟩
-  change π ⟨j.val, hj⟩ ∈ graftedChildren BD sign j (fun l => π ⟨l.val, lt_trans l.isLt hj⟩)
-  dsimp only [graftedChildren]
-  rw [dif_pos hj, if_pos rfl, Set.mem_singleton_iff]
 
 end Hilbert16.OwningSymbols

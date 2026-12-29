@@ -1,27 +1,4 @@
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.FormalRoom
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.OuterSlowRoom
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.RationalResonanceInverse
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordForcing
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordPolynomials
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ZeroConstantPrimitive
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.PolydiscTaylor
 /-! # The resonant logarithm of the slope primitive on the positive-profile slice -/
 
 noncomputable section

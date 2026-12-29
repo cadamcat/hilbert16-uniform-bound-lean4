@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastRoomConstants
-import Hilbert16.MixedLayers.FastRoomGap
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
 /-!
 # Positivity of the room ratio
 -/

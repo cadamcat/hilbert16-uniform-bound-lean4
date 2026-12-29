@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.BoundedActionField
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
 import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
 /-! # Exact real restriction of the full bounded-action forcing -/
 
 noncomputable section
@@ -114,8 +106,5 @@ theorem slowComplexActionForcing_real_values {a n : ℕ} (reverse : Bool) (r : F
     (hx : complexify x ∈ slowComplexActionDomain reverse r g) :
     (slowComplexActionForcing reverse r g (complexify x)).im = 0 := by
   rw [slowComplexActionForcing_real reverse r g x hx, Complex.ofReal_im]
-
-#print axioms slowComplexActionForcing_real
-#print axioms slowComplexActionForcing_real_values
 
 end Hilbert16.TerminalModels

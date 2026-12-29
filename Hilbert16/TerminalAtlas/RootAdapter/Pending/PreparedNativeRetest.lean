@@ -1,89 +1,18 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalList
 import Hilbert16.CleanRoom.Calculus.CanonicalStart
 import Hilbert16.CleanRoom.Calculus.InitialChartTraceList
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
 import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptList
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptMember
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOperations
-import Hilbert16.CleanRoom.Calculus.SweptRecordedMember
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Tools.PassivePrimitiveReplay
-import Hilbert16.CleanRoom.Tools.ProjectedRetestChart
-import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.InitialChartDataOf
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.CanonicalPolynomialTest
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.CanonicalRebuildOnSlice
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.FixedRecipeReplays
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MeasuredLibrary
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipePolynomial
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeLeavesOnChart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeList
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptPrimitiveMembers
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptRetainedRecipe
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedListPolynomial
 /-! # The prepared test of the selected native recipe on an enlarged flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -351,9 +280,5 @@ theorem scheduledRetests_nativePolynomial (p : PacketPolynomial s) (fs : Fin s â
     backgrounds added N refs rates sub subStrict references sliced joint ?_
   intro expression address leaf replay arguments
   exact native address eligible oldMaps scales sub subStrict references replay arguments sliced
-
-#print axioms preparedTest_of_polynomialOperands
-#print axioms preparedTest_of_sweptRecipeReplays
-#print axioms scheduledRetests_nativePolynomial
 
 end Hilbert16.CleanRoom.Refinement

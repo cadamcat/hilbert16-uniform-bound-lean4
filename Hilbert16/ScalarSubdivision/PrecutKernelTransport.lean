@@ -1,36 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientContactFields
-import Hilbert16.ScalarSubdivision.CoefficientIndexWeights
-import Hilbert16.ScalarSubdivision.CoefficientMonomialIdentity
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
 import Hilbert16.ScalarSubdivision.PrecutScalarFactorTransport
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
+import Hilbert16.ScalarSubdivision.CoefficientMonomialIdentity
 /-! # Actual contact kernels from a signed pre-cut room -/
 
 noncomputable section
@@ -77,32 +46,6 @@ theorem coefficientContactFunction_index_congr
     (coefficientDenominatorArguments (contactArgumentMap exponents' clock' z)))
   funext k
   exact hV k (coefficientUnitArguments (contactArgumentMap exponents' clock' z))
-
-/-- The same kernels represent the contact field after its units, power
-and index data are replaced by equal values.
-Source: 09-subdivision.tex:130–146,467–477. -/
-def CoefficientKernelRoom.of_contactIndex
-    {s n N q : ℕ} {U U' : Fin s → Space n → ℝ}
-    {V : RealComplexStrongUnits U} {C : CoefficientRationalData s N q}
-    {power : ℝ} {exponents : Fin n → ℝ} {clock : Fin (N + q) → ℝ}
-    {weights : Fin (1 + (N + q)) → ℝ} {S : Set (Space n)} {ε δ : ℝ}
-    (room : CoefficientKernelRoom V C power exponents clock weights S ε δ)
-    (V' : RealComplexStrongUnits U') (hV : ∀ k z, V.value k z = V'.value k z)
-    {power' : ℝ} (hp : power = power')
-    {exponents' : Fin n → ℝ} (he : ∀ j, exponents j = exponents' j)
-    {clock' : Fin (N + q) → ℝ} (hc : ∀ j, clock j = clock' j) :
-    CoefficientKernelRoom V' C power' exponents' clock' weights S ε δ where
-  normalization := room.normalization
-  count := room.count
-  kernels := room.kernels
-  kernel_form := room.kernel_form
-  normalization_ne := room.normalization_ne
-  value_one := room.value_one
-  value_state := room.value_state
-  representation := fun k y hy X =>
-    (congrArg Complex.re (coefficientContactFunction_index_congr hV hp he hc
-      (complexify (Fin.append y X)))).symm.trans (room.representation k y hy X)
-  small := room.small
 
 variable {d a M q m n : ℕ} {A : PolynomialFieldFamily d a} {P Q : ScalarIdentityPiece A}
     {B : UniformBoxForm P} {θ : ℝ} {C : RegularCriticalBranch P B n θ}
@@ -157,17 +100,6 @@ theorem FullCriticalPreparation.actual_signed_coefficientClockPower_eq
       (scaledDenominatorSlot (max M q) q 0),
     F.actualSignedNormalizedProjection_exponent_eq hsub hcoord hscalar η₀ b D hN c
       (scaledClockSlot (max M q) q)]
-
-/-- Later actual disks keep the signed projection's argument count.
-Source: 09-subdivision.tex:433–470. -/
-theorem FullCriticalPreparation.actual_signed_argumentCount_eq
-    (c : Fin F.partition.count) :
-    (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).argumentCount =
-      (F.signedNormalizedProjection c b).argumentCount :=
-  (rfl : (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).argumentCount =
-      (F.prepared c).argumentCount).trans
-    (rfl : (F.prepared c).argumentCount =
-      (F.signedNormalizedProjection c b).argumentCount)
 
 /-- Signed and actual selections evaluate to the same rational correction.
 Source: 09-subdivision.tex:69–76,326–340,433–470. -/
@@ -256,15 +188,5 @@ theorem precut_kernel_abstract_contact_re
   have hunits := coefficientContactFunction_signed_actual F hsub hcoord hscalar η₀ b D hN
     c E (scaledCoefficientCorrectionData (max M q) q r) power exponents clock z
   exact (congrArg Complex.re (hdata.trans hunits)).symm.trans (room.representation k y hy X)
-
-#print axioms contactArgumentMap_index_congr
-#print axioms coefficientContactFunction_index_congr
-#print axioms CoefficientKernelRoom.of_contactIndex
-#print axioms FullCriticalPreparation.actual_signed_mixedClockPower_eq
-#print axioms FullCriticalPreparation.actual_signed_coefficientClockPower_eq
-#print axioms FullCriticalPreparation.actual_signed_argumentCount_eq
-#print axioms coefficientRationalFunction_signed_actual
-#print axioms coefficientContactFunction_signed_actual
-#print axioms precut_kernel_abstract_contact_re
 
 end Hilbert16.ScalarSubdivision

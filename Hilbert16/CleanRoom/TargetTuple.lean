@@ -1,22 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AnalyticZeroCoefficient
 import Hilbert16.CleanRoom.Room
+import Hilbert16.CleanRoom.AnalyticZeroCoefficient
 import Hilbert16.CleanRoom.TargetApproximation
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
 /-! # A genuine ordinary radius for the simultaneous analytic tuple -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Target
@@ -78,8 +65,5 @@ theorem analytic_box (op : IsOpen U)
     have mem : x ∈ (Y i).core.realDomain := (each i).1
     rw [← (Y i).core.realFunction_identity x mem,(Y i).actual x mem]
     exact (each i).2
-
-#print axioms region_open
-#print axioms analytic_box
 
 end Hilbert16.CleanRoom.Target

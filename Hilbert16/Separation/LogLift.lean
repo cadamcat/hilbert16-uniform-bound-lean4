@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 /-!
 A continuous logarithm of a holomorphic function is holomorphic, by a
 local principal branch. Relative perturbations of an exponential therefore
@@ -93,22 +92,4 @@ theorem perturbedLogarithm_properties {U : Set ℂ} {f h : ℂ → ℂ}
   simpa only [perturbedLogarithm, add_sub_cancel_left] using
     norm_log_le_two_mul_norm_sub_one (hsmall z hz)
 
-/-- Express the lift error using the absolute scale error divided by the
-size of the original exponential. -/
-theorem norm_perturbedLogarithm_sub_le_absolute {f h : ℂ → ℂ} {z : ℂ}
-    (hsmall : ‖h z / Complex.exp (f z) - 1‖ ≤ (1 : ℝ) / 2) :
-    ‖perturbedLogarithm f h z - f z‖ ≤
-      2 * ‖h z - Complex.exp (f z)‖ / Real.exp (f z).re := by
-  have heq : h z / Complex.exp (f z) - 1 =
-      (h z - Complex.exp (f z)) / Complex.exp (f z) := by
-    rw [sub_div, div_self (Complex.exp_ne_zero _)]
-  have hbound := norm_log_le_two_mul_norm_sub_one hsmall
-  simpa only [perturbedLogarithm, add_sub_cancel_left, heq, norm_div, Complex.norm_exp,
-    mul_div_assoc] using hbound
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.differentiableOn_continuous_logarithm
-#print axioms Hilbert16.Separation.norm_log_le_two_mul_norm_sub_one
-#print axioms Hilbert16.Separation.perturbedLogarithm_properties
-#print axioms Hilbert16.Separation.norm_perturbedLogarithm_sub_le_absolute

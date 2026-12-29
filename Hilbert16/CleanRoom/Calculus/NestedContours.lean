@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.AngularSideStability
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.SmallerSideRooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Nested contours of close determinations
 
 At a far column the good contour with a smaller join angle lies above the good contour with a larger one, and the side
@@ -16,7 +8,6 @@ with a smaller power lies below the side with a larger one. Both comparisons sur
 determinations at the contour points of the larger geometry.
 Source: `02-flags.tex:581–634,659–697,729–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -293,8 +284,5 @@ theorem AngularGeometry.sides_nested (G N : AngularGeometry P) {u w lower upper 
         rw [next] at nested
         have widthR := (G.room s r).side_positive u (startG s r)
         linarith [orderG.2.1, orderN.2.1, orderN.2.2]
-
-#print axioms good_nested
-#print axioms AngularGeometry.sides_nested
 
 end Hilbert16.CleanRoom

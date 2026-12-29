@@ -1,23 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedAuxiliaryGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedActualOrdinaryRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedSlopeData
-import Hilbert16.TerminalAnnuli.MixedLayout
 /-! # Actual undamped middle calls beside their auxiliary graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalAnnuli Hilbert16.Graphs
@@ -67,20 +55,5 @@ theorem mixedUndampedMiddleAnchor_auxiliary (C : MixedCertificate K S) (A : ℝ)
       (((0 : Fin 1).natAdd a).castAdd (1+(1+(S.left.count+(S.right.count+(1+S.ordinaryDimension)))))) =
         (mixedAuxiliaryGraph C swapped).branch x 0 := by
   rw [mixedUndampedMiddleAnchor,Fin.append_left,Fin.append_right]
-
-theorem mixedUndampedMiddleAnchor_old_graph_tied (C : MixedCertificate K S) (A : ℝ)
-    (swapped : Bool) (x : Space a) (hx : x ∈ K.domain) :
-    let old := firstBlockCLM (a+1) (1+(1+(S.left.count+(S.right.count+(1+S.ordinaryDimension)))))
-      (mixedUndampedMiddleAnchor C A swapped x)
-    old ∈ (mixedAuxiliaryGraph C swapped).ambient ∧
-      (mixedAuxiliaryGraph C swapped).equation old = 0 := by
-  have hold : firstBlockCLM (a+1) (1+(1+(S.left.count+(S.right.count+(1+S.ordinaryDimension)))))
-      (mixedUndampedMiddleAnchor C A swapped x) =
-        Fin.append x ((mixedAuxiliaryGraph C swapped).branch x) := by
-    ext j
-    exact Fin.append_left _ _ j
-  dsimp only
-  rw [hold]
-  exact (mixedAuxiliaryGraph C swapped).tied x hx
 
 end Hilbert16.RawPackets

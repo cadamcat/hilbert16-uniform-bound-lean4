@@ -1,8 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableOperations
 import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Definability of rational powers on nonnegative bases -/
 
 noncomputable section
@@ -43,8 +39,5 @@ theorem globallySubanalyticOn_rpow_rat (hf : GloballySubanalyticOn B f)
   convert h using 1
   ext z
   exact and_congr_right (fun hz => by dsimp only; rw [heq (Fin.init z) hz])
-
-#print axioms globallySubanalyticOn_zpow
-#print axioms globallySubanalyticOn_rpow_rat
 
 end Hilbert16.ScalarSubdivision

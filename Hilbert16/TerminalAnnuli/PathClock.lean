@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.FactorLipschitz
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogRecovery
 import Hilbert16.TerminalAnnuli.PathBounds
-import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.ClockBounds
 /-!
 # Clock-interval facts of actual paths
 
@@ -107,7 +97,5 @@ theorem path_clock_facts (P : ScalarIdentityPiece A) {ε : ℝ} (N : AnnulusForm
       rw [← hnorm]; rfl
     rw [e1, e0]
     exact hL
-
-#print axioms path_clock_facts
 
 end Hilbert16.TerminalAnnuli

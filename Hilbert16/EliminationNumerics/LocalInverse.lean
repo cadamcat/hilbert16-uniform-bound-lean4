@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Hilbert16.EliminationNumerics.InverseDerivatives
 /-!
 # A local inverse on explicit balls

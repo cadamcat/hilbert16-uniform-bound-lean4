@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.ClockSectorOpen
 /-!
 # The margin of the comparable domain

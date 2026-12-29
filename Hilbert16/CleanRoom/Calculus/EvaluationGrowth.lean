@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.FlagGrowth
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Growth of the logarithms of a chart at a point of a flag evaluation
 
 A flag evaluation of a chart along a test reads the logarithms and the backgrounds of the chart at the input of the
@@ -16,7 +9,6 @@ So, when the backgrounds have bounded first derivatives in the directions which 
 band grows at the input with a constant of the bound and the flag alone.
 Source: `02-flags.tex:17–49,289–407`; `04-calculus.tex:90–127,197–213,927–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -142,8 +134,5 @@ theorem flagEvaluation_growth {C : PacketCore Tag F n b} {W : PacketRequest m n 
       (((C.logarithm sign j j).domain_open _).mem_nhds (L j).contains)).differentiableAt (by simp)
   · refine (boundD v early).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
     exact recursion_le_growth F D0 f0 _ (Nat.sub_le _ _)
-
-#print axioms recursion_le_growth
-#print axioms flagEvaluation_growth
 
 end Hilbert16.CleanRoom

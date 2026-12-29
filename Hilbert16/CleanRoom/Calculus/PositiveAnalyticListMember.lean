@@ -1,30 +1,5 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceOrigin
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 /-! # The output in a reply: what it reads from the list
 
 On a family whose threshold reads rates and gaps only, differentiated bounds have their own numerical losses
@@ -35,7 +10,6 @@ from a source of the list (`PositiveAnalytic.outputSource_from_list`), so it is 
 (`PositiveAnalytic.output_sources_cutoff`).
 Source: `03-separation.tex:149–205`; `04-calculus.tex:59–72,101–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -150,10 +124,3 @@ theorem output_sources_cutoff (src : PacketSourceIndex D.toUniformPacketBounds) 
 end Joint
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.numericalSourceLossesOn_of_bounds
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.jointContext_column
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.jointMember_column
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.output_column_of_list
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.outputSource_from_list
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.output_sources_cutoff

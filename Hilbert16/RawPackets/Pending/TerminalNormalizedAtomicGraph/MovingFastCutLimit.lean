@@ -1,7 +1,6 @@
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.TwoEndpointIncrement
 /-! # Convergence at a growing initial fast cut -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric

@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.BackgroundFitTransport
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
+import Hilbert16.Blueprint.Pending.LaterWordJoinSame
 import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
 import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LaterWordJoinSame
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # Background fits of overlay histories
 
 A later request of an overlay is prepared on the base core over the source request of the selected
@@ -24,8 +9,6 @@ history. The ordinary fit of the prepared request pays its background fit on the
 certified base request has paid the backgrounds which it already lists.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–57,141–158,280–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -189,10 +172,5 @@ theorem certifiedBackground_later {plan_Q : ∀ R, PlannedPacketRequest Q R} {V'
     prep_controlsSame tr origins hprep hsrc (U.certified_background _ S₀ old) (law _ S₀ old) later held fit
 
 end OverlayHistory
-
-#print axioms OrdinaryRoomFits.trans_items
-#print axioms OrdinaryRoomFits.laterWordJoin
-#print axioms OverlayHistory.backgroundRoomFits_later
-#print axioms OverlayHistory.certifiedBackground_later
 
 end Hilbert16.Blueprint

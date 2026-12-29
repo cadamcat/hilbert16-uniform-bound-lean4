@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Cleanup on a set of selected points
 
 The loss of a deleted child is estimated at the very point where
@@ -16,7 +6,6 @@ the remainder is read. It suffices to control the jets in a family
 of words closed under sublists.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:407–432,494–537,839–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -188,8 +177,6 @@ theorem cleanedTransitionOn_of_childDecay {A : ControlledPacketTests F b R ι} {
     _ ≤ K * Real.exp (-t.budget * S) := by
         apply mul_le_mul_of_nonneg_right _ (Real.exp_nonneg _)
         exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hwordSum hK₀)
-
-#print axioms cleanedTransitionOn_of_childDecay
 
 end Cleanup
 

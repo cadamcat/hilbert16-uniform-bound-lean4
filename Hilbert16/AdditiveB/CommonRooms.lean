@@ -1,20 +1,7 @@
 import Hilbert16.AdditiveA.CanonicalInfinite
-import Hilbert16.AdditiveA.Pending.FormalHalf
-import Hilbert16.AdditivePrimitives.RadialPackage
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
+import Hilbert16.AdditiveA.Pending.FormalHalf
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.CanonicalInfinitePrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.NormalizedRadialPrimitives
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Common primitive rooms of the residual additive slow words
 
@@ -73,7 +60,5 @@ theorem additive_b_common_primitive_rooms_proof :
       Classical.choice (additive_canonical_infinite_primitives_proof
         (A.infinite length entries degree (B length entries degree) D upper) _) },
     le_of_eq (by ring), le_of_eq (by ring)⟩
-
-#print axioms additive_b_common_primitive_rooms_proof
 
 end Hilbert16.Blueprint.Packages

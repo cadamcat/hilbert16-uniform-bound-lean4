@@ -1,12 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.PreparedAdjacentFreeGap
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerRule
 /-! # Lower real rates of the retained free logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,8 +76,5 @@ theorem FreePath.freeRate_ge_referenceLog (P : FreePath F) (rules : FollowsFreeR
       rw [(valueRate t started).1, (valueRate t started).2]
       change Y ^ 2 + x₀ * Real.exp (t - P.anchor) ≤ 2 * Y * W + x₀ * Real.exp (t - P.anchor)
       nlinarith only [product, sq_nonneg Y]
-
-#print axioms freeBoundaryTower_height_le_deriv
-#print axioms FreePath.freeRate_ge_referenceLog
 
 end Hilbert16.CleanRoom

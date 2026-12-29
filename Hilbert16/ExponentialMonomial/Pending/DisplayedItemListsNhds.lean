@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.SolvedBackgroundDomains
 import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.PacketCalculus.CanonicalRoom
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Retest.FormalArray
 /-! # The item lists of the displayed core are neighbourhoods of the germ -/
 
 noncomputable section
@@ -236,7 +221,5 @@ theorem displayedItemLists_nhds {Tag : Type} (F : FlagSignature m k) (C : Packet
   exact ⟨fun t U hU => displayedTransitionLists_nhds C γ scaleCoeff scaleRep t U hU,
     fun x U hU => displayedLabelLists_nhds C γ scaleCoeff scaleRep x U hU,
     fun u U hU => displayedUseLists_nhds C γ scaleCoeff scaleRep u U hU⟩
-
-#print axioms displayedGeneratedLabelDomains_nhds
 
 end Hilbert16.ExponentialMonomial

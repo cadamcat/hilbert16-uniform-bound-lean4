@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
 /-! # Empty operand tuples on a retained packet core -/
 
 namespace Hilbert16.TerminalModels.TerminalRecipe

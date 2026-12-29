@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedLipschitz
 /-!
 # The bounded factor is Lipschitz at zero profiles
@@ -124,7 +120,5 @@ theorem factor_lipschitz_zero {k r : ℕ} (F : BoundedAnalyticField (k + r + 1))
   rw [hR]
   field_simp
   ring
-
-#print axioms factor_lipschitz_zero
 
 end Hilbert16.TerminalAnnuli

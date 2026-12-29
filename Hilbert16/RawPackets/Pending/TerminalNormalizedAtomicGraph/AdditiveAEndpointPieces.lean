@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastArguments
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointStateArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
 /-! # Explicit ordinary and source-backed endpoint pieces -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -94,12 +84,5 @@ theorem AdditiveAEndpointPiece.value_analytic (P : AdditiveAEndpointPiece S)
   | large center b B Q D op =>
       exact (Q.room.kernel.transfer_analytic _ hz.2).comp
         (additiveAEndpointResidualStateArguments_analytic C A hA right D op z hz.1.1.1 hz.1.1.2)
-
-theorem AdditiveAEndpointPiece.domain_cut (P : AdditiveAEndpointPiece S)
-    (C : AdditiveACertificate K S) (A : ℝ) (right : Bool) {z : Space a × ℝ}
-    (hz : z ∈ P.domain C A right) : z.1 ∈ additiveAMiddleCutDomain C A := by
-  cases P with
-  | finite op => exact hz.1
-  | large center b B Q D op => exact hz.1.1.1
 
 end Hilbert16.RawPackets

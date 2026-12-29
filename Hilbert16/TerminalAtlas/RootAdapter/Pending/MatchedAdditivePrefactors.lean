@@ -1,19 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
+import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.O1Defs
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P1Defs
-import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedCutExtraction
 /-! # Charges, shifts and logarithm choices on a refined chart
 
@@ -24,7 +12,6 @@ retained choices are the old shifts extended by zero, and removing such a
 shift keeps the old label at a cut.
 Source: `06-additive.tex:1253–1300,1420–1430`, `04-calculus.tex:1107–1124`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -180,6 +167,4 @@ theorem additiveCharge_retest (rows : AdditiveRows hmodel A A' node) {J : ℕ}
     rw [value]
   · rw [dite_eq_right (cut.not.mpr before), dite_eq_right before]
 
-#print axioms largePrefactorShift_retest
-#print axioms additiveCharge_retest
 end Hilbert16.AdditiveA

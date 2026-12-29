@@ -1,32 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialSampleAtomGerms
 import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.FlagContours.Slice
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.GoodUnique
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The initial chart is read at the marks of the free paths
 
 The marks of the initial chart are free paths. Far out the determination of any mark which evaluates a test has the free
@@ -35,7 +11,6 @@ logarithm of its input, so two determinations with equal values at one input hav
 Source: `02-flags.tex:33–71,289–336,581–634,656–657`; `03-separation.tex:114–120`;
 `04-calculus.tex:93–109,141–158,223–241,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -277,9 +252,5 @@ theorem RootFrame.readsAtMarks {K : PacketCore (FlagLift F) F n b} (h : RootFram
     exact flagFrameBackgroundRaw_sameGerm E reg l _ _ _ _
   · rw [mark, logs]
     exact flagFrameLogarithm_sameGerm E reg l inside same
-
-#print axioms AngularGeometry.height_in_room
-#print axioms AngularGeometry.room_logRegion
-#print axioms RootFrame.readsAtMarks
 
 end Hilbert16.CleanRoom

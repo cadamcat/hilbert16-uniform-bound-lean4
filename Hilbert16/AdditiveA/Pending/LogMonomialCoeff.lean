@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.ContinuousMap.Compact
 /-! # Coefficient bounds for combinations of logarithmic monomials on an interval -/
 
 noncomputable section

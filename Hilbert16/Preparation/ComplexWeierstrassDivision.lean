@@ -1,5 +1,5 @@
-import Hilbert16.Preparation.ComplexDivision
 import Hilbert16.Preparation.ComplexPreparation
+import Hilbert16.Preparation.ComplexDivision
 /-!
 # Complex analytic Weierstrass division
 

@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Tools.StrictCurveComposition
 /-! # The linear top term of the normalized strict width jet -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,7 +85,5 @@ theorem strict_composite_top_term (f : A → ℝ) (g : ℕ → ℝ → A) (σ τ
     rw [iteratedDeriv_vcomp_eq_sum_orderedFinpartition (fSmooth a) (gSmooth a) le_rfl,Finset.sum_div,
       Finset.sum_mul,← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun part _ => decomp part a
-
-#print axioms strict_composite_top_term
 
 end Hilbert16.CleanRoom

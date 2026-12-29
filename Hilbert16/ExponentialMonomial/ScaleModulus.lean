@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.BelowSideScale
 /-!
 # Uniform moduli of the later scales below a side
@@ -23,50 +19,6 @@ namespace Hilbert16.ExponentialMonomial
 open Hilbert16.Blueprint Filter
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-
-/-- Below its side, a band's reference logarithm is at most `720 c` times the
-real part of its scale, for any `c` bounding the geometry constant. -/
-theorem belowSide_reference_le {P : FreePath F} (G : AngularGeometry P) {sign : Bool}
-    {j : Fin m} {z : ℂ} (hz : z ∈ (G.room sign j).belowSide) {c : ℝ} (hc : G.constant ≤ c) :
-    P.referenceLog j z.re ≤ 720 * c * ((G.determination sign j).scale j z).re := by
-  have hdom : z ∈ (G.room sign j).domain := hz.1
-  have hbuf := G.inward_buffer sign j z hdom hz.2
-  have hsum : 0 ≤ ∑ i ∈ Finset.univ.filter (j < ·), ((G.determination sign j).scale i z).re :=
-    Finset.sum_nonneg fun i hi =>
-      (G.scale_re_positive (le_of_lt (Finset.mem_filter.mp hi).2) hdom).le
-  have hW : 0 ≤ G.sideWeight * ∑ i ∈ Finset.univ.filter (j < ·),
-      ((G.determination sign j).scale i z).re := mul_nonneg G.sideWeight_positive.le hsum
-  set f := P.referenceLog j z.re with hfdef
-  have hf1 : 1 < f := G.reference_positive sign j j z.re hdom.1
-  have hf0 : 0 < f := lt_trans zero_lt_one hf1
-  have hc0 := G.constant_positive
-  have hcpos : 0 < c := lt_of_lt_of_le hc0 hc
-  have hrpow : Real.rpow f (G.sidePower + 1) ≤ f ^ 5 := by
-    have h5 : Real.rpow f (5 : ℝ) = f ^ 5 := by
-      rw [show (5 : ℝ) = ((5 : ℕ) : ℝ) by norm_num]
-      exact Real.rpow_natCast f 5
-    rw [← h5]
-    exact Real.rpow_le_rpow_of_exponent_le hf1.le (by linarith [G.sidePower_upper])
-  have hrpow_pos : 0 < Real.rpow f (G.sidePower + 1) := Real.rpow_pos_of_pos hf0 _
-  have hmain : P.scale j z.re / (G.constant * Real.rpow f (G.sidePower + 1)) ≤
-      ((G.determination sign j).scale j z).re := by linarith
-  have hscale : P.scale j z.re = Real.exp f := rfl
-  have hexp6 : f ^ 6 / 720 ≤ Real.exp f := by
-    have := Real.pow_div_factorial_le_exp f hf0.le 6
-    simpa [Nat.factorial] using this
-  have hf5 : 0 < f ^ 5 := by positivity
-  have hlow : f / (720 * c) ≤ ((G.determination sign j).scale j z).re := by
-    calc f / (720 * c) = (f ^ 6 / 720) / (c * f ^ 5) := by
-          field_simp
-      _ ≤ Real.exp f / (c * f ^ 5) :=
-          div_le_div_of_nonneg_right hexp6 (by positivity)
-      _ ≤ Real.exp f / (G.constant * Real.rpow f (G.sidePower + 1)) :=
-          div_le_div_of_nonneg_left (Real.exp_pos _).le (mul_pos hc0 hrpow_pos)
-            (mul_le_mul hc hrpow hrpow_pos.le hcpos.le)
-      _ ≤ _ := by rw [← hscale]; exact hmain
-  have h720 : 0 < 720 * c := by positivity
-  rw [div_le_iff₀ h720] at hlow
-  linarith
 
 /-- A start past which a vanishing modulus is at most one. -/
 theorem vanishingModulus_exists_le_one (e : VanishingModulus) : ∃ U : ℝ, ∀ u, U ≤ u → e.value u ≤ 1 := by
@@ -157,20 +109,5 @@ theorem scaleModulus_norm_le {R : PacketRequest m n k b} {ι : Type}
   rw [Complex.norm_exp, Real.exp_le_exp]
   have := (abs_le.mp (hang.trans herr)).2
   linarith
-
-/-- Below the side every later scale has logarithmic modulus at most
-`720 c Re Z_j + 1`, with `c` the family's common bound. -/
-theorem scaleModulus_log_le {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (i : ι) {sign : Bool} {j l : Fin m} (hjl : j ≤ l) {z : ℂ}
-    (hz : z ∈ ((A.test i).geometry.room sign j).belowSide)
-    (hf : (A.test i).workingAnchor - R.backstep ≤ z.re)
-    (hr : (scaleModulusThreshold A).Ready (A.test i).path z.re) :
-    ‖((A.test i).geometry.determination sign j).scale l z‖ ≤
-      Real.exp (720 * A.commonBound * (((A.test i).geometry.determination sign j).scale j z).re + 1) := by
-  refine (scaleModulus_norm_le A i hjl hz.1 hf hr).trans (Real.exp_le_exp.mpr ?_)
-  have := belowSide_reference_le (A.test i).geometry hz (A.geometry_bound i)
-  linarith
-
-#print axioms scaleModulus_log_le
 
 end Hilbert16.ExponentialMonomial

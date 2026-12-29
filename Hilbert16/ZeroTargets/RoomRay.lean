@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 /-
 Zero subtrees: real points in the zeroth piece interior.
 
@@ -32,8 +31,6 @@ theorem real_mem_piece_interior {m k : ℕ} {F : FlagSignature m k}
     rw [hheight]
     linarith
 
-#print axioms real_mem_piece_interior
-
 /-- The real ray eventually lies in every zeroth room domain. -/
 theorem roomRay_eventually {m k : ℕ} {F : FlagSignature m k}
     {P : FreePath F} (G : AngularGeometry P) (sign : Bool) (j : Fin m)
@@ -41,8 +38,6 @@ theorem roomRay_eventually {m k : ℕ} {F : FlagSignature m k}
     ∀ᶠ u in atTop, (((u : ℝ)) : ℂ) ∈ (G.room sign j).domain := by
   filter_upwards [eventually_gt_atTop ((G.room sign j).start)] with u hu
   exact G.root_ray j h0 sign u hu
-
-#print axioms roomRay_eventually
 
 /-- Real points in a zeroth room lie in any later coupled domain. -/
 theorem real_mem_coupledDomain {m k : ℕ} {F : FlagSignature m k}
@@ -69,8 +64,6 @@ theorem real_mem_coupledDomain {m k : ℕ} {F : FlagSignature m k}
     rw [hheight]
     linarith [hc.1, hcp, hsp, hord.2.1]
 
-#print axioms real_mem_coupledDomain
-
 /-- The real ray eventually lies in any later coupled domain. -/
 theorem coupledDomain_ray_eventually {m k : ℕ} {F : FlagSignature m k}
     {P : FreePath F} (G : AngularGeometry P) (sign : Bool) (j p : Fin m)
@@ -79,7 +72,5 @@ theorem coupledDomain_ray_eventually {m k : ℕ} {F : FlagSignature m k}
   filter_upwards [roomRay_eventually G sign j h0,
     eventually_gt_atTop ((G.room sign j).start)] with u hrm hst
   exact real_mem_coupledDomain G sign j p hle u hst hrm
-
-#print axioms coupledDomain_ray_eventually
 
 end Hilbert16.ZeroTargets

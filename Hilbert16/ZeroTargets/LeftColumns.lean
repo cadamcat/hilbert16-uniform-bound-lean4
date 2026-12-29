@@ -1,25 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FixedCutRegularity
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.ZeroTargets.SafeColumn
+import Hilbert16.Separation.FixedCutEstimate
+import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
 /-
 Zero subtrees: left-column forward readiness from eligible anchors.
 
@@ -33,59 +14,6 @@ namespace Hilbert16.ZeroTargets
 open Set Filter
 open scoped Topology
 open Hilbert16.Blueprint
-
-/-- Forward readiness on a backstep column from an eligible anchor. -/
-theorem ready_forward_of_eligible {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    {B : CoupledProxyFamily G} (growth : CoupledProxyGrowth G B) (i : ι)
-    (col : ℝ) (hback : (A.test i).workingAnchor - R.backstep ≤ col)
-    (helig : (A.test i).BackstepEligible growth.far.threshold) :
-    ∀ u, col ≤ u → growth.far.threshold.Ready (A.test i).path u := by
-  intro u hu
-  exact helig.2 u (by linarith)
-
-#print axioms ready_forward_of_eligible
-
-/-- A backstep column with safe growth and forward readiness, from eligibility. -/
-theorem exists_safeColumn_with_ready {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    {B : CoupledProxyFamily G} (growth : CoupledProxyGrowth G B)
-    (hlen : R.safeIntervalLength ≤ R.backstep)
-    (helig : ∀ i, (A.test i).BackstepEligible growth.far.threshold) (i : ι)
-    (hstart : (A.test i).workingAnchor - R.backstep + growth.backstep ≤
-      (A.test i).workingAnchor - R.backstep) :
-    ∃ col, (A.test i).workingAnchor - R.backstep ≤ col ∧
-      col ≤ (A.test i).workingAnchor ∧
-      (∀ u, col ≤ u → growth.far.threshold.Ready (A.test i).path u) ∧
-      (∀ z ∈ closure (B.domain i), z.re = col →
-        logPlusNorm (B.value i z) ≤ growth.constant * (B.scale i p z).re) := by
-  have hread : ∀ u ∈ Set.Icc ((A.test i).workingAnchor - R.backstep)
-      ((A.test i).workingAnchor - R.backstep + R.safeIntervalLength),
-      growth.far.threshold.Ready (A.test i).path u := by
-    intro u hu
-    have hu_lo : (A.test i).workingAnchor - R.backstep ≤ u :=
-      (Set.mem_Icc.mp hu).1
-    exact (helig i).2 u (by linarith)
-  obtain ⟨u, hu1, hu2, hsafe⟩ := safe_column_in_backstep_window growth i hlen hstart hread
-  exact ⟨u, hu1, hu2, ready_forward_of_eligible growth i u hu1 (helig i), hsafe⟩
-
-#print axioms exists_safeColumn_with_ready
-
-/-- Every proxy cut far enough to the right carries barrier regularity. -/
-theorem farColumn_barrier_regular {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (B : CoupledProxyFamily G) (i : ι) :
-    ∃ start : ℝ, ∀ col : ℝ, start ≤ col →
-      DiffContOnCl ℂ (B.barrier i) (B.domain i ∩ {w : ℂ | col < w.re}) :=
-  proxy_barrier_cut_regularity_nonvacuity B i
-
-#print axioms farColumn_barrier_regular
 
 /-- The factor-four backstep bound from a lower rate bound with any constant.
 
@@ -200,67 +128,6 @@ theorem reference_backstep_of_rate {m n k : ℕ} {F : FlagSignature m k}
   have e1 := Real.exp_le_exp.mpr hlog
   rwa [Real.exp_log h4C, Real.exp_log hA] at e1
 
-#print axioms reference_backstep_of_rate
-
-/-- The factor-four backstep bound from exp-type reference growth.
-
-The geometry's lower rate bound (`real_rate_bounds`) makes the reference
-logarithm grow at least exponentially with rate `1 / constant`, so over a
-window of width `constant * log 4` it quadruples. Source:
-03-separation.tex:807-817; estimate 02-flags.tex:366-407. -/
-theorem reference_backstep_of_window {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {p : Fin m}
-    (i : ι) (col anchor : ℝ)
-    (hstart : (A.test i).geometry.commonStart < col)
-    (hcol : col < anchor)
-    (hwidth : (A.test i).geometry.constant * Real.log 4 ≤ anchor - col) :
-    4 * (A.test i).path.referenceLog p col
-      ≤ (A.test i).path.referenceLog p anchor := by
-  have hC : 0 < (A.test i).geometry.constant :=
-    (A.test i).geometry.constant_positive
-  refine reference_backstep_of_rate i col anchor _ hC (fun u hu => ?_) hstart hcol hwidth
-  have hroom : ((A.test i).geometry.room true p).start < u := by
-    rw [(A.test i).geometry.common_start]
-    exact hu
-  have h := ((A.test i).geometry.real_rate_bounds true p p u hroom).1
-  rw [div_le_iff₀ hC, mul_comm] at h
-  exact h
-
-#print axioms reference_backstep_of_window
-
-/-- Proxy eligibility from growth eligibility through the ready transfer. -/
-theorem backstepEligible_of_growthEligible {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    {B : CoupledProxyFamily G} (growth : CoupledProxyGrowth G B) (i : ι)
-    (helig : (A.test i).BackstepEligible growth.far.threshold) :
-    (A.test i).BackstepEligible B.far.threshold :=
-  ⟨helig.1, fun u hu => growth.proxy_ready i u (helig.2 u hu)⟩
-
-#print axioms backstepEligible_of_growthEligible
-
-/-- The left-column height set is nonempty on an eligible proxy. -/
-theorem leftHeights_nonempty_of_eligible {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (B : CoupledProxyFamily G) (i : ι) (col : ℝ)
-    (hback : (A.test i).workingAnchor - R.backstep + 1 ≤ col)
-    (helig : (A.test i).BackstepEligible B.far.threshold)
-    (hmargin : 0 < p.val → (A.test i).geometry.commonStart + 1 ≤ col) :
-    (leftProxyHeights B i col).Nonempty := by
-  have hdom : (((col : ℝ)) : ℂ) ∈ B.domain i :=
-    B.full_forward_of_eligible i helig col hback hmargin
-  refine ⟨B.x i (((col : ℝ)) : ℂ), (((col : ℝ)) : ℂ),
-    subset_closure hdom, ?_, rfl⟩
-  simp
-
-#print axioms leftHeights_nonempty_of_eligible
-
 /-- The left-column heights are bounded by the proxy comparison scale. -/
 theorem leftHeights_bddAbove_of_barrierBound {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
@@ -274,29 +141,6 @@ theorem leftHeights_bddAbove_of_barrierBound {Tag : Type} {m n k : ℕ}
   have h1 := B.barrier_bound i z hz
   rw [hre] at h1
   exact h1
-
-#print axioms leftHeights_bddAbove_of_barrierBound
-
-/-- The left-column height supremum is nonnegative from proxy positivity. -/
-theorem leftHeight_nonneg_of_pos {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    (B : CoupledProxyFamily G) (i : ι) (col : ℝ)
-    (hbdd : BddAbove (leftProxyHeights B i col))
-    (hback : (A.test i).workingAnchor - R.backstep + 1 ≤ col)
-    (helig : (A.test i).BackstepEligible B.far.threshold)
-    (hmargin : 0 < p.val → (A.test i).geometry.commonStart + 1 ≤ col) :
-    0 ≤ sSup (leftProxyHeights B i col) := by
-  have hdom : (((col : ℝ)) : ℂ) ∈ B.domain i :=
-    B.full_forward_of_eligible i helig col hback hmargin
-  have hmem : B.x i (((col : ℝ)) : ℂ) ∈ leftProxyHeights B i col :=
-    ⟨(((col : ℝ)) : ℂ), subset_closure hdom, by simp, rfl⟩
-  have hpos : 0 < B.x i (((col : ℝ)) : ℂ) := B.positive i _ hdom
-  exact le_trans hpos.le (le_csSup hbdd hmem)
-
-#print axioms leftHeight_nonneg_of_pos
 
 /-- A real point past the narrowed common start lies in the proxy domain. -/
 theorem real_mem_proxy_domain {Tag : Type} {m n k : ℕ}
@@ -357,27 +201,6 @@ theorem exists_safeColumn_of_ready_ray {Tag : Type} {m n k : ℕ}
   obtain ⟨u, hu, hsafe⟩ := growth.safe_columns i a'
     (by simpa only [(A.test i).geometry_backstep] using hstart) (fun v hv => hready v hv.1)
   exact ⟨u, hu.1, hu.2, fun v hv => hready v (hu.1.trans hv), hsafe⟩
-
-/-- A safe column with forward readiness at an arbitrary search start. -/
-theorem exists_safeColumn_with_ready_at {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-    {B : CoupledProxyFamily G} (growth : CoupledProxyGrowth G B)
-    (a' : ℝ) (i : ι)
-    (ha' : (A.test i).workingAnchor - R.backstep ≤ a')
-    (hstart : (A.test i).workingAnchor - R.backstep + growth.backstep ≤ a')
-    (helig : (A.test i).BackstepEligible growth.far.threshold) :
-    ∃ col, a' ≤ col ∧ col ≤ a' + R.safeIntervalLength ∧
-      (∀ u, col ≤ u → growth.far.threshold.Ready (A.test i).path u) ∧
-      (∀ z ∈ closure (B.domain i), z.re = col →
-        logPlusNorm (B.value i z) ≤ growth.constant * (B.scale i p z).re) := by
-  exact exists_safeColumn_of_ready_ray growth a' i ha'
-    (by rw [(A.test i).geometry_backstep]; exact hstart)
-    (ready_forward_of_eligible growth i a' ha' helig)
-
-#print axioms exists_safeColumn_with_ready_at
 
 /-- Full left columns from a placed column, the analytic premises and a lower rate bound with constant `c i`.
 
@@ -448,8 +271,6 @@ def coupledLeftColumns_of_rate_premises {Tag : Type} {m n k : ℕ}
     (real_mem_proxy_domain B i (hnarrow_col i))
   frontier := hfront
 
-#print axioms coupledLeftColumns_of_rate_premises
-
 /-- Full left columns from a placed column and the analytic premises.
 
 The column placement (`max (anchor - backstep) start`, from the shifted
@@ -499,103 +320,5 @@ def coupledLeftColumns_of_premises {Tag : Type} {m n k : ℕ}
       rw [div_le_iff₀ (A.test i).geometry.constant_positive, mul_comm] at h
       exact h)
     hwidth hreg hready hsafe hfront
-
-#print axioms coupledLeftColumns_of_premises
-
-/-- Arranged per-child data discharging every column premise.
-
-The column placement, eligibility, regularity, fit, width and frontier
-inputs are arranged at family construction (request refinement, far
-anchors, contour availability); readiness, growth and the height fields
-are derived inside the capstone. -/
-structure ArrangedLeftData {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {ι : Type} {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
-    {G : CoupledFamily A E p ell} {B : CoupledProxyFamily G}
-    (growth : CoupledProxyGrowth G B) where
-  col : ι → ℝ
-  start : ι → ℝ
-  helig : ∀ i, (A.test i).BackstepEligible growth.far.threshold
-  hcol_lo : ∀ i, max ((A.test i).workingAnchor - R.backstep) (start i)
-    ≤ col i
-  hnarrow_col : ∀ i, (B.narrowing i).geometry.commonStart < col i
-  hstart : ∀ i, (A.test i).workingAnchor - R.backstep + growth.backstep ≤ col i
-  hcol_hi : ∀ i, col i
-    ≤ max ((A.test i).workingAnchor - R.backstep) (start i)
-      + R.safeIntervalLength
-  hfit : ∀ i, max ((A.test i).workingAnchor - R.backstep) (start i)
-    + R.safeIntervalLength ≤ (A.test i).workingAnchor
-  hwidth : ∀ i, (A.test i).geometry.constant * Real.log 4
-    ≤ (A.test i).workingAnchor
-      - max ((A.test i).workingAnchor - R.backstep) (start i)
-      - R.safeIntervalLength
-  hreg : ∀ i (left : ℝ), start i ≤ left →
-    DiffContOnCl ℂ (B.barrier i) (B.domain i ∩ {w : ℂ | left < w.re})
-  hready : ∀ i (u : ℝ), col i ≤ u →
-    growth.far.threshold.Ready (A.test i).path u
-  hsafe : ∀ i (z : ℂ), z ∈ closure (B.domain i) → z.re = col i →
-    logPlusNorm (B.value i z)
-      ≤ growth.constant * (B.scale i p z).re
-  hfront : ∀ i (z : ℂ),
-    z ∈ frontier (B.domain i ∩ {w : ℂ | col i < w.re}) →
-      z.re = col i ∨ B.x i z = 0
-
-/-- Full left columns from arranged per-child data. -/
-def coupledLeftColumns_of_arranged {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
-    {G : CoupledFamily A E p ell} {B : CoupledProxyFamily G}
-    {growth : CoupledProxyGrowth G B} (d : ArrangedLeftData growth) (hp : 0 < p.val) :
-    CoupledLeftColumns G B growth := by
-  exact coupledLeftColumns_of_premises growth d.col d.start d.hcol_lo d.hnarrow_col
-    (fun i => by rw [(A.test i).geometry_backstep]; exact d.hstart i)
-    d.hcol_hi d.hfit d.hwidth d.hreg d.hready d.hsafe d.hfront
-
-#print axioms coupledLeftColumns_of_arranged
-
-/-- A placed column with readiness and growth from eligibility alone.
-
-The search starts at `max (anchor - backstep) start`, so the column lands
-past the regularity start while the eligibility supplies the window
-readiness. The fit, width, regularity and frontier inputs stay with the
-caller (refinement, reanchoring, contour availability). -/
-theorem placedColumn_of_helig {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {ι : Type} {A : ControlledPacketTests F b R ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
-    {G : CoupledFamily A E p ell} {B : CoupledProxyFamily G}
-    (growth : CoupledProxyGrowth G B) (start : ι → ℝ)
-    (helig : ∀ i, (A.test i).BackstepEligible growth.far.threshold)
-    (hstart : ∀ i, (A.test i).workingAnchor - R.backstep + growth.backstep ≤
-      max ((A.test i).workingAnchor - R.backstep) (start i)) :
-    ∃ col : ι → ℝ,
-      (∀ i, max ((A.test i).workingAnchor - R.backstep) (start i) ≤ col i)
-      ∧ (∀ i, col i ≤ max ((A.test i).workingAnchor - R.backstep) (start i)
-        + R.safeIntervalLength)
-      ∧ (∀ i (u : ℝ), col i ≤ u →
-        growth.far.threshold.Ready (A.test i).path u)
-      ∧ (∀ i (z : ℂ), z ∈ closure (B.domain i) → z.re = col i →
-        logPlusNorm (B.value i z)
-          ≤ growth.constant * (B.scale i p z).re) := by
-  have hcol : ∀ i, ∃ col,
-      max ((A.test i).workingAnchor - R.backstep) (start i) ≤ col ∧
-        col ≤ max ((A.test i).workingAnchor - R.backstep) (start i)
-          + R.safeIntervalLength
-      ∧ (∀ u, col ≤ u → growth.far.threshold.Ready (A.test i).path u)
-      ∧ (∀ z ∈ closure (B.domain i), z.re = col →
-        logPlusNorm (B.value i z)
-          ≤ growth.constant * (B.scale i p z).re) := fun i =>
-    exists_safeColumn_with_ready_at growth
-      (max ((A.test i).workingAnchor - R.backstep) (start i)) i
-      (le_max_left _ _) (hstart i) (helig i)
-  choose col hcol' using hcol
-  exact ⟨col, fun i => (hcol' i).1, fun i => (hcol' i).2.1,
-    fun i u hu => (hcol' i).2.2.1 u hu,
-    fun i z hz hre => (hcol' i).2.2.2 z hz hre⟩
-
-#print axioms placedColumn_of_helig
 
 end Hilbert16.ZeroTargets

@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDeriv
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Barrier comparison from the first side phase level -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -53,7 +47,5 @@ theorem initialSetup_barrier_strictAntiOn_above_level_one
   exact Real.strictAntiOn_cos.antitoneOn
     ⟨aPhase, lowerPhase.trans (upperPhase.trans (by linarith [Real.pi_pos]))⟩
     ⟨aPhase.trans lowerPhase, upperPhase.trans (by linarith [Real.pi_pos])⟩ lowerPhase
-
-#print axioms initialSetup_barrier_strictAntiOn_above_level_one
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

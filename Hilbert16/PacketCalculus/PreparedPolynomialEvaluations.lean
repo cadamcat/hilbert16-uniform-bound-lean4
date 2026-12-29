@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.SourceTuples
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.ArithmeticCore
+import Hilbert16.PacketCalculus.Pending.RawSourcePrefixes
 import Hilbert16.PacketCalculus.CanonicalRoom
 import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.PacketCalculus.Pending.RawSourcePrefixes
-import Hilbert16.PacketCalculus.Pending.SourceRequestRefinement
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Polynomial evaluation from finitely prepared original sources
 
@@ -41,150 +20,6 @@ open Hilbert16.Blueprint Set Filter
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {s : ℕ}
-
-/-- Actual common evaluations on the finite prepared source request give
-exactly the requested polynomial coverage. Lift agreement is required only
-at the finite source occurrences, including any requested terminal uses.
-Source: 04-calculus.tex:95–127,245–313. -/
-theorem polyRequestedCoverageOfPreparedSources
-    (A : PacketTuple C s) (p : PacketPolynomial s) (R : PacketRequest m n k b)
-    (T : PacketTest F n b (polySourceRequest A p R))
-    (source : ∀ i, PacketEvaluation (A.core i) T)
-    (depthLift : Bool → Fin (m + 1) → Tag)
-    (lifts : ∀ i sign α, (sign, α) ∈ polySourceOccurrences A p R →
-      ((source i).raw sign α).lift = depthLift sign α.1) :
-    ∀ sign α z, (∀ i, T.InWindow (source i).coverageThreshold z.re) →
-      T.MainDemandAt R sign α z → z ∈ polyRawCoveredDomain A p T depthLift sign α := by
-  intro sign α z windows demand
-  rcases demand with ⟨j, α, rfl, hlabel, hz⟩ | ⟨v, hv, hbg, rfl, rfl, hvalid, hz⟩
-  · refine ⟨polyTestBandSource T sign j z hz.1, ?_⟩
-    change polyRawSourceCoverage A sign (depthLift sign j.castSucc) (T.input z)
-      p ⟨j.castSucc, α⟩
-    apply (polyRawSourceCoverage_iff_prefixes A p sign j.castSucc α
-      (depthLift sign j.castSucc) (T.input z)).mpr
-    intro β hβ i
-    have hsource : (sign, (⟨j.castSucc, β⟩ : PacketLabel m)) ∈ polySourceLabels A p R := by
-      apply Finset.mem_biUnion.mpr
-      exact ⟨(sign, ⟨j.castSucc, α⟩), hlabel, Finset.mem_image.mpr ⟨β, hβ, rfl⟩⟩
-    have hrequested : (sign, (⟨j.castSucc, β⟩ : PacketLabel m)) ∈
-        (polySourceRequest A p R).labels :=
-      Finset.mem_union_right _ hsource
-    have hdomain := (source i).requested_band sign j β hrequested ⟨hz, windows i⟩
-    obtain ⟨r, _⟩ := ((source i).raw sign ⟨j.castSucc, β⟩).sample_representative hdomain
-    exact ⟨⟨r.representative, r.contains,
-      r.same_lift.trans (lifts i sign _ (Finset.mem_union_left _ hsource))⟩⟩
-  · refine ⟨polyTestBandSource T v.sign v.owner z (T.ownerRegion_subset_domain _ _ _ hz), ?_⟩
-    change polyRawSourceCoverage A v.sign (depthLift v.sign v.label.1) (T.input z) p v.label
-    apply (polyRawSourceCoverage_iff_prefixes A p v.sign v.label.1 v.label.2
-      (depthLift v.sign v.label.1) (T.input z)).mpr
-    intro β hβ i
-    let u : PacketDomainUse m := { v with label := ⟨v.label.1, β⟩ }
-    have hsource : u ∈ polySourceDomainUses A p R.domainUses := by
-      apply List.mem_flatMap.mpr
-      refine ⟨v, hv, ?_⟩
-      rw [hbg]
-      exact List.mem_map.mpr ⟨β, Finset.mem_toList.mpr hβ, by simp only [u, hbg]⟩
-    have hrequested : u ∈ (polySourceRequest A p R).domainUses :=
-      List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ hsource))
-    have hup : u.backgroundNode = none := hbg
-    have hdomain := (source i).requested_domains u hrequested
-    rw [hup] at hdomain
-    have hmem : z ∈ (source i).domain v.sign ⟨v.label.1, β⟩ := hdomain hvalid ⟨hz, windows i⟩
-    have hoccurrence : (v.sign, (⟨v.label.1, β⟩ : PacketLabel m)) ∈
-        polySourceOccurrences A p R := by
-      apply Finset.mem_union_right
-      exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨u, hsource, rfl⟩)
-    obtain ⟨r, _⟩ := ((source i).raw v.sign ⟨v.label.1, β⟩).sample_representative hmem
-    exact ⟨⟨r.representative, r.contains, r.same_lift.trans (lifts i v.sign _ hoccurrence)⟩⟩
-
-/-- Finite preparation and actual same-input source evaluations construct
-the polynomial evaluation, retaining the original shared sources and all
-independent jets. On this path a single later time suffices for the
-finite tuple and its original backgrounds.
-Source: 03-separation.tex:91–112 and 04-calculus.tex:95–127,245–313. -/
-def polyEvaluationOfPreparedSources
-    (A : PacketTuple C s) (p : PacketPolynomial s) (R : PacketRequest m n k b)
-    (T : PacketTest F n b (polySourceRequest A p R)) (E : PacketEvaluation C T)
-    (source : ∀ i, PacketEvaluation (A.core i) T)
-    (depthLift : Bool → Fin (m + 1) → Tag)
-    (bandLift : ∀ sign j, depthLift sign j.castSucc = E.lift sign j)
-    (terminal_eq : ∀ sign, depthLift sign (Fin.last m) = E.terminalLift sign)
-    (lifts : ∀ i sign α, (sign, α) ∈ polySourceOccurrences A p R →
-      ((source i).raw sign α).lift = depthLift sign α.1) :
-    PacketEvaluation (polyPacketCore A p) (T.weaken (polySourceRequest_refines A p R)) :=
-  let U := T.weaken (polySourceRequest_refines A p R)
-  let base := E.weaken (polySourceRequest_refines A p R)
-  have ready : ∀ᶠ u in atTop, E.coverageThreshold.Ready T.path u ∧
-      ∀ i, (source i).coverageThreshold.Ready T.path u :=
-    E.coverage_ready.and (eventually_all.mpr fun i => (source i).coverage_ready)
-  let cut := (eventually_atTop.mp ready).choose
-  let H : RateThreshold m := ⟨[(.sinceAnchor, cut - T.path.anchor)]⟩
-  have reached : ∀ u, U.InWindow H u → U.InWindow base.coverageThreshold u ∧
-      ∀ i, T.InWindow (source i).coverageThreshold u := by
-    intro u hu
-    have hc := hu.2 _ (List.mem_singleton_self _)
-    change cut - T.path.anchor ≤ u - T.path.anchor at hc
-    have gates := (eventually_atTop.mp ready).choose_spec u ((sub_le_sub_iff_right _).mp hc)
-    exact ⟨⟨hu.1, gates.1⟩, fun i => ⟨hu.1, gates.2 i⟩⟩
-  let dom := polyRawCoveredDomain A p U depthLift
-  let cov := polyRequestedCoverageOfPreparedSources A p R T source depthLift lifts
-  { base with
-    domain := dom
-    domain_open := polyRawCoveredDomain_open A p U depthLift
-    raw := fun sign α => ((polyPacketCore A p).raw sign α).evaluationOfPointCoverage
-      (dom sign α) (polyRawCoveredDomain_open A p U depthLift sign α) U.input
-      (polyRawCoveredDomain_continuous A p U depthLift sign α)
-      (depthLift sign α.1) (fun z hz => (polyRawSourceCoverage_iff A p sign α
-        (depthLift sign α.1) (T.input z)).mp hz.2)
-    raw_lift := fun sign j _ => bandLift sign j
-    raw_terminal_lift := fun sign _ => terminal_eq sign
-    coverageThreshold := H
-    coverage_ready := by
-      filter_upwards [eventually_ge_atTop cut] with u hu
-      intro e he
-      obtain rfl := List.mem_singleton.mp he
-      exact sub_le_sub_right hu T.path.anchor
-    requested_band := fun sign j α hl z hz =>
-      cov sign _ z (reached z.re hz.2).2 (Or.inl ⟨j, α, rfl, hl,
-        T.ownerRegion_weaken_subset (polySourceRequest_refines A p R) _ _ _ hz.1⟩)
-    requested_domains := by
-      intro v hv
-      cases hb : v.backgroundNode <;> simp only [hb]
-      · intro ho z hz
-        exact cov v.sign _ z (reached z.re hz.2).2 (Or.inr ⟨v, hv, hb, rfl, rfl, ho,
-          T.ownerRegion_weaken_subset (polySourceRequest_refines A p R) _ _ _ hz.1⟩)
-      · intro ho z hz
-        exact (base.coverAtOfWindow (reached z.re hz.2).1).2 v hv _ hb ho hz.1 }
-
-/-- Band lift agreement automatically gives every nonterminal source lift.
-Only the finitely requested terminal lifts need separate agreement.
-Source: 04-calculus.tex:95–127,245–313. -/
-def polyEvaluationOfPreparedBandSources
-    (A : PacketTuple C s) (p : PacketPolynomial s) (R : PacketRequest m n k b)
-    (T : PacketTest F n b (polySourceRequest A p R)) (E : PacketEvaluation C T)
-    (source : ∀ i, PacketEvaluation (A.core i) T)
-    (bands : ∀ i, (source i).lift = E.lift) (terminalLift : Bool → Tag)
-    (terminal_base : ∀ sign, terminalLift sign = E.terminalLift sign)
-    (terminal : ∀ i sign ν,
-      (sign, PacketLabel.leaf m ν) ∈ polySourceOccurrences A p R →
-      ((source i).raw sign (PacketLabel.leaf m ν)).lift = terminalLift sign) :
-    PacketEvaluation (polyPacketCore A p) (T.weaken (polySourceRequest_refines A p R)) := by
-  let depthLift : Bool → Fin (m + 1) → Tag :=
-    fun sign => Fin.lastCases (terminalLift sign) (fun j => E.lift sign j)
-  refine polyEvaluationOfPreparedSources A p R T E source depthLift ?_ ?_ ?_
-  · intro sign j
-    simp [depthLift]
-  · intro sign
-    simpa [depthLift] using terminal_base sign
-  · intro i sign α hα
-    rcases α with ⟨d, a⟩
-    revert a
-    refine Fin.lastCases ?_ (fun j => ?_) d
-    · intro a hα
-      simpa [depthLift, PacketLabel.leaf] using terminal i sign a hα
-    · intro a _
-      simp only [depthLift, Fin.lastCases_castSucc, (source i).raw_lift sign j a]
-      exact congrFun (congrFun (bands i) sign) j
 
 /-- A common preparation refines each actual source preparation of the
 fixed request; no monotonicity of the preparation maps is required.
@@ -308,11 +143,6 @@ theorem joinPreparedRequests_smaller_subset (R : PacketRequest m n k b)
     (reqs : Fin s → PacketRequest m n k b) :
     (joinPreparedRequests R reqs).ordinary.smaller ⊆ commonOrdinarySet R reqs :=
   Subset.rfl
-
-theorem joinPreparedRequests_smaller_subset_larger (R : PacketRequest m n k b)
-    (reqs : Fin s → PacketRequest m n k b) :
-    (joinPreparedRequests R reqs).ordinary.smaller ⊆ (joinPreparedRequests R reqs).ordinary.larger :=
-  subset_closure.trans (joinPreparedRequests R reqs).ordinary.closure_inside
 
 theorem joinPreparedRequests_refines_base (R : PacketRequest m n k b)
     (reqs : Fin s → PacketRequest m n k b) : R.Refines (joinPreparedRequests R reqs) := by
@@ -476,35 +306,5 @@ theorem sourceTupleEvaluations_lifts (A : LooseSourceTuple C s)
   change ((A.evaluationMap i).evaluate R (T.weaken (P.source i))
     (E.weaken (P.source i))).lift = E.lift
   exact (A.evaluationMap i).lifts R (T.weaken (P.source i)) (E.weaken (P.source i))
-
-/-- Explicit original source maps construct the polynomial evaluation on
-the same actual inputs, with only finite terminal lift agreement remaining.
-Source: 04-calculus.tex:95–127,245–313. -/
-def polyEvaluationOfSourceTuple (A : LooseSourceTuple C s) (p : PacketPolynomial s)
-    (R : PacketRequest m n k b)
-    (P : CommonSourcePreparation A (polySourceRequest A.toPacketTuple p R))
-    (T : PacketTest F n b P.request) (E : PacketEvaluation C T)
-    (terminalLift : Bool → Tag)
-    (terminal_base : ∀ sign, terminalLift sign = E.terminalLift sign)
-    (terminal : ∀ i sign ν,
-      (sign, PacketLabel.leaf m ν) ∈ polySourceOccurrences A.toPacketTuple p R →
-      ((sourceTupleEvaluations A (polySourceRequest A.toPacketTuple p R) P T E i).raw sign
-        (PacketLabel.leaf m ν)).lift = terminalLift sign) :
-    PacketEvaluation (polyPacketCore A.toPacketTuple p)
-      (T.weaken ((polySourceRequest_refines A.toPacketTuple p R).trans P.refines)) := by
-  simpa only [PacketTest.weaken_trans] using
-    polyEvaluationOfPreparedBandSources A.toPacketTuple p R (T.weaken P.refines)
-      (E.weaken P.refines)
-      (sourceTupleEvaluations A (polySourceRequest A.toPacketTuple p R) P T E)
-      (fun i => sourceTupleEvaluations_lifts A (polySourceRequest A.toPacketTuple p R) P T E i)
-      terminalLift terminal_base terminal
-
-#print axioms polyRequestedCoverageOfPreparedSources
-#print axioms polyEvaluationOfPreparedSources
-#print axioms polyEvaluationOfPreparedBandSources
-#print axioms commonSourcePreparation
-#print axioms sourceTupleEvaluations
-#print axioms sourceTupleEvaluations_lifts
-#print axioms polyEvaluationOfSourceTuple
 
 end Hilbert16.PacketCalculus

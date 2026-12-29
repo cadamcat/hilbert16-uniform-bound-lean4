@@ -1,76 +1,18 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
+import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BoundedHistoryRates
 import Hilbert16.CleanRoom.Calculus.BoundedHistoryReadiness
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWindowInputRead
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ClippedFreeCalibration
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.RateGapLevels
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RecedingWindowTrials
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.ReservedWindowCertifiedSeed
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRealReply
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRetainedComparisons
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ServedCertifiedWindow
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawLiftBands
-import Hilbert16.CleanRoom.Tools.JointLawLiftFamilyReindex
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftSample
+import Hilbert16.CleanRoom.Calculus.ReservedWindowCertifiedSeed
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealGeometry
+import Hilbert16.CleanRoom.Calculus.RecedingWindowTrials
+import Hilbert16.CleanRoom.Calculus.ClippedFreeCalibration
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealPool
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
+import Hilbert16.CleanRoom.Calculus.ReservedWindowRealReply
+import Hilbert16.CleanRoom.Tools.JointLawLiftFamilyReindex
 /-! # Exact prepared histories from the real-column trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -435,124 +377,5 @@ theorem exists_preparedWindowSeeds_along_realPool_withTrack
       exact weightNative (select q)
   · rw [← (S.family.test q).geometry_backstep, (cut q).start]
     exact leadAt q
-
-/-- The receding trials retain their earlier angular reference. -/
-theorem exists_preparedWindowSeeds_along_realPool_withReference
-    (P : PreparedScalarAnswers V.carrier C growth)
-    (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
-    (joins : ∀ R, (P.working (first R)).retainedJoins = R.retainedJoins)
-    (roomsService : RoomService V near) (regime : PacketRegimeWitness C₀)
-    (within : ∀ R, (P.working (first R)).ordinary.larger ⊆ near)
-    (below : ∀ a, roomsService.Below (P.admission a)) (a : P.Answer)
-    {depth : RayDepth V.chart} {side lead : ℝ} {jets : ℕ}
-    (service : WindowServesRoomsAt V.chart V.mark V.order V.power near depth jets (P.admission a) side lead)
-    (lead0 : 0 ≤ lead) (backgrounds : WindowBackgroundsIn V.chart near V.order)
-    (roomWithin : (P.admission a).ordinary.larger ⊆ near) (realRoom : RealNeighbourhood V.chart near)
-    (outputTaylor : 10 ≤ (P.admission a).taylorOrder) :
-    let H₀ := P.windowHistoryStates first paid joins roomsService regime within below
-    ∃ (need : ℕ) (Dfix : ℝ),
-      ∀ {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι} {carried : V.Carries A}
-        {s : ℝ} {s0 : 0 < s}, WindowLiftReference depth A carried s0 →
-        W.ordinary.larger ⊆ (P.admission a).ordinary.smaller → side ≤ W.minimumSideWeight →
-        (∀ j, 4 * W.maximumJoinEpsilon j ≤ (P.admission a).maximumJoinEpsilon j) →
-        need ≤ W.jetOrder → need ≤ W.taylorOrder → (∀ i, (A.test i).geometry.bufferPower ≤ 8) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - W.backstep)) →
-        ∀ lift : ι → Bool → Fin m → Tag, (∀ i, lift i = V.mark (A.test i).path.freeLog) →
-        ∃ buffer : ℕ,
-          ∀ (Lc : ℕ → ℝ) (sign : Bool) (j : Fin m) (i : ℕ → ι) (z : ℕ → ℂ),
-            (∀ q, z q ∈ ((A.test (i q)).geometry.room sign j).domain) →
-            (∀ q, 0 ≤ signedHeight sign (z q)) →
-            (∀ q, signedHeight sign (z q) ≤ ((A.test (i q)).geometry.room sign j).side (z q).re) →
-            (∀ r, ∀ᶠ q in atTop,
-              (A.test (i q)).workingAnchor - W.backstep + (s + Dfix + 2 * max (Lc r) 0) ≤ (z q).re) →
-            (∀ G : RateThreshold m, (∀ e ∈ G.comparisons, RateGapExpression e.1) →
-              ∀ᶠ q in atTop, G.Ready (A.test (i q)).path (z q).re) →
-            ∃ (ψ : ℕ → ℕ) (S : SelectedHistoryFamily H₀.availability 2 (P.working a)),
-              StrictMono ψ ∧ S.Exact ∧ S.bounds.threshold.ClockFree ∧ S.family.threshold.ClockFree ∧
-              (∀ q, (S.history q : PreparedTrackedState near P).answer = a) ∧ S.GrowthAt (P.working a) growth ∧
-              WindowTrackedFamily V near growth S.family S.evaluation ∧
-              (∀ q, (S.family.test q).geometry.bufferPower ≤ buffer) ∧
-              (∀ q, (S.family.test q).geometry.epsilon = (P.working a).maximumJoinEpsilon ∧
-                (S.family.test q).geometry.sidePower = V.power ∧ (S.family.test q).geometry.sideWeight ≤ side) ∧
-              (∀ q, (S.family.test q).workingAnchor - (P.working a).backstep + Lc q ≤ (z (ψ q)).re) ∧
-              (∀ q, CertifiedPathWindow (A.test (i (ψ q))) (S.family.test q)) ∧
-              (∀ q, CertifiedPointClauses (A.test (i (ψ q))) (lift (i (ψ q)))
-                (S.family.test q) (S.evaluation q) sign j (z (ψ q))) ∧
-              ∃ B : ControlledPacketTests F b (P.admission a) ℕ,
-                S.family = P.reading a B ∧ B.InAngularRooms ∧ V.carrier.Carries B := by
-  obtain ⟨need, Dfix, prepare⟩ := exists_preparedWindowSeeds_along_realPool_withTrack
-    P first paid joins roomsService regime within below a service lead0 backgrounds roomWithin realRoom outputTaylor
-  refine ⟨need, Dfix, fun {_W} {_ι} {_A} {_carried} {_s} {_s0} reference fit weight angle jets taylor
-    buffer explicit lift marks => ?_⟩
-  obtain ⟨bound, points⟩ := prepare reference fit weight angle jets taylor buffer explicit lift marks
-  refine ⟨bound, fun Lc sign j i z room height side past far => ?_⟩
-  obtain ⟨ψ, S, strict, exactS, bounds, clock, stored, grows, tracked, _, withinBound,
-    controls, behind, calibration, read, earlier⟩ := points Lc sign j i z room height side past far
-  exact ⟨ψ, S, strict, exactS, bounds, clock, stored, grows, tracked, withinBound,
-    controls, behind, calibration, read, earlier⟩
-
-#print axioms exists_preparedWindowSeeds_along_realPool_withTrack
-
-set_option maxHeartbeats 6500000 in
-/-- Serve the common real-column trials at the selected admission, then
-read the answer and record its exact working history on the receding
-subsequence. The reserve is paid in the lead fixed before the point
-sequence, and the original ordinary and free inputs at the points agree.
-Source: `03-separation.tex:91–112,142–172,1211–1299,1335–1392`;
-`04-calculus.tex:42–77,663–694,795–817`. -/
-theorem exists_preparedWindowSeeds_along_realPool
-    (P : PreparedScalarAnswers V.carrier C growth)
-    (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
-    (joins : ∀ R, (P.working (first R)).retainedJoins = R.retainedJoins)
-    (roomsService : RoomService V near) (regime : PacketRegimeWitness C₀)
-    (within : ∀ R, (P.working (first R)).ordinary.larger ⊆ near)
-    (below : ∀ a, roomsService.Below (P.admission a)) (a : P.Answer)
-    {depth : RayDepth V.chart} {side lead : ℝ} {jets : ℕ}
-    (service : WindowServesRoomsAt V.chart V.mark V.order V.power near depth jets (P.admission a) side lead)
-    (lead0 : 0 ≤ lead) (backgrounds : WindowBackgroundsIn V.chart near V.order)
-    (roomWithin : (P.admission a).ordinary.larger ⊆ near) (realRoom : RealNeighbourhood V.chart near)
-    (outputTaylor : 10 ≤ (P.admission a).taylorOrder) :
-    let H₀ := P.windowHistoryStates first paid joins roomsService regime within below
-    ∃ (need : ℕ) (Dfix : ℝ),
-      ∀ {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι} {carried : V.Carries A}
-        {s : ℝ} {s0 : 0 < s}, WindowLiftReference depth A carried s0 →
-        W.ordinary.larger ⊆ (P.admission a).ordinary.smaller → side ≤ W.minimumSideWeight →
-        (∀ j, 4 * W.maximumJoinEpsilon j ≤ (P.admission a).maximumJoinEpsilon j) →
-        need ≤ W.jetOrder → need ≤ W.taylorOrder → (∀ i, (A.test i).geometry.bufferPower ≤ 8) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - W.backstep)) →
-        ∀ lift : ι → Bool → Fin m → Tag, (∀ i, lift i = V.mark (A.test i).path.freeLog) →
-        ∃ buffer : ℕ,
-          ∀ (Lc : ℕ → ℝ) (sign : Bool) (j : Fin m) (i : ℕ → ι) (z : ℕ → ℂ),
-            (∀ q, z q ∈ ((A.test (i q)).geometry.room sign j).domain) →
-            (∀ q, 0 ≤ signedHeight sign (z q)) →
-            (∀ q, signedHeight sign (z q) ≤ ((A.test (i q)).geometry.room sign j).side (z q).re) →
-            (∀ r, ∀ᶠ q in atTop,
-              (A.test (i q)).workingAnchor - W.backstep + (s + Dfix + 2 * max (Lc r) 0) ≤ (z q).re) →
-            (∀ G : RateThreshold m, (∀ e ∈ G.comparisons, RateGapExpression e.1) →
-              ∀ᶠ q in atTop, G.Ready (A.test (i q)).path (z q).re) →
-            ∃ (ψ : ℕ → ℕ) (S : SelectedHistoryFamily H₀.availability 2 (P.working a)),
-              StrictMono ψ ∧ S.Exact ∧ S.bounds.threshold.ClockFree ∧ S.family.threshold.ClockFree ∧
-              (∀ q, (S.history q : PreparedTrackedState near P).answer = a) ∧ S.GrowthAt (P.working a) growth ∧
-              WindowTrackedFamily V near growth S.family S.evaluation ∧
-              (∀ q, (S.family.test q).geometry.bufferPower ≤ buffer) ∧
-              (∀ q, (S.family.test q).geometry.epsilon = (P.working a).maximumJoinEpsilon ∧
-                (S.family.test q).geometry.sidePower = V.power ∧ (S.family.test q).geometry.sideWeight ≤ side) ∧
-              (∀ q, (S.family.test q).workingAnchor - (P.working a).backstep + Lc q ≤ (z (ψ q)).re) ∧
-              (∀ q, CertifiedPathWindow (A.test (i (ψ q))) (S.family.test q)) ∧
-              ∀ q, CertifiedPointClauses (A.test (i (ψ q))) (lift (i (ψ q)))
-                (S.family.test q) (S.evaluation q) sign j (z (ψ q)) := by
-  obtain ⟨need, Dfix, prepare⟩ := exists_preparedWindowSeeds_along_realPool_withReference
-    P first paid joins roomsService regime within below a service lead0 backgrounds roomWithin realRoom outputTaylor
-  refine ⟨need, Dfix, fun {_W} {_ι} {_A} {_carried} {_s} {_s0} reference fit weight angle jets taylor
-    buffer explicit lift marks => ?_⟩
-  obtain ⟨bound, points⟩ := prepare reference fit weight angle jets taylor buffer explicit lift marks
-  refine ⟨bound, fun Lc sign j i z room height side past far => ?_⟩
-  obtain ⟨ψ, S, strict, exactS, bounds, clock, stored, grows, tracked, withinBound,
-    controls, behind, calibration, read, _⟩ := points Lc sign j i z room height side past far
-  exact ⟨ψ, S, strict, exactS, bounds, clock, stored, grows, tracked, withinBound,
-    controls, behind, calibration, read⟩
-
-#print axioms exists_preparedWindowSeeds_along_realPool_withReference
-#print axioms exists_preparedWindowSeeds_along_realPool
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

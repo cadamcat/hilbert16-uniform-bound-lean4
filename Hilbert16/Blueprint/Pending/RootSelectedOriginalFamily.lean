@@ -1,27 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
+import Hilbert16.RootTargets.RootControl
+import Hilbert16.Blueprint.Pending.AdjoinRetainedPacketStates
 import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
 import Hilbert16.Blueprint.FlagCalculus.ReindexedTests
-import Hilbert16.Blueprint.FlagCalculus.RetainedPacketStates
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AdjoinRetainedPacketStates
-import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketDesign.Bridge
-import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootFamily
-import Hilbert16.RootTargets.RootJoint
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.RootTargets.RootRequest
 import Hilbert16.RootTargets.RootSupply
-import Hilbert16.RootTargets.RootUniform
+import Hilbert16.RootTargets.RootJoint
 namespace Hilbert16.Blueprint
 
 private lemma laterRequestExtension_withBackstep {m n k : ℕ} {b : Space n}
@@ -152,23 +137,6 @@ private lemma packetPathState_lift_eq {Tag : Type} {m n k : ℕ} {F : FlagSignat
     {C : PacketCore Tag F n b}
     {s1 s2 : PacketPathState C} (h : s1 = s2) :
     (s1.evaluation ()).lift = (s2.evaluation ()).lift := by
-  subst h
-  rfl
-
-private lemma packetPathState_raw_jet_eq {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b}
-    {s1 s2 : PacketPathState C} (h : s1 = s2) (sign : Bool) (α : PacketLabel m) :
-    ((s1.evaluation ()).raw sign α).jet [] = ((s2.evaluation ()).raw sign α).jet [] := by
-  subst h
-  rfl
-
-private lemma packetPathState_raw_subset {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b}
-    {s1 s2 : PacketPathState C} (h : s1 = s2) (sign : Bool) (p : Fin m) :
-    ((s1.family.test ()).geometry.room sign p).domain ⊆
-      (s1.evaluation ()).domain sign (PacketLabel.root m) ↔
-    ((s2.family.test ()).geometry.room sign p).domain ⊆
-      (s2.evaluation ()).domain sign (PacketLabel.root m) := by
   subst h
   rfl
 

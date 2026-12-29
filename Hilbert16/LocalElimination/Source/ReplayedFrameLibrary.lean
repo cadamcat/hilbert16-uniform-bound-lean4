@@ -1,53 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.BaseFrameLibrary
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameRealized
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparationKeepsJoins
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.NumericalColumn.ChartFrameLibraryJoinLiteral
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryJoin
-import Hilbert16.Blueprint.Pending.ChartFrameLibraryPlannedSeeds
-import Hilbert16.Blueprint.Pending.ChartFrameLibrarySeeds
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.LocalElimination.Source.PassiveFixedCohort
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ChartFrameCohortSource
-import Hilbert16.RawPackets.FrameCohortResponseInstallation
 import Hilbert16.RawPackets.JointCohortFramePacket
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
+import Hilbert16.Blueprint.Pending.ChartFrameLibrarySeeds
 /-! # The joint frame library of the selected primitive replay
 
 One joint context supplies the histories and estimates of the selected
@@ -55,7 +14,6 @@ primitive packets. The joined preparation uses their actual member
 data and preserves the original ordinary and free chart coordinates.
 Source: `03-separation.tex:91–112,149–204`, `04-calculus.tex:90–158,1107–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -181,48 +139,6 @@ variable {a m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {K : ScalarKernel a} {model : PrimitiveCertificate K}
   {input : PrimitiveFlagMap model D} {word : List (Fin a)}
 
-/-- Read the real chart field on the actual selected context's core,
-data and path supply. -/
-def replayedCarrier (Q : ChartFramePacket input word E V) :
-    RealPacketField (FlagLift F) F n b :=
-  RealPacketField.ofCore Q.core Q.data (by
-    intro x hx
-    have read := (Q.core.realFunction_identity x hx).symm.trans (Q.actual_jet x hx)
-    rw [read,Complex.ofReal_im])
-
-/-- The selected primitive frame also frames the actual joint context
-when that context carries its chosen chart packet.
-Source: `04-calculus.tex:95–109,1107–1129`. -/
-theorem replayedCarrier_frame (Q : ChartFramePacket input word E V) : RootFrame D Q.core :=
-  ⟨rfl,E,Q.regular,heq_of_eq Q.logarithm_frame,heq_of_eq Q.backgroundAtlas_frame,
-    fun x _ => heq_of_eq (congrFun Q.realLift_frame x)⟩
-
-/-- All independent real inputs in the carrier read the same chart
-scales and ordinary backgrounds. -/
-theorem replayedCarrier_reads (Q : ChartFramePacket input word E V) :
-    ∀ x ∈ Q.core.realDomain, Q.core.realScaleFunction x = D.scale x ∧
-      Q.core.realBackgroundFunction x = D.background (packetOrdinaryInput x) := by
-  intro x hx
-  refine ⟨funext fun i => ?_,funext fun i => ?_⟩
-  · exact (Q.core.realScale_identity x hx i).trans (Q.scale_identity x hx i)
-  · have eq := (Q.core.realBackground_identity x hx i).symm.trans (Q.background_identity x hx i)
-    exact congrArg Complex.re eq
-
-/-- The same real readings and the cofinal chart points belong to
-the literal real presentation of the replayed carrier. -/
-theorem replayedCarrier_flag (Q : ChartFramePacket input word E V) :
-    FieldFlagIdentity (replayedCarrier Q) D := by
-  refine ⟨Q.chart_domain,?_,Q.background_identity,Q.reference_covered⟩
-  intro x hx
-  funext i
-  exact (RealPacketField.scale_eq_realScale _ hx i).trans
-    ((Q.core.realScale_identity x hx i).trans (Q.scale_identity x hx i))
-
 end Carrier
-
-#print axioms exists_replayedCohortFrameLibrary
-#print axioms replayedCarrier_frame
-#print axioms replayedCarrier_reads
-#print axioms replayedCarrier_flag
 
 end Hilbert16.CleanRoom

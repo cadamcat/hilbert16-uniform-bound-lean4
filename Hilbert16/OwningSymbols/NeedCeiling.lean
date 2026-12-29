@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
 /-! # Side needs fixed before the ceiling
 
@@ -9,7 +6,6 @@ A side need reads only the data of its request fixed before the ceiling of the a
 have the same need, at every growth constant. Then the side weight which pays it can be chosen before the angles.
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:34–77,417–429,458–481`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols

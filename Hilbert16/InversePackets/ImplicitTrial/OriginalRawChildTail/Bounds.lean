@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.RequestBoundsRestriction
 /-! # Differentiated bounds on a smaller finite request -/
 
@@ -146,13 +137,6 @@ def SafeColumn.weakenCollar {T : PacketTest F n b O} {E : PacketEvaluation C T}
         (Real.log_nonneg (show 1 ≤ 2 + T.path.enteringExceptional j by
           linarith [enteringExceptional_nonnegative_onPath T.path j]))))
 
-def SafeColumn.weaken {T : PacketTest F n b O} {E : PacketEvaluation C T}
-    {H : RateThreshold m} {K u : ℝ} (S : SafeColumn E H K u) (h : R.Refines O)
-    (hderiv : R.derivatives ⊆ O.derivatives)
-    (hcollar : R.collarWindowConstant = O.collarWindowConstant) :
-    SafeColumn (E.weaken h) H K u :=
-  SafeColumn.weakenCollar S h hderiv hcollar.le
-
 def UniformTransition.weaken {ι : Type} {A : ControlledPacketTests F b O ι}
     {E : ∀ i, PacketEvaluation C (A.test i)} {t : TransitionRequest m}
     {H : RateThreshold m} {K : ℝ} (U : UniformTransition A E t H K)
@@ -244,13 +228,5 @@ def UniformPacketBounds.weakenWider {ι : Type} {A : ControlledPacketTests F b O
     B.source_prefactor i sign j a (RequestedSourceObject.mono h ha) word (h.2.2.1 hword) direction q
   source_cost_lower := fun i sign j a ha word hword direction q =>
     B.source_cost_lower i sign j a (RequestedSourceObject.mono h ha) word (h.2.2.1 hword) direction q
-
-def UniformPacketBounds.weaken {ι : Type} {A : ControlledPacketTests F b O ι}
-    {E : ∀ i, PacketEvaluation C (A.test i)} (B : UniformPacketBounds A E)
-    (h : R.Refines O) (htaylor : R.taylorOrder = O.taylorOrder)
-    (hsafe : R.safeIntervalLength = O.safeIntervalLength)
-    (hcollar : R.collarWindowConstant = O.collarWindowConstant) :
-    UniformPacketBounds (A.weaken h htaylor) (fun i => (E i).weaken h) :=
-  UniformPacketBounds.weakenWider B h htaylor hsafe.ge hcollar.le
 
 end Hilbert16.InversePackets

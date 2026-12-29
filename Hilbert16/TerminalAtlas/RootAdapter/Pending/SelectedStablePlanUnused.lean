@@ -1,45 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
+import Hilbert16.OneRateLayers.Stable.ChargeDefs
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.CohortPlannedUnused
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.InitialSourceZeroChild
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.OneRatePlanRoomShape
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedStableTreeAbsence
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.StableNonterminalUnusedGerm
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.StableTerminalUnusedGerm
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.StableNonterminalUnusedGerm
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OneRatePlanRoomShape
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedPrimitiveAtlas
 /-! # Unused zero children on the selected stable plan
 
 At an inserted cut the native support compares absence of the parent
@@ -48,7 +17,6 @@ child of a present parent on its fringe. Its coefficient is read on the fitted
 ordinary room. Restriction retains the same seams on the selected datum.
 Source: `04-calculus.tex:95–109,1107–1137`, `07-regular.tex:478–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -112,5 +80,4 @@ theorem stable_unused_on_retested_plan (X : StableChargeDescription Φ) (fit : s
     exact stableCore_unused_terminal_germ X fit R word t.sign j outside last α absent leftAt right
       window requested ordinary
 
-#print axioms stable_unused_on_retested_plan
 end Hilbert16.CleanRoom.Refinement

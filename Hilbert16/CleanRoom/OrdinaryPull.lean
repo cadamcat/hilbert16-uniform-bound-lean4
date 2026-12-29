@@ -1,19 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RawInvariant
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.BoundedCut
+import Hilbert16.CleanRoom.Calculus.LeadingTargets
+import Hilbert16.CleanRoom.RawStack
+import Hilbert16.CleanRoom.Calculus.RateFamily
 /-! # The real identities and signed germs of ordinary pullbacks -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -59,9 +53,5 @@ theorem scalar_scale (P : RealPacketField Tag F n b) (x : Space (n+k))
   refine ⟨(P.core.realFunction_identity x hx).symm.trans (P.actual x hx),?_⟩
   funext j
   rw [RealPacketField.scale,dite_eq_left hx,P.core.realScale_identity x hx j]
-
-#print axioms ordinaryGerms_pullback
-#print axioms localPullback_linear
-#print axioms scalar_scale
 
 end Hilbert16.CleanRoom.Stage

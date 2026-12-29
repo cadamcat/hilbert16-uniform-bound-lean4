@@ -1,34 +1,11 @@
-import Hilbert16.AdditiveB.ComparisonDefs
 import Hilbert16.AdditiveB.LateralDefs
-import Hilbert16.AdditiveB.MajorantDefs
+import Hilbert16.AdditiveB.Pending.ResidualFieldCauchy
+import Hilbert16.AdditiveB.Pending.SquareKernel
 import Hilbert16.AdditiveB.Pending.CompositionDifference
 import Hilbert16.AdditiveB.Pending.DriftDifference
-import Hilbert16.AdditiveB.Pending.ResidualFieldCauchy
 import Hilbert16.AdditiveB.Pending.ResidualPureIncrement
-import Hilbert16.AdditiveB.Pending.SquareKernel
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBDriftProduct
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.DriftPositiveBalancedCharge
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.TransformConstantZero
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Differences from a comparison family on a square, index by index -/
 
 noncomputable section
@@ -374,7 +351,6 @@ private theorem residualCompositionLinear_le {S : AdditiveBSpec}
   · intro m
     exact eval₂_slots_coeff_nonneg _ hp0 (additiveFastDegree μ) β₂ hβ₂ m
 
-
 /-! ## Unfolding the forced recursive bound -/
 
 open Classical in
@@ -409,7 +385,6 @@ private theorem residualForcedDifferenceBound_snd {S : AdditiveBSpec}
   rw [residualForcedDifferenceBound, WellFounded.fix_eq]
   rfl
 
-
 /-! ## Analyticity of the coordinate insertions and the closed-ball extension of bounds -/
 
 private def stateInsCLM {n : ℕ} :
@@ -428,21 +403,6 @@ private theorem differentiableAt_stateIns {n : ℕ}
   rw [h2] at h1
   exact hg.comp u h1.differentiableAt
 
-private theorem analyticAt_stateIns {n : ℕ}
-    {g : ((ℂ × ℂ × ComplexSpace n) × ℂ) → ℂ} {σ : ℂ} {a : ComplexSpace n} {z u : ℂ}
-    (hg : AnalyticAt ℂ g ((z, σ, a), u)) :
-    AnalyticAt ℂ (fun v => g ((z, σ, a), v)) u := by
-  have hins : AnalyticAt ℂ (fun v => ((z, σ, a), v)) u := by
-    have h1 : (fun v => stateInsCLM v + ((z, σ, a), (0 : ℂ))) = fun v => ((z, σ, a), v) := by
-      funext v
-      have h2v : stateInsCLM v = ((0 : ℂ × ℂ × ComplexSpace n), v) := by
-        simp [stateInsCLM]
-      rw [h2v]
-      simp
-    rw [← h1]
-    exact (stateInsCLM.analyticAt u).add analyticAt_const
-  exact AnalyticAt.comp (f := fun v => ((z, σ, a), v)) hg hins
-
 private theorem continuous_stateIns {n : ℕ} (x : ℂ × ℂ × ComplexSpace n) :
     Continuous (fun v : ℂ => ((x, v) : (ℂ × ℂ × ComplexSpace n) × ℂ)) := by
   have h1 : (fun v => stateInsCLM v + (x, (0 : ℂ))) = fun v => (x, v) := by
@@ -453,20 +413,6 @@ private theorem continuous_stateIns {n : ℕ} (x : ℂ × ℂ × ComplexSpace n)
     simp
   rw [← h1]
   exact stateInsCLM.continuous.add continuous_const
-
-private theorem differentiableAt_stateIns2 {n : ℕ}
-    (x : ℂ × ℂ × ComplexSpace n) (v : ℂ) :
-    DifferentiableAt ℂ (fun t => (x, t)) v := by
-  have h1 : HasFDerivAt (fun t => stateInsCLM t + (x, (0 : ℂ))) stateInsCLM v :=
-    stateInsCLM.hasFDerivAt.add_const _
-  have h2 : (fun t => stateInsCLM t + (x, (0 : ℂ))) = fun t => (x, t) := by
-    funext t
-    have h2v : stateInsCLM t = ((0 : ℂ × ℂ × ComplexSpace n), t) := by
-      simp [stateInsCLM]
-    rw [h2v]
-    simp
-  rw [h2] at h1
-  exact h1.differentiableAt
 
 private def lateralInsCLM {n : ℕ} :
     ℂ →L[ℂ] ((ℂ × ℂ × ComplexSpace n) × ℂ) :=

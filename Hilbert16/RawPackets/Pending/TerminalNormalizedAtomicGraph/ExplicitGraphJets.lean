@@ -1,12 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PacketDesign.Pending.IndependentJetCongr
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitGraphDerivative
+import Hilbert16.PacketDesign.Pending.IndependentJetCongr
 /-! # Every finite old independent jet on an explicit terminal graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

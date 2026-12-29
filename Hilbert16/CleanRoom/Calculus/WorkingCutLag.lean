@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FixedLag
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.LeftSlackSteps
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # A common ready lag measured after the physical cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,7 +37,5 @@ theorem exists_fixedLag_forward_atCut {S : FlagSequence F} (sat : Saturated S) (
   obtain ⟨s, _, _, least, onward⟩ := column i
   have cut : (A.test i).workingAnchor - R.backstep ≤ u - N * c := by linarith
   exact (onward t ((least _ cut readyK).trans past)).2
-
-#print axioms exists_fixedLag_forward_atCut
 
 end Hilbert16.CleanRoom

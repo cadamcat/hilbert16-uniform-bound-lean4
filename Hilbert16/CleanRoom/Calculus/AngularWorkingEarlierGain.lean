@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
 /-! # Earlier join gain on a working tail
 
@@ -10,8 +7,6 @@ the full forward windows of a cofinal tail.
 Source: `03-separation.tex:91–112,521–557,1335–1379`;
 `04-calculus.tex:59–77`.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -52,7 +47,5 @@ theorem exists_earlier_seam_gain_on_tail (A : ControlledPacketTests F b R ℕ)
     dsimp only [level] at h
     linarith only [h]
   simpa only [Real.exp_log gain0] using Real.exp_le_exp.mpr bound
-
-#print axioms exists_earlier_seam_gain_on_tail
 
 end Hilbert16.CleanRoom

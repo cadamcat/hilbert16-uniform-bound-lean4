@@ -1,41 +1,15 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.RetestRooms
 import Hilbert16.CleanRoom.Tools.RefinedInitialUniform
-import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.ForwardReceipts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Supply
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ExplicitPolynomialContinuation
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.OrdinaryDerivativeTaylor
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedResponsePath
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedPolynomialSeams
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedResponsePath
 /-! # Uniform data for a polynomial on the initial chart
 
 The polynomial continuation and numerical replies use the same initial
@@ -43,7 +17,6 @@ chart data and the actual local transport of each finite operand. On a refined
 chart the transitions at the inserted nodes are identities.
 Source: `04-calculus.tex:95–122,223–241,245–313,1107–1137`, `11-counting.tex:864–894`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -99,28 +72,5 @@ theorem initialPolynomial_uniformDatumLaw (lifts : InitialChartRoomLifts C hm E)
     UniformDatumLaw (polyOrdinaryTerminalCore A p) := by
   obtain ⟨replies,uniform⟩ := initialPolynomial_uniform C hm E lifts A maps p reads transport
   exact ⟨_,uniform⟩
-
-/-- When the operands do not use the inserted nodes, the uniform datum of the
-polynomial has identity transitions there, on its histories and its replies.
-Source: `04-calculus.tex:46–77,95–122,245–313,1107–1137`. -/
-theorem initialPolynomial_uniform_unused (lifts : InitialChartRoomLifts C hm E)
-    (A : PacketTuple Context s) (maps : ∀ i, LooseEvaluationMap Context (A.core i))
-    (p : PacketPolynomial s) (reads : ∀ i, PreparationReadsWords (maps i).prepare)
-    (transport : ∀ i, MapSampleTransport (maps i))
-    {m₀ : ℕ} (node : Fin m₀ ↪o Fin m) {ρ : ℝ} (small : E.domain ⊆ Metric.ball (complexify b) ρ)
-    (operands : ∀ i, RawUnused node (A.core i).coefficientFamily (Metric.ball (complexify b) ρ)) :
-    ∃ datum : PacketData (polyOrdinaryTerminalCore A p), UniformDatumOn datum ∧
-      (∀ h, Unused node ((datum.availability.state h).evaluation ())) ∧
-      ∀ R (T : PacketTest F n b (datum.plan R).working)
-        (Ev : PacketEvaluation (polyOrdinaryTerminalCore A p) T), Unused node Ev := by
-  obtain ⟨replies,uniform⟩ := initialPolynomial_uniform C hm E lifts A maps p reads transport
-  obtain ⟨histories,planned⟩ := polyOrdinaryPacketData_unused A maps p (initialChartRoomData C hm E) reads node
-    (D := C) (E := E) (reg := flagChartRegular E)
-    ⟨rfl,E,flagChartRegular E,HEq.rfl,HEq.rfl,fun _ _ => HEq.rfl⟩ HEq.rfl small operands
-  exact ⟨_,uniform,histories,planned⟩
-
-#print axioms initialPolynomial_uniform
-#print axioms initialPolynomial_uniformDatumLaw
-#print axioms initialPolynomial_uniform_unused
 
 end Hilbert16.CleanRoom

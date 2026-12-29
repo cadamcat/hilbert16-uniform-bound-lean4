@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.MonomialEstimates
 /-! # The uniform error payment in half of an earlier side interval -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -52,7 +50,5 @@ theorem finalSideSlope_pays_halfWidth (G : AngularGeometry P) (sign : Bool) (j :
       field_simp [posC.ne', posR.ne', posQ.ne']
       norm_num
     _ ≤ _ := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right width (by norm_num)) (by positivity)
-
-#print axioms finalSideSlope_pays_halfWidth
 
 end Hilbert16.CleanRoom.JointGrowth

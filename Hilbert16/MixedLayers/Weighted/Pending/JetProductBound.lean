@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.ImplicitSymbols.Jets
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.BinCover
-import Hilbert16.MixedLayers.Weighted.Pending.BinPartition
-import Hilbert16.MixedLayers.Weighted.Pending.BinRangeContainment
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightFar
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSmooth
-import Hilbert16.MixedLayers.Weighted.Pending.BinWeightSupport
 import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightPartition
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.TransitionDefs
 /-!
 # Local form and jets of bin-weighted sums
 -/

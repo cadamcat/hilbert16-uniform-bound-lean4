@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
 /-! # Changing the real scale of a prepared logarithmic disk -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -34,7 +33,5 @@ theorem preparedLogDisk_rescale (center : ℂ) {f g K : ℝ} (fLarge : 1 ≤ f) 
     _ = _ := by rw [pow_succ]; ring
   exact closedBall_subset_closedBall (one_div_le_one_div_of_le
     (by have := Real.log_nonneg fLarge; positivity) le)
-
-#print axioms preparedLogDisk_rescale
 
 end Hilbert16.CleanRoom

@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
 import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedPureScales
 import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 /-! # Prepared radius scale on a positive-center cell -/
 
 noncomputable section
@@ -59,7 +49,5 @@ theorem positiveCenter_prepared_radius_scale
   refine ⟨?_, hcompare⟩
   exact (mul_nonneg_iff_of_pos_left hconstant).mp
     ((C.radius_nonneg q).trans hcompare)
-
-#print axioms positiveCenter_prepared_radius_scale
 
 end Hilbert16.ScalarSubdivision

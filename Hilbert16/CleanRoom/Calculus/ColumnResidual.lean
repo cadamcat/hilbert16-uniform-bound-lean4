@@ -1,25 +1,7 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorBounds
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.ColumnJets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.GraphVerticalJetEstimate
-import Hilbert16.CleanRoom.Calculus.HistoryResidual
 import Hilbert16.CleanRoom.Calculus.OldTubeEquation
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.VerticalResidualCuts
-import Hilbert16.DifferentialClearing.TaylorResidual
-import Hilbert16.PacketCalculus.AmbientJetProducts
 /-! # The residual of a square along a vertical curve
 
 The equations of a square are read along a vertical curve band by band. All derivatives through one order are
@@ -28,7 +10,6 @@ height. If the curve satisfies the first equations at the real axis to one order
 the curve have the size of the same power of its height.
 Source: `02-flags.tex:581–634`; `03-separation.tex:115–147`; `04-calculus.tex:835–889`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -326,9 +307,5 @@ theorem columnResidual_le (N0 : 0 < N)
   exact bound
 
 end Column
-
-#print axioms columnValue_jets
-#print axioms columnValue_seam
-#print axioms columnResidual_le
 
 end Hilbert16.CleanRoom

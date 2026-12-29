@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.Barrier
-import Hilbert16.ProjectionCount.ExpressionAnalytic
 import Hilbert16.ProjectionCount.ExpressionDeterminant
 import Hilbert16.ProjectionCount.MultiplierExpressions
 import Hilbert16.ProjectionCount.MultiplierRegularity
@@ -204,11 +203,3 @@ theorem ae_regularMultiplierGenerated_slice_eq {b r n : ℕ}
   exact ⟨And.left, fun hy => ⟨hy, hq y hy⟩⟩
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.multiplierDeterminantExpression_regularAt
-#print axioms Hilbert16.ProjectionCount.multiplierDeterminantExpression_analytic
-#print axioms Hilbert16.ProjectionCount.multiplierDeterminantExpression_eval
-#print axioms Hilbert16.ProjectionCount.multiplierDeterminantExpression_sq_pos_iff
-#print axioms Hilbert16.ProjectionCount.regularMultiplierGenerated_domain
-#print axioms Hilbert16.ProjectionCount.regularMultiplierGenerated_zero_iff
-#print axioms Hilbert16.ProjectionCount.ae_regularMultiplierGenerated_slice_eq

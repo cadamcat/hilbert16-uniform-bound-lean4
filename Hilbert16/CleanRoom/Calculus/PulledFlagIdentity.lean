@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.PulledTagValue
-import Hilbert16.CleanRoom.Calculus.TagValue
 /-! # Flag identities of pulled values
 
 At a point where the logarithms and backgrounds of a core, pulled back along a graph, are covered at one tag, their
@@ -17,7 +8,6 @@ background. Logarithms with the recursion of one background and the same free va
 difference of two logarithms, with exponential one on a connected set, which vanishes at one point vanishes there.
 Source: `02-flags.tex:288–364`; `04-calculus.tex:90–109,223–241,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

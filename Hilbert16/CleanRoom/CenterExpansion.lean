@@ -1,9 +1,7 @@
-import Hilbert16.CleanRoom.Multiplicity
 import Hilbert16.CleanRoom.TaylorError
 import Hilbert16.EliminationCenterPackages.Pending.TaylorBound
 /-! # Taylor expansion at the zero of the regular derivative coordinate -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.VisibleCenter
@@ -63,8 +61,5 @@ theorem limit_of_segments {m : ℕ} (hm : 1 < m) (G : ℕ → ℝ → ℝ)
   · filter_upwards [segment] with a ha
     obtain ⟨U,op,analytic,inside,bound⟩ := ha
     exact derivative_remainder op analytic hm inside (gap a) bound
-
-#print axioms derivative_remainder
-#print axioms limit_of_segments
 
 end Hilbert16.CleanRoom.VisibleCenter

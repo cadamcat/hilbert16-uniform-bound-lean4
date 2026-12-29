@@ -1,8 +1,5 @@
-import Hilbert16.Preparation.GermMaximalIdeal
 import Hilbert16.Preparation.GermMonomialDivision
-import Hilbert16.Preparation.Germs
 import Hilbert16.Preparation.MonomialUniqueness
-import Hilbert16.Preparation.Statements
 /-!
 # Uniqueness of monomial division in the analytic germ ring
 

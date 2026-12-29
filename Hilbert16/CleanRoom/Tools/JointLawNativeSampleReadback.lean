@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawAdmittedNativeSampleCut
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
 import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleAdvance
-import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleSource
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # Readback of one admitted native sample family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -131,25 +117,5 @@ def NativeSampleReadback.recut (P : NativeSampleReadback V q A seedA)
     obtain ⟨nativeGood, nativeSide⟩ := P.contours i sign j u earlier
     exact ⟨good.trans nativeGood, side.trans nativeSide⟩
   marks := fun i sign j => (marks i sign j).trans (P.marks i sign j)
-
-/-- Keep the same admitted native offer through an advance of the visible seed. -/
-def NativeSampleReadback.restrict (P : NativeSampleReadback V q A seedA) {H : RateThreshold m}
-    (advance : FlagSourceStartAdvance seedA seedB H)
-    (reference : ∀ i, (A.test i).ordinary.real_reference = (B.test i).ordinary.real_reference)
-    (start : ∀ i, (A.test i).geometry.commonStart ≤ (B.test i).geometry.commonStart) :
-    NativeSampleReadback V q B seedB :=
-  P.recut advance.sameInputs advance.retainedComparisons reference start advance.inside advance.contours advance.lifts
-
-/-- The selected native offer tracks the same band marks after replacing
-the visible seed by another seed at those marks on the same tests. -/
-def NativeSampleReadback.withSeed
-    {new : ∀ i, PacketFlagEvaluation C (A.test i)} (P : NativeSampleReadback V q A seedA)
-    (marks : ∀ i sign j, (new i).lift sign j = (seedA i).lift sign j) : NativeSampleReadback V q A new :=
-  { P with marks := fun i sign j => (marks i sign j).trans (P.marks i sign j) }
-
-#print axioms VisibleNativeSampleSource.readback
-#print axioms NativeSampleReadback.recut
-#print axioms NativeSampleReadback.restrict
-#print axioms NativeSampleReadback.withSeed
 
 end Hilbert16.CleanRoom.JointGrowth

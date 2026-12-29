@@ -1,28 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftAtAnswer
+import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
 /-! # The bounded point lift in the ordinary room of the chosen answer -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -70,9 +52,5 @@ theorem windowTrackedLiftThrough_of_localFrameService (P : OwnAnswers V growth) 
     WindowTrackedLiftThrough P (P.answers.working a).ordinary.larger a :=
   WindowTrackedLiftThroughWithGeometry.forget P _ a
     (windowTrackedLiftThrough_of_localFrameService_withGeometry P a regime service lead0 backgrounds within room outputTaylor)
-
-#print axioms WindowBackgroundsIn.on_subset
-#print axioms windowTrackedLiftThrough_of_localFrameService_withGeometry
-#print axioms windowTrackedLiftThrough_of_localFrameService
 
 end Hilbert16.CleanRoom.JointGrowth

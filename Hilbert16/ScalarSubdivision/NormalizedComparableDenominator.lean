@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ComparableRationalPolynomials
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
 import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalAnalytic
 import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact normalized denominator factors in centered comparable bins -/
 
 noncomputable section
@@ -137,9 +119,5 @@ theorem PreparedPoleBand.normalizedComparableDenominator_inversePolePolynomial
   apply Finset.prod_congr rfl
   intro k _
   rw [div_eq_mul_inv, mul_comm z]
-
-#print axioms PreparedPoleBand.centeredComparableDenominator_product
-#print axioms PreparedPoleBand.normalizedComparableDenominator_product
-#print axioms PreparedPoleBand.normalizedComparableDenominator_inversePolePolynomial
 
 end Hilbert16.ScalarSubdivision

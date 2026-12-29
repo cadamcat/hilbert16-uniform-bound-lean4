@@ -1,14 +1,6 @@
 import Mathlib.Data.Set.Card.Arithmetic
-import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Subdivision.Boundary.BoundaryEvents
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
-import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
-import Hilbert16.Blueprint.Subdivision.Boundary.Transverse
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoundaryPassages.Crossings
-import Hilbert16.Challenge
 /-! # Bounds for tangential exceptions and boundary events -/
 
 noncomputable section
@@ -88,8 +80,5 @@ theorem boundary_events_encard {d a : ℕ} {A : PolynomialFieldFamily d a}
       encard_union_le _ _
     _ ≤ (events.pointCount p : ℕ∞) + (events.arcCount p : ℕ∞) := add_le_add hp ha
     _ ≤ N := by exact_mod_cast events.bounded p
-
-#print axioms tangentialExceptions_encard
-#print axioms boundary_events_encard
 
 end Hilbert16.BoundaryPassages

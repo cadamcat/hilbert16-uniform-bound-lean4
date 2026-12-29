@@ -1,5 +1,4 @@
 import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Real.Basic
 /-! # Weighted coefficient sums of polynomials with nonnegative coefficients -/
 

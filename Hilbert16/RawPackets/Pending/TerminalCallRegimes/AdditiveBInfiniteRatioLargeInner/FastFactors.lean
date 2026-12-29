@@ -7,7 +7,6 @@ total clock ratio is used.
 Source: 10-terminal.tex:517–555,973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint

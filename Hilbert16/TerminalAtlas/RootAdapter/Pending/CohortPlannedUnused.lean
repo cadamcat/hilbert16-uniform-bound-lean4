@@ -1,23 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartCohortResponses
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RestrictedPlanUnused
+import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 /-! # Unused seams for responses of a selected chart cohort
 
 The selected packet's plan is the actual restricted plan. Its planned
@@ -25,7 +8,6 @@ response therefore inherits the unused comparison on that plan for
 any admitted seed.
 Source: `04-calculus.tex:95–109,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -79,7 +61,5 @@ theorem ChartFrameCohortPlanTrace.history_unused {X : ChartDispersal A word arra
     fun {_} Ev => plannedEval_unused X trace.shrink node unused Q.data trace.core trace.plan R Ev
   rw [← request] at onPlan
   exact onPlan ((Q.data.availability.state h).evaluation ())
-
-#print axioms ChartFrameCohortPlanTrace.history_unused
 
 end Hilbert16.RawPackets

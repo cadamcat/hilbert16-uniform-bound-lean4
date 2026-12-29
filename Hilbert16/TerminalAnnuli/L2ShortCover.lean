@@ -1,19 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
 import Hilbert16.TerminalAnnuli.L2LogBase
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.ShortLetter
 /-!
 # Short-letter covering of short increasing subarcs
@@ -91,7 +78,5 @@ theorem short_cover (C : LogChartAtlas P) (i j : Fin C.count)
       shortBase C i j D M1 Lmax := ⟨hlog, hlen⟩
   exact short_terminal_subarc C i j Lmax N hm hc D M1 hDa hDβ hDF sys V curve
     start finish h hκ hκ' hshort
-
-#print axioms short_cover
 
 end Hilbert16.TerminalAnnuli

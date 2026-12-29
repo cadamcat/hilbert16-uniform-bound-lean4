@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.Blueprint.Controls
 /-! # Division by the first small argument -/
 
 noncomputable section

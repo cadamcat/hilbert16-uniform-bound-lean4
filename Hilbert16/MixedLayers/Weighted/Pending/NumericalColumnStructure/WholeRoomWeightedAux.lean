@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.WholeRoomWeightedLog
-import Hilbert16.MixedLayers.Weighted.Pending.WeightJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueLocal
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.OneRateLayers.FlagPresentation
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 /-!
 # Cauchy product jet bounds for weighted values on bin annuli
 

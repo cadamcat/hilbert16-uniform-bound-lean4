@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Side
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # A strict barrier allowance at the second phase level -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -87,7 +78,5 @@ theorem initialSetup_barrier_level_two_lt_neg_one_hundredth
   rw [barrier_re]
   unfold margin at marginLower
   linarith only [own, marginLower, later, ratio]
-
-#print axioms initialSetup_barrier_level_two_lt_neg_one_hundredth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

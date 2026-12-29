@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonClearGeometry
 /-!
 # Numerical loss in the good-contour height gap

@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular3
-import Hilbert16.Blueprint.Subdivision.Covers.ResonanceSubdivision
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.ResonantRedo.RedoPieces
-import Hilbert16.ResonantRedo.RegularLaterFrame
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
 /-! # A cover built in the order of the one-redo argument
 
 The pole split and its preparations fix the exponent lists of all linear

@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledGrowthExponents
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SheetGrowth
 import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedNode
 /-! # Growth and defects of the raw functions of the solved core at one sheet
 
 Over an input lies a sheet of the graph at the depth of a label. When the old raw functions at finitely many labels have
@@ -32,7 +11,6 @@ below the mass times this exponential. The labels depend on the label of the sol
 derivatives follows the number of new ones.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:59–71,95–127,905–1004,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -144,13 +122,6 @@ def SheetServed (c : ℝ) (t : Finset (OldItem m q)) (N : ℕ) (scale mass : ℝ
   ∃ s : VectorRepresentativeAt (G.atDepth sign p) L y, (sheetPoint symbols A s scale mass).Exact c ∧
     (sheetPoint symbols A s scale mass).Good clean t N
 
-variable {symbols A clean} in
-theorem SheetServed.mono {c : ℝ} {t t' : Finset (OldItem m q)} {N N' : ℕ} {scale mass : ℝ}
-    (h : SheetServed symbols A clean c t N scale mass sign p L y) (sub : t' ⊆ t) (le : N' ≤ N) :
-    SheetServed symbols A clean c t' N' scale mass sign p L y := by
-  obtain ⟨s, exact, good⟩ := h
-  exact ⟨s, exact, good.mono exact.mass_pos sub le⟩
-
 variable (hA : clean = true → A.tree.array.IsPositive)
 
 /-- Finitely many old labels, and then for every number of derivatives a number of derivatives at them, bound a raw function of
@@ -215,8 +186,5 @@ theorem evaluated_growth {c : ℝ} (c0 : 0 < c) (sign : Bool) (x : PacketLabel m
     refine (congrArg norm (independent_defect smooth i w)).trans_le ?_
     rw [norm_mul, norm_mul, norm_neg, Complex.norm_I, mul_one, Complex.norm_ofNat]
     exact mul_le_mul_of_nonneg_left (all.2 i) zero_le_two
-
-#print axioms solved_growth
-#print axioms evaluated_growth
 
 end Hilbert16.CleanRoom.Series

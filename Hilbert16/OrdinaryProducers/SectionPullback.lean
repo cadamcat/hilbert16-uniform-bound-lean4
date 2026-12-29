@@ -3,17 +3,8 @@ import Mathlib.Analysis.Analytic.Composition
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.CommonDomains.SourceBlock
-import Hilbert16.Blueprint.Elimination.CommonDomains.UnknownBlock
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Zero-section pullback of an ordinary packet atlas
 
@@ -299,14 +290,5 @@ theorem pullbackAtlas_raw (A : PacketAtlas Tag F (n + 1) 0) (sign : Bool)
 
 theorem pullbackAtlas_central (A : PacketAtlas Tag F (n + 1) 0) :
     (pullbackAtlas A).central = A.central.linearPullback (complexZeroSection n k) := rfl
-
-#print axioms ordinaryZeroSection_apply
-#print axioms complexZeroSection_sectionInput
-#print axioms pullbackTree_coeff
-#print axioms pullbackTree_positive
-#print axioms pullbackOrdinaryCoefficient
-#print axioms linearPullback_independent
-#print axioms pullbackAtlas
-#print axioms pullbackAtlas_raw
 
 end Hilbert16.OrdinaryProducers

@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagPaths.Blocks
 /-! # Cap comparisons after retaining the free logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -77,7 +72,5 @@ theorem initialFamily_cap_transfer_exists
       mul_nonneg (mul_nonneg (positive d).le (Real.exp_pos _).le) rate.le⟩
   · rw [refE, refLead, rateE, rateLead, scale]
     exact cap (d, e, lead) i u (allFloors u late _) oldCut.le adjacent strict free child
-
-#print axioms initialFamily_cap_transfer_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

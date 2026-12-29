@@ -1,63 +1,20 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.PreparedRoomFit
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Tools.JointLawMarkGerms
+import Hilbert16.CleanRoom.Tools.JointLawOperandMap
 import Hilbert16.CleanRoom.Tools.JointLawCoordinateAllPlanCoherence
 import Hilbert16.CleanRoom.Tools.JointLawCoordinateBoundsTransport
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMarkGerms
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Evaluate
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Map
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Overlay
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateGrowth
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanNewUse
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanRefines
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRawJets
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRoomFit
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.Retest.FormalArray
 /-! # The law of a list with an ordinary coordinate
 
 An ordinary coordinate has the frame and the cutoffs of its operand. Its raw functions are the coordinate or zero, so
 they are bounded and have no sources. It is computed from the scalar of the frame, which must be a member of the list.
 Source: `03-separation.tex:91–112,132–205,1107–1115`; `04-calculus.tex:34–77,95–158,185–285,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -189,37 +146,6 @@ variable (P : RealPacketField Tag F n b) (j : Fin n) {R Q : PacketRequest m n k 
   (paid : (coordinatePrepare R).Refines Q) {ι : Type} (A : ControlledPacketTests F b Q ι)
   (E : ∀ i, PacketEvaluation P.core (A.test i))
 
-/-- The raw functions of the coordinate have no exceptional growth, and its background raw functions are those of its
-operand. Source: `03-separation.tex:149–172`; `04-calculus.tex:95–109,185–196`. -/
-theorem coordinate_columnGrowth (c : ℝ) : ∃ c' : ℝ, ∀ i z,
-    (displayedGrowthThreshold A).Ready (A.test i).path z.re → ColumnGrowth Q (E i) c z →
-      ColumnGrowth (R.overlay Q) (coordinateOverlayEvaluation P j paid (E i)) c' z := by
-  have small : (R.overlay Q).Refines Q := PacketRequest.overlay_refines_right ((coordinateRefines R).trans paid)
-  have positive : 0 ≤ coordinateGrowthConst b j := Real.log_nonneg (by linarith [abs_nonneg (b j)])
-  refine ⟨max c (coordinateGrowthConst b j), fun i z late grows =>
-    ⟨fun sign l α word _ here _ _ => ?_, fun sign l α node asked word hw here demand inside => ?_⟩⟩
-  · change z ∈ (((A.test i).weaken small).geometry.room sign l).belowSide at here
-    rw [(A.test i).weaken_room_of_backstep small rfl] at here
-    have one := (displayedGrowth_point A i here late).1
-    have bound := coordinateRawJet_norm_le P j paid (E i) sign ⟨l.castSucc, α⟩ word sign l z here.1
-    have log : logPlusNorm (((coordinateOverlayEvaluation P j paid (E i)).raw sign ⟨l.castSucc, α⟩).jet word z) ≤
-        coordinateGrowthConst b j :=
-      Real.log_le_log (zero_lt_one.trans_le (le_max_left _ _))
-        (max_le (by linarith [abs_nonneg (b j)]) (by linarith))
-    refine log.trans ?_
-    change _ ≤ max c (coordinateGrowthConst b j) * (((A.test i).geometry.determination sign l).scale l z).re
-    calc coordinateGrowthConst b j = coordinateGrowthConst b j * 1 := (mul_one _).symm
-      _ ≤ _ := mul_le_mul (le_max_right _ _) one zero_le_one (positive.trans (le_max_right _ _))
-  · change z ∈ (((A.test i).weaken small).geometry.room sign l).belowSide at here
-    rw [(A.test i).weaken_room_of_backstep small rfl] at here
-    obtain ⟨use, hu, hs, hb, hl⟩ := asked
-    obtain ⟨use', hu', hs', hb', hl', ho', region⟩ := demand
-    have h := grows.background sign l α node ⟨use, small.2.2.2.1 use hu, hs, hb, hl⟩ word (small.2.2.1 hw) here
-      ⟨use', small.2.2.2.1 use' hu', hs', hb', hl', ho',
-        (A.test i).ownerRegion_weaken_subset small _ _ _ region⟩ inside
-    exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
-      ((A.test i).geometry.scale_re_positive le_rfl here.1).le)
-
 end Column
 
 set_option maxHeartbeats 800000 in
@@ -295,10 +221,5 @@ theorem FiniteListLaw.coordinate (P : RealPacketField Tag F n b) {V : ServedChar
   · have f : OperandMap (Y x) (coordinateAtom P j) := (atom_eq_context (Y x) own).symm ▸ coordinateOperandMap P j
     exact ⟨_, f.growth_sameShape (shape x), ⟨f.rule G (shape x)⟩⟩
   · exact subset_rfl
-
-#print axioms coordinateNext_fits
-#print axioms coordinate_columnGrowth
-#print axioms coordinateOperandMap
-#print axioms FiniteListLaw.coordinate
 
 end Hilbert16.CleanRoom.JointGrowth

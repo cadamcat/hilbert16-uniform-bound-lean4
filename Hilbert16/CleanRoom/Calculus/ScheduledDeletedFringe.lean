@@ -1,34 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularNegativeLabelThroughMarks
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
 import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
 import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
 import Hilbert16.CleanRoom.Calculus.ScheduledGapService
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowWorkingLabelValue
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The value of a deleted child on the actual gap fringe
 
 The original request pays the domain of the child. After fixing
@@ -38,7 +14,6 @@ of this reading.
 Source: `03-separation.tex:91–147,1053–1115,1335–1354`,
 `04-calculus.tex:34–77,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -150,8 +125,5 @@ theorem DeletedChild.MarkedValue.fringe (read : d.MarkedValue V) :
     (by unfold familyLead at after; linarith) inner
   rw [show (A.test i).path = T.path from congrArg PacketTest.path (congrFun tests i).symm]
   exact price
-
-#print axioms DeletedChild.domain
-#print axioms DeletedChild.MarkedValue.fringe
 
 end Hilbert16.CleanRoom.Route

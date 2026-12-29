@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.RateDefects
 /-! # A common bound for the actual background path defects -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -58,7 +52,5 @@ theorem graphBackground_pathDefect_le (B : DifferentiatedPacketBounds A E)
     _ ≤ ∑ _p : Fin D.count, B.constant := Finset.sum_le_sum fun p _ => within p
     _ = (D.count : ℝ) * B.constant := by simp
     _ ≤ (B.sourceCount : ℝ) * B.constant := mul_le_mul_of_nonneg_right count B.constant_positive.le
-
-#print axioms graphBackground_pathDefect_le
 
 end Hilbert16.CleanRoom

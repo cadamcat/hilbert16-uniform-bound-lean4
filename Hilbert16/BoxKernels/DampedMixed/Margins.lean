@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
+import Hilbert16.BoxKernels.DampedMixed.Kernel
+import Hilbert16.TerminalAnnuli.LayerMargins
 import Hilbert16.TerminalAnnuli.ShortTower
 /-!
 # Admission margins of damped mixed rooms as terminal expressions

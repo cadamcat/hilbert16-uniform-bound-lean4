@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourceCutRadius
 import Hilbert16.PacketCalculus.CanonicalRoom
 /-! # Finite context-domain cuts for source requests
@@ -16,7 +10,6 @@ ball guard for each domain records the room needed when that domain is new.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77,95–109`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Set Filter Hilbert16.Blueprint Hilbert16.PacketCalculus

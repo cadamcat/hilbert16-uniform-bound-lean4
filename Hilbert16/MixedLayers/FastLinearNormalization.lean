@@ -1,44 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedInputUnit
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastBetaOutput
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
 import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.AgreeMul
-import Hilbert16.MixedLayers.Pending.AnalyticCongr
-import Hilbert16.MixedLayers.Pending.ChargeMonotone
-import Hilbert16.MixedLayers.Pending.ChargeSetsLower
-import Hilbert16.MixedLayers.Pending.CompositionCongr
-import Hilbert16.MixedLayers.Pending.CompositionSeries
-import Hilbert16.MixedLayers.Pending.FastFiberOneSeries
-import Hilbert16.MixedLayers.Pending.FastSeedSeries
-import Hilbert16.MixedLayers.Pending.FastUnitConstants
-import Hilbert16.MixedLayers.Pending.ImbalanceAdditive
 import Hilbert16.MixedLayers.Pending.InputUnitTaylor
-import Hilbert16.MixedLayers.Pending.OperationSeries
+import Hilbert16.MixedLayers.Pending.AnalyticCongr
+import Hilbert16.MixedLayers.Pending.FastUnitConstants
 import Hilbert16.MixedLayers.Pending.PderivExp
-import Hilbert16.MixedLayers.Pending.ProductSeries
 import Hilbert16.MixedLayers.Pending.ScompInverse
-import Hilbert16.MixedLayers.Pending.ToStateMul
 import Hilbert16.MixedLayers.Pending.ToStatePderiv
 import Hilbert16.MixedLayers.Pending.ToStateWderiv
-import Hilbert16.MixedLayers.Pending.VcompChain
-import Hilbert16.MixedLayers.Pending.VcompCongr
-import Hilbert16.MixedLayers.Pending.VcompMul
-import Hilbert16.MixedLayers.Pending.WderivExp
-import Hilbert16.MixedLayers.Pending.WderivMul
 /-!
 # The balanced normalization of the linear fiber
 

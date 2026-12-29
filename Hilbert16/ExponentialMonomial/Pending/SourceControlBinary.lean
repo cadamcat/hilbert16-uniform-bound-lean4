@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.SourceFactorEnvelope
 import Hilbert16.ExponentialMonomial.SourceFormulaControl
 import Hilbert16.ExponentialMonomial.SubJetBounds
+import Hilbert16.ExponentialMonomial.ExpLinear
 /-! # Sum and product control of source formulas -/
 
 noncomputable section

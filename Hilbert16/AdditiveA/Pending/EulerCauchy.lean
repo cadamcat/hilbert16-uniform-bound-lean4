@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Complex.Liouville
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.FormalGraph
 /-! # Cauchy bound for the weighted Euler operator -/
 
 noncomputable section

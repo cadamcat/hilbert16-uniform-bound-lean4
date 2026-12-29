@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
+import Hilbert16.CleanRoom.Calculus.ScheduledWedgeJoined
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleDefect
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleJump
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGlue
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeJoined
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeProximity
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSeams
-import Hilbert16.CleanRoom.Calculus.ServedBandReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # The retained scales across the joins
 
 The same interpolation controls the current scale and every later
@@ -28,7 +10,6 @@ for the defect is uniform on the full coupled domain.
 Source: `03-separation.tex:270–294,315–411,435–481`,
 `04-calculus.tex:34–77,141–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -135,8 +116,5 @@ theorem joinedScale_regular (O : FlagPacketResponse A seed) (rates : CommonFar A
   have large := T.geometry.reference_positive s l l z.re collar.1.1
   norm_num
   nlinarith [Real.add_one_le_exp ((D + 1) * T.path.referenceLog l z.re)]
-
-#print axioms joinedScale_local
-#print axioms joinedScale_regular
 
 end Hilbert16.CleanRoom.Route

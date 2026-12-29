@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic.Linarith
 /-!
 # Uniform bounds for a finite family of real powers near one
 

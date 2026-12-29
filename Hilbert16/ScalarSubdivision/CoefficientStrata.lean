@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableRational
 /-! # Regular coefficient strata before forming any ratios -/
 
 noncomputable section
@@ -82,9 +80,5 @@ theorem RegularCoefficientStrata.zero_or_nonzero {n r : ℕ} {B : Set (Space n)}
   · exact Or.inr (fun x hx => ne_of_lt (h x hx))
   · exact Or.inl h
   · exact Or.inr (fun x hx => ne_of_gt (h x hx))
-
-#print axioms regularCoefficientStrata_of_refinement
-#print axioms regularCoefficientStrata
-#print axioms RegularCoefficientStrata.zero_or_nonzero
 
 end Hilbert16.ScalarSubdivision

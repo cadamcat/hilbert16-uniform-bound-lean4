@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
 import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.ChildTransport
-import Hilbert16.ZeroTargets.SelectedTest
 import Hilbert16.ZeroTargets.TransportPackage
 /-!
 # One member's earlier-child upgrade from a family upgrade
@@ -38,7 +21,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
 
 /-- Heterogeneous tests over equal requests have equal same-packet paths. -/
 private theorem samePacketPath_family_of_heq {R₀ R₁ R_fam : PacketRequest m n k b}
@@ -346,40 +328,5 @@ theorem uniform_member_upgrade_withContourLevel {D : PacketData C} {p : Fin m} {
     transportNarrowing_sideWeight _ _,
     transportNarrowing_polylogPower _ _,
     transportNarrowing_bufferPower _ _, rfl⟩
-
-/-- A family upgrade of the next family gives member `q` an earlier-child upgrade with the family
-upgrade's constant and precision and the family narrowing at `q` as the selected collar.
-Source: 03-separation.tex:901 to 907, 1045–1058, 1065–1116, 1243–1256, 1336–1427. -/
-theorem uniform_member_upgrade {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : UniformPrefixFamily D p ell) (c : ℝ) (hp : p.val + 1 < m)
-    (below : UniformEarlierUpgrades P c)
-    (P' : UniformPrefixFamily D ⟨p.val + 1, hp⟩ (Function.update ell p c))
-    (I : ∀ q, ChildIsolation (P.member q) c (below.upgrades q) hp)
-    (hnext : ∀ q, (I q).next = P'.member q)
-    (B : CoupledProxyFamily P'.coupling.coupled)
-    (upgrade : PrecedingTransitionUpgrade P'.coupling.coupled B)
-    (zero : ZeroSubtree C.tree (PacketLabel.child p (prefixCoefficients ell p) c))
-    (q : ℕ) (far : CoupledFarThreshold (P.member q).coupled)
-    (hstarts : ∀ u, (P.member q).test.path.start < u →
-      far.threshold.Ready (P.member q).test.path u →
-        ∀ sign j, ((B.narrowing q).geometry.room sign j).start < u)
-    (hready : ∀ u, (B.narrowing q).geometry.commonStart < u →
-      far.threshold.Ready (P.member q).test.path u →
-        (P'.source.family.test q).workingAnchor + upgrade.anchorMargin ≤ u ∧
-          upgrade.far.threshold.Ready (P'.source.family.test q).path u) :
-    ∃ U : EarlierChildUpgrade (P.member q) c,
-      U.constant = upgrade.constant ∧ U.precision = upgrade.precision ∧ U.far = far ∧
-      U.contourHistory = P'.source.history q ∧
-      U.selected.geometry.epsilon = (B.narrowing q).geometry.epsilon ∧
-      U.selected.geometry.error = (B.narrowing q).geometry.error ∧
-      U.selected.geometry.constant = (B.narrowing q).geometry.constant ∧
-      U.selected.geometry.sideWeight = (B.narrowing q).geometry.sideWeight ∧
-      U.selected.geometry.polylogPower = (B.narrowing q).geometry.polylogPower ∧
-      U.selected.geometry.bufferPower = (B.narrowing q).geometry.bufferPower := by
-  obtain ⟨U, hconstant, hprecision, hfar, hcontour, hepsilon, herror, hbound, hweight,
-    hpolylog, hbuffer, _⟩ :=
-    uniform_member_upgrade_withContourLevel P c hp below P' I hnext B upgrade zero q far hstarts hready
-  exact ⟨U, hconstant, hprecision, hfar, hcontour, hepsilon, herror, hbound, hweight,
-    hpolylog, hbuffer⟩
 
 end Hilbert16.Separation

@@ -1,9 +1,7 @@
 import Mathlib.Data.Nat.Cast.Field
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWProfiles
 /-! # A fixed integer charge unit for rational mixed intercepts -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

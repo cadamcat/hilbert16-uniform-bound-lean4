@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
 import Hilbert16.CleanRoom.Calculus.LeftSlackOneFamily
-import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 /-! # A uniform left slack of the common far thresholds
 
 The common far thresholds compare the logarithms, the speeds and their gaps on the free paths. Before the cut of a
@@ -20,7 +10,6 @@ backgrounds are bounded as those of the first, every common far threshold is rea
 signature with the block shape, which every saturated sequence over it gives.
 Source: `02-flags.tex:305–336`; `04-calculus.tex:34–77,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,33 +37,5 @@ theorem uniformLeftSlack (F : FlagSignature m k) (b : Space n) : UniformLeftSlac
   fun shape => ⟨LeftSlack.consecutiveFloor m, LeftSlack.consecutiveFloor_rateGap,
     fun A _ floor far common c cpos short =>
       LeftSlack.far_ready_before short (LeftSlack.back_consecutive shape cpos.le short floor) far common⟩
-
-/-- For a signature with the block shape: two families on the same free paths, both with backgrounds bounded by one
-constant after their common starts: every common far threshold of rates and gaps is ready on the second family at the
-times after both common starts where one more is ready on the first. The free logarithms are the same on both paths and
-the dependent ones are the same exponential sums of the later ones up to the backgrounds, so the nodes are compared one
-by one.
-Source: `02-flags.tex:17–71,288–336,389–404`; `04-calculus.tex:34–77,223–241,663–713`. -/
-def TwoPathLeftSlack (F : FlagSignature m k) : Prop :=
-  LeftSlack.BlockShape F →
-    ∀ {n n' : ℕ} {b : Space n} {b' : Space n'} {R : PacketRequest m n k b} {R' : PacketRequest m n' k b'} {ι : Type}
-      (A : ControlledPacketTests F b R ι) (A' : ControlledPacketTests F b' R' ι),
-      (∀ i, (A'.test i).path.freeLog = (A.test i).path.freeLog) →
-      ∀ M : ℝ, (∀ i u j, (A.test i).geometry.commonStart < u → |(A.test i).path.referenceBackground u j| ≤ M) →
-        (∀ i u j, (A'.test i).geometry.commonStart < u → |(A'.test i).path.referenceBackground u j| ≤ M) →
-        ∀ far : RateThreshold m, (∀ e ∈ far.comparisons, RateGapExpression e.1) →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, RateGapExpression e.1) ∧
-            ∀ i u, (A.test i).geometry.commonStart < u → (A'.test i).geometry.commonStart < u →
-              H.Ready (A.test i).path u → far.Ready (A'.test i).path u
-
-/-- The two-path left slack holds for every signature. -/
-theorem twoPathLeftSlack (F : FlagSignature m k) : TwoPathLeftSlack F :=
-  fun shape _ _ _ _ _ _ _ A A' same _ bgA bgA' far rates =>
-    LeftSlack.far_reads (A := A) (A' := A') shape same bgA bgA' far rates
-
-#print axioms UniformLeftSlack
-#print axioms TwoPathLeftSlack
-#print axioms uniformLeftSlack
-#print axioms twoPathLeftSlack
 
 end Hilbert16.CleanRoom

@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyActionRoom
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyDomainOpen
 import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
+import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyActionRoom
 /-!
 # Residual layer rooms: `ly_larger_room`
 -/

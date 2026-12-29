@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.GraphGrowth
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
+import Hilbert16.CleanRoom.Calculus.GraphGrowth
+import Hilbert16.CleanRoom.Calculus.SolvedBandJets
 /-! # The horizontal phase of the solved determinations from the growth of the old logarithm
 
 Near a point where the solved logarithm of a band is the pulled logarithm read along the input of a test, its first
@@ -28,7 +11,6 @@ directions of the input have the derivative of the ordinary test, and the free d
 horizontal jets of the free path, which the geometry of the test bounds by an exponential of the reference logarithms.
 Source: `02-flags.tex:352–364,401–407`; `04-calculus.tex:110–127,407–447,944–963`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -248,11 +230,6 @@ theorem solvedLog_horizontal_upward {Q : PacketRequest m n k b} (T : PacketTest 
   have h := inner _ inO (by rw [re]; exact far)
   rw [re] at h
   exact h
-
-#print axioms SheetGraph.solvedLog_horizontal_upward
-#print axioms SheetGraph.solvedLog_fderiv_le
-#print axioms SheetGraph.realJet_one_horizontal
-#print axioms SheetGraph.input_late_le
 
 end SheetGraph
 

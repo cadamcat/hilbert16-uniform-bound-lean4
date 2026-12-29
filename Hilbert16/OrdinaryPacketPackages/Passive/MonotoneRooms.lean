@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Passive.PlanningRooms
-import Hilbert16.OrdinaryPacketPackages.Passive.Rooms
 import Hilbert16.OrdinaryPacketPackages.Pending.PassivePlanningCompactness
 import Hilbert16.OrdinaryPacketPackages.Pending.PassivePlanningRegularity
 import Hilbert16.OrdinaryPacketPackages.Pending.PassivePlanningSlack
-import Hilbert16.OrdinaryPacketPackages.Pending.PassivePlanningTube
 /-! # Buffered monotone planning rooms of passive requests -/
 
 noncomputable section

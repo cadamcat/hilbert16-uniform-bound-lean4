@@ -1,55 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.LayerChartLeaf
 import Hilbert16.CleanRoom.Calculus.LayerChartTraceBounds
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerBoxRoomGerm
-import Hilbert16.OneRateLayers.Pending.LayerBoxRoomOpen
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveTerminalRetest
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedLayerPlanUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedOneRateFamily
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveTerminalRetest
 /-! # The exact dispersal of the replayed layer
 
 The retest uses the same layer construction with the projected free and
@@ -57,7 +15,6 @@ ordinary inputs. Its native plans and raw identities are carried together
 before selecting the smaller chart.
 Source: `04-calculus.tex:90–122,1107–1137`; `07-regular.tex:433–679`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -95,7 +52,5 @@ theorem layerReplay_withLeaf (X : LayerChargeDescription Φ) (fit : size.Compati
     ⟨_, isOpen_layerBoxRoom size (layerChartData A'), germ_mem_layerBoxRoom size fit (layerChartData A'),
       fun j untouched => layer_unusedFamily X fit R node word terminal base j untouched⟩,
     layerDispersal_leaf X cert fit A' word _, layerCore_zeroPrefixPruned X cert fit A' word⟩
-
-#print axioms layerReplay_withLeaf
 
 end Hilbert16.CleanRoom.Refinement

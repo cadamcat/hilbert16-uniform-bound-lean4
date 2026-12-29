@@ -1,15 +1,6 @@
 import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.KnormC
 import Hilbert16.MixedLayers.Pending.KnormVcompSub
-import Hilbert16.MixedLayers.Pending.SnormAdd
-import Hilbert16.MixedLayers.Pending.SnormCMul
-import Hilbert16.MixedLayers.Pending.SnormMul
-import Hilbert16.MixedLayers.Pending.SnormOne
 import Hilbert16.MixedLayers.Pending.SnormSub
-import Hilbert16.MixedLayers.Pending.SnormVcomp
 import Hilbert16.MixedLayers.Pending.SnormVcompSub
 /-!
 # Analytic operations in the weighted norms
@@ -69,22 +60,6 @@ theorem snorm_scomp_sub_le_two {T : Set (Fin n → ℕ)} (hT : IsLowerSet T) (w 
         refine (snorm_C_le T w _).trans ?_
         exact_mod_cast hc (m + 1)
     _ = snorm T w ψ ^ (m + 1) := one_mul _
-
-theorem snorm_scomp_le_two {T : Set (Fin n → ℕ)} (hT : IsLowerSet T) (w : ℝ≥0)
-    {c : ℕ → ℂ} (hc : ∀ j, ‖c j‖ ≤ 1) {ψ : FastSeries n} (hψ : snorm T w ψ ≤ 1 / 4) :
-    snorm T w (scomp c ψ) ≤ 2 := by
-  have h := snorm_scomp_sub_le_two hT w hc (hψ.trans (by norm_num))
-  have hsplit : scomp c ψ = (scomp c ψ - MvPowerSeries.C (c 0)) + MvPowerSeries.C (c 0) := by
-    ring
-  rw [hsplit]
-  refine (snorm_add_le T w _ _).trans ?_
-  have h1 : snorm T w (MvPowerSeries.C (c 0) : FastSeries n) ≤ 1 :=
-    (snorm_C_le T w _).trans (by exact_mod_cast hc 0)
-  have h2 : 2 * snorm T w ψ ≤ 1 :=
-    calc 2 * snorm T w ψ ≤ 2 * (1 / 2) := by gcongr; exact hψ.trans (by norm_num)
-      _ = 1 := ENNReal.mul_div_cancel two_ne_zero ENNReal.ofNat_ne_top
-  calc _ ≤ 1 + 1 := add_le_add (h.trans h2) h1
-    _ = 2 := one_add_one_eq_two
 
 /-- A perturbation of one times a perturbation of one. -/
 theorem snorm_mul_sub_one_le {T : Set (Fin n → ℕ)} (hT : IsLowerSet T) (w : ℝ≥0)

@@ -1,27 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BoundedHistoryReadiness
-import Hilbert16.CleanRoom.Calculus.BoundedStripReadback
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
 import Hilbert16.CleanRoom.Calculus.CertifiedWindowRecut
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
 import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRecut
 /-! # The exact final restriction of the selected bounded lift -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -136,77 +120,5 @@ theorem WindowTrackedFamily.finishLift_along_withGeometry (P : ScalarAnswers V.c
 
   · rw [actual]
     exact ⟨(cut.tests q).epsilon, (cut.tests q).sidePower⟩
-
-/-- The final restriction with one prescribed lead at all points. -/
-theorem WindowTrackedFamily.finishLift_withGeometry (P : ScalarAnswers V.carrier C growth) (a : P.Answer)
-    {A : ControlledPacketTests F b W ι} (index : ℕ → ι)
-    {B : ControlledPacketTests F b (P.working a) ℕ} {E : ∀ q, PacketEvaluation C (B.test q)}
-    (tracked : WindowTrackedFamily V near growth B E) (strips : BoundedTestStrips B.test)
-    (shape : ∀ e ∈ B.threshold.comparisons, RateGapExpression e.1)
-    {side : ℝ} (within : ∀ q, (B.test q).geometry.sideWeight ≤ side)
-    (anchors : Tendsto (fun q => (B.test q).workingAnchor) atTop atTop)
-    (rate : ∀ q j u, (B.test q).geometry.commonStart + 2 < u →
-      (B.test q).path.referenceLog j u ≤ 2 * (B.test q).path.rate j u)
-    (forward : ∀ H : RateThreshold m, (∀ e ∈ H.comparisons, RateGapExpression e.1) →
-      ∀ᶠ q in atTop, ∀ u, (B.test q).geometry.commonStart + 1 ≤ u → H.Ready (B.test q).path u)
-    {lift : ι → Bool → Fin m → Tag} {sign : Bool} {j : Fin m} {z : ℕ → ℂ} {Lc : ℝ}
-    (calibrated : ∀ q, CertifiedPathWindow (A.test (index q)) (B.test q))
-    (points : ∀ q, CertifiedPointClauses (A.test (index q)) (lift (index q)) (B.test q) (E q) sign j (z q))
-    (past : ∀ q, (B.test q).geometry.commonStart + 2 < (z q).re)
-    (lead : ∀ q, (B.test q).geometry.commonStart + 2 + Lc ≤ (z q).re) :
-    let K : Blueprint.ComplexPathLiftControl := ⟨B.commonBound, B.commonBound_positive, B.smallJets,
-      B.geometry_error, B.polylogBound, B.bufferBound⟩
-    ∃ (D : ControlledPacketTests F b (P.working a) ℕ) (E' : ∀ q, PacketEvaluation C (D.test q))
-      (_ : DifferentiatedPacketBounds D E') (_ : UniformFamilyControls D),
-      WindowTrackedFamily V near growth D E' ∧ D.UniformClockFreeThresholds ∧
-      (∀ e ∈ D.threshold.comparisons, e.1.ClockFree ∨ e.1 = RateExpression.sinceAnchor) ∧
-      Tendsto (fun q => (D.test q).workingAnchor) atTop atTop ∧
-      (∀ q j u, (D.test q).geometry.commonStart < u → (D.test q).path.referenceLog j u ≤ 2 * (D.test q).path.rate j u) ∧
-      WithinControls D K B.threshold side ∧ BoundedTestStrips D.test ∧
-      (∀ q, CertifiedPathWindow (A.test (index q)) (D.test q)) ∧
-      (∀ q, (D.test q).workingAnchor - (P.working a).backstep + Lc ≤ (z q).re) ∧
-      (∀ q, CertifiedPointClauses (A.test (index q)) (lift (index q)) (D.test q) (E' q) sign j (z q)) ∧
-      ∀ q, (D.test q).geometry.epsilon = (B.test q).geometry.epsilon ∧
-        (D.test q).geometry.sidePower = (B.test q).geometry.sidePower :=
-  WindowTrackedFamily.finishLift_along_withGeometry P a index tracked strips shape within anchors rate forward
-    (Lc := fun _ => Lc) calibrated points past lead
-
-/-- The recut reply with its original certified point comparisons. -/
-theorem WindowTrackedFamily.finishLift (P : ScalarAnswers V.carrier C growth) (a : P.Answer)
-    {A : ControlledPacketTests F b W ι} (index : ℕ → ι)
-    {B : ControlledPacketTests F b (P.working a) ℕ} {E : ∀ q, PacketEvaluation C (B.test q)}
-    (tracked : WindowTrackedFamily V near growth B E) (strips : BoundedTestStrips B.test)
-    (shape : ∀ e ∈ B.threshold.comparisons, RateGapExpression e.1)
-    {side : ℝ} (within : ∀ q, (B.test q).geometry.sideWeight ≤ side)
-    (anchors : Tendsto (fun q => (B.test q).workingAnchor) atTop atTop)
-    (rate : ∀ q j u, (B.test q).geometry.commonStart + 2 < u →
-      (B.test q).path.referenceLog j u ≤ 2 * (B.test q).path.rate j u)
-    (forward : ∀ H : RateThreshold m, (∀ e ∈ H.comparisons, RateGapExpression e.1) →
-      ∀ᶠ q in atTop, ∀ u, (B.test q).geometry.commonStart + 1 ≤ u → H.Ready (B.test q).path u)
-    {lift : ι → Bool → Fin m → Tag} {sign : Bool} {j : Fin m} {z : ℕ → ℂ} {Lc : ℝ}
-    (calibrated : ∀ q, CertifiedPathWindow (A.test (index q)) (B.test q))
-    (points : ∀ q, CertifiedPointClauses (A.test (index q)) (lift (index q)) (B.test q) (E q) sign j (z q))
-    (past : ∀ q, (B.test q).geometry.commonStart + 2 < (z q).re)
-    (lead : ∀ q, (B.test q).geometry.commonStart + 2 + Lc ≤ (z q).re) :
-    let K : Blueprint.ComplexPathLiftControl := ⟨B.commonBound, B.commonBound_positive, B.smallJets,
-      B.geometry_error, B.polylogBound, B.bufferBound⟩
-    ∃ (D : ControlledPacketTests F b (P.working a) ℕ) (E' : ∀ q, PacketEvaluation C (D.test q))
-      (_ : DifferentiatedPacketBounds D E') (_ : UniformFamilyControls D),
-      WindowTrackedFamily V near growth D E' ∧ D.UniformClockFreeThresholds ∧
-      (∀ e ∈ D.threshold.comparisons, e.1.ClockFree ∨ e.1 = RateExpression.sinceAnchor) ∧
-      Tendsto (fun q => (D.test q).workingAnchor) atTop atTop ∧
-      (∀ q j u, (D.test q).geometry.commonStart < u → (D.test q).path.referenceLog j u ≤ 2 * (D.test q).path.rate j u) ∧
-      WithinControls D K B.threshold side ∧ BoundedTestStrips D.test ∧
-      (∀ q, CertifiedPathWindow (A.test (index q)) (D.test q)) ∧
-      (∀ q, (D.test q).workingAnchor - (P.working a).backstep + Lc ≤ (z q).re) ∧
-      ∀ q, CertifiedPointClauses (A.test (index q)) (lift (index q)) (D.test q) (E' q) sign j (z q) := by
-  obtain ⟨D, E', bounds, controls, held, forward', split, far, rate', within', strip, calibrate, behind, read, _⟩ :=
-    WindowTrackedFamily.finishLift_withGeometry P a index tracked strips shape within anchors rate forward
-      calibrated points past lead
-  exact ⟨D, E', bounds, controls, held, forward', split, far, rate', within', strip, calibrate, behind, read⟩
-
-#print axioms WindowTrackedFamily.finishLift_along_withGeometry
-#print axioms WindowTrackedFamily.finishLift_withGeometry
-#print axioms WindowTrackedFamily.finishLift
 
 end Hilbert16.CleanRoom.JointGrowth

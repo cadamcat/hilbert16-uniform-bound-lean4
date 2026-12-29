@@ -1,30 +1,7 @@
 import Mathlib.Data.Nat.Nth
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeSubseq
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
+import Hilbert16.CleanRoom.Calculus.PositiveDerivChainAt
 /-! # The jets of the deleted children along the subwords, from the derivative chain at one exponent
 
 The deleted children of one configuration decay at a rate `c₀` along the subwords of its words
@@ -40,7 +17,6 @@ through the decay at one exponent (`DerivativeChain.decayAt_negative`) at the la
 reachable, first-negative and within every cap, and takes one constant for the finitely many children and subwords.
 Source: `04-calculus.tex:494–537`, the induction on the derivative order `04-calculus.tex:513–526`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -260,26 +236,6 @@ theorem childDecayAt_of_chainAt_on (c : CoreConfiguration D continuation room wo
     linarith
   exact hdec.mono hcu hZ
 
-/-- The deleted children of a configuration of a packet pruned at its zero prefixes decay at the rate `c₀` along the
-subwords of its words when the derivative chain has the premises of the decay at the exponent `A` with the growth
-exponent `G ≥ 0` at its points and `c₀ ≤ A - L G`, `L` the bound of the lengths of the words.
-Source: `04-calculus.tex:494–537`. -/
-theorem childDecayAt_of_chainAt (c : CoreConfiguration D continuation room words) (Dc : DerivativeChain C hm)
-    (pruned : ZeroPrefixPruned C) {A G c₀ : ℝ} (hG : 0 ≤ G)
-    (hc₀ : c₀ ≤ A - (OwningSymbols.wordBound c.request' : ℝ) * G)
-    (chain : c.NegativeChainAt Dc A G) : c.ChildDecayAt c₀ := by
-  intro p nonlast targets joins
-  exact c.childDecayAt_of_chainAt_on Dc pruned hG hc₀
-    (selected := fun _ => True) (fun seq sign j hj band _ => chain seq sign j hj band)
-    p nonlast (fun _ => trivial) targets joins
-
 end CoreConfiguration
-
-#print axioms exists_strictMono_eq_of_finite
-#print axioms exists_bound_eventually_finset
-#print axioms CoreConfiguration.eventually_child_domains
-#print axioms CoreConfiguration.NegativeChainAt
-#print axioms CoreConfiguration.childDecayAt_of_negativeChildGermJets_on
-#print axioms CoreConfiguration.childDecayAt_of_chainAt
 
 end Hilbert16.CleanRoom

@@ -1,36 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedAims
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedProbes
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedTargets
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorProduction
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectAims
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectPlan
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectRebase
 import Hilbert16.CleanRoom.Calculus.ScheduledDirectSupply
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.FramePolynomial.RebaseWithRoomInclusions
-import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledDirectRebase
 /-! # Forward production from the common scalar windows
 
 The anchor profiles, fixed probes and aimed families are read at the
@@ -39,7 +8,6 @@ family after each permitted common shift.
 Source: `03-separation.tex:91–147,191–205,1131–1166,1211–1299,1335–1392`,
 `04-calculus.tex:34–77,199–241,704–817,927–939,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan
@@ -105,9 +73,5 @@ def datum (move : B.Rebases advance)
   packetDatumOnReservedCarriedHistories V.carrier B.regime B.firstPlan (fun R => P.ordinary (B.first R))
     order coherence (B.supply advance) (B.production advance move) growth rfl
     B.reserve B.reserve_nonnegative B.firstReplies
-
-#print axioms rebase
-#print axioms production
-#print axioms datum
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.DirectWindowPlan

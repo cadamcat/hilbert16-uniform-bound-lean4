@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
 /-! # Overlaps of servings whose marks agree
 
@@ -19,7 +8,6 @@ when jet-equivalent members at a common ready band target carry the same lift, t
 the same old determination and the same local sheet.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -73,9 +61,5 @@ theorem ComparisonOverlap.of_marks_eq (graph : LiftedImplicitGraph system room b
   let moved : VectorRepresentativeAt (graph.atDepth sign j.castSucc) (marks i sign j)
       ((A.test i).input z) := ⟨rep'.representative, contains, rep'.same_lift.trans mark.symm⟩
   exact LiftedVectorFunction.germ_eq_of_lift rep moved
-
-#print axioms TestsJetEquivalent.input_eq
-#print axioms LiftedVectorFunction.germ_eq_of_lift
-#print axioms ComparisonOverlap.of_marks_eq
 
 end Hilbert16.CleanRoom

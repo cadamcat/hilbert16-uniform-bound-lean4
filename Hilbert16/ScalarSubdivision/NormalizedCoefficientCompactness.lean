@@ -41,7 +41,4 @@ theorem normalizedRationalParameters_isCompact (M q : ℕ) (B δ : ℝ) :
     IsCompact ((normalizedCoefficientSet M ×ˢ Metric.closedBall (0 : Fin q → ℂ) B) ×ˢ Icc (-δ) δ) :=
   ((normalizedCoefficientSet_isCompact M).prod (isCompact_closedBall _ B)).prod isCompact_Icc
 
-#print axioms normalizedCoefficientSet_isCompact
-#print axioms normalizedRationalParameters_isCompact
-
 end Hilbert16.ScalarSubdivision

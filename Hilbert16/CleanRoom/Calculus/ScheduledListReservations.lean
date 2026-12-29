@@ -1,21 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
 import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
 import Hilbert16.CleanRoom.Calculus.ScheduledZeroReserve
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 /-! # The finite list of old factor reservations
 
 Every active occurrence can use the base and earlier labels of the
@@ -24,7 +10,6 @@ and all of its earlier transitions are already present.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -55,7 +40,5 @@ theorem KeptItems.preservesEntry_of_members
   intro N c W items x part Q r pos before enter prior I asked
   exact KeptItems.selectedEntry before (fun e _ => (M e).entryPayment equations ctx keeps pos)
     enter prior asked
-
-#print axioms KeptItems.preservesEntry_of_members
 
 end Hilbert16.CleanRoom.Series

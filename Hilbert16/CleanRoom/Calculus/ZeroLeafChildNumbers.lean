@@ -1,13 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumberChildStep
+import Hilbert16.CleanRoom.Calculus.TerminalPieceSourcesClock
+import Hilbert16.CleanRoom.Calculus.NumberNewJoinError
+import Hilbert16.Separation.Pending.UniformChildCoupling
+import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.UniformFamilies
 /-! # Controls for the next selected child
 
 At each finite prefix the rates, angles and clock values of the earlier
@@ -15,7 +12,6 @@ children determine one angle cap and one clock allowance for the next
 child. Source: `03-separation.tex:91–112,1065–1116,1241–1255,1357–1365`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -72,28 +68,4 @@ theorem exists_child_preparation_of_earlier_numbers (a : ℝ)
   exact ⟨readAngle.trans ae, product.trans pr, mul_le_mul_of_nonneg_left pr (by norm_num),
     time.trans (le_max_right _ _)⟩
 
-/-- The cap of the next join reads only the finitely many earlier
-children and their already fixed numerical estimates. -/
-theorem exists_child_controls_of_earlier_numbers (a : ℝ)
-    (prior : ∀ t ∈ earlierChildSet C p ell a, EarlierUpgradeNumbers) :
-    ∃ ε κ clock : ℝ, 0 < ε ∧ 0 < κ ∧ 0 ≤ clock ∧
-      ∀ (P : UniformPrefixFamily D p ell) (U : UniformEarlierUpgrades P a),
-        (∀ t (ht : t ∈ earlierChildSet C p ell a), (prior t ht).Pays (U t ht)) →
-        (∀ t (ht : t ∈ earlierChildSet C p ell a),
-          2 * ε ≤ (U t ht).epsilon ∧ 4 * (a - t) * ε ≤ (U t ht).precision) ∧
-        (∀ t (ht : t ∈ earlierChildSet C p ell a), κ ≤ (5 / 8) * (U t ht).precision) ∧
-        (∀ t (ht : t ∈ earlierChildSet C p ell a), clockValue (U t ht).far ≤ clock) := by
-  obtain ⟨ε, κ, clock, eps0, κ0, clock0, prepare⟩ := exists_child_preparation_of_earlier_numbers a prior
-  refine ⟨ε, κ, clock, eps0, κ0, clock0, fun P U hU => ⟨?_, ?_, ?_⟩⟩
-  · intro t ht
-    obtain ⟨angle, precision, _, _⟩ := prepare t ht
-    exact ⟨angle.trans (hU t ht).2.1, precision.trans (hU t ht).1⟩
-  · intro t ht
-    exact (prepare t ht).2.2.1.trans (mul_le_mul_of_nonneg_left (hU t ht).1 (by norm_num))
-  · intro t ht
-    exact (hU t ht).2.2.trans (prepare t ht).2.2.2
-
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.exists_child_preparation_of_earlier_numbers
-#print axioms Hilbert16.CleanRoom.Cleanup.exists_child_controls_of_earlier_numbers

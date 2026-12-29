@@ -1,22 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixBallFormal
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.O1Defs
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P1Defs
 import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.FringeRooms
 /-! # The branches of the additive prefix value
 
 Read the prefix value on each band as a sum of shifts, ordinary prefactors
@@ -24,7 +7,6 @@ and extractions of one named kernel. A bin that meets the point puts the
 evaluation point of the band into the analytic room of its kernel.
 Source: `06-additive.tex:1211–1434`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -198,6 +180,4 @@ theorem additivePrefixValue_primary_last
 
 end Primary
 
-#print axioms additivePrefixValue_ordinary_early
-#print axioms additivePrefixValue_primary_last
 end Hilbert16.AdditiveA

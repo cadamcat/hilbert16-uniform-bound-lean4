@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.SourceTuples
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Source tuples with loose evaluations
 
@@ -23,10 +16,5 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 /-- Finitely many inputs on one flag with loose evaluations from one source. -/
 structure LooseSourceTuple (C : PacketCore Tag F n b) (s : ℕ) extends PacketTuple C s where
   evaluationMap : ∀ i : Fin s, LooseEvaluationMap C (core i)
-
-/-- A source tuple is a loose source tuple. -/
-def SourcePacketTuple.toLoose {C : PacketCore Tag F n b} {s : ℕ}
-    (A : SourcePacketTuple C s) : LooseSourceTuple C s :=
-  { A.toPacketTuple with evaluationMap := fun i => (A.evaluationMap i).toLoose }
 
 end Hilbert16.Blueprint

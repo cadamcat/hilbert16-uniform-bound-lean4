@@ -1,51 +1,22 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DependentPower
 import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.CoefficientTailPrefixes
-import Hilbert16.OwningSymbols.Pending.DisplayedTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.FreeSymbolTailHeld
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
 import Hilbert16.OwningSymbols.Pending.RetainedDependentHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.RetainedDerivativeCoefficientHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.RetainedDerivativePrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.RetainedExponentialHeldWithZeros
+import Hilbert16.OwningSymbols.Pending.RetainedScalePrefixAtOrBeyond
+import Hilbert16.OwningSymbols.Pending.DisplayedTailHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.RetainedOwningRootPadding
 import Hilbert16.OwningSymbols.Pending.RetainedScaleHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.RetainedScalePrefixAtOrBeyond
 import Hilbert16.OwningSymbols.Pending.RetainedSymbolRawPrefixes
-import Hilbert16.OwningSymbols.Pending.SeriesHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.SeriesPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.SeriesRequestPrefixes
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
+import Hilbert16.OwningSymbols.Pending.FreeSymbolTailHeld
+import Hilbert16.OwningSymbols.Pending.RetainedDerivativePrefixAtOrBeyond
+import Hilbert16.OwningSymbols.Pending.RetainedExponentialHeldWithZeros
 /-! # Held demands of recursively selected owning symbols
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -135,7 +106,5 @@ decreasing_by
   have := i.isLt
   have := q.isLt
   omega
-
-#print axioms retainedOwningTail_receipts
 
 end Hilbert16.RetestCompatibility.DerivativePassive

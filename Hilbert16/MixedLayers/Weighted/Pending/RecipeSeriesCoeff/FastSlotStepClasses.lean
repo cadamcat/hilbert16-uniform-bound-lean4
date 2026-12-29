@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.Basic
 /-!
 # The shift step of a fast slot term is one class step

@@ -1,37 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.NativeSheetSegments
-import Hilbert16.CleanRoom.Calculus.PreparedSheetServing
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SegmentTrials
+import Hilbert16.CleanRoom.ListedLawDefs.RoomService
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SolvedSheetPlacement
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.NativeSheetSegments
+import Hilbert16.CleanRoom.Calculus.ReadingWindowFrames
+import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
+import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The served sheet and segment trials of a square
 
 The native roots give the marked graph functions at the requested
@@ -40,7 +18,6 @@ also reaches the interpolation segments of consecutive sheets.
 Source: `04-calculus.tex:795–855,889–977,1060–1084`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -130,34 +107,5 @@ def SheetGraph.sheetServiceNative (G : SheetGraph X L weight)
       exact close
     · simpa only [LiftedVectorFunction.graphInput, ordinaryGraphInput_segment] using
         covers i sign j z usable high ready _ bound
-
-/-- Existence of the sheet service on the exact native trials. -/
-theorem SheetGraph.sheetService_of_native_trials (G : SheetGraph X L weight)
-    (V : ServedChart S.context) (old : G.old = V.mark)
-    (sheets : RoomFamilySheets S near W.chart G.room G.wide G.centre G.old G.tag U A
-      weight G.sidePower N broad M ρ broadRadius C p lead) (order : broad < N) (C0 : 0 ≤ C)
-    (member : κ → ι) {O : PacketRequest m (n + q) k (Fin.append b u)}
-    {room : Set (ComplexSpace (n + q))} {order' : ℕ} (orderLarge : m + 6 ≤ order')
-    (trials : WindowFrameTrials V.chart room order' (A.reindex member))
-    (serve : WindowFrameServing V.chart V.mark V.power O trials)
-    (box : trials.box ⊆ ball (Blueprint.complexify (Fin.append b u)) ρ)
-    (column : ∀ a, trials.tests.reference a (trials.point a).re =
-      Fin.append ((A.test (member a)).ordinary.real_reference (trials.point a).re)
-        (G.branch.value (packetRealSourcePath (A.test (member a)) (trials.point a).re)))
-    (admit : ∀ H, CommonFar A H →
-      ∃ H', CommonFar A H' ∧ ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-        H'.Ready (A.test i).path z.re → RoomSheetPoint near W.chart G.room G.wide U A H lead i sign j z)
-    (targets : ∃ H : RateThreshold m, CommonFar A H ∧
-      ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-        H.Ready (A.test i).path z.re → ∀ v : ComplexSpace q,
-          ‖v - branchTaylor G.wide.value (A.test i) (N - 1) z‖ ≤ C * |z.im| ^ N →
-          ∃ a, member a = i ∧ trials.sign a = sign ∧ trials.band a = j ∧ trials.point a = z ∧
-            trials.input a = ordinaryGraphInput ((A.test i).input z) v) :
-    Nonempty (WindowSheetService G.graph V (fun φ sign j => pathMark G.old S.context.firstBand φ sign j)
-      G.branch.value (limitJacobian P) ρ O A M) :=
-  ⟨G.sheetServiceNative V old sheets order C0 member orderLarge trials serve box column admit targets⟩
-
-#print axioms SheetGraph.sheetServiceNative
-#print axioms SheetGraph.sheetService_of_native_trials
 
 end Hilbert16.CleanRoom

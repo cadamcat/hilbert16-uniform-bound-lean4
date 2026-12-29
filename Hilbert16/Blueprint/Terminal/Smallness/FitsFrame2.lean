@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 
 /-!

@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Open physical selection of normalized zeroth and first rational jets -/
 
 noncomputable section
@@ -83,12 +69,6 @@ def preparedRationalSelectorData {C : Set (Space (a + 1))}
     (preparedRationalSelectorRegion_fiber_open R hC hopen hR Q ν first)
     (preparedRationalSelectorRegion_definable R hC hopen hR Q ν first)
 
-theorem preparedRationalSelectorData_preparationData {C : Set (Space (a + 1))}
-    (R : ScaledRationalScalarData P M q) (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (hR : R.DefinableOn C) (Q : PreparedFamily C R.preparationData) (ν : ℝ) (first : Bool) :
-    (preparedRationalSelectorData R hC hopen hR Q ν first).preparationData = R.preparationData := rfl
-
 /-- Strict overlapping selectors cover every point with a first-jet sum
 larger than their combined thresholds, including all threshold equality
 points. Source: 09-subdivision.tex:355–401. -/
@@ -101,33 +81,5 @@ theorem preparedRationalSelectorRegions_cover {C : Set (Space (a + 1))}
   by_cases h₀ : ν₀ < |R.rationalValue x|
   · exact Or.inl ⟨hx, h₀⟩
   · exact Or.inr ⟨hx, by change ν₁ < |R.rationalStateDerivative x|; linarith [not_lt.mp h₀]⟩
-
-/-- The actual open selectors form a finite physical subdivision of the
-entire prepared piece under a uniform first-jet sum bound.
-Source: 09-subdivision.tex:355–401. -/
-def preparedRationalSelectorSubdivision {C : Set (Space (a + 1))}
-    (R : ScaledRationalScalarData P M q) (hC : GloballySubanalytic C)
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ C})
-    (hR : R.DefinableOn C) (Q : PreparedFamily C R.preparationData)
-    {ν₀ ν₁ c : ℝ} (hgap : ν₀ + ν₁ < c)
-    (hsum : ∀ x ∈ preparedClockRegion P C, c ≤ |R.rationalValue x| + |R.rationalStateDerivative x|) :
-    ScalarPieceSubdivision (preparedClockPiece P hC hopen Q) where
-  count := 2
-  piece := ![preparedRationalSelectorPiece R hC hopen hR Q ν₀ false,
-    preparedRationalSelectorPiece R hC hopen hR Q ν₁ true]
-  subset := by
-    intro k x hx
-    fin_cases k <;> exact hx.1
-  dense := by
-    intro p z hz
-    rcases preparedRationalSelectorRegions_cover R hgap hz (hsum _ hz) with h₀ | h₁
-    · exact mem_iUnion.mpr ⟨0, subset_closure h₀⟩
-    · exact mem_iUnion.mpr ⟨1, subset_closure h₁⟩
-
-#print axioms preparedRationalSelectorRegion_definable
-#print axioms preparedRationalSelectorRegion_fiber_open
-#print axioms preparedRationalSelectorData
-#print axioms preparedRationalSelectorRegions_cover
-#print axioms preparedRationalSelectorSubdivision
 
 end Hilbert16.ScalarSubdivision

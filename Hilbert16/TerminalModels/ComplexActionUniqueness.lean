@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Uniqueness of the bounded-action branch on a complex half-plane -/
 
@@ -63,8 +62,5 @@ theorem complexLogAction_real (delta y : ℝ) (hy : 0 < y) :
     complexLogAction (delta : ℂ) (y : ℂ) = (y + delta * Real.log y : ℝ) := by
   simp only [complexLogAction, ← Complex.ofReal_log hy.le, Complex.ofReal_add,
     Complex.ofReal_mul]
-
-#print axioms complexLogAction_injective
-#print axioms complexLogAction_derivative_unit
 
 end Hilbert16.TerminalModels

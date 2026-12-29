@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
 /-! # Auxiliary coefficients for a smaller comparable height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -68,7 +63,5 @@ theorem initialNearHeight_auxiliaryInterpolation_exists
       field_simp [gapPositive.ne', scalePositive.ne', gPos.ne', qPositive.ne']
       <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ gPos.le smaller _) (by positivity)
-
-#print axioms initialNearHeight_auxiliaryInterpolation_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,43 +1,10 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.Pending.BandCompatibleConst
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartFamilyEvaluation
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartPathDerivBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
-import Hilbert16.OneRateLayers.PathSupply.Pending.LateOrdinaryTest
-import Hilbert16.OneRateLayers.PathSupply.Pending.PathThreshold
-import Hilbert16.OneRateLayers.PathSupply.Pending.SingleTestFamily
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.UniformReady
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedTestStartRestriction
-import Hilbert16.OneRateLayers.PathSupply.RetainedContours
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.ChartRawCoveredRestriction
+import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.ContinueAllShiftsGeometry
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Context
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FamilyStarts
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FreeRuleStateData
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.JointGood
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Members
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Seeds
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedStateContinueRetained
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Seeds
 /-! # Chart path supply in a chart frame: `SuppliedFreeContinueFamily`
 
 The declarations of the chart path supply that read a chart dispersal, for a dispersal in a

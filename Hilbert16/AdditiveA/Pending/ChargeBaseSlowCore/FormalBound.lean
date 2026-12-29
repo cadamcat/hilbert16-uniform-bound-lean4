@@ -1,8 +1,4 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Factors
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.SmallTaylorCauchy
 /-! # Cauchy bound of the formal coefficients built from the factors -/
 
 noncomputable section

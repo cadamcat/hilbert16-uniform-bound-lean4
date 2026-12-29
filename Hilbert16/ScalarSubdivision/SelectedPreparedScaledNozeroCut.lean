@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledNozeroBaselines
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
 import Hilbert16.ScalarSubdivision.RationalNozeroTerminalCut
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
-import Hilbert16.ScalarSubdivision.TimeProfileSmallCuts
 /-! # Actual terminal nozero cuts of selected normalized rational fields -/
 
 noncomputable section
@@ -108,7 +84,5 @@ theorem exists_selectedPreparedScaledNozeroTerminalCut {C : Set (Space (a + 1))}
     have hm := lt_min_iff.mp hsmall
     exact (timeProfileSmallPiece_mem_iff S₀ X hcoef₀ δ₁ hδ₁ x).mpr
       ⟨(timeProfileSmallPiece_mem_iff T X hcoefficient δ₀ hδ₀ x).mpr ⟨hx, hm.1⟩, hm.2⟩
-
-#print axioms exists_selectedPreparedScaledNozeroTerminalCut
 
 end Hilbert16.ScalarSubdivision

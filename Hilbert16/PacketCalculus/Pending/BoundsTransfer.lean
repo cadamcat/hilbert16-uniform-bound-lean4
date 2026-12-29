@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
 /-!
 # Differentiated bounds for agreeing evaluations of a smaller demand
 
@@ -161,16 +145,6 @@ private def FormulaEvaluation.transferAgreement {Q : PacketCore Tag F n b}
     · simpa only [h.atom_lift] using hrepresentatives
     · intro word
       rw [hjet word, hinput]
-
-private theorem FormulaEvaluation.transferAgreement_jet {Q : PacketCore Tag F n b}
-    {S W O : PacketRequest m n k b} {T : PacketTest F n b O}
-    {hS : S.Refines O} {hW : W.Refines O}
-    {E₁ : PacketEvaluation Q (T.weaken hS)} {E₂ : PacketEvaluation Q (T.weaken hW)}
-    {f : PacketFormula Q} {D : Set ℂ} (h : EvaluationAgreement E₁ E₂)
-    (hgeometry : (T.weaken hW).geometry = (T.weaken hS).geometry)
-    (hinput : (T.weaken hW).input = (T.weaken hS).input)
-    (FE : FormulaEvaluation E₁ f D) :
-    (FormulaEvaluation.transferAgreement h hgeometry hinput FE).jet = FE.jet := rfl
 
 private theorem FreePath.exceptional_nonnegative_local {m k : ℕ}
     {F : FlagSignature m k} (P : FreePath F) (i : Fin m) :
@@ -924,7 +898,6 @@ theorem DifferentiatedPacketBounds.transferAgreement_retains_threshold {Q : Pack
       simpa only [one_mul, add_zero, ControlledPacketTests.weaken, PacketTest.weaken] using
         hJ i j z _ h
 
-
 /-- Evaluation agreement carries the finite truncations and fixed source
 coefficients along the selected bounds. -/
 theorem DifferentiatedPacketBounds.transferAgreement_retained {Q : PacketCore Tag F n b}
@@ -1013,7 +986,5 @@ theorem DifferentiatedPacketBounds.transferAgreement {Q : PacketCore Tag F n b}
   let ⟨B₂, h, _⟩ := DifferentiatedPacketBounds.transferAgreement_loss A hS hW htS htW hlabels huses
     htrans hderiv hnorm hsafe hcollar hB E₁ E₂ hagree B
   ⟨B₂, h⟩
-
-#print axioms DifferentiatedPacketBounds.transferAgreement_retains_threshold
 
 end Hilbert16.PacketCalculus

@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Window frame service at the items of a selected member
 
 The frame tests use the common numerical controls and ordinary box.
@@ -23,7 +8,6 @@ The requests of individual members can put different labels and uses
 in that box.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:34–77,223–241,795–817`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -78,7 +62,5 @@ theorem WindowServesRoomsAt.removeItems
   refine ⟨H, common, D, positive, fun κ index each => ?_⟩
   obtain ⟨S, bounds, saved, starts⟩ := actual κ index each
   exact ⟨S.removeItems, ⟨bounds.weight, bounds.buffer, bounds.positive, bounds.first⟩, saved, starts⟩
-
-#print axioms WindowServesRoomsAt.removeItems
 
 end Hilbert16.CleanRoom.JointGrowth

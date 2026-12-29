@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.RawPackets.ChartCohortResponses
 import Hilbert16.RawPackets.ChartFrameCohortSource
-import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Transfers
 import Hilbert16.RawPackets.Pending.JointFramePlannedSeeds
 /-! # Admission of controlled chart families by a joint frame
 
@@ -23,35 +10,12 @@ rooms at the selected working request.
 Source: `04-calculus.tex:48–77,110–122`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.OneRateLayers
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {Cr : RealFlagCoordinates F n b} {E : FlagChartExtension Cr}
-
-private theorem chartAdmission_transport
-    {C₁ C₂ : PacketCore (FlagLift F) F n b}
-    {P₁ : ∀ R : PacketRequest m n k b, PlannedPacketRequest C₁ R}
-    {P₂ : ∀ R : PacketRequest m n k b, PlannedPacketRequest C₂ R}
-    {rooms₁ : ∀ (R : PacketRequest m n k b) (ι : Type),
-      ControlledPacketTests F b (P₁ R).working ι → Prop}
-    {rooms₂ : ∀ (R : PacketRequest m n k b) (ι : Type),
-      ControlledPacketTests F b (P₂ R).working ι → Prop}
-    (hc : C₁ = C₂) (hp : HEq P₁ P₂) (hr : HEq rooms₁ rooms₂)
-    (h : ∀ (R : PacketRequest m n k b) (ι : Type)
-      (T : ControlledPacketTests F b (P₂ R).working ι),
-      (∀ i, ChartTestRooms E (T.test i)) → rooms₂ R ι T) :
-    ∀ (R : PacketRequest m n k b) (ι : Type)
-      (T : ControlledPacketTests F b (P₁ R).working ι),
-      (∀ i, ChartTestRooms E (T.test i)) → rooms₁ R ι T := by
-  subst C₁
-  have hp' : P₁ = P₂ := eq_of_heq hp
-  subst P₁
-  have hr' : rooms₁ = rooms₂ := eq_of_heq hr
-  subst rooms₁
-  exact h
 
 private theorem chartRoomEquivalence_transport
     {C₁ C₂ : PacketCore (FlagLift F) F n b}
@@ -120,7 +84,5 @@ theorem jointFrame_admits_chartRooms
       (T : ControlledPacketTests F b (Q.data.plan R).working ι),
       (∀ i, ChartTestRooms E (T.test i)) → Q.data.familyRooms R ι T :=
   fun R ι T => (jointFrame_familyRooms_iff_chartRooms Q₀ source member Q hcore provenance R ι T).2
-
-#print axioms jointFrame_familyRooms_iff_chartRooms
 
 end Hilbert16.RawPackets

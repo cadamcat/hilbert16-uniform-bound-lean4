@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.WeightedDefects
 /-!
@@ -80,7 +72,3 @@ theorem neg_error_lt_proxy_scale_re (B : CoupledProxyFamily G)
   linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_rawRate_re_ge_buffer
-#print axioms Hilbert16.Separation.proxy_scale_re_ge_buffer_sub_error
-#print axioms Hilbert16.Separation.neg_error_lt_proxy_scale_re

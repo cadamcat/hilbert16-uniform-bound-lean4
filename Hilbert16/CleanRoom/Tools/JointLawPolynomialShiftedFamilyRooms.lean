@@ -1,23 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
-import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawRetainedFamilyRooms
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.JointLaw
+import Hilbert16.CleanRoom.Tools.JointLawNativeTaylorOrder
+import Hilbert16.CleanRoom.Tools.JointLawContextRoomConstant
+import Hilbert16.CleanRoom.Tools.JointLawRetainedFamilyRooms
 /-! # Fitted polynomial rooms at a common native successor shift -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -85,5 +73,4 @@ theorem prepareLaterNativeFamily_with_readback (old : ControlledPacketTests F b 
   exact ⟨concatenatePath (Bpath i) path, anchor.trans (kept i).2.1,
     lift.trans (kept i).2.2.2.2.1, epsilon.trans (Bangles i), fun sign j => (good sign j).trans (Bgood i sign j)⟩
 
-#print axioms prepareLaterNativeFamily_with_readback
 end Hilbert16.CleanRoom.JointGrowth

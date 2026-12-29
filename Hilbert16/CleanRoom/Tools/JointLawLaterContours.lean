@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawEarlierSideComparisonThreshold
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 import Hilbert16.CleanRoom.Tools.JointLawSameContours
-import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The good contours of later tests on one path
 
 A later family on the paths of an earlier one, with a larger side weight, a smaller side power and angles which are at
@@ -21,7 +9,6 @@ most the earlier ones, has the earlier good contour at each join which keeps its
 sides move inward along the chain of bands, so each entering boundary lies below the earlier contour.
 Source: `02-flags.tex:581–634,659–697`; `03-separation.tex:91–112,142–147,191–205,1080–1115`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -142,8 +129,5 @@ theorem LaterTests.exists_contours {joins : Finset (Fin m)} {delay : ℝ} {old :
     rooms, readB, cuts⟩
   · exact (congrFun (cuts i).2.2.epsilon j).trans (held i j hj)
   · exact (congrFun ((cuts i).2.2.rooms sign j).2.1 u).trans (contours i sign j hj u ((cuts i).2.2.start.symm.trans_lt past))
-
-#print axioms SamePhasesAt.good_of_sides
-#print axioms LaterTests.exists_contours
 
 end Hilbert16.CleanRoom.JointGrowth

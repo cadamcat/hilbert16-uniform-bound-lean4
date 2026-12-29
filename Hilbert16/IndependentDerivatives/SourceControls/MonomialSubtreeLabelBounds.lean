@@ -1,54 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesLeft
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DisplayedLabelBounds
-import Hilbert16.IndependentDerivatives.SourceControls.DisplayedTailSources
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DisplayedTailSourceFactors
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.MonomialTail
-import Hilbert16.OwningSymbols.Pending.DisplayedBoundsLoss
-import Hilbert16.OwningSymbols.Pending.DisplayedPrepareItemFits
-import Hilbert16.OwningSymbols.Pending.DisplayedPrepareMono
-import Hilbert16.OwningSymbols.Pending.DisplayedPrepareTail
-import Hilbert16.OwningSymbols.Pending.DisplayedRawFormula
-import Hilbert16.OwningSymbols.Pending.OpenDisplayedPrepareFloor
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
 import Hilbert16.PacketCalculus.Pending.BoundsTransfer
+import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeSources
+import Hilbert16.IndependentDerivatives.SourceControls.DisplayedLabelBounds
 /-! # Analytic bounds on a displayed monomial subtree
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:101–127,315–354,407–489.
@@ -323,5 +276,3 @@ def displayedMonomialTailLabelBoundsOfBase
           (hjoin.2.2.2 sign l l hjl le_rfl hz)
       exact add_nonneg (mul_nonneg H.raw_loss.factor_nonneg hpos) H.raw_loss.shift_nonneg
 end Hilbert16.IndependentDerivatives
-
-#print axioms Hilbert16.IndependentDerivatives.displayedMonomialTailLabelBoundsOfBase

@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ChainFactors
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FrameCoverage
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawAgreement
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.FrameCoverage
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Sources
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.SourceRequirements
 /-!
 # Finite supported source lists of polynomial raw defects
 
@@ -70,15 +50,6 @@ private theorem listFlatMapMem_map_sum {α β : Type*}
     rw [hgh a List.mem_cons_self,
       ih (fun x hx => f x (List.mem_cons_of_mem a hx))
         (fun x hx => hgh x (List.mem_cons_of_mem a hx))]
-
-private theorem fin_sum_get_eq_list_sum {β : Type*} (L : List β) (g : β → ℂ) :
-    (∑ q : Fin L.length, g (L.get q)) = (L.map g).sum := by
-  induction L with
-  | nil => simp
-  | cons a tl ih =>
-    change (∑ q : Fin (tl.length + 1), g ((a :: tl).get q)) = ((a :: tl).map g).sum
-    rw [Fin.sum_univ_succ, List.map_cons, List.sum_cons, ← ih]
-    rfl
 
 private def finList {α : Type*} : (N : ℕ) → (Fin N → α) → List α
   | 0, _ => []

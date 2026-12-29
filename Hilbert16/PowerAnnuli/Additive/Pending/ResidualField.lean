@@ -1,11 +1,5 @@
 import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.AnnularDiagonal
 /-!
 # The residual field of the annular action form
 -/
@@ -1084,25 +1078,6 @@ private theorem analyticOnNhd_mkArgC_map {P : Type*} [NormedAddCommGroup P]
       exact (analyticOnNhd_pi_iff.mp hX) j
   · simp only [mkArgC, Fin.append_right]
     exact analyticOnNhd_const
-
-private theorem analyticOnNhd_pureMask_local {k r : ℕ} (b : Fin r → ℚ) :
-    AnalyticOnNhd ℂ (pureMask b : ComplexSpace (k+r+1) → ComplexSpace (k+r+1)) Set.univ := by
-  apply AnalyticOnNhd.pi
-  intro i
-  simp only [pureMask]
-  refine Fin.addCases (fun m => ?_) (fun m => ?_) i
-  · simp only [mkArgC, Fin.append_left]
-    refine Fin.addCases (fun l => ?_) (fun j => ?_) m
-    · simp only [Fin.append_left]
-      exact analyticOnNhd_coordinate (Fin.castAdd 1 (Fin.castAdd r l))
-    · simp only [Fin.append_right]
-      by_cases hb : b j = 0
-      · simp [hb, argProfC]
-        exact analyticOnNhd_coordinate (Fin.castAdd 1 (Fin.natAdd k j))
-      · simp [hb]
-        exact analyticOnNhd_const
-  · simp only [mkArgC, Fin.append_right]
-    exact analyticOnNhd_coordinate (Fin.last _)
 
 /- Proof sketch. Let `amax = max |a|` over the finite list. The profile change
 `X ↦ Y = (X_j h(ω, X)^{a_j})_j` reads only `(ω, X)` and is tangent to the identity:

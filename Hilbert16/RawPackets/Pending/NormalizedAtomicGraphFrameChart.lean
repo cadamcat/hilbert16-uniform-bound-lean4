@@ -1,55 +1,15 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.LinearReduction
 import Hilbert16.FlagSequences.SaturationProgress
 import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineRealChart
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ArgumentRoomReaders
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.CallInputs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.CallSourceReaders
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.CommonArgumentRoom
+import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineRealChart
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.FrameAssembly
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogInsertion
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearPrimaryInputs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRealChart
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRootConversion
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LocalRecovery
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.NormalizedChambers
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.OrdinaryAtomRooms
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.OrdinaryLimits
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.RealChartRestriction
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
-import Hilbert16.RawPackets.TerminalGraphAnchors
-import Hilbert16.RawPackets.TerminalMixedRatioRegimes
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # A simultaneous saturated chart for normalized atomic graphs -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.FlagSequences Hilbert16.LocalElimination
-
-/-- The frame's free room supports the forward law for a core with that
-signature, ordinary point and free room. -/
-def AtomicFrameChart.ForwardRoom
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence}
-    {A : Hilbert16.RawPacketCovers.TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A) : Prop :=
-  ∀ {Tag : Type} (K : PacketCore Tag H.signature H.ordinaryCount H.point),
-    K.freeDomain = H.roomFree → RootForwardFreeRoom K
 
 /- Apply joint linear reduction to the enlarged tuple and the finitely many
 clock chamber inequalities. Convert the initial basis scales to dependent
@@ -101,31 +61,5 @@ theorem normalized_atomic_graph_frame_chart_with_forwardFreeSet
     φ hφ hhit' hinjective' retained hatomargs hinputs
     (RoomLaw := fun {_s} {_o} {_f} F b U => ForwardFreeSet F b U)
     forward
-
-/-- Read the selected forward free-set law on each core of the chart room. -/
-theorem normalized_atomic_graph_frame_chart_with_forward
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    (N : NormalizedTerminalAtomicGraph G sequence)
-    (hzero : ∀ q, sequence q ∈ G.zeros) :
-    ∃ H : AtomicFrameChart N.presentation,
-      H.roomFree = H.coordinates.freeDomain ∧ H.ForwardRoom := by
-  obtain ⟨H, room, forward⟩ := normalized_atomic_graph_frame_chart_with_forwardFreeSet N hzero
-  refine ⟨H, room, ?_⟩
-  intro Tag K identification
-  change ForwardFreeSet _ _ K.freeDomain
-  rwa [identification]
-
-#print axioms normalized_atomic_graph_frame_chart_with_forwardFreeSet
-
-/-- Select an atomic frame chart of the normalized terminal graph. -/
-theorem normalized_atomic_graph_frame_chart
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    (N : NormalizedTerminalAtomicGraph G sequence)
-    (hzero : ∀ q, sequence q ∈ G.zeros) :
-    Nonempty (AtomicFrameChart N.presentation) := by
-  obtain ⟨H, _, _⟩ := normalized_atomic_graph_frame_chart_with_forward N hzero
-  exact ⟨H⟩
 
 end Hilbert16.RawPackets

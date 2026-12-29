@@ -1,13 +1,7 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.AdditiveB.Pending.ResidualIntegratingFactor
+import Hilbert16.AdditiveB.Pending.ResidualPolygonChain
 import Hilbert16.AdditiveB.Pending.ResidualLegIntegral
 import Hilbert16.AdditiveB.Pending.ResidualLogSegment
-import Hilbert16.AdditiveB.Pending.ResidualPolygonChain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
+import Hilbert16.AdditiveB.Pending.ResidualIntegratingFactor
 /-! # The zero-data inverse of the lateral transport operator at polygon targets -/
 
 noncomputable section

@@ -1,27 +1,11 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarFilter
-import Hilbert16.CleanRoom.Calculus.FarPaths
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagSequences.BackgroundTail
-import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.FlagSequences.SuffixAffine
-import Hilbert16.LocalElimination.Source.ParentChamberFreeBoundary
-import Hilbert16.LocalElimination.Source.ParentChamberPathScales
 import Hilbert16.LocalElimination.Source.ParentChamberScales
-import Hilbert16.LocalElimination.Source.ParentChamberTower
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.AffineMarginRoom
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ChartUniformScales
-import Hilbert16.Separation.Flags
-import Hilbert16.Separation.HeightRegimes
+import Hilbert16.CleanRoom.Calculus.FarFilter
+import Hilbert16.LocalElimination.Source.ParentChamberTower
+import Hilbert16.LocalElimination.Source.ParentChamberFreeBoundary
 /-! # Parent chambers reached far along the paths of controlled families
 
 The chart scales at the far points of a controlled family, read along its far filter (`farFilter`), are ordered as the
@@ -44,7 +28,6 @@ the chamber has far free inputs (`farPathFree_of_chamber`).
 Source: `02-flags.tex:197–259,288–337`; `03-separation.tex:78–112`; `04-calculus.tex:46–72`;
 `07-regular.tex:593–603`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -533,30 +516,5 @@ theorem FarPathFree.of_chamber {I : Type} [Fintype I] {V : Set (Space k)}
     farInput_actual (x := (i, u, t)) start
   rw [actual]
   exact h
-
-/-- A chamber containing every free input that satisfies its finite strict inequalities over one closed ordinary ball,
-in a chart whose free room contains the positive orthant, gives far free inputs to a core containing it.
-Source: `02-flags.tex:197–259,288–336`; `03-separation.tex:78–112`; `04-calculus.tex:46–72`. -/
-theorem farPathFree_of_chamber {Tag I : Type} [Fintype I] {K : PacketCore Tag F n b}
-    (C : RealFlagCoordinates F n b) {r : ℝ} (radius : 0 < r)
-    (ordinary : Metric.closedBall b r ⊆ C.ordinaryDomain)
-    (full : ∀ v : Space k, (∀ j, 0 < v j) → v ∈ C.freeDomain)
-    (f : I → Space (n + k) → ℝ) (lower : I → ℝ) (affine : ∀ i, FlagAffine C (f i))
-    (seed : ∀ᶠ q in atTop, ∀ t ∈ Metric.closedBall b r, ∀ i,
-      lower i < f i (realFlagFixedFreePoint C q t))
-    (room : ∀ v ∈ C.freeDomain, (∀ t ∈ Metric.closedBall b r, ∀ i,
-      lower i < f i (Fin.append t v)) → v ∈ K.freeDomain) :
-    FarPathFree F b K.freeDomain :=
-  FarPathFree.of_chamber C radius ordinary ((farPathFree_positive F b).mono fun v hv => full v hv) f lower affine
-    seed room
-
-#print axioms leadingChain_unique
-#print axioms leadingChild_le_of_le
-#print axioms dependent_successor_ratio_of_family_rules
-#print axioms farScale_cap
-#print axioms farScale_ordered
-#print axioms chamber_along
-#print axioms FarPathFree.of_chamber
-#print axioms farPathFree_of_chamber
 
 end Hilbert16.LocalElimination

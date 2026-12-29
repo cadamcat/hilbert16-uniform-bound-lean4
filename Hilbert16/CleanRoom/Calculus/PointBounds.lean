@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CostLoss
+import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
 import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.DefectSources
 import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.PacketCalculus.BandFormulaEvaluation
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Differentiated bounds from estimates at points
 
 On one controlled family let the raw functions of a scalar and of its backgrounds be evaluated at all requested occurrences,
@@ -30,7 +11,6 @@ which the differentiated bounds ask: the sources are cutoffs, one for each admit
 growth.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–158,407–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -303,23 +283,6 @@ theorem PointEstimates.exists_boundsWithPrecisions {joinPrecision : ℝ}
   have := (RateThreshold.ready_append B.threshold (farThreshold m L')).mp ready
   exact ⟨this.1, farThreshold_ready this.2⟩
 
-/-- A single precision for the defects and the collars is sufficient for
-the differentiated bounds. -/
-theorem PointEstimates.exists_bounds (P : PointEstimates A E H c p) {cuts : WorkingCuts K R} (T : PointTransitions A E H c cuts)
-    (rooms : A.InAngularRooms) (order : m + 3 ≤ R.taylorOrder) {rule : K.Cutoff} (live : ∀ i, Live (E i) rule) {M : ℝ}
-    (rules : ∀ i c z, z ∈ (E i).cutoffDomain c → ∀ w ∈ R.derivatives, ‖((E i).cutoff c).jet w z‖ ≤ M) :
-    ∃ B : DifferentiatedPacketBounds A E, CommonFar A B.threshold ∧
-      (∀ i u, B.threshold.Ready (A.test i).path u → H.Ready (A.test i).path u) ∧ c ≤ B.constant ∧
-      CutoffOnly B.toUniformPacketBounds ∧ NumericalSourceLossesOn E B ∧
-      (∀ t ht, (B.transition t ht).truncation = cuts.truncation t ht) ∧
-      ∀ l sign j t ht matchAt, (B.background_transition l sign j t ht matchAt).truncation = cuts.backgroundTruncation l sign j t ht matchAt := by
-  obtain ⟨B, _, _, _, bounds⟩ := P.exists_boundsWithPrecisions P.precision T rooms order live rules
-  exact ⟨B, bounds⟩
-
 end Build
-
-#print axioms PointEstimates.objects
-#print axioms PointEstimates.exists_boundsWithPrecisions
-#print axioms PointEstimates.exists_bounds
 
 end Hilbert16.CleanRoom.ScaleLoss

@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.SelectedEntryPrefixes
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointLaw
 import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
 import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # Tests which pay the numerical controls of a request
 
 A controlled test reads only the numerical controls of its request: the side weight, the angles, the orders, the
@@ -21,7 +10,6 @@ new scalar therefore continues its history at a request which only raises its co
 demands and its own ordinary room. Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,95–122`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -197,12 +185,5 @@ theorem controlDemand_background (C : PacketCore Tag F n b) (W R : PacketRequest
 theorem controlDemand_paysTaylor (W R : PacketRequest m n k b) (O : OrdinaryRoom n b) (cap : Fin m → ℝ)
     (positive : ∀ j, 0 < cap j) : R.taylorOrder ≤ (controlDemand W R O cap positive).jetOrder :=
   (le_max_right _ _).trans (le_max_right _ _)
-
-#print axioms ControlFit.refines
-#print axioms testsAtControls
-#print axioms controlDemand_later
-#print axioms controlDemand_room
-#print axioms controlDemand_held
-#print axioms controlDemand_background
 
 end Hilbert16.CleanRoom.JointGrowth

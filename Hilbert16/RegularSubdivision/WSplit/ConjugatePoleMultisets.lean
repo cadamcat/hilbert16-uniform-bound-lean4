@@ -1,8 +1,6 @@
 import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
 import Hilbert16.RegularSubdivision.WSplit.RegularPoles
 import Hilbert16.ScalarSubdivision.ConjugatePoleMultisets
-import Hilbert16.ScalarSubdivision.RegularPoles
 /-! # Conjugation invariance of pole multisets with multiplicities -/
 
 noncomputable section
@@ -32,8 +30,5 @@ theorem RegularPolynomialFactorizations_w.poleMultiset_conjugate {n : ℕ}
       poleTupleMultiset (fun k => F.pole j k p) := by
   rw [← F.poleMultiset_roots j p hp]
   exact realPolynomial_roots_conjugate _
-
-#print axioms RegularPolynomialFactorizations_w.poleMultiset_roots
-#print axioms RegularPolynomialFactorizations_w.poleMultiset_conjugate
 
 end Hilbert16.ScalarSubdivision

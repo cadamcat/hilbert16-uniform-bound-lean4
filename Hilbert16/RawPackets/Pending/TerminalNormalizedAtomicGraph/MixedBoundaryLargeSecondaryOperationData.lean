@@ -1,33 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallRegimeSubsequence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryClockData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeCallAnchors
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeEndpointData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSecondaryCallData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSecondaryCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSecondaryCutData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSecondaryPieceIdentity
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSecondaryPieceOperations
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSecondaryPieces
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryLargeSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundaryReferenceCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteFlowOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedUndampedInteriorCenter
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-! # Four ordinary operations retain the three actual source rooms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli
@@ -70,16 +47,5 @@ theorem mixed_boundary_large_secondary_operations {T : MixedBoundaryLargeEndpoin
            room_family := ⟨fun left => terminalCallRoom_subsequence (T.source left).call
              (fun n => T.secondaryArguments B.cutData.cut (B.subsequence n) left)
              σ hσ.tendsto_atTop (B.room left)⟩ }⟩
-
-theorem MixedBoundaryLargeSecondaryOperationData.value_identity {T : MixedBoundaryLargeEndpointData F}
-    {B : MixedBoundaryLargeSecondaryCallData T} (O : MixedBoundaryLargeSecondaryOperationData B)
-    (n : ℕ) (i : Bool × Bool) :
-    (O.operation i).operation.value
-      (T.secondaryPieceArguments B.cutData.cut (B.subsequence (O.subsequence n)) i.1 i.2) =
-      K.solution (T.originalPoint (B.subsequence (O.subsequence n)))
-        (T.secondaryPieceTime B.cutData.cut (B.subsequence (O.subsequence n)) i.1 i.2 1) :=
-  (O.operation i).boundarySecondaryPiece_identity T B.cutData.cut B.cutData.positive.le
-    (B.subsequence (O.subsequence n)) i.1 i.2 (B.tail (O.subsequence n) i.1).1.le
-    (ball_subset_ball (by linarith [(O.operation i).operation.radius_positive]) (O.admitted n i))
 
 end Hilbert16.RawPackets

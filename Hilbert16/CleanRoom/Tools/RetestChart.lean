@@ -1,26 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.Tools.WideChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
-import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
-import Hilbert16.OneRateLayers.Pending.FlagReferenceCovered
+import Hilbert16.CleanRoom.Tools.WideChart
 import Hilbert16.TerminalAtlas.InitialChartCore
 /-! # The real chart and its initial frame on a saturated extension
 
@@ -29,7 +10,6 @@ with the positive free orthant. The constant core fixes the complex
 chart frame before the calculation of the extended scalar.
 Source: `02-flags.tex:94–130`, `04-calculus.tex:1107–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -137,8 +117,5 @@ theorem retest_wide_chart
   · change slice S free D.freeDomain
     rw [freeD]
     exact wide_slice S free
-
-#print axioms retest_chart_projection
-#print axioms retest_wide_chart
 
 end Hilbert16.CleanRoom

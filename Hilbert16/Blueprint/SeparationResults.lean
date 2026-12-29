@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Leading coefficient and real-locus separation conclusions
 
@@ -96,12 +84,5 @@ def ZeroSeparation {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} (C : PacketCore Tag F n b) : Prop :=
   ∀ R : PacketRequest m n k b, ∃ R' : PacketRequest m n k b, R.Refines R' ∧
     ∀ T : PacketTargets C R', ∀ᶠ q in atTop, T.actualValue q = 0
-
-/-- Separation includes both the exact-zero and the first-germ alternatives. -/
-def PacketSeparationTheorem : Prop :=
-  ∀ (Tag : Type) (m n k : ℕ) (F : FlagSignature m k) (b : Space n)
-    (C : PacketCore Tag F n b), PacketData C →
-      (C.tree.array.IsZero → ZeroSeparation C) ∧
-      (¬ C.tree.array.IsZero → LeadingSeparation C)
 
 end Hilbert16.Blueprint

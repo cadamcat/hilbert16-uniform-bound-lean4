@@ -1,32 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.BoundedWeights
-import Hilbert16.PackageProofs.BoundedSlopeSuppression.QuarterWeights
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.LargeSlopeCentral.ExponentialGap
-import Hilbert16.PackageProofs.SourceEnvelope.Top
-import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
-import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
-import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
-import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
-import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
-import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
-import Hilbert16.PackageProofs.WideRectangleUpgrade.TransitionParameters
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LeftHeights
 import Hilbert16.Separation.SlopeWeights
+import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
+import Hilbert16.Separation.CollarDefects
+import Hilbert16.Separation.LeftHeights
 /-!
 Exponential weights in the preceding logarithmic gap give central
 suppression on a smaller exponential scale. The numerical thresholds
@@ -183,6 +158,3 @@ theorem separation_large_slope_central_proof (G : CoupledFamily A E p ell)
   convert hnum using 1 <;> dsimp only [d, g] <;> ring
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Separation.exists_exponential_gap_gain
-#print axioms Hilbert16.Blueprint.Packages.separation_large_slope_central_proof

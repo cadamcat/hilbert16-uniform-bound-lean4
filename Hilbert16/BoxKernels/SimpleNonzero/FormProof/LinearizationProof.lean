@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Basic
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Data
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Pending.AdditiveRemainder
+import Hilbert16.BoxKernels.SimpleZero.FormProof.LinearizationProof
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Pending.DiagonalInversion
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Pending.Shift
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.LinearizationProof
 /-!
 # Uniform additive action data: assembly
 

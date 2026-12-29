@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberCutData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNonOwningParts
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningCut
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
-import Hilbert16.Retest.FormalArray
 /-! # The members' transition data for a list of transitions
 
 The members' transition data for a list of transitions of the output (`PositiveAnalytic.MemberTransitionInputs`): at
@@ -32,7 +11,6 @@ number of the request: one side weight at least four times the growth constant o
 last band (`PositiveAnalytic.memberTransitionInputs_of_bounds`).
 Source: `03-separation.tex:132–147`; `04-calculus.tex:245–313,494–499,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -177,12 +155,3 @@ theorem memberTransitionInputs_of_bounds (H : RegularOperation A B)
       G hKg wordsL hHd (demand _ ht) (fun _ => hside') (positive _ ht) (fits _ ht)
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.foldr_min_one_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.foldr_min_one_pos
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberSideRate_pos
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberSideRate_zero
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberSideRate_ne
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.listSideRate_pos
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.listSideRate_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberTransitionInputs_of_bounds

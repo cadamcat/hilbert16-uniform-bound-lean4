@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Complex.Basic
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-! # One-variable power series with a summable majorant -/

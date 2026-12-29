@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCharge
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledSideEstimate
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGrowth
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSafe
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSmall
+import Hilbert16.CleanRoom.Calculus.ScheduledSideGrowth
 /-! # The bound with a fixed delay on the full side domain
 
 Apply the maximum principle after a safe column common to all
@@ -20,7 +8,6 @@ bands. The bound at the real locus can depend on the individual
 path, since it is absent from the conclusion.
 Source: `03-separation.tex:435–499,799–899,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -65,7 +52,5 @@ theorem WedgeData.sideSmall (D : WedgeData T p a K B Z g safe)
   have past := (sc.past.trans later).trans_le (sideCut_closed hw).1
   obtain ⟨sign, high⟩ := wedgeSign_on_side (T := T) past eq
   exact edge.strong sc (closure_mono sub hw) (by rw [sign]; exact high.le)
-
-#print axioms WedgeData.sideSmall
 
 end Hilbert16.CleanRoom.Route

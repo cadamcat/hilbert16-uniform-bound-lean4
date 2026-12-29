@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAtlas.OrdinaryBackgroundCoordinates
 import Hilbert16.TerminalAtlas.OrdinaryBackgroundFlag
 /-!

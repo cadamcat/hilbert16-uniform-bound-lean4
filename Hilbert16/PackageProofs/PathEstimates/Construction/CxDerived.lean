@@ -1,6 +1,9 @@
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxValues
-import Hilbert16.PackageProofs.PathEstimates.Construction.TaylorBounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
+import Hilbert16.Blueprint.FlagCalculus.PathsData
+import Hilbert16.PackageProofs.PathEstimates.Construction.AffineSum
+import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCap
+import Hilbert16.PackageProofs.PathEstimates.Construction.RealPaths
+import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
+import Hilbert16.PackageProofs.PathEstimates.Construction.TaylorPoly
 /-!
 # Consequences of vertical jet bounds
 

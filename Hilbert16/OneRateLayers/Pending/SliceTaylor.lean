@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.TaylorSeries
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.JetSliceAnalytic
 /-!

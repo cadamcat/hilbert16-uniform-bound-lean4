@@ -1,45 +1,17 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormExists
-import Hilbert16.BoxKernels.SimpleZero.MixExplicit
 import Hilbert16.BoxKernels.SimpleZero.Skeleton
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.EngineCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.NearRootData
-import Hilbert16.PowerAnnuli.OrdinaryBall
-import Hilbert16.PowerAnnuli.Pending.ComparableNegativeLength
+import Hilbert16.PowerAnnuli.SwapNearRoot
+import Hilbert16.PowerAnnuli.Pending.NearRootSimple
 import Hilbert16.PowerAnnuli.Pending.DataSwapBall
 import Hilbert16.PowerAnnuli.Pending.FormDataBallRoom
 import Hilbert16.PowerAnnuli.Pending.NearRootIdentity
 import Hilbert16.PowerAnnuli.Pending.NearRootLargerRoom
-import Hilbert16.PowerAnnuli.Pending.NearRootProfileBound
 import Hilbert16.PowerAnnuli.Pending.NearRootRoom
-import Hilbert16.PowerAnnuli.Pending.NearRootSimple
-import Hilbert16.PowerAnnuli.Pending.NearRootStateBound
-import Hilbert16.PowerAnnuli.PieceCut
-import Hilbert16.PowerAnnuli.SwapBase
-import Hilbert16.PowerAnnuli.SwapComparable
-import Hilbert16.PowerAnnuli.SwapNearRoot
-import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.StateScaling
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The near-root band of the power-swap annulus is a simple-root box
 

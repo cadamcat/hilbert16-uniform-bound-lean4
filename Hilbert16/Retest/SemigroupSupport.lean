@@ -1,6 +1,4 @@
 import Hilbert16.Retest.PositiveRealWords
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Strict-positive semigroup supports
 
@@ -135,10 +133,5 @@ theorem PrefixLeftFinite.addSubmonoid_closure {A : Set (FlagExponent n)}
       rcases closure_head_pattern hnonneg hx with ⟨word, hword, hsum, htail⟩
       have hp : word ∈ realWordsBelow (positiveHeadSupport A) a := ⟨hword, hsum.le⟩
       exact Set.mem_biUnion hp htail
-
-#print axioms tailPatternSupport_append
-#print axioms PrefixLeftFinite.tailPatternSupport
-#print axioms closure_head_pattern
-#print axioms PrefixLeftFinite.addSubmonoid_closure
 
 end Hilbert16.Retest

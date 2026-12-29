@@ -1,23 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
 import Hilbert16.CleanRoom.Calculus.ColumnGeometry
+import Hilbert16.CleanRoom.Calculus.ColumnDetermination
 import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.PreparedContourRegime
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 /-! # Path estimates of determinations which depend on the band
 
 The real estimates of a path do not depend on the determination, and the angular ones read one band at a time. Path
 estimates with common constants for the determinations of the single bands are path estimates for all of them.
 Source: `02-flags.tex:352–407,581–597`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -103,12 +92,6 @@ variable {c : ContourSettings m} {D₀ : BandDetermination P} {e M : ℝ}
 def contourError (X : RegularColumns c P D₀ N start e M width) : VanishingModulus :=
   nativeContourError X.error (X.exceptional 8) X.gap
 
-theorem angular_small (X : RegularColumns c P D₀ N start e M width) {u : ℝ} (hu : start < u) :
-    X.error.value u ≤ 1 / 100 := by
-  have h := X.small u hu
-  change X.error.value u + (X.exceptional 8).value u + X.gap.value u ≤ 1 / 100 at h
-  linarith only [h, (X.exceptional 8).nonnegative u, X.gap.nonnegative u]
-
 /-- The errors of a setup over regular columns are controlled by the contour error. -/
 theorem control (X : RegularColumns c P D₀ N start e M width) {c' : ContourSettings m} {D : Bool → Fin m → BandDetermination P}
     (H : PathEstimates P D N 4 start) (err : H.error = X.error) (exc : H.exceptional_error = X.exceptional)
@@ -129,8 +112,5 @@ theorem control (X : RegularColumns c P D₀ N start e M width) {c' : ContourSet
     linarith only [X.ratio u hu i l il, X.error.nonnegative u, (X.exceptional 8).nonnegative u]
 
 end RegularColumns
-
-#print axioms exists_bandPathEstimates
-#print axioms RegularColumns.control
 
 end Hilbert16.CleanRoom

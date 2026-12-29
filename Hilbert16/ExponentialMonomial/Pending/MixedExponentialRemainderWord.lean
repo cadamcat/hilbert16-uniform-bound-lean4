@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.ExponentialMonomial.ExponentialRemainderData
+import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderWordFormula
 import Hilbert16.ExponentialMonomial.Pending.ExpJetFormLength
 import Hilbert16.ExponentialMonomial.Pending.ExpJetFormShape
-import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderWordFormula
-import Hilbert16.PacketCalculus.AmbientJetBounds
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Independent exponential Taylor jets with separate value decay -/
 
 noncomputable section

@@ -1,16 +1,5 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.AddStep
-import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.CommonCenter
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
 import Hilbert16.SetCells.Reduced.MonomialSide
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.ReducedOn
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # The composition claim one dimension higher
 

@@ -1,5 +1,4 @@
 import Hilbert16.Separation.CappedGapTaylor
-import Hilbert16.Separation.EntireCapDefs
 import Hilbert16.Separation.Pending.EntireCapRemainderBound
 import Hilbert16.Separation.Pending.EntireCapRemainderIdentity
 /-!

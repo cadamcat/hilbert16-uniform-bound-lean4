@@ -1,33 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.GenLayerArgs
 import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3ShiftOp
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3Straighten
 import Hilbert16.TerminalAnnuli.L3Zero
 import Hilbert16.TerminalAnnuli.LMGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
 import Hilbert16.TerminalAnnuli.MH1
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MxB1
 import Hilbert16.TerminalAnnuli.MxB2
-import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.MxBOp
-import Hilbert16.TerminalAnnuli.ShortSys
 /-!
 # Straightened letters with three auxiliary stages: operation-tie values
 
@@ -115,7 +91,5 @@ theorem mhPhat_eq : (mhPhatPsi (Qc := Qc) L0 hu i j N Z m nc nd na).eval (mhPt L
   rw [hord, bOp_bArg, ← mb_gA L0 hu N Z xp e]
   simp only [gPhat, gBhat, gXsL, complexifyLinear_apply]
   rfl
-
-#print axioms mhPhat_eq
 
 end Hilbert16.TerminalAnnuli

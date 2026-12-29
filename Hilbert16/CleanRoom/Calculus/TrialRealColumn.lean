@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 import Hilbert16.CleanRoom.Calculus.DependentColumnJets
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
+import Hilbert16.CleanRoom.Calculus.PreparedNativeRealTransfer
 import Hilbert16.CleanRoom.Calculus.PreparedColumnGapUpper
 import Hilbert16.CleanRoom.Calculus.PreparedColumnRateLower
-import Hilbert16.CleanRoom.Calculus.PreparedColumnRateUpper
-import Hilbert16.CleanRoom.Calculus.PreparedNativeRealTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
 /-! # The real column of a free path with a new background
 
 At a column of a controlled family beyond a common threshold, every bounded change of the real
@@ -24,7 +11,6 @@ logarithms. Nothing is asked about the caps, the tunings or the marks of the pat
 Source: `02-flags.tex:366–387,409–505`; `04-calculus.tex:46–77,795–812`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -225,8 +211,5 @@ theorem controlledFamily_trialColumn (anchors : PacketRegimeWitness C)
   obtain ⟨K, p, K1, KA, pA, columns⟩ :=
     controlledFamily_trialColumn_uniform (F := F) anchors hM A.commonBound A.polylogBound
   exact ⟨K, p, K1, KA, pA, columns A order le_rfl le_rfl⟩
-
-#print axioms controlledFamily_trialColumn_uniform
-#print axioms controlledFamily_trialColumn
 
 end Hilbert16.CleanRoom

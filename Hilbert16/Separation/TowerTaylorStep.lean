@@ -1,5 +1,4 @@
 import Hilbert16.Separation.CappedFreeTube
-import Hilbert16.Separation.CappedGapTaylor
 /-!
 Quadratic Taylor errors propagate through the exponential and square
 operations of a free boundary tower. Real scale and derivative factors
@@ -111,7 +110,3 @@ theorem norm_scaled_sq_linear_remainder_le {w : ℂ} {s v L K : ℝ}
     _ = _ := by dsimp only [t]; ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_exp_linear_remainder_le
-#print axioms Hilbert16.Separation.norm_sq_relative_linear_remainder_le
-#print axioms Hilbert16.Separation.norm_scaled_sq_linear_remainder_le

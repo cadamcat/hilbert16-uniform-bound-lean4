@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.InwardRooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-!
 # Inward replacement rooms and their successor boundary
 

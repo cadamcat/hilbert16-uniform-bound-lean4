@@ -1,11 +1,5 @@
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
 import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # Simultaneous finite requirements at every earlier prefix
 
 Each depth has its own filter of allowable finite preparations. For a
@@ -16,7 +10,6 @@ every power of a positive array suffices for the geometric series.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:245–306,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -123,10 +116,5 @@ theorem prefixRing_reciprocal {v : R} (hv : CommonInput H D v)
       (T.mul_mem (prefixRing_const hv) (T.sub_mem (prefixRing_const zero) ⟨E, hE, x⟩)))
   · rw [show arrayReciprocal v X = 0 from dite_eq_right positive]
     exact T.zero_mem
-
-#print axioms PrefixControlled.mul
-#print axioms prefixRing
-#print axioms prefixRing_geometric
-#print axioms prefixRing_reciprocal
 
 end Hilbert16.CleanRoom.Series

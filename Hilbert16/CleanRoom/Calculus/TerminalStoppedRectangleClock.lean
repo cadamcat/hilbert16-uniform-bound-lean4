@@ -1,38 +1,10 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberColumnTransfer
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberStoppedRectangle
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalRectangleTransferClock
 import Hilbert16.CleanRoom.Calculus.TerminalSlopeSuppressionClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeInputsClock
-import Hilbert16.Separation.AdmissibleRectangles
-import Hilbert16.Separation.BackwardStops
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.ForwardStops
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.RectangleFrontier
-import Hilbert16.Separation.StoppedColumnPayment
-import Hilbert16.Separation.StripWeight
+import Hilbert16.CleanRoom.Calculus.TerminalRectangleTransferClock
+import Hilbert16.CleanRoom.Calculus.NumberStoppedRectangle
 /-! # Stopped rectangle suppression with bounded clocks
 
 Source: `03-separation.tex:975–1058,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -342,9 +314,5 @@ theorem exists_dependent_admissible_rectangle_suppression_displayed_clockWithin
     · exact Or.inr hexit.ge
   exact hsuppression i sign hp z left right hz hdep ⟨hleft.2, hright⟩
     (hanchor.trans hleft.1) hguards hleftReference.le hrightBound
-
-#print axioms exists_bounded_slope_rectangle_weight_payment_displayed_clockWithin
-#print axioms exists_dependent_stopped_rectangle_suppression_displayed_clockWithin
-#print axioms exists_dependent_admissible_rectangle_suppression_displayed_clockWithin
 
 end Hilbert16.CleanRoom

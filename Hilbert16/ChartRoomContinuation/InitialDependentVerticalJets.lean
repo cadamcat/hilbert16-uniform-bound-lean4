@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
 import Hilbert16.ChartRoomContinuation.InitialVerticalAffineJets
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
 /-! # Vertical jets for a dependent logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -106,8 +101,5 @@ theorem initialDependent_vertical_jets_exists
   exact (bound P u (fun v => P.referenceBackground v i) value (logs i)
     (fun l _ => logs l) (fun l s _ lt => gaps l s lt) (fun l _ => rates l)
     (fun l s _ le => ordered l s le) bg bgRate openU L β smooth bgSmooth jets realPart bgJets).congr openU same
-
-#print axioms initialAffine_vertical_jets_from_later_exists
-#print axioms initialDependent_vertical_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

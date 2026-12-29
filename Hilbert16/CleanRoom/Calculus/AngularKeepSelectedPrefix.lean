@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularHeldPrefixContours
 import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawSameContours
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
 /-! # Retaining an initial segment on a later family
 
 On a tail, the geometry errors are small all the way from the later
@@ -17,7 +8,6 @@ that initial segment of the good contours.
 Source: 02-flags.tex:581–634; 03-separation.tex:91–112,142–147.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -73,7 +63,5 @@ theorem LaterTests.keeps_prefix_on_tail {joins : Finset (Fin m)} {delay : ℝ}
       unfold Hilbert16.PackageProofs.FirstLeafProbeFamilies.CollarComparison.Goods.ecPhase
       rw [L.logarithm same q sign l l newDomain oldDomain] }
   exact phases.good_eq_of_kept_prefix j (fun l hj => held q l (closedBefore l j hj selected))
-
-#print axioms LaterTests.keeps_prefix_on_tail
 
 end Hilbert16.CleanRoom.JointGrowth

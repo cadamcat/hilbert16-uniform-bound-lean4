@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.CenterSignSubdivision
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
 import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Open physical neighborhoods of full analytic center branches -/
 
 noncomputable section
@@ -86,10 +75,5 @@ theorem nearCenterClockPiece_mem (P : ScalarIdentityPiece A) (C : ClockBandCente
         |(P.coordinate x).2 - C.center (clockBasePoint P x)| < η := by
   change (_ ∧ _) ↔ _
   exact and_assoc
-
-#print axioms nearCenterClockRegion_definable
-#print axioms nearCenterClockRegion_fiber_open
-#print axioms nearCenterClockPiece
-#print axioms nearCenterClockPiece_mem
 
 end Hilbert16.ScalarSubdivision

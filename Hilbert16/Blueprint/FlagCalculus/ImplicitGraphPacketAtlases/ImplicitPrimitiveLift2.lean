@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.AdmittedGraphSamples
 import Hilbert16.Blueprint.FlagCalculus.ImplicitGraphPacketAtlases.ImplicitPrimitiveLift
-import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 
 /-!
 # `implicitPrimitiveLift`

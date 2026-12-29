@@ -1,13 +1,4 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # Analyticity and bound of the straightened factor
 
@@ -130,8 +121,5 @@ theorem l3Value_bound (w : ComplexSpace (k + r + 1)) (hw : w ∈ T.dom) :
   exact mul_le_mul (T.F.bounded _ hdom) hinv (norm_nonneg _) T.F.bound_positive.le
 
 end L3Setup
-
-#print axioms L3Setup.l3Value_analytic
-#print axioms L3Setup.l3Value_bound
 
 end Hilbert16.TerminalAnnuli

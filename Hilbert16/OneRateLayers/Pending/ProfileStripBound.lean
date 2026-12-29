@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.BaseFlowLayerDeriv
+import Hilbert16.OneRateLayers.NormalResidualDefs
 /-!
 # The layer trajectory on the strip
 -/

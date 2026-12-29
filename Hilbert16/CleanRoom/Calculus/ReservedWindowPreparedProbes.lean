@@ -1,35 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedAims
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.CleanRoom.Tools.JointLawChartHistories
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.PacketCalculus.ValueOffsetProfiles
-import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
 /-! # The real probes of a prepared working plan -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -133,8 +106,6 @@ theorem WindowReading.windowHistories_probes
     rw [points', points, Fin.append_right]
     rfl
 
-#print axioms WindowReading.windowHistories_probes
-
 theorem PreparedScalarAnswers.windowHistories_probes
     (P : PreparedScalarAnswers V.carrier C growth)
     (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
@@ -149,7 +120,5 @@ theorem PreparedScalarAnswers.windowHistories_probes
   WindowReading.windowHistories_probes P.windowReading first paid _
     (P.windowReading_aims first paid joins service regime within below)
     joins service regime within below nbhd
-
-#print axioms PreparedScalarAnswers.windowHistories_probes
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

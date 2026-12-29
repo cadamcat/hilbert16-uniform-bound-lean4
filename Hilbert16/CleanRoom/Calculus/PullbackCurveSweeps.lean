@@ -1,21 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.SolvedColumnCurves
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
 /-! # The real sweeps in a smaller ordinary chart
 
 The same real curves read the original sweep at their original values
 when the smaller chart preserves the backgrounds.
 Source: `04-calculus.tex:101–127,623–652,1077–1087`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -57,7 +47,5 @@ def CurveSweeps.onSubchart (S : CurveSweeps C σ)
     obtain ⟨valueAt, rest⟩ := reads u hu
     have atCurve := larger u ⟨hs.le.trans hu.1, hu.2.trans ht.le⟩
     exact ⟨valueAt.trans (same c _ atCurve.real_room).symm, rest⟩
-
-#print axioms CurveSweeps.onSubchart
 
 end Hilbert16.CleanRoom

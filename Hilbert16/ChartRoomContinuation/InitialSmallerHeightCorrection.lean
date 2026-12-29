@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationTarget
 /-! # The value of primary corrections at a smaller height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -90,7 +84,5 @@ theorem initialCorrection_norm_le_defect_at_smaller_height
   exact (norm_add_le _ _).trans ((add_le_add
     (part (Δ j).re _ _ evenPos evenLe (Complex.abs_re_le_norm _))
     (part (Δ j).im _ _ oddPos oddLe (Complex.abs_im_le_norm _))).trans_eq (by ring))
-
-#print axioms initialCorrection_norm_le_defect_at_smaller_height
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCleanedStep
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowCleanup
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNativeCleanup
+import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
+import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
 /-! # The negative jets on the literal reading fringe
 
 The old positive gap transition controls a negative child on the
@@ -29,7 +12,6 @@ The reference logarithm and its rate at the same point also give
 the identical join cost.
 Source: `03-separation.tex:91–147,1335–1354`, `04-calculus.tex:46–77,494–537,839–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -126,7 +108,5 @@ theorem childDecay_of_markedWindowTrials
   have paid := estimate word (words asked)
   rw [← raw, cost] at paid
   exact paid
-
-#print axioms childDecay_of_markedWindowTrials
 
 end Hilbert16.CleanRoom.PositiveAnalytic

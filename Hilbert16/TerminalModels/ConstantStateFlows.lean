@@ -1,11 +1,8 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalModels.ConstantStateIdentities
 import Hilbert16.TerminalModels.EndpointFlows
+import Hilbert16.TerminalModels.ConstantStateIdentities
 /-! # Conservation and transverse regularity of constant scalar states -/
 
 noncomputable section
@@ -113,8 +110,5 @@ theorem constant_scalar_transverse_derivative {d a : ℕ} {A : PolynomialFieldFa
   change fderiv ℝ (fun w => (H w).2) z ((A.field p).toFun z) = 0 at h
   rw [hs] at h
   exact h
-
-#print axioms constant_scalar_conserved
-#print axioms constant_scalar_transverse_derivative
 
 end Hilbert16.TerminalModels

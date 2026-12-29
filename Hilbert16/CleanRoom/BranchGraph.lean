@@ -1,14 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FormulaSelect
 import Hilbert16.CleanRoom.GraphInsert
 import Hilbert16.CleanRoom.ImplicitCompare
-import Hilbert16.CleanRoom.ReplayPassive
 import Hilbert16.CleanRoom.SolveFrozen
-import Hilbert16.EliminationNumerics.Blocks
-import Hilbert16.ImplicitRoots.ImplicitBounds
 /-! # Solve branches as implicit graphs
 
 A real branch of a regular implicit problem is close to any point of its
@@ -22,7 +17,6 @@ through the selection, and the lifted solve are implicit graphs with the
 same linear parts on the lifted source.
 Source: `04-calculus.tex:675–687,943–953`, `05-elimination.tex:319–332,528–556`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -198,11 +192,5 @@ theorem select_graphUnknown {n' k' : ℕ} (σ : Fin n → Fin n') (τ : Fin k �
   rw [graphUnknown_apply, graphUnknown_apply, select_graphInput, map_zero]
 
 end Insert
-
-#print axioms branch_dist_le_residual
-#print axioms branchGraph
-#print axioms pullGraph
-#print axioms select_graphSource
-#print axioms select_graphUnknown
 
 end Hilbert16.CleanRoom

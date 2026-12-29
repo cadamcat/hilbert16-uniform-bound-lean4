@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
+import Hilbert16.CleanRoom.Calculus.FrameRateLosses
+import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
 /-! # Joint responses from a common numerical frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -50,5 +41,4 @@ theorem response_forward_of_rate_family {K : PacketCore Tag F n b}
     Hilbert16.CleanRoom.FlagPacketResponse.at_rate_thresholds O responseRates boundsRates
   exact ⟨H, numerical, targets, numericalSourceLosses_of_rate_family O.evaluation O.bounds outputRates⟩
 
-#print axioms response_forward_of_rate_family
 end Hilbert16.CleanRoom.JointGrowth

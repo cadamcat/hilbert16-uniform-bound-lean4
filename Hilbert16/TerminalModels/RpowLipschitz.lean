@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.MeanValue
 /-! # Lipschitz bound for `(1 + s) ^ q` near zero -/
 
 noncomputable section

@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RegularSubdivision.Box.ResonanceMargins
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
 import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Positive lower coefficient radii from actual lower-jet thresholds -/
 
 noncomputable section
@@ -151,8 +143,5 @@ theorem positive_balanceRadius_thresholds_reg (C : RegularCriticalBranch P B n Î
   exact (not_le_of_gt (hratio.trans_le (hÎ½bound j))) hpow
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_leadingCoefficient_scale_margin_reg
-#print axioms RegularCriticalBranch.positive_balanceRadius_thresholds_reg
 
 end Hilbert16.ScalarSubdivision

@@ -1,41 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.SmallPoleDisk
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallCostDefs
 import Hilbert16.MixedLayers.SmallCostGeometry
-import Hilbert16.MixedLayers.TerminalRecipe
 import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
 import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.MixedLayers.Pending.TreeCountable
 /-!
 # Summability of the small-slope recipe jets
 -/
@@ -470,12 +437,6 @@ private theorem small_primaryClock_support_lower {r : ℕ}
   · have he0 : e = 0 := (small_single_support_spec hord).1
     subst e
     exact hgneg.le
-
-private theorem small_vector_vanish_before {v : Space m} {i : Fin m}
-    (hv : ∀ j, j ≤ i → v j = 0) :
-    ∀ j, j ≤ i → exponentCoordinates m (exponentOfCoordinates m v) j = 0 := by
-  intro j hj
-  simpa using hv j hj
 
 /-- A clock correction is a gap `F_i₀ - F_j` or the row `F_i₀`; both vanish through node `i₀`. -/
 private theorem small_clockGap_vanish {i₀ j : Fin m} (hij : i₀ ≤ j) (t : Fin m) (ht : t ≤ i₀) :
@@ -963,7 +924,6 @@ private theorem small_array_unit_of_leading_term
     exact AddSubmonoid.closure_mono hxAlpha he₂S
   exact ⟨hqUnit, by rwa [hinv], by rwa [hinv]⟩
 
-
 private theorem small_primary_leading_unit (P : PrimaryCombination D) (i : Fin m)
     (hi : P.coefficient i ≠ 0) :
     IsUnit (smallPrimaryClockTermGerm P i) := by
@@ -1071,142 +1031,6 @@ private theorem small_primaryClock_leading_coeff {r : ℕ}
   · intro hnot
     exact (hnot (Finset.mem_univ i₀)).elim
 
-private theorem small_primary_clock_unit {r : ℕ}
-    (primary : Fin r → PrimaryCombination D) (j : Fin r) :
-    IsUnit (formalClock D (ClockExpression.primary (primary := primary) j)) ∧
-      ArrayPositive (Ring.inverse
-        (formalClock D (ClockExpression.primary (primary := primary) j))) := by
-  let i₀ := smallPrimaryLead (primary j)
-  let g := exponentOfCoordinates m (-(F.coefficient i₀))
-  let q : FlagArray m n b := formalClock D (ClockExpression.primary (primary := primary) j)
-  have hlead := smallPrimaryLead_spec (primary j)
-  have hi₀free : i₀ ∉ Set.range F.freeNode :=
-    (primary j).primary_logs i₀ (ne_of_gt hlead.1)
-  have hgpos : 0 < -g := by
-    obtain ⟨l, _, hpos, hzero⟩ := F.leading i₀ hi₀free
-    have hF := small_exponentOfCoordinates_pos_of_first_positive
-      (F.coefficient i₀) l hpos hzero
-    simpa [g, small_exponentOfCoordinates_neg] using hF
-  have hfloor := small_primaryClock_support_lower primary j
-  have hcoeff := small_primaryClock_leading_coeff primary j
-  have ha := small_primary_leading_unit (primary j) i₀ (ne_of_gt hlead.1)
-  have hunit := small_array_unit_of_leading_term q g _ hgpos hfloor hcoeff ha
-  exact ⟨hunit.1, hunit.2.1⟩
-
-private theorem small_primaryClock_hahn_lowest {r : ℕ}
-    (primary : Fin r → PrimaryCombination D) (j : Fin r) :
-    (formalClock D (ClockExpression.primary (primary := primary) j)).toHahnSeries.orderTop =
-        exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (primary j)))) ∧
-      IsUnit ((formalClock D (ClockExpression.primary (primary := primary) j)).toHahnSeries.leadingCoeff) := by
-  let P := primary j
-  let i₀ := smallPrimaryLead P
-  let g : Hilbert16.Retest.FlagExponent m := exponentOfCoordinates m (-(F.coefficient i₀))
-  let q : FlagArray m n b := formalClock D (ClockExpression.primary (primary := primary) j)
-  have hlead := smallPrimaryLead_spec P
-  have hcoeff := small_primaryClock_leading_coeff primary j
-  have haUnit := small_primary_leading_unit P i₀ (ne_of_gt hlead.1)
-  have hcoeffne : q.coeff g ≠ 0 := by
-    rw [hcoeff]
-    exact haUnit.ne_zero
-  have hgmem : g ∈ q.toHahnSeries.support := by
-    change q.coeff g ≠ 0
-    exact hcoeffne
-  have hqne : q.toHahnSeries ≠ 0 :=
-    HahnSeries.support_nonempty_iff.mp ⟨g, hgmem⟩
-  have horder : q.toHahnSeries.orderTop = g := by
-    apply HahnSeries.orderTop_eq_of_le hgmem
-    intro e he
-    exact small_primaryClock_support_lower primary j e he
-  have horder' : q.toHahnSeries.order = g := by
-    apply WithTop.coe_inj.mp
-    calc
-      (q.toHahnSeries.order : WithTop (Hilbert16.Retest.FlagExponent m)) =
-          q.toHahnSeries.orderTop := HahnSeries.order_eq_orderTop_of_ne_zero hqne
-      _ = (g : WithTop (Hilbert16.Retest.FlagExponent m)) := horder
-  have hcoeffH : q.toHahnSeries.coeff g = smallPrimaryClockTermGerm P i₀ := by
-    change q.coeff g = _
-    simpa [q, P, i₀, g] using hcoeff
-  have hleadingCoeff : q.toHahnSeries.leadingCoeff = smallPrimaryClockTermGerm P i₀ := by
-    rw [HahnSeries.leadingCoeff_eq, horder']
-    exact hcoeffH
-  constructor
-  · exact horder
-  · rw [hleadingCoeff]
-    exact haUnit
-
-private theorem small_primary_inverse_floor {r : ℕ}
-    (primary : Fin r → PrimaryCombination D) (j : Fin r) :
-    ∀ e ∈ Function.support
-        (Ring.inverse (formalClock D (ClockExpression.primary (primary := primary) j))).coeff,
-      exponentOfCoordinates m (F.coefficient (smallPrimaryLead (primary j))) ≤ e := by
-  let q : FlagArray m n b := formalClock D (ClockExpression.primary (primary := primary) j)
-  let qH := q.toHahnSeries
-  let v : FlagArray m n b := Ring.inverse q
-  let vH := v.toHahnSeries
-  have hqUnit : IsUnit q := (small_primary_clock_unit primary j).1
-  have hmul : qH * vH = 1 := by
-    have hmulA : q * v = 1 := Ring.mul_inverse_cancel q hqUnit
-    have hmulH := congrArg Hilbert16.Retest.CoefficientArray.toHahnSeries hmulA
-    simpa [qH, vH] using hmulH
-  have hvne : vH ≠ 0 := by
-    intro hvzero
-    rw [hvzero, mul_zero] at hmul
-    exact one_ne_zero hmul.symm
-  have hlow := small_primaryClock_hahn_lowest primary j
-  have hqOrder : qH.orderTop =
-      exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (primary j)))) := by
-    simpa [q, qH] using hlow.1
-  have hqLeadUnit : IsUnit qH.leadingCoeff := by
-    simpa [q, qH] using hlow.2
-  have hvLeadNe : vH.leadingCoeff ≠ 0 := HahnSeries.leadingCoeff_ne_zero.mpr hvne
-  have hprodLeadNe : qH.leadingCoeff * vH.leadingCoeff ≠ 0 := by
-    intro hz
-    have hzv : vH.leadingCoeff = 0 := by
-      calc
-        vH.leadingCoeff = 1 * vH.leadingCoeff := by simp
-        _ = (Ring.inverse qH.leadingCoeff * qH.leadingCoeff) * vH.leadingCoeff := by
-          rw [Ring.inverse_mul_cancel qH.leadingCoeff hqLeadUnit]
-        _ = Ring.inverse qH.leadingCoeff *
-            (qH.leadingCoeff * vH.leadingCoeff) := by ac_rfl
-        _ = 0 := by rw [hz, mul_zero]
-    exact hvLeadNe hzv
-  have hsumOrder : qH.orderTop + vH.orderTop = 0 := by
-    calc
-      qH.orderTop + vH.orderTop = (qH * vH).orderTop :=
-        (HahnSeries.orderTop_mul_of_ne_zero hprodLeadNe).symm
-      _ = (1 : HahnSeries (Hilbert16.Retest.FlagExponent m)
-          (ComplexOrdinaryGerm b)).orderTop := by rw [hmul]
-      _ = 0 := by simp
-  have hvOrderNeTop : vH.orderTop ≠ ⊤ := HahnSeries.orderTop_ne_top.mpr hvne
-  let eInv := vH.orderTop.untop hvOrderNeTop
-  have heInvOrder : (eInv : WithTop (Hilbert16.Retest.FlagExponent m)) = vH.orderTop :=
-    WithTop.coe_untop _ _
-  have heInvEq : eInv =
-      -exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (primary j)))) := by
-    have hsum :
-        (exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (primary j))) : Space m) :
-          WithTop (Hilbert16.Retest.FlagExponent m)) +
-          (eInv : WithTop (Hilbert16.Retest.FlagExponent m)) = 0 := by
-      simpa [hqOrder, heInvOrder] using hsumOrder
-    apply WithTop.coe_inj.mp at hsum
-    exact (eq_neg_iff_add_eq_zero).2 (by simpa [add_comm] using hsum)
-  have hshift : -exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (primary j)))) =
-      exponentOfCoordinates m (F.coefficient (smallPrimaryLead (primary j))) := by
-    rw [small_exponentOfCoordinates_neg]
-    simp
-  have heInvBase : eInv =
-      exponentOfCoordinates m (F.coefficient (smallPrimaryLead (primary j))) :=
-    heInvEq.trans (by rw [hshift])
-  intro e he
-  have hcoeffNe : vH.coeff e ≠ 0 := by
-    exact he
-  have htopLe : vH.orderTop ≤ (e : WithTop (Hilbert16.Retest.FlagExponent m)) :=
-    HahnSeries.orderTop_le_of_coeff_ne_zero hcoeffNe
-  have heInvLe : eInv ≤ e := by
-    apply WithTop.coe_le_coe.mp
-    simpa [heInvOrder] using htopLe
-  simpa [heInvBase] using heInvLe
-
 private theorem small_exponentOfCoordinates_zsmul (z : ℤ) (x : Space m) :
     exponentOfCoordinates m ((z : ℝ) • x) = z • exponentOfCoordinates m x := by
   cases z with
@@ -1227,50 +1051,6 @@ private theorem small_exponentOfCoordinates_zsmul (z : ℤ) (x : Space m) :
               rw [small_exponentOfCoordinates_nsmul]
         _ = (Int.negSucc n) • exponentOfCoordinates m x :=
               (negSucc_zsmul (exponentOfCoordinates m x) n).symm
-
-private theorem small_exponentCoordinates_add (x y : Space m) (j : Fin m) :
-    exponentCoordinates m (exponentOfCoordinates m x + exponentOfCoordinates m y) j =
-      x j + y j := by
-  rw [← small_exponentOfCoordinates_add, exponentCoordinates_ofCoordinates]
-  rfl
-
-private theorem small_exponentCoordinates_zsmul (z : ℤ) (x : Space m) (j : Fin m) :
-    exponentCoordinates m (z • exponentOfCoordinates m x) j = (z : ℝ) * x j := by
-  rw [← small_exponentOfCoordinates_zsmul, exponentCoordinates_ofCoordinates, Pi.smul_apply,
-    smul_eq_mul]
-
-private theorem small_nsmul_pos {g : Hilbert16.Retest.FlagExponent m} (hg : 0 < g) (n : ℕ)
-    (hn : 0 < n) : 0 < n • g := by
-  induction n with
-  | zero => exact absurd hn (Nat.not_lt_zero _)
-  | succ n ih =>
-      cases n with
-      | zero => simpa using hg
-      | succ n =>
-          rw [succ_nsmul]
-          exact add_pos (ih (Nat.succ_pos _)) hg
-
-private theorem small_zsmul_ne_zero {g : Hilbert16.Retest.FlagExponent m} (hg : 0 < g) {z : ℤ}
-    (hz : z ≠ 0) : z • g ≠ 0 := by
-  cases z with
-  | ofNat n =>
-      have hn : n ≠ 0 := by
-        intro hn0
-        apply hz
-        simp [hn0]
-      simpa [natCast_zsmul] using (small_nsmul_pos hg n (Nat.pos_of_ne_zero hn)).ne'
-  | negSucc n =>
-      rw [negSucc_zsmul]
-      exact (neg_ne_zero.mpr (small_nsmul_pos hg (n + 1) (Nat.succ_pos n)).ne')
-
-private theorem small_zsmul_injective {g : Hilbert16.Retest.FlagExponent m} (hg : 0 < g) :
-    Function.Injective (fun z : ℤ => z • g) := by
-  intro z1 z2 h
-  change z1 • g = z2 • g at h
-  have hzero : (z1 - z2) • g = 0 := by
-    rw [sub_zsmul, h, add_neg_cancel]
-  by_contra hne
-  exact small_zsmul_ne_zero hg (sub_ne_zero.mpr hne) hzero
 
 private theorem small_prefixLeftFinite_chargeSlices {α : Type*} :
     ∀ {m : ℕ} (i : Fin m) (I : Set α) (head : α → ℝ)
@@ -1779,10 +1559,6 @@ private theorem small_none_base_net :
     smallNetL μ = 0 ∧ smallNetW μ = 0 ∧ μ.slope = 0 ∧ μ.rate 0 = 0 := by
   intro μ
   simp [μ, mixedSeparatedMonomial, smallNetL, smallNetW, smallClockNet]
-
-private theorem small_numbering_injective :
-    Function.Injective (mixedSeparatedNumbering S (0 : ℝ)) :=
-  (Countable.exists_injective_nat (MixedSeparatedIndex S (0 : ℝ))).choose_spec
 
 private theorem small_jet_monomial {eN hN qN : ℕ}
     (layout : Space a ≃L[ℝ] MixedArguments eN hN qN) (word : List (Fin a))
@@ -2355,83 +2131,6 @@ private theorem small_geom_net_tie
   rw [hL, hW]
   exact hsumL.trans ((congrArg (exponentOfCoordinates m) hvec).trans hsumR.symm)
 
-private theorem small_geom_net_coord
-    (A : PrimitiveFlagMap (.mixed S C) D) (geom : MixedUnbalancedGeometry A 0)
-    (nL nW : ℤ) {t : Fin m} (ht : t ≤ geom.leadingNode 0) :
-    exponentCoordinates m
-        (nL • exponentOfCoordinates m
-            (-(F.coefficient (smallPrimaryLead (A.primary (geom.primaryIndex 0))))) +
-          nW • exponentOfCoordinates m
-            (-(F.coefficient (smallPrimaryLead (A.primary (geom.primaryIndex 1)))))) t = 0 := by
-  have htie := small_geom_net_tie A geom nL nW
-  have hFi : F.coefficient (geom.leadingNode 0) t = 0 := F.triangular _ _ ht
-  have hFk : F.coefficient geom.ratioNode t = 0 :=
-    F.triangular _ _ (le_trans ht (le_of_lt geom.leading_lt_ratio))
-  have hstep := congrFun (congrArg (exponentCoordinates m) htie) t
-  calc
-    exponentCoordinates m
-          (nL • exponentOfCoordinates m
-              (-(F.coefficient (smallPrimaryLead (A.primary (geom.primaryIndex 0))))) +
-            nW • exponentOfCoordinates m
-              (-(F.coefficient (smallPrimaryLead (A.primary (geom.primaryIndex 1)))))) t
-        = exponentCoordinates m
-            ((-(nL + nW)) • exponentOfCoordinates m (F.coefficient (geom.leadingNode 0)) +
-              nW • exponentOfCoordinates m (F.coefficient geom.ratioNode)) t := hstep
-    _ = exponentCoordinates m
-            ((-(nL + nW)) • exponentOfCoordinates m (F.coefficient (geom.leadingNode 0))) t +
-          exponentCoordinates m
-            (nW • exponentOfCoordinates m (F.coefficient geom.ratioNode)) t :=
-          small_coord_add _ _ t
-    _ = 0 := by
-        rw [small_coord_zsmul, small_coord_zsmul, exponentCoordinates_ofCoordinates,
-          exponentCoordinates_ofCoordinates, hFi, hFk]
-        simp
-
-private theorem small_slope_head_coord
-    (A : PrimitiveFlagMap (.mixed S C) D) (geom : MixedUnbalancedGeometry A 0)
-    (μ : MixedMonomial) {t : Fin m} (ht : t ≤ geom.leadingNode 0) :
-    let rL := geom.primaryIndex 0
-    let rW := geom.primaryIndex 1
-    let gL := exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (A.primary rL))))
-    let gW := exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (A.primary rW))))
-    exponentCoordinates m
-        (exponentOfCoordinates m (μ.rate 0 • (A.primary rL).coefficient) +
-          exponentOfCoordinates m (μ.rate 1 • (A.primary rW).coefficient) +
-          smallNetL μ • gL + smallNetW μ • gW) t =
-      μ.rate 0 * (A.primary rL).coefficient t := by
-  intro rL rW gL gW
-  set a := exponentOfCoordinates m (μ.rate 0 • (A.primary rL).coefficient)
-  set b := exponentOfCoordinates m (μ.rate 1 • (A.primary rW).coefficient)
-  set c := smallNetL μ • gL
-  set d := smallNetW μ • gW
-  have hassoc : ((a + b) + c) + d = (a + b) + (c + d) := add_assoc (a + b) c d
-  have hleft := congrFun (congrArg (exponentCoordinates m) hassoc) t
-  have hnet := small_geom_net_coord A geom (smallNetL μ) (smallNetW μ) ht
-  have hcd : exponentCoordinates m (c + d) t = 0 := by
-    simpa [c, d, gL, gW, rL, rW] using hnet
-  have ha : exponentCoordinates m a t =
-      μ.rate 0 * (A.primary rL).coefficient t := by
-    simpa [a, Pi.smul_apply, smul_eq_mul] using
-      congrFun (exponentCoordinates_ofCoordinates m
-        (μ.rate 0 • (A.primary rL).coefficient)) t
-  have hb0 : exponentCoordinates m b t = 0 := by
-    have hcoef : (A.primary rW).coefficient t = 0 :=
-      geom.leading_before 1 t (lt_of_le_of_lt ht geom.dominant_earlier)
-    simpa [b, Pi.smul_apply, smul_eq_mul, hcoef] using
-      congrFun (exponentCoordinates_ofCoordinates m
-        (μ.rate 1 • (A.primary rW).coefficient)) t
-  calc
-    exponentCoordinates m (((a + b) + c) + d) t
-        = exponentCoordinates m ((a + b) + (c + d)) t := hleft
-    _ = exponentCoordinates m (a + b) t + exponentCoordinates m (c + d) t :=
-          small_coord_add _ _ t
-    _ = (exponentCoordinates m a t + exponentCoordinates m b t) +
-          exponentCoordinates m (c + d) t := by
-        rw [small_coord_add]
-    _ = μ.rate 0 * (A.primary rL).coefficient t := by
-        rw [ha, hb0, hcd]
-        ring
-
 private theorem small_geom_closure_coord_vanish
     (A : PrimitiveFlagMap (.mixed S C) D) (geom : MixedUnbalancedGeometry A 0)
     {t : Fin m} (ht : t ≤ geom.leadingNode 0)
@@ -2466,44 +2165,6 @@ private theorem small_geom_closure_coord_vanish
       exact le_of_lt (lt_of_le_of_lt hs geom.dominant_earlier)
     simpa [iW] using
       small_clockCorrection_coord_vanish (A.primary) (geom.primaryIndex 1) hsW hu.1
-
-/-- At the leading node of the slow clock, and before it, only `rate₀ c_L` survives. -/
-private theorem small_slopeZero_coord_through
-    (A : PrimitiveFlagMap (.mixed S C) D) (geom : MixedUnbalancedGeometry A 0)
-    (μ : MixedMonomial) (hslope : μ.slope = 0)
-    {e : Hilbert16.Retest.FlagExponent m}
-    (he : e ∈ Function.support (mixedMonomialArray A μ).coeff)
-    {t : Fin m} (ht : t ≤ geom.leadingNode 0) :
-    exponentCoordinates m e t =
-      μ.rate 0 * (A.primary (geom.primaryIndex 0)).coefficient t := by
-  let rL := geom.primaryIndex 0
-  let rW := geom.primaryIndex 1
-  let gL := exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (A.primary rL))))
-  let gW := exponentOfCoordinates m (-(F.coefficient (smallPrimaryLead (A.primary rW))))
-  let EL := smallCorrectionAlphabet gL
-    (formalClock D (ClockExpression.primary (primary := A.primary) rL))
-  let EW := smallCorrectionAlphabet gW
-    (formalClock D (ClockExpression.primary (primary := A.primary) rW))
-  let head := exponentOfCoordinates m (μ.rate 0 • (A.primary rL).coefficient) +
-    exponentOfCoordinates m (μ.rate 1 • (A.primary rW).coefficient) +
-    smallNetL μ • gL + smallNetW μ • gW
-  have hsup : Function.support (mixedMonomialArray A μ).coeff ⊆
-      ({head} : Set (Hilbert16.Retest.FlagExponent m)) +
-        (AddSubmonoid.closure (EL ∪ EW) : Set (Hilbert16.Retest.FlagExponent m)) := by
-    simpa [rL, rW, gL, gW, EL, EW, head] using small_slopeZero_array_support A geom μ hslope
-  obtain ⟨s, hs, c, hc, hse⟩ := hsup he
-  have hs' : s = head := Set.mem_singleton_iff.mp hs
-  have hse' : exponentCoordinates m e t =
-      exponentCoordinates m s t + exponentCoordinates m c t := by
-    have h := small_coord_add s c t
-    exact (congrFun (congrArg (exponentCoordinates m) hse) t).symm.trans h
-  have hc0 : exponentCoordinates m c t = 0 := by
-    simpa [EL, EW, gL, gW, rL, rW] using small_geom_closure_coord_vanish A geom ht hc
-  have hs0 : exponentCoordinates m s t =
-      μ.rate 0 * (A.primary rL).coefficient t := by
-    have hhead := small_slope_head_coord A geom μ ht
-    simpa [head, rL, rW, gL, gW, hs'] using hhead
-  rw [hse', hc0, hs0, add_zero]
 
 private theorem small_nsmul_coord (n : ℕ) (g : Hilbert16.Retest.FlagExponent m) (j : Fin m) :
     exponentCoordinates m (n • g) j = (n : ℝ) * exponentCoordinates m g j := by
@@ -2599,26 +2260,6 @@ private theorem small_mainCost_nat (J : MixedSmallCostControl S)
   refine ⟨z.toNat, ?_⟩
   rw [hmain, hR, ← hz_nat]
 
-private theorem small_charge_le_finite (J : MixedSmallCostControl S) (N : ℝ) :
-    {ν : ℝ | (∃ T : OrderedMixedTree S, ν ∈ mixedMainCharges T.cost 0) ∧ ν ≤ N}.Finite := by
-  have hq : (0 : ℝ) < (mixedRateDenominator S : ℝ) := by
-    exact_mod_cast J.denominator_positive
-  refine (Finset.finite_toSet ((Finset.range (⌊(mixedRateDenominator S : ℝ) * N⌋₊ + 1)).image
-    (fun k : ℕ => (k : ℝ) / (mixedRateDenominator S : ℝ)))).subset ?_
-  rintro ν ⟨⟨T, hT⟩, hνN⟩
-  have hmain : ∃ j : Fin (T.eventCount + 1), mixedMainCost T.cost 0 j = ν := by
-    simpa [mixedMainCharges] using hT
-  obtain ⟨j, hj⟩ := hmain
-  obtain ⟨k, hk⟩ := small_mainCost_nat J T j
-  have hν : ν = (k : ℝ) / (mixedRateDenominator S : ℝ) := hj.symm.trans hk
-  rw [Finset.mem_coe, Finset.mem_image]
-  refine ⟨k, Finset.mem_range.mpr ?_, hν.symm⟩
-  have hmul : (k : ℝ) ≤ (mixedRateDenominator S : ℝ) * N := by
-    rw [hν] at hνN
-    have hmul' := (div_le_iff₀ hq).mp hνN
-    rwa [mul_comm] at hmul'
-  exact Nat.lt_succ_of_le (Nat.le_floor hmul)
-
 /-- A tree slope lies on the same denominator lattice as its intercept. -/
 private theorem small_slope_real (J : MixedSmallCostControl S)
     (T : OrderedMixedTree S) (g : Fin (T.eventCount + 1)) :
@@ -2672,12 +2313,6 @@ private theorem small_slope_excess (J : MixedSmallCostControl S)
     rw [hnat, Int.cast_sub]
     ring
   rw [hsplit, add_div]
-
-/-- The flag row of a leading clock node is lexicographically positive. -/
-private theorem small_lead_row_exponent_pos
-    (A : PrimitiveFlagMap (.mixed S C) D) (geom : MixedUnbalancedGeometry A 0) (j : Fin 2) :
-    0 < exponentOfCoordinates m (F.coefficient (geom.leadingNode j)) :=
-  small_dependent_exponent_pos (geom.leading_dependent j)
 
 /-- The flag row of the ratio node is lexicographically positive. -/
 private theorem small_ratio_row_exponent_pos

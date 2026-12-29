@@ -1,13 +1,6 @@
-import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Data.Fin.Tuple.Basic
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Holomorphic logarithms in the first band
 

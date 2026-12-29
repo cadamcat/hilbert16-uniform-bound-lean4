@@ -1,16 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.LiftedArgs
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.ThetaInnerPoint
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.LiftedArgs
 /-! # The lifted logarithm of a primary inner clock is its principal logarithm -/
 
 noncomputable section

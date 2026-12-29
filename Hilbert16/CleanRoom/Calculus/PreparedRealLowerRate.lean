@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedFreeRealRate
 /-! # Lower real rates from the separated values -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -28,8 +27,5 @@ theorem freeBoundary_gap_le_rate {Y W x f s : ℝ} (yOne : 1 ≤ Y)
   have enough := mul_le_mul_of_nonneg_left height yNonnegative
   have rate := mul_le_mul_of_nonneg_right yOne wNonnegative
   nlinarith only [enough, rate, nextSpeed, valueNonnegative]
-
-#print axioms leadingValue_half_le_speed
-#print axioms freeBoundary_gap_le_rate
 
 end Hilbert16.CleanRoom

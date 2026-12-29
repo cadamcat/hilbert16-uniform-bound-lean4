@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 /-!
 # Restriction of numerical packet bounds to smaller requests
 
@@ -633,8 +621,6 @@ theorem restrictBounds_sourceLossBounds {Tag : Type} {m n k : ℕ} {F : FlagSign
     NumericalSourceLossBounds (A.weaken hSO htS) (fun i => (E i).weaken hSQ)
       bound.toUniformPacketBounds bound.fixedSourceLossData eta K H :=
   restrictSourceLossBounds A hSO hSQ hcw hsil hback htS B loss
-
-#print axioms restrictBounds_sourceLossBounds
 
 section SourceIdentities
 

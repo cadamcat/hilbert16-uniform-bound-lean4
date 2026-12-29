@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 /-! # A numerical loss cut retaining a fixed source precision fraction -/
 
 noncomputable section

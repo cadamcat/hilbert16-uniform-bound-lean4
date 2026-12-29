@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.JetBoundDef
 import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.PacketCalculus.AmbientJetProducts
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-!
 # Sums of band approximations
 
@@ -31,10 +20,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
 private theorem support_add (x y : TailSeries C D i hi) :
     (x.add y).support = x.support ∪ y.support := rfl
-
-private theorem coef_fn_add (x y : TailSeries C D i hi) (a : ℝ) (sign : Bool) :
-    ((x.add y).coef a).fn sign =
-      liftedAdd ((x.coef a).fn sign) ((y.coef a).fn sign) := rfl
 
 private theorem terms_add (x y : TailSeries C D i hi) (c : ℝ) :
     (x.add y).terms c = x.terms c ∪ y.terms c := by

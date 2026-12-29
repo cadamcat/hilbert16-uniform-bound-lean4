@@ -4,42 +4,7 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowingThreshold
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReadingCleaned
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-! # The members' transition data in a reply
 
 In a reply of the analytic rule the members are estimated on the list's family at their common demand
@@ -54,7 +19,6 @@ family past that distance, label growth of the members, side weights over the ra
 positive members and the fit of the coefficients (`PositiveAnalytic.replyTransitionInputs_of_reading`).
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–158,245–313,494–537,616–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -80,10 +44,6 @@ theorem memberDemand_transitions {t : TransitionRequest m} (ht : t ∈ S.transit
     (ht' : t' ∈ memberTransitions A t) : t' ∈ (memberDemand H Q S).transitions :=
   List.mem_append_right _ (List.mem_flatMap.mpr ⟨t, ht, ht'⟩)
 
-/-- The demand of the frame and the members has only words up to the output's longest. -/
-theorem memberDemand_words_le : ∀ w ∈ (memberDemand H Q S).derivatives, w.length ≤ S.derivatives.sup List.length :=
-  fun _ hw => OrdinaryPacketPackages.mem_wordsUpTo.mp hw
-
 end Demands
 
 section Output
@@ -104,63 +64,6 @@ abbrev markedBounds (e : Fin s) :
     DifferentiatedPacketBounds (memberFamily H Af S) (fun i => markedMember J h₀ hm marks backgrounds i e) :=
   (retagJoint (fun i => (frameEvaluation J h₀ i).terminalLift) marks backgrounds
     (analyticJointEstimates_of_frameEstimates J h₀ hm cutoffs)).member e
-
-/-- **The members' transition data in a reply, from a reading.** The members' transition data which the output's
-bounds ask (`exists_output_differentiatedBounds_of_frame`) hold given
-* a reading of the members from the backstep of the list, whose cuts lie at least `D₀ ≥ 0` before the members' cuts;
-* below the last band, the cleaned transition of every member on the reading family at the points at least `D₀` past
-  its cuts, at the members' own cuts in the reply;
-* label growth of the members at a request `L` containing their demand and asking its words, and side weights at least
-  four times the growth constant over the rate of the list;
-* at the last band, positive members and the room of the demand fitting the coefficients of their canonical children.
-The zero children and the canonical children of the member prefixes are demanded by the need. -/
-theorem replyTransitionInputs_of_reading {β : ℝ}
-    (reading : MemberReading H (memberFamily H Af S) (markedMember J h₀ hm marks backgrounds) β
-      (S.derivatives.sup List.length))
-    {D₀ : ℝ} (hD : 0 ≤ D₀) (hβ : Q.backstep ≤ β) (hcut : Q.backstep + D₀ ≤ β + reading.request.backstep)
-    (past : ∀ t (ht : t ∈ S.transitions), t.band.val + 1 < m → ∀ e, ∃ (K : ℝ) (Hx : RateThreshold m), 0 ≤ K ∧
-      (∀ c ∈ Hx.comparisons, ∃ u ∈ reading.family.threshold.comparisons, c.1 = u.1) ∧
-      ∀ i, ∀ z ∈ (reading.family.test i).admittedRegion Hx t.sign t.band .fringe,
-        (reading.family.test i).workingAnchor - reading.request.backstep + D₀ ≤ z.re →
-        ∀ word ∈ reading.request.derivatives,
-          ‖transitionRemainderJet (reading.evaluation i e) ⟨t.sign, t.band, 0, memberBudget A t⟩
-              (((markedBounds H Af S J h₀ hm cutoffs marks backgrounds e).transition _
-                (memberDemand_transitions H Q S ht (zero_mem_memberTransitions t))).truncation.terms.filter
-                  (0 ≤ ·)) word z‖ ≤
-            K * Real.exp (-(memberBudget A t) *
-              (((reading.family.test i).geometry.determination t.sign t.band).scale t.band z).re))
-    {L : PacketRequest m n k b} {Kg : ℝ} (hL : (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H) S).Refines L)
-    (G : ∀ e, PacketLabelGrowth (memberFamily H Af S) (fun i => markedMember J h₀ hm marks backgrounds i e) L Kg)
-    (hKg : 0 ≤ Kg) (wordsL : (memberDemand H Q S).derivatives ⊆ L.derivatives)
-    (side : ∀ i, 4 * Kg ≤ listSideRate H (outputTerms H rm) ((childDemand H Q S).derivatives.sup List.length)
-      S.transitions * ((memberFamily H Af S).test i).geometry.sideWeight)
-    (positive : ∀ t ∈ S.transitions, t.band.val + 1 = m → ∀ e, (A.core e).tree.array.IsPositive)
-    (fits : ∀ t ∈ S.transitions, t.band.val + 1 = m → ∀ e, ∀ α ∈ sourcePrefixes A t.sign t.band.castSucc t.prefixValues,
-      ∀ c ∈ (sourcePrefixTruncation (A.core e).tree t.sign t.band α (memberBudget A t)).terms,
-      ∀ hc : (PacketLabel.child t.band α c).1 = Fin.last m,
-        closure (memberDemand H Q S).ordinary.larger ⊆
-          ((A.core e).coefficient t.sign ((PacketLabel.child t.band α c).terminalExponent hc)).domain) :
-    MemberTransitionInputs ((memberFamily H Af S).weaken (childDemand_refines H Q S) rfl)
-      (fun e i => (markedMember J h₀ hm marks backgrounds i e).weaken (childDemand_refines H Q S)) H (outputTerms H rm)
-      S.transitions := by
-  have mem : ∀ t ∈ S.transitions, ∀ ν ∈ sourcePrefixes A t.sign t.band.castSucc t.prefixValues,
-      (⟨t.sign, t.band, ν, memberBudget A t⟩ : TransitionRequest m) ∈ memberTransitions A t :=
-    fun _ _ ν hν => List.mem_map.mpr ⟨ν, Finset.mem_toList.mpr hν, rfl⟩
-  refine memberTransitionInputs_of_bounds (memberFamily H Af S) (fun e i => markedMember J h₀ hm marks backgrounds i e)
-    (markedBounds H Af S J h₀ hm cutoffs marks backgrounds) (childDemand_refines H Q S) rfl H (outputTerms H rm)
-    S.transitions (fun _ _ _ hc => outputTerms_lt H rm hc)
-    (fun _ ht _ ht' => memberDemand_transitions H Q S ht ht') (childDemand_words H Q S)
-    (fun t ht e i ν hν z hz => memberRequest_zeroChildDemand_admitted (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H)
-      (PacketRequest.refines_refl _) (memberFamily H Af S) ht (mem t ht ν hν) e _ i z hz)
-    (fun t ht hj e => ?_) G hKg wordsL (Hd := ⟨[]⟩) (fun _ h => by simp at h)
-    (fun t ht _ e i α hα c hc z hz => memberRequest_childDemand_admitted (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H) hL
-      (memberFamily H Af S) ht (mem t ht α hα) e _ i c hc z hz)
-    side positive fits
-  obtain ⟨K, Hx, hK, hx, hpast⟩ := past t ht hj e
-  obtain ⟨Hc, hc, hcl⟩ := reading.cleanedTransition_of_bounds e (markedBounds H Af S J h₀ hm cutoffs marks backgrounds e)
-    hj (memberDemand_transitions H Q S ht (zero_mem_memberTransitions t)) hD hβ hcut (memberDemand_words_le H Q S) hx
-    hpast
-  exact ⟨K, Hc, hK, hc, hcl⟩
 
 end Output
 
@@ -433,21 +336,3 @@ def analyticContourLimits (shape : ∀ e P Q, P.SameGrowthShape Q → G e P = G 
 end Controls
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.outputTerms_lt
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberDemand_transitions
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberDemand_words_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.replyTransitionInputs_of_reading
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberGrowthConstant_nonneg
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticListGrowth_shape
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticListGrowth_eq_of_places
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticSideWeight_shape
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberGrowthConstant_le_of_sideWeight
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticBandCeiling_le
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cleanupBudget_le_bound
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cleanupCeiling_positive
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cleanupRateRoom_of_bandCeiling
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticContourLimits
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.terminalMemberChild_fits
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.markedMember_transition_terms
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.markedMembers_labelGrowth

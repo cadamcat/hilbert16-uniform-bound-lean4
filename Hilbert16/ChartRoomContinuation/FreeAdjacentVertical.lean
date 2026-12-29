@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartClock
 import Hilbert16.ChartRoomContinuation.ChartVerticalNode
-import Hilbert16.ChartRoomContinuation.FixedCapVertical
 import Hilbert16.ChartRoomContinuation.FreeGapJets
-import Hilbert16.FlagPaths.CapBound
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.EntireCapDefs
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.VertCalc
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
+import Hilbert16.ChartRoomContinuation.ChartClock
+import Hilbert16.ChartRoomContinuation.FixedCapVertical
 /-! # Vertical jets of a gap between consecutive free chart nodes -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -159,7 +134,5 @@ theorem interpolatedPath_free_free_gap_vertical {N : ℕ} (hN : 2 ≤ N)
     rw [value]
     have openU : IsOpen U := isOpen_Ioo
     simpa only [one_mul, plog, pow_zero, mul_one] using jets.congr openU formula
-
-#print axioms interpolatedPath_free_free_gap_vertical
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

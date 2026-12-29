@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ReferenceCoverage
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.PolynomialRealFunction
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.RealPolynomialField
+import Hilbert16.RawPacketCovers.LiteralCover
 /-! # Literal polynomial packets retaining their construction -/
 
 noncomputable section
@@ -100,16 +80,5 @@ def literalPolynomialRecipe {Tag : Type} {m n k s : ℕ}
     free_domain := packet.free_domain
   }
   exact ⟨Qlit, operation.recipe (fun i => (leaf i).field) input_core input_data hreal⟩
-/-- The literal polynomial recipe on the given fields. -/
-theorem exists_literalPolynomial_recipe {Tag : Type} {m n k s : ℕ}
-    {F : FlagSignature m k} {b : Space n}
-    (coordinates : RealFlagCoordinates F n b)
-    (context : RealPacketField Tag F n b)
-    (context_flag : FieldFlagIdentity context coordinates)
-    (leaf : Fin s → LiteralPacketOn coordinates context)
-    (p : PacketPolynomial s) (hp : polynomialIsReal p) :
-    Nonempty (Σ Q : LiteralPacketOn coordinates context,
-      RealPolynomialRecipe context (fun i => (leaf i).field) p Q.field) :=
-  ⟨literalPolynomialRecipe coordinates context context_flag leaf p hp⟩
 
 end Hilbert16.TerminalModels.TerminalRecipe

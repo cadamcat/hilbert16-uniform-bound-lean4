@@ -1,24 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.OuterTaylorTensors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.FlagAtlas
 import Hilbert16.CleanRoom.Calculus.OrderCeilings
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Definitions of the service of the frame
 
 The definitions of `Hilbert16.CleanRoom.Calculus.ChartFrame` which the law of a list reads: the strip tests, the trials
@@ -28,7 +15,6 @@ a list can be named there. The theorems about them stay in `Hilbert16.CleanRoom.
 here (`StripTests.SlowAfter.reindex`) is read by the selected trials (`FrameTrials.reindex`).
 Source: `04-calculus.tex:46–77,95–127,223–241,663–694,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -309,25 +295,6 @@ theorem withBackstep_own (W : PacketRequest m n k b) : W.withBackstep W.backstep
 theorem sameBeforeCeiling_withBackstep (W : PacketRequest m n k b) (back : ℝ) (longer : W.backstep ≤ back) :
     W.SameBeforeCeiling (W.withBackstep back longer) :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-/-- The service of the frame of a request serves it at every backstep at least its own with one lead. -/
-theorem ServesFrameAt.backsteps {C : PacketCore Tag F n b} {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag}
-    {order : ℕ} {power : ℝ} {W : PacketRequest m n k b} (h : ServesFrameAt C mark order power W) :
-    ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (back : ℝ) (longer : W.backstep ≤ back),
-      ∃ (near : Set (ComplexSpace n)) (side : ℝ) (jets : ℕ), IsOpen near ∧ complexify b ∈ near ∧
-        ServesTrialsAt C mark order power near jets (W.withBackstep back longer) side lead := by
-  obtain ⟨lead, lead0, serve⟩ := h
-  exact ⟨lead, lead0, fun back longer => serve _ (sameBeforeCeiling_withBackstep W back longer) fun _ => le_rfl⟩
-
-/-- The service of the frame of a request serves the request itself. -/
-theorem ServesFrameAt.self {C : PacketCore Tag F n b} {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag}
-    {order : ℕ} {power : ℝ} {W : PacketRequest m n k b} (h : ServesFrameAt C mark order power W) :
-    ∃ (lead : ℝ) (near : Set (ComplexSpace n)) (side : ℝ) (jets : ℕ), 0 ≤ lead ∧ IsOpen near ∧ complexify b ∈ near ∧
-      ServesTrialsAt C mark order power near jets W side lead := by
-  obtain ⟨lead, lead0, serve⟩ := h
-  obtain ⟨near, side, jets, opened, contains, families⟩ :=
-    serve W (PacketRequest.SameBeforeCeiling.refl W) fun _ => le_rfl
-  exact ⟨lead, near, side, jets, lead0, opened, contains, families⟩
 
 /-- The service of the frame: for each bound of the orders one positive ceiling of the angles is fixed, and every
 request with orders at most the bound and angles below the ceiling is served. -/

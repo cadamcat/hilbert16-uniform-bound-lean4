@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The angular cosine at the sides of a family of geometries is small against the rate
 
@@ -26,17 +22,9 @@ variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 private theorem ec_atHeight_re (sign : Bool) (u v : ℝ) : (atHeight sign u v).re = u := by
   simp [atHeight]
 
-private theorem ec_atHeight_im (sign : Bool) (u v : ℝ) :
-    (atHeight sign u v).im = lateralSign sign * v := by
-  simp [atHeight]
-
 private theorem ec_signedHeight_atHeight (sign : Bool) (u v : ℝ) :
     signedHeight sign (atHeight sign u v) = v := by
   cases sign <;> simp [signedHeight, atHeight, lateralSign]
-
-private theorem ec_atHeight_signedHeight (sign : Bool) (z : ℂ) :
-    atHeight sign z.re (signedHeight sign z) = z := by
-  cases sign <;> apply Complex.ext <;> simp [signedHeight, atHeight, lateralSign]
 
 private theorem ec_atHeight_mem_band_iff {sign : Bool} (room : BandRoom sign) (u v : ℝ) :
     atHeight sign u v ∈ room.domain ↔

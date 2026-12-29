@@ -1,22 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawRateBounds
 /-! # A list reply read with all comparisons of the family
 
@@ -24,7 +8,6 @@ The rate and gap inequalities of a controlled family suffice for the joint estim
 member. The reply is then read on the family with its full list of comparisons.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -87,56 +70,6 @@ def ListReplyWithPrecision (W : ListRequest m n k v b) (A : ControlledPacketTest
           (packetRealSourcePath (A.test i)) (Good (seed e i).lift) u →
         SafeColumn (J.evaluation e i) (J.bounds e).threshold (J.bounds e).constant u
 
-theorem ListReplyWithPrecision.reply {W : ListRequest m n k v b}
-    {A : ControlledPacketTests F b W.controls ι} {L : Fin v → FrameAtom C}
-    {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    {source join : Fin v → ℝ}
-    (precise : ListReplyWithPrecision W A L cuts seed G Good source join) :
-    ListReply W A L cuts seed G Good := by
-  obtain ⟨J, _, reply⟩ := precise
-  exact ⟨J, reply⟩
-
-/-- An ordinary reply already pays the zero lower bounds. -/
-theorem ListReply.withZeroPrecision {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {growths : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (reply : ListReply W A L cuts seed growths Good) :
-    ListReplyWithPrecision W A L cuts seed growths Good (fun _ => 0) (fun _ => 0) := by
-  obtain ⟨J, reads⟩ := reply
-  exact ⟨J, fun e => ⟨(J.bounds e).sourcePrecision_positive.le, (J.bounds e).joinPrecision_positive.le⟩, reads⟩
-
-/-- A fixed list answer with precision on the given controlled family. -/
-def ListAnswers.ReplyWithPrecisionOn {V : ServedChart C} {growths : Fin v → PacketRequest m n k b → ℝ}
-    (S : ListAnswers V L growths) (a : S.Answer) (A : ControlledPacketTests F b (S.working a).controls ι)
-    (source join : Fin v → ℝ) : Prop :=
-  ∀ {u : ℕ} (index : Fin (u + 1) → Fin v) (on : S.On a (range index))
-    (seed : ∀ e i, PacketFlagEvaluation (L (index e)).core ((A.withItems ((S.working a).items (index e))).test i)),
-      (∀ e e' i, (seed e i).lift = (seed e' i).lift) → ∀ δ : ℝ, 0 < δ →
-      ListReplyWithPrecision ((S.working a).select index) A (fun e => L (index e))
-        (fun e => S.cuts a (index e) (S.on_subset a _ _ (singleton_subset_iff.mpr (mem_range_self e)) on))
-        seed (fun e => growths (index e)) (fun _ => (S.good a).sets δ) (fun e => source (index e)) (fun e => join (index e))
-
-/-- A list reply on the rate and gap inequalities of a family is a list reply on the family.
-Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
-theorem ListReplyWithPrecision.of_rates {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {growths : Fin v → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    {source join : Fin v → ℝ}
-    (reply : ListReplyWithPrecision W (rateGapInput A G rates growth) L cuts seed growths Good source join) :
-    ListReplyWithPrecision W A L cuts seed growths Good source join := by
-  obtain ⟨J, precision, lift, cutoff, chosen, background, grows, far, numerical, ready, columns⟩ := reply
-  have target {i : ι} {z : ℂ} (h : ForwardTarget A
-      ⟨(rateGapInput A G rates growth).threshold.comparisons ++ far.comparisons⟩ i z) :
-      ForwardTarget (rateGapInput A G rates growth) far i z := by
-    obtain ⟨base, late⟩ := (RateThreshold.ready_append (rateGapInput A G rates growth).threshold far).mp h.2.2
-    exact ⟨h.1, RateThreshold.Ready.rateReady base, late⟩
-  exact ⟨namedEstimates J, precision, lift, cutoff, chosen, background,
-    fun e Q small => namedGrowth (A := A.withItems (W.items e)) (G := G) (rates := rates) (growth := growth)
-      (grows e Q small), ⟨(rateGapInput A G rates growth).threshold.comparisons ++ far.comparisons⟩,
-    rates_append numerical, fun i z h => ready i z (target h), fun e i u after h good => columns e i u after (target h) good⟩
-
 /-- A list reply on the rate and gap inequalities of a family is a list reply on the family.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,407–429`. -/
 theorem ListReply.of_rates {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
@@ -154,8 +87,5 @@ theorem ListReply.of_rates {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
     fun e Q small => namedGrowth (A := A.withItems (W.items e)) (G := G) (rates := rates) (growth := growth)
       (grows e Q small), ⟨(rateGapInput A G rates growth).threshold.comparisons ++ far.comparisons⟩,
     rates_append numerical, fun i z h => ready i z (target h), fun e i u after h good => columns e i u after (target h) good⟩
-
-#print axioms ListReplyWithPrecision.of_rates
-#print axioms ListReply.of_rates
 
 end Hilbert16.CleanRoom.JointGrowth

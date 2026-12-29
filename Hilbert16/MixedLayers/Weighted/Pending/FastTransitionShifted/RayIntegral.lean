@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-!
 # The fundamental theorem of calculus along a ray of a disk

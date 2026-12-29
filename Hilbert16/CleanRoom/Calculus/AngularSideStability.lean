@@ -1,9 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.PackageProofs.BackgroundSensitivity.ExponentialDifference
 /-! # The angular barrier under a finite background perturbation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -114,38 +112,5 @@ theorem angularBarrier_difference_le (reference : BandDetermination P) (actual :
       (norm_sub_le _ _).trans
         (add_le_add ((norm_sub_le _ _).trans (add_le_add (scale_le band le_rfl) tail_le)) buffer_le)
     _ = _ := by dsimp only [later]; ring
-
-/-- A remaining reference margin transfers once its size pays the
-barrier change at that column. See `02-flags.tex:692–697,745–774`. -/
-theorem angularBarrier_nonneg_of_margin (reference : BandDetermination P) (actual : BandDetermination Q)
-    (band : Fin m) (z : ℂ) {A K δ : ℝ}
-    (close : ‖actual.barrier band A K z - reference.barrier band A K z‖ ≤ δ)
-    (margin : δ ≤ (reference.barrier band A K z).re) : 0 ≤ (actual.barrier band A K z).re := by
-  have h := (Complex.abs_re_le_norm _).trans close
-  rw [Complex.sub_re] at h
-  linarith [(abs_le.mp h).1]
-
-/-- A logarithm perturbation paid by half the good-contour margin leaves
-the actual cosine positive on the reference contour. See
-`02-flags.tex:581–592,745–774`. -/
-theorem angularGoodCosine_ge_of_log_close {reference actual : ℂ} {ε speed : ℝ}
-    (good : Real.cos reference.im = ε / speed)
-    (close : ‖actual - reference‖ ≤ (ε / 2) / speed) :
-    (ε / 2) / speed ≤ Real.cos actual.im := by
-  have phase : |actual.im - reference.im| ≤ ‖actual - reference‖ := by
-    rw [← Complex.sub_im]
-    exact Complex.abs_im_le_norm _
-  have cosine := (Real.abs_cos_sub_cos_le actual.im reference.im).trans (phase.trans close)
-  have half : (ε / 2) / speed = (ε / speed) / 2 := by
-    simp only [div_eq_mul_inv]
-    ring
-  rw [good, half] at cosine
-  rw [half]
-  linarith [(abs_le.mp cosine).1]
-
-#print axioms angularBuffer_difference_le
-#print axioms angularBarrier_difference_le
-#print axioms angularBarrier_nonneg_of_margin
-#print axioms angularGoodCosine_ge_of_log_close
 
 end Hilbert16.CleanRoom

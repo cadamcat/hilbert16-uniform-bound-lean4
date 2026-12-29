@@ -1,74 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.ListedRecuts
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PreparedShortWindows
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedFrameAnswers
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
-import Hilbert16.CleanRoom.Tools.JointLawAppendRequests
-import Hilbert16.CleanRoom.Tools.JointLawFreeRecut
-import Hilbert16.CleanRoom.Tools.JointLawFreeRecutData
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutLaw
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutResponse
-import Hilbert16.CleanRoom.Tools.JointLawListRecut
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
-import Hilbert16.CleanRoom.Tools.JointLawRecutAllPlanCoherence
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
-import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
+import Hilbert16.CleanRoom.Calculus.ListedRecuts
+import Hilbert16.CleanRoom.Calculus.PreparedShortWindows
+import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
 /-! # The later word premise of a reserved list -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -213,126 +150,6 @@ theorem ListAnswers.ShortWindows.withPreparedReply {S : ListAnswers V L G} (shor
       (ControlledPacketTests.InAngularRooms.of_refines fit (fun _ => rfl) angular)
       (CarriedFamily.weaken carried fit (fun _ => rfl)) seed lifts δ positive
 
-set_option maxHeartbeats 1000000 in
-/-- Smaller chart rooms retain the chosen answer's reserve and read the
-same working tests. Source: `04-calculus.tex:42–77,223–241,623–652`. -/
-def PreparedListAnswers.recut (S : PreparedListAnswers V L G LaterWords) {U : Set (Space n)} {X : Set (Space k)} (context : Inside C U X)
-    (inside : ∀ e, Inside (L e).core U X) (nonempty : X.Nonempty) :
-    PreparedListAnswers (V.recut context) (fun e => recutAtom (L e) context (inside e)) G LaterWords where
-  Answer := { a : S.Answer // ∀ e, S.On a {e} → ∀ t : Space n,
-    (fun j => (t j : ℂ)) ∈ (S.working a).controls.ordinary.larger → t ∈ U }
-  working a := S.working a.1
-  On a := S.On a.1
-  on_subset a := S.on_subset a.1
-  cuts a e on := (S.cuts a.1 e on).product (productOfInside (inside e) nonempty)
-  cuts_canonical a e on := S.cuts_canonical a.1 e on
-  ordinary a := a.2
-  fits a := S.fits a.1
-  initial R := by
-    obtain ⟨O, small, large, real⟩ := exists_roomInside context.1 context.2.1 R.ordinary
-    obtain ⟨ceiling, positive, serveAll⟩ := S.initial (R.withRoom O)
-    refine ⟨ceiling, positive, fun Rw alikeW => ?_⟩
-    obtain ⟨room, opened, center, bound, W₀, serve⟩ := serveAll (Rw.withRoom O) (alikeW.withRoom O)
-    refine ⟨room, opened, center, bound, W₀, fun R' words below => ?_⟩
-    obtain ⟨a, W, on, same, later, joins, wide⟩ := serve (R'.withRoom O) (words.withRoom O) below
-    have alike : R.SameItems R' := alikeW.trans words.sameItems
-    have first : LaterRequestExtension R' (R'.withRoom O) :=
-      later_withRoom R' (alike.ordinary.symm ▸ small) (alike.ordinary.symm ▸ large)
-    refine ⟨⟨a, fun e _ t here => real t ((refines_iff.mp later.1).1.larger ?_)⟩, W, on, same,
-      laterRequestExtension_trans first later, joins, wide⟩
-    rw [← same e]
-    exact here
-  later a P R some on extension words := by
-    obtain ⟨a', on', paid, joins, room⟩ := S.later a.1 P R some on extension words
-    obtain ⟨e, he⟩ := some
-    have small := (refines_iff.mp (paid e he).1.refines).1.larger
-    have old := (refines_iff.mp (extension e he).1).1.larger
-    exact ⟨⟨a', fun _ _ t here => a.2 e (S.on_subset a.1 _ _ (singleton_subset_iff.mpr he) on) t (old (small here))⟩,
-      on', paid, joins, room⟩
-  later_bounded a P some on joinless R₀ T := by
-    obtain ⟨bound, serve⟩ := S.later_bounded a.1 P some on joinless R₀ T
-    refine ⟨bound, fun R joinsR same jetR taylorR extension => ?_⟩
-    obtain ⟨a', on', paid, joins, room, jet, taylor⟩ := serve R joinsR same jetR taylorR extension
-    obtain ⟨e, he⟩ := some
-    have small := (refines_iff.mp (paid e he).1.refines).1.larger
-    have old := (refines_iff.mp (extension e he).1).1.larger
-    exact ⟨⟨a', fun _ _ t here => a.2 e (S.on_subset a.1 _ _ (singleton_subset_iff.mpr he) on) t (old (small here))⟩,
-      on', paid, joins, room, jet, taylor⟩
-  good a := S.good a.1
-  reserve a := S.reserve a.1
-  reserve_nonnegative a := S.reserve_nonnegative a.1
-  reply a u index on ι reference angular carried seed marks δ hδ := by
-    let room (e : Fin v) : ProductRoom (L e).core := productOfInside (inside e) nonempty
-    have result := S.reply a.1 index on ι reference angular
-      ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩
-      (fun e i => (room (index e)).ofFlagEval (seed e i)) marks δ hδ
-    exact result.product (productOfInside context nonempty) (fun e => room (index e)) fun _ => rfl
-
-/-- At a retained answer on a smaller chart the literal reading of an
-admitted family is the literal reading of the original answer. -/
-theorem PreparedListAnswers.recut_reading_eq (S : PreparedListAnswers V L G LaterWords)
-    {U : Set (Space n)} {X : Set (Space k)} (context : Inside C U X)
-    (inside : ∀ e, Inside (L e).core U X) (nonempty : X.Nonempty)
-    (a : (S.recut context inside nonempty).Answer)
-    (reference : ControlledPacketTests F b
-      (replyReferenceRequest (S.working a.1).controls (S.reserve a.1) (S.reserve_nonnegative a.1)) ι) :
-    reference.weaken
-      (refines_replyReference ((S.recut context inside nonempty).working a).controls
-        ((S.recut context inside nonempty).reserve_nonnegative a)) rfl =
-    reference.weaken (refines_replyReference (S.working a.1).controls (S.reserve_nonnegative a.1)) rfl :=
-  rfl
-
-/-- The same short sweep windows certify the literal reading on a real
-product recut. -/
-theorem PreparedListAnswers.ShortWindows.recut {S : PreparedListAnswers V L G LaterWords} (short : S.ShortWindows)
-    {U : Set (Space n)} {X : Set (Space k)} (context : Inside C U X)
-    (inside : ∀ e, Inside (L e).core U X) (nonempty : X.Nonempty) :
-    (S.recut context inside nonempty).ShortWindows where
-  fits a := short.fits a.1
-  orders a := short.orders a.1
-  reply a _ index on ι reference angular carried seed marks δ positive := by
-    let room (e : Fin v) : ProductRoom (L e).core := productOfInside (inside e) nonempty
-    have old := short.reply a.1 index on ι reference angular
-      ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩
-      (fun e i => (room (index e)).ofFlagEval (seed e i)) marks δ positive
-    exact old.product (productOfInside context nonempty) (fun e => room (index e)) fun _ => rfl
-
-/-- Changing the context core within one frame keeps each selected admission
-and the literal reading of its reply. Source: `03-separation.tex:91–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,95–134,223–241`. -/
-def preparedListAnswers_sameFrame {D : PacketCore Tag F n b} (h : Series.SameFrame C D) {V : ServedChart C} {L : Fin v → FrameAtom C}
-    {G : Fin v → PacketRequest m n k b → ℝ} (S : PreparedListAnswers V L G LaterWords) :
-    PreparedListAnswers (h.chart V) (fun e => h.atom (L e)) G LaterWords where
-  Answer := S.Answer
-  working := S.working
-  On := S.On
-  on_subset := S.on_subset
-  cuts := S.cuts
-  cuts_canonical := S.cuts_canonical
-  ordinary := S.ordinary
-  fits := S.fits
-  initial := S.initial
-  later := S.later
-  later_bounded := S.later_bounded
-  good := S.good
-  reserve := S.reserve
-  reserve_nonnegative := S.reserve_nonnegative
-  reply := fun a {_} index on ι reference rooms carried seed lifts δ hδ =>
-    h.listReply (S.reply a index on ι reference rooms
-      ((ServedChart.carrier_carries V).mpr (h.carries ((ServedChart.carrier_carries (h.chart V)).mp carried))) seed lifts
-      δ hδ)
-
-/-- The original admitted family and the short sweep windows survive a
-change of context within one frame. -/
-theorem preparedListAnswers_sameFrame_shortWindows {D : PacketCore Tag F n b} (h : Series.SameFrame C D)
-    {S : PreparedListAnswers V L G LaterWords} (short : S.ShortWindows) :
-    (preparedListAnswers_sameFrame h S).ShortWindows where
-  fits := short.fits
-  orders := short.orders
-  reply a _ index on ι reference rooms carried seed lifts δ hδ :=
-    (short.reply a index on ι reference rooms
-      ((ServedChart.carrier_carries V).mpr (h.carries ((ServedChart.carrier_carries (h.chart V)).mp carried)))
-      seed lifts δ hδ).onFrame h
-
 section Records
 
 variable {s : ℕ} {Y : Fin s → FrameAtom C}
@@ -397,37 +214,10 @@ def PreparedListed (C : PacketCore Tag F n b) (X : Fin t → PacketCore Tag F n 
 
 variable {LaterWords}
 
-theorem PreparedListedLaw.of_unreserved (old : SweptListedLaw C Y) : PreparedListedLaw LaterWords C Y := by
-  obtain ⟨V, near, order, law, _, regime, head, growth, shape, answer, short⟩ := old
-  exact ⟨V, (fun _ => near), order,
-    ⟨PreparedRoomServices.of_fixed law.service, law.background_marks, law.marks, law.reads, law.coherent,
-      ⟨growth, shape, ListAnswers.withPreparedReply LaterWords answer,
-        ListAnswers.ShortWindows.withPreparedReply (LaterWords := LaterWords) short⟩,
-      law.inside, law.zero_pruned⟩,
-    regime, head⟩
-
-theorem PreparedRecorded.law {X : Fin t → PacketCore Tag F n b} (h : PreparedRecorded LaterWords C X) :
-    ∃ (u : ℕ) (Y : Fin u → FrameAtom C) (index : Fin t → Fin u),
-      (∀ e, (Y (index e)).core = X e) ∧ (∀ e, C.realDomain ⊆ (Y e).core.realDomain) ∧ PreparedListedLaw LaterWords C Y := by
-  obtain ⟨u, Y, index, same, room, listed, _, _⟩ := h
-  exact ⟨u, Y, index, same, room, listed⟩
-
 theorem PreparedRecorded.listed {X : Fin t → PacketCore Tag F n b} (h : PreparedRecorded LaterWords C X) :
     PreparedListed C X := by
   obtain ⟨u, Y, index, same, room, _, _, joint⟩ := h
   exact ⟨u, Y, index, same, room, joint⟩
-
-theorem PreparedRecorded.select {X : Fin t → PacketCore Tag F n b} (h : PreparedRecorded LaterWords C X)
-    (index : Fin s → Fin t) : PreparedRecorded LaterWords C (X ∘ index) := by
-  obtain ⟨u, Y, before, same, room, listed, recuts, joint⟩ := h
-  exact ⟨u, Y, before ∘ index, fun e => same (index e), room, listed, recuts, joint⟩
-
-
-theorem PreparedListed.domain {X : Fin t → PacketCore Tag F n b} (h : PreparedListed C X) (e : Fin t) :
-    C.realDomain ⊆ (X e).realDomain := by
-  obtain ⟨_, Y, index, same, room, _⟩ := h
-  rw [← same e]
-  exact room (index e)
 
 theorem PreparedListed.uniform {X : Fin t → PacketCore Tag F n b} (h : PreparedListed C X) (e : Fin t) :
     UniformDatumLaw (X e) := by
@@ -439,50 +229,9 @@ theorem PreparedListed.complex {X : Fin t → PacketCore Tag F n b} (h : Prepare
   obtain ⟨datum, path, start, rebase, growth, _⟩ := h.uniform e
   exact ⟨datum, path, start, rebase, growth⟩
 
-theorem PreparedRecorded.domain {X : Fin t → PacketCore Tag F n b} (h : PreparedRecorded LaterWords C X) (e : Fin t) :
-    C.realDomain ⊆ (X e).realDomain :=
-  h.listed.domain e
-
-theorem PreparedRecorded.uniform {X : Fin t → PacketCore Tag F n b} (h : PreparedRecorded LaterWords C X) (e : Fin t) :
-    UniformDatumLaw (X e) :=
-  h.listed.uniform e
-
 theorem PreparedRecorded.complex {X : Fin t → PacketCore Tag F n b} (h : PreparedRecorded LaterWords C X) (e : Fin t) :
     Hilbert16.LocalElimination.ComplexDatumLaw (X e) :=
   h.listed.complex e
-
-theorem PreparedFiniteListLaw.recut {near : ℕ → Set (ComplexSpace n)} {order : ℕ}
-    (law : PreparedFiniteListLaw LaterWords V near order L)
-    {U : Set (Space n)} {X : Set (Space k)} (context : Inside C U X)
-    (inside : ∀ e, Inside (L e).core U X) (nonempty : X.Nonempty) :
-    PreparedFiniteListLaw LaterWords (V.recut context) near order fun e => recutAtom (L e) context (inside e) := by
-  obtain ⟨growth, shape, answers, short⟩ := law.answered
-  exact ⟨law.service, law.background_marks, law.marks,
-    ⟨ReadsAtMarks.recut law.reads.1 context context nonempty,
-      fun e => ReadsAtMarks.recut (law.reads.2 e) context (inside e) nonempty⟩,
-    fun e => recutCoherence_of_allPlans (inside e) order (law.coherent e),
-    ⟨growth, shape, answers.recut context inside nonempty, short.recut context inside nonempty⟩,
-    fun _ => subset_rfl, fun e => law.zero_pruned e⟩
-
-theorem PreparedListedLaw.recuts (law : PreparedListedLaw LaterWords C Y) : PreparedRecutsListed LaterWords C Y := by
-  intro U X context inside nonempty regime
-  obtain ⟨V, near, order, finite, _, e, head⟩ := law
-  have same : ∀ (K : PacketCore Tag F n b) (hK : Inside K U X), K = C →
-      recut K U X hK = recut C U X context := by
-    intro K hK h
-    subst h
-    rfl
-  exact ⟨V.recut context, near, order, finite.recut context inside nonempty, regime, e, same _ (inside e) head⟩
-
-/-- The unreserved recorded witnesses with their selected swept answers
-give the reserved record at reserve zero. -/
-theorem PreparedRecorded.of_unreserved {t : ℕ} {X : Fin t → PacketCore Tag F n b}
-    (old : ∃ (u : ℕ) (Z : Fin u → FrameAtom C) (index : Fin t → Fin u),
-      (∀ e, (Z (index e)).core = X e) ∧ (∀ e, C.realDomain ⊆ (Z e).core.realDomain) ∧
-      SweptListedLaw C Z ∧ JointLaw C Z) : PreparedRecorded LaterWords C X := by
-  obtain ⟨u, Z, index, same, room, swept, joint⟩ := old
-  have listed := PreparedListedLaw.of_unreserved (LaterWords := LaterWords) swept
-  exact ⟨u, Z, index, same, room, listed, listed.recuts, jointLaw_zero joint⟩
 
 open Hilbert16.InversePackets.DatumEstimates
 open private frame_recut_regime from Hilbert16.CleanRoom.Tools.JointLawGrowthRecutLaw
@@ -602,24 +351,6 @@ theorem PreparedRecorded.recut_all {t : ℕ} {X : Fin t → PacketCore Tag F n b
     ⟨context'.1, context'.2.1, context'.2.2.1, (inside' e).2.2.2.trans (atMember e).2.2.2⟩
   exact recuts U' W' context₀ inside₀ nonempty' regime'
 
-/-- The selected list, its reserved joint law and its room inclusions
-record all of its members. -/
-theorem PreparedRecorded.of_law (room : ∀ e, C.realDomain ⊆ (Y e).core.realDomain)
-    (law : PreparedListedLaw LaterWords C Y) (joint : PreparedJointLaw C Y) :
-    PreparedRecorded LaterWords C (fun e => (Y e).core) :=
-  ⟨s, Y, id, fun _ => rfl, room, law, law.recuts, joint⟩
-
 end Records
-
-#print axioms ListAnswers.ShortWindows.withPreparedReply
-#print axioms PreparedListAnswers.recut_reading_eq
-#print axioms PreparedListAnswers.ShortWindows.recut
-#print axioms preparedListAnswers_sameFrame
-#print axioms preparedListAnswers_sameFrame_shortWindows
-
-#print axioms PreparedRecorded.of_unreserved
-#print axioms PreparedRecorded.select
-#print axioms PreparedRecorded.recut_all
-#print axioms PreparedRecorded.of_law
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft

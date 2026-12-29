@@ -1,32 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.TailBoundsRestrict
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Root tails whose evaluations cover the owning fringes of the transitions
 
@@ -230,31 +203,6 @@ private theorem labelTerminalDomains_nhds (C : PacketCore Tag F n b)
     exact (C.coefficient x.1 (x.2.terminalExponent h)).domain_open.mem_nhds
       (C.coefficient x.1 (x.2.terminalExponent h)).contains_germ
   · simp [PacketRequest.labelTerminalDomains, h] at hU
-
-private theorem transitionWindowDomains_nhds (C : PacketCore Tag F n b)
-    (t : TransitionRequest m) (U : Set (ComplexSpace n))
-    (hU : U ∈ PacketRequest.transitionWindowDomains C t) :
-    U ∈ 𝓝 (fun j => (b j : ℂ)) := by
-  classical
-  unfold PacketRequest.transitionWindowDomains at hU
-  split at hU
-  · rename_i hfinite
-    have hmem : U ∈ hfinite.toFinset := Finset.mem_toList.mp hU
-    simp only [Set.Finite.mem_toFinset] at hmem
-    rcases hmem with ⟨sign, α, hα, a, ha, hchild, rfl⟩
-    exact (C.coefficient sign (α.terminalExponent hα)).domain_open.mem_nhds
-      (C.coefficient sign (α.terminalExponent hα)).contains_germ
-  · simp at hU
-
-private theorem itemLists_baseTransition_nhds (C : PacketCore Tag F n b)
-    (X : ItemDomainLists m n b) (t : TransitionRequest m) (U : Set (ComplexSpace n))
-    (hU : U ∈ X.baseTransition C t) : U ∈ 𝓝 (fun j => (b j : ℂ)) := by
-  unfold ItemDomainLists.baseTransition at hU
-  rcases List.mem_append.mp hU with hU | hU
-  · rcases List.mem_append.mp hU with hU | hU
-    · exact transitionWindowDomains_nhds C t U hU
-    · exact C.transitionDomains_nhds t U hU
-  · exact X.transition_nhds t U hU
 
 private theorem itemLists_baseLabel_nhds (C : PacketCore Tag F n b)
     (X : ItemDomainLists m n b) (x : Bool × PacketLabel m) (U : Set (ComplexSpace n))
@@ -601,14 +549,6 @@ theorem fringeTailSourceRequest_terminal (V : PacketAtlas Tag F n b) (R : Packet
     · exact (Nat.ne_of_lt t.band.isLt terminal).elim
     · exact (Nat.ne_of_lt below terminal).elim
 
-#print axioms fringeTailSourceRequest_heldItems
-
-/-- The complete fringe demand preserves the original request controls.
-Source: 04-calculus.tex:95–127,356–402. -/
-theorem fringeTailSourceRequest_growthExtension (V : PacketAtlas Tag F n b)
-    (R : PacketRequest m n k b) : R.GrowthExtension (fringeTailSourceRequest V R) :=
-  request_fringeGrowthExtension V R
-
 /-- Guarded uses remain guarded when transition fringes are requested.
 Source: 04-calculus.tex:95–127,356–402. -/
 theorem fringeTailSourceRequest_guarded (V : PacketAtlas Tag F n b)
@@ -779,15 +719,5 @@ theorem fringeTailCoreOf_spec {C : PacketCore Tag F n b} {D : PacketData C} (hm 
         fringeRequest_transitionChildUse T'.atlas R ht ha
       exact TB.coverage i t.sign (PacketLabel.child t.band t.prefixValues a) z hz.2
         (Or.inr ⟨u, hu, rfl, rfl, rfl, Or.inr (Or.inl ⟨rfl, rfl⟩), fringe⟩)
-
-/-- The source-truncated root tail has a fringe-covered companion on the same atlas.
-Source: 04-calculus.tex:95–127,356–402. -/
-theorem fringeTail_exists {C : PacketCore Tag F n b} {D : PacketData C} (hm : 0 < m)
-    {g : Bool → LiftedFunction Tag (n + k)} (T' : PacketTailCore C D ⟨0, hm⟩ 0 g)
-    (hsrc : T'.SourceTruncated) :
-    ∃ T'' : PacketTailCore C D ⟨0, hm⟩ 0 g, T''.atlas = T'.atlas ∧ T''.SourceTruncated ∧
-      FringeCovered hm T'' := by
-  exact ⟨fringeTailCoreOf hm T', rfl, (fringeTailCoreOf_spec hm T' hsrc).1,
-    (fringeTailCoreOf_spec hm T' hsrc).2⟩
 
 end Hilbert16.IndependentDerivatives

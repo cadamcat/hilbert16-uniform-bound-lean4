@@ -1,52 +1,9 @@
 import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.FastBall
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.UnbalancedGeometry
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.FastExtraWeightBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastFactorBound
-import Hilbert16.MixedLayers.Weighted.Pending.FastJetParamAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotShiftZero
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
 import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmallBox
-import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Final bins of a label agree
 -/
@@ -1915,86 +1872,6 @@ private theorem fastFinal_wordJet_tail_factor {A : PrimitiveFlagMap (.mixed S C)
   have hjet := fastFinal_earlyMixedOutputJet_sub_smul C (U := W) word hWopen hP hQ hTail h0 hEq
   simpa [fastValue, fastFinal_tailShiftValue] using hjet
 
-private def fastFinal_outputDirections (C : MixedCertificate K S)
-    (word : List (Fin a)) :
-    Fin word.length → ((ℂ × ℂ) × MixedCoefficientPoint S) :=
-  fun i => mixedDirection (C.layout (Pi.single (word.get i) 1))
-
-private theorem fastFinal_mixedOutputJet_eq_iteratedFDeriv
-    (C : MixedCertificate K S) (word : List (Fin a))
-    (f : ((ℂ × ℂ) × MixedCoefficientPoint S) → ℂ)
-    {U : Set (((ℂ × ℂ) × MixedCoefficientPoint S))} (hU : IsOpen U)
-    (hf : AnalyticOnNhd ℂ f U) (x : ((ℂ × ℂ) × MixedCoefficientPoint S)) (hx : x ∈ U) :
-    mixedOutputJet C f word x =
-      iteratedFDeriv ℂ word.length f x (fastFinal_outputDirections C word) := by
-  induction word generalizing x with
-  | nil => simp [mixedOutputJet, fastFinal_outputDirections, iteratedFDeriv_zero_apply]
-  | cons j rest ih =>
-      have hAt : ContDiffAt ℂ ((rest.length + 1 : ℕ) : ℕ∞) f x := by
-        exact (hf x hx).contDiffAt.of_le le_top
-      have hdiff : DifferentiableAt ℂ (iteratedFDeriv ℂ rest.length f) x :=
-        hAt.differentiableAt_iteratedFDeriv
-          (by exact_mod_cast (show rest.length < rest.length + 1 by omega))
-      have hEq : mixedOutputJet C f rest =ᶠ[𝓝 x]
-          fun y => iteratedFDeriv ℂ rest.length f y (fastFinal_outputDirections C rest) := by
-        filter_upwards [hU.mem_nhds hx] with y hy
-        exact ih y hy
-      have hdirs0 : fastFinal_outputDirections C (j :: rest) 0 =
-          mixedDirection (C.layout (Pi.single j 1)) := by
-        simp [fastFinal_outputDirections]
-      have hdirsTail :
-          Fin.tail (fastFinal_outputDirections C (j :: rest)) =
-            fastFinal_outputDirections C rest := by
-        funext i
-        change fastFinal_outputDirections C (j :: rest) i.succ =
-          fastFinal_outputDirections C rest i
-        simp [fastFinal_outputDirections]
-      have hsucc := hdiff.iteratedFDeriv_succ_apply_left'
-        (m := fastFinal_outputDirections C (j :: rest))
-      rw [hdirs0, hdirsTail] at hsucc
-      change fderiv ℂ (mixedOutputJet C f rest) x
-          (mixedDirection (C.layout (Pi.single j 1))) = _
-      rw [hEq.fderiv_eq]
-      exact hsucc.symm
-
-private theorem fastFinal_mixedOutputJet_sub_smul
-    (C : MixedCertificate K S) (word : List (Fin a))
-    {U : Set (((ℂ × ℂ) × MixedCoefficientPoint S))} (hU : IsOpen U)
-    {f g hfun : ((ℂ × ℂ) × MixedCoefficientPoint S) → ℂ} {c : ℂ}
-    (hf : AnalyticOnNhd ℂ f U) (hg : AnalyticOnNhd ℂ g U)
-    (hh : AnalyticOnNhd ℂ hfun U) (h0 : (0 : ((ℂ × ℂ) × MixedCoefficientPoint S)) ∈ U)
-    (heq : ∀ v ∈ U, f v - g v = c * hfun v) :
-    mixedOutputJet C f word 0 - mixedOutputJet C g word 0 =
-      c * mixedOutputJet C hfun word 0 := by
-  have hJetF := fastFinal_mixedOutputJet_eq_iteratedFDeriv (U := U) C word f hU hf 0 h0
-  have hJetG := fastFinal_mixedOutputJet_eq_iteratedFDeriv (U := U) C word g hU hg 0 h0
-  have hJetH := fastFinal_mixedOutputJet_eq_iteratedFDeriv (U := U) C word hfun hU hh 0 h0
-  have hfN : ContDiffAt ℂ (word.length : ℕ∞) f 0 := (hf 0 h0).contDiffAt.of_le le_top
-  have hgN : ContDiffAt ℂ (word.length : ℕ∞) g 0 := (hg 0 h0).contDiffAt.of_le le_top
-  have hhN : ContDiffAt ℂ (word.length : ℕ∞) hfun 0 := (hh 0 h0).contDiffAt.of_le le_top
-  have hlocal : f - g =ᶠ[𝓝 (0 : ((ℂ × ℂ) × MixedCoefficientPoint S))]
-      fun v => c * hfun v := by
-    filter_upwards [hU.mem_nhds h0] with v hv
-    simpa using heq v hv
-  rw [hJetF, hJetG, hJetH]
-  calc
-    (iteratedFDeriv ℂ word.length f 0 (fastFinal_outputDirections C word)) -
-        (iteratedFDeriv ℂ word.length g 0 (fastFinal_outputDirections C word))
-      = iteratedFDeriv ℂ word.length (f - g) 0 (fastFinal_outputDirections C word) := by
-          rw [iteratedFDeriv_sub_apply hfN hgN]
-          simp
-    _ = iteratedFDeriv ℂ word.length (fun v => c * hfun v) 0
-          (fastFinal_outputDirections C word) := by
-          exact congrArg (fun T => T (fastFinal_outputDirections C word))
-            ((Filter.EventuallyEq.iteratedFDeriv ℂ hlocal word.length).eq_of_nhds)
-    _ = c * iteratedFDeriv ℂ word.length hfun 0
-          (fastFinal_outputDirections C word) := by
-          have hmul_eq_smul : (fun v => c * hfun v) = c • hfun := by
-            funext v
-            simp [smul_eq_mul]
-          rw [hmul_eq_smul, iteratedFDeriv_const_smul_apply hhN]
-          simp [smul_eq_mul]
-
 /-- From the first band without bins on, the far bins of a label agree with the label's bin. Source: `08-mixed.tex:1138–1183,1366–1408`. -/
 theorem fastPreChart_final_agree (h : S.damped = true) {A : PrimitiveFlagMap (.mixed S C) D} (g : MixedUnbalancedGeometry A 1)
     (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ) (word : List (Fin a)) :
@@ -2230,6 +2107,5 @@ theorem fastPreChart_final_agree (h : S.damped = true) {A : PrimitiveFlagMap (.m
       dsimp [Pq, fastBasePres, FlagPresentation.withRoomValue] at hQ
       exact hm hQ
     simp [hpMatch, hqMatch]
-
 
 end Hilbert16.MixedLayers

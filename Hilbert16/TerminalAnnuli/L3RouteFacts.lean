@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
 import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3GridM
 import Hilbert16.TerminalAnnuli.L3GridO
-import Hilbert16.TerminalAnnuli.L3MxBase
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Routing facts for the small-slope cover
 
@@ -174,8 +158,5 @@ theorem l3_o_tuple_mem (C : LogChartAtlas P) {ε : ℝ} {N : AnnulusData P ε}
     have hle : PD.s * ((θβ - Δ) - (θα + Δ)) ≤ PD.s * (θβ - θα) :=
       mul_le_mul_of_nonneg_left (by linarith) hs0
     linarith
-
-#print axioms slow_growth_le
-#print axioms l3_o_tuple_mem
 
 end Hilbert16.TerminalAnnuli

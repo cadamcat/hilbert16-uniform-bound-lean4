@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
 import Hilbert16.FlagContours.Rooms
 /-!
 The first working room reaches below the real ray only to a quarter of its own

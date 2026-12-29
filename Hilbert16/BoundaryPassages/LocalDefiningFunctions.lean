@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
 import Hilbert16.BoundaryPassages.ChartSides
-import Hilbert16.BoundaryPassages.Jordan
 import Hilbert16.BoundaryPassages.LocalStraightening
-import Hilbert16.BoundaryPassages.OrientedSides
-import Hilbert16.BoundaryPassages.PassageGeometry
 import Hilbert16.BoundaryPassages.PeriodicIsolation
-import Hilbert16.Challenge
 /-! # Positive local defining functions for regular periodic curves -/
 
 noncomputable section
@@ -138,8 +134,5 @@ theorem regular_periodic_local_defining_function {z : ℝ → Plane} {T : ℝ} (
         using hneg p hpR
     · filter_upwards [hzero] with u hu
       simp only [Pi.neg_apply, hu, neg_zero]
-
-#print axioms periodic_straightening_chart
-#print axioms regular_periodic_local_defining_function
 
 end Hilbert16.BoundaryPassages

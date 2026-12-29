@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterCall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterModerate
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterPast
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCenterModerate
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChargeSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInventory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # The denominator estimate for the next center lift -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -51,7 +33,5 @@ theorem denominators_of_charges (uncut : E.NoCut) {β : Space E.m}
     (paid : ChargedSince E (R.position.before.path.length+1) β) :
     R.Denominators (monomialValue E.field β ∘ E.anchors.point) :=
   fun _ used neg => paid.samples uncut R.member _ used neg
-
-#print axioms denominators_of_charges
 
 end Hilbert16.CleanRoom.Route.ScheduledEvenCenter.VisibleCall.Past

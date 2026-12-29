@@ -2,7 +2,6 @@ import Mathlib.Algebra.Group.Pi.Basic
 import Mathlib.Algebra.Notation.Support
 import Mathlib.Order.Hom.Basic
 import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Exact coefficient extension along unused levels
 
@@ -88,10 +87,5 @@ theorem FlagInsertion.support_extendCoefficients {R : Type u} [AddCommMonoid R]
     change Function.extend e.map c 0 (e.map a) ≠ 0
     rw [hinj.extend_apply]
     exact ha
-
-#print axioms FlagInsertion.orderEmbedding
-#print axioms FlagInsertion.addMonoidHom
-#print axioms FlagInsertion.extendCoefficients
-#print axioms FlagInsertion.support_extendCoefficients
 
 end Hilbert16.Retest

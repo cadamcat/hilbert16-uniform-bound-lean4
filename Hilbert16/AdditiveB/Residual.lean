@@ -1,17 +1,8 @@
-import Hilbert16.AdditiveA.LateralParts
+import Hilbert16.AdditiveB.Pending.ResidualRoomChoice
 import Hilbert16.AdditiveA.Pending.StandardGeometry
 import Hilbert16.AdditiveB.Pending.ResidualCoefficientsExist
-import Hilbert16.AdditiveB.Pending.ResidualEstimatesOfMajorants
-import Hilbert16.AdditiveB.Pending.ResidualProfileRoom
-import Hilbert16.AdditiveB.Pending.ResidualRoomChoice
 import Hilbert16.AdditiveB.ResidualMajorants
-import Hilbert16.AdditiveB.ResidualParts
-import Hilbert16.AdditiveB.ResidualRecursion
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.Pending.ResidualEstimatesOfMajorants
 /-!
 # The fixed-side residual transformation of the additive equation
 
@@ -65,7 +56,5 @@ theorem additive_b_residual_transformation_proof :
     (residual_profile_room S G hG _ _ _ hρ hgrowth)
     ((C.restrict hr2).restrict (le_mul_of_one_le_left hr.le one_le_two)) E,
     le_refl _, hle₁, hle₂, hle₃, htilt⟩
-
-#print axioms additive_b_residual_transformation_proof
 
 end Hilbert16.Blueprint.Packages

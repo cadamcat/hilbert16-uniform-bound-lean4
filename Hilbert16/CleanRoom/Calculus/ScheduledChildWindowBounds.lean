@@ -1,33 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
 import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledGapCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledPriorCollar
 import Hilbert16.CleanRoom.Calculus.ScheduledPriorSibling
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PacketCalculus.Arithmetic
+import Hilbert16.CleanRoom.Calculus.ScheduledPriorCollar
 /-! # The estimates used at the selected negative child
 
 The transition terms, their next-band growth and the earlier
@@ -36,7 +11,6 @@ the original child is independent of the requested derivatives.
 Source: `03-separation.tex:91–172,1053–1115`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -136,9 +110,6 @@ theorem parent :
   rw [mul_assoc]
   exact (mul_le_mul_of_nonneg_left good pos.le).trans
     (mul_le_mul_of_nonneg_right (by linarith [h.distance.2.1]) nonneg)
-
-#print axioms term
-#print axioms parent
 
 end ChildWindowBounds
 end Hilbert16.CleanRoom.Route

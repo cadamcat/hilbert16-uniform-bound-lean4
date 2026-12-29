@@ -1,21 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
 import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawColumnAgreement
-import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.CleanRoom.Tools.JointLawWindowPointRooms
+import Hilbert16.CleanRoom.Tools.JointLawLiftBands
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealReply
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.CleanRoom.Calculus.WindowServingReads
+import Hilbert16.CleanRoom.Tools.JointLawColumnAgreement
 /-! # Room comparisons at columns later than the real service -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -96,8 +87,5 @@ theorem _root_.Hilbert16.CleanRoom.PointRays.widerAt_of_bounds {A : ControlledPa
       (by rw [(A.test (point a).member).geometry.common_start]; exact pastA)
     refine stays.trans ((neg_le_neg ?_).trans (thin sign j root))
     exact div_le_div_of_nonneg_left (le_min (one_div_pos.mpr speedPos).le depthPos.le) D0 exp
-
-#print axioms PointRays.compare_at_column
-#print axioms PointRays.widerAt_of_bounds
 
 end Hilbert16.CleanRoom.JointGrowth

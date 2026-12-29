@@ -1,5 +1,4 @@
 import Mathlib.Topology.Order.Compact
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinablePowers
 /-! # Uniform comparison with pure representatives of prepared functions -/
 
@@ -84,8 +83,5 @@ theorem PreparedFamily.pure_comparison {n N : ℕ} {C : Set (Space (n + 1))}
   have h := hbounds i y hy
   rw [hrepr]
   constructor <;> nlinarith
-
-#print axioms positive_units_common_bound
-#print axioms PreparedFamily.pure_comparison
 
 end Hilbert16.ScalarSubdivision

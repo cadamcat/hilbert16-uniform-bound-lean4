@@ -1,37 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.WeightedCurves.SweepColumn
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
 import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.SmallSlotExponent
-import Hilbert16.MixedLayers.Weighted.Pending.SmallSlotFactor
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.MixedLayers.Weighted.SweepColumnDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.WeightedCurves.SweepColumn
 /-! # Pole sweeps of the small chart along real columns
 
 The real lattice sweeps of the small chart (`smallPreChart_pole_sweeps`) read a controlled test only on the real ray
@@ -77,45 +45,6 @@ private theorem sweep_exp_deriv (c : ℝ) (f : ℝ → ℝ) (hf : Differentiable
   rw [(sweep_exp_hasDerivAt c f (hf u)).deriv]
   ring
 
-/-- Second derivative of `c · exp ∘ f`. -/
-private theorem sweep_exp_deriv_deriv (c : ℝ) (f : ℝ → ℝ) (hf : Differentiable ℝ f)
-    (hf' : Differentiable ℝ (deriv f)) (u : ℝ) :
-    deriv (deriv (fun v => c * Real.exp (f v))) u =
-      c * Real.exp (f u) * (deriv (deriv f) u + deriv f u ^ 2) := by
-  have hfun : deriv (fun v => c * Real.exp (f v)) = fun v => c * Real.exp (f v) * deriv f v :=
-    funext fun v => sweep_exp_deriv c f hf v
-  have h : HasDerivAt (fun v => c * Real.exp (f v) * deriv f v)
-      (c * (Real.exp (f u) * deriv f u) * deriv f u + c * Real.exp (f u) * deriv (deriv f) u) u :=
-    (sweep_exp_hasDerivAt c f (hf u)).mul (hf' u).hasDerivAt
-  rw [hfun, h.deriv]
-  ring
-
-/-- Curvature of `c · exp ∘ f`: if `|f''| ≤ B · f'²` at a point where `f' ≠ 0`, then
-`|x''/x'²| ≤ (B + 1)/x` for `x = c · exp ∘ f`. -/
-private theorem sweep_curvature_exp (c : ℝ) (hc : 0 < c) (f : ℝ → ℝ) (hf : Differentiable ℝ f)
-    (hf' : Differentiable ℝ (deriv f)) (B : ℝ) (u : ℝ)
-    (hB : |deriv (deriv f) u| ≤ B * deriv f u ^ 2) (hd : deriv f u ≠ 0) :
-    |deriv (deriv (fun v => c * Real.exp (f v))) u / deriv (fun v => c * Real.exp (f v)) u ^ 2| ≤
-      (B + 1) / (c * Real.exp (f u)) := by
-  rw [sweep_exp_deriv_deriv c f hf hf' u, sweep_exp_deriv c f hf u]
-  have hE : 0 < c * Real.exp (f u) := mul_pos hc (Real.exp_pos _)
-  have ha : 0 < deriv f u ^ 2 := by positivity
-  have hrew : c * Real.exp (f u) * (deriv (deriv f) u + deriv f u ^ 2) /
-      (c * Real.exp (f u) * deriv f u) ^ 2 =
-      (deriv (deriv f) u + deriv f u ^ 2) / (c * Real.exp (f u) * deriv f u ^ 2) := by
-    field_simp
-  rw [hrew, abs_div, abs_of_pos (mul_pos hE ha), div_le_div_iff₀ (mul_pos hE ha) hE]
-  have hsum : |deriv (deriv f) u + deriv f u ^ 2| ≤ (B + 1) * deriv f u ^ 2 := by
-    calc |deriv (deriv f) u + deriv f u ^ 2|
-        ≤ |deriv (deriv f) u| + |deriv f u ^ 2| := abs_add_le _ _
-      _ ≤ B * deriv f u ^ 2 + deriv f u ^ 2 := by
-          rw [abs_of_nonneg (sq_nonneg (deriv f u))]; linarith
-      _ = (B + 1) * deriv f u ^ 2 := by ring
-  calc |deriv (deriv f) u + deriv f u ^ 2| * (c * Real.exp (f u))
-      ≤ (B + 1) * deriv f u ^ 2 * (c * Real.exp (f u)) :=
-        mul_le_mul_of_nonneg_right hsum hE.le
-    _ = (B + 1) * (c * Real.exp (f u) * deriv f u ^ 2) := by ring
-
 /-- Curvature of a positive exponential sweep: if `f` is twice differentiable and `|f''(u)| ≤ (Cs - 1) f'(u)²`
 with `f'(u) ≠ 0`, then the sweep `c · exp (f v)` satisfies `|x''(u) / x'(u)²| ≤ Cs / x(u)` at `u`. -/
 private theorem sweep_curvature_of_exp (c : ℝ) (hc : 0 < c) (f : ℝ → ℝ) (hf : Differentiable ℝ f)
@@ -155,18 +84,6 @@ private theorem sweep_curvature_of_exp (c : ℝ) (hc : 0 < c) (f : ℝ → ℝ) 
       ≤ Cs * deriv f u ^ 2 * (c * Real.exp (f u)) :=
         mul_le_mul_of_nonneg_right hk (mul_pos hc hE).le
     _ = Cs * (c * Real.exp (f u) * deriv f u ^ 2) := by ring
-
-/-- Cauchy's estimate for the second derivative of a complex function on a disc: if `f` is holomorphic on the
-closed disc of radius `R` about `c` and bounded by `C` on its boundary circle, then `|f''(c)| ≤ 2 C / R²`. -/
-private theorem cauchy_second_deriv_le {f : ℂ → ℂ} {c : ℂ} {R C : ℝ} (hR : 0 < R)
-    (hf : DifferentiableOn ℂ f (Metric.closedBall c R)) (hC : ∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ C) :
-    ‖deriv (deriv f) c‖ ≤ 2 * C / R ^ 2 := by
-  have hd : DiffContOnCl ℂ f (Metric.ball c R) := hf.diffContOnCl_ball subset_rfl
-  have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 2 hR hd hC
-  have h2 : iteratedDeriv 2 f c = deriv (deriv f) c := by
-    rw [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ, iteratedDeriv_one]
-  rw [h2] at h
-  simpa [Nat.factorial] using h
 
 open scoped Topology
 
@@ -661,7 +578,6 @@ private theorem poleSweep_exp_decay {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (k 
         mul_le_mul_of_nonneg_left hquad_le (by positivity)
     _ = η := by field_simp
 
-
 /-- On a controlled real column each reference rate is positive and at most the logarithmic majorant. -/
 private theorem column_rate_le {E : FlagChartExtension D} {box : Set (ComplexSpace n)} {M : ℝ} {pw : ℕ}
     {εm : VanishingModulus} {O : Set ℝ} {T : SweepColumn F n} (hT : SweepColumnControlled E box M pw εm O T)
@@ -759,7 +675,6 @@ private theorem poleSweep_complexify_analytic (x : Space n) :
   intro j
   exact (Complex.ofRealCLM.analyticAt _).comp
     ((ContinuousLinearMap.proj (R := ℝ) j).analyticAt x)
-
 
 /-- On the real ball inside the fast chart, a clock value is real: it agrees with its real germ on the
 chart's real ball, and the imaginary part is real-analytic on the larger ball. -/
@@ -1016,12 +931,6 @@ private theorem poleSweep_inverse_not_early {A : PrimitiveFlagMap (.mixed S C) D
   have hret : g.ratioNode.val < g.retirementNode.val :=
     Fin.lt_iff_val_lt_val.mp g.ratio_lt_retirement
   omega
-
-/-- Correction coefficients are real. -/
-private theorem poleSweep_theta_im {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (c : Fin 2) (s : FastSlot m) :
-    (fastThetaCoeff g c s).im = 0 := by
-  cases s <;> simp [fastThetaCoeff] <;> split_ifs <;> simp
 
 /-- On the real column the ordinary value is the complexification of the real reference. -/
 private theorem poleSweep_ordinary_complexify {E : FlagChartExtension D} {box : Set (ComplexSpace n)}
@@ -1339,15 +1248,6 @@ private theorem poleSweep_value_re {A : PrimitiveFlagMap (.mixed S C) D}
   rw [hNR, hDR, hUR]
   simp only [Complex.ofReal_re, ← Complex.ofReal_div, ← Complex.ofReal_mul]
   ring
-
-/-- The first two derivatives of each ordinary coordinate along the real column are at most `|M|`. -/
-private theorem poleSweep_ordinary_coord_jet_le {E : FlagChartExtension D} {box : Set (ComplexSpace n)}
-    {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
-    {T : SweepColumn F n} (hT : SweepColumnControlled E box M pw εm O T) (hm : 0 < m) {u : ℝ}
-    (huO : u ∈ O) (i : Fin n) :
-    ‖deriv (fun v : ℝ => T.value v i) u‖ ≤ |M| ∧
-      ‖deriv (deriv (fun v : ℝ => T.value v i)) u‖ ≤ |M| := by
-  exact hT.jets u huO i
 
 /-- Cauchy bounds for the first two derivatives of an affine slice of a holomorphic function. -/
 private theorem poleSweep_affine_slice_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
@@ -1881,49 +1781,6 @@ private theorem poleSweep_unit_re_eq {A : PrimitiveFlagMap (.mixed S C) D}
   rw [← hdiff, ← Complex.ofReal_exp]
   simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, c]
 
-/-- A real shift is at most the exponential of the negative of any lower bound of its exponent sum. -/
-private theorem poleSweep_shift_norm_le {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (TC : MixedTreeCoefficients S) (κ : MixedSmallConstants g TC)
-    (ν : ℝ) (hν : 0 ≤ ν) {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
-    {T : SweepColumn F n}
-    (hT : SweepColumnControlled ((fastExtension D).restrict κ.radius κ.radius_pos) κ.box M pw εm O T)
-    (hm : 0 < m) {u : ℝ} (huO : u ∈ O) (νrow : Space m) {σ : ℝ}
-    (hsum : σ ≤ ∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u)) :
-    ‖flagShiftFrom (fastExtension D) 0 νrow (T.input u)‖ ≤ Real.exp (-σ) := by
-  have hu : T.geometry.commonStart < u := hT.after u huO
-  rw [poleSweep_shift_ofReal g TC κ ν hν hT hm huO νrow, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos (Real.exp_pos _)]
-  exact Real.exp_le_exp.mpr (neg_le_neg hsum)
-
-/-- After a uniform gap past its first index, a positive lex shift is at most the exponential of
-half its leading term. -/
-private theorem poleSweep_lexShift_norm_le {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 0) (TC : MixedTreeCoefficients S) (κ : MixedSmallConstants g TC)
-    (ν : ℝ) (hν : 0 ≤ ν) {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
-    {T : SweepColumn F n}
-    (hT : SweepColumnControlled ((fastExtension D).restrict κ.radius κ.radius_pos) κ.box M pw εm O T)
-    (hm : 0 < m) {u : ℝ} (huO : u ∈ O) (νrow : Space m)
-    (hpos : 0 < exponentOfCoordinates m νrow) {G : ℝ}
-    (hgap : ∀ l : Fin m, flagFirstIndex νrow < l.val →
-      G ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u -
-        T.path.referenceLog l u)
-    (htail : Real.exp (-G) * (∑ l : Fin m, if flagFirstIndex νrow < l.val then |νrow l| else 0) ≤
-      νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) :
-    ‖flagShiftFrom (fastExtension D) 0 νrow (T.input u)‖ ≤
-      Real.exp (-(νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) *
-        Real.exp (T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u)) := by
-  have hu : T.geometry.commonStart < u := hT.after u huO
-  have hf : flagFirstIndex νrow < m := flagFirstIndex_lt_of_pos hpos
-  let f : Fin m := ⟨flagFirstIndex νrow, hf⟩
-  have hposf : 0 < νrow f := flagFirstIndex_pos hpos
-  have hzero : ∀ l : Fin m, l < f → νrow l = 0 := by
-    intro l hl
-    exact flagFirstIndex_zero_of_lt l.isLt (by simpa [f, Fin.lt_def] using hl)
-  have hsum := poleSweep_shiftSum_lower (ν := νrow) (f := f) hposf hzero htail
-    (ρ := fun l => T.path.referenceLog l u)
-    (fun l hl => hgap l (by simpa [f, Fin.lt_def] using hl))
-  simpa [f, neg_mul] using poleSweep_shift_norm_le g TC κ ν hν hT hm huO νrow hsum
-
 /-- A reference rate is at most the logarithmic majorant of any larger logarithm. -/
 private theorem poleSweep_rate_by_larger_log {E : FlagChartExtension D} {box : Set (ComplexSpace n)}
     {O : Set ℝ} {M : ℝ} {pw : ℕ} {εm : VanishingModulus}
@@ -2352,181 +2209,6 @@ private theorem poleSweep_speed_shape {S M t c : ℝ} {pw : ℕ} :
   rw [pow_one]
   ring
 
-/-- Once the leading logarithm is large, the shift weight and its first two derivatives are small. -/
-private theorem poleSweep_shift_jet_eventually {E : FlagChartExtension D}
-    {box : Set (ComplexSpace n)} {O : Set ℝ} {M : ℝ} {pw : ℕ}
-    {εm : VanishingModulus} {T : SweepColumn F n}
-    (hT : SweepColumnControlled E box M pw εm O T) (hm : 0 < m) (νrow : Space m)
-    (hpos : 0 < exponentOfCoordinates m νrow) {G : ℝ} (hG : 0 ≤ G)
-    (htail : Real.exp (-G) * (∑ l : Fin m, if flagFirstIndex νrow < l.val then |νrow l| else 0) ≤
-      νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ R : ℝ, ∀ {u : ℝ}, u ∈ O → εm.value u ≤ 1 →
-      R ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u →
-      (∀ l : Fin m, flagFirstIndex νrow < l.val →
-        G ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u -
-          T.path.referenceLog l u) →
-      |∑ l : Fin m, νrow l * T.path.rate l u * Real.exp (T.path.referenceLog l u)| *
-          Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u))) ≤ δ ∧
-      |∑ l : Fin m, νrow l * (deriv (T.path.rate l) u + (T.path.rate l u) ^ 2) *
-          Real.exp (T.path.referenceLog l u)| *
-          Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u))) ≤ δ ∧
-      |∑ l : Fin m, νrow l * T.path.rate l u * Real.exp (T.path.referenceLog l u)| ^ 2 *
-          Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u))) ≤ δ := by
-  have hf : flagFirstIndex νrow < m := flagFirstIndex_lt_of_pos hpos
-  let f : Fin m := ⟨flagFirstIndex νrow, hf⟩
-  have hposf : 0 < νrow f := flagFirstIndex_pos hpos
-  have hc : 0 < νrow f / 2 := half_pos hposf
-  set c : ℝ := νrow f / 2
-  set S : ℝ := ∑ l : Fin m, |νrow l|
-  have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => abs_nonneg _
-  have hconst : T.geometry.constant ≤ M := hT.constant
-  have hM0 : 0 ≤ M := (lt_of_lt_of_le T.geometry.constant_positive hconst).le
-  have hA1 : 0 ≤ S * M := mul_nonneg hS0 hM0
-  have hA2 : 0 ≤ 2 * S * M ^ 2 := by
-    have h2S : 0 ≤ 2 * S := mul_nonneg (by norm_num) hS0
-    exact mul_nonneg h2S (sq_nonneg _)
-  obtain ⟨R1, hR1⟩ := poleSweep_scaled_exp_decay hc hδ hA1 1 pw
-  obtain ⟨R2, hR2⟩ := poleSweep_scaled_exp_decay hc hδ hA2 2 (2 * pw)
-  obtain ⟨R3, hR3⟩ := poleSweep_scaled_exp_decay (half_pos hc) (Real.sqrt_pos.mpr hδ) hA1 1 pw
-  refine ⟨max (max R1 R2) R3, ?_⟩
-  intro u huO hε hR hgap
-  have hu : T.geometry.commonStart < u := hT.after u huO
-  have hspeed := poleSweep_sigma_speed_majorant hT hm huO νrow hpos hG hgap htail
-  have haccel := poleSweep_sigma_accel_majorant hT hm huO νrow hpos hG hgap htail hε
-  have hsize := poleSweep_sigma_speed_size hT hm huO νrow hpos hG hgap
-  have hσ := poleSweep_sigma_exp_le νrow hpos hgap htail (u := u)
-  set ρ : ℝ := T.path.referenceLog f u
-  set σ : ℝ := ∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u)
-  set speed : ℝ := ∑ l : Fin m, νrow l * T.path.rate l u * Real.exp (T.path.referenceLog l u)
-  have hρ1 : R1 ≤ ρ := by
-    have hmax : R1 ≤ max (max R1 R2) R3 :=
-      le_trans (le_max_left R1 R2) (le_max_left (max R1 R2) R3)
-    exact hmax.trans (by simpa [ρ, f] using hR)
-  have hρ2 : R2 ≤ ρ := by
-    have hmax : R2 ≤ max (max R1 R2) R3 :=
-      le_trans (le_max_right R1 R2) (le_max_left (max R1 R2) R3)
-    exact hmax.trans (by simpa [ρ, f] using hR)
-  have hρ3 : R3 ≤ ρ := le_trans (le_max_right (max R1 R2) R3) (by simpa [ρ, f] using hR)
-  have hspeedLe : |speed| * Real.exp (-σ) ≤ δ := by
-    have hbound : |speed| * Real.exp (-σ) ≤
-        S * (M * ρ * (1 + Real.log ρ) ^ pw) * Real.exp (ρ - c * Real.exp ρ) := by
-      simpa [speed, σ, ρ, S, c, f] using hspeed
-    have hshape := poleSweep_speed_shape (S := S) (M := M) (t := ρ) (c := c) (pw := pw)
-    have hdec := hR1 ρ hρ1
-    exact hbound.trans ((le_of_eq hshape).trans hdec)
-  have haccelLe : |∑ l : Fin m, νrow l * (deriv (T.path.rate l) u + (T.path.rate l u) ^ 2) *
-      Real.exp (T.path.referenceLog l u)| * Real.exp (-σ) ≤ δ := by
-    have hbound : |∑ l : Fin m, νrow l * (deriv (T.path.rate l) u + (T.path.rate l u) ^ 2) *
-        Real.exp (T.path.referenceLog l u)| * Real.exp (-σ) ≤
-        S * (2 * (M * ρ * (1 + Real.log ρ) ^ pw) ^ 2) * Real.exp (ρ - c * Real.exp ρ) := by
-      simpa [σ, ρ, S, c, f] using haccel
-    have hshape := poleSweep_accel_shape (S := S) (M := M) (t := ρ) (c := c) (pw := pw)
-    have hdec := hR2 ρ hρ2
-    exact hbound.trans ((le_of_eq hshape).trans hdec)
-  have hsqLe : |speed| ^ 2 * Real.exp (-σ) ≤ δ := by
-    have hhalf : Real.exp (-σ / 2) ≤ Real.exp (-((c / 2) * Real.exp ρ)) := by
-      have hge : c * Real.exp ρ ≤ σ := by
-        have hle : -σ ≤ -(c * Real.exp ρ) := by simpa [σ, ρ, c, f] using (Real.exp_le_exp).mp hσ
-        linarith
-      have hge2 : (c / 2) * Real.exp ρ ≤ σ / 2 := by linarith
-      exact Real.exp_le_exp.mpr (by linarith)
-    have hsizeLe : |speed| ≤ S * (M * ρ * (1 + Real.log ρ) ^ pw) * Real.exp ρ := by
-      simpa [speed, ρ, S, f] using hsize
-    have hprod0 : 0 ≤ S * (M * ρ * (1 + Real.log ρ) ^ pw) * Real.exp ρ := by
-      have h1ρ : 1 < ρ := by
-        have hroom : (T.geometry.room true ⟨0, hm⟩).start < u := by
-          rw [T.geometry.common_start]
-          exact hu
-        simpa [ρ, f] using T.geometry.reference_positive true ⟨0, hm⟩ f u hroom
-      have hlog : 0 ≤ 1 + Real.log ρ := by linarith [Real.log_pos h1ρ]
-      have hmid : 0 ≤ M * ρ * (1 + Real.log ρ) ^ pw :=
-        mul_nonneg (mul_nonneg hM0 (zero_le_one.trans h1ρ.le)) (pow_nonneg hlog _)
-      exact mul_nonneg (mul_nonneg hS0 hmid) (Real.exp_nonneg _)
-    have hsmall0 : |speed| * Real.exp (-σ / 2) ≤
-        (S * (M * ρ * (1 + Real.log ρ) ^ pw) * Real.exp ρ) *
-          Real.exp (-((c / 2) * Real.exp ρ)) :=
-      mul_le_mul hsizeLe hhalf (Real.exp_nonneg _) hprod0
-    have hjoin : (S * (M * ρ * (1 + Real.log ρ) ^ pw) * Real.exp ρ) *
-        Real.exp (-((c / 2) * Real.exp ρ)) =
-        (S * M) * (ρ ^ 1 * (1 + Real.log ρ) ^ pw *
-          Real.exp (ρ - (c / 2) * Real.exp ρ)) := by
-      have hsumexp : Real.exp ρ * Real.exp (-((c / 2) * Real.exp ρ)) =
-          Real.exp (ρ - (c / 2) * Real.exp ρ) := by
-        rw [← Real.exp_add, sub_eq_add_neg]
-      calc (S * (M * ρ * (1 + Real.log ρ) ^ pw) * Real.exp ρ) *
-            Real.exp (-((c / 2) * Real.exp ρ))
-          = (S * M) * (ρ ^ 1 * (1 + Real.log ρ) ^ pw) *
-              (Real.exp ρ * Real.exp (-((c / 2) * Real.exp ρ))) := by
-            rw [pow_one]
-            ring
-        _ = (S * M) * (ρ ^ 1 * (1 + Real.log ρ) ^ pw) *
-              Real.exp (ρ - (c / 2) * Real.exp ρ) := by rw [hsumexp]
-        _ = (S * M) * (ρ ^ 1 * (1 + Real.log ρ) ^ pw *
-              Real.exp (ρ - (c / 2) * Real.exp ρ)) := by ring
-    have hsmall : |speed| * Real.exp (-σ / 2) ≤ Real.sqrt δ :=
-      hsmall0.trans ((le_of_eq hjoin).trans (hR3 ρ hρ3))
-    have hsqmul : (|speed| * Real.exp (-σ / 2)) * (|speed| * Real.exp (-σ / 2)) ≤
-        Real.sqrt δ * Real.sqrt δ :=
-      mul_self_le_mul_self (mul_nonneg (abs_nonneg _) (Real.exp_nonneg _)) hsmall
-    have hexp : (Real.exp (-σ / 2)) ^ 2 = Real.exp (-σ) := by
-      rw [pow_two, ← Real.exp_add]
-      ring_nf
-    have hleft : (|speed| * Real.exp (-σ / 2)) ^ 2 = |speed| ^ 2 * Real.exp (-σ) := by
-      rw [mul_pow, hexp]
-    have hright : Real.sqrt δ * Real.sqrt δ = δ := by
-      rw [← pow_two, Real.sq_sqrt hδ.le]
-    calc |speed| ^ 2 * Real.exp (-σ)
-        = (|speed| * Real.exp (-σ / 2)) ^ 2 := by rw [hleft]
-      _ = (|speed| * Real.exp (-σ / 2)) * (|speed| * Real.exp (-σ / 2)) := by rw [pow_two]
-      _ ≤ Real.sqrt δ * Real.sqrt δ := hsqmul
-      _ = δ := hright
-  exact ⟨by simpa [speed, σ] using hspeedLe, haccelLe, by simpa [speed, σ] using hsqLe⟩
-
-/-- Once the leading logarithm is large, the shift weight itself is small. -/
-private theorem poleSweep_shift_weight_eventually
-    {T : SweepColumn F n} (νrow : Space m) (hpos : 0 < exponentOfCoordinates m νrow) {G : ℝ}
-    (htail : Real.exp (-G) * (∑ l : Fin m, if flagFirstIndex νrow < l.val then |νrow l| else 0) ≤
-      νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ R : ℝ, ∀ {u : ℝ},
-      R ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u →
-      (∀ l : Fin m, flagFirstIndex νrow < l.val →
-        G ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u -
-          T.path.referenceLog l u) →
-      Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u))) ≤ δ := by
-  have hf : flagFirstIndex νrow < m := flagFirstIndex_lt_of_pos hpos
-  let f : Fin m := ⟨flagFirstIndex νrow, hf⟩
-  have hc : 0 < νrow f / 2 := half_pos (flagFirstIndex_pos hpos)
-  set c : ℝ := νrow f / 2
-  obtain ⟨R0, hR0⟩ := poleSweep_scaled_exp_decay hc hδ (by norm_num : (0 : ℝ) ≤ 1) 0 0
-  refine ⟨max R0 0, ?_⟩
-  intro u hR hgap
-  have hσ := poleSweep_sigma_exp_le νrow hpos hgap htail (u := u)
-  set ρ : ℝ := T.path.referenceLog f u
-  set σ : ℝ := ∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u)
-  have hρ0 : R0 ≤ ρ := le_trans (le_max_left R0 0) (by simpa [ρ, f] using hR)
-  have hρpos : 0 ≤ ρ := le_trans (le_max_right R0 0) (by simpa [ρ, f] using hR)
-  have hle : Real.exp (-σ) ≤ Real.exp (-(c * Real.exp ρ)) := by
-    simpa [σ, ρ, c, f] using hσ
-  have hsplit : Real.exp (-(c * Real.exp ρ)) =
-      Real.exp (ρ - c * Real.exp ρ) * Real.exp (-ρ) := by
-    rw [← Real.exp_add]
-    ring_nf
-  have hexpρ : Real.exp (-ρ) ≤ 1 := by
-    have hneg : -ρ ≤ 0 := neg_nonpos.mpr hρpos
-    exact (Real.exp_le_exp.mpr hneg).trans (by simp)
-  have hdec := hR0 ρ hρ0
-  have hshape : Real.exp (ρ - c * Real.exp ρ) =
-      1 * (ρ ^ 0 * (1 + Real.log ρ) ^ 0 * Real.exp (ρ - c * Real.exp ρ)) := by
-    simp [pow_zero]
-  calc Real.exp (-σ)
-      ≤ Real.exp (ρ - c * Real.exp ρ) * Real.exp (-ρ) := by rw [← hsplit]; exact hle
-    _ ≤ Real.exp (ρ - c * Real.exp ρ) * 1 :=
-        mul_le_mul_of_nonneg_left hexpρ (Real.exp_nonneg _)
-    _ = 1 * (ρ ^ 0 * (1 + Real.log ρ) ^ 0 * Real.exp (ρ - c * Real.exp ρ)) := by
-        rw [hshape]
-        ring
-    _ ≤ δ := hdec
-
 /-- The first two derivatives of the shift weight `exp(-σ)`. -/
 private theorem poleSweep_exp_neg_sigma_deriv (P : FreePath F) (νrow : Space m) (u : ℝ) :
     let σ := fun v => ∑ l : Fin m, νrow l * Real.exp (P.referenceLog l v)
@@ -2565,66 +2247,6 @@ private theorem poleSweep_exp_neg_sigma_deriv (P : FreePath F) (νrow : Space m)
     simp [r, σ, speed, Pi.neg_apply]
     ring_nf
   exact (hmul.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq hfeq2)).congr_deriv hder2
-
-/-- A large leading logarithm makes the shift weight and its first two derivatives small. -/
-private theorem poleSweep_exp_neg_sigma_small {E : FlagChartExtension D}
-    {box : Set (ComplexSpace n)} {O : Set ℝ} {M : ℝ} {pw : ℕ}
-    {εm : VanishingModulus} {T : SweepColumn F n}
-    (hT : SweepColumnControlled E box M pw εm O T) (hm : 0 < m) (νrow : Space m)
-    (hpos : 0 < exponentOfCoordinates m νrow) {G : ℝ} (hG : 0 ≤ G)
-    (htail : Real.exp (-G) * (∑ l : Fin m, if flagFirstIndex νrow < l.val then |νrow l| else 0) ≤
-      νrow ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ / 2) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ R : ℝ, ∀ {u : ℝ}, u ∈ O → εm.value u ≤ 1 →
-      R ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u →
-      (∀ l : Fin m, flagFirstIndex νrow < l.val →
-        G ≤ T.path.referenceLog ⟨flagFirstIndex νrow, flagFirstIndex_lt_of_pos hpos⟩ u -
-          T.path.referenceLog l u) →
-      |Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l u)))| ≤ δ ∧
-        |deriv (fun v => Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l v)))) u| ≤
-          δ ∧
-        |deriv (deriv (fun v => Real.exp
-          (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l v))))) u| ≤ 2 * δ := by
-  obtain ⟨Rj, hRj⟩ := poleSweep_shift_jet_eventually hT hm νrow hpos hG htail hδ
-  obtain ⟨Rw, hRw⟩ := poleSweep_shift_weight_eventually (T := T) νrow hpos htail hδ
-  refine ⟨max Rj Rw, ?_⟩
-  intro u huO hε hR hgap
-  have hu : T.geometry.commonStart < u := hT.after u huO
-  set r : ℝ → ℝ := fun v => Real.exp (-(∑ l : Fin m, νrow l * Real.exp (T.path.referenceLog l v)))
-  set speed : ℝ := ∑ l : Fin m, νrow l * T.path.rate l u * Real.exp (T.path.referenceLog l u)
-  set accel : ℝ := ∑ l : Fin m, νrow l * (deriv (T.path.rate l) u + (T.path.rate l u) ^ 2) *
-    Real.exp (T.path.referenceLog l u)
-  have hjet := hRj (u := u) huO hε (le_trans (le_max_left Rj Rw) hR) hgap
-  have hweight := hRw (u := u) (le_trans (le_max_right Rj Rw) hR) hgap
-  have hd := poleSweep_exp_neg_sigma_deriv T.path νrow u
-  have hident : deriv r = fun v =>
-      -(∑ l : Fin m, νrow l * T.path.rate l v * Real.exp (T.path.referenceLog l v)) * r v := by
-    funext v
-    simpa [r] using (poleSweep_exp_neg_sigma_deriv T.path νrow v).1.deriv
-  have hfirst : deriv r u = -speed * r u := by
-    simpa [r, speed] using hd.1.deriv
-  have hsecond : deriv (deriv r) u = (speed ^ 2 - accel) * r u := by
-    rw [hident]
-    simpa [r, speed, accel] using hd.2.deriv
-  have hrpos : |r u| = r u := abs_of_pos (by simp [r]; exact Real.exp_pos _)
-  have h0 : |r u| ≤ δ := by simpa [r, hrpos] using hweight
-  have h1 : |deriv r u| ≤ δ := by
-    rw [hfirst, abs_mul, abs_neg, hrpos]
-    simpa [speed, r] using hjet.1
-  have h2 : |deriv (deriv r) u| ≤ 2 * δ := by
-    rw [hsecond, abs_mul, hrpos]
-    have hsub : |speed ^ 2 - accel| ≤ speed ^ 2 + |accel| := by
-      calc |speed ^ 2 - accel|
-          ≤ |speed ^ 2| + |accel| := abs_sub _ _
-        _ = speed ^ 2 + |accel| := by rw [abs_of_nonneg (sq_nonneg _)]
-    have hmul : |speed ^ 2 - accel| * r u ≤ (speed ^ 2 + |accel|) * r u :=
-      mul_le_mul_of_nonneg_right hsub (Real.exp_nonneg _)
-    have hsplit : (speed ^ 2 + |accel|) * r u = speed ^ 2 * r u + |accel| * r u := by ring
-    have hsq : speed ^ 2 * r u ≤ δ := by simpa [speed, r, pow_two] using hjet.2.2
-    have hacc : |accel| * r u ≤ δ := by simpa [accel, r] using hjet.2.1
-    have hsum : speed ^ 2 * r u + |accel| * r u ≤ δ + δ := add_le_add hsq hacc
-    linarith
-  simpa [r] using And.intro h0 (And.intro h1 h2)
-
 
 /-- A reference logarithm is at most `M` times its own rate after the common start: the angular
 constant of a controlled test is at most `M`, and the real rate bounds give `f / constant ≤ Λ`. The
@@ -4464,7 +4086,5 @@ theorem smallColumn_pole_sweeps {A : PrimitiveFlagMap (.mixed S C) D} (g : Mixed
       have hcposG : 0 < T.geometry.constant := T.geometry.constant_positive
       have hle : T.geometry.constant ≤ M := hT.constant
       linarith
-
-#print axioms smallColumn_pole_sweeps
 
 end Hilbert16.MixedLayers

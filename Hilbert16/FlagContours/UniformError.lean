@@ -1,13 +1,5 @@
 import Mathlib.Data.NNReal.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Slice
 import Hilbert16.FlagContours.UniformRows
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
 /-!
 # Common backgrounds and a common error modulus
 

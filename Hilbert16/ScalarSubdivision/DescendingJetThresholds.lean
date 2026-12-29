@@ -47,6 +47,4 @@ theorem exists_descending_jet_thresholds (m : ℕ) (δ : ℕ → ℝ → ℝ)
       ((min_le_right _ _).trans (min_le_right _ _)).trans_lt
         (half_lt_self (hδ _ _ (half_pos (hbpos _))))⟩
 
-#print axioms exists_descending_jet_thresholds
-
 end Hilbert16.ScalarSubdivision

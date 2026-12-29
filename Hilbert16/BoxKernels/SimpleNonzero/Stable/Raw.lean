@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Subarc
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Family
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.StableCoordinates
+import Hilbert16.BoxKernels.SimpleNonzero.Additive.Subarc
 /-!
 # Stable letters of a root branch: raw kernel arguments
 

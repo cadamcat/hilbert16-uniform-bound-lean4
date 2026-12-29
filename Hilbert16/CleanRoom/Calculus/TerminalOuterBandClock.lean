@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
 import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.OuterBandComparison
-import Hilbert16.Separation.OuterDerivativeThreshold
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 /-! # Numerical gates on the outer proxy band
 
 The adjacent-band errors decay exponentially on the common cut. The
@@ -25,7 +7,6 @@ reference logarithm. Both retain the clock allowance of the source.
 Source: `03-separation.tex:91–112,321–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -117,8 +98,5 @@ theorem exists_coupled_outer_derivative_threshold_clockWithin (base : CoupledFar
     (le_max_left _ _).trans hlog, ?_⟩
   rw [Q.epsilon_fixed i p]
   exact (le_max_right _ _).trans hspeed
-
-#print axioms exists_fullCoupled_outer_band_comparison_threshold_clockWithin
-#print axioms exists_coupled_outer_derivative_threshold_clockWithin
 
 end Hilbert16.CleanRoom

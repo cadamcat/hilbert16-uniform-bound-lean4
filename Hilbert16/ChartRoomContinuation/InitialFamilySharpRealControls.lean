@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialExceptionalLargeSpeed
 import Hilbert16.ChartRoomContinuation.InitialExceptionalRealControl
-import Hilbert16.ChartRoomContinuation.InitialExceptionalUncappedGapSupply
 import Hilbert16.ChartRoomContinuation.InitialRelativeGapSupply
+import Hilbert16.ChartRoomContinuation.InitialExceptionalLargeSpeed
+import Hilbert16.ChartRoomContinuation.InitialExceptionalUncappedGapSupply
 import Hilbert16.ChartRoomContinuation.InitialSaturatedCapTransfer
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.PackageProofs.RetainedContours.Construction.Exponential
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
 /-! # Sharp real bounds for retained chart bands in a saturated family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -130,7 +120,5 @@ theorem initialFamily_sharp_real_controls_exists
     have oldLate : T.geometry.commonStart < u := by rwa [T.geometry_backstep]
     exact initialPath_exceptional_large_speed T.geometry constant freeLog.symm anchor uncapped dependent
       true j h oldLate pathLate large
-
-#print axioms initialFamily_sharp_real_controls_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

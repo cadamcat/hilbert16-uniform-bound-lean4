@@ -1,58 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointOrdinaryResidualArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieceControls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointPieces
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointStateArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointResidualExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAFirstEndpointExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAFullComposition
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleArgumentGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCallRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleFlowIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleInputSmall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleOpenDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleRatioExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleRoomTransport
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveARecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointArgumentData
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LastEndpointProjection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OutputStateGraphDefs
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAFirstLargeMiddle
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAOneCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMiddlePackedReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcretePackedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ProjectedEndpointExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ProjectedEndpointIdentities
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceCallGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceOutputStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.TransferStateGraphDefs
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Packed output expressions for the middle residual call
 
 The middle-argument graph appends the middle source and then records that
@@ -62,21 +8,10 @@ Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:742–778,838–87
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels Hilbert16.Graphs
 open scoped Topology
-
-abbrev additiveAMiddleCallDimension {S : AdditiveASpec} (Q : AdditiveAMiddleSource S) : ℕ :=
-  Hilbert16.BoxKernels.addDim S.slow.count S.ordinaryDimension
-
-def additiveAPackedMiddleCount {S : AdditiveASpec}
-    (η₀ : Space S.ordinaryDimension) (slack : ℝ) (hslack : slack < S.parameterRadius)
-    (hcenter : ‖η₀ - S.parameterCenter‖ ≤ slack) : ℕ :=
-  Hilbert16.BoxKernels.addDim
-    (additiveARecenteredSpec S η₀ slack hslack hcenter).slow.count
-    (additiveARecenteredSpec S η₀ slack hslack hcenter).ordinaryDimension
 
 variable {a : ℕ} {K : ScalarKernel a} {S : AdditiveASpec} (C : AdditiveACertificate K S)
   {center : Space (S.ordinaryDimension + S.slow.count + 2)}
@@ -297,45 +232,6 @@ theorem additiveA_finite_last_expression_transfer
   have htrans := additiveA_last_piece_transfer C Qm A hA pieces sequence hpieces hx
   rw [← htrans, hlast]
   rfl
-
-theorem additiveA_packed_finite_last_value
-    {d calls : ℕ}
-    {η₀ : Space S.ordinaryDimension} {hη₀ : ‖η₀ - S.parameterCenter‖ ≤ C.parameterSlack}
-    (Qm : AdditiveAMiddleSource
-      (additiveARecenteredSpec S η₀ C.parameterSlack C.parameterSlack_small hη₀))
-    (A : ℝ) (hA : 1 < A) (D : ℝ)
-    (opFast : BoundedAnalyticOperation ((S.ordinaryDimension + S.slow.count + 2) + 1 + 1))
-    (pieces : Bool → AdditiveAEndpointPiece S)
-    (hfirst : pieces (additiveAFirstEndpoint S) = .large center b B Q D opFast)
-    (sequence : ℕ → Space a) (hpieces : ∀ right, (pieces right).Realizes C A right sequence)
-    (op : BoundedAnalyticOperation (S.ordinaryDimension + S.slow.count + 3 + 1))
-    (hlast : pieces (!additiveAFirstEndpoint S) = .finite op)
-    (F : RegularGraph a (d + 1)) (P : Fin calls → PrimitiveCall (a + (d + 1)))
-    (ι : Fin (a + (3 + 2)) ↪ Fin (a + (d + 1)))
-    (hcoord : ∀ x ∈ F.base, lastBlockCLM d 1 (F.branch x) 0 =
-      Qm.room.kernel.transfer (additiveAMiddleArguments C Qm A x
-        ((AdditiveAEndpointPiece.large center b B Q D opFast).value C A
-          (additiveAFirstEndpoint S) (x, K.input x))))
-    (hproj : ∀ x, (fun j => (Fin.append x (F.branch x)) (ι j)) =
-      Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x))
-    (hcomp : F.base ⊆ additiveACompositionDomain C Qm A pieces) {x : Space a}
-    (hx : x ∈ F.base) :
-    (TerminalExpression.analytic (a := S.ordinaryDimension + S.slow.count + 3 + 1) op
-        (additiveAProjectedEndpointFinite C P ι A
-        (!additiveAFirstEndpoint S) (terminalStateCoordinate P (0 : Fin 1)))).eval
-      (Fin.append x (F.branch x)) = K.transfer x := by
-  let v : TerminalExpression P := terminalStateCoordinate P (0 : Fin 1)
-  have hv : v.eval (Fin.append x (F.branch x)) = additiveAComposedMiddle C Qm A pieces x := by
-    have hmiddle : v.eval (Fin.append x (F.branch x)) =
-        Qm.room.kernel.transfer (additiveAMiddleArguments C Qm A x
-          ((AdditiveAEndpointPiece.large center b B Q D opFast).value C A
-            (additiveAFirstEndpoint S) (x, K.input x))) := by
-      rw [terminalStateCoordinate_eval]
-      simpa only [terminalExtensionNewProjection, ContinuousLinearMap.comp_apply,
-        terminal_lastBlock_append] using hcoord x hx
-    exact hmiddle.trans (additiveA_large_first_composed_middle C b B Q Qm A D opFast pieces hfirst x)
-  exact additiveA_finite_last_expression_transfer C Qm A hA pieces sequence hpieces op hlast P ι v
-    (hcomp hx) (hproj x) hv
 
 theorem additiveA_packed_last_arguments {d calls : ℕ} (A : ℝ) (hA : 1 < A) (right : Bool)
     (piece : AdditiveAEndpointPiece S) (G : RegularGraph a d)

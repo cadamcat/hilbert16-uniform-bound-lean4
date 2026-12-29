@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 /-! # Growth constants read through a shape-invariant transport -/
 
 namespace Hilbert16.Blueprint

@@ -1,9 +1,5 @@
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.ImplicitFiber
 import Hilbert16.Retest.IncrementAlphabet
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
+import Hilbert16.Retest.ImplicitFiber
 /-!
 # Construction and uniqueness of implicit coefficient corrections
 
@@ -128,14 +124,6 @@ def implicitCorrection (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
   prefixLeftFinite := (hB.positiveClosureAlphabet hpos).mono
     (support_implicitCorrectionCoeff_subset hB hpos weight)
 
-/-- Every nonzero correction coefficient has strictly positive exponent. -/
-theorem implicitCorrection_support_positive (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R) :
-    ∀ g ∈ Function.support (implicitCorrection hB hpos weight).coeff, 0 < g := by
-  intro g hg
-  exact positiveClosureAlphabet_positive hpos g (support_implicitCorrectionCoeff_subset hB hpos weight hg)
-
 /-- The selected correction has zero ordinary constant term. -/
 @[simp]
 theorem coeff_implicitCorrection_zero (hB : PrefixLeftFinite B)
@@ -160,61 +148,5 @@ theorem implicitCorrection_coeff_eq (hB : PrefixLeftFinite B)
     exact implicitCorrectionOn_eq hB hpos weight ⟨g, hg⟩
   · rw [implicitCorrectionCoeff_of_not_mem hB hpos weight hg,
       implicitCoefficientFunctional_eq_zero_of_not_mem hB hpos weight _ hg]
-
-/-- The strict-predecessor coefficient equation has at most one full
-coefficient function. Outside the seed semigroup the equation forces zero. -/
-theorem implicitCoefficientSolution_unique (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R)
-    {a b : FlagExponent n → R}
-    (ha : ∀ g, a g = implicitCoefficientFunctional hB hpos weight a g)
-    (hb : ∀ g, b g = implicitCoefficientFunctional hB hpos weight b g) : a = b := by
-  have hsame : ∀ g : positiveClosureAlphabet B, a g.val = b g.val := by
-    intro g
-    apply (implicitExponentWellFounded hB hpos).induction g
-    intro h ih
-    rw [ha, hb]
-    apply implicitCoefficientFunctional_congr_lt hB hpos weight
-    intro e he hlt
-    exact ih ⟨e, he⟩ hlt
-  funext g
-  by_cases hg : g ∈ positiveClosureAlphabet B
-  · exact hsame ⟨g, hg⟩
-  · rw [ha, hb,
-      implicitCoefficientFunctional_eq_zero_of_not_mem hB hpos weight a hg,
-      implicitCoefficientFunctional_eq_zero_of_not_mem hB hpos weight b hg]
-
-/-- Any array solving the exact coefficient equation is the constructed
-correction; prefix support contains no extra choice of solution. -/
-theorem implicitCorrection_unique (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R)
-    (a : CoefficientArray n R)
-    (ha : ∀ g, a.coeff g = implicitCoefficientFunctional hB hpos weight a.coeff g) :
-    a = implicitCorrection hB hpos weight := by
-  apply CoefficientArray.ext
-  exact implicitCoefficientSolution_unique hB hpos weight ha (implicitCorrection_coeff_eq hB hpos weight)
-
-/-- Existence and uniqueness follow from the actual well-founded
-construction and finite coefficient recursion. -/
-theorem existsUnique_implicitCorrection (hB : PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b)
-    (weight : (seed : FlagExponent n) → (degree : ℕ) → (Fin degree → R) → R) :
-    ∃! a : CoefficientArray n R,
-      ∀ g, a.coeff g = implicitCoefficientFunctional hB hpos weight a.coeff g := by
-  exact ⟨implicitCorrection hB hpos weight, implicitCorrection_coeff_eq hB hpos weight,
-    fun a ha => implicitCorrection_unique hB hpos weight a ha⟩
-
-#print axioms implicitCoefficientFunctional_eq_zero_of_not_mem
-#print axioms implicitCorrectionOn
-#print axioms implicitCorrectionOn_eq
-#print axioms support_implicitCorrectionCoeff_subset
-#print axioms implicitCorrection
-#print axioms implicitCorrection_support_positive
-#print axioms coeff_implicitCorrection_zero
-#print axioms implicitCorrection_coeff_eq
-#print axioms implicitCoefficientSolution_unique
-#print axioms implicitCorrection_unique
-#print axioms existsUnique_implicitCorrection
 
 end Hilbert16.Retest

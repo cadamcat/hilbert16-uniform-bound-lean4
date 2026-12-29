@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InterpolantRates
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.EntireFreePath
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FreeReferencePath
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputRooms
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
 /-! # The initial chart path at a selected interpolation column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -93,8 +76,6 @@ theorem initialSelectedChartPath_at_column
     (inDomain _) oldInChart value (jets 1 le_rfl) P (start.trans_lt (T.path_backstep.trans_lt past))
     free.symm reference
 
-#print axioms initialSelectedChartPath_at_column
-
 /-- The exceptional gap is carried by a free node. The same logarithms,
 backgrounds, and real references give a path without such entries at dependent
 nodes. Source: `02-flags.tex:288–336,793–805`. -/
@@ -156,7 +137,5 @@ theorem initialSelectedChartPath_with_free_exceptional_data
     fun l => (pathWithFreeExceptionalData_uncapped_free P l).trans (congrFun uncapped (F.freeNode l)),
     pathWithFreeExceptionalData_uncapped_dependent P, pathWithFreeExceptionalData_follows P rules,
     fun l => funext (refs l), background, agreement⟩
-
-#print axioms initialSelectedChartPath_with_free_exceptional_data
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

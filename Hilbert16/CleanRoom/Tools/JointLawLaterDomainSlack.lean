@@ -1,21 +1,20 @@
 import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.MetricSpace.Thickening
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.NewLabelDomains
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.RetestOperationalSourceChoices
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
+import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
+import Hilbert16.PacketCalculus.SourceChildEvaluations
+import Hilbert16.OwningSymbols.DerivTails
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSupportedSource
+import Hilbert16.Blueprint.Pending.LabelGrowthShape
+import Hilbert16.Blueprint.FlagCalculus.HeldPreparationLists
+import Hilbert16.FramePolynomial.RequestBoundsRestriction
+import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
+import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
+import Hilbert16.OwningSymbols.Pending.PreparedNextHeld
+import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
+import Hilbert16.OwningSymbols.TailDemandWords
 /-! # Ordinary slack for the finite domains of a later request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint

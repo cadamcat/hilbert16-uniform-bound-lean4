@@ -1,34 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenLayerPathZero
-import Hilbert16.TerminalAnnuli.GenLayerSubarc
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Flat
-import Hilbert16.TerminalAnnuli.L3GenAtlas
 import Hilbert16.TerminalAnnuli.L3LayerZero
-import Hilbert16.TerminalAnnuli.L3Links
-import Hilbert16.TerminalAnnuli.L3PathBounds
 import Hilbert16.TerminalAnnuli.L3PathFacts
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3ShiftDeriv
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Letter values along actual paths over the straightened atlas
 
@@ -184,7 +156,5 @@ theorem l3_path_links (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     unfold gPhat gA
     rw [hb, geta_letter, Fin.snoc_last]
   exact ⟨W, hΘL, hΥL, hΘR, hΥR, hphat, hfacts⟩
-
-#print axioms l3_path_links
 
 end Hilbert16.TerminalAnnuli

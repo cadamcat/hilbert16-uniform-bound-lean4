@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
-import Hilbert16.OneRateLayers.PathSupply.Pending.AnchorFree
-import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
-import Hilbert16.OneRateLayers.PathSupply.Pending.KindTail
-import Hilbert16.OneRateLayers.PathSupply.SeedFamilyData
-import Hilbert16.OneRateLayers.PathSupply.SeedKinds
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonLogThresholds
-import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.FlagEvaluation
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedControlledFamily
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedPaths
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedTest
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedVariations
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.FlagEvaluation
+import Hilbert16.PacketCalculus.EvaluationWindow
 /-! # Independent anchor tests of the constant chart atlas -/
 
 noncomputable section
@@ -128,16 +99,5 @@ def seedIndependentTests (hchart : R.ordinary.larger ⊆ E.domain) (hJ : 1 ≤ J
   · intro e he
     rcases hkind e he with ⟨j, hj⟩ | ⟨j, hj⟩ | ⟨i, j, -, hj⟩ | ⟨i, j, -, hj⟩ <;>
       simp [hj, RateExpression.ClockFree]
-
-/-- Every saturated target sequence in a chart room has independent anchor tests. -/
-theorem independentAnchorTests_exists (R : PacketRequest m n k b)
-    (T : PacketTargets (initialChartCore C hm E V hV hVsub) R)
-    (hchart : R.ordinary.larger ⊆ E.domain)
-    (hroom : ∀ t : Space n, complexify t ∈ R.ordinary.larger →
-      t ∈ Metric.ball b E.radius) : Nonempty (IndependentAnchorTests T []) := by
-  obtain ⟨P, hP, Sup, hSup⟩ := exists_chartVariationSupply R T hchart hroom
-  obtain ⟨J, hJ, W, U, UC, qbase, hbase, Tf, hspec, hkind⟩ :=
-    exists_seedControlledFamily R T P hP Sup hSup
-  exact ⟨seedIndependentTests hchart (by omega) Tf hspec hkind⟩
 
 end Hilbert16.TerminalAtlas.InitialChartData

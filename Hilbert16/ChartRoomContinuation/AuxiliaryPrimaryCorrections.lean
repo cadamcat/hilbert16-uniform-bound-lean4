@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
 import Hilbert16.ImplicitRoots.InterpolationTarget
 /-! # Uniqueness of the two remaining primary corrections -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -37,7 +32,5 @@ theorem interpolation_primary_corrections_unique {n : ℕ} (u c₀ : ℝ) (r : �
       by simpa [Complex.mul_re, Complex.mul_im] using congrArg Complex.im eq⟩
   exact ⟨funext fun j => mul_right_cancel₀ evenNe (coordinates j).1,
     funext fun j => mul_right_cancel₀ oddNe (coordinates j).2⟩
-
-#print axioms interpolation_primary_corrections_unique
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

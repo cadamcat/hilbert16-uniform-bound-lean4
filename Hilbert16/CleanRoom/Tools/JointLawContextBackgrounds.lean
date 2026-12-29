@@ -1,38 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
 import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundChildGrowth
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundChildWeights
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundTransitionJets
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointBackgroundChildren
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # The background transitions of a polynomial at the demands of its context
 
 A polynomial has the backgrounds of its context. Its canonical background transitions are estimated from the context
 alone. The context may have further finite demands, which the inputs of the polynomial do not have.
 Source: `03-separation.tex:91–98,132–147`; `04-calculus.tex:46–77,101–109,141–158,280–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -176,7 +152,5 @@ theorem polynomialBackgrounds_of_context {A : PacketTuple C s} {p : PacketPolyno
   rcases List.mem_append.mp hd with hd | hd
   · exact Bc.threshold_expressions d hd
   · exact names₀ d hd
-
-#print axioms polynomialBackgrounds_of_context
 
 end Hilbert16.CleanRoom.JointGrowth

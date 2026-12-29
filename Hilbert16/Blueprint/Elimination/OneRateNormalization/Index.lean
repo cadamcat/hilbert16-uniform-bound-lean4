@@ -1,8 +1,5 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.Dimension
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `LayerTailRequest.index`

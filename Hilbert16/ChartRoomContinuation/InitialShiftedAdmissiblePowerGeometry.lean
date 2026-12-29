@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.ChartRoomContinuation.InitialShiftedSixthPowerGeometry
 import Hilbert16.ChartRoomContinuation.InitialAdmissibleRetainedBuffer
-import Hilbert16.ChartRoomContinuation.InitialCollarCost
-import Hilbert16.ChartRoomContinuation.InitialFringeRatio
 import Hilbert16.ChartRoomContinuation.InitialShiftedAdmissibleInwardBuffer
 import Hilbert16.ChartRoomContinuation.InitialShiftedAdmissiblePowerRoom
-import Hilbert16.ChartRoomContinuation.InitialShiftedInwardBarrier
-import Hilbert16.ChartRoomContinuation.InitialShiftedSideContour
-import Hilbert16.ChartRoomContinuation.InitialShiftedSixthPowerGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart3
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Polynomial chart geometry with a corrected side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -441,7 +424,5 @@ theorem initialShiftedAdmissiblePowerGeometry_exists_from_cut
     rw [roomCollar, baseCollar, s.1]
     exact ⟨rfl, facts.2.2.1, facts.1.le, facts.2.2.2, s.2.1, s.2.2.1⟩
   · exact fun _ _ _ hz => heightBound hz
-
-#print axioms initialShiftedAdmissiblePowerGeometry_exists_from_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

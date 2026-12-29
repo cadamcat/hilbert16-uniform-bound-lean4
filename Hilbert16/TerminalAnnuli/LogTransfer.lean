@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
+import Hilbert16.Blueprint.Subdivision.ScalarForms
+import Hilbert16.TerminalAnnuli.ChartDynamics
 import Hilbert16.TerminalAnnuli.MixedUnique
-import Hilbert16.TerminalAnnuli.ReparamIcc
 import Hilbert16.TerminalAnnuli.SubarcClock
+import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # The mixed transfer computes logarithmic state displacements
 
@@ -30,52 +21,6 @@ namespace Hilbert16.TerminalAnnuli
 open Hilbert16.Blueprint Set
 
 variable {d a : ℕ} {A : PolynomialFieldFamily d a}
-
-/-- The logarithmic state of a path known on a closed interval, as a function
-of the logarithmic clock. -/
-theorem path_log_clock (P : ScalarIdentityPiece A) {ε : ℝ} (N : AnnulusForm P ε)
-    (hm : N.statePower = 1) (hc : N.clockPower = 0) (V : PolynomialVectorField)
-    (hV : V.DegreeLE d) (γ : ℝ → Plane) {α β : ℝ} (hαβ : α < β)
-    (hγ : ∀ s ∈ Icc α β, HasDerivAt γ (V.toFun (γ s)) s)
-    (hreg : ∀ s ∈ Icc α β, Fin.append (A.parameter V) (planeCoordinates (γ s)) ∈ P.region) :
-    ∃ W : ℝ → ℝ,
-      (StrictMonoOn (logClockAlong P V γ) (Icc α β) ∨
-        StrictAntiOn (logClockAlong P V γ) (Icc α β)) ∧
-      (∀ s ∈ Icc α β, W (logClockAlong P V γ s) = logStateAlong P V γ s) ∧
-      ∀ s ∈ Icc α β, HasDerivAt W
-        (N.amplitude (A.parameter V) * N.factor.field.realValue (Fin.append (Fin.append
-          (N.factor.ordinary (A.parameter V))
-          (logTrajProfiles N.profiles.clockPower N.profiles.statePower
-            (fun j => N.profiles.coefficient j (A.parameter V))
-            (logClockAlong P V γ s) (W (logClockAlong P V γ s))))
-          (fun _ : Fin 1 => (0 : ℝ)))) (logClockAlong P V γ s) := by
-  set p := A.parameter V with hp
-  set θ := logClockAlong P V γ with hθ
-  set v := logStateAlong P V γ with hv
-  set θ' : ℝ → ℝ := fun s =>
-    P.clockVelocity (Fin.append p (planeCoordinates (γ s))) / (chartAlong P V γ s).1 with hθ'
-  set G : ℝ → ℝ := fun s => N.amplitude p * N.factor.value p
-    (N.profiles.value p (chartAlong P V γ s).1 (chartAlong P V γ s).2) 0 with hG
-  have hdyn : ∀ s ∈ Icc α β,
-      HasDerivAt θ (θ' s) s ∧ θ' s ≠ 0 ∧ HasDerivAt v (G s * θ' s) s := fun s hs =>
-    annulus_log_dynamics P N hm hc V hV γ s (hγ s hs) (hreg s hs)
-  obtain ⟨W, hmono, hleft, hder⟩ := clock_reparam_Icc hαβ (fun s hs => (hdyn s hs).1)
-    (fun s hs => (hdyn s hs).2.1) (fun s hs => (hdyn s hs).2.2)
-  refine ⟨W, hmono, hleft, fun s hs => ?_⟩
-  have hd := hder s hs
-  have hτ : 0 < (chartAlong P V γ s).1 := P.positive_clock _ (hreg s hs)
-  have hu : 0 < (chartAlong P V γ s).2 := N.positive_state _ (hreg s hs)
-  have hX : logTrajProfiles N.profiles.clockPower N.profiles.statePower
-      (fun j => N.profiles.coefficient j p) (θ s) (W (θ s)) =
-      N.profiles.value p (chartAlong P V γ s).1 (chartAlong P V γ s).2 := by
-    funext j
-    rw [hleft s hs]
-    simp only [logTrajProfiles]
-    rw [profiles_value_eq_exp N.profiles p _ _ hτ hu j]
-    rfl
-  convert hd using 1
-  rw [hX]
-  rfl
 
 /-- The signed version: with clock `s log τ`, `s = ±1`, the state solves the
 logarithmic equation with amplitude `s A₀` and clock powers `s a`. -/
@@ -168,9 +113,5 @@ theorem log_transfer_eq (D : LogSpecData nL nR r k) (M : MixedRoom D.spec) (ord 
   have h1 := heq (right_mem_Icc.mpr zero_le_one)
   simp only [mul_one] at h1
   exact h1.symm
-
-#print axioms path_log_clock
-#print axioms log_transfer_eq
-#print axioms path_log_clock_signed
 
 end Hilbert16.TerminalAnnuli

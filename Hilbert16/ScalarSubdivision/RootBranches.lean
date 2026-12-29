@@ -1,8 +1,5 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ComplexRootGraphs
-import Hilbert16.ScalarSubdivision.ComplexRoots
 import Hilbert16.ScalarSubdivision.GraphComposition
-import Hilbert16.ScalarSubdivision.PolynomialRoots
 /-! # Complex analytic branches of polynomial roots -/
 
 noncomputable section
@@ -42,13 +39,6 @@ theorem value_analytic (j : Fin G.count) : AnalyticOn ℝ (G.value j) (G.base j)
     exact (Complex.ofRealCLM.analyticAt _).comp_analyticWithinAt (him p hp)
   exact hre'.add (him'.mul analyticOn_const)
 
-theorem value_isRoot (j : Fin G.count) (p : Space n) (hp : p ∈ G.base j) :
-    MvPolynomial.eval₂ Complex.ofRealHom
-      (Fin.snoc (fun i => (p i : ℂ)) (G.value j p)) f = 0 := by
-  have hm := (G.covers p (G.realPart j p)
-    (G.imaginaryPart j (Fin.snoc p (G.realPart j p)))).mpr ⟨j, hp, rfl, rfl⟩
-  exact ((mem_complexRootRelation_snoc f p _ _).mp hm).2
-
 theorem covers_value (p : Space n) (hp : p ∈ polynomialNonzeroBase f) (z : ℂ)
     (hz : MvPolynomial.eval₂ Complex.ofRealHom (Fin.snoc (fun i => (p i : ℂ)) z) f = 0) :
     ∃ j, p ∈ G.base j ∧ z = G.value j p := by
@@ -60,9 +50,5 @@ theorem covers_value (p : Space n) (hp : p ∈ polynomialNonzeroBase f) (z : ℂ
   · simpa only [value_re] using hRe
   · rw [hRe] at hIm
     simpa only [value_im] using hIm
-
-#print axioms value_im_definable
-#print axioms value_analytic
-#print axioms covers_value
 
 end Hilbert16.ScalarSubdivision.ComplexAnalyticRootGraphs

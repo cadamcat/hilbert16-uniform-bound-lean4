@@ -1,45 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarLater
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalMember
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalRoom
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.Calculus.ScheduledWordInventory
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.Separation.Pending.UniformTerminalFamily
 /-! # The common initial request for the finite derivative inventory
 
 Take the intersection of the ordinary germ rooms and the union
@@ -48,7 +10,6 @@ then supplies every occurrence with the same initial working cut.
 Source: `03-separation.tex:91–112,142–172,1065–1166,1335–1354`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -125,8 +86,5 @@ theorem scheduledTerminalInventory {ι : Type} [Finite ι] (close : UsesPaidCont
       (by rw [B.common]; exact inner x) (by rw [B.common]; exact paid))
   · let x : J := ⟨i, ell, mem⟩
     exact ⟨room x, compact x, (inner x).trans (small x), terminal x⟩
-
-#print axioms ScheduledWordData.commonSeed
-#print axioms scheduledTerminalInventory
 
 end Hilbert16.CleanRoom.Route

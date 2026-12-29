@@ -1,34 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.GraphInputJetBound
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
 import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SolvedNode
 import Hilbert16.CleanRoom.Calculus.TrialPlaces
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.SheetService
 /-! # The sheets above the real ray are read
 
 Through every far point of a sheet above the real ray runs one of the served old trials. The old raw functions which the old answers
@@ -36,7 +15,6 @@ pay along these trials are bounded there with their defects. The logarithms at t
 hold in the sizes of the new bands. The defects of the equations are small, so the Jacobian is bounded below, and the sheet is read.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,223–241,839–869,905–977`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -131,42 +109,6 @@ variable {K : PacketCore G.Lift F n b} {W : PacketRequest m n k b} {T : PacketTe
   (logs : ∀ sign j l, K.logarithm sign j l = (G.atDepth sign j.castSucc).pullback G.erase (S.context.logarithm sign j l))
 
 include logs in
-/-- An evaluated new test has a sheet at every point of its rooms, at the determination of the band. -/
-theorem exists_seed_sheet {sign : Bool} {j : Fin m} {z : ℂ} (hz : z ∈ (T.geometry.room sign j).domain) :
-    Nonempty (VectorRepresentativeAt (G.atDepth sign j.castSucc) (seed.lift sign j) (T.input z)) := by
-  obtain ⟨r⟩ := exists_representative (seed.logarithm sign j j) hz
-  rw [seed.logarithm_lift] at r
-  revert r
-  rw [logs]
-  exact fun r => ⟨⟨r.representative.graph, r.contains.1, r.same_lift⟩⟩
-
-include logs in
-/-- The old logarithms over a sheet at the determination of an evaluated test are its logarithms.
-Source: `02-flags.tex:352–364`; `04-calculus.tex:95–109,223–241`. -/
-theorem logarithm_on_sheet {sign : Bool} {j : Fin m} {z : ℂ} (hz : z ∈ (T.geometry.room sign j).domain)
-    (s : VectorRepresentativeAt (G.atDepth sign j.castSucc) (seed.lift sign j) (T.input z)) (l : Fin m) :
-    ∃ f : RepresentativeAt (S.context.logarithm sign j l) (G.erase (seed.lift sign j))
-      ((G.atDepth sign j.castSucc).graphInput s.representative (T.input z)), f.value = (T.geometry.determination sign j).logarithm l z := by
-  obtain ⟨r⟩ := exists_representative (seed.logarithm sign j l) hz
-  have value := (evaluation_jet (seed.logarithm sign j l) hz r []).symm.trans (seed.logarithm_identity sign j l z hz)
-  have lift := seed.logarithm_lift sign j l
-  revert r
-  generalize (seed.logarithm sign j l).lift = L at lift ⊢
-  subst lift
-  rw [logs]
-  intro r value
-  have same := graphInput_germ (r.same_lift.trans s.same_lift.symm) r.contains.1 s.contains
-  have dom : (G.atDepth sign j.castSucc).graphInput s.representative (T.input z) ∈
-      (S.context.logarithm sign j l).domain r.representative.scalar := by
-    rw [← same.eq_of_nhds]
-    exact r.contains.2
-  refine ⟨⟨r.representative.scalar, dom, r.representative.same_lift.trans (congrArg G.erase r.same_lift)⟩, ?_⟩
-  refine Eq.trans ?_ value
-  change (S.context.logarithm sign j l).value r.representative.scalar _ = (S.context.logarithm sign j l).value r.representative.scalar
-    ((G.atDepth sign j.castSucc).graphInput r.representative.graph (T.input z))
-  rw [same.eq_of_nhds]
-
-include logs in
 /-- The old logarithms over a sheet at another determination, where the logarithms of the scalar have at the point the germs of the
 determination of the evaluated test, are its logarithms. Source: `02-flags.tex:352–364`; `04-calculus.tex:95–109,223–241,998–1004`. -/
 theorem logarithm_on_sheet_at {sign : Bool} {j : Fin m} {z : ℂ} (hz : z ∈ (T.geometry.room sign j).domain) {L : G.Lift} (l : Fin m)
@@ -206,10 +148,5 @@ theorem exists_sheet_at {sign : Bool} {j : Fin m} {z : ℂ} (hz : z ∈ (T.geome
   exact fun r => ⟨⟨r.representative.graph, r.contains.1, r.same_lift⟩⟩
 
 end Seeds
-
-#print axioms exists_defects_small
-#print axioms sheet_input_jets
-#print axioms logarithm_on_sheet
-#print axioms logarithm_on_sheet_at
 
 end Hilbert16.CleanRoom.Series

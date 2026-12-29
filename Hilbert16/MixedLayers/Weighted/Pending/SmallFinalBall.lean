@@ -1,50 +1,6 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
 import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastTrueAnalyticWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.SmallValueAnalytic
-import Hilbert16.MixedLayers.Weighted.Pending.SmallWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.InverseClockArgument
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
-import Hilbert16.OneRateLayers.Pending.ShiftBound
-import Hilbert16.Retest.PrefixSupport
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -61,44 +17,6 @@ private theorem smallFinal_poleUnit_ne_zero {A : PrimitiveFlagMap (.mixed S C) D
   apply mul_ne_zero
   · exact_mod_cast div_ne_zero (ne_of_gt (g.leading_pos 0)) (ne_of_gt (g.leading_pos 1))
   · exact Complex.exp_ne_zero _
-
-private theorem smallFinal_ratioUnit_lower {A : PrimitiveFlagMap (.mixed S C) D}
-    {G : MixedTreeCoefficients S} (g : MixedUnbalancedGeometry A 0) (κ : MixedSmallConstants g G)
-    (w : ComplexSpace n) (hw : w ∈ κ.box) :
-    g.leadingCoeff 0 / g.leadingCoeff 1 * Real.exp (-3 * κ.backgroundBound) ≤
-      ‖g.ratioUnit (fastExtension D) w‖ := by
-  have hc : 0 < g.leadingCoeff 0 / g.leadingCoeff 1 :=
-    div_pos (g.leading_pos 0) (g.leading_pos 1)
-  have hc0 : 0 < g.leadingCoeff 0 := g.leading_pos 0
-  have hc1 : 0 < g.leadingCoeff 1 := g.leading_pos 1
-  have hb0 := κ.box_background w hw (g.leadingNode 0)
-  have hb1 := κ.box_background w hw (g.leadingNode 1)
-  have hbk := κ.box_background w hw g.ratioNode
-  have hb0' : -κ.backgroundBound ≤ ((fastExtension D).background w (g.leadingNode 0)).re ∧
-      ((fastExtension D).background w (g.leadingNode 0)).re ≤ κ.backgroundBound :=
-    abs_le.mp ((Complex.abs_re_le_norm _).trans hb0)
-  have hb1' : -κ.backgroundBound ≤ ((fastExtension D).background w (g.leadingNode 1)).re ∧
-      ((fastExtension D).background w (g.leadingNode 1)).re ≤ κ.backgroundBound :=
-    abs_le.mp ((Complex.abs_re_le_norm _).trans hb1)
-  have hbk' : ((fastExtension D).background w g.ratioNode).re ≤ κ.backgroundBound :=
-    (abs_le.mp ((Complex.abs_re_le_norm _).trans hbk)).2
-  have hre : -3 * κ.backgroundBound ≤
-      ((fastExtension D).background w (g.leadingNode 0) -
-        (fastExtension D).background w (g.leadingNode 1) -
-        (fastExtension D).background w g.ratioNode).re := by
-    simp only [Complex.sub_re]
-    linarith
-  have hnorm : ‖g.ratioUnit (fastExtension D) w‖ =
-      (g.leadingCoeff 0 / g.leadingCoeff 1) * Real.exp
-        ((fastExtension D).background w (g.leadingNode 0) -
-          (fastExtension D).background w (g.leadingNode 1) -
-          (fastExtension D).background w g.ratioNode).re := by
-    rw [MixedUnbalancedGeometry.ratioUnit]
-    rw [norm_mul, Complex.norm_real, Complex.norm_exp]
-    simp [otherMixedClock]
-    rw [abs_of_pos hc0, abs_of_pos hc1]
-  rw [hnorm]
-  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hre) hc.le
 
 private theorem smallFinal_corrections_small {A : PrimitiveFlagMap (.mixed S C) D}
     {G : MixedTreeCoefficients S} (g : MixedUnbalancedGeometry A 0) (κ : MixedSmallConstants g G)

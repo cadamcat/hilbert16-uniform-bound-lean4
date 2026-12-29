@@ -1,25 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Room
+import Hilbert16.LocalElimination.TestLaws
 import Hilbert16.CleanRoom.Store
 import Hilbert16.CleanRoom.Transport
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # A square subsystem of the previously calculated slots
 
@@ -28,7 +10,6 @@ zero gives the limiting Jacobian. The datum for each equation and
 the context is the datum certified for that same core.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -94,9 +75,6 @@ def system : RealSquarePacketSystem (problem Y indices ready reg) where
     change (P.core.realFunction x).im = 0
     rw [← P.core.realFunction_identity x hx, P.actual x hx, Complex.ofReal_im]
 
-theorem equation_core (i : Fin q) : (problem Y indices ready reg).equation i =
-    (Y (indices i)).core := rfl
-
 theorem equation_value (i : Fin q) (x : Space ((n + q) + k))
     (hx : x ∈ (Y 0).core.realDomain) :
     ((system Y indices ready reg).field i).value x = (Y (indices i)).value x := by
@@ -104,8 +82,5 @@ theorem equation_value (i : Fin q) (x : Space ((n + q) + k))
   have hy : x ∈ P.core.realDomain := (ready.2.2.2 (indices i)).symm.subset hx
   change (P.core.realFunction x).re = _
   rw [← P.core.realFunction_identity x hy, P.actual x hy, Complex.ofReal_re]
-
-#print axioms system
-#print axioms equation_value
 
 end Hilbert16.CleanRoom.Stage

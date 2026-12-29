@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
 import Hilbert16.CleanRoom.Calculus.PreparedRouteVisibleCenterScales
-import Hilbert16.CleanRoom.Recursion
 /-! # The selected numerical floor at the prepared derivative center -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -48,8 +46,5 @@ theorem prepared_selected_center_floor_modes (θ : NumericalWidth) (H : ℕ → 
   rcases prepared_visible_or_negligible θ H with ⟨s, strict, K, hK, bound⟩ | negligible
   · exact ⟨s, strict, Or.inl ⟨K, hK, Eventually.of_forall bound⟩⟩
   · exact ⟨id, strictMono_id, Or.inr negligible⟩
-
-#print axioms prepared_center_floor_choice
-#print axioms prepared_selected_center_floor_modes
 
 end Hilbert16.CleanRoom.Route

@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.GraphPartitionTests
 import Hilbert16.Preparation.GraphProjections
-import Hilbert16.Preparation.Statements
 /-!
 # Compatibility and signs under graph projection
 

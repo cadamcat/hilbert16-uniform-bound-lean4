@@ -1,11 +1,8 @@
 import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
 import Hilbert16.Retest.CoefficientTransport
 import Hilbert16.Retest.FiniteJet
 import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Support-preserving coefficient extraction
 
@@ -112,36 +109,6 @@ noncomputable def jetTransport (a : CoefficientArray n (ChartGerm d))
     CoefficientArray n (ChartGerm c) :=
   a.transport hB hpos (fun p => φ.weightedJet (word p) (weight p))
 
-/-- Its coefficients are exactly the finite germ-jet extraction sums,
-including all exponent collisions. -/
-theorem jetTransport_coeff (a : CoefficientArray n (ChartGerm d))
-    {B : Set (FlagExponent n)} (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (φ : OrdinaryChartMap c d)
-    (word : FlagExponent n × List (FlagExponent n) → List (Fin d.dimension))
-    (weight : FlagExponent n × List (FlagExponent n) → ChartGerm c) (g : FlagExponent n) :
-    (a.jetTransport hB hpos φ word weight).coeff g =
-      extractTaylorCoefficient a.prefixLeftFinite hB hpos
-        (fun p => weight p * φ.pullback (ChartGerm.iteratedJet (word p) (a.coeff p.1))) g := rfl
-
-/-- Zero ordinary coefficient germs remain zero through array extraction. -/
-theorem jetTransport_coeff_eq_zero (a : CoefficientArray n (ChartGerm d))
-    {B : Set (FlagExponent n)} (hB : PrefixLeftFinite B) (hpos : ∀ b ∈ B, 0 < b)
-    (φ : OrdinaryChartMap c d)
-    (word : FlagExponent n × List (FlagExponent n) → List (Fin d.dimension))
-    (weight : FlagExponent n × List (FlagExponent n) → ChartGerm c)
-    (hzero : a.coeff = 0) : (a.jetTransport hB hpos φ word weight).coeff = 0 :=
-  a.transport_coeff_eq_zero hB hpos (fun p => φ.weightedJet (word p) (weight p)) hzero
-
 end CoefficientArray
-
-#print axioms support_extractTaylorCoefficient_subset
-#print axioms prefixLeftFinite_extractTaylorCoefficient
-#print axioms prefixLeftFinite_coefficientTransport
-#print axioms CoefficientArray.transport
-#print axioms CoefficientArray.support_transport_subset
-#print axioms CoefficientArray.transport_coeff_eq_zero
-#print axioms CoefficientArray.jetTransport
-#print axioms CoefficientArray.jetTransport_coeff
-#print axioms CoefficientArray.jetTransport_coeff_eq_zero
 
 end Hilbert16.Retest

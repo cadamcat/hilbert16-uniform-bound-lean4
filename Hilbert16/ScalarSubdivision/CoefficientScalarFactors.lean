@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.ProfileNormalization
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RealProfileNormalization
 import Hilbert16.ScalarSubdivision.ScalarFactorRooms
-import Hilbert16.ScalarSubdivision.SplitAnalyticField
 import Hilbert16.ScalarSubdivision.SplitCoefficientRationalFields
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
 /-! # Finite normalized analytic rooms for coefficient corrections -/
 
 noncomputable section
@@ -71,7 +57,5 @@ theorem exists_coefficientScalarFactors {a s n N q : ℕ} {U : Fin s → Space n
       (hbase _ hp).1 (hbase _ hp).2.1).trans
         (congrArg (fun z => fieldProfileValue F (ordinary p) 0 * z) (hv k p X 0).symm)
       )
-
-#print axioms exists_coefficientScalarFactors
 
 end Hilbert16.ScalarSubdivision

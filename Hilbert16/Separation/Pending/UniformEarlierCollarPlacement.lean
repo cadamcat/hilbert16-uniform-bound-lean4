@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ClockValue
+import Hilbert16.Separation.UniformFamilies
 import Hilbert16.Separation.Pending.UniformCollarClears
 import Hilbert16.Separation.Pending.UniformGoodsUnderSides
 import Hilbert16.Separation.Pending.UniformLogSensitivity
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The new collars of a successor family lie in the regions of an earlier upgrade, uniformly
 
@@ -65,10 +54,6 @@ private theorem rateExpression_eval_eq_of_referenceLog {P Q : FreePath F}
 
 namespace SamePacketPath
 
-private theorem refl {R : PacketRequest m n k b} (T : PacketTest F n b R) :
-    SamePacketPath T T :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-
 private theorem symm {R R' : PacketRequest m n k b} {T : PacketTest F n b R}
     {U : PacketTest F n b R'} (h : SamePacketPath T U) : SamePacketPath U T :=
   ⟨h.1.symm, h.2.1.symm, h.2.2.1.symm, h.2.2.2.1.symm, h.2.2.2.2.1.symm, h.2.2.2.2.2.symm⟩
@@ -117,55 +102,7 @@ private theorem samePacketPath_of_heq_left {R₀ R₁ : PacketRequest m n k b}
   rw [eq_of_heq h]
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- `SamePacketPath` is invariant under heterogeneous equalities of its two ends. -/
-private theorem samePacketPath_of_heq_ends {R₀ R₁ R₂ R₃ : PacketRequest m n k b}
-    {T₀ : PacketTest F n b R₀} {T₁ : PacketTest F n b R₁}
-    {T₂ : PacketTest F n b R₂} {T₃ : PacketTest F n b R₃}
-    (e₀ : R₀ = R₁) (h₀ : HEq T₀ T₁) (h : SamePacketPath T₁ T₂)
-    (e₁ : R₃ = R₂) (h₁ : HEq T₃ T₂) : SamePacketPath T₀ T₃ := by
-  cases e₀
-  cases e₁
-  rw [eq_of_heq h₀, eq_of_heq h₁]
-  exact h
-
 /-! ## The ready filter dominates large times -/
-
-/-- A statement for all large times holds along the ready filter past each member's path start.
-Source: 02-flags.tex:286–291; 03-separation.tex:91–112,1335–1374. -/
-private theorem readyFilter_of_atTop {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) {Q : ℝ → Prop} (hQ : ∀ᶠ u in atTop, Q u) :
-    ∀ᶠ x in readyFilter A, (A.test x.1).path.start < x.2 → Q x.2 := by
-  by_cases hι : Nonempty ι
-  · obtain ⟨i₀⟩ := hι
-    have hm : 0 < m := by
-      have h := (A.test i₀).path.smallest_last
-      omega
-    let last : Fin m := ⟨m - 1, by omega⟩
-    have hlast : ∀ P : FreePath F, P.smallestNode = last := by
-      intro P
-      apply Fin.ext
-      show P.smallestNode.val = m - 1
-      have h := P.smallest_last
-      omega
-    obtain ⟨e, he_mem, he_eq⟩ := A.logarithm_comparisons last
-    obtain ⟨T, hT⟩ := eventually_atTop.1 hQ
-    have hgate : familyGate A (⟨[(.logarithm last, Real.exp T)]⟩ : RateThreshold m) := by
-      intro e' he'
-      rw [List.mem_singleton] at he'
-      exact ⟨e, he_mem, by rw [he', he_eq]⟩
-    refine readyFilter_mem_of _ (⟨[(.logarithm last, Real.exp T)]⟩ : RateThreshold m) hgate (clockFree_singleton trivial) ?_
-    intro i u _ _ hx
-    simp only [Set.mem_setOf_eq]
-    intro hstart
-    simp only [RateThreshold.Ready, List.mem_singleton, forall_eq] at hx
-    have hc : Real.exp T ≤ (A.test i).path.referenceLog last u := hx
-    have hlog : (A.test i).path.referenceLog last u = Real.exp u := by
-      rw [← hlast (A.test i).path]
-      exact (A.test i).path.smallest_log u hstart
-    rw [hlog] at hc
-    exact hT u (Real.exp_le_exp.mp hc)
-  · refine Eventually.of_forall (fun x => ?_)
-    exact absurd ⟨x.1⟩ hι
 
 /-! ## Cubic background comparison of one controlled family with a second one
 

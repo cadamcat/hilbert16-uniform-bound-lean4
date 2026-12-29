@@ -36,8 +36,4 @@ theorem rescaledRational_identity (N D : Polynomial ℝ) (s γ z : ℝ)
     Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, eval_translatedPolynomial, zero_add]
   field_simp
 
-#print axioms natDegree_rescaledNumerator_le
-#print axioms natDegree_rescaledDenominator_le
-#print axioms rescaledRational_identity
-
 end Hilbert16.ScalarSubdivision

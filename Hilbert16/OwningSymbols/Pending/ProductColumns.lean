@@ -1,22 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.NormalTails
 import Hilbert16.OwningSymbols.Pending.ProductGrowth
 import Hilbert16.OwningSymbols.Pending.ProductOccurrences
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.Retest.JetProduct
 /-! # Products on the safe column of the selected family
 
 Source: 03-separation.tex:149–172 and 04-calculus.tex:46–77,245–313.

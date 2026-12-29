@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
 noncomputable section
 
 namespace Hilbert16.MixedLayers

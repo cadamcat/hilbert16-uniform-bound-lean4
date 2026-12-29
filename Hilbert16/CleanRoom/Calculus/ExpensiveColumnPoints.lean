@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OrdinaryColumnGrowth
 /-! # The band of an expensive column point
 
@@ -13,7 +10,6 @@ Source: `02-flags.tex:581–612,842–877`;
 `03-separation.tex:149–172`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -48,7 +44,5 @@ theorem expensive_column_point
   have width := (G.room sign p).collar_positive z.re past
   change (G.room sign p).good z.re - (G.room sign p).collarWidth z.re < signedHeight sign z at lower
   linarith
-
-#print axioms expensive_column_point
 
 end Hilbert16.CleanRoom.Series

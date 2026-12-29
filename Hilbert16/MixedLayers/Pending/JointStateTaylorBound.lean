@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastHomologicalDefs
-import Hilbert16.MixedLayers.GeometricGevreyDefs
 import Hilbert16.MixedLayers.Pending.GevreyCauchyCoefficient
 noncomputable section
 

@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LogInverse
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.LogTransfer
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.TerminalAnnuli.LogInverse
+import Hilbert16.TerminalAnnuli.LogReverse
 import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
 /-!
 # Mixed arguments of a logarithmic passage between two clocks
 
@@ -186,9 +176,5 @@ theorem passageW_right (D : LogSpecData nL nR r k) (M : MixedRoom D.spec) (ord :
     passageW D M ord A₀ χ θL vL θR θR =
       vL + A₀ * (θR - θL) + M.solution (argsFrom D ord A₀ χ θL vL θR) 1 := by
   simp only [passageW, div_self (sub_pos.mpr hL).ne']
-
-#print axioms argsFrom_analytic
-#print axioms argsFrom_transfer
-#print axioms argsFrom_inverse
 
 end Hilbert16.TerminalAnnuli

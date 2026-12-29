@@ -1,38 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
 import Hilbert16.Blueprint.FlagCalculus.SourcePlanKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.InnerBox
 import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LeafComponentRoom
-import Hilbert16.OneRateLayers.Pending.RawBoundsPlanned
 import Hilbert16.OneRateLayers.Pending.SameFamilyPlanned
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
+import Hilbert16.MixedLayers.Charge.InnerBox
+import Hilbert16.OneRateLayers.Pending.InitialUses
+import Hilbert16.OneRateLayers.Pending.RawBoundsPlanned
 /-!
 # Plans of a charge chart
 
@@ -106,14 +80,6 @@ def transitionWeight (t : TransitionRequest m) : ℝ :=
       (1 + ∑ s, ∑ l, |(X.pres _ hν).exponent s l|)
   else 0
 
-theorem transitionWeight_nonneg (t : TransitionRequest m) : 0 ≤ X.transitionWeight t := by
-  unfold transitionWeight
-  split_ifs with hν
-  · have h2 : 0 ≤ ∑ s, ∑ l, |(X.pres _ hν).exponent s l| :=
-      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
-    positivity
-  · exact le_rfl
-
 /-- The largest Cauchy weight of the transitions of a request: on the fringe of band `j` the shifted
 arguments are at most `exp (θ Re Z_j)` with `θ` the exponent mass over the side weight, so this term
 makes the loss of the transition count at most `exp (Re Z_j / 4)`. The source chooses the side weight
@@ -150,11 +116,6 @@ constant pay the slope constants after the request (`08-mixed.tex:217–246,494�
 def detuningWeight (t : TransitionRequest m) : ℝ :=
   4 * (1 + ∑ l, |clockCoefficients (A.clockExpression 1) l - c₀ * clockCoefficients (A.clockExpression 0) l|) /
     (mixedLeadCoeff A * X.detuningRadius t)
-
-theorem detuningWeight_nonneg (t : TransitionRequest m) : 0 ≤ X.detuningWeight t := by
-  unfold detuningWeight
-  exact div_nonneg (mul_nonneg (by norm_num) (add_nonneg zero_le_one (Finset.sum_nonneg fun _ _ => abs_nonneg _)))
-    (mul_pos (mixedLeadCoeff_pos A) (X.detuningRadius_pos t)).le
 
 /-- The largest detuning weight of the transitions of a request. -/
 def detuningSideWeight (W : PacketRequest m n k b) : ℝ :=
@@ -202,8 +163,6 @@ theorem plan_held :
   obtain ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩ :=
     buildInitialSourcePlan_keepsHeld ((X.jet array).toCore X.nodes_pos) zeros kept
   exact ⟨⟨labels, uses, normalizations, transitions, earlierTransitions⟩, entries⟩
-
-#print axioms plan_held
 
 theorem plan_sideWeight (R' : PacketRequest m n k b) :
     X.sideWeight (buildInitialSourcePlan ((X.jet array).toCore X.nodes_pos) R').toPlannedPacketRequest.working ≤
@@ -268,8 +227,6 @@ theorem label_sideWeight (R' : PacketRequest m n k b) {l : Bool × PacketLabel m
     (hl : l ∈ (X.plan array R').working.labels) :
     X.labelWeight l ≤ (X.plan array R').working.minimumSideWeight :=
   X.requested_sideWeight array R' (Or.inl hl)
-
-#print axioms requested_sideWeight
 
 /-- The plans dominate the Cauchy weight of every transition of the initial plan. -/
 theorem transition_sideWeight (R' : PacketRequest m n k b) :

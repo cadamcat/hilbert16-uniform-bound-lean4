@@ -1,25 +1,6 @@
 import Hilbert16.AdditivePrimitives.InwardIntegral
 import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.AdditivePrimitives.ParametricJets
 import Hilbert16.AdditivePrimitives.RadialSlow
-import Hilbert16.AdditivePrimitives.ResonanceInverse
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.SelectedJetWord
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialArguments
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowPartial
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialWordPartial
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Jet estimates for formal radial truncations
 
@@ -276,12 +257,6 @@ theorem continuousOn_weight {q a : ℝ} {S : ℕ} (hq : 0 < q) {t R : ℝ} (ht :
   · refine (continuousOn_const.add ?_).pow S
     refine Real.continuousOn_log.comp (continuousOn_id.div_const q) fun x hx => ?_
     exact (div_pos (ht.trans_le hx.1) hq).ne'
-
-theorem weight_nonneg {q s a : ℝ} {S : ℕ} (hq : 0 < q) (hqs : q ≤ s) :
-    0 ≤ s ^ (-a) * (1 + Real.log (s / q)) ^ S := by
-  have : 0 ≤ Real.log (s / q) := Real.log_nonneg (by rw [le_div_iff₀ hq]; linarith)
-  have hs : 0 ≤ s ^ (-a) := Real.rpow_nonneg (hq.le.trans hqs) _
-  positivity
 
 /-- One inward comparison step with logarithmically weighted powers. -/
 theorem inward_step {q t R a K0 K M : ℝ} {S : ℕ} (hq : 0 < q) (hqt : q ≤ t) (htR : t ≤ R)

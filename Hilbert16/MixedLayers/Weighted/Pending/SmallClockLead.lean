@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 noncomputable section
 
 namespace Hilbert16.MixedLayers

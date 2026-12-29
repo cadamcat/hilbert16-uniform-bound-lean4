@@ -1,55 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.RetainedMeromorphicDefs
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.ErrorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.FastNumeratorSmall
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections.Analytic
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections.Presentation
-import Hilbert16.MixedLayers.Weighted.Pending.FastRatioCorrections.Slots
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotFactor
-import Hilbert16.MixedLayers.Weighted.Pending.FastTrueAnalyticWide
-import Hilbert16.MixedLayers.Weighted.Pending.RoomVerticalSegment
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioCorrections
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioCorrections.Identities
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioRegular
 import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioShape
-import Hilbert16.MixedLayers.Weighted.Pending.SmallRatioUnitShape
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.MixedLayers.Weighted.PoleMargins
-import Hilbert16.MixedLayers.Weighted.PreChart
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Weighted.Pending.RoomVerticalSegment
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -1058,16 +1008,6 @@ private theorem pathShift_eq_flagShift {W : PacketRequest m n k b} (E : FlagChar
   apply congrArg Neg.neg
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [hscale l]
-
-private theorem pathShift_norm {W : PacketRequest m n k b} (T : PacketTest F n b W)
-    (sign : Bool) (ν : Space m) (z : ℂ) (s : ℝ) :
-    ‖pathShift T sign ν z s‖ =
-      Real.exp (-(∑ l : Fin m, ν l * (Complex.exp (gluedLog T sign l (downSegment z s))).re)) := by
-  rw [pathShift, Complex.norm_exp, Complex.neg_re, Complex.re_sum]
-  apply congrArg Real.exp
-  rw [neg_inj]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
 
 private theorem pathShift_close {W : PacketRequest m n k b} (E : FlagChartExtension D)
     (T : PacketTest F n b W) (hrooms : ChartTestRooms E T) {sign : Bool} {j : Fin m}
@@ -2284,74 +2224,6 @@ private theorem late_shift_norm {W : PacketRequest m n k b} (E : FlagChartExtens
     rw [flagScales_input_eq_scale E T hz hbg i]
   rw [hsum, hscale]
   linarith
-
-/-- Beyond a logarithm threshold, a late shift times the leading reference scale is smaller than any
-positive target. -/
-private theorem late_shift_scale_small (ν : Space m) (i : Fin m) (hpos : 0 < ν i)
-    (hlow : ∀ l, l < i → ν l = 0) (M : ℝ) (pw : ℕ) (εm : VanishingModulus) (eta : ℝ)
-    (heta : 0 < eta) :
-    ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ChartComparison e) ∧
-      ∀ {W : PacketRequest m n k b} (E : FlagChartExtension D) (T : PacketTest F n b W),
-        ChartTestRooms E T →
-        2 + 4 * ∑ l, |if l = i then 0 else ν l / ν i| ≤ T.geometry.sideWeight →
-        T.geometry.constant ≤ M → T.geometry.bufferPower ≤ pw →
-        T.geometry.polylogPower ≤ pw →
-        (∀ u, T.geometry.commonStart ≤ u → T.geometry.error.value u ≤ εm.value u) →
-        ∀ (sign : Bool) (j : Fin m) (z : ℂ), j ≤ i →
-          z ∈ (T.geometry.room sign j).domain → H.Ready T.path z.re →
-          ‖flagShiftFrom E 0 ν (T.input z)‖ * Real.exp (T.path.referenceLog i z.re) ≤ eta := by
-  obtain ⟨Hdom, hHdom, hdom⟩ := chart_primary_dominance_of_start (C := D) ν i hpos hlow M pw εm
-  have hdecay := exp_mul_exp_div_pow_eventually_le (ν i / 2) (by positivity) pw eta heta
-  rw [eventually_atTop] at hdecay
-  obtain ⟨Y, hY⟩ := hdecay
-  let floor : ℝ := max Y 1
-  let Hfloor : RateThreshold m := ⟨[(RateExpression.logarithm i, floor)]⟩
-  have hHfloor : ∀ e ∈ Hfloor.comparisons, ChartComparison e := by
-    intro e he
-    have he' : e = (RateExpression.logarithm i, floor) := by simpa [Hfloor] using he
-    left
-    exact ⟨i, congrArg Prod.fst he'⟩
-  refine ⟨thresholdJoin Hdom Hfloor, thresholdJoin_comparisons hHdom hHfloor, ?_⟩
-  intro W E T hrooms hside hconst hbuf hpoly herr sign j z hji hz hready
-  have hsplit := ready_thresholdJoin.mp hready
-  have hdomIneq := hdom E T hrooms hside hconst hbuf hpoly herr sign j z hji hz hsplit.1
-  have hbg := hrooms.1 sign j z hz
-  have hnorm := late_shift_norm E T hz hbg ν i hdomIneq
-  have hL : floor ≤ T.path.referenceLog i z.re := by
-    have h := hsplit.2 (RateExpression.logarithm i, floor) (by simp [Hfloor])
-    change floor ≤ T.path.referenceLog i z.re at h
-    exact h
-  have hYle : Y ≤ T.path.referenceLog i z.re := le_trans (le_max_left _ _) hL
-  have hge1 : 1 ≤ T.path.referenceLog i z.re := le_trans (le_max_right _ _) hL
-  set L : ℝ := T.path.referenceLog i z.re
-  have hscale : (flagScales E (T.input z) i).re =
-      ((T.geometry.determination sign j).scale i z).re := by
-    rw [flagScales_input_eq_scale E T hz hbg i]
-  have hpow : (1 + L) ^ T.geometry.bufferPower ≤ (1 + L) ^ pw :=
-    pow_le_pow_right₀ (by dsimp [L]; linarith) hbuf
-  have hlower : Real.exp L / (1 + L) ^ pw ≤ (flagScales E (T.input z) i).re := by
-    have hdiv : Real.exp L / (1 + L) ^ pw ≤
-        Real.exp L / (1 + L) ^ T.geometry.bufferPower :=
-      div_le_div_of_nonneg_left (Real.exp_pos _).le (by positivity) hpow
-    have hret : Real.exp L / (1 + L) ^ T.geometry.bufferPower ≤
-        ((T.geometry.determination sign j).scale i z).re := by
-      simpa [FreePath.scale, L] using T.geometry.retained_buffer sign j i z hji hz
-    exact hdiv.trans (hscale.symm ▸ hret)
-  have hExpLe : Real.exp (-(ν i / 2) * (flagScales E (T.input z) i).re) ≤
-      Real.exp (-(ν i / 2) * (Real.exp L / (1 + L) ^ pw)) := by
-    refine Real.exp_le_exp.mpr ?_
-    have hcpos : (0 : ℝ) ≤ ν i / 2 := by positivity
-    have hmul := mul_le_mul_of_nonneg_left hlower hcpos
-    linarith
-  have hshift := hnorm.trans hExpLe
-  have hnonneg : (0 : ℝ) ≤ Real.exp L := (Real.exp_pos _).le
-  have hmul := mul_le_mul_of_nonneg_right hshift hnonneg
-  have hord : Real.exp (-(ν i / 2) * (Real.exp L / (1 + L) ^ pw)) * Real.exp L =
-      Real.exp L * Real.exp (-(ν i / 2) * Real.exp L / (1 + L) ^ pw) := by
-    rw [mul_comm]
-    refine congrArg (fun t => Real.exp L * Real.exp t) ?_
-    exact (mul_div_assoc (-(ν i / 2)) (Real.exp L) ((1 + L) ^ pw)).symm
-  exact (hmul.trans_eq hord).trans (hY L hYle)
 
 /-- An analytic ordinary factor is Lipschitz on the doubled chart ball, so on a controlled test it moves at most
 linearly in the height between a room point and the real point of the same column. -/

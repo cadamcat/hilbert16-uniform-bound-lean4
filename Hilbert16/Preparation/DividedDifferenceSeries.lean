@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Analytic.ConvergenceRadius
 import Hilbert16.Preparation.DividedDifference
-import Hilbert16.Preparation.Statements
 /-!
 # Convergent divided-difference series
 

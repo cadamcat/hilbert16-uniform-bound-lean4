@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.FixedCutEstimate
 /-!
 The weighted maximum estimate on the full coupled domain.
@@ -40,5 +32,3 @@ theorem separation_weighted_maximum_proof (G : CoupledFamily A E p ell)
     (fun i => L.barrier_regular i)
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.separation_weighted_maximum_proof

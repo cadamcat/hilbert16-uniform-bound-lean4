@@ -1,22 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.History
-import Hilbert16.FramePolynomial.JointRequestKeepsHeld
 import Hilbert16.FramePolynomial.RequestHistory
-import Hilbert16.FramePolynomial.SelectedHistory
+import Hilbert16.FramePolynomial.JointRequestKeepsHeld
 /-!
 # Retaining selected polynomial states as request histories
 
 Source: 03-separation.tex:78–112,1211–1287; 04-calculus.tex:34–77,95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial

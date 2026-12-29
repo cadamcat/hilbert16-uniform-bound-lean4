@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.CleanRoom.Calculus.AngularSeriesReserve
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesEuler
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # The reserve of finite coefficients of band series
 
 The installed coefficient operations keep the exponential costs of their
@@ -20,7 +9,6 @@ supported input sources. Iteration uses a finite depth at each coefficient.
 Source: 04-calculus.tex:245–313,315–385,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -124,8 +112,5 @@ theorem tailSeriesExp_hasReserve (x : TailSeries C D i hi) (hx : TailSeriesHasRe
   apply tailSeriesLocSum_hasReserve
   intro n
   exact tailSeriesScale_hasReserve _ _ (tailSeriesPow_hasReserve x hx n (control n))
-
-#print axioms tailSeriesGeom_hasReserve
-#print axioms tailSeriesExp_hasReserve
 
 end Hilbert16.CleanRoom

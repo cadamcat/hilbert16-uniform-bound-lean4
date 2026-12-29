@@ -1,33 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PlainWindowBandReads
 import Hilbert16.CleanRoom.Calculus.PlainWindowReadAssembly
-import Hilbert16.CleanRoom.Calculus.PreparedWindowBandSeams
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The common ordinary room for scalar zero-prefix estimates
 
 Use the equation readings at weight zero. At each finite order the
@@ -35,7 +9,6 @@ frame lead is fixed from the selected representatives, before the
 final distance of the shorter reference is known.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:46–77,494–537,540–605,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -107,7 +80,5 @@ theorem commonPlainWindows (K : Fin s → PacketCore Tag F n b) (fixed : CommonF
     (Finset.single_le_sum (fun i _ => lead0 i) (Finset.mem_univ e)) (fun _ => le_rfl)
     (Finset.single_le_sum (fun i _ => Nat.zero_le (jets i)) (Finset.mem_univ e)) subset_rfl
     (n₁ := n₁) (b₁ := b₁) (Q := Q) (κ := κ)
-
-#print axioms commonPlainWindows
 
 end Hilbert16.CleanRoom.PositiveAnalytic

@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.MixedAdmitted
-import Hilbert16.TerminalAnnuli.MixedExistence
 /-!
 # Big trim rooms covering prescribed data
 
@@ -27,7 +26,5 @@ theorem bigtrim_room_exists (S : MixedSpec) (b i p m : ℝ) (hb : 0 < b)
   obtain ⟨M, hlo, _, hin, hpslack, hmax⟩ := MixedRoom.exists_amp_between S (2 * b) b i p m
     (by linarith) hb (by linarith) hb2 hb3 hi hiR hp hpR hm
   exact ⟨M, hlo, hin, hpslack, hmax⟩
-
-#print axioms bigtrim_room_exists
 
 end Hilbert16.TerminalAnnuli

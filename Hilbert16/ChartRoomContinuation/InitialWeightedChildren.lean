@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonLogRates
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonLogThresholds
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 import Hilbert16.Separation.CutoffLeading
+import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonLogThresholds
+import Hilbert16.FlagPaths.RealCalc
 /-! # Uniform bounds on the child contributions of the original path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -65,7 +57,5 @@ theorem initialWeightedChildren_exists
     exact weighted.trans
       (mul_le_mul_of_nonneg_right weightLe (zero_le_one.trans (ulog_ready_rate ready i)))
   · exact ⟨0, ⟨[]⟩, le_rfl, by simp [familyGate], fun q => (members ⟨q⟩).elim⟩
-
-#print axioms initialWeightedChildren_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,31 +1,4 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCoefBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputGrowth
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawDecomposition
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
 /-! # The sources of the output
 
 The requested raws of the output take their source decompositions from the members' sources, its
@@ -36,7 +9,6 @@ and the frame's constants times one factor. Every output source records the memb
 frame source it comes from.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:101–127,245–285,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -122,17 +94,6 @@ theorem maxWordLength_le_wordBound (A₀ : PacketTuple C s) {R : PacketRequest m
     maxWordLength A₀ x.1 x.2.1 x.2.2 ≤ wordBound A₀ R :=
   Finset.single_le_sum (f := fun x : Bool × PacketLabel m => maxWordLength A₀ x.1 x.2.1 x.2.2)
     (fun _ _ => Nat.zero_le _) hx
-
-/-- A numerical level small against a precision. -/
-theorem level_numerics {N lam pm : ℝ} (hN : 0 ≤ N) (hlam1 : lam ≤ 1) (hpm0 : 0 < pm) :
-    N * (((1 - lam) * pm * min 1 pm / (N + 1)) / min 1 pm) ≤ (1 - lam) * pm := by
-  have hp1 : 0 < min 1 pm := lt_min one_pos hpm0
-  have hN1 : 0 < N + 1 := by linarith
-  have hA : 0 ≤ (1 - lam) * pm := mul_nonneg (sub_nonneg.mpr hlam1) hpm0.le
-  have he : (1 - lam) * pm * min 1 pm / (N + 1) / min 1 pm = (1 - lam) * pm / (N + 1) := by
-    rw [div_right_comm, mul_div_assoc, div_self hp1.ne', mul_one]
-  rw [he, ← mul_div_assoc, div_le_iff₀ hN1]
-  nlinarith
 
 /-! ## The raw sources of the output -/
 
@@ -423,13 +384,5 @@ theorem outputSourceOf_prefactor {i : ι} {sign : Bool} {j : Fin m}
       (le_add_of_nonneg_right (mul_nonneg hsum0 (Real.exp_pos _).le))
 
 end Sources
-
-#print axioms output_raw_sources
-#print axioms frameSources_sourceOf
-#print axioms outputSources_count
-#print axioms outputSources_sourceOf
-#print axioms outputSourceOf_precision
-#print axioms outputSourceOf_costLower
-#print axioms outputSourceOf_prefactor
 
 end Hilbert16.CleanRoom.PositiveAnalytic

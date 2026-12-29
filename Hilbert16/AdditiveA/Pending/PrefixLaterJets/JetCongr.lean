@@ -1,11 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.JetsOfBall
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartResponse
 import Hilbert16.PacketDesign.DerivativeCore
 /-! # Transfer of fringe jet bounds along local equality -/
 

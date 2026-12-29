@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.ArgsFrom
 import Hilbert16.TerminalAnnuli.L2ChartValues
-import Hilbert16.TerminalAnnuli.L2Charts
 import Hilbert16.TerminalAnnuli.L2ShortCover
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.ShortLetter
 /-!
 # Short increasing subarcs are covered modulo analysis hypotheses
 
@@ -69,7 +56,5 @@ theorem short_case_closed (C : LogChartAtlas P)
     hci hcj θL vL θR vR hθLdef hvLdef hθRdef hvRdef
   exact ⟨i, j, short_cover C i j N hm hc D M1 Lmax hDa hDβ hDF (sys i j)
     V curve start finish h θL vL θR hLT hLen hΘL hΥL hΘR hci hcj hκ hκ' hdom⟩
-
-#print axioms short_case_closed
 
 end Hilbert16.TerminalAnnuli

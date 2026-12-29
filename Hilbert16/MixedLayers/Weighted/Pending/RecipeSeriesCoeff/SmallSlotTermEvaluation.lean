@@ -1,41 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.Basic
-import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.SmallBasic
 import Hilbert16.MixedLayers.Weighted.Pending.SmallFlagEvaluation
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationInverse
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationOrdinary
+import Hilbert16.MixedLayers.Weighted.Pending.RecipeSeriesCoeff.SmallBasic
 import Hilbert16.OneRateLayers.Pending.PrimaryFormalUnit
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-!
 # The flag evaluation of a small slot term
 -/
@@ -294,13 +259,6 @@ private theorem sm_zpow_sub {x : FlagArray m n b} (hx : IsUnit x) (a c : ℕ) :
     calc Ring.inverse x ^ d = (x * Ring.inverse x) ^ a * Ring.inverse x ^ d := by
           rw [hxi, one_pow, one_mul]
       _ = x ^ a * Ring.inverse x ^ (a + d) := by ring
-
-private theorem sm_zpow_neg (x : FlagArray m n b) (c : ℕ) :
-    formalClockZPow x (-(c : ℤ)) = Ring.inverse x ^ c := by
-  unfold formalClockZPow
-  have e1 : (-(c : ℤ)).toNat = 0 := by omega
-  have e2 : (-(-(c : ℤ))).toNat = c := by omega
-  rw [e1, e2, pow_zero, one_mul]
 
 /-- A function eventually analytic at a point where it does not vanish has eventually analytic inverse. -/
 private theorem sm_ev_inv {f : (Fin N → ℂ) × ComplexSpace n → ℂ} {z₀ : (Fin N → ℂ) × ComplexSpace n}

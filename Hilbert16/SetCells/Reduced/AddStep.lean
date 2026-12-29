@@ -1,14 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Algebra
 import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.CommonCenter
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Sums of reduced functions
 
@@ -53,14 +43,6 @@ def Dom (f g : Space (n + 1) → ℝ) (S : Set (Space (n + 1))) : Prop :=
   (∀ z ∈ S, f z = 0) ∨ (∀ z ∈ S, g z = 0) ∨
     (∃ K, ∀ z ∈ S, f z ≠ 0 ∧ |g z| ≤ K * |f z|) ∨
     (∃ K, ∀ z ∈ S, g z ≠ 0 ∧ |f z| ≤ K * |g z|)
-
-theorem Dom.mono {f g : Space (n + 1) → ℝ} {S T : Set (Space (n + 1))} (h : Dom f g S)
-    (hTS : T ⊆ S) : Dom f g T := by
-  rcases h with h | h | ⟨K, h⟩ | ⟨K, h⟩
-  · exact Or.inl fun z hz => h z (hTS hz)
-  · exact Or.inr (Or.inl fun z hz => h z (hTS hz))
-  · exact Or.inr (Or.inr (Or.inl ⟨K, fun z hz => h z (hTS hz)⟩))
-  · exact Or.inr (Or.inr (Or.inr ⟨K, fun z hz => h z (hTS hz)⟩))
 
 section Steps
 

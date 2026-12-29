@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
 /-! # Entering prefixes at a native continuation join
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,291–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -79,16 +69,5 @@ theorem heldOwnedEntryPrefixes_laterWordRequestJoin_of_items {P Q S : PacketRequ
   · intro t asked fresh depth
     obtain prepared := (List.mem_append.mp asked).resolve_left fresh
     exact labelsPaid (transitions t prepared (fun old => fresh (transitionsPaid t old)) depth)
-
-theorem heldOwnedEntryPrefixes_laterWordRequestJoin {P Q S : PacketRequest m n k b}
-    (paid : P.Refines Q) (joins : Q.retainedJoins = P.retainedJoins)
-    (entries : HeldOwnedEntryPrefixes P S) :
-    HeldOwnedEntryPrefixes Q (laterWordRequestJoin Q S) :=
-  heldOwnedEntryPrefixes_laterWordRequestJoin_of_items paid.1 paid.2.2.2.1
-    paid.2.2.2.2.2.2.1 joins entries
-
-#print axioms heldItemsCovered_laterWordRequestJoin
-#print axioms heldItemsCovered_laterWordRequestJoin_of_items
-#print axioms heldOwnedEntryPrefixes_laterWordRequestJoin
 
 end Hilbert16.OwningSymbols

@@ -1,6 +1,5 @@
 import Hilbert16.Separation.CoerciveShift
 import Hilbert16.Separation.ExponentialBarrier
-import Hilbert16.Separation.GrowthMaximum
 /-!
 Eventual angular confinement suffices for maximum principles on the
 original unbounded domain. Constant shifts make the exponential barriers
@@ -99,7 +98,3 @@ theorem norm_le_of_exp_exp_growth_in_eventual_coordinate
     (continuousOn_const.mul (Complex.continuous_re.comp_continuousOn hpShift.continuousOn)) hM htail
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exponentialBarrier_comp_coercive_of_eventual_angle
-#print axioms Hilbert16.Separation.norm_le_of_bounded_in_eventual_coordinate
-#print axioms Hilbert16.Separation.norm_le_of_exp_exp_growth_in_eventual_coordinate

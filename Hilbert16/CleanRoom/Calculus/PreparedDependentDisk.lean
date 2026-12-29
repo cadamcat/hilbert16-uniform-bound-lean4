@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedLogDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskVariation
 /-! # The common disk for a dependent logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -74,7 +72,5 @@ theorem norm_laterLog_displacement_of_leadingValue {g : ℂ → ℂ} {center z :
     _ = (2 * C * f * Ρ ^ power) / L ^ (power + 2) := by
       field_simp [Ρpositive.ne'] <;> ring
     _ ≤ 1 := (div_le_one (pow_pos Lpositive _)).mpr derivativeCost
-
-#print axioms norm_laterLog_displacement_of_leadingValue
 
 end Hilbert16.CleanRoom

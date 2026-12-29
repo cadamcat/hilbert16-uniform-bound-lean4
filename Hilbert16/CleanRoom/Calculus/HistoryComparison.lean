@@ -1,26 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.Center
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.OldBandRead
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Root
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.History
 /-! # The original histories on a complex comparison tube -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -98,42 +84,8 @@ variable {H indices problem branch} {R : PacketRequest m n k b} {test : PacketTe
   (V : HistoryComparison problem branch test oldDemand
     previousOrder broadOrder N broadConstant sign band z raw)
 
-/-- The exact old readings are selected together at all trial points.
-Source: `04-calculus.tex:839–855`. -/
-def OldReads (H : StageHistory source Y B) (indices : Fin q → Fin (d + 1)) :=
-  ∀ x, (test.input z, x) ∈ V.equation.tube → ∀ i,
-  OldBandRead (H.laws (indices i)) (oldDemand i) sign band 0 z (ordinaryGraphInput (test.input z) x)
-
-/-- The readings of the same path and composite real jets use the old
-comparison determination. Source: `04-calculus.tex:839–855,927–939`. -/
-def KeepsReadings (old : V.OldReads H indices) : Prop :=
-  (∀ x hx i, (old x hx i).mark = V.chart.lift) ∧
-  (∀ x hx i, ((old x hx i).state.family.test ()).path.freeLog = test.path.freeLog) ∧
-  ∀ x hx i a, a ≤ previousOrder → ∀ j : Fin (n + q),
-    realJet a (fun t => (((old x hx i).state.family.test ()).ordinary.real_reference t j : ℂ)) z.re =
-      realJet a (fun t => ((Fin.append (test.ordinary.real_reference t)
-        (branch.value (packetRealSourcePath test t))) j : ℂ)) z.re
-
 variable {V}
 
-/-- The complete old trial value is the zeroth independent jet read from
-its chosen history, including at the Taylor center and at any root.
-Source: `04-calculus.tex:839–859,894–912`. -/
-theorem old_value (old : V.OldReads H indices) (kept : V.KeepsReadings old)
-    (literal : ∀ i, raw i = (Y (indices i)).core.raw sign ⟨band.castSucc, 0⟩)
-    (x : ComplexSpace q) (hx : (test.input z, x) ∈ V.equation.tube) (i : Fin q) :
-    V.equation.equation (test.input z, x) i = (old x hx i).jet [] := by
-  have literalRaw : raw = fun i => (Y (indices i)).core.raw sign ⟨band.castSucc, 0⟩ := funext literal
-  subst raw
-  obtain ⟨r, hr⟩ := (old x hx i).representative
-  obtain ⟨actual, eq⟩ := V.chart.represented (test.input z) x hx i
-  have tags := actual.same_lift.trans ((kept.1 x hx i).symm.trans r.same_lift.symm)
-  have same := ((Y (indices i)).core.raw sign ⟨band.castSucc, 0⟩).overlap
-    actual.representative r.representative tags ⟨actual.contains, r.contains⟩
-  exact eq.trans (same.trans (hr []).symm)
-
 end HistoryComparison
-
-#print axioms HistoryComparison.old_value
 
 end Hilbert16.CleanRoom

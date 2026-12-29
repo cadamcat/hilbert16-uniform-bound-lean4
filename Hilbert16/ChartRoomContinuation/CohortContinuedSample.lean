@@ -1,46 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartContinuedFlagEvaluation
 import Hilbert16.ChartRoomContinuation.CohortCanonicalSample
-import Hilbert16.ChartRoomContinuation.CohortPayloadEvaluation
-import Hilbert16.ChartRoomContinuation.CohortRetainedMarks
-import Hilbert16.ChartRoomContinuation.CohortRoomRawEvaluation
-import Hilbert16.ChartRoomContinuation.InterpolatedContinuedMarks
-import Hilbert16.ChartRoomContinuation.InterpolatedMemberChartRange
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadReady
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.FrameBackgroundEvaluation
+import Hilbert16.ChartRoomContinuation.ChartContinuedFlagEvaluation
 /-! # Cohort evaluations with one continued mark per test -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -138,7 +99,5 @@ theorem atomicFramePayload_evaluation_of_continuedChartRooms
   have kept := out.bands i sign j hz
   have domain := (I.continuedMark_on_room (B'.free_rules i) kept (logs i sign j (points i) kept)).1
   exact out.input i ▸ domain
-
-#print axioms atomicFramePayload_evaluation_of_continuedChartRooms
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

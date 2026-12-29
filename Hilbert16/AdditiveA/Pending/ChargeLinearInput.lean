@@ -1,37 +1,4 @@
 import Hilbert16.AdditiveA.ChargeBaseDefs
-import Hilbert16.AdditiveA.ChargeSeries
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassageFlow
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageRoom
-import Hilbert16.AdditiveA.Pending.EquationLipschitz
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.InnerRoom
-import Hilbert16.AdditiveA.Pending.ParametersBox
-import Hilbert16.AdditiveA.Pending.PathDerivative
-import Hilbert16.AdditiveA.Pending.PathProfiles
-import Hilbert16.AdditiveA.Pending.PrincipalEquation
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.AdditiveA.Pending.ProfileSum
-import Hilbert16.AdditiveA.Pending.SlowIntegral
-import Hilbert16.AdditiveA.Pending.SlowIntegralSub
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAArguments
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALinearSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The transported linear coordinate of the passage is bounded
 -/

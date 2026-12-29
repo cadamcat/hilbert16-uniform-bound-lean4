@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.CentralLift
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.ComparableFlag
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.LayerRawLabels
 import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
+import Hilbert16.MixedLayers.Pending.MixedCentralFacts
 import Hilbert16.OneRateLayers.Pending.ExtractDomainOpen
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The raw functions of a comparable mixed passage
 
@@ -157,22 +130,6 @@ def mixedCentral {G : MixedTreeCoefficients S} {c₀ : ℝ} (P : MixedComparable
   ExactZeroCharts.holomorphicLiftedFunction (FlagLift F) (n + k) (mixedCentralDomain P Y)
     (fun x => mixedComplexJet P C word (Y.point x)) (isOpen_mixedCentralDomain P Y)
     (analyticOnNhd_mixedCentral P Y word)
-
-/-- The prefix raw function of a label that is neither the root, absent nor terminal:
-the central function up to the leading node, the extraction of its charge's
-presentation after it (zero for a negative charge). -/
-def mixedPrefixRaw {G : MixedTreeCoefficients S} {c₀ : ℝ} (P : MixedComparablePassage G c₀)
-    {A : PrimitiveFlagMap (.mixed S C) D} (Y : MixedChartData A E) (word : List (Fin a))
-    {R : MixedComplexRecipe S} (M : MixedChargeRooms G Y R c₀) (_sign : Bool) (α : PacketLabel m) :
-    LiftedFunction (FlagLift F) (n + k) :=
-  if α.1.val ≤ (mixedLeadNode A).val then mixedCentral P Y word
-  else if hν : 0 ≤ mixedLeadCharge A α.2 then
-    ExactZeroCharts.holomorphicLiftedFunction (FlagLift F) (n + k)
-      ((M.presentation _ hν).extractDomain α.1.val)
-      ((M.presentation _ hν).extract α.1.val (Nat.lt_succ_iff.mp α.1.isLt) α.2)
-      ((M.presentation _ hν).isOpen_extractDomain α.1.val)
-      ((M.presentation _ hν).analyticOnNhd_extract α.1.val _ α.2)
-  else zeroLifted (FlagLift F) (n + k)
 
 /-- The raw function of a label: central at the root, zero at absent labels, the
 ordinary coefficient at terminal labels and the prefix raw function otherwise. -/

@@ -1,7 +1,4 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Definability of scalar limits by quantified neighborhoods -/
 
 noncomputable section
@@ -98,7 +95,5 @@ theorem globallySubanalytic_limit_graph {n : ℕ} {f : Space (n + 1) → ℝ}
     obtain ⟨htl, htr⟩ := abs_lt.mp hclose
     have hsmall := h t ⟨ht, by linarith, by linarith⟩
     exact abs_lt.mpr ⟨by linarith [hsmall.1], by linarith [hsmall.2]⟩
-
-#print axioms globallySubanalytic_limit_graph
 
 end Hilbert16.ScalarSubdivision

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
 import Hilbert16.ScalarSubdivision.CriticalBranchRetainedOrder
-import Hilbert16.ScalarSubdivision.GuardedInnerExtensions
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # Actual retained-order inner boxes and inherited absolute bounds -/
 
 noncomputable section
@@ -110,7 +100,5 @@ theorem exists_retainedOrderInnerBox (C : RegularCriticalBranch P B n θ) (hn : 
           (Finset.mem_range.mpr (show n + 1 < n + 1 + 1 by omega)))
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_retainedOrderInnerBox
 
 end Hilbert16.ScalarSubdivision

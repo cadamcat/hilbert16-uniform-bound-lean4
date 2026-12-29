@@ -1,32 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRationalJetRegularity
-import Hilbert16.ScalarSubdivision.PreparedRationalProfileData
 import Hilbert16.ScalarSubdivision.PreparedScaledContactFirstJets
-import Hilbert16.ScalarSubdivision.PreparedScaledContactInput
-import Hilbert16.ScalarSubdivision.PreparedScaledContactScalar
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledCoefficientRegularity
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateContactArguments
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateTerminalRooms
 import Hilbert16.ScalarSubdivision.TerminalRoomSubdivision
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
+import Hilbert16.ScalarSubdivision.PreparedScaledContactScalar
 /-! # Actual terminal subdivisions of normalized contact bins -/
 
 noncomputable section
@@ -137,7 +111,5 @@ theorem preparedScaledContact_terminal_subdivisions {C : Set (Space (a + 1))}
     subset := fun k x hx => (Eq.mp (congrArg (fun V : Set (Space (a + 2)) => x ∈ V) hS)
       (D.subset k hx)).1
     dense := fun p _ hz => D.dense p (hwhole _ hz) }, hD⟩
-
-#print axioms preparedScaledContact_terminal_subdivisions
 
 end Hilbert16.ScalarSubdivision

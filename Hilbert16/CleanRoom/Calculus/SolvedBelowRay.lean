@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ColumnDetermination
-import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
 import Hilbert16.CleanRoom.Calculus.SolvedFirstBand
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Calculus.FirstBandTube
 /-! # The solved first band below the real ray
 
 Below the real ray of one sign, a point of the first band where the solved determinations of both signs are defined
@@ -20,7 +9,6 @@ is a point above the real ray of the other sign. When the marks of the first ban
 solved backgrounds agree near it, so the vertical gap jets of the first sign are those of the second.
 Source: `02-flags.tex:581–634`; `03-separation.tex:276–277`; `04-calculus.tex:93–122,233–241,675–687,905–922`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

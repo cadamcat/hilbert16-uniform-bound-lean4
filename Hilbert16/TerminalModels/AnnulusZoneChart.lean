@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PureStateScaling
-import Hilbert16.TerminalModels.AnnulusCharts
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusRootZone
 import Hilbert16.TerminalModels.AnnulusStrips
-import Hilbert16.TerminalModels.AnnulusWeightBin
 import Hilbert16.TerminalModels.AnnulusZoneCells
 import Hilbert16.TerminalModels.AnnulusZoneTools
 /-! # The resonant weighted chart of a monomial annulus
@@ -75,10 +60,6 @@ def zonePiece {P : ScalarIdentityPiece A} {ε : ℝ} (N : AnnulusForm P ε) (hN 
 /-- The rescaled weighted state. -/
 def zoneV {P : ScalarIdentityPiece A} {ε : ℝ} (N : AnnulusForm P ε) (x : Space (a + 2)) : ℝ :=
   annulusWeightedState P (annulusResonantWeight N) x / zoneU N (fun i => x (Fin.castAdd 2 i))
-
-theorem zonePiece_region {P : ScalarIdentityPiece A} {ε : ℝ} (N : AnnulusForm P ε)
-    (hN : N.Regular) (hR : annulusResonantRate N ≠ 0) : (zonePiece N hN hR).region = P.region :=
-  rfl
 
 theorem zonePiece_coordinate {P : ScalarIdentityPiece A} {ε : ℝ} (N : AnnulusForm P ε)
     (hN : N.Regular) (hR : annulusResonantRate N ≠ 0) {x : Space (a + 2)} (hx : x ∈ P.region) :

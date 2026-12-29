@@ -1,34 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPreparedNativeCutoffs
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordDatum
 import Hilbert16.CleanRoom.Calculus.ReservedPreparedWordValues
-import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedProduction
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
+import Hilbert16.CleanRoom.Calculus.AngularPreparedRetainedSeam
 import Hilbert16.CleanRoom.Tools.PreparedMemberDatum
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.ReservedWindowStartTransport
+import Hilbert16.CleanRoom.Calculus.ContinuationNewCertification
+import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
+import Hilbert16.CleanRoom.Calculus.ReservedWindowPhaseWords
 /-! # The prepared separation datum on its selected scalar answers
 
 Its states, growth, cuts and cutoff receipts are read at the admissions
@@ -38,7 +17,6 @@ Source: 03-separation.tex:91–112,1236–1299,1335–1427;
 04-calculus.tex:42–77,223–241,356–402,494–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -103,8 +81,5 @@ def PreparedWindowWordFrame.ofScalarAnswers (P : PreparedScalarAnswers V.carrier
     (P.answerReplies first paid)
   ⟨V, near, service, regime, P, first, paid, joins, within, below, ten, window, backgrounds, datum,
     rfl, HEq.rfl, rfl, rfl, fun _ _ => Iff.rfl⟩
-
-#print axioms PreparedScalarAnswers.withCarrier_cutoffs
-#print axioms PreparedWindowWordFrame.ofScalarAnswers
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

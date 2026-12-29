@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealCapped
 import Hilbert16.OneRateLayers.PathSupply.OnPath.RealDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
-import Hilbert16.OneRateLayers.PathSupply.OnPath.Tail
 /-!
 # Real control across the end of a saturated block
 
@@ -35,17 +21,6 @@ open scoped Topology
 variable {m k : ℕ} {F : FlagSignature m k} {A : FlagSequence F} {B : ℝ}
   {X : ExplicitFlagPaths A B} {J : ℕ} {V : ControlledPathVariations X J} {S : ℕ}
 variable [FirstZero V]
-
-/-- The total size of the tunings. -/
-def tuningMass (X : ExplicitFlagPaths A B) (q : ℕ) : ℝ := ∑ l, |X.tuning q l|
-
-theorem tuningMass_nonneg (q : ℕ) : 0 ≤ tuningMass X q := Finset.sum_nonneg fun _ _ => abs_nonneg _
-
-theorem tendsto_tuningMass : Tendsto (tuningMass X) atTop (𝓝 0) := by
-  have : Tendsto (fun q => ∑ l, |X.tuning q l|) atTop (𝓝 (∑ _l : Fin k, |(0 : ℝ)|)) :=
-    tendsto_finset_sum _ fun l _ => (X.tuning_zero l).abs
-  show Tendsto (fun q => ∑ l, |X.tuning q l|) atTop (𝓝 0)
-  simpa using this
 
 theorem rate_ge_one {j : Fin m} (hj : Good V S j) :
     Tail (startOf V) (fun q u => 1 ≤ deriv (pathLog V q j) u) :=

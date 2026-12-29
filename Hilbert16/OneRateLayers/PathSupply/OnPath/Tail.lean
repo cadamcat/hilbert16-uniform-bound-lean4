@@ -1,7 +1,6 @@
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.Basic
 import Mathlib.Data.Real.Basic
-import Mathlib.Order.Filter.Finite
 /-!
 # Statements far out on every individual path
 
@@ -59,20 +58,11 @@ theorem start_ge (_hs : Tendsto s atTop atTop) (M : ℝ) : Tail s (fun _ u => M 
 theorem index_lt (f : ℕ → ℝ) : Tail s (fun q u => f q < u) :=
   fun q => ⟨f q, fun _ _ hMu => hMu⟩
 
-/-- A property of the index alone, valid for every index. -/
-theorem of_index {P : ℕ → Prop} (h : ∀ q, P q) : Tail s (fun q _ => P q) :=
-  of_forall fun q _ _ => h q
-
 /-- A property eventually valid along every individual forward range. -/
 theorem of_eventually_u (h : ∀ q, ∀ᶠ u in atTop, p q u) : Tail s p := by
   intro q
   obtain ⟨M, hM⟩ := eventually_atTop.1 (h q)
   exact ⟨M, fun u _ hMu => hM u hMu.le⟩
-
-/-- On each individual range, a `Tail` property is eventually true. -/
-theorem eventually (h : Tail s p) (q : ℕ) : ∀ᶠ u in atTop, s q < u → p q u := by
-  obtain ⟨M, hM⟩ := h q
-  exact eventually_atTop.2 ⟨M + 1, fun u hu hsu => hM u hsu ((lt_add_one M).trans_le hu)⟩
 
 end Tail
 

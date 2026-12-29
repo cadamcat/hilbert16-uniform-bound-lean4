@@ -1,25 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryBandRooms
-import Hilbert16.ChartRoomContinuation.AuxiliaryChartRooms
-import Hilbert16.ChartRoomContinuation.AuxiliaryGeometry
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
+import Hilbert16.ChartRoomContinuation.AuxiliaryChartRooms
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
+import Hilbert16.FlagContours.Buffered
 /-! # Auxiliary chart rooms with a common range of angles -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -125,7 +109,5 @@ theorem ChartPathContext.exists_auxiliaryChartGeometryFamily
   have thin : X.width / P.rate j z.re < δ :=
     (div_lt_iff₀ rate).mpr (by simpa only [mul_comm] using widthLe)
   exact ⟨⟨floorS.trans_lt late, h.2⟩, h.2.trans thin⟩
-
-#print axioms ChartPathContext.exists_auxiliaryChartGeometryFamily
 
 end Hilbert16.OneRateLayers.PathSupply

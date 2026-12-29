@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Elimination.DeferredFloor.FloorNegligible
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentRetest
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessOpening
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayParameter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledThicknessRead
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.EliminationNormalization.LeadingNormalization
-import Hilbert16.Retest.PrefixSupport
 /-! # The first-order exit on a realized floor -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -81,10 +63,5 @@ theorem ScheduledCurrentRetest.first_thickness (current : ScheduledCurrentRetest
     (M : ℕ) : Nonempty (ScheduledThicknessOpening D w ((M+1) • ν) 0) :=
   current.open_thickness laws _ transverse _ (scheduled_positive_power (D := D) positive M) _
     (scheduled_thickness_limit small moderate (M+1))
-
-#print axioms scheduled_monomial_power
-#print axioms scheduled_positive_power
-#print axioms scheduled_thickness_limit
-#print axioms ScheduledCurrentRetest.first_thickness
 
 end Hilbert16.CleanRoom.Route

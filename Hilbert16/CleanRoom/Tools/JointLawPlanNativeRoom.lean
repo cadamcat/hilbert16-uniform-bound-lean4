@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawExactPlanJoins
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-! # The finite plan in the selected native anchor's ordinary room -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 2500000
 noncomputable section
 
@@ -66,9 +58,4 @@ theorem planOnNativeAnchorRoom_controls :
     refines_requestWithRoom fit native.ordinary native.ordinary Subset.rfl Subset.rfl, rfl, ?_, rfl⟩
   exact (Ctx.plan (nativeAnchorDemand P.working)).refines.2.2.2.2.2.2.2.2.2.2.1
 
-#print axioms nativeAnchorDemand
-#print axioms nativeAnchorDemand_refines
-#print axioms nativeAnchorDemand_paysTaylor
-#print axioms planOnNativeAnchorRoom
-#print axioms planOnNativeAnchorRoom_controls
 end Hilbert16.CleanRoom.JointGrowth

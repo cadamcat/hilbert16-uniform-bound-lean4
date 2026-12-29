@@ -5,7 +5,6 @@ import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.OrdinaryLimits.AtomRooms
 /-! # One subsequence for finitely many bounded atom arguments -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers

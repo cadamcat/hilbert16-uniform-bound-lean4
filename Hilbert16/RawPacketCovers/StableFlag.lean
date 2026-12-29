@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Stable large-clock calls on a flag chart
 
@@ -107,7 +98,5 @@ def stable_large_clock_call_input {D m n k : ℕ} {F : FlagSignature m k} {b : S
   refine TerminalCallFlagInput.primitive (hmodel.symm ▸ flagStable) ?_
   intro x hx
   rw [flagMap_arguments_cast hmodel.symm flagStable]
-
-#print axioms stable_large_clock_call_input
 
 end Hilbert16.RawPacketCovers

@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtOldContour
 /-! # The final side on a shared barrier segment -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -59,5 +56,4 @@ theorem finalSide_le_of_comparedBarrierDrop
     new.inward_positive sign j z inNew (by simpa only [z, signedHeight_atHeight, atHeight_re] using beyond)
   exact (not_le_of_gt positive) (by linarith only [(abs_le.mp oldApprox).2, (abs_le.mp newApprox).2, comparison inNew, drop, paid])
 
-#print axioms finalSide_le_of_comparedBarrierDrop
 end Hilbert16.CleanRoom.JointGrowth

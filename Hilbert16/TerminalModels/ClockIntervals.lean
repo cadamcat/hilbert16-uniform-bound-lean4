@@ -42,6 +42,4 @@ theorem signed_clock_interval {f v : ℝ → ℝ} {a b sign : ℝ} (hab : a < b)
   · apply (div_le_one hpos).mpr
     nlinarith
 
-#print axioms signed_clock_interval
-
 end Hilbert16.TerminalModels

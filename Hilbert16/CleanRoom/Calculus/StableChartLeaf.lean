@@ -1,59 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NumericalEnteringCostsOfCutoff
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
 import Hilbert16.CleanRoom.Calculus.StableChartPlans
-import Hilbert16.CleanRoom.Calculus.WeakenSame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RestrictRawRooms
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate.RawBoundsTransport
-import Hilbert16.OneRateLayers.Pending.RawBoundsPlanned
-import Hilbert16.OneRateLayers.Pending.RawSafeEveryWindow
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.RawEvaluation
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RawDomainRetag
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate.ColumnControls
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.PacketCalculus.EvaluationWindow
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.WeakenSame
 /-! # The packet of a one-rate stable jet as a primitive leaf
 
 The column bounds of a stable jet on the frame overlay of a stable plan keep the truncations of the plan: the raw
@@ -65,7 +12,6 @@ every ready column after the common start safe. With the plan laws, the packet o
 a primitive leaf.
 Source: `07-regular.tex:433–641`; `03-separation.tex:91–112,149–204`; `04-calculus.tex:34–77,90–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -446,22 +392,5 @@ theorem stable_dispersalLeaf (X : StableChargeDescription Φ) (C : StableCertifi
     (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a)) :
     DispersalLeaf (stableChartDispersal X C hC A word (stable_chartColumnStructure X C hC A word)) :=
   ⟨stablePlan_laws X C hC A word, stable_plannedBoundsPremise X C hC A word (flagChartRegular _)⟩
-
-/-- **The packet of a stable jet in its chart frame is a primitive leaf**: its core is the stable core, and it has
-chart plans and the named bounds. -/
-theorem exists_stableChartLeaf (X : StableChargeDescription Φ) (C : StableCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a)) :
-    ∃ U : ChartFramePacket A word (stableChartExtension A)
-        (stableChartDispersal X C hC A word (stable_chartColumnStructure X C hC A word)).freeDomain,
-      U.core = stableCore X C hC A word ∧ ChartPlans U ∧ PlannedChartBounds U := by
-  obtain ⟨U, hcore, -, -, -, -, plans, bounds⟩ := (stable_dispersalLeaf X C hC A word).exists_chartLeaf
-  exact ⟨U, hcore, plans, bounds⟩
-
-#print axioms stable_overlayColumnBounds_planned
-#print axioms exists_stableSeed_of_flag
-#print axioms stable_plannedBounds
-#print axioms stable_plannedBoundsPremise
-#print axioms stable_dispersalLeaf
-#print axioms exists_stableChartLeaf
 
 end Hilbert16.CleanRoom.JointGrowth

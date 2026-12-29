@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandBackstep
-import Hilbert16.CleanRoom.Calculus.ScheduledBandPropagation
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeData
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeGrowth
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSafe
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerGoodSlab
 /-! # Smallness in the completed inner wedge
 
 Divide by the lateral tolerance before the final two-barrier
@@ -19,7 +7,6 @@ absorbs the left end, independently of the exceptional term.
 Source: `03-separation.tex:435–481,1197–1209,1335–1374`,
 `04-calculus.tex:540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -94,8 +81,5 @@ theorem WedgeData.small (D : WedgeData T p a K B S g safe) (tol : 0 < η)
     (D.hol.mono sub) (wedgePriceAt_nonneg D.price D.base p.val) tol
     (fun w hw => (previous w hw).1) (fun w hw eq => (previous w hw).2 (eq.symm ▸ chosen))
     (fun w hw => edge w (closure_mono sub hw)) ⟨hit, before⟩ (early p) deep
-
-#print axioms WedgeCoordinate.small
-#print axioms WedgeData.small
 
 end Hilbert16.CleanRoom.Route

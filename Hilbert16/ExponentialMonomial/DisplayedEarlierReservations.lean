@@ -1,27 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Earlier ambient items of a displayed subtree
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,315–354.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.ExponentialMonomial
 
@@ -60,18 +44,6 @@ private theorem earlierZero_factors_empty (zero : ∀ j : Fin m, j.val < p.val �
   by_cases root : j.val = 0
   · simp [displayedTerms, root, termFactors, TaylorTerm.monomial]
   · simp [displayedTerms, root, agrees, termFactors, TaylorTerm.monomial]
-
-/-- At every positive owning band the displayed source has an announced
-zero coefficient at its earlier root. -/
-theorem displayedSourceLabels_hasEarlierRoot (positive : 0 < p.val) :
-    ∃ x ∈ displayedSourceLabels F C γ scale R, x.2.1.val < p.val := by
-  classical
-  let j : Fin m := ⟨0, positive.trans p.isLt⟩
-  let u : PacketDomainUse m := ⟨false, ⟨j.castSucc, 0⟩, none, j, .band⟩
-  have listed : u ∈ zeroPrefixUses m := List.mem_flatMap.mpr
-    ⟨false, by simp, List.mem_map.mpr ⟨j, List.mem_finRange j, rfl⟩⟩
-  exact ⟨(u.sign, u.label), Finset.mem_union_left _ (Finset.mem_union_left _
-    (Finset.mem_union_right _ (List.mem_toFinset.mpr (List.mem_map_of_mem listed)))), positive⟩
 
 /-- Before the subtree's band, every listed source label is one of the
 signed zeros in the fixed ambient inventory. -/
@@ -210,59 +182,5 @@ theorem displayedSourceUses_earlierFixed (hR : PrefixTailRequest p π R)
             absent w asked (sameOwner.trans owner.symm) (sameRegion.trans region.symm))
         exact earlierZeroTaylorUsesAt_fixed C γ p zero fixed (owner ▸ early) hfactor
     · exact Or.inr (Or.inr terminal)
-
-/-- Any previous displayed preparation of the same core lists the signed
-zeros needed by an earlier owner. -/
-theorem displayedSourceLabels_earlierAmbient (hR : PrefixTailRequest p π R)
-    (zero : ∀ j : Fin m, j.val < p.val → γ j = 0)
-    {x : Bool × PacketLabel m} (used : x ∈ displayedSourceLabels F C γ scale R)
-    (early : x.2.1.val < p.val) : x ∈ displayedSourceLabels F C δ otherScale L := by
-  obtain ⟨v, fixed, rfl⟩ := displayedSourceLabels_earlierFixed C γ p scale hR zero used early
-  exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_right _
-    (List.mem_toFinset.mpr (List.mem_map_of_mem fixed))))
-
-/-- The fixed earlier uses are paid by any previous displayed preparation
-of the same core. -/
-theorem displayedSourceUses_earlierAmbient (hR : PrefixTailRequest p π R)
-    (zero : ∀ j : Fin m, j.val < p.val → γ j = 0)
-    {u : PacketDomainUse m} (used : u ∈ displayedSourceUses F C γ scale R)
-    (early : u.owner < p) (absent : ∀ v ∈ R.domainUses, v.owner = u.owner → v.region ≠ u.region) :
-    u ∈ displayedSourceUses F C δ otherScale L := by
-  classical
-  rcases displayedSourceUses_earlierFixed C γ p scale hR zero used early absent with main | ⟨l, j, sign, rfl⟩ | last
-  · exact List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ main))
-  · let v : PacketDomainUse m := ⟨sign, ⟨j.castSucc, 0⟩, none, j, .band⟩
-    have vZero : v ∈ zeroPrefixUses m := List.mem_flatMap.mpr
-      ⟨sign, by cases sign <;> simp, List.mem_map.mpr ⟨j, List.mem_finRange j, rfl⟩⟩
-    have announced : (v.sign, v.label) ∈ (displayedOutputLabels F C δ otherScale L).toList :=
-      Finset.mem_toList.mpr (Finset.mem_union_left _ (Finset.mem_union_right _
-        (List.mem_toFinset.mpr (List.mem_map_of_mem vZero))))
-    have use : (⟨sign, ⟨j.castSucc, 0⟩, some l, j, .band⟩ : PacketDomainUse m) ∈
-        taylorFactorUses C δ (v.sign, v.label) := by
-      unfold taylorFactorUses v
-      dsimp only
-      rw [dite_eq_left (show j.castSucc.val < m from j.isLt)]
-      exact List.mem_append_right _ (List.mem_map.mpr ⟨l, List.mem_finRange l, rfl⟩)
-    exact List.mem_append_right _ (List.mem_append_left _ (List.mem_append_left _
-      (List.mem_flatMap.mpr ⟨_, announced, use⟩)))
-  · exact List.mem_append_right _ (List.mem_append_right _ last)
-
-/-- All source transitions remain at or beyond the owning band of the
-selected subtree. The finite budget enlargements and factor requests keep
-the band of the transition which selected them. -/
-theorem displayedSourceRequest_transitionsAtOrAfter
-    (scaleRep : ∀ sign j l, OrdinaryCoefficient n b (scale sign j l))
-    (hR : PrefixTailRequest p π R) (u : TransitionRequest m)
-    (listed : u ∈ (displayedSourceRequest F C γ scale scaleRep R).transitions) : p ≤ u.band := by
-  rcases List.mem_append.mp listed with source | factor
-  · rcases List.mem_append.mp source with original | deepened
-    · exact (hR.2 u original).1
-    · obtain ⟨t, ht, rfl⟩ := List.mem_map.mp deepened
-      exact (hR.2 t ht).1
-  · obtain ⟨t, ht, used⟩ := List.mem_flatMap.mp factor
-    rcases List.mem_cons.mp used with rfl | other
-    · exact (hR.2 t ht).1
-    · obtain ⟨_, _, rfl⟩ := List.mem_map.mp other
-      exact (hR.2 t ht).1
 
 end Hilbert16.ExponentialMonomial

@@ -1,32 +1,10 @@
-import Hilbert16.AdditiveA.FormalGraph
 import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalLateral
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.AdditiveA.Pending.FormalPartialDeriv
 import Hilbert16.AdditiveA.Pending.GevreyAbsorb
+import Hilbert16.AdditiveA.Pending.ResidualBound
 import Hilbert16.AdditiveA.Pending.LateralFormalRoom
 import Hilbert16.AdditiveA.Pending.NeighborField
-import Hilbert16.AdditiveA.Pending.ResidualBound
 import Hilbert16.AdditiveA.Pending.SegmentGronwall
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAArguments
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAEquation
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveAStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.LateralFormalArguments
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.FormalPartialDeriv
 /-!
 # Optimal truncation error of the actual lateral graph
 

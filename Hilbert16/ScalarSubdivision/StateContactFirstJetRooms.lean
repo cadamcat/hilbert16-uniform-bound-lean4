@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.FirstJetTerminalRooms
 import Hilbert16.ScalarSubdivision.PairedStateFirstJets
-import Hilbert16.ScalarSubdivision.StateContactArguments
+import Hilbert16.ScalarSubdivision.FirstJetTerminalRooms
 import Hilbert16.ScalarSubdivision.StateContactBaselineRooms
-import Hilbert16.ScalarSubdivision.StateContactFields
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateTerminalRooms
 /-! # Compact contact rooms retaining a first-jet margin -/
 
 noncomputable section
@@ -75,7 +66,5 @@ theorem exists_stateContactFirstJetRooms {n : ℕ}
     intro j
     simpa only [Real.norm_eq_abs, abs_of_nonneg hy] using hyη.trans_le (min_le_right η₀ δ)
   exact ⟨hBK, hrooms (B, s) hBK _ hX⟩
-
-#print axioms exists_stateContactFirstJetRooms
 
 end Hilbert16.ScalarSubdivision

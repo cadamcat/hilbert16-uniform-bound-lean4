@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ActualSourceFormulas
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceJets
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.CoveredSourceDomain
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.BackgroundJetBounds
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartCap
+import Hilbert16.Blueprint.FlagCalculus.AffineSourceJets
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.BackgroundJetBounds
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.JetGrowth
+import Hilbert16.PacketCalculus.CoveredSourceDomain
 /-! # Request-level bounds for the actual constant chart sources -/
 
 noncomputable section
@@ -28,17 +15,6 @@ open scoped Topology
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : RealFlagCoordinates F n b} {hm : 0 < m} {E : FlagChartExtension C}
   {V : Set (Space k)} {hV : IsOpen V} {hVsub : V ⊆ C.freeDomain}
-
-/-- Use a background representative on its actual owning region.
-Source: 03-separation.tex:91–147 and 04-calculus.tex:101–109,141–158. -/
-theorem plannedBackgroundDomain {Tag : Type} {core : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} (P : PlannedPacketRequest core R)
-    {T : PacketTest F n b P.working} (Ev : PacketEvaluation core T)
-    (sign : Bool) (j : Fin m) (α : Space j.val) (l : Fin m) {z : ℂ}
-    (cover : T.CoverAt Ev.domain Ev.backgroundRawDomain z)
-    (use : T.BackgroundDemandAt P.working l sign ⟨j.castSucc, α⟩ z) :
-    z ∈ Ev.backgroundRawDomain l sign ⟨j.castSucc, α⟩ :=
-  cover.background use
 
 /-- The fixed compact chart cap gives a bound chosen solely from the original
 finite derivative request, independently of every later room or family. -/
@@ -96,8 +72,5 @@ theorem actualBackgroundRawJet_bound {R : PacketRequest m n k b} {T : PacketTest
 request, and will be used on all its subsequent refinements. -/
 def requestGrowthBound (E : FlagChartExtension C) (L : PacketRequest m n k b) : ℝ :=
   jetGrowthConstant (requestJetBound E L)
-
-theorem requestGrowthBound_positive (E : FlagChartExtension C) (L : PacketRequest m n k b) :
-    0 < requestGrowthBound E L := jetGrowthConstant_positive _
 
 end Hilbert16.TerminalAtlas.InitialChartData

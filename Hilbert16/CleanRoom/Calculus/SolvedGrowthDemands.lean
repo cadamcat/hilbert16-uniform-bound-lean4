@@ -1,37 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 import Hilbert16.CleanRoom.Calculus.SolvedMemberTails
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # The old demands of a smaller solved request
 
 The items of a smaller request use parts and demands already kept for the
@@ -39,7 +14,6 @@ larger request. The growth estimate can use the smaller request's own
 old demand, with just the derivative order needed there.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:95–109,288–304`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -114,16 +88,6 @@ theorem MemberKept.request_demandsIn (K : MemberKept m v) (paid : DemandsIn Q W)
     exact map_mem_of_subset (items (K.base x).radii (fun t => (K.transition x t).radii)
       (fun z => (K.label x z).radii) (fun w => (K.use x w).radii)) (Metric.ball (fun j => (b₀ j : ℂ))) hU
 
-/-- The kept preparation of a growth demand uses only the requested
-items and the derivative words. Its ordinary room contributes no item to
-the growth shape. -/
-theorem MemberKept.request_sameGrowthShape (K : MemberKept m v) (shape : Q.SameGrowthShape W)
-    (x : Fin v) (room room' : OrdinaryRoom n₀ b₀) :
-    (K.request Q (Q.derivatives.sup List.length) room x).SameGrowthShape
-      (K.request W (W.derivatives.sup List.length) room' x) := by
-  obtain ⟨labels, uses, transitions, words⟩ := shape
-  simp [PacketRequest.SameGrowthShape, MemberKept.request, labels, uses, transitions, words]
-
 /-- At the controls of a working request the growth price of an old
 demand is the price at its original controls. -/
 theorem price_at_working_controls {L U : PacketRequest m n₀ k b₀} (g : PacketRequest m n₀ k b₀ → ℝ)
@@ -161,26 +125,6 @@ variable {Tag : Type} {q : ℕ} {F : FlagSignature m k} {u : Space q}
   {ι : Type} {c : PacketRequest m n k b} {A : ControlledPacketTests F b c ι} {N N' : ℕ}
 
 /-- The same trials and sheets supply any smaller bound on the number of derivatives. -/
-def SheetService.limitJets (X : SheetService G V mark branch J ρ O A N) (order : N' ≤ N) :
-    SheetService G V mark branch J ρ O A N' where
-  Index := X.Index
-  member := X.member
-  near := X.near
-  order := X.order
-  order_large := X.order_large
-  trials := X.trials
-  box := X.box
-  serving := X.serving
-  column := X.column
-  far := X.far
-  common := X.common
-  size := X.size
-  sheet i sign j z below height ready := by
-    obtain ⟨sheet, jets, close, trial⟩ := X.sheet i sign j z below height ready
-    exact ⟨sheet, fun w hw => jets w (hw.trans order), close, trial⟩
-  segment := X.segment
-
-/-- The same trials and sheets supply any smaller bound on the number of derivatives. -/
 def WindowSheetService.limitJets (X : WindowSheetService G V mark branch J ρ O A N) (order : N' ≤ N) :
     WindowSheetService G V mark branch J ρ O A N' where
   Index := X.Index
@@ -201,14 +145,5 @@ def WindowSheetService.limitJets (X : WindowSheetService G V mark branch J ρ O 
   segment := X.segment
 
 end Service
-
-#print axioms partsOf_subset
-#print axioms MemberKept.request_demandsIn
-#print axioms MemberKept.request_sameGrowthShape
-#print axioms price_at_working_controls
-#print axioms symbol_price_at_working_controls
-#print axioms refines_with_working_controls
-#print axioms SheetService.limitJets
-#print axioms WindowSheetService.limitJets
 
 end Hilbert16.CleanRoom.Series

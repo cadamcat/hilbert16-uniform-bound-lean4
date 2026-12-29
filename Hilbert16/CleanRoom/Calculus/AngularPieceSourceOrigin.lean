@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.TerminalPieceSourcesClock
-import Hilbert16.PackageProofs.TerminalIsolation.SourceRoomRestriction
 import Hilbert16.PackageProofs.TerminalIsolation.SupportedSourceProducts
+import Hilbert16.CleanRoom.Calculus.TerminalPieceSourcesClock
 /-! # The originals of coupled piece sources
 
 Multiplication and restriction preserve the original mechanism and
@@ -14,7 +8,6 @@ precision, even when the bounds of the family use a smaller rate.
 Source: 03-separation.tex:174–205,379–411,1065–1116.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -64,7 +57,5 @@ theorem exists_supported_half_source_product_on_with_origin
     · rw [packetSource_restrictTo_value_of_mem s hz] at nonzero
       exact ⟨hz, nonzero⟩
     · exact (nonzero (packetSource_restrictTo_value_of_not_mem s hz)).elim
-
-#print axioms exists_supported_half_source_product_on_with_origin
 
 end Hilbert16.CleanRoom

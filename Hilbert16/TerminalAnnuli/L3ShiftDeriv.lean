@@ -1,14 +1,5 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ConjAnalytic
 import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3InverseUse
 import Hilbert16.TerminalAnnuli.L3PathCalc
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # The straightening shift is nearly constant in the state
 
@@ -146,8 +137,6 @@ theorem shiftDeriv_bound (T : L3Setup k r S0)
         mul_le_mul hDfnorm htnorm (norm_nonneg _)
           (le_trans (norm_nonneg _) hDfnorm)
 
-#print axioms shiftDeriv_bound
-
 /-- The shift along the slow curve is differentiable with explicit rate. -/
 theorem shiftHasDerivAt (T : L3Setup k r S0)
     (o : Space k) (χs : Space S0.card) (v : ℝ)
@@ -203,7 +192,5 @@ theorem shiftHasDerivAt (T : L3Setup k r S0)
             slowCurve o χs T.D T.Ws v i)))) v :=
     HasFDerivAt.comp v Complex.reCLM.hasFDerivAt hcompF
   exact HasFDerivAt.hasDerivAt hreF
-
-#print axioms shiftHasDerivAt
 
 end Hilbert16.TerminalAnnuli

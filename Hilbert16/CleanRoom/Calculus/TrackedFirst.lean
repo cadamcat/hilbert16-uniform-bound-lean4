@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedColumnRateLower
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The first tracked tests over explicit free paths
 
 A family over explicit free paths with any real backgrounds is served at a request on new path objects: they have the free
@@ -33,7 +12,6 @@ backgrounds are those of the chart after the starts of the rooms. The numerical 
 the new paths are paid by those of the given paths.
 Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–112`; `04-calculus.tex:34–77,223–241,663–694,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -160,73 +138,6 @@ theorem exists_firstTrackedLed_of_service (neighbourhood : RealNeighbourhood V.c
     rw [(data a).1]
     exact (same.ready hereStart late).mpr (pays here paid)
 
-/-- The first tracked tests over the explicit free paths of a given family, at every backstep at least that of the
-request, with one gap of the histories fixed with the request before its backstep and before the family.
-Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–112`; `04-calculus.tex:34–77,223–241,663–694,795–855`. -/
-theorem exists_firstTrackedLed (S : RoomService V near) (anchors : PacketRegimeWitness C₀)
-    (W : PacketRequest m n k b) (bound : ℕ) (jet : W.jetOrder ≤ bound) (taylor : W.taylorOrder ≤ bound)
-    (below : ∀ j, W.maximumJoinEpsilon j ≤ S.ceiling bound j) :
-    ∃ gap : ℝ, 0 ≤ gap ∧ ∀ (back : ℝ) (longer : W.backstep ≤ back) {n₁ : ℕ} {b₁ : Space n₁}
-      {R₁ : PacketRequest m n₁ k b₁} {ι : Type} (A : ControlledPacketTests F b₁ R₁ ι), R₁.backstep < back →
-    (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep)) →
-    ∀ (O : StripTests n b ι) {box : Set (ComplexSpace n)}, IsCompact box → box ⊆ near →
-    box ⊆ W.ordinary.larger → (∀ i, MapsTo (O.value i) (interpolationStrip O.width) box) → O.SlowAfter O.start →
-    ∃ far : RateThreshold m, CommonFar A far ∧ ∀ {κ : Type} (index : κ → ι) (lower time : κ → ℝ),
-      (∀ a, (A.test (index a)).workingAnchor - R₁.backstep < lower a - gap) → (∀ a, lower a < time a) →
-      (∀ a, O.start (index a) ≤ lower a - gap) → (∀ a, FreeRay V.chart (A.test (index a)).path (lower a - gap)) →
-      (∀ a, far.Ready (A.test (index a)).path (lower a - gap)) → (∀ a, far.Ready (A.test (index a)).path (time a)) →
-      ∃ (B : ControlledPacketTests F b (W.withBackstep back longer) κ) (E : ∀ a, PacketFlagEvaluation C (B.test a)),
-        Tracked V near B (O.reindex index) box ∧ B.InAngularRooms ∧
-          Nonempty (OrdinaryTaylorControl B W.taylorOrder) ∧ CommonFar B B.threshold ∧
-          (∀ a, (B.test a).path.freeLog = (A.test (index a)).path.freeLog ∧
-            (B.test a).path.anchor = (A.test (index a)).path.anchor ∧
-            (B.test a).path.start = (A.test (index a)).path.start ∧
-            (∀ l, (B.test a).path.referenceLog (F.freeNode l) = (A.test (index a)).path.referenceLog (F.freeNode l)) ∧
-            lower a ≤ (B.test a).geometry.commonStart ∧ (B.test a).geometry.commonStart < time a ∧
-            (B.test a).geometry.epsilon = W.maximumJoinEpsilon ∧ (B.test a).geometry.sidePower = V.power ∧
-            (E a).lift = V.mark (B.test a).path.freeLog ∧
-            ∀ sign (t : ℝ), (B.test a).geometry.commonStart < t →
-              (E a).lift sign V.chart.firstBand = V.chart.realLift (packetRealSourcePath (B.test a) t)) ∧
-          ∀ late : RateThreshold m, CommonFar B late → ∃ late' : RateThreshold m, CommonFar A late' ∧
-            ∀ a u, (B.test a).geometry.commonStart < u → far.Ready (A.test (index a)).path u →
-              late'.Ready (A.test (index a)).path u → late.Ready (B.test a).path u :=
-  exists_firstTrackedLed_of_service (V := V) S.neighbourhood (S.slow V.order) anchors W
-    (S.servesStartsLed bound W jet taylor below)
-
-/-- The first tracked tests over the explicit free paths of a given family, at the backstep of the request.
-Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–112`; `04-calculus.tex:34–77,223–241,663–694,795–855`. -/
-theorem exists_firstTracked (S : RoomService V near) (anchors : PacketRegimeWitness C₀)
-    (A : ControlledPacketTests F b₁ R₁ ι) (shorter : R₁.backstep < W.backstep)
-    (explicit : ∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep))
-    (O : StripTests n b ι) {box : Set (ComplexSpace n)} (compact : IsCompact box) (inside : box ⊆ near)
-    (within : box ⊆ W.ordinary.larger) (range : ∀ i, MapsTo (O.value i) (interpolationStrip O.width) box)
-    (slow : O.SlowAfter O.start)
-    (bound : ℕ) (jet : W.jetOrder ≤ bound) (taylor : W.taylorOrder ≤ bound)
-    (below : ∀ j, W.maximumJoinEpsilon j ≤ S.ceiling bound j) :
-    ∃ (gap : ℝ) (far : RateThreshold m), 0 ≤ gap ∧ CommonFar A far ∧ ∀ {κ : Type} (index : κ → ι) (lower time : κ → ℝ),
-      (∀ a, (A.test (index a)).workingAnchor - R₁.backstep < lower a - gap) → (∀ a, lower a < time a) →
-      (∀ a, O.start (index a) ≤ lower a - gap) → (∀ a, FreeRay V.chart (A.test (index a)).path (lower a - gap)) →
-      (∀ a, far.Ready (A.test (index a)).path (lower a - gap)) → (∀ a, far.Ready (A.test (index a)).path (time a)) →
-      ∃ (B : ControlledPacketTests F b W κ) (E : ∀ a, PacketFlagEvaluation C (B.test a)),
-        Tracked V near B (O.reindex index) box ∧ B.InAngularRooms ∧ Nonempty (OrdinaryTaylorControl B W.taylorOrder) ∧
-          CommonFar B B.threshold ∧
-          (∀ a, (B.test a).path.freeLog = (A.test (index a)).path.freeLog ∧
-            (B.test a).path.anchor = (A.test (index a)).path.anchor ∧
-            (B.test a).path.start = (A.test (index a)).path.start ∧
-            (∀ l, (B.test a).path.referenceLog (F.freeNode l) = (A.test (index a)).path.referenceLog (F.freeNode l)) ∧
-            lower a ≤ (B.test a).geometry.commonStart ∧ (B.test a).geometry.commonStart < time a ∧
-            (B.test a).geometry.epsilon = W.maximumJoinEpsilon ∧ (B.test a).geometry.sidePower = V.power ∧
-            (E a).lift = V.mark (B.test a).path.freeLog ∧
-            ∀ sign (t : ℝ), (B.test a).geometry.commonStart < t →
-              (E a).lift sign V.chart.firstBand = V.chart.realLift (packetRealSourcePath (B.test a) t)) ∧
-          ∀ late : RateThreshold m, CommonFar B late → ∃ late' : RateThreshold m, CommonFar A late' ∧
-            ∀ a u, (B.test a).geometry.commonStart < u → far.Ready (A.test (index a)).path u →
-              late'.Ready (A.test (index a)).path u → late.Ready (B.test a).path u := by
-  obtain ⟨gap, gap0, tracked⟩ := exists_firstTrackedLed S anchors W bound jet taylor below
-  obtain ⟨far, common, rest⟩ := tracked W.backstep le_rfl A shorter explicit O compact inside within range slow
-  rw [withBackstep_own] at rest
-  exact ⟨gap, far, gap0, common, rest⟩
-
 /-- On every path over a member of an explicit family whose backgrounds are those of the chart, the logarithms are at most
 twice their speeds beyond a common threshold.
 Source: `02-flags.tex:366–387,409–505`; `03-separation.tex:1335–1374`; `04-calculus.tex:46–77,663–694`. -/
@@ -291,11 +202,5 @@ theorem exists_firstRates (S : RoomService V near) (anchors : PacketRegimeWitnes
             V.chart.realBackgroundFunction (freePathInput (A.test i).path (O.reference i) u)) →
           ∀ j, Q.referenceLog j t ≤ 2 * Q.rate j t :=
   exists_firstRates_of_slow (V := V) (S.slow 1) anchors
-
-#print axioms exists_firstTrackedLed_of_service
-#print axioms exists_firstRates_of_slow
-#print axioms exists_firstTrackedLed
-#print axioms exists_firstTracked
-#print axioms exists_firstRates
 
 end Hilbert16.CleanRoom.JointGrowth

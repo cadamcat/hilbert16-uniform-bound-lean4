@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PositiveInsidePlacement
 import Hilbert16.CleanRoom.Calculus.PositivePointPlacement
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsPhases
 /-! # Below a collar, read at one point
 
 A point at or below the good contour of a given geometry has band phase at most the arccosine of its angle over its
@@ -11,7 +8,6 @@ good phase larger by at least that angle over the rate, while its phase falls by
 collar; so the point lies strictly below the inner edge of its collar. Only the values at the point are compared.
 Source: `03-separation.tex:270–294,1118–1147,1288–1299`; `04-calculus.tex:561–571`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -120,9 +116,5 @@ theorem below_collar_at_point {P P' : FreePath F} (O : AngularGeometry P) (G : A
     ⟨by linarith [hord.1], by linarith [hord.2.1, hord.2.2]⟩ ⟨hord.1, by linarith [hord.2.1, hord.2.2]⟩
     ⟨hlow, hup⟩ good (by rw [same']; exact hO) hcmp cosO hcw.le
     (G.collar_width_quarter sign j u hst)
-
-#print axioms sub_le_arccos_sub
-#print axioms below_collar_of_phase
-#print axioms below_collar_at_point
 
 end Hilbert16.CleanRoom

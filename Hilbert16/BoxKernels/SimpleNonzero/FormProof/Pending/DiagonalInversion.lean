@@ -1,13 +1,5 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Basic
-import Hilbert16.BoxKernels.SimpleNonzero.FormProof.Data
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.TerminalAnnuli.ComplexLipschitz
 /-!
 # Additive action step: `exists_diagonal_inversion`
 -/
@@ -50,11 +42,6 @@ private def inversionWeights {k r : ℕ} (N : ℕ) (rt : Fin r → ℚ) :
     Fin (k + r + 1) → ℤ :=
   Fin.append (Fin.append (fun _ : Fin k => (0 : ℤ)) (fun j => inversionIntScale N (rt j)))
     (fun _ : Fin 1 => 0)
-
-private theorem inversionWeights_profile {k r : ℕ} (N : ℕ) (rt : Fin r → ℚ)
-    (j : Fin r) :
-    inversionWeights N rt (Fin.castAdd 1 (Fin.natAdd k j)) = inversionIntScale N (rt j) := by
-  simp [inversionWeights]
 
 private theorem norm_argOrdC_sub_le {k r : ℕ} (w w' : ComplexSpace (k + r + 1)) :
     ‖argOrdC w - argOrdC w'‖ ≤ ‖w - w'‖ := by

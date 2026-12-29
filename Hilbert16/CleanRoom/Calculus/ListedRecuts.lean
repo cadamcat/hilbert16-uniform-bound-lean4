@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedCalculation
-import Hilbert16.CleanRoom.Calculus.ListedLawRules
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
 /-! # Recuts of a list with the law of a list, and selections recorded from it
 
 The law of a list holds for every recut of the list (`JointGrowth.ListedLaw.recutsListed`). With the step from the law of
@@ -22,7 +10,6 @@ recorded (`JointGrowth.ListedBy.recorded`), also after a member is appended and 
 (`ServedChart.recut_recut`, `ServedChart.recut_eq_restrict`).
 Source: `04-calculus.tex:95–109,223–241,407–432,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,10 +35,6 @@ theorem ListedBy.recorded (joint : ListedJoint) {X : Fin s → PacketCore Tag F 
   obtain ⟨t, Y, index, same, room, law⟩ := h
   exact ⟨t, Y, index, same, room, law, law.recutsListed, joint Y law⟩
 
-/-- The recorded members are selected from a list with the law of a list. -/
-theorem Recorded.listedBy {X : Fin s → PacketCore Tag F n b} (h : Recorded C X) : ListedBy C X :=
-  h.law
-
 /-- Append a member to a list with the law of a list, recut all members to the rooms of the new member, and record the
 old selection followed by the new member. -/
 theorem recorded_of_append_selected (joint : ListedJoint) {X : Fin (s + 1) → PacketCore Tag F n b}
@@ -65,30 +48,6 @@ theorem recorded_of_append_selected (joint : ListedJoint) {X : Fin (s + 1) → P
         Fin (s + 1 + 1) → PacketCore Tag F n b) :=
   (listedBy_of_append_selected out index same rooms inside regime law).recorded joint
 
-/-- The served chart recut twice is the served chart recut once to the smaller rooms. -/
-theorem _root_.Hilbert16.CleanRoom.ServedChart.recut_recut (V : ServedChart C) {U U' : Set (Space n)}
-    {X X' : Set (Space k)} (h : Inside C U X) (h' : Inside (recut C U X h) U' X') (h₀ : Inside C U' X') :
-    (V.recut h).recut h' = V.recut h₀ :=
-  rfl
-
-/-- The recut of a served chart is its restriction to the recut frame. -/
-theorem _root_.Hilbert16.CleanRoom.ServedChart.recut_eq_restrict (V : ServedChart C) {U : Set (Space n)}
-    {X : Set (Space k)} (h : Inside C U X) (cut : PacketRestriction C (recut C U X h)) : V.recut h = V.restrict cut :=
-  rfl
-
-/-- The one-member list of a frame with the law of a list is recorded, by the joint law of that list. -/
-theorem Recorded.of_context (joint : ListedJoint) (law : ListedLaw C (fun _ : Fin 1 => FrameAtom.context C)) :
-    Recorded C (fun _ : Fin 1 => C) :=
-  Recorded.of_law (fun _ : Fin 1 => FrameAtom.context C) (fun _ => Set.Subset.rfl) law law.recutsListed (joint _ law)
-
 end JointGrowth
-
-#print axioms JointGrowth.ListedLaw.recutsListed
-#print axioms JointGrowth.ListedBy.recorded
-#print axioms JointGrowth.Recorded.listedBy
-#print axioms JointGrowth.recorded_of_append_selected
-#print axioms JointGrowth.Recorded.of_context
-#print axioms ServedChart.recut_recut
-#print axioms ServedChart.recut_eq_restrict
 
 end Hilbert16.CleanRoom

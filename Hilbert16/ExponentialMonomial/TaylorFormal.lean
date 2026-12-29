@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorChildren
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
+import Hilbert16.ExponentialMonomial.TaylorOnPath
 /-!
 # The formal identity of the Taylor tree
 
@@ -280,8 +267,5 @@ theorem taylorTree_formal (C : PacketCore Tag F n b) (γ : Space m) (sign : Bool
   ext ε
   rw [← sub_add_cancel ε (exponentOfCoordinates m γ), HahnSeries.coeff_single_mul_add, one_mul]
   rfl
-
-#print axioms taylorUnit_positive
-#print axioms taylorTree_formal
 
 end Hilbert16.ExponentialMonomial

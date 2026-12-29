@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
+import Hilbert16.Separation.Pending.CoupledFamilyChoice
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.TerminalIsolation.SeamOverlap
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.RootTargets.RootEvaluation
-import Hilbert16.RootTargets.RootFormula
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootWidths
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.CoupledFamilyChoice
-import Hilbert16.Separation.Pending.StateGlueLocal
 import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootLogarithms
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
+import Hilbert16.Separation.InnerProxyData
 /-!
 # Inner-proxy inputs of a recoupled state
 
@@ -192,132 +168,6 @@ private theorem both_signedHeights_le_good {p : Fin m}
   | inr hF =>
     have ⟨hF_le, hT_le, hzF_dom, hzT_dom⟩ := hside false hF hz.2 hz.1
     exact ⟨hT_le, hF_le, hzT_dom, hzF_dom⟩
-
-private theorem coupledPiece_root_jet_value {p : Fin m}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation C T) (sign : Bool) (ell : Space m)
-    (V : FormulaEvaluation E (coupledFormula sign C.firstBand p ell)
-      (T.geometry.room sign C.firstBand).domain)
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign C.firstBand).domain) :
-    V.jet [] z = (E.raw sign (PacketLabel.root m)).jet [] z *
-      Complex.exp (∑ i, Complex.ofReal
-        (if C.firstBand ≤ i ∧ i < p then ell i else (0 : ℝ)) *
-        Complex.exp ((T.geometry.determination sign C.firstBand).logarithm i z)) := by
-  have hlabel : (⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩ : PacketLabel m) =
-      PacketLabel.root m :=
-    Hilbert16.RootTargets.zero_band_raw_label C.firstBand_zero ell
-  have hrawdomLabel : (T.geometry.room sign C.firstBand).domain ⊆
-      E.domain sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩ := by
-    have h := V.atom_domains
-      (PacketAtom.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩)
-      (by rw [Hilbert16.RootTargets.coupledFormula_atoms]; simp)
-    simpa only [PacketAtom.domain] using h
-  obtain ⟨W, v, -, hzin, hrep, -, hjet⟩ := V.local_formula z hz
-  have hrawval : v (PacketAtom.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩)
-      (T.input z) =
-      (E.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩).jet [] z := by
-    obtain ⟨rraw, htagr, hWraw, heqr⟩ :=
-      hrep (PacketAtom.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩)
-        (by rw [Hilbert16.RootTargets.coupledFormula_atoms]; simp)
-    simp only [PacketAtom.function, PacketAtom.evaluation] at htagr hWraw heqr
-    obtain ⟨W', r', hW'open, hwW', htag', hloc'⟩ :=
-      LiftedEvaluation.locally_represented
-        (E.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩) z
-        (hrawdomLabel hz)
-    have hvin : T.input z ∈
-        (C.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩).domain rraw :=
-      hWraw hzin
-    have hin' : T.input z ∈
-        (C.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩).domain r' :=
-      (hloc' z ⟨hwW', hrawdomLabel hz⟩).1
-    have hov := (C.raw sign ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩).overlap
-      rraw r' (htagr.trans htag'.symm) ⟨hvin, hin'⟩
-    exact (heqr hzin).trans
-      (hov.trans ((hloc' z ⟨hwW', hrawdomLabel hz⟩).2 []).symm)
-  have hlogval : ∀ i : Fin m,
-      v (PacketAtom.logarithm sign C.firstBand i) (T.input z) =
-        (T.geometry.determination sign C.firstBand).logarithm i z := by
-    intro i
-    obtain ⟨rlog, htagl, hWlog, heql⟩ :=
-      hrep (PacketAtom.logarithm sign C.firstBand i)
-        (by
-          rw [Hilbert16.RootTargets.coupledFormula_atoms, List.mem_cons]
-          refine Or.inr ?_
-          rw [List.mem_flatten]
-          exact ⟨[PacketAtom.logarithm sign C.firstBand i], by
-            simp [List.mem_ofFn], by simp⟩)
-    simp only [PacketAtom.function, PacketAtom.evaluation] at htagl hWlog heql
-    obtain ⟨W'', r'', hW''open, hwW'', htag'', hloc''⟩ :=
-      (E.logarithm sign C.firstBand i).locally_represented z hz
-    have hvin : T.input z ∈ (C.logarithm sign C.firstBand i).domain rlog := hWlog hzin
-    have hin'' : T.input z ∈ (C.logarithm sign C.firstBand i).domain r'' :=
-      (hloc'' z ⟨hwW'', hz⟩).1
-    have hov := (C.logarithm sign C.firstBand i).overlap rlog r''
-      (htagl.trans htag''.symm) ⟨hvin, hin''⟩
-    rw [← E.logarithm_identity sign C.firstBand i z hz]
-    exact (heql hzin).trans
-      (hov.trans ((hloc'' z ⟨hwW'', hz⟩).2 []).symm)
-  have h0 : V.jet [] z = (coupledFormula sign C.firstBand p ell).eval v (T.input z) := by
-    simpa only [complexIndependentJet] using hjet []
-  rw [h0]
-  unfold coupledFormula
-  simp only [PacketFormula.eval, Hilbert16.PacketCalculus.normalization_eval]
-  rw [hrawval, hlabel]
-  simp only [hlogval]
-
-private theorem coupledPiece_root_jet_eq {p : Fin m}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation C T) (ell : Space m)
-    (V : FormulaEvaluation E (coupledFormula true C.firstBand p ell)
-      (T.geometry.room true C.firstBand).domain)
-    (V' : FormulaEvaluation E (coupledFormula false C.firstBand p ell)
-      (T.geometry.room false C.firstBand).domain)
-    {z : ℂ} (hz : z ∈ (T.geometry.room true C.firstBand).domain)
-    (hz' : z ∈ (T.geometry.room false C.firstBand).domain) :
-    V.jet [] z = V'.jet [] z := by
-  rw [coupledPiece_root_jet_value E true ell V hz,
-      coupledPiece_root_jet_value E false ell V' hz']
-  have hlabel : (⟨C.firstBand.castSucc, prefixCoefficients (0 : Space m) C.firstBand⟩ : PacketLabel m) =
-      PacketLabel.root m :=
-    Hilbert16.RootTargets.zero_band_raw_label C.firstBand_zero (0 : Space m)
-  have hleft : (E.raw true (PacketLabel.root m)).lift = E.lift true C.firstBand := by
-    rw [← hlabel]
-    exact E.raw_lift true C.firstBand (prefixCoefficients (0 : Space m) C.firstBand)
-  have hright : (E.raw false (PacketLabel.root m)).lift = E.lift false C.firstBand := by
-    rw [← hlabel]
-    exact E.raw_lift false C.firstBand (prefixCoefficients (0 : Space m) C.firstBand)
-  have hrawdomLabel : ∀ sign, (T.geometry.room sign C.firstBand).domain ⊆
-      E.domain sign (PacketLabel.root m) := by
-    intro sign
-    have hlabel' : (⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩ : PacketLabel m) =
-        PacketLabel.root m :=
-      Hilbert16.RootTargets.zero_band_raw_label C.firstBand_zero ell
-    cases sign
-    · have h := V'.atom_domains
-        (PacketAtom.raw false ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩)
-        (by rw [Hilbert16.RootTargets.coupledFormula_atoms]; simp)
-      rw [hlabel'] at h
-      exact h
-    · have h := V.atom_domains
-        (PacketAtom.raw true ⟨C.firstBand.castSucc, prefixCoefficients ell C.firstBand⟩)
-        (by rw [Hilbert16.RootTargets.coupledFormula_atoms]; simp)
-      rw [hlabel'] at h
-      exact h
-  have hraw_eq := root_evaluations_eq C.toPacketAtlas
-    (E.raw true (PacketLabel.root m)) (E.raw false (PacketLabel.root m))
-    (hleft.trans (E.root_lifts.trans hright.symm)) (hrawdomLabel true hz) (hrawdomLabel false hz')
-  have hlogs_eq : ∀ i : Fin m,
-      (T.geometry.determination true C.firstBand).logarithm i z =
-        (T.geometry.determination false C.firstBand).logarithm i z :=
-    fun i => root_logarithms_eq E hz hz' i
-  have hsum_eq : (∑ i, Complex.ofReal (if C.firstBand ≤ i ∧ i < p then ell i else (0 : ℝ)) *
-        Complex.exp ((T.geometry.determination true C.firstBand).logarithm i z)) =
-      (∑ i, Complex.ofReal (if C.firstBand ≤ i ∧ i < p then ell i else (0 : ℝ)) *
-        Complex.exp ((T.geometry.determination false C.firstBand).logarithm i z)) := by
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [hlogs_eq i]
-  rw [hraw_eq, hsum_eq]
 
 /-- Use the actual represented pieces. At the root the common-value
 extension of the two lateral jets fixes their overlap.

@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.BackgroundItems
 import Hilbert16.FramePolynomial.Pending.PolyBackgroundDomainsBudget
+import Hilbert16.FramePolynomial.SourceItemCore
+import Hilbert16.OrdinaryPacketPackages.Pending.PolynomialInitialSourceDomains
 import Hilbert16.FramePolynomial.Pending.PolyBackgroundDomainsNeighborhood
 import Hilbert16.FramePolynomial.Pending.PolyBackgroundDomainsOpen
-import Hilbert16.FramePolynomial.SourceItemCore
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.PolynomialInitialSourceDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.Retest.FormalArray
 /-! # Cutoff rules of a polynomial on a common frame
 
 A polynomial retains the cutoff rules of its context and every input. Its differentiated

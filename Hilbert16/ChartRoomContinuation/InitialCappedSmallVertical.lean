@@ -1,13 +1,6 @@
 import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.EntireCapDefs
-import Hilbert16.FlagPaths.Pending.CapPhiBound
-import Hilbert16.FlagPaths.Pending.CapPhiComp
-import Hilbert16.FlagPaths.Pending.CapPhiDifferentiable
-import Hilbert16.FlagPaths.Pending.CapPhiIdentity
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical cap jets in the small-ratio regime -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -60,9 +53,6 @@ theorem initialSmallCap_vertical_jets {U : Set ℝ} (openU : IsOpen U)
   dsimp only [C]
   norm_num
   ring
-
-#print axioms initialSmallCap_vertical_jets
-
 
 /-- The first two vertical derivatives of the input-to-cap ratio carry its
 small amplitude. The linear input has vertical rate `I`, and the controlling
@@ -117,7 +107,5 @@ theorem initialSmallCap_vertical_ratio_jets {U : Set ℝ} (openU : IsOpen U)
     calc
       _ ≤ (2 * ratio) * (10 * rate ^ 2) := mul_le_mul common part (norm_nonneg _) (by positivity)
       _ = 20 * ratio * rate ^ 2 := by ring
-
-#print axioms initialSmallCap_vertical_ratio_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

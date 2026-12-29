@@ -1,30 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ChainFactors
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalJointRawSources
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawSources
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalJointRawSources
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.SourcePrecision
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Uniform polynomial source decompositions from numerical joint estimates -/
 
 noncomputable section
@@ -131,22 +109,6 @@ theorem frameNumericalJointRawSourceContract_with_tail (lam : ℝ) (hlam : 0 < l
     rw [t.costLower_eq]
     exact (mul_le_of_le_one_left hp.le hlam1.le).trans ((hpIn t.inputIdx).trans
       ((Bins t.inputIdx).source_cost_lower _ _ _ _ _ _ _ _ _))
-
-/-- Read the same selected polynomial source estimates.
-Source: 04-calculus.tex:407–452. -/
-theorem frameNumericalJointRawSourceContract (lam : ℝ) (hlam : 0 < lam) (hlam1 : lam < 1) :
-    ∃ (H : RateThreshold m) (c : ℝ), 0 ≤ c ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ T.threshold.comparisons, e.1 = t.1) ∧
-      (∀ i v, H.Ready (T.test i).path v → B.commonThreshold.Ready (T.test i).path v) ∧
-      Nonempty (FrameRawSourceContract A p
-        (Tout := T.weaken (PacketRequest.frameOverlay_refines_right hRO) rfl)
-        Bins Output H lam c) := by
-  obtain ⟨H, c, nonnegative, names, ready, _, raw⟩ :=
-    frameNumericalJointRawSourceContract_with_tail A p R X O hsrc hXO hRO T Z seed B c₀ hc₀ inp hinp hseed
-      lam hlam hlam1
-  exact ⟨H, c, nonnegative, names, ready, raw⟩
-
-#print axioms frameNumericalJointRawSourceContract_with_tail
 
 end Joint
 end Hilbert16.FramePolynomial

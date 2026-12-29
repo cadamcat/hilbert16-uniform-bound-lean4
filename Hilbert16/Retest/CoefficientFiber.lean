@@ -1,6 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.Support
 /-!
 # Finite Taylor extraction fibers
 
@@ -54,7 +53,5 @@ noncomputable def extractTaylorCoefficient {R : Type u} [AddCommMonoid R]
     (weight : FlagExponent n × List (FlagExponent n) → R) (g : FlagExponent n) : R := by
   classical
   exact ∑ p ∈ (finite_taylorCoefficientFiber hA hB hpos g).toFinset, weight p
-
-#print axioms finite_taylorCoefficientFiber
 
 end Hilbert16.Retest

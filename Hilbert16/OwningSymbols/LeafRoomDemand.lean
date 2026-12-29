@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.LeafRoom
 import Hilbert16.OwningSymbols.Pending.LeafRoomSpec
-import Hilbert16.Retest.FormalArray
 /-!
 # Demands cut into the terminal coefficient domains of several atlases
 
@@ -46,36 +31,11 @@ theorem leafRoomRequestAll_labels (Vs : List (PacketAtlas Tag F n b))
   | nil => rfl
   | cons V Vs ih => exact ih
 
-theorem leafRoomRequestAll_jetOrder (Vs : List (PacketAtlas Tag F n b))
-    (R : PacketRequest m n k b) : (leafRoomRequestAll Vs R).jetOrder = R.jetOrder := by
-  induction Vs with
-  | nil => rfl
-  | cons V Vs ih => exact ih
-
-theorem leafRoomRequestAll_taylorOrder (Vs : List (PacketAtlas Tag F n b))
-    (R : PacketRequest m n k b) : (leafRoomRequestAll Vs R).taylorOrder = R.taylorOrder := by
-  induction Vs with
-  | nil => rfl
-  | cons V Vs ih => exact ih
-
 theorem leafRoomRequestAll_refines (Vs : List (PacketAtlas Tag F n b))
     (R : PacketRequest m n k b) : R.Refines (leafRoomRequestAll Vs R) := by
   induction Vs with
   | nil => exact PacketRequest.refines_refl R
   | cons V Vs ih => exact ih.trans (leafRoomRequest_refines V _)
-
-theorem leafRoomRequestAll_guarded (Vs : List (PacketAtlas Tag F n b))
-    {R : PacketRequest m n k b} (h : TailUsesGuarded R) :
-    TailUsesGuarded (leafRoomRequestAll Vs R) := by
-  induction Vs with
-  | nil => exact h
-  | cons V Vs ih => exact ih
-
-theorem leafRoomRequestAll_loose (Vs : List (PacketAtlas Tag F n b))
-    (R : PacketRequest m n k b) : RequestControlsLoose (leafRoomRequestAll Vs R) R := by
-  induction Vs with
-  | nil => exact RequestControlsLoose.refl R
-  | cons V Vs ih => exact ((leafRoomRequest_spec V).1 _).trans ih
 
 theorem leafRoomRequestAll_raiseSideWeight (Vs : List (PacketAtlas Tag F n b))
     (R : PacketRequest m n k b) (W : ℝ) :
@@ -86,13 +46,6 @@ theorem leafRoomRequestAll_raiseSideWeight (Vs : List (PacketAtlas Tag F n b))
     change leafRoomRequest V (leafRoomRequestAll Vs (R.raiseSideWeight W)) =
       (leafRoomRequest V (leafRoomRequestAll Vs R)).raiseSideWeight W
     rw [ih, (leafRoomRequest_spec V).2.1]
-
-theorem leafRoomRequestAll_growthExtension (Vs : List (PacketAtlas Tag F n b))
-    {L R : PacketRequest m n k b} (h : L.GrowthExtension R) :
-    (leafRoomRequestAll Vs L).GrowthExtension (leafRoomRequestAll Vs R) := by
-  induction Vs with
-  | nil => exact h
-  | cons V Vs ih => exact (leafRoomRequest_spec V).2.2.1 _ _ ih
 
 /-- For every atlas of the list and every terminal label of the request, the larger
 ordinary room of the cut request lies in a ball whose triple closed ball is inside the

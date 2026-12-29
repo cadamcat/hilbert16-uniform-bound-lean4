@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
 /-! # Taylor comparisons already prepared at the required order -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -45,8 +35,5 @@ def ordinaryTaylor_on_fullRoomWeaken_same_order (A : ControlledPacketTests F b W
     (fit : R.Refines W) {M : ℕ} (H : OrdinaryTaylorControl A M) :
     OrdinaryTaylorControl (fullRoomWeakenFamily A fit A.commonBound le_rfl) M :=
   ordinaryTaylor_on_fullRoomWeaken_at_cap A fit A.commonBound le_rfl H
-
-#print axioms ordinaryTaylor_on_fullRoomWeaken_at_cap
-#print axioms ordinaryTaylor_on_fullRoomWeaken_same_order
 
 end Hilbert16.CleanRoom.JointGrowth

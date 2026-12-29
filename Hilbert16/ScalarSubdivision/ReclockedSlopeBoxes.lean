@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ActualLargeSlopeBoxes
-import Hilbert16.ScalarSubdivision.ActualRetainedOrderBoxes
-import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.GuardedInnerExtensions
-import Hilbert16.ScalarSubdivision.ReclockedUniformBoxes
 import Hilbert16.ScalarSubdivision.RetainedOrderAbsoluteBounds
-import Hilbert16.ScalarSubdivision.SignedClock
-import Hilbert16.ScalarSubdivision.StateScaling
+import Hilbert16.ScalarSubdivision.ActualLargeSlopeBoxes
 /-! # Actual large and bounded inner boxes in compatible Euler clocks -/
 
 noncomputable section
@@ -104,8 +89,5 @@ theorem exists_reclockedBoundedInnerBox (C : RegularCriticalBranch P B n θ) (hn
   exact ⟨reclockedUniformBox Q c hσ E', horder, hradius, habsolute⟩
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_reclockedLargeSlopeInnerBox
-#print axioms RegularCriticalBranch.exists_reclockedBoundedInnerBox
 
 end Hilbert16.ScalarSubdivision

@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.OuterLeadingCutoffs
 /-!
 After the common start, a coupled domain is exactly the open region between
@@ -137,10 +135,6 @@ theorem mem_closure_coupledDomain_of_between (geometry : AngularGeometry P) {sig
 
 end Hilbert16.Separation
 
-#print axioms Hilbert16.Separation.mem_coupledDomain_iff
-#print axioms Hilbert16.Separation.closure_coupledDomain_subset
-#print axioms Hilbert16.Separation.mem_closure_coupledDomain_of_between
-
 namespace Hilbert16.Separation
 
 variable {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
@@ -219,5 +213,3 @@ theorem atHeight_mem_closure_coupledDomain (geometry : AngularGeometry P) (sign 
   exact closure_mono himage (image_closure_subset_closure_image hφc ⟨_, hmem, rfl⟩)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.closure_coupledDomain_column_subset

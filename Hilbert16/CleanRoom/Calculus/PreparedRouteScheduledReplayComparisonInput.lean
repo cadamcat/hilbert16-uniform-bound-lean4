@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparisonTransfer
 /-! # Selecting the lower and transverse input samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -111,12 +99,5 @@ theorem comparison_near : E.NearSamples id R.comparisonPoint := by
 
 theorem comparison_limit : Tendsto R.comparisonPoint atTop E.sourceFilter :=
   R.comparison_near.tendsto_source strictMono_id
-
-#print axioms frozen_indices
-#print axioms frozen_covered
-#print axioms comparison_selected
-#print axioms comparison_other
-#print axioms comparison_near
-#print axioms comparison_limit
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayPair

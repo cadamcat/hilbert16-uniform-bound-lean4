@@ -1,42 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.LayerRawAbsent
-import Hilbert16.OneRateLayers.Pending.LeadTransitionValue
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitionDefs
+import Hilbert16.OneRateLayers.Pending.LeadTransitionValue
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ExtractedSupportBefore
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LeadChildIdentity
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitionDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The transition value of a stable jet at the leading band
 
@@ -141,33 +109,6 @@ private theorem leadCoord_sum_multiple {C : StableCertificate K S}
     _ = stableLeadCoeff A * ((∑ t : Fin (m + 3), if stableExponent A t (stableLeadNode A) =
           stableLeadCoeff A then β t else 0 : ℕ) : ℝ) := by push_cast; ring
 
-/-- Node-`lead` coordinate of every element of the stable exponent monoid is `A₀ κ`. -/
-private theorem stableExponentMonoid_at_lead {C : StableCertificate K S}
-    (A : PrimitiveFlagMap (.stable S C) D) {x : Retest.FlagExponent m}
-    (hx : x ∈ stableExponentMonoid A) :
-    ∃ κ : ℕ, exponentCoordinates m x (stableLeadNode A) = stableLeadCoeff A * κ := by
-  classical
-  have hgen : ∀ a ∈ Set.range (fun t : Fin (m + 3) => exponentOfCoordinates m (stableExponent A t)),
-      ∃ κ : ℕ, exponentCoordinates m a (stableLeadNode A) = stableLeadCoeff A * κ := by
-    rintro _ ⟨t, rfl⟩
-    rw [exponentCoordinates_ofCoordinates]
-    rcases stableExponent_at_lead A t with h | h
-    · exact ⟨0, by rw [h, Nat.cast_zero, mul_zero]⟩
-    · exact ⟨1, by rw [h, Nat.cast_one, mul_one]⟩
-  change x ∈ (AddSubmonoid.closure (Set.range fun t : Fin (m + 3) =>
-    exponentOfCoordinates m (stableExponent A t)) : Set (Retest.FlagExponent m)) at hx
-  induction hx using AddSubmonoid.closure_induction with
-  | mem a ha => exact hgen a ha
-  | zero => exact ⟨0, by rw [exponentCoordinates_zero_local]; simp⟩
-  | add a b _ _ iha ihb =>
-      obtain ⟨ka, hka⟩ := iha
-      obtain ⟨kb, hkb⟩ := ihb
-      refine ⟨ka + kb, ?_⟩
-      rw [exponentCoordinates_add_local]
-      simp only [Pi.add_apply, hka, hkb, Nat.cast_add]
-      ring
-
-
 /-- Every generator of the stable exponent monoid vanishes before the leading node. -/
 private theorem stableExponent_zero_before {C : StableCertificate K S}
     (A : PrimitiveFlagMap (.stable S C) D) (t : Fin (m + 3)) (l : Fin m)
@@ -211,7 +152,6 @@ private theorem stableExponentMonoid_zero_before {C : StableCertificate K S}
   | add a b _ _ iha ihb =>
       rw [exponentCoordinates_add_local]
       simp only [Pi.add_apply, iha, ihb, add_zero]
-
 
 /-- Every exponent of the tree support vanishes before the leading node. -/
 private theorem stable_support_zero_before {C : StableCertificate K S}
@@ -277,8 +217,6 @@ private theorem stable_prefixValues_zero_at_lead {C : StableCertificate K S}
       exact stable_support_zero_before X A word t.sign ν hν
         ⟨i.val, lt_trans hilt j.isLt⟩ hltTrans
       
-
-
 /-- At band `j > lead` no multi-index matches a prefix whose leading-node entry is not
 `A₀ κ`; hence the extraction of such a prefix vanishes. -/
 private theorem extract_eq_zero_of_not_multiple {C : StableCertificate K S}
@@ -324,74 +262,6 @@ private theorem stablePrefixValue_eq_zero {C : StableCertificate K S}
   · rw [extract_eq_zero_of_not_multiple X word Y j hj hlead α (stableCharge A α) d hnot x,
       mul_zero]
 
-private theorem lead_child_mem {C : StableCertificate K S}
-    (X : StableChargeDescription Φ) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (sign : Bool) (κ : ℕ) :
-    stableLeadCoeff A * κ ∈ (stableTree X C A word).children sign (stableLeadNode A)
-      (0 : Space (stableLeadNode A).val) := by
-  classical
-  let t₀ : Fin (m + 3) := ⟨0, by omega⟩
-  have hzero : stableExponent A t₀ (stableLeadNode A) = stableLeadCoeff A := rfl
-  have hmem : exponentOfCoordinates m (κ • stableExponent A t₀) ∈
-      (Function.support ((stableExtractedArray X C A word) sign).coeff ∪
-        stableExponentMonoid A) := by
-    refine Or.inr ?_
-    have hgen : exponentOfCoordinates m (stableExponent A t₀) ∈
-        (AddSubmonoid.closure (Set.range fun t : Fin (m + 3) =>
-          exponentOfCoordinates m (stableExponent A t)) : Set (Retest.FlagExponent m)) :=
-      AddSubmonoid.subset_closure (Set.mem_range.mpr ⟨t₀, rfl⟩)
-    have hsm := (AddSubmonoid.closure (Set.range fun t : Fin (m + 3) =>
-      exponentOfCoordinates m (stableExponent A t))).nsmul_mem hgen κ
-    rw [← exponentOfCoordinates_nsmul_local] at hsm
-    exact hsm
-  refine ⟨κ • stableExponent A t₀, hmem, ?_, ?_⟩
-  · funext l
-    simp only [PacketLabel.takePrefix]
-    show (κ • stableExponent A t₀) ⟨l.val, lt_trans l.isLt (stableLeadNode A).isLt⟩ = 0
-    simp only [Pi.smul_apply]
-    rw [stableExponent_zero_before A t₀
-      ⟨l.val, lt_trans l.isLt (stableLeadNode A).isLt⟩ l.isLt, smul_zero]
-  · show (κ • stableExponent A t₀) (stableLeadNode A) = stableLeadCoeff A * κ
-    simp only [Pi.smul_apply, hzero]
-    ring
-
-
-/-- Every `A₀ κ` is a child of the zero prefix at the leading band, phrased at any band
-equal to the leading node (avoids dependent rewrites). -/
-private theorem lead_child_mem_at {C : StableCertificate K S}
-    (X : StableChargeDescription Φ) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (sign : Bool) {i : Fin m} (hi : i = stableLeadNode A) (κ : ℕ) :
-    stableLeadCoeff A * κ ∈ (stableTree X C A word).children sign i (0 : Space i.val) := by
-  classical
-  let t₀ : Fin (m + 3) := ⟨0, by omega⟩
-  have hzero : stableExponent A t₀ (stableLeadNode A) = stableLeadCoeff A := rfl
-  have hmem : exponentOfCoordinates m (κ • stableExponent A t₀) ∈
-      (Function.support ((stableExtractedArray X C A word) sign).coeff ∪
-        stableExponentMonoid A) := by
-    refine Or.inr ?_
-    have hgen : exponentOfCoordinates m (stableExponent A t₀) ∈
-        (AddSubmonoid.closure (Set.range fun t : Fin (m + 3) =>
-          exponentOfCoordinates m (stableExponent A t)) : Set (Retest.FlagExponent m)) :=
-      AddSubmonoid.subset_closure (Set.mem_range.mpr ⟨t₀, rfl⟩)
-    have hsm := (AddSubmonoid.closure (Set.range fun t : Fin (m + 3) =>
-      exponentOfCoordinates m (stableExponent A t))).nsmul_mem hgen κ
-    rw [← exponentOfCoordinates_nsmul_local] at hsm
-    exact hsm
-  refine ⟨κ • stableExponent A t₀, hmem, ?_, ?_⟩
-  · funext l
-    simp only [PacketLabel.takePrefix]
-    show (κ • stableExponent A t₀) ⟨l.val, lt_trans l.isLt i.isLt⟩ = 0
-    simp only [Pi.smul_apply]
-    have hl : l.val < (stableLeadNode A).val := by
-      have hiv : i.val = (stableLeadNode A).val := by rw [hi]
-      omega
-    rw [stableExponent_zero_before A t₀
-      ⟨l.val, lt_trans hl (stableLeadNode A).isLt⟩ hl, smul_zero]
-  · show (κ • stableExponent A t₀) i = stableLeadCoeff A * κ
-    simp only [Pi.smul_apply, smul_eq_mul]
-    rw [show stableExponent A t₀ i = stableLeadCoeff A from by rw [hi]; exact hzero]
-    ring
-
 private theorem lead_succ_lt {C : StableCertificate K S} (A : PrimitiveFlagMap (.stable S C) D) :
     (stableLeadNode A).val + 1 < m := by
   have hdep : stableLeadNode A ∉ Set.range F.freeNode :=
@@ -427,26 +297,6 @@ private theorem stableRawFun_lead_value {C : StableCertificate K S}
   · rw [if_pos h0]
   · rw [if_neg h0, if_neg hpres', dif_neg hlast, if_pos hle]
 
-/-- The raw function at a present label after the leading band is its prefix value. -/
-private theorem stableRawFun_prefixValue {C : StableCertificate K S}
-    (X : StableChargeDescription Φ) (A : PrimitiveFlagMap (.stable S C) D)
-    (word : List (Fin a)) (sign : Bool) (j : Fin m) (α : Space j.val)
-    (hcln : ¬ (⟨j.castSucc, α⟩ : PacketLabel m).1 = 0)
-    (habs : ¬ labelAbsent (stableTree X C A word) sign ⟨j.castSucc, α⟩)
-    (hl : ¬ (⟨j.castSucc, α⟩ : PacketLabel m).1 = Fin.last m)
-    (hbig : ¬ j.val ≤ (stableLeadNode A).val)
-    (x : ComplexSpace (n + k)) :
-    stableRawFun X C A word sign ⟨j.castSucc, α⟩ x =
-      stablePrefixValue X C word (stableChartData A) j.val (le_of_lt j.isLt) α x := by
-  classical
-  unfold stableRawFun
-  rw [if_neg hcln, if_neg habs, dif_neg hl]
-  show (if j.val ≤ (stableLeadNode A).val then
-      (fun x => stableComplexJet Φ C word ((stableChartData A).point x))
-      else stablePrefixValue X C word (stableChartData A) j.val (le_of_lt j.isLt) α) x = _
-  rw [if_neg hbig]
-
-
 /-- A child of a present label is not an absent label. -/
 private theorem not_labelAbsent_child {C : StableCertificate K S}
     (X : StableChargeDescription Φ) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
@@ -473,17 +323,6 @@ private theorem not_labelAbsent_child {C : StableCertificate K S}
       (Fin.snoc α c : Space (j.val + 1)) (Fin.castSucc i))
   rw [hentry, hprefix]
   exact hc
-
-/-- A real child of the zero prefix at the leading band that is on the charge grid
-is `A₀ κ`. -/
-private theorem lead_child_mem_real {C : StableCertificate K S}
-    (X : StableChargeDescription Φ) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (sign : Bool) {c : ℝ} (κ : ℕ) (hc : c = stableLeadCoeff A * κ) :
-    c ∈ (stableTree X C A word).children sign (stableLeadNode A)
-      (0 : Space (stableLeadNode A).val) := by
-  rw [hc]
-  exact lead_child_mem X A word sign κ
-
 
 /-- Off-grid exponentials at a child of the leading band leave the transition sum unchanged. -/
 private theorem lead_child_value_zero {C : StableCertificate K S}
@@ -544,7 +383,6 @@ private theorem lead_child_value_zero {C : StableCertificate K S}
     rw [if_neg hbig]
     exact stablePrefixValue_eq_zero X word (stableChartData A) jn.val (le_of_lt jn.isLt)
       hlead_lt (Fin.snoc t.prefixValues c) hnot x
-
 
 /-- The prefix with `A₀ κ` at node `i` and zero elsewhere. -/
 private def leadPrefixAt {C : StableCertificate K S} (A : PrimitiveFlagMap (.stable S C) D)
@@ -614,7 +452,6 @@ private theorem stableRawFun_child_lead {C : StableCertificate K S}
   congr 1
   rw [hsnoc, hp, snoc_zero_eq_leadPrefixAt]
 
-
 /-- At a present label of the leading band, the prefix is zero. -/
 private theorem lead_prefix_zero {C : StableCertificate K S}
     (X : StableChargeDescription Φ) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
@@ -664,7 +501,6 @@ private theorem lead_children_grid {C : StableCertificate K S}
     rw [show stableExponent A t₀ t.band = stableLeadCoeff A from by
       rw [hj]; exact hzero]
     ring
-
 
 /-- At a present label of the leading band, a truncation term is on the charge grid iff it is
 `A₀ κ` for some `κ < Kc`. -/
@@ -770,7 +606,6 @@ private theorem lead_transition_sum {C : StableCertificate K S}
   · intro a _ b _ hab
     have : (a : ℝ) = (b : ℝ) := mul_left_cancel₀ hA₀.ne' hab
     exact_mod_cast this
-
 
 /-- `Kc - 1` is strictly below the cutoff over `A₀`. -/
 private theorem leadKc_lower_bound (B : ℝ) {A₀ : ℝ} (hA₀ : 0 < A₀) :

@@ -1,11 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.SelectedOldAngularEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.History
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.Calculus.RateFamily
 /-! # Absorption of free-path factors in the retained angular buffer -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -92,19 +90,6 @@ private theorem retainedBuffer_dominates_log_numerical (tests : ControlledPacket
         div_le_div_of_nonneg_left (Real.exp_nonneg x) (pow_pos (by linarith) _) power
       _ ≤ _ := T.geometry.retained_buffer sign j r z prior hz
 
-/-- The domination threshold uses comparisons already named by the controlled family.
-Source: 02-flags.tex:636–697, 04-calculus.tex:588–605. -/
-theorem retainedBuffer_dominates_log (tests : ControlledPacketTests F b R ι)
-    (r l : Fin m) (ordered : r ≤ l) {weight : ℝ} (nonnegative : 0 ≤ weight) :
-    ∃ far : RateThreshold m,
-      (∀ e ∈ far.comparisons, ∃ d ∈ tests.threshold.comparisons, e.1 = d.1) ∧
-      ∀ i sign j z, j ≤ r → z ∈ ((tests.test i).geometry.room sign j).domain →
-        far.Ready (tests.test i).path z.re →
-        weight * (tests.test i).path.referenceLog l z.re ≤
-          (((tests.test i).geometry.determination sign j).scale r z).re := by
-  obtain ⟨far, numerical, bound⟩ := retainedBuffer_dominates_log_numerical tests r l ordered nonnegative
-  exact ⟨far, fun e he => (numerical e he).mem_threshold tests, bound⟩
-
 /-- The angular weight of any later free input is absorbed by the
 original earlier scale, at any fixed accuracy and precision.
 Source: `04-calculus.tex:588–605,856–869`. -/
@@ -153,24 +138,5 @@ theorem retainedBuffer_absorbs_exp_numerical (tests : ControlledPacketTests F b 
       _ = Real.exp (weight * t + -precision * Z) := (Real.exp_add _ _).symm
       _ ≤ Real.exp (Real.log accuracy) := Real.exp_le_exp.mpr (by linarith)
       _ = accuracy := Real.exp_log accurate
-
-/-- The same absorption threshold uses comparisons already named by
-the controlled family. Source: 04-calculus.tex:46–77,588–605,856–869. -/
-theorem retainedBuffer_absorbs_exp (tests : ControlledPacketTests F b R ι)
-    (r l : Fin m) (ordered : r ≤ l) (weight : ℝ) {precision accuracy : ℝ}
-    (precise : 0 < precision) (accurate : 0 < accuracy) :
-    ∃ far : RateThreshold m,
-      (∀ e ∈ far.comparisons, ∃ d ∈ tests.threshold.comparisons, e.1 = d.1) ∧
-      ∀ i sign j z, j ≤ r → z ∈ ((tests.test i).geometry.room sign j).domain →
-        far.Ready (tests.test i).path z.re →
-        Real.exp (weight * (tests.test i).path.referenceLog l z.re) *
-          Real.exp (-precision * (((tests.test i).geometry.determination sign j).scale r z).re) ≤
-          accuracy := by
-  obtain ⟨far, numerical, bound⟩ := retainedBuffer_absorbs_exp_numerical tests r l ordered weight precise accurate
-  exact ⟨far, fun e he => (numerical e he).mem_threshold tests, bound⟩
-
-#print axioms retainedBuffer_absorbs_exp_numerical
-#print axioms retainedBuffer_dominates_log
-#print axioms retainedBuffer_absorbs_exp
 
 end Hilbert16.CleanRoom

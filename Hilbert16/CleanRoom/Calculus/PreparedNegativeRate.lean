@@ -1,37 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularRooms
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeJetsParts
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeWordBounds
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.SymbolDemand
+import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
 /-! # The angular cleanup rate from the finite derivative values
 
 The word-value estimates and the symbol bounds share the requested word set.
 Their ordinary rooms intersect and their order and side requirements are combined
 before the carried family is chosen. Source: `04-calculus.tex:95–109,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -130,18 +104,5 @@ theorem negativeRateBelowLastAfter_of_wordValues (hm : 0 < m)
   obtain ⟨rate, angle, side, rate0, angle0, read⟩ := chosen words keeps uses jet taylor
   exact ⟨rate, angle, side, rate0, angle0, fun c angles side demands asks marked within =>
     read c angles side demands asks marked within trivial⟩
-
-/-- With one band there are no negative children before the last band. -/
-theorem negativeRateBelowLastAfter_of_one (one : m = 1) : NegativeRateBelowLastAfter D S mark := by
-  intro _ _ _ _ _
-  refine ⟨0, [], univ, 0, isOpen_univ, mem_univ _, le_rfl,
-    fun _ _ _ _ _ => ⟨1, 1, 0, one_pos, one_pos, ?_⟩⟩
-  intro c _ _ _ _ _ _ p earlier
-  have := earlier 0
-  omega
-
-#print axioms negativeRateBelowLastAfterOn_of_wordValues
-#print axioms negativeRateBelowLastAfter_of_wordValues
-#print axioms negativeRateBelowLastAfter_of_one
 
 end Hilbert16.CleanRoom

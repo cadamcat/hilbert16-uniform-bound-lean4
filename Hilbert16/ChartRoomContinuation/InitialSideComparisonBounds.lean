@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialShiftedSideComparison
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # Quantitative comparison of nearby side contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -87,8 +80,5 @@ theorem initialSide_scale_comparison_of_cosine_loss
   rw [show 2 * bound * (Real.exp newLog * Real.cos newAngle) =
     2 * (bound * Real.exp newLog * Real.cos newAngle) by ring]
   linarith only [angle, absorbed, compare]
-
-#print axioms initialBarrier_re_ge_of_cos_ge
-#print axioms initialSide_scale_comparison_of_cosine_loss
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

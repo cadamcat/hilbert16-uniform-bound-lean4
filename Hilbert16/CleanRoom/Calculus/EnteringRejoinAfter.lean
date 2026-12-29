@@ -1,16 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinContour
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinOne
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedCosts
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedError
 import Hilbert16.CleanRoom.Calculus.SideRoomsAtLargerConstant
 import Hilbert16.CleanRoom.Calculus.SmallerSideRooms
 import Hilbert16.CleanRoom.Calculus.TerminalFreeGoodHeight
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Rooms
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.CleanRoom.Calculus.EnteringRejoinOne
+import Hilbert16.CleanRoom.Calculus.EnteringRejoinedCosts
+import Hilbert16.CleanRoom.Calculus.EnteringRejoinedError
 /-! # The prescribed good collar on a forward trial range
 
 After the side phase has reached the prescribed level with room for its
@@ -19,7 +14,6 @@ smaller angle. The rejoined rooms restrict the original determinations.
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:115–124`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -236,36 +230,5 @@ theorem AngularGeometry.exists_rejoin_from (G : AngularGeometry P) (p : Fin m) {
   · intro sign u hu
     rw [(hGood sign).1, (hGood sign).2]
     exact ⟨width_eq sign hu, (placement sign hu).1⟩
-
-/-- The good collar can be moved at a cut strictly after its preparation. -/
-theorem AngularGeometry.exists_rejoin_after (G : AngularGeometry P) (p : Fin m) {s S ε M : ℝ}
-    (start : G.commonStart ≤ s) (cut : s < S) (ε0 : 0 < ε) (angleSmall : 4 * ε ≤ G.epsilon p)
-    (larger : G.constant ≤ M) (four : 4 ≤ M) (factor : 2 * Real.exp 1 ≤ M)
-    (error : ∀ u > s, G.error.value u ≤ 1 / 100)
-    (fast : ∀ u > s, 2 ≤ P.rate p u ∧ 4 * G.epsilon p ≤ P.rate p u)
-    (side : ∀ sign u, s < u →
-      P.rate p u * Real.cos (signedPhase G sign p p u ((G.room sign p).side u)) ≤ ε / 4)
-    (bufferSmall : ∀ sign u, s < u → (G.room sign p).sideWidth u ≤ ε / (8 * (P.rate p u) ^ 2)) :
-    ∃ H : AngularGeometry P, H.commonStart = S ∧ H.determination = G.determination ∧
-      H.sideWeight = G.sideWeight ∧ H.sidePower = G.sidePower ∧
-      H.epsilon = (fun j => if j = p then ε else G.epsilon j) ∧ H.constant = M ∧
-      H.error = rejoinedError G.error ∧ H.jetOrder = G.jetOrder ∧ H.polylogPower = G.polylogPower ∧
-      H.bufferPower = G.bufferPower ∧ (∀ sign j, (H.room sign j).domain ⊆ (G.room sign j).domain) ∧
-      (∀ sign j, (H.room sign j).side = (G.room sign j).side ∧
-        (∀ u, (H.room sign j).sideWidth u = G.constant / M * (G.room sign j).sideWidth u) ∧
-        (∀ u, (H.room sign j).upper u = (G.room sign j).side u +
-          (G.constant / M) * ((G.room sign j).upper u - (G.room sign j).side u))) ∧
-      (∀ sign j, j.val = 0 → (H.room sign j).lower = (G.room sign j).lower) ∧
-      ∀ sign u, S < u →
-        (H.room sign p).collarWidth u = ε / (4 * (P.rate p u) ^ 2) ∧
-        (G.room sign p).good u + (G.room sign p).collarWidth u <
-          (H.room sign p).good u - (H.room sign p).collarWidth u := by
-  obtain ⟨H, a, b, c, d, e, f, g, h, i, j, k, l, o, _, _, q⟩ :=
-    AngularGeometry.exists_rejoin_from G p start cut.le (Or.inl cut) ε0 angleSmall larger four factor
-      error fast side bufferSmall
-  exact ⟨H, a, b, c, d, e, f, g, h, i, j, k, l, o, q⟩
-
-#print axioms AngularGeometry.exists_rejoin_from
-#print axioms AngularGeometry.exists_rejoin_after
 
 end Hilbert16.CleanRoom

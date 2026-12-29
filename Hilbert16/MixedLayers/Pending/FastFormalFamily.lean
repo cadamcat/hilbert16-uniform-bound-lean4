@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.FastAdmissibilityDefs
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
 import Hilbert16.OneRateLayers.Pending.PrimaryFormalUnit
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-! # Successive-prefix finiteness of the fast monomial family -/
 
 noncomputable section
@@ -862,51 +838,6 @@ private theorem fast_primaryClock_inverse_lower
     simpa [heInvOrder] using htopLe
   simpa [heInvBase] using heInvLe
 
-private noncomputable def fastClockRatio {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (A : PrimitiveFlagMap (.mixed S C) D) : FlagArray m n b :=
-  formalClock D (A.clockExpression 0) * Ring.inverse (formalClock D (A.clockExpression 1))
-
-private theorem fast_clockRatio_positive {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (reg : MixedRegime) (hreg : reg.order = .gt)
-    (A : PrimitiveFlagMap (.mixed S C) D) (hA : mixedRegime A = reg) :
-    ArrayPositive (fastClockRatio A) := by
-  obtain ⟨rL, rW, hrL, hrW, hnodes⟩ := fast_mixed_leads_order reg hreg A hA
-  let iL := fastPrimaryLead (A.primary rL)
-  let iW := fastPrimaryLead (A.primary rW)
-  let gL : Hilbert16.Retest.FlagExponent m := exponentOfCoordinates m (-(F.coefficient iL))
-  let gW : Hilbert16.Retest.FlagExponent m := exponentOfCoordinates m (F.coefficient iW)
-  have hLcoeff := fastPrimaryLead_spec (A.primary rL)
-  have hWcoeff := fastPrimaryLead_spec (A.primary rW)
-  have hiLfree : iL ∉ Set.range F.freeNode :=
-    (A.primary rL).primary_logs iL (ne_of_gt hLcoeff.1)
-  have hiWfree : iW ∉ Set.range F.freeNode :=
-    (A.primary rW).primary_logs iW (ne_of_gt hWcoeff.1)
-  have hgap : 0 < exponentOfCoordinates m (F.coefficient iW - F.coefficient iL) :=
-    fast_primary_scale_gap_positive D iW iL hnodes hiWfree hiLfree
-  have hshift : gL + gW = exponentOfCoordinates m (F.coefficient iW - F.coefficient iL) := by
-    dsimp [gL, gW]
-    calc
-      exponentOfCoordinates m (-(F.coefficient iL)) + exponentOfCoordinates m (F.coefficient iW) =
-          exponentOfCoordinates m (-(F.coefficient iL) + F.coefficient iW) :=
-            (fast_exponentOfCoordinates_add _ _).symm
-      _ = exponentOfCoordinates m (F.coefficient iW - F.coefficient iL) := by
-        congr 1
-        ext i
-        simp
-        ring
-  intro e he
-  obtain ⟨eL, heL, eW, heW, rfl⟩ :=
-    Hilbert16.Retest.CoefficientArray.support_mul_subset
-      (formalClock D (A.clockExpression 0))
-      (Ring.inverse (formalClock D (A.clockExpression 1))) he
-  have heL' : gL ≤ eL := by
-    have heL' := heL
-    rw [hrL] at heL'
-    simpa [gL, iL] using fast_primaryClock_support_lower A.primary rL eL heL'
-  have heW' : gW ≤ eW := fast_primaryClock_inverse_lower A 1 hrW eW heW
-  have htotal : gL + gW ≤ eL + eW := add_le_add heL' heW'
-  exact lt_of_lt_of_le (by rw [hshift]; exact hgap) htotal
-
 private theorem fastEndpointCharge_nonneg {S : MixedSpec} (h : S.damped = true)
     {tau : ℚ} (htau : fastEndpointCharge S tau) : 0 ≤ (tau : ℝ) := by
   rcases htau with ⟨mu, nu, hcharge⟩
@@ -945,53 +876,6 @@ private theorem fastMainCoreBefore {a : ℕ} {K : ScalarKernel a} {S : MixedSpec
     F.triangular _ _ (le_of_lt hj)
   simp [fastMainCoreExponent, exponentCoordinates_ofCoordinates, Pi.sub_apply,
     Pi.smul_apply, hcoeff, htri]
-
-private theorem fastMainCore_pos {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (h : S.damped = true) (delta : ℝ) (hd : 0 < delta)
-    (A : PrimitiveFlagMap (.mixed S C) D) (rL : Fin A.primaryCount)
-    {tau : ℚ} (htau : fastEndpointCharge S tau)
-    {ell : ℕ} (hell : delta * (ell : ℝ) ≤ (tau : ℝ))
-    {e : Hilbert16.Retest.FlagExponent m}
-    (he : e = fastMainCoreExponent A rL tau ell) (hne : e ≠ 0) : 0 < e := by
-  have hτnonneg : 0 ≤ (tau : ℝ) := fastEndpointCharge_nonneg h htau
-  have hτpos : 0 < (tau : ℝ) := by
-    by_contra hτn
-    have hτzero : (tau : ℝ) = 0 := le_antisymm (le_of_not_gt hτn) hτnonneg
-    have hellzero : ell = 0 := by
-      have hprod : delta * (ell : ℝ) = 0 := by rw [hτzero] at hell; nlinarith
-      have hcast : (ell : ℝ) = 0 := (mul_eq_zero.mp hprod).resolve_left hd.ne'
-      exact_mod_cast hcast
-    apply hne
-    rw [he]
-    simp [fastMainCoreExponent, hellzero, hτzero, exponentOfCoordinates_zero]
-  let i₀ := fastPrimaryLead (A.primary rL)
-  have hhead : 0 < exponentCoordinates m (fastMainCoreExponent A rL tau ell) i₀ := by
-    change 0 < exponentCoordinates m
-      (exponentOfCoordinates m
-        (((tau : ℝ) • (A.primary rL).coefficient) - (ell : ℝ) • F.coefficient i₀)) i₀
-    rw [exponentCoordinates_ofCoordinates]
-    simpa [Pi.sub_apply, Pi.smul_apply, F.triangular] using
-      (mul_pos hτpos (fastPrimaryLead_spec (A.primary rL)).1)
-  have hzero : ∀ j, j < i₀ →
-      exponentCoordinates m (fastMainCoreExponent A rL tau ell) j = 0 := by
-    intro j hj
-    change exponentCoordinates m
-      (exponentOfCoordinates m
-        (((tau : ℝ) • (A.primary rL).coefficient) - (ell : ℝ) • F.coefficient i₀)) j = 0
-    rw [exponentCoordinates_ofCoordinates]
-    simp [Pi.sub_apply, Pi.smul_apply, (fastPrimaryLead_spec (A.primary rL)).2 j hj,
-      F.triangular i₀ j (le_of_lt hj)]
-  have hheadV : 0 <
-      ((((tau : ℝ) • (A.primary rL).coefficient) - (ell : ℝ) • F.coefficient i₀) i₀) := by
-    simpa [fastMainCoreExponent, exponentCoordinates_ofCoordinates] using hhead
-  have hzeroV : ∀ j, j < i₀ →
-      (((tau : ℝ) • (A.primary rL).coefficient) - (ell : ℝ) • F.coefficient i₀) j = 0 := by
-    intro j hj
-    simpa [fastMainCoreExponent, exponentCoordinates_ofCoordinates] using hzero j hj
-  rw [he]
-  exact fast_exponentOfCoordinates_pos_of_first_positive
-    (((tau : ℝ) • (A.primary rL).coefficient) - (ell : ℝ) • F.coefficient i₀)
-    i₀ hheadV hzeroV
 
 private theorem fast_prefixLeftFinite_chargeSlices {α : Type*} :
     ∀ {m : ℕ} (i : Fin m) (I : Set α) (head : α → ℝ)
@@ -1171,28 +1055,6 @@ private theorem fast_coreAll_prefixLeftFinite {a : ℕ} {K : ScalarKernel a} {S 
       hHeadFinite hFiberFinite
   simpa [fastCoreAll, fastCoreParams, I, slices] using hPFL
 
-private def fastCoreAlphabet {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (A : PrimitiveFlagMap (.mixed S C) D)
-    (rL : Fin A.primaryCount) (delta : ℝ) : Set (Hilbert16.Retest.FlagExponent m) :=
-  fastCoreAll A rL delta \ {0}
-
-private theorem fastCoreAlphabet_prefixLeftFinite {a : ℕ} {K : ScalarKernel a}
-    {S : MixedSpec} {C : MixedCertificate K S} (h : S.damped = true) (delta : ℝ)
-    (hd : 0 < delta) (A : PrimitiveFlagMap (.mixed S C) D) (rL : Fin A.primaryCount) :
-    Hilbert16.Retest.PrefixLeftFinite (fastCoreAlphabet A rL delta) := by
-  exact (fast_coreAll_prefixLeftFinite h delta hd A rL).mono Set.diff_subset
-
-private theorem fastCoreAlphabet_positive {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (h : S.damped = true) (delta : ℝ) (hd : 0 < delta)
-    (A : PrimitiveFlagMap (.mixed S C) D) (rL : Fin A.primaryCount) :
-    ∀ e ∈ fastCoreAlphabet A rL delta, 0 < e := by
-  intro e he
-  rcases (Set.mem_sdiff _).mp he with ⟨heCore, he0⟩
-  rcases Set.mem_iUnion₂.mp heCore with ⟨p, hp, hpEq⟩
-  have heEq : e = fastMainCoreExponent A rL p.1 p.2 :=
-    Set.mem_singleton_iff.mp hpEq
-  exact fastMainCore_pos h delta hd A rL hp.1 hp.2 heEq he0
-
 private def fastWRateAll {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
     {C : MixedCertificate K S} (A : PrimitiveFlagMap (.mixed S C) D)
     (rW : Fin A.primaryCount) : Set (Hilbert16.Retest.FlagExponent m) :=
@@ -1261,26 +1123,6 @@ private theorem fastWRateAll_prefixLeftFinite {a : ℕ} {K : ScalarKernel a} {S 
   have hPFL := fast_prefixLeftFinite_chargeSlices i₀ I head slices hSlice hCoord
       hHeadFinite hFiberFinite
   simpa [fastWRateAll, I, slices] using hPFL
-
-private theorem fastWRateAll_positive {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (A : PrimitiveFlagMap (.mixed S C) D)
-    (rW : Fin A.primaryCount) :
-    ∀ e ∈ fastWRateAll A rW \ {0}, 0 < e := by
-  intro e he
-  rcases (Set.mem_sdiff _).mp he with ⟨heRange, he0⟩
-  rcases heRange with ⟨n, rfl⟩
-  have hn : n ≠ 0 := by
-    intro hn
-    subst n
-    exact he0 (by simp [exponentOfCoordinates_zero])
-  let i₀ := fastPrimaryLead (A.primary rW)
-  have hhead : 0 < ((n : ℝ) • (A.primary rW).coefficient) i₀ :=
-    mul_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)) (fastPrimaryLead_spec _ |>.1)
-  have hzero : ∀ j, j < i₀ → ((n : ℝ) • (A.primary rW).coefficient) j = 0 := by
-    intro j hj
-    simp [Pi.smul_apply, (fastPrimaryLead_spec (A.primary rW)).2 j hj]
-  exact fast_exponentOfCoordinates_pos_of_first_positive
-    ((n : ℝ) • (A.primary rW).coefficient) i₀ hhead hzero
 
 private theorem fast_support_pow_subset_closure {x : FlagArray m n b} {E : Set (Hilbert16.Retest.FlagExponent m)}
     (hx : Function.support x.coeff ⊆ (AddSubmonoid.closure E : Set (Hilbert16.Retest.FlagExponent m))) :

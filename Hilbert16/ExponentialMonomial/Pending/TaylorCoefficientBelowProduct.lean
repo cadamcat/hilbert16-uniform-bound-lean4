@@ -1,11 +1,6 @@
 import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientProductCongruence
 import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateLeft
 import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientTruncateRight
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 noncomputable section
 
 open Classical

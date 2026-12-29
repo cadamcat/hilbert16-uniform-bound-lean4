@@ -1,39 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
-import Hilbert16.CleanRoom.Calculus.ScheduledChildTargets
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialNegative
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
+import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
+import Hilbert16.CleanRoom.Calculus.ScheduledChildResponse
 import Hilbert16.CleanRoom.Calculus.WindowCommonReservedCleanedSteps
-import Hilbert16.CleanRoom.Calculus.WindowCommonReservedSecondTrials
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledTrialNegative
 /-! # The fixed negative children at the second sheet trials
 
 The longer serving places a trial at each selected point of the old
@@ -42,7 +11,6 @@ cost there. The gap request therefore supplies the deleted jets
 independently of the later transition budgets.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:46–77,494–537,839–869,971–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -141,7 +109,5 @@ theorem trialChildren_atCommonReserve {longRequest : PacketRequest m n k b}
     rfl
   rw [evaluation_jet_eq_germJet _ here, raw_nextLift, sameInput, cost] at value
   simpa only [nextLift, dite_eq_left next, sameLift] using value
-
-#print axioms trialChildren_atCommonReserve
 
 end Hilbert16.CleanRoom.Series

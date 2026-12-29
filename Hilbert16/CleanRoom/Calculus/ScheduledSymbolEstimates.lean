@@ -1,44 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolDemands
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeEdge
 import Hilbert16.CleanRoom.Calculus.PreparedWordBandGrowth
 import Hilbert16.CleanRoom.Calculus.PreparedWordOwningFringeGrowth
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeEdge
-import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WordSymbolBounds
-import Hilbert16.CleanRoom.Calculus.WordSymbolDemands
-import Hilbert16.CleanRoom.Calculus.WordSymbolGrowth
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSide
 /-! # The finite symbol demands at the selected targets
 
 The inventory is fixed by the derivative length. It determines
@@ -48,7 +11,6 @@ the entering cost of the same path.
 Source: `03-separation.tex:91–112,149–172`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -195,7 +157,5 @@ theorem scheduledSymbolEstimates (continuation : RoomComplexPathSupply C D) (d :
     intro y member re
     exact fringe (i q) sign j β symbolLabel u word y member
       (by rw [re]; exact ⟨start, readyF⟩)
-
-#print axioms scheduledSymbolEstimates
 
 end Hilbert16.CleanRoom.Route

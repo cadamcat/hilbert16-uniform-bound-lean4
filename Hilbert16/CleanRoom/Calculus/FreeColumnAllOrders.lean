@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.BackgroundImaginarySlope
+import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.FreeColumnCrude
-import Hilbert16.CleanRoom.Calculus.FreeColumnDescent
-import Hilbert16.CleanRoom.Calculus.FreeColumnJets
-import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
 import Hilbert16.CleanRoom.Calculus.PreparedNativeLineJets
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxFree
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxTower
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealClasses
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealPaths
-import Hilbert16.PackageProofs.PathEstimates.Construction.TowerCompare
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # The free scales have finite jets of every order
 
 At a regular column every vertical jet of a free logarithm on its own angular segment is at most
@@ -27,7 +9,6 @@ scales at the same points obey the same bound.
 Source: `02-flags.tex:389–424,508–552`; `04-calculus.tex:46–57`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -460,9 +441,5 @@ theorem norm_horizontalJet_eq_vertical {g : ℂ → ℂ} (entire : AnalyticOnNhd
   have vertical := norm_verticalJet_eq_complexJet isOpen_univ entire r (u := u) (v := v) (mem_univ _)
   rw [realJet, ← iteratedDeriv_eq_iterate] at vertical
   exact vertical.symm
-
-#print axioms freeColumn_crude_order
-#print axioms freeColumn_crude
-#print axioms norm_horizontalJet_eq_vertical
 
 end Hilbert16.CleanRoom

@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Extensions that add no negative monomial occurrences -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -96,11 +84,5 @@ theorem trans (first : PlainExtension D E f s hs) (next : PlainExtension E J g t
   exact Or.inr ⟨r, hr, left.trans before, eq.trans same⟩
 
 end PlainExtension
-
-#print axioms ScheduledReplayTail.Nonnegative.store
-#print axioms ScheduledReplayTail.Nonnegative.empty
-#print axioms PlainExtension.refl
-#print axioms PlainExtension.append
-#print axioms PlainExtension.trans
 
 end Hilbert16.CleanRoom.Route

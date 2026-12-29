@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableRealField
 /-! # Finite analytic margins on the full independent stable input domain -/
 
 noncomputable section
@@ -95,9 +93,5 @@ theorem stable_positive_margin_complete (S : StableSpec)
       fun_prop
   exact hc.trans_le (ge_of_tendsto (hcont.continuousAt.tendsto.comp hlim)
     (Eventually.of_forall hbound))
-
-#print axioms analyticOnNhd_stableMargin
-#print axioms stableInputDomain_iff_margins
-#print axioms stable_positive_margin_complete
 
 end Hilbert16.TerminalModels

@@ -1,8 +1,5 @@
 import Mathlib.Util.TermReduce
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # The statement of `one_rate_layer_normalization`

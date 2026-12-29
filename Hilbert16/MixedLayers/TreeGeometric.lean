@@ -1,19 +1,11 @@
 import Mathlib.Analysis.Complex.Exponential
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.ListTsumProd
 import Hilbert16.MixedLayers.Pending.MajorantDouble
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
+import Hilbert16.MixedLayers.Pending.ListTsumProd
 import Hilbert16.MixedLayers.Pending.OptionCount
 import Hilbert16.MixedLayers.Pending.OptionWeightProd
-import Hilbert16.MixedLayers.Pending.PiTsumProd
 import Hilbert16.MixedLayers.Pending.TreeSomeCount
 import Hilbert16.MixedLayers.RoomPos
-import Hilbert16.MixedLayers.TreeMajorant
 /-!
 # Geometric bounds for ordered-tree majorants
 

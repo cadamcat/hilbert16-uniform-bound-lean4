@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LogField
-import Hilbert16.TerminalAnnuli.LogInverse
-import Hilbert16.TerminalAnnuli.LogRecovery
 import Hilbert16.TerminalAnnuli.LogSpec
+import Hilbert16.TerminalAnnuli.LogInverse
 /-!
 # The logarithmic spec in the reversed clock
 
@@ -183,9 +178,5 @@ theorem log_trajectory_reverse (D : LogSpecData nL nR r k) (ord : Space k) (A₀
   convert h using 1
   show (-A₀) * D.factor.realValue _ = _
   ring
-
-#print axioms campFlip_dist_lt
-#print axioms LogSpecData.reverse
-#print axioms log_trajectory_reverse
 
 end Hilbert16.TerminalAnnuli

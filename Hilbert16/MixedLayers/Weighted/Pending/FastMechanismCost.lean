@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
 import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.MixedLayers.FastPreChartData
 /-!
 # The leading-band source cost and the bin modulus
 
@@ -31,16 +22,6 @@ variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordi
 The scales solve the triangular system `Z_i = exp (∑_j c_{ij} Z_j + B_i)` at dependent nodes and
 `Z_i = X_i` at free nodes; `m` steps of the step map reach the fixed point because a dependent node
 uses only strictly later nodes. -/
-
-/-- Free nodes of the triangular scale system take the given free coordinates. -/
-private theorem flagScaleStep_free (F : FlagSignature m k) (B : ComplexSpace m)
-    (X : ComplexSpace k) (L : Fin m → ℂ) (l : Fin k) :
-    flagScaleStep F B X L (F.freeNode l) = X l := by
-  have hmem : F.freeNode l ∈ Set.range F.freeNode := ⟨l, rfl⟩
-  rw [flagScaleStep, dif_pos hmem]
-  congr 1
-  apply F.freeNode.injective
-  exact Classical.choose_spec hmem
 
 /-- The scale iterates are stable from node `m - d` on after `d` steps. -/
 private theorem flagScaleStep_iterate_stable (F : FlagSignature m k) (B : ComplexSpace m)

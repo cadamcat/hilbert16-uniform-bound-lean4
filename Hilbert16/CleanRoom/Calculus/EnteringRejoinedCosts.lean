@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.BandPhaseStrip
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
 /-! # The scale costs on a moved collar
 
 The owning cosine stays of the prescribed size on a canonical collar.
@@ -11,7 +8,6 @@ scale costs pass from the old good point to the moved collar.
 Source: `02-flags.tex:581–619,636–697`; `03-separation.tex:115–118`;
 `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -144,8 +140,5 @@ theorem own_cost_at_rejoined_collar (G : AngularGeometry P) {sign : Bool} {j : F
     _ ≤ (Real.exp (P.referenceLog j u) * Real.exp 1) * (2 * ε / Λ) :=
         mul_le_mul_of_nonneg_right expBound (by positivity)
     _ = _ := by unfold FreePath.joinCost FreePath.scale; ring
-
-#print axioms later_cost_at_rejoined_collar
-#print axioms own_cost_at_rejoined_collar
 
 end Hilbert16.CleanRoom

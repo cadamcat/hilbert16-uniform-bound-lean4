@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BranchGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootsAt
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ImplicitCompare
-import Hilbert16.CleanRoom.ReplayPassive
-import Hilbert16.CleanRoom.SolveGraphs
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # A single comparison constant for all the requested derivative orders -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -94,7 +76,5 @@ theorem difference_bound (JW : ScheduledPreparedRegularStep (Stage.system YW idx
     have mono : d j ≤ d k := diffSeq_mono _ _ _ _ _ hj
     exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right mono hc).trans
       ((le_add_of_nonneg_left hL).trans (le_add_of_nonneg_right zero_le_one))) pos
-
-#print axioms difference_bound
 
 end Hilbert16.CleanRoom.Route.ScheduledRoots

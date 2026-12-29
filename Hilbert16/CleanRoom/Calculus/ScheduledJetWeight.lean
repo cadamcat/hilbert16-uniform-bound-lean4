@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.OrdinaryCoefficientFreeJet
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledLocalJets
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.RateDefects
 /-! # The holomorphic weight of a differentiated packet
 
 The ordinary comparison uses the constant one. For a free
@@ -21,7 +10,6 @@ earlier band the modulus of this holomorphic weight and the real
 weight agree within a fixed factor.
 Source: `02-flags.tex:581–630`, `04-calculus.tex:561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -103,11 +91,6 @@ theorem free_terminal_zero (E : PacketEvaluation C T) {w : List (ComplexDerivati
   have free : ∃ slot ∈ w, n ≤ slot.1.val :=
     ⟨(Fin.natAdd n l, im), mem, by simp⟩
   rw [jetError, terminalJet, ordinaryCoefficientExtension_jet_eq_zero_of_free _ _ free, Pi.zero_apply, sub_zero]
-
-#print axioms free
-#print axioms error_regular
-#print axioms factor_le
-#print axioms free_terminal_zero
 
 end JetWeight
 end Hilbert16.CleanRoom.Route

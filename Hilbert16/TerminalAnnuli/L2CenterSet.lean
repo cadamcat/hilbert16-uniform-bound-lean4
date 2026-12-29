@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.L2Amp
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L2Room
 import Hilbert16.TerminalAnnuli.L2RoomClosed
-import Hilbert16.TerminalAnnuli.L2Sep
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogReverse
+import Hilbert16.TerminalAnnuli.L2Amp
 /-!
 # The compact set of cell centers
 
@@ -167,10 +154,5 @@ theorem ampFlip_dist_lt {k : ℕ} (ord : Space k) (A0 : ℝ) (q : Space (k + 1))
     simp only [Pi.sub_apply, Fin.snoc_castSucc] at h1
     simp only [Pi.sub_apply, ampFlip, Fin.snoc_castSucc]
     exact h1
-
-#print axioms l2CenterSet_compact
-#print axioms l2Pair_mem
-#print axioms factor_center_bounds
-#print axioms ampFlip_dist_lt
 
 end Hilbert16.TerminalAnnuli

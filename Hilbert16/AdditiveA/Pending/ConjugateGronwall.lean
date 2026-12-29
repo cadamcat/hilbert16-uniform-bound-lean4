@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 /-! # Growth of a complex function relative to an exponential factor -/
 

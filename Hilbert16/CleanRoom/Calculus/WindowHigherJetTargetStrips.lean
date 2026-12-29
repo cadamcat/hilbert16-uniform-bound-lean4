@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.HigherJetCorrection
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.JetTargetStrips
-import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
+import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
 /-! # Vertical jet interpolation on the original anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -191,7 +179,5 @@ theorem exists_windowHigherJetTargetStrips_ball (c : Space r) {near : Set (Compl
       fun t => mul_nonneg Kc0 (modulus.nonnegative t), by simpa using modulus.tends_zero.const_mul Kc⟩, fun a => ?_⟩
     rw [size]
     exact mul_le_mul_of_nonneg_left (bound a).1 Kc0
-
-#print axioms exists_windowHigherJetTargetStrips_ball
 
 end Hilbert16.CleanRoom

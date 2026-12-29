@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberBoundedSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberLargeSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatiosClock
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedAuxClock
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.HeightOptimization
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SlopeWeights
 /-! # Suppression at bounded and large slopes
 
 Source: `03-separation.tex:799–958,1380–1407`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -385,11 +362,5 @@ theorem separation_large_slope_central_explicit_clockWithin (G : CoupledFamily A
   rw [hreference] at hnum
   apply hbound.trans (Real.exp_le_exp.mpr ?_)
   convert hnum using 1 <;> dsimp only [d, g] <;> ring
-
-#print axioms exists_bounded_fringe_weighted_bound_of_ratio_clockWithin
-#print axioms exists_bounded_central_weighted_bound_of_ratio_clockWithin
-#print axioms exists_large_central_weighted_bound_of_ratio_clockWithin
-#print axioms separation_bounded_slope_suppression_explicit_clockWithin
-#print axioms separation_large_slope_central_explicit_clockWithin
 
 end Hilbert16.CleanRoom

@@ -1,57 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.AngularChartLaw
-import Hilbert16.CleanRoom.Calculus.AngularOrderBound
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.FarFamily
-import Hilbert16.CleanRoom.Calculus.FarPoints
 import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.HolomorphicDetermination
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackTwoPath
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.RealPathInput
-import Hilbert16.CleanRoom.Calculus.RealRays
+import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
+import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.RecedingFarFamily
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SquareRealReads
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # A scalar over the whole far region
 
 A chart whose free room contains a far region serves its frame along controlled families through all far
@@ -60,7 +11,6 @@ of every far point: the ordinary jets are close to those of the limiting coeffic
 free derivative are smaller than every power of the earliest free scale in them.
 Source: `04-calculus.tex:46–77,197–241,494–605,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -375,70 +325,6 @@ theorem farSequenceReads_on_preparedFirstBand
     rfl
   exact FarRead.of_band (firstBand_label D) D.firstBand_zero tag input logs r here
 
-/-- Along any sequence of points of the far regions with growing levels, a scalar read on the families of one working
-request, over a chart which serves that request in one neighbourhood, has one bound, and its errors are as small as
-wanted at infinitely many of the points. The points are read a growing time after the anchors of the family, by served
-tests which start a whole number of units before them, beyond the lead of the read.
-Source: `04-calculus.tex:46–77,197–241,494–605,675–687`. -/
-theorem farSequenceReads_at {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} (anchors : PacketRegimeWitness C₀)
-    {T₀ : ℝ} (nonneg : 0 ≤ T₀) (wide : farFree F T₀ ⊆ D.freeDomain)
-    (background : K.background = D.background) (logarithm : K.logarithm = D.logarithm)
-    (R : PacketRequest m n k b) (datum : PacketData K) (prepared : PacketRequest m n k b)
-    (carrier : CarriedOn datum D power) (reads : AdmittedAngularBandReadsAt K datum mark R prepared)
-    {near : Set (ComplexSpace n)} {jets : ℕ} {gap : ℝ} (gap0 : 0 ≤ gap) :
-    let W := (datum.plan prepared).working
-    let reference := W.familyAdmission (datum.familyReserve prepared) (datum.familyReserve_nonnegative prepared)
-    ∀ (families : RealRaysIn D mark power reference near jets gap) {box : Set (ComplexSpace n)} {N : Set (Space n)},
-      IsCompact box → box ⊆ near ∩ W.ordinary.larger → PointStripsIn b box N (W.backstep / 4) →
-    ∀ (v : ℕ → Space n) (p : ℕ → Space k) (sign : ℕ → Bool),
-      (∀ q, v q ∈ N) → (∀ q : ℕ, p q ∈ farFree F q) → ∃ M : ℝ, 0 < M ∧ ∀ weight ε : ℝ, 0 < ε → ∃ᶠ q in atTop,
-        ∃ r : RepresentativeAt (K.raw (sign q) (PacketLabel.root m)) (D.realLift (Fin.append (v q) (p q)))
-          (Blueprint.complexify (Fin.append (v q) (p q))), FarRead K.toPacketAtlas R M weight ε (sign q) _ (v q) (p q) r := by
-  let W := (datum.plan prepared).working
-  let reserve := datum.familyReserve prepared
-  have reserve0 : 0 ≤ reserve := datum.familyReserve_nonnegative prepared
-  have first : PreparedFirstBandReadsAt K D mark power R W reserve reserve0 := by
-    intro hard
-    obtain ⟨M, _, lead, positive, _, lead0, serve⟩ := reads hard
-    refine ⟨lead, lead0, ?_⟩
-    intro ι B
-    dsimp only
-    intro seed within taylor carries marks
-    refine ⟨M, positive, fun weight ε ε0 => ?_⟩
-    obtain ⟨far, common, read⟩ := serve B seed within taylor (carrier.carries carries) marks weight ε ε0
-    refine ⟨far, common, fun i sign t clear after target => ?_⟩
-    obtain ⟨rep, band, _⟩ := read i sign D.firstBand (t : ℂ) clear
-      (by simpa only [Complex.ofReal_re] using after) target
-    exact ⟨rep, band⟩
-  exact farSequenceReads_on_preparedFirstBand anchors nonneg wide background logarithm R W reserve0 first gap0
-
-/-- Along any sequence of points of the far regions with growing levels, a scalar with the frame of a served
-chart has one bound, and its errors are as small as wanted at infinitely many of the points.
-Source: `04-calculus.tex:46–77,197–241,494–605,675–687`. -/
-theorem AngularChartLaw.farSequenceReads {power : ℝ} (law : AngularChartLaw K D power mark)
-    {order : ℕ} (large : 2 < power) (serve : ServesFrame D mark order power)
-    (slow : SlowBackgrounds D) (anchors : PacketRegimeWitness C₀) {T₀ : ℝ} (nonneg : 0 ≤ T₀) (wide : farFree F T₀ ⊆ D.freeDomain)
-    (background : K.background = D.background) (logarithm : K.logarithm = D.logarithm)
-    (R : PacketRequest m n k b) (germ : OrdinaryRequirementsAtGerm R) :
-    ∃ N : Set (Space n), IsOpen N ∧ b ∈ N ∧ ∀ (v : ℕ → Space n) (p : ℕ → Space k) (sign : ℕ → Bool),
-      (∀ q, v q ∈ N) → (∀ q : ℕ, p q ∈ farFree F q) → ∃ M : ℝ, 0 < M ∧ ∀ weight ε : ℝ, 0 < ε → ∃ᶠ q in atTop,
-        ∃ r : RepresentativeAt (K.raw (sign q) (PacketLabel.root m)) (D.realLift (Fin.append (v q) (p q)))
-          (Blueprint.complexify (Fin.append (v q) (p q))), FarRead K.toPacketAtlas R M weight ε (sign q) _ (v q) (p q) r := by
-  obtain ⟨bound, first⟩ := law.firstReads R germ
-  obtain ⟨datum, prepared, jet, taylor, _, into, carrier, reads⟩ :=
-    first (serve.ceiling bound) (serve.ceiling_positive bound)
-  let W := (datum.plan prepared).working
-  let reference := W.familyAdmission (datum.familyReserve prepared) (datum.familyReserve_nonnegative prepared)
-  obtain ⟨near, jets, gap, room, gap0, families⟩ :=
-    ServesFrame.startingRays large serve slow anchors bound reference jet taylor
-    fun j => (into.2.2.2.2.2.1 j).trans (min_le_right _ _)
-  have quarter : 0 < W.backstep / 4 := by linarith [W.backstep_positive]
-  obtain ⟨box, N, compact, fit, opened, inside, strips⟩ :=
-    exists_pointStrips_slow b (room.opened.inter W.ordinary.larger_open)
-      ⟨room.contains, W.ordinary.closure_inside (subset_closure W.ordinary.contains_germ)⟩
-  exact ⟨N, opened, inside, farSequenceReads_at anchors nonneg wide background logarithm R datum prepared carrier reads gap0 families compact fit
-    (strips _ quarter)⟩
-
 /-- A scalar with one bound and errors as small as wanted infinitely often along every far sequence in one
 neighbourhood is read over whole far regions with one bound. Source: `04-calculus.tex:46–77,197–241,494–605,675–687`. -/
 theorem farReads_of_along {R : PacketRequest m n k b} {N : Set (Space n)}
@@ -477,7 +363,6 @@ theorem farReads_of_along {R : PacketRequest m n k b} {N : Set (Space n)}
   rw [representative_jet_eq r r' word]
   exact small word mem ordinary
 
-
 /-- The selected first-band reads and their earlier ray families give
 the far atlas estimates used to construct the wide square.
 Source: `04-calculus.tex:46–77,197–241,540–605,675–687`. -/
@@ -502,29 +387,5 @@ theorem atlasFarReads_of_preparedFirstBand {power : ℝ} (anchors : PacketRegime
       reads gap0 families compact fit (strips _ quarter)
   obtain ⟨M, positive, bounded⟩ := farReads_of_along along
   exact ⟨N, M, openN, centreN, positive, bounded⟩
-
-/-- A scalar with the frame of a served chart is read over whole far regions.
-Source: `04-calculus.tex:46–77,197–241,494–605,675–687`. -/
-theorem AngularChartLaw.farReads {power : ℝ} (law : AngularChartLaw K D power mark)
-    {order : ℕ} (large : 2 < power) (serve : ServesFrame D mark order power)
-    (slow : SlowBackgrounds D) (anchors : PacketRegimeWitness C₀) {T₀ : ℝ} (nonneg : 0 ≤ T₀) (wide : farFree F T₀ ⊆ D.freeDomain)
-    (background : K.background = D.background) (logarithm : K.logarithm = D.logarithm) :
-    AtlasFarReads D K.toPacketAtlas := by
-  intro R germ
-  obtain ⟨N, opened, inside, along⟩ := law.farSequenceReads large serve slow anchors nonneg wide background logarithm R
-    germ
-  obtain ⟨M, positive, bounded⟩ := farReads_of_along along
-  refine ⟨N, M, opened, inside, positive, fun weight ε ε0 => ?_⟩
-  obtain ⟨T, T0, reads⟩ := bounded weight ε ε0
-  refine ⟨T, T0, fun v hv p hp sign => ?_⟩
-  obtain ⟨r, read⟩ := reads v hv p hp sign
-  exact ⟨r, ⟨read.ordinary, read.close, read.free⟩⟩
-
-#print axioms farSequenceReads_on_preparedFirstBand
-#print axioms farSequenceReads_at
-#print axioms farReads_of_along
-#print axioms AngularChartLaw.farSequenceReads
-#print axioms atlasFarReads_of_preparedFirstBand
-#print axioms AngularChartLaw.farReads
 
 end Hilbert16.CleanRoom

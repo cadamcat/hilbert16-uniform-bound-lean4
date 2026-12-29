@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
-import Hilbert16.CleanRoom.Calculus.PreparedMarkedExceptional
-import Hilbert16.CleanRoom.Calculus.ScheduledInside
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.Pending.FreeSymbolAtlas
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeEvaluation
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
+import Hilbert16.CleanRoom.Calculus.ScheduledLeafRead
+import Hilbert16.CleanRoom.Calculus.ScheduledEquationReads
+import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRoute
+import Hilbert16.CleanRoom.Calculus.ScheduledSolvedWindows
 /-! # Mixed terms from free nodes
 
 Only symbols owned strictly before the current band occur in a
@@ -28,7 +11,6 @@ mixed term. For a free node such a symbol is a constant on the
 zero prefix and vanishes on all other prefixes.
 Source: `04-calculus.tex:356–402,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -70,32 +52,5 @@ theorem freeSymbol_after (D : PacketData C) (slot : ComplexDerivativeSlot (n + k
     · simp
   · rw [complexIndependentJet_const u c x hu]
     simp
-
-/-- An uncapped mark at the preceding node can affect a mixed product
-only if a dependent node precedes that mark. -/
-def FreeBeforeMarks (F : FlagSignature m k) : Prop :=
-  ∀ p : Fin m, p.val + 1 < m → p ∈ range F.freeNode → ∀ l < p, l ∈ range F.freeNode
-
-theorem freeBeforeMarks_two (small : m ≤ 2) : FreeBeforeMarks F := by
-  intro p hp _ l hl
-  omega
-
-theorem FreeBeforeMarks.noLoss (h : FreeBeforeMarks F)
-    {P : FreePath F} {cut : ℝ} (explicit : ExplicitPath P cut)
-    {l j : Fin m} (earlier : l < j) (dependent : l ∉ range F.freeNode) :
-    P.enteringExceptional j = 1 := by
-  have pos : 0 < j.val := by omega
-  let p : Fin m := ⟨j.val - 1, by omega⟩
-  have next : p.val + 1 = j.val := by dsimp [p]; omega
-  have unmarked : p ∉ range F.freeNode := by
-    intro free
-    rcases (show l ≤ p by omega).eq_or_lt with eq | lt
-    · exact dependent (eq.symm ▸ free)
-    · exact dependent (h p (by omega) free l lt)
-  obtain ⟨_, _, _, _, _, _, marks, _⟩ := explicit
-  rw [FreePath.enteringExceptional, dite_eq_left pos, FreePath.exceptional, marks p unmarked]
-
-#print axioms freeSymbol_after
-#print axioms FreeBeforeMarks.noLoss
 
 end Hilbert16.CleanRoom.Route

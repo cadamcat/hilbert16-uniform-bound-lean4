@@ -1,36 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PrunedMembers
 import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOperations
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateAllPlanCoherence
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMarkGerms
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawTerminalMarks
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-! # The common product and marks of the elementary algebra
 
 The real domain of each input agrees with the current product. A
@@ -38,7 +11,6 @@ polynomial is therefore formed on the entire product even if its
 operand list contains repetitions or has no entries.
 Source: `04-calculus.tex:90–158,185–241,245–354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.ScheduledSourcedChart
@@ -87,9 +59,5 @@ theorem polynomialOn (X : PacketTuple C s) (p : PacketPolynomial s) (input : Fin
     coherence_of_injective_lift _ Function.injective_id,
     framePolyAtom_zeroPrefixPruned X (fun i => selected i ▸ H.law.zero_pruned (input i)) p⟩
   exact fun _ hx => ⟨hx, Set.mem_iInter.mpr fun i => selected i ▸ H.covers (input i) hx⟩
-
-#print axioms coordinateOn
-#print axioms monomialOn
-#print axioms polynomialOn
 
 end Hilbert16.CleanRoom.Route.ScheduledSourcedChart

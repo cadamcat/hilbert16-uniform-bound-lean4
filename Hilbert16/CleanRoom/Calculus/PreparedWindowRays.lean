@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
 import Hilbert16.CleanRoom.Calculus.PreparedWindowGeometry
-import Hilbert16.CleanRoom.Calculus.RayAgreement
-import Hilbert16.CleanRoom.Calculus.RoomRays
 import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Serving bounded strips on the original free paths
 
 The scalar reads the served geometry on the exact free objects of its
@@ -26,7 +11,6 @@ Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:91–112,142–17
 `04-calculus.tex:46–77,223–241,695–817`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -99,7 +83,5 @@ theorem WindowTrackedPath.samples_of_rays (T : WindowTrackedPath V near A O box)
   · rw [start]
     exact Y.before (point a)
   · rw [lift, Y.lifts (point a), path]
-
-#print axioms WindowTrackedPath.samples_of_rays
 
 end Hilbert16.CleanRoom.JointGrowth

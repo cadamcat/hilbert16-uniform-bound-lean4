@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Monotonicity of the layer charges
 -/

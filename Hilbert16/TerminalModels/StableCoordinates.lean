@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.RealFactorCharts
 import Hilbert16.TerminalModels.ScalarEndpointDependence
 import Hilbert16.TerminalModels.StableRealField
@@ -85,10 +83,5 @@ theorem analyticOnNhd_stableVectorField (S : StableSpec) :
   have hg : AnalyticAt ℝ (fun u => S.field.realValue (stableJointArgument S u)) w :=
     (bounded_field_real_analytic S.field _ hw.1).comp (analyticAt_stableJointArgument S w)
   exact AnalyticAt.pi fun _ => (hq.neg.mul hv).add hg
-
-#print axioms stableLayout
-#print axioms stableInputDomain_open
-#print axioms stableVectorDomain_open
-#print axioms analyticOnNhd_stableVectorField
 
 end Hilbert16.TerminalModels

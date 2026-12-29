@@ -1,31 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberMembersUpgrade
-import Hilbert16.CleanRoom.Calculus.NumberUniformTransport
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
+import Hilbert16.Separation.Pending.UniformMemberTransportFar
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SourceGeometry
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.Pending.UniformMemberUpgrade
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.ChildTransport
-import Hilbert16.ZeroTargets.SelectedTest
+import Hilbert16.CleanRoom.Calculus.NumberMembersUpgrade
+import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
 /-! # Transport of a preceding-fringe estimate on selected working windows
 Source: `03-separation.tex:91–112,901–907,1243–1256,1336–1392`;
 `04-calculus.tex:40–43,59–68`. -/
@@ -91,12 +67,6 @@ Source: 03-separation.tex:1080–1092,1240–1256,1336–1427. -/
 abbrev WorkingEarlierUpgrades {D : PacketData C} {p : Fin m} {ell : Space m}
     (P : TerminalWorkingPrefix D p ell) (a : ℝ) :=
   ∀ c ∈ earlierChildSet C p ell a, WorkingChildUpgrade P c
-
-/-- The member-wise earlier upgrades of a uniform family of upgrades. -/
-def WorkingEarlierUpgrades.upgrades {D : PacketData C} {p : Fin m} {ell : Space m}
-    {P : TerminalWorkingPrefix D p ell} {a : ℝ} (U : WorkingEarlierUpgrades P a) (q : ℕ) :
-    EarlierChildrenUpgraded (P.member q) a :=
-  fun c hc => (U c hc).upgrade q
 
 theorem exists_uniform_upgrade_far_atWorkingCut
     (P : TerminalWorkingPrefix D p ell) {c : ℝ} (hp : p.val + 1 < m)
@@ -282,7 +252,6 @@ theorem working_member_transport_far {D : PacketData C} {p : Fin m} {ell : Space
       have hle : X + 1 ≤ u := Real.exp_le_exp.mp hforce
       linarith
     exact ⟨le_trans hXanchor hXu.le, hXready u hXu.le⟩
-
 
 private theorem familyNarrowingFringe_mem_precedingTargets {D : PacketData C}
     {p : Fin m} {ell : Space m} {c : ℝ} {hp : p.val + 1 < m}
@@ -489,7 +458,6 @@ theorem working_member_upgrade_on_path {D : PacketData C} {p : Fin m} {ell : Spa
     transportNarrowing_polylogPower _ _,
     transportNarrowing_bufferPower _ _, rfl⟩
 
-
 theorem working_child_upgrade_of_members_on_far {D : PacketData C} {p : Fin m} {ell : Space m}
     (P : TerminalWorkingPrefix D p ell) {c : ℝ} (hp : p.val + 1 < m)
     (P' : TerminalWorkingPrefix D ⟨p.val + 1, hp⟩ (Function.update ell p c))
@@ -573,7 +541,6 @@ theorem working_child_upgrade_of_members_on_far {D : PacketData C} {p : Fin m} {
       rw [hbuffer q]
       exact (h q).2.2.2
   }, rfl, rfl, fun _ => rfl, rfl, rfl⟩
-
 
 theorem exists_working_upgrade_transport {D : PacketData C} {p : Fin m} {ell : Space m}
     (P : TerminalWorkingPrefix D p ell) (c : ℝ) (hp : p.val + 1 < m)
@@ -936,196 +903,6 @@ theorem working_member_upgrade_on_path_withSidePower {D : PacketData C} {p : Fin
     transportNarrowing_polylogPower _ _,
     transportNarrowing_bufferPower _ _, rfl, transportNarrowing_sidePower _ _⟩
 
-
-theorem working_child_upgrade_of_members_on_far_withAllBandEpsilon {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) {c : ℝ} (hp : p.val + 1 < m)
-    (P' : TerminalWorkingPrefix D ⟨p.val + 1, hp⟩ (Function.update ell p c))
-    (B : CoupledProxyFamily P'.coupling.coupled) (hB : ProxyNarrowingControls B)
-    (U : ∀ q, EarlierChildUpgrade (P.member q) c) (K κ : ℝ) (hκ : 0 < κ)
-    (hconstant : ∀ q, (U q).constant ≤ K) (hprecision : ∀ q, κ ≤ (U q).precision)
-    (hcontour : ∀ q, (U q).contourHistory = P'.source.history q)
-    (hepsilon : ∀ q, (U q).selected.geometry.epsilon = (B.narrowing q).geometry.epsilon)
-    (herror : ∀ q, (U q).selected.geometry.error = (B.narrowing q).geometry.error)
-    (hbound : ∀ q, (U q).selected.geometry.constant = (B.narrowing q).geometry.constant)
-    (hweight : ∀ q, (U q).selected.geometry.sideWeight = (B.narrowing q).geometry.sideWeight)
-    (hpolylog : ∀ q,
-      (U q).selected.geometry.polylogPower = (B.narrowing q).geometry.polylogPower)
-    (hbuffer : ∀ q, (U q).selected.geometry.bufferPower = (B.narrowing q).geometry.bufferPower)
-    (far : RateThreshold m) (hgate : familyGate P.source.family far)
-    (lead : ℝ) (lead0 : 0 ≤ lead)
-    (hready : ∀ q u, (P.source.family.test q).workingAnchor + lead ≤ u →
-      far.Ready (P.source.family.test q).path u →
-      (U q).far.threshold.Ready (P.member q).test.path u) :
-    ∃ Uc : WorkingChildUpgrade P c, Uc.precision = κ ∧
-      Uc.epsilon = Finset.univ.inf' ⟨p, Finset.mem_univ p⟩ P'.source.geometry.epsilon ∧ (∀ q, Uc.upgrade q = U q) ∧ Uc.far = far ∧ Uc.lead = lead := by
-  rcases hB with ⟨e, K', N, Nb, h⟩
-  have hp_lt : p < ⟨p.val + 1, hp⟩ := Nat.lt_succ_self p.val
-  have hmem : (p : Fin m) ∈ (Finset.univ : Finset (Fin m)) := Finset.mem_univ p
-  have hpos : (0 : ℝ) < Finset.univ.inf' ⟨p, hmem⟩ P'.source.geometry.epsilon :=
-    (Finset.lt_inf'_iff ⟨p, hmem⟩).2 fun j _ => P'.source.geometry.epsilon_positive j
-  have hle_p (q : ℕ) :
-      Finset.univ.inf' ⟨p, hmem⟩ P'.source.geometry.epsilon ≤ (U q).selected.geometry.epsilon p := by
-    rw [congr_fun (hepsilon q) p]
-    rw [(B.narrowing q).inner_epsilon p hp_lt]
-    rw [P'.source.geometry.epsilon_fixed q p]
-    exact Finset.inf'_le P'.source.geometry.epsilon (Finset.mem_univ p)
-  have hle_inner (q : ℕ) (i : Fin m) (hi : i < p) :
-      Finset.univ.inf' ⟨p, hmem⟩ P'.source.geometry.epsilon ≤ (U q).selected.geometry.epsilon i := by
-    rw [congr_fun (hepsilon q) i]
-    rw [(B.narrowing q).inner_epsilon i (hi.trans hp_lt)]
-    rw [P'.source.geometry.epsilon_fixed q i]
-    exact Finset.inf'_le P'.source.geometry.epsilon (Finset.mem_univ i)
-  refine ⟨{
-    upgrade := U
-    constant := K
-    constant_bound := hconstant
-    precision := κ
-    precision_positive := hκ
-    precision_bound := hprecision
-    epsilon := Finset.univ.inf' ⟨p, hmem⟩ P'.source.geometry.epsilon
-    epsilon_positive := hpos
-    epsilon_bound := hle_p
-    epsilon_inner := hle_inner
-    far := far
-    far_gate := hgate
-    lead := lead
-    lead_nonneg := lead0
-    far_ready := hready
-    contourRequest := P'.request
-    contour := P'.source.family
-    contour_request := fun q => by
-      rw [hcontour q, P'.source.request q]
-    contour_test := fun q => by
-      rw [hcontour q]
-      exact P'.source.tests q
-    selectedError := e
-    selected_error := fun q u hu => by
-      have hstart := (commonStart_le_narrowing _ _ (U q).selected).trans_lt hu
-      rw [hcontour q, commonStart_of_contour (P'.source.request q) (P'.source.tests q)] at hstart
-      rw [herror q]
-      exact (h q).1 u ((P'.source.family.test q).cut_lt_of_commonStart_lt hstart).le
-    selectedBound := max K' B.sideWeight
-    selected_bound := fun q => by
-      rw [hbound q]
-      exact le_trans (h q).2.1 (le_max_left K' B.sideWeight)
-    selected_weight := fun q => by
-      rw [hweight q]
-      exact le_trans (B.side_weight_bound q) (le_max_right K' B.sideWeight)
-    selectedPolylog := N
-    selected_polylog := fun q => by
-      rw [hpolylog q]
-      exact (h q).2.2.1
-    selectedBuffer := Nb
-    selected_buffer := fun q => by
-      rw [hbuffer q]
-      exact (h q).2.2.2
-  }, rfl, rfl, fun _ => rfl, rfl, rfl⟩
-
-
-theorem exists_working_upgrade_transport_withAdvance {D : PacketData C} {p : Fin m} {ell : Space m}
-    (P : TerminalWorkingPrefix D p ell) (c : ℝ) (hp : p.val + 1 < m)
-    (P' : TerminalWorkingPrefix D ⟨p.val + 1, hp⟩ (Function.update ell p c))
-    (same : ∀ q, SamePacketPath (P.source.family.test q) (P'.source.family.test q))
-    (lifts : ∀ q, (P'.source.evaluation q).lift = (P.source.evaluation q).lift)
-    (B : CoupledProxyFamily P'.coupling.coupled)
-    (hB : ProxyNarrowingControls B)
-    (upgrade : PrecedingTransitionUpgrade P'.coupling.coupled B)
-    {shift vOld v : ℝ} (shift0 : 0 ≤ shift)
-    (anchor : ∀ q, (P'.source.family.test q).workingAnchor =
-      (P.source.family.test q).workingAnchor + shift)
-    (parentClock : ClockValuesAtMost P.coupling.control.far.threshold vOld)
-    (clocks : ClockValuesAtMost (⟨B.far.threshold.comparisons ++ upgrade.far.threshold.comparisons⟩ :
-      RateThreshold m) v)
-    {extra : ℝ} (extra0 : 0 ≤ extra)
-    (clockOrAdvance : (∃ t ∈ P.source.family.threshold.comparisons, t.1 = RateExpression.sinceAnchor) ∨ v ≤ extra)
-    (zero : ZeroSubtree C.tree (PacketLabel.child p (prefixCoefficients ell p) c)) :
-    ∃ Uchild : WorkingChildUpgrade P c, Uchild.precision = upgrade.precision ∧
-      ClockValuesAtMost Uchild.far (max vOld (v + 4)) ∧
-      Uchild.lead = shift + upgrade.anchorMargin + 4 + extra ∧
-      Uchild.epsilon = Finset.univ.inf' ⟨p, Finset.mem_univ p⟩ P'.source.geometry.epsilon ∧ ∀ q,
-      (Uchild.upgrade q).contourHistory = P'.source.history q ∧
-      (Uchild.upgrade q).contourLevel = ⟨p.val + 1, hp⟩ ∧
-      (Uchild.upgrade q).selected.geometry.sideWeight = (B.narrowing q).geometry.sideWeight ∧
-      (Uchild.upgrade q).selected.geometry.sidePower = (B.narrowing q).geometry.sidePower := by
-  have memberPath (q : ℕ) : SamePacketPath (P.source.family.test q) (P.member q).test :=
-    samePacketPath_of_heq_family ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
-      (P.coupling.selection.request q) (P.coupling.selection.tests q)
-  have hmemberPath (q : ℕ) : SamePacketPath (P.member q).test (P'.source.family.test q) := by
-    rcases memberPath q with ⟨a₁, a₂, a₃, a₄, a₅, a₆⟩
-    rcases same q with ⟨b₁, b₂, b₃, b₄, b₅, b₆⟩
-    exact ⟨a₁.symm.trans b₁, a₂.symm.trans b₂, a₃.symm.trans b₃, a₄.symm.trans b₄, a₅.symm.trans b₅, a₆.symm.trans b₆⟩
-  have keptLift (q : ℕ) : (P'.source.evaluation q).lift = ((P.member q).evaluation ()).lift :=
-    (lifts q).trans (P.coupling.selection.lifts q).symm
-  obtain ⟨far, X, hgate, numeric, hXnarrow, hXanchor, hXready, hfarReady⟩ :=
-    exists_uniform_upgrade_far_atWorkingCut_withAdvance P hp P' same memberPath B upgrade clocks extra0 clockOrAdvance parentClock
-
-  have hmemberTransport (q : ℕ) :=
-    working_member_transport_far P hp P' B upgrade q (hmemberPath q) (X q)
-      (hXnarrow q) (hXanchor q) (fun u hu => hXready q u hu)
-  choose farQ hfarQ_to hfarQ_rooms hfarQ_upgrade using hmemberTransport
-
-  have hmemberUpgrade (q : ℕ) :=
-    working_member_upgrade_on_path_withSidePower P c hp P' hmemberPath keptLift B upgrade zero q (farQ q)
-      (hfarQ_rooms q) (hfarQ_upgrade q)
-  choose U hU using hmemberUpgrade
-
-  have hUconstant (q : ℕ) := (hU q).1
-  have hUprecision (q : ℕ) := (hU q).2.1
-  have hUfar (q : ℕ) := (hU q).2.2.1
-  have hUcontour (q : ℕ) := (hU q).2.2.2.1
-  have hUepsilon (q : ℕ) := (hU q).2.2.2.2.1
-  have hUerror (q : ℕ) := (hU q).2.2.2.2.2.1
-  have hUbound (q : ℕ) := (hU q).2.2.2.2.2.2.1
-  have hUweight (q : ℕ) := (hU q).2.2.2.2.2.2.2.1
-  have hUpolylog (q : ℕ) := (hU q).2.2.2.2.2.2.2.2.1
-  have hUbuffer (q : ℕ) := (hU q).2.2.2.2.2.2.2.2.2.1
-  have hUlevel (q : ℕ) := (hU q).2.2.2.2.2.2.2.2.2.2.1
-  have hUpower (q : ℕ) := (hU q).2.2.2.2.2.2.2.2.2.2.2
-
-  have hconstant (q : ℕ) : (U q).constant ≤ upgrade.constant := by
-    rw [hUconstant q]
-  have hprecision (q : ℕ) : upgrade.precision ≤ (U q).precision := by
-    rw [hUprecision q]
-  have hcontour (q : ℕ) : (U q).contourHistory = P'.source.history q := by
-    exact hUcontour q
-  have hepsilon (q : ℕ) :
-      (U q).selected.geometry.epsilon = (B.narrowing q).geometry.epsilon := by
-    exact hUepsilon q
-  have herror (q : ℕ) :
-      (U q).selected.geometry.error = (B.narrowing q).geometry.error := by
-    exact hUerror q
-  have hbound (q : ℕ) :
-      (U q).selected.geometry.constant = (B.narrowing q).geometry.constant := by
-    exact hUbound q
-  have hweight (q : ℕ) :
-      (U q).selected.geometry.sideWeight = (B.narrowing q).geometry.sideWeight := by
-    exact hUweight q
-  have hpolylog (q : ℕ) :
-      (U q).selected.geometry.polylogPower = (B.narrowing q).geometry.polylogPower := by
-    exact hUpolylog q
-  have hbuffer (q : ℕ) :
-      (U q).selected.geometry.bufferPower = (B.narrowing q).geometry.bufferPower := by
-    exact hUbuffer q
-  let lead := shift + upgrade.anchorMargin + 4 + extra
-  have lead0 : 0 ≤ lead := by dsimp [lead]; linarith [upgrade.anchorMargin_nonnegative]
-  have hready (q : ℕ) (u : ℝ)
-      (past : (P.source.family.test q).workingAnchor + lead ≤ u)
-      (hu : far.Ready (P.source.family.test q).path u) :
-      (U q).far.threshold.Ready (P.member q).test.path u := by
-    obtain ⟨hstart, hX, hcontrol⟩ := hfarReady q u (by rw [anchor q]; dsimp [lead] at past; linarith) hu
-    have hmember := hfarQ_to q u hstart hX hcontrol
-    rw [hUfar q]
-    exact hmember
-
-  obtain ⟨Uchild, hprecU, hepsU, hUchild, hfarU, hleadU⟩ :=
-    working_child_upgrade_of_members_on_far_withAllBandEpsilon P hp P' B hB U upgrade.constant upgrade.precision
-      upgrade.precision_positive hconstant hprecision hcontour hepsilon herror hbound hweight
-      hpolylog hbuffer far hgate lead lead0 hready
-  refine ⟨Uchild, hprecU, hfarU.symm ▸ numeric, hleadU, hepsU, fun q => ?_⟩
-  rw [hUchild q]
-  exact ⟨hcontour q, hUlevel q, hweight q, hUpower q⟩
-
-#print axioms exists_uniform_upgrade_far_atWorkingCut_withAdvance
 theorem exists_working_upgrade_transport_withAdvanceAtPrefix {D : PacketData C} {p : Fin m} {ell : Space m}
     (P : TerminalWorkingPrefix D p ell) (c : ℝ) (hp : p.val + 1 < m)
     (P' : TerminalWorkingPrefix D ⟨p.val + 1, hp⟩ (Function.update ell p c))
@@ -1228,11 +1005,5 @@ theorem exists_working_upgrade_transport_withAdvanceAtPrefix {D : PacketData C} 
   refine ⟨Uchild, hprecU, hfarU.symm ▸ numeric, hleadU, hepsU, fun q => ?_⟩
   rw [hUchild q]
   exact ⟨hcontour q, hUlevel q, hweight q, hUpower q⟩
-
-#print axioms exists_uniform_upgrade_far_atWorkingCut_withAdvance
-#print axioms exists_working_upgrade_transport_withAdvanceAtPrefix
-#print axioms exists_working_upgrade_transport_withAdvance
-
-#print axioms exists_working_upgrade_transport
 
 end Hilbert16.CleanRoom

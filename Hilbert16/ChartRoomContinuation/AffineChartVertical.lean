@@ -1,10 +1,7 @@
 import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
 /-! # Vertical jets of a triangular logarithmic expression -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -61,7 +58,5 @@ theorem affineChart_vertical_jets {m N p : ℕ} {U : Set ℝ} (openU : IsOpen U)
   have identity : coeffMass c * (L * Z * plog q Z) + M * Z * plog q Z =
       (coeffMass c * L + M) * Z * plog q Z := by ring
   exact identity.le
-
-#print axioms affineChart_vertical_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

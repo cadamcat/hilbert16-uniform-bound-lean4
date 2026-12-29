@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.TerminalModels.AnnulusBands
-import Hilbert16.TerminalModels.AnnulusDefs
 import Hilbert16.TerminalModels.AnnulusZones
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.Pending.LaterFrameSubdivision
 /-! # Later frames for monomial annuli
 
 The exponent list, the larger analytic room of the factor and the resonant

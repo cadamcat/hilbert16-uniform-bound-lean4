@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.ItemGuardCore
 /-! # Copies of packet estimates to one layer of fixed item domains
 
@@ -20,7 +10,6 @@ domain lists only. Copies to several layers are compositions of these copies.
 Source: 03-separation.tex:91–112,149–204; 04-calculus.tex:46–77,95–127,245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial.ItemGuard
 open Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -417,26 +406,6 @@ def decomposition (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
     rw [he]
     exact S.exact_sum z (by cases a <;> exact hz)
   root_count := S.root_count
-
-theorem decomposition_count (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    {E : PacketEvaluation C T} {sign : Bool} {j : Fin m}
-    {a : PacketAtom (itemGuardCore C X)}
-    {word : List (ComplexDerivativeSlot (n + k))} {direction : DefectDirection (n + k)}
-    {H : RateThreshold m}
-    (S : SourceDecomposition E sign j (originalAtomIndex C X a) word direction H) :
-    (decomposition C X (a := a) S).count = S.count := rfl
-
-theorem decomposition_source (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    {E : PacketEvaluation C T} {sign : Bool} {j : Fin m}
-    {a : PacketAtom (itemGuardCore C X)}
-    {word : List (ComplexDerivativeSlot (n + k))} {direction : DefectDirection (n + k)}
-    {H : RateThreshold m}
-    (S : SourceDecomposition E sign j (originalAtomIndex C X a) word direction H)
-    (q : Fin (decomposition C X (a := a) S).count) :
-    (decomposition C X (a := a) S).source q =
-      source C X (S.source (Fin.cast (decomposition_count C X (a := a) S) q)) := rfl
 
 def uniformBounds (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
     {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}
@@ -855,23 +824,6 @@ def response (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
   family_logarithm := P.family_logarithm
   full_forward_ray := P.full_forward_ray
   lifts := P.lifts
-
-theorem response_transition_truncation (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}
-    {seed : ∀ i, PacketFlagEvaluation (itemGuardCore C X) (T.test i)}
-    (P : FlagPacketResponse T (fun i => originalFlag C X (seed i)))
-    (t : TransitionRequest m) (ht : t ∈ R.transitions) :
-    ((response C X P).bounds.transition t ht).truncation =
-      (P.bounds.transition t ht).truncation := rfl
-
-theorem response_background_truncation (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}
-    {seed : ∀ i, PacketFlagEvaluation (itemGuardCore C X) (T.test i)}
-    (P : FlagPacketResponse T (fun i => originalFlag C X (seed i)))
-    (l : Fin m) (sign : Bool) (j : Fin m) (t : TransitionRequest m) (ht : t ∈ R.transitions)
-    (matchAt : t.Matches sign j 0) :
-    ((response C X P).bounds.background_transition l sign j t ht matchAt).truncation =
-      (P.bounds.background_transition l sign j t ht matchAt).truncation := rfl
 
 theorem response_growth (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
     {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}

@@ -1,9 +1,5 @@
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FramedSimpleRootLinearizerPrepared
 /-!
 # Scaled state contribution of a framed simple-root linearizer
@@ -87,5 +83,3 @@ theorem exists_framed_simple_root_linearizer_scaled
   rw [mul_assoc]
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root_linearizer_scaled

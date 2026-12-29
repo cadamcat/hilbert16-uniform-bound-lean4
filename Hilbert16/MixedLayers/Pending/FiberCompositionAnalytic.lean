@@ -1,10 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.FiberCompositionCongr
 /-!
 # Analytic dependence of fiber compositions

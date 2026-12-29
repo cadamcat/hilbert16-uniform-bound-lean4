@@ -3,11 +3,8 @@ import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.GraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Polynomials
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
 /-! # Nonvanishing rescalings of regular graph equations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers Hilbert16.Graphs
@@ -66,13 +63,6 @@ def within (C : PolynomialGraph P U e) (V : Set (Space (d+e))) (hV : IsOpen V)
   equation := C.equation
   regular := fun z hz => C.regular z hz.1
   identity := fun z hz => C.identity z hz.1
-
-theorem within_represents (C : PolynomialGraph P U e)
-    (V : Set (Space (d+e))) (hV : IsOpen V)
-    (ht : ∀ x ∈ U, Fin.append x (C.graph.branch x) ∈ V)
-    (p : AtomPolynomial (fun j => prefixCall e (P j))) (v : Space d → ℝ)
-    (hp : C.Represents p v) : (C.within V hV ht).Represents p v :=
-  ⟨fun z hz => hp.1 z hz.1, hp.2⟩
 
 end PolynomialGraph
 end Hilbert16.RawPackets.TerminalAtomicAssembly

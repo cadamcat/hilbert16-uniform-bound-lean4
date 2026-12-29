@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.AngularOperandPrecisionTransport
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.CleanRoom.Calculus.AngularPolynomialFormationPrecision
-import Hilbert16.CleanRoom.Calculus.AngularRetainedListReserve
-import Hilbert16.CleanRoom.Calculus.DerivativeKeptEstimates
-import Hilbert16.CleanRoom.Calculus.OperandRulePrecision
-import Hilbert16.CleanRoom.Calculus.RetainedSymbolsListItems
-import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraNumerical
-import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredReply
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformExtension
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
+import Hilbert16.CleanRoom.Calculus.AngularRetainedListReserve
+import Hilbert16.CleanRoom.Calculus.ScheduledSweptOperations
+import Hilbert16.CleanRoom.Calculus.WordSymbolBounds
+import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
 /-! # Precision of the algebra rules on every admitted trial family
 
 The chosen fraction of input precision is independent of the family
@@ -40,7 +14,6 @@ and short windows.
 Source: `03-separation.tex:91–112,142–172,191–205`,
 `04-calculus.tex:34–77,223–241,245–354,407–432,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -102,9 +75,5 @@ theorem polynomialRule_transfersFloors
     apply div_le_div_of_nonneg_right _ (by norm_num)
     exact Finset.le_inf' _ _ (fun _ _ => le_rfl)
   | some i => exact (half_lt_self pos).le
-
-#print axioms OperandMap.transfersFloors
-#print axioms DerivativeRule.scheduledOperand_transfersFloors
-#print axioms polynomialRule_transfersFloors
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ChartFrameSelectedSample
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PacketCalculus.EvaluationWindow
 /-! # Evaluation of a selected frame family at its prescribed samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -73,32 +58,5 @@ theorem chartFrame_sampleFamily_with_band_lifts (P : ChartFramePacket A word E V
       exact ⟨r, hr, gap.trans repr.symm⟩
   · intro i z h
     exact (evaluation i).coverAtOfWindow ⟨h.1, (threshold i).symm ▸ h.2⟩
-
-theorem chartFrame_sampleFamily (P : ChartFramePacket A word E V)
-    (copies : ∀ sign α, let g := P.core.raw sign α
-      ∀ tag (r : g.Representative), ∃ s : g.Representative,
-        g.tag s = tag ∧ g.domain s = g.domain r ∧ g.value s = g.value r)
-    {Q R : PacketRequest m n k b}
-    {T : ControlledPacketTests F b (P.data.plan Q).working ι}
-    {B : ControlledPacketTests F b (P.data.plan R).working ι}
-    (old : ∀ i, PacketEvaluation P.core (T.test i))
-    {atoms : List (PacketAtom P.core)} {points : ι → ℂ} {K : ComplexPathLiftControl}
-    (out : SelectedRooms E T B points K)
-    (inside : ∀ i sign j z, z ∈ ((B.test i).geometry.room sign j).domain →
-      (B.test i).ordinary.value z ∈ E.domain)
-    (logRegion : ∀ i sign j z, z ∈ ((B.test i).geometry.room sign j).domain →
-      ChartLogRegion (B.test i).path j z)
-    (someRoom : ∀ i, ∃ sign j, points i ∈ ((T.test i).geometry.room sign j).domain)
-    (incident : ∀ i atom, atom ∈ atoms → points i ∈ atom.domain (old i)) :
-    ∃ evaluation : ∀ i, PacketEvaluation P.core (B.test i),
-      SampleAtoms old evaluation atoms points ∧
-        (∀ i, ChartFrameBackgroundEvaluation E P.regular (evaluation i)) ∧
-          PacketFamilyCoverage B evaluation := by
-  obtain ⟨evaluation, sample, frame, covered, _⟩ :=
-    chartFrame_sampleFamily_with_band_lifts P copies old out inside logRegion someRoom incident
-  exact ⟨evaluation, sample, frame, covered⟩
-
-#print axioms chartFrame_sampleFamily_with_band_lifts
-#print axioms chartFrame_sampleFamily
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

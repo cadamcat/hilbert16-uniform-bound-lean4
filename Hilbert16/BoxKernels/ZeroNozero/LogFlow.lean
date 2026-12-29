@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.Pending.InnerBallLipschitz
 import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Logarithmic-clock passages of nozero boxes with zero time exponent
 
@@ -72,16 +69,6 @@ def params : Set (ClockPar r k) :=
 /-- The normalized logarithmic-clock field. -/
 def fieldFn (w : ClockPar r k × ℝ × ℝ) : ℝ :=
   cpInc w.1 * C.field.realValue (C.args w.1 w.2.1 w.2.2)
-
-theorem stateRadius_pos : 0 < C.stateRadius := by
-  have h := C.imag_small
-  have hr := C.radius_pos
-  unfold stateRadius
-  apply Real.sqrt_pos.mpr
-  have h1 : (C.center (Fin.last _)).im ^ 2 < C.radius ^ 2 := by
-    have := abs_lt.mp h
-    nlinarith
-  nlinarith
 
 theorem state_norm_lt {z : ℝ} (hz : |z - C.stateCenter| < C.stateRadius) :
     ‖(z : ℂ) - C.center (Fin.last _)‖ < 3 / 2 * C.radius := by
@@ -295,14 +282,6 @@ theorem expProfiles_rev (p : ClockPar r k) (s : ℝ) :
   congr 2
   ring
 
-theorem rev_mem {p : ClockPar r k} (hp : p ∈ C.params) : C.rev p ∈ C.params := by
-  refine ⟨?_, fun s hs => ?_⟩
-  · simp only [rev, cpInc_clockPar, abs_neg]; exact hp.1
-  · have hs' : 1 - s ∈ Icc (-C.slack) (1 + C.slack) := ⟨by linarith [hs.2], by linarith [hs.1]⟩
-    rw [C.expProfiles_rev p s]
-    simp only [rev, cpOrd_clockPar]
-    exact hp.2 (1 - s) hs'
-
 theorem fieldFn_rev (p : ClockPar r k) (s z : ℝ) :
     C.fieldFn (C.rev p, s, z) = -C.fieldFn (p, 1 - s, z) := by
   simp only [fieldFn, args]
@@ -379,9 +358,5 @@ theorem transfer_hasDerivAt_ne {p : ClockPar r k} {z₀ : ℝ} (h : (p, z₀) �
   exact zero_ne_one this
 
 end LogFlowData
-
-#print axioms LogFlowData.transfer_analytic
-#print axioms LogFlowData.transfer_rev
-#print axioms LogFlowData.transfer_hasDerivAt_ne
 
 end Hilbert16.BoxKernels

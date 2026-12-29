@@ -1,37 +1,8 @@
 import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Pending.MixedRawJetFacts
-import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
+import Hilbert16.CleanRoom.PrimitiveRoomSlice
 import Hilbert16.MixedLayers.Weighted.Pending.FastCentralReference
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralReference
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-! # The real domains of primitive occurrences on passive insertions
 
 For an old occurrence, the new free variables do not enter the
@@ -42,7 +13,6 @@ on these fibers of the new flag chart.
 Source: `04-calculus.tex:1107–1125`, `05-elimination.tex:84–98,593–605`,
 `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PrimitiveRooms
@@ -81,12 +51,6 @@ theorem interior_slice {p : Space k → Prop}
   refine ⟨hv, fixed (move v) h.1 v hv ?_ h.2⟩
   intro j
   simp only [move,Pi.add_apply,Pi.sub_apply,z,same,sub_add_cancel]
-
-theorem additive_slice (hmodel : IsAdditiveModel model) (X : AdditiveChargeData K model)
-    (G : PrimitiveFlagMap model D) (word : List (Fin a)) {E : FlagChartExtension D}
-    (Y : AdditiveChartData G E) (pd : AdditivePrefixData F n b)
-    (room : slice D old radius D.freeDomain) :
-    slice D old radius (additiveRawJet hmodel X G word Y pd).freeDomain := room
 
 variable {S : MixedSpec} {C : MixedCertificate K S} {A : PrimitiveFlagMap (.mixed S C) D}
   {E : FlagChartExtension D}
@@ -171,17 +135,5 @@ theorem slice_intersection {ι : Type} [Finite ι] {V : ι → Set (Space k)}
   unfold slice at *
   filter_upwards [eventually_all.mpr good] with q h s near fixed
   exact mem_iInter.mpr fun i => h i s near fixed
-
-#print axioms unit_slice
-#print axioms slice_intersection
-
-#print axioms passive_of_projection
-#print axioms interior_slice
-#print axioms additive_slice
-#print axioms clock_at_real
-#print axioms point_fixed
-#print axioms comparable_slice
-#print axioms small_slice
-#print axioms fast_slice
 
 end Hilbert16.PrimitiveRooms

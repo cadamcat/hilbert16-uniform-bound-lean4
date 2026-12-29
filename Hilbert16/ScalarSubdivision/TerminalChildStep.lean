@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.TerminalBoxRestriction
 /-! # A terminal subdivision restricts to a terminal child -/
 
@@ -24,7 +22,5 @@ theorem exists_terminal_of_terminal_subdivision
     ∃ E : ScalarPieceSubdivision Q, ∀ l, terminalScalarPiece (E.piece l) ε := by
   obtain ⟨E, hE⟩ := D.exists_restrict_terminal hD Q hsub
   exact ⟨E, fun l => Or.inr (Or.inl (hE l))⟩
-
-#print axioms exists_terminal_of_terminal_subdivision
 
 end Hilbert16.ScalarSubdivision

@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.EarlyCoordinates
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.EnteringBudget
 /-! # Derivatives of retained free inputs on a band room -/

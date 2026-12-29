@@ -1,42 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
 import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
+import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawRetainedInventoryAvailability
-import Hilbert16.CleanRoom.Tools.JointLawRetainedTransitionAvailability
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardGrowth
+import Hilbert16.CleanRoom.ExponentialSamples
+import Hilbert16.CleanRoom.FactorPayment
+import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
+import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomBounds
+import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
+import Hilbert16.CleanRoom.Tools.JointLawRetainReachedInventory
 /-! # The whole joint response in a fitted ordinary room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -141,7 +113,5 @@ theorem JointResponse.onOrdinaryRoom
       InversePackets.DatumEstimates.DerivativeMonotoneForward.withGrowthShape_same _ L
     exact labelGrowthOnOrdinaryRoom finalRange
       (PacketLabelGrowth.of_sameShape same.symm ((shape e P L same) ▸ growth e P fits.refines))
-
-#print axioms JointResponse.onOrdinaryRoom
 
 end Hilbert16.CleanRoom.JointGrowth

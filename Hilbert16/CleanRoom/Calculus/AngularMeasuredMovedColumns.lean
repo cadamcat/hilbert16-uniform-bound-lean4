@@ -1,33 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.AngularControlTransport
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumberMovedColumns
 import Hilbert16.CleanRoom.Calculus.NumberShiftCopy
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.Separation.Pending.ShiftCopyColumns
-import Hilbert16.Separation.ShiftedCopies
-import Hilbert16.ZeroTargets.MovedChildWindow
+import Hilbert16.Separation.Pending.UniformMovedColumns
 /-! # Thresholds of the shifted left columns
 
 Source: `03-separation.tex:91–112,799–817,1243–1256,1380–1392`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -326,7 +302,5 @@ theorem exists_shifted_columns_with_source_measures {G : CoupledFamily A E p ell
   obtain ⟨L⟩ := coupledLeftColumns_of_shiftCopy hw' M
   exact ⟨_, M.family, M.evaluation, M.coupled, M.control, M.proxies, M.growth, L, M.path, M.prelim,
     hsp, heps, hcomp, hgeps, hgcs, hQ, hB, copied, hback⟩
-
-#print axioms exists_shifted_columns_with_source_measures
 
 end Hilbert16.CleanRoom

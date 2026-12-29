@@ -1,12 +1,7 @@
-import Hilbert16.ChartRoomContinuation.InitialVerticalExponentialLevel
 import Hilbert16.ChartRoomContinuation.InitialVerticalTowerJets
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxTower
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.ChartRoomContinuation.InitialVerticalExponentialLevel
 /-! # Vertical boundary tower jets from polynomial terminal bounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -111,8 +106,5 @@ theorem initialVerticalTower_polynomial_exists {K W : ℝ} (cap : 0 ≤ K) (widt
     have result := tower (clock := clock) zero ((le_max_right _ _).trans (late.trans fLe))
       inputPositive firstZero smooth.cexp firstJets laterAngular
     simpa only [← Function.iterate_succ_apply] using result
-
-#print axioms initialVerticalSquarePlusExp_jets
-#print axioms initialVerticalTower_polynomial_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

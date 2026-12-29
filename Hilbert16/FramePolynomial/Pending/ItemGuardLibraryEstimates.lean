@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameStateSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.RecipeOverlayFrameEstimates
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ItemGuardCopy
-import Hilbert16.FramePolynomial.ItemGuardCore
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.FramePolynomial.Pending.FramePolyEstimates
-import Hilbert16.FramePolynomial.Recipes
-import Hilbert16.PacketCalculus.OutputEstimates
+import Hilbert16.FramePolynomial.ItemGuardCopy
 /-! # Joint library estimates with one more layer of fixed item domains
 
 The estimates of any tuple of library members, the context and one new atom pass to the
@@ -34,7 +11,6 @@ layer only; several layers are compositions.
 Source: 03-separation.tex:149–204; 04-calculus.tex:95–127,245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial.ItemGuard
 open Hilbert16.Blueprint Hilbert16.PacketCalculus

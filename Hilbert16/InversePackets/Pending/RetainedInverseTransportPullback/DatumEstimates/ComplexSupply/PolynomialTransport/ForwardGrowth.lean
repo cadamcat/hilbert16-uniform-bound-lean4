@@ -1,28 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GrowthTransportShape
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PolyAvailability
-import Hilbert16.PacketCalculus.PolynomialNextRequest
 import Hilbert16.PacketCalculus.SourceDemand.PolynomialGrowth
 /-! # Request growth on polynomial evaluations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Hilbert16.Blueprint Hilbert16.PacketCalculus Hilbert16.PacketCalculus.SourceDemand
@@ -63,7 +42,5 @@ theorem polynomialForward_labelGrowth
   change PacketLabelGrowth _ _ demand (polyCapturedGrowthBound T evalMap p D demand) at labelsGrow
   rw [sameGrowth] at labelsGrow
   exact PacketLabelGrowth.of_sameShape (L := L) (L' := demand) ⟨rfl, rfl, rfl, rfl⟩ labelsGrow
-
-#print axioms polynomialForward_labelGrowth
 
 end Hilbert16.InversePackets.DatumEstimates

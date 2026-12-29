@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
 import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
 /-! # Starts, errors and raw domains of terminal families at their anchors
 
@@ -19,7 +9,6 @@ below the side of a band of the next test, in the window of the next bounds, lie
 that band which the next request asks (the coverage of the next bounds).
 Source: `03-separation.tex:91–112,1094–1150,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -64,10 +53,5 @@ theorem ControlledTerminalFamily.eventually_error (T : ControlledTerminalFamily 
     exact Filter.eventually_atTop.mp h
   filter_upwards [T.anchors_far.eventually (eventually_ge_atTop U)] with q hq
   exact (T.geometry_error q _ (ControlledTerminalFamily.starts_at_anchor T q).1).trans (hU _ hq)
-
-#print axioms terminal_starts_of_left
-#print axioms terminal_raw_of_cover
-#print axioms ControlledTerminalFamily.starts_at_anchor
-#print axioms ControlledTerminalFamily.eventually_error
 
 end Hilbert16.CleanRoom

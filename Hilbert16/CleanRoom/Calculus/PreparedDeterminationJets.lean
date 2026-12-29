@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ComparisonPrimitivePath
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
 /-! # Real jets of an actual holomorphic flag determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -104,9 +102,5 @@ theorem BandDetermination.referenceJet_eq_iteratedDeriv (D : BandDetermination P
       realJet r (fun t : ℝ => D.logarithm i t) u := by
     simpa only [realJet, ← iteratedDeriv_eq_iterate] using germ.iteratedDeriv_eq r
   exact jet.trans (by simpa only [mul_one, zero_add, one_pow, one_mul] using line)
-
-#print axioms BandDetermination.analytic_logs_of_background
-#print axioms BandDetermination.logarithm_ofReal
-#print axioms BandDetermination.referenceJet_eq_iteratedDeriv
 
 end Hilbert16.CleanRoom

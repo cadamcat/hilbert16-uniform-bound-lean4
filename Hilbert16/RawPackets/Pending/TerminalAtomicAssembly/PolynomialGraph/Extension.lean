@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.ExpressionGraphDefs
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.GraphDefs
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Joining
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Polynomials
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.PolynomialGraph.Renaming
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphDerivative
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
 /-! # Copying polynomial values into independent argument coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Set Hilbert16.Blueprint Hilbert16.RawPacketCovers Hilbert16.Graphs
@@ -73,20 +62,6 @@ theorem extend_branch (C : PolynomialGraph P U e)
     (hp : ∀ z ∈ C.graph.ambient, ∀ i, (p i).RegularAt z) (x : Space d) :
     (C.extend p hp).graph.branch x =
       Fin.append (C.graph.branch x) (fun i => (p i).eval (Fin.append x (C.graph.branch x))) := rfl
-
-theorem extend_represents (C : PolynomialGraph P U e)
-    (p : Fin r → AtomPolynomial (fun j => prefixCall e (P j)))
-    (hp : ∀ z ∈ C.graph.ambient, ∀ i, (p i).RegularAt z)
-    (q : AtomPolynomial (fun j => prefixCall e (P j))) (v : Space d → ℝ)
-    (hq : C.Represents q v) :
-    (C.extend p hp).Represents (q.rename (leftIndex d e r)) v := by
-  constructor
-  · intro z hz
-    rw [AtomPolynomial.rename_regular _ leftIndex_old, oldProjection_eq]
-    exact hq.1 _ hz
-  · intro x hx
-    rw [AtomPolynomial.rename_eval _ leftIndex_old, extend_branch, leftIndex_append]
-    exact hq.2 x hx
 
 theorem extend_coordinate (C : PolynomialGraph P U e)
     (p : Fin r → AtomPolynomial (fun j => prefixCall e (P j)))

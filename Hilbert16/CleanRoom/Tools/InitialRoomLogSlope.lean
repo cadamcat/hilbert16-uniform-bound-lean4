@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Contour
-import Hilbert16.PackageProofs.RetainedContours.Construction.SideDerivPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The vertical logarithm speed in an original angular room -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -56,7 +53,5 @@ theorem initialOldRoom_norm_logarithm_derivative
     _ ≤ G.error.value u * P.rate i u + (G.error.value u * P.rate i u + P.rate i u) :=
       add_le_add realPart imaginaryPart
     _ = (1 + 2 * G.error.value u) * P.rate i u := by ring
-
-#print axioms initialOldRoom_norm_logarithm_derivative
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

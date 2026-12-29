@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Additive action form of a simple-root box with nonzero time exponent
 
@@ -155,10 +149,6 @@ def actionLo (V : PolynomialVectorField) (curve : ℝ → Plane) (start finish :
 /-- The larger endpoint action of a subarc. -/
 def actionHi (V : PolynomialVectorField) (curve : ℝ → Plane) (start finish : ℝ) : ℝ :=
   max (Fm.actionAt V curve start) (Fm.actionAt V curve finish)
-
-theorem actionLo_le_hi (V : PolynomialVectorField) (curve : ℝ → Plane) (start finish : ℝ) :
-    Fm.actionLo V curve start finish ≤ Fm.actionHi V curve start finish :=
-  min_le_max
 
 /-- The invariant `γ = σ B τ^λ R / λ` at a time of a curve. -/
 def gammaAt (V : PolynomialVectorField) (curve : ℝ → Plane) (s : ℝ) : ℝ :=

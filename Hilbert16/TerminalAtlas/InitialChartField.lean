@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RealPacketConstructors
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.ConstantCoeffExponent
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.OneRateLayers.Pending.FlagLogAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagLogDomainOpen
-import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
-import Hilbert16.OneRateLayers.Pending.FlagReferenceCovered
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData
+import Hilbert16.Blueprint.RealPacketConstructors
+import Hilbert16.TerminalAtlas.InitialChartDataOf
 /-!
 # The initial constant field with its selected chart frame
 
@@ -91,16 +71,5 @@ def InitialChartField.ofData {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     real_domain := rfl
     value_one := fun _ _ => rfl
     array_one := fun _ => rfl }
-
-/-- A bare chart supplies its initial field with full packet data and all
-literal frame choices, before selecting a weaker field witness.
-Source: 04-calculus.tex:90–158; 11-counting.tex:838–871. -/
-theorem initialChartField_exists {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    (C : RealFlagCoordinates F n b) (hm : 0 < m) (E : FlagChartExtension C)
-    {V : Set (Space k)} (hV : IsOpen V) (hVsub : V ⊆ C.freeDomain)
-    (htail : ∀ᶠ q in atTop, (fun j => C.reference q (Fin.natAdd n j)) ∈ V) :
-    Nonempty (InitialChartField C E V) :=
-  ⟨InitialChartField.ofData C hm E hV hVsub htail
-    (initialChartData_exists C hm E hV hVsub htail).some⟩
 
 end Hilbert16.TerminalAtlas

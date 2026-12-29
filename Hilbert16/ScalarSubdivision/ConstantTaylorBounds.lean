@@ -46,7 +46,4 @@ theorem constantTaylorCorrection_bound (c : ℕ → ℝ) (m : ℕ) (H : ℂ → 
         hH (norm_nonneg _) (by positivity)
       _ = ‖z‖ * M := by ring
 
-#print axioms normalized_positive_term_bound
-#print axioms constantTaylorCorrection_bound
-
 end Hilbert16.ScalarSubdivision

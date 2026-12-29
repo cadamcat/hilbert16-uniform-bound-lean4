@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.Retest.FormalArray
 /-! # The kept children of the cleaned cuts
 
 The cuts are chosen before the working request, so the finitely many children they keep fix one margin: every
@@ -24,7 +10,6 @@ nonnegative child of exponent `a` by `exp (-(a - 2η) Re Z_j)` on the owning fri
 of the cleaned transitions and the strictly positive children of the gaps.
 Source: `03-separation.tex:132–172`; `04-calculus.tex:291–309,494–537,561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -196,8 +181,5 @@ theorem keptChildren_bound (O : FlagPacketResponse A seed)
     have decay : Real.exp (-(a - η) * S) ≤ Real.exp (-(a - 2 * η) * S) :=
       Real.exp_le_exp.mpr (by nlinarith)
     exact bound.trans (mul_le_mul (value.trans (term_le t ht hzero a ha)) decay (Real.exp_nonneg _) total_nonneg)
-
-#print axioms exists_cut_margin
-#print axioms keptChildren_bound
 
 end Hilbert16.CleanRoom

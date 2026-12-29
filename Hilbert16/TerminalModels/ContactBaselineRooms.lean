@@ -87,7 +87,4 @@ theorem contact_baselines_in_original_room {n : ℕ} (r : Fin n → ℝ)
     change dist (fun j => x j * ((1 + s) ^ (-r j) : ℝ)) center ≤ 3 * radius / 2
     exact le_of_lt (lt_of_le_of_lt htotal (by linarith only [hdist, hxDist]))
 
-#print axioms contact_baseline_uniform_closeness
-#print axioms contact_baselines_in_original_room
-
 end Hilbert16.TerminalModels

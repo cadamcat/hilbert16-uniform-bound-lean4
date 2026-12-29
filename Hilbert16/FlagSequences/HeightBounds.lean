@@ -103,39 +103,4 @@ theorem smallLog_of_log_bound {R T : ℕ → ℝ}
     rw [Real.log_mul (ne_of_gt hC) (ne_of_gt hTq)] at hlog
     exact div_le_div_of_nonneg_right hlog hTq.le
 
-/-- Passing to an eventually smaller divergent scale preserves a negligible
-logarithmic ratio. -/
-theorem SmallLog.mono {f R T : ℕ → ℝ} (h : SmallLog f T)
-    (hR : Tendsto R atTop atTop) (hT : Tendsto T atTop atTop)
-    (hle : ∀ᶠ q in atTop, R q ≤ f q) : SmallLog R T := by
-  have hlogT := Real.tendsto_log_atTop.comp hT
-  apply squeeze_zero' ?_ ?_ h
-  · filter_upwards [hR.eventually_ge_atTop 1, hlogT.eventually_gt_atTop 0] with q hRq hTq
-    exact div_nonneg (Real.log_nonneg hRq) hTq.le
-  · filter_upwards [hle, hR.eventually_gt_atTop 0, hlogT.eventually_gt_atTop 0]
-      with q hq hRq hTq
-    exact div_le_div_of_nonneg_right (Real.log_le_log hRq hq) hTq.le
-
-/-- Any further logarithmic residual step preserves already negligible
-logarithmic ratios to a larger reference. -/
-theorem SmallLog.log_residual {f R T : ℕ → ℝ} (h : SmallLog f T)
-    (hf : ∀ q, 0 < f q) (hfd : Tendsto f atTop atTop)
-    (hR : Tendsto R atTop atTop) (hT : Tendsto T atTop atTop)
-    (hbound : ∃ C : ℝ, 0 < C ∧ ∀ᶠ q in atTop, R q ≤ C * Real.log (f q)) :
-    SmallLog R T := by
-  obtain ⟨C, hC, hbound⟩ := hbound
-  have hratio : Tendsto (fun q => C * Real.log (f q) / f q) atTop (𝓝 0) := by
-    simpa only [Function.comp_def, id_eq, mul_zero, mul_div_assoc] using
-      (Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp hfd).const_mul C
-  apply h.mono hR hT
-  filter_upwards [hbound, hratio.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1))]
-    with q hq hratioq
-  have hlt : C * Real.log (f q) < f q := by
-    simpa only [one_mul] using (div_lt_iff₀ (hf q)).mp hratioq
-  exact hq.trans hlt.le
-
-#print axioms HeightBound.log_step
-#print axioms HeightBound.log_step_zero
-#print axioms smallLog_of_log_bound
-
 end Hilbert16.FlagSequences

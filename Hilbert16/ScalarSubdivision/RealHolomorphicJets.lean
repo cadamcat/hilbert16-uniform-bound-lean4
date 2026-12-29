@@ -83,10 +83,4 @@ theorem real_iteratedDeriv_eq_complex_re {F : ℂ → ℂ} {R : ℝ}
     rw [iteratedDeriv_succ, hnear.deriv_eq]
     exact (holomorphic_jet_hasDerivAt hF n ht').real_of_complex.deriv
 
-#print axioms holomorphic_real_of_real_near
-#print axioms holomorphic_jet_analytic
-#print axioms holomorphic_jet_hasDerivAt
-#print axioms holomorphic_jets_im_eq_zero
-#print axioms real_iteratedDeriv_eq_complex_re
-
 end Hilbert16.ScalarSubdivision

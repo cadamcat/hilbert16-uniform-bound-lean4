@@ -1,78 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ReplyKeepsJoins
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.Calculus.VerticalFreeJets
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedNativeSampleCut
-import Hilbert16.CleanRoom.Tools.JointLawAngularResponse
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredLifts
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendMonomial
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawCutoffCoverage
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawNativeSampleInput
-import Hilbert16.CleanRoom.Tools.JointLawNativeSampleReadback
 import Hilbert16.CleanRoom.Tools.JointLawNativeSampleReadbackLifts
-import Hilbert16.CleanRoom.Tools.JointLawOperationFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.CleanRoom.Tools.JointLawOperationProducers
-import Hilbert16.CleanRoom.Tools.JointLawOperationResponse
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
-import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleDeterminations
-import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleTest
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleAdvance
+import Hilbert16.CleanRoom.Tools.JointLawAnsweredLifts
+import Hilbert16.CleanRoom.Calculus.ReplyKeepsJoins
 import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleAngular
-import Hilbert16.CleanRoom.Tools.JointLawVisibleNativeSampleSource
-import Hilbert16.FlagPaths.TaylorPoly
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.Family
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Differentiated
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Evaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.LabelGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Uniform
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Replies of an answered scalar on admitted evaluations of the context
 
 The context first answers a family on the same inputs. Its rooms give the tests on which the new scalar is
 answered, and its evaluation stays available for the interpolation at samples of these tests.
 Source: `03-separation.tex:91–112,132–172,187–205,1211–1218`; `04-calculus.tex:34–77,95–158,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -184,9 +122,6 @@ theorem reply_with_offer {V : RoomComplexPathSupply C Ctx} (forward : FullForwar
     ⟨fun t ht => (bounds.transition_cuts t ht).trans (cuts.1 t ht),
       fun l sign j t ht at_child => (bounds.background_cuts l sign j t ht at_child).trans (cuts.2 l sign j t ht at_child)⟩,
     fun L small => restoreResponse_growth joined L _ (T.labelGrowth L _ (grows L small)), keepsResponse⟩
-
-#print axioms controls_atOwnBackstep
-#print axioms reply_with_offer
 
 end AnsweredSetup
 

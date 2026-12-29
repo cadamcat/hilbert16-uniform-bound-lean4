@@ -1,14 +1,8 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.SideBarrierSlope
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.SideBarrierSlope
 /-! # The initial chart's outer edge at a matched sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -87,22 +81,5 @@ theorem initialSetup_height_lt_side_add_of_barrier
     have gap : v - s < radius := lt_of_mul_lt_mul_left (gapPay.trans_lt budget) coefficient.le
     linarith only [gap]
   · linarith only [le_of_not_gt order, radiusPositive]
-
-/-- The canonical side width supplies one choice of radius for the
-barrier-deficit estimate. Source `02-flags.tex:602–619` and `04-calculus.tex:795–812`. -/
-theorem initialSetup_height_lt_side_add_width_of_barrier
-    {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    {D : Bool → Fin m → BandDetermination P} {N : ℕ} {width start : ℝ}
-    {H : PathEstimates P D N width start} (T : Setup H)
-    (sign : Bool) (j : Fin m) {u v e : ℝ} (late : T.S0 < u)
-    (height : |v| ≤ 2 / P.rate j u)
-    (phase : th (D sign j) sign j u v ≤ Real.pi / 2)
-    (barrier : -e ≤ ((D sign j).barrier j T.w T.K (atHeight sign u v)).re)
-    (budget : e < (9 / 10) * (Real.exp (P.referenceLog j u) * P.rate j u) * T.sw j u) :
-    v < T.side sign j u + T.sw j u := by
-  exact initialSetup_height_lt_side_add_of_barrier T sign j late height phase barrier (T.sw_pos j late) budget
-
-#print axioms initialSetup_height_lt_side_add_of_barrier
-#print axioms initialSetup_height_lt_side_add_width_of_barrier
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -2,63 +2,14 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealImplicitPathEquation
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealVectorIndependentJet
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchRayJets
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.ClockMixedWeights
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PrescribedFamily
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RealPathFrameWeights
-import Hilbert16.CleanRoom.Calculus.RealTimeComparisonGraph
-import Hilbert16.CleanRoom.Calculus.SampledPacketTimeJets
 import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.StripHardConstants
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.EliminationCharts.ImplicitGraphScales
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The branch of a wide square
 
 The jets of the real branch over a far region along far rays, and the bounds of the backgrounds of a solved
 chart on it. The proofs read the estimates of the square at far real points only.
 Source: `04-calculus.tex:46–77,540–605,663–694,795–869,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -469,10 +420,5 @@ theorem slowBackgrounds_of_branch (S : CoreSquare P) (points : S.PointReads)
   obtain ⟨jets, slowZ⟩ := slowBackground_at S room B Z source freeInside backgrounds J ⟨jets₂, slowly⟩ compact₂ fit₂
     strips radius ρFit branch nearRoom inter_subset_left fun _ hx => hx.2.1
   exact ⟨near, jets, nearRoom, slowZ⟩
-
-#print axioms branchRayJets_at
-#print axioms branchRayJets
-#print axioms slowBackground_at
-#print axioms slowBackgrounds_of_branch
 
 end Hilbert16.CleanRoom.CoreSquare

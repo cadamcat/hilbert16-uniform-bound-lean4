@@ -1,16 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
 import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The common ordinary room for the limiting complex Jacobian -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -108,8 +102,5 @@ theorem terminalUnknownJacobian_near (P : OrdinaryImplicitProblem Tag F n q b u)
       ‖(fderiv ℂ (ordinaryTerminalEquation P sign) z).comp insert - J‖ < ε).le
   obtain ⟨r, hr, room⟩ := Metric.mem_nhds_iff.mp (eventually_all.mpr near)
   exact ⟨r, hr, fun sign z hz => room hz sign⟩
-
-#print axioms terminalUnknownJacobian_at_base
-#print axioms terminalUnknownJacobian_near
 
 end Hilbert16.CleanRoom

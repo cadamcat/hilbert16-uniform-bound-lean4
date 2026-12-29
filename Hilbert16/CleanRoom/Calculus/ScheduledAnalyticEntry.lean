@@ -1,51 +1,21 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.CleanRoom.Calculus.ChartCarried
 import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
+import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
+import Hilbert16.CleanRoom.Calculus.RoomPulledCore
+import Hilbert16.CleanRoom.Calculus.SolvedList
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListPower
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticChart
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticNative
-import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledBandwiseFit
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFit
-import Hilbert16.CleanRoom.Calculus.ScheduledCutInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledFitHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedWords
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
 import Hilbert16.CleanRoom.Calculus.ScheduledPowerInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledPowerOperations
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledSolvedInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonFit
+import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRecut
+import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraChart
+import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeChart
 /-! # The later analytic selections on a common ordinary domain
 
 The wider chart supplies the gap and negative-child estimates. At
@@ -54,7 +24,6 @@ private word estimates on the held domains, with one measured floor.
 Source: `03-separation.tex:91–147,191–205`,
 `04-calculus.tex:34–77,223–231,407–432,494–537,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.SourcedAtPowers
@@ -99,7 +68,5 @@ theorem analyticEntry (h : SourcedAtPowers V order Y)
   refine ⟨g, D, short, initial, later stable, ?_⟩
   exact wide.appendAnalyticData close operands c input H rm free ordinary isContext isInput
     low gap.le shape D short ⟨initial, later stable⟩ base level
-
-#print axioms analyticEntry
 
 end Hilbert16.CleanRoom.Route.SourcedAtPowers

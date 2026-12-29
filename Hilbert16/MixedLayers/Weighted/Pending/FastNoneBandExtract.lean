@@ -1,44 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleMargin
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChart
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail
-import Hilbert16.MixedLayers.Weighted.Pending.FastFalseAnalyticWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastImbalanceOmega
-import Hilbert16.MixedLayers.Weighted.Pending.FastJointWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotShiftZero
-import Hilbert16.MixedLayers.Weighted.Pending.FastValueJointAnalytic
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
+import Hilbert16.MixedLayers.FastValueAnalytic
+import Hilbert16.MixedLayers.Weighted.Pending.FastChargeCutoffTail
+import Hilbert16.MixedLayers.Weighted.Pending.FastImbalanceOmega
 /-!
 # Extractions after the damping argument is dispersed
 
@@ -55,11 +19,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.On
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
-
-private theorem fastNB_smallTaylorCoeff_const_zero {p n' : ℕ}
-    (y : (Fin p → ℂ) × ComplexSpace n') (β : Fin p → ℕ) :
-    smallTaylorCoeff (fun _ : (Fin p → ℂ) × ComplexSpace n' => (0 : ℂ)) y β = 0 := by
-  simp [smallTaylorCoeff]
 
 private theorem fastNB_mixedOutputJet_zero (C : MixedCertificate K S) (word : List (Fin a)) :
     mixedOutputJet C (fun _ => (0 : ℂ)) word = fun _ => 0 := by
@@ -119,11 +78,6 @@ private theorem flagFirstIndex_eq_of_exists {m : ℕ} {ν : Space m}
   simp only [flagFirstIndex]
   exact dif_pos h
 
-private theorem flagFirstIndex_lt_of_exists {m : ℕ} {ν : Space m}
-    (h : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0) : flagFirstIndex ν < m := by
-  rw [flagFirstIndex_eq_of_exists h]
-  exact (Nat.find_spec h).1
-
 private theorem flagFirstIndex_ne_zero_of_exists {m : ℕ} {ν : Space m}
     (h : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0) {hf : flagFirstIndex ν < m} :
     ν ⟨flagFirstIndex ν, hf⟩ ≠ 0 := by
@@ -140,18 +94,6 @@ private theorem flagFirstIndex_zero_of_lt {m : ℕ} {ν : Space m} {l : ℕ} (hl
   have hex : ∃ l' : ℕ, ∃ hl' : l' < m, ν ⟨l', hl'⟩ ≠ 0 := ⟨l, hl, hne⟩
   rw [flagFirstIndex_eq_of_exists hex] at h
   exact Nat.find_min hex h ⟨hl, hne⟩
-
-private theorem flagFirstIndex_lt_of_pos {m : ℕ} {ν : Space m}
-    (hpos : 0 < exponentOfCoordinates m ν) : flagFirstIndex ν < m := by
-  have hne : ν = 0 → False := by
-    intro h0
-    rw [h0, exponentOfCoordinates_zero] at hpos
-    exact lt_irrefl _ hpos
-  have hex : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hne (funext fun l => h l.val l.isLt)
-  exact flagFirstIndex_lt_of_exists hex
 
 private theorem flagFirstIndex_pos {m : ℕ} {ν : Space m} (hpos : 0 < exponentOfCoordinates m ν)
     {hf : flagFirstIndex ν < m} : 0 < ν ⟨flagFirstIndex ν, hf⟩ := by
@@ -529,22 +471,6 @@ private theorem fastNB_smallTaylor_eq_zero {p n' : ℕ} (v : (Fin p → ℂ) × 
     (fun t ht htR => hcoeff t ht htR.le)
   exact norm_eq_zero.mp hzero
 
-/-- Analyticity of a presentation value in the early coordinates on the room. -/
-private theorem fastNB_slice_analytic {A : PrimitiveFlagMap (.mixed S C) D}
-    (g : MixedUnbalancedGeometry A 1) (Φ : MixedFastChartLibrary S)
-    (κ : MixedFastConstants g Φ) (aword : List (Fin a)) (ν : ℝ) (p : ℤ)
-    (Y : Fin (Fintype.card (FastSlotIndex g)) → ℂ) (w : ComplexSpace n)
-    (hY : (Y, w) ∈ fastPresRoom g (fastChartData A) Φ κ.cutoff κ.slot κ.amplitude κ.state κ.parameter ν false p) :
-    AnalyticAt ℂ (fun X => fastValue g (fastChartData A) Φ aword κ.cutoff κ.gevrey ν false p (X, w)) Y := by
-  have han : AnalyticOnNhd ℂ (fastValue g (fastChartData A) Φ aword κ.cutoff κ.gevrey ν false p)
-      (fastPresRoom g (fastChartData A) Φ κ.cutoff κ.slot κ.amplitude κ.state κ.parameter ν false p) :=
-    AnalyticOnNhd.mono (fastValue_analytic_wide g Φ κ aword ν false p)
-      (fastPresRoom_sub_wide g (fastChartData A) Φ κ.cutoff κ.slot κ.amplitude κ.state κ.parameter ν false p)
-  have hpair : AnalyticAt ℂ (fun X : Fin (Fintype.card (FastSlotIndex g)) → ℂ =>
-      ((X, w) : (Fin (Fintype.card (FastSlotIndex g)) → ℂ) × ComplexSpace n)) Y :=
-    analyticAt_id.prod analyticAt_const
-  exact AnalyticAt.comp (x := Y) (f := fun X => (X, w)) (han (Y, w) hY) hpair
-
 /-- Two presentations with the same base agree on the extraction when their Taylor coefficients agree at every
 matched multi-index: the extraction reads only the matched coefficients, the shifted base powers and the point. -/
 private theorem fastNB_extract_eq {E : FlagChartExtension D} (P : FlagPresentation E)
@@ -836,47 +762,6 @@ private theorem fastNB_cutoff_mono {ε : ℝ} (hε : 0 ≤ ε) {p p' : ℤ} (hpp
   have hmul : ε * (2 : ℝ) ^ p ≤ ε * (2 : ℝ) ^ p' := mul_le_mul_of_nonneg_left h2 hε
   have hfl : ⌊ε * (2 : ℝ) ^ p⌋₊ ≤ ⌊ε * (2 : ℝ) ^ p'⌋₊ := Nat.floor_le_floor hmul
   omega
-
-/-- Pointwise cutoff difference for the natural charge, stage `false`: the two base values differ by at most a
-constant times `‖D‖ ^ (⌊N_p / ω⌋ − 1)`, where `N_p ≤ N_{p'}` are the cutoffs of the two bins. This is
-`fastChargeTerm_cutoff_tail` at the charge `hν.choose`; the room conditions it needs are explicit hypotheses. -/
-private theorem fastNB_base_cutoff_diff {A : PrimitiveFlagMap (.mixed S C) D} (h : S.damped = true)
-    (g : MixedUnbalancedGeometry A 1) (Φ : MixedFastChartLibrary S) (ε ε' ν : ℝ) (hε : 0 ≤ ε)
-    (hν : ∃ j : ℕ, (j : ℝ) = ν) (p p' : ℤ) (hpp : p ≤ p')
-    (y : (Fin (Fintype.card (FastSlotIndex g)) → ℂ) × ComplexSpace n) (pt : MixedCoefficientPoint S)
-    (δ L₀ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
-    (hdom : ((fastPoleRatio g (fastExtension D)).value y, (0 : ℂ), pt.2.2.2) ∈
-      mixedFastChartDomain S (fastCutoff ε p') (fastFiberOrder ν) (4 * Φ.parameterRadius))
-    (hmarg : mixedChartPoleMargin S (fastFiberOrder ν)
-      ((fastPoleRatio g (fastExtension D)).value y, (0 : ℂ), pt.2.2.2) δ)
-    (hpole : ∀ z : ℂ, ‖z‖ ≤ ‖fastSlotAt g y.1 .shift trivial‖ →
-      mixedChartPoleFree S (fastFiberOrder ν) ((fastPoleRatio g (fastExtension D)).value y) z)
-    (hamp : ‖fastAmplitudes pt‖ ≤ Φ.amplitude / 2) (hstate : ‖pt.2.2.1‖ < Φ.stateRadius)
-    (hDv : ‖fastSlotAt g y.1 .shift trivial‖ ≤ 1 / 2) (hLD : ‖fastLDValue g y.1‖ ≤ L₀)
-    (hq : ‖fastSlotAt g y.1 .charge trivial‖ ≤ 1) :
-    ∃ (K : ℝ) (P : ℕ), 0 ≤ K ∧
-      ‖fastBaseValueAt g (fastExtension D) Φ ε ε' ν false p y pt -
-          fastBaseValueAt g (fastExtension D) Φ ε ε' ν false p' y pt‖ ≤
-        K * (1 + ‖(fastPoleRatio g (fastExtension D)).value y‖ + δ⁻¹) ^ P *
-          ‖fastSlotAt g y.1 .shift trivial‖ ^ (⌊(fastCutoff ε p : ℝ) / (fastOmega S : ℝ)⌋₊ - 1) := by
-  have hr : ((hν.choose : ℕ) : ℝ) = ν := hν.choose_spec
-  have hM : 1 ≤ fastFiberOrder ν := le_max_right _ _
-  have hrM : hν.choose ≤ fastFiberOrder ν := by
-    have h1 : ((hν.choose : ℕ) : ℝ) ≤ (⌈ν⌉₊ : ℝ) := by
-      rw [hr]
-      exact Nat.le_ceil ν
-    have h2 : hν.choose ≤ ⌈ν⌉₊ := by exact_mod_cast h1
-    exact h2.trans (le_max_left _ _)
-  obtain ⟨K, P, hK, hbd⟩ :=
-    fastChargeTerm_cutoff_tail h Φ (fastFiberOrder ν) hν.choose hM hrM L₀
-  have hN : 1 ≤ fastCutoff ε p := Nat.le_add_left 1 _
-  have hN' : 1 ≤ fastCutoff ε p' := Nat.le_add_left 1 _
-  refine ⟨K, P, hK, ?_⟩
-  unfold fastBaseValueAt
-  simp only [dif_pos hν, Bool.false_eq_true, ↓reduceIte]
-  exact hbd (fastCutoff ε p) (fastCutoff ε p') hN hN' (fastNB_cutoff_mono hε hpp)
-    ((fastPoleRatio g (fastExtension D)).value y) (fastSlotAt g y.1 .shift trivial)
-    (fastLDValue g y.1) (fastSlotAt g y.1 .charge trivial) pt δ hδ hδ1 hdom hmarg hpole hamp hstate hDv hLD hq
 
 /-- A nonempty-or-empty finite set of positive reals has a positive common lower bound. -/
 private theorem fastNB_finite_min {ι : Type*} (s : Set ι) (hs : s.Finite) (g : ι → ℝ)

@@ -1,27 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
 import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
 import Hilbert16.CleanRoom.Calculus.PreparedTrialFreeRay
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
 /-! # Prepared target strips with a fixed earlier start
 
 The two-column correction uses the width and all identifying real
@@ -31,7 +14,6 @@ Source: `02-flags.tex:288–322,502–508,729–772`;
 `04-calculus.tex:48–57,663–709,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -123,38 +105,5 @@ theorem exists_prepared_entering_targets_onRoom (W : WideChart C) {S : FlagSeque
     (fun a z hz => subset_closure (range a hz)) slow after (fun _ => sub_lt_self _ step0) lowerRay target
     (fun a e le j => (jets a e (le.trans orders) j).trans (read a e j).symm)
   exact ⟨V, width.trans_le narrow⟩
-
-/-- The prepared ordinary trial has width at most one and retains its
-full real identifying jets. Its start is a fixed distance before the
-complex read, supplied by the earlier prepared reference. -/
-theorem exists_prepared_entering_targets (W : WideChart C) {S : FlagSequence F} (sat : Saturated S)
-    (earlier : PreparedReferenceData A reserve nonnegative) (shape : LeftSlack.BlockShape F)
-    {step : ℝ} (step0 : 0 < step) (enough : step + 1 < reserve)
-    {near : Set (ComplexSpace n)} {radius : ℝ} (radius0 : 0 < radius)
-    (fit : ball (complexify b) radius ⊆
-      near ∩ {z : ComplexSpace n | (fun j => (z j).re) ∈ W.chart.ordinaryDomain})
-    (orders : order ≤ J) (M0 : 0 < M) (E0 : 0 ≤ E) :
-    ∃ (gate : RateThreshold m) (least : ℝ) (box : Set (ComplexSpace n)),
-      CommonFar A gate ∧ 0 < least ∧ IsCompact box ∧ box ⊆ near ∧
-      ∀ {κ : Type} (T : TargetData W.chart order J M E N A κ),
-        (∀ a, gate.Ready (A.test (T.member a)).path (T.point a).re) →
-        (∀ a, complexify (T.curve a (T.point a).re) ∈ ball (complexify b) (radius / 3)) →
-        (∀ a, |(T.point a).im| ≤ least) → T.Slow →
-        ∃ V : ReferenceTrials.PreparedWindowTrialData T earlier box (fun a => (T.point a).re - step),
-          V.strips.width ≤ 1 := by
-  have small : 0 < radius / 3 := by linarith
-  let room := concentricRoom b small
-  have boxed : closure room.larger ⊆ closedBall (complexify b) (2 * (radius / 3)) :=
-    closure_ball_subset_closedBall
-  have fitRoom : closure room.larger ⊆
-      near ∩ {z : ComplexSpace n | (fun j => (z j).re) ∈ W.chart.ordinaryDomain} :=
-    boxed.trans ((closedBall_subset_ball (by linarith)).trans fit)
-  obtain ⟨gate, least, common, least0, use⟩ :=
-    exists_prepared_entering_targets_onRoom (N := N) W sat earlier shape step0 enough room fitRoom orders M0 E0
-  exact ⟨gate, least, closure room.larger, common, least0, room.larger_compact_closure,
-    fitRoom.trans inter_subset_left, use⟩
-
-#print axioms exists_prepared_entering_targets_onRoom
-#print axioms exists_prepared_entering_targets
 
 end Hilbert16.CleanRoom

@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularNestedWindowRays
 import Hilbert16.CleanRoom.Calculus.AngularPreparedAdmissionPhase
-import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
-import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowAngles
-import Hilbert16.CleanRoom.Calculus.AngularSelectedWindowPhase
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.SuccessorDelaysTail
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedInside
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawLaterBands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The phase and room inclusions of the prescribed rays
 
 The phase read uses the bounds of the selected answer in its own
@@ -31,7 +8,6 @@ family used for the marked donor estimate.
 Source: 02-flags.tex:581–634; 03-separation.tex:91–112,142–147,278–290.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -97,7 +73,5 @@ theorem selectedWindowGeometry_at_nestedVector
     exact later
   · rw [← Nat.add_assoc]
     exact (recutRooms i sign j).trans (rooms (i + M) sign j)
-
-#print axioms selectedWindowGeometry_at_nestedVector
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

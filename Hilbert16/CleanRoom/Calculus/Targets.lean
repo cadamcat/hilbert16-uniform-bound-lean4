@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Forward targets of a controlled family
 
@@ -34,7 +30,6 @@ and common moduli (`Blueprint.FamilyCapControl` for contiguous free runs,
 `02-flags.tex:305–322,470–493`).
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -188,10 +183,6 @@ namespace ForwardTarget
 
 variable {A : ControlledPacketTests F b R ι} {far : RateThreshold m} {i : ι} {z : ℂ}
 
-/-- A forward target lies at or after the prescribed backstep. -/
-theorem after_backstep (h : ForwardTarget A far i z) :
-    (A.test i).workingAnchor - R.backstep ≤ z.re := h.1
-
 /-- A target of a larger common threshold is a target of each part. -/
 theorem left {far' : RateThreshold m}
     (h : ForwardTarget A ⟨far.comparisons ++ far'.comparisons⟩ i z) : ForwardTarget A far i z :=
@@ -202,19 +193,5 @@ theorem right {far' : RateThreshold m}
   ⟨h.1, h.2.1, ((RateThreshold.ready_append far far').mp h.2.2).2⟩
 
 end ForwardTarget
-
-#print axioms RateGapExpression
-#print axioms RateGapExpression.clockFree
-#print axioms RateGapExpression.mem_threshold
-#print axioms RateReady
-#print axioms PlanRateGap
-#print axioms PlanRateGap.covers
-#print axioms CommonFar
-#print axioms ForwardTarget
-#print axioms ResponseAtTargets
-#print axioms CommonFar.expressions
-#print axioms CommonFar.eventually_ready
-#print axioms CommonFar.append
-#print axioms ForwardTarget.left
 
 end Hilbert16.CleanRoom

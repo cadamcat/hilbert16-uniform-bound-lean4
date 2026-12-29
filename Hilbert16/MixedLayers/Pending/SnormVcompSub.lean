@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.SnormPow
 import Hilbert16.MixedLayers.Pending.SnormVcomp
 /-!
 # Substitution minus its constant row

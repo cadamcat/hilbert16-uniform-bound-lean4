@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationCharts.PacketReferenceTargets
 /-! # Indexing the sequence after adding a scalar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Stage
@@ -65,12 +52,5 @@ def storeAnchors (ready : Ready Y) (h : canStore Y B f ok) :
     PacketRegimeWitness (store Y B f ok h 0).core :=
   packetRestriction_regime_tail (store_restriction Y B f ok ready h) B
     (store_tail Y B f ok ready h).choose (store_tail Y B f ok ready h).choose_spec
-
-theorem store_point (ready : Ready Y) (h : canStore Y B f ok) (a : ℕ) :
-    (storeAnchors Y B f ok ready h).point a =
-      B.point (a + (store_tail Y B f ok ready h).choose) := rfl
-
-#print axioms cutAnchors
-#print axioms storeAnchors
 
 end Hilbert16.CleanRoom.Stage

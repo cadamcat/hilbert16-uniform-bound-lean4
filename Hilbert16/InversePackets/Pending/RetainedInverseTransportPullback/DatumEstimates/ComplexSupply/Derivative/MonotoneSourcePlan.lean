@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneRooms
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanShape
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneRooms
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
 /-! # Source plans with monotone ordinary rooms
 
@@ -21,7 +8,6 @@ ordinary refinement is selected by distance to the fixed source complement.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–127,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -85,56 +71,6 @@ def derivativeMonotoneSourcePlan (C : PacketCore Tag F n b) (R : PacketRequest m
         _ ≤ ‖z - p‖ + ‖p‖ := norm_add_le _ _
         _ ≤ ‖p‖ + 2 := by linarith }
 
-/-- The source plan changes no finite source labels or domain uses. -/
-theorem derivativeMonotoneSourcePlan_demands (C : PacketCore Tag F n b)
-    (R : PacketRequest m n k b) :
-    (derivativeMonotoneSourcePlan C R).working.labels = (buildInitialSourcePlan C R).working.labels ∧
-    (derivativeMonotoneSourcePlan C R).working.domainUses =
-      (buildInitialSourcePlan C R).working.domainUses ∧
-    (derivativeMonotoneSourcePlan C R).working.NumericalControlsSame R := by
-  exact ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩⟩
-
-/-- Ordinary boxes of the actual full source plan nest under request
-refinement, before any test family is chosen. -/
-theorem derivativeMonotoneSourcePlan_ordinary_mono (C : PacketCore Tag F n b)
-    {R Q : PacketRequest m n k b} (h : R.Refines Q) :
-    (derivativeMonotoneSourcePlan C Q).working.ordinary.smaller ⊆
-      (derivativeMonotoneSourcePlan C R).working.ordinary.smaller ∧
-    (derivativeMonotoneSourcePlan C Q).working.ordinary.larger ⊆
-      (derivativeMonotoneSourcePlan C R).working.ordinary.larger := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hs, _, _⟩
-  exact derivativeMonotoneRoom_mono R.ordinary Q.ordinary (derivativeSourceNeighborhood C)
-    (derivativeSourceNeighborhood_open C) (derivativeSourceNeighborhood_contains C) hs
-
-/-- Full source requests vary monotonically with their requested items.
-The actual initial planner retains fringe children as owning uses.
-Source: 03-separation.tex:91–147; 04-calculus.tex:101–158. -/
-theorem derivativeMonotoneSourcePlan_refines (C : PacketCore Tag F n b)
-    {R Q : PacketRequest m n k b} (h : R.Refines Q) :
-    (derivativeMonotoneSourcePlan C R).working.Refines
-      (derivativeMonotoneSourcePlan C Q).working := by
-  have rooms := derivativeMonotoneSourcePlan_ordinary_mono C h
-  obtain ⟨labels, joins, words, uses, side, epsilon, transitions, normals, jet, taylor, back,
-    _, _, requirements⟩ := h
-  refine ⟨?_, joins, words, ?_, side, epsilon, transitions, normals, jet, taylor, back,
-    rooms.1, rooms.2, requirements⟩
-  · intro l listed
-    apply (mem_buildInitialSourcePlan_labels C Q l).mpr
-    rcases (mem_buildInitialSourcePlan_labels C R l).mp listed with (old | zero) | ⟨t, asked, parent⟩
-    · exact Or.inl (Or.inl (labels old))
-    · exact Or.inl (Or.inr zero)
-    · exact Or.inr ⟨t, transitions t asked, parent⟩
-  · intro u used
-    apply (mem_buildInitialSourcePlan_domainUses C Q u).mpr
-    rcases (mem_buildInitialSourcePlan_domainUses C R u).mp used with
-        (requested | band) | zero | ⟨t, asked, occurrence⟩
-    · exact Or.inl (Or.inl (uses u requested))
-    · obtain ⟨key, listed, item⟩ := List.mem_flatMap.mp band
-      exact Or.inl (Or.inr (List.mem_flatMap.mpr ⟨key, Finset.mem_toList.mpr
-        (labels (Finset.mem_toList.mp listed)), item⟩))
-    · exact Or.inr (Or.inl zero)
-    · exact Or.inr (Or.inr ⟨t, transitions t asked, occurrence⟩)
-
 /-- The selected earlier overlay carries the finite shape of its preceding
 source plan. Reapplying that plan keeps the same lists. -/
 theorem derivativeMonotoneSourcePlan_overlay_sameShape (C : PacketCore Tag F n b)
@@ -148,8 +84,5 @@ theorem derivativeMonotoneSourcePlan_overlay_sameShape (C : PacketCore Tag F n b
   have twice := buildInitialSourcePlan_items_idempotent C R
   obtain ⟨labels, uses, transitions, words⟩ := buildInitialSourcePlan_sameShape C same
   exact ⟨labels.trans twice.1, uses.trans twice.2, transitions, words⟩
-
-#print axioms derivativeMonotoneSourcePlan_refines
-#print axioms derivativeMonotoneSourcePlan_overlay_sameShape
 
 end Hilbert16.InversePackets.DatumEstimates

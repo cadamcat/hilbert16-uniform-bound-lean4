@@ -1,26 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.MixedLayers.Charge.Chart
 import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 /-! # The plans of a mixed charge chart
 
 The request plans of a mixed charge chart are source plans on rooms fitted into the box of the chart, the components of
@@ -29,7 +10,6 @@ the side weight: they keep the angles, the named domains and the orders, have cl
 the list items and the data before the ceiling.
 Source: `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:34–77,128–158`; `08-mixed.tex:1138–1423`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -102,12 +82,5 @@ theorem mixedChargePlan_laws : PlanLaws ((X.jet array).toCore X.nodes_pos) (X.pl
   floor := ⟨0, 0, fun _ => ⟨⟨Nat.zero_le _, Nat.zero_le _⟩, le_max_left _ _, le_max_left _ _⟩⟩
 
 end Plans
-
-#print axioms mixedChargePlan_lowerAngles
-#print axioms mixedChargePlan_closed
-#print axioms mixedChargePlan_sameItems
-#print axioms mixedChargePlan_sameListItems
-#print axioms mixedChargePlan_before
-#print axioms mixedChargePlan_laws
 
 end Hilbert16.CleanRoom.JointGrowth

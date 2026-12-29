@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskCutoff
-import Hilbert16.CleanRoom.Calculus.PreparedAngularDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskJets
-import Hilbert16.CleanRoom.Calculus.PreparedNativeBackgroundDisk
 import Hilbert16.CleanRoom.Calculus.PreparedNativeGapJets
 import Hilbert16.CleanRoom.Calculus.PreparedNativeNodeDisks
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 /-! # Common finite jet bounds on the native angular ranges -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -152,7 +143,5 @@ theorem nativeComplexJets (F : FlagSignature m k) {width M : ℝ} (widthPositive
       simpa only [realJet, ← iteratedDeriv_eq_iterate] using localEq.iteratedDeriv_eq r
     rw [equal]
     exact h
-
-#print axioms nativeComplexJets
 
 end Hilbert16.CleanRoom

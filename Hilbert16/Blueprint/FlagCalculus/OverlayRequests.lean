@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Output demands on base numerical controls -/
 
 noncomputable section
@@ -35,21 +32,6 @@ structure PacketRequest.NumericalControlsSame {m n k : ℕ} {b : Space n}
   safeIntervalLength : A.safeIntervalLength = B.safeIntervalLength
   /-- Entering-collar windows are the same. Source: 03-separation.tex:159–172. -/
   collarWindowConstant : A.collarWindowConstant = B.collarWindowConstant
-
-/-- Forget only the equality of word lists.
-Source: 04-calculus.tex:59–63,101–109. -/
-def PacketRequest.ControlsSame.numerical {m n k : ℕ} {b : Space n}
-    {A B : PacketRequest m n k b} (h : A.ControlsSame B) : A.NumericalControlsSame B where
-  retainedJoins := h.retainedJoins
-  minimumSideWeight := h.minimumSideWeight
-  maximumJoinEpsilon := h.maximumJoinEpsilon
-  normalizations := h.normalizations
-  jetOrder := h.jetOrder
-  taylorOrder := h.taylorOrder
-  backstep := h.backstep
-  angularBufferPowers := h.angularBufferPowers
-  safeIntervalLength := h.safeIntervalLength
-  collarWindowConstant := h.collarWindowConstant
 
 /-- Overlay the output request's finite demands, including its derivative
 words, onto the base numerical controls, ordinary room and ordinary domain requirements (when the

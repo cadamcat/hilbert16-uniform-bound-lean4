@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.EvaluationGeometryRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.RootTailRoom
+import Hilbert16.Blueprint.Pending.EvaluationGeometryRestriction
 /-! # Root tail restrictions of controlled chart families -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers.PathSupply
@@ -67,12 +58,6 @@ structure SamplePreservingRootTailFamilyAt (P : FlagChartExtension X)
     ((Ev i).raw sign label).jet word z
   backgroundJet : ∀ i l sign label word z, ((evaluation i).backgroundRaw l sign label).jet word z =
     ((Ev i).backgroundRaw l sign label).jet word z
-
-/-- The selected root tails towards the corresponding rooms of a response. -/
-abbrev SamplePreservingRootTailFamily (P : FlagChartExtension X)
-    (O : PacketResponse A Ev) (sampleColumn : ι → ℝ) :=
-  SamplePreservingRootTailFamilyAt P A Ev
-    (fun i sign => ((O.family.test i).geometry.room sign C.firstBand).belowSide) sampleColumn
 
 /-- Each member can retain all its room points at the sample column while
 narrowing the root room further along its real ray. One set of family bounds
@@ -229,19 +214,5 @@ theorem exists_samplePreservingRootTailFamily_towards
     lift := lift
     rawJet := rawJet
     backgroundJet := backgroundJet }⟩
-
-/-- The original response supplies the target geometry at the end of each
-selected root tail. -/
-theorem FlagPacketResponse.exists_samplePreservingRootTailFamily
-    (O : PacketResponse A Ev) (sampleColumn : ι → ℝ)
-    (chart : ∀ i, ChartTestRooms P (A.test i)) (coverage : PacketFamilyCoverage A Ev) :
-    Nonempty (SamplePreservingRootTailFamily P O sampleColumn) :=
-  exists_samplePreservingRootTailFamily_towards (fun i => (O.family.test i).geometry)
-    sampleColumn (fun i => (O.family.test i).geometry.commonStart) (fun _ => le_rfl)
-    (fun i sign u hu old => (O.contours i sign C.firstBand u
-      (((O.family.test i).geometry.common_start sign C.firstBand).symm ▸ hu) old).2) chart coverage
-
-#print axioms exists_samplePreservingRootTailFamily_towards
-#print axioms FlagPacketResponse.exists_samplePreservingRootTailFamily
 
 end Hilbert16.OneRateLayers.PathSupply

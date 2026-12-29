@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.EndpointDensity
+import Hilbert16.Separation.CollarDefects
 import Hilbert16.Separation.BandPhaseStrip
 import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.EndpointDensity
 /-!
 The actual selected logarithmic interpolation preserves the angular
 strip and its physical half-plane signs. Continuity of the actual proxy
@@ -171,35 +163,4 @@ theorem proxy_logarithm_angular_imaginary (B : CoupledProxyFamily G)
   dsimp only [f] at hbound
   linarith
 
-/-- The actual proxy coordinate has the enlarged upper and lower
-half-strip ranges used by the two-stage unbounded maximum principle. -/
-theorem proxy_logarithm_half_plane_ranges (B : CoupledProxyFamily G)
-    {i : ι} {r : Fin m} {z : ℂ} (hpr : p ≤ r) (hz : z ∈ B.domain i)
-    (herror : (A.test i).geometry.error.value z.re ≤ 1) :
-    (0 ≤ z.im → -B.error.value z.re ≤ (B.logarithm i r z).im ∧
-      (B.logarithm i r z).im ≤ Real.pi / 2 + B.error.value z.re) ∧
-    (z.im ≤ 0 → -(Real.pi / 2 + B.error.value z.re) ≤ (B.logarithm i r z).im ∧
-      (B.logarithm i r z).im ≤ B.error.value z.re) := by
-  have hstrip := abs_le.mp (abs_proxy_logarithm_im_le B hpr hz herror)
-  have hangular := abs_le.mp (proxy_logarithm_angular_imaginary B hpr hz herror)
-  obtain ⟨sign, hsign⟩ := hz
-  obtain ⟨j, _, hband, _⟩ := (B.narrowing i).coupled_subset sign hsign
-  have hstart : ((A.test i).geometry.room sign r).start < z.re := by
-    rw [(A.test i).geometry.common_start]
-    simpa only [(A.test i).geometry.common_start] using hband.1
-  have hrate := (A.test i).geometry.rates_positive sign r z.re hstart
-  constructor
-  · intro him
-    have hpaid := mul_le_mul_of_nonneg_right herror (mul_nonneg him hrate.le)
-    rw [abs_of_nonneg him] at hangular
-    exact ⟨by nlinarith, hstrip.2⟩
-  · intro him
-    have hpaid := mul_le_mul_of_nonneg_right herror (mul_nonneg (neg_nonneg.mpr him) hrate.le)
-    rw [abs_of_nonpos him] at hangular
-    exact ⟨hstrip.1, by nlinarith⟩
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.abs_proxy_logarithm_im_le
-#print axioms Hilbert16.Separation.proxy_logarithm_angular_imaginary
-#print axioms Hilbert16.Separation.proxy_logarithm_half_plane_ranges

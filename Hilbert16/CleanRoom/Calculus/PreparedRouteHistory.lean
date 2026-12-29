@@ -1,34 +1,11 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AnchoredMap
-import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
 import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFormulaReads
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFormulaState
+import Hilbert16.CleanRoom.Calculus.PreparedRouteRegularStep
 import Hilbert16.CleanRoom.Calculus.PreparedRouteMove
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRegularStep
 import Hilbert16.CleanRoom.Calculus.PreparedRouteStore
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.LocalElimination.TestLaws
 /-! # The finite history of the prepared chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -98,25 +75,6 @@ variable {RootTag : Type} {m₀ k₀ n₀ m k : ℕ} {F₀ : FlagSignature m₀ 
   {Tag : Type} {n d : ℕ} {b : Space n}
   {Y : Fin (d + 1) → RealPacketField Tag F n b} {B : PacketRegimeWitness (Y 0).core}
 
-theorem ready (H : PreparedChain later source free Y B) :
-    PreparedRawReady (@later m n k b) Y ∧ ∀ i, (Y i).Positive := by
-  induction H with
-  | start origin _ prepared => exact ⟨prepared, fun _ => origin.positive⟩
-  | startRetested _ prepared => exact ⟨prepared, fun _ => prepared.2.1⟩
-  | absorb _ _ _ _ read positive ih =>
-    obtain ⟨prepared, solver⟩ := read.stored_ready ih.2 positive
-    exact ⟨prepared, solver.2.1⟩
-  | move _ _ step ih => exact ⟨step.ready (ih.2 0), fun i => step.positive i (ih.2 i)⟩
-  | narrow _ _ _ prepared cut ih => exact ⟨cut.rawReady prepared, fun i => cut.positive prepared i (ih.2 i)⟩
-  | implicit _ _ _ _ step _ => exact ⟨step.prepared, step.ready.2.1⟩
-  | adjust _ _ _ _ _ ih => exact ih
-  | subsequence _ _ _ ih => exact ih
-
-/-- The order, data and real room of the actual positive equations
-are read directly from the prepared list. -/
-theorem solverReady (H : PreparedChain later source free Y B) : Stage.SolverReady Y :=
-  ⟨H.ready.1.1.complex, H.ready.2, H.ready.1.2.2.1, H.ready.1.2.2.2⟩
-
 /-- Every graph step reads the same root scalar on its actual independent
 inputs. Source: `05-elimination.tex:48–58,256–262,319–332,623–626`. -/
 def rootMap : {Tag : Type} → {n d : ℕ} → {b : Space n} →
@@ -131,44 +89,6 @@ def rootMap : {Tag : Type} → {n d : ℕ} → {b : Space n} →
   | _, _, _, _, _, _, .implicit H _ _ _ step => H.rootMap.comp (step.scalarMap 0)
   | _, _, _, _, _, _, .adjust H _ _ _ _ => H.rootMap
   | _, _, _, _, _, _, .subsequence H _ _ => H.rootMap
-
-/-- The reference clock composes the actual selected indices.
-Source: `05-elimination.tex:256–262,319–332,387–400`. -/
-def index : {Tag : Type} → {n d : ℕ} → {b : Space n} →
-    {Y : Fin (d + 1) → RealPacketField Tag F n b} → {B : PacketRegimeWitness (Y 0).core} →
-    PreparedChain later source free Y B → ℕ → ℕ
-  | _, _, _, _, _, _, .start origin _ _ => origin.index
-  | _, _, _, _, _, _, .startRetested origin _ => origin.anchorMap.subsequence
-  | _, _, _, _, _, _, .absorb H _ _ _ read _ => H.index ∘ read.storedMap.subsequence
-  | _, _, _, _, _, _, .move H _ step => H.index ∘ step.clock
-  | _, _, _, _, _, _, .narrow H _ _ _ _ => H.index
-  | _, _, _, _, _, _, .implicit H _ _ _ step => H.index ∘ step.clock
-  | _, _, _, _, _, _, .adjust H _ _ _ _ => H.index
-  | _, _, _, _, _, _, .subsequence H sub _ => H.index ∘ sub
-
-theorem strict (H : PreparedChain later source free Y B) : StrictMono (H.index : ℕ → ℕ) := by
-  induction H with
-  | start origin _ _ => exact origin.strict
-  | startRetested origin _ => exact origin.anchorMap.strictMono
-  | absorb _ _ _ _ read _ ih => exact ih.comp read.storedMap.strictMono
-  | move _ _ step ih => exact ih.comp step.strict
-  | narrow _ _ _ _ _ ih => exact ih
-  | implicit _ _ _ _ step ih => exact ih.comp step.strict
-  | adjust _ _ _ _ _ ih => exact ih
-  | subsequence _ _ strict ih => exact ih.comp strict
-
-/-- Exact elimination reads the entire original anchor on the selected
-clock. Source: `05-elimination.tex:383–400,623–626,723–726,1098–1125`. -/
-def Through (H : PreparedChain later source free Y B) : Prop :=
-  ∀ a : ℕ, H.rootMap.map (B.point a) = A.point (H.index a)
-
-def anchoredMap (H : PreparedChain later source free Y B) (through : H.Through) :
-    AnchoredPacketMap P A (Y 0) :=
-  ⟨H.rootMap, B, H.index, H.strict, through⟩
-
-#print axioms PreparedChain.ready
-#print axioms PreparedChain.rootMap
-#print axioms PreparedChain.anchoredMap
 
 end PreparedChain
 

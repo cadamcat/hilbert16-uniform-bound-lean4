@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.NumberGapWindows
-import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
 import Hilbert16.Separation.CutoffSlopeRatios
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GapPersistence
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.PointCutoffLog
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
 /-! # The large-slope cutoff ratio before the outer index with a relative gap speed which is a number
 
 The ratio of a cutoff source whose leading child lies before the outer index to a central target of large slope
@@ -28,8 +8,6 @@ The ratio of a cutoff source whose leading child lies before the outer index to 
 `Ns` times the next rate past a level `L₀`, the exponent is `e^{-Ns D}/4`
 (`exists_large_slope_ratio_cutoff_lt_of_window_of_speed`).
 Source: `02-flags.tex:380–497`; `03-separation.tex:544–548, 632–712`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -356,7 +334,5 @@ theorem exists_large_slope_ratio_cutoff_lt_of_window_of_speed (G : CoupledFamily
     _ = Real.exp (c * g0 + fp + Real.log B.comparison) := by
         rw [Real.exp_add, Real.exp_add, Real.exp_log hcompB]; ring
     _ ≤ _ := (Real.exp_le_exp.mpr hexpo).trans hcost
-
-#print axioms exists_large_slope_ratio_cutoff_lt_of_window_of_speed
 
 end Hilbert16.CleanRoom

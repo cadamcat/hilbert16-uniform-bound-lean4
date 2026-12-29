@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `AdditiveBSlowEntry`

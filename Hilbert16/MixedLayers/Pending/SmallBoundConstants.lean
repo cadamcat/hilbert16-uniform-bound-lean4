@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.SmallCostDefs
 import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.Weighted.Pending.GeometricMoments
 noncomputable section
 
 namespace Hilbert16.MixedLayers

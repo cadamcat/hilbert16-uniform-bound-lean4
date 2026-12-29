@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExponentPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
 /-!
 # The first index of the inverse leading clock
 

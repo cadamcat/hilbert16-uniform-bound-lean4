@@ -1,11 +1,5 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.CoordDerivReal
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.StateDerivFderiv
 /-!
 # The linearizer is real on real points

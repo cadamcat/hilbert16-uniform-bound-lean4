@@ -1,12 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 noncomputable section
 
@@ -120,8 +111,6 @@ theorem terminalSourceUse_cases (C : PacketCore Tag F n b) (R : PacketRequest m 
     · obtain ⟨x, mem, same⟩ := List.mem_map.mp child
       exact Or.inr (Or.inr (Or.inr ⟨t, transition, l, sign, j, matchAt, x, Finset.mem_toList.mp mem, same.symm⟩))
     · exact (List.not_mem_nil child).elim
-
-#print axioms terminalSourceUse_cases
 
 /-- Every source plan of the core lists the fixed terminal background zeros.
 Source: 04-calculus.tex:141–158,315–354. -/

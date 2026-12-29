@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
+import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Endpoint arguments of a logarithmic mixed letter
 
@@ -130,8 +123,5 @@ variable {C i j D}
   rfl
 
 end Projections
-
-#print axioms mixedLength_logArgs
-#print axioms mixedParam_logArgs
 
 end Hilbert16.TerminalAnnuli

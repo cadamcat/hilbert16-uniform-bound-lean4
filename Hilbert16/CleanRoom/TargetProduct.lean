@@ -1,18 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Room
 import Hilbert16.CleanRoom.TargetBox
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
 /-! # A cofinal product inside an open input region -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Target
@@ -84,8 +76,5 @@ theorem open_product (V : Set (Space (n+k))) (op : IsOpen V) {r : ℝ} (pos : 0 
       hx.2 _ (ball_subset_closedBall hx.1)
     rwa [show Fin.append (packetOrdinaryInput x) (packetFreeInput x) = x
       from Fin.append_castAdd_natAdd] at inside
-
-#print axioms FreeTails.restriction
-#print axioms open_product
 
 end Hilbert16.CleanRoom.Target

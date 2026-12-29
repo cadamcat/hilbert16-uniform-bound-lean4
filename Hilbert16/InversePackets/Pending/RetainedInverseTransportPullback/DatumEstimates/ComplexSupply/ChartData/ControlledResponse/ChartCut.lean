@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.CutParameters
-import Hilbert16.OneRateLayers.PathSupply.Pending.BandRoomCut
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # Chart cuts retaining side functions and contours -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers.PathSupply
@@ -299,32 +295,5 @@ theorem exists_retained_chartCut_with_samples {m k : ℕ} {F : FlagSignature m k
     split_ifs with first
     · exact root first
     · exact inside.2.1
-
-/-- A smaller geometry in the chart rooms keeps the side functions,
-retained contours and determinations.
-Source: 02-flags.tex:581–634; 04-calculus.tex:46–77. -/
-theorem exists_retained_chartCut {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    (G : AngularGeometry P) :
-    ∃ G' : AngularGeometry P,
-      G'.commonStart = G.commonStart ∧ G'.determination = G.determination ∧
-      G'.sideWeight = G.sideWeight ∧ G'.sidePower = G.sidePower ∧ G'.epsilon = G.epsilon ∧
-      G'.constant = G.constant ∧ G'.error = G.error ∧ G'.jetOrder = G.jetOrder ∧
-      G'.polylogPower = G.polylogPower ∧ G'.bufferPower = max G.bufferPower 6 ∧
-      G'.sideDefining = G.sideDefining ∧
-      (∀ sign j, (G'.room sign j).good = (G.room sign j).good ∧
-        (G'.room sign j).side = (G.room sign j).side ∧
-        (G'.room sign j).collarWidth = (G.room sign j).collarWidth ∧
-        (G'.room sign j).domain ⊆ (G.room sign j).domain) ∧
-      (∀ sign j u, G'.commonStart < u →
-        (G'.room sign j).upper u ≤ (G'.room sign j).side u + 2 * (G'.room sign j).sideWidth u ∧
-        (G'.room sign j).sideWidth u ≤
-          2 / (G'.constant * P.rate j u * (1 + P.referenceLog j u) ^ G'.bufferPower)) ∧
-      ∀ sign (j : Fin m), j.val = 0 → ∀ u, G'.commonStart < u →
-        -(1 / P.rate j u) ≤ (G'.room sign j).lower u := by
-  obtain ⟨G', start, det, weight, power, angle, constant, error, jet, logPower, buffer, defining,
-    rooms, outer, lower, _⟩ := exists_retained_chartCut_with_samples G
-  exact ⟨G', start, det, weight, power, angle, constant, error, jet, logPower, buffer, defining, rooms, outer, lower⟩
-
-#print axioms exists_retained_chartCut_with_samples
 
 end Hilbert16.InversePackets.DatumEstimates.ControlledResponse

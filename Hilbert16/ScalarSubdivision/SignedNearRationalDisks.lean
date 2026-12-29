@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CenterSignSubdivision
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.MovingCenterRationalData
-import Hilbert16.ScalarSubdivision.NearCenterClockPieces
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
 import Hilbert16.ScalarSubdivision.RationalDiskTransforms
 import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
 import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact rational disks after signed near-center translation -/
 
 noncomputable section
@@ -79,11 +64,5 @@ theorem RationalDiskData.signedNear_base {R : RationalScalarData P M q} {ρ : �
     {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hbase : C.base ⊆ D.base)
     (hcenter : ∀ v ∈ C.base, |C.center v| < ρ) (hη : η ≤ ρ / 4) :
     (D.signedNear C η hσ hbase hcenter hη).base = C.base := rfl
-
-#print axioms RationalScalarData.signedNear
-#print axioms RationalScalarData.signedNear_polynomials
-#print axioms RationalScalarData.signedNear_definable
-#print axioms RationalDiskData.signedNear
-#print axioms RationalDiskData.signedNear_base
 
 end Hilbert16.ScalarSubdivision

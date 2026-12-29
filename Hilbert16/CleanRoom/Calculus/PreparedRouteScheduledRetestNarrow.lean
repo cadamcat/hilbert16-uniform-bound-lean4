@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.Elimination.ProductRestriction.ProductRestriction
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
 /-! # A matched restriction of the prepared charts -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -159,9 +144,6 @@ theorem exists_narrow_retest {sub : ℕ → ℕ} {compare : Fin (E.d + 1) → Pr
   have free : MapsTo (fun x => x ∘ p.free) S W := fun _ h => h.2
   exact ⟨V, S, cut, ordinary, free, p.sameStage_narrow oldCut cut same ordinary free,
     ⟨HEq.rfl, HEq.rfl, passive, rfl⟩⟩
-
-#print axioms sameStage_narrow
-#print axioms exists_narrow_retest
 
 end ScheduledPreparedRetention
 

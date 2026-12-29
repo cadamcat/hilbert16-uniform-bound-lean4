@@ -1,26 +1,11 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.ExtractBridge
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditivePrefactors
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.ExtractBridge
 /-! # The bands of the additive prefix domains on a refined chart
 
 The leading nodes of the clocks are retained nodes. So the bands of the
 additive construction change at the retained cut only.
 Source: `06-additive.tex:1211–1335`, `04-calculus.tex:95–109,1107–1124`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA

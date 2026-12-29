@@ -1,21 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedMemberNodes
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
 import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # The parts of the old items of a member and the demands kept for them
 
 The old items of a new member fall into parts: those of the member itself at all bands, and those of each of its transitions at its own
@@ -25,7 +14,6 @@ rooms of the demands; a member whose closed room lies in its named neighbourhood
 before the ceiling, with the controls of a member put in, keeps its growth extension.
 Source: `03-separation.tex:91–112,132–147,1107–1115`; `04-calculus.tex:46–77,356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -146,8 +134,5 @@ theorem symbols_in {Pt : Finset (OldItem m q) × List (Bool × Fin m)} (hP : Pt 
     (part_in symbols C clean e equation ctx symbolSet β O free band Wi d room hP ctx)
 
 end Parts
-
-#print axioms DemandKept.room_in
-#print axioms symbols_in
 
 end Hilbert16.CleanRoom.Series

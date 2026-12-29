@@ -1,18 +1,11 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.CleanRoom.Calculus.PreparedCapNativeFormula
-import Hilbert16.CleanRoom.Calculus.PreparedCappedNodeDisk
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.PreparedExponentialDisk
 import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerDisk
 import Hilbert16.CleanRoom.Calculus.PreparedNativeBackgroundDisk
 import Hilbert16.CleanRoom.Calculus.PreparedNativeDependentDisk
+import Hilbert16.CleanRoom.Calculus.PreparedCappedNodeDisk
+import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerDisk
 /-! # One step in the complex estimates of the native flag -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -269,7 +262,5 @@ theorem nativeNodeDisk_step (F : FlagSignature m k) {width M C : ℝ}
     have const : rowConstant (i, c) ≤ C' :=
       constPay (Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨(i,c), Finset.mem_univ _, rfl⟩)))
     exact bound.trans (mul_le_mul_of_nonneg_right const (zero_le_one.trans (one _)))
-
-#print axioms nativeNodeDisk_step
 
 end Hilbert16.CleanRoom

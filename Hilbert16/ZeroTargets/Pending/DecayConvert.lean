@@ -32,6 +32,4 @@ theorem decay_of_detBound {f : ℝ → ℂ} {S₀ Pp : ℝ → ℝ} {start M N :
     _ ≤ M * Real.exp (-N * Pp u) :=
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr e1) hM
 
-#print axioms decay_of_detBound
-
 end Hilbert16.ZeroTargets

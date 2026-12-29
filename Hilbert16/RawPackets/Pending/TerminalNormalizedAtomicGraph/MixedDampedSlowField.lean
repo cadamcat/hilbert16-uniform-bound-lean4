@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowHolomorphic
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteProfiles
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalModels.HolomorphicStableRoom
-import Hilbert16.TerminalModels.StableRealField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedSlowHolomorphic
 /-! # A stable forcing room about the actual bounded mixed length -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -37,13 +30,6 @@ def MixedDampedSlowField.spec {S : MixedSpec} {center : Space (mixedDampedParame
   timeSlack := b.radius
   timeSlack_positive := b.radius_positive
   larger_room := b.larger_room
-
-theorem MixedDampedSlowField.realValue {S : MixedSpec} {center : Space (mixedDampedParameterCount S)}
-    (b : MixedDampedSlowField S center) (x : Space (2 + mixedDampedParameterCount S))
-    (hx : complexify x ∈ b.field.domain) :
-    b.field.realValue x = mixedDampedLength S x * S.field.realValue (mixedDampedSourceArgument Real.exp S x) := by
-  change (b.field.value (complexify x)).re = _
-  rw [b.value, mixedDampedSlowForcing_real S x (b.source_domain hx), Complex.ofReal_re]
 
 /-- Every actual nonzero limiting amplitude is retained in the slow
 tuple. At a finite nonnegative length, its whole compact time interval

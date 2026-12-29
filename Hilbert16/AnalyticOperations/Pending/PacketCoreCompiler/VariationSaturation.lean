@@ -1,13 +1,5 @@
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.BackgroundVariation
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RealScaleVariation
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.VariationHeights
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.FlagSequences.BackgroundTail
-import Hilbert16.FlagSequences.FreeBackgroundCut
 /-! # Saturation under exact changes of bounded backgrounds -/
 
 noncomputable section

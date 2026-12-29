@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TagValue
 import Hilbert16.ImplicitRoots.Defects
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # Evaluations at one tag
 
 A lifted function is evaluated along an input at one tag wherever the input meets the domain of a representative
@@ -14,7 +8,6 @@ test whose inputs meet, in every room, representatives of the backgrounds and lo
 band, with the values of the determinations of its geometry there, has a flag evaluation of the core.
 Source: `04-calculus.tex:90–109,141–158,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,10 +74,6 @@ def flagEvaluation_of_tags (C : PacketCore Tag F n b) (T : PacketTest F n b R) (
   logarithm_identity sign j l z hz := lid sign j l z hz
   cutoffDomain _ := ∅
   cutoff c := emptyEvaluation (C.cutoff c) (τ true C.firstBand) T.input
-
-theorem flagEvaluation_of_tags_lift (C : PacketCore Tag F n b) (T : PacketTest F n b R) (τ : Bool → Fin m → Tag)
-    (root : τ true C.firstBand = τ false C.firstBand) bcover lcover bid lid :
-    (flagEvaluation_of_tags C T τ root bcover lcover bid lid).lift = τ := rfl
 
 end Flag
 

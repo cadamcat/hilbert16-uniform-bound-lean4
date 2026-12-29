@@ -1,13 +1,8 @@
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.MetricSpace.Thickening
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 /-! # Uniform background differences near a compact chart range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -41,7 +36,5 @@ theorem chartBackground_lipschitz_near_compact
     (fun z hz => (analytic z (thickeningInside (ballInside hz))).differentiableAt)
     (fun z hz => (derivativeBound z (ballInside hz)).trans (le_max_left _ _))
     (mem_closedBall_self positive.le) yBall
-
-#print axioms chartBackground_lipschitz_near_compact
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

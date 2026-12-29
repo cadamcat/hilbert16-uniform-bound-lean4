@@ -1,13 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.StateSeams
+import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
 /-!
 # Seam cutoffs from a slope bound and a smooth width
 
@@ -827,4 +820,3 @@ theorem exists_state_seams_of_inputs (S : PacketPathState C) (p : Fin m)
   }, rfl⟩⟩
 
 end Hilbert16.Separation
-

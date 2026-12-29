@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledBandGeometry
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
+import Hilbert16.CleanRoom.Calculus.ScheduledBandGeometry
 /-! # The common numerical start for a lateral slab
 
 The last reference logarithm is the exponential of the real
@@ -12,7 +8,6 @@ dominates this clock, and all rooms lie in the unit strip.
 Source: `02-flags.tex:409–419,581–634`,
 `03-separation.tex:91–112,1355–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -86,8 +81,5 @@ theorem decay (time : BandClock T w.re start) (room : w ∈ (T.geometry.room s j
   exact (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (time.real_le_log room)) pos).trans bound
 
 end BandClock
-
-#print axioms bandClockThreshold
-#print axioms BandClock.decay
 
 end Hilbert16.CleanRoom.Route

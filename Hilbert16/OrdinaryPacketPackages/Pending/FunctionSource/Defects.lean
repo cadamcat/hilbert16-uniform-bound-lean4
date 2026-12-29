@@ -1,20 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
 import Hilbert16.Blueprint.FlagCalculus.SourceDefects
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Atlas
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.PacketCalculus.CoveredSourceDomain
-import Hilbert16.PacketCalculus.TriangularAnalytic
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.SourceDefects
+import Hilbert16.PacketCalculus.CoveredSourceDomain
 /-! # Vanishing source defects of ordinary function raws -/
 
 noncomputable section
@@ -37,20 +26,6 @@ theorem Input.raw_analytic (A : Input n b) (P : RealPacketField Tag F n b)
     exact A.liftedValue_analytic.mono inter_subset_right
   · simp only [if_neg hα]
     exact analyticOnNhd_const
-
-/-- Independent and path defects of every fixed raw jet vanish on every full
-band room covered by its evaluation. Holomorphic composition adds no source
-error.
-Source: 04-calculus.tex:101–127,623–652. -/
-theorem Input.raw_defect_zero (A : Input n b) (P : RealPacketField Tag F n b)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    {s : Bool} {α : PacketLabel m} {D : Set ℂ}
-    (E : LiftedEvaluation (A.raw P s α) D T.input) (sign : Bool) (j : Fin m)
-    (hdom : (T.geometry.room sign j).domain ⊆ D)
-    (word : List (ComplexDerivativeSlot (n + k))) (dir : DefectDirection (n + k))
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign j).domain) : liftedDefect E word dir z = 0 :=
-  PacketCalculus.LiftedEvaluation.analyticSourceDefect_zero E (A.raw_analytic P s α)
-    sign j hdom word dir hz
 
 /-- Every requested main raw has the empty source decomposition on its
 covered region. Use the actual open domain for the path derivative.

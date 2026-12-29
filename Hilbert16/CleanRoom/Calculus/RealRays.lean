@@ -1,42 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameReads
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
 import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.StripHardConstants
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawOperationPlans
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ColumnJets
+import Hilbert16.CleanRoom.Calculus.RootChartServed
+import Hilbert16.CleanRoom.Calculus.CombinedOldOperands
+import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
+import Hilbert16.CleanRoom.RawSolve
 /-! # The frame of a chart at far real points
 
 A chart which serves its frame at trials with matching background jets also serves it along the real
@@ -46,7 +15,6 @@ family.
 Source: `04-calculus.tex:46–77,95–127,223–241,663–694,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -118,11 +86,6 @@ def RealRays.weaken {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} 
   levels late common := by
     obtain ⟨late', common', pays⟩ := S.levels late common
     exact ⟨late', common', fun a ready => pays (RealPoint.weaken less a) ready⟩
-
-theorem RealRays.weaken_test {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b₁ R₁ ι} {O : StripTests n b ι} {far far' : RateThreshold m}
-    (S : RealRays C mark W A O far gap) (less : ∀ e ∈ far.comparisons, e ∈ far'.comparisons)
-    (a : RealPoint C A O far' gap) : (S.weaken less).actual.test a = S.actual.test (RealPoint.weaken less a) := rfl
 
 /-- The real point of a served ray lies in the first band of both signs. -/
 theorem RealRays.usable {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {W : PacketRequest m n k b}
@@ -199,55 +162,6 @@ theorem RoomRays.chartCarries {mark : (ℂ → Fin k → ℂ) → Bool → Fin m
       ((a.cut.trans (S.started a)).trans_eq (S.actual.test a).geometry_backstep),
     fun a => (S.side_power a).le, S.references, S.taylor⟩
 
-/-- A chart which serves its frame at a given power, with bounded real background jets, serves every request along
-far real rays, with the starts of the served tests at the lower ends of the points; the served families are carried by
-the chart at that power. Source: `04-calculus.tex:46–77,95–127,223–241,663–694,795–855`. -/
-theorem ServesFrame.startingRays {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    (large : 2 < power) (serve : ServesFrame C mark order power) (slow : SlowBackgrounds C)
-    (anchors : PacketRegimeWitness C₀) (T : ℕ) (W : PacketRequest m n k b) (jet : W.jetOrder ≤ T)
-    (taylor : W.taylorOrder ≤ T) (below : ∀ j, W.maximumJoinEpsilon j ≤ serve.ceiling T j) :
-    ∃ (near : Set (ComplexSpace n)) (jets : ℕ) (gap : ℝ), RealNeighbourhood C near ∧ 0 ≤ gap ∧
-      ∀ {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {ι : Type}
-        (A : ControlledPacketTests F b₁ R₁ ι),
-        jets ≤ R₁.jetOrder → jets ≤ R₁.taylorOrder → R₁.backstep < W.backstep →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep)) →
-        ∀ (O : StripTests n b ι) (box : Set (ComplexSpace n)), IsCompact box → box ⊆ near →
-          box ⊆ W.ordinary.larger → (∀ i, MapsTo (O.value i) (interpolationStrip O.width) box) →
-          O.SlowAfter O.start →
-          ∃ far : RateThreshold m, CommonFar A far ∧ ∃ S : RealRays C mark W A O far gap,
-            ChartCarries C power S.actual ∧ S.Starts := by
-  obtain ⟨near₁, jets₁, opened, inside, families⟩ := (serve.at T W jet taylor below).startsWith
-  obtain ⟨near₂, jets₂, N, slowly⟩ := slow order
-  have N' : RealNeighbourhood C (near₁ ∩ near₂) :=
-    ⟨opened.inter N.opened, ⟨inside, N.contains⟩, fun x hx => N.real x hx.2⟩
-  obtain ⟨jets, gap, gap0, rays⟩ := roomRays_of_orders N' (families.mono inter_subset_left)
-    (SlowBackgroundsIn.mono (near := near₂) ⟨jets₂, slowly⟩ inter_subset_right) large anchors
-  refine ⟨near₁ ∩ near₂, jets, gap, N', gap0, ?_⟩
-  intro n₁ b₁ R₁ ι A jetOrder taylorOrder shorter explicit O box compact fit within range flat
-  obtain ⟨far, common, S, starts⟩ := rays A jetOrder taylorOrder shorter explicit O box compact fit within range flat
-  exact ⟨far, common, S.toRealRays, S.chartCarries fun i => (explicit i).rulesTo, starts⟩
-
-/-- A chart which serves its frame at a given power, with bounded real background jets, serves every request along
-far real rays; the served families are carried by the chart at that power.
-Source: `04-calculus.tex:46–77,95–127,223–241,663–694,795–855`. -/
-theorem ServesFrame.realRays {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    (large : 2 < power) (serve : ServesFrame C mark order power) (slow : SlowBackgrounds C)
-    (anchors : PacketRegimeWitness C₀) (T : ℕ) (W : PacketRequest m n k b) (jet : W.jetOrder ≤ T)
-    (taylor : W.taylorOrder ≤ T) (below : ∀ j, W.maximumJoinEpsilon j ≤ serve.ceiling T j) :
-    ∃ (near : Set (ComplexSpace n)) (jets : ℕ) (gap : ℝ), RealNeighbourhood C near ∧ 0 ≤ gap ∧
-      ∀ {n₁ : ℕ} {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {ι : Type}
-        (A : ControlledPacketTests F b₁ R₁ ι),
-        jets ≤ R₁.jetOrder → jets ≤ R₁.taylorOrder → R₁.backstep < W.backstep →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R₁.backstep)) →
-        ∀ (O : StripTests n b ι) (box : Set (ComplexSpace n)), IsCompact box → box ⊆ near →
-          box ⊆ W.ordinary.larger → (∀ i, MapsTo (O.value i) (interpolationStrip O.width) box) →
-          O.SlowAfter O.start →
-          ∃ far : RateThreshold m, CommonFar A far ∧ ∃ S : RealRays C mark W A O far gap, ChartCarries C power S.actual := by
-  obtain ⟨near, jets, gap, N, gap0, rays⟩ := ServesFrame.startingRays large serve slow anchors T W jet taylor below
-  refine ⟨near, jets, gap, N, gap0, fun A jetOrder taylorOrder shorter explicit O box compact fit within range flat => ?_⟩
-  obtain ⟨far, common, S, carried, -⟩ := rays A jetOrder taylorOrder shorter explicit O box compact fit within range flat
-  exact ⟨far, common, S, carried⟩
-
 /-- A served chart with one neighbourhood for every request carries the served families over the real rays of every
 family with strips in that neighbourhood, with the starts of the served tests at the lower ends of the points; the
 served families are carried by the chart.
@@ -270,46 +184,6 @@ theorem JointGrowth.RoomService.realRays {V : ServedChart C} {near : Set (Comple
   intro n₁ b₁ R₁ ι A jetOrder taylorOrder shorter explicit O box compact fit within range flat
   obtain ⟨far, common, S, starts⟩ := rays A jetOrder taylorOrder shorter explicit O box compact fit within range flat
   exact ⟨far, common, S.toRealRays, S.chartCarries fun i => (explicit i).rulesTo, starts⟩
-
-/-- The retained packets are read together at the far real points.
-Source: `04-calculus.tex:46–77,223–241,588–605,663–694`. -/
-def RealRays.listSeed {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b₁ R₁ ι} {O : StripTests n b ι} {far : RateThreshold m}
-    (S : RealRays C mark W A O far gap) (X : Fin s → FrameAtom C) (e : Fin s) (a : RealPoint C A O far gap) :
-    PacketFlagEvaluation (X e).core (S.actual.test a) :=
-  Seed.onFrame (X e).background_frame (X e).logarithm_frame (S.seed a) ((S.seed a).lift true C.firstBand)
-
-/-- One joint response at the far real points of the strip tests over a family.
-Source: `04-calculus.tex:46–77,223–241,588–605,663–694`. -/
-theorem RealRays.jointReads {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {R : PacketRequest m n k b}
-    {X : Fin s → FrameAtom C} {D : DatumFamily X} (receipts : ∀ e, DatumReceipts (D e))
-    (Q : RequestSelection D R) {A : ControlledPacketTests F b₁ R₁ ι} {O : StripTests n b ι} {far : RateThreshold m}
-    (S : RealRays C mark Q.working A O far gap)
-    (admission : ∀ e, (D e).Admits (Q.requests e) (S.actual.weaken (Q.fits e) (Q.order e))) :
-    ∃ late late' : RateThreshold m, CommonFar S.actual late ∧ CommonFar A late' ∧
-      JointResponse S.actual X (S.listSeed X) late R (datumGrowth D) ∧
-      ∀ a, late'.Ready (A.test a.member).path a.time → ForwardTarget S.actual late a (a.time : ℂ) := by
-  classical
-  have covers (e : Fin s) : (S.actual.weaken (Q.fits e) (Q.order e)).Covers
-      ((D e).plan (Q.requests e)).comparisons :=
-    (receipts e).2.2.2.2.covers (Q.requests e) _
-  obtain ⟨late, commonLate, response⟩ := Q.respond _ S.actual covers
-    (fun e => admitted D Q.fits Q.order S.actual (S.listSeed X) e (admission e))
-    (S.listSeed X)
-    (fun _ _ _ _ _ => rfl) (fun _ _ _ _ _ _ => rfl) S.actual.cap_control S.taylor
-  have ownCommon : CommonFar S.actual ⟨S.actual.threshold.comparisons.filter
-      (fun e => decide (RateGapExpression e.1))⟩ :=
-    fun e he => of_decide_eq_true (List.mem_filter.mp he).2
-  obtain ⟨late', commonLate', pays⟩ := S.levels _ (commonLate.append ownCommon)
-  refine ⟨late, late', commonLate, commonLate', response, fun a ready => ?_⟩
-  obtain ⟨here, own⟩ := (RateThreshold.ready_append late _).mp (pays a ready)
-  refine ⟨?_, ?_, ?_⟩
-  · rw [Complex.ofReal_re]
-    exact (S.actual.test a).geometry_backstep.symm.le.trans (S.before a).le
-  · rw [Complex.ofReal_re]
-    exact fun e he shape => own e (List.mem_filter.mpr ⟨he, decide_eq_true shape⟩)
-  · rw [Complex.ofReal_re]
-    exact here
 
 /-- The served family on the rays is slow on its whole forward range when the strips are slow after starts at most
 their own. Source: `04-calculus.tex:46–57,660–664,735–760`. -/
@@ -338,14 +212,5 @@ theorem RealRays.explicitAll {mark : (ℂ → Fin k → ℂ) → Bool → Fin m 
     ((S.marks a).trans (explicit a.member).free_marks) (S.path_start a) (A.test a.member).path_backstep).mono ?_
   rw [← (S.actual.test a).geometry_backstep]
   exact a.cut.trans (S.started a)
-
-#print axioms ChartFrameServed.realRays
-#print axioms RoomRays.chartCarries
-#print axioms ServesFrame.startingRays
-#print axioms ServesFrame.realRays
-#print axioms JointGrowth.RoomService.realRays
-#print axioms RealRays.jointReads
-#print axioms RealRays.slowForward
-#print axioms RealRays.explicitAll
 
 end Hilbert16.CleanRoom

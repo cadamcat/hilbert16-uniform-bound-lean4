@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.TerminalModels.TriangularGraph
 import Hilbert16.TerminalModels.VectorTriangularGraphStatement
 /-! # Regular scalar-to-vector triangular analytic graphs -/
 
@@ -165,7 +162,5 @@ theorem vector_triangular_graph_proof : vectorTriangularGraphClaim := by
       change y 0 = branch x 0
       rwa [hbranch0]
     · intro i; simpa only [branch, Fin.append_right] using h1 i
-
-#print axioms vector_triangular_graph_proof
 
 end Hilbert16.TerminalModels

@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.OwningSymbols.Working
 import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OwningSymbols.WordsItemsKept
 /-!
 # Quantitative packet tails on a finite demand
 
@@ -197,26 +175,6 @@ structure TailBoundsOn (S : PacketRequest m n k b) (V : PacketAtlas Tag F n b)
   transition : ∀ t ∈ S.transitions,
     TailTransitionOn S V A E L t transitionThreshold transitionConstant
 
-/-- The individual estimates and simultaneous safe columns of a finite
-collection are for the same tail evaluations.
-Source: 03-separation.tex:91–112,149–172; 04-calculus.tex:46–77,101–104,291–312. -/
-structure JointTailBoundsOn (S : PacketRequest m n k b)
-    {C : PacketCore Tag F n b} {ι : Type}
-    (A : ControlledPacketTests F b S ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (B : DifferentiatedPacketBounds A E)
-    {σ : Type} [Finite σ] (demand : σ → PacketRequest m n k b) (V : σ → PacketAtlas Tag F n b)
-    (L : ∀ t i, TailEvalOn (demand t) (V t) (E i)) extends JointTailSafeColumnsOn S A E demand V L where
-  tail : ∀ t, TailBoundsOn (demand t) (V t) A E B (L t)
-
-/-- A demand of a tail under the prefix `π` of band `p`: labels at or beyond band `p`,
-transitions at or beyond band `p` with a zero coordinate wherever `π` has one. Products
-of tails under nonnegative prefixes keep it, and at the zero prefix it is `TailRequest p`.
-Source: 04-calculus.tex:101–127,245–313,356–390. -/
-def ZeroPrefixTailRequest (p : Fin m) (π : Space p.val) (R : PacketRequest m n k b) : Prop :=
-  (∀ sign α, (sign, α) ∈ R.labels → p.val ≤ α.1.val) ∧
-    (∀ t ∈ R.transitions, p ≤ t.band ∧
-      ∀ (l : Fin t.band.val) (h : l.val < p.val), π ⟨l.val, h⟩ = 0 → t.prefixValues l = 0)
-
 end Hilbert16.OwningSymbols
 
 /-! Restrictions and conversions of the shared tail records. -/
@@ -263,10 +221,6 @@ theorem PacketTest.mainDemandAt_onTail {R S L : PacketRequest m n k b}
   rcases hd with ⟨l, p, e, hl, hm⟩ | ⟨v, hv, hb, hs, he, ho, hm⟩
   · exact Or.inl ⟨l, p, e, hl, same _ _ _ hm⟩
   · exact Or.inr ⟨v, hv, hb, hs, he, ho, same _ _ _ hm⟩
-
-theorem PrefixTailRequest.toZero {p : Fin m} {π : Space p.val} {R : PacketRequest m n k b}
-    (h : PrefixTailRequest p π R) : Hilbert16.OwningSymbols.ZeroPrefixTailRequest p π R :=
-  ⟨h.1, fun t ht => ⟨(h.2 t ht).1, fun l hl hz => ((h.2 t ht).2 l hl).trans hz⟩⟩
 
 /-- A smaller demand uses a subset of the labels and uses and a shorter or equal
 backward interval. Source: 03-separation.tex:91–112,1380–1392 and 04-calculus.tex:34–77. -/
@@ -318,10 +272,6 @@ open Hilbert16.Blueprint
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
-theorem ZeroPrefixTailRequest.toTailRequest {p : Fin m} {R : PacketRequest m n k b}
-    (h : ZeroPrefixTailRequest p 0 R) : TailRequest p R :=
-  ⟨h.1, fun t ht => ⟨(h.2 t ht).1, fun l hl => (h.2 t ht).2 l hl rfl⟩⟩
-
 theorem TailRequest.toPrefix {p : Fin m} {R : PacketRequest m n k b} (h : TailRequest p R) :
     PrefixTailRequest p 0 R :=
   ⟨fun sign α hα => (h.1 sign α hα), fun t ht => ⟨(h.2 t ht).1, fun l hl => (h.2 t ht).2 l hl⟩⟩
@@ -358,10 +308,6 @@ theorem tailRequested_heldDemandsKept (p : Fin m) (π : Space p.val)
     · exact Finset.mem_union_right _ root
   · intro j hj t mem before fresh
     exact Finset.mem_union_left _ (kept.2.transitions j hj t mem before fresh)
-
-/-- At the zero prefix the requested part is the shared requested tail request. -/
-theorem tailRequested_zero (p : Fin m) (R : PacketRequest m n k b) :
-    tailRequested p 0 R = requestedTailRequest p R := rfl
 
 /-- A quantitative tail of the band function `root` at the label `⟨p, π⟩`:
 a fixed atlas whose raw there is `root`, whose exponents carry the prefix `π`

@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialMatchedShiftedSideAlignment
-import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
-import Hilbert16.ChartRoomContinuation.InitialShiftedSideComparison
-import Hilbert16.ChartRoomContinuation.SampleLogarithms
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
+import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
+import Hilbert16.ChartRoomContinuation.SampleLogarithms
+import Hilbert16.FlagContours.Trig
+import Hilbert16.ChartRoomContinuation.InitialShiftedSideComparison
 /-! # The matched original side for retained barrier parameters -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -107,8 +95,5 @@ theorem initialMatchedChart_oldSide_le_shifted_side_same_power
   change ((D sign j).barrier j S.w S.K v).re <
     ((D sign j).barrier j S.w S.K (atHeight sign u r)).re at h
   linarith only [h, nonnegative, root]
-
-#print axioms initialMatchedChart_barrier_eq
-#print axioms initialMatchedChart_oldSide_le_shifted_side_same_power
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

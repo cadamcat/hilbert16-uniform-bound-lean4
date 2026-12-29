@@ -34,6 +34,4 @@ theorem diagonal_word_inverse_bound (r : Fin n → ℚ) (lam : ℚ) :
   rw [diagonalWordWeight_eq]
   exact hbound (wordMultiplicity k)
 
-#print axioms diagonal_word_inverse_bound
-
 end Hilbert16.TerminalModels

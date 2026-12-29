@@ -1,27 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.Single
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.DampedMixed.Kernel
 import Hilbert16.BoxKernels.FramedSimpleRootRegionClockAtClock
 import Hilbert16.BoxKernels.NozeroSplit
 import Hilbert16.BoxKernels.SimpleNonzero.Catalog
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormExists
-import Hilbert16.BoxKernels.SimpleZero.MixExplicit
 import Hilbert16.BoxKernels.SimpleZero.Skeleton
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
 /-!
 # Terminal catalogs for framed boxes
 
@@ -150,6 +136,3 @@ theorem terminal_box_kernels_proof (F : TerminalAnalyticFrame) :
     · exact hnonzero d a A P ε hε hlen N hprof hfactor hclock hsimple hpow hamp hchart
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.BoxKernels.terminal_box_simple_clock_ready
-#print axioms Hilbert16.Blueprint.Packages.terminal_box_kernels_proof

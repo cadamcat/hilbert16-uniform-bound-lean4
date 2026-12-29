@@ -1,12 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.BelowGoodRatios
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
+import Hilbert16.PackageProofs.HolomorphicProxies.Top.BelowGoodRatios
 /-!
 # Uniform later tails below good
 

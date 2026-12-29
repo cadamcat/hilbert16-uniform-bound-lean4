@@ -1,13 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.HeightOptimization
 /-!
 The bounded-slope source ratio permits a weight proportional to exp(g)/g',
@@ -144,9 +134,3 @@ theorem exists_large_central_weighted_bound (B : CoupledProxyFamily G)
         (by linarith [L.commonStart_backstep i, growth.backstep_pos hp, (A.test i).geometry_backstep])
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.precedingGapSpeed_pos_of_proxy_mem
-#print axioms Hilbert16.Separation.leftProxyHeights_le_reference_scale
-#print axioms Hilbert16.Separation.exists_bounded_fringe_weighted_bound
-#print axioms Hilbert16.Separation.exists_bounded_central_weighted_bound
-#print axioms Hilbert16.Separation.exists_large_central_weighted_bound

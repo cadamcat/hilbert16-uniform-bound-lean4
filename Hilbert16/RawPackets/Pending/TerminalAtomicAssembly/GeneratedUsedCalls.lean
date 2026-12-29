@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.GeneratedExpressions
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Original primitive calls in generated differential expressions -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.TerminalAtomicAssembly
 open Hilbert16.Blueprint Hilbert16.TerminalRecords
@@ -126,18 +119,5 @@ theorem generated_expressions_used_calls_subset {a n m extra : ℕ} {S : OpenSys
       compiled_generated_used_calls_subset E G (sourceEquation G i)
   · simpa only [generatedExpressions, Fin.addCases_right] using
       compiled_generated_used_calls_subset E G (sourceMargin G i)
-
-/-- The original total-zero sequence supplies independent admission for
-every call occurring in a generated residual or margin.
-Source: 11-counting.tex:704–750. -/
-theorem generated_used_call_admission {a n m extra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
-    (sequence : ℕ → Space (a+n+extra)) (hzero : ∀ q, sequence q ∈ G.zeros) :
-    ∀ i j, j ∈ (generatedExpressions E G i).usedCalls →
-      j ∈ E.usedCalls ∧ ∀ q,
-        (E.call j).arguments (S.original extra (sequence q)) ∈ (E.call j).primitive.kernel.domain := by
-  intro i j hj
-  have original := generated_expressions_used_calls_subset E G i hj
-  exact ⟨original, kernelArgumentRegular_proof E G sequence hzero j original⟩
 
 end Hilbert16.RawPackets.TerminalAtomicAssembly

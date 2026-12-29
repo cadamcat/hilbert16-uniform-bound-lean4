@@ -1,8 +1,5 @@
-import Hilbert16.ScalarSubdivision.ComplexProductBounds
-import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
 import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
-import Hilbert16.ScalarSubdivision.PolynomialCoefficientScale
-import Hilbert16.ScalarSubdivision.ReciprocalCorrections
+import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
 /-! # Uniform upper bounds on normalized rational fields -/
 
 noncomputable section
@@ -58,8 +55,5 @@ theorem normalized_rational_upper_bound : NormalizedRationalUpperBoundStatement 
   rw [div_eq_mul_inv, norm_mul]
   exact mul_le_mul (normalized_polynomial_eval_bound M P R hdegree hscale z hz) hrec
     (norm_nonneg _) (by positivity)
-
-#print axioms normalized_polynomial_eval_bound
-#print axioms normalized_rational_upper_bound
 
 end Hilbert16.ScalarSubdivision

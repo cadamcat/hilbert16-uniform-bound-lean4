@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LoweredFamily
 /-! # A disjoint union of two controlled families
 Source: 04-calculus.tex:46–77,745–786.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -161,7 +154,5 @@ def sumControlledFamilies (A : ControlledPacketTests F b R ι) (B : ControlledPa
       exact ⟨fun p p0 pM => (jets p p0 pM).trans (le_max_right _ _),
         fun q p qM p0 pq => (compare q p qM p0 pq).trans
           (mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_nonneg (abs_nonneg _) _))⟩
-
-#print axioms sumControlledFamilies
 
 end Hilbert16.CleanRoom

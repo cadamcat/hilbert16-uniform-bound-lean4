@@ -1,35 +1,5 @@
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralDomainConnected
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralDomainMono
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.GeomProfileCongr
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBCompositionCoefficient
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBDriftProduct
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldTaylor
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBFieldValue
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveResidualCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.TransformConstantZero
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 /-! # Independence of the residual coefficients from the frozen inner modulus -/
 
 noncomputable section
@@ -86,73 +56,6 @@ private theorem graphCongr_domain_ne_zero (G : AdditiveLateralGeometry) (upper :
   · rw [Metric.mem_ball, dist_zero_left, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos (show (0 : ℝ) < G.factor * R by linarith)] at hB
     linarith [G.vertexRadius_small]
-
-/-- The vertex where the graph vanishes lies in the extended lateral domain. -/
-private theorem graphCongr_vertex_mem (G : AdditiveLateralGeometry) (sgn : ℝ) (upper : Bool)
-    (q R : ℝ) :
-    ((if sgn = -1 then -(G.factor * R) else G.factor * R : ℝ) : ℂ) ∈ G.domain upper q R := by
-  unfold AdditiveLateralGeometry.domain additiveExtendedPolygon
-  split_ifs
-  · rw [Complex.ofReal_neg]
-    exact Or.inl (Or.inr (Metric.mem_ball_self G.vertexRadius_positive))
-  · exact Or.inr (Metric.mem_ball_self G.vertexRadius_positive)
-
-
-/-- Coefficients of a finite fast polynomial: the given array at total degree
-at most the cutoff, zero above it. -/
-private theorem finiteFastPolynomial_coeff_aux {n : ℕ} (N : ℕ) (c : (Fin n → ℕ) → ℂ)
-    (m : Fin n →₀ ℕ) :
-    (finiteFastPolynomial N c).coeff m = if (∑ i, m i) ≤ N then c (fun i => m i) else 0 := by
-  classical
-  let Sf : Finset (Fin n → Fin (N + 1)) :=
-    (Finset.univ : Finset (Fin n → Fin (N + 1))).filter
-      (fun μ => (∑ i, (μ i).val) ≤ N)
-  let e (μ : Fin n → Fin (N + 1)) : Fin n →₀ ℕ :=
-    Finsupp.equivFunOnFinite.symm (fun i => (μ i).val)
-  change (∑ μ ∈ Sf, MvPolynomial.monomial (e μ) (c (fun i => (μ i).val))).coeff m = _
-  rw [MvPolynomial.coeff_sum]
-  simp only [MvPolynomial.coeff_monomial]
-  by_cases hN : (∑ i, m i) ≤ N
-  · rw [ite_eq_left hN]
-    have hmcoord (i : Fin n) : m i ≤ N := by
-      calc
-        m i ≤ ∑ j : Fin n, m j :=
-          Finset.single_le_sum (fun j _ => Nat.zero_le (m j)) (Finset.mem_univ i)
-        _ ≤ N := hN
-    let μm : Fin n → Fin (N + 1) := fun i => ⟨m i, Nat.lt_succ_of_le (hmcoord i)⟩
-    have hmem : μm ∈ Sf := by
-      simp only [Sf, Finset.mem_filter, Finset.mem_univ, true_and]
-      simpa [μm] using hN
-    have hexp : e μm = m := by
-      ext i
-      simp [e, μm, Finsupp.equivFunOnFinite]
-    have huniq {μ : Fin n → Fin (N + 1)} (he : e μ = m) : μ = μm := by
-      funext i
-      apply Fin.ext
-      have hi := congrFun (congrArg Finsupp.equivFunOnFinite he) i
-      simpa [e, Finsupp.equivFunOnFinite, μm] using hi
-    rw [Finset.sum_eq_single μm]
-    · simp [hexp, μm]
-    · intro μ hμ hne
-      have hnot : e μ ≠ m := fun he => hne (huniq he)
-      simp [hnot]
-    · intro hnot
-      exact (hnot hmem).elim
-  · rw [ite_eq_right hN]
-    apply Finset.sum_eq_zero
-    intro μ hμ
-    have hμN : (∑ i, (μ i).val) ≤ N := by
-      simpa [Sf] using hμ
-    have hnot : e μ ≠ m := by
-      intro he
-      have hcoord (i : Fin n) : (μ i).val = m i := by
-        have hi := congrFun (congrArg Finsupp.equivFunOnFinite he) i
-        simpa [e, Finsupp.equivFunOnFinite] using hi
-      have hsum : (∑ i : Fin n, (μ i).val) = ∑ i, m i :=
-        Finset.sum_congr rfl (fun i _ => hcoord i)
-      rw [hsum] at hμN
-      exact hN hμN
-    simp [hnot]
 
 /-- The variable map that keeps the first `n` variables and substitutes `T`
 for the last variable. -/
@@ -272,7 +175,6 @@ private theorem eval₂_lastSubst_coeff_congr_aux {n : ℕ} (F : MvPolynomial (F
   refine Finset.sum_congr rfl (fun ν hν => ?_)
   rw [eval₂_lastSubst_monomial_aux T, eval₂_lastSubst_monomial_aux T']
   exact coeff_monomial_lastSubst_agree T T' N m ν (F.coeff ν) (hpure ν) hT hm
-
 
 /- A derivative in the last coordinate, at a point of an open set where the function vanishes
 whenever the earlier coordinates are zero, is zero: the affine line in that direction preserves
@@ -707,7 +609,6 @@ private theorem residual_vertex_neg (G : AdditiveLateralGeometry) (upper : Bool)
   rw [Complex.ofReal_neg]
   exact Or.inl (Or.inr (Metric.mem_ball_self G.vertexRadius_positive))
 
-
 /-- One step of the induction on the total fast degree: if the two residual families agree in
 all smaller fast degrees (transform and drift), then they agree in degree `μ`, at every inner
 clock of the larger modulus and every state in the disk. Balanced `μ`: the transforms vanish and
@@ -937,6 +838,5 @@ theorem residual_moduli_congr {S : AdditiveBSpec} (T : AdditiveBResidualTransfor
           (fun ν' hν' => ih ν' (by omega))
   intro ζ hζ
   exact hcore (additiveFastDegree μ + 1) μ (Nat.lt_succ_self _) ζ hζ u hu
-
 
 end Hilbert16.AdditiveB

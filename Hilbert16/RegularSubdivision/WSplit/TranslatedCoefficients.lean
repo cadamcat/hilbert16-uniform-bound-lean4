@@ -1,18 +1,7 @@
 import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
 import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRescaling
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.RegularPoles
 import Hilbert16.ScalarSubdivision.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.DefinableRescaling
 /-! # Definable translated numerators with the exact center correction -/
 
 noncomputable section
@@ -57,8 +46,5 @@ theorem ClockBandCenter.translatedNumerator_definable_w {a : ℕ} (C : ClockBand
     (by
       simpa using globallySubanalytic_polynomialGraphOn C.base_definable
         (MvPolynomial.X (Fin.last a))) C.derivative_definable σ
-
-#print axioms translatedNumerator_fibers_definable_w
-#print axioms ClockBandCenter.translatedNumerator_definable_w
 
 end Hilbert16.ScalarSubdivision

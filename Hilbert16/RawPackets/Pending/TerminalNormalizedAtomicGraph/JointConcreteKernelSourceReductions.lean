@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
 import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.RawPackets.FiniteConcreteKernelRefinement
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelBoundarySubsequence
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferProjection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalClockSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalCoordinateDivergence
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalNonclockSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalRatioSelection
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteHereditaryReduction
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
-set_option autoImplicit false
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalCoordinateDivergence
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -103,30 +84,5 @@ theorem terminal_joint_kernel_forward_source_reductions_exists
     initial hinitial R, ?_, libraries, regimes⟩
   change initial ∘ R.subsequence = initial ∘ ν
   rw [hR]
-
-theorem terminal_joint_kernel_concrete_source_reductions_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
-    (sequence : ℕ → Space (a+n+extra)) (hzero : ∀ q, sequence q ∈ G.zeros)
-    (hcorner : ¬ Nonempty (BoundedTerminalJetCorner E G sequence)) :
-    ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      (∀ q, sequence (σ q) ∈ G.zeros) ∧
-      ∃ coordinate : Fin (a+n+extra),
-        Tendsto (fun q => |sequence (σ q) coordinate|) atTop atTop ∧
-        ∀ j ∈ E.usedCalls,
-          ∃ R : KernelBoundaryReduction (E.call j).primitive.kernel
-              (wordsThrough (E.call j).argumentCount (E.primitiveOrder+G.demandOrder))
-              (fun q => (E.call j).arguments (S.original extra (sequence q))),
-            R.subsequence = σ ∧
-            (∀ i, PrimitiveLibraryConcretePlanSources (R.rewriting.call i).primitive.library) ∧
-            ∀ i, Nonempty (TerminalCallSequenceRegime (R.rewriting.call i)
-              (kernelBoundaryGraphSequence R)) := by
-  obtain ⟨σ, hσ, hzero', coordinate, hdiverges, reduction⟩ :=
-    terminal_joint_kernel_forward_source_reductions_exists E G sequence hzero hcorner
-  refine ⟨σ, hσ, hzero', coordinate, hdiverges, fun j hj => ?_⟩
-  obtain ⟨R, hindex, sources, regimes⟩ := reduction j hj
-  exact ⟨R, hindex, fun i => (sources i).concretePlans, regimes⟩
-
-#print axioms terminal_joint_kernel_forward_source_reductions_exists
 
 end Hilbert16.RawPackets

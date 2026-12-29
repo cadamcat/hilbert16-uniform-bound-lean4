@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 /-! # Sources along a weakening of the request
 
 A test weakened to a smaller request with the same backstep keeps its geometry, its path and its
@@ -19,7 +9,6 @@ supported source of an evaluation is one of the weakened evaluation, with the sa
 and constants; a source decomposition of an evaluation is one of the weakened evaluation.
 Source: `03-separation.tex:91–147,174–205`, `04-calculus.tex:34–42,95–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -42,12 +31,6 @@ theorem mainDemandAt_weaken {sign : Bool} {α : PacketLabel m} {z : ℂ}
     ⟨j, p, hα, hl, hz⟩ | ⟨v, hv, hrest⟩
   · exact Or.inl ⟨j, p, hα, h.1 hl, hz⟩
   · exact Or.inr ⟨v, h.2.2.2.1 v hv, hrest⟩
-
-theorem mainLossDemandAt_weaken {sign : Bool} {α : PacketLabel m} {z : ℂ}
-    (hd : (T.weaken h).MainLossDemandAt R sign α z) : T.MainLossDemandAt O sign α z := by
-  rcases hd with hd | ⟨ht, hl⟩
-  · exact Or.inl (mainDemandAt_weaken h hd)
-  · exact Or.inr ⟨ht, h.1 hl⟩
 
 theorem backgroundDemandAt_weaken {l : Fin m} {sign : Bool} {α : PacketLabel m} {z : ℂ}
     (hd : (T.weaken h).BackgroundDemandAt R l sign α z) : T.BackgroundDemandAt O l sign α z := by
@@ -170,9 +153,5 @@ theorem raw_defect_weaken_sum {sign : Bool} {j : Fin m} {H₀ H₁ : RateThresho
   D.exact_sum z hz
 
 end Sources
-
-#print axioms sourceRegion_weaken
-#print axioms decompositionWeaken
-#print axioms raw_defect_weaken_sum
 
 end Hilbert16.CleanRoom.PositiveAnalytic

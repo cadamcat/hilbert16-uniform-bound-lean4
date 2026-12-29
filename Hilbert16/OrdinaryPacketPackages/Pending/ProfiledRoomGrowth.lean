@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Passive.ProfiledValues
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
 /-! # Room growth of profiled ordinary tests -/
 
 noncomputable section

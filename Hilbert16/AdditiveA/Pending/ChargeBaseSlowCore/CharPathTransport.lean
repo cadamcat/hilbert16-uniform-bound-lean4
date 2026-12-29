@@ -1,7 +1,5 @@
-import Hilbert16.AdditiveA.NeighborDefs
-import Hilbert16.AdditiveA.NeighborTransport
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.CharPathDefs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.SegmentLogTransport
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.CharPathDefs
 /-! # Transport along a characteristic path -/
 
 noncomputable section

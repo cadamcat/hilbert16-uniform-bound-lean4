@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ProfileRegularity
 import Hilbert16.TerminalModels.AnnulusCellBin
-import Hilbert16.TerminalModels.AnnulusCharts
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFieldFamily
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusMasterFamily
-import Hilbert16.TerminalModels.AnnulusMasterField
-import Hilbert16.TerminalModels.RpowLipschitz
 /-! # One bin of a pure-time strip
 
 On a bin where the clock lies within a small relative distance above a
@@ -379,7 +357,5 @@ theorem annulus_timeBin_framed {P : ScalarIdentityPiece A} {ε : ℝ} (hε4 : ε
     rw [htaul, h1r]
     field_simp
     ring
-
-#print axioms annulus_timeBin_framed
 
 end Hilbert16.TerminalModels

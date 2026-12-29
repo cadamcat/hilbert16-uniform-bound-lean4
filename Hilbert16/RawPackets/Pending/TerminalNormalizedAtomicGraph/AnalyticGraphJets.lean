@@ -1,11 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PacketDesign.Pending.IndependentJetCongr
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphDerivative
+import Hilbert16.PacketDesign.Pending.IndependentJetCongr
 /-! # Every finite independent derivative on an analytic implicit graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

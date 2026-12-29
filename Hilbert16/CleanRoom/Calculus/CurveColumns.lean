@@ -1,27 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.CurveTrials
 import Hilbert16.CleanRoom.Calculus.RegularColumnsSupply
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.CleanRoom.Calculus.CurveTrials
 /-! # Regular columns of curve paths
 
 The Taylor determination of a path with the free logarithms of a tuned member and a real background whose jets are
 bounded beyond a start has regular columns from that start on, with the constants of the family.
 Source: `02-flags.tex:289–336,338–407,581–697`; `04-calculus.tex:46–77,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,7 +59,5 @@ theorem controlledFamily_curveColumns (anchors : PacketRegimeWitness C)
     late ready (fun u past => curveDetermination_trial one fun l h small =>
       complexBound u past l h (small.trans (Nat.le_succ N)))
     (fun i => curveDetermination_defect one (fun t past l => complexBound t past l (N + 1) le_rfl) i)
-
-#print axioms controlledFamily_curveColumns
 
 end Hilbert16.CleanRoom

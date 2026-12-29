@@ -1,53 +1,20 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularReadLeads
-import Hilbert16.CleanRoom.Calculus.ComparisonFamilySum
-import Hilbert16.CleanRoom.Calculus.ComparisonFreeLogIdentity
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.ControlledFamilySum
-import Hilbert16.CleanRoom.Calculus.EvaluationFamilySum
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LoweredFamily
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeNextFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeTransport
-import Hilbert16.CleanRoom.Calculus.PreparedComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.PreparedComparisonTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedLoweredFamily
+import Hilbert16.CleanRoom.Calculus.RecordedComparisonBackstep
 import Hilbert16.CleanRoom.Calculus.PreparedTerminalFamily
+import Hilbert16.CleanRoom.Calculus.PreparedLoweredFamily
+import Hilbert16.CleanRoom.Calculus.SheetTrialFamily
+import Hilbert16.CleanRoom.Calculus.ComparisonFamilySum
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeTransport
+import Hilbert16.CleanRoom.Calculus.ComparisonHeights
+import Hilbert16.CleanRoom.Calculus.PreparedTrialFreeRay
+import Hilbert16.CleanRoom.Calculus.PreparedRoomSheets
+import Hilbert16.CleanRoom.Calculus.RecordedComparisonRealColumns
 import Hilbert16.CleanRoom.Calculus.RecordedComparisonEvaluation
-import Hilbert16.CleanRoom.Calculus.RecordedPathComparison
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowComparisonAdmission
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Prepared comparison with varying side powers
 Source: 04-calculus.tex:36–77,662–709,795–1004.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -207,40 +174,6 @@ private theorem assemblePreparedComparisonMixed (G : SheetGraph X L weight)
   exact ⟨_, min radius₁ radius₂, max C₁ C₂, c, _, V, (show CommonFar A far₁ from common₁).append common₂,
     lt_min radius₁0 radius₂0, C₁0.trans_le (le_max_left _ _), lt_min c₁0 c₂0, pay⟩
 
-
-/-- After selecting the working request and its reserve, all admitted
-families with that preparation have a comparison on the recorded graph.
-The members above the outer side power are evaluated in rooms of power two. -/
-theorem exists_preparedComparisonMixed (G : SheetGraph X L weight) (weight0 : 0 ≤ weight)
-    (reads : ∀ c, ChartReadLeads (S.tuple.core c) W.chart G.power G.old)
-    {broad identify : ℕ} (broad0 : G.order + 3 ≤ broad) (identify0 : broad ≤ identify)
-    (accuracy r T : ℕ) :
-    ∃ (ceiling : Fin m → ℝ), (∀ j, 0 < ceiling j) ∧ ∃ reserve : ℝ, 0 ≤ reserve ∧
-      ∀ demand : PacketRequest m n k b, OrdinaryRequirementsAtGerm demand →
-        (∀ word ∈ demand.derivatives, word.length ≤ T) →
-        (∀ j, demand.maximumJoinEpsilon j ≤ ceiling j) →
-        ∃ (Q : PacketRequest m n k b) (N : ℕ),
-          ComparisonRequestPrepared G.graph identify demand Q accuracy N r ∧ Q.backstep = demand.backstep ∧
-          ∀ (ι : Type) (A : ControlledPacketTests F b Q ι), AdmittedFamily G.branch A →
-            PreparedBefore A reserve →
-            ∃ (far : RateThreshold m) (radius C c : ℝ) (small : ℝ → VanishingModulus)
-              (eval : GraphEvaluationFamily G.actual.problem.sourceDomain S.context.freeDomain A far),
-              CommonFar A far ∧ 0 < radius ∧ 0 < C ∧ 0 < c ∧
-              ComparisonFamilyServed G.graph broad N r eval.actual far
-                (fun i => G.comparisonMarking.band (A.test i))
-                (fun i => G.comparisonMarking.terminal (A.test i)) radius C c small := by
-  have lower : G.PreparedComparisonOnLowPowers (fun A => G.AdmissionWithDecay True A) broad identify accuracy r T := by
-    obtain ⟨ceiling, ceiling0, reserve, reserve0, working⟩ :=
-      G.exists_preparedComparisonAtCut_onFamily_at_rate weight0 reads broad0 identify0 accuracy r T
-    refine ⟨ceiling, ceiling0, reserve, reserve0, fun demand germ words angles => ?_⟩
-    obtain ⟨Q, N, prepared, back, serve⟩ := working demand germ words angles
-    exact ⟨Q, N, prepared, back, fun ι A admitted => serve ι A (admitted.1.withSlow (admitted.2 trivial))⟩
-  have identify7 : 7 ≤ identify := by have sharp := G.sharp; omega
-  obtain ⟨ceiling, ceiling0, reserve, reserve0, working⟩ := G.assemblePreparedComparisonMixed identify7 True lower
-  refine ⟨ceiling, ceiling0, reserve, reserve0, fun demand germ words angles => ?_⟩
-  obtain ⟨Q, N, prepared, back, serve⟩ := working demand germ words angles
-  exact ⟨Q, N, prepared, back, fun ι A admitted => serve ι A ⟨admitted.window, fun _ => admitted.2.2.2.2.2.2.1⟩⟩
-
 /-- The window-controlled low-power comparison serves mixed powers using
 its own terminal rejoin and a selected power-two evaluation family. -/
 theorem exists_preparedComparisonWindowMixed_of_lowPowers (G : SheetGraph X L weight)
@@ -256,8 +189,5 @@ theorem exists_preparedComparisonWindowMixed_of_lowPowers (G : SheetGraph X L we
   refine ⟨ceiling, ceiling0, reserve, reserve0, fun demand germ words angles => ?_⟩
   obtain ⟨Q, N, prepared, back, serve⟩ := working demand germ words angles
   exact ⟨Q, N, prepared, back, fun ι A admitted => serve ι A ⟨admitted, False.elim⟩⟩
-
-#print axioms exists_preparedComparisonMixed
-#print axioms exists_preparedComparisonWindowMixed_of_lowPowers
 
 end Hilbert16.CleanRoom.SheetGraph

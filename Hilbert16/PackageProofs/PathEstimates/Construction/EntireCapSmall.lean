@@ -1,11 +1,6 @@
 import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiComp
-import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiDifferentiable
 import Hilbert16.PackageProofs.PathEstimates.Construction.CapPhiIdentity
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.ExponentialJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.ProductJets
 import Hilbert16.PackageProofs.PathEstimates.Construction.RatioJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-!
 # Jets of the entire cap when the gap is small
 

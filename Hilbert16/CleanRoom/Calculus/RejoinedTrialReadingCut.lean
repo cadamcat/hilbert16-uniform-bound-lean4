@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
 import Hilbert16.CleanRoom.Calculus.SideRejoinedTrialData
 import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The shorter read of a rejoined trial
 
 Rejoining on a longer interval and then reading at the prescribed cut
@@ -15,7 +10,6 @@ retains the rejoined contours, side and determinations on the reading ray.
 Source: `03-separation.tex:91–124,149–172`; `04-calculus.tex:34–77,101–127`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -80,8 +74,5 @@ def SideRejoinedTrialData.readingCut (D : SideRejoinedTrialData A) (fit : R.Refi
     SideRejoinedTrialData (A.weaken fit rfl) where
   toRejoinedTrialData := D.toRejoinedTrialData.readingCut (reserve0 := reserve0) fit
   same_side := D.same_side
-
-#print axioms RejoinedTrialData.readingCut
-#print axioms RejoinedTrialData.readingCut_family
 
 end Hilbert16.CleanRoom

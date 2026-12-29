@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticRoomCuts
+import Hilbert16.ScalarSubdivision.TimeProfileSmallCuts
 import Hilbert16.ScalarSubdivision.CompactStateProfileMargins
 import Hilbert16.ScalarSubdivision.CompactStateScalarFactors
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarFactorPullback
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StateScalarFactors
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
-import Hilbert16.ScalarSubdivision.TimeProfileSmallCuts
 /-! # Terminal nozero subdivisions after an actual profile cut -/
 
 noncomputable section
@@ -113,7 +100,5 @@ theorem exists_compactNozeroTerminalCut {d a n : ℕ} {A : PolynomialFieldFamily
     rw [parameterPullbackFactor_value, hvalue]
     exact (hbound _ (hbQ x hx.1) _
       ((hsmall x hx.1).trans_le (min_le_left _ _))).2.le
-
-#print axioms exists_compactNozeroTerminalCut
 
 end Hilbert16.ScalarSubdivision

@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteBoxes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteExtension
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OrdinaryBoundaryReduction
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFiniteExtension
 /-! # Original-input finite mixed clock reductions -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint
@@ -73,21 +63,5 @@ theorem mixed_undamped_second_clock_bounded {a : ℕ} {K : ScalarKernel a} {S : 
   have hW := (div_lt_iff₀ hL).mp hr
   have hmax : 0 ≤ C.maxSlope := by linarith [C.maxSlope_large, S.slopeLimit_nonnegative]
   exact hW.le.trans (mul_le_mul_of_nonneg_left (hM (Set.mem_range_self q)) hmax)
-
-/-- In the undamped mixed model only the original first-clock bound is
-needed for the ordinary reduction; the original ratio guard supplies the
-other bound internally. Source: 08-mixed.tex:18–39;
-10-terminal.tex:973–1029; 11-counting.tex:772–789,838–871. -/
-theorem mixed_undamped_bounded_length_source_reduction {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    (C : MixedCertificate K S) (working : (PrimitiveCertificate.mixed S C).WorkingRoom)
-    (undamped : S.damped = false)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain)
-    (bounded : BddAbove (Set.range fun n => (C.layout (sequence n)).1))
-    (words : Finset (List (Fin a))) :
-    ∃ R : KernelBoundaryReduction K words sequence, R.rewriting.callCount = 0 ∧
-      (∀ j, PrimitiveLibraryChartCohortSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j) (kernelBoundaryGraphSequence R)) :=
-  mixed_bounded_clock_source_reduction C working sequence admitted bounded
-    (mixed_undamped_second_clock_bounded C undamped sequence admitted bounded) words
 
 end Hilbert16.RawPackets

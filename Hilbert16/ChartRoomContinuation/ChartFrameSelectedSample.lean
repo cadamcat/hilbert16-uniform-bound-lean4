@@ -1,29 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.ChartFramePreparedEvaluation
-import Hilbert16.ChartRoomContinuation.ChartFrameSampleRawCoverage
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PathRetagging
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.Pending.FlagFreeLogExp
-import Hilbert16.OneRateLayers.Pending.FlagLogAnalytic
-import Hilbert16.OneRateLayers.Pending.FlagLogDomainOpen
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
+import Hilbert16.ChartRoomContinuation.ChartFrameSampleRawCoverage
 import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
 /-! # Evaluation of the atoms at a retained chart-frame sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -201,33 +182,5 @@ theorem chartFrameSelectedSample_evaluation_with_band_lifts (P : ChartFramePacke
       refine chartLogarithms_same_germ E domOld (input.symm ▸ domNew) (fun v => ?_) l
       rw [chartLog_reference_at_sample P Ev side band inside, input,
         chartLog_reference_at_sample P V' side band newBand, free]
-
-theorem chartFrameSelectedSample_evaluation (P : ChartFramePacket A word E V)
-    (copies : ∀ sign α, let g := P.core.raw sign α
-      ∀ tag (r : g.Representative), ∃ s : g.Representative,
-        g.tag s = tag ∧ g.domain s = g.domain r ∧ g.value s = g.value r)
-    (Ev : PacketEvaluation P.core old)
-    (rules : FollowsFreeRules next.path) (rooms : ChartTestRooms E next)
-    (range : ∀ sign j z, z ∈ (next.geometry.room sign j).domain → next.ordinary.value z ∈ E.domain)
-    (logRegion : ∀ sign j z, z ∈ (next.geometry.room sign j).domain → ChartLogRegion next.path j z)
-    (H : RateThreshold m) (numeric : ∀ e ∈ H.comparisons, ChartComparison e)
-    (coverage : ChartRawCovered P.core.toPacketAtlas next H)
-    {z : ℂ} (someRoom : ∃ sign j, z ∈ (old.geometry.room sign j).domain)
-    (bands : ∀ sign j, z ∈ (old.geometry.room sign j).domain → z ∈ (next.geometry.room sign j).domain)
-    (input : old.input z = next.input z) (free : old.path.freeLog z = next.path.freeLog z) :
-    ∃ V' : PacketEvaluation P.core next,
-      V'.coverageThreshold = H ∧ ChartFrameBackgroundEvaluation E P.regular V' ∧
-      ∀ a : PacketAtom P.core, z ∈ a.domain Ev →
-        z ∈ a.domain V' ∧
-        ∀ (r : RepresentativeAt a.function ((a.evaluation Ev).lift) (old.input z))
-          (s : RepresentativeAt a.function ((a.evaluation V').lift) (next.input z)),
-          a.function.value r.representative =ᶠ[𝓝 (old.input z)] a.function.value s.representative := by
-  obtain ⟨V', threshold, _, frame, sample⟩ :=
-    chartFrameSelectedSample_evaluation_with_band_lifts P copies Ev rules rooms range logRegion
-      H numeric coverage someRoom bands input free
-  exact ⟨V', threshold, frame, sample⟩
-
-#print axioms chartFrameSelectedSample_evaluation_with_band_lifts
-#print axioms chartFrameSelectedSample_evaluation
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

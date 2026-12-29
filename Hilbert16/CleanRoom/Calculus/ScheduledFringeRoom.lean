@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
 /-! # Room in the next band for a short extension
 
 At the previous good contour every later cosine has a margin
@@ -11,7 +7,6 @@ variation on the extension and the next band's own angle.
 Source: `02-flags.tex:581–630`, `03-separation.tex:556–573,959–1004`,
 `04-calculus.tex:455–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.FringePhase
@@ -76,9 +71,5 @@ theorem room (h : FringePhase G s j q u M) (low : (G.room s j).good u ≤ v)
   · linarith [mid.1, mid.2]
   rw [atHeight_re, signedHeight_atHeight]
   linarith [mid.1]
-
-#print axioms cosineHigh
-#print axioms belowGood
-#print axioms room
 
 end Hilbert16.CleanRoom.Route.FringePhase

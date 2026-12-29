@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawChartHistories
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The initial states of a prepared scalar answer -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -91,33 +66,6 @@ theorem PreparedScalarAnswers.exists_anchorFamily_atAdmission
   obtain ⟨index, strict, ⟨X⟩⟩ := exists_testsAtTargets (R := P.admission a) service regime within below admissionTargets
   exact P.anchorFamily_of_admittedTests a targets strict X
 
-/-- The selected frame's service at the admission of the scalar
-suffices to read the literal anchor targets. Its trial lead is shared
-by the tests with larger backsteps.
-Source: `03-separation.tex:78–112,1335–1392`;
-`04-calculus.tex:42–77,704–794`. -/
-theorem PreparedScalarAnswers.exists_anchorFamily_atServedAdmission
-    (P : PreparedScalarAnswers V.carrier C growth) (a : P.Answer)
-    (regime : PacketRegimeWitness C₀)
-    (neighbourhood : RealNeighbourhood V.chart near)
-    (backgrounds : SlowBackgroundsIn V.chart near V.order)
-    (slowOne : SlowBackgroundsIn V.chart near 1)
-    (within : (P.working a).ordinary.larger ⊆ near)
-    {jets : ℕ} (serve : ServesStartsLed V.chart V.mark V.order V.power near jets (P.admission a))
-    (targets : PacketTargets C (P.working a)) :
-    ∃ (I : IndependentAnchorTests targets []) (_ : DifferentiatedPacketBounds I.family I.evaluation),
-      TrackedFamily V near growth I.family I.evaluation ∧
-        ∃ B : ControlledPacketTests F b (P.admission a) ℕ,
-          I.family = P.reading a B ∧ B.InAngularRooms ∧ V.carrier.Carries B := by
-  have hm : 0 < m := (Nat.zero_le _).trans_lt targets.firstBand.isLt
-  obtain ⟨back, positive, aimed⟩ :=
-    exists_aimedTests_of_service (V := V) neighbourhood backgrounds slowOne regime (P.admission a) within serve
-  obtain ⟨paths⟩ := AimedPaths.exists_atAnchors targets.flag_saturated hm (B := back) positive.le
-  obtain ⟨N, ⟨tests⟩⟩ := aimed (fun _ => le_rfl) paths
-    (fun q j => targets.point q (Fin.castAdd k j)) targets.ordinary_range
-  exact P.anchorFamily_of_admittedTests a targets
-    (fun _ _ h => paths.strict (Nat.add_lt_add_right h N)) tests
-
 /-- Store the literal states of the prepared scalar and use its admitted
 answers for their continuations and for every requested anchor family.
 Source: `03-separation.tex:78–112,1211–1287,1335–1392`;
@@ -142,9 +90,5 @@ def PreparedScalarAnswers.windowHistoryStates (P : PreparedScalarAnswers V.carri
       P.exists_anchorFamily_atAdmission (first R) service regime (within R) (below (first R)) targets
     exact ⟨I, bounds, fun q => PreparedTrackedState.ofMember (first R) bounds held.members q, fun _ => rfl⟩
   state_growth := fun h L fit => h.held.labels L fit
-
-#print axioms PreparedScalarAnswers.exists_anchorFamily_atAdmission
-#print axioms PreparedScalarAnswers.exists_anchorFamily_atServedAdmission
-#print axioms PreparedScalarAnswers.windowHistoryStates
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

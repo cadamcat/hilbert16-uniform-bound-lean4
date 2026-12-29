@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.PowerAnnuli.GeneralSwap
 import Hilbert16.PowerAnnuli.OrdinaryBall
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Schwarz
-import Hilbert16.TerminalAnnuli.SwapData
 /-!
 # Exchanging clock and state keeps a normalized ordinary-ball room
 

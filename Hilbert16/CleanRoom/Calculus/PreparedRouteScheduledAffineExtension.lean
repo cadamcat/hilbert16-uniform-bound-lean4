@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledMovePair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledMoveProducts
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayMoves
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySlot
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.RetestAffineChoice
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Move
 import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayMoves
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledMovePair
 /-! # The affine step on the receiving product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -63,7 +44,5 @@ theorem affine (names : R.Names used)
       exact congrFun (lift.project (fun l => x (Fin.castAdd E.k l))) i
     | right i => simp only [select_free, affinePacketInput_free]
   exact ⟨c', L', new, ⟨names, R.ordinary, fun i => (lift.1 i).2, commute, t, ht, clock⟩, rfl, rfl, lift⟩
-
-#print axioms affine
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayPair

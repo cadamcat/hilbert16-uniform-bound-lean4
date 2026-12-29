@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ScaleProductCoefficients
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueOne
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueSmul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueTruncate
-import Hilbert16.ExponentialMonomial.Pending.TaylorTermValueMul
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
 /-! # Exact values of positive coefficients as products of retained scales -/
 
 noncomputable section

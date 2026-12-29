@@ -1,12 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 /-! # Dependent flag scales are exponentials of their node logarithms -/
 
 noncomputable section

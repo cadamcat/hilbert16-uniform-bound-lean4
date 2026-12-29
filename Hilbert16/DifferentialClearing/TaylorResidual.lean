@@ -1,11 +1,7 @@
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.Jump
 import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorBounds
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.PiecewiseTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
 /-!
 # Piecewise Taylor residual estimates
 
@@ -813,7 +809,4 @@ theorem piecewise_taylor_residual_proof {q seams N : ℕ}
       push_cast
       ring
 
-#print axioms piecewise_taylor_residual_proof
-
 end Hilbert16.Blueprint.Packages
-

@@ -1,48 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DependentPower
 import Hilbert16.ExponentialMonomial.DisplayedCore
 import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.TaylorTree
-import Hilbert16.IndependentDerivatives.SourceControls.ArithmeticBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DisplayedBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.OrdinaryCongruenceTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesCoefficientProduct
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesLater
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.ScaleTailProduction
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.PreparedSubtreeTail
-import Hilbert16.OwningSymbols.Pending.ScaleProduct
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
+import Hilbert16.OwningSymbols.SymbolBand
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
 /-! # Scale coefficients assembled from retained exponential and monomial tails -/
 
 noncomputable section
@@ -60,17 +25,6 @@ def retainedMonomialCoef (C : PacketCore Tag F n b) (D : PacketData C)
     (p : Fin m) (hp : 0 < p.val) (γ : Space m)
     (hγ : ∀ j : Fin m, j.val < p.val → γ j = 0) : CoefTail C D p 0 :=
   ⟨_, retainedMonomialCore C D p hp γ hγ, retainedMonomialCore_keeps C D p hp γ hγ⟩
-
-theorem retainedMonomialCoef_array (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp : 0 < p.val) (γ : Space m)
-    (hγ : ∀ j : Fin m, j.val < p.val → γ j = 0)
-    (sign : Bool) (ν : Retest.FlagExponent m) :
-    ((retainedMonomialCoef C D p hp γ hγ).tail.atlas.tree.array sign).coeff ν =
-      if ∀ (j : Fin m) (_ : j.val < p.val), exponentCoordinates m ν j = 0 then
-        ((taylorTree C γ).array sign).coeff ν else 0 := by
-  change (((retainedMonomialCore C D p hp γ hγ).atlas.tree.array sign).coeff ν) = _
-  rw [retainedMonomialCore_atlas]
-  exact (retainedMonomialTail_exists C D p hp γ hγ).choose_spec.2.2 sign ν
 
 /-- The monomial factor in a dependent scale. -/
 def retainedScaleMonomial (C : PacketCore Tag F n b) (D : PacketData C)
@@ -150,17 +104,6 @@ theorem retainedScaleCoef_sources (C : PacketCore Tag F n b) (D : PacketData C)
     (fun sign => (scaleProduct_spec C sign p l hdep hl).2.1)
     (fun sign => (scaleProduct_spec C sign p l hdep hl).2.2)
     θ (scaleSource_cast h00 T θ source)
-
-theorem retainedScaleCoef_array (C : PacketCore Tag F n b) (D : PacketData C)
-    (p l : Fin m) (hp : 0 < p.val) (hl : p.val ≤ l.val + 1)
-    (hdep : l ∉ Set.range F.freeNode) :
-    (retainedScaleCoef C D p l hp hl hdep).tail.atlas.tree.array =
-      (retainedExpCoef C D p hp l).tail.atlas.tree.array *
-      (retainedScaleMonomial C D p l hp hl).tail.atlas.tree.array :=
-  (retainedScaleProduct_spec C D p l hp hl hdep
-    (retainedExpCoef C D p hp l).tail (retainedExpCoef C D p hp l).keeps
-    (retainedScaleMonomial C D p l hp hl).tail
-    (retainedScaleMonomial C D p l hp hl).keeps (retainedScaleControl C D p l hp hl)).2
 
 /-- The later scale with the retained coefficient. -/
 def retainedScaleSeries (C : PacketCore Tag F n b) (D : PacketData C)

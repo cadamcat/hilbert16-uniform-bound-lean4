@@ -1,37 +1,9 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
 import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.BoxKernels.SimpleZero.MixRep
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
 import Hilbert16.PowerAnnuli.Additive.LetterPres
-import Hilbert16.PowerAnnuli.Additive.LetterRaw
-import Hilbert16.PowerAnnuli.Additive.LetterRead
-import Hilbert16.PowerAnnuli.Additive.Pending.AddBKernel
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.PowerAnnuli.Long.LongPresentation
-import Hilbert16.PowerAnnuli.PowerLayout
 import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Residual additive letters: `addMismatch_regular`
 -/

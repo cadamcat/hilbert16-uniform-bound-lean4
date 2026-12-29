@@ -1,30 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.SeriesHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.SymbolSeriesHeldWithZeros
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
 /-! # Held requests of the retained scale product and symbol series
 
 Source: 04-calculus.tex:245–268,280–304,315–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -76,7 +56,5 @@ theorem retainedSymbolSeries_heldWithZeros (C : PacketCore Tag F n b) (D : Packe
   symbolDescent_heldWithZeros C D i hi slot σ hsource _
     (fun l depth dependent => retainedScaleSeries_heldWithZeros C D i hi l depth dependent
       (exponential l) (monomial l depth)) derivative
-
-#print axioms retainedSymbolSeries_heldWithZeros
 
 end Hilbert16.RetestCompatibility.DerivativePassive

@@ -1,18 +1,13 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Tools.TaylorSliceSelHit
+import Hilbert16.CleanRoom.RawStack
+import Hilbert16.CleanRoom.RoomSlices
+import Hilbert16.CleanRoom.TrackingChange
+import Hilbert16.CleanRoom.SolveRegular
 /-! # Chosen families which hold the original free inputs
 
 The frozen family of the comparisons always holds the original free inputs of
 the base: the source fixes them and moves the added free scales. The original
 free inputs alone and the whole family both qualify.
 Source: `05-elimination.tex:84–98,495–506`. -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 

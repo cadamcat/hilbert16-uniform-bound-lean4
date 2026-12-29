@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
 import Hilbert16.MixedLayers.FastCentralPassage.Polygon
-import Hilbert16.MixedLayers.FastCentralPassage.Room
 import Hilbert16.MixedLayers.Weighted.Pending.FastFieldEstimates
 import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonSides
 import Hilbert16.MixedLayers.Weighted.Pending.FastProfileBound

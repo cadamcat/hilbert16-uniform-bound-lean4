@@ -1,21 +1,9 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.GenAtlas
 import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3PathCalc
 import Hilbert16.TerminalAnnuli.L3PathODE
 import Hilbert16.TerminalAnnuli.L3ShiftDeriv
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # The straightened logarithmic atlas of a cell
 
@@ -75,10 +63,6 @@ def chiBlk (x : Space (l3ParamCount C (k := k) (r := r) + 2)) : Space r :=
 def cpt (x : Space (l3ParamCount C (k := k) (r := r) + 2)) :
     Space (C.paramCount + 2) :=
   Fin.append (cblk x) (eblk x)
-
-theorem pblk_param (V : PolynomialVectorField) (e : Space 2) :
-    pblk (Fin.append (l3param C ordF chiF V) e) = l3param C ordF chiF V := by
-  simp [pblk, l3param]
 
 theorem eblk_param (V : PolynomialVectorField) (e : Space 2) :
     eblk (Fin.append (l3param C ordF chiF V) e) = e := by
@@ -196,10 +180,6 @@ theorem shiftpt_analytic {j : Fin C.count}
     ((C.state_analytic j _ hc).comp (cpt_analytic x))
   exact slowCurve_analyticAt T.D T.Ws (ordBlk_analytic x) (χsBlk_analytic x) hv
 
-theorem shiftpt_analyticOn {j : Fin C.count} :
-    AnalyticOnNhd ℝ (shiftpt T j) (cpt ⁻¹' (C.domain j)) :=
-  fun _ hx => shiftpt_analytic T hx
-
 theorem shiftpt_continuousOn {j : Fin C.count} :
     ContinuousOn (shiftpt T j) (cpt ⁻¹' (C.domain j)) := by
   intro x hx
@@ -218,38 +198,6 @@ theorem l3clock_analytic {j : Fin C.count}
     (hc : cpt x ∈ C.domain j) :
     AnalyticAt ℝ (l3clock (C := C) j) x :=
   ((C.clock_analytic j _ hc).comp (cpt_analytic x))
-
-theorem avg_nonzero {j : Fin C.count}
-    {x : Space (l3ParamCount C (k := k) (r := r) + 2)}
-    (hb : shiftpt T j x ∈ ball (Fin.append T.o0 0) (T.δ / 2)) :
-    straightAvg (slowWeights T.Ws) (fun w => (slowFactor T.F S0 w)⁻¹)
-      (shiftpt T j x) ≠ 0 := by
-  have heq : T.bhatU = ball (Fin.append T.o0 0) T.δ := rfl
-  have hU : shiftpt T j x ∈ T.bhatU := by
-    rw [heq]
-    exact ball_subset_ball (by have hδ := T.δ_pos; linarith) hb
-  have hbnd := (T.bhatU_facts).2 _ hU
-  have h23 : (2 / 3 : ℝ) ≤ ‖straightAvg (slowWeights T.Ws)
-      (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x)‖ := by
-    have htri : ‖(1 : ℂ)‖ ≤ ‖straightAvg (slowWeights T.Ws)
-        (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x)‖ +
-        ‖straightAvg (slowWeights T.Ws)
-          (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x) - 1‖ := by
-      have h := norm_add_le (straightAvg (slowWeights T.Ws)
-        (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x))
-        (1 - straightAvg (slowWeights T.Ws)
-          (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x))
-      have e : (1 : ℂ) = straightAvg (slowWeights T.Ws)
-          (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x) +
-          (1 - straightAvg (slowWeights T.Ws)
-            (fun w => (slowFactor T.F S0 w)⁻¹) (shiftpt T j x)) := by ring
-      rw [e]
-      simpa [norm_sub_rev] using h
-    rw [norm_one] at htri
-    linarith [hbnd]
-  intro h0
-  rw [h0, norm_zero] at h23
-  norm_num at h23
 
 theorem l3state_analytic {ε₀ : ℝ} {j : Fin C.count}
     {x : Space (l3ParamCount C (k := k) (r := r) + 2)} (hx : x ∈ l3domain T ε₀ j) :
@@ -360,8 +308,6 @@ theorem l3_regular (ε₀ : ℝ) (hε₀ : 0 ≤ ε₀)
     rw [hval]
     exact mul_ne_zero hpos.ne' hwne
 
-#print axioms l3_regular
-
 /-- The straightened generalized atlas of a cell. -/
 def l3GenAtlas (ε₀ : ℝ) (hε₀ : 0 ≤ ε₀)
     (hsmall : shiftLip T * (T.βmax * ε₀) ≤ 1 / 2) : GenAtlas P where
@@ -381,7 +327,5 @@ def l3GenAtlas (ε₀ : ℝ) (hε₀ : 0 ≤ ε₀)
   covered := fun _ _ _ _ hch => hch
   regular := fun V hV j z₀ hz₀ hdom hu =>
     l3_regular C ordF chiF T ε₀ hε₀ hsmall V hV j z₀ hz₀ hdom hu
-
-#print axioms l3GenAtlas
 
 end Hilbert16.TerminalAnnuli

@@ -205,5 +205,3 @@ theorem norm_sub_le_of_damped_gronwall {y z F : ℝ → ℂ} {G : ℝ → ℂ �
   exact le_of_mul_le_mul_left h2 hpos
 
 end Hilbert16.MixedLayers
-
-#print axioms Hilbert16.MixedLayers.norm_le_of_integrated_bound

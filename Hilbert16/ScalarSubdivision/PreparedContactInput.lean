@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactProfiles
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedAllSmallProfiles
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
 import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
-import Hilbert16.ScalarSubdivision.RationalCorrectionArguments
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.PreparedAllSmallProfiles
+import Hilbert16.ScalarSubdivision.ContactArgumentMap
 /-! # Exact contact-profile inputs on prepared rational charts -/
 
 noncomputable section
@@ -120,11 +104,5 @@ theorem PreparedPoleBand.contactInput_complex_identity (E : PreparedPoleBand f F
     positivity
   exact (contactArgumentMap_complexify _ _ _ hp).trans
     (congrArg complexify (E.contactInput_identity c r large baseline p ht hθ u))
-
-#print axioms PreparedPoleBand.mixedProfiles_state_ne
-#print axioms PreparedPoleBand.correctionInput_pure_mixed
-#print axioms PreparedPoleBand.contactInput_identity
-#print axioms PreparedPoleBand.contactInput_argument
-#print axioms PreparedPoleBand.contactInput_complex_identity
 
 end Hilbert16.ScalarSubdivision

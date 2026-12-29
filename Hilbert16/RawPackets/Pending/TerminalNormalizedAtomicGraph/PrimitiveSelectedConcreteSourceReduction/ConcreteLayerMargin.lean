@@ -1,33 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ComplexExtension.StrongUnit
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseComplexFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseFlow
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseFlowReference
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGrowingCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleOriginal
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedCutMargin
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedRoom
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerRectifiedSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripOriginal
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteLayerLibrary
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-! # The original layer source retains its strict profile margin -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli Hilbert16.ComplexExtension
@@ -102,51 +76,5 @@ theorem layer_large_clock_forward_source_margin {a : ℕ} {K : ScalarKernel a} {
   exact ⟨σ, hσ, p.2.2.2.2, v, A, U, ε, Φ, W, V, d, hη, hU, hU₀, hε, hΦ, hinit, hode,
     hWo, hline, hV, hreal, hd, hVB, hVD, R, Q, hQ, hA, hmargin, hprofiles, hq, hparam,
     z A - v, hinput, hlimit, hadmit⟩
-
-/-- Project the concrete plans on the same selected library. -/
-theorem layer_large_clock_concrete_source_margin {a : ℕ} {K : ScalarKernel a} {S : LayerSpec}
-    (C : LayerCertificate K S) (working : (PrimitiveCertificate.layer S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain)
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop) :
-    ∃ (σ : ℕ → ℕ), StrictMono σ ∧
-      ∃ (η : Space S.ordinaryDimension) (v A : ℝ)
-        (U : Set (LayerBaseParameters S × ℝ)) (ε : ℝ)
-        (Φ : (LayerBaseParameters S × ℝ) × ℝ → ℝ)
-        (W : Set (ComplexSpace (S.ordinaryDimension + 3)))
-        (V : ComplexSpace (S.ordinaryDimension + 3) → ℂ) (d : ℝ),
-        ‖η - S.base.parameterCenter‖ < S.base.parameterRadius ∧
-        IsOpen U ∧ ((η, 0), v) ∈ U ∧ 0 < ε ∧
-        AnalyticOnNhd ℝ Φ (U ×ˢ Ioo (-ε) (1 + ε)) ∧
-        (∀ w ∈ U, Φ (w, 0) = w.2) ∧
-        (∀ w ∈ U, ∀ s ∈ Icc (0 : ℝ) 1,
-          (w.1, s, Φ (w, s)) ∈ layerBaseDomain S ∧
-          HasDerivAt (fun t => Φ (w, t)) (layerBaseField S (w.1, s, Φ (w, s))) s) ∧
-        IsOpen W ∧
-        (∀ s ∈ Icc (0 : ℝ) 1, realIntoComplex (Fin.cons s (Fin.cons 0 (Fin.cons 0 η))) ∈ W) ∧
-        AnalyticOnNhd ℂ V W ∧
-        (∀ x : Space (S.ordinaryDimension + 3), realIntoComplex x ∈ W →
-          layerBaseFlowCoordinates S v x ∈ U ×ˢ Ioo (-ε) (1 + ε) ∧
-          V (realIntoComplex x) = (Φ (layerBaseFlowCoordinates S v x) : ℂ)) ∧
-        0 < d ∧ (∀ x ∈ W, ‖V x‖ < S.base.stateBound) ∧
-        (∀ x ∈ W, d ≤ ‖fderiv ℂ V x (realIntoComplex (layerBaseFlowStateDirection S))‖) ∧
-        ∃ (R : LayerRectifiedFieldRoom S η W V) (Q : LayerRectifiedSource R),
-          PrimitiveLibraryConcretePlanSources Q.library ∧
-          0 < A ∧ C.amplitude * Real.exp (-A) < Q.room.amp ∧
-          (∀ x ∈ K.domain, ‖layerProfiles S.left A 1 (C.layout x).2.1‖ < Q.room.amp ∧
-            ‖layerProfiles S.right A 1 (C.layout x).2.2.1‖ < Q.room.amp) ∧
-          Tendsto (fun n => (C.layout (sequence (σ n))).1 - 2 * A) atTop atTop ∧
-          Tendsto (fun n => layerRectifiedParameter (C.layout (sequence (σ n))).2.2.2.2
-            (A / (C.layout (sequence (σ n))).1)) atTop (𝓝 (layerRectifiedParameter η 0)) ∧
-          ∃ w : ℝ, |w| < Q.room.inRad ∧
-            Tendsto (fun n => K.solution (sequence (σ n)) (A / (C.layout (sequence (σ n))).1) -
-              S.base.stateCenter - v) atTop (𝓝 w) ∧
-            ∀ᶠ n in atTop, layerRectifiedArguments C R v A (sequence (σ n)) ∈ Q.room.kernel.domain := by
-  obtain ⟨σ, hσ, η, v, A, U, ε, Φ, W, V, d, hη, hU, hbase, hε, hΦ, hinit, hode,
-    hW, hline, hV, hreal, hd, hVB, hVD, R, Q, forward, remainder⟩ :=
-    layer_large_clock_forward_source_margin C working sequence admitted large
-  exact ⟨σ, hσ, η, v, A, U, ε, Φ, W, V, d, hη, hU, hbase, hε, hΦ, hinit, hode,
-    hW, hline, hV, hreal, hd, hVB, hVD, R, Q, forward.concretePlans, remainder⟩
-
-#print axioms layer_large_clock_forward_source_margin
 
 end Hilbert16.RawPackets

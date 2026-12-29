@@ -1,20 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.SymbolJets
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
 /-! # Jets of derivative raws at one lifted point
 
 The jet of a lifted function at a lifted point does not depend on the representative read there. Sums, products,
@@ -25,7 +11,6 @@ the weighted raws with the symbols over the finite fibers. Read backwards, this 
 raw of the derivative and products with fewer derivatives on the raws.
 Source: `04-calculus.tex:245–313,356–402,513–526`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,22 +46,6 @@ theorem germJet_liftedAdd {F G : LiftedFunction Tag d} {t : Tag} {x : ComplexSpa
     ((liftedAdd F G).domain_open r.representative)
     (fun u y hy => smooth_jets_differentiable _ _ (F.domain_open _) (F.smooth _) u y hy.1)
     (fun u y hy => smooth_jets_differentiable _ _ (G.domain_open _) (G.smooth _) u y hy.2) x r.contains
-
-/-- The jets of a product at a lifted point are the Leibniz sums of the jets. -/
-theorem germJet_liftedMul {f g : LiftedFunction Tag d} {t : Tag} {x : ComplexSpace d}
-    (r : RepresentativeAt (liftedMul f g) t x) (w : List (ComplexDerivativeSlot d)) :
-    germJet (liftedMul f g) t x w =
-      ((wordSplits w).map fun s => germJet f t x s.1 * germJet g t x s.2).sum := by
-  let rf : RepresentativeAt f t x :=
-    ⟨r.representative.repF, r.contains.1, r.representative.coherentF.trans r.same_lift⟩
-  let rg : RepresentativeAt g t x :=
-    ⟨r.representative.repG, r.contains.2, r.representative.coherentG.trans r.same_lift⟩
-  rw [germJet_eq r]
-  simp only [germJet_eq rf, germJet_eq rg]
-  exact complexIndependentJet_mul_all_explicit w (f.value rf.representative) (g.value rg.representative) _
-    ((liftedMul f g).domain_open r.representative)
-    (fun u y hy => smooth_jets_differentiable _ _ (f.domain_open _) (f.smooth _) u y hy.1)
-    (fun u y hy => smooth_jets_differentiable _ _ (g.domain_open _) (g.smooth _) u y hy.2) x r.contains
 
 /-- A constant has its value as jet at the empty word and no other jets. -/
 theorem germJet_liftedConstant (c : ℂ) (t : Tag) (x : ComplexSpace d) (w : List (ComplexDerivativeSlot d)) :
@@ -272,18 +241,6 @@ theorem germJet_derivRaw (V : PacketAtlas Tag F n b) (S : Fin m → PacketAtlas 
 
 end Derivative
 
-#print axioms germJet_eq
-#print axioms germJet_liftedAdd
-#print axioms germJet_liftedMul
-#print axioms germJet_liftedConstant
-#print axioms germJet_constMul
-#print axioms germJet_liftedIndependentJet
-#print axioms germJet_foldr_add
-#print axioms germJet_liftedRawProduct
-#print axioms germJet_weightFamily
-#print axioms germJet_prefixFamily
-#print axioms germJet_derivRaw
-
 section Evaluations
 
 variable {Tag : Type} {d : ℕ}
@@ -303,8 +260,5 @@ theorem evaluation_jet_eq_germJet {g : LiftedFunction Tag d} {D : Set ℂ} {inpu
   exact evaluation_jet_at_representative E hz r w
 
 end Evaluations
-
-#print axioms evaluation_rep
-#print axioms evaluation_jet_eq_germJet
 
 end Hilbert16.CleanRoom

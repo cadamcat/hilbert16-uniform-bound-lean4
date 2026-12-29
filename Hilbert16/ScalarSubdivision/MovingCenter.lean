@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.SignedShear
 /-! # Physical scalar charts after signed moving-center translation -/
 
@@ -122,8 +118,5 @@ theorem movingCenterPiece_positive_state (P : ScalarIdentityPiece A)
     (c : Space a → ℝ → ℝ) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (D : MovingCenterDomain P c σ) (x : Space (a + 2)) (hx : x ∈ D.region) :
     0 < ((movingCenterPiece P c hσ D).coordinate x).2 := D.positive_state x hx
-
-#print axioms movingCenterPiece
-#print axioms movingCenterPiece_positive_state
 
 end Hilbert16.ScalarSubdivision

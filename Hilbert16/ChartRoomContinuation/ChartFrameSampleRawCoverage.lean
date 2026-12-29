@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
 /-! # Raw and cutoff representatives at a retained chart sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -129,7 +115,5 @@ theorem chartFrameSample_rawAndCutoff (P : ChartFramePacket A word E V)
     refine ⟨⟨tested, covered⟩, ?_⟩
     intro r' s
     exact Filter.EventuallyEq.of_eq (P.cutoff_values c r'.representative s.representative)
-
-#print axioms chartFrameSample_rawAndCutoff
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

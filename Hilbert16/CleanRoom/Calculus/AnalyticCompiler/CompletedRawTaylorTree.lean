@@ -1,24 +1,6 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedOwningIndex
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.OwningExponentWords
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ZeroCompletedTree
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.FormalArray
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.FormalTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
+import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
 /-! # A coefficient tree retaining completed raw Taylor branches -/
 
 noncomputable section
@@ -80,10 +62,6 @@ def completedAnalyticPacketTree (H : RegularOperation A B) : PacketTree m n b wh
   absent_leaf sign ν j hν :=
     (analyticPacketTree H).absent_leaf sign ν j (fun ha => hν (Or.inl ha))
 
-/-- Enlarging the child sets does not change any formal coefficient. -/
-theorem completedAnalyticPacketTree_array (H : RegularOperation A B) :
-    (completedAnalyticPacketTree H).array = analyticFormalArray H := rfl
-
 /-- The actual zero-prefix composition is always an allowed raw child. -/
 theorem completedAnalyticPacketTree_zero_child (H : RegularOperation A B)
     (sign : Bool) (j : Fin m) (α : Space j.val) :
@@ -99,19 +77,5 @@ theorem completedRawTaylorSource_absent_child (H : RegularOperation A B)
     (x : ComplexSpace (n + k)) :
     (completedRawTaylorSource H sign (PacketLabel.child j α a).1 (Fin.snoc α a)).value R x = 0 :=
   completedRawTaylorSource_outside_closure H sign (PacketLabel.child j α a).1 (Fin.snoc α a) ha R x
-
-/-- Every original positive owning child is retained by the output tree,
-even if an earlier zero prefix was absent from its original input tree. -/
-theorem completedAnalyticPacketTree_owning_positive_child
-    (H : RegularOperation A B) (sign : Bool) (j : Fin m)
-    (i : Fin s) (a : ℝ) (ha : 0 < a)
-    (hchild : a ∈ (A.core i).tree.children sign j 0) :
-    a ∈ (completedAnalyticPacketTree H).children sign j 0 := by
-  apply Or.inr
-  change exponentOfCoordinates (j.val + 1) (Fin.snoc 0 a) ∈
-    AddSubmonoid.closure (completedPositivePrefixSupport A sign ⟨j.val + 1, by omega⟩)
-  rw [← owningExponent_eq]
-  have h := positive_child_completed_reachable (A := A) (sign := sign) (j := j) i a ha hchild
-  exact AddSubmonoid.subset_closure ⟨h.1, i, h.2⟩
 
 end Hilbert16.AnalyticOperations.OrdinaryData

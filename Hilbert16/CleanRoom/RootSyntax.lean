@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 /-!
 # Finite scalar formulas on an independent flag chart
 
@@ -19,7 +9,6 @@ analytic leaf. A polynomial may itself be an operand, as happens
 when an affine or exponential factor is compiled before a residual.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,9 +64,6 @@ Source: `11-counting.tex:863–880`. -/
 def assemble {s : ℕ} (f : Fin s → RootExpression C) (γ : Fin s → Option (Space m)) :
     RootExpression C :=
   .polynomial (squares s) (fun j => (f j).shift (γ j))
-
-#print axioms eval
-#print axioms assemble
 
 end RootExpression
 end Hilbert16.CleanRoom

@@ -1,24 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
 import Hilbert16.Separation.TerminalBarrier
 /-!
 Free logarithms and scales retain their original holomorphic path values
@@ -194,17 +173,6 @@ theorem correctedCoupledLogarithm_free_eqOn (Q : CoupledQuantitativeControl G)
   · rw [correctedCoupledLogarithm, ite_eq_right hr]
     exact correctedFullRawLog_free_eqOn Q i ub r hz
 
-/-- A free logarithm other than the current one is unchanged even in the
-inward-biased family; in particular this applies to a free predecessor. -/
-theorem inwardBiasedCoupledLogarithm_free_eqOn_of_ne (Q : CoupledQuantitativeControl G)
-    (i : ι) (ub : ℝ) (bias : ℂ → ℂ) (r : Fin k) (hr : F.freeNode r ≠ p) :
-    EqOn (inwardBiasedCoupledLogarithm G i ub bias (F.freeNode r))
-      (fun z => (A.test i).path.freeLog z r)
-      (fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p) := by
-  intro z hz
-  rw [inwardBiasedCoupledLogarithm, ite_eq_right hr]
-  exact correctedCoupledLogarithm_free_eqOn Q i ub r hz
-
 /-- The terminal free scale equals its original holomorphic exponential
 on the whole original outer room, including the old side. -/
 theorem terminalCoupledRate_free_eqOn (Q : CoupledQuantitativeControl G)
@@ -232,49 +200,4 @@ theorem terminalCoupledLogarithm_free_eqOn (Q : CoupledQuantitativeControl G)
   exact ((A.test i).geometry.determination sign p).free_identity z
     ((A.test i).geometry.domain_inside sign p hz) r
 
-/-- Retained terminal free scales have an actual analytic continuation
-through the old side inside its full original outer room. -/
-theorem analyticOnNhd_terminalCoupledRate_free (Q : CoupledQuantitativeControl G)
-    (i : ι) (sign : Bool) (ub : ℝ) (r : Fin k) (hr : p ≤ F.freeNode r) :
-    AnalyticOnNhd ℂ (terminalCoupledRate G i sign ub (F.freeNode r))
-      (((A.test i).geometry.room sign p).domain) := by
-  apply AnalyticOnNhd.congr (bandRoom_domain_isOpen _)
-    (g := terminalCoupledRate G i sign ub (F.freeNode r))
-    (f := fun z => Complex.exp ((A.test i).path.freeLog z r))
-  · intro z hz
-    exact (analyticAt_pi_iff.mp ((A.test i).path.freeLog_analytic z
-      ((A.test i).geometry.path_domain sign p hz)) r).cexp
-  · intro z hz
-    exact (terminalCoupledRate_free_eqOn Q i sign ub r hr hz).symm
-
-/-- Retained terminal free logarithms are analytic on the full original
-outer room, not only on the open clipped working domain. -/
-theorem analyticOnNhd_terminalCoupledLogarithm_free (Q : CoupledQuantitativeControl G)
-    (i : ι) (sign : Bool) (ub : ℝ) (r : Fin k) (hr : p ≤ F.freeNode r) :
-    AnalyticOnNhd ℂ (terminalCoupledLogarithm G i sign ub (F.freeNode r))
-      (((A.test i).geometry.room sign p).domain) := by
-  apply AnalyticOnNhd.congr (bandRoom_domain_isOpen _)
-    (g := terminalCoupledLogarithm G i sign ub (F.freeNode r))
-    (f := fun z => (A.test i).path.freeLog z r)
-  · intro z hz
-    exact analyticAt_pi_iff.mp ((A.test i).path.freeLog_analytic z
-      ((A.test i).geometry.path_domain sign p hz)) r
-  · intro z hz
-    exact (terminalCoupledLogarithm_free_eqOn Q i sign ub r hr hz).symm
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.zeroExtendedPathDefect_eq_zero_of_differentiableOn
-#print axioms Hilbert16.Separation.fullCoupledRate_free_eqOn
-#print axioms Hilbert16.Separation.fullRawLog_free_eqOn
-#print axioms Hilbert16.Separation.differentiableOn_fullCoupledRate_free
-#print axioms Hilbert16.Separation.differentiableOn_fullRawLog_free
-#print axioms Hilbert16.Separation.fullCoupledRateCorrection_free_eq_zero
-#print axioms Hilbert16.Separation.correctedFullCoupledRate_free_eqOn
-#print axioms Hilbert16.Separation.correctedFullRawLog_free_eqOn
-#print axioms Hilbert16.Separation.correctedCoupledLogarithm_free_eqOn
-#print axioms Hilbert16.Separation.inwardBiasedCoupledLogarithm_free_eqOn_of_ne
-#print axioms Hilbert16.Separation.terminalCoupledRate_free_eqOn
-#print axioms Hilbert16.Separation.terminalCoupledLogarithm_free_eqOn
-#print axioms Hilbert16.Separation.analyticOnNhd_terminalCoupledRate_free
-#print axioms Hilbert16.Separation.analyticOnNhd_terminalCoupledLogarithm_free

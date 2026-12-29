@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionCostValues
-import Hilbert16.Blueprint.Elimination.MixedConvolution.ConvolutionResiduePolynomial
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ClusterIdentity
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 /-! # Admissible contour radii give the same analytic cluster -/
 
 noncomputable section
@@ -60,18 +52,6 @@ theorem clusterDomain_isOpen {r : ℕ} (cost : MixedCostList r) (c₀ ν R : ℝ
       exact hR hpos
     rw [heq]
     exact isOpen_empty
-
-theorem variable_radius_analytic {r : ℕ} (Q : MixedClusterCalculus) (cost : MixedCostList r)
-    (c₀ ν : ℝ) (hν : ν ∈ mixedMainCharges cost c₀) (R : (ℂ × ℂ) → ℝ)
-    (U : Set (ℂ × ℂ)) (hU : IsOpen U)
-    (hdom : ∀ p ∈ U, p ∈ mixedClusterDomain cost c₀ ν (R p)) :
-    AnalyticOnNhd ℂ (fun p => mixedClusterContribution cost c₀ ν (R p) p) U := by
-  intro p hp
-  have hfixed := hdom p hp
-  apply (Q.cluster_analytic r cost c₀ ν (R p) p hfixed).congr
-  filter_upwards [hU.mem_nhds hp, (clusterDomain_isOpen cost c₀ ν (R p)).mem_nhds hfixed]
-    with y hy hyfixed
-  exact cluster_radius_independent cost c₀ ν (R p) (R y) y.1 y.2 hν hyfixed (hdom y hy)
 
 theorem variable_radius_analytic_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {r : ℕ} (Q : MixedClusterCalculus) (cost : MixedCostList r)

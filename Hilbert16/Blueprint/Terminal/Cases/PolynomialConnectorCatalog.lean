@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.TerminalCatalogs.ConnectorCatalog
 
 /-!

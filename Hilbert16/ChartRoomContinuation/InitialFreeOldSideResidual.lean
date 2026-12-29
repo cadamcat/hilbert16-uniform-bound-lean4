@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialCommonSideDisplacement
-import Hilbert16.ChartRoomContinuation.InitialLaterDependentScale
 import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
+import Hilbert16.ChartRoomContinuation.InitialLaterDependentScale
+import Hilbert16.ChartRoomContinuation.InitialCommonSideDisplacement
 /-! # Comparison at the original side of a free node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -116,7 +103,5 @@ theorem initialFree_oldSide_residual
     _ = |y + (x - y)| := by congr 1; ring
     _ ≤ |y| + |x - y| := abs_add_le _ _
     _ ≤ _ := add_le_add oldResidual (by rwa [absEq])
-
-#print axioms initialFree_oldSide_residual
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

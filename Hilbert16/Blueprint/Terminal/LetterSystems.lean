@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 /-! # Finite expression systems for individual terminal letters -/
 

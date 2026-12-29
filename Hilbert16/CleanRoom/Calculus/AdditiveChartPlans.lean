@@ -1,29 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.Pending.ChargePrefixData
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.RawPackets.CanonicalAdditiveDispersal
 /-! # The plans of additive charge data
 
@@ -33,7 +9,6 @@ of the request inside the box of the charge, the components of the terminal coef
 the ball of the prefix data, which does not depend on the request.
 Source: `04-calculus.tex:34–77,128–158`; `06-additive.tex:1209–1235`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -133,15 +108,5 @@ theorem canonicalAdditive_planLaws :
   additivePlan_laws hmodel X G word
 
 end Plans
-
-#print axioms additivePlan_lowerAngles
-#print axioms additivePlan_named
-#print axioms additivePlan_orders
-#print axioms additivePlan_sameItems
-#print axioms additivePlan_sameListItems
-#print axioms additivePlan_before
-#print axioms additivePlan_closed
-#print axioms additivePlan_laws
-#print axioms canonicalAdditive_planLaws
 
 end Hilbert16.CleanRoom.JointGrowth

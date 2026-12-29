@@ -1,15 +1,5 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.FormalGraphAnalytic
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
 import Hilbert16.AdditiveA.Pending.FormalTransformZero
-import Hilbert16.AdditiveA.Pending.SliceFDeriv
 import Hilbert16.AdditiveA.Pending.SliceTaylor
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The linear fiber coefficient of the formal fiber recursion vanishes -/
 
 noncomputable section
@@ -31,19 +21,6 @@ open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 - Slope sum: `∂_u (u ∂_u T̂_l) |_{u=0} = ∂_u T̂_l Y 0 = [l = 0]`, so the sum gives
   `formalSlope S k Y`.
 The total is `s_k - 0 - s_k = 0`. -/
-
-private lemma formalRoom_isOpen (S : AdditiveASpec) (ρ₀ η₀ : ℝ) :
-    IsOpen (formalRoom S ρ₀ η₀) := by
-  have hslow : Continuous (fun Y : FormalPoint S =>
-      ‖fun i : Fin (S.slow.count + 1) => Y (Fin.castAdd S.ordinaryDimension i)‖) := by
-    fun_prop
-  have hparameter : Continuous (fun Y : FormalPoint S =>
-      ‖(fun i : Fin S.ordinaryDimension =>
-          Y (Fin.natAdd (S.slow.count + 1) i)) - complexify S.parameterCenter‖) := by
-    fun_prop
-  rw [formalRoom]
-  exact (hslow.isOpen_preimage (Iio ρ₀) isOpen_Iio).inter
-    (hparameter.isOpen_preimage (Iio η₀) isOpen_Iio)
 
 private lemma formalTransform_deriv_hasDerivAt (S : AdditiveASpec) {ρ₀ η₀ : ℝ} (hρ₀ : 0 < ρ₀)
     (hρS : ρ₀ ≤ S.profileRadius) (hρ1 : ρ₀ ≤ 1 / 2) (hη₀ : 0 < η₀)
@@ -122,19 +99,6 @@ private lemma formalTransform_mul_hasDerivAt (S : AdditiveASpec) {ρ₀ η₀ : 
   · subst hk; simp
   · simp [hk]
 
-private lemma fiberInv_eq (F : ℂ → ℂ) (u : ℂ) :
-    fiberInv F u = -F 0 + u ^ 2 * ∑' m : ℕ,
-      iteratedDeriv (m + 2) F 0 / ((m + 2).factorial : ℂ) / ((m + 1 : ℕ) : ℂ) * u ^ m := by
-  unfold fiberInv
-  congr 1
-  rw [← tsum_mul_left]
-  congr 1
-  ext m
-  have hpow : u ^ (m + 2) = u ^ 2 * u ^ m := by
-    rw [pow_add, mul_comm]
-  rw [hpow]
-  ring
-
 private lemma formalEuler_zero_eq (S : AdditiveASpec) (Y : FormalPoint S) (u : ℂ) :
     formalEuler S (fun Y' => formalTransform S 0 Y' u) Y = 0 := by
   have heq : (fun Y' => formalTransform S 0 Y' u) = fun _ => u := by
@@ -150,16 +114,6 @@ private lemma formalEuler_zero_hasDerivAt (S : AdditiveASpec) (Y : FormalPoint S
     exact formalEuler_zero_eq S Y u
   rw [heq]
   exact hasDerivAt_const 0 0
-
-private lemma forcing_zero_eq (S : AdditiveASpec) (Y : FormalPoint S) (u : ℂ) :
-    formalForcing S (fun Y' h => formalTransformTrunc (formalTransform S) 0 Y' u h) 0 Y =
-      formalField S Y u := by
-  unfold formalForcing formalTransformTrunc
-  simp [formalTransform_zero]
-
-private lemma formalSlope_zero_val (S : AdditiveASpec) (Y : FormalPoint S) :
-    formalSlope S 0 Y = deriv (formalField S Y) 0 := by
-  simp [formalSlope, formalStateSlope, formalGraphState]
 
 private lemma formalFieldArgs_analyticAt' (S : AdditiveASpec) (Y : FormalPoint S) (v : ℂ) :
     AnalyticAt ℂ (formalFieldArgs S Y) v := by

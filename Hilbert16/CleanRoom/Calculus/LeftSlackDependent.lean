@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.LeftSlackSums
 /-! # Gaps after a dependent node at one time
@@ -11,7 +10,6 @@ the next node is dependent too and the first nonzero difference of the two coeff
 difference is negative the gap is negative, and when the rows agree the gap is the difference of the backgrounds.
 Source: `02-flags.tex:33–49,305–336,389–404`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -195,12 +193,5 @@ theorem gap_of_equal_rows (started : Q.start < v) {d e : Fin m} (hd : d ∉ Set.
   have := abs_le.mp bgd
   have := abs_le.mp bge
   linarith
-
-#print axioms dependent_near_leading
-#print axioms gap_of_next_leading
-#print axioms gap_of_block_end
-#print axioms gap_of_positive_difference
-#print axioms gap_of_negative_difference
-#print axioms gap_of_equal_rows
 
 end Hilbert16.CleanRoom.LeftSlack

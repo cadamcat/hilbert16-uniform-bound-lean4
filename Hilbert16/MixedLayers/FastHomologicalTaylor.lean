@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastHomologicalDefs
+import Hilbert16.MixedLayers.Pending.JointStateTaylorBound
 import Hilbert16.MixedLayers.FastHomologicalJoint
 import Hilbert16.MixedLayers.Pending.JointStateTaylorAnalytic
-import Hilbert16.MixedLayers.Pending.JointStateTaylorBound
 import Hilbert16.MixedLayers.Pending.StateTaylorMajorant
 /-! # Uniform Taylor majorants for analytic input right sides -/
 

@@ -1,8 +1,6 @@
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 /-! # Finite coefficient parameters for planar polynomial fields -/
 
 noncomputable section
@@ -84,12 +82,5 @@ def polynomialFieldFamily (d : ℕ) :
       fin_cases i <;> rfl
     simp only [PolynomialVectorField.toFun, hz, eval_universalPolynomial]
     congr 1 <;> exact eval_coefficientExpansion d _ z }
-
-theorem exists_polynomialFieldFamily (d : ℕ) :
-    ∃ a : ℕ, Nonempty (PolynomialFieldFamily d a) :=
-  ⟨_, ⟨polynomialFieldFamily d⟩⟩
-
-#print axioms polynomialFieldFamily
-#print axioms exists_polynomialFieldFamily
 
 end Hilbert16.ScalarSubdivision

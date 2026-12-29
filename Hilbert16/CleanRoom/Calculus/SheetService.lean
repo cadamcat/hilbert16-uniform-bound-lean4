@@ -1,33 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.SegmentTrials
 import Hilbert16.CleanRoom.Calculus.SheetDemands
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.SegmentTrials
 import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Old tests through the sheets of a graph
 
 The estimates of a solved list read the old functions at the points of the sheets over a carried family of the solved chart, and on
@@ -37,7 +12,6 @@ what is asked of the graph: the sheets with bounded derivatives, the derivative 
 point, and the served trials.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–109,223–241,663–709,795–855,889–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -99,33 +73,5 @@ structure SheetService (G : LiftedImplicitGraph S R B) (V : ServedChart S.contex
         ((G.atDepth sign j.castSucc).graphInput s.representative ((A.test i).input z)) t
       EquationsClose P J sign ⟨j.val + 1, h⟩ (V.mark (A.test i).path.freeLog sign ⟨j.val + 1, h⟩) x ∧
         ∃ a, member a = i ∧ trials.sign a = sign ∧ trials.band a = j ∧ trials.point a = z ∧ trials.input a = x
-
-/-- What the solved list reads from a graph and its served chart. In one neighbourhood of the ordinary point, for every old request and
-every number of derivatives, the carried families of all requests which follow the old one have sheets with one served family of old
-trials through them. The old requests are the working requests of the old answers and of the angular laws of the equations. The sheets
-solve the equations at the old marks.
-Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–109,223–241,663–709,795–855,889–1004`. -/
-structure ServesSheets (G : LiftedImplicitGraph S R B) (V : ServedChart S.context) {C' : PacketCore G.Lift F n b} (V' : ServedChart C')
-    (branch : Space (n + k) → Space q) (J : ComplexSpace q ≃L[ℝ] ComplexSpace q) : Prop where
-  rules : GraphRules G
-  erased : ∀ φ sign j, G.erase (V'.mark φ sign j) = V.mark φ sign j
-  serves : ∀ ρ : ℝ, 0 < ρ → ∃ near : Set (ComplexSpace n), IsOpen near ∧ Blueprint.complexify b ∈ near ∧
-    ∀ (O : PacketRequest m (n + q) k (Fin.append b u)) (N : ℕ), ∃ (side : ℝ) (jets : ℕ), ∀ c : PacketRequest m n k b,
-      TrialControls G near O side jets c → ∀ (ι : Type) (A : ControlledPacketTests F b c ι), A.InAngularRooms → V'.carrier.Carries A →
-        Nonempty (SheetService G V V'.mark branch J ρ O A N)
-
-/-- The solved scalars have the same germs at the lifts of every evaluation and at the marks of the free paths: on every carried angular
-family, at every seed of the solved frame, far out in each band the functions of the band of the frame and of every solved core have
-the same germs at the lift of the seed and at the mark of the free path, in both directions.
-Source: `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:95–109,223–241,998–1004`. -/
-def SolvedSameGerms {T : Type} {C' : PacketCore T F n b} (V' : ServedChart C') {v : ℕ} (cores : Fin v → PacketCore T F n b) : Prop :=
-  ∀ {W : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b W ι), A.InAngularRooms → V'.carrier.Carries A →
-    ∀ seed : ∀ i, PacketFlagEvaluation C' (A.test i), ∃ far : RateThreshold m, CommonFar A far ∧
-      ∀ i sign (j : Fin m) z, z ∈ ((A.test i).geometry.room sign j).domain → far.Ready (A.test i).path z.re →
-        ∀ K : PacketCore T F n b, (K = C' ∨ ∃ e, K = cores e) →
-          SameGerms K sign j ((seed i).lift sign j) (V'.mark (A.test i).path.freeLog sign j) ((A.test i).input z) ∧
-          SameGerms K sign j (V'.mark (A.test i).path.freeLog sign j) ((seed i).lift sign j) ((A.test i).input z)
-
-#print axioms ServesSheets
 
 end Hilbert16.CleanRoom.Series

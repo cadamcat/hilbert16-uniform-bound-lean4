@@ -1,31 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComparison
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRead
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStorageBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStoragePair
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayRead
 /-! # The complete storage step of the chronological replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -75,7 +55,5 @@ theorem store (formation : ScheduledPreparedFormationOn source) (B : ℕ → ℕ
   exact (ComplexOrdinaryGerm.pullback_ofFun (coordinateSelector (𝕜 := ℝ) R.ordinary)
     ((coordinateSelector (𝕜 := ℝ) R.ordinary).analyticAt E.b) (funext R.base)
     (fun x => (L.value x : ℂ)) ((Complex.ofRealCLM.analyticAt _).comp L.analytic_at)).symm
-
-#print axioms store
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayPair

@@ -1,23 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCarriedCharge
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCurrentDivisor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FlagModerate
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Shift
-import Hilbert16.Retest.PrefixSupport
 /-! # Testing the decay of a monomial on one selection -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -56,7 +40,5 @@ theorem scheduled_monomial_zero (uncut : D.NoCut)
     have bound : (monomialValue D.field β (x a))⁻¹ ≤ 1 :=
       (Factors.exponential_neg β (D.field.scale (x a))).symm.trans_le h'
     exact (not_lt_of_ge ((inv_le_one₀ (Real.exp_pos _)).mp bound) h).elim
-
-#print axioms scheduled_monomial_zero
 
 end Hilbert16.CleanRoom.Route

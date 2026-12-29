@@ -1,31 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartArray
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartField
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartLeftCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartRightCharge
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientAnalytic
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastBetaOutput
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastChartSeries
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.AgreeMul
-import Hilbert16.MixedLayers.Pending.ChargeMonotone
-import Hilbert16.MixedLayers.Pending.ChargeSetsLower
-import Hilbert16.MixedLayers.Pending.CompositionCongr
-import Hilbert16.MixedLayers.Pending.FastFiberOneSeries
 import Hilbert16.MixedLayers.Pending.FastInputSeries
+import Hilbert16.MixedLayers.FastBetaOutput
+import Hilbert16.MixedLayers.Pending.FastFiberOneSeries
 import Hilbert16.MixedLayers.Pending.FastSeedSeries
-import Hilbert16.MixedLayers.Pending.ImbalanceAdditive
-import Hilbert16.MixedLayers.Pending.ProductSeries
 import Hilbert16.MixedLayers.Pending.WderivExp
-import Hilbert16.MixedLayers.Pending.WderivMul
 /-!
 # The linear fiber equation
 

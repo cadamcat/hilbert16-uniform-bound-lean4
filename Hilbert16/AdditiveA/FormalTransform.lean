@@ -1,6 +1,5 @@
 import Hilbert16.AdditiveA.FiberParts
 import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The formal slow fiber change of the damped additive model
 

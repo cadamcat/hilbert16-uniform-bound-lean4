@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The standard extended polygons avoid a disk of radius comparable to the inner clock -/
 
 noncomputable section

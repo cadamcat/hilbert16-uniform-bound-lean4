@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.AxisGaps
-import Hilbert16.CleanRoom.Calculus.GapJets
-import Hilbert16.CleanRoom.Calculus.TaylorJetGap
-import Hilbert16.FlagPaths.DerivBounds
 /-! # Controlled backgrounds from vertical Taylor bounds off the real ray
 
 A determination whose vertical jets follow the Taylor polynomial of a high order of a reference at the points of an
@@ -12,7 +7,6 @@ order: on the real ray the jets agree by continuity, and the Taylor polynomials 
 higher jets of the reference.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–77,795–869,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

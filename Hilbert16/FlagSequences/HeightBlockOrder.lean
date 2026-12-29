@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.HeightBlockResolution
-import Hilbert16.Separation.Flags
 import Hilbert16.Separation.HeightBlocks
 /-!
 # The order of finite height blocks
@@ -55,9 +52,5 @@ theorem after_later_height_class {m k : ℕ} {F : FlagSignature m k}
   refine ⟨hpr.trans hra, ?_⟩
   intro hpa
   exact hnpr ((sameHeight_between A hpr.le hra.le hpa).1)
-
-#print axioms sameHeight_between
-#print axioms later_height_class
-#print axioms after_later_height_class
 
 end Hilbert16.FlagSequences

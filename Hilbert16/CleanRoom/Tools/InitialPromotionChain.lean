@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.InitialResidualShape
-import Hilbert16.CleanRoom.Tools.NormalizedSaturationTrace
 import Hilbert16.CleanRoom.Tools.ResidualBackgroundTrace
+import Hilbert16.CleanRoom.Tools.InitialResidualShape
 import Hilbert16.CleanRoom.Tools.ResidualGraphMinimum
-import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
 import Hilbert16.CleanRoom.Tools.SingleResidualNoConversion
-import Hilbert16.CleanRoom.Tools.SingleResidualTrace
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.InitialPromotion
 /-! # The complete numerical chain of a single scalar promotion
 
 The initial expansion gives either the one bounded residual or the
@@ -19,7 +9,6 @@ first new scale. Protected saturation only converts that residual.
 The final chain has no competing scale edges or ordinary backgrounds.
 Source: `02-flags.tex:159–188`, `05-elimination.tex:103–117,138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -170,7 +159,5 @@ theorem normalized_chain (shape : E.NormalizedResidual) (trace : RetainingTrace 
           exact hi ⟨b,rfl⟩
         exact (ne (congrArg D.oldNode (only a fresh'))).elim
       · exact extendScaleCoefficient_new _ _ _ old
-
-#print axioms normalized_chain
 
 end Hilbert16.FlagSequences

@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphJoinReferenceLoss
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleJump
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Separation.GoodPhase
 /-! # The exceptional constant compared with the join cost
 
 On a fixed backward allowance the exceptional constant is at most
@@ -15,7 +7,6 @@ a common multiple of the reference logarithm. A numerical threshold
 absorbs this logarithm in any positive fraction of the join cost.
 Source: `02-flags.tex:793–805`, `03-separation.tex:1092–1105,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -90,7 +81,5 @@ theorem fringeCost (A : ControlledPacketTests F b R ι) (next : j.val + 1 = q.va
     linarith [abs_nonneg A.startFloor]
   unfold L
   linarith [Real.log_le_sub_one_of_pos large, le_abs_self A.startFloor]
-
-#print axioms fringeCost
 
 end Hilbert16.CleanRoom.Route

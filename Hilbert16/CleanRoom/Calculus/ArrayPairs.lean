@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # Relations between coefficients pass to the solved recursion
 
 Two rings of coefficients are related by a subring of their product. When the relation holds for the scalars, the
@@ -15,7 +9,6 @@ derivations, the symbols, the equations and the reciprocals of the Jacobians, it
 solved recursions, also through the inverses, whose coefficients are finite sums of products.
 Source: `04-calculus.tex:356–402,1018–1049,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -54,9 +47,6 @@ def pairArrays (m : ℕ) (T : Subring (R × R')) : Subring (CoefficientArray m R
       coeff_mul_on X.2 Y.2 ν D sum fun α β e hα hβ =>
         Finset.mem_union_right _ (Finset.mem_antidiagonal.mpr ⟨hα, hβ, e⟩)]
     exact pair_sum T D fun p _ => pair_mul T (hX p.1) (hY p.2)
-
-theorem mem_pairArrays {T : Subring (R × R')} {X : CoefficientArray m R} {X' : CoefficientArray m R'} :
-    (X, X') ∈ pairArrays m T ↔ ∀ ν, (X.coeff ν, X'.coeff ν) ∈ T := Iff.rfl
 
 theorem pair_constant {T : Subring (R × R')} {c : R} {c' : R'} (h : (c, c') ∈ T) :
     (CoefficientArray.constantHom m R c, CoefficientArray.constantHom m R' c') ∈ pairArrays m T := fun ν => by
@@ -153,7 +143,5 @@ theorem kept_coefficients {ρ : ArrayRules m q R} {ρ' : ArrayRules m q R'} (T :
       inverse := fun j r l _ => pair_mul _ (pair_adjugate _ (linear j) r l) (pair_arrayReciprocal hv
         (det_mem _ (ArrayRules.linearPart_nonneg first positive j)) (det_mem _ (ArrayRules.linearPart_nonneg first' positive' j))
         (pair_det _ (linear j))) }
-
-#print axioms kept_coefficients
 
 end Hilbert16.CleanRoom.Series

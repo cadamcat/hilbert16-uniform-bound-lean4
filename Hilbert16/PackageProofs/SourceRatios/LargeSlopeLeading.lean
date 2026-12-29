@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
-import Hilbert16.PackageProofs.SourceRatios.DependentOuterReference
-import Hilbert16.PackageProofs.SourceRatios.DomainStart
 import Hilbert16.PackageProofs.SourceRatios.LargeSlopeBackshift
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
-import Hilbert16.PackageProofs.SourceRatios.SourceWindows
+import Hilbert16.PackageProofs.SourceRatios.DependentOuterReference
 /-!
 # Leading scales dominate target gaps after backshift
 

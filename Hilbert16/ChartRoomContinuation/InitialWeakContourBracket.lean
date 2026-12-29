@@ -2,7 +2,6 @@ import Mathlib.Topology.Algebra.Ring.Real
 import Hilbert16.ChartRoomContinuation.InitialClosedContourRoots
 /-! # A continuous contour root with a closed sign bracket -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -88,7 +87,5 @@ theorem initialContinuousContourRoot_closed_bracket {cut : ℝ} {F : ℝ → ℝ
   have admitted : r u ∈ Icc (0 : ℝ) 1 := ⟨lower, upper⟩
   have correct : F u (r u) = 0 := by simpa [extended, excess, fixed (r u) admitted] using equation
   exact ⟨admitted, correct, fun t ht eq => (monotone u late).injOn ht admitted (eq.trans correct.symm)⟩
-
-#print axioms initialContinuousContourRoot_closed_bracket
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.FlagContours.Slice
 /-! # The band scale on the fringe against the join cost
 
 On the fringe of a band, where the flag errors are at most one tenth, the real part of the band scale is at most twice
@@ -14,7 +9,6 @@ one logarithm threshold puts the targets where the common flag error is at most 
 reference logarithm is `exp u`.
 Source: `02-flags.tex:581–634`; `04-calculus.tex:528–533`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -245,10 +239,5 @@ theorem exists_far_fringe_scale_re_le {R : PacketRequest m n k b} {ι : Type} (A
   have hU' : U ≤ z.re := Real.exp_le_exp.mp h1
   exact fringe_scale_re_le (A.test i).geometry sign j hz
     ((A.geometry_error_bound i z.re hback).trans (hU z.re hU').le)
-
-#print axioms phase_cos_le
-#print axioms scale_re_pos_belowSide
-#print axioms fringe_scale_re_le
-#print axioms exists_far_fringe_scale_re_le
 
 end Hilbert16.CleanRoom

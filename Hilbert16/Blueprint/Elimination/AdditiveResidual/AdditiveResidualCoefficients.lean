@@ -1,7 +1,5 @@
-import Mathlib.Algebra.MvPolynomial.Eval
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `AdditiveResidualCoefficients`

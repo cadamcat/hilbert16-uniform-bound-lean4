@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
 import Hilbert16.CleanRoom.Calculus.ScheduledDeletedRemainder
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
 import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFringes
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.SourcePayments
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Induction over the original deleted children
 
 The induction uses earlier bands and strictly smaller exponents of
@@ -25,7 +12,6 @@ on the way to the current collar.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`,
 `04-calculus.tex:494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -86,8 +72,5 @@ theorem earlierTargets (ready : ∃ far, CommonFar A far ∧ ResponseAtTargets O
   exact (bound t i z hit here earlier.1).trans
     (mul_le_mul_of_nonneg_right (Finset.single_le_sum (f := M) (fun u _ => nonneg u)
       (Finset.mem_univ _)) (Real.exp_pos _).le)
-
-#print axioms DeletedChild.induction
-#print axioms earlierTargets
 
 end Hilbert16.CleanRoom.Route

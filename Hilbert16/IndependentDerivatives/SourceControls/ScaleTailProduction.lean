@@ -2,40 +2,12 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.IndependentDerivatives.SourceControls.ArithmeticBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DisplayedBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialTailProduction
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
 import Hilbert16.IndependentDerivatives.SourceControls.MonomialTailProduction
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
+import Hilbert16.IndependentDerivatives.SourceControls.ExponentialTailProduction
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.OrdinaryCongruenceTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesCoefficientCast
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.LiftedConstants
+import Hilbert16.IndependentDerivatives.SourceControls.DisplayedBackstep
 import Hilbert16.OwningSymbols.Pending.ScaleProduct
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Current scale tails with retained original sources
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:315–354,407–452.

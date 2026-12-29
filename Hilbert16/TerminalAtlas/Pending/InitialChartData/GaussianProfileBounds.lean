@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorAnalytic
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantAnalytic
+import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 /-! # Uniform complex bounds for scalar Gaussian profiles -/
 
 noncomputable section
@@ -160,8 +153,5 @@ theorem gaussianOrdinaryDerivativeTaylor {m n k : ℕ} {F : FlagSignature m k} {
     x δ a D B rate_nonneg rate_bound amplitude
     (fun i _ _ _ point => domain i ((test i).room_ordinary_range point).1)
     value reference M
-
-#print axioms gaussianDerivativeTaylor
-#print axioms gaussianOrdinaryDerivativeTaylor
 
 end Hilbert16.TerminalAtlas.InitialChartData

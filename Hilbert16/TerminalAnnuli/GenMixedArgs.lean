@@ -1,25 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
 import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MixedTransfer
+import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.TerminalAnnuli.Passages
+import Hilbert16.TerminalAnnuli.GenLayerLetter
 /-!
 # Arguments of trimmed mixed letters over generalized atlases
 
@@ -214,8 +198,5 @@ theorem gMBase_open (M : MixedRoom D.spec) (Tmax : ℝ) :
     ext y; simp only [gMBase, mem_inter_iff, mem_preimage, mem_setOf_eq, mem_Iio]; tauto
   rw [this]
   exact (h1.inter h2).inter h3
-
-#print axioms gMPassSet_open
-#print axioms gMBase_open
 
 end Hilbert16.TerminalAnnuli

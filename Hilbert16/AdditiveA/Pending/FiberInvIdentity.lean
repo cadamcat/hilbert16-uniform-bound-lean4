@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Complex.TaylorSeries
 import Hilbert16.AdditiveA.FormalTransform
-import Hilbert16.AdditiveA.Pending.CoefficientCauchy
 import Hilbert16.AdditiveA.Pending.PowerSeriesFacts
+import Hilbert16.AdditiveA.Pending.CoefficientCauchy
 /-! # The normalized inverse of `u ∂_u - 1` -/
 
 noncomputable section

@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
 /-! # Phase contours at the prescribed forward cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -140,7 +132,5 @@ theorem initialSetup_levelRoot_at_cut {m k : ℕ} {F : FlagSignature m k} {P : F
   exact (th_strictMonoOn H sign (le_refl j) (T.start_lt late) (by linarith [(T.reg late).err])).injOn
     (T.mem_Ioo_range late j (by rw [abs_of_nonneg size.1]; exact size.2))
     (T.mem_Ioo_range late j (T.abs_lroot_le sign j level late)) (ours.trans theirs.2.2.symm)
-
-#print axioms initialSetup_levelRoot_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,13 +1,7 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
+import Hilbert16.BoxKernels.UniformCauchyBounds
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.StateDerivFderiv
-import Hilbert16.BoxKernels.UniformCauchyBounds
 /-!
 # Cauchy bound for the second state derivative
 -/

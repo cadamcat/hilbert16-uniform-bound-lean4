@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Matching.WordData.CyclicNext
-import Hilbert16.Blueprint.Matching.WordData.Endpoints
-import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
 import Hilbert16.Blueprint.Matching.WordData.WordEndpointPair
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
-import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
 import Hilbert16.MatchingSystems.Hyperbolicity
-import Hilbert16.MatchingSystems.LinkVariation
+import Hilbert16.Blueprint.Matching.WordData.WordRepresentation
 import Hilbert16.MatchingSystems.Minors
-import Hilbert16.Rotation.Basic
-import Hilbert16.Rotation.PolynomialVariation
 /-!
 # Endpoints of matching words
 

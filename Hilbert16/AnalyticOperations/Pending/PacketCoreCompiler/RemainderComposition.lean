@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderVanishing
-import Hilbert16.Blueprint.Controls
 /-! # Differentiated Taylor remainders under actual input substitution -/
 
 noncomputable section

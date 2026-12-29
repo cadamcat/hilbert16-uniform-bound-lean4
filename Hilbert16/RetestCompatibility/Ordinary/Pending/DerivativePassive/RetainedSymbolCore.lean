@@ -1,84 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWords
-import Hilbert16.IndependentDerivatives.SourceControls.ElementaryBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.IndependentDerivatives.SourceControls.FreeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.PrefixTail
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ZeroTail
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.DerivTails
 import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.FreeSymbolAtlas
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailDemandWords
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedRates
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
 /-! # A single descending family of retained owning symbols -/
 
 noncomputable section
@@ -169,33 +95,10 @@ theorem retainedSymbols_sources (C : PacketCore Tag F n b) (D : PacketData C)
   exact ⟨theta, pos, symbolTail_factorTransport (retainedOwningTail C D j slot) theta src,
     symbolBackstep_of_tail (retainedOwningTail C D j slot) stable⟩
 
-theorem retainedSymbols_free_zero (C : PacketCore Tag F n b) (D : PacketData C)
-    (l : Fin k) (i : Fin n) (imaginary : Bool) :
-    (retainedSymbols C D (F.freeNode l) (Fin.castAdd k i, imaginary)).atlas.tree.array.IsZero := by
-  change (retainedOwningTail C D (F.freeNode l) (Fin.castAdd k i, imaginary)).atlas.tree.array.IsZero
-  rw [retainedOwningTail_free C D _ _ ⟨l, rfl⟩]
-  exact selectedFreeTail_zero C D _ i imaginary _
-
-/-- Every dependent symbol retains the entire internal formal recipe.
-Source: 04-calculus.tex:315–354,356–402. -/
-theorem retainedSymbols_dependent_array (C : PacketCore Tag F n b) (D : PacketData C)
-    (j : Fin m) (slot : ComplexDerivativeSlot (n + k)) (hi : j.val + 1 < m)
-    (hj : j ∉ Set.range F.freeNode) (sign : Bool) (ν : Retest.FlagExponent m) :
-    ((retainedSymbols C D j slot).atlas.tree.array sign).coeff ν =
-      if ∀ (q : Fin m) (_ : q.val < j.val), exponentCoordinates m ν q = 0 then
-        ((((retainedSymbolSeries C D j hi slot (fun q _ s => retainedOwningTail C D q s)
-          (retainedLaterSources C D j hi slot)).coef
-          (exponentCoordinates m ν j)).tail.atlas.tree.array sign).coeff ν)
-      else 0 := by
-  change ((retainedOwningTail C D j slot).atlas.tree.array sign).coeff ν = _
-  rw [retainedOwningTail_dependent C D j slot hi hj]
-  exact retainedDependent_array C D j slot hi hj _ (retainedLaterSources C D j hi slot) sign ν
-
 end Hilbert16.RetestCompatibility.DerivativePassive
 
 /-! # Derivative word bounds on the retained owning tails -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -376,9 +279,6 @@ theorem bandTailCoreOf_wordsBounded (BA : BandAtlas BD) (RE : BandRootEstimates 
 
 end Band
 
-#print axioms TailSeries.exp_wordsBounded
-#print axioms bandTailCoreOf_wordsBounded
-
 end Hilbert16.OwningSymbols
 
 namespace Hilbert16.IndependentDerivatives
@@ -469,9 +369,6 @@ theorem derivativeSeries_wordsBounded (l : Fin m)
   · exact CoefTail.zero_wordsBounded 1
 
 end Series
-
-#print axioms derivativeTailCoreOf_wordsBounded
-#print axioms derivativeSeries_wordsBounded
 
 end Hilbert16.IndependentDerivatives
 
@@ -691,15 +588,10 @@ theorem retainedSymbols_words_mono (i : Fin m) (slot : ComplexDerivativeSlot (n 
       retainedDependent_words_eq C D i hi slot _ (retainedLaterSources C D i hi slot) free children Q _]
     exact fun _ hw => mem_jetWords.mpr ((mem_jetWords.mp hw).trans (Nat.add_le_add_right (Finset.sup_mono sub) 1))
 
-#print axioms retainedExpCoef_wordsBounded
-#print axioms retainedDependent_words_eq
-#print axioms retainedSymbols_words_mono
-
 end Hilbert16.RetestCompatibility.DerivativePassive
 
 /-! # Derivative words with the retained owning symbols -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -709,31 +601,5 @@ open Hilbert16.Blueprint Hilbert16.IndependentDerivatives Hilbert16.PacketCalcul
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {p : Fin m}
   {π : Space p.val} {g : Bool → LiftedFunction Tag (n + k)}
-
-set_option maxHeartbeats 1000000 in
-open Hilbert16.RetestCompatibility.DerivativePassive in
-/-- The retained owning symbols preserve word inclusion when the
-coefficient input does. -/
-theorem derivativeTailCoreOf_retained_readsWords
-    (T : PacketTailCore C D p π g) (slot : ComplexDerivativeSlot (n + k))
-    (root : ∀ sign, reachableRawPrefix (prefixTailCoreOf T).atlas.tree sign (Nat.le_of_lt p.isLt) π)
-    (control : DerivativeProductControl (prefixTailCoreOf T) slot
-      (fun q _ => retainedSymbols C D q slot))
-    (base : TailDemandReadsWords T) :
-    TailDemandReadsWords (derivativeTailCoreOf (prefixTailCoreOf T) slot
-      (fun q _ => retainedSymbols C D q slot) root control) := by
-  let symbols : ∀ q : Fin m, p ≤ q → OwningDerivativeSymbol C q slot :=
-    fun q _ => retainedSymbols C D q slot
-  have baseWords : TailDemandReadsWords (prefixTailCoreOf T) := base
-  apply derivativeTailCoreOf_readsWords (prefixTailCoreOf T) slot symbols root control baseWords
-  intro q h R Q r s subset
-  exact retainedSymbols_words_mono C D q slot r s subset
-
-open Hilbert16.RetestCompatibility.DerivativePassive in
-theorem retainedOwningTail_readsWords (i : Fin m) (slot : ComplexDerivativeSlot (n + k)) :
-    TailDemandReadsWords (retainedOwningTail C D i slot).toPacketTailCore := by
-  intro R Q r q subset
-  exact retainedSymbols_words_mono C D i slot
-    (show TailRequest i R from r) (show TailRequest i Q from q) subset
 
 end Hilbert16.OwningSymbols

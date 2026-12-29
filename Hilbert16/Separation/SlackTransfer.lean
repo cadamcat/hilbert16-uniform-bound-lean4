@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BoundedTransfer
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledSlices
 import Hilbert16.Separation.FiniteRectangles
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.StripWeight
 /-!
 Positive real slack, rather than an exact coordinate identity, suffices
 for the rectangle propagation weight. On actual finite selected components,
@@ -157,7 +144,3 @@ theorem exists_dependent_finite_rectangle_slack_transfer (Q : CoupledQuantitativ
     (fun w hw => hfrontier w (frontier_subset_closure hw) (hedges w hw)) z hz hx hy
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.stripWeight_re_lower_of_left_slack
-#print axioms Hilbert16.Separation.exists_bounded_proxy_rectangle_slack_transfer
-#print axioms Hilbert16.Separation.exists_dependent_finite_rectangle_slack_transfer

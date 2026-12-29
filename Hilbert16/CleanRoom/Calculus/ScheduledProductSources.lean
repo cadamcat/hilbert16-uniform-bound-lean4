@@ -1,42 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.MemberFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledAnchorStates
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledJointNative
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledLocalSources
-import Hilbert16.CleanRoom.Calculus.ScheduledNativeRegistration
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledProductPlans
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
 import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceLayer
+import Hilbert16.CleanRoom.Calculus.ScheduledJoinlessExtension
+import Hilbert16.CleanRoom.Calculus.ScheduledProductPlans
 import Hilbert16.CleanRoom.Calculus.ScheduledUniformRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedRebase
-import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.Separation.SuccessorFamilies
 /-! # The registered native paths after a product restriction
 
 The smaller product keeps the available histories. Send the original
@@ -47,7 +15,6 @@ same mark, so the earlier chart reads that very strip.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255`,
 `04-calculus.tex:34–77,223–241,623–652,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -132,11 +99,6 @@ theorem joinlessSources_recut {old : ∀ e, (Y e).core.realDomain ⊆ C.realDoma
     Q.hasSource_of_flags (base := ctx) (fun seed => room.ofFlagEval seed) (fun _ => rfl) rfl rfl le_rfl
       subset_rfl fit (make area sub x joins within jet taylor angles)
   exact earlier.on_product D regime
-
-#print axioms ScheduledWindowCohort.HasSource.on_product
-#print axioms productCarrier
-#print axioms LocalSources.recut
-#print axioms joinlessSources_recut
 
 end PreparedListAnswerData
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

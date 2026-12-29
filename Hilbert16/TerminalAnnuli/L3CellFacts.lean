@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Frame
-import Hilbert16.TerminalAnnuli.L3FrameCell
 import Hilbert16.TerminalAnnuli.L3FrameData
-import Hilbert16.TerminalAnnuli.L3FrameRates
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathEst
 import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3SpecData
 import Hilbert16.TerminalAnnuli.L3TopData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Numeric facts of frame straightening cells
 
@@ -144,9 +124,6 @@ theorem l3_cell_facts (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusData P ε)
     have := (l3FrameCellData C N F hfit q hq hnorm).T.δ_pos
     linarith
   exact ⟨hs, hε0, hRβ, hRslope, hRam, hT0, hry, hy0r, hfastK, hy0, hsmallK, ho0r⟩
-
-#print axioms l3cell_fastK_le
-#print axioms l3_cell_facts
 
 set_option maxHeartbeats 1000000 in
 /-- The straightened factor bound of a frame cell. -/

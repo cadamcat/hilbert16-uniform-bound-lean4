@@ -1,6 +1,4 @@
 import Hilbert16.ScalarSubdivision.CompactRationalJets
-import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
-import Hilbert16.ScalarSubdivision.RationalJetNonvanishing
 /-! # The missing next coefficient forces a lower jet order -/
 
 noncomputable section
@@ -104,9 +102,5 @@ theorem compact_centered_polynomial_jet_lower_bound
   · obtain ⟨x, hx, hmin⟩ := hK.exists_isMinOn hne hcontinuous.continuousOn
     exact ⟨J x, hpositive x hx, fun y hy => hmin hy⟩
   · exact ⟨1, zero_lt_one, fun x hx => (hne ⟨x, hx⟩).elim⟩
-
-#print axioms polynomial_eq_shifted_power_of_jets_zero
-#print axioms centered_polynomial_lower_jet_nonvanishing
-#print axioms compact_centered_polynomial_jet_lower_bound
 
 end Hilbert16.ScalarSubdivision

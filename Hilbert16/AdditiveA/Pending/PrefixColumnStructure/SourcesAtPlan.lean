@@ -1,30 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.Pending.PrefixSources
 import Hilbert16.AdditiveA.Pending.RawSourceLossEventOfModulus
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.TransitionWindow
 /-! # Planned estimates for additive column certificates -/
 
 noncomputable section
@@ -213,9 +188,3 @@ theorem additivePrefix_columnSources (hmodel : IsAdditiveModel model)
   }⟩
 
 end Hilbert16.AdditiveA
-
-#print axioms Hilbert16.AdditiveA.holomorphic_sourceDecomposition_zero_on_region
-#print axioms Hilbert16.AdditiveA.additivePrefix_terminalPointBound
-#print axioms Hilbert16.AdditiveA.additivePrefix_weightedDefect_independent
-#print axioms Hilbert16.AdditiveA.additivePrefix_rawPointGrowth
-#print axioms Hilbert16.AdditiveA.additivePrefix_columnSources

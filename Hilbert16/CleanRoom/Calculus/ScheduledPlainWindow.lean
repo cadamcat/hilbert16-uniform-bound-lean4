@@ -1,41 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PlainWindowBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmittedWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralPlainReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralTrialCover
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowAtMarks
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmittedLiteralCleanup
+import Hilbert16.CleanRoom.Calculus.SelectedBoundedReplyRead
 import Hilbert16.CleanRoom.Calculus.ScheduledPlainGaps
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindowAtMarks
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralTrialCover
 /-! # The zero-prefix window on the literal reference
 
 The reference retains the marks and the logarithms of each trial
@@ -43,7 +12,6 @@ point. The derivative words enter only in the order of the plain
 band estimates and the resulting numerical bounds.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:46–77,494–537,540–605,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -106,7 +74,5 @@ theorem literalZeroWindow (H : RegularOperation A B) (wide : V.power < power)
       BandRead (A.core e) R M 0 (min (admissionBall H / 8) 1 / 2)
         (fun l => (fam.test (member a)).path.referenceLog (F.freeNode l) (X.point a).re) rep
   exact (congrArg₂ atBand signEq bandEq).mp (bands a window.1 gateReady e)
-
-#print axioms literalZeroWindow
 
 end Hilbert16.CleanRoom.PositiveAnalytic

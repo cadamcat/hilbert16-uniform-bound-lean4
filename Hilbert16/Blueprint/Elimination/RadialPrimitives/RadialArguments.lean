@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfiles
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `radialArguments`

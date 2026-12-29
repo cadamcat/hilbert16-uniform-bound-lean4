@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LaterArgumentBounds
-import Hilbert16.OneRateLayers.Pending.LayerExponentPos
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.FlagPresentationUnusedExtraction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateUnusedExponents
@@ -27,7 +9,6 @@ and the same weighted prefix function on the fine chart.
 Source: `03-separation.tex:132–147`, `04-calculus.tex:1107–1137`,
 `07-regular.tex:449–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -96,7 +77,5 @@ theorem layerPrefix_snoc_zero_of_unused (X : LayerChargeDescription Φ) (word : 
         layerBandWeight X C word A' E' j.val (layerCharge A' α) d x := by
       simp only [layerBandWeight, cut]
     rw [weight, congrFun (extraction (layerCharge A' α) d).2 x]
-
-#print axioms layerPrefix_snoc_zero_of_unused
 
 end Hilbert16.OneRateLayers

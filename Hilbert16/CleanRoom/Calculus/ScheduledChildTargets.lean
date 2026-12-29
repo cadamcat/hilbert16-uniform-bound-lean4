@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeRate
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeReduction
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLevel
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningParts
+import Hilbert16.CleanRoom.Calculus.ScheduledNegativeLevel
 /-! # Individual negative jet bounds at the forward targets
 
 The positive gap request places every negative child on the original
@@ -24,7 +9,6 @@ fringe. The common response threshold and the marked decay threshold
 give its domain and the estimate at the same point.
 Source: `03-separation.tex:132–147,1335–1354`, `04-calculus.tex:46–77,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,7 +65,5 @@ theorem CoreConfiguration.targetChildJets (c : CoreConfiguration D S room words)
     simp only [FreePath.joinCost, FreePath.rate, FreePath.scale, c.O.referenceLog_eq i]
   rw [cost] at estimate
   exact estimate
-
-#print axioms CoreConfiguration.targetChildJets
 
 end Hilbert16.CleanRoom

@@ -1,18 +1,10 @@
-import Mathlib.Analysis.Complex.Trigonometric
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `LowerJetInterpolant`

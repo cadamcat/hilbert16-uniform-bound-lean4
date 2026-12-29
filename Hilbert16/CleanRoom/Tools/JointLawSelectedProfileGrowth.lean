@@ -1,25 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialStripData
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
-import Hilbert16.OrdinaryPacketPackages.Passive.ProfiledValues
-import Hilbert16.OrdinaryPacketPackages.Pending.PassiveProfile.CertifiedSourceCutRebase
-import Hilbert16.OrdinaryPacketPackages.Pending.ProfiledOrdinaryFamily
+import Hilbert16.OrdinaryPacketPackages.Affine.Differentiated
 import Hilbert16.OrdinaryPacketPackages.Pending.ProfiledRoomGrowth
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorGerms
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ProjectedRoom
+import Hilbert16.OrdinaryPacketPackages.Pending.ProfiledOrdinaryFamily
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.RebaseDomainsClause
 /-! # Ordinary growth and Taylor control of selected value-offset profiles -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -109,8 +96,5 @@ theorem SelectedHistoryFamily.profile_ordinaryTaylor (S : SelectedHistoryFamily 
         rw [← mul_assoc]
         exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left S.family.commonBound_positive.le)
           (pow_nonneg (abs_nonneg v) _)
-
-#print axioms SelectedHistoryFamily.profile_rateGapOrdinaryGrowth
-#print axioms SelectedHistoryFamily.profile_ordinaryTaylor
 
 end Hilbert16.Blueprint

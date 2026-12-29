@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.MovingCenter
 import Hilbert16.ScalarSubdivision.RegularPoles
+import Hilbert16.ScalarSubdivision.CellFibers
+import Hilbert16.ScalarSubdivision.DefinableComposition
 /-! # Moving pole-center charts over open clock bands -/
 
 noncomputable section
@@ -134,21 +127,5 @@ def clockBandDomain (P : ScalarIdentityPiece A) (C : ClockBandCenter a) (σ : �
 def clockBandPiece (P : ScalarIdentityPiece A) (C : ClockBandCenter a)
     {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) : ScalarIdentityPiece A :=
   movingCenterPiece P C.value hσ (clockBandDomain P C σ)
-
-def poleClockBandCenter {a : ℕ} {f : MvPolynomial (Fin (a + 1 + 1)) ℝ}
-    (F : RegularPolynomialFactorizations f) (j : Fin F.count) (i : Fin (F.degree j))
-    (hopen : ∀ p : Space a, IsOpen {t : ℝ | Fin.snoc p t ∈ F.base j}) :
-    ClockBandCenter a where
-  base := F.base j
-  base_definable := F.baseDefinable j
-  fiber_open := hopen
-  center := fun q => (F.pole j i q).re
-  center_definable := F.pole_real_definable j i
-  center_analytic q hq := (Complex.reCLM.analyticAt _).comp_analyticWithinAt
-    (F.pole_analytic j i q hq)
-
-#print axioms clockBandDomain
-#print axioms clockBandPiece
-#print axioms poleClockBandCenter
 
 end Hilbert16.ScalarSubdivision

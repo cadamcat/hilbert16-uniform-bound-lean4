@@ -1,10 +1,4 @@
-import Mathlib.Analysis.Complex.Trigonometric
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `OrdinaryInterpolationScheme`

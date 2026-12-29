@@ -1,9 +1,4 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.RescaledRootFields
 import Hilbert16.TerminalModels.RootShellLower
 /-! # Derivative bounds for bounded holomorphic factors
@@ -94,34 +89,6 @@ theorem deriv_lipschitz_of_bounded {f : ℂ → ℂ} {z₀ : ℂ} {r B : ℝ} (h
   exact (convex_closedBall z₀ (r / 4)).norm_image_sub_le_of_norm_deriv_le
     hdiff hbound hw hz
 
-/-- On a real slice of a real-valued holomorphic function, the real
-derivative has the same norm as the complex derivative. -/
-theorem abs_real_deriv_eq_norm_deriv {φ : ℂ → ℂ} {w₀ : ℝ}
-    (hφ : DifferentiableAt ℂ φ (w₀ : ℂ))
-    (hre : ∀ t : ℝ, (φ (t : ℂ)).im = 0) :
-    |deriv (fun t : ℝ => (φ (t : ℂ)).re) w₀| = ‖deriv φ (w₀ : ℂ)‖ := by
-  have hD : HasDerivAt φ (deriv φ (w₀ : ℂ)) (w₀ : ℂ) := hφ.hasDerivAt
-  have h1 : HasDerivAt (fun y : ℝ => φ (y : ℂ)) (deriv φ (w₀ : ℂ)) w₀ :=
-    hD.comp_ofReal
-  have h2 : HasDerivAt (fun y : ℝ => (φ (y : ℂ)).re) ((deriv φ (w₀ : ℂ)).re) w₀ :=
-    hD.real_of_complex
-  have hfun : (fun y : ℝ => (((fun t : ℝ => (φ (t : ℂ)).re) y : ℂ))) =
-      (fun y : ℝ => φ (y : ℂ)) := by
-    funext y
-    show (((φ ((y : ℝ) : ℂ)).re : ℝ) : ℂ) = φ ((y : ℝ) : ℂ)
-    exact Complex.ext rfl (by rw [Complex.ofReal_im]; exact (hre y).symm)
-  have h3 : HasDerivAt (fun y : ℝ => (((fun t : ℝ => (φ (t : ℂ)).re) y : ℂ)))
-      ((deriv φ (w₀ : ℂ)).re) w₀ := h2.ofReal_comp
-  rw [hfun] at h3
-  have huniq := h1.unique h3
-  have hderiv : deriv (fun t : ℝ => (φ (t : ℂ)).re) w₀ =
-      (deriv φ (w₀ : ℂ)).re := h2.deriv
-  have hnorm : ‖deriv φ (w₀ : ℂ)‖ = |(deriv φ (w₀ : ℂ)).re| := by
-    conv_lhs => rw [huniq]
-    rw [Complex.norm_real, Real.norm_eq_abs]
-  rw [hderiv]
-  exact hnorm.symm
-
 /-- A derivative margin at the center spreads to a nearby ball, with
 explicit Lipschitz loss. -/
 theorem complex_deriv_margin_near_center {φ : ℂ → ℂ} {zc : ℂ} {R B m : ℝ}
@@ -168,69 +135,5 @@ theorem complex_deriv_margin_near_center {φ : ℂ → ℂ} {zc : ℂ} {R B m : 
     rw [e, norm_sub_rev] at h2
     exact h2
   linarith [hcenter]
-
-/-- Real-slice derivative margin from a complex margin near the real center:
-the input the shell lower bound needs, from the holomorphic root margin. -/
-theorem shell_real_deriv_margin {k n : ℕ} (F : BoundedAnalyticField (k + n + 1))
-    (β : Space k) (X : Space n) (ρc : ℝ) {R B m s δ : ℝ} (hR : 0 < R) (hm : 0 < m)
-    (zc : ℂ) (hproxC : ‖(ρc : ℂ) - zc‖ ≤ δ) (hRAD : s + δ ≤ R / 4)
-    (hlip : (32 * B / R ^ 2) * (s + δ) ≤ m / 2)
-    (hφ : AnalyticOnNhd ℂ
-      (fun ζ => F.value (factorArgs (complexify β) (complexify X) ζ)) (ball zc R))
-    (hB : ∀ z ∈ ball zc R,
-      ‖F.value (factorArgs (complexify β) (complexify X) z)‖ ≤ B)
-    (hcenter : m ≤ ‖deriv
-      (fun ζ => F.value (factorArgs (complexify β) (complexify X) ζ)) zc‖)
-    (hreal : ∀ t : ℝ, complexify (Fin.append (Fin.append β X)
-      (fun _ : Fin 1 => t)) ∈ F.domain) :
-    ∀ w ∈ Metric.ball ρc s, m / 2 ≤ |deriv
-      (fun w => F.realValue (Fin.append (Fin.append β X)
-        (fun _ : Fin 1 => w))) w| := by
-  have hre : ∀ t : ℝ,
-      ((fun ζ => F.value (factorArgs (complexify β) (complexify X) ζ)) (t : ℂ)).im
-        = 0 := by
-    intro t
-    show (F.value (factorArgs (complexify β) (complexify X) (t : ℂ))).im = 0
-    have harg : factorArgs (complexify β) (complexify X) (t : ℂ) =
-        complexify (Fin.append (Fin.append β X) (fun _ : Fin 1 => t)) := by
-      rw [complexify_factorArgs]
-    rw [harg]
-    exact F.real_values _ (hreal t)
-  have hg : (fun w : ℝ => F.realValue (Fin.append (Fin.append β X)
-      (fun _ : Fin 1 => w))) =
-      (fun t : ℝ => ((fun ζ => F.value
-        (factorArgs (complexify β) (complexify X) ζ)) (t : ℂ)).re) := by
-    funext t
-    show (F.value (complexify (Fin.append (Fin.append β X)
-      (fun _ : Fin 1 => t)))).re = _
-    rw [complexify_factorArgs]
-  intro w hw
-  have hcmplx : w ∈ ball ρc s → (w : ℂ) ∈ ball (ρc : ℂ) s := by
-    intro hw
-    have hw' : dist w ρc < s := hw
-    show dist (w : ℂ) (ρc : ℂ) < s
-    have hdist : dist (w : ℂ) (ρc : ℂ) = dist w ρc := by
-      rw [dist_eq_norm, dist_eq_norm, ← Complex.ofReal_sub, Complex.norm_real,
-        Real.norm_eq_abs]
-    rwa [hdist]
-  have hmargin := complex_deriv_margin_near_center hR hφ hB hm hcenter
-    (ρc := (ρc : ℂ)) (le_of_lt (by
-      have := pos_of_mem_ball hw
-      linarith)) hproxC hRAD hlip _ (hcmplx hw)
-  rw [hg]
-  have hdiff : DifferentiableAt ℂ
-      (fun ζ => F.value (factorArgs (complexify β) (complexify X) ζ)) (w : ℂ) := by
-    have hwR : (w : ℂ) ∈ ball zc R := by
-      have h1d : dist (w : ℂ) (ρc : ℂ) < s := hcmplx hw
-      have h2 : dist (w : ℂ) zc ≤ dist (w : ℂ) (ρc : ℂ) + dist (ρc : ℂ) zc :=
-        dist_triangle _ _ _
-      have h3 : dist (ρc : ℂ) zc ≤ δ := by
-        rw [dist_eq_norm]
-        exact hproxC
-      show dist (w : ℂ) zc < R
-      linarith [hRAD, hR]
-    exact (hφ _ hwR).differentiableAt
-  have hident := abs_real_deriv_eq_norm_deriv hdiff hre
-  linarith [hmargin]
 
 end Hilbert16.TerminalModels

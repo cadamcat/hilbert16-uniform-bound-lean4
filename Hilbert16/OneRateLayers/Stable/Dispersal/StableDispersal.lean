@@ -1,82 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartRoomsAnchored
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
-import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LiftCoherence
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.Pending.RatioDominanceBelowSide
-import Hilbert16.OneRateLayers.Pending.RoomGrowthCover
-import Hilbert16.OneRateLayers.Pending.RoomGrowthUnion
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlanned
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.PlanTaylorOrder
-import Hilbert16.OneRateLayers.RawPlanning
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.ChartRestriction
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.AbsentRoomGrowth
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.CentralRoomGrowth
+import Hilbert16.OneRateLayers.LayerDispersal
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableSourcesAssembly
+import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitions
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.FamilyGrowth
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixLateRoomGrowth
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixWeightedRoomGrowth
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableClockSector
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCoverageAssembly
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCoverageChart
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableExtractDomain
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StablePlanFits
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StablePlanItems
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StablePlanKeeps
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableSourcesAssembly
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableBoxRoom
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableTransitions
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # The flag dispersal of a one-rate stable jet
 
@@ -532,7 +462,5 @@ def stableChartDispersal (X : StableChargeDescription Φ) (C : StableCertificate
       hM, hbuf, hpoly, herr, _href, _hord⟩
     exact hcov T.errorFromStart hrooms hM hbuf hpoly (T.errorFromStart_error_le _ herr)
   coverage_chart := stableJet_coverage_chart X C hC A word
-
-#print axioms stableJet_coverage
 
 end Hilbert16.OneRateLayers

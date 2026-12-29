@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.RealProjection
 /-! # Bounded jets of the rational derivative of a coordinate rule -/
 

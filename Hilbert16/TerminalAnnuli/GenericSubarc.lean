@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.EndpointFlow.EndpointFlowGerm
-import Hilbert16.EndpointIntegrals.EndpointIdentities
-import Hilbert16.EndpointIntegrals.FlowConstancy
-import Hilbert16.TerminalAnnuli.EndpointTie
-import Hilbert16.TerminalAnnuli.LogArgsAnalytic
 import Hilbert16.TerminalAnnuli.LogSubarc
-import Hilbert16.TerminalAnnuli.SubarcClock
-import Hilbert16.TerminalAnnuli.TransverseRegular
 /-!
 # Terminal subarcs from vanishing along paths and right-endpoint regularity
 
@@ -181,7 +170,5 @@ theorem terminal_subarc_of_vanishing (P : ScalarIdentityPiece A) (L : TerminalLe
       have h1 := hfac_id x hx.1
       simp only [hMf, hι, endpointPair_left_right] at h1
       exact h1 }
-
-#print axioms terminal_subarc_of_vanishing
 
 end Hilbert16.TerminalAnnuli

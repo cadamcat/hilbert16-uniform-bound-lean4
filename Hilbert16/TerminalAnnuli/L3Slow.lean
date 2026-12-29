@@ -40,12 +40,6 @@ theorem slowEmbedCLM_apply (Xs : ComplexSpace S0.card) : slowEmbedCLM S0 Xs = sl
 theorem slowEmbed_zero : slowEmbed S0 0 = 0 := by
   funext j; by_cases hj : j ∈ S0 <;> simp [slowEmbed, hj]
 
-theorem norm_slowEmbed_le (Xs : ComplexSpace S0.card) : ‖slowEmbed S0 Xs‖ ≤ ‖Xs‖ := by
-  refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun j => ?_
-  by_cases hj : j ∈ S0
-  · simp only [slowEmbed, hj, dite_true]; exact norm_le_pi_norm _ _
-  · simp only [slowEmbed, hj, dite_false, norm_zero]; exact norm_nonneg _
-
 end SlowEmbed
 
 section SlowFactor
@@ -181,9 +175,5 @@ theorem inv_slowFactor_facts (c : ComplexSpace (k + r + 1)) (ρ : ℝ) (hρ : 0 
       _ = 1 / 3 := by norm_num
 
 end SlowFactor
-
-#print axioms slowEmbedCLM_apply
-#print axioms slowFactor_near_one
-#print axioms inv_slowFactor_facts
 
 end Hilbert16.TerminalAnnuli

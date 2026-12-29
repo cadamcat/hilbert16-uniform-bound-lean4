@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.Family
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Differentiated
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Evaluation
+import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.LabelGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Uniform
 /-! # The original ordinary tests in a narrowed packet reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
@@ -161,10 +148,5 @@ theorem flagResponse_retains_ordinary (O : FlagPacketResponse A seed) {M : ℕ}
   exact ⟨W.toFlagResponse D, W.ordinary, W.anchor_later, ⟨W.taylor taylor⟩,
     D.transition_cuts, D.background_cuts, W.labelGrowth, fun _ => W.targets D, W.numerical_losses D,
     W.toFlagResponse_keepsJoins D⟩
-
-#print axioms NarrowedResponse.toFlagResponse
-#print axioms NarrowedResponse.targets
-#print axioms NarrowedResponse.numerical_losses
-#print axioms flagResponse_retains_ordinary
 
 end Hilbert16.InversePackets.DatumEstimates.ControlledResponse

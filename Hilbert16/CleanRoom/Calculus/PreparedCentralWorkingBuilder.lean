@@ -2,90 +2,19 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FittedCentralInitialBuilder
-import Hilbert16.CleanRoom.Calculus.FittedReservedMemberPay
-import Hilbert16.CleanRoom.Calculus.GraphRules
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
 import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedCentralTrialData
-import Hilbert16.CleanRoom.Calculus.PreparedFittedInitial
+import Hilbert16.CleanRoom.Calculus.CoreSquare
+import Hilbert16.CleanRoom.Calculus.CappedOldAnswerClass
+import Hilbert16.CleanRoom.Calculus.SolvedGrowthTailPlan
 import Hilbert16.CleanRoom.Calculus.PreparedFittedLaterProgram
-import Hilbert16.CleanRoom.Calculus.PreparedFittedSolvedAnswer
-import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.PreparedShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedSweepsOnSelectedSlot
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
+import Hilbert16.CleanRoom.Calculus.PreparedSquareSheetTrialsReserve
+import Hilbert16.CleanRoom.Calculus.PreparedCentralTrialData
 import Hilbert16.CleanRoom.Calculus.ScheduledListReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroReserve
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SolvedAnswerCofinalColumns
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedListConstants
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAssembly
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPaysFor
-import Hilbert16.CleanRoom.Calculus.SolvedReferenceColumns
-import Hilbert16.CleanRoom.Calculus.SolvedReplies
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowSheetService
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.PreparedSweepsOnSelectedSlot
 /-! # The fitted numerical construction of a prepared solved list -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -144,22 +73,6 @@ def PreparedCentralWorkingSelection {T : Type}
                 match scheduled with
                 | none => 13 ≤ a.reserve
                 | some _ => 13 ≤ a.reserve ∧ a.sourceFloor = sourceFloor
-
-/-- The working class of a fixed joint demand has a positive angle
-ceiling and pays its scheduled cutoff floor. -/
-def PreparedCentralWorkingClass {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T) (g' : Fin v → PacketRequest m n k b → ℝ)
-    (kept : KeptItems m v) (part : Set (Fin v)) (bounded : Bool)
-    (items : Fin v → PacketRequest m n k b)
-    (need : Fin v → PacketRequest m (n + q) k (Fin.append b u))
-    (level : ℕ) (powers : List ℕ) (cap : T → Fin m → ℝ) (readOrder : ℕ → ℕ)
-    (lower : Fin m → ℝ) (scheduled : Option (ScheduledReplyControls (V.restrict frameCut))) : Prop :=
-  (∀ t j, 0 < cap t j) ∧ (∀ t j, lower j ≤ cap t j) ∧
-    match scheduled with
-    | none => PreparedCentralWorkingSelection law Gx X V' key g' kept part bounded items need level powers cap readOrder none 0
-    | some controls => ∃ sourceFloor : ℝ, 0 < sourceFloor ∧
-        PreparedCentralWorkingSelection law Gx X V' key g' kept part bounded items need level powers cap readOrder
-          (some controls) sourceFloor
 
 /-- The selected working model announces a reserve bound for the
 joint answer before the old working answer is supplied. -/
@@ -222,95 +135,6 @@ def PreparedCentralWorkingClassWithReserve {T : Type}
     | some controls => ∃ sourceFloor : ℝ, 0 < sourceFloor ∧
         PreparedCentralWorkingSelectionWithReserve services Gx X V' key g' kept part bounded items need level powers cap readOrder
           reserveBounded (some controls) sourceFloor inner outer uniform
-
-
-/-- Project the same working selection to the interface for readers
-that only use the geometric margin and source floor. -/
-theorem PreparedCentralWorkingClassWithReserve.toWorkingClass {T : Type}
-    {key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T} {growth : Fin v → PacketRequest m n k b → ℝ}
-    {kept : KeptItems m v} {part : Set (Fin v)} {bounded : Bool}
-    {items : Fin v → PacketRequest m n k b} {need : Fin v → PacketRequest m (n + q) k (Fin.append b u)}
-    {level : ℕ} {powers : List ℕ} {cap : T → Fin m → ℝ} {readOrder : ℕ → ℕ}
-    {lower : Fin m → ℝ} {reserveBounded : Prop} {scheduled : Option (ScheduledReplyControls (V.restrict frameCut))}
-    (working : PreparedCentralWorkingClassWithReserve law.answerData Gx X V' key growth kept part bounded items need level powers
-      cap readOrder lower reserveBounded scheduled) :
-    PreparedCentralWorkingClass law Gx X V' key growth kept part bounded items need level powers cap readOrder lower
-      scheduled := by
-  have forget (schedule : Option (ScheduledReplyControls (V.restrict frameCut))) (sourceFloor : ℝ)
-      (select : PreparedCentralWorkingSelectionWithReserve law.answerData Gx X V' key growth kept part bounded items need level powers
-        cap readOrder reserveBounded schedule sourceFloor) :
-      PreparedCentralWorkingSelection law Gx X V' key growth kept part bounded items need level powers
-        cap readOrder schedule sourceFloor := by
-    intro bound model
-    obtain ⟨_, _, _, _, atModel⟩ := select bound
-    obtain ⟨near, jets, _, opened, germ, _, _, orders, _, _, _, atAnswer⟩ := atModel model
-    refine ⟨near, jets, opened, germ, orders, fun a on contains jet taylor cls safe capped => ?_⟩
-    apply law.answerData.withTrialControls_of_paid a schedule
-    intro paid
-    obtain ⟨side, serve⟩ := (atAnswer a on contains jet taylor cls safe capped).read paid
-    refine ⟨side, fun c follows clock closed ordinary fits roomIn onU joins asked => ?_⟩
-    obtain ⟨next, oldEq, workingEq, partEq, _, facts⟩ :=
-      serve c follows clock closed ordinary fits roomIn onU joins asked
-    exact ⟨next, oldEq, workingEq, partEq, facts⟩
-  obtain ⟨positive, capLower, chooseClass⟩ := working
-  refine ⟨positive, capLower, ?_⟩
-  cases scheduled with
-  | none => exact forget none 0 chooseClass
-  | some controls =>
-    obtain ⟨floor, floor0, select⟩ := chooseClass
-    exact ⟨floor, floor0, forget (some controls) floor select⟩
-
-/-- A finite demand fixes the member items and announces the solved
-precision before the old working answer is selected. -/
-def PreparedCentralWorkingConstructionBy {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T) (g' : Fin v → PacketRequest m n k b → ℝ)
-    (kept : KeptItems m v) (part : Set (Fin v)) (bounded : Bool := false)
-    (lower : (Fin v → PacketRequest m n k b) → Fin m → ℝ := fun _ _ => 0)
-    (scheduled : Option (ScheduledReplyControls (V.restrict frameCut)) := none) : Prop :=
-  ∀ items : Fin v → PacketRequest m n k b,
-    ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ) (powers : List ℕ)
-        (cap : T → Fin m → ℝ) (readOrder : ℕ → ℕ),
-      (∀ x, kept.Holds items part x (need x)) ∧
-      PreparedCentralWorkingClass law Gx X V' key g' kept part bounded items need level powers cap readOrder
-        (lower items) scheduled
-
-/-- The solved selector asks for the fixed geometric time margin.
-The prepared answer chooses its own admission reserve after the old
-answer is selected. -/
-theorem PreparedCentralWorkingConstructionBy.atWorkingClass {T : Type}
-    {key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T}
-    {growth : Fin v → PacketRequest m n k b → ℝ} {kept : KeptItems m v} {part : Set (Fin v)} {bounded : Bool}
-    {lower : (Fin v → PacketRequest m n k b) → Fin m → ℝ}
-    (build : PreparedCentralWorkingConstructionBy law Gx X V' key growth kept part bounded lower) :
-    NativeFittedCentralWorkingConstructionAt law X V' growth kept (fun _ => 13) part := by
-  intro items
-  obtain ⟨need, level, powers, cap, _, holds, positive, _, prepare⟩ := build items
-  refine ⟨need, level, powers, holds, fun B model => ?_⟩
-  obtain ⟨near, jets, opened, germ, _, atAnswer⟩ := prepare B model
-  refine ⟨near, jets, cap (key B model), 13, opened, germ, positive (key B model), le_rfl, ?_⟩
-  intro a on contains jet taylor cls length capped
-  obtain ⟨side, read⟩ := atAnswer a on contains jet taylor cls length capped
-  refine ⟨side, fun c follows clock closed ordinary fits roomIn onU joins asked => ?_⟩
-  obtain ⟨a', oldEq, working, partEq, _⟩ := read c follows clock closed ordinary fits roomIn onU joins asked
-  exact ⟨a', oldEq, working, partEq, rfl⟩
-
-/-- The same fitted construction supplies the initial selected answer. -/
-theorem PreparedCentralWorkingConstructionBy.initial {T : Type}
-    {key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T}
-    {growth : Fin v → PacketRequest m n k b → ℝ} {kept : KeptItems m v} {bounded : Bool}
-    {lower : (Fin v → PacketRequest m n k b) → Fin m → ℝ}
-    (build : PreparedCentralWorkingConstructionBy law Gx X V' key growth kept univ bounded lower) :
-    NativeFittedCentralInitialConstructionAt law X V' growth kept (fun _ => 13) := by
-  intro items
-  obtain ⟨need, level, powers, cap, _, holds, positive, _, prepare⟩ := build items
-  refine ⟨need, level, powers, holds, fun B model => ?_⟩
-  obtain ⟨near, jets, opened, germ, _, atAnswer⟩ := prepare B model
-  refine ⟨near, jets, cap (key B model), 13, opened, germ, positive (key B model), by norm_num, ?_⟩
-  intro a on contains jet taylor cls length capped
-  obtain ⟨side, read⟩ := atAnswer a on contains jet taylor cls length capped
-  refine ⟨side, fun c follows clock closed ordinary fits roomIn onU joins asked => ?_⟩
-  obtain ⟨a', oldEq, working, partEq, _⟩ := read c follows clock.le closed ordinary fits roomIn onU joins asked
-  exact ⟨a', oldEq, working, partEq, rfl⟩
 
 /-- Combine the fitted member replies of the requested part on the
 same selected old answer and its pulled sweeps.
@@ -581,177 +405,5 @@ theorem preparedCentralBuilder_atSettings {T : Type}
     cases o <;> simp only [GoodSweeps.sets, CurveSweeps.SafeFor, mem_setOf_eq, value, owner, offset, period]
   exact ⟨J, floorPaid, read, cutoff, cuts, back, grows, far, numerical, ready, fun e i u past target win =>
     columns e i u past target (win.mono fun o => (goodAt o).subset)⟩
-
-theorem exists_preparedCentralWorkingBuilder_ofReplies_by_class_above_withReserveBound {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T) (short : services.ShortWindows)
-    (ρ : ℝ)
-    (gShape : ∀ x Q Q', Q.SameGrowthShape Q' → g x Q = g x Q')
-    (equations : Fin q → Fin v) (ctx : Fin v)
-    (atlasE : ∀ r, (old (equations r)).core.toPacketAtlas = (P.equation r).toPacketAtlas)
-    (Dc : ProductRoom S.context) (ctxCore : (old ctx).core = Dc.core)
-    (oldMark : Gx.old = V.mark) (markNames : V'.mark = pathMarks)
-    (background : ∀ sign (j : Fin m), C'.background sign j j =
-      (Gx.graph.atDepth sign j.castSucc).pullback Gx.graph.erase (S.context.background sign j j))
-    (slot : Gx.RoomSlot Gx.wideSheetRoom V'.chart) (one : Xw.square.OneRoomReads)
-    (firstMarks : ∀ φ sign sign' (j : Fin m), j.val = 0 → V'.mark φ sign j = V'.mark φ sign' j)
-    (ρ0 : 0 < ρ)
-    (limitMargin : ∀ sign (w : ComplexSpace ((n + q) + k)),
-      ordinaryPart (n + q) k w ∈ closedBall (Blueprint.complexify (Fin.append b u)) ρ →
-        (∀ i, ordinaryPart (n + q) k w ∈ ((P.equation i).coefficient sign 0).domain) ∧
-        ‖ContinuousLinearMap.id ℝ (ComplexSpace q) - (limitJacobian P).symm.toContinuousLinearMap.comp
-          ((fderiv ℝ (fun (y : ComplexSpace ((n + q) + k)) i => ((P.equation i).coefficient sign 0).value
-            (ordinaryPart (n + q) k y)) w).comp (unknownInclusion n k q))‖ ≤ 1 / 2)
-    {bounded : Bool} (reserveBounded : Prop) (memberFloor : Fin v → PacketRequest m n k b → Fin m → ℝ)
-    (usePrimary : Prop := False) :
-    ∃ (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v),
-      (∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q') ∧
-      (SymbolKeepsEntry (contextSymbols S) → kept.PreservesEntry k b) ∧
-      ∀ (part : Set (Fin v)), part.Nonempty →
-        ∀ (floor : (Fin v → PacketRequest m n k b) → Fin m → ℝ),
-          (∀ items e, e ∈ part → ∀ j, floor items j ≤ memberFloor e (items e) j) →
-          ∀ items : Fin v → PacketRequest m n k b,
-            ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ) (powers : List ℕ),
-              (∀ x, kept.Holds items part x (need x)) ∧
-              ∀ scheduled : Option (ScheduledReplyControls (V.restrict frameCut)),
-                PreparedCentralPreparationsWithRepliesAndReserveBy services (short := short) Gx X V' key ρ equations ctx
-                  reserveBounded bounded memberFloor scheduled usePrimary →
-                ∃ (cap : T → Fin m → ℝ) (readOrder : ℕ → ℕ),
-                  PreparedCentralWorkingClassWithReserve services Gx X V' key g' kept part bounded items need level powers
-                    cap readOrder (floor items) reserveBounded scheduled (uniform := usePrimary) := by
-  obtain ⟨M, η, η0, regular⟩ := exists_solved_settings frameCut SolvedMembersHere
-  obtain ⟨growth, kept, shape, entries, build⟩ :=
-    preparedCentralBuilder_atSettings services Gx X V' key short ρ gShape equations ctx atlasE Dc ctxCore
-      oldMark markNames background slot firstMarks ρ0 limitMargin reserveBounded memberFloor usePrimary M η0 regular
-      ∅ univ (bounded := bounded) (fun B => by
-        obtain ⟨U, opened, centre, sweep⟩ := solvedGoodSweeps_of_wideSlot_onPreimage Gx one V' slot B
-        exact ⟨U, opened, centre, empty_subset _, sweep⟩)
-  refine ⟨growth, kept, shape, entries, fun part nonempty floor benefit items => ?_⟩
-  obtain ⟨need, level, powers, holds, prepare⟩ := build part nonempty floor benefit items
-  exact ⟨need, level, powers, holds, fun schedule prepares =>
-    prepare schedule (fun e => prepares e (M e))⟩
-
-#print axioms preparedCentralBuilder_atSettings
-
-/-- The fixed joint demand supplies its class at the chosen scheduled controls. -/
-theorem exists_preparedCentralWorkingBuilder_ofReplies_by_class_above {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T) (short : law.ShortWindows)
-    (ρ : ℝ)
-    (gShape : ∀ x Q Q', Q.SameGrowthShape Q' → g x Q = g x Q')
-    (equations : Fin q → Fin v) (ctx : Fin v)
-    (atlasE : ∀ r, (old (equations r)).core.toPacketAtlas = (P.equation r).toPacketAtlas)
-    (Dc : ProductRoom S.context) (ctxCore : (old ctx).core = Dc.core)
-    (oldMark : Gx.old = V.mark) (markNames : V'.mark = pathMarks)
-    (background : ∀ sign (j : Fin m), C'.background sign j j =
-      (Gx.graph.atDepth sign j.castSucc).pullback Gx.graph.erase (S.context.background sign j j))
-    (slot : Gx.RoomSlot Gx.wideSheetRoom V'.chart) (one : Xw.square.OneRoomReads)
-    (firstMarks : ∀ φ sign sign' (j : Fin m), j.val = 0 → V'.mark φ sign j = V'.mark φ sign' j)
-    (ρ0 : 0 < ρ)
-    (limitMargin : ∀ sign (w : ComplexSpace ((n + q) + k)),
-      ordinaryPart (n + q) k w ∈ closedBall (Blueprint.complexify (Fin.append b u)) ρ →
-        (∀ i, ordinaryPart (n + q) k w ∈ ((P.equation i).coefficient sign 0).domain) ∧
-        ‖ContinuousLinearMap.id ℝ (ComplexSpace q) - (limitJacobian P).symm.toContinuousLinearMap.comp
-          ((fderiv ℝ (fun (y : ComplexSpace ((n + q) + k)) i => ((P.equation i).coefficient sign 0).value
-            (ordinaryPart (n + q) k y)) w).comp (unknownInclusion n k q))‖ ≤ 1 / 2)
-    {bounded : Bool} (memberFloor : Fin v → PacketRequest m n k b → Fin m → ℝ) :
-    ∃ (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v),
-      (∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q') ∧
-      ∀ (part : Set (Fin v)), part.Nonempty →
-        ∀ (floor : (Fin v → PacketRequest m n k b) → Fin m → ℝ),
-          (∀ items e, e ∈ part → ∀ j, floor items j ≤ memberFloor e (items e) j) →
-          ∀ items : Fin v → PacketRequest m n k b,
-            ∃ (need : Fin v → PacketRequest m (n + q) k (Fin.append b u)) (level : ℕ) (powers : List ℕ),
-              (∀ x, kept.Holds items part x (need x)) ∧
-              ∀ scheduled : Option (ScheduledReplyControls (V.restrict frameCut)),
-                PreparedCentralPreparationsWithRepliesBy law.answerData (short := short.answerData) Gx X V' key ρ equations ctx
-                  bounded memberFloor scheduled →
-                ∃ (cap : T → Fin m → ℝ) (readOrder : ℕ → ℕ),
-                  PreparedCentralWorkingClass law Gx X V' key g' kept part bounded items need level powers
-                    cap readOrder (floor items) scheduled := by
-  obtain ⟨growth, kept, shape, _, demand⟩ :=
-    exists_preparedCentralWorkingBuilder_ofReplies_by_class_above_withReserveBound law.answerData Gx X V' key short.answerData ρ gShape
-      equations ctx atlasE Dc ctxCore oldMark markNames background slot one firstMarks ρ0 limitMargin
-      (bounded := bounded) False memberFloor
-  refine ⟨growth, kept, shape, fun part nonempty floor floorLe items => ?_⟩
-  obtain ⟨need, level, powers, holds, atControls⟩ := demand part nonempty floor floorLe items
-  refine ⟨need, level, powers, holds, fun scheduled prepares => ?_⟩
-  obtain ⟨cap, order, working⟩ := atControls scheduled (prepares.withoutReserveBound law.answerData Gx X V')
-  exact ⟨cap, order, working.toWorkingClass law Gx X V'⟩
-
-/-- Combine the selected old trial estimates of all requested members. -/
-theorem exists_preparedCentralWorkingBuilder_by_class_above {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T) (short : law.ShortWindows)
-    (ρ : ℝ) (anchors : PacketRegimeWitness C₀)
-    (gShape : ∀ x Q Q', Q.SameGrowthShape Q' → g x Q = g x Q')
-    (equations : Fin q → Fin v) (ctx : Fin v)
-    (atlasE : ∀ r, (old (equations r)).core.toPacketAtlas = (P.equation r).toPacketAtlas)
-    (Dc : ProductRoom S.context) (ctxCore : (old ctx).core = Dc.core)
-    (oldMark : Gx.old = V.mark) (markNames : V'.mark = pathMarks)
-    (background : ∀ sign (j : Fin m), C'.background sign j j =
-      (Gx.graph.atDepth sign j.castSucc).pullback Gx.graph.erase (S.context.background sign j j))
-    (slot : Gx.RoomSlot Gx.wideSheetRoom V'.chart) (one : Xw.square.OneRoomReads)
-    (firstMarks : ∀ φ sign sign' (j : Fin m), j.val = 0 → V'.mark φ sign j = V'.mark φ sign' j)
-    (ρ0 : 0 < ρ)
-    (limitMargin : ∀ sign (w : ComplexSpace ((n + q) + k)),
-      ordinaryPart (n + q) k w ∈ closedBall (Blueprint.complexify (Fin.append b u)) ρ →
-        (∀ i, ordinaryPart (n + q) k w ∈ ((P.equation i).coefficient sign 0).domain) ∧
-        ‖ContinuousLinearMap.id ℝ (ComplexSpace q) - (limitJacobian P).symm.toContinuousLinearMap.comp
-          ((fderiv ℝ (fun (y : ComplexSpace ((n + q) + k)) i => ((P.equation i).coefficient sign 0).value
-            (ordinaryPart (n + q) k y)) w).comp (unknownInclusion n k q))‖ ≤ 1 / 2)
-    {bounded : Bool} (memberFloor : Fin v → PacketRequest m n k b → Fin m → ℝ)
-    (prepares : PreparedCentralPreparationsBy law.answerData (short := short.answerData) Gx X V' key ρ equations ctx bounded memberFloor) :
-    ∃ (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v),
-      (∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q') ∧
-      ∀ (part : Set (Fin v)), part.Nonempty →
-        ∀ (floor : (Fin v → PacketRequest m n k b) → Fin m → ℝ),
-          (∀ items e, e ∈ part → ∀ j, floor items j ≤ memberFloor e (items e) j) →
-          PreparedCentralWorkingConstructionBy law Gx X V' key g' kept part bounded floor := by
-  obtain ⟨growth, kept, shape, demand⟩ :=
-    exists_preparedCentralWorkingBuilder_ofReplies_by_class_above law Gx X V' key short ρ gShape equations ctx
-      atlasE Dc ctxCore oldMark markNames background slot one firstMarks ρ0 limitMargin (bounded := bounded) memberFloor
-  have replies := PreparedCentralPreparationsBy.withReplies law.answerData Gx X V' anchors markNames prepares
-  refine ⟨growth, kept, shape, fun part nonempty floor floorLe items => ?_⟩
-  obtain ⟨need, level, powers, holds, atControls⟩ := demand part nonempty floor floorLe items
-  obtain ⟨cap, order, working⟩ := atControls none replies
-  exact ⟨need, level, powers, cap, order, holds, working⟩
-
-/-- The selected old trial estimates without a prescribed lower bound
-for the cap. -/
-theorem exists_preparedCentralWorkingBuilder_by_class {T : Type}
-    (key : ℕ → PacketRequest m (n + q) k (Fin.append b u) → T) (short : law.ShortWindows)
-    (ρ : ℝ) (anchors : PacketRegimeWitness C₀)
-    (gShape : ∀ x Q Q', Q.SameGrowthShape Q' → g x Q = g x Q')
-    (equations : Fin q → Fin v) (ctx : Fin v)
-    (atlasE : ∀ r, (old (equations r)).core.toPacketAtlas = (P.equation r).toPacketAtlas)
-    (Dc : ProductRoom S.context) (ctxCore : (old ctx).core = Dc.core)
-    (oldMark : Gx.old = V.mark) (markNames : V'.mark = pathMarks)
-    (background : ∀ sign (j : Fin m), C'.background sign j j =
-      (Gx.graph.atDepth sign j.castSucc).pullback Gx.graph.erase (S.context.background sign j j))
-    (slot : Gx.RoomSlot Gx.wideSheetRoom V'.chart) (one : Xw.square.OneRoomReads)
-    (firstMarks : ∀ φ sign sign' (j : Fin m), j.val = 0 → V'.mark φ sign j = V'.mark φ sign' j)
-    (ρ0 : 0 < ρ)
-    (limitMargin : ∀ sign (w : ComplexSpace ((n + q) + k)),
-      ordinaryPart (n + q) k w ∈ closedBall (Blueprint.complexify (Fin.append b u)) ρ →
-        (∀ i, ordinaryPart (n + q) k w ∈ ((P.equation i).coefficient sign 0).domain) ∧
-        ‖ContinuousLinearMap.id ℝ (ComplexSpace q) - (limitJacobian P).symm.toContinuousLinearMap.comp
-          ((fderiv ℝ (fun (y : ComplexSpace ((n + q) + k)) i => ((P.equation i).coefficient sign 0).value
-            (ordinaryPart (n + q) k y)) w).comp (unknownInclusion n k q))‖ ≤ 1 / 2)
-    {bounded : Bool}
-    (prepares : PreparedCentralPreparationsBy law.answerData (short := short.answerData) Gx X V' key ρ equations ctx bounded) :
-    ∃ (g' : Fin v → PacketRequest m n k b → ℝ) (kept : KeptItems m v),
-      (∀ e Q Q', Q.SameGrowthShape Q' → g' e Q = g' e Q') ∧
-      ∀ (part : Set (Fin v)), part.Nonempty →
-        PreparedCentralWorkingConstructionBy law Gx X V' key g' kept part bounded := by
-  obtain ⟨growth, kept, shape, assemble⟩ :=
-    exists_preparedCentralWorkingBuilder_by_class_above law Gx X V' key short ρ anchors gShape equations ctx
-      atlasE Dc ctxCore oldMark markNames background slot one firstMarks ρ0 limitMargin (fun _ _ _ => 0) prepares
-  exact ⟨growth, kept, shape, fun part nonempty => assemble part nonempty (fun _ _ => 0) (fun _ _ _ _ => le_rfl)⟩
-
-#print axioms PreparedCentralWorkingConstructionBy.atWorkingClass
-#print axioms PreparedCentralWorkingConstructionBy.initial
-#print axioms PreparedCentralWorkingClassWithReserve.toWorkingClass
-#print axioms exists_preparedCentralWorkingBuilder_ofReplies_by_class_above_withReserveBound
-#print axioms exists_preparedCentralWorkingBuilder_ofReplies_by_class_above
-#print axioms exists_preparedCentralWorkingBuilder_by_class_above
-#print axioms exists_preparedCentralWorkingBuilder_by_class
 
 end Hilbert16.CleanRoom.Series

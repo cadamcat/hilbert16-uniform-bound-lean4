@@ -1,25 +1,5 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.AnalyticBallRealDerivatives
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.DoubleBinJetBound
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RealPartBallDerivatives
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.BinJetsOfBall
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.JetsOfBall
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.DoubleBinJetBound
 /-! # Jets of doubly binned later transitions from bounds on complex balls -/
 
 noncomputable section

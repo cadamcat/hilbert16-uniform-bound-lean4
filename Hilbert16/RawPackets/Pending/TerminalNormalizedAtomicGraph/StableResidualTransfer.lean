@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.StableRoom.Kernel
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.TerminalModels.StableCoordinates
 /-! # Stable transfer reconstruction on the original independent domain -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

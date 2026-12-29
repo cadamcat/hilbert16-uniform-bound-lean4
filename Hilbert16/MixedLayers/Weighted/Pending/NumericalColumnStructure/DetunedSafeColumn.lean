@@ -1,40 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.EnteringBelowSide
 import Hilbert16.MixedLayers.Weighted.Growth
-import Hilbert16.MixedLayers.Weighted.Pending.AbsentGrowth
-import Hilbert16.MixedLayers.Weighted.Pending.CentralGrowth
-import Hilbert16.MixedLayers.Weighted.Pending.FinalGrowth
-import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PlanControls
 import Hilbert16.MixedLayers.Weighted.Pending.NumericalColumnStructure.PoleSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.WindowCollarSeparated
-import Hilbert16.MixedLayers.Weighted.Pending.WindowColumnGrowth
-import Hilbert16.MixedLayers.Weighted.Pending.WindowColumnSeparated
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.RoomGrowthOnWindows
 /-!
 # Pointwise safe columns at detuned columns of a weighted chart overlay
 -/

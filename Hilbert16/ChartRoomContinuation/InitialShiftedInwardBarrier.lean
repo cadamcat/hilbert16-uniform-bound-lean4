@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialRootWedge
 import Hilbert16.ChartRoomContinuation.InitialShiftedSideComparison
-import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart2
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart3
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The inward sign of the corrected side barrier -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -44,7 +35,5 @@ theorem initialSetup_shifted_inward_positive
     have anti := initialSetup_barrier_strictAntiOn_above_level_one T sign j late window.1 window.2.2.1
     have compare := anti ⟨inLower, inward.le⟩ ⟨bracket.1, le_rfl⟩ inward
     linarith only [compare, root]
-
-#print axioms initialSetup_shifted_inward_positive
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

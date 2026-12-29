@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ColumnDetermination
 import Hilbert16.CleanRoom.Calculus.TaylorJetGap
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.TaylorPoly
 /-! # Vertical jets of the gap to a Taylor determination
 
 A determination whose vertical jets follow the Taylor polynomial of a real reference of some order, compared with a
@@ -11,7 +7,6 @@ determination whose vertical background is the Taylor polynomial of a higher ord
 vertical jets of their gap are of the size of the first omitted power of the height.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–57,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

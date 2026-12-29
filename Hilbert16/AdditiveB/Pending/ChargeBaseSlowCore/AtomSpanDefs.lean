@@ -1,11 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Links
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomInner
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.AtomOuter
-import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.Atoms
-import Hilbert16.Blueprint.Controls
 /-!
 # Atomic quantities
 

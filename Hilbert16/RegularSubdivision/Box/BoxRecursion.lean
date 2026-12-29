@@ -1,24 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.Covers.Certified
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.BoxRegularity
-import Hilbert16.ScalarSubdivision.ActualRationalBoxJets
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalDiskTransforms
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Finite scalar subdivisions with decreasing box rank_reg -/
 
 noncomputable section
@@ -98,11 +79,6 @@ def terminalScalarPiece_reg (P : ScalarIdentityPiece A) (ε : ℝ) : Prop :=
   (∀ x ∈ P.region, P.scalar (fun i => x (Fin.castAdd 2 i)) (P.coordinate x) = 0) ∨
     RegBox P ε ∨ RegAnn P ε
 
-/-- Every piece of a cover is a constant-state piece, a terminal box with
-state room, or an annulus. Source: 09-subdivision.tex:343–595. -/
-def RegularTerminalCover_reg (T : ScalarCover A) (ε : ℝ) : Prop :=
-  ∀ k, terminalScalarPiece_reg (T.piece k) ε
-
 /-- Every uniform box forbids an identically zero rational numerator at
 represented physical points because its state jets cannot all vanish. -/
 theorem RationalScalarData.numerator_ne_of_box_reg {P : ScalarIdentityPiece A} {M q : ℕ}
@@ -175,35 +151,6 @@ theorem ScalarBoxState_reg.rank_lt_of_new_bound_reg (s t : ScalarBoxState_reg A)
   simp only [rank_reg, hs, ht, Bool.false_eq_true, ↓reduceIte, horder]
   omega
 
-/-- Certified initial forms retain the rational scalar and pole-free disk
-certificates produced by `rational_scalar_subdivision`. -/
-def CertifiedInitialForms_reg (S : ScalarCover A) (ε : ℝ) : Prop :=
-  ∀ j : Fin S.count,
-    (∀ x ∈ (S.piece j).region,
-      (S.piece j).scalar (fun i => x (Fin.castAdd 2 i)) ((S.piece j).coordinate x) = 0) ∨
-    (∃ s : ScalarBoxState_reg A, s.piece = S.piece j) ∨
-    RegAnn (S.piece j) ε
-
-theorem finite_scalar_box_induction_of_certified_step_reg (S : ScalarCover A) (ε : ℝ)
-    (hS : CertifiedInitialForms_reg S ε)
-    (step : ∀ s : ScalarBoxState_reg A, ∃ D : ScalarPieceSubdivision s.piece,
-      ∀ k, terminalScalarPiece_reg (D.piece k) ε ∨
-        ∃ t : ScalarBoxState_reg A, t.piece = D.piece k ∧ t.rank_reg < s.rank_reg) :
-    ∃ T : ScalarCover A, Nonempty (ScalarCoverRefinement S T) ∧ RegularTerminalCover_reg T ε := by
-  classical
-  have hpieces (j : Fin S.count) : ∃ D : ScalarPieceSubdivision (S.piece j),
-      ∀ k, terminalScalarPiece_reg (D.piece k) ε := by
-    rcases hS j with hz | ⟨s, hs⟩ | ha
-    · exact ⟨identityPieceSubdivision_reg _, fun _ => Or.inl hz⟩
-    · rw [← hs]
-      exact exists_terminalSubdivision_of_rank_reg ScalarBoxState_reg.piece ScalarBoxState_reg.rank_reg
-        (fun P => terminalScalarPiece_reg P ε) step s
-    · exact ⟨identityPieceSubdivision_reg _, fun _ => Or.inr (Or.inr ha)⟩
-  choose D hD using hpieces
-  refine ⟨assembledCover S D, ⟨assembledRefinement S D⟩, fun k => ?_⟩
-  let e := Fintype.equivFin ((j : Fin S.count) × Fin (D j).count)
-  exact hD (e.symm k).1 (e.symm k).2
-
 /-- Every certified `UniformBoxForm` (as produced by `ScalarCover.InitialForms`)
 defines an initial `ScalarBoxState_reg` retaining its finite rational scalar and
 pole-free disk data. Source: 09-subdivision.tex:350–353. -/
@@ -243,15 +190,5 @@ theorem exists_initial_scalarBoxState_reg (P : ScalarIdentityPiece A) (B : Unifo
     order_le := horder
     bounded := false
     absolute_bound := fun h => Bool.noConfusion h }, rfl⟩
-
-#print axioms ScalarPieceSubdivision.exists_compose_reg
-#print axioms exists_terminalSubdivision_of_rank_reg
-#print axioms RationalScalarData.numerator_ne_of_box_reg
-#print axioms ScalarBoxState_reg.numerator_ne_zero_reg
-#print axioms ScalarBoxState_reg.rational_definable_clockDomain_reg
-#print axioms ScalarBoxState_reg.rank_lt_of_order_lt_reg
-#print axioms ScalarBoxState_reg.rank_lt_of_new_bound_reg
-#print axioms finite_scalar_box_induction_of_certified_step_reg
-#print axioms exists_initial_scalarBoxState_reg
 
 end Hilbert16.ScalarSubdivision

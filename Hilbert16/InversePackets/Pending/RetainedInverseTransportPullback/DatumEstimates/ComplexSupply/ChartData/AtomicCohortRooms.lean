@@ -1,19 +1,10 @@
 import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.JointFrameAdmission
 /-! # Testwise rooms of a selected atomic chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -34,7 +25,5 @@ def atomicFrameCohort_testwiseRooms
   exact chartTestwiseRooms X.packet.data X.extension
     (jointFrame_familyRooms_iff_chartRooms P.base P.baseSource P.original X.packet
       P.joint_core P.plan_provenance)
-
-#print axioms atomicFrameCohort_testwiseRooms
 
 end Hilbert16.InversePackets.DatumEstimates

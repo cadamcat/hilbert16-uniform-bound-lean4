@@ -1,24 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.FixedCutRegularity
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BranchAvoidance
 import Hilbert16.Separation.FixedCutEstimate
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SourceGeometry
-import Hilbert16.Separation.WeightedFrontier
 /-!
 # Uniform proxy cut regularity, narrowing start, and two-sided graph frontier
 
@@ -157,83 +137,6 @@ equivalent to `B.domain i = {z | commonStart < z.re ∧ ∀ sign, signedHeight s
 def TwoSidedGraphDomain (B : CoupledProxyFamily G) (i : ι) : Prop :=
   ∀ z ∈ B.domain i, ∀ sign,
     signedHeight sign z < ((B.narrowing i).geometry.room sign p).side z.re
-
-/-- Any narrowing whose rooms stay inside the root-clipped original rooms and
-whose outer sides stay above the original good contours satisfies
-`TwoSidedGraphDomain`. -/
-theorem TwoSidedGraphDomain.of_rootClipped_domains (B : CoupledProxyFamily G) (i : ι)
-    (hdomains : ∀ sign j,
-      (((B.narrowing i).geometry).room sign j).domain ⊆
-        (Hilbert16.Separation.rootClippedRoom (A.test i).geometry sign j).domain)
-    (hside : ∀ sign u, (B.narrowing i).geometry.commonStart < u →
-      ((A.test i).geometry.room sign p).good u <
-        (((B.narrowing i).geometry).room sign p).side u) :
-    B.TwoSidedGraphDomain i := by
-  let Q := (B.narrowing i).geometry
-  let old := (A.test i).geometry
-  let root : Fin m := ⟨0, by have := p.isLt; omega⟩
-  rintro z ⟨s, hz⟩ sign
-  have hlate : Q.commonStart < z.re := by
-    obtain ⟨j, _, hband, _⟩ := hz
-    have h1 := hband.1
-    rwa [Q.common_start s j] at h1
-  have hcommon : old.commonStart < z.re :=
-    (Hilbert16.Separation.commonStart_le_narrowing old p (B.narrowing i)).trans_lt hlate
-  by_cases hs : sign = s
-  · subst hs
-    exact Hilbert16.Separation.coupledDomain_below_outer_side Q hz
-  · have hsnot : sign = !s := by
-      cases s <;> cases sign <;> first | exact (hs rfl).elim | rfl
-    rw [hsnot]
-    have hnot : signedHeight (!s) z = -signedHeight s z := by
-      cases s <;> simp [signedHeight, lateralSign]
-    rw [hnot]
-    have hclip : z ∈ coupledDomain (Hilbert16.Separation.rootClippedGeometry old) s p := by
-      have horig := (B.narrowing i).coupled_subset s hz
-      apply (Hilbert16.Separation.rootClipped_coupledDomain_eq_inter old (root := root) rfl s p).superset
-      refine ⟨horig, ?_⟩
-      change -(old.room (!s) root).good z.re / 4 < signedHeight s z
-      obtain ⟨j, _, hband, _⟩ := hz
-      have hcl := hdomains s j hband
-      by_cases hj : j = root
-      · subst hj
-        have hlower := hcl.2.1
-        change max ((old.room s root).lower z.re)
-          (-(old.room (!s) root).good z.re / 4) < signedHeight s z at hlower
-        exact (le_max_right _ _).trans_lt hlower
-      · have hjpos : 0 < j.val := by
-          have hne : j.val ≠ root.val := fun h => hj (Fin.ext h)
-          change j.val ≠ 0 at hne
-          omega
-        have hbandOld := Hilbert16.Separation.rootClippedRoom_domain_subset old s j hcl
-        have hheight := Hilbert16.Separation.signedHeight_positive_of_nonroot old hjpos hbandOld
-        have hstart : (old.room (!s) root).start < z.re := by
-          have h := hbandOld.1
-          rwa [old.common_start] at h ⊢
-        have hgood := ((old.room (!s) root).collar_small z.re hstart).1
-        linarith
-    have hlower := Hilbert16.Separation.rootClipped_coupled_height_lower old (root := root) rfl hclip
-    by_cases hp : p = root
-    · have hrootStart : (old.room (!s) root).start < z.re := by rwa [old.common_start]
-      have hgood : 0 < (old.room (!s) p).good z.re := by
-        rw [hp]
-        exact ((old.room (!s) root).collar_small z.re hrootStart).1
-      have hlower' : -(old.room (!s) p).good z.re / 4 < signedHeight s z := by
-        rw [hp]
-        exact hlower
-      have hsideRoot := hside (!s) z.re hlate
-      linarith
-    · have hppos : 0 < p.val := by
-        have hne : p.val ≠ root.val := fun h => hp (Fin.ext h)
-        change p.val ≠ 0 at hne
-        omega
-      have hquarter := Hilbert16.Separation.root_quarter_lt_nonroot_lower old (!s)
-        (root := root) rfl hppos hcommon
-      have hpstart : (old.room (!s) p).start < z.re := by rwa [old.common_start]
-      have horder := ((old.room (!s) p).ordered z.re hpstart).1
-      have hwidth := (old.room (!s) p).collar_positive z.re hpstart
-      have hgood := hside (!s) z.re hlate
-      linarith
 
 /-- On a two-sided graph domain, every cut frontier point past `commonStart`
 either lies on the vertical cut `z.re = left` or satisfies `B.x i z = 0`. -/
@@ -404,33 +307,6 @@ theorem UniformForwardThresholds.of_subsequence
   rw [hanchor q] at hu
   exact hN (sub q) (hq.trans (hsub.id_le q)) u hu
 
-/-- Direct backstep eligibility on `A : ControlledPacketTests F b R ℕ` from
-`UniformForwardThresholds`, without requiring an `IndependentAnchorTests`
-wrapper. The geometric guard is each test's own backstep margin. -/
-theorem UniformForwardThresholds.eventually_backstepEligible
-    {A : ControlledPacketTests F b R ℕ} (forward : A.UniformForwardThresholds)
-    (H : RateThreshold m)
-    (hH : ∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) :
-    ∀ᶠ q in atTop, (A.test q).BackstepEligible H := by
-  have hready : ∀ᶠ q in atTop,
-      ∀ u, (A.test q).workingAnchor - R.backstep - 1 ≤ u → H.Ready (A.test q).path u := by
-    filter_upwards [eventually_atTop.mpr (forward H hH (R.backstep + 1) le_rfl)] with q hq u hu
-    exact hq u (by linarith)
-  filter_upwards [hready] with q h2
-  exact ⟨(A.test q).commonStart_lt_workingAnchor, h2⟩
-
 end ControlledPacketTests
-
-#print axioms CoupledProxyFamily.commonStart_lt_of_backstepEligible
-#print axioms CoupledProxyFamily.commonStart_lt_workingAnchor_of_backstepEligible
-#print axioms CoupledProxyFamily.eventually_barrier_regular
-#print axioms CoupledProxyFamily.atHeight_side_mem_closure
-#print axioms CoupledProxyFamily.x_atHeight_side_eq_zero
-#print axioms CoupledProxyFamily.TwoSidedGraphDomain.of_rootClipped_domains
-#print axioms CoupledProxyFamily.TwoSidedGraphDomain.cut_frontier
-#print axioms CoupledProxyFamily.TwoSidedGraphDomain.cut_frontier_of_backstepEligible
-#print axioms CoupledProxyFamily.eventually_column_height_fraction
-#print axioms ControlledPacketTests.UniformForwardThresholds.of_subsequence
-#print axioms ControlledPacketTests.UniformForwardThresholds.eventually_backstepEligible
 
 end Hilbert16.Blueprint

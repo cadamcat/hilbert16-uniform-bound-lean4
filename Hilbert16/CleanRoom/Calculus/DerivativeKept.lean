@@ -1,65 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparationRoomFitClause
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeItems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.Pending.DerivBoundsTransport
-import Hilbert16.IndependentDerivatives.Pending.DerivEvaluate
-import Hilbert16.IndependentDerivatives.Pending.DerivGrowthTransport
-import Hilbert16.IndependentDerivatives.Pending.DerivRoomFit
-import Hilbert16.IndependentDerivatives.Pending.DerivativeCore
-import Hilbert16.IndependentDerivatives.Pending.DifferentiatedPositive
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.FringeTailHeldEntries
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.Pending.RootTailShape
-import Hilbert16.IndependentDerivatives.RootHeldWithZeros
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeWindow
-import Hilbert16.IndependentDerivatives.SourceControls.RootBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.TailTransport
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PreparationRooms.Kept
-import Hilbert16.PreparationRooms.Pending.OfItemwise
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The derivative of a scalar with its preparation in view
 
 The derivative of a scalar in one slot is built from the root tail of the scalar, differentiated with the owning symbols of the
@@ -68,7 +10,6 @@ tail at its guarded part. So the preparation reads only the items of the request
 ceiling for requests which agree before the ceiling when the symbols do.
 Source: `03-separation.tex:91–112,1107–1116`; `04-calculus.tex:34–77,95–127,245–313,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -264,12 +205,6 @@ def derivativeKept : DerivativeConstruction C S slot where
     subst e
     exact ⟨keptLists C D hm S slot hsource, hlt, hll, hlu⟩
 
-theorem derivativeKept_prepare :
-    (derivativeKept C D hm S slot hsource hheld).evaluationMap.prepare = rootPrepare hm (derivativeFringeTail C D hm S slot hsource) := rfl
-
-theorem derivativeKept_evaluateOn :
-    (derivativeKept C D hm S slot hsource hheld).evaluationMap.evaluateOn = keptEvaluate C D hm S slot hsource := rfl
-
 /-- The fringe tail of the derivative reads only the items of its requests when the symbols do. -/
 theorem derivativeFringeTail_itemsRead (items : ∀ q, SymbolItemsRead (S q slot)) :
     TailItemsRead (derivativeFringeTail C D hm S slot hsource) :=
@@ -295,8 +230,5 @@ theorem exists_derivativeConstruction_items (items : ∀ q, SymbolItemsRead (S q
         ((derivativeKept C D hm S slot hsource hheld).evaluationMap.prepare R')) :=
   ⟨fun _ _ h => rootPrepare_sameItems hm (derivativeFringeTail_itemsRead C D hm S slot hsource items) h,
     fun _ _ h => rootPrepare_sameBeforeCeiling hm (derivativeFringeTail_ceilingRead C D hm S slot hsource ceiling) h⟩
-
-#print axioms derivativeKept
-#print axioms exists_derivativeConstruction_items
 
 end Hilbert16.CleanRoom.JointGrowth

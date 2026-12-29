@@ -1,19 +1,6 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Topology.Order.IntermediateValue
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BelowGoodTail
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceGeometry
 /-!
 Inner sources retain a reciprocal-rate cosine margin even in the upper
 half of a selected good collar. The unused side-width margin and the
@@ -81,73 +68,6 @@ theorem signedPhase_lt_pi_div_two (geometry : AngularGeometry P) {sign : Bool}
     rw [heq, Real.cos_pi_div_two] at hpositive
     exact (lt_irrefl 0) hpositive
 
-/-- The side-width reserve forces a reciprocal-rate owning cosine below
-the inner stop, even when the point lies above its good contour. -/
-theorem owning_cosine_ge_of_side_margin (geometry : AngularGeometry P) {sign : Bool}
-    {j : Fin m} {z : ℂ} {M : ℝ} (hz : z ∈ (geometry.room sign j).domain)
-    (hheight : 0 ≤ signedHeight sign z) (herror : geometry.error.value z.re ≤ 1 / 2)
-    (hM : 0 < M)
-    (hwidth : geometry.epsilon j / (M * P.rate j z.re ^ 2) ≤ (geometry.room sign j).sideWidth z.re)
-    (hstop : signedHeight sign z ≤ (geometry.room sign j).side z.re -
-      (geometry.room sign j).sideWidth z.re) :
-    geometry.epsilon j / (Real.pi * M * P.rate j z.re) ≤
-      Real.cos (((geometry.determination sign j).logarithm j z).im) := by
-  let u := z.re
-  let v := signedHeight sign z
-  let b := (geometry.room sign j).side u
-  let L := P.rate j u
-  let f := signedPhase geometry sign j j u
-  have hL : 0 < L := geometry.rates_positive sign j u hz.1
-  have herr : geometry.error.value u < 1 := lt_of_le_of_lt herror (by norm_num)
-  have hv : atHeight sign u v ∈ (geometry.room sign j).domain := by
-    simpa only [u, v, atHeight_signedHeight] using hz
-  have horder := (geometry.room sign j).ordered u hz.1
-  have hside := (geometry.room sign j).side_positive u hz.1
-  have hvb : v < b := by dsimp only [v, b, u]; linarith only [hstop, hside]
-  have hmem (t : ℝ) (ht : t ∈ Icc v b) :
-      atHeight sign u t ∈ (geometry.room sign j).domain := by
-    apply (atHeight_mem_band_iff _ _ _).mpr
-    have hvlow := ((atHeight_mem_band_iff _ _ _).mp hv).2.1
-    exact ⟨hz.1, hvlow.trans_le ht.1, ht.2.trans_lt (by dsimp only [b]; linarith only [horder, hside])⟩
-  have hderiv (t : ℝ) (ht : t ∈ Icc v b) := hasDerivAt_signedPhase geometry (l := j) (hmem t ht)
-  have hcont : ContinuousOn f (Icc v b) := fun t ht => (hderiv t ht).continuousAt.continuousWithinAt
-  have hdiff : DifferentiableOn ℝ f (Ioo v b) := fun t ht =>
-    (hderiv t (Ioo_subset_Icc_self ht)).differentiableAt.differentiableWithinAt
-  obtain ⟨t, ht, hslope⟩ := exists_deriv_eq_slope f hvb hcont hdiff
-  have hspeed := geometry.angular_speed sign j j (atHeight sign u t) le_rfl
-    (hmem t (Ioo_subset_Icc_self ht))
-  rw [atHeight_re] at hspeed
-  have hlower : L / 2 ≤ deriv f t := by
-    rw [(hderiv t (Ioo_subset_Icc_self ht)).deriv]
-    have hpay := mul_le_mul_of_nonneg_right herror hL.le
-    have h := (abs_le.mp hspeed).1
-    dsimp only [L, u] at *
-    linarith only [h, hpay]
-  have hgrowth := (le_div_iff₀ (sub_pos.mpr hvb)).mp (hlower.trans_eq hslope)
-  have hfV := signedPhase_nonnegative geometry hv le_rfl hheight (herror.trans (by norm_num))
-  have hfB := signedPhase_lt_pi_div_two geometry (hmem b (right_mem_Icc.mpr hvb.le)) le_rfl herr
-  have hmargin : L / 2 * (geometry.room sign j).sideWidth u ≤ Real.pi / 2 - f v := by
-    have hpay := mul_le_mul_of_nonneg_left hstop (half_pos hL).le
-    dsimp only [v, b, u, f] at *
-    linarith only [hgrowth, hfB, hpay]
-  have hsin := Real.mul_le_sin
-    (show 0 ≤ Real.pi / 2 - f v by linarith only [hmargin, mul_nonneg (half_pos hL).le hside.le])
-    (show Real.pi / 2 - f v ≤ Real.pi / 2 by linarith only [hfV])
-  rw [Real.sin_pi_div_two_sub] at hsin
-  have hscaled := mul_le_mul_of_nonneg_left hmargin
-    (div_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos).le
-  have hcos : L * (geometry.room sign j).sideWidth u / Real.pi ≤ Real.cos (f v) := by
-    calc
-      _ = 2 / Real.pi * (L / 2 * (geometry.room sign j).sideWidth u) := by ring
-      _ ≤ _ := hscaled.trans hsin
-  have hprod := (div_le_iff₀ Real.pi_pos).mp hcos
-  have hprodScaled := mul_le_mul_of_nonneg_left hprod (mul_pos hM hL).le
-  have hwidthMul := (div_le_iff₀ (mul_pos hM (sq_pos_of_pos hL))).mp hwidth
-  have hresult : geometry.epsilon j / (Real.pi * M * L) ≤ Real.cos (f v) := by
-    apply (div_le_iff₀ (mul_pos (mul_pos Real.pi_pos hM) hL)).mpr
-    nlinarith only [hprodScaled, hwidthMul]
-  simpa only [f, cos_signedPhase_InnerSourceCosines, u, v, L, atHeight_signedHeight] using hresult
-
 /-- Comparable owning and retained rates transfer the owning margin;
 widely separated rates instead make the retained phase uniformly central. -/
 theorem retained_cosine_ge_reciprocal_rate_of_owning_bound (geometry : AngularGeometry P)
@@ -214,71 +134,4 @@ variable {Tag : Type} {n : ℕ} {b : Space n} {C : PacketCore Tag F n b}
   {E : ∀ i, PacketEvaluation C (A.test i)} {p : Fin m} {ell : Space m}
   {G : CoupledFamily A E p ell}
 
-/-- Every actual inner source has a common reciprocal-rate secondary
-cosine bound, including throughout the upper part of its good collar,
-given a quadratic side-width margin. -/
-theorem exists_inner_source_cosine_threshold (Q : CoupledQuantitativeControl G)
-    (hsideMargin : ∀ i sign j u, (A.test i).geometry.commonStart < u → Q.far.threshold.Ready (A.test i).path u →
-      Q.epsilon j / (Q.marginConstant * (A.test i).path.rate j u ^ 2) ≤
-        ((A.test i).geometry.room sign j).sideWidth u)
-    (base : CoupledFarThreshold G) :
-    ∃ c : ℝ, 0 < c ∧ ∃ far : CoupledFarThreshold G,
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ (i : ι) (sign : Bool) (q : Fin (G.packet i sign).sourceCount) (l : Fin m) (z : ℂ),
-        (G.packet i sign).sourceBand q < p → (G.packet i sign).sourceBand q ≤ l →
-        z ∈ coupledDomain (A.test i).geometry sign p →
-        far.threshold.Ready (A.test i).path z.re → ((G.packet i sign).source q).value z ≠ 0 →
-        c / (A.test i).path.rate l z.re ≤
-          Real.cos ((((A.test i).geometry.determination sign ((G.packet i sign).sourceBand q)).logarithm l z).im) := by
-  obtain ⟨e, he, hepsilon⟩ := exists_common_epsilon_lower Q
-  obtain ⟨control, hcombined, hcontrol⟩ := exists_coupled_threshold_error_and_height
-    (combineCoupledFarThreshold base Q.far) (show (0 : ℝ) < 1 / 2 by norm_num)
-  let c₀ := e / (Real.pi * Q.marginConstant)
-  have hc₀ : 0 < c₀ := div_pos he (mul_pos Real.pi_pos Q.marginConstant_positive)
-  let far := enlargeCoupledFarThreshold control 1
-  refine ⟨min (c₀ / 8) (1 / 2), lt_min (by positivity) (by norm_num), far,
-    fun i u h => (combineCoupledFarThreshold_ready (hcombined i u (raiseComparisonThreshold_ready_base h))).1, ?_⟩
-  intro i sign q l z hjp hjl hz hready hactive
-  let j := (G.packet i sign).sourceBand q
-  have hband := (G.packet i sign).source_in_band q hactive
-  have hstart := (A.test i).geometry.commonStart_lt_of_mem_room hband
-  have hreadyControl := raiseComparisonThreshold_ready_base hready
-  have hreadyQ := (combineCoupledFarThreshold_ready (hcombined i z.re hreadyControl)).2
-  have herror := (hcontrol i z.re hreadyControl hstart).1
-  have hjpos : 0 < j.val := by
-    cases hmech : ((G.packet i sign).source q).mechanism with
-    | cutoff rule r hrj hr hbefore cosineNode hlater => exact Nat.zero_le r.val |>.trans_lt hrj
-    | join r hrj => exact Nat.zero_le r.val |>.trans_lt hrj
-  have hheight := (signedHeight_positive_of_nonroot (A.test i).geometry hjpos hband).le
-  have hstop := Q.source_owned i sign q z hjp hz hactive
-  have horder := (((A.test i).geometry.room sign j).ordered z.re hband.1).2.1
-  have hwidth := hsideMargin i sign j z.re hstart hreadyQ
-  rw [← Q.epsilon_fixed i j] at hwidth
-  have hown := owning_cosine_ge_of_side_margin (A.test i).geometry hband hheight herror
-    Q.marginConstant_positive hwidth (by dsimp only [j] at *; linarith only [hstop, horder])
-  have hrate := (A.test i).geometry.rates_positive sign j z.re hband.1
-  have hownCommon : c₀ / (A.test i).path.rate j z.re ≤ Real.cos
-      ((((A.test i).geometry.determination sign j).logarithm j z).im) := by
-    have h := div_le_div_of_nonneg_right (hepsilon i j)
-      (mul_pos (mul_pos Real.pi_pos Q.marginConstant_positive) hrate).le
-    calc
-      _ = e / (Real.pi * Q.marginConstant * (A.test i).path.rate j z.re) := by
-        simp only [c₀, div_div]
-      _ ≤ (A.test i).geometry.epsilon j /
-          (Real.pi * Q.marginConstant * (A.test i).path.rate j z.re) := h
-      _ ≤ _ := hown
-  have hrateOne : 1 ≤ (A.test i).path.rate l z.re := by
-    obtain ⟨t, ht, hexpr⟩ := A.speed_comparisons l
-    have h := raiseComparisonThreshold_level hready ht
-    rwa [hexpr] at h
-  exact retained_cosine_ge_reciprocal_rate_of_owning_bound (A.test i).geometry hband hjl
-    hheight herror hc₀ hrateOne hownCommon
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cos_signedPhase_InnerSourceCosines
-#print axioms Hilbert16.Separation.cos_signedPhase_pos
-#print axioms Hilbert16.Separation.signedPhase_lt_pi_div_two
-#print axioms Hilbert16.Separation.owning_cosine_ge_of_side_margin
-#print axioms Hilbert16.Separation.retained_cosine_ge_reciprocal_rate_of_owning_bound
-#print axioms Hilbert16.Separation.exists_inner_source_cosine_threshold

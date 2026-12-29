@@ -2,7 +2,6 @@ import Mathlib.Tactic.Linarith
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Restricting the ordinary room of a finite packet request -/
 
 noncomputable section

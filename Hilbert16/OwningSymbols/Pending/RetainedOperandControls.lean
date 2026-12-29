@@ -1,18 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
 import Hilbert16.OwningSymbols.ProductDefs
+import Hilbert16.OwningSymbols.DerivDefs
 /-! # Main occurrences and words of derivative operand requests
 
 Source: 04-calculus.tex:101–127,245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -80,9 +72,5 @@ theorem derivTailRequest_wordsKept (slot : ComplexDerivativeSlot (n + k)) (kept 
   · exact Finset.mem_union_left _ (sub original)
   · obtain ⟨v, original, rfl⟩ := Finset.mem_image.mp extended
     exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ (sub original))
-
-#print axioms derivTailRequest_onlyMainUses
-#print axioms derivSymbolRequest_onlyMainUses
-#print axioms derivTailRequest_wordsKept
 
 end Hilbert16.OwningSymbols

@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalModels.ConnectorHomogeneityStatement
-import Hilbert16.TerminalModels.ConnectorKernels
 import Hilbert16.TerminalModels.ConnectorLiftedGraphs
-import Hilbert16.TerminalModels.ConnectorPresentations
 import Hilbert16.TerminalModels.ConnectorSquaredMargins
 import Hilbert16.TerminalModels.ConnectorSystemCoordinates
-import Hilbert16.TerminalModels.LiteralArithmetic
 /-! # Complete finite margins on independent connector system domains -/
 
 noncomputable section
@@ -136,7 +127,5 @@ theorem connectorSystem_positive_margin_complete (hhom : connectorSquaredHomogen
   exact hc.trans_le (ge_of_tendsto
     ((connectorSystemMargin_analytic d K horizontal sign j b hv).continuousAt.tendsto.comp hlim)
     (Eventually.of_forall hb))
-
-#print axioms connectorSystem_positive_margin_complete
 
 end Hilbert16.TerminalModels

@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.TerminalModels.ContactBoxRoom
-import Hilbert16.TerminalModels.ContactBoxScalar
 import Hilbert16.TerminalModels.ContactCoverSubdivision
-import Hilbert16.TerminalModels.ContactEulerFields
 import Hilbert16.TerminalModels.ContactRootFinisher
-import Hilbert16.TerminalModels.ContactRootGeometry
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.RootChartFinishers
-import Hilbert16.TerminalModels.RootChartPieces
-import Hilbert16.TerminalModels.TerminalWiden
 /-! # Later frames of root charts
 
 The frame of a root chart is fixed by the prepared box, the contact rooms and

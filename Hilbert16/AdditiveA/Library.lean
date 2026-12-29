@@ -1,17 +1,6 @@
 import Hilbert16.AdditiveA.PassagePackets
 import Hilbert16.AdditiveA.Pending.LibrarySizeAperture
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveALibrarySize
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 /-!
 # The damped additive retestable library
 
@@ -57,7 +46,5 @@ theorem additive_a_retestable_library_proof :
   · exact hamplitude.trans (hBa ▸ mul_le_mul_of_nonneg_right (min_le_left _ _) hm)
   · exact hparameter.trans (hBp ▸ mul_le_mul_of_nonneg_right (min_le_left _ _)
       P.parameterRadius_positive.le)
-
-#print axioms additive_a_retestable_library_proof
 
 end Hilbert16.Blueprint.Packages

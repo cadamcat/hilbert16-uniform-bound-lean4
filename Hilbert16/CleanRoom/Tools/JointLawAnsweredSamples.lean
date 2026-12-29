@@ -1,36 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawAdditionalSampleHistories
 import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredHistories
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.CleanRoom.Tools.JointLawControlDemand
-import Hilbert16.CleanRoom.Tools.JointLawEvaluationAtSample
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawRealAxisTests
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
 import Hilbert16.CleanRoom.Tools.JointLawRetainedContinuation
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawEvaluationAtSample
+import Hilbert16.CleanRoom.Tools.JointLawRealAxisTests
 /-! # Complex path lifts of a scalar with answered requests
 
 The context lifts the chosen samples at the marks of their free paths. The answer of the output request holds on the
@@ -38,7 +11,6 @@ lifted family itself. Its atoms have at the samples the germs which they have on
 continue those of the lifted context.
 Source: `03-separation.tex:78–112,142–172,187–205,1211–1287`; `04-calculus.tex:34–77,90–158,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -130,10 +102,6 @@ def sampleRooms : SupplyRooms Out (S.datum regime prepare order coherence) where
   family_of _ _ _ h := ⟨h.1, h.2.choose_spec.2.of_tests h.2.choose_spec.1⟩
   selected_angular _ _ A admission _ := ⟨admission.1, A, rfl, admission.2.1⟩
 
-#print axioms onHistories_continue
-#print axioms liftedSupply_growth
-#print axioms sampleRooms
-
 end AnsweredSetup
 
 end Hilbert16.CleanRoom.JointGrowth
@@ -145,29 +113,5 @@ open Hilbert16.Blueprint
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C Out : PacketCore Tag F n b} {growth : PacketRequest m n k b → ℝ}
   {chart : FamilyCarrier C} (P : PreparedScalarAnswers chart Out growth)
-
-/-- Read the differentiated bounds and growth on the literal working cut
-of the selected admission family. -/
-theorem PreparedScalarAnswers.onFamily (a : P.Answer) {ι : Type}
-    (B : ControlledPacketTests F b (P.admission a) ι) (angular : B.InAngularRooms)
-    (carried : chart.Carries B) (seed : ∀ i, PacketFlagEvaluation Out ((P.reading a B).test i)) :
-    ∃ (E : ∀ i, PacketEvaluation Out ((P.reading a B).test i))
-      (_ : DifferentiatedPacketBounds (P.reading a B) E),
-      (∀ i, (E i).lift = (seed i).lift) ∧
-        ∀ Q, Q.Refines (P.working a) → PacketLabelGrowth (P.reading a B) E Q (growth Q) := by
-  obtain ⟨O, same, _, grows, _⟩ := P.reply a ι B angular carried seed
-  have moved {A : ControlledPacketTests F b (P.working a) ι} (eq : A = P.reading a B)
-      (E : ∀ i, PacketEvaluation Out (A.test i)) (bounds : DifferentiatedPacketBounds A E)
-      (lifts : ∀ i sign j, (E i).lift sign j = (seed i).lift sign j)
-      (measured : ∀ Q, Q.Refines (P.working a) → PacketLabelGrowth A E Q (growth Q)) :
-      ∃ (E : ∀ i, PacketEvaluation Out ((P.reading a B).test i))
-        (_ : DifferentiatedPacketBounds (P.reading a B) E),
-        (∀ i, (E i).lift = (seed i).lift) ∧
-          ∀ Q, Q.Refines (P.working a) → PacketLabelGrowth (P.reading a B) E Q (growth Q) := by
-    cases eq
-    exact ⟨E, bounds, fun i => funext fun sign => funext (lifts i sign), measured⟩
-  exact moved same O.evaluation O.bounds O.lifts grows
-
-#print axioms PreparedScalarAnswers.onFamily
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

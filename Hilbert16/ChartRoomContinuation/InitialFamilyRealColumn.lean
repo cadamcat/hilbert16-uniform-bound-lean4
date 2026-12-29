@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialFamilyMixedGapFractions
 import Hilbert16.ChartRoomContinuation.InitialFamilyMixedRealJets
-import Hilbert16.ChartRoomContinuation.InitialRelativeGapSupply
-import Hilbert16.ChartRoomContinuation.InitialSaturatedCapTransfer
 import Hilbert16.ChartRoomContinuation.InitialSecondRateSmall
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.PackageProofs.RetainedContours.Construction.Exponential
+import Hilbert16.ChartRoomContinuation.InitialRelativeGapSupply
+import Hilbert16.ChartRoomContinuation.InitialFamilyMixedGapFractions
 /-! # Common real estimates on the selected chart columns -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -154,7 +145,5 @@ theorem initialFamily_chart_real_column_exists
     second := fun j => second P u j pathLate (fun l jl => by linarith only [gOne j l jl])
       (fOne j) (node j).2.1 (node j).2.2
     secondAtMost := (small u limitLate).le }
-
-#print axioms initialFamily_chart_real_column_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

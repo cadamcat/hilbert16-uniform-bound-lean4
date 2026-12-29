@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.SourceWindows
 /-! # Backward windows with a relative gap speed which is a number
@@ -8,8 +7,6 @@ source point (`source_window`) read the constant of the geometry only through th
 `(Λ_i - Λ_{i+1})/(f_i - f_{i+1}) ≤ C Λ_{i+1}`. Given a number `N` with that bound on the window, the loss is
 `N` times the drop of the next logarithm (`adjacent_gap_backward_of_speed`) and the fraction is `e^{-N D}`
 (`source_window_of_speed`). Source: `02-flags.tex:380–497`; `03-separation.tex:574–616, 700–712`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped Topology
@@ -227,10 +224,5 @@ theorem source_window_of_levels (geometry : AngularGeometry P) (N L₀ : ℝ) (h
   have h := hspeed ⟨p.val - 1, by omega⟩ hq1 v hv0 (by rw [hqp]; exact hfv) (by rw [hqp]; exact hgv)
   rw [hqp] at h
   exact h
-
-#print axioms adjacent_gap_log_le_of_speed
-#print axioms adjacent_gap_backward_of_speed
-#print axioms source_window_of_speed
-#print axioms source_window_of_levels
 
 end Hilbert16.CleanRoom

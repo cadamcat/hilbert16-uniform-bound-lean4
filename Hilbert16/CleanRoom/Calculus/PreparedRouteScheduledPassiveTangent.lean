@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFollowReference
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveNear
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveNear
 /-! # Fixed physical variations through an inserted parameter -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -70,10 +59,5 @@ theorem only_parameter (size : D.n+D.k = E.n+E.k+1) (fresh : ξ ∉ range g.posi
   exact dist_le_zero.mp bound
 
 end ScheduledWidthProjection
-
-#print axioms ScheduledWidthProjection.active
-#print axioms ScheduledWidthProjection.single
-#print axioms ScheduledWidthProjection.hold
-#print axioms ScheduledWidthProjection.only_parameter
 
 end Hilbert16.CleanRoom.Route

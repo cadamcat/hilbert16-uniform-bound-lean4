@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Dimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Index
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerNormalizationStatement
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FormalBasics
-import Hilbert16.OneRateLayers.FormalSolution
 import Hilbert16.OneRateLayers.Pending.LayerSolutionBound
-import Hilbert16.OneRateLayers.Pending.OneRateBoxOpen
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerNormalizationStatement
 /-!
 # Canonical one-rate layer formal normalizations
 
@@ -146,8 +129,5 @@ theorem one_rate_layer_normalization_proof :
   obtain ⟨X⟩ := Hilbert16.OneRateLayers.exists_layerFormalSolution R
   obtain ⟨B⟩ := Hilbert16.OneRateLayers.exists_layerFormalBounds X
   exact ⟨B.normalization⟩
-
-#print axioms Hilbert16.OneRateLayers.exists_layerFormalBounds
-#print axioms Hilbert16.Blueprint.Packages.one_rate_layer_normalization_proof
 
 end Hilbert16.Blueprint.Packages

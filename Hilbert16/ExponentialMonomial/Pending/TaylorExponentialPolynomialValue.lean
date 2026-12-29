@@ -1,12 +1,5 @@
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueAppend
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueMul
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueOne
-import Hilbert16.ExponentialMonomial.Pending.TaylorSeriesValueSmul
-import Hilbert16.ExponentialMonomial.RemainderJets
 import Hilbert16.ExponentialMonomial.TaylorPolynomialSeries
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.ExponentialTranslation
+import Hilbert16.ExponentialMonomial.RemainderJets
 /-! # Values of the complete exponential polynomial -/
 
 noncomputable section

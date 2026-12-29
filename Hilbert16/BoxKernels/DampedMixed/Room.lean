@@ -1,14 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.DampedMixed.Barrier
-import Hilbert16.BoxKernels.DampedMixed.Domain
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.MixedUnique
-import Hilbert16.TerminalAnnuli.MixedVariation
+import Hilbert16.BoxKernels.DampedMixed.Domain
+import Hilbert16.BoxKernels.DampedMixed.Barrier
 /-!
 # Damped mixed passages in a fixed state tube
 

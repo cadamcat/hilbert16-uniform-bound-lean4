@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Complex.Basic
 /-! # Mixed partial derivatives of jointly analytic functions -/
 

@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Held items in a common polynomial preparation
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:95–127,245–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -65,15 +50,6 @@ theorem joinPreparedRequests_heldItems {R Q : PacketRequest m n k b}
       have prior := (part i).earlierTransitions j ((joins i) ▸ joined) t selected earlier
       exact List.mem_append_right _ (List.mem_flatMap.mpr ⟨i, List.mem_finRange i, prior⟩)
 
-/-- At the selected pair of source requests, the operand receipts imply
-the same receipt on their actual common evaluation request. -/
-theorem commonSourcePreparation_heldItems (A : LooseSourceTuple C s)
-    {R Q : PacketRequest m n k b} (kept : HeldItemsCovered R Q)
-    (inputs : ∀ i, HeldItemsCovered ((A.evaluationMap i).prepare R) ((A.evaluationMap i).prepare Q)) :
-    HeldItemsCovered (commonSourcePreparation A R).request (commonSourcePreparation A Q).request :=
-  joinPreparedRequests_heldItems kept
-    (fun i => ((A.evaluationMap i).controlsLoose R).retainedJoins) inputs
-
 /-- Restricting the ordinary room after closing the actual polynomial
 transitions preserves the paid finite source items. -/
 theorem polyOrdinarySourceRequest_afterClosure_heldItems (A : PacketTuple C s)
@@ -82,24 +58,5 @@ theorem polyOrdinarySourceRequest_afterClosure_heldItems (A : PacketTuple C s)
       (polyOrdinarySourceRequest A p (polyTransitionClosure A p Q)) := by
   have paid := polySourceRequest_heldItemsCovered A p (polyTransitionClosure_heldItemsCovered A p kept)
   exact ⟨paid.labels, paid.uses, paid.normalizations, paid.transitions, paid.earlierTransitions⟩
-
-/-- The polynomial map preserves the held items when its inputs preserve them
-at the two actual source requests used by the map. -/
-theorem polyOrdinaryEvaluationMap_heldItems (A : LooseSourceTuple C s) (p : PacketPolynomial s)
-    {R Q : PacketRequest m n k b} (kept : HeldItemsCovered R Q)
-    (inputs : ∀ i,
-      HeldItemsCovered
-        ((A.evaluationMap i).prepare
-          (polyOrdinarySourceRequest A.toPacketTuple p (polyTransitionClosure A.toPacketTuple p R)))
-        ((A.evaluationMap i).prepare
-          (polyOrdinarySourceRequest A.toPacketTuple p (polyTransitionClosure A.toPacketTuple p Q)))) :
-    HeldItemsCovered ((polyOrdinaryEvaluationMap A p).prepare R)
-      ((polyOrdinaryEvaluationMap A p).prepare Q) :=
-  commonSourcePreparation_heldItems A
-    (polyOrdinarySourceRequest_afterClosure_heldItems A.toPacketTuple p kept) inputs
-
-#print axioms joinPreparedRequests_heldItems
-#print axioms commonSourcePreparation_heldItems
-#print axioms polyOrdinaryEvaluationMap_heldItems
 
 end Hilbert16.PacketCalculus

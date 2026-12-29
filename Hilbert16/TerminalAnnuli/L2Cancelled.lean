@@ -59,7 +59,4 @@ theorem l2_cancelled_amp_le (χj aR β vL vR A0 L z : ℝ)
       linarith
   linarith
 
-#print axioms l2_cancellation_eq
-#print axioms l2_cancelled_amp_le
-
 end Hilbert16.TerminalAnnuli

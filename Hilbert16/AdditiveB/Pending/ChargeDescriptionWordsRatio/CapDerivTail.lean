@@ -1,8 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.Blueprint.Controls
 /-! # The derivative of a capped kernel piece in a tail argument
 
 Cauchy in one of the small arguments `ζ 2, ζ 3, ζ 4` (and, for the shear, `ζ 1`): the discs do not

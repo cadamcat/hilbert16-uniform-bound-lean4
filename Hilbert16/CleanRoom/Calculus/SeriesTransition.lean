@@ -1,38 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFactory
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayExpansion
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayLeading
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ChartRing
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.RawTransition
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SheetExpansion
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.CleanRoom.Calculus.RawTransition
 /-! # The transition of a re-expanded raw function
 
 Along a node family the pairs of arrays at the two depths expand. At the current node the equations have their
@@ -41,7 +10,6 @@ one-scale theorem gives the transition of a re-expanded raw function: its childr
 of the next depth, read on the outer sheet, with all derivatives in the inputs and every order.
 Source: `04-calculus.tex:1005–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -282,9 +250,6 @@ theorem series_truncated (α : Space j.castSucc.val) {B : ℝ} {G : Finset ℝ}
   refine (near.add Φ.sheets.stages agree).same fun i y => ?_
   simp only [Pi.add_apply, Pi.sub_apply, Finset.sum_apply, Pi.mul_apply]
   exact sub_add_sub_cancel _ _ _
-
-#print axioms series_transition
-#print axioms series_truncated
 
 end NodeFamily
 

@@ -1,34 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBump
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryCoefficientMass
-import Hilbert16.ChartRoomContinuation.AuxiliaryInitialFormula
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolantValue
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationResidual
 import Hilbert16.ChartRoomContinuation.InitialAuxiliaryRowKernel
+import Hilbert16.ChartRoomContinuation.AuxiliaryCoefficientMass
 import Hilbert16.ChartRoomContinuation.InterpolationInitialJetSize
 import Hilbert16.ChartRoomContinuation.ModifiedInterpolationDatum
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.ImplicitRoots.InterpolationTarget
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Formula
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
 /-! # Bounded interpolation from auxiliary coefficients -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -338,7 +316,5 @@ theorem uniformAuxiliaryInterpolation_of_coefficients {n : ℕ} {b : Space n}
         add_le_add (mainBound.trans (mul_le_mul_of_nonneg_left
           (pow_le_pow_of_le_one nonnegative unit windowOrder) mn)) perturbationBound
       _ = _ := by dsimp [residualBound]; ring
-
-#print axioms uniformAuxiliaryInterpolation_of_coefficients
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

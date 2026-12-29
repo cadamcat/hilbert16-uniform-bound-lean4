@@ -1,15 +1,10 @@
 import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.Order.IntermediateValue
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.CoupledGrowth.Top
-import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
 import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
 import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
 import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
-import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
 import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
 /-!
 # The original band logarithms have the principal angular branch

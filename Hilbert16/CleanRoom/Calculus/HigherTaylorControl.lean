@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.CleanRoom.Calculus.TaylorJetGap
 import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
 /-! # Taylor polynomials of a higher order as controlled backgrounds
@@ -7,7 +6,6 @@ The Taylor polynomial of a real reference to some order is a controlled backgrou
 strip of height one beyond a start, when the real jets of the reference up to the higher order are bounded there.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–57,795–812`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

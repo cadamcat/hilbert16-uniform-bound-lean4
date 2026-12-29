@@ -1,11 +1,8 @@
 import Hilbert16.Preparation.ArgumentCubeNeighborhoods
-import Hilbert16.Preparation.CenterDistance
 import Hilbert16.Preparation.DefinableArithmetic
 import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.FinitePowerBounds
 import Hilbert16.Preparation.GeneralPreparedFamilyCenterChange
 import Hilbert16.Preparation.PreparedFamilyRestriction
-import Hilbert16.Preparation.Statements
 /-!
 # Domain-uniform near-recentering radius for prepared families
 

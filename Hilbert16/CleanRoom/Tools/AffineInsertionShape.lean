@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.AffineAddedRows
 import Hilbert16.CleanRoom.Tools.UnitResidualExpansion
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.FlagSequences.FreeNodeCounts
-import Hilbert16.FlagSequences.FreeScaleInsertion
-import Hilbert16.FlagSequences.InitialPromotion
-import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.FlagSequences.LogarithmInsertion
-import Hilbert16.FlagSequences.RelationReplacement
-import Hilbert16.FlagSequences.ScalarElimination
-import Hilbert16.PackageProofs.FiniteSaturation.ExactTransport
-import Hilbert16.Separation.Flags
 /-! The logarithm conversion with the unit-modulus residual edge
 and the exact last affine background recorded. Source:
 `02-flags.tex:94–99,120–130`, `05-elimination.tex:138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -308,9 +293,5 @@ theorem logarithmInsertion_normalized_shape {m k n : ℕ} {F : FlagSignature m k
   rcases E.residual_kind with ⟨L,hL⟩ | ⟨hp,hd,cut,hcut,hbefore,hafter⟩
   · exact affineInsertion_bounded_shape A selected E L hL
   · exact affineInsertion_unbounded_shape A selected E hp hd cut hcut hbefore hafter unit
-
-#print axioms affineInsertion_bounded_shape
-#print axioms affineInsertion_unbounded_shape
-#print axioms logarithmInsertion_normalized_shape
 
 end Hilbert16.FlagSequences

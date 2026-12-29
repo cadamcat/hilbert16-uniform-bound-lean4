@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.AngularLeadingMass
-import Hilbert16.PackageProofs.BackgroundSensitivity.LeadingDerivative
 /-! # Leading terms for the real gaps of prepared dependent paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -105,8 +102,6 @@ theorem FreePath.dependentGap_remainder (P : FreePath F) {i j c : Fin m} {u ε M
   · rw [rate]
     exact speedBound
 
-#print axioms FreePath.dependentGap_remainder
-
 /-- Bound the remainder after the leading term of a dependent logarithm
 and of its speed. The estimates use the already constructed logarithms
 and speeds strictly below that child. Source: `02-flags.tex:366–387,409–424`. -/
@@ -136,67 +131,5 @@ theorem FreePath.dependentRow_remainder (P : FreePath F) {d c : Fin m} {u ε M N
         rw [abs_of_nonneg (mul_nonneg (eNonneg l) (speeds l hl).1), ← mul_assoc]
         exact mul_le_mul (tail l hl) (speeds l hl).2 (speeds l hl).1
           (mul_nonneg hε.le (eNonneg c))) derivative
-
-/-- At the dependent-to-free boundary, subtracting the first free row
-adds its cap and terminal-logarithm budgets to the dependent remainder.
-Source: `02-flags.tex:470–493`. -/
-theorem FreePath.dependentToFree_remainder (P : FreePath F) {d e c : Fin m} {u M N δ : ℝ}
-    (rowValue : |P.referenceLog d u - F.coefficient d c * P.scale c u| ≤ M)
-    (rowRate : |P.rate d u - F.coefficient d c * (P.scale c u * P.rate c u)| ≤ N)
-    (freeValue : 0 ≤ P.referenceLog e u ∧ P.referenceLog e u ≤ δ * P.scale c u)
-    (freeRate : 0 ≤ P.rate e u ∧ P.rate e u ≤ δ * P.scale c u * P.rate c u) :
-    |P.referenceLog d u - P.referenceLog e u - F.coefficient d c * P.scale c u| ≤
-      M + δ * P.scale c u ∧
-    |P.rate d u - P.rate e u - F.coefficient d c * (P.scale c u * P.rate c u)| ≤
-      N + δ * P.scale c u * P.rate c u := by
-  have subtract (x y a M' N' : ℝ) (row : |x - a| ≤ M') (small : 0 ≤ y ∧ y ≤ N') :
-      |x - y - a| ≤ M' + N' := by
-    rw [sub_right_comm]
-    exact (abs_sub _ _).trans (add_le_add row (by simpa only [abs_of_nonneg small.1] using small.2))
-  exact ⟨subtract _ _ _ _ _ rowValue freeValue, subtract _ _ _ _ _ rowRate freeRate⟩
-
-/-- Once the value and rate remainders cost at most half their leading
-terms, the adjacent real gap is increasing and its logarithmic derivative
-is bounded by the first free row's speed. Source: `02-flags.tex:470–493`. -/
-theorem FreePath.dependentToFree_rateRatio (P : FreePath F) {d e c : Fin m} {u : ℝ}
-    (leading : 0 < F.coefficient d c) (speed : 0 < P.rate c u)
-    (ordered : P.rate c u ≤ P.rate e u)
-    (value : |P.referenceLog d u - P.referenceLog e u - F.coefficient d c * P.scale c u| ≤
-      F.coefficient d c * P.scale c u / 2)
-    (rate : |P.rate d u - P.rate e u - F.coefficient d c * (P.scale c u * P.rate c u)| ≤
-      F.coefficient d c * (P.scale c u * P.rate c u) / 2) :
-    let gap := P.referenceLog d u - P.referenceLog e u
-    let speedGap := P.rate d u - P.rate e u
-    0 < gap ∧ 0 < speedGap ∧
-      P.rate c u / 3 ≤ speedGap / gap ∧ speedGap / gap ≤ 3 * P.rate e u := by
-  let gap := P.referenceLog d u - P.referenceLog e u
-  let speedGap := P.rate d u - P.rate e u
-  let mass := F.coefficient d c * P.scale c u
-  have massPositive : 0 < mass := mul_pos leading (Real.exp_pos _)
-  change |gap - mass| ≤ mass / 2 at value
-  have rate' : |speedGap - mass * P.rate c u| ≤ mass * P.rate c u / 2 := by
-    simpa only [gap, speedGap, mass, mul_assoc] using rate
-  obtain ⟨valueLower, valueUpper⟩ := abs_le.mp value
-  obtain ⟨rateLower, rateUpper⟩ := abs_le.mp rate'
-  have gapLower : mass / 2 ≤ gap := by linarith only [valueLower]
-  have gapUpper : gap ≤ 3 * mass / 2 := by linarith only [valueUpper]
-  have speedLower : mass * P.rate c u / 2 ≤ speedGap := by linarith only [rateLower]
-  have speedUpper : speedGap ≤ 3 * (mass * P.rate c u) / 2 := by linarith only [rateUpper]
-  have gapPositive := (half_pos massPositive).trans_le gapLower
-  have ratePositive := (half_pos (mul_pos massPositive speed)).trans_le speedLower
-  refine ⟨gapPositive, ratePositive, (le_div_iff₀ gapPositive).mpr ?_, ?_⟩
-  · have scaled := mul_le_mul_of_nonneg_right gapUpper speed.le
-    nlinarith only [scaled, speedLower]
-  · apply (div_le_iff₀ gapPositive).mpr
-    calc
-      speedGap ≤ (3 * P.rate c u) * gap := by
-        have scaled := mul_le_mul_of_nonneg_right gapLower speed.le
-        nlinarith only [scaled, speedUpper]
-      _ ≤ (3 * P.rate e u) * gap :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ordered (by norm_num)) gapPositive.le
-
-#print axioms FreePath.dependentRow_remainder
-#print axioms FreePath.dependentToFree_remainder
-#print axioms FreePath.dependentToFree_rateRatio
 
 end Hilbert16.CleanRoom

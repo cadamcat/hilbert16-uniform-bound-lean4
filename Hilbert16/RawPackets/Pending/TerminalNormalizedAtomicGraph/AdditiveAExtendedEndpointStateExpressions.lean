@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointStateArguments
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointArgumentComponents
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAExtendedEndpointTerminalJets
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
 /-! # Finite and fast endpoint arguments with an independent input state -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -83,15 +72,5 @@ theorem additiveAExtendedEndpointFastExpressions_eval (A : ℝ) (hA : 1 < A) (ri
   rw [additiveAExtendedEndpointClockExpression_eval C P A hA right hx,
     additiveAExtendedEndpointSlowExpressions_eval C P A hA right hx]
   rfl
-
-theorem additiveAExtendedEndpointFastExpressions_branch_regular (A : ℝ) (hA : 1 < A) (right : Bool)
-    (v : TerminalExpression P) {x : Space a} (hx : x ∈ additiveAMiddleCutDomain C A)
-    (hv : v.RegularAt (Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x))) :
-    ∀ j, (additiveAExtendedEndpointFastExpressions C P A right v j).RegularAt
-      (Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x)) :=
-  additiveAExtendedEndpointFastExpressions_regular C P A hA right v
-    ((additiveAExtendedEndpointGraph C A hA).tied x hx).1 hv (by
-      rw [additiveAExtendedEndpointClockExpression_eval C P A hA right hx]
-      exact (additiveAEndpointActionLength_positive C A hA right hx).ne')
 
 end Hilbert16.RawPackets

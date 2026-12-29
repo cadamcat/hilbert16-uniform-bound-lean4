@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CutRestriction
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.SharedRoomTests
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Source room preparation at the previous path state’s retained joins -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -190,5 +180,4 @@ theorem prepareRetainedSourceRooms_with_power (old : PacketTest F n b R)
     have side := (old.geometry.room sign j).side_positive z.re oldPast
     exact ⟨⟨oldPast, by linarith [order.1, heights.1], by linarith [order.2.1, order.2.2, heights.2]⟩, insideWidth⟩
 
-#print axioms PacketFlagEvaluation.onRetainedSubrooms
 end Hilbert16.CleanRoom

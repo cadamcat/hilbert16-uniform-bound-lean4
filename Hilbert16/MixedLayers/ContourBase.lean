@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.ClusterEstimate
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ContourEstimates
 import Hilbert16.MixedLayers.HighEstimate
-import Hilbert16.MixedLayers.SeparatedEstimate
-import Hilbert16.MixedLayers.SeparatedRecipe
+import Hilbert16.MixedLayers.ContourEstimates
 /-!
 # The sorted-cost contour estimate of ordered convolutions
 

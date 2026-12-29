@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 # A uniform lower bound for the current scale below the side
 
@@ -82,8 +81,6 @@ theorem belowSide_scale_lower {m k : ℕ} {F : FlagSignature m k} {P : FreePath 
           (mul_le_mul_of_nonneg_left hrpow hc.le)
     _ ≤ ((G.determination sign j).scale j z).re := by rw [← hscale]; exact hmain
 
-#print axioms belowSide_scale_lower
-
 /-- Below its side and past `log scale_j ≥ 720 c + 1` with `constant ≤ c`, a band's
 current scale has real part at least one. -/
 theorem one_le_belowSide_scale {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
@@ -130,7 +127,5 @@ theorem one_le_belowSide_scale {m k : ℕ} {F : FlagSignature m k} {P : FreePath
         rw [le_div_iff₀ hden, one_mul, hscale]
         exact (mul_le_mul_of_nonneg_left hrpow hc0.le).trans hbig
     _ ≤ _ := hmain
-
-#print axioms one_le_belowSide_scale
 
 end Hilbert16.PacketCalculus

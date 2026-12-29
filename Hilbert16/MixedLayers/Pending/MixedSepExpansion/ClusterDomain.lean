@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.Pending.ContourPieces
-import Hilbert16.MixedLayers.Pending.ConvolutionClustered
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ClusterSeries
-import Hilbert16.MixedLayers.Pending.SeparatedEstimatePieces
-import Hilbert16.MixedLayers.SeparatedEstimate
 /-! # Uniform room for the circles enclosing a fixed charge -/
 
 noncomputable section

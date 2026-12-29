@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
 import Hilbert16.CleanRoom.Calculus.PreparedVerticalTaylor
 /-! # Angular components of a holomorphic determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,8 +66,5 @@ theorem BandDetermination.deriv_eq_rate {m k : ℕ} {F : FlagSignature m k} {P :
   rw [show ∀ f : ℝ → ℂ, realJet 1 f = deriv f by intro f; rfl,
     iteratedDeriv_one, castDeriv.deriv] at jet
   exact jet.symm
-
-#print axioms holomorphic_verticalTaylor_components
-#print axioms BandDetermination.deriv_eq_rate
 
 end Hilbert16.CleanRoom

@@ -1,26 +1,11 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Pending.BackgroundSeriesHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.SeriesHeldPreparation
-import Hilbert16.OwningSymbols.Pending.SeriesHeldWithZeros
 import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.OwningSymbols.Pending.BackgroundSeriesHeldWithZeros
 /-! # Held owning-symbol series with the fixed zero items
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -103,7 +88,5 @@ theorem symbolDescent_heldWithZeros (later : LaterScaleSeries C D i hi)
   exact TailSeries.scale_heldWithZeros _
     (TailSeries.mul_heldWithZeros (by assumption) affine.1
       (TailSeries.geom_heldWithZeros affine.2 (by assumption) (by assumption)))
-
-#print axioms symbolDescent_heldWithZeros
 
 end Hilbert16.OwningSymbols

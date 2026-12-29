@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.NormalizedNumerator
 import Hilbert16.ScalarSubdivision.PoleExtraction
 /-! # Rational profiles for the exact numerator and pole ratios -/
@@ -49,11 +48,6 @@ def numeratorProfiles {a N : ℕ} (b : Fin (N + 1) → Space a → ℝ)
     apply Fin.ext
     exact_mod_cast sub_eq_zero.mp h
 
-theorem numeratorProfiles_count {a N : ℕ} (b : Fin (N + 1) → Space a → ℝ)
-    (α : Fin (N + 1) → ℚ) (r : Fin (N + 1)) :
-    (numeratorProfiles b α r).count = N := by
-  simp [numeratorProfiles]
-
 theorem numeratorProfiles_ratio {a N : ℕ} (b : Fin (N + 1) → Space a → ℝ)
     (α : Fin (N + 1) → ℚ) (r : Fin (N + 1)) (p : Space a)
     (U : Fin (N + 1) → ℝ) {τ u : ℝ} (hτ : 0 < τ)
@@ -97,9 +91,5 @@ theorem poleProfiles_value {a q : ℕ} (C : Fin q → Space a → ℝ) (γ : Fin
     (poleProfiles C γ large).value p τ u k = poleProfileValue (C k p) (γ k) (large k) τ u := by
   cases h : large k <;> simp [poleProfiles, ScalarProfiles.value, poleProfileValue,
     rationalProfileValue, h]
-
-#print axioms numeratorRatio_prepared
-#print axioms numeratorProfiles_ratio
-#print axioms poleProfiles
 
 end Hilbert16.ScalarSubdivision

@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RealColumnTransfer
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.RectangleFrontier
 import Hilbert16.Separation.StoppedColumnPayment
-import Hilbert16.Separation.StripWeight
 /-!
 Suppression on a stopped dependent preceding rectangle. Reference-value
 slack excludes the left column and a full right column; bounded-slope
@@ -150,5 +134,3 @@ theorem exists_dependent_stopped_rectangle_suppression
     factor boundary hfactor.le hfactorOne (le_max_left _ _) hcolumns
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_dependent_stopped_rectangle_suppression

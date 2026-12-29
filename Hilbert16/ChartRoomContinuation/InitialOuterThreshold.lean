@@ -1,12 +1,10 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
 import Hilbert16.PackageProofs.RetainedContours.Construction.Exponential
+import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
 /-! # A common numerical allowance for the chart side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -56,7 +54,5 @@ theorem initialOuterThreshold_exists
     have level : floor ≤ T.path.referenceLog j u :=
       ready _ (List.mem_append_left _ hlog)
     exact poly _ level
-
-#print axioms initialOuterThreshold_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

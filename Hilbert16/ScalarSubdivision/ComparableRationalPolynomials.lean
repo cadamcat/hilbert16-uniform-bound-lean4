@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ComparablePoleFreeBins
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
 import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
+import Hilbert16.ScalarSubdivision.ComparablePoleFreeBins
 import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.ScaledPoleGeometry
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 import Hilbert16.ScalarSubdivision.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact polynomial data for centered comparable charts -/
 
 noncomputable section
@@ -124,9 +109,5 @@ theorem PreparedPoleBand.centeredComparableDenominator_ne
       <;> ring
     rw [hfactor]
     exact mul_ne_zero hsc (sub_ne_zero.mpr (hpole k))
-
-#print axioms PreparedPoleBand.centeredComparableNumerator_degree
-#print axioms PreparedPoleBand.centeredComparableDenominator_degree
-#print axioms PreparedPoleBand.centeredComparableDenominator_ne
 
 end Hilbert16.ScalarSubdivision

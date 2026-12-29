@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FreeSetResolution
 import Hilbert16.FlagSequences.HeightBlockResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.HeightDecisions
-import Hilbert16.FlagSequences.InsertionHeights
-import Hilbert16.FlagSequences.LogComparisons
-import Hilbert16.FlagSequences.LogarithmicCuts
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearFreeSetResolution
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogLift
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 /-! # Faithful saturation of a selected height block -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

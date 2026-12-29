@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
 import Hilbert16.CleanRoom.Calculus.ScheduledPointCleanup
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
 /-! # The angular reservation of a solved member
 
@@ -15,7 +11,6 @@ cleanup bounds at a held join is unchanged by all later requests,
 including those that increase the working Taylor order.
 Source: `03-separation.tex:91–147,191–205`, `04-calculus.tex:417–429,494–537,1011–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series.MemberKept
@@ -87,14 +82,5 @@ theorem memberCap_band {j : Fin m}
     constructor
     · exact fun h => ⟨(same s ((K.band (pick i) s t h.2).symm.trans band)).mp h.1, h.2⟩
     · exact fun h => ⟨(same s ((K.band (pick i) s t h.2).symm.trans band)).mpr h.1, h.2⟩
-
-theorem memberCap_retained (later : LaterRequestExtension R Q) {j : Fin m} (held : j ∈ R.retainedJoins) :
-    K.memberCap base pick price R j = K.memberCap base pick price Q j :=
-  K.memberCap_band base pick price fun t band => (later.joined_iff (band.symm ▸ held)).symm
-
-#print axioms memberCap_pos
-#print axioms memberCap_base
-#print axioms memberCap_price
-#print axioms memberCap_retained
 
 end Hilbert16.CleanRoom.Series.MemberKept

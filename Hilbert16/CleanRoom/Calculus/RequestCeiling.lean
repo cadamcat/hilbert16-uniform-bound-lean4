@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 /-! # The data of a request fixed before the ceiling of its angles
 
 A finite request fixes its labels, uses, transitions and budgets, then its ordinary room, then its derivative words and
@@ -12,7 +7,6 @@ orders; only then is the ceiling of its angles chosen, and after it the angles, 
 requests agree before the ceiling when they differ at most in these last three.
 Source: `03-separation.tex:91–112,132–147,191–204`; `04-calculus.tex:34–77,103–109,417–429,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -63,7 +57,5 @@ theorem PacketRequest.SameBeforeCeiling.withRoom {R R' : PacketRequest m n k b} 
 expand to a branch at the zero exponent. Source: `04-calculus.tex:497–499`. -/
 def ZeroPrefixBranches {Tag : Type} {F : FlagSignature m k} (K : PacketCore Tag F n b) : Prop :=
   ∀ (sign : Bool) (j : Fin m), (0 : ℝ) ∈ K.tree.children sign j 0
-
-#print axioms PacketRequest.SameBeforeCeiling.trans
 
 end Hilbert16.Blueprint

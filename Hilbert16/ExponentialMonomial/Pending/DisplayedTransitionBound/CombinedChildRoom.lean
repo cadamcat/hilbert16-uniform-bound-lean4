@@ -1,28 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CommonTaylorRooms
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedChildrenCommonRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedDeepBackgroundChildRequest
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.MasterChildRoom
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SelectedBackgroundChildRoom
-import Hilbert16.ExponentialMonomial.TaylorCoverage
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # One common room for displayed children and deep transition factors -/
 
 noncomputable section
@@ -124,7 +104,5 @@ theorem exists_displayedTransition_combinedChildRoom
     apply List.mem_flatMap.mpr
     refine ⟨(l, 0), List.mem_append_right _ (List.mem_map.mpr ⟨l, List.mem_finRange l, rfl⟩), ?_⟩
     exact List.mem_map.mpr ⟨a, Finset.mem_toList.mpr ha, rfl⟩
-
-#print axioms exists_displayedTransition_combinedChildRoom
 
 end Hilbert16.ExponentialMonomial

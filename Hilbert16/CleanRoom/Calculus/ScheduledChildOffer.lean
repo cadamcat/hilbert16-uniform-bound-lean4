@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNativeCleanup
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildLiteral
 import Hilbert16.CleanRoom.Calculus.ScheduledChildMatch
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # A selected estimate for one marked child
 
 A single earlier admission covers the entire family of trial
@@ -32,7 +9,6 @@ points. Its restriction to the working cut has the prescribed
 angles and power. The estimate is then read at each marked input.
 Source: `03-separation.tex:115–147,1335–1354`, `04-calculus.tex:494–537,839–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -114,7 +90,5 @@ theorem DeletedChild.Offer.transfer (offer : d.Offer V prepared w rate lead)
     within newMark reading.threshold_rateGap reading.joins
   exact JetAt.ofServing gaps pay rates tests marks reading index U kept oldMark more paid jet common cover
     inputs lower late (fun a => by rw [refs, P.path])
-
-#print axioms DeletedChild.Offer.transfer
 
 end Hilbert16.CleanRoom.Route

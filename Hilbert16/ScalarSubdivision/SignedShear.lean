@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Challenge
 /-! # Signed state translations with moving centers -/
 
 noncomputable section
@@ -53,22 +52,5 @@ theorem signedShear_hasFDerivAt {c : ℝ → ℝ} {σ : ℝ} {q : Plane}
 theorem signedShear_analyticAt {c : ℝ → ℝ} (σ : ℝ) {q : Plane}
     (hc : AnalyticAt ℝ c q.1) : AnalyticAt ℝ (signedShear c σ) q :=
   analyticAt_fst.prod (analyticAt_const.mul (analyticAt_snd.sub (hc.comp analyticAt_fst)))
-
-/-- The moving-center derivative is part of the exact Euler-clock field.
-Source: 09-subdivision.tex:164–174. -/
-theorem signedShear_field_identity {c : ℝ → ℝ} {σ : ℝ}
-    {q v : Plane} {w R : ℝ} (hc : DifferentiableAt ℝ c q.1)
-    (hclock : v.1 = w) (hfield : q.1 * v.2 = w * R) :
-    (signedShear c σ q).1 *
-      (fderiv ℝ (signedShear c σ) q v).2 =
-        w * (σ * R - σ * q.1 * deriv c q.1) := by
-  rw [(signedShear_hasFDerivAt hc).fderiv, signedShearLinear_apply]
-  dsimp [signedShear]
-  rw [hclock]
-  linear_combination σ * hfield
-
-#print axioms signedShear_bijective
-#print axioms signedShear_hasFDerivAt
-#print axioms signedShear_field_identity
 
 end Hilbert16.ScalarSubdivision

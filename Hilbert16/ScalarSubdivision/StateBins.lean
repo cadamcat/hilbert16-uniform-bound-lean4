@@ -1,15 +1,8 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableImages
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.ScalarSubdivision.StateTranslation
+import Hilbert16.ScalarSubdivision.DefinableImages
+import Hilbert16.ScalarSubdivision.PoleGeometry
 /-! # Finite centered state bins and their actual projected bases -/
 
 noncomputable section
@@ -125,9 +118,5 @@ theorem stateBinMeetingBase_pole_free {q : ℕ} (P : ScalarIdentityPiece A)
     rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
     exact stateBinRegion_abs P center δ hx
   exact pole_free_larger_disk hr hδ hxc (hsep x hx.1 k) hz
-
-#print axioms exists_centeredStateBinSubdivision
-#print axioms stateBinMeetingBase_definable
-#print axioms stateBinMeetingBase_pole_free
 
 end Hilbert16.ScalarSubdivision

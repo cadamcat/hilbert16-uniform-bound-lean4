@@ -1,22 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.Blocks
 import Hilbert16.FlagPaths.ConstructionLimits
 import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
 /-! # The common cap comparison for families following explicit paths -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.FamilyCapControl

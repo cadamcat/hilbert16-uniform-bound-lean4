@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Paths
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Separation.BlockBoundary
-import Hilbert16.Separation.FreeGapPaths
+import Hilbert16.PackageProofs.PathEstimates.Construction.CxBoundary
 import Hilbert16.Separation.FreeScaleTaylor
+import Hilbert16.Separation.BlockBoundary
 /-!
 The original complex recursion at a free block boundary identifies its
 real tower reference and rate. Both positive contributions are bounded
@@ -65,33 +62,6 @@ theorem boundary_free_reference_and_rate (P : FreePath F) (t terminal : Fin k)
   simpa only [FreePath.rate, FreePath.scale] using
     ((hasDerivAt_blockBoundaryPath hterminal depth x₀ P.anchor).congr_of_eventuallyEq heq).deriv
 
-/-- The two positive derivative contributions in the original boundary
-recursion are each paid by the actual parent rate. -/
-theorem boundary_free_speeds_le_rate (geometry : AngularGeometry P)
-    (t terminal : Fin k) (depth : ℕ) {x₀ : ℝ} (hx₀ : 0 < x₀)
-    (hrule : ∀ z ∈ P.domain, P.freeLog z t =
-      ((Complex.exp^[depth]) (Complex.exp (P.freeLog z terminal) ^ 2)) ^ 2 +
-        (x₀ : ℂ) * Complex.exp (z - (P.anchor : ℂ)))
-    {u : ℝ} (hu : geometry.commonStart < u) :
-    2 * blockTower depth (P.referenceLog (F.freeNode terminal)) u *
-        (expIterateMultiplier depth (P.scale (F.freeNode terminal) u ^ 2) *
-          (2 * P.scale (F.freeNode terminal) u ^ 2 * P.rate (F.freeNode terminal) u)) ≤
-      P.rate (F.freeNode t) u ∧
-    exponentialGap x₀ P.anchor u ≤ P.rate (F.freeNode t) u := by
-  have hrate := (boundary_free_reference_and_rate P t terminal depth x₀ hrule
-    (geometry.path_start.trans_lt hu)).2
-  have hterminal := geometry.rates_positive true (F.freeNode terminal) u
-    (by rwa [geometry.common_start])
-  have htower := blockTower_pos depth (P.referenceLog (F.freeNode terminal)) u
-  have hmultiplier := expIterateMultiplier_pos depth (P.scale (F.freeNode terminal) u ^ 2)
-  have hscale : 0 < P.scale (F.freeNode terminal) u := Real.exp_pos _
-  have hspeed : 0 < 2 * blockTower depth (P.referenceLog (F.freeNode terminal)) u *
-      (expIterateMultiplier depth (P.scale (F.freeNode terminal) u ^ 2) *
-        (2 * P.scale (F.freeNode terminal) u ^ 2 * P.rate (F.freeNode terminal) u)) := by
-    positivity
-  have hx := exponentialGap_pos hx₀ P.anchor u
-  constructor <;> linarith only [hrate, hspeed, hx]
-
 /-- A leading-child chain strictly increases its indices, and its length
 plus its first index is smaller than the total number of nodes. -/
 theorem leading_chain_order_and_length {length : ℕ}
@@ -110,8 +80,3 @@ theorem leading_chain_order_and_length {length : ℕ}
   exact ⟨hmono, (hbound (Fin.last length)).trans_lt (chain (Fin.last length)).isLt⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.complex_exp_iterate_ofReal
-#print axioms Hilbert16.Separation.boundary_free_reference_and_rate
-#print axioms Hilbert16.Separation.boundary_free_speeds_le_rate
-#print axioms Hilbert16.Separation.leading_chain_order_and_length

@@ -1,56 +1,14 @@
 import Batteries.Tactic.OpenPrivate
 import Mathlib.Data.Set.Finite.List
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CutoffControlGrowth
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.InitialChartListLaw
-import Hilbert16.CleanRoom.Calculus.PlannedRequests
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.BackgroundJetBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.CanonicalEvaluation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.DifferentiatedBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanFits
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Planning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RequestGrowth
 /-! # The constant scalar of the initial chart has the law of a finite list
 
 The constant scalar of any chart answers every list of its repetitions at the fitted plans of the demands of each
@@ -59,7 +17,6 @@ initial chart serves every finite request in one neighbourhood of the ordinary p
 free paths. So the law of a finite list, with its room service, is satisfied at the initial chart.
 Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,223–241,663–694,1107–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -384,8 +341,5 @@ theorem initialChart_finiteListLaw {Z : ServedChart Core} {near : Set (ComplexSp
   answered := ⟨_, fun _ _ _ same => requestGrowthBound_sameShape E same, ⟨constantAnswers Z v⟩⟩
   inside _ := subset_rfl
   zero_pruned _ := zeroPrefixPruned_of_branches fun _ _ => Set.mem_singleton 0
-
-#print axioms constantAnswers
-#print axioms initialChart_finiteListLaw
 
 end Hilbert16.CleanRoom.JointGrowth

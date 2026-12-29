@@ -1,16 +1,9 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Tails
+import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
 /-! # Domains of the last background exponential
 
 Source: 03-separation.tex:1380–1392 and 04-calculus.tex:46–77,315–354.

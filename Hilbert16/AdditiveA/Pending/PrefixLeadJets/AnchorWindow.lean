@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.AdditiveA.PrefixShiftsBase
 /-! # The outer anchors of the bins near an input -/
 
 noncomputable section

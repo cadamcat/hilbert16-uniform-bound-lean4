@@ -1,32 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ShapeRepEq
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthDemands
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthOrders
-import Hilbert16.CleanRoom.Calculus.SolvedGrowthShapes
-import Hilbert16.CleanRoom.Calculus.SolvedLabelGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberTails
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.OwningArrays
 /-! # The request-level growth price of a solved member
 
 For each growth shape, sum the absolute values of the old prices of
@@ -36,7 +13,6 @@ working controls can change the replies and their thresholds but do
 not change this price of a requested shape.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:95–109,288–304,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -98,8 +74,5 @@ theorem growthPrice_sameShape {Q Q' : PacketRequest m n k b} (same : Q.SameGrowt
   rw [PacketRequest.shapeRep_eq (growthItems_sameShape same)]
 
 end MemberSetting
-
-#print axioms MemberSetting.growthSourcePrice_le
-#print axioms MemberSetting.growthPrice_sameShape
 
 end Hilbert16.CleanRoom.Series

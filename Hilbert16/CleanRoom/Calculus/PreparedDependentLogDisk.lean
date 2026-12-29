@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedDependentDisk
 import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
-import Hilbert16.CleanRoom.Calculus.PreparedLogDiskVariation
 /-! # The prepared disk of a dependent affine logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -50,7 +48,5 @@ theorem BandDetermination.affineLog_bound_on_preparedDisk (D : BandDetermination
   have reClose := (Complex.abs_re_le_norm (D.logarithm l z - D.logarithm l (u : ℂ))).trans close
   rw [Complex.sub_re, BandDetermination.logarithm_ofReal D past realHit realBackground l, Complex.ofReal_re] at reClose
   linarith only [(abs_le.mp reClose).2, below]
-
-#print axioms BandDetermination.affineLog_bound_on_preparedDisk
 
 end Hilbert16.CleanRoom

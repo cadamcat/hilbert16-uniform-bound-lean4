@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerIndependentField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleOriginal
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleProfiles
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerOriginalFieldBounds
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripProfiles
-import Hilbert16.TerminalAnnuli.LayerField
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseField
 /-! # Uniform approximation of the actual middle trajectory by the base field -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

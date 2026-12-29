@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ComputedArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.AnalyticZeroCoefficient
 /-! # The finite successor sets of the analytic coefficient support -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -45,8 +42,5 @@ theorem formal_path {S : Set (Retest.FlagExponent m)} (ν : Space m)
     (hν : exponentOfCoordinates m ν ∈ S) (j : Fin m) :
     ν j ∈ formalChildren S j (PacketLabel.takePrefix ν j) :=
   ⟨ν,hν,rfl,rfl⟩
-
-#print axioms finite_children
-#print axioms formal_path
 
 end Hilbert16.CleanRoom.Calculation

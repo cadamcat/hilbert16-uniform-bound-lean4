@@ -1,8 +1,5 @@
-import Hilbert16.Preparation.GermMaximalIdeal
 import Hilbert16.Preparation.GermMonomialDivision
-import Hilbert16.Preparation.Germs
 import Hilbert16.Preparation.RealWeierstrassDivision
-import Hilbert16.Preparation.Statements
 /-!
 # Weierstrass division in the real analytic germ ring
 

@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledChartAppend
-import Hilbert16.CleanRoom.Calculus.ScheduledChartFormulaFormation
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedStore
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluation
+import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
 /-! # Storing an analytic value on the common restricted product
 
 The original occurrences and the new final slot use one chart on
@@ -35,8 +8,6 @@ the smaller product. The output value follows from the actual
 operand equalities on that product, with the old sequence read
 on the tail entering the product.
 Source: `04-calculus.tex:197–241,407–432,623–652`. -/
-
-set_option autoImplicit false
 
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
@@ -94,8 +65,5 @@ theorem sourcedRead_analytic
     exact reads i
   have value := analyticStep_value_and_positive (args := args) (fun i => S.fields (slots i)) step operands
   exact sourcedRead_of_append common low high cut value.1 inside listed
-
-#print axioms sourcedRead_of_append
-#print axioms sourcedRead_analytic
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState

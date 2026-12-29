@@ -1,7 +1,5 @@
 import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
 import Hilbert16.ScalarSubdivision.ShiftedPureStateScaling
 /-! # Exact pure scales and coefficient signs on prepared clock cells -/
 
@@ -73,10 +71,5 @@ theorem nonnegative_dichotomy (Q : PreparedFamily C f) (i : Fin N)
       mul_pos (hpos _ hp) (Real.rpow_pos_of_pos (Q.centerSign q hq) _)⟩
 
 end PreparedFamily
-
-#print axioms PreparedFamily.pureRepresentative_eq_clockScale
-#print axioms PreparedFamily.datum_sign
-#print axioms PreparedFamily.coefficient_nonnegative
-#print axioms PreparedFamily.nonnegative_dichotomy
 
 end Hilbert16.ScalarSubdivision

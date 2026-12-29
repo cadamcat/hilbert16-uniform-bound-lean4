@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
+import Hilbert16.CleanRoom.Calculus.FarSequence
 /-! # Definitions of a chart whose frame is served over a whole far region
 
 The definitions of `Hilbert16.CleanRoom.Calculus.WideFrame` which the law of a list reads: free rays, real
@@ -17,7 +11,6 @@ neighbourhoods, slow backgrounds, wide charts and served charts. They stand belo
 theorem here (`realBackground_at`) is read by the families of a served chart (`ServedChart.carrier`).
 Source: `02-flags.tex:33–71,305–322`; `04-calculus.tex:46–77,95–127,223–241,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

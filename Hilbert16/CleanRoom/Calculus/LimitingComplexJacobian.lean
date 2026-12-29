@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComplexUnknownJacobian
+import Hilbert16.ImplicitRoots.RealBranch
 import Hilbert16.CleanRoom.Calculus.RealCentralDerivative
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The complex-linear extension of the limiting real Jacobian -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,8 +78,5 @@ def limitingComplexJacobian (J : Space q ≃L[ℝ] Space q) : ComplexSpace q ≃
 theorem limitingComplexJacobian_real (J : Space q ≃L[ℝ] Space q) (x : Space q) :
     limitingComplexJacobian J (complexifyLinear q x) = complexifyLinear q (J x) :=
   complexExtension_real J.toContinuousLinearMap x
-
-#print axioms limitingComplexJacobian
-#print axioms limitingComplexJacobian_real
 
 end Hilbert16.CleanRoom

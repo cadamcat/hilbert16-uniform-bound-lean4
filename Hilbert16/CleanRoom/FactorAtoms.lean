@@ -1,19 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.DerivativeTerms
-import Hilbert16.CleanRoom.RawTerms
 import Hilbert16.CleanRoom.SelectedTerms
-import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
 /-! # Atoms required at one sample of an independent derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -86,8 +75,5 @@ backgrounds can enter the mixed formula.
 Source: `04-calculus.tex:95–109,223–241,356–402`. -/
 def derivativeAtoms (sign : Bool) (α : PacketLabel m) : List (PacketAtom C) :=
   (derivativeKeys C law i sign α).map (factorAtom C sign α.1) ++ bandAtoms C sign α.1
-
-#print axioms factorAtom_lift
-#print axioms derivativeAtoms
 
 end Hilbert16.CleanRoom.Calculation

@@ -1,9 +1,4 @@
 import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-! # Admissibility of the terminal data of damped charge data -/
 
 noncomputable section

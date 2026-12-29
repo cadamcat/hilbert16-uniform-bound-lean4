@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 /-! # Coordinate expansions with quantitative multilinear bounds -/
 
 noncomputable section
@@ -99,8 +97,5 @@ theorem coordinateExpansion_norm_le
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
         nsmul_eq_mul, Nat.cast_pow]
       ring
-
-#print axioms coordinateExpansion_one
-#print axioms coordinateExpansion_norm_le
 
 end Hilbert16.TerminalModels

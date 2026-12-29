@@ -1,6 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.BandRoomCut
+import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # The chart cut of an angular geometry, with its contours
 
@@ -10,7 +9,6 @@ widths, and the lower edges of the later bands; the lower edge of the first band
 minus the inverse of the rate. Source: `02-flags.tex:581–634`; `03-separation.tex:36–54,120–140`;
 `04-calculus.tex:46–52`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -506,7 +504,5 @@ theorem exists_sideChartCut {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
         exact le_max_right _ _
   · rcases hR sign j with ⟨_, hl, _, _, _, _, _⟩
     rw [hroomEq, hl]
-
-#print axioms exists_sideChartCut
 
 end Hilbert16.CleanRoom

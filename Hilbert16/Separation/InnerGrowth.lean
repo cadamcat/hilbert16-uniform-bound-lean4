@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ClockValue
 import Hilbert16.Separation.InnerFinal
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.LateralGluing
+import Hilbert16.Separation.Pending.InnerSafeBox
 import Hilbert16.Separation.Pending.InnerPriorFirst
 import Hilbert16.Separation.Pending.InnerPriorNext
-import Hilbert16.Separation.Pending.InnerProxyRealParts
 import Hilbert16.Separation.Pending.InnerSafeAbsorbed
-import Hilbert16.Separation.Pending.InnerSafeBox
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.Pending.ReferenceBackstep
 /-!
 # Propagation of the coupled growth bound through the inner levels
 
@@ -129,71 +114,6 @@ def innerGrowthWidth (o step : ℝ) : ℕ → ℝ
 /-- The width of the safe-column improvement at inner level `n`. -/
 def innerSafeWidth (o step : ℝ) (n : ℕ) : ℝ :=
   2 * innerGrowthWidth o step n + 3 * o + 7
-
-theorem innerGrowthWidth_mono {o o' step : ℝ} (h : o ≤ o') :
-    ∀ n, innerGrowthWidth o step n ≤ innerGrowthWidth o' step n
-  | 0 => by simp only [innerGrowthWidth]; linarith
-  | n + 1 => by
-    have ih := innerGrowthWidth_mono (step := step) h n
-    simp only [innerGrowthWidth]
-    have hmax : max 1 (max (innerGrowthWidth o step n) (2 * innerGrowthWidth o step n + 3 * o + 7)) ≤
-        max 1 (max (innerGrowthWidth o' step n) (2 * innerGrowthWidth o' step n + 3 * o' + 7)) :=
-      max_le_max le_rfl (max_le_max ih (by linarith))
-    linarith
-
-theorem innerSafeWidth_mono {o o' step : ℝ} (h : o ≤ o') (n : ℕ) :
-    innerSafeWidth o step n ≤ innerSafeWidth o' step n := by
-  have := innerGrowthWidth_mono (step := step) h n
-  simp only [innerSafeWidth]
-  linarith
-
-/-- The induction over the inner levels with the widths bounded: at a lower rate constant `c` of the reference
-logarithms every width is `innerGrowthWidth` or `innerSafeWidth` at the offset of the proxies and the step
-`c log 3 + |safe length|`, a function of `c`, the level, the offset and the request.
-Source: 03-separation.tex:450–497,1380; 02-flags.tex:501–508. -/
-theorem innerLevel_induction_within (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) {c : ℝ} (hc : 0 < c) (rate : ReferenceRateBelow A c) :
-    ∀ (n : ℕ) (hn : n < p.val),
-      InnerLevelGrowthWithin G (Q.inner_proxies hp) ⟨n, lt_trans hn p.isLt⟩ hn
-          (innerGrowthWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) n) ∧
-        InnerLevelSafeWithin G (Q.inner_proxies hp) ⟨n, lt_trans hn p.isLt⟩ hn
-          (innerSafeWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) n) := by
-  intro n
-  induction n with
-  | zero =>
-    intro hn
-    have hprior := innerPriorGrowth_within_first G Q hp ⟨0, lt_trans hn p.isLt⟩ rfl
-    have hg := (innerLevelGrowth_within_of_prior G Q hp _ hn hc rate hprior).mono
-      (S' := innerGrowthWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) 0)
-      (le_of_eq (by simp only [innerGrowthWidth]; ring))
-    exact ⟨hg, innerLevelSafe_within_of_growth G Q hp _ hn hg⟩
-  | succ n ih =>
-    intro hn
-    have hn' : n < p.val := by omega
-    obtain ⟨hg, hs⟩ := ih hn'
-    have hq1 : innerNext p ⟨n, lt_trans hn' p.isLt⟩ hn' < p := hn
-    have hprior := innerPriorGrowth_within_next G Q hp _ hn' hq1 hg hs
-    have hprior' : InnerPriorGrowthWithin G (Q.inner_proxies hp) ⟨n + 1, lt_trans hn p.isLt⟩
-        (max 1 (max (innerGrowthWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) n)
-          (innerSafeWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) n))) :=
-      hprior
-    have hg' := (innerLevelGrowth_within_of_prior G Q hp _ hn hc rate hprior').mono
-      (S' := innerGrowthWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) (n + 1))
-      (le_of_eq (by simp only [innerGrowthWidth, innerSafeWidth]; ring))
-    exact ⟨hg', innerLevelSafe_within_of_growth G Q hp _ hn hg'⟩
-
-/-- The bound on the replaced inner bands past the first band, after a fixed backstep whose width is fixed by a lower
-rate constant `c` of the reference logarithms, the number of levels, the offset of the proxies and the request.
-Source: 03-separation.tex:450–497,1380; 02-flags.tex:501–508. -/
-theorem coupledInnerGrowth_within_of_proxies (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) {c : ℝ} (hc : 0 < c) (rate : ReferenceRateBelow A c) :
-    ∃ H : CoupledInnerGrowth G, H.backstep ≤
-      innerGrowthWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) (p.val - 1) +
-        innerSafeWidth (Q.inner_proxies hp).offset (c * Real.log 3 + |R.safeIntervalLength|) (p.val - 1) + 1 := by
-  have hn : p.val - 1 < p.val := by omega
-  obtain ⟨hg, hs⟩ := innerLevel_induction_within G Q hp hc rate (p.val - 1) hn
-  exact coupledInnerGrowth_within_of_last G Q hp _ hn
-    (Fin.ext (by simp only [innerNext]; omega)) hg hs
 
 /-- The bound on the replaced inner bands past the first band. -/
 theorem coupledInnerGrowth_of_proxies (G : CoupledFamily A E p ell)

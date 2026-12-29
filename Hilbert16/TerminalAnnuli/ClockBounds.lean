@@ -1,4 +1,3 @@
-import Hilbert16.TerminalAnnuli.ActualDecay
 import Hilbert16.TerminalAnnuli.ActualDisplacement
 /-!
 # Estimates for logarithmic passages with separated profile rates
@@ -102,8 +101,5 @@ theorem displacement_sub (hm : 0 < m) (hK : 0 ≤ K)
   · exact ⟨hst, le_rfl⟩
 
 end Estimates
-
-#print axioms left_decay_sub
-#print axioms displacement_sub
 
 end Hilbert16.TerminalAnnuli

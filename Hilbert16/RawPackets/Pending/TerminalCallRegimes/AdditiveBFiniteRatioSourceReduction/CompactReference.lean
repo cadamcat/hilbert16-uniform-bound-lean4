@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Flows.AnalyticDependence
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ScalarLimit
-import Hilbert16.TerminalAnnuli.ScalarExistence
 /-! # Reference trajectories from compact original state tubes
 
 Analyticity on a larger state tube supplies a bounded Lipschitz extension.
@@ -11,7 +8,6 @@ Parameter convergence then passes the original closed state bound to an
 actual reference trajectory. Source: 10-terminal.tex:973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.TerminalAnnuli

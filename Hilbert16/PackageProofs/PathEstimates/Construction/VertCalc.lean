@@ -1,7 +1,4 @@
 import Hilbert16.PackageProofs.PathEstimates.Construction.DerivBounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.ExponentialJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.InverseJets
-import Hilbert16.PackageProofs.PathEstimates.Construction.ProductJets
 /-!
 # Jet bounds for complex functions of a real variable
 
@@ -43,9 +40,6 @@ theorem VSm.const_mul {g : ℝ → ℂ} (hg : VSm g U) (c : ℂ) : VSm (fun w =>
 
 theorem VSm.cexp {g : ℝ → ℂ} (hg : VSm g U) : VSm (fun w => Complex.exp (g w)) U :=
   fun n => (Complex.contDiff_exp.comp_contDiffOn (hg n))
-
-theorem VSm.inv {g : ℝ → ℂ} (hg : VSm g U) (hne : ∀ w ∈ U, g w ≠ 0) : VSm (fun w => (g w)⁻¹) U :=
-  fun n => (hg n).inv hne
 
 theorem VSm.const (c : ℂ) : VSm (fun _ => c) U := fun _ => contDiffOn_const
 
@@ -122,20 +116,6 @@ theorem VJ.mul {M₁ M₂ A₁ A₂ : ℝ} {g h : ℝ → ℂ} (hU : IsOpen U) (
     exact_mod_cast Nat.sum_range_choose r
   rw [hchoose]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) h2) (by positivity)
-
-theorem VJ.inv {M A : ℝ} {H : ℝ → ℂ} (hU : IsOpen U) (hHs : VSm H U)
-    (hne : ∀ w ∈ U, H w ≠ 0) (hM0 : 0 ≤ M)
-    (hrel : ∀ w ∈ U, ∀ t, 1 ≤ t → t ≤ S → ‖iteratedDeriv t H w‖ ≤ M * ‖H w‖)
-    (hA : ∀ w ∈ U, ‖H w‖⁻¹ ≤ A) :
-    VJ S (A * ((S.factorial : ℝ) * 4 ^ S * (1 + M) ^ S)) (fun w => (H w)⁻¹) U := by
-  intro w hw r h1 h2
-  have hb := norm_iteratedDeriv_inv_le (𝕜 := ℝ) hU hHs hne hw r hM0
-    (fun t ht1 htr => hrel w hw t ht1 (htr.trans h2))
-  refine hb.trans (mul_le_mul (hA w hw) ?_ (by positivity)
-    ((inv_nonneg.2 (norm_nonneg _)).trans (hA w hw)))
-  apply mul_le_mul _ (pow_le_pow_right₀ (by linarith) h2) (by positivity) (by positivity)
-  exact mul_le_mul (by exact_mod_cast Nat.factorial_le h2) (pow_le_pow_right₀ (by norm_num) h2)
-    (by positivity) (by positivity)
 
 theorem VJ.zero (U : Set ℝ) : VJ S 0 (fun _ => (0 : ℂ)) U := by
   intro w _ r h1 _

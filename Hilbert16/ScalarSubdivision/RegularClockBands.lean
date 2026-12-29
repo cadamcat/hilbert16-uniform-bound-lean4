@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CellFibers
 import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ClockDensity
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RegularPoles
 /-! # Dense physical coverage by the open clock bands of regular pole bases -/
 
 noncomputable section
@@ -58,8 +51,5 @@ theorem regularPoleBands_dense {d a : ℕ} {A : PolynomialFieldFamily d a}
   obtain ⟨j, hj⟩ := (F.covers _).mp (hnonzero p z hz)
   refine ⟨hz, ⟨j, cellClockObstruction_open (F.baseCell j) p _ hj (havoid j)⟩, ?_⟩
   simpa only [clockBasePoint_append] using hj
-
-#print axioms cellClockObstruction_open
-#print axioms regularPoleBands_dense
 
 end Hilbert16.ScalarSubdivision

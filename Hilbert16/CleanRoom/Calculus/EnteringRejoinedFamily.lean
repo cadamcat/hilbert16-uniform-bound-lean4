@@ -1,13 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 /-! # The old list on a rejoined family of trials
@@ -18,7 +8,6 @@ family and the evaluations of its frame. The old list can then answer
 at those same lifted inputs.
 Source: `03-separation.tex:91–118,149–172`; `04-calculus.tex:46–77,95–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -151,24 +140,6 @@ theorem carries {C : PacketCore Tag F n b} (carrier : FamilyCarrier C) (h : carr
       comparison := fun i sign j l u v hz hf =>
         T.comparison i sign j l u v (D.inside i sign j hz) ((D.oldCut i).trans hf) }
 
-/-- The frame seeds for all members of an old working request are read on
-the same rejoined trials. -/
-def seedAt {C : PacketCore Tag F n b} (Q : PacketRequest m n k b)
-    (E : ∀ i, PacketFlagEvaluation C ((A.withItems Q).test i)) (i : ι) :
-    PacketFlagEvaluation C ((D.family.withItems Q).test i) :=
-  PacketFlagEvaluation.onRetainedSubrooms (E i) rfl (D.inside i)
-    (fun sign j l z => by
-      change ((A.test i).geometry.determination sign j).background z l = ((D.geometry i).determination sign j).background z l
-      rw [D.determination])
-    (fun sign j l z => by
-      change ((A.test i).geometry.determination sign j).logarithm l z = ((D.geometry i).determination sign j).logarithm l z
-      rw [D.determination])
-
 end RejoinedTrialData
-
-#print axioms RejoinedTrialData.family
-#print axioms RejoinedTrialData.seed
-#print axioms RejoinedTrialData.carries
-#print axioms RejoinedTrialData.seedAt
 
 end Hilbert16.CleanRoom

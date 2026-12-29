@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayState
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTail
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaCompare
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Root
 /-! # The finite monomial occurrences in a selected suffix -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -62,9 +49,5 @@ theorem covers_inventory (E : ScheduledPreparedEndpoint source)
   cases i with
   | absorb f => exact fun γ h => cover _ γ ⟨γ, h, rfl⟩
   | _ => exact True.intro
-
-#print axioms finite_powers
-#print axioms finite_inventory
-#print axioms covers_inventory
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayTail

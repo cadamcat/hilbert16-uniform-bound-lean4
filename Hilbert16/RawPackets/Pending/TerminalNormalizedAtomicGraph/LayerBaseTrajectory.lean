@@ -1,18 +1,8 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ApproximateCompactScalarLimit
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGrowingCut
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGrowingInput
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleOriginal
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleProfiles
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleUnforcedError
 /-! # The unforced base trajectory as a limit of original middle trajectories -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

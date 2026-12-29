@@ -1,33 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
 import Hilbert16.CleanRoom.Calculus.PreparedFarGraphTrialBox
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SolvedColumnCurves
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # The selected sweeps in the ordinary graph neighbourhood -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -143,68 +117,5 @@ theorem SheetGraph.wideChartCore_sweeps_of_curveJets (G : SheetGraph X L weight)
   refine ⟨y, hy, hy', fun s hs' => ?_⟩
   obtain ⟨value, rest⟩ := ydata s hs'
   exact ⟨value.trans (congrArg (old.value c) (pt s)), rest⟩
-
-/-- The selected old sweeps pull back to one ordinary neighbourhood of
-the wide graph. Each compact subset determines the earlier compact box
-on which the original sweeps are read.
-Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:46–77,839–869,1077–1087`. -/
-theorem SheetGraph.wideChartCore_sweeps_onPreimage (G : SheetGraph X L weight)
-    (one : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (bound₀ : ℕ) :
-    ∃ zone : Set (ComplexSpace n), IsOpen zone ∧ Blueprint.complexify b ∈ zone ∧
-      ∀ {U : Set (ComplexSpace (n + q))}, IsOpen U → Convex ℝ U → Blueprint.complexify (Fin.append b u) ∈ U →
-      ∃ near : Set (ComplexSpace n), IsOpen near ∧ Blueprint.complexify b ∈ near ∧
-        zone ∩ (L.complexDomain ∩ L.complexInput ⁻¹' U) ⊆ near ∧
-      ∀ {σ : Type} (old : CurveSweeps W.chart σ), U ⊆ old.near → old.order ≤ bound₀ →
-        ∃ next : CurveSweeps G.wideChartCore σ, next.near = near ∧ next.order = max bound₀ 2 ∧
-          (∀ c y, next.value c y = old.value c (realOrdinaryGraphInput y (G.wide.value y))) ∧
-          next.owner = old.owner ∧ next.offset = old.offset ∧ next.period = old.period := by
-  obtain ⟨Vo, openVo, inVo, _, jets⟩ := G.wideCurveJets_oneRoom one anchors bound₀
-  obtain ⟨zone, op, mem, read⟩ := G.wideChartCore_sweeps_of_curveJets anchors openVo inVo
-  exact ⟨zone, op, mem, read bound₀ jets⟩
-
-theorem SheetGraph.wideChartCore_sweeps_onPreparedNear (G : SheetGraph X L weight)
-    (one : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (bound₀ : ℕ)
-    {U : Set (ComplexSpace (n + q))} (opened : IsOpen U) (convex : Convex ℝ U)
-    (centreIn : Blueprint.complexify (Fin.append b u) ∈ U) :
-    ∃ near : Set (ComplexSpace n), IsOpen near ∧ Blueprint.complexify b ∈ near ∧
-      ∀ {σ : Type} (old : CurveSweeps W.chart σ), U ⊆ old.near → old.order ≤ bound₀ →
-        ∃ next : CurveSweeps G.wideChartCore σ, next.near = near ∧ next.order = max bound₀ 2 ∧
-          (∀ c y, next.value c y = old.value c (realOrdinaryGraphInput y (G.wide.value y))) ∧
-          next.owner = old.owner ∧ next.offset = old.offset ∧ next.period = old.period := by
-  obtain ⟨_, _, _, read⟩ := G.wideChartCore_sweeps_onPreimage one anchors bound₀
-  obtain ⟨near, op, mem, _, pay⟩ := read opened convex centreIn
-  exact ⟨near, op, mem, pay⟩
-
-/-- Restrict the selected sweeps to the larger part of a fitted ordinary box.
-The reading order depends only on the old bound.
-Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:46–77,839–869,1077–1087`. -/
-theorem SheetGraph.wideChartCore_sweeps_onFittedBox (G : SheetGraph X L weight)
-    (one : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (bound₀ : ℕ)
-    {U : Set (ComplexSpace (n + q))} (opened : IsOpen U) (convex : Convex ℝ U)
-    (centreIn : Blueprint.complexify (Fin.append b u) ∈ U) :
-    ∃ near : Set (ComplexSpace n), IsOpen near ∧ Blueprint.complexify b ∈ near ∧
-      ∀ caller : OrdinaryRoom n b, closure caller.larger ⊆ near →
-      ∀ {σ : Type} (old : CurveSweeps W.chart σ), U ⊆ old.near → old.order ≤ bound₀ →
-        ∃ next : CurveSweeps G.wideChartCore σ, next.near = caller.larger ∧ next.order = max bound₀ 2 ∧
-          (∀ c y, next.value c y = old.value c (realOrdinaryGraphInput y (G.wide.value y))) ∧
-          next.owner = old.owner ∧ next.offset = old.offset ∧ next.period = old.period := by
-  obtain ⟨near, openNear, inNear, read⟩ := G.wideChartCore_sweeps_onPreparedNear one anchors bound₀ opened convex centreIn
-  refine ⟨near, openNear, inNear, ?_⟩
-  intro caller fits σ old oldRoom oldOrder
-  obtain ⟨sweeps, nearEq, orderEq, value, owner, offset, period⟩ := read old oldRoom oldOrder
-  have covers : caller.larger ⊆ sweeps.near := by
-    rw [nearEq]
-    exact subset_closure.trans fits
-  exact ⟨{ sweeps with
-    near := caller.larger
-    near_open := caller.larger_open
-    near_mem := caller.closure_inside (subset_closure caller.contains_germ)
-    far := fun A jet taylor tuned box compact fit M =>
-      sweeps.far A jet taylor tuned box compact (fit.trans covers) M },
-    rfl, orderEq, value, owner, offset, period⟩
-
-#print axioms SheetGraph.wideChartCore_sweeps_onPreimage
-#print axioms SheetGraph.wideChartCore_sweeps_onPreparedNear
-#print axioms SheetGraph.wideChartCore_sweeps_onFittedBox
 
 end Hilbert16.CleanRoom

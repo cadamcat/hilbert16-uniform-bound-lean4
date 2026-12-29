@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.TriangularAnalytic
-import Hilbert16.RootTargets.RootEvaluation
-import Hilbert16.RootTargets.RootFormula
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.Separation.RateDefects
 /-!
 # Holomorphy of the actual central piece
 
@@ -95,28 +81,6 @@ theorem central_logarithm_analyticAt (E : PacketEvaluation C T) (sign : Bool)
     exact aux (m - i.val) i rfl
   exact hlogs l
 
-/-- The undifferentiated raw root jet is holomorphic at every point of the
-central room covered by its evaluation domain. -/
-theorem central_rawRoot_jet_analyticAt (E : PacketEvaluation C T) (sign : Bool)
-    (hraw : (T.geometry.room sign C.firstBand).domain ⊆
-      E.domain sign (PacketLabel.root m))
-    {z : ℂ} (hz : z ∈ (T.geometry.room sign C.firstBand).domain) :
-    AnalyticAt ℂ ((E.raw sign (PacketLabel.root m)).jet []) z := by
-  obtain ⟨W, r, hW, hzW, -, hloc⟩ :=
-    (E.raw sign (PacketLabel.root m)).locally_represented z (hraw hz)
-  have hin : T.input z ∈ (C.raw sign (PacketLabel.root m)).domain r :=
-    (hloc z ⟨hzW, hraw hz⟩).1
-  have hrep : AnalyticAt ℂ ((C.raw sign (PacketLabel.root m)).value r ∘ T.input) z :=
-    ((Hilbert16.PacketCalculus.raw_root_analytic C.toPacketAtlas sign r (T.input z) hin).comp
-      (Hilbert16.RootTargets.packetInput_analytic
-        (T.room_ordinary_range hz).1
-        (T.geometry.path_domain sign C.firstBand hz)))
-  have hagree : (E.raw sign (PacketLabel.root m)).jet [] =ᶠ[𝓝 z]
-      ((C.raw sign (PacketLabel.root m)).value r ∘ T.input) := by
-    filter_upwards [(hW.inter (Hilbert16.Separation.bandRoom_domain_isOpen (T.geometry.room sign C.firstBand))).mem_nhds ⟨hzW, hz⟩] with w hw
-    exact (hloc w ⟨hw.1, hraw hw.2⟩).2 []
-  exact hrep.congr hagree.symm
-
 /-- The undifferentiated raw root jet is holomorphic at every point of the central room where its
 evaluation represents it. Source: 03-separation.tex:114–120,270–294. -/
 theorem central_rawRoot_jet_analyticAt_of_mem (E : PacketEvaluation C T) (sign : Bool)
@@ -138,7 +102,6 @@ theorem central_rawRoot_jet_analyticAt_of_mem (E : PacketEvaluation C T) (sign :
       with w hw
     exact (hloc w hw).2 []
   exact hrep.congr hagree.symm
-
 
 theorem coupledPiece_root_analytic (E : PacketEvaluation C T) (sign : Bool) (p : Fin m)
     (ell : Space m)

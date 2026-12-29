@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFixedFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixSelect
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrowChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixSelect
 /-! # Selecting a common sequence in all preceding charts -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -107,8 +95,6 @@ theorem Reselected.append (prior : H.Reselected J (s ∘ t) skip)
     exact ⟨W, G, rfl, point, chart, clock, deeper⟩
   · exact List.Forall₂.cons ⟨C, J, rfl, prior.points, prior.chart, prior.clock,
       selection_full prior.path.first prior.path.positions⟩ List.Forall₂.nil
-
-#print axioms Reselected.append
 
 end ScheduledPreparedChain
 end Hilbert16.CleanRoom

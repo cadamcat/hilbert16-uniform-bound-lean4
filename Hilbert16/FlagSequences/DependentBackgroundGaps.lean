@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.BackgroundTail
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.FlagSequences.PromotionLog
-import Hilbert16.FlagSequences.SuffixAffine
-import Hilbert16.FlagSequences.UniformBackgrounds
 /-!
 # Gaps between dependent scales under bounded backgrounds
 
@@ -87,9 +81,5 @@ theorem tail_dependent_separated {m k : ℕ} {F : FlagSignature m k}
       (backgroundVariationFilter m M) (𝓝 0) :=
   ratio_zero_of_log_gap _ _ (fun t => V.positive t.1 t.2 i) (fun t => V.positive t.1 t.2 j)
     (tail_dependent_gap A V M i j hi hj hij T)
-
-#print axioms original_log_gap_divergent
-#print axioms tail_dependent_gap
-#print axioms tail_dependent_separated
 
 end Hilbert16.FlagSequences

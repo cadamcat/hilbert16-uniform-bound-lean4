@@ -1,49 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
 import Hilbert16.CleanRoom.Calculus.DispersalChartLeaf
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledReadyChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnReply
-import Hilbert16.CleanRoom.Calculus.ShrinkChartPlans
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.CleanRoom.WeightedCurves.SweptPlanRealFunction
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.Pending.ChartDispersalPrimitiveIdentificationTrace
-import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayIdentification
 /-! # The finite source classes of an identified primitive -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -81,8 +43,6 @@ theorem SweptOwnPlans.MeasuredItems.traceRealFunction {own : SweptOwnPlans V Z g
     exact (sourceMechanism_trace_indices Z.core f same original.term.mechanism).2.trans (sources original)
   · intro i x start ready good
     exact SafeColumn.traceFunction Z.core f same (columns i x start ready good)
-
-#print axioms SweptOwnPlans.MeasuredItems.traceRealFunction
 
 end Hilbert16.CleanRoom.JointGrowth
 
@@ -183,7 +143,5 @@ theorem MeasuredReplayBounds.reidentify (bounds : MeasuredReplayBounds X) (trace
   refine ⟨g, shape, ?_⟩
   rw [← traced]
   exact ⟨own.traceRealFunction value sameReal, measured.traceRealFunction value sameReal⟩
-
-#print axioms MeasuredReplayBounds.reidentify
 
 end Hilbert16.CleanRoom.Refinement

@@ -1,20 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLibraries.ToAdmittedPrimitive
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateLayerLibraryFamily
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerDomain
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LayerSolution
 import Hilbert16.TerminalAnnuli.Pending.LayerWorkingRoom
 /-!
 # The zero-base one-rate kernel and its admitted primitive
@@ -188,11 +173,5 @@ theorem layer_room_library (S : LayerSpec) :
     B.amplitude_positive, B.input_positive, B.parameter_positive,
     fun M hpos hθ ha hi hp =>
       ⟨(Classical.choice (hB _ M.kernel (M.certificate hpos) ⟨hθ, ha, hi, hp⟩)).library⟩⟩
-
-#print axioms LayerRoom.kernel
-#print axioms LayerRoom.stateRoom
-#print axioms LayerRoom.certificate
-#print axioms LayerRoom.exists_le
-#print axioms layer_room_library
 
 end Hilbert16.TerminalAnnuli

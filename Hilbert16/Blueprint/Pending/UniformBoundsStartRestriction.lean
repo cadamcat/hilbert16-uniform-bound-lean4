@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.FormulaStartRestriction
 import Hilbert16.Blueprint.Pending.SourceDecompositionStartRestriction
-import Hilbert16.Blueprint.Systems
 /-! # Later angular starts for packet data -/
 
 noncomputable section

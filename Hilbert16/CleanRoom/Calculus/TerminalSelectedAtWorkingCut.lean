@@ -1,44 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TerminalCappedAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalInputsAt
 import Hilbert16.CleanRoom.Calculus.TerminalRawGrowthClock
-import Hilbert16.CleanRoom.Calculus.TerminalReadyAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.TerminalRecouplingAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalSourcesAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.Retest.FormalArray
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.TerminalReadyAtWorkingCut
 /-! # Terminal sources on the selected working windows
 Source: `03-separation.tex:91–112,435–500,1118–1147,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -140,7 +107,5 @@ theorem exists_capped_terminal_sources_atWorkingCut (D : PacketData C) {ell : Sp
     (fun sign => ⟨K, compact, room, fun c hc hb => terminalRoom.1 sign c hc hb.le⟩) R' refines
   exact ⟨step, rfl, workingCutTerminalSources_of_selected_growth D next a (fun q => zero q)
     props.1 props.2.1 props.2.2.1 props.2.2.2 floor late growth growthClock growthBack (controlClock.mono within)⟩
-
-#print axioms exists_capped_terminal_sources_atWorkingCut
 
 end Hilbert16.CleanRoom

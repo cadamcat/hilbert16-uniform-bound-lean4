@@ -1,8 +1,5 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.KeptRoomPoints
 import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsPhases
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonGoodsRooms
+import Hilbert16.CleanRoom.Calculus.KeptRoomPoints
 /-! # The barrier of a band along a vertical line
 
 On a vertical line through the room of a band, above its good contour and far out, the real part of the barrier of the
@@ -13,7 +10,6 @@ lies strictly below the side: at the side the side-defining function vanishes, a
 barrier.
 Source: `02-flags.tex:581–634,672–690`; `03-separation.tex:50–56`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -228,18 +224,6 @@ theorem own_term_le_of_sin (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u 
       _ ≤ β * Real.sin φ := mul_le_mul_of_nonneg_left hsin (by linarith)
   linarith
 
-/-- The own term of the derivative of the barrier, above the good contour and far out: at most
-`exp (Re f_j) (e Λ - (1 - e) Λ (4 / 5))`. -/
-theorem own_term_le (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ}
-    (hv : atHeight sign u v ∈ (G.room sign j).domain) (hgood : (G.room sign j).good u ≤ v)
-    (herr : G.error.value u ≤ 1 / 10) (hrate : 2 * G.epsilon j ≤ P.rate j u) :
-    (Complex.exp ((G.determination sign j).logarithm j (atHeight sign u v)) *
-        fderiv ℝ ((G.determination sign j).logarithm j) (atHeight sign u v)
-          ((lateralSign sign : ℂ) * Complex.I)).re ≤
-      Real.exp ((G.determination sign j).logarithm j (atHeight sign u v)).re *
-        (G.error.value u * P.rate j u - (1 - G.error.value u) * P.rate j u * (4 / 5)) :=
-  own_term_le_of_sin G hv herr (sin_phase_ge_of_above_good G hv hgood herr hrate)
-
 /-- The later terms of the derivative of the barrier at a weight `A ≥ 0`, far out: at most a quarter of
 `exp (Re f_j) Λ (1 + 2 e)`. -/
 theorem later_terms_le_weight (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ} (A : ℝ) (hA : 0 ≤ A)
@@ -326,19 +310,6 @@ theorem later_terms_le_weight (G : AngularGeometry P) {sign : Bool} {j : Fin m} 
         (1 + 2 * G.error.value u) / (4 * m)) := mul_le_mul_of_nonneg_right hcard hnonneg
     _ = _ := by field_simp
 
-/-- The later terms of the derivative of the barrier at the side weight, far out. -/
-theorem later_terms_le (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ}
-    (hv : atHeight sign u v ∈ (G.room sign j).domain)
-    (hgap : ∀ i, j < i → 4 * m * G.sideWeight * Real.exp (P.referenceLog i u - P.referenceLog j u + 1 / 5) ≤ 1)
-    (herr : G.error.value u ≤ 1 / 10) :
-    -(G.sideWeight * (∑ i ∈ Finset.univ.filter (j < ·),
-        Complex.exp ((G.determination sign j).logarithm i (atHeight sign u v)) *
-          fderiv ℝ ((G.determination sign j).logarithm i) (atHeight sign u v)
-            ((lateralSign sign : ℂ) * Complex.I)).re) ≤
-      Real.exp ((G.determination sign j).logarithm j (atHeight sign u v)).re * P.rate j u *
-        (1 + 2 * G.error.value u) / 4 :=
-  later_terms_le_weight G G.sideWeight G.sideWeight_positive.le hv hgap herr
-
 /-- The power term of the derivative of the barrier at a power `K` between `2` and `4`, far out: at most
 `exp (Re f_j) Λ (1 + 2 e) 14 / 1000`. -/
 theorem power_term_le_power (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ} (K : ℝ) (hK2 : 2 ≤ K)
@@ -398,20 +369,6 @@ theorem power_term_le_power (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u
         apply mul_le_mul (mul_le_mul_of_nonneg_left hexpK hE.le) hstuff (norm_nonneg _) (by positivity)
     _ = Real.exp f.re * Λ * (1 + 2 * e) * (14 / 1000) := by ring
 
-/-- The power term of the derivative of the barrier at the side power, far out. -/
-theorem power_term_le (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ}
-    (hv : atHeight sign u v ∈ (G.room sign j).domain) (herr : G.error.value u ≤ 1 / 10)
-    (hlog : 11 ≤ P.referenceLog j u) :
-    -(Complex.exp ((G.determination sign j).logarithm j (atHeight sign u v) -
-          (G.sidePower : ℂ) * Complex.log ((G.determination sign j).logarithm j (atHeight sign u v))) *
-        (fderiv ℝ ((G.determination sign j).logarithm j) (atHeight sign u v) ((lateralSign sign : ℂ) * Complex.I) -
-          (G.sidePower : ℂ) * (fderiv ℝ ((G.determination sign j).logarithm j) (atHeight sign u v)
-            ((lateralSign sign : ℂ) * Complex.I) /
-              (G.determination sign j).logarithm j (atHeight sign u v)))).re ≤
-      Real.exp ((G.determination sign j).logarithm j (atHeight sign u v)).re * P.rate j u *
-        (1 + 2 * G.error.value u) * (14 / 1000) :=
-  power_term_le_power G G.sidePower G.sidePower_lower G.sidePower_upper hv herr hlog
-
 /-- **The barrier at a weight and a power decreases along the vertical line**: where the phase has sine at least
 `4 / 5`, far out, the real part of the derivative of the barrier at a weight `A ≥ 0` and a power `K` between `2` and
 `4` is negative. -/
@@ -445,71 +402,6 @@ theorem barrier_deriv_re_neg_of (G : AngularGeometry P) {sign : Bool} {j : Fin m
       G.error.value u ≤ Real.exp ((G.determination sign j).logarithm j (atHeight sign u v)).re * P.rate j u / 10 := by
     nlinarith
   nlinarith
-
-/-- **The barrier decreases along the vertical line**: above the good contour of a band, far out (error at most
-`1/10`, rate at least twice the angle, reference logarithm at least `11`, and every later scale at most `1 / (4 m A)`
-of the own one up to `exp (1 / 5)`), the real part of the derivative of the barrier at the side weight and power of the
-geometry is negative. -/
-theorem barrier_deriv_re_neg (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ}
-    (hv : atHeight sign u v ∈ (G.room sign j).domain) (hgood : (G.room sign j).good u ≤ v)
-    (herr : G.error.value u ≤ 1 / 10) (hrate : 2 * G.epsilon j ≤ P.rate j u) (hlog : 11 ≤ P.referenceLog j u)
-    (hgap : ∀ i, j < i → 4 * m * G.sideWeight * Real.exp (P.referenceLog i u - P.referenceLog j u + 1 / 5) ≤ 1) :
-    (Complex.exp ((G.determination sign j).logarithm j (atHeight sign u v)) *
-          fderiv ℝ ((G.determination sign j).logarithm j) (atHeight sign u v) ((lateralSign sign : ℂ) * Complex.I) -
-        (G.sideWeight : ℂ) * ∑ i ∈ Finset.univ.filter (j < ·),
-          Complex.exp ((G.determination sign j).logarithm i (atHeight sign u v)) *
-            fderiv ℝ ((G.determination sign j).logarithm i) (atHeight sign u v)
-              ((lateralSign sign : ℂ) * Complex.I) -
-        Complex.exp ((G.determination sign j).logarithm j (atHeight sign u v) -
-            (G.sidePower : ℂ) * Complex.log ((G.determination sign j).logarithm j (atHeight sign u v))) *
-          (fderiv ℝ ((G.determination sign j).logarithm j) (atHeight sign u v) ((lateralSign sign : ℂ) * Complex.I) -
-            (G.sidePower : ℂ) * (fderiv ℝ ((G.determination sign j).logarithm j) (atHeight sign u v)
-              ((lateralSign sign : ℂ) * Complex.I) /
-                (G.determination sign j).logarithm j (atHeight sign u v)))).re < 0 :=
-  barrier_deriv_re_neg_of G G.sideWeight G.sidePower G.sideWeight_positive.le G.sidePower_lower
-    G.sidePower_upper hv (sin_phase_ge_of_above_good G hv hgood herr hrate) herr hlog hgap
-
-/-- **The barrier decreases along the vertical line**, as a function of the height: far out, from the good contour up to
-a point of the room, the real part of the barrier at the side weight and power of the geometry strictly decreases. -/
-theorem barrier_re_strictAntiOn (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ}
-    (hv : atHeight sign u v ∈ (G.room sign j).domain)
-    (herr : G.error.value u ≤ 1 / 10) (hrate : 2 * G.epsilon j ≤ P.rate j u) (hlog : 11 ≤ P.referenceLog j u)
-    (hgap : ∀ i, j < i → 4 * m * G.sideWeight * Real.exp (P.referenceLog i u - P.referenceLog j u + 1 / 5) ≤ 1) :
-    StrictAntiOn (fun t => ((G.determination sign j).barrier j G.sideWeight G.sidePower (atHeight sign u t)).re)
-      (Icc ((G.room sign j).good u) v) := by
-  obtain ⟨hu, -, hvu⟩ := (ec_atHeight_mem_band_iff (G.room sign j) u v).mp hv
-  have hmem : ∀ t ∈ Icc ((G.room sign j).good u) v, atHeight sign u t ∈ (G.room sign j).domain := by
-    intro t ht
-    have horder := (G.room sign j).ordered u hu
-    have hc := (G.room sign j).collar_positive u hu
-    exact (ec_atHeight_mem_band_iff (G.room sign j) u t).mpr ⟨hu, by linarith [ht.1], by linarith [ht.2]⟩
-  have hderiv : ∀ t ∈ Icc ((G.room sign j).good u) v, ∃ d : ℝ, HasDerivAt
-      (fun t => ((G.determination sign j).barrier j G.sideWeight G.sidePower (atHeight sign u t)).re) d t ∧
-        d < 0 := by
-    intro t ht
-    have htm := hmem t ht
-    have hslit : (G.determination sign j).logarithm j (atHeight sign u t) ∈ Complex.slitPlane := by
-      apply Complex.mem_slitPlane_iff.mpr
-      left
-      have hr := G.angular_real sign j j (atHeight sign u t) le_rfl htm
-      rw [ec_atHeight_re] at hr
-      have := (abs_le.mp hr).1
-      linarith
-    have h := Complex.reCLM.hasFDerivAt.comp_hasDerivAt t
-      (hasDerivAt_barrier_vertical G G.sideWeight G.sidePower htm hslit)
-    simp only [Function.comp_def, Complex.reCLM_apply] at h
-    exact ⟨_, h, barrier_deriv_re_neg G htm ht.1 herr hrate hlog hgap⟩
-  have hcont : ContinuousOn
-      (fun t => ((G.determination sign j).barrier j G.sideWeight G.sidePower (atHeight sign u t)).re)
-      (Icc ((G.room sign j).good u) v) := by
-    intro t ht
-    obtain ⟨d, hd, -⟩ := hderiv t ht
-    exact hd.continuousAt.continuousWithinAt
-  refine strictAntiOn_of_deriv_neg (convex_Icc _ _) hcont fun t ht => ?_
-  rw [interior_Icc] at ht
-  obtain ⟨d, hd, hneg⟩ := hderiv t (Ioo_subset_Icc_self ht)
-  rw [hd.deriv]
-  exact hneg
 
 /-- Along the vertical line, the sine of the band phase stays at least `4 / 5` above a point of nonnegative height where
 it is. -/
@@ -564,55 +456,4 @@ theorem barrier_re_strictAntiOn_of (G : AngularGeometry P) {sign : Bool} {j : Fi
   rw [hd.deriv]
   exact hneg
 
-/-- **Below the side from a positive barrier.** Far out, a point of the room of a band above its good contour at which
-the real part of the barrier at the side weight and power of the geometry exceeds the error lies at or below the side:
-at the side the side-defining function has real part zero and is within the error of the barrier, and the barrier
-decreases from there. -/
-theorem mem_belowSide_of_error_lt_barrier (G : AngularGeometry P) {sign : Bool} {j : Fin m} {u v : ℝ}
-    (hv : atHeight sign u v ∈ (G.room sign j).domain) (hgood : (G.room sign j).good u ≤ v)
-    (herr : G.error.value u ≤ 1 / 10) (hrate : 2 * G.epsilon j ≤ P.rate j u) (hlog : 11 ≤ P.referenceLog j u)
-    (hgap : ∀ i, j < i → 4 * m * G.sideWeight * Real.exp (P.referenceLog i u - P.referenceLog j u + 1 / 5) ≤ 1)
-    (hbar : G.error.value u <
-      ((G.determination sign j).barrier j G.sideWeight G.sidePower (atHeight sign u v)).re) :
-    atHeight sign u v ∈ (G.room sign j).belowSide := by
-  refine ⟨hv, ?_⟩
-  rw [ec_signedHeight_atHeight, ec_atHeight_re]
-  by_contra hnot
-  have hlt := not_le.mp hnot
-  have hu : (G.room sign j).start < u := by simpa only [ec_atHeight_re] using hv.1
-  have hgs := ec_good_lt_side (G.room sign j) hu
-  have hdec : ((G.determination sign j).barrier j G.sideWeight G.sidePower (atHeight sign u v)).re <
-      ((G.determination sign j).barrier j G.sideWeight G.sidePower
-        (atHeight sign u ((G.room sign j).side u))).re :=
-    barrier_re_strictAntiOn G hv herr hrate hlog hgap ⟨hgs.le, hlt.le⟩ ⟨hgood, le_rfl⟩ hlt
-  have hside := G.side_equation sign j u hu
-  have happ := G.side_approximation sign j _ (ec_side_height_mem_band (G.room sign j) hu)
-  rw [ec_atHeight_re] at happ
-  have hre := (Complex.abs_re_le_norm _).trans happ
-  rw [Complex.sub_re, hside] at hre
-  have := (abs_le.mp hre).1
-  linarith
-
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.barrier_eq_exp
-#print axioms Hilbert16.CleanRoom.Cleanup.hasDerivAt_barrier_vertical
-#print axioms Hilbert16.CleanRoom.Cleanup.hasDerivAt_logarithm_vertical
-#print axioms Hilbert16.CleanRoom.Cleanup.fderiv_logarithm_vertical_parts
-#print axioms Hilbert16.CleanRoom.Cleanup.re_exp_mul
-#print axioms Hilbert16.CleanRoom.Cleanup.sin_phase_ge_of_above_good
-#print axioms Hilbert16.CleanRoom.Cleanup.own_term_re
-#print axioms Hilbert16.CleanRoom.Cleanup.norm_fderiv_vertical_le
-#print axioms Hilbert16.CleanRoom.Cleanup.norm_exp_sub_log
-#print axioms Hilbert16.CleanRoom.Cleanup.own_term_le
-#print axioms Hilbert16.CleanRoom.Cleanup.later_terms_le
-#print axioms Hilbert16.CleanRoom.Cleanup.power_term_le
-#print axioms Hilbert16.CleanRoom.Cleanup.barrier_deriv_re_neg
-#print axioms Hilbert16.CleanRoom.Cleanup.barrier_re_strictAntiOn
-#print axioms Hilbert16.CleanRoom.Cleanup.mem_belowSide_of_error_lt_barrier
-#print axioms Hilbert16.CleanRoom.Cleanup.own_term_le_of_sin
-#print axioms Hilbert16.CleanRoom.Cleanup.later_terms_le_weight
-#print axioms Hilbert16.CleanRoom.Cleanup.power_term_le_power
-#print axioms Hilbert16.CleanRoom.Cleanup.barrier_deriv_re_neg_of
-#print axioms Hilbert16.CleanRoom.Cleanup.sin_phase_ge_of_le
-#print axioms Hilbert16.CleanRoom.Cleanup.barrier_re_strictAntiOn_of

@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Pending.DerivEvaluate
-import Hilbert16.PacketCalculus.LiftedEvaluation
 /-! # Full evaluations on all compatible representative domains
 
 The raw and cutoff determinations can be evaluated wherever their actual
@@ -14,7 +7,6 @@ representatives exist. Backgrounds and logarithms retain their angular rooms.
 Source: 04-calculus.tex:93–109,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -99,35 +91,5 @@ def derivativeSaturatedEvaluation (E : PacketEvaluation C T) (cutoffTags : C.Cut
           (T.ownerRegion_subset_domain _ _ _ hz.1)⟩
   cutoffDomain c := derivRawDomain (C.cutoff c) (cutoffTags c) T
   cutoff c := derivRawEvaluation (C.cutoff c) (cutoffTags c) T
-
-/-- A sample representative is retained after changing the test, provided
-the actual input and the determination are retained. -/
-theorem derivativeRepresentativeDomain_transfer {g : LiftedFunction Tag (n + k)}
-    {D₀ : Set ℂ} {input : ℂ → ComplexSpace (n + k)}
-    (E : LiftedEvaluation g D₀ input) {z : ℂ} (hz : z ∈ D₀)
-    {lift : Tag} (htag : E.lift = lift)
-    (hinput : T.input z = input z)
-    (hbase : z ∈ T.ordinary.domain ∩ T.path.domain) :
-    z ∈ derivRawDomain g lift T := by
-  obtain ⟨r, _⟩ := E.sample_representative hz
-  refine Set.mem_iUnion.mpr ⟨⟨r.representative, r.same_lift.trans htag⟩, hbase, ?_⟩
-  change T.input z ∈ g.domain r.representative
-  rw [hinput]
-  exact r.contains
-
-/-- Saturation retains the whole band's determination. -/
-theorem derivativeSaturatedEvaluation_lift (E : PacketEvaluation C T)
-    (cutoffTags : C.Cutoff → Tag) :
-    (derivativeSaturatedEvaluation E cutoffTags).lift = E.lift := rfl
-
-/-- Saturation retains the terminal determination. -/
-theorem derivativeSaturatedEvaluation_terminalLift (E : PacketEvaluation C T)
-    (cutoffTags : C.Cutoff → Tag) :
-    (derivativeSaturatedEvaluation E cutoffTags).terminalLift = E.terminalLift := rfl
-
-/-- Cutoffs use exactly their selected determinations after saturation. -/
-theorem derivativeSaturatedEvaluation_cutoff_lift (E : PacketEvaluation C T)
-    (cutoffTags : C.Cutoff → Tag) (c : C.Cutoff) :
-    ((derivativeSaturatedEvaluation E cutoffTags).cutoff c).lift = cutoffTags c := rfl
 
 end Hilbert16.InversePackets.DatumEstimates

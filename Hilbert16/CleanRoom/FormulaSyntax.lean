@@ -1,9 +1,6 @@
 import Hilbert16.Blueprint.ComplexGermAdapter
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 /-!
 # Finite formulas on the current chart
 
@@ -14,7 +11,6 @@ shifts an exponent through zero, the next operation reads the zero
 coefficient of the resulting series.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,32 +66,6 @@ def map {count' n' m' k' : ℕ} (τ : Fin count → Fin count') (σ : Fin n → 
   | .deriv j f => .deriv (σ j) (map τ σ τF ρ f)
   | .freeDeriv j f => .freeDeriv (τF j) (map τ σ τF ρ f)
   | .analytic s G U args => .analytic s G U fun i => map τ σ τF ρ (args i)
-
-/-- A formula reads the ordinary input `u`: as a coordinate or as a derivative direction. -/
-def ReadsInput (u : Fin n) : PacketFormula count n m k → Prop
-  | .base _ => False
-  | .ordinary j => j = u
-  | .const _ => False
-  | .monomial _ => False
-  | .add f g => ReadsInput u f ∨ ReadsInput u g
-  | .mul f g => ReadsInput u f ∨ ReadsInput u g
-  | .deriv j f => j = u ∨ ReadsInput u f
-  | .freeDeriv _ f => ReadsInput u f
-  | .analytic _ _ _ args => ∃ i, ReadsInput u (args i)
-
-/-- A formula re-indexed into new inputs by `σ` does not read an input outside the range of `σ`. -/
-theorem map_not_reads {count' n' m' k' : ℕ} (τ : Fin count → Fin count') (σ : Fin n → Fin n')
-    (τF : Fin k → Fin k') (ρ : Space m → Space m') (u : Fin n') (hu : ∀ j, σ j ≠ u) :
-    ∀ f : PacketFormula count n m k, ¬ (f.map τ σ τF ρ).ReadsInput u
-  | .base _ => id
-  | .ordinary j => fun h => hu j h
-  | .const _ => id
-  | .monomial _ => id
-  | .add f g => fun h => h.elim (map_not_reads τ σ τF ρ u hu f) (map_not_reads τ σ τF ρ u hu g)
-  | .mul f g => fun h => h.elim (map_not_reads τ σ τF ρ u hu f) (map_not_reads τ σ τF ρ u hu g)
-  | .deriv j f => fun h => h.elim (hu j) (map_not_reads τ σ τF ρ u hu f)
-  | .freeDeriv _ f => map_not_reads τ σ τF ρ u hu f
-  | .analytic _ _ _ args => fun ⟨i, h⟩ => map_not_reads τ σ τF ρ u hu (args i) h
 
 /-- A scalar is bounded on an ordinary neighborhood along a tail of
 the supplied free anchors. Source: `04-calculus.tex:561–568,607–621`. -/

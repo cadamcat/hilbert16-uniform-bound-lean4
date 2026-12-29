@@ -51,6 +51,4 @@ theorem compact_complex_room_proof : compactComplexRoomClaim := by
 
 example : compactComplexRoomClaim := compact_complex_room_proof
 
-#print axioms compact_complex_room_proof
-
 end Hilbert16.TerminalModels

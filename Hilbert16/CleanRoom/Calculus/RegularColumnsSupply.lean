@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.PreparedContourRegime
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContourThresholds
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.TunedPathEstimates
-import Hilbert16.CleanRoom.Calculus.TunedTrialColumn
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
+import Hilbert16.CleanRoom.Calculus.BandEstimates
+import Hilbert16.CleanRoom.Calculus.PreparedNativeContourThresholds
 /-! # Regular columns along the tuned paths of a family
 
 The constants, the exponent and the moduli of the path estimates are chosen from the family, the background bound
@@ -24,7 +9,6 @@ slightly larger bound, then has path estimates with these constants, and the far
 contour settings.
 Source: `02-flags.tex:289–336,352–407,581–697`; `04-calculus.tex:46–77,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -103,7 +87,5 @@ theorem controlledFamily_regularColumns (anchors : PacketRegimeWitness C)
     ratio := fun u hu i j ij => by
       rw [hc, hp]
       exact ((numbers u hu).2 i j ij).2 }, rfl⟩
-
-#print axioms controlledFamily_regularColumns
 
 end Hilbert16.CleanRoom

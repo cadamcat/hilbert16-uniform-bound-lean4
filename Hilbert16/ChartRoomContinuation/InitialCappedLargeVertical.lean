@@ -1,10 +1,7 @@
 import Hilbert16.FlagPaths.EntireCap
-import Hilbert16.FlagPaths.EntireCapDefs
 import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.VertCalc
 /-! # Vertical cap jets when the cap child is polylogarithmically bounded -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -109,8 +106,5 @@ theorem initialLargeCap_vertical_jets_exists {K A : ℝ} (cap : 0 ≤ K) (AOne :
       _ = _ := by rw [mul_pow, mul_assoc]
   rw [plog_mul]
   exact bound openU cNonzero xSmooth gSmooth hOne xJets (gJets.mono budget) scale sector
-
-#print axioms initialCap_vertical_jets_of_majorant_exists
-#print axioms initialLargeCap_vertical_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

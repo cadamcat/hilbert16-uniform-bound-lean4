@@ -1,54 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ContourBase
-import Hilbert16.MixedLayers.FastChartBasics
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.GeometricGevreyDefs
-import Hilbert16.MixedLayers.Pending.ContourConvSplit
-import Hilbert16.MixedLayers.Pending.ConvolutionClustered
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.SmallFactorialDefs
-import Hilbert16.MixedLayers.SmallNormalDefs
 import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.ClockImSmall
 import Hilbert16.MixedLayers.Weighted.Pending.FastConstantsExist
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotExponent
-import Hilbert16.MixedLayers.Weighted.Pending.SmallSlotExponent
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Weighted.Pending.ClockImSmall
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -181,7 +133,6 @@ private theorem germ_fastCoefficientPoint_mem_smallCoefficientRoom
     rw [hη', norm_complexify_real]
     linarith
 
-
 private theorem flagFirstIndex_eq_of_exists {m : ℕ} {x : Space m}
     (h : ∃ l : ℕ, ∃ hl : l < m, x ⟨l, hl⟩ ≠ 0) :
     flagFirstIndex x = Nat.find h := by
@@ -272,12 +223,6 @@ private theorem flagFirstIndex_pos {m : ℕ} {x : Space m}
     exact ((not_lt_of_ge hpos.le) hlex).elim
   · exact (hne heq).elim
   · exact hpos'
-
-private theorem flag_index_eq_of_lt {m : ℕ} {x : Space m} {i : ℕ}
-    (hi : i < m) (h : flagFirstIndex x = i) :
-    (⟨flagFirstIndex x, by omega⟩ : Fin m) = ⟨i, hi⟩ := by
-  apply Fin.ext
-  exact h
 
 private theorem matched_inverse_domination
     {count j r : ℕ} (e : Fin count → Space m)
@@ -507,7 +452,6 @@ private theorem matched_inverse_domination
   have hAcoord : 0 ≤ A := hA_nonneg
   dsimp [A, b₀] at hbeta_le hB
   nlinarith [hbeta_le, hB, hAcoord]
-
 
 /- ### The charge lattice, and ratio bounds for the slot exponents -/
 
@@ -740,7 +684,6 @@ private theorem smallSlopeShift_le {S : MixedSpec} {ν : ℝ}
   rw [hfin] at h2
   exact h2
 
-
 /- ### Ratio bounds for the slot exponents of the small-damping presentation -/
 
 private theorem flagFirstIndex_eq_of_first_nonzero {m : ℕ} {x : Space m} (i : Fin m)
@@ -840,11 +783,6 @@ private def smallExtraWeight {A : PrimitiveFlagMap (.mixed S C) D} {d : Fin 2}
   4 * ∑ s : FastSlotIndex g, ∑ l : Fin m, ∑ l' : Fin m,
     |fastSlotExponent g (smallOmega S : ℝ) 1 s.1 l| /
       |fastSlotExponent g (smallOmega S : ℝ) 1 s.1 l'|
-
-private theorem smallExtraWeight_nonneg {A : PrimitiveFlagMap (.mixed S C) D} {d : Fin 2}
-    (g : MixedUnbalancedGeometry A d) : 0 ≤ smallExtraWeight g := by
-  unfold smallExtraWeight
-  positivity
 
 private def smallChargeWeight {A : PrimitiveFlagMap (.mixed S C) D}
     (g : MixedUnbalancedGeometry A 0) : ℝ :=
@@ -1131,7 +1069,6 @@ private theorem smallSlot_ratio_bound {A : PrimitiveFlagMap (.mixed S C) D}
       exact hf
     rw [e1, heq]
     exact h
-
 
 /- Construction. Radius: `Metric.isOpen_iff` on `(fastChartData A).ordinaryDomain` at the germ, shrunk (by
 continuity of `fastCoefficientPoint (fastChartData A)` at the germ) so that `coefficient_cover` holds on

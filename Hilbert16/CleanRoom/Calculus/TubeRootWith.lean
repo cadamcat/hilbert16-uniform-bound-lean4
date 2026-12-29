@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.Center
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.LocalPaidTrial
 import Hilbert16.CleanRoom.Calculus.TubeTrialAt
-import Hilbert16.ImplicitRoots.ComplexTubeRoots
 /-! # The contracted sheet of a branch function
 
 The contracted sheet at a comparison point and its certificate read the real branch only as a function along the test,
@@ -28,7 +11,6 @@ data and any real linearization of the limiting Jacobian, in particular for the 
 the room of the system. For the branch of a room of the system the certificate is the comparison certificate.
 Source: `04-calculus.tex:816–817,825–939,943–947`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -155,9 +137,5 @@ theorem tubeRootWith_of_broadTrial (branch : Space (n + k) → Space q)
       have triangle : ‖x - low‖ ≤ ‖x - center‖ + ‖center - low‖ := by
         simpa only [dist_eq_norm] using dist_triangle x center low
       exact triangle.trans ((add_le_add hx le_rfl).trans (by simpa only [add_comm, center, low] using wide)))⟩
-
-#print axioms tubeRootAt_of_with
-#print axioms TubeRootWith.close
-#print axioms tubeRootWith_of_broadTrial
 
 end Hilbert16.CleanRoom

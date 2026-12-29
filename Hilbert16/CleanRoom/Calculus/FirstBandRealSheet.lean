@@ -1,21 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.OldTubeEquation
 import Hilbert16.CleanRoom.Calculus.RegularFirstBandRealGerm
-import Hilbert16.TerminalModels.RealFactorCharts
 /-! # The exact first-band sheet through an admitted real root -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -115,7 +103,5 @@ theorem firstBandRealTestedSheet (sign : Bool) {y : Space (n + k)} (source : y â
       rw [S.context.firstBand_zero]
       exact Nat.zero_le _
     exact congrArg c same
-
-#print axioms firstBandRealTestedSheet
 
 end Hilbert16.CleanRoom

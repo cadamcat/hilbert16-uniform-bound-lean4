@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChildIsolation.FiniteBudget
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledChildBalance
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSiblings
-import Hilbert16.CleanRoom.Calculus.ScheduledChildUnshiftBound
-import Hilbert16.CleanRoom.Calculus.ScheduledChildWindowBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
+import Hilbert16.ChildIsolation.FiniteBudget
+import Hilbert16.CleanRoom.Calculus.ScheduledChildUnshiftBound
+import Hilbert16.CleanRoom.Calculus.ScheduledChildBalance
+import Hilbert16.CleanRoom.Calculus.ScheduledChildSiblings
 /-! # Isolating a negative child on the selected collar
 
 The original exponent gap controls all the requested independent
@@ -31,7 +13,6 @@ the original margin and the lower bound on the angle.
 Source: `03-separation.tex:1053–1115,1335–1374`,
 `04-calculus.tex:291–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.ChildWindowBounds
@@ -101,8 +82,5 @@ theorem isolate (h : ChildWindowBounds V d R P O rate lead price η ε)
     (Real.exp_le_exp.mpr ?_) b0) nonneg)
   rw [neg_mul]
   exact neg_le_neg (mul_le_mul_of_nonneg_left size h.distance.1.le)
-
-#print axioms weighted
-#print axioms isolate
 
 end Hilbert16.CleanRoom.Route.ChildWindowBounds

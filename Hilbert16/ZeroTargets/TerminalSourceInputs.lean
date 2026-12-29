@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.RootTargets.RootThreshold
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.RateDefects
 import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
 /-!
 # Explicit inputs of the terminal source
@@ -242,10 +224,6 @@ def marginLower (_I : TerminalSourceInputs G a last) : ℝ :=
 /-- The precision of the terminal source. -/
 def sourcePrecision (I : TerminalSourceInputs G a last) : ℝ :=
   min (G.coupled.sourcePrecision / 2) (I.globalGap * I.marginLower / 2)
-
-/-- The start of the source tail estimates. -/
-def sourceErrorStart (I : TerminalSourceInputs G a last) : ℝ :=
-  max G.test.geometry.commonStart I.cutoff.start
 
 /-- The number of bounded children, over both lateral sides. -/
 def childCount (I : TerminalSourceInputs G a last) : ℝ :=

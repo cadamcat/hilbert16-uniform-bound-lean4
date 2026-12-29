@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialDependentJets
-import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealPaths
 /-! # Finite-order real jets of logarithm gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -76,8 +71,5 @@ theorem initialDependent_pair_jets_exists {m k : ℕ} {F : FlagSignature m k}
     simp only [affSum, c, β, sub_mul, Finset.sum_sub_distrib]
     ring
   exact JetsAt.congr same past (estimate P β u ((smooth d).sub (smooth e)) logs gaps rates ordered jets remainder)
-
-#print axioms initialGap_jets_of_comparable
-#print axioms initialDependent_pair_jets_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

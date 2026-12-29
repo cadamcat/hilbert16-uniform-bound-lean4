@@ -1,42 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.SupportAlgebra
+import Hilbert16.MixedLayers.ComparableRaw
 /-!
 # Facts for the raw jet of a comparable mixed passage
 -/
@@ -582,7 +545,6 @@ private theorem mixedFin_mainCharge_finite {S : MixedSpec} {c₀ : ℝ} (hc₀ :
   · exact Or.inr (by simp [h0])
   · exact Or.inr (by simp [hc])
 
-
 /-- Each mixed exponent vector is either one of the finitely many fixed vectors `F_i` and `F_i - F_l`, or of the form
 `ν c - q F_i` with `q ≤ P`. -/
 private theorem mixedExponent_mem_family (A : PrimitiveFlagMap (.mixed S C) D) (ν : ℝ) (P : ℕ)
@@ -980,22 +942,6 @@ private theorem jetFact_chartPoint {G : MixedTreeCoefficients S} {c₀ : ℝ}
   rw [hclock 0, hclock 1, hvals, hcoeff]
   simp [mixedDirection]
 
-private theorem jetFact_transfer_eq {G : MixedTreeCoefficients S} {c₀ : ℝ}
-    (P : MixedComparablePassage G c₀) (hC : (mixedTreeSize G).Compatible C)
-    {y : Space a} (hy : y ∈ K.domain)
-    (hclock : (mixedDirection (C.layout y)).1 ∈
-      mixedComparableDomain c₀ P.threshold P.slope P.ratioRadius) :
-    (K.transfer y : ℂ) = Function.uncurry P.output (mixedDirection (C.layout y)) := by
-  classical
-  rcases hlayout : C.layout y with ⟨L, W, e, d, z₀, η⟩
-  have hid := P.real_identity a K C hC y hy
-  rw [hlayout] at hid
-  have hmem : ((L : ℂ), (W : ℂ)) ∈
-      mixedComparableDomain c₀ P.threshold P.slope P.ratioRadius := by
-    simpa [mixedDirection, hlayout] using hclock
-  have hEq := hid hmem
-  simpa [mixedDirection, mixedKernelPoint, hlayout, Function.uncurry] using hEq
-
 private theorem jetFact_analytic_complexJet {G : MixedTreeCoefficients S} {c₀ : ℝ}
     (P : MixedComparablePassage G c₀) (word : List (Fin a)) :
     AnalyticOnNhd ℂ (mixedComplexJet P C word) (jetFactRoom P) := by
@@ -1034,138 +980,6 @@ private theorem jetFact_analytic_realJet (word : List (Fin a)) :
           (fun y => fderiv ℝ (independentJet rest K.transfer) y (Pi.single j 1)) := rfl
       rw [heq] at happly
       exact happly
-
-private theorem jetFact_jet_at_layout {G : MixedTreeCoefficients S} {c₀ : ℝ}
-    (P : MixedComparablePassage G c₀) (hC : (mixedTreeSize G).Compatible C)
-    {y : Space a} (hy : y ∈ K.domain)
-    (hclock : (mixedDirection (C.layout y)).1 ∈
-      mixedComparableDomain c₀ P.threshold P.slope P.ratioRadius)
-    (hbox : (mixedDirection (C.layout y)).2 ∈
-      mixedCoefficientBox S (2 * (mixedTreeSize G).amplitude)
-        (2 * (mixedTreeSize G).inputRadius) (2 * (mixedTreeSize G).parameterRadius))
-    (word : List (Fin a)) :
-    mixedComplexJet P C word (mixedDirection (C.layout y)) =
-      (independentJet word K.transfer y : ℂ) := by
-  classical
-  let M : Space a →L[ℝ] ((ℂ × ℂ) × MixedCoefficientPoint S) :=
-    ∑ j, (ContinuousLinearMap.proj j).smulRight
-      (mixedDirection (C.layout (Pi.single j 1)))
-  have hM (z : Space a) : M z = mixedDirection (C.layout z) := by
-    have hdecomp : z = ∑ j : Fin a, z j • (Pi.single j (1 : ℝ) : Space a) := by
-      simpa only [← Pi.single_smul', smul_eq_mul, mul_one] using
-        (Finset.univ_sum_single z).symm
-    have hlayout : C.layout z = ∑ j : Fin a, z j • C.layout (Pi.single j 1) := by
-      conv_lhs => rw [hdecomp]
-      simp only [map_sum, map_smul]
-    simp only [M, FunLike.coe_sum, Finset.sum_apply,
-      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply]
-    rw [hlayout]
-    ext <;>
-      simp only [mixedDirection, complexify, Finset.sum_apply, Prod.fst_sum, Prod.snd_sum,
-        Prod.smul_fst, Prod.smul_snd, Complex.real_smul, Pi.smul_apply, smul_eq_mul,
-        Complex.ofReal_sum, Complex.ofReal_mul]
-  have hdir (j : Fin a) : M (Pi.single j (1 : ℝ)) =
-      mixedDirection (C.layout (Pi.single j 1)) := by rw [hM]
-  have hclocksOpen : IsOpen (mixedComparableDomain c₀ P.threshold P.slope P.ratioRadius) :=
-    jetFact_isOpen_comparable _ _ _ _
-  have hboxOpen : IsOpen (mixedCoefficientBox S (2 * (mixedTreeSize G).amplitude)
-      (2 * (mixedTreeSize G).inputRadius) (2 * (mixedTreeSize G).parameterRadius)) :=
-    jetFact_isOpen_box _ _ _
-  let Q := jetFactRoom P
-  let U : Set (Space a) := K.domain ∩ M ⁻¹' Q
-  have hQopen : IsOpen Q := by
-    simpa [Q, jetFactRoom] using hclocksOpen.prod hboxOpen
-  have hU : IsOpen U := K.domain_open.inter (hQopen.preimage M.continuous)
-  have hyU : y ∈ U := by
-    refine ⟨hy, ?_⟩
-    change M y ∈ Q
-    rw [hM y]
-    exact ⟨hclock, hbox⟩
-  have hrealIdentity {z : Space a} (hz : z ∈ U) :
-      Function.uncurry P.output (M z) = (K.transfer z : ℂ) := by
-    have hzK : z ∈ K.domain := hz.1
-    have hzQ : M z ∈ Q := hz.2
-    rw [hM z] at hzQ
-    have hclockz : (mixedDirection (C.layout z)).1 ∈
-        mixedComparableDomain c₀ P.threshold P.slope P.ratioRadius := hzQ.1
-    have htr := (jetFact_transfer_eq P hC hzK hclockz).symm
-    rwa [← hM z] at htr
-  have hjets : ∀ word : List (Fin a), ∀ z ∈ U,
-      mixedComplexJet P C word (M z) = (independentJet word K.transfer z : ℂ) := by
-    intro word
-    induction word with
-    | nil =>
-        intro z hz
-        simpa [mixedComplexJet, independentJet] using hrealIdentity hz
-    | cons j rest ih =>
-        intro z hz
-        have hzparts : z ∈ K.domain ∧ M z ∈ Q := hz
-        have hanalytic := jetFact_analytic_complexJet (C := C) P rest
-        have hdiff : DifferentiableAt ℂ (mixedComplexJet P C rest) (M z) :=
-          (hanalytic (M z) hzparts.2).differentiableAt
-        have hF : HasFDerivAt (mixedComplexJet P C rest)
-            (fderiv ℂ (mixedComplexJet P C rest) (M z)) (M z) := hdiff.hasFDerivAt
-        have hFr : HasFDerivAt (mixedComplexJet P C rest)
-            ((fderiv ℂ (mixedComplexJet P C rest) (M z)).restrictScalars ℝ) (M z) :=
-          hF.restrictScalars (𝕜 := ℝ)
-        have hcomp := hFr.comp z M.hasFDerivAt
-        have hchain : fderiv ℝ (fun z' : Space a => mixedComplexJet P C rest (M z')) z =
-            ((fderiv ℂ (mixedComplexJet P C rest) (M z)).restrictScalars ℝ).comp M :=
-          hcomp.fderiv
-        have hrealJetDiff : DifferentiableAt ℝ (independentJet rest K.transfer) z :=
-          (jetFact_analytic_realJet rest z hzparts.1).differentiableAt
-        have hcastComp := (Complex.ofRealCLM.hasFDerivAt).comp z hrealJetDiff.hasFDerivAt
-        have hcast : fderiv ℝ (fun z' : Space a =>
-            ((independentJet rest K.transfer z' : ℝ) : ℂ)) z =
-            (Complex.ofRealCLM : ℝ →L[ℝ] ℂ).comp
-              (fderiv ℝ (independentJet rest K.transfer) z) := by
-          have hcastfun : (fun z' : Space a =>
-              ((independentJet rest K.transfer z' : ℝ) : ℂ)) =
-              (Complex.ofRealCLM ∘ independentJet rest K.transfer) := rfl
-          rw [hcastfun, hcastComp.fderiv]
-        have hUnhd : U ∈ nhds z := hU.mem_nhds hz
-        have heq : (fun z' : Space a => mixedComplexJet P C rest (M z')) =ᶠ[nhds z]
-            (fun z' => ((independentJet rest K.transfer z' : ℝ) : ℂ)) := by
-          filter_upwards [hUnhd] with z' hz'
-          exact ih z' hz'
-        have hfdEq := heq.fderiv_eq (𝕜 := ℝ)
-        have hderivValue := congrArg
-          (fun T : Space a →L[ℝ] ℂ => T (Pi.single j (1 : ℝ))) hfdEq
-        rw [hchain, hcast] at hderivValue
-        simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_restrictScalars',
-          hdir, Complex.ofRealCLM_apply] at hderivValue
-        simpa only [mixedComplexJet, independentJet] using hderivValue
-  simpa [hM y] using hjets word y hyU
-
-private theorem jetFact_central_real {G : MixedTreeCoefficients S} {c₀ : ℝ}
-    (P : MixedComparablePassage G c₀) (hC : (mixedTreeSize G).Compatible C)
-    {A : PrimitiveFlagMap (.mixed S C) D} (Y : MixedChartData A E) (word : List (Fin a))
-    {x : Space (n + k)} (hx : x ∈ flagRealDomain E (mixedFreeDomain P Y)) :
-    mixedComplexJet P C word (Y.point (complexify x)) =
-      (independentJet word K.transfer (A.arguments x) : ℂ) := by
-  let t : Space n := fun j => x (Fin.castAdd k j)
-  have htball : t ∈ Metric.ball b E.radius := hx.1
-  have hs : (fun j => x (Fin.natAdd n j)) ∈ mixedFreeDomain P Y := hx.2
-  have hxD : x ∈ D.domain := by
-    change t ∈ D.ordinaryDomain ∧ (fun j => x (Fin.natAdd n j)) ∈ D.freeDomain
-    exact ⟨E.ball_inside (Metric.ball_subset_closedBall htball), (interior_subset hs).1⟩
-  have hy : A.arguments x ∈ K.domain := A.admitted x hxD
-  have hpoint : Y.point (complexify x) = mixedDirection (C.layout (A.arguments x)) :=
-    jetFact_chartPoint P Y hx
-  have hcentral := complexify_mem_mixedCentralDomain P Y hx
-  have hclock : (mixedDirection (C.layout (A.arguments x))).1 ∈
-      mixedComparableDomain c₀ P.threshold P.slope P.ratioRadius := by
-    have h := hcentral.2.1
-    simpa [hpoint] using h
-  have hbox5 : (mixedDirection (C.layout (A.arguments x))).2 ∈
-      mixedCoefficientBox S (5 / 4 * (mixedTreeSize G).amplitude)
-        (5 / 4 * (mixedTreeSize G).inputRadius)
-        (5 / 4 * (mixedTreeSize G).parameterRadius) := by
-    have h := hcentral.2.2
-    simpa [hpoint] using h
-  have hbox := jetFact_box_subset hbox5
-  have hjet := jetFact_jet_at_layout P hC hy hclock hbox word
-  simpa [hpoint] using hjet
 
 private abbrev jetFactExtraCount (S : MixedSpec) : ℕ :=
   S.left.count + (S.right.count + (1 + S.ordinaryDimension))

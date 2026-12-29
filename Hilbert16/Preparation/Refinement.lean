@@ -1,7 +1,6 @@
 import Mathlib.Data.Fintype.EquivFin
 import Hilbert16.Preparation.CellIsolation
 import Hilbert16.Preparation.Definability
-import Hilbert16.Preparation.Statements
 /-!
 # Consequences of analytic cell refinement
 

@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.ExpLinear
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundTerminalChildren
-import Hilbert16.PacketCalculus.Arithmetic
 import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundTerminalChildren
 /-!
 # Background child growth on the parent fringe
 
@@ -166,26 +157,5 @@ theorem frameBackgroundChildren_fringe_norm_with_terminal_tail
       _ ≤ D := le_add_of_nonneg_left (Real.exp_nonneg _)
       _ ≤ D * Real.exp (frameBackgroundMargin C R / 2 * S) :=
         le_mul_of_one_le_right (zero_le_one.trans hD) hone
-
-include hK hgrowth in
-/-- The terminal and nonterminal children share a bound at the prepared fringe. -/
-theorem frameBackgroundChildren_fringe_norm
-    (hprep : (frameBackgroundSourceRequest C R).Refines X)
-    (Bctx : UniformPacketBounds T E)
-    (hside : 4 * (K + 1) / frameBackgroundMargin C R ≤ X.minimumSideWeight) :
-    ∃ (H : RateThreshold m) (D : ℝ), 1 ≤ D ∧
-      (∀ e ∈ H.comparisons, ∃ u ∈ T.threshold.comparisons, e.1 = u.1) ∧
-      ∀ (l : Fin m) (sign : Bool) (j : Fin m) (t : TransitionRequest m),
-        t ∈ R.transitions → t.Matches sign j 0 → ∀ a ∈
-          (sourcePrefixTruncation (C.backgroundAtlas l).tree sign j 0 t.budget).terms,
-          ∀ i (word : List (ComplexDerivativeSlot (n + k))), word ∈ R.derivatives →
-            ∀ z ∈ ((T.test i).geometry.room sign j).fringe,
-              (T.test i).InWindow Bctx.threshold z.re → H.Ready (T.test i).path z.re →
-              ‖((E i).backgroundRaw l sign (PacketLabel.child j 0 a)).jet word z‖ ≤
-                D * Real.exp ((frameBackgroundMargin C R / 2) *
-                  (((T.test i).geometry.determination sign j).scale j z).re) := by
-  obtain ⟨H, D, hD, hprov, _, bound⟩ :=
-    frameBackgroundChildren_fringe_norm_with_terminal_tail R X T E K hK hgrowth hprep Bctx hside
-  exact ⟨H, D, hD, hprov, bound⟩
 
 end Hilbert16.FramePolynomial

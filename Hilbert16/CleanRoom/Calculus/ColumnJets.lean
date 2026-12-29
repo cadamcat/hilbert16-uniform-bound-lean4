@@ -1,18 +1,8 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.GraphVerticalWeightedJets
 import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.FirstFreeSlot
-import Hilbert16.FlagContours.Slice
 /-! # Derivatives of a scalar along a vertical curve of a free path
 
 The free inputs of a vertical curve have large derivatives. The derivatives of a scalar in the free directions
@@ -20,7 +10,6 @@ are small in the earliest scale of the word, and the discarded directions contri
 the composite are therefore bounded. The good contour of a band stays above a fixed power of its scale.
 Source: `02-flags.tex:581–634`; `04-calculus.tex:101–109,588–605,856–887`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -288,9 +277,5 @@ theorem exists_collarHeight (A : ControlledPacketTests F b R ι) :
     _ ≤ signedHeight sign z := by
       change -((G.room sign j).collarWidth u) < signedHeight sign z - (G.room sign j).good u at near
       linarith
-
-#print axioms columnJet_le
-#print axioms goodHeight_lower
-#print axioms exists_collarHeight
 
 end Hilbert16.CleanRoom

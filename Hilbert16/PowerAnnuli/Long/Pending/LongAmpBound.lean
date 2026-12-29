@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
+import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Long.LongLayer
 import Hilbert16.PowerAnnuli.Long.LongMain
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L3Cell
 /-!
 # Trimmed amplitudes of long passages
 

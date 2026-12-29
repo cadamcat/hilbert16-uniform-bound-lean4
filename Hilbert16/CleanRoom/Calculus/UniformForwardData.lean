@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.Calculus.Targets
 /-!
 # Complex test laws whose planned responses are uniform on full forward domains
 
@@ -16,7 +10,6 @@ uniformity, on the full forward domains, not only at individually selected targe
 Source: `04-calculus.tex:46–77,110–122`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -65,10 +58,5 @@ def UniformDatumLaw (C : PacketCore Tag F n b) : Prop :=
   ∃ D : PacketData C, UniformDatumOn D
 
 end Uniform
-
-#print axioms FullForwardData
-#print axioms FullForwardData.covers
-#print axioms UniformDatumOn
-#print axioms UniformDatumLaw
 
 end Hilbert16.CleanRoom

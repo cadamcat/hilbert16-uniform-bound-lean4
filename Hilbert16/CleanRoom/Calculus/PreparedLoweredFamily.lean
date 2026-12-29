@@ -1,50 +1,15 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoveredOrdinaryFamily
-import Hilbert16.CleanRoom.Calculus.EvaluationFamilySum
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackControl
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LoweredFamily
-import Hilbert16.CleanRoom.Calculus.LoweredTests
-import Hilbert16.CleanRoom.Calculus.OwnPathEstimates
-import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
-import Hilbert16.CleanRoom.Calculus.PreparedLoweredCover
-import Hilbert16.CleanRoom.Calculus.PreparedPersistentRateThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceEvaluation
 import Hilbert16.CleanRoom.Calculus.PreparedTrialRates
 import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
+import Hilbert16.CleanRoom.Calculus.PreparedLoweredCover
+import Hilbert16.CleanRoom.Calculus.EvaluationFamilySum
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
+import Hilbert16.CleanRoom.Calculus.CoveredOrdinaryFamily
+import Hilbert16.CleanRoom.Calculus.PreparedReferenceEvaluation
 import Hilbert16.CleanRoom.Calculus.WindowComparisonAdmission
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # Prepared families of side power two
 Source: 02-flags.tex:581–619,636–697; 04-calculus.tex:46–77,795–812.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -236,44 +201,5 @@ theorem exists_loweredPreparedWindowFamily (G : SheetGraph X L weight)
     change z ∈ ((B.test i).geometry.room sign j).fringe at hz
     rw [bTests i] at hz
     exact (E.test i).weaken_fringe_subset fit hz
-
-/-- The same power-two selection keeps whole-forward decay when supplied. -/
-theorem exists_loweredPreparedFamily_withComparisons (G : SheetGraph X L weight)
-    (A : ControlledPacketTests F b Q ι) (order : 2 ≤ Q.jetOrder) (taylor : 7 ≤ Q.taylorOrder)
-    (shape : LeftSlack.BlockShape F) (admitted : AdmittedFamily G.branch A)
-    (large : ∀ i, G.outer < (A.test i).geometry.sidePower)
-    {reserve : ℝ} (reserve0 : 0 ≤ reserve) {reserveLarge : 0 ≤ reserve + 2}
-    (earlier : PreparedBeforeData A (reserve + 2) reserveLarge) :
-    ∃ (H : RateThreshold m)
-      (V : GraphEvaluationFamily G.actual.problem.sourceDomain S.context.freeDomain A H),
-      CommonFar A H ∧ AdmittedFamily G.branch V.actual ∧ V.KeepsComparisons ∧
-      (∀ i, (V.actual.test i).geometry.sidePower = 2) ∧
-      ∃ prepared : PreparedBeforeData V.actual reserve reserve0, prepared.RetainsFringe := by
-  obtain ⟨H, V, common, window, carriesSlow, comparisons, powers, prepared, fringe⟩ :=
-    G.exists_loweredPreparedWindowFamily A order taylor shape admitted.window large reserve0 earlier
-  exact ⟨H, V, common, window.withSlow (carriesSlow admitted.2.2.2.2.2.2.1),
-    comparisons, powers, prepared, fringe⟩
-
-/-- When all reading side powers exceed the outer power, select earlier
-rooms of power two on the prepared continuation. At the reading cut use
-the same geometry and the original ordinary tests. -/
-theorem exists_loweredPreparedFamily (G : SheetGraph X L weight)
-    (A : ControlledPacketTests F b Q ι) (order : 2 ≤ Q.jetOrder) (taylor : 7 ≤ Q.taylorOrder)
-    (shape : LeftSlack.BlockShape F) (admitted : AdmittedFamily G.branch A)
-    (large : ∀ i, G.outer < (A.test i).geometry.sidePower)
-    {reserve : ℝ} (reserve0 : 0 ≤ reserve) {reserveLarge : 0 ≤ reserve + 2}
-    (earlier : PreparedBeforeData A (reserve + 2) reserveLarge) :
-    ∃ (H : RateThreshold m)
-      (V : GraphEvaluationFamily G.actual.problem.sourceDomain S.context.freeDomain A H),
-      CommonFar A H ∧ AdmittedFamily G.branch V.actual ∧
-      (∀ i, (V.actual.test i).geometry.sidePower = 2) ∧
-      ∃ prepared : PreparedBeforeData V.actual reserve reserve0, prepared.RetainsFringe := by
-  obtain ⟨H, V, common, admitted', _, powers, prepared, fringe⟩ :=
-    G.exists_loweredPreparedFamily_withComparisons A order taylor shape admitted large reserve0 earlier
-  exact ⟨H, V, common, admitted', powers, prepared, fringe⟩
-
-#print axioms exists_loweredPreparedWindowFamily
-#print axioms exists_loweredPreparedFamily_withComparisons
-#print axioms exists_loweredPreparedFamily
 
 end Hilbert16.CleanRoom.SheetGraph

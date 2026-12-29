@@ -1,27 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
 import Hilbert16.ScalarSubdivision.ComparableStateCharts
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedRadiusCuts
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.SignedClock
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Exact pole separation after comparable state scaling -/
 
 noncomputable section
@@ -44,27 +21,6 @@ variable {d a m : ℕ} {A : PolynomialFieldFamily d a}
     {f g : MvPolynomial (Fin (a + 1 + 1)) ℝ} {F : RegularPolynomialFactorizations g}
     {j : OpenPoleBand F} {i : Fin (poleBandCenterCount F j) × Bool}
     {earlier : Fin m → Space (a + 1) → ℝ}
-
-theorem regularPoleBandPiece_distance (P : ScalarIdentityPiece A)
-    (F : RegularPolynomialFactorizations g) (j : OpenPoleBand F)
-    (i : Fin (poleBandCenterCount F j) × Bool) (x : Space (a + 2))
-    (hx : x ∈ (nearestCenterPiece P (regularPoleBandCenters F j) i).region)
-    (k : Fin (F.degree j.val)) :
-    let Q := nearestCenterPiece P (regularPoleBandCenters F j) i
-    (Q.coordinate x).2 ≤ ‖((Q.coordinate x).2 : ℂ) - poleBandDisplacement F j i k (clockBasePoint P x)‖ := by
-  have hnorm : ‖(((nearestCenterPiece P (regularPoleBandCenters F j) i).coordinate x).2 : ℂ) -
-      poleBandDisplacement F j i k (clockBasePoint P x)‖ =
-      ‖((P.coordinate x).2 : ℂ) - F.pole j.val k (clockBasePoint P x)‖ := by
-    rw [nearestCenterPiece_state]
-    exact translated_pole_distance _ _ _ _ (stateSign_sign i.2)
-  dsimp only
-  rw [hnorm, nearestCenterPiece_abs_state P _ i x hx]
-  have hn := nearestCenterPiece_nearest P (regularPoleBandCenters F j) i x hx k.castSucc
-  have hk : centerDisplacement P (regularPoleBandCenters F j) k.castSucc x =
-      (P.coordinate x).2 - (F.pole j.val k (clockBasePoint P x)).re := by
-    simp [centerDisplacement, regularPoleBandCenters]
-  rw [hk] at hn
-  exact hn.trans (real_distance_le_pole_distance _ _)
 
 def PreparedFamily.originalClockPoint {N : ℕ} {B : Set (Space (a + 1))}
     {data : Fin N → Space (a + 1) → ℝ} (Q : PreparedFamily B data)
@@ -125,10 +81,5 @@ theorem PreparedPoleBand.comparableScaledPiece_pole_distance
     poleBandDisplacement F j i k (clockBasePoint P x) / (E.radiusScale c.val r p τ : ℂ)‖
   rw [E.comparableScaledPiece_coordinate]
   exact (E.comparable_scale_ratio P c hH hpos r x hx).2.1.le.trans hnorm
-
-#print axioms scaled_pole_distance
-#print axioms regularPoleBandPiece_distance
-#print axioms preparedClockPiece_original_base
-#print axioms PreparedPoleBand.comparableScaledPiece_pole_distance
 
 end Hilbert16.ScalarSubdivision

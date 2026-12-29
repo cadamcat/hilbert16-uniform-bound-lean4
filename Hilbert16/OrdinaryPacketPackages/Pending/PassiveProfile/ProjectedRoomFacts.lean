@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Passive.Rooms
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.OrdinaryPacketPackages
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Set

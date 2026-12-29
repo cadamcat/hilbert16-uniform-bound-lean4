@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.Statements
 /-!
 # Coordinate substitutions and polynomial comparisons
 

@@ -1,41 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
 import Hilbert16.CleanRoom.Calculus.NativePreparedSolvedAnswerAssembly
-import Hilbert16.CleanRoom.Calculus.PreparedCentralWorkingBuilder
-import Hilbert16.CleanRoom.Calculus.PreparedFittedLaterProgram
-import Hilbert16.CleanRoom.Calculus.PreparedFittedSolvedAnswer
-import Hilbert16.CleanRoom.Calculus.PreparedTrialSourceFloor
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
+import Hilbert16.CleanRoom.Calculus.ScheduledNativeFittedInitial
+import Hilbert16.CleanRoom.Calculus.ScheduledSuccessorWindows
+import Hilbert16.CleanRoom.Calculus.FittedPreparedMemberScheduleAtCompactCaller
+import Hilbert16.CleanRoom.Calculus.ScheduledTrialInput
 import Hilbert16.CleanRoom.Calculus.ScheduledFullLater
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
 import Hilbert16.CleanRoom.Calculus.ScheduledRequestTransfer
 import Hilbert16.CleanRoom.Calculus.ScheduledTrialImage
-import Hilbert16.CleanRoom.Calculus.ScheduledTrialInitial
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedLater
-import Hilbert16.CleanRoom.Calculus.SolvedRootRepresentative
-import Hilbert16.CleanRoom.Calculus.TrialControls
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
+import Hilbert16.CleanRoom.Calculus.FittedListedMemberData
+import Hilbert16.CleanRoom.Calculus.ScheduledUniformPower
 /-! # The fitted continuation on the selected trial answer
 
 Collect all old items for a later request before fixing the source
@@ -45,7 +17,6 @@ many possible orders, so a single minimum of their ceilings suffices.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:34–77,223–241,795–869,943–996,1011–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -160,7 +131,5 @@ theorem settleScheduledTrial
   exact ⟨next.val, ⟨onNext, paid, joinsNext, room⟩,
     scheduledSolvedAnswerData_repliesAtControls D X V' growth kept next.val part
       ⟨floor, floor0, V'.power, V'.room, le_rfl⟩ next.property.1.ge, ⟨jet, taylor⟩, next.property.2⟩
-
-#print axioms settleScheduledTrial
 
 end Hilbert16.CleanRoom.Series

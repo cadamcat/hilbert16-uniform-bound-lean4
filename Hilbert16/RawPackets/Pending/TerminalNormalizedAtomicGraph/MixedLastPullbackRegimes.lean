@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCalls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.KernelRewritingValueGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastPullbackGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Original and final independent call regimes survive the last pullback -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -25,13 +12,6 @@ open Set Hilbert16.Blueprint Hilbert16.Graphs
 variable {a : ℕ} {K : ScalarKernel a} {S : MixedSpec} (C : MixedCertificate K S)
   {words : Finset (List (Fin a))} {sequence : ℕ → Space a} {limit : Space a}
   (V : MixedDampedPreparedSource C sequence limit)
-
-theorem mixedLastPullbackCalls_sources (Rfirst Rlast : KernelJetRewriting K words)
-    (old : ∀ j, PrimitiveLibraryChartCohortSources (mixedLastArgumentCalls C V Rfirst j).primitive.library)
-    (inner : ∀ j, PrimitiveLibraryChartCohortSources (Rlast.call j).primitive.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (mixedLastPullbackCalls C V Rfirst Rlast j).primitive.library :=
-  terminalImplicitCallFamily_sources (mixedLastArgumentCalls C V Rfirst) Rlast.call
-    (mixedLastArgumentSlots (a := a) (S := S) Rfirst.extra) old inner
 
 /-- The whole original and last-reduction coordinate tuples project
 back exactly. Independent auxiliary guards and canonical libraries are

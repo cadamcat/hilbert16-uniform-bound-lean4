@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagPaths.ExplicitFamilyCaps
 /-! # The cap estimate on a selection of path variations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint.FamilyCapControl

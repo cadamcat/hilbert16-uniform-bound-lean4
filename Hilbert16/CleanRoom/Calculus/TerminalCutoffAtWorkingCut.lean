@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.Pending.UniformTerminalCutoff
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
-import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-! # Terminal cutoffs on selected working windows
 Source: `03-separation.tex:91–112,1065–1147,1335–1374`.
 -/
@@ -371,7 +352,5 @@ theorem exists_terminal_cutoff_atWorkingCut (D : PacketData C) {ell : Space m}
     have hafter := hafterFamily q z.re ((A.test q).cut_le_re_of_mem_room hzFamily) hreadyH herrBase
     have hmember := hmemberAfter z.re hafter
     exact ⟨hstrict, hmember⟩
-
-#print axioms exists_terminal_cutoff_atWorkingCut
 
 end Hilbert16.CleanRoom

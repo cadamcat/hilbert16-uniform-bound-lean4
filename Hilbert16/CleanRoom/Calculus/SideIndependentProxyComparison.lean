@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyComparisons
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 /-! # Comparison after absorbing the side weight in the reference gaps
 
 The comparison factor is numerical. The side weight increases the ready
@@ -21,7 +6,6 @@ reference gaps, which can be required without raising an anchor clock.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -162,7 +146,5 @@ theorem fullCoupled_proxy_comparisons_of_weight_gap (Q : CoupledQuantitativeCont
     · exact ownScale p le_rfl
   · simpa only [M, mul_assoc] using
       norm_barrier_le_of_small_tail p scale L hW hK hM positive (ownScale p le_rfl) tailSmall
-
-#print axioms fullCoupled_proxy_comparisons_of_weight_gap
 
 end Hilbert16.CleanRoom

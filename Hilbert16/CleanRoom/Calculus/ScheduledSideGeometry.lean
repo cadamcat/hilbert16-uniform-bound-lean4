@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
+import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.ScheduledSideLog
 import Hilbert16.CleanRoom.Calculus.ScheduledSidePayment
-import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeAngle
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.InnerBarrierAngle
 /-! # The common geometry for the two-stage estimate
 
 A single numerical threshold gives all the angular and logarithmic
@@ -22,7 +8,6 @@ inequalities for the analytic scales. These inequalities hold on
 the closure of the cut and on every later restriction.
 Source: `02-flags.tex:581–630`, `03-separation.tex:435–481,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -115,8 +100,5 @@ theorem sideGeometry (O : FlagPacketResponse A seed) (rates : CommonFar A A.thre
         (enough i _ (T.geometry.path_start.trans_lt (past.trans_le after)) ((O.ready_iff i H _).mpr (rh _ after).2)).1)
   exact ⟨S, sc, past, clock, fun u hu => (le_max_left _ _).trans (high u hu p).1,
     fun z hz r hr => (estimates z hz r hr).1, fun z hz => (estimates z hz p le_rfl).2⟩
-
-#print axioms SideGeometry.proper
-#print axioms sideGeometry
 
 end Hilbert16.CleanRoom.Route

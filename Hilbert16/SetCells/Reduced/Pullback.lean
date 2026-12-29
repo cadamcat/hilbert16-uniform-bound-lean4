@@ -1,8 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Normed.Group.Bounded
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
 import Hilbert16.SetCells.Reduced.Writing
 /-!
 # Pulling back prepared writings

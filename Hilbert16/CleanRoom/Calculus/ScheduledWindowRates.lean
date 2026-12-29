@@ -1,31 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeRateReply
 import Hilbert16.CleanRoom.Calculus.RateFamily
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
+import Hilbert16.CleanRoom.Calculus.DerivativeRateReply
 import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Rate estimates for the selected scalar on the original tests
 
 Read the cutoff terms on the rate and gap subfamily, then keep
 those terms as the comparisons of the original path are restored.
 Source: `03-separation.tex:91–112,1335–1354`; `04-calculus.tex:42–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -66,7 +47,5 @@ theorem ScheduledScalarData.trackedRates (P : ScheduledScalarData V.carrier C gr
     fun L fits => RateFamily.growth (held.labels L fits)⟩, same, held.labels, rates D.threshold_expressions, ?_⟩
   intro q
   exact cutoffs ⟨q.member, q.sign, q.band, q.atom, q.requested, q.word, q.word_requested, q.direction, q.index⟩
-
-#print axioms ScheduledScalarData.trackedRates
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

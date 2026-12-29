@@ -1,64 +1,10 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.Center
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularReadLeads
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.BroadTaylorFit
-import Hilbert16.CleanRoom.Calculus.CentreComparison
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FiberTube
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.LogBranchJets
-import Hilbert16.CleanRoom.Calculus.OldJacobianFromTerminal
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.PathRoots
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.RecordedSheets
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.BranchTubes
 import Hilbert16.CleanRoom.Calculus.TestCurves
 import Hilbert16.CleanRoom.Calculus.TubeRootWith
-import Hilbert16.CleanRoom.Calculus.TubeTrialAt
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The recorded roots of the tests of a family
 
 At every far target of a tuned family of the new chart the equations of a square have one contracted root on the
@@ -66,7 +12,6 @@ broad comparison tube around the branch, and the sheet of this root is recorded:
 curve of the test, and in the later bands by its free path.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–109,223–241,663–709,825–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -105,23 +50,6 @@ theorem exists_lastFree {P : FreePath F} (rules : FollowsFreeRules P) :
     omega
   · have := (chain 0).isLt
     omega
-
-/-- The contracted root lies near the working Taylor centre.
-Source: `04-calculus.tex:857–906`. -/
-theorem TubeRootAt.close {S : RealSquarePacketSystem P} {R : PacketRealImplicitRoom S}
-    {branch : RealOrdinaryBranch R.problem} {W : PacketRequest m n k b} {test : PacketTest F n b W} {sign : Bool}
-    {band : Fin m} {z : ℂ} {mark : Tag} {N broad : ℕ} {broadRadius C : ℝ}
-    {value : ComplexSpace (n + k) → ComplexSpace q}
-    (h : TubeRootAt branch test sign band z mark N broad broadRadius C value) :
-    ‖value (test.input z) - branchTaylor branch.value test (N - 1) z‖ ≤ C * |z.im| ^ N := by
-  obtain ⟨E, _, trial, _, root, _, source, _, _, _, reference, anchor, height, radius, _, germ⟩ := h
-  have inside := root.inside _ source
-  have centre : trial.center (test.input z) = branchTaylor branch.value test (N - 1) z := by
-    funext l
-    simp only [ComplexTubeTrial.center, reference, anchor, height]
-    rfl
-  rw [centre, height, germ.eq_of_nhds] at inside
-  exact inside.trans (mul_le_mul_of_nonneg_right radius (by positivity))
 
 /-- Two functions with one germ along a test have the same Taylor polynomial there. -/
 theorem branchTaylor_congr {R : PacketRequest m n k b} {T : PacketTest F n b R} {f g : Space (n + k) → Space q} {z : ℂ}
@@ -162,31 +90,6 @@ structure TestRoot (S : RealSquarePacketSystem P) (Y : CentreScheme F n q) (bran
       TubeRootWith S branch (squareRealLinearization P) T sign band z (old T.path.freeLog sign band) N broad broadRadius C
         sheet.graph ∧
       ∀ᶠ w in 𝓝 (T.input z), Recorded P Y sign band (pathMark old S.context.firstBand T.path.freeLog sign band) w (sheet.graph w)
-
-/-- The recorded contracted roots of the equations of a square at every far target of a tuned family over real points of
-`V`, after the side weight, the join ceilings, the orders and the backstep of the family.
-Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–109,223–241,663–709,825–939,998–1004`. -/
-def TestRootsIn {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) (mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag) (power : ℝ) (N broad : ℕ)
-    (Y : CentreScheme F n q) (weight₀ power₀ outer β : ℝ) (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ)
-    (jets : ℕ) (lead : ℝ) : Prop :=
-      ∀ {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b R ι),
-        side ≤ R.minimumSideWeight → (∀ j, R.maximumJoinEpsilon j ≤ join j) → jets ≤ R.jetOrder →
-        jets ≤ R.taylorOrder → R.backstep ≤ β → A.InAngularRooms → (∀ i, TunedFreeRules (A.test i).path) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R.backstep)) → SlowForward A →
-        (∀ i u, (A.test i).geometry.commonStart < u → (LeftSlack.consecutiveFloor m).Ready (A.test i).path u) →
-        Nonempty (OrdinaryTaylorControl A R.taylorOrder) →
-        ∀ inner : ℝ, inner < power → (∀ i, (A.test i).geometry.sidePower ≤ inner) →
-          ∃ (broadRadius C : ℝ) (far : RateThreshold m), 0 < broadRadius ∧ 0 < C ∧ CommonFar A far ∧
-            ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-              far.Ready (A.test i).path z.re → (A.test i).workingAnchor - R.backstep + lead ≤ z.re →
-              BranchColumn W.chart room B V (A.test i) z.re →
-              (∀ sign, mark (A.test i).path.freeLog sign W.chart.firstBand =
-                W.chart.realLift (realOrdinaryGraphInput (packetRealSourcePath (A.test i) z.re)
-                  (B.value (packetRealSourcePath (A.test i) z.re)))) ∧
-              (∀ a ≤ N, ∀ l, ‖realJet a (fun s => (B.value (packetRealSourcePath (A.test i) s) l : ℂ)) z.re‖ ≤ C) ∧
-              TestRoot S Y B.value mark (A.test i) sign j z N broad broadRadius C weight₀ power₀
-                (weight₀ ≤ (A.test i).geometry.sideWeight ∧ (A.test i).geometry.sidePower ≤ outer)
 
 /-- Common contracted roots on a chosen reading family. -/
 def TestRootsForFamily {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
@@ -456,93 +359,5 @@ theorem exists_testRootsForFamily {S : RealSquarePacketSystem P} {W : WideChart 
         ⟨h.1, h.2.1, tubeRootAt_of_with h.2.2.1, h.2.2.2⟩,
     rootWith B.value (squareRealLinearization P) (fun v => limitingComplexJacobian_real (squareRealLinearization P) v)
       (Eventually.of_forall fun _ => rfl)⟩⟩
-
-/-- The recorded contracted roots of the equations from their comparison tubes around the branch.
-Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–109,223–241,663–709,825–939,998–1004`. -/
-theorem exists_testRoots_at {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} {J : ℕ} {Y : CentreScheme F n q}
-    (scheme : SchemeOf room B Y) (exponent : crudeExponent m (Y.order + 1) m ≤ Y.power) (fine : J + 3 ≤ Y.broad)
-    (centred : Y.broad ≤ Y.order) {broad N : ℕ} (low : J + 3 ≤ broad) (mid : broad < N) (deep : Y.broad < N)
-    {weight₀ power₀ outer β : ℝ} {V : Set (Space n)} {side : ℝ} {join : Fin m → ℝ} {jets : ℕ} {lead : ℝ}
-    (tubes : BranchTubesIn X room B mark power J N (max N (Y.order + 1)) 1 weight₀ power₀ outer β V side join jets lead) :
-    TestRootsIn X room B mark power N broad Y weight₀ power₀ outer β (V ∩ Y.room) side join
-      (max jets (max 2 (Y.order + 1))) lead := by
-  intro R ι A weight joins jet taylor back angular tuned explicit slowA floor control inner less powers
-  have jet₂ : 2 ≤ R.jetOrder := ((le_max_left _ _).trans (le_max_right _ _)).trans jet
-  have jet₃ : Y.order + 1 ≤ R.jetOrder := ((le_max_right _ _).trans (le_max_right _ _)).trans jet
-  have taylor₃ : Y.order + 1 ≤ R.taylorOrder := ((le_max_right _ _).trans (le_max_right _ _)).trans taylor
-  exact exists_testRootsForFamily X anchors room B scheme exponent fine centred low mid deep A jet₂ jet₃ taylor₃ tuned control
-    (tubes A weight joins ((le_max_left _ _).trans jet) ((le_max_left _ _).trans taylor) back
-      angular tuned explicit slowA floor control inner less powers)
-
-/-- The equations of a square have a recorded contracted root at every far target of a tuned family, with one lead for
-every backstep and every join ceilings below a cap.
-Source: `03-separation.tex:91–147,191–204`; `04-calculus.tex:46–77,95–109,223–241,663–709,825–939,998–1004`. -/
-theorem exists_testRoots {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    {power : ℝ} (leads : ∀ c, ChartReadLeads (S.tuple.core c) W.chart power mark) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem)
-    {order : ℕ} (serve : ServesFrame W.chart mark order power) {J : ℕ} (orders : order ≤ J)
-    {Y : CentreScheme F n q} (scheme : SchemeOf room B Y) (exponent : crudeExponent m (Y.order + 1) m ≤ Y.power)
-    (fine : J + 3 ≤ Y.broad) (centred : Y.broad ≤ Y.order) {broad N : ℕ} (low : J + 3 ≤ broad) (mid : broad < N)
-    (deep : Y.broad < N) (sharp : 7 ≤ order) {weight₀ power₀ outer : ℝ} (weight0 : 0 ≤ weight₀) (strict : outer < power₀)
-    (top : power₀ ≤ 4) (lowPower : 2 ≤ power₀) (held : Finset (Fin m)) :
-    ∃ cap : Fin m → ℝ, (∀ j, 0 < cap j) ∧ ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (β : ℝ) {ceiling : Fin m → ℝ}
-    (ceiling0 : ∀ j, 0 < ceiling j), (∀ j, 4 * ceiling j ≤ cap j) →
-    ∃ (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ), IsOpen V ∧ b ∈ V ∧
-      (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧
-      TestRootsIn X room B mark power N broad Y weight₀ power₀ outer β V side join jets lead := by
-  classical
-  obtain ⟨cap, cap0, tubesAll⟩ := exists_branchTubes X leads anchors room B serve
-    orders (N := N) (d := max N (Y.order + 1)) (by omega) (le_max_left _ _) one_pos sharp weight0 strict top lowPower
-    held
-  obtain ⟨lead, lead0, tubesLed⟩ := tubesAll
-  refine ⟨cap, cap0, lead, lead0, fun β ceiling ceiling0 capped => ?_⟩
-  obtain ⟨V, side, join, jets, openV, inV, join0, tubes⟩ := tubesLed β ceiling0 capped
-  exact ⟨V ∩ Y.room, side, join, _, openV.inter scheme.room_open, ⟨inV, scheme.room_contains⟩, join0,
-    (exists_testRoots_at X anchors room B scheme exponent fine centred low mid deep tubes)⟩
-
-/-- Over a square read in one room up to each order and a chart which serves every request in one neighbourhood with
-the starts of the trials and one lead per class, with angular laws of one room, the equations of the square have
-recorded contracted roots, below one cap of the join ceilings fixed before the orders and a floor of the ceilings of
-the service, for each bound of the orders in one neighbourhood for every sheet order up to the bound, with one lead for
-every backstep.
-Source: `03-separation.tex:91–147,191–204`; `04-calculus.tex:46–77,95–109,223–241,663–709,825–939,998–1004`. -/
-theorem exists_roomTestRoots {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (oneRoom : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    {near₀ : Set (ComplexSpace (n + q))}
-    (serves : OrderJetCeilings (JointGrowth.ServesStartsLed W.chart mark order power near₀))
-    (opened₀ : IsOpen near₀) (inside₀ : complexify (Fin.append b u) ∈ near₀)
-    (leads : ∀ c, RoomReadLeads (S.tuple.core c) W.chart power mark) {J : ℕ} (orders : order ≤ J)
-    {Y : CentreScheme F n q} (scheme : SchemeOf room B Y) (exponent : crudeExponent m (Y.order + 1) m ≤ Y.power)
-    (fine : J + 3 ≤ Y.broad) (centred : Y.broad ≤ Y.order) {broad : ℕ} (low : J + 3 ≤ broad) (sharp : 7 ≤ order)
-    {weight₀ power₀ outer : ℝ} (weight0 : 0 ≤ weight₀) (strict : outer < power₀) (top : power₀ ≤ 4)
-    (lowPower : 2 ≤ power₀) (held : Finset (Fin m)) {floor : Fin m → ℝ} (floor0 : ∀ j, 0 < floor j)
-    (floorServes : ∀ T : ℕ, ∃ jets : ℕ, ∀ Wf : PacketRequest m (n + q) k (Fin.append b u), Wf.jetOrder ≤ T →
-      Wf.taylorOrder ≤ T → (∀ j, Wf.maximumJoinEpsilon j ≤ floor j) →
-      JointGrowth.ServesStartsLed W.chart mark order power near₀ jets Wf) :
-    ∃ cap : Fin m → ℝ, (∀ j, 0 < cap j) ∧
-    ∀ T : ℕ, ∃ V : Set (Space n), IsOpen V ∧ b ∈ V ∧ ∀ {N : ℕ}, broad < N → Y.broad < N → N ≤ T →
-      ∃ jets : ℕ, ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (β : ℝ) {ceiling : Fin m → ℝ}
-      (ceiling0 : ∀ j, 0 < ceiling j), (∀ j, 4 * ceiling j ≤ cap j) → ∃ (side : ℝ) (join : Fin m → ℝ),
-      (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧
-      TestRootsIn X room B mark power N broad Y weight₀ power₀ outer β V side join jets lead := by
-  classical
-  obtain ⟨cap, cap0, tubesAllT⟩ := exists_roomBranchTubes X oneRoom anchors room B serves opened₀ inside₀ leads
-    one_pos sharp weight0 strict top lowPower held floor0 floorServes
-  refine ⟨cap, cap0, fun T => ?_⟩
-  obtain ⟨V, openV, inV, tubesAll⟩ := tubesAllT (max T (Y.order + 1))
-  refine ⟨V ∩ Y.room, openV.inter scheme.room_open, ⟨inV, scheme.room_contains⟩, fun {N} mid deep belowN => ?_⟩
-  obtain ⟨jets, tubesN⟩ := tubesAll (J := J) (N := N) (d := max N (Y.order + 1)) orders (by omega)
-    (le_max_left _ _) (max_le_max belowN le_rfl)
-  obtain ⟨lead, lead0, tubesLed⟩ := tubesN
-  refine ⟨max jets (max 2 (Y.order + 1)), lead, lead0, fun β ceiling ceiling0 capped => ?_⟩
-  obtain ⟨side, join, join0, tubes⟩ := tubesLed β ceiling0 capped
-  exact ⟨side, join, join0, exists_testRoots_at X anchors room B scheme exponent fine centred low mid deep tubes⟩
-#print axioms exists_testRootsForFamily
-#print axioms exists_testRoots_at
-#print axioms exists_testRoots
-#print axioms exists_roomTestRoots
 
 end Hilbert16.CleanRoom

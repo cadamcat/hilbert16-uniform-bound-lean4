@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.CompactRealFieldRooms
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 import Hilbert16.ScalarSubdivision.StateScalarFactors
 /-! # Finite scalar factor rooms for compact ordinary-state families -/
 
@@ -51,7 +45,5 @@ theorem exists_compactStateScalarFactorKernels {n r : ℕ}
     have hpert := stateProfileArguments_profile_distance q.1 X q.2
     have hXρ := hX.trans_le (min_le_left (ρ / 2) ε)
     exact (dist_triangle _ (complexify (J q)) _).trans_lt (by linarith)
-
-#print axioms exists_compactStateScalarFactorKernels
 
 end Hilbert16.ScalarSubdivision

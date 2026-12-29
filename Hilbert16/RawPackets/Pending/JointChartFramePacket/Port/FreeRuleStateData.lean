@@ -1,14 +1,7 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Context
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
 /-! # Chart path supply in a chart frame: `FreeRuleStateData`
 
 The declarations of the chart path supply that read a chart dispersal, for a dispersal in a

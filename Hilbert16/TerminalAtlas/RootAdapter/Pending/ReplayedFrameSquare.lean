@@ -1,24 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
 import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.AtomicResidualRawCompilation
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.RootAdapter.Expressions
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ConstructedScalarOccurrences
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedNormalizationRetention
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
 /-! # The real and terminal retest on the guarded frame library
 
 The fixed original square determines the raw operand cores. The joint
@@ -26,7 +12,6 @@ refined library builds the replayed residual tuple on the actual native
 and mapped atoms, before the literal normalization and square.
 Source: `04-calculus.tex:95–127,245–354,1107–1137`, `11-counting.tex:838–894,911–923`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -87,5 +72,4 @@ theorem exists_fixedFrameSquare_of_constructed_source
   have joint := RootAdapter.joint_of_realization (recipe j).realization
   rwa [funext (recipe j).input_core] at joint
 
-#print axioms exists_fixedFrameSquare_of_constructed_source
 end Hilbert16.CleanRoom.Joint

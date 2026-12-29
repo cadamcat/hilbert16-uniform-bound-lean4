@@ -1,8 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.MonomialDerivative
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
 /-! # Each clock slot is a derivative in an independent factor -/
 
 noncomputable section

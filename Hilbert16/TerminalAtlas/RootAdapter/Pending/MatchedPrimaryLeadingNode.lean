@@ -1,12 +1,3 @@
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.Pending.RetestPrimaryClock
-import Hilbert16.Retest.FlagInsertion
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedMixedGeometryNodes
 /-! # The leading node of a retested primary clock
 
@@ -15,7 +6,6 @@ under passive insertions. This identifies the leading node in either
 one-rate construction from the same clock row.
 Source: `04-calculus.tex:1107–1124`, `07-regular.tex:16–22,433–459`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -51,7 +41,5 @@ theorem retest_primary_leading (R : PrimitiveRetest A A') (c : Fin 2)
     first_positive_retained R.oldNode oldRow newRow i j kept inserted
       hOld.1 hOld.2 hNew.1 hNew.2
   exact ⟨lead, (congrArg newRow lead).trans (kept i)⟩
-
-#print axioms retest_primary_leading
 
 end Hilbert16.OneRateLayers

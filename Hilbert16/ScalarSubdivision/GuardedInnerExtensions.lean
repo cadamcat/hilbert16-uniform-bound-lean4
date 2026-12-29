@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
 /-! # Total inner extensions retaining valid physical clock fibers -/
 
@@ -60,9 +56,5 @@ theorem guardedInnerExtension_analytic (C : RegularCriticalBranch P B n θ)
     exact fun _ _ => analyticAt_const
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.guardedInnerExtension_eq
-#print axioms RegularCriticalBranch.guardedInnerExtension_eq_zero
-#print axioms RegularCriticalBranch.guardedInnerExtension_analytic
 
 end Hilbert16.ScalarSubdivision

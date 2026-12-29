@@ -1,8 +1,5 @@
-import Hilbert16.ExponentialMonomial.Pending.TaylorTermValueMul
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
 import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
+import Hilbert16.ExponentialMonomial.TaylorCoefficientData
 /-! # Evaluated coefficients of the full finite Taylor product -/
 
 noncomputable section
@@ -26,18 +23,6 @@ private theorem coeffAt_map_mul (c : ℝ) (p : ℝ × TaylorTerm m d)
   unfold TaylorSeries.coeffAt
   simp only [List.filter_map, List.map_map, Function.comp_def]
   rw [hpred]
-
-private theorem coeffAt_mul_flatMap (c : ℝ) (x y : TaylorSeries m d) :
-    TaylorSeries.coeffAt c (TaylorSeries.mul x y) =
-      x.flatMap fun p =>
-        (TaylorSeries.coeffAt (c - p.1) y).map (fun τ => p.2.mul τ) := by
-  induction x with
-  | nil => rfl
-  | cons p xs ih =>
-    rw [show TaylorSeries.mul (p :: xs) y =
-      y.map (fun q => (p.1 + q.1, p.2.mul q.2)) ++ TaylorSeries.mul xs y by rfl]
-    rw [TaylorSeries.coeffAt_append, List.flatMap_cons]
-    rw [coeffAt_map_mul, ih]
 
 private theorem value_mul_sum (v : TermValuation m d) (τ : TaylorTerm m d)
     (z : List (TaylorTerm m d)) :

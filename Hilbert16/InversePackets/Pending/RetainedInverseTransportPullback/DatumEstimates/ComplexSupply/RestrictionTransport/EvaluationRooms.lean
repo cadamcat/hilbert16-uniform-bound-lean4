@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.EvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
 import Hilbert16.OrdinaryPacketPackages.Restriction.Data
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-! # Admitted full evaluations under ordinary room restriction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -21,19 +10,6 @@ open Hilbert16.Blueprint Hilbert16.OrdinaryPacketPackages
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
-/-- The restricted response copies the exact full base evaluations, including
-all raw representatives, domains, independent jets and terminal determinations.
-Source: 04-calculus.tex:93–122,185–241; 05-elimination.tex:35–39. -/
-theorem restriction_response_base_evaluation (D : ProductRoom C) (P : PacketData C)
-    (W : PacketRegimeWitness D.core) (R : PacketRequest m n k b) (ι : Type)
-    (A : ControlledPacketTests F b ((D.restrictedData P W).plan R).working ι)
-    (h : A.Covers ((D.restrictedData P W).plan R).comparisons)
-    (hr : (D.restrictedData P W).familyRooms R ι A)
-    (E : ∀ i, PacketFlagEvaluation D.core (A.test i)) (i : ι) :
-    D.ofEval (((D.restrictedData P W).planned_response R ι A h hr E).evaluation i) =
-      (P.planned_response (D.cut R) ι A h hr (fun i => D.ofFlagEval (E i))).evaluation i := by
-  rfl
 
 /-- The restricted admission class reads the original class on the exact full
 base evaluations. Source: 04-calculus.tex:46–77,93–122,185–241; 05-elimination.tex:35–39. -/

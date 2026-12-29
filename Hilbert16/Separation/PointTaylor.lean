@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.DerivativeBudget
-import Hilbert16.Separation.FirstChildRealTaylor
 import Hilbert16.Separation.FreeScaleDisks
-import Hilbert16.Separation.FreeScaleTaylor
-import Hilbert16.Separation.LeadingRates
+import Hilbert16.Separation.FirstChildRealTaylor
 import Hilbert16.Separation.QuadraticBackground
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.ReciprocalDisks
 /-!
 Pointwise quadratic Taylor estimates at a single point after the common start,
 with explicit numerical hypotheses in place of a threshold: a left margin of
@@ -410,8 +398,3 @@ theorem dependent_log_re_quadratic_point (Q : CoupledQuantitativeControl G)
     _ ≤ _ := by nlinarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.free_exp_quadratic_taylor_point
-#print axioms Hilbert16.Separation.dependent_derivative_budget_point
-#print axioms Hilbert16.Separation.band_scale_quadratic_point
-#print axioms Hilbert16.Separation.dependent_log_re_quadratic_point

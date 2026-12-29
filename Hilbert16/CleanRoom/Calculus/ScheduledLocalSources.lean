@@ -1,30 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledCappedContext
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionData
-import Hilbert16.CleanRoom.Calculus.ScheduledLabelWindow
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledSourceExtension
 import Hilbert16.CleanRoom.Calculus.ScheduledWordSources
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 /-! # Local native sources of the finite demands
 
 An earlier ordinary neighbourhood and an angular ceiling are fixed
@@ -34,7 +13,6 @@ on that calculation.
 Source: `03-separation.tex:91–112,142–147,191–205,1211–1255,1335–1354`;
 `04-calculus.tex:34–77,223–241,291–313,356–402,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -88,8 +66,5 @@ theorem ListRule.extendedLocalSources (rule : ListRule V Y G Z g) (S : PreparedL
   obtain ⟨ctx, frame, rate, carried, domains, records⟩ := make cap positive low
   exact ⟨ctx, frame, rate, carried, domains, fun area sub =>
     rule.extendedSourcesAt S place e x used old inside shape shapes (records area sub)⟩
-
-#print axioms ReserveDraft.PreparedListAnswers.localSources
-#print axioms ListRule.extendedLocalSources
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Reindexing the retained children of the lead by their charges -/
 
 noncomputable section

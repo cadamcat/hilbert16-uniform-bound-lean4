@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.FramePolynomial.ResponseWindows
 /-! # The initial cut of a response on a numerical rate window -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,8 +87,5 @@ theorem FlagPacketResponse.workingAnchor_le_of_domain (O : FlagPacketResponse A 
   rw [Complex.ofReal_re, (A.test i).geometry.common_start, (A.test i).geometry_backstep] at start
   dsimp [u] at start
   linarith
-
-#print axioms ResponseAtTargets.numerical_seed_window
-#print axioms FlagPacketResponse.workingAnchor_le_of_domain
 
 end Hilbert16.CleanRoom

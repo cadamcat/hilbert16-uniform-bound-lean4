@@ -1,53 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
 import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.FrameMaps.FiniteMapDomainPreparation
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.FinitePayloadLibraryData
-import Hilbert16.FramePolynomial.LiteralLibraryRecipes
-import Hilbert16.FramePolynomial.PayloadCommonProduction
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadPacketOfData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
-import Hilbert16.RawPackets.AtomicFramePacketConstruction
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicResidualPacketLibraries
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.AtomicResidualPacketData
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameLiteralPolynomial
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FramePolynomialConstruction
 /-! # Real residual compilation from one retained payload library
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:245–313,407–429;
 11-counting.tex:838–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.LocalElimination
@@ -189,35 +152,6 @@ theorem atomicResidualRawCompilation_of_packetLibrary (D : TerminalFrameAtomicPa
   rw [(built j).property]
   exact ⟨rfl, HEq.rfl, HEq.rfl, heq_of_eq (hregime j)⟩
 
-/-- Construct the actual atomic datum once and compile the real residuals
-from its complete library, retaining the original construction throughout.
-Source: 03-separation.tex:91–112; 04-calculus.tex:245–313,407–429;
-11-counting.tex:838–879. -/
-theorem atomicResidualRawCompilation_exists (H : AtomicFrameChart A)
-    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
-      PrimitiveLibraryConcretePlanSources (T.call j).primitive.library)
-    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
-    ∃ D : TerminalFrameAtomicPacketData A,
-      AtomicFramePacketConstruction H D ∧ AtomicResidualRawCompilation D := by
-  obtain ⟨D, construction⟩ := atomicFramePackets_with_construction_exists H sourceLibraries hlarge
-  exact ⟨D, construction, atomicResidualRawCompilation_of_packetLibrary D
-    (atomicResidualPacketLibrary_exists H D construction)⟩
-
-/-- Compile the residuals on the context selected with the forward free room. -/
-theorem atomicResidualRawCompilation_with_forward_exists (H : AtomicFrameChart A)
-    (parentRoom : H.roomFree = H.coordinates.freeDomain)
-    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
-    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
-      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
-    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
-    ∃ D : TerminalFrameAtomicPacketData A,
-      RootForwardFreeRoom D.context.core ∧
-      AtomicFramePacketConstruction H D ∧ AtomicResidualRawCompilation D := by
-  obtain ⟨D, forward, construction⟩ :=
-    atomicFramePackets_with_forward_construction_exists H parentRoom parentForward sourceLibraries hlarge
-  exact ⟨D, forward, construction, atomicResidualRawCompilation_of_packetLibrary D
-    (atomicResidualPacketLibrary_exists H D construction)⟩
-
 /-- Compile the residuals on the context that provides the registered anchors
 and availability growth. The construction and its receipt refer to the same
 chart and the same datum installed in the atomic packets.
@@ -237,8 +171,5 @@ theorem atomicResidualRawCompilation_with_registeredForward_exists (H : AtomicFr
       sourceLibraries hlarge
   exact ⟨D, forward, atomicResidualRawCompilation_of_packetLibrary D
     (atomicResidualPacketLibrary_exists H D ⟨X, construction⟩), X, registered, construction⟩
-
-#print axioms atomicResidualRawCompilation_with_forward_exists
-#print axioms atomicResidualRawCompilation_with_registeredForward_exists
 
 end Hilbert16.RawPackets

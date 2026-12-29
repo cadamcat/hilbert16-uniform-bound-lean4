@@ -1,41 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReply
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledFloors
 import Hilbert16.CleanRoom.Calculus.ScheduledTrackedWindows
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.Tools.JointLawReplyDemandParts
 /-! # The initial inventory of an analytic append
 
 Close the output request and fix the probes for its Taylor words.
@@ -45,7 +15,6 @@ retained angle is selected.
 Source: `03-separation.tex:91–112,142–172,191–205`,
 `04-calculus.tex:34–77,407–432,494–537,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -177,9 +146,6 @@ theorem scheduledAnalyticInitialSelection (floors : S.UniformFloors)
       fixed.normalizations, model.jetOrder, model.taylorOrder, model.angularBufferPowers,
       model.safeIntervalLength, model.collarWindowConstant, model.ordinary, fixed.ordinaryDomainRequirements⟩
 
-#print axioms initialItems_later
-#print axioms scheduledAnalyticInitialSelection
-
 variable (free : rm.free = C.freeDomain)
   (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (input e)).core = T.core e)
   (ordinary : C.ordinaryDomain ⊆ rm.ordinary)
@@ -189,27 +155,5 @@ variable (free : rm.free = C.freeDomain)
 
 local notation "dataAt" => scheduledAnalyticData c₀ input H rm free (settled) place
   isContext isInput ordinary marks backgrounds positive
-
-set_option maxHeartbeats 2600000 in
-theorem scheduledAnalyticInitial (floors : S.UniformFloors)
-    (windows : AnalyticWindows c₀ input H rm V G) (R : PacketRequest m n k b) :
-    ∃ (cls : ScheduledInitialClass (dataAt) R) (r : ℝ) (pos : 0 < r),
-      cls.SelectsWhen False (fun a => (dataAt).FullFloor a univ r pos) := by
-  obtain ⟨ceiling, room, bound, model, credit, r, cap, opened, centre, nonneg, r0, serve⟩ :=
-    scheduledAnalyticInitialSelection c₀ input H rm S shape place floors windows.tracked R
-  let cls : ScheduledInitialClass (dataAt) R :=
-    ⟨ceiling, cap, room, opened, centre, bound, model, credit, nonneg, by
-      intro Q same under
-      obtain ⟨a, W, on, common, advance, joins, wide, jet, taylor, fixed, reserve, _⟩ := serve Q same under
-      exact ⟨a, W, on, common, advance, joins, wide, jet, taylor, fixed, reserve⟩⟩
-  refine ⟨cls, min r 1 / 2, half_pos (lt_min r0 one_pos), ?_⟩
-  intro Q same under
-  obtain ⟨a, W, on, common, advance, joins, wide, jet, taylor, fixed, reserve, floor, _⟩ := serve Q same under
-  refine ⟨a, W, on, common, advance, joins, wide, jet, taylor, fixed, reserve, fun _ => ?_⟩
-  subst r
-  exact scheduledAnalyticData_floor c₀ input H rm free (settled) place isContext isInput ordinary
-    marks backgrounds positive a univ
-
-#print axioms scheduledAnalyticInitial
 
 end Hilbert16.CleanRoom.PositiveAnalytic

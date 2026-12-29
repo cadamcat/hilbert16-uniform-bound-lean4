@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphLogPhase
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.GoodSlope
-import Hilbert16.PackageProofs.WeightedMaximum.BandAngles
+import Hilbert16.CleanRoom.Calculus.Targets
 /-! # A common good-contour slope bound from the actual graph bounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -118,7 +110,5 @@ theorem exists_graphGoodSlope (B : DifferentiatedPacketBounds A E)
       apply Real.exp_le_exp.mpr
       have log := (le_abs_self (Real.log M)).trans (le_mul_of_one_le_right (abs_nonneg _) xone)
       nlinarith only [log, xone]
-
-#print axioms exists_graphGoodSlope
 
 end Hilbert16.CleanRoom

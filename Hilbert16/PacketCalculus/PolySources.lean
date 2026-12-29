@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
+import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedSources
 import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.BandFormulaEvaluation
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.MonomialFormula
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.PreparedEvaluation
 /-!
 # Supported sources of the polynomial packet inherited from its base
 
@@ -159,7 +138,6 @@ theorem polyOutNormalization_jet_eq_base (A : PacketTuple C s)
   rw [hM_jet word, hN_jet word]
   exact hjet_eq
 
-
 /-- The same cutoff or join mechanism, read in the polynomial core. -/
 def polyOutMechanism (A : PacketTuple C s)
     (evalMap : ∀ i, LooseEvaluationMap C (A.core i)) (p : PacketPolynomial s) {j : Fin m} :
@@ -284,26 +262,6 @@ def polyOutDecompositionOfBase (A : PacketTuple C s)
     exact S.exact_sum z ⟨⟨T.ownerRegion_weaken_subset (polyOverlay_refines_right A evalMap p hRQ) sign j .band hz.1.1,
       hz.1.2.1, hready _ hz.1.2.2⟩, huse z hz.2⟩
   root_count := S.root_count
-
-theorem polyOutDecompositionOfBase_count (A : PacketTuple C s)
-    (evalMap : ∀ i, LooseEvaluationMap C (A.core i)) (p : PacketPolynomial s)
-    {R Q : PacketRequest m n k b}
-    (hRQ : (polyPrepReq A evalMap p R).Refines Q)
-    {T : PacketTest F n b Q} (E : PacketEvaluation C T) {sign : Bool} {j : Fin m}
-    {a : PacketAtom (polyOrdinaryTerminalCore A p)} {a₀ : PacketAtom C}
-    {word : List (ComplexDerivativeSlot (n + k))} {direction : DefectDirection (n + k)}
-    {H H' : RateThreshold m} (hready : ∀ u, H'.Ready T.path u → H.Ready T.path u)
-    (hdomain : a₀.domain E ⊆ a.domain (polyEvalOfBase A evalMap p hRQ E))
-    (huse : ∀ z, (T.weaken (polyOverlay_refines_right A evalMap p hRQ)).SourceDemandAt a z →
-      T.SourceDemandAt a₀ z)
-    (hdefect : liftedDefect (a.evaluation (polyEvalOfBase A evalMap p
-      hRQ E)) word direction = liftedDefect (a₀.evaluation E) word direction)
-    (S : SourceDecomposition E sign j a₀ word direction H) :
-    (polyOutDecompositionOfBase A evalMap p hRQ E hready hdomain huse hdefect S).count =
-      S.count := rfl
-
-#print axioms polyOutSourceOfBase
-#print axioms polyOutDecompositionOfBase
 
 /-- A requested non-raw polynomial atom is the same requested base atom. -/
 theorem polyOutRequested_background (A : PacketTuple C s)
@@ -525,8 +483,6 @@ def polyOutOutputSources (B_base : DifferentiatedPacketBounds A_base E_base)
       (polyOutRequested_not_cutoff A evalMap p ha).elim
 
 end Output
-
-#print axioms polyOutOutputSources
 
 section OutputLosses
 
@@ -776,7 +732,5 @@ theorem PolyRawLoss.at_source {κ κ' : ℝ}
   linarith
 
 end RawLoss
-
-#print axioms polyOutTermLosses_ofBase
 
 end Hilbert16.PacketCalculus

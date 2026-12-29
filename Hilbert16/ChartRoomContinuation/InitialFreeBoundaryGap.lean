@@ -1,16 +1,11 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ChartRoomContinuation.InitialBoundaryChainBounds
+import Hilbert16.FlagPaths.RealPaths
 import Hilbert16.ChartRoomContinuation.InitialBoundaryLevelBounds
 import Hilbert16.ChartRoomContinuation.InitialExceptionalLogGap
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
 /-! # The free-to-dependent boundary gap -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -162,8 +157,5 @@ theorem initialPath_boundary_gap_exists
     rw [FreePath.enteringExceptional, dite_eq_left positive, pred, FreePath.exceptional, uncapped]
     simpa only [show (1 : ℝ) + 1 = 2 by norm_num] using
       initialExceptional_log_gap gapPositive.le nextOne xPositive.le (by norm_num) clock contribution
-
-#print axioms initialBoundary_referenceLog_formula
-#print axioms initialPath_boundary_gap_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

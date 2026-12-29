@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.LayerRoomConcretePlanSources
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.PrimitiveLibrarySourceRetention
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-! # Finite-ratio segment kernels with concrete plan sources
 
 The normalized one-rate field chooses its numerical room first. The
@@ -22,7 +8,6 @@ its projection. Source: 10-terminal.tex:521–555,973–1029;
 07-regular.tex:68–183; 04-calculus.tex:95–158; 11-counting.tex:724–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.TerminalAnnuli
@@ -69,11 +54,5 @@ theorem segmentKernel_with_forwardPlanSources (R : SegmentFieldRoom S reference 
       exact hpB
   obtain ⟨L, hL, _⟩ := hlib _ Q.kernel (Q.certificate hQpos) hcompatible
   exact ⟨⟨Q, hQpos, L.library, hL.concretePlans.cohortSources⟩, hL⟩
-
-theorem segmentKernel_with_concretePlanSources (R : SegmentFieldRoom S reference χ η δ M) :
-    ∃ Q : SegmentKernel R, PrimitiveLibraryConcretePlanSources Q.library :=
-  (segmentKernel_with_forwardPlanSources R).imp fun _ h => h.concretePlans
-
-#print axioms segmentKernel_with_forwardPlanSources
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

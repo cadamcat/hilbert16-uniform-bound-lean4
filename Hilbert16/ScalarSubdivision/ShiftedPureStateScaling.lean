@@ -1,15 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.PureScaleCalculus
 import Hilbert16.ScalarSubdivision.PureStateScaling
-import Hilbert16.ScalarSubdivision.StateScaling
+import Hilbert16.ScalarSubdivision.ClockChangeAfterScaling
 /-! # Pure state scales in a shifted positive Euler clock -/
 
 noncomputable section
@@ -99,40 +90,5 @@ def shiftedPureStatePiece (C c : Space a → ℝ) {σ : ℝ} (hσ : σ = 1 ∨ �
   let D := shiftedPureStateScalingDomain C c hσ γ E hC hne
   clockChangePiece (stateScalingPiece P (shiftedPureScale C c σ γ) D) c hσ
     (clockChangeDomain_afterStateScaling _ D c σ E Subset.rfl)
-
-theorem shiftedPureStatePiece_coordinate (C c : Space a → ℝ) {σ : ℝ}
-    (hσ : σ = 1 ∨ σ = -1) (γ : ℚ) (E : ClockChangeDomain P c σ)
-    (hC : GloballySubanalyticOn E.region (fun x => C (fun j => x (Fin.castAdd 2 j))))
-    (hne : ∀ x ∈ E.region, C (fun j => x (Fin.castAdd 2 j)) ≠ 0) (x : Space (a + 2)) :
-    let Q := shiftedPureStatePiece C c hσ γ E hC hne
-    Q.coordinate x =
-      (σ * ((P.coordinate x).1 - c (fun j => x (Fin.castAdd 2 j))),
-        (P.coordinate x).2 /
-          (C (fun j => x (Fin.castAdd 2 j)) * Real.rpow (Q.coordinate x).1 (γ : ℝ))) := rfl
-
-theorem shiftedPureStatePiece_scalar_actual (C c : Space a → ℝ) {σ : ℝ}
-    (hσ : σ = 1 ∨ σ = -1) (γ : ℚ) (E : ClockChangeDomain P c σ)
-    (hC : GloballySubanalyticOn E.region (fun x => C (fun j => x (Fin.castAdd 2 j))))
-    (hne : ∀ x ∈ E.region, C (fun j => x (Fin.castAdd 2 j)) ≠ 0)
-    {x : Space (a + 2)} (hx : x ∈ E.region) :
-    let p := fun j : Fin a => x (Fin.castAdd 2 j)
-    let τ := (P.coordinate x).1
-    let Q := shiftedPureStatePiece C c hσ γ E hC hne
-    Q.scalar p (Q.coordinate x) =
-      ((τ - c p) / τ) * P.scalar p (P.coordinate x) /
-        (C p * Real.rpow (Q.coordinate x).1 (γ : ℝ)) - (γ : ℝ) * (Q.coordinate x).2 := by
-  let D := shiftedPureStateScalingDomain C c hσ γ E hC hne
-  have h := clockChange_afterStateScaling_scalar (shiftedPureScale C c σ γ) D c hσ E Subset.rfl hx
-  dsimp only at h
-  rw [shiftedPureScale_logarithmic_derivative C c σ γ _ (hne x hx) (E.positive_clock x hx)] at h
-  exact h
-
-#print axioms shiftedPureScale_analytic
-#print axioms shiftedPureScale_logarithmic_derivative
-#print axioms shiftedPureScale_slope_ratio
-#print axioms shiftedPureStateScalingDomain
-#print axioms shiftedPureStatePiece
-#print axioms shiftedPureStatePiece_coordinate
-#print axioms shiftedPureStatePiece_scalar_actual
 
 end Hilbert16.ScalarSubdivision

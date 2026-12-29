@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
-import Hilbert16.PackageProofs.SourceRatios.FringeComparisons
 import Hilbert16.PackageProofs.SourceRatios.InnerSourceCosines
 /-!
 # Later cosines and relative rate gaps

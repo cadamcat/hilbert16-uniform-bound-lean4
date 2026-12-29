@@ -1,35 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.InnerBox
-import Hilbert16.MixedLayers.Charge.Pending.TerminalCoefficient
-import Hilbert16.MixedLayers.Charge.Pending.TerminalLeafBall
 import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.Raw
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
+import Hilbert16.MixedLayers.Charge.Pending.TerminalCoefficient
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 /-! # Requested jets of the terminal raws of a charge chart -/
 
 noncomputable section
@@ -237,20 +211,5 @@ theorem MixedChargeChart.terminal_requested_rawJet_bound (X : MixedChargeChart G
   have hle : Kc (sign, α) ≤ ∑ t ∈ requestedMainLabels W, Kc t :=
     Finset.single_le_sum (f := Kc) (fun t _ => hKc0 t) hm'
   exact (hKc (sign, α) hm' hl wd (hN wd hwd) r x hx hxΩ).trans hle
-
-/-- The terminal jet bound applied to the listed labels of the plan. -/
-theorem MixedChargeChart.terminal_rawJet_bound (X : MixedChargeChart G c₀ word A)
-    (array : PairedArray m n b) (harray : array = X.array) (R : PacketRequest m n k b) :
-    ∃ Kt : ℝ, 0 ≤ Kt ∧ ∀ sign (α : PacketLabel m), α.1 = Fin.last m →
-      (sign, α) ∈ (X.plan array R).working.labels →
-      ∀ wd ∈ (X.plan array R).working.derivatives,
-      ∀ (r : ((X.jet array).raw sign α).Representative) (x : ComplexSpace (n + k)),
-        x ∈ ((X.jet array).raw sign α).domain r →
-        complexOrdinaryPart x ∈ (X.plan array R).working.ordinary.larger →
-        ‖complexIndependentJet wd (((X.jet array).raw sign α).value r) x‖ ≤ Kt := by
-  obtain ⟨K, nonnegative, bound⟩ := X.terminal_requested_rawJet_bound array harray R
-  exact ⟨K, nonnegative, fun sign label terminal listed => bound sign label terminal (Or.inl listed)⟩
-
-#print axioms MixedChargeChart.terminal_requested_rawJet_bound
 
 end Hilbert16.MixedLayers

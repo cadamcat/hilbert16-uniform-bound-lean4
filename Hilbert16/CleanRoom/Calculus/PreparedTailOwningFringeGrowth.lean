@@ -1,20 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
+import Hilbert16.ExponentialMonomial.ExpLinear
 import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolGrowth
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.ExpLinear
 /-! # Growth of a selected tail jet on its owning fringe -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,7 +59,5 @@ theorem tail_germJet_bound_on_owning_fringe (X : TailBoundsOn S V A E B L)
   rw [(L i).lift sign j α] at germ
   rw [← germ]
   exact Hilbert16.ExponentialMonomial.norm_le_exp_of_logPlusNorm estimate
-
-#print axioms tail_germJet_bound_on_owning_fringe
 
 end Hilbert16.CleanRoom

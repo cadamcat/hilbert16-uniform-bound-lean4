@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Projections retaining ordinary and scale coordinates -/
 
 noncomputable section

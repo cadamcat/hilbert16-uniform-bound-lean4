@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.AnalyticStepAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.LatePrefixFinite
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
 import Hilbert16.OneRateLayers.Pending.TruncationWeightSmooth
+import Hilbert16.OneRateLayers.Pending.LatePrefixFinite
+import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
 /-!
 # The prefix functions of a layer jet are real analytic
 -/
@@ -57,33 +37,6 @@ multi-indices `FlagPresentation.matches_finite` (Pending/MatchesFinite.lean), ho
 `layerPrefixValue_late_eq_sum` (Pending/LatePrefixFinite.lean, on the wide domain, which contains the prefix
 domain); then `ContDiffOn` of a finite sum of holomorphic functions (`AnalyticOnNhd.restrictScalars`,
 `AnalyticOnNhd.contDiffOn`). -/
-private theorem layerPrefixDomain_subset_domain (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (word : List (Fin a)) {A : PrimitiveFlagMap (.layer S C) D} (Y : LayerChartData A E) (j : ℕ) :
-    layerPrefixDomain X C word Y j ⊆ {x | complexOrdinaryPart x ∈ E.domain} := by
-  intro x hx
-  exact (layerPresentation X C word Y 0 0).ordinaryDomain_chart hx.1.1
-
-private theorem contDiffOn_layerBandWeight (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (word : List (Fin a)) (A : PrimitiveFlagMap (.layer S C) D) (E : FlagChartExtension D)
-    (j κ d : ℕ) :
-    ContDiffOn ℝ ⊤ (layerBandWeight X C word A E j κ d) {x | complexOrdinaryPart x ∈ E.domain} := by
-  by_cases hj : j ≤ layerInverseIndex A
-  · have heq : layerBandWeight X C word A E j κ d = fun x => (layerTruncationWeight X C word A E κ d x : ℂ) := by
-      funext x
-      simp [layerBandWeight, hj]
-    rw [heq]
-    exact contDiffOn_layerTruncationWeight X C word A E κ d
-  · have heq : layerBandWeight X C word A E j κ d = fun _ => 1 := by
-      funext x
-      simp [layerBandWeight, hj]
-    rw [heq]
-    exact contDiffOn_const
-
-private theorem contDiffOn_layerBandWeight_prefixDomain (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (word : List (Fin a)) {A : PrimitiveFlagMap (.layer S C) D} (Y : LayerChartData A E)
-    (j κ d : ℕ) :
-    ContDiffOn ℝ ⊤ (layerBandWeight X C word A E j κ d) (layerPrefixDomain X C word Y j) :=
-  (contDiffOn_layerBandWeight X C word A E j κ d).mono (layerPrefixDomain_subset_domain X C word Y j)
 
 /-- After the first index of the inverse leading clock the prefix functions of a layer jet are real analytic on their
 domain. Source: `07-regular.tex:459–509`. -/

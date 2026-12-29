@@ -1,37 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestField
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
-import Hilbert16.CleanRoom.Calculus.PreparedRouteChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRetest
 import Hilbert16.CleanRoom.Calculus.PreparedRouteRetestStart
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.FlagOperations
 /-! # The prepared root test with added passive ordinary inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -115,55 +85,5 @@ theorem preparedLeadingPassiveSaturation_eligible (O : OrdinaryFlag F n) (sat : 
 
 variable {T : Type} {b : Space n} {P : RealPacketField T F n b} {A : PacketRegimeWitness P.core}
   {C : RealFlagCoordinates F n b} {flag : T = FlagLift F} {e : Joint.Presented T C}
-
-/-- Test the selected leading passive coordinates at the primitive
-root. The chosen native test has its own prepared record and reads the
-prescribed passive samples on its exact root clock.
-Source: `04-calculus.tex:1107–1127`; `05-elimination.tex:256–262`. -/
-theorem prepared_root_test_with_leading_passive (prepared : Joint.PreparedEligible (P := P) (A := A) flag e)
-    (positive : P.Positive) (s : ℕ → ℕ) (grows : StrictMono s) (x : ℕ → Space q) (small : Tendsto x atTop (𝓝 0)) :
-    let O := packetOrdinaryFlag P.core A
-    let S := preparedLeadingPassiveSaturation O A.flag_saturated s grows x small
-    ∃ tested : Joint.PreparedTested (P := P) (A := A) flag e S (OrderIso.refl _).toOrderEmbedding,
-      ∀ a i, tested.regime.point a (Fin.castAdd k (Fin.castAdd n i)) = x (a + tested.offset) i := by
-  intro O S
-  obtain ⟨test⟩ := prepared S (OrderIso.refl _).toOrderEmbedding positive
-    (preparedLeadingPassiveSaturation_eligible O A.flag_saturated s grows x small)
-  refine ⟨test, fun a i => ?_⟩
-  rw [test.point_eq a]
-  let a' := a + test.offset
-  change Fin.append (Fin.append (x a') (O.ordinary (s a')))
-    (fun j : Fin k => O.sequence.scale (s a') (F.freeNode j)) (Fin.castAdd k (Fin.castAdd n i)) = x a' i
-  rw [Fin.append_left, Fin.append_left]
-
-#print axioms preparedLeadingPassiveSaturation_eligible
-#print axioms prepared_root_test_with_leading_passive
-
-/-- At the prepared passive root, the original finite calculation
-starts on its actual retained coordinates and its exact selected clock.
-Source: `04-calculus.tex:1107–1127`; `05-elimination.tex:256–262`. -/
-theorem prepared_retest_start_with_leading_passive
-    {source : RootCertificate P A} {later : LaterWordsFamily}
-    (prepared : Joint.PreparedEligible (P := P) (A := A) flag e)
-    (positive : P.Positive) (record : JointGrowth.Recorded P.core (fun _ : Fin 1 => P.core))
-    (ready : PreparedRawReady (@later m n k b) (fun _ : Fin 1 => P))
-    (s : ℕ → ℕ) (grows : StrictMono s) (x : ℕ → Space q) (small : Tendsto x atTop (𝓝 0)) :
-    let O := packetOrdinaryFlag P.core A
-    let S := preparedLeadingPassiveSaturation O A.flag_saturated s grows x small
-    let free := (OrderIso.refl (Fin k)).toOrderEmbedding
-    let eligible := preparedLeadingPassiveSaturation_eligible O A.flag_saturated s grows x small
-    let I := (PreparedChain.start (source := source) (Origin.initial positive record) rfl ready).endpoint
-    ∃ tested : Joint.PreparedTested (P := P) (A := A) flag e S free,
-      let J := (PreparedChain.startRetested (source := source) (.ofTest eligible tested)
-        (tested.ready (@later _ _ _ _))).endpoint
-      ∃ retain : PreparedRetention I J,
-        retain.Chronological tested.anchorMap.subsequence ∧
-          ∀ a i, J.anchors.point a (Fin.castAdd k (Fin.castAdd n i)) = x (a + tested.offset) i := by
-  intro O S free eligible I
-  obtain ⟨test, values⟩ := prepared_root_test_with_leading_passive prepared positive s grows x small
-  exact ⟨test, preparedSelectedRootRetention (source := source) positive record ready S free eligible test,
-    preparedSelectedRootRetention_chronological (source := source) positive record ready S free eligible test, values⟩
-
-#print axioms prepared_retest_start_with_leading_passive
 
 end Hilbert16.CleanRoom.Route

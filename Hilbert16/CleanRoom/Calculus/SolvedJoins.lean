@@ -1,40 +1,14 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.ChildIsolation.FiniteBudget
+import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
 import Hilbert16.CleanRoom.Calculus.FormulaGerms
 import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
 import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
 import Hilbert16.CleanRoom.Calculus.ServedTransitions
 import Hilbert16.CleanRoom.Calculus.SolvedBandBounds
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.FormalChildren
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The joins of the backgrounds of a solved member
 
 The zero child of a background of the solved core is the background of the next band, and all other children are positive. So a
@@ -42,7 +16,6 @@ transition of the background with a budget below the least positive child compar
 On the good collar the own scale is comparable to the join cost, as the join angles of a family in angular rooms are fixed.
 Source: `03-separation.tex:115–147,1074–1090`; `04-calculus.tex:141–158,280–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -172,12 +145,6 @@ theorem exists_positive_child_series : ∃ a₁ : ℝ, 0 < a₁ ∧ ∀ l sign (
   obtain ⟨κ, κ0, low⟩ := exists_positive_floor f pos
   exact ⟨κ, κ0, fun l sign j a ha lt => h (l, sign, j) a ha (lt.trans_le (low _))⟩
 
-/-- All children of the backgrounds of the solved core at the zero prefix, except the zero child, lie above one positive number.
-Source: `04-calculus.tex:141–158,245–285`. -/
-theorem exists_positive_child : ∃ a₁ : ℝ, 0 < a₁ ∧ ∀ l sign (j : Fin m) a, a ∈ ((solved).backgroundAtlas l).tree.children sign j 0 →
-    a < a₁ → a = 0 := by
-  exact exists_positive_child_series D path C clean hC inside marks
-
 /-- Two adjacent backgrounds of the solved core on the owning fringe, with their derivatives. Finitely many old items, and then for
 every number of derivatives finitely many demands at them, serve all points, at determinations where the solved functions have the germs
 of the evaluation. The kept old items and the demands come before the item domains of the solved core.
@@ -231,27 +198,5 @@ theorem exists_join_demands_lists (logs : ∀ sign j, C.logarithm sign j j = S.c
   rw [← value, ← zero_remainder_jet V hz (E.background sign j l) (E.backgroundRaw l sign (PacketLabel.child j 0 0)) hz.1 (childDomain hz)
     rfl rfl (lifted_representative (E.logarithm sign j j) hz.1) w]
   exact small
-
-/-- Two adjacent backgrounds of the solved core on the owning fringe, with their derivatives. Finitely many old items, and then for
-every number of derivatives finitely many demands at them, serve all points, at determinations where the solved functions have the germs
-of the evaluation. Source: `03-separation.tex:115–147`;
-`04-calculus.tex:46–77,141–158,280–306`. -/
-theorem exists_join_demands (logs : ∀ sign j, C.logarithm sign j j = S.context.logarithm sign j j) {gain c : ℝ} (gain0 : 0 < gain)
-    (c0 : 0 < c) (low : ∀ sign (j : Fin m), ∀ g ∈ closureValues (fullOwningSeeds P sign j), gain ≤ g) :
-    ∃ (β : ℝ) (kept : Finset (OldItem m q)), 0 < β ∧ ∀ N : ℕ, ∃ X : Finset (Demand m n k q), (∀ d ∈ X, d.Within kept) ∧
-      ∀ (W : PacketRequest m n k b) (T : PacketTest F n b W) (E : PacketEvaluation solved T) l sign (j : Fin m) (h : j.val + 1 < m) (z : ℂ),
-        z ∈ (T.geometry.room sign j).fringe →
-        ∀ L L' : G.Lift, GermsServed solved sign j (E.lift sign j) (nextLift E sign j) L L' (T.input z) →
-        ServedPoint (contextSymbols S) (C.backgroundAtlas l) true gain c X sign j L L' (T.input z) →
-        ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ N →
-          ‖(E.background sign j l).jet w z - (E.background sign ⟨j.val + 1, h⟩ l).jet w z‖ ≤
-            Real.exp (-β * ((T.geometry.determination sign j).scale j z).re) := by
-  obtain ⟨β, kept, β0, stage⟩ := exists_join_demands_lists D path C clean hC inside marks tag direction logs gain0 c0 low
-  exact ⟨β, kept, β0, fun N => by obtain ⟨X, within, h⟩ := stage N; exact ⟨X, within, h lists⟩⟩
-
-#print axioms Hilbert16.CleanRoom.ScaleLoss.exists_collar_cost
-#print axioms zero_remainder_jet
-#print axioms exists_join_demands
-#print axioms exists_join_demands_lists
 
 end Hilbert16.CleanRoom.Series

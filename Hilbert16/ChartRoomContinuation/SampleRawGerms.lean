@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.Blueprint.FlagCalculus.RetargetedSourceEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
 /-! # Local raw and cutoff germs at a retained sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -121,7 +112,5 @@ theorem packetSample_extendRawAndCutoffs
     let s' : RepresentativeAt (Core.cutoff c) (Ev.cutoff c).lift (old.input z) :=
       ⟨s.representative, input.symm ▸ s.contains, s.same_lift⟩
     exact RepresentativeAt.same_germ r' s'
-
-#print axioms packetSample_extendRawAndCutoffs
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

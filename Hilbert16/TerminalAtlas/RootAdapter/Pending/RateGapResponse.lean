@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Forward replies with numerical rate and gap thresholds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,7 +80,5 @@ theorem response_serves_rate_gap_family
   obtain ⟨far,common,served⟩ :=
     response_at_rate_gap_targets_RateGapResponse response (inherited response.threshold_expressions) bounds
   exact ⟨far,common,served,response_source_losses_of_rate_gap_family_RateGapResponse response family⟩
-
-#print axioms response_serves_rate_gap_family
 
 end Hilbert16.CleanRoom

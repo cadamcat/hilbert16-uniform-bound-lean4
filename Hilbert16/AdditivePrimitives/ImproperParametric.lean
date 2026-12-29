@@ -1,12 +1,9 @@
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Hilbert16.Blueprint.Controls
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.AdditivePrimitives.JetCauchy
-import Hilbert16.AdditivePrimitives.ParametricContinuity
 import Hilbert16.AdditivePrimitives.ParametricJets
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
+import Hilbert16.AdditivePrimitives.ParametricContinuity
 /-!
 # Parametric integrals to infinity
 

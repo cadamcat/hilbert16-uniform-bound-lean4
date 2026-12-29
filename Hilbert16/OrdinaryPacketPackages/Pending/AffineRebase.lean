@@ -1,34 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RequirementMapMono
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Availability
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
+import Hilbert16.OrdinaryPacketPackages.Affine.Availability
 import Hilbert16.OrdinaryPacketPackages.Passive.Profile.RebaseDomainsClause
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineRebaseBaseItemFit
 import Hilbert16.OrdinaryPacketPackages.Pending.AffineRebaseItemFit
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.Retest.FormalArray
 /-! # Same-path rebase of the affinely transported core -/
 
 noncomputable section
@@ -606,19 +583,5 @@ theorem pull_datum_rebase_with_domains (P : AffineDatumSource Tag F n b)
         eq_of_heq (pullSelectedFamily_test_heq b c L P S₀ S hhist i)
       rw [← hT]
       exact hDomains₂ i sign j hz
-
-/-- Specialize the transported rebase with domains to a real packet field. -/
-theorem pull_rebase_with_domains (P : RealPacketField Tag F n b)
-    (domains : Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-      P.data.uniform_forward_anchors) :
-    CertifiedRebaseDomainsClause (pullAvailability b c L P P.data.availability)
-      P.data.uniform_forward_anchors.rateConstant (fun Lr => pulledGrowth c L Lr
-        (P.data.uniform_forward_anchors.growthBound (pushRequest b c L Lr)))
-      (P.data.uniform_forward_anchors.TransportCertificate
-        (V' := pullAvailability b c L P P.data.availability) id
-        P.data.uniform_forward_anchors.rateConstant (fun Lr => pulledGrowth c L Lr
-        (P.data.uniform_forward_anchors.growthBound (pushRequest b c L Lr)))) :=
-  pull_datum_rebase_with_domains b c L (AffineDatumSource.ofReal P) domains
-
 
 end Hilbert16.OrdinaryPacketPackages

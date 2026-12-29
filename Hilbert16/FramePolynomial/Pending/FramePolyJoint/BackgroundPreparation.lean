@@ -2,28 +2,10 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.SourceMargins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.SourceGapMargin
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.BackgroundLeaves
-import Hilbert16.FramePolynomial.BackgroundRooms
 import Hilbert16.FramePolynomial.Pending.BackgroundFittedRoomCompact
-import Hilbert16.FramePolynomial.Pending.BackgroundFittedRoomContained
+import Hilbert16.FramePolynomial.Atom
+import Hilbert16.Blueprint.Pending.SourceGapMargin
 import Hilbert16.OneRateLayers.InitialPlanUses
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-!
 # Fixed background children, positive margins and ordinary coefficient rooms
 
@@ -94,26 +76,6 @@ theorem frameBackgroundSourceRequest_refines : R.Refines (frameBackgroundSourceR
   refine ⟨hl, hd, hj, hu, hw, he, ht, hn, hjo, hto, hb, hroom.1, hroom.2.1, ?_⟩
   intro U hU
   exact List.mem_append_left _ (List.mem_append_left _ (hr U hU))
-
-/-- Background preparation retains all three join controls verbatim. -/
-theorem frameBackgroundSourceRequest_controls :
-    (frameBackgroundSourceRequest C R).retainedJoins = R.retainedJoins ∧
-    (frameBackgroundSourceRequest C R).maximumJoinEpsilon = R.maximumJoinEpsilon ∧
-    (frameBackgroundSourceRequest C R).normalizations = R.normalizations := ⟨rfl, rfl, rfl⟩
-
-/-- The prepared labels, domains, transitions and words depend only on the original shape. -/
-theorem frameBackgroundSourceRequest_sameShape
-    {R' : PacketRequest m n k b} (h : R.SameGrowthShape R') :
-    (frameBackgroundSourceRequest C R).SameGrowthShape (frameBackgroundSourceRequest C R') := by
-  cases R
-  cases R'
-  rcases h with ⟨hlabels, huses, htrans, hwords⟩
-  dsimp only at hlabels huses htrans hwords
-  cases hlabels
-  cases huses
-  cases htrans
-  cases hwords
-  exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- The ordinary range lies in one compact set inside every required terminal coefficient domain. -/
 theorem frameBackgroundSourceRequest_terminal_compact :
@@ -186,7 +148,5 @@ theorem framePolynomialSource_heldItems (A : PacketTuple C s) (p : PacketPolynom
   have background := buildInitialSourcePlan_heldItemsCovered C source
   exact ⟨background.labels, background.uses, background.normalizations,
     background.transitions, background.earlierTransitions⟩
-
-#print axioms framePolynomialSource_heldItems
 
 end Hilbert16.FramePolynomial

@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteFlagComposition
 import Hilbert16.CleanRoom.Calculus.PreparedRouteNestedRootArrays
 import Hilbert16.CleanRoom.Calculus.PreparedRouteRetestStart
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Terminal arrays of two nested tests of a scalar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -79,7 +66,5 @@ theorem prepared_nested_terminal_germs
       rintro ⟨μ, h⟩
       exact outside ⟨raiseExponent S.oldNode μ, (exponent μ).trans h⟩
     exact readNew.2 sign ν notRoot
-
-#print axioms prepared_nested_terminal_germs
 
 end Hilbert16.CleanRoom.Route

@@ -1,17 +1,5 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.LiftedRoom
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.Retest.PrefixSupport
 /-! # Lifted sources for completed raw Taylor coefficient formulas -/
 
 noncomputable section
@@ -84,33 +72,6 @@ def completedRawTaylorSourceAt (H : RegularOperation A B) (sign : Bool)
   change x ∈ baseRep.room H.domain
   rw [baseRep.room_eq H.domain H.domain_open]
   exact ⟨mem_iInter.mpr (fun i => (base i).contains), harg⟩
-
-/-- The selected representative evaluates precisely the finite colored
-Taylor formula on the supplied actual input samples. -/
-theorem completedRawTaylorSourceAt_value (H : RegularOperation A B) (sign : Bool)
-    (d : Fin (m + 1)) (μ : Space d.val) (lift : Tag) (x : ComplexSpace (n + k))
-    (base : ∀ i, RepresentativeAt ((A.core i).raw sign ⟨d, 0⟩) lift x)
-    (factor : ∀ (p : CompletedPrefixTaylorIndex A sign d μ) (q : Fin p.1.val.length),
-      RepresentativeAt ((A.core (p.2.val q)).raw sign
-        ⟨d, exponentCoordinates d.val (p.1.val.get q)⟩) lift x)
-    (harg : (fun i => (base i).value) ∈ H.domain) :
-    (completedRawTaylorSourceAt H sign d μ lift x base factor harg).value =
-      ∑ p : CompletedPrefixTaylorIndex A sign d μ,
-        (1 / (p.1.val.length.factorial : ℂ)) *
-          analyticCoordinateJet (List.ofFn p.2.val) H.value (fun i => (base i).value) *
-          ∏ q : Fin p.1.val.length, (factor p q).value := rfl
-
-/-- Every admitted source sample exposes the actual zero-prefix input
-tuple, at the same determination, inside the operation's domain. -/
-theorem completedRawTaylorSource_argument (H : RegularOperation A B) (sign : Bool)
-    (d : Fin (m + 1)) (μ : Space d.val)
-    (R : (completedRawTaylorSource H sign d μ).Representative) (x : ComplexSpace (n + k))
-    (hx : x ∈ (completedRawTaylorSource H sign d μ).domain R) :
-    ∃ base : ∀ i, RepresentativeAt ((A.core i).raw sign ⟨d, 0⟩)
-        ((completedRawTaylorSource H sign d μ).tag R) x,
-      (fun i => (base i).value) ∈ H.domain := by
-  have h := interior_subset ((R.mem_domain H.domain x).mp hx).1
-  exact ⟨fun i => ⟨R.base.input i, mem_iInter.mp h.1 i, R.base.same_lift i⟩, h.2⟩
 
 /-- Outside the completed positive raw semigroup the colored word fiber is
 empty, so the fixed finite Taylor function is literally zero. -/

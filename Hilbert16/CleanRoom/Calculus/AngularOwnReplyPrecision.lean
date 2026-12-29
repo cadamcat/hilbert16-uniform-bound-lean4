@@ -1,34 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SelectedAnswerPrecision
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 /-! # The rates of an independent member and the old occurrences
 
 An independent member supplies its own measured bounds at the
@@ -37,7 +12,6 @@ when they read fewer demands at the same family and controls.
 Source: 03-separation.tex:91–112,132–205; 04-calculus.tex:42–77,223–241,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -46,37 +20,6 @@ open Set Hilbert16.Blueprint Hilbert16.FramePolynomial Hilbert16.OrdinaryPacketP
 
 variable {Tag : Type} {m n k v : ℕ} {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
   {ι : Type} {V : ServedChart C} {Z : FrameAtom C} {g : PacketRequest m n k b → ℝ}
-
-/-- The independent member's usual reply with lower bounds on both rates. -/
-def OwnPlans.ReplyAtPrecision (own : OwnPlans V Z g) (O J : PacketRequest m n k b)
-    (source join : ℝ) : Prop :=
-  ∀ (closed : ClosedDemands Z.core J),
-    (∃ R₀, J = (own.plan R₀).lowerAngles O.maximumJoinEpsilon O.maximumJoinEpsilon_positive) →
-    LaterRequestExtension J (O.withItems J) → FitsAll Z.core O.ordinary J → closure O.ordinary.larger ⊆ own.box →
-    ∀ {u : ℕ} {ι : Type} (A : ControlledPacketTests F b O ι), A.InAngularRooms → V.carrier.Carries A →
-    CommonFar A A.threshold →
-    ∀ seed : ∀ (e : Fin (u + 1)) i, PacketFlagEvaluation Z.core ((A.withItems J).test i),
-      (∀ e e' i, (seed e i).lift = (seed e' i).lift) →
-    ∃ (E : ∀ i, PacketEvaluation Z.core ((A.withItems J).test i))
-      (D : DifferentiatedPacketBounds (A.withItems J) E),
-      source ≤ D.sourcePrecision ∧ join ≤ D.joinPrecision ∧
-      (∀ e i, (E i).lift = (seed e i).lift) ∧
-      (∀ e i c word z, z ∈ (E i).cutoffDomain c → z ∈ (seed e i).cutoffDomain c →
-        ((E i).cutoff c).jet word z = ((seed e i).cutoff c).jet word z) ∧
-      (∀ t ht, (D.transition t ht).truncation = (closed.cuts (O := O)).truncation t ht) ∧
-      (∀ l sign j t ht matchAt, (D.background_transition l sign j t ht matchAt).truncation =
-        (closed.cuts (O := O)).backgroundTruncation l sign j t ht matchAt) ∧
-      (∀ Q, Q.Refines (O.withItems J) → PacketLabelGrowth (A.withItems J) E Q (g Q)) ∧
-      (∀ d ∈ D.threshold.comparisons, ∃ t ∈ A.threshold.comparisons, d.1 = t.1) ∧
-      (∀ src : PacketSourceIndex D.toUniformPacketBounds, src.term.mechanism.joinIndex = none) ∧
-      NumericalChartFrameCrossControl (A.withItems J) D ∧
-      ∀ i u, (A.test i).geometry.commonStart < u → D.threshold.Ready (A.test i).path u →
-        SafeColumn (E i) D.threshold D.constant u
-
-/-- An independent member can choose its two positive rates on its fitted plan. -/
-def OwnPlans.PreciseReplies (own : OwnPlans V Z g) : Prop :=
-  ∀ O J : PacketRequest m n k b, (∃ R₀, J = (own.plan R₀).lowerAngles O.maximumJoinEpsilon O.maximumJoinEpsilon_positive) →
-    ∃ source join : ℝ, 0 < source ∧ 0 < join ∧ own.ReplyAtPrecision O J source join
 
 /-- Assemble the exact list reply with the rates of its chosen members. -/
 theorem replyOfMembersWithin_with_precision {N : ℕ} {W : ListRequest m n k (N + 1) b} {A : ControlledPacketTests F b W.controls ι}
@@ -113,30 +56,6 @@ theorem replyOfMembersWithin_with_precision {N : ℕ} {W : ListRequest m n k (N 
   refine (M e).column i u fun p => grows p i u after before ?_
   rw [lifts 0 e i]
   exact good
-
-theorem replyOfMembers_with_precision {N : ℕ} {W : ListRequest m n k (N + 1) b} {A : ControlledPacketTests F b W.controls ι}
-    {L : Fin (N + 1) → FrameAtom C} {cuts : ∀ e, WorkingCuts (L e).core (W.member e)}
-    {seed : ∀ e i, PacketFlagEvaluation (L e).core ((A.withItems (W.items e)).test i)}
-    {G : Fin (N + 1) → PacketRequest m n k b → ℝ} {Good : (Bool → Fin m → Tag) → Option (Fin m) → Set (Space (n + k))}
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift)
-    {u : ℕ} {items : Fin u → PacketRequest m n k b} {L' : Fin u → FrameAtom C}
-    (B : OwnEstimates (⟨W.controls, items⟩ : ListRequest m n k u b) A L') (rates : CommonFar A A.threshold)
-    (columns : ∃ far : RateThreshold m, CommonFar A far ∧ ∀ p i (u : ℝ), (A.test i).geometry.commonStart < u →
-      ForwardTarget A far i u → GoodWindows (A.test i) W.controls.collarWindowConstant
-        (Icc (u - W.controls.safeIntervalLength) (u + W.controls.safeIntervalLength))
-        (packetRealSourcePath (A.test i)) (Good (seed 0 i).lift) u →
-      SafeColumn (B.evaluation p i) (B.bounds p).threshold (B.bounds p).constant u)
-    (M : ∀ e, ListMember B B.threshold (L e) (W.items e) (G e))
-    (lift : ∀ e i, ((M e).evaluation i).lift = (seed e i).lift)
-    (agree : ∀ e i, CutoffSeedAgreement ((M e).evaluation i) (seed e i))
-    (trunc : ∀ e t ht, ((M e).bounds.transition t ht).truncation = (cuts e).truncation t ht)
-    (back : ∀ e l sign j t ht matchAt, ((M e).bounds.background_transition l sign j t ht matchAt).truncation =
-      (cuts e).backgroundTruncation l sign j t ht matchAt)
-    {source join : Fin (N + 1) → ℝ}
-    (precision : ∀ e, source e ≤ (M e).bounds.sourcePrecision ∧ join e ≤ (M e).bounds.joinPrecision) :
-    ListReplyWithPrecision W A L cuts seed G Good source join := by
-  exact replyOfMembersWithin_with_precision lifts B rates (width := W.controls.safeIntervalLength)
-    columns M lift agree trunc back precision
 
 namespace OwnPlanRequests
 
@@ -266,40 +185,6 @@ theorem oldPartWithin_atPrecision (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) �
   have agree : CutoffSeedAgreement (B.evaluation e i) (oldFlag x₀ (pick e) (seed e i) (E₁ e i)) := cutoffB e i
   rwa [oldFlag_eq x₀ (pick e) h] at agree
 
-theorem oldPart_atPrecision (a : S.Answer) {N : ℕ} (pick : Fin (N + 1) → Option (Fin v))
-    (items : Fin (N + 1) → PacketRequest m n k b) (on : S.On a {x | ∃ e, pick e = some x})
-    (A : ControlledPacketTests F b (S.working a).controls ι)
-    (seed : ∀ e i, PacketFlagEvaluation (extendedList Y Z (pick e)).core ((A.withItems (items e)).test i))
-    (lifts : ∀ e e' i, (seed e i).lift = (seed e' i).lift) (old : ∃ e x, pick e = some x)
-    {source join : Fin v → ℝ} (read : S.ReplyWithPrecisionOn a A source join) (δ : ℝ) (hδ : 0 < δ) :
-    ∃ (x₀ : Fin v) (B : OwnEstimates ((S.working a).select fun e => (pick e).getD x₀) A fun e => Y ((pick e).getD x₀)),
-      (∀ e, source ((pick e).getD x₀) ≤ (B.bounds e).sourcePrecision ∧
-        join ((pick e).getD x₀) ≤ (B.bounds e).joinPrecision) ∧
-      (∀ e i, (B.evaluation e i).lift = (seed 0 i).lift) ∧
-      (∀ e (h : (pick e).isSome = true) i, CutoffSeedAgreement (B.evaluation e i) (oldSeed x₀ (pick e) h (seed e i))) ∧
-      (∀ e (on : S.On a {(pick e).getD x₀}) t ht,
-        ((B.bounds e).transition t ht).truncation = (S.cuts a _ on).truncation t ht) ∧
-      (∀ e (on : S.On a {(pick e).getD x₀}) l sign j t ht matchAt,
-        ((B.bounds e).background_transition l sign j t ht matchAt).truncation =
-          (S.cuts a _ on).backgroundTruncation l sign j t ht matchAt) ∧
-      (∀ e Q, Q.Refines ((S.working a).member ((pick e).getD x₀)) →
-        PacketLabelGrowth (A.withItems ((S.working a).items ((pick e).getD x₀))) (B.evaluation e) Q
-          (G ((pick e).getD x₀) Q)) ∧
-      ∃ far : RateThreshold m, CommonFar A far ∧ ∀ e i (u : ℝ), (A.test i).geometry.commonStart < u →
-        ForwardTarget A far i u → GoodWindows (A.test i) (S.working a).controls.collarWindowConstant
-          (Icc (u - (S.working a).controls.safeIntervalLength) (u + (S.working a).controls.safeIntervalLength))
-          (packetRealSourcePath (A.test i)) ((S.good a).sets δ) u →
-        SafeColumn (B.evaluation e i) (B.bounds e).threshold (B.bounds e).constant u := by
-  exact oldPartWithin_atPrecision S a pick items on A seed lifts old (source := source) (join := join)
-    δ (S.working a).controls.safeIntervalLength (fun index on flags lifts => read index on flags lifts δ hδ)
-
 end OwnPlanRequests
-
-#print axioms replyOfMembersWithin_with_precision
-#print axioms OwnPlanRequests.oldPartWithin_atPrecision
-
-#print axioms replyOfMembers_with_precision
-#print axioms OwnPlanRequests.occurrence_atPrecision
-#print axioms OwnPlanRequests.oldPart_atPrecision
 
 end Hilbert16.CleanRoom.JointGrowth

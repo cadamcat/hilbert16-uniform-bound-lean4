@@ -1,19 +1,10 @@
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RootTargets.RootSkeleton
 import Hilbert16.ZeroTargets.PrelimPackage
 import Hilbert16.ZeroTargets.RootValue
 /-! # Exact real zero targets from the zero-subtree calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -44,7 +35,5 @@ theorem realZeroSeparation (D : PacketData C) (zero : C.tree.array.IsZero) :
       W.growth W.ratios W.columns prelim C.firstBand_zero a
       (W.family.test a).workingAnchor (W.anchor_domain a) (W.after_left a) (W.beyond_height a)
   simpa only [Set.mem_singleton_iff] using Filter.tendsto_principal.mp exactZero
-
-#print axioms realZeroSeparation
 
 end Hilbert16.CleanRoom

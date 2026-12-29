@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
 import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Overlay
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
 /-! # Zero-child transition identities of ordinary function leaves -/
 
 noncomputable section
@@ -159,14 +144,6 @@ theorem source_terms (P : RealPacketField Tag F n b) (I : Input n b)
     · change (0 : ℝ) < max 0 t.budget + 1
       have hmax := le_max_left (0 : ℝ) t.budget
       linarith
-
-/-- The parent band and the zero-child fringe of a requested transition. -/
-def parentUse (t : TransitionRequest m) : PacketDomainUse m :=
-  { sign := t.sign
-    label := ⟨t.band.castSucc, t.prefixValues⟩
-    backgroundNode := none
-    owner := t.band
-    region := .band }
 
 def childUse (t : TransitionRequest m) : PacketDomainUse m :=
   { sign := t.sign

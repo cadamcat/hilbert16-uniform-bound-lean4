@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolation
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.CompleteInterpolationAllScales
+import Hilbert16.ChartRoomContinuation.SelectedOrdinaryControl
 import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftStrip
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.SelectedOrdinaryControl
 /-! # Ordinary controls of the selected chart packet family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -109,7 +93,5 @@ theorem initialSelectedOrdinary_controls
       (fun i => by rw [id_eq, selectedTest i]; exact (matching i).1)
       (fun i => by rw [id_eq, selectedTest i]; exact (matching i).2.1)
       (fun _ _ _ _ hz => hz) le_rfl
-
-#print axioms initialSelectedOrdinary_controls
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

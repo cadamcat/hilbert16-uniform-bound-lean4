@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.AngularControls
 import Hilbert16.Separation.InwardDefining
 import Hilbert16.Separation.InwardNarrowing
-import Hilbert16.Separation.InwardReplacementRooms
 import Hilbert16.Separation.InwardRoomWidths
-import Hilbert16.Separation.InwardRooms
 import Hilbert16.Separation.NarrowedDomains
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TailNarrowing
 /-!
 Continuous inward zero sides with a quantitative good-contour gap give
 a complete angular narrowing at every retained index. The corrected
@@ -145,5 +137,3 @@ theorem exists_inward_side_narrowing (geometry : AngularGeometry P)
     exact hdefClosure sign
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inward_side_narrowing

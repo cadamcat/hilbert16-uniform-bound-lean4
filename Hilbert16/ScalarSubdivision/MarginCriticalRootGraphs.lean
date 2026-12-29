@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.Interfaces.AnalyticCellRefinement
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.RationalCriticalRootGraphs
-import Hilbert16.ScalarSubdivision.RealRationalJetNumerators
-import Hilbert16.ScalarSubdivision.RealRationalJetRegularity
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Full critical root graphs with prescribed room and derivative margins -/
 
 noncomputable section
@@ -94,23 +81,5 @@ theorem marginCriticalRootGraphs_of_refinement (hRefine : AnalyticCellRefinement
   finiteAnalyticGraphs_of_refinement hRefine
     (marginCriticalRootSet_definable hC hN hD hs hm hdegN hdegD k r)
     (marginCriticalRootSet_finite_fibers C N D s m k r)
-
-/-- Every full room-and-margin candidate is represented before the final
-lower thresholds are selected. Source: 09-subdivision.tex:433–465. -/
-theorem marginCriticalRootGraphs
-    {n M q : ℕ} {C : Set (Space n)} {N D : Space n → Polynomial ℝ} {s m : Space n → ℝ}
-    (hC : GloballySubanalytic C) (hN : DefinablePolynomialFamily C N)
-    (hD : DefinablePolynomialFamily C D) (hs : GloballySubanalyticOn C s)
-    (hm : GloballySubanalyticOn C m)
-    (hdegN : ∀ v, (N v).natDegree ≤ M) (hdegD : ∀ v, (D v).natDegree ≤ q)
-    (k : ℕ) (r : ℝ) : Nonempty (FiniteAnalyticGraphs (marginCriticalRootSet C N D s m k r)) :=
-  marginCriticalRootGraphs_of_refinement Hilbert16.Blueprint.Packages.analytic_cell_refinement
-    hC hN hD hs hm hdegN hdegD k r
-
-#print axioms marginCriticalRootSet_mem_iff
-#print axioms marginCriticalRootSet_definable
-#print axioms marginCriticalRootSet_finite_fibers
-#print axioms marginCriticalRootGraphs_of_refinement
-#print axioms marginCriticalRootGraphs
 
 end Hilbert16.ScalarSubdivision

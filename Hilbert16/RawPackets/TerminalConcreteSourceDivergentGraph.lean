@@ -1,29 +1,8 @@
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.JetLifts.WordsThrough
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.ConcreteSourceGraphAssembly
 import Hilbert16.RawPackets.ConcreteSourceResidualGraph
-import Hilbert16.RawPackets.Pending.JointRegularGraphPair
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.GeneratedUsedCalls
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCalls
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.JointConcreteKernelSourceReductions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.AssemblyDefs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.Substitution
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # One source-backed divergent graph for a finite terminal system -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -79,18 +58,5 @@ theorem terminal_forward_source_divergent_graph_exists
     (old := SourceBackedGraph.oldSlots (a+n+extra)) (sequence := sequence ∘ σ)
     E.usedCalls sources
   exact SourceBackedGraph.residual_graph_with_forward_sources E G sequence σ hσ coordinate hdiverges C concrete
-
-theorem terminal_concrete_source_divergent_graph_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
-    (sequence : ℕ → Space (a+n+extra)) (hzero : ∀ q, sequence q ∈ G.zeros)
-    (hcorner : ¬ Nonempty (BoundedTerminalJetCorner E G sequence)) :
-    ∃ T : DivergentTerminalGraph G sequence,
-      (∀ j, Nonempty (TerminalCallSequenceRegime (T.call j) (terminalGraphSequence T))) ∧
-      ∀ j, PrimitiveLibraryConcretePlanSources (T.call j).primitive.library := by
-  obtain ⟨T, regimes, sources⟩ := terminal_forward_source_divergent_graph_exists E G sequence hzero hcorner
-  exact ⟨T, regimes, fun j => (sources j).concretePlans⟩
-
-#print axioms terminal_forward_source_divergent_graph_exists
 
 end Hilbert16.RawPackets

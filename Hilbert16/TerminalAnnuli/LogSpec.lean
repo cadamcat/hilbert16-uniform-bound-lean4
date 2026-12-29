@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LogField
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedLipschitz
 /-!
 # The undamped mixed model of a logarithmic annulus with separated rates
@@ -141,8 +137,6 @@ def LogSpecData.spec (D : LogSpecData nL nR r k) : MixedSpec where
     intro E H z η hE' hH' hz hη hE hH
     exact D.flat E H z η hE' hH' (by simpa using hz) hη hE hH
 
-theorem LogSpecData.spec_damped (D : LogSpecData nL nR r k) : D.spec.damped = false := rfl
-
 /-- Real values of the spec field at real block arguments. -/
 theorem logField_realValue (σ : Fin nL ⊕ Fin nR ≃ Fin r) (β : Fin r → ℚ)
     (F : BoundedAnalyticField (k + r + 1)) (Amax : ℝ) (hA : 0 < Amax)
@@ -169,8 +163,5 @@ theorem logField_realValue (σ : Fin nL ⊕ Fin nR ≃ Fin r) (β : Fin r → �
   rw [h0, h00, ← hη]
   have hl : complexify η (Fin.last k) = ((η (Fin.last k) : ℝ) : ℂ) := rfl
   rw [hl, Complex.re_ofReal_mul, Complex.sub_re]
-
-#print axioms LogSpecData.spec
-#print axioms logField_realValue
 
 end Hilbert16.TerminalAnnuli

@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RequirementMapComp
-import Hilbert16.Blueprint.Pending.RequirementMapLeftInverse
-import Hilbert16.Blueprint.Pending.RequirementMapMono
-import Hilbert16.Blueprint.RequirementMaps
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 import Hilbert16.OrdinaryPacketPackages.RequestRooms
+import Hilbert16.OrdinaryPacketPackages.Affine.Words
+import Hilbert16.Blueprint.RequirementMaps
+import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
 /-!
 # Finite requests under an affine ordinary change
 
@@ -51,12 +44,6 @@ theorem pullWords_mono {S S' : Finset (List (ComplexDerivativeSlot (n + k)))} (h
   intro w hw
   rw [mem_pullWords] at hw ⊢
   exact ⟨hw.1.trans (Finset.sup_mono h), hw.2.trans h⟩
-
-theorem affineRoom_mono {b c : Space n} {L : Space n ≃L[ℝ] Space n} {O O' : OrdinaryRoom n b}
-    (hs : O'.smaller ⊆ O.smaller) (hl : O'.larger ⊆ O.larger) :
-    (affineRoom b c L O').smaller ⊆ (affineRoom b c L O).smaller ∧
-      (affineRoom b c L O').larger ⊆ (affineRoom b c L O).larger :=
-  ⟨Set.preimage_mono hs, Set.preimage_mono hl⟩
 
 variable {b c L}
 

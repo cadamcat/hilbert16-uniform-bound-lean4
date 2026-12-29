@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Analytic.Constructions
 import Hilbert16.Blueprint.Systems
 /-! # Analyticity and open regular domains of finite differential expressions -/
 
@@ -111,9 +110,5 @@ theorem OpenSystem.Generated.isOpen_domain {a n m extra : ℕ} {S : OpenSystem a
     exact hp (S.domain_open.mem_nhds hx.1)
   filter_upwards [hbase, heqs G.equations hx.2.1, hmargins G.margins hx.2.2] with y hy hye hym
   exact ⟨hy, hye, hym⟩
-
-#print axioms OpenSystem.Expression.analyticAt_eval
-#print axioms OpenSystem.Expression.eventually_regular
-#print axioms OpenSystem.Generated.isOpen_domain
 
 end Hilbert16.Blueprint

@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawReplyStartTransfer
 import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Angular admission after prescribed later starts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -30,5 +24,4 @@ theorem roomComparisonReadback_of_startRestriction {A B : ControlledPacketTests 
   · intro i sign j z _
     exact logarithm_of_same_determination (cut i).path (cut i).determination sign j z
 
-#print axioms roomComparisonReadback_of_startRestriction
 end Hilbert16.CleanRoom.JointGrowth

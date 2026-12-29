@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Transition bounds under unchanged derivative demands -/
 
 noncomputable section
@@ -46,15 +37,6 @@ private def FormulaEvaluation.unweaken {Tag : Type} {m n k : ℕ} {F : FlagSigna
   local_formula := fun z hz => by
     simpa only [PacketAtom.evaluation_lift_weaken, PacketTest.weaken_input] using
       FE.local_formula z hz
-
-/-- A formula evaluation restricts to any smaller domain with the same jets. -/
-private def FormulaEvaluation.restrictDomain' {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {O : PacketRequest m n k b}
-    {T : PacketTest F n b O} {E : PacketEvaluation C T} {f : PacketFormula C} {D D' : Set ℂ}
-    (FE : FormulaEvaluation E f D) (hD : D' ⊆ D) : FormulaEvaluation E f D' where
-  atom_domains := fun a ha => hD.trans (FE.atom_domains a ha)
-  jet := FE.jet
-  local_formula := fun z hz => FE.local_formula z (hD hz)
 
 /-- A transition bound for a weakened family also bounds the original family when all
 its derivative words were retained. Rebuild each FormulaEvaluation with the old atom

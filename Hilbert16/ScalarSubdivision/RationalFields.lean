@@ -1,7 +1,5 @@
 import Mathlib.Algebra.Polynomial.BigOperators
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.PhysicalCharts
 /-! # Rational fields in the physical component charts -/
 
@@ -55,15 +53,6 @@ theorem eval_statePolynomial {a : ℕ} (f : MvPolynomial (Fin (a + 2)) ℝ)
     · fin_cases j <;> simp
   rw [hc, hg, MvPolynomial.eval₂_id]
 
-theorem natDegree_statePolynomial_le {a : ℕ} (f : MvPolynomial (Fin (a + 2)) ℝ)
-    (p : Space a) (t : ℝ) :
-    (statePolynomial f p t).natDegree ≤ f.totalDegree := by
-  apply natDegree_eval₂_le_totalDegree
-  intro i
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) i
-  · simp
-  · fin_cases j <;> simp
-
 /-- In the horizontal chart the numerator and denominator have degrees
 bounded independently of the coefficient parameters and clock value.
 Source: 09-subdivision.tex:148–158. -/
@@ -73,9 +62,6 @@ theorem horizontalScalar_rational {d a : ℕ} (A : PolynomialFieldFamily d a)
       (statePolynomial A.second p (q.1 - 2)).eval q.2 /
       (statePolynomial A.first p (q.1 - 2)).eval q.2 := by
   simp only [eval_statePolynomial, horizontalScalar, A.evaluation, planeCoordinates]
-
-#print axioms natDegree_eval₂_le_totalDegree
-#print axioms horizontalScalar_rational
 
 def swappedStatePolynomial {a : ℕ} (f : MvPolynomial (Fin (a + 2)) ℝ)
     (p : Space a) (t : ℝ) : Polynomial ℝ :=
@@ -99,15 +85,6 @@ theorem eval_swappedStatePolynomial {a : ℕ} (f : MvPolynomial (Fin (a + 2)) �
     · fin_cases j <;> simp
   rw [hc, hg, MvPolynomial.eval₂_id]
 
-theorem natDegree_swappedStatePolynomial_le {a : ℕ}
-    (f : MvPolynomial (Fin (a + 2)) ℝ) (p : Space a) (t : ℝ) :
-    (swappedStatePolynomial f p t).natDegree ≤ f.totalDegree := by
-  apply natDegree_eval₂_le_totalDegree
-  intro i
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) i
-  · simp
-  · fin_cases j <;> simp
-
 theorem verticalScalar_rational {d a : ℕ} (A : PolynomialFieldFamily d a)
     (p : Space a) (q : Plane) :
     verticalScalar A p q = q.1 *
@@ -126,9 +103,5 @@ theorem verticalPiece_denominator_ne {d a : ℕ} (A : PolynomialFieldFamily d a)
     (hz : Fin.append p (planeCoordinates z) ∈ (verticalPiece A).region) :
     (swappedStatePolynomial A.second p z.2).eval z.1 ≠ 0 := by
   simpa only [eval_swappedStatePolynomial, planeCoordinates] using hz.2
-
-#print axioms verticalScalar_rational
-#print axioms horizontalPiece_denominator_ne
-#print axioms verticalPiece_denominator_ne
 
 end Hilbert16.ScalarSubdivision

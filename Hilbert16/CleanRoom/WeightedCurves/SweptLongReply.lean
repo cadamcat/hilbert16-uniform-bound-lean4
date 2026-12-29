@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleReply
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.WeightedCurves.CarriedSweepColumns
-import Hilbert16.CleanRoom.WeightedCurves.SweptConsEstimates
 import Hilbert16.CleanRoom.WeightedCurves.SweptListAnswers
+import Hilbert16.CleanRoom.WeightedCurves.SweptConsEstimates
 import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The swept reply of an enlarged finite list -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -235,8 +202,6 @@ theorem longReply (short : S.ShortWindows) (a : S.Answer) (R : PacketRequest m n
   exact (own.longReply_of_rates S short a R c₀ pick items paid fitted atNew planned on (rateGapInput A K rates regular) angular
     ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩ (rateGapInput_rates A rates regular) seed lifts
     cuts chosen δ hδ).of_rates
-
-#print axioms SweptOwnPlans.longReply_of_rates
 
 end SweptOwnPlans
 end Hilbert16.CleanRoom.JointGrowth

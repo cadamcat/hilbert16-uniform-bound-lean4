@@ -1,20 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ComparisonPrimitivePath
 import Hilbert16.CleanRoom.Calculus.PreparedDeterminationJets
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.OneRateLayers.PathSupply.ChartDomain
+import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
 /-! # The native logarithms along the selected ordinary strip -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,36 +70,5 @@ theorem FlagChartExtension.nativeAnalyticStrip (E : FlagChartExtension C)
     simpa only [Complex.ofReal_im, abs_zero] using half_pos widthPositive
   have values := ControlledBackground.real_value_rate_of_reference (B l) Q l reference realPoint
   exact ⟨values.1.trans bounded, values.2.trans bounded⟩
-
-/-- Rate floors fit all broad angular ranges within the reserved part
-of the same ordinary interpolation strip. The native logarithm and
-its controlled background are both defined there. Source:
-`02-flags.tex:389–404,602–619`; `04-calculus.tex:46–77,705–711,747–753`. -/
-theorem BandDetermination.angularRanges_fit_nativeStrip (Q : FreePath F) (D : BandDetermination Q)
-    {N : ℕ} (B : Fin m → ControlledBackground N) {width angularWidth start : ℝ} (widthPositive : 0 < width)
-    (whole : Q.domain = univ) (domain : D.domain = interpolationStrip width)
-    (background : ∀ l, (B l).domain = {z | |z.im| < width / 2})
-    (ready : ∀ j u, start < u → max 1 (2 * angularWidth / width) ≤ Q.rate j u) :
-    ∀ j z, z ∈ angularRange Q j angularWidth start →
-      z ∈ Q.domain ∧ z ∈ D.domain ∧ ∀ l, z ∈ (B l).domain := by
-  intro j z hit
-  have speed : 0 < Q.rate j z.re :=
-    zero_lt_one.trans_le ((le_max_left _ _).trans (ready j z.re hit.1))
-  have pay : 2 * angularWidth / width ≤ Q.rate j z.re :=
-    (le_max_right _ _).trans (ready j z.re hit.1)
-  have fit : angularWidth / Q.rate j z.re ≤ width / 2 := by
-    have paid := (div_le_iff₀ widthPositive).mp pay
-    apply (div_le_iff₀ speed).mpr
-    linarith only [paid]
-  have strip : |z.im| < width / 2 := hit.2.trans_le fit
-  refine ⟨by rw [whole]; exact mem_univ _, ?_, ?_⟩
-  · rw [domain]
-    exact strip.trans (by linarith only [widthPositive])
-  · intro l
-    rw [background l]
-    exact strip
-
-#print axioms FlagChartExtension.nativeAnalyticStrip
-#print axioms BandDetermination.angularRanges_fit_nativeStrip
 
 end Hilbert16.CleanRoom

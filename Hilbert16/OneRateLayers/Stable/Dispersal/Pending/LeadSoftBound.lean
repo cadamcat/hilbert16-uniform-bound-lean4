@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
 import Hilbert16.OneRateLayers.Pending.LeadSoftBound
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.DerivedRemainder
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ProportionPos
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SoftChargeSum
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableJetGevreyWide
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
 /-!
 # The soft charge series of the leading band against the derived passage
 

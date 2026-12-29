@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
 /-! # Ordinary kernels on smaller analytic argument balls -/
 
@@ -92,8 +91,5 @@ def AnalyticScalarFlow.ordinaryExtension {a : ℕ} (F : AnalyticScalarFlow a)
   extension := fun p => F.solution p 1
   analytic := F.endpoint_analytic
   identity := fun _ _ => rfl
-
-#print axioms AnalyticScalarFlow.kernelOnBall
-#print axioms AnalyticScalarFlow.ordinaryExtension
 
 end Hilbert16.TerminalModels

@@ -1,31 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCenterPackages.Pending.NativeCohortRetainedSources
-import Hilbert16.EliminationCenterPackages.Pending.NativeRetainedResponseStates
-import Hilbert16.EliminationCenterPackages.Pending.RestrictedRetainedChartResponses
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.RawPackets.ChartCohortProvenance
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.EliminationCenterPackages.Pending.NativeCohortRetainedSources
 import Hilbert16.RawPackets.ChartFrameCohortResponses
 /-! # Selected chart packets with retained response restrictions
 
@@ -35,7 +10,6 @@ survive transfer to that packet's literal plan and tests.
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -122,23 +96,6 @@ theorem chartDispersal_cohortRetainedFrameResponses
     exact (hreeval i).backgroundRaw_jet l sign α word z hz
   exact ⟨response, start, anchor, restriction, window, htransition, hbackground,
     hgrowth', hrooms', hbackground', hcoverage, hready, hkeep⟩
-
-
-/-- Existing response readers may forget only the extra restriction witness.
-Source: 03-separation.tex:91–112; 04-calculus.tex:95–122. -/
-theorem RetainedChartFrameCohortResponses.toCohortResponses
-    {hE : FlagChartRegular E} {core : PacketCore (FlagLift F) F n b}
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest core R}
-    {rooms : ∀ (R : PacketRequest m n k b) (ι : Type),
-      ControlledPacketTests F b (plan R).working ι → Prop}
-    {growth : PacketRequest m n k b → ℝ}
-    (h : RetainedChartFrameCohortResponses hE core plan rooms growth) :
-    ChartFrameCohortResponses hE core plan rooms growth := by
-  refine ⟨h.1, h.2.1, ?_⟩
-  intro β member R ι T hT hrooms seed H hH hcontext hmembers
-  obtain ⟨response, start, anchor, restriction, spec⟩ :=
-    h.2.2 β member R ι T hT hrooms seed H hH hcontext hmembers
-  exact ⟨response, spec⟩
 
 end Hilbert16.RawPackets
 

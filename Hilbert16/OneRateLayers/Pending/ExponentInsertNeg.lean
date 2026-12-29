@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Inserted exponents of a negated vector
 -/

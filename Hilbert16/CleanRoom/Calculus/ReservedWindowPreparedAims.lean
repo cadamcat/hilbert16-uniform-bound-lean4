@@ -1,40 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.GaussianStrips
 import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartHistories
 import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialStripData
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
-import Hilbert16.PacketCalculus.ValueOffsetProfiles
+import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
 /-! # Exact selected histories of the prepared aimed tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -244,8 +215,6 @@ theorem WindowReading.windowHistories_aimed
     exact slowValueOffsetProfile_of_tests (fun q => congrArg (fun A => A.test q) family)
       (AimedTests.slowProfile_onWindowReading P a X nonneg)
 
-#print axioms WindowReading.windowHistories_aimed
-
 theorem PreparedScalarAnswers.windowHistories_aimed
     (P : PreparedScalarAnswers V.carrier C growth)
     (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
@@ -259,9 +228,5 @@ theorem PreparedScalarAnswers.windowHistories_aimed
   WindowReading.windowHistories_aimed P.windowReading first paid _
     (P.windowReading_aims first paid joins service regime within below)
     joins service regime within below
-
-#print axioms AimedTests.exists_preparedSelectedHistory
-#print axioms AimedTests.slowProfile_onWindowReading
-#print axioms PreparedScalarAnswers.windowHistories_aimed
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

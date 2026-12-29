@@ -1,10 +1,4 @@
 import Mathlib.Topology.MetricSpace.Thickening
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexUnitBounds
-import Hilbert16.ScalarSubdivision.StateFieldDerivatives
-import Hilbert16.ScalarSubdivision.StateProfileArguments
 import Hilbert16.ScalarSubdivision.StateTerminalRooms
 /-! # Finite mixed terminal rooms over compact derivative baselines -/
 
@@ -66,7 +60,5 @@ theorem exists_compactStateTerminalRooms {n r : ℕ} (E : BoundedAnalyticField (
       (hX.trans_le (min_le_left _ _))
   exact mem_iUnion.mp (hsub (Metric.mem_thickening_iff.mpr
     ⟨complexify (stateProfileArguments q.1 (0 : Space r) q.2), ⟨q, hq, rfl⟩, hball⟩))
-
-#print axioms exists_compactStateTerminalRooms
 
 end Hilbert16.ScalarSubdivision

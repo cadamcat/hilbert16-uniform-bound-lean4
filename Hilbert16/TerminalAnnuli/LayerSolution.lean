@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.LayerCoordinates
 import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerSchwarz
-import Hilbert16.TerminalAnnuli.MixedField
 import Hilbert16.TerminalAnnuli.MixedLipschitz
 import Hilbert16.TerminalAnnuli.MixedVariation
+import Hilbert16.TerminalAnnuli.LayerSchwarz
 /-!
 # Bounds for zero-base one-rate passages
 
@@ -308,10 +303,5 @@ theorem layer_solution_variation (hbase : ∀ w, S.base.field.realValue w = 0)
   linarith
 
 end Bounds
-
-#print axioms base_stateRadius_le_bound
-#print axioms layerField_state_lipschitz
-#print axioms layerField_abs_le_fast
-#print axioms layer_solution_variation
 
 end Hilbert16.TerminalAnnuli

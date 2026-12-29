@@ -1,16 +1,6 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
 import Hilbert16.MixedLayers.FastInputEquation
 import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.ProductAnalytic
-import Hilbert16.MixedLayers.Pending.ProductSeries
-import Hilbert16.MixedLayers.Pending.TaylorProduct
-import Hilbert16.MixedLayers.Pending.VcompAdd
-import Hilbert16.MixedLayers.Pending.VcompC
-import Hilbert16.MixedLayers.Pending.VcompChain
-import Hilbert16.MixedLayers.Pending.VcompMul
-import Hilbert16.MixedLayers.Pending.VcompX
 /-!
 # Substituting the balanced detuning for the external scalar
 
@@ -53,15 +43,6 @@ theorem taylorSeries_add {A B : (Fin n → ℕ) → ℂ → ℂ} (hA : ∀ κ, A
   intro κ
   rw [map_add, cf_add', cf_coeff_taylorSeries, cf_coeff_taylorSeries, cf_coeff_taylorSeries,
     iteratedDeriv_fun_add (hA κ).contDiffAt (hB κ).contDiffAt, add_div]
-
-theorem taylorSeries_sub {A B : (Fin n → ℕ) → ℂ → ℂ} (hA : ∀ κ, AnalyticAt ℂ (A κ) 0)
-    (hB : ∀ κ, AnalyticAt ℂ (B κ) 0) :
-    taylorSeries (fun κ z => A κ z - B κ z) = taylorSeries A - taylorSeries B := by
-  ext j : 1
-  apply ser_ext
-  intro κ
-  rw [map_sub, cf_sub', cf_coeff_taylorSeries, cf_coeff_taylorSeries, cf_coeff_taylorSeries,
-    iteratedDeriv_fun_sub (hA κ).contDiffAt (hB κ).contDiffAt, sub_div]
 
 /-- Taylor coefficients at zero of `(d + b z) f(z)`. -/
 theorem iteratedDeriv_affine_mul {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (d b : ℂ) (j : ℕ) :

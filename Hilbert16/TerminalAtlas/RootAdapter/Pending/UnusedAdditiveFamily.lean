@@ -1,41 +1,6 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalPlanRoom
-import Hilbert16.AdditiveA.Pending.PrefixValueLast
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.PrefixTransitionDefs
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePlanUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePrefixUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedSupportContinuation
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedCoreFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
 /-! # Additive charts do not use an inserted node
 
 The prefix value at an inserted node is the prefix value of its zero child.
@@ -43,7 +8,6 @@ At the last node it reads only the ordinary input, on the ball of the ordinary
 radius, and its germ is the terminal coefficient.
 Source: `06-additive.tex:1209–1748`, `04-calculus.tex:95–109,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -164,7 +128,5 @@ theorem additive_unusedFamily (rows : AdditiveRows hmodel A A' R.oldNode) (X : A
     rw [late_parent sign α late present,valueΛ,← additivePrefixValue_snoc_zero rows X fresh word sign α x]
     refine (last (j.val + 1) j.isLt final (Fin.snoc α 0) x).symm.trans ?_
     exact additivePrefixValue_last_of_ordinary hmodel X A' word sign _ x _ (ordinary_append_one _).symm
-
-#print axioms additive_unusedFamily
 
 end Hilbert16.AdditiveA

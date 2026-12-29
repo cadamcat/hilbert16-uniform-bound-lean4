@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.Pending.AnnulusFormShrink
 /-! # A framed annulus at a later tolerance
 
@@ -41,7 +37,5 @@ theorem annulusForm_later {d a : ℕ} {A : PolynomialFieldFamily d a}
       HEq M.factor N.factor ∧ M.amplitude = N.amplitude ∧
       M.clockPower = N.clockPower ∧ M.statePower = N.statePower :=
   annulusForm_shrink hle hsub hcoord hscalar N hprofile herror hfit
-
-#print axioms annulusForm_later
 
 end Hilbert16.TerminalModels

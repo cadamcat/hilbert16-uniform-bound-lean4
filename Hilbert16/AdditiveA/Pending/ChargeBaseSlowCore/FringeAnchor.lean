@@ -1,7 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Defs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Factors
-import Hilbert16.Blueprint.Controls
 /-! # Neighbouring anchors of the fringe coefficients built from the factors -/
 
 noncomputable section

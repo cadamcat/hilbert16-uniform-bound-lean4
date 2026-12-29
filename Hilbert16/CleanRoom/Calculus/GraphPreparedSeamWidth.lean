@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.GraphPreparedSeam
 /-! # A smooth width inside the prepared graph collar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -42,8 +39,5 @@ theorem preparedSeam_on_graphRoom (G : AngularGeometry P) (sign : Bool) (j : Fin
   intro z past active
   have widthCont : ContinuousAt w z.re := smooth.continuousOn.continuousAt (isOpen_Ioi.mem_nhds past)
   exact preparedUpperSeam_fderiv_support sign B.continuous_good.continuousAt widthCont (positive z.re past) active
-
-#print axioms preparedSeamWidth_smooth
-#print axioms preparedSeam_on_graphRoom
 
 end Hilbert16.CleanRoom

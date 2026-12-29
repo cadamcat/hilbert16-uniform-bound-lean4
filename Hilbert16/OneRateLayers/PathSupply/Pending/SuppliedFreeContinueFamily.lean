@@ -1,58 +1,22 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorForwardStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleTransport
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Rooms
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Continuation
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
+import Hilbert16.OneRateLayers.PathSupply.Pending.SeedSupplyFreeRules
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.IndexedControlledFamily
+import Hilbert16.OneRateLayers.PathSupply.Pending.KindDiverges
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.SideCompare
 import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
 import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
-import Hilbert16.OneRateLayers.PathSupply.Pending.KindDiverges
-import Hilbert16.OneRateLayers.PathSupply.Pending.SeedSupplyFreeRules
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BackgroundLowerOrder
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ChartHorizontalPhase
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CommonGapModulus
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ControlledFamily
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CutInside
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ExpDominates
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.GoodCompare
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.JetAgree
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.OrdinaryRaise
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.SideCompare
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.UniformReady
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.IndexedControlledFamily
 /-! # Continuation of a controlled family of selected chart states -/
 
 noncomputable section
@@ -1213,61 +1177,5 @@ theorem suppliedFree_continueFamily (X : ChartDispersal A word array E)
     refine ⟨σ, hσ0, hσb, fun shift hs => ?_⟩
     obtain ⟨S', hex, hfl, hsucc, hkept, hclock, hphase, hstarts', _⟩ := hfam shift hs
     exact ⟨S', hex, hfl, hsucc, hkept, hclock, hphase, hstarts'⟩
-
-/-- The continued family's angular rooms are contained in the corresponding
-original rooms, for the same selected histories and every allowed shift.
-Source: 03-separation.tex:91–112,413–433; 04-calculus.tex:46–77. -/
-theorem suppliedFree_continueFamily_with_domains (X : ChartDispersal A word array E)
-    (V : PacketAvailability X.core X.plan) (hV : ∀ h, PlannedFreeStateWithRooms X (V.state h))
-    (hall : ∀ s, PlannedFreeStateWithRooms X s → ∃ h, V.state h = s)
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V 2 R)
-    (R' : PacketRequest m n k b) (hext : LaterRequestExtension R R')
-    (hval : ∀ q sign (j : Fin m) z, z ∈ ((S.family.test q).geometry.room sign j).domain →
-      (S.family.test q).ordinary.value z ∈ R'.ordinary.larger)
-    (hkeep : (X.plan R').working.ordinary = R'.ordinary)
-    (hstarts : ChartFamilyStarts E S.family.test) :
-    ∃ minShift : ℝ, 0 ≤ minShift ∧ (X.plan R').working.backstep ≤ R.backstep + minShift ∧
-      ∀ shift : ℝ, minShift ≤ shift →
-      ∃ S' : SelectedHistoryFamily V 2 (X.plan R').working,
-        S'.Exact ∧ S'.StartFloor ∧ S.Successor shift S' ∧ ExpressionsKept S.family S'.family ∧
-        (∃ t ∈ S'.family.threshold.comparisons, t.1 = RateExpression.sinceAnchor) ∧
-        UniformHorizontalPhase S'.family ∧ ChartFamilyStarts E S'.family.test ∧
-        (∀ i sign j,
-          ((S'.family.test i).geometry.room sign j).domain ⊆
-            ((S.family.test i).geometry.room sign j).domain) := by
-  obtain ⟨σ, hσ0, hσb, hfam⟩ :=
-    suppliedFree_continueFamily_with_margins X V hV hall S R' hext hval hkeep hstarts
-  refine ⟨σ, hσ0, hσb, fun shift hs => ?_⟩
-  obtain ⟨S', hex, hfl, hsucc, hkept, hclock, hphase, hstarts', hdomains, _⟩ := hfam shift hs
-  exact ⟨S', hex, hfl, hsucc, hkept, hclock, hphase, hstarts', hdomains⟩
-
-/-- The continued family retains each member's side power as well as the
-inclusions of its angular rooms. Source: 03-separation.tex:91–112,413–433. -/
-theorem suppliedFree_continueFamily_with_sidePower (X : ChartDispersal A word array E)
-    (V : PacketAvailability X.core X.plan) (hV : ∀ h, PlannedFreeStateWithRooms X (V.state h))
-    (hall : ∀ s, PlannedFreeStateWithRooms X s → ∃ h, V.state h = s)
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V 2 R)
-    (R' : PacketRequest m n k b) (hext : LaterRequestExtension R R')
-    (hval : ∀ q sign (j : Fin m) z, z ∈ ((S.family.test q).geometry.room sign j).domain →
-      (S.family.test q).ordinary.value z ∈ R'.ordinary.larger)
-    (hkeep : (X.plan R').working.ordinary = R'.ordinary)
-    (hstarts : ChartFamilyStarts E S.family.test) :
-    ∃ minShift : ℝ, 0 ≤ minShift ∧ (X.plan R').working.backstep ≤ R.backstep + minShift ∧
-      ∀ shift : ℝ, minShift ≤ shift →
-      ∃ S' : SelectedHistoryFamily V 2 (X.plan R').working,
-        S'.Exact ∧ S'.StartFloor ∧ S.Successor shift S' ∧ ExpressionsKept S.family S'.family ∧
-        (∃ t ∈ S'.family.threshold.comparisons, t.1 = RateExpression.sinceAnchor) ∧
-        UniformHorizontalPhase S'.family ∧ ChartFamilyStarts E S'.family.test ∧
-        (∀ i sign j,
-          ((S'.family.test i).geometry.room sign j).domain ⊆
-            ((S.family.test i).geometry.room sign j).domain) ∧
-        (∀ i, (S'.family.test i).geometry.sidePower = (S.family.test i).geometry.sidePower) :=
-  by
-    obtain ⟨σ, hσ0, hσb, hfam⟩ :=
-      suppliedFree_continueFamily_with_margins X V hV hall S R' hext hval hkeep hstarts
-    refine ⟨σ, hσ0, hσb, fun shift hs => ?_⟩
-    obtain ⟨S', hex, hfl, hsucc, hkept, hclock, hphase, hstarts', hdomains, hpowers, _⟩ :=
-      hfam shift hs
-    exact ⟨S', hex, hfl, hsucc, hkept, hclock, hphase, hstarts', hdomains, hpowers⟩
 
 end Hilbert16.OneRateLayers.ChartDispersal

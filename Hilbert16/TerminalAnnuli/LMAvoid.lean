@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.TerminalAnnuli.LBAvoid
 import Hilbert16.TerminalAnnuli.LMGraph
 import Hilbert16.TerminalAnnuli.LMLetter
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LiteralCharts
 /-!
 # Expressions not reading later tie blocks, for three auxiliary stages
 
@@ -210,7 +206,5 @@ theorem lm_eval_s_irrel (E : TerminalExpression Qc)
     simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists] at ht
     exact lmPt_off L0 i j p nb nc nd na xp e bi bj lg _ _ _ _ _ _ _ _ t (.inl rfl) (.inl rfl)
       (.inl rfl) (.inr fun q h => ht q h.symm)
-
-#print axioms lm_eval_bcds_irrel
 
 end Hilbert16.TerminalAnnuli

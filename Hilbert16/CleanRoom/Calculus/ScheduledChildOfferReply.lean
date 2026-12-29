@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
 import Hilbert16.CleanRoom.Calculus.ScheduledChildFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
 import Hilbert16.CleanRoom.Calculus.ScheduledChildOffer
 import Hilbert16.CleanRoom.Calculus.ScheduledChildPriorWords
-import Hilbert16.CleanRoom.Calculus.ScheduledChildWindowBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedFringe
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
-import Hilbert16.CleanRoom.Calculus.ScheduledGapCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledGapReply
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The selected reply on the covering family
 
 Apply the estimates of the preceding children on this family,
@@ -43,7 +10,6 @@ then isolate the current exponent and propagate to the whole
 fringe. The only angle used in the decay rate is the chosen one.
 Source: `03-separation.tex:959–1115,1335–1374`, `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -92,7 +58,5 @@ theorem DeletedChild.PriorWords.offer (prior : d.PriorWords V U cap rate N J flo
       rate0, angles, rates, tests, ⟨hard, within⟩, marks, planned, ⟨far, named, ready⟩, growth _ pay,
       lead0, earlier, fun i => by rw [tests, joins]; exact angle, low⟩
   exact ⟨O, tests, R, gaps, pay, paid.fringe label w hw⟩
-
-#print axioms DeletedChild.PriorWords.offer
 
 end Hilbert16.CleanRoom.Route

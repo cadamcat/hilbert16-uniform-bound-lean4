@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectPropagation
-import Hilbert16.Separation.InnerProxyData
 import Hilbert16.Separation.InnerSourceCosts
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
 /-!
 # Background and band-defect decay at an inner level
 
@@ -325,10 +309,3 @@ theorem exists_inward_band_defect_decay_threshold_at (G : CoupledFamily A E p el
   exact ⟨hlog.trans hsum, fun hpr => (hscale hpr).trans hsum⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inward_cutoff_absorption_threshold_at
-#print axioms Hilbert16.Separation.exists_join_source_absorption_threshold_at
-#print axioms Hilbert16.Separation.exists_inward_source_absorption_threshold_at
-#print axioms Hilbert16.Separation.exists_inward_source_decay_threshold_at
-#print axioms Hilbert16.Separation.exists_band_background_decay_threshold_at
-#print axioms Hilbert16.Separation.exists_inward_band_defect_decay_threshold_at

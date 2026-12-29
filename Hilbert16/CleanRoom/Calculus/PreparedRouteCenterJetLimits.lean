@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
 import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterSurvival
-import Hilbert16.CleanRoom.CenterTerms
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Multiplicity
-import Hilbert16.CleanRoom.ReverseTaylor
 import Hilbert16.CleanRoom.Tools.BoundedJetLimits
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # The finite coefficient limits on the selected center line -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PreparedCenterLine
@@ -167,9 +153,5 @@ theorem selected_physical_jet_limits (high : 1 < p) (multiple : ∀ e, 1 ≤ e �
     (fun a => C.segment (clock a)) (grows.tendsto_atTop.eventually bound)
     (fun a => C.gap (clock a)) (C.small.comp grows.tendsto_atTop) input topNZ topOn lower
   exact lim.congr fun a => by simp only [clock, Function.comp_apply, C.actual]
-
-#print axioms selected_normalized_coefficients
-#print axioms top_jet_at_hits
-#print axioms selected_physical_jet_limits
 
 end Hilbert16.CleanRoom.PreparedCenterLine

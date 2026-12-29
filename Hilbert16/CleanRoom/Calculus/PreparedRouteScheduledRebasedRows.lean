@@ -1,14 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFlagComposition
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFlagRebase
-import Hilbert16.CleanRoom.FloorEligibility
 import Hilbert16.CleanRoom.RowGerm
+import Hilbert16.CleanRoom.Calculus.PreparedRouteFlagComposition
 /-! # The inserted background rows of the earlier primitive test -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -71,8 +65,5 @@ theorem ScheduledRebasedRows.comp {U : FlagSaturation O₀} {O' : OrdinaryFlag U
   intro i j fresh eq
   rintro ⟨l, hl⟩
   exact r.fresh i j fresh eq ⟨U.oldNode l, hl⟩
-
-#print axioms ScheduledFlagRebase.rebased_rows
-#print axioms ScheduledRebasedRows.comp
 
 end Hilbert16.CleanRoom.Route

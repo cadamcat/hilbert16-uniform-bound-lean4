@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.Displacement
 /-!

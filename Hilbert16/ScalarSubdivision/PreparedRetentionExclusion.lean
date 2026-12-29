@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.InheritedCoefficientBounds
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.PreparedCriticalIdentities
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.PreparedSlopeData
-import Hilbert16.ScalarSubdivision.PreparedSlopeSubdivision
-import Hilbert16.ScalarSubdivision.PreparedSmallSlopeBoxes
 import Hilbert16.ScalarSubdivision.RetentionCutoffs
+import Hilbert16.ScalarSubdivision.InheritedCoefficientBounds
 /-! # Exclusion of a second retention from the inherited absolute disk bound -/
 
 noncomputable section
@@ -92,8 +79,5 @@ theorem not_bounded_slope_of_zero_or_large {ρ α b : ℝ} (hα : 0 < α)
   · rw [hzero]
     exact fun h => (not_le.mpr hα) h.1
   · exact fun h => (not_le.mpr hlarge) h.2
-
-#print axioms RegularCriticalBranch.exists_prepared_retention_exclusion
-#print axioms not_bounded_slope_of_zero_or_large
 
 end Hilbert16.ScalarSubdivision

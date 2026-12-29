@@ -1,29 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.DisplayedMonomial
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The polynomial on a common independent product -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,20 +28,6 @@ theorem polynomial_joint (Y : PacketTuple C s) (p : PacketPolynomial s) :
       (Y.core i).realFunction_identity x (op.input_room i hx))
   · intro i
     exact ⟨Y.logarithm i,Y.backgroundAtlas i,Y.background i,Y.lift i⟩
-
-/-- Returning to the original inputs uses only the restriction
-of their actual real domains. Every central representative,
-signed array and lift is unchanged, also off the new room.
-Source: `04-calculus.tex:95–109,223–241,245–313`. -/
-theorem tuple_joint (U : Set (Space n)) (W : Set (Space k))
-    (Y : Fin s → PacketCore T F n b) (agree : Compatible C Y)
-    (inside : ∀ i, Inside (Y i) U W) (hc : Inside C U W)
-    (laws : ∀ i, ComplexDatumLaw (recut (Y i) U W (inside i))) (p : PacketPolynomial s) :
-    RootExpression.joint p Y
-      (polyOrdinaryTerminalCore (tuple C U W Y agree inside hc laws) p) := by
-  obtain ⟨domain,localEq,realEq,formal,frame⟩ :=
-    polynomial_joint (tuple C U W Y agree inside hc laws) p
-  exact ⟨fun i => (domain i).trans (inside i).2.2.2,localEq,realEq,formal,frame⟩
 
 namespace Calculation.Constant
 
@@ -90,15 +57,6 @@ theorem value (x : Space (n+k)) (hx : x ∈ (core C r).realDomain) :
     (core C r).realFunction x = (r : ℂ) :=
   (identity C r).2.2.1 x hx
 
-theorem restriction : PacketRestriction C (core C r) :=
-  (polyOrdinaryCentralOperation (inputs C) (.constant r)).restriction
-
-#print axioms identity
-#print axioms restriction
-
 end Calculation.Constant
-
-#print axioms polynomial_joint
-#print axioms tuple_joint
 
 end Hilbert16.CleanRoom

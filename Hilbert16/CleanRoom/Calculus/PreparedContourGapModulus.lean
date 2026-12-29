@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedGoodGapControl
 /-! # A common modulus for the contour's real gap ratios -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -76,8 +75,5 @@ def VanishingModulus.sqrt (E : VanishingModulus) : VanishingModulus where
       Real.continuous_sqrt.continuousAt
     rw [Real.sqrt_zero] at continuous
     exact continuous.comp E.tends_zero
-
-#print axioms preparedGapRatio_le_sqrt_error
-#print axioms VanishingModulus.sqrt
 
 end Hilbert16.CleanRoom

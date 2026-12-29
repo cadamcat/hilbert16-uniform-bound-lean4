@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalAlong
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
 import Hilbert16.CleanRoom.Calculus.PositiveZeroEarlierRooms
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.FirstLeafItemRoom
-import Hilbert16.Separation.Pending.UniformTerminalFamily
 /-! # Terminal families along certified families at the nonpositive leaves of a positive packet
 
 In a positive packet every leaf whose first nonzero coordinate is negative, or which is zero, has zero earlier subtrees:
@@ -28,7 +13,6 @@ exist at the leaf for every joinless request whose larger box lies in the ball, 
 nested rooms.
 Source: `03-separation.tex:91–112,1094–1166,1211–1299,1335–1427`; `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,65 +65,5 @@ theorem earlierZero_of_firstNegative (positive : C.tree.array.IsPositive) {ell :
           linarith
   have lower := exponentOfCoordinates_lt_of_first_difference (exponentCoordinates m ν) 0 j hbefore hneg
   exact positive sign ν (by simpa only [exponentOfCoordinates_coordinates, exponentOfCoordinates_zero] using lower)
-
-/-- A vector whose prefix at a band has its first nonzero coordinate negative has its first nonzero coordinate
-negative. -/
-theorem firstNegative_of_prefix {ell : Space m} {j : Fin m} (h : FirstNegative (prefixCoefficients ell j)) :
-    FirstNegative ell := by
-  obtain ⟨r, hr0, hrneg⟩ := h
-  refine ⟨⟨r.val, lt_trans r.isLt j.isLt⟩, fun i hi => ?_, hrneg⟩
-  have hi' : i.val < r.val := hi
-  exact hr0 ⟨i.val, lt_trans hi' r.isLt⟩ (Fin.mk_lt_mk.mpr hi')
-
-/-- The prefixes at bands up to the last are kept by a change at the last band. -/
-theorem prefixCoefficients_update_last {ell : Space m} {p j : Fin m} (hp : p.val + 1 = m) (hj : j ≤ p) (e : ℝ) :
-    prefixCoefficients (Function.update ell p e) j = prefixCoefficients ell j := by
-  funext i
-  have hne : (⟨i.val, lt_trans i.isLt j.isLt⟩ : Fin m) ≠ p := by
-    intro h
-    have h1 := congrArg Fin.val h
-    have := i.isLt
-    have : j.val ≤ p.val := hj
-    simp only at h1
-    omega
-  exact Function.update_of_ne hne e ell
-
-/-- At a leaf which is zero or whose first nonzero coordinate is negative, in a positive packet whose datum has the
-capped terminal families at the distance `Lc` at the leaf, there is a small closed ball about the germ such that the
-terminal families along certified families at the distance `Lc` exist at the leaf for every joinless request whose
-larger box lies in the ball. -/
-theorem terminalAlongCertifiedAt_of_firstNegativeUsing {mode : TerminalStripMode} (D : PacketData C) (positive : C.tree.array.IsPositive)
-    {ell : Space m} (hell : ell = 0 ∨ FirstNegative ell)
-    (capped : CappedTerminalAtDistanceUsing mode D (exponentOfCoordinates m ell) Lc) :
-    ∃ r : ℝ, 0 < r ∧ ∀ R₀ : PacketRequest m n k b, R₀.retainedJoins = ∅ →
-      R₀.ordinary.larger ⊆ Metric.closedBall (fun j => (b j : ℂ)) r →
-      TerminalAlongCertifiedAtUsing mode D R₀ (packetLastBand C) (packetLastBand_last C) ell (ell (packetLastBand C)) Lc := by
-  have hν : exponentCoordinates m (exponentOfCoordinates m ell) = ell := exponentCoordinates_ofCoordinates m ell
-  have ez : ∀ (p : Fin m) (a : ℝ), a < exponentCoordinates m (exponentOfCoordinates m ell) p →
-      ZeroSubtree C.tree (PacketLabel.child p
-        (prefixCoefficients (exponentCoordinates m (exponentOfCoordinates m ell)) p) a) := by
-    rw [hν]
-    exact earlierZero_of_firstNegative positive hell
-  obtain ⟨r, hr, troom, iroom⟩ := exists_zero_earlier_rooms C (exponentOfCoordinates m ell)
-    (fun c hc => ez _ c hc)
-  refine ⟨r, hr, fun R₀ nj box => ?_⟩
-  have h := terminalAlongCertifiedAt_of_chainUsing (mode := mode) D (exponentOfCoordinates m ell) ez capped R₀ nj _
-    (isCompact_closedBall _ _) box troom iroom
-  rw [hν] at h
-  exact h
-
-theorem terminalAlongCertifiedAt_of_firstNegative (D : PacketData C) (positive : C.tree.array.IsPositive)
-    {ell : Space m} (hell : ell = 0 ∨ FirstNegative ell)
-    (capped : CappedTerminalAtDistance D (exponentOfCoordinates m ell) Lc) :
-    ∃ r : ℝ, 0 < r ∧ ∀ R₀ : PacketRequest m n k b, R₀.retainedJoins = ∅ →
-      R₀.ordinary.larger ⊆ Metric.closedBall (fun j => (b j : ℂ)) r →
-      TerminalAlongCertifiedAt D R₀ (packetLastBand C) (packetLastBand_last C) ell (ell (packetLastBand C)) Lc :=
-  terminalAlongCertifiedAt_of_firstNegativeUsing (mode := .slow) D positive hell capped
-
-#print axioms earlierZero_of_firstNegative
-#print axioms firstNegative_of_prefix
-#print axioms prefixCoefficients_update_last
-#print axioms terminalAlongCertifiedAt_of_firstNegativeUsing
-#print axioms terminalAlongCertifiedAt_of_firstNegative
 
 end Hilbert16.CleanRoom

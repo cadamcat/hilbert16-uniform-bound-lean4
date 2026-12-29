@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.InwardCutoffCosts
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
 import Hilbert16.Separation.RectangleJoinCosts
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceGeometry
 /-!
 Cutoffs whose first positive child precedes the current level have a
 stronger exponential cost on the preceding rectangle. The inward source
@@ -134,6 +117,3 @@ theorem exists_early_cutoffSource_preceding_proxy_bound (Q : CoupledQuantitative
   exact (div_le_self (Real.exp_pos _).le hrateOne).trans (hexp.trans hsource)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_active_cutoffSource_cost_threshold
-#print axioms Hilbert16.Separation.exists_early_cutoffSource_preceding_proxy_bound

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.GoodPhase
 /-!

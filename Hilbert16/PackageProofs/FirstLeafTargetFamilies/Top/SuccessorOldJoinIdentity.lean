@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.CollarGeometry
+import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.UpdatedPieceValues
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.CutClockThresholds
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathReadiness
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.UpdatedPieceValues
 /-!
 # Exact old-join identities on one ready successor collar
 

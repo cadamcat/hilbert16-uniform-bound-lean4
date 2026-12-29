@@ -1,28 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularCappedScalarCutoffs
-import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.PacketCalculus.CertifiedBackground
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Continuation below an angular cap
 
 A selected scalar continuation keeps the capped angles of its held
@@ -32,7 +8,6 @@ Source: 03-separation.tex:91–112,142–147,191–205;
 04-calculus.tex:34–77,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -166,9 +141,5 @@ theorem PreparedScalarAnswers.withAngularCap_cutoffs (P : PreparedScalarAnswers 
     ∀ a ε, (P.withAngularCap shape cutoffs cap positive).PreciseAtWithCutoffs a ε 0 0 := by
   intro a ε ι B angular carried angles seed
   exact scalar_cutoffs_after_capping P shape cap positive a ε (cutoffs a ε) B angular carried angles seed
-
-#print axioms PreparedScalarAnswers.later_after_capping
-#print axioms PreparedScalarAnswers.withAngularCap
-#print axioms PreparedScalarAnswers.withAngularCap_cutoffs
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

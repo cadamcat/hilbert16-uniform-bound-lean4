@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.LogAtlas
 import Hilbert16.TerminalAnnuli.TransverseRegular
 /-!
@@ -55,28 +52,6 @@ structure GenAtlas (P : ScalarIdentityPiece A) where
       HasFDerivAt (fun z => clock j (Fin.append (param V) (planeCoordinates z))) dΘ z₀ ∧
       HasFDerivAt (fun z => state j (Fin.append (param V) (planeCoordinates z))) dΥ z₀ ∧
       ∃ w : Plane, dΘ w = 0 ∧ dΥ w ≠ 0
-
-/-- The same atlas with the reversed clock orientation. -/
-def GenAtlas.neg (G : GenAtlas P) : GenAtlas P where
-  sign := -G.sign
-  sign_cases := by rcases G.sign_cases with h | h <;> simp [h]
-  paramCount := G.paramCount
-  param := G.param
-  count := G.count
-  domain := G.domain
-  domain_open := G.domain_open
-  clock := fun j x => -G.clock j x
-  state := G.state
-  clock_analytic := fun j => (G.clock_analytic j).neg
-  state_analytic := G.state_analytic
-  charted := G.charted
-  covered := G.covered
-  regular := by
-    intro V hV j z₀ hz₀ hdom hu
-    obtain ⟨dΘ, dΥ, hΘ, hΥ, w, hw0, hwne⟩ := G.regular V hV j z₀ hz₀ hdom hu
-    refine ⟨-dΘ, dΥ, ?_, hΥ, w, ?_, hwne⟩
-    · exact hΘ.neg
-    · simp [hw0]
 
 theorem genAppend_analytic {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m n : ℕ}
     {f : E → Space m} {g : E → Space n} {y : E}
@@ -154,9 +129,6 @@ def genOfAtlas (C : LogChartAtlas P) : GenAtlas P where
     rw [hval] at h0
     exact inv_ne_zero hune h0
 
-#print axioms GenAtlas.neg
-#print axioms genOfAtlas
-
 /-- The chart differentials of a logarithmic atlas, for reuse by
 straightened atlases built over the same charts. -/
 theorem logAtlas_regTriple (C : LogChartAtlas P) (V : PolynomialVectorField)
@@ -171,7 +143,5 @@ theorem logAtlas_regTriple (C : LogChartAtlas P) (V : PolynomialVectorField)
         dΥ z₀ ∧
       ∃ w : Plane, dΘ w = 0 ∧ dΥ w ≠ 0 :=
   (genOfAtlas C).regular V hV j z₀ hz₀ hdom hu
-
-#print axioms logAtlas_regTriple
 
 end Hilbert16.TerminalAnnuli

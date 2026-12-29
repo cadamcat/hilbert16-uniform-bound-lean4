@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.MixedLayers.Weighted.Pending.Sources.RealProjection
 import Hilbert16.MixedLayers.Weighted.Pending.Sources.RuleRational
 import Hilbert16.MixedLayers.Weighted.RawDefs
 /-! # Uniform jet bounds for the auxiliary coordinate cutoffs -/

@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialGoodCollarEarlierBand
 /-! # The band containing the good collar or side at a sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -55,7 +50,5 @@ theorem initialBand_above_lower_good_unique
   · exact congrArg (Prod.mk s) equal
   · exact (initialGoodCollar_excludes_earlier_band E T rooms later late error (rates i) (half i)
       (gaps j i later) insideI first insideJ).elim
-
-#print axioms initialBand_above_lower_good_unique
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

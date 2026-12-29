@@ -1,40 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.OrdinaryTerminal
-import Hilbert16.CleanRoom.Calculus.PreparedAtlasFromSelectedReplies
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.SelectedBoundedPreparedReplies
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SelectedWindowNativeReply
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowComparisonNativeGraph
 import Hilbert16.CleanRoom.Calculus.WindowServiceTrialOrder
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.PreparedAtlasFromSelectedReplies
 /-! # The marked graph of a square from its selected equation replies -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,8 +33,6 @@ theorem CoreSquare.RegionReads.oneRoomReads {S : CoreSquare P} (read : S.RegionR
   obtain ⟨T, T0, reads⟩ := bounds d weight ε hε
   refine ⟨T, T0, fun v hv => reads v ?_⟩
   exact mem_iInter.mp hv ⟨d, Nat.lt_succ_of_le hd⟩
-
-#print axioms CoreSquare.RegionReads.oneRoomReads
 
 end Reads
 
@@ -97,8 +67,6 @@ theorem exists_sheetGraph_marked_of_selectedBoundedReplies
   obtain ⟨G, power, marks, order⟩ := exists_sheetGraph_marked X L weight0
   exact ⟨X, L, G, hfloor, X.reads.oneRoomReads, power, marks, order⟩
 
-#print axioms exists_sheetGraph_marked_of_selectedBoundedReplies
-
 /-- The selected regular equations serve the comparison on the same
 marked graph that their real first-band reads construct.
 Source: `04-calculus.tex:42–77,199–241,663–694,795–1004`. -/
@@ -129,7 +97,5 @@ theorem exists_sheetGraph_comparison_of_selectedBoundedReplies
     exact nativeWindowEquationSelections_of_admittedPreparedReplies words (fun _ => 1) (fun _ => one_pos)
       datum supply full carrier native
   exact ⟨X, L, G, hfloor, reads, power, marks, order, G.windowComparisonGraph_of_nativeFrameClasses weight0 frame equation⟩
-
-#print axioms exists_sheetGraph_comparison_of_selectedBoundedReplies
 
 end Hilbert16.CleanRoom

@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredMovedColumns
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredPrecedingUpgrade
-import Hilbert16.CleanRoom.Calculus.AngularRectangleMeasuredCosts
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.NumberSpeedPremise
-import Hilbert16.CleanRoom.Calculus.NumberWeightedPrecision
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.TerminalRatioRecordClock
 import Hilbert16.CleanRoom.Calculus.TerminalShiftedUpgradeClock
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.ShiftedCopies
-import Hilbert16.Separation.SourceEnvelopePackage
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredMovedColumns
 /-! # The measured upgrade on shifted columns
 
 Moving a working anchor preserves the exact source values and
@@ -33,7 +9,6 @@ family and the upgrade returns at the same precision.
 Source: 03-separation.tex:91–112,799–817,959–1053,1380–1392.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -45,49 +20,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
   {A' : ControlledPacketTests F b R' ι} {E' : ∀ i, PacketEvaluation C (A'.test i)}
   {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell} {G' : CoupledFamily A' E' p ell}
-
-/-- The measured floor for bounded-slope critical sources survives a source copy. -/
-theorem CopiedSourceMeasures.boundedFloor (copy : CopiedSourceMeasures G G')
-    {r : ℝ} (paid : BoundedCriticalSourceFloor G r) : BoundedCriticalSourceFloor G' r := by
-  intro i sign q z active critical
-  obtain ⟨index, info⟩ := copy i sign
-  obtain ⟨_, value, _, precision, lower, read⟩ := info q
-  rw [value] at active
-  rw [precision, lower]
-  apply paid i sign (index q) z active
-  exact (read (fun {_} mechanism => BoundedCriticalMechanism p mechanism)).mp critical
-
-/-- The rectangle's critical case uses only the mechanism and reference
-logarithms at the source point. -/
-theorem CopiedSourceMeasures.rectangleFloor (copy : CopiedSourceMeasures G G')
-    (paths : ∀ i, (A'.test i).path = (A.test i).path) {r : ℝ}
-    (paid : ∀ i sign (hp : 0 < p.val) q z, ((G.packet i sign).source q).value z ≠ 0 →
-      CriticalRectangleSource G hp i sign q z →
-      r ≤ ((G.packet i sign).source q).precision * ((G.packet i sign).source q).costLower) :
-    ∀ i sign (hp : 0 < p.val) q z, ((G'.packet i sign).source q).value z ≠ 0 →
-      CriticalRectangleSource G' hp i sign q z →
-      r ≤ ((G'.packet i sign).source q).precision * ((G'.packet i sign).source q).costLower := by
-  intro i sign hp q z active critical
-  obtain ⟨index, info⟩ := copy i sign
-  obtain ⟨_, value, _, precision, lower, read⟩ := info q
-  have onNew : CriticalRectangleMechanism p hp (A'.test i).path z ((G'.packet i sign).source q).mechanism :=
-    critical
-  rw [paths i] at onNew
-  rw [value] at active
-  rw [precision, lower]
-  apply paid i sign hp (index q) z active
-  exact (read (fun {_} mechanism => CriticalRectangleMechanism p hp (A.test i).path z mechanism)).mp onNew
-
-/-- Copying the gluing mechanism and its two measured factors preserves the floor. -/
-theorem CopiedSourceMeasures.joinFloor (copy : CopiedSourceMeasures G G')
-    {r : ℝ} (paid : JoinSourceFloor G r) : JoinSourceFloor G' r := by
-  intro i sign q z active j hj
-  obtain ⟨index, info⟩ := copy i sign
-  obtain ⟨_, value, _, precision, lower, read⟩ := info q
-  rw [value] at active
-  rw [precision, lower]
-  apply paid i sign (index q) z active j
-  exact (read (fun {_} mechanism => mechanism.joinIndex = some j)).mp hj
 
 /-- The selected preceding-join floor follows the copied physical source. -/
 theorem CopiedSourceMeasures.precedingFloor (copy : CopiedSourceMeasures G G')
@@ -176,9 +108,5 @@ theorem precedingUpgrade_of_measured_shift_window_clockWithin (Q : CoupledQuanti
   · rwa [← comparison, hprec]
   · rw [hmargin]
     exact add_le_add_left margin _
-
-#print axioms precedingUpgrade_of_measured_shift_window_clockWithin
-#print axioms CopiedSourceMeasures.boundedFloor
-#print axioms CopiedSourceMeasures.rectangleFloor
 
 end Hilbert16.CleanRoom

@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ChartExistence
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableInstance
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedExistence
+import Hilbert16.MixedLayers.ChartExistence
 import Hilbert16.MixedLayers.SeparatedInstance
-import Hilbert16.MixedLayers.TerminalRecipe
 import Hilbert16.RawPackets.MixedForwardCohortSources
 /-! # The charge charts which the source writes down
 
@@ -23,7 +9,6 @@ Comparable clocks have a chart from proportional or from separated clocks.
 The replay on a refined flag reads which of the two constructions is used.
 Source: `08-mixed.tex:209–517,1366–1423`, `04-calculus.tex:1107–1144`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -53,7 +38,5 @@ theorem exists_charge_source (G : MixedTreeCoefficients S) (Q : MixedClusterCalc
     exact ⟨_, .separated compatible X⟩
   · obtain ⟨X⟩ := exists_mixedComparableChart G Q C compatible word _ order proportional A rfl
     exact ⟨_, .proportional compatible X⟩
-
-#print axioms exists_charge_source
 
 end Hilbert16.MixedLayers

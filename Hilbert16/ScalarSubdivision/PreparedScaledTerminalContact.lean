@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedScaledContactSubdivision
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 import Hilbert16.ScalarSubdivision.TerminalBoxRestriction
 /-! # Completing small-profile terminal cuts by contact charts -/
 
@@ -65,7 +56,5 @@ theorem preparedScaledTerminal_or_contact_of_cut {C : Set (Space (a + 1))}
   obtain ⟨j, l, hk⟩ := hG k
   rw [hk]
   exact hF j l
-
-#print axioms preparedScaledTerminal_or_contact_of_cut
 
 end Hilbert16.ScalarSubdivision

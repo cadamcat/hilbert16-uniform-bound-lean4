@@ -1,11 +1,9 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.MonoRoot
 import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.PackageProofs.RetainedContours.Construction.MonoRoot
 /-!
 # Level curves of the band phases
 

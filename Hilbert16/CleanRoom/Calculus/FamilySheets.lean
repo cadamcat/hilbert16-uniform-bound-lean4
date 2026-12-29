@@ -1,36 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
+import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.RecordedSheets
 import Hilbert16.CleanRoom.Calculus.SheetReads
 import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.ExponentialMonomial.SeriesTail
 /-! # The recorded sheets of a tuned family
 
 At a far target of a tuned family there is a recorded sheet at the mark of its path. Every recorded sheet with this
@@ -38,7 +10,6 @@ mark at the input of the target has the same germ, so all of them have the bound
 contracted root.
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,95–109,223–241,663–709,825–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -58,17 +29,6 @@ theorem RecordedSheet.germ {S : RealSquarePacketSystem P} {X : CentreScheme F n 
     (h' : RecordedSheet S X K sign band mark sheet') : sheet.graph =ᶠ[𝓝 y] sheet'.graph :=
   RecordedIndex.agree unique (⟨(mark, ⟨y, sheet⟩), h⟩ : RecordedIndex S X K sign band)
     ⟨(mark, ⟨y, sheet'⟩), h'⟩ rfl y ⟨sheet.contains, sheet'.contains⟩
-
-theorem TubeRootAt.weaken {S : RealSquarePacketSystem P} {R : PacketRealImplicitRoom S}
-    {branch : RealOrdinaryBranch R.problem} {W : PacketRequest m n k b} {test : PacketTest F n b W} {sign : Bool}
-    {band : Fin m} {z : ℂ} {mark : Tag} {N broad : ℕ} {broadRadius C C' : ℝ}
-    {value : ComplexSpace (n + k) → ComplexSpace q}
-    (h : TubeRootAt branch test sign band z mark N broad broadRadius C value) (le : C ≤ C') :
-    TubeRootAt branch test sign band z mark N broad broadRadius C' value := by
-  obtain ⟨E, jacobian, trial, residual, root, chart, source, ball_, linear, real, reference, anchor, height, radius,
-    small, germ⟩ := h
-  exact ⟨E, jacobian, trial, residual, root, chart, source, ball_, linear, real, reference, anchor, height,
-    radius.trans le, small.trans le, germ⟩
 
 /-- A far target of a band above the real ray, whose column lies on the real branch and in the source of the
 branch of the square. Source: `04-calculus.tex:46–77,675–687,795–849`. -/
@@ -145,8 +105,5 @@ theorem branch_along {S : RealSquarePacketSystem P} {R : PacketRealImplicitRoom 
   have continuous := (realTestPath_analyticAt_backstep T ⟨0, T.path.smallestNode.pos⟩ rfl cut).continuousAt
   filter_upwards [continuous.eventually (R.problem.source_open.mem_nhds inside)] with s hs
   exact same _ hs
-
-#print axioms RecordedSheet.germ
-#print axioms branch_along
 
 end Hilbert16.CleanRoom

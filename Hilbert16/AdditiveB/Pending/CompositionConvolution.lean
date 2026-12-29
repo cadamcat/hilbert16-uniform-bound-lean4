@@ -1,9 +1,5 @@
 import Hilbert16.AdditiveB.ComparisonDefs
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.MajorantEvalSum
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The linear composition majorant is a convolution with a convergent kernel -/
 
 noncomputable section

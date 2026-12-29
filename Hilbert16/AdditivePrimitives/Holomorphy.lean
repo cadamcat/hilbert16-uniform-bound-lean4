@@ -1,6 +1,5 @@
 import Hilbert16.AdditivePrimitives.PolydiscCauchy
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
 /-!
 # Holomorphic orbit averages are analytic
 

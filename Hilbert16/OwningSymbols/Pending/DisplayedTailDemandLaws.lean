@@ -1,36 +1,12 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.Pending.BackgroundRequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.DisplayedDemandAtPrefix
-import Hilbert16.OwningSymbols.Pending.DisplayedEnteringLabels
 import Hilbert16.OwningSymbols.Pending.DisplayedFixedOrigins
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.OwningSymbols.Pending.DisplayedDemandAtPrefix
+import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
+import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
 /-! # Held demands of the displayed monomial tail
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -93,8 +69,5 @@ theorem PacketTailCore.preservesZeroAtOrBeyond_of_displayedDemand {C : PacketCor
   exact displayedSourceRequest_underZeroAtOrBeyond C γ
     (fun a ha => zero a (ha.trans_le (Fin.le_iff_val_le_val.mp earlier))) scale scaleRep
     (tailRequested_underPrefix input root)
-
-#print axioms PacketTailCore.heldWithZeros_of_displayedDemand
-#print axioms PacketTailCore.preservesZeroAtOrBeyond_of_displayedDemand
 
 end Hilbert16.OwningSymbols

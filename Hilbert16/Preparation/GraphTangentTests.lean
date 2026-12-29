@@ -1,15 +1,10 @@
 import Mathlib.Analysis.Analytic.Within
 import Mathlib.Analysis.Calculus.Deriv.Shift
-import Hilbert16.Preparation.AnalyticSlices
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCells
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
 import Hilbert16.Preparation.DefinableZeroExtension
-import Hilbert16.Preparation.DerivativeDefinabilityStatement
+import Hilbert16.Preparation.DefinableArithmetic
 import Hilbert16.Preparation.GraphTangentSigns
-import Hilbert16.Preparation.Statements
+import Hilbert16.Preparation.AnalyticSlices
+import Hilbert16.Preparation.DerivativeDefinabilityStatement
 /-!
 # Global tangent tests for analytic graphs
 

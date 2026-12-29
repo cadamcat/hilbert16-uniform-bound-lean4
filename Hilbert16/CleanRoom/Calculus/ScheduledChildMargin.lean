@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChildIsolation.FiniteBudget
 import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
 import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
 /-! # The uniform margin of an original negative child
 
 Fix a gap to the larger exponents and to zero before the words.
@@ -17,7 +10,6 @@ to a fixed fraction of the join cost.
 Source: `02-flags.tex:581–630`, `03-separation.tex:1053–1115`,
 `04-calculus.tex:494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -79,8 +71,5 @@ theorem collarLower (A : ControlledPacketTests F b R ι) (angle : ∀ i, ε ≤ 
   refine div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ v0) two_pos.le
   exact (mul_le_mul_of_nonneg_left (angle i) (Real.exp_pos _).le).trans
     (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by linarith)) u.le)
-
-#print axioms DeletedChild.margin
-#print axioms collarLower
 
 end Hilbert16.CleanRoom.Route

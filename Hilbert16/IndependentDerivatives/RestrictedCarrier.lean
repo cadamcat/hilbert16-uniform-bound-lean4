@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The chart of a restricted core
 
 A restriction of a packet core has the same backgrounds and the same real determinations on its smaller real
 room. Its real backgrounds are therefore those of the original core, and it keeps the chart of the data.
 Source: `04-calculus.tex:36–57,95–109,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -55,8 +45,5 @@ theorem PacketRestriction.realBackground_eqOn (H : PacketRestriction C D) :
 /-- A restriction keeps the chart of the data. Source: `04-calculus.tex:36–57,223–241`. -/
 def FamilyCarrier.restrict (V : FamilyCarrier C) (H : PacketRestriction C D) : FamilyCarrier D :=
   V.transfer D H.real_subset H.realScale_eqOn H.realBackground_eqOn
-
-#print axioms PacketRestriction.realScale_eqOn
-#print axioms PacketRestriction.realBackground_eqOn
 
 end Hilbert16.Blueprint

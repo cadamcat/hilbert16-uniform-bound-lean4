@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.AnalyticStepBound
+import Hilbert16.OneRateLayers.LayerPresentationDefs
 import Hilbert16.OneRateLayers.Pending.AnalyticStepDecay
 /-!
 # Soft inverse-clock truncations are close to sharp ones

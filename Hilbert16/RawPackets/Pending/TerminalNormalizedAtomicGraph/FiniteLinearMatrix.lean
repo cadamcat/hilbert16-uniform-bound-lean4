@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CramerExpressions
 /-! # The coordinate matrix of an actual finite continuous linear map -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

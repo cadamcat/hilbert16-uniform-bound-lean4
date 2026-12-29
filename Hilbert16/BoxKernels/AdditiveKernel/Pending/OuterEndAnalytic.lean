@@ -1,9 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.OuterEndSpec
 import Hilbert16.Rotation.ParameterImplicit
+import Hilbert16.BoxKernels.AdditiveKernel.Pending.OuterEndSpec
 noncomputable section
 
 namespace Hilbert16.BoxKernels

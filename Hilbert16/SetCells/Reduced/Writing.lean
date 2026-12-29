@@ -1,8 +1,4 @@
-import Mathlib.Analysis.Analytic.Composition
-import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.Defs
 /-!
 # Prepared writings

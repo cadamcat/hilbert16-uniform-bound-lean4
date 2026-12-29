@@ -1,32 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Equation
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.EquationAppend
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.Field
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RootRoom
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.BranchGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ImplicitCompare
-import Hilbert16.CleanRoom.ReplayPassive
-import Hilbert16.CleanRoom.SolveFrozen
-import Hilbert16.CleanRoom.SolveGraphs
 import Hilbert16.CleanRoom.SolvePoint
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
-import Hilbert16.ImplicitRoots.ImplicitBounds
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRegularGraph
 /-! # The root jets of two matched regular equations -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -190,10 +166,5 @@ theorem compare_at (JW : ScheduledPreparedRegularStep (Stage.system YW idxW read
     exact bound _ h₂ j hj1 (by omega)
   exact implicitGraph_compare_at G₁ G₂ rfl rfl hyW hyU hM hK0
     (add_nonneg hε₀ (mul_nonneg hM (mul_nonneg (norm_nonneg _) hδ0))) le_rfl le_rfl hβ0 (order := k) le_rfl le_rfl hJ₁ hJ₂ hF hdiff hβW hβU
-
-#print axioms solutionGraph
-#print axioms selectGraph
-#print axioms solution_equation_append
-#print axioms compare_at
 
 end Hilbert16.CleanRoom.Route.ScheduledRoots

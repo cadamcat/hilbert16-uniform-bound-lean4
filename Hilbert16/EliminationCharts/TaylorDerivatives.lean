@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
 import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.ReplayAtoms
-import Hilbert16.EliminationCharts.SegmentTaylor
 /-!
 # Independent derivatives of reverse Taylor formulas
 
@@ -190,15 +187,5 @@ theorem ambientJet_reverseTaylor (hf : AnalyticAt ℝ f x) (slot i : Fin D) (n :
   rw [hsum, Finset.sum_add_distrib, hweight, hmain]
   dsimp [δ]
   ring
-
-#print axioms ambientJet_swap
-#print axioms ambientJet_append
-#print axioms ambientJet_perm
-#print axioms ambientJet_replicate_coordinate
-#print axioms analyticAt_reverseTaylorWeight
-#print axioms ambientJet_reverseTaylorWeight_zero
-#print axioms ambientJet_reverseTaylorWeight_succ
-#print axioms analyticAt_reverseTaylor
-#print axioms ambientJet_reverseTaylor
 
 end Hilbert16.EliminationCharts

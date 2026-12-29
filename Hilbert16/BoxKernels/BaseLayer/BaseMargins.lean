@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.BaseLayer.BaseKernel
-import Hilbert16.BoxKernels.BaseLayer.BaseRoom
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
 import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LitExpr
 /-!
 # Admission margins of small-base one-rate rooms
 
@@ -103,7 +97,5 @@ theorem broomM_iff (z : Space Dm) :
     · exact (hH j).mpr (hnH.mp h2 j) b
     · exact hZ.mpr h3 b
     · exact (hP s).mpr (hnP.mp h4 s) b
-
-#print axioms broomM_iff
 
 end Hilbert16.BoxKernels

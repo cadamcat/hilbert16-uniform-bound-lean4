@@ -1,12 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.FlagCalculus.TargetFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawLowerPowerBarrier
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-! # The shifted side barrier at an already paid side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -65,9 +61,5 @@ theorem shiftedSideBarrier_hasDerivAt (G : AngularGeometry P) (sign : Bool) (j :
   simpa only [shiftedSideBarrier, Complex.sub_re, Complex.ofReal_re, atHeight_re] using
     derivative.sub_const (((G.determination sign j).barrier j G.sideWeight G.sidePower
       (atHeight sign u ((G.room sign j).side u))).re)
-
-#print axioms shiftedSideBarrier_approximation
-#print axioms shiftedSideBarrier_nonpos_at_paidSide
-#print axioms shiftedSideBarrier_hasDerivAt
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,42 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerLeafBridge
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixRaw
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.LayerTerminalCoefficient
 import Hilbert16.OneRateLayers.Pending.LayerTerminalLeafBall
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
+import Hilbert16.OneRateLayers.Pending.LayerTerminalCoefficient
+import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 /-! # Requested jets of the terminal raws of a layer jet -/
 
 noncomputable section
@@ -251,19 +219,5 @@ theorem layer_terminal_requestedRawJet_bound (X : LayerChargeDescription Φ) (C 
   have hle : Kc (sign, α) ≤ ∑ t ∈ (requestedMainLabels W), Kc t :=
     Finset.single_le_sum (f := Kc) (fun t _ => hKc0 t) hm'
   exact (hKc (sign, α) hm' hl wd (hNw wd hwd) r x hx hxΩ).trans hle
-
-/-- The terminal jet bound for explicitly listed labels. -/
-theorem layer_terminal_rawJet_bound (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    (R : PacketRequest m n k b) :
-    ∃ Kt : ℝ, 0 ≤ Kt ∧ ∀ sign (α : PacketLabel m), α.1 = Fin.last m →
-      (sign, α) ∈ (layerRequestPlan X C hC A word R).working.labels →
-      ∀ wd ∈ (layerRequestPlan X C hC A word R).working.derivatives,
-      ∀ (r : ((layerJet X C hC A word).raw sign α).Representative) (x : ComplexSpace (n + k)),
-        x ∈ ((layerJet X C hC A word).raw sign α).domain r →
-        complexOrdinaryPart x ∈ (layerRequestPlan X C hC A word R).working.ordinary.larger →
-        ‖complexIndependentJet wd (((layerJet X C hC A word).raw sign α).value r) x‖ ≤ Kt := by
-  obtain ⟨K, nonnegative, bounded⟩ := layer_terminal_requestedRawJet_bound X C hC A word R
-  exact ⟨K, nonnegative, fun sign α terminal listed => bounded sign α terminal (Or.inl listed)⟩
 
 end Hilbert16.OneRateLayers

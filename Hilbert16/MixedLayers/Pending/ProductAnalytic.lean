@@ -1,9 +1,5 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
 import Hilbert16.MixedLayers.Pending.ProductCongr
 import Hilbert16.OneRateLayers.Pending.CoeffMulAnalytic
-import Hilbert16.OneRateLayers.Pending.FiniteFastCoeff
 /-!
 # Analytic dependence of coefficient products
 -/

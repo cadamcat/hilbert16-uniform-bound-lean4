@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialAuxiliaryHeight
-import Hilbert16.ChartRoomContinuation.InitialGoodCollarPhase
-import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
 import Hilbert16.ChartRoomContinuation.InitialSideAuxiliaryHeightLeSix
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.ChartRoomContinuation.InitialGoodCollarPhase
+import Hilbert16.ChartRoomContinuation.InitialAuxiliaryHeight
 /-! # Squared tangent separation at the original side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -96,7 +87,5 @@ theorem initialBand_auxiliary_side_tan_gap_of_le_six
       _ = a ^ 2 * v * (v ^ 7 / W) := by rw [pow_succ]; ring
       _ ≤ a ^ 2 * v * (v - s) := mul_le_mul_of_nonneg_left gap (by positivity)
       _ ≤ _ := scaled.trans (le_abs_self _)
-
-#print axioms initialBand_auxiliary_side_tan_gap_of_le_six
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

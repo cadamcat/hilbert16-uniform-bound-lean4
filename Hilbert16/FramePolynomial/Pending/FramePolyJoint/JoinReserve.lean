@@ -1,11 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedJoinRoom
 import Hilbert16.FramePolynomial.Pending.NumericalReserveEvent
 /-!
@@ -39,15 +31,6 @@ def boundsRaiseJoinReserve (B : DifferentiatedPacketBounds T E) (reserve : ℝ)
             (mul_pos src.term.precision_positive src.term.costLower_positive).le) }
     sourceLossEvent := frameFixedSourceLossEvent_changeReserve B.toUniformPacketBounds
       B.fixedSourceLossData _ rfl rfl B.sourceLossEvent }
-
-/-- Enlarging a reserve leaves all uniform data, numerical loss events and normalizations identical. -/
-theorem boundsRaiseJoinReserve_data (B : DifferentiatedPacketBounds T E) (reserve : ℝ)
-    (hle : B.joinReserve ≤ reserve) (hres1 : reserve < 1) :
-    (boundsRaiseJoinReserve B reserve hle hres1).toUniformPacketBounds = B.toUniformPacketBounds ∧
-    (boundsRaiseJoinReserve B reserve hle hres1).normalization = B.normalization ∧
-    (boundsRaiseJoinReserve B reserve hle hres1).joinWeight = B.joinWeight ∧
-    (boundsRaiseJoinReserve B reserve hle hres1).joinReserve = reserve :=
-  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- A reserve times a retained fraction is bounded by the reserve. -/
 theorem joinReserve_le_of_retained (B : DifferentiatedPacketBounds T E)

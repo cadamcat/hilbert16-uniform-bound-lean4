@@ -1,38 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
-import Hilbert16.CleanRoom.Calculus.ListedPower
+import Hilbert16.CleanRoom.Calculus.WideSquare
 import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.RoomSlotWindowBackgrounds
 import Hilbert16.CleanRoom.Calculus.RootWindowOrderBound
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SolvedSlotCharts
 import Hilbert16.CleanRoom.Calculus.SolvedWindowBoundedOrders
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
+import Hilbert16.CleanRoom.Calculus.ListedPower
 /-! # Window service on a selected chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -54,21 +31,6 @@ def ChartWindowService (V : ServedChart C) : Prop :=
       ∀ p : ℝ, 2 < p → p ≤ V.power → ∀ Q : PacketRequest m n k b,
         Q.jetOrder ≤ B → Q.taylorOrder ≤ B → (∀ j, Q.maximumJoinEpsilon j ≤ cap B j) →
         WindowServesRoomsWith V.chart V.mark V.order p near ray jets Q
-
-/-- Restricting the packet does not change the chart on which the windows
-and backgrounds are read. Source: `04-calculus.tex:223–241,623–652`. -/
-theorem ChartWindowService.restrict {V : ServedChart C} (service : ChartWindowService V)
-    {D : PacketCore Tag F n b} (cut : PacketRestriction C D) : ChartWindowService (V.restrict cut) :=
-  service
-
-/-- The central solved members inherit the windows of the chart on their
-common real frame. Source: `04-calculus.tex:90–127,223–241,905–1004`. -/
-theorem ChartWindowService.ofFrame {V : ServedChart C} (service : ChartWindowService V)
-    {D : PacketCore Tag F n b} (background : D.background = C.background)
-    (logarithm : D.logarithm = C.logarithm) (inside : D.realDomain ⊆ C.realDomain)
-    (lift : ∀ x ∈ D.realDomain, D.realLift x = C.realLift x) :
-    ChartWindowService (Series.ServedChart.ofFrame V background logarithm inside lift) :=
-  service
 
 /-- The same windows serve at powers allowed by the restricted chart.
 Source: `04-calculus.tex:34–77,223–241,795–869`. -/
@@ -146,10 +108,3 @@ theorem chartWindowService_on_solvedChart (G : SheetGraph X L weight)
       ⟨near B, jets B, room B, fun p low high => read B p low (high.trans powerFit)⟩⟩
 
 end Hilbert16.CleanRoom.SheetGraph
-
-#print axioms Hilbert16.CleanRoom.JointGrowth.ChartWindowService.restrict
-#print axioms Hilbert16.CleanRoom.JointGrowth.ChartWindowService.ofFrame
-#print axioms Hilbert16.CleanRoom.JointGrowth.ChartWindowService.atPower
-#print axioms Hilbert16.CleanRoom.JointGrowth.ChartWindowService.nativeFrameClasses
-#print axioms Hilbert16.CleanRoom.RootFrame.chartWindowService
-#print axioms Hilbert16.CleanRoom.SheetGraph.chartWindowService_on_solvedChart

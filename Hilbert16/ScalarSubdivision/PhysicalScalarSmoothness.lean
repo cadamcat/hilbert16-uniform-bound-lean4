@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.ActualScalarDefinability
 /-! # Smoothness of the actual scalar field on physical fibers -/
 
@@ -56,8 +54,5 @@ theorem ScalarIdentityPiece.actual_scalar_contDiffAt (P : ScalarIdentityPiece A)
   rw [P.clock_velocity p w hw] at hclock
   dsimp only [g] at hquot ⊢
   exact (eq_div_iff hclock).mpr (by simpa only [mul_comm] using hscalar.symm)
-
-#print axioms polynomialVectorField_contDiff
-#print axioms ScalarIdentityPiece.actual_scalar_contDiffAt
 
 end Hilbert16.ScalarSubdivision

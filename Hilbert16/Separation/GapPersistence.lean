@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.GapDynamics
 /-!
@@ -135,5 +134,3 @@ theorem gap_ge_of_window (geometry : AngularGeometry P) {i l : Fin m} (hil : i <
   linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.gap_ge_of_window

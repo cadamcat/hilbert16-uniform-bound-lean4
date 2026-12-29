@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Rotation.HyperbolicRoots
-import Hilbert16.Rotation.LocalChart
-import Hilbert16.Rotation.LocalOrbits
-import Hilbert16.Rotation.OrbitInjection
-import Hilbert16.Rotation.OrbitWitness
 import Hilbert16.Rotation.Reduction
-import Hilbert16.Rotation.ReturnChart
+import Hilbert16.Rotation.LocalChart
+import Hilbert16.Rotation.OrbitInjection
 import Hilbert16.Rotation.ReturnData
 /-!
 # Realization of local analytic rotation data

@@ -1,11 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveB.ChargeBaseFlow
-import Hilbert16.AdditiveB.PassageDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Weighted monomials of the dummy-charge coefficients
 

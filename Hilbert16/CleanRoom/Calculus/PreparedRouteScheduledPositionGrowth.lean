@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPositionMaps
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.RegionCompose
-import Hilbert16.CleanRoom.RegionDeriv
-import Hilbert16.CleanRoom.RegionFamilyD
-import Hilbert16.CleanRoom.RegionTools
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.SolveRootSlices
-import Hilbert16.CleanRoom.SolveScalarNear
 /-! # Comparisons along nearby maps of the independent inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -84,8 +64,5 @@ theorem scheduled_graph_composition {N M order p q target loss B : ℕ}
   rw [mul_zero, zero_add, Nat.add_sub_cancel] at next
   rw [mul_zero, add_zero] at growth
   exact ⟨first.trans next (unit.mono fun _ h => h.1.le), growth⟩
-
-#print axioms ScheduledPreparedEndpoint.ForwardJets.growth
-#print axioms scheduled_graph_composition
 
 end Hilbert16.CleanRoom.Route

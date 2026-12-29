@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.FlagContours.Slice
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # The cleaned zero-prefix transitions of a packet on a controlled family
 
@@ -27,7 +18,6 @@ The band scale on the fringe against the join cost (`fringe_scale_re_le`) is the
 `CleanRoom/Calculus/PositiveFringeCost.lean`, repeated here so that this file reads only the flag contours.
 Source: `02-flags.tex:581–634`; `03-separation.tex:132–147,1335–1354`; `04-calculus.tex:291–309,494–558`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -498,13 +488,5 @@ theorem cleanedTransition_of_childDecay {A : ControlledPacketTests F b R ι} {E 
         exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hwordSum hK₀)
 
 end Cleanup
-
-#print axioms phase_cos_le
-#print axioms scale_re_pos_belowSide
-#print axioms fringe_scale_re_le
-#print axioms exists_far_fringe_scale_re_le
-#print axioms transitionRemainderJet_filter_nonneg
-#print axioms insert_zero_filter_pos
-#print axioms cleanedTransition_of_childDecay
 
 end Hilbert16.CleanRoom.Cleanup

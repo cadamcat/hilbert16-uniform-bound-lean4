@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.BaseLayer.BaseKernel
 import Hilbert16.BoxKernels.BaseLayer.BaseMargins
-import Hilbert16.BoxKernels.BaseLayer.BaseRoom
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.BoxKernels.PowerNozero.LongSys
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
-import Hilbert16.BoxKernels.ZeroNozero.ZLayerSpec
 import Hilbert16.BoxKernels.ZeroNozero.ZLongPres
-import Hilbert16.BoxKernels.ZeroNozero.ZMainPath
-import Hilbert16.BoxKernels.ZeroNozero.ZShortPres
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortTower
 /-!
 # Long trimmed one-rate letters of nozero boxes with zero time exponent:
 letter systems
@@ -508,8 +482,5 @@ def zLongLetter {ε : ℝ} (N : TerminalBoxForm P ε) (G : ZLongData N.profiles.
   presentation := G.longPresentation L0 i j
   certificate := .primitive (.layer G.L.spec (G.M.certificate hthr)) lib G.M.stateRoom
   expressionSystem := ZLongData.lnSystem L0 i j G hthr lib
-
-#print axioms ZLongData.lnSystem
-#print axioms zLongLetter
 
 end Hilbert16.BoxKernels

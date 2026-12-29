@@ -1,9 +1,6 @@
 import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
 /-! # Finite-order real jet bounds for an affine logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -52,7 +49,5 @@ theorem initialAffine_jets_of_control_exists {m : ℕ} (c : Fin m → ℝ) (lead
   have rowJets := affSum_jets smooth smoothBg control.before expCapNonnegative backgroundCap expJets
     ordered (fun l after => zero_le_one.trans (referenceOne l after)) background
   exact jetsAt_of_le_mul fractionPositive fractionLe scaleBound scaleOne rowBound scaleCapNonnegative rowJets
-
-#print axioms initialAffine_jets_of_control_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

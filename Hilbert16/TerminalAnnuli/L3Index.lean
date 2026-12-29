@@ -89,7 +89,4 @@ theorem exists_charge_weights (aq : Fin r → ℚ) :
       exact (Finset.prod_pos fun i _ => (aq i).den_pos).ne' this
     exact mul_ne_zero (by exact_mod_cast hc0) (Rat.num_ne_zero.mpr hj)
 
-#print axioms triEquiv
-#print axioms exists_charge_weights
-
 end Hilbert16.TerminalAnnuli

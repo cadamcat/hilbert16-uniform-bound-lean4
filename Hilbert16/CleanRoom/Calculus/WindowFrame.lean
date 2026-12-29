@@ -1,25 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedWindowTrialData
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
+import Hilbert16.CleanRoom.Calculus.StripFamily
+import Hilbert16.CleanRoom.Calculus.SlowBranch
+import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
 import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedBefore
 /-! # Serving on fixed strips with small jets on the path-anchor windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -117,15 +107,6 @@ theorem WindowFrameTrials.LeadsBy.weaken {C : PacketCore Tag F n b} {near : Set 
     (sub : ∀ e ∈ far'.comparisons, e ∈ far.comparisons) : X.LeadsBy far' step i :=
   ⟨h.1, fun e he => h.2.1 e (sub e he), fun e he => h.2.2.1 e (sub e he), h.2.2.2⟩
 
-/-- A trial which leads its start by a step starts, less the step, after the anchor of its member moved back by any
-backstep at least that of the reference request: the working anchor lies after the anchor of the path. -/
-theorem WindowFrameTrials.LeadsBy.anchor_lt {C : PacketCore Tag F n b} {near : Set (ComplexSpace n)} {order n₁ : ℕ}
-    {b₁ : Space n₁} {R₁ : PacketRequest m n₁ k b₁} {ι : Type} {A : ControlledPacketTests F b₁ R₁ ι}
-    {X : WindowFrameTrials C near order A} {far : RateThreshold m} {step : ℝ} {i : ι} (h : X.LeadsBy far step i)
-    {back : ℝ} (longer : R₁.backstep ≤ back) : (A.test i).path.anchor - back < X.start i - step := by
-  have tuned := (A.test i).working_anchor_after_tuning
-  linarith [h.1]
-
 section ServedWith
 
 variable {C : PacketCore Tag F n b} {near : Set (ComplexSpace n)} {order n₁ : ℕ} {b₁ : Space n₁}
@@ -150,12 +131,6 @@ theorem WindowFrameTrials.ServedWith.of_leads (ready : far.Ready (A.test i).path
 theorem WindowFrameTrials.ServedWith.lead_le (h : X.ServedWith far lead i) (le : lead' ≤ lead) : X.ServedWith far lead' i :=
   ⟨h.1, h.2.imp (fun room => ⟨room.1, room.2.1, by linarith [room.2.2]⟩) fun ⟨step, ls, leads⟩ =>
     ⟨step, le.trans ls, leads⟩⟩
-
-/-- A trial served at a threshold is served at every threshold which is ready wherever it is. -/
-theorem WindowFrameTrials.ServedWith.mono (h : X.ServedWith far lead i)
-    (use : ∀ (P : FreePath F) (u : ℝ), far.Ready P u → far'.Ready P u) : X.ServedWith far' lead i :=
-  ⟨use _ _ h.1, h.2.imp (fun room => ⟨room.1, use _ _ room.2.1, room.2.2⟩) fun ⟨step, ls, leads⟩ =>
-    ⟨step, ls, leads.mono use⟩⟩
 
 /-- A trial served at a threshold is served at every threshold whose comparisons are among its comparisons. -/
 theorem WindowFrameTrials.ServedWith.weaken (h : X.ServedWith far lead i)
@@ -236,35 +211,5 @@ structure WindowFrameServing (C : PacketCore Tag F n b)
       (mark (A.test i).path.freeLog (X.sign i) (X.band i)) (X.input i)),
     GrowthAt F ((C.logarithm (X.sign i) (X.band i) (X.band i)).value r.representative) (X.input i) (X.band i) growth
       ((A.test i).path.referenceLog (X.band i) (X.point i).re)
-
-/-- View prepared target data as trials over the same selected earlier reference. -/
-def PreparedWindowTrialData.toFrame
-    {n₁ : ℕ} {b₁ : Space n₁} {R : PacketRequest m n₁ k b₁}
-    {ι κ : Type} {A : ControlledPacketTests F b₁ R ι}
-    {C : PacketCore Tag F n b} {near box : Set (ComplexSpace n)} {order J : ℕ} {M E : ℝ} {N : Set (Space n)}
-    {T : TargetData C order J M E N A κ} {reserve : ℝ} {nonnegative : 0 ≤ reserve}
-    {P : PreparedBeforeData A reserve nonnegative} {lower : κ → ℝ}
-    (V : PreparedWindowTrialData T P box lower) (compact : IsCompact box) (inside : box ⊆ near) :
-    WindowFrameTrials C near order (P.reference.reindex T.member) where
-  tests := V.strips
-  box := box
-  box_compact := compact
-  box_near := inside
-  range := V.range
-  sign := T.sign
-  band := T.band
-  point := T.point
-  usable := V.usable
-  upward := fun a => (T.upward a).le
-  start := lower
-  start_before := V.before
-  start_after := fun a => by
-    have h := V.after a
-    rw [(P.reference.test (T.member a)).geometry_backstep] at h
-    exact h
-  tests_started := fun a => (congrFun V.start a).le
-  slow := V.slow
-  real_room := V.realRoom
-  background_jets := V.background
 
 end Hilbert16.CleanRoom

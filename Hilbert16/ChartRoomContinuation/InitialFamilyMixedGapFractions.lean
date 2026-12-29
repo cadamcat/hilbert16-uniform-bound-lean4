@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialFamilyDependentFreeGapComparison
-import Hilbert16.ChartRoomContinuation.InitialMixedGapComparison
 /-! # Common reference fractions for both mixed adjacent gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -60,7 +53,5 @@ theorem initialFamily_mixed_gap_fractions_exists
       exact dependentBound i P u late pathLate cut same d h dependent free
         (fun s _ => dependentLe.trans (logs s)) (fun s t _ lt => dependentLe.trans (gaps s t lt))
         (fun s _ => rates s) (fun s t _ le => ordered s t le) (background d) (slope d)
-
-#print axioms initialFamily_mixed_gap_fractions_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

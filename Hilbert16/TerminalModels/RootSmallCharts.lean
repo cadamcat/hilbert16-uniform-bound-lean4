@@ -1,26 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.AffineStatePieces
-import Hilbert16.TerminalModels.LaterFrameBasic
-import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.RescaledRootFields
-import Hilbert16.TerminalModels.RootShellBoxes
-import Hilbert16.TerminalModels.RootShellFit
-import Hilbert16.TerminalModels.RootShellLower
-import Hilbert16.TerminalModels.RootShellNozero
-import Hilbert16.TerminalModels.RootShellSlabs
-import Hilbert16.TerminalModels.RootToleranceShrink
 import Hilbert16.TerminalModels.TerminalWiden
+import Hilbert16.TerminalModels.LaterFrameRootCore
+import Hilbert16.TerminalModels.RootShellNozero
+import Hilbert16.TerminalModels.RootToleranceShrink
+import Hilbert16.TerminalModels.RootShellFit
 /-! # Core and rescaled shells of a small-profile simple-root chart
 
 A simple-root box whose profiles are already much smaller than the later

@@ -1,8 +1,4 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `mixedCoefficientBox`

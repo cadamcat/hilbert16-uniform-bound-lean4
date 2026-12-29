@@ -1,26 +1,8 @@
-import Hilbert16.AdditiveB.FormalDefs
+import Hilbert16.AdditiveB.Pending.FormalEquations
 import Hilbert16.AdditiveB.Pending.FormalCompositionAnalytic
-import Hilbert16.AdditiveB.Pending.FormalCompositionCongr
-import Hilbert16.AdditiveB.Pending.FormalConvolutionCongr
 import Hilbert16.AdditiveB.Pending.FormalDerivAnalytic
 import Hilbert16.AdditiveB.Pending.FormalDriftAnalytic
-import Hilbert16.AdditiveB.Pending.FormalEquations
-import Hilbert16.AdditiveB.Pending.FormalSupport
 import Hilbert16.AdditiveB.Pending.FormalTaylorAnalytic
-import Hilbert16.AdditiveB.Pending.FormalTaylorPure
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The formal residual coefficients are analytic on the field box -/
 
 noncomputable section

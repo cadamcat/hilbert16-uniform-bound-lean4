@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
 import Hilbert16.CleanRoom.Calculus.ZeroLeafChildNumbers
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierFold
-import Hilbert16.CleanRoom.Calculus.ZeroLeafEarlierNumbers
-import Hilbert16.Separation.ClockValue
+import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
 /-! # The finite earlier-child choices at working cuts
 
 The common angles, decay rates and leads are fixed for the ordered
@@ -20,7 +8,6 @@ earlier children before their actual histories are selected.
 Source: `03-separation.tex:91–112,1236–1264,1336–1354`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -95,29 +82,5 @@ theorem exists_working_earlierUpgrades_with_numbers (a : ℝ)
   intro P hP
   obtain ⟨N, Q, U, tail, hQ, hU⟩ := build P hP
   exact ⟨N, Q, fun c hc => U c ((mem c).mpr hc), tail, hQ, fun c hc => hU c ((mem c).mpr hc)⟩
-
-/-- The selected earlier children pay the next cap, precision and
-working lead using numbers chosen before the family. -/
-theorem exists_working_child_controls_before (a : ℝ)
-    (numbers : ∀ c ∈ earlierChildSet C p ell a, EarlierUpgradeNumbers) :
-    ∃ ε κ clock : ℝ, 0 < ε ∧ 0 < κ ∧ 0 ≤ clock ∧
-      ∀ {P : TerminalWorkingPrefix D p ell} (U : WorkingEarlierUpgrades P a),
-        (∀ c (hc : c ∈ earlierChildSet C p ell a), (numbers c hc).PaysWorking (U c hc)) →
-        (∀ c (hc : c ∈ earlierChildSet C p ell a),
-          2 * ε ≤ (U c hc).epsilon ∧ 4 * (a - c) * ε ≤ (U c hc).precision) ∧
-        (∀ c (hc : c ∈ earlierChildSet C p ell a), κ ≤ (5 / 8) * (U c hc).precision) ∧
-        (∀ c (hc : c ∈ earlierChildSet C p ell a), max (clockValue (U c hc).far) (U c hc).lead ≤ clock) := by
-  obtain ⟨ε, κ, clock, eps0, κ0, clock0, prepare⟩ := exists_child_preparation_of_earlier_numbers a numbers
-  refine ⟨ε, κ, clock, eps0, κ0, clock0, fun {P} U paid => ⟨?_, ?_, ?_⟩⟩
-  · intro c hc
-    obtain ⟨angle, precision, _, _⟩ := prepare c hc
-    exact ⟨angle.trans (paid c hc).2.1, precision.trans (paid c hc).1⟩
-  · intro c hc
-    exact (prepare c hc).2.2.1.trans (mul_le_mul_of_nonneg_left (paid c hc).1 (by norm_num))
-  · intro c hc
-    exact (paid c hc).2.2.trans (prepare c hc).2.2.2
-
-#print axioms exists_working_earlierUpgrades_with_numbers
-#print axioms exists_working_child_controls_before
 
 end Hilbert16.CleanRoom.Cleanup

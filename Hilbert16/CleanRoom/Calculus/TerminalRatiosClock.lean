@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteBoundedJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralJoinRatios
-import Hilbert16.CleanRoom.Calculus.AbsoluteCutoffGtBounded
-import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberCutoffEqLarge
-import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLarge
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberJoinSlopeRatios
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
-import Hilbert16.CleanRoom.Calculus.TerminalRatioBoundedCutoffEqClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioBoundedCutoffGtClock
+import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
+import Hilbert16.CleanRoom.Calculus.TerminalRatioBoundedCutoffEqClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioBoundedCutoffLtClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioBoundedJoinClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioCentralJoinClock
@@ -29,15 +8,10 @@ import Hilbert16.CleanRoom.Calculus.TerminalRatioLargeCutoffEqClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioLargeCutoffGtClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioLargeCutoffLtClock
 import Hilbert16.CleanRoom.Calculus.TerminalRatioLargeJoinClock
-import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SlopeRatios
 /-! # Common numerical readiness for the weighted source ratios
 
 Source: `03-separation.tex:521–795,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -305,9 +279,5 @@ theorem exists_large_slope_source_ratio_explicit_clockWithin (G : CoupledFamily 
   | join t ht =>
     exact (hmono _ (min_le_left _ _)).trans
       (hjoin i hp a ha hr₁.1 hM1 sourceSign q z hz hnz hx t ht hmech)
-
-#print axioms exists_bounded_slope_source_ratio_explicit_clockWithin
-#print axioms exists_bounded_central_slope_source_ratio_explicit_clockWithin
-#print axioms exists_large_slope_source_ratio_explicit_clockWithin
 
 end Hilbert16.CleanRoom

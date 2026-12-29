@@ -1,40 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredChartReply
 import Hilbert16.CleanRoom.Calculus.AngularMixedPlannedPrecision
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
 import Hilbert16.CleanRoom.WeightedCurves.WeightedBoundsAtDetuning
-import Hilbert16.CleanRoom.WeightedCurves.WeightedChartCertificate
-import Hilbert16.CleanRoom.WeightedCurves.WeightedCurveSweeps
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The finite source rate on weighted column windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -73,7 +40,5 @@ theorem MixedWeightedChart.measuredDetuning (X : MixedWeightedChart word A)
       (mul_le_mul_of_nonneg_left (min_le_left δ (1 / 2)) (by norm_num : (0 : ℝ) ≤ 2)).trans (hx c hc q)
   exact safe i u start ready (sub none good.column)
     (fun j hj active v within window => sub (some j) (good.window j hj active v within window))
-
-#print axioms MixedWeightedChart.measuredDetuning
 
 end Hilbert16.MixedLayers

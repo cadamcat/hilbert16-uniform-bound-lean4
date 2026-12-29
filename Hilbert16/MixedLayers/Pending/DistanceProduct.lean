@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.Field.Basic
 /-!
 # Products of reciprocal distances to one index
 -/

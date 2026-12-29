@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
 import Hilbert16.OneRateLayers.CoefficientBasics
-import Hilbert16.OneRateLayers.NormalResidualDefs
 import Hilbert16.OneRateLayers.Pending.PolynomialCoefficient
 import Hilbert16.OneRateLayers.Pending.TaylorRemainder
 import Hilbert16.OneRateLayers.Pending.WeightedVanishing

@@ -1,9 +1,4 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.Trees
 
 /-!

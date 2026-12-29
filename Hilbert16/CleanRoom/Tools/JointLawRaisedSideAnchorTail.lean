@@ -1,16 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtGoodContour
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtOldContour
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlopeThreshold
 /-! # Common inward side contours on the selected anchor tail -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -117,6 +110,4 @@ theorem raisedSides_on_late_cuts (A : ControlledPacketTests F b R ℕ)
   rw [zero] at strict
   exact strict
 
-#print axioms independentAnchors_workingAnchor_tendsto
-#print axioms raisedSides_on_late_cuts
 end Hilbert16.CleanRoom.JointGrowth

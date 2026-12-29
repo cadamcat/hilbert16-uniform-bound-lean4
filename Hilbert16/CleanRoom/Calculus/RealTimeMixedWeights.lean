@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealImplicitPathEquation
 import Hilbert16.Blueprint.FlagCalculus.RealImplicitJets.RealTimeUnknownPoint
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.WeightedMixedJets
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.RealJets
 /-! # Weighted old-equation bounds at the real comparison samples -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -179,11 +172,5 @@ theorem realImplicitPathEquation_jet_le {P : RealRegularImplicitProblem p q}
   simpa only [Fintype.card_fin] using weightedMixedJet_le_marked (realFrame (p + q)) positive
     (fun l => (realFrame (1 + q)).vec (word l)) inputSmooth equationSmooth weight univ nonnegative
     coordinates supported (fun r hr order t _ => position.symm ▸ field r hr order t)
-
-#print axioms realTimeIndependentInput_smoothAt
-#print axioms realTimeInput_timeBlock_unknown_eq_zero
-#print axioms realTimeInput_unknown_le_one
-#print axioms realImplicitPathEquation_markedJet_le
-#print axioms realImplicitPathEquation_jet_le
 
 end Hilbert16.CleanRoom

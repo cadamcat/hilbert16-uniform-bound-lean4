@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.TerminalIsolation.CentralGeometry
-import Hilbert16.PackageProofs.TerminalIsolation.CentralGlue
-import Hilbert16.PackageProofs.TerminalIsolation.CentralPieceOverlap
-import Hilbert16.PackageProofs.TerminalIsolation.GluedPieceValues
+import Hilbert16.PackageProofs.WeightedMaximum.NamedPieces
 import Hilbert16.PackageProofs.TerminalIsolation.PieceValues
-import Hilbert16.PackageProofs.TerminalIsolation.SeamGlue
-import Hilbert16.RootTargets.RootFormula
-import Hilbert16.RootTargets.RootPacket
+import Hilbert16.PackageProofs.TerminalIsolation.CentralGeometry
 import Hilbert16.Separation.RootLogarithms
 /-!
 # Agreement of the original lateral glued values and rates
@@ -120,41 +108,6 @@ variable
         signedHeight sign z → (rule sign j hj).value z = 1)
 
 include left right
-
-/-- On the overlap both literal gluings of the root-aligned pieces are the common first-band
-value times one coupling factor. Source: 03-separation.tex:114–120,270–294. -/
-theorem seamGlue_value_overlap (E : PacketEvaluation C T) (ell : Space m)
-    (piece : ∀ sign (j : Fin m), j ≤ p → FormulaEvaluation E (coupledFormula sign j p ell)
-      ((T.geometry.room sign j).domain ∩ E.domain sign ⟨j.castSucc, prefixCoefficients ell j⟩)) :
-    Set.EqOn (seamGlue rule true (bandPieceJets (rootAlignedPieces E ell piece true)))
-      (seamGlue rule false (bandPieceJets (rootAlignedPieces E ell piece false)))
-      (coupledDomain T.geometry true p ∩ coupledDomain T.geometry false p) := by
-  intro z hz
-  obtain ⟨hT, hF, hzT, hzF⟩ := both_signedHeights_le_good (C := C) hz
-  have hroot_le : C.firstBand ≤ p := by
-    change C.firstBand.val ≤ p.val
-    rw [C.firstBand_zero]
-    exact Nat.zero_le _
-  rw [seamGlue_of_height_le_good (C := C) rule left right true _ hz.1 hT,
-    seamGlue_of_height_le_good (C := C) rule left right false _ hz.2 hF]
-  unfold bandPieceJets
-  rw [dite_eq_left hroot_le, dite_eq_left hroot_le,
-    rootAlignedPieces_root_jet E ell piece true hroot_le hzT,
-    rootAlignedPieces_root_jet E ell piece false hroot_le hzF]
-  have hscale : ∀ l, (T.geometry.determination true C.firstBand).scale l z =
-      (T.geometry.determination false C.firstBand).scale l z :=
-    fun l => congrArg Complex.exp (Hilbert16.Separation.root_logarithms_eq E hzT hzF l)
-  simp only [rootCouplingFactor, hscale]
-
-theorem seamGlue_rate_overlap (E : PacketEvaluation C T) (l : Fin m) :
-    Set.EqOn (seamGlue rule true (fun j => (T.geometry.determination true j).scale l))
-      (seamGlue rule false (fun j => (T.geometry.determination false j).scale l))
-      (coupledDomain T.geometry true p ∩ coupledDomain T.geometry false p) := by
-  intro z hz
-  obtain ⟨hT, hF, hzT, hzF⟩ := both_signedHeights_le_good (C := C) hz
-  rw [seamGlue_of_height_le_good (C := C) rule left right true _ hz.1 hT,
-    seamGlue_of_height_le_good (C := C) rule left right false _ hz.2 hF]
-  exact congrArg Complex.exp (Hilbert16.Separation.root_logarithms_eq E hzT hzF l)
 
 end
 

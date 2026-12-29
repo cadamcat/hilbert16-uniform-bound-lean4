@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixBall
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCenterLine
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceBalls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayCenterLine
 /-! # Selecting the independent arguments of the solved center chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -118,10 +98,5 @@ theorem sends_solved {s : ℕ → ℕ} (clock : X.clock = step.clock ∘ s) :
   · rw [step.regime_point]
     simp only [eraseGraphState, Fin.append_right]
     exact old.2 j
-
-#print axioms size_one
-#print axioms erase
-#print axioms erase_zero
-#print axioms sends_solved
 
 end Hilbert16.CleanRoom.Route.ScheduledTransverseInput

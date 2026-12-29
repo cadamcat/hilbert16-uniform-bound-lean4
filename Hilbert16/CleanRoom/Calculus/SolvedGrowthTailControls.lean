@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.DerivativeItems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 import Hilbert16.CleanRoom.Calculus.SolvedGrowthDemands
-import Hilbert16.CleanRoom.Calculus.SolvedMemberTails
-import Hilbert16.CleanRoom.Calculus.SymbolCeilingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 /-! # Working controls for two kept owning-tail requests
 
 A step request and its growth extension keep the same finite items.
@@ -24,7 +9,6 @@ the working answer. The working controls determine their reply without
 changing the growth price.
 Source: `03-separation.tex:91–112,191–205`; `04-calculus.tex:95–127,356–402,417–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -99,7 +83,5 @@ theorem working (g : PacketRequest m n k b → ℝ) (shape : ∀ R R', R.SameGro
     exact (Nat.le_ceil _).trans ((Nat.cast_le.mpr (by omega)).trans side)
 
 end KeptTailPair
-
-#print axioms KeptTailPair.working
 
 end Hilbert16.CleanRoom.Series

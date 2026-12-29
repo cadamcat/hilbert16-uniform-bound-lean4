@@ -1,46 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularFramedNestedChild
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
-import Hilbert16.CleanRoom.Calculus.PositiveJointPoint
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalChain
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalChild
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEarlier
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalPhase
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalRead
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowContinuation
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingCut
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedCompose
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedLeaf
-import Hilbert16.CleanRoom.Calculus.TerminalTrackedRead
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.TerminalRequestAt
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
+import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEarlier
 /-! # Terminal leaves at the scheduled working cut
 
 Compute the sum of the advances along the selected branch. A
@@ -50,7 +11,6 @@ path at its original physical cut.
 Source: `03-separation.tex:91–112,142–172,1065–1166,1211–1255,1335–1354`,
 `04-calculus.tex:34–77,223–241,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -174,8 +134,5 @@ theorem ScheduledTerminalVisit.placed (visit : ScheduledTerminalVisit P seed ell
   have answer : TerminalReadsOn S ell (fun i => (z i).re) cap L :=
     TerminalReadsOn.of_successor reached.path reached.lift reached.room final
   exact (answer.mono_distance (show L ≤ lag by dsimp [lag]; linarith [R.backstep_nonnegative])).leafAt sign j z low
-
-#print axioms ScheduledPrefix.reachStrip
-#print axioms ScheduledTerminalVisit.placed
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

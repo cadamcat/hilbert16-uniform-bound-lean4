@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonParameter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveEntry
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Transport of the passive parameter to the earlier chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -65,9 +50,5 @@ theorem scheduled_earlier_parameter (whole : p.Chronological s compare) (fresh :
   exact scheduled_matching_parameter reverse (scheduled_suffix_free prior).1
     (scheduled_suffix_free member).1 ins.2.2.1 fresh
 
-
-#print axioms ScheduledSameInput.symm
-#print axioms ScheduledSameInput.trans
-#print axioms scheduled_earlier_parameter
 
 end Hilbert16.CleanRoom.Route

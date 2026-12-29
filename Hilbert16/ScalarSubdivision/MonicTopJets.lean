@@ -1,5 +1,4 @@
 import Hilbert16.ScalarSubdivision.InnerPolynomialBounds
-import Hilbert16.ScalarSubdivision.RationalJetNonvanishing
 /-! # Top jets of monic polynomials with a linear drift -/
 
 noncomputable section
@@ -45,9 +44,5 @@ theorem inner_monic_top_jet_lower {n : ℕ} (hn : 0 < n) (d : Fin (n + 1) → �
     (((n + 1).factorial : ℂ) + iteratedDeriv (n + 1) E z) (iteratedDeriv (n + 1) E z)
   rw [add_sub_cancel_right, norm_natCast] at htriangle
   linarith
-
-#print axioms monic_polynomial_top_jet
-#print axioms innerMonicPolynomial_top_jet
-#print axioms inner_monic_top_jet_lower
 
 end Hilbert16.ScalarSubdivision

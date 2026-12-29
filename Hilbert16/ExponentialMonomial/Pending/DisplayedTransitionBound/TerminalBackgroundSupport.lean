@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.DependentPower
-import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinBasic
 import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinExponential
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Support of the finite background product -/
 
 noncomputable section

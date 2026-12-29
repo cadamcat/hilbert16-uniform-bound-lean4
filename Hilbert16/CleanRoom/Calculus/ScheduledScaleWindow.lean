@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleJoined
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeAngle
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeCover
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeJoined
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.Pending.InnerGoodSlab
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.StateSeams
 /-! # The logarithmic coordinate on each corrected wedge
 
 The principal logarithm of the corrected scale is holomorphic
@@ -30,7 +10,6 @@ Choose one threshold for all later left cuts.
 Source: `03-separation.tex:315–433,435–481`,
 `04-calculus.tex:34–77,141–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -151,9 +130,5 @@ theorem scaleWindow (O : FlagPacketResponse A seed) (rates : CommonFar A A.thres
     exact ⟨big, height, (atPoint z (wedgePoint (T := T) (past.trans_le late) (below _)) late).2.2.1, rotate⟩
   exact ⟨S, hol, near, fun z hz => (data z hz).1, fun z hz => (data z hz).2.1,
     fun z hz => (data z hz).2.2.1, t, t0, fun z hz => (data z hz).2.2.2⟩
-
-#print axioms WedgeCoordinate.logarithm
-#print axioms angleFloor
-#print axioms scaleWindow
 
 end Hilbert16.CleanRoom.Route

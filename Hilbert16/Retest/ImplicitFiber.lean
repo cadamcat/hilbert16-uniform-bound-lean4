@@ -1,7 +1,5 @@
 import Hilbert16.Retest.CoefficientFiber
 import Hilbert16.Retest.IncrementAlphabet
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Finite nonlinear implicit coefficient dependencies
 
@@ -190,16 +188,5 @@ theorem implicitCoefficientFunctional_congr_lt [AddCommMonoid R]
   apply implicitCoefficientFunctional_congr hB hpos weight
   intro h hh
   exact hab h (implicitPredecessors_mem_lt hpos hh).1 (implicitPredecessors_mem_lt hpos hh).2
-
-#print axioms finite_implicitCoefficientFiber
-#print axioms implicitCoefficientFiber_output_positive
-#print axioms implicitCoefficientFiber_output_mem
-#print axioms implicitCoefficientFiber_letter_lt
-#print axioms finite_implicitPredecessors
-#print axioms implicitPredecessors_mem_lt
-#print axioms implicitExponentWellFounded
-#print axioms implicitCoefficientFunctional
-#print axioms implicitCoefficientFunctional_congr
-#print axioms implicitCoefficientFunctional_congr_lt
 
 end Hilbert16.Retest

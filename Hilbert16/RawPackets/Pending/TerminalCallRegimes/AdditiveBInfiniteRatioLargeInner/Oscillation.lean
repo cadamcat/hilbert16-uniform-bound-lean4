@@ -6,7 +6,6 @@ the retained middle interval, independently of its total length.
 Source: 10-terminal.tex:973–1004.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint

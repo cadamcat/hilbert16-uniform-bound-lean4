@@ -1,34 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayExpansion
-import Hilbert16.CleanRoom.Calculus.ArrayExpansionInverse
-import Hilbert16.CleanRoom.Calculus.ArrayExpansionRules
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayLeading
-import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.ChartRing
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SheetExpansion
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.CleanRoom.Calculus.ArrayExpansionInverse
+import Hilbert16.CleanRoom.Calculus.ArrayPairs
 /-! # The transitions of the re-expanded raw functions
 
 One node of a family of points on two adjacent sheets of a regular square: readings of the old atlases at the two
@@ -38,7 +13,6 @@ depth, read on the inner sheet, have the transition with the re-expanded raw fun
 outer sheet, with all derivatives in the inputs and every order.
 Source: `04-calculus.tex:95–109,494–537,1005–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -475,8 +449,6 @@ theorem series_expands (ν : FlagExponent m) :
 
 theorem parent_tube (ν : FlagExponent m) : parentArray symbols A clean sign j ν ∈ coefficientSubring m Φ.nextTube :=
   (Φ.nextTube_closed j.val).run _ 0 j.val (by simp) (Φ.nextTube_raw (s := .main) trivial)
-
-#print axioms series_expands
 
 end NodeFamily
 

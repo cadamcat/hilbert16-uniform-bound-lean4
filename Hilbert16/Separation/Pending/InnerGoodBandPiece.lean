@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.InnerLevels
 /-!
 Geometry of the level-`q` good-contour domain: its closure and frontier past a

@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.DerivativeKept
 import Hilbert16.CleanRoom.Calculus.RetainedSymbolsRead
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.Pending.FringeTail
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.RetainedTailHeld
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedOwningWordBounds
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # Derivative word bounds on the retained packet -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -63,7 +41,5 @@ theorem retainedKeptPrepare_words_mono (hsource : SymbolSources C (retainedSymbo
       exact Finset.union_subset_union symbolWords ih
   exact Finset.union_subset_union sub
     (Finset.union_subset_union (Finset.union_subset_union sub tail) (allSymbols _))
-
-#print axioms retainedKeptPrepare_words_mono
 
 end Hilbert16.CleanRoom.JointGrowth

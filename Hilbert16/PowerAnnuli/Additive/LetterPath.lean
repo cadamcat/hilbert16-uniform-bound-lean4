@@ -1,37 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoxKernels.PowerNozero.Family
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.Additive.Family
 import Hilbert16.PowerAnnuli.Additive.LetterDef
-import Hilbert16.PowerAnnuli.Additive.LetterPres
-import Hilbert16.PowerAnnuli.Additive.LetterRaw
-import Hilbert16.PowerAnnuli.Additive.LetterRead
-import Hilbert16.PowerAnnuli.Additive.Pending.GammaConst
-import Hilbert16.PowerAnnuli.Additive.Pending.LetterActual
 import Hilbert16.PowerAnnuli.Additive.Pending.PathSolution
-import Hilbert16.PowerAnnuli.Additive.Pending.PathWeightBetween
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
 import Hilbert16.PowerAnnuli.Additive.SubarcPath
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.LogBase
-import Hilbert16.PowerAnnuli.Long.LongPresentation
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.PowerAnnuli.Short.ShortSubarc
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.PowerAnnuli.Additive.Pending.LetterActual
+import Hilbert16.PowerAnnuli.Additive.Pending.PathWeightBetween
 /-!
 # Residual additive letters vanish along actual paths
 

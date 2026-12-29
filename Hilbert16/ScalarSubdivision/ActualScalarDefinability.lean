@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.FiberInteriors
 import Hilbert16.ScalarSubdivision.PhysicalDirectionalDerivatives
 /-! # Definability forced by the actual scalar field identity -/
 
@@ -104,11 +98,5 @@ theorem ScalarIdentityPiece.actual_scalar_definable (P : ScalarIdentityPiece A) 
   have h := globallySubanalyticOn_div (globallySubanalyticOn_mul hclock hderiv)
     (ScalarIdentityPiece.clockVelocity_definable P)
   exact globallySubanalyticOn_eqOn h (fun x hx => (ScalarIdentityPiece.actual_scalar_eq P hx).symm)
-
-#print axioms physicalFieldDerivative_append
-#print axioms ScalarIdentityPiece.physical_clock_derivative
-#print axioms ScalarIdentityPiece.actual_scalar_eq
-#print axioms ScalarIdentityPiece.clockVelocity_definable
-#print axioms ScalarIdentityPiece.actual_scalar_definable
 
 end Hilbert16.ScalarSubdivision

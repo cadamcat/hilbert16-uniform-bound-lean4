@@ -1,25 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
 import Hilbert16.CleanRoom.Shift
 import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The real boundedness criterion for positivity of a raw scalar -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -89,8 +71,5 @@ theorem positive_of_local_bound (P : RealPacketField T F n b) (A : PacketRegimeW
   cases sg
   · exact pair.symm.trans vanished
   · exact vanished
-
-#print axioms Target.negative_tends_zero
-#print axioms positive_of_local_bound
 
 end Hilbert16.CleanRoom

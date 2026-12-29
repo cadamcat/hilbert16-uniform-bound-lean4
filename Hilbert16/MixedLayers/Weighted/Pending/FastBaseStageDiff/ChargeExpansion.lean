@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastRecipe
 import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.ExpansionCoeff
 import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.PowerHasSum
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.ProductHasSum
-import Hilbert16.MixedLayers.Weighted.Pending.FastBaseStageDiff.StepsAdditive
 /-!
 # Expansion of a charge term into endpoint terms
 

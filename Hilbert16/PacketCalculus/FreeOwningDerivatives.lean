@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # Exact symbols of free scales
 
@@ -44,34 +37,6 @@ theorem free_owningDerivativeValue (l : Fin k)
   have h := (complexIndependentJet_eventuallyEq (room.free_scale_germ l x hx) [slot]).self_of_nhds
   exact (congrArg Neg.neg h).trans
     (congrArg Neg.neg (independentJet_coordinate slot (Fin.natAdd n l) x))
-
-theorem free_ordinary_symbol (l : Fin k)
-    (room : CurrentRoom C sign (F.freeNode l)) (j : Fin n) (imaginary : Bool)
-    (x : ComplexSpace (n + k)) (hx : x ∈ room.domain) :
-    owningDerivativeValue room (Fin.castAdd k j, imaginary) x = 0 := by
-  rw [free_owningDerivativeValue l room _ x hx]
-  have hne : Fin.natAdd n l ≠ Fin.castAdd k j := by
-    intro h
-    have := congrArg Fin.val h
-    have := j.isLt
-    simp only [Fin.val_natAdd, Fin.val_castAdd] at *
-    omega
-  simp [hne]
-
-theorem free_same_symbol (l : Fin k)
-    (room : CurrentRoom C sign (F.freeNode l)) (imaginary : Bool)
-    (x : ComplexSpace (n + k)) (hx : x ∈ room.domain) :
-    owningDerivativeValue room (Fin.natAdd n l, imaginary) x =
-      -(if imaginary then Complex.I else 1) := by
-  rw [free_owningDerivativeValue l room _ x hx]
-  simp
-
-theorem free_other_symbol (l j : Fin k) (hne : j ≠ l)
-    (room : CurrentRoom C sign (F.freeNode l)) (imaginary : Bool)
-    (x : ComplexSpace (n + k)) (hx : x ∈ room.domain) :
-    owningDerivativeValue room (Fin.natAdd n j, imaginary) x = 0 := by
-  rw [free_owningDerivativeValue l room _ x hx]
-  simp [Ne.symm hne]
 
 /-- A free symbol is locally the same constant for every retained room. -/
 theorem free_owningDerivative_germ (l : Fin k)
@@ -112,12 +77,3 @@ theorem free_symbol_higher_jet (l : Fin k)
   exact h
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.independentJet_coordinate
-#print axioms Hilbert16.PacketCalculus.free_owningDerivativeValue
-#print axioms Hilbert16.PacketCalculus.free_ordinary_symbol
-#print axioms Hilbert16.PacketCalculus.free_same_symbol
-#print axioms Hilbert16.PacketCalculus.free_other_symbol
-#print axioms Hilbert16.PacketCalculus.free_owningDerivative_germ
-#print axioms Hilbert16.PacketCalculus.independentJet_const_nonempty
-#print axioms Hilbert16.PacketCalculus.free_symbol_higher_jet

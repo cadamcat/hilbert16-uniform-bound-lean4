@@ -1,15 +1,6 @@
 import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.Analysis.Analytic.ChangeOrigin
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.OMinimal.Statements
-import Hilbert16.SetCells.Reduced.Claims
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Level
 import Hilbert16.SetCells.Reduced.Main
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Consequences of the reduced-function induction
 

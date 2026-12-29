@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.L2Lit
 import Hilbert16.TerminalAnnuli.L3Rep
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LitAtlasEq
-import Hilbert16.TerminalAnnuli.LiteralCharts
 import Hilbert16.TerminalAnnuli.LogAnnuli
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SwapData
-import Hilbert16.TerminalAnnuli.SwapPiece
+import Hilbert16.TerminalAnnuli.LitAtlasEq
 /-!
 # Literal inputs of logarithmic annuli from literal chart presentations
 
@@ -61,24 +53,5 @@ def logLiteralInput_of (L0 : LiteralChartPresentation P) {ε : ℝ} (N : Annulus
   lit3neg := H.lit3neg
   lit1 := H.lit1
   lit1neg := H.lit1neg
-
-/-- The logarithmic annulus package, given a literal chart presentation of
-every logarithmic annulus piece together with the straightened literal
-systems over its atlas. -/
-theorem terminal_logarithmic_annuli_of_presentation
-    (hP : ∀ (d a : ℕ) (A : PolynomialFieldFamily d a) (P : ScalarIdentityPiece A) (ε : ℝ)
-      (N : AnnulusForm P ε), N.statePower = 1 → N.clockPower = 0 →
-        ∃ L0 : LiteralChartPresentation P, Nonempty (L3LitPart (presAtlas L0 N) N))
-    (F : TerminalAnalyticFrame) :
-    ∃ η : ℝ, 0 < η ∧ ∀ (d a : ℕ) (A : PolynomialFieldFamily d a)
-      (P : ScalarIdentityPiece A) (ε : ℝ), 0 < ε → ε ≤ η →
-      ∀ N : AnnulusForm P ε, N.FitsFrame F →
-        N.statePower = 1 → N.clockPower = 0 → Nonempty (TerminalPieceCatalog P) :=
-  terminal_logarithmic_annuli_of_literal (fun d a A P ε N hm hc => by
-    obtain ⟨L0, ⟨H⟩⟩ := hP d a A P ε N hm hc
-    exact ⟨logLiteralInput_of L0 N H⟩) F
-
-#print axioms logLiteralInput_of
-#print axioms terminal_logarithmic_annuli_of_presentation
 
 end Hilbert16.TerminalAnnuli

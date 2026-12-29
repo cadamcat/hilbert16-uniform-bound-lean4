@@ -1,4 +1,3 @@
-import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
@@ -129,17 +128,6 @@ theorem pow2_fiber_one {F : ℕ → ℕ → R} (hF : ∀ a, F a 1 = if a = 0 the
     rw [h1]
     push_cast
     ring
-
-/-- Coefficients of powers of sequences depend only on lower coefficients. -/
-theorem pow1_congr {a b : ℕ → R} {n : ℕ} (h : ∀ k ≤ n, a k = b k) (r : ℕ) :
-    pow1 a r n = pow1 b r n := by
-  induction r generalizing n with
-  | zero => rfl
-  | succ r ih =>
-    simp only [pow1_succ, conv1]
-    refine sum_congr rfl fun p hp => ?_
-    obtain ⟨hp1, hp2⟩ := le_of_mem_antidiagonal hp
-    rw [h _ hp1, ih (fun k hk => h k (hk.trans hp2))]
 
 end Semiring
 

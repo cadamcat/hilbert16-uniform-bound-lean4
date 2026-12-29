@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.WordData.WordEndpointPair
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 
 /-!
 # `WordMatchingSystem`

@@ -1,49 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
-import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
-import Hilbert16.CleanRoom.Calculus.PreparedComparisonMixed
-import Hilbert16.CleanRoom.Calculus.PreparedRoomSheets
 import Hilbert16.CleanRoom.Calculus.RecordedComparisonBackstep
-import Hilbert16.CleanRoom.Calculus.RecordedComparisonRealColumns
-import Hilbert16.CleanRoom.Calculus.RecordedPathComparison
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SheetComparisonRequestRoom
-import Hilbert16.CleanRoom.Calculus.SheetFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowComparisonAdmission
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
+import Hilbert16.CleanRoom.Calculus.PreparedComparisonMixed
 /-! # Finite controls for the prepared sheet family
 Source: `03-separation.tex:91–112,191–204`; `04-calculus.tex:46–77,663–709,795–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -164,8 +124,6 @@ theorem exists_preparedWindowRoomSheetPlan {S : RealSquarePacketSystem P} {W : W
       (β := β + reserve) (held := held) (ceiling0 := oldAngles) short) A ((le_max_left _ _).trans weight) powers tuned control
     (fits jet).2.2 (fits taylor).2.2 atRoots atSheets
 
-#print axioms exists_preparedWindowRoomSheetPlan
-
 end Hilbert16.CleanRoom
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -226,7 +184,5 @@ theorem preparedWindowComparisonOnLowPowers_of_schedules (G : SheetGraph X L wei
       words (by dsimp [N]; omega) (Nat.le_add_right _ _)
       (by omega) prepared.2.2.1.2.2.2 limit
   exact ⟨far, radius, K, c, small, common, rad0, K0, c0, served⟩
-
-#print axioms preparedWindowComparisonOnLowPowers_of_schedules
 
 end Hilbert16.CleanRoom.SheetGraph

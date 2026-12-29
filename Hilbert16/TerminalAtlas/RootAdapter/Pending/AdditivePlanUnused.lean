@@ -1,43 +1,10 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalPlanRoom
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixTransitionDefs
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePrefixUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.CohortPlannedUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedSupportContinuation
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedFrameBackgrounds
+import Hilbert16.OneRateLayers.ChartFrame
+import Hilbert16.RawPackets.CanonicalAdditiveDispersal
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePrefixUnused
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveSupport
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.CohortPlannedUnused
 /-! # Unused zero children on the additive plan
 
 At an inserted node the parent and its zero child are absent together. Up to
@@ -46,7 +13,6 @@ read the same prefix value. A terminal zero child of a present parent is named
 by the plan, and its coefficient is the prefix value on the fitted room.
 Source: `04-calculus.tex:95–109,1107–1137`, `06-additive.tex:1209–1748`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -255,7 +221,5 @@ theorem additive_unused_on_plan (rows : AdditiveRows hmodel A A' R.oldNode) (X :
     (additiveRawAt hmodel X A' word t.sign parent).value leftAt.representative y
   exact (congrFun (additiveRawAt_value hmodel X A' word t.sign child right.representative) y).trans
     (same.trans (congrFun (additiveRawAt_value hmodel X A' word t.sign parent leftAt.representative) y).symm)
-
-#print axioms additive_unused_on_plan
 
 end Hilbert16.AdditiveA

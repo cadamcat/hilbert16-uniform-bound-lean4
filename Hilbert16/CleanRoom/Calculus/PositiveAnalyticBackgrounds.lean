@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.UniformBoundsStartRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLosses
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-! # The backgrounds of the analytic output are those of the frame
 
 The output's backgrounds, logarithms and background raws are the frame's, and a cutoff rule of
@@ -23,7 +11,6 @@ transitions, normalizations and supported sources of its non-raw atoms are those
 Sources and decompositions also pass to a stronger threshold.
 Source: `03-separation.tex:132–147,174–205`, `04-calculus.tex:95–109,141–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -41,37 +28,9 @@ section Threshold
 variable {Rq : PacketRequest m n k b} {T : PacketTest F n b Rq} {C' : PacketCore Tag F n b}
   {E' : PacketEvaluation C' T} {sign : Bool} {j : Fin m} {H₀ H₁ : RateThreshold m}
 
-/-- A supported source at a threshold is one at every stronger threshold. -/
-def sourceStrengthen (hReady : ∀ u, H₁.Ready T.path u → H₀.Ready T.path u)
-    (src : PacketSource E' sign j H₀) : PacketSource E' sign j H₁ where
-  mechanism := src.mechanism
-  value := src.value
-  support := src.support
-  cost := src.cost
-  costLower := src.costLower
-  costLower_positive := src.costLower_positive
-  cost_comparison := fun z hz hr hv => src.cost_comparison z hz (hReady _ hr) hv
-  cost_positive := fun z hz hr hv => src.cost_positive z hz (hReady _ hr) hv
-  prefactor := src.prefactor
-  prefactor_positive := src.prefactor_positive
-  precision := src.precision
-  precision_positive := src.precision_positive
-  estimate := fun z hz hr => src.estimate z hz (hReady _ hr)
-
 theorem sourceRegion_strengthen (hReady : ∀ u, H₁.Ready T.path u → H₀.Ready T.path u)
     (a : PacketAtom C') : T.sourceRegion H₁ sign j a ⊆ T.sourceRegion H₀ sign j a :=
   fun _ hz => ⟨⟨hz.1.1, hz.1.2.1, hReady _ hz.1.2.2⟩, hz.2⟩
-
-/-- A source decomposition at a threshold is one at every stronger threshold. -/
-def decompositionStrengthen (hReady : ∀ u, H₁.Ready T.path u → H₀.Ready T.path u)
-    {a : PacketAtom C'} {word : List (ComplexDerivativeSlot (n + k))}
-    {dir : DefectDirection (n + k)} (D : SourceDecomposition E' sign j a word dir H₀) :
-    SourceDecomposition E' sign j a word dir H₁ where
-  count := D.count
-  source := fun q => sourceStrengthen hReady (D.source q)
-  atom_domain := (sourceRegion_strengthen hReady a).trans D.atom_domain
-  exact_sum := fun z hz => D.exact_sum z (sourceRegion_strengthen hReady a hz)
-  root_count := D.root_count
 
 end Threshold
 
@@ -422,12 +381,5 @@ def frameBackgroundLabelTransition {l : Fin m} {sign : Bool} {j : Fin m} {α : S
       (mul_le_mul_of_nonneg_right hK (Real.exp_pos _).le)
 
 end Family
-
-#print axioms decompositionStrengthen
-#print axioms frameDecomposition
-#print axioms frameFormulaEvaluation
-#print axioms frameNormalization
-#print axioms frameBackgroundTransition
-#print axioms frameBackgroundLabelTransition
 
 end Hilbert16.CleanRoom.PositiveAnalytic

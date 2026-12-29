@@ -2,25 +2,8 @@ import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPreparedCutoffLater
-import Hilbert16.CleanRoom.Calculus.ReservedWindowRootFits
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.TerminalRequestSchedule
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
+import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
 import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelRoomChoice
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # The finite request schedule of one negative-label calculation
 
 The old join list, finite demands and ordinary fit determine which
@@ -30,7 +13,6 @@ Source: 03-separation.tex:91–112,142–147,1053–1115,1211–1255;
 04-calculus.tex:34–77,504–537.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -203,9 +185,5 @@ theorem PreparedScalarAnswers.exists_finitePrefixSchedule (seed : P.Answer) (ν 
         · exact Or.inl (Fin.ext last)
         · exact Or.inr (by omega)
   exact all p.val p.isLt
-
-#print axioms PreparedScalarAnswers.exists_phaseSelection
-#print axioms PreparedPhaseSelection.exists_angles
-#print axioms PreparedScalarAnswers.exists_finitePrefixSchedule
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

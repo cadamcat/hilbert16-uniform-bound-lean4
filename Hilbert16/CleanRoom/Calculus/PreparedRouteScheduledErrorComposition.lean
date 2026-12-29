@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledComposeJets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixJetBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Pullback of a differentiated error through an actual suffix -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -48,7 +38,5 @@ theorem ForwardJets.error (jets : D.ForwardJets f order)
   · exact (comp _ pos f g x an.contDiffAt h.1.contDiffAt
       (fun i a b => (inner i a b).trans (le_max_right _ _)) (fun i _ => h.2 i) j positive hj).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) pos)
-
-#print axioms ForwardJets.error
 
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

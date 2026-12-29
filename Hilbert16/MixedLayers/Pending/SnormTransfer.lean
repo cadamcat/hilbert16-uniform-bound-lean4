@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.FastNormDefs
-import Hilbert16.MixedLayers.FastSeries
 /-!
 # Coefficient comparison across index sets
 -/

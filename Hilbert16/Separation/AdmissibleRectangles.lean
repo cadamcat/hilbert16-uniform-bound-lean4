@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardStops
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.ForwardStops
-import Hilbert16.Separation.PrecedingTubeAdmissible
 import Hilbert16.Separation.StoppedRectangle
+import Hilbert16.Separation.BackwardStops
 /-!
 An admissible earlier real point determines the finite stopped rectangle.
 Backward reference slack and forward stopping construct both end columns;
@@ -117,6 +106,3 @@ theorem exists_dependent_admissible_rectangle_suppression
     (hanchor.trans hleft.1) hguards hleftReference.le hrightBound
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.reference_taylor_margin_of_le
-#print axioms Hilbert16.Separation.exists_dependent_admissible_rectangle_suppression

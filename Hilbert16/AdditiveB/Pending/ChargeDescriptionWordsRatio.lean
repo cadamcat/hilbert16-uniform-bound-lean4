@@ -1,13 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapAnchorStep
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapDerivStep
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Charge descriptions of the word jets, with the ratio cap
 
 The word jets of a charge description whose fringe fields are read only where the ratio argument

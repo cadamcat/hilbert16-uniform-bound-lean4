@@ -1,7 +1,4 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 /-! # Bounded polynomial composition and definable coefficient pullbacks -/
 
 noncomputable section
@@ -66,8 +63,5 @@ theorem comp_tuple {k : ℕ} {C : Set (Space k)} (hC : GloballySubanalytic C)
     (fun x hx => ⟨hx, hmap x hx⟩)
 
 end DefinablePolynomialFamily
-
-#print axioms DefinablePolynomialFamily.comp
-#print axioms DefinablePolynomialFamily.comp_tuple
 
 end Hilbert16.ScalarSubdivision

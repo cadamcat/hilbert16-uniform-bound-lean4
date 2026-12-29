@@ -1,10 +1,7 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
 import Hilbert16.FlagPaths.RealClasses
+import Hilbert16.FlagPaths.RealCap
 /-! # Second-derivative control when the cap input is small -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -157,8 +154,5 @@ theorem initialCap_ratio_rate_square_of_second_jet {x₀ a τ : ℝ} {f : ℝ �
     have h₅ : 0 ≤ y * r ^ 2 * s ^ 2 := by positivity
     linarith only [h₁, h₂, h₃, h₄, h₅, identity]
   exact le_of_mul_le_mul_left bound gPositive
-
-#print axioms initialCap_second_derivative
-#print axioms initialCap_ratio_rate_square_of_second_jet
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

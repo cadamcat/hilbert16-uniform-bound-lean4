@@ -1,15 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.PlanarDeterminant
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
 import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
-import Hilbert16.Blueprint.Subdivision.Boundary.Transverse
-import Hilbert16.BoundaryPassages.Crossings
-import Hilbert16.BoundaryPassages.Jordan
-import Hilbert16.BoundaryPassages.PassageGeometry
-import Hilbert16.BoundaryPassages.SideChanges
 import Hilbert16.BoundaryPassages.Tangency
-import Hilbert16.Challenge
+import Hilbert16.BoundaryPassages.SideChanges
 /-! # Defining functions and oriented periodic crossings -/
 
 noncomputable section
@@ -184,9 +176,5 @@ theorem boundary_arc_crossings_of_defining_functions
   · exact transverse_crossings_of_oriented_crossings
       (oriented_simple_periodic_crossings_of_defining_functions hfunctions) V A
   · exact tangent_arc_subset_periodic_orbit V A
-
-#print axioms local_signs_of_positive_derivative
-#print axioms oriented_simple_periodic_crossings_of_defining_functions
-#print axioms boundary_arc_crossings_of_defining_functions
 
 end Hilbert16.BoundaryPassages

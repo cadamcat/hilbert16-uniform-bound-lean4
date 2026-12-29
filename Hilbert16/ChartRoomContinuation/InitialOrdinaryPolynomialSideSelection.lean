@@ -1,37 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagCalculus.TrialInterpolationThresholds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationAssembly
-import Hilbert16.ChartRoomContinuation.InitialOrdinaryAffineFields
-import Hilbert16.ChartRoomContinuation.InitialOrdinarySelection
 import Hilbert16.ChartRoomContinuation.InitialOrdinarySideSelection
-import Hilbert16.ChartRoomContinuation.InitialOuterThreshold
-import Hilbert16.ChartRoomContinuation.InitialPastHalfOriginalSide
 import Hilbert16.ChartRoomContinuation.InitialSideAuxiliaryTanGapLeSix
-import Hilbert16.ChartRoomContinuation.InitialSideSelectionThreshold
-import Hilbert16.ChartRoomContinuation.UniformNearHeightInterpolation
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonTails
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.ChartRoomContinuation.InitialPastHalfOriginalSide
 /-! # Family interpolation with original side targets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -292,7 +263,5 @@ theorem initialAuxiliaryTrialSelection_with_polynomial_side_targets
       small := ω
       amplitude_bound := amplitudeBound }
   exact ⟨I, selected, rfl, late, identities, exactGood', exactSide, rows', window⟩
-
-#print axioms initialAuxiliaryTrialSelection_with_polynomial_side_targets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

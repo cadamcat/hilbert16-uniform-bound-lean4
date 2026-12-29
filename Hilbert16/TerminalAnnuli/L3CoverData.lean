@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.L2LibRoom
 import Hilbert16.TerminalAnnuli.L3BigRooms
 import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.RoomFit
 /-!
 # Room data of small-slope cells
 
@@ -87,8 +78,5 @@ theorem layer_lib_room_exists (S : LayerSpec)
   have hpsB : M.pSlack ≤ pB := by rw [hps]; exact min_le_right _ _
   exact ⟨M, hpos, Classical.choice (hlib M hpos hle hampB hinB hpsB),
     hθM, hampM, hinM, hpsM⟩
-
-#print axioms l3_m_rooms
-#print axioms layer_lib_room_exists
 
 end Hilbert16.TerminalAnnuli

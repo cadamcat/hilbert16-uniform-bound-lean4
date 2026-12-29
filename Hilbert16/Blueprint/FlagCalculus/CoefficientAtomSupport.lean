@@ -1,14 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.CommRing
-import Hilbert16.Blueprint.FlagCalculus.CoefficientPolynomials
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFactory
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.FlagCalculus.ImplicitPolynomialRefinement
-import Hilbert16.Blueprint.FlagCalculus.OuterTaylorTensors
-import Hilbert16.Blueprint.FlagCalculus.OwningApproximation.OwningExponent
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.ImplicitFiber
-import Hilbert16.Retest.ImplicitReplay
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Original atoms read by a finite implicit coefficient
 
@@ -90,11 +81,5 @@ theorem owningCoefficientPolynomial_allowed {q : ℕ} (S : PositiveImplicitSeeds
     (g : Retest.FlagExponent 1) (i : Fin q) (atom : OwningTaylorAtom q)
     (ha : atom ∈ (owningCoefficientPolynomial S g i).vars) : atom.AllowedAt S g :=
   owningPolynomialReplay_allowed S _ g i atom ha
-
-#print axioms OwningTaylorAtom.AllowedAt
-#print axioms OwningTaylorAtom.AllowedAt.mono
-#print axioms owningPolynomialStep_allowed
-#print axioms owningPolynomialReplay_allowed
-#print axioms owningCoefficientPolynomial_allowed
 
 end Hilbert16.Blueprint

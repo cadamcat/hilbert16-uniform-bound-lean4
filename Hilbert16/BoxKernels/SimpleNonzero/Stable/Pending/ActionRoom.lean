@@ -1,7 +1,5 @@
 import Hilbert16.TerminalModels.ComplexActionInverse
 import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
-import Hilbert16.TerminalModels.ComplexActionUniqueness
 noncomputable section
 
 namespace Hilbert16.BoxKernels

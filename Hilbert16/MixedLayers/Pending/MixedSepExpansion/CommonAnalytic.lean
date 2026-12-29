@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ClusterDomain
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ContourExpansion
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighAnalytic
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighRemainder
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.Nonpositive
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.SeparatedEstimate
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.HighAnalytic
 /-! # A common analytic domain for all grouped high tree terms -/
 
 noncomputable section

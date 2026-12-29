@@ -1,11 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.Pending.InnerBallLipschitz
 import Hilbert16.BoxKernels.SmallFieldFlow
 import Hilbert16.TerminalAnnuli.LayerSolution
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Regular base flows of small autonomous fields
 
@@ -483,8 +479,6 @@ def toRegularBaseFlow : RegularBaseFlow k where
     (by norm_num))
   solution := fun η z t hw => B.flow_hasDerivAt (w := (η, t, z)) hw
   regular := fun η z t hw => B.flow_regular (w := (η, t, z)) hw
-
-#print axioms toRegularBaseFlow
 
 end AutoBaseData
 

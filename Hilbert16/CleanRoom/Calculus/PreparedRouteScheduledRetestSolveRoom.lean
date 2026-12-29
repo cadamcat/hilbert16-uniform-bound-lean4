@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # The common ordinary room at matched solved anchors -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -86,8 +74,5 @@ theorem free_room_of_compact_slice {l e : ℕ} {U : Set (Space (l + e))} (openU 
   refine ⟨ε, positive, fun t ht v hv => ?_⟩
   change (t, v) ∈ lift ⁻¹' U
   exact product ⟨intoI ht, small hv⟩
-
-#print axioms common_slice
-#print axioms free_room_of_compact_slice
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

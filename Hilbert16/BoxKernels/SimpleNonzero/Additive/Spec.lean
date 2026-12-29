@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.AdditiveKernel.Certificate
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Damped additive specs of a root branch with nonzero time exponent
 
@@ -207,13 +200,6 @@ abbrev nonzeroAddSpec (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0) (σ
     funext j; simp [argProfC]
   sign := σ
   sign_choice := hσ
-
-theorem additiveARoomData_nonzeroAddSpec (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0)
-    (σ : ℝ) (hσ : σ = -1 ∨ σ = 1) (ω0 : Space N.factor.ordinaryCount)
-    (hω0 : ∃ x ∈ Fm.supp,
-      ‖ω0 - N.factor.ordinary (fun i => x (Fin.castAdd 2 i))‖ < Fm.radius / 2) :
-    additiveARoomData (nonzeroAddSpec Fm hlam σ hσ ω0 hω0) =
-      nonzeroRoomData N hlam σ (Fm.remA.bound / (Fm.radius / 2)) := rfl
 
 end Spec
 

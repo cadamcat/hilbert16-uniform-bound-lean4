@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Tails
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandBounds
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandEvaluation
 /-! # Owning transitions depend on the parent and child functions -/
 
 noncomputable section

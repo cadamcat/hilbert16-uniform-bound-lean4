@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ColumnContours
 import Hilbert16.CleanRoom.Calculus.ColumnGeometry
 import Hilbert16.CleanRoom.Calculus.ColumnReads
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
 /-! # Reading a point in a geometry glued from columns
 
 A geometry whose rooms at each real part are those of the setup of the column there reads a point as that setup
@@ -14,7 +8,6 @@ does: with the readings of the determinations of the column at the real part of 
 room of its band, below the side, and above the collars of the passed bands.
 Source: `02-flags.tex:581–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -82,7 +75,5 @@ theorem ColumnEstimates.reads_point {c : ContourSettings m} {P : FreePath F} {N 
     have collarQ : (Q.room sign p).collarWidth z.re = (Y.setup z.re).cw p z.re := rfl
     rw [goodG, collarG, ← goodQ, ← collarQ]
     exact aboveQ p hp
-
-#print axioms ColumnEstimates.reads_point
 
 end Hilbert16.CleanRoom

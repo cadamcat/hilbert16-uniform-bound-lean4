@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.FactorDomain
-import Hilbert16.CleanRoom.FactorRequest
 import Hilbert16.CleanRoom.FactorUse
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RestrictedDifferentiatedBounds
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RestrictionFormulas
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.PacketCalculus.EvaluationWindow
 /-! # Restriction of differentiated samples to the actual operands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -89,14 +73,5 @@ theorem restrictFactors_coverAt {z : ℂ}
 theorem restrictFactors_lift (a : PacketAtom (derivativeConstruction C law i).core) :
     (a.evaluation (restrictFactors law i h source E paid labels uses)).lift = (a.evaluation E).lift := by
   cases a <;> rfl
-
-theorem restrictFactors_jet (a : PacketAtom (derivativeConstruction C law i).core)
-    (w : List (ComplexDerivativeSlot (n+k))) (z : ℂ) :
-    (a.evaluation (restrictFactors law i h source E paid labels uses)).jet w z =
-      (a.evaluation E).jet w z := by
-  cases a <;> rfl
-
-#print axioms restrictFactors
-#print axioms restrictFactors_jet
 
 end Hilbert16.CleanRoom.Calculation

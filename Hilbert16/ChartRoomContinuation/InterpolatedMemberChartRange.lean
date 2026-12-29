@@ -1,17 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 /-! # The ordinary chart range of an interpolated band -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -32,7 +24,5 @@ theorem InterpolatedMember.room_subset_chartFramePreimage
   refine ⟨(T.room_ordinary_range hz).1, ?_⟩
   rw [I.value]
   exact determination.2.2
-
-#print axioms InterpolatedMember.room_subset_chartFramePreimage
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

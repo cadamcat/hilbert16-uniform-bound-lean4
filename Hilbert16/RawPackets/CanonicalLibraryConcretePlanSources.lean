@@ -1,36 +1,12 @@
 import Hilbert16.AdditiveA.CommonRooms
 import Hilbert16.AdditiveA.Lateral
 import Hilbert16.AdditiveA.SlowCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveALibrarySize
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterCalculus
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
 import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible3
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.MixedLayers.Convolution
 import Hilbert16.MixedLayers.FastCharts
 import Hilbert16.MixedLayers.Trees
 import Hilbert16.RawPackets.AdditiveALibraryConcretePlanSources
-import Hilbert16.RawPackets.MixedLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
+import Hilbert16.RawPackets.MixedCanonicalConcretePlanSources
 /-! # Canonical mixed and additive families retaining concrete plans
 
 The original early numerical bounds precede every compatible room certificate.
@@ -39,31 +15,9 @@ Source: `06-additive.tex:11–15,410–430`; `08-mixed.tex:209–1423`;
 `10-terminal.tex:76–80`; `04-calculus.tex:90–158,245–313`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
-
-/-- The original mixed family bounds retain concrete plans on the same
-selected libraries in either damping regime.
-Source: `08-mixed.tex:209–1423`; `04-calculus.tex:90–158,245–313`. -/
-theorem mixed_library_family_with_concretePlanSources (S : MixedSpec) :
-    ∃ B : MixedLibraryBounds S, ∀ (a : ℕ) (K : ScalarKernel a) (C : MixedCertificate K S),
-      B.Compatible C → ∃ L : RetestablePrimitiveLibrary (.mixed S C),
-        PrimitiveLibraryConcretePlanSources L := by
-  obtain ⟨_, _, hG⟩ := Packages.mixed_tree_coefficients_proof
-  obtain ⟨G, -⟩ := hG S
-  obtain ⟨Q⟩ := Packages.mixed_convolution_clusters_proof
-  cases h : S.damped with
-  | false =>
-    obtain ⟨B, hB⟩ := mixed_undamped_retestable_library_with_concretePlanSources h G Q
-    exact ⟨B.toMixedLibraryBounds, hB⟩
-  | true =>
-    obtain ⟨_, _, hF⟩ := Packages.mixed_fast_compatible_charts_proof
-    obtain ⟨F, -⟩ := hF S h
-    obtain ⟨_, _, hL⟩ := mixed_damped_retestable_library_with_concretePlanSources
-    obtain ⟨B, -, -, -, hB⟩ := hL h G Q F
-    exact ⟨B.toMixedTreeLibrarySize.toMixedLibraryBounds, hB⟩
 
 /-- The explicit additive fraction and every original numerical bound are
 retained before all compatible kernels and their selected libraries.
@@ -207,22 +161,5 @@ theorem additive_a_library_family_explicit_with_forwardPlanSources :
         _ ≤ κ₄ D * P.parameterRadius :=
           mul_le_mul_of_nonneg_left hScaledParameter hk₄.le
         _ ≤ B.parameterRadius := hBparameter
-
-theorem additive_a_library_family_explicit_with_concretePlanSources :
-    ∃ κ : AdditiveARoomData → ℝ, (∀ D, 0 < κ D) ∧ ∀ S : AdditiveASpec,
-      ∃ (L : AdditiveALateralLinearization S) (A : AdditiveASlowCoefficientLibrary L)
-        (P : AdditiveACommonPrimitives A) (B : AdditiveALibrarySize P),
-        κ (additiveARoomData S) * min (min 1 S.profileRadius) S.stateRadius ≤ B.amplitude ∧
-        κ (additiveARoomData S) * S.parameterRadius ≤ B.parameterRadius ∧
-        ∀ (a : ℕ) (K : ScalarKernel a) (C : AdditiveACertificate K S), B.Compatible C →
-          ∃ library : RetestablePrimitiveLibrary (.additiveA S C),
-            PrimitiveLibraryConcretePlanSources library := by
-  obtain ⟨κ, hκ, family⟩ := additive_a_library_family_explicit_with_forwardPlanSources
-  refine ⟨κ, hκ, fun S => ?_⟩
-  obtain ⟨L, A, P, B, ha, hp, libs⟩ := family S
-  exact ⟨L, A, P, B, ha, hp, fun a K C hC =>
-    (libs a K C hC).imp fun _ h => h.concretePlans⟩
-
-#print axioms additive_a_library_family_explicit_with_forwardPlanSources
 
 end Hilbert16.RawPackets

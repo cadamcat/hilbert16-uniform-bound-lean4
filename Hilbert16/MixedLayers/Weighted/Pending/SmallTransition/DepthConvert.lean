@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Order.MinMax
 /-!
 # From the depth in the real part of `L` to the depth in the leading real scale
 -/

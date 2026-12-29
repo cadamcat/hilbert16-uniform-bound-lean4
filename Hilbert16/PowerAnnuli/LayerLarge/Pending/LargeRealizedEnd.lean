@@ -1,25 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Large.LargeActual
-import Hilbert16.PowerAnnuli.Large.LargeCompact
-import Hilbert16.PowerAnnuli.Large.ProdStep
-import Hilbert16.PowerAnnuli.LogBase
 import Hilbert16.PowerAnnuli.Long.LongActual
-import Hilbert16.PowerAnnuli.Short.ShortActual
-import Hilbert16.PowerAnnuli.Short.ShortCompact
-import Hilbert16.PowerAnnuli.Short.ShortRealized
-import Hilbert16.PowerAnnuli.Short.StepActual
-import Hilbert16.PowerAnnuli.Short.StepFlow
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ReparamIcc
 /-!
 # Backward product-step chains of large-weight subarcs: `large_realized_end`
 -/

@@ -1,27 +1,6 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.OuterPacket
-import Hilbert16.Separation.OuterPhase
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.SourceEscape
 import Hilbert16.Separation.TargetComparisons
+import Hilbert16.Separation.OuterPacket
 /-!
 Target comparisons on the preceding fringe: there the positive proxy barrier
 is comparable with `Re Z_p` and with `e^{f_p} r/(1+r)`, where `r` is the
@@ -712,8 +691,3 @@ theorem exists_proxy_fringe_comparisons (Q : CoupledQuantitativeControl G)
           mul_le_mul_of_nonneg_right hc3 (by linarith)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_adjacent_band_fringe_estimate
-#print axioms Hilbert16.Separation.exists_adjacent_band_fringe_unit
-#print axioms Hilbert16.Separation.later_cos_bounds_above_good
-#print axioms Hilbert16.Separation.exists_proxy_fringe_comparisons

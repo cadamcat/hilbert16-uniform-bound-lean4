@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RegimeNear
 import Hilbert16.CleanRoom.UnitModeration
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.RegimeNear
 /-! # Nonnegative-order monomials are bounded near the base
 
 A monomial of positive order tends to zero along every regime of the
@@ -16,7 +9,6 @@ base with the free inputs of the anchors. A monomial of order zero is
 the constant one. Such a monomial is therefore a bounded formula leaf.
 Source: `05-elimination.tex:283–293`, `04-calculus.tex:197–205`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,8 +71,5 @@ theorem monomial_boundedNear (P : RealPacketField T F n b) (A : PacketRegimeWitn
   · have h0 : γ = 0 := (exponentOfCoordinates_eq_zero_iff γ).mp hz.symm
     refine ⟨1, 1, one_pos, one_pos, Filter.Eventually.of_forall fun q t _ => ?_⟩
     simp [h0]
-
-#print axioms exponentOfCoordinates_eq_zero_iff
-#print axioms monomial_boundedNear
 
 end Hilbert16.CleanRoom

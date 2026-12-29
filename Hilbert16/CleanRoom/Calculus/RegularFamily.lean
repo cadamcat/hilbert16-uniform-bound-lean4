@@ -1,35 +1,12 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.CleanRoom.Calculus.RegularPathEstimates
 import Hilbert16.Blueprint.FlagCalculus.PathEstimateWitness
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OneRateLayers.Pending.FlagLogDependent
 import Hilbert16.CleanRoom.Calculus.EarlierAnchor
 import Hilbert16.CleanRoom.Calculus.HolomorphicDetermination
-import Hilbert16.CleanRoom.Calculus.PreparedEntireFreePath
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.RegularBlocks
 import Hilbert16.CleanRoom.Calculus.RegularContours
-import Hilbert16.CleanRoom.Calculus.RegularPathEstimates
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.FlagContours.Buffered
 import Hilbert16.FlagPaths.ExplicitFamilyCaps
-import Hilbert16.FlagPaths.FamilyCapControl
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
 import Hilbert16.OneRateLayers.PathSupply.Pending.StandardThreshold
-import Hilbert16.OneRateLayers.PathSupply.SeedKinds
-import Hilbert16.OneRateLayers.Pending.FlagLogDependent
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The controlled family of a regular sequence
 
 A regular sequence has explicit paths through its late values. With zero backgrounds they have uniform
@@ -38,7 +15,6 @@ whose cuts lie at the prescribed distance before the anchors. Every common far t
 full range of all late members.
 Source: `02-flags.tex:288–350,366–407,581–727`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagPaths
@@ -331,9 +307,6 @@ theorem RegularBlocks.exists_family (hA : RegularBlocks A) (hm : 0 < m) {b : Spa
     refine ready u ?_
     rw [(tests q).1] at past
     linarith [R.backstep_positive]
-
-#print axioms RegularBlocks.exists_familyOn
-#print axioms RegularBlocks.exists_family
 
 end Family
 

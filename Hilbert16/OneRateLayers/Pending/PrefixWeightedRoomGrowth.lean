@@ -1,53 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.OneRateLayers.ChargeDefs
 import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.OneRateLayers.Pending.BackgroundBound
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerExponentPos
-import Hilbert16.OneRateLayers.Pending.LayerLeadIndex
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.LogAbsorb
-import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
 import Hilbert16.OneRateLayers.Pending.PrefixJetIdentity
+import Hilbert16.OneRateLayers.Pending.PolarizedJetBound
+import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
+import Hilbert16.OneRateLayers.Pending.InitialUses
+import Hilbert16.OneRateLayers.Pending.LogAbsorb
 import Hilbert16.OneRateLayers.Pending.RatioDominanceBelowSide
-import Hilbert16.OneRateLayers.Pending.WeightedBidisk
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Raw growth of the weighted prefix labels of a layer jet on whole bands
 -/
@@ -92,14 +51,6 @@ private theorem le_foldr_max_base {α : Type*} (l : List α) (f : α → ℝ) (a
   | cons y ys ih =>
       rw [List.foldr_cons]
       exact ih.trans (le_max_right _ _)
-
-private theorem foldr_min_base_le {α : Type*} (l : List α) (f : α → ℝ) (a : ℝ) :
-    l.foldr (fun y acc => min (f y) acc) a ≤ a := by
-  induction l with
-  | nil => exact le_rfl
-  | cons y ys ih =>
-      rw [List.foldr_cons]
-      exact (min_le_right _ _).trans ih
 
 private theorem foldr_max_nonneg {α : Type*} (l : List α) (f : α → ℝ) {a : ℝ}
     (ha : 0 ≤ a) : 0 ≤ l.foldr (fun y acc => max (f y) acc) a :=

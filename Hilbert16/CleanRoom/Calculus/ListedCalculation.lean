@@ -1,15 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ListedLawRules
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
 /-! # The calculation which keeps the law of the list
 
 The operations of the calculus act on the members of one list on one chart (`04-calculus.tex:223–241,407–432`). The
@@ -27,7 +17,6 @@ to an ordinary coordinate of the frame (`JointGrowth.ListedBy.coordinate`) and t
 `Hilbert16.CleanRoom.Calculus.ListedCalculationRules`.
 Source: `04-calculus.tex:185–241,245–354,407–432,561–586,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -43,36 +32,6 @@ contextual room, including members outside the selection. Source: `04-calculus.t
 def ListedBy (C : PacketCore Tag F n b) (X : Fin s → PacketCore Tag F n b) : Prop :=
   ∃ (t : ℕ) (Y : Fin t → FrameAtom C) (index : Fin s → Fin t),
     (∀ e, (Y (index e)).core = X e) ∧ (∀ e, C.realDomain ⊆ (Y e).core.realDomain) ∧ ListedLaw C Y
-
-/-- A list with the law of a list selects all its members. -/
-theorem ListedBy.of_law {Y : Fin s → FrameAtom C} (room : ∀ e, C.realDomain ⊆ (Y e).core.realDomain)
-    (law : ListedLaw C Y) : ListedBy C (fun e => (Y e).core) :=
-  ⟨s, Y, id, fun _ => rfl, room, law⟩
-
-/-- Every selection of the visible members is a selection from the same list. -/
-theorem ListedBy.select {X : Fin s → PacketCore Tag F n b} (h : ListedBy C X) (index : Fin t → Fin s) :
-    ListedBy C (X ∘ index) := by
-  obtain ⟨u, Y, old, same, room, law⟩ := h
-  exact ⟨u, Y, old ∘ index, fun e => same (index e), room, law⟩
-
-/-- The selected members of a list of a field pass to the list with an ordinary coordinate of the field appended; the
-coordinate is visible after the old members. -/
-theorem ListedBy.coordinate (P : RealPacketField Tag F n b) {X : Fin s → PacketCore Tag F n b}
-    (h : ListedBy P.core X) (j : Fin n) :
-    ListedBy P.core (Fin.snoc X (coordinateAtom P j).core : Fin (s + 1) → PacketCore Tag F n b) := by
-  obtain ⟨t, Y, index, same, room, law⟩ := h
-  refine ⟨t + 1, Fin.snoc (α := fun _ => FrameAtom P.core) Y (coordinateAtom P j),
-    Fin.snoc (fun e => (index e).castSucc) (Fin.last t), ?_, ?_, law.coordinate P j⟩
-  · intro e
-    induction e using Fin.lastCases with
-    | last => simp only [Fin.snoc_last]
-    | cast e => simp only [Fin.snoc_castSucc]; exact same e
-  · intro e
-    induction e using Fin.lastCases with
-    | last =>
-      simp only [Fin.snoc_last]
-      exact fun _ hx => hx
-    | cast e => simp only [Fin.snoc_castSucc]; exact room e
 
 /-- Append a member to the entire list with the law of a list, recut all members to the rooms of the new member, and
 expose the old selection followed by the new member. Source: `04-calculus.tex:223–241,623–652`. -/
@@ -130,54 +89,6 @@ variable {Tag : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n}
 variable (X : Fin (s + 1) → PacketCore Tag F n b) (A : PacketRegimeWitness (X 0))
     (v : Space (n + k) → ℝ) (spec : PacketCore Tag F n b → Prop)
 
-/-- The record of the second calculation: the record of the calculation (`Done`), and the operands and the output
-selected, on the room of the output, from a list which has the law of a list.
-Source: `04-calculus.tex:185–241,407–432,561–586,623–652`. -/
-def ListedDone (K : PacketCore Tag F n b) : Prop :=
-  Done X A v spec K ∧
-  ∃ h : ∀ i, Inside (X i) K.ordinaryDomain K.freeDomain,
-    JointGrowth.ListedBy (recut (X 0) K.ordinaryDomain K.freeDomain (h 0))
-      (Fin.snoc (fun i => recut (X i) K.ordinaryDomain K.freeDomain (h i)) K :
-        Fin (s + 1 + 1) → PacketCore Tag F n b)
-
-variable {X A v spec} in
-/-- An output of the second calculation is an output of the calculation. -/
-theorem ListedDone.done {K : PacketCore Tag F n b} (h : ListedDone X A v spec K) : Done X A v spec K :=
-  h.1
-
-open Classical in
-/-- The run of the second calculation: the field on a chosen output. -/
-def listedRun : Option (RealPacketField Tag F n b) :=
-  if ready : ∃ K, ListedDone X A v spec K then
-    some ready.choose_spec.done.field
-  else none
-
-variable {X A v spec} in
-theorem listedRun_spec {R : RealPacketField Tag F n b} (ok : listedRun X A v spec = some R) :
-    ListedDone X A v spec R.core ∧ EqOn R.value v R.core.realDomain := by
-  classical
-  unfold listedRun at ok
-  split at ok <;> [skip; contradiction]
-  rename_i h
-  cases Option.some.inj ok
-  exact ⟨h.choose_spec, h.choose_spec.done.field_value⟩
-
-variable {X A v spec} in
-/-- An output of the second calculation makes its run succeed. -/
-theorem listedRun_isSome {K : PacketCore Tag F n b} (h : ListedDone X A v spec K) :
-    (listedRun X A v spec).isSome := by
-  have found : ∃ K, ListedDone X A v spec K := ⟨K, h⟩
-  rw [listedRun, dite_eq_left found]
-  rfl
-
 end Calculation
-
-#print axioms JointGrowth.ListedBy.of_law
-#print axioms JointGrowth.ListedBy.select
-#print axioms JointGrowth.ListedBy.coordinate
-#print axioms JointGrowth.listedBy_of_append_selected
-#print axioms Calculation.ListedDone.done
-#print axioms Calculation.listedRun_spec
-#print axioms Calculation.listedRun_isSome
 
 end Hilbert16.CleanRoom

@@ -1,56 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAdmittedMarkedHistories
-import Hilbert16.CleanRoom.Tools.JointLawAskedGrowth
-import Hilbert16.CleanRoom.Tools.JointLawChartPaths
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexNativePreparation
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexSupplyAssembly
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawFrameLifts
-import Hilbert16.CleanRoom.Tools.JointLawOuterRoom
-import Hilbert16.CleanRoom.Tools.JointLawPositiveThinReplies
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
 import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
+import Hilbert16.CleanRoom.Tools.JointLawChartPaths
+import Hilbert16.CleanRoom.Tools.JointLawFrameLifts
+import Hilbert16.CleanRoom.Tools.JointLawPositiveThinReplies
 import Hilbert16.CleanRoom.Tools.JointLawUniformLeftSlack
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexNativePreparation
+import Hilbert16.CleanRoom.Tools.JointLawAskedGrowth
+import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexSupplyAssembly
 /-! # The complex continuation of the frame datum, from its replies
 
 The frame datum accepts two kinds of evaluated families: thin families with a left slack, which are lifted through the
@@ -61,7 +18,6 @@ ready input, so replies of the accepted kinds give the complex continuation at t
 plan, and once the common threshold of a uniform left slack is ready on the rooms of a reply, it has its left slack.
 Source: `03-separation.tex:78–112,132–172,1211–1287`; `04-calculus.tex:34–77,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -82,14 +38,6 @@ def frameRaisedDemand (W : PacketRequest m n k b) (jets : ℕ) (side back : ℝ)
     maximumJoinEpsilon_positive := fun j => half_pos (W.maximumJoinEpsilon_positive j)
     backstep := max W.backstep back + 1
     backstep_positive := by linarith [W.backstep_positive, le_max_left W.backstep back] }
-
-theorem frameRaisedDemand_pays (W : PacketRequest m n k b) (jets : ℕ) (side back : ℝ) (order : ℕ) :
-    PaysFiniteRequest W (frameRaisedDemand W jets side back order) :=
-  ⟨⟨Subset.rfl, Subset.rfl, Subset.rfl, fun _ h => h, le_max_left _ _,
-    fun j => half_le_self (W.maximumJoinEpsilon_positive j).le, fun _ h => h, Subset.rfl, le_max_left _ _,
-    le_max_left _ _, by change W.backstep ≤ max W.backstep back + 1; linarith [le_max_left W.backstep back], Subset.rfl,
-    Subset.rfl, fun _ h => h⟩,
-    fun _ h => h, le_rfl, le_rfl⟩
 
 /-- A request which refines a raised demand has its orders, side weight, join ceilings and a backstep beyond the given
 one. -/
@@ -159,8 +107,6 @@ def plannedInputPreparation {Out : PacketCore Tag F n b} (data : PacketData Out)
       (retained.trans (plannedInterpolationRequest_retaining data R 0).1.1.1.2.1.symm) paid.buffers paid.safe
       paid.collar, trivial⟩
 
-#print axioms plannedInputPreparation
-
 /-- Admitted replies on the ready families whose thresholds read rates and gaps only, keeping the joins of the family,
 with such thresholds, growing at
 the output growth with such thresholds at every growth extension and at every request whose labels, uses, derivative
@@ -205,11 +151,6 @@ variable {P : OwnAnswers V growth} (S : RoomService V near) (regime : PacketRegi
 
 /-- The depth of the first rooms of the service. -/
 def serviceDepth : RayDepth V.chart := S.depth
-
-theorem serviceDepth_serves (W : PacketRequest m n k b) (below : S.Below W) :
-    ServesRoomsIn V.chart V.mark V.order V.power near (serviceDepth S) W := by
-  obtain ⟨T, jet, taylor, under⟩ := below
-  exact S.servesRooms T W jet taylor under
 
 /-- The working request of the plan of a request, with the inner part of its ordinary room. -/
 def innerDemand (Pa : OwnAnswers V growth) (R : PacketRequest m n k b) : PacketRequest m n k b :=
@@ -526,15 +467,6 @@ theorem frame_forwardReplies (slack : UniformLeftSlack F b) :
     fun L ext => (grows L (ext.refines.trans (P.plan Q).refines)).rateGap ratesO,
     fun L labels uses words transitions => (labelGrowth_of_asked P.shape grows labels uses words transitions).rateGap ratesO,
     forward.1, forward.2⟩
-
-#print axioms frameRaisedDemand_reads
-#print axioms FiniteComplexInputPreparation.sampleLifts_of_marked
-#print axioms frame_markedSamples
-#print axioms exists_positivityRoom
-#print axioms frame_controlledReplies
-#print axioms Hilbert16.Blueprint.PacketLabelGrowth.rateGap
-#print axioms Hilbert16.Blueprint.FlagPacketResponse.rateGap
-#print axioms frame_forwardReplies
 
 end OwnAnswers
 

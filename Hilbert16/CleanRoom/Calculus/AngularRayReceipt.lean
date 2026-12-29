@@ -1,38 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredStartService
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PrescribedFamily
-import Hilbert16.CleanRoom.Calculus.PrescribedJets
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowRoomRays
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Window rays carrying a room receipt
 
 Source: 03-separation.tex:91–112,1236–1287,1335–1427;
 04-calculus.tex:46–77,504–537. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -359,8 +333,5 @@ theorem windowRoomRays_of_explicitAt_withReceipt {mark : (ℂ → Fin k → ℂ)
   obtain ⟨late₂, commonLate₂, floors₂⟩ := floors late₁ commonLate₁
   exact ⟨late₂, commonLate₂, fun a ready =>
     floors₁ (index a) (floors₂ (point a) a.time (data (point a)).2.2.2.2.2.2.1 ready)⟩
-
-#print axioms windowRoomRays_of_ordersAt_withReceipt
-#print axioms windowRoomRays_of_explicitAt_withReceipt
 
 end Hilbert16.CleanRoom

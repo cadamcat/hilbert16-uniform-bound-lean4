@@ -1,12 +1,5 @@
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.AnalyticBallRealDerivatives
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinWindowJetBound
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinWindowProductGrowth
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.RealPartBallDerivatives
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
+import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.BinWindowJetBound
 /-! # Bin estimates for finite families of analytic products -/
 
 noncomputable section

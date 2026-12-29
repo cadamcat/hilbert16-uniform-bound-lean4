@@ -1,16 +1,3 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Restriction
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RetainedMembers
 /-! # Numerical cross events for retained frame sources
 
@@ -123,8 +110,5 @@ theorem frameRetainedCrossLossEvent {Tag : Type} {m n k : ℕ} {F : FlagSignatur
     intro hBfcomp hBscomp src
     exact frameRetainedCrossLossAt A hSO hSQ hcw hsil hback htS Bf Bs reserve w0 w
       hlef hles hres1 hweight H epsilon K (hcross hBfcomp hBscomp) src
-
-#print axioms frameRetainedCrossLossAt
-#print axioms frameRetainedCrossLossEvent
 
 end Hilbert16.FramePolynomial

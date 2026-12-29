@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCommonParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveDerivative
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveEntry
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveMatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFree
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionComposition
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixAnalytic
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPassiveDerivative
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNestedRetention
 /-! # One earlier input under repeated passive insertions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -105,7 +83,5 @@ theorem ScheduledPassivePair.retest (held : ScheduledPassivePair E p ξ η)
   rw [scheduled_passive_derivative whole graph extra member name.symm _ hy,
     Pi.single_eq_of_ne other, Pi.single_eq_of_ne ne]
 
-
-#print axioms ScheduledPassivePair.retest
 
 end Hilbert16.CleanRoom.Route

@@ -1,34 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.FullOwningSeeds
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.FormulaGerms
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedDemand
-import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedNode
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionInventory
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SolvedNode
 import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
+import Hilbert16.CleanRoom.Calculus.SegmentTaylor
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
+import Hilbert16.CleanRoom.Calculus.FormulaGerms
+import Hilbert16.CleanRoom.Calculus.MarkReads
+import Hilbert16.CleanRoom.Calculus.ScheduledRestrictedDemand
+import Hilbert16.CleanRoom.Calculus.SolvedNode
 /-! # The transitions of the solved core on a served family
 
 The truncations of the solved core are fixed by its tree. For every transition, every budget and every number of
@@ -38,7 +18,6 @@ at the determinations of the evaluation, which meet the demands. The same holds 
 and of the raw functions of their trees.
 Source: `04-calculus.tex:46–77,95–109,141–158,280–306,1005–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -121,12 +100,6 @@ the first one, in the next band those of the second one. At the last band the se
 Source: `04-calculus.tex:95–109,223–241,998–1004`. -/
 def GermsServed (K : PacketCore G.Lift F n b) (sign : Bool) (j : Fin m) (lift next L L' : G.Lift) (y : ComplexSpace (n + k)) : Prop :=
   SameGerms K sign j lift L y ∧ (∀ h : j.val + 1 < m, SameGerms K sign ⟨j.val + 1, h⟩ next L' y) ∧ (m ≤ j.val + 1 → next = L')
-
-theorem GermsServed.refl (K : PacketCore G.Lift F n b) (sign : Bool) (j : Fin m) (lift next : G.Lift) (y : ComplexSpace (n + k)) :
-    GermsServed K sign j lift next lift next y :=
-  ⟨⟨fun _ _ r => ⟨r, EventuallyEq.rfl⟩, fun _ _ _ r => ⟨r, EventuallyEq.rfl⟩, fun _ r => ⟨r, EventuallyEq.rfl⟩,
-    fun _ r => ⟨r, EventuallyEq.rfl⟩⟩, fun _ => ⟨fun _ _ r => ⟨r, EventuallyEq.rfl⟩, fun _ _ _ r => ⟨r, EventuallyEq.rfl⟩,
-    fun _ r => ⟨r, EventuallyEq.rfl⟩, fun _ r => ⟨r, EventuallyEq.rfl⟩⟩, fun _ => rfl⟩
 
 /-- The children of a transition have the germs of the second determination. -/
 theorem GermsServed.child {K : PacketCore G.Lift F n b} {sign : Bool} {j : Fin m} {lift next L L' : G.Lift} {y : ComplexSpace (n + k)}
@@ -313,9 +286,5 @@ theorem remainder_demands_ceil {gain c : ℝ} (gain0 : 0 < gain) (c0 : 0 < c)
   exact Finset.mem_biUnion.mpr ⟨terms, Finset.mem_powerset.mpr sub, by rw [dif_pos h]; exact hx⟩
 
 end Point
-
-#print axioms remainder_demands_below
-#print axioms remainder_demands
-#print axioms remainder_demands_ceil
 
 end Hilbert16.CleanRoom.Series

@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.EnteringCorrectionReads
 import Hilbert16.CleanRoom.Calculus.EnteringTwoColumnFrames
 import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Two-column corrections on the original anchor windows
 
 At a late target, the real column can be prescribed by an ordinary
@@ -20,7 +9,6 @@ anchor windows. Source: `03-separation.tex:149–172`;
 `04-calculus.tex:101–127,663–709,839–869,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -130,9 +118,5 @@ theorem WindowFrameTrials.exists_match_two_columns (X : WindowFrameTrials C near
   refine ⟨Y, rfl, rfl, rfl, rfl, rfl, fun i => ?_, exactColumn⟩
   exact congrArg (fun x => Fin.append x (fun l => Complex.exp ((A.test (pick i)).path.freeLog (X.point (pick i)) l)))
     (exactTarget i)
-
-#print axioms WindowFrameTrials.lowerOrder
-#print axioms WindowFrameTrials.corrected
-#print axioms WindowFrameTrials.exists_match_two_columns
 
 end Hilbert16.CleanRoom

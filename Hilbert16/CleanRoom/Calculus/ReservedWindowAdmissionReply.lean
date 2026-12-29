@@ -1,39 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.PreparedBefore
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WideFrame
+import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
 import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
 /-! # The literal reply of an admitted bounded window -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -43,18 +13,6 @@ open Set Hilbert16.Blueprint Hilbert16.InversePackets.DatumEstimates
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {V : ServedChart C} {near box : Set (ComplexSpace n)}
   {growth : PacketRequest m n k b → ℝ} {ι : Type}
-
-/-- An admitted bounded window gives a prepared reference of its own
-literal reading, including the fringe at every held join.
-Source: `04-calculus.tex:42–77,948–1004`. -/
-theorem PreparedScalarAnswers.preparedBefore_on_window (P : PreparedScalarAnswers V.carrier C growth)
-    (a : P.Answer) (B : ControlledPacketTests F b (P.admission a) ι) {strip : StripTests n b ι}
-    (T : WindowTrackedPath V near B strip box) (angular : B.InAngularRooms) (floor : FloorAfterStarts B) :
-    ∃ prep : PreparedBeforeData (P.reading a B) (P.reserve a) (P.reserve_nonnegative a),
-      prep.reference = B ∧ prep.RetainsFringe := by
-  let fit := refines_replyReference (P.working a) (P.reserve_nonnegative a)
-  exact ⟨PreparedBeforeData.ofRestriction (P.reserve_nonnegative a) B fit rfl angular T.rulesTo floor, rfl,
-    PreparedBeforeData.ofRestriction_retainsFringe B fit angular T.rulesTo floor⟩
 
 /-- The earlier admission pays the selected scalar reply, while the
 tracked strip is read at the literal working cut.
@@ -118,9 +76,5 @@ theorem WindowTrackedPath.reply_atAdmission (P : PreparedScalarAnswers V.carrier
   have carried : V.carrier.Carries B := V.carrier_carries.mpr
     ⟨T.rulesTo, fun i => (powers i).trans_le high, T.references, taylor⟩
   exact WindowTrackedPath.reply_withAdmission P a tracked angular carried low high powers seed lifts
-
-#print axioms PreparedScalarAnswers.preparedBefore_on_window
-#print axioms WindowTrackedPath.reply_withAdmission
-#print axioms WindowTrackedPath.reply_atAdmission
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

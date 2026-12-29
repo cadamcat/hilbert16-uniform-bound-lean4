@@ -1,16 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.CompactRange
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartReferenceProjectionJets
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.InterpolantRange
 import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 /-! # Finite chart-background controls on the actual interpolation strip -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.OneRateLayers

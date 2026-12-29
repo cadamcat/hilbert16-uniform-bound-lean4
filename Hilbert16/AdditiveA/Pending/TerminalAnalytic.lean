@@ -1,11 +1,5 @@
 import Hilbert16.AdditiveA.Pending.BoundedArgumentsLimit
 import Hilbert16.AdditiveA.Pending.InnerClockLimit
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 /-!
 # Analyticity of the terminal coefficient compositions
 -/

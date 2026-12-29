@@ -1,17 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.PrefixLabels
 import Hilbert16.OwningSymbols.SymbolDemand
 /-! # The common zero prefix of an owning symbol's root demand
 
 Source: 04-calculus.tex:101–127,141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -56,7 +49,5 @@ theorem symbolDemand_underZeroPrefix (C : PacketCore Tag F n b) {i j : Fin m}
       · exact input.transitions origin listed
       · exact originRoot
       · exact originRoot
-
-#print axioms symbolDemand_underZeroPrefix
 
 end Hilbert16.OwningSymbols

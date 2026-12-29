@@ -1,70 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.ConjugatePoleMultisets
-import Hilbert16.RegularSubdivision.WSplit.FarLeadingFactors
 import Hilbert16.RegularSubdivision.WSplit.FarRationalCorrection
-import Hilbert16.RegularSubdivision.WSplit.PhysicalRealPoleFactors
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PolePrefactorData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.PreparedEarlierData
-import Hilbert16.RegularSubdivision.WSplit.PreparedFarEstimates
-import Hilbert16.RegularSubdivision.WSplit.PreparedNumerators
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleDirections
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleExtraction
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleFactors
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleRadii
-import Hilbert16.RegularSubdivision.WSplit.PreparedPrefactorData
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusCuts
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusRegularity
-import Hilbert16.RegularSubdivision.WSplit.PreparedRatioProfiles
-import Hilbert16.RegularSubdivision.WSplit.PreparedRationalCorrection
 import Hilbert16.RegularSubdivision.WSplit.PreparedRationalScalar
-import Hilbert16.RegularSubdivision.WSplit.RationalPoleFactors
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.RegularSubdivision.WSplit.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.DefinableComposition
 import Hilbert16.ScalarSubdivision.FarPreparedScalar
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PhysicalPoleRational
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PhysicalRationalIdentity
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedLeadingPrefactor
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalScalar
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalCorrectionField
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.ShiftedDenominators
-import Hilbert16.ScalarSubdivision.SignedPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Uniform exact scalar formulas on prepared physical far pieces -/
 
 noncomputable section
@@ -150,8 +86,5 @@ theorem PreparedPoleBand_w.far_rational_scalar_identity
   exact E.rational_scalar_identity P c V r _ G.realIndices G.upperIndices x hx.1
     (ne_of_gt (hpos x hx.1.1)) hr (fun k => (hpole c H hH₃ b x hx k).1) hb.1
     (hscalar x hx.1.1) (hcorr c H hH₁ b r V x hx)
-
-#print axioms PreparedPoleBand_w.rationalAmplitude_nonzero
-#print axioms PreparedPoleBand_w.far_rational_scalar_identity
 
 end Hilbert16.ScalarSubdivision

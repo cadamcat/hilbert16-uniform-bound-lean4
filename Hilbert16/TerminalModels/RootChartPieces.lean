@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.LaterFrameRootCore
-import Hilbert16.TerminalModels.RescaledRootFields
 import Hilbert16.TerminalModels.RootSmallCharts
 /-! # Later frames of simple-root charts with a narrow state window
 

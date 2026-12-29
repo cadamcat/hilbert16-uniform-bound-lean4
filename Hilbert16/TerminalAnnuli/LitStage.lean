@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Diagonal stages of regular graphs
 
@@ -111,26 +109,6 @@ def stageNew (n h m : ℕ) : Space (n + (h + m)) →L[ℝ] Space m :=
 @[simp] theorem stageNew_append {n h m : ℕ} (x : Space n) (y : Space h) (w : Space m) :
     stageNew n h m (Fin.append x (Fin.append y w)) = w := by
   simp [stageNew]
-
-/-- A stage old-point reads the base block and the old auxiliary block. -/
-theorem stageOld_apply {n h m : ℕ} (z : Space (n + (h + m))) (k : Fin (n + h)) :
-    stageOld n h m z k = Fin.addCases
-      (fun s : Fin n => z (Fin.castAdd (h + m) s))
-      (fun w : Fin h => z (Fin.natAdd n (Fin.castAdd m w))) k := by
-  induction k using Fin.addCases with
-  | left s =>
-    simp only [stageOld, RegularGraph.prodIn1]
-    rw [pairL_castAdd]
-    simp [blk1]
-  | right w =>
-    simp only [stageOld, RegularGraph.prodIn1]
-    rw [pairL_natAdd]
-    simp [blk1, blk2]
-
-/-- A stage new-point reads the new auxiliary block. -/
-theorem stageNew_apply {n h m : ℕ} (z : Space (n + (h + m))) (i : Fin m) :
-    stageNew n h m z i = z (Fin.natAdd n (Fin.natAdd h i)) := by
-  simp [stageNew, blk2]
 
 namespace RegularGraph
 
@@ -335,12 +313,6 @@ theorem stage_branch (hkind : ∀ k, StageOK (kind k)) (hU : IsOpen U)
     (hψ : ∀ k, AnalyticOnNhd ℝ (ψ k) U) (x : Space n) :
     (stage G kind hkind hU hψ).branch x = Fin.append (G.branch x) ((stageValue G) kind ψ x) := rfl
 
-theorem stage_base (hkind : ∀ k, StageOK (kind k)) (hU : IsOpen U)
-    (hψ : ∀ k, AnalyticOnNhd ℝ (ψ k) U) :
-    (stage G kind hkind hU hψ).base = (stageBase G) kind U ψ := rfl
-
 end RegularGraph
-
-#print axioms RegularGraph.stage
 
 end Hilbert16.TerminalAnnuli

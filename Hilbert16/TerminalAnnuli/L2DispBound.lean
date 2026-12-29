@@ -23,6 +23,4 @@ theorem displacement_Oε_arith (z C₀ S₁ S₂ C₁ r ε : ℝ)
     mul_le_mul_of_nonneg_right hC0S hC₁
   linarith
 
-#print axioms displacement_Oε_arith
-
 end Hilbert16.TerminalAnnuli

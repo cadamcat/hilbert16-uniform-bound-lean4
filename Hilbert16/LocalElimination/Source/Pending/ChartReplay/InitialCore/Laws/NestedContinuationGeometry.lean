@@ -1,24 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Rooms
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OneRateLayers.PathSupply.Pending.BandCompatibleConst
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CutInside
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ExpDominates
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.GoodCompare
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.FlagContours.Buffered
 import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.SideCompare
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CutInside
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.GoodCompare
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ExpDominates
 /-! # Later angular rooms stopped inside the original chart bands -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination

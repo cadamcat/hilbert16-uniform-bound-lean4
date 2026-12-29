@@ -1,24 +1,11 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Unused coordinates of the fast and small presentation exponents
 
 Only the clock rows, the coefficient rows of their actual node
 summands, and the ratio row contribute to the presentation shifts.
 Source: `08-mixed.tex:105–127,529–538,1041–1048,1170–1175`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -77,8 +64,5 @@ theorem smallBasePres_exponent_unused (g : MixedUnbalancedGeometry A d)
   | charge => simp [smallSlotExponent, clocks, lead]
   | shift | shiftNode _ | shiftOrdinary | inverse | thetaNode _ _ | thetaOrdinary _ | leadInverse _ =>
     exact fastSlotExponent_unused g j clocks rows ratio (smallOmega S : ℝ) ν _ valid
-
-#print axioms fastBasePres_exponent_unused
-#print axioms smallBasePres_exponent_unused
 
 end Hilbert16.MixedLayers

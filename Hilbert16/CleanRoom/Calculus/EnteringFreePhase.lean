@@ -8,7 +8,6 @@ one function. Its phase increases from the real ray to its own good
 contour even if the earlier contours of two tests are chosen separately.
 Source: `02-flags.tex:352–364,581–619`; `03-separation.tex:115–118`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -128,9 +127,5 @@ theorem free_good_contour_eq_of_common_path (G : AngularGeometry P) (H : Angular
     rw [← same] at mono
     exact mono.injOn ⟨a0, hab⟩ ⟨b0, le_rfl⟩ angles
   · exact (AngularGeometry.freePhase_strictMonoOn G sign startedG errorG l).injOn ⟨a0, le_rfl⟩ ⟨b0, hba⟩ angles
-
-#print axioms AngularGeometry.cover_to_good
-#print axioms AngularGeometry.freePhase_strictMonoOn
-#print axioms free_good_contour_eq_of_common_path
 
 end Hilbert16.CleanRoom

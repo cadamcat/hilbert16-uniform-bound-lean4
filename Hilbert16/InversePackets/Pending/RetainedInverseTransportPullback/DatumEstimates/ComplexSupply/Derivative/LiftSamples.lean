@@ -1,29 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffAdmission
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ExtendedEvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.ForwardResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RawSaturation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceIntersection
 /-! # Every atom sample on a derivative interpolant
 
 Source: 04-calculus.tex:93–109,223–241,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -62,55 +43,5 @@ theorem derivativeLiftEvaluation_atom_lift (K : DerivativeConstruction C S slot)
         (K.evaluationMap.evaluateOverlay_lift h source)
         (derivativeForward_terminalLift K h source)
         (fun c => (derivativeForward_cutoff_source K hcut h source c).2) a))
-
-/-- A sample of any original derivative atom survives on the interpolant.
-Raw samples use their actual representatives; angular and cutoff samples
-use the original source continuation's domain guarantees. -/
-theorem derivativeLiftEvaluation_atom_sample (K : DerivativeConstruction C S slot)
-    (hcut : DerivativeCutoffSources K)
-    {R O : PacketRequest m n k b} (h : (K.evaluationMap.prepare R).Refines O)
-    {T : PacketTest F n b O} (source : PacketEvaluation C T)
-    {R₀ : PacketRequest m n k b} {T₀ : PacketTest F n b R₀}
-    (old : PacketEvaluation K.core T₀) (a : PacketAtom K.core) {z : ℂ}
-    (hz : z ∈ a.domain old)
-    (htag : (a.evaluation old).lift = ((derivativeSourceAtom K a).evaluation source).lift)
-    (hinput : T.input z = T₀.input z)
-    (hbase : z ∈ T.ordinary.domain ∩ T.path.domain)
-    (hsource : z ∈ (derivativeSourceAtom K a).domain source) :
-    z ∈ a.domain (derivativeLiftEvaluation K h source) := by
-  let hO := PacketRequest.overlay_refines_right ((K.evaluationMap.refines R).trans h)
-  have htags := derivativeLiftEvaluation_atom_lift K hcut h source a
-  cases a with
-  | raw sign α =>
-    exact derivativeSourceRawSaturation_raw_sample hO source
-      (K.evaluationMap.evaluateOverlay h source) old sign α hz
-      (htag.trans htags.symm) hinput hbase hsource
-  | backgroundRaw l sign α =>
-    exact derivativeSourceRawSaturation_background_sample hO source
-      (K.evaluationMap.evaluateOverlay h source) old l sign α hz
-      (htag.trans htags.symm) hinput hbase hsource
-  | background sign j _ | logarithm sign j _ =>
-    exact T.mem_weaken_domain_of_backstep hO rfl (sign := sign) (j := j) hsource
-  | cutoff c =>
-    change z ∈ (K.evaluationMap.evaluateOverlay h source).cutoffDomain c
-    rw [(derivativeForward_cutoff_source K hcut h source c).1]
-    exact hsource
-
-/-- Representatives of one atom with the same retained determination have
-the same local ambient germ at the preserved input. -/
-theorem derivativeAtom_sameLift_germ {R₀ R₁ : PacketRequest m n k b}
-    {T₀ : PacketTest F n b R₀} {T₁ : PacketTest F n b R₁}
-    {Q : PacketCore Tag F n b} (E₀ : PacketEvaluation Q T₀) (E₁ : PacketEvaluation Q T₁)
-    (a : PacketAtom Q) {z : ℂ}
-    (htag : (a.evaluation E₀).lift = (a.evaluation E₁).lift)
-    (hinput : T₁.input z = T₀.input z)
-    (r : RepresentativeAt a.function (a.evaluation E₀).lift (T₀.input z))
-    (r' : RepresentativeAt a.function (a.evaluation E₁).lift (T₁.input z)) :
-    a.function.value r.representative =ᶠ[𝓝 (T₀.input z)] a.function.value r'.representative := by
-  have hr' : T₀.input z ∈ a.function.domain r'.representative := hinput ▸ r'.contains
-  filter_upwards [(a.function.domain_open r.representative).mem_nhds r.contains,
-    (a.function.domain_open r'.representative).mem_nhds hr'] with y hyr hyr'
-  exact a.function.overlap r.representative r'.representative
-    (r.same_lift.trans (htag.trans r'.same_lift.symm)) ⟨hyr, hyr'⟩
 
 end Hilbert16.InversePackets.DatumEstimates

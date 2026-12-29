@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.CountableCharts
 import Hilbert16.ProjectionCount.CriticalValues
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Critical values through countable parametrizations
 
@@ -78,6 +77,3 @@ theorem zero_level_critical_values_null {r n : ℕ} {U : Set (Space (r + n))}
     exact hcritical (C i) q hq hqs
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.image_null_of_countable_critical_parametrizations
-#print axioms Hilbert16.ProjectionCount.zero_level_critical_values_null

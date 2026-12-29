@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 /-! # An exact chart of a scalar started on a smaller room is one of the old scalar
 
 A scalar on a smaller real room, with the value and the scales of an old scalar there, along a regime which is a tail of
@@ -11,7 +6,6 @@ the old anchors, is reached from the old scalar by the identity of the inputs (`
 chart of the new scalar is an exact zero chart of the old one (`ExactZeroChart.ofStart`).
 Source: `05-elimination.tex:618–626,687–705,1098–1125`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -57,8 +51,5 @@ def ExactZeroChart.ofStart (room : X.core.realDomain ⊆ P.core.realDomain)
   chart := (startPacketMap room value scale N tail).comp E.chart
   ordinary_le := E.ordinary_le
   zero_data := E.zero_data
-
-#print axioms startPacketMap
-#print axioms ExactZeroChart.ofStart
 
 end Hilbert16.CleanRoom

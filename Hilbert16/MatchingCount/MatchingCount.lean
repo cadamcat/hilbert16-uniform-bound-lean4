@@ -2,12 +2,8 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Challenge
 import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Kernels
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
 /-!
@@ -93,5 +89,3 @@ theorem matching_count_proof {d : ℕ} (A : Hilbert16.Blueprint.MatchingAtlas d)
   simpa [Nat.cast_add, Nat.cast_sum] using hcount
 
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.matching_count_proof

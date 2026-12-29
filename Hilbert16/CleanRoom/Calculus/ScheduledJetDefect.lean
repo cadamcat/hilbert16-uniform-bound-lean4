@@ -1,17 +1,6 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.OwningSymbols.Pending.SourceLossCut
 import Hilbert16.Separation.RateDefects
+import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
 /-! # The defect of a jet on one band
 
 At a cutoff the loss estimate controls each retained scale directly.
@@ -21,7 +10,6 @@ power of any retained scale can multiply the actual path defect.
 Source: `03-separation.tex:174–205,379–415`,
 `04-calculus.tex:407–489,513–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -127,8 +115,5 @@ theorem jetDefectEstimate (B : DifferentiatedPacketBounds A E) (rates : CommonFa
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have count : S.count ≤ B.sourceCount := B.source_count i sign j a ha w hw .path
   exact mul_le_mul_of_nonneg_right ((Nat.cast_le.mpr count).trans (le_add_of_nonneg_right zero_le_one)) P0.le
-
-#print axioms sourceLogPrice
-#print axioms jetDefectEstimate
 
 end Hilbert16.CleanRoom.Route

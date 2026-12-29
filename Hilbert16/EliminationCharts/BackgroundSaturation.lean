@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCharts.AdjustedPacketBackgrounds
-import Hilbert16.EliminationCharts.BackgroundEvaluation
 import Hilbert16.EliminationCharts.PacketPerturbationHierarchy
-import Hilbert16.FlagSequences.BackgroundEnvelope
-import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.FlagSequences.BackgroundTail
-import Hilbert16.FlagSequences.FreeBackgroundCut
-import Hilbert16.FlagSequences.LogRelations
-import Hilbert16.FlagSequences.UniformBackgrounds
 /-!
 # Saturation cuts at fixed free scales
 
@@ -123,10 +112,3 @@ theorem sameFree_saturation_cut (A B : FlagSequence F) (hA : Saturated A)
   field_simp [(B.positive q first).ne']
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.flag_background_eventually_bounded
-#print axioms Hilbert16.EliminationCharts.sameFree_scale_eq_reevaluation
-#print axioms Hilbert16.EliminationCharts.sameFree_exponential_envelope
-#print axioms Hilbert16.EliminationCharts.sameHeight_of_mutual_envelopes
-#print axioms Hilbert16.EliminationCharts.sameFree_sameHeight_iff
-#print axioms Hilbert16.EliminationCharts.sameFree_saturation_cut

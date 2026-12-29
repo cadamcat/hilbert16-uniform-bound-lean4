@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionLogCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionLogExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionLogGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointParameterJets
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointRatioExpressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointRatioGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AnalyticGraphDerivative
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExplicitTerminalGraphs
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.GraphExtensionCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.GraphExtensionExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.RegularGraphExtension
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointParameterExpressions
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.NestedGraphJets
 /-! # One regular graph for actual action endpoints and positive profile ratios -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.TerminalModels Hilbert16.Graphs
@@ -38,9 +24,6 @@ def additiveAExtendedEndpointGraph (A : ℝ) (hA : 1 < A) : RegularGraph a (3 + 
         (terminalBranchLift (additiveAActionLogBranch C A) x)))) ∈ (additiveAEndpointRatioGraph C A).ambient
   rw [terminalFlattenCoordinates_append]
   exact (additiveAEndpointRatioGraph_actual_tied C A hA hx).1
-
-theorem additiveAExtendedEndpointGraph_base (A : ℝ) (hA : 1 < A) :
-    (additiveAExtendedEndpointGraph C A hA).base = additiveAMiddleCutDomain C A := rfl
 
 theorem additiveAExtendedEndpointGraph_flatten (A : ℝ) (hA : 1 < A) (x : Space a) :
     terminalFlattenCoordinates a 3 2 (Fin.append x ((additiveAExtendedEndpointGraph C A hA).branch x)) =

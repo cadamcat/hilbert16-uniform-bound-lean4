@@ -1,7 +1,5 @@
-import Mathlib.Analysis.Complex.Trigonometric
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.PacketTests
 
 /-!
 # `interpolation_correction_degrees`

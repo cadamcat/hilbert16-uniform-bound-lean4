@@ -1,18 +1,8 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.AdjacentLaterScales
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SuccessorOldJoinDecay
-import Hilbert16.Separation.ChildRequestAt
 import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Separation.ChildRequestAt
 /-!
 # Join errors at the old joins of the family-level child coupling
 
@@ -32,26 +22,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
-private theorem exists_adjacent_later_scale_bound {R : PacketRequest m n k b}
-    (A : ControlledPacketTests F b R ℕ)
-    {E : ∀ i, PacketEvaluation C (A.test i)}
-    (B : DifferentiatedPacketBounds A E) (hm : 0 < m)
-    {η : ℝ} (hη : 0 < η) :
-    ∃ H : RateThreshold m, familyGate A H ∧
-      ∀ j (hj : j.val + 1 < m) q sign (z : ℂ),
-        z ∈ ((A.test q).geometry.room sign j).collar →
-        H.Ready (A.test q).path z.re →
-        (A.test q).geometry.error.value z.re ≤ η ∧
-        ∀ l : Fin m, (⟨j.val + 1, hj⟩ : Fin m) ≤ l →
-          0 ≤ (((A.test q).geometry.determination sign ⟨j.val + 1, hj⟩).scale l z).re ∧
-          (((A.test q).geometry.determination sign ⟨j.val + 1, hj⟩).scale l z).re ≤
-            2 * η * (A.test q).path.joinCost j z.re ∧
-          ‖((A.test q).geometry.determination sign j).scale l z -
-            ((A.test q).geometry.determination sign ⟨j.val + 1, hj⟩).scale l z‖ ≤
-            B.constant * Real.exp (-B.joinPrecision / 2 *
-              (A.test q).path.joinCost j z.re) :=
-  Hilbert16.PackageProofs.FirstLeafTargetFamilies.leaf_adjacent_later_scale_bound A B hm hη
 
 /-- Fix the actual pieces of the successor before the common comparison
 threshold. Every later threshold retains the same join estimate.

@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowFrameOrder
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawBoundedWindowRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawMatchedWindowFrames
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealPool
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The real-column service of a common family of two-point strips -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -162,7 +133,5 @@ theorem exists_fittedWindowRealTrialPool {mark : (ℂ → Fin k → ℂ) → Boo
     refine (exactCut (index u) lowerCut exactLower.le ((fromH u _ ?_).2) ((fromH u _ ?_).2)).trans startTime
     · rw [earlyTime]; linarith
     · rw [startTime]; linarith
-
-#print axioms exists_fittedWindowRealTrialPool
 
 end Hilbert16.CleanRoom.JointGrowth

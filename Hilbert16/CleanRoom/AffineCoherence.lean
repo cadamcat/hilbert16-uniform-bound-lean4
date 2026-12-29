@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PassiveCoherence
-import Hilbert16.CleanRoom.SectionCoherence
-import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
 import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Sources
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
+import Hilbert16.CleanRoom.PassiveCoherence
 /-! # Coherence under an affine change, for every plan
 
 A plan of the affine core is read on the old core at the pullback of its working request by the inverse change, with
@@ -30,7 +10,6 @@ continuous affine change of inputs. So the coherence of a core at one order, for
 change at the same order, for every plan.
 Source: `04-calculus.tex:223–231,662–673`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.AffineListed
@@ -345,12 +324,5 @@ theorem coherence_affine {C : PacketCore Tag F n b} {order : ℕ}
         exact SectionLaw.pairCoherent_of_eq (hK old) e1 e2
     exact ⟨pairCoherent_affine L hold.1, pairFlagCoherent_affine L hold.2⟩
   exact ⟨fun R R' => (pair R R').1, fun R R' => (pair R R').2⟩
-
-#print axioms backEvaluation
-#print axioms backFlagAtomEvaluation
-#print axioms backPlan
-#print axioms pairCoherent_affine
-#print axioms pairFlagCoherent_affine
-#print axioms coherence_affine
 
 end Hilbert16.CleanRoom.AffineListed

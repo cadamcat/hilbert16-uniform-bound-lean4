@@ -1,12 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.VertCalc
 /-! # The real and chart data for the descending vertical jet induction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -62,8 +58,5 @@ theorem InitialVerticalJetColumn.nested {m k : ℕ} {F : FlagSignature m k}
     initialVerticalSegment P i u ⊆ initialVerticalSegment P l u :=
   initialVerticalSegment_subset_of_rate_le (by linarith only [positive, column.rates l])
     (column.ordered i l after)
-
-#print axioms InitialVerticalJetColumn.dependency
-#print axioms InitialVerticalJetColumn.nested
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

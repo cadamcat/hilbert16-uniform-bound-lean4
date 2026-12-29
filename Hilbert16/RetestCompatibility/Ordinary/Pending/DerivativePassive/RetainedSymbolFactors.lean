@@ -1,38 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.FactorsBeforeCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.FreeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolBandRoot
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.FreeAtlas
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.FreeSymbolAtlas
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.BandRootTransport
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedDependent
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScaleFactors
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScaleFactors
 /-! # Source factors of retained owning symbols before the angular ceiling
 
 At a free node the factor is one. At a dependent node the factor comes
@@ -41,7 +11,6 @@ graft. The conversion to an owning symbol keeps that comparison and the
 backward-interval transport.
 Source: `04-calculus.tex:46–77,315–402,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -106,8 +75,5 @@ theorem retainedSymbols_factorsBeforeCeiling (C : PacketCore Tag F n b) (D : Pac
   obtain ⟨factor, positive, fixed, bounds⟩ := retainedOwningTail_factorsBeforeCeiling C D j slot
   obtain ⟨_, _, _, stable⟩ := retainedSymbols_sources C D j slot
   exact ⟨factor, positive, fixed, symbolTail_factorTransport (retainedOwningTail C D j slot) factor bounds, stable⟩
-
-#print axioms retainedOwningTail_factorsBeforeCeiling
-#print axioms retainedSymbols_factorsBeforeCeiling
 
 end Hilbert16.RetestCompatibility.DerivativePassive

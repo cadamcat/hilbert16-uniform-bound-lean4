@@ -1,24 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
 import Hilbert16.OwningSymbols.Pending.FactorEntryPrefix
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Entering prefixes of the factors of listed product labels
 
 Source: 04-calculus.tex:245–268,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -176,8 +163,5 @@ theorem factorRequest_keepsOwnedEntryPrefixes (V₁ V₂ : PacketAtlas Tag F n b
   refine ⟨labels, ?_, transitions⟩
   intro u asked fresh _ owner
   exact Or.inr (uses u asked fresh (factorRequest_onlyMainUses V₁ V₂ left onlyMain u asked) owner)
-
-#print axioms factorRequest_keepsHeldEntryPrefixes
-#print axioms factorRequest_keepsOwnedEntryPrefixes
 
 end Hilbert16.OwningSymbols

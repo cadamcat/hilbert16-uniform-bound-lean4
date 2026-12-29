@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.JetBoundDef
 namespace Hilbert16.ExponentialMonomial
 

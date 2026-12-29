@@ -1,9 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.Statements
 import Hilbert16.TerminalModels.Pending.DefinableChoice
 import Hilbert16.TerminalModels.Pending.SliceChoice.Choice
 import Hilbert16.TerminalModels.Pending.SliceChoice.LocalChart

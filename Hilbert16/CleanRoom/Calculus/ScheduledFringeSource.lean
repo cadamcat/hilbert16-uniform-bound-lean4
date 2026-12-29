@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeBaseline
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisc
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeGate
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeRaw
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.Separation.RateDefects
 /-! # Paying the cutoff sources on the extension
 
 The common precision and cost lower bound convert the baseline
@@ -20,7 +9,6 @@ margin into decay of each active term. The clock absorbs the
 additional exponential factor of the area integral.
 Source: `03-separation.tex:174–205,959–1004`, `04-calculus.tex:455–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -94,7 +82,5 @@ theorem fringeSource (B : DifferentiatedPacketBounds A E)
   rw [sub_eq_add_neg, Real.exp_add]
   unfold V T
   ring
-
-#print axioms fringeSource
 
 end Hilbert16.CleanRoom.Route

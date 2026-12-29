@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.RationalAnalytic
 import Hilbert16.ScalarSubdivision.StateBins
-import Hilbert16.ScalarSubdivision.StateTranslation
-import Hilbert16.ScalarSubdivision.TranslatedRational
+import Hilbert16.ScalarSubdivision.RationalAnalytic
 /-! # Rational field identities under centered state bins -/
 
 noncomputable section
@@ -58,7 +52,5 @@ theorem centeredStateBinPiece_rational_at (P : ScalarIdentityPiece A)
     centeredStateBinPiece_coordinate]
   simp only [eval_translatedPolynomial, one_mul, add_sub_cancel]
   exact hrat x hx.1
-
-#print axioms centeredStateBinPiece_rational_at
 
 end Hilbert16.ScalarSubdivision

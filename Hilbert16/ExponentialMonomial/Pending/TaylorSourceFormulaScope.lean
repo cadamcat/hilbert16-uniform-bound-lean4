@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
 import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaScope
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
 /-! # Only original background atoms occur in Taylor source formulas -/
 
 noncomputable section

@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ResonantWeighting
-import Hilbert16.TerminalModels.AnnulusCellBin
-import Hilbert16.TerminalModels.AnnulusCharts
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFieldFamily
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusMasterFamily
-import Hilbert16.TerminalModels.AnnulusMasterField
-import Hilbert16.TerminalModels.AnnulusStrips
 import Hilbert16.TerminalModels.AnnulusTimeBin
-import Hilbert16.TerminalModels.RpowLipschitz
+import Hilbert16.TerminalModels.AnnulusStrips
 /-! # One bin of a weighted strip
 
 For a weight `q`, the weighted state `u = z τ^q` of an annulus has the Euler
@@ -549,8 +526,6 @@ theorem annulus_weightBin_framed {P : ScalarIdentityPiece A} {ε : ℝ} (hε4 : 
         = u * ((q : ℝ) + annulusStateRate N x) := by rw [← hu']; ring
       _ = _ := hident2
       _ = _ := by ring
-
-#print axioms annulus_weightBin_framed
 
 /-- The weighted clock power `λ - (m - 1) q`. -/
 def wLam {P : ScalarIdentityPiece A} {ε : ℝ} (N : AnnulusForm P ε) (q : ℚ) : ℚ :=

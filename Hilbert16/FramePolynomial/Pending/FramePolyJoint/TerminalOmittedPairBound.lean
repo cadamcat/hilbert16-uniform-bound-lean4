@@ -4,32 +4,11 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.Raw
 import Hilbert16.ExponentialMonomial.SeriesTail
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.OmittedPairs
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.TerminalPairJetBounds
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.Pending.SourceProductFactorSources
 import Hilbert16.PacketCalculus.Pending.SourceProductFiniteBounds
 import Hilbert16.PacketCalculus.Pending.SourceProductOmittedGap
-import Hilbert16.PacketCalculus.PolyItems
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.SourceProductExpansions
-import Hilbert16.PacketCalculus.SourceProductPairs
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
 /-!
 # Actual terminal omitted-pair estimates
 

@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
-import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantConstraint
-import Hilbert16.OneRateLayers.PathSupply.SeedFamilyData
-import Hilbert16.OneRateLayers.PathSupply.SeedKinds
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.IndependentTests
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SeedTest
 /-! # Uniform geometry and forward readiness of the anchor families -/
 
 noncomputable section

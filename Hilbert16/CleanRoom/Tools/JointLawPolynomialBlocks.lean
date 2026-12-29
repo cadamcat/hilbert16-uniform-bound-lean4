@@ -1,44 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.ResponseNumerical
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
 import Hilbert16.CleanRoom.Tools.JointLawNumericalCrossLossAt
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSourceLosses
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FrameEstimatesOverlay
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CompleteSourceData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointGrowth
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberConstructors
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalMemberData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.ThresholdSources
-import Hilbert16.FramePolynomial.RequestBoundsRestriction
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Several evaluations of one polynomial over an estimated frame
 
 A polynomial can be read at several determinations of its cutoffs. Every reading takes its context and its inputs from
@@ -46,7 +7,6 @@ members of one estimated frame. All these readings have joint estimates together
 source comes from a source of the frame, each factor is bounded by the factors of the frame, and one column serves all.
 Source: `03-separation.tex:149–205`; `04-calculus.tex:46–77,95–127,245–313,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -353,5 +313,4 @@ theorem framePoly_blocks_of_backgrounds (A : PacketTuple C s) (p : PacketPolynom
     exact ⟨c, H, hc, rate, restrictBounds_sourceLossBounds T (PacketRequest.frameOverlay_refines_right hR)
       (PacketRequest.frameOverlay_mono_left O hRX) rfl rfl rfl rfl (B.bounds e) loss⟩
 
-#print axioms framePoly_blocks_of_backgrounds
 end Hilbert16.CleanRoom.JointGrowth

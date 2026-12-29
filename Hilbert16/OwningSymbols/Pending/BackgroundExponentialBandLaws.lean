@@ -1,49 +1,17 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
 import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
 import Hilbert16.OwningSymbols.Pending.BackgroundSeriesHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.BackgroundSeriesPrefixes
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
 import Hilbert16.OwningSymbols.Pending.BandDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.BandTailHeldEntries
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
 import Hilbert16.OwningSymbols.Pending.LastExponentialRequestPrefixes
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.Pending.SeriesHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.SeriesRequestPrefixes
 import Hilbert16.OwningSymbols.Pending.SymbolRootOwnedEntries
 import Hilbert16.OwningSymbols.Pending.SymbolRootRequestPrefix
-import Hilbert16.OwningSymbols.Pending.TailHeldWithZerosAdapters
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
 /-! # Held demands and common prefixes of the background exponential bands
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -128,9 +96,5 @@ theorem expBackgroundBandTail_heldWithZeros (C : PacketCore Tag F n b) (D : Pack
   change (bandTailCoreOf BA root.choose).HeldWithZeros
   exact bandTailCoreOf_heldWithZeros_of_symbolDemand BA root.choose
     (BandParentEntries.of_childPreservation _ within) rootDemand series
-
-#print axioms expBackgroundBandTail_preservesZeroRequestPrefix
-#print axioms expBackgroundLastTailCoreOf_heldWithZeros
-#print axioms expBackgroundBandTail_heldWithZeros
 
 end Hilbert16.RetestCompatibility.DerivativePassive

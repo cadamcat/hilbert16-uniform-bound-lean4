@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawGrowthRecutResponse
-import Hilbert16.OrdinaryPacketPackages.Restriction.Availability
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.Retest.FormalArray
 /-! # Restriction that retains the ordinary request -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages.ProductRoom
@@ -514,7 +495,5 @@ def freeData (P : PacketData C) (W : PacketRegimeWitness D.core)
   planned_growth := fun R ι A hA hr E L hL =>
     D.toLabelGrowth (P.planned_growth R ι A hA hr (fun i => D.ofFlagEval (E i)) L
       hL)
-
-#print axioms freeData
 
 end Hilbert16.OrdinaryPacketPackages.ProductRoom

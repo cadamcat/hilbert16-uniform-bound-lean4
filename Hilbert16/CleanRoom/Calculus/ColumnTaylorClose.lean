@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.CleanRoom.Calculus.TaylorJetGap
 /-! # Taylor polynomials with equal low jets on one column
 
@@ -7,7 +6,6 @@ polynomials which differ by the next power of the height. A controlled backgroun
 the Taylor polynomial of any function with the jets of its reference up to that order.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–77,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

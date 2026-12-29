@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
 import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.PolySources
-import Hilbert16.PacketCalculus.PreparedPolynomialEvaluations
 import Hilbert16.PacketCalculus.SourceChildEvaluations
-import Hilbert16.PacketCalculus.SourceChildScopedEval
-import Hilbert16.PacketCalculus.SourceOperandFringe
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Polynomial growth at a scoped recursive source evaluation -/
 
 noncomputable section
@@ -106,60 +84,6 @@ The supplied source-prefix coverage hα replaces its parent-label coverage
 construction. The finite labels L and words W give the actual fiber and word
 bounds for q. The final affine absorption uses c<=Re(scale) and ent>=0.
 -/
-/-- A recursive sub-expression has its own finite polynomial growth constant
-on the same prepared parent inputs.
-Source: 04-calculus.tex:245–268,280–309. -/
-theorem polySubBandScopedEval_growth (A : PacketTuple C s)
-    (evalMap : ∀ e, LooseEvaluationMap C (A.core e))
-    (p : PacketPolynomial s) {R Q : PacketRequest m n k b}
-    (hsrc : (polyPrepReq A evalMap p R).Refines Q)
-    {T : PacketTest F n b Q} (E : PacketEvaluation C T)
-    (C_in ent c : ℝ) (hc : 0 < c) (hent : 0 ≤ ent)
-    (sign : Bool) (j : Fin m) (q : PacketPolynomial s) (α : Space j.val)
-    (hα : ∀ β ∈ polyRawSourcePrefixes A sign q j.castSucc α,
-      (sign, ⟨j.castSucc, β⟩) ∈
-        (polyOrdinarySourceRequest A p (polyTransitionClosure A p R)).labels)
-    (L : Finset (Bool × PacketLabel m)) (hmem : (sign, ⟨j.castSucc, α⟩) ∈ L)
-    (word : List (ComplexDerivativeSlot (n + k)))
-    (W : Finset (List (ComplexDerivativeSlot (n + k)))) (hw : word ∈ W)
-    (z : ℂ) (hz : z ∈ (polyOperandBand A evalMap p R Q hsrc E sign j))
-    (hlow : c ≤ ((T.geometry.determination sign j).scale j z).re)
-    (hIn :
-      let R_src := polyOrdinarySourceRequest A p (polyTransitionClosure A p R)
-      let P_prep := commonSourcePreparation { A with evaluationMap := evalMap } R_src
-      ∀ e, q.UsesInput e → ∀ β : Space j.val,
-        (sign, ⟨j.castSucc, β⟩) ∈ R_src.labels →
-        ∀ u : List (ComplexDerivativeSlot (n + k)), u.Sublist word →
-          logPlusNorm ((((evalMap e).evaluateOverlay ((P_prep.source e).trans hsrc) E).raw
-            sign ⟨j.castSucc, β⟩).jet u z) ≤
-            C_in * ((T.geometry.determination sign j).scale j z).re + C_in * ent) :
-    logPlusNorm ((polySubBandScopedEval A evalMap p R Q hsrc E sign j q α hα).jet word z) ≤
-      polyGrowthConst A q L W C_in c * ((T.geometry.determination sign j).scale j z).re +
-        polyGrowthConst A q L W C_in c * ent := by
-  dsimp only at hIn
-  let R_src := polyOrdinarySourceRequest A p (polyTransitionClosure A p R)
-  let P_prep := commonSourcePreparation { A with evaluationMap := evalMap } R_src
-  let D_room := (polyOperandBand A evalMap p R Q hsrc E sign j)
-  let L_lift := E.lift sign j
-  let P : Space j.val → Prop := fun β => (sign, ⟨j.castSucc, β⟩) ∈ R_src.labels
-  let E_in : ∀ (e : Fin s) (β : Space j.val), P β →
-      LiftedEvaluation ((A.core e).raw sign ⟨j.castSucc, β⟩) D_room T.input :=
-    fun e β hβ =>
-      let E_e := (evalMap e).evaluateOverlay ((P_prep.source e).trans hsrc) E
-      liftedEvaluation_restrict (E_e.raw sign ⟨j.castSucc, β⟩)
-        (polyOperandBand_subset A evalMap p R Q hsrc E sign j e β hβ)
-  have hL : ∀ (e : Fin s) (β : Space j.val) (hβ : P β),
-      (E_in e β hβ).lift = L_lift := by
-    intro e β hβ
-    let E_e := (evalMap e).evaluateOverlay ((P_prep.source e).trans hsrc) E
-    change (E_e.raw sign ⟨j.castSucc, β⟩).lift = E.lift sign j
-    rw [E_e.raw_lift sign j β]
-    exact congrFun (congrFun ((evalMap e).evaluateOverlay_lift
-      ((P_prep.source e).trans hsrc) E) sign) j
-  change logPlusNorm
-      ((polyRawScopedEval A sign j.castSucc T D_room L_lift P E_in hL q α hα).1.jet word z) ≤ _
-  exact polyRawScopedEval_growth A T C_in ent c hc hent sign j q α
-    D_room L_lift P E_in hL hα L hmem word W hw z hz hlow hIn
 
 /-- A recursive child uses the next-band growth coefficient on the actual
 incoming fringe of its prepared operands. -/

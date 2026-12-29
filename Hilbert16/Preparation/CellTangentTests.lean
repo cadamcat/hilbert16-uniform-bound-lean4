@@ -1,12 +1,8 @@
-import Hilbert16.Preparation.AnalyticSlices
 import Hilbert16.Preparation.CellFibers
 import Hilbert16.Preparation.DerivativeDefinability
 import Hilbert16.Preparation.GraphCellTangentTests
-import Hilbert16.Preparation.GraphTangentTests
-import Hilbert16.Preparation.OpenRegions
-import Hilbert16.Preparation.ScalarCellTopology
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.VerticalTangentSigns
+import Hilbert16.Preparation.OpenRegions
 /-!
 # Global tangent tests for analytic cylindrical cells
 

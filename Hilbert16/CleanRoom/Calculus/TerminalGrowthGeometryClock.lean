@@ -1,29 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.InnerFinal
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledPieceGrowth
-import Hilbert16.Separation.Pending.CoupledValueNearBand
-import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
-import Hilbert16.Separation.Pending.InnerLateralGrowth
-import Hilbert16.Separation.Pending.InnerProxyRealParts
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.UniformFamilies
 /-! # The angular controls of inner growth with clock bounds
 
 The real-part and lateral estimates impose numerical scale inequalities.
@@ -647,9 +622,5 @@ theorem inner_lateral_growth_within_clockWithin (G : CoupledFamily A E p ell)
       _ = K * (M.scale i r z).re + K *
             (1 + (A.test i).path.exceptional q) := by ring
   simpa [r] using hmain
-
-#print axioms inner_proxy_real_parts_clockWithin
-#print axioms inner_barrier_angle_of_proxies_within_clockWithin
-#print axioms inner_lateral_growth_within_clockWithin
 
 end Hilbert16.CleanRoom

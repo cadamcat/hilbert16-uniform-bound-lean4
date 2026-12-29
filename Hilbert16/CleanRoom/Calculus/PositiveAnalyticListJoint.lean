@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.FamilyThresholdEvents
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularPolynomialBlockReads
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListEstimates
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 /-! # Joint estimates of the frame and the members from the estimates of a list at one demand
 
 In a reply of the analytic rule the frame and the members are members of an estimated list, each at its own demands,
@@ -29,7 +14,6 @@ on the family of the common demand (`PositiveAnalytic.analyticJointEstimates_of_
 `PositiveAnalytic.frameEstimates_of_list`).
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–127,245–313,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -156,26 +140,4 @@ theorem frameEstimates_of_list_withFloor (BL : OwnEstimates W Af L) (place : Opt
   · exact (congrArg FrameAtom.core (same none)).trans isContext
   · exact (congrArg FrameAtom.core (same (some e))).trans (isInput e)
 
-theorem frameEstimates_of_list (BL : OwnEstimates W Af L) (place : Option (Fin s) → Fin u)
-    (same : ∀ o, L (place o) = Y (o.elim c₀ input)) (isContext : (Y c₀).core = C)
-    (isInput : ∀ e, (Y (input e)).core = A.core e) (X : PacketRequest m n k b)
-    (paid : ∀ o, X.Refines (W.member (place o))) (G' : Fin u → PacketRequest m n k b → ℝ)
-    (growth : ∀ e Q, Q.Refines (W.member e) →
-      PacketLabelGrowth (Af.withItems (W.items e)) (BL.evaluation e) Q (G' e Q)) :
-    ∃ (start : ∀ e i, PacketEvaluation (L (slotIndex place e)).core ((Af.withItems X).test i))
-      (J : FrameEstimates (Af.withItems X) (s + 1) (fun e => L (slotIndex place e)) start (fun _ _ _ _ => True)),
-      J.commonThreshold = BL.threshold ∧ J.growthBound = (fun e => G' (slotIndex place e)) ∧
-      (∀ e, ReadsEstimates (BL.bounds (slotIndex place e)) (J.bounds e)) ∧
-      (∀ e (src : PacketSourceIndex (J.bounds e).toUniformPacketBounds), src.term.mechanism.joinIndex = none) ∧
-      (L (slotIndex place 0)).core = C ∧ ∀ e, (L (slotIndex place e.succ)).core = A.core e := by
-  obtain ⟨start, J, _, paid⟩ :=
-    frameEstimates_of_list_withFloor BL place same isContext isInput X paid G' growth
-  exact ⟨start, J, paid⟩
-
-#print axioms frameEstimates_of_list_withFloor
-
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.fixedCrossLossEvent_reweight
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticJointEstimates_of_frameEstimates
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.frameEstimates_of_list

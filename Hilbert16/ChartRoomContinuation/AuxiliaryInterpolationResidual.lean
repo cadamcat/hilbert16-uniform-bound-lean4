@@ -1,26 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationBasis
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationCorrectionDegrees
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationInitial
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
 import Hilbert16.ChartRoomContinuation.InterpolationInitialTaylorAtHeight
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.ImplicitRoots.InterpolationTarget
-import Hilbert16.ImplicitRoots.InterpolationTerms
-import Hilbert16.ImplicitRoots.StripTanh
+import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
 /-! # The residual of the primary interpolant at an auxiliary height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -237,9 +219,5 @@ theorem lowerJetInterpolant_residual_at_auxiliary_height
       (K + L + C * (1 + Q.targetError) * 2 ^ (Q.lowerOrder + 3)) * |g| ^ (Q.errorOrder - 1) :=
   lowerJetInterpolant_residual_on_vertical_window D hc₀ scale constant targetConstant height short
     ordered le_rfl J target initialBound targetBound
-
-#print axioms auxiliaryInterpolationBasis_norm_on_vertical_window
-#print axioms lowerJetInterpolant_residual_on_vertical_window
-#print axioms lowerJetInterpolant_residual_at_auxiliary_height
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

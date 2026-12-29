@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
 import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.Separation.SuccessorFamilies
 /-! # A certified family through points of members
 
@@ -27,7 +19,6 @@ Source: `02-flags.tex:288–407,581–697`; `03-separation.tex:78–112,244–25
 `04-calculus.tex:34–77,695–817`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -79,14 +70,6 @@ theorem ready_of_logs_rates_at {P Q : FreePath F} {u : ℝ} {H : RateThreshold m
   rw [← rateEval_eq_of_at logs rates e.1 (clock e he)]
   exact h e he
 
-/-- The test of a certified point is ready there at every threshold of rates and gaps at which the member is ready. -/
-theorem CertifiedPointClauses.ready {R R₀ : PacketRequest m n k b} {O : PacketTest F n b R} {lift : Bool → Fin m → Tag}
-    {T : PacketTest F n b R₀} {ET : PacketEvaluation C T} {sign : Bool} {j : Fin m} {z : ℂ}
-    (h : CertifiedPointClauses O lift T ET sign j z) {H : RateThreshold m}
-    (gap : ∀ e ∈ H.comparisons, RateGapExpression e.1) (ready : H.Ready O.path z.re) : H.Ready T.path z.re := by
-  obtain ⟨-, -, rates, logs, -⟩ := h
-  exact ready_of_logs_rates_at (fun e he => (gap e he).clockFree) (fun l => (logs l).symm) (fun l => (rates l).symm) ready
-
 /-- A family of selected histories within controls: its threshold list inside a given one, its common bound, small
 jets and geometry error below the controls, its polylogarithmic and buffer powers at most theirs, and its side weights
 at most a given bound. -/
@@ -137,7 +120,5 @@ def CertifiedThrough (D : PacketData C) (mark : (ℂ → ComplexSpace k) → Boo
           (∀ q, (S.family.test q).workingAnchor + Lc ≤ (z (ψ q)).re) ∧
           ∀ q, CertifiedPointClauses (A.test (i (ψ q))) (lift (i (ψ q))) (S.family.test q) (S.evaluation q) sign j
             (z (ψ q))
-
-#print axioms CertifiedPointClauses.ready
 
 end Hilbert16.CleanRoom

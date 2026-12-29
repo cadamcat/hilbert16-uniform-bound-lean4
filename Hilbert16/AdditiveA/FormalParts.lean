@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
 import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalStateSlope
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowPartial
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAWorkingPoint
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Parts of the formal slow coefficients of the damped additive model
 
@@ -184,17 +171,5 @@ def formalCoefficientsOfParts {S : AdditiveASpec} (L : AdditiveALateralLineariza
   fiber_remainder := hlateral.2.2
   neighbor_comparison := hneighbor.1
   fiber_neighbor_comparison := hneighbor.2
-
-theorem formalCoefficientsOfParts_profileRadius {S : AdditiveASpec}
-    (L : AdditiveALateralLinearization S) (F : AdditiveAFormalSeries S) (h₁ h₂ h₃ h₄ h₅) :
-    (formalCoefficientsOfParts L F h₁ h₂ h₃ h₄ h₅).profileRadius = F.profileRadius := rfl
-
-theorem formalCoefficientsOfParts_parameterRadius {S : AdditiveASpec}
-    (L : AdditiveALateralLinearization S) (F : AdditiveAFormalSeries S) (h₁ h₂ h₃ h₄ h₅) :
-    (formalCoefficientsOfParts L F h₁ h₂ h₃ h₄ h₅).parameterRadius = F.parameterRadius := rfl
-
-theorem formalCoefficientsOfParts_fiberRadius {S : AdditiveASpec}
-    (L : AdditiveALateralLinearization S) (F : AdditiveAFormalSeries S) (h₁ h₂ h₃ h₄ h₅) :
-    (formalCoefficientsOfParts L F h₁ h₂ h₃ h₄ h₅).fiberRadius = F.fiberRadius := rfl
 
 end Hilbert16.AdditiveA

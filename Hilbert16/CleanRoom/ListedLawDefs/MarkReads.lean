@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Definitions of functions read at the marks of the free paths
 
 The definitions of `Hilbert16.CleanRoom.Calculus.MarkReads` which the law of a list reads: the same germs at two marks
@@ -15,7 +7,6 @@ and a scalar read at the marks of the free paths. They stand below the joint law
 theorems about them stay in `Hilbert16.CleanRoom.Calculus.MarkReads`.
 Source: `02-flags.tex:659–697`; `03-separation.tex:91–112,1211–1218`; `04-calculus.tex:95–109,141–158,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth

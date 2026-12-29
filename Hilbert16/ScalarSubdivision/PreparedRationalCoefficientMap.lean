@@ -1,10 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
 import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
+import Hilbert16.ScalarSubdivision.RationalDataDefinability
+import Hilbert16.ScalarSubdivision.PreparedClockData
 /-! # Joint rational coefficients from actual simultaneous preparation -/
 
 noncomputable section
@@ -83,8 +81,5 @@ theorem preparedRationalCoefficientMap_real
       simp only [preparedRationalCoefficientMap, preparedRationalRealMap, complexify,
         Fin.append_left, Fin.append_right, hreal, Complex.ofReal_mul, Complex.ofReal_div, y]
   · simp only [preparedRationalCoefficientMap, preparedRationalRealMap, complexify, Fin.append_right]
-
-#print axioms preparedRationalCoefficientMap_analytic
-#print axioms preparedRationalCoefficientMap_real
 
 end Hilbert16.ScalarSubdivision

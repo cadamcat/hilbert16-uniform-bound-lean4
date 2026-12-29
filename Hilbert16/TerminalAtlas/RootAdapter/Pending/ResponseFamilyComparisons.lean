@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Extending the family comparisons of a numerical response
 
@@ -15,7 +6,6 @@ The working family can retain additional tests of readiness while its
 differentiated bounds and loss thresholds keep their original numerical
 comparisons. Source: `03-separation.tex:91–112`, `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -145,9 +135,5 @@ theorem extendBoundsFamily_numericalSourceLosses (B : DifferentiatedPacketBounds
   exact ⟨K₀, G, positiveK, numerical, extendedLossBounds losses⟩
 
 end Bounds
-
-#print axioms extendFamilyComparisons
-#print axioms extendBoundsFamily
-#print axioms extendBoundsFamily_numericalSourceLosses
 
 end Hilbert16.CleanRoom

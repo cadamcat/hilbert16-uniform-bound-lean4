@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.Retest.FormalArray
 /-! # The common ordinary room of the background demands
 
 A member can serve several occurrences in the same expression. A
@@ -23,7 +9,6 @@ in which case its own prefix is covered on the previous room.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,141–158,223–241,291–313`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -90,8 +75,5 @@ def ListRule.KeepsBackground {V : ServedChart C} {Y : Fin v → FrameAtom C}
     OrdinaryRoomFits Z.core (R.withRoom room) Q → BackgroundRoomFits Z.core (R.withRoom room) Q →
     BackgroundRoomFits (Y (rule.operand o)).core ((rule.need (rule.operand o) R).withRoom room)
       (rule.need (rule.operand o) (rule.next Q))
-
-#print axioms BackgroundRoomFits.over
-#print axioms BackgroundRoomFits.gather
 
 end Hilbert16.CleanRoom.JointGrowth

@@ -1,10 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ChargeDescription
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapEmit
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.Blueprint.Controls
 /-! # One derivative step of a capped charge description
 
 The derivative of a charge description with the ratio cap along one direction is a charge

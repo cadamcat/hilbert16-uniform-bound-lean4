@@ -1,10 +1,6 @@
 import Hilbert16.Preparation.GermLocalRing
-import Hilbert16.Preparation.GermMaximalIdeal
-import Hilbert16.Preparation.GermMonomialDivision
 import Hilbert16.Preparation.GermMonomialUniqueness
 import Hilbert16.Preparation.GermNoetherian
-import Hilbert16.Preparation.Germs
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Reduced.AnalyticDefs
 /-!
 # The finiteness theorem with unit multipliers
@@ -284,25 +280,6 @@ theorem germ_finiteness_units {N : ℕ} (a : AnalyticGerm (N + 1)) :
         intro i _
         rw [hterm i]
 
-
-theorem snocBox_image_eq {N : ℕ} (A' : Set (Space N)) (I : Set ℝ) :
-    snocBox '' (A' ×ˢ I) = {z : Space (N + 1) | Fin.init z ∈ A' ∧ z (Fin.last N) ∈ I} := by
-  ext z
-  constructor
-  · rintro ⟨⟨x, t⟩, ⟨hx, ht⟩, rfl⟩
-    simp [snocBox, hx, ht]
-  · intro hz
-    refine ⟨(Fin.init z, z (Fin.last N)), ⟨hz.1, hz.2⟩, ?_⟩
-    simp [snocBox, Fin.snoc_init_self]
-
-theorem isOpen_snocBox_image {N : ℕ} {A' : Set (Space N)} {I : Set ℝ}
-    (hA : IsOpen A') (hI : IsOpen I) :
-    IsOpen (snocBox '' (A' ×ˢ I)) := by
-  rw [snocBox_image_eq]
-  have hinit : Continuous (fun z : Space (N + 1) => Fin.init z) := by fun_prop
-  have hlast : Continuous (fun z : Space (N + 1) => z (Fin.last N)) := by fun_prop
-  exact (hA.preimage hinit).inter (hI.preimage hlast)
-
 theorem continuous_snocBox (N : ℕ) :
     Continuous (snocBox : Space N × ℝ → Space (N + 1)) := by
   exact Continuous.finSnoc (A := fun _ : Fin (N + 1) => ℝ) continuous_fst continuous_snd
@@ -328,16 +305,6 @@ theorem exists_open_snocBox_subset {N : ℕ} {m : Space (N + 1)} {V : Set (Space
       gcongr <;> apply interior_subset
     _ ⊆ snocBox '' (snocBox ⁻¹' V) := by gcongr
     _ ⊆ V := image_preimage_subset _ _
-
-
-theorem snocBox_add_snocBox {N : ℕ} (x₀ x' : Space N) (t₀ t' : ℝ) :
-    snocBox (x₀ + x', t₀ + t') = snocBox (x₀, t₀) + snocBox (x', t') := by
-  ext i
-  simp only [snocBox, Pi.add_apply]
-  refine Fin.lastCases ?_ ?_ i
-  · simp only [Fin.snoc_last]
-  · intro j
-    simp only [Fin.snoc_castSucc, Pi.add_apply]
 
 theorem snoc_sub_m {N : ℕ} (m : Space (N + 1)) (x : Space N) (t : ℝ) :
     Fin.snoc x t - m = snocBox (x - Fin.init m, t - m (Fin.last N)) := by
@@ -404,7 +371,6 @@ theorem sum_germ_repr {n d : ℕ} (c : Fin (d + 1) → Space n → ℝ) (hc : �
   intro i _
   rw [map_mul, map_mul, map_pow]
   rfl
-
 
 theorem finiteness_units_at_of_mem_nhds {N : ℕ} {F : Space (N + 1) → ℝ} {U : Set (Space (N + 1))}
     (hF : AnalyticOnNhd ℝ F U) {m : Space (N + 1)} (hm : m ∈ U) (hU : U ∈ 𝓝 m) :
@@ -566,9 +532,6 @@ theorem finiteness_units_at_of_mem_nhds {N : ℕ} {F : Space (N + 1) → ℝ} {U
     apply Finset.sum_congr rfl
     intro i _
     rw [hinit, hlast]
-
-
-
 
 /-- Finiteness theorem (Hörmander) at a point: near `m` an analytic function
 is a polynomial combination of coefficient functions of the base variables

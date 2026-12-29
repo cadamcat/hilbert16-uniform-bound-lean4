@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 /-!
 # Frame inputs: joint estimates of packets on one frame
 
@@ -144,21 +135,6 @@ structure FrameEstimates {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     ∃ u ∈ Set.Icc a (a + R.safeIntervalLength),
       ∀ e, SafeColumn (evaluation e i) (bounds e).threshold (bounds e).constant u
 
-/-- Joint frame estimates on every controlled family of a planned request of the context that
-covers the plan's comparisons, from seed evaluations satisfying `Good`.
-Source: 04-calculus.tex:110–127. -/
-def PlannedFrameEstimates {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} (D : PacketData C)
-    (s : ℕ) (Y : Fin s → FrameAtom C)
-    (Good : ∀ (R : PacketRequest m n k b) (T : PacketTest F n b R) (e : Fin s),
-      PacketEvaluation (Y e).core T → Prop) : Prop :=
-  ∀ (R : PacketRequest m n k b) (ι : Type)
-    (T : ControlledPacketTests F b (D.plan R).working ι)
-    (seed : ∀ e i, PacketEvaluation (Y e).core (T.test i)),
-    T.Covers (D.plan R).comparisons →
-    (∀ e i, Good (D.plan R).working (T.test i) e (seed e i)) →
-    Nonempty (FrameEstimates T s Y seed Good)
-
 /-- A subtuple (or any reindexing) of a jointly estimated tuple is jointly estimated, with the
 same common threshold and columns, pair weights and numerical cross-loss events. -/
 def FrameEstimates.reindex {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
@@ -193,28 +169,5 @@ def FrameEstimates.reindex {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
     intro i a hstart hready
     obtain ⟨u, hu, hsafe⟩ := B.common_safe_columns i a hstart hready
     exact ⟨u, hu, fun e => hsafe (index e)⟩
-
-/-- Joint frame estimates at overlay requests: for a planned context request `O` refining the
-preparation of `R'`, on every controlled family of `O`, weakened to `R'.frameOverlay O`.
-Source: 04-calculus.tex:95–127,280–313. -/
-def PlannedOverlayFrameEstimates {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} (D : PacketData C)
-    (prepare : PacketRequest m n k b → PacketRequest m n k b)
-    (refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R))
-    (s : ℕ) (Y : Fin s → FrameAtom C)
-    (Good : ∀ (R : PacketRequest m n k b) (T : PacketTest F n b R) (e : Fin s),
-      PacketEvaluation (Y e).core T → Prop) : Prop :=
-  ∀ (R' O : PacketRequest m n k b) (hPO : (prepare R').Refines O),
-    (∃ R₀, O = (D.plan R₀).working) →
-    ∀ (ι : Type) (A : ControlledPacketTests F b O ι)
-      (E₀ : ∀ e i, PacketEvaluation (Y e).core (A.test i)),
-      (∀ e i, Good O (A.test i) e (E₀ e i)) →
-      Nonempty (FrameEstimates
-          (A.weaken
-            (PacketRequest.frameOverlay_refines_right ((refines R').trans hPO)) rfl)
-          s Y
-          (fun e i => (E₀ e i).weaken
-            (PacketRequest.frameOverlay_refines_right ((refines R').trans hPO)))
-          (fun R T e E => Good R T e E))
 
 end Hilbert16.Blueprint

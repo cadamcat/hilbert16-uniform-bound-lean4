@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Basic.ENNReal.Basic
 import Mathlib.Topology.ContinuousMap.Compact
 /-!
 # Analytic superposition on compact path spaces

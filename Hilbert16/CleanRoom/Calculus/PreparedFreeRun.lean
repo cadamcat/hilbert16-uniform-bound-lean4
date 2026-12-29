@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
 /-! # The real free run after a dependent node -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -88,7 +83,5 @@ theorem controlledFamily_preparedFreeRun_small (A : ControlledPacketTests F b R 
   change T.path.referenceLog e t ≤ δ * Real.exp f ∧
     T.path.rate e t ≤ δ * Real.exp f * speed
   exact ⟨by linarith only [cap.1, first], by linarith only [cap.2, later]⟩
-
-#print axioms controlledFamily_preparedFreeRun_small
 
 end Hilbert16.CleanRoom

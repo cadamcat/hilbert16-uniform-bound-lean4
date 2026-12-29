@@ -1,22 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundTail
 import Hilbert16.IndependentDerivatives.SourceControls.BackgroundTailTransport
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.PrefixTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.PrefixTail
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Reachable background tails with their original source controls
 
 Source: 03-separation.tex:62–76,238–253; 04-calculus.tex:141–158,403–489.
@@ -59,23 +45,5 @@ theorem backgroundReachableTail_factorTransport (C : PacketCore Tag F n b) (D : 
     TailFactorTransport (backgroundReachableTailCoreOf C D l p π) (fun _ => 1) :=
   prefixTail_factorTransport (backgroundTailCoreOf C D l p π) (fun _ => 1)
     (backgroundTail_factorTransport C D l p π)
-
-/-- Construct a reachable background tail with its coefficient support,
-derivative orders and full factor-one source supplier together. The background
-supplier is supplied by its actual constructor from the original inputs.
-Source: 03-separation.tex:62–76,238–253; 04-calculus.tex:141–158,403–489. -/
-theorem backgroundTail_reachable_with_source_controls (C : PacketCore Tag F n b)
-    (D : PacketData C) (l p : Fin m) (π : Space p.val) :
-    ∃ T : PacketTailCore C D p π (fun sign => (C.backgroundAtlas l).raw sign ⟨p.castSucc, π⟩),
-      (∀ sign, reachableRawPrefix T.atlas.tree sign (Nat.le_of_lt p.isLt) π) ∧
-      (∀ sign ν, (T.atlas.tree.array sign).coeff ν =
-        if ∀ (j : Fin m) (hj : j.val < p.val), exponentCoordinates m ν j = π ⟨j.val, hj⟩ then
-          ((C.backgroundAtlas l).tree.array sign).coeff ν else 0) ∧
-      T.KeepsOrders ∧ TailFactorTransport T (fun _ => 1) := by
-  refine ⟨backgroundReachableTailCoreOf C D l p π,
-    (prefixTailCoreOf_spec (backgroundTailCoreOf C D l p π)).1, ?_, ?_,
-    backgroundReachableTail_factorTransport C D l p π⟩
-  · exact (backgroundTailCoreOf_spec C D l p π).1
-  · exact (backgroundTailCoreOf_spec C D l p π).2
 
 end Hilbert16.IndependentDerivatives

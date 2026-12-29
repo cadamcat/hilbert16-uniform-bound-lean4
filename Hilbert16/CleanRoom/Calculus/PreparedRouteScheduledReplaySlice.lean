@@ -3,7 +3,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationNumerics.ReplayMap
 /-! # Derivative bounds in the physical block coordinates -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -50,7 +49,5 @@ theorem scheduled_product_slice_jets {N M : ℕ} {V : Type*} [NormedAddCommGroup
     exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) packBound)
   exact (project.norm_iteratedFDeriv_comp_left packed finite).trans
     ((mul_le_of_le_one_left (norm_nonneg _) projectBound).trans packJet)
-
-#print axioms scheduled_product_slice_jets
 
 end Hilbert16.CleanRoom.Route

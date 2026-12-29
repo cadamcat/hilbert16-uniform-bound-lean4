@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
 /-! # Independent derivatives of retested expressions -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -100,18 +87,5 @@ theorem word_inserted (same : f =ᶠ[𝓝 x] g ∘ p.project)
     subst rest
     filter_upwards [(p.word_germ same w).eventually_nhds] with z hz
     exact p.derivative_inserted hz i inserted
-
-/-- The formula may already contain ordinary and free derivatives
-or previous normalization factors. -/
-theorem formula_word (read : ∀ᶠ z in 𝓝 x, p.AtPoint z)
-    (φ : PacketFormula (E.d + 1) E.n E.m E.k) (word : List (Fin (E.n + E.k))) :
-    ambientJet (word.map p.position) (value D.slots (p.raise φ)) =ᶠ[𝓝 x]
-      (ambientJet word (value E.slots φ) ∘ p.project) :=
-  p.word_germ (p.formula_germ read φ) word
-
-#print axioms derivative_inserted
-#print axioms word_germ
-#print axioms word_inserted
-#print axioms formula_word
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

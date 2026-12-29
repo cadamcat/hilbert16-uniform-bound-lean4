@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointAction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointCompleteSources
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFastIdentity
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointLargeCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointParameterBox
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAMiddleCutDomain
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAEndpointNormalized
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAEndpointFiniteOperation
 /-! # Concrete residual plans on both completed endpoint alternatives
 
 A finite clock becomes an ordinary operation. A large clock keeps the
@@ -25,7 +8,6 @@ Source: 10-terminal.tex:333–347,890–945,973–1029; 11-counting.tex:724–77
 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -76,13 +58,5 @@ theorem additiveA_endpoint_complete_with_sources
   · exact Or.inl (additiveA_endpoint_finite_operation C working A hA right sequence admitted (p right)
       hδ hM hη ht hs hi T hTnonnegative hT)
   · exact Or.inr hlarge
-
-theorem additiveA_endpoint_complete_concrete_sources :
-    type_of% (@additiveA_endpoint_complete_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)) :=
-  @additiveA_endpoint_complete_with_sources (fun L => PrimitiveLibraryConcretePlanSources L)
-
-theorem additiveA_endpoint_complete_forward_sources :
-    type_of% (@additiveA_endpoint_complete_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)) :=
-  @additiveA_endpoint_complete_with_sources (fun L => PrimitiveLibraryForwardPlanSources L)
 
 end Hilbert16.RawPackets

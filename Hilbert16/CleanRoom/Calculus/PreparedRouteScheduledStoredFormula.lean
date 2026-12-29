@@ -1,21 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.DifferentiatedFormulas
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Store
-import Hilbert16.EliminationBounds.TaylorAtoms
 /-! # Literal formulas retained by an ordinary replay store -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -108,8 +97,5 @@ theorem replayed_formula_wellFormed (f : PacketFormula (d+1) n m k) (valid : Sta
       change (PacketFormula.value Y (fs i) (B.point (read.storedMap.subsequence a)) : ℂ) =
         (PacketFormula.value read.stored ((fs i).map Fin.castSucc id id id) (read.storedMap.anchors.point a) : ℂ)
       rw [read.replayed_formula_value (fs i) (read.storedMap.anchors.admissible a), anchors]
-
-#print axioms replayed_formula_value
-#print axioms replayed_formula_wellFormed
 
 end Hilbert16.CleanRoom.PacketFormula.ScheduledPreparedState.Reading

@@ -1,49 +1,17 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CanonicalFamilyOrigin
-import Hilbert16.FramePolynomial.CommonSelectedHistories
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.History
-import Hilbert16.FramePolynomial.HistoryNext
-import Hilbert16.FramePolynomial.Pending.CanonicalProductRule
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundPreparation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.InitialSourceDomainFit
-import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
+import Hilbert16.FramePolynomial.SelectedSourceGuard
+import Hilbert16.FramePolynomial.SelectedAvailability
 import Hilbert16.FramePolynomial.Pending.LaterSourceRequestControls
-import Hilbert16.FramePolynomial.Pending.RequestHistoryNext
+import Hilbert16.OrdinaryPacketPackages.Pending.FrameSourcePreparationRoomFit
 import Hilbert16.FramePolynomial.Pending.RequestHistoryOfSelected
 import Hilbert16.FramePolynomial.Pending.SelectedFrameOverlayMemberData
 import Hilbert16.FramePolynomial.Pending.SelectedFrameOverlayProperties
 import Hilbert16.FramePolynomial.Pending.SourceItemPlanFit
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.RequestHistory
-import Hilbert16.FramePolynomial.SelectedAvailability
-import Hilbert16.FramePolynomial.SelectedFamilyImage
-import Hilbert16.FramePolynomial.SelectedHistory
-import Hilbert16.FramePolynomial.SelectedSourceGuard
-import Hilbert16.OrdinaryPacketPackages.Pending.FrameSourcePreparationRoomFit
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-!
 # Polynomial availability with arbitrary later request endpoints
 
 Source: 03-separation.tex:78–112,1211–1287; 04-calculus.tex:34–77,95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -109,7 +77,5 @@ def framePolyRequestAvailability {C : PacketCore Tag F n b} (D : PacketData C)
   refine ⟨I, history', fun q => ?_⟩
   rw [hstate q]
   exact hhistory q
-
-#print axioms framePolyRequestAvailability
 
 end Hilbert16.FramePolynomial

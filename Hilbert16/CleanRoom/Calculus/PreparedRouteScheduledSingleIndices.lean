@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayParameter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
 /-! # Independent directions after a one-coordinate substitution -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -53,13 +42,6 @@ theorem retained (x : Space (G.result.n+G.result.k)) (hx : x ∈ G.result.field.
     have eq : G.chart.oldFree (Fin.cast G.count i) = i := Fin.ext (G.free _)
     rw [eq]
 
-theorem retained_injective : Function.Injective G.retainedIndex := by
-  have size := G.size
-  intro i j
-  induction i using Fin.addCases <;> induction j using Fin.addCases <;>
-    simp only [retainedIndex, Fin.addCases_left, Fin.addCases_right, Fin.ext_iff,
-      Fin.val_castAdd, Fin.val_natAdd, Fin.val_cast] <;> omega
-
 theorem retained_range (l : Fin D.n) (last : l.val + 1 = D.n) (i : Fin (D.n+D.k)) :
     i ∈ range G.retainedIndex ↔ i ≠ Fin.castAdd D.k l := by
   have count := G.size
@@ -77,10 +59,6 @@ theorem retained_range (l : Fin D.n) (last : l.val + 1 = D.n) (i : Fin (D.n+D.k)
       refine ⟨Fin.natAdd G.result.n (Fin.cast G.count.symm j), ?_⟩
       rw [retainedIndex, Fin.addCases_right]
       rfl
-
-#print axioms retained
-#print axioms retained_injective
-#print axioms retained_range
 
 end ScheduledRatioGraph
 

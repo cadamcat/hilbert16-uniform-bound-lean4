@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.GraphBandIntersection
 /-! # A common angular geometry with the selected contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -235,7 +233,5 @@ def intersectAngularRooms : AngularGeometry P := by
   · intro j zero sign u past
     rw [dom]
     exact ⟨D.root_ray j zero sign u (first sign j u past), E.root_ray j zero sign u (second sign j u past)⟩
-
-#print axioms intersectAngularRooms
 
 end Hilbert16.CleanRoom

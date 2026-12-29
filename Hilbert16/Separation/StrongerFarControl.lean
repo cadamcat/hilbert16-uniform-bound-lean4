@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top
 import Hilbert16.PackageProofs.HolomorphicProxies.Top
-import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
+import Hilbert16.PackageProofs.CoupledGrowth.Top
 /-!
 # Coupled controls with a stronger far threshold
 
@@ -42,12 +34,5 @@ def CoupledQuantitativeControl.withFar (Q : CoupledQuantitativeControl G)
       Q.side_margin i sign j u hu (stronger i u hready)
     join_cutoff_loss := fun i sign j hj z hz hready =>
       Q.join_cutoff_loss i sign j hj z hz (stronger i z.re hready) }
-
-theorem CoupledQuantitativeControl.withFar_far (Q : CoupledQuantitativeControl G)
-    (far : CoupledFarThreshold G)
-    (stronger : ∀ i u, far.threshold.Ready (A.test i).path u →
-      Q.far.threshold.Ready (A.test i).path u) :
-    (CoupledQuantitativeControl.withFar Q far stronger).far = far :=
-  rfl
 
 end Hilbert16.Separation

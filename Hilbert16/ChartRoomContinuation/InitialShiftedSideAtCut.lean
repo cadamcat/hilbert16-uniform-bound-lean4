@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialBarrierSlope
-import Hilbert16.ChartRoomContinuation.InitialContourSecantAtCut
 import Hilbert16.ChartRoomContinuation.InitialShiftedSideContour
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.ChartRoomContinuation.InitialContourSecantAtCut
+import Hilbert16.ChartRoomContinuation.InitialBarrierSlope
 /-! # Continuity of the shifted side down to the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -149,7 +139,5 @@ theorem initialSetup_shiftedSide_at_cut
       ((D sign j).barrier j T.w T.K (atHeight sign u (position u (r u)))).re + shift u = 0
   rw [← unique t ⟨inside.1.le, inside.2.le⟩ equation, same]
   exact oldSpec u late
-
-#print axioms initialSetup_shiftedSide_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

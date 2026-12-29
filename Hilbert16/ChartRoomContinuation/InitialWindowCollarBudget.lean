@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 /-! # A numerical threshold for the good-collar allowance -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -38,7 +37,5 @@ theorem initialWindow_error_le_half_collar
         rw [← pow_add, Nat.sub_add_cancel (by omega : 2 ≤ q)]
       rw [denominator]
       field_simp [Cpositive.ne', ratePositive.ne'] <;> ring
-
-#print axioms initialWindow_error_le_half_collar
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

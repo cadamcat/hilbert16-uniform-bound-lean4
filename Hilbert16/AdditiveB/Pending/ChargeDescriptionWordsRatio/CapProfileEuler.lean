@@ -1,9 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapDerivTail
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.Blueprint.Controls
 /-! # The Euler operators of a capped kernel piece in the profile ratios
 
 The operator `c ζ_b ∂_{ζ_b}` (`b = 0, 1`) on a capped kernel piece. The Cauchy discs are

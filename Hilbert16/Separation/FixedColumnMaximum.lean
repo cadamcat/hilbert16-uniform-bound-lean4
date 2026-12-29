@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularMaximum
+import Hilbert16.Separation.WeightedCorrection
 import Hilbert16.Separation.EventualTwoStageMaximum
 import Hilbert16.Separation.ProxyAngularClosure
-import Hilbert16.Separation.ProxyCoercivity
-import Hilbert16.Separation.WeightedCorrection
 import Hilbert16.Separation.WeightedRealBounds
+import Hilbert16.Separation.ProxyCoercivity
 /-!
 Actual proxy coordinates give the two-stage corrected maximum estimate
 on every fixed left-cut domain. Only their eventual angular ranges are
@@ -87,6 +79,3 @@ theorem norm_coupledWeightedValue_le_of_holomorphic_correction
     hgrowth hreal hfront herror hz
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_logarithm_eventual_half_ranges_on_fixed_cut
-#print axioms Hilbert16.Separation.norm_coupledWeightedValue_le_of_holomorphic_correction

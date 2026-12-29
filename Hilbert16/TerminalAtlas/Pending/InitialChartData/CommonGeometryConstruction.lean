@@ -1,23 +1,7 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorForwardStrip
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Regime
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.ChartRooms
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.CommonGapModulus
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ExpDominates
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.CommonGeometryData
 /-! # Uniform geometric shifts from actual later-order controls -/
 
@@ -312,17 +296,6 @@ private theorem commonContinuationGeometry_exists_after (hm : 0 < m)
     geometry_collar := hGcol
   }, le_max_right _ _⟩
 
-
-/-- Common later geometries on every original member. -/
-theorem commonContinuationGeometry_exists (hm : 0 < m)
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily Av 2 R)
-    (heps : ∀ q j, (S.family.test q).geometry.epsilon j ≤ 1 / 2)
-    (W : PacketRequest m n k b) (hlater : LaterRequestExtension R W)
-    (hstarts : ChartFamilyStarts E S.family.test) :
-    Nonempty (CommonContinuationGeometry E S W) := by
-  obtain ⟨D, _⟩ := commonContinuationGeometry_exists_after hm S heps W hlater hstarts (fun _ => 0)
-  exact ⟨D⟩
-
 /-- Common later geometries whose actual rooms fit the differentiated
 comparison supplied by the unchanged ordinary functions' unit strips. -/
 theorem commonContinuationGeometry_exists_withTaylor (hm : 0 < m)
@@ -363,7 +336,5 @@ theorem commonContinuationGeometry_exists_withTaylor (hm : 0 < m)
   have half : D.width / (S.family.test x.2).path.rate j z.re ≤ 1 / 2 :=
     (div_le_iff₀ positive).mpr (by linarith)
   exact ⟨by linarith, (D.geometry_rooms x sign j z inside).2.1.2.le.trans half⟩
-
-#print axioms commonContinuationGeometry_exists_withTaylor
 
 end Hilbert16.TerminalAtlas.InitialChartData

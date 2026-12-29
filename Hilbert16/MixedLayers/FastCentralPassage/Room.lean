@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # The amplitude room of the continued fast-damping passage
 

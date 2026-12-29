@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
-import Hilbert16.Blueprint.Matching.ExpressionRegularity
-import Hilbert16.Blueprint.Matching.JetLifts.PrimitiveOrder2
-import Hilbert16.Blueprint.Matching.JetLifts.UsedCalls2
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Graphs.FiniteJetGraphs
 import Hilbert16.RawPackets.ConcreteSourceGraphAssembly
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.GeneratedExpressions
-import Hilbert16.RawPackets.Pending.TerminalAtomicAssembly.GeneratedUsedCalls
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionRooms
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.AssemblyDefs
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceBackedDivergentGraph.Substitution
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalRecords.TerminalFiniteKernelRegimes
 /-! # Exact generated zero sets on simultaneous independent jet graphs -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.SourceBackedGraph
 open Set Filter Hilbert16.Blueprint Hilbert16.Graphs Hilbert16.TerminalRecords
@@ -196,20 +176,6 @@ private theorem residual_graph_with_library_sources
       exact hz.1.2 j
   · simpa only [Fin.append_left] using diverges
 
-theorem residual_graph_with_concrete_sources {a n m extra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
-    (sequence : ℕ → Space (a+n+extra)) (σ : ℕ → ℕ) (hσ : StrictMono σ)
-    (coordinate : Fin (a+n+extra))
-    (diverges : Tendsto (fun q => |sequence (σ q) coordinate|) atTop atTop)
-    (C : Assembly (N := E.primitiveOrder+G.demandOrder) (renamedCalls extra E)
-      (oldSlots (a+n+extra)) (sequence ∘ σ) E.usedCalls)
-    (concrete : ∀ j, PrimitiveLibraryConcretePlanSources (C.call j).primitive.library) :
-    ∃ T : DivergentTerminalGraph G sequence,
-      (∀ j, Nonempty (TerminalCallSequenceRegime (T.call j) (terminalGraphSequence T))) ∧
-      ∀ j, PrimitiveLibraryConcretePlanSources (T.call j).primitive.library :=
-  residual_graph_with_library_sources (fun L => PrimitiveLibraryConcretePlanSources L)
-    E G sequence σ hσ coordinate diverges C concrete
-
 /-- The generated zero graph retains forward sources on the same assembled calls. -/
 theorem residual_graph_with_forward_sources {a n m extra : ℕ} {S : OpenSystem a n m}
     (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
@@ -224,7 +190,5 @@ theorem residual_graph_with_forward_sources {a n m extra : ℕ} {S : OpenSystem 
       ∀ j, PrimitiveLibraryForwardPlanSources (T.call j).primitive.library :=
   residual_graph_with_library_sources (fun L => PrimitiveLibraryForwardPlanSources L)
     E G sequence σ hσ coordinate diverges C concrete
-
-#print axioms residual_graph_with_forward_sources
 
 end Hilbert16.RawPackets.SourceBackedGraph

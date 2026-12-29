@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Systems
 
 /-!
 # `derivativeOrder`

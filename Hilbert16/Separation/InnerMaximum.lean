@@ -1,33 +1,13 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.ClockValue
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.Correction
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.GrowthMaximum
+import Hilbert16.Separation.BackwardWindows
+import Hilbert16.Separation.ProxyGrowth
 import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.Pending.InnerBarrierMaximum
-import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
 import Hilbert16.Separation.Pending.InnerGoodSlab
 import Hilbert16.Separation.Pending.InnerLateralGrowth
 import Hilbert16.Separation.Pending.InnerProxyRealParts
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
 import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.ProxyGrowth
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.SourceEnvelopePackage
 import Hilbert16.Separation.ValueCorrection
 /-!
@@ -51,26 +31,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
   {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
   {p : Fin m} {ell : Space m}
-
-/-- The barrier angle at an inner level. On the closed good-contour domain far
-out, `Y = Im log Ẑ_q` lies in `(-π/2, π/2)`, `X = Re log Ẑ_q` is within one of
-`f_q`, and the tilted scale keeps half of the real part:
-`Re (Ẑ_q e^{a₀ s}) ≥ e^{a₀ u} Re Ẑ_q / 2`. Below the good contour of band `q`
-the angle of `Z_{q,q}` stays below `π/2 - ε_q/Λ_q` while `a₀ |v| ≤ ε_q/(4Λ_q)`;
-on an inner band `j < q` the gap `Im (L_j - L_q) ≈ v (Λ_j - Λ_q)` and the collar
-bound keep `π/2 - |Im L_{q,j}| ≥ ε_j/(2Λ_j) + |v| (Λ_j - Λ_q)/2`; the proxy angle
-error is `O(e^{-f_q})`. Source: 03-separation.tex:462–472; 02-flags.tex:581–597. -/
-theorem inner_barrier_angle (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (q : Fin m) (hq : q < p) :
-    ∃ (a₀ s : ℝ) (H : RateThreshold m), 0 < a₀ ∧ 0 ≤ s ∧
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i z, (A.test i).workingAnchor - R.backstep + s ≤ z.re → H.Ready (A.test i).path z.re →
-      (∀ sign, signedHeight sign z ≤ ((A.test i).geometry.room sign q).good z.re) →
-      |((Q.inner_proxies hp).logarithm i q z).im| < Real.pi / 2 ∧
-      |((Q.inner_proxies hp).logarithm i q z).re - (A.test i).path.referenceLog q z.re| ≤ 1 ∧
-      Real.exp (a₀ * z.re) / 2 * ((Q.inner_proxies hp).scale i q z).re ≤
-        ((Q.inner_proxies hp).scale i q z * Complex.exp ((a₀ : ℂ) * z)).re :=
-  inner_barrier_angle_of_proxies G Q hp q hq
 
 /-- The level-`q` proxy domain is open. -/
 theorem innerProxyDomain_isOpen {P : FreePath F} (geom : AngularGeometry P) (q : Fin m) :
@@ -262,19 +222,6 @@ theorem inner_cauchy_correction_within (G : CoupledFamily A E p ell)
     _ ≤ Kc * Real.exp (-Real.log Kc) := by
         gcongr
     _ = 1 := by rw [Real.exp_neg, Real.exp_log hKc]; field_simp
-
-/-- `inner_cauchy_correction_within` without the bound of its width. -/
-theorem inner_cauchy_correction (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hp : 0 < p.val) (q : Fin m) (hq : q < p)
-    (c : ℝ) (hc : 0 ≤ c) :
-    ∃ (s : ℝ) (H : RateThreshold m), 0 ≤ s ∧ (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i (a : ℝ), (A.test i).workingAnchor - R.backstep + s ≤ a → H.Ready (A.test i).path a →
-      ∃ T : ℂ → ℂ, Continuous T ∧ (∀ z, ‖T z‖ ≤ 1) ∧
-        DifferentiableOn ℂ (fun z => fullCoupledValue G i z *
-            Complex.exp (-(c : ℂ) * (Q.inner_proxies hp).scale i (innerNext p q hq) z) - T z)
-          (innerGoodDomain (A.test i).geometry q ∩ {z | a < z.re}) := by
-  obtain ⟨s, H, hs, -, hH, h⟩ := inner_cauchy_correction_within G Q hp q hq c hc
-  exact ⟨s, H, hs, hH, h⟩
 
 /-- Exceptional path constants are nonnegative. -/
 theorem exceptional_nonneg {P : FreePath F} (j : Fin m) : 0 ≤ P.exceptional j := by

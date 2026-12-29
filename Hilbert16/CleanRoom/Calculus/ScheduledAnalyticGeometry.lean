@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLeaves
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
 import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
 import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 /-! # The marks and coherence order of a regular analytic operation
 
 Each raw germ of the output is fixed by the germs of the selected
@@ -28,7 +11,6 @@ operands and the frame. Use these occurrences in their given order,
 allowing repetitions, and keep the original real product.
 Source: `04-calculus.tex:197–241,407–432,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -68,8 +50,5 @@ theorem ScheduledSourcedChart.selectedAppend {Z : FrameAtom C}
   induction e using Fin.lastCases with
   | last => simp only [visible, Fin.snoc_last]
   | cast i => simp only [visible, Fin.snoc_castSucc]
-
-#print axioms analyticAtomOn
-#print axioms ScheduledSourcedChart.selectedAppend
 
 end Hilbert16.CleanRoom.Route

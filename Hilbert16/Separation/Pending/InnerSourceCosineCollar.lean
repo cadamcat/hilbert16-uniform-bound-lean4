@@ -1,19 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
 import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.InnerBarrierAngle
 import Hilbert16.Separation.InnerSourceCosines
-import Hilbert16.Separation.JoinEnvelope
 /-!
 Inner sources keep a reciprocal-rate cosine margin up to the top of their
 selected good collar: the good-contour equation gives `ε_j / Λ_j` at the good

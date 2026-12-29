@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.FastEndpointTermAnalytic
 import Hilbert16.MixedLayers.Pending.FastEndpointTermBound
-import Hilbert16.MixedLayers.Pending.MixedCoefficientBoxOpen
 import Hilbert16.MixedLayers.Pending.NormalSeriesFiniteDim
+import Hilbert16.MixedLayers.Pending.FastEndpointTermAnalytic
+import Hilbert16.MixedLayers.Pending.MixedCoefficientBoxOpen
 import Hilbert16.MixedLayers.Pending.NormalSeriesPi
 /-! # Normal analyticity of the original endpoint charge grouping -/
 

@@ -1,15 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.UnionLiftedEvaluation
 import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
 import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Loss
 /-! # Native evaluations for raw coherence on a retained inventory -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -45,5 +39,4 @@ def evaluationWithExtendedRawDomains {W : PacketRequest m n k b}
           rw [h] at covered
           exact covered }
 
-#print axioms evaluationWithExtendedRawDomains
 end Hilbert16.CleanRoom.JointGrowth

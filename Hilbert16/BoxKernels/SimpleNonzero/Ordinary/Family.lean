@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.AdditiveKernel.Room
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Pending.ZoneMem
-import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Room
 import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Small
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.TerminalModels.StableCoordinates
 /-!
 # Finite families of ordinary rooms
 
@@ -132,10 +119,6 @@ def ordCenterOf (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0) (hs : Ord
       _ ≤ Fm.radius / 4 := by linarith [Fm.radius_positive]
   hδ0 := abs_le.mpr hz.2.2.1
   hM0 := hz.2.2.2
-
-theorem ordCenterOf_pt (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0) (hs : OrdSize Fm hlam)
-    (z : Space N.factor.ordinaryCount × Space (N.profiles.count + 1) × ℝ × ℝ)
-    (hz : z ∈ ordZone Fm hlam) : (ordCenterOf Fm hlam hs z hz).pt = stPar z := rfl
 
 theorem ordCenterOf_chi (Fm : SimpleNonzeroForm N) (hlam : N.clockPower ≠ 0)
     (hs : OrdSize Fm hlam)

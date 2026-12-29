@@ -1,7 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.ExactZeroCharts.ComplexJetCauchy
 import Hilbert16.MixedLayers.Weighted.Pending.LaterTransition.SameStage
 /-! # Scalar estimates for fixed order transition jets -/
 
@@ -139,7 +137,6 @@ theorem budget_majorant (B cut θNw ε Re A c L Kabs Cpre : ℝ)
     ring
   exact hstep.trans ((le_of_eq hform).trans (htail.trans (le_of_eq hsplit)))
 
-
 theorem cauchy_exp (N : ℕ) (ε C L : ℝ) (hε : 0 < ε) (hC : 1 ≤ C) :
     (((N : ℝ) + 1) / (ε / (C * Real.exp (L + 1)) ^ (m + 1))) ^ N =
       Real.exp ((N : ℝ) * Real.log ((N : ℝ) + 1) - (N : ℝ) * Real.log ε +
@@ -156,7 +153,6 @@ theorem cauchy_exp (N : ℕ) (ε C L : ℝ) (hε : 0 < ε) (hC : 1 ≤ C) :
     Real.log_mul hCpos.ne' (Real.exp_pos _).ne', Real.log_exp]
   push_cast
   ring
-
 
 theorem real_perturb (j : ℕ) (mass rho : ℝ) (ν : Fin m → ℝ)
     (Z0 Z1 : Fin m → ℂ) (hmass : ∑ l : Fin m, |ν l| ≤ mass) (hrho : 0 ≤ rho)
@@ -180,35 +176,6 @@ theorem real_perturb (j : ℕ) (mass rho : ℝ) (ν : Fin m → ℝ)
   refine (Finset.sum_le_sum fun l _ => hterm l).trans ?_
   rw [← Finset.sum_mul]
   exact mul_le_mul_of_nonneg_right hmass hrho
-
-
-theorem jet_budget_chain
-    (jetNorm Mball δ Rball Cpre thetaNw Rej cut rho Acoeff ccoeff Lj Kabs Kfinal B : ℝ)
-    (nmax wordLen : ℕ) (hMball0 : 0 ≤ Mball)
-    (hcauchy : jetNorm ≤ Mball / δ ^ wordLen)
-    (hdivId : Mball / δ ^ wordLen =
-      Mball * (((nmax : ℝ) + 1) / Rball) ^ wordLen)
-    (hpowLen : (((nmax : ℝ) + 1) / Rball) ^ wordLen ≤
-      (((nmax : ℝ) + 1) / Rball) ^ nmax)
-    (hExp : (((nmax : ℝ) + 1) / Rball) ^ nmax = Real.exp (Acoeff + ccoeff * Lj))
-    (hMeq : Mball * Real.exp (Acoeff + ccoeff * Lj) =
-      Cpre * Real.exp (thetaNw * Rej) * Real.exp (-cut * (Rej - rho)) *
-        Real.exp (Acoeff + ccoeff * Lj))
-    (hmaj : Cpre * Real.exp (thetaNw * Rej) * Real.exp (-cut * (Rej - rho)) *
-        Real.exp (Acoeff + ccoeff * Lj) ≤
-      Kabs * Cpre * Real.exp (cut * rho) * Real.exp (-B * Rej))
-    (hfold : Kabs * Cpre * Real.exp (cut * rho) = Kfinal) :
-    jetNorm ≤ Kfinal * Real.exp (-B * Rej) := by
-  calc jetNorm ≤ Mball / δ ^ wordLen := hcauchy
-    _ = Mball * (((nmax : ℝ) + 1) / Rball) ^ wordLen := hdivId
-    _ ≤ Mball * (((nmax : ℝ) + 1) / Rball) ^ nmax :=
-        mul_le_mul_of_nonneg_left hpowLen hMball0
-    _ = Mball * Real.exp (Acoeff + ccoeff * Lj) := by rw [hExp]
-    _ = Cpre * Real.exp (thetaNw * Rej) * Real.exp (-cut * (Rej - rho)) *
-          Real.exp (Acoeff + ccoeff * Lj) := hMeq
-    _ ≤ Kabs * Cpre * Real.exp (cut * rho) * Real.exp (-B * Rej) := hmaj
-    _ = Kfinal * Real.exp (-B * Rej) := by rw [hfold]
-
 
 /-- A fixed maximum word length gives one Cauchy factor for all requested jets. -/
 theorem jet_bound_of_ball {d : ℕ} {f : ComplexSpace d → ℂ} {x : ComplexSpace d}

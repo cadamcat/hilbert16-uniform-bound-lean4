@@ -1,32 +1,15 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ComparisonDefs
 import Hilbert16.OneRateLayers.NormalResidual
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Pending.ApproxDeriv
+import Hilbert16.OneRateLayers.Pending.ReducedTrajectory
+import Hilbert16.OneRateLayers.Pending.TransformSmall
 import Hilbert16.OneRateLayers.Pending.ClockSmall
 import Hilbert16.OneRateLayers.Pending.FlowLipschitz
 import Hilbert16.OneRateLayers.Pending.GronwallApprox
-import Hilbert16.OneRateLayers.Pending.PolygonArgsContinuous
 import Hilbert16.OneRateLayers.Pending.PolygonFieldContinuous
-import Hilbert16.OneRateLayers.Pending.PolygonProfileBound
-import Hilbert16.OneRateLayers.Pending.PolygonProfileIntegral
 import Hilbert16.OneRateLayers.Pending.PolygonRe
-import Hilbert16.OneRateLayers.Pending.PolygonTime
 import Hilbert16.OneRateLayers.Pending.PolygonVelocity
 import Hilbert16.OneRateLayers.Pending.ProfileEndpoints
-import Hilbert16.OneRateLayers.Pending.RectFieldLipschitz
-import Hilbert16.OneRateLayers.Pending.ReducedTrajectory
-import Hilbert16.OneRateLayers.Pending.TransformSmall
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # Comparison of the reduced system with the actual passage
 

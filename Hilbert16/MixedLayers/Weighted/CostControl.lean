@@ -1,22 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
+import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
+import Hilbert16.MixedLayers.Weighted.Pending.ReferenceRowTie
 import Hilbert16.MixedLayers.Weighted.Pending.BackgroundBoundRestrict
 import Hilbert16.MixedLayers.Weighted.Pending.ErrorSmall
 import Hilbert16.MixedLayers.Weighted.Pending.ExpDominatesLog
-import Hilbert16.MixedLayers.Weighted.Pending.LogRowTie
-import Hilbert16.MixedLayers.Weighted.Pending.ReferenceRowTie
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.OneRateLayers.ChartRestriction
 import Hilbert16.OneRateLayers.Pending.FlagScalesInput
 /-!
 # The entering speed against the cost of the leading source

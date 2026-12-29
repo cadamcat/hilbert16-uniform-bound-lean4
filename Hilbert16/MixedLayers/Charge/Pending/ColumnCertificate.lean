@@ -1,86 +1,28 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
 import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagCalculus.ErrorFromStart
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.MixedLayers.ComparableDomain
+import Hilbert16.OneRateLayers.Pending.InitialUses
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NumericalEnteringCostsEmpty
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.NumericalRestriction
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Coverage
+import Hilbert16.MixedLayers.Charge.Transitions
+import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.HolomorphicSources
+import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.NormalizationJet
 import Hilbert16.MixedLayers.Charge.Growth
-import Hilbert16.MixedLayers.Charge.InnerBox
+import Hilbert16.MixedLayers.Charge.Coverage
+import Hilbert16.OneRateLayers.RawPlanning
+import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.NormalizationGrowth
+import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.TerminalOverlay
+import Hilbert16.MixedLayers.Charge.Pending.PlanKeeps
+import Hilbert16.Blueprint.Pending.NumericalEnteringCostsEmpty
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.AbsentDomainJet
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.BackgroundGrowth
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.CanonicalNormalization
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.CauchyLogBound
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.CentralDomainJet
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.HolomorphicSources
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.NormalizationGrowth
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.NormalizationJet
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.PrefixDomainJet
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RawAnalytic
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RemoveSources
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.RestrictRawRooms
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.Retaylor
-import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.TerminalOverlay
 import Hilbert16.MixedLayers.Charge.Pending.ColumnCertificate.UnweakenTransition
-import Hilbert16.MixedLayers.Charge.Pending.Motion
-import Hilbert16.MixedLayers.Charge.Pending.PlanKeeps
 import Hilbert16.MixedLayers.Charge.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Charge.Pending.Sources
-import Hilbert16.MixedLayers.Charge.Plan
-import Hilbert16.MixedLayers.Charge.RawJet
-import Hilbert16.MixedLayers.Charge.Transitions
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundAnalyticAtMixedCentralOuter
-import Hilbert16.MixedLayers.Pending.MixedPassageJetBoundExistsJetBound
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartDefectDomain
-import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EvaluationChartBackground
-import Hilbert16.OneRateLayers.Pending.EventualGrowthOfRoom
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageAnalytic
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.OneRateLayers.RawPlanning
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.LogNormAlgebra
 /-! # Column certificates of a charge chart on the frame overlays -/
 
 noncomputable section
@@ -1139,7 +1081,5 @@ theorem MixedChargeChart.chartColumnStructure (X : MixedChargeChart G c₀ word 
     rw [hzero] at hc
     have hi := src.index.isLt
     omega
-
-#print axioms MixedChargeChart.chartColumnStructure
 
 end Hilbert16.MixedLayers

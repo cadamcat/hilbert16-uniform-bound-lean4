@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.JointProductSeries
-import Hilbert16.MixedLayers.Pending.ProductSeries
 /-!
 # Joint series multiply as state series
 -/

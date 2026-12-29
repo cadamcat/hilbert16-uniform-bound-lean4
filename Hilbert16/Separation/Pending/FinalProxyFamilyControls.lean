@@ -1,32 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.FinalDerivative
 import Hilbert16.Separation.FinalProxyFamily
-import Hilbert16.Separation.FinalTerminal
-import Hilbert16.Separation.FinalZeroMargins
-import Hilbert16.Separation.InwardBandPositivity
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.NarrowedDomains
-import Hilbert16.Separation.OuterDerivativeThreshold
 import Hilbert16.Separation.Pending.FinalSideNarrowingControls
 import Hilbert16.Separation.Pending.ReadyCutsBounded
-import Hilbert16.Separation.PositiveCorrections
 import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.VerticalZeros
-import Hilbert16.Separation.ZeroGraphs
 /-!
 # The final proxy family with member narrowing controls
 

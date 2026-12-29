@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ChartRing
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.RateDemands
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 /-! # The order of the step between two sheets
 
 Two sheets solve two systems of equations with a regular Jacobian. When the difference of the two systems is small on the
@@ -13,7 +8,6 @@ inner sheet, with its derivatives, the difference of the sheets has this very or
 is the one of the first positive exponent of the equations; it does not depend on the family of points.
 Source: `04-calculus.tex:889–925,943–996,1012–1031`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -521,9 +515,5 @@ theorem step_payment (d : ℕ) (j : Fin q → Fin e) {M c : ℝ} (M0 : 0 ≤ M) 
   exact ⟨N', fun z hz r w hw => (hN z hz r w hw).2⟩
 
 end StepData
-
-#print axioms step_order
-#print axioms step_value
-#print axioms StepData.step_payment
 
 end Hilbert16.CleanRoom.Series

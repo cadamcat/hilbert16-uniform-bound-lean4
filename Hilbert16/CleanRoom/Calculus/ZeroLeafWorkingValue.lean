@@ -1,23 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedValueAt
-import Hilbert16.CleanRoom.Calculus.DeletedChildInner
 import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
-import Hilbert16.CleanRoom.Calculus.SelectedPlacementAlong
 import Hilbert16.CleanRoom.Calculus.TerminalWorkingTail
-import Hilbert16.CleanRoom.Calculus.ZeroLeafPointValue
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.SelectedPlacementAlong
 /-! # The value of the measured child on the original tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -173,7 +161,6 @@ theorem EarlierChildUpgrade.placed_eventually_at_points_of_eventually_inner {D :
     (hpow q) hzT hin hlift
     (hrates p) herrT logT gapT hst hrd rooms logs rateX (hθ q) errX rateεX large
 
-
 /-- Read the earlier-child value at the certified points of the sequence.
 The coefficient bound is the one on the selected child and the decay is
 read in the original join scale. -/
@@ -244,54 +231,5 @@ theorem EarlierChildUpgrade.value_decay_at_points_of_eventually_inner
     nlinarith [precision q]
   exact estimate.trans (mul_le_mul (constant q) exponents (Real.exp_pos _).le
     ((U q).constant_positive.le.trans (constant q)))
-
-#print axioms EarlierChildUpgrade.value_decay_at_points_of_eventually_inner
-
-/-- Read the earlier-child value at the certified points of the sequence.
-The coefficient bound is the one on the selected child and the decay is
-read in the original join scale. -/
-theorem EarlierChildUpgrade.value_decay_at_points
-    (member : ℕ → SelectedCoupledPrefix D.pathSupply p ell) (hp : p.val + 1 < m)
-    {c : ℝ} (U : ∀ q, EarlierChildUpgrade (member q) c)
-    (same : ∀ q, SamePacketPath (S.family.test q) (member q).test)
-    (lifts : ∀ q, ((member q).evaluation ()).lift = (S.evaluation q).lift)
-    (A : ControlledPacketTests F b W ι) (E : ∀ i, PacketEvaluation C (A.test i))
-    (i : ℕ → ι) (z : ℕ → ℂ) (sign : Bool) {θ weight power decay bound : ℝ}
-    (room : ∀ q, z q ∈ ((A.test (i q)).geometry.room sign p).domain)
-    (height : ∀ q, 0 ≤ signedHeight sign (z q))
-    (inner : ∀ q, InnerVerticalAt (A.test (i q)) θ weight power sign p (z q))
-    (levels : ∀ L : ℝ, ∀ᶠ q in atTop,
-      (∀ l, L ≤ (A.test (i q)).path.rate l (z q).re) ∧
-      (∀ l, L ≤ (A.test (i q)).path.referenceLog l (z q).re) ∧
-      ∀ l l' : Fin m, l < l' → L ≤ (A.test (i q)).path.referenceLog l (z q).re -
-        (A.test (i q)).path.referenceLog l' (z q).re)
-    (far : Tendsto (fun q => (z q).re) atTop atTop)
-    (cert : ∀ q, CertifiedValuePointClauses (A.test (i q)) (E (i q)).lift (S.family.test q) (S.evaluation q)
-      sign p (z q))
-    (keeps : ∀ q, ((U q).selected.geometry.room sign p).domain ⊆
-        ((S.family.test q).geometry.room sign p).domain ∧
-      ∀ l, ∀ w ∈ ((U q).selected.geometry.room sign p).domain,
-        ((U q).selected.geometry.determination sign p).logarithm l w =
-          ((S.family.test q).geometry.determination sign p).logarithm l w)
-    (angleUpper : ∃ e : ℝ, ∀ q, (U q).selected.geometry.epsilon p ≤ e)
-    (bufferUpper : ∃ B : ℕ, ∀ q, (S.family.test q).geometry.bufferPower ≤ B)
-    (ready : ∀ᶠ q in atTop, (member q).test.geometry.commonStart < (z q).re ∧
-      (U q).far.threshold.Ready (member q).test.path (z q).re)
-    (error : VanishingModulus)
-    (selectedError : ∀ q u, (U q).selected.geometry.commonStart < u →
-      (U q).selected.geometry.error.value u ≤ error.value u)
-    (angle : ∀ q, θ ≤ (U q).selected.geometry.epsilon p / 2)
-    (side : ∀ q, (U q).selected.geometry.sideWeight + 3 ≤ weight)
-    (powerLower : 2 ≤ power) (powerUpper : ∀ q, power ≤ (U q).selected.geometry.sidePower)
-    (constant : ∀ q, (U q).constant ≤ bound) (precision : ∀ q, decay ≤ (U q).precision)
-    (covers : ∀ q, z q ∈ (E (i q)).domain sign (PacketLabel.child p (prefixCoefficients ell p) c)) :
-    ∀ᶠ q in atTop, ‖((E (i q)).raw sign (PacketLabel.child p (prefixCoefficients ell p) c)).jet [] (z q)‖ ≤
-      bound * Real.exp (-decay * (A.test (i q)).path.joinCost p (z q).re) := by
-  exact EarlierChildUpgrade.value_decay_at_points_of_eventually_inner
-    (S := S) member hp U same lifts A E i z sign room height (Filter.Eventually.of_forall inner)
-    levels far cert keeps angleUpper bufferUpper ready error selectedError angle side powerLower
-    powerUpper constant precision covers
-
-#print axioms EarlierChildUpgrade.value_decay_at_points
 
 end Hilbert16.CleanRoom.Cleanup

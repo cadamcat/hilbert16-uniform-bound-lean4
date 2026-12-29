@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawOuterRoom
 /-! # A probe room around the compact branch image -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -75,8 +72,5 @@ theorem exists_cleanupProbeRoom_aroundCompactImage
   have read := mem_iInter.mp (hullIn hy) v
   change y + (x - y) ∈ U at read
   rwa [show y + (x - y) = x by abel] at read
-
-#print axioms cleanupProbeRoom_exists_iff_closedConvexHull_subset
-#print axioms exists_cleanupProbeRoom_aroundCompactImage
 
 end Hilbert16.CleanRoom.JointGrowth

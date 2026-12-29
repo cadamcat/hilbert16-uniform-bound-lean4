@@ -1,43 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.BandBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.BandSourceFactors
 import Hilbert16.IndependentDerivatives.SourceControls.ExponentialBandControls
 import Hilbert16.IndependentDerivatives.SourceControls.LeafTailItems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.BandFactorMinimum
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ExponentialSeries
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesFactorChoices
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailAlgebraItems
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSeries
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesFunctions
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
 /-! # Background exponential tails with their band recursion retained -/
 
 noncomputable section
@@ -59,13 +26,6 @@ def retainedExpSeries (C : PacketCore Tag F n b) (D : PacketData C)
     (RetainedSeries.exp (backgroundSeries C D p hp l).posPart (TailSeries.posPart_positive _)
       (expBackgroundPowerControl C D p hp l)) control
 
-theorem retainedExpSeries_same (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp : p.val + 1 < m) (l : Fin m)
-    (next : CoefTail C D (nextBand p hp) 0)
-    (control : ExpBackgroundProductControl C D p hp l next) :
-    SameFunctions (retainedExpSeries C D p hp l next control) (expBackgroundSeries C D p hp l next control) :=
-  SameFunctions.refl _
-
 /-- The selected exponential uses the graft of the actual later tail
 and the positive increment. Its root estimate retains the sources of that
 same evaluation. Source: 04-calculus.tex:315–354,356–402,407–429. -/
@@ -86,20 +46,6 @@ theorem retainedExpStep_keeps (C : PacketCore Tag F n b) (D : PacketData C)
     (hnext : next.fn = fun sign => liftedExp (C.background sign (nextBand p hp) l)) :
     (retainedExpStep C D p hp hp0 l next control hnext).KeepsOrders :=
   bandTailCoreOf_keepsOrders _ _
-
-/-- One earlier band can retain its exact coefficient tails while reusing the
-background exponential estimates. Source: 04-calculus.tex:315–354,362–385. -/
-theorem retainedExpStep_exists (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp : p.val + 1 < m) (hp0 : 0 < p.val) (l : Fin m)
-    (next : CoefTail C D (nextBand p hp) 0)
-    (control : ExpBackgroundProductControl C D p hp l next)
-    (hnext : next.fn = fun sign => liftedExp (C.background sign (nextBand p hp) l)) :
-    ∃ T : PacketTailCore C D p 0 (fun sign => liftedExp (C.background sign p l)),
-      T.KeepsOrders ∧ T.atlas =
-        (graftBand (seriesBandData (expBackgroundBandData C D p hp hp0 l next control)
-          (retainedExpSeries C D p hp l next control))).atlas := by
-  exact ⟨retainedExpStep C D p hp hp0 l next control hnext,
-    retainedExpStep_keeps C D p hp hp0 l next control hnext, rfl⟩
 
 /-- The selected evaluation keeps a positive multiplier factor for each
 finite demand, before the controlled family is chosen.
@@ -129,19 +75,6 @@ theorem retainedExpStep_sources (C : PacketCore Tag F n b) (D : PacketData C)
       (fun _ => by norm_num) hθ root.choose_spec.1.1 child
   · exact bandTail_backstep BA root.choose root.choose_spec.1.2 (tailSeries_backstep
       (expBackgroundSeries_source_controls C D p hp l next source))
-
-theorem retainedExpStep_array (C : PacketCore Tag F n b) (D : PacketData C)
-    (p : Fin m) (hp : p.val + 1 < m) (hp0 : 0 < p.val) (l : Fin m)
-    (next : CoefTail C D (nextBand p hp) 0)
-    (control : ExpBackgroundProductControl C D p hp l next)
-    (hnext : next.fn = fun sign => liftedExp (C.background sign (nextBand p hp) l))
-    (sign : Bool) (ν : Retest.FlagExponent m) :
-    ((retainedExpStep C D p hp hp0 l next control hnext).atlas.tree.array sign).coeff ν =
-      if ∀ (q : Fin m) (_ : q.val < p.val), exponentCoordinates m ν q = 0 then
-        ((((retainedExpSeries C D p hp l next control).coef (exponentCoordinates m ν p)).tail.atlas.tree.array
-          sign).coeff ν) else 0 := by
-  exact (graftBand (seriesBandData (expBackgroundBandData C D p hp hp0 l next control)
-    (retainedExpSeries C D p hp l next control))).array sign ν
 
 /-- The background exponential series reads only items, and only the data before the ceiling, when the later coefficient does.
 Source: 04-calculus.tex:141–158,314–354. -/

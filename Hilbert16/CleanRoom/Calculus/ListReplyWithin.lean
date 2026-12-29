@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ColumnLaw
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
 import Hilbert16.CleanRoom.Tools.JointLawRateBounds
+import Hilbert16.CleanRoom.Tools.JointLawListRateFamily
 /-! # List replies on prescribed column windows
 
 A reply on the shorter windows used to choose the common column pays
@@ -22,7 +10,6 @@ the same reply on the longer windows of a finite request. The
 evaluation, bounds and numerical threshold are shared.
 Source: `03-separation.tex:149–205`; `04-calculus.tex:101–127,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -99,8 +86,5 @@ theorem ListReplyWithin.of_rates {H : RateThreshold m} {rates : CommonFar A H} {
     fun e Q small => namedGrowth (A := A.withItems (W.items e)) (G := H) (rates := rates) (growth := growth)
       (grows e Q small), ⟨(rateGapInput A H rates growth).threshold.comparisons ++ far.comparisons⟩,
     rates_append numerical, fun i z h => ready i z (target h), fun e i u after h good => columns e i u after (target h) good⟩
-
-#print axioms ListReplyWithin.full
-#print axioms ListReplyWithin.of_rates
 
 end Hilbert16.CleanRoom.JointGrowth

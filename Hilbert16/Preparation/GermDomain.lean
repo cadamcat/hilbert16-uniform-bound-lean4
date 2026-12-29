@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Normed.Module.Connected
 import Hilbert16.Preparation.GermLocalRing
-import Hilbert16.Preparation.Germs
-import Hilbert16.Preparation.Statements
 /-!
 # Absence of zero divisors in real analytic germs
 

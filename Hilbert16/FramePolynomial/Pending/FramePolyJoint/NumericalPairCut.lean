@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FrameRateLosses
 import Hilbert16.CleanRoom.Calculus.NumericalSourceCut
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.FramePolynomial.Pending.FiniteNumericalEvents
 /-! # One numerical comparison cut for a frame's ordered pairs -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.FramePolynomial
 
@@ -97,7 +84,5 @@ theorem framePairCut_with_numerical_tail
     have prices := losses K (cut H) (le_max_right _ _) (fun d hd => List.mem_append_right _ hd)
     exact ⟨cut H, K, hc, names H hH, common H, fun h => (numerical h).elim,
       fun e e' src => (prices (e, e')).2 (uses H e) (uses H e') src⟩
-
-#print axioms framePairCut_with_numerical_tail
 
 end Hilbert16.FramePolynomial

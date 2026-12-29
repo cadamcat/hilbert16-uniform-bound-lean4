@@ -1,15 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
 import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 /-! # Adding the context reservations of a solved member
 
 Only labels and uses at the context member are added. The same
@@ -18,7 +8,6 @@ members, and the transition lists are unchanged.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -105,9 +94,5 @@ theorem MemberKept.AtEntry.reserveContext (h : K.AtEntry x W Q r)
     (K.reserveContext ctx base more).AtEntry x W Q r :=
   ⟨fun y deep earlier => (h.label y deep earlier).reserveContext fun eq => extra eq y deep earlier,
     h.use, h.transition⟩
-
-#print axioms MemberKept.Holds.reserveContext
-#print axioms MemberKept.ReservedAt.original
-#print axioms MemberKept.AtEntry.reserveContext
 
 end Hilbert16.CleanRoom.Series

@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.ClockMixedWeights
-import Hilbert16.CleanRoom.Calculus.ComparisonHeights
 import Hilbert16.CleanRoom.Calculus.TargetTrials
+import Hilbert16.CleanRoom.Calculus.ComparisonHeights
 /-! # Anchor-window control of prescribed graph jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -58,7 +50,5 @@ theorem TargetData.slow_of_branchJetBound (T : TargetData D order J M E N A κ)
     exact (curveJet a (μ.nonnegative _) (fun l d d0 hd =>
       control.positive_jet_small L (T.member a) l d (by omega) (hd.trans orders) _ dom past.le close)
       e low high j).trans (le_add_of_nonneg_left (height.nonnegative _))
-
-#print axioms TargetData.slow_of_branchJetBound
 
 end Hilbert16.CleanRoom

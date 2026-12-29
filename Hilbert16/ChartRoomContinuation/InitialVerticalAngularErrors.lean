@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
 import Hilbert16.ChartRoomContinuation.InitialVerticalTaylor
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Uniform
-import Hilbert16.FlagPaths.VertCalc
 /-! # The common angular errors on the selected chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -100,7 +94,5 @@ theorem initialVerticalAngular_errors_exists {C : ℝ} (cap : 0 ≤ C) (power : 
     have rateNonnegative : 0 ≤ P.rate i u - P.rate l u := by linarith only [gapOne, gapRate]
     exact bound.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right gapLe (abs_nonneg _)) rateNonnegative)
-
-#print axioms initialVerticalAngular_errors_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

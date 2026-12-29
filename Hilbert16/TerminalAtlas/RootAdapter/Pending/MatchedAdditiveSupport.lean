@@ -1,31 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.ExponentAdd
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TerminalIdentity
-import Hilbert16.AdditiveA.PrefixBallDefs
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Leading
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePrefixBranches
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditivePrefactors
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedAdditiveRows
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.AdditivePrefixBranches
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedSupportContinuation
 /-! # The support of the additive tree on a refined chart
 
@@ -37,7 +13,6 @@ part.
 Source: `03-separation.tex:62–76`, `06-additive.tex:1253–1269,1420–1430,1713–1748`,
 `04-calculus.tex:1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -272,9 +247,5 @@ theorem additive_support_nonempty (X : AdditiveChargeData K model) (word : List 
   refine ⟨0, Or.inr (Or.inl ?_)⟩
   rw [exponentOfCoordinates_zero]
   exact AddSubmonoid.zero_mem _
-
-#print axioms additiveTerminalArray_support_subset
-#print axioms additivePrefixShifts_retest
-#print axioms additive_support_image
 
 end Hilbert16.AdditiveA

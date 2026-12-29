@@ -1,7 +1,5 @@
 import Hilbert16.AdditiveA.LateralParts
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # Monotone two-segment chains from a vertex to every point of a standard polygon -/
 
 noncomputable section

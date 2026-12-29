@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.AuxiliaryGoodSmooth
-import Hilbert16.FlagContours.MonoRoot
-import Hilbert16.FlagContours.PhaseRoot
-import Hilbert16.FlagContours.Slice
 import Hilbert16.Separation.BandPhaseStrip
-import Hilbert16.Separation.GoodPhase
 /-! # A good contour at a smaller angle inside a served room
 
 The phase increases between the old good contour and the side. When the
@@ -14,7 +10,6 @@ from both ends by the angular speed bounds.
 Source: `02-flags.tex:581–619,636–655,672–690`;
 `03-separation.tex:115–118`; `04-calculus.tex:101–127`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -199,7 +194,5 @@ theorem exists_rejoined_good_contour (G : AngularGeometry P) (sign : Bool) (j : 
     · change phase u (good u) < Real.pi / 2
       rw [angle]
       exact Real.arccos_lt_pi_div_two.mpr (levelRange u hu).1
-
-#print axioms exists_rejoined_good_contour
 
 end Hilbert16.CleanRoom

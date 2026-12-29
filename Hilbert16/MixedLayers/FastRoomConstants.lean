@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.FastRoomGap
 import Hilbert16.MixedLayers.RoomPos
 /-!

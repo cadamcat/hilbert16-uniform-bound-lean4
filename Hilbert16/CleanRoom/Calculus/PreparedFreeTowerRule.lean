@@ -1,10 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 /-! # The real tower at a free node before a dependent block -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -97,8 +94,5 @@ theorem FreePath.boundaryTower_of_followsFreeRules (P : FreePath F) (rules : Fol
   obtain ⟨length, chain, terminal, x, nonzero, head, last, links, positive, mark, formula⟩ :=
     FreePath.boundaryTower_with_anchor_of_followsFreeRules P rules next dep
   exact ⟨length, chain, terminal, x, nonzero, head, last, links, positive, formula⟩
-
-#print axioms FreePath.boundaryTower_with_anchor_of_followsFreeRules
-#print axioms FreePath.boundaryTower_of_followsFreeRules
 
 end Hilbert16.CleanRoom

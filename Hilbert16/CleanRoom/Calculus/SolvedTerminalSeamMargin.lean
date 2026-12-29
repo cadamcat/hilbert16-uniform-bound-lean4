@@ -2,22 +2,7 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetSeams
 import Hilbert16.CleanRoom.Calculus.SolvedTerminalMargin
-import Hilbert16.CleanRoom.Calculus.TerminalBounds
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.Retest.FormalArray
 /-! # One radius for the terminal margin and the sheet seams
 
 The limiting square fixes a radius for both its Jacobian estimate
@@ -25,7 +10,6 @@ and its differentiated seam estimate. Both reads allow smaller
 balls about the same limiting root.
 Source: `04-calculus.tex:675–687,889–906,971–996,1060–1084`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -93,8 +77,5 @@ theorem exists_solved_terminal_margin_with_seams (L : OrdinaryImplicitLimit P) :
   obtain ⟨ρ, near, ρ0, _, openRoom, germ, nearFit, seams, margin⟩ :=
     exists_solved_terminal_margin_with_seams_in L isOpen_univ (mem_univ _)
   exact ⟨ρ, near, ρ0, openRoom, germ, nearFit, seams, margin⟩
-
-#print axioms exists_solved_terminal_margin_with_seams_in
-#print axioms exists_solved_terminal_margin_with_seams
 
 end Hilbert16.CleanRoom.Series

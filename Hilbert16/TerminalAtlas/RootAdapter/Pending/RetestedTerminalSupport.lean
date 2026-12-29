@@ -1,18 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RefinementBase
 import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Exact support of the retained terminal coefficients
 
 The ordinary projection reflects zero coefficient germs. Thus a
@@ -20,7 +9,6 @@ retained terminal exponent has a nonzero coefficient precisely when
 its source exponent does, in each lateral sign.
 Source: `04-calculus.tex:1107–1137`, `11-counting.tex:881–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -74,8 +62,5 @@ theorem Terminal.support_image (terminal : Terminal S old new)
     refine ⟨μ, ?_, rfl⟩
     have before := (terminal.support_iff_at_retained base sign (exponentCoordinates m μ)).mp active
     simpa only [exponentOfCoordinates_coordinates] using before
-
-#print axioms Terminal.support_iff_at_retained
-#print axioms Terminal.support_image
 
 end Hilbert16.CleanRoom.Refinement

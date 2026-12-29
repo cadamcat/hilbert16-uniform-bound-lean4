@@ -1,14 +1,5 @@
 import Hilbert16.Blueprint.ComplexFiniteJet
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.InsertionTransport
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Taylor transport of already extracted lateral arrays
 
@@ -114,18 +105,6 @@ theorem apply_eq_operator (T : TaylorRetest (c := c) (m' := m') source) :
   simp only [apply, operator, Retest.FlagInsertion.coeff_seriesRingHom]
   rfl
 
-/-- The finite Taylor operator transports a zero pair of already extracted
-arrays. This does not assert the model-specific coefficient descent diagram.
-Source: 05-elimination.tex:1038–1051; 04-calculus.tex:1089–1144. -/
-theorem map_zero (T : TaylorRetest (c := c) (m' := m') source)
-    (hzero : ∀ sign ν, (source sign).coeff ν = 0) :
-    T.apply = fun _ _ => 0 := by
-  rw [apply_eq_operator]
-  have h : (fun sign => (source sign).coeff) = fun _ _ => 0 := by
-    funext sign ν
-    exact hzero sign ν
-  rw [h, operator_zero]
-
 end TaylorRetest
 
 /-- Put a packet's coefficients in a chart that retains its complete context. -/
@@ -143,8 +122,5 @@ def pairedArrayInChart {Context : Type u} {m n : ℕ} {b : Space n}
   apply hν
   apply ComplexChartGerm.ext
   exact hzero
-
-#print axioms TaylorRetest.map_zero
-#print axioms pairedArrayInChart
 
 end Hilbert16.Blueprint

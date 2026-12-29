@@ -1,69 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMarkedCarriage
 import Hilbert16.CleanRoom.Calculus.AngularMarkedScheduleData
-import Hilbert16.CleanRoom.Calculus.AngularNativeMarkedData
-import Hilbert16.CleanRoom.Calculus.AngularNativeScheduleData
-import Hilbert16.CleanRoom.Calculus.AngularNegativeLabelThroughMarks
-import Hilbert16.CleanRoom.Calculus.AngularPreparedRetainedSeam
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ChartCarriedPlans
-import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.NonnegativeWindowCleanup
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveCoreMark
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveJointPremises
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeAfter
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeJetsParts
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeNormal
-import Hilbert16.CleanRoom.Calculus.PositiveNegativeWordBounds
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalStrips
-import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
-import Hilbert16.CleanRoom.Calculus.PreparedNegativeRate
-import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativeChain
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedWordFrame
 import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledMarkedNativeHistories
-import Hilbert16.CleanRoom.Calculus.ScheduledMarkedRead
-import Hilbert16.CleanRoom.Calculus.ScheduledWordData
-import Hilbert16.CleanRoom.Calculus.SelectedSharedPreparedList
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowWorkingLabelValue
-import Hilbert16.CleanRoom.Calculus.WindowWorkingNegativeConfiguration
-import Hilbert16.CleanRoom.Calculus.WindowWorkingWordValueReads
-import Hilbert16.CleanRoom.Calculus.WordSymbolBounds
-import Hilbert16.CleanRoom.Calculus.WordSymbolDemands
-import Hilbert16.CleanRoom.Calculus.ZeroLeafLabelRoomChoice
-import Hilbert16.CleanRoom.Calculus.ZeroLeafPreparedWordTests
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWordLabelRequest
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # The selected negative rate for the equation comparison
 
 The full marked record gives the actual finite schedules on each
@@ -75,7 +16,6 @@ the response's cutoff floor is read.
 Source: `03-separation.tex:1053–1115,1211–1255,1335–1354`;
 `04-calculus.tex:42–77,407–432,494–537,675–687,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -211,9 +151,5 @@ theorem PreparedCleanupAt.comparisonRate (clean : PreparedCleanupAt V D S) :
   · exact negativeRateBelowLastAfter_of_nonnegativeChildren nonnegative
   · exact marked.comparisonRate hm
   · exact scheduled.comparisonRate hm
-
-#print axioms PreparedMarkedRead.comparisonRate
-#print axioms ScheduledMarkedRead.comparisonRate
-#print axioms PreparedCleanupAt.comparisonRate
 
 end Hilbert16.CleanRoom.Route

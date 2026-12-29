@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
 import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 import Hilbert16.ScalarSubdivision.ReflectedBoxScales
-import Hilbert16.ScalarSubdivision.ReflectedScalarJets
-import Hilbert16.ScalarSubdivision.ReflectedUniformBoxes
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
-import Hilbert16.ScalarSubdivision.StateReflection
-import Hilbert16.ScalarSubdivision.UniformBoxRealJets
 /-! # Reflected full regular critical branches -/
 
 noncomputable section
@@ -75,13 +62,5 @@ def reflectedCriticalBranch (C : RegularCriticalBranch P B n θ) :
   derivative_margin q hq := by
     simpa only [reflectedClockBandCenter, scalarBoxScale_reflection, boxRealJet_reflection,
       neg_neg, abs_neg, abs_mul, abs_pow, abs_one, one_pow, one_mul] using C.derivative_margin q hq
-
-theorem reflectedCriticalBranch_center (C : RegularCriticalBranch P B n θ) (q : Space (a + 1)) :
-    (reflectedCriticalBranch C).center.center q = -C.center.center q := rfl
-
-#print axioms reflectedClockBandCenter
-#print axioms scalarClockDomain_reflection
-#print axioms boxRealJet_reflection
-#print axioms reflectedCriticalBranch
 
 end Hilbert16.ScalarSubdivision

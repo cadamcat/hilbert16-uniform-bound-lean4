@@ -1,20 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExponentialTailLimit
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBaseTrajectory
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFastBounds
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFastHalfline
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerFiniteField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGrowingCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerGrowingInput
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerMiddleOriginal
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripField
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerStripOriginal
 /-! # An actual unforced base reference from the original layer working room -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Metric Hilbert16.Blueprint Hilbert16.TerminalAnnuli

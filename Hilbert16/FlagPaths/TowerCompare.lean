@@ -1,4 +1,3 @@
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealTower
 /-!
 # Elementary comparisons of iterated exponentials

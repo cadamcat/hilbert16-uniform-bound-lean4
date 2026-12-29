@@ -1,52 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutPayloadCertifiedAt
-import Hilbert16.FramePolynomial.CutRequestOriginAt
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.GuardedCore
-import Hilbert16.FramePolynomial.PayloadAimedFamilies
-import Hilbert16.FramePolynomial.PayloadCommonProduction
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadInitialProduction
-import Hilbert16.FramePolynomial.PayloadRequestAvailability
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
 import Hilbert16.FramePolynomial.Pending.CutPayloadForwardFamilies
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.PayloadAvailability.Transport
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Atoms
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Responses
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.RequestAvailability
-import Hilbert16.FramePolynomial.RequestHistory
-import Hilbert16.FramePolynomial.SelectedSourceGuard
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.FramePolynomial.PayloadInitialProduction
 /-! # Uniform forward anchors for retained polynomial payloads
 
 Source: 03-separation.tex:78–112,1211–1287,1335–1374;
 04-calculus.tex:34–77,95–127,288–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial
 open Hilbert16.Blueprint Hilbert16.PacketCalculus

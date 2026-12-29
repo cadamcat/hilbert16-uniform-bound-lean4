@@ -1,42 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientProfileBounds
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.OuterCutoffRegions
-import Hilbert16.ScalarSubdivision.Pending.SmallScaleOuterCutoff
-import Hilbert16.ScalarSubdivision.PrecutDenominatorBounds
-import Hilbert16.ScalarSubdivision.PrecutOuterAnalyticChoices
 import Hilbert16.ScalarSubdivision.PrecutOuterAnnuli
-import Hilbert16.ScalarSubdivision.PrecutOuterGeometry
+import Hilbert16.ScalarSubdivision.Pending.SmallScaleOuterCutoff
 import Hilbert16.ScalarSubdivision.PrecutProfileSmallness
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockSubdivision
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PreparedOuterCutoff
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.SmallScaleInnerOuter
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
 /-! # Small pure-time profiles on the far child are annuli -/
 
 noncomputable section
@@ -229,7 +193,5 @@ theorem far_child_small_profile_annulus
     hpos hlt htwo hrad
   exact actualCoefficientMixedRatios_of_signedNear_disk R hsub hcoord hscalar C.center η₀
     (stateSign_sign true) Dnear hN' D hN r hr (hregion x hx) hrat.2.1 hrat.2.2
-
-#print axioms far_child_small_profile_annulus
 
 end Hilbert16.ScalarSubdivision

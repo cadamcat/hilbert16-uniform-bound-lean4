@@ -1,20 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SeamCutoffs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.GraphPreparedStateSeams
 import Hilbert16.CleanRoom.Calculus.GraphJoinReferenceLoss
 import Hilbert16.CleanRoom.Calculus.GraphPreparedSeamLoss
-import Hilbert16.CleanRoom.Calculus.GraphPreparedStateSeams
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.StateSeams
 /-! # The prepared graph seams with one common vanishing loss -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -64,7 +52,5 @@ theorem exists_graphPreparedStateSeams (B : DifferentiatedPacketBounds A E)
       (absorption i sign j z inside.1 (fun e he => ready e (additional e (List.mem_append_right _ he))))
   exact ⟨fun i => graphPreparedStateSeams (A.test i) H' p loss (paid i), fun _ => rfl,
     fun _ _ _ _ => rfl⟩
-
-#print axioms exists_graphPreparedStateSeams
 
 end Hilbert16.CleanRoom

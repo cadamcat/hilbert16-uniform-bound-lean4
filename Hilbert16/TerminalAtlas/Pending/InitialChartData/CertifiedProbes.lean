@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeProbeTests
-import Hilbert16.PacketCalculus.ValueOffsetProfiles
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeFamilyData
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeFamilyFacts
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeTargets
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeHistories
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeRequest
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeTargets
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ProbeValueProfiles
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SelectedFamilyFacts
 /-! # Certified exponential probes at every prescribed finite request -/
 
 noncomputable section

@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ForestOps
-import Hilbert16.MixedLayers.Forests
-import Hilbert16.MixedLayers.Pending.ForestInsertValid
 /-!
 # Removing an inserted latest event
 -/
@@ -31,17 +27,6 @@ private theorem lower_liftSlot {r : ℕ} (o : Option (Fin r)) :
   cases o with
   | none => rfl
   | some i => simp [lowerSlot, liftSlot]
-
-private theorem take_drop_take_append_drop {α : Type} (l : List α) (p a : ℕ) :
-    l.take p ++ (l.drop p).take a ++ l.drop (p + a) = l := by
-  calc
-    l.take p ++ (l.drop p).take a ++ l.drop (p + a) =
-        l.take p ++ ((l.drop p).take a ++ (l.drop p).drop a) := by
-          rw [List.drop_drop]
-          simp only [List.append_assoc]
-    _ = l.take p ++ l.drop p := by
-      exact congrArg (List.append (l.take p)) (List.take_append_drop a (l.drop p))
-    _ = l := List.take_append_drop p l
 
 private theorem mixedForest_heq_of_label_eq {S : MixedSpec} {r k : ℕ}
     (G : MixedForest S (r + 1) (k + 1)) (e : MixedEventLabel S)

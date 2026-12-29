@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentTransfer
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ActualGraphAdmission
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.CenterSource
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.GraphLogCoordinates
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.OpenComposition
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.SourceKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.TwoCallGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitKernelRewriting
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.OpenComposition
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.GraphLogCoordinates
 /-! # All original independent jets from the exact two-source graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint Hilbert16.Graphs Hilbert16.PowerAnnuli
@@ -52,18 +35,5 @@ def twoSourceJetRewriting (words : Finset (List (Fin a))) : KernelJetRewriting K
     (lastStripExpression C k T Qc.primitive Qr.primitive D.reference rightOp)
     (twoCallGraph_expression_regular C k T hT leftOp Qc.primitive Qr.primitive D.reference rightOp)
     (fun _ hx => twoCallGraph_original_identity C D Qc R Qr working hT leftOp rightOp hleft hright hx)
-
-theorem twoSourceJetRewriting_sources (words : Finset (List (Fin a))) :
-    ∀ j, PrimitiveLibraryChartCohortSources
-      ((twoSourceJetRewriting C D Qc R Qr working k T hT leftOp rightOp hleft hright words).call j).primitive.library :=
-  twoCallFamily_sources Qc.primitive Qr.primitive Qc.sources Qr.primitive_sources
-
-theorem twoSourceJetRewriting_base (words : Finset (List (Fin a))) :
-    (twoSourceJetRewriting C D Qc R Qr working k T hT leftOp rightOp hleft hright words).graph.base =
-      (twoCallGraph C k T hT leftOp Qc.primitive Qr.primitive D.reference rightOp).base := rfl
-
-theorem twoSourceJetRewriting_branch (words : Finset (List (Fin a))) :
-    (twoSourceJetRewriting C D Qc R Qr working k T hT leftOp rightOp hleft hright words).graph.branch =
-      (twoCallGraph C k T hT leftOp Qc.primitive Qr.primitive D.reference rightOp).branch := rfl
 
 end Hilbert16.RawPackets.AdditiveBActionNormalization

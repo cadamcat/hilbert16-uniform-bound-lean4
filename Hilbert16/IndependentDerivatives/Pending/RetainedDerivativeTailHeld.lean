@@ -1,32 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Basic
-import Hilbert16.IndependentDerivatives.Pending.PacketTail
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.CoefficientHeldPreparation
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
 import Hilbert16.OwningSymbols.Pending.RetainedDerivativeHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.RetainedOwningHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.RetainedOwningRootPadding
-import Hilbert16.OwningSymbols.Pending.RetainedSymbolRawPrefixes
-import Hilbert16.OwningSymbols.Pending.TailHeldWithZerosAdapters
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.IndependentDerivatives.Pending.PacketTail
 /-! # Held demands of a derivative with the retained owning symbols
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–313,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -57,8 +36,5 @@ theorem retainedDerivativeTail_heldWithZeros (slot : ComplexDerivativeSlot (n + 
     (fun q _ => (retainedOwningTail_receipts C D q slot).2)
     (fun q _ sign i hi x => retainedOwningTail_children_zero_before C D q i hi slot sign x)
     reachable control
-
-#print axioms packetTailCoreOfBase_heldWithZeros
-#print axioms retainedDerivativeTail_heldWithZeros
 
 end Hilbert16.RetestCompatibility.DerivativePassive

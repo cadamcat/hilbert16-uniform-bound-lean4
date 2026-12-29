@@ -1,23 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodRatio
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.SecondaryCosine
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
 import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-!
 # The cutoff conditions at the far-ready source points of late members

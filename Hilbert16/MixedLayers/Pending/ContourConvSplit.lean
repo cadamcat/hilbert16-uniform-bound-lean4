@@ -1,20 +1,10 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.Pending.ConeConvolution
-import Hilbert16.MixedLayers.Pending.ConeConvolutionSplit
 import Hilbert16.MixedLayers.Pending.ContourPieces
+import Hilbert16.MixedLayers.ComparableRecipe
+import Hilbert16.MixedLayers.Pending.ConeConvolutionSplit
+import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
+import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedExactCosts
 import Hilbert16.MixedLayers.Pending.DetuningSplit
 import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # The sorted-cost estimate of the ordered convolutions on the comparable domain
 -/

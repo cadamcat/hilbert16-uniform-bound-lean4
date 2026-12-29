@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
+import Hilbert16.CleanRoom.Calculus.PreparedNumericalSlack
 /-! # Far points of tuned families lie in the far region
 
 One common threshold brings the free points of all members of a controlled family of tuned paths into the
@@ -20,7 +8,6 @@ far region of a given level. The tower condition is the block-boundary rule, and
 common cap control. Conversely the selected scales of a saturated sequence enter every far region.
 Source: `02-flags.tex:305–336,467–493`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -143,7 +130,5 @@ theorem controlledFamily_farFree {S : FlagSequence F} (sat : Saturated S) (A : C
     change T + 1 ≤ P.referenceLog _ u - P.referenceLog _ u at gap
     change T * (P.referenceLog _ u - P.referenceLog _ u) < Real.exp (P.referenceLog _ u)
     nlinarith
-
-#print axioms controlledFamily_farFree
 
 end Hilbert16.CleanRoom

@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.CleanRoom.Calculus.PreparedDependentOrdering
 import Hilbert16.CleanRoom.Calculus.PreparedLeadingPolylog
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
+import Hilbert16.CleanRoom.Calculus.PreparedDependentOrdering
 /-! # The real relative speed between successive dependent logarithms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -67,7 +63,5 @@ theorem dependentAdjacentGap_relativeSpeed (anchors : FlagSequence F)
   refine ⟨gapPos, speedPos, (div_le_iff₀ gapPos).mpr ?_⟩
   exact comparison.2.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left vLe (by norm_num)) gapPos.le)
-
-#print axioms dependentAdjacentGap_relativeSpeed
 
 end Hilbert16.CleanRoom

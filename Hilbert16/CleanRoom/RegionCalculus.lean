@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AnalyticCompare
-import Hilbert16.CleanRoom.ComposeGrowth
-import Hilbert16.CleanRoom.Hadamard
-import Hilbert16.CleanRoom.ParamIntegral
-import Hilbert16.CleanRoom.PowerBalls
-import Hilbert16.CleanRoom.PowerDerivs
+import Hilbert16.CleanRoom.RealInputs
 /-! # Comparisons on power balls cut to a slice
 
 The comparisons of the replay hold at the original free inputs of the
@@ -13,7 +8,6 @@ derivatives are those of the actual maps; only the points are restricted.
 Every bound below is pointwise, and smoothness is used on a neighbourhood
 of the point. Source: `05-elimination.tex:96–98,264–293,319–332,495–506`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -724,25 +718,5 @@ theorem comp {order : ℕ} {g : Space s → ℝ} {V : Set (Space s)} (hV : IsOpe
     _ = (‖B'‖ + 1) * 2 ^ order * (K * (Ĝ + 1)) * ρ i ^ (A - order * B) := by ring
 
 end NearIn
-
-#print axioms mem_region_of_le
-#print axioms norm_iteratedFDeriv_mul_le_at
-#print axioms NearIn.add
-#print axioms NearIn.mul
-#print axioms NearIn.growIn
-#print axioms NearIn.deriv
-#print axioms NearIn.of_eventuallyEq
-#print axioms NearIn.refl
-#print axioms NearIn.of_le
-#print axioms NearIn.uniform
-#print axioms GrowIn.add
-#print axioms GrowIn.mul
-#print axioms GrowIn.deriv
-#print axioms GrowIn.of_le
-#print axioms GrowIn.const
-#print axioms GrowIn.uniform
-#print axioms GrowIn.comp
-#print axioms NearIn.inside
-#print axioms NearIn.comp
 
 end Hilbert16.CleanRoom

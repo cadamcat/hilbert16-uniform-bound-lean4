@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.OwningRoomsData
-import Hilbert16.Blueprint.FlagCalculus.OwningTruncations
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 /-!
 # Admitted samples of fixed implicit graph functions
 
@@ -61,18 +48,5 @@ def AdmittedImplicitGraphSample.representative {G : LiftedImplicitGraph S R B}
   cases a with
   | inner V D => exact ⟨D.inner, D.inner_contains, rfl⟩
   | outer V D => exact ⟨D.outer, D.outer_contains, rfl⟩
-
-/-- Original scalar samples on an admitted root supply every
-independently differentiated scalar pullback germ. -/
-theorem AdmittedImplicitGraphSample.scalar {G : LiftedImplicitGraph S R B}
-    {sign : Bool} {p : Fin (m + 1)} {lift : G.Lift} {y : ComplexSpace (n + k)}
-    (a : AdmittedImplicitGraphSample G sign p lift y)
-    (f : LiftedFunction Tag ((n + q) + k))
-    (r : RepresentativeAt f (G.erase lift) (ordinaryGraphInput y a.representative.value)) :
-    Nonempty (RepresentativeAt ((G.atDepth sign p).pullback G.erase f) lift y) :=
-  ⟨a.representative.pullback r⟩
-
-#print axioms AdmittedImplicitGraphSample.representative
-#print axioms AdmittedImplicitGraphSample.scalar
 
 end Hilbert16.Blueprint

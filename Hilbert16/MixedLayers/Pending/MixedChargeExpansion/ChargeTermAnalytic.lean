@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.CauchyBounds
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeSeriesDerivative
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.RecipeShape
-import Hilbert16.MixedLayers.TerminalRecipe
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.CauchyBounds
 /-! # Analyticity and local derivative bounds of actual charge summands -/
 
 noncomputable section

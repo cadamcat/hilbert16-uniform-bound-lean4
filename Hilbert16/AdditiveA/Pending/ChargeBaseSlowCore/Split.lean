@@ -1,20 +1,4 @@
-import Hilbert16.AdditiveA.ChargeBaseDefs
-import Hilbert16.AdditiveA.ChargeSeries
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageExistence
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageRoom
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Parts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralPoint
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.Truncation
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The split of one damped charge coefficient at the finite outer anchor
 
@@ -124,20 +108,6 @@ def slowChargeInnerSlow {L : AdditiveALateralLinearization S}
     {A : AdditiveASlowCoefficientLibrary L} (P : AdditiveACommonPrimitives A) (upper : Bool)
     (ε : ℝ) (n : ℕ) (R : ℝ) (q Q : ℂ) (y : AdditiveABoundedPoint S) : ℂ :=
   Complex.exp (-((n : ℂ) * slowChargeSign S * slowChargeIncrement P upper ε R q Q y q))
-
-/-- The outer part is its endpoint factor times its slow factor. -/
-theorem slowChargeOuterActual_eq {L : AdditiveALateralLinearization S}
-    {A : AdditiveASlowCoefficientLibrary L} (P : AdditiveACommonPrimitives A) (upper : Bool)
-    (ε : ℝ) (n : ℕ) (R : ℝ) (q Q : ℂ) (y : AdditiveABoundedPoint S) :
-    slowChargeOuterActual P upper ε n R q Q y =
-      slowChargeOuterEndpoint L upper n q Q y * slowChargeOuterSlow P upper ε n R q Q y := rfl
-
-/-- The inner part is its endpoint factor times its slow factor. -/
-theorem slowChargeInnerActual_eq {L : AdditiveALateralLinearization S}
-    {A : AdditiveASlowCoefficientLibrary L} (P : AdditiveACommonPrimitives A) (upper : Bool)
-    (ε : ℝ) (n : ℕ) (R : ℝ) (q Q : ℂ) (y : AdditiveABoundedPoint S) :
-    slowChargeInnerActual P upper ε n R q Q y =
-      slowChargeInnerEndpoint L upper n q Q y * slowChargeInnerSlow P upper ε n R q Q y := rfl
 
 private theorem split_algebra_neg (c i σW σq σR N : ℂ) (n : ℕ) :
     c * (Complex.exp (σW - σq) * i) ^ n =

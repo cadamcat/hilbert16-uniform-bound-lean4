@@ -1,4 +1,3 @@
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.AgreeMul
 /-!
 # Agreement of state products on lower sets

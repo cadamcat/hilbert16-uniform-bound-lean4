@@ -1,21 +1,10 @@
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
+import Hilbert16.ExponentialMonomial.ExpLinear
 import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveDecayAt
 import Hilbert16.CleanRoom.Calculus.PositiveDerivGerms
 import Hilbert16.CleanRoom.Calculus.PositiveFringeSymbolGrowth
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.ExpLinear
 /-! # Growth of a selected tail jet below its side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,33 +60,5 @@ theorem tail_germJet_bound_belowSide (X : TailBoundsOn S V A E B L)
   rw [(L i).lift sign j α] at germ
   rw [← germ]
   exact Hilbert16.ExponentialMonomial.norm_le_exp_of_logPlusNorm estimate
-
-/-- An affine estimate of the entering loss yields growth at the current
-band scale along the selected sequence. A bounded entering loss contributes
-only a prefactor. Source: `03-separation.tex:149–172`. -/
-theorem tail_germJet_belowSide_growth_of_enteringEstimate (X : TailBoundsOn S V A E B L)
-    (backstep : S.backstep = R.backstep) (labels : Q.labels ⊆ S.labels)
-    (rates : CommonFar A A.threshold) {K : ℝ} (growth : TailLabelGrowth Q S V A L K)
-    (sign : Bool) (j : Fin m) (α : Space j.val) (label : (sign, (⟨j.castSucc, α⟩ : PacketLabel m)) ∈ Q.labels)
-    (w : List (ComplexDerivativeSlot (n + k))) (word : w ∈ Q.derivatives) (i : ℕ → ι) (z : ℕ → ℂ)
-    (below : ∀ q, z q ∈ ((A.test (i q)).geometry.room sign j).belowSide)
-    (extra offset : ℝ)
-    (entering : ∀ᶠ q in atTop, K * (A.test (i q)).path.enteringExceptional j ≤
-      extra * (((A.test (i q)).geometry.determination sign j).scale j (z q)).re + offset) :
-    ∃ H : RateThreshold m, CommonFar A H ∧
-      ((∀ᶠ q in atTop, (A.test (i q)).InWindow H (z q).re) →
-        ExpGrowthAt (K + extra)
-          (fun q => germJet (V.raw sign ⟨j.castSucc, α⟩) ((E (i q)).lift sign j) ((A.test (i q)).input (z q)) w)
-          (fun q => (((A.test (i q)).geometry.determination sign j).scale j (z q)).re)) := by
-  obtain ⟨H, common, bound⟩ := tail_germJet_bound_belowSide X backstep labels rates growth
-  refine ⟨H, common, fun window => ⟨Real.exp offset, ?_⟩⟩
-  filter_upwards [window, entering] with q ready paid
-  refine (bound (i q) sign j α label w word (z q) (below q) ready).trans ?_
-  rw [← Real.exp_add, add_mul]
-  apply Real.exp_le_exp.mpr
-  linarith
-
-#print axioms tail_germJet_bound_belowSide
-#print axioms tail_germJet_belowSide_growth_of_enteringEstimate
 
 end Hilbert16.CleanRoom

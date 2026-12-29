@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedRadii
 import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Exact retained earlier data in prepared scalar clock charts -/
 
 noncomputable section
@@ -63,8 +47,5 @@ theorem PreparedPoleBand.earlier_representation (E : PreparedPoleBand f F j i ea
     (E.preparation.prepared c.val) (poleBandEarlierSlot f F j m k) x hx
   rw [poleBandJointData_earlier] at h
   exact h
-
-#print axioms poleBandJointData_earlier
-#print axioms PreparedPoleBand.earlier_representation
 
 end Hilbert16.ScalarSubdivision

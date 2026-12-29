@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.SmallChargeDefs
-import Hilbert16.MixedLayers.SmallCostDefs
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.FastSlotExponent
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.MixedLayers.Weighted.Pending.SmallOmegaPos
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.MixedLayers.Weighted.Pending.FastSlotExponent
 noncomputable section
 
 namespace Hilbert16.MixedLayers

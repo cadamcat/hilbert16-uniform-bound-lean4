@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.ResponseGrowth
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputFamily
 /-! # Growth on the retained part of a planned response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -105,44 +95,5 @@ theorem exists_retainedInputFamily_growth_with_evaluation
     exact bounds.background_raw_side i sign j α l hl word hw z
       (own i sign j .fringe hz) (window i z.re hr)
       (PacketTest.backgroundDemandAt_mono (own i) demand)
-
-/-- Retarget a controlled family and its raw label growth.
-Source: `03-separation.tex:91–112`, `04-calculus.tex:46–77,288–310`. -/
-theorem exists_retainedInputFamily_growth
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {R S : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b S ι) (Ev : ∀ i, PacketEvaluation C (A.test i))
-    (refines : R.Refines S) :
-    ∃ (B : ControlledPacketTests F b R ι) (E : ∀ i, PacketEvaluation C (B.test i)),
-      B.test = (fun i => retainedInputTest (A.test i) refines) ∧ B.threshold = A.threshold ∧
-      (∀ i, (E i).lift = (Ev i).lift) ∧
-      ∀ L K, PacketLabelGrowth A Ev L K → PacketLabelGrowth B E L K := by
-  obtain ⟨B, E, tests, threshold, lifts, _, growth⟩ :=
-    exists_retainedInputFamily_growth_with_evaluation A Ev refines
-  exact ⟨B, E, tests, threshold, lifts, growth⟩
-
-/-- Serve the public request on the retained part of its actual response.
-The shorter prescribed backstep cuts the rooms on the left. The label
-estimates keep the same jets, scale, threshold and the datum's constant.
-Source: `03-separation.tex:91–112`, `04-calculus.tex:46–77,288–310`. -/
-theorem plannedResponse_retarget_growth
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} (D : PacketData C)
-    (R : PacketRequest m n k b) {ι : Type} (A : ControlledPacketTests F b (D.plan R).working ι)
-    (cover : A.Covers (D.plan R).comparisons) (rooms : D.familyRooms R ι A)
-    (seed : ∀ i, PacketFlagEvaluation C (A.test i)) :
-    let O := D.planned_response R ι A cover rooms seed
-    ∃ (B : ControlledPacketTests F b R ι) (E : ∀ i, PacketEvaluation C (B.test i)),
-      B.test = (fun i => retainedInputTest (O.family.test i) (D.plan R).refines) ∧
-      B.threshold = O.family.threshold ∧
-      (∀ i, (E i).lift = (O.evaluation i).lift) ∧
-      ∀ L, L.Refines R → PacketLabelGrowth B E L (D.uniform_forward_anchors.growthBound L) := by
-  let O := D.planned_response R ι A cover rooms seed
-  obtain ⟨B, E, tests, threshold, lifts, growth⟩ :=
-    exists_retainedInputFamily_growth O.family O.evaluation (D.plan R).refines
-  exact ⟨B, E, tests, threshold, lifts, fun L hL =>
-    growth L _ (plannedResponse_growth_of_refines D R A cover rooms seed L hL)⟩
-
-#print axioms plannedResponse_retarget_growth
 
 end Hilbert16.OneRateLayers

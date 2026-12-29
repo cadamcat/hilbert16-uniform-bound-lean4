@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
+import Hilbert16.ScalarSubdivision.DefinableRational
 /-! # Open far and comparable radius cuts in physical scalar charts -/
 
 noncomputable section
@@ -171,10 +165,5 @@ theorem comparableRadiusRegion_ratio (P : ScalarIdentityPiece A) (s : PhysicalRa
   rw [← one_div]
   apply (div_lt_div_iff₀ h2H hs).mpr
   nlinarith [hx.2.1]
-
-#print axioms farRadiusRegion_definable
-#print axioms farRadiusRegion_fiber_open
-#print axioms radiusRegions_cover
-#print axioms comparableRadiusRegion_ratio
 
 end Hilbert16.ScalarSubdivision

@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.FarLeadingFactors
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
 import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
+import Hilbert16.ScalarSubdivision.FarLeadingFactors
 import Hilbert16.ScalarSubdivision.TranslatedPoleProducts
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact normalized rational fields from numerator and pole factors -/
 
 noncomputable section
@@ -60,8 +49,5 @@ theorem poleBand_rational_leading_factorization {a : ℕ}
   have h := poleBandDenominator_extracted F j i v hv large
     (show (u : ℂ) ≠ 0 by exact_mod_cast hu) hp
   exact (Polynomial.eval₂_at_apply Complex.ofRealHom u).symm.trans h
-
-#print axioms rational_leading_pole_factorization
-#print axioms poleBand_rational_leading_factorization
 
 end Hilbert16.ScalarSubdivision

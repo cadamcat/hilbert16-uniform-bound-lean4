@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffineAnswers
-import Hilbert16.CleanRoom.AffineCoherence
-import Hilbert16.CleanRoom.AffineListed
-import Hilbert16.CleanRoom.AffineServed
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineJoint
-import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineLaw
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineAnswers
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineControls
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineMeasured
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledAffineWindowService
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredRecord
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListedOn
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAffineFrame
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Data
-import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
+import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineJoint
 /-! # Scheduled records under an affine ordinary change -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
@@ -83,8 +50,5 @@ theorem ScheduledMeasuredRecord.affine (record : ScheduledMeasuredRecord C X) :
     fun e => preimage_mono (room e), law, law.recuts, fun e => ?_⟩
   obtain ⟨D, receipts⟩ := data e
   exact ⟨_, affineDatumReceipt_actual (c := c) L D receipts⟩
-
-#print axioms ScheduledPreparedFiniteListLaw.affine
-#print axioms ScheduledMeasuredRecord.affine
 
 end Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft

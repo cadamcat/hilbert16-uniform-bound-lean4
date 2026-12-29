@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LeftSlackDependent
 import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LeftSlackRules
-import Hilbert16.CleanRoom.Calculus.LeftSlackSums
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.LeftSlackDependent
+import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
 /-! # Two families on the same free paths, at the same time
 
 Two controlled families whose members have the same free logarithms have the same logarithms at the free nodes. On the
@@ -22,7 +15,6 @@ Then every logarithm, speed, gap and speed gap of the second family is read so, 
 and gaps.
 Source: `02-flags.tex:17–71,288–336,389–404`; `04-calculus.tex:34–77,223–241,663–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LeftSlack
@@ -535,13 +527,5 @@ theorem far_reads (shape : BlockShape F) (same : ∀ i, (A'.test i).path.freeLog
     linarith [le_abs_self d.2, scaled.trans rate]
 
 end Step
-
-#print axioms clock_le_of_gaps
-#print axioms gap_of_consecutive
-#print axioms dependent_le_leading
-#print axioms tower_step
-#print axioms step_reads
-#print axioms consecutive_reads
-#print axioms far_reads
 
 end Hilbert16.CleanRoom.LeftSlack

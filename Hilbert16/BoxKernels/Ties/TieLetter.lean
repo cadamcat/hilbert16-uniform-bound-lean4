@@ -1,20 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
 import Hilbert16.BoxKernels.Ties.TieSys
-import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LitGraph
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LitSystem
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.ShortDom
 /-!
 # Letter expression data over a general letter base
 
@@ -285,7 +269,5 @@ def tgData : LetterExprData L where
 
 /-- The terminal letter system of the letter. -/
 def tgSystem : TerminalLetterSystem L := (tgData L0 i j T nb na ι I).toSystem
-
-#print axioms tgSystem
 
 end Hilbert16.BoxKernels

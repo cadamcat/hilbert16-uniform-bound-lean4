@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
 import Hilbert16.ProjectionCount.ChartCriticalValues
-import Hilbert16.ProjectionCount.CountableCharts
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Jacobians of projections on regular levels
 
@@ -168,7 +164,3 @@ theorem regular_level_critical_values_null {r n : ℕ} {U : Set (Space (r + n))}
     ((C.combined_derivative_bijective_iff P q hq hFAt hPAt haugreg).mpr hchartBij)
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.bijective_equations_projection_iff
-#print axioms Hilbert16.ProjectionCount.ZeroLevelChart.combined_derivative_bijective_iff
-#print axioms Hilbert16.ProjectionCount.regular_level_critical_values_null

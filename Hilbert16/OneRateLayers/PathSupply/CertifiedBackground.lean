@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # Background fits of certified families
 
 Every member of a certified family is a selected state. Closed ordinary rooms
@@ -15,8 +6,6 @@ of the states inside the domains of the background coefficients give the
 background fit of the family.
 Source: 03-separation.tex:91–105; 04-calculus.tex:46–57,141–158.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -54,8 +43,5 @@ theorem backgroundLater_of_closedRooms {C : PacketCore Tag F n b}
   have room := rooms (S.history 0)
   rw [S.request 0] at room
   exact ((closure_mono later.1.2.2.2.2.2.2.2.2.2.2.2.2.1).trans room).trans (domains l sign _)
-
-#print axioms certifiedBackground_of_closedRooms
-#print axioms backgroundLater_of_closedRooms
 
 end Hilbert16.Blueprint

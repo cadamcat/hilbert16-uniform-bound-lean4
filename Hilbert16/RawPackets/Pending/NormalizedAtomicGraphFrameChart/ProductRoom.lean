@@ -1,12 +1,9 @@
 import Mathlib.Topology.Compactness.Compact
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ChartUniformScales
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LocalRecovery
 /-! # Product rooms for finitely many strict independent conditions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

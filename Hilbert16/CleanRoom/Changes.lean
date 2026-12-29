@@ -1,17 +1,5 @@
 import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
 import Hilbert16.CleanRoom.Leading
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Finite coordinate replacements
 
@@ -21,7 +9,6 @@ affine change if needed. The newly introduced variable is appended
 passively and moved in front of the consumed one before solving.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -72,25 +59,6 @@ def logUnit (c : ℝ) (a : Space n) : PacketFormula d n m k :=
   .analytic (logSupport a).card
     (fun t => Complex.exp (-((c : ℂ) + ∑ j, (a (logInputs a j) : ℂ) * t j))) Set.univ
     (fun j => .ordinary (logInputs a j))
-
-/-- Any ordered list of the same inputs gives the same operation. -/
-theorem logUnit_of_inputs (c : ℝ) (a : Space n) {s : ℕ} (f : Fin s ↪o Fin n)
-    (range : ∀ j, j ∈ Set.range f ↔ a j ≠ 0) :
-    (logUnit c a : PacketFormula d n m k) =
-      .analytic s (fun t => Complex.exp (-((c : ℂ) + ∑ j, (a (f j) : ℂ) * t j))) Set.univ
-        (fun j => .ordinary (f j)) := by
-  have image : Finset.univ.map f.toEmbedding = logSupport a := by
-    ext j
-    rw [mem_logSupport, ← range]
-    simp
-  have size : (logSupport a).card = s := by rw [← image, Finset.card_map, Finset.card_fin]
-  subst size
-  have same : f = logInputs a := by
-    refine Finset.orderEmbOfFin_unique' rfl fun j => ?_
-    rw [mem_logSupport, ← range]
-    exact ⟨j, rfl⟩
-  rw [same]
-  rfl
 
 def diff (f g : PacketFormula d n m k) : PacketFormula d n m k :=
   .add f (.mul (.const (-1)) g)
@@ -188,24 +156,6 @@ def promotion (d : ℕ) (b : Space n) (p : Promotion n m k)
     .diff (.ordinary (Fin.last n)) (.mul (.const (lateralSign p.sign)) (.base (Fin.last d)))
   [.absorb w.formula, .absorb eq, .solve b (0 : Space 1) (fun _ => Fin.last (d + 1))]
 
-/-- At the substitution the stored width is independent of every
-value inserted into the passive slot. This includes base expressions
-of the previous chart. Source: `05-elimination.tex:917–926`. -/
-theorem passive_width {T : Type} {F : FlagSignature m k} {b : Space (n + 1)}
-    (Y : Fin (d + 1) → RealPacketField T F (n + 1) b)
-    (r : Space 1) (values : ℕ → Space 1) (lim : Filter.Tendsto values Filter.atTop (nhds r))
-    (ok : ((Move.passive b r values lim).calculate Y).isSome)
-    (x : Space ((n + 1) + k)) (u v : Space 1) (i : Fin (d + 1))
-    (hu : passiveInputInsert (n + 1) 1 k x u ∈
-      ((Move.passive b r values lim).slots Y ok i).core.realDomain)
-    (hv : passiveInputInsert (n + 1) 1 k x v ∈
-      ((Move.passive b r values lim).slots Y ok i).core.realDomain) :
-    ((Move.passive b r values lim).slots Y ok i).value (passiveInputInsert (n + 1) 1 k x u) =
-      ((Move.passive b r values lim).slots Y ok i).value (passiveInputInsert (n + 1) 1 k x v) := by
-  let M := Move.passive b r values lim
-  rw [(M.actual Y ok i hu).2, (M.actual Y ok i hv).2]
-  simp [M, Move.input]
-
 /-- Adjoin a whole independent unknown block, form the finite
 positive slots used by its equations, and solve the square system
 once. Intermediate scalar stores can use all earlier operands.
@@ -215,19 +165,6 @@ def system {q s : ℕ} (d : ℕ) (b : Space n) (root : Space q)
     (fs : ∀ j : Fin s, PacketFormula (d+j.val+1) (n+q) m k)
     (idx : Fin q → Fin (d+s+1)) : List Instruction :=
   .passive root :: ((List.ofFn fun j => Instruction.absorb (fs j)) ++ [.solve b root idx])
-
-theorem system_one_solve {q s : ℕ} (d : ℕ) (b : Space n) (root : Space q)
-    (fs : ∀ j : Fin s, PacketFormula (d+j.val+1) (n+q) m k)
-    (idx : Fin q → Fin (d+s+1)) :
-    (system d b root fs idx).getLast? = some (.solve b root idx) := by
-  have last (a : Instruction) (xs : List Instruction) :
-      (a :: (xs ++ [.solve b root idx])).getLast? = some (.solve b root idx) := by
-    induction xs generalizing a with
-    | nil => rfl
-    | cons x xs ih => exact ih x
-  exact last (.passive root) (List.ofFn fun j => Instruction.absorb (fs j))
-
-#print axioms system_one_solve
 
 end Replacement
 
@@ -268,8 +205,5 @@ def Change.instructions : Change m k → List Instruction
   | .thickness b u r => Replacement.thickness b u r
   | .promotion d b p v => Replacement.promotion d b p v
   | .restrict n => [.restrict n]
-
-#print axioms Replacement.passive_width
-#print axioms Change.instructions
 
 end Hilbert16.CleanRoom

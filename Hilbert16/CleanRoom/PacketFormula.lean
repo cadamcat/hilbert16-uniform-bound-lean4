@@ -1,27 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FormulaState
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketRestrictionComposition
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Evaluation of a finite formula from the slots of its stage -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,10 +49,6 @@ end Calculation
 
 namespace PacketFormula
 
-open Classical in
-def collect {α : Type*} (terms : Fin s → Option α) : Option (Fin s → α) :=
-  if h : ∀ i, (terms i).isSome then some (fun i => (terms i).get (h i)) else none
-
 variable (Y : Fin (d + 1) → RealPacketField Tag F n b) (A : PacketRegimeWitness (Y 0).core)
 
 def value (f : PacketFormula (d + 1) n m k) : Space (n + k) → ℝ :=
@@ -117,16 +93,6 @@ private def operation (S : CurrentState Tag F b d) (v : Space (n + k) → ℝ)
   if ready : ∃ K, Calculation.Done S.cores S.regime v spec K then
     some (S.append ready.choose ready.choose_spec)
   else none
-
-/-- Reading a successful operation from the retained product gives the field chosen by the calculation. -/
-theorem operation_result (S : CurrentState Tag F b d) (v : Space (n + k) → ℝ)
-    (spec : PacketCore Tag F n b → Prop) :
-    (operation S v spec).map (CurrentState.Execution.result S) = Calculation.run S.cores S.regime v spec := by
-  by_cases ready : ∃ K, Calculation.Done S.cores S.regime v spec K
-  · rw [operation, Calculation.run, dite_eq_left ready, dite_eq_left ready]
-    exact congrArg some (CurrentState.append_result _ _ _)
-  · rw [operation, Calculation.run, dite_eq_right ready, dite_eq_right ready]
-    rfl
 
 /-- Interpret the nodes from the leaves upwards on the retained product of the preceding
 calculation. A later operand reads every earlier result on the current room.
@@ -246,12 +212,6 @@ theorem interpret_restriction (compat : Compatible (Y 0).core (fun i => (Y i).co
       interpretOn_completed Y f (fun i hi => base ⟨i, hi⟩) computed
     rw [read]
     exact Hilbert16.EliminationCharts.packetRestriction_comp before.context done.1
-
-#print axioms interpretOn_completed
-#print axioms operation_result
-#print axioms interpret_restriction
-
-#print axioms interpret
 
 end PacketFormula
 

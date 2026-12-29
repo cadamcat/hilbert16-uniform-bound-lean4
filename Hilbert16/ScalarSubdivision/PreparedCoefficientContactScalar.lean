@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.CoefficientContactFields
 import Hilbert16.ScalarSubdivision.CoefficientMonomialIdentity
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.ContactBins
-import Hilbert16.ScalarSubdivision.ContactCharts
 import Hilbert16.ScalarSubdivision.PreparedCoefficientContactInput
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedClock
 /-! # Exact coefficient monomials in physical contact-clock charts -/
 
 noncomputable section
@@ -61,7 +46,5 @@ theorem preparedCoefficientContact_scalar_identity (R : ScaledRationalScalarData
         u ^ statePower * (coefficientRationalFunction E (scaledCoefficientCorrectionData M q r)
           (complexify (preparedCoefficientCorrectionInput R Q r p (baseline p + θ) u))).re := by ring
     _ = _ := by rw [contact_power_identity ht hθ]; ring
-
-#print axioms preparedCoefficientContact_scalar_identity
 
 end Hilbert16.ScalarSubdivision

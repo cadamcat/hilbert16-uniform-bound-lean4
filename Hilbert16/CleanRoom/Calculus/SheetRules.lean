@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 /-! # The rule of the recorded sheets
 
 In the first band a recorded sheet carries the real determination of the chart and names no path. In a later
@@ -18,7 +10,6 @@ the path at one time. In every band the logarithms of the chart at the root lie 
 marks, the free paths and the side power of a family with sheets on whole rays are those of the chart.
 Source: `02-flags.tex:288–336,581–634`; `03-separation.tex:36–54,114–147`; `04-calculus.tex:95–109,223–241,889–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -124,8 +115,5 @@ theorem pathRule_of_test {S : RealSquarePacketSystem P} {old : (ℂ → Fin k �
         nearPath_self fun l => by simp only [PacketTest.input, Fin.append_right]⟩
   exact (continuousAt_id.prodMk continuous).eventually (p := fun v => pathRule S old tag weight power sign band
     (pathMark old S.context.firstBand T.path.freeLog sign band) v.1 v.2) (pathRule_eventually here)
-
-#print axioms pathRule_eventually
-#print axioms pathRule_of_test
 
 end Hilbert16.CleanRoom

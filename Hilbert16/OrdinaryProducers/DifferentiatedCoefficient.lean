@@ -1,20 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.OwningSupportBridge
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ArrayDerivation
-import Hilbert16.Retest.DerivativeSupport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Exponent-zero coefficient of a differentiated packet
 
@@ -180,28 +167,5 @@ theorem coefficientSlotDerivative_real_ordinary
     simp [ambientJet]
   rw [hambient]
   exact Complex.ofRealCLM_apply _
-
-/-- The derivative packet's exponent-zero coefficient is the germ of the
-prescribed ordinary jet of the original limit. Positivity is the frozen
-packet hypothesis; it keeps the source support nonnegative.
-Source: 04-calculus.tex:387–400; 05-elimination.tex:710–724. -/
-theorem differentiated_limit_zero_coefficient
-    (P : RealPacketField Tag F n b) (limit : OrdinaryPacketLimit P)
-    (positive : P.Positive) (S : OwningDerivativeSymbols P.core) (i : Fin n)
-    (I : IndependentDerivativePacket P.core S (Fin.castAdd k i, false))
-    (sign : Bool) :
-    (I.core.tree.array sign).coeff 0 =
-      realCoefficientGerm (ambientJet [i] limit.value)
-        (Hilbert16.EliminationCharts.analyticAt_ambientJet limit.analytic_at [i]) := by
-  rw [independentDerivative_zero_coefficient positive S _ I sign,
-    limit.zero_coefficient sign]
-  exact coefficientSlotDerivative_real_ordinary limit.value limit.analytic_at i
-
-#print axioms complexOrdinaryConst
-#print axioms exponentWeightArray_eq_eulerHom
-#print axioms differentiatedArraySeries_coeff_zero
-#print axioms independentDerivative_zero_coefficient
-#print axioms coefficientSlotDerivative_real_ordinary
-#print axioms differentiated_limit_zero_coefficient
 
 end Hilbert16.OrdinaryProducers

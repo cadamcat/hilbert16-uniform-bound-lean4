@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.ScheduledGapCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledJetGap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeOrder
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.RawLogarithms
 /-! # Restriction to earlier fringes
 
 The gap induction at level p can use a pointwise restriction of
@@ -26,7 +11,6 @@ so no negative child at p or later occurs under that restriction.
 Source: `02-flags.tex:581–630`, `03-separation.tex:115–172`,
 `04-calculus.tex:494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -73,8 +57,5 @@ theorem earlierGaps (gaps : ZeroPrefixGapsOn R O (earlierFringes O p lead))
   intro i s j before z hit target late
   exact read w hw i s j z hit target
     ⟨late, fun t l other => lt_of_le_of_lt (fringe_order (T := O.family.test i) hit other) before⟩
-
-#print axioms fringe_order
-#print axioms earlierGaps
 
 end Hilbert16.CleanRoom.Route

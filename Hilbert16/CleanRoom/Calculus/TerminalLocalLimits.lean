@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
 import Hilbert16.CleanRoom.Calculus.TerminalLocalLateral
 import Hilbert16.CleanRoom.Calculus.TerminalShortBarrier
-import Hilbert16.CleanRoom.Calculus.TerminalShortWindows
-import Hilbert16.Separation.Pending.WindowBarrierBound
 /-! # Terminal limits from ordinary windows chosen for the accuracy -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -196,8 +183,5 @@ theorem terminalLocal_window_limits (A : ControlledTerminalFamily V p ell a last
     exact half_lt_self ε0
   have values := terminalLocal_value_lt A B (A.coefficient true t) r0 r1 δ0 δp η0 η0 up down z inside column flat small
   exact eventually_atTop.mp (by simpa only [dist_eq_norm] using values)
-
-#print axioms terminalLocal_real_limit
-#print axioms terminalLocal_window_limits
 
 end Hilbert16.Separation

@@ -1,6 +1,5 @@
 import Mathlib.Data.Fintype.EquivFin
 import Hilbert16.Preparation.CellFibers
-import Hilbert16.Preparation.Statements
 /-!
 # Uniformly finite families of fiber cells
 

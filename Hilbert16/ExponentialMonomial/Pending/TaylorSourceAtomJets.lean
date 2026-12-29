@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
-import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
-import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaScope
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.CurrentMonomial
 import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.MonomialFormula
+import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
+import Hilbert16.ExponentialMonomial.TaylorSourceGerms
 /-! # Source valuation jets retain their original evaluated atom jets -/
 
 noncomputable section

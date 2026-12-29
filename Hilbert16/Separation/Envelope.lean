@@ -1,5 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Hilbert16.Separation.Cauchy
 /-!
@@ -110,5 +109,3 @@ theorem exists_areaCauchyTransform_strip_bound :
     _ = C₀ * (1 + (hi - lo)) * M * Real.exp (-ub) := by ring
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_areaCauchyTransform_strip_bound

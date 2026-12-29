@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
-import Hilbert16.CleanRoom.Calculus.ResponseBackstep
 import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
 /-! # Numerical readiness of the actual narrowed response -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -83,9 +73,5 @@ theorem _root_.Hilbert16.Blueprint.NumericalSourceLossBounds.imp_cut
   later_join_normalization_loss s j hs r hr band word hw z hz hready :=
     loss.later_join_normalization_loss s j hs r hr band word hw z hz (imp _ _ hready)
   join_factor_loss s j hs z hz hr := loss.join_factor_loss s j hs z hz (imp _ _ hr)
-
-#print axioms FlagPacketResponse.at_rate_thresholds
-#print axioms numericalSourceLosses_of_rate_family
-#print axioms NumericalSourceLossBounds.imp_cut
 
 end Hilbert16.CleanRoom

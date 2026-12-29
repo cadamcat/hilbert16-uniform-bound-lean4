@@ -1,22 +1,9 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCoefficientData
-import Hilbert16.MixedLayers.FastInverseSlopeDisk
-import Hilbert16.MixedLayers.FastInverseSlopeNormal
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.FastEndpointDataOfNormal
 import Hilbert16.MixedLayers.Rooms
 import Hilbert16.MixedLayers.Weighted.Pending.FastEndpointDisk
-import Hilbert16.MixedLayers.Weighted.Pending.InverseSlopeDiskGevrey
 import Hilbert16.MixedLayers.Weighted.Pending.InverseSlopeDiskNormal
+import Hilbert16.MixedLayers.Pending.FastEndpointDataOfNormal
+import Hilbert16.MixedLayers.Weighted.Pending.InverseSlopeDiskGevrey
 /-!
 # Gevrey-1 bounds of the endpoint inverse-slope coefficients
 -/

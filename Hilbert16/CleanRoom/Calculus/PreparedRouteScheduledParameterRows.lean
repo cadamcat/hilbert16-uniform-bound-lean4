@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledActiveSquare
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayExternal
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Separating the exogenous input in the active square -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -141,13 +132,5 @@ theorem unit : ‖X.vary‖ ≤ 1 := by
   exact norm_nonneg _
 
 end ScheduledParameterRows
-
-#print axioms ScheduledParameterRows.cardinal
-#print axioms ScheduledParameterRows.exists_rows
-#print axioms ScheduledParameterRows.read
-#print axioms ScheduledParameterRows.parameter
-#print axioms ScheduledParameterRows.frozen
-#print axioms ScheduledParameterRows.restore
-#print axioms ScheduledParameterRows.unit
 
 end Hilbert16.CleanRoom.Route

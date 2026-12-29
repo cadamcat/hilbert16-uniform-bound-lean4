@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioFiniteInner.ClockAnalytic
 /-! # Triangular derivatives of the full logarithmic cut equations
 
@@ -7,7 +6,6 @@ the reanchored action endpoint remain independent ambient coordinates.
 Source: 10-terminal.tex:890–945; 11-counting.tex:724–778.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Hilbert16.Blueprint

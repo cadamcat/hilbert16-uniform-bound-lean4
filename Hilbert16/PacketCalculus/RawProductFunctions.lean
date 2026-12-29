@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.RawPrefixFibers
 import Hilbert16.PacketCalculus.RawProductTree
+import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 /-!
 # Actual finite raw product coefficients
 
@@ -120,16 +114,6 @@ def rawProductRepresentativeAt (A B : RawCoefficientFamily Tag m n k b) (sign : 
     right_lift := fun p => (right p).same_lift }
   exact ⟨R, (R.mem_domain x).mpr (fun p => ⟨(left p).contains, (right p).contains⟩), rfl⟩
 
-theorem rawProductRepresentativeAt_value (A B : RawCoefficientFamily Tag m n k b)
-    (sign : Bool) (d : Fin (m + 1)) (μ : Space d.val) (lift : Tag)
-    (x : ComplexSpace (n + k))
-    (left : ∀ p : RawProductIndex A B sign d μ,
-      RepresentativeAt (A.raw sign ⟨d, p.val.1⟩) lift x)
-    (right : ∀ p : RawProductIndex A B sign d μ,
-      RepresentativeAt (B.raw sign ⟨d, p.val.2⟩) lift x) :
-    (rawProductRepresentativeAt A B sign d μ lift x left right).value =
-      ∑ p : RawProductIndex A B sign d μ, (left p).value * (right p).value := rfl
-
 /-- Independence from discarded coordinates is preserved on the actual
 finite intersection of original rooms. -/
 theorem liftedRawProduct_independent (A B : RawCoefficientFamily Tag m n k b)
@@ -198,11 +182,3 @@ def rawProductEvaluation (A B : RawCoefficientFamily Tag m n k b) (sign : Bool)
       (hcR p w ⟨Set.mem_iInter.mp hw.1.2 p, hw.2⟩).1⟩
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.RawProductRepresentative.smooth
-#print axioms Hilbert16.PacketCalculus.RawProductRepresentative.overlap
-#print axioms Hilbert16.PacketCalculus.liftedRawProduct
-#print axioms Hilbert16.PacketCalculus.rawProductRepresentativeAt
-#print axioms Hilbert16.PacketCalculus.liftedRawProduct_independent
-#print axioms Hilbert16.PacketCalculus.liftedRawProduct_absent
-#print axioms Hilbert16.PacketCalculus.rawProductEvaluation

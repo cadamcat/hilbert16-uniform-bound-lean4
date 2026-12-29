@@ -8,7 +8,6 @@ of the inner part at a power `K₁` lies below the side of every geometry of pow
 logarithms there and a much smaller side weight.
 Source: `02-flags.tex:581–634`; `03-separation.tex:50–56`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -99,6 +98,3 @@ theorem re_power_term_le_base (f : ℂ) {K₁ K : ℝ} (hK₁ : 2 ≤ K₁) (hK�
   exact mul_le_mul_of_nonneg_left hcos (Real.exp_pos _).le
 
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.cos_sub_power_le_base
-#print axioms Hilbert16.CleanRoom.Cleanup.re_power_term_le_base

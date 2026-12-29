@@ -1,19 +1,7 @@
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.BandSourceDominance
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffCostLarge
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.FringeCosine
 import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.RoomSeparation
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Source dominance on chart rooms
 

@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.OwningSymbols.Pending.SourceLossCut
+import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Choosing source-loss cuts with the numerical tail of the original bounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -49,7 +41,5 @@ theorem sourceLossCut_with_numerical_tail (B : DifferentiatedPacketBounds A E)
       exact ⟨tail, names, fun _ _ base late => (RateThreshold.ready_append B.threshold tail).mpr ⟨base, late⟩⟩
   · obtain ⟨K, H, nonnegative, names, base, losses⟩ := Hilbert16.OwningSymbols.sourceLossCut_exists B ε positive
     exact ⟨K, H, nonnegative, names, base, losses, fun h => (numerical h).elim⟩
-
-#print axioms sourceLossCut_with_numerical_tail
 
 end Hilbert16.CleanRoom

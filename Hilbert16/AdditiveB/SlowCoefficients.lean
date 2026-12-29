@@ -1,21 +1,7 @@
 import Hilbert16.AdditiveB.FormalCoefficients
 import Hilbert16.AdditiveB.Pending.ResidualInfiniteOfFormal
 import Hilbert16.AdditiveB.Pending.ResidualRadialOfFormal
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Slow coefficients of the actual residual transformation and drift
 
@@ -65,7 +51,5 @@ theorem additive_b_slow_coefficients_proof :
   · exact le_of_eq hFρ.symm
   · exact le_of_eq hFo.symm
   · exact le_of_eq hFf.symm
-
-#print axioms additive_b_slow_coefficients_proof
 
 end Hilbert16.Blueprint.Packages

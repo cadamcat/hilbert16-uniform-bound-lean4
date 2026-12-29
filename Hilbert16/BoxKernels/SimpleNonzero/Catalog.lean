@@ -1,25 +1,12 @@
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame2
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 import Hilbert16.BoxKernels.SimpleNonzero.Additive.Family
-import Hilbert16.BoxKernels.SimpleNonzero.AdditiveRoom
-import Hilbert16.BoxKernels.SimpleNonzero.Form
 import Hilbert16.BoxKernels.SimpleNonzero.FormExists
 import Hilbert16.BoxKernels.SimpleNonzero.Ordinary.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Pending.NonzeroRoomLower
 import Hilbert16.BoxKernels.SimpleNonzero.Ranges
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Family
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.Preparation.Statements
+import Hilbert16.BoxKernels.SimpleNonzero.Pending.NonzeroRoomLower
 /-!
 # The split of a simple-root box with nonzero time exponent
 

@@ -1,26 +1,6 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
+import Hilbert16.MixedLayers.FastPreChartData
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -68,18 +48,6 @@ private theorem fastEarlyZero_add {lead : Fin m} {e f : Hilbert16.Retest.FlagExp
   intro l hl
   have h := congrFun (fastExponentCoordinates_add e f) l
   simpa only [Pi.add_apply, he l hl, hf l hl, zero_add] using h
-
-private theorem fastExponentCoordinates_neg (e : Hilbert16.Retest.FlagExponent m) :
-    exponentCoordinates m (-e) = -exponentCoordinates m e := by
-  have hsum : exponentCoordinates m e + exponentCoordinates m (-e) = 0 := by
-    rw [← fastExponentCoordinates_add]
-    simp [fastExponentCoordinates_zero]
-  exact (eq_neg_iff_add_eq_zero).2 (by simpa [add_comm] using hsum)
-
-private theorem fastEarlyZero_neg {lead : Fin m} {e : Hilbert16.Retest.FlagExponent m}
-    (he : fastEarlyZero lead e) : fastEarlyZero lead (-e) := by
-  intro l hl
-  simpa [he l hl] using congrFun (fastExponentCoordinates_neg e) l
 
 private noncomputable def fastEarlyProjection {R : Type*} [Zero R] (lead : Fin m)
     (a : Hilbert16.Retest.CoefficientArray m R) : Hilbert16.Retest.CoefficientArray m R := by

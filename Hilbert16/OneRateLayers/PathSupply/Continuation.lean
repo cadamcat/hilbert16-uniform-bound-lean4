@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Continuable finite states on a selected path
 
@@ -62,9 +59,5 @@ the class, to every later request. -/
 def ContinuationClosed (C : PacketCore Tag F n b) (G : PacketPathState C → Prop) : Prop :=
   ∀ s, G s → ∀ (R' : PacketRequest m n k b), LaterRequestExtension s.request R' →
     ∃ s', G s' ∧ PathContinuation s R' s'
-
-/-- A state lying in some class closed under continuation. -/
-def Continuable (C : PacketCore Tag F n b) (s : PacketPathState C) : Prop :=
-  ∃ G : PacketPathState C → Prop, ContinuationClosed C G ∧ G s
 
 end Hilbert16.OneRateLayers.PathSupply

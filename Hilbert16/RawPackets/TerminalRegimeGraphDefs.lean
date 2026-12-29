@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPacketCovers.AtomicCompiler
 import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
 /-! # Independent rooms and regimes of normalized terminal graphs
@@ -17,7 +12,6 @@ rather than imposing its graph ties on independent tests.
 Source: 10-terminal.tex:846–945,973–1029; 11-counting.tex:724–778,838–871.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers

@@ -1,12 +1,9 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 /-! # Reference rates with matched background jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -76,7 +73,5 @@ theorem referenceLogs_rates_eq_at_sample
         by_cases higher : i < j
         · rw [(children j higher).1, (children j higher).2]
         · simp only [F.triangular i j (le_of_not_gt higher), zero_mul]
-
-#print axioms referenceLogs_rates_eq_at_sample
 
 end Hilbert16.OneRateLayers

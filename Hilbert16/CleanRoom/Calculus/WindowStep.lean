@@ -1,12 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 /-! # Smooth windows on the line
 
 A smooth window is one on an interval and vanishes outside a larger one. Its first two derivatives are bounded by the
 powers of the width of the margin at which they are taken, with a constant independent of the window.
 Source: `02-flags.tex:581–634`; `03-separation.tex:278–290`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -142,7 +140,5 @@ theorem windowStep_jets (N : ℕ) : ∃ c : ℝ, 1 ≤ c ∧ ∀ {p p₂ q₂ q 
       · simpa using zero_le_one.trans one
 
 end Window
-
-#print axioms windowStep_jets
 
 end Hilbert16.CleanRoom

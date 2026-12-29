@@ -1,23 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
 import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
 import Hilbert16.CleanRoom.Calculus.PositiveFreeInterior
-import Hilbert16.CleanRoom.Calculus.PositiveJetsInterior
 import Hilbert16.CleanRoom.Calculus.PositiveLeadSequences
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
 /-! # The inside estimates from sequences of points
 
 The bounds, the limits and the free decay of the zero-prefix raws inside the contours of one response are uniform over
@@ -26,7 +13,6 @@ paths are ready at the levels `q` and whose leads from the cuts of the members a
 thresholds are common to the family, so a violating point at every level with lead at least `L` gives such a sequence;
 the estimates then hold at the lead `L`. Source: `03-separation.tex:1335–1427`; `04-calculus.tex:540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -90,10 +76,6 @@ theorem zeroPrefixJetLimitsInside_of_sequencesUsing {asked : PacketRequest m n k
   refine ⟨rateGapLevelThreshold m q₀, AngularAccuracyLead.choose fixed L, rateGapLevelThreshold_commonFar A q₀, ?_⟩
   intro i sign j z usable outside height target lead ready
   exact uniform (i, sign, j) z ⟨usable, outside, target, height⟩ ready (by simpa only [AngularAccuracyLead.value_choose] using lead)
-
-theorem zeroPrefixJetLimitsInside_of_sequences {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    {L : ℝ} (sequences : InsideLimitSequences asked O L) : ZeroPrefixJetLimitsInside asked O :=
-  zeroPrefixJetLimitsInside_of_sequencesUsing false sequences
 
 /-- The bounds inside the contours along sequences of points ready at the levels `q` with leads at least `L`. -/
 def InsideBoundSequences (asked : PacketRequest m n k b) (O : FlagPacketResponse A seed) (L : ℝ) : Prop :=
@@ -168,36 +150,6 @@ theorem zeroPrefixFreeDecayInside_of_sequencesUsing {asked : PacketRequest m n k
   intro i sign j hj z usable outside height target lead ready
   exact uniform (i, sign, j) z ⟨hj, usable, outside, target, height⟩ ready (by simpa only [AngularAccuracyLead.value_choose] using lead)
 
-theorem zeroPrefixFreeDecayInside_of_sequences {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    {L : ℝ} (sequences : InsideFreeSequences asked O L) : ZeroPrefixFreeDecayInside asked O :=
-  zeroPrefixFreeDecayInside_of_sequencesUsing false sequences
-
-#print axioms rateGapLevelThreshold_ready_mono
-#print axioms ready_append
-#print axioms zeroPrefixJetLimitsInside_of_sequences
-#print axioms zeroPrefixJetBoundsInside_of_sequences
-#print axioms zeroPrefixFreeDecayInside_of_sequences
-
-/-- Finitely many classes: a monotone property which holds eventually along each class of a sequence with one constant
-per class holds eventually along the whole sequence with one constant. -/
-theorem eventually_of_finite_classes {κ : Type} [Finite κ] (cls : ℕ → κ) (P : ℝ → ℕ → Prop)
-    (mono : ∀ K K' q, K ≤ K' → P K q → P K' q)
-    (each : ∀ c : κ, ∃ K : ℝ, ∀ᶠ q in atTop, cls q = c → P K q) :
-    ∃ K : ℝ, ∀ᶠ q in atTop, P K q := by
-  classical
-  cases nonempty_fintype κ
-  choose K hK using each
-  refine ⟨∑ c, |K c|, ?_⟩
-  have hall : ∀ᶠ q in atTop, ∀ c : κ, cls q = c → P (K c) q := by
-    rw [Filter.eventually_all]
-    exact hK
-  filter_upwards [hall] with q hq
-  apply mono (K (cls q)) _ q _ (hq (cls q) rfl)
-  exact (le_abs_self _).trans (Finset.single_le_sum (f := fun c => |K c|) (fun _ _ => abs_nonneg _)
-    (Finset.mem_univ (cls q)))
-
-#print axioms eventually_of_finite_classes
-
 /-- A property holds eventually along a sequence when every subsequence has a further subsequence along which it holds
 eventually. -/
 theorem eventually_of_further_subsequence (P : ℕ → Prop)
@@ -209,7 +161,5 @@ theorem eventually_of_further_subsequence (P : ℕ → Prop)
   obtain ⟨ψ, _, good⟩ := sub φ hφ
   obtain ⟨q, hq⟩ := good.exists
   exact bad (ψ q) hq
-
-#print axioms eventually_of_further_subsequence
 
 end Hilbert16.CleanRoom

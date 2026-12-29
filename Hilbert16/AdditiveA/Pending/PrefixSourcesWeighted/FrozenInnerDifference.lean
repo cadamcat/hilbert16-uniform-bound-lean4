@@ -1,11 +1,4 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.ChargeSeriesNorm
 import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.FrozenInnerFormalBound
-import Hilbert16.AdditiveA.Pending.PrefixColumnStructure.OptimalGevreySum
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Neighbouring frozen formal sums in the inner order -/
 
 noncomputable section

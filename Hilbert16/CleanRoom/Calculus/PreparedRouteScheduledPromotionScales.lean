@@ -1,34 +1,7 @@
 import Mathlib.Order.Preorder.Finite
-import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteBalancedFloor
-import Hilbert16.CleanRoom.Calculus.PreparedRouteGraphMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionRetest
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPromotionWeights
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.Leading
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # Current scale values at a retested promotion -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -94,23 +67,6 @@ theorem anchor_scale (D : RealPacketField T F n b) (Z : PacketRegimeWitness D.co
   rw [RealPacketField.scale, dite_eq_left (Z.admissible a)]
   exact (Z.flag_scale a i).symm
 
-/-- Before any insertion the physical anchor determines the full
-input scale tuple on the very same clock.
-Source: `05-elimination.tex:103–118,233–239,623–626`. -/
-theorem retainedScales_first {Tag : Type} {l d : ℕ} {c : Space l}
-    {Y : Fin (d + 1) → RealPacketField Tag F l c} {B : PacketRegimeWitness (Y 0).core}
-    {free : Fin k ↪o Fin k} {H : ScheduledPreparedChain source free Y B}
-    (Q : ScheduledPromotionReplay H.endpoint (packetOrdinaryFlag P.core A) w)
-    (hit : H.Through) (clock : Q.extension.subsequence = H.index ∘ Q.clock) :
-    Q.RetainedScales := by
-  intro a i
-  let t := Q.clock (Q.selected a)
-  have read := H.rootMap.current_scale _ (B.admissible t) i
-  have same : H.rootMap.oldNode i = i := H.rootMap.oldNode.strictMono.apply_eq
-  rw [same, hit t] at read
-  rw [clock]
-  exact read.trans (anchor_scale P A (H.index t) i)
-
 /-- Only the first fresh scale in the logarithmic chain can
 contribute a new term to the scalar exponent. -/
 def FirstDependent : Prop :=
@@ -162,11 +118,5 @@ theorem signed_monomial (old : R.RetainedScales) (dep : R.FirstDependent) :
   refine ⟨weights, zero, fun a => ?_, cases⟩
   rw [RealPacketField.monomial, R.scale_sum old dep, read, ← Real.exp_add, ← sub_eq_add_neg]
   exact R.signed (R.selected a)
-
-#print axioms inserted_free_scale
-#print axioms retainedScales_first
-#print axioms actualExponent_positive
-#print axioms scale_sum
-#print axioms signed_monomial
 
 end Hilbert16.CleanRoom.Route.ScheduledPromotionReplay

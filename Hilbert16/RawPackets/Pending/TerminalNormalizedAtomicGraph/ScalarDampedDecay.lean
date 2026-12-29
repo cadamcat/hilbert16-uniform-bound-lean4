@@ -1,7 +1,6 @@
 import Mathlib.Analysis.ODE.ExistUnique
 /-! # Scalar decay with a positive damping margin -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set

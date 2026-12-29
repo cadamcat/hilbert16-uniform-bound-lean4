@@ -1,7 +1,5 @@
 import Mathlib.Algebra.MvPolynomial.Rename
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.Statements
 /-!
 # Polynomial operations on definable functions
 

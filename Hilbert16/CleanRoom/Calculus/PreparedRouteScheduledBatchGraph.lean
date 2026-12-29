@@ -1,30 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFormation
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStoreBatch
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverse
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The transverse graph after finite storage -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -46,11 +24,6 @@ theorem transverse (h : ScheduledTransverse D w) : ScheduledTransverse S.history
   refine ⟨g, an, z, last, ?_, zero, slope⟩
   intro side
   exact (congrArg (fun tree => (tree.array side).coeff 0) (S.oldTrees w)).trans (coeff side)
-
-theorem inside {x : Space (D.n + D.k)} (hx : x ∈ (S.fields 0).core.realDomain) :
-    x ∈ D.field.core.realDomain := by
-  have := S.pull.admissible x hx
-  rwa [S.identity] at this
 
 theorem scale {x : Space (D.n + D.k)} (hx : x ∈ (S.fields 0).core.realDomain) :
     (S.fields 0).scale x = D.field.scale x := by
@@ -106,15 +79,5 @@ theorem equation (x : Space (G.result.n + G.result.k)) (hx : x ∈ G.result.fiel
   have adm := G.chart.admissible _ hx
   refine (S.oldValues w adm).symm.trans ((G.equation _ hx).trans ?_)
   exact congrArg (_ * ·) (S.monomial ν adm)
-
-#print axioms transverse
-#print axioms inside
-#print axioms scale
-#print axioms monomial
-#print axioms solve
-#print axioms composite_map
-#print axioms inputs
-#print axioms outputs
-#print axioms equation
 
 end Hilbert16.CleanRoom.Route.ScheduledBatch

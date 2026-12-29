@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.FlagAtlas
 import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.PacketDesign.ProductTree
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The unused zero child in a raw support tree
 
 When every exponent of the raw support has zero at a coordinate,
@@ -15,7 +9,6 @@ tree. The argument includes the presentation exponents, regardless
 of which terminal coefficients vanish.
 Source: `03-separation.tex:62–76`, `04-calculus.tex:245–268,1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -85,8 +78,5 @@ theorem supportTree_absent_child (A : PairedArray m n b)
     (by change 0 < j.val + 1; omega)).mp present
   refine (supportTree_prefix_present A S hS sign ⟨j.castSucc, a⟩ positive).mpr ⟨ν, support, fun l => ?_⟩ absent
   simpa only [PacketLabel.child, Fin.snoc_castSucc, Fin.val_castSucc] using agrees l.castSucc
-
-#print axioms supportTree_unused_zero_child
-#print axioms supportTree_absent_child
 
 end Hilbert16.OneRateLayers

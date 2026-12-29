@@ -1,20 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.EnteringPreparedTargets
 import Hilbert16.CleanRoom.Calculus.EnteringWindowCorrection
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Exact two-column trials from prepared target strips
 
 The trial at the complex point comes with enough real jets to
@@ -24,7 +13,6 @@ Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:101–127,663–709,839–869,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -85,7 +73,5 @@ theorem ReferenceTrials.PreparedWindowTrialData.exists_paired_frame {span step :
     exact Y₀.slow
   · intro i t past
     exact Y₀.real_room i t ((atLead i).trans_lt past)
-
-#print axioms ReferenceTrials.PreparedWindowTrialData.exists_paired_frame
 
 end Hilbert16.CleanRoom

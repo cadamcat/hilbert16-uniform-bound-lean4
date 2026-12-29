@@ -1,43 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
-import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawReplyJets
-import Hilbert16.CleanRoom.Tools.JointLawResponseGeometryOrder
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreePath
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
-import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleFamily
-import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleTest
-import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
+import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvance
+import Hilbert16.CleanRoom.Tools.JointLawRetunedSampleFamily
+import Hilbert16.CleanRoom.Tools.JointLawContextLowerTaylor
+import Hilbert16.CleanRoom.Tools.JointLawResponseGeometryOrder
+import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
+import Hilbert16.CleanRoom.Tools.JointLawContextAngularCut
 /-! # An admitted native sample response at a shorter backstep -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -247,7 +218,5 @@ theorem admittedNativeReply_on_shorter_sample_cut (V : RoomComplexPathSupply C D
     have same := O.threshold.ready_iff_of_clockFree numerical.clockFree
       ((read i).2.2.1).symm u
     exact O.full_forward_ray i u ((inputCut i).symm ▸ after) (same.mp readyH) sign
-
-#print axioms admittedNativeReply_on_shorter_sample_cut
 
 end Hilbert16.CleanRoom.JointGrowth

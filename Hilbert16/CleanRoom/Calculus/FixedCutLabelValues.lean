@@ -1,30 +1,12 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CertifiedValueAt
 import Hilbert16.CleanRoom.Calculus.InnerPowerPlacement
 import Hilbert16.CleanRoom.Calculus.PositiveCertifiedInputs
-import Hilbert16.CleanRoom.Calculus.PositiveInsideFree
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveTwoPoint
-import Hilbert16.CleanRoom.Calculus.RecedingWindowLabelEstimate
-import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.ZeroLeafCofinalReach
-import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingDonorValues
 import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingLabelData
-import Hilbert16.CleanRoom.Tools.JointLawSelectedCofinalFamily
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.ZeroLeafWorkingDonorValues
+import Hilbert16.CleanRoom.Calculus.ReservedLabelEstimate
 /-! # A prescribed negative-label read past a fixed lead -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Cleanup
@@ -161,8 +143,5 @@ theorem labelValueDecayInnerPastPowerFrom_of_fixed_workingCut
   change U.upgrade.constant ≤ (ψ q : ℝ) at late
   have enough : U.upgrade.constant ≤ (ψ q : ℝ) + 1 := by linarith only [late]
   exact (not_lt_of_ge (bound.trans (mul_le_mul_of_nonneg_right enough (Real.exp_pos _).le))) (breach (ψ q))
-
-#print axioms WorkingLabelRead.value_decay_past_lead
-#print axioms labelValueDecayInnerPastPowerFrom_of_fixed_workingCut
 
 end Hilbert16.CleanRoom.Cleanup

@@ -1,15 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ChildPieceValues
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.PieceValues
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathValues
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.UpdatedNormalization
+import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.SamePathValues
 /-!
 # A later normalization on each old coupled piece
 

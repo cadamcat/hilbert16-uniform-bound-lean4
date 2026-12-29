@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.CompactStateVariation
 /-! # Compact regular baselines obtained after a uniform profile cut -/
 
@@ -43,7 +42,5 @@ theorem compact_profile_baseline_margin {n r : ℕ} {X : Type*}
   have hlim := hbound.closure_of_continuousOn hcont
   rw [isClosed_Ici.closure_eq] at hlim
   exact ⟨δ, hδ, hK₀.of_isClosed_subset isClosed_closure hclosure, hclosure, hlim⟩
-
-#print axioms compact_profile_baseline_margin
 
 end Hilbert16.ScalarSubdivision

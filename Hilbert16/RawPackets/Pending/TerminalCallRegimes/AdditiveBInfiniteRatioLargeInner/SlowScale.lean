@@ -1,7 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SourceKernel
 /-! # A fixed multiplicative scale for all slow amplitude budgets
 
@@ -11,7 +9,6 @@ The scale is chosen once from the independent source room.
 Source: 06-additive.tex:129–168; 10-terminal.tex:517–555,973–1029.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint

@@ -1,45 +1,18 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
+import Hilbert16.Blueprint.Elimination.Normalization.SamePacketFlag
+import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalCallFlagInput
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.PolynomialMapSamples
 import Hilbert16.LocalElimination.Source.CoordinateFieldMapSamples
-import Hilbert16.LocalElimination.Source.ScaledOrdinaryMapSamples
 import Hilbert16.PacketCalculus.Pending.PolynomialScaleLossTransport
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.AffineExponentialAtomMap
-import Hilbert16.RawPackets.Pending.BoundedCallAtomFrame
 import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.PolynomialRoom
-import Hilbert16.RawPackets.Pending.CoordinateAtomMap
+import Hilbert16.RawPackets.Pending.BoundedCallAtomFrame
 import Hilbert16.RawPackets.Pending.OrdinaryAnalyticAtomFrame
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # The atomic chart maps with their local sample transport -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -582,10 +555,5 @@ theorem ordinaryAnalyticAtom_map_with_samples {a n m extra : ℕ} {S : OpenSyste
   have h2 := hmap x hxd
   rw [h1, h2]
   rfl
-
-#print axioms coordinateAtom_map_with_samples
-#print axioms affineExponentialAtom_map_with_samples
-#print axioms boundedCallAtom_map_with_samples
-#print axioms ordinaryAnalyticAtom_map_with_samples
 
 end Hilbert16.RawPackets

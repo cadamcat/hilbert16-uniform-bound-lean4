@@ -1,11 +1,8 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Kernels
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
 noncomputable section
@@ -62,7 +59,5 @@ theorem regular_graph_recovery_proof {n k : ℕ} (G : RegularGraph n k)
         exact hzW
       have hyx : y = x := huniq y hy hyW
       simp [hyx]
-
-#print axioms Hilbert16.Blueprint.Packages.regular_graph_recovery_proof
 
 end Hilbert16.Blueprint.Packages

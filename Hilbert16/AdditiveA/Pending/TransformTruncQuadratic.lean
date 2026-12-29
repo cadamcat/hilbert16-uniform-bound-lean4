@@ -1,13 +1,6 @@
-import Hilbert16.AdditiveA.FormalGraph
-import Hilbert16.AdditiveA.FormalGraphGevrey
-import Hilbert16.AdditiveA.FormalTransform
 import Hilbert16.AdditiveA.FormalTransformGevrey
 import Hilbert16.AdditiveA.FormalTransformResidual
-import Hilbert16.AdditiveA.Pending.FormalTransformAnalytic
 import Hilbert16.AdditiveA.Pending.FormalTransformZero
-import Hilbert16.AdditiveA.Pending.SchwarzOrder
-import Hilbert16.AdditiveA.Pending.SumGeomDeriv
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The formal fiber truncation is the fiber coordinate up to `O (h u ^ 2)` -/
 
 noncomputable section

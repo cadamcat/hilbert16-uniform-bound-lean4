@@ -1,8 +1,6 @@
 import Mathlib.Analysis.Complex.HasPrimitives
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Continuity
 import Hilbert16.Separation.Green
-import Hilbert16.Separation.RectangleKernel
+import Hilbert16.Separation.Continuity
 /-!
 Holomorphy after subtracting the area Cauchy transform of an antiholomorphic
 source. Rectangle Green identities and continuity imply Morera's criterion,
@@ -160,5 +158,3 @@ theorem differentiableOn_sub_areaCauchyTransform {U : Set ℂ} (hU : IsOpen U)
   simpa only [rectangleBoundaryIntegral, smul_eq_mul] using hall z.re w.re z.im w.im hrect
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.differentiableOn_sub_areaCauchyTransform

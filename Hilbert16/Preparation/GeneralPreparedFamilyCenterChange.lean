@@ -1,11 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Hilbert16.Preparation.DerivativeDefinability
 import Hilbert16.Preparation.ArgumentCubeNeighborhoods
 import Hilbert16.Preparation.CenterDistance
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DerivativeDefinability
 import Hilbert16.Preparation.FinitePowerBounds
-import Hilbert16.Preparation.Statements
 /-!
 # Changing the center of a prepared family
 

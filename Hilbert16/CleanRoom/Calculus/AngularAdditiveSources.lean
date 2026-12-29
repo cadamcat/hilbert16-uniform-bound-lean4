@@ -1,35 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.Pending.PrefixSources
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.CutoffNodes
-import Hilbert16.AdditiveA.Pending.PrefixSourcesWeighted.SourceLosses
-import Hilbert16.AdditiveA.Pending.RawSourceLossEventOfModulus
-import Hilbert16.AdditiveA.PrefixBands
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAdditivePathRate
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
 /-! # The prescribed precision of additive cutoff sources
 
 The weighted labels contribute the fixed decompositions from the
@@ -38,7 +7,6 @@ raw bounds retain the common exponent, capped at one.
 Source: 06-additive.tex:1436–1587; 04-calculus.tex:455–489.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.AdditiveA
@@ -513,7 +481,5 @@ theorem additivePrefix_columnSources_atRate (hmodel : IsAdditiveModel model)
           exact Fin.elim0 ((build_src_not_prefix_count idx sign j α hα hp w hw dir) ▸ q)
       )
   }, rfl⟩
-
-#print axioms additivePrefix_columnSources_atRate
 
 end Hilbert16.AdditiveA

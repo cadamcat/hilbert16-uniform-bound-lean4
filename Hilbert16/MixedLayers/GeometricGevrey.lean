@@ -1,4 +1,3 @@
-import Hilbert16.MixedLayers.GeometricGevreyDefs
 import Hilbert16.MixedLayers.Pending.GeometricRealTail
 import Hilbert16.MixedLayers.Pending.GevreyCauchyCoefficient
 import Hilbert16.MixedLayers.Pending.GevreyCoefficientSummable
@@ -11,7 +10,6 @@ import Hilbert16.MixedLayers.Pending.GevreySumSplit
 import Hilbert16.MixedLayers.Pending.GevreyTaylorHasSum
 import Hilbert16.MixedLayers.Pending.GevreyTaylorRemainder
 import Hilbert16.MixedLayers.Pending.MassFiberWeighted
-import Hilbert16.MixedLayers.SmallActualDefs
 /-! # Uniform optimal truncation from geometric mass decay -/
 
 noncomputable section

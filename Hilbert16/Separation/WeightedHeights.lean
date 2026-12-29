@@ -1,17 +1,4 @@
 import Mathlib.Topology.Order.Compact
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.WeightedDefects
 /-!
 The source-height supremum in the weighted maximum estimate is finite
@@ -84,15 +71,6 @@ theorem bddAbove_weightedSourceHeights (B : CoupledProxyFamily G)
         _ = H * B.comparison * M := by ring
         _ ≤ max 0 (H * B.comparison * M) := le_max_right _ _
 
-/-- The inserted zero makes the actual finite source-height supremum
-nonnegative. -/
-theorem weightedSourceHeights_sSup_nonneg (B : CoupledProxyFamily G)
-    (ratios : CoupledSourceRatios G B) (i : ι) (left H c : ℝ)
-    (hH : 0 < H) (hc : 0 < c) :
-    0 ≤ sSup (weightedSourceHeights B i left H c) := by
-  apply le_csSup (bddAbove_weightedSourceHeights B ratios i left H c hH hc)
-  exact Or.inl (mem_singleton 0)
-
 /-- Each actual active source height lies below that finite supremum. -/
 theorem active_weightedSourceHeight_le_sSup (B : CoupledProxyFamily G)
     (ratios : CoupledSourceRatios G B) {i : ι} {sign : Bool}
@@ -161,68 +139,4 @@ theorem norm_gauged_proxy_source_le_weighted_height (B : CoupledProxyFamily G)
         (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hheight) (Real.exp_pos _).le)
         (Real.exp_pos _).le) G.commonBound_positive.le
 
-/-- The actual weighted defect has the spare-cost exponential bound at
-every source-ready point right of a left column in the forward window. Its
-common prefactor precedes H, and no change to the fixed left column is made. -/
-theorem norm_coupledWeightedSource_le_spare_cost (Q : CoupledQuantitativeControl G)
-    (S : CoupledSourceEnvelope G) (B : CoupledProxyFamily G)
-    (ratios : CoupledSourceRatios G B) {i : ι} {sign : Bool} {z : ℂ}
-    (left H D : ℝ) (hH : 0 < H)
-    (hz : z ∈ coupledDomain (B.narrowing i).geometry sign p) (hleft : left < z.re)
-    (hwleft : (A.test i).workingAnchor - R.backstep ≤ left)
-    (hbarrier : DifferentiableAt ℂ (B.barrier i) z)
-    (hready : S.far.threshold.Ready (A.test i).path z.re) :
-    ‖coupledWeightedSource B i left H D z‖ ≤
-      ((G.sourceCount : ℝ) * G.commonBound * S.amplitude) *
-        Real.exp (sSup (weightedSourceHeights B i left H G.sourcePrecision)) *
-          Real.exp (-D * (B.scale i p z).re) * Real.exp (-z.re) := by
-  let s := sSup (weightedSourceHeights B i left H G.sourcePrecision)
-  let termBound := G.commonBound * S.amplitude *
-    (Real.exp s * Real.exp (-D * (B.scale i p z).re) * Real.exp (-z.re))
-  have hterm (q : Fin (G.packet i sign).sourceCount) :
-      ‖coupledGauge B i H D z * ((G.packet i sign).source q).value z‖ ≤ termBound := by
-    by_cases hzero : ((G.packet i sign).source q).value z = 0
-    · rw [hzero, mul_zero, norm_zero]
-      exact mul_nonneg (mul_nonneg G.commonBound_positive.le S.amplitude_positive.le)
-        (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le) (Real.exp_pos _).le)
-    · have hspare := S.spare_cost i sign q z ((B.narrowing i).coupled_subset sign hz) hready hzero
-      have h := norm_gauged_proxy_source_le_weighted_height B ratios left H D
-        G.sourcePrecision hH G.sourcePrecision_positive le_rfl hz hleft hzero
-      calc
-        _ ≤ G.commonBound * (Real.exp s *
-            Real.exp (-(G.sourcePrecision / 2) * ((G.packet i sign).source q).cost z) *
-              Real.exp (-D * (B.scale i p z).re)) := h
-        _ ≤ G.commonBound * (Real.exp s * (S.amplitude * Real.exp (-z.re)) *
-              Real.exp (-D * (B.scale i p z).re)) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hspare (Real.exp_pos _).le) (Real.exp_pos _).le)
-              G.commonBound_positive.le
-        _ = termBound := by dsimp only [termBound]; ring
-  have hdom : z ∈ B.domain i := ⟨sign, hz⟩
-  have hcut : z ∈ B.domain i ∩ {w : ℂ | left < w.re} := ⟨hdom, hleft⟩
-  rw [coupledWeightedSource, indicator_of_mem hcut]
-  change ‖pathDefect (coupledWeightedValue B i H D) z‖ ≤ _
-  rw [pathDefect_coupledWeightedValue_at B H D hdom (hwleft.trans_lt hleft) hbarrier,
-    pathDefect_proxyValue Q B hdom,
-    show pathDefect (fullCoupledValue G i) z =
-      ∑ q, ((G.packet i sign).source q).value z from
-        fullCoupledValue_exact_defect Q ((B.narrowing i).coupled_subset sign hz)
-          ⟨hwleft.trans hleft.le, B.far.packet_ready i z.re (B.ready i z hdom)⟩, Finset.mul_sum]
-  calc
-    _ ≤ ∑ q, ‖coupledGauge B i H D z * ((G.packet i sign).source q).value z‖ := norm_sum_le _ _
-    _ ≤ ∑ _q : Fin (G.packet i sign).sourceCount, termBound := Finset.sum_le_sum fun q _ => hterm q
-    _ = ((G.packet i sign).sourceCount : ℝ) * termBound := by simp
-    _ ≤ (G.sourceCount : ℝ) * termBound := mul_le_mul_of_nonneg_right
-      (by exact_mod_cast G.source_count i sign)
-      (mul_nonneg (mul_nonneg G.commonBound_positive.le S.amplitude_positive.le)
-        (mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le) (Real.exp_pos _).le))
-    _ = _ := by dsimp only [termBound, s]; ring
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.proxy_source_cost_positive
-#print axioms Hilbert16.Separation.bddAbove_weightedSourceHeights
-#print axioms Hilbert16.Separation.weightedSourceHeights_sSup_nonneg
-#print axioms Hilbert16.Separation.active_weightedSourceHeight_le_sSup
-#print axioms Hilbert16.Separation.norm_gauged_proxy_source_le_weighted_height
-#print axioms Hilbert16.Separation.norm_coupledWeightedSource_le_spare_cost

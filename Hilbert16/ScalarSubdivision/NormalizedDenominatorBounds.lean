@@ -1,6 +1,5 @@
 import Hilbert16.ScalarSubdivision.NormalizedRationalBoundsGoal
 import Hilbert16.ScalarSubdivision.PoleFreeDenominatorFactors
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
 import Hilbert16.ScalarSubdivision.RationalJetContinuity
 /-! # Uniform denominator coefficient bounds from a fixed pole-free disk -/
 
@@ -34,7 +33,5 @@ theorem exists_normalizedDenominator_coefficient_bound (q : ℕ) {ρ : ℝ} (hρ
     rw [← hcoeff, Complex.norm_real, Real.norm_eq_abs]
   rw [hcoord]
   exact (norm_le_pi_norm _ _).trans ((hK _ ⟨u, huBall, rfl⟩).trans (le_max_right _ _))
-
-#print axioms exists_normalizedDenominator_coefficient_bound
 
 end Hilbert16.ScalarSubdivision

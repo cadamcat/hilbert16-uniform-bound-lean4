@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledSideCharge
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
 import Hilbert16.CleanRoom.Calculus.ScheduledSideLog
-import Hilbert16.CleanRoom.Calculus.ScheduledSidePower
-import Hilbert16.CleanRoom.Calculus.ScheduledSideScale
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.Separation.GoodPhase
 /-! # The bound for the analytic divisor at the two side edges
 
 The error in the original equation and the unit correction of the
@@ -16,7 +7,6 @@ owning scale cost one unit each. The later scales are positive and
 each correction absorbs at most a factor of two.
 Source: `02-flags.tex:581–630`, `03-separation.tex:435–481,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -74,7 +64,5 @@ theorem SideScales.pay (sc : SideScales T p a S) (past : T.geometry.commonStart 
     (D.scale p z / Complex.exp ((G.sidePower : ℂ) * Complex.log (D.logarithm p z))).re) at approx
   unfold BandDetermination.scale at *
   linarith [(abs_le.mp (sub p le_rfl)).2]
-
-#print axioms SideScales.pay
 
 end Hilbert16.CleanRoom.Route

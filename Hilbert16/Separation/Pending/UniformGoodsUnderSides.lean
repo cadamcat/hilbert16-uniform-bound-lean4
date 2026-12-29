@@ -1,12 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.FamilyCoupling
 import Hilbert16.Separation.Pending.UniformSideRateCos
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The good contour of each of two families lies below the other's side
 

@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedScaledMonomialBounds
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
-import Hilbert16.ScalarSubdivision.TimeContactSelection
 /-! # Complete contact coverage for normalized prepared scalar profiles -/
 
 noncomputable section
@@ -64,7 +50,5 @@ theorem preparedScaledContactSubdivision {C : Set (Space (a + 1))}
     rw [abs_mul, abs_of_pos hpos]
     exact hs.2.2 x hx j hj
   · exact Or.inr hc
-
-#print axioms preparedScaledContactSubdivision
 
 end Hilbert16.ScalarSubdivision

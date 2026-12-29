@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.PacketCalculus.TriangularAnalytic
 import Hilbert16.RootTargets.RootGeometry
-import Hilbert16.RootTargets.RootPacket
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.LateralGluing
+import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Separation.Pending.FirstBandLogAnalytic
-import Hilbert16.Separation.RateDefects
+import Hilbert16.Separation.DefectCorrection
 import Hilbert16.Separation.TerminalBarrier
 /-!
 At the first band the actual retained rates are holomorphic on the coupled

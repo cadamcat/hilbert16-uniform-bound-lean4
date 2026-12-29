@@ -1,37 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ColumnPoints
 import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.OpenTailRequestedFloor
-import Hilbert16.OwningSymbols.Pending.TailRequestedFloor
 import Hilbert16.OwningSymbols.Pending.TailRequestedItemFits
+import Hilbert16.OwningSymbols.Pending.OpenTailRequestedFloor
 import Hilbert16.OwningSymbols.Pending.TailRequestedMono
 import Hilbert16.OwningSymbols.Pending.TailRequestedShape
-import Hilbert16.OwningSymbols.Tails
 import Hilbert16.PacketCalculus.TailWindow
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The zero tail
 
@@ -486,15 +460,5 @@ theorem zeroTailCoreOf_array (C : PacketCore Tag F n b) (D : PacketData C)
 theorem zeroTailCoreOf_keepsOrders (C : PacketCore Tag F n b) (D : PacketData C)
     (p : Fin m) (π : Space p.val) : (zeroTailCoreOf C D p π).KeepsOrders :=
   fun _ _ => ⟨rfl, rfl⟩
-
-/-- The zero function is a tail under every prefix, with the zero tree (the array
-vanishes; the children are as for any constant).
-Source: 03-separation.tex:62–76,238–253; 04-calculus.tex:101–127. -/
-theorem tailZero_exists (C : PacketCore Tag F n b) (D : PacketData C) (p : Fin m)
-    (π : Space p.val) :
-    ∃ T : PacketTailCore C D p π (fun _ => liftedConstant Tag (n + k) 0),
-      T.atlas.tree.array = 0 ∧ T.KeepsOrders := by
-  exact ⟨zeroTailCoreOf C D p π, zeroTailCoreOf_array C D p π,
-    zeroTailCoreOf_keepsOrders C D p π⟩
 
 end Hilbert16.OwningSymbols

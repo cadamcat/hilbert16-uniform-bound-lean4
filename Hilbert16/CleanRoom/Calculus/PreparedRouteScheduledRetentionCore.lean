@@ -1,26 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Retaining the names and positions of a prepared calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -111,34 +94,6 @@ structure SameStage (sub : ℕ → ℕ) (compare : Fin (E.d + 1) → Prop := p.a
       dist (D.field.freeInput x) (D.field.freeInput (D.anchors.point a)) < ε → p.AtPoint x
   arrays : ∀ i, compare i
 
-/-- A completed same-stage retest reads every selected scalar value on
-the actual retained reference tail. -/
-theorem SameStage.anchor_values {sub : ℕ → ℕ} {compare : Fin (E.d + 1) → Prop}
-    (same : p.SameStage sub compare) :
-    ∀ᶠ a in atTop, ∀ i,
-      (D.slots (p.slot i)).value (D.anchors.point a) = (E.slots i).value (E.anchors.point (sub a)) := by
-  obtain ⟨r, positive, rooms⟩ := same.common
-  have converge : Tendsto (fun a => D.field.ordinaryInput (D.anchors.point a)) atTop (𝓝 D.b) :=
-    D.anchors.ordinary_converges
-  have near : ∀ᶠ a in atTop, dist (D.field.ordinaryInput (D.anchors.point a)) D.b < r :=
-    converge.eventually (Metric.ball_mem_nhds D.b positive)
-  filter_upwards [same.anchors, rooms, near] with a anchors room close
-  obtain ⟨ε, positive, reads⟩ := room
-  have on := reads (D.anchors.point a) close (by simpa only [dist_self] using positive)
-  intro i
-  exact (on.value i).trans (congrArg (E.slots i).value anchors)
-
-/-- The signed arrays carry formal vanishing to the corresponding slot
-in the refined calculation. Source: `04-calculus.tex:1090–1117,1133–1135`. -/
-theorem zero_on_slot (i : Fin (E.d + 1)) (same : p.arrays i)
-    (zero : (E.slots i).core.tree.array.IsZero) :
-    (D.slots (p.slot i)).core.tree.array.IsZero := by
-  intro sign ν
-  by_cases kept : ν ∈ range (raiseExponent p.node)
-  · obtain ⟨μ, rfl⟩ := kept
-    exact (same.1 sign μ).trans (by rw [zero sign μ, map_zero])
-  · exact same.2 sign ν kept
-
 /-- Passive inserted ordinary parameters precede the old physical
 ordinary block. Source: `04-calculus.tex:1121–1133`. -/
 def Passive : Prop :=
@@ -171,9 +126,6 @@ on that pair's own retained coordinate maps.
 Source: `04-calculus.tex:1121–1133`. -/
 abbrev SlotComparison (source : RootCertificate P A) :=
   (U W : ScheduledPreparedEndpoint source) → ScheduledPreparedRetention U W → Fin (U.d + 1) → Prop
-
-#print axioms SameStage.anchor_values
-#print axioms zero_on_slot
 
 end ScheduledPreparedRetention
 

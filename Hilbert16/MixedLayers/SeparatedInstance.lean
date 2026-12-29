@@ -1,44 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsArrayBefore
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsBoxRoomOpenMem
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsCentralCover
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsChargeSlot
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsExponentBefore
 import Hilbert16.MixedLayers.Pending.SeparatedFieldsExtractSmall
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLaterBound
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeadChild
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsMonoidFinite
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsValueZero
 import Hilbert16.MixedLayers.Pending.SeparatedPrefixBall
 import Hilbert16.MixedLayers.Pending.SeparatedZeroSection
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedFlag
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
 /-!
 # Separated chart choices as charge charts
 

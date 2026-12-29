@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FirstChild
-import Hilbert16.OneRateLayers.Pending.WeightedDefectIndependent.RoomInputs
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixLeadModulus
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
+import Hilbert16.OneRateLayers.ChartResponse
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.InputGrowth
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.PathIdentity
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.Pointwise
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.Raw
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.RoomDomain
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
 /-! # The request-level precision of stable defects
 
 Finitely many chart labels give the minimum of the polarized bidisk
@@ -45,7 +12,6 @@ by half of the independent rate in the path chain rule.
 Source: 07-regular.tex:511–526; 04-calculus.tex:42–77,101–127.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -314,8 +280,5 @@ theorem stable_weightedDefect_rate_of_labels (X : StableChargeDescription Φ) (C
       (fun q => (ho q).trans (Real.exp_le_exp.mpr hgap))
       (fun l hl => (hf l hl).trans (Real.exp_le_exp.mpr hgap))
     exact hpath.trans (mul_le_mul_of_nonneg_right hpathK (Real.exp_pos _).le)
-
-#print axioms StableWeightedDefect.input_bound_of_labels
-#print axioms stable_weightedDefect_rate_of_labels
 
 end Hilbert16.OneRateLayers

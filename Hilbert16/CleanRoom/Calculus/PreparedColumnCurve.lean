@@ -1,35 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
-import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.EnteringBranchJets
-import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
+import Hilbert16.CleanRoom.Calculus.EnteringReadyWindows
 /-! # The real Taylor remainder between the two columns
 
 The earlier free path supplies the numerical comparisons between
@@ -39,7 +10,6 @@ Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:46–77,101–127,663–709,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -123,39 +93,5 @@ theorem SheetGraph.exists_prepared_wide_column_background (G : SheetGraph X L we
   obtain ⟨rayDom, range⟩ := (A.test i).room_ordinary_range ray
   rw [(A.test i).ordinary.real_agreement a rayDom] at range
   exact fam.references i a cut (inside i a cut.le atColumn range)
-
-/-- At the nearby safe column, the wide root belongs to the
-actual real branch room and reads the carried frame there. -/
-theorem SheetGraph.exists_prepared_column_branch (G : SheetGraph X L weight)
-    (σ : G.SheetRoom) (oldFree : σ.oldFree ⊆ S.context.freeDomain)
-    {R : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι} {U : Set (Space n)}
-    (fam : G.RoomFamily σ A) (fit : RoomBox σ R U) {reserve : ℝ} {nonnegative : 0 ≤ reserve} (enough : 4 ≤ reserve)
-    (D : PreparedReferenceData A reserve nonnegative) (path : ∀ i, (D.reference.test i).path = (A.test i).path)
-    (shape : LeftSlack.BlockShape F) :
-    ∃ (H : RateThreshold m), CommonFar A H ∧
-      ∀ i (v a : ℝ), (A.test i).geometry.commonStart < v → (A.test i).geometry.commonStart < a →
-        H.Ready (A.test i).path v → |a - v| ≤ 1 →
-        G.wide.value (packetRealSourcePath (A.test i) a) = G.branch.value (packetRealSourcePath (A.test i) a) ∧
-        (A.test i).path.referenceBackground a = W.chart.realBackgroundFunction
-          (realOrdinaryGraphInput (packetRealSourcePath (A.test i) a) (G.branch.value (packetRealSourcePath (A.test i) a))) := by
-  obtain ⟨H, common, inside⟩ := fam.exists_inside fit
-  obtain ⟨H', common', ready⟩ := D.exists_ready_window path shape common (span := 1) zero_le_one (by linarith)
-  refine ⟨H', common', fun i v a pastV pastA hit close => ?_⟩
-  have cut : (A.test i).workingAnchor - R.backstep < a := (A.test i).geometry_backstep.symm.trans_lt pastA
-  have atColumn : H.Ready (A.test i).path a := ready i v pastV hit a (by linarith [(abs_le.mp close).1])
-  have ray := (A.test i).root_ray_of_cut_lt S.context.firstBand S.context.firstBand_zero true cut
-  obtain ⟨rayDom, range⟩ := (A.test i).room_ordinary_range ray
-  rw [(A.test i).ordinary.real_agreement a rayDom] at range
-  have source := inside i a cut.le atColumn range
-  have actual : packetRealSourcePath (A.test i) a ∈ G.actual.problem.sourceDomain := by
-    rw [G.source]
-    exact ⟨σ.ordinary_box source.1, oldFree source.2.1, source.2.2⟩
-  have eq := G.same _ actual
-  exact ⟨eq.symm, by rw [eq]; exact fam.references i a cut source⟩
-
-#print axioms SheetGraph.exists_prepared_column_curve
-#print axioms PreparedReferenceData.exists_ready_window
-#print axioms SheetGraph.exists_prepared_wide_column_background
-#print axioms SheetGraph.exists_prepared_column_branch
 
 end Hilbert16.CleanRoom

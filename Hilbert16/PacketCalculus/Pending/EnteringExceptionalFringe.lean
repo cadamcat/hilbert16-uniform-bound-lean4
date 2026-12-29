@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Uniform control of entering exceptional constants on an owning fringe -/
@@ -313,21 +310,5 @@ theorem enteringExceptional_on_fringe_small_numerical {m n k : ℕ} {F : FlagSig
             (c * ((A.test i).path.referenceLog j z.re) ^ 5)) := hmax
       _ ≤ eta * (((A.test i).geometry.determination sign j).scale j z).re :=
           mul_le_mul_of_nonneg_left hSlow positive.le
-
-/-- The selected numerical comparisons come from the family expressions. -/
-theorem enteringExceptional_on_fringe_small {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (eta : ℝ) (positive : 0 < eta) :
-    ∃ H : RateThreshold m,
-      (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-      ∀ i sign (j : Fin m) (h : j.val + 1 < m) z,
-        z ∈ ((A.test i).geometry.room sign j).fringe →
-        H.Ready (A.test i).path z.re →
-        (A.test i).path.enteringExceptional ⟨j.val + 1, h⟩ ≤
-          eta * (((A.test i).geometry.determination sign j).scale j z).re := by
-  obtain ⟨H, numerical, estimate⟩ := enteringExceptional_on_fringe_small_numerical A eta positive
-  exact ⟨H, numerical.expressions, estimate⟩
-
-#print axioms enteringExceptional_on_fringe_small_numerical
 
 end Hilbert16.PacketCalculus.SourceAlgebra

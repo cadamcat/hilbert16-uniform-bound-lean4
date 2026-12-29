@@ -1,5 +1,4 @@
 import Hilbert16.MixedLayers.GeometricGevreyDefs
-import Hilbert16.MixedLayers.SmallActualDefs
 noncomputable section
 
 namespace Hilbert16.MixedLayers

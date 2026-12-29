@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecificLimits.Basic
 import Hilbert16.Blueprint.FlagGeometry
 /-!
 A positive-real holomorphic majorant of a vanishing strip error. Normally
@@ -25,12 +24,6 @@ private theorem slowExponential_norm_le_exp {t : ℝ} {z : ℂ}
   apply Real.exp_le_exp.mpr
   rw [← neg_div]
   exact (div_le_one htpos).mpr (by linarith)
-
-private theorem slowExponential_norm_le_one {t : ℝ} {z : ℂ}
-    (ht : 1 ≤ t) (hz : 0 ≤ z.re) : ‖slowExponential t z‖ ≤ 1 := by
-  rw [slowExponential, Complex.norm_exp, Complex.neg_re, Complex.div_ofReal_re]
-  simpa only [Real.exp_zero] using Real.exp_le_exp.mpr
-    (neg_nonpos.mpr (div_nonneg hz (zero_le_one.trans ht)))
 
 private theorem slowExponential_cosine {t : ℝ} {z : ℂ}
     (ht : 1 ≤ t) (him : |z.im| ≤ 1) : 1 / 2 ≤ Real.cos (z.im / t) := by
@@ -205,17 +198,4 @@ theorem exists_holomorphic_vanishing_strip_sector_majorant (error : VanishingMod
         have hsz : Summable (fun j => f j z) := hsummable (by linarith)
         exact (Complex.reCLM.summable hsz).le_tsum (n + 1) (fun j _ => htermNonneg j him)
 
-/-- A positive-real holomorphic majorant tending uniformly to zero can
-dominate any prescribed vanishing error on the unit strip. -/
-theorem exists_holomorphic_vanishing_strip_majorant (error : VanishingModulus) :
-    ∃ (h : ℂ → ℂ) (U : ℝ), 0 ≤ U ∧
-      AnalyticOnNhd ℂ h {z : ℂ | -1 < z.re} ∧
-      Tendsto h (comap Complex.re atTop) (𝓝 0) ∧
-      (∀ z : ℂ, 0 ≤ z.re → |z.im| ≤ 1 → 0 ≤ (h z).re) ∧
-      ∀ z : ℂ, U ≤ z.re → |z.im| ≤ 1 → error.value z.re ≤ (h z).re := by
-  obtain ⟨h, U, hU, hanalytic, hlimit, hpositive, _, hmajorant⟩ :=
-    exists_holomorphic_vanishing_strip_sector_majorant error
-  exact ⟨h, U, hU, hanalytic, hlimit, hpositive, hmajorant⟩
-
 end Hilbert16.PackageProofs.HolomorphicProxies
-

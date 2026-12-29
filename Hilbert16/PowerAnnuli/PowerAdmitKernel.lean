@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.PowerLayout
 /-!
 # The admitted-box domain for additive certificates
@@ -647,25 +646,3 @@ def admitBoxKernel (threshold amplitude inputRadius parameterSlack : ℝ)
   transfer_analytic := layState_analytic s e h p _
 
 end Hilbert16.PowerAnnuli
-
-#print axioms Hilbert16.PowerAnnuli.isOpen_admitBox
-#print axioms Hilbert16.PowerAnnuli.analyticOnNhd_admitMargin
-#print axioms Hilbert16.PowerAnnuli.admitMargin_pos
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginQ
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginQQ
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginD
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginChi
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginE
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginH
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginZ
-#print axioms Hilbert16.PowerAnnuli.continuous_admitMarginEta
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeQ
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeQQ
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeD
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeChi
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeE
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeH
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeZ
-#print axioms Hilbert16.PowerAnnuli.admitBox_completeEta
-#print axioms Hilbert16.PowerAnnuli.admitMargin_complete
-#print axioms Hilbert16.PowerAnnuli.admitBoxKernel

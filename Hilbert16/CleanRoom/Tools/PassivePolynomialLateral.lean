@@ -1,43 +1,15 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.JointOccurrences
 import Hilbert16.CleanRoom.JointRebuild
 import Hilbert16.CleanRoom.PolynomialCore
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
 import Hilbert16.CleanRoom.Tools.PassivePolynomialTerminal
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Lateral root representatives of constructed polynomials
 
 Every representative of a constructed polynomial root supplies
 simultaneous input root representatives at the same determination.
 Source: `04-calculus.tex:95–109,245–313,1125–1133`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -131,28 +103,6 @@ variable {Tag T : Type} {m n k M N r s : ℕ} {F : FlagSignature m k} {F' : Flag
   {Y : Fin s → PacketCore T F' N b'} {old : PacketCore Tag F n b} {new : PacketCore T F' N b'}
   {π : ComplexSpace (N + r) → ComplexSpace (n + k)} {erase : T → Tag}
 
-/-- Simultaneous input representatives transport the lateral polynomial
-identity to the projected independent inputs. -/
-theorem lateral_root_of_polynomials (p : PacketPolynomial s)
-    (before : Joint.together p X old) (after : Joint.together p Y new) (cont : Continuous π)
-    (inputs : ∀ i, Lateral π erase (fun sign => (X i).raw sign (PacketLabel.root m))
-      (fun sign => (Y i).raw sign (PacketLabel.root M))) :
-    Lateral π erase (fun sign => old.raw sign (PacketLabel.root m))
-      (fun sign => new.raw sign (PacketLabel.root M)) := by
-  intro sign u x v w
-  obtain ⟨left,hl⟩ := before sign (erase u) (π x) w
-  obtain ⟨right,hr⟩ := after sign u x v
-  have entries := eventually_all.mpr (fun i => inputs i sign u x (right i) (left i))
-  have pol : (fun y => p.eval (fun i => ((Y i).raw sign (PacketLabel.root M)).value
-      (right i).representative y)) =ᶠ[𝓝 x]
-      (fun y => p.eval (fun i => ((X i).raw sign (PacketLabel.root m)).value
-        (left i).representative (π y))) :=
-    entries.mono fun y eq => congrArg p.eval (funext eq)
-  exact hr.trans (pol.trans (hl.comp_tendsto cont.continuousAt).symm)
-
-#print axioms Joint.together_of_polyOrdinaryTerminalCore
-#print axioms lateral_root_of_polynomials
-
 end Hilbert16.CleanRoom.Refinement
 
 namespace Hilbert16.CleanRoom.Joint
@@ -167,40 +117,5 @@ variable {Tag T : Type} {m n k s : ℕ} {F : FlagSignature m k} {b : Space n}
   {S : FlagSaturation (packetOrdinaryFlag P.core B)} {free : Fin k ↪o Fin S.freeCount}
   {D : RealFlagCoordinates S.signature S.ordinaryCount S.flag.ordinaryLimit}
   {L : PacketCore T S.signature S.ordinaryCount S.flag.ordinaryLimit}
-
-/-- Rebuilding the operands of a frame polynomial gives the polynomial node of the rebuilt tree and the terminal
-comparison of its actual cores. Its real reading on projected inputs is the same wherever the two real rooms meet
-under projection. See `04-calculus.tex:245–313,1107–1137`. -/
-theorem rebuild_framePoly_of_children (p : PacketPolynomial s)
-    (X : PacketTuple K s) (Y : PacketTuple L s)
-    (fs : Fin s → RootExpression C) (gs : Fin s → RootExpression D)
-    (before : ∀ i, Occurrences Tag (fs i)) (after : ∀ i, Occurrences T (gs i))
-    (erase : Fin (m + 1) → T → FlagLift F)
-    (base : ordinary S S.flag.ordinaryLimit = b)
-    (children : ∀ i, rebuild D S.oldNode free S.retainedOrdinary (project S free) (project S free) erase
-      (fs i) (X.core i) (before i) (Y.core i) ⟨gs i, after i⟩)
-    (terminal : ∀ i, Terminal S (X.core i).toPacketAtlas (Y.core i).toPacketAtlas)
-    (original : ∀ i x, x ∈ (X.core i).realDomain → (X.core i).realFunction x = ((fs i).eval x : ℂ))
-    (replayed : ∀ i x, x ∈ (Y.core i).realDomain →
-      (Y.core i).realFunction x = ((fs i).eval (project S free x) : ℂ)) :
-    let old := (framePolyAtom X p).core
-    let new := (framePolyAtom Y p).core
-    rebuild D S.oldNode free S.retainedOrdinary (project S free) (project S free) erase
-      (.polynomial p fs) old (X.core, before) new ⟨.polynomial p gs, (Y.core, after)⟩ ∧
-    Terminal S old.toPacketAtlas new.toPacketAtlas ∧
-    ∀ x ∈ new.realDomain, project S free x ∈ old.realDomain →
-      new.realFunction x = old.realFunction (project S free x) := by
-  intro old new
-  have oldJoint : RootExpression.joint p X.core old := polynomial_joint X p
-  have newJoint : RootExpression.joint p Y.core new := polynomial_joint Y p
-  refine ⟨⟨Y.core, gs, after, rfl, newJoint, together_of_framePolyAtom Y p, fun i =>
-    ⟨children i, replayed i⟩⟩, terminal_of_joint_polynomials p base terminal oldJoint newJoint, ?_⟩
-  intro x hx hOld
-  rw [newJoint.2.2.1 x hx, oldJoint.2.2.1 _ hOld]
-  exact congrArg p.eval (funext fun i => (replayed i x (newJoint.1 i hx)).trans
-    (original i _ (oldJoint.1 i hOld)).symm)
-
-#print axioms together_of_framePolyAtom
-#print axioms rebuild_framePoly_of_children
 
 end Hilbert16.CleanRoom.Joint

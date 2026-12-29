@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.BoxPath
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.SmallFieldFlow
 import Hilbert16.BoxKernels.ZeroNozero.LogFlow
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
 /-!
 # Logarithmic-clock transfers along actual box paths
 
@@ -231,10 +225,5 @@ theorem box_log_transfer {P : ScalarIdentityPiece A} {ε : ℝ} (N : TerminalBox
   have h1 := hu (right_mem_Icc.mpr zero_le_one)
   rw [hW1] at h1
   exact h1.symm
-
-#print axioms box_log_dynamics
-#print axioms log_increment_le
-#print axioms log_profiles_actual
-#print axioms box_log_transfer
 
 end Hilbert16.BoxKernels

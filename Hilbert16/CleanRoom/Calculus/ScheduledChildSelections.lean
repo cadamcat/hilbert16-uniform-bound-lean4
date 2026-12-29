@@ -1,53 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularSelectedCutoffReply
-import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.FarReads
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCutChildren
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledChildCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
-import Hilbert16.CleanRoom.Calculus.ScheduledChildOffer
-import Hilbert16.CleanRoom.Calculus.ScheduledChildOfferReply
-import Hilbert16.CleanRoom.Calculus.ScheduledChildOffering
-import Hilbert16.CleanRoom.Calculus.ScheduledChildPriorWords
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedJets
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierChildren
 import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledGapCleanup
-import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapNormalized
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledSideReserve
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeLimit
-import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOrdinaryRoomChange
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
+import Hilbert16.CleanRoom.Calculus.ScheduledChildOffering
+import Hilbert16.CleanRoom.Calculus.ScheduledChildOfferReply
 /-! # Selecting the covering estimates at all orders
 
 Announce the child on its whole band. Use one fixed positive
@@ -57,7 +13,6 @@ requested word.
 Source: `03-separation.tex:91–147,191–205,1335–1374`,
 `04-calculus.tex:34–77,494–537,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -158,8 +113,5 @@ theorem childOfferings (full : D.UniformFloors)
     distance asked.jet asked.taylor (le_of_max_le_right enough) (le_of_max_le_left enough) r0 small below
     lead0 (le_add_of_nonneg_left (Nat.cast_nonneg B)) low (congrFun fixed d.band).ge reply
     w (mem_wordsUpTo.mpr le_rfl)
-
-#print axioms DeletedChild.commonMargin
-#print axioms childOfferings
 
 end Hilbert16.CleanRoom.Route

@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Openness of the passage domains -/
 
 noncomputable section
@@ -29,14 +27,6 @@ private lemma cont_clock_im (upper : Bool) :
 
 private lemma cont_clock_im2 (upper : Bool) :
     Continuous fun p : ℂ × ℂ => if upper then p.2.im else -p.2.im := by
-  cases upper <;> continuity
-
-private lemma cont_clock_prod_re (angle : ℝ) :
-    Continuous fun p : ℂ × ℂ => -(angle * (p.2 * starRingEnd ℂ p.1).re) := by
-  continuity
-
-private lemma cont_clock_prod_im (upper : Bool) :
-    Continuous fun p : ℂ × ℂ => if upper then (p.2 * starRingEnd ℂ p.1).im else -(p.2 * starRingEnd ℂ p.1).im := by
   cases upper <;> continuity
 
 private lemma isOpen_additiveAClockRoom (threshold slope angle : ℝ) (upper : Bool) :

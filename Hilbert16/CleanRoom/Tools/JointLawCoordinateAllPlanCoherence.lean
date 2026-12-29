@@ -1,18 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.AffineStarts
 import Hilbert16.CleanRoom.Tools.JointLawComparisonOnlyPlan
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
 /-! # The coordinate's local coherence at every finite plan -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -73,7 +64,5 @@ theorem coordinateCoherence_of_allPlans (order : ℕ)
     exact compare i l z (.logarithm sign band node) orderA orderB realA realB jets marks here there readyA readyB r t
   | cutoff c =>
     exact compare i l z (.cutoff c) orderA orderB realA realB jets marks here there readyA readyB r t
-
-#print axioms coordinateCoherence_of_allPlans
 
 end Hilbert16.OrdinaryPacketPackages

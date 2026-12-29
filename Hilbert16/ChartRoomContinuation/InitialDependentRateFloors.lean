@@ -1,12 +1,9 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ChartRoomContinuation.InitialAffineGrowth
-import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealCalc
 /-! # Lower real rates of dependent logarithms and gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -116,9 +113,5 @@ theorem initialDependent_pair_rate_floor_exists {m k : ℕ} {F : FlagSignature m
   have sameValue : P.referenceLog i u - P.referenceLog j u = affSum c P.referenceLog β u := germ.eq_of_nhds
   rw [sameRate, sameValue]
   exact estimate P β u smooth logs gaps rates ordered bgValue bgRate
-
-#print axioms initialAffine_rate_floor_exists
-#print axioms initialDependent_rate_floor_exists
-#print axioms initialDependent_pair_rate_floor_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

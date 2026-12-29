@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
 import Hilbert16.CleanRoom.Tools.JointLawLaterRetunedGeometry
+import Hilbert16.CleanRoom.Tools.JointLawClockFreeComparisonReadback
 /-! # A controlled family with its tuning anchors moved to its working anchors
 
 Each member keeps its ordinary test, its working anchor, its rooms, its determinations and the constants of its
@@ -18,7 +12,6 @@ backstep before the new anchors.
 Source: `02-flags.tex:288–336,429–487,793–834`; `03-separation.tex:91–112,1092–1103,1380–1392`;
 `04-calculus.tex:46–77,660–664`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -53,35 +46,6 @@ def PacketTest.retuneLater (T : PacketTest F n b R) (rules : FollowsFreeRules T.
 namespace PacketTest
 
 variable (T : PacketTest F n b R) (rules : FollowsFreeRules T.path) (far : 2 ≤ T.workingAnchor)
-
-theorem retuneLater_anchor : (T.retuneLater rules far).path.anchor = T.workingAnchor := rfl
-
-theorem retuneLater_workingAnchor : (T.retuneLater rules far).workingAnchor = T.workingAnchor := rfl
-
-theorem retuneLater_ordinary : (T.retuneLater rules far).ordinary = T.ordinary := rfl
-
-theorem retuneLater_referenceLog : (T.retuneLater rules far).path.referenceLog = T.path.referenceLog := rfl
-
-theorem retuneLater_freeLog : (T.retuneLater rules far).path.freeLog = T.path.freeLog := rfl
-
-theorem retuneLater_start : (T.retuneLater rules far).path.start = T.path.start := rfl
-
-theorem retuneLater_domain : (T.retuneLater rules far).path.domain = T.path.domain := rfl
-
-theorem retuneLater_room : (T.retuneLater rules far).geometry.room = T.geometry.room := rfl
-
-theorem retuneLater_commonStart : (T.retuneLater rules far).geometry.commonStart = T.geometry.commonStart := rfl
-
-theorem retuneLater_constant : (T.retuneLater rules far).geometry.constant = T.geometry.constant := rfl
-
-theorem retuneLater_logarithm (sign : Bool) (j : Fin m) :
-    ((T.retuneLater rules far).geometry.determination sign j).logarithm = (T.geometry.determination sign j).logarithm :=
-  rfl
-
-theorem retuneLater_background (sign : Bool) (j : Fin m) :
-    ((T.retuneLater rules far).geometry.determination sign j).background =
-      (T.geometry.determination sign j).background :=
-  rfl
 
 /-- Moving the tuning anchor later raises the entering exceptional constants. -/
 theorem enteringExceptional_le_retuneLater (j : Fin m) :
@@ -126,80 +90,6 @@ theorem RateExpression.eval_retuneLater_le (T : PacketTest F n b R) (rules : Fol
   · exact (e.eval_eq_of_clockFree (P := (T.retuneLater rules far).path) (Q := T.path) free rfl u).le
   · change u - T.workingAnchor ≤ u - T.path.anchor
     linarith [T.working_anchor_after_tuning]
-
-/-- An expression with its anchor clock moved by a constant. -/
-def RateExpression.shiftClock (c : ℝ) : RateExpression m → RateExpression m
-  | .constant x => .constant x
-  | .logarithm j => .logarithm j
-  | .scale j => .scale j
-  | .speed j => .speed j
-  | .add a d => .add (RateExpression.shiftClock c a) (RateExpression.shiftClock c d)
-  | .mul a d => .mul (RateExpression.shiftClock c a) (RateExpression.shiftClock c d)
-  | .inv a => .inv (RateExpression.shiftClock c a)
-  | .exp a => .exp (RateExpression.shiftClock c a)
-  | .log a => .log (RateExpression.shiftClock c a)
-  | .sinceAnchor => .add .sinceAnchor (.constant c)
-
-/-- On a path with the same reference logarithms, the clock moved by the difference of the anchors reads the old
-values. -/
-theorem RateExpression.eval_shiftClock {P Q : FreePath F} (same : Q.referenceLog = P.referenceLog) (e : RateExpression m)
-    (u : ℝ) : (e.shiftClock (Q.anchor - P.anchor)).eval Q u = e.eval P u := by
-  induction e with
-  | constant x => rfl
-  | logarithm j => simp only [RateExpression.shiftClock, RateExpression.eval, same]
-  | scale j => simp only [RateExpression.shiftClock, RateExpression.eval, FreePath.scale, same]
-  | speed j => simp only [RateExpression.shiftClock, RateExpression.eval, FreePath.rate, same]
-  | add a d ha hd => simp only [RateExpression.shiftClock, RateExpression.eval, ha, hd]
-  | mul a d ha hd => simp only [RateExpression.shiftClock, RateExpression.eval, ha, hd]
-  | inv a ha => simp only [RateExpression.shiftClock, RateExpression.eval, ha]
-  | exp a ha => simp only [RateExpression.shiftClock, RateExpression.eval, ha]
-  | log a ha => simp only [RateExpression.shiftClock, RateExpression.eval, ha]
-  | sinceAnchor =>
-      simp only [RateExpression.shiftClock, RateExpression.eval]
-      ring
-
-/-- A threshold with its anchor clock moved by a constant. -/
-def RateThreshold.shiftClock (H : RateThreshold m) (c : ℝ) : RateThreshold m :=
-  ⟨H.comparisons.map fun e => (e.1.shiftClock c, e.2)⟩
-
-/-- On a path with the same reference logarithms, the threshold with the clock moved by the difference of the anchors is
-ready where the old one is ready on the old path. -/
-theorem RateThreshold.ready_shiftClock {P Q : FreePath F} (same : Q.referenceLog = P.referenceLog) (H : RateThreshold m)
-    (u : ℝ) : (H.shiftClock (Q.anchor - P.anchor)).Ready Q u ↔ H.Ready P u := by
-  constructor
-  · intro ready e held
-    have h := ready (e.1.shiftClock (Q.anchor - P.anchor), e.2) (List.mem_map.mpr ⟨e, held, rfl⟩)
-    rwa [RateExpression.eval_shiftClock same] at h
-  · intro ready e held
-    obtain ⟨d, hd, rfl⟩ := List.mem_map.mp held
-    change d.2 ≤ (d.1.shiftClock (Q.anchor - P.anchor)).eval Q u
-    rw [RateExpression.eval_shiftClock same]
-    exact ready d hd
-
-/-- An evaluation along a member carried to the member with its tuning anchor moved to its working anchor: the same
-raws, backgrounds, logarithms and cutoffs, and the coverage threshold with its clock moved by the shift of the anchor.
-Source: `03-separation.tex:91–147,1380–1392`; `04-calculus.tex:46–77,95–109,141–158`. -/
-def PacketEvaluation.retuneLater {Tag : Type} {C : PacketCore Tag F n b} {T : PacketTest F n b R}
-    (E : PacketEvaluation C T) (rules : FollowsFreeRules T.path) (far : 2 ≤ T.workingAnchor) :
-    PacketEvaluation C (T.retuneLater rules far) :=
-  { E with
-    coverageThreshold := E.coverageThreshold.shiftClock (T.workingAnchor - T.path.anchor)
-    coverage_ready := E.coverage_ready.mono fun u ready =>
-      (RateThreshold.ready_shiftClock (P := T.path) (Q := (T.retuneLater rules far).path) rfl _ u).mpr ready
-    requested_band := fun sign j α listed => by
-      refine (PacketTest.admittedRegion_mono (T := T) (U := T.retuneLater rules far) (fun _ h => h) le_rfl
-        (fun u ready => ?_)).trans (E.requested_band sign j α listed)
-      exact (RateThreshold.ready_shiftClock (P := T.path) (Q := (T.retuneLater rules far).path) rfl _ u).mp ready
-    requested_domains := fun v used owned => by
-      have h := E.requested_domains v used owned
-      have sub : (T.retuneLater rules far).admittedRegion
-          (E.coverageThreshold.shiftClock (T.workingAnchor - T.path.anchor)) v.sign v.owner v.region ⊆
-            T.admittedRegion E.coverageThreshold v.sign v.owner v.region :=
-        PacketTest.admittedRegion_mono (fun _ h => h) le_rfl fun u ready =>
-          (RateThreshold.ready_shiftClock (P := T.path) (Q := (T.retuneLater rules far).path) rfl _ u).mp ready
-      dsimp only at h ⊢
-      revert h
-      cases v.backgroundNode <;> exact fun h => sub.trans h }
 
 /-- A controlled family with the tuning anchors of its members moved to their working anchors, at least two past the
 origin. The family keeps its threshold, whose comparisons are clock-free or the anchor clock, and its constants; the
@@ -289,31 +179,6 @@ variable (A : ControlledPacketTests F b R ι) (far : ∀ i, 2 ≤ (A.test i).wor
   (slow : ∀ i j a, 0 < a → a ≤ R.jetOrder → ∀ u : ℝ, (A.test i).workingAnchor - R.backstep ≤ u →
       ‖realJet a (fun v => ((A.test i).ordinary.real_reference v j : ℂ)) u‖ ≤ μ.value u)
 
-theorem retuneLater_test (i : ι) :
-    (A.retuneLater far clock μ slow).test i = (A.test i).retuneLater (A.free_rules i) (far i) := rfl
-
-/-- The moved members have their tuning anchors at their working anchors. -/
-theorem retuneLater_anchored (i : ι) :
-    ((A.retuneLater far clock μ slow).test i).path.anchor = ((A.retuneLater far clock μ slow).test i).workingAnchor :=
-  rfl
-
-theorem retuneLater_threshold : (A.retuneLater far clock μ slow).threshold = A.threshold := rfl
-
-/-- Readiness on a moved path is readiness on the old path. -/
-theorem retuneLater_ready {i : ι} {u : ℝ} (ready : A.threshold.Ready ((A.retuneLater far clock μ slow).test i).path u) :
-    A.threshold.Ready (A.test i).path u := fun e held =>
-  (ready e held).trans (RateExpression.eval_retuneLater_le (A.test i) (A.free_rules i) (far i) (clock e held) u)
-
 end ControlledPacketTests
-
-#print axioms PacketTest.retuneLater
-#print axioms PacketTest.enteringExceptional_le_retuneLater
-#print axioms AngularGeometry.scale_re_nonneg
-#print axioms RateExpression.eval_retuneLater_le
-#print axioms ControlledPacketTests.retuneLater
-#print axioms ControlledPacketTests.retuneLater_ready
-#print axioms RateExpression.eval_shiftClock
-#print axioms RateThreshold.ready_shiftClock
-#print axioms PacketEvaluation.retuneLater
 
 end Hilbert16.Blueprint

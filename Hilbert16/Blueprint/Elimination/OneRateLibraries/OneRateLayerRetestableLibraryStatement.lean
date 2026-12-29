@@ -1,11 +1,6 @@
 import Mathlib.Util.TermReduce
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # The statement of `one_rate_layer_retestable_library`

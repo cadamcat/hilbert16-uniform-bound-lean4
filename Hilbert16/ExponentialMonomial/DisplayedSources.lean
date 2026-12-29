@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
 import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
 import Hilbert16.ExponentialMonomial.Pending.DisplayedNormalizationJet
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-!
 # Supported sources of the displayed monomial inherited from its base
 
@@ -181,29 +166,6 @@ def displayedDecompositionOfBase (F : FlagSignature m k) (C : PacketCore Tag F n
       (displayedMergeRequest_refines_right F C γ scaleCoeff scaleRep R Q hRQ) sign j .band hz.1.1,
       hz.1.2.1, hready _ hz.1.2.2⟩, huse z hz.2⟩
   root_count := S.root_count
-
-theorem displayedDecompositionOfBase_count (F : FlagSignature m k) (C : PacketCore Tag F n b)
-    (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    {R Q : PacketRequest m n k b}
-    (hRQ : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    {T : PacketTest F n b Q} (E : PacketEvaluation C T) {sign : Bool} {j : Fin m}
-    {a : PacketAtom (displayedCore F C γ scaleCoeff scaleRep)} {a₀ : PacketAtom C}
-    {word : List (ComplexDerivativeSlot (n + k))} {direction : DefectDirection (n + k)}
-    {H H' : RateThreshold m} (hready : ∀ u, H'.Ready T.path u → H.Ready T.path u)
-    (hdomain : (T.weaken (displayedMergeRequest_refines_right F C γ scaleCoeff scaleRep R Q hRQ)).sourceRegion
-      H' sign j a ⊆ a.domain (displayedEvaluationOfBase F C γ scaleCoeff scaleRep hRQ E))
-    (huse : ∀ z, (T.weaken (displayedMergeRequest_refines_right F C γ scaleCoeff scaleRep R Q hRQ)).SourceDemandAt
-      a z → T.SourceDemandAt a₀ z)
-    (hdefect : liftedDefect (a.evaluation (displayedEvaluationOfBase F C γ scaleCoeff scaleRep
-      hRQ E)) word direction = liftedDefect (a₀.evaluation E) word direction)
-    (S : SourceDecomposition E sign j a₀ word direction H) :
-    (displayedDecompositionOfBase F C γ scaleCoeff scaleRep hRQ E hready hdomain huse hdefect S).count =
-      S.count := rfl
-
-#print axioms displayedSourceOfBase
-#print axioms displayedDecompositionOfBase
 
 /-- A supported source keeps its bounds under a stronger numerical threshold. -/
 def strengthenSource {C' : PacketCore Tag F n b} {W : PacketRequest m n k b}
@@ -483,9 +445,6 @@ def displayedOutputSources (B_base : DifferentiatedPacketBounds A_base E_base)
 
 end Output
 
-#print axioms strengthenDecomposition
-#print axioms displayedOutputSources
-
 /-- Join costs are positive on every band room. -/
 theorem joinCost_pos_of_room {W : PacketRequest m n k b} (T : PacketTest F n b W)
     (sign : Bool) (j l : Fin m) {z : ℂ} (hz : z ∈ (T.geometry.room sign j).domain) :
@@ -756,7 +715,5 @@ theorem DisplayedRawLoss.at_source {κ κ' : ℝ}
   linarith
 
 end RawLoss
-
-#print axioms displayedTermLosses_ofBase
 
 end Hilbert16.ExponentialMonomial

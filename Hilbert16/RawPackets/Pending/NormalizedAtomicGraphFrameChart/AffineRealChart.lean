@@ -1,22 +1,13 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogInsertion
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogLift
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRealChart
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRootConversion
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.NonemptyFreeInput
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ReducedMap
+import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearRealChart
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.RetainedInverse
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.TriangularRealization
 /-! # The simultaneous affine and logarithmic real chart of a divergent tuple -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

@@ -1,53 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.AngularOrderBound
-import Hilbert16.CleanRoom.Calculus.AngularReadLeads
-import Hilbert16.CleanRoom.Calculus.AngularRooms
 import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.BroadTaylorFit
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.SheetPoints
+import Hilbert16.CleanRoom.Calculus.BranchTubes
 import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Derivatives and seams of the sheets at the targets of a family
 
 At every far target of a tuned family the sheets over the input of a test near the Taylor centre of the branch have
@@ -55,7 +9,6 @@ bounded derivatives, small derivatives in the free directions, and on the own co
 of the next band or the limiting root.
 Source: `04-calculus.tex:825–869,889–961,971–996`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -187,7 +140,6 @@ theorem exists_branchPosition_at {S : RealSquarePacketSystem P} {W : WideChart S
     have h₉ : ‖centre l - (B.value (packetRealSourcePath T t) l : ℂ)‖ ≤ C * (J + 2) * |z.im| := h₂
     linarith
 
-
 /-- The states near the Taylor centre of the branch lie near the germ, for one order. -/
 theorem exists_branchPosition {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
     (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem) (J : ℕ)
@@ -199,20 +151,6 @@ theorem exists_branchPosition {S : RealSquarePacketSystem P} {W : WideChart S.co
   obtain ⟨jets, h⟩ := exists_branchPosition_at X anchors room B J r0 branch
   exact ⟨V₂ ∩ ball b (r / 4), jets, openV₂.inter isOpen_ball, ⟨inV₂, mem_ball_self (by positivity)⟩, h⟩
 
-/-- Over a square read in one room for every order, the states near the Taylor centre of the branch lie near the germ
-in one neighbourhood for every order. Source: `04-calculus.tex:46–57,825–855`. -/
-theorem exists_roomBranchPosition {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (oneRoom : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) {r : ℝ} (r0 : 0 < r) :
-    ∀ T : ℕ, ∃ V : Set (Space n), IsOpen V ∧ b ∈ V ∧ ∀ J : ℕ, J + 2 ≤ T → ∃ jets : ℕ,
-      BranchPositionIn X room B J r V jets := by
-  have region : farFree F X.level ⊆ X.square.context.freeDomain := by rw [X.context]; exact subset_rfl
-  intro T
-  obtain ⟨V₂, openV₂, inV₂, every⟩ := X.square.roomBranchTestJets oneRoom anchors X.level_nonneg region room B
-    (by positivity : (0 : ℝ) < r / 4) T
-  refine ⟨V₂ ∩ ball b (r / 4), openV₂.inter isOpen_ball, ⟨inV₂, mem_ball_self (by positivity)⟩, fun J fits => ?_⟩
-  obtain ⟨jets₂, branch⟩ := every (J + 2) fits
-  exact exists_branchPosition_at X anchors room B J r0 branch
 /-- The derivatives of one sheet through a finite order. Source: `04-calculus.tex:948–961`. -/
 structure SheetBounds {sign : Bool} {j : Fin m} {y : ComplexSpace (n + k)} (sheet : TestedSheet P sign j y) (N : ℕ)
     (C weight ε : ℝ) (logs : Fin k → ℝ) : Prop where
@@ -277,49 +215,6 @@ def LimitSeamsWithin (ρ : ℝ) : Prop :=
           complexVectorJet word (limitField P) (ordinaryGraphInput y (sheet.graph y))‖ ≤ error) →
       ∀ word : List (ComplexDerivativeSlot (n + k)), word.length ≤ N →
         ‖complexVectorJet word sheet.graph y - complexVectorJet word v y‖ ≤ C * error
-
-/-- The derivatives and seams of the sheets near the branch at all far targets of a tuned family over real points of `V`,
-after the side weight, the join ceilings, the orders and the backstep of the family.
-Source: `04-calculus.tex:825–869,889–961,971–996`. -/
-def SheetReadsIn {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) (mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag) (power : ℝ) (J N : ℕ)
-    (β ρ : ℝ) (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ) (lead : ℝ) : Prop :=
-      ∀ {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b R ι),
-        side ≤ R.minimumSideWeight → (∀ j, R.maximumJoinEpsilon j ≤ join j) → jets ≤ R.jetOrder →
-        jets ≤ R.taylorOrder → R.backstep ≤ β → A.InAngularRooms → (∀ i, TunedFreeRules (A.test i).path) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R.backstep)) → SlowForward A →
-        (∀ i u, (A.test i).geometry.commonStart < u → (LeftSlack.consecutiveFloor m).Ready (A.test i).path u) →
-        Nonempty (OrdinaryTaylorControl A R.taylorOrder) →
-        ∀ inner : ℝ, inner < power → (∀ i, (A.test i).geometry.sidePower ≤ inner) → ∀ E : ℝ, 0 ≤ E →
-          ∃ C p : ℝ, 0 < C ∧ 0 < p ∧ ∀ weight ε : ℝ, 0 < ε → ∃ far : RateThreshold m,
-            CommonFar A far ∧
-            ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-              far.Ready (A.test i).path z.re → (A.test i).workingAnchor - R.backstep + lead ≤ z.re →
-              BranchColumn W.chart room B V (A.test i) z.re →
-              ∀ sheet : TestedSheet P sign j ((A.test i).input z), sheet.lift = mark (A.test i).path.freeLog sign j →
-                ‖sheet.graph ((A.test i).input z) - branchTaylor B.value (A.test i) (J + 2) z‖ ≤ E * |z.im| ^ (J + 3) →
-                SheetBounds sheet N C weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) z.re) ∧
-                (((A.test i).geometry.room sign j).good z.re - ((A.test i).geometry.room sign j).collarWidth z.re <
-                    signedHeight sign z →
-                  ∀ f : RepresentativeAt (W.chart.logarithm sign j j) (mark (A.test i).path.freeLog sign j)
-                      (ordinaryGraphInput ((A.test i).input z) (sheet.graph ((A.test i).input z))),
-                    (∀ h : j.val + 1 < m, ∀ sheet' : TestedSheet P sign ⟨j.val + 1, h⟩ ((A.test i).input z),
-                      sheet'.lift = mark (A.test i).path.freeLog sign ⟨j.val + 1, h⟩ →
-                      ‖sheet'.graph ((A.test i).input z) - branchTaylor B.value (A.test i) (J + 2) z‖ ≤ E * |z.im| ^ (J + 3) →
-                      ∀ word : List (ComplexDerivativeSlot (n + k)), word.length ≤ N →
-                        ‖complexVectorJet word sheet.graph ((A.test i).input z) -
-                          complexVectorJet word sheet'.graph ((A.test i).input z)‖ ≤
-                            min (C * Real.exp (-p * (Complex.exp f.value).re))
-                              (ε * Real.exp (-weight * (A.test i).path.referenceLog j z.re))) ∧
-                    (j.val + 1 = m → ∀ v : ComplexSpace (n + k) → ComplexSpace q,
-                      ContDiffAt ℝ (⊤ : ℕ∞) v ((A.test i).input z) →
-                      (∀ᶠ w in 𝓝 ((A.test i).input z), limitField P (ordinaryGraphInput w (v w)) = 0) →
-                      (ordinaryProjectionCLM (n + q) k) (ordinaryGraphInput ((A.test i).input z) (v ((A.test i).input z))) ∈
-                        ball (Blueprint.complexify (Fin.append b u)) ρ →
-                      ∀ word : List (ComplexDerivativeSlot (n + k)), word.length ≤ N →
-                        ‖complexVectorJet word sheet.graph ((A.test i).input z) -
-                          complexVectorJet word v ((A.test i).input z)‖ ≤ C * Real.exp (-p * (Complex.exp f.value).re)) ∧
-                    (Fin q → 0 ≤ (Complex.exp f.value).re))
 
 /-- Sheet derivatives and seams on one chosen reading family. -/
 def SheetReadsForFamily {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
@@ -496,122 +391,5 @@ theorem exists_sheetReadsForFamily {S : RealSquarePacketSystem P} {W : WideChart
       rw [← mul_assoc]
       refine mul_le_mul_of_nonneg_right ?_ (Real.exp_nonneg _)
       linarith
-
-/-- The derivatives and seams of the sheets from the reads of the equations at one word request, square reads and
-limiting seams within radii, and the positions of the states near the Taylor centre.
-Source: `04-calculus.tex:825–869,889–961,971–996`. -/
-theorem exists_sheetReads_at {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} {J N : ℕ} (N1 : 1 ≤ N) (β : ℝ)
-    (held : Finset (Fin m)) {ceiling : Fin m → ℝ} (ceiling0 : ∀ j, 0 < ceiling j) {r η : ℝ} (r0 : 0 < r) (η0 : 0 < η)
-    (squares : (CoreSquare.ofSystem S).SquareReadsWithin r η) {ρ : ℝ} (ρ0 : 0 < ρ) (seams : LimitSeamsWithin P ρ)
-    {V₁ : Set (Space n)} {side : ℝ} {join : Fin m → ℝ} {jets₁ : ℕ} {lead : ℝ}
-    (join0 : ∀ j, 0 < join j ∧ (j ∈ held → 16 * ceiling j ≤ 16 * join j))
-    (reads : BranchReadsIn X room B mark power
-      (wordRequest m k (Fin.append b u) (N + 1) β held fun j => mul_pos (by norm_num : (0 : ℝ) < 16) (ceiling0 j)) J 0 4 3
-      V₁ side join jets₁ lead)
-    {V₂ : Set (Space n)} {jets₂ : ℕ} (position : BranchPositionIn X room B J (min r ρ) V₂ jets₂) :
-    SheetReadsIn X room B mark power J N β ρ (V₁ ∩ V₂) side join (max jets₁ jets₂) lead := by
-  intro R ι A weight joins jet taylor back angular tuned explicit slowA floor control inner less powers
-  exact exists_sheetReadsForFamily X room B N1 r0 η0 squares seams (fun _ short => mem_wordRequest short) position
-    A ((le_max_right _ _).trans jet) ((le_max_right _ _).trans taylor) tuned
-    (reads A weight joins ((le_max_left _ _).trans jet) ((le_max_left _ _).trans taylor)
-      (back.trans_lt ((lt_add_one β).trans_le (le_max_right _ _))) angular tuned explicit slowA floor control inner less powers)
-
-/-- The sheets near the branch at all far targets of a tuned family: their derivatives, and their seams on the own
-collars, with one lead for every backstep and every join ceilings below a cap.
-Source: `03-separation.tex:191–204`; `04-calculus.tex:825–869,889–961,971–996`. -/
-theorem exists_sheetReads {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    {power : ℝ} (leads : ∀ c, ChartReadLeads (S.tuple.core c) W.chart power mark) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem)
-    {order : ℕ} (serve : ServesFrame W.chart mark order power) {J : ℕ} (orders : order ≤ J)
-    {N : ℕ} (N1 : 1 ≤ N) (sharp : 7 ≤ order) (held : Finset (Fin m)) :
-    ∃ cap : Fin m → ℝ, (∀ j, 0 < cap j) ∧ ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (β : ℝ) {ceiling : Fin m → ℝ}
-    (ceiling0 : ∀ j, 0 < ceiling j), (∀ j, 4 * ceiling j ≤ cap j) →
-    ∃ (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ) (ρ : ℝ), IsOpen V ∧ b ∈ V ∧
-      (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧ 0 < ρ ∧
-      SheetReadsIn X room B mark power J N β ρ V side join jets lead := by
-  classical
-  obtain ⟨r, η, r0, η0, squares⟩ := (CoreSquare.ofSystem S).squareRead_uniform
-  obtain ⟨ρ, ρ0, seams⟩ := exists_limitSeam_uniform P
-  obtain ⟨cap, cap0, readsAll⟩ := exists_branchReads X leads anchors room B serve orders
-    (wordRequest m k (Fin.append b u) 0 0 held fun _ => (one_pos : (0 : ℝ) < 1))
-    (fun U hU => absurd hU (List.not_mem_nil)) (branchWordOrderBound m k (Fin.append b u) (N + 1)) sharp (weight₀ := 0)
-    (power₀ := 4) (outer := 3) le_rfl (by norm_num) le_rfl (by norm_num)
-  -- one lead for the class of the word requests through the order
-  obtain ⟨lead, lead0, readsQ⟩ := readsAll
-    (wordRequest m k (Fin.append b u) (N + 1) 0 held fun _ => (one_pos : (0 : ℝ) < 1))
-    (wordRequest_keeps (Nat.zero_le (N + 1)) _ _) (wordRequest_ordersBelow _)
-  refine ⟨fun j => cap j / 4, fun j => div_pos (cap0 j) four_pos, lead, lead0, fun β ceiling ceiling0 capped => ?_⟩
-  obtain ⟨V₁, side, join, jets₁, openV₁, inV₁, join0, reads⟩ := readsQ _
-    (wordRequest_sameBeforeCeiling 0 β held _ fun j => mul_pos (by norm_num : (0 : ℝ) < 16) (ceiling0 j))
-    (fun j => by have h : 4 * ceiling j ≤ cap j / 4 := capped j; show 16 * ceiling j ≤ cap j; linarith)
-    (wordRequest_gaps _)
-  obtain ⟨V₂, jets₂, openV₂, inV₂, position⟩ := exists_branchPosition X anchors room B J (lt_min r0 ρ0)
-  exact ⟨V₁ ∩ V₂, side, join, _, ρ, openV₁.inter openV₂, ⟨inV₁, inV₂⟩,
-    fun j => ⟨(join0 j).1, fun h => le_of_mul_le_mul_left ((join0 j).2 h) (by norm_num : (0 : ℝ) < 16)⟩, ρ0,
-    (exists_sheetReads_at X anchors room B N1 β held ceiling0 r0 η0 squares ρ0 seams join0 reads position)⟩
-
-/-- Over a square read in one room up to each order and a chart which serves every request in one neighbourhood with
-the starts of the trials and one lead per class, with angular laws of one room, the sheets near the branch have their
-derivatives and seams within one radius, below one cap of the join ceilings fixed before the orders and a floor of the
-ceilings of the service, and for each bound of the orders in one neighbourhood for every order up to the bound, with
-one lead for every backstep.
-Source: `03-separation.tex:191–204`; `04-calculus.tex:825–869,889–961,971–996`. -/
-theorem exists_roomSheetReads {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (oneRoom : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    {near₀ : Set (ComplexSpace (n + q))}
-    (serves : OrderJetCeilings (JointGrowth.ServesStartsLed W.chart mark order power near₀))
-    (opened₀ : IsOpen near₀) (inside₀ : complexify (Fin.append b u) ∈ near₀)
-    (leads : ∀ c, RoomReadLeads (S.tuple.core c) W.chart power mark) {J : ℕ} (orders : order ≤ J) (sharp : 7 ≤ order)
-    (held : Finset (Fin m)) {floor : Fin m → ℝ} (floor0 : ∀ j, 0 < floor j)
-    (floorServes : ∀ T : ℕ, ∃ jets : ℕ, ∀ Wf : PacketRequest m (n + q) k (Fin.append b u), Wf.jetOrder ≤ T →
-      Wf.taylorOrder ≤ T → (∀ j, Wf.maximumJoinEpsilon j ≤ floor j) →
-      JointGrowth.ServesStartsLed W.chart mark order power near₀ jets Wf) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ∃ cap : Fin m → ℝ, (∀ j, 0 < cap j) ∧
-    ∀ T : ℕ, ∃ V : Set (Space n), IsOpen V ∧ b ∈ V ∧ ∀ {N : ℕ}, 1 ≤ N → N + 1 ≤ T →
-      ∃ jets : ℕ, ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (β : ℝ) {ceiling : Fin m → ℝ}
-      (ceiling0 : ∀ j, 0 < ceiling j), (∀ j, 4 * ceiling j ≤ cap j) → ∃ (side : ℝ) (join : Fin m → ℝ),
-      (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧
-      SheetReadsIn X room B mark power J N β ρ V side join jets lead := by
-  classical
-  obtain ⟨r, η, r0, η0, squares⟩ := (CoreSquare.ofSystem S).squareRead_uniform
-  obtain ⟨ρ, ρ0, seams⟩ := exists_limitSeam_uniform P
-  let Q₀ := wordRequest m k (Fin.append b u) 0 0 held fun _ => (one_pos : (0 : ℝ) < 1)
-  obtain ⟨V₂, openV₂, inV₂, positions⟩ := exists_roomBranchPosition X oneRoom anchors room B (lt_min r0 ρ0) (J + 2)
-  obtain ⟨jets₂, position⟩ := positions J le_rfl
-  obtain ⟨cap, cap0, readsAllT⟩ := exists_roomBranchReads X oneRoom anchors room B serves opened₀ inside₀ leads Q₀
-    (fun U hU => absurd hU (List.not_mem_nil)) sharp (weight₀ := 0) (power₀ := 4) (outer := 3) le_rfl (by norm_num)
-    le_rfl (by norm_num) floor0 floorServes
-  refine ⟨ρ, ρ0, fun j => cap j / 4, fun j => div_pos (cap0 j) four_pos, fun T => ?_⟩
-  let bound := branchWordOrderBound m k (Fin.append b u) (max T (J + 2))
-  have topBound : max T (J + 2) ≤ bound := le_max_left _ _
-  obtain ⟨V₁, openV₁, inV₁, readsAll⟩ := readsAllT bound
-  refine ⟨V₁ ∩ V₂, openV₁.inter openV₂, ⟨inV₁, inV₂⟩, fun {N} N1 belowN => ?_⟩
-  obtain ⟨jets₁, readsT⟩ := readsAll J orders ((le_max_right T (J + 2)).trans topBound)
-  have within : branchWordOrderBound m k (Fin.append b u) (N + 1) ≤ bound := max_le_max (belowN.trans (le_max_left _ _)) le_rfl
-  have words := wordRequest_ordersBelow (m := m) (k := k) (c := Fin.append b u) (N := N + 1) (β := 0) (held := held)
-    fun _ => (one_pos : (0 : ℝ) < 1)
-  -- one lead for the class of the word requests through the order
-  obtain ⟨lead, lead0, readsQ⟩ := readsT
-    (wordRequest m k (Fin.append b u) (N + 1) 0 held fun _ => (one_pos : (0 : ℝ) < 1))
-    (wordRequest_keeps (Nat.zero_le _) _ _)
-    ⟨words.1.trans within, words.2.1.trans within, fun w hw => (words.2.2 w hw).trans within⟩
-  refine ⟨max jets₁ jets₂, lead, lead0, fun β ceiling ceiling0 capped => ?_⟩
-  obtain ⟨side, join, join0, reads⟩ := readsQ _
-    (wordRequest_sameBeforeCeiling 0 β held _ fun j => mul_pos (by norm_num : (0 : ℝ) < 16) (ceiling0 j))
-    (fun j => by have h : 4 * ceiling j ≤ cap j / 4 := capped j; show 16 * ceiling j ≤ cap j; linarith)
-    (wordRequest_gaps _)
-  exact ⟨side, join,
-    fun j => ⟨(join0 j).1, fun h => le_of_mul_le_mul_left ((join0 j).2 h) (by norm_num : (0 : ℝ) < 16)⟩,
-    (exists_sheetReads_at X anchors room B N1 β held ceiling0 r0 η0 squares ρ0 seams join0 reads position)⟩
-#print axioms exists_branchPosition_at
-#print axioms exists_branchPosition
-#print axioms exists_roomBranchPosition
-#print axioms exists_sheetReadsForFamily
-#print axioms exists_sheetReads_at
-#print axioms exists_sheetReads
-#print axioms exists_roomSheetReads
 
 end Hilbert16.CleanRoom

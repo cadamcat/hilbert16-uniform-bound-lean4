@@ -1,34 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.CleanRoom.Calculus.PreparedAnswerDataShortWindows
+import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
 /-! # Restricting the selected answers by a condition on each active request
 
 The working list, canonical cuts and precision estimates are unchanged.
 Only active occurrences must supply the additional condition.
 Source: `04-calculus.tex:34–77,223–241,407–432,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -68,12 +47,6 @@ theorem FullFloor.guarded {a : S.Answer} {part : Set (Fin v)} {r : ℝ} {pos : 0
     (paid : S.FullFloor a part r pos) : (S.guarded guard).FullFloor a part r pos :=
   fun family _ index on => paid family index on.1
 
-theorem FittedLater.guarded {a next : S.Answer} {part : Set (Fin v)} {R : ListRequest m n k v b}
-    (paid : S.FittedLater a part R next)
-    (ok : ∀ e ∈ part, guard e next) :
-    (S.guarded guard).FittedLater a part R next :=
-  ⟨⟨paid.1, ok⟩, paid.2⟩
-
 theorem initial_guarded {R : PacketRequest m n k b}
     (cls : ScheduledInitialClass S R) {r : ℝ} {pos : 0 < r}
     (select : cls.SelectsWhen False (fun a => S.FullFloor a univ r pos ∧ ∀ e, guard e a)) :
@@ -93,11 +66,6 @@ theorem initial_guarded {R : PacketRequest m n k b}
   exact ⟨a, W, ⟨on, fun e _ => recorded e⟩, common, advance, joins, wide, jet, taylor, fixed,
     reserve, fun _ => paid.guarded guard⟩
 
-#print axioms ShortWindows.guarded
-#print axioms FullFloor.guarded
-#print axioms FittedLater.guarded
-#print axioms initial_guarded
-
 theorem ShortWindows.tracked (short : S.ShortWindows) : (S.tracked condition).ShortWindows where
   fits := short.fits
   orders := short.orders
@@ -112,9 +80,5 @@ theorem FittedLater.tracked {a next : S.Answer} {part : Set (Fin v)} {R : ListRe
     (ok : ∀ e ∈ part, condition e ((S.working next).member e)) :
     (S.tracked condition).FittedLater a part R next :=
   ⟨⟨paid.1, ok⟩, paid.2⟩
-
-#print axioms ShortWindows.tracked
-#print axioms FullFloor.tracked
-#print axioms FittedLater.tracked
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

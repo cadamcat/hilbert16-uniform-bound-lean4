@@ -1,41 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.BranchScheme
 import Hilbert16.CleanRoom.Calculus.BranchTubes
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
 import Hilbert16.CleanRoom.Calculus.FixedWindowEquationBranchReads
-import Hilbert16.CleanRoom.Calculus.FreeColumnAllOrders
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeReserve
-import Hilbert16.CleanRoom.Calculus.PreparedRoomSheets
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
-import Hilbert16.CleanRoom.Calculus.SheetPoints
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ExponentialMonomial.SeriesTail
 /-! # Short-cut room sheets on two reserved native classes
 Source: `03-separation.tex:91–147,191–205`; `04-calculus.tex:46–77,795–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -213,41 +185,5 @@ theorem exists_preparedWindowRoomSheetPlanForClasses_atRadius {S : RealSquarePac
   obtain ⟨side, join, joins, sheets⟩ := read β ceiling0 capped
   refine ⟨side, join, joins, fun {R ι} A {nonnegative} prepared back weight angles jet taylor tuned control powers fringe => ?_⟩
   exact sheets A ⟨prepared, fringe⟩ back weight angles jet taylor tuned control powers
-
-/-- The terminal seam radius can be selected with the limiting square. -/
-theorem exists_preparedWindowRoomSheetPlanForClasses {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {old : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {J : ℕ} {power : ℝ}
-    {Y : CentreScheme F n q}
-    (scheme : SchemeOf room B Y) (exponent : crudeExponent m (Y.order + 1) m ≤ Y.power) (fine : J + 3 ≤ Y.broad)
-    (centred : Y.broad ≤ Y.order) {broad N : ℕ} (low : J + 3 ≤ broad) (mid : broad < N) (deep : Y.broad < N)
-    {M : ℕ} (M1 : 1 ≤ M) {weight₀ power₀ outer : ℝ} (less : outer < power)
-    (held : Finset (Fin m))
-    (rootSchedule : PreparedWindowBranchRoomSchedule X room B old J power weight₀ power₀ outer N held)
-    (readSchedule : PreparedWindowBranchRoomSchedule X room B old J power 0 4 3 (M + 1) held)
-    (src : Set (Space (n + k))) {tag : Tag}
-    (tagged : ∀ y ∈ src, W.chart.realLift (realOrdinaryGraphInput y (B.value y)) = tag) :
-    ∃ (cap : Fin m → ℝ), (∀ j, 0 < cap j) ∧ ∃ (reserve : ℝ), 0 ≤ reserve ∧
-      ∃ (V : Set (Space n)) (jets : ℕ) (ρ : ℝ), IsOpen V ∧ b ∈ V ∧ 0 < ρ ∧
-        ∀ (β : ℝ) {ceiling : Fin m → ℝ}, (ceiling0 : ∀ j, 0 < ceiling j) → (∀ j, 4 * ceiling j ≤ cap j) →
-          ∃ (side : ℝ) (join : Fin m → ℝ),
-            (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧
-            ∀ {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b R ι) {nonnegative : 0 ≤ reserve}
-              (P : PreparedBeforeData A reserve nonnegative),
-              R.backstep ≤ β → side ≤ R.minimumSideWeight → (∀ j, R.maximumJoinEpsilon j ≤ join j) →
-              jets ≤ R.jetOrder → jets ≤ R.taylorOrder → (∀ i, TunedFreeRules (A.test i).path) →
-              Nonempty (OrdinaryTaylorControl A R.taylorOrder) →
-              (∀ i, (A.test i).geometry.sidePower ≤ outer) → P.RetainsFringe →
-              ∃ broadRadius C p : ℝ, 0 < broadRadius ∧ 0 < C ∧ 0 < p ∧
-                RoomFamilySheets S src W.chart room B Y old tag V A weight₀ power₀ N broad M ρ broadRadius C p 0 := by
-  obtain ⟨ρ, ρ0, seams⟩ := exists_limitSeam_uniform P
-  obtain ⟨cap, cap0, reserve, reserve0, V, jets, opened, germ, read⟩ :=
-    exists_preparedWindowRoomSheetPlanForClasses_atRadius X anchors room B scheme exponent fine centred low mid deep
-      M1 less ρ0 seams held rootSchedule readSchedule src tagged
-  exact ⟨cap, cap0, reserve, reserve0, V, jets, ρ, opened, germ, ρ0, @read⟩
-
-#print axioms exists_preparedWindowRoomSheetPlanForClasses_using
-#print axioms exists_preparedWindowRoomSheetPlanForClasses_atRadius
-#print axioms exists_preparedWindowRoomSheetPlanForClasses
 
 end Hilbert16.CleanRoom

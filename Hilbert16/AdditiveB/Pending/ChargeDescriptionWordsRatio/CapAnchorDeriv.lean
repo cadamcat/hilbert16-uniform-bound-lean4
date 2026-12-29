@@ -1,14 +1,5 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveB.ChargeDescriptionDeriv
 import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapAnchorBasic
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapDerivInner
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapDerivTail
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapDerivW
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapEmit
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapPiece
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapProfileEuler
-import Hilbert16.AdditiveB.Pending.ChargeDescriptionWordsRatio.CapProfileShear
-import Hilbert16.Blueprint.Controls
 /-! # Neighbouring anchors of the derivatives of capped kernel pieces
 
 Each derivative of a capped kernel piece keeps its anchor stability: the derived fringe at `R` and

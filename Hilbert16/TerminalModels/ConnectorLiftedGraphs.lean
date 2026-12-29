@@ -1,19 +1,5 @@
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalModels.ConnectorCoordinateExpressions
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorNormalization
-import Hilbert16.TerminalModels.ConnectorPresentation
-import Hilbert16.TerminalModels.ConnectorPresentations
-import Hilbert16.TerminalModels.FieldCoordinates
-import Hilbert16.TerminalModels.LiteralArithmetic
 import Hilbert16.TerminalModels.VectorTriangularGraphStatement
 /-! # Independent signed clock increments in ordinary connector graphs -/
 
@@ -154,7 +140,5 @@ theorem exists_connector_lifted_graph (htri : vectorTriangularGraphClaim)
       simp only [connectorGraphExpression, Fin.append_right]
       exact (Literal.regular_sub _ _ _).mpr ⟨trivial,
         connectorLiftedComponentExpression_regular d horizontal sign (Fin.castAdd _) (Fin.natAdd _ 0) i z hv hs⟩
-
-#print axioms exists_connector_lifted_graph
 
 end Hilbert16.TerminalModels

@@ -1,24 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BackgroundJetComparison
 import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.ServedBackgrounds
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TrialPointReads
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowServiceStarts
 import Hilbert16.CleanRoom.Calculus.WindowServingReads
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Side bounds at anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -131,7 +115,5 @@ theorem JointGrowth.WindowServesRequestAt.insideSide {mark : (ℂ → Fin k → 
   rw [show (fun l => (f l).value) = fun l => (T.geometry.determination sign j).logarithm l z from funext value]
   rw [barrier_eq_logBarrier] at barrier
   exact one_pos.trans_le barrier
-
-#print axioms JointGrowth.WindowServesRequestAt.insideSide
 
 end Hilbert16.CleanRoom

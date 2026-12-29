@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveB.MajorantDefs
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The value of the composition majorant in closed form -/
 
 noncomputable section

@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
 import Hilbert16.FramePolynomial.HeldContextItems
-import Hilbert16.FramePolynomial.MatchingContextCuts
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -190,34 +178,5 @@ theorem framePolyContext_next_exists {C : PacketCore Tag F n b}
   refine ⟨J, later, hDemands, paid.trans (D.availability.requested h J later hDemands), ?_,
     collar.trans (D.availability.collar_window h J later hDemands)⟩
   exact (D.availability.extension_joins h J later hDemands).trans retained
-
-/-- Select the next actual context on a retained prefix after adding
-the matching cuts of the later output. Source: 03-separation.tex:132–147,
-191–205; 04-calculus.tex:141–158,291–313. -/
-theorem framePolyContext_matchingNext_exists {C : PacketCore Tag F n b}
-    (D : PacketData C) (h : D.availability.History) (S : PacketRequest m n k b)
-    (hSO : S.Refines (D.availability.state h).request)
-    (R' : PacketRequest m n k b)
-    (hext : LaterRequestExtension (S.frameOverlay (D.availability.state h).request) R')
-    (held : HeldDemandsKept (S.frameOverlay (D.availability.state h).request) R') :
-    let O := (D.availability.state h).request
-    let B := closeNewChildren C O R'
-    ∃ (J : PacketRequest m n k b) (later : LaterRequestExtension O J) (paid : HeldDemandsKept O J),
-      B.Refines (D.availability.state (D.availability.next h J later paid)).request ∧
-      (D.availability.state (D.availability.next h J later paid)).request.retainedJoins = R'.retainedJoins ∧
-      R'.collarWindowConstant ≤
-        (D.availability.state (D.availability.next h J later paid)).request.collarWindowConstant := by
-  intro O B
-  have kept : O.KeepsJoinedTransitions R' := by
-    intro t ht hj
-    exact hSO.2.2.2.2.2.2.1 t (hext.2.2.2.2.2.2 t ht hj)
-  have prepared : HeldDemandsKept O B :=
-    closeNewChildren_held (heldDemandsKept_of_frameOverlay hSO held)
-  exact framePolyContext_next_exists D h S hSO R' hext B (refines_closeNewChildren C O R')
-    rfl (fun _ _ => rfl) (fun _ mem fresh => (fresh mem).elim) kept held prepared
-
-#print axioms framePolyContext_laterRequest_exists
-#print axioms framePolyContext_next_exists
-#print axioms framePolyContext_matchingNext_exists
 
 end Hilbert16.FramePolynomial

@@ -1,6 +1,5 @@
 import Hilbert16.Preparation.CellSubpartitions
 import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
 /-!
 # Analytic partitions subordinate to compatible finite covers
 

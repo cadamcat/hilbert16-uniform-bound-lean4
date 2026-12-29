@@ -1,16 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.ColumnPatch
 import Hilbert16.CleanRoom.Calculus.PatchedDetermination
-import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
-import Hilbert16.CleanRoom.Calculus.TrialPathEstimates
 /-! # A determination on the plane which agrees with a given one near a column
 
 A determination is given on an open set, near a regular one on the plane. Near the inner part of one vertical segment it
 is the restriction of a determination on the plane, whose regular trial data are those of the regular one.
 Source: `02-flags.tex:352–364,389–407,581–634`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -148,7 +142,5 @@ theorem exists_columnDetermination : ∃ c : ℝ, 1 ≤ c ∧ ∀ {m k : ℕ} {F
       · exact Or.inl same
       · exact Or.inr ⟨inside, by simpa [signedHeight, lateralSign] using height, bound⟩
     · refine near z h₁ ?_ ?_ <;> simp [signedHeight, lateralSign] at h₂ h₃ <;> linarith
-
-#print axioms exists_columnDetermination
 
 end Hilbert16.CleanRoom

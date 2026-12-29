@@ -1,9 +1,5 @@
 import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCells
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Packages
 /-! # Definable choice in the last coordinate -/
 

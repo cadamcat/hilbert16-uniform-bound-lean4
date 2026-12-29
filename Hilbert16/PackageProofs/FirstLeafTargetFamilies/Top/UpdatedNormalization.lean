@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ChildPieceValues
 /-!
 # The exact additional factor in a child normalization

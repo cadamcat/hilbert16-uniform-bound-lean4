@@ -4,7 +4,6 @@ import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedWF
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedIntegerProfiles
 /-! # Independent one-rate coordinates and a bounded middle time shift -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint

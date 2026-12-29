@@ -1,36 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.MixedLayers.Pending.PacketTestControlsBackground
+import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.NumericalControl
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.ComplexifyBall
-import Hilbert16.OneRateLayers.Pending.LiftCoherence
-import Hilbert16.OneRateLayers.Pending.RefinesTrans
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.RawPackets.ChartCohortResponses
 import Hilbert16.RawPackets.ChartCohortRestriction
 import Hilbert16.RawPackets.ChartFrameProvenance
 /-! # Concrete chart factories with common-threshold response sources
@@ -40,7 +11,6 @@ plan, growth bound and estimate floors before any existential projection.
 Source: `03-separation.tex:62–112`; `04-calculus.tex:90–158`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.OneRateLayers.ChartDispersal
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPackets
@@ -241,46 +211,5 @@ theorem exists_chartFramePacket_with_growthSource_and_completeSourceRetention (X
     X.exists_chartFramePacket_with_completeSourceRetention
   exact ⟨Q, hcore, hplan, hrooms, harray, htrans, hlabels, huses,
     hgrowth, hjet, hside, hstarts, hrebase, hdataGrowth, hresponse, W, hdata⟩
-
-/-- The same concrete construction retains both source laws, the original
-response and the growth constants before its witness is selected. Starts
-for smaller rooms may depend on the individual member.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,90–158. -/
-theorem exists_chartFramePacket_with_growthSource_and_sourceRetention (X : ChartDispersal A word array E) :
-    ∃ Q : ChartFramePacket A word E X.freeDomain,
-      Q.core = X.core ∧ HEq Q.data.plan X.plan ∧
-      HEq Q.data.familyRooms (fun (R : PacketRequest m n k b) (ι : Type)
-        (T : ControlledPacketTests F b (X.plan R).working ι) =>
-        ∀ i, ChartTestRooms E (T.test i)) ∧ Q.core.tree.array = array ∧
-      (∀ t, Q.core.transitionDomains t = []) ∧
-      (∀ x, Q.core.labelDomains x = []) ∧
-      (∀ u, Q.core.useDomains u = []) ∧ Q.growthBound = X.growthBound ∧
-      Q.growthJetOrder = X.growthJetOrder ∧ Q.growthSideWeight = X.growthSideWeight ∧
-      Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions Q.data.uniform_forward_anchors ∧
-      Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains Q.data.uniform_forward_anchors ∧
-      Q.data.uniform_forward_anchors.growthBound = X.growthBound ∧
-      HEq Q.data.planned_response (suppliedFreePlannedResponse X) := by
-  obtain ⟨Q, hcore, hplan, hrooms, harray, htrans, hlabels, huses,
-      hgrowth, hjet, hside, hstarts, hrebase, hdataGrowth, hresponse, _⟩ :=
-    X.exists_chartFramePacket_with_growthSource_and_completeSourceRetention
-  exact ⟨Q, hcore, hplan, hrooms, harray, htrans, hlabels, huses,
-    hgrowth, hjet, hside, hstarts, hrebase, hdataGrowth, hresponse⟩
-
-/-- The actual chart-frame packet retains the dispersal's exact core and
-plan, literal family-room predicate, growth function and estimate floors.
-Source: `04-calculus.tex:90–158`; `11-counting.tex:838–871`. -/
-theorem exists_chartFramePacket_with_growthSource (X : ChartDispersal A word array E) :
-    ∃ Q : ChartFramePacket A word E X.freeDomain,
-      Q.core = X.core ∧ HEq Q.data.plan X.plan ∧
-      HEq Q.data.familyRooms (fun (R : PacketRequest m n k b) (ι : Type)
-        (T : ControlledPacketTests F b (X.plan R).working ι) =>
-        ∀ i, ChartTestRooms E (T.test i)) ∧ Q.core.tree.array = array ∧
-      (∀ t, Q.core.transitionDomains t = []) ∧
-      (∀ x, Q.core.labelDomains x = []) ∧
-      (∀ u, Q.core.useDomains u = []) ∧ Q.growthBound = X.growthBound ∧
-      Q.growthJetOrder = X.growthJetOrder ∧ Q.growthSideWeight = X.growthSideWeight := by
-  obtain ⟨Q, hcore, hplan, hrooms, harray, htrans, hlabels, huses, hgrowth, hjet, hside, _⟩ :=
-    X.exists_chartFramePacket_with_growthSource_and_sourceRetention
-  exact ⟨Q, hcore, hplan, hrooms, harray, htrans, hlabels, huses, hgrowth, hjet, hside⟩
 
 end Hilbert16.OneRateLayers.ChartDispersal

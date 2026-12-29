@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
 import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
-import Hilbert16.Separation.GoodPhase
 /-! # Phase bounds on retained good contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -52,8 +46,5 @@ theorem uniformGoodContourPhase_of_restriction (phase : UniformGoodContourPhase 
   change |fderiv ℝ _ z 1| ≤ _
   rw [localLog.fderiv_eq (𝕜 := ℝ), reference i]
   simpa only [z, room, good i sign j u past] using bound i sign j u oldStart late
-
-#print axioms good_height_mem_belowSide
-#print axioms uniformGoodContourPhase_of_restriction
 
 end Hilbert16.CleanRoom

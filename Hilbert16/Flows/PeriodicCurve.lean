@@ -1,10 +1,9 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.Flows.Basic
-import Hilbert16.Flows.PeriodicOrbit
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
+import Hilbert16.Flows.PeriodicOrbit
 noncomputable section
 
 namespace Hilbert16.Blueprint.Packages

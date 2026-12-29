@@ -1,19 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # The free logarithms of a selected path are entire
 
 Every free rule is an explicit entire formula in the later free logarithms. The real free coordinates and
 the real input of a path are therefore smooth on the whole real line, also at the first column of the
 worked ray. Source: `02-flags.tex:288–336,429–487`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -100,14 +91,6 @@ theorem _root_.Hilbert16.Blueprint.FollowsFreeRules.freePoint_contDiff {P : Free
   refine contDiff_pi.mpr fun j => Complex.reCLM.contDiff.comp ?_
   exact ((Complex.contDiff_exp (𝕜 := ℂ)).restrict_scalars ℝ).comp (contDiff_pi.mp rules.freeLog_contDiff j)
 
-/-- The real input of a path with smooth ordinary coordinates is smooth on the whole real line. -/
-theorem _root_.Hilbert16.Blueprint.FollowsFreeRules.freePathInput_contDiff {n : ℕ} {P : FreePath F} (rules : FollowsFreeRules P)
-    {x : ℝ → Space n} (smooth : ContDiff ℝ ∞ x) : ContDiff ℝ ∞ (freePathInput P x) := by
-  refine contDiff_pi.mpr fun j => ?_
-  refine Fin.addCases (fun l => ?_) (fun l => ?_) j
-  · simpa only [freePathInput, Fin.append_left] using contDiff_pi.mp smooth l
-  · simpa only [freePathInput, Fin.append_right] using contDiff_pi.mp rules.freePoint_contDiff l
-
 /-- Raise every level of a threshold by one. -/
 def _root_.Hilbert16.Blueprint.RateThreshold.raise (H : Blueprint.RateThreshold m) : Blueprint.RateThreshold m :=
   ⟨H.comparisons.map fun e => (e.1, e.2 + 1)⟩
@@ -137,9 +120,5 @@ theorem CommonFar.raise {n : ℕ} {b : Space n} {R : PacketRequest m n k b} {ι 
   intro e he
   obtain ⟨e', mem, rfl⟩ := List.mem_map.mp he
   exact common e' mem
-
-#print axioms FollowsFreeRules.freeLog_entire
-#print axioms FollowsFreeRules.freePathInput_contDiff
-#print axioms RateThreshold.raise_near
 
 end Hilbert16.CleanRoom

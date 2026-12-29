@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.MixedTrees.InputCount
+import Hilbert16.Blueprint.Elimination.MixedTrees.Term
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFreeOutput
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Term
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Explicit majorants of ordered mixed trees
 

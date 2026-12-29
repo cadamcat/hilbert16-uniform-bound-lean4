@@ -1,38 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClasses
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeFringe
-import Hilbert16.CleanRoom.Calculus.PreparedSheetReference
-import Hilbert16.CleanRoom.Calculus.PreparedWindowBranchReadPlan
-import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
-import Hilbert16.CleanRoom.Calculus.PreparedWindowSchedules
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBandReads
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowSideReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Branch point reads using the fixed rooms of the selected equations
 Source: `03-separation.tex:91–147`; `04-calculus.tex:46–77,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,7 +49,6 @@ def WindowBranchReadsUsing {S : RealSquarePacketSystem P} {W : WideChart S.conte
         Nonempty (OrdinaryTaylorControl A R.taylorOrder) →
         ∀ inner : ℝ, inner < power → (∀ i, (A.test i).geometry.sidePower ≤ inner) →
           BranchPointReads X room B mark Q J weight₀ power₀ outer V 0 A
-
 
 /-- Point reads at the later cut of one actual finite old request. -/
 def WindowBranchReadsOnRequestWithReference {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
@@ -136,29 +109,6 @@ theorem exists_preparedWindowBranchReads_of_fixedServices_withReference
   exact read Q equations service.equationAngles inside service.sideFits service.equationBackFits
     service.sideLeadFits service.equationSpan service.sideSpan
 
-/-- The point reader on the full prepared family. -/
-theorem exists_preparedWindowBranchReads_of_fixedServices
-    {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order J : ℕ} (orders : order ≤ J)
-    {power weight₀ power₀ outer span step reserve : ℝ} (span0 : 0 < span) (step0 : 0 ≤ step)
-    (enough : span + step + 1 < reserve) (words paidOrder : ℕ) (held : Finset (Fin m))
-    (cap : Fin m → ℝ) (cap0 : ∀ j, 0 < cap j)
-    {equationRoom sideRoom : Set (ComplexSpace (n + q))} {equationJets sideJets : ℕ}
-    (selected : ∀ (β : ℝ) {angles : Fin m → ℝ} (positive : ∀ j, 0 < angles j), (∀ j, angles j ≤ cap j) →
-      let Q := windowWordRequest m k (Fin.append b u) words paidOrder β held positive
-      ∃ service : PreparedWindowBranchServices (S := S) (W := W) mark order power weight₀ power₀ outer span step Q,
-        service.equationRoom = equationRoom ∧ service.equationJets = equationJets ∧
-          service.sideRoom = sideRoom ∧ service.sideJets = sideJets) :
-    ∃ (V : Set (Space n)) (jets : ℕ), IsOpen V ∧ b ∈ V ∧
-      ∀ (β : ℝ) {angles : Fin m → ℝ} (positive : ∀ j, 0 < angles j), (∀ j, angles j ≤ cap j) →
-        let Q := windowWordRequest m k (Fin.append b u) words paidOrder β held positive
-        WindowBranchReadsOnRequest X room B mark J power weight₀ power₀ outer Q V jets reserve := by
-  obtain ⟨V, jets, opened, germ, read⟩ :=
-    exists_preparedWindowBranchReads_of_fixedServices_withReference X anchors room B orders span0 step0 enough
-      words paidOrder held cap cap0 selected
-  exact ⟨V, jets, opened, germ, fun β {angles} positive bounded => (read β positive bounded).of_prepared⟩
-
 /-- The selected native replies serve the class on a room and jet budget
 fixed before the old backstep and retained angles are given. -/
 theorem exists_preparedWindowBranchReads_of_nativeFrameClasses_withReference
@@ -200,30 +150,5 @@ theorem exists_preparedWindowBranchReads_of_nativeFrameClasses
       weight0 strict top low words frame native
   exact ⟨cap, cap0, reserve, paid, nonnegative, V, jets, opened, germ,
     fun β {angles} positive bounded => (read β positive bounded).of_prepared⟩
-
-/-- Reserve the same real reading room when the frame uses one common angle ceiling. -/
-theorem exists_preparedWindowBranchReads_of_nativeSelections
-    {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order J : ℕ} (orders : order ≤ J) (order7 : 7 ≤ order)
-    {power weight₀ power₀ outer : ℝ} (weight0 : 0 ≤ weight₀) (strict : outer < power₀)
-    (top : power₀ ≤ 4) (low : 2 ≤ power₀) {depth : RayDepth W.chart}
-    (words : ℕ) (frameCap : Fin m → ℝ) (frameCap0 : ∀ j, 0 < frameCap j)
-    (frame : ∀ R : PacketRequest m (n + q) k (Fin.append b u), (∀ j, R.maximumJoinEpsilon j ≤ frameCap j) →
-      ∃ (near : Set (ComplexSpace (n + q))) (jets : ℕ), IsOpen near ∧ complexify (Fin.append b u) ∈ near ∧
-        WindowServesRoomsWith W.chart mark order power near depth jets R)
-    (native : NativeWindowEquationSelections S W mark power words) :
-    ∃ (cap : Fin m → ℝ), (∀ j, 0 < cap j) ∧ ∃ (reserve : ℝ) (paidOrder : ℕ), 0 ≤ reserve ∧
-      ∃ (V : Set (Space n)) (jets : ℕ), IsOpen V ∧ b ∈ V ∧
-        ∀ (β : ℝ) {angles : Fin m → ℝ} (positive : ∀ j, 0 < angles j), (∀ j, angles j ≤ cap j) →
-          let Q := windowWordRequest m k (Fin.append b u) words paidOrder β Finset.univ positive
-          WindowBranchReadsOnRequest X room B mark J power weight₀ power₀ outer Q V jets reserve :=
-  exists_preparedWindowBranchReads_of_nativeFrameClasses X anchors room B orders order7 weight0 strict top low words
-    (nativeWindowFrameClasses_of_commonCeiling frameCap frameCap0 frame) native
-
-#print axioms exists_preparedWindowBranchReads_of_nativeFrameClasses_withReference
-#print axioms exists_preparedWindowBranchReads_of_nativeFrameClasses
-#print axioms exists_preparedWindowBranchReads_of_nativeSelections
-#print axioms exists_preparedWindowBranchReads_of_fixedServices
 
 end Hilbert16.CleanRoom

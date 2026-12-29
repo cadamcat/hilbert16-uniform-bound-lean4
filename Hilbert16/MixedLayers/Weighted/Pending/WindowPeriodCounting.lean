@@ -1,5 +1,5 @@
 import Hilbert16.SafeColumns.Lattice
-import Hilbert16.SafeColumns.SlowVariation
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 noncomputable section
 
 namespace Hilbert16.MixedLayers

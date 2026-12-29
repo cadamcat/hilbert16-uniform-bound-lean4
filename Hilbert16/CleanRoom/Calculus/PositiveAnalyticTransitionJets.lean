@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
 /-! # Transition remainders as derivatives of one function
 
@@ -20,7 +9,6 @@ exponential of the current scale, all read at representatives of the evaluation'
 determinations on one open room.
 Source: `03-separation.tex:132–147`; `04-calculus.tex:95–109,291–306`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -124,9 +112,5 @@ theorem transitionRemainderJet_eq (E : PacketEvaluation C T) (t : TransitionRequ
         Complex.exp (-(c : ℂ) * room.scaleValue t.band x) * child c x) (T.input z) :=
   transitionRemainderJet_eq_of_weights E E t terms hz (fun _ => rfl) room htag hW hxW hWroom
     hparent hchild hparent_jet hchild_jet word
-
-#print axioms weightedChild_jet
-#print axioms transitionRemainderJet_eq_of_weights
-#print axioms transitionRemainderJet_eq
 
 end Hilbert16.CleanRoom.PositiveAnalytic

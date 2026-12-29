@@ -1,29 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.Family
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FrameBackgrounds
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Differentiated
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Evaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.LabelGrowth
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Uniform
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Differentiated
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.LabelGrowth
 /-! # Chart responses retaining the datum's planned transition cuts -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -172,69 +155,5 @@ theorem chartFramePacket_controlled_response_planned_receipt {a : ℕ} {K : Scal
     exact ⟨fun i j => (congrFun (W.epsilon i) j).trans (keep.1 i j),
       fun i sign j u hu hB => (congrFun (W.good i sign j) u).trans
         (keep.2 i sign j u (after_response i sign j u hu) hB)⟩
-
-/-- A planned chart response retains the original ordinary tests, all
-planned cuts and label-growth bounds, and a working anchor no earlier than
-the input anchor. Source: 03-separation.tex:91–112; 04-calculus.tex:46–77. -/
-theorem chartFramePacket_controlled_response_planned_inputs {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {C : RealFlagCoordinates F n b}
-    {A : PrimitiveFlagMap model C} {word : List (Fin a)} {E : FlagChartExtension C}
-    {V : Set (Space k)} (P : ChartFramePacket A word E V)
-    (hrooms : ∀ (R : PacketRequest m n k b) (ι : Type)
-      (T : ControlledPacketTests F b (P.data.plan R).working ι),
-      P.data.familyRooms R ι T ↔ ∀ i, ChartTestRooms E (T.test i))
-    (R Q : PacketRequest m n k b) (hQ : plannedComplexInterpolationReady P.data R Q)
-    (ι : Type) (B : ControlledPacketTests F b (P.data.plan Q).working ι)
-    (seed : ∀ i, PacketFlagEvaluation P.core (B.test i))
-    (covers : B.Covers (P.data.plan Q).comparisons)
-    (rooms : ∀ i, ChartTestRooms E (B.test i))
-    (taylor : OrdinaryTaylorControl B (P.data.plan Q).working.taylorOrder) :
-    ∃ response : FlagPacketResponse B seed,
-      (∀ i, ChartTestRooms E (response.family.test i)) ∧
-      Nonempty (OrdinaryTaylorControl response.family (P.data.plan Q).working.taylorOrder) ∧
-      (∀ i, (response.family.test i).ordinary = (B.test i).ordinary) ∧
-      (∀ t ht, (response.bounds.transition t ht).truncation = (P.data.plan Q).truncation t ht) ∧
-      (∀ l sign j t ht hm, (response.bounds.background_transition l sign j t ht hm).truncation =
-        (P.data.plan Q).backgroundTruncation l sign j t ht hm) ∧
-      (∀ L : PacketRequest m n k b, L.GrowthExtension Q →
-        PacketLabelGrowth response.family response.evaluation L
-          (P.data.uniform_forward_anchors.growthBound L)) ∧
-      ∀ i, (B.test i).workingAnchor ≤ (response.family.test i).workingAnchor := by
-  obtain ⟨response, rooms', taylor', ordinary, cuts, background, growth, anchor, _⟩ :=
-    chartFramePacket_controlled_response_planned_receipt P hrooms Q ι B seed covers rooms taylor
-      False (fun h => h.elim)
-  exact ⟨response, rooms', taylor', ordinary, cuts, background, growth, anchor⟩
-
-/-- The native chart response can retain the actual bounds of its planned
-response while narrowing the rooms. It keeps the original ordinary tests,
-raw and background truncations, and planned-response label growth.
-Source: 03-separation.tex:91–205; 04-calculus.tex:46–77,108–122,494–558. -/
-theorem chartFramePacket_controlled_response_planned {a : ℕ} {K : ScalarKernel a}
-    {model : PrimitiveCertificate K} {C : RealFlagCoordinates F n b}
-    {A : PrimitiveFlagMap model C} {word : List (Fin a)} {E : FlagChartExtension C}
-    {V : Set (Space k)} (P : ChartFramePacket A word E V)
-    (hrooms : ∀ (R : PacketRequest m n k b) (ι : Type)
-      (T : ControlledPacketTests F b (P.data.plan R).working ι),
-      P.data.familyRooms R ι T ↔ ∀ i, ChartTestRooms E (T.test i))
-    (R Q : PacketRequest m n k b) (hQ : plannedComplexInterpolationReady P.data R Q)
-    (ι : Type) (B : ControlledPacketTests F b (P.data.plan Q).working ι)
-    (seed : ∀ i, PacketFlagEvaluation P.core (B.test i))
-    (covers : B.Covers (P.data.plan Q).comparisons)
-    (rooms : ∀ i, ChartTestRooms E (B.test i))
-    (taylor : OrdinaryTaylorControl B (P.data.plan Q).working.taylorOrder) :
-    ∃ response : FlagPacketResponse B seed,
-      (∀ i, ChartTestRooms E (response.family.test i)) ∧
-      Nonempty (OrdinaryTaylorControl response.family (P.data.plan Q).working.taylorOrder) ∧
-      (∀ i, (response.family.test i).ordinary = (B.test i).ordinary) ∧
-      (∀ t ht, (response.bounds.transition t ht).truncation = (P.data.plan Q).truncation t ht) ∧
-      (∀ l sign j t ht hm, (response.bounds.background_transition l sign j t ht hm).truncation =
-        (P.data.plan Q).backgroundTruncation l sign j t ht hm) ∧
-      ∀ L : PacketRequest m n k b, L.GrowthExtension Q →
-        PacketLabelGrowth response.family response.evaluation L
-          (P.data.uniform_forward_anchors.growthBound L) := by
-  obtain ⟨response, hr, ht, hord, hcuts, hbackground, hgrowth, _⟩ :=
-    chartFramePacket_controlled_response_planned_inputs P hrooms R Q hQ ι B seed
-      covers rooms taylor
-  exact ⟨response, hr, ht, hord, hcuts, hbackground, hgrowth⟩
 
 end Hilbert16.InversePackets.DatumEstimates

@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.SourceLossOperations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.BackgroundBound
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
-import Hilbert16.ExponentialMonomial.Pending.CurrentRoomInputValues
-import Hilbert16.ExponentialMonomial.Pending.SourceFactorEnvelopeBound
-import Hilbert16.ExponentialMonomial.Pending.TaylorSourceAtomJets
 import Hilbert16.ExponentialMonomial.Pending.TaylorSourceControl
-import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
-import Hilbert16.ExponentialMonomial.SourceFactorEnvelope
-import Hilbert16.ExponentialMonomial.SourceFormulaControl
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.SourceFactorEnvelopeBound
+import Hilbert16.ExponentialMonomial.Pending.CurrentRoomInputValues
+import Hilbert16.ExponentialMonomial.Pending.TaylorSourceAtomJets
 /-! # Actual Taylor source coefficients on original base active sets -/
 
 noncomputable section

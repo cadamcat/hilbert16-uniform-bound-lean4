@@ -1,15 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ReducedTaylor
 import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.OneRateLayers.Stable.ReducedDefs
+import Hilbert16.OneRateLayers.ReducedTaylor
 import Hilbert16.OneRateLayers.Stable.ReducedTaylor
-import Hilbert16.OneRateLayers.TripleCoefficients
 noncomputable section
 
 namespace Hilbert16.OneRateLayers

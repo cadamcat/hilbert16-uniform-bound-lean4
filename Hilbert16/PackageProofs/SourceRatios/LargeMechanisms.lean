@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SecondaryCosine
-import Hilbert16.PackageProofs.SourceRatios.CutoffEqLarge
 import Hilbert16.PackageProofs.SourceRatios.CutoffGtLarge
-import Hilbert16.PackageProofs.SourceRatios.CutoffLtLarge
-import Hilbert16.PackageProofs.SourceRatios.JoinSlopeRatios
-import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
-import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
-import Hilbert16.PackageProofs.SourceRatios.Targets
+import Hilbert16.PackageProofs.SourceRatios.CutoffEqLarge
 /-!
 # Large source ratios over all source mechanisms
 

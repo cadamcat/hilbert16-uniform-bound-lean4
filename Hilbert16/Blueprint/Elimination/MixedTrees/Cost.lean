@@ -1,10 +1,6 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `OrderedMixedTree.cost`

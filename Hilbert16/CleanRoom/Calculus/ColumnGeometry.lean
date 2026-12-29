@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.GluedGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.GoodSmooth
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # The angular geometry of a determination with estimates near each column
 
 A determination may be known near the rooms of its bands alone. When each column has regular path estimates for a
@@ -19,7 +6,6 @@ determination on the whole angular range which agrees with the given one near th
 the contours of the columns are continuous, and the given determination has an angular geometry with these contours.
 Source: `02-flags.tex:581–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -273,8 +259,6 @@ theorem Near.exists_geometry {floor : Bool → ℝ → ℝ} {S : Bool → Fin m 
   · rw [room]
     obtain ⟨lo, good, side, hi⟩ := value sign j u hu
     exact ⟨lo, good, side, hi, rfl, rfl⟩
-
-#print axioms Near.exists_geometry
 
 end ColumnEstimates
 

@@ -1,44 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerBoxRoom
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
 import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomGerm
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.InverseClockArgument
-import Hilbert16.OneRateLayers.Pending.LayerExponentPos
-import Hilbert16.OneRateLayers.Pending.LayerExtractDomain
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.RestrictClockBound
-import Hilbert16.OneRateLayers.Pending.RestrictFactorBound
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.OneRateLayers.LayerPlan
 set_option maxHeartbeats 1600000
 
 /-!
@@ -54,8 +18,6 @@ open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
   {B : LayerLibrarySize N} {Φ : LayerComplexPassage B} {a : ℕ} {K : ScalarKernel a}
-
-
 
 /-- An evaluation of a chart core along a test forces the band determinations of
 the test to carry the chart backgrounds at its ordinary values on every room.
@@ -166,117 +128,12 @@ private theorem complexOrdinaryPart_input {F : FlagSignature m k} {b : Space n}
   funext l
   simp [complexOrdinaryPart, PacketTest.input]
 
-private theorem exponentOfCoordinates_neg_of_leading {m : ℕ} {v : Space m} {j : Fin m}
-    (hj : v j < 0) (hzero : ∀ l, l < j → v l = 0) : exponentOfCoordinates m v < 0 := by
-  induction m with
-  | zero => exact Fin.elim0 j
-  | succ m ih =>
-    rw [← exponentOfCoordinates_zero (m + 1)]
-    change toLex (v 0, exponentOfCoordinates m (Fin.tail v)) <
-      toLex (0, exponentOfCoordinates m 0)
-    apply Prod.Lex.toLex_lt_toLex.mpr
-    by_cases hj0 : j = 0
-    · exact Or.inl (by simpa [hj0] using hj)
-    · have hjpos : 0 < j.val := by
-        have hjne : j.val ≠ 0 := fun h => hj0 (Fin.ext h)
-        omega
-      have hzeroHead : v 0 = 0 := hzero 0 (by exact hjpos)
-      let j' : Fin m := ⟨j.val - 1, by omega⟩
-      have hj' : j'.succ = j := by
-        apply Fin.ext
-        dsimp [j']
-        omega
-      refine Or.inr ⟨?_, ?_⟩
-      · simp [hzeroHead]
-      · rw [exponentOfCoordinates_zero m]
-        exact ih (v := Fin.tail v) (j := j')
-          (by simpa only [Fin.tail, hj'] using hj) (by
-            intro l hl
-            apply hzero l.succ
-            rw [← hj']
-            exact Fin.succ_lt_succ_iff.mpr hl)
-
 private theorem flagFirstIndex_eq_of_exists {m : ℕ} {ν : Space m}
     (h : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0) :
     flagFirstIndex ν = Nat.find h := by
   classical
   simp only [flagFirstIndex]
   exact dif_pos h
-
-private theorem flagFirstIndex_lt_of_exists {m : ℕ} {ν : Space m}
-    (h : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0) : flagFirstIndex ν < m := by
-  rw [flagFirstIndex_eq_of_exists h]
-  exact (Nat.find_spec h).1
-
-private theorem flagFirstIndex_ne_zero_of_exists {m : ℕ} {ν : Space m}
-    (h : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0) {hf : flagFirstIndex ν < m} :
-    ν ⟨flagFirstIndex ν, hf⟩ ≠ 0 := by
-  have hidx : (⟨flagFirstIndex ν, hf⟩ : Fin m) = ⟨Nat.find h, (Nat.find_spec h).1⟩ := by
-    apply Fin.ext
-    exact flagFirstIndex_eq_of_exists h
-  intro hzero
-  exact (Nat.find_spec h).2 (by rwa [hidx] at hzero)
-
-private theorem flagFirstIndex_zero_of_lt {m : ℕ} {ν : Space m} {l : ℕ} (hl : l < m)
-    (h : l < flagFirstIndex ν) : ν ⟨l, hl⟩ = 0 := by
-  classical
-  by_contra hne
-  have hex : ∃ l' : ℕ, ∃ hl' : l' < m, ν ⟨l', hl'⟩ ≠ 0 := ⟨l, hl, hne⟩
-  rw [flagFirstIndex_eq_of_exists hex] at h
-  exact Nat.find_min hex h ⟨hl, hne⟩
-
-private theorem flagFirstIndex_lt_of_pos {m : ℕ} {ν : Space m}
-    (hpos : 0 < exponentOfCoordinates m ν) : flagFirstIndex ν < m := by
-  have hne : ν = 0 → False := by
-    intro h0
-    rw [h0, exponentOfCoordinates_zero] at hpos
-    exact lt_irrefl _ hpos
-  have hex : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hne (funext fun l => h l.val l.isLt)
-  exact flagFirstIndex_lt_of_exists hex
-
-private theorem flagFirstIndex_pos {m : ℕ} {ν : Space m} (hpos : 0 < exponentOfCoordinates m ν)
-    {hf : flagFirstIndex ν < m} : 0 < ν ⟨flagFirstIndex ν, hf⟩ := by
-  have hne : ν = 0 → False := by
-    intro h0
-    rw [h0, exponentOfCoordinates_zero] at hpos
-    exact lt_irrefl _ hpos
-  have hex : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hne (funext fun l => h l.val l.isLt)
-  have hnor : ν ⟨flagFirstIndex ν, hf⟩ ≠ 0 := flagFirstIndex_ne_zero_of_exists hex
-  rcases lt_trichotomy (ν ⟨flagFirstIndex ν, hf⟩) 0 with hneg | heq | hgt
-  · have hbefore : ∀ l, l < (⟨flagFirstIndex ν, hf⟩ : Fin m) → ν l = 0 := by
-      intro l hl
-      exact flagFirstIndex_zero_of_lt l.isLt hl
-    have := exponentOfCoordinates_neg_of_leading hneg hbefore
-    exact absurd this (not_lt.mpr hpos.le)
-  · exact absurd heq hnor
-  · exact hgt
-
-/-- Every small argument of a layer presentation has a first index below `m`,
-with positive coefficient and vanishing earlier coefficients. -/
-private theorem layerExponent_first {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) (t : Fin (m + 3)) :
-    ∃ (f : Fin m), flagFirstIndex (layerExponent A t) = f.val ∧
-      0 < layerExponent A t f ∧
-      ∀ (l : Fin m), l.val < f.val → layerExponent A t l = 0 := by
-  have hpos := layerExponent_positive A t
-  have hne : layerExponent A t = 0 → False := by
-    intro h0
-    rw [h0, exponentOfCoordinates_zero] at hpos
-    exact lt_irrefl _ hpos
-  have hex : ∃ l : ℕ, ∃ hl : l < m, layerExponent A t ⟨l, hl⟩ ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hne (funext fun l => h l.val l.isLt)
-  refine ⟨⟨flagFirstIndex (layerExponent A t), flagFirstIndex_lt_of_exists hex⟩, rfl, ?_, ?_⟩
-  · exact flagFirstIndex_pos hpos
-  · intro l hl
-    exact flagFirstIndex_zero_of_lt l.isLt hl
 
 private theorem flagShiftFrom_zero {C : RealFlagCoordinates F n b} (E : FlagChartExtension C)
     (ν : Space m) (x : ComplexSpace (n + k)) :
@@ -287,119 +144,6 @@ private theorem flagShiftFrom_zero {C : RealFlagCoordinates F n b} (E : FlagChar
     funext l
     simp
   rw [this]
-
-/-- The holomorphic factors of the layer presentation are bounded on the
-working ordinary rooms of the plan. -/
-private theorem exists_layerFactor_bound (X : LayerChargeDescription Φ)
-    (C : LayerCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a)) :
-    ∃ K₁ : ℝ, ∀ (R' : PacketRequest m n k b)
-      (T : PacketTest F n b (layerRequestPlan X C hC A word R').working) sign (j : Fin m) z,
-      z ∈ (T.geometry.room sign j).domain → ∀ t,
-        ‖layerFactor (layerChartData A) t (T.ordinary.value z)‖ ≤ K₁ := by
-  have hball : Metric.ball (complexify b) (2 * layerChartRadius A) ⊆
-      (layerBaseChartData A).ordinaryDomain :=
-    (Metric.ball_subset_ball (by linarith [layerChartRadius_pos A])).trans
-      (ball_layerChartRadius A)
-  obtain ⟨K₁, hK₁⟩ := exists_layerFactor_restrict_bound (layerBaseChartData A)
-    (layerChartRadius_pos A) hball
-  refine ⟨K₁, ?_⟩
-  intro R' T sign j z hz t
-  refine hK₁ _ ?_ t
-  exact (fitPlanRoom_inside _ _ (isOpen_layerPlanRoom X C hC A word _)
-    (germ_mem_layerPlanRoom X C hC A word _)
-    ((T.room_ordinary_range hz).2)).1.1
-
-
-/-- A positive linear combination of later real parts whose leading coefficient
-at the first index dominates all later coefficients is nonnegative, and the
-whole sum is at least half the leading term. -/
-private theorem exponent_sum_lower {m : ℕ} (ν : Space m) (f : Fin m) (Z : Fin m → ℝ)
-    (hfpos : 0 < ν f) (hfzero : ∀ l : Fin m, l.val < f.val → ν l = 0)
-    (hZf : 0 ≤ Z f) (hZpos : ∀ l : Fin m, f < l → 0 ≤ Z l)
-    (hratio : ∀ l : Fin m, f < l → Z l ≤
-      (1 / (2 * (1 + ∑ s : Fin m, if f < s then |ν s| / ν f else 0))) * Z f) :
-    ν f / 2 * Z f ≤ ∑ l, ν l * Z l := by
-  classical
-  set Fs : Finset (Fin m) := Finset.univ.filter (fun l => f < l) with hFs
-  set S : ℝ := ∑ s : Fin m, if f < s then |ν s| / ν f else 0 with hS
-  set c : ℝ := 1 / (2 * (1 + S)) with hc
-  have hS0 : 0 ≤ S := by
-    rw [hS]; exact Finset.sum_nonneg fun s _ => by split_ifs <;> positivity
-  have hden : 0 < 1 + S := by linarith
-  have hc_le : c * 2 * S ≤ 1 := by
-    have hrew : 1 / (2 * (1 + S)) * 2 * S = S / (1 + S) := by
-      field_simp
-    rw [hc, hrew, div_le_one hden]
-    linarith
-  have hνf : ν f ≠ 0 := ne_of_gt hfpos
-  have hsum_abs : (∑ l ∈ Fs, |ν l|) = ν f * S := by
-    rw [hFs, hS, Finset.mul_sum, Finset.sum_filter]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    by_cases hfl : f < l
-    · rw [if_pos hfl, if_pos hfl]
-      field_simp
-    · rw [if_neg hfl, if_neg hfl, mul_zero]
-  have hterm : ∀ l ∈ Finset.univ.erase f, -(c * |ν l| * Z f) ≤ ν l * Z l := by
-    intro l hl
-    have hne : l ≠ f := (Finset.mem_erase.mp hl).1
-    by_cases hlf : l.val < f.val
-    · rw [hfzero l hlf]; simp
-    · have hfl : f < l := Fin.lt_def.mpr (by omega)
-      have hZl := hZpos l hfl
-      have h2 : |ν l| * Z l ≤ |ν l| * (c * Z f) :=
-        mul_le_mul_of_nonneg_left (hratio l hfl) (abs_nonneg _)
-      have h1 : -(c * |ν l| * Z f) ≤ -(|ν l| * Z l) := by nlinarith [h2]
-      have h3 : -(|ν l| * Z l) ≤ ν l * Z l := by
-        have h4 : -|ν l| ≤ ν l := neg_abs_le _
-        have h5 := mul_le_mul_of_nonneg_right h4 hZl
-        rwa [neg_mul] at h5
-      exact h1.trans h3
-  have hsubset : Fs ⊆ Finset.univ.erase f := by
-    intro l hl
-    rw [hFs, Finset.mem_filter] at hl
-    exact Finset.mem_erase.mpr ⟨ne_of_gt hl.2, Finset.mem_univ l⟩
-  have hsum_erase_abs : (∑ l ∈ Finset.univ.erase f, |ν l|) = ∑ l ∈ Fs, |ν l| := by
-    have h := Finset.sum_sdiff (f := fun l => |ν l|) hsubset
-    have hz : ∑ x ∈ Finset.univ.erase f \ Fs, |ν x| = 0 := by
-      refine Finset.sum_eq_zero fun l hl => ?_
-      rw [Finset.mem_sdiff] at hl
-      obtain ⟨hl1, hl2⟩ := hl
-      have hne : l ≠ f := (Finset.mem_erase.mp hl1).1
-      have hnot : ¬ f < l := fun hlt =>
-        hl2 (by rw [hFs, Finset.mem_filter]; exact ⟨Finset.mem_univ l, hlt⟩)
-      have hle : l ≤ f := le_of_not_gt hnot
-      have hlf : l.val < f.val := by
-        rcases lt_or_eq_of_le (Fin.le_def.mp hle) with hh | hh
-        · exact hh
-        · exact absurd (Fin.ext hh) hne
-      rw [hfzero l hlf, abs_zero]
-    rw [← h]
-    rw [hz, zero_add]
-  have hsum_erase : -(c * Z f * (ν f * S)) ≤ ∑ l ∈ Finset.univ.erase f, ν l * Z l := by
-    have h1 : -∑ l ∈ Finset.univ.erase f, (c * |ν l| * Z f) ≤
-        ∑ l ∈ Finset.univ.erase f, ν l * Z l := by
-      rw [← Finset.sum_neg_distrib]
-      exact Finset.sum_le_sum hterm
-    have h2 : (∑ l ∈ Finset.univ.erase f, (c * |ν l| * Z f)) =
-        c * Z f * (∑ l ∈ Finset.univ.erase f, |ν l|) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun l _ => ?_
-      ring
-    rw [h2, hsum_erase_abs, hsum_abs] at h1
-    linarith
-  have hsplit : ∑ l, ν l * Z l = ν f * Z f + ∑ l ∈ Finset.univ.erase f, ν l * Z l := by
-    rw [← Finset.sum_erase_add _ _ (Finset.mem_univ f)]
-    ring
-  rw [hsplit]
-  have hkey : c * Z f * (ν f * S) ≤ ν f / 2 * Z f := by
-    have heq : c * Z f * (ν f * S) = (c * 2 * S) * (ν f / 2 * Z f) := by ring
-    rw [heq]
-    have h2 : 0 ≤ ν f / 2 * Z f := mul_nonneg (by linarith) hZf
-    calc (c * 2 * S) * (ν f / 2 * Z f) ≤ 1 * (ν f / 2 * Z f) :=
-          mul_le_mul_of_nonneg_right hc_le h2
-      _ = ν f / 2 * Z f := one_mul _
-  linarith [hsum_erase, hkey]
 
 /-- The triangular scale iteration is stable at a node once all later nodes have
 been processed. -/
@@ -504,24 +248,6 @@ private theorem flagFirstIndex_subRow {C : LayerCertificate K S}
       have := hz ⟨Nat.find hex, (Nat.find_spec hex).1⟩ hnot
       simpa using this)
 
-/-- A tuple vanishing on the indices up to `N < m` has first index at least
-`N + 1`. -/
-private theorem flagFirstIndex_not_lt_of_vanish {m : ℕ} {ν : Space m} {N : ℕ} (hN : N < m)
-    (hv : ∀ l : Fin m, l.val ≤ N → ν l = 0) : ¬ flagFirstIndex ν < N + 1 := by
-  intro hlt
-  classical
-  by_cases h : ∃ l : ℕ, ∃ hl : l < m, ν ⟨l, hl⟩ ≠ 0
-  · have hff : flagFirstIndex ν < m := by
-      rw [flagFirstIndex_eq_of_exists h]; exact (Nat.find_spec h).1
-    have hffN : flagFirstIndex ν ≤ N := by omega
-    have hz := hv ⟨flagFirstIndex ν, hff⟩ hffN
-    have hidx : (⟨flagFirstIndex ν, hff⟩ : Fin m) = ⟨Nat.find h, (Nat.find_spec h).1⟩ :=
-      Fin.ext (flagFirstIndex_eq_of_exists h)
-    rw [hidx] at hz
-    exact (Nat.find_spec h).2 hz
-  · simp only [flagFirstIndex, dif_neg h] at hlt
-    omega
-
 /-- At the ratio slot of a used node, the exponent is the row difference. -/
 private theorem layerExponent_ratioSlot {C : LayerCertificate K S}
     (A : PrimitiveFlagMap (.layer S C) D) (l : Fin m) (hused : LayerRatioUsed A l) :
@@ -589,22 +315,6 @@ private theorem exp_rowDiff_background {C : LayerCertificate K S}
   congr 1
   ring
 
-/-- Slot `0` of the layer presentation is the primary clock coefficient. -/
-private theorem layerExponent_zero_eq {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) :
-    layerExponent A (⟨0, by omega⟩ : Fin (m + 3)) = (layerPrimary A).coefficient := by
-  unfold layerExponent
-  simp
-
-/-- Slot `1` of the layer presentation is the primary clock coefficient minus
-the leading row. -/
-private theorem layerExponent_one_eq {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) :
-    layerExponent A (⟨1, by omega⟩ : Fin (m + 3)) =
-      ((layerPrimary A).coefficient - F.coefficient (layerLeadNode A)) := by
-  unfold layerExponent
-  simp
-
 /-- Slot `0` of the layer presentation has first index the leading node, so it
 is early at every band past the leading node. -/
 private theorem layerEarly_zero {C : LayerCertificate K S}
@@ -631,16 +341,6 @@ private theorem layerEarly_one {C : LayerCertificate K S}
     unfold layerExponent; simp
   rw [h1, flagFirstIndex_subRow]
   exact hj
-
-/-- Slot `2` of the layer presentation has exponent the leading row. -/
-private theorem layerExponent_two_eq {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) :
-    layerExponent A (⟨2, by omega⟩ : Fin (m + 3)) = F.coefficient (layerLeadNode A) := by
-  have h0 : (⟨2, by omega⟩ : Fin (m + 3)).val ≠ 0 := by simp
-  have h1 : (⟨2, by omega⟩ : Fin (m + 3)).val ≠ 1 := by simp
-  have h2 : (⟨2, by omega⟩ : Fin (m + 3)).val = 2 := rfl
-  unfold layerExponent
-  rw [if_neg h0, if_neg h1, if_pos h2]
 
 /-- At band `i + 1` the argument of slot `2` is the inverse leading clock. -/
 private theorem argument_two {C : LayerCertificate K S}
@@ -678,35 +378,6 @@ private theorem argument_ratioSlot {C : LayerCertificate K S}
     flagShiftFrom_zero]
   exact exp_rowDiff_background x hi hl
 
-/-- The inverse leading clock has modulus at most the inverse of the leading
-scale times the inverse coefficient, hence at most one once the leading scale
-is at least `1/A₀`. -/
-private theorem norm_inv_lead_clock_le {C : LayerCertificate K S}
-    {A : PrimitiveFlagMap (.layer S C) D} {E : FlagChartExtension D}
-    (x : ComplexSpace (n + k))
-    (hZ : 1 ≤ layerLeadCoeff A * ‖flagScales E x (layerLeadNode A)‖) :
-    ‖1 / ((layerLeadCoeff A : ℂ) * flagScales E x (layerLeadNode A))‖ ≤ 1 := by
-  have hA0 := layerLeadCoeff_pos A
-  rw [norm_div, norm_one, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hA0]
-  have hpos : 0 < layerLeadCoeff A * ‖flagScales E x (layerLeadNode A)‖ :=
-    lt_of_lt_of_le zero_lt_one hZ
-  rw [div_le_one hpos]
-  exact hZ
-
-/-- The late small argument of a used ratio slot at the dependence `l` of a used
-node is the quotient of the scales, whose modulus is at most one when the later
-scale is at most the leading one. -/
-private theorem norm_ratioSlot_le {C : LayerCertificate K S}
-    (X : LayerChargeDescription Φ) (word : List (Fin a))
-    {A : PrimitiveFlagMap (.layer S C) D} {E : FlagChartExtension D} (Y : LayerChartData A E)
-    (l : Fin m) (hused : LayerRatioUsed A l) (x : ComplexSpace (n + k))
-    (hi : layerLeadNode A ∉ Set.range F.freeNode) (hl : l ∉ Set.range F.freeNode)
-    (hle : ‖flagScales E x l‖ ≤ ‖flagScales E x (layerLeadNode A)‖)
-    (hzi : 0 < ‖flagScales E x (layerLeadNode A)‖) :
-    ‖(layerPresentation X C word Y 0 0).argument (layerRatioIndex l) x‖ ≤ 1 := by
-  rw [argument_ratioSlot X word Y l hused x hi hl, norm_div, div_le_one hzi]
-  exact hle
-
 /-- Every point of the layer plan's ordinary room lies in the layer prefix
 domain, once its non-extracted small arguments are at most `δ` and its clock
 remainder is bounded. -/
@@ -724,88 +395,6 @@ private theorem mem_prefixDomain {C : LayerCertificate K S}
   have hm0 : 0 ≤ layerBoxMargin B A := le_max_left 0 _
   exact layerBoundedBox_mono (by linarith) (by linarith) (by linarith) hord.2
 
-/-- The argument of slot `2` after the leading band is at most one, uniform in
-the leading scale once the leading coefficient is at least one and the leading
-scale exceeds one. -/
-private theorem norm_inv_clock_mul_le {C : LayerCertificate K S}
-    {A : PrimitiveFlagMap (.layer S C) D} {E : FlagChartExtension D}
-    (x : ComplexSpace (n + k))
-    (hZ : 1 ≤ layerLeadCoeff A * ‖flagScales E x (layerLeadNode A)‖) :
-    ‖1 / ((layerLeadCoeff A : ℂ) * flagScales E x (layerLeadNode A))‖ ≤ 1 :=
-  norm_inv_lead_clock_le x hZ
-
-/-- The argument at an unused ratio slot of a dependent leading node is early at
-every band past the leading node. -/
-private theorem layerEarly_ratioUnused {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) (X : LayerChargeDescription Φ)
-    (word : List (Fin a)) {E : FlagChartExtension D} (Y : LayerChartData A E)
-    {j : ℕ} (hj : (layerLeadNode A).val < j) (s : Fin (m + 3)) (h3 : 3 ≤ s.val)
-    (hnot : ¬ LayerRatioUsed A (layerRatioNode s h3)) :
-    (layerPresentation X C word Y 0 0).Early j s := by
-  show flagFirstIndex (layerExponent A s) < j
-  have hexp : layerExponent A s = (layerPrimary A).coefficient := by
-    unfold layerExponent
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), dif_pos h3, if_neg hnot]
-  rw [hexp, flagFirstIndex_primary_coeff]
-  exact hj
-
-/-- The inverse index `σ(i)` lies strictly past the leading node, and the
-leading row vanishes before it. -/
-private theorem layerInverseIndex_spec {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) :
-    ∃ (f : Fin m), layerInverseIndex A = f.val ∧ (layerLeadNode A).val < f.val ∧
-      ∀ (l : Fin m), l.val < f.val → F.coefficient (layerLeadNode A) l = 0 := by
-  have hdep : layerLeadNode A ∉ Set.range F.freeNode :=
-    (layerPrimary A).primary_logs (layerLeadNode A) (ne_of_gt (layerLeadCoeff_pos A))
-  obtain ⟨j', hij', hpos, hzero⟩ := F.leading (layerLeadNode A) hdep
-  have hex : ∃ l : ℕ, ∃ hl : l < m, F.coefficient (layerLeadNode A) ⟨l, hl⟩ ≠ 0 :=
-    ⟨j'.val, j'.isLt, by simpa using hpos.ne'⟩
-  have hlt : layerInverseIndex A < m := by
-    dsimp only [layerInverseIndex]; exact flagFirstIndex_lt_of_exists hex
-  refine ⟨⟨layerInverseIndex A, hlt⟩, rfl, ?_, ?_⟩
-  · dsimp only [layerInverseIndex]
-    rw [flagFirstIndex_eq_of_exists hex]
-    have hle : Nat.find hex ≤ j'.val :=
-      Nat.find_min' hex ⟨j'.isLt, by simpa using hpos.ne'⟩
-    have hlt'' : Nat.find hex < m := (Nat.find_spec hex).1
-    have hne := (Nat.find_spec hex).2
-    by_contra hnot
-    push Not at hnot
-    have hle2 : Nat.find hex < j'.val := by
-      have := j'.isLt; omega
-    exact hne (hzero ⟨Nat.find hex, hlt''⟩ hle2)
-  · intro l hl
-    dsimp only [layerInverseIndex] at hl
-    exact flagFirstIndex_zero_of_lt l.isLt hl
-
-/-- Slot `2` is not extracted at the band just past the leading node: its first
-index is the inverse index `σ(i)`, which lies at or beyond that band. -/
-private theorem layerEarly_two' {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) (X : LayerChargeDescription Φ)
-    (word : List (Fin a)) {E : FlagChartExtension D} (Y : LayerChartData A E) :
-    ¬ (layerPresentation X C word Y 0 0).Early ((layerLeadNode A).val + 1)
-      (2 : Fin (m + 3)) := by
-  show ¬ flagFirstIndex (layerExponent A (2 : Fin (m + 3))) < (layerLeadNode A).val + 1
-  have h2 : (2 : Fin (m + 3)).val = 2 := rfl
-  have h0 : (2 : Fin (m + 3)).val ≠ 0 := by rw [h2]; norm_num
-  have h1 : (2 : Fin (m + 3)).val ≠ 1 := by rw [h2]; norm_num
-  have hexp : layerExponent A (2 : Fin (m + 3)) = F.coefficient (layerLeadNode A) := by
-    unfold layerExponent
-    rw [if_neg h0, if_neg h1, if_pos h2]
-  obtain ⟨f, hf, hlf, hzero⟩ := layerInverseIndex_spec A
-  have hfi : flagFirstIndex (F.coefficient (layerLeadNode A)) = f.val := by
-    dsimp only [layerInverseIndex] at hf
-    exact hf
-  rw [hexp, hfi]
-  omega
-
-/-- The inverse index `σ(i)` exceeds the leading node, so `i + 1 ≤ σ(i)`. -/
-private theorem lead_succ_le_inverseIndex {C : LayerCertificate K S}
-    (A : PrimitiveFlagMap (.layer S C) D) :
-    (layerLeadNode A).val + 1 ≤ layerInverseIndex A := by
-  obtain ⟨f, hf, hlf, _⟩ := layerInverseIndex_spec A
-  omega
-
 /-- The small arguments at the band just past the leading node, other than the
 inverse leading clock and the used ratios, are extracted there. -/
 private theorem layerEarly_not_mem {C : LayerCertificate K S}
@@ -821,20 +410,6 @@ private theorem layerEarly_not_mem {C : LayerCertificate K S}
     rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), dif_pos h3, if_neg hnot]
   rw [hexp, flagFirstIndex_primary_coeff]
   omega
-
-/-- Membership in the prefix domain of the next band from the small-argument
-bound at that band, the box-room membership and the clock bound. -/
-private theorem prefixDomain_of_nextBand {C : LayerCertificate K S}
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    (X : LayerChargeDescription Φ) {x : ComplexSpace (n + k)} {K₀ : ℝ}
-    (hord : complexOrdinaryPart x ∈ layerBoxRoom B (layerChartData A))
-    (hK₀ : ‖(layerChartData A).clock.value (complexOrdinaryPart x)‖ ≤ K₀)
-    (hsmall : ∀ s : Fin (m + 3),
-      ¬ (layerPresentation X C word (layerChartData A) 0 0).Early ((layerLeadNode A).val + 1) s →
-        ‖(layerPresentation X C word (layerChartData A) 0 0).argument s x‖ ≤
-          1 / (4 * (1 + ∑ l, |layerRatioCoeff A l| + K₀))) :
-    x ∈ layerPrefixDomain X C word (layerChartData A) ((layerLeadNode A).val + 1) :=
-  mem_prefixDomain hC A word X ((layerLeadNode A).val + 1) hord hK₀ hsmall
 
 /-- The scaling of the late arguments at the band just past the leading node:
 `h₀` contributes `1/(A₀ ‖Z_i‖)` and each used ratio slot a factor
@@ -891,42 +466,6 @@ private theorem late_argument_nextBand_le_delta {C : LayerCertificate K S}
         rw [h] at hval2
         exact absurd hval2 (by norm_num)
       exact hs (layerEarly_not_mem A X word Y s hne2 h3 hused')
-
-
-/-- On the fringe of the leading band, every used ratio slot has a later scale
-not exceeding the leading one, once the gap of the reference logarithms is at
-least `gL`. -/
-private theorem ratioSlot_scale_le_fringe {n m k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {D : RealFlagCoordinates F n b} {P : FreePath F} {C : LayerCertificate K S}
-    {A : PrimitiveFlagMap (.layer S C) D}
-    {DE : FlagChartExtension D}
-    (G : AngularGeometry P) {sign : Bool} {z : ℂ}
-    {x : ComplexSpace (n + k)}
-    (hz : z ∈ (G.room sign (layerLeadNode A)).fringe)
-    (hε : G.error.value z.re ≤ 1 / 10)
-    (hscale : ∀ l, flagScales DE x l = (G.determination sign (layerLeadNode A)).scale l z)
-    (hgap : ∀ l : Fin m, layerLeadNode A < l → (1 : ℝ) / 5 ≤
-      P.referenceLog (layerLeadNode A) z.re - P.referenceLog l z.re) :
-    ∀ l : Fin m, LayerRatioUsed A l → ‖flagScales DE x l‖ ≤
-      ‖flagScales DE x (layerLeadNode A)‖ := by
-  intro l hused
-  have hil : layerLeadNode A < l := by
-    rcases lt_trichotomy (layerLeadNode A) l with h | h | h
-    · exact h
-    · exact absurd h.symm hused.1
-    · exact absurd ((layerPrimary A).positive_leading.choose_spec.2 l h) hused.2
-  rw [hscale l, hscale (layerLeadNode A)]
-  have hZl : ‖(G.determination sign (layerLeadNode A)).scale l z‖ =
-      Real.exp (((G.determination sign (layerLeadNode A)).logarithm l z).re) := by
-    simp only [BandDetermination.scale, Complex.norm_exp]
-  have hZi : ‖(G.determination sign (layerLeadNode A)).scale (layerLeadNode A) z‖ =
-      Real.exp (((G.determination sign (layerLeadNode A)).logarithm (layerLeadNode A) z).re) := by
-    simp only [BandDetermination.scale, Complex.norm_exp]
-  rw [hZl, hZi, Real.exp_le_exp]
-  have h1 := (abs_le.mp (G.angular_real sign (layerLeadNode A) l z hil.le hz.1)).2
-  have h2 := (abs_le.mp (G.angular_real sign (layerLeadNode A) (layerLeadNode A) z le_rfl hz.1)).1
-  have hg := hgap l hil
-  linarith
 
 /-- The leading scale is at least one, and at most the square of its own real
 part, on the fringe of the leading band, beyond the leading-logarithm

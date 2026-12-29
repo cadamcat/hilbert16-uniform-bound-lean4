@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
-import Hilbert16.CleanRoom.Calculus.ScheduledChildMargin
-import Hilbert16.CleanRoom.Calculus.ScheduledChildWindowBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledDeletedValue
-import Hilbert16.CleanRoom.Calculus.ScheduledGapDomains
-import Hilbert16.CleanRoom.Calculus.ScheduledGapOrders
 import Hilbert16.CleanRoom.Calculus.ScheduledPriorSibling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
+import Hilbert16.CleanRoom.Calculus.ScheduledChildWindowBounds
 /-! # The sum over siblings at a negative exponent
 
 Smaller exponents use their marked estimates. Every larger
@@ -26,7 +8,6 @@ exponent has a fixed gap to the selected child, and the side
 weight absorbs its growth in the next band.
 Source: `03-separation.tex:1053–1115`, `04-calculus.tex:291–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.ChildWindowBounds
@@ -93,7 +74,5 @@ theorem siblings (h : ChildWindowBounds V d R P O rate lead price η ε)
   rw [← Finset.sum_mul]
   exact mul_le_mul_of_nonneg_right (Finset.single_le_sum (f := fun u => ∑ c ∈ I, cost u c)
     (fun u _ => Finset.sum_nonneg fun c _ => nonneg u c) hw) (Real.exp_pos _).le
-
-#print axioms siblings
 
 end Hilbert16.CleanRoom.Route.ChildWindowBounds

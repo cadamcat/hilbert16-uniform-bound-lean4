@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Box.SmallScaleSignedNear
-import Hilbert16.ScalarSubdivision.ContactCharts
 import Hilbert16.ScalarSubdivision.PreparedContactSubdivision
-import Hilbert16.ScalarSubdivision.PureTimeContact
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RestrictedSubdivision
 /-! # Pure-time contact charts on the far small-scale overlap -/
 
 noncomputable section
@@ -41,7 +33,5 @@ theorem smallScaleOuter_pureTime_contact_chart_reg
   rw [hE, ← hpiece]
   dsimp only [intersectScalarPiece, restrictScalarPiece]
   exact ⟨fun x hx => hx.2, rfl, rfl, fun x hx => hx.1⟩
-
-#print axioms smallScaleOuter_pureTime_contact_chart_reg
 
 end Hilbert16.ScalarSubdivision

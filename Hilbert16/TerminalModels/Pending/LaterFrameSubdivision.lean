@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.TerminalModels.CommonCoarserFrame
-import Hilbert16.TerminalModels.LaterFrameBasic
 import Hilbert16.TerminalModels.Pending.FramedPieceFormMono
 /-! # Later frames pass from the pieces of a subdivision to the piece -/
 

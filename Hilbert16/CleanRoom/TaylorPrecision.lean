@@ -1,10 +1,7 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.ArgumentRemainder
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderComposition
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RemainderGrowth
-import Hilbert16.Blueprint.Controls
 /-! # The finite Taylor depth for all requested independent derivatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -60,7 +57,5 @@ theorem taylor_precision (minimum : ℕ) (op : IsOpen U) (hol : AnalyticOnNhd �
   have exp := pow_le_pow_right₀ (Real.one_le_exp (mul_nonneg growth (hT₀.trans hT))) degree
   exact mul_le_mul (mul_le_mul coeff pow (by positivity) (kn N)) exp (by positivity)
     (mul_nonneg (kn N) (by positivity))
-
-#print axioms taylor_precision
 
 end Hilbert16.CleanRoom.Calculation

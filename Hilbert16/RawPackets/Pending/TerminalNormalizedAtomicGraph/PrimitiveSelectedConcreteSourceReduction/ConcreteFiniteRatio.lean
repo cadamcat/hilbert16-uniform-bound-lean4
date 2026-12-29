@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.BoundedKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.DivergentKernelCorner
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ComposedKernelRewriting
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ComposedTransferRoom
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlExpressions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ControlFunctions
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FieldArguments
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleExpressionBase
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.MiddleExpressionGraph
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedKernel
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.NormalizedSpec
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentRegime
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.SegmentTransfer
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteMiddleGraph
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.LayerKernel
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.ComposedKernelRewriting
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
 /-! # Finite-ratio additive reduction with concrete plan sources
 
 The fixed finite subdivision is chosen after the limiting ratio. Each
@@ -32,7 +9,6 @@ and its own large chamber. Source: 10-terminal.tex:517–555,890–945,973–102
 11-counting.tex:724–778; 04-calculus.tex:95–158.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint
@@ -100,27 +76,5 @@ theorem additiveB_finite_ratio_forwardPlan_source_reduction
     exact hQ
   · intro j
     exact ⟨.large hroom⟩
-
-theorem additiveB_finite_ratio_concretePlan_source_reduction
-    {a : ℕ} {K : ScalarKernel a} {S : AdditiveBSpec}
-    (C : AdditiveBCertificate K S)
-    (stateRoom : UniformKernelStateRoom K)
-    (workingRoom : (PrimitiveCertificate.additiveB S C).WorkingRoom)
-    (words : Finset (List (Fin a))) (sequence : ℕ → Space a)
-    (admitted : ∀ q, sequence q ∈ K.domain)
-    (inner_large : Tendsto (fun q => (C.layout (sequence q)).1) atTop atTop)
-    (ratio : ℝ)
-    (ratio_converges : Tendsto (fun q =>
-      ((C.layout (sequence q)).2.1 - (C.layout (sequence q)).1) /
-        (C.layout (sequence q)).1) atTop (𝓝 ratio)) :
-    ∃ R : KernelBoundaryReduction K words sequence,
-      (∀ j, PrimitiveLibraryConcretePlanSources (R.rewriting.call j).primitive.library) ∧
-      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j)
-        (kernelBoundaryGraphSequence R)) := by
-  obtain ⟨R, hplan, hregime⟩ := additiveB_finite_ratio_forwardPlan_source_reduction
-    C stateRoom workingRoom words sequence admitted inner_large ratio ratio_converges
-  exact ⟨R, fun j => (hplan j).concretePlans, hregime⟩
-
-#print axioms additiveB_finite_ratio_forwardPlan_source_reduction
 
 end Hilbert16.RawPackets

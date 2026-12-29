@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BelowGoodTail
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.ForwardDomains
 import Hilbert16.Separation.FringeLeftHeights
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.VerticalZeros
 /-!
 Below the preserved good contours, retained phases have a cosine lower
@@ -373,12 +361,3 @@ theorem exists_belowGood_barrier_positive_threshold (base : CoupledFarThreshold 
   exact ⟨(show 0 < (raw p).re / 2 by linarith).trans_le hbound, hbound⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cosine_ge_inverse_retained_speed_of_below
-#print axioms Hilbert16.Separation.norm_inverseLogPower_le_inverse_re_sq
-#print axioms Hilbert16.Separation.exists_polylog_speed_quadratic_threshold
-
-#print axioms Hilbert16.Separation.barrier_re_ge_half_of_small_real_later_scales
-#print axioms Hilbert16.Separation.norm_power_quotient_le_eighth_of_cosine
-
-#print axioms Hilbert16.Separation.exists_belowGood_barrier_positive_threshold

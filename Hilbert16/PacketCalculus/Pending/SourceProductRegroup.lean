@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.RawPrefixFibers
 import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
 import Hilbert16.PacketCalculus.SourceRequirements
 /-! # Regrouping complete finite product children before estimating norms -/
 

@@ -1,16 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.TailTerms
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ConstantProductControl
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedCoefficients
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSeries
 /-! # Finite operands of the retained series at one exponent -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -128,10 +120,6 @@ theorem exp (hs : SeriesTerms s) (pos : s.Positive) (control : ∀ n, s.PowerCon
   unfold RetainedSeries.exp
   apply locSum
   exact fun r => (hs.pow r (control r)).scale _
-
-#print axioms geom
-#print axioms exp
-#print axioms euler
 
 end SeriesTerms
 end Hilbert16.CleanRoom.Calculation

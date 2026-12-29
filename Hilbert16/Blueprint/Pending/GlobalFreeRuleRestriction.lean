@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 /-! # Domain restriction of the global free-node formulas -/
 
 noncomputable section

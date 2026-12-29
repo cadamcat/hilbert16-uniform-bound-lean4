@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.SourceRatios.BackwardWindows
 import Hilbert16.PackageProofs.SourceRatios.GapDynamics
 /-!
 # Angular backshifts along short real windows

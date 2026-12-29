@@ -1,7 +1,6 @@
 import Hilbert16.PackageProofs.RetainedContours.Construction.MonoRoot
 /-! # Continuous contour roots starting at the prescribed cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -44,7 +43,5 @@ theorem initialContinuousContourRoot_at_cut {cut : ℝ} {lo hi : ℝ → ℝ} {F
   · intro u hu
     have after : cut - 1 < u := (sub_lt_self _ one_pos).trans_le hu
     simpa only [Function.comp_apply, clamp, max_eq_left hu] using eqRoot u after
-
-#print axioms initialContinuousContourRoot_at_cut
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

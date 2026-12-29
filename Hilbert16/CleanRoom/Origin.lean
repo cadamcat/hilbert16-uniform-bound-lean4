@@ -1,29 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.UniformDatumLaw
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
 import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.RefinedRoot
 /-! # The initial chart and its permitted flag insertions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,22 +42,6 @@ def Origin.input (O : Origin source X B) : Space (n + k) → Space (n₀ + k₀)
   cases O with
   | initial _ _ => exact id
   | expanded _ S free _ _ => exact Refinement.project S free
-
-/-- The original ordinary coordinates occupy the final block of every
-primitive chart. The input map retains their physical placement.
-Source: `04-calculus.tex:1121–1133`, `05-elimination.tex:593–605`. -/
-theorem Origin.input_ordinary_suffix (O : Origin source X B) :
-    ∃ e : Fin n₀ ↪ Fin n,
-      (∀ i, (e i).val = (n - n₀) + i.val) ∧
-      ∀ x i, O.input x (Fin.castAdd k₀ i) = x (Fin.castAdd k (e i)) := by
-  cases O with
-  | initial _ _ =>
-    exact ⟨Function.Embedding.refl _, fun _ => by simp, fun _ _ => rfl⟩
-  | expanded _ S free eligible ok =>
-    refine ⟨S.retainedOrdinary, eligible.2.2.1, ?_⟩
-    intro x i
-    change Refinement.project S free x (Fin.castAdd k₀ i) = _
-    exact Fin.append_left _ _ i
 
 def Origin.oldNode (O : Origin source X B) : Fin m₀ ↪o Fin m := by
   cases O with
@@ -119,36 +83,5 @@ theorem Origin.hit (O : Origin source X B) (a : ℕ) :
   cases O with
   | initial _ _ => rfl
   | expanded _ S free _ ok => exact Refinement.hit source S free ok a
-
-/-- The scalar of a root certificate is framed along its anchors. Source: `04-calculus.tex:1107–1125`. -/
-theorem RootCertificate.framed (source : RootCertificate P A) : FramedAt P.core A := by
-  obtain ⟨C, s, flag, mono, hit, frame, _⟩ := source.2
-  refine ⟨C, s, mono, hit, frame, flag.domain, ?_⟩
-  intro x hx
-  change x ∈ P.core.realDomain at hx
-  constructor
-  · refine Eq.trans ?_ (flag.scales x hx)
-    funext i
-    unfold RealPacketField.scale
-    rw [dite_eq_left hx]
-    exact P.core.realScale_identity x hx i
-  · funext i
-    have bg := congrArg Complex.re (flag.backgrounds x hx i)
-    rw [P.core.realBackground_identity x hx i] at bg
-    exact bg.trans (Complex.ofReal_re _)
-
-/-- Both starting constructors supply their own frame on the
-chosen real sequence. Source: `04-calculus.tex:1107–1125`. -/
-theorem Origin.frame (O : Origin source X B) : FramedAt X.core B := by
-  cases O with
-  | initial _ _ => exact source.framed
-  | expanded _ S free _ ok => exact Refinement.frame source S free ok
-
-#print axioms Origin.input_ordinary_suffix
-#print axioms Origin.uniform
-#print axioms Origin.frame
-#print axioms Origin.hit
-#print axioms Origin.positive
-#print axioms Origin.record
 
 end Hilbert16.CleanRoom

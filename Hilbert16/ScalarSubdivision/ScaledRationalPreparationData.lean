@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.PreparedBoundedOrdinaryData
-import Hilbert16.ScalarSubdivision.PureTimeSplit
 import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
 /-! # Preparing normalized coefficients with their scale and old clock -/
 
@@ -73,8 +67,5 @@ theorem scaledPreparedOrdinary_bounded {C : Set (Space (a + 1))}
   apply PreparedFamily.bounded_ordinary_data Q scaledCoefficientSlot hB
   intro v hv k
   simpa only [ScaledRationalScalarData.preparationData_coefficient] using hb v hv k
-
-#print axioms ScaledRationalScalarData.preparationData_definable
-#print axioms scaledPreparedOrdinary_bounded
 
 end Hilbert16.ScalarSubdivision

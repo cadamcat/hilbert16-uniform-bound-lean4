@@ -1,28 +1,14 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.CleanRoom.Calculus.PreparedNativeSampleGeometry
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
 import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
 import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
+import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
 import Hilbert16.CleanRoom.Tools.JointLawSampleGeometryOnOriginalPath
 import Hilbert16.CleanRoom.Tools.JointLawSourceStartAdvanceData
-import Hilbert16.CleanRoom.Tools.PreparedNativeSampleInput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Native sampling on an admitted literal reading -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -105,8 +91,6 @@ theorem ReservedNativeSampleCutReply.geometryOnEarlierReference (X : ReservedNat
   · intro sign j z afterCut inside
     apply (bands sign j).1
     exact sampled sign j z ((congrArg (fun x => x + W.backstep) start).symm ▸ afterCut) inside
-
-#print axioms ReservedNativeSampleCutReply.geometryOnEarlierReference
 
 end Hilbert16.CleanRoom.JointGrowth
 
@@ -280,8 +264,6 @@ theorem ReservedNativeSampleCutReply.earlierReadingAtSamples (X : ReservedNative
   rw [anchors i] at after
   exact sampled i sign j z after early
 
-#print axioms ReservedNativeSampleCutReply.earlierReadingAtSamples
-
 end Hilbert16.CleanRoom.JointGrowth
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -326,7 +308,5 @@ def ReservedNativeSampleCutReply.sampleAtAnchor_onEarlierReading (X : ReservedNa
     linarith
   inside := inside
   marks i sign j := (marks i sign j).trans (X.marks i sign j).symm
-
-#print axioms ReservedNativeSampleCutReply.sampleAtAnchor_onEarlierReading
 
 end Hilbert16.CleanRoom.JointGrowth

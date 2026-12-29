@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
 /-! # Read the estimates of a room restriction on its original tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -45,11 +40,5 @@ structure FlagSourceRoomRestriction (old : ∀ i, PacketFlagEvaluation C (A.test
   lifts : ∀ i, (cut i).lift = (old i).lift
 
 variable (h : FlagSourceRoomRestriction old cut)
-
-private theorem FlagSourceRoomRestriction.start (h : FlagSourceRoomRestriction old cut)
-    (i : ι) (sign : Bool) (j : Fin m) :
-    ((B.test i).geometry.room sign j).start = ((A.test i).geometry.room sign j).start := by
-  rw [(B.test i).geometry.common_start, (A.test i).geometry.common_start,
-    (B.test i).geometry_backstep, (A.test i).geometry_backstep, h.anchor i]
 
 end Hilbert16.CleanRoom.JointGrowth

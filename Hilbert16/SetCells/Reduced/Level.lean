@@ -1,8 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
-import Hilbert16.SetCells.Reduced.Partitions
 import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Writing
+import Hilbert16.SetCells.Reduced.Partitions
 /-!
 # Reduced functions one dimension higher: first facts
 

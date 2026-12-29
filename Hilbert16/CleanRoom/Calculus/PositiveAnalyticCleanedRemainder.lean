@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticColumnGrowth
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketDesign.DerivativeCore
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyGrowth
 /-! # The cleaned remainder with the zero child kept
 
 The owning transitions of the members are read with the zero child kept and the positive children of a truncation,
@@ -19,7 +11,6 @@ way the cleaned transition of a family (`Cleanup.CleanedTransition`, `04-calculu
 in that form (`PositiveAnalytic.cleaned_remainder_insert_zero`).
 Source: `04-calculus.tex:494–499`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -93,25 +84,4 @@ theorem transitionRemainderJet_insert_zero (E : PacketEvaluation C T) (t : Trans
 
 variable {ι : Type}
 
-/-- **The cleaned remainder in the form the owning transition reads.** A cleaned transition of a family at the terms of
-a truncation at a nonnegative budget bounds, at every point of the admitted owning fringe where the zero child is
-evaluated, the remainder over the zero child and the positive terms along every requested word. -/
-theorem cleaned_remainder_insert_zero {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {t : TransitionRequest m} {B : ℝ} (τ : PrefixTruncation C.tree t.sign t.band t.prefixValues B) (hB : 0 ≤ B)
-    {K : ℝ} {H : RateThreshold m} (cleaned : Cleanup.CleanedTransition A E t τ.terms K H)
-    (zero : ∀ i, ∀ z ∈ (A.test i).admittedRegion H t.sign t.band .fringe,
-      0 ∉ C.tree.children t.sign t.band t.prefixValues →
-        z ∈ (E i).domain t.sign (PacketLabel.child t.band t.prefixValues 0)) :
-    ∀ i, ∀ z ∈ (A.test i).admittedRegion H t.sign t.band .fringe, ∀ word ∈ R.derivatives,
-      ‖transitionRemainderJet (E i) t (insert 0 (τ.terms.filter (0 < ·))) word z‖ ≤
-        K * Real.exp (-t.budget * (((A.test i).geometry.determination t.sign t.band).scale t.band z).re) := by
-  intro i z hz word hword
-  rw [transitionRemainderJet_insert_zero (E i) t τ hB word (zero i z hz)]
-  exact cleaned i z hz word hword
-
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.absent_child_jet
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.transitionRemainderJet_insert_absent
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.transitionRemainderJet_insert_zero
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cleaned_remainder_insert_zero

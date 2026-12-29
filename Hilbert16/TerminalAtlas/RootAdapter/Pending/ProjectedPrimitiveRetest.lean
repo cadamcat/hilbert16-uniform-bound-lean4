@@ -1,39 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.Sequences
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.PolynomialCore
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.Tools.InsertionCoordinates
-import Hilbert16.CleanRoom.Tools.PassiveGermInvariance
 import Hilbert16.CleanRoom.Tools.PassiveTerminalExtraction
-import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.FlagOperations
-import Hilbert16.PacketCalculus.PolyPacket
-import Hilbert16.Retest.FlagInsertion
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # The passive relation of a selected primitive replay
 
 The nullary polynomial gives the zero ordinary increment on the actual
@@ -41,7 +13,6 @@ refined primitive room. The relation retains the node, free and
 ordinary maps used by the projection.
 Source: `04-calculus.tex:1089–1133`, `05-elimination.tex:100–182`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PrimitiveProjection
@@ -144,5 +115,4 @@ theorem exists_passiveRetest_on_core
       arguments_identity := fun x _ => congrFun arguments.symm x }
   exact ⟨relation, rfl, rfl, rfl, rfl, rfl, fun _ sign ν => zeroArray sign ν⟩
 
-#print axioms exists_passiveRetest_on_core
 end Hilbert16.CleanRoom.PrimitiveProjection

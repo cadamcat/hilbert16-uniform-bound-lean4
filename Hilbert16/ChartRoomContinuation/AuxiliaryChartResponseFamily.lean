@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.LabelGrowthShape
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.AuxiliaryChartTestFamily
 import Hilbert16.ChartRoomContinuation.ChartFramePreparedEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 /-! # A common frame response on the auxiliary angles -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -184,9 +165,5 @@ theorem chartFramePacket_exists_auxiliaryChartResponseFamily
     input := fun e => (controls e).2.2.2.1
     epsilon := fun e => (controls e).2.2.2.2.2.1
     determination := fun e => (controls e).2.2.2.2.2.2.1 }⟩
-
-#print axioms chartFramePacket_exists_auxiliaryChartResponseFamily
-#print axioms AuxiliaryChartResponseFamily.response_cut
-#print axioms AuxiliaryChartResponseFamily.growth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

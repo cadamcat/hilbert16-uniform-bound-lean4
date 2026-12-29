@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.OneRateLayers.AnalyticStep
+import Hilbert16.OneRateLayers.Pending.SingletonJetNonzero
 import Hilbert16.OneRateLayers.Pending.AnalyticStepAnalytic
 import Hilbert16.OneRateLayers.Pending.AnalyticStepDerivativePositive
-import Hilbert16.OneRateLayers.Pending.SingletonJetNonzero
 /-! # A logarithm derivative detects an ambient cutoff jet -/
 
 noncomputable section

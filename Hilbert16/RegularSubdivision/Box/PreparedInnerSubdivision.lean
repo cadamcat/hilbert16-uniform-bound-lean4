@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Box.PreparedInnerSlopeBoxes
-import Hilbert16.RegularSubdivision.Box.PreparedSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.PreparedInnerCore
-import Hilbert16.ScalarSubdivision.PreparedSlopeSubdivision
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
-import Hilbert16.ScalarSubdivision.SlopeRegimeSubdivision
 /-! # Finite actual prepared inner subdivisions with all three box alternatives -/
 
 noncomputable section
@@ -60,7 +45,5 @@ theorem exists_preparedInnerSubdivision_reg (C : RegularCriticalBranch P B n θ)
     hboxes earlier V hV hdef hopen Q hne hcompare (D.piece j) (D.subset j) (hD j)⟩⟩
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.exists_preparedInnerSubdivision_reg
 
 end Hilbert16.ScalarSubdivision

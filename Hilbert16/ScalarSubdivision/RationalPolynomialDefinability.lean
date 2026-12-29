@@ -1,10 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Definable coefficients of translated and scaled rational fields -/
 
 noncomputable section
@@ -49,9 +44,5 @@ theorem rescaledPolynomials_definable (hB : GloballySubanalytic B)
   exact ⟨hn.sub (((DefinablePolynomialFamily.C hB (globallySubanalyticOn_mul hs hγ)).mul hB
     (DefinablePolynomialFamily.constant hB Polynomial.X)).mul hB hd),
     (DefinablePolynomialFamily.C hB hs).mul hB hd⟩
-
-#print axioms translatedPolynomial_definable
-#print axioms translatedNumerator_definable
-#print axioms rescaledPolynomials_definable
 
 end Hilbert16.ScalarSubdivision

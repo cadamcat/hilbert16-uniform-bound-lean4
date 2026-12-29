@@ -1,73 +1,20 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.ExponentialMonomial.JetBoundDef
 import Hilbert16.ExponentialMonomial.Pending.JetBoundConst
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledSeriesTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.DerivativeSeriesInputSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RateIncrementSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ScaleSeriesSources
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesAdd
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesEuler
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesExponential
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesFiniteSum
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesGeometric
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesPower
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesProduct
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesScale
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SeriesZero
-import Hilbert16.IndependentDerivatives.SourceControls.SeriesSourceControls
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.BandApprox
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.Pending.BackgroundSeriesApprox
-import Hilbert16.OwningSymbols.Pending.BandApproxAdd
-import Hilbert16.OwningSymbols.Pending.BandApproxCongr
+import Hilbert16.OwningSymbols.Pending.SymbolApproxNonpositive
+import Hilbert16.OwningSymbols.Pending.BandApproxListSum
 import Hilbert16.OwningSymbols.Pending.BandApproxConstant
 import Hilbert16.OwningSymbols.Pending.BandApproxDeriv
-import Hilbert16.OwningSymbols.Pending.BandApproxExp
 import Hilbert16.OwningSymbols.Pending.BandApproxGrowth
-import Hilbert16.OwningSymbols.Pending.BandApproxLater
-import Hilbert16.OwningSymbols.Pending.BandApproxListSum
-import Hilbert16.OwningSymbols.Pending.BandApproxMono
-import Hilbert16.OwningSymbols.Pending.BandApproxMul
-import Hilbert16.OwningSymbols.Pending.BandApproxPosPart
-import Hilbert16.OwningSymbols.Pending.BandApproxScale
 import Hilbert16.OwningSymbols.Pending.BandApproxSolve
-import Hilbert16.OwningSymbols.Pending.BandApproxZero
 import Hilbert16.OwningSymbols.Pending.FringeBoundClosure
 import Hilbert16.OwningSymbols.Pending.FringeSmoothClosure
-import Hilbert16.OwningSymbols.Pending.SymbolApproxNonpositive
 import Hilbert16.OwningSymbols.Pending.SymbolLaterScaleApprox
 import Hilbert16.OwningSymbols.Pending.SymbolScaleDerivGerms
-import Hilbert16.OwningSymbols.Pending.SymbolScaleGerms
-import Hilbert16.OwningSymbols.Pending.SymbolScaleJetGrowth
 import Hilbert16.OwningSymbols.Pending.SymbolSeriesComplete
 import Hilbert16.OwningSymbols.Pending.SymbolStageZeroCoef
 import Hilbert16.OwningSymbols.Pending.TailSeriesRepParts
-import Hilbert16.OwningSymbols.SymbolBand
-import Hilbert16.OwningSymbols.SymbolBandInputs
-import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # The band approximation of a dependent owning symbol
 
@@ -156,14 +103,6 @@ theorem cutoffAbove_le (s : TailSeries C D i hi) (M : ℝ) : s.cutoffAbove M ≤
   unfold cutoffAbove
   rw [Finset.fold_min_le]
   exact Or.inl le_rfl
-
-theorem cutoffAbove_le_of_mem (s : TailSeries C D i hi) (M : ℝ) {a : ℝ} (ha : a ∈ s.support)
-    (hMa : M < a) : s.cutoffAbove M ≤ a := by
-  unfold cutoffAbove
-  rw [Finset.fold_min_le]
-  by_cases h : a < M + 1
-  · exact Or.inr ⟨a, Finset.mem_filter.mpr ⟨(s.mem_terms _ _).mpr ⟨ha, h⟩, hMa⟩, le_rfl⟩
-  · exact Or.inl (not_lt.mp h)
 
 end TailSeries
 
@@ -796,26 +735,6 @@ theorem symbolApprox_exists_items (hdep : i ∉ Set.range F.freeNode) :
           mul_le_mul_of_nonneg_left h1 (by positivity)
       _ = ε / 2 := by field_simp
   linarith
-
-
-include slot σ hsource in
-/-- The band approximation of the owning symbol; old form. Source: 04-calculus.tex:101–109,141–158,315–390. -/
-theorem symbolApprox_exists (hdep : i ∉ Set.range F.freeNode) :
-    ∀ ε : ℝ, 0 < ε → ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      (∀ (R : PacketRequest m n k b) c (hc : R.backstep ≤ c) K,
-        need (R.withBackstep c hc) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b), PrefixTailRequest i 0 R → TailUsesGuarded R →
-        ∀ (W : PacketRequest m n k b), (symbolDemand C i hi R).Refines W →
-        ∀ (ι : Type) (A : ControlledPacketTests F b W ι)
-          (E : ∀ a, PacketEvaluation C (A.test a)) (B : DifferentiatedPacketBounds A E) (K : ℝ),
-          PacketLabelGrowth A E (symbolDemand C i hi R) K → need R K ≤ R.minimumSideWeight →
-          ∀ t ∈ bandTransitions i R,
-            BandApprox A E (symbolGerm C i slot A E) (symbolSeries C D i hi slot σ hsource)
-              (wordBound R) ε (t.budget + 1) := by
-  intro ε hε
-  obtain ⟨need, a, b', -, c⟩ := symbolApprox_exists_items C D i hi slot σ hsource hdep ε hε
-  exact ⟨need, a, b', c⟩
 
 end
 

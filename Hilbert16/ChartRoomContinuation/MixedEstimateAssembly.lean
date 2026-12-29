@@ -1,28 +1,13 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.PathHorizontalPhase
-import Hilbert16.Blueprint.FlagCalculus.PathsData
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AllFreeChartEstimates
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.InterpolatedLogJets
-import Hilbert16.CleanRoom.Calculus.ReadyAngularGrowth
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.Uniform
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundDefect
+import Hilbert16.Blueprint.FlagCalculus.PathEstimateWitness
+import Hilbert16.OneRateLayers.PathSupply.OnPath.PathEstimates
+import Hilbert16.ChartRoomContinuation.InterpolatedLogJets
 /-! # Assembly of estimates on a selected chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -221,26 +206,5 @@ theorem interpolatedPath_member_of_mixed_bounds
     refine ⟨0, fun z hz => ?_⟩
     exact chartBackground_defect E I.formula.test.value l z (I.chart (I.maps (inStrip hz)))
       (I.formula.test.holomorphic z (domain.symm ▸ inStrip hz))
-
-/-- On a mixed flag, the missing gap, angular, and exceptional bounds suffice.
-The individual real jets come from the original triangular formulas.
-Source: `02-flags.tex:338–407,793–835`, `04-calculus.tex:755–784`. -/
-theorem interpolatedPathEstimates_of_mixed_bounds
-    (mixed : ∀ {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-      {C : RealFlagCoordinates F n b} (E : FlagChartExtension C)
-      {R : PacketRequest m n k b} {ι : Type} (B : ControlledPacketTests F b R ι)
-      (i : ι) (I : InterpolatedMember E (B.test i)), (∃ j, j ∉ range F.freeNode) →
-      ∀ N, ∃ S, Nonempty (MixedEstimateBounds (B.test i).path
-        (chartDetermination E (B.test i).path I.formula.test.value
-          I.formula.test.domain I.formula.test.domain_open I.formula.test.holomorphic) N S)) :
-    InterpolatedPathEstimates := by
-  intro m n k F b C E R ι B i I _ N S₀
-  by_cases allFree : ∀ j, j ∈ range F.freeNode
-  · exact interpolatedPathEstimates_allFree E B i I allFree N S₀
-  · exact interpolatedPath_member_of_mixed_bounds E B i I N S₀
-      (mixed E B i I (not_forall.mp allFree) N)
-
-#print axioms interpolatedPath_member_of_mixed_bounds
-#print axioms interpolatedPathEstimates_of_mixed_bounds
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

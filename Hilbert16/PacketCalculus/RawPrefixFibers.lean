@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Finite collisions of reachable raw prefixes
 
@@ -112,7 +110,3 @@ theorem finite_rawPrefixProductFiber (T U : PacketTree m n b) (sign : Bool)
       · exact Prod.ext (Fin.snoc_init_self p.1) (Fin.snoc_init_self p.2)
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.reachableRawPrefix_init
-#print axioms Hilbert16.PacketCalculus.finite_rawChildPairs_below
-#print axioms Hilbert16.PacketCalculus.finite_rawPrefixProductFiber

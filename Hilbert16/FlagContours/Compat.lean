@@ -1,11 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Band
 import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Nesting
 import Hilbert16.FlagContours.Propagation
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Slice
 /-!
 # Compatibility of band determinations with common backgrounds
 
@@ -31,11 +25,6 @@ def RowBounds (F : FlagSignature m k) (P : FreePath F) (A : ℝ) (u : ℝ) : Pro
   ∀ i, i ∉ Set.range F.freeNode → ∀ l, F.coefficient i l ≠ 0 →
     Real.exp (P.referenceLog l u + 1) * (∑ l', |F.coefficient i l'|) ≤ A * P.referenceLog i u ∧
       4 * A * wt (P.referenceLog l u) ≤ Real.sqrt (P.referenceLog i u)
-
-theorem pow_div_le {f : ℝ} (hf : 1 ≤ f) {n : ℕ} (hn : 1 ≤ n) : 1 / f ^ n ≤ 1 / f := by
-  apply one_div_le_one_div_of_le (by linarith)
-  calc f = f ^ 1 := (pow_one f).symm
-    _ ≤ f ^ n := pow_le_pow_right₀ hf hn
 
 /-- Compatibility from close backgrounds. -/
 theorem compat_of_backgrounds (hw : 4 ≤ width) {S0 : ℝ} {J : ℕ} (hJ : 2 ≤ J) {β0 A : ℝ}

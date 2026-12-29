@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildUses
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalChildJets
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.Retest.FormalArray
 /-! # A compact ordinary room for every terminal deep transition factor -/
 
 noncomputable section
@@ -82,7 +60,5 @@ theorem displayedTerminalDeepChildren_compact
     have hh := hdom u used l rfl rfl
     change Kc ⊆ ((C.backgroundAtlas l).coefficient t.sign (castLeaf (PacketLabel.leaf m 0) rfl)).domain at hh
     rwa [castLeaf_leaf] at hh
-
-#print axioms displayedTerminalDeepChildren_compact
 
 end Hilbert16.ExponentialMonomial

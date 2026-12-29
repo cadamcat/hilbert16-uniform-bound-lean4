@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.PowerAnnuli.UnitDefinable
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # The state scale of the near-root band is definable
 

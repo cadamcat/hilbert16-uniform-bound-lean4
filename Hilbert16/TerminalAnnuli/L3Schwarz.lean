@@ -1,11 +1,6 @@
 import Mathlib.Analysis.Complex.Schwarz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.TerminalAnnuli.L3Factor
 import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
 import Hilbert16.TerminalAnnuli.L3Flat
-import Hilbert16.TerminalAnnuli.L3SpecData
 /-!
 # Fast-only Schwarz bound for the straightened factor
 
@@ -110,9 +105,6 @@ theorem field_fast_bound (w : ComplexSpace (k + r + 1)) (hw : w ∈ T.dom) (s : 
   rw [one_smul, add_sub_cancel, h1, norm_one, mul_one] at h
   calc ‖T.field.value w - 1‖ ≤ (T.F.bound * (4 / 3) + 2) / (T.rF / s) := h
     _ = (T.F.bound * (4 / 3) + 2) / T.rF * s := by field_simp
-
-#print axioms schwarz_line
-#print axioms field_fast_bound
 
 end L3Setup
 

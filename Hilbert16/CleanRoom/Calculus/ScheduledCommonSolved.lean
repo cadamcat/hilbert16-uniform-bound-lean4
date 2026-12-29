@@ -1,42 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedRoomWindowGaps
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomFamily
-import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.RoomTrials
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonBackgrounds
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonPoints
-import Hilbert16.CleanRoom.Calculus.ScheduledFrameRooms
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedWindowByOrder
 import Hilbert16.CleanRoom.Calculus.SolvedWindowFrameClass
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowBoundedOrders
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowRoomTrials
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RealInputs
-import Hilbert16.CleanRoom.Tools.JointLawLocalWindowLift
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonGaps
+import Hilbert16.CleanRoom.Calculus.ScheduledCommonBackgrounds
 /-! # The common frame service for the solved chart
 
 The gap room gives a ball in the real ordinary coordinates. Intersect
@@ -44,7 +11,6 @@ it with the neighborhood of the pulled back backgrounds. Only the
 number of jets needs a maximum through the requested orders.
 Source: `03-separation.tex:91–147`, `04-calculus.tex:46–77,223–241,663–694,795–869,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.SheetGraph
@@ -120,8 +86,5 @@ theorem commonSolvedFrame {V : ServedChart S.context} {Y : WideSquare S V.toWide
   · intro sign j l
     unfold solvedLogarithms
     exact Stage.LocalLiftedInclusion.self _
-
-#print axioms commonFrame_of_gaps
-#print axioms commonSolvedFrame
 
 end Hilbert16.CleanRoom.SheetGraph

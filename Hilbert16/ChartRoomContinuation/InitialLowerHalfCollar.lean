@@ -1,7 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 /-! # Uniqueness of the entering collar requiring an auxiliary target -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -73,7 +72,5 @@ theorem initialBand_lower_half_unique
     · rfl
   subst t
   exact congrArg (Prod.mk s) (lower_half_same_sign G s past first second)
-
-#print axioms initialBand_lower_half_unique
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

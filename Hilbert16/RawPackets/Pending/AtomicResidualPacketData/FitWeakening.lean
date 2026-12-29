@@ -1,19 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # Ordinary fits under target request refinement
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–127.
 -/
 
-set_option autoImplicit false
 namespace Hilbert16.RawPackets.AtomicResidualPacketData
 open Hilbert16.Blueprint
 

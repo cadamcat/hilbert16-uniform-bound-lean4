@@ -1,27 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.TerminalBoundedWindows
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.Pending.TerminalValueLocal
+import Hilbert16.CleanRoom.Calculus.TerminalBoundedWindows
 import Hilbert16.Separation.TerminalComparisonPackage
 /-! # Lateral terminal estimates on local ordinary windows -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -147,7 +128,5 @@ theorem terminalLocal_lateral_limits (A : ControlledTerminalFamily V p ell a las
   rw [sub_add_sub_cancel] at triangle'
   change ‖A.corrected q w - (c sign).value t'‖ ≤ η
   linarith
-
-#print axioms terminalLocal_lateral_limits
 
 end Hilbert16.Separation

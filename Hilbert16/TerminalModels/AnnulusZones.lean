@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.AnnulusBands
 import Hilbert16.TerminalModels.AnnulusCells
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFramed
-import Hilbert16.TerminalModels.AnnulusGrid
-import Hilbert16.TerminalModels.AnnulusRootZone
-import Hilbert16.TerminalModels.AnnulusZoneCells
 import Hilbert16.TerminalModels.AnnulusZoneRootBox
-import Hilbert16.TerminalModels.LaterFrameBasic
+import Hilbert16.TerminalModels.AnnulusBands
 /-! # The state-rate resonance zone of a monomial annulus
 
 For state power `m ≠ 1` and clock power `λ ≠ 0`, the weighted state

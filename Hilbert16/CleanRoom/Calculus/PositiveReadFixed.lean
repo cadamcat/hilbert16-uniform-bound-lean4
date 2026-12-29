@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveCoreGrown
-import Hilbert16.CleanRoom.Calculus.PositiveDerivChain
-import Hilbert16.CleanRoom.Calculus.PositiveGapTransfer
-import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSource
-import Hilbert16.CleanRoom.Calculus.PositiveInsideWords
 import Hilbert16.CleanRoom.Calculus.PositiveReadAssembly
-import Hilbert16.CleanRoom.Calculus.PositiveReadCases
-import Hilbert16.CleanRoom.Calculus.PositiveReadSequence
-import Hilbert16.CleanRoom.Calculus.PositiveReadValues
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.PositiveSubseqJoint
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.PositiveGrowthFixed
 /-! # The bounds inside the contours with the growth exponent fixed by the words
 
 The bounds inside the contours along sequences (`insideBoundSequences_of_joint`) with the growth of the symbol jets read
@@ -31,7 +7,6 @@ at an exponent `G` fixed before the sequences: the prefixed leaves are asked at 
 the bound of the words, at both bands of the two cases; the representatives are read as before.
 Source: `03-separation.tex:149–156,1335–1354,1409–1427`; `04-calculus.tex:52–54,494–571`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -157,34 +132,6 @@ theorem CoreConfiguration.exists_subseq_bounded_of_cases_withOn (c : CoreConfigu
       (Filter.Eventually.of_forall fun q => fringe (ψ q)) (fun q => inside (ψ q))
       (fun far' common => hψ.tendsto_atTop.eventually (targets far' common)) hB
 
-
-theorem CoreConfiguration.exists_subseq_bounded_of_cases_with (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O)
-    {word : List (ComplexDerivativeSlot (n + k))} (hmem : word ∈ c.request'.derivatives) {sign : Bool}
-    {bnd j : Fin m} (hj : bnd.val + 1 = j.val) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (usable : ∀ q, z q ∈ usablePacketBand (c.O.family.test (i q)) sign j)
-    (fringe : ∀ q, z q ∈ ((c.O.family.test (i q)).geometry.room sign bnd).fringe)
-    (target : ∀ q, ForwardTarget c.A far (i q) (z q))
-    (targets : ∀ far' : RateThreshold m, CommonFar c.A far' →
-      ∀ᶠ q in atTop, ForwardTarget c.A far' (i q) (z q))
-    (errO : ∀ᶠ q in atTop, (c.O.family.test (i q)).geometry.error.value (z q).re ≤ 1 / 10)
-    (repsJ : BandRepresentatives c Dc sign j i z) {G : ℝ} (hG : 0 ≤ G)
-    (growthJ : BandFiberGrowthWith c Dc G sign j j i z)
-    (repsB : BandRepresentatives c Dc sign bnd i z) (growthB : BandFiberGrowthWith c Dc G sign bnd bnd i z)
-    (source : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ((ZeroLeafPlaced c Dc word sign j (fun q => i (ψ q)) (fun q => z (ψ q)) ∧
-        PrefixLeavesPlaced c Dc (wordBound c.request') (((wordBound c.request' : ℝ) + 1) * G) sign j j
-          (fun q => i (ψ q)) (fun q => z (ψ q))) ∨
-      (ZeroLeafPlaced c Dc word sign bnd (fun q => i (ψ q)) (fun q => z (ψ q)) ∧
-        PrefixLeavesPlaced c Dc (wordBound c.request') (((wordBound c.request' : ℝ) + 1) * G) sign bnd bnd
-          (fun q => i (ψ q)) (fun q => z (ψ q))))) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ M : ℝ, ∀ᶠ q in atTop,
-      ‖((c.O.evaluation (i (ψ q))).raw sign ⟨j.castSucc, 0⟩).jet word (z (ψ q))‖ ≤ M :=
-  c.exists_subseq_bounded_of_cases_withOn Dc branches cover (gaps.on (fun _ _ => True)) hmem hj i z usable fringe (fun _ => trivial) target targets errO repsJ hG growthJ repsB growthB source
-
 /-- Along a sequence of inside points of one side and band, ready at the levels `q`, the word jets of the zero-prefix
 raws of the response are eventually bounded along a subsequence, from the representatives, the growth at the exponent
 `G` and the joint source at `(L + 1) G`. -/
@@ -266,23 +213,6 @@ theorem CoreConfiguration.exists_subseq_inside_bounded_joint_withOn (c : CoreCon
       exact offFringe q)
     exact ⟨fun q => ψ₀ (ψ q), hψ₀.comp hψ, M, hM⟩
 
-
-theorem CoreConfiguration.exists_subseq_inside_bounded_joint_with (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m}
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G)
-    (source : JointBoundSourceAt c Dc far (((wordBound c.request' : ℝ) + 1) * G) Lf)
-    {word : List (ComplexDerivativeSlot (n + k))} (hmem : word ∈ c.request'.derivatives)
-    (ordinary : OrdinaryDerivativeWord word) (sign : Bool) (j : Fin m) (i : ℕ → c.ι) (z : ℕ → ℂ)
-    (inside : ∀ q, InsidePoint c.O far (i q, sign, j) (z q))
-    (ready : ∀ q : ℕ, (rateGapLevelThreshold m q).Ready (c.A.test (i q)).path (z q).re)
-    (lead : ∀ q : ℕ, Lf ≤ familyLead c.A (i q) (z q)) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ M : ℝ, ∀ᶠ q in atTop,
-      ‖((c.O.evaluation (i (ψ q))).raw sign ⟨j.castSucc, 0⟩).jet word (z (ψ q))‖ ≤ M :=
-  c.exists_subseq_inside_bounded_joint_withOn Dc branches cover (gaps.on (fun _ _ => True)) (fun _ _ _ => trivial) reps hG growth source hmem ordinary sign j i z inside ready lead
-
 /-- The bounds inside the contours along sequences, from the representatives, the growth at an exponent `G` and the joint
 source of placed leaves at `(L + 1) G`, with the gaps of the response.
 Source: `03-separation.tex:1335–1354,1409–1427`; `04-calculus.tex:52–54,561–571`. -/
@@ -327,7 +257,6 @@ theorem CoreConfiguration.insideBoundSequences_of_subseq (c : CoreConfiguration 
   rw [heq] at hbig
   linarith
 
-
 /-- Use the placed joint leaves along each fixed band of the sequence. -/
 theorem CoreConfiguration.insideBoundSequences_of_joint_withOn (c : CoreConfiguration D continuation room words)
     (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m} (common : CommonFar c.A far)
@@ -339,24 +268,5 @@ theorem CoreConfiguration.insideBoundSequences_of_joint_withOn (c : CoreConfigur
     (source : JointBoundSourceAt c Dc far (((wordBound c.request' : ℝ) + 1) * G) Lf) :
     InsideBoundSequences c.request' c.O Lf :=
   c.insideBoundSequences_of_subseq common (fun _ hword => c.exists_subseq_inside_bounded_joint_withOn Dc branches cover gaps past reps hG growth source hword)
-
-
-theorem CoreConfiguration.insideBoundSequences_of_joint_with (c : CoreConfiguration D continuation room words)
-    (Dc : DerivativeChain C hm) (branches : ZeroPrefixPruned C) {far : RateThreshold m} (common : CommonFar c.A far)
-    (cover : ∀ i z, ForwardTarget c.A far i z →
-      (c.O.family.test i).CoverAt (c.O.evaluation i).domain (c.O.evaluation i).backgroundRawDomain z)
-    (gaps : ZeroPrefixGaps c.request' c.O) (reps : BandRepReads c Dc far) {G : ℝ} (hG : 0 ≤ G)
-    (growth : BandGrowthWith c Dc far G)
-    (source : JointBoundSourceAt c Dc far (((wordBound c.request' : ℝ) + 1) * G) Lf) :
-    InsideBoundSequences c.request' c.O Lf :=
-  c.insideBoundSequences_of_joint_withOn Dc branches common cover (gaps.on (fun _ _ => True)) (fun _ _ _ => trivial) reps hG growth source
-
-#print axioms BandRepReads
-#print axioms BandGrowthWith
-#print axioms JointBoundSourceAt
-#print axioms CoreConfiguration.exists_subseq_bounded_of_band_with
-#print axioms CoreConfiguration.exists_subseq_bounded_of_cases_with
-#print axioms CoreConfiguration.exists_subseq_inside_bounded_joint_with
-#print axioms CoreConfiguration.insideBoundSequences_of_joint_with
 
 end Hilbert16.CleanRoom

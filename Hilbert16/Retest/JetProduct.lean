@@ -1,11 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.FiniteJet
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.TaylorExtraction
 /-!
 # Positional product rules for ambient jets
@@ -45,20 +39,6 @@ variable {Context : Type v} {c d : OrdinaryChart Context} {n : ℕ}
 
 namespace ChartGerm
 
-/-- The finite ambient Leibniz rule retains the multiplicity of each
-positional partition and the order of both derivative words. -/
-theorem iteratedJet_mul (word : List (Fin c.dimension)) (f g : ChartGerm c) :
-    iteratedJet word (f * g) =
-      ((derivativePartitions word).map
-        (fun p => iteratedJet p.1 f * iteratedJet p.2 g)).sum := by
-  induction word with
-  | nil => simp [iteratedJet, derivativePartitions]
-  | cons i word ih =>
-      change coordinateDerivativeHom i (iteratedJet word (f * g)) = _
-      rw [ih, map_list_sum]
-      simp [derivativePartitions, List.map_map, Function.comp_def, iteratedJet,
-        coordinateDerivativeHom, coordinateDerivative_mul]
-
 /-- The actual analytic germ derivative of a scalar constant vanishes. -/
 @[simp]
 theorem coordinateDerivative_constant (i : Fin c.dimension) (r : ℝ) :
@@ -68,22 +48,6 @@ theorem coordinateDerivative_constant (i : Fin c.dimension) (r : ℝ) :
     Germ (𝓝 c.point) ℝ) = 0
   simp only [fderiv_const_apply, zero_apply]
   rfl
-
-/-- Scalar constant multiplication commutes with the ambient derivative. -/
-theorem coordinateDerivative_constant_mul (i : Fin c.dimension) (r : ℝ) (f : ChartGerm c) :
-    coordinateDerivative i (constantHom c r * f) =
-      constantHom c r * coordinateDerivative i f := by
-  rw [coordinateDerivative_mul, coordinateDerivative_constant, zero_mul, zero_add]
-
-/-- Constant scalar factors pass through every finite ambient jet. -/
-theorem iteratedJet_constant_mul (word : List (Fin c.dimension)) (r : ℝ) (f : ChartGerm c) :
-    iteratedJet word (constantHom c r * f) = constantHom c r * iteratedJet word f := by
-  induction word with
-  | nil => rfl
-  | cons i word ih =>
-      change coordinateDerivative i (iteratedJet word (constantHom c r * f)) =
-        constantHom c r * coordinateDerivative i (iteratedJet word f)
-      rw [ih, coordinateDerivative_constant_mul]
 
 /-- Only the empty derivative word has a nonzero constant-germ value. -/
 theorem iteratedJet_constant (word : List (Fin c.dimension)) (r : ℝ) :
@@ -187,15 +151,5 @@ theorem taylorTransportHom_one (φ : OrdinaryChartMap c d) (Δ : PositiveChartIn
   by_cases hg : g = 0 <;> simp [CoefficientArray.coeff_one, hg]
 
 end OrdinaryChartMap
-
-#print axioms length_derivativePartitions
-#print axioms ChartGerm.iteratedJet_mul
-#print axioms ChartGerm.coordinateDerivative_constant
-#print axioms ChartGerm.iteratedJet_constant_mul
-#print axioms ChartGerm.iteratedJet_constant
-#print axioms OrdinaryChartMap.pullback_constantHom
-#print axioms OrdinaryChartMap.taylorJet_constant
-#print axioms OrdinaryChartMap.taylorTransportHom_constant_coeff
-#print axioms OrdinaryChartMap.taylorTransportHom_one
 
 end Hilbert16.Retest

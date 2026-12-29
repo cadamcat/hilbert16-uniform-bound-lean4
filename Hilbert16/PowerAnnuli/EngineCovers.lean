@@ -1,13 +1,6 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.PowerAnnuli.ClassCovers
 import Hilbert16.PowerAnnuli.Engines
 import Hilbert16.PowerAnnuli.Long.LongCoverMain
-import Hilbert16.PowerAnnuli.Short.ShortCover
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Covers by short and long passages
 

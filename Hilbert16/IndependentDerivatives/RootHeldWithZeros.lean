@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.RootHeldItems
-import Hilbert16.IndependentDerivatives.RootPreparation
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
 import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
+import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
+import Hilbert16.IndependentDerivatives.RootHeldItems
 /-! # Held demands of a root preparation with the packet's fixed zero items
 
 The guarded part of a request announces the signed zero labels. A main
@@ -25,7 +9,6 @@ earlier request, and the root preparation keeps every held demand.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:95–127,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.IndependentDerivatives
@@ -122,7 +105,5 @@ theorem rootPrepare_keepsHeld (hm : 0 < m) {g : Bool → LiftedFunction Tag (n +
   have owned : HeldOwnedEntryPrefixes L R := heldOwnedEntryPrefixes_iff.mpr kept.entries
   exact ⟨rootPrepare_heldItemsWithZeros hm T held kept.wordsItems owned,
     heldOwnedEntryPrefixes_iff.mp (rootPrepare_ownedEntryPrefixesWithZeros hm T held kept.wordsItems owned)⟩
-
-#print axioms rootPrepare_keepsHeld
 
 end Hilbert16.IndependentDerivatives

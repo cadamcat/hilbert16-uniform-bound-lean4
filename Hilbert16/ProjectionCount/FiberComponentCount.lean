@@ -1,7 +1,5 @@
 import Mathlib.Data.Set.Card
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.RetainedProjection
-import Hilbert16.ProjectionCount.ZeroLevelChart
 import Hilbert16.ProjectionCount.ZeroLevelProjection
 /-!
 # Fiber points and components of equation slices
@@ -118,9 +116,3 @@ theorem square_fiber_encard_le_equationSlice_components {b n : ℕ}
   rwa [hslice, hfiber] at hbound
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.parameter_fiber_encard_le_components
-#print axioms Hilbert16.ProjectionCount.regular_curve_fiber_encard_le_components
-#print axioms Hilbert16.ProjectionCount.parameterSliceMap_append
-#print axioms Hilbert16.ProjectionCount.square_equationSlice_regular
-#print axioms Hilbert16.ProjectionCount.square_fiber_encard_le_equationSlice_components

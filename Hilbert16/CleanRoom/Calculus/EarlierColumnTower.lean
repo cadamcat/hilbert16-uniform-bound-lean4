@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.Blocks
 import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.OneRateLayers.PathSupply.Pending.TaylorVectorDefect
 import Hilbert16.OneRateLayers.PathSupply.RealRates
 /-! # The values of a path at an earlier column
 
@@ -15,7 +7,6 @@ which bound the term from above by a fixed iterate of the exponential at every n
 for the coefficients, the shift and the backgrounds. The free rules hold on the domains once they hold everywhere.
 Source: `02-flags.tex:288–336,429–487`; `03-separation.tex:911–919,959–980`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.EarlierColumn
@@ -579,24 +570,5 @@ theorem freeNodeRule_of_global {m k : ℕ} {F : FlagSignature m k}
   · exact Or.inr (Or.inl ⟨next, hnext, Or.inl ⟨hnc, hg, hu, fun z _ => hf z⟩⟩)
   · exact Or.inr (Or.inl ⟨next, hnext, Or.inr ⟨d, c, hc, hτ, hglt, hfl, hu, hg, hx, fun z _ => hf z⟩⟩)
   · exact Or.inr (Or.inr ⟨len, ch, term, hlen, hc0, hcl, hld, hx, hu, fun z _ => hf z⟩)
-
-#print axioms exp_iter_mono_step
-#print axioms exp_iter_mono
-#print axioms exp_iter_strictMono
-#print axioms two_mul_le_exp_iter2
-#print axioms sq_le_exp_iter3
-#print axioms complex_exp_iterate_ofReal
-#print axioms freePath_freeLog_ofReal
-#print axioms flagSequence_background_bound
-#print axioms deriv_iter_zero
-#print axioms norm_realJet_const_le
-#print axioms constantVariations
-#print axioms aimedCoeffBound
-#print axioms towerBoundSteps
-#print axioms towerBoundSteps_step
-#print axioms towerBoundSteps_anti
-#print axioms chain_strictMono_bound
-#print axioms scale_le_towerBound
-#print axioms freeNodeRule_of_global
 
 end Hilbert16.CleanRoom.EarlierColumn

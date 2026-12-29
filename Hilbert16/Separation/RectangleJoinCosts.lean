@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.Pending.AdmissibleTubeGeometry
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.TubeGeometry
 /-!
 Exponential logarithmic gaps absorb the corresponding rate ratios, so
 earlier join costs dominate later ones on a common numerical threshold.
@@ -205,8 +192,3 @@ theorem exists_joinSource_preceding_proxy_bound (Q : CoupledQuantitativeControl 
     _ ≤ _ := hcost
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_exp_gap_ge_one_add_polylog_bound
-#print axioms Hilbert16.Separation.exists_joinCost_antitone_threshold
-#print axioms Hilbert16.Separation.exists_joinSource_preceding_reference_bound
-#print axioms Hilbert16.Separation.exists_joinSource_preceding_proxy_bound

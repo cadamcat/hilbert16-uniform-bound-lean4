@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.Isolation
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ZeroTargets.RoomRay
+import Hilbert16.PackageProofs.FiniteChildIsolation.PieceEvaluation
+import Hilbert16.ZeroTargets.AnalyticDepth
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.ChildOldJoinErrors
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 /-
 Zero subtrees: prefix packet rates equal determination scales on the real ray.
 
@@ -67,7 +62,5 @@ theorem prefixRate_eq_detScale_on_ray {Tag : Type} {m n k : ℕ}
       rw [hheight]
       linarith
   exact (H.coupled.packet () sign).rate_piece j0 hj0q l _ hl hint hdom
-
-#print axioms prefixRate_eq_detScale_on_ray
 
 end Hilbert16.ZeroTargets

@@ -1,25 +1,12 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeCost
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeDisplacement
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleJump
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RealAnchors
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeCost
 /-! # A common variation bound for all retained scales
 
 Use the real anchoring equation at the root and compare the
 determinations at each preceding good contour.
 Source: `03-separation.tex:315–411,959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -73,7 +60,5 @@ theorem fringeScales (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A
     ((Real.exp_le_exp.mpr (neg_le_neg (ordered prev))).trans inv))
   rw [Complex.sub_re, abs_sub_comm] at le
   exact le
-
-#print axioms fringeScales
 
 end Hilbert16.CleanRoom.Route

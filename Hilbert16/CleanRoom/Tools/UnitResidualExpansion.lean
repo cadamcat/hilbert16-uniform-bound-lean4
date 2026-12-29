@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.FlagSequences.ScalarElimination
 /-! # Unit coefficients in the single-residual scalar expansion
 
 Absorb the magnitude of the residual multiplier into the new
@@ -8,7 +7,6 @@ residual. Its remaining coefficient is a sign, while the old scale
 values and their separation order are unchanged.
 Source: `02-flags.tex:94–105,159–188`, `05-elimination.tex:103–117,138–155`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FlagSequences
@@ -62,8 +60,5 @@ theorem scalar_elimination_unit (scale : ℕ → Space m) (f : ℕ → ℝ)
     ∃ E : ScalarExpansion scale f, |E.multiplier| = 1 := by
   obtain ⟨E⟩ := scalar_elimination scale f positive diverges hierarchy
   exact ⟨E.normalized,E.normalized_multiplier⟩
-
-#print axioms ScalarExpansion.normalized
-#print axioms scalar_elimination_unit
 
 end Hilbert16.FlagSequences

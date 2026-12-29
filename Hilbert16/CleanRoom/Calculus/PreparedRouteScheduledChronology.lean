@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # The chronological positions of the prepared calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -145,36 +127,6 @@ def path (E : ScheduledPreparedEndpoint source) := E.chain.path
 
 def instructions (E : ScheduledPreparedEndpoint source) := E.path.map ScheduledPreparedPosition.instruction
 
-/-- An earlier prepared endpoint is an actual position of the selected
-history, or the endpoint itself. Source: `05-elimination.tex:256–262,653–673`. -/
-def Earlier (D E : ScheduledPreparedEndpoint source) : Prop :=
-  D = E ∨ ∃ p ∈ E.path, p.before = D
-
-def inputAt (D E : ScheduledPreparedEndpoint source) (h : D.Earlier E) :
-    Space (E.n + E.k) → Space (D.n + D.k) := by
-  classical
-  by_cases eq : D = E
-  · subst D
-    exact id
-  · exact (h.resolve_left eq).choose_spec.2 ▸ (h.resolve_left eq).choose.input
-
-open Classical in
-def indexAt (D E : ScheduledPreparedEndpoint source) (h : D.Earlier E) : ℕ → ℕ :=
-  if eq : D = E then id else (h.resolve_left eq).choose.index
-
-theorem indexAt_strict (D E : ScheduledPreparedEndpoint source) (h : D.Earlier E) :
-    StrictMono (D.indexAt E h) := by
-  classical
-  unfold indexAt
-  split
-  · exact strictMono_id
-  · exact (h.resolve_left ‹D ≠ E›).choose.strict
-
 end ScheduledPreparedEndpoint
-
-#print axioms ScheduledPreparedChain.path
-#print axioms ScheduledPreparedChain.path_index
-#print axioms ScheduledPreparedEndpoint.inputAt
-#print axioms ScheduledPreparedEndpoint.indexAt_strict
 
 end Hilbert16.CleanRoom

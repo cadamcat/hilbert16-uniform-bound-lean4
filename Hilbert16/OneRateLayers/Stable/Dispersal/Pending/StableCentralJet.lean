@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ComplexPassage
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerCentralJet
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCentralReal
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Pending.LayerCentralJet
 /-!
 # The central function is the actual kernel jet at real points
 
@@ -197,29 +180,6 @@ private theorem stableComplexLayout_complexify (C : StableCertificate K S) (x : 
       change ∑ j, (x j : ℂ) * ((C.layout (Pi.single j 1)).2.2 i : ℂ) =
         ((C.layout x).2.2 i : ℂ)
       exact (hcoord ((ContinuousLinearMap.proj i).comp ηCLM)).symm
-
-private theorem stableFlagComplexClock_real_at {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {D : RealFlagCoordinates F n b} (E : FlagChartExtension D)
-    {r : ℕ} {primary : Fin r → PrimaryCombination D}
-    (c : ClockExpression D r primary)
-    (o : FlagOrdinaryExtension E (clockOrdinaryPart c))
-    {x : Space (n + k)} (hx : x ∈ flagRealDomain E D.freeDomain) :
-    flagComplexClock E c o (complexify x) = (c.eval x : ℂ) := by
-  classical
-  let t : Space n := fun j => x (Fin.castAdd k j)
-  have ht : t ∈ Metric.ball b E.radius := hx.1
-  have hordpart : complexOrdinaryPart (complexify x) = complexify t := by
-    funext j
-    rfl
-  have hscales := stableFlagScales_real_at E hx
-  cases c with
-  | primary i =>
-      simp [flagComplexClock, clockCoefficients, clockOrdinaryPart,
-        ClockExpression.eval, PrimaryCombination.eval, hordpart, hscales,
-        o.real_agreement t ht, Complex.ofReal_sum, Complex.ofReal_mul, t, complexify]
-  | ordinary v =>
-      simp [flagComplexClock, clockCoefficients, clockOrdinaryPart,
-        ClockExpression.eval, hordpart, o.real_agreement t ht, t]
 
 private def stableLayoutCLM (C : StableCertificate K S) :
     ComplexSpace a →L[ℂ] ℂ × StableBoundedPoint S :=

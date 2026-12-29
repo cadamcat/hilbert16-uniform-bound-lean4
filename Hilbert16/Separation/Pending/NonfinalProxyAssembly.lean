@@ -1,34 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.FinalMargins
-import Hilbert16.Separation.FinalProxyFamily
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.InwardDefining
-import Hilbert16.Separation.InwardSideInstantiation
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.NarrowedDomains
 import Hilbert16.Separation.OuterBandBarrier
-import Hilbert16.Separation.OuterBandComparison
-import Hilbert16.Separation.Pending.ReadyCutsMargin
-import Hilbert16.Separation.PositiveCorrections
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
+import Hilbert16.Separation.FinalProxyFamily
+import Hilbert16.Separation.InwardSideInstantiation
 import Hilbert16.Separation.TransverseZeroGraphs
-import Hilbert16.Separation.VerticalZeros
 /-!
 Generic nonfinal proxy assembly: reduces `exists_nonfinal_coupled_proxy_family`
 at an arbitrary retained index `p : Fin m` to the vertical-slice derivative
@@ -637,7 +610,3 @@ theorem exists_coupled_proxy_family_of_vertical_barrier_deriv
       · linarith [hs.2] }⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_inward_coupled_corrections_with_outer_band_control
-#print axioms Hilbert16.Separation.inwardBiasedCoupledBarrier_zero_gap_lower_of_vertical_deriv_le
-#print axioms Hilbert16.Separation.exists_coupled_proxy_family_of_vertical_barrier_deriv

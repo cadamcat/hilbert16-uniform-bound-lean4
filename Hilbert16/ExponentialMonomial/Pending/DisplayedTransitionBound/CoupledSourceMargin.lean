@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceMargin
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SourceCountMargin
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TermComplexity
 /-! # A joint source margin for raw factors and next-band base growth -/
 
 noncomputable section

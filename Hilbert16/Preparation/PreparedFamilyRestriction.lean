@@ -1,5 +1,4 @@
 import Hilbert16.Preparation.DefinableRestriction
-import Hilbert16.Preparation.Statements
 /-!
 # Restricting simultaneously prepared families
 

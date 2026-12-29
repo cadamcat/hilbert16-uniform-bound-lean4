@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Analytic.OfScalars
 import Hilbert16.MixedLayers.GeometricGevreyDefs
 noncomputable section
 

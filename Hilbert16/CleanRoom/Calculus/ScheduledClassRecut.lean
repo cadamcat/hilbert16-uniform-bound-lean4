@@ -1,41 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ListReplyWithin
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
 import Hilbert16.CleanRoom.Calculus.ScheduledListRuleReply
 import Hilbert16.CleanRoom.Calculus.ScheduledUnreservedClasses
 import Hilbert16.CleanRoom.Calculus.SweptListRecut
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.Tools.JointLawListRecut
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The source floor on a common product restriction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ListAnswers
@@ -102,8 +73,5 @@ theorem measuredLater_recut (measured : S.MeasuredLater) :
   let a' : (S.recut context inside nonempty).Answer :=
     ⟨next, fun _ _ t here => a.2 e (S.on_subset a.1 _ _ (singleton_subset_iff.mpr he) on) t (old (small here))⟩
   exact ⟨a', ⟨on', paid, joins, room⟩, S.shortSourceFloor_recut context inside nonempty a' rate, size⟩
-
-#print axioms measuredInitial_recut
-#print axioms measuredLater_recut
 
 end Hilbert16.CleanRoom.JointGrowth.ListAnswers

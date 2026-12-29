@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RequestShape
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagChartFrame
 import Hilbert16.FramePolynomial.RequestBoundsRestriction
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.Pending.ScaleLargeEventually
-import Hilbert16.PacketCalculus.CoveredSourceDomain
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartCap
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.JetGrowth
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlannedResponse
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
 /-! # One growth constant throughout later finite requests -/
 
 noncomputable section

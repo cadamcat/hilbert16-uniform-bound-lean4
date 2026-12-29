@@ -1,39 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.AimedProfiles
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.GaussianStrips
 import Hilbert16.CleanRoom.Calculus.ReservedWindowAnchorStates
 import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedAims
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawChartHistories
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialAvailability
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Profiled anchor families at the prepared working cut -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -174,8 +142,6 @@ theorem WindowReading.exists_profiledWindowTargets_withReference
     ⟨X.family, family, X.angular, carried⟩,
     S.history, fun q => ⟨S.request q, S.tests q, S.lifts q, fun L ext => (growthAt L ext).2 q⟩⟩
 
-#print axioms WindowReading.exists_profiledWindowTargets_withReference
-
 theorem PreparedScalarAnswers.exists_profiledWindowTargets_withReference
     (P : PreparedScalarAnswers V.carrier C growth)
     (first : PacketRequest m n k b → P.Answer) (paid : ∀ R, PaysFiniteRequest R (P.working (first R)))
@@ -235,9 +201,5 @@ theorem PreparedScalarAnswers.exists_profiledWindowTargets
   obtain ⟨I, profile, plane, bounds, geometry, forward, rate, growth, _, histories⟩ :=
     P.exists_profiledWindowTargets_withReference first paid joins service regime within below d M R T ins
   exact ⟨I, profile, plane, bounds, geometry, forward, rate, growth, histories⟩
-
-#print axioms AimedTests.anchorProfile_onWindowReading
-#print axioms PreparedScalarAnswers.exists_profiledWindowTargets_withReference
-#print axioms PreparedScalarAnswers.exists_profiledWindowTargets
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

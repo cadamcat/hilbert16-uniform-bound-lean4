@@ -1,34 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.Tools.RetestChart
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The inserted backgrounds on the refined frame
 
 Each new dependent background is an ordinary germ on the actual
 constructed core, supported at exponent zero in both signs.
 Source: `02-flags.tex:120–130,159–188`, `04-calculus.tex:1121–1133`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -153,8 +132,5 @@ theorem terminal_background_of_frames {C : RealFlagCoordinates F n b}
     · exact zeroGerm
   · intro sign ν j inserted nonzero
     rw [newCoeff,ite_eq_right (fun h => nonzero (congrFun h j))]
-
-#print axioms added_of_chart_frame
-#print axioms terminal_background_of_frames
 
 end Hilbert16.CleanRoom.Refinement

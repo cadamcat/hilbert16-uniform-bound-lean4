@@ -1,27 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthDefect
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.EarlyCoordinates
-import Hilbert16.MixedLayers.Weighted.Pending.DefectBound.LocalJetBound
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedDomainOpen
 import Hilbert16.MixedLayers.Weighted.Pending.WeightedJetIdentity
-import Hilbert16.MixedLayers.Weighted.Pending.WeightedValueSmooth
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.Raw
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # From independent weighted defects to evaluated path defects -/
 
 noncomputable section
@@ -34,13 +14,6 @@ open scoped Topology
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
   {word : List (Fin a)} {A : PrimitiveFlagMap (.mixed S C) D}
-
-theorem test_room_isOpen {Rw : PacketRequest m n k b} (T : PacketTest F n b Rw)
-    (sign : Bool) (j : Fin m) : IsOpen (T.geometry.room sign j).domain := by
-  have height : Continuous (signedHeight sign) := continuous_const.mul Complex.continuous_im
-  exact (isOpen_lt continuous_const Complex.continuous_re).inter
-    ((isOpen_lt ((T.geometry.room sign j).continuous_lower.comp Complex.continuous_re) height).inter
-      (isOpen_lt height ((T.geometry.room sign j).continuous_upper.comp Complex.continuous_re)))
 
 /-- A common independent bound and a retained input-derivative budget control both
 independent and path defects of the actual evaluated weighted label. -/

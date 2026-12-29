@@ -1,29 +1,10 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.Tools.PassivePolynomialTerminal
 import Hilbert16.CleanRoom.Tools.ProjectedRetestChart
-import Hilbert16.CleanRoom.Tools.RetestChart
 import Hilbert16.CleanRoom.Tools.RetestChartBackgrounds
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The test of a rebuilt recipe on its common slice -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -94,7 +75,5 @@ theorem test_of_canonical_rebuild_on_slice
       _ = D.flag.scale (q + M) := by rw [atRef, D.reference_scale]
       _ = S.flag.sequence.scale (q + (M + N)) := by
         simpa only [Nat.add_assoc] using scales (q + M)
-
-#print axioms test_of_canonical_rebuild_on_slice
 
 end Hilbert16.CleanRoom.Refinement

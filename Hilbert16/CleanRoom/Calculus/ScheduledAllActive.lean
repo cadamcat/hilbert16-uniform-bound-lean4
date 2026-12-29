@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PlannedRoomFits
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPricedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.ScheduledReservedLater
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarContinuation
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedData
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
+import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
+import Hilbert16.CleanRoom.Calculus.ScheduledPricedLater
 /-! # Retaining the head occurrence in a scheduled selection
 
 Store an answer on the whole finite list. At a later selection use the
@@ -29,7 +12,6 @@ head answer is always available on the caller's controls and reserve.
 Source: `03-separation.tex:91–147,191–205,1335–1354`,
 `04-calculus.tex:34–77,199–241,795–817,1068–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -144,10 +126,5 @@ theorem EntryContinuations.allActive (h : D.EntryContinuations) : D.allActive.En
 
 theorem UniformFloors.allActive (h : D.UniformFloors) : D.allActive.UniformFloors := by
   exact ⟨MeasuredFirst.allActive h.initial, EntryContinuations.allActive h.later⟩
-
-#print axioms UniformFloors.allActive
-#print axioms allActive_on
-#print axioms MeasuredFirst.allActive
-#print axioms EntryContinuations.allActive
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

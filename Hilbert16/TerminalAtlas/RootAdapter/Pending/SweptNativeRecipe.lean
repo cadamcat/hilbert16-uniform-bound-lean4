@@ -1,65 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalLeaves
-import Hilbert16.CleanRoom.Calculus.CanonicalList
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
 import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticLeaf
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
-import Hilbert16.CleanRoom.Calculus.SweptRecipeRules
-import Hilbert16.CleanRoom.DisplayedMonomialCore
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ListedLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.CleanRoom.PolynomialCore
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.CleanRoom.PrimitiveTable
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.PassivePrimitiveRebuild
-import Hilbert16.CleanRoom.WeightedCurves.SweptListedLaw
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ListedNativeRecipe
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PassiveCohortSelection
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveReplay
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.ListedNativeRecipe
+import Hilbert16.CleanRoom.Calculus.SweptListRule
 /-! # The original native recipe over its selected swept answers -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -69,14 +13,6 @@ open Hilbert16.FramePolynomial Hilbert16.PacketCalculus Joint JointGrowth Canoni
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : RealFlagCoordinates F n b} {K : RealPacketField (FlagLift F) F n b}
-
-/-- A recipe extends the list over its fixed primitive library and
-retains a swept law on the extended list. -/
-def ExtendsSweptRecipe {v₀ : ℕ} (T₀ : Fin v₀ → FrameAtom K.core)
-    (property : PacketCore (FlagLift F) F n b → Prop) : Prop :=
-  ∀ {v : ℕ} (T : Fin v → FrameAtom K.core), Extends T₀ T → SweptListedLaw K.core T →
-    ∃ (v' : ℕ) (T' : Fin v' → FrameAtom K.core) (out : Fin v'),
-      Extends T T' ∧ SweptListedLaw K.core T' ∧ property (T' out).core
 
 /-- The operations on the very list containing the primitive occurrences.
 The context and the operands of each polynomial are selected before
@@ -224,28 +160,5 @@ theorem extend_nativeRecipeWith (rules : NativeRecipeListRules K (@Law)) {v₀ :
       exact ⟨hx, mem_iInter.mpr fun i => covers i hx⟩
     · rintro ⟨i, address⟩
       exact replays i address
-
-/-- Replay the original expression on the selected members of a swept
-list. Each appended atom retains its original realization and every
-primitive retains its native table on the projected inputs.
-Source: `04-calculus.tex:95–127,185–354,1107–1137`. -/
-theorem extend_sweptNativeRecipe {v₀ : ℕ} (T₀ : Fin v₀ → FrameAtom K.core)
-    (joint : JointOfListed K.core)
-    (scales : ∀ x ∈ K.core.realDomain, K.scale x = C.scale x)
-    (f : RootExpression C) (old : PacketCore (FlagLift F) F n b) (w : Occurrences (FlagLift F) f)
-    (source : RealizesAt f w old)
-    (value : ∀ x ∈ old.realDomain, old.realFunction x = (f.eval x : ℂ))
-    (room : K.core.realDomain ⊆ old.realDomain)
-    (listed : SelectedNativeMembers T₀ f old w)
-    (native : ∀ j : PrimitiveLeaves f, NativeRecipeReplay (primitiveLeaf f old w j).occurrence) :
-    ExtendsSweptRecipe T₀ (NativeRealization K.core f) := by
-  have rules : NativeRecipeListRules K (fun Y => SweptListedLaw K.core Y) :=
-    ⟨fun h => h.listed, fun h => h.coordinate K, fun h => h.monomial,
-      fun h => h.ordinaryAnalytic, fun h => h.polynomial⟩
-  intro v T ext law
-  exact extend_nativeRecipeWith rules T₀ joint scales f old w source value room listed native T ext law
-
-#print axioms extend_nativeRecipeWith
-#print axioms extend_sweptNativeRecipe
 
 end Hilbert16.CleanRoom.Refinement

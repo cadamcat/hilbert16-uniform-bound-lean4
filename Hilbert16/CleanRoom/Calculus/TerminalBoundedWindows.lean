@@ -1,18 +1,12 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.Separation.FirstLeafFamiliesPackage
 import Hilbert16.Separation.Pending.TerminalDomainBounds
+import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
+import Hilbert16.Separation.Pending.FirstLeafTargetPlanExists
+import Hilbert16.Separation.Pending.FirstLeafProbeSupplyExists
+import Hilbert16.Separation.Pending.PacketSuccessorClauses
 /-! # Local ordinary windows from bounded terminal derivatives -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -99,8 +93,5 @@ theorem TerminalLocalOrdinaryWindow.tendsto_at_column {A : ControlledTerminalFam
   exact eventually_atTop.mp (slow.mono fun q close => by
     rw [dist_eq_norm]
     exact close (z q) (inClosure q) (by simp [column q, r0.le]))
-
-#print axioms terminalLocalOrdinaryWindow_of_boundedStrip
-#print axioms TerminalLocalOrdinaryWindow.tendsto_at_column
 
 end Hilbert16.Separation

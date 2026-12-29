@@ -214,9 +214,3 @@ theorem inwardReplacementRoom_fringe_overlap {geometry : AngularGeometry P}
   simpa only [heq] using hz.2.1
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.inwardReplacementRoom
-#print axioms Hilbert16.Separation.inwardReplacementRoom_domain_subset
-#print axioms Hilbert16.Separation.inwardReplacementRoom_entering_boundary
-#print axioms Hilbert16.Separation.inwardReplacementRoom_entering_overlap
-#print axioms Hilbert16.Separation.inwardReplacementRoom_fringe_overlap

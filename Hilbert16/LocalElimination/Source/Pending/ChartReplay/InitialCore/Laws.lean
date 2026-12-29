@@ -1,62 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
 import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolation
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.ControlledOrdinaryInterpolants
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FarPaths
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.OriginalSelectedCertificate
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.EvaluationRooms
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.Histories
 import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.LiftAssembly
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedAtoms
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedEvaluation
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedTestStartRestriction
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.Restriction
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.ChartRooms
-import Hilbert16.TerminalAtlas.InitialChartCore
 import Hilbert16.TerminalAtlas.InitialChartDataOf
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanFits
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlannedResponse
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.RequestGrowth
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SelectedFamilyFacts
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.UniformContinuation
+import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeStartRestrictions
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.EvaluationRooms
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
 /-!
 # The depth-zero laws of the constant field on a whole refined chart
 
@@ -68,7 +20,6 @@ real free logarithm, so the forward free room holds outright (`forwardFreeRoom_o
 The fitted datum also supplies start restrictions and rebases of certified families.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -76,16 +27,6 @@ namespace Hilbert16.LocalElimination
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.OneRateLayers
 open Filter Hilbert16.TerminalAtlas Hilbert16.InversePackets.DatumEstimates
 open Hilbert16.OneRateLayers.PathSupply
-
-/-- A core whose free domain is the positive orthant has the forward free room: past the
-prescribed backstep the free inputs of every member of a controlled family are positive.
-Source: `02-flags.tex:288–336`; `03-separation.tex:78–112`. -/
-theorem forwardFreeRoom_of_positive {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} (h : C.freeDomain = {v | ∀ j, 0 < v j}) :
-    RootForwardFreeRoom C := by
-  change Hilbert16.CleanRoom.FarPathFree F b C.freeDomain
-  rw [h]
-  exact Hilbert16.CleanRoom.farPathFree_positive F b
 
 /-- A test in the angular rooms of its request, evaluated on the constant core of a whole chart,
 is in the chart rooms: the core's backgrounds are the chart backgrounds, so the evaluation reads the
@@ -383,32 +324,5 @@ private def initialChartRoomPathSupply {m n k : ℕ} {F : FlagSignature m k} {b 
   · intro i sign j hz
     rw [incident i]
     exact bands i sign j hz
-
-private theorem initialChartRoomData_laws_of_angularFamily {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n}
-    (C : RealFlagCoordinates F n b) (hm : 0 < m) (E : FlagChartExtension C)
-    (angularFamily : initialChartSelectedAngularFamily C hm E) :
-    let D := initialChartRoomData C hm E
-    Nonempty (RoomComplexPathSupply _ D) ∧
-      CertifiedFamilyStartRestrictions D.uniform_forward_anchors ∧
-      CertifiedFamilyRebaseDomains D.uniform_forward_anchors := by
-  exact ⟨⟨initialChartRoomPathSupply C hm E angularFamily⟩,
-    initialChartRoomData_startRestrictions C hm E, initialChartRoomData_rebaseDomains C hm E⟩
-
-/-- The selected angular families give the constant field's complex datum law
-on the refined chart. The fitted availability supplies the anchor growth.
-Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,108–133,663–694,1107–1124. -/
-theorem initialChartCore_complexDatumLaw_of_angularFamily {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n}
-    (C : RealFlagCoordinates F n b) (hm : 0 < m) (E : FlagChartExtension C)
-    (angularFamily : initialChartSelectedAngularFamily C hm E) :
-    ComplexDatumLaw (initialChartCore C hm E C.freeDomain C.free_open subset_rfl) := by
-  obtain ⟨supply, starts, rebases⟩ :=
-    initialChartRoomData_laws_of_angularFamily C hm E angularFamily
-  exact ⟨initialChartRoomData C hm E, supply, starts, rebases,
-    InitialChartData.fittedAvailability_growth C hm E C.free_open subset_rfl⟩
-
-#print axioms forwardFreeRoom_of_positive
-#print axioms initialChartCore_complexDatumLaw_of_angularFamily
 
 end Hilbert16.LocalElimination

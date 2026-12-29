@@ -1,36 +1,10 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAbsorb
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLinear
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPlan
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayReference
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquare
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAbsorb
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLinear
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTail
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # Chronological replay after any regular solve -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -101,7 +75,5 @@ theorem of_chain (laws : ScheduledPreparedRouteLaws source) (used : ∀ l : ℕ,
     exact append (D := H.endpoint) (f := id) .select hs rfl prev
       (fun _ => ScheduledCanReplay.reindex H.endpoint used s hs)
       (fun h => False.elim h)
-
-#print axioms of_chain
 
 end Hilbert16.CleanRoom.Route.ScheduledReplayTail

@@ -1,32 +1,11 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.CleanRoom.Calculus.FormationPreparedRecordReplay
-import Hilbert16.CleanRoom.Calculus.PreparedRecordedLaterWords
 import Hilbert16.CleanRoom.Calculus.PreparedRetestWitness
 import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRebuild
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrictRefl
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestSelection
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 /-! # The starting field and anchor map of a prepared retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint.PreparedTested
@@ -61,13 +40,6 @@ def field : RealPacketField test.tested.1 S.signature S.ordinaryCount S.flag.ord
 theorem positive : test.field.Positive :=
   test.tested.2.2.property.2.2.2.2.2.1
 
-theorem selected : RetestSelection S.oldNode test.regime test.field.data :=
-  test.matched.choose_spec.2
-
-theorem framed : FramedAt test.field.core test.regime := by
-  obtain ⟨D, index, strict, reference, frame, inside, reads, _⟩ := test.rebuilt
-  exact ⟨D, index, strict, reference, frame, inside, reads⟩
-
 /-- The selected refined field projects to the original scalar on the
 full real room and hits the selected old anchors at its recorded clock.
 Source: `04-calculus.tex:1107–1144` and `05-elimination.tex:233–262`. -/
@@ -96,17 +68,5 @@ def anchorMap : AnchoredPacketMap P A test.field where
   subsequence q := S.subsequence (q + test.offset)
   strictMono := S.strictMono.comp (fun _ _ lt => Nat.add_lt_add_right lt _)
   exact_hit := test.hit
-
-/-- The prepared singleton is ready for route formation at its
-selected retested field. -/
-theorem ready (later : PacketRequest S.scaleCount S.ordinaryCount S.freeCount S.flag.ordinaryLimit →
-    PacketRequest S.scaleCount S.ordinaryCount S.freeCount S.flag.ordinaryLimit → Prop) :
-    PreparedRawReady later (fun _ : Fin 1 => test.field) :=
-  ⟨PreparedRecorded.of_unguarded later test.prepared, test.positive, fun _ => PacketRestriction.refl _, fun _ => rfl⟩
-
-#print axioms field
-#print axioms anchorMap
-#print axioms framed
-#print axioms ready
 
 end Hilbert16.CleanRoom.Joint.PreparedTested

@@ -1,45 +1,11 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
 import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawColumnAgreement
-import Hilbert16.CleanRoom.Tools.JointLawComplexTargetStrips
-import Hilbert16.CleanRoom.Tools.JointLawEarlyTargetStrips
-import Hilbert16.CleanRoom.Tools.JointLawGrowthReaders
-import Hilbert16.CleanRoom.Tools.JointLawLiftBands
-import Hilbert16.CleanRoom.Tools.JointLawRebasedFamily
-import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawServedLiftFamily
-import Hilbert16.ImplicitRoots.RealJetBridge
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Tools.JointLawComplexTargetStrips
+import Hilbert16.CleanRoom.Tools.JointLawLiftBands
+import Hilbert16.CleanRoom.Tools.JointLawColumnAgreement
+import Hilbert16.CleanRoom.Calculus.LevelThreshold
 /-! # Lifts of a family with a left slack and thin first rooms through served tests
 
 A carried family explicit from its cuts, in the angular rooms, one of whose thresholds pays every common far threshold a
@@ -54,7 +20,6 @@ hold the point in every band of the member.
 Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:78–112,191–205,1211–1218`;
 `04-calculus.tex:34–77,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -524,107 +489,5 @@ theorem exists_servedLiftWithAt (S : RoomService V near) {depth : RayDepth V.cha
   obtain ⟨B, admitted, facts⟩ := samples points anchor far slow nonreal incident ordinary
   obtain ⟨E, bounds, tracked⟩ := admitted.read P a
   exact ⟨B, E, bounds, tracked, facts⟩
-
-#print axioms LiftAdmission.read
-#print axioms exists_servedAdmissionLift
-
-/-- `exists_servedLiftWithAt` for a family slow on its whole forward range: its modulus bounds the jets at every point
-after the working anchors. Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:78–112,191–205,1211–1218`;
-`04-calculus.tex:34–77,223–241,663–713,751–817`. -/
-theorem exists_servedLiftWith (S : RoomService V near) {depth : RayDepth V.chart} (anchors : PacketRegimeWitness C₀)
-    {growth : PacketRequest m n k b → ℝ} (P : ScalarAnswers V.carrier C growth) :
-    ∃ jets₂ : ℕ, ∀ (a : P.Answer) {jets₁ : ℕ},
-      ServesRoomsOwn V.chart V.mark V.order V.power near depth jets₁ (P.working a) →
-      (P.working a).ordinary.larger ⊆ near → 10 ≤ (P.working a).taylorOrder →
-      ∃ (side back : ℝ), (P.working a).backstep ≤ back ∧ ∀ {RQ : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b RQ ι),
-        max jets₂ (2 * jets₁ + 2) ≤ RQ.jetOrder → max jets₂ (2 * jets₁ + 2) ≤ RQ.taylorOrder →
-        side ≤ RQ.minimumSideWeight →
-        (∀ j, 2 * RQ.maximumJoinEpsilon j ≤ (P.working a).maximumJoinEpsilon j) → back < RQ.backstep →
-        12 ≤ RQ.taylorOrder → V.Carries A → (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - RQ.backstep)) →
-        A.InAngularRooms → SlackThinRooms depth A → SlowForward A →
-        ∃ (K : ComplexPathLiftControl) (H : RateThreshold m),
-          (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-          ∀ points : ι → ℂ, (∀ i, (A.test i).workingAnchor ≤ (points i).re) →
-            (∀ i, H.Ready (A.test i).path (points i).re) → (∀ i, (points i).im ≠ 0) →
-            (∀ i, ∃ sign band, points i ∈ ((A.test i).geometry.room sign band).domain) →
-            (∀ i, complexify ((A.test i).ordinary.real_reference (points i).re) ∈ (P.working a).ordinary.smaller) →
-            ∃ (B : ControlledPacketTests F b (P.working a) ι) (E : ∀ i, PacketEvaluation C (B.test i)),
-              Nonempty (DifferentiatedPacketBounds B E) ∧ TrackedMembers V near growth B E ∧
-              B.commonBound ≤ K.constant ∧ (∀ L u, (B.smallJets L).value u ≤ (K.smallJets L).value u) ∧
-              (∀ u, B.geometry_error.value u ≤ K.geometryError.value u) ∧
-              (∀ i, (B.test i).geometry.polylogPower ≤ K.polylogPower) ∧
-              (∀ i, (B.test i).geometry.bufferPower ≤ K.bufferPower) ∧
-              ∀ i, (B.test i).path.freeLog = (A.test i).path.freeLog ∧ (B.test i).path.domain = univ ∧
-                points i ∈ (B.test i).ordinary.domain ∧
-                (B.test i).ordinary.value (points i) = (A.test i).ordinary.value (points i) ∧
-                (∀ e ≤ RQ.taylorOrder - 2, ∀ j,
-                  realJet e (fun u => ((B.test i).ordinary.real_reference u j : ℂ)) (points i).re =
-                    realJet e (fun u => ((A.test i).ordinary.real_reference u j : ℂ)) (points i).re) ∧
-                (B.test i).workingAnchor ≤ (points i).re ∧ B.threshold.Ready (B.test i).path (points i).re ∧
-                (∀ sign j, points i ∈ ((A.test i).geometry.room sign j).domain →
-                  points i ∈ ((B.test i).geometry.room sign j).domain) ∧
-                (∀ (d : ℕ) (M : Fin d → Fin n → ℝ), (∀ z, OrdinaryConstraint b M ((A.test i).ordinary.value z)) →
-                  ∀ z, OrdinaryConstraint b M ((B.test i).ordinary.value z)) ∧
-                ∀ u : ℝ, (B.test i).ordinary.value u = complexify ((B.test i).ordinary.real_reference u) := by
-  obtain ⟨jets₂, liftAt⟩ := exists_servedLiftWithAt S (depth := depth) anchors P
-  refine ⟨jets₂, fun a {jets₁} serves within orderW => ?_⟩
-  obtain ⟨side, back, backLe, rest⟩ := liftAt a serves within orderW
-  refine ⟨side, back, backLe,
-    fun {RQ} {ι} A jetQ taylorQ sideQ joinsQ backQ twelve carried explicit angular thin slowA => ?_⟩
-  obtain ⟨μ, small⟩ := slowA
-  obtain ⟨K, H, names, lifted⟩ := rest A jetQ taylorQ sideQ joinsQ backQ twelve carried explicit angular thin μ
-  exact ⟨K, H, names, fun points anchorP readyP => lifted points anchorP readyP fun i j e positive high =>
-    small i j e positive high (points i).re ((sub_le_self _ RQ.backstep_positive.le).trans (anchorP i))⟩
-
-/-- A carried family explicit from its cuts, in the angular rooms with a left slack and thin first rooms, slow on its
-forward range, is lifted at its far complex points by served and tracked tests of an answer, at some number of jets.
-Source: `02-flags.tex:288–364,581–697`; `03-separation.tex:78–112,191–205,1211–1218`;
-`04-calculus.tex:34–77,223–241,663–713,751–817`. -/
-theorem exists_servedLift (S : RoomService V near) {depth : RayDepth V.chart}
-    {ceiling : ℕ → Fin m → ℝ}
-    (serve : ∀ W : PacketRequest m n k b, BelowCeilings ceiling W →
-      ServesRoomsIn V.chart V.mark V.order V.power near depth W) (anchors : PacketRegimeWitness C₀)
-    {growth : PacketRequest m n k b → ℝ} (P : ScalarAnswers V.carrier C growth) (a : P.Answer)
-    (within : (P.working a).ordinary.larger ⊆ near) (below : BelowCeilings ceiling (P.working a))
-    (orderW : 10 ≤ (P.working a).taylorOrder) :
-    ∃ (jets : ℕ) (side back : ℝ), (P.working a).backstep ≤ back ∧ ∀ {RQ : PacketRequest m n k b} {ι : Type}
-      (A : ControlledPacketTests F b RQ ι),
-      jets ≤ RQ.jetOrder → jets ≤ RQ.taylorOrder → side ≤ RQ.minimumSideWeight →
-      (∀ j, 2 * RQ.maximumJoinEpsilon j ≤ (P.working a).maximumJoinEpsilon j) → back < RQ.backstep →
-      12 ≤ RQ.taylorOrder → V.Carries A → (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - RQ.backstep)) →
-      A.InAngularRooms → SlackThinRooms depth A → SlowForward A →
-      ∃ (K : ComplexPathLiftControl) (H : RateThreshold m),
-        (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-        ∀ points : ι → ℂ, (∀ i, (A.test i).workingAnchor ≤ (points i).re) →
-          (∀ i, H.Ready (A.test i).path (points i).re) → (∀ i, (points i).im ≠ 0) →
-          (∀ i, ∃ sign band, points i ∈ ((A.test i).geometry.room sign band).domain) →
-          (∀ i, complexify ((A.test i).ordinary.real_reference (points i).re) ∈ (P.working a).ordinary.smaller) →
-          ∃ (B : ControlledPacketTests F b (P.working a) ι) (E : ∀ i, PacketEvaluation C (B.test i)),
-            Nonempty (DifferentiatedPacketBounds B E) ∧ TrackedMembers V near growth B E ∧
-            B.commonBound ≤ K.constant ∧ (∀ L u, (B.smallJets L).value u ≤ (K.smallJets L).value u) ∧
-            (∀ u, B.geometry_error.value u ≤ K.geometryError.value u) ∧
-            (∀ i, (B.test i).geometry.polylogPower ≤ K.polylogPower) ∧
-            (∀ i, (B.test i).geometry.bufferPower ≤ K.bufferPower) ∧
-            ∀ i, (B.test i).path.freeLog = (A.test i).path.freeLog ∧ (B.test i).path.domain = univ ∧
-              points i ∈ (B.test i).ordinary.domain ∧
-              (B.test i).ordinary.value (points i) = (A.test i).ordinary.value (points i) ∧
-              (∀ e ≤ RQ.taylorOrder - 2, ∀ j,
-                realJet e (fun u => ((B.test i).ordinary.real_reference u j : ℂ)) (points i).re =
-                  realJet e (fun u => ((A.test i).ordinary.real_reference u j : ℂ)) (points i).re) ∧
-              (B.test i).workingAnchor ≤ (points i).re ∧ B.threshold.Ready (B.test i).path (points i).re ∧
-              (∀ sign j, points i ∈ ((A.test i).geometry.room sign j).domain →
-                points i ∈ ((B.test i).geometry.room sign j).domain) ∧
-              (∀ (d : ℕ) (M : Fin d → Fin n → ℝ), (∀ z, OrdinaryConstraint b M ((A.test i).ordinary.value z)) →
-                ∀ z, OrdinaryConstraint b M ((B.test i).ordinary.value z)) ∧
-              ∀ u : ℝ, (B.test i).ordinary.value u = complexify ((B.test i).ordinary.real_reference u) := by
-  obtain ⟨side₀, lead₀, jets₁, lead0, families⟩ := serve _ below
-  obtain ⟨jets₂, lift⟩ := exists_servedLiftWith S (depth := depth) anchors P
-  obtain ⟨side, back, back0, rest⟩ := lift a (jets₁ := jets₁) ⟨side₀, lead₀, lead0, families⟩ within orderW
-  exact ⟨max jets₂ (2 * jets₁ + 2), side, back, back0, rest⟩
-
-#print axioms exists_servedLiftWithAt
-#print axioms exists_servedLiftWith
-#print axioms exists_servedLift
 
 end Hilbert16.CleanRoom.JointGrowth

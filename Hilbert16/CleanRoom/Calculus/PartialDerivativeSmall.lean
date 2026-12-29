@@ -1,15 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ImplicitRoots.ComplexJets
-import Hilbert16.ImplicitRoots.Contraction
-import Hilbert16.ImplicitRoots.Frames
 /-! # A small map with a bounded second derivative has a small derivative
 
 The derivative in the unknown directions is compared on one fixed ball from the values and from the second
 unknown derivatives alone. Source: `04-calculus.tex:561–586,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -74,16 +70,6 @@ theorem unknownInsert_hasFDerivAt (y : Space p) (x : Space q) :
   simpa only [unknownInsert, Function.comp_def, appendL_apply] using
     (appendL ℝ ℝ p q).hasFDerivAt.comp x (hasFDerivAt_prodMk_right y x)
 
-theorem unknownInsert_norm (x : Space q) : ‖unknownInsert p q x‖ ≤ ‖x‖ := by
-  refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun j => ?_
-  change ‖(appendL ℝ ℝ p q) (0, x) j‖ ≤ _
-  rw [appendL_apply]
-  refine Fin.addCases (fun l => ?_) (fun l => ?_) j
-  · rw [Fin.append_left]
-    exact norm_zero.le.trans (norm_nonneg _)
-  · rw [Fin.append_right]
-    exact norm_le_pi_norm x l
-
 private theorem frame_sum (w : Space q) : w = ∑ i, w i • (realFrame q).vec i := by
   have h := (realFrame q).decompose w
   exact h.trans rfl
@@ -146,8 +132,5 @@ theorem unknownDerivative_vary {f : Space (p + q) → Space r} {y : Space p} {x�
   refine ((convex_closedBall x₀ h).norm_image_sub_le_of_norm_hasFDerivWithin_le
     (fun v hv => (derivative v hv).hasFDerivWithinAt) size centre hx).trans ?_
   exact mul_le_mul_of_nonneg_left (mem_closedBall_iff_norm.mp hx) total
-
-#print axioms fderiv_le_of_small
-#print axioms unknownDerivative_vary
 
 end Hilbert16.CleanRoom

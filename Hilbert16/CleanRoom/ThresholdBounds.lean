@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.StartThreshold
 /-! # The common differentiated bounds after retaining the initial threshold -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.StartThreshold
@@ -92,7 +81,5 @@ def bounds (back : ExpressionsKept B A) (D : DifferentiatedPacketBounds B E) :
     evaluation := (D.background_label_transition l sign j α t ht hα label).evaluation
     estimate := (D.background_label_transition l sign j α t ht hα label).estimate }
   differentiated_background_join := D.differentiated_background_join
-
-#print axioms bounds
 
 end Hilbert16.CleanRoom.StartThreshold

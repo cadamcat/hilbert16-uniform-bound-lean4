@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.PolynomialFamilyEvaluation
 /-! # Real polynomial numerators for every rational state jet -/
@@ -71,9 +70,5 @@ theorem DefinablePolynomialFamily.realRationalJetNumerator {n : ℕ}
   | succ k ih =>
     exact (ih.derivative.mul hC hD).sub
       (((DefinablePolynomialFamily.constant hC (Polynomial.C (k + 1 : ℝ))).mul hC ih).mul hC hD.derivative)
-
-#print axioms real_rational_jet_formula
-#print axioms realRationalJetNumerator_degree
-#print axioms DefinablePolynomialFamily.realRationalJetNumerator
 
 end Hilbert16.ScalarSubdivision

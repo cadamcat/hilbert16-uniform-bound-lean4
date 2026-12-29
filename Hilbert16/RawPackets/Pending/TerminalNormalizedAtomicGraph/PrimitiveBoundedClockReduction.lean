@@ -1,23 +1,13 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveABoundedClockReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveBoundedClockReduction
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.LayerBoundedClockReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableBoundedClockReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveABoundedClockReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedBoundedClockReduction
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.OriginalClockSelection
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableBoundedClockReduction
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # Finite primary-clock reductions on original independent kernels -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint

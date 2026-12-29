@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
 import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
 import Hilbert16.CleanRoom.Calculus.PositiveSidePlacement
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonSideCosine
-import Hilbert16.PackageProofs.FirstLeafProbeFamilies.Top.ComparisonTails
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The side cosine along points ready at increasing levels
 
 Along a controlled family whose rate comparisons are rate and gap expressions and whose side weights are bounded, the
@@ -22,7 +11,6 @@ levels eventually meet its threshold. For a configuration this applies to its re
 family are the common side parameter of its angular rooms. Source: `02-flags.tex:581–597,672–690`;
 `03-separation.tex:44–50`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -87,8 +75,5 @@ theorem CoreConfiguration.eventually_side_rate_cos (c : CoreConfiguration D cont
     exact c.rateGap t ht
   · rw [c.O.side_weight i]
     exact (hp i).2.1.le
-
-#print axioms eventually_side_rate_cos_of_level
-#print axioms CoreConfiguration.eventually_side_rate_cos
 
 end Hilbert16.CleanRoom

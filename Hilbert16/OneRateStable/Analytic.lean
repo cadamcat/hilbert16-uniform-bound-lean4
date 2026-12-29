@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableComposition
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFieldAt
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateStable.Arrays
-import Hilbert16.OneRateStable.Composition
-import Hilbert16.OneRateStable.Pending.PartialDerivAnalytic
-import Hilbert16.OneRateStable.Pending.StableArgsAnalytic
 import Hilbert16.OneRateStable.Recursion
 import Hilbert16.OneRateStable.TaylorCoeff
+import Hilbert16.OneRateStable.Pending.PartialDerivAnalytic
+import Hilbert16.OneRateStable.Pending.StableArgsAnalytic
 /-!
 # Analyticity of the stable coefficients and Cauchy bounds of the forcing
 

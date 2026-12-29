@@ -1,28 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientAnalytic
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientMajorant
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAnalytic
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterCoefficientBound
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetCoefficientBound
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.JetTermMajorant
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.MonomialBounds
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.NormalMajorant
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Numbering
-import Hilbert16.MixedLayers.Pending.MixedCoefficientBoxOpen
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
+import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.BaseCoefficientAnalytic
 /-! # Actual normal convergence of the comparable charge jets -/
 
 noncomputable section

@@ -1,34 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputSources
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawDecomposition
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CoreTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
 /-! # Where the sources of the output come from
 
 A source comes from another one when it has the same member, sign, band and join, and its active points are active
@@ -39,7 +14,6 @@ the estimates of the list, so every source of the output comes from a source of 
 (`PositiveAnalytic.outputSource_from_list`).
 Source: `03-separation.tex:174–205`; `04-calculus.tex:101–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -196,12 +170,3 @@ theorem jointMember_from_list (e : Fin s)
 end Reply
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.SourceFrom.trans
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.sourceFrom_of_reads
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.sourceFrom_cast
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.sourceFrom_retag
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.outputSource_from
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.outputSource_from_of
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.jointContext_from_list
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.jointMember_from_list

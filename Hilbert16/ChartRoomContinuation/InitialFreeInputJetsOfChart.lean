@@ -1,13 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialFreeJetsFromVertical
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.DerivBounds
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.ChartRoomContinuation.InitialFreeJetsFromVertical
 /-! # Horizontal jets of free inputs on the selected chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -55,7 +50,5 @@ theorem initialFreeInput_jets_of_chart_vertical_exists {K : ℝ} (cap : 0 ≤ K)
   · intro l positive finite
     rw [realJet_eq_iteratedDeriv]
     exact freeJets w inSlice l positive finite
-
-#print axioms initialFreeInput_jets_of_chart_vertical_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

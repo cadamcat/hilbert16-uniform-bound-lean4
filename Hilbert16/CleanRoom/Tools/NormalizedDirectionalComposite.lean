@@ -1,9 +1,7 @@
 import Hilbert16.CleanRoom.Tools.NormalizedCurveComparison
-import Hilbert16.CleanRoom.Tools.NormalizedCurveJets
 import Hilbert16.CleanRoom.Tools.PhysicalCurveDirections
 /-! # The finite jet of a curve with one leading transverse direction -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -117,7 +115,5 @@ theorem normalized_directional_composite (G : A → ℝ) (g : ℕ → ℝ → A)
   change (iteratedDeriv q (G ∘ g a) 0 - iteratedDeriv q (G ∘ d a) 0) / σ a ^ p +
     iteratedDeriv q (f a ∘ h a) 0 / σ a ^ p = _
   rw [eq,← add_div,sub_add_cancel]
-
-#print axioms normalized_directional_composite
 
 end Hilbert16.CleanRoom

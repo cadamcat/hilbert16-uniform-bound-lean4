@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.CutoffLosses
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
 import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.CleanRoom.Calculus.ServedTransitions
 import Hilbert16.CleanRoom.Calculus.SolvedJoins
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The estimates of a solved member of a list
 
 On one controlled family let the sheets of the graph be read on the bands, and let two adjacent sheets of the graph serve the
@@ -23,7 +9,6 @@ has all estimates at points which its differentiated bounds ask, up to the safe 
 truncations.
 Source: `03-separation.tex:78–205`; `04-calculus.tex:46–158,280–306,905–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -97,11 +82,6 @@ theorem MemberBounds.monoWithPrecisions {H H' : RateThreshold m} {c c' p p' join
       (decay hp ((A.test i).geometry.scale_re_positive le_rfl hz.1).le)
     terminal := fun i sign α top asked sign' j' z room here w hw => (h.terminal i sign α top asked sign' j' z room here w hw).trans hc }
 
-theorem MemberBounds.mono {H H' : RateThreshold m} {c c' p p' : ℝ} (h : MemberBounds E H c p)
-    (weaker : ∀ i u, H'.Ready (A.test i).path u → H.Ready (A.test i).path u) (c0 : 0 ≤ c) (hc : c ≤ c') (hp : p' ≤ p) :
-    MemberBounds E H' c' p' :=
-  h.monoWithPrecisions weaker c0 hc hp hp
-
 /-- With safe columns these are the estimates at points. Source: `03-separation.tex:91–205`; `04-calculus.tex:90–158`. -/
 theorem MemberBounds.points {H : RateThreshold m} {c p join : ℝ} (h : MemberBounds E H c p join)
     (common : CommonFar A H) (c0 : 0 < c) (p0 : 0 < p)
@@ -126,8 +106,5 @@ theorem MemberBounds.points {H : RateThreshold m} {c p join : ℝ} (h : MemberBo
   fringe := h.fringe
   terminal := h.terminal
   columns := columns
-
-#print axioms MemberBounds.monoWithPrecisions
-#print axioms MemberBounds.points
 
 end Hilbert16.CleanRoom.ScaleLoss

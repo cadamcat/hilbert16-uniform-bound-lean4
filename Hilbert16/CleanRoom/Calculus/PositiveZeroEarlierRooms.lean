@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
 import Hilbert16.CleanRoom.Calculus.PositiveZeroEarlierTerminalRoom
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafItemRoom
-import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.Pending.UniformTerminalFamily
-import Hilbert16.Separation.TerminalRequestAt
 /-!
 # A compact room for the whole chain of a leaf with zero earlier subtrees
 
@@ -305,7 +283,5 @@ theorem exists_zero_earlier_rooms (C : PacketCore Tag F n b) (ν : Retest.FlagEx
       exact main.trans
         (hball U (leafChain_terminal_mem C R (exponentCoordinates m ν) (packetLastBand C)
           (exponentCoordinates m ν (packetLastBand C)) (Set.mem_insert _ _) room hU))
-
-#print axioms exists_zero_earlier_rooms
 
 end Hilbert16.Separation

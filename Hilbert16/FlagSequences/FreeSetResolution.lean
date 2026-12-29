@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagSequences.ControlledExtensions
-import Hilbert16.FlagSequences.ExtensionComparisons
-import Hilbert16.FlagSequences.Extensions
 import Hilbert16.FlagSequences.FreeNodeResolution
-import Hilbert16.FlagSequences.HeightBounds
-import Hilbert16.FlagSequences.LogComparisons
 /-!
 # Resolving finitely many free roots
 
@@ -96,38 +89,5 @@ def ResolvedFreeSet.add_free {m k n : ℕ} {F : FlagSignature m k}
         rw [← hmap]
         exact extension_smallLog_retained D.toFlagExtension hsmall
     · exact Or.inr hsmall
-
-/-- Every finite set of finite-height free roots admits an actual simultaneous
-resolution, without consuming any old free node outside the set.
-Source: 02-flags.tex:132–156. -/
-theorem resolve_free_set {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (T : ℕ → ℝ) (hT : Tendsto T atTop atTop)
-    (roots : Finset (Fin m)) :
-    (∀ i ∈ roots, i ∈ Set.range F.freeNode →
-      ∃ N : ℕ, HeightBound (fun q => A.sequence.scale q i) T N) →
-    Nonempty (ResolvedFreeSet A roots T) := by
-  classical
-  induction roots using Finset.induction_on with
-  | empty => intro _; exact ⟨ResolvedFreeSet.empty A T⟩
-  | @insert a roots ha ih =>
-    intro hheight
-    obtain ⟨E⟩ := ih (fun i hi => hheight i (Finset.mem_insert_of_mem hi))
-    by_cases hfree : a ∈ Set.range F.freeNode
-    · obtain ⟨selected, hselected⟩ := E.old_free a hfree ha
-      obtain ⟨N, hN⟩ := hheight a (Finset.mem_insert_self a roots) hfree
-      have hselectedHeight : HeightBound
-          (fun q => E.flag.sequence.scale q (E.signature.freeNode selected))
-          (T ∘ E.subsequence) N := by
-        rw [hselected]
-        exact extension_heightBound_retained E.toFlagExtension hN
-      obtain ⟨D⟩ := resolve_free_node N E.flag selected (T ∘ E.subsequence)
-        (hT.comp E.strictMono.tendsto_atTop) hselectedHeight
-      exact ⟨E.add_free a selected hselected D⟩
-    · exact ⟨E.add_dependent a hfree⟩
-
-#print axioms ResolvedFreeSet.empty
-#print axioms ResolvedFreeSet.add_dependent
-#print axioms ResolvedFreeSet.add_free
-#print axioms resolve_free_set
 
 end Hilbert16.FlagSequences

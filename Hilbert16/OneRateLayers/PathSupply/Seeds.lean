@@ -1,30 +1,13 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.BackgroundRealPoint
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.PathConstruction
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
+import Hilbert16.OneRateLayers.PathSupply.RealRates
 import Hilbert16.OneRateLayers.PathSupply.ChartPath
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.Interpolant
+import Hilbert16.FlagPaths.PathConstruction
 import Hilbert16.OneRateLayers.PathSupply.Pending.AngularRangeOpen
-import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundDefect
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantAnalytic
+import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundDefect
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantCompact
 import Hilbert16.OneRateLayers.PathSupply.Pending.ExpInterpolantReal
-import Hilbert16.OneRateLayers.PathSupply.RealRates
-import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
 /-!
 # Seed families through the anchors
 

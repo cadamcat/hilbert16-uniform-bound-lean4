@@ -1,23 +1,11 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTailHeldEntries
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.CoefficientHeldPreparation
 import Hilbert16.OwningSymbols.Pending.SeriesHeldPreparation
-import Hilbert16.OwningSymbols.Pending.TailHeldWithZerosAdapters
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailDemandWords
-import Hilbert16.OwningSymbols.TailSeries
+import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
 /-! # Held coefficient series with the core's fixed zero items
 
 Source: 04-calculus.tex:245–268,280–304,356–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -148,9 +136,6 @@ theorem geom_heldWithZeros {x : TailSeries C D i hi} (kept : x.HeldWithZeros)
 theorem exp_heldWithZeros {x : TailSeries C D i hi} (kept : x.HeldWithZeros)
     (positive : x.Positive) (control : ∀ d, x.PowerControl d) : (x.exp positive control).HeldWithZeros :=
   locSum_heldWithZeros _ (fun d => scale_heldWithZeros _ (pow_heldWithZeros kept d (control d))) _ _ _
-
-#print axioms geom_heldWithZeros
-#print axioms exp_heldWithZeros
 
 end TailSeries
 end Hilbert16.OwningSymbols

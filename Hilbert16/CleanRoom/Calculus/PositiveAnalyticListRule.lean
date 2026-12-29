@@ -2,50 +2,11 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.DerivativeMember
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeed
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.Pending.DerivOutputFit
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.RawPackets.Pending.FrameAtomFlagSeed
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.DerivativeMember
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
+import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
 /-! # The analytic operation on positive members as a rule of a list
 
 The output of a regular analytic operation on members of a list, on an admitted room whose free room is the frame's, is
@@ -64,7 +25,6 @@ and its pruning at zero prefixes (`PositiveAnalytic.AnalyticLeaves`).
 Source: `03-separation.tex:91–112,132–205,1107–1115,1146–1162`;
 `04-calculus.tex:34–77,95–158,223–241,245–313,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -176,15 +136,6 @@ theorem refines_memberRequest (A : PacketTuple C s) (tree : PacketTree m n b) (R
 theorem memberRequest_pays (A : PacketTuple C s) (tree : PacketTree m n b) (R : PacketRequest m n k b) :
     PaysFiniteRequest R (memberRequest A tree R) :=
   ⟨refines_memberRequest A tree R, fun _ h => h, le_rfl, le_rfl⟩
-
-theorem memberRequest_items (A : PacketTuple C s) (tree : PacketTree m n b) {R R' : PacketRequest m n k b}
-    (h : R.SameItems R') : (memberRequest A tree R).SameItems (memberRequest A tree R') := by
-  cases R
-  cases R'
-  obtain ⟨labels, joins, uses, transitions, normalizations, room, named⟩ := h
-  dsimp only at labels joins uses transitions normalizations room named
-  subst labels joins uses transitions normalizations room named
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem memberRequest_listItems (A : PacketTuple C s) (tree : PacketTree m n b) {R R' : PacketRequest m n k b}
     (h : R.SameListItems R') : (memberRequest A tree R).SameListItems (memberRequest A tree R') := by
@@ -519,20 +470,6 @@ def AnalyticReplyAt (need : PacketRequest m n k b → PacketRequest m n k b) (Y 
         moveCut (sameAtlas (L (place none)) Z)
           ((BL.bounds (place none)).background_transition l sign j t ht' matchAt).truncation
 
-/-- The reply of the output to one finite demand: operand seeds with the lifts of a seed of the output, at which it
-replies (`AnalyticReplyAt`). It is the reply of `analyticRule`.
-Source: `03-separation.tex:91–112,132–205`; `04-calculus.tex:46–77,95–158,245–313,407–432`. -/
-def AnalyticReply (V : ServedChart C) (limits : AnalyticContourLimits m n k b)
-    (need : PacketRequest m n k b → PacketRequest m n k b) (Y : Fin v → FrameAtom C)
-    (G : Fin v → PacketRequest m n k b → ℝ) (Z : FrameAtom C) (g : PacketRequest m n k b → ℝ) : Prop :=
-  ∀ {u : ℕ} {W : ListRequest m n k u b} {ι : Type} (Af : ControlledPacketTests F b W.controls ι),
-    Af.InAngularRooms → V.carrier.Carries Af →
-    ∀ (S : PacketRequest m n k b), limits.side S ≤ W.controls.minimumSideWeight →
-      (∀ t ∈ S.transitions, W.controls.maximumJoinEpsilon t.band ≤ limits.ceil S t.band) →
-      ∀ (E : ∀ i, PacketFlagEvaluation Z.core ((Af.withItems S).test i)),
-    ∃ src : ∀ (o : Option (Fin s)) i, PacketFlagEvaluation (Y (o.elim c₀ input)).core ((Af.withItems S).test i),
-      (∀ o i, (src o i).lift = (E i).lift) ∧ AnalyticReplyAt c₀ input need Y G Z g Af S E src
-
 /-! ### The seeds of the frame and the members -/
 
 section Seeds
@@ -595,128 +532,10 @@ theorem operandSeed_lift (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (i
 
 end Seeds
 
-/-- The analytic reply restricted to the operand seeds obtained from the output seed. -/
-def AnalyticReplyAtOperandSeeds (V : ServedChart C) (limits : AnalyticContourLimits m n k b)
-    (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (input e)).core = A.core e)
-    (free : rm.free = C.freeDomain) (G : Fin v → PacketRequest m n k b → ℝ)
-    (g : PacketRequest m n k b → ℝ) : Prop :=
-  ∀ {u : ℕ} {W : ListRequest m n k u b} {ι : Type} (Af : ControlledPacketTests F b W.controls ι),
-    Af.InAngularRooms → V.carrier.Carries Af →
-    ∀ (S : PacketRequest m n k b), limits.side S ≤ W.controls.minimumSideWeight →
-      (∀ t ∈ S.transitions, W.controls.maximumJoinEpsilon t.band ≤ limits.ceil S t.band) →
-      ∀ (E : ∀ i, PacketFlagEvaluation (core H rm) ((Af.withItems S).test i)),
-        AnalyticReplyAt c₀ input (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H)) Y G
-          (analyticAtom H rm free) g Af S E (fun o i => operandSeed H rm c₀ input isContext isInput (E i) o)
-
-/-- **The reply from the reply at the operand seeds.** The seeds of the frame and the members read from a seed of the
-output have its lifts, so a reply at those seeds is a reply of the rule. -/
-theorem analyticReply_of_seeds (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (input e)).core = A.core e)
-    (free : rm.free = C.freeDomain) {V : ServedChart C} {limits : AnalyticContourLimits m n k b}
-    {G : Fin v → PacketRequest m n k b → ℝ} {g : PacketRequest m n k b → ℝ}
-    (member : AnalyticReplyAtOperandSeeds H rm c₀ input V limits isContext isInput free G g) :
-    AnalyticReply c₀ input V limits (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H)) Y G (analyticAtom H rm free) g :=
-  fun Af angular carried S hs hc E => ⟨fun o i => operandSeed H rm c₀ input isContext isInput (E i) o,
-    fun o i => operandSeed_lift H rm c₀ input isContext isInput (E i) o, member Af angular carried S hs hc E⟩
-
-set_option maxHeartbeats 800000 in
-/-- **The analytic operation as a rule.** The output is computed from the frame `c₀` and the members `input` of a list,
-each asked the demand `memberRequest`, given its reply.
-Source: `03-separation.tex:91–112,132–205`; `04-calculus.tex:46–77,95–158,245–313,407–432`. -/
-def analyticRule (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (input e)).core = A.core e)
-    (free : rm.free = C.freeDomain) (ord : C.ordinaryDomain ⊆ rm.ordinary) {V : ServedChart C}
-    (limits : AnalyticContourLimits m n k b) (G : Fin v → PacketRequest m n k b → ℝ)
-    (g : PacketRequest m n k b → ℝ)
-    (reply : AnalyticReply c₀ input V limits (memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H)) Y G (analyticAtom H rm free) g) :
-    ListRule V Y G (analyticAtom H rm free) g where
-  toDemandClosure := analyticClosure H rm
-  Slot := Option (Fin s)
-  slots := inferInstance
-  operand := fun o => o.elim c₀ input
-  top := none
-  need := fun _ => memberRequest A (Hilbert16.AnalyticOperations.OrdinaryData.completedAnalyticPacketTree H)
-  backgrounds := some none
-  need_pays _ R := memberRequest_pays A _ R
-  need_top _ R := PacketRequest.refines_refl _
-  need_joins _ _ := rfl
-  need_ceilings _ _ := rfl
-  need_orders _ _ := ⟨le_rfl, le_rfl⟩
-  need_items _ {_ _} h := memberRequest_items A _ h
-  need_listItems _ {_ _} h words := ⟨memberRequest_listItems A _ h, memberRequest_words A _ words⟩
-  need_before _ {_ _} h := memberRequest_before A _ h
-  need_normalizations _ _ := subset_rfl
-  need_transitions _ L R := memberRequest_transitions A _ L R
-  need_fits o {R S W room} paid _ _ _ fit := by
-    rcases o with _ | e
-    · exact memberRequest_fits H rm (Or.inl isContext) paid fit
-    · exact memberRequest_fits H rm (Or.inr ⟨e, isInput e⟩) paid fit
-  need_keeps {_ _ _ _} _ _ _ _ _ inner outer := ⟨inner, outer⟩
-  ordinary t read := by
-    have h := read none
-    change t ∈ (Y c₀).core.ordinaryDomain at h
-    rw [isContext] at h
-    exact ord h
-  side := limits.side
-  ceil := limits.ceil
-  side_positive := limits.side_positive
-  ceil_positive := limits.ceil_positive
-  side_shape := limits.side_shape
-  ceil_shape := limits.ceil_shape
-  ceil_band := limits.ceil_band
-  reply := by
-    intro u W ι Af angular carried S hs hc E
-    obtain ⟨src, lifts, answer⟩ := reply (W := W) Af angular carried S hs hc E
-    refine ⟨src, lifts, ?_⟩
-    intro L BL place same common liftB liftE G' growth heq paid hseed canonical fits
-    obtain ⟨cut, M, _, rest⟩ :=
-      answer L BL place same common liftB liftE G' growth heq paid hseed canonical fits
-    exact ⟨cut, M, rest⟩
-
-/-- The facts of the output which the law of the longer list asks and which are open: its reply at the seeds of the
-frame and the members read from a seed of the output, at every growth of the list (`AnalyticReplyAt`), its marks, its
-germs from those of the frame and the members, and its pruning at zero prefixes.
-Source: `03-separation.tex:91–112,132–205,1107–1115`; `04-calculus.tex:46–77,90–158,245–313,407–432,494–499`. -/
-structure AnalyticLeaves (V : ServedChart C) (isContext : (Y c₀).core = C) (isInput : ∀ e, (Y (input e)).core = A.core e)
-    (free : rm.free = C.freeDomain) : Prop where
-  reply : ∀ G : Fin v → PacketRequest m n k b → ℝ, (∀ e P Q, P.SameGrowthShape Q → G e P = G e Q) →
-    ∃ g : PacketRequest m n k b → ℝ, (∀ P Q, P.SameGrowthShape Q → g P = g Q) ∧
-      ∃ limits : AnalyticContourLimits m n k b,
-        AnalyticReplyAtOperandSeeds H rm c₀ input V limits isContext isInput free G g
-  marks : TerminalMarksFree (core H rm).toPacketAtlas
-  germs : ∀ sign j t t' y, FrameAt C sign j t y → SameGerms C sign j t t' y →
-    (∀ e, SameGerms (A.core e) sign j t t' y) → SameGerms (core H rm) sign j t t' y
-  pruned : ZeroPrefixPruned (core H rm)
-
 end Hilbert16.CleanRoom.PositiveAnalytic
 
 namespace Hilbert16.CleanRoom.JointGrowth
 
 open Hilbert16.Blueprint Hilbert16.AnalyticOperations Hilbert16.CleanRoom.PositiveAnalytic
 
-/-- **The law of a list with the analytic operation of its frame and members appended**, over the same chart,
-neighbourhood and number of real jets, on an admitted room whose free room is the frame's and whose ordinary room
-contains the frame's, given the open leaves of the output.
-Source: `03-separation.tex:78–205,1107–1115,1211–1254`; `04-calculus.tex:34–77,90–158,223–241,245–313,407–432`. -/
-theorem FiniteListLaw.appendAnalytic {Tag : Type} {m n k s v : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {A : PacketTuple C s} {B : ∀ i, ZeroCoefficientData (A.core i)}
-    {V : ServedChart C} {near : Set (ComplexSpace n)} {order : ℕ} {Y : Fin v → FrameAtom C}
-    (law : FiniteListLaw V near order Y) (c₀ : Fin v) (isContext : (Y c₀).core = C) (input : Fin s → Fin v)
-    (isInput : ∀ e, (Y (input e)).core = A.core e) (H : RegularOperation A B) (rm : Room A H.domain)
-    (free : rm.free = C.freeDomain) (ord : C.ordinaryDomain ⊆ rm.ordinary)
-    (leaves : AnalyticLeaves H rm c₀ input V isContext isInput free) :
-    FiniteListLaw V near order (Fin.snoc (α := fun _ => FrameAtom C) Y (analyticAtom H rm free)) :=
-  law.append (analyticAtom H rm free) leaves.marks
-    (fun sign j t t' y frame h => leaves.germs sign j t t' y frame (isContext ▸ h c₀) fun e => isInput e ▸ h (input e))
-    (coherence_of_injective_lift (analyticAtom H rm free).core Function.injective_id)
-    (fun G shape => by
-      obtain ⟨g, gshape, limits, reply⟩ := leaves.reply G shape
-      exact ⟨g, gshape, ⟨analyticRule H rm c₀ input isContext isInput free ord limits G g
-        (analyticReply_of_seeds H rm c₀ input isContext isInput free reply)⟩⟩)
-    rm.frame leaves.pruned
-
 end Hilbert16.CleanRoom.JointGrowth
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.memberRequest_fits
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticNext_fits
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticRule
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticReply_of_seeds
-#print axioms Hilbert16.CleanRoom.JointGrowth.FiniteListLaw.appendAnalytic

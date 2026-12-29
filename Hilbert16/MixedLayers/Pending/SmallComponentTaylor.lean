@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCostList
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.MixedLayers.Pending.ReciprocalJetDerivative
 import Hilbert16.MixedLayers.Pending.SmallPoleRoom
+import Hilbert16.MixedLayers.Pending.ReciprocalJetDerivative
 import Hilbert16.MixedLayers.Pending.TaylorCoeffSwap
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallResidueDefs
 noncomputable section
 
 namespace Hilbert16.MixedLayers

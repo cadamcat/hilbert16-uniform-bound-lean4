@@ -1,42 +1,14 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ChartFrameServed
-import Hilbert16.CleanRoom.Calculus.EvaluationGrowth
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.RootGrowth
-import Hilbert16.CleanRoom.Calculus.ServedMember
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.StripHardConstants
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.ServedMember
+import Hilbert16.CleanRoom.Calculus.StripHardConstants
+import Hilbert16.CleanRoom.Calculus.EvaluationGrowth
+import Hilbert16.CleanRoom.Calculus.ChartFrameServed
+import Hilbert16.CleanRoom.Calculus.LevelThreshold
+import Hilbert16.CleanRoom.Calculus.RootGrowth
 /-! # The initial chart serves its frame
 
 The chart of a root certificate evaluates its backgrounds and logarithms on the trials at the points
@@ -47,7 +19,6 @@ Source: `02-flags.tex:289–364,581–697,729–835`; `03-separation.tex:91–14
 `04-calculus.tex:36–127,141–173,223–241,663–694,695–855,927–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -393,44 +364,6 @@ theorem RootFrame.served_inOneRoomAtPowers {K : PacketCore (FlagLift F) F n b} (
   obtain ⟨S, rooms, -, path, start⟩ := members κ index fun a => (ready a).ready
   exact ⟨S, rooms, path, fun step le a leads => start a (by linarith [leads.1]) leads.2.2.1⟩
 
-/-- The initial chart serves its frame at side power four in one ordinary neighbourhood. -/
-theorem RootFrame.served_inOneRoom {K : PacketCore (FlagLift F) F n b} (h : RootFrame C K) {T₀ : Type} {n₀ : ℕ}
-    {b₀ : Space n₀} {C₀ : PacketCore T₀ F n₀ b₀} (anchors : PacketRegimeWitness C₀) :
-    ∃ near : Set (ComplexSpace n), IsOpen near ∧ complexify b ∈ near ∧ ∃ depth : JointGrowth.RayDepth K,
-      ∀ W : PacketRequest m n k b,
-        JointGrowth.ServesRoomsWith K (RootFrame.rootMark F) 7 4 near depth (9 + W.jetOrder + W.taylorOrder) W := by
-  obtain ⟨near, opened, contains, depth, serves⟩ := h.served_inOneRoomAtPowers anchors
-  exact ⟨near, opened, contains, depth, serves 4 (by norm_num) le_rfl⟩
-
-/-- The initial chart serves its frame with the controls of the served families: for the controls of a family, a compact
-box and the bounds of the strips, the controls of the served families are fixed before the family apart from their flag
-error, their paths start no later than those of the family, and they are served from the start of the trials on, with
-no lead. Source: `04-calculus.tex:36–127,141–173,223–241,663–694,795–855,927–939`. -/
-theorem RootFrame.served_controlledRooms {K : PacketCore (FlagLift F) F n b} (h : RootFrame C K) {T₀ : Type}
-    {n₀ : ℕ} {b₀ : Space n₀} {C₀ : PacketCore T₀ F n₀ b₀} (anchors : PacketRegimeWitness C₀) :
-    ∃ near : Set (ComplexSpace n), IsOpen near ∧ complexify b ∈ near ∧ ∃ depth : JointGrowth.RayDepth K,
-      ∀ W : PacketRequest m n k b, JointGrowth.ServesControlledRoomsWith K (RootFrame.rootMark F) 7 4 near depth
-        (9 + W.jetOrder + W.taylorOrder) W := by
-  obtain ⟨near, opened, contains, depth, core⟩ := h.served_hardCore anchors
-  refine ⟨near, opened, contains, depth, fun W => ⟨0, le_rfl, fun W' same _ => ?_⟩⟩
-  obtain ⟨side, serve⟩ := core 4 (by norm_num) le_rfl W'
-  have jetsSame : W'.jetOrder = W.jetOrder := same.jetOrder
-  have taylorSame : W'.taylorOrder = W.taylorOrder := same.taylorOrder
-  rw [jetsSame, taylorSame] at serve
-  refine ⟨side, fun controls box compact inside fit strip => ?_⟩
-  obtain ⟨served, serve'⟩ := serve controls box compact inside fit strip
-  refine ⟨{ served with smallJets := fun _ => sumModulus strip.slow W.jetOrder }, ?_⟩
-  intro n₁ b₁ R₁ ι A sides joins jetOrder taylorOrder within tuned inner less powers
-  obtain ⟨error, members'⟩ := serve' A sides joins jetOrder taylorOrder within.hard tuned inner less powers
-  refine ⟨error, ?_⟩
-  intro near' X held bounds slow starts
-  obtain ⟨far, common, D, D0, members⟩ := members' X held bounds (fun _ => sumModulus strip.slow W.jetOrder)
-    (fun _ i j a positive le u _ _ => (slow a positive i j u).trans (le_sumModulus strip.slow le u)) starts
-  refine ⟨far, common, D, D0, fun κ index ready => ?_⟩
-  obtain ⟨S, rooms, controlled, startS, start⟩ := members κ index fun a => (ready a).ready
-  refine ⟨S, rooms, controlled, startS, fun step le a leads => ?_⟩
-  exact start a (by linarith [leads.1]) leads.2.2.1
-
 /-- The initial chart serves its frame.
 Source: `04-calculus.tex:36–127,141–173,223–241,663–694,795–855,927–939`. -/
 theorem RootFrame.chartFrameServed {K : PacketCore Tag F n b} (h : RootFrame C K) {T₀ : Type} {n₀ : ℕ} {b₀ : Space n₀}
@@ -445,18 +378,5 @@ theorem RootFrame.chartFrameServed {K : PacketCore Tag F n b} (h : RootFrame C K
   · exact (serves p low.le high W).servesFrameAt opened contains
   · show (if K.firstBand.val = 0 then none else _) = _
     rw [if_pos K.firstBand_zero, eq_of_heq (real x hx)]
-
-/-- The chart of every root certificate serves its frame.
-Source: `04-calculus.tex:36–127,663–694,1107–1144`. -/
-theorem RootCertificate.chartFrameServed {P : RealPacketField Tag F n b} {A : PacketRegimeWitness P.core}
-    (source : RootCertificate P A) : ChartFrameServed P.core := by
-  obtain ⟨_, C, _, _, _, _, frame, _⟩ := source
-  exact RootFrame.chartFrameServed frame A
-
-#print axioms RootFrame.served_inOneRoomAtPowers
-#print axioms RootFrame.served_inOneRoom
-#print axioms RootFrame.served_controlledRooms
-#print axioms RootFrame.chartFrameServed
-#print axioms RootCertificate.chartFrameServed
 
 end Hilbert16.CleanRoom

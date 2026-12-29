@@ -1,5 +1,4 @@
 import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.PassageSetup
 /-!
 # Real parts along the layer polygon
 -/

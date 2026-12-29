@@ -1,47 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawAppendRecut
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
+import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
 import Hilbert16.CleanRoom.Tools.JointLawRecutAllPlanCoherence
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.OrdinaryPacketPackages.RequestRooms
-import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
-import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The answers of a list over a smaller real room
 
 A cut of the real room keeps the complex functions, the backgrounds and the scales of every scalar of a list. The
@@ -49,7 +9,6 @@ served chart of the frame is not changed. The estimates of an answer hold for th
 answers of the cut list are those whose ordinary boxes have their real points in the smaller ordinary room.
 Source: `03-separation.tex:91–112,132–205`; `04-calculus.tex:34–77,95–158,223–241,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -325,28 +284,7 @@ def PreparedListAnswers.recut (S : PreparedListAnswers V L G) {U : Set (Space n)
       ⟨carried.tuned, carried.side_power, carried.references, carried.taylor⟩
       (fun e i => (room (index e)).ofFlagEval (seed e i)) marks δ hδ
     exact reply.product (productOfInside context nonempty) (fun e => room (index e)) fun _ => rfl
-/-- At a retained answer on a smaller chart the literal reading of an
-admitted family is the literal reading of the original answer. -/
-theorem PreparedListAnswers.recut_reading_eq (S : PreparedListAnswers V L G)
-    {U : Set (Space n)} {X : Set (Space k)} (context : Inside C U X)
-    (inside : ∀ e, Inside (L e).core U X) (nonempty : X.Nonempty)
-    (a : (S.recut context inside nonempty).Answer)
-    (reference : ControlledPacketTests F b
-      (replyReferenceRequest (S.working a.1).controls (S.reserve a.1) (S.reserve_nonnegative a.1)) ι) :
-    reference.weaken
-      (refines_replyReference ((S.recut context inside nonempty).working a).controls
-        ((S.recut context inside nonempty).reserve_nonnegative a)) rfl =
-    reference.weaken (refines_replyReference (S.working a.1).controls (S.reserve_nonnegative a.1)) rfl :=
-  rfl
-
-#print axioms PreparedListAnswers.recut
-#print axioms PreparedListAnswers.recut_reading_eq
 
 end ReserveDraft
-
-#print axioms OwnEstimates.product
-#print axioms ListReply.product
-#print axioms ListAnswers.recut
-#print axioms FiniteListLaw.recut
 
 end Hilbert16.CleanRoom.JointGrowth

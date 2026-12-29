@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Uniform boxes on physical restrictions with the same scalar coordinates -/
 
@@ -29,7 +26,5 @@ def UniformBoxForm.restrictTo (B : UniformBoxForm P)
   analytic := B.analytic
   actual x hx := by rw [hcoord, hscalar]; exact B.actual x (hsub hx)
   estimates x hx := by rw [hcoord]; exact B.estimates x (hsub hx)
-
-#print axioms UniformBoxForm.restrictTo
 
 end Hilbert16.ScalarSubdivision

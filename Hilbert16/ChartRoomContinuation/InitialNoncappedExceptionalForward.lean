@@ -1,26 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialAuxiliaryTargets
-import Hilbert16.ChartRoomContinuation.InitialExceptionalBoundedGap
-import Hilbert16.ChartRoomContinuation.InitialExceptionalJetControls
-import Hilbert16.ChartRoomContinuation.InitialExceptionalUncappedGapSupply
-import Hilbert16.ChartRoomContinuation.InitialFamilyRealColumn
 import Hilbert16.ChartRoomContinuation.InitialSampleBackgroundBounds
 import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartCap
+import Hilbert16.ChartRoomContinuation.InitialFamilyRealColumn
+import Hilbert16.ChartRoomContinuation.InitialExceptionalJetControls
+import Hilbert16.ChartRoomContinuation.InitialExceptionalBoundedGap
+import Hilbert16.ChartRoomContinuation.InitialExceptionalUncappedGapSupply
 /-! # Common exceptional estimates at dependent and uncapped predecessors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -135,7 +124,5 @@ theorem initialFamily_exceptional_of_dependent_or_uncapped
     ((le_abs_self _).trans (upper j)) logGap n
   exact initialExceptional_widen_datum j hj chosenOne final
 
-
-#print axioms initialFamily_exceptional_of_dependent_or_uncapped
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

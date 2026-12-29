@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
 import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
 import Hilbert16.ChartRoomContinuation.InitialExceptionalBoundedGap
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
 /-! # Logarithmic gaps at predecessors without an uncapped datum -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -75,7 +65,5 @@ theorem initialPath_noDatum_logGap_of_tuning_bound
     have logComparison : Real.log (1 + (coeffMass (F.coefficient i) + M)) ≤ Real.log (1 + R) :=
       Real.log_le_log positive (add_le_add le_rfl comparison)
     exact bound.trans (mul_le_mul_of_nonneg_right (add_le_add le_rfl logComparison) (zero_le_one.trans one))
-
-#print axioms initialPath_noDatum_logGap_of_tuning_bound
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

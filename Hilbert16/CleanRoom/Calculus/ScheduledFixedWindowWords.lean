@@ -1,28 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularNativeMarkedData
-import Hilbert16.CleanRoom.Calculus.AngularPreparedRetainedSeam
-import Hilbert16.CleanRoom.Calculus.PositiveDerivExpand
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.CleanRoom.Calculus.RetainedWordCoherence
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledFixedWindowHistory
-import Hilbert16.CleanRoom.Calculus.SelectedSharedPreparedList
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PacketCalculus.RawPrefixFibers
+import Hilbert16.CleanRoom.Calculus.RetainedWordCoherence
 /-! # Marked histories of retained words at the initial chart -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -64,7 +46,5 @@ theorem PreparedMarkedNativeSchedules.of_commonRoom (hm : 0 < m)
   have room : RoomService chart near := ⟨service.neighbourhood, service.slow, service.rooms⟩
   exact word.answers.certifiedNegativeLabelSchedule_of_commonRoom word.shapes word.selected
     chart rfl rfl rfl regime order wordOrder room window backgrounds sign p nonterminal α reachable negative
-
-#print axioms PreparedMarkedNativeSchedules.of_commonRoom
 
 end Hilbert16.CleanRoom.Route

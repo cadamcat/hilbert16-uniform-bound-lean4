@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.LogExpBound
-import Hilbert16.CleanRoom.LogJetBound
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationNumerics.MonomialTools
 /-! # Triangular induction on the current scales
 
 Read a free scale as its independent coordinate. For a dependent scale,
@@ -12,7 +8,6 @@ take its logarithm before differentiation. Only later scales and its
 bounded background enter this row. The original slice is used throughout.
 Source: `02-flags.tex:25–49`, `05-elimination.tex:120–131,156–173,508–526`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.LogJetBound
@@ -87,7 +82,5 @@ theorem scales (first : Fin m)
   filter_upwards [inside] with i hi x hx
   filter_upwards [C.realDomain_open.mem_nhds (hi hx)] with y hy
   exact (expEq y hy).symm
-
-#print axioms scales
 
 end Hilbert16.CleanRoom.LogJetBound

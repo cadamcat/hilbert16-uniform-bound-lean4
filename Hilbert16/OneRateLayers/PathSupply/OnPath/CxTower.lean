@@ -1,9 +1,5 @@
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxAffine
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxDerived
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
 /-!
 # Vertical control of iterated exponential levels
 

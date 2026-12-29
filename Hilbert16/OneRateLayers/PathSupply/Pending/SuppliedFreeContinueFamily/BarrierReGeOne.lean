@@ -1,8 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Slice
 /-! # The side barrier is at least one while the own cosine is at least `ε/(2Λ)` -/
 
 noncomputable section

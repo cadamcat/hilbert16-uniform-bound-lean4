@@ -1,16 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Hilbert16.Flows.AnalyticReturn
-import Hilbert16.Rotation.ParameterImplicit
-import Hilbert16.TerminalModels.AnalyticDiagonalParameters
-import Hilbert16.TerminalModels.AnalyticInverse
-import Hilbert16.TerminalModels.CoordinateEuler
 import Hilbert16.TerminalModels.MovingRootLinearization
-import Hilbert16.TerminalModels.RootLinearization
-import Hilbert16.TerminalModels.StateCoordinateInverse
+import Hilbert16.Rotation.ParameterImplicit
 /-! # The monotone action coordinate and exact bounded-ratio normalization -/
 
 noncomputable section
@@ -106,10 +98,5 @@ theorem additive_bounded_action_field (q gamma w S sigma v forcing : ℝ)
     exact div_ne_zero hunit hq
   field_simp [hq, hw, hunit, hsum]
   <;> ring
-
-#print axioms strictMonoOn_additiveAction
-#print axioms additive_action_length_bounds
-#print axioms additive_action_normalization
-#print axioms additive_bounded_action_field
 
 end Hilbert16.TerminalModels

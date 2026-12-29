@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Envelope
-import Hilbert16.Separation.ExponentialInterpolation
-import Hilbert16.Separation.ForwardDomains
 import Hilbert16.Separation.InnerCollarDefects
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LogLift
 import Hilbert16.Separation.Pending.InnerDefects
-import Hilbert16.Separation.Pending.InnerFullGlue
-import Hilbert16.Separation.Pending.InnerLateralGlue
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.UniformDecay
 /-!
 # Holomorphic corrections of the level-`q` gluing
 
@@ -282,7 +257,3 @@ theorem exists_inner_corrections (G : CoupledFamily A E p ell) (I : InnerProxyIn
   exact hlift.trans (mul_le_mul_of_nonneg_left (hrelative hz hready) (by norm_num))
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.innerFullLog_re_lower
-#print axioms Hilbert16.Separation.exists_inner_ratio_decay
-#print axioms Hilbert16.Separation.exists_inner_corrections

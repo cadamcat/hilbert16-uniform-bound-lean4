@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.MixedLayers.FastSeries
 import Hilbert16.MixedLayers.Pending.VcompTrunc
 /-!
 # State substitution: vcomp_C

@@ -1,26 +1,10 @@
 import Batteries.Tactic.OpenPrivate
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.ExponentialMonomial.DisplayedIndexedSources
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedSourceCoefficients
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.DisplayedSourcePoints
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FormulaBaseSources
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
 import Hilbert16.ExponentialMonomial.Pending.DisplayedSourceFormulaExact
-import Hilbert16.ExponentialMonomial.Pending.TaylorSourceFormulaScope
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorSourceGerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
+import Hilbert16.ExponentialMonomial.DisplayedIndexedSources
 /-! # The original atom of an active Taylor term
 
 Source: 03-separation.tex:91–147,174–205 and 04-calculus.tex:315–354,407–452.
@@ -84,8 +68,5 @@ theorem displayed_product_active
     by_contra outside
     exact product.1 (by simp only [displayedSourceCoefficient, dite_eq_right outside])
   exact ⟨⟨used.1, displayed_expansion_demand h used.2 (word := word) q.1⟩, product.2⟩
-
-#print axioms displayed_expansion_demand
-#print axioms displayed_product_active
 
 end Hilbert16.ExponentialMonomial

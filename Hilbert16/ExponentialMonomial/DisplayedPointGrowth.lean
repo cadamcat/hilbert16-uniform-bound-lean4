@@ -1,27 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.FringeRooms
 import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.TaylorCoverage
-import Hilbert16.ExponentialMonomial.TaylorGrowth
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorRoomPoint
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
+import Hilbert16.ExponentialMonomial.FringeRooms
 /-!
 # Pointwise jet bounds of the displayed raws
 
@@ -52,10 +33,6 @@ theorem liftedEvaluation_jet_eq_rep_of_eq {d : ℕ} {g g' : LiftedFunction Tag d
     V.jet w z = complexIndependentJet w (g'.value r) (input z) := by
   subst heq
   exact liftedEvaluation_jet_eq_rep V hz r htag hx w
-
-theorem termFactors_monomial {d : ℕ} (μ : Space m) :
-    termFactors [(TaylorTerm.monomial μ : TaylorTerm m d)] = ∅ := by
-  simp [termFactors, TaylorTerm.monomial]
 
 section CurrentTaylor
 

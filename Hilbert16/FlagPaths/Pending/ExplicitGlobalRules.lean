@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.Construction
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.ConstructionLimits
-import Hilbert16.FlagPaths.ConstructionPackage
-import Hilbert16.FlagPaths.PathConstruction
 import Hilbert16.FlagPaths.Pending.GlobalRuleAt
+import Hilbert16.FlagPaths.PathConstruction
 /-! # Global free rules of the selected explicit path family -/
 
 noncomputable section

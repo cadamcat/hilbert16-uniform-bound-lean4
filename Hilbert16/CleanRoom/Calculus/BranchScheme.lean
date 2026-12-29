@@ -1,34 +1,14 @@
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
 import Hilbert16.CleanRoom.Calculus.LogBranchJets
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.WideBranchJets
-import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Calculus.WideRoom
-import Hilbert16.CleanRoom.Room
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.ImplicitRoots.RealBranch
 /-! # The recording scheme of a real branch
 
 The real branch of a square over a far region, read in the free logarithms, has a recording scheme of every
 order at which each complex input has one recorded root for each mark.
 Source: `04-calculus.tex:46–77,540–605,675–687,825–855,889–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -133,7 +113,5 @@ theorem exists_branchScheme {S : CoreSquare P} (reads : S.RegionReads) {A : Flag
     min_le_right _ _, sourced, level₁, unique P X rfl rfl rfl (min_le_left _ _) regular⟩, rfl, rfl, rfl,
     (le_max_right _ _).trans (le_max_left _ _), linear, fun c hc x hx => (fit c (inside hc) x hx).2,
     _, le_max_left _ _, regular⟩
-
-#print axioms exists_branchScheme
 
 end Hilbert16.CleanRoom

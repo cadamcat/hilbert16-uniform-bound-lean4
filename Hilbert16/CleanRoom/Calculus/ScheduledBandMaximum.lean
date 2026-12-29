@@ -1,6 +1,5 @@
 import Hilbert16.CleanRoom.Calculus.ScheduledLocalCorrection
 import Hilbert16.CleanRoom.Calculus.ScheduledVerticalEnds
-import Hilbert16.Separation.RateDefects
 /-! # A comparison on a bounded part of one lateral band
 
 Apply the area correction to the logarithm and to the error being
@@ -10,7 +9,6 @@ phase range leaves room for both corrected vertical barriers.
 Source: `03-separation.tex:337–377,435–499,1355–1374`,
 `04-calculus.tex:540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -79,7 +77,5 @@ theorem bandMaximum {K η : ℝ} (nonneg : 0 ≤ K) (tol : 0 < η) :
   have estimate := verticalEnds bounded hol coord (by positivity : 0 < 2 * η)
     (by positivity : 0 < A + η⁻¹) im edges inside hz early large later
   linarith [norm_le_norm_sub_add (f z) (h z), norm_sub_rev (f z) (h z), close z]
-
-#print axioms bandMaximum
 
 end Hilbert16.CleanRoom.Route

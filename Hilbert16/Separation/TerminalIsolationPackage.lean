@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.Pending.CoupledRealValue
 import Hilbert16.Separation.Pending.TerminalCoupledPrefix
-import Hilbert16.ZeroTargets.Pending.TerminalOfLater
 import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
-import Hilbert16.ZeroTargets.TerminalIsolation
+import Hilbert16.ZeroTargets.Pending.TerminalOfLater
 /-!
 The terminal isolation from the later prefix with the terminal room, uses and
 transition, its terminal source data and the real-ray agreement of the two

@@ -1,50 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.HomogeneousCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedLeftCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRightCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.Elimination.MixedTrees.Weight
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ClusterEstimate
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableRecipe
 import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.ContourPieces
-import Hilbert16.MixedLayers.Pending.FastRecipeJetSummable
 import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Pending.RegimeFacts
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.RecipeDerivative
-import Hilbert16.MixedLayers.SeparatedEstimate
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagSum
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
+import Hilbert16.MixedLayers.Pending.FastRecipeJetSummable
 import Hilbert16.OneRateLayers.Pending.PrimaryFormalUnit
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
 /-!
 # Summability of the comparable recipe jets
 -/
@@ -92,15 +50,6 @@ private theorem sep_exponentOfCoordinates_sub (x y : Space m) :
       exponentOfCoordinates m x - exponentOfCoordinates m y := by
   rw [sub_eq_add_neg, sep_exponentOfCoordinates_add, sep_exponentOfCoordinates_neg,
     sub_eq_add_neg]
-
-private theorem sep_exponentOfCoordinates_nat_smul (q : ℕ) (x : Space m) :
-    exponentOfCoordinates m ((q : ℝ) • x) = q • exponentOfCoordinates m x := by
-  induction q with
-  | zero => simp [exponentOfCoordinates_zero]
-  | succ q ih =>
-      rw [Nat.cast_succ, add_smul, sep_exponentOfCoordinates_add, ih]
-      simp only [one_smul]
-      rw [← succ_nsmul]
 
 private theorem sep_coordinates_add (x y : FlagExponent m) :
     exponentCoordinates m (x + y) = exponentCoordinates m x + exponentCoordinates m y := by
@@ -326,25 +275,6 @@ private theorem sepPrimaryLead_spec (P : PrimaryCombination D) :
       ∀ j, j < sepPrimaryLead P → P.coefficient j = 0 :=
   Classical.choose_spec P.positive_leading
 
-private theorem sep_leadIndex_eq_primaryLead (P : PrimaryCombination D) :
-    leadIndex P.coefficient = (sepPrimaryLead P : WithTop (Fin m)) := by
-  classical
-  let i₀ := sepPrimaryLead P
-  let s := Finset.univ.filter fun i : Fin m => P.coefficient i ≠ 0
-  have hi₀ : i₀ ∈ s := by
-    simp [s, i₀, ne_of_gt (sepPrimaryLead_spec P).1]
-  have hLower : (i₀ : WithTop (Fin m)) ≤ s.min := by
-    apply Finset.le_min
-    intro i hi
-    have hci : P.coefficient i ≠ 0 := (Finset.mem_filter.mp hi).2
-    by_contra hnot
-    have hnot' : ¬ sepPrimaryLead P ≤ i := by simpa using hnot
-    exact hci ((sepPrimaryLead_spec P).2 i (lt_of_not_ge hnot'))
-  have hUpper : s.min ≤ (i₀ : WithTop (Fin m)) := Finset.min_le hi₀
-  unfold leadIndex
-  dsimp [s, i₀] at hLower hUpper ⊢
-  exact le_antisymm hUpper hLower
-
 private theorem sep_clockExpression_primary {S : MixedSpec} {C : MixedCertificate K S}
     (A : PrimitiveFlagMap (.mixed S C) D) (j : Fin 2)
     (hprim : (A.clockExpression j).IsPrimary) :
@@ -352,35 +282,6 @@ private theorem sep_clockExpression_primary {S : MixedSpec} {C : MixedCertificat
   cases hclock : A.clockExpression j with
   | primary r => exact ⟨r, rfl⟩
   | ordinary v => simp [ClockExpression.IsPrimary, hclock] at hprim
-
-private theorem sep_mixed_leads_eq {S : MixedSpec} {C : MixedCertificate K S}
-    (reg : MixedRegime) (hreg : reg.order = .eq)
-    (A : PrimitiveFlagMap (.mixed S C) D) (hA : mixedRegime A = reg) :
-    ∃ rL rW, A.clockExpression 0 = .primary rL ∧ A.clockExpression 1 = .primary rW ∧
-      sepPrimaryLead (A.primary rL) = sepPrimaryLead (A.primary rW) := by
-  have hprim0 : (A.clockExpression 0).IsPrimary := A.large_clock_regime.1
-  have hprim1 : (A.clockExpression 1).IsPrimary := A.large_clock_regime.2.1
-  obtain ⟨rL, hrL⟩ := sep_clockExpression_primary A 0 hprim0
-  obtain ⟨rW, hrW⟩ := sep_clockExpression_primary A 1 hprim1
-  have hidxL : leadIndex (clockCoefficient (A.clockExpression 0)) =
-      (sepPrimaryLead (A.primary rL) : WithTop (Fin m)) := by
-    rw [hrL]
-    exact sep_leadIndex_eq_primaryLead (A.primary rL)
-  have hidxW : leadIndex (clockCoefficient (A.clockExpression 1)) =
-      (sepPrimaryLead (A.primary rW) : WithTop (Fin m)) := by
-    rw [hrW]
-    exact sep_leadIndex_eq_primaryLead (A.primary rW)
-  have hcompare : compare (leadIndex (clockCoefficient (A.clockExpression 0)))
-      (leadIndex (clockCoefficient (A.clockExpression 1))) = .eq := by
-    have h := congrArg MixedRegime.order hA
-    change compare (leadIndex (clockCoefficient (A.clockExpression 0)))
-      (leadIndex (clockCoefficient (A.clockExpression 1))) = reg.order at h
-    rw [hreg] at h
-    exact h
-  rw [hidxL, hidxW] at hcompare
-  have hnodes : sepPrimaryLead (A.primary rL) = sepPrimaryLead (A.primary rW) :=
-    WithTop.coe_inj.mp (compare_eq_iff_eq.mp hcompare)
-  exact ⟨rL, rW, hrL, hrW, hnodes⟩
 
 private noncomputable def sepClockTermGerm (P : PrimaryCombination D) (i : Fin m) :
     ComplexOrdinaryGerm b :=
@@ -1056,92 +957,11 @@ private theorem sep_clockCorrection_data (g : FlagExponent m) (x : FlagArray m n
     · exact AddSubmonoid.subset_closure ⟨he, he0⟩
   exact ⟨hPF, hpos, hclosure⟩
 
-private theorem sep_ordinaryGermAt_const_mul (x y : ℂ) :
-    ordinaryGermAt b (fun _ => x) * ordinaryGermAt b (fun _ => y) =
-      ordinaryGermAt b (fun _ => x * y) := by
-  unfold ordinaryGermAt
-  rw [dif_pos analyticAt_const, dif_pos analyticAt_const, dif_pos analyticAt_const]
-  apply Subtype.ext
-  exact (Germ.coe_mul _ _).symm.trans (Germ.coe_eq.mpr (Filter.Eventually.of_forall fun _ => rfl))
-
-private theorem sep_ordinaryGermAt_const_sub (x y : ℂ) :
-    ordinaryGermAt b (fun _ => x) - ordinaryGermAt b (fun _ => y) =
-      ordinaryGermAt b (fun _ => x - y) := by
-  unfold ordinaryGermAt
-  rw [dif_pos analyticAt_const, dif_pos analyticAt_const, dif_pos analyticAt_const]
-  apply Subtype.ext
-  exact (Germ.coe_sub _ _).symm.trans (Germ.coe_eq.mpr (Filter.Eventually.of_forall fun _ => rfl))
-
-private theorem sep_flagConstant_const_mul (x y : ℂ) :
-    flagConstant (b := b) m (fun _ : Space n => x) *
-        flagConstant (b := b) m (fun _ : Space n => y) =
-      flagConstant (b := b) m (fun _ : Space n => x * y) := by
-  unfold flagConstant
-  rw [← map_mul, sep_ordinaryGermAt_const_mul]
-
-private theorem sep_flagConstant_const_sub (x y : ℂ) :
-    flagConstant (b := b) m (fun _ : Space n => x) -
-        flagConstant (b := b) m (fun _ : Space n => y) =
-      flagConstant (b := b) m (fun _ : Space n => x - y) := by
-  unfold flagConstant
-  rw [← map_sub, sep_ordinaryGermAt_const_sub]
-
-private theorem sep_const_mul_single (c : ℂ) (g : FlagExponent m) (r : ComplexOrdinaryGerm b) :
-    flagConstant m (fun _ => c) * CoefficientArray.single g r =
-      CoefficientArray.single g (ordinaryGermAt b (fun _ => c) * r) := by
-  rw [show flagConstant m (fun _ => c) = CoefficientArray.single 0
-      (ordinaryGermAt b (fun _ => c)) by
-        simp [flagConstant, CoefficientArray.single_zero_exponent],
-    CoefficientArray.single_mul_single, zero_add]
-
-private theorem sep_formalClock_sub {r : ℕ} (primary : Fin r → PrimaryCombination D)
-    (i j : Fin r) (c : ℝ) :
-    formalClock D (ClockExpression.primary (primary := primary) i) -
-        flagConstant m (fun _ => (c : ℂ)) *
-          formalClock D (ClockExpression.primary (primary := primary) j) =
-      (∑ t, flagConstant m (fun _ => ((((primary i).coefficient t -
-          c * (primary j).coefficient t : ℝ) : ℂ))) * formalScale D t) +
-        (flagConstant m (fun t => (((primary i).ordinary.value t : ℝ) : ℂ)) -
-          flagConstant m (fun _ => (c : ℂ)) *
-            flagConstant m (fun t => (((primary j).ordinary.value t : ℝ) : ℂ))) := by
-  have hterm (t : Fin m) :
-      flagConstant m (fun _ => (((primary i).coefficient t : ℝ) : ℂ)) * formalScale D t -
-        flagConstant m (fun _ => (c : ℂ)) *
-          (flagConstant m (fun _ => (((primary j).coefficient t : ℝ) : ℂ)) * formalScale D t) =
-      flagConstant m (fun _ => ((((primary i).coefficient t -
-          c * (primary j).coefficient t : ℝ) : ℂ))) * formalScale D t := by
-    have h : flagConstant (b := b) m (fun _ : Space n => ((((primary i).coefficient t -
-          c * (primary j).coefficient t : ℝ) : ℂ))) =
-        flagConstant (b := b) m (fun _ : Space n => (((primary i).coefficient t : ℝ) : ℂ)) -
-          flagConstant (b := b) m (fun _ : Space n => (c : ℂ)) *
-            flagConstant (b := b) m (fun _ : Space n => (((primary j).coefficient t : ℝ) : ℂ)) := by
-      rw [sep_flagConstant_const_mul, sep_flagConstant_const_sub]
-      congr 1
-      funext _
-      simp only [Complex.ofReal_sub, Complex.ofReal_mul]
-    rw [h, sub_mul, mul_assoc]
-  have hsum :
-      (∑ t, flagConstant m (fun _ => (((primary i).coefficient t : ℝ) : ℂ)) * formalScale D t) -
-        flagConstant m (fun _ => (c : ℂ)) *
-          (∑ t, flagConstant m (fun _ => (((primary j).coefficient t : ℝ) : ℂ)) * formalScale D t) =
-      ∑ t, flagConstant m (fun _ => ((((primary i).coefficient t -
-          c * (primary j).coefficient t : ℝ) : ℂ))) * formalScale D t := by
-    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun t _ => hterm t
-  simp only [formalClock]
-  rw [mul_add, ← hsum]
-  ring
-
 /-- A node coordinate of a flag scale vanishes at every column up to that node. -/
 private theorem sep_scale_coord_vanish (i j : Fin m) (hji : j ≤ i) :
     exponentCoordinates m (exponentOfCoordinates m (-(F.coefficient i))) j = 0 := by
   rw [exponentCoordinates_ofCoordinates]
   simp [F.triangular i j hji]
-
-private theorem sep_leadValue_eq_primary (P : PrimaryCombination D) :
-    leadValue P.coefficient = P.coefficient (sepPrimaryLead P) := by
-  rw [leadValue, sep_leadIndex_eq_primaryLead]
-  rfl
 
 private theorem sep_coordinates_zsmul (z : ℤ) (e : FlagExponent m) :
     exponentCoordinates m (z • e) = (z : ℝ) • exponentCoordinates m e := by
@@ -1155,15 +975,6 @@ private theorem sep_coordinates_zsmul (z : ℤ) (e : FlagExponent m) :
       simp
       push_cast
       ring
-
-private theorem sep_closure_coord_zero {A : Set (FlagExponent m)} {j : Fin m}
-    (hA : ∀ a ∈ A, exponentCoordinates m a j = 0) {x : FlagExponent m}
-    (hx : x ∈ AddSubmonoid.closure A) : exponentCoordinates m x j = 0 := by
-  induction hx using AddSubmonoid.closure_induction with
-  | mem x hx => exact hA x hx
-  | zero => simp [sep_coordinates_zero]
-  | add x y _ _ ihx ihy =>
-      rw [sep_coordinates_add, Pi.add_apply, ihx, ihy, add_zero]
 
 private theorem sep_nsmul_neg_add (g : FlagExponent m) (p q : ℕ) :
     p • g + q • (-g) = ((p : ℤ) - (q : ℤ)) • g := by
@@ -1221,22 +1032,6 @@ private theorem sep_gapMainCost_decomp {S : MixedSpec} {c₀ : ℝ} (T : Ordered
   congr 1
   split_ifs <;> simp
 
-private theorem sep_optionPiece_nat {N : ℕ} (gapVal parentVal : ℕ) (child : Option (Fin N)) :
-    ∃ k : ℕ,
-      ((match child with
-        | none => if gapVal ≤ parentVal then (1 : ℚ) else (0 : ℚ)
-        | some i => if i.val < gapVal ∧ gapVal ≤ parentVal then (1 : ℚ) else (0 : ℚ)) : ℚ) =
-        (k : ℚ) := by
-  cases child with
-  | none =>
-      by_cases h : gapVal ≤ parentVal
-      · exact ⟨1, by simp [h]⟩
-      · exact ⟨0, by simp [h]⟩
-  | some i =>
-      by_cases h : i.val < gapVal ∧ gapVal ≤ parentVal
-      · exact ⟨1, by simp [h]⟩
-      · exact ⟨0, by simp [h]⟩
-
 private theorem sep_list_nat (l : List ℚ) (hl : ∀ a ∈ l, ∃ k : ℕ, a = (k : ℚ)) :
     ∃ k : ℕ, l.sum = (k : ℚ) := by
   induction l with
@@ -1246,18 +1041,6 @@ private theorem sep_list_nat (l : List ℚ) (hl : ∀ a ∈ l, ∃ k : ℕ, a = 
       obtain ⟨kt, ht⟩ := ih (fun b hb => hl b (List.mem_cons_of_mem _ hb))
       refine ⟨ka + kt, ?_⟩
       simp [ha, ht]
-
-private theorem sep_finset_nat {ι : Type*} (s : Finset ι) (f : ι → ℚ)
-    (hf : ∀ i ∈ s, ∃ k : ℕ, f i = (k : ℚ)) : ∃ k : ℕ, ∑ i ∈ s, f i = (k : ℚ) := by
-  classical
-  induction s using Finset.induction with
-  | empty => exact ⟨0, by simp⟩
-  | insert a s ha ih =>
-      obtain ⟨ka, hka⟩ := hf a (Finset.mem_insert_self a s)
-      obtain ⟨ks, hks⟩ := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-      refine ⟨ka + ks, ?_⟩
-      rw [Finset.sum_insert ha, hka, hks]
-      norm_cast
 
 private theorem sep_homogeneousCost_nat {S : MixedSpec} (T : OrderedMixedTree S)
     (g : Fin (T.eventCount + 1)) : ∃ k : ℕ, T.homogeneousCost g = (k : ℚ) := by
@@ -1286,173 +1069,6 @@ private theorem sep_homogeneousCost_nat {S : MixedSpec} (T : OrderedMixedTree S)
   congr 1
   · split_ifs <;> norm_num
   · exact Finset.sum_congr rfl fun parent _ => hm parent
-
-
-private def sepSlopeDenom (S : MixedSpec) : ℕ :=
-  Nat.lcm
-    ((Finset.univ : Finset (Fin S.left.count)).lcm fun j => (S.left.slope j).den)
-    ((Finset.univ : Finset (Fin S.right.count)).lcm fun j => (S.right.slope j).den)
-
-private theorem sepSlopeDenom_pos (S : MixedSpec) : 0 < sepSlopeDenom S := by
-  have hleft : ((Finset.univ : Finset (Fin S.left.count)).lcm fun j => (S.left.slope j).den) ≠ 0 := by
-    rw [Finset.lcm_ne_zero_iff]
-    intro j _
-    exact (Rat.den_pos _).ne'
-  have hright : ((Finset.univ : Finset (Fin S.right.count)).lcm fun j => (S.right.slope j).den) ≠ 0 := by
-    rw [Finset.lcm_ne_zero_iff]
-    intro j _
-    exact (Rat.den_pos _).ne'
-  have hne : sepSlopeDenom S ≠ 0 := by
-    rw [sepSlopeDenom]
-    intro hzero
-    set a := (Finset.univ : Finset (Fin S.left.count)).lcm fun j => (S.left.slope j).den
-    set b := (Finset.univ : Finset (Fin S.right.count)).lcm fun j => (S.right.slope j).den
-    have hmul : a.gcd b * a.lcm b = a * b := Nat.gcd_mul_lcm a b
-    rw [hzero, mul_zero] at hmul
-    rcases Nat.mul_eq_zero.mp hmul.symm with h | h
-    · exact hleft h
-    · exact hright h
-  exact Nat.pos_of_ne_zero hne
-
-private theorem sep_leftDen_dvd (S : MixedSpec) (j : Fin S.left.count) :
-    (S.left.slope j).den ∣ sepSlopeDenom S := by
-  refine Nat.dvd_trans
-    (Finset.dvd_lcm (s := (Finset.univ : Finset (Fin S.left.count)))
-      (f := fun j => (S.left.slope j).den) (Finset.mem_univ j)) ?_
-  exact Nat.dvd_lcm_left _ _
-
-private theorem sep_rightDen_dvd (S : MixedSpec) (j : Fin S.right.count) :
-    (S.right.slope j).den ∣ sepSlopeDenom S := by
-  refine Nat.dvd_trans
-    (Finset.dvd_lcm (s := (Finset.univ : Finset (Fin S.right.count)))
-      (f := fun j => (S.right.slope j).den) (Finset.mem_univ j)) ?_
-  exact Nat.dvd_lcm_right _ _
-
-private theorem sep_rat_mul_denom_int (q : ℚ) {d : ℕ} (hd : q.den ∣ d) :
-    ∃ z : ℤ, q * (d : ℚ) = z := by
-  obtain ⟨k, hk⟩ := hd
-  refine ⟨q.num * (k : ℤ), ?_⟩
-  have hden : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Rat.den_pos q).ne'
-  have hqd : q * (q.den : ℚ) = (q.num : ℚ) := by
-    nth_rw 1 [← q.num_div_den]
-    exact div_mul_cancel₀ _ hden
-  have hdcast : (d : ℚ) = (q.den : ℚ) * (k : ℚ) := by exact_mod_cast hk
-  calc
-    q * (d : ℚ) = q * ((q.den : ℚ) * (k : ℚ)) := by rw [hdcast]
-    _ = (q * (q.den : ℚ)) * (k : ℚ) := by rw [mul_assoc]
-    _ = (q.num : ℚ) * (k : ℚ) := by rw [hqd]
-    _ = ((q.num * (k : ℤ) : ℤ) : ℚ) := by norm_cast
-
-private theorem sep_nat_mul_int (k : ℕ) {q : ℚ} (hq : ∃ z : ℤ, q = z) : ∃ z : ℤ, (k : ℚ) * q = z := by
-  obtain ⟨z, hz⟩ := hq
-  refine ⟨(k : ℤ) * z, ?_⟩
-  rw [hz]
-  norm_cast
-
-private theorem sep_sum_int {ι : Type*} (s : Finset ι) (f : ι → ℚ)
-    (hf : ∀ i ∈ s, ∃ z : ℤ, f i = z) : ∃ z : ℤ, ∑ i ∈ s, f i = z := by
-  classical
-  induction s using Finset.induction with
-  | empty => exact ⟨0, by simp⟩
-  | insert a s ha ih =>
-      obtain ⟨za, hza⟩ := hf a (Finset.mem_insert_self a s)
-      obtain ⟨zs, hzs⟩ := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-      refine ⟨za + zs, ?_⟩
-      rw [Finset.sum_insert ha, hza, hzs]
-      norm_cast
-
-private theorem sep_leftSlope_integral {S : MixedSpec} (μ : MixedFastIndex S) :
-    ∃ z : ℤ, mixedLeftCost S true μ * (sepSlopeDenom S : ℚ) = z := by
-  unfold mixedLeftCost
-  obtain ⟨z, hz⟩ := sep_sum_int Finset.univ
-    (fun j => (S.left.slope j) * (μ (Fin.castAdd S.right.count j) : ℚ) * (sepSlopeDenom S : ℚ))
-    (fun j _ => by
-      obtain ⟨z, hz⟩ := sep_rat_mul_denom_int (S.left.slope j) (sep_leftDen_dvd S j)
-      obtain ⟨w, hw⟩ := sep_nat_mul_int (μ (Fin.castAdd S.right.count j)) ⟨z, hz⟩
-      exact ⟨w, by
-        calc
-          S.left.slope j * (μ (Fin.castAdd S.right.count j) : ℚ) * (sepSlopeDenom S : ℚ) =
-              (μ (Fin.castAdd S.right.count j) : ℚ) *
-                (S.left.slope j * (sepSlopeDenom S : ℚ)) := by ring
-          _ = w := hw⟩)
-  refine ⟨z, ?_⟩
-  rw [Finset.sum_mul]
-  exact hz
-
-private theorem sep_rightSlope_integral {S : MixedSpec} (μ : MixedFastIndex S) :
-    ∃ z : ℤ, mixedRightCost S true μ * (sepSlopeDenom S : ℚ) = z := by
-  unfold mixedRightCost
-  obtain ⟨z, hz⟩ := sep_sum_int Finset.univ
-    (fun j => (S.right.slope j) * (μ (Fin.natAdd S.left.count j) : ℚ) * (sepSlopeDenom S : ℚ))
-    (fun j _ => by
-      obtain ⟨z, hz⟩ := sep_rat_mul_denom_int (S.right.slope j) (sep_rightDen_dvd S j)
-      obtain ⟨w, hw⟩ := sep_nat_mul_int (μ (Fin.natAdd S.left.count j)) ⟨z, hz⟩
-      exact ⟨w, by
-        calc
-          S.right.slope j * (μ (Fin.natAdd S.left.count j) : ℚ) * (sepSlopeDenom S : ℚ) =
-              (μ (Fin.natAdd S.left.count j) : ℚ) *
-                (S.right.slope j * (sepSlopeDenom S : ℚ)) := by ring
-          _ = w := hw⟩)
-  refine ⟨z, ?_⟩
-  rw [Finset.sum_mul]
-  exact hz
-
-private theorem sep_costSlope_integral {S : MixedSpec} (T : OrderedMixedTree S)
-    (g : Fin (T.eventCount + 1)) :
-    ∃ z : ℤ, (T.cost g).2 * (sepSlopeDenom S : ℚ) = z := by
-  classical
-  have hparent (p : Fin T.eventCount) :
-      ∃ z : ℤ, (if g.val ≤ p.val then mixedLeftCost S true (T.index p)
-        else mixedRightCost S true (T.index p)) * (sepSlopeDenom S : ℚ) = z := by
-    split_ifs
-    · exact sep_leftSlope_integral (T.index p)
-    · exact sep_rightSlope_integral (T.index p)
-  obtain ⟨zsum, hsum⟩ := sep_sum_int Finset.univ
-    (fun p => (if g.val ≤ p.val then mixedLeftCost S true (T.index p)
-      else mixedRightCost S true (T.index p)) * (sepSlopeDenom S : ℚ)) (fun p _ => hparent p)
-  obtain ⟨k, hk⟩ := sep_homogeneousCost_nat T g
-  refine ⟨zsum + if S.damped then (k : ℤ) * sepSlopeDenom S else 0, ?_⟩
-  simp only [OrderedMixedTree.cost]
-  rw [add_mul]
-  have hmul := Finset.sum_mul Finset.univ
-    (fun parent : Fin T.eventCount =>
-      if g.val ≤ parent.val then mixedLeftCost S true (T.index parent)
-        else mixedRightCost S true (T.index parent))
-    (sepSlopeDenom S : ℚ)
-  rw [hmul, hsum, hk]
-  split_ifs with hd
-  · norm_cast
-  · simp
-
-private def sepSlopeBall (S : MixedSpec) (K₀ ν : ℝ) : Set ℚ :=
-  {B | ∃ z : ℤ, B * (sepSlopeDenom S : ℚ) = (z : ℚ) ∧ |(B : ℝ)| ≤ K₀ * ν}
-
-private theorem sep_slopeBall_finite (S : MixedSpec) (K₀ ν : ℝ) : (sepSlopeBall S K₀ ν).Finite := by
-  by_cases hM : K₀ * ν < 0
-  · refine Set.Finite.subset (Set.finite_empty) ?_
-    intro B hB
-    obtain ⟨_, _, habs⟩ := hB
-    exact absurd (lt_of_le_of_lt habs hM) (not_lt.mpr (abs_nonneg _))
-  · push_neg at hM
-    let D := sepSlopeDenom S
-    let N : ℕ := Nat.ceil ((K₀ * ν) * (D : ℝ))
-    have hsub : sepSlopeBall S K₀ ν ⊆ (fun z : ℤ => (z : ℚ) / (D : ℚ)) '' Set.Icc (-(N : ℤ)) N := by
-      intro B hB
-      obtain ⟨z, hz, habs⟩ := hB
-      have hzabs : |(z : ℝ)| ≤ (K₀ * ν) * (D : ℝ) := by
-        have hcast : (B : ℝ) * (D : ℝ) = (z : ℝ) := by exact_mod_cast hz
-        rw [← hcast, abs_mul, abs_of_nonneg (a := (D : ℝ)) (Nat.cast_nonneg D)]
-        exact mul_le_mul_of_nonneg_right habs (Nat.cast_nonneg _)
-      have hN : |(z : ℝ)| ≤ (N : ℝ) := hzabs.trans (Nat.le_ceil _)
-      have hI : z ∈ Set.Icc (-(N : ℤ)) (N : ℤ) := by
-        rw [abs_le] at hN
-        rw [Set.mem_Icc]
-        exact_mod_cast hN
-      refine ⟨z, hI, ?_⟩
-      have hD : (D : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (sepSlopeDenom_pos S).ne'
-      rw [div_eq_iff hD]
-      exact hz.symm
-    exact ((Set.finite_Icc (-(N : ℤ)) (N : ℤ)).image _).subset hsub
 
 private theorem sep_mainCost_combination {S : MixedSpec} {c₀ : ℝ}
     (hrates : (∀ j, 0 < S.left.rate c₀ j) ∧ ∀ j, 0 < S.right.rate c₀ j) (hc₀ : 0 ≤ c₀)
@@ -1642,17 +1258,6 @@ private theorem sep_charge_below_finite {S : MixedSpec} {c₀ : ℝ}
       exact ⟨hleL, hleR, hleH⟩
     · rw [← hg, heq]
 
-
-private theorem sep_gap_coord_zero (i₀ iH j : Fin m) (hj : j ≤ i₀) (hle : i₀ ≤ iH) :
-    exponentCoordinates m (exponentOfCoordinates m (F.coefficient i₀ - F.coefficient iH)) j = 0 := by
-  rw [exponentCoordinates_ofCoordinates]
-  simp [F.triangular i₀ j hj, F.triangular iH j (le_trans hj hle)]
-
-private theorem sep_scale_zsmul_coord_zero (i j : Fin m) (hji : j ≤ i) (z : ℤ) :
-    exponentCoordinates m (z • exponentOfCoordinates m (-(F.coefficient i))) j = 0 := by
-  rw [sep_coordinates_zsmul, Pi.smul_apply, sep_scale_coord_vanish i j hji, smul_zero]
-
-
 private theorem sep_base_fiber_finite (n q : ℕ) : {p : ℕ | p / 11 ^ n = q}.Finite := by
   have hN : 0 < 11 ^ n := Nat.pow_pos (by decide : 0 < 11)
   have hbound : (q + 1) * 11 ^ n = q * 11 ^ n + 11 ^ n := by
@@ -1730,7 +1335,6 @@ private theorem sep_power_pair_support (x inv : FlagArray m n b) (g : FlagExpone
       p • g + c1 + (q • (-g) + c2) = (p • g + q • (-g)) + (c1 + c2) := by
         rw [add_assoc, add_left_comm c1 (q • (-g)), ← add_assoc]
       _ = ((p : ℤ) - (q : ℤ)) • g + (c1 + c2) := by rw [sep_nsmul_neg_add]
-
 
 private theorem sep_prefixLeftFinite_chargeSlices {α : Type*} :
     ∀ {m : ℕ} (i : Fin m) (I : Set α) (head : α → ℝ)
@@ -1941,7 +1545,6 @@ private theorem sep_inverse_coord_zero (q : FlagArray m n b) (g : FlagExponent m
     exact hemin.2 hzero
   · simp [h0] at hone
 
-
 end CmpAux
 
 /-- A monomial is clean when it has no slope, no second-clock power and no detuning power. -/
@@ -2140,21 +1743,6 @@ private lemma cmp_cluster_bound {S : MixedSpec} {c₀ : ℝ}
     S.fastLower_positive T (fun j j' => mixedMainCost_pair_lower hrates hfast hc₀ T j j')
   exact ⟨hν, by omega⟩
 
-/-- The cluster monomial with charge `ν` and clock powers `a`, `q`. -/
-private def cmpMono (ν : ℝ) (a q : ℕ) : MixedMonomial :=
-  ⟨![ν, 0], ![a, 0], ![q, 0], 0, 0, 0⟩
-
-/-- A clean monomial without a second-clock rate has the same formal array as the cluster
-monomial with its fields. -/
-private lemma cmp_array_eq_cmpMono {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {D : RealFlagCoordinates F n b} {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
-    {C : MixedCertificate K S} (A : PrimitiveFlagMap (.mixed S C) D) (μ : MixedMonomial)
-    (hμ : cmpClean μ) (hr1 : μ.rate 1 = 0) :
-    mixedMonomialArray A μ = mixedMonomialArray A (cmpMono (μ.rate 0) (μ.clockPower 0) (μ.inversePower 0)) := by
-  obtain ⟨hs, hc1, hi1, hd, hid⟩ := hμ
-  unfold mixedMonomialArray
-  simp [cmpMono, hs, hc1, hi1, hd, hid, hr1]
-
 /-- The constant array of the zero function is zero. -/
 private lemma cmp_flagConstant_zero {m n : ℕ} {b : Space n} :
     flagConstant m (fun _ : Space n => (0 : ℂ)) = (0 : FlagArray m n b) := by
@@ -2204,7 +1792,6 @@ private lemma cmp_term_coeff_support {a m n k : ℕ} {K : ScalarKernel a} {S : M
   rw [hsame] at he₂
   exact he₂
 
-
 /-- A correction alphabet inherits a coordinate vanishing from its shifted array. -/
 private lemma cmp_alphabet_coord_zero {m n : ℕ} {b : Space n} (g : FlagExponent m)
     (x : FlagArray m n b) (j : Fin m) (hg : exponentCoordinates m g j = 0)
@@ -2217,7 +1804,6 @@ private lemma cmp_alphabet_coord_zero {m n : ℕ} {b : Space n} (g : FlagExponen
   have hneg : exponentCoordinates m (-g) j = 0 := by
     rw [sep_coordinates_neg, Pi.neg_apply, hg, neg_zero]
   rw [← hsum, ha, sep_coordinates_add, Pi.add_apply, hneg, hx e₂ he₂, zero_add]
-
 
 /-- The leading exponent of a primary flag scale is lexicographically positive. -/
 private lemma cmp_F_pos {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
@@ -2312,7 +1898,6 @@ private lemma cmp_array_support {a m n k : ℕ} {K : ScalarKernel a} {S : MixedS
   rw [← hsum, ← hsw, he₁eq, hs']
   abel
 
-
 /-- The primary clock `L` and its inverse: the powers `L^p L^{-q}` have support in the decay-free
 shift `(p - q) • g₀` plus the closure of a positive alphabet vanishing up to the leading node. -/
 private lemma cmp_clock_power_support {a m n k : ℕ} {K : ScalarKernel a} {S : MixedSpec}
@@ -2391,7 +1976,6 @@ private lemma cmp_clock_power_support {a m n k : ℕ} {K : ScalarKernel a} {S : 
     rw [Set.union_self] at hpair
     exact hpair
 
-
 /-- A nonzero term of the comparable recipe comes from one numbered index; the index carries
 the monomial and, for a cluster index, the cluster bound on its clock power. -/
 private lemma cmp_base_cases {S : MixedSpec} [Countable (OrderedMixedTree S)] {c₀ : ℝ}
@@ -2461,7 +2045,6 @@ private lemma cmp_jet_classify {a : ℕ} {K : ScalarKernel a} {S : MixedSpec}
       simp [mixedComparableMonomial]
     · simpa [mixedComparableMonomial] using hc1
     · simpa [mixedComparableMonomial] using hi1
-
 
 /-- Every support point of a clean cluster monomial array is a decay exponent plus the closure
 element carried by the power pair, with the clock-power difference as its integer multiple. -/
@@ -2586,7 +2169,6 @@ private lemma cmp_core_fiber {a m n k : ℕ} {K : ScalarKernel a} {S : MixedSpec
         exact ha'
       · exact hi.symm
   exact (hTfin.biUnion fun i _ => sep_base_fiber_finite word.length _).subset hsub
-
 
 /-- A union over a proposition of a prefix-left finite set is prefix-left finite when the set is,
 once the proposition holds. -/

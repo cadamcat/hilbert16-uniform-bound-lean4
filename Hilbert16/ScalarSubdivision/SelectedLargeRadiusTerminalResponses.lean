@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalLowerCoefficientThresholds
 import Hilbert16.ScalarSubdivision.LargeRadiusTerminalResponses
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedCriticalRadius
-import Hilbert16.ScalarSubdivision.PreparedLargeRadiusDomains
-import Hilbert16.ScalarSubdivision.RationalDataDefinability
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
+import Hilbert16.ScalarSubdivision.CriticalLowerCoefficientThresholds
 /-! # Large-radius terminal coverage from actual lower jets -/
 
 noncomputable section
@@ -96,7 +76,5 @@ theorem selected_largeRadius_terminal_response (C : RegularCriticalBranch P B n 
     exact hnear.trans_le (min_le_right _ _)
 
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.selected_largeRadius_terminal_response
 
 end Hilbert16.ScalarSubdivision

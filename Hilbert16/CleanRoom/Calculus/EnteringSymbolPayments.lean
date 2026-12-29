@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PaidBounds
 import Hilbert16.CleanRoom.Calculus.SafeSheetPayments
 import Hilbert16.CleanRoom.Calculus.SymbolReads
-import Hilbert16.IndependentDerivatives.SourceControls.SharedTailBounds
-import Hilbert16.OwningSymbols.ColumnPoints
 /-! # Owning symbols at the old safe columns
 
 The same safe column of the context pays each of its owning tails.
@@ -21,7 +9,6 @@ jet bound can replace the earlier size estimate.
 Source: `03-separation.tex:149–205,1380–1392`;
 `04-calculus.tex:101–127,245–313,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -54,7 +41,5 @@ theorem tail_paid_at_safe_column (X : Blueprint.TailBoundsOn S V A E B L)
   have inside := X.coverage i sign _ z window demand
   exact prior.with_jet_bound ((L i).raw sign ⟨j.castSucc, α⟩) inside ((L i).lift sign j α |>.trans tag) input
     (fun w hw => norm_le_of_logPlus (columns.safe_columns i u safe sign j α w (words w hw) z ⟨⟨band, window⟩, use⟩ point))
-
-#print axioms tail_paid_at_safe_column
 
 end Hilbert16.CleanRoom.Series

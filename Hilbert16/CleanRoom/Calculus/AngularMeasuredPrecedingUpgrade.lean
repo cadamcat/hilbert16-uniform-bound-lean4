@@ -1,33 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagCalculus.ZeroUpgrade.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.NarrowingStartColumns.Part1
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedRatios
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedSuppression
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredStoppedClock
-import Hilbert16.CleanRoom.Calculus.AngularRectangleClockMeasured
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberBoundedSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberColumnTransfer
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberLargeSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberRateBounds
-import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.CleanRoom.Calculus.NumberRectangleUpgrades
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.NumberStoppedRectangle
-import Hilbert16.CleanRoom.Calculus.NumberWeightedUpgradeBound
-import Hilbert16.CleanRoom.Calculus.NumberZeroUpgradeBound
-import Hilbert16.CleanRoom.Calculus.TerminalSlopeSuppressionClock
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedUpgradeClock
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.PrecedingTubeAdmissible
+import Hilbert16.CleanRoom.Calculus.AngularMeasuredBoundedSuppression
 /-! # The measured preceding-fringe upgrade
 
 The stopped rectangle and the bounded-slope estimate control the same
@@ -35,7 +8,6 @@ raw coefficient. Their minimum is the upgrade rate, with the usual
 fixed width for the preceding real ray. Source: 03-separation.tex:959–1053,1363–1389.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -209,9 +181,5 @@ theorem preceding_upgrade_of_measured_sources_clockWithin (G : CoupledFamily A E
         (min (largeSlopeSourceFactor N c₀ (1 / 4) acoef (∑ r, ∑ l, |F.coefficient r l|)) 1 / 2) 1) * Real.exp 1)
       hσ₀ hε₀ he
     exact measured_rate_quotient_le (mul_le_mul hW2 hf hf₀.le hW0) (mul_nonneg hW0 (hf₀.le.trans hf)) hsrcB hsrc
-
-#print axioms admissible_preceding_transition_upgrade_measured_clockWithin
-#print axioms upgradeRate_le_measured
-#print axioms preceding_upgrade_of_measured_sources_clockWithin
 
 end Hilbert16.CleanRoom

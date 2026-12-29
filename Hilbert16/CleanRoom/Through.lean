@@ -1,46 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Endpoint
-import Hilbert16.CleanRoom.FloorEligibility
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Graph
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.JointRetest
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RawGraph
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.StageMaps
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.StoreAnchors
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.CleanRoom.Endpoint
 /-! # Exact evaluation of a retained sequence through a finite history -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.StageChain
@@ -87,7 +50,6 @@ namespace Hilbert16.CleanRoom.StageHistory
 
 open Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 
-
 variable {Tag₀ Tag : Type} {m₀ k₀ m k n₀ n d : ℕ} {F₀ : FlagSignature m₀ k₀}
   {F : FlagSignature m k} {b₀ : Space n₀} {b : Space n} {P : RealPacketField Tag₀ F₀ n₀ b₀}
   {A : PacketRegimeWitness P.core} {source : RootCertificate P A}
@@ -103,17 +65,5 @@ requires the actual composed map to hit on the selected sequence.
 Source: `05-elimination.tex:383–400,623–626,723–726`. -/
 def Through (H : StageHistory source Y B) : Prop :=
   ∀ a, H.input (B.point a) = A.point (H.index a)
-
-theorem through_start (source : RootCertificate P A) (pos : P.Positive)
-    (record : JointGrowth.Recorded P.core (fun _ : Fin 1 => P.core)) :
-    (StageHistory.start (Origin.initial (source := source) pos record)).Through :=
-  fun _ => rfl
-
-theorem hit_value (H : StageHistory source Y B) (hit : H.Through) (a : ℕ) :
-    (Y 0).value (B.point a) = P.value (A.point (H.index a)) :=
-  (H.evaluation _ (B.admissible a)).2.trans (congrArg P.value (hit a))
-
-#print axioms evaluation
-#print axioms hit_value
 
 end Hilbert16.CleanRoom.StageHistory

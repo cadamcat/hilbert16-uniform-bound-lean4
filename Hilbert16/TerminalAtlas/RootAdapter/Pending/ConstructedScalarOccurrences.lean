@@ -2,43 +2,18 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Series
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.MonomialProductConstruction
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
 import Hilbert16.TerminalAtlas.RootAdapter.Expressions
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedNormalizationRetention
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # Exact occurrences of the selected scalar recipe
 
 The original operand cores determine the occurrence tree through the
 stored normalization products and the square sum.
 Source: `04-calculus.tex:245–354`, `11-counting.tex:864–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Joint
@@ -158,10 +133,6 @@ theorem exists_constructedSquareOccurrences
       (fun i => ⟨(built i).built,read i⟩)
   exact ⟨γ,selected,(funext square.input_core).symm,jointly,formula.2,fun i => ⟨core i,occurrence i⟩⟩
 
-#print axioms realizesAt_of_polynomial_recipe
-#print axioms exists_normalizedOccurrence
-#print axioms exists_constructedSquareOccurrences
-
 /-- Install the given original atom occurrences on the selected raw
 residuals and their stored normalization. Every unshifted residual
 occurrence retains the actual common atomic cores of its recipe.
@@ -196,7 +167,5 @@ theorem exists_constructedSourceOccurrences
     (Hilbert16.TerminalAtlas.RootAdapter.polynomial (recipe j) g real)).2
   exact exists_constructedSquareOccurrences N.recipe.squares N.recipe.normalization raw.raw_flag
     f w rawSource rawValue
-
-#print axioms exists_constructedSourceOccurrences
 
 end Hilbert16.CleanRoom.Joint

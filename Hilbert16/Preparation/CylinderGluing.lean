@@ -1,7 +1,6 @@
 import Mathlib.Data.Fintype.BigOperators
 import Hilbert16.Preparation.DefinablePartitionRefinement
 import Hilbert16.Preparation.GraphPartitions
-import Hilbert16.Preparation.Statements
 /-!
 # Combining analytic cylinder partitions over a base partition
 

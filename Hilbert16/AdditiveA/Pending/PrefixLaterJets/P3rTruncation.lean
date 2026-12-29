@@ -1,26 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.Pending.PrefixBallCauchy
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.MatchSum
-import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P3rDefs
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P3rKernel
+import Hilbert16.AdditiveA.Pending.PrefixLaterJets.MatchSum
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.P4Kernel
 import Hilbert16.AdditiveA.Pending.PrefixLaterJets.TaylorHomogeneous
-import Hilbert16.AdditiveA.Pending.PrefixWeightedScale
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
-import Hilbert16.Retest.PrefixSupport
 /-! # The profile truncation of the inner-binned formal kernels after `r` -/
 
 noncomputable section

@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.CoupledCover
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledWedgeSeams
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.Pending.StateGlueLocal
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
 /-! # The defect of the glued band functions
 
 In each closed interior the gluing preserves the germ. In an
@@ -19,7 +8,6 @@ derivative estimates of an additional packet are required.
 Source: `03-separation.tex:270–294,379–411,435–481`,
 `04-calculus.tex:34–77,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -70,8 +58,5 @@ theorem gluedDefect (σ : StateSeams T H p) (f : Fin m → ℂ → ℂ)
     rw [pathDefect_congr ((σ.glue_local s f).2.1 j hj z hit)]
     exact (norm_pathDefect_interpolation_le smooth (ha.differentiableAt (by simp))
       (hb.differentiableAt (by simp)) left right pa pb (join _ hj hit)).trans_eq (by ring)
-
-#print axioms cutoffCost
-#print axioms gluedDefect
 
 end Hilbert16.CleanRoom.Route

@@ -1,18 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.CutoffLeading
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.ProxyRemainder
 import Hilbert16.Separation.RemainderOscillation
 /-!
 The actual triangular determinations agree exactly with their real
@@ -93,78 +78,8 @@ theorem band_logarithm_eq_reference_on_real (i : ι) (sign : Bool) (j r : Fin m)
           ← P.dependent_agreement r u hpath hfree]
   exact h (m - r.val) r rfl
 
-/-- The corresponding actual raw scale has its exact positive real anchor. -/
-theorem band_scale_eq_reference_on_real (i : ι) (sign : Bool) (j r : Fin m)
-    {u : ℝ} (hu : (u : ℂ) ∈ ((A.test i).geometry.room sign j).domain) :
-    ((A.test i).geometry.determination sign j).scale r u =
-      ((A.test i).path.scale r u : ℂ) := by
-  rw [BandDetermination.scale, band_logarithm_eq_reference_on_real i sign j r hu,
-    ← Complex.ofReal_exp]
-  rfl
-
 variable {Tag : Type} {C : PacketCore Tag F n b} {E : ∀ i, PacketEvaluation C (A.test i)}
   {p : Fin m} {ell : Space m} {G : CoupledFamily A E p ell}
-
-private theorem real_mem_original_root_interior (i : ι) (sign : Bool) {u : ℝ}
-    (hu : (A.test i).geometry.commonStart < u) :
-    (u : ℂ) ∈ coupledInterior (A.test i).geometry sign C.firstBand p := by
-  have hroom : ((A.test i).geometry.room sign C.firstBand).start < u := by
-    rwa [(A.test i).geometry.common_start]
-  refine ⟨(A.test i).geometry.root_ray C.firstBand C.firstBand_zero sign u hroom, ?_, ?_⟩
-  · intro h
-    rw [C.firstBand_zero] at h
-    omega
-  · intro _
-    have hsmall := ((A.test i).geometry.room sign C.firstBand).collar_small u hroom
-    simp only [signedHeight, Complex.ofReal_im, mul_zero, Complex.ofReal_re]
-    linarith
-
-/-- The actual raw full logarithm has its exact reference value on the
-entire narrowed real ray, at every index. -/
-theorem rawLog_eq_reference_on_real (B : CoupledProxyFamily G) (i : ι) (r : Fin m)
-    {u : ℝ} (hu : (B.narrowing i).geometry.commonStart < u) :
-    B.rawLog i r u = ((A.test i).path.referenceLog r u : ℂ) := by
-  have hz := (real_mem_coupledDomain_iff (B.narrowing i).geometry true p u).mpr hu
-  have hold := (B.narrowing i).coupled_subset true hz
-  have hstart := (real_mem_coupledDomain_iff (A.test i).geometry true p u).mp hold
-  have hpiece := real_mem_original_root_interior (C := C) (p := p) i true hstart
-  have hrootp : C.firstBand ≤ p := by change C.firstBand.val ≤ p.val; rw [C.firstBand_zero]; omega
-  rw [B.raw_log_piece i true C.firstBand r u hrootp hpiece hz]
-  exact band_logarithm_eq_reference_on_real i true C.firstBand r hpiece.1
-
-/-- Every retained actual raw full scale has its exact reference anchor. -/
-theorem rawRate_eq_reference_on_real (B : CoupledProxyFamily G) (i : ι) (r : Fin m)
-    (hpr : p ≤ r) {u : ℝ} (hu : (B.narrowing i).geometry.commonStart < u) :
-    B.rawRate i r u = ((A.test i).path.scale r u : ℂ) := by
-  have hz := (real_mem_coupledDomain_iff (B.narrowing i).geometry true p u).mpr hu
-  have hold := (B.narrowing i).coupled_subset true hz
-  have hstart := (real_mem_coupledDomain_iff (A.test i).geometry true p u).mp hold
-  have hpiece := real_mem_original_root_interior (C := C) (p := p) i true hstart
-  have hrootp : C.firstBand ≤ p := by change C.firstBand.val ≤ p.val; rw [C.firstBand_zero]; omega
-  rw [B.rate_on i true r hpr hz, (G.packet i true).rate_piece C.firstBand hrootp r u hpr hpiece hold]
-  exact band_scale_eq_reference_on_real i true C.firstBand r hpiece.1
-
-/-- On the real ray, actual retained or preceding proxy logarithms have
-only their absolute proxy error; no geometric error is needed. -/
-theorem norm_proxy_logarithm_sub_reference_on_real (B : CoupledProxyFamily G)
-    (i : ι) (r : Fin m) (hindex : p ≤ r ∨ r.val + 1 = p.val)
-    {u : ℝ} (hu : (B.narrowing i).geometry.commonStart < u) :
-    ‖B.logarithm i r u - ((A.test i).path.referenceLog r u : ℂ)‖ ≤ B.error.value u := by
-  have hz := (real_mem_fullCoupledDomain_iff (B.narrowing i).geometry p u).mpr hu
-  have h := B.logarithm_approximation i r u hindex hz
-  rw [rawLog_eq_reference_on_real B i r hu, Complex.ofReal_re] at h
-  exact h
-
-/-- Actual retained proxy scales also have only absolute correction error
-at their exact real reference anchors. -/
-theorem norm_proxy_scale_sub_reference_on_real (B : CoupledProxyFamily G)
-    (i : ι) (r : Fin m) (hpr : p ≤ r)
-    {u : ℝ} (hu : (B.narrowing i).geometry.commonStart < u) :
-    ‖B.scale i r u - ((A.test i).path.scale r u : ℂ)‖ ≤ B.error.value u := by
-  have hz := (real_mem_fullCoupledDomain_iff (B.narrowing i).geometry p u).mpr hu
-  have h := B.scale_approximation i r u hpr hz
-  rw [rawRate_eq_reference_on_real B i r hpr hu, Complex.ofReal_re] at h
-  exact h
 
 /-- The real dependent identity differentiates to its actual signed
 scale-rate sum and the independently specified background derivative. -/
@@ -201,18 +116,6 @@ theorem abs_deriv_referenceBackground_le (i : ι) (r : Fin m) {u : ℝ}
   rw [href] at h
   simpa only [realJet, Function.iterate_one, hd.deriv, Complex.norm_real, Real.norm_eq_abs] using h
 
-/-- The actual signed retained scale-rate sum differs from the dependent
-real rate by at most the original common background constant. -/
-theorem abs_path_rate_sub_dependent_scale_rate_sum_le (i : ι) (r : Fin m)
-    (hr : r ∉ Set.range F.freeNode) {u : ℝ}
-    (hu : (A.test i).geometry.commonStart < u) :
-    |(A.test i).path.rate r u -
-      ∑ l, F.coefficient r l * (A.test i).path.scale l u * (A.test i).path.rate l u| ≤
-        A.commonBound := by
-  rw [path_rate_dependent_identity (A.test i).path r hr
-    ((A.test i).geometry.path_start.trans_lt hu), add_sub_cancel_left]
-  exact abs_deriv_referenceBackground_le i r hu
-
 /-- The full actual dependent-coordinate displacement is precisely its
 retained scale displacements from their real references, up to the common
 vanishing background error. No disk or real start margin is required. -/
@@ -244,16 +147,3 @@ theorem norm_proxy_dependent_displacement_sub_scale_changes_le (B : CoupledProxy
   exact norm_proxyTriangularRemainder_sub_background_le B hindex hr hz
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.realTaylor_zero_height
-#print axioms Hilbert16.Separation.band_background_eq_reference_on_real
-#print axioms Hilbert16.Separation.band_logarithm_eq_reference_on_real
-#print axioms Hilbert16.Separation.band_scale_eq_reference_on_real
-#print axioms Hilbert16.Separation.rawLog_eq_reference_on_real
-#print axioms Hilbert16.Separation.rawRate_eq_reference_on_real
-#print axioms Hilbert16.Separation.norm_proxy_logarithm_sub_reference_on_real
-#print axioms Hilbert16.Separation.norm_proxy_scale_sub_reference_on_real
-#print axioms Hilbert16.Separation.path_rate_dependent_identity
-#print axioms Hilbert16.Separation.abs_deriv_referenceBackground_le
-#print axioms Hilbert16.Separation.abs_path_rate_sub_dependent_scale_rate_sum_le
-#print axioms Hilbert16.Separation.norm_proxy_dependent_displacement_sub_scale_changes_le

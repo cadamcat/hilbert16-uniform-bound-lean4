@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.ChartClockBaseSplit
-import Hilbert16.TerminalModels.ChartClockBounds
-import Hilbert16.TerminalModels.ChartClockBoxes
-import Hilbert16.TerminalModels.ChartClockFloorBoxes
 import Hilbert16.TerminalModels.ChartClockFloorContactCover
-import Hilbert16.TerminalModels.ChartClockFloors
-import Hilbert16.TerminalModels.ContactBoxForm
-import Hilbert16.TerminalModels.RatioClockBands
+import Hilbert16.TerminalModels.ChartClockBaseSplit
 /-! # All-small cut for mixed pure-time signs
 
 One ratio cannot serve a positive power and a negative power. Each profile
@@ -276,18 +262,6 @@ theorem mixedSignSmall_profile_lt {P : ScalarIdentityPiece A} {ε η : ℝ}
       unfold chartClock chartParameters
       exact hmono
 
-/-- The all-small intersection carries the nozero box at the later tolerance.
-The original clock exponents stay in place. -/
-theorem exists_mixed_sign_small_box {P : ScalarIdentityPiece A} {ε η : ℝ}
-    (hε : 0 < ε) (hη : 0 < η) (N : TerminalBoxForm P ε)
-    (hnozero : ∃ c : ℝ, 0 < c ∧ ∀ x ∈ P.region,
-      c ≤ |N.factor.value (fun j => x (Fin.castAdd 2 j))
-        (N.profiles.value (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 1)
-        (P.coordinate x).2|) :
-    Nonempty (TerminalBoxForm (mixedSignSmallPiece N η) η) := by
-  refine ⟨terminalBoxForm_shrink_nozero (fun _ hx => hx.1) rfl rfl N
-    (fun x hx j => mixedSignSmall_profile_lt hε hη N hx j) hnozero⟩
-
 /-- A realized point is all-small, or one profile has its clock ratio in the
 contact interval of its ceiling or its floor. Source: 09-subdivision.tex:113–146. -/
 theorem mixedSign_small_or_contact_ratio {P : ScalarIdentityPiece A} {ε η : ℝ}
@@ -404,139 +378,5 @@ theorem exists_mixed_sign_profile_contact {P : ScalarIdentityPiece A} {ε η ρ 
       unfold chartParameters at hp
       unfold chartClock at hlo hhi
       exact hcov x hx hp hlo hhi
-
-/-- The original piece splits into the all-small cut and the contact bins of
-each nonsmall profile. A positive power uses the ceiling. A negative power
-uses the floor. Overlap is allowed. The bin count depends on the later
-tolerance; the new clock exponent is `1`.
-Source: 09-subdivision.tex:113–146. -/
-theorem exists_mixed_sign_small_contact_subdivision
-    {P : ScalarIdentityPiece A} {ε η ρ : ℝ}
-    (hε : 0 < ε) (hη : 0 < η) (hηε : η ≤ ε) (hρ : 0 < ρ)
-    (N : TerminalBoxForm P ε) :
-    ∃ (q : Fin N.profiles.count → ℕ) (k : ∀ j, Fin (q j) → ℝ)
-      (D : ScalarPieceSubdivision P),
-      (∀ j (i : Fin (q j)), 0 < k j i) ∧
-        ∃ e : Sum Unit (Σ j : Fin N.profiles.count, Fin (q j)) ≃ Fin D.count,
-          D.piece (e (Sum.inl ())) = mixedSignSmallPiece N η ∧
-            ∀ (j : Fin N.profiles.count) (i : Fin (q j)),
-              (0 < (N.profiles.clockPower j : ℝ) →
-                D.piece (e (Sum.inr ⟨j, i⟩)) = contactClockPiece P
-                  (scaledCeiling_definable (chartClockCeiling_definable P) (k j i)) ρ) ∧
-              ((N.profiles.clockPower j : ℝ) < 0 →
-                D.piece (e (Sum.inr ⟨j, i⟩)) = contactClockPiece P
-                  (scaledCeiling_definable (chartClockFloor_positive_definable P)
-                    (k j i)) ρ) := by
-  classical
-  choose q k hrest using fun j =>
-    exists_mixed_sign_profile_contact hε hη hηε hρ N j
-  let I := Sum Unit (Σ j : Fin N.profiles.count, Fin (q j))
-  let e := Fintype.equivFin I
-  let contactAt (j : Fin N.profiles.count) (i : Fin (q j)) : ScalarIdentityPiece A :=
-    if _ : 0 < (N.profiles.clockPower j : ℝ) then
-      contactClockPiece P
-        (scaledCeiling_definable (chartClockCeiling_definable P) (k j i)) ρ
-    else
-      contactClockPiece P
-        (scaledCeiling_definable (chartClockFloor_positive_definable P) (k j i)) ρ
-  let pick (s : I) : ScalarIdentityPiece A :=
-    match s with
-    | Sum.inl _ => mixedSignSmallPiece N η
-    | Sum.inr s => contactAt s.1 s.2
-  let Qk (t : Fin (Fintype.card I)) : ScalarIdentityPiece A := pick (e.symm t)
-  have hpieceEq (j : Fin N.profiles.count) (i : Fin (q j)) :
-      (0 < (N.profiles.clockPower j : ℝ) →
-        contactAt j i = contactClockPiece P
-          (scaledCeiling_definable (chartClockCeiling_definable P) (k j i)) ρ) ∧
-      (¬ 0 < (N.profiles.clockPower j : ℝ) →
-        contactAt j i = contactClockPiece P
-          (scaledCeiling_definable (chartClockFloor_positive_definable P) (k j i)) ρ) := by
-    constructor
-    · intro hpos
-      simp only [contactAt]
-      rw [dite_eq_left hpos]
-    · intro hnot
-      simp only [contactAt]
-      rw [dite_eq_right hnot]
-  let D : ScalarPieceSubdivision P := {
-    count := Fintype.card I
-    piece := Qk
-    subset := fun t x hx => by
-      cases hs : e.symm t with
-      | inl _ =>
-        have hx' : x ∈ (mixedSignSmallPiece N η).region := by
-          simpa [Qk, pick, hs] using hx
-        exact hx'.1
-      | inr s =>
-        have hx' : x ∈ (contactAt s.1 s.2).region := by
-          simpa [Qk, pick, hs] using hx
-        by_cases hpos : 0 < (N.profiles.clockPower s.1 : ℝ)
-        · rw [(hpieceEq s.1 s.2).1 hpos,
-            contactClockPiece_region_eq
-              (scaledCeiling_definable (chartClockCeiling_definable P) (k s.1 s.2)) ρ] at hx'
-          exact hx'.1
-        · rw [(hpieceEq s.1 s.2).2 hpos,
-            contactClockPiece_region_eq
-              (scaledCeiling_definable (chartClockFloor_positive_definable P)
-                (k s.1 s.2)) ρ] at hx'
-          exact hx'.1
-    dense := fun p z hz => by
-      let x := Fin.append p (planeCoordinates z)
-      have hxP : x ∈ P.region := hz
-      rcases mixedSign_small_or_contact_ratio N hxP with hsmall | ⟨j, hbranch⟩
-      · refine mem_iUnion.mpr ⟨e (Sum.inl ()), subset_closure ?_⟩
-        have hQ : Qk (e (Sum.inl ())) = mixedSignSmallPiece N η :=
-          congrArg pick (e.symm_apply_apply (Sum.inl ()))
-        change x ∈ (Qk (e (Sum.inl ()))).region
-        rw [hQ]
-        exact hsmall
-      · rcases hbranch with hpos | hneg
-        · obtain ⟨i, hi⟩ :=
-            ((hrest j).2 x hxP).1 hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-          refine mem_iUnion.mpr ⟨e (Sum.inr ⟨j, i⟩), subset_closure ?_⟩
-          have hQ : Qk (e (Sum.inr ⟨j, i⟩)) = contactAt j i :=
-            congrArg pick (e.symm_apply_apply (Sum.inr ⟨j, i⟩))
-          change x ∈ (Qk (e (Sum.inr ⟨j, i⟩))).region
-          rw [hQ, (hpieceEq j i).1 hpos.1]
-          exact hi
-        · obtain ⟨i, hi⟩ :=
-            ((hrest j).2 x hxP).2 hneg.1 hneg.2.1 hneg.2.2.1 hneg.2.2.2
-          refine mem_iUnion.mpr ⟨e (Sum.inr ⟨j, i⟩), subset_closure ?_⟩
-          have hQ : Qk (e (Sum.inr ⟨j, i⟩)) = contactAt j i :=
-            congrArg pick (e.symm_apply_apply (Sum.inr ⟨j, i⟩))
-          change x ∈ (Qk (e (Sum.inr ⟨j, i⟩))).region
-          rw [hQ, (hpieceEq j i).2 (lt_asymm hneg.1)]
-          exact hi }
-  refine ⟨q, k, D, fun j i => (hrest j).1 i, e, ?_, ?_⟩
-  · exact congrArg pick (e.symm_apply_apply (Sum.inl ()))
-  · intro j i
-    constructor
-    · intro hpos
-      have hQ : D.piece (e (Sum.inr ⟨j, i⟩)) = contactAt j i :=
-        congrArg pick (e.symm_apply_apply (Sum.inr ⟨j, i⟩))
-      rw [hQ]
-      exact (hpieceEq j i).1 hpos
-    · intro hneg
-      have hQ : D.piece (e (Sum.inr ⟨j, i⟩)) = contactAt j i :=
-        congrArg pick (e.symm_apply_apply (Sum.inr ⟨j, i⟩))
-      rw [hQ]
-      exact (hpieceEq j i).2 (lt_asymm hneg)
-
-#print axioms terminalBox_profile_clock_sign
-#print axioms mixedProfileSmallRegion_positive
-#print axioms mixedProfileSmallRegion_negative
-#print axioms mixedProfileSmallRegion_definable
-#print axioms mixedProfileSmallRegion_fiber_open
-#print axioms mixedSignSmallRegion_definable
-#print axioms mixedSignSmallRegion_fiber_open
-#print axioms mixedSignSmallPiece
-#print axioms terminalBox_profile_clock_small
-#print axioms terminalBox_one_profile_zero_on_unbounded
-#print axioms terminalBox_one_profile_zero_on_zero_floor
-#print axioms mixedSignSmall_profile_lt
-#print axioms exists_mixed_sign_small_box
-#print axioms mixedSign_small_or_contact_ratio
-#print axioms exists_mixed_sign_profile_contact
-#print axioms exists_mixed_sign_small_contact_subdivision
 
 end Hilbert16.TerminalModels

@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ResponseRateWindow
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The estimates on a subfamily with a higher side weight
 
 The numerical lower bound on the side weight can be increased
@@ -17,7 +7,6 @@ once the working backstep is known. A test satisfying the new
 bound keeps its paths, domains, cuts and all source measures.
 Source: `03-separation.tex:91–147,174–205`, `04-calculus.tex:46–77,795–869`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.SideRestriction
@@ -171,8 +160,5 @@ theorem forward {seed : ∀ i, PacketFlagEvaluation C (A.test i)}
   obtain ⟨K, cut, nonnegative, far, estimate⟩ := loss ε positive
   have old : ∀ i, w ≤ (O.family.test i).geometry.sideWeight := by rw [same]; exact paid
   exact ⟨K, cut, nonnegative, far, losses old estimate⟩
-
-#print axioms response
-#print axioms forward
 
 end Hilbert16.CleanRoom.JointGrowth.SideRestriction

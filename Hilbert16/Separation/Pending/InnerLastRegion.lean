@@ -1,5 +1,4 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
 /-!
 On the nonnegative side of one lateral sign, a point of the coupled domain at a
 nonroot index lies below the good contour of the preceding band, in the upper

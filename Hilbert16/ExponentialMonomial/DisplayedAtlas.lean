@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedTail
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.LateralMonomial
-import Hilbert16.Retest.FormalArray
 /-!
 # Atlas of the displayed exponential monomial
 
@@ -89,8 +77,5 @@ theorem displayedAtlas_root {Tag : Type} (F : FlagSignature m k) (C : PacketCore
     (displayedAtlas F C γ scaleCoeff scaleRep).raw sign (PacketLabel.root m) =
       symmetricMonomial C γ :=
   displayedRaw_of_root F C γ scaleCoeff scaleRep sign (PacketLabel.root m) rfl
-
-#print axioms displayedAtlas
-#print axioms displayedAtlas_root
 
 end Hilbert16.ExponentialMonomial

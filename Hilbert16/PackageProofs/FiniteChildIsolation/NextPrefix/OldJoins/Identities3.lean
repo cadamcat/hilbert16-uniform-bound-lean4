@@ -1,13 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.OldJoins.Identities1
 import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.OldJoins.Identities2
 /-!
 # Retained join identities and bounds
@@ -81,26 +71,6 @@ theorem determination_scale_eq_of_same_path {R R' : PacketRequest m n k b}
   rw [← E.logarithm_identity sign j l z hzT, hjet,
     E'.logarithm_identity sign j l z hzU]
 
-theorem norm_prod_sub_prod_le (a b c d : ℂ) :
-    ‖a * c - b * d‖ ≤ ‖a - b‖ * ‖c‖ + ‖b‖ * ‖c - d‖ := by
-  have heq : a * c - b * d = (a - b) * c + b * (c - d) := by ring
-  rw [heq]
-  refine (norm_add_le _ _).trans ?_
-  rw [norm_mul, norm_mul]
-
-theorem determination_scale_re_nonneg {P_path : FreePath F}
-    (geom : AngularGeometry P_path) (sign : Bool) (j l : Fin m) (hle : j ≤ l)
-    {z : ℂ} (hz : z ∈ (geom.room sign j).domain) :
-    0 ≤ ((geom.determination sign j).scale l z).re := by
-  have hstart : (geom.room sign j).start < z.re := hz.1
-  have href : 1 < P_path.referenceLog l z.re :=
-    geom.reference_positive sign j l z.re hstart
-  have hden : 0 < (1 + P_path.referenceLog l z.re) ^ geom.bufferPower := by positivity
-  have hlow : 0 < P_path.scale l z.re /
-      (1 + P_path.referenceLog l z.re) ^ geom.bufferPower :=
-    div_pos (Real.exp_pos _) hden
-  exact le_of_lt (lt_of_lt_of_le hlow (geom.retained_buffer sign j l z hle hz))
-
 theorem coupled_formula_succ_level_jet {R : PacketRequest m n k b}
     {T : PacketTest F n b R} (E : PacketEvaluation C T) (sign : Bool) (j p : Fin m)
     (hp : p.val + 1 < m) (ell : Space m) (a : ℝ) (hjp : j ≤ p)
@@ -120,6 +90,5 @@ theorem coupled_formula_succ_level_jet {R : PacketRequest m n k b}
   have hsplit := sum_level_succ_split sign j p hp ell a
     (Fin.le_iff_val_le_val.mp hjp) T.geometry z
   rw [hnil, hpref, hsplit, Complex.exp_add, ← mul_assoc]
-
 
 end Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.OldJoins

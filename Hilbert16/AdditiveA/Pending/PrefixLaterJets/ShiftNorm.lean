@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # Norms of shift monomials -/
 
 noncomputable section

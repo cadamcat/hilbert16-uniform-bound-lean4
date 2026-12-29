@@ -1,25 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.CleanRoom.Calculus.FiniteListLaw
 import Hilbert16.CleanRoom.Calculus.PrunedMembers
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.CleanRoom.Tools.JointLawLaterDomainSlack
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.FormalArray
 /-! # The finite demands of one member of a list
 
 A finite request consists of numerical controls with an ordinary room, and of finite demands. The members of a list have
@@ -28,7 +13,6 @@ joins. An ordinary room fits new demands independently of the controls. Demands 
 the children of their transitions.
 Source: `03-separation.tex:91–112,132–147,1107–1115,1211–1254`; `04-calculus.tex:34–77,95–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -326,10 +310,6 @@ structure ClosedDemands (K : PacketCore Tag F n b) (R : PacketRequest m n k b) :
   uses : ∀ u ∈ (fittedSourcePlan K R 1 one_pos).working.domainUses, u ∈ R.domainUses
   labels : (fittedSourcePlan K R 1 one_pos).working.labels ⊆ R.labels
 
-/-- The plan of closed demands adds nothing to them. -/
-theorem ClosedDemands.demands (h : ClosedDemands K R) : DemandsIn (fittedSourcePlan K R 1 one_pos).working R :=
-  ⟨h.labels, subset_rfl, h.uses, fun _ h => h, subset_rfl, fun _ h => h⟩
-
 /-- Demands are closed when they contain the fixed zeros of the scalar, the children of their transitions and the band
 uses of their labels, and announce the zero prefixes and the parents of their transitions.
 Source: `03-separation.tex:91–98,132–147`; `04-calculus.tex:46–57,141–158`. -/
@@ -403,18 +383,6 @@ structure CutsClosed (c : WorkingCuts K W) (R : PacketRequest m n k b) : Prop wh
     ({ sign := sign, label := PacketLabel.child j 0 a, backgroundNode := some l, owner := j,
        region := .fringe } : PacketDomainUse m) ∈ R.domainUses
 
-/-- Closed demands contain the uses of every truncation. -/
-theorem ClosedDemands.cutsClosed (closed : ClosedDemands K R) (c : WorkingCuts K W) : CutsClosed c R where
-  main t ht used a ha := by
-    refine closed.uses _ ((fittedSourcePlan K R 1 one_pos).child_use t used a ?_)
-    exact ((sourcePrefixTruncation K.tree t.sign t.band t.prefixValues t.budget).exact_terms a).mpr
-      ⟨(((c.truncation t ht).exact_terms a).mp ha).1, c.truncation_terms t ht a ha⟩
-  background l sign j t ht matchAt used a ha := by
-    refine closed.uses _ ((fittedSourcePlan K R 1 one_pos).background_child_use l sign j t used matchAt a ?_)
-    exact ((sourcePrefixTruncation (K.backgroundAtlas l).tree sign j 0 t.budget).exact_terms a).mpr
-      ⟨(((c.backgroundTruncation l sign j t ht matchAt).exact_terms a).mp ha).1,
-        c.backgroundTruncation_terms l sign j t ht matchAt a ha⟩
-
 /-- Demands with all uses of the given request are closed for its truncations. -/
 theorem cutsClosed_of_uses (c : WorkingCuts K W) (uses : ∀ u ∈ W.domainUses, u ∈ R.domainUses) : CutsClosed c R where
   main t ht _ a ha := uses _ (c.child_use t ht a ha)
@@ -441,13 +409,5 @@ def ClosedDemands.cuts (closed : ClosedDemands K R) : WorkingCuts K (O.withItems
     (((sourcePrefixTruncation (K.backgroundAtlas l).tree sign j 0 t.budget).exact_terms a).mp ha).2
   background_child_use l sign j t ht matchAt a ha :=
     closed.uses _ ((fittedSourcePlan K R 1 one_pos).background_child_use l sign j t ht matchAt a ha)
-
-#print axioms refines_iff
-#print axioms later_withItems
-#print axioms FitsAll.union
-#print axioms exists_fittingRoom
-#print axioms closedDemands_plan
-#print axioms closeDemands_closed
-#print axioms ClosedDemands.cutsClosed
 
 end Hilbert16.CleanRoom.JointGrowth

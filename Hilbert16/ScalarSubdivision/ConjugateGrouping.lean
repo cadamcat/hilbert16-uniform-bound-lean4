@@ -66,7 +66,4 @@ theorem conjugate_multiset_product_real (s : Multiset ℂ)
   change -((s.map f).prod).im = ((s.map f).prod).im at him
   linarith
 
-#print axioms conjugate_multiset_product_grouping
-#print axioms conjugate_multiset_product_real
-
 end Hilbert16.ScalarSubdivision

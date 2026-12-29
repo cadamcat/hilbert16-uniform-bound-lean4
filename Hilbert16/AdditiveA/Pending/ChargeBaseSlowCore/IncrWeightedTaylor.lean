@@ -1,24 +1,8 @@
-import Hilbert16.AdditiveA.ChargeCoreFraction
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrComparison
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.AnchorTaylor
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrAnalytic
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrComparison
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrDefs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrJetDefs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.IncrTail
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerPointMem
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveACommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveASlowCoefficientLibrary
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The profile Taylor expansion of the slow increment uniformly in the anchor -/
 
 noncomputable section

@@ -1,30 +1,15 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRuleReply
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawOperationAdmission
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLiteralReference
 /-! # The analytic reply on the literal restriction of an earlier family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -107,8 +92,5 @@ theorem analyticReplyAt_of_longerFamily (isContext : (Y c₀).core = C)
       fun i t ht => carried.references i t ((before i).trans_lt ht),
       carried.taylor.map (weakenTaylor fit rfl)⟩
     (AnalyticLiteralReference.ofRestriction reference fit angular carried.tuned) side marks backgrounds positive E
-
-#print axioms analyticReplyAt_of_literalReference
-#print axioms analyticReplyAt_of_longerFamily
 
 end Hilbert16.CleanRoom.PositiveAnalytic

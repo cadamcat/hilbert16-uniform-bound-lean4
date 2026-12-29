@@ -1,23 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Buffered
-import Hilbert16.FlagContours.Compat
-import Hilbert16.FlagContours.Contour
-import Hilbert16.FlagContours.Geometry
-import Hilbert16.FlagContours.Nesting
-import Hilbert16.FlagContours.Regime
-import Hilbert16.FlagContours.Room
-import Hilbert16.FlagContours.RoomEst
-import Hilbert16.FlagContours.Slice
 import Hilbert16.FlagContours.Uniform
-import Hilbert16.FlagContours.UniformError
-import Hilbert16.FlagContours.UniformRegime
-import Hilbert16.FlagContours.UniformRows
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealInduction
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
 /-!
 # Uniform contours of the seed paths
 

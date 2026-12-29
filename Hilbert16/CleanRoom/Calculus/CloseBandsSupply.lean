@@ -1,12 +1,6 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
-import Hilbert16.CleanRoom.Calculus.NestedContours
 import Hilbert16.CleanRoom.Calculus.RegularNesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
 /-! # Close bands over the nested geometries of a regular determination
 
 The nested geometries of a regular determination fix the bands on which given determinations are compared with it:
@@ -17,7 +11,6 @@ path in that band. Given determinations which are close to the regular one on th
 their band on, are close bands in the sense of the column estimates.
 Source: `02-flags.tex:352–407,581–697,729–774`; `03-separation.tex:114–147,276–277`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -246,9 +239,5 @@ theorem closeBands_of_nested {c : ContourSettings m} {D₀ : BandDetermination P
       rw [show (atHeight sign u ((G₂.room sign p).good u)).re = u by simp [atHeight]] at h
       refine h.trans (le_of_eq ?_)
       ring }⟩
-
-#print axioms collarSlack_le
-#print axioms upperSlack_le_side
-#print axioms closeBands_of_nested
 
 end Hilbert16.CleanRoom

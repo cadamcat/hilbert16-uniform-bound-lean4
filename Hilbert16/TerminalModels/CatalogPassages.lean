@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricLetter
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.BoundaryPassages.Cutting
 import Hilbert16.BoundaryPassages.PassageGeometry
 import Hilbert16.BoundaryPassages.Templates
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
+import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
 /-! # Closed passages with finite terminal letter choices -/
 
 noncomputable section
@@ -145,8 +134,5 @@ theorem boundary_free_catalog_passage {d a : ℕ} {A : PolynomialFieldFamily d a
   obtain ⟨j, hj⟩ := (pieces i).complete V curve start finish
     { degree := hV, solution := hcurve, ordered := horder, admissible := hmaps }
   exact ⟨.inl ⟨i, j, forward⟩, ⟨hmaps, hsign⟩, hj⟩
-
-#print axioms exists_catalog_passage_subdivision
-#print axioms boundary_free_catalog_passage
 
 end Hilbert16.TerminalModels

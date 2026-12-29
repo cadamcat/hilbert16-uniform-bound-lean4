@@ -1,40 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
 import Hilbert16.CleanRoom.Calculus.CanonicalNativeChartTest
-import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.ClockMixedWeights
-import Hilbert16.CleanRoom.Calculus.ComparisonStripBackgrounds
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.InitialSlowBackgrounds
-import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.RealNeighbourhoods
-import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.CleanRoom.Calculus.WideBranchRays
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.CleanRoom.Calculus.InitialSlowBackgrounds
 /-! # Real background bounds on anchor-window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -105,8 +78,6 @@ theorem RootFrame.windowBackgrounds_inOneRoom {C : RealFlagCoordinates F n b} {K
     exact germ.iteratedDeriv_eq a
   rw [← move, turn, Complex.norm_real] at jet
   exact jet.trans bound
-
-#print axioms RootFrame.windowBackgrounds_inOneRoom
 
 end Initial
 
@@ -269,9 +240,6 @@ theorem windowBackgrounds_of_branch (S : CoreSquare P) (points : S.PointReads)
     ⟨in₁, mem_ball_self radius, ordinary.2.1⟩, fun x hx => ordinary.2.2 x hx.2.2⟩
   exact ⟨near, nearRoom, windowBackground_at S room B Z source freeInside backgrounds J old
     compact₂ fit₂ strips radius ρFit branch nearRoom inter_subset_left fun _ hx => hx.2.1⟩
-
-#print axioms windowBackground_at
-#print axioms windowBackgrounds_of_branch
 
 end CoreSquare
 end Hilbert16.CleanRoom

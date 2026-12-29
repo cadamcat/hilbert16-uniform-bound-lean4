@@ -1,32 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
+import Hilbert16.ChartRoomContinuation.MixedBoundsFromRuns
 import Hilbert16.ChartRoomContinuation.AuxiliaryChartTestFamily
 import Hilbert16.ChartRoomContinuation.ChartFramePreparedEvaluation
-import Hilbert16.ChartRoomContinuation.InterpolantContext
-import Hilbert16.ChartRoomContinuation.MixedBoundsFromRuns
 import Hilbert16.ChartRoomContinuation.ResponseGrowth
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.Context
 /-! # The input request's response on a selected chart path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -152,9 +130,5 @@ theorem chartFramePacket_exists_retained_response
     lift := by rwa [path] at lift
     contours := contours
     determination := determinations }⟩
-
-#print axioms chartFramePacket_exists_selected_context
-#print axioms chartFramePacket_exists_retained_response
-#print axioms RetainedChartResponse.growth
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

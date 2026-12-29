@@ -1,21 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.FormalArray
 /-! # The background room law along a history projection
 
 A transported production which keeps the requests of its source histories and the background
 atlas keeps the background room law of the certified families.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–53,141–158.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -69,8 +58,5 @@ theorem UniformForwardAnchorProduction.transport_certifiedBackground_later
   rw [atlas]
   apply U.certified_background_later O S₀ old Q later held (fits _ _ fit) l sign α last
   simpa only [NewBackgroundLabel, atlas] using added
-
-#print axioms UniformForwardAnchorProduction.transport_certifiedBackground
-#print axioms UniformForwardAnchorProduction.transport_certifiedBackground_later
 
 end Hilbert16.Blueprint

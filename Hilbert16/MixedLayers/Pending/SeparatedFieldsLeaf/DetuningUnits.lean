@@ -1,39 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.ComparableFlagFacts
-import Hilbert16.MixedLayers.Pending.MixedChartPieces
-import Hilbert16.MixedLayers.Pending.MixedLeafBridge
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ClockSlots
 import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.ClockUnits
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.LinearClock
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.Regime
-import Hilbert16.MixedLayers.Pending.SeparatedFieldsLeaf.Theta
-import Hilbert16.MixedLayers.Pending.SeparatedRecipeSummable
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedFlag
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagEvaluation
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagEvaluationMul
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 noncomputable section
 
 namespace Hilbert16.MixedLayers.SeparatedFieldsLeaf
@@ -47,8 +12,6 @@ private abbrev formal_sub := @(existing% Hilbert16.MixedLayers.sep_formalClock_s
 private abbrev flag_mul := @(existing% Hilbert16.MixedLayers.mlb_flagConstant_mul from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
 private abbrev clock_at := @(existing% Hilbert16.MixedLayers.mlb_analyticAt_clockOrdinaryPart from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
 private abbrev flag_congr := @(existing% Hilbert16.MixedLayers.mlb_flagConstant_congr from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
-private abbrev eval_scale := @(existing% Hilbert16.MixedLayers.mlb_flagEval_scale from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
-private abbrev sa_coord := @(existing% Hilbert16.MixedLayers.mlb_sa_coord from Hilbert16.MixedLayers.Pending.MixedLeafBridge)
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
   {S : MixedSpec} {a : ℕ} {K : ScalarKernel a} {C : MixedCertificate K S}
@@ -155,35 +118,5 @@ theorem clockH_unit (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν : 0 
     (by rw [detuning_leading X]; exact X.detuning_coeff) (detuning_before X) hInv hRat
   rw [hunit] at hlin
   exact ⟨hlin.1, hlin.2.trans (formal_detuning_linear X).symm⟩
-
-theorem inverseH_eval (X : MixedSeparatedChart G c₀ word A) (ν : ℝ) (hν : 0 ≤ ν) :
-    (X.baseRooms.presentation ν hν).flagEvaluation
-      (fun y => y.1 ⟨X.baseRooms.size ν + 1 + m, by dsimp only [MixedSepChargeRooms.presentation]; omega⟩ *
-        (1 + mixedSepThetaH X.baseData c₀ (X.baseRooms.size ν) y)⁻¹) =
-      Ring.inverse (formalDetuning A c₀) := by
-  let P := X.baseRooms.presentation ν hν
-  have hθ := thetaH_pair X ν hν
-  have he : formalDetuning A c₀ * P.flagEvaluation
-      (fun y => y.1 ⟨X.baseRooms.size ν + 1 + m, by dsimp [P, MixedSepChargeRooms.presentation]; omega⟩ *
-        (1 + mixedSepThetaH X.baseData c₀ (X.baseRooms.size ν) y)⁻¹) = 1 := by
-    rw [← (clockH_unit X ν hν).2,
-      eval_scale P (mixedDetuningLeadCoeff A c₀ : ℂ) hθ.1,
-      P.flagEvaluation_mul (sa_coord P _) hθ.2.1]
-    calc
-      _ = (formalScale D (mixedDetuningNode A c₀) * P.flagEvaluation
-          (fun y => y.1 ⟨X.baseRooms.size ν + 1 + m, by dsimp [P, MixedSepChargeRooms.presentation]; omega⟩) *
-          flagConstant m (fun _ => (mixedDetuningLeadCoeff A c₀ : ℂ))) *
-        (P.flagEvaluation (fun y => 1 + mixedSepThetaH X.baseData c₀ (X.baseRooms.size ν) y) *
-          P.flagEvaluation (fun y => (1 + mixedSepThetaH X.baseData c₀ (X.baseRooms.size ν) y)⁻¹)) := by ring
-      _ = 1 := by
-        rw [slot_inverseH X ν hν, formal_h₀ _ _ X.detuning_coeff, hθ.2.2, one_mul]
-  have hu := IsUnit.of_mul_eq_one _ he
-  calc
-    _ = Ring.inverse (formalDetuning A c₀) *
-      (formalDetuning A c₀ * P.flagEvaluation
-        (fun y => y.1 ⟨X.baseRooms.size ν + 1 + m, by dsimp [P, MixedSepChargeRooms.presentation]; omega⟩ *
-          (1 + mixedSepThetaH X.baseData c₀ (X.baseRooms.size ν) y)⁻¹)) := by
-      rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
-    _ = _ := by rw [he, mul_one]
 
 end Hilbert16.MixedLayers.SeparatedFieldsLeaf

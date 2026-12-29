@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Analytic.Order
-import Mathlib.Topology.Algebra.Module.Equiv
 import Hilbert16.Preparation.LinearCoordinates
-import Hilbert16.Preparation.RegularDirection
-import Hilbert16.Preparation.Statements
 /-!
 # Regularity in the last coordinate
 

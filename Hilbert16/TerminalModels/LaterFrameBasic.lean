@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableComposition
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
+import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
 /-! # One analytic frame for every later tolerance on one piece
 
 A piece has a later frame when one finite analytic frame is fixed first,
@@ -85,14 +76,6 @@ def DefinableFramedPieceForm (Q : ScalarIdentityPiece A) (F : TerminalAnalyticFr
       Preparation.GloballySubanalyticOn Q.region
         (fun x => N.amplitude (fun i => x (Fin.castAdd 2 i))))
 
-theorem DefinableFramedPieceForm.toFramedPieceForm {Q : ScalarIdentityPiece A}
-    {F : TerminalAnalyticFrame} {η : ℝ} (h : DefinableFramedPieceForm Q F η) :
-    FramedPieceForm Q F η := by
-  rcases h with hzero | ⟨N, hN, hatlas, -⟩ | ⟨N, hN, hatlas, hamp⟩
-  · exact Or.inl hzero
-  · exact Or.inr (Or.inl ⟨N, hN, hatlas⟩)
-  · exact Or.inr (Or.inr ⟨N, hN, hatlas, hamp⟩)
-
 /-- One frame is fixed before every tolerance `η ≤ ε`; each such tolerance
 then admits a finite framed subdivision of the piece whose selected forms
 have globally subanalytic amplitudes.
@@ -100,13 +83,6 @@ Source: 09-subdivision.tex:50–67,115–145,365–401. -/
 def HasDefinableLaterFrame (P : ScalarIdentityPiece A) (ε : ℝ) : Prop :=
   ∃ F : TerminalAnalyticFrame, ∀ η : ℝ, 0 < η → η ≤ ε →
     ∃ D : ScalarPieceSubdivision P, ∀ k, DefinableFramedPieceForm (D.piece k) F η
-
-theorem HasDefinableLaterFrame.toHasLaterFrame {P : ScalarIdentityPiece A} {ε : ℝ}
-    (h : HasDefinableLaterFrame P ε) : HasLaterFrame P ε := by
-  obtain ⟨F, hF⟩ := h
-  refine ⟨F, fun η hη hηε => ?_⟩
-  obtain ⟨D, hD⟩ := hF η hη hηε
-  exact ⟨D, fun k => (hD k).toFramedPieceForm⟩
 
 /-- The frame with empty exponent lists and unit constants. -/
 def unitFrame : TerminalAnalyticFrame where
@@ -131,15 +107,6 @@ theorem zero_piece_later_frame {P : ScalarIdentityPiece A} (ε : ℝ)
       P.scalar (fun i => x (Fin.castAdd 2 i)) (P.coordinate x) = 0)
     (hatlas : P.HasLiteralStateAtlas) :
     HasLaterFrame P ε :=
-  ⟨unitFrame, fun _ _ _ => ⟨identityPieceSubdivision P, fun _ => Or.inl ⟨hzero, hatlas⟩⟩⟩
-
-/-- A constant-state piece keeps its zero alternative for every tolerance;
-it selects no box or annulus. Source: 09-subdivision.tex:749–757. -/
-theorem zero_piece_definable_later_frame {P : ScalarIdentityPiece A} (ε : ℝ)
-    (hzero : ∀ x ∈ P.region,
-      P.scalar (fun i => x (Fin.castAdd 2 i)) (P.coordinate x) = 0)
-    (hatlas : P.HasLiteralStateAtlas) :
-    HasDefinableLaterFrame P ε :=
   ⟨unitFrame, fun _ _ _ => ⟨identityPieceSubdivision P, fun _ => Or.inl ⟨hzero, hatlas⟩⟩⟩
 
 /-- An empty piece is vacuously constant-state with an empty literal state atlas. -/

@@ -47,8 +47,4 @@ theorem RegularPolynomialFactorizations.poleMultiset_conjugate {n : ℕ}
   rw [← F.poleMultiset_roots j p hp]
   exact realPolynomial_roots_conjugate _
 
-#print axioms realPolynomial_roots_conjugate
-#print axioms RegularPolynomialFactorizations.poleMultiset_roots
-#print axioms RegularPolynomialFactorizations.poleMultiset_conjugate
-
 end Hilbert16.ScalarSubdivision

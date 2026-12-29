@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Complex.RealDeriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.CutoffFringe
 /-!
 Signed phases on vertical band slices and cosine lower bounds below
@@ -180,10 +179,3 @@ theorem cosine_ge_good_of_below (geometry : AngularGeometry P) {sign : Bool}
   cases sign <;> simpa [signedPhase, lateralSign, v, atHeight_signedHeight, hgoodcos] using hcos
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.signedHeight_positive_of_nonroot
-#print axioms Hilbert16.Separation.hasDerivAt_signedPhase
-#print axioms Hilbert16.Separation.signedPhase_strictMonoOn
-#print axioms Hilbert16.Separation.signedPhase_nonnegative
-#print axioms Hilbert16.Separation.signedPhase_le_owning
-#print axioms Hilbert16.Separation.cosine_ge_good_of_below

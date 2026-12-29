@@ -1,26 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.InnerFinal
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledPieceGrowth
-import Hilbert16.Separation.Pending.CoupledValueNearBand
-import Hilbert16.Separation.Pending.InnerGoodBandPiece
-import Hilbert16.Separation.Pending.InnerGoodProxyDomain
-import Hilbert16.Separation.Pending.InnerPriorFirst
-import Hilbert16.Separation.Pending.InnerPriorNext
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.UniformFamilies
 /-! # The initial and successive growth bounds with clock allowances
 
 The estimates at each level carry both their horizontal widths and
@@ -728,8 +706,5 @@ theorem innerPriorGrowth_within_next_clockWithin (G : CoupledFamily A E p ell)
     have hsafeCol' : SafeColumn (E i) G.bounds.threshold G.bounds.constant z.re :=
       hzre.symm ▸ hsafeCol
     exact (hclaims i z hz hzstart (by rw [hzre]; exact hur)).2 hsafeCol'
-
-#print axioms innerPriorGrowth_within_first_clockWithin
-#print axioms innerPriorGrowth_within_next_clockWithin
 
 end Hilbert16.CleanRoom

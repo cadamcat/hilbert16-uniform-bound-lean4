@@ -1,7 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.RealPaths
 /-!
 # Variations from their first controlled member on

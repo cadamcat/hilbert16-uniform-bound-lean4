@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.ColumnPoints
 import Hilbert16.OwningSymbols.Tails
 /-!
@@ -163,17 +151,5 @@ def TailBoundsOn.restrictData {S S' : PacketRequest m n k b} {V : PacketAtlas Ta
     transitionThreshold_expressions := TB.transitionThreshold_expressions
     transitionConstant := TB.transitionConstant
     transition := fun t hmem => (TB.transition t (ht t hmem)).restrict hl hu hb hd
-
-/-- Forgetting the chosen transitions gives existence on the smaller request.
-Source: 03-separation.tex:91–147 and 04-calculus.tex:101–127,356–402. -/
-theorem TailBoundsOn.restrict {S S' : PacketRequest m n k b} {V : PacketAtlas Tag F n b}
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {B : DifferentiatedPacketBounds A E} {L : ∀ i, TailEvalOn S V (E i)}
-    (hl : S'.labels ⊆ S.labels) (hu : ∀ u ∈ S'.domainUses, u ∈ S.domainUses)
-    (hb : S'.backstep ≤ S.backstep) (hd : S'.derivatives ⊆ S.derivatives) (ht : ∀ t ∈ S'.transitions, t ∈ S.transitions)
-    (TB : TailBoundsOn S V A E B L) :
-    Nonempty (TailBoundsOn S' V A E B (fun i => (L i).restrict hl hu hb)) := by
-  exact ⟨TB.restrictData hl hu hb hd ht⟩
 
 end Hilbert16.OwningSymbols

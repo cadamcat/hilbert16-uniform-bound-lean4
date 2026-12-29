@@ -1,14 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.FloorEligibility
 import Hilbert16.CleanRoom.Tools.PrimitiveSequenceRebase
 /-! Rebase the numerical flag on the earlier retained scales while
 keeping the exogenous reference values. Source: `02-flags.tex:120–158,192–259`,
 `04-calculus.tex:1121–1135`, `05-elimination.tex:593–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -96,8 +91,6 @@ theorem rebase_scales (S : FlagSaturation O) (free : Fin k ↪o Fin S.freeCount)
   · intro a j fresh
     rw [bgRead]
     exact dite_eq_right fresh
-
-#print axioms rebase_scales
 
 end FloorPlan
 

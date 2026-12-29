@@ -1,42 +1,11 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Blueprint.Terminal.LetterSystems
+import Hilbert16.Blueprint.Subdivision.LiteralCharts
 import Hilbert16.BoxKernels.AdditiveKernel.Layout
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
 import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Pending.LetterSystem
-import Hilbert16.BoxKernels.SimpleNonzero.Additive.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Form
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Center
 import Hilbert16.BoxKernels.SimpleNonzero.Stable.Letter
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Raw
-import Hilbert16.BoxKernels.SimpleNonzero.Stable.Spec
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.BoxKernels.SimpleZero.MixTerminal
-import Hilbert16.BoxKernels.SimpleZero.Ops
-import Hilbert16.BoxKernels.StableRoom.Kernel
 import Hilbert16.BoxKernels.StableRoom.Pending.WorkingRoom
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
-import Hilbert16.BoxKernels.Ties.TieGraph
-import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.MatchingSystems.TerminalCalculus
-import Hilbert16.TerminalAnnuli.ArgsBundle
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LitSystem
-import Hilbert16.TerminalAnnuli.LogLetter
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.StableCoordinates
-import Hilbert16.TerminalModels.StableKernel
 noncomputable section
 
 namespace Hilbert16.BoxKernels
@@ -1299,18 +1268,6 @@ private def stInput : TGInput L0 i j (boxTie L0 i j true) 0 (StDim N + 1 + 1)
   }
 
 end NzStData
-
-/-- The concrete expression data retain the original stable primitive, its
-selected library and its independent argument slots before the system is
-packaged existentially.
-Source: 10-terminal.tex:331–349; 11-counting.tex:315–434. -/
-def NzStData.expressionData {Fm : SimpleNonzeroForm N} {hlam : N.clockPower ≠ 0}
-    (G : NzStData Fm hlam) (L0 : Hilbert16.Blueprint.LiteralChartPresentation P)
-    (i j : Fin L0.count)
-    (lib : RetestablePrimitiveLibrary (.stable (nzStableSpec Fm hlam G.rev G.C)
-      G.M.certificate)) : LetterExprData (G.presentation L0 i j) :=
-  tgData L0 i j (boxTie L0 i j true) 0 (StDim N + 1 + 1)
-    (lpι L0 N.profiles.count N.factor.ordinaryCount) (NzStData.stInput G L0 i j lib)
 
 /- The expressions of the damped additive letter for the endpoint actions, the
 invariant `γ`, the outer value `Q`, the ratio `δ` and the anchored amplitudes,

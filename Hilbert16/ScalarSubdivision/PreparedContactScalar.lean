@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactArgumentMap
-import Hilbert16.ScalarSubdivision.ContactBins
-import Hilbert16.ScalarSubdivision.ContactComplexPowers
-import Hilbert16.ScalarSubdivision.ContactRationalField
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
 import Hilbert16.ScalarSubdivision.PreparedContactInput
-import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.ContactRationalField
 /-! # Exact rational scalar prefactors in the contact clock -/
 
 noncomputable section
@@ -83,8 +64,5 @@ theorem PreparedPoleBand.contact_rational_field_identity (E : PreparedPoleBand f
       push_cast
       ring
     _ = _ := by rw [hclock]; push_cast; ring
-
-#print axioms PreparedPoleBand.contactRationalPrefactor_value
-#print axioms PreparedPoleBand.contact_rational_field_identity
 
 end Hilbert16.ScalarSubdivision

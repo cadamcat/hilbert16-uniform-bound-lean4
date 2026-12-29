@@ -1,18 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.AnnulusCellBin
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusFramed
 import Hilbert16.TerminalModels.AnnulusGrid
 /-! # Bounded cells of a monomial annulus
 
@@ -129,7 +116,5 @@ theorem annulus_cell_framed {P : ScalarIdentityPiece A} {ε : ℝ} (hε : 0 < ε
       exact lt_of_lt_of_le ht2 (mul_le_mul_of_nonneg_left hρ2 hc.le)
     · have hc : 0 < zc ij.2 (fun i => x (Fin.castAdd 2 i)) := mul_pos (abs_pos.mpr hz0.ne') hpm
       exact lt_of_lt_of_le hz2 (mul_le_mul_of_nonneg_left hρ2 hc.le)
-
-#print axioms annulus_cell_framed
 
 end Hilbert16.TerminalModels

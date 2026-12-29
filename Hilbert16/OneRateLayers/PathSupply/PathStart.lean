@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.Context
 /-!
@@ -60,13 +54,6 @@ def PathEstimates.withStart {D : Bool → Fin m → BandDetermination P} {N : �
 section Chart
 
 variable {a n : ℕ} {b : Space n} {C : RealFlagCoordinates F n b}
-
-/-- The chart determination of the restricted path is the restricted chart
-determination. -/
-theorem chartDetermination_withStart (E : FlagChartExtension C) (f : ℂ → ComplexSpace n)
-    (U : Set ℂ) (hU : IsOpen U) (hf : AnalyticOnNhd ℂ f U) :
-    chartDetermination E (FreePath.withStart P s hs hsa) f U hU hf =
-      BandDetermination.withStart (chartDetermination E P f U hU hf) hs hsa := rfl
 
 /-- A retained chart path stays retained when its start is moved. -/
 def ChartPathContext.withStart {E : FlagChartExtension C} {f : ℂ → ComplexSpace n}

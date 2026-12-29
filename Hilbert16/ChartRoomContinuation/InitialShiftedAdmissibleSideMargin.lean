@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.Trig
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 import Hilbert16.PackageProofs.RetainedContours.Construction.Room
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Side
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
+import Hilbert16.FlagContours.Trig
 /-! # A polynomial margin on the eventual angular range -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -136,7 +127,5 @@ theorem initialSetup_margin_ge_above_floor
     have powStep := mul_le_mul_of_nonneg_left powUpper (Real.exp_pos f).le
     nlinarith only [expStep, powStep, show 0 ≤ Real.exp f * f ^ (T.K + 1) by positivity]
   exact bound.trans pointwise
-
-#print axioms initialSetup_margin_ge_above_floor
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

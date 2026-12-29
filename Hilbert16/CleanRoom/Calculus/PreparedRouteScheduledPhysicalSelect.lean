@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalStep
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Selection after a completed physical change -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -37,7 +27,5 @@ theorem select (h : ScheduledPhysicalStep D E f s ρ N) (t : ℕ → ℕ) (ht : 
     K, hK, ht.tendsto_atTop.eventually bound⟩
 
 end ScheduledPhysicalStep
-
-#print axioms ScheduledPhysicalStep.select
 
 end Hilbert16.CleanRoom.Route

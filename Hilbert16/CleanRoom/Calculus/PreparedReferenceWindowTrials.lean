@@ -1,33 +1,17 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
 import Hilbert16.CleanRoom.Calculus.PointStrips
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetTrials
 import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowTargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Target interpolation on a prepared family
 
 The comparison uses the original anchors and the same free functions.
 Matching finite jets transfers the background at the target.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ReferenceTrials
@@ -199,8 +183,6 @@ theorem exists_preparedWindowTrialData
   exact ⟨PreparedWindowTrialData.of_matching T P O rfl (inside.trans inter_subset_right)
     range slow after before ray target
     (fun a e le j => (jets a e (le.trans orders) j).trans (read a e j).symm)⟩
-
-#print axioms exists_preparedWindowTrialData
 
 /-- View prepared target data as trials over the same selected earlier reference. -/
 def PreparedWindowTrialData.toFrame

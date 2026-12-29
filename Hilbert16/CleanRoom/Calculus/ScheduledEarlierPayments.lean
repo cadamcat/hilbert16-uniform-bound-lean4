@@ -1,24 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledParentReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledRawAnnouncements
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
 /-! # Earlier labels and background uses in the old request
 
 The entering band has reservations for both signs of each projected
@@ -27,7 +11,6 @@ projection. The remaining items are those of the owning symbols.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -138,9 +121,6 @@ theorem uses (later : ∀ a ∈ bands, r ≤ a.2.val)
   · split_ifs at symbol with same
     · exact tails same w symbol le
     · exact (List.not_mem_nil symbol).elim
-
-#print axioms labels
-#print axioms uses
 
 end ReservedFactors
 

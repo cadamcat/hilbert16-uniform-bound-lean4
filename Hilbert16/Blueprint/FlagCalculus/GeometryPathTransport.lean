@@ -51,6 +51,4 @@ def AngularGeometry.changePath (G : AngularGeometry P) (h : P = Q) : AngularGeom
   cases h
   rfl
 
-#print axioms AngularGeometry.changePath
-
 end Hilbert16.Blueprint

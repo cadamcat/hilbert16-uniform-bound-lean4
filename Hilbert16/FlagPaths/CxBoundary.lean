@@ -1,28 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.FlagPaths.CxAffine
-import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.CxGood
-import Hilbert16.FlagPaths.CxSetup
 import Hilbert16.FlagPaths.CxTower
-import Hilbert16.FlagPaths.CxValues
-import Hilbert16.FlagPaths.RealBoundary
-import Hilbert16.FlagPaths.RealBoundaryChain
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealDependent
-import Hilbert16.FlagPaths.RealFree
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.FlagPaths.CxCapped
 /-!
 # Vertical control at free nodes followed by a dependent node
 

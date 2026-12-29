@@ -1,25 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
 import Hilbert16.Blueprint.FlagCalculus.TerminalOpenDomain
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandApprox
 import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.SymbolDemand
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.TailWindow
 /-!
 # Evaluation of the background exponential on its band demand
 
@@ -57,18 +40,6 @@ private lemma repValue_jet_of_representative {d : ℕ} (g : LiftedFunction Tag d
     simp only [repValue, dite_eq_left hne]
   rw [hfun]
   exact representative_jet_eq g hne.some r word
-
-/-- The band room, its collar and its fringe all lie in the room. -/
-private lemma packetRegion_subset_domain {W : PacketRequest m n k b}
-    (T : PacketTest F n b W) (sign : Bool) (j : Fin m) (region : PacketRegion) :
-    (match region with
-      | .band => (T.geometry.room sign j).domain
-      | .collar => (T.geometry.room sign j).collar
-      | .fringe => (T.geometry.room sign j).fringe) ⊆ (T.geometry.room sign j).domain := by
-  cases region with
-  | band => intro z hz; exact hz
-  | collar => intro z hz; exact hz.1
-  | fringe => intro z hz; exact hz.1
 
 /-- No label of band `p` lies under a band-`p` child. -/
 private lemma not_inChild_at_band {α : PacketLabel m} (h : α.1.val = p.val) (a : ℝ) :

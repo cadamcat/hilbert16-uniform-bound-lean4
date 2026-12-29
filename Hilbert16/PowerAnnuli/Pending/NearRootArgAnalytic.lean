@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.PowerAnnuli.NearRootBase
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Analyticity of the near-root factor argument
 

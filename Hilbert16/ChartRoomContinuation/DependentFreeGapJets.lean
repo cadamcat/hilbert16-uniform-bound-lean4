@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ComparableChartGapJets
 import Hilbert16.ChartRoomContinuation.DependentBlockEndLimits
-import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
-import Hilbert16.FlagPaths.RealCalc
 /-! # Real jets at a dependent block end -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -55,8 +45,5 @@ theorem interpolatedPath_dependent_free_gap_jets
       JetsAt N B q (fun v => t.path.referenceLog d v - t.path.referenceLog e v) u :=
   interpolatedPath_gap_jets_of_comparable E I rules N earlier
     (interpolatedPath_dependent_free_gap_comparable E I rules child order run)
-
-#print axioms interpolatedPath_dependent_free_gap_comparable
-#print axioms interpolatedPath_dependent_free_gap_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

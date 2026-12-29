@@ -1,36 +1,8 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WorkingRequests
 import Hilbert16.CleanRoom.Square
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
+import Hilbert16.CleanRoom.Calculus.WorkingRequests
 /-!
 # The inverse graph on comparison tubes
 
@@ -67,7 +39,6 @@ same old determination and the same local sheet, for any two requests and workin
 Source: `04-calculus.tex:36–77,662–694,795–1004,1068–1087`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -157,12 +128,6 @@ namespace GraphEvaluationFamily
 variable {oldSource : Set (Space (n + k))} {oldFree : Set (Space k)}
   {reference : ControlledPacketTests F b W ι} {far : RateThreshold m}
   (B : GraphEvaluationFamily oldSource oldFree reference far)
-
-/-- The tests have the same independent input on their common free continuation. -/
-theorem input_eq (i : ι) {z : ℂ}
-    (hz : z ∈ (B.actual.test i).path.domain ∩ (reference.test i).path.domain) :
-    (B.actual.test i).input z = (reference.test i).input z := by
-  simp only [PacketTest.input, B.free_log_eq i hz, B.ordinary_eq i]
 
 /-- The free logarithms are continuous even on a boundary of the chosen
 path domain. Each formula uses only later free nodes. In the capped
@@ -261,23 +226,6 @@ theorem actualReferences (family : GraphEvaluationFamily room.problem.sourceDoma
   have refLate := family.reference_late i late
   rw [family.real_input_eq i late] at inside ⊢
   exact (family.real_background_eq i t refLate inside).trans (h i t refLate inside)
-
-/-- Each ready reference column is a target of the actual tests as well. -/
-theorem target {i : ι} {z : ℂ} (h : ChartTarget oldFree reference far i z) :
-    ChartTarget oldFree B.actual far i z := by
-  obtain ⟨late, actualReady, farReady⟩ := B.ready i z h
-  refine ⟨⟨late, actualReady, farReady⟩, ?_, ?_⟩
-  · rw [B.ordinary_eq i]
-    exact h.2.1
-  · rw [B.real_input_eq i late]
-    exact h.2.2
-
-/-- An actual test may not start after a ready reference target: its prescribed backstep
-column lies at or before every such target. Source: `04-calculus.tex:36–39,46–53,66–75`. -/
-theorem late_start_must_cover_targets {i : ι} {z : ℂ} (h : ChartTarget oldFree reference far i z)
-    (late : z.re + W.backstep < (B.actual.test i).workingAnchor) : False := by
-  have cover := (B.ready i z h).1
-  linarith
 
 end GraphEvaluationFamily
 
@@ -474,18 +422,6 @@ def AdmittedFamily (branch : RealOrdinaryBranch room.problem) {W : PacketRequest
     OldFreePaths (system := system) A ∧ (∀ i, TunedFreeRules (A.test i).path) ∧ SlowForward A ∧
     (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - W.backstep)) ∧ FloorAfterStarts A
 
-/-- A family without ordinary coordinates is slow on its forward range. -/
-theorem slowForward_of_empty {b₀ : Space 0} {W : PacketRequest m 0 k b₀} {ι : Type}
-    (A : ControlledPacketTests F b₀ W ι) : SlowForward A :=
-  ⟨⟨fun _ => 0, fun _ => le_rfl, tendsto_const_nhds⟩, fun _ j => j.elim0⟩
-
-/-- A family with at most one logarithm has the consecutive floor ready: it has no consecutive gap. -/
-theorem floorAfterStarts_of_le_one (small : m ≤ 1) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) : FloorAfterStarts A := by
-  intro i v _ e he
-  obtain ⟨t, -⟩ := List.mem_ofFn.mp he
-  exact absurd t.isLt (by omega)
-
 /-- The served family runs on the same old free paths as the admitted reference. -/
 theorem GraphEvaluationFamily.actualOldFreePaths {oldSource : Set (Space (n + k))}
     {W : PacketRequest m n k b} {ι : Type} {reference : ControlledPacketTests F b W ι}
@@ -556,23 +492,5 @@ Source: `04-calculus.tex:46–77,662–694,795–1004,1068–1087`. -/
 def ComparisonGraph {branch : RealOrdinaryBranch room.problem}
     (graph : LiftedImplicitGraph system room branch) : Prop :=
   ∃ previous broadOrder identify : ℕ, ComparisonGraphWith graph previous broadOrder identify
-
-#print axioms WorkingOrders
-#print axioms BoxInside
-#print axioms ChartReferences
-#print axioms ChartTarget
-#print axioms TubeRootAt
-#print axioms ComparisonFamilyServed
-#print axioms ComparisonOverlap
-#print axioms FloorAfterStarts
-#print axioms AdmittedFamily
-#print axioms floorAfterStarts_of_le_one
-#print axioms ComparisonGraphWith
-#print axioms ComparisonGraph
-#print axioms GraphEvaluationFamily
-#print axioms GraphEvaluationFamily.reference_late
-#print axioms GraphEvaluationFamily.real_input_eq
-#print axioms GraphEvaluationFamily.target
-#print axioms GraphEvaluationFamily.late_start_must_cover_targets
 
 end Hilbert16.CleanRoom

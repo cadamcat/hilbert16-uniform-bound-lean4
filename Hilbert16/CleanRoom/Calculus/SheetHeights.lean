@@ -1,18 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
 import Hilbert16.CleanRoom.Calculus.PathRoots
 import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.OrdinaryProducers.SectionEval
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # Bounds of recorded sheets at all heights of a band
 
 The first band reaches the real ray and a little below it. Below the ray its points are read through the other
@@ -20,7 +11,6 @@ lateral determination, whose first-band sheets have the same marks; on the ray t
 derivatives above it. So a bound of the derivatives above the ray holds in the whole band.
 Source: `03-separation.tex:276–284`; `04-calculus.tex:233–241,905–922,948–961`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -158,9 +148,5 @@ theorem recordedSheet_jet_le (unique : RecordsUnique P X) {R : PacketRequest m n
     exact positive sign (move v) (re v) usable' (by rw [height]; exact hv.1) { sheet with contains := inside }
       ⟨recorded.lift, recorded.first, recorded.recorded, recorded.kept⟩
   · exact positive sign z rfl usable above sheet recorded
-
-#print axioms usable_other
-#print axioms RecordedSheet.germ_first
-#print axioms recordedSheet_jet_le
 
 end Hilbert16.CleanRoom

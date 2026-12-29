@@ -1,64 +1,8 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LeafRoom
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.DerivAtlas
 import Hilbert16.OwningSymbols.Pending.DerivFringeChildGrowth
 import Hilbert16.OwningSymbols.Pending.DerivGrowthShape
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SelectedLeafRoom
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.VerticalPhase
-import Hilbert16.PacketCalculus.AmbientJetBounds
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.OwningScaleFunctions
-import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.PacketCalculus.RawProductCoefficients
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.PacketCalculus.SourceRequirements
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Transitions of derivative tails
 
@@ -263,16 +207,6 @@ private theorem deriv_tail_parent_label_mem (R : PacketRequest m n k b)
     refine ⟨t, ht, List.mem_flatMap.mpr ⟨u, hu, List.mem_singleton_self _⟩⟩
   exact Finset.mem_union_left _ hlabel
 
-private theorem deriv_tail_request_parent_label_mem (R : PacketRequest m n k b)
-    {u : TransitionRequest m}
-    (hu : u ∈ (tailRequested p π
-      (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).transitions) :
-    (u.sign, (⟨u.band.castSucc, u.prefixValues⟩ : PacketLabel m)) ∈
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).labels := by
-  change u ∈ R.transitions.flatMap (derivTailTransitions T.atlas (symAtlas T.atlas σ) p π) at hu
-  obtain ⟨t, ht, hu⟩ := List.mem_flatMap.mp hu
-  exact deriv_tail_parent_label_mem T slot σ R ht hu
-
 private theorem deriv_symbol_parent_label_mem (R : PacketRequest m n k b)
     (q : Fin m) {t : TransitionRequest m} (ht : t ∈ R.transitions)
     {u : TransitionRequest m} (hu : u ∈
@@ -288,18 +222,6 @@ private theorem deriv_symbol_parent_label_mem (R : PacketRequest m n k b)
     exact ⟨t, ht, List.mem_flatMap.mpr ⟨u, hu, List.mem_singleton_self _⟩⟩
   unfold requestedTailRequest
   exact Finset.mem_union_left _ hlabel
-
-private theorem deriv_symbol_request_parent_label_mem (R : PacketRequest m n k b)
-    (q : Fin m) {u : TransitionRequest m}
-    (hu : u ∈ (requestedTailRequest q
-      (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)).transitions) :
-    (u.sign, (⟨u.band.castSucc, u.prefixValues⟩ : PacketLabel m)) ∈
-      (requestedTailRequest q
-        (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)).labels := by
-  change u ∈ R.transitions.flatMap
-    (derivSymbolTransitions T.atlas (symAtlas T.atlas σ) p π q) at hu
-  obtain ⟨t, ht, hu⟩ := List.mem_flatMap.mp hu
-  exact deriv_symbol_parent_label_mem T slot σ R q ht hu
 
 private theorem deriv_tail_transition_childUse_mem (R : PacketRequest m n k b)
     {t : TransitionRequest m} (ht : t ∈ R.transitions)
@@ -425,32 +347,6 @@ private theorem deriv_eval_child_domain
   exact pointCover.use u hu rfl
     (Or.inr (Or.inl ⟨by simp [u, PacketLabel.child, nextLevel], rfl⟩)) hz
 
-private theorem deriv_underPrefix_parent_of_child
-    {p₀ : Fin m} {π₀ : Space p₀.val} (band : Fin m)
-    (pref : Space band.val) (a : ℝ) (hp : p₀.val ≤ band.val)
-    (h : UnderPrefix p₀ π₀ (PacketLabel.child band pref a)) :
-    UnderPrefix p₀ π₀ ⟨band.castSucc, pref⟩ := by
-  rcases h with ⟨hleChild, hcoord⟩
-  refine ⟨hp, ?_⟩
-  intro l
-  have hl : l.val < band.val := lt_of_lt_of_le l.isLt hp
-  let i₁ : Fin (band.val + 1) := ⟨l.val, lt_of_lt_of_le l.isLt hleChild⟩
-  let i₂ : Fin (band.val + 1) := (⟨l.val, hl⟩ : Fin band.val).castSucc
-  have hi : i₁ = i₂ := by
-    apply Fin.ext
-    rfl
-  have hcoordCast : (PacketLabel.child band pref a).2 i₂ = π₀ l :=
-    (congrArg (fun i : Fin (band.val + 1) => (PacketLabel.child band pref a).2 i)
-      hi.symm).trans (hcoord l)
-  have hs : (PacketLabel.child band pref a).2 i₂ = pref ⟨l.val, hl⟩ := by
-    simpa only [PacketLabel.child, i₂] using
-      (Fin.snoc_castSucc (α := fun _ : Fin (band.val + 1) => ℝ)
-        (x := a) (p := pref) (i := (⟨l.val, hl⟩ : Fin band.val)))
-  change pref ⟨l.val, hl⟩ = π₀ l
-  calc
-    _ = (PacketLabel.child band pref a).2 i₂ := hs.symm
-    _ = π₀ l := hcoordCast
-
 private theorem deriv_tail_parent_transition_mem (R : PacketRequest m n k b)
     {t : TransitionRequest m} (ht : t ∈ R.transitions) :
     let u : TransitionRequest m :=
@@ -475,57 +371,6 @@ private theorem deriv_symbol_parent_transition_mem (R : PacketRequest m n k b)
       TransitionRequest m) ∈
     R.transitions.flatMap (derivSymbolTransitions T.atlas (symAtlas T.atlas σ) p π t.band)
   exact List.mem_flatMap.mpr ⟨t, ht, by simp [derivSymbolTransitions]⟩
-
-private theorem deriv_tail_fiber_transition_mem (R : PacketRequest m n k b)
-    {t : TransitionRequest m} (ht : t ∈ R.transitions) {q : Fin m}
-    (hq : q ∈ bandsFrom p) (hqj : q < t.band)
-    (pr : Space t.band.val × Space t.band.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q t.sign
-      t.band.castSucc t.prefixValues)
-    (hpref : UnderPrefix p π ⟨t.band.castSucc, pr.1⟩)
-    (hsym : UnderPrefix q 0 ⟨t.band.castSucc, pr.2⟩) :
-    let u : TransitionRequest m :=
-      ⟨t.sign, t.band, pr.1,
-        lowBudget t.budget (childLowerBound (symAtlas T.atlas σ q).tree
-          t.sign t.band pr.2)⟩
-    u ∈ (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).transitions := by
-  change (⟨t.sign, t.band, pr.1,
-    lowBudget t.budget (childLowerBound (symAtlas T.atlas σ q).tree
-      t.sign t.band pr.2)⟩ : TransitionRequest m) ∈
-    R.transitions.flatMap (derivTailTransitions T.atlas (symAtlas T.atlas σ) p π)
-  apply List.mem_flatMap.mpr
-  refine ⟨t, ht, ?_⟩
-  unfold derivTailTransitions
-  apply List.mem_cons_of_mem
-  apply List.mem_flatMap.mpr
-  refine ⟨q, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hq, ?_⟩, ?_⟩
-  · exact decide_eq_true hqj.le
-  · apply List.mem_map.mpr
-    refine ⟨pr, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, ?_⟩, rfl⟩
-    simp [hpref, hsym]
-
-private theorem deriv_symbol_fiber_transition_mem (R : PacketRequest m n k b)
-    {t : TransitionRequest m} (ht : t ∈ R.transitions) {q : Fin m}
-    (hqj : q < t.band) (pr : Space t.band.val × Space t.band.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q t.sign
-      t.band.castSucc t.prefixValues)
-    (hpref : UnderPrefix p π ⟨t.band.castSucc, pr.1⟩)
-    (hsym : UnderPrefix q 0 ⟨t.band.castSucc, pr.2⟩) :
-    let u : TransitionRequest m :=
-      ⟨t.sign, t.band, pr.2,
-        lowBudget t.budget (childLowerBound T.atlas.tree t.sign t.band pr.1)⟩
-    u ∈ (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R).transitions := by
-  change (⟨t.sign, t.band, pr.2,
-    lowBudget t.budget (childLowerBound T.atlas.tree t.sign t.band pr.1)⟩ :
-      TransitionRequest m) ∈
-    R.transitions.flatMap (derivSymbolTransitions T.atlas (symAtlas T.atlas σ) p π q)
-  apply List.mem_flatMap.mpr
-  refine ⟨t, ht, ?_⟩
-  unfold derivSymbolTransitions
-  simp only [if_neg (ne_of_lt hqj), if_pos hqj, List.nil_append]
-  apply List.mem_map.mpr
-  refine ⟨pr, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, ?_⟩, rfl⟩
-  simp [hpref, hsym]
 
 private theorem deriv_tail_fiber_transition_mem_of_prefix (R : PacketRequest m n k b)
     {t : TransitionRequest m} (ht : t ∈ R.transitions) {q : Fin m}
@@ -554,33 +399,6 @@ private theorem deriv_tail_fiber_transition_mem_of_prefix (R : PacketRequest m n
     refine ⟨pr, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, ?_⟩, rfl⟩
     simp [hpref]
 
-private theorem deriv_tail_fiber_transition_mem_of_le (R : PacketRequest m n k b)
-    {t : TransitionRequest m} (ht : t ∈ R.transitions) {q : Fin m}
-    (hq : q ∈ bandsFrom p) (hqj : q ≤ t.band)
-    (pr : Space t.band.val × Space t.band.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q t.sign
-      t.band.castSucc t.prefixValues)
-    (hpref : UnderPrefix p π ⟨t.band.castSucc, pr.1⟩) :
-    let u : TransitionRequest m :=
-      ⟨t.sign, t.band, pr.1,
-        lowBudget t.budget (childLowerBound (symAtlas T.atlas σ q).tree
-          t.sign t.band pr.2)⟩
-    u ∈ (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).transitions := by
-  change (⟨t.sign, t.band, pr.1,
-    lowBudget t.budget (childLowerBound (symAtlas T.atlas σ q).tree
-      t.sign t.band pr.2)⟩ : TransitionRequest m) ∈
-    R.transitions.flatMap (derivTailTransitions T.atlas (symAtlas T.atlas σ) p π)
-  apply List.mem_flatMap.mpr
-  refine ⟨t, ht, ?_⟩
-  unfold derivTailTransitions
-  apply List.mem_cons_of_mem
-  apply List.mem_flatMap.mpr
-  refine ⟨q, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hq, ?_⟩, ?_⟩
-  · exact decide_eq_true hqj
-  · apply List.mem_map.mpr
-    refine ⟨pr, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, ?_⟩, rfl⟩
-    simp [hpref]
-
 private theorem deriv_symbol_fiber_transition_mem_of_prefix (R : PacketRequest m n k b)
     {t : TransitionRequest m} (ht : t ∈ R.transitions) {q : Fin m}
     (hqj : q < t.band) (pr : Space t.band.val × Space t.band.val)
@@ -605,19 +423,6 @@ private theorem deriv_symbol_fiber_transition_mem_of_prefix (R : PacketRequest m
 
 /-! ### Jet primitives (transport, sums, constants, folds) -/
 
-private theorem dJet_transport {d : ℕ} {g g' : LiftedFunction Tag d} {D : Set ℂ}
-    {input : ℂ → ComplexSpace d} (h : g = g') (E : LiftedEvaluation g D input)
-    (word : List (ComplexDerivativeSlot d)) (z : ℂ) :
-    (h ▸ E).jet word z = E.jet word z := by
-  subst h
-  rfl
-
-private theorem dLift_transport {d : ℕ} {g g' : LiftedFunction Tag d} {D : Set ℂ}
-    {input : ℂ → ComplexSpace d} (h : g = g') (E : LiftedEvaluation g D input) :
-    (h ▸ E).lift = E.lift := by
-  subst h
-  rfl
-
 private theorem dFn_jet_cast {d : ℕ} {g g' : LiftedFunction Tag d} (h : g = g')
     (r : g.Representative) (word : List (ComplexDerivativeSlot d))
     (x : ComplexSpace d) :
@@ -636,21 +441,6 @@ private theorem dFn_tag_cast {d : ℕ} {g g' : LiftedFunction Tag d} (h : g = g'
     (r : g.Representative) : g.tag r = g'.tag (h ▸ r) := by
   subst h
   rfl
-
-private theorem dSameLift_jet_eq {d : ℕ} {g : LiftedFunction Tag d} {D₁ D₂ : Set ℂ}
-    {input : ℂ → ComplexSpace d}
-    (E₁ : LiftedEvaluation g D₁ input) (E₂ : LiftedEvaluation g D₂ input)
-    (hlift : E₁.lift = E₂.lift) {z : ℂ} (hz₁ : z ∈ D₁) (hz₂ : z ∈ D₂)
-    (word : List (ComplexDerivativeSlot d)) :
-    E₁.jet word z = E₂.jet word z := by
-  obtain ⟨_, r₁, _, hz₁W, htag₁, hloc₁⟩ := E₁.locally_represented z hz₁
-  obtain ⟨_, r₂, _, hz₂W, htag₂, hloc₂⟩ := E₂.locally_represented z hz₂
-  have h1 := (hloc₁ z ⟨hz₁W, hz₁⟩).2 word
-  have h2 := (hloc₂ z ⟨hz₂W, hz₂⟩).2 word
-  have hrep := representative_jet_eq g
-      ⟨r₁, (hloc₁ z ⟨hz₁W, hz₁⟩).1, htag₁⟩
-      ⟨r₂, (hloc₂ z ⟨hz₂W, hz₂⟩).1, htag₂.trans hlift.symm⟩ word
-  exact h1.trans (hrep.trans h2.symm)
 
 private theorem dAddJet_eq {d : ℕ} {F G : LiftedFunction Tag d} (r : AddRep F G)
     (word : List (ComplexDerivativeSlot d)) {x : ComplexSpace d}
@@ -771,26 +561,6 @@ private theorem dIndepJet_const {d : ℕ}
     rfl
   · exact complexIndependentJet_const word 0 x hw
 
-private theorem dMul_zero_left {d : ℕ}
-    (G : ComplexSpace d → ℂ) (word : List (ComplexDerivativeSlot d))
-    (x : ComplexSpace d) :
-    complexIndependentJet word (fun y => (0 : ℂ) * G y) x = 0 := by
-  have hfun : (fun y => (0 : ℂ) * G y) = fun _ => (0 : ℂ) := by
-    funext y
-    rw [zero_mul]
-  rw [hfun]
-  exact dIndepJet_const word x
-
-private theorem dMul_zero_right {d : ℕ}
-    (G : ComplexSpace d → ℂ) (word : List (ComplexDerivativeSlot d))
-    (x : ComplexSpace d) :
-    complexIndependentJet word (fun y => G y * (0 : ℂ)) x = 0 := by
-  have hfun : (fun y => G y * (0 : ℂ)) = fun _ => (0 : ℂ) := by
-    funext y
-    rw [mul_zero]
-  rw [hfun]
-  exact dIndepJet_const word x
-
 private theorem dMap_sum_zero {α : Type} (l : List α) (f : α → ℂ)
     (hf : ∀ a ∈ l, f a = 0) : (l.map f).sum = 0 := by
   induction l with
@@ -799,62 +569,6 @@ private theorem dMap_sum_zero {α : Type} (l : List α) (f : α → ℂ)
       simp only [List.map_cons, List.sum_cons]
       rw [hf a List.mem_cons_self,
         ih (fun b hb => hf b (List.mem_cons_of_mem a hb)), zero_add]
-
-private def dFoldContrib {d : ℕ} (P : Fin m → LiftedFunction Tag d) :
-    ∀ qs : List (Fin m),
-      (qs.foldr (fun q acc => liftedAdd (P q) acc)
-        (liftedConstant Tag d 0)).Representative →
-      List (ComplexDerivativeSlot d) → ComplexSpace d → ℂ
-  | [], r, word, x =>
-      complexIndependentJet word ((liftedConstant Tag d 0).value r) x
-  | q :: qs, r, word, x =>
-      complexIndependentJet word ((P q).value r.repF) x + dFoldContrib P qs r.repG word x
-
-private theorem dFoldJet_eq {d : ℕ} (P : Fin m → LiftedFunction Tag d)
-    (qs : List (Fin m))
-    (r : (qs.foldr (fun q acc => liftedAdd (P q) acc)
-      (liftedConstant Tag d 0)).Representative)
-    (word : List (ComplexDerivativeSlot d)) {x : ComplexSpace d}
-    (hx : x ∈ (qs.foldr (fun q acc => liftedAdd (P q) acc)
-      (liftedConstant Tag d 0)).domain r) :
-    complexIndependentJet word
-        ((qs.foldr (fun q acc => liftedAdd (P q) acc)
-          (liftedConstant Tag d 0)).value r) x =
-      dFoldContrib P qs r word x := by
-  induction qs generalizing x with
-  | nil =>
-      rfl
-  | cons q qs ih =>
-      have hsplit := dAddJet_eq r word hx
-      have htail := ih r.repG hx.2
-      calc
-        complexIndependentJet word ((liftedAdd (P q)
-            (qs.foldr (fun q acc => liftedAdd (P q) acc) (liftedConstant Tag d 0))).value r) x
-          = complexIndependentJet word ((P q).value r.repF) x +
-              complexIndependentJet word
-                ((qs.foldr (fun q acc => liftedAdd (P q) acc) (liftedConstant Tag d 0)).value
-                  r.repG) x := hsplit
-        _ = complexIndependentJet word ((P q).value r.repF) x +
-              dFoldContrib P qs r.repG word x :=
-            congrArg (fun t => complexIndependentJet word ((P q).value r.repF) x + t) htail
-
-private theorem dJet_absent {A B : RawCoefficientFamily Tag m n k b} {sign : Bool}
-    (j : Fin m) (α : Space j.val) (a : ℝ)
-    (ha : a ∉ rawProductChildren A.tree B.tree sign j α)
-    (R : (liftedRawProduct A B sign (PacketLabel.child j α a).1 (Fin.snoc α a)).Representative)
-    (word : List (ComplexDerivativeSlot (n + k))) (x : ComplexSpace (n + k)) :
-    complexIndependentJet word
-      ((liftedRawProduct A B sign (PacketLabel.child j α a).1 (Fin.snoc α a)).value R) x = 0 := by
-  have hval : ∀ y : ComplexSpace (n + k),
-      (liftedRawProduct A B sign (PacketLabel.child j α a).1
-        (Fin.snoc α a)).value R y = 0 := fun y =>
-    liftedRawProduct_absent A B sign j α a ha R y
-  have hfun : (liftedRawProduct A B sign (PacketLabel.child j α a).1
-      (Fin.snoc α a)).value R = fun _ => (0 : ℂ) := by
-    funext y
-    exact hval y
-  rw [hfun]
-  exact dIndepJet_const word x
 
 /-! ### Level lifts and the derivative jet identity -/
 
@@ -887,61 +601,6 @@ private theorem dTail_raw_lift {C : PacketCore Tag F n b} {R : PacketRequest m n
   · rw [dLevelLift_last]
     exact L.terminal_lift sign μ
 
-private theorem dSlotJet_eq {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ S : PacketRequest m n k b}
-    (L : TailEvalOn S₁ T.atlas E) (L' : TailEvalOn S (derivAtlas T slot σ) E)
-    {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val}
-    (word : List (ComplexDerivativeSlot (n + k))) {z : ℂ}
-    (hzL : z ∈ L.domain sign ⟨d, μ⟩)
-    (hz' : z ∈ L'.domain sign ⟨d, μ⟩)
-    (hlevel : d.val ≤ p.val)
-    (hreach : reachableRawPrefix T.atlas.tree sign (Nat.lt_succ_iff.mp d.isLt) μ) :
-    (L'.raw sign ⟨d, μ⟩).jet word z =
-      (L.raw sign ⟨d, μ⟩).jet (word ++ [slot]) z := by
-  let label : PacketLabel m := ⟨d, μ⟩
-  -- At a reachable prefix the guard of `derivSlotTerm` holds, so at levels `≤ p` the derivative
-  -- raw is the slot jet of the tail raw.
-  have hterm : derivSlotTerm T.atlas slot sign label =
-      liftedIndependentJet (T.atlas.raw sign label) [slot] := by
-    unfold derivSlotTerm
-    exact ite_eq_left hreach
-  have hslot : derivRaw T.atlas (symAtlas T.atlas σ) p π slot sign label =
-      liftedIndependentJet (T.atlas.raw sign label) [slot] := by
-    unfold derivRaw
-    rw [ite_eq_left (show label.1.val ≤ p.val from hlevel)]
-    exact hterm
-  have hraw := (derivAtlas_spec T slot σ).2.2.2 sign label
-  have hfun := hraw.trans hslot
-  let Ev := hfun ▸ (L'.raw sign label)
-  have hEvjet : Ev.jet word z = (L'.raw sign label).jet word z :=
-    dJet_transport hfun (L'.raw sign label) word z
-  have hEvlift : Ev.lift = (L'.raw sign label).lift :=
-    dLift_transport hfun (L'.raw sign label)
-  let slotE := liftedJetEvaluation (L.raw sign label) [slot]
-  have hlift : Ev.lift = slotE.lift := by
-    calc Ev.lift = (L'.raw sign label).lift := hEvlift
-      _ = dLevelLift E sign d := dTail_raw_lift L' sign d μ
-      _ = (L.raw sign label).lift := (dTail_raw_lift L sign d μ).symm
-      _ = slotE.lift := (liftedJetEvaluation_lift (L.raw sign label) [slot]).symm
-  have hjet := dSameLift_jet_eq Ev slotE hlift hz' hzL word
-  have hslotjet := liftedJetEvaluation_jet (L.raw sign label) word [slot] z
-  exact hEvjet.symm.trans (hjet.trans hslotjet)
-
-private theorem dTailRep_jet {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ : PacketRequest m n k b} (L : TailEvalOn S₁ T.atlas E)
-    {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val} {z : ℂ}
-    (hz : z ∈ L.domain sign ⟨d, μ⟩)
-    (r : RepresentativeAt (T.atlas.raw sign ⟨d, μ⟩)
-      (L.raw sign ⟨d, μ⟩).lift ((A.test a).input z))
-    (word : List (ComplexDerivativeSlot (n + k))) :
-    (L.raw sign ⟨d, μ⟩).jet word z =
-      complexIndependentJet word
-        ((T.atlas.raw sign ⟨d, μ⟩).value r.representative)
-        ((A.test a).input z) :=
-  evaluation_jet_at_representative (L.raw sign ⟨d, μ⟩) hz r word
-
 private def dBandsAt (x : PacketLabel m) : List (Fin m) :=
   (bandsFrom p).toList.filter fun q => q.val < x.1.val
 
@@ -966,107 +625,6 @@ private def dPiece (sign : Bool) (label : PacketLabel m) (q : Fin m) :
     LiftedFunction Tag (n + k) :=
   liftedRawProduct (weightFamily T.atlas p π q)
     (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign label.1 label.2
-
-private def dFoldAt (sign : Bool) (x : PacketLabel m) :
-    LiftedFunction Tag (n + k) :=
-  (dBandsAt (p := p) x).foldr
-    (fun q acc => liftedAdd (dPiece T slot σ sign x q) acc)
-    (liftedConstant Tag (n + k) 0)
-
-private theorem dHighJet_fold {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ S : PacketRequest m n k b}
-    (L : TailEvalOn S₁ T.atlas E) (L' : TailEvalOn S (derivAtlas T slot σ) E)
-    {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val}
-    (word : List (ComplexDerivativeSlot (n + k))) {z : ℂ}
-    (hzL : z ∈ L.domain sign ⟨d, μ⟩)
-    (hz' : z ∈ L'.domain sign ⟨d, μ⟩)
-    (hlevel : ¬ d.val ≤ p.val)
-    (hreach : reachableRawPrefix T.atlas.tree sign (Nat.lt_succ_iff.mp d.isLt) μ) :
-    ∃ r : (dFoldAt T slot σ sign ⟨d, μ⟩).Representative,
-      (A.test a).input z ∈ (dFoldAt T slot σ sign ⟨d, μ⟩).domain r ∧
-      (dFoldAt T slot σ sign ⟨d, μ⟩).tag r = dLevelLift E sign d ∧
-      (L'.raw sign ⟨d, μ⟩).jet word z =
-        (L.raw sign ⟨d, μ⟩).jet (word ++ [slot]) z +
-          dFoldContrib (dPiece T slot σ sign ⟨d, μ⟩) (dBandsAt (p := p) ⟨d, μ⟩) r word
-            ((A.test a).input z) := by
-  classical
-  let label : PacketLabel m := ⟨d, μ⟩
-  have hraw := (derivAtlas_spec T slot σ).2.2.2 sign label
-  have hnot : ¬ label.1.val ≤ p.val := hlevel
-  have hhigh : derivRaw T.atlas (symAtlas T.atlas σ) p π slot sign label =
-      liftedAdd (liftedIndependentJet (T.atlas.raw sign label) [slot])
-        (mixedRaw T.atlas (symAtlas T.atlas σ) p π sign label) := by
-    unfold derivRaw
-    rw [ite_eq_right hnot]
-    unfold derivSlotTerm
-    rw [if_pos hreach]
-  have hfun := hraw.trans hhigh
-  let Ev := hfun ▸ (L'.raw sign label)
-  have hEvjet : Ev.jet word z = (L'.raw sign label).jet word z :=
-    dJet_transport hfun (L'.raw sign label) word z
-  have hEvlift : Ev.lift = (L'.raw sign label).lift :=
-    dLift_transport hfun (L'.raw sign label)
-  obtain ⟨Wset, r, hW, hzW, htag, hlocal⟩ := Ev.locally_represented z hz'
-  have hin : (A.test a).input z ∈
-      (liftedAdd (liftedIndependentJet (T.atlas.raw sign label) [slot])
-        (mixedRaw T.atlas (symAtlas T.atlas σ) p π sign label)).domain r :=
-    (hlocal z ⟨hzW, hz'⟩).1
-  have hjetR := (hlocal z ⟨hzW, hz'⟩).2 word
-  have hsplit := dAddJet_eq r word hin
-  have happ := congrFun (independentJet_append word [slot]
-      ((T.atlas.raw sign label).value r.repF)) ((A.test a).input z)
-  have hslotFun : (liftedIndependentJet (T.atlas.raw sign label) [slot]).value r.repF =
-      complexIndependentJet [slot] ((T.atlas.raw sign label).value r.repF) := rfl
-  have htagF : (T.atlas.raw sign label).tag r.repF = (L.raw sign label).lift := by
-    calc (T.atlas.raw sign label).tag r.repF
-        = (liftedIndependentJet (T.atlas.raw sign label) [slot]).tag r.repF := rfl
-      _ = r.lift := r.coherentF
-      _ = Ev.lift := htag
-      _ = (L'.raw sign label).lift := hEvlift
-      _ = dLevelLift E sign d := dTail_raw_lift L' sign d μ
-      _ = (L.raw sign label).lift := (dTail_raw_lift L sign d μ).symm
-  let rAt : RepresentativeAt (T.atlas.raw sign label) (L.raw sign label).lift
-      ((A.test a).input z) := ⟨r.repF, hin.1, htagF⟩
-  have htail := (dTailRep_jet T L hzL rAt (word ++ [slot])).symm
-  have hslot : complexIndependentJet word
-      ((liftedIndependentJet (T.atlas.raw sign label) [slot]).value r.repF)
-      ((A.test a).input z) =
-      (L.raw sign label).jet (word ++ [slot]) z := by
-    rw [hslotFun, happ]
-    exact htail
-  have hfold := dFoldJet_eq (dPiece T slot σ sign label) (dBandsAt (p := p) ⟨d, μ⟩) r.repG word (by
-    dsimp only [mixedRaw, dFoldAt, dBandsAt, dPiece]
-    exact hin.2)
-  have htagG : (dFoldAt T slot σ sign ⟨d, μ⟩).tag r.repG = dLevelLift E sign d := by
-    calc (dFoldAt T slot σ sign ⟨d, μ⟩).tag r.repG
-        = r.lift := by
-          dsimp only [dFoldAt, dBandsAt, dPiece, mixedRaw]
-          exact r.coherentG
-      _ = Ev.lift := htag
-      _ = (L'.raw sign label).lift := hEvlift
-      _ = dLevelLift E sign d := dTail_raw_lift L' sign d μ
-  refine ⟨r.repG, ?_, htagG, ?_⟩
-  · dsimp only [dFoldAt, dBandsAt, dPiece, mixedRaw]
-    exact hin.2
-  calc (L'.raw sign label).jet word z
-      = Ev.jet word z := hEvjet.symm
-    _ = complexIndependentJet word
-          ((liftedAdd (liftedIndependentJet (T.atlas.raw sign label) [slot])
-            (mixedRaw T.atlas (symAtlas T.atlas σ) p π sign label)).value r)
-          ((A.test a).input z) := hjetR
-    _ = complexIndependentJet word
-          ((liftedIndependentJet (T.atlas.raw sign label) [slot]).value r.repF)
-          ((A.test a).input z) +
-        complexIndependentJet word
-          ((mixedRaw T.atlas (symAtlas T.atlas σ) p π sign label).value r.repG)
-          ((A.test a).input z) := hsplit
-    _ = (L.raw sign label).jet (word ++ [slot]) z +
-        dFoldContrib (dPiece T slot σ sign ⟨d, μ⟩)
-          (dBandsAt (p := p) ⟨d, μ⟩) r.repG word ((A.test a).input z) := by
-          rw [hslot]
-          apply congrArg (fun t : ℂ => (L.raw sign label).jet (word ++ [slot]) z + t)
-          simpa only [mixedRaw, dBandsAt, dPiece] using hfold
 
 private theorem dWeightLive_jet {ι : Type} {W : PacketRequest m n k b}
     {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
@@ -1223,187 +781,6 @@ private def dBandJetAt {ι : Type} {W : PacketRequest m n k b}
         dPairLeibnizAt T slot σ (sign := sign) L Ls hq hql idx.val.1 idx.val.2 word z
     else 0
   else 0
-
-private theorem dRawProduct_jet_formula {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ S : PacketRequest m n k b} {S₂ : Fin m → PacketRequest m n k b}
-    (L : TailEvalOn S₁ T.atlas E)
-    (Ls : ∀ q (h : p ≤ q), TailEvalOn (S₂ q) (σ q h).atlas E)
-    (L' : TailEvalOn S (derivAtlas T slot σ) E)
-    (hL : DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) L Ls L')
-    {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val} {q : Fin m}
-    (hq : p ≤ q) (hql : q.val < d.val)
-    (word : List (ComplexDerivativeSlot (n + k))) {z : ℂ}
-    (hz' : z ∈ L'.domain sign ⟨d, μ⟩)
-    (R : RawProductRepresentative (weightFamily T.atlas p π q)
-      (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign d μ)
-    (hx : (A.test a).input z ∈ R.domain) (hlift : R.lift = dLevelLift E sign d) :
-    complexIndependentJet word
-        ((liftedRawProduct (weightFamily T.atlas p π q)
-          (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign d μ).value R)
-        ((A.test a).input z) =
-      ∑ idx : RawProductIndex (weightFamily T.atlas p π q)
-          (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign d μ,
-        dPairLeibnizAt T slot σ (sign := sign) L Ls hq hql idx.val.1 idx.val.2 word z := by
-  classical
-  have hjet := dRawProductJet_eq R word hx
-  refine hjet.trans (Finset.sum_congr rfl ?_)
-  intro idx _
-  let x := (A.test a).input z
-  let lab : PacketLabel m := ⟨d, μ⟩
-  by_cases hboth : UnderPrefix p π ⟨d, idx.val.1⟩ ∧
-      UnderPrefix q 0 ⟨d, idx.val.2⟩
-  · have hU1 : UnderPrefix p π ⟨d, idx.val.1⟩ := hboth.1
-    have hU2 : UnderPrefix q 0 ⟨d, idx.val.2⟩ := hboth.2
-    have hmem : idx.val ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign
-        d μ := idx.property
-    have hdoms := (hL.1 sign lab z hz').2 q hq hql idx.val hmem hU1 hU2
-    have htagW : ((weightFamily T.atlas p π q).raw sign ⟨d, idx.val.1⟩).tag
-        (R.left idx) = (L.raw sign ⟨d, idx.val.1⟩).lift := by
-      calc ((weightFamily T.atlas p π q).raw sign ⟨d, idx.val.1⟩).tag (R.left idx)
-          = R.lift := R.left_lift idx
-        _ = dLevelLift E sign d := hlift
-        _ = (L.raw sign ⟨d, idx.val.1⟩).lift := (dTail_raw_lift L sign d idx.val.1).symm
-    have htagP : ((prefixFamily ((symAtlas T.atlas σ) q) q 0).raw sign
-        ⟨d, idx.val.2⟩).tag (R.right idx) =
-        ((Ls q hq).raw sign ⟨d, idx.val.2⟩).lift := by
-      calc ((prefixFamily ((symAtlas T.atlas σ) q) q 0).raw sign
-            ⟨d, idx.val.2⟩).tag (R.right idx)
-          = R.lift := R.right_lift idx
-        _ = dLevelLift E sign d := hlift
-        _ = ((Ls q hq).raw sign ⟨d, idx.val.2⟩).lift :=
-            (dTail_raw_lift (Ls q hq) sign d idx.val.2).symm
-    have hxW : x ∈ ((weightFamily T.atlas p π q).raw sign ⟨d, idx.val.1⟩).domain
-        (R.left idx) := ((R.mem_domain x).mp hx idx).1
-    have hxP : x ∈ ((prefixFamily ((symAtlas T.atlas σ) q) q 0).raw sign
-        ⟨d, idx.val.2⟩).domain (R.right idx) := ((R.mem_domain x).mp hx idx).2
-    have hmap : (wordSplits word).map (fun s =>
-          complexIndependentJet s.1
-            (((weightFamily T.atlas p π q).raw sign ⟨d, idx.val.1⟩).value
-              (R.left idx)) x *
-          complexIndependentJet s.2
-            (((prefixFamily ((symAtlas T.atlas σ) q) q 0).raw sign
-              ⟨d, idx.val.2⟩).value (R.right idx)) x) =
-        (wordSplits word).map (fun s =>
-          (((idx.val.1 ⟨q.val, hql⟩ : ℝ) : ℂ) *
-              (L.raw sign ⟨d, idx.val.1⟩).jet s.1 z) *
-            ((Ls q hq).raw sign ⟨d, idx.val.2⟩).jet s.2 z) := by
-      refine List.map_congr_left ?_
-      intro s _
-      rw [dWeightLive_jet T L hql hU1 hdoms.1 (R.left idx) htagW s.1 hxW,
-        dPrefixLive_jet T slot σ q hq (Ls q hq) hU2 hdoms.2 (R.right idx) htagP s.2 hxP]
-    rw [hmap]
-    exact (ite_eq_left hboth).symm
-  · have hdead : (wordSplits word).map (fun s =>
-        complexIndependentJet s.1
-          (((weightFamily T.atlas p π q).raw sign ⟨d, idx.val.1⟩).value
-            (R.left idx)) x *
-        complexIndependentJet s.2
-          (((prefixFamily ((symAtlas T.atlas σ) q) q 0).raw sign
-            ⟨d, idx.val.2⟩).value (R.right idx)) x) =
-        (wordSplits word).map (fun _ => (0 : ℂ)) := by
-      refine List.map_congr_left ?_
-      intro s _
-      rcases not_and_or.mp hboth with hdeadL | hdeadR
-      · have hnot : ¬ (q.val < (⟨d, idx.val.1⟩ : PacketLabel m).1.val ∧
-            UnderPrefix p π ⟨d, idx.val.1⟩) := by
-          intro h
-          exact hdeadL h.2
-        rw [dWeightDead_jet T hnot (R.left idx) s.1 x, zero_mul]
-      · rw [dPrefixDead_jet T slot σ hdeadR (R.right idx) s.2 x, mul_zero]
-    rw [hdead, dMap_sum_zero (wordSplits word) (fun _ => (0 : ℂ)) (fun _ _ => rfl)]
-    exact (ite_eq_right hboth).symm
-
-private theorem dFold_band_sum {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ S : PacketRequest m n k b} {S₂ : Fin m → PacketRequest m n k b}
-    (L : TailEvalOn S₁ T.atlas E)
-    (Ls : ∀ q (h : p ≤ q), TailEvalOn (S₂ q) (σ q h).atlas E)
-    (L' : TailEvalOn S (derivAtlas T slot σ) E)
-    (hL : DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) L Ls L')
-    {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val}
-    (qs : List (Fin m)) (hqs : ∀ q ∈ qs, p ≤ q ∧ q.val < d.val)
-    (r : (qs.foldr (fun q acc => liftedAdd (dPiece T slot σ sign ⟨d, μ⟩ q) acc)
-      (liftedConstant Tag (n + k) 0)).Representative)
-    (htag : (qs.foldr (fun q acc => liftedAdd (dPiece T slot σ sign ⟨d, μ⟩ q) acc)
-      (liftedConstant Tag (n + k) 0)).tag r = dLevelLift E sign d)
-    (word : List (ComplexDerivativeSlot (n + k))) {z : ℂ}
-    (hz' : z ∈ L'.domain sign ⟨d, μ⟩)
-    (hx : (A.test a).input z ∈
-      (qs.foldr (fun q acc => liftedAdd (dPiece T slot σ sign ⟨d, μ⟩ q) acc)
-        (liftedConstant Tag (n + k) 0)).domain r) :
-    dFoldContrib (dPiece T slot σ sign ⟨d, μ⟩) qs r word ((A.test a).input z) =
-      (qs.map fun q => dBandJetAt T slot σ L Ls sign d μ q word z).sum := by
-  classical
-  induction qs generalizing z with
-  | nil =>
-      simp only [dFoldContrib, List.map_nil, List.sum_nil, liftedConstant]
-      exact dIndepJet_const word ((A.test a).input z)
-  | cons q qs ih =>
-      have hq1 := hqs q List.mem_cons_self
-      have htail : ∀ q' ∈ qs, p ≤ q' ∧ q'.val < d.val :=
-        fun q' hq' => hqs q' (List.mem_cons_of_mem q hq')
-      have hpiece := dRawProduct_jet_formula T slot σ L Ls L' hL hq1.1 hq1.2 word hz'
-        r.repF hx.1 (by
-          calc r.repF.lift
-              = (dPiece T slot σ sign ⟨d, μ⟩ q).tag r.repF := rfl
-            _ = r.lift := r.coherentF
-            _ = dLevelLift E sign d := htag)
-      have hrest := ih htail r.repG (by
-        calc (qs.foldr (fun q acc => liftedAdd (dPiece T slot σ sign ⟨d, μ⟩ q) acc)
-              (liftedConstant Tag (n + k) 0)).tag r.repG
-            = r.lift := r.coherentG
-          _ = dLevelLift E sign d := htag) hz' hx.2
-      have hband : dBandJetAt T slot σ L Ls sign d μ q word z =
-          ∑ idx : RawProductIndex (weightFamily T.atlas p π q)
-              (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign d μ,
-            dPairLeibnizAt T slot σ (sign := sign) L Ls hq1.1 hq1.2 idx.val.1 idx.val.2 word z := by
-        unfold dBandJetAt
-        rw [dite_eq_left hq1.1, dite_eq_left hq1.2]
-      have hpiece' : complexIndependentJet word
-          ((dPiece T slot σ sign ⟨d, μ⟩ q).value r.repF)
-          ((A.test a).input z) =
-          ∑ idx : RawProductIndex (weightFamily T.atlas p π q)
-              (prefixFamily ((symAtlas T.atlas σ) q) q 0) sign d μ,
-            dPairLeibnizAt T slot σ (sign := sign) L Ls hq1.1 hq1.2 idx.val.1 idx.val.2 word z := by
-        simpa only [dPiece] using hpiece
-      have hsplit : dFoldContrib (dPiece T slot σ sign ⟨d, μ⟩) (q :: qs) r word
-          ((A.test a).input z) =
-          complexIndependentJet word
-            ((dPiece T slot σ sign ⟨d, μ⟩ q).value r.repF)
-            ((A.test a).input z) +
-          dFoldContrib (dPiece T slot σ sign ⟨d, μ⟩) qs r.repG word
-            ((A.test a).input z) := by
-        dsimp only [dFoldContrib]
-      rw [hsplit, hpiece', hrest]
-      simp only [List.map_cons, List.sum_cons, hband]
-
-private theorem dDerivJetAt_eq {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ S : PacketRequest m n k b} {S₂ : Fin m → PacketRequest m n k b}
-    (L : TailEvalOn S₁ T.atlas E)
-    (Ls : ∀ q (h : p ≤ q), TailEvalOn (S₂ q) (σ q h).atlas E)
-    (L' : TailEvalOn S (derivAtlas T slot σ) E)
-    (hL : DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) L Ls L')
-    {sign : Bool} {d : Fin (m + 1)} {μ : Space d.val}
-    (word : List (ComplexDerivativeSlot (n + k))) {z : ℂ}
-    (hz' : z ∈ L'.domain sign ⟨d, μ⟩)
-    (hreach : reachableRawPrefix T.atlas.tree sign (Nat.lt_succ_iff.mp d.isLt) μ) :
-    (L'.raw sign ⟨d, μ⟩).jet word z =
-      (L.raw sign ⟨d, μ⟩).jet (word ++ [slot]) z +
-        ((dBandsAt (p := p) ⟨d, μ⟩).map fun q =>
-          dBandJetAt T slot σ L Ls sign d μ q word z).sum := by
-  classical
-  have hLdom : z ∈ L.domain sign ⟨d, μ⟩ :=
-    (hL.1 sign ⟨d, μ⟩ z hz').1
-  by_cases hlevel : d.val ≤ p.val
-  · rw [dBandsAt_empty hlevel]
-    simp only [List.map_nil, List.sum_nil, add_zero]
-    exact dSlotJet_eq T slot σ L L' word hLdom hz' hlevel hreach
-  · obtain ⟨r, hx, htag, hfold⟩ := dHighJet_fold T slot σ L L' word hLdom hz' hlevel hreach
-    have hsum := dFold_band_sum T slot σ L Ls L' hL (dBandsAt (p := p) ⟨d, μ⟩)
-      (fun q hq => dMem_bandsAt hq) r htag word hz' hx
-    rw [hfold, hsum]
 
 private theorem deriv_tail_parent_slot_remainder_bound
     {R : PacketRequest m n k b} {W : PacketRequest m n k b} {ι : Type}
@@ -1721,46 +1098,6 @@ private theorem deriv_rawProduct_source_children_regroup
             if a + c ∈ output
             then value (Fin.snoc q.val.1 a, Fin.snoc q.val.2 c) else 0) := hrightSum.symm
 
-private theorem deriv_mixed_source_child_factor_coverage
-    {t : TransitionRequest m} {a : ℝ} {q : Fin m}
-    (ha : a ∈ (sourcePrefixTruncation (derivAtlas T slot σ).tree t.sign t.band
-      t.prefixValues t.budget).terms)
-    (hproduct : a ∈ (rawProductTree
-      (weightFamily T.atlas p π q).tree
-      (prefixFamily (symAtlas T.atlas σ q) q 0).tree).children
-        t.sign t.band t.prefixValues)
-    (u : RawProductIndex (weightFamily T.atlas p π q)
-      (prefixFamily (symAtlas T.atlas σ q) q 0) t.sign t.band.succ
-      (Fin.snoc t.prefixValues a)) :
-    (Fin.init u.val.1, Fin.init u.val.2) ∈
-        rawProductFiberFinset (weightFamily T.atlas p π q)
-          (prefixFamily (symAtlas T.atlas σ q) q 0) t.sign t.band.castSucc t.prefixValues ∧
-      u.val.1 (Fin.last t.band.val) ∈
-        (sourcePrefixTruncation (weightFamily T.atlas p π q).tree t.sign t.band
-          (Fin.init u.val.1)
-          (max 0 t.budget - min 0 (childLowerBound
-            (prefixFamily (symAtlas T.atlas σ q) q 0).tree t.sign t.band
-            (Fin.init u.val.2)) + 1)).terms ∧
-      u.val.2 (Fin.last t.band.val) ∈
-        (sourcePrefixTruncation (prefixFamily (symAtlas T.atlas σ q) q 0).tree
-          t.sign t.band (Fin.init u.val.2)
-          (max 0 t.budget - min 0 (childLowerBound
-            (weightFamily T.atlas p π q).tree t.sign t.band
-            (Fin.init u.val.1)) + 1)).terms ∧
-      u.val.1 (Fin.last t.band.val) + u.val.2 (Fin.last t.band.val) = a := by
-  have ha' := ((sourcePrefixTruncation (derivAtlas T slot σ).tree t.sign t.band
-    t.prefixValues t.budget).exact_terms a).mp ha
-  have hproductTrunc : a ∈ (sourcePrefixTruncation
-      (rawProductTree (weightFamily T.atlas p π q).tree
-        (prefixFamily (symAtlas T.atlas σ q) q 0).tree)
-      t.sign t.band t.prefixValues t.budget).terms :=
-    ((sourcePrefixTruncation (rawProductTree (weightFamily T.atlas p π q).tree
-      (prefixFamily (symAtlas T.atlas σ q) q 0).tree)
-      t.sign t.band t.prefixValues t.budget).exact_terms a).mpr ⟨hproduct, ha'.2⟩
-  exact deriv_rawProduct_source_children_coverage_local
-    (weightFamily T.atlas p π q) (prefixFamily (symAtlas T.atlas σ q) q 0)
-    t.sign t.band t.prefixValues t.budget a hproductTrunc u
-
 private def deriv_weightFamily_representativeAt
     (V : PacketAtlas Tag F n b) (p : Fin m) (π : Space p.val) (q : Fin m)
     (sign : Bool) (α : PacketLabel m) (lift : Tag) (x : ComplexSpace (n + k))
@@ -1899,18 +1236,6 @@ private theorem deriv_tailEvalOn_child_lift
       Hilbert16.PacketCalculus.packetLabel_eq_leaf' _ hlast
     rw [hleaf, L.terminal_lift]
     simp [deriv_childLift, hnext, ν]
-
-private noncomputable def deriv_evaluation_parent_representativeAt
-    {S : PacketRequest m n k b} {W : PacketRequest m n k b}
-    {T₀ : PacketTest F n b W} {E₀ : PacketEvaluation C T₀}
-    {V : PacketAtlas Tag F n b} (L : TailEvalOn S V E₀)
-    (sign : Bool) (band : Fin m) (pref : Space band.val) (z : ℂ)
-    (hz : z ∈ L.domain sign ⟨band.castSucc, pref⟩) :
-    RepresentativeAt (V.raw sign ⟨band.castSucc, pref⟩)
-      (E₀.lift sign band) (T₀.input z) := by
-  let r := deriv_evaluation_representativeAt L sign ⟨band.castSucc, pref⟩ z hz
-  exact ⟨r.representative, r.contains,
-    r.same_lift.trans (L.lift sign band pref)⟩
 
 private noncomputable def deriv_evaluation_child_representativeAt
     {S : PacketRequest m n k b} {W : PacketRequest m n k b}
@@ -2054,39 +1379,6 @@ private theorem derivRaw_representativeAt_filtered
       · exact ⟨lift, Set.mem_univ _, rfl⟩)
     products
 
-/-- An output label of the derivative request is a label of the tail request. -/
-private theorem output_label_tail (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m}
-    (hα : (sign, x) ∈ (tailRequested p π R).labels) :
-    (sign, x) ∈
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).labels := by
-  classical
-  simp only [tailRequested, Finset.mem_union] at hα ⊢
-  rcases hα with hα | hα
-  · refine Or.inl ?_
-    simp only [derivTailRequest, Finset.mem_union]
-    exact Or.inl (Or.inl hα)
-  · exact Or.inr hα
-
-/-- A label strictly above the owning band already belongs to the original request. -/
-private theorem high_label_mem (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m}
-    (hα : (sign, x) ∈ (tailRequested p π R).labels)
-    (hhigh : p.val < x.1.val) : (sign, x) ∈ R.labels := by
-  classical
-  simp only [tailRequested, Finset.mem_union] at hα
-  rcases hα with hα | hroot
-  · exact hα
-  · exfalso
-    have hval : x.1.val = p.val := by
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hroot
-      rcases hroot with h | h
-      · have h1 : x.1 = (⟨p.castSucc, π⟩ : PacketLabel m).1 :=
-          congrArg (fun t : Bool × PacketLabel m => t.2.1) h
-        exact congrArg (Fin.val : Fin (m + 1) → ℕ) h1
-      · have h1 : x.1 = (⟨p.castSucc, π⟩ : PacketLabel m).1 :=
-          congrArg (fun t : Bool × PacketLabel m => t.2.1) h
-        exact congrArg (Fin.val : Fin (m + 1) → ℕ) h1
-    exact lt_irrefl _ (hval ▸ hhigh)
-
 private theorem slot_derivative_mem (R : PacketRequest m n k b)
     {word : List (ComplexDerivativeSlot (n + k))} (hw : word ∈ R.derivatives) :
     word ++ [slot] ∈
@@ -2123,58 +1415,6 @@ private theorem symbol_derivatives_eq (q : Fin m) (R : PacketRequest m n k b) :
         (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)).derivatives := by
   unfold requestedTailRequest
   rfl
-
-/-- A contributing left fiber label is requested of the tail. -/
-private theorem fiber_tail_mem (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m}
-    {q : Fin m} (hα : (sign, x) ∈ R.labels) (hq : p ≤ q)
-    (hql : q.val < x.1.val) (pr : Space x.1.val × Space x.1.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign x.1 x.2)
-    (hU1 : UnderPrefix p π ⟨x.1, pr.1⟩) (_hU2 : UnderPrefix q 0 ⟨x.1, pr.2⟩) :
-    (sign, ⟨x.1, pr.1⟩) ∈
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).labels := by
-  classical
-  have hlist : (sign, (⟨x.1, pr.1⟩ : PacketLabel m)) ∈
-      derivTailFiberLabels T.atlas (symAtlas T.atlas σ) p π (sign, x) := by
-    unfold derivTailFiberLabels
-    refine List.mem_flatMap.mpr ⟨q, ?_, ?_⟩
-    · refine List.mem_filter.mpr ⟨Finset.mem_toList.mpr ?_, decide_eq_true ?_⟩
-      · simp only [bandsFrom, Finset.mem_filter, Finset.mem_univ, true_and]
-        exact hq
-      · exact hql
-    · refine List.mem_map.mpr ⟨pr, ?_, rfl⟩
-      refine List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, decide_eq_true ?_⟩
-      exact hU1
-  have hfin : (sign, (⟨x.1, pr.1⟩ : PacketLabel m)) ∈
-      (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).labels := by
-    simp only [derivTailRequest, Finset.mem_union]
-    exact Or.inl (Or.inr (List.mem_toFinset.mpr
-      (List.mem_flatMap.mpr ⟨(sign, x), Finset.mem_toList.mpr hα, hlist⟩)))
-  exact Finset.mem_union_left _ hfin
-
-/-- A contributing right fiber label is requested of the symbol at band `q`. -/
-private theorem fiber_symbol_mem (R : PacketRequest m n k b) {sign : Bool} {x : PacketLabel m}
-    {q : Fin m} (hα : (sign, x) ∈ R.labels) (_hq : p ≤ q)
-    (hql : q.val < x.1.val) (pr : Space x.1.val × Space x.1.val)
-    (hpr : pr ∈ mixedFiber T.atlas (symAtlas T.atlas σ) p π q sign x.1 x.2)
-    (_hU1 : UnderPrefix p π ⟨x.1, pr.1⟩) (hU2 : UnderPrefix q 0 ⟨x.1, pr.2⟩) :
-    (sign, ⟨x.1, pr.2⟩) ∈
-      (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)).labels := by
-  classical
-  have hlist : (sign, (⟨x.1, pr.2⟩ : PacketLabel m)) ∈
-      derivSymbolFiberLabels T.atlas (symAtlas T.atlas σ) p π q (sign, x) := by
-    unfold derivSymbolFiberLabels
-    split_ifs with hlt
-    · refine List.mem_map.mpr ⟨pr, ?_, rfl⟩
-      refine List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, decide_eq_true ?_⟩
-      exact hU2
-    · exact absurd hql hlt
-  have hfin : (sign, (⟨x.1, pr.2⟩ : PacketLabel m)) ∈
-      (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R).labels := by
-    simp only [derivSymbolRequest, Finset.mem_union]
-    refine Or.inl ?_
-    refine List.mem_toFinset.mpr ?_
-    refine List.mem_flatMap.mpr ⟨(sign, x), Finset.mem_toList.mpr hα, hlist⟩
-  exact Finset.mem_union_left _ hfin
 
 private theorem deriv_transitionWeightJet_eq_rateRepresentative
     {W : PacketRequest m n k b} {T : PacketTest F n b W}
@@ -3005,22 +2245,6 @@ private theorem deriv_symbol_fiber_label_mem (R : PacketRequest m n k b)
     refine ⟨pr, List.mem_filter.mpr ⟨Finset.mem_toList.mpr hpr, ?_⟩, rfl⟩
     simp [hsym]
   exact deriv_symbol_parent_label_mem T slot σ R q ht hu
-
-/-- The fringe use of a retained child of the derivative tree at an output transition is
-requested of the tail. -/
-private theorem deriv_output_child_use_mem (R : PacketRequest m n k b)
-    {t : TransitionRequest m} (ht : t ∈ R.transitions) {a : ℝ}
-    (ha : a ∈ (sourcePrefixTruncation (derivAtlas T slot σ).tree t.sign t.band
-      t.prefixValues t.budget).terms) :
-    (⟨t.sign, PacketLabel.child t.band t.prefixValues a, none, t.band, .fringe⟩ :
-      PacketDomainUse m) ∈
-      (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).domainUses := by
-  classical
-  have hsource := deriv_source_child_mem T slot σ ha
-  unfold derivTailRequest derivChildUses
-  apply List.mem_append_right
-  apply List.mem_flatMap.mpr
-  exact ⟨t, ht, List.mem_map.mpr ⟨a, Finset.mem_toList.mpr hsource, rfl⟩⟩
 
 /-- A coordinate below a cutoff stays below the cutoff of the fiber budget lowered by the
 other factor's lowest child. -/
@@ -4441,65 +3665,6 @@ private theorem deriv_symbol_root_eventuallyEq
     ring
   filter_upwards [hU.mem_nhds hxU] with y hy
   exact (heq hy.1.1).trans (hform hy)
-
-/-- A symbol raw, identified with the owning logarithmic derivative, has the same jets as
-`-exp(Λ) · D_slot Λ` at the retained rate representative. -/
-private theorem deriv_symbol_root_jet
-    {W : PacketRequest m n k b} {T₀ : PacketTest F n b W}
-    {E : PacketEvaluation C T₀}
-    (sign : Bool) (j : Fin m)
-    (g : LiftedFunction Tag (n + k))
-    (s₀ : ComplexDerivativeSlot (n + k))
-    (hg : LocalPacketFormula C g (owningSymbolFormula C sign j s₀))
-    (r : g.Representative) (htag : g.tag r = E.lift sign j)
-    (z : ℂ) (hx : T₀.input z ∈ g.domain r)
-    (rate : (C.logarithm sign j j).Representative)
-    (hrate : T₀.input z ∈ (C.logarithm sign j j).domain rate)
-    (hrateTag : (C.logarithm sign j j).tag rate = E.lift sign j)
-    (word : List (ComplexDerivativeSlot (n + k))) :
-    complexIndependentJet word (g.value r) (T₀.input z) =
-      complexIndependentJet word (fun y =>
-        -(Complex.exp ((C.logarithm sign j j).value rate y) *
-          complexIndependentJet [s₀] ((C.logarithm sign j j).value rate) y))
-        (T₀.input z) :=
-  (complexIndependentJet_eventuallyEq
-    (deriv_symbol_root_eventuallyEq sign j g s₀ hg r htag z hx rate hrate hrateTag)
-    word).self_of_nhds
-
-/-- A transition weight with one appended slot is the word-jet of `c` times the phase
-times the symbol raw. -/
-private theorem deriv_phase_symbol_weight
-    {W : PacketRequest m n k b} {T₀ : PacketTest F n b W}
-    {E : PacketEvaluation C T₀}
-    (sign : Bool) (j : Fin m) (c : ℝ) (z : ℂ)
-    (hz : z ∈ (T₀.geometry.room sign j).domain)
-    (g : LiftedFunction Tag (n + k))
-    (s₀ : ComplexDerivativeSlot (n + k))
-    (hg : LocalPacketFormula C g (owningSymbolFormula C sign j s₀))
-    (r : g.Representative) (htag : g.tag r = E.lift sign j)
-    (hx : T₀.input z ∈ g.domain r)
-    (rate : (C.logarithm sign j j).Representative)
-    (hrate : T₀.input z ∈ (C.logarithm sign j j).domain rate)
-    (hrateTag : (C.logarithm sign j j).tag rate = E.lift sign j)
-    (word : List (ComplexDerivativeSlot (n + k))) :
-    transitionWeightJet E sign j c (word ++ [s₀]) z =
-      complexIndependentJet word (fun y =>
-        (c : ℂ) * Complex.exp (-(c : ℂ) *
-          Complex.exp ((C.logarithm sign j j).value rate y)) *
-          (g.value r y)) (T₀.input z) := by
-  rw [deriv_phase_append_weight sign j c z hz rate hrate hrateTag s₀ word]
-  let x := T₀.input z
-  let Λ := (C.logarithm sign j j).value rate
-  have hnear :=
-    (deriv_symbol_root_eventuallyEq sign j g s₀ hg r htag z hx rate hrate hrateTag).symm
-  have hprod :
-      (fun y => (c : ℂ) * Complex.exp (-(c : ℂ) * Complex.exp (Λ y)) *
-        (-(Complex.exp (Λ y) * complexIndependentJet [s₀] Λ y))) =ᶠ[𝓝 x]
-      (fun y => (c : ℂ) * Complex.exp (-(c : ℂ) * Complex.exp (Λ y)) *
-        (g.value r y)) := by
-    filter_upwards [hnear] with y hy
-    rw [hy]
-  exact (complexIndependentJet_eventuallyEq hprod word).self_of_nhds
 
 /-- The Leibniz sum of an appended transition weight against a smooth factor is the
 word-jet of `c` times the phase times the symbol raw times that factor. -/
@@ -6293,23 +5458,6 @@ private theorem deriv_tail_only_child_domain
   exact deriv_eval_child_domain (pointCover := tailCover) (L i) t.sign t.band t.prefixValues c z
     (by simpa [tailRequested] using huse) hz
 
-/-- A label of the derivative tail request remains a label of the derivative demand. -/
-private theorem deriv_tail_request_label_in_demand
-    (R : PacketRequest m n k b) (hR : PrefixTailRequest p π R)
-    {sign : Bool} {α : PacketLabel m}
-    (hlabel : (sign, α) ∈
-      (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).labels) :
-    (sign, α) ∈ (derivDemand T slot σ R hR).labels := by
-  have hdem : (sign, α) ∈ (derivTailDemand T slot σ R hR).labels :=
-    (T.demand_refines (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)
-      ((derivRequestSpec T.atlas (symAtlas T.atlas σ) p π slot).tail R hR)).1
-      (Finset.mem_union_left _ hlabel)
-  exact (unionReq_refines_left
-      (unionReq (tailRequested p π R) (derivTailDemand T slot σ R hR))
-      (symbolDemands T slot σ R)).1
-    ((unionReq_refines_right (tailRequested p π R)
-      (derivTailDemand T slot σ R hR)).1 hdem)
-
 /-- Below the last band, each tail-request word of a retained tail child grows by at most
 an eighth on the output fringe. -/
 private theorem deriv_tail_only_later_jet
@@ -6422,73 +5570,6 @@ private theorem deriv_tail_only_slot_sum_decay
   intro c hc
   simpa using deriv_tail_only_requested_slot_decay T slot σ R L ht τ hτ H K tr word hword
     hwordW hz hc G Bweight D (hLater c hc) (hWeightFam c hc)
-
-/-- Below the last band the tail-only slot sum decays at the output budget. -/
-private theorem deriv_tail_only_nonterminal_slot_sum_decay
-    (R : PacketRequest m n k b)
-    {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    {B : DifferentiatedPacketBounds A E}
-    (L : ∀ i, TailEvalOn
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R))
-      T.atlas (E i))
-    {t : TransitionRequest m} (ht : t ∈ R.transitions)
-    (hj : t.band.val + 1 < m)
-    (τ : PrefixTruncation (derivAtlas T slot σ).tree t.sign t.band t.prefixValues t.budget)
-    (hτ : τ = sourcePrefixTruncation (derivAtlas T slot σ).tree t.sign t.band
-      t.prefixValues t.budget)
-    (H : RateThreshold m) (K : ℝ)
-    (tr : TailTransitionOn
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R))
-      T.atlas A E L
-      ⟨t.sign, t.band, t.prefixValues,
-        lowBudget t.budget (childLowerBound (symAtlas T.atlas σ t.band).tree
-          t.sign t.band 0)⟩ H K)
-    (word : List (ComplexDerivativeSlot (n + k)))
-    (hword : word ∈ R.derivatives) (hwordW : word ∈ W.derivatives)
-    {i : ι} {z : ℂ}
-    (bandStart : (A.test i).workingAnchor - R.backstep < z.re)
-    (hz : z ∈ ((A.test i).geometry.room t.sign t.band).fringe)
-    (G Bweight D : ℝ) (Hlater : RateThreshold m)
-    (hLater : ∀ (i : ι) (sign : Bool) (j : Fin m) (hj : j.val + 1 < m) (α : Space j.val) (a : ℝ),
-      (⟨sign, PacketLabel.child j α a, none, j, .fringe⟩ : PacketDomainUse m) ∈
-        (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).domainUses →
-      ∀ (word : List (ComplexDerivativeSlot (n + k))),
-        word ∈ (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R).derivatives →
-        ∀ z : ℂ, z ∈ ((A.test i).geometry.room sign j).fringe →
-          (A.test i).workingAnchor - R.backstep < z.re →
-          B.threshold.Ready (A.test i).path z.re →
-          Hlater.Ready (A.test i).path z.re →
-          ‖((L i).raw sign (PacketLabel.child j α a)).jet word z‖ ≤
-            Real.exp ((1 / 8) *
-              (((A.test i).geometry.determination sign j).scale j z).re + G))
-    (hB : B.threshold.Ready (A.test i).path z.re)
-    (hH : Hlater.Ready (A.test i).path z.re)
-    (hWeightFam : ∀ c, c ∈ tr.truncation.terms \ τ.terms →
-      ∀ u, u ∈ W.derivatives →
-        ‖transitionWeightJet (E i) t.sign t.band c u z‖ ≤
-          Hilbert16.PacketCalculus.SourceAlgebra.transitionWeightJetFactor F t.band u c
-            Bweight D *
-            Real.exp (-(c - 1 / 8) *
-              (((A.test i).geometry.determination t.sign t.band).scale t.band z).re)) :
-    ‖∑ c ∈ tr.truncation.terms \ τ.terms,
-      ((wordSplits word).map fun qp =>
-        transitionWeightJet (E i) t.sign t.band c qp.1 z *
-          ((L i).raw t.sign (PacketLabel.child t.band t.prefixValues c)).jet
-            (qp.2 ++ [slot]) z).sum‖ ≤
-      (∑ c ∈ tr.truncation.terms \ τ.terms,
-        (2 : ℝ) ^ word.length *
-          ((wordSplits word).map fun qp =>
-            Hilbert16.PacketCalculus.SourceAlgebra.transitionWeightJetFactor F t.band qp.1 c
-              Bweight D).sum *
-          Real.exp G) *
-        Real.exp (-t.budget *
-          (((A.test i).geometry.determination t.sign t.band).scale t.band z).re) := by
-  refine deriv_tail_only_slot_sum_decay T slot σ R L ht τ hτ H K tr word hword hwordW hz
-    G Bweight D ?_ hWeightFam
-  intro c hc u hu
-  exact deriv_tail_only_later_jet (bandStart := bandStart) T slot σ R L ht hj H K tr (Finset.mem_sdiff.mp hc).1
-    G Hlater hLater hz hB hH hu
 
 /-- On the owning fringe, an eighth-loss weight bound for every derivative of the test
 request is the below-side bound. -/
@@ -6660,7 +5741,6 @@ private theorem deriv_tail_request_child_coeffKey_mem (R : PacketRequest m n k b
   exact Finset.mem_union_right _ (mem_derivativeUseKeys.mpr
     ⟨_, List.mem_append_left _ (List.mem_flatMap.mpr ⟨t, ht,
       List.mem_flatMap.mpr ⟨u, hu, deriv_transition_childUse_mem ha⟩⟩), rfl⟩)
-
 
 /-- A retained tail child, terminal or not, grows by at most an eighth plus the larger of
 the later-child constant and the terminal constant. -/
@@ -6917,63 +5997,6 @@ private theorem deriv_tail_left_slot_symbol_at
     (deriv_symbol_root_representativeAt (symbolsCover := symbolsCover) T slot σ R Ls hp t.sign hz).same_lift
     (deriv_symbol_root_representativeAt (symbolsCover := symbolsCover) T slot σ R Ls hp t.sign hz).contains
     rate hrate hrateTag U hU hUchild hxU hUrate word
-
-set_option maxHeartbeats 2000000 in
-/-- The phase-slot sum over a tail truncation is the sum of the symbol-weighted child jets.
-Each child uses the representative selected with the truncation. -/
-private theorem deriv_tail_left_slot_symbol_family
-    (R : PacketRequest m n k b)
-    {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    (L : ∀ i, TailEvalOn
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R))
-      T.atlas (E i))
-    (Ls : ∀ i (q : Fin m) (h : p ≤ q), TailEvalOn
-      (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R))
-      (σ q h).atlas (E i))
-    {t : TransitionRequest m} (ht : t ∈ R.transitions) (hp : p ≤ t.band)
-    (H : RateThreshold m) (K : ℝ)
-    (tr : TailTransitionOn
-      (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R))
-      T.atlas A E L
-      ⟨t.sign, t.band, t.prefixValues,
-        lowBudget t.budget (childLowerBound (symAtlas T.atlas σ t.band).tree
-          t.sign t.band 0)⟩ H K)
-    {i : ι} {z : ℂ}
-    (tailCover : DerivCoversAt (L i) z)
-    (symbolsCover : ∀ q h, DerivCoversAt (Ls i q h) z)
-    (hz : z ∈ ((A.test i).geometry.room t.sign t.band).fringe)
-    (U : Set (ComplexSpace (n + k))) (hU : IsOpen U)
-    (hxU : (A.test i).input z ∈ U)
-    (child : ∀ a : tr.truncation.terms,
-      (T.atlas.raw t.sign (PacketLabel.child t.band t.prefixValues a.val)).Representative)
-    (hUchild : ∀ a : tr.truncation.terms,
-      U ⊆ (T.atlas.raw t.sign (PacketLabel.child t.band t.prefixValues a.val)).domain (child a))
-    (hchildTag : ∀ a : tr.truncation.terms,
-      (T.atlas.raw t.sign (PacketLabel.child t.band t.prefixValues a.val)).tag (child a) =
-        ((L i).raw t.sign (PacketLabel.child t.band t.prefixValues a.val)).lift)
-    (rate : (C.logarithm t.sign t.band t.band).Representative)
-    (hUrate : U ⊆ (C.logarithm t.sign t.band t.band).domain rate)
-    (hrateTag : (C.logarithm t.sign t.band t.band).tag rate = (E i).lift t.sign t.band)
-    (word : List (ComplexDerivativeSlot (n + k))) :
-    ∑ a : tr.truncation.terms,
-      ((wordSplits word).map fun qp =>
-        transitionWeightJet (E i) t.sign t.band a.val (qp.1 ++ [slot]) z *
-          ((L i).raw t.sign (PacketLabel.child t.band t.prefixValues a.val)).jet qp.2 z).sum =
-      ∑ a : tr.truncation.terms,
-        complexIndependentJet word (fun y =>
-          ((a.val : ℂ) * Complex.exp (-(a.val : ℂ) *
-            Complex.exp ((C.logarithm t.sign t.band t.band).value rate y)) *
-            (((σ t.band hp).atlas.raw t.sign ⟨t.band.castSucc, 0⟩).value
-              (deriv_symbol_root_representativeAt (symbolsCover := symbolsCover) T slot σ R Ls hp t.sign hz).representative y)) *
-            ((T.atlas.raw t.sign (PacketLabel.child t.band t.prefixValues a.val)).value
-              (child a) y))
-          ((A.test i).input z) := by
-  classical
-  refine Finset.sum_congr rfl ?_
-  intro a _
-  exact deriv_tail_left_slot_symbol_at (tailCover := tailCover) (symbolsCover := symbolsCover) T slot σ R L Ls ht hp H K tr a.property hz
-    U hU hxU (child a) (hUchild a) (hchildTag a) rate hUrate hrateTag word
 
 /-- The root jet of the band symbol expands by its transition at the budget lowered
 by the output tail. -/
@@ -8578,46 +7601,6 @@ section
 local instance {A B : RawCoefficientFamily Tag m n k b} {sign : Bool}
     {d : Fin (m + 1)} {μ : Space d.val} :
     DecidableEq (RawProductIndex A B sign d μ) := Classical.decEq _
-
-set_option maxHeartbeats 2000000 in
-/-- The mixed jet at an output child, after convolution, splits off the self-band fiber.
-The other raw-product indices stay in the remaining sum. -/
-private theorem deriv_self_band_jet_erase
-    {ι : Type} {W : PacketRequest m n k b}
-    {A : ControlledPacketTests F b W ι} {a : ι} {E : PacketEvaluation C (A.test a)}
-    {S₁ : PacketRequest m n k b} {S₂ : Fin m → PacketRequest m n k b}
-    (L : TailEvalOn S₁ T.atlas E)
-    (Ls : ∀ q (h : p ≤ q), TailEvalOn (S₂ q) (σ q h).atlas E)
-    {sign : Bool} (j : Fin m) (hp : p ≤ j)
-    (α : Space j.val) (c s : ℝ)
-    (hparent : (α, (0 : Space j.val)) ∈
-      rawPrefixProductFiber T.atlas.tree (symAtlas T.atlas σ j).tree sign
-        (Nat.le_of_lt j.isLt) α)
-    (hc : c ∈ T.atlas.tree.children sign j α)
-    (hs : s ∈ (symAtlas T.atlas σ j).tree.children sign j 0)
-    (hql : j.val < (nextLevel j).val)
-    (weight : List (ComplexDerivativeSlot (n + k)) → ℂ)
-    (word : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    derivTransition_wordConvolution weight
-        (fun v => dBandJetAt T slot σ L Ls sign (nextLevel j)
-          (Fin.snoc α (c + s)) j v z) word =
-      derivTransition_wordConvolution weight
-        (fun v => dPairLeibnizAt T slot σ (sign := sign) L Ls hp hql
-          (Fin.snoc α c) (Fin.snoc (0 : Space j.val) s) v z) word +
-      ∑ idx ∈ ((Finset.univ : Finset (RawProductIndex (weightFamily T.atlas p π j)
-          (prefixFamily (symAtlas T.atlas σ j) j 0) sign (nextLevel j)
-          (Fin.snoc α (c + s)))).erase
-          ⟨(Fin.snoc α c, Fin.snoc (0 : Space j.val) s),
-            deriv_self_band_fiber_mem T slot σ sign j α c s hparent hc hs⟩),
-        derivTransition_wordConvolution weight
-          (fun v => dPairLeibnizAt T slot σ (sign := sign) L Ls hp hql
-            idx.val.1 idx.val.2 v z) word := by
-  classical
-  rw [deriv_band_jet_convolution_sum T slot σ L Ls sign (nextLevel j)
-    (Fin.snoc α (c + s)) j hp hql weight word z]
-  rw [← Finset.add_sum_erase _ _
-    (Finset.mem_univ ⟨(Fin.snoc α c, Fin.snoc (0 : Space j.val) s),
-      deriv_self_band_fiber_mem T slot σ sign j α c s hparent hc hs⟩)]
 
 set_option maxHeartbeats 2000000 in
 /-- The retained tail-and-symbol pairs that sum to one output exponent, as raw-product indices
@@ -14977,104 +13960,6 @@ private theorem derivTransition_wordConvolution_comp_norm_le
     _ = (2 : ℝ) ^ (word.length + word.length) * (KA * KR) * KB := by rw [← pow_add]
     _ = (2 : ℝ) ^ (2 * word.length) * KA * KR * KB := by ring
 
-/-- A subword of an output derivative is a symbol-request derivative, and the symbol
-remainder there decays at the output budget. -/
-private theorem deriv_symbol_remainder_subword_decay
-    (R : PacketRequest m n k b)
-    {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    (Ls : ∀ i (q : Fin m) (h : p ≤ q), TailEvalOn
-      (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R))
-      (σ q h).atlas (E i))
-    (t : TransitionRequest m) (hp : p ≤ t.band)
-    (H : RateThreshold m) (K : ℝ)
-    (trs : Blueprint.TailTransitionOn
-      (requestedTailRequest t.band
-        (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π t.band R))
-      (σ t.band hp).atlas A E (fun a => Ls a t.band hp)
-      ⟨t.sign, t.band, 0,
-        lowBudget t.budget
-          (childLowerBound T.atlas.tree t.sign t.band t.prefixValues)⟩ H K)
-    (word : List (ComplexDerivativeSlot (n + k))) (hword : word ∈ R.derivatives)
-    (v : List (ComplexDerivativeSlot (n + k))) (hv : List.Sublist v word)
-    (i : ι) (z : ℂ) (bandStart : (A.test i).workingAnchor - R.backstep < z.re)
-    (hz : z ∈ ((A.test i).geometry.room t.sign t.band).fringe)
-    (hH : H.Ready (A.test i).path z.re) :
-    ‖trs.remainder i v z‖ ≤
-      max 0 K * Real.exp (-t.budget *
-        (((A.test i).geometry.determination t.sign t.band).scale t.band z).re) := by
-  let S := (((A.test i).geometry.determination t.sign t.band).scale t.band z).re
-  let Lbound := childLowerBound T.atlas.tree t.sign t.band t.prefixValues
-  have hS : 0 ≤ S := ((A.test i).geometry.scale_re_positive le_rfl hz.1).le
-  have hvSym : v ∈ (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π t.band R).derivatives :=
-    sub_derivative_symbol T slot σ R hword hv
-  have hvS : v ∈ (requestedTailRequest t.band
-      (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π t.band R)).derivatives :=
-    (symbol_derivatives_eq T slot σ t.band R).symm ▸ hvSym
-  have hlow := trs.estimate i v hvS z
-    ⟨(A.test i).mem_ownerRegion_onTail (Ls i t.band hp).room t.sign t.band .fringe bandStart hz,
-      bandStart.le, hH⟩
-  have hmax : 0 ≤ max 0 K := le_max_left _ _
-  have hKle : K ≤ max 0 K := le_max_right _ _
-  have hexp : 0 ≤ Real.exp (-lowBudget t.budget Lbound * S) := Real.exp_nonneg _
-  have hstep : K * Real.exp (-lowBudget t.budget Lbound * S) ≤
-      max 0 K * Real.exp (-lowBudget t.budget Lbound * S) :=
-    mul_le_mul_of_nonneg_right hKle hexp
-  have hdecay := deriv_lowBudget_decay_le t.budget Lbound S (max 0 K) hS hmax
-  exact hlow.trans (hstep.trans hdecay)
-
-/-- The symbol-remainder convolution decays at the output budget once the phase jet
-and the outer factor are bounded on the splits of the word. -/
-private theorem deriv_symbol_remainder_convolution_decay
-    (R : PacketRequest m n k b)
-    {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    (Ls : ∀ i (q : Fin m) (h : p ≤ q), TailEvalOn
-      (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R))
-      (σ q h).atlas (E i))
-    (t : TransitionRequest m) (hp : p ≤ t.band)
-    (H : RateThreshold m) (K : ℝ)
-    (trs : Blueprint.TailTransitionOn
-      (requestedTailRequest t.band
-        (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π t.band R))
-      (σ t.band hp).atlas A E (fun a => Ls a t.band hp)
-      ⟨t.sign, t.band, 0,
-        lowBudget t.budget
-          (childLowerBound T.atlas.tree t.sign t.band t.prefixValues)⟩ H K)
-    (word : List (ComplexDerivativeSlot (n + k))) (hword : word ∈ R.derivatives)
-    (i : ι) (z : ℂ) (bandStart : (A.test i).workingAnchor - R.backstep < z.re)
-    (hz : z ∈ ((A.test i).geometry.room t.sign t.band).fringe)
-    (hH : H.Ready (A.test i).path z.re)
-    (phase outer : List (ComplexDerivativeSlot (n + k)) → ℂ)
-    (KA KB : ℝ) (hKA : 0 ≤ KA) (hKB : 0 ≤ KB)
-    (hphase : ∀ uv ∈ wordSplits word, ∀ st ∈ wordSplits uv.1, ‖phase st.1‖ ≤ KA)
-    (houter : ∀ uv ∈ wordSplits word, ‖outer uv.2‖ ≤ KB) :
-    ‖derivTransition_wordConvolution
-        (derivTransition_wordConvolution phase (fun v => trs.remainder i v z)) outer word‖ ≤
-      (2 : ℝ) ^ (2 * word.length) * KA * max 0 K * KB *
-        Real.exp (-t.budget *
-          (((A.test i).geometry.determination t.sign t.band).scale t.band z).re) := by
-  let S := (((A.test i).geometry.determination t.sign t.band).scale t.band z).re
-  let KR := max 0 K * Real.exp (-t.budget * S)
-  have hKR : 0 ≤ KR := mul_nonneg (le_max_left _ _) (Real.exp_nonneg _)
-  have hrem : ∀ uv ∈ wordSplits word, ∀ st ∈ wordSplits uv.1,
-      ‖trs.remainder i st.2 z‖ ≤ KR := by
-    intro uv huv st hst
-    have hsub : List.Sublist st.2 word :=
-      (wordSplits_sublist uv.1 st hst).2.trans (wordSplits_sublist word uv huv).1
-    simpa [KR, S] using
-      deriv_symbol_remainder_subword_decay (bandStart := bandStart) T slot σ R Ls t hp H K trs word hword st.2 hsub
-        i z hz hH
-  have hcomp := derivTransition_wordConvolution_comp_norm_le word phase
-    (fun v => trs.remainder i v z) outer KA KR KB hKA hKR hKB hphase hrem houter
-  calc
-    ‖derivTransition_wordConvolution
-        (derivTransition_wordConvolution phase (fun v => trs.remainder i v z)) outer word‖ ≤
-        (2 : ℝ) ^ (2 * word.length) * KA * KR * KB := hcomp
-    _ = (2 : ℝ) ^ (2 * word.length) * KA * max 0 K * KB * Real.exp (-t.budget * S) := by
-      dsimp [KR]
-      ring
-
 /-- The constant tail exponent factors out of the phase jet, and the rest is the transition weight. -/
 private theorem deriv_scaled_phase_jet_norm_le
     {W : PacketRequest m n k b} {T₀ : PacketTest F n b W}
@@ -15100,69 +13985,6 @@ private theorem deriv_scaled_phase_jet_norm_le
   rw [← deriv_transitionWeightJet_eq_rateRepresentative sign j c z hz rate hrate htag word]
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left hweight (norm_nonneg _)
-
-/-- One retained tail child's symbol-remainder convolution decays at the output budget.
-The phase is the scaled transition weight, and the outer factor is bounded on splits. -/
-private theorem deriv_tail_symbol_remainder_one_decay
-    (R : PacketRequest m n k b)
-    {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {E : ∀ i, PacketEvaluation C (A.test i)}
-    (Ls : ∀ i (q : Fin m) (h : p ≤ q), TailEvalOn
-      (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R))
-      (σ q h).atlas (E i))
-    (t : TransitionRequest m) (hp : p ≤ t.band)
-    (H : RateThreshold m) (K : ℝ)
-    (trs : Blueprint.TailTransitionOn
-      (requestedTailRequest t.band
-        (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π t.band R))
-      (σ t.band hp).atlas A E (fun a => Ls a t.band hp)
-      ⟨t.sign, t.band, 0,
-        lowBudget t.budget
-          (childLowerBound T.atlas.tree t.sign t.band t.prefixValues)⟩ H K)
-    (c : ℝ)
-    (word : List (ComplexDerivativeSlot (n + k))) (hword : word ∈ R.derivatives)
-    (i : ι) (z : ℂ) (bandStart : (A.test i).workingAnchor - R.backstep < z.re)
-    (hz : z ∈ ((A.test i).geometry.room t.sign t.band).fringe)
-    (hH : H.Ready (A.test i).path z.re)
-    (rate : (C.logarithm t.sign t.band t.band).Representative)
-    (hrate : (A.test i).input z ∈ (C.logarithm t.sign t.band t.band).domain rate)
-    (htag : (C.logarithm t.sign t.band t.band).tag rate = (E i).lift t.sign t.band)
-    (U : Set (ComplexSpace (n + k))) (hU : IsOpen U)
-    (hx : (A.test i).input z ∈ U)
-    (hUrate : U ⊆ (C.logarithm t.sign t.band t.band).domain rate)
-    (Kw KB : ℝ) (hKw : 0 ≤ Kw) (hKB : 0 ≤ KB)
-    (hweight : ∀ w, List.Sublist w word →
-      ‖transitionWeightJet (E i) t.sign t.band c w z‖ ≤ Kw)
-    (childJet : List (ComplexDerivativeSlot (n + k)) → ℂ)
-    (hchild : ∀ uv ∈ wordSplits word, ‖childJet uv.2‖ ≤ KB) :
-    ‖derivTransition_wordConvolution
-        (derivTransition_wordConvolution
-          (fun p => complexIndependentJet p (fun y =>
-            (c : ℂ) * Complex.exp (-(c : ℂ) *
-              Complex.exp ((C.logarithm t.sign t.band t.band).value rate y)))
-            ((A.test i).input z))
-          (fun v => trs.remainder i v z))
-        childJet word‖ ≤
-      (2 : ℝ) ^ (2 * word.length) * (‖(c : ℂ)‖ * Kw) * max 0 K * KB *
-        Real.exp (-t.budget *
-          (((A.test i).geometry.determination t.sign t.band).scale t.band z).re) := by
-  let phase : List (ComplexDerivativeSlot (n + k)) → ℂ := fun p =>
-    complexIndependentJet p (fun y =>
-      (c : ℂ) * Complex.exp (-(c : ℂ) *
-        Complex.exp ((C.logarithm t.sign t.band t.band).value rate y)))
-      ((A.test i).input z)
-  let KA := ‖(c : ℂ)‖ * Kw
-  have hKA : 0 ≤ KA := mul_nonneg (norm_nonneg _) hKw
-  have hphase : ∀ uv ∈ wordSplits word, ∀ st ∈ wordSplits uv.1, ‖phase st.1‖ ≤ KA := by
-    intro uv huv st hst
-    have hsub : List.Sublist st.1 word :=
-      (wordSplits_sublist uv.1 st hst).1.trans (wordSplits_sublist word uv huv).1
-    have hjet := deriv_scaled_phase_jet_norm_le t.sign t.band c z hz.1 rate hrate htag
-      U hU hx hUrate st.1 (hweight st.1 hsub)
-    simpa [phase, KA] using hjet
-  simpa [phase, KA] using
-    deriv_symbol_remainder_convolution_decay (bandStart := bandStart) T slot σ R Ls t hp H K trs word hword i z hz hH
-      phase childJet KA KB hKA hKB hphase hchild
 
 /-- A sum of terms that each decay at the output budget decays with the sum of the constants. -/
 private theorem deriv_exp_sum_decay
@@ -16382,7 +15204,6 @@ private theorem deriv_output_remainder_five_decay
     Ka Kb Kc Kd Kf decay hjet ha' hb' hc' hd' hf'
   simpa [jet] using hbound
 
-
 /-- A finite family of conditions, each monotone in its bound and each met by some
 nonnegative bound, is met by one common nonnegative bound. -/
 private theorem deriv_finset_common_bound {α : Type*} (s : Finset α) (P : α → ℝ → Prop)
@@ -16423,7 +15244,6 @@ private theorem deriv_symbol_transition_term_source
   ((sourcePrefixTruncation V.tree u.sign u.band u.prefixValues u.budget).exact_terms a).mpr
     ⟨((tr.truncation.exact_terms a).mp ha).1, tr.truncation_terms a ha⟩
 
-
 private theorem deriv_tail_request_child_coeffKey_mem_of_transition (R : PacketRequest m n k b)
     {u : TransitionRequest m}
     (hu : u ∈ (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)).transitions)
@@ -16447,37 +15267,6 @@ private theorem deriv_symbol_request_child_coeffKey_mem (R : PacketRequest m n k
   obtain ⟨t, ht, hu⟩ := List.mem_flatMap.mp hu
   exact Finset.mem_union_right _ (mem_derivativeUseKeys.mpr
     ⟨_, List.mem_flatMap.mpr ⟨t, ht, List.mem_flatMap.mpr ⟨u, hu, deriv_transition_childUse_mem ha⟩⟩, rfl⟩)
-
-/-- A label of a symbol request is a label of the derivative demand. -/
-private theorem deriv_symbol_request_label_in_demand
-    (R : PacketRequest m n k b) (hR : PrefixTailRequest p π R) (q : Fin m) (h : p ≤ q)
-    {sign : Bool} {α : PacketLabel m}
-    (hlabel : (sign, α) ∈ (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R).labels) :
-    (sign, α) ∈ (derivDemand T slot σ R hR).labels := by
-  classical
-  have hq : q ∈ bandsFrom p := Finset.mem_filter.mpr ⟨Finset.mem_univ q, h⟩
-  have hat : (sign, α) ∈ (symbolDemandAt T slot σ R ⟨q, hq⟩).labels :=
-    ((σ q h).demand_refines (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)
-      ((derivRequestSpec T.atlas (symAtlas T.atlas σ) p π slot).symbol q h R)).1
-      (Finset.mem_union_left _ hlabel)
-  have hfold : ∀ (l : List {q : Fin m // q ∈ bandsFrom p}) (acc : PacketRequest m n k b),
-      (⟨q, hq⟩ : {q : Fin m // q ∈ bandsFrom p}) ∈ l →
-      (sign, α) ∈ (List.foldr (fun (x : {q : Fin m // q ∈ bandsFrom p})
-        (acc : PacketRequest m n k b) => unionReq (symbolDemandAt T slot σ R x) acc)
-        acc l).labels := by
-    intro l acc hl
-    induction l with
-    | nil => simp at hl
-    | cons y ys ih =>
-      simp only [List.foldr_cons]
-      rcases List.mem_cons.mp hl with hy | hys
-      · subst hy
-        exact (unionReq_refines_left _ _).1 hat
-      · exact (unionReq_refines_right _ _).1 (ih hys)
-  have hmem : (⟨q, hq⟩ : {q : Fin m // q ∈ bandsFrom p}) ∈ (bandsFrom p).attach.toList :=
-    Finset.mem_toList.mpr (Finset.mem_attach _ _)
-  have hsyms : (sign, α) ∈ (symbolDemands T slot σ R).labels := hfold _ _ hmem
-  exact (symbolDemands_refines T slot σ R hR).1 hsyms
 
 /-- One constant bounds every terminal label of the symbol request at band `q`, at every
 symbol-request word. -/
@@ -17231,38 +16020,6 @@ theorem derivTransitions_with_shape :
                   exact hbound
                 exact hrem.trans (mul_le_mul_of_nonneg_right hCK (Real.exp_nonneg _)) }, ?_⟩
     exact hτ
-
-/-- Project the source truncations and bounds of the derivative transitions.
-Source: 04-calculus.tex:157–158,280–313,356–402. -/
-theorem derivTransitions_exists :
-    ∃ need : PacketRequest m n k b → ℝ → ℝ,
-      (∀ (R : PacketRequest m n k b) (W K : ℝ), need (R.raiseSideWeight W) K = need R K) ∧
-      ∀ (R : PacketRequest m n k b) (hR : PrefixTailRequest p π R)
-        {W : PacketRequest m n k b} {ι : Type}
-        (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-        (B : DifferentiatedPacketBounds A E)
-        (L : ∀ a, TailEvalOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas (E a))
-        (Ls : ∀ a q (h : p ≤ q), TailEvalOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R)) (σ q h).atlas (E a))
-        (L' : ∀ a, TailEvalOn (tailRequested p π R) (derivAtlas T slot σ) (E a)),
-        (∀ a, DerivEvalSpec π T.atlas σ (derivAtlas T slot σ) (L a) (Ls a) (L' a)) →
-        TailBoundsOn (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas A E B L →
-        ∀ TBs : (∀ q (h : p ≤ q), Blueprint.TailBoundsOn (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R))
-          (σ q h).atlas A E B (fun a => Ls a q h)),
-        (∀ q h t ht, ∀ a ∈ ((TBs q h).transition t ht).truncation.terms, a < max 0 t.budget + 1) →
-        ∀ K : ℝ, PacketLabelGrowth A E (derivLeafDemand T slot σ R hR) K →
-          TailLabelGrowth (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R) (tailRequested p π (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R)) T.atlas A L
-            (T.growth (derivTailRequest T.atlas (symAtlas T.atlas σ) p π slot R) K) →
-          (∀ q (h : p ≤ q), TailLabelGrowth (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R) (requestedTailRequest q (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R))
-            (σ q h).atlas A (fun a => Ls a q h) ((σ q h).growth (derivSymbolRequest T.atlas (symAtlas T.atlas σ) p π q R) K)) →
-          need R K ≤ R.minimumSideWeight →
-          (derivLeafDemand T slot σ R hR).Refines W →
-          ∃ H : RateThreshold m, (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-            ∃ K' : ℝ, Nonempty (∀ t ∈ (tailRequested p π R).transitions,
-              {τ : TailTransitionOn (tailRequested p π R) (derivAtlas T slot σ) A E L' t H K' //
-                τ.truncation = sourcePrefixTruncation (derivAtlas T slot σ).tree t.sign t.band
-                  t.prefixValues t.budget}) := by
-  obtain ⟨need, hr, _, htr⟩ := derivTransitions_with_shape T slot σ
-  exact ⟨need, hr, htr⟩
 
 end
 

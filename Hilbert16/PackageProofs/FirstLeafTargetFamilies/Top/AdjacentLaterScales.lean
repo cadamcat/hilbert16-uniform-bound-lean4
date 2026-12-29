@@ -1,17 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
+import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.AdjacentScaleUpper
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.BandComparisons
 import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.CollarDefects
 import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.CutoffEnvelope
-import Hilbert16.PackageProofs.TerminalIsolation.InnerProxies.Construction.CutoffFringe
-import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
-import Hilbert16.Separation.JoinEnvelope
 /-!
 # Uniform adjacent later scales on old collars
 

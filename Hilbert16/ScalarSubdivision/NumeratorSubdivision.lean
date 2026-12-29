@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PhysicalNumeratorCuts
 /-! # Finite subdivision by a fixed leading numerator index -/
 
@@ -65,8 +61,5 @@ theorem dominantNumeratorSubdivision_piece (P : ScalarIdentityPiece A)
   let r := Fin.cast (dominantNumeratorSubdivision_count P c δ hcover) k
   exact ⟨r, by simpa only [r, Fin.cast_cast, Fin.cast_refl, id_eq] using
     dominantNumeratorSubdivision_piece_cast P c δ hcover r⟩
-
-#print axioms dominantNumeratorSubdivision
-#print axioms dominantNumeratorSubdivision_piece
 
 end Hilbert16.ScalarSubdivision

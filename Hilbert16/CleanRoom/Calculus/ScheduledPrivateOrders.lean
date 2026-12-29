@@ -1,21 +1,8 @@
-import Hilbert16.Blueprint.Controls
+import Hilbert16.CleanRoom.ListedLawDefs.Requests
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PlannedRoomFits
 import Hilbert16.CleanRoom.Calculus.PreparedWindowComparisonAtCut
 import Hilbert16.CleanRoom.Calculus.ScheduledAllActive
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # Higher finite jets on a fixed list of items
 
 Starting with one selected answer, increase only the word and numerical
@@ -25,7 +12,6 @@ are chosen before the backstep and side weight for this estimate.
 Source: `03-separation.tex:91–147,191–205`,
 `04-calculus.tex:34–77,223–231,494–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -95,8 +81,5 @@ theorem UniformFloors.privateOrders (full : D.UniformFloors)
       le_antisymm ((refines_iff.mp later.1).1.angle j) (later.2.1 j hj),
     (le_max_right _ _).trans controls.jet, (le_max_right _ _).trans controls.taylor,
     bounds.1.1, bounds.1.2, bounds.2, (le_max_right _ _).trans controls.backstep, (le_max_right _ _).trans controls.side⟩
-
-#print axioms addOrders_later
-#print axioms UniformFloors.privateOrders
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

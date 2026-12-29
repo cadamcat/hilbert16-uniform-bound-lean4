@@ -1,37 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoefficientContactBaselines
-import Hilbert16.ScalarSubdivision.CoefficientContactFields
 import Hilbert16.ScalarSubdivision.CoefficientContactKernels
-import Hilbert16.ScalarSubdivision.CoefficientIndexWeights
-import Hilbert16.ScalarSubdivision.CoefficientRationalCorrection
-import Hilbert16.ScalarSubdivision.CoefficientScalarFactors
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.FullCriticalPreparations
-import Hilbert16.ScalarSubdivision.JointSignedCriticalPreparation
-import Hilbert16.ScalarSubdivision.NearestRegions
+import Hilbert16.ScalarSubdivision.ActualNormalizedCriticalPreparation
 import Hilbert16.ScalarSubdivision.NormalizedDenominatorBounds
-import Hilbert16.ScalarSubdivision.NormalizedSignedPreparationData
-import Hilbert16.ScalarSubdivision.PreparedCoefficientCorrectionProfiles
-import Hilbert16.ScalarSubdivision.PureTimeSplit
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalRoomRestrictions
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.StateIndependentFactor
+import Hilbert16.ScalarSubdivision.CoefficientContactBaselines
+import Hilbert16.ScalarSubdivision.CoefficientIndexWeights
+import Hilbert16.ScalarSubdivision.CoefficientScalarFactors
 /-! # Outer analytic choices fixed before a displacement cutoff -/
 
 noncomputable section
@@ -67,15 +39,6 @@ theorem FullCriticalPreparation.actualSignedNormalizedProjection_argumentExponen
     (rfl : (F.prepared c).argumentExponent k =
       (F.signedNormalizedProjection c b).argumentExponent k)
 
-theorem FullCriticalPreparation.actualSignedNormalizedProjection_argumentCoefficient_eq
-    (c : Fin F.partition.count) (k : Fin (F.prepared c).argumentCount) :
-    (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).argumentCoefficient k =
-      (F.signedNormalizedProjection c b).argumentCoefficient k :=
-  (rfl : (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).argumentCoefficient k =
-      (F.prepared c).argumentCoefficient k).trans
-    (rfl : (F.prepared c).argumentCoefficient k =
-      (F.signedNormalizedProjection c b).argumentCoefficient k)
-
 theorem FullCriticalPreparation.actualSignedNormalizedProjection_exponent_eq
     (c : Fin F.partition.count) (k : Fin (signedNormalizationCount M q)) :
     (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).exponent k =
@@ -88,11 +51,6 @@ theorem FullCriticalPreparation.actualSignedNormalizedProjection_exponent_eq
 theorem FullCriticalPreparation.actualSignedNormalizedProjection_unit_prepared
     (c : Fin F.partition.count) (k : Fin (signedNormalizationCount M q)) :
     (F.actualSignedNormalizedProjection hsub hcoord hscalar η₀ b D hN c).unit k =
-      (F.prepared c).unit (normalizedSignedSlot n m M q b k) := rfl
-
-theorem FullCriticalPreparation.signedNormalizedProjection_unit_prepared
-    (c : Fin F.partition.count) (k : Fin (signedNormalizationCount M q)) :
-    (F.signedNormalizedProjection c b).unit k =
       (F.prepared c).unit (normalizedSignedSlot n m M q b k) := rfl
 
 end SignedActualTransport
@@ -367,12 +325,5 @@ theorem FullCriticalPreparation.exists_precut_outer_analytic_choices
     have hη_le : η ≤ (choice i).contactη := hη i (Finset.mem_univ i)
     refine ⟨(choice i).shrink hδs_le hδk_le hη_le hδpos (choice iη).contactη_pos hδle
       (choice iη).contactη_le, rfl, rfl, rfl⟩
-
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_argumentExponent_eq
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_exponent_eq
-#print axioms FullCriticalPreparation.actualSignedNormalizedProjection_unit_prepared
-#print axioms FullCriticalPreparation.signedNormalizedProjection_unit_prepared
-#print axioms PrecutIndexChoice.exists
-#print axioms FullCriticalPreparation.exists_precut_outer_analytic_choices
 
 end Hilbert16.ScalarSubdivision

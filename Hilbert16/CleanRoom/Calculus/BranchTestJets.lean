@@ -1,33 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.BranchOneRoom
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CoreSquare
 import Hilbert16.CleanRoom.Calculus.FarRay
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.RealBackstep
-import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideBranchRays
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # The branch of a wide square along the tests of a family
 
 At the far columns of a tuned family the real branch lies near the limiting root, and its positive jets are paid
@@ -35,7 +11,6 @@ by those of the ordinary tests and by the smallest clock. The free ray and the a
 the column alone.
 Source: `04-calculus.tex:46–77,540–605,675–687,839–869,943–967`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -150,7 +125,6 @@ theorem CoreSquare.branchTestJets_at {S : CoreSquare P} (anchors : PacketRegimeW
   rw [← compare]
   exact paid
 
-
 /-- The jets of the branch along the real rays of a tuned family, for one order. -/
 theorem CoreSquare.branchTestJets {S : CoreSquare P} (reads : S.RegionReads) (anchors : PacketRegimeWitness C₀)
     {level : ℝ} (nonneg : 0 ≤ level) (region : farFree F level ⊆ S.context.freeDomain) (room : CoreRoom S)
@@ -161,25 +135,5 @@ theorem CoreSquare.branchTestJets {S : CoreSquare P} (reads : S.RegionReads) (an
   obtain ⟨box, N, compact, fit, openN, inN, strips⟩ := exists_jetStrips b opened inside
   obtain ⟨jets, h⟩ := CoreSquare.branchTestJets_at anchors nonneg region room B d branch compact fit strips
   exact ⟨N, jets, openN, inN, h⟩
-
-/-- Over a square read in one room up to each order, the jets of the branch along the real rays of a tuned family are
-bounded, for each bound of the orders, in one neighbourhood for every order up to the bound.
-Source: `04-calculus.tex:46–77,663–709,795–869`. -/
-theorem CoreSquare.roomBranchTestJets {S : CoreSquare P} (reads : S.OneRoomReads) (anchors : PacketRegimeWitness C₀)
-    {level : ℝ} (nonneg : 0 ≤ level) (region : farFree F level ⊆ S.context.freeDomain) (room : CoreRoom S)
-    (B : RealOrdinaryBranch room.problem) {ρ : ℝ} (radius : 0 < ρ) :
-    ∀ top : ℕ, ∃ N : Set (Space n), IsOpen N ∧ b ∈ N ∧ ∀ d ≤ top, ∃ jets : ℕ,
-      S.BranchTestJetsIn room B d N jets ρ := by
-  intro top
-  obtain ⟨N₀, opened₀, inside₀, points⟩ := reads.points anchors top
-  obtain ⟨κ₀, κ0, all⟩ := branchRayJets_at S anchors room B opened₀ inside₀ radius
-  obtain ⟨box, N, compact, fit, openN, inN, strips⟩ :=
-    exists_jetStrips b (isOpen_ball (x := Blueprint.complexify b) (ε := κ₀)) (mem_ball_self κ0)
-  exact ⟨N, openN, inN, fun d le =>
-    CoreSquare.branchTestJets_at anchors nonneg region room B d (all d 0 (points d le)) compact fit strips⟩
-
-#print axioms CoreSquare.branchTestJets_at
-#print axioms CoreSquare.branchTestJets
-#print axioms CoreSquare.roomBranchTestJets
 
 end Hilbert16.CleanRoom

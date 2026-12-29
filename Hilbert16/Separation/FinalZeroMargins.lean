@@ -1,19 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BarrierDerivative
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.FinalDerivative
-import Hilbert16.Separation.FinalMargins
-import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.GoodPhase
 import Hilbert16.Separation.OuterZeros
-import Hilbert16.Separation.SmallestLog
-import Hilbert16.Separation.TerminalBarrier
+import Hilbert16.Separation.FinalMargins
 /-!
 Mean-value estimates for the actual final corrected side. Every outer
 zero stays a quantitative distance above the preserved good contour,
@@ -185,7 +171,3 @@ theorem inwardBiasedCoupledBarrier_smallest_zero_gap_lower
   exact (div_le_iff₀ (by positivity)).mpr (by nlinarith [hratio])
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.analyticAt_terminalInwardBarrier_smallest_of_reference_floor
-#print axioms Hilbert16.Separation.terminalInwardBarrier_smallest_vertical_sub_le
-#print axioms Hilbert16.Separation.inwardBiasedCoupledBarrier_smallest_zero_gap_lower

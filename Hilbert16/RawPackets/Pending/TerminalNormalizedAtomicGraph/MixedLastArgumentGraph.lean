@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallRegimes
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphCoordinates
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphEmbeddings
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedEndpointArguments
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferGraph
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
 /-! # The last original argument vector on a finite regular graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -90,10 +72,6 @@ theorem mixedLastArgumentSlots_actual (swapped : Bool) (R : KernelJetRewriting K
     (terminalExtensionNewEmbedding a (MixedMiddleTransferExtra a S R.extra) a j)) = _
   rw [terminalExtensionNewEmbedding_projection,mixedLastArgumentGraph_branch_actual C V swapped R hzero hx hcut,
     terminalExtensionNewProjection_append]
-
-theorem mixedLastArgumentCalls_sources (R : KernelJetRewriting K words)
-    (sources : ∀ j, PrimitiveLibraryChartCohortSources (mixedMiddleTransferCalls C V R j).primitive.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (mixedLastArgumentCalls C V R j).primitive.library := sources
 
 theorem mixedLastArgumentCalls_regimes (swapped : Bool) (R : KernelJetRewriting K words)
     (hzero : [] ∈ words) (point : ℕ → Space a)

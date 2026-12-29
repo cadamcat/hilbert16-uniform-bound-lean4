@@ -1,22 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
 import Hilbert16.OrdinaryPacketPackages.Affine.DatumSource
-import Hilbert16.OrdinaryPacketPackages.Affine.Differentiated
-import Hilbert16.OrdinaryPacketPackages.Affine.Evaluation
 import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
-import Hilbert16.OrdinaryPacketPackages.Affine.Plans
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Targets
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-!
 # Path states and availability under an affine ordinary change
 
@@ -81,8 +65,6 @@ theorem joinRequest_heldDemandsKept {R : PacketRequest m n k b} {R' : PacketRequ
   ⟨joinRequest_wordsKept b c L kept.words, ⟨kept.items.labels, kept.items.uses,
     kept.items.normalizations, kept.items.transitions, kept.items.earlierTransitions⟩, kept.entries⟩
 
-#print axioms joinRequest_heldDemandsKept
-
 /-- Availability carried to the transported core. -/
 def pullDatumAvailability (P : AffineDatumSource Tag F n b)
     (V : PacketAvailability P.core P.data.plan) :
@@ -112,13 +94,5 @@ def pullDatumAvailability (P : AffineDatumSource Tag F n b)
     exact ⟨pullAnchorTests b c L P I, history, fun q =>
       ⟨congrArg (pullRequest b c L) (hh q).1, heq_pullPacketTest b c L (hh q).1 (hh q).2.1,
         (hh q).2.2⟩⟩
-
-/-- Specialize the carried availability to a real packet field. -/
-def pullAvailability (P : RealPacketField Tag F n b)
-    (V : PacketAvailability P.core P.data.plan) :=
-  pullDatumAvailability b c L (AffineDatumSource.ofReal P) V
-
-
-#print axioms pullDatumAvailability
 
 end Hilbert16.OrdinaryPacketPackages

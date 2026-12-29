@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ProjectionCount.BlockDerivative
 import Hilbert16.ProjectionCount.LevelDerivative
-import Hilbert16.ProjectionCount.ZeroLevelChart
 /-!
 # Regular values of projections retaining parameters
 
@@ -175,8 +172,3 @@ theorem retained_projection_bad_values_null {b k n : ℕ}
   rwa [himage] at hnull
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.derivative_precomp_equiv_bijective_iff
-#print axioms Hilbert16.ProjectionCount.derivative_postcomp_equiv_bijective_iff
-#print axioms Hilbert16.ProjectionCount.retained_parameter_derivative_bijective_iff
-#print axioms Hilbert16.ProjectionCount.retained_projection_bad_values_null

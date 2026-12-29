@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.LeadingTargets
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootStart
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.RegimeNear
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationCharts.PacketReferenceTargets
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Formal vanishing from the ordinary samples of a retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -107,9 +78,6 @@ theorem ordinary_samples_of_array_zero (P : RealPacketField T F n b)
   · intro i
     simp [packetFreeInput]
 
-#print axioms array_zero_of_ordinary_samples
-#print axioms ordinary_samples_of_array_zero
-
 variable {source : RootCertificate P A} {E D : ScheduledPreparedEndpoint source}
   {p : ScheduledPreparedRetention E D}
 
@@ -161,8 +129,6 @@ theorem coefficientPullback_injective : Function.Injective p.coefficientPullback
   change f (p.fillOrdinary t ∘ p.ordinary) = g (p.fillOrdinary t ∘ p.ordinary) at ht
   rwa [p.fillOrdinary_project] at ht
 
-#print axioms coefficientPullback_injective
-
 end ScheduledPreparedRetention
 
 /-- The retested field has zero expansion exactly when the original
@@ -198,7 +164,5 @@ theorem ScheduledPreparedRetention.SameStage.array_zero_iff {sub : ℕ → ℕ}
     filter_upwards [samples, tends.eventually vanish] with t agree vanishes
     filter_upwards [agree, same.strict.tendsto_atTop.eventually vanishes] with a hv hz
     exact hv.trans hz
-
-#print axioms ScheduledPreparedRetention.SameStage.array_zero_iff
 
 end Hilbert16.CleanRoom

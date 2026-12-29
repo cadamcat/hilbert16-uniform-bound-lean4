@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketNonvacuity
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.PacketRestrictionComposition
 /-! # The histories chosen for the primitive retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -37,34 +30,6 @@ def RetestAnchorFamily (D : PacketData K) (B : PacketRegimeWitness K)
 def RetestAnchorFamily.history {D : PacketData K} {B : PacketRegimeWitness K}
     {R : PacketRequest M N L b'}
     (family : RetestAnchorFamily D B R) : ℕ → D.availability.History := family.val
-
-theorem RetestAnchorFamily.request_eq {D : PacketData K} {B : PacketRegimeWitness K}
-    {R : PacketRequest M N L b'}
-    (family : RetestAnchorFamily D B R) (q : ℕ) :
-    (D.availability.state (family.history q)).request = (D.plan R).working := by
-  obtain ⟨_,_,_,_,attached⟩ := family.property
-  exact (attached q).1
-
-private theorem same_anchor_input {R R' : PacketRequest M N L b'}
-    {left : PacketTest F' N b' R} {right : PacketTest F' N b' R'}
-    (request : R = R') (test : HEq left right) :
-    left.input left.workingAnchor = right.input right.workingAnchor := by
-  subst R'
-  rw [eq_of_heq test]
-
-/-- The fitted histories use a strictly increasing subsequence of the
-prescribed real anchors. Source: `04-calculus.tex:46–77,1109–1125`. -/
-theorem RetestAnchorFamily.anchor_points {D : PacketData K} {B : PacketRegimeWitness K}
-    {R : PacketRequest M N L b'} (family : RetestAnchorFamily D B R) :
-    ∃ s : ℕ → ℕ, StrictMono s ∧ ∀ q,
-      let test := (D.availability.state (family.history q)).family.test ()
-      test.input test.workingAnchor = fun j => (B.point (s q) j : ℂ) := by
-  obtain ⟨targets,tests,offset,onRegime,attached⟩ := family.property
-  refine ⟨fun q => tests.subsequence q + offset,
-    fun _ _ h => Nat.add_lt_add_right (tests.strictMono h) _, fun q => ?_⟩
-  exact (same_anchor_input (attached q).1 (attached q).2.1).trans
-    ((tests.anchor_input q).trans
-      (congrArg (fun x : Space (N + L) => fun j => (x j : ℂ)) (onRegime (tests.subsequence q))))
 
 /-- Every finite request admits a tail of the prescribed saturated real
 anchors. Ordinary convergence places this tail in the request's room.
@@ -121,22 +86,5 @@ def SelectedRetestHistory {D : PacketData K} {B : PacketRegimeWitness K}
     (selected : ∀ R, RetestAnchorFamily D B R) (h : D.availability.History) : Prop :=
   ∃ (R : PacketRequest M N L b') (q : ℕ),
     Relation.ReflTransGen (RetestHistoryStep D) ((selected R).history q) h
-
-theorem SelectedRetestHistory.anchor {D : PacketData K} {B : PacketRegimeWitness K}
-    {selected : ∀ R, RetestAnchorFamily D B R}
-    (R : PacketRequest M N L b') (q : ℕ) : SelectedRetestHistory selected ((selected R).history q) :=
-  ⟨R,q,.refl⟩
-
-theorem SelectedRetestHistory.later {D : PacketData K} {B : PacketRegimeWitness K}
-    {selected : ∀ R, RetestAnchorFamily D B R}
-    {h : D.availability.History} (prior : SelectedRetestHistory selected h)
-    (R : PacketRequest M N L b') (extension : LaterRequestExtension (D.availability.state h).request R)
-    (words : HeldDemandsKept (D.availability.state h).request R) :
-    SelectedRetestHistory selected (D.availability.next h R extension words) := by
-  obtain ⟨start,q,steps⟩ := prior
-  exact ⟨start,q,steps.tail ⟨R, extension, words, rfl⟩⟩
-
-#print axioms RetestAnchorFamily.anchor_points
-#print axioms RetestAnchorFamily.ofRegime
 
 end Hilbert16.CleanRoom.Refinement

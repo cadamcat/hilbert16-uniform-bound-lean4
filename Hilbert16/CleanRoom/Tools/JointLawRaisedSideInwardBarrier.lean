@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.SideDeriv
-import Hilbert16.FlagContours.Slice
-import Hilbert16.FlagContours.Trig
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 /-! # Positivity of the raised barrier inward of its selected zero -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -167,8 +157,5 @@ theorem raisedSide_barrier_positive_inward (G : AngularGeometry P) {sign : Bool}
     simpa only [sub_zero] using derivative v h sine
   simpa only [sub_zero] using raisedSide_barrier_positive_inward_at_power G G.sidePower_lower
     (G.error.nonnegative u) inside sideInside below lower error large later (by simpa only [sub_zero] using zero) d
-
-#print axioms raisedSide_barrier_positive_inward_at_power
-#print axioms raisedSide_barrier_positive_inward
 
 end Hilbert16.CleanRoom.JointGrowth

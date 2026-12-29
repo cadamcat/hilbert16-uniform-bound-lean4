@@ -1,35 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.PassageDefs
-import Hilbert16.AdditiveA.PassagePath
-import Hilbert16.AdditiveA.PassageSector
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.InverseActionDeriv
-import Hilbert16.AdditiveA.Pending.PassageSectorWide
-import Hilbert16.AdditiveA.Pending.PolygonObstacle
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.AdditiveB.ChargeBaseFlow
 import Hilbert16.AdditiveB.ChargeCoreFraction
-import Hilbert16.AdditiveB.ComplexPassage
-import Hilbert16.AdditiveB.PassageDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.DummyMirror
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLibraries.AdditiveBCommonPrimitives
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBParameterDomain
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBPoint
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCoefficientLibrary
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Regularity of a dummy-charge flow above the passage cut -/
 
 noncomputable section
@@ -1226,25 +1196,9 @@ private def explicitDummyRadiusConst {S : AdditiveBSpec}
       (T.stateRadius / (576 * explicitDriftMajorantConst T K))) /
     (2 : ℝ) ^ (explicitDummyRadiusExp S K)
 
-private lemma explicitDummyRadiusConst_pos {S : AdditiveBSpec}
-    (T : AdditiveBResidualTransformation S) (K : ℕ) :
-    0 < explicitDummyRadiusConst T K := by
-  unfold explicitDummyRadiusConst
-  have hm := explicitMixedMajorantConst_pos T K
-  have hd := explicitDriftMajorantConst_pos T K
-  have hs := T.stateRadius_positive
-  refine div_pos (lt_min (by norm_num) (lt_min (div_pos hs (by positivity))
-    (div_pos hs (by positivity)))) (pow_pos (by norm_num) _)
-
 private def explicitDummyRadius {S : AdditiveBSpec}
     (T : AdditiveBResidualTransformation S) (K : ℕ) (Q : ℂ) : ℝ :=
   explicitDummyRadiusConst T K / (1 + ‖Q‖) ^ (explicitDummyRadiusExp S K)
-
-private lemma explicitDummyRadius_pos {S : AdditiveBSpec}
-    (T : AdditiveBResidualTransformation S) (K : ℕ) (Q : ℂ) :
-    0 < explicitDummyRadius T K Q := by
-  unfold explicitDummyRadius
-  exact div_pos (explicitDummyRadiusConst_pos T K) (pow_pos (by linarith [norm_nonneg Q]) _)
 
 set_option maxHeartbeats 1600000 in
 private lemma explicitDummyRadius_scaled_bounds_local {S : AdditiveBSpec}

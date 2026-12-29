@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.ClockActual
-import Hilbert16.BoxKernels.PowerNozero.LayerSpec
 import Hilbert16.BoxKernels.PowerNozero.LongSubarc
-import Hilbert16.BoxKernels.PowerNozero.MainPath
 import Hilbert16.BoxKernels.PowerNozero.SpecCover
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
 /-!
 # Estimates for the nozero box catalog
 
@@ -107,9 +100,5 @@ theorem mainPoint_mem_domain (L : BoxLayerData N.profiles.count N.factor.ordinar
     erw [mainPoint_input]; exact hz
   · show ‖layerParam _ _ _ _ - L.spec.base.parameterCenter‖ < M.pSlack
     erw [mainPoint_param]; exact hp
-
-#print axioms le_two_abs_sub_of_ratio
-#print axioms mono_trim_left
-#print axioms mainPoint_mem_domain
 
 end Hilbert16.BoxKernels

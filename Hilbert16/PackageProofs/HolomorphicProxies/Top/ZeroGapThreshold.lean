@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.DerivativeControl
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandBias
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.ZeroGapBounds
 /-!
 # A common threshold for the good-to-zero gap

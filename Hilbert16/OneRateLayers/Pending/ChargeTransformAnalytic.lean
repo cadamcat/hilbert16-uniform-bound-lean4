@@ -1,22 +1,5 @@
-import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Dimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Index
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
-import Hilbert16.OneRateLayers.Pending.OneRateBoxOpen
 import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
+import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
 import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # Analyticity of the truncated transform modulo the charge ideal

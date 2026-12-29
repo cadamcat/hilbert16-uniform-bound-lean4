@@ -1,11 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedNativePathEstimates
 import Hilbert16.CleanRoom.Calculus.PreparedNativeReferenceFloors
 /-! # Real estimates of the same continued native path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -77,8 +75,5 @@ theorem PreparedNativeRealBounds.transfer {P Q : FreePath F} {start width C : �
   · intro j h u past large
     have rate' := rate ⟨j.val - 1, by have := j.isLt; omega⟩ u past
     simpa only [rate', D j, anchors] using estimate.exceptional_speed j h u past ((D j).symm ▸ large)
-
-#print axioms FreePath.native_log_rate_eq
-#print axioms PreparedNativeRealBounds.transfer
 
 end Hilbert16.CleanRoom

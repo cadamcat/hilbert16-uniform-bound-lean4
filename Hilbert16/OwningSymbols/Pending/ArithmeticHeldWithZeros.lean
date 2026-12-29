@@ -1,48 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.ArithmeticHeldEntries
 import Hilbert16.OwningSymbols.Pending.ArithmeticHeldLaws
-import Hilbert16.OwningSymbols.Pending.ArithmeticOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.BandUseOrigins
-import Hilbert16.OwningSymbols.Pending.FactorEntryPrefixNext
-import Hilbert16.OwningSymbols.Pending.FactorRequests
-import Hilbert16.OwningSymbols.Pending.SummandMainEntries
-import Hilbert16.OwningSymbols.Pending.SummandRequests
 import Hilbert16.OwningSymbols.Pending.TailHeldWithZerosAdapters
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.ArithmeticCore
 /-! # Held arithmetic preparations with the core's fixed zero items
 
 Source: 03-separation.tex:91–112,132–147 and 04-calculus.tex:245–268,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -222,8 +185,5 @@ theorem productTailCoreOf_heldWithZeros (T₁ : PacketTailCore C D p π g)
   normalProductTailCoreOf_heldWithZeros (normalTailCoreOf T₁) (normalTailCoreOf T₂)
     (normalTailCoreOf_spec T₁).2.1 (normalTailCoreOf_spec T₂).2.1 nonneg₁ nonneg₂ control
     (normalTailCoreOf_heldWithZeros T₁ first) (normalTailCoreOf_heldWithZeros T₂ second)
-
-#print axioms sumTailCoreOf_heldWithZeros
-#print axioms productTailCoreOf_heldWithZeros
 
 end Hilbert16.OwningSymbols

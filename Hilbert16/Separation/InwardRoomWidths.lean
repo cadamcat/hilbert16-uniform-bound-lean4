@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.InwardRooms
 /-!
 Polynomial real-rate control preserves quantitative widths when an
@@ -126,7 +125,3 @@ theorem exists_inwardRoom_width_bounds (geometry : AngularGeometry P)
     (hgap sign u hu)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.rate_le_reference_power
-#print axioms Hilbert16.Separation.inwardRoom_side_lower_of_rate_le_power
-#print axioms Hilbert16.Separation.exists_inwardRoom_width_bounds

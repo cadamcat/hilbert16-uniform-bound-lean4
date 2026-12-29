@@ -1,10 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Seam cutoff constructors and piece-coverage helpers
 
@@ -106,91 +101,5 @@ theorem seamCutoffValue_eq_one_of_le {sign : Bool} {g w : ℝ → ℝ} {z : ℂ}
       linarith
     linarith
   rw [Real.smoothTransition.one_of_one_le hge, Complex.ofReal_one]
-
-/-- $C^\infty$ seam cutoff (`ContDiffOn ℝ (⊤ : ℕ∞) value domain`, i.e. smooth of
-order `∞` rather than real-analytic `ω = (⊤ : WithTop ℕ∞)`).
-Source: 03-separation.tex:270–294. -/
-structure SmoothSeamCutoff (domain : Set ℂ) where
-  value : ℂ → ℂ
-  smooth : ContDiffOn ℝ (⊤ : ℕ∞) value domain
-  real_range : ∀ z ∈ domain, value z ∈ Complex.ofReal '' Set.Icc (0 : ℝ) 1
-
-/-- Construct a $C^\infty$ seam cutoff on `B.collar` from any $C^\infty$ center
-`g` and positive $C^\infty$ width `w` on `Set.Ioi B.start`.
-Source: 03-separation.tex:270–294. -/
-def BandRoom.smoothSeamCutoffOf {sign : Bool} (B : BandRoom sign)
-    (g w : ℝ → ℝ)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) g (Set.Ioi B.start))
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u) :
-    SmoothSeamCutoff B.collar where
-  value := seamCutoffValue sign g w
-  smooth := (seamCutoffValue_contDiffOn hg hw hw_pos).mono (fun _ hz => hz.1.1)
-  real_range := fun z _ => seamCutoffValue_mem_real_Icc sign g w z
-
-theorem BandRoom.smoothSeamCutoffOf_join_left {sign : Bool} (B : BandRoom sign)
-    (g w : ℝ → ℝ)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) g (Set.Ioi B.start))
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u)
-    (hleft : ∀ u, B.start < u → B.good u - B.collarWidth u / 2 ≤ g u - w u / 2)
-    {z : ℂ} (hz : z ∈ B.collar)
-    (h : signedHeight sign z ≤ B.good z.re - B.collarWidth z.re / 2) :
-    (B.smoothSeamCutoffOf g w hg hw hw_pos).value z = 0 :=
-  seamCutoffValue_eq_zero_of_le (hw_pos z.re hz.1.1) (h.trans (hleft z.re hz.1.1))
-
-theorem BandRoom.smoothSeamCutoffOf_join_right {sign : Bool} (B : BandRoom sign)
-    (g w : ℝ → ℝ)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) g (Set.Ioi B.start))
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) w (Set.Ioi B.start))
-    (hw_pos : ∀ u, B.start < u → 0 < w u)
-    (hright : ∀ u, B.start < u → g u + w u / 2 ≤ B.good u + B.collarWidth u / 2)
-    {z : ℂ} (hz : z ∈ B.collar)
-    (h : B.good z.re + B.collarWidth z.re / 2 ≤ signedHeight sign z) :
-    (B.smoothSeamCutoffOf g w hg hw hw_pos).value z = 1 :=
-  seamCutoffValue_eq_one_of_le (hw_pos z.re hz.1.1) ((hright z.re hz.1.1).trans h)
-
-/-- When a band room's `good` and `collarWidth` functions are $C^\infty$ on
-`Set.Ioi B.start`, `B.smoothSeamCutoffOfRoom` directly gives a
-`SmoothSeamCutoff B.collar` satisfying `join_left` and `join_right`. -/
-def BandRoom.smoothSeamCutoffOfRoom {sign : Bool} (B : BandRoom sign)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) B.good (Set.Ioi B.start))
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) B.collarWidth (Set.Ioi B.start)) :
-    SmoothSeamCutoff B.collar :=
-  B.smoothSeamCutoffOf B.good B.collarWidth hg hw B.collar_positive
-
-theorem BandRoom.smoothSeamCutoffOfRoom_join_left {sign : Bool} (B : BandRoom sign)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) B.good (Set.Ioi B.start))
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) B.collarWidth (Set.Ioi B.start))
-    {z : ℂ} (hz : z ∈ B.collar)
-    (h : signedHeight sign z ≤ B.good z.re - B.collarWidth z.re / 2) :
-    (B.smoothSeamCutoffOfRoom hg hw).value z = 0 :=
-  B.smoothSeamCutoffOf_join_left B.good B.collarWidth hg hw B.collar_positive
-    (fun _ _ => le_rfl) hz h
-
-theorem BandRoom.smoothSeamCutoffOfRoom_join_right {sign : Bool} (B : BandRoom sign)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) B.good (Set.Ioi B.start))
-    (hw : ContDiffOn ℝ (⊤ : ℕ∞) B.collarWidth (Set.Ioi B.start))
-    {z : ℂ} (hz : z ∈ B.collar)
-    (h : B.good z.re + B.collarWidth z.re / 2 ≤ signedHeight sign z) :
-    (B.smoothSeamCutoffOfRoom hg hw).value z = 1 :=
-  B.smoothSeamCutoffOf_join_right B.good B.collarWidth hg hw B.collar_positive
-    (fun _ _ => le_rfl) hz h
-
-/-- Every requested raw band label `(sign, ⟨j.castSucc, prefixCoefficients ell j⟩) ∈ R.labels`
-covers the admitted part of its band (at or below the side, in the working window) in
-the evaluation domain `E.domain sign ⟨j.castSucc, prefixCoefficients ell j⟩`
-by `E.requested_band`. Source: 03-separation.tex:91–147,270–294,1065–1116. -/
-theorem PacketEvaluation.coupledPieceCoverage_of_rawLabels
-    {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
-    {C : PacketCore Tag F n b} {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} (E : PacketEvaluation C T)
-    {p : Fin m} {ell : Space m}
-    (hraw : ∀ sign (j : Fin m), j ≤ p →
-      (sign, ⟨j.castSucc, prefixCoefficients ell j⟩) ∈ R.labels)
-    (sign : Bool) (j : Fin m) (hj : j ≤ p) :
-    T.admittedRegion E.coverageThreshold sign j .band ⊆
-      E.domain sign ⟨j.castSucc, prefixCoefficients ell j⟩ :=
-  E.requested_band sign j (prefixCoefficients ell j) (hraw sign j hj)
 
 end Hilbert16.Blueprint

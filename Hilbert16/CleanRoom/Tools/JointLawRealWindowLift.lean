@@ -1,60 +1,15 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BoundedHistoryRates
 import Hilbert16.CleanRoom.Calculus.BoundedHistoryReadiness
-import Hilbert16.CleanRoom.Calculus.BoundedStripReadback
-import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWindowInputRead
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.ClippedFreeCalibration
-import Hilbert16.CleanRoom.Calculus.EarlierFamilyTests
-import Hilbert16.CleanRoom.Calculus.ExactAnchors
-import Hilbert16.CleanRoom.Calculus.ExplicitFreePath
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RateGapLevels
-import Hilbert16.CleanRoom.Calculus.RecedingWindowTrials
-import Hilbert16.CleanRoom.Calculus.RoomRays
-import Hilbert16.CleanRoom.Calculus.ServedCertifiedWindow
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.FormulaSelect
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawBoundedRoomRays
-import Hilbert16.CleanRoom.Tools.JointLawFinishWindowLift
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
-import Hilbert16.CleanRoom.Tools.JointLawLiftBands
-import Hilbert16.CleanRoom.Tools.JointLawRoomsAtColumns
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawServedLift
-import Hilbert16.CleanRoom.Tools.JointLawWindowCertifiedHistories
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
 import Hilbert16.CleanRoom.Tools.JointLawWindowLiftSample
+import Hilbert16.CleanRoom.Tools.JointLawFinishWindowLift
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealGeometry
+import Hilbert16.CleanRoom.Calculus.RecedingWindowTrials
+import Hilbert16.CleanRoom.Calculus.ClippedFreeCalibration
 import Hilbert16.CleanRoom.Tools.JointLawWindowRealPool
-import Hilbert16.CleanRoom.Tools.JointLawWindowRealReply
 import Hilbert16.CleanRoom.Tools.JointLawWindowTrackedRestriction
-import Hilbert16.CleanRoom.Tools.JointLawWindowTrialPool
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # The bounded point lift through the native real-column reply -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -310,51 +265,5 @@ theorem exists_windowTrackedPoints_along_realPool_withGeometry (P : OwnAnswers V
   obtain ⟨anglesKeep, powerKeep⟩ := geometry q
   exact ⟨anglesKeep.trans (reads (select q)).2.2.2.2.2.2.2.2.2.2.2.2.1,
     powerKeep.trans (reads (select q)).2.2.2.2.2.2.2.2.2.2.2.2.2⟩
-
-/-- The original series of trials with a prescribed lead common to the points. -/
-theorem exists_windowTrackedPoints_of_realPool_withGeometry (P : OwnAnswers V growth) (a : P.answers.Answer)
-    (regime : PacketRegimeWitness C₀) {depth : RayDepth V.chart} {side lead : ℝ} {jets : ℕ}
-    (service : WindowServesRoomsAt V.chart V.mark V.order V.power near depth jets (P.answers.working a) side lead)
-    (lead0 : 0 ≤ lead) (backgrounds : WindowBackgroundsIn V.chart near V.order)
-    (within : (P.answers.working a).ordinary.larger ⊆ near) (realRoom : RealNeighbourhood V.chart near)
-    (outputTaylor : 10 ≤ (P.answers.working a).taylorOrder) :
-    ∃ (need : ℕ) (Dfix : ℝ),
-      ∀ {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι} {carried : V.Carries A}
-        {s : ℝ} {s0 : 0 < s}, WindowLiftReference depth A carried s0 →
-        W.ordinary.larger ⊆ (P.answers.working a).ordinary.smaller → side ≤ W.minimumSideWeight →
-        (∀ j, 4 * W.maximumJoinEpsilon j ≤ (P.answers.working a).maximumJoinEpsilon j) →
-        need ≤ W.jetOrder → need ≤ W.taylorOrder → (∀ i, (A.test i).geometry.bufferPower ≤ 8) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - W.backstep)) →
-        ∀ lift : ι → Bool → Fin m → Tag, (∀ i, lift i = V.mark (A.test i).path.freeLog) →
-          WindowTrackedPointsAtWithGeometry P near a A lift side (s + Dfix) := by
-  obtain ⟨need, Dfix, points⟩ := exists_windowTrackedPoints_along_realPool_withGeometry P a regime
-    service lead0 backgrounds within realRoom outputTaylor
-  refine ⟨need, Dfix, fun {_W} {_ι} {_A} {_carried} {_s} {_s0} B fit weight angles jet taylor buffer explicit lift marks => ?_⟩
-  exact WindowTrackedPointsAlongWithGeometry.fixed P (points B fit weight angles jet taylor buffer explicit lift marks)
-
-/-- The selected cofinal family with its original numerical point comparisons. -/
-theorem exists_windowTrackedPoints_of_realPool (P : OwnAnswers V growth) (a : P.answers.Answer)
-    (regime : PacketRegimeWitness C₀) {depth : RayDepth V.chart} {side lead : ℝ} {jets : ℕ}
-    (service : WindowServesRoomsAt V.chart V.mark V.order V.power near depth jets (P.answers.working a) side lead)
-    (lead0 : 0 ≤ lead) (backgrounds : WindowBackgroundsIn V.chart near V.order)
-    (within : (P.answers.working a).ordinary.larger ⊆ near) (realRoom : RealNeighbourhood V.chart near)
-    (outputTaylor : 10 ≤ (P.answers.working a).taylorOrder) :
-    ∃ (need : ℕ) (Dfix : ℝ),
-      ∀ {W : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b W ι} {carried : V.Carries A}
-        {s : ℝ} {s0 : 0 < s}, WindowLiftReference depth A carried s0 →
-        W.ordinary.larger ⊆ (P.answers.working a).ordinary.smaller → side ≤ W.minimumSideWeight →
-        (∀ j, 4 * W.maximumJoinEpsilon j ≤ (P.answers.working a).maximumJoinEpsilon j) →
-        need ≤ W.jetOrder → need ≤ W.taylorOrder → (∀ i, (A.test i).geometry.bufferPower ≤ 8) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - W.backstep)) →
-        ∀ lift : ι → Bool → Fin m → Tag, (∀ i, lift i = V.mark (A.test i).path.freeLog) →
-          WindowTrackedPointsAt P near a A lift side (s + Dfix) := by
-  obtain ⟨need, Dfix, points⟩ := exists_windowTrackedPoints_of_realPool_withGeometry P a regime
-    service lead0 backgrounds within realRoom outputTaylor
-  refine ⟨need, Dfix, fun {_W} {_ι} {_A} {_carried} {_s} {_s0} B fit weight angles jet taylor buffer explicit lift marks => ?_⟩
-  exact WindowTrackedPointsAtWithGeometry.forget P (points B fit weight angles jet taylor buffer explicit lift marks)
-
-#print axioms exists_windowTrackedPoints_along_realPool_withGeometry
-#print axioms exists_windowTrackedPoints_of_realPool_withGeometry
-#print axioms exists_windowTrackedPoints_of_realPool
 
 end Hilbert16.CleanRoom.JointGrowth

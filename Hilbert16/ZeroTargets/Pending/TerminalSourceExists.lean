@@ -1,53 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.StartRestrictedGeometry
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.PackageProofs.TerminalIsolation.Narrowing.Domains
-import Hilbert16.PackageProofs.TerminalIsolation.PreparedData
-import Hilbert16.PacketCalculus.ExponentialTranslation
-import Hilbert16.Retest.FormalArray
-import Hilbert16.RootTargets.RootThreshold
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.ComplexCorrectionPackage
-import Hilbert16.Separation.CoupledGrowthPropagation
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerBarrierAngle
-import Hilbert16.Separation.InnerLevels
-import Hilbert16.Separation.InnerMaximum
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.Pending.CoupledRealValue
-import Hilbert16.Separation.Pending.InnerBarrierMaximum
-import Hilbert16.Separation.Pending.InnerGoodImBound
-import Hilbert16.Separation.Pending.InnerGoodSlab
-import Hilbert16.Separation.Pending.OuterCoupledGrowth
-import Hilbert16.Separation.Pending.ReferenceBackstep
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SourceEnvelopePackage
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.ZeroTargets.AnalyticDepth
 import Hilbert16.ZeroTargets.TerminalIsolation
+import Hilbert16.Separation.Pending.CoupledRealValue
 /-!
 Zero subtrees: the terminal source data of a prefix whose request already has the
 terminal room, the terminal collar uses and the terminal transition.
@@ -63,7 +16,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {D : PacketData C} {V : PacketPathSupply C D}
-
 
 theorem terminalNormalizer_analytic {m k : ℕ} {F : FlagSignature m k}
     {P : FreePath F} (lf : Fin k) (a : ℝ) :
@@ -174,13 +126,6 @@ theorem terminalNarrowRoom_side {m k : ℕ} {F : FlagSignature m k}
     {P : FreePath F} (geometry : AngularGeometry P) (p : Fin m)
     (sign : Bool) (j : Fin m) :
     (terminalNarrowRoom geometry p sign j).side = (geometry.room sign j).side := by
-  unfold terminalNarrowRoom
-  split_ifs <;> rfl
-
-private theorem terminalNarrowRoom_upper {m k : ℕ} {F : FlagSignature m k}
-    {P : FreePath F} (geometry : AngularGeometry P) (p : Fin m)
-    (sign : Bool) (j : Fin m) :
-    (terminalNarrowRoom geometry p sign j).upper = (geometry.room sign j).upper := by
   unfold terminalNarrowRoom
   split_ifs <;> rfl
 
@@ -664,42 +609,6 @@ private theorem terminalPacketSource_mulFactor {Tag : Type} {m n k : ℕ} {F : F
             _ = s.prefactor * Real.exp c *
                 Real.exp (-(lam * s.precision) * s.cost z) := by rw [hAB]
 
-private theorem terminalPacketSource_retainPrecision {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} {E : PacketEvaluation C T}
-    {sign : Bool} {j : Fin m} {H : RateThreshold m}
-    (s : PacketSource E sign j H) (f : ℂ → ℂ) (precision : ℝ)
-    (hprecision : 0 < precision) (hbelow : precision ≤ s.precision)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, H.Ready T.path z.re → s.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (s.precision - precision) * s.cost z) :
-    ∃ s' : PacketSource E sign j H, s'.mechanism = s.mechanism ∧
-      s'.value = (fun z => f z * s.value z) ∧ s'.cost = s.cost ∧
-      s'.costLower = s.costLower ∧ s'.precision = precision ∧ s'.prefactor = s.prefactor := by
-  let lam := precision / s.precision
-  have hlam : 0 < lam := div_pos hprecision s.precision_positive
-  have hlam1 : lam ≤ 1 := (div_le_one s.precision_positive).2 hbelow
-  have hlamEq : lam * s.precision = precision := by
-    dsimp [lam]
-    field_simp [s.precision_positive.ne']
-  have hcoeff : (1 - lam) * s.precision = s.precision - precision := by
-    rw [← hlamEq]
-    ring
-  have hgap : ∀ z, (1 - lam) * s.precision * s.cost z =
-      (s.precision - precision) * s.cost z := by
-    intro z
-    rw [hcoeff]
-  obtain ⟨s', hmech, hvalue, hcost, hcostLower, hprec, hprefactor⟩ :=
-    terminalPacketSource_mulFactor s f lam hlam hlam1 0
-      (by
-        intro z hz hready hnz
-        rw [hgap]
-        simpa using hf z hz hready hnz)
-  refine ⟨s', hmech, hvalue, hcost, hcostLower, ?_, ?_⟩
-  · calc
-      s'.precision = lam * s.precision := hprec
-      _ = precision := hlamEq
-  · simpa using hprefactor
-
 theorem terminalPacketSource_retainPrecision_addConstant
     {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
     {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {T : PacketTest F n b R}
@@ -732,15 +641,6 @@ theorem terminalPacketSource_retainPrecision_addConstant
   calc
     s'.precision = lam * s.precision := hprec
     _ = precision := hlamEq
-
-private def terminalFormulaEvaluation_subset {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} {E : PacketEvaluation C T}
-    {f : PacketFormula C} {D D' : Set ℂ}
-    (S : FormulaEvaluation E f D) (hsub : D' ⊆ D) : FormulaEvaluation E f D' where
-  atom_domains := fun atom ha => hsub.trans (S.atom_domains atom ha)
-  jet := S.jet
-  local_formula := fun z hz => S.local_formula z (hsub hz)
 
 def terminalNarrowGeometry {m k : ℕ} {F : FlagSignature m k}
     {P : FreePath F} (geometry : AngularGeometry P) (p : Fin m)
@@ -1185,83 +1085,6 @@ noncomputable def terminalFormulaEvaluation {Tag : Type} {m n k : ℕ}
     · intro word
       rw [dite_eq_left hz]
 
-private theorem terminalFormula_word_at_atoms {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} {E : PacketEvaluation C T}
-    {f : PacketFormula C} {D : Set ℂ} (S : FormulaEvaluation E f D)
-    {z : ℂ} (hz : z ∈ D) (word : List (ComplexDerivativeSlot (n + k))) :
-    ∃ v : PacketAtom C → ComplexSpace (n + k) → ℂ,
-      S.jet word z = complexIndependentJet word (f.eval v) (T.input z) ∧
-        ∀ atom ∈ f.atoms, ∀ w : List (ComplexDerivativeSlot (n + k)),
-          complexIndependentJet w (v atom) (T.input z) =
-            (atom.evaluation E).jet w z := by
-  obtain ⟨W, v, hW, hzW, hatoms, _, hjet⟩ := S.local_formula z hz
-  refine ⟨v, hjet word, ?_⟩
-  intro atom hatom w
-  obtain ⟨r, htag, hWdom, heq⟩ := hatoms atom hatom
-  have hin : T.input z ∈ atom.function.domain r := hWdom hzW
-  have hD := S.atom_domains atom hatom hz
-  obtain ⟨W', r', _, hzW', htag', hrep⟩ :=
-    (atom.evaluation E).locally_represented z hD
-  obtain ⟨hin', hjets⟩ := hrep z ⟨hzW', hD⟩
-  let U := W ∩ atom.function.domain r ∩ atom.function.domain r'
-  have hU : IsOpen U := (hW.inter (atom.function.domain_open r)).inter
-    (atom.function.domain_open r')
-  have hxin : T.input z ∈ U := ⟨⟨hzW, hin⟩, hin'⟩
-  have heqU : ∀ x ∈ U, v atom x = atom.function.value r' x := by
-    intro x hx
-    have hoverlap := atom.function.overlap r r' (htag.trans htag'.symm)
-      ⟨hx.1.2, hx.2⟩
-    exact (heq hx.1.1).trans hoverlap
-  have hjetEq : ∀ w : List (ComplexDerivativeSlot (n + k)),
-      Set.EqOn (complexIndependentJet w (v atom))
-        (complexIndependentJet w (atom.function.value r')) U := by
-    intro w
-    induction w with
-    | nil => exact heqU
-    | cons slot rest ih =>
-        intro x hx
-        simp only [complexIndependentJet]
-        have hrest : Set.EqOn (complexIndependentJet rest (v atom))
-            (complexIndependentJet rest (atom.function.value r')) U := by
-          intro y hy
-          exact ih hy
-        have hev := hrest.eventuallyEq_of_mem (hU.mem_nhds hx)
-        rw [Filter.EventuallyEq.fderiv_eq hev]
-  calc
-    complexIndependentJet w (v atom) (T.input z) =
-        complexIndependentJet w (atom.function.value r') (T.input z) := hjetEq w hxin
-    _ = (atom.evaluation E).jet w z := (hjets w).symm
-
-private theorem terminalFormula_readings_overlap {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
-    {R : PacketRequest m n k b} {T : PacketTest F n b R} {E : PacketEvaluation C T}
-    {f g : PacketFormula C} {D₁ D₂ : Set ℂ}
-    (S : FormulaEvaluation E f D₁) (Ueval : FormulaEvaluation E g D₂)
-    {z : ℂ} (hzS : z ∈ D₁) (hzU : z ∈ D₂) :
-    ∃ (vS vU : PacketAtom C → ComplexSpace (n + k) → ℂ)
-      (W : Set (ComplexSpace (n + k))),
-      IsOpen W ∧ T.input z ∈ W ∧
-        (∀ atom, atom ∈ f.atoms → atom ∈ g.atoms →
-          Set.EqOn (vS atom) (vU atom) W) ∧
-        (∀ word, S.jet word z = complexIndependentJet word (f.eval vS) (T.input z)) ∧
-        (∀ word, Ueval.jet word z = complexIndependentJet word (g.eval vU) (T.input z)) := by
-  obtain ⟨W₁, vS, hW₁, hx₁, hatoms₁, _, hjet₁⟩ := S.local_formula z hzS
-  obtain ⟨W₂, vU, hW₂, hx₂, hatoms₂, _, hjet₂⟩ := Ueval.local_formula z hzU
-  let W := W₁ ∩ W₂
-  have hW : IsOpen W := hW₁.inter hW₂
-  have hxW : T.input z ∈ W := ⟨hx₁, hx₂⟩
-  refine ⟨vS, vU, W, hW, hxW, ?_, hjet₁, hjet₂⟩
-  intro atom hatom₁ hatom₂ x hx
-  obtain ⟨r₁, htag₁, hdom₁, heq₁⟩ := hatoms₁ atom hatom₁
-  obtain ⟨r₂, htag₂, hdom₂, heq₂⟩ := hatoms₂ atom hatom₂
-  have hoverlap := atom.function.overlap r₁ r₂ (htag₁.trans htag₂.symm)
-    ⟨hdom₁ hx.1, hdom₂ hx.2⟩
-  calc
-    vS atom x = atom.function.value r₁ x := heq₁ hx.1
-    _ = atom.function.value r₂ x := hoverlap
-    _ = vU atom x := (heq₂ hx.2).symm
-
 private theorem terminalLogReading_exponential_coordinate {Tag : Type} {m n k : ℕ}
     {F : FlagSignature m k} {b : Space n} {C : PacketCore Tag F n b}
     {R : PacketRequest m n k b} {T : PacketTest F n b R} {E : PacketEvaluation C T}
@@ -1496,29 +1319,6 @@ theorem terminalIndependentJet_add {d : ℕ}
       change fderiv ℝ (complexIndependentJet rest (fun y => f y + g y)) x
         (Pi.single slot.1 (if slot.2 then Complex.I else 1)) = _
       rw [hlocal.fderiv_eq, fderiv_fun_add hdf hdg, add_apply]
-      rfl
-
-private theorem terminalIndependentJet_sub {d : ℕ}
-    {f g : ComplexSpace d → ℂ} {U : Set (ComplexSpace d)}
-    (hU : IsOpen U) (hf : ContDiffOn ℝ (⊤ : ℕ∞) f U)
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) g U)
-    (word : List (ComplexDerivativeSlot d)) {x : ComplexSpace d} (hx : x ∈ U) :
-    complexIndependentJet word (fun y => f y - g y) x =
-      complexIndependentJet word f x - complexIndependentJet word g x := by
-  induction word generalizing x with
-  | nil => rfl
-  | cons slot rest ih =>
-      have hlocal : complexIndependentJet rest (fun y => f y - g y) =ᶠ[𝓝 x]
-          fun y => complexIndependentJet rest f y - complexIndependentJet rest g y := by
-        filter_upwards [hU.mem_nhds hx] with y hy
-        exact ih hy
-      have hdf := ((terminalIndependentJet_smooth hU hf rest).contDiffAt
-        (hU.mem_nhds hx)).differentiableAt (by simp)
-      have hdg := ((terminalIndependentJet_smooth hU hg rest).contDiffAt
-        (hU.mem_nhds hx)).differentiableAt (by simp)
-      change fderiv ℝ (complexIndependentJet rest (fun y => f y - g y)) x
-        (Pi.single slot.1 (if slot.2 then Complex.I else 1)) = _
-      rw [hlocal.fderiv_eq, fderiv_fun_sub hdf hdg, sub_apply]
       rfl
 
 private def terminalCoordinateExpFactor {d : ℕ} (j : Fin d) (c : ℂ)

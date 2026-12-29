@@ -1,18 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.PayloadRawGermCopies
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LateralMonomial
 /-! # Local raw germs of current monomials in the chart frame -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -128,8 +118,5 @@ theorem symmetricMonomial_rawGermCopiesAt_of_chart
       newMark x inside
   exact ⟨⟨⟨old.representative.1, next⟩, member, mark⟩,
     currentMonomial_same_germ old.representative.2 next regular backgrounds γ old.contains member⟩
-
-#print axioms bandMonomial_rawGermCopiesAt_of_chart
-#print axioms symmetricMonomial_rawGermCopiesAt_of_chart
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

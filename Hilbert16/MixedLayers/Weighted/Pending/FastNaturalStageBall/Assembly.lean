@@ -1,39 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartImbalance
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartParameter
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleFree
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedChartPoleMargin
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartDomain
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.FastValueAnalytic
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Bins
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Pending.FastNaturalStageBall.DiffTaylor
 import Hilbert16.MixedLayers.Weighted.Pending.FastNaturalStageBall.PointFacts
-import Hilbert16.MixedLayers.Weighted.Pending.FastNaturalStageBall.PolydiscRoom
-import Hilbert16.MixedLayers.Weighted.Pending.FastPoleInverseLate
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastRoomSubWide
-import Hilbert16.MixedLayers.Weighted.Pending.FastWideRoomOpen
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.ExtractSum
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
 /-!
 # The natural-charge stage comparison on a ball: assembly
 
@@ -95,13 +61,6 @@ private theorem natBall_poly_exp (U a : ℝ) (hU : 0 ≤ U) (ha : 0 < a) (N : �
           (Real.exp (a / 2 * T) * Real.exp (-(a / 2 * T)))) * Real.exp (-(a / 2 * T)) := by rw [he]; ring
     _ ≤ (1 + U) ^ N * 2 ^ N * (1 + (N.factorial : ℝ) * (a / 2)⁻¹ ^ N) * Real.exp (-(a / 2 * T)) := by
         rw [he2, mul_one]; gcongr
-
-/-- The extraction does not depend on the room. -/
-private theorem natBall_extract_room {E : FlagChartExtension D} (P : FlagPresentation E)
-    (R₁ R₂ : Set ((Fin P.count → ℂ) × ComplexSpace n)) (h₁ : IsOpen R₁) (h₂ : IsOpen R₂)
-    (v : (Fin P.count → ℂ) × ComplexSpace n → ℂ) (hv₁ : AnalyticOnNhd ℂ v R₁) (hv₂ : AnalyticOnNhd ℂ v R₂)
-    (j : ℕ) (hj : j ≤ m) (α : Space j) :
-    (P.withRoomValue R₁ h₁ v hv₁).extract j hj α = (P.withRoomValue R₂ h₂ v hv₂).extract j hj α := rfl
 
 private theorem natBall_wide_true {A : PrimitiveFlagMap (.mixed S C) D} (g : MixedUnbalancedGeometry A 1)
     (Φ : MixedFastChartLibrary S) (κ : MixedFastConstants g Φ) (ν : ℝ) (p : ℤ) :

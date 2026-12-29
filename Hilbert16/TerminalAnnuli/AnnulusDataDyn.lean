@@ -1,23 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.FactorLipschitz
 import Hilbert16.TerminalAnnuli.L2Orientation
-import Hilbert16.TerminalAnnuli.L2Rates
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogRecovery
 import Hilbert16.TerminalAnnuli.PathClock
-import Hilbert16.TerminalAnnuli.ReparamIcc
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Dynamics of logarithmic annulus data along actual paths
 
@@ -310,10 +293,5 @@ theorem l2_beta_boundD {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarId
     {ε : ℝ} (N : AnnulusData P ε) (F : TerminalAnalyticFrame) (hfit : N.FitsFrame F)
     (j : Fin N.profiles.count) : |(N.profiles.statePower j : ℝ)| ≤ frameBetaMax F :=
   le_frameBetaMax F _ (hfit.1.2 j)
-
-#print axioms annulus_log_dynamicsD
-#print axioms path_log_clock_signedD
-#print axioms path_clock_factsD
-#print axioms subarc_orientationD
 
 end Hilbert16.TerminalAnnuli

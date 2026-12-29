@@ -2,7 +2,6 @@ import Mathlib.Analysis.Complex.Exponential
 import Hilbert16.CleanRoom.Calculus.PreparedEntireCapRate
 /-! # Bounds for the analytic cap on prepared disks -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -65,8 +64,5 @@ theorem min_le_twice_real_entireCap {x y : ℝ} (xNonnegative : 0 ≤ x) (yPosit
     have half : 1 / 2 ≤ r / (1 + r) := (le_div_iff₀ denom).mpr (by linarith only [rLarge])
     rw [min_eq_right (le_of_not_ge xLeY)]
     simpa only [mul_one_div] using mul_le_mul_of_nonneg_left (half.trans fraction) yPositive.le
-
-#print axioms norm_entireCap_le_min
-#print axioms min_le_twice_real_entireCap
 
 end Hilbert16.CleanRoom

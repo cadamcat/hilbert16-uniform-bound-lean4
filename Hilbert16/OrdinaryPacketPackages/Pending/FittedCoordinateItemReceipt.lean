@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.ItemOrigins
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
+import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePrepareShape
 import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceHeldEntries
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 /-! # Held items of fitted ordinary coordinate and function preparations -/
 
@@ -177,7 +161,5 @@ theorem fittedCoordinate_itemReceipt {C Q : PacketCore Tag F n b}
       ⟨newLabels.symm, newUses.symm, newTransitions.symm, newWords.symm⟩
     have reshaped := heldPreparationItems_of_items sourceShape newShape rfl rfl (normalizations R).symm paid
     exact reshaped.monoEarlier (withZeros_refines C _) Finset.Subset.rfl
-
-#print axioms fittedCoordinate_itemReceipt
 
 end Hilbert16.OrdinaryPacketPackages

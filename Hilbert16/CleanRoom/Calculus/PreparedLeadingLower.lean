@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
 /-! # A common lower coefficient along a prepared leading chain -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -62,8 +60,5 @@ theorem leadingRow_pays_boundary_step {a f v nextLog nextSpeed : ℝ} (ha : 0 < 
     rw [mul_one, mul_assoc] at grow
     exact grow.trans rateBound
   exact ⟨next.trans logBound, (by nlinarith only [(Real.exp_pos (f / 4)).le, next, nextRate])⟩
-
-#print axioms leadingCoefficient_commonLower
-#print axioms leadingRow_pays_boundary_step
 
 end Hilbert16.CleanRoom

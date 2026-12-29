@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RawPackets.JointChartResponseTransport
 import Hilbert16.RawPackets.JointFrameCore
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Transfers
+import Hilbert16.RawPackets.JointChartResponseTransport
+import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
 /-! # Exact start restrictions on installed joint responses
 
 Replacing a request's ordinary room changes only its admissibility proofs.
@@ -16,7 +9,6 @@ exact left cuts when installed on the joint core.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

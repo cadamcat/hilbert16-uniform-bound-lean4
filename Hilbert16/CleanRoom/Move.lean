@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Store
 import Hilbert16.CleanRoom.Transport
 /-! # Independent changes of ordinary variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -81,9 +71,6 @@ theorem actual (ok : (M.calculate Y).isSome) (i : Fin (d + 1)) {x : Space (l + k
     (M.slots Y ok i).value x = (Y i).value (M.input k x) := by
   have H := ((M.calculate Y).get ok).property.2 i
   exact ⟨(H.2.1 x).mp hx, (congrArg Complex.re (H.2.2.1 x hx).1).trans (Complex.ofReal_re _)⟩
-
-#print axioms calculate
-#print axioms actual
 
 end Move
 end Hilbert16.CleanRoom

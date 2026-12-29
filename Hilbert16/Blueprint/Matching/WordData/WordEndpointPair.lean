@@ -1,10 +1,5 @@
 import Hilbert16.Blueprint.Matching.WordData.CyclicNext
 import Hilbert16.Blueprint.Matching.WordData.WordEndpoint
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Assembly
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
 
 /-!
 # `wordEndpointPair`

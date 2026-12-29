@@ -1,28 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.CoupledRegions
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RateCorrection
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SourceGeometry
 /-!
 Continuous terminal representatives use the original outer determination
 and the actual area Cauchy corrections. Their barrier estimates hold on
@@ -320,31 +296,4 @@ theorem terminalCoupledBarrier_side_le (G : CoupledFamily A E p ell)
   simp only [Complex.sub_re, atHeight_re, hzero, zero_sub, abs_neg] at hgeometry htrace
   linarith [(abs_le.mp hgeometry).2]
 
-/-- At an original zero side, a dominated terminal trace becomes strictly
-negative after the sector-controlled inward subtraction. -/
-theorem terminalInwardBarrier_neg (G : CoupledFamily A E p ell)
-    {i : ι} {sign : Bool} {ub W K bound : ℝ} {bias : ℂ → ℂ} {z : ℂ}
-    (hidentity : Complex.exp (terminalCoupledLogarithm G i sign ub p z) =
-      terminalCoupledRate G i sign ub p z)
-    (hL : 17 ≤ (terminalCoupledLogarithm G i sign ub p z).re)
-    (hK : 2 ≤ K) (hKupper : K ≤ 4) (hbias : ‖bias z‖ ≤ 1)
-    (hsector : ‖bias z‖ ≤ 2 * (bias z).re)
-    (htrace : (terminalCoupledBarrier G i sign ub W K z).re ≤ bound)
-    (hdominated : bound < (3 / 4 : ℝ) * (bias z).re) :
-    (terminalInwardBarrier G i sign ub W K bias z).re < 0 := by
-  have h := (scalePowerBarrier_subtractive_decrease hL hK hKupper hbias hsector).2.2.2
-  rw [hidentity] at h
-  dsimp only [terminalInwardBarrier, terminalCoupledBarrier] at htrace ⊢
-  simp only [Complex.sub_re] at htrace ⊢
-  linarith
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.side_height_mem_band
-#print axioms Hilbert16.Separation.side_height_mem_outer_interior
-#print axioms Hilbert16.Separation.terminalCoupled_eq_on_outer_piece
-#print axioms Hilbert16.Separation.terminalCoupled_germs_at_side
-#print axioms Hilbert16.Separation.norm_terminalCoupledBarrier_sub_le
-#print axioms Hilbert16.Separation.exists_terminal_coupled_barrier_control
-#print axioms Hilbert16.Separation.terminalCoupledBarrier_side_le
-#print axioms Hilbert16.Separation.terminalInwardBarrier_neg

@@ -1,7 +1,10 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.CappedFreeIdentity
-import Hilbert16.Separation.EntireCapDefs
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Hilbert16.Separation.FreeScaleTaylor
+import Hilbert16.Separation.UncappedFreeTube
 import Hilbert16.Separation.FreeGapPaths
+import Hilbert16.Separation.EntireCapDefs
 /-!
 The entire cap's complex exponential inputs in relative form: the free gap
 `x₀ e^{z - anchor}` is its real value times `1 + a`, `a = e^{i Im z} - 1`, and

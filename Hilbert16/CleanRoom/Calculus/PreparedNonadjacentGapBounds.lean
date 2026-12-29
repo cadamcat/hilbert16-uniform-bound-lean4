@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedRealLowerRate
 /-! # Bounds on nonadjacent logarithmic gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,8 +74,5 @@ theorem realGap_polylog_of_adjacent {m : ℕ} (f : Fin m → ℝ) (read : Fin m 
         _ ≤ bound ((f i - f k) + (f k - f j)) := combine (positive i k before) (positive k j kLt)
         _ = _ := congrArg bound (by ring)
     · exact equal.symm ▸ near
-
-#print axioms realGap_lower_of_adjacent
-#print axioms realGap_polylog_of_adjacent
 
 end Hilbert16.CleanRoom

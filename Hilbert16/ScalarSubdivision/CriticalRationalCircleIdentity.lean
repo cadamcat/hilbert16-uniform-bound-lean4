@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.ClockRationalBoxJets
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
 import Hilbert16.ScalarSubdivision.CriticalNumeratorNonvanishing
-import Hilbert16.ScalarSubdivision.RationalAnalytic
 import Hilbert16.ScalarSubdivision.RationalBoxComplexRoom
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Exact signed rational extensions on critical complex circles -/
 
 noncomputable section
@@ -88,8 +73,5 @@ theorem RegularCriticalBranch.normalized_signed_extension_identity
     ((R.signedNear C.center ν hσ).numerator v) ((R.signedNear C.center ν hσ).denominator v)
     ((R.signedNear C.center ν hσ).numerator_degree v) hNv (D'.denominator_center_ne hvD) z
   exact hnorm.symm.trans (C.signed_rational_extension_identity D hN ν hσ hv hroom hz)
-
-#print axioms RegularCriticalBranch.signed_rational_extension_identity
-#print axioms RegularCriticalBranch.normalized_signed_extension_identity
 
 end Hilbert16.ScalarSubdivision

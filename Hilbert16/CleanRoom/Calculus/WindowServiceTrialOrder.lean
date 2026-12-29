@@ -1,26 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowFrameOrder
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
 /-! # Serving a trial whose comparison uses more jets
 
 Serving the strip uses only the identifying jets. If the trial
@@ -28,7 +8,6 @@ already matches further real jets, the same actual family is its
 serving at that higher matching order.
 Source: `04-calculus.tex:46–77,695–817,839–869`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,10 +65,5 @@ theorem NativeWindowFrameClasses.raiseTrialOrder (le : order ≤ J)
   exact ⟨key, near, jets, same, opened, germ, service.raiseTrialOrder le⟩
 
 end FrameClasses
-
-#print axioms WindowFrameServing.onHigherOrder
-#print axioms Hilbert16.CleanRoom.JointGrowth.WindowServesRoomsAt.raiseTrialOrder
-#print axioms Hilbert16.CleanRoom.JointGrowth.WindowServesRoomsWith.raiseTrialOrder
-#print axioms NativeWindowFrameClasses.raiseTrialOrder
 
 end Hilbert16.CleanRoom

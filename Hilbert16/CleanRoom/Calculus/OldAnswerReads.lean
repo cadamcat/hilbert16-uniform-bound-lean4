@@ -1,59 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MemberPoints
-import Hilbert16.CleanRoom.Calculus.MemberReads
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlainFamily
-import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
-import Hilbert16.CleanRoom.Calculus.RestrictionBoundsBack
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.SheetService
-import Hilbert16.CleanRoom.Calculus.SolvedThresholds
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
 import Hilbert16.CleanRoom.Calculus.SymbolReads
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialSheetReads
-import Hilbert16.CleanRoom.Calculus.WideFrame
+import Hilbert16.CleanRoom.Calculus.MemberReads
 import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.FlagSeeds
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrict
+import Hilbert16.CleanRoom.Calculus.RestrictionBoundsBack
 import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrictRefl
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawPreparedListAnswers
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
-import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-! # What an old answer pays on the trials through the sheets
 
 The trials through the sheets of a graph are one family of old tests which the old chart carries in the angular rooms. An old answer
@@ -62,7 +16,6 @@ are such a family as well, so all thresholds of the reply are common comparisons
 raw functions, those of its backgrounds, its transitions and its zero prefixes, at the marks of the free paths.
 Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–158,223–241,280–306,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -136,20 +89,6 @@ theorem FlatPaid.mono {mark : ι → Bool → Fin m → Tag} {V : PacketAtlas Ta
   exact mul_le_mul hK (defectSize_anti room hp) (defectSize_nonneg _ _ _ _) (K0.trans hK)
 
 variable {L : ℝ} {growth : OrdinaryRoomGrowth A.test ⟨(rateGapPart A.threshold).comparisons ++ (farThreshold m L).comparisons⟩}
-
-theorem RawsPaid.of_plain {mark : ι → Bool → Fin m → Tag} {V : PacketAtlas Tag F n b} {Y : Finset (Bool × PacketLabel m)} {d : ℕ}
-    {H : RateThreshold m} {κ K p : ℝ} (h : RawsPaid (plainFamily A L growth) mark V Y d H κ K p) : RawsPaid A mark V Y d H κ K p := h
-
-theorem FlatPaid.of_plain {mark : ι → Bool → Fin m → Tag} {V : PacketAtlas Tag F n b} {d : ℕ} {H : RateThreshold m} {M K p : ℝ}
-    (h : FlatPaid (plainFamily A L growth) mark V d H M K p) : FlatPaid A mark V d H M K p := h
-
-/-- The transitions on the plain family hold on the family past the far threshold of its level. -/
-theorem StepsPaid.of_plain {mark next : ι → Bool → Fin m → Tag} {log : Bool → Fin m → LiftedFunction Tag (n + k)}
-    {V : PacketAtlas Tag F n b} {trim : Bool} {Z : List (TransitionRequest m)} {d : ℕ} {H : RateThreshold m} {K : ℝ}
-    (h : StepsPaid (plainFamily A L growth) mark next log V trim Z d H K) :
-    StepsPaid A mark next log V trim Z d ⟨H.comparisons ++ (farThreshold m L).comparisons⟩ K := fun i t ht z clear high target => by
-  obtain ⟨ready, far⟩ := (RateThreshold.ready_append H (farThreshold m L)).mp target.2.2
-  exact h i t ht z clear high ⟨target.1, plain_ready target.2.1 far, ready⟩
 
 /-- Raw functions paid at finitely many sets of labels are paid at every set which they cover, at a stronger threshold and larger
 constants. -/
@@ -300,30 +239,6 @@ section Symbols
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {ι : Type} {C : PacketCore Tag F n b}
   {W : PacketRequest m n k b} {A : ControlledPacketTests F b W ι}
 
-/-- Bounds of a restricted core on a family pay the raw functions and the transitions of an owning derivative symbol of the old core,
-at the marks of the evaluations. Source: `03-separation.tex:91–112,132–205,1380–1392`; `04-calculus.tex:46–77,95–127,280–313,356–402`. -/
-theorem symbol_paid_of_restricted (D : ProductRoom C) {K : PacketCore Tag F n b} (core : K = D.core) (common : CommonFar A A.threshold)
-    {E : ∀ i, PacketEvaluation K (A.test i)} (B : DifferentiatedPacketBounds A E) {mark : ι → Bool → Fin m → Tag}
-    (lifts : ∀ i, (E i).lift = mark i) {G : PacketRequest m n k b → ℝ}
-    (growth : ∀ Q, Q.Refines W → PacketLabelGrowth A E Q (G Q)) {p : Fin m} {slot : ComplexDerivativeSlot (n + k)}
-    (T : OwningDerivativeSymbol C p slot) (stable : SymbolBackstepStable T) {R Q : PacketRequest m n k b} (hR : TailRequest p R)
-    (hQ : TailRequest p Q) (extension : Q.GrowthExtension R) (guarded : TailUsesGuarded R) (pays : (T.demand R hR).Refines W)
-    (pays₀ : (T.demand Q hQ).Refines W) (side : T.sideNeed R (G (T.demand R hR)) ≤ R.minimumSideWeight) {d : ℕ}
-    (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ d → w ∈ Q.derivatives) :
-    ∃ (H : RateThreshold m) (K' p' : ℝ) (next : ι → Bool → Fin m → Tag), CommonFar A H ∧ 0 ≤ K' ∧ 0 < p' ∧
-      (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = mark i sign ⟨j.val + 1, h⟩) ∧
-      RawsPaid A mark T.atlas Q.labels d H (T.growth Q (G (T.demand Q hQ))) K' p' ∧
-      StepsPaid A mark next (fun sign j => C.logarithm sign j j) T.atlas false R.transitions d H K' := by
-  subst core
-  obtain ⟨H, K', p', commonH, K0, p0, raws, steps⟩ := symbol_reads T stable hR hQ extension guarded pays common
-    (D.ofDifferentiatedBounds B) (D.ofLabelGrowth (growth _ pays)) (D.ofLabelGrowth (growth _ pays₀)) side words
-  have marks : (fun i => (D.ofEval (E i)).lift) = mark := funext lifts
-  rw [marks] at raws steps
-  refine ⟨H, K', p', fun i => nextLift (D.ofEval (E i)), commonH, K0, p0, fun i sign j h => ?_, raws, steps⟩
-  show nextLift (D.ofEval (E i)) sign j = mark i sign ⟨j.val + 1, h⟩
-  rw [nextLift, dif_pos h, ← lifts i]
-  rfl
-
 /-- Bounds of a restricted core on a family pay the raw functions and the transitions of every owning derivative symbol of the old core
 at every pair of tail requests whose demands the request of the family refines, all at one next determination: that of the evaluations.
 Source: `03-separation.tex:91–112,132–205,1380–1392`; `04-calculus.tex:46–77,95–127,280–313,356–402`. -/
@@ -363,130 +278,7 @@ variable {Tag : Type} {m n k q v : ℕ} {F : FlagSignature m k} {b : Space n} {u
   {J : ComplexSpace q ≃L[ℝ] ComplexSpace q} {ρ : ℝ} {c : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b c ι} {N : ℕ}
   {Ko : PacketCore Tag F (n + q) (Fin.append b u)} {frameCut : PacketRestriction S.context Ko} {old : Fin v → FrameAtom Ko} {g : Fin v → PacketRequest m (n + q) k (Fin.append b u) → ℝ}
 
-/-- An old answer replies on the trials through the sheets, and each selected member pays there at a smaller request its raw
-functions, those of its backgrounds at their uses, its transitions and the zero prefixes of its backgrounds, at the marks of the free
-paths, with one common threshold and one constant.
-Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–158,223–241,280–306,795–855`. -/
-theorem SheetService.old_paid (A₀ : ListAnswers (V.restrict frameCut) old g) {a : A₀.Answer}
-    (X : SheetService G V mark branch J ρ (A₀.working a).controls A N) (tuned : ∀ i, ExplicitRulesTo (A.test i).path ((A.test i).workingAnchor - c.backstep)) {w : ℕ}
-    (index : Fin (w + 1) → Fin v) (on : A₀.On a (range index)) (e : Fin (w + 1)) {Q : PacketRequest m (n + q) k (Fin.append b u)}
-    (refines : Q.Refines ((A₀.working a).member (index e))) {d : ℕ}
-    (words : ∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ d → w ∈ Q.derivatives) :
-    ∃ (H : RateThreshold m) (K p M : ℝ) (next : X.Index → Bool → Fin m → Tag), CommonFar X.serving.actual H ∧ 0 < K ∧ 0 < p ∧
-      (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = X.old i sign ⟨j.val + 1, h⟩) ∧
-      RawsPaid X.serving.actual X.old (old (index e)).core.toPacketAtlas Q.labels d H (g (index e) Q) K p ∧
-      (∀ l (Y : Finset (Bool × PacketLabel m)),
-        (∀ sign (j : Fin m) (α : Space j.val), (sign, (⟨j.castSucc, α⟩ : PacketLabel m)) ∈ Y → bandUse l sign j α ∈ Q.domainUses) →
-        RawsPaid X.serving.actual X.old (S.context.backgroundAtlas l) Y d H (g (index e) Q) K p) ∧
-      StepsPaid X.serving.actual X.old next (fun sign j => S.context.logarithm sign j j) (old (index e)).core.toPacketAtlas false
-        ((A₀.working a).member (index e)).transitions d H K ∧
-      (∀ l (Z : List (TransitionRequest m)), (∀ t ∈ Z, t ∈ ((A₀.working a).member (index e)).transitions) →
-        (∀ t ∈ Z, t.prefixValues ≠ 0 → bandUse l t.sign t.band t.prefixValues ∈ ((A₀.working a).member (index e)).domainUses) →
-        StepsPaid X.serving.actual X.old next (fun sign j => S.context.logarithm sign j j) (S.context.backgroundAtlas l) false Z d H K) ∧
-      ∀ l, FlatPaid X.serving.actual X.old (S.context.backgroundAtlas l) d H M K p := by
-  obtain ⟨L, growth, common⟩ := exists_plain X.serving.actual X.serving.angular
-  let T := plainFamily X.serving.actual L growth
-  have carried : V.carrier.Carries X.serving.actual := V.carrier_carries.mpr
-    ⟨fun i => X.serving.explicitRules i (tuned (X.member i))
-      (fun l => Hilbert16.CleanRoom.FreePath.monotoneOn_freeReferenceLog _ (tuned (X.member i)).tuned.follows l), fun i => (X.serving.side_power i).le, X.serving.references, X.serving.taylor⟩
-  let seeds := listSeeds (W := (A₀.working a).select index) (fun e => old (index e)) (V.restrict frameCut).background (V.restrict frameCut).logarithm (A := T) X.serving.seed
-  obtain ⟨H, K, p, M, next, commonH, K0, p0, follows, raws, backs, steps, backSteps, flat⟩ :=
-    ListReply.member_paid (A₀.reply a index on X.Index T (plain_rooms X.serving.angular) (plain_carries carried) seeds (fun _ _ _ => rfl)
-      1 one_pos)
-      common (mark := X.old) (fun _ i => X.serving.lifts i) e refines words
-  rw [frameCut.backgroundAtlas] at backs flat
-  rw [frameCut.logarithm] at steps
-  rw [frameCut.backgroundAtlas, frameCut.logarithm] at backSteps
-  let H' : RateThreshold m := ⟨H.comparisons ++ (farThreshold m L).comparisons⟩
-  have weaker (i : X.Index) (t : ℝ) (h : H'.Ready (X.serving.actual.test i).path t) : H.Ready (X.serving.actual.test i).path t :=
-    ((RateThreshold.ready_append H (farThreshold m L)).mp h).1
-  have K0' : (0 : ℝ) ≤ K := K0.le
-  refine ⟨H', K, p, M, next, commonH.append (farThreshold_common _ L), K0, p0, follows,
-    (RawsPaid.of_plain raws).mono subset_rfl le_rfl weaker le_rfl K0' le_rfl le_rfl,
-    fun l Y uses => (RawsPaid.of_plain (backs l Y uses)).mono subset_rfl le_rfl weaker le_rfl K0' le_rfl le_rfl,
-    StepsPaid.of_plain steps, fun l Z sub uses => StepsPaid.of_plain (backSteps l Z sub uses),
-    fun l => (FlatPaid.of_plain (flat l)).mono le_rfl weaker le_rfl K0' le_rfl le_rfl⟩
-
-/-- The context member of an old answer, a restricted copy of the context, pays on the trials through the sheets the raw functions and
-the transitions of an owning derivative symbol of the context, at the marks of the free paths.
-Source: `03-separation.tex:91–112,132–205,1380–1392`; `04-calculus.tex:46–77,95–127,280–313,356–402,795–855`. -/
-theorem SheetService.symbol_paid (A₀ : ListAnswers (V.restrict frameCut) old g) {a : A₀.Answer}
-    (X : SheetService G V mark branch J ρ (A₀.working a).controls A N) (tuned : ∀ i, ExplicitRulesTo (A.test i).path ((A.test i).workingAnchor - c.backstep)) {w : ℕ}
-    (index : Fin (w + 1) → Fin v) (on : A₀.On a (range index)) (e : Fin (w + 1)) (D : ProductRoom S.context)
-    (core : (old (index e)).core = D.core) {p : Fin m} {slot : ComplexDerivativeSlot ((n + q) + k)}
-    (T : OwningDerivativeSymbol S.context p slot) (stable : SymbolBackstepStable T) {R' Q : PacketRequest m (n + q) k (Fin.append b u)}
-    (hR : TailRequest p R') (hQ : TailRequest p Q) (extension : Q.GrowthExtension R') (guarded : TailUsesGuarded R')
-    (pays : (T.demand R' hR).Refines ((A₀.working a).member (index e)))
-    (pays₀ : (T.demand Q hQ).Refines ((A₀.working a).member (index e)))
-    (side : T.sideNeed R' (g (index e) (T.demand R' hR)) ≤ R'.minimumSideWeight) {d : ℕ}
-    (words : ∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ d → w ∈ Q.derivatives) :
-    ∃ (H : RateThreshold m) (K' p' : ℝ) (next : X.Index → Bool → Fin m → Tag), CommonFar X.serving.actual H ∧ 0 ≤ K' ∧ 0 < p' ∧
-      (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = X.old i sign ⟨j.val + 1, h⟩) ∧
-      RawsPaid X.serving.actual X.old T.atlas Q.labels d H (T.growth Q (g (index e) (T.demand Q hQ))) K' p' ∧
-      StepsPaid X.serving.actual X.old next (fun sign j => S.context.logarithm sign j j) T.atlas false R'.transitions d H K' := by
-  obtain ⟨L, growth, common⟩ := exists_plain X.serving.actual X.serving.angular
-  let T₀ := plainFamily X.serving.actual L growth
-  have carried : V.carrier.Carries X.serving.actual := V.carrier_carries.mpr
-    ⟨fun i => X.serving.explicitRules i (tuned (X.member i))
-      (fun l => Hilbert16.CleanRoom.FreePath.monotoneOn_freeReferenceLog _ (tuned (X.member i)).tuned.follows l), fun i => (X.serving.side_power i).le, X.serving.references, X.serving.taylor⟩
-  let seeds := listSeeds (W := (A₀.working a).select index) (fun e => old (index e)) (V.restrict frameCut).background (V.restrict frameCut).logarithm (A := T₀) X.serving.seed
-  obtain ⟨E, B, lifts, grows⟩ := ListReply.member_bounds
-    (A₀.reply a index on X.Index T₀ (plain_rooms X.serving.angular) (plain_carries carried) seeds (fun _ _ _ => rfl)
-      1 one_pos)
-    (mark := X.old) (fun _ i => X.serving.lifts i) e
-  obtain ⟨H, K', p', next, commonH, K0, p0, follows, raws, steps⟩ :=
-    symbol_paid_of_restricted (A := T₀.withItems (((A₀.working a).select index).items e)) D core common B lifts grows T stable hR hQ extension guarded pays pays₀ side words
-  let H' : RateThreshold m := ⟨H.comparisons ++ (farThreshold m L).comparisons⟩
-  have weaker (i : X.Index) (t : ℝ) (h : H'.Ready (X.serving.actual.test i).path t) : H.Ready (X.serving.actual.test i).path t :=
-    ((RateThreshold.ready_append H (farThreshold m L)).mp h).1
-  refine ⟨H', K', p', next, commonH.append (farThreshold_common _ L), K0, p0, follows,
-    (RawsPaid.of_plain raws.of_items).mono subset_rfl le_rfl weaker le_rfl K0 le_rfl le_rfl, StepsPaid.of_plain steps.of_items⟩
-
-/-- An old answer pays on the trials through the sheets, at one next determination, the raw functions and the transitions of every
-owning derivative symbol of the context at every pair of tail requests whose demands a member of the context refines.
-Source: `03-separation.tex:91–205`; `04-calculus.tex:46–77,95–158,223–241,280–313,356–402,795–855`. -/
-theorem SheetService.symbols_paid (A₀ : ListAnswers (V.restrict frameCut) old g) {a : A₀.Answer}
-    (X : SheetService G V mark branch J ρ (A₀.working a).controls A N) (tuned : ∀ i, ExplicitRulesTo (A.test i).path ((A.test i).workingAnchor - c.backstep)) {w : ℕ}
-    (index : Fin (w + 1) → Fin v) (on : A₀.On a (range index)) (e : Fin (w + 1)) (D : ProductRoom S.context)
-    (core : (old (index e)).core = D.core) :
-    ∃ next : X.Index → Bool → Fin m → Tag, (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = X.old i sign ⟨j.val + 1, h⟩) ∧
-      ∀ {p : Fin m} {slot : ComplexDerivativeSlot ((n + q) + k)} (T : OwningDerivativeSymbol S.context p slot), SymbolBackstepStable T →
-      ∀ {R' Q : PacketRequest m (n + q) k (Fin.append b u)} (hR : TailRequest p R') (hQ : TailRequest p Q), Q.GrowthExtension R' →
-        TailUsesGuarded R' → (T.demand R' hR).Refines ((A₀.working a).member (index e)) →
-        (T.demand Q hQ).Refines ((A₀.working a).member (index e)) →
-        T.sideNeed R' (g (index e) (T.demand R' hR)) ≤ R'.minimumSideWeight →
-        ∀ {d : ℕ}, (∀ w : List (ComplexDerivativeSlot ((n + q) + k)), w.length ≤ d → w ∈ Q.derivatives) →
-        ∃ (H : RateThreshold m) (K' p' : ℝ), CommonFar X.serving.actual H ∧ 0 ≤ K' ∧ 0 < p' ∧
-          RawsPaid X.serving.actual X.old T.atlas Q.labels d H (T.growth Q (g (index e) (T.demand Q hQ))) K' p' ∧
-          StepsPaid X.serving.actual X.old next (fun sign j => S.context.logarithm sign j j) T.atlas false R'.transitions d H K' := by
-  obtain ⟨L, growth, common⟩ := exists_plain X.serving.actual X.serving.angular
-  let T₀ := plainFamily X.serving.actual L growth
-  have carried : V.carrier.Carries X.serving.actual := V.carrier_carries.mpr
-    ⟨fun i => X.serving.explicitRules i (tuned (X.member i))
-      (fun l => Hilbert16.CleanRoom.FreePath.monotoneOn_freeReferenceLog _ (tuned (X.member i)).tuned.follows l), fun i => (X.serving.side_power i).le, X.serving.references, X.serving.taylor⟩
-  let seeds := listSeeds (W := (A₀.working a).select index) (fun e => old (index e)) (V.restrict frameCut).background (V.restrict frameCut).logarithm (A := T₀) X.serving.seed
-  obtain ⟨E, B, lifts, grows⟩ := ListReply.member_bounds
-    (A₀.reply a index on X.Index T₀ (plain_rooms X.serving.angular) (plain_carries carried) seeds (fun _ _ _ => rfl)
-      1 one_pos)
-    (mark := X.old) (fun _ i => X.serving.lifts i) e
-  obtain ⟨next, follows, paid⟩ :=
-    symbols_paid_of_restricted (A := T₀.withItems (((A₀.working a).select index).items e)) D core common B lifts grows
-  refine ⟨next, follows, fun {_ _} T stable {_ _} hR hQ extension guarded pays pays₀ side {_} words => ?_⟩
-  obtain ⟨H, K', p', commonH, K0, p0, raws, steps⟩ := paid T stable hR hQ extension guarded pays pays₀ side words
-  let H' : RateThreshold m := ⟨H.comparisons ++ (farThreshold m L).comparisons⟩
-  have weaker (i : X.Index) (t : ℝ) (h : H'.Ready (X.serving.actual.test i).path t) : H.Ready (X.serving.actual.test i).path t :=
-    ((RateThreshold.ready_append H (farThreshold m L)).mp h).1
-  exact ⟨H', K', p', commonH.append (farThreshold_common _ L), K0, p0,
-    (RawsPaid.of_plain raws.of_items).mono subset_rfl le_rfl weaker le_rfl K0 le_rfl le_rfl, StepsPaid.of_plain steps.of_items⟩
-
 end Served
-
-#print axioms OwnEstimates.member_paid_at_sourceFloor
-#print axioms ListReply.member_paid
-#print axioms SheetService.old_paid
-#print axioms symbol_paid_of_restricted
-#print axioms SheetService.symbol_paid
-#print axioms SheetService.symbols_paid
 
 end Hilbert16.CleanRoom.Series
 
@@ -514,30 +306,6 @@ structure ReservedWindowListRead (law : PreparedListAnswers V L g) (a : law.Answ
   common : CommonFar A A.threshold
   before : ∀ i, (A.test i).geometry.commonStart < (point i).re
 
-/-- The earlier serving supplies admission. Its short serving is the literal
-restriction at the selected old answer's working request. -/
-theorem WindowFrameServing.reserved_old_reply (law : PreparedListAnswers V L g) (a : law.Answer)
-    (index : Fin (ν + 1) → Fin v) (on : law.On a (range index))
-    {n₀ : ℕ} {b₀ : Space n₀} {R Q : PacketRequest m n₀ k b₀}
-    {A : ControlledPacketTests F b₀ R ι} {B : ControlledPacketTests F b₀ Q ι}
-    {near near' : Set (ComplexSpace n)} {order order' : ℕ}
-    {X : WindowFrameTrials K near order A} {Y : WindowFrameTrials K near' order' B}
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {power : ℝ} {W : PacketRequest m n k b}
-    (long : WindowFrameServing K mark power W Y)
-    (short : WindowFrameServing K mark power (law.working a).controls X)
-    (fit : (law.admission a).Refines W) (taylor : (law.admission a).taylorOrder = W.taylorOrder)
-    (cut : short.actual = long.actual.weaken
-      ((refines_replyReference (law.working a).controls (law.reserve_nonnegative a)).trans fit) taylor)
-    (carried : V.carrier.Carries long.actual) (background : K.background = C.background) (logarithm : K.logarithm = C.logarithm) :
-    Nonempty (ReservedWindowListRead law a index on short.actual X.point (fun i => mark (A.test i).path.freeLog)) := by
-  let seeds := listSeeds (W := (law.working a).select index) (fun e => L (index e)) background logarithm
-    (A := short.actual) short.seed
-  have reply := law.reply_on_admission a index on long.actual fit taylor long.angular carried
-  dsimp only at reply
-  rw [← cut] at reply
-  exact ⟨⟨seeds, fun _ i => short.lifts i, reply seeds (fun _ _ _ => rfl) 1 one_pos,
-    short.threshold_rateGap, short.before⟩⟩
-
 namespace ReservedWindowListRead
 
 variable {law : PreparedListAnswers V L g} {a : law.Answer} {index : Fin (ν + 1) → Fin v}
@@ -546,71 +314,6 @@ variable {law : PreparedListAnswers V L g} {a : law.Answer} {index : Fin (ν + 1
 
 include read
 
-/-- One old member pays its raw, background, transition and flat estimates
-on the common working trials. -/
-theorem member_paid (e : Fin (ν + 1)) {Q : PacketRequest m n k b}
-    (refines : Q.Refines ((law.working a).member (index e))) {d : ℕ}
-    (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ d → w ∈ Q.derivatives) :
-    ∃ (H : RateThreshold m) (K p M : ℝ) (next : ι → Bool → Fin m → Tag), CommonFar A H ∧ 0 < K ∧ 0 < p ∧
-      (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = marks i sign ⟨j.val + 1, h⟩) ∧
-      RawsPaid A marks (L (index e)).core.toPacketAtlas Q.labels d H (g (index e) Q) K p ∧
-      (∀ l (Y : Finset (Bool × PacketLabel m)),
-        (∀ sign (j : Fin m) (α : Space j.val), (sign, (⟨j.castSucc, α⟩ : PacketLabel m)) ∈ Y → bandUse l sign j α ∈ Q.domainUses) →
-        RawsPaid A marks (C.backgroundAtlas l) Y d H (g (index e) Q) K p) ∧
-      StepsPaid A marks next (fun sign j => C.logarithm sign j j) (L (index e)).core.toPacketAtlas false
-        ((law.working a).member (index e)).transitions d H K ∧
-      (∀ l (Z : List (TransitionRequest m)), (∀ t ∈ Z, t ∈ ((law.working a).member (index e)).transitions) →
-        (∀ t ∈ Z, t.prefixValues ≠ 0 → bandUse l t.sign t.band t.prefixValues ∈ ((law.working a).member (index e)).domainUses) →
-        StepsPaid A marks next (fun sign j => C.logarithm sign j j) (C.backgroundAtlas l) false Z d H K) ∧
-      ∀ l, FlatPaid A marks (C.backgroundAtlas l) d H M K p :=
-  ListReply.member_paid read.reply read.common read.lifts e refines words
-
-/-- Read one owning symbol on the same trials and from the same old member. -/
-theorem symbol_paid {Base : PacketCore Tag F n b} (e : Fin (ν + 1)) (D : ProductRoom Base)
-    (core : (L (index e)).core = D.core) {p : Fin m} {slot : ComplexDerivativeSlot (n + k)}
-    (T : OwningDerivativeSymbol Base p slot) (stable : SymbolBackstepStable T)
-    {R Q : PacketRequest m n k b} (hR : TailRequest p R) (hQ : TailRequest p Q)
-    (extension : Q.GrowthExtension R) (guarded : TailUsesGuarded R)
-    (pays : (T.demand R hR).Refines ((law.working a).member (index e)))
-    (pays₀ : (T.demand Q hQ).Refines ((law.working a).member (index e)))
-    (side : T.sideNeed R (g (index e) (T.demand R hR)) ≤ R.minimumSideWeight) {d : ℕ}
-    (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ d → w ∈ Q.derivatives) :
-    ∃ (H : RateThreshold m) (K' p' : ℝ) (next : ι → Bool → Fin m → Tag), CommonFar A H ∧ 0 ≤ K' ∧ 0 < p' ∧
-      (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = marks i sign ⟨j.val + 1, h⟩) ∧
-      RawsPaid A marks T.atlas Q.labels d H (T.growth Q (g (index e) (T.demand Q hQ))) K' p' ∧
-      StepsPaid A marks next (fun sign j => Base.logarithm sign j j) T.atlas false R.transitions d H K' := by
-  obtain ⟨E, bounds, lifts, grows⟩ := ListReply.member_bounds read.reply read.lifts e
-  obtain ⟨H, K', p', next, common, K0, p0, follows, raws, steps⟩ :=
-    symbol_paid_of_restricted (A := A.withItems (((law.working a).select index).items e)) D core
-      read.common bounds lifts grows T stable hR hQ extension guarded pays pays₀ side words
-  exact ⟨H, K', p', next, common, K0, p0, follows, raws.of_items, steps.of_items⟩
-
-/-- All owning symbols of the selected old member use the same next marks. -/
-theorem symbols_paid {Base : PacketCore Tag F n b} (e : Fin (ν + 1)) (D : ProductRoom Base)
-    (core : (L (index e)).core = D.core) :
-    ∃ next : ι → Bool → Fin m → Tag, (∀ i sign (j : Fin m) (h : j.val + 1 < m), next i sign j = marks i sign ⟨j.val + 1, h⟩) ∧
-      ∀ {p : Fin m} {slot : ComplexDerivativeSlot (n + k)} (T : OwningDerivativeSymbol Base p slot), SymbolBackstepStable T →
-      ∀ {R Q : PacketRequest m n k b} (hR : TailRequest p R) (hQ : TailRequest p Q), Q.GrowthExtension R →
-        TailUsesGuarded R → (T.demand R hR).Refines ((law.working a).member (index e)) →
-        (T.demand Q hQ).Refines ((law.working a).member (index e)) →
-        T.sideNeed R (g (index e) (T.demand R hR)) ≤ R.minimumSideWeight →
-        ∀ {d : ℕ}, (∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ d → w ∈ Q.derivatives) →
-        ∃ (H : RateThreshold m) (K' p' : ℝ), CommonFar A H ∧ 0 ≤ K' ∧ 0 < p' ∧
-          RawsPaid A marks T.atlas Q.labels d H (T.growth Q (g (index e) (T.demand Q hQ))) K' p' ∧
-          StepsPaid A marks next (fun sign j => Base.logarithm sign j j) T.atlas false R.transitions d H K' := by
-  obtain ⟨E, bounds, lifts, grows⟩ := ListReply.member_bounds read.reply read.lifts e
-  obtain ⟨next, follows, paid⟩ :=
-    symbols_paid_of_restricted (A := A.withItems (((law.working a).select index).items e)) D core
-      read.common bounds lifts grows
-  refine ⟨next, follows, fun {_ _} T stable {_ _} hR hQ extension guarded pays pays₀ side {_} words => ?_⟩
-  obtain ⟨H, K', p', common, K0, p0, raws, steps⟩ := paid T stable hR hQ extension guarded pays pays₀ side words
-  exact ⟨H, K', p', common, K0, p0, raws.of_items, steps.of_items⟩
-
 end ReservedWindowListRead
-
-#print axioms WindowFrameServing.reserved_old_reply
-#print axioms ReservedWindowListRead.member_paid
-#print axioms ReservedWindowListRead.symbol_paid
-#print axioms ReservedWindowListRead.symbols_paid
 
 end Hilbert16.CleanRoom.Series

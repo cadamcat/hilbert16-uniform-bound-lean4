@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.ClockPowerChange
-import Hilbert16.PowerAnnuli.GeneralSwap
-import Hilbert16.TerminalAnnuli.AnnulusData
 /-!
 # Literal chart presentations after the power coordinate changes
 

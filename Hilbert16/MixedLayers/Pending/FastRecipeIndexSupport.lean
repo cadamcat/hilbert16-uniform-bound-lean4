@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedKernelPoint
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.FastAdmissibilityDefs
-import Hilbert16.MixedLayers.FastRecipe
-import Hilbert16.MixedLayers.Pending.FastChargeUnit
 import Hilbert16.MixedLayers.Pending.FastTerminalIndexVanish
-import Hilbert16.MixedLayers.TerminalRecipe
+import Hilbert16.MixedLayers.Pending.FastChargeUnit
 /-! # Charge bounds for the balanced exponential degree -/
 
 noncomputable section

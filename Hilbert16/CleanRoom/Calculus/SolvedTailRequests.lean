@@ -1,42 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
 import Hilbert16.CleanRoom.Calculus.SolvedMemberAssembly
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberTails
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
 import Hilbert16.CleanRoom.Calculus.SolvedSymbolRadius
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
-import Hilbert16.OwningSymbols.TailItems
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolItems
 /-! # The tail requests of the parts of the old items of a solved member
 
 For a part of the old items of a member and an owning symbol of the context, one tail request asks the labels which the raw symbol
@@ -48,7 +13,6 @@ member asks of the symbols, and the item sets keep their demands; a part without
 has transitions at that band only.
 Source: `03-separation.tex:91–112,132–147,1107–1115`; `04-calculus.tex:34–77,95–127,291–313,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -272,10 +236,6 @@ theorem symbolTails_paid (items : ∀ j slot, (symbols j slot).ReadsItems) (name
     fun w hw => partTailRequest_words _ _ hw, fun s x hx => Finset.mem_biUnion.mpr ⟨s, Finset.mem_univ s, hx⟩, fun τ hτ => hτ,
     kept, kept⟩
 
-#print axioms symbolTails_paid
-#print axioms tailSymbolSet_free
-#print axioms tailSymbolSet_band
-
 end Member
 
 section Paid
@@ -324,8 +284,6 @@ theorem paidTails : ∀ (T : Finset (OldItem m q)) (bands : List (Bool × Fin m)
   exact ⟨R₀, Q₀, hR, hQ, ext, guarded, joins, words, labels, asks,
     DemandKept.withSymbolRadius (contextSymbols S) (old e).core (nodeBudgets (M.β J)) _ keptR,
     DemandKept.withSymbolRadius (contextSymbols S) (old e).core (nodeBudgets (M.β J)) _ keptQ⟩
-
-#print axioms paidTails
 
 end MemberSetting
 

@@ -1,7 +1,5 @@
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.MeanValue
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 /-! # Size and state-Lipschitz bound of the additive field near zero profiles -/
 

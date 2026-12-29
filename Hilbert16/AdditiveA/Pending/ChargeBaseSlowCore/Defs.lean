@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Factors
-import Hilbert16.Blueprint.Controls
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.SmallTaylorExpansion
 /-!
 # The fringe, formal and infinite-anchor coefficients built from the factors of one charge

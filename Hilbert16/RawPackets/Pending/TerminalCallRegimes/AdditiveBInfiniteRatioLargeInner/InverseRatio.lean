@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction.FractionSelection
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.Admission
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.CutClocks
 import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.Endpoints
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.MultiplicativeProfiles
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBInfiniteRatioLargeInner.SlowScale
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
-import Hilbert16.TerminalModels.BoundedActionTime
 /-! # Physical and action endpoint ratios at an infinite scale ratio
 
 The logarithmic correction is negligible relative to the physical endpoint.
@@ -18,7 +6,6 @@ Only its original uniform bound is used; it need not converge.
 Source: 06-additive.tex:146–168; 10-terminal.tex:517–555,890–945.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels Hilbert16.PowerAnnuli
@@ -81,21 +68,6 @@ theorem action_inverse_ratio_tendsto (q Q δ : ℕ → ℝ)
   have hp := additiveB_action_point_spec (q n) (δ n) (Q n - q n)
     (hdata n).1 (hdata n).2 (sub_nonneg.mpr hQ)
   exact ⟨(hdata n).1, (hdata n).2, hp.1, by simpa only [add_sub_cancel] using hp.2⟩
-
-/-- The actual original certificate endpoint has the same asymptotic ratio. -/
-theorem original_endpoint_ratio_tendsto
-    {a : ℕ} {K : ScalarKernel a} {S : AdditiveBSpec} (C : AdditiveBCertificate K S)
-    (x : ℕ → Space a) (hx : ∀ n, x n ∈ K.domain)
-    (hratio : Tendsto (fun n => (C.layout (x n)).2.1 / (C.layout (x n)).1)
-      atTop atTop) :
-    Tendsto (fun n => C.outerEndpoint (x n) / (C.layout (x n)).2.1) atTop (𝓝 (1 : ℝ)) := by
-  apply action_endpoint_ratio_tendsto (fun n => (C.layout (x n)).1)
-    (fun n => (C.layout (x n)).2.1) (fun n => (C.layout (x n)).2.2.1)
-    (fun n => C.outerEndpoint (x n)) ?_ hratio
-  exact Eventually.of_forall fun n =>
-    ⟨(additiveB_admitted_action_ratio C (hx n)).1,
-      (additiveB_admitted_action_ratio C (hx n)).2.1,
-      (C.endpoint (x n) (hx n)).1.le, (C.endpoint (x n) (hx n)).2⟩
 
 /-- The right multiplicative cut is asymptotic to its new independent
 outer action clock, for the same original admitted sequence. -/

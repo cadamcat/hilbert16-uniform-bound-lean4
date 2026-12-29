@@ -1,19 +1,10 @@
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Baire.LocallyCompactRegular
-import Hilbert16.Preparation.Cells
-import Hilbert16.Preparation.DefinableCells
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.RootCells
-import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.Basic
-import Hilbert16.SetCells.OMinimal.CellCharts
-import Hilbert16.SetCells.OMinimal.CellClosure
-import Hilbert16.SetCells.OMinimal.Definability
-import Hilbert16.SetCells.OMinimal.FiberSets
 import Hilbert16.SetCells.OMinimal.FunctionStep
 import Hilbert16.SetCells.OMinimal.GoodPointFacts
-import Hilbert16.SetCells.OMinimal.GoodPoints
-import Hilbert16.SetCells.OMinimal.Statements
+import Hilbert16.SetCells.OMinimal.CellClosure
 /-!
 # Uniform bounds for finite fibers
 

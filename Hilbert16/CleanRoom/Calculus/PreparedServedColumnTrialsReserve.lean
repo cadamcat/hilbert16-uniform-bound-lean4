@@ -1,29 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.EnteringPairedTargets
-import Hilbert16.CleanRoom.Calculus.EnteringWindowStarts
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
 import Hilbert16.CleanRoom.Calculus.PreparedServedColumnTrials
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowReadingCut
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The reserved old reply through both column inputs
 
 The longer reference contains the earlier window of the trial.
@@ -33,7 +9,6 @@ Source: `03-separation.tex:91–124,149–172`;
 `04-calculus.tex:46–77,101–127,795–855`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -134,7 +109,5 @@ theorem ReferenceTrials.PreparedWindowTrialData.exists_reserved_column_trials {s
       rwa [paths])
     obtain ⟨v, hv⟩ := read
     exact ⟨v, congrArg Subtype.val hv⟩
-
-#print axioms ReferenceTrials.PreparedWindowTrialData.exists_reserved_column_trials
 
 end Hilbert16.CleanRoom

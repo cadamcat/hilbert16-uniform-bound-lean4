@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
 import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.VcompTrunc
 /-!
 # Fiber slices of a substitution: Taylor expansion at the graph
 -/
@@ -488,13 +485,6 @@ private theorem slice_pow_fiberPoly {n : ℕ} (T : FastSeries (n + 1)) (k i : �
       have hp₁ : p.1 ≤ j := Finset.HasAntidiagonal.antidiagonal.fst_le hp
       have hp₂ : p.2 ≤ j := Finset.HasAntidiagonal.antidiagonal.snd_le hp
       rw [ih p.1 (le_trans hp₁ hj), fiberPoly_coeff_W T k p.2 (le_trans hp₂ hj)]
-
-private theorem slice_liftF_formula {n : ℕ} (m : ℕ) (s : FastSeries n) :
-    slice m (liftF s) = if m = 0 then s else 0 := by
-  by_cases hm : m = 0
-  · subst m
-    simp [slice_zero_liftF]
-  · simp [hm, slice_liftF_pos hm]
 
 private theorem liftF_mul_local {n : ℕ} (s t : FastSeries n) :
     liftF (s * t) = liftF s * liftF t := by

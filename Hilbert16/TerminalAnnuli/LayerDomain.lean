@@ -132,8 +132,4 @@ theorem layerMargin_complete (hamp : 0 < amp) (hinRad : 0 < inRad) (hpSlack : 0 
 
 end LayerDomain
 
-#print axioms layerDomain_open
-#print axioms layerMargin_mem_iff
-#print axioms layerMargin_complete
-
 end Hilbert16.TerminalAnnuli

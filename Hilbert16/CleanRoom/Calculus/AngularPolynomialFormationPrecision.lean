@@ -2,45 +2,11 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularListPrecision
-import Hilbert16.CleanRoom.Calculus.AngularPolynomialMemberRates
-import Hilbert16.CleanRoom.Calculus.AngularPreciseMember
-import Hilbert16.CleanRoom.Calculus.PreciseListExtension
-import Hilbert16.CleanRoom.Calculus.SelectedAnswerPrecision
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawAppendFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialMember
+import Hilbert16.CleanRoom.Calculus.OperandRulePrecision
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeed
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeeds
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.DerivativeListRule
+import Hilbert16.CleanRoom.Calculus.AngularPolynomialMemberRates
+import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
 /-! # The polynomial rule at fixed operand rates
 
 The same appended member and cuts are used as in the polynomial rule.
@@ -49,7 +15,6 @@ Source: 03-separation.tex:91–112,174–205;
 04-calculus.tex:223–241,245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -62,10 +27,6 @@ variable {Tag : Type} {m n k s v : ℕ} {F : FlagSignature m k} {b : Space n}
 
 private def polynomialOperandRate (source : Option (Fin s) → ℝ) : ℝ :=
   Finset.univ.inf' ⟨none, Finset.mem_univ _⟩ source
-
-private theorem polynomialOperandRate_pos {source : Option (Fin s) → ℝ}
-    (positive : ∀ o, 0 < source o) : 0 < polynomialOperandRate source := by
-  exact (Finset.lt_inf'_iff _).mpr fun o _ => positive o
 
 /-- The selected polynomial keeps half the minimum of the operand rates
 and the context's join precision. -/
@@ -110,43 +71,5 @@ theorem polynomialRule_replyWithPrecision (X : PacketTuple C s) (p : PacketPolyn
     · have read := agreement_cast (congrArg FrameAtom.core (same (some j))) (isInput j) _ _ (agree (some j) i)
       exact ((inputCutoffs j d).2 word z).trans
         ((read d word z ((inputCutoffs j d).1 ▸ here) ((inputReads j d).1 ▸ there)).trans ((inputReads j d).2 word z))
-
-
-/-- The actual polynomial of members of a precise list has precise replies. -/
-def PreciseNativeMember.appendPolynomial (P : PreciseNativeMember V K) (X : PacketTuple C s)
-    (p : PacketPolynomial s) (c₀ : Fin P.size) (isContext : (P.atoms c₀).core = C)
-    (input : Fin s → Fin P.size) (isInput : ∀ i, (P.atoms (input i)).core = X.core i) :
-    PreciseNativeMember V (framePolyAtom X p).core := by
-  let rule := polynomialRule (V := V) X p c₀ isContext input isInput P.growth
-  let place : Fin (P.size + 1) ≃ Option (Fin P.size) := finSuccEquivLast
-  let rates : rule.ReplyPrecision := fun _ _ source join => (polynomialOperandRate source / 2, join none)
-  have receipt : rule.ReplyWithPrecision rates :=
-    polynomialRule_replyWithPrecision X p c₀ isContext input isInput
-  refine {
-    size := P.size + 1
-    atoms := fun e => extendedList P.atoms (framePolyAtom X p) (place e)
-    selected := Fin.last P.size
-    core := by simp only [place, finSuccEquivLast_last, extendedList]
-    growth := fun e => extendedGrowth P.growth (framePolyGrowthBound X p (P.growth ∘ input) (P.growth c₀)) (place e)
-    shapes := ?_
-    answers := rule.extend P.answers place place.injective
-    precision := ?_ }
-  · intro e R Q same
-    rcases place e with _ | o
-    · exact framePolyGrowthBound_sameShape X p _ (fun i => P.shapes (input i)) _ (P.shapes c₀) same
-    · exact P.shapes o R Q same
-  · intro a angles angles0
-    obtain ⟨source, join, both, precise⟩ := P.precision a.inner angles angles0
-    let atNew (e : Fin (P.size + 1)) := rule.occurrencePrecision a.inner rates (place e) (a.items e) source join
-    refine ⟨fun e => (atNew e).1, fun e => (atNew e).2, ?_,
-      rule.preciseAt_extend P.answers place place.injective (precision := rates) (@receipt) a angles source join precise⟩
-    intro e
-    rcases located : place e with _ | old
-    · simp only [atNew, ListRule.occurrencePrecision, located]
-      exact ⟨half_pos (polynomialOperandRate_pos fun o => (both (rule.operand o)).1), (both c₀).2⟩
-    · simpa only [atNew, ListRule.occurrencePrecision, located] using both old
-
-#print axioms polynomialRule_replyWithPrecision
-#print axioms PreciseNativeMember.appendPolynomial
 
 end Hilbert16.CleanRoom.JointGrowth

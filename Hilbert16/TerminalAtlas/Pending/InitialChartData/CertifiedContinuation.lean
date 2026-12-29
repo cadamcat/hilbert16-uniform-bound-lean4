@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Context
-import Hilbert16.OneRateLayers.PathSupply.FamilyStarts
-import Hilbert16.TerminalAtlas.InitialChartCore
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ActualJetBounds
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.Availability
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.ChartPlanning
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanContinuation
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanFits
-import Hilbert16.TerminalAtlas.Pending.InitialChartData.SelectedFamilyFacts
 import Hilbert16.TerminalAtlas.Pending.InitialChartData.UniformContinuation
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanFits
 /-! # Certified successor and same-path rebase families -/
 
 noncomputable section
@@ -150,8 +133,5 @@ theorem fittedFamily_rebase :
   refine ⟨W, paid, later, fits, joins, window, ms, nonnegative, backstep, fun shift sufficient => ?_⟩
   obtain ⟨T, exactHistory, floor, next, kept, clock, phase, certified, growth, _⟩ := family shift sufficient
   exact ⟨T, exactHistory, floor, next, kept, clock, phase, certified, growth⟩
-
-#print axioms fittedFamily_successors_sidePower
-#print axioms fittedFamily_rebase_sidePower
 
 end Hilbert16.TerminalAtlas.InitialChartData

@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.CauchyJetBounds
-import Hilbert16.ScalarSubdivision.ScalarCoordinateDomains
 import Hilbert16.ScalarSubdivision.ScalarJetBounds
-import Hilbert16.ScalarSubdivision.ScalarStateJets
 /-! # Cauchy bounds for arbitrary finite sums of actual box jets -/
 
 noncomputable section
@@ -58,23 +53,5 @@ theorem boxHigherJetSum_bound (B : UniformBoxForm P) (m : ℕ)
       apply mul_le_mul_of_nonneg_right _ (le_of_lt (B.scale_positive x hx))
       unfold boxHigherJetConstant
       linarith
-
-theorem scalarJetSum_upper_bound (B : UniformBoxForm P) (m : ℕ)
-    {x : Space (a + 2)} (hx : x ∈ P.region) :
-    scalarJetSum P m (scalarCoordinateTuple P x) ≤
-      boxHigherJetConstant B m * B.scale (fun j => x (Fin.castAdd 2 j)) (P.coordinate x).1 := by
-  have heq : scalarJetSum P m (scalarCoordinateTuple P x) =
-      ∑ j ∈ Finset.range (m + 1),
-        ‖iteratedDeriv j (B.extension (fun j => x (Fin.castAdd 2 j))
-          (P.coordinate x).1) ((P.coordinate x).2 : ℂ)‖ := by
-    apply Finset.sum_congr rfl
-    intro j _
-    exact scalarStateJet_abs_eq_norm P B hx j
-  rw [heq]
-  exact boxHigherJetSum_bound B m hx
-
-#print axioms boxHigherJetConstant_positive
-#print axioms boxHigherJetSum_bound
-#print axioms scalarJetSum_upper_bound
 
 end Hilbert16.ScalarSubdivision

@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawCarriedStates
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Ordinary tests whose real reference is read on the whole real axis
 
 The real reference of an ordinary test is fixed by its values on the ordinary domain only. Read it as the real part
@@ -16,7 +6,6 @@ of the values on the whole axis. The tests, their controls and all their real je
 an ordinary coordinate or an affine constraint which holds for all values holds for the reference as well.
 Source: `03-separation.tex:78–112`; `04-calculus.tex:46–77,223–241,695–713`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -169,11 +158,5 @@ theorem testsOnRealAxis_carried {room : Set (Space (n + k))} {background : Space
     CarriedFamily room background sidePower (testsOnRealAxis A) :=
   h.on_paths id (fun _ => ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩) (fun _ => le_rfl) h.side_power
     (h.taylor.elim testsOnRealAxis_taylor)
-
-#print axioms ordinaryOnRealAxis_zero
-#print axioms ordinaryOnRealAxis_affine
-#print axioms testsOnRealAxis
-#print axioms testsOnRealAxis_angular
-#print axioms testsOnRealAxis_carried
 
 end Hilbert16.CleanRoom.JointGrowth

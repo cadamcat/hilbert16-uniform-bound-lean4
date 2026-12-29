@@ -1,22 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.CleanedLastBand
-import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticTerminalChildren
-import Hilbert16.Retest.FormalArray
 /-! # The members' owning data at the last band
 
 At the last band the children of the zero prefix are terminal labels. For positive members whose room fits the
@@ -28,7 +12,6 @@ data at the last band follow from the positivity of the members and the fit of t
 (`PositiveAnalytic.owningMemberInputs_last`).
 Source: `04-calculus.tex:95–109,141–158,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -67,29 +50,4 @@ theorem cleaned_last (sign : Bool) (j : Fin m) (hj : j.val + 1 = m) {Mb : ℝ}
   rw [same] at fit
   exact subset_closure.trans fit
 
-/-- **The members' owning data at the last band.** At the last band, on the weakening of a family on which every
-positive member has differentiated bounds at the zero-prefix transition `⟨sign, j, 0, Mb⟩` at a deeper budget
-`Mb ≥ max 0 M + 1`, with every word up to the weakened request's longest: the members' owning data at the budget `M`
-hold where the zero child is demanded on the owning fringe and the room of the request fits the coefficients of the
-children of the members' truncations. -/
-theorem owningMemberInputs_last (h : R'.Refines O) (htay : R'.taylorOrder = O.taylorOrder)
-    (H : RegularOperation A B) (sign : Bool) (j : Fin m) (hj : j.val + 1 = m) {M Mb : ℝ}
-    (hMb : max 0 M + 1 ≤ Mb) (ht : (⟨sign, j, 0, Mb⟩ : TransitionRequest m) ∈ O.transitions)
-    (words : ∀ w : List (ComplexDerivativeSlot (n + k)), w.length ≤ R'.derivatives.sup List.length → w ∈ O.derivatives)
-    (positive : ∀ i, (A.core i).tree.array.IsPositive)
-    (zeroDemand : ∀ i q, ∀ z ∈ (fam.test q).admittedRegion (Bd i).threshold sign j .fringe,
-      (fam.test q).MainDemandAt O sign (PacketLabel.child j 0 0) z)
-    (fits : ∀ i, ∀ c ∈ ((Bd i).transition _ ht).truncation.terms,
-      ∀ hc : (PacketLabel.child j 0 c).1 = Fin.last m,
-        closure O.ordinary.larger ⊆
-          ((A.core i).coefficient sign ((PacketLabel.child j 0 c).terminalExponent hc)).domain) :
-    OwningMemberInputs (fam.weaken h htay) (fun i q => (E i q).weaken h) H sign j M :=
-  owningMemberInputs_terminal fam E Bd h htay H sign j hj hMb ht words
-    (owningZero_of_demand fam E Bd sign j zeroDemand)
-    (cleaned_last fam E Bd sign j hj ht positive fun i c hc _ => fits i c hc)
-    fun i c hc => fits i c (Finset.mem_filter.mp hc).1
-
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.cleaned_last
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.owningMemberInputs_last

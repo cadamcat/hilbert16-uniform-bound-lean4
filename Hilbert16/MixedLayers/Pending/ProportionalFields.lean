@@ -1,33 +1,10 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedLeadChild
-import Hilbert16.MixedLayers.Pending.MixedLeafBridge
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsArrayBefore
+import Hilbert16.MixedLayers.Pending.ProportionalFieldsLaterBound
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsCentralCover
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsChargeSlot
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsClockLead
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsExponentBefore
-import Hilbert16.MixedLayers.Pending.ProportionalFieldsLaterBound
 import Hilbert16.MixedLayers.Pending.ProportionalFieldsValueZero
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.Retest.FormalArray
 /-!
 # Facts of a proportional chart choice in the form of a charge chart
 -/

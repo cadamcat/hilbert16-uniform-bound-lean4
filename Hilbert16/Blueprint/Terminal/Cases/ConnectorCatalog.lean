@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 
 /-!
 # `ConnectorCatalog`

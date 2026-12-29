@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.L2FwdAdmit
-import Hilbert16.TerminalAnnuli.L2KSign
-import Hilbert16.TerminalAnnuli.L2LongCover
 import Hilbert16.TerminalAnnuli.L2PathPack
-import Hilbert16.TerminalAnnuli.L2Room
+import Hilbert16.TerminalAnnuli.L2LongCover
 import Hilbert16.TerminalAnnuli.L2ShortClose
-import Hilbert16.TerminalAnnuli.L2Sign
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.PathClock
-import Hilbert16.TerminalAnnuli.ShortLetter
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Short increasing subarcs are represented by short letters
 
@@ -117,7 +93,5 @@ theorem l2_short_cover (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
     exact h1
   exact short_case_closed C N hm1 hc0 D M1 Lmax hDa hDβ hDF sys V curve start finish h
     θL vL θR rfl rfl rfl hinc hshort hκ hκ' hdom
-
-#print axioms l2_short_cover
 
 end Hilbert16.TerminalAnnuli

@@ -1,24 +1,11 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
+import Hilbert16.AdditiveA.Pending.PrefixLeadJets.InvClockPoint
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.BoundedPrefactorPoint
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.ExtractNoEarly
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.GeomExponentLead
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.InvClockPoint
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.LargePrefactorPoint
-import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.PrefactorShiftLead
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.ShiftSplit
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.SmallArgsPoint
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 /-! # The outer anchor bins right after the outer leading node -/
 
 noncomputable section

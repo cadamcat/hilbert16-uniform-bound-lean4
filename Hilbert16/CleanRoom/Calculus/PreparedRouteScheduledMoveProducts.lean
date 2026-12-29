@@ -1,35 +1,9 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.AffinePullGeometry
 import Hilbert16.CleanRoom.Calculus.PreparedRouteAffineMove
 import Hilbert16.CleanRoom.Calculus.PreparedRoutePassiveMove
 import Hilbert16.CleanRoom.Calculus.PreparedRouteSectionMove
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.PassivePull
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.SectionVisible
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.CleanRoom.ZeroSection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Passive.Core
-import Hilbert16.OrdinaryProducers.SectionPullback
 /-! # Realizations of ordinary moves from scheduled records -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -67,8 +41,6 @@ def ScheduledPreparedMove.affine_of_record (L : Space n ≃L[ℝ] Space n)
   strict := strictMono_id
   along := ⟨pushRegime b c L B, rfl⟩
 
-#print axioms ScheduledPreparedMove.affine_of_record
-
 /-- The selected passive list record realizes a prepared ordinary
 extension on the original anchors with the chosen convergent passive
 coordinates inserted.
@@ -95,8 +67,6 @@ def ScheduledPreparedMove.passive_of_record (conv : Tendsto u atTop (𝓝 r)) (r
   clock := id
   strict := strictMono_id
   along := passive_samples_prepared conv
-
-#print axioms ScheduledPreparedMove.passive_of_record
 
 end
 
@@ -127,20 +97,5 @@ theorem ScheduledPreparedMove.section_of_record
   obtain ⟨s, strict, along⟩ := prepared_section_samples (Y := Y) B
   exact ⟨⟨fun i => sectionCore (Y i).core, record, compatible, domains, fun i => Move.section_pull_visible (Y i),
     s, strict, along⟩⟩
-
-/-- The projected reference is an exact hit whenever its original last
-ordinary coordinate is zero.
-Source: `05-elimination.tex:723–748`. -/
-theorem ScheduledPreparedMove.section_hit
-    (move : ScheduledPreparedMove (.section n) Y B) (a : ℕ)
-    (zero : B.point (move.clock a) (Fin.castAdd k (Fin.last n)) = 0) :
-    (move.scalarMap 0).map (move.regime.point a) = B.point (move.clock a) := by
-  have read : move.regime.point a = remove n k (B.point (move.clock a)) :=
-    congrFun move.along.choose_spec a
-  change insert n k (move.regime.point a) = _
-  rw [read, insert_remove _ zero]
-
-#print axioms ScheduledPreparedMove.section_of_record
-#print axioms ScheduledPreparedMove.section_hit
 
 end Hilbert16.CleanRoom.Move

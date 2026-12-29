@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FreeRules
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The controlled families which a chart carries
 
 A controlled family of a finite request is taken over the constructed free paths, in the fixed angular
@@ -15,7 +10,6 @@ conditions are stated here. They do not read a packet response, its estimates or
 Source: `02-flags.tex:305–336,597–617,659–697`; `03-separation.tex:91–112`;
 `04-calculus.tex:46–77,663–694,795–811`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -148,10 +142,5 @@ def FamilyCarrier.transfer {C : PacketCore Tag F n b} (V : FamilyCarrier C) (D :
       (fun q => (scales q).trans (scale (admissible q))) fun q => (backgrounds q).trans (background (admissible q))
   sidePower := V.sidePower
   side_room := V.side_room
-
-#print axioms TunedFreeRules.follows
-#print axioms ExplicitRulesTo.of_same
-#print axioms CarriedFamily.tunedRules
-#print axioms FamilyCarrier.transfer
 
 end Hilbert16.Blueprint

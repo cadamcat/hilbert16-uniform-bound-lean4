@@ -1,5 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.AdditiveA.Pending.SlowIntegral
 import Hilbert16.AdditiveA.Pending.SlowIntegralSum
 /-! # Integrals of sums of slow profiles over a subsegment -/
 

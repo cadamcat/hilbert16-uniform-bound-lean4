@@ -1,16 +1,8 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.HistoryComparison
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.FlagPaths.TaylorPoly
 /-! # The prescribed Taylor candidate on the vertical residual intervals -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom
 
@@ -56,8 +48,5 @@ theorem branchTaylor_verticalJet_norm_le (branch : Space (n + k) → Space q)
       (v := -v) (by simpa using height) coeff
     simpa [lateralSign, realJet, ← iteratedDeriv_eq_iterate, iteratedDeriv_comp_neg, norm_smul] using bound
   · simpa [lateralSign] using Hilbert16.FlagPaths.norm_realJet_realTaylor_le N ref u r height coeff
-
-#print axioms branchTaylor_contDiff_vertical
-#print axioms branchTaylor_verticalJet_norm_le
 
 end Hilbert16.CleanRoom

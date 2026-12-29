@@ -1,27 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.BackgroundLabelTransitions
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.CopiedBackground
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.JointInputData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSourceData
 import Hilbert16.FramePolynomial.Pending.FramePolyJoint.NumericalSourceEvent
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.RawEvaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.UniformBounds
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Numerical differentiated bounds of the polynomial frame
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:245–313,407–429.

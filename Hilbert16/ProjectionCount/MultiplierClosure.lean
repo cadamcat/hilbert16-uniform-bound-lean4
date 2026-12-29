@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.ProjectionCount.Barrier
 import Hilbert16.ProjectionCount.BlockDerivative
-import Hilbert16.ProjectionCount.ExpressionAnalytic
-import Hilbert16.ProjectionCount.ExpressionRename
-import Hilbert16.ProjectionCount.ExpressionSubstitution
 import Hilbert16.ProjectionCount.GeneratedLift
-import Hilbert16.ProjectionCount.GeneratedSubstitution
-import Hilbert16.ProjectionCount.MultiplierDeterminant
-import Hilbert16.ProjectionCount.MultiplierRegularity
 import Hilbert16.ProjectionCount.MultiplierSystem
-import Hilbert16.ProjectionCount.RetainedProjection
-import Hilbert16.ProjectionCount.ZeroLevelChart
+import Hilbert16.ProjectionCount.GeneratedSubstitution
 /-!
 # Absolute zero closure of regular multiplier systems
 
@@ -203,9 +196,3 @@ theorem regularMultiplierSystem_absoluteZeroClosure {b r n m : ℕ}
     multiplierSubstitution_base_zeros_iff S directions ell more⟩
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.extendedMultiplierCoordinates_project
-#print axioms Hilbert16.ProjectionCount.multiplierExpressionSubstitution
-#print axioms Hilbert16.ProjectionCount.multiplierSubstitution_base_domain_iff
-#print axioms Hilbert16.ProjectionCount.multiplierSubstitution_base_zeros_iff
-#print axioms Hilbert16.ProjectionCount.regularMultiplierSystem_absoluteZeroClosure

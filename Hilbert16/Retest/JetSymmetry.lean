@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Hilbert16.Retest.ChartCalculus
 import Hilbert16.Retest.FiniteJet
 import Hilbert16.Retest.JetProduct
-import Hilbert16.Retest.OrdinaryGerm
 /-!
 # Symmetry of ambient analytic jets
 
@@ -74,9 +71,5 @@ theorem iteratedJet_perm {word tail : List (Fin c.dimension)} (h : word.Perm tai
   | trans h₁ h₂ ih₁ ih₂ => exact ih₁.trans ih₂
 
 end ChartGerm
-
-#print axioms OrdinaryGerm.directionalDerivative_comm
-#print axioms ChartGerm.coordinateDerivative_comm
-#print axioms ChartGerm.iteratedJet_perm
 
 end Hilbert16.Retest

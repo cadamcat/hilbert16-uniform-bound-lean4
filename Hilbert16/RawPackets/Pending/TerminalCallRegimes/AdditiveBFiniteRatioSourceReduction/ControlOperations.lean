@@ -9,7 +9,6 @@ ball. No common radius over all signed powers is asserted.
 Source: 10-terminal.tex:530–555,973–1029; 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Hilbert16.Blueprint
@@ -23,12 +22,6 @@ def scalarOperation {n : ℕ} (f : Space n → ℝ) (p : Space n) (hf : Analytic
     radius_positive := div_pos hr.1 (by norm_num)
     value := f
     analytic := hr.2.mono (Metric.ball_subset_ball (by linarith only [hr.1])) }
-
-theorem scalarOperation_center {n : ℕ} (f : Space n → ℝ) (p : Space n)
-    (hf : AnalyticAt ℝ f p) : (scalarOperation f p hf).center = p := rfl
-
-theorem scalarOperation_value {n : ℕ} (f : Space n → ℝ) (p : Space n)
-    (hf : AnalyticAt ℝ f p) : (scalarOperation f p hf).value = f := rfl
 
 def controlPowerOp (δ M : ℝ) (hδ : |δ| < 1 / 4) (hM : 0 ≤ M) (i j : Fin 5) (r : ℚ) :
     BoundedAnalyticOperation 3 :=

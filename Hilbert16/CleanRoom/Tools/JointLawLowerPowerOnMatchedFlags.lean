@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Tools.JointLawLowerPowerBarrier
-import Hilbert16.FlagContours.Band
 /-! # The smaller-power barrier on matched flag determinations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -45,7 +42,5 @@ theorem matchedBarrier_re_le_of_lowerPower (old : AngularGeometry P) (new : Angu
     _ = _ := by
       simp only [barrier_re, L]
       ring
-
-#print axioms matchedBarrier_re_le_of_lowerPower
 
 end Hilbert16.CleanRoom.JointGrowth

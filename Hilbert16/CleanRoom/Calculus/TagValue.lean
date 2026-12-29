@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.TaylorReferenceBackground
 import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # The value of a lifted function at one tag
@@ -11,7 +8,6 @@ union of their domains, smooth there. Along a test, the values at one tag of the
 background of a determination of the path of the test, on the points whose input is covered.
 Source: `04-calculus.tex:90–109,223–241,795–855`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,23 +82,6 @@ def tagDetermination (T : PacketTest F n b R) (L : Fin m → LiftedFunction Tag 
     BandDetermination T.path :=
   BandDetermination.ofBackground T.path (fun z l => liftedTagValue (L l) τ (T.input z)) (tagRoom_open T L τ)
     (tagRoom_smooth T L τ) fun _ hz => hz.1.2
-
-theorem tagDetermination_domain (T : PacketTest F n b R) (L : Fin m → LiftedFunction Tag (n + k)) (τ : Tag) :
-    (tagDetermination T L τ).domain = tagRoom T L τ := rfl
-
-theorem tagDetermination_background (T : PacketTest F n b R) (L : Fin m → LiftedFunction Tag (n + k)) (τ : Tag)
-    (z : ℂ) (l : Fin m) : (tagDetermination T L τ).background z l = liftedTagValue (L l) τ (T.input z) := rfl
-
-/-- Near a point whose input lies in a representative with the tag, the background of a node is that
-representative along the input. -/
-theorem tagDetermination_eventually (T : PacketTest F n b R) (L : Fin m → LiftedFunction Tag (n + k)) {τ : Tag}
-    {l : Fin m} {r : (L l).Representative} (hr : (L l).tag r = τ) {z : ℂ} (hord : z ∈ T.ordinary.domain)
-    (hpath : z ∈ T.path.domain) (hx : T.input z ∈ (L l).domain r) :
-    (fun w => (tagDetermination T L τ).background w l) =ᶠ[𝓝 z] fun w => (L l).value r (T.input w) := by
-  have continuous : ContinuousAt T.input z :=
-    (Hilbert16.PacketCalculus.PacketTest.input_analyticAt T hord hpath).continuousAt
-  filter_upwards [continuous.preimage_mem_nhds (liftedTagValue_eventually (L l) hr hx)] with w hw
-  exact hw
 
 end Along
 

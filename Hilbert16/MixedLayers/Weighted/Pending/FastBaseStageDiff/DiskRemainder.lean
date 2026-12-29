@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Complex.Liouville
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCoefficientData
 import Hilbert16.MixedLayers.FastInverseSlopeDisk
-import Hilbert16.MixedLayers.FastRecipe
 /-!
 # Taylor remainder of a disk family in the inverse slope
 

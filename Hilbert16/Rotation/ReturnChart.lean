@@ -1,11 +1,8 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.AnalyticReturn
-import Hilbert16.Rotation.Basic
 import Hilbert16.Rotation.ParameterFlow
 import Hilbert16.Rotation.ParameterImplicit
-import Hilbert16.Rotation.PolynomialVariation
 import Hilbert16.Rotation.Section
 /-!
 # Analytic rotation return charts

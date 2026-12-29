@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.SolvedBackgroundDomains
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
 import Hilbert16.Separation.TerminalRequestAt
+import Hilbert16.Separation.ChildRequestAt
 /-! # Background domains of the fixed finite leaf visits -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -143,9 +129,5 @@ theorem PacketLeafBackgroundRoom.mono {ell : Space m} {K' : Set (ComplexSpace n)
     (room : PacketLeafBackgroundRoom C ell K) (small : K' ⊆ K) :
     PacketLeafBackgroundRoom C ell K' :=
   fun U mem => small.trans (room U mem)
-
-#print axioms exists_packetLeafBackgroundRoom
-#print axioms PacketLeafBackgroundRoom.childFits
-#print axioms PacketLeafBackgroundRoom.terminalFits
 
 end Hilbert16.CleanRoom

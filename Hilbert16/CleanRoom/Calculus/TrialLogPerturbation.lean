@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularLeadingMass
 import Hilbert16.CleanRoom.Calculus.AngularLogStability
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # The logarithms of a trial and of its reference member
 
 The order of the common real jets is an explicit number, fixed by the wanted powers alone, before
@@ -12,7 +6,6 @@ the family. The numerical threshold depends on the family and on the constants.
 Source: `02-flags.tex:735–774`; `04-calculus.tex:795–812,827–831,927–939`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -188,8 +181,5 @@ theorem controlledFamily_logPerturbation_of_order (A : ControlledPacketTests F b
   have h := close a sign z inside ready Q D hD freeAt 1 zero_le_one le_rfl
     (fun l hl => by rw [one_mul]; exact background l hl) l retained
   rwa [one_mul] at h
-
-#print axioms controlledFamily_lateFloors
-#print axioms controlledFamily_logPerturbation_of_order
 
 end Hilbert16.CleanRoom

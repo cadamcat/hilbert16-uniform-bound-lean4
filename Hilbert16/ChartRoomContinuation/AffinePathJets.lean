@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.AffineSum
 import Hilbert16.FlagPaths.RealAffine
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
 /-! # Finite jets of a retained affine path expression -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -93,7 +89,5 @@ theorem eventually_affine_path_jets
   have bigValue' : 1 / fraction ≤ affSum c P.referenceLog β u := gEq ▸ bigValue
   exact JetsAt.congr affine hStart
     (jetsAt_of_le_mul fractionPositive fractionLeOne hLower' scaleOne bigValue' massNonneg jetsAffine)
-
-#print axioms eventually_affine_path_jets
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,10 +1,4 @@
-import Hilbert16.Retest.ArrayAlgebra
 import Hilbert16.Retest.ArrayDerivation
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.FiniteJet
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorExtraction
 /-!
 # Triangular logarithmic rates and derivative support
 
@@ -91,25 +85,6 @@ theorem coeff_sum {ι : Type v} (s : Finset ι) (a : ι → CoefficientArray n R
   | empty => rfl
   | @insert i s hi ih => simp only [Finset.sum_insert hi, coeff_add, Pi.add_apply, ih]
 
-/-- A symbolic derivative is supported on the old coefficient support
-and the supports of its individual rate/Euler convolution contributions. -/
-theorem support_symbolDerivativeHom_subset (δ : R →+ R)
-    (ell : Fin k → FlagExponent n →+ R) (logRate : Fin k → CoefficientArray n R)
-    (a : CoefficientArray n R) :
-    Function.support (symbolDerivativeHom δ ell logRate a).coeff ⊆
-      Function.support a.coeff ∪
-        ⋃ i, Function.support (logRate i * eulerHom (ell i) a).coeff := by
-  intro g hg
-  change g ∈ Function.support
-    ((coefficientMap δ a).coeff + (∑ i, logRate i * eulerHom (ell i) a).coeff) at hg
-  rcases Function.support_add _ _ hg with hcoeff | hrate
-  · exact Or.inl (support_coefficientMap_subset δ a hcoeff)
-  · apply Or.inr
-    change (∑ i, logRate i * eulerHom (ell i) a).coeff g ≠ 0 at hrate
-    rw [coeff_sum] at hrate
-    obtain ⟨i, _, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hrate
-    exact Set.mem_iUnion.mpr ⟨i, hi⟩
-
 /-- Every surviving rate/Euler contribution from a nonnegative source
 array has strictly positive exponent, including when the rate has negative
 later coordinates. The real coefficient map need not be injective. -/
@@ -134,88 +109,11 @@ theorem support_rate_euler_positive (ρ : ℝ →+* R) (i : Fin n)
   rw [← hsum, add_comm]
   exact FlagExponent.add_pos_of_logRateExponent i hrawpos hcoordinate (hrate γ hγ)
 
-/-- A full symbolic derivative preserves strict-positive source support.
-The coefficient map is any additive map; positivity uses only its zero law. -/
-theorem support_symbolDerivativeHom_positive (ρ : ℝ →+* R) (δ : R →+ R)
-    (logRate : Fin n → CoefficientArray n R)
-    (hrate : ∀ i g, g ∈ Function.support (logRate i).coeff → FlagExponent.LogRateExponent i g)
-    (a : CoefficientArray n R) (ha : ∀ g ∈ Function.support a.coeff, 0 < g) :
-    ∀ g ∈ Function.support
-      (symbolDerivativeHom δ (fun i => ρ.toAddMonoidHom.comp (FlagExponent.coordinateHom i))
-        logRate a).coeff, 0 < g := by
-  intro g hg
-  rcases support_symbolDerivativeHom_subset δ _ logRate a hg with hold | hnew
-  · exact ha g hold
-  · rcases Set.mem_iUnion.mp hnew with ⟨i, hi⟩
-    exact support_rate_euler_positive ρ i (logRate i) a (hrate i)
-      (fun h hh => (ha h hh).le) g hi
-
-/-- Nonnegative source support remains nonnegative; only the ordinary
-coefficient derivative can contribute at exponent zero. -/
-theorem support_symbolDerivativeHom_nonnegative (ρ : ℝ →+* R) (δ : R →+ R)
-    (logRate : Fin n → CoefficientArray n R)
-    (hrate : ∀ i g, g ∈ Function.support (logRate i).coeff → FlagExponent.LogRateExponent i g)
-    (a : CoefficientArray n R) (ha : ∀ g ∈ Function.support a.coeff, 0 ≤ g) :
-    ∀ g ∈ Function.support
-      (symbolDerivativeHom δ (fun i => ρ.toAddMonoidHom.comp (FlagExponent.coordinateHom i))
-        logRate a).coeff, 0 ≤ g := by
-  intro g hg
-  rcases support_symbolDerivativeHom_subset δ _ logRate a hg with hold | hnew
-  · exact ha g hold
-  · rcases Set.mem_iUnion.mp hnew with ⟨i, hi⟩
-    exact (support_rate_euler_positive ρ i (logRate i) a (hrate i) ha g hi).le
-
-/-- At exponent zero a nonnegative source array has exactly its ordinary
-coefficient derivative, with no formal monomial contribution. -/
-theorem coeff_symbolDerivativeHom_zero (ρ : ℝ →+* R) (δ : R →+ R)
-    (logRate : Fin n → CoefficientArray n R)
-    (hrate : ∀ i g, g ∈ Function.support (logRate i).coeff → FlagExponent.LogRateExponent i g)
-    (a : CoefficientArray n R) (ha : ∀ g ∈ Function.support a.coeff, 0 ≤ g) :
-    (symbolDerivativeHom δ (fun i => ρ.toAddMonoidHom.comp (FlagExponent.coordinateHom i))
-      logRate a).coeff 0 = δ (a.coeff 0) := by
-  have hzero (i : Fin n) :
-      (logRate i * eulerHom (ρ.toAddMonoidHom.comp (FlagExponent.coordinateHom i)) a).coeff 0 = 0 := by
-    by_contra hne
-    exact (lt_irrefl (0 : FlagExponent n))
-      (support_rate_euler_positive ρ i (logRate i) a (hrate i) ha 0 hne)
-  change δ (a.coeff 0) + (∑ i, logRate i *
-    eulerHom (ρ.toAddMonoidHom.comp (FlagExponent.coordinateHom i)) a).coeff 0 = _
-  simp only [coeff_sum, hzero, Finset.sum_const_zero, add_zero]
-
 end CoefficientArray
 
 variable {Context : Type v}
 
 namespace TaggedDerivative
-
-/-- Chart-tagged symbolic differentiation preserves strict-positive
-support under the triangular support condition on the actual rates. -/
-theorem arrayHom_support_positive (D : TaggedDerivative Context)
-    (logRate : Fin n → CoefficientArray n (ChartGerm D.chart))
-    (hrate : ∀ i g, g ∈ Function.support (logRate i).coeff → FlagExponent.LogRateExponent i g)
-    (a : CoefficientArray n (ChartGerm D.chart))
-    (ha : ∀ g ∈ Function.support a.coeff, 0 < g) :
-    ∀ g ∈ Function.support (D.arrayHom logRate a).coeff, 0 < g :=
-  CoefficientArray.support_symbolDerivativeHom_positive (ChartGerm.constantHom D.chart) _ _ hrate a ha
-
-/-- The same ambient symbolic derivative preserves nonnegative support. -/
-theorem arrayHom_support_nonnegative (D : TaggedDerivative Context)
-    (logRate : Fin n → CoefficientArray n (ChartGerm D.chart))
-    (hrate : ∀ i g, g ∈ Function.support (logRate i).coeff → FlagExponent.LogRateExponent i g)
-    (a : CoefficientArray n (ChartGerm D.chart))
-    (ha : ∀ g ∈ Function.support a.coeff, 0 ≤ g) :
-    ∀ g ∈ Function.support (D.arrayHom logRate a).coeff, 0 ≤ g :=
-  CoefficientArray.support_symbolDerivativeHom_nonnegative (ChartGerm.constantHom D.chart) _ _ hrate a ha
-
-/-- The surviving exponent-zero coefficient is the actual derivative
-of its ordinary germ in the named ambient chart. -/
-theorem coeff_arrayHom_zero (D : TaggedDerivative Context)
-    (logRate : Fin n → CoefficientArray n (ChartGerm D.chart))
-    (hrate : ∀ i g, g ∈ Function.support (logRate i).coeff → FlagExponent.LogRateExponent i g)
-    (a : CoefficientArray n (ChartGerm D.chart))
-    (ha : ∀ g ∈ Function.support a.coeff, 0 ≤ g) :
-    (D.arrayHom logRate a).coeff 0 = D.apply (a.coeff 0) :=
-  CoefficientArray.coeff_symbolDerivativeHom_zero (ChartGerm.constantHom D.chart) _ _ hrate a ha
 
 end TaggedDerivative
 
@@ -223,69 +121,6 @@ namespace ChartGerm
 
 variable {c : OrdinaryChart Context}
 
-/-- A fixed finite word of ambient symbolic derivatives. The first slot
-is the outer derivative, as for ordinary iterated jets. -/
-def arrayJet (logRate : Fin c.dimension → Fin n → CoefficientArray n (ChartGerm c)) :
-    List (Fin c.dimension) → (CoefficientArray n (ChartGerm c) →+ CoefficientArray n (ChartGerm c))
-  | [] => AddMonoidHom.id _
-  | i :: word => (TaggedDerivative.arrayHom ⟨c, i⟩ (logRate i)).comp (arrayJet logRate word)
-
-/-- Every fixed word of the actual symbolic derivatives retains
-strict-positive support, allowing different independent slots in the word. -/
-theorem arrayJet_support_positive
-    (logRate : Fin c.dimension → Fin n → CoefficientArray n (ChartGerm c))
-    (hrate : ∀ j i g, g ∈ Function.support (logRate j i).coeff → FlagExponent.LogRateExponent i g)
-    (word : List (Fin c.dimension)) (a : CoefficientArray n (ChartGerm c))
-    (ha : ∀ g ∈ Function.support a.coeff, 0 < g) :
-    ∀ g ∈ Function.support (arrayJet logRate word a).coeff, 0 < g := by
-  induction word with
-  | nil => exact ha
-  | cons i word ih =>
-      exact TaggedDerivative.arrayHom_support_positive ⟨c, i⟩ (logRate i) (hrate i) _ ih
-
-/-- A fixed word of ambient derivatives preserves nonnegative support. -/
-theorem arrayJet_support_nonnegative
-    (logRate : Fin c.dimension → Fin n → CoefficientArray n (ChartGerm c))
-    (hrate : ∀ j i g, g ∈ Function.support (logRate j i).coeff → FlagExponent.LogRateExponent i g)
-    (word : List (Fin c.dimension)) (a : CoefficientArray n (ChartGerm c))
-    (ha : ∀ g ∈ Function.support a.coeff, 0 ≤ g) :
-    ∀ g ∈ Function.support (arrayJet logRate word a).coeff, 0 ≤ g := by
-  induction word with
-  | nil => exact ha
-  | cons i word ih =>
-      exact TaggedDerivative.arrayHom_support_nonnegative ⟨c, i⟩ (logRate i) (hrate i) _ ih
-
-/-- For a nonnegative source array the exponent-zero coefficient of each
-symbolic derivative word is precisely the corresponding ordinary ambient jet. -/
-theorem coeff_arrayJet_zero
-    (logRate : Fin c.dimension → Fin n → CoefficientArray n (ChartGerm c))
-    (hrate : ∀ j i g, g ∈ Function.support (logRate j i).coeff → FlagExponent.LogRateExponent i g)
-    (word : List (Fin c.dimension)) (a : CoefficientArray n (ChartGerm c))
-    (ha : ∀ g ∈ Function.support a.coeff, 0 ≤ g) :
-    (arrayJet logRate word a).coeff 0 = iteratedJet word (a.coeff 0) := by
-  induction word with
-  | nil => rfl
-  | cons i word ih =>
-      change ((TaggedDerivative.arrayHom ⟨c, i⟩ (logRate i)) (arrayJet logRate word a)).coeff 0 =
-        coordinateDerivative i (iteratedJet word (a.coeff 0))
-      rw [TaggedDerivative.coeff_arrayHom_zero ⟨c, i⟩ (logRate i) (hrate i) _
-        (arrayJet_support_nonnegative logRate hrate word a ha), ih]
-      rfl
-
 end ChartGerm
-
-#print axioms FlagExponent.add_pos_of_logRateExponent
-#print axioms CoefficientArray.coeff_sum
-#print axioms CoefficientArray.support_symbolDerivativeHom_subset
-#print axioms CoefficientArray.support_rate_euler_positive
-#print axioms CoefficientArray.support_symbolDerivativeHom_positive
-#print axioms CoefficientArray.support_symbolDerivativeHom_nonnegative
-#print axioms CoefficientArray.coeff_symbolDerivativeHom_zero
-#print axioms TaggedDerivative.arrayHom_support_positive
-#print axioms TaggedDerivative.arrayHom_support_nonnegative
-#print axioms TaggedDerivative.coeff_arrayHom_zero
-#print axioms ChartGerm.arrayJet_support_positive
-#print axioms ChartGerm.arrayJet_support_nonnegative
-#print axioms ChartGerm.coeff_arrayJet_zero
 
 end Hilbert16.Retest

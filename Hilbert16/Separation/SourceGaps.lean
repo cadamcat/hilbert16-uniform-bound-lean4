@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.BackwardWindows
 import Hilbert16.Separation.GapPersistence
 /-!
 Gap levels at a source point. A source whose outer logarithm has dropped by
@@ -89,5 +87,3 @@ theorem source_gap_ge_of_drop (geometry : AngularGeometry P) {p c l : Fin m} (hc
     linarith
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.source_gap_ge_of_drop

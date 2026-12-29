@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.JointRetainedResponseRestriction
 import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
 /-! # Exact restrictions of the response installed in packet data
@@ -13,7 +7,6 @@ explicit datum factory's whole-plan, room and response identities.
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–122.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

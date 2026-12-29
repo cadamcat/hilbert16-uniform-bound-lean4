@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.Separation.GoodPhase
 /-! # The original side as an auxiliary height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -94,7 +87,5 @@ theorem initialBand_auxiliary_side_separation_of_le_six
       <;> ring
     _ ≤ B.sideWidth z.re / 2 := div_le_div_of_nonneg_right lowerWidth (by norm_num)
     _ ≤ _ := separated
-
-#print axioms initialBand_auxiliary_side_separation_of_le_six
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

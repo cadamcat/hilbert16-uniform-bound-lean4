@@ -1,6 +1,4 @@
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `AdditiveLateralGeometry.domain`

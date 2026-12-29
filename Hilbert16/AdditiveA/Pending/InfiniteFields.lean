@@ -1,22 +1,6 @@
-import Hilbert16.AdditiveA.InfiniteConstruction
 import Hilbert16.AdditiveA.Pending.FormalJetDecay
 import Hilbert16.AdditiveA.Pending.FormalJetRegularity
 import Hilbert16.AdditiveA.Pending.InfiniteSoft
-import Hilbert16.AdditivePrimitives.ImproperParametric
-import Hilbert16.AdditivePrimitives.RadialComparison
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.FormalRadialWordJet
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteResidualOrder
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteWordDerivative
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroPositiveArguments
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Regularity, equation and normalization from the residual integrand -/
 
 noncomputable section

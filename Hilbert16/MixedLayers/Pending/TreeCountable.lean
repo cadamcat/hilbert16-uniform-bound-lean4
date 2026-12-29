@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
 import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # Ordered mixed trees are countable
 -/

@@ -1,14 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ZeroTargets.DetGap
-import Hilbert16.ZeroTargets.DetPositivity
 import Hilbert16.ZeroTargets.GrowthTransfer
 import Hilbert16.ZeroTargets.Pending.PrefixRate
 /-
@@ -122,7 +111,5 @@ theorem linkInputs_of_eventually {Tag : Type} {m n k : ℕ}
   · intro u hu
     exact pathScale_le_detScale_exp_err (G₀.test.geometry) s C.firstBand p
       h₀ u (hpp u (le_trans e_sp hu)) (he u (le_trans e_se hu))
-
-#print axioms linkInputs_of_eventually
 
 end Hilbert16.ZeroTargets

@@ -1,8 +1,10 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.CappedFreeIdentity
-import Hilbert16.Separation.EntireCapDefs
-import Hilbert16.Separation.FreeGapPaths
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Hilbert16.Separation.FreeScaleTaylor
+import Hilbert16.Separation.UncappedFreeTube
+import Hilbert16.Separation.FreeGapPaths
+import Hilbert16.Separation.EntireCapDefs
 /-!
 On the real ray the entire capped free recursion gives the reference gap
 `g = y (1 - e^{-r})` and the rate gap `g' = A + S Λ_child`, with

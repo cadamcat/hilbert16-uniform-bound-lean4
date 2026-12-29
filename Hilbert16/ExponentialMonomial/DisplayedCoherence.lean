@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PacketData
 import Hilbert16.ExponentialMonomial.DisplayedCore
 import Hilbert16.ExponentialMonomial.DisplayedPlan
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-!
 # Coherence of the displayed exponential monomial
 
@@ -30,13 +23,6 @@ variable {m n k : ℕ} {b : Space n}
 section
 
 open Classical
-
-/-- The original ordinary domain is unchanged by the displayed monomial. -/
-theorem displayedCore_ordinaryDomain {Tag : Type} (F : FlagSignature m k)
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i)) :
-    (displayedCore F C γ scaleCoeff scaleRep).ordinaryDomain = C.ordinaryDomain := rfl
 
 /-- Determinations of the displayed monomial are the retained tags. -/
 theorem displayedCore_primitiveLift {Tag : Type} (F : FlagSignature m k)
@@ -105,10 +91,5 @@ theorem displayedCoherence {Tag : Type} (F : FlagSignature m k)
         (r.same_lift.trans (htag.trans s.same_lift.symm)) ⟨hx, hy⟩
 
 end
-
-#print axioms displayedCore_ordinaryDomain
-#print axioms displayedCore_primitiveLift
-#print axioms displayedCore_primitiveLift_injective
-#print axioms displayedCoherence
 
 end Hilbert16.ExponentialMonomial

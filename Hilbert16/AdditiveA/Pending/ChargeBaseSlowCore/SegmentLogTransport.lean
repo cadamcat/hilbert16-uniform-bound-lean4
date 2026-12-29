@@ -1,6 +1,4 @@
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.NeighborTransport
-import Hilbert16.AdditiveA.Pending.ConjugateGronwall
 /-! # Transport along a segment with logarithmic loss -/
 
 noncomputable section

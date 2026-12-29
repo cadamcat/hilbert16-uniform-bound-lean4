@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.ComplexPathJet
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationJetSize
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.InterpolantSlowWith
-import Hilbert16.CleanRoom.Calculus.InterpolantStrips
 import Hilbert16.CleanRoom.Calculus.JetStrips
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.InterpolationFamily
-import Hilbert16.ImplicitRoots.InterpolationScheme
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Linear
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.Original
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.UniversalInterpolantModulus
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.SelectedAffine
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.AdmittedTrialModulus
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
 /-! # Strip tests through complex targets from an earlier start
 
 The interpolants are defined on the whole strip. Their positive jets are bounded by their amplitudes everywhere, so they
@@ -32,7 +10,6 @@ are slow from any fixed step before their anchors as well. The strip tests throu
 far before the targets as asked. They keep every real affine equation of their jets and their target.
 Source: `04-calculus.tex:46–57,695–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,11 +24,6 @@ lie within a window of them: a member which starts near its centre has its time 
 Source: `04-calculus.tex:46–57`. -/
 def ShiftReach {κ : Type} (time shift centre : κ → ℝ) : Prop :=
   ∀ L : ℝ, ∃ L' : ℝ, ∀ a, time a - shift a ≤ centre a + L → time a - centre a ≤ L'
-
-/-- One step for all members reaches. -/
-theorem ShiftReach.const {κ : Type} (time centre : κ → ℝ) (shift : ℝ) :
-    ShiftReach time (fun _ => shift) centre :=
-  fun L => ⟨L + shift, fun _ h => by linarith⟩
 
 /-- Steps which reach on a scaled time reach on the time. -/
 theorem ShiftReach.scale {κ : Type} {time shift centre : κ → ℝ} (h : ShiftReach time shift centre) {s : ℝ}
@@ -69,11 +41,6 @@ theorem ShiftReach.scale {κ : Type} {time shift centre : κ → ℝ} (h : Shift
   have bound := mul_le_mul_of_nonneg_left (reach a h') positive.le
   rw [mul_sub] at bound
   exact bound
-
-/-- Steps at most a fixed step and half the distance of the time from its centre reach. -/
-theorem ShiftReach.of_half {κ : Type} {time shift centre : κ → ℝ} {c : ℝ}
-    (half : ∀ a, shift a ≤ c + (time a - centre a) / 2) : ShiftReach time shift centre :=
-  fun L => ⟨2 * (L + c), fun a near => by linarith [half a]⟩
 
 section Interpolants
 
@@ -157,34 +124,6 @@ def StripTests.earlierBy {r : ℕ} {c : Space r} {κ : Type} (O : StripTests r c
   test N a := {
     O.test N a with
     start := O.start a - shift a
-    forward_domain := fun z _ inside => by
-      rw [O.test_domain N a]
-      change |z.im| < O.width
-      rwa [O.test_width N a] at inside }
-  test_value N a := O.test_value N a
-  test_reference N a := O.test_reference N a
-  test_start _ _ := rfl
-  test_domain N a := O.test_domain N a
-  test_width N a := O.test_width N a
-  bound := O.bound
-  bound_positive := O.bound_positive
-  value_bound := O.value_bound
-  slope_bound := O.slope_bound
-  jetBound := O.jetBound
-  jet_bound := O.jet_bound
-
-/-- Strip tests with an earlier start. The tests are defined on the whole strip, so only the start changes.
-Source: `04-calculus.tex:46–57,695–786`. -/
-def StripTests.earlier {r : ℕ} {c : Space r} {κ : Type} (O : StripTests r c κ) {shift : ℝ} (nonneg : 0 ≤ shift) :
-    StripTests r c κ where
-  width := O.width
-  width_positive := O.width_positive
-  value := O.value
-  reference := O.reference
-  start a := O.start a - shift
-  test N a := {
-    O.test N a with
-    start := O.start a - shift
     forward_domain := fun z _ inside => by
       rw [O.test_domain N a]
       change |z.im| < O.width
@@ -522,90 +461,5 @@ theorem exists_targetStrips_room_after (c : Space r) (room : OrdinaryRoom r c) :
       refine (pi_norm_le_iff_of_nonneg bound0).mpr fun j => ?_
       exact ((D.sel a).derivative_bound 1 one_pos (Nat.le_add_left 1 _) j _ inside).trans
         (mul_le_mul_of_nonneg_left (amplitudeμ a) S.constant_positive.le)
-
-/-- Bounded real jets with values in the smaller part of an ordinary room and a complex target within a fixed multiple of
-the Taylor error are attained by strip tests with values in the larger part, at all sufficiently small heights. The width of
-the strips is at most one and equals the step back to the start. Every real affine equation of the jets and the target holds
-for all values. Source: `04-calculus.tex:46–57,695–786`. -/
-theorem exists_targetStrips_room (c : Space r) (room : OrdinaryRoom r c) :
-    ∀ (J : ℕ) (M E : ℝ), 0 < M → 0 ≤ E → ∃ back least : ℝ, 0 < back ∧ back ≤ 1 ∧ 0 < least ∧
-      ∀ (κ : Type) (shift : κ → ℝ), (∀ a, 0 ≤ shift a) → ∀ (point : κ → ℂ) (v : κ → ℕ → Space r) (target : κ → ComplexSpace r),
-        (∀ a, (point a).im ≠ 0) → (∀ a, |(point a).im| ≤ least) → (∀ a, Blueprint.complexify (v a 0) ∈ room.smaller) →
-        (∀ a e, 0 < e → e ≤ J + 2 → ‖v a e‖ ≤ M) →
-        (∀ a, ‖target a - (fun j => ∑ l ∈ Finset.range (J + 2 + 1),
-          (Complex.I * ((point a).im : ℂ)) ^ l / (l.factorial : ℂ) * (v a l j : ℂ))‖ ≤
-            E * |(point a).im| ^ (J + 3)) →
-        ∃ O : StripTests r c κ, O.width = back ∧
-          (∀ a, MapsTo (O.value a) (interpolationStrip O.width) room.larger) ∧
-          (∀ a, point a ∈ interpolationStrip O.width ∧ O.value a (point a) = target a) ∧
-          (∀ a e, e ≤ J → ∀ j, realJet e (fun s => (O.reference a s j : ℂ)) (point a).re = (v a e j : ℂ)) ∧
-          (∀ a, O.start a = (point a).re - back - shift a) ∧
-          (∀ a (w : Space r), interpolationRealForm w (v a 0) = interpolationRealForm w c →
-            (∀ e, 0 < e → e ≤ J + 2 → interpolationRealForm w (v a e) = 0) →
-            interpolationComplexForm w (target a) = (interpolationRealForm w c : ℂ) →
-            ∀ z, interpolationComplexForm w (O.value a z) = (interpolationRealForm w c : ℂ)) ∧
-          ∀ centre : κ → ℝ, ShiftReach (fun a => (point a).re) shift centre →
-            (∀ L : ℝ, ∃ modulus : VanishingModulus, ∀ a, |(point a).re - centre a| ≤ L →
-            |(point a).im| ≤ modulus.value (point a).re ∧
-              ∀ e, 0 < e → e ≤ J + 2 → ‖v a e‖ ≤ modulus.value (point a).re) → O.SlowAbout centre O.start := by
-  intro J M E positive nonneg
-  obtain ⟨back, least, backPos, backLe, leastPos, make⟩ := exists_targetStrips_room_after c room J M E positive nonneg
-  refine ⟨back, least, backPos, backLe, leastPos, fun κ shift shiftNonneg point v target nonreal low near bounded error => ?_⟩
-  obtain ⟨O, width, range, hits, jets, start, affine, slow, -⟩ :=
-    make κ shift shiftNonneg point v target nonreal low near bounded error
-  exact ⟨O, width, range, hits, jets, start, affine, slow⟩
-
-/-- Bounded real jets with values near the ordinary point and a complex target within a fixed multiple of
-the Taylor error are attained by strip tests, at all sufficiently small heights. The box and the
-neighbourhood depend on the given room only; the width of the strips is at most one and equals the step back to the
-start. Every real affine equation of the jets and the target holds for all values.
-Source: `04-calculus.tex:46–57,695–786`. -/
-theorem exists_targetStrips_early (c : Space r) {near : Set (ComplexSpace r)} (opened : IsOpen near)
-    (inside : Blueprint.complexify c ∈ near) :
-    ∃ (box : Set (ComplexSpace r)) (N : Set (Space r)), IsCompact box ∧ box ⊆ near ∧ IsOpen N ∧ c ∈ N ∧
-      ∀ (J : ℕ) (M E : ℝ), 0 < M → 0 ≤ E → ∃ back least : ℝ, 0 < back ∧ back ≤ 1 ∧ 0 < least ∧
-        ∀ (κ : Type) (shift : κ → ℝ), (∀ a, 0 ≤ shift a) → ∀ (point : κ → ℂ) (v : κ → ℕ → Space r) (target : κ → ComplexSpace r),
-          (∀ a, (point a).im ≠ 0) → (∀ a, |(point a).im| ≤ least) → (∀ a, v a 0 ∈ N) →
-          (∀ a e, 0 < e → e ≤ J + 2 → ‖v a e‖ ≤ M) →
-          (∀ a, ‖target a - (fun j => ∑ l ∈ Finset.range (J + 2 + 1),
-            (Complex.I * ((point a).im : ℂ)) ^ l / (l.factorial : ℂ) * (v a l j : ℂ))‖ ≤
-              E * |(point a).im| ^ (J + 3)) →
-          ∃ O : StripTests r c κ, O.width = back ∧
-            (∀ a, MapsTo (O.value a) (interpolationStrip O.width) box) ∧
-            (∀ a, point a ∈ interpolationStrip O.width ∧ O.value a (point a) = target a) ∧
-            (∀ a e, e ≤ J → ∀ j, realJet e (fun s => (O.reference a s j : ℂ)) (point a).re = (v a e j : ℂ)) ∧
-            (∀ a, O.start a = (point a).re - back - shift a) ∧
-            (∀ a (w : Space r), interpolationRealForm w (v a 0) = interpolationRealForm w c →
-              (∀ e, 0 < e → e ≤ J + 2 → interpolationRealForm w (v a e) = 0) →
-              interpolationComplexForm w (target a) = (interpolationRealForm w c : ℂ) →
-              ∀ z, interpolationComplexForm w (O.value a z) = (interpolationRealForm w c : ℂ)) ∧
-            ∀ centre : κ → ℝ, ShiftReach (fun a => (point a).re) shift centre →
-            (∀ L : ℝ, ∃ modulus : VanishingModulus, ∀ a, |(point a).re - centre a| ≤ L →
-              |(point a).im| ≤ modulus.value (point a).re ∧
-                ∀ e, 0 < e → e ≤ J + 2 → ‖v a e‖ ≤ modulus.value (point a).re) → O.SlowAbout centre O.start := by
-  obtain ⟨R, large, fit⟩ := Metric.isOpen_iff.mp opened _ inside
-  have small : 0 < R / 3 := by linarith
-  have boxed : closure (concentricRoom c small).larger ⊆ closedBall (Blueprint.complexify c) (2 * (R / 3)) :=
-    closure_ball_subset_closedBall
-  have continuous : Continuous (Blueprint.complexify : Space r → ComplexSpace r) :=
-    continuous_pi fun j => Complex.continuous_ofReal.comp (continuous_apply j)
-  refine ⟨closure (concentricRoom c small).larger, Blueprint.complexify ⁻¹' ball (Blueprint.complexify c) (R / 3),
-    (concentricRoom c small).larger_compact_closure,
-    boxed.trans ((closedBall_subset_ball (by linarith)).trans fit), isOpen_ball.preimage continuous,
-    mem_ball_self small, fun J M E positive nonneg => ?_⟩
-  obtain ⟨back, least, backPos, backLe, leastPos, make⟩ :=
-    exists_targetStrips_room c (concentricRoom c small) J M E positive nonneg
-  refine ⟨back, least, backPos, backLe, leastPos, fun κ shift shiftNonneg point v target nonreal low near bounded error => ?_⟩
-  obtain ⟨O, width, range, rest⟩ := make κ shift shiftNonneg point v target nonreal low near bounded error
-  exact ⟨O, width, fun a z hz => subset_closure (range a hz), rest⟩
-
-#print axioms interpolantStrips_slow_early
-#print axioms StripTests.earlier
-#print axioms StripTests.earlierBy
-#print axioms ShiftReach.scale
-#print axioms ShiftReach.of_half
-#print axioms exists_targetStrips_room_after
-#print axioms exists_targetStrips_room
-#print axioms exists_targetStrips_early
 
 end Hilbert16.CleanRoom

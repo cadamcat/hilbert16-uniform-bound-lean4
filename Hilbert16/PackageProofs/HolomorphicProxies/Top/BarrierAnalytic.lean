@@ -1,11 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.AnalyticSubtraction
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandBias
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.FirstBandFunctions
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SubtractiveBarrier
 /-!
 # Analyticity of the full first-band barrier
 

@@ -1,10 +1,8 @@
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Algebra.Ring.TransferInstance
 import Hilbert16.Blueprint.ComplexGermAdapter
-import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Retest.ChartCalculus
 import Hilbert16.Retest.CoefficientTransport
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Chart-tagged finite jets of lateral coefficients
 
@@ -60,12 +58,6 @@ theorem directionalDerivative_mul (v : E) (f g : ComplexOrdinaryGerm x) :
   simpa [mul_comm, add_comm] using
     congrArg (fun L : E →L[ℝ] ℂ => L v)
       (fderiv_mul hfz.differentiableAt hgz.differentiableAt)
-
-/-- The additive map furnished by the actual ambient derivative. -/
-def directionalDerivativeHom (v : E) : ComplexOrdinaryGerm x →+ ComplexOrdinaryGerm x where
-  toFun := directionalDerivative v
-  map_zero' := directionalDerivative_zero v
-  map_add' := directionalDerivative_add v
 
 end ComplexOrdinaryGerm
 
@@ -141,33 +133,5 @@ def weightedJet (φ : Retest.OrdinaryChartMap c d) (word : List (Fin d.dimension
   map_add' f g := by simp only [map_add, mul_add]
 
 end ComplexChartMap
-
-/-- A concrete finite Taylor extraction with chart-tagged ambient jets.
-Source: 04-calculus.tex:245–277; 05-elimination.tex:1038–1051. -/
-def complexJetCoefficientTransport {Context : Type u} {c d : Retest.OrdinaryChart Context}
-    {m : ℕ} {A B : Set (Retest.FlagExponent m)}
-    (hA : Retest.PrefixLeftFinite A) (hB : Retest.PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b) (φ : Retest.OrdinaryChartMap c d)
-    (word : Retest.FlagExponent m × List (Retest.FlagExponent m) → List (Fin d.dimension))
-    (weight : Retest.FlagExponent m × List (Retest.FlagExponent m) → ComplexChartGerm c) :
-    (Retest.FlagExponent m → ComplexChartGerm d) →+
-      (Retest.FlagExponent m → ComplexChartGerm c) :=
-  Retest.coefficientTransport hA hB hpos
-    (fun p => ComplexChartMap.weightedJet φ (word p) (weight p))
-
-/-- Zero survives actual finite weighted-jet extraction. Primitive descent to
-this operator remains a separate equality to be proved for each model. -/
-theorem complexJetCoefficientTransport_zero {Context : Type u}
-    {c d : Retest.OrdinaryChart Context} {m : ℕ} {A B : Set (Retest.FlagExponent m)}
-    (hA : Retest.PrefixLeftFinite A) (hB : Retest.PrefixLeftFinite B)
-    (hpos : ∀ b ∈ B, 0 < b) (φ : Retest.OrdinaryChartMap c d)
-    (word : Retest.FlagExponent m × List (Retest.FlagExponent m) → List (Fin d.dimension))
-    (weight : Retest.FlagExponent m × List (Retest.FlagExponent m) → ComplexChartGerm c) :
-    complexJetCoefficientTransport hA hB hpos φ word weight 0 = 0 :=
-  map_zero _
-
-#print axioms ComplexOrdinaryGerm.directionalDerivative_add
-#print axioms ComplexOrdinaryGerm.directionalDerivative_mul
-#print axioms complexJetCoefficientTransport_zero
 
 end Hilbert16.Blueprint

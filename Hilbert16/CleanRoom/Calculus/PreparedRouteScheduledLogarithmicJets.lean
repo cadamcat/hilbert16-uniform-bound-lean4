@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBackgroundBounds
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledModerateScales
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.Factors
-import Hilbert16.CleanRoom.LogJetBound
-import Hilbert16.CleanRoom.RegionCalculus
-import Hilbert16.CleanRoom.ReplaySlots
-import Hilbert16.CleanRoom.RoomSlices
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.ScaleLogJets
-import Hilbert16.CleanRoom.StartComparison
 /-! # Logarithmic derivatives on an independent power ball at the hit -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -110,10 +89,6 @@ theorem logarithmic_jets :
     exact ((LogJetBound.scale_smooth _ _).contDiffAt
       (D.field.core.realDomain_open.mem_nhds (inside hx))).of_le (by simp)
   · exact fun j nz => near.scale_jets strict uncut lim pos power hc one moderate j (neg_ne_zero.mp nz)
-
-#print axioms powerBall_inside
-#print axioms scale_jets
-#print axioms logarithmic_jets
 
 end NearSamples
 end Hilbert16.CleanRoom.ScheduledPreparedEndpoint

@@ -1,9 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 /-! # Real angular-geometry bounds at a prescribed constant -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -65,7 +62,5 @@ theorem initialPath_real_geometry_bounds
     exact (H.jets i r u positive order late).trans (upper _ (referenceFloor i))
   · intro i l r il positive order
     exact (H.gap_jets i l r u il positive order late).trans (upper _ (gapFloor i l il))
-
-#print axioms initialPath_real_geometry_bounds
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

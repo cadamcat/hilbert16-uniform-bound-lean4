@@ -1,18 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The finite source plan keeps the held demands
 
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:141–158,280–304.
 -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.Blueprint
 
@@ -37,7 +27,5 @@ held join. -/
 theorem buildInitialSourcePlan_keepsHeld (C : PacketCore Tag F n b) :
     PreparationKeepsHeld C (fun R => (buildInitialSourcePlan C R).working) :=
   PreparationKeepsHeld.of_heldDemandsKept C (buildInitialSourcePlan_heldDemandsKept C)
-
-#print axioms buildInitialSourcePlan_keepsHeld
 
 end Hilbert16.Blueprint

@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRetainedReplyInputs
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledReadyClasses
 import Hilbert16.CleanRoom.Calculus.ScheduledReadyMember
-import Hilbert16.CleanRoom.Calculus.ScheduledReadySelection
 import Hilbert16.CleanRoom.Calculus.ScheduledWorkingPlans
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawZeroCoefficients
-import Hilbert16.CleanRoom.Tools.PreparedMemberContinuation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The reserve and working shape after fitting the ordinary room
 
 One evaluation of the native plan fits the earlier reference. This
@@ -22,7 +10,6 @@ shape, order and retained angles are then fixed for the scalar read.
 Source: `03-separation.tex:91–112,142–147,191–205`;
 `04-calculus.tex:34–77,223–241,505–537,795–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -88,8 +75,5 @@ theorem SelectedPlanBounds.reservedInputs (bounds : SelectedPlanBounds working D
       rw [atRoom]
       rfl
   exact ⟨plans, half, (half.readyClasses plans).retained germs⟩
-
-#print axioms SelectedPlanBounds.fitted
-#print axioms SelectedPlanBounds.reservedInputs
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,63 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.EliminationCenterPackages.Pending.PlannedStartRestrictionInstallation
-import Hilbert16.FramePolynomial.AtomicPayloadContext
-import Hilbert16.FramePolynomial.AtomicPayloadResponse
 import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.PayloadAnchorLaws
-import Hilbert16.FramePolynomial.PayloadCore
-import Hilbert16.FramePolynomial.PayloadFromSeededFamily
-import Hilbert16.FramePolynomial.PayloadReady
 import Hilbert16.FramePolynomial.Pending.ChartRoomContinuation
-import Hilbert16.FramePolynomial.Pending.ContextNext
-import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FrameOverlayLaterStep
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.PayloadControlPlanFit
-import Hilbert16.FramePolynomial.PreparedCohortRecipes
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FrameEvaluation
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.AtomicFrameSeedContinuation
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.OneRateLayers.PathSupply.Pending.ContinuableClosed
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedStateContinueRetained
+import Hilbert16.FramePolynomial.AtomicPayloadResponse
 /-! # Complex datum laws of the atomic framed polynomial -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -150,29 +95,5 @@ def atomicFramePolyPayload_pathSupply
     obtain ⟨lifted, request, selected, _, rest⟩ :=
       make points anchor small far domain samples occurrences nonreal angular inside
     exact ⟨lifted, request, selected, rest⟩
-
-include hstates prepare refines W L prepareWords index hindex fit in
-/-- The original prepared datum supplies all four complex test laws of the
-atomic framed polynomial. The bounds and rebase refer to its native anchors.
-Source: 03-separation.tex:91–112,1211–1287; 04-calculus.tex:46–77,223–241,245–313. -/
-theorem atomicFramePolyPayload_complexDatumLaw
-    (sources : AtomicFrameCohortConcretePlanSources P)
-    (restrictions : PlannedResponseStartRestrictions D)
-    (starts : CertifiedFamilyStartRestrictions (D).uniform_forward_anchors)
-    (rebases : CertifiedFamilyRebaseDomains (D).uniform_forward_anchors)
-    (recipes : ChartRoomAssembly.PreparedCohortRecipes P L index) :
-    ComplexDatumLaw Core := by
-  refine ⟨Datum, ⟨(atomicFramePolyPayload_pathSupply P hstates prepare refines W L prepareWords
-    A index hindex p Z fit sources restrictions recipes).val⟩, ?_, ?_, ?_⟩
-  · change CertifiedFamilyStartRestrictions (Payload).uniform_forward_anchors
-    exact framePolyCutPayload_startRestrictions D hstates Src prepare refines W L prepareWords
-      A index hindex p Z fit starts
-  · change CertifiedFamilyRebaseDomains (Payload).uniform_forward_anchors
-    exact framePolyCutPayload_rebaseDomains_onData D hstates Src prepare refines W L prepareWords
-      A index hindex p Z fit rebases
-  · change AvailabilityLabelGrowth (Payload).availability (Payload).uniform_forward_anchors.growthBound
-    exact framePolyCutPayload_labelGrowth D hstates Src prepare refines W L prepareWords A index hindex p Z fit
-
-#print axioms atomicFramePolyPayload_complexDatumLaw
 
 end Hilbert16.FramePolynomial

@@ -1,27 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
 import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-! # Held entering prefixes in a grafted band demand
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -166,105 +148,5 @@ private theorem heldDemandsKept_atJoin {L R : PacketRequest m n k b}
     exact kept.2.transitions k (inherited k mem)
   · intro k mem
     exact kept.2.earlierTransitions k (inherited k mem)
-
-/-- A band demand preserves the owned entering prefixes at a held join.
-Each recursive child is asked for this prefix receipt at the same join. -/
-theorem bandDemand_keepsOwnedEntryPrefixesAt (BA : BandAtlas BD) (RE : BandRootEstimates BA)
-    (parent : BandParentEntries RE)
-    {L R : PacketRequest m n k b} (hL : PrefixTailRequest i π L) (hR : PrefixTailRequest i π R)
-    (kept : WordsItemsKept L R) {j : Fin m} (joined : j ∈ L.retainedJoins)
-    (main : HeldMainEntryPrefixesAt j L R) (input : OwnedEntryPrefixesAt j L R)
-    (rootPrefixes : OwnedEntryPrefixesAt j (RE.demand L hL) (RE.demand R hR))
-    (childPrefixes : ∀ a ∈ bandChildKeys i L, a ∈ bandChildKeys i R → i ≤ j →
-      OwnedEntryPrefixesAt j (childReq i π a L) (childReq i π a R) →
-        OwnedEntryPrefixesAt j (childDemand BD a L) (childDemand BD a R))
-    (covered : HeldItemsCovered (bandDemand BA RE L hL) (bandDemand BA RE R hR)) :
-    OwnedEntryPrefixesAt j (bandDemand BA RE L hL) (bandDemand BA RE R hR) := by
-  let oldAtJoin := { L with retainedJoins := {j} }
-  have single : j ∈ oldAtJoin.retainedJoins := Finset.mem_singleton_self j
-  have atJoin : WordsItemsKept oldAtJoin R := heldDemandsKept_atJoin kept joined
-  have onlyShape : oldAtJoin.SameGrowthShape L := ⟨rfl, rfl, rfl, rfl⟩
-  have baseL := joinReqs_refines_base (tailRequested i π L) (demandParts BA RE L hL)
-  have base := tailRequested_keepsOwnedEntryPrefixesAt i π input
-  refine ownedEntryPrefixesAt_joinReqs (base.monoEarlier baseL) ?_
-  intro P part
-  simp only [demandParts, List.mem_cons, List.mem_map] at part
-  rcases part with rfl | ⟨a, active, rfl⟩
-  · have prior : RE.demand L hL ∈ demandParts BA RE L hL := List.mem_cons_self
-    exact rootPrefixes.monoEarlier (joinReqs_refines_part _ _ prior)
-  · by_cases before : i ≤ j
-    · have old : a ∈ bandChildKeys i L := bandChildKeys_kept (L := oldAtJoin) single before atJoin.2 main active
-      have prior : childDemand BD a L ∈ demandParts BA RE L hL :=
-        List.mem_cons_of_mem _ (List.mem_map_of_mem old)
-      have restricted := childReq_keepsOwnedEntryPrefixesAt i j π a before input
-      exact (childPrefixes a old active before restricted).monoEarlier
-        (joinReqs_refines_part _ _ prior)
-    · have previous : j.val + 1 ≤ i.val := lt_of_not_ge before
-      rcases lt_or_eq_of_le previous with earlier | atEntry
-      · have onlyPrefix : PrefixTailRequest i π oldAtJoin := hL
-        have old : a ∈ bandChildKeys i L :=
-          bandChildKeys_kept_belowEntry (L := oldAtJoin) onlyPrefix single earlier atJoin.2 main active
-        have prior : childDemand BD a L ∈ demandParts BA RE L hL :=
-          List.mem_cons_of_mem _ (List.mem_map_of_mem old)
-        have partRefines := joinReqs_refines_part (tailRequested i π L) _ prior
-        obtain ⟨subsetLabels, subsetUses, subsetTransitions⟩ :=
-          childDemand_included_beforeEntry BD onlyPrefix atJoin main single earlier a
-        obtain ⟨labels, uses, transitions, _⟩ := childDemand_sameShape BD a onlyShape
-        exact ⟨fun l mem fresh _ => (fresh (partRefines.1 (labels ▸ subsetLabels mem))).elim,
-          fun u mem fresh _ _ => (fresh (partRefines.2.2.2.1 u (uses ▸ subsetUses mem))).elim,
-          fun t mem fresh _ => (fresh (partRefines.2.2.2.2.2.2.1 t
-            (transitions ▸ subsetTransitions mem))).elim⟩
-      · exact parent.childKeepsEntry hL hR kept.2 covered joined atEntry.symm active
-
-/-- A band demand reads the parent's list at the entering join and the
-selected child's prefix information at later joins. At earlier joins no
-new child items occur. -/
-theorem bandDemand_keepsOwnedEntryPrefixes (BA : BandAtlas BD) (RE : BandRootEstimates BA)
-    (parent : BandParentEntries RE)
-    {L R : PacketRequest m n k b} (hL : PrefixTailRequest i π L) (hR : PrefixTailRequest i π R)
-    (kept : WordsItemsKept L R) (main : HeldMainEntryPrefixes L R)
-    (input : HeldOwnedEntryPrefixes L R)
-    (rootPrefixes : HeldOwnedEntryPrefixes (RE.demand L hL) (RE.demand R hR))
-    (childPrefixes : ∀ a ∈ bandChildKeys i L, a ∈ bandChildKeys i R →
-      ∀ j ∈ L.retainedJoins, i ≤ j →
-      OwnedEntryPrefixesAt j (childReq i π a L) (childReq i π a R) →
-        OwnedEntryPrefixesAt j (childDemand BD a L) (childDemand BD a R))
-    (covered : HeldItemsCovered (bandDemand BA RE L hL) (bandDemand BA RE R hR)) :
-    HeldOwnedEntryPrefixes (bandDemand BA RE L hL) (bandDemand BA RE R hR) := by
-  intro j hj
-  have joined : j ∈ L.retainedJoins := (bandDemand_loose BA RE L hL).retainedJoins ▸ hj
-  have baseL := joinReqs_refines_base (tailRequested i π L) (demandParts BA RE L hL)
-  have base := tailRequested_keepsOwnedEntryPrefixesAt i π (input j joined)
-  refine ownedEntryPrefixesAt_joinReqs (base.monoEarlier baseL) ?_
-  intro P part
-  simp only [demandParts, List.mem_cons, List.mem_map] at part
-  rcases part with rfl | ⟨a, active, rfl⟩
-  · have rootJoin : j ∈ (RE.demand L hL).retainedJoins :=
-      (RE.demand_loose L hL).retainedJoins.symm ▸ joined
-    have prior : RE.demand L hL ∈ demandParts BA RE L hL := List.mem_cons_self
-    exact (rootPrefixes j rootJoin).monoEarlier (joinReqs_refines_part _ _ prior)
-  · by_cases before : i ≤ j
-    · have old := bandChildKeys_kept joined before kept.2 main active
-      have prior : childDemand BD a L ∈ demandParts BA RE L hL :=
-        List.mem_cons_of_mem _ (List.mem_map_of_mem old)
-      have restricted := childReq_keepsOwnedEntryPrefixesAt i j π a before (input j joined)
-      exact (childPrefixes a old active j joined before restricted).monoEarlier
-        (joinReqs_refines_part _ _ prior)
-    · have previous : j.val + 1 ≤ i.val := lt_of_not_ge before
-      rcases lt_or_eq_of_le previous with earlier | atEntry
-      · have old := bandChildKeys_kept_belowEntry hL joined earlier kept.2 main active
-        have prior : childDemand BD a L ∈ demandParts BA RE L hL :=
-          List.mem_cons_of_mem _ (List.mem_map_of_mem old)
-        have partRefines := joinReqs_refines_part (tailRequested i π L) _ prior
-        obtain ⟨subsetLabels, subsetUses, subsetTransitions⟩ :=
-          childDemand_included_beforeEntry BD hL kept main joined earlier a
-        exact ⟨fun l mem fresh _ => (fresh (partRefines.1 (subsetLabels mem))).elim,
-          fun u mem fresh _ _ => (fresh (partRefines.2.2.2.1 u (subsetUses mem))).elim,
-          fun t mem fresh _ => (fresh (partRefines.2.2.2.2.2.2.1 t (subsetTransitions mem))).elim⟩
-      · exact parent.childKeepsEntry hL hR kept.2 covered joined atEntry.symm active
-
-#print axioms HeldOwnedEntryPrefixes.mainEntries
-#print axioms bandDemand_keepsOwnedEntryPrefixesAt
-#print axioms bandDemand_keepsOwnedEntryPrefixes
 
 end Hilbert16.OwningSymbols

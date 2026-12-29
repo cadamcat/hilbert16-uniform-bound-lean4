@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalInputsAt
 import Hilbert16.CleanRoom.Calculus.TerminalInputsAtWorkingCut
 import Hilbert16.CleanRoom.Calculus.TerminalSourceAt
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Separation.Pending.LateFarThreshold
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
-import Hilbert16.ZeroTargets.Pending.TerminalInputsBasic
-import Hilbert16.ZeroTargets.Pending.TerminalInputsSource
-import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
-import Hilbert16.ZeroTargets.TerminalIsolation
-import Hilbert16.ZeroTargets.TerminalSourceInputs
 /-! # Terminal isolation at the working cut
 Source: `03-separation.tex:91–112,435–500,1118–1147,1335–1427`.
 -/
@@ -87,17 +59,6 @@ def WorkingCutTerminalSources {D : PacketData C} {ell : Space m}
         coupledInterior (P.member (q + N)).test.geometry true C.firstBand (packetLastBand C)) ∧
       (∀ q sign z, z ∈ terminalCoupledDomain (src q).narrowing.geometry sign (packetLastBand C) →
         (P.member (q + N)).test.InWindow (P.member (q + N)).coupled.bounds.threshold z.re)
-
-/-- A longer margin can use the sources at the shorter margin. -/
-theorem WorkingCutTerminalSources.mono {D : PacketData C} {ell : Space m}
-    {P : TerminalWorkingPrefix D (packetLastBand C) ell} {a : ℝ}
-    {zero : ∀ q, EarlierTerminalZero (P.member q) a} {margin margin' : ℝ}
-    (source : WorkingCutTerminalSources P a zero margin) (le : margin ≤ margin') :
-    WorkingCutTerminalSources P a zero margin' := by
-  intro anchor eventuallyPast
-  apply source anchor
-  filter_upwards [eventuallyPast] with q past
-  linarith
 
 /-- The uniform terminal source along a recoupled family at the last band, with its left edges three units before an
 anchor sequence which lies, eventually, `terminalInputsMargin + 4` past the working anchors.
@@ -416,8 +377,5 @@ theorem exists_terminal_source_atWorkingCut (D : PacketData C) {ell : Space m}
     rw [(hsource q).2.1, (inputs q).windowDomain sign] at hz
     exact (inputs q).inWindow_of_leftEdge
       ((inputs q).leftEdge_le_fieldLeft.trans (le_of_lt hz.2))
-
-#print axioms WorkingCutTerminalSources.mono
-#print axioms exists_terminal_source_atWorkingCut
 
 end Hilbert16.CleanRoom

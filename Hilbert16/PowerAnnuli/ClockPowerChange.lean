@@ -1,16 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.GeneralSwap
-import Hilbert16.Preparation.DefinableRationalPowers
-import Hilbert16.Preparation.Statements
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
 /-!
 # Normalizing the time power of an annulus
 
@@ -189,8 +178,6 @@ def powClockPiece (hc : c ≠ 0) : ScalarIdentityPiece A where
     field_simp
     linear_combination (Real.rpow τ (c : ℝ)) * hfi
 
-theorem powClockPiece_region (hc : c ≠ 0) : (powClockPiece (P := P) hc).region = P.region := rfl
-
 end Piece
 
 section Data
@@ -306,7 +293,3 @@ theorem clockNormData_fits (N : AnnulusData P ε) (hc : N.clockPower ≠ 0)
 end Data
 
 end Hilbert16.PowerAnnuli
-
-#print axioms Hilbert16.PowerAnnuli.powClockPiece
-#print axioms Hilbert16.PowerAnnuli.clockNormData
-#print axioms Hilbert16.PowerAnnuli.clockNormData_fits

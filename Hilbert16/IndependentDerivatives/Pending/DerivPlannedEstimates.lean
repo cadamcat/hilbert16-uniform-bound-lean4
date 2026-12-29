@@ -1,38 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.CutRestriction
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedAdmission
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.StartRestrictedGeometry
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.IndependentDerivatives.DataPlan
-import Hilbert16.IndependentDerivatives.EvalSpec
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeSourceOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.SourceFactorTransport
-import Hilbert16.IndependentDerivatives.SourceControls.SourceWeightTransport
-import Hilbert16.PacketCalculus.PolyAssembly
-import Hilbert16.PacketCalculus.PolyAssemblyBase
-import Hilbert16.PreparedSourceFactors.Data
-import Hilbert16.RequestRooms.AngularRooms
 /-!
 # Planned estimates of the derivative core
 
@@ -238,13 +204,6 @@ def DerivBoundsSelectionSpec (K : DerivativeConstruction C S slot)
           (B.background_transition l sign j t
             (((K.evaluationMap.refines R).trans hPO).2.2.2.2.2.2.1 t ht) matchAt).truncation.cutoff)
 
-/-- The raised derivative demand, fixed before the family and its evaluations. -/
-def derivRaisedRequest (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (R : PacketRequest m n k b) : PacketRequest m n k b :=
-  let W := (derivControlPlan K R).working
-  W.raiseSideWeight (K.evaluationMap.sideNeed W
-    (D.uniform_forward_anchors.growthBound (K.evaluationMap.prepare W)))
-
 /-- The original family read at the packet's base plan. -/
 def derivPlannedBaseFamily (D : PacketData C) (K : DerivativeConstruction C S slot)
     (R : PacketRequest m n k b) {ι : Type}
@@ -268,8 +227,6 @@ theorem derivPlannedBaseAdmission (D : PacketData C) (K : DerivativeConstruction
   intro i
   exact congrArg (derivTestRetype (S' := (derivControlPlan K R).working) (Q' := base)) (earlier.reads i)
 
-#print axioms derivPlannedBaseAdmission
-
 /-- The same flag evaluations read on the packet's backgrounds and cutoffs. -/
 def derivPlannedBaseEvaluation (D : PacketData C) (K : DerivativeConstruction C S slot)
     (R : PacketRequest m n k b) {ι : Type}
@@ -289,17 +246,6 @@ theorem derivFamilyRooms_angular (D : PacketData C) (K : DerivativeConstruction 
   D.familyRooms_angular (derivBaseRequest D K R) ι (derivPlannedBaseFamily D K R A)
     (derivPlannedBaseAdmission D K R admission) (derivPlannedBaseEvaluation D K R A E)
 
-/-- The actual base response whose bounds supply the differentiated response. -/
-def derivPlannedBaseResponse (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (R : PacketRequest m n k b) (ι : Type)
-    (A : ControlledPacketTests F b (derivPlan D K R).working ι)
-    (h : A.Covers (derivPlan D K R).comparisons) (hr : derivFamilyRooms D K R ι A)
-    (E : ∀ i, PacketFlagEvaluation K.core (A.test i)) :
-    FlagPacketResponse (derivPlannedBaseFamily D K R A)
-      (derivPlannedBaseEvaluation D K R A E) :=
-  D.planned_response (derivBaseRequest D K R) ι
-    (derivPlannedBaseFamily D K R A) h hr (derivPlannedBaseEvaluation D K R A E)
-
 /-- Responses on every family of the fixed derivative plan. -/
 abbrev DerivResponse (D : PacketData C) (K : DerivativeConstruction C S slot) :=
   ∀ (R : PacketRequest m n k b) (ι : Type)
@@ -318,33 +264,6 @@ def DerivResponseEstimates (D : PacketData C) (K : DerivativeConstruction C S sl
   (∀ R ι A h hr E (L : PacketRequest m n k b), L.GrowthExtension R →
     PacketLabelGrowth (response R ι A h hr E).family (response R ι A h hr E).evaluation L
       (derivGrowthBound D K L))
-
-/-- Full source factors on the selected response, relative to the same actual
-base response. The factor depends on the fixed raised demand before the family. -/
-def DerivResponseSourceControls (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (theta : PacketRequest m n k b → ℝ) (response : DerivResponse D K) : Prop :=
-  ∀ R ι A h hr E,
-    let base := derivPlannedBaseResponse D K R ι A h hr E
-    let output := response R ι A h hr E
-    Hilbert16.PreparedSourceFactors.SourceFactorOutput base.bounds output.bounds
-      (theta (derivRaisedRequest D K R)) ∧
-    DerivativeUniformSourceFactors base.bounds K.core K.cutoffType
-      output.bounds.toUniformPacketBounds (theta (derivRaisedRequest D K R)) ∧
-    output.bounds.joinPrecision = base.bounds.joinPrecision ∧
-    base.bounds.joinReserve ≤ output.bounds.joinReserve
-
-/-- Retain the parent response's join weight and whole geometry on the same
-selected derivative response. Whole geometry includes each room's start,
-collar width, contour profiles and the constant used by the join bound.
-Source: 03-separation.tex:174–204; 04-calculus.tex:407–452. -/
-def DerivResponseSourceRetention (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (response : DerivResponse D K) : Prop :=
-  ∀ R ι A h hr E,
-    let base := derivPlannedBaseResponse D K R ι A h hr E
-    let output := response R ι A h hr E
-    output.bounds.joinWeight = base.bounds.joinWeight ∧
-      ∀ i, (output.family.test i).path = (base.family.test i).path ∧
-        HEq (output.family.test i).geometry (base.family.test i).geometry
 
 /-- The derivative overlay keeps the geometry when it retains the working backstep. -/
 theorem derivativeOverlay_geometry {R Q : PacketRequest m n k b}
@@ -659,160 +578,5 @@ theorem derivPlannedEstimates (D : PacketData C) (K : DerivativeConstruction C S
     derivPlannedResponseWithBounds_spec D K hcover cutoffs _
       (fun ι R O hPO A E κ B hG hside =>
         Classical.choose_spec (K.source_bounds ι R O hPO A E κ B hG hside))⟩
-
-/-- Select bounds with their full source controls before assembling the response.
-The original base response, both exact plan truncations and growth estimates
-are retained with the quantitative certificate.
-Source: 03-separation.tex:91–105,174–204; 04-calculus.tex:245–313,356–452. -/
-theorem derivPlannedEstimates_with_source_controls
-    (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (hcover : PreparedCoverageTransport K.evaluationMap.prepare K.evaluationMap.refines
-      K.evaluationMap.evaluateOn)
-    (cutoffs : AmbientCutoffJets K.evaluationMap K.cutoffType)
-    (theta : PacketRequest m n k b → ℝ)
-    (hsource : SourceFactorBoundsTransport K.cutoffType K.evaluationMap.prepare
-      K.evaluationMap.refines K.evaluationMap.evaluateOn K.evaluationMap.sideNeed theta) :
-    ∃ response : DerivResponse D K,
-      DerivResponseEstimates D K response ∧
-      DerivResponseSourceControls D K theta response := by
-  classical
-  let select : DerivBoundsSelection K := fun ι R O hPO A E κ B hG hside =>
-    Classical.choose (hsource ι R O hPO A E κ B hG hside)
-  have hselect : DerivBoundsSelectionSpec K select := by
-    intro ι R O hPO A E κ B hG hside
-    have h := Classical.choose_spec (hsource ι R O hPO A E κ B hG hside)
-    exact ⟨h.1.toPreparedBoundsOutput, h.2.2.2.2.1, h.2.2.2.2.2⟩
-  refine ⟨derivPlannedResponseWithBounds D K hcover cutoffs select,
-    derivPlannedResponseWithBounds_spec D K hcover cutoffs select hselect, ?_⟩
-  intro R ι A h hr E
-  let M := K.evaluationMap
-  let W : PacketRequest m n k b := (derivControlPlan K R).working
-  let κ : ℝ := D.uniform_forward_anchors.growthBound (M.prepare W)
-  let R'' : PacketRequest m n k b := W.raiseSideWeight (M.sideNeed W κ)
-  let base : PacketRequest m n k b := derivBaseRequest D K R
-  have hPrep : M.prepare R'' = base := by
-    show M.prepare (W.raiseSideWeight (M.sideNeed W κ)) =
-      (M.prepare W).raiseSideWeight (M.sideNeed W κ)
-    exact M.prepare_raiseSideWeight W (M.sideNeed W κ)
-  let Q : PacketRequest m n k b := (D.plan base).working
-  have hPO : (M.prepare R'').Refines Q := hPrep.symm ▸ (D.plan base).refines
-  let A₀ : ControlledPacketTests F b Q ι := derivTestsRetype (S' := W) (Q' := Q) A
-  have h₀ : A₀.Covers (D.plan base).comparisons := h
-  let E₀ : ∀ i, PacketFlagEvaluation C (A₀.test i) :=
-    fun i => derivFlagToBase (S' := W) (Q' := Q) K (E i)
-  let Rsp : FlagPacketResponse A₀ E₀ := D.planned_response base ι A₀ h₀ hr E₀
-  have hWR : W.GrowthExtension R'' :=
-    PacketRequest.growthExtension_raiseSideWeight W (M.sideNeed W κ)
-  have hprepW : (M.prepare W).GrowthExtension base := by
-    have h := M.prepare_growthExtension W R'' hWR
-    rwa [hPrep] at h
-  have hG : PacketLabelGrowth Rsp.family Rsp.evaluation (M.prepare R'') κ := by
-    rw [hPrep]
-    exact PacketLabelGrowth.raiseSideWeight
-      (D.planned_growth base ι A₀ h₀ hr E₀ (M.prepare W) hprepW)
-  have hside : M.sideNeed R'' κ ≤ R''.minimumSideWeight := by
-    change M.sideNeed (W.raiseSideWeight (M.sideNeed W κ)) κ ≤
-      (W.raiseSideWeight (M.sideNeed W κ)).minimumSideWeight
-    rw [M.sideNeed_raiseSideWeight]
-    exact le_max_right _ _
-  have hout := Classical.choose_spec
-    (hsource ι R'' Q hPO Rsp.family Rsp.evaluation κ Rsp.bounds hG hside)
-  exact ⟨hout.1, hout.2.1, hout.2.2.1, hout.2.2.2.1⟩
-
-/-- Choose the full source certificate and the original join weight before
-assembling the same response. The output keeps the base response's whole
-geometry, so its collar data are not inferred from contour identities.
-Source: 03-separation.tex:174–204; 04-calculus.tex:407–452. -/
-theorem derivPlannedEstimates_with_retained_controls
-    (D : PacketData C) (K : DerivativeConstruction C S slot)
-    (hcover : PreparedCoverageTransport K.evaluationMap.prepare K.evaluationMap.refines
-      K.evaluationMap.evaluateOn)
-    (cutoffs : AmbientCutoffJets K.evaluationMap K.cutoffType)
-    (theta : PacketRequest m n k b → ℝ)
-    (hsource : SourceWeightBoundsTransport K.cutoffType K.evaluationMap.prepare
-      K.evaluationMap.refines K.evaluationMap.evaluateOn K.evaluationMap.sideNeed theta) :
-    ∃ response : DerivResponse D K,
-      DerivResponseEstimates D K response ∧
-      DerivResponseSourceControls D K theta response ∧
-      DerivResponseSourceRetention D K response := by
-  classical
-  let select : DerivBoundsSelection K := fun ι R O hPO A E κ B hG hside =>
-    Classical.choose (hsource ι R O hPO A E κ B hG hside)
-  have hselect : DerivBoundsSelectionSpec K select := by
-    intro ι R O hPO A E κ B hG hside
-    have h := (Classical.choose_spec (hsource ι R O hPO A E κ B hG hside)).1
-    exact ⟨h.1.toPreparedBoundsOutput, h.2.2.2.2.1, h.2.2.2.2.2⟩
-  refine ⟨derivPlannedResponseWithBounds D K hcover cutoffs select,
-    derivPlannedResponseWithBounds_spec D K hcover cutoffs select hselect, ?_, ?_⟩
-  · intro R ι A h hr E
-    let M := K.evaluationMap
-    let W : PacketRequest m n k b := (derivControlPlan K R).working
-    let κ : ℝ := D.uniform_forward_anchors.growthBound (M.prepare W)
-    let R'' : PacketRequest m n k b := W.raiseSideWeight (M.sideNeed W κ)
-    let base : PacketRequest m n k b := derivBaseRequest D K R
-    have hPrep : M.prepare R'' = base := by
-      show M.prepare (W.raiseSideWeight (M.sideNeed W κ)) =
-        (M.prepare W).raiseSideWeight (M.sideNeed W κ)
-      exact M.prepare_raiseSideWeight W (M.sideNeed W κ)
-    let Q : PacketRequest m n k b := (D.plan base).working
-    have hPO : (M.prepare R'').Refines Q := hPrep.symm ▸ (D.plan base).refines
-    let A₀ : ControlledPacketTests F b Q ι := derivTestsRetype (S' := W) (Q' := Q) A
-    have h₀ : A₀.Covers (D.plan base).comparisons := h
-    let E₀ : ∀ i, PacketFlagEvaluation C (A₀.test i) :=
-      fun i => derivFlagToBase (S' := W) (Q' := Q) K (E i)
-    let Rsp : FlagPacketResponse A₀ E₀ := D.planned_response base ι A₀ h₀ hr E₀
-    have hWR : W.GrowthExtension R'' :=
-      PacketRequest.growthExtension_raiseSideWeight W (M.sideNeed W κ)
-    have hprepW : (M.prepare W).GrowthExtension base := by
-      have h := M.prepare_growthExtension W R'' hWR
-      rwa [hPrep] at h
-    have hG : PacketLabelGrowth Rsp.family Rsp.evaluation (M.prepare R'') κ := by
-      rw [hPrep]
-      exact PacketLabelGrowth.raiseSideWeight
-        (D.planned_growth base ι A₀ h₀ hr E₀ (M.prepare W) hprepW)
-    have hside : M.sideNeed R'' κ ≤ R''.minimumSideWeight := by
-      change M.sideNeed (W.raiseSideWeight (M.sideNeed W κ)) κ ≤
-        (W.raiseSideWeight (M.sideNeed W κ)).minimumSideWeight
-      rw [M.sideNeed_raiseSideWeight]
-      exact le_max_right _ _
-    have hout := Classical.choose_spec
-      (hsource ι R'' Q hPO Rsp.family Rsp.evaluation κ Rsp.bounds hG hside)
-    exact ⟨hout.1.1, hout.1.2.1, hout.1.2.2.1, hout.1.2.2.2.1⟩
-  · intro R ι A h hr E
-    let M := K.evaluationMap
-    let W : PacketRequest m n k b := (derivControlPlan K R).working
-    let κ : ℝ := D.uniform_forward_anchors.growthBound (M.prepare W)
-    let R'' : PacketRequest m n k b := W.raiseSideWeight (M.sideNeed W κ)
-    let base : PacketRequest m n k b := derivBaseRequest D K R
-    have hPrep : M.prepare R'' = base := by
-      show M.prepare (W.raiseSideWeight (M.sideNeed W κ)) =
-        (M.prepare W).raiseSideWeight (M.sideNeed W κ)
-      exact M.prepare_raiseSideWeight W (M.sideNeed W κ)
-    let Q : PacketRequest m n k b := (D.plan base).working
-    have hPO : (M.prepare R'').Refines Q := hPrep.symm ▸ (D.plan base).refines
-    let A₀ : ControlledPacketTests F b Q ι := derivTestsRetype (S' := W) (Q' := Q) A
-    have h₀ : A₀.Covers (D.plan base).comparisons := h
-    let E₀ : ∀ i, PacketFlagEvaluation C (A₀.test i) :=
-      fun i => derivFlagToBase (S' := W) (Q' := Q) K (E i)
-    let Rsp : FlagPacketResponse A₀ E₀ := D.planned_response base ι A₀ h₀ hr E₀
-    have hWR : W.GrowthExtension R'' :=
-      PacketRequest.growthExtension_raiseSideWeight W (M.sideNeed W κ)
-    have hprepW : (M.prepare W).GrowthExtension base := by
-      have h := M.prepare_growthExtension W R'' hWR
-      rwa [hPrep] at h
-    have hG : PacketLabelGrowth Rsp.family Rsp.evaluation (M.prepare R'') κ := by
-      rw [hPrep]
-      exact PacketLabelGrowth.raiseSideWeight
-        (D.planned_growth base ι A₀ h₀ hr E₀ (M.prepare W) hprepW)
-    have hside : M.sideNeed R'' κ ≤ R''.minimumSideWeight := by
-      change M.sideNeed (W.raiseSideWeight (M.sideNeed W κ)) κ ≤
-        (W.raiseSideWeight (M.sideNeed W κ)).minimumSideWeight
-      rw [M.sideNeed_raiseSideWeight]
-      exact le_max_right _ _
-    have hout := Classical.choose_spec
-      (hsource ι R'' Q hPO Rsp.family Rsp.evaluation κ Rsp.bounds hG hside)
-    exact ⟨hout.2, fun i => ⟨rfl, heq_of_eq
-      (derivativeOverlay_geometry (Rsp.family.test i)
-        (PacketRequest.overlay_refines_right ((M.refines R'').trans hPO)) rfl)⟩⟩
 
 end Hilbert16.IndependentDerivatives

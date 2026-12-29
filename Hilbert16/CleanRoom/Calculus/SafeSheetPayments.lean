@@ -1,14 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NormalizationGrowth
 import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 /-! # Improved old bounds at a safe sheet input
 
 A safe column improves the sizes of the old raw jets at that column and
@@ -16,7 +7,6 @@ in its active entering windows. The old off-collar trials still provide
 the defect bounds of the same germs.
 Source: `03-separation.tex:149–205`; `04-calculus.tex:101–127,1077–1086`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -80,9 +70,5 @@ theorem background_paid_at_safe_input {l : Fin m}
     (((E i).backgroundRaw_lift l sign j α).trans tag) rfl (fun w hw => norm_le_of_logPlus (growth w (words w hw)))
 
 end Raw
-
-#print axioms LiftedBound.with_jet_bound
-#print axioms raw_paid_at_safe_input
-#print axioms background_paid_at_safe_input
 
 end Hilbert16.CleanRoom.Series

@@ -1,16 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Root
-import Hilbert16.Blueprint.FlagCalculus.SelectedEntryPrefixes
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootRequest
+import Hilbert16.PackageProofs.FiniteChildIsolation.PieceEvaluation
+import Hilbert16.RootTargets.RootControl
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.BandComparisons
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.InnerProxies.Construction.CollarDefects
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.ZeroTargets.AnalyticDepth
+import Hilbert16.PackageProofs.FiniteChildIsolation.NextPrefix.ChildOldJoinErrors
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Hilbert16.RootTargets.RootUniform
 /-!
 # Finite requests at a terminal transition
 
@@ -32,20 +28,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 /-- The transition budget of a child request: one unit above the exponent and
 above zero. Source: 03-separation.tex:1080–1087. -/
 def terminalBudget (a : ℝ) : ℝ := max a 0 + 1
-
-open scoped Classical in
-/-- The labels of the truncation children above `a` on one side, up to the
-truncation bound of the child transition. Source: 03-separation.tex:1080–1087. -/
-def laterChildLabels (C : PacketCore Tag F n b) (p : Fin m) (ell : Space m) (a : ℝ)
-    (sign : Bool) : Finset (Bool × PacketLabel m) :=
-  (((C.tree.children_left_finite sign p (prefixCoefficients ell p)
-      (max 0 (terminalBudget a) + 1)).toFinset).filter (fun c => a < c)).image
-    (fun c => (sign, PacketLabel.child p (prefixCoefficients ell p) c))
-
-/-- The finite budget exceeds the selected exponent. -/
-theorem terminalBudget_gt (a : ℝ) : a < terminalBudget a := by
-  dsimp [terminalBudget]
-  linarith [le_max_left a (0 : ℝ)]
 
 open scoped Classical in
 /-- The later request of the terminal recoupling at the selected exponent `a`,
@@ -85,7 +67,6 @@ theorem terminalRequest_wordsKept {p : Fin m} {ell : Space m} (G : SelectedCoupl
     (a : ℝ) (room : OrdinaryRoom n b) :
     WordsKept G.request (terminalRequest G a room) :=
   WordsKept.of_subset Finset.Subset.rfl
-
 
 /-- At each held join the new collar uses have an owner farther along the flag.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:223–231,505–537. -/

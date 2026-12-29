@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NormalizedNumerator
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleExtraction
-import Hilbert16.ScalarSubdivision.PoleRatioProfiles
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PolynomialRoots
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RationalProfiles
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
+import Hilbert16.ScalarSubdivision.PoleRatioProfiles
 /-! # Rational profiles in actual prepared physical pole charts -/
 
 noncomputable section
@@ -147,9 +127,5 @@ theorem PreparedPoleBand.pole_profile_identity (E : PreparedPoleBand f F j i ear
     ((preparedClockPiece P (E.preparation.definableCell c.val) c.property
       (E.preparation.prepared c.val)).positive_clock x hx) _ hp
     (E.pole_radius_representation P c k x hx)
-
-#print axioms PreparedPoleBand.coefficient_representation
-#print axioms PreparedPoleBand.numerator_profile_identity
-#print axioms PreparedPoleBand.pole_profile_identity
 
 end Hilbert16.ScalarSubdivision

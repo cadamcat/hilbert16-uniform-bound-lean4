@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.OuterPhase
 /-!
 Later cosines from the lower collar edge upward: on and above a selected
 collar, a later outer cosine is at most a fixed multiple of
@@ -168,5 +166,3 @@ theorem later_cos_le_from_lower_collar (geometry : AngularGeometry P) {sign : Bo
 end Phase
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.later_cos_le_from_lower_collar

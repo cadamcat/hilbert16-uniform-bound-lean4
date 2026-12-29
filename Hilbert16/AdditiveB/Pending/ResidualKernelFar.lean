@@ -1,14 +1,8 @@
-import Hilbert16.AdditiveA.LateralParts
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.ResidualFarSegment
-import Hilbert16.AdditiveB.Pending.ResidualIntegratingFactor
 import Hilbert16.AdditiveB.Pending.ResidualLegIntegral
 import Hilbert16.AdditiveB.Pending.ResidualLogSegment
+import Hilbert16.AdditiveB.Pending.ResidualIntegratingFactor
 import Hilbert16.AdditiveB.Pending.ResidualPolygonChain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The zero-data inverse at points of the opposite vertex ball outside the polygon -/
 
 noncomputable section

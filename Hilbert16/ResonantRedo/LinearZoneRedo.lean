@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.Covers.Regular
-import Hilbert16.Blueprint.Subdivision.Covers.Regular2
-import Hilbert16.Blueprint.Subdivision.Covers.RootStateRoom
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ResonantRedo.AnnulusTolerance
-import Hilbert16.ResonantRedo.ExponentMargins
-import Hilbert16.ResonantRedo.LinearAnnulusChoice
-import Hilbert16.ResonantRedo.RateMargins
-import Hilbert16.ResonantRedo.RegularLaterFrame
-import Hilbert16.ResonantRedo.RegularRedo
 import Hilbert16.ResonantRedo.SwapAnnulus
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ResonanceMargins
+import Hilbert16.ResonantRedo.AnnulusTolerance
 /-! # The one redo on the linear zones of a prepared pole-band piece
 
 A linear zero-time annulus in the chart of a prepared pole-band piece `W`

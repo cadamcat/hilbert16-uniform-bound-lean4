@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedItems
 import Hilbert16.ExponentialMonomial.Pending.DisplayedUseOrigins
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # The caller item of a newly generated main use -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.ExponentialMonomial
 
@@ -30,7 +23,5 @@ theorem displayedMainUse_new_origin
     (u ∈ R'.domainUses ∧ u ∉ R.domainUses) ∨
     ∃ x ∈ R'.labels, x ∉ R.labels ∧ u ∈ ownBandUses [displayedLabelUse C x] :=
   displayedMainUse_origin F C γ scaleCoeff hu hnew
-
-#print axioms displayedMainUse_new_origin
 
 end Hilbert16.ExponentialMonomial

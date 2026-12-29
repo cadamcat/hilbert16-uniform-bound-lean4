@@ -1,10 +1,5 @@
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableCoefficients
 import Hilbert16.ScalarSubdivision.DefinablePolynomialCalculus
-import Hilbert16.ScalarSubdivision.DefinableRational
 import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Definability of translated and rescaled polynomial families -/
 
 noncomputable section
@@ -46,8 +41,5 @@ theorem rescaledNumerator (hB : GloballySubanalytic B)
       (hQ.translated hB M hQdegree hz hs))
 
 end DefinablePolynomialFamily
-
-#print axioms DefinablePolynomialFamily.translated
-#print axioms DefinablePolynomialFamily.rescaledNumerator
 
 end Hilbert16.ScalarSubdivision

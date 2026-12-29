@@ -1,17 +1,7 @@
 import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BarrierBounds
 import Hilbert16.Separation.FringeComparisons
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InnerSourceCosines
 import Hilbert16.Separation.OuterLeadingCutoffs
-import Hilbert16.Separation.OuterPhase
+import Hilbert16.Separation.InnerSourceCosines
 /-!
 Comparisons of retained cosines at a cutoff source with the cosine of the
 outer index, and the proxy barrier bounded by the outer scale times that
@@ -216,7 +206,3 @@ theorem proxy_barrier_le_outer_cos (B : CoupledProxyFamily G) {i : ι} {sign : B
 end Proxy
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.cos_later_ge_cos_earlier
-#print axioms Hilbert16.Separation.cos_later_le_cos_earlier_mul
-#print axioms Hilbert16.Separation.proxy_barrier_le_outer_cos

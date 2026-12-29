@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.IndependentDerivatives.Pending.DerivItemListsFacts
-import Hilbert16.IndependentDerivatives.Pending.DerivItemListsOpen
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
 /-! # The core of an analytic function of the ordinary coordinates
 
 An analytic function `G` of the ordinary coordinates on an open set `U` around the ordinary point, real on the reals
@@ -28,7 +11,6 @@ base lists of the uses which the source plan of its tree generates from each tra
 of its demands under the children of their transitions reads only domains which the demands already list.
 Source: `04-calculus.tex:95–158,185–209,210–285,623–652`; `11-counting.tex:838–894`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -63,9 +45,6 @@ theorem ordinaryMap_apply (x : ComplexSpace (n + k)) :
 /-- The complexified ordinary part of a real point. -/
 def realOrdinaryMap (n k : ℕ) : Space (n + k) →L[ℝ] ComplexSpace n :=
   ContinuousLinearMap.pi fun i => Complex.ofRealCLM.comp (ContinuousLinearMap.proj (Fin.castAdd k i))
-
-theorem realOrdinaryMap_apply (x : Space (n + k)) :
-    realOrdinaryMap n k x = fun i => (x (Fin.castAdd k i) : ℂ) := rfl
 
 /-- The exponent coordinates of a tuple vanish only at the zero tuple. -/
 theorem exponentOfCoordinates_eq_zero_iff' (m : ℕ) (ν : Space m) :
@@ -283,9 +262,5 @@ def core (inside : ∀ x ∈ K.realDomain, (fun i => (x (Fin.castAdd k i) : ℂ)
     transitionDomains_budget := derivTransitionLists_budget K ItemDomainLists.empty (L.tree m) }
 
 end Datum
-
-#print axioms Datum.tree
-#print axioms Datum.atlas
-#print axioms Datum.core
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

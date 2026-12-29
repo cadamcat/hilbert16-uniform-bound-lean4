@@ -1,45 +1,10 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerLeafBridge
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixRaw
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.LayerTransitionDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerRawValue
-import Hilbert16.OneRateLayers.Pending.LayerTerminalCoefficient
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.OneRateLayers.Pending.PrefixDomainOpen
-import Hilbert16.Retest.FormalArray
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerPrefixUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerRawLatePrefix
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateLeading
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedOneRateTerminalLimit
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerRawLatePrefix
 /-! # The unused zero child at the final layer cut
 
 The zero-child extraction uses the same prefix value as the parent.
@@ -47,7 +12,6 @@ At the last cut that value is the ordinary leaf value, identified with
 its terminal coefficient on the room fitted to the request.
 Source: `04-calculus.tex:1107–1137`, `07-regular.tex:478–509`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -127,7 +91,5 @@ theorem layerCore_unused_terminal_germ (X : LayerChargeDescription Φ) (fit : B.
   change (core.raw sign child).value right.representative y = (core.raw sign parent).value left.representative y
   rw [layerCore_raw_value, layerCore_raw_value]
   exact eq
-
-#print axioms layerCore_unused_terminal_germ
 
 end Hilbert16.OneRateLayers

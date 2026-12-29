@@ -1,9 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.PacketTests
 /-!
 # Higher-order jet–derivative conversions
 
@@ -108,40 +106,6 @@ theorem directional_of_iteratedFDeriv {n : ℕ} (g : ComplexSpace n → ℂ)
         ContinuousMultilinearMap.le_opNorm _ _
     _ = ‖iteratedFDeriv ℝ w.length g x‖ := by
         rw [prod_norm_jetDirs, mul_one]
-
-/-- Vector length-`k` jets are controlled by the `k`th derivative. -/
-theorem directional_of_iteratedFDeriv_vector {n q : ℕ}
-    (F : ComplexSpace n → ComplexSpace q)
-    (word : List (ComplexDerivativeSlot n)) {s : Set (ComplexSpace n)}
-    (hg : ContDiffOn ℝ (⊤ : ℕ∞) F s) (hs : IsOpen s) {y : ComplexSpace n} (hy : y ∈ s) :
-    ‖complexVectorJet word F y‖ ≤ ‖iteratedFDeriv ℝ word.length F y‖ := by
-  rw [pi_norm_le_iff_of_nonneg (norm_nonneg _)]
-  intro j
-  have hFj : ContDiffOn ℝ (⊤ : ℕ∞) (fun z => F z j) s := by
-    have hcomp : (fun z => F z j) =
-        ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ) ∘ F) := by
-      funext z
-      rfl
-    rw [hcomp]
-    exact ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ).contDiff.comp_contDiffOn hg)
-  have hle := directional_of_iteratedFDeriv (fun z => F z j) word hFj hs hy
-  have hproj_le : ‖(ContinuousLinearMap.proj j :
-      (ComplexSpace q →L[ℝ] ℂ))‖ ≤ 1 := by
-    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
-    simpa using norm_le_pi_norm x j
-  have hAt : ContDiffAt ℝ (⊤ : ℕ∞) F y := hg.contDiffAt (hs.mem_nhds hy)
-  have hcomp : ‖iteratedFDeriv ℝ word.length (((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ)) ∘ F) y‖ ≤
-      ‖(ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ)‖ * ‖iteratedFDeriv ℝ word.length F y‖ :=
-    ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ)).norm_iteratedFDeriv_comp_left hAt (by simp)
-  calc ‖complexVectorJet word F y j‖
-      = ‖complexIndependentJet word (fun z => F z j) y‖ := rfl
-    _ ≤ ‖iteratedFDeriv ℝ word.length (fun z => F z j) y‖ := hle
-    _ = ‖iteratedFDeriv ℝ word.length ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ) ∘ F) y‖ := rfl
-    _ ≤ ‖(ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ)‖ *
-        ‖iteratedFDeriv ℝ word.length F y‖ := hcomp
-    _ ≤ 1 * ‖iteratedFDeriv ℝ word.length F y‖ :=
-        mul_le_mul_of_nonneg_right hproj_le (norm_nonneg _)
-    _ = ‖iteratedFDeriv ℝ word.length F y‖ := one_mul _
 
 /-- Basis application identifies with the word jet, by induction on the order.
 Mirrors `complexIndependentJet_eq_iteratedFDeriv` with `List.ofFn` tuples. -/
@@ -343,90 +307,5 @@ theorem iteratedFDeriv_of_directional_scalar {n : ℕ} (g : ComplexSpace n → �
       rw [hbase]
       exact zero_pow (ne_of_gt hk0)
     rw [h0, zero_mul]
-
-/-- An iterated derivative is controlled by its length-`k` directional
-bounds with an explicit dimension factor. Expands each multilinear
-argument in the real basis singletons. -/
-theorem iteratedFDeriv_of_directional {n q : ℕ}
-    (F : ComplexSpace n → ComplexSpace q)
-    (k : ℕ) (J : ℝ)
-    {s : Set (ComplexSpace n)} (hs : IsOpen s)
-    {y : ComplexSpace n} (hy : y ∈ s)
-    (hF : ContDiffOn ℝ (⊤ : ℕ∞) F s)
-    (hJ : ∀ word : List (ComplexDerivativeSlot n),
-      word.length = k → ‖complexVectorJet word F y‖ ≤ J) :
-    ‖iteratedFDeriv ℝ k F y‖ ≤ (2 * (n : ℝ)) ^ k * J := by
-  rcases exists_len_word_or_empty (n := n) (k := k) with ⟨w0, hw0⟩ | ⟨hn0, hk0⟩
-  · have hJ0 : 0 ≤ J := le_trans (norm_nonneg _) (hJ w0 hw0)
-    have hB : (0 : ℝ) ≤ (2 * (n : ℝ)) ^ k * J :=
-      mul_nonneg (pow_nonneg (by positivity) _) hJ0
-    have hFy : ContDiffAt ℝ (⊤ : ℕ∞) F y := hF.contDiffAt (hs.mem_nhds hy)
-    have hcomp_eq : ∀ j : Fin q,
-        (iteratedFDeriv ℝ k ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ) ∘ F) y)
-          = (ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ).compContinuousMultilinearMap
-            (iteratedFDeriv ℝ k F y) :=
-      fun j => (ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ).iteratedFDeriv_comp_left
-        hFy (by simp)
-    refine ContinuousMultilinearMap.opNorm_le_bound hB fun m => ?_
-    have hpi : (0 : ℝ) ≤ ((2 * (n : ℝ)) ^ k * J) * ∏ i, ‖m i‖ :=
-      mul_nonneg hB (Finset.prod_nonneg (fun i _ => norm_nonneg _))
-    rw [pi_norm_le_iff_of_nonneg hpi]
-    intro j
-    have hFj : ContDiffOn ℝ (⊤ : ℕ∞) (fun z => F z j) s := by
-      have hcomp : (fun z => F z j) =
-          ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ) ∘ F) := by
-        funext z
-        rfl
-      rw [hcomp]
-      exact ((ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ).contDiff.comp_contDiffOn hF)
-    have hJj : ∀ word : List (ComplexDerivativeSlot n),
-        word.length = k → ‖complexIndependentJet word (fun z => F z j) y‖ ≤ J := by
-      intro word hw
-      calc ‖complexIndependentJet word (fun z => F z j) y‖
-          = ‖complexVectorJet word F y j‖ := rfl
-        _ ≤ ‖complexVectorJet word F y‖ := norm_le_pi_norm _ _
-        _ ≤ J := hJ word hw
-    have hscalar := iteratedFDeriv_of_directional_scalar (fun z => F z j) k J hs hy hFj hJj
-    have hcomm : ((iteratedFDeriv ℝ k F y) m) j
-        = (iteratedFDeriv ℝ k (fun z => F z j) y) m := by
-      have hfun : (ContinuousLinearMap.proj j : ComplexSpace q →L[ℝ] ℂ) ∘ F
-          = (fun z => F z j) := by
-        funext z
-        rfl
-      have happ := congrArg (fun M => M m) (hcomp_eq j)
-      rw [hfun] at happ
-      exact happ.symm
-    rw [hcomm]
-    calc ‖(iteratedFDeriv ℝ k (fun z => F z j) y) m‖
-        ≤ ‖iteratedFDeriv ℝ k (fun z => F z j) y‖ * ∏ i, ‖m i‖ :=
-          ContinuousMultilinearMap.le_opNorm _ _
-      _ ≤ ((2 * (n : ℝ)) ^ k * J) * ∏ i, ‖m i‖ :=
-          mul_le_mul_of_nonneg_right hscalar (Finset.prod_nonneg (fun i _ => norm_nonneg _))
-  · subst hn0
-    have hmap : iteratedFDeriv ℝ k F y = 0 :=
-      iteratedFDeriv_eq_zero_of_empty hk0 F y
-    rw [hmap, norm_zero]
-    have h0 : (2 * ((0 : ℕ) : ℝ)) ^ k = 0 := by
-      have hbase : (2 : ℝ) * ((0 : ℕ) : ℝ) = 0 := by simp
-      rw [hbase]
-      exact zero_pow (ne_of_gt hk0)
-    rw [h0, zero_mul]
-
-/-- Independent jets compose by word concatenation (formal induction). Feeds
-derivative-packet evaluation bounds at shifted words. -/
-theorem complexIndependentJet_append {n : ℕ} (u w : List (ComplexDerivativeSlot n))
-    (g : ComplexSpace n → ℂ) (x : ComplexSpace n) :
-    complexIndependentJet u (complexIndependentJet w g) x =
-      complexIndependentJet (u ++ w) g x := by
-  induction u generalizing x with
-  | nil => rfl
-  | cons s u ih =>
-    show fderiv ℝ (complexIndependentJet u (complexIndependentJet w g)) x _ =
-      fderiv ℝ (complexIndependentJet (u ++ w) g) x _
-    have hfun : complexIndependentJet u (complexIndependentJet w g) =
-        complexIndependentJet (u ++ w) g := funext ih
-    rw [hfun]
-
-#print axioms complexIndependentJet_append
 
 end Hilbert16.ImplicitSymbols

@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.ScaleSeries
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-! # Expansions of arrays at two adjacent depths
 
 An array of depth `p` expands in an array of depth `p + 1` when each of its coefficients is, up to every order, the
@@ -14,7 +8,6 @@ the slices at earlier nodes keep them; and when the leading coefficient is inver
 in an inverse at depth `p + 1`.
 Source: `04-calculus.tex:95–109,245–313,356–402,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -395,7 +388,5 @@ theorem Expands.mul {X X' Y Y' : CoefficientArray m A} (E : Expands Q p X X') (F
   convert sum using 1
   rw [left, grouped, Finset.sum_sub_distrib, total, ← Finset.sum_filter_add_sum_filter_not T (fun x => x.2.1 + x.2.2 ∈ W)]
   ring
-
-#print axioms Expands.mul
 
 end Hilbert16.CleanRoom.Series

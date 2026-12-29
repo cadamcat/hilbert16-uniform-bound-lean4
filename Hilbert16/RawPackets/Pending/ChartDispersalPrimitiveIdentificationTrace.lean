@@ -1,43 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.CertifiedBackgroundTransport
-import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.PacketTestControls
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
 import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
-import Hilbert16.RawPackets.ChartCohortProvenance
-import Hilbert16.RawPackets.ChartCohortResponses
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.RawPackets.ChartFrameCohortSource
+import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
+import Hilbert16.Blueprint.FlagCalculus.CertifiedBackgroundTransport
+import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
 /-!
 # Whole chart-plan traces under primitive identification
 
@@ -47,8 +14,6 @@ primitive using the retained dispersal construction.
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–122;
 10-terminal.tex:1031–1043.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -133,59 +98,6 @@ private def _root_.Hilbert16.Blueprint.PacketEvaluation.traceFunction (C : Packe
   cutoffDomain := E.cutoffDomain
   cutoff := E.cutoff
 
-private def _root_.Hilbert16.Blueprint.PacketTargets.traceOriginal (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} (T : PacketTargets (C.traceFunction L hL) R) :
-    PacketTargets C R where
-  firstBand := T.firstBand
-  firstBand_zero := T.firstBand_zero
-  point := T.point
-  point_admissible := T.point_admissible
-  lift := T.lift
-  lift_real := T.lift_real
-  central := T.central
-  logarithm := T.logarithm
-  background := T.background
-  logarithm_real := T.logarithm_real
-  background_real := T.background_real
-  ordinary_range := T.ordinary_range
-  flag := T.flag
-  flag_saturated := T.flag_saturated
-  flag_scale := T.flag_scale
-  flag_background := T.flag_background
-
-private def _root_.Hilbert16.Blueprint.PacketTargets.traceFromOriginal (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} (T : PacketTargets C R) :
-    PacketTargets (C.traceFunction L hL) R where
-  firstBand := T.firstBand
-  firstBand_zero := T.firstBand_zero
-  point := T.point
-  point_admissible := T.point_admissible
-  lift := T.lift
-  lift_real := T.lift_real
-  central := T.central
-  logarithm := T.logarithm
-  background := T.background
-  logarithm_real := T.logarithm_real
-  background_real := T.background_real
-  ordinary_range := T.ordinary_range
-  flag := T.flag
-  flag_saturated := T.flag_saturated
-  flag_scale := T.flag_scale
-  flag_background := T.flag_background
-
-private def _root_.Hilbert16.Blueprint.PacketRegimeWitness.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (A : PacketRegimeWitness C) : PacketRegimeWitness (C.traceFunction L hL) where
-  point := A.point
-  admissible := A.admissible
-  ordinary_converges := A.ordinary_converges
-  flag := A.flag
-  flag_saturated := A.flag_saturated
-  flag_scale := A.flag_scale
-  flag_background := A.flag_background
-
 private def _root_.Hilbert16.Blueprint.PacketFlagEvaluation.traceOriginal (C : PacketCore Tag F n b)
     (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
     {R : PacketRequest m n k b} {T : PacketTest F n b R}
@@ -201,37 +113,6 @@ private def _root_.Hilbert16.Blueprint.PacketFlagEvaluation.traceOriginal (C : P
   cutoffDomain := E.cutoffDomain
   cutoff := E.cutoff
 
-private def _root_.Hilbert16.Blueprint.PacketEvaluation.traceOriginal (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketEvaluation (C.traceFunction L hL) T) : PacketEvaluation C T where
-  domain := E.domain
-  domain_open := E.domain_open
-  raw := E.raw
-  coverageThreshold := E.coverageThreshold
-  coverage_ready := E.coverage_ready
-  requested_band := E.requested_band
-  lift := E.lift
-  root_lifts := E.root_lifts
-  raw_lift := E.raw_lift
-  background := E.background
-  logarithm := E.logarithm
-  background_lift := E.background_lift
-  logarithm_lift := E.logarithm_lift
-  background_identity := E.background_identity
-  logarithm_identity := E.logarithm_identity
-  backgroundRawDomain := E.backgroundRawDomain
-  backgroundRawDomain_open := E.backgroundRawDomain_open
-  backgroundRaw := E.backgroundRaw
-  backgroundRaw_lift := E.backgroundRaw_lift
-  terminalLift := E.terminalLift
-  raw_terminal_lift := E.raw_terminal_lift
-  backgroundRaw_terminal_lift := E.backgroundRaw_terminal_lift
-  background_zero_prefix := E.background_zero_prefix
-  background_zero_value := E.background_zero_value
-  requested_domains := E.requested_domains
-  cutoffDomain := E.cutoffDomain
-  cutoff := E.cutoff
 end
 
 section
@@ -288,18 +169,6 @@ private def _root_.Hilbert16.Blueprint.PacketFormula.traceFunction (C : PacketCo
   | .inv f => .inv (f.traceFunction C L hL)
   | .exp f => .exp (f.traceFunction C L hL)
   | .differentiate slot f => .differentiate slot (f.traceFunction C L hL)
-
-private def _root_.Hilbert16.Blueprint.PacketFormula.traceOriginal (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain) :
-    PacketFormula (C.traceFunction L hL) → PacketFormula C
-  | .constant c => .constant c
-  | .coordinate j => .coordinate j
-  | .atom a => .atom (a.traceOriginal C L hL)
-  | .add f g => .add (f.traceOriginal C L hL) (g.traceOriginal C L hL)
-  | .mul f g => .mul (f.traceOriginal C L hL) (g.traceOriginal C L hL)
-  | .inv f => .inv (f.traceOriginal C L hL)
-  | .exp f => .exp (f.traceOriginal C L hL)
-  | .differentiate slot f => .differentiate slot (f.traceOriginal C L hL)
 
 private def _root_.Hilbert16.Blueprint.SourceMechanism.traceFunction (C : PacketCore Tag F n b)
     (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain) {j : Fin m} :
@@ -1054,14 +923,6 @@ private def _root_.Hilbert16.Blueprint.DifferentiatedPacketBounds.traceFunction 
     (B.background_label_transition l sign j α t ht hα hreq).traceFunction C L hL
   differentiated_background_join := B.differentiated_background_join
 
-private def _root_.Hilbert16.Blueprint.PacketPathState.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (S : PacketPathState C) : PacketPathState (C.traceFunction L hL) where
-  request := S.request
-  family := S.family
-  evaluation := fun u => (S.evaluation u).traceFunction C L hL
-  bounds := S.bounds.traceFunction C L hL
-
 private def _root_.Hilbert16.Blueprint.FlagPacketResponse.traceFunction (C : PacketCore Tag F n b)
     (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
     {R : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι}
@@ -1092,350 +953,25 @@ end
 section
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
-private def _root_.Hilbert16.Blueprint.IndependentAnchorTests.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} {T : PacketTargets C R}
-    {expressions : List (RateExpression m)} (I : IndependentAnchorTests T expressions) :
-    IndependentAnchorTests (T.traceFromOriginal C L hL) expressions where
-  subsequence := I.subsequence
-  strictMono := I.strictMono
-  family := I.family
-  evaluation := fun q => (I.evaluation q).traceFunction C L hL
-  comparisons := I.comparisons
-  anchor_input := I.anchor_input
-  anchor_room := I.anchor_room
-  anchor_lift := I.anchor_lift
-  anchors_far := I.anchors_far
-  threshold_clockFree := I.threshold_clockFree
-  coverage := I.coverage
-
-private def _root_.Hilbert16.Blueprint.UniformAnchorGeometry.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} {T : PacketTargets C R}
-    {expressions : List (RateExpression m)} {I : IndependentAnchorTests T expressions}
-    (G : UniformAnchorGeometry I) : UniformAnchorGeometry (I.traceFunction C L hL) where
-  start := G.start
-  path_bound := G.path_bound
-  polylogPower := G.polylogPower
-  polylog_bound := G.polylog_bound
-  bufferPower := G.bufferPower
-  buffer_bound := G.buffer_bound
-  sideWeight := G.sideWeight
-  side_weight_bound := G.side_weight_bound
-  epsilon := G.epsilon
-  epsilon_positive := G.epsilon_positive
-  epsilon_fixed := G.epsilon_fixed
-
-private def _root_.Hilbert16.Blueprint.OrdinaryAnchorProfileData.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} {T : PacketTargets C R}
-    {expressions : List (RateExpression m)} {I : IndependentAnchorTests T expressions}
-    (P : OrdinaryAnchorProfileData I) :
-    OrdinaryAnchorProfileData (I.traceFunction C L hL) where
-  scalar := P.scalar
-  domain := P.domain
-  start := P.start
-  anchor := P.anchor
-  range := P.range
-  values := P.values
-  control := P.control
-  scalar_deriv := P.scalar_deriv
-  scalar_taylor := P.scalar_taylor
-  scalar_complex_jets := P.scalar_complex_jets
 end
 
 section
-private def _root_.Hilbert16.Blueprint.independentAnchorTests_traceOriginal_copy18 {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} {T : PacketTargets (C.traceFunction L hL) R}
-    {expressions : List (RateExpression m)}
-    (I : IndependentAnchorTests (T.traceOriginal C L hL) expressions) :
-    IndependentAnchorTests T expressions where
-  subsequence := I.subsequence
-  strictMono := I.strictMono
-  family := I.family
-  evaluation := fun q => (I.evaluation q).traceFunction C L hL
-  comparisons := I.comparisons
-  anchor_input := I.anchor_input
-  anchor_room := I.anchor_room
-  anchor_lift := I.anchor_lift
-  anchors_far := I.anchors_far
-  threshold_clockFree := I.threshold_clockFree
-  coverage := I.coverage
 
-private theorem _root_.Hilbert16.Blueprint.packetAvailability_trace_through_anchors {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (V : PacketAvailability C plan) (R : PacketRequest m n k b)
-    (T : PacketTargets (C.traceFunction L hL) (plan R).working) :
-    ∃ I : IndependentAnchorTests T (plan R).comparisons,
-      ∃ history : ℕ → V.History, ∀ q,
-        (V.state (history q)).request = (plan R).working ∧
-        HEq ((V.state (history q)).family.test ()) (I.family.test q) ∧
-        ((V.state (history q)).evaluation ()).lift = (I.evaluation q).lift := by
-  obtain ⟨I, history, hhistory⟩ := V.through_anchors R (T.traceOriginal C L hL)
-  exact ⟨independentAnchorTests_traceOriginal_copy18 C L hL I, history, hhistory⟩
 end
 
 section
-private def _root_.Hilbert16.Blueprint.PacketAvailability.traceFunction {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (V : PacketAvailability C plan) :
-    PacketAvailability (C.traceFunction L hL)
-      (fun R => (plan R).traceFunction C L hL) :=
-  { V with
-    History := V.History
-    state := fun h => (V.state h).traceFunction C L hL
-    next := V.next
-    requested := V.requested
-    compatible := V.compatible
-    initial_joins := V.initial_joins
-    extension_joins := V.extension_joins
-    clock_expression := V.clock_expression
-    gap_expressions := V.gap_expressions
-    same_path := V.same_path
-    anchor := V.anchor
-    lifts := V.lifts
-    joins := V.joins
-    join_collars := V.join_collars
-    collar_window := V.collar_window
-    through_anchors := packetAvailability_trace_through_anchors C L hL plan V }
 end
 
 section
 open Filter
 open scoped Topology
 
-private theorem _root_.Hilbert16.Blueprint.packetCoherence_trace_identifies {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (order : ℕ) (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (K : PacketCoherence C order plan) :
-    ∀ (R R' : PacketRequest m n k b) (ι ι' : Type)
-      (A : ControlledPacketTests F b (plan R).working ι)
-      (A' : ControlledPacketTests F b (plan R').working ι')
-      (E : ∀ i, PacketEvaluation (C.traceFunction L hL) (A.test i))
-      (E' : ∀ i, PacketEvaluation (C.traceFunction L hL) (A'.test i)),
-      A.Covers (plan R).comparisons → A'.Covers (plan R').comparisons →
-      ∃ H H' : RateThreshold m,
-        (∀ e ∈ H.comparisons, ∃ t ∈ A.threshold.comparisons, e.1 = t.1) ∧
-        (∀ e ∈ H'.comparisons, ∃ t ∈ A'.threshold.comparisons, e.1 = t.1) ∧
-        ∀ i i' z (a : PacketAtom (C.traceFunction L hL)),
-        order ≤ (plan R).working.jetOrder → order ≤ (plan R').working.jetOrder →
-        ((z.re : ℂ) ∈ (A.test i).ordinary.domain) →
-        ((z.re : ℂ) ∈ (A'.test i').ordinary.domain) →
-        TestsJetEquivalent order (A.test i) (A'.test i') z →
-        (C.traceFunction L hL).primitiveLift ((a.evaluation (E i)).lift) =
-          (C.traceFunction L hL).primitiveLift ((a.evaluation (E' i')).lift) →
-        z ∈ a.domain (E i) → z ∈ a.domain (E' i') →
-        H.Ready (A.test i).path z.re → H'.Ready (A'.test i').path z.re →
-        ∀ (r : RepresentativeAt a.function ((a.evaluation (E i)).lift) ((A.test i).input z))
-          (r' : RepresentativeAt a.function ((a.evaluation (E' i')).lift) ((A'.test i').input z)),
-          a.function.value r.representative =ᶠ[𝓝 ((A.test i).input z)]
-            a.function.value r'.representative := by
-  intro R R' ι ι' A A' E E' hcover hcover'
-  obtain ⟨H, H', hH, hH', hid⟩ := K.identifies R R' ι ι' A A'
-    (fun i => (E i).traceOriginal C L hL)
-    (fun i => (E' i).traceOriginal C L hL) hcover hcover'
-  refine ⟨H, H', hH, hH', ?_⟩
-  intro i i' z a ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  cases a with
-  | raw s α => exact hid i i' z (.raw s α) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | backgroundRaw l s α =>
-    exact hid i i' z (.backgroundRaw l s α) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | background s j l =>
-    exact hid i i' z (.background s j l) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | logarithm s j l =>
-    exact hid i i' z (.logarithm s j l) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | cutoff c => exact hid i i' z (.cutoff c) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-
-private def _root_.Hilbert16.Blueprint.PacketFlagAtomEvaluation.traceOriginal {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (E : PacketFlagAtomEvaluation (C.traceFunction L hL) T) :
-    PacketFlagAtomEvaluation C T where
-  lift := E.lift
-  root_lifts := E.root_lifts
-  background := E.background
-  logarithm := E.logarithm
-  background_lift := E.background_lift
-  logarithm_lift := E.logarithm_lift
-  background_identity := E.background_identity
-  logarithm_identity := E.logarithm_identity
-  cutoffDomain := E.cutoffDomain
-  cutoff := E.cutoff
-  backgroundRawDomain := E.backgroundRawDomain
-  backgroundRawDomain_open := E.backgroundRawDomain_open
-  backgroundRaw := E.backgroundRaw
-  backgroundRaw_lift := E.backgroundRaw_lift
-  terminalLift := E.terminalLift
-  backgroundRaw_terminal_lift := E.backgroundRaw_terminal_lift
-  background_zero_prefix := E.background_zero_prefix
-  background_zero_value := E.background_zero_value
-
-private theorem _root_.Hilbert16.Blueprint.packetCoherence_trace_identifies_flag {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (order : ℕ) (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (K : PacketCoherence C order plan) :
-    PacketFlagCoherence (C.traceFunction L hL) order
-      (fun R => (plan R).traceFunction C L hL) := by
-  intro R R' ι ι' A A' E E' hcover hcover'
-  obtain ⟨H, H', hH, hH', hid⟩ := K.identifies_flag R R' ι ι' A A'
-    (fun i => (E i).traceOriginal C L hL)
-    (fun i => (E' i).traceOriginal C L hL) hcover hcover'
-  refine ⟨H, H', hH, hH', ?_⟩
-  intro i i' z a ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  cases a with
-  | backgroundRaw l s α =>
-    exact hid i i' z (.backgroundRaw l s α) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | background s j l =>
-    exact hid i i' z (.background s j l) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | logarithm s j l =>
-    exact hid i i' z (.logarithm s j l) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
-  | cutoff c => exact hid i i' z (.cutoff c) ho ho' hre hre' hjet hlift hz hz' hr hr' r r'
 end
 
 section
-private theorem _root_.Hilbert16.Blueprint.uniformForwardAnchor_trace_produce {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (V : PacketAvailability C plan) (U : UniformForwardAnchorProduction C plan V)
-    (R : PacketRequest m n k b)
-    (T : PacketTargets (C.traceFunction L hL) (plan R).working) :
-    ∃ I : IndependentAnchorTests T (plan R).comparisons,
-      Nonempty (DifferentiatedPacketBounds I.family I.evaluation) ∧
-      Nonempty (UniformAnchorGeometry I) ∧ I.family.UniformForwardThresholds ∧
-      (∀ q (i : Fin m) (u : ℝ), (I.family.test q).geometry.commonStart < u →
-        (I.family.test q).path.referenceLog i u ≤ U.rateConstant * (I.family.test q).path.rate i u) ∧
-      (∀ Q : PacketRequest m n k b, Q.GrowthExtension R →
-        PacketLabelGrowth I.family I.evaluation Q (U.growthBound Q)) ∧
-      ∃ history : ℕ → V.History, ∀ q,
-        (V.state (history q)).request = (plan R).working ∧
-        HEq ((V.state (history q)).family.test ()) (I.family.test q) ∧
-        ((V.state (history q)).evaluation ()).lift = (I.evaluation q).lift ∧
-        ∀ Q : PacketRequest m n k b, Q.GrowthExtension R →
-          PacketLabelGrowth (V.state (history q)).family
-            (fun i => ((V.state (history q)).evaluation i).traceFunction C L hL) Q
-            (U.growthBound Q) := by
-
-  obtain ⟨I₀, hBounds, hGeom, hThresholds, hRate, hGrowth, history, hhist⟩ :=
-    U.produce R (T.traceOriginal C L hL)
-  rcases hBounds with ⟨B⟩
-  rcases hGeom with ⟨G⟩
-  let J := I₀.traceFunction C L hL
-  refine ⟨{
-    subsequence := J.subsequence
-    strictMono := J.strictMono
-    family := J.family
-    evaluation := J.evaluation
-    comparisons := J.comparisons
-    anchor_input := J.anchor_input
-    anchor_room := J.anchor_room
-    anchor_lift := J.anchor_lift
-    anchors_far := J.anchors_far
-    threshold_clockFree := J.threshold_clockFree
-    coverage := J.coverage
-  }, ⟨B.traceFunction C L hL⟩, ⟨{
-    start := G.start
-    path_bound := G.path_bound
-    polylogPower := G.polylogPower
-    polylog_bound := G.polylog_bound
-    bufferPower := G.bufferPower
-    buffer_bound := G.buffer_bound
-    sideWeight := G.sideWeight
-    side_weight_bound := G.side_weight_bound
-    epsilon := G.epsilon
-    epsilon_positive := G.epsilon_positive
-    epsilon_fixed := G.epsilon_fixed
-  }⟩, hThresholds, hRate, ?_, history, ?_⟩
-  · intro Q hQ
-    exact (hGrowth Q hQ).traceFunction C L hL
-  · intro q
-    rcases hhist q with ⟨hreq, htest, hlift, hgrow⟩
-    refine ⟨hreq, htest, hlift, ?_⟩
-    intro Q hQ
-    exact (hgrow Q hQ).traceFunction C L hL
 end
 
 section
-private theorem _root_.Hilbert16.Blueprint.uniformForwardAnchor_trace_subspace {Tag : Type} {m n k : ℕ}
-    {F : FlagSignature m k} {b : Space n} (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R)
-    (V : PacketAvailability C plan) (U : UniformForwardAnchorProduction C plan V)
-    (p : ℕ) (M : Fin p → Fin n → ℝ) (R : PacketRequest m n k b)
-    (T : PacketTargets (C.traceFunction L hL) (plan R).working)
-    (hT : ∀ q, OrdinaryConstraint b M (fun j => (T.point q (Fin.castAdd k j) : ℂ))) :
-    ∃ I : IndependentAnchorTests T (plan R).comparisons,
-      Nonempty (OrdinaryAnchorProfileData I) ∧
-      (∀ q z, OrdinaryConstraint b M ((I.family.test q).ordinary.value z)) ∧
-      Nonempty (DifferentiatedPacketBounds I.family I.evaluation) ∧
-      Nonempty (UniformAnchorGeometry I) ∧ I.family.UniformForwardThresholds ∧
-      (∀ q (i : Fin m) (u : ℝ), (I.family.test q).geometry.commonStart < u →
-        (I.family.test q).path.referenceLog i u ≤ U.rateConstant * (I.family.test q).path.rate i u) ∧
-      (∀ Q : PacketRequest m n k b, Q.GrowthExtension R →
-        PacketLabelGrowth I.family I.evaluation Q (U.growthBound Q)) ∧
-      ∃ history : ℕ → V.History, ∀ q,
-        (V.state (history q)).request = (plan R).working ∧
-        HEq ((V.state (history q)).family.test ()) (I.family.test q) ∧
-        ((V.state (history q)).evaluation ()).lift = (I.evaluation q).lift ∧
-        ∀ Q : PacketRequest m n k b, Q.GrowthExtension R →
-          PacketLabelGrowth (V.state (history q)).family
-            (fun i => ((V.state (history q)).evaluation i).traceFunction C L hL) Q
-            (U.growthBound Q) := by
-  let T0 := T.traceOriginal C L hL
-  obtain ⟨I0, ⟨profile⟩, hsub, ⟨bounds⟩, ⟨geom⟩, hthr, hrate, hgrowth, history, hh⟩ :=
-    U.subspace_produce p M R T0 fun q => hT q
-
-  let I : IndependentAnchorTests T (plan R).comparisons := {
-    subsequence := I0.subsequence
-    strictMono := I0.strictMono
-    family := I0.family
-    evaluation := fun q => (I0.evaluation q).traceFunction C L hL
-    comparisons := I0.comparisons
-    anchor_input := I0.anchor_input
-    anchor_room := I0.anchor_room
-    anchor_lift := I0.anchor_lift
-    anchors_far := I0.anchors_far
-    threshold_clockFree := I0.threshold_clockFree
-    coverage := I0.coverage
-  }
-  refine ⟨I,
-    ⟨{ scalar := profile.scalar
-       scalar_taylor := profile.scalar_taylor
-       scalar_complex_jets := profile.scalar_complex_jets
-       domain := profile.domain
-       start := profile.start
-       anchor := profile.anchor
-       range := profile.range
-       values := profile.values
-       control := profile.control
-       scalar_deriv := profile.scalar_deriv }⟩,
-    hsub,
-    ⟨bounds.traceFunction C L hL⟩,
-    ⟨{ start := geom.start
-       path_bound := geom.path_bound
-       polylogPower := geom.polylogPower
-       polylog_bound := geom.polylog_bound
-       bufferPower := geom.bufferPower
-       buffer_bound := geom.buffer_bound
-       sideWeight := geom.sideWeight
-       side_weight_bound := geom.side_weight_bound
-       epsilon := geom.epsilon
-       epsilon_positive := geom.epsilon_positive
-       epsilon_fixed := geom.epsilon_fixed }⟩,
-    hthr, hrate,
-    fun Q hQ => (hgrowth Q hQ).traceFunction C L hL,
-    history,
-    fun q => ⟨(hh q).1, (hh q).2.1, (hh q).2.2.1,
-      fun Q hQ => ((hh q).2.2.2 Q hQ).traceFunction C L hL⟩⟩
 end
 
 section
@@ -1444,151 +980,6 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
-private def _root_.Hilbert16.Blueprint.SelectedHistoryFamily.traceFunctionRebase
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V rateConstant R) :
-    SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R where
-  family := S.family
-  evaluation := fun q => (S.evaluation q).traceFunction C L hL
-  bounds := S.bounds.traceFunction C L hL
-  history := S.history
-  request := S.request
-  tests := fun q => S.tests q
-  lifts := fun q => S.lifts q
-  forward := S.forward
-  clock_split := S.clock_split
-  controls := S.controls
-  anchors_far := S.anchors_far
-  rate := S.rate
-
-private theorem _root_.Hilbert16.Blueprint.SelectedHistoryFamily.exact_traceFunctionRebase
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V rateConstant R)
-    (hS : S.Exact) : (S.traceFunctionRebase C L hL).Exact := by
-  intro q
-  obtain ⟨B, hB⟩ := hS q
-  refine ⟨B.traceFunction C L hL, ?_⟩
-  show PacketPathState.traceFunction C L hL (V.state (S.history q)) = _
-  rw [hB]; rfl
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_traceRebase_certified_copy23
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} (U : UniformForwardAnchorProduction C plan V)
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V U.rateConstant R)
-    (hS : U.certified R S) :
-    U.TransportCertificate (V' := V.traceFunction C L hL plan) id U.rateConstant
-      U.growthBound R (S.traceFunctionRebase C L hL) := by
-  constructor
-  · refine ⟨R, S, ?_, hS⟩
-    constructor
-    · intro q
-      rfl
-    · constructor
-      · intro e he
-        exact ⟨e, he, rfl⟩
-      · intro e he
-        exact ⟨e, he, rfl⟩
-  · intro Q hQ
-    exact (U.certified_growth R S hS Q hQ).traceFunction C L hL
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_traceRebase_growthAt_copy23
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V rateConstant R)
-    (R₀ : PacketRequest m n k b) (growthBound : PacketRequest m n k b → ℝ)
-    (hS : S.GrowthAt R₀ growthBound) :
-    (S.traceFunctionRebase C L hL).GrowthAt R₀ growthBound := by
-  intro Q hQ
-  obtain ⟨h1, h2⟩ := hS Q hQ
-  exact ⟨h1.traceFunction C L hL, fun q => (h2 q).traceFunction C L hL⟩
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_traceRebase_test_eq_copy23
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b}
-    (S : SelectedHistoryFamily V rateConstant R)
-    (S' : SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R)
-    (hh : ∀ q, S'.history q = S.history q) (q : ℕ) : S'.family.test q = S.family.test q := by
-  apply eq_of_heq
-  have hmid : HEq (((V.traceFunction C L hL plan).state (S'.history q)).family.test ())
-      ((V.state (S.history q)).family.test ()) := by
-    rw [hh q]
-    rfl
-  exact (S'.tests q).symm.trans (hmid.trans (S.tests q))
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_traceRebase_lift_eq_copy23
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b}
-    (S : SelectedHistoryFamily V rateConstant R)
-    (S' : SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R)
-    (hh : ∀ q, S'.history q = S.history q) (q : ℕ) :
-    (S'.evaluation q).lift = (S.evaluation q).lift := by
-  calc
-    (S'.evaluation q).lift =
-        (((V.traceFunction C L hL plan).state (S'.history q)).evaluation ()).lift :=
-      (S'.lifts q).symm
-    _ = (((V.state (S.history q)).evaluation ())).lift := by
-      rw [hh q]
-      rfl
-    _ = (S.evaluation q).lift := S.lifts q
-
-private theorem _root_.Hilbert16.Blueprint.UniformForwardAnchorProduction.traceFunction_rebase (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} (U : UniformForwardAnchorProduction C plan V) :
-    CertifiedRebaseClause (V.traceFunction C L hL plan) U.rateConstant U.growthBound
-      (U.TransportCertificate (V' := V.traceFunction C L hL plan) id U.rateConstant
-        U.growthBound) := by
-  intro R S hT R' hLater held hval hfit background
-  obtain ⟨⟨R₀, S₀, hImage, hS₀⟩, -⟩ := hT
-  have hh : ∀ q, S.history q = S₀.history q := fun q => hImage.1 q
-  have hR : R = R₀ := by
-    calc
-      R = ((V.traceFunction C L hL plan).state (S.history 0)).request := (S.request 0).symm
-      _ = (V.state (S₀.history 0)).request := by rw [hh 0]; rfl
-      _ = R₀ := S₀.request 0
-  subst hR
-  have htest : ∀ q, S.family.test q = S₀.family.test q :=
-    fun q => selectedHistoryFamily_traceRebase_test_eq_copy23 C L hL S₀ S hh q
-  obtain ⟨R'', hRef, hLater'', hFit'', hJoins, hCollar, minShift, hmin0, hback, hAt⟩ :=
-    U.forward_families.rebase R S₀ hS₀ R' hLater held
-      (fun q sign j z hz => by
-        rw [← htest q] at hz ⊢
-        exact hval q sign j z hz) hfit background
-  refine ⟨R'', hRef, hLater'', hFit'', hJoins, hCollar, minShift, hmin0, hback, ?_⟩
-  intro shift hshift
-  obtain ⟨Sb, hExact, hStart, hSucc, hExp, hClock, hPhase, hCertSb, hGrowthSb⟩ :=
-    hAt shift hshift
-  refine ⟨Sb.traceFunctionRebase C L hL,
-    SelectedHistoryFamily.exact_traceFunctionRebase C L hL Sb hExact, hStart, ?_, ?_,
-    hClock, hPhase, selectedHistoryFamily_traceRebase_certified_copy23 C L hL U Sb hCertSb,
-    selectedHistoryFamily_traceRebase_growthAt_copy23 C L hL Sb R' U.growthBound hGrowthSb⟩
-  · intro q
-    obtain ⟨hPath, hAnchor, hLift, hJ⟩ := hSucc q
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · rw [htest q]; exact hPath
-    · rw [htest q]; exact hAnchor
-    · rw [selectedHistoryFamily_traceRebase_lift_eq_copy23 C L hL S₀ S hh q]; exact hLift
-    · rw [htest q]; exact hJ
-  · intro e he
-    obtain ⟨t, ht, het⟩ := hImage.2.2 e he
-    obtain ⟨u, hu, htu⟩ := hExp t ht
-    exact ⟨u, hu, het.trans htu⟩
 end
 
 section
@@ -1597,256 +988,11 @@ open scoped Topology
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
-private def _root_.Hilbert16.Blueprint.SelectedHistoryFamily.traceFunction
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V rateConstant R) :
-    SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R where
-  family := S.family
-  evaluation := fun q => (S.evaluation q).traceFunction C L hL
-  bounds := S.bounds.traceFunction C L hL
-  history := S.history
-  request := S.request
-  tests := by
-    intro q
-    simpa [PacketAvailability.traceFunction, PacketPathState.traceFunction] using S.tests q
-  lifts := by
-    intro q
-    simpa [PacketAvailability.traceFunction, PacketPathState.traceFunction,
-      PacketEvaluation.traceFunction] using S.lifts q
-  forward := S.forward
-  clock_split := S.clock_split
-  controls := S.controls
-  anchors_far := S.anchors_far
-  rate := S.rate
-
-private theorem _root_.Hilbert16.Blueprint.SelectedHistoryFamily.exact_traceFunction
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V rateConstant R)
-    (hS : S.Exact) : (S.traceFunction C L hL).Exact := by
-  intro q
-  obtain ⟨B, hB⟩ := hS q
-  refine ⟨B.traceFunction C L hL, ?_⟩
-  show PacketPathState.traceFunction C L hL (V.state (S.history q)) = _
-  rw [hB]; rfl
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_trace_certified_copy24
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} (U : UniformForwardAnchorProduction C plan V)
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V U.rateConstant R)
-    (hS : U.certified R S) :
-    U.TransportCertificate (V' := V.traceFunction C L hL plan) id U.rateConstant
-      U.growthBound R (S.traceFunction C L hL) := by
-  constructor
-  · refine ⟨R, S, ?_, hS⟩
-    constructor
-    · intro q
-      rfl
-    · constructor
-      · intro e he
-        exact ⟨e, he, rfl⟩
-      · intro e he
-        exact ⟨e, he, rfl⟩
-  · intro Q hQ
-    exact (U.certified_growth R S hS Q hQ).traceFunction C L hL
-
-private def _root_.Hilbert16.Blueprint.PacketRegimeWitness.traceOriginal
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    (A : PacketRegimeWitness (C.traceFunction L hL)) : PacketRegimeWitness C where
-  point := A.point
-  admissible := A.admissible
-  ordinary_converges := A.ordinary_converges
-  flag := A.flag
-  flag_saturated := A.flag_saturated
-  flag_scale := A.flag_scale
-  flag_background := A.flag_background
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_request_eq_of_image_copy24
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R R' : PacketRequest m n k b}
-    (S : SelectedHistoryFamily V rateConstant R)
-    (S' : SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R')
-    (hh : ∀ q, S'.history q = S.history q) : R' = R := by
-  calc
-    R' = ((V.traceFunction C L hL plan).state (S'.history 0)).request := (S'.request 0).symm
-    _ = (V.state (S.history 0)).request := by rw [hh 0]; rfl
-    _ = R := S.request 0
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_test_eq_of_image_copy24
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b}
-    (S : SelectedHistoryFamily V rateConstant R)
-    (S' : SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R)
-    (hh : ∀ q, S'.history q = S.history q) (q : ℕ) : S'.family.test q = S.family.test q := by
-  apply eq_of_heq
-  have hmid : HEq (((V.traceFunction C L hL plan).state (S'.history q)).family.test ())
-      (((V.state (S.history q)).family.test ())) := by
-    rw [hh q]
-    rfl
-  exact (S'.tests q).symm.trans (hmid.trans (S.tests q))
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_lift_eq_of_image_copy24
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b}
-    (S : SelectedHistoryFamily V rateConstant R)
-    (S' : SelectedHistoryFamily (V.traceFunction C L hL plan) rateConstant R)
-    (hh : ∀ q, S'.history q = S.history q) (q : ℕ) :
-    (S'.evaluation q).lift = (S.evaluation q).lift := by
-  calc
-    (S'.evaluation q).lift =
-        (((V.traceFunction C L hL plan).state (S'.history q)).evaluation ()).lift :=
-      (S'.lifts q).symm
-    _ = (((V.state (S.history q)).evaluation ())).lift := by
-      rw [hh q]
-      rfl
-    _ = (S.evaluation q).lift := S.lifts q
-
-private theorem _root_.Hilbert16.Blueprint.selectedHistoryFamily_growthAt_trace_copy24
-    (C : PacketCore Tag F n b) (L : Space (n + k) → ℂ)
-    (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} {rateConstant : ℝ}
-    {R : PacketRequest m n k b} (S : SelectedHistoryFamily V rateConstant R)
-    (R₀ : PacketRequest m n k b) (growthBound : PacketRequest m n k b → ℝ)
-    (hS : S.GrowthAt R₀ growthBound) :
-    (S.traceFunction C L hL).GrowthAt R₀ growthBound := by
-  intro Q hQ
-  obtain ⟨h1, h2⟩ := hS Q hQ
-  exact ⟨h1.traceFunction C L hL, fun q => (h2 q).traceFunction C L hL⟩
-
-private theorem _root_.Hilbert16.Blueprint.UniformForwardAnchorProduction.traceFunction_forwardFamilies (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} (U : UniformForwardAnchorProduction C plan V) :
-    ForwardFamilyClauses (V.traceFunction C L hL plan) U.rateConstant U.growthBound
-      (U.TransportCertificate (V' := V.traceFunction C L hL plan) id U.rateConstant
-        U.growthBound) := by
-  refine ⟨?_, ?_, ?_, UniformForwardAnchorProduction.traceFunction_rebase C L hL U⟩
-  · intro R T hT R' hLater held hOrd hRoom background
-    obtain ⟨⟨R₀, S, hImage, hS⟩, -⟩ := hT
-    have hR : R = R₀ := selectedHistoryFamily_request_eq_of_image_copy24 C L hL S T (fun q => hImage.1 q)
-    subst hR
-    have hhist : ∀ q, T.history q = S.history q := fun q => hImage.1 q
-    have htest : ∀ q, T.family.test q = S.family.test q :=
-      fun q => selectedHistoryFamily_test_eq_of_image_copy24 C L hL S T hhist q
-    obtain ⟨R'', hRef, hLater'', hFit, hJoins, hCollar, minShift, hmin0, hback, hAt⟩ :=
-      U.forward_families.successors R S hS R' hLater held hOrd hRoom background
-    refine ⟨R'', hRef, hLater'', hFit, hJoins, hCollar, minShift, hmin0, hback, ?_⟩
-    intro shift hshift
-    obtain ⟨Sb, hExact, hStart, hSucc, hExp, hClock, hPhase, hCertSb, hGrowthSb⟩ :=
-      hAt shift hshift
-    refine ⟨Sb.traceFunction C L hL, SelectedHistoryFamily.exact_traceFunction C L hL Sb hExact,
-      hStart, ?_, ?_, hClock, hPhase, selectedHistoryFamily_trace_certified_copy24 C L hL U Sb hCertSb,
-      selectedHistoryFamily_growthAt_trace_copy24 C L hL Sb R' U.growthBound hGrowthSb⟩
-    · intro q
-      obtain ⟨hPath, hAnchor, hLift, hJ⟩ := hSucc q
-      refine ⟨?_, ?_, ?_, ?_⟩
-      · rw [htest q]; exact hPath
-      · rw [htest q]; exact hAnchor
-      · rw [selectedHistoryFamily_lift_eq_of_image_copy24 C L hL S T hhist q]; exact hLift
-      · rw [htest q]; exact hJ
-    · intro e he
-      obtain ⟨t, ht, het⟩ := hImage.2.2 e he
-      obtain ⟨u, hu, htu⟩ := hExp t ht
-      exact ⟨u, hu, het.trans htu⟩
-  · intro K hK hKb A p M R₀ hR₀
-    obtain ⟨room, hopen, hb, hroom⟩ :=
-      U.forward_families.probes K hK hKb (A.traceOriginal C L hL) p M R₀ hR₀
-    refine ⟨room, hopen, hb, fun t ht hM => ?_⟩
-    obtain ⟨R₁, R, S, targets, lead, hG1, hG2, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-      hCert, hGrowth, hVOP, c13⟩ := hroom t ht hM
-    exact ⟨R₁, R, S.traceFunction C L hL, targets.traceFromOriginal C L hL, lead, hG1, hG2,
-      c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-      selectedHistoryFamily_trace_certified_copy24 C L hL U S hCert,
-      selectedHistoryFamily_growthAt_trace_copy24 C L hL S R₁ U.growthBound hGrowth, hVOP, c13⟩
-  · intro p M R T hT
-    obtain ⟨σ, lead, S, hMono, hLead, hLeadFar, hAnchor, hInput, hLift, hSlow, hConstraint,
-      hCert, hGrowth, hVOP⟩ :=
-      U.forward_families.aimed p M R (T.traceOriginal C L hL) hT
-    exact ⟨σ, lead, S.traceFunction C L hL, hMono, hLead, hLeadFar, hAnchor, hInput, hLift,
-      hSlow, hConstraint, selectedHistoryFamily_trace_certified_copy24 C L hL U S hCert,
-      selectedHistoryFamily_growthAt_trace_copy24 C L hL S R U.growthBound hGrowth, hVOP⟩
 end
 
 section
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
-private def _root_.Hilbert16.Blueprint.PacketCoherence.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {order : ℕ} {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    (K : PacketCoherence C order plan) :
-    PacketCoherence (C.traceFunction L hL) order
-      (fun R => (plan R).traceFunction C L hL) where
-  identifies := packetCoherence_trace_identifies C L hL order plan K
-  identifies_flag := packetCoherence_trace_identifies_flag C L hL order plan K
-
-private def _root_.Hilbert16.Blueprint.UniformForwardAnchorProduction.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
-    {V : PacketAvailability C plan} (U : UniformForwardAnchorProduction C plan V) :
-    UniformForwardAnchorProduction (C.traceFunction L hL)
-      (fun R => (plan R).traceFunction C L hL) (V.traceFunction C L hL plan) where
-  targets := fun R => (U.targets R).map (PacketTargets.traceFromOriginal C L hL)
-  growthBound := U.growthBound
-  growthBound_sameShape := U.growthBound_sameShape
-  rateConstant := U.rateConstant
-  rateConstant_positive := U.rateConstant_positive
-  certified := U.TransportCertificate (V' := V.traceFunction C L hL plan) id U.rateConstant
-    U.growthBound
-  certified_growth := fun _ _ h => h.2
-  certified_background := U.transport_certifiedBackground (V' := V.traceFunction C L hL plan)
-    rfl id U.rateConstant U.growthBound (fun _ => rfl)
-  certified_background_later := U.transport_certifiedBackground_later (V' := V.traceFunction C L hL plan)
-    rfl id U.growthBound (fun _ => rfl) (fun _ _ fit => fit)
-  forward_families := UniformForwardAnchorProduction.traceFunction_forwardFamilies C L hL U
-  produce := uniformForwardAnchor_trace_produce C L hL plan V U
-  next_growth := fun h R' hr words Q hQ =>
-    (U.next_growth h R' hr words Q hQ).traceFunction C L hL
-  subspace_produce := uniformForwardAnchor_trace_subspace C L hL plan V U
-
-private def _root_.Hilbert16.Blueprint.PacketData.traceFunction (C : PacketCore Tag F n b)
-    (L : Space (n + k) → ℂ) (hL : Set.EqOn L C.realFunction C.realDomain)
-    (D : PacketData C) : PacketData (C.traceFunction L hL) where
-  regime := D.regime.traceFunction C L hL
-  plan := fun R => (D.plan R).traceFunction C L hL
-  familyRooms := D.familyRooms
-  carrier := D.carrier.transfer _ (fun _ hx => hx) (fun _ _ => rfl) fun _ _ => rfl
-  familyReserve := D.familyReserve
-  familyReserve_nonnegative := D.familyReserve_nonnegative
-  familyRooms_angular := fun R ι A admission E =>
-    D.familyRooms_angular R ι A admission (fun i => (E i).traceOriginal C L hL)
-  coherenceOrder := D.coherenceOrder
-  coherence := D.coherence.traceFunction C L hL
-  availability := D.availability.traceFunction C L hL D.plan
-  uniform_forward_anchors := D.uniform_forward_anchors.traceFunction C L hL
-  ordinary_room := D.ordinary_room
-  independent_tests := fun R T => (D.independent_tests R (T.traceOriginal C L hL)).map
-    (IndependentAnchorTests.traceFunction C L hL)
-  planned_response := fun R ι A h hr E =>
-    (D.planned_response R ι A h hr (fun i => (E i).traceOriginal C L hL)).traceFunction C L hL
-  planned_transition := fun R ι A h hr E =>
-    D.planned_transition R ι A h hr (fun i => (E i).traceOriginal C L hL)
-  planned_background := fun R ι A h hr E =>
-    D.planned_background R ι A h hr (fun i => (E i).traceOriginal C L hL)
-  planned_growth := fun R ι A h hr E Q hQ =>
-    (D.planned_growth R ι A h hr (fun i => (E i).traceOriginal C L hL) Q hQ).traceFunction C L hL
 end
 
 section
@@ -1882,13 +1028,6 @@ private theorem traceCoreEq {C0 C1 : PacketCore (FlagLift F) F n b}
     (h1 : EqOn f C1.realFunction C1.realDomain) :
     C0.traceFunction f h0 = C1.traceFunction f h1 := by subst C1; rfl
 
-private theorem traceRoomsHEq (E : FlagChartExtension D)
-    (W0 W1 : PacketRequest m n k b → PacketRequest m n k b) (h : W0 = W1) :
-    HEq (fun R ι (T : ControlledPacketTests F b (W0 R) ι) => ∀ i, ChartTestRooms E (T.test i))
-      (fun R ι (T : ControlledPacketTests F b (W1 R) ι) => ∀ i, ChartTestRooms E (T.test i)) := by
-  subst W1
-  rfl
-
 private theorem traceCrossControl {Tag : Type} (C : PacketCore Tag F n b)
     (f : Space (n + k) → ℂ) (hf : EqOn f C.realFunction C.realDomain)
     {R : PacketRequest m n k b} {ι : Type} {T : ControlledPacketTests F b R ι}
@@ -1909,81 +1048,6 @@ private theorem traceCrossControl {Tag : Type} (C : PacketCore Tag F n b)
         ((sourceMechanism_trace_indices C f hf (s.traceOriginal C f hf).term.mechanism).2.symm.trans hs)
         z (s.traceOriginal_active hz)⟩
   · exact h.2
-
-private def tracePacket {V : Set (Space k)} (Q : ChartFramePacket A0 word0 E V)
-    (A1 : PrimitiveFlagMap model1 D) (word1 : List (Fin a))
-    (hAgreement : PrimitiveJetAgreement A0 word0 A1 word1) :
-    ChartFramePacket A1 word1 E V := by
-  let f := fun x => (independentJet word1 K1.transfer (A1.arguments x) : ℂ)
-  have hf : EqOn f Q.core.realFunction Q.core.realDomain := by
-    intro x hx
-    exact (congrArg (fun r : ℝ => (r : ℂ)) (hAgreement x (Q.chart_domain hx))).trans
-      ((Q.actual_jet x hx).symm.trans (Q.core.realFunction_identity x hx))
-  refine {
-    core := Q.core.traceFunction f hf
-    data := Q.data.traceFunction Q.core f hf
-    cutoff_values := Q.cutoff_values
-    cutoff_tags := Q.cutoff_tags
-    chart_domain := Q.chart_domain
-    scale_identity := Q.scale_identity
-    background_identity := Q.background_identity
-    reference_covered := Q.reference_covered
-    actual_jet := fun x hx => (Q.actual_jet x hx).trans
-      (congrArg (fun r : ℝ => (r : ℂ)) (hAgreement x (Q.chart_domain hx))).symm
-    regular := Q.regular
-    comparisons := Q.comparisons
-    states := Q.states
-    logarithm_frame := Q.logarithm_frame
-    backgroundAtlas_frame := Q.backgroundAtlas_frame
-    realLift_frame := Q.realLift_frame
-    ordinaryDomain_frame := Q.ordinaryDomain_frame
-    freeDomain_frame := Q.freeDomain_frame
-    coverageBox := Q.coverageBox
-    coverageBox_open := Q.coverageBox_open
-    coverageBox_germ := Q.coverageBox_germ
-    plan_coverageBox := Q.plan_coverageBox
-    family_coverage := Q.family_coverage
-    coverage := Q.coverage
-    coverage_chart := Q.coverage_chart
-    plan_keeps := Q.plan_keeps
-    plan_fits := Q.plan_fits
-    plan_items := Q.plan_items
-    plan_held := Q.plan_held
-    plan_joinControls := Q.plan_joinControls
-    planned_keeps := fun R ι A h hr E => Q.planned_keeps R ι A h hr (fun i => (E i).traceOriginal Q.core f hf)
-    growthBound := Q.growthBound
-    growthBound_sameShape := Q.growthBound_sameShape
-    chart_bounds := ?_
-    growthJetOrder := Q.growthJetOrder
-    growthJetOrder_le_plan := Q.growthJetOrder_le_plan
-    growthSideWeight := Q.growthSideWeight
-    growthSideWeight_le_plan := Q.growthSideWeight_le_plan
-    columnStructure := ?_
-    growth := ?_ }
-  · intro R ι T hT hrooms Ev hbg
-    obtain ⟨Ev', ⟨B⟩, hlift, hgood⟩ := Q.chart_bounds R ι T hT hrooms
-      (fun i => (Ev i).traceOriginal Q.core f hf) hbg
-    exact ⟨fun i => (Ev' i).traceFunction Q.core f hf,
-      ⟨B.traceFunction Q.core f hf⟩, hlift, hgood⟩
-  · intro R O hO ι T hT hrooms Ev hbg
-    rcases Q.columnStructure R O hO ι T hT hrooms
-      (fun i => (Ev i).traceOriginal Q.core f hf) hbg with
-      ⟨Ev', hlift, hgood, B, hcross, hcut, hsafe⟩ | ⟨σ, hσ, S, h⟩
-    · exact Or.inl ⟨fun i => (Ev' i).traceFunction Q.core f hf, hlift, hgood,
-        B.traceFunction Q.core f hf, traceCrossControl Q.core f hf B hcross,
-        (fun s => (sourceMechanism_trace_indices Q.core f hf
-          (s.traceOriginal Q.core f hf).term.mechanism).2.trans (hcut (s.traceOriginal Q.core f hf))),
-        fun i u hu hr => (hsafe i u hu hr).traceFunction Q.core f hf⟩
-    · refine Or.inr ⟨σ, hσ, S, fun δ hδ hδ' => ?_⟩
-      obtain ⟨Ev', hlift, hgood, B, hcross, hcut, hsafe⟩ := h δ hδ hδ'
-      exact ⟨fun i => (Ev' i).traceFunction Q.core f hf, hlift, hgood,
-        B.traceFunction Q.core f hf, traceCrossControl Q.core f hf B hcross,
-        (fun s => (sourceMechanism_trace_indices Q.core f hf
-          (s.traceOriginal Q.core f hf).term.mechanism).2.trans (hcut (s.traceOriginal Q.core f hf))),
-        fun i u hu hr hs => (hsafe i u hu hr hs).traceFunction Q.core f hf⟩
-  · intro R ι Tf Ev L hq hw hbox hrooms hbg hL cover
-    exact (Q.growth R ι Tf (fun i => (Ev i).traceOriginal Q.core f hf) L hq hw hbox hrooms hbg hL cover
-      ).traceFunction Q.core f hf
 
 private theorem traceCohort (J : FlagRawJet A0 word0 array E) (hm : 0 < m)
     (P : ∀ R : PacketRequest m n k b, PlannedPacketRequest (J.toCore hm) R)
@@ -2038,39 +1102,6 @@ variable {a m n k : ℕ} {K0 K1 : ScalarKernel a}
     {F : FlagSignature m k} {b : Space n} {D : RealFlagCoordinates F n b}
     {A0 : PrimitiveFlagMap model0 D} {word0 : List (Fin a)}
     {array : PairedArray m n b} {E : FlagChartExtension D} {V : Set (Space k)}
-
-private theorem traceSource {Q : ChartFramePacket A0 word0 E V}
-    (A1 : PrimitiveFlagMap model1 D) (word1 : List (Fin a))
-    (hAgreement : PrimitiveJetAgreement A0 word0 A1 word1)
-    (h : ChartFrameCohortSource Q array) :
-    ChartFrameCohortSource (tracePacket Q A1 word1 hAgreement) array := by
-  obtain ⟨Y, hc, hp, hr, hg, hq, hw, hretag, hs⟩ := h
-  let c := Y.reidentifyPrimitiveData A1 word1 hAgreement
-  let Y1 := c.dispersal
-  let f := fun x => (independentJet word1 K1.transfer (A1.arguments x) : ℂ)
-  have hfQ : EqOn f Q.core.realFunction Q.core.realDomain := by
-    intro x hx
-    exact (congrArg (fun r : ℝ => (r : ℂ)) (hAgreement x (Q.chart_domain hx))).trans
-      ((Q.actual_jet x hx).symm.trans (Q.core.realFunction_identity x hx))
-  have hfY : EqOn f Y.core.realFunction Y.core.realDomain := by
-    intro x hx
-    exact congrArg (fun r : ℝ => (r : ℂ))
-      (hAgreement x (flagRealDomain_subset E Y.freeDomain_inside hx))
-  have hYcore : Y1.core = Y.core.traceFunction f hfY := by
-    change Y1.toFlagRawJet.toCore Y1.nodes_pos = _
-    rw [show Y1.toFlagRawJet = Y.toFlagRawJet.reidentifyPrimitive A1 word1 hAgreement from c.jet]
-    rfl
-  have hYplan : HEq Y1.plan (fun R => (Y.plan R).traceFunction Y.core f hfY) :=
-    tracePlansHEq hYcore _ _ c.plan
-  refine ⟨Y1, (traceCoreEq hc f hfQ hfY).trans hYcore.symm,
-    (traceMappedPlansHEq hc Q.data.plan Y.plan hp f hfQ hfY).trans hYplan.symm,
-    hr.trans (traceRoomsHEq E _ _ (funext c.working).symm),
-    hg.trans c.growthBound.symm, hq.trans c.growthJetOrder.symm,
-    hw.trans c.growthSideWeight.symm, ?_, ?_⟩
-  · rw [show Y1.toFlagRawJet = Y.toFlagRawJet.reidentifyPrimitive A1 word1 hAgreement from c.jet]
-    exact hretag
-  · exact traceCohortCongr c.jet.symm hYplan.symm c.growthBound.symm
-      (traceCohort Y.toFlagRawJet Y.nodes_pos Y.plan Y.growthBound A1 word1 hAgreement hs)
 
 end
 

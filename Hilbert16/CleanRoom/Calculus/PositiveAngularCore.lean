@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawPositiveAngularReplies
-import Hilbert16.Retest.FormalArray
 /-! # The parts of the angular estimates of a positive scalar
 
 The source cuts of the zero-prefix transitions, below one more than the budget, and the parts of the angular packet
@@ -26,7 +11,6 @@ their ordinary jets are bounded and converge to the exponent-zero germ, a free d
 of its earliest free scale, and adjacent zero-prefix raws differ by an exponentially small amount on the owning fringe.
 Source: `03-separation.tex:132–147`; `04-calculus.tex:34–77,197–205,494–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,15 +38,6 @@ namespace ForwardTargetFrom
 
 variable {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type} {A : ControlledPacketTests F b R ι}
   {back : ℝ} {far : RateThreshold m} {i : ι} {z : ℂ}
-
-/-- A target of a larger common threshold is a target of each part. -/
-theorem left {far' : RateThreshold m}
-    (h : ForwardTargetFrom A back ⟨far.comparisons ++ far'.comparisons⟩ i z) : ForwardTargetFrom A back far i z :=
-  ⟨h.1, h.2.1, ((RateThreshold.ready_append far far').mp h.2.2).1⟩
-
-theorem right {far' : RateThreshold m}
-    (h : ForwardTargetFrom A back ⟨far.comparisons ++ far'.comparisons⟩ i z) : ForwardTargetFrom A back far' i z :=
-  ⟨h.1, h.2.1, ((RateThreshold.ready_append far far').mp h.2.2).2⟩
 
 /-- A target from a backstep at most the request's is a forward target of the request. -/
 theorem forward (smaller : back ≤ R.backstep) (h : ForwardTargetFrom A back far i z) : ForwardTarget A far i z :=
@@ -157,22 +132,6 @@ theorem ZeroPrefixGaps.on {asked : PacketRequest m n k b} {O : FlagPacketRespons
   obtain ⟨M, p, far, M0, p0, common, gap⟩ := all
   exact ⟨M, p, far, M0, p0, common, fun word hw i sign j z fringe target _ => gap word hw i sign j z fringe target⟩
 
-/-- Read the estimate on the whole target set when there is no extra restriction. -/
-theorem ZeroPrefixGapsOn.all {asked : PacketRequest m n k b} {O : FlagPacketResponse A seed}
-    (gaps : ZeroPrefixGapsOn asked O (fun _ _ => True)) : ZeroPrefixGaps asked O := by
-  obtain ⟨M, p, far, M0, p0, common, gap⟩ := gaps
-  exact ⟨M, p, far, M0, p0, common, fun word hw i sign j z fringe target => gap word hw i sign j z fringe target trivial⟩
-
-/-- A target of a larger common threshold of the form `far ++ far'` is a target of `far`, so readiness of a response
-passes to the larger threshold. -/
-theorem ResponseAtTargetsFrom.append {back : ℝ} {O : FlagPacketResponse A seed} {far : RateThreshold m}
-    (h : ResponseAtTargetsFrom back O far) (far' : RateThreshold m) :
-    ResponseAtTargetsFrom back O ⟨far.comparisons ++ far'.comparisons⟩ :=
-  fun i z target => h i z target.left
-
 end Parts
-
-#print axioms sourceCleanupCut_terms
-#print axioms ForwardTargetFrom.forward
 
 end Hilbert16.CleanRoom

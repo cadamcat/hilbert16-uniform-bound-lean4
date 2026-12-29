@@ -1,34 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PlaceReads
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledGrowthExponents
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SheetCoverage
 import Hilbert16.CleanRoom.Calculus.SheetGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.CleanRoom.Calculus.StagedOrder
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PaidBounds
+import Hilbert16.CleanRoom.Calculus.SheetCoverage
 /-! # The raw functions of the solved core at a read sheet
 
 A sheet over an input is read when it solves the equations of its depth at a regular point, has bounded derivatives, and the old
@@ -38,7 +12,6 @@ is large against the logarithm of the old bounds, and its defects below the old 
 only the old raw function itself is read for the first bound.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:46–77,95–127,905–1004,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -194,9 +167,5 @@ theorem kept_growth {c : ℝ} (c0 : 0 < c) (sign : Bool) {x : PacketLabel m} (ke
   have germ := solvedRaw_germ symbols A clean hA (⟨r, dom, tag⟩ : RepresentativeAt _ V.lift (input z)) s regular
   rw [jets w, (jet_congr germ w).eq_of_nhds, seriesValue_kept symbols A clean sign kept, ← zero]
   exact bounds _ exact good w hw
-
-#print axioms SheetRead.covered
-#print axioms read_growth
-#print axioms kept_growth
 
 end Hilbert16.CleanRoom.Series

@@ -1,6 +1,5 @@
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Set.Disjoint
 import Hilbert16.Preparation.Statements
 /-!
 # Combining finite definable partition refinements

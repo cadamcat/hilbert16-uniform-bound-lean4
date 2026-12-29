@@ -1,62 +1,8 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
 import Hilbert16.LocalElimination.Source.ForwardCohortRoom
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.Source.MixedForwardRoom
-import Hilbert16.LocalElimination.Source.PassiveRooms
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Dispersal
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ChartFrameCohortSource
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.Pending.ChartDispersalPrimitiveIdentificationTrace
+import Hilbert16.LocalElimination.Source.PassiveRooms
 /-! # Forward rooms of concrete chart dispersals -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -94,31 +40,6 @@ theorem ChartFramedWithForwardPlanSource.forwardCohort
     fun E' inside V openV subset reference => ?_⟩
   obtain ⟨Q, arrayQ, transitions, labels, uses, ⟨plan⟩⟩ := trace E' inside V openV subset reference
   exact ⟨Q, arrayQ, transitions, labels, uses, plan.source⟩
-
-/-- Primitive identification with identical arguments on the chart
-preserves the original passive slices and all restricted plans.
-Source: `04-calculus.tex:95–122,1107–1125`, `10-terminal.tex:1031–1043`. -/
-theorem ChartFramedWithForwardPlanSource.reidentifyPrimitive
-    {K1 : ScalarKernel a} {model1 : PrimitiveCertificate K1}
-    (h : ChartFramedWithForwardPlanSource A word array)
-    (A1 : PrimitiveFlagMap model1 C) (word1 : List (Fin a))
-    (agreement : PrimitiveJetAgreement A word A1 word1)
-    (arguments : Set.EqOn A1.arguments A.arguments C.domain) :
-    ChartFramedWithForwardPlanSource A1 word1 array := by
-  obtain ⟨E, X, origin, forward, room, trace⟩ := h
-  have same : (X.reidentifyPrimitive A1 word1 agreement).freeDomain = X.freeDomain :=
-    (X.reidentifyPrimitiveData A1 word1 agreement).freeDomain
-  refine ⟨E, X.reidentifyPrimitive A1 word1 agreement,
-    .primitiveIdentification X origin A1 word1 agreement, ?_, ?_,
-    X.reidentifyPrimitive_cohortPlanTrace A1 word1 agreement trace⟩
-  · rwa [same]
-  rw [same]
-  intro l old keep parent
-  refine room old ?_ parent
-  intro t ht u hu v hv eq
-  have inside (x) (hx : x ∈ C.freeDomain) : Fin.append t x ∈ C.domain :=
-    ⟨by simpa only [Fin.append_left] using ht, by simpa only [Fin.append_right] using hx⟩
-  exact (arguments (inside u hu)).symm.trans ((keep t ht u hu v hv eq).trans (arguments (inside v hv)))
 
 /-- The layer dispersal retains the entire free domain and its concrete trace.
 Source: 07-regular.tex:433–641; 04-calculus.tex:90–158. -/
@@ -171,13 +92,5 @@ theorem canonicalAdditive_forwardPlanSource
     ChartFramedWithForwardPlanSource A word (AdditiveA.additiveATerminalArray X.terminal A word) :=
   ⟨_, canonicalAdditiveChartDispersal hmodel X A word, .additive hmodel X A word, id, fun {_} _ _ slice => slice,
     canonicalAdditive_chartFramed_with_cohortPlanTrace hmodel X A word⟩
-
-#print axioms canonicalAdditive_forwardPlanSource
-#print axioms ChartFramedWithForwardPlanSource.forwardCohort
-#print axioms ChartFramedWithForwardPlanSource.reidentifyPrimitive
-#print axioms layer_forwardPlanSource
-#print axioms stable_forwardPlanSource
-#print axioms charge_forwardPlanSource
-#print axioms weighted_forwardPlanSource
 
 end Hilbert16.LocalElimination

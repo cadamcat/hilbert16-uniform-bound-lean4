@@ -1,7 +1,4 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Differentiated finite products retaining their total owning exponent -/
 
 noncomputable section

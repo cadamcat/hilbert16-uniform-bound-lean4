@@ -1,30 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedRawInput
-import Hilbert16.ExponentialMonomial.DisplayedSources
-import Hilbert16.ExponentialMonomial.MonomialAnchorTests
-import Hilbert16.ExponentialMonomial.Pending.DisplayedMergeRefinesRight
-import Hilbert16.ExponentialMonomial.SourceControls.BaseRawInputOrigins
-import Hilbert16.IndependentDerivatives.SourceControls.DisplayedTailSources
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.DisplayedTailSourceFactors
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Displayed label bounds with their original packet sources
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:288–354,407–452.
@@ -151,7 +128,5 @@ def displayedTailLabelBoundsOfBase (C : PacketCore Tag F n b) (gamma : Space m)
     obtain ⟨s, _, _, _, _, _, _, _, _, _, _, hfloor, _⟩ :=
       (hf i sign j alpha ha word hw direction).2 q
     exact (min_le_left _ _).trans hfloor
-
-#print axioms displayedTailLabelBoundsOfBase
 
 end Hilbert16.IndependentDerivatives

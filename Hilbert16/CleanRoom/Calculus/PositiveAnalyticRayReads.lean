@@ -1,33 +1,13 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticAdmission
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
+import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSplitWindow
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.FlagContours.Slice
 import Hilbert16.OrdinaryProducers.SectionEval
-import Hilbert16.Retest.FormalArray
 /-! # The real axis of an analytic-operation window
 
 Uniform reads of positive-height trials give the same estimates on the real axis at a common mark.
 The signed raw representatives agree as germs wherever their domains overlap.
 Source: `03-separation.tex:115–130,276–277`; `04-calculus.tex:197–205,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -145,8 +125,5 @@ theorem windowRead_on_ray (H : RegularOperation A B) (e : Fin s) (T : PacketTest
   simp only [Complex.ofReal_re] at collar
   simp only [Complex.ofReal_re, signedHeight, Complex.ofReal_im, mul_zero] at high
   exact False.elim (by linarith [collar.1, collar.2])
-
-#print axioms bandRead_of_tendsto
-#print axioms windowRead_on_ray
 
 end Hilbert16.CleanRoom.PositiveAnalytic

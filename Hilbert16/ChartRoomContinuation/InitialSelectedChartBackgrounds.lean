@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ChartRoomContinuation.InitialOldRoomHeight
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.StripBackgrounds
 /-! # Common background controls of selected chart packet tests -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -61,7 +55,5 @@ theorem initialSelectedChart_backgrounds
   · intro i sign j l z hz
     rw [bgValue]
     exact ((rooms i).1 sign j z hz l).symm
-
-#print axioms initialSelectedChart_backgrounds
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

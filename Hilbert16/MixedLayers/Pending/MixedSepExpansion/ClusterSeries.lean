@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterContribution
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedClusterDomain
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedCollisionCluster
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCharges
-import Hilbert16.Blueprint.Elimination.MixedConvolution.MixedMainCost
-import Hilbert16.Blueprint.Elimination.MixedTrees.Cost
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ClusterIdentity
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.LaurentSeries
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.PoleRoom
-import Hilbert16.MixedLayers.SeparatedRecipe
-import Hilbert16.MixedLayers.SmallResidueDefs
+import Hilbert16.MixedLayers.Pending.MixedSepExpansion.LaurentSeries
 /-! # Uniform reconstruction of a charge cluster by separated Laurent series -/
 
 noncomputable section

@@ -1,57 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
 import Hilbert16.TerminalAnnuli.AnnulusData
 import Hilbert16.TerminalAnnuli.CompIn6
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenMixedArgs
-import Hilbert16.TerminalAnnuli.GenN
-import Hilbert16.TerminalAnnuli.GenOLetter
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LGBase
-import Hilbert16.TerminalAnnuli.LMData
-import Hilbert16.TerminalAnnuli.LMGraph
-import Hilbert16.TerminalAnnuli.LMLetter
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerKernel
-import Hilbert16.TerminalAnnuli.LayerMargins
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MN1
-import Hilbert16.TerminalAnnuli.MN2
-import Hilbert16.TerminalAnnuli.MN3
-import Hilbert16.TerminalAnnuli.MN4
-import Hilbert16.TerminalAnnuli.MN5
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.RoomMargins
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.ShortTower
-import Hilbert16.TerminalAnnuli.StepAct
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepSubst
+import Hilbert16.TerminalAnnuli.MN5
 /-!
 # Chained mixed letters: letter systems
 
@@ -680,7 +631,5 @@ theorem n_system_exists (hΔ : 0 < Δ) (hΔW : 0 < ΔW) (h1 : RoomFit M1) (h2 : 
     exists_mnFit L0 hu LU LO hΔ h1 h2
   exact ⟨mnSystem L0 hu i j N Z D M1 M2 M libM LU MU hthrU libU LO MO hthrO libO
     Δ ΔW κr Bf Nf Rf hRf Bb Nb Rb hRb R1 R2 R3 hfit hR1 hR2 hR3 hΔ⟩
-
-#print axioms n_system_exists
 
 end Hilbert16.TerminalAnnuli

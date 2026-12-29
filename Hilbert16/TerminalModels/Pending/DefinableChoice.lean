@@ -1,9 +1,6 @@
 import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.TerminalModels.Pending.DefinableChoiceLast
+import Hilbert16.ScalarSubdivision.DefinableComposition
 /-! # Definable choice of a parameter-only tuple -/
 
 noncomputable section

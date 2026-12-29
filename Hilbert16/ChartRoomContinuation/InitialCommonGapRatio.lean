@@ -2,7 +2,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 /-! # A vanishing modulus for uniformly diverging logarithmic gaps -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -56,7 +55,5 @@ theorem initialCommon_gapRatio_exists (admitted : ℝ → ℝ → Prop)
   have h := le_csSup (bounded u) (mem_insert_of_mem 0
     (show min 1 (gapRatio C p g) ∈ {r | ∃ g, admitted u g ∧ r = min 1 (gapRatio C p g)} from ⟨g, hg, rfl⟩))
   rwa [min_eq_right (small g (lateGap u g late hg)).le] at h
-
-#print axioms initialCommon_gapRatio_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

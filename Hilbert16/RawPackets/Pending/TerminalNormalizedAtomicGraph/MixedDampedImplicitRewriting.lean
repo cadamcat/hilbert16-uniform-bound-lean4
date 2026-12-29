@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExtendedCallCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitGraphExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitKernelRewriting
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedInteriorCutDomain
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedInteriorTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedLastTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ImplicitKernelRewriting
 /-! # All original damped mixed jets on the same finite full transfer graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -33,19 +18,5 @@ def mixedDampedImplicitRewriting (swapped : Bool) (Rfirst Rlast : KernelJetRewri
     (fun _ hz => mixedInteriorTransferCalls_admitted C V swapped Rfirst Rlast hzero hz)
     (mixedInteriorTransferValue C V Rfirst Rlast) (fun _ _ => trivial)
     (fun _ hx => mixedInteriorTransferValue_eval C V swapped Rfirst Rlast hzero hx)
-
-/-- The full original transfer and ALL requested independent derivatives
-are expressed on the SAME finite graph and source call family. The base,
-branch and original equation map remain literal; only the independent
-nonzero determinant guard is added. Source: 10-terminal.tex:890–945;
-11-counting.tex:742–778. -/
-theorem mixedDampedImplicitRewriting_graph (swapped : Bool) (Rfirst Rlast : KernelJetRewriting K words)
-    (hzero : [] ∈ words) :
-    (mixedDampedImplicitRewriting C V swapped Rfirst Rlast hzero).graph.base =
-      (mixedInteriorTransferGraph C V swapped Rfirst Rlast hzero).base ∧
-    (mixedDampedImplicitRewriting C V swapped Rfirst Rlast hzero).graph.branch =
-      (mixedInteriorTransferGraph C V swapped Rfirst Rlast hzero).branch ∧
-    (mixedDampedImplicitRewriting C V swapped Rfirst Rlast hzero).graph.equation =
-      (mixedInteriorTransferGraph C V swapped Rfirst Rlast hzero).equation := ⟨rfl,rfl,rfl⟩
 
 end Hilbert16.RawPackets

@@ -1,42 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.ScalarGraphSources
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchOneRoom
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedRegime
-import Hilbert16.CleanRoom.Calculus.SolvedServedBridge
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.TargetNormalization
-import Hilbert16.EliminationCharts.OrdinaryRequestRooms
 import Hilbert16.EliminationCharts.PacketReferenceTargets
+import Hilbert16.CleanRoom.Calculus.BranchOneRoom
+import Hilbert16.CleanRoom.Calculus.SolvedRegime
+import Hilbert16.CleanRoom.Calculus.SolvedSlotCharts
 /-! # The room of the graph cut to a smaller frame
 
 A frame which restricts the context may have a smaller real room. The real branch of the graph is near the limiting
@@ -47,7 +12,6 @@ product: their ordinary inputs tend to the ordinary point or lie in a chosen roo
 scales, which enter every far region, and they eventually lie in the room of the frame by its cofinality.
 Source: `02-flags.tex:51–71,467–493`; `04-calculus.tex:46–77,210–241,540–605,623–652,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -208,9 +172,5 @@ theorem SheetGraph.exists_cutRoom (H : SheetGraph X L weight) {Ko : PacketCore T
         simp only [packetFreeInput, eraseGraphState, Fin.append_right]
       rw [free]
       exact ((Ko.real_domain_product _).mp h₄).2
-
-#print axioms targets_erased_free
-#print axioms targets_farFree
-#print axioms SheetGraph.exists_cutRoom
 
 end Hilbert16.CleanRoom.Series

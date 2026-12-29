@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoxRecursion
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.FarContactSubdivision
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
-import Hilbert16.TerminalModels.LaterFrameBasic
+import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
+import Hilbert16.ScalarSubdivision.FarContactSubdivision
 import Hilbert16.TerminalModels.Pending.FramedPieceFormMono
 /-! # Framed subdivisions of one piece at one tolerance
 
@@ -82,8 +75,5 @@ tolerance. -/
 theorem hasLaterFrame_of_framed {P : ScalarIdentityPiece A} {ε : ℝ}
     (h : ∃ F : TerminalAnalyticFrame, ∀ η : ℝ, 0 < η → η ≤ ε → HasFramedSubdivision P F η) :
     HasLaterFrame P ε := h
-
-#print axioms hasFramedSubdivision_of_cover
-#print axioms hasFramedSubdivision_of_region_eq
 
 end Hilbert16.TerminalModels

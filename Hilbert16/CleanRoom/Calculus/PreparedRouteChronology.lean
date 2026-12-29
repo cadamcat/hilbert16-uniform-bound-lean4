@@ -1,30 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRetestOrigin
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFormulaReads
-import Hilbert16.CleanRoom.Calculus.PreparedRouteFormulaState
 import Hilbert16.CleanRoom.Calculus.PreparedRouteHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteMove
-import Hilbert16.CleanRoom.Calculus.PreparedRouteNarrow
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRawLibrary
-import Hilbert16.CleanRoom.Calculus.PreparedRouteRegularStep
-import Hilbert16.CleanRoom.Calculus.PreparedRouteStore
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Origin
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # The chronological positions of the prepared calculation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -57,44 +36,9 @@ variable {Tag : Type} {m k n d : ℕ} {F : FlagSignature m k} {b : Space n}
   {Y : Fin (d + 1) → RealPacketField Tag F n b} {B : PacketRegimeWitness (Y 0).core}
   {free : Fin k₀ ↪o Fin k}
 
-def endpoint (H : PreparedChain later source free Y B) : PreparedEndpoint later source :=
-  ⟨Tag, m, k, n, d, F, b, Y, B, free, H⟩
-
 end PreparedChain
 
-/-- Each position is an actual earlier endpoint. The coordinate map and
-clock read it from the current endpoint by the realized suffix.
-Source: `05-elimination.tex:256–262,319–332,653–673`. -/
-structure PreparedPosition (later : LaterWordsFamily) (source : RootCertificate P A) (N : ℕ) where
-  before : PreparedEndpoint later source
-  instruction : Instruction
-  input : Space N → Space (before.n + before.k)
-  index : ℕ → ℕ
-  strict : StrictMono index
-
 namespace PreparedPosition
-
-/-- Append the selected change to the maps of all actual earlier
-positions and then record the change's own preceding position. -/
-def append {N : ℕ} (E : PreparedEndpoint later source)
-    (ps : List (PreparedPosition later source (E.n + E.k))) (i : Instruction)
-    (f : Space N → Space (E.n + E.k)) (s : ℕ → ℕ) (strict : StrictMono s) :
-    List (PreparedPosition later source N) :=
-  ps.map (fun p => ⟨p.before, p.instruction, p.input ∘ f, p.index ∘ s, p.strict.comp strict⟩) ++
-    [⟨E, i, f, s, strict⟩]
-
-theorem append_index {N : ℕ} {E : PreparedEndpoint later source}
-    {ps : List (PreparedPosition later source (E.n + E.k))} {i : Instruction}
-    {f : Space N → Space (E.n + E.k)} {s : ℕ → ℕ} {strict : StrictMono s}
-    (old : ∀ p ∈ ps, E.chain.index = p.before.chain.index ∘ p.index) :
-    ∀ q ∈ append E ps i f s strict, E.chain.index ∘ s = q.before.chain.index ∘ q.index := by
-  intro q hq
-  rw [append, List.mem_append] at hq
-  rcases hq with prior | last
-  · obtain ⟨p, hp, rfl⟩ := List.mem_map.mp prior
-    exact congrArg (fun clock : ℕ → ℕ => clock ∘ s) (old p hp)
-  · obtain rfl := List.mem_singleton.mp last
-    rfl
 
 end PreparedPosition
 
@@ -104,78 +48,10 @@ variable {Tag : Type} {m k n d : ℕ} {F : FlagSignature m k} {b : Space n}
   {Y : Fin (d + 1) → RealPacketField Tag F n b} {B : PacketRegimeWitness (Y 0).core}
   {free : Fin k₀ ↪o Fin k}
 
-/-- Store the actual formula and actual equation slots as chronological
-instructions, using their selected maps and clocks.
-Source: `05-elimination.tex:48–58,254–269,408–435,653–673`. -/
-def path : {Tag : Type} → {n d : ℕ} → {b : Space n} →
-    {Y : Fin (d + 1) → RealPacketField Tag F n b} → {B : PacketRegimeWitness (Y 0).core} →
-    PreparedChain later source free Y B → List (PreparedPosition later source (n + k))
-  | _, _, _, _, _, _, .start _ _ _ => []
-  | _, _, _, _, _, _, .startRetested _ _ => []
-  | _, _, _, _, _, _, .absorb H _ f _ read _ =>
-      PreparedPosition.append H.endpoint H.path (.absorb f) read.storedMap.map
-        read.storedMap.subsequence read.storedMap.strictMono
-  | _, _, _, _, _, _, .move H M step =>
-      PreparedPosition.append H.endpoint H.path M.instruction (step.scalarMap 0).map step.clock step.strict
-  | _, _, _, _, _, _, .narrow H U W prepared cut =>
-      PreparedPosition.append H.endpoint H.path (.narrow U W) (cut.scalarMap prepared).map id strictMono_id
-  | _, _, _, _, _, _, .implicit (b := b) (u := u) H idx _ _ step =>
-      PreparedPosition.append H.endpoint H.path (.solve b u idx) (step.scalarMap 0).map step.clock step.strict
-  | _, _, _, _, _, _, .adjust H _ _ _ _ =>
-      PreparedPosition.append H.endpoint H.path .adjust id id strictMono_id
-  | _, _, _, _, _, _, .subsequence H s strict =>
-      PreparedPosition.append H.endpoint H.path .select id s strict
-
-/-- The suffix position uses the same root clock as the complete history. -/
-theorem path_index (H : PreparedChain later source free Y B) :
-    ∀ p ∈ H.path, H.index = p.before.chain.index ∘ p.index := by
-  induction H with
-  | start | startRetested => simp only [path, List.not_mem_nil, false_implies, implies_true]
-  | absorb _ _ _ _ _ _ ih => exact PreparedPosition.append_index ih
-  | move _ _ _ ih => exact PreparedPosition.append_index ih
-  | narrow _ _ _ _ _ ih => exact PreparedPosition.append_index ih
-  | implicit _ _ _ _ _ ih => exact PreparedPosition.append_index ih
-  | adjust _ _ _ _ _ ih => exact PreparedPosition.append_index ih
-  | subsequence _ _ _ ih => exact PreparedPosition.append_index ih
-
 end PreparedChain
 
 namespace PreparedEndpoint
 
-def path (E : PreparedEndpoint later source) := E.chain.path
-
-def instructions (E : PreparedEndpoint later source) := E.path.map PreparedPosition.instruction
-
-/-- An earlier prepared endpoint is an actual position of the selected
-history, or the endpoint itself. Source: `05-elimination.tex:256–262,653–673`. -/
-def Earlier (D E : PreparedEndpoint later source) : Prop :=
-  D = E ∨ ∃ p ∈ E.path, p.before = D
-
-def inputAt (D E : PreparedEndpoint later source) (h : D.Earlier E) :
-    Space (E.n + E.k) → Space (D.n + D.k) := by
-  classical
-  by_cases eq : D = E
-  · subst D
-    exact id
-  · exact (h.resolve_left eq).choose_spec.2 ▸ (h.resolve_left eq).choose.input
-
-open Classical in
-def indexAt (D E : PreparedEndpoint later source) (h : D.Earlier E) : ℕ → ℕ :=
-  if eq : D = E then id else (h.resolve_left eq).choose.index
-
-theorem indexAt_strict (D E : PreparedEndpoint later source) (h : D.Earlier E) :
-    StrictMono (D.indexAt E h) := by
-  classical
-  unfold indexAt
-  split
-  · exact strictMono_id
-  · exact (h.resolve_left ‹D ≠ E›).choose.strict
-
 end PreparedEndpoint
-
-#print axioms PreparedChain.path
-#print axioms PreparedChain.path_index
-#print axioms PreparedEndpoint.inputAt
-#print axioms PreparedEndpoint.indexAt_strict
 
 end Hilbert16.CleanRoom

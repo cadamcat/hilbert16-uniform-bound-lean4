@@ -1,27 +1,6 @@
-import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Dimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Index
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.NormalResidualDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.AnalyticVolterra
-import Hilbert16.OneRateLayers.Pending.ChargeTransformAnalytic
-import Hilbert16.OneRateLayers.Pending.PureTransformSmall
 import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
-import Hilbert16.OneRateLayers.ReducedSystemDefs
+import Hilbert16.OneRateLayers.Pending.PureTransformSmall
+import Hilbert16.OneRateLayers.Pending.ChargeTransformAnalytic
 /-!
 # Analyticity and bounds of the truncated residual
 -/
@@ -641,112 +620,6 @@ private theorem truncatedBox2_subset_box4 {S : LayerSpec} {R : LayerRectificatio
 set_option maxHeartbeats 0 in
 /-- The remaining-variable analyticity of an iterated state derivative of the
 rectified field, evaluated at the purely transformed state. -/
-private theorem analyticOnNhd_fieldTerm {S : LayerSpec} {R : LayerRectification S}
-    (N : LayerFormalNormalization R) (K J : ℕ)
-    (x : OneRatePoint S.ordinaryDimension) (hx : x ∈ truncatedBox2 N)
-    {r : ℝ} (hr : 0 < r)
-    (hpure : ∀ Z ∈ Metric.ball (0 : ComplexSpace (layerFastDimension S))
-        (N.fastRadius / 4) ×ˢ Metric.ball (0 : ℂ) r,
-      ‖chargePureTransform N J x Z.1 Z.2‖ ≤ N.stateRadius / 16)
-    (i : ℕ) :
-    AnalyticOnNhd ℂ (fun Z : ComplexSpace (layerFastDimension S) × ℂ =>
-      iteratedDeriv i (fun z => R.field ((x.1, z, x.2.2), Z.1))
-        (x.2.1 + chargePureTransform N J x Z.1 Z.2))
-      (Metric.ball (0 : ComplexSpace (layerFastDimension S)) (N.fastRadius / 4) ×ˢ
-        Metric.ball (0 : ℂ) r) := by
-  let d := layerFastDimension S
-  let Fst := ComplexSpace d × ℂ
-  let A : Set Fst := Metric.ball (0 : ComplexSpace d) (N.fastRadius / 4) ×ˢ
-    Metric.ball (0 : ℂ) r
-  let P : Fst → ℂ := fun Z => chargePureTransform N J x Z.1 Z.2
-  let f : ℂ → Fst → ℂ := fun z Z => R.field ((x.1, z, x.2.2), Z.1)
-  have hAopen : IsOpen A := Metric.isOpen_ball.prod Metric.isOpen_ball
-  have hx4 : x ∈ truncatedBox4 N := truncatedBox2_subset_box4 N hx
-  have hP : AnalyticOnNhd ℂ P A := by
-    refine (analyticOnNhd_chargePureTransform' N K J x hx4).mono ?_
-    intro Z hZ
-    refine ⟨mem_ball_zero_iff.mpr ?_, Set.mem_univ _⟩
-    have hlt : ‖Z.1‖ < N.fastRadius / 4 := by
-      simpa using mem_ball_zero_iff.mp hZ.1
-    linarith [N.fast_positive]
-  let V : Set (Fst × ℂ) := A ×ˢ Metric.ball (0 : ℂ) (N.stateRadius / 2)
-  have hVopen : IsOpen V := hAopen.prod Metric.isOpen_ball
-  have hPq : AnalyticOnNhd ℂ (fun q : Fst × ℂ => P q.1) V := by
-    refine hP.comp ?_ ?_
-    · exact (ContinuousLinearMap.fst ℂ Fst ℂ).analyticOnNhd V
-    · intro q hq; exact hq.1
-  have hq2 : AnalyticOnNhd ℂ (fun q : Fst × ℂ => q.2) V :=
-    (ContinuousLinearMap.snd ℂ Fst ℂ).analyticOnNhd V
-  have hz : AnalyticOnNhd ℂ (fun q : Fst × ℂ => x.2.1 + P q.1 + q.2) V :=
-    (analyticOnNhd_const.add hPq).add hq2
-  have hslow : AnalyticOnNhd ℂ (fun q : Fst × ℂ =>
-      ((x.1, x.2.1 + P q.1 + q.2, x.2.2) : OneRatePoint S.ordinaryDimension)) V :=
-    analyticOnNhd_const.prod (hz.prod analyticOnNhd_const)
-  have hfast : AnalyticOnNhd ℂ (fun q : Fst × ℂ => q.1.1) V :=
-    ((ContinuousLinearMap.fst ℂ (ComplexSpace d) ℂ).comp
-      (ContinuousLinearMap.fst ℂ Fst ℂ)).analyticOnNhd V
-  have hΦ : AnalyticOnNhd ℂ (fun q : Fst × ℂ =>
-      (((x.1, x.2.1 + P q.1 + q.2, x.2.2) : OneRatePoint S.ordinaryDimension), q.1.1)) V :=
-    hslow.prod hfast
-  have hmap : Set.MapsTo (fun q : Fst × ℂ =>
-      (((x.1, x.2.1 + P q.1 + q.2, x.2.2) : OneRatePoint S.ordinaryDimension), q.1.1)) V
-      {y : OneRatePoint S.ordinaryDimension × ComplexSpace d |
-        y.1 ∈ oneRateBox S.base.stateCenter S.base.parameterCenter R.timeRadius
-          R.stateRadius R.parameterRadius ∧ ‖y.2‖ < R.fastRadius} := by
-    rintro ⟨⟨E, h⟩, v⟩ ⟨⟨hE, hh⟩, hv⟩
-    obtain ⟨⟨t, ht, h1⟩, h2, h3⟩ := hx
-    have hE' : ‖E‖ < N.fastRadius / 4 := mem_ball_zero_iff.mp hE
-    have hv' : ‖v‖ < N.stateRadius / 2 := mem_ball_zero_iff.mp hv
-    have hp : ‖P (E, h)‖ ≤ N.stateRadius / 16 :=
-      hpure (E, h) ⟨hE, hh⟩
-    refine ⟨⟨⟨t, ht, ?_⟩, ?_, ?_⟩, ?_⟩
-    · linarith [N.time_positive, N.time_inside]
-    · have htri : ‖x.2.1 + P (E, h) + v - (S.base.stateCenter : ℂ)‖
-          ≤ ‖x.2.1 - (S.base.stateCenter : ℂ)‖ + ‖P (E, h)‖ + ‖v‖ := by
-        have hsplit : x.2.1 + P (E, h) + v - (S.base.stateCenter : ℂ) =
-            (x.2.1 - (S.base.stateCenter : ℂ)) + (P (E, h) + v) := by ring
-        rw [hsplit]
-        calc
-          ‖(x.2.1 - (S.base.stateCenter : ℂ)) + (P (E, h) + v)‖
-              ≤ ‖x.2.1 - (S.base.stateCenter : ℂ)‖ + ‖P (E, h) + v‖ := norm_add_le _ _
-          _ ≤ ‖x.2.1 - (S.base.stateCenter : ℂ)‖ + (‖P (E, h)‖ + ‖v‖) := by
-            have htri := norm_add_le (P (E, h)) v
-            linarith
-          _ = ‖x.2.1 - (S.base.stateCenter : ℂ)‖ + ‖P (E, h)‖ + ‖v‖ := by ring
-      calc
-        ‖x.2.1 + P (E, h) + v - (S.base.stateCenter : ℂ)‖
-            ≤ ‖x.2.1 - (S.base.stateCenter : ℂ)‖ + ‖P (E, h)‖ + ‖v‖ := htri
-        _ < 2 * N.stateRadius + N.stateRadius / 16 + N.stateRadius / 2 := by linarith
-        _ < R.stateRadius := by linarith [N.state_inside, N.state_positive]
-    · linarith [N.parameter_positive, N.parameter_inside]
-    · calc ‖E‖ < N.fastRadius / 4 := hE'
-        _ < R.fastRadius := by linarith [N.fast_inside, N.fast_positive]
-  have hG : AnalyticOnNhd ℂ (fun q : Fst × ℂ =>
-      R.field (((x.1, x.2.1 + P q.1 + q.2, x.2.2) : OneRatePoint S.ordinaryDimension), q.1.1)) V :=
-    R.field_analytic.comp hΦ hmap
-  have hiter := truncated_analyticOnNhd_iteratedDeriv_snd hVopen hG i
-  have hVzero : {q : Fst | (q, 0) ∈ V} = A := by
-    ext q
-    simp [V, Metric.mem_ball, N.state_positive]
-  rw [hVzero] at hiter
-  refine hiter.congr hAopen ?_
-  intro Z hZ
-  change iteratedDeriv i (fun v : ℂ => R.field (((x.1, x.2.1 + P Z + v, x.2.2) :
-    OneRatePoint S.ordinaryDimension), Z.1)) 0 =
-    iteratedDeriv i (fun z => R.field ((x.1, z, x.2.2), Z.1))
-      (x.2.1 + chargePureTransform N J x Z.1 Z.2)
-  have hshift : (fun v : ℂ => R.field (((x.1, x.2.1 + P Z + v, x.2.2) :
-      OneRatePoint S.ordinaryDimension), Z.1)) =
-      (fun v => (fun z => R.field ((x.1, z, x.2.2), Z.1)) ((x.2.1 + P Z) + v)) := by
-    funext v
-    simp only [add_assoc]
-  rw [hshift]
-  simpa [P] using congrFun (iteratedDeriv_comp_const_add i
-    (fun z => R.field ((x.1, z, x.2.2), Z.1)) (x.2.1 + P Z)) 0
-
-set_option maxHeartbeats 0 in
-/-- The remaining-variable analyticity of an iterated state derivative of the
-rectified field, evaluated at the purely transformed state. -/
 private theorem analyticOnNhd_fieldTerm' {S : LayerSpec} {R : LayerRectification S}
     (N : LayerFormalNormalization R) (K J : ℕ)
     (x : OneRatePoint S.ordinaryDimension) (hx : x ∈ truncatedBox2 N)
@@ -959,7 +832,6 @@ private theorem analyticOnNhd_stateDeriv {S : LayerSpec} {R : LayerRectification
   rw [hset] at h
   exact h
 
-
 private theorem real_exp_one_le_three : Real.exp 1 ≤ 3 := by
   have h := Real.exp_bound' (x := 1) (by norm_num) (by norm_num) (n := 3) (by norm_num)
   norm_num at h
@@ -1145,7 +1017,6 @@ private theorem analyticOnNhd_flowTerm {S : LayerSpec} {R : LayerRectification S
     simp [V, Metric.mem_ball, hτr]
   rw [hset] at h
   exact h
-
 
 set_option maxHeartbeats 0 in
 /-- The truncated residual is analytic on the amplitude disk and the small

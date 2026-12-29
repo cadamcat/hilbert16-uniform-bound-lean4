@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.OwningSymbols.Tails
 import Hilbert16.PacketCalculus.ArithmeticCore

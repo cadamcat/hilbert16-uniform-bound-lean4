@@ -1,16 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryGap
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundarySupply
+import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
 import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
 /-! # The real and vertical tower of a free boundary logarithm -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -89,7 +81,5 @@ theorem initialFreeBoundary_tower_data {m k : ℕ} {F : FlagSignature m k} (P : 
     push_cast
     ring
   rw [clock] <;> rfl
-
-#print axioms initialFreeBoundary_tower_data
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

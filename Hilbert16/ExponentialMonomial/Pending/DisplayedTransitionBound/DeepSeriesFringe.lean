@@ -1,29 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedDeepBackgroundChildRequest
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Owning fringe uses of the selected deep Taylor coefficients
 
 Source: 04-calculus.tex:141–158,280–313,315–346.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -59,7 +41,5 @@ theorem displayedDeepSeries_factor_fringe
   · obtain ⟨g, hg, children⟩ := Finset.mem_biUnion.mp factor
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp children
     exact displayedDeepFactorChild_fringe C γ scaleCoeff scaleRep h_src A E B t ht g hg ha
-
-#print axioms displayedDeepSeries_factor_fringe
 
 end Hilbert16.ExponentialMonomial

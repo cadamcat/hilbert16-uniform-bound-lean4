@@ -1,49 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.InterpolationFamily.OrdinaryInterpolationFamilyInput
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OriginalTrialData
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.ChartRoomSelectionFromAdmissibleGeometry
-import Hilbert16.ChartRoomContinuation.ChartTrialCompactRange
-import Hilbert16.ChartRoomContinuation.CohortAdmissibleIncidentPacketTests
 import Hilbert16.ChartRoomContinuation.CohortFamilyAdmissibleBands
 import Hilbert16.ChartRoomContinuation.CohortFamilyChartAuxiliaryEstimates
-import Hilbert16.ChartRoomContinuation.CohortRealBackgroundBounds
-import Hilbert16.ChartRoomContinuation.CohortSamplePathAtCut
-import Hilbert16.ChartRoomContinuation.InitialAdmissibleChartGeometry
-import Hilbert16.ChartRoomContinuation.InitialAdmissibleIncidentPacketTests
-import Hilbert16.ChartRoomContinuation.InitialFamilyAdmissibleBands
-import Hilbert16.ChartRoomContinuation.InitialFamilyChartAuxiliaryEstimates
-import Hilbert16.ChartRoomContinuation.InitialOrdinarySelection
-import Hilbert16.ChartRoomContinuation.InitialSamplePathAtCut
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Rooms.ChartLocality
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
 /-! # Selected bands for a fitted chart plan -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -170,7 +129,5 @@ theorem selectedRooms_of_working_chart_plan
       rw [pathEq]
       have gap := (le_max_left _ _).trans (gaps i l a (points i).re (column i) la)
       linarith only [gap]
-
-#print axioms selectedRooms_of_working_chart_plan
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

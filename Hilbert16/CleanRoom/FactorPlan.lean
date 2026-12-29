@@ -1,20 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.FactorRequest
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
 import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.CleanRoom.FactorRequest
 /-! # The source plan with the derivative operands included -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -65,10 +53,5 @@ def factorCertificate (R : PacketRequest m n k b)
     (A : SelectedHistoryFamily (factorAvailability C law i)
       law.choose.uniform_forward_anchors.rateConstant R) : Prop :=
   law.choose.uniform_forward_anchors.certified R (originalFamily C law i A)
-
-#print axioms factorPlan
-#print axioms factorCoherence
-#print axioms factorAvailability
-#print axioms factorCertificate
 
 end Hilbert16.CleanRoom.Calculation

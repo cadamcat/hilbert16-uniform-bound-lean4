@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.PackageProofs.PathEstimates.Construction.LineDerivatives
 import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
 /-!
 # Derivatives of the vertical Taylor polynomials of backgrounds

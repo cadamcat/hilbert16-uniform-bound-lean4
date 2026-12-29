@@ -1,39 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenLayerPathZero
-import Hilbert16.TerminalAnnuli.GenLayerSubarc
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3FactorField
-import Hilbert16.TerminalAnnuli.L3Flat
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3LayerZero
-import Hilbert16.TerminalAnnuli.L3Links
-import Hilbert16.TerminalAnnuli.L3PathBounds
-import Hilbert16.TerminalAnnuli.L3PathCalc
-import Hilbert16.TerminalAnnuli.L3PathFacts
-import Hilbert16.TerminalAnnuli.L3PathODE
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3Recover
 import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogLayerField
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Actual subarcs lie in the analytic-slope base
 
@@ -153,7 +118,5 @@ theorem l3_ubase {C : LogChartAtlas P} {ε : ℝ} {N : AnnulusData P ε} (Z : L3
       hΥL hord hXs (L3Setup.straighten_slow_small hs ord hord _ hXα'), hord',
       complexifyLinear_apply]
     exact L3Setup.curve_mem hs ord hord _ hXα'
-
-#print axioms l3_ubase
 
 end Hilbert16.TerminalAnnuli

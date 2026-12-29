@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinablePowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.ScalarRestrictions
 import Hilbert16.TerminalModels.AffineStatePieces
+import Hilbert16.ScalarSubdivision.DefinablePowers
+import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # State slabs as affine-chart domains
 
 A shell about a parameter-only center is cut by a strict inequality on the
@@ -37,12 +30,6 @@ def slabRegion {P : ScalarIdentityPiece A} {c : Space a → ℝ}
     (D : AffineStateDomain P c) (t δ : ℝ) : Set (Space (a + 2)) :=
   {x | x ∈ D.region ∧
     |(P.coordinate x).2 - c (fun i => x (Fin.castAdd 2 i)) - t| < δ}
-
-theorem mem_slabRegion {P : ScalarIdentityPiece A} {c : Space a → ℝ}
-    (D : AffineStateDomain P c) (t δ : ℝ) (x : Space (a + 2)) :
-    x ∈ slabRegion D t δ ↔ x ∈ D.region ∧
-      |(P.coordinate x).2 - c (fun i => x (Fin.castAdd 2 i)) - t| < δ := by
-  rfl
 
 theorem slabRegion_definable {P : ScalarIdentityPiece A} {c : Space a → ℝ}
     (D : AffineStateDomain P c) (t δ : ℝ) :

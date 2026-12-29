@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundFoldOccurrence
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundProductStructure
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.RootRateArgument
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SeriesRepetition
-import Hilbert16.ExponentialMonomial.TaylorBounds
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Repetition in the original complete positive expansion -/
 
 noncomputable section
@@ -64,17 +57,6 @@ theorem positiveExpansion_repeatsBelow (F : FlagSignature m k) (K : BandChildren
   exact TaylorSeries.RepeatsBelow.mulTrunc (backgrounds_lowerBound K M τ (List.finRange m))
     (TaylorSeries.lowerBound_expTrunc hX) (backgroundProduct_repeatsBelow K M τ _)
     (TaylorSeries.RepeatsBelow.expTrunc _ (rootRateArgument_positive F K M τ) M)
-
-theorem positiveExpansion_eq_nil_of_nonpos (F : FlagSignature m k) (K : BandChildren m d)
-    (M : ℝ) (hM : M ≤ 0) (τ : TaylorTerm m d) : positiveExpansion F K M τ = [] := by
-  have hX : TaylorSeries.LowerBound 0 (rootRateArgument F K M τ) :=
-    fun p hp => (rootRateArgument_positive F K M τ p hp).le
-  have hraw : TaylorSeries.LowerBound 0
-      (TaylorSeries.mul (backgroundProduct K M τ (List.finRange m))
-        (TaylorSeries.expTrunc M (rootRateArgument F K M τ))) := by
-    simpa only [zero_add, backgroundProduct] using TaylorSeries.lowerBound_mul
-      (backgrounds_lowerBound K M τ (List.finRange m)) (TaylorSeries.lowerBound_expTrunc hX)
-  exact TaylorSeries.truncate_eq_nil_of_lowerBound_nonneg _ hraw M hM
 
 end BandExpansion
 

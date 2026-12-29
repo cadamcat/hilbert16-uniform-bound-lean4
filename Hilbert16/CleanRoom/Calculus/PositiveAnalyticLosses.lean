@@ -1,22 +1,5 @@
 import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCoefBounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
-import Hilbert16.Retest.PrefixSupport
 /-! # Losses of the analytic output at its sources
 
 A source of an output raw is a coefficient times a member's source: it is active only where the
@@ -26,7 +9,6 @@ longest completed word, of the losses of the members' letters, plus a constant; 
 loss level of the members' letters gives one of the output's raws.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:407–452,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -51,36 +33,6 @@ theorem factorSource_value_ne (src : PacketSource E' sign j Hth) (f : ℂ → �
       logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) {z : ℂ}
     (h : (factorSource src f lam hlam c hf).value z ≠ 0) : src.value z ≠ 0 := fun h0 =>
   h (show f z * src.value z = 0 by rw [h0, mul_zero])
-
-theorem factorSource_cost (src : PacketSource E' sign j Hth) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, Hth.Ready T.path z.re → src.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) :
-    (factorSource src f lam hlam c hf).cost = src.cost := rfl
-
-theorem factorSource_mechanism (src : PacketSource E' sign j Hth) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, Hth.Ready T.path z.re → src.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) :
-    (factorSource src f lam hlam c hf).mechanism = src.mechanism := rfl
-
-theorem factorSource_precision (src : PacketSource E' sign j Hth) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, Hth.Ready T.path z.re → src.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) :
-    (factorSource src f lam hlam c hf).precision = lam * src.precision := rfl
-
-theorem factorSource_prefactor (src : PacketSource E' sign j Hth) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, Hth.Ready T.path z.re → src.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) :
-    (factorSource src f lam hlam c hf).prefactor = src.prefactor * Real.exp c := rfl
-
-theorem factorSource_costLower (src : PacketSource E' sign j Hth) (f : ℂ → ℂ) (lam : ℝ)
-    (hlam : 0 < lam) (c : ℝ)
-    (hf : ∀ z ∈ (T.geometry.room sign j).domain, Hth.Ready T.path z.re → src.value z ≠ 0 →
-      logPlusNorm (f z) ≤ (1 - lam) * src.precision * src.cost z + c) :
-    (factorSource src f lam hlam c hf).costLower = src.costLower := rfl
 
 end Sources
 
@@ -111,30 +63,6 @@ variable {Rq : PacketRequest m n k b} (T : PacketTest F n b Rq) (E : PacketEvalu
   (ready : ∀ᶠ u in atTop, window.Ready T.path u)
   (covers : ∀ sign α z, T.InWindow window z.re → T.MainDemandAt Rq sign α z →
     z ∈ outputDomain H T E members sign α)
-
-/-- The output's evaluation of a member's cutoff rule is the member's. -/
-theorem evaluation_cutoff_member_jet (e : Fin s) (c : (A.core e).Cutoff)
-    (w : List (ComplexDerivativeSlot (n + k))) (z : ℂ) :
-    ((evaluation H rm T E members window ready covers).cutoff
-        (show (core H rm).Cutoff from Sum.inr ⟨e, c⟩)).jet w z =
-      ((members e).cutoff c).jet w z := rfl
-
-theorem evaluation_cutoffDomain_member (e : Fin s) (c : (A.core e).Cutoff) :
-    (evaluation H rm T E members window ready covers).cutoffDomain
-        (show (core H rm).Cutoff from Sum.inr ⟨e, c⟩) = (members e).cutoffDomain c := rfl
-
-/-- The output's backgrounds, logarithms and background raws are the frame's. -/
-theorem evaluation_background (sign : Bool) (j l : Fin m) :
-    (evaluation H rm T E members window ready covers).background sign j l =
-      E.background sign j l := rfl
-
-theorem evaluation_backgroundRaw (l : Fin m) (sign : Bool) (α : PacketLabel m) :
-    (evaluation H rm T E members window ready covers).backgroundRaw l sign α =
-      E.backgroundRaw l sign α := rfl
-
-theorem evaluation_backgroundRawDomain (l : Fin m) (sign : Bool) (α : PacketLabel m) :
-    (evaluation H rm T E members window ready covers).backgroundRawDomain l sign α =
-      E.backgroundRawDomain l sign α := rfl
 
 end Mechanisms
 
@@ -233,9 +161,5 @@ theorem raw_loss_level (Eout : PacketEvaluation (core H rm) T)
     (add_nonneg (mul_nonneg hε' hU) hK') hcoeff hb w hw) le_rfl habs hU
 
 end Raw
-
-#print axioms memberMechanism_eq_cutoff
-#print axioms raw_loss_at
-#print axioms raw_loss_level
 
 end Hilbert16.CleanRoom.PositiveAnalytic

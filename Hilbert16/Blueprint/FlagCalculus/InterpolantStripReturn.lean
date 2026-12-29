@@ -1,15 +1,5 @@
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolation
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ImplicitRoots.InterpolationBasis
-import Hilbert16.ImplicitRoots.InterpolationDecay
-import Hilbert16.ImplicitRoots.InterpolationFunctions
 /-! # Individual return of original interpolants on their full complex strip -/
 
 noncomputable section
@@ -83,8 +73,5 @@ theorem LowerJetInterpolant.uniform_strip_room {n : ℕ} {b : Space n}
   obtain ⟨s, hs⟩ := I.uniform_strip_return hc₀ hscale ε hε
   exact ⟨s, fun z hz hfar => hball (by
     simpa only [Metric.mem_ball, dist_eq_norm] using hs z hz hfar)⟩
-
-#print axioms LowerJetInterpolant.uniform_strip_return
-#print axioms LowerJetInterpolant.uniform_strip_room
 
 end Hilbert16.Blueprint

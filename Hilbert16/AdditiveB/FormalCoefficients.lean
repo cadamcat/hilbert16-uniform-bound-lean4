@@ -1,15 +1,6 @@
-import Hilbert16.AdditiveB.FormalDefs
 import Hilbert16.AdditiveB.FormalLateral
-import Hilbert16.AdditiveB.FormalNeighbor
-import Hilbert16.AdditiveB.FormalParts
-import Hilbert16.AdditiveB.FormalSeries
 import Hilbert16.AdditiveB.Pending.ResidualActualTails
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBResidualTransformation
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveB.FormalNeighbor
 /-!
 # Formal Gevrey slow series of the residual coefficients
 

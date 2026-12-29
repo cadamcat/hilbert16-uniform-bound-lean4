@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.StartRestrictionGoal
-import Hilbert16.Blueprint.FlagGeometry
 namespace Hilbert16.Blueprint
 
 def restrictBandRoom {sign : Bool} (B : BandRoom sign) (s : ℝ)
@@ -276,7 +275,5 @@ private theorem restrictedGeometry_exists {m k : ℕ} (F : FlagSignature m k)
 theorem angular_start_restriction_proof : AngularStartRestrictionStatement := by
   intro m k F P G s hGs
   exact restrictedGeometry_exists F P G s hGs
-
-#print axioms Hilbert16.Blueprint.angular_start_restriction_proof
 
 end Hilbert16.Blueprint

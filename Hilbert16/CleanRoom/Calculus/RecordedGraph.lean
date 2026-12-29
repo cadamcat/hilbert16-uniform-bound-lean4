@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AssembledImplicitGraph
-import Hilbert16.CleanRoom.Calculus.CoherentBandAtlas
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
 import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
 import Hilbert16.CleanRoom.Calculus.PathRoots
-import Hilbert16.CleanRoom.Calculus.TerminalImplicitAtlas
 /-! # The lifted graph of the recorded sheets
 
 A tested sheet belongs to the graph when each of its values is a recorded root: near the Taylor centre of the
@@ -28,7 +8,6 @@ complex input has one recorded root for each mark, so the sheets with one mark a
 carries the real determination and names no path.
 Source: `04-calculus.tex:95–109,223–241,675–687,825–855,889–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -75,56 +54,6 @@ theorem Recorded.unique (unique : RecordsUnique P X) {sign : Bool} {band : Fin m
   rcases mark with ⟨t, _ | path⟩
   · exact unique.1 t w x x' h h'
   · exact unique.2 sign band t path w x x' h h'
-
-variable (P) in
-/-- The equations whose zeros a mark records: the central equations without a path, the band equations with one.
-Source: `04-calculus.tex:95–109,223–231,825–855,889–939`. -/
-def recordEquations (sign : Bool) (band : Fin m) (mark : PathLift Tag k) : Fin q → LiftedFunction Tag ((n + q) + k) :=
-  match mark.2 with
-  | none => fun i => (P.equation i).central
-  | some _ => fun i => (P.equation i).raw sign ⟨band.castSucc, 0⟩
-
-variable (P) in
-/-- Two recorded roots at one complex input, both in the first band or both by one path, are equal as soon as each
-is a zero of the equations of the other at its determination: the determinations may differ.
-Source: `04-calculus.tex:825–855,889–939`. -/
-def RecordsCross (X : CentreScheme F n q) : Prop :=
-  (∀ t t' w x x', FirstBandRoot X (fun i => (P.equation i).central) t w x →
-    FirstBandRoot X (fun i => (P.equation i).central) t' w x' →
-    ZeroAt (fun i => (P.equation i).central) t w x' → ZeroAt (fun i => (P.equation i).central) t' w x → x = x') ∧
-  ∀ sign (band : Fin m) t t' path w x x',
-    PathRoot X (fun i => (P.equation i).raw sign ⟨band.castSucc, 0⟩) t path sign w x →
-    PathRoot X (fun i => (P.equation i).raw sign ⟨band.castSucc, 0⟩) t' path sign w x' →
-    ZeroAt (fun i => (P.equation i).raw sign ⟨band.castSucc, 0⟩) t w x' →
-    ZeroAt (fun i => (P.equation i).raw sign ⟨band.castSucc, 0⟩) t' w x → x = x'
-
-/-- At small heights recorded roots of different determinations are identified by their zeros.
-Source: `04-calculus.tex:825–855,889–939`. -/
-theorem exists_recordsCross (n k M broad : ℕ) (orders : broad + 2 ≤ M) {power K : ℝ} (power0 : 0 ≤ power)
-    (K1 : 1 ≤ K) :
-    ∃ height : ℝ, 0 < height ∧ ∀ {Tag : Type} {m q : ℕ} {F : FlagSignature m k} {b : Space n} {u : Space q}
-      (P : OrdinaryImplicitProblem Tag F n q b u) (X : CentreScheme F n q),
-      X.order = M → X.broad = broad → X.power = power → X.height ≤ height → X.Regular K → RecordsCross P X := by
-  obtain ⟨h₁, pos₁, first⟩ := firstBandRoot_unique_cross n k M broad orders power0 K1
-  obtain ⟨h₂, pos₂, later⟩ := pathRoot_unique_cross n k M broad orders power0 K1
-  refine ⟨min h₁ h₂, lt_min pos₁ pos₂, fun P X order_ broad_ power_ height_ regular => ⟨fun t t' w x x' => ?_,
-    fun sign band t t' path w x x' => ?_⟩⟩
-  · exact first X order_ broad_ power_ (height_.trans (min_le_left _ _)) regular _ _ t t' w x x'
-  · exact later X order_ broad_ power_ (height_.trans (min_le_right _ _)) regular _ _ t t' path sign w x x'
-
-/-- Two recorded roots at one complex input with marks of one path, or both without a path, are equal as soon as
-each is a zero of the equations of the other mark. Source: `04-calculus.tex:825–855,889–939`. -/
-theorem Recorded.unique_cross (cross : RecordsCross P X) {sign : Bool} {band : Fin m} {mark mark' : PathLift Tag k}
-    (path : mark.2 = mark'.2) {w : ComplexSpace (n + k)} {x x' : ComplexSpace q}
-    (h : Recorded P X sign band mark w x) (h' : Recorded P X sign band mark' w x')
-    (zero : ZeroAt (recordEquations P sign band mark) mark.1 w x')
-    (zero' : ZeroAt (recordEquations P sign band mark') mark'.1 w x) : x = x' := by
-  rcases mark with ⟨t, _ | p⟩ <;> rcases mark' with ⟨t', _ | p'⟩
-  · exact cross.1 t t' w x x' h h' zero zero'
-  · exact absurd path (by simp)
-  · exact absurd path (by simp)
-  · obtain rfl : p = p' := Option.some.inj path
-    exact cross.2 sign band t t' p w x x' h h' zero zero'
 
 /-- A further condition on the marks, the inputs and the roots of the sheets of one sign and band.
 Source: `04-calculus.tex:95–100,223–231,998–1004`. -/
@@ -266,13 +195,5 @@ theorem recordedGraph_selected {sign : Bool} {band : Fin m} {mark : PathLift Tag
   exact ⟨{ a.sheet with contains := hy }, ⟨a.selected.lift, a.selected.first, a.selected.recorded, a.selected.kept⟩, rfl⟩
 
 end Graph
-
-#print axioms exists_recordsUnique
-#print axioms exists_recordsCross
-#print axioms Recorded.unique_cross
-#print axioms RecordedIndex.agree
-#print axioms recordedGraph
-#print axioms recordedGraph_representative
-#print axioms recordedGraph_selected
 
 end Hilbert16.CleanRoom

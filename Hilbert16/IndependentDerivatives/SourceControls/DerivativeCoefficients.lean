@@ -1,35 +1,8 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeBackstep
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTail
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.SymbolTransport
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.DerivTails
-import Hilbert16.OwningSymbols.Pending.BackgroundChildArray
-import Hilbert16.OwningSymbols.Pending.FormalDerivativeZero
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
-import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeBackstep
 /-! # Derivatives of literal background coefficients with their source controls
 
 Source: 03-separation.tex:62–76,174–204; 04-calculus.tex:141–158,356–402,403–489.
@@ -111,34 +84,6 @@ theorem derivativeCoef_backstep (l : Fin m) (a : ℝ) :
     (derivativeCoefControl C D i hi slot σ l a hsource)
     (backgroundCoef_backstep C D i hi l a)
     (fun q h => symbolBackstep_of_tail (σ q h slot) (hsource q h).choose_spec.2.2)
-
-/-- The actual derivative coefficient retains the ordinary derivative and
-every weighted later-symbol contribution on the original restricted array. -/
-theorem derivativeCoefOf_array (l : Fin m) (a : ℝ) (sign : Bool) :
-    ((derivativeCoefOf C D i hi slot σ hsource l a).tail.atlas.tree.array sign).toHahnSeries =
-      (slotDerivativeArray slot ((backgroundCoefOf C D i hi l a).tail.atlas.tree.array sign)).toHahnSeries +
-        ∑ q : Fin m, if h : nextBand i hi ≤ q then
-          (exponentWeightArray q ((backgroundCoefOf C D i hi l a).tail.atlas.tree.array sign)).toHahnSeries *
-            ((σ q h slot).atlas.tree.array sign).toHahnSeries else 0 :=
-  (derivativeTailCoreOf_spec (backgroundCoefOf C D i hi l a).tail slot
-    (fun q h => (σ q h slot).toSymbol) (backgroundCoefOf_spec C D i hi l a).2.1
-    (derivativeCoefControl C D i hi slot σ l a hsource)).1 sign
-
-/-- A vanishing background array has no derivative contribution. -/
-theorem derivativeCoefOf_of_zero (l : Fin m) (a : ℝ)
-    (hzero : (backgroundCoefOf C D i hi l a).tail.atlas.tree.array = 0) :
-    (derivativeCoefOf C D i hi slot σ hsource l a).tail.atlas.tree.array = 0 :=
-  formalDerivative_zero slot (nextBand i hi) _ _
-    (fun q h => (σ q h slot).atlas.tree.array)
-    (derivativeCoefOf_array C D i hi slot σ hsource l a) hzero
-
-/-- A child absent from both signs contributes no derivative array, including
-when the child is retained only to pad the support. -/
-theorem derivativeCoefOf_absent (l : Fin m) (a : ℝ)
-    (ha : ∀ sign, a ∉ (C.backgroundAtlas l).tree.children sign i 0) :
-    (derivativeCoefOf C D i hi slot σ hsource l a).tail.atlas.tree.array = 0 :=
-  derivativeCoefOf_of_zero C D i hi slot σ hsource l a
-    (backgroundChild_array_zero C l i hi a ha _ (backgroundCoefOf_spec C D i hi l a).2.2.1)
 
 /-- The positive factor is determined by the actual finite derivative requests
 before the controlled family. Its full bounds retain the original source

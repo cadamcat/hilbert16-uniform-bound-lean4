@@ -1,11 +1,7 @@
 import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedDomain
 import Hilbert16.TerminalAnnuli.MixedProjections
+import Hilbert16.TerminalAnnuli.MixedDomain
 /-!
 # Real analyticity of bounded fields and fast-layer profile bounds
 
@@ -85,10 +81,6 @@ theorem mixedProfiles_norm_le (R : MixedRateList) (L W : ℝ) (e : Space R.count
         mul_le_mul_of_nonneg_left hexp (norm_nonneg _)
     _ = ‖e j‖ := mul_one _
     _ ≤ ‖e‖ := norm_le_pi_norm _ _
-
-#print axioms bounded_field_real_analytic
-#print axioms norm_complexify
-#print axioms mixedProfiles_norm_le
 
 section MixedStateDomain
 
@@ -183,32 +175,6 @@ theorem mixedLinLeft_cont :
       have h := ((hlin.mul (mixedTimeFst_cont S)).neg)
       exact h.congr (fun w => by simp only [Pi.neg_apply, Pi.mul_apply, ← neg_mul]))
   exact (mixedLeftCoordFst_cont S j).mul hexp
-
-theorem mixedLinRight_cont :
-    Continuous fun w : Space
-      (1 + (1 + (S.left.count + (S.right.count + (1 + S.ordinaryDimension))))) × ℝ × ℝ =>
-        mixedLinRight S w.1 w.2.1 := by
-  rw [continuous_pi_iff]
-  intro j
-  simp only [mixedLinRight]
-  have hlin : Continuous fun w : Space
-      (1 + (1 + (S.left.count + (S.right.count + (1 + S.ordinaryDimension))))) × ℝ × ℝ =>
-        (S.right.intercept j : ℝ) *
-          mixedLength S.left.count S.right.count S.ordinaryDimension w.1 +
-        (S.right.slope j : ℝ) *
-          mixedSlope S.left.count S.right.count S.ordinaryDimension w.1 :=
-    (continuous_const.mul (mixedLengthFst_cont S)).add
-      (continuous_const.mul (mixedSlopeFst_cont S))
-  have hexp : Continuous fun w : Space
-      (1 + (1 + (S.left.count + (S.right.count + (1 + S.ordinaryDimension))))) × ℝ × ℝ =>
-        Real.exp (-((S.right.intercept j : ℝ) *
-          mixedLength S.left.count S.right.count S.ordinaryDimension w.1 +
-        (S.right.slope j : ℝ) *
-          mixedSlope S.left.count S.right.count S.ordinaryDimension w.1) * w.2.1) :=
-    Real.continuous_exp.comp (by
-      have h := ((hlin.mul (mixedTimeFst_cont S)).neg)
-      exact h.congr (fun w => by simp only [Pi.neg_apply, Pi.mul_apply, ← neg_mul]))
-  exact (mixedRightCoordFst_cont S j).mul hexp
 
 /-- Right linear profiles at mirrored time are jointly continuous. -/
 theorem mixedLinRightOneMinus_cont :
@@ -607,9 +573,5 @@ theorem mixedField_analytic (hampS : amp < S.profileRadius)
   exact hLatL.mul hRV
 
 end MixedStateDomain
-
-#print axioms mixedStateDomain_open
-#print axioms mixedProfiles_mem
-#print axioms mixedField_analytic
 
 end Hilbert16.TerminalAnnuli

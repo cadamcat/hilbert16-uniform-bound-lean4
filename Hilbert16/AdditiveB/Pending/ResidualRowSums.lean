@@ -1,13 +1,6 @@
-import Hilbert16.AdditiveB.MajorantDefs
 import Hilbert16.AdditiveB.Pending.MajorantEvalClosed
 import Hilbert16.AdditiveB.Pending.MajorantEvalSum
 import Hilbert16.AdditiveB.Pending.MajorantMonotone
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Fixed-left sums of the recursive majorant converge on one fast radius -/
 
 noncomputable section
@@ -383,27 +376,6 @@ private lemma eval_realFastPolynomial_eq {n : ℕ} (N : ℕ) (c : (Fin n → ℕ
   rw [Finsupp.prod_fintype _ _ (fun i => pow_zero (w i))]
   rfl
 
-private lemma pure_weights_nonneg (S : AdditiveBSpec) (y : ℝ) (hy : 0 ≤ y)
-    (j : Fin (S.left.count + S.right.count)) :
-    0 ≤ Fin.append (0 : Fin S.left.count → ℝ) (fun _ => y) j := by
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) j
-  · rw [Fin.append_left]
-    exact le_rfl
-  · rw [Fin.append_right]
-    exact hy
-
-private lemma pure_weights_cauchy_le (S : AdditiveBSpec) (y : ℝ)
-    (hyc : 2 * residualCauchyConstant S * y ≤ S.profileRadius)
-    (j : Fin (S.left.count + S.right.count)) :
-    2 * residualCauchyConstant S * Fin.append (0 : Fin S.left.count → ℝ) (fun _ => y) j ≤ S.profileRadius := by
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) j
-  · rw [Fin.append_left]
-    dsimp
-    rw [mul_zero]
-    exact S.profileRadius_positive.le
-  · rw [Fin.append_right]
-    exact hyc
-
 private lemma cauchy_constant_pos (S : AdditiveBSpec) :
     0 < residualCauchyConstant S := by
   dsimp [residualCauchyConstant]
@@ -487,26 +459,6 @@ private lemma prod_one_sub_pure_weights (S : AdditiveBSpec) (y : ℝ) :
     simp_rw [this]
     rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   rw [hleft, one_mul, hright]
-
-private lemma pure_weights_prod_eq_zero (S : AdditiveBSpec) (y : ℝ) (μ : AdditiveFastIndex S)
-    (hμ : residualLeftPart μ ≠ 0) :
-    ∏ i : Fin (S.left.count + S.right.count),
-      (Fin.append (0 : Fin S.left.count → ℝ) (fun _ => y) i) ^ μ i = 0 := by
-  rw [Fin.prod_univ_add]
-  have : ∃ i : Fin S.left.count, μ (Fin.castAdd S.right.count i) ≠ 0 := by
-    by_contra hzero
-    push Not at hzero
-    apply hμ
-    ext i
-    exact hzero i
-  rcases this with ⟨i, hi⟩
-  have hzero_i : (Fin.append (0 : Fin S.left.count → ℝ) (fun _ => y) (Fin.castAdd S.right.count i)) ^ μ (Fin.castAdd S.right.count i) = 0 := by
-    rw [Fin.append_left]
-    exact zero_pow hi
-  have hleft : ∏ i' : Fin S.left.count,
-      (Fin.append (0 : Fin S.left.count → ℝ) (fun _ => y) (Fin.castAdd S.right.count i')) ^ μ (Fin.castAdd S.right.count i') = 0 :=
-    Finset.prod_eq_zero (Finset.mem_univ i) hzero_i
-  rw [hleft, zero_mul]
 
 private lemma pure_weights_prod_eq_pow_sum (S : AdditiveBSpec) (y : ℝ) (n : Fin S.right.count → ℕ) :
     ∏ i : Fin (S.left.count + S.right.count),

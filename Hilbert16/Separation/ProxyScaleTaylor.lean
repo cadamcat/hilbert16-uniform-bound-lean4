@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.DerivativeBudget
-import Hilbert16.Separation.ProxyIdentities
 import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.RealAnchors
-import Hilbert16.Separation.RemainderOscillation
 /-!
 The selected interpolation transfers raw quadratic Taylor estimates to
 actual retained proxies, including all collar endpoints. The first and
@@ -221,9 +209,3 @@ theorem exists_proxy_dependent_quadratic_taylor_threshold (B : CoupledProxyFamil
         hz (hscaleReady i z.re hready) hmargin hheight)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_rawRate_sub_le_of_band_bounds
-#print axioms Hilbert16.Separation.norm_proxy_scale_sub_le_of_band_bounds
-#print axioms Hilbert16.Separation.exists_proxy_scale_quadratic_taylor_threshold
-#print axioms Hilbert16.Separation.norm_proxy_dependent_weighted_linearization_le
-#print axioms Hilbert16.Separation.exists_proxy_dependent_quadratic_taylor_threshold

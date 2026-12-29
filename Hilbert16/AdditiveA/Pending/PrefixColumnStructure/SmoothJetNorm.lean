@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 /-! # Independent jets and iterated real derivatives -/
 
 noncomputable section

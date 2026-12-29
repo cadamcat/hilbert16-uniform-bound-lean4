@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Terminal.LetterSystems
-import Hilbert16.Graphs.FiniteJetGraphs
-import Hilbert16.Preparation.Statements
 
 /-!
 # `AnnulusForm.Regular`

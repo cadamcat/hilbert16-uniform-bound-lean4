@@ -1,47 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.BandRootFactors
-import Hilbert16.IndependentDerivatives.SourceControls.BandSourceFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ConstTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficientSeries
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
 import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.FiniteSumCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledProductTransport
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledSumTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.BandFactorMinimum
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.ZeroTailTransport
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Band
-import Hilbert16.OwningSymbols.BandTailItems
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailAlgebraItems
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeCoefficientSeries
+import Hilbert16.IndependentDerivatives.SourceControls.BandSourceFactors
+import Hilbert16.IndependentDerivatives.SourceControls.DerivativeTailItems
 /-! # Source factors fixed before the angular ceiling -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.IndependentDerivatives
 
@@ -198,11 +159,5 @@ theorem derivativeSeriesOf_factorsBeforeCeiling (C : PacketCore Tag F n b) (D : 
       exact ⟨TB, bound⟩
   · rw [if_neg inSupport]
     exact .of_constant one_pos (zeroTail_factorTransport C D _ _)
-
-#print axioms TailFactorsBeforeCeiling.sum
-#print axioms TailFactorsBeforeCeiling.mul
-#print axioms TailFactorsBeforeCeiling.band
-#print axioms derivativeSourceMinimum_beforeCeiling
-#print axioms derivativeSeriesOf_factorsBeforeCeiling
 
 end Hilbert16.IndependentDerivatives

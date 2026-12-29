@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Complex.Schwarz
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Schwarz bound for layer fields
 
@@ -110,7 +106,5 @@ theorem layerSchwarz_bound (S : LayerSpec) (t : ℝ)
   have hReq : S.field.bound / R = (2 * S.field.bound / S.profileRadius) * s := by
     rw [hR]; field_simp
   exact hre.trans (hReq ▸ hSch)
-
-#print axioms layerSchwarz_bound
 
 end Hilbert16.TerminalAnnuli

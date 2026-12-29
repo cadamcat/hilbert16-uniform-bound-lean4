@@ -1,10 +1,4 @@
 import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ComplexExtension.StrongUnit
 /-! # Identity of ordinary coefficient representatives -/
 
 noncomputable section

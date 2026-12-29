@@ -1,20 +1,13 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Complex neighbourhoods with a prescribed real part
 
 The points whose real part lies in an open real room form a neighbourhood of every point of the room. The real input
 over a strip test with values in such a neighbourhood, on a ray of free inputs of a chart, lies in the real room of the
 chart. Source: `02-flags.tex:33–71`; `04-calculus.tex:36–57,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -51,8 +44,5 @@ theorem freePathInput_mem {near : Set (ComplexSpace n)} (N : RealNeighbourhood C
   refine (C.real_domain_product _).mpr ⟨?_, ?_⟩
   · simpa only [freePathInput, Fin.append_left] using N.real _ hit
   · simpa only [freePathInput, Fin.append_right] using ray t past
-
-#print axioms realPart_neighbourhood
-#print axioms freePathInput_mem
 
 end Hilbert16.CleanRoom

@@ -1,9 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
 import Hilbert16.PackageProofs.SourceRatios.DerivativeBudgets
-import Hilbert16.PackageProofs.SourceRatios.RealRateIdentities
 import Hilbert16.PackageProofs.SourceRatios.TriangularBounds
 /-!
 # Linear remainders through triangular logarithms

@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.JointLawReplaceFlagColumn
 import Hilbert16.CleanRoom.Tools.JointLawRetunedFreeRules
 /-! # A common tuning column for the same free path -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -72,13 +67,6 @@ theorem FollowsFreeRules.retune (rules : FollowsFreeRules P) (a : ℝ) (after : 
   obtain ⟨A', B', selected⟩ := exists_retunedRules rule a after
   exact ⟨A', q, B', tuning, selected⟩
 
-/-- An earlier or later tuning anchor keeps the tunings. Source: `02-flags.tex:305–336,793–835`. -/
-theorem TunedFreeRules.retune (rules : TunedFreeRules P) (a : ℝ) (after : P.start < a) :
-    TunedFreeRules (P.retune a after) := by
-  obtain ⟨A, q, B, tuning, rule, small⟩ := rules
-  obtain ⟨A', B', selected⟩ := exists_retunedRules rule a after
-  exact ⟨A', q, B', tuning, selected, small⟩
-
 /-- An earlier or later tuning anchor keeps the explicit rules down to the same cut: the column of the tunings moves with
 the anchor and stays where it was, and the marks stay on the free nodes. Source: `02-flags.tex:286–336,793–835`. -/
 theorem ExplicitRulesTo.retune {cut : ℝ} (rules : ExplicitRulesTo P cut) (a : ℝ) (after : P.start < a) :
@@ -96,10 +84,5 @@ theorem ExplicitRulesTo.retune {cut : ℝ} (rules : ExplicitRulesTo P cut) (a : 
     exact low l u later forward
   · change a - (B + a - P.anchor) ≤ cut
     linarith
-
-#print axioms exists_retunedRules_shift
-#print axioms FollowsFreeRules.retune
-#print axioms TunedFreeRules.retune
-#print axioms ExplicitRulesTo.retune
 
 end Hilbert16.Blueprint

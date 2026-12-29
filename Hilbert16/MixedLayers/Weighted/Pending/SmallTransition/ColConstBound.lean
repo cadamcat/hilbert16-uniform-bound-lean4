@@ -1,6 +1,5 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ColDefs
 import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.TailDefs
+import Hilbert16.MixedLayers.Weighted.Pending.SmallTransition.ColDefs
 /-!
 # The tail constant of one tree as an exponential of the logarithmic loss
 -/

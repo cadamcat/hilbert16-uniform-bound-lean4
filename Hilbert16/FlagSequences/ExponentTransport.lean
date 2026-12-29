@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.Extensions
 /-!
 # Zero extension of large-scale exponents
@@ -66,11 +63,5 @@ theorem extension_coefficient_sum {m k n : ℕ} {F : FlagSignature m k}
       ∑ i, c i * A.sequence.scale (D.subsequence q) i := by
   rw [extendScaleCoefficient_sum]
   simp only [D.old_scale]
-
-#print axioms extendScaleCoefficient_old
-#print axioms extendScaleCoefficient_new
-#print axioms extendScaleCoefficient_before
-#print axioms extendScaleCoefficient_sum
-#print axioms extension_coefficient_sum
 
 end Hilbert16.FlagSequences

@@ -1,27 +1,14 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialContinuousSetupContours
-import Hilbert16.ChartRoomContinuation.InitialGeometryAtCut
-import Hilbert16.ChartRoomContinuation.InitialNormalizedContourRoot
-import Hilbert16.ChartRoomContinuation.InitialRoomAtCut
-import Hilbert16.CleanRoom.Calculus.PreparedContourNativeCompatibility
-import Hilbert16.CleanRoom.Calculus.PreparedContourRegime
 import Hilbert16.CleanRoom.Calculus.PreparedNativeContour
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
-import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
-import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Rooms
+import Hilbert16.ChartRoomContinuation.InitialGeometryAtCut
+import Hilbert16.ChartRoomContinuation.InitialRoomAtCut
 /-! # Contours from the very start of the estimates
 
 The good contour and the side contour of regular path estimates extend continuously to the start of the ray, when
 the determination is given on the starting column. The angular rooms can therefore begin at the start itself.
 Source: `02-flags.tex:581–697,793–835`; `03-separation.tex:114–147`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -124,7 +111,5 @@ theorem nativeContour_at_cut (m : ℕ) {C weight minimum sidePower : ℝ}
     ring
   · change max 8 6 = 8
     rfl
-
-#print axioms nativeContour_at_cut
 
 end Hilbert16.CleanRoom

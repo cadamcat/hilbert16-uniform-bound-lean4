@@ -1,10 +1,6 @@
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ScalarSubdivision.AnalyticFieldProfiles
 import Hilbert16.ScalarSubdivision.ResonanceMargins
 /-! # State derivative of a linear annulus
@@ -214,14 +210,5 @@ theorem linearAnnulus_small_amplitude {P : ScalarIdentityPiece A} {ε δ : ℝ}
       annulusLogCorrection N p τ z - 1| ≤ 1 / 2 := by
     exact (hnear.trans_le hε).le
   exact annulusAmplitude_le_four hunit hderiv
-
-#print axioms clm_eq_sum_partial
-#print axioms profileCoordinate_hasDerivAt
-#print axioms profile_hasDerivAt
-#print axioms annulusArgument_differentiableAt
-#print axioms annulusFactor_hasFDerivAt
-#print axioms linearAnnulus_formula_hasDerivAt
-#print axioms annulusLogCorrection_near_one
-#print axioms linearAnnulus_small_amplitude
 
 end Hilbert16.ResonantRedo

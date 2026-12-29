@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.TerminalAnnuli.L2Rates
 import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.L3Inverse
 import Hilbert16.TerminalAnnuli.L3LayerFit
 import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.ZeroBase
 /-!
 # Frame-uniform straightening cells
 
@@ -104,9 +101,5 @@ theorem frameEps0_pos (F : TerminalAnalyticFrame) : 0 < frameEps0 F := by
   have hD : (0 : ℝ) < frameDen F := by exact_mod_cast frameDen_pos F
   have := frameBetaMax_pos F
   positivity
-
-#print axioms exists_int_over
-#print axioms frameStraightEps_pos
-#print axioms frameEps0_pos
 
 end Hilbert16.TerminalAnnuli

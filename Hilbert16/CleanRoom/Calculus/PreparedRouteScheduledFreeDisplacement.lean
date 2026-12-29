@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoom
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdjustment
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestAdmittedCorrection
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestCorrectionLift
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFreeComponent
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Admission of the lifted changes of inserted free inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -95,8 +80,5 @@ theorem correctionRoom_of_free_rooms (same : p.SameStage sub compare)
   refine room _ ((p.free_displacement_le _ _).trans_lt (mem_ball_zero_iff.mp near)) ?_
   intro i
   exact add_eq_left.mpr (p.liftCorrection_fixedOriginal _ (fixed _) i)
-
-#print axioms connected_free_slice
-#print axioms correctionRoom_of_free_rooms
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

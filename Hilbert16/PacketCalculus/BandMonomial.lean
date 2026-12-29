@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedEvaluation
 import Hilbert16.PacketCalculus.MonomialFormula
+import Hilbert16.PacketCalculus.LiftedEvaluation
 import Hilbert16.PacketCalculus.TailScaleIndependence
 /-!
 # Actual band monomials and independent evaluations
@@ -36,9 +29,6 @@ def bandMonomial (C : PacketCore Tag F n b) (sign : Bool) (band : Fin m)
   value := fun R => R.monomialValue γ
   smooth := fun R => R.monomial_smooth γ
   overlap := fun R S h => R.monomial_overlap S h γ
-
-theorem bandMonomial_first (C : PacketCore Tag F n b) (γ : Space m) :
-    bandMonomial C true C.firstBand γ = currentMonomial C γ := rfl
 
 /-- Vanishing earlier exponents give the exact discarded-coordinate
 independence required of an actual raw prefix. -/
@@ -92,11 +82,6 @@ def bandMonomialEvaluation (E : PacketEvaluation C T) (sign : Bool) (band : Fin 
   evaluationOfLocalCoverage _ _ _ (E.lift sign band)
     (bandMonomial_local_coverage E sign band γ)
 
-/-- The retained lift is the original band's lift. -/
-theorem bandMonomialEvaluation_lift (E : PacketEvaluation C T) (sign : Bool)
-    (band : Fin m) (γ : Space m) :
-    (bandMonomialEvaluation E sign band γ).lift = E.lift sign band := rfl
-
 /-- The complete independent local formula clause for a band monomial at
 arbitrary sign and band, ready for its packet atlas.
 Source: 04-calculus.tex:95–109,315–354. -/
@@ -126,10 +111,3 @@ theorem bandMonomial_local_formula (C : PacketCore Tag F n b) (sign : Bool)
     exact (r.monomial_formula γ y).symm
 
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.bandMonomial
-#print axioms Hilbert16.PacketCalculus.bandMonomial_independent
-#print axioms Hilbert16.PacketCalculus.bandMonomial_local_coverage
-#print axioms Hilbert16.PacketCalculus.bandMonomialEvaluation
-#print axioms Hilbert16.PacketCalculus.bandMonomialEvaluation_lift
-#print axioms Hilbert16.PacketCalculus.bandMonomial_local_formula

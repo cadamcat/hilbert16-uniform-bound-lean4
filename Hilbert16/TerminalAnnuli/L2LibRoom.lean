@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.RetestCoordinates
 import Hilbert16.TerminalAnnuli.MixedAdmitted
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
 /-!
 # Library rooms with prescribed radii below the library caps
 
@@ -37,7 +35,5 @@ theorem library_room_exists (S : MixedSpec) (hdamp : S.damped = false)
   · rw [hin]; exact min_le_left _ _
   · rw [hpslack]; exact min_le_left _ _
   · exact hlib M hamp (hin.symm ▸ min_le_right _ _) (hpslack.symm ▸ min_le_right _ _)
-
-#print axioms library_room_exists
 
 end Hilbert16.TerminalAnnuli

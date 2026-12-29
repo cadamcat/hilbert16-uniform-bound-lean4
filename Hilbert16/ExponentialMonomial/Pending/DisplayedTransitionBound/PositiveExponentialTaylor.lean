@@ -1,19 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.FringeRooms
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveExponentUniform
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveRoomExponent
 import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderOrder
-import Hilbert16.ExponentialMonomial.Pending.MixedExponentialRemainderWord
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.ExponentialTranslation
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveExponentUniform
 /-! # A uniform Taylor order for the actual positive exponential -/
 
 noncomputable section

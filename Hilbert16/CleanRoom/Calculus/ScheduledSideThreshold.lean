@@ -1,24 +1,11 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ScheduledSideCharge
 import Hilbert16.CleanRoom.Calculus.ScheduledSideCost
-import Hilbert16.CleanRoom.Calculus.ScheduledSideDomain
-import Hilbert16.CleanRoom.Calculus.ScheduledSideGeometry
 import Hilbert16.CleanRoom.Calculus.ScheduledSideNumerics
-import Hilbert16.CleanRoom.Calculus.ScheduledWedgeFunctions
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The whole divisor is negligible on the good collar
 
 The common angle parameters and the family bounds enter the
 threshold. There is no change to the contours or to the delay.
 Source: `02-flags.tex:305–322,581–634`, `03-separation.tex:379–433,799–899,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -88,7 +75,5 @@ theorem sideThreshold (A : ControlledPacketTests F b R ι) (angular : A.InAngula
   unfold K at final
   linarith only [mul_le_mul_of_nonneg_left sum price, mul_le_mul_of_nonneg_left left price,
     mul_le_mul_of_nonneg_left paid price, mul_le_mul_of_nonneg_left unit price, final, unit]
-
-#print axioms sideThreshold
 
 end Hilbert16.CleanRoom.Route

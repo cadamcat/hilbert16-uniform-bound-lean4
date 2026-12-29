@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ScheduledMemberEntry
 import Hilbert16.CleanRoom.Calculus.ScheduledMemberReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedListConstants
-import Hilbert16.CleanRoom.Calculus.SolvedMemberChoices
-import Hilbert16.CleanRoom.Calculus.SolvedMemberPays
 /-! # The finite base of the implicit solution at zero prefixes
 
 The base contains the demands of every signed zero label. All of
@@ -28,7 +9,6 @@ a use entering through an explicitly listed prefix.
 Source: `03-separation.tex:132–147,191–205`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -99,9 +79,6 @@ theorem entryPayment (keeps : SymbolKeepsEntry (contextSymbols S)) (pos : 0 < r)
     (M.entryKept equations ctx).AtEntry x (withZeroLabels W) Q r :=
   (M.reservedEntry equations ctx keeps pos
     (MemberKept.ReservedAt.zeros (K := M.reservedKept equations ctx) paid)).withZeros
-
-#print axioms entryHolds
-#print axioms entryPayment
 
 end MemberSetting
 

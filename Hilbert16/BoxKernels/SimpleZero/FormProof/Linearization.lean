@@ -1,7 +1,4 @@
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleZero.Form
 /-!
 # Uniform linearization near a simple zero (zero time exponent)

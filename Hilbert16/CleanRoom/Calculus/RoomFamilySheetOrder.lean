@@ -1,34 +1,16 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
-import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
 import Hilbert16.CleanRoom.Calculus.SheetClauses
-import Hilbert16.CleanRoom.Calculus.SheetReads
-import Hilbert16.CleanRoom.Calculus.SheetRules
-import Hilbert16.CleanRoom.Calculus.SheetSeams
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.TubeRootWith
-import Hilbert16.ExponentialMonomial.SeriesTail
+import Hilbert16.CleanRoom.Calculus.RoomFamilySheets
 /-! # Restricting the read of recorded sheets
 
 One root construction serves lower derivative orders, a smaller
 ordinary room and terminal ball, and points with a later lead.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:42–77,795–869,927–1004`.
 -/
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -61,7 +43,5 @@ theorem RoomFamilySheets.restrictRead
     exact ⟨fun h next kept word short => join h next kept word (short.trans orders),
       ⟨fun h v smooth zero close word short =>
         terminal.1 h v smooth zero (ball_subset_ball radius close) word (short.trans orders), terminal.2⟩⟩
-
-#print axioms RoomFamilySheets.restrictRead
 
 end Hilbert16.CleanRoom

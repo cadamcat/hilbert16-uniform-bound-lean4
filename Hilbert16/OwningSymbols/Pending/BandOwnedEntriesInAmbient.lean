@@ -1,28 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.Band
 import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandParentEntries
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
 /-! # Entering prefixes of a band demand in its earlier ambient request
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -89,33 +72,5 @@ theorem bandDemand_keepsOwnedEntryPrefixesAt_in_ambient (BA : BandAtlas BD) (RE 
         have part := joinReqs_refines_part (tailRequested i π R) _ included
         exact parent.childKeepsEntryIn hL kept.2 old joined atEntry.symm
           (fun l asked atLeaf => covered.labels j ambientJoin l (part.1 asked) (Or.inr atLeaf))
-
-/-- Apply the prefix preservation at each retained join of the earlier
-ambient request. -/
-theorem bandDemand_keepsOwnedEntryPrefixes_in_ambient (BA : BandAtlas BD) (RE : BandRootEstimates BA)
-    (parent : BandParentEntries RE) {L R P : PacketRequest m n k b}
-    (hL : PrefixTailRequest i π L) (hR : PrefixTailRequest i π R)
-    (old : (bandDemand BA RE L hL).Refines P) (joins : P.retainedJoins ⊆ L.retainedJoins)
-    (kept : WordsItemsKept L R) (main : HeldMainEntryPrefixes L R) (input : HeldOwnedEntryPrefixes L R)
-    (rootPrefixes : ∀ j ∈ L.retainedJoins, OwnedEntryPrefixesAt j (RE.demand L hL) (RE.demand R hR))
-    (childPrefixes : ∀ a ∈ bandChildKeys i L, a ∈ bandChildKeys i R →
-      ∀ j ∈ P.retainedJoins, i ≤ j →
-        OwnedEntryPrefixesAt j (childReq i π a L) (childReq i π a R) →
-          OwnedEntryPrefixesAt j P (childDemand BD a R))
-    (covered : HeldItemsCovered P (bandDemand BA RE R hR)) :
-    HeldOwnedEntryPrefixes P (bandDemand BA RE R hR) := by
-  intro j ambientJoin
-  have joined := joins ambientJoin
-  have atJoin : HeldMainEntryPrefixesAt j L R := by
-    intro a chosen
-    have same := Finset.mem_singleton.mp chosen
-    subst a
-    exact main j joined
-  exact bandDemand_keepsOwnedEntryPrefixesAt_in_ambient BA RE parent hL hR old kept joined ambientJoin
-    atJoin (input j joined) (rootPrefixes j joined)
-    (fun a selected active => childPrefixes a selected active j ambientJoin) covered
-
-#print axioms bandDemand_keepsOwnedEntryPrefixesAt_in_ambient
-#print axioms bandDemand_keepsOwnedEntryPrefixes_in_ambient
 
 end Hilbert16.OwningSymbols

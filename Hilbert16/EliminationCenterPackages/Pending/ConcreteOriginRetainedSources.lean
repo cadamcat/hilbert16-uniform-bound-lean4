@@ -1,48 +1,6 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCenterPackages.Pending.IdentifiedRetainedChartResponses
-import Hilbert16.EliminationCenterPackages.Pending.NativeCohortRetainedSources
 import Hilbert16.EliminationCenterPackages.Pending.RetainedChartPacketSources
-import Hilbert16.EliminationCenterPackages.Pending.RetainedChartSourceResponses
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Pending.RawDomainRetag
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.RawDomainRetag
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
 import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 /-! # Retained responses from concrete dispersal origins
 
@@ -54,7 +12,6 @@ Source: 03-separation.tex:91–112; 04-calculus.tex:95–122;
 08-mixed.tex:438–478,1138–1190,1380–1423.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -122,18 +79,5 @@ theorem ConcreteChartDispersalOrigin.retainedPacketProduction
     (origin : ConcreteChartDispersalOrigin X) (shrink : X.toFlagRawJet.ChartShrink E') :
     ChartDispersal.RetainedChartPacketProduction X shrink :=
   X.exists_chartFramePacket_with_retainedSource shrink origin.retainedResponses origin.raw_retag
-
-/-- The original concrete library source fixes its native origin first.
-That origin supplies retained packets for all allowed chart shrinks,
-without an additional response or retagging premise.
-Source: 04-calculus.tex:95–122; 11-counting.tex:838–871. -/
-theorem ChartFramedWithConcretePlanSource.retainedNativePackets
-    (source : ChartFramedWithConcretePlanSource A word array) :
-    ∃ (E₀ : FlagChartExtension D) (X₀ : ChartDispersal A word array E₀),
-      ConcreteChartDispersalOrigin X₀ ∧ ChartFramedWithCohortPlanTrace X₀ ∧
-        ∀ (E' : FlagChartExtension D) (shrink : X₀.toFlagRawJet.ChartShrink E'),
-          ChartDispersal.RetainedChartPacketProduction X₀ shrink := by
-  obtain ⟨E₀, X₀, origin, trace⟩ := source
-  exact ⟨E₀, X₀, origin, trace, fun _ shrink => origin.retainedPacketProduction shrink⟩
 
 end Hilbert16.RawPackets

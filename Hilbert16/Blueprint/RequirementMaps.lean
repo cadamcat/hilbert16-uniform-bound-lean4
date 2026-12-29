@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Pending.RequirementFlatten
 import Hilbert16.Blueprint.Pending.RequirementMapComp
 import Hilbert16.Blueprint.Pending.RequirementMapLeftInverse
 import Hilbert16.Blueprint.Pending.RequirementMapMono

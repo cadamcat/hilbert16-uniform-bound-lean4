@@ -1,23 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
 import Hilbert16.ExponentialMonomial.Pending.DisplayedUseOrigins
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # New item domains of a displayed preparation
 
 Source: 03-separation.tex:91–98,132–147,1146–1162; 04-calculus.tex:46–77,315–354.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.ExponentialMonomial
@@ -140,8 +128,5 @@ theorem displayedSource_generatedItemDomains
   · exact displayedNewItem_of_sourceLabel F C γ scaleCoeff scaleRep hx hxnew domain
   · exact displayedSourceUse_factorDomain_newItemDomain F C γ scaleCoeff scaleRep hu hunew
       (List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ domain)))
-
-#print axioms displayedMainUse_newItemDomain
-#print axioms displayedSource_generatedItemDomains
 
 end Hilbert16.ExponentialMonomial

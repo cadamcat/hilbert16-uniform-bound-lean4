@@ -1,8 +1,5 @@
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralDomainConnected
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralDomainMono
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The lateral logarithms of two inner moduli -/
 
 noncomputable section

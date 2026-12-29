@@ -1,22 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.PatchedDetermination
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ProvisionalBands
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedFirstBand
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.FlagContours.Slice
 /-! # The horizontal phase of the solved determinations on a band region
 
 A bound of the horizontal phase of the solved determinations at the far upward points of the usable bands of a test
@@ -25,7 +7,6 @@ first band of the other sign above it, with the same marks and so the same solve
 the real ray the phase is the limit of the phase at the points above.
 Source: `02-flags.tex:352–364,401–407,581–634`; `03-separation.tex:276–277`; `04-calculus.tex:905–922`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -125,8 +106,6 @@ theorem horizontal_on_region {Q : PacketRequest m n k b} (T : PacketTest F n b Q
     rw [re] at h
     exact h.trans mono₁
   · exact (h₁ z late (posUsable sign j z hz pos) pos (lt_of_le_of_lt (le_max_left _ _) far)).trans mono₁
-
-#print axioms SheetGraph.horizontal_on_region
 
 end SheetGraph
 

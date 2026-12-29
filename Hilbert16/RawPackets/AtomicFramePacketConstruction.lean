@@ -1,55 +1,17 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Base
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.ChartFrameSource
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
+import Hilbert16.RawPackets.Pending.FieldPropertyTransport
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
 import Hilbert16.FramePolynomial.RetainedCohortOperand
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
-import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
 import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
 import Hilbert16.RawPackets.AtomicConcreteCohortPacketPreparationDomains
-import Hilbert16.RawPackets.AtomicConcreteCohortSourcePreparationDomains
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanFixedRooms
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.JointFramePlanRoomProvenance
-import Hilbert16.RawPackets.Pending.FieldPropertyTransport
-import Hilbert16.RawPackets.PrimitiveChartSource
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FiniteProvenance
 /-! # Retained construction of one concrete atomic packet frame
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:95–158,245–354,623–652;
 11-counting.tex:838–879.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.LocalElimination Hilbert16.Blueprint.Elimination
@@ -144,36 +106,6 @@ def AtomicFramePacketConstruction (H : AtomicFrameChart A)
     (D : TerminalFrameAtomicPacketData A) : Prop :=
   ∃ X : AtomicFrameContext H, AtomicFramePacketConstructionAt H D X
 
-/-- Keep the original construction as a certificate on the same selected
-packet datum. The original chart inputs supply every part of it internally.
-Source: 03-separation.tex:91–112; 04-calculus.tex:95–158,245–354,623–652;
-11-counting.tex:838–879. -/
-theorem atomicFramePackets_with_construction_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
-      PrimitiveLibraryConcretePlanSources (T.call j).primitive.library)
-    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
-    ∃ D : TerminalFrameAtomicPacketData A, AtomicFramePacketConstruction H D := by
-  obtain ⟨X, hown, hcut, hrebase, hXsource, P, sources, hrooms, hjoint, Y, source,
-      hXrecipe, hYrecipe, hretain, hmaps, hcoverage, hselected, hrecipes,
-      M, hdata0, hdata, l, prepare, refines, L, hcover, hliteral, hprepare,
-      hrecipe, hcontext, hgrowth, hcontextGrowth,
-      D, hscale, hfree, hord, hsig, hpoint, hcoords, htag, hctx, hatoms,
-      hbaseIndex, hbase, hprep, href, hlibIndex, hlibPacket, hlib, hsrc, hdomainsD,
-      hprepareD, hcontextD⟩ :=
-    atomicFramePackets_with_literalLibrary_and_preparationDomains_exists H sourceLibraries hlarge
-  exact ⟨D, X, hown, hcut, hrebase, hXsource, P, sources, hrooms, hjoint, Y, source,
-    hXrecipe, hYrecipe, hretain, hmaps, hcoverage, hselected, hrecipes,
-    M, hdata0, hdata, l, prepare, refines, L, hcover, hliteral, hprepare,
-    hrecipe, hcontext, hgrowth, hcontextGrowth,
-    hscale, hfree, hord, hsig, hpoint, hcoords, htag, hctx, hatoms,
-    hbaseIndex, hbase, hprep, href, hlibIndex, hlibPacket, hlib, hsrc, hdomainsD,
-    hprepareD, hcontextD⟩
-
-
 /-- Construct the atomic packets on the same forward chart that supplies
 the registered state and growth witnesses.
 Source: 03-separation.tex:91–112,1211–1287; 11-counting.tex:864–871. -/
@@ -214,25 +146,5 @@ theorem atomicFramePackets_with_registeredForward_construction_exists
     hscale, hfree, hord, hsig, hpoint, hcoords, htag, hctx, hatoms,
     hbaseIndex, hbase, hprep, href, hlibIndex, hlibPacket, hlib, hsrc, hdomainsD,
     hprepareD, hcontextD⟩
-
-theorem atomicFramePackets_with_forward_construction_exists
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (parentRoom : H.roomFree = H.coordinates.freeDomain)
-    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
-    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
-      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
-    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
-    ∃ D : TerminalFrameAtomicPacketData A,
-      RootForwardFreeRoom D.context.core ∧ AtomicFramePacketConstruction H D := by
-  obtain ⟨D, forward, X, _, construction⟩ :=
-    atomicFramePackets_with_registeredForward_construction_exists H parentRoom parentForward
-      sourceLibraries hlarge
-  exact ⟨D, forward, X, construction⟩
-
-#print axioms atomicFramePackets_with_registeredForward_construction_exists
-#print axioms atomicFramePackets_with_forward_construction_exists
 
 end Hilbert16.RawPackets

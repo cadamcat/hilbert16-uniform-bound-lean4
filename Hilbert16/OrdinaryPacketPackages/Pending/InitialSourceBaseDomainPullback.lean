@@ -1,19 +1,7 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
-import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-set_option autoImplicit false
+import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
 noncomputable section
 namespace Hilbert16.OrdinaryPacketPackages
 open Set Hilbert16.Blueprint
@@ -238,7 +226,5 @@ theorem initialSourcePlan_pullbackBaseDomains_exists
         exact List.mem_append_left _ (key.symm ▸ hUx)
       exact List.mem_append_right _ (List.mem_append_right _ (List.mem_flatMap.mpr ⟨y, hy, hU⟩))
   · exact newUse_charges_basePayload C Y X huse hlabel htrans hyL hyK (List.mem_append_right _ hUy)
-
-#print axioms initialSourcePlan_pullbackBaseDomains_exists
 
 end Hilbert16.OrdinaryPacketPackages

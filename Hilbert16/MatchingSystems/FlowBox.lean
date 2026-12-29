@@ -2,16 +2,9 @@ import Mathlib.Analysis.Calculus.Implicit
 import Mathlib.Algebra.Order.ToIntervalMod
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
 import Hilbert16.Flows.AnalyticImplicit
 import Hilbert16.Flows.Basic
 import Hilbert16.MatchingSystems.Hyperbolicity
-import Hilbert16.MatchingSystems.LinkVariation
-import Hilbert16.Rotation.Basic
-import Hilbert16.Rotation.Multiplier
-import Hilbert16.Rotation.ParameterFlow
-import Hilbert16.Rotation.PolynomialVariation
-import Hilbert16.Rotation.StateVariation
 /-!
 # Local analytic equations of a simple periodic trajectory
 

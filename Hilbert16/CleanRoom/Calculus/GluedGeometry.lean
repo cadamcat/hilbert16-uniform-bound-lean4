@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Geometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 /-! # An angular geometry from geometries at the single columns
 
 The estimates of an angular geometry are read at one real column at a time. When every column has its own
@@ -9,7 +6,6 @@ geometry with common constants, and the determinations of these geometries agree
 with one determination, the rooms of the columns form one geometry for that determination.
 Source: `02-flags.tex:581–774`; `03-separation.tex:114–147`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -295,7 +291,5 @@ theorem AngularGeometry.exists_glued {s : ℝ} (base : AngularGeometry P) (S : B
       exact (lowers sign j u hu').2 root
     · rw [zero, Complex.ofReal_re]
       linarith
-
-#print axioms AngularGeometry.exists_glued
 
 end Hilbert16.CleanRoom

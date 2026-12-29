@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.CurvePath
 import Hilbert16.CleanRoom.Calculus.ProvisionalGeometry
-import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
-import Hilbert16.CleanRoom.Calculus.SolvedBands
 import Hilbert16.CleanRoom.Calculus.SolvedControls
-import Hilbert16.CleanRoom.Calculus.SolvedFirstBand
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PackageProofs.TerminalIsolation.CoupledOpenDomain
 /-! # Controlled backgrounds of a geometry of solved determinations
 
 A geometry whose backgrounds are the solved backgrounds of a provisional member, with rooms in the close-band
@@ -28,7 +8,6 @@ polynomial of the real background at the far upward points of the usable bands, 
 band they are those of the other sign.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–77,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

@@ -1,13 +1,6 @@
 import Mathlib.Topology.Order.Compact
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.ProxyScaleBounds
 import Hilbert16.Separation.WeightedDefects
+import Hilbert16.Separation.ProxyScaleBounds
 /-!
 Arbitrary-order preliminary decay gives a finite real-ray bound for each
 weighted coupled value. Compactness controls the initial interval without
@@ -174,9 +167,3 @@ theorem exists_coupledWeightedValue_real_locus_bound (B : CoupledProxyFamily G)
   simpa only [heq] using hreal z.re hz.2.le hzreal
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_coupledWeightedValue
-#print axioms Hilbert16.Separation.preliminary_coupledWeightedValue_real_decay
-#print axioms Hilbert16.Separation.coupledWeightedValue_le_continuous_majorant
-#print axioms Hilbert16.Separation.exists_coupledWeightedValue_real_bound
-#print axioms Hilbert16.Separation.exists_coupledWeightedValue_real_locus_bound

@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ScalarSubarc
-import Hilbert16.Blueprint.Terminal.Cases.TerminalConstantStateStatement
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.TerminalModels.ConstantStateAtlas
-import Hilbert16.TerminalModels.ConstantStateCoordinateStatement
-import Hilbert16.TerminalModels.ConstantStateEndpoints
-import Hilbert16.TerminalModels.EndpointFlows
+import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
 /-! # Constant-state passage catalogs from finite analytic state coordinates -/
 
 noncomputable section
@@ -109,31 +98,6 @@ theorem terminal_constant_state_of_coordinate_atlas {d a : ℕ} {A : PolynomialF
   rw [Equiv.symm_apply_apply]
   exact stateAtlasLetter_subarc P hzero C S i j V curve start finish subarc hi hj
 
-/-- A joint analytic state representation and a literal system on its full
-endpoint-pair domain give a finite actual constant-state catalog. -/
-theorem terminal_constant_state_of_joint_analytic {d a : ℕ} {A : PolynomialFieldFamily d a}
-    (P : ScalarIdentityPiece A)
-    (hzero : ∀ x ∈ P.region,
-      P.scalar (fun i => x (Fin.castAdd 2 i)) (P.coordinate x) = 0)
-    (D : Set (Space (a + 2))) (hD : IsOpen D)
-    (hf : AnalyticOnNhd ℝ (fun x => (P.coordinate x).2) D)
-    (hregion : P.region ⊆ D)
-    (S : StateAtlasLiteralSystems (jointStateCoordinateAtlas P D hD hf hregion)) :
-    Nonempty (TerminalPieceCatalog P) :=
-  terminal_constant_state_of_coordinate_atlas P hzero (jointStateCoordinateAtlas P D hD hf hregion) S
-
-/-- Finite literal coordinate production supplies the complete constant-state
-package, including actual flow witnesses and nearby endpoint identities. -/
-theorem terminal_constant_state_of_literal_atlas_claim (h : constantStateLiteralAtlasClaim) :
-    delta% @_root_.Hilbert16.Blueprint.Packages.terminal_constant_state_wiredStatement := by
-  intro d a A P hzero _hatlas
-  obtain ⟨C, ⟨S⟩⟩ := h d a A P hzero
-  exact terminal_constant_state_of_coordinate_atlas P hzero C S
-
-#print axioms terminal_constant_state_of_coordinate_atlas
-#print axioms terminal_constant_state_of_joint_analytic
-#print axioms terminal_constant_state_of_literal_atlas_claim
-
 end Hilbert16.TerminalModels
 
 namespace Hilbert16.Blueprint.Packages
@@ -151,7 +115,5 @@ theorem terminal_constant_state_proof {d a : ℕ} {A : PolynomialFieldFamily d a
     Nonempty (TerminalPieceCatalog P) := by
   rcases hatlas with ⟨C, ⟨S⟩⟩
   exact terminal_constant_state_of_coordinate_atlas P hzero C S
-
-#print axioms terminal_constant_state_proof
 
 end Hilbert16.Blueprint.Packages

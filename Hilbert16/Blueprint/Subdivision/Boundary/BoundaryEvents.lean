@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Subdivision.Boundary.Image
-import Hilbert16.Blueprint.Subdivision.Boundary.RegularBoundaryArc
 import Hilbert16.Blueprint.Subdivision.Boundary.Tangent
+import Hilbert16.Blueprint.Subdivision.Boundary.Image
 import Hilbert16.Blueprint.Subdivision.Boundary.Transverse
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
 
 /-!
 # `BoundaryEvents`

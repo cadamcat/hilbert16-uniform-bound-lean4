@@ -1,22 +1,10 @@
 import Hilbert16.Blueprint.Controls
+import Hilbert16.ScalarSubdivision.DefinableRationalPowers
+import Hilbert16.Preparation.DefinableFunctions
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.Pending.RootBoxField
 import Hilbert16.RegularSubdivision.Pending.RootBoxGood
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableComplexProducts
-import Hilbert16.ScalarSubdivision.DefinableLimits
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.TerminalModels.BoxDataChoice
 /-! # The definable set of parameter-only data of a simple-root box
 
 For candidate parameter-only data `(p, o, b, y₀)` of a simple-root terminal

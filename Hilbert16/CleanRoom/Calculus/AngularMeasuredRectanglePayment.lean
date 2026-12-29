@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NumberRectangleCosts
-import Hilbert16.Separation.BoundedTransfer
-import Hilbert16.Separation.RectanglePayment
-import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedHeights
 /-! # Rectangle weights paid by the original source precision
 
 A lower bound for the product of a source's precision and its
@@ -19,7 +7,6 @@ precision, and the bounded comparison keeps the common prefactor.
 Source: 03-separation.tex:959–1053,1335–1389.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -83,31 +70,5 @@ theorem norm_exp_weight_mul_proxy_source_le_of_local_payment (B : CoupledProxyFa
     _ ≤ src.prefactor * 1 :=
       mul_le_mul_of_nonneg_left (Real.exp_le_one_iff.mpr nonpos) src.prefactor_positive.le
     _ ≤ G.commonBound := by simpa only [mul_one] using G.source_prefactor i sign q
-
-/-- The exact bounded proxy comparison accepts weights paid at the
-individual precision of each active term. -/
-theorem exists_bounded_proxy_transfer_of_local_payment (Q : CoupledQuantitativeControl G)
-    (B : CoupledProxyFamily G) :
-    ∃ K : ℝ, 0 < K ∧ ∀ (i : ι) (U : Set ℂ) (weight : ℂ → ℂ) (boundary : ℝ),
-      IsOpen U → Bornology.IsBounded U →
-      U ⊆ B.domain i ∩ {w : ℂ | (A.test i).workingAnchor - R.backstep < w.re} →
-      (∀ z ∈ closure U, B.far.threshold.Ready (A.test i).path z.re) →
-      DiffContOnCl ℂ weight U →
-      (∀ sign z, z ∈ U → z ∈ coupledDomain (B.narrowing i).geometry sign p →
-        ∀ q : Fin (G.packet i sign).sourceCount, ((G.packet i sign).source q).value z ≠ 0 →
-          (weight z).re ≤ ((G.packet i sign).source q).precision / 2 * ((G.packet i sign).source q).cost z) →
-      (∀ z ∈ frontier U, ‖B.value i z‖ * Real.exp (weight z).re ≤ boundary) →
-      ∀ z ∈ closure U, ‖B.value i z‖ ≤ (boundary + K) * Real.exp (-(weight z).re) := by
-  obtain ⟨K, hK, transfer⟩ := exists_bounded_proxy_weighted_transfer Q B
-  refine ⟨K * G.commonBound, mul_pos hK G.commonBound_positive, ?_⟩
-  intro i U weight boundary opened bounded within ready smooth pay edge z hz
-  exact transfer i U weight G.commonBound boundary opened bounded within ready smooth
-    G.commonBound_positive.le (fun sign w hw hsign q =>
-      norm_exp_weight_mul_proxy_source_le_of_local_payment B (weight := weight) (q := q)
-        hsign (pay sign w hw hsign q)) edge z hz
-
-#print axioms stripWeight_re_le_of_measured_cost
-#print axioms norm_exp_weight_mul_proxy_source_le_of_local_payment
-#print axioms exists_bounded_proxy_transfer_of_local_payment
 
 end Hilbert16.CleanRoom

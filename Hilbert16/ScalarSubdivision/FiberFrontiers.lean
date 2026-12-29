@@ -1,7 +1,4 @@
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.Definability
 /-! # Definability of physical fiber frontiers -/
 
@@ -123,8 +120,5 @@ theorem mem_physicalFiberFrontier_iff {a : ℕ} (S : Set (Space (a + 2)))
       z ∈ frontier {w : Plane | Fin.append p (planeCoordinates w) ∈ S} := by
   rw [frontier, hS.interior_eq]
   exact and_congr (mem_physicalFiberClosure_iff S p z) Iff.rfl
-
-#print axioms globallySubanalytic_physicalFiberFrontier
-#print axioms mem_physicalFiberFrontier_iff
 
 end Hilbert16.ScalarSubdivision

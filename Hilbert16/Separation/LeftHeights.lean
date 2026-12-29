@@ -1,13 +1,4 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.WeightedMaximum.Part1
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.JoinEnvelope
 import Hilbert16.Separation.SlopeWeights
 /-!
 Reference logarithms increase on the closed real ray of an angular
@@ -132,11 +123,3 @@ theorem exists_central_left_height_fraction (B : CoupledProxyFamily G)
     _ ≤ ρ * B.x i a := mul_le_mul_of_nonneg_left hcomparison hρ.le
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.strictMonoOn_referenceLog
-#print axioms Hilbert16.Separation.one_le_referenceLog_of_commonStart_le
-#print axioms Hilbert16.Separation.commonStart_le_left_column
-#print axioms Hilbert16.Separation.left_column_lt_workingAnchor
-#print axioms Hilbert16.Separation.reference_backstep_le_target
-#print axioms Hilbert16.Separation.leftProxyHeights_le_quarter_exp
-#print axioms Hilbert16.Separation.exists_central_left_height_fraction

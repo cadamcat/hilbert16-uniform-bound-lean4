@@ -1,39 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.AnnulusDataDyn
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenLayerPathZero
-import Hilbert16.TerminalAnnuli.GenMixedArgs
-import Hilbert16.TerminalAnnuli.GenMixedLetter
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L3Branch
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3FwdBwd
-import Hilbert16.TerminalAnnuli.L3MixAdmit
-import Hilbert16.TerminalAnnuli.L3MxBase
 import Hilbert16.TerminalAnnuli.L3OBase
-import Hilbert16.TerminalAnnuli.L3PathData
-import Hilbert16.TerminalAnnuli.L3PathEst
-import Hilbert16.TerminalAnnuli.L3PathFull
-import Hilbert16.TerminalAnnuli.L3PathPack
-import Hilbert16.TerminalAnnuli.L3SpecData
-import Hilbert16.TerminalAnnuli.L3Zero
-import Hilbert16.TerminalAnnuli.L3ZeroCommon
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.Passages
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # Long increasing subarcs of large clock ratio lie in the mixed base
 
@@ -276,10 +241,5 @@ theorem l3_m_base {C : LogChartAtlas P} {ε : ℝ} {N : AnnulusData P ε} (Z : L
       (θβ - Δ) θβ hθ2 hβI (by linarith) _ (PD.disp2 (θβ - Δ) θβ hθ2 hβI) hamp1 hmax1 hpc1 hordc1
   · show gTrim Z.G i Z.T Z.L (l3aq C N) ΔW (κ : ℝ) y < Tmax
     rw [htrim]; exact htmax
-
-#print axioms l3_m_base
-
-#print axioms left_rate_trim
-#print axioms right_rate_trim
 
 end Hilbert16.TerminalAnnuli

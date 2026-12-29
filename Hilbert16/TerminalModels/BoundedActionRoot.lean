@@ -97,7 +97,4 @@ theorem boundedLogActionRoot_one (delta : ℝ) (hd : |delta| < 1 / 4) :
   apply (strictMonoOn_boundedLogAction delta hd).injOn hspec.1 hzero
   simpa only [boundedLogAction, Real.exp_zero, mul_zero, add_zero] using hspec.2
 
-#print axioms exists_unique_boundedLogAction_root
-#print axioms boundedLogActionRoot_spec
-
 end Hilbert16.TerminalModels

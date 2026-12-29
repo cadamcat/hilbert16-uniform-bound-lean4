@@ -1,20 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FrameMaps.FiniteSourcePreparation
 import Hilbert16.FramePolynomial.Pending.ContextPayloadLists
+import Hilbert16.FrameMaps.FiniteSourcePreparation
 import Hilbert16.FramePolynomial.Pending.NativeFiniteMonomialLibraryEndpointRooms.DomainPullback
-import Hilbert16.OwningSymbols.FiniteRequestUnion
 /-! # Composition of finite room retention
 
 Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–127.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial.NativeFiniteRooms
 open Set Hilbert16.Blueprint Hilbert16.FrameMaps
@@ -78,11 +69,6 @@ theorem KeepsRooms.union (C : PacketCore Tag F n b)
   have hgs := hYg K L (hs.trans inter_subset_right) (hl.trans inter_subset_right)
     (fun U h => hpay U (hright K L U h))
   exact ⟨fun z hz => ⟨hfs.1 hz, hgs.1 hz⟩, fun z hz => ⟨hfs.2 hz, hgs.2 hz⟩⟩
-
-/-- Composition of preparations still narrows both input boxes. -/
-theorem ShrinksRooms.comp (f g : PacketRequest m n k b → PacketRequest m n k b)
-    (hf : ShrinksRooms f) (hg : ShrinksRooms g) : ShrinksRooms (fun R => f (g R)) :=
-  fun R => ⟨(hf (g R)).1.trans (hg R).1, (hf (g R)).2.trans (hg R).2⟩
 
 /-- The union's intersection room lies in either branch's input room. -/
 theorem ShrinksRooms.union (f g : PacketRequest m n k b → PacketRequest m n k b)

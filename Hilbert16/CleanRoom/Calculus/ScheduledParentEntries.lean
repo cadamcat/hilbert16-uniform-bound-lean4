@@ -1,18 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledParentLabels
-import Hilbert16.CleanRoom.Calculus.ScheduledPhaseChoices
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.FirstLeafRootRequest
 /-! # The announced ancestry of a scalar phase
 
 The successive selections keep every earlier parent, on both
@@ -21,7 +7,6 @@ independently of its final exponent.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:141–158,280–304,505–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -98,9 +83,5 @@ theorem PhaseParents.steps (parents : PhaseParents R p ell) {t : TransitionReque
   rcases extra with rfl | rfl
   · exact parents.transition true deep
   · exact parents.transition false deep
-
-#print axioms ScheduledPrefix.parents
-#print axioms PhaseParents.child
-#print axioms PhaseParents.steps
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

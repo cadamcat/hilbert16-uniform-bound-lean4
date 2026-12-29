@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.FiniteNet
-import Hilbert16.PowerAnnuli.Additive.AdditivePoint
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
 import Hilbert16.PowerAnnuli.Additive.ResidualForm
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
+import Hilbert16.PowerAnnuli.Additive.AdditivePoint
 import Hilbert16.PowerAnnuli.LayerLarge.Family
-import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyCentersExist
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.PowerAnnuli.LayerLarge.Rooms
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.MixedField
-import Hilbert16.TerminalAnnuli.MxBOp
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Pending.FiniteNet
 /-!
 # Finite families of residual layer rooms: `exists_ly_family`
 -/

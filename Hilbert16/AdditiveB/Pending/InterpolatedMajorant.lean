@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Algebra.InfiniteSum.Real
 /-! # Interpolating a summable bound with a geometric exponentially small one -/
 
 noncomputable section

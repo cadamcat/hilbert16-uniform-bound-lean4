@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.TransferAlgebra
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawProductFunctions
 /-! # Finite lists of inputs for transferring a raw determination -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -105,9 +94,6 @@ theorem product (U V : RawCoefficientFamily T m n k b) (ν : Space j.val)
   · intro i
     exact (hv i.val.2).choose_spec x a b band fun key hk =>
       paid key (List.mem_flatMap.mpr ⟨i, by simp [pairs], List.mem_append_right _ hk⟩)
-
-#print axioms product
-#print axioms jet
 
 end HasTerms
 end Calculation

@@ -2,11 +2,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.MeasureTheory.Function.Jacobian
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
 import Hilbert16.Preparation.Isolation
-import Hilbert16.Preparation.Statements
+import Hilbert16.Blueprint.Kernels
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.Maximum
 noncomputable section
@@ -98,7 +95,5 @@ theorem finite_jet_graphs_proof (n q : ℕ) (U : Set (Space n)) (hU : IsOpen U)
     exact sub_eq_zero.mp hval
   · intro x hx
     rfl
-
-#print axioms Hilbert16.Blueprint.Packages.finite_jet_graphs_proof
 
 end Hilbert16.Blueprint.Packages

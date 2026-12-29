@@ -1,26 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.BackgroundReachable
-import Hilbert16.OwningSymbols.Pending.ArithmeticOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
 import Hilbert16.OwningSymbols.Pending.BandTailHeldEntries
-import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
-import Hilbert16.OwningSymbols.Pending.BandUseOrigins
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
+import Hilbert16.OwningSymbols.Pending.ArithmeticOwnedEntryPrefixes
 /-! # Held preparation laws of the background leaves
 
 Source: 03-separation.tex:91–112,132–147 and 04-calculus.tex:141–158,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -80,7 +66,5 @@ theorem backgroundReachableTailCoreOf_heldRequestLaws (node : Fin m) :
     exact tailRequested_terminalLabelsFrom p π R
   · intro R hR
     exact backgroundDemand_earlierUsesFrom node hR
-
-#print axioms backgroundReachableTailCoreOf_heldRequestLaws
 
 end Hilbert16.OwningSymbols

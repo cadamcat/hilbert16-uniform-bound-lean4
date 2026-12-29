@@ -1,6 +1,5 @@
 import Mathlib.Analysis.Analytic.Polynomial
 import Hilbert16.ScalarSubdivision.RescaledRational
-import Hilbert16.ScalarSubdivision.TranslatedRational
 /-! # Complex rational extensions on admitted bases -/
 
 noncomputable section
@@ -22,16 +21,6 @@ theorem eval₂_rescaledDenominator (D : Polynomial ℝ) (s : ℝ) (z : ℂ) :
   simp only [rescaledDenominator, Polynomial.eval₂_mul, Polynomial.eval₂_C,
     eval₂_translatedPolynomial, Complex.ofReal_zero, zero_add]
   rfl
-
-theorem eval₂_rescaledNumerator (N D : Polynomial ℝ) (s γ : ℝ) (z : ℂ) :
-    (rescaledNumerator N D s γ).eval₂ Complex.ofRealHom z =
-      N.eval₂ Complex.ofRealHom ((s : ℂ) * z) -
-        (s : ℂ) * (γ : ℂ) * z * D.eval₂ Complex.ofRealHom ((s : ℂ) * z) := by
-  simp only [rescaledNumerator, Polynomial.eval₂_sub, Polynomial.eval₂_mul,
-    Polynomial.eval₂_C, Polynomial.eval₂_X, eval₂_translatedPolynomial,
-    Complex.ofReal_zero, zero_add]
-  change _ - ((s * γ : ℝ) : ℂ) * z * _ = _
-  rw [Complex.ofReal_mul]
 
 def complexRational (N D : Polynomial ℝ) (z : ℂ) : ℂ :=
   N.eval₂ Complex.ofRealHom z / D.eval₂ Complex.ofRealHom z
@@ -78,8 +67,5 @@ theorem admittedRationalExtension_analytic {ι : Type*} (B : Set ι)
       simp only [admittedRationalExtension, if_neg hv]
     rw [heq]
     exact analyticOnNhd_const
-
-#print axioms complexRational_analyticOnNhd
-#print axioms admittedRationalExtension_analytic
 
 end Hilbert16.ScalarSubdivision

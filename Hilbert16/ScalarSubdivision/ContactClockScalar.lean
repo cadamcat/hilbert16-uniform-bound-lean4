@@ -1,25 +1,5 @@
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.ContactRationalField
-import Hilbert16.ScalarSubdivision.DirectionalContactSubdivision
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedContactInput
 import Hilbert16.ScalarSubdivision.PreparedContactScalar
-import Hilbert16.ScalarSubdivision.PreparedRationalCorrection
-import Hilbert16.ScalarSubdivision.RationalCorrectionFormula
-import Hilbert16.ScalarSubdivision.RationalPrefactorField
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.SignedClock
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Exact rational fields in actual physical contact-clock charts -/
 
 noncomputable section
@@ -65,7 +45,5 @@ theorem PreparedPoleBand.contactClock_scalar_identity (E : PreparedPoleBand f F 
   rw [hclock, Complex.ofReal_mul, hscalar, Complex.ofReal_div, Complex.ofReal_add]
   exact E.contact_rational_field_identity c r large V C denominator oldClock baseline p ht hθ
     u amplitude power statePower
-
-#print axioms PreparedPoleBand.contactClock_scalar_identity
 
 end Hilbert16.ScalarSubdivision

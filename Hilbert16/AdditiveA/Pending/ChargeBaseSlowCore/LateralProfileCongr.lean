@@ -1,17 +1,4 @@
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.LateralLogCongr
-import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.AdditiveA.Pending.PrincipalLog
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.LateralSlowProfiles
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The slow profiles seen by two inner moduli -/
 
 noncomputable section
@@ -20,19 +7,6 @@ namespace Hilbert16.AdditiveA
 
 open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
 open scoped BigOperators
-
-/-- A convex combination of two strict inequalities is strict. -/
-private lemma lateralProfiles_comb_lt {a b x y x' y' : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hab : a + b = 1) (hx : x < x') (hy : y < y') :
-    a * x + b * y < a * x' + b * y' := by
-  rcases ha.eq_or_lt with h | h
-  · obtain rfl : a = 0 := h.symm
-    have hb1 : b = 1 := by linarith
-    subst hb1
-    simpa using hy
-  · have h1 : a * x < a * x' := mul_lt_mul_of_pos_left hx h
-    have h2 : b * y ≤ b * y' := mul_le_mul_of_nonneg_left hy.le hb
-    linarith
 
 /-- The polygon of a larger inner modulus lies in the polygon of a smaller one. -/
 private lemma lateralProfiles_polygon_mono (G : AdditiveLateralGeometry) (upper : Bool)

@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.CleanRoom.Calculus.AxisJets
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
 /-! # Gaps of a determination at the real ray, from one side
 
 A smooth function whose derivative of some order is bounded by a positive power of the distance to a point, on one
@@ -10,7 +7,6 @@ real ray of one sign are bounded by a power of the height has zero jets at the r
 determination there to first order.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–77,675–687,927–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom

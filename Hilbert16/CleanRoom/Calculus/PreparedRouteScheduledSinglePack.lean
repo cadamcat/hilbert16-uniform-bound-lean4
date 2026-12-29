@@ -1,21 +1,9 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixMotion
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestFormula
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleIndices
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixMotion
 /-! # The source directions for a scalar replacement -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -109,12 +97,5 @@ theorem only_extra (balance : D.n+D.k = E.n+E.k+1)
     rw [Fintype.card_subtype_compl, Fintype.card_fin, kept, balance, Nat.add_sub_cancel_left]
   obtain ⟨j, unique⟩ := Fintype.card_eq_one_iff.mp one
   exact congrArg Subtype.val ((unique ⟨i, new⟩).trans (unique ⟨ξ, fresh⟩).symm)
-
-#print axioms pack_norm
-#print axioms pack_free
-#print axioms pack_retained
-#print axioms pack_fresh
-#print axioms covered
-#print axioms only_extra
 
 end Hilbert16.CleanRoom.Route.ScheduledRatioGraph

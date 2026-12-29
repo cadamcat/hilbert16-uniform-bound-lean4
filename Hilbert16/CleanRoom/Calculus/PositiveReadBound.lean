@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveFreeLeaf
-import Hilbert16.CleanRoom.Calculus.PositiveInsidePremise
 import Hilbert16.CleanRoom.Calculus.PositiveInsideTerminal
+import Hilbert16.CleanRoom.Calculus.PositiveInsidePremise
 import Hilbert16.CleanRoom.Calculus.PositiveReadPlace
 /-! # Bounds read on a terminal family at placed points
 
@@ -21,7 +10,6 @@ of the points against a member's fringe is used: the placement may come from the
 points) or from the angles of the terminal tests (points of the fringe of the band before).
 Source: `03-separation.tex:1128–1147,1335–1354`; `04-calculus.tex:52–54,561–571`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -64,7 +52,5 @@ theorem bounded_of_placed {D : PacketData C} {V : PacketPathSupply C D} {p : Fin
   calc ‖Y q‖ = ‖X - (X - Y q)‖ := by rw [sub_sub_cancel]
     _ ≤ ‖X‖ + ‖X - Y q‖ := norm_sub_le _ _
     _ ≤ M + B := add_le_add hX ((approx q).trans hεq)
-
-#print axioms bounded_of_placed
 
 end Hilbert16.CleanRoom

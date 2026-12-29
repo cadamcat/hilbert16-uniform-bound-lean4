@@ -1,22 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.AngularReadLeads
-import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
+import Hilbert16.CleanRoom.Calculus.AngularRooms
+import Hilbert16.CleanRoom.Calculus.TargetAngularAsked
+import Hilbert16.CleanRoom.Calculus.RateFamily
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Angular reads with anchor-window Taylor control -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,26 +41,5 @@ theorem _root_.Hilbert16.Blueprint.ControlledPacketTests.exists_windowControls
       smallJets := fun L u => (hard.smallJets L u).trans (le_add_of_nonneg_right ((T.smallJets L).nonnegative u)) }
   exact ⟨c', hard', explicit, floor, buffers,
     ⟨T, le_rfl, fun L u => le_add_of_nonneg_left ((c.smallJets L).nonnegative u)⟩⟩
-
-/-- The angular estimate at a selected working request and lead, with
-uniform bounds and anchor-window control of the ordinary tests.
-Source: `03-separation.tex:91–101,1376–1394`; `04-calculus.tex:46–77,95–109,197–205,494–605`. -/
-def AngularWindowBandReadsLed (K : PacketCore Tag F n b) (D : PacketCore Tag' F n b) (power : ℝ)
-    (mark : (ℂ → ComplexSpace k) → Bool → Fin m → Tag) (R W : PacketRequest m n k b) (lead : ℝ) : Prop :=
-  ∀ hard : FamilyControls m, ∃ M p : ℝ, 0 < M ∧ 0 < p ∧
-  ∀ {ι : Type} (A : ControlledPacketTests F b W ι)
-    (seed : ∀ i, PacketFlagEvaluation K (A.test i)), A.WithinWindowControls hard →
-      Nonempty (OrdinaryTaylorControl A W.taylorOrder) → ChartCarries D power A →
-      (∀ i, (seed i).lift = mark (A.test i).path.freeLog) →
-      ∀ weight ε : ℝ, 0 < ε → ∃ far : RateThreshold m, CommonFar A far ∧
-        ∀ i sign (j : Fin m) z, ClearPoint (A.test i) sign j z →
-          (A.test i).workingAnchor - W.backstep + lead < z.re → ForwardTarget A far i z →
-          ∃ r : RepresentativeAt (K.raw sign ⟨j.castSucc, 0⟩) ((seed i).lift sign j) ((A.test i).input z),
-            BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) z.re) r ∧
-            (((A.test i).geometry.room sign j).good z.re < signedHeight sign z →
-              BandSeam K R (M * Real.exp (-p * (((A.test i).geometry.determination sign j).scale j z).re))
-                (seed i).lift r)
-
-#print axioms Hilbert16.Blueprint.ControlledPacketTests.exists_windowControls
 
 end Hilbert16.CleanRoom

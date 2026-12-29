@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
 import Hilbert16.ScalarSubdivision.PreparedPoleDirections
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.SmallTimeArguments
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 import Hilbert16.ScalarSubdivision.TimeContactSelection
 /-! # Contact coverage including bounded pure pole-direction arguments -/
 
@@ -130,9 +113,5 @@ theorem directionalContactSubdivision (E : PreparedPoleBand f F j i earlier)
   obtain ⟨K, hK, hb⟩ := E.contactArguments_bound P
   exact timeContactSubdivision_with_zero_powers T (E.contactCoefficient_definable c.val)
     hbase (E.contactPower c.val) hδ (zero_lt_one.trans_le hK) hη (hb c)
-
-#print axioms PreparedPoleBand.contactCoefficient_definable
-#print axioms PreparedPoleBand.contactArguments_bound
-#print axioms directionalContactSubdivision
 
 end Hilbert16.ScalarSubdivision

@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.TerminalAnnuli.CompIn1
-import Hilbert16.TerminalAnnuli.GenTower
 import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LBGraph
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogReverse
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepBundle
-import Hilbert16.TerminalAnnuli.StepFlow
-import Hilbert16.TerminalAnnuli.StepSubst
 /-!
 # Trimmed logarithmic letters: admitted sets
 
@@ -47,10 +28,6 @@ theorem lbTie_ne_B (t : Fin 4) (q : Fin nb) :
 theorem lbTie_ne_S2 (t : Fin 4) (q : Fin (na + 1)) :
     lbTie L0 hu i j nb na (k := k) (r := r) t ≠ lbS2 L0 hu i j nb na q := by
   intro h; have := congrArg Fin.val h; simp [lbTie, lbS2] at this; omega
-
-theorem lbB_ne_S2 (t : Fin nb) (q : Fin (na + 1)) :
-    lbB L0 hu i j nb na (k := k) (r := r) t ≠ lbS2 L0 hu i j nb na q := by
-  intro h; have := congrArg Fin.val h; simp [lbB, lbS2] at this; omega
 
 theorem lbA0_ne_B (q : Fin nb) : lbA0 L0 hu i j nb na (k := k) (r := r) ≠ lbB L0 hu i j nb na q := by
   intro h; have := congrArg Fin.val h

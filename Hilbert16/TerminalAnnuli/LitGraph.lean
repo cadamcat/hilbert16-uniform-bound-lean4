@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LitExpr
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Combinators of regular graphs
 
@@ -59,16 +58,6 @@ def pairL {n m k : ℕ} (A : Space n →L[ℝ] Space m) (B : Space n →L[ℝ] S
 @[simp] theorem pairL_apply {n m k : ℕ} (A : Space n →L[ℝ] Space m) (B : Space n →L[ℝ] Space k)
     (z : Space n) : pairL A B z = Fin.append (A z) (B z) := by
   simp [pairL]
-
-/-- A paired map reads the first block from its first factor. -/
-theorem pairL_castAdd {n m k : ℕ} (A : Space n →L[ℝ] Space m) (B : Space n →L[ℝ] Space k)
-    (z : Space n) (s : Fin m) : pairL A B z (Fin.castAdd k s) = A z s := by
-  simp [pairL_apply]
-
-/-- A paired map reads the second block from its second factor. -/
-theorem pairL_natAdd {n m k : ℕ} (A : Space n →L[ℝ] Space m) (B : Space n →L[ℝ] Space k)
-    (z : Space n) (t : Fin k) : pairL A B z (Fin.natAdd m t) = B z t := by
-  simp [pairL_apply]
 
 theorem append_injective {m k : ℕ} {a a' : Space m} {b b' : Space k}
     (h : Fin.append a b = Fin.append a' b') : a = a' ∧ b = b' := by
@@ -257,8 +246,5 @@ def prod {n h1 h2 : ℕ} (G1 : RegularGraph n h1) (G2 : RegularGraph n h2) :
     rw [G1.unique x hx.1 _ hv1 hz.1, G2.unique x hx.2 _ hv2 hz.2]
 
 end RegularGraph
-
-#print axioms RegularGraph.pullback
-#print axioms RegularGraph.prod
 
 end Hilbert16.TerminalAnnuli

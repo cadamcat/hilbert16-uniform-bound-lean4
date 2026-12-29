@@ -1,54 +1,17 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.LegacyFamilyAdmission
 import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
-import Hilbert16.CleanRoom.JointLaw
+import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredDatum
 import Hilbert16.CleanRoom.Tools.JointLawAnsweredLifts
 import Hilbert16.CleanRoom.Tools.JointLawAnsweredReplies
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredSamples
-import Hilbert16.CleanRoom.Tools.JointLawAnsweredStates
-import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexInputPreparation
 import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexNativePreparation
 import Hilbert16.CleanRoom.Tools.JointLawFiniteComplexSupplyAssembly
-import Hilbert16.CleanRoom.Tools.JointLawFiniteDemand
-import Hilbert16.CleanRoom.Tools.JointLawFiniteNativeReady
-import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
-import Hilbert16.CleanRoom.Tools.JointLawNativeSampleInput
-import Hilbert16.CleanRoom.Tools.JointLawPlanNativeRoom
-import Hilbert16.CleanRoom.Tools.JointLawRetainedContinuation
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
-import Hilbert16.CleanRoom.Tools.JointLawSupplyWithExistingHistories
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CarriedWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.RequestUnion
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.RequestRooms.AngularRoomsControls
 /-! # The complex continuation of an answered scalar
 
 A ready input of the new scalar pays the ready input of the context for the same output. Its replies and its lifts
 are read on the admitted evaluations of the context, and its lifted families are admitted with their histories.
 Source: `03-separation.tex:78–112,132–172,187–205,1211–1287`; `04-calculus.tex:34–77,90–158,223–241,663–713,751–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -171,11 +134,6 @@ theorem complexPaths {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag}
   exact ⟨(S.preparation regime prepare coherence V).toRoomComplexPathSupply _ _
     (S.controlledReplies regime prepare coherence forward admissions reads)
     (S.sampleLifts regime prepare level coherence marked atMarks retained.angular main backgrounds)⟩
-
-#print axioms preparation
-#print axioms sampleLifts
-#print axioms controlledReplies
-#print axioms complexPaths
 
 end AnsweredSetup
 

@@ -1,30 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComparableDispersal
-import Hilbert16.MixedLayers.ComparableInstance
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedChart
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
-import Hilbert16.MixedLayers.SeparatedFlag
 import Hilbert16.MixedLayers.SeparatedInstance
-import Hilbert16.MixedLayers.SeparatedPresentation
-import Hilbert16.MixedLayers.TerminalRecipe
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
+import Hilbert16.MixedLayers.ComparableInstance
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PresentationIgnoredSlots
 /-! # The charge presentations at a node which no clock uses
 
@@ -34,7 +9,6 @@ zero when the clock does not use the node, so the value reads only arguments
 without an exponent at the unused node.
 Source: `08-mixed.tex:209–262,468–517`, `04-calculus.tex:1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -196,8 +170,5 @@ theorem separated (X : MixedSeparatedChart G c₀ word A) (compatible : (mixedTr
   h.separated_value X.detuning_coeff _ ν _ (X.baseRooms.dec ν) _
 
 end MixedClocksUnusedAt
-
-#print axioms MixedClocksUnusedAt.proportional
-#print axioms MixedClocksUnusedAt.separated
 
 end Hilbert16.MixedLayers

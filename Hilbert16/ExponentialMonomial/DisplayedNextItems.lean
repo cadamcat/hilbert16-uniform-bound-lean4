@@ -1,18 +1,11 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.DisplayedHistoryHeldCuts
 /-!
 # Held demands of the selected displayed successor
 
 Source: 03-separation.tex:106–112,132–147; 04-calculus.tex:34–39,101–109,291–313.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -60,7 +53,5 @@ theorem displayedNextBaseRequest_held {Q R : PacketRequest m n k b}
       exact useEntries u ((List.mem_append.mp used).resolve_left fresh) fresh
     · intro t selected fresh
       exact transitionEntries t ((List.mem_append.mp selected).resolve_left fresh) fresh
-
-#print axioms displayedNextBaseRequest_held
 
 end Hilbert16.ExponentialMonomial

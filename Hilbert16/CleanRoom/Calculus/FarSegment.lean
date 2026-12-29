@@ -1,21 +1,14 @@
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.Convex.Mul
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
 /-! # Segments of far points
 
 Two far points whose free logarithms differ by at most one are joined, in the logarithms, by far points of a
 slightly smaller level.
 Source: `02-flags.tex:51–71,305–322,467–493`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -107,7 +100,5 @@ theorem farFree_segment {T : ℝ} (nonneg : 0 ≤ T) {y₀ y₁ : Space k}
     rcases s0.eq_or_lt with rfl | pos
     · linarith
     · nlinarith
-
-#print axioms farFree_segment
 
 end Hilbert16.CleanRoom

@@ -1,25 +1,10 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterNumerical
-import Hilbert16.CleanRoom.Calculus.PreparedRouteVisibleCenterRead
-import Hilbert16.CleanRoom.CenterLine
-import Hilbert16.CleanRoom.CenterTerms
-import Hilbert16.CleanRoom.DerivativeCenter
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.Multiplicity
-import Hilbert16.CleanRoom.Recursion
-import Hilbert16.CleanRoom.TaylorScaling
-import Hilbert16.CleanRoom.Threshold
-import Hilbert16.CleanRoom.VisibleExit
-import Hilbert16.EliminationCharts.SegmentTaylor
+import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterVisibility
+import Hilbert16.CleanRoom.Calculus.PreparedRouteDirectionalCenter
+import Hilbert16.CleanRoom.Calculus.PreparedRouteLeadingFromReading
+import Hilbert16.CleanRoom.Calculus.PreparedRouteCenterRatio
+import Hilbert16.CleanRoom.Calculus.PreparedRouteRetest
 /-! # Numerical center scales before a prepared lift -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -108,45 +93,6 @@ theorem prepared_center_transverse_ratio_split (w s : ℕ → ℝ) (positive : �
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {Q : RealPacketField Tag F n b} {W : PacketRegimeWitness Q.core}
   {j : Fin n} {p l : ℕ} {samples : ℕ → ℝ}
-
-/-- When the transverse magnitude dominates the visible center width,
-the actual physical samples divided by its fixed Taylor power converge
-to a nonzero value on a constant sign subsequence.
-Source: `05-elimination.tex:818–834`. -/
-theorem prepared_center_unbounded_transverse_limit (C : PreparedCenterLine Q W j p l samples)
-    (high : 1 < p) (multiple : ∀ e, 1 ≤ e → e ≤ p → e ∣ l) (positive : 0 < l)
-    (s : ℕ → ℝ) (pos : ∀ a, 0 < s a) {K : ℝ} (hK : 1 ≤ K)
-    (bound : ∀ᶠ a in atTop, |samples a| ≤ K * s a ^ (2 * l))
-    (unbounded : Tendsto (fun a => |C.transverse a| / s a) atTop atTop) :
-    ∃ (t : ℕ → ℕ) (_ : StrictMono t) (c : ℝ), c ≠ 0 ∧
-      Tendsto (fun a => Q.value (W.point (C.clock (t a))) / |C.transverse (t a)| ^ p) atTop (𝓝 c) := by
-  have nz : ∀ᶠ a in atTop, C.transverse a ≠ 0 := by
-    filter_upwards [tendsto_atTop.mp unbounded 1] with a ha
-    intro zero
-    simp only [zero, abs_zero, zero_div] at ha
-    exact one_ne_zero (le_antisymm ha zero_le_one)
-  have sign : ∃ (t : ℕ → ℕ) (_ : StrictMono t) (ε : ℝ), ε ≠ 0 ∧
-      (∀ a, 0 < |C.transverse (t a)|) ∧ ∀ a, C.transverse (t a) / |C.transverse (t a)| = ε := by
-    by_cases plus : ∃ᶠ a in atTop, 0 < C.transverse a
-    · obtain ⟨t, ht, paid⟩ := extraction_of_frequently_atTop plus
-      exact ⟨t, ht, 1, one_ne_zero, fun a => abs_pos.mpr (paid a).ne',
-        fun a => by rw [abs_of_pos (paid a), div_self (paid a).ne']⟩
-    · have negative : ∀ᶠ a in atTop, C.transverse a < 0 := by
-        filter_upwards [not_frequently.mp plus, nz] with a ha hn
-        exact lt_of_le_of_ne (le_of_not_gt ha) hn
-      obtain ⟨N, negative⟩ := eventually_atTop.mp negative
-      let t := fun a => a + N
-      have neg (a : ℕ) : C.transverse (t a) < 0 := negative _ (Nat.le_add_left _ _)
-      exact ⟨t, fun _ _ hab => Nat.add_lt_add_right hab _, -1, by norm_num,
-        fun a => abs_pos.mpr (neg a).ne, fun a => by rw [abs_of_neg (neg a), div_neg, div_self (neg a).ne]⟩
-  obtain ⟨t, ht, ε, hε, nonzero, direction⟩ := sign
-  have reciprocal : Tendsto (fun a => s (t a) / |C.transverse (t a)|) atTop (𝓝 0) := by
-    refine (tendsto_inv_atTop_zero.comp (unbounded.comp ht.tendsto_atTop)).congr fun a => ?_
-    simp only [Function.comp_apply, inv_div]
-  obtain ⟨c, hc, limit⟩ := C.transverse_limit high multiple positive t ht (s ∘ t)
-    (fun a => |C.transverse (t a)|) (fun a => (pos (t a)).le) nonzero reciprocal hε hK
-    (tendsto_const_nhds.congr fun a => (direction a).symm) (ht.tendsto_atTop.eventually bound)
-  exact ⟨t, ht, c, hc, limit⟩
 
 /-- If both the transverse coordinate and the even sum are negligible
 relative to the inherited numerical floor, the physical scalar on the
@@ -237,14 +183,5 @@ theorem prepared_center_negligible_transverse_limit (C : PreparedCenterLine Q W 
     rw [width a, sign a]
   exact C.transverse_limit high multiple positive t strict σ δ.value
     (fun a => pow_nonneg (δ.positive a).le _) δ.positive ratio nonzero le_rfl direction bounds
-
-#print axioms PreparedNumericallyNegligible.div_pow_tendsto_zero
-#print axioms prepared_visible_or_negligible
-#print axioms prepared_negligible_ratio_of_visible_width
-#print axioms prepared_center_transverse_ratio_split
-#print axioms prepared_center_unbounded_transverse_limit
-#print axioms prepared_center_negligible_of_negligible
-#print axioms prepared_center_not_visible_of_negligible
-#print axioms prepared_center_negligible_transverse_limit
 
 end Hilbert16.CleanRoom.Route

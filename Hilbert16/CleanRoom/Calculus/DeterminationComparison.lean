@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
 /-! # Two determinations at one point
 
@@ -11,7 +8,6 @@ of the logarithm of the earlier band for each dependent node. So the logarithms 
 prescribed inverse power, once the Taylor order exceeds it by the number of nodes.
 Source: `02-flags.tex:352–364`; `04-calculus.tex:46–57,110–127,141–173`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -233,7 +229,5 @@ theorem exists_comparison (A : ControlledPacketTests F b R ι) {q : ℕ} (order 
           calc _ ≤ W * (3 * K * (2 * T) * x ^ (m - l.val) * t) + 2 * bound A * x ^ (m - l.val) * t := by linarith
             _ = _ := by dsimp only [C]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right cC (by positivity)) t0
-
-#print axioms exists_comparison
 
 end Hilbert16.CleanRoom.ScaleLoss

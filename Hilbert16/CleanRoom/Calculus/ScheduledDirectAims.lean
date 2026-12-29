@@ -1,31 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AimedFamily
-import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedAims
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TrackedHistories
-import Hilbert16.CleanRoom.Calculus.TrackedTests
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawChartHistories
-import Hilbert16.CleanRoom.Tools.JointLawChartRebase
-import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
+import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
 /-! # The recorded admission of an aimed strip
 
 Take the evaluation, growth and domain coverage from the very same
@@ -34,7 +8,6 @@ with its original real targets and the prescribed marked determinations.
 Source: `03-separation.tex:91–112,1131–1166,1288–1299`,
 `04-calculus.tex:34–77,199–241,704–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -103,8 +76,5 @@ theorem ScheduledScalarData.recordedAims (P : ScheduledScalarData V.carrier C gr
   change PacketLabelGrowth (supply.state (history q)).family (supply.state (history q)).evaluation L (growth L)
   rw [states q]
   exact (Q.tracked.member q).labels L (ext.refines.trans refines)
-
-#print axioms ScheduledScalarData.aimedCohort
-#print axioms ScheduledScalarData.recordedAims
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.LetterSystems
 import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.GenAct
-import Hilbert16.TerminalAnnuli.GenAtlas
-import Hilbert16.TerminalAnnuli.GenLayerArgs
-import Hilbert16.TerminalAnnuli.GenLayerLetter
-import Hilbert16.TerminalAnnuli.GenMixedShort
-import Hilbert16.TerminalAnnuli.GenTower
-import Hilbert16.TerminalAnnuli.L3Amp
-import Hilbert16.TerminalAnnuli.L3Factor
-import Hilbert16.TerminalAnnuli.L3GenAtlas
-import Hilbert16.TerminalAnnuli.L3Zero
 import Hilbert16.TerminalAnnuli.LGBase
-import Hilbert16.TerminalAnnuli.LGData
-import Hilbert16.TerminalAnnuli.LGGraph
-import Hilbert16.TerminalAnnuli.LGLetter
-import Hilbert16.TerminalAnnuli.LitAtlas
-import Hilbert16.TerminalAnnuli.LiteralCharts
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
-import Hilbert16.TerminalAnnuli.MxB1
-import Hilbert16.TerminalAnnuli.MxB3
-import Hilbert16.TerminalAnnuli.MxB4
-import Hilbert16.TerminalAnnuli.MxB5
+import Hilbert16.TerminalAnnuli.GenLayerLetter
 import Hilbert16.TerminalAnnuli.MxBIdx
-import Hilbert16.TerminalAnnuli.RoomFit
-import Hilbert16.TerminalAnnuli.ShortSys
-import Hilbert16.TerminalAnnuli.StepFlow
+import Hilbert16.TerminalAnnuli.MxB5
 /-!
 # Straightened short letters: letter systems
 
@@ -148,7 +119,5 @@ theorem mx_system_exists (hL : 0 < Lmax) (h1 : RoomFit M1) :
       (gMxPresentation Z.G i j Z.T Z.L (l3aq (shortAtlas L0 hu) N) D M1 Lmax)) := by
   obtain ⟨B, Nst, R, hR, hfit⟩ := exists_mxFit (N := N) hL h1
   exact ⟨mbSystem L0 hu i j N Z D M1 Lmax R hR B Nst hfit⟩
-
-#print axioms mx_system_exists
 
 end Hilbert16.TerminalAnnuli

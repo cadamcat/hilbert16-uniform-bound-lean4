@@ -1,6 +1,4 @@
 import Hilbert16.MixedLayers.FastJointSeries
-import Hilbert16.MixedLayers.FastLinearEquation
-import Hilbert16.MixedLayers.FastSeries
 /-!
 # Fiber slices of products with lifted series
 -/

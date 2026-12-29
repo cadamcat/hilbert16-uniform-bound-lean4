@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexRootJets.ComplexVectorJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ChartFrame
 import Hilbert16.CleanRoom.Calculus.SheetDirections
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Growth of first derivatives through a sheet
 
 A function of the independent inputs grows at an input of a band when its first derivative vanishes in the free
@@ -15,7 +11,6 @@ whose single derivatives are bounded and vanish in the same early directions, gr
 input whose derivative is bounded in the other directions, its derivative is at most the same exponential.
 Source: `04-calculus.tex:110–127,197–213,407–447,893–905,944–963`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -177,8 +172,5 @@ theorem GrowthAt.along {d : ℕ} {H : ComplexSpace (d + k) → ℂ} {y : ℂ →
   change ‖fderiv ℝ H (y z) w‖ ≤ _
   rw [split, map_add, earlyZero, zero_add]
   exact (le rest restEarly).trans (mul_le_mul_of_nonneg_left restLe (by positivity))
-
-#print axioms GrowthAt.graph
-#print axioms GrowthAt.along
 
 end Hilbert16.CleanRoom

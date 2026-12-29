@@ -1,45 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.RegularSubdivision.WSplit.FarProfileBounds
-import Hilbert16.RegularSubdivision.WSplit.PoleBandData
-import Hilbert16.RegularSubdivision.WSplit.PoleSubdivision
-import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.RegularSubdivision.WSplit.PreparedFarEstimates
-import Hilbert16.RegularSubdivision.WSplit.PreparedNumerators
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleExtraction
-import Hilbert16.RegularSubdivision.WSplit.PreparedPoleRadii
 import Hilbert16.RegularSubdivision.WSplit.PreparedProfileBounds
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusCuts
-import Hilbert16.RegularSubdivision.WSplit.PreparedRadiusRegularity
-import Hilbert16.RegularSubdivision.WSplit.PreparedRatioProfiles
-import Hilbert16.RegularSubdivision.WSplit.RegularClockBands
-import Hilbert16.RegularSubdivision.WSplit.RegularPoles
-import Hilbert16.RegularSubdivision.WSplit.StratifiedPoleBands
-import Hilbert16.RegularSubdivision.WSplit.TranslatedCoefficients
-import Hilbert16.ScalarSubdivision.CellFibers
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.DefinableComposition
 import Hilbert16.ScalarSubdivision.FarProfileSubdivision
-import Hilbert16.ScalarSubdivision.FiberInteriors
-import Hilbert16.ScalarSubdivision.MovingCenter
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestPoleBounds
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PhysicalNumeratorCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleGeometry
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PoleSubdivisionData
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedPoleExtraction
-import Hilbert16.ScalarSubdivision.PreparedProfileBounds
-import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # A common tolerance for the finite physical far subdivision -/
 
 noncomputable section
@@ -116,23 +76,5 @@ theorem PreparedPoleBand_w.far_profile_subdivision_above (E : PreparedPoleBand_w
     exact (E.far_pole_profiles_small P hpos c hHpos b x hx.1 l).trans hpole
   · intro l
     exact (hnum c H δ b r x hx l).trans hnumerator
-
-theorem PreparedPoleBand_w.far_profile_subdivision (E : PreparedPoleBand_w f F j i earlier)
-    (P : ScalarIdentityPiece A) (hpos : ∀ x ∈ P.region, 0 < (P.coordinate x).2)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ H δ : ℝ, 1 < H ∧ 0 < δ ∧
-      ∀ (c : OpenStratifiedClockCell E.preparation)
-        (b : Fin (Fintype.card (RadiusIndex (F.degree j.val)
-          (max f.totalDegree g.totalDegree))) → Bool),
-        (∃ r, ∀ v ∈ E.preparation.cell c.val, poleBandCoefficients_w f F j i r v ≠ 0) →
-        ∃ D : ScalarPieceSubdivision (farRadiusPiece _ (E.physicalRadiusFamily P c) H b),
-          ∀ k, ∃ r,
-            D.piece k = dominantNumeratorPiece _ (E.farNumeratorFamily P c H b) δ r ∧
-            ∀ x ∈ (D.piece k).region, E.FarProfilesSmall P c b r ε x := by
-  obtain ⟨H, δ, _, hH, hδ, hD⟩ := E.far_profile_subdivision_above P hpos 0 hε
-  exact ⟨H, δ, hH, hδ, hD⟩
-
-#print axioms PreparedPoleBand_w.far_profile_subdivision_above
-#print axioms PreparedPoleBand_w.far_profile_subdivision
 
 end Hilbert16.ScalarSubdivision

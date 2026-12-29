@@ -1,24 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.RootEnlargedBounds
-import Hilbert16.Blueprint.Pending.RootSelectedOriginalFamily
-import Hilbert16.Blueprint.Pending.UniformForwardAnchorRootConsumer
-import Hilbert16.Blueprint.Systems
-import Hilbert16.RootTargets.RootAssembly
-import Hilbert16.RootTargets.RootControl
 import Hilbert16.RootTargets.RootEventual
-import Hilbert16.RootTargets.RootFamily
-import Hilbert16.RootTargets.RootJoint
-import Hilbert16.RootTargets.RootPlan
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.RootTargets.RootSupply
-import Hilbert16.RootTargets.RootTail
-import Hilbert16.ZeroTargets.TargetSubseq
+import Hilbert16.Blueprint.Pending.UniformForwardAnchorRootConsumer
+import Hilbert16.Blueprint.Pending.RootSelectedOriginalFamily
+import Hilbert16.Blueprint.Pending.RootEnlargedBounds
 /-
 Skeleton assembly for the zero root target families.
 
@@ -42,17 +27,6 @@ open Hilbert16.ZeroTargets
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b}
-
-/-- The original source chooses, for every finite request and target
-sequence, its actual uniform anchor family with family bounds, common
-angular geometry and uniform forward thresholds, together with continuing
-histories through the anchors.
-Source: 03-separation.tex:78–112,1211–1287,1335–1374;
-02-flags.tex:366–407,581–727; 04-calculus.tex:34–77,704–794.
-The packet data record this capability as `uniform_forward_anchors`. -/
-theorem rootSkeleton_uniformProduction (D : PacketData C) :
-    Nonempty (UniformForwardAnchorProduction C D.plan D.pathSupply) :=
-  ⟨D.uniform_forward_anchors⟩
 
 end Hilbert16.RootTargets
 
@@ -93,7 +67,5 @@ theorem separation_zero_root_target_families_proof
       good := rootTailGood En N hN
       supply' := W
       selected := rootTailSelected En N Hsel }⟩
-
-#print axioms separation_zero_root_target_families_proof
 
 end Hilbert16.Blueprint.Packages

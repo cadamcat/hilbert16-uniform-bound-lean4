@@ -1,26 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWordData
-import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.FinitePreparedLeavesCut
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSharedReference
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalFit
 import Hilbert16.CleanRoom.Calculus.ScheduledTerminalSampler
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.Separation.SuccessorFamilies
+import Hilbert16.CleanRoom.Calculus.ScheduledSharedReference
 /-! # Placing a word on the calibrated sample
 
 Read the companion at the sample's actual earlier admission.
@@ -29,7 +10,6 @@ strip, controls, and terminal comparison use exactly these tests.
 Source: `03-separation.tex:91–112,142–172,1335–1354`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.FittedTerminalMember
@@ -88,7 +68,5 @@ theorem follow (M : FittedTerminalMember V C W reserve leaves area)
   obtain ⟨paid, follows⟩ := fromSameTests (A := A) frame marks request equal state
     (B.exact_select history states) certified B.tracked
   exact ⟨A, follows, N.placed A paid⟩
-
-#print axioms follow
 
 end Hilbert16.CleanRoom.Route.FittedTerminalMember

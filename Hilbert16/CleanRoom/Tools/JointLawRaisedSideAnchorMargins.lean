@@ -1,21 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAnchorTail
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtGoodContour
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
+import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBarrier
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSidePhase
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlopeThreshold
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideWidth
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideWidthPayments
-import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
-import Hilbert16.FlagContours.Slice
 /-! # Uniform margins for continuous inward side contours -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -153,6 +142,4 @@ theorem raisedSides_on_anchor_tail_with_margins (A : ControlledPacketTests F b R
   · intro u past
     exact ready q ((le_max_left _ _).trans tail) u (by linarith)
 
-#print axioms raisedSides_on_late_cuts_with_margins
-#print axioms raisedSides_on_anchor_tail_with_margins
 end Hilbert16.CleanRoom.JointGrowth

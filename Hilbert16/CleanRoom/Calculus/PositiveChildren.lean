@@ -1,32 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
 import Hilbert16.CleanRoom.Calculus.PositiveGaps
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.MonomialEstimates
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.NumericalWeightThreshold
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
-import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
-import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
-import Hilbert16.Retest.FormalArray
 /-! # Weighted children of a transition on the owning fringe
 
 A child of a transition at band `j` is a raw of the next band, demanded on the owning `j`-fringe. On that fringe the
@@ -35,7 +7,6 @@ weight large against the growth constant turns this into an arbitrarily small fr
 weight of exponent `a` decays at rate `a` up to a further small loss. A weighted child of exponent `a` is therefore
 bounded by `exp (-(a - 2η) Re Z_j)` there. Source: `03-separation.tex:142–172`; `04-calculus.tex:291–309,561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -206,15 +177,6 @@ theorem weightedChild_bound (O : FlagPacketResponse A seed)
         rw [list_sum_mul, mul_assoc]
         rfl
 
-#print axioms next_phase_growth_max
-#print axioms weightedChild_bound
-
-/-- A terminal label is the leaf of its terminal exponent. -/
-theorem label_eq_leaf (α : PacketLabel m) (h : α.1 = Fin.last m) :
-    α = PacketLabel.leaf m (α.terminalExponent h) :=
-  match α, h with
-  | ⟨_, _⟩, rfl => rfl
-
 /-- On a room point, the jet of a terminal raw is the jet of its ordinary coefficient, extended to the free inputs.
 Source: `04-calculus.tex:95–109`. -/
 theorem terminalRaw_jet_eq {T : PacketTest F n b R} (E : PacketEvaluation C T) (sign : Bool) (α : PacketLabel m)
@@ -325,7 +287,5 @@ theorem terminalWeightedChild_bound (O : FlagPacketResponse A seed)
     _ ≤ Fw * (Mc * Real.exp (-(a - η) * S)) :=
         mul_le_mul_of_nonneg_right factor (mul_nonneg Mc_nonneg (Real.exp_nonneg _))
     _ = Fw * Mc * Real.exp (-(a - η) * S) := by ring
-
-#print axioms terminalWeightedChild_bound
 
 end Hilbert16.CleanRoom

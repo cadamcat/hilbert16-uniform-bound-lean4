@@ -2,17 +2,6 @@ import Hilbert16.Blueprint.Systems
 import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.WSplit.WeightedBandBase
 import Hilbert16.RegularSubdivision.WSplit.WeightedBandData
-import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSignPatterns
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.ReclockedRationalData
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Fixed half-planes of the scaled poles
 
 Proof sketch:

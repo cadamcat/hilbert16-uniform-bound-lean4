@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.LogRecovery
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedKernel
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Admission of logarithmic passage arguments
 
@@ -148,8 +140,5 @@ theorem argsFrom_mem_domain_fast (D : LogSpecData nL nR r k) (M : MixedRoom D.sp
     exact hH i
   · show |0 - (0 : ℝ)| < M.inRad
     simpa using M.inRad_pos
-
-#print axioms argsFrom_mem_domain
-#print axioms argsFrom_mem_domain_fast
 
 end Hilbert16.TerminalAnnuli

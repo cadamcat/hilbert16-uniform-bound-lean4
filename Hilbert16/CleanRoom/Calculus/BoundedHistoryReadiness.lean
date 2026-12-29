@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BoundedHistoryRates
-import Hilbert16.CleanRoom.Calculus.PreparedNativeRealTransfer
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 import Hilbert16.CleanRoom.Calculus.RateGapLevels
-import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Forward rate comparisons for selected bounded histories -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -71,37 +60,5 @@ theorem boundedFamily_levelsFrom (regime : PacketRegimeWitness C) (A : Controlle
     change (level : ℝ) ≤ Q.rate i u - Q.rate j u
     rw [← (same i).2, ← (same j).2]
     exact lower.trans (gaps i j ordered).2
-
-/-- The selected histories are uniformly ready from their physical cuts
-with the one extra unit. The original reply provided the background jets
-on the larger forward rays before the final restriction.
-Source: `03-separation.tex:91–112,1335–1392`; `04-calculus.tex:46–77,795–812`. -/
-theorem boundedFamily_uniformFrom (regime : PacketRegimeWitness C) (A : ControlledPacketTests F b W ι)
-    (B : ControlledPacketTests F b R κ) (index : κ → ι)
-    (free : ∀ a, (B.test a).path.freeLog = (A.test (index a)).path.freeLog)
-    (cut : ∀ a, (A.test (index a)).workingAnchor - W.backstep ≤ (B.test a).workingAnchor - R.backstep)
-    (D : ControlledPacketTests F b R ℕ) (select : ℕ → κ)
-    (same : ∀ q, (D.test q).path = (B.test (select q)).path)
-    (delay : ∀ q, (B.test (select q)).workingAnchor - R.backstep + 1 < (D.test q).workingAnchor - R.backstep)
-    (shape : ∀ e ∈ D.threshold.comparisons, RateGapExpression e.1)
-    (ready : ∀ H : RateThreshold m, CommonFar A H →
-      ∀ᶠ q in atTop, ∀ u, (D.test q).workingAnchor - R.backstep - 1 ≤ u →
-        H.Ready (A.test (index (select q))).path u) :
-    D.UniformClockFreeThresholds := by
-  intro G _ names back le
-  obtain ⟨level, bound⟩ := G.exists_rateGapLevel (fun e he => by
-    obtain ⟨t, ht, eq⟩ := names e he
-    rw [eq]
-    exact shape t ht)
-  obtain ⟨H, common, transfer⟩ := boundedFamily_levelsFrom regime A B index free cut level
-  obtain ⟨first, paid⟩ := eventually_atTop.mp (ready H common)
-  refine ⟨first, fun q after u past => ?_⟩
-  have ready := paid q after u (by linarith)
-  have held := transfer (select q) u (by linarith [delay q]) ready
-  rw [same q]
-  exact bound _ _ held
-
-#print axioms boundedFamily_levelsFrom
-#print axioms boundedFamily_uniformFrom
 
 end Hilbert16.CleanRoom.JointGrowth

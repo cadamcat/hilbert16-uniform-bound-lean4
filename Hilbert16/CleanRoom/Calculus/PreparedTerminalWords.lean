@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesLeft
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.CertifiedWordData
 import Hilbert16.CleanRoom.Calculus.PreparedDerivativeFamilies
 import Hilbert16.CleanRoom.Calculus.PreparedDerivativeSuccessors
-import Hilbert16.CleanRoom.Calculus.PreparedTerminalSuccessors
-import Hilbert16.CleanRoom.Calculus.RetainedDerivativePackets
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.IndependentDerivatives.DerivHistories
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
-import Hilbert16.Separation.SuccessorFamilies
 /-! # The prepared answers of a finite derivative request
 
 All derivative requests draw their first tests from one answer of the
@@ -30,7 +9,6 @@ same base histories, retaining the numerical receipts.
 Source: `03-separation.tex:91–112,142–172`; `04-calculus.tex:245–313,356–402`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -113,9 +91,5 @@ theorem exists_joinless_word_request (L : ℕ) (Q : PacketRequest m n k b) (join
       · exact (ih v old).trans (unionReq_refines_right _ _)
   exact ⟨joined words, joinless words, fun w hw =>
     contained words w (Finset.mem_toList.mpr (Hilbert16.OrdinaryPacketPackages.mem_wordsUpTo.mpr hw))⟩
-
-#print axioms PreparedTerminalSuccessors.words
-#print axioms PreparedTerminalSuccessors.wordAnswer
-#print axioms exists_joinless_word_request
 
 end Hilbert16.CleanRoom.JointGrowth

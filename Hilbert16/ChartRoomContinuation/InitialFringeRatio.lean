@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.BandPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Pointwise
-import Hilbert16.PackageProofs.RetainedContours.Construction.Regime
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
 import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart3
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 noncomputable section
 
 namespace Hilbert16.PackageProofs.RetainedContours
@@ -101,8 +92,6 @@ theorem fringe_ratio_before_upper (σ : Bool) {j i l : Fin m} (hji : j < i) (hil
   unfold gapRatio
   calc ((D σ j).scale l (atHeight σ u t)).re ≤ _ := this
     _ = _ := by ring
-
-#print axioms fringe_ratio_before_upper
 
 end Setup
 

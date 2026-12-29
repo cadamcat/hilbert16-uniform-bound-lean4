@@ -1,7 +1,5 @@
 import Hilbert16.ScalarSubdivision.ConjugateGrouping
-import Hilbert16.ScalarSubdivision.ConjugatePoleMultisets
 import Hilbert16.ScalarSubdivision.PoleCorrectionBounds
-import Hilbert16.ScalarSubdivision.PoleExtraction
 /-! # Conjugation-compatible extraction labels for far poles -/
 
 noncomputable section
@@ -102,9 +100,5 @@ theorem poleReciprocalUnit_real {q : ℕ} (poles : Fin q → ℂ) (large : Fin q
     rw [small_poleRatio_label_canonical (poles k) (large k) hu hδ (hp k) (hratio k)]
   rw [heq]
   exact hreal
-
-#print axioms small_poleRatio_label_canonical
-#print axioms poleAmplitude_real
-#print axioms poleReciprocalUnit_real
 
 end Hilbert16.ScalarSubdivision

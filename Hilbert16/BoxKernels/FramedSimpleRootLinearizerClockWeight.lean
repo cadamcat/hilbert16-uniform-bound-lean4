@@ -1,10 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.FramedBoxPureTimeClockedFactorLt
 import Hilbert16.BoxKernels.FramedSimpleRootLinearizerClock
+import Hilbert16.BoxKernels.FramedBoxPureTimeClockedFactorLt
 /-!
 # Clock linearizer and pure-time profile weight
 
@@ -82,5 +78,3 @@ theorem exists_framed_simple_root_linearizer_clock_weight
     exists_framed_simple_root_linearizer_clock F N hsimple⟩
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root_linearizer_clock_weight

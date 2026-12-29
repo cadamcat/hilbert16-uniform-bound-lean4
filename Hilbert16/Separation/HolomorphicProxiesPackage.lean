@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.FinalProxyFamily
 import Hilbert16.Separation.FirstBandBarrierDerivative
-import Hilbert16.Separation.LateralGluing
 import Hilbert16.Separation.Pending.NonfinalProxyAssembly
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
 /-!
 Holomorphic proxies at the first band on a common narrowed full coupled
 domain: corrected later rates, their lifted logarithms and positive proxy
@@ -58,17 +47,4 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {A : ControlledPacketTests F b R ι} {E : ∀ i, PacketEvaluation C (A.test i)}
   {p : Fin m} {ell : Space m}
 
-/-- Holomorphic proxies exist for every first-band coupled family: at the
-final retained index by the explicit final model, and otherwise by the
-side construction for holomorphic first-band rates. -/
-theorem separation_holomorphic_proxies_proof (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (_S : CoupledSourceEnvelope G)
-    (hp : p.val = 0) :
-    Nonempty (CoupledProxyFamily G) := by
-  by_cases hlast : p.val + 1 = m
-  · exact exists_final_coupled_proxy_family G Q hlast
-  · exact exists_firstBand_nonfinal_coupled_proxy_family G Q hp (by have := p.isLt; omega)
-
 end Hilbert16.Blueprint.Packages
-
-#print axioms Hilbert16.Blueprint.Packages.separation_holomorphic_proxies_proof

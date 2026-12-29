@@ -1,44 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTrialResidualBound
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeRoot
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeTrial
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FamilySheets
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.SheetClauses
-import Hilbert16.CleanRoom.Calculus.SheetFamily
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SheetSeamClause
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # Comparison estimates for a family of recorded sheets
 
 Combine the real, band and terminal estimates on a common far region.
 Source: `04-calculus.tex:46–77,675–694,825–1004`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -148,32 +115,6 @@ theorem Family.comparisonServed_at_rate (fam : G.Family A) (fit : G.InBox Q V)
     exact ⟨t, log, lift, first, fun h rep' => (band h rep').trans enlarge,
       fun h => (terminal h).trans enlarge⟩
 
-/-- The comparison clauses for one family follow from its recorded sheets and real-column estimates. -/
-theorem Family.comparisonServed (fam : G.Family A) (fit : G.InBox Q V)
-    (sheets : FamilySheets G.branch W.chart G.room G.wide G.centre G.old G.tag V A
-      weight G.sidePower N broad M ρ broadRadius C p)
-    (C0 : 0 < C) (D0 : 0 < D) (commonR : CommonFar A farR)
-    (columns : ∀ i t, (A.test i).workingAnchor - Q.backstep ≤ t → farR.Ready (A.test i).path t →
-      ∃ δ : ℝ, 0 < δ ∧ ∀ s ∈ Ioo t (t + δ), ∀ a, 0 < a → a ≤ N → ∀ l,
-        ‖realJet a (fun s => (G.wide.value (packetRealSourcePath (A.test i) s) l : ℂ)) s‖ ≤ D ∧
-        ∀ L', |t - (A.test i).path.anchor| ≤ L' →
-          ‖realJet a (fun s => (G.wide.value (packetRealSourcePath (A.test i) s) l : ℂ)) s‖ ≤
-            (small L').value t)
-    (words : ∀ word ∈ Q.derivatives, word.length ≤ M)
-    (order : r < N) (deep : N ≤ M) (jet : N ≤ Q.jetOrder) (taylor : N ≤ Q.taylorOrder)
-    (limit : ∀ t ∈ Q.ordinary.larger, t ∈ L.complexDomain ∧
-      L.complexInput t ∈ Metric.ball (Blueprint.complexify (Fin.append b u)) ρ) :
-    ∃ (far : RateThreshold m) (K : ℝ), CommonFar A far ∧ 0 < K ∧
-      ComparisonFamilyServed G.graph broad N r A far
-        (fun i => pathMark G.old S.context.firstBand (A.test i).path.freeLog)
-        (fun _ _ => (G.tag, none)) broadRadius K p small := by
-  obtain ⟨far, K, common, positive, serve⟩ :=
-    fam.comparisonServed_at_rate fit sheets C0 D0 commonR columns words order deep jet taylor limit
-  exact ⟨far, K, common, positive, serve p le_rfl⟩
-
 end SheetGraph
-
-#print axioms SheetGraph.Family.comparisonServed_at_rate
-#print axioms SheetGraph.Family.comparisonServed
 
 end Hilbert16.CleanRoom

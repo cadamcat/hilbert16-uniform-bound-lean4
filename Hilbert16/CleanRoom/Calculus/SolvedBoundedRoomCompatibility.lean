@@ -1,28 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.NativeWindowFrameClassDefs
-import Hilbert16.CleanRoom.Calculus.RoomServing
-import Hilbert16.CleanRoom.Calculus.SelectedWindowEquationSchedule
-import Hilbert16.CleanRoom.Calculus.SheetGraph
 import Hilbert16.CleanRoom.Calculus.SolvedWindowBoundedOrders
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSlotChart
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
 import Hilbert16.CleanRoom.Calculus.WindowRoomCompatibility
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 /-! # One solved room for fitted requests of bounded orders -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.SheetGraph
 
@@ -55,7 +36,5 @@ theorem wideChartCore_servesThroughOrders (G : SheetGraph X L weight)
   refine ⟨cap, near, positive, room, backgrounds.slowBackgroundsIn, fun Q hj ht angles => ?_⟩
   obtain ⟨jets, paid⟩ := serve Q hj ht angles
   exact ⟨jets, paid.servesRoomsWith⟩
-
-#print axioms wideChartCore_servesThroughOrders
 
 end Hilbert16.CleanRoom.SheetGraph

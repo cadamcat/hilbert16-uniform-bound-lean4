@@ -1,16 +1,11 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.MemberControls
-import Hilbert16.CleanRoom.Calculus.StripFamily
 /-! # Tests on a geometry of solved determinations
 
 A free path, an ordinary test and an angular geometry of the path whose rooms the test reaches inside the larger box
 of a request form a test of the request, with its working anchor at the prescribed backstep after the start of the
 geometry. Source: `04-calculus.tex:36–77,705–711,747–786`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -47,16 +42,6 @@ variable {W : PacketRequest m n k b} {path : FreePath F} {O : OrdinaryTest n b W
   {weight : W.minimumSideWeight ≤ G.sideWeight} {epsilon : ∀ j, G.epsilon j ≤ W.maximumJoinEpsilon j}
   {range : ∀ sign j z, z ∈ (G.room sign j).domain → z ∈ O.domain ∧ O.value z ∈ W.ordinary.larger}
   {start : O.start ≤ G.commonStart}
-
-theorem geometryTest_path : (geometryTest W path O G anchor order weight epsilon range start).path = path := rfl
-
-theorem geometryTest_ordinary : (geometryTest W path O G anchor order weight epsilon range start).ordinary = O := rfl
-
-theorem geometryTest_geometry : (geometryTest W path O G anchor order weight epsilon range start).geometry = G := rfl
-
-theorem geometryTest_cut :
-    (geometryTest W path O G anchor order weight epsilon range start).workingAnchor - W.backstep = G.commonStart :=
-  add_sub_cancel_right _ _
 
 end
 

@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.Calculus.JetFiltration
 /-! # Taylor expansion along a short segment with all derivatives
@@ -13,7 +12,6 @@ with every derivative in the remaining inputs. The remainder is estimated as a d
 no smallness is differentiated.
 Source: `04-calculus.tex:1009–1031`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -558,7 +556,5 @@ theorem segment_taylor (large : Tendsto Λ H atTop) (j : Fin q → Fin e) (u : I
   have start : segmentPoint φ j δ i 0 y = φ i y := by
     simp [segmentPoint]
   rw [first, start]
-
-#print axioms segment_taylor
 
 end Hilbert16.CleanRoom.Series

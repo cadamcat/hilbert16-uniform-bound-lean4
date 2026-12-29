@@ -1,16 +1,6 @@
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Hilbert16.Preparation.Statements
-import Hilbert16.SetCells.Reduced.Defs
 import Hilbert16.SetCells.Reduced.Power
-import Hilbert16.SetCells.Reduced.Pullback
-import Hilbert16.SetCells.Reduced.RSets
-import Hilbert16.SetCells.Reduced.Recenter
-import Hilbert16.SetCells.Reduced.ReducedOn
-import Hilbert16.SetCells.Reduced.TwoCenters
-import Hilbert16.SetCells.Reduced.Writing
-import Hilbert16.SetCells.Reduced.WritingOps
 /-!
 # Functions reduced on a set pulled back along a power map
 

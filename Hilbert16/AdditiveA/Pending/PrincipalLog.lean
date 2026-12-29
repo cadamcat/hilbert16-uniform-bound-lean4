@@ -1,10 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.PassageDefs
 import Hilbert16.AdditiveA.Pending.PolygonStar
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveExtendedPolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # The lateral logarithm is principal off the far side of the negative ray -/
 
 noncomputable section

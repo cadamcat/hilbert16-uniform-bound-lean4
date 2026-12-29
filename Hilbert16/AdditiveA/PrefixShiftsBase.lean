@@ -1,22 +1,4 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
 import Hilbert16.AdditiveA.DispersalEstimates
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.OneRateLayers.Pending.TsumAnalytic
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Prefix data of an additive charge dispersal, first part: presentation, bins, small arguments
 
@@ -173,13 +155,6 @@ lemma contDiff_smoothStep (r : ℕ∞) : ContDiff ℝ r smoothStep :=
       ((contDiff_powInvGlue r 0).comp (contDiff_const.sub contDiff_id)))
     fun u => (smoothStep_denom_pos u).ne'
 
-lemma smoothStep_nonneg (u : ℝ) : 0 ≤ smoothStep u :=
-  div_nonneg (powInvGlue_nonneg 0 u) (smoothStep_denom_pos u).le
-
-lemma smoothStep_le_one (u : ℝ) : smoothStep u ≤ 1 :=
-  div_le_one_of_le₀ (le_add_of_nonneg_right (powInvGlue_nonneg 0 (1 - u)))
-    (smoothStep_denom_pos u).le
-
 lemma smoothStep_eq_zero_of_nonpos {u : ℝ} (hu : u ≤ 0) : smoothStep u = 0 := by
   unfold smoothStep
   rw [powInvGlue_eq_zero_of_nonpos 0 hu, zero_div]
@@ -195,20 +170,6 @@ def binBump (u : ℝ) : ℝ :=
 lemma contDiff_binBump (r : ℕ∞) : ContDiff ℝ r binBump :=
   ((contDiff_smoothStep r).comp (contDiff_id.add contDiff_const)).sub (contDiff_smoothStep r)
 
-lemma binBump_nonneg (u : ℝ) : 0 ≤ binBump u := by
-  unfold binBump
-  by_cases hu : u ≤ 0
-  · rw [smoothStep_eq_zero_of_nonpos hu, sub_zero]
-    exact smoothStep_nonneg _
-  · rw [smoothStep_eq_one_of_one_le (by linarith : 1 ≤ u + 1)]
-    linarith [smoothStep_le_one u]
-
-lemma binBump_le_one (u : ℝ) : binBump u ≤ 1 := by
-  have h1 := smoothStep_le_one (u + 1)
-  have h2 := smoothStep_nonneg u
-  unfold binBump
-  linarith
-
 lemma binBump_eq_zero_of_le_neg_one {u : ℝ} (hu : u ≤ -1) : binBump u = 0 := by
   unfold binBump
   rw [smoothStep_eq_zero_of_nonpos (by linarith), smoothStep_eq_zero_of_nonpos (by linarith),
@@ -217,14 +178,6 @@ lemma binBump_eq_zero_of_le_neg_one {u : ℝ} (hu : u ≤ -1) : binBump u = 0 :=
 lemma binBump_eq_zero_of_one_le {u : ℝ} (hu : 1 ≤ u) : binBump u = 0 := by
   unfold binBump
   rw [smoothStep_eq_one_of_one_le (by linarith), smoothStep_eq_one_of_one_le hu, sub_self]
-
-lemma binBump_support_bounds {u : ℝ} {p : ℤ} (h : binBump (u - p) ≠ 0) :
-    (p : ℝ) - 1 < u ∧ u < (p : ℝ) + 1 := by
-  constructor
-  · by_contra hle
-    exact h (binBump_eq_zero_of_le_neg_one (by linarith))
-  · by_contra hge
-    exact h (binBump_eq_zero_of_one_le (by linarith))
 
 lemma binBump_eq_zero_outside_window {p₀ p : ℤ} {v : ℝ}
     (hv1 : (p₀ : ℝ) - 1 / 2 < v) (hv2 : v < (p₀ : ℝ) + 3 / 2)

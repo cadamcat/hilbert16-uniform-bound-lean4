@@ -1,16 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.OneRateLayers.PathSupply.OnPath.CxBoundary
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxCapped
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxDependent
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.CxValues
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealFree
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealGood
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealInduction
-import Hilbert16.OneRateLayers.PathSupply.OnPath.RealPaths
 /-!
 # Vertical control of every node
 

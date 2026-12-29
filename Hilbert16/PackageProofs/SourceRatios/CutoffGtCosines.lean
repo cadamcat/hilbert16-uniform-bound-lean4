@@ -1,6 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
-import Hilbert16.PackageProofs.SourceRatios.FringeComparisons
 import Hilbert16.PackageProofs.SourceRatios.InnerSourceCosines
 /-!
 # Comparison of retained phases and cosines

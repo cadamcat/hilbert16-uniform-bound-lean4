@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Restriction.Core
 import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
 /-!
 # Packet bounds of a restricted core
@@ -248,9 +239,6 @@ def ofIndex {B : UniformPacketBounds A E} (s : PacketSourceIndex (D.toUniformBou
   word_requested := s.word_requested
   direction := s.direction
   index := s.index
-
-theorem ofIndex_term {B : UniformPacketBounds A E} (s : PacketSourceIndex (D.toUniformBounds B)) :
-    s.term = D.toSource (D.ofIndex s).term := rfl
 
 theorem ofIndex_active {B : UniformPacketBounds A E}
     (s : PacketSourceIndex (D.toUniformBounds B)) : s.active = (D.ofIndex s).active := by

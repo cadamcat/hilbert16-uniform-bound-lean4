@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 /-!
@@ -622,7 +619,6 @@ private lemma exists_root_unique_on_ball {B r c : ℝ} (hB : 0 < B) (hr : 0 < r)
 fixed point remains inside the uniqueness disc, and the Cauchy estimates keep
 the state derivative away from zero throughout that disc. -/
 
-
 private def rbZeroState {𝕜 : Type*} [Zero 𝕜] {n : ℕ} (j : Fin n) (x : Fin n → 𝕜) : Fin n → 𝕜 :=
   Function.update x j 0
 
@@ -720,7 +716,6 @@ private def rbStateCoordinateEquiv (j : Fin n) (L : (Fin n → 𝕜) →L[𝕜] 
     (rbStateCoordinateLinear j (rbStateCoordinateInverseForm j L))
     (rbStateCoordinate_inverse_left j L hL) (rbStateCoordinate_inverse_right j L hL)
 
-
 private theorem rbAnalyticInverseAt (f : E → F) (c : E) (hf : AnalyticAt 𝕜 f c)
     (i : E ≃L[𝕜] F) (hi : fderiv 𝕜 f c = i.toContinuousLinearMap) :
     ∃ g : F → E, AnalyticAt 𝕜 g (f c) ∧ g (f c) = c ∧
@@ -741,7 +736,6 @@ private theorem rbAnalyticInverseAt (f : E → F) (c : E) (hf : AnalyticAt 𝕜 
   · exact R.left_inv hc
   · exact R.eventually_left_inverse hc
   · exact R.eventually_right_inverse' hc
-
 
 private def rbReplaceState (j : Fin n) (f : (Fin n → 𝕜) → 𝕜) (x : Fin n → 𝕜) : Fin n → 𝕜 :=
   Function.update x j (f x)
@@ -804,7 +798,6 @@ private theorem rbAnalyticStateCoordinateInverse (f : (Fin n → 𝕜) → 𝕜)
   have hcoord := congrFun hy k
   simpa [rbReplaceState, Function.update_of_ne hk] using hcoord
 
-
 private theorem rbAnalyticMovingRoot (f : (Fin n → 𝕜) → 𝕜)
     (j : Fin n) (c : Fin n → 𝕜) (hf : AnalyticAt 𝕜 f c) (hfc : f c = 0)
     (hstate : fderiv 𝕜 f c (Pi.single j 1) ≠ 0) :
@@ -861,8 +854,6 @@ private theorem rbAnalyticMovingRoot (f : (Fin n → 𝕜) → 𝕜)
       have heq : Function.update x j (root x) = x := by
         rw [← hxroot, Function.update_eq_self]
       simpa only [hx.1, heq] using hx.2
-
-
 
 /-- Appending a last coordinate, as a continuous linear map. -/
 def rbAppendCLM (m : ℕ) : (ComplexSpace m × ℂ) →L[ℂ] ComplexSpace (m + 1) :=
@@ -1153,12 +1144,6 @@ private theorem rb_packed_mem_poly {k r : ℕ} {ω₀ : Space k} {ζ₀ : ℂ} {
       simp [rbAppendCLM_apply, Fin.append_right_eq_snoc, Fin.snoc_last]
     rw [hlast]
     exact hζ'
-
-private theorem rb_param_blocks_eq {k r : ℕ} (w : ComplexSpace (k + r + 1)) :
-    (fun i : Fin k => (rbBaseParamCLM k r w) (Fin.castAdd r i)) = argOrdC w ∧
-      (fun j : Fin r => (rbBaseParamCLM k r w) (Fin.natAdd k j)) = argProfC w := by
-  rw [rbBaseParamCLM_apply]
-  constructor <;> funext i <;> simp [argOrdC, argProfC, Fin.append_left, Fin.append_right]
 
 private theorem rbBaseParam_dropLast {k r : ℕ} (w : ComplexSpace (k + r + 1)) :
     rbBaseParamCLM k r w = fun i => w i.castSucc := by
@@ -1715,6 +1700,5 @@ theorem exists_root_branch (D : ℕ) (M₀ ρ m : ℝ) (hM₀ : 0 < M₀) (hρ :
     linarith
   · intro w hw
     exact ⟨hconjBase w hw, hstateDerivConj w hw⟩
-
 
 end Hilbert16.BoxKernels

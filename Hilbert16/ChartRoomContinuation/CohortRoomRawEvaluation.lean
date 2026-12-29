@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
 import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
 import Hilbert16.RawPackets.ChartFrameRawSource
 /-! # Evaluation of a chart raw source on tested ordinary inputs -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets
@@ -130,7 +115,5 @@ theorem chartFrameRawSource_rawEvaluation_on_rooms (source : ChartFrameRawSource
     Nonempty (PacketRawEvaluation seed) := by
   rcases source with ⟨d, K, model, input, word, array, J, hm, rfl, retag⟩
   exact chartFrame_rawEvaluation_on_rooms_of_retag retag regular frame seed terminal H coverage ready inside
-
-#print axioms chartFrameRawSource_rawEvaluation_on_rooms
 
 end Hilbert16.RawPackets

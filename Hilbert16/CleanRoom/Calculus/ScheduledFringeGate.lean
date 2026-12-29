@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeCost
-import Hilbert16.CleanRoom.Calculus.ScheduledFringePhase
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeScale
-import Hilbert16.CleanRoom.Calculus.ScheduledScaleJump
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.Separation.GoodPhase
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeCost
 /-! # The common threshold for the short extension
 
 The rate gap determines the phase room, the logarithmic gap
@@ -18,7 +7,6 @@ controls the real scale, and the previous join supplies the
 comparison between the two determinations.
 Source: `02-flags.tex:305–336,581–634`, `03-separation.tex:959–1115,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -86,7 +74,5 @@ theorem fringeGate (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A.t
   have term : Real.exp (1 - (T.path.referenceLog j u - T.path.referenceLog q u)) ≤ δ / 1026 :=
     (Real.le_log_iff_exp_le (by positivity)).mp (by linarith)
   linarith
-
-#print axioms fringeGate
 
 end Hilbert16.CleanRoom.Route

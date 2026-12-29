@@ -1,15 +1,4 @@
-import Hilbert16.Blueprint.AffineOrdinaryInputs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.Affine.Coherence
-import Hilbert16.OrdinaryPacketPackages.Affine.Core
-import Hilbert16.OrdinaryPacketPackages.Affine.Ordinary
-import Hilbert16.OrdinaryPacketPackages.Affine.Push
-import Hilbert16.OrdinaryPacketPackages.Affine.Requests
-import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
-import Hilbert16.OrdinaryPacketPackages.Affine.Tests
 /-!
 # Packet tests carried back and forth by an affine ordinary change
 
@@ -21,7 +10,6 @@ samples of a controlled family lie in its ordinary domains.
 Source: 04-calculus.tex:34–41,185–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates.AffineSupply
@@ -77,12 +65,6 @@ theorem pushPacketTest_pullPacketTest (L : Space n ≃L[ℝ] Space n)
     {R : PacketRequest m n k b} (T : PacketTest F n b R) :
     pushPacketTest b c L (pullPacketTest b c L T) = T :=
   packetTest_eq rfl HEq.rfl (affineOrdinaryTest_symm_affineOrdinaryTest L T.ordinary) rfl
-
-/-- A new test carried to the old germ point and back is the same new test. -/
-theorem pullPacketTest_pushPacketTest (L : Space n ≃L[ℝ] Space n)
-    {W : PacketRequest m n k b} (T : PacketTest F n c (pullRequest b c L W)) :
-    pullPacketTest b c L (pushPacketTest b c L T) = T :=
-  packetTest_eq rfl HEq.rfl (affineOrdinaryTest_affineOrdinaryTest_symm L T.ordinary) rfl
 
 /-- Finite-jet equivalence of old tests at a real point of both ordinary
 domains gives finite-jet equivalence of the tests carried to the new germ

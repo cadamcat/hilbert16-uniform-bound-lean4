@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.Calculus.PreparedDiskRescale
 import Hilbert16.CleanRoom.Calculus.PreparedNativeBackgroundDisk
 /-! # The prepared disk of a gap comparable to its endpoints -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -35,7 +34,5 @@ theorem BandDetermination.comparableGap_bound_on_preparedDisk (D : BandDetermina
     _ ≤ C * P.referenceLog i u + C * P.referenceLog j u := add_le_add (iBound z insideI) (jBound z insideJ)
     _ ≤ _ := by linarith only [mul_le_mul_of_nonneg_left iLe Cnonnegative,
       mul_le_mul_of_nonneg_left jLe Cnonnegative]
-
-#print axioms BandDetermination.comparableGap_bound_on_preparedDisk
 
 end Hilbert16.CleanRoom

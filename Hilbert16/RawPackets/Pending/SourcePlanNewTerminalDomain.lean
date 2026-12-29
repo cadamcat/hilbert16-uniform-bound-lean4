@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
 /-! # New terminal domains of canonical source plans
 
 The finite children of a retained transition are the same in both source
@@ -23,7 +9,6 @@ was already new in the original requests.
 Source: `03-separation.tex:91–112`; `04-calculus.tex:101–158`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.OrdinaryPacketPackages
@@ -132,7 +117,5 @@ theorem sourcePlan_newTerminalDomain (C : PacketCore Tag F n b)
     left
     refine ⟨t, htL, htK, mem_baseTransition_of_window C t ?_⟩
     exact mem_transitionWindowDomains C t sign α hα a ha hcase
-
-#print axioms sourcePlan_newTerminalDomain
 
 end Hilbert16.RawPackets

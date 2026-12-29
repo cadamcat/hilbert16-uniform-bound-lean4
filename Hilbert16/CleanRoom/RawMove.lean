@@ -1,17 +1,8 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.ListedLawDefs.Recorded
 import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.LocalElimination.TestLaws
 /-! # Ordinary substitutions of a complete library of raw expressions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Move
@@ -42,14 +33,5 @@ theorem RawPull.pulls (h : M.RawPull Y) (j : Fin (d+1)) :
 def rawSlots (h : M.RawPull Y) (j : Fin (d+1)) : RealPacketField Tag F l c :=
   realize (h.choose j) ((h.listed M Y).complex j) fun x hx => by
     rw [((h.pulls M Y j).2.2.1 x hx).1,Complex.ofReal_im]
-
-theorem raw_value (h : M.RawPull Y) (j : Fin (d+1)) {x : Space (l+k)}
-    (hx : x ∈ (M.rawSlots Y h j).core.realDomain) :
-    M.input k x ∈ (Y j).core.realDomain ∧
-    (M.rawSlots Y h j).value x = (Y j).value (M.input k x) := by
-  have step := h.pulls M Y j
-  exact ⟨(step.2.1 x).mp hx, (congrArg Complex.re (step.2.2.1 x hx).1).trans (Complex.ofReal_re _)⟩
-
-#print axioms raw_value
 
 end Hilbert16.CleanRoom.Move

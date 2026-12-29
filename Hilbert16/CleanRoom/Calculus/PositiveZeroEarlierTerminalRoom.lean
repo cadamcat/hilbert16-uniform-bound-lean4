@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FirstLeaf
-import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveTerminalChain
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequest
 import Hilbert16.Separation.Pending.BackgroundChildrenRoom
-import Hilbert16.Separation.Pending.UniformTerminalFamily
 /-!
 # A compact terminal room at the germ for a leaf with zero earlier subtrees
 
@@ -419,7 +403,5 @@ theorem exists_zero_earlier_terminal_room (C : PacketCore Tag F n b) (ν : Retes
     have hz_ball : z ∈ Metric.ball (fun j => (b j : ℂ)) ρ :=
       Metric.closedBall_subset_ball (half_lt_self hρ) hz
     exact (hρball z hz_ball).2 q l sign c hc hcb
-
-#print axioms exists_zero_earlier_terminal_room
 
 end Hilbert16.Separation

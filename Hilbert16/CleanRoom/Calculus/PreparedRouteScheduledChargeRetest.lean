@@ -1,32 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledCharged
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEarlierUncut
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledFreeRoomHistory
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledGraphRecipe
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledInitial
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPlain
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPositionNumber
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetainedCharge
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceModerate
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSuffixMap
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledUncutCorrection
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.PrefixSupport
 /-! # Transport of the denominator list through a chronological retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -85,14 +60,5 @@ theorem paired (paid : ChargedSince D start β) (old : D.NoCut) (good : E.NoCut)
   intro δ member neg
   obtain ⟨b, hb, bound⟩ := cost δ member neg
   exact ⟨b, hb.trans up, bound⟩
-
-theorem retest (paid : ChargedSince D start β) (old : D.NoCut)
-    (whole : p.Chronological s compare) :
-    ∃ skip, skip ≤ 1 ∧ ChargedSince E (start+skip) (extendScaleCoefficient p.node β) := by
-  obtain ⟨skip, le, _, pairs⟩ := whole.2.2
-  exact ⟨skip, le, paid.paired old (whole.noCut old) pairs⟩
-
-#print axioms paired
-#print axioms retest
 
 end Hilbert16.CleanRoom.Route.ChargedSince

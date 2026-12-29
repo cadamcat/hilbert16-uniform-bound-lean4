@@ -1,25 +1,5 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
-import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.FringeReads
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedLabelGrowth
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.Retest.PrefixSupport
 /-! # The sheet read with the old column bounds
 
 The main member, its backgrounds, the equations and the owning
@@ -29,7 +9,6 @@ Source: `03-separation.tex:149–205`;
 `04-calculus.tex:101–127,223–241,905–977,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -73,8 +52,5 @@ theorem quietSheet_of_column_sources
     fun l sl word hw => (prior.jets l sl word hw).trans le, fun a ν ha at' label => ?_⟩
   have old := (source_bound (symbols := contextSymbols S) (A₀ := A)).mp (prior.raws a ν ha at' label)
   exact (source_bound (symbols := contextSymbols S) (A₀ := A)).mpr (pay a ν ha at' label old)
-
-#print axioms quietSheet_of_column_sources
-#print axioms QuietReadAt.mono
 
 end Hilbert16.CleanRoom.Series

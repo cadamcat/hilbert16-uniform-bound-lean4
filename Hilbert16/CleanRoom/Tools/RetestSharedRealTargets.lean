@@ -1,19 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Cast
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.CastValue
-import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.RetestFormalZeroUniqueness
-import Hilbert16.Retest.PrefixSupport
 /-! # Real target transport between packet frames with common physical values -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -93,19 +83,5 @@ theorem PacketTargets.normalizedValue_real (T : PacketTargets C R) (ν : FlagExp
   simp only [T.exp_logarithm_eq_scale]
   rw [RepresentativeAt.value_eq_of_eq (T.central q) (C.realCentral _ (T.point_admissible q)) (T.lift_real q) rfl,
     C.realFunction_identity]
-
-theorem PacketTargets.transferReal_normalizedValue (T : PacketTargets C R)
-    (room : ∀ q, T.point q ∈ Q.realDomain)
-    (scale : ∀ q, Q.realScaleFunction (T.point q) = C.realScaleFunction (T.point q))
-    (background : ∀ q, Q.realBackgroundFunction (T.point q) = C.realBackgroundFunction (T.point q))
-    (same : ∀ q, Q.realFunction (T.point q) = C.realFunction (T.point q)) (ν : FlagExponent m) (q : ℕ) :
-    (T.transferReal room scale background).normalizedValue ν q = T.normalizedValue ν q := by
-  rw [PacketTargets.normalizedValue_real,PacketTargets.normalizedValue_real]
-  change _ * Q.realFunction (T.point q) = _
-  rw [same q]
-  rfl
-
-#print axioms PacketTargets.transferReal
-#print axioms PacketTargets.transferReal_normalizedValue
 
 end Hilbert16.Blueprint

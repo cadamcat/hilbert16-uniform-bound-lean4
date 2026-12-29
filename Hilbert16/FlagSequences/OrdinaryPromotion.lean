@@ -1,11 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FlagSequences.ExponentTransport
 import Hilbert16.FlagSequences.ExtensionTransport
-import Hilbert16.FlagSequences.Extensions
-import Hilbert16.FlagSequences.InitialPromotion
-import Hilbert16.FlagSequences.PromotionSaturation
+import Hilbert16.FlagSequences.PromotionSelection
+import Hilbert16.FlagSequences.FreeExtensionSaturation
 /-!
 # Promotion of a vanishing ordinary coordinate
 
@@ -65,39 +61,11 @@ def ordinaryPromotionOfSaturatedExtension {m k n : ℕ} {F : FlagSignature m k}
       retained_ordinary_projection]
     exact E.recovery sign hsign (D.subsequence q)
 
-/-- Promote one signed vanishing ordinary coordinate, preserving every old
-free node and every other ordinary slot, without increasing ordinary dimension.
-Source: 02-flags.tex:159–188. -/
-theorem ordinary_promotion {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (hA : Saturated A.sequence)
-    (coordinate : Fin n) (sign : Bool)
-    (hzero : Tendsto (fun q => A.ordinary q coordinate) atTop (𝓝 0))
-    (hsign : ∀ q, 0 < lateralSign sign * A.ordinary q coordinate) :
-    Nonempty (OrdinaryPromotion A coordinate sign) := by
-  obtain ⟨E, D, hD, hfree, hdimension⟩ :=
-    saturated_ordinary_promotion_data A hA coordinate sign hzero hsign
-  exact ⟨ordinaryPromotionOfSaturatedExtension E D hD hfree hdimension sign hsign⟩
-
-#print axioms ordinaryPromotionOfSaturatedExtension
-#print axioms ordinary_promotion
-
 end Hilbert16.FlagSequences
 
 namespace Hilbert16.Blueprint.Packages
 
 open Set Filter
 open scoped Topology
-
-/-- Exact ordinary promotion preserving old free scales and the selected
-height invariant. Source: 02-flags.tex:17–23,159–188. -/
-theorem flag_ordinary_promotion_proof {m k n : ℕ} {F : FlagSignature m k}
-    (A : OrdinaryFlag F n) (hA : Saturated A.sequence)
-    (coordinate : Fin n) (sign : Bool)
-    (hzero : Tendsto (fun q => A.ordinary q coordinate) atTop (𝓝 0))
-    (hsign : ∀ q, 0 < lateralSign sign * A.ordinary q coordinate) :
-    Nonempty (OrdinaryPromotion A coordinate sign) :=
-  Hilbert16.FlagSequences.ordinary_promotion A hA coordinate sign hzero hsign
-
-#print axioms flag_ordinary_promotion_proof
 
 end Hilbert16.Blueprint.Packages

@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # The angular rooms of a finite request
 
@@ -59,21 +58,6 @@ def PacketTest.InAngularRoomsAt (T : PacketTest F n b R) (p : AngularParameters 
   ∀ sign (j : Fin m), j.val = 0 → ∀ u, (T.geometry.room sign j).start < u →
     -(1 / T.path.rate j u) ≤ (T.geometry.room sign j).lower u
 
-/-- The join angles of a test in angular rooms are at most the request's join ceilings: the
-ceiling bounds the actual angle (`PacketTest.join_epsilon_guard`).
-Source: `03-separation.tex:36–43,191–199`; `02-flags.tex:581–587`. -/
-theorem PacketTest.InAngularRoomsAt.epsilon_le {T : PacketTest F n b R} {p : AngularParameters m}
-    (h : T.InAngularRoomsAt p) (j : Fin m) : p.epsilon j ≤ R.maximumJoinEpsilon j := by
-  rw [← h.1 j]
-  exact T.join_epsilon_guard j
-
-/-- The rooms of a test of a finite request are angular rooms of the request at the request's
-own side parameter, at the test's own join angles (at most the request's ceilings,
-`PacketTest.InAngularRoomsAt.epsilon_le`).
-Source: `04-calculus.tex:36–37,46–52`; `02-flags.tex:597`; `03-separation.tex:36–43,138–140`. -/
-def PacketTest.InAngularRooms (T : PacketTest F n b R) : Prop :=
-  ∃ epsilon : Fin m → ℝ, T.InAngularRoomsAt ⟨R.minimumSideWeight, epsilon⟩
-
 /-- A controlled family of a finite request is in the request's angular rooms when its members
 are in the rooms at one common set of parameters: one side parameter, at least the request's,
 and one join angle at each level. Each angle is at most the request's join ceiling
@@ -85,23 +69,5 @@ Source: `04-calculus.tex:46–52,131–133,291–304`; `03-separation.tex:36–4
 `02-flags.tex:581–617`. -/
 def ControlledPacketTests.InAngularRooms {ι : Type} (A : ControlledPacketTests F b R ι) : Prop :=
   ∃ p : AngularParameters m, R.minimumSideWeight ≤ p.side ∧ ∀ i, (A.test i).InAngularRoomsAt p
-
-/-- A family is in the angular rooms exactly when it is in the rooms at one common set of
-parameters whose side is at least the request's and whose angles are at most the request's
-ceilings.
-Source: `03-separation.tex:36–43,191–204,1358`; `04-calculus.tex:46–52`. -/
-theorem ControlledPacketTests.InAngularRooms.iff_ceiling {ι : Type}
-    (A : ControlledPacketTests F b R ι) :
-    A.InAngularRooms ↔ ∃ p : AngularParameters m,
-      (R.minimumSideWeight ≤ p.side ∧ ∀ j, p.epsilon j ≤ R.maximumJoinEpsilon j) ∧
-        ∀ i, (A.test i).InAngularRoomsAt p := by
-  constructor
-  · rintro ⟨p, large, inside⟩
-    rcases isEmpty_or_nonempty ι with empty | ⟨⟨i⟩⟩
-    · exact ⟨⟨p.side, R.maximumJoinEpsilon⟩, ⟨large, fun _ => le_rfl⟩,
-        fun i => isEmptyElim i⟩
-    · exact ⟨p, ⟨large, (inside i).epsilon_le⟩, inside⟩
-  · rintro ⟨p, ⟨large, -⟩, inside⟩
-    exact ⟨p, large, inside⟩
 
 end Hilbert16.Blueprint

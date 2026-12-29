@@ -1,26 +1,5 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RawTaylorRepresentatives
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticDefects
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSources
-import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.Retest.PrefixSupport
 /-! # Bounds of the coefficients of the defects of the analytic output
 
 A coefficient of the defect of an output raw is a jet of a derivative of the operation at the
@@ -32,7 +11,6 @@ constant, and `K₀ ε` is at most the fraction `1 - lam` of the source's precis
 coefficient is absorbed by that source with a fixed constant.
 Source: `04-calculus.tex:407–452,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -288,10 +266,5 @@ theorem outputCoefFactor_absorb {z : ℂ} {r : ℕ} {K ε U K' P lam : ℝ} (hK 
     exact absorb_nonneg hA₀ hε hK' hU habs
 
 end Output
-
-#print axioms defectCoefZero_jet_le
-#print axioms defectCoefFactor_jet_le
-#print axioms outputCoefZero_absorb
-#print axioms outputCoefFactor_absorb
 
 end Hilbert16.CleanRoom.PositiveAnalytic

@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LogArgs
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedDomain
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Analyticity of logarithmic letter arguments
 
@@ -130,8 +121,5 @@ theorem logBase_open (M : MixedRoom D.spec) : IsOpen (logBase i j D M) := by
     (logArgsOf_analytic i j D hy).continuousAt.continuousWithinAt
   exact hc.isOpen_inter_preimage logChartSet_open
     (undampedMixedDomain_open D.spec M.amp M.inRad M.pSlack M.maxSlope)
-
-#print axioms logArgsOf_analytic
-#print axioms logBase_open
 
 end Hilbert16.TerminalAnnuli

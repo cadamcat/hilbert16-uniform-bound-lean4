@@ -1,11 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastChartDefs
-import Hilbert16.MixedLayers.FastHomologicalDefs
-import Hilbert16.MixedLayers.Pending.FastFieldJointAnalytic
-import Hilbert16.MixedLayers.Pending.InputJointRhsAnalytic
 import Hilbert16.MixedLayers.Pending.InputJointRhsCoefficient
+import Hilbert16.MixedLayers.Pending.InputJointRhsAnalytic
+import Hilbert16.MixedLayers.Pending.FastFieldJointAnalytic
 import Hilbert16.MixedLayers.Pending.StateJointDerivativeAnalytic
 /-! # Joint analytic functions behind the input coefficient equations -/
 

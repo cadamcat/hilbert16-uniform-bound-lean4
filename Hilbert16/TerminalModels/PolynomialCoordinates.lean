@@ -79,7 +79,4 @@ theorem eval_rectangular_sum (d : ℕ) (p : MvPolynomial (Fin 2) ℝ)
   conv_lhs => rw [polynomial_eq_rectangular_sum d p hp]
   simp [bivariateExponent, MvPolynomial.monomial_eq, mul_assoc]
 
-#print axioms polynomial_eq_rectangular_sum
-#print axioms eval_rectangular_sum
-
 end Hilbert16.TerminalModels

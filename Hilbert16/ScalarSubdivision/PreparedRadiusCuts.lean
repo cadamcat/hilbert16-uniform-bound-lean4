@@ -1,24 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PoleBandData
-import Hilbert16.ScalarSubdivision.PoleSubdivision
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedPoleRadii
-import Hilbert16.ScalarSubdivision.PreparedRadii
 import Hilbert16.ScalarSubdivision.PreparedRadiusRegularity
 import Hilbert16.ScalarSubdivision.RadiusCutSubdivision
-import Hilbert16.ScalarSubdivision.RadiusFamily
-import Hilbert16.ScalarSubdivision.RegularClockBands
-import Hilbert16.ScalarSubdivision.RegularPoles
-import Hilbert16.ScalarSubdivision.StratifiedClockSubdivision
-import Hilbert16.ScalarSubdivision.StratifiedPoleBands
-import Hilbert16.ScalarSubdivision.StratifiedPreparation
 /-! # Actual far and comparable cuts for all prepared pole radii -/
 
 noncomputable section
@@ -88,9 +69,5 @@ theorem PreparedPoleBand.far_piece_alternatives (E : PreparedPoleBand f F j i ea
   cases hb : b (radiusEnumeration (F.degree j.val) (max f.totalDegree g.totalDegree) r)
   · exact Or.inr (by simpa only [hb, radiusFarCondition] using h)
   · exact Or.inl (by simpa only [hb, radiusFarCondition] using h)
-
-#print axioms PreparedPoleBand.physicalRadiusFamily
-#print axioms PreparedPoleBand.radiusSubdivision
-#print axioms PreparedPoleBand.far_piece_alternatives
 
 end Hilbert16.ScalarSubdivision

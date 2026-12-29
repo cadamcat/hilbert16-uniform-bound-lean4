@@ -1,22 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.Terminal
-import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.TerminalComparisonPackage
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
 import Hilbert16.CleanRoom.Calculus.PositiveInsideWindow
-import Hilbert16.CleanRoom.Calculus.PositiveTerminalShift
 import Hilbert16.CleanRoom.Calculus.TerminalBoundedCertified
-import Hilbert16.Separation.Pending.ConvergentRealSubsequence
-import Hilbert16.Separation.Pending.TerminalCauchyWindowsExist
-import Hilbert16.Separation.TerminalComparisonPackage
 /-! # Local ordinary windows at terminal columns with bounded jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -78,7 +67,5 @@ theorem BoundedWindowCarried.exists_localWindow (h : BoundedWindowCarried T) :
   exact ⟨σ, mono, t, terminalLocalLimits_of_boundedTestStrips T' B' t room anchorLimit
     (fun q => test (σ q)) ⟨width, M, width_pos, M_nonneg, fun q => atStrip (σ q)⟩
     (fun q => same (σ q)) (fun q => behind (σ q))⟩
-
-#print axioms BoundedWindowCarried.exists_localWindow
 
 end Hilbert16.CleanRoom

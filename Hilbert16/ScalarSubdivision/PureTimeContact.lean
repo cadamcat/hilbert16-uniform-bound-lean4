@@ -1,7 +1,5 @@
 import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ContactBins
 import Hilbert16.ScalarSubdivision.ContactCharts
-import Hilbert16.ScalarSubdivision.DefinablePowers
 import Hilbert16.ScalarSubdivision.DefinableRationalPowers
 /-! # Contact baselines selected from bounded pure-time arguments -/
 
@@ -67,9 +65,5 @@ theorem exists_pureTime_contact_bins {r δ M η : ℝ}
   refine ⟨q, c, hc, fun b τ hb hτ hlow hupp => ?_⟩
   obtain ⟨i, hi⟩ := hcover _ (contactScale_ratio_bounds hb hτ hr hδ ⟨hlow, hupp⟩)
   exact ⟨i, contact_bin_shift (hc i) (contactScale_positive hb r) hi⟩
-
-#print axioms contactScale_definable
-#print axioms contactScale_ratio_bounds
-#print axioms exists_pureTime_contact_bins
 
 end Hilbert16.ScalarSubdivision

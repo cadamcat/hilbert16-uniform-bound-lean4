@@ -1,29 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.FastCentralPassage.Expansion
-import Hilbert16.MixedLayers.FastPreChartData
 import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.PoleMarginDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -225,23 +202,6 @@ private lemma ready_laterGapComparisons {P : FreePath F} {a : Fin m} {g₀ u : �
   have heval := h _ hmem
   change g₀ ≤ P.referenceLog a u + -1 * P.referenceLog b' u at heval
   linarith
-
-private lemma sum_leading_split (c : Space m) (lead : Fin m)
-    (hlow : ∀ l, l < lead → c l = 0) (Z : Fin m → ℂ) :
-    ∑ l : Fin m, (c l : ℂ) * Z l =
-      (c lead : ℂ) * Z lead + ∑ l ∈ Finset.univ.filter (lead < ·), (c l : ℂ) * Z l := by
-  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ lead)]
-  congr 1
-  symm
-  apply Finset.sum_subset
-  · intro l hl
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hl
-    exact Finset.mem_erase.mpr ⟨hl.ne', Finset.mem_univ l⟩
-  · intro l hl hnot
-    simp only [Finset.mem_erase, Finset.mem_univ, and_true] at hl
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hnot
-    have hlt : l < lead := lt_of_le_of_ne (le_of_not_gt hnot) hl
-    simp [hlow l hlt]
 
 private lemma positive_cos_phase_bound_local {θ : ℝ} (hcos : 0 < Real.cos θ)
     (hbound : |θ| < 3 * Real.pi / 2) : θ ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
@@ -566,7 +526,6 @@ private lemma primaryNormBound {R : PacketRequest m n k b}
     _ = (∑ l, |c l|) * (Real.exp 1 * T.path.scale i z.re) := by
       rw [Finset.sum_mul]
     _ = (∑ l, |c l|) * Real.exp 1 * T.path.scale i z.re := by ring
-
 
 /-- A phase near `v Λ` in the principal strip has `v sin θ` at least a fixed fraction of `v² Λ`. -/
 private lemma v_mul_sin_lower {v θ Λ : ℝ} (hΛ : 0 ≤ Λ)

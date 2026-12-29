@@ -1,16 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GoodFringePoint
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.Targets
 /-! # Gap control from an actual good-contour read -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -179,8 +171,5 @@ theorem controlledFamily_realGap_exp_le_error (A : ControlledPacketTests F b R Î
     (mul_le_mul_of_nonneg_left (A.geometry_bound a) (by positivity))
     (A.geometry_error_bound a t late.le) (G.error.nonnegative t)
     (by positivity [A.commonBound_positive])
-
-#print axioms goodPoint_realGap_exp_le_error
-#print axioms controlledFamily_realGap_exp_le_error
 
 end Hilbert16.CleanRoom

@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
-import Hilbert16.ExponentialMonomial.Pending.ExpJetFormShape
-import Hilbert16.ExponentialMonomial.Pending.ExponentialSourceFormSpec
 import Hilbert16.ExponentialMonomial.Pending.FormulaSourceValues
+import Hilbert16.ExponentialMonomial.Pending.ExponentialSourceFormSpec
 import Hilbert16.ExponentialMonomial.SourceFactorEnvelope
-import Hilbert16.ExponentialMonomial.SourceJetForms
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.OutputEstimates
 /-! # Finite source coefficients from actual factor envelopes -/
 
 noncomputable section

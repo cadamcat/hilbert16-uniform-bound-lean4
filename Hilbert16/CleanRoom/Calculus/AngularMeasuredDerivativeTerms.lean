@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularMeasuredProductSource
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedProductTerm
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Tails
 /-! # The common measured rate in a finite derivative source sum
 
 All terms of a finite source sum retain the same measured lower rate.
@@ -19,7 +6,6 @@ The term count and the prefactor may increase with the derivative word.
 Source: 03-separation.tex:174–205; 04-calculus.tex:245–268,356–402,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -158,8 +144,5 @@ theorem multiplied (X : TailLabelBoundsOn R V A E B L)
   exact Finset.sum_congr rfl fun q _ => ((ht q).2.2 z hz).symm
 
 end MeasuredDerivativeTerms
-
-#print axioms MeasuredDerivativeTerms.list
-#print axioms MeasuredDerivativeTerms.multiplied
 
 end Hilbert16.CleanRoom

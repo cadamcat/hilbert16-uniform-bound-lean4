@@ -1,50 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberIsolationRate
+import Hilbert16.CleanRoom.Calculus.NumberEarlierTerms
+import Hilbert16.CleanRoom.Calculus.NumberNewJoinError
+import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
+import Hilbert16.CleanRoom.Calculus.TerminalNewJoinCut
+import Hilbert16.CleanRoom.Calculus.TerminalChildOldJoinCut
 import Hilbert16.CleanRoom.Calculus.SelectedChildPieceRate
 import Hilbert16.CleanRoom.Calculus.SelectedChildSeamRate
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TerminalChildCouplingClock
-import Hilbert16.CleanRoom.Calculus.TerminalChildOldJoinCut
-import Hilbert16.CleanRoom.Calculus.TerminalGrowthGeometryClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerInputsClock
-import Hilbert16.CleanRoom.Calculus.TerminalNewJoinCut
-import Hilbert16.CleanRoom.Calculus.TerminalSeamsClock
-import Hilbert16.CleanRoom.Calculus.TerminalUpgradeAtWorkingCut
-import Hilbert16.CleanRoom.Calculus.TerminalWorkingPrefix
-import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
-import Hilbert16.PackageProofs.TerminalIsolation.PieceCentral
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSmooth
-import Hilbert16.PackageProofs.TerminalIsolation.RaisedBounds
-import Hilbert16.PackageProofs.TerminalIsolation.SeamOverlap
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.RootTargets.RootRequest
-import Hilbert16.Separation.ChildRequest
-import Hilbert16.Separation.ChildRequestAt
-import Hilbert16.Separation.ClockValue
-import Hilbert16.Separation.CoupledFamilyAssembly
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.Pending.CoupledPieceEvaluation
-import Hilbert16.Separation.Pending.GlueSourcesAtOfParts
-import Hilbert16.Separation.Pending.StatePacket
-import Hilbert16.Separation.Pending.UniformCollarWidths
-import Hilbert16.Separation.StateGlue
-import Hilbert16.Separation.StateSeams
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-! # The advanced child coupling on the same working windows
 Source: `03-separation.tex:91–112,270–294,1065–1116,1335–1392`.
 -/
@@ -564,8 +524,5 @@ theorem exists_working_child_inputs (D : PacketData C) {p : Fin m} {ell : Space 
       hrel backstep advance hexpr (UniformHorizontalPhase.on_goodContours phase) oldClock parentClock newClock ownClock earlierClock
       losses δ hδ hδtree κ hκ hκU
   exact ⟨G, I, clock, bounds⟩
-
-#print axioms exists_working_child_inputs_withRate
-#print axioms exists_working_child_inputs
 
 end Hilbert16.CleanRoom

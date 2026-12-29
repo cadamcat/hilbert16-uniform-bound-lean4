@@ -1,37 +1,10 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.SourceTuples
-import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OrdinaryPacketPackages.Coordinate.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedCoordinateItemReceipt
-import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Bounds
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Input
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Map
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Numerical.BoundsMetadata
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Overlay
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Projection
-import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Requests
-import Hilbert16.OrdinaryPacketPackages.Pending.PlannedBackgroundTerms
 import Hilbert16.OrdinaryPacketPackages.Restriction.Core
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceCuts
+import Hilbert16.Blueprint.FlagCalculus.SourceTuples
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Bounds
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Map
+import Hilbert16.OrdinaryPacketPackages.Pending.FittedCoordinateItemReceipt
 /-! # Finite plans and path availability of an ordinary function -/
 
 noncomputable section
@@ -148,5 +121,3 @@ def Input.availability (I : Input n b) (P : RealPacketField Tag F n b) :
       (P.data.availability.state h.baseHistory).bounds).some) (I.map P).coverage
 
 end Hilbert16.OrdinaryPacketPackages.FunctionSource
-
-#print axioms Hilbert16.OrdinaryPacketPackages.FunctionSource.Input.availability

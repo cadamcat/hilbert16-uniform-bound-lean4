@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BiasCorrections
 import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.LogLift
-import Hilbert16.Separation.RootNarrowing
 /-!
 At a point of the pure outer piece where the real part of the biased barrier
 is not positive, the determination barrier has real part between half and twice

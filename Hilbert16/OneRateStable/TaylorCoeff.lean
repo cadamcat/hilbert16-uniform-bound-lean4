@@ -1,6 +1,4 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 /-!
 # Taylor coefficients in the state variable
 

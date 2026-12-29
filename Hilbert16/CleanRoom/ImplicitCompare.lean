@@ -1,4 +1,3 @@
-import Hilbert16.ImplicitRoots.FaaDiBruno
 import Hilbert16.ImplicitRoots.ImplicitBounds
 import Hilbert16.ImplicitRoots.RealJets
 /-! # Derivatives of implicit graphs at one point
@@ -12,7 +11,6 @@ assumed away from the point, which lets the comparison run on the frozen
 slices of the replay, where the slot comparisons are known.
 Source: `04-calculus.tex:675–687,943–953`, `05-elimination.tex:319–332,528–556`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,37 +84,6 @@ theorem prod_ite_blocks_le {k : ℕ} (c : OrderedFinpartition k) (m : Fin k → 
     _ ≤ δ * (γ + 1) ^ k * ∏ j, ‖m j‖ := by
         gcongr
         exact pow_length_le (by have := c.length_le; omega) hγ
-
-/-- Bounds for the derivatives of an implicit graph at one point, from
-bounds of the field at its graph point. -/
-theorem implicitGraph_bounded_at (G : ImplicitGraph E X W) {y : E} (hy : y ∈ G.U)
-    {M K a b : ℝ} (hM : 0 ≤ M) (hK : 0 ≤ K) (ha : ‖G.A‖ ≤ a) (hb : ‖G.B‖ ≤ b)
-    (hJ : ‖(G.jacobian y).symm.toContinuousLinearMap‖ ≤ K) {order : ℕ}
-    (ho : order ≤ G.order)
-    (hF : ∀ j, 1 ≤ j → j ≤ order → ‖iteratedFDeriv ℝ j G.F (G.point y)‖ ≤ M) :
-    ∀ k, 1 ≤ k → k ≤ order → ‖iteratedFDeriv ℝ k G.v y‖ ≤ boundSeq M K a b k := by
-  intro k
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-  intro hk1 hk
-  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-  have hβ : ∀ j, 1 ≤ j → j < k' + 1 → ‖iteratedFDeriv ℝ j G.v y‖ ≤ boundSeq M K a b k' :=
-    fun j hj1 hjk => (ih j hjk hj1 (by omega)).trans (boundSeq_mono M K a b (by omega))
-  refine ContinuousMultilinearMap.opNorm_le_bound (boundSeq_nonneg M K a b _) fun m => ?_
-  rw [G.top hy hk1 (hk.trans ho) m, norm_neg]
-  have hsum := G.norm_lowerSum_le hk1 hM (fun j hj1 hj => hF j hj1 (hj.trans hk)) ha hb
-    (boundSeq_nonneg M K a b k') hβ m
-  calc ‖(G.jacobian y).symm (G.lowerSum y (k' + 1) m)‖
-      ≤ ‖(G.jacobian y).symm.toContinuousLinearMap‖ * ‖G.lowerSum y (k' + 1) m‖ :=
-        (G.jacobian y).symm.toContinuousLinearMap.le_opNorm _
-    _ ≤ K * ((Fintype.card (OrderedFinpartition (k' + 1)) : ℝ) *
-        (M * (a + b * boundSeq M K a b k' + 1) ^ (k' + 1)) * ∏ j, ‖m j‖) :=
-        mul_le_mul hJ hsum (norm_nonneg _) hK
-    _ = K * (Fintype.card (OrderedFinpartition (k' + 1)) : ℝ) *
-        (M * (a + b * boundSeq M K a b k' + 1) ^ (k' + 1)) * ∏ j, ‖m j‖ := by ring
-    _ ≤ boundSeq M K a b (k' + 1) * ∏ j, ‖m j‖ := by
-        gcongr
-        exact le_max_right _ _
 
 /-- The lower sums of two implicit graphs with the same linear parts are
 close when the field derivatives at their graph points and the lower
@@ -325,9 +292,5 @@ theorem implicitGraph_compare_at (G₁ G₂ : ImplicitGraph E X W) (hA : G₁.A 
     _ ≤ diffSeq M K a b β (k' + 1) * ε * P := by
         gcongr
         exact le_max_right _ _
-
-#print axioms implicitGraph_bounded_at
-#print axioms implicitGraph_lowerSum_sub_le
-#print axioms implicitGraph_compare_at
 
 end Hilbert16.CleanRoom

@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart4
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.UniformNextRealLe
-import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Separation.FamilyCoupling
 /-! # Requested later children suppressed at a displayed precision
 
 As `uniform_later_child_terms_decay`, for the requested later children at least `δ` above `a`: weighted by
@@ -35,13 +20,6 @@ private theorem child_label_eq_castSucc {p : Fin m} {ell : Space m}
     PacketLabel.child p (prefixCoefficients ell p) t =
       ⟨(⟨p.val + 1, hp⟩ : Fin m).castSucc, Fin.snoc (prefixCoefficients ell p) t⟩ :=
   rfl
-
-private theorem child_exponent_injective {j : Fin m} (α : Space j.val) {t1 t2 : ℝ}
-    (h : PacketLabel.child j α t1 = PacketLabel.child j α t2) : t1 = t2 := by
-  simp only [PacketLabel.child] at h
-  injection h with _ hsnoc
-  have := congrFun hsnoc (Fin.last j.val)
-  simpa [Fin.snoc_last] using this
 
 private theorem local_collar_subset_fringe {sign : Bool} (B : BandRoom sign) :
     B.collar ⊆ B.fringe := by
@@ -905,12 +883,6 @@ private theorem uniform_collar_quarter_lower {R : PacketRequest m n k b} {ι : T
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (hε x.1) hJpos_u) (by norm_num)
   exact hε_le.trans hlower
 
-private theorem readyFilter_threshold_ready {R : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b R ι) (H : RateThreshold m) (hgate : familyGate A H)
-    (hwithin : ClockWithin A H) :
-    ∀ᶠ x in readyFilter A, H.Ready (A.test x.1).path x.2 :=
-  readyFilter_ready A H hgate hwithin
-
 /-- Requested later children at least `δ` above `a` are suppressed on the band-`p` collars at the precision
 `εlow δ / 16`, for a lower bound `εlow` of the angles at the band. -/
 theorem uniform_later_child_terms_decay_at {R : PacketRequest m n k b} {ι : Type}
@@ -1030,7 +1002,5 @@ theorem uniform_later_child_terms_decay_at {R : PacketRequest m n k b} {ι : Typ
           exact hsum
     _ = 1 * Real.exp (-c * J) := by rw [one_mul]
     _ = K * Real.exp (-c * (A.test x.1).path.joinCost p x.2) := by simp [K, J]
-
-#print axioms uniform_later_child_terms_decay_at
 
 end Hilbert16.CleanRoom

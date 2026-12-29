@@ -1,13 +1,4 @@
 import Hilbert16.AdditiveA.Pending.PrefixBallCauchy
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.FlagTransition
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
 /-! # A pointwise bound of a parameterized extraction from a polydisc bound -/
 
 noncomputable section

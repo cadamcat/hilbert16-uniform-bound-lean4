@@ -1,32 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.CleanRoom.Calculus.TunedFreePath
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ComparisonInterpolation
 import Hilbert16.CleanRoom.Calculus.EarlierEnteringTrialReply
-import Hilbert16.CleanRoom.Calculus.EnteringRejoinedFamily
-import Hilbert16.CleanRoom.Calculus.EnteringTrialReply
-import Hilbert16.CleanRoom.Calculus.EnteringWindowReads
 import Hilbert16.CleanRoom.Calculus.EnteringWindowReply
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.SelectedListTrialReply
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The old joint reply on the corrected window trials
 
 One reply to the old list controls both the normal and the entering
@@ -36,7 +13,6 @@ Source: `03-separation.tex:91–112,149–172`;
 `04-calculus.tex:101–127,223–241,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -89,7 +65,5 @@ theorem exists_old_safe_reply_on_rejoined_windows_withEarlier
   refine ⟨J, fun e i => (lifts e i).trans (S.lifts i), growth, gate, common, fun i t start near ready matched good => ?_⟩
   exact read i t start near ((S.ready_iff common i).mpr ready) ((S.rejoined_real_input D i t matched).symm ▸ good)
 
-
-#print axioms exists_old_safe_reply_on_rejoined_windows_withEarlier
 
 end Hilbert16.CleanRoom.Series

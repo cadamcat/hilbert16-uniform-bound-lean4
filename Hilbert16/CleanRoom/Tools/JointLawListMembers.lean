@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CutoffFactorControl
 import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawNumericalCrossLossAt
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
 import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FrameMaps.Pending.NumericalCrossLossTransport
 /-! # Scalars which take their sources and factors from an estimated list
 
 A list is estimated on one family, each member at its own finite demands. A scalar at its own demands whose sources
@@ -25,7 +10,6 @@ common ones can be added to the list. The members at fewer demands and the polyn
 this kind.
 Source: `03-separation.tex:91–112,149–205`; `04-calculus.tex:46–77,95–127,245–313,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -438,13 +422,5 @@ theorem OwnEstimates.block (B : OwnEstimates W A Z) (index : Fin r → Fin u) (X
     · exact h d (sub d hd)
   · obtain ⟨v, inside, safe⟩ := B.safe_columns i a after far
     exact ⟨v, inside, fun e => (reads e).column i v (safe (index e))⟩
-
-#print axioms CrossLossBetween.read
-#print axioms ListMember.crossLosses
-#print axioms ListMember.restrict
-#print axioms listEstimates
-#print axioms SourcedOn.cutoff_sources
-#print axioms ListMember.cutoffControl
-#print axioms OwnEstimates.block
 
 end Hilbert16.CleanRoom.JointGrowth

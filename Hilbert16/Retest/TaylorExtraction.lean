@@ -1,15 +1,6 @@
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Nat.Factorial.Basic
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.ArrayTransport
 import Hilbert16.Retest.ArrayTransportAlgebra
-import Hilbert16.Retest.ChartCalculus
-import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.FiniteJet
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.OrdinaryGerm
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
 /-!
 # Normalized multivariable Taylor extraction
 
@@ -130,17 +121,6 @@ def taylorTransportHom (φ : OrdinaryChartMap c d) (Δ : PositiveChartIncrements
   CoefficientArray.transportHom Δ.prefixLeftFinite Δ.support_positive
     (fun p => φ.taylorJet Δ p.2)
 
-/-- Every coefficient is the actual finite exponent-collision sum of the
-normalized finite slot-assignment sum. -/
-theorem taylorTransportHom_coeff (φ : OrdinaryChartMap c d)
-    (Δ : PositiveChartIncrements n c d) (a : CoefficientArray n (ChartGerm d))
-    (g : FlagExponent n) :
-    (φ.taylorTransportHom Δ a).coeff g =
-      extractTaylorCoefficient a.prefixLeftFinite Δ.prefixLeftFinite Δ.support_positive
-        (fun p => ∑ assignment : Fin p.2.length → Fin d.dimension,
-          Δ.slotWeight p.2 assignment *
-            φ.pullback (ChartGerm.iteratedJet (List.ofFn assignment) (a.coeff p.1))) g := rfl
-
 /-- The normalized extraction retains the full successive-prefix support
 bound, even for a raw array with negative exponents. -/
 theorem support_taylorTransportHom_subset (φ : OrdinaryChartMap c d)
@@ -155,65 +135,6 @@ coefficient extraction. -/
 theorem taylorTransportHom_zero (φ : OrdinaryChartMap c d) (Δ : PositiveChartIncrements n c d) :
     φ.taylorTransportHom Δ 0 = 0 := map_zero _
 
-/-- With zero increments, the only possible coefficient fiber element is
-the raw output exponent and the empty word. -/
-private theorem zero_increment_fiber {A : Set (FlagExponent n)} {g : FlagExponent n}
-    {p : FlagExponent n × List (FlagExponent n)}
-    (hp : p ∈ taylorCoefficientFiber A (0 : PositiveChartIncrements n c d).support g) :
-    p = (g, []) := by
-  rcases p with ⟨raw, word⟩
-  have hword : word = [] := by
-    cases word with
-    | nil => rfl
-    | cons b tail =>
-      have hb := hp.2.1 b List.mem_cons_self
-      rw [PositiveChartIncrements.support_zero] at hb
-      exact False.elim hb
-  subst word
-  have hraw : raw = g := by simpa using hp.2.2
-  subst raw
-  rfl
-
-/-- Zero increments reduce the full extraction to the ordinary pullback
-of each source coefficient, including omitted zero coefficients. -/
-theorem taylorTransportHom_zero_increments_coeff (φ : OrdinaryChartMap c d)
-    (a : CoefficientArray n (ChartGerm d)) (g : FlagExponent n) :
-    (φ.taylorTransportHom 0 a).coeff g = φ.pullback (a.coeff g) := by
-  classical
-  let Δ : PositiveChartIncrements n c d := 0
-  change extractTaylorCoefficient a.prefixLeftFinite Δ.prefixLeftFinite Δ.support_positive
-    (fun p => φ.taylorJet Δ p.2 (a.coeff p.1)) g = _
-  unfold extractTaylorCoefficient
-  calc
-    _ = φ.taylorJet Δ [] (a.coeff g) := by
-      apply Finset.sum_eq_single (g, [])
-      · intro p hp hne
-        have hfiber : p ∈ taylorCoefficientFiber (Function.support a.coeff) Δ.support g := by
-          simpa using hp
-        exact False.elim (hne (zero_increment_fiber hfiber))
-      · intro hnot
-        have hzero : a.coeff g = 0 := by
-          by_contra hne
-          apply hnot
-          have hfiber : (g, []) ∈
-              taylorCoefficientFiber (Function.support a.coeff) Δ.support g :=
-            ⟨hne, by simp, by simp⟩
-          simpa using hfiber
-        simp only [hzero, map_zero]
-    _ = φ.pullback (a.coeff g) := by rw [taylorJet_nil]; rfl
-
 end OrdinaryChartMap
-
-#print axioms ChartGerm.constantHom
-#print axioms ChartGerm.taylorNormalization
-#print axioms PositiveChartIncrements.prefixLeftFinite
-#print axioms PositiveChartIncrements.support_positive
-#print axioms OrdinaryChartMap.taylorJet
-#print axioms OrdinaryChartMap.taylorJet_nil
-#print axioms OrdinaryChartMap.taylorTransportHom
-#print axioms OrdinaryChartMap.taylorTransportHom_coeff
-#print axioms OrdinaryChartMap.support_taylorTransportHom_subset
-#print axioms OrdinaryChartMap.taylorTransportHom_zero
-#print axioms OrdinaryChartMap.taylorTransportHom_zero_increments_coeff
 
 end Hilbert16.Retest

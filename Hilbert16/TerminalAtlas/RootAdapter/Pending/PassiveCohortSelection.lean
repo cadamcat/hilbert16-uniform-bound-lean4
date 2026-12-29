@@ -1,26 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.LocalElimination.Source.ForwardConcreteCohort
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.Source.PassiveFixedCohort
-import Hilbert16.LocalElimination.Source.PassiveRooms
 import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
-import Hilbert16.OrdinaryPacketPackages.Pending.CommonChartExtensionComplex
-import Hilbert16.OrdinaryPacketPackages.Pending.ConcreteChartFixedRoomExists
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalFixedRooms
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
+import Hilbert16.LocalElimination.Source.ForwardConcreteCohort
+import Hilbert16.LocalElimination.Source.PassiveFixedCohort
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveCohortArrayUnique
 /-! # A common chart which keeps the chosen dispersals
 
@@ -29,7 +11,6 @@ restricted to one chart inside their fixed ordinary rooms and one free room
 with the slice of the retained inputs. The property stays attached.
 Source: `04-calculus.tex:95–158,1107–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -133,8 +114,5 @@ theorem DispersalRooms.array_unique {keep : Fin r ↪o Fin k} {a : ℕ} {K : Sca
     obtain ⟨Ei,Y,Q,origin,eq,trace,room,_⟩ := members i
     exact ⟨Ei,Y,Q,origin,eq,trace,room⟩
   exact pairedArray_eq_of_fixedCohort arrays cohort
-
-#print axioms fixed_cohort_of_rooms
-#print axioms DispersalRooms.array_unique
 
 end Hilbert16.LocalElimination

@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPhysicalInverse
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSingleActive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # Choosing a full square of the active variables -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -108,10 +100,5 @@ theorem square (Z : ScheduledActiveRows D q)
         ((A ∘L X.vary).inverse.le_of_opNorm_le bound _)) pos)
 
 end ScheduledActiveRows
-
-#print axioms ScheduledActiveRows.restore
-#print axioms ScheduledActiveRows.cardinal
-#print axioms ScheduledActiveRows.transfer
-#print axioms ScheduledActiveRows.square
 
 end Hilbert16.CleanRoom.Route

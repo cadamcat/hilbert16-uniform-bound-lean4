@@ -1,25 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestEquations
-import Hilbert16.CleanRoom.Calculus.RetestSeries
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Square
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
 /-! # The retained regular square on the refined chart -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -75,23 +56,5 @@ theorem regular_of_retained_zero_coefficients (p : ScheduledPreparedRetention HU
       change L (π (Fin.append bW x)) = _
       rw [select, retainedBase]
     rwa [eq]
-
-/-- Full signed retention in particular retains the zero coefficients
-needed for a linked regular equation.
-Source: `04-calculus.tex:197–220,1090–1101,1121–1133`. -/
-theorem regular_of_retained (p : ScheduledPreparedRetention HU.endpoint HW.endpoint)
-    {sub : ℕ → ℕ} (same : p.SameStage sub) (idx : Fin q → Fin (dU + 1))
-    (regular : Stage.Regular YU idx) (sigma : Fin NU → Fin NW)
-    (select : ∀ t : Space NW, ∀ x : Space q,
-      coordinateSelector (𝕜 := ℝ) p.ordinary (Fin.append t x) = Fin.append (t ∘ sigma) x) :
-    Stage.Regular YW (p.slot ∘ idx) := by
-  refine p.regular_of_retained_zero_coefficients idx regular (fun j sign => ?_) sigma select
-  have coefficient := (same.arrays (idx j)).1 sign 0
-  rw [show raiseExponent p.node 0 = 0 from (raiseExponentAdd p.node).map_zero] at coefficient
-  exact coefficient
-
-#print axioms regular_of_retained_zero_coefficients
-
-#print axioms regular_of_retained
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

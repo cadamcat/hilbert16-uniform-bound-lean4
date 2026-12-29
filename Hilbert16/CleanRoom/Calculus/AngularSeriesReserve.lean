@@ -1,33 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularProductReserveTransport
-import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.IndependentDerivatives.SourceControls.ConstTailTransport
-import Hilbert16.IndependentDerivatives.SourceControls.InstalledSumTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.SumTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.SumTail
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.Pending.SumEvaluation
-import Hilbert16.OwningSymbols.Pending.SummandRequests
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.SumAtlasDef
-import Hilbert16.OwningSymbols.SumDefs
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.PolyAssemblyBase
 /-! # The source reserve in finite series operations
 
 The installed sum and product constructors keep the selected tail
@@ -36,7 +9,6 @@ series spends only the reserve depth of its own finite calculation.
 Source: 03-separation.tex:91–112,174–205; 04-calculus.tex:245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -141,8 +113,5 @@ theorem tailSeriesMul_hasReserve (x y : TailSeries C D i hi) (control : x.Produc
   apply coefTailMul_hasReserve
   · exact hx q.1.1
   · exact hy q.1.2
-
-#print axioms sumTail_reserveTransport
-#print axioms tailSeriesMul_hasReserve
 
 end Hilbert16.CleanRoom

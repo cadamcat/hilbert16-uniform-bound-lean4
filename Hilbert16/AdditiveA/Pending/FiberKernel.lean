@@ -1,9 +1,5 @@
-import Hilbert16.AdditiveA.LateralParts
 import Hilbert16.AdditiveA.Pending.FiberChain
 import Hilbert16.AdditiveA.Pending.FiberLegBound
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Domain
 /-! # The zero-data inverse of the fiber recursion -/
 
 noncomputable section

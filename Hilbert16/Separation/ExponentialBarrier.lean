@@ -17,20 +17,6 @@ namespace Hilbert16.Separation
 noncomputable def exponentialBarrier (a center : ℝ) (z : ℂ) : ℂ :=
   Complex.exp ((a : ℂ) * (z - (center : ℂ) * I))
 
-/-- The exponential barrier is entire. -/
-theorem analyticAt_exponentialBarrier (a center : ℝ) (z : ℂ) :
-    AnalyticAt ℂ (exponentialBarrier a center) z := by
-  unfold exponentialBarrier
-  fun_prop
-
-/-- Its real part is harmonic after any holomorphic coordinate pullback. -/
-theorem harmonicOnNhd_exponentialBarrier_comp (a center : ℝ)
-    {φ : ℂ → ℂ} {U : Set ℂ} (hφ : AnalyticOnNhd ℂ φ U) :
-    InnerProductSpace.HarmonicOnNhd
-      (fun w => (exponentialBarrier a center (φ w)).re) U := by
-  intro w hw
-  exact ((analyticAt_exponentialBarrier a center (φ w)).comp (hφ w hw)).harmonicAt_re
-
 /-- The real part is the rotated exponential-cosine barrier. -/
 theorem exponentialBarrier_re (a center : ℝ) (z : ℂ) :
     (exponentialBarrier a center z).re =
@@ -150,10 +136,3 @@ theorem norm_le_of_exp_exp_growth_in_coordinate
     (hMbound (φ w).re (p w).re (hlower w hw))⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.analyticAt_exponentialBarrier
-#print axioms Hilbert16.Separation.harmonicOnNhd_exponentialBarrier_comp
-#print axioms Hilbert16.Separation.exponentialBarrier_re
-#print axioms Hilbert16.Separation.exponentialBarrier_re_lower
-#print axioms Hilbert16.Separation.exponentialBarrier_comp_coercive
-#print axioms Hilbert16.Separation.norm_le_of_exp_exp_growth_in_coordinate

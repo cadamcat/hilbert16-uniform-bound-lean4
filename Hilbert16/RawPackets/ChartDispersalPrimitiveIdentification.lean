@@ -1,30 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
 import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.FlagRealDomainChart
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
 /-!
 # Primitive identification of chart dispersals
 
@@ -33,8 +9,6 @@ identification while retaining the chart atlas and the entire finite plans.
 The original construction is fixed before any chart or free room restriction.
 Source: 04-calculus.tex:95–122; 10-terminal.tex:1031–1043.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -916,90 +890,10 @@ def ChartDispersal.reidentifyPrimitive (X : ChartDispersal A0 word0 array E)
     ChartDispersal A1 word1 array E :=
   (X.reidentifyPrimitiveData A1 word1 hAgreement).dispersal
 
-
 section EvaluationTransport
 variable {A1 : PrimitiveFlagMap model1 D} {word1 : List (Fin a)}
     (J : FlagRawJet A0 word0 array E) (hm : 0 < m)
     (agreement : PrimitiveJetAgreement A0 word0 A1 word1)
-
-/-- Copy a full evaluation to the identified primitive, keeping its terminal,
-raw and background determinations and every cutoff.
-Source: 04-calculus.tex:95–109; 10-terminal.tex:1031–1043. -/
-def FlagRawJet.identifyEvaluation {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} (value : PacketEvaluation (J.toCore hm) T) :
-    PacketEvaluation ((J.reidentifyPrimitive A1 word1 agreement).toCore hm) T :=
-  reidEvToNew agreement value
-
-/-- Recover the full original evaluation from the identified primitive.
-The total real functions need agree only on the original coordinate domain.
-Source: 04-calculus.tex:95–109; 10-terminal.tex:1031–1043. -/
-def FlagRawJet.originalEvaluation {R : PacketRequest m n k b}
-    {T : PacketTest F n b R}
-    (value : PacketEvaluation ((J.reidentifyPrimitive A1 word1 agreement).toCore hm) T) :
-    PacketEvaluation (J.toCore hm) T :=
-  reidEvToOld agreement value
-
-/-- Identifying and recovering a full evaluation loses no field. -/
-theorem FlagRawJet.original_identifyEvaluation {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} (value : PacketEvaluation (J.toCore hm) T) :
-    J.originalEvaluation hm agreement (J.identifyEvaluation hm agreement value) = value := by
-  cases value
-  rfl
-
-/-- Recovering and identifying a full evaluation loses no field. -/
-theorem FlagRawJet.identify_originalEvaluation {R : PacketRequest m n k b}
-    {T : PacketTest F n b R}
-    (value : PacketEvaluation ((J.reidentifyPrimitive A1 word1 agreement).toCore hm) T) :
-    J.identifyEvaluation hm agreement (J.originalEvaluation hm agreement value) = value := by
-  cases value
-  rfl
-
-/-- Primitive identification preserves the full local re-evaluation contract,
-including common-domain raw and cutoff jets.
-Source: 04-calculus.tex:95–109,141–158. -/
-theorem FlagRawJet.identifyReevaluation {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} {seed output : PacketEvaluation (J.toCore hm) T}
-    (h : ChartReevaluation J hm T seed output) :
-    ChartReevaluation (J.reidentifyPrimitive A1 word1 agreement) hm T
-      (J.identifyEvaluation hm agreement seed) (J.identifyEvaluation hm agreement output) := by
-  exact ⟨h.lift, h.domain, h.raw_jet, h.background_jet, h.backgroundRaw_domain,
-    h.backgroundRaw_jet, h.cutoff_domain, h.cutoff_jet, h.cutoff_overlap⟩
-
-/-- The identified chart's local re-evaluation recovers the original contract.
-Source: 04-calculus.tex:95–109,141–158. -/
-theorem FlagRawJet.originalReevaluation {R : PacketRequest m n k b}
-    {T : PacketTest F n b R}
-    {seed output : PacketEvaluation ((J.reidentifyPrimitive A1 word1 agreement).toCore hm) T}
-    (h : ChartReevaluation (J.reidentifyPrimitive A1 word1 agreement) hm T seed output) :
-    ChartReevaluation J hm T
-      (J.originalEvaluation hm agreement seed) (J.originalEvaluation hm agreement output) := by
-  exact ⟨h.lift, h.domain, h.raw_jet, h.background_jet, h.backgroundRaw_domain,
-    h.backgroundRaw_jet, h.cutoff_domain, h.cutoff_jet, h.cutoff_overlap⟩
-
-/-- A retained jet identity supplies the full original re-evaluation at the
-actual selected dispersal; it does not assert equality of the total cores.
-Source: 04-calculus.tex:95–109,141–158; 10-terminal.tex:1031–1043. -/
-theorem FlagRawJet.originalReevaluation_of_eq
-    (identified : FlagRawJet A1 word1 array E)
-    (jet : identified = J.reidentifyPrimitive A1 word1 agreement) (hm' : 0 < m)
-    {R : PacketRequest m n k b} {T : PacketTest F n b R}
-    (seed output : PacketEvaluation (identified.toCore hm') T)
-    (h : ChartReevaluation identified hm' T seed output) :
-    ∃ oldSeed oldOutput : PacketEvaluation (J.toCore hm) T,
-      ChartReevaluation J hm T oldSeed oldOutput ∧
-      oldSeed.terminalLift = seed.terminalLift ∧ oldOutput.terminalLift = output.terminalLift ∧
-      oldSeed.lift = seed.lift ∧ oldOutput.lift = output.lift ∧
-      oldSeed.domain = seed.domain ∧ oldOutput.domain = output.domain ∧
-      HEq oldSeed.raw seed.raw ∧ HEq oldOutput.raw output.raw ∧
-      oldSeed.backgroundRawDomain = seed.backgroundRawDomain ∧
-      oldOutput.backgroundRawDomain = output.backgroundRawDomain ∧
-      HEq oldSeed.backgroundRaw seed.backgroundRaw ∧ HEq oldOutput.backgroundRaw output.backgroundRaw ∧
-      HEq oldSeed.cutoffDomain seed.cutoffDomain ∧ HEq oldOutput.cutoffDomain output.cutoffDomain ∧
-      HEq oldSeed.cutoff seed.cutoff ∧ HEq oldOutput.cutoff output.cutoff := by
-  subst identified
-  exact ⟨J.originalEvaluation hm agreement seed, J.originalEvaluation hm agreement output,
-    J.originalReevaluation hm agreement h, rfl, rfl, rfl, rfl, rfl, rfl, HEq.rfl, HEq.rfl,
-    rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩
 
 end EvaluationTransport
 

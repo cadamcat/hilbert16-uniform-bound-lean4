@@ -1,23 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
 import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 import Hilbert16.PacketCalculus.PolynomialOverlayEntries
-import Hilbert16.PacketCalculus.PolynomialSourceEntries
-import Hilbert16.PacketCalculus.PreparedEvaluation
-import Hilbert16.PacketCalculus.PreparedPolynomialHeld
-import Hilbert16.PacketCalculus.SourceRequirements
 /-! # The preparation of a polynomial keeps the held items
 
 The transition closure and the source closure read finite lists, and every
@@ -27,7 +9,6 @@ A constant polynomial has no operands and needs no listed zero.
 Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–313.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.PacketCalculus
@@ -77,25 +58,5 @@ theorem polyOrdinaryEvaluationMap_keepsHeld (A : LooseSourceTuple C s) (p : Pack
     ⟨kept.words, source.1, source.2⟩
   exact polyOrdinaryEvaluationMap_heldPreparation A p source fun i =>
     (A.evaluationMap i).prepare_held (zeros.mono (polyClosedSource_refines A.toPacketTuple p L)) guard
-
-/-- A constant polynomial has no operands and reads every prefix unchanged, so
-its preparation needs no listed zero.
-Source: 03-separation.tex:132–147,191–205; 04-calculus.tex:245–313. -/
-theorem constantPolynomial_heldPreparation (A : LooseSourceTuple C 0) (r : ℝ)
-    {R Q : PacketRequest m n k b} (kept : HeldDemandsKept R Q) :
-    HeldPreparationItems ((polyOrdinaryEvaluationMap A (.constant r)).prepare R)
-      ((polyOrdinaryEvaluationMap A (.constant r)).prepare Q) := by
-  have entries := polySourceRequest_entryPrefixes A.toPacketTuple (.constant r)
-    (polyTransitionClosure_heldItemsCovered A.toPacketTuple (.constant r) kept.items)
-    (polyTransitionClosure_entryPrefixes A.toPacketTuple (.constant r) kept.items
-      (heldOwnedEntryPrefixes_iff.mpr kept.entries))
-    (Or.inr fun _ _ _ _ asked => Finset.mem_singleton.mp asked)
-  exact polyOrdinaryEvaluationMap_heldPreparation A (.constant r)
-    ⟨polyOrdinarySourceRequest_afterClosure_heldItems A.toPacketTuple (.constant r) kept.items,
-      heldOwnedEntryPrefixes_iff.mp entries⟩ (fun i => Fin.elim0 i)
-
-#print axioms polyOrdinaryEvaluationMap_heldPreparation
-#print axioms polyOrdinaryEvaluationMap_keepsHeld
-#print axioms constantPolynomial_heldPreparation
 
 end Hilbert16.PacketCalculus

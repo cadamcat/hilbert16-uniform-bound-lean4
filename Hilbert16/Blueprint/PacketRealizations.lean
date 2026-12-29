@@ -1,12 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Transport
-import Hilbert16.Retest.FormalArray
 /-!
 # Actual packet realizations
 
@@ -301,7 +296,6 @@ theorem admittedRegion_windowThreshold {R' : PacketRequest m n k b} {T : PacketT
   rw [hp] at hready
   exact ⟨hown hz.1, inWindow_of_windowThreshold hready⟩
 
-
 /-- Main labels used at one point of the selected regions. A separate
 finite demand may name the tail labels evaluated on this same test.
 Source: 03-separation.tex:91–147 and 04-calculus.tex:95–109,128–133,356–402. -/
@@ -472,16 +466,6 @@ namespace PacketEvaluation
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {T : PacketTest F n b R}
 
-def rawValue (E : PacketEvaluation C T) (sign : Bool) (α : PacketLabel m) : ℂ → ℂ :=
-  (E.raw sign α).jet []
-
-/-- Only the current band's extracted shift appears in a transition. -/
-def transitionRemainder (E : PacketEvaluation C T) (sign : Bool) (j : Fin m)
-    (α : Space j.val) (terms : Finset ℝ) : ℂ → ℂ := fun z =>
-  E.rawValue sign ⟨j.castSucc, α⟩ z - ∑ a ∈ terms,
-    Complex.exp (-(a : ℂ) * (T.geometry.determination sign j).scale j z) *
-      E.rawValue sign (PacketLabel.child j α a) z
-
 end PacketEvaluation
 
 /-- The part of an evaluation fixed by the retained determinations of a test:
@@ -584,27 +568,6 @@ def flag (E : PacketEvaluation C T) : PacketFlagEvaluation C T where
   cutoffDomain := E.cutoffDomain
   cutoff := E.cutoff
 
-/-- The raws evaluated by an evaluation.
-See 04-calculus.tex:95–109,141–158,223–241. -/
-def rawPart (E : PacketEvaluation C T) : PacketRawEvaluation E.flag where
-  domain := E.domain
-  domain_open := E.domain_open
-  raw := E.raw
-  coverageThreshold := E.coverageThreshold
-  coverage_ready := E.coverage_ready
-  requested_band := E.requested_band
-  raw_lift := E.raw_lift
-  backgroundRawDomain := E.backgroundRawDomain
-  backgroundRawDomain_open := E.backgroundRawDomain_open
-  backgroundRaw := E.backgroundRaw
-  backgroundRaw_lift := E.backgroundRaw_lift
-  terminalLift := E.terminalLift
-  raw_terminal_lift := E.raw_terminal_lift
-  backgroundRaw_terminal_lift := E.backgroundRaw_terminal_lift
-  background_zero_prefix := E.background_zero_prefix
-  background_zero_value := E.background_zero_value
-  requested_domains := E.requested_domains
-
 end PacketEvaluation
 
 namespace PacketFlagEvaluation
@@ -644,11 +607,6 @@ def extend (E : PacketFlagEvaluation C T) (X : PacketRawEvaluation E) :
   requested_domains := X.requested_domains
   cutoffDomain := E.cutoffDomain
   cutoff := E.cutoff
-
-theorem extend_flag (E : PacketFlagEvaluation C T) (X : PacketRawEvaluation E) :
-    (E.extend X).flag = E := rfl
-
-theorem flag_extend_rawPart (E : PacketEvaluation C T) : E.flag.extend E.rawPart = E := rfl
 
 end PacketFlagEvaluation
 

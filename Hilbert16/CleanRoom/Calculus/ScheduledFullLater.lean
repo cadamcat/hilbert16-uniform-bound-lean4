@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
-import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
 import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawFrameDatumLeaves
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
+import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
+import Hilbert16.CleanRoom.Calculus.ScheduledUniformFloors
+import Hilbert16.CleanRoom.Calculus.ScheduledInternalItems
 /-! # The joint numerical cap of a measured continuation
 
 A single answer of the requested class pays the measured precision,
@@ -26,7 +12,6 @@ answer also pays the announced order bound on held joins.
 Source: `03-separation.tex:91–112,132–147,191–205`,
 `04-calculus.tex:34–77,223–241,795–869,1011–1087`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData
@@ -67,7 +52,5 @@ theorem UniformFloors.laterAtCap (floors : S.UniformFloors)
   exact ⟨next, ⟨onNext, fun x hx => ⟨((R.member x).pays_lowerAngles cap low).trans (paid x hx).1,
     (paid x hx).2⟩, equal, keep⟩, floor,
     fun j => ((paid e he).1.refines.2.2.2.2.2.1 j).trans (R.controls.lowerAngles_below cap low j), bounded⟩
-
-#print axioms UniformFloors.laterAtCap
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft.PreparedListAnswerData

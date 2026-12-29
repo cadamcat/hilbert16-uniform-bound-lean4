@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedLogDiskVariation
-import Hilbert16.OneRateLayers.PathSupply.Pending.CauchyBound
 /-! # Common finite jet bounds in a prepared logarithmic disk -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -50,7 +48,5 @@ theorem norm_iteratedDeriv_le_of_preparedLogDisk {g : ℂ → ℂ} {center z : �
       mul_le_mul (mul_le_mul_of_nonneg_right factors (mul_nonneg Cnonneg (zero_le_one.trans scaleOne)))
         count (by positivity) (by positivity)
     _ = _ := by rw [mul_pow, ← pow_mul]; ring
-
-#print axioms norm_iteratedDeriv_le_of_preparedLogDisk
 
 end Hilbert16.CleanRoom

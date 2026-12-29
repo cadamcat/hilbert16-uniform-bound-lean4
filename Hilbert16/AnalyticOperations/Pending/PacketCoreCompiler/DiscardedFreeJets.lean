@@ -1,6 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.PacketCalculus.LiftedDerivatives
 import Hilbert16.PacketDesign.DerivativeCore
 /-! # Vanishing of independent jets in discarded free coordinates -/

@@ -1,62 +1,8 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.PrefixValues
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AdditiveChartLeaf
-import Hilbert16.CleanRoom.Calculus.LayerChartLeaf
-import Hilbert16.CleanRoom.Calculus.LayerChartTraceBounds
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerReplayLeaf
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayIdentification
 import Hilbert16.CleanRoom.Calculus.MixedChargeChartLeaf
 import Hilbert16.CleanRoom.Calculus.StableChartLeaf
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Dispersal
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.WeightedCompatible
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerDispersal
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.LayerColumnCertificate
-import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableDispersal
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.RawPackets.CanonicalAdditiveDispersal
-import Hilbert16.RawPackets.ChartDispersalPrimitiveIdentification
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
-import Hilbert16.RawPackets.Pending.ChartDispersalPrimitiveIdentificationTrace
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.LayerReplayLeaf
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveTraceRecord
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayBounds
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptReplayIdentification
 /-! # Finite list replies of the original primitive constructions
 
 Each native chart supplies its own finite requests and good columns
@@ -64,7 +10,6 @@ on the selected smaller chart. A real-function identification keeps
 those replies on the same core data. Source: `04-calculus.tex:95–127,
 223–241`, `08-mixed.tex:1285–1297,1510–1528`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -106,7 +51,5 @@ theorem _root_.Hilbert16.RawPackets.ConcreteChartDispersalOrigin.sweptBounds
   | primitiveIdentification X origin A' word' agreement ih =>
     exact ⟨X.reidentifyPrimitive_cohortPlanTrace A' word' agreement ih.1,
       ih.2.reidentify ih.1 A' word' agreement⟩
-
-#print axioms ConcreteChartDispersalOrigin.sweptBounds
 
 end Hilbert16.CleanRoom.Refinement

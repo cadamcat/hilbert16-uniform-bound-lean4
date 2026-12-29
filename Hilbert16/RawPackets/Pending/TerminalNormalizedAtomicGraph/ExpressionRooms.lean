@@ -1,12 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.Graphs.FiniteJetGraphs
 /-! # Open independent regular domains of terminal expressions -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

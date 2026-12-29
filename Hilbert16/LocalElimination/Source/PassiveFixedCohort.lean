@@ -1,28 +1,17 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.PrimitiveRoomSlice
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.Source.PassiveCohort
 import Hilbert16.OneRateLayers.ChartDispersalDefs
+import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
+import Hilbert16.CleanRoom.Tools.PassivePrimitiveReplay
+import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
 import Hilbert16.OrdinaryPacketPackages.Pending.CommonChartExtensionComplex
 import Hilbert16.OrdinaryPacketPackages.Pending.ConcreteChartFixedRoomExists
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
-import Hilbert16.RawPackets.ConcreteChartDispersalFixedRooms
-import Hilbert16.RawPackets.ConcreteChartDispersalPlanSources
 /-! # A common chart inside the original primitive rooms
 
 The restricted dispersals keep their actual fixed ordinary rooms,
 original plans and common free slice.
 Source: `04-calculus.tex:95–158,1107–1136`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination

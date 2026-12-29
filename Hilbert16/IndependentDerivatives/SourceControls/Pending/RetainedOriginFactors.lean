@@ -1,14 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
 import Hilbert16.OwningSymbols.SymbolSourceOrigins
-import Hilbert16.OwningSymbols.Tails
 /-! # Relative factors of retained symbol origins
 
 Source: 03-separation.tex:174–204; 04-calculus.tex:407–452.

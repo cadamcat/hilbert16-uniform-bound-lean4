@@ -1,17 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.DefectCorrection
-import Hilbert16.Separation.Envelope
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
 import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.DefectCorrection
 import Hilbert16.Separation.UniformDecay
 /-!
 Area Cauchy corrections of the actual full raw logarithms, including the
@@ -87,37 +75,6 @@ theorem exists_fullRawLog_correction_threshold_on_ready_cuts (G : CoupledFamily 
   · intro z
     simpa only [show (1 + ((1 : ℝ) - -1)) = 3 by norm_num, K] using hnorm z
 
-/-- The correction estimates on all sufficiently late cuts, obtained from
-the prescribed-cut estimates by eventual readiness. -/
-theorem exists_fullRawLog_correction_threshold (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ (far : CoupledFarThreshold G) (M K : ℝ), 0 < M ∧ 0 < K ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ start : ℝ, 0 ≤ start ∧ ∀ ub : ℝ, start ≤ ub →
-        ∀ r : Fin m, p.val ≤ r.val + 1 →
-        let U := fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p ∩
-          {z : ℂ | ub < z.re}
-        let a := zeroExtendedPathDefect U (fullRawLog G i r)
-        Integrable a ∧
-        (∀ z, ‖a z‖ ≤ M * stripSourceEnvelope (-1) 1 0 z) ∧
-        DifferentiableOn ℂ (fun z => fullRawLog G i r z -
-          (Complex.I / 2) * areaCauchyTransform a z) U ∧
-        Continuous (fun z => (Complex.I / 2) * areaCauchyTransform a z) ∧
-        (∀ z, ‖(Complex.I / 2) * areaCauchyTransform a z‖ ≤ K * Real.exp (-ub)) ∧
-        Tendsto (fun z => (Complex.I / 2) * areaCauchyTransform a z)
-          (comap Complex.re atTop) (𝓝 0) := by
-  obtain ⟨far, M, K, hM, hK, hQ, hcorrection⟩ :=
-    exists_fullRawLog_correction_threshold_on_ready_cuts G Q
-  refine ⟨far, M, K, hM, hK, hQ, ?_⟩
-  intro i
-  obtain ⟨start₀, hstart₀⟩ := eventually_atTop.mp (eventually_ready_coupledFarThreshold far i)
-  refine ⟨max (max start₀ 0) ((A.test i).workingAnchor - R.backstep),
-    (le_max_right _ _).trans (le_max_left _ _), ?_⟩
-  intro ub hub
-  exact hcorrection i ub (((le_max_right _ _).trans (le_max_left _ _)).trans hub)
-    ((le_max_right _ _).trans hub)
-    (fun u hu => hstart₀ u (((le_max_left _ _).trans (le_max_left _ _)).trans (hub.trans hu)))
-
 /-- The corrected full raw logarithms are analytic near every point of
 their cut domains in the forward window. A single vanishing modulus bounds all their actual
 corrections, while retaining the uniform cut bound and fixed source envelope. -/
@@ -163,43 +120,4 @@ theorem exists_fullRawLog_correction_common_error_on_ready_cuts (G : CoupledFami
       norm_num [norm_div]
     _ ≤ δ z.re := hcommon _ hint.aestronglyMeasurable (Eventually.of_forall henv) z
 
-/-- The correction estimates on all sufficiently late cuts, obtained from
-the prescribed-cut estimates by eventual readiness. -/
-theorem exists_fullRawLog_correction_common_error (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) :
-    ∃ (far : CoupledFarThreshold G) (M K : ℝ) (error : VanishingModulus), 0 < M ∧ 0 < K ∧
-      (∀ i u, far.threshold.Ready (A.test i).path u → Q.far.threshold.Ready (A.test i).path u) ∧
-      ∀ i, ∃ start : ℝ, 0 ≤ start ∧ ∀ ub : ℝ, start ≤ ub →
-        ∀ r : Fin m, p.val ≤ r.val + 1 →
-        let U := fullCoupledDomain (rootClippedGeometry (A.test i).geometry) p ∩
-          {z : ℂ | ub < z.re}
-        let a := zeroExtendedPathDefect U (fullRawLog G i r)
-        Integrable a ∧
-        (∀ z, ‖a z‖ ≤ M * stripSourceEnvelope (-1) 1 0 z) ∧
-        AnalyticOnNhd ℂ (fun z => fullRawLog G i r z -
-          (Complex.I / 2) * areaCauchyTransform a z) U ∧
-        Continuous (fun z => (Complex.I / 2) * areaCauchyTransform a z) ∧
-        (∀ z, ‖(Complex.I / 2) * areaCauchyTransform a z‖ ≤ K * Real.exp (-ub)) ∧
-        (∀ z, ‖(Complex.I / 2) * areaCauchyTransform a z‖ ≤ error.value z.re) ∧
-        Tendsto (fun z => (Complex.I / 2) * areaCauchyTransform a z)
-          (comap Complex.re atTop) (𝓝 0) := by
-  obtain ⟨far, M, K, error, hM, hK, hQ, hcorrection⟩ :=
-    exists_fullRawLog_correction_common_error_on_ready_cuts G Q
-  refine ⟨far, M, K, error, hM, hK, hQ, ?_⟩
-  intro i
-  obtain ⟨start₀, hstart₀⟩ := eventually_atTop.mp (eventually_ready_coupledFarThreshold far i)
-  refine ⟨max (max start₀ 0) ((A.test i).workingAnchor - R.backstep),
-    (le_max_right _ _).trans (le_max_left _ _), ?_⟩
-  intro ub hub
-  exact hcorrection i ub (((le_max_right _ _).trans (le_max_left _ _)).trans hub)
-    ((le_max_right _ _).trans hub)
-    (fun u hu => hstart₀ u (((le_max_left _ _).trans (le_max_left _ _)).trans (hub.trans hu)))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_fullRawLog_correction_threshold
-#print axioms Hilbert16.Separation.exists_fullRawLog_correction_common_error
-
-#print axioms Hilbert16.Separation.exists_fullRawLog_correction_threshold_on_ready_cuts
-
-#print axioms Hilbert16.Separation.exists_fullRawLog_correction_common_error_on_ready_cuts

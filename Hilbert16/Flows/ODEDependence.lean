@@ -36,6 +36,4 @@ theorem analytic_ode_dependence_proof (a n : ℕ)
   · intro p x hpx t ht
     exact hΦode (p, x) hpx t (hsub ht)
 
-#print axioms Hilbert16.Blueprint.Packages.analytic_ode_dependence_proof
-
 end Hilbert16.Blueprint.Packages

@@ -1,20 +1,6 @@
 import Mathlib.Analysis.Complex.Exponential
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.RawLogGluing
 import Hilbert16.Separation.RawLogarithms
-import Hilbert16.Separation.RootNarrowing
+import Hilbert16.Separation.RawLogGluing
 /-!
 The exponential of an interpolated logarithm is relatively close to the
 interpolation of its exponentials. Selected join precision makes this
@@ -187,7 +173,3 @@ theorem exists_fullCoupledRate_exp_rawLog_ratio_decay (G : CoupledFamily A E p e
     exact (mul_le_mul_of_nonneg_left hbound (by norm_num)).trans_eq (by ring)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_exp_interpolation_ratio_sub_one_le
-#print axioms Hilbert16.Separation.exists_adjacent_logarithm_decay
-#print axioms Hilbert16.Separation.exists_fullCoupledRate_exp_rawLog_ratio_decay

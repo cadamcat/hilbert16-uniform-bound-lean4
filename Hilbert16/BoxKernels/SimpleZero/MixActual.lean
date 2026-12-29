@@ -1,22 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.BoxKernels.PowerNozero.LetterBase
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixLetter
 import Hilbert16.BoxKernels.SimpleZero.MixTerminal
-import Hilbert16.BoxKernels.SimpleZero.MixedPath
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.BoxKernels.SimpleZero.Readings
-import Hilbert16.Challenge
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Damped mixed letters along actual paths
 
@@ -74,10 +62,6 @@ theorem argR_letter (V : PolynomialVectorField) (hV : V.DegreeLE d) (eL eR : Pla
   rw [rdC_letter, rdO_letter, rdClockR_letter L0 N V j eL eR hV hR hdR,
     rdStateR_letter L0 N V j eL eR hV hR hdR]
   exact zArgAt_actual _ _ (P.positive_clock _ hR)
-
-theorem thetaOf_actual (V : PolynomialVectorField) (γ : ℝ → Plane) (s : ℝ) :
-    thetaOf Fm (chartAlong P V γ s).1 (boxArg N (A.parameter V) (chartAlong P V γ s)) =
-      Fm.clockAt V γ s := rfl
 
 theorem yOf_actual (V : PolynomialVectorField) (γ : ℝ → Plane) (s : ℝ) :
     yOf Fm (fun j => N.profiles.coefficient j (A.parameter V)) (chartAlong P V γ s).1

@@ -1,17 +1,9 @@
-import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RegimeNear
-import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
 /-! Recompute a saturated extension at earlier reference inputs.
 The free inputs differ by bounded absolute amounts; the dependent
 scales are reevaluated with the actual new bounded backgrounds.
 Source: `02-flags.tex:192–259`, `04-calculus.tex:1121–1135`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -163,7 +155,5 @@ theorem saturated_rebase {m k : ℕ} {F : FlagSignature m k} (S : FlagSequence F
     refine t.congr fun a => ?_
     rw [depEq a,freeEq a]
   exact ⟨sub,new,strict,saturated,fun a i => uFree (sub a) i,fun _ _ => rfl⟩
-
-#print axioms saturated_rebase
 
 end Hilbert16.CleanRoom

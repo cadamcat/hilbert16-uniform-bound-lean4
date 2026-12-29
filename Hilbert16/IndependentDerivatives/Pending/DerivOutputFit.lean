@@ -1,24 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.IndependentDerivatives.Construction
 import Hilbert16.IndependentDerivatives.DerivHistories
-import Hilbert16.IndependentDerivatives.DerivItemLists
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanItems
 import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanTwoCallUses
-import Hilbert16.OrdinaryPacketPackages.Pending.SourcePlanUseCases
-import Hilbert16.Retest.FormalArray
 /-!
 # The room fit of a derivative output request
 
@@ -189,21 +172,5 @@ theorem sourcePlan_closed (C : PacketCore Tag F n b) (r L : PacketRequest m n k 
         (buildInitialSourcePlan C r).working.domainUses := (buildInitialSourcePlan_items_idempotent C r).2
     rw [same, again] at hu
     rwa [hLuses]
-
-/-- A request with the labels and uses of the source plan of a derivative request `r`, and the transitions of `r`, is
-closed under the source plan: a derivative state request (`DerivHistory.workingRequest`) and its rooms' variants.
-Source: 03-separation.tex:91–98,1108–1116; 04-calculus.tex:34–42,101–127. -/
-theorem derivWorking_sourceClosed {C : PacketCore Tag F n b} {S : OwningDerivativeSymbols C}
-    {slot : ComplexDerivativeSlot (n + k)} (K : DerivativeConstruction C S slot)
-    (r L : PacketRequest m n k b)
-    (hLlabels : L.labels = (derivSrc K r).labels)
-    (hLuses : L.domainUses = (derivSrc K r).domainUses)
-    (hLtrans : L.transitions = r.transitions) :
-    (buildInitialSourcePlan K.core L).working.labels ⊆ L.labels ∧
-      ∀ u ∈ (buildInitialSourcePlan K.core L).working.domainUses, u ∈ L.domainUses :=
-  sourcePlan_closed K.core r L hLlabels hLuses hLtrans
-
-#print axioms sourcePlan_outputRoomFits
-#print axioms derivWorking_sourceClosed
 
 end Hilbert16.IndependentDerivatives

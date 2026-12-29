@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.Calculus.RealComparisonRoom
 import Hilbert16.CleanRoom.Calculus.RealPacketRoom
 /-! # Real contraction estimates with a fixed unknown radius -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -71,7 +70,5 @@ theorem strictRealComparison_of_errors {p q : ℕ} (equation : Space (p + q) →
       conv_lhs => rw [split]
       exact (norm_add_le _ _).trans (add_le_add limitResidual residualError)
     exact ((J.symm.toContinuousLinearMap.le_opNorm _).trans (mul_le_mul_of_nonneg_left bound hk)).trans_lt smallR
-
-#print axioms strictRealComparison_of_errors
 
 end Hilbert16.CleanRoom

@@ -1,42 +1,8 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context2
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.WithContext
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.CanonicalFamilyOrigin
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutFamilyOrigin
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.PayloadCore
+import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Responses
 import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
 import Hilbert16.FramePolynomial.Pending.CutFamilyOrigin
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.PreparationData
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Atoms
-import Hilbert16.FramePolynomial.Pending.PayloadPlannedEstimates.Responses
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Framed polynomial payloads on a supplied common seed family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -150,8 +116,5 @@ theorem framePolyPayload_of_seededFamily_cuts (R O : PacketRequest m n k b)
     exact (PayloadPlannedEstimates.payloadEvaluation_lift A p Z (origin.evaluation i)).trans
       (funext fun sign => funext fun band => origin.lifts i sign band)
   · exact fun J hJ => PayloadPlannedEstimates.payloadGrowth A p Z (origin.growth J hJ)
-
-#print axioms framePolyPayload_of_seededFamily
-#print axioms framePolyPayload_of_seededFamily_cuts
 
 end Hilbert16.FramePolynomial

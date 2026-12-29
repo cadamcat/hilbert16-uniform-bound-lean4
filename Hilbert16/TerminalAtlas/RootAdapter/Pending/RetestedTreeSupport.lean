@@ -1,18 +1,3 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetainedOrder
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.FlagSequences.ExponentTransport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestedTerminalSupport
 /-! # Exact transport of the complete raw tree support
 
@@ -21,7 +6,6 @@ insertion. Hence the union used for the raw tree's children transports
 exactly, including exponents whose formal coefficients vanish.
 Source: `03-separation.tex:62–76`, `04-calculus.tex:1107–1137`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -65,5 +49,4 @@ theorem Terminal.tree_support_image (terminal : Terminal S old new)
     · have eq := congrArg (exponentCoordinates S.scaleCount) same
       simpa only [raiseExponent, exponentCoordinates_ofCoordinates] using eq
 
-#print axioms Terminal.tree_support_image
 end Hilbert16.CleanRoom.Refinement

@@ -1,16 +1,5 @@
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledEntryGuard
-import Hilbert16.CleanRoom.Calculus.ScheduledFactorCoverage
-import Hilbert16.CleanRoom.Calculus.ScheduledListReservations
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledSelectedEntry
-import Hilbert16.CleanRoom.Calculus.ScheduledTransitionParents
-import Hilbert16.CleanRoom.Calculus.ScheduledZeroEntries
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
 /-! # The complete prefix condition on the old items of a solved list
 
 Pass to an individual active item only when it was not already
@@ -20,7 +9,6 @@ before the held join have already been asked.
 Source: `03-separation.tex:132–147,191–205,1207–1255`,
 `04-calculus.tex:95–109,141–158,280–304,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -94,8 +82,5 @@ theorem KeptItems.PreservesEntry.transfer (preserve : kept.PreservesEntry k b)
     by_contra fresh
     obtain ⟨I, ask, used⟩ := transitions t mem fresh
     exact fresh ((serve j hj I ask).2 _ used (Nat.lt_succ_of_le early))
-
-#print axioms held_of_entries
-#print axioms KeptItems.PreservesEntry.transfer
 
 end Hilbert16.CleanRoom.Series

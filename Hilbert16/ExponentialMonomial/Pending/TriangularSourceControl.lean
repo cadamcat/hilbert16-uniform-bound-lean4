@@ -1,27 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedSourceFormulas
-import Hilbert16.ExponentialMonomial.ExpLinear
-import Hilbert16.ExponentialMonomial.FormulaSourceExpansion
+import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaScope
 import Hilbert16.ExponentialMonomial.Pending.FormulaSourceSmooth
 import Hilbert16.ExponentialMonomial.Pending.SourceControlBinary
 import Hilbert16.ExponentialMonomial.Pending.SourceControlExponential
 import Hilbert16.ExponentialMonomial.Pending.SourceControlLists
-import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaScope
 import Hilbert16.ExponentialMonomial.Pending.TriangularSourceFormulaValue
-import Hilbert16.ExponentialMonomial.ScaleJets
-import Hilbert16.ExponentialMonomial.SourceFactorEnvelope
-import Hilbert16.ExponentialMonomial.SourceFormulaControl
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-! # Actual scale control of the finite triangular source formulas -/
 
 noncomputable section
@@ -222,13 +205,6 @@ private theorem triangularLogPlusNorm_nonneg (z : ℂ) : 0 ≤ logPlusNorm z := 
 
 private def triangularCoefficientControlConst {m k : ℕ} (F : FlagSignature m k) : ℝ :=
   1 + ∑ i : Fin m, ∑ q : Fin m, logPlusNorm (F.coefficient i q : ℂ)
-
-private theorem one_le_triangularCoefficientControlConst {m k : ℕ}
-    (F : FlagSignature m k) : 1 ≤ triangularCoefficientControlConst F := by
-  unfold triangularCoefficientControlConst
-  have hsum : 0 ≤ ∑ i : Fin m, ∑ q : Fin m, logPlusNorm (F.coefficient i q : ℂ) :=
-    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun q _ => triangularLogPlusNorm_nonneg _
-  linarith
 
 private theorem triangularCoefficientControlConst_bound {m k : ℕ}
     (F : FlagSignature m k) (i q : Fin m) :

@@ -1,13 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayRules
 import Hilbert16.CleanRoom.Calculus.ScheduledPrefixBudget
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
+import Hilbert16.CleanRoom.Calculus.ArrayPairs
 /-! # The same earlier inventories for two coefficient calculations
 
 Run the two arrays over the product ring. Their common input support
@@ -16,7 +11,6 @@ with the ordinary recursion, including inversion of the nonnegative
 linear parts.
 Source: `04-calculus.tex:210–220,968–977,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -88,8 +82,5 @@ theorem ArrayRules.paired_run (ρ : ArrayRules m q R) (σ : ArrayRules m q R')
     (v := (v, v')) (v' := v') rfl d
   exact Prod.ext (left.run ν 0 d (by simp) (X := pairedCoefficients X Y) (X' := X) (fun _ => rfl) μ)
     (right.run ν 0 d (by simp) (X := pairedCoefficients X Y) (X' := Y) (fun _ => rfl) μ)
-
-#print axioms pairedCoefficients_support
-#print axioms ArrayRules.paired_run
 
 end Hilbert16.CleanRoom.Series

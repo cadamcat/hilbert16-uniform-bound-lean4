@@ -1,14 +1,4 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOutputColumns
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRawSourceTools
 /-! # The members' raws at the members' sources
@@ -20,7 +10,6 @@ lower cost, times the source's cost, plus the constant: at a cutoff directly, at
 earlier node through the comparison of the source's cost with the join cost.
 Source: `03-separation.tex:174–205`, `04-calculus.tex:407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -149,8 +138,5 @@ theorem member_letter_loss {Hs : RateThreshold m} {ε K' : ℝ} (hε : 0 ≤ ε)
     linarith
 
 end Members
-
-#print axioms exists_member_cross_level
-#print axioms member_letter_loss
 
 end Hilbert16.CleanRoom.PositiveAnalytic

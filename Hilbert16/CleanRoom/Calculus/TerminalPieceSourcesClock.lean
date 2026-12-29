@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Separation.Pending.UniformPieceSources
 import Hilbert16.CleanRoom.Calculus.ClockValues
 import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.PackageProofs.TerminalIsolation.LogDefectWeights
-import Hilbert16.PackageProofs.TerminalIsolation.PieceSourceExpansion
-import Hilbert16.PackageProofs.TerminalIsolation.PieceValues
-import Hilbert16.PackageProofs.TerminalIsolation.SourceLossConstants
-import Hilbert16.PackageProofs.TerminalIsolation.SourceMultiplierBounds
-import Hilbert16.PackageProofs.TerminalIsolation.SupportedSourceProducts
-import Hilbert16.PackageProofs.TerminalIsolation.Thresholds
-import Hilbert16.PackageProofs.TerminalIsolation.UniformMultiplierLoss
-import Hilbert16.Separation.FamilyCoupling
-import Hilbert16.Separation.Pending.UniformPieceSources
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.UniformFamilies
 /-! # Coupled piece sources with inherited clock values
 
 The numerical losses of the selected reply are paid by rate and gap
@@ -29,7 +8,6 @@ comparisons. Adding those comparisons to the bounds preserves their clock
 allowance while supplying both coupled multipliers and the actual piece sources.
 Source: `03-separation.tex:174–205,379–411,1065–1116`; `04-calculus.tex:59–72,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -335,7 +313,5 @@ theorem exists_uniform_piece_sources_clockWithin {R : PacketRequest m n k b} {ι
   have hw : (A.test i).InWindow B.threshold z.re := ⟨hz.2.1, hB i z.re hz.2.2⟩
   exact hexact z hz ((B.coverage i z hw).1 sign _
     (Or.inl ⟨j, _, rfl, hraw sign j hj, hz.1⟩))
-
-#print axioms exists_uniform_piece_sources_clockWithin
 
 end Hilbert16.CleanRoom

@@ -1,25 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.CanonicalFlagSeed
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
-import Hilbert16.CleanRoom.Calculus.RootWindowServed
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.RootBasis
 import Hilbert16.CleanRoom.Tools.JointLawLocalWindowLift
+import Hilbert16.CleanRoom.Calculus.RootWindowServed
 /-! # The initial chart's common ordinary room for bounded window trials -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -48,7 +33,5 @@ theorem RootFrame.windowServicesAndBackgrounds (h : RootFrame C K) (anchors : Pa
   refine ⟨lead, lead0, fun W same angles => ?_⟩
   obtain ⟨side, paid⟩ := serve W same angles
   exact ⟨side, paid.raiseLead le_rfl inter_subset_right⟩
-
-#print axioms RootFrame.windowServicesAndBackgrounds
 
 end Hilbert16.CleanRoom

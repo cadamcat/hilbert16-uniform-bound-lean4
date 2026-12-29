@@ -1,6 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCoefficientData
 import Hilbert16.MixedLayers.FastInverseSlopeNormal
 /-! # Inverse-slope disk data with a degree-proportional radius -/
 

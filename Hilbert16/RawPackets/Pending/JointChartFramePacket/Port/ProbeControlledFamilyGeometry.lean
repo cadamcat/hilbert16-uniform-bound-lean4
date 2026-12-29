@@ -1,26 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorExponential
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryRoomStrips
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftExp
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthExp
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
-import Hilbert16.FlagPaths.VariationCapControl
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
-import Hilbert16.OneRateLayers.PathSupply.ChartLogs
-import Hilbert16.OneRateLayers.PathSupply.PathStart
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeProbeTests
-import Hilbert16.OneRateLayers.PathSupply.Seeds
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
-import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.ProbeChartPathData
 import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.ProbeTestGeometry
 /-! # Controlled probe families before chart coverage -/
 

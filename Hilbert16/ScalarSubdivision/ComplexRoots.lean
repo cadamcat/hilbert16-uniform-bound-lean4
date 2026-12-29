@@ -1,7 +1,4 @@
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.AnalyticGraphs
-import Hilbert16.ScalarSubdivision.Definability
 import Hilbert16.ScalarSubdivision.PolynomialRoots
 /-! # Definable complex polynomial root relations -/
 
@@ -77,9 +74,6 @@ theorem complexRootRelation_definable {n : ℕ} (f : MvPolynomial (Fin (n + 1)) 
   exact hbase.inter ((globallySubanalytic_polynomial_eq R).inter
     (globallySubanalytic_polynomial_eq I))
 
-#print axioms complexEvaluation_polynomials
-#print axioms complexRootRelation_definable
-
 theorem eval₂_fiberPolynomial_complex {n : ℕ} (f : MvPolynomial (Fin (n + 1)) ℝ)
     (p : Space n) (z : ℂ) :
     (fiberPolynomial f p).eval₂ Complex.ofRealHom z =
@@ -151,9 +145,5 @@ theorem complexPolynomialImaginaryRootGraphs {n : ℕ}
     (f : MvPolynomial (Fin (n + 1)) ℝ) :
     Nonempty (FiniteAnalyticGraphs (complexRootRelation f)) :=
   finiteAnalyticGraphs (complexRootRelation_definable f) (complexRootRelation_finite_fibers f)
-
-#print axioms finite_complexFiberRoots
-#print axioms complexRootRelation_finite_fibers
-#print axioms complexPolynomialImaginaryRootGraphs
 
 end Hilbert16.ScalarSubdivision

@@ -1,7 +1,4 @@
 import Hilbert16.AdditiveA.FormalLateral
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.InnerRoom
 /-! # Working points of an outer anchor seen from a smaller anchor -/
 
 noncomputable section

@@ -1,13 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryPacketPackages.RequestRooms
 /-! # Finite requests of the ordinary coordinate leaf -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OrdinaryPacketPackages
@@ -86,31 +80,6 @@ theorem coordinateSource_heldItemsCovered {R Q : PacketRequest m n k b}
   · intro j held t ht before _
     exact parent held ht before
 
-/-- Re-preparing a coordinate request keeps its finite source inventory. -/
-theorem coordinateSource_items_idempotent (R : PacketRequest m n k b) :
-    let W := coordinateSource R
-    (coordinateSource W).labels = W.labels ∧
-      (coordinateSource W).domainUses = W.domainUses := by
-  classical
-  intro W
-  refine ⟨?_, ?_⟩
-  · apply Finset.Subset.antisymm
-    · intro x hx
-      rcases mem_coordinateSource_labels.mp hx with old | ⟨t, ht, rfl⟩
-      · exact old
-      · exact mem_coordinateSource_labels.mpr (Or.inr ⟨t, ht, rfl⟩)
-    · exact fun _ hx => mem_coordinateSource_labels.mpr (Or.inl hx)
-  · have paid : ∀ u ∈ coordinateTransitionUses W, u ∈ W.domainUses := by
-      intro u hu
-      exact mem_coordinateSource_uses.mpr (Or.inr hu)
-    have empty : ((coordinateTransitionUses W).filter fun u => decide (u ∉ W.domainUses)) = [] := by
-      apply List.eq_nil_iff_forall_not_mem.mpr
-      intro u hu
-      obtain ⟨mem, fresh⟩ := List.mem_filter.mp hu
-      exact (of_decide_eq_true fresh) (paid u mem)
-    change W.domainUses ++ _ = W.domainUses
-    rw [empty, List.append_nil]
-
 /-- The selected coordinate request covers all of its original items. -/
 theorem coordinateSource_refines (R : PacketRequest m n k b) : R.Refines (coordinateSource R) :=
   ⟨fun _ h => mem_coordinateSource_labels.mpr (Or.inl h), subset_rfl, subset_rfl,
@@ -139,16 +108,5 @@ transition uses of the coordinate tree, on the ordinary room cut to the ball of
 radius one about the germ. -/
 def coordinatePrepare (R : PacketRequest m n k b) : PacketRequest m n k b :=
   requestWithRoom (coordinateSource R) (ballRoom R.ordinary 1 one_pos)
-
-/-- Restricting the ordinary room preserves the selected items of the coordinate preparation. -/
-theorem coordinatePrepare_heldItemsCovered {R Q : PacketRequest m n k b}
-    (kept : HeldItemsCovered R Q) :
-    HeldItemsCovered (coordinatePrepare R) (coordinatePrepare Q) := by
-  obtain ⟨labels, uses, normalizations, transitions, earlierTransitions⟩ :=
-    coordinateSource_heldItemsCovered kept
-  exact ⟨labels, uses, normalizations, transitions, earlierTransitions⟩
-
-#print axioms coordinatePrepare_heldItemsCovered
-#print axioms coordinateSource_items_idempotent
 
 end Hilbert16.OrdinaryPacketPackages

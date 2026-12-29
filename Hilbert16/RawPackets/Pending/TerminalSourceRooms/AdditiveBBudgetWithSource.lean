@@ -1,13 +1,4 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.PowerAnnuli.Additive.BKernel.Defs
-import Hilbert16.PowerAnnuli.PowerAdmitKernel
-import Hilbert16.PowerAnnuli.PowerLayout
-import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBMiddleReference
 import Hilbert16.RawPackets.Pending.TerminalSourceRooms.AdditiveBKernelWithSource
 /-!
 # Residual additive budgets with retained source bounds
@@ -16,8 +7,6 @@ The original explicit budget and threshold supply the kernel, certificate,
 all room and transfer clauses, and source bounds for that same choice.
 Source: 06-additive.tex:62–103,129–170; 10-terminal.tex:973–1029.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ExponentialMonomial.ScaleModulus
 /-! # A public lower bound for the actual owning-fringe scale -/
 

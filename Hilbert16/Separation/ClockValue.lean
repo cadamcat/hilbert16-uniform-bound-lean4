@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.CoupledPackets
 import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # The largest anchor-clock value of a threshold
 
@@ -15,7 +9,6 @@ clock comparison of the threshold is met. Forward readiness of a coupled family 
 own start, past one far position, and past this fixed distance after the working anchor.
 Source: `04-calculus.tex:40–43,59–68`; `03-separation.tex:91–112,1380–1392`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Separation
@@ -68,19 +61,6 @@ theorem clock_positions_of_working {T : PacketTest F n b R} {H : RateThreshold m
   have h₂ := T.working_anchor_after_tuning
   linarith
 
-/-- The clock value of a clock-free threshold is zero. -/
-theorem clockValue_of_clockFree {m : ℕ} {H : RateThreshold m} (hH : H.ClockFree) : clockValue H = 0 := by
-  unfold clockValue
-  have hnil : (H.comparisons.filter fun e => isClock e.1) = [] := by
-    rw [List.filter_eq_nil_iff]
-    intro e he
-    have hfree := hH e he
-    cases h : e.1 with
-    | sinceAnchor => rw [h] at hfree; exact absurd hfree id
-    | _ => simp [isClock]
-  rw [hnil]
-  rfl
-
 /-! ## One far position as a clock-free comparison
 
 On every free path the logarithm of the smallest band is `e^u` after the path's start, so the comparison
@@ -122,18 +102,6 @@ theorem withFarPosition_ready {far : CoupledFarThreshold G} {T : ℝ} {i : ι} {
   change Real.exp T ≤ (A.test i).path.referenceLog (smallestBand p) u at hc
   rw [← smallestNode_eq_smallestBand p (A.test i).path, (A.test i).path.smallest_log u hstart] at hc
   exact Real.exp_le_exp.mp hc
-
-theorem withFarPosition_ready_of {far : CoupledFarThreshold G} {T : ℝ} {i : ι} {u : ℝ}
-    (hfar : far.threshold.Ready (A.test i).path u) (hstart : (A.test i).path.start < u) (hT : T ≤ u) :
-    (withFarPosition far T).threshold.Ready (A.test i).path u := by
-  intro e he
-  rcases List.mem_append.mp he with he | he
-  · exact hfar e he
-  · rw [List.mem_singleton] at he
-    subst he
-    change Real.exp T ≤ (A.test i).path.referenceLog (smallestBand p) u
-    rw [← smallestNode_eq_smallestBand p (A.test i).path, (A.test i).path.smallest_log u hstart]
-    exact Real.exp_le_exp.mpr hT
 
 end FarPosition
 
@@ -183,26 +151,6 @@ theorem farAt_ready {p : Fin m} {H : RateThreshold m} {T w u : ℝ} {P : FreePat
     rw [hclock] at hc
     change e.2 + w ≤ u - P.anchor at hc
     linarith
-
-theorem farAt_ready_of {p : Fin m} {H : RateThreshold m} {T w u : ℝ} {P : FreePath F}
-    (hstart : P.start < u) (hT : T + w ≤ u)
-    (hclock : ∀ e ∈ H.comparisons, e.1 = .sinceAnchor → P.anchor + e.2 + w ≤ u) :
-    (farAt p H T w).Ready P u := by
-  intro e he
-  rcases List.mem_append.mp he with he | he
-  · obtain ⟨e₀, he₀, rfl⟩ := List.mem_map.mp he
-    obtain ⟨he₀H, hisc⟩ := List.mem_filter.mp he₀
-    have hc := isClock_eq hisc
-    have hpos := hclock e₀ he₀H hc
-    show e₀.2 + w ≤ e₀.1.eval P u
-    rw [hc]
-    change e₀.2 + w ≤ u - P.anchor
-    linarith
-  · rw [List.mem_singleton] at he
-    subst he
-    change Real.exp (T + w) ≤ P.referenceLog (smallestBand p) u
-    rw [← smallestNode_eq_smallestBand p P, P.smallest_log u hstart]
-    exact Real.exp_le_exp.mpr hT
 
 /-- Forward readiness from one point: where `farAt p H T w` holds at `u`, `H` holds on the ray from `u - w`
 inside the member's domain. -/

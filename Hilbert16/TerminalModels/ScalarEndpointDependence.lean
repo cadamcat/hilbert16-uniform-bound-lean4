@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnalyticKernels
 import Hilbert16.TerminalModels.ScalarDependence
 import Hilbert16.TerminalModels.ScalarKernelUniqueness
@@ -53,7 +51,5 @@ theorem analytic_scalar_endpoint_of_solutions (a : ℕ)
       exact hinitial y hy
     exact scalar_kernel_transfer_eq K y hyK (z y) hde hrm hstart
   exact (F.endpoint_analytic x hcenter).congr heq
-
-#print axioms analytic_scalar_endpoint_of_solutions
 
 end Hilbert16.TerminalModels

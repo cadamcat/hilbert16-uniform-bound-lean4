@@ -1,10 +1,5 @@
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ChargeParts
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
-import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.InnerDefs
 import Hilbert16.AdditiveB.Pending.ChargeBaseSlowCore.InnerParam
-import Hilbert16.Blueprint.Controls
+import Hilbert16.AdditiveA.Pending.ChargeBaseSlowCore.Arguments
 /-! # State derivatives of a parametric inner family -/
 
 noncomputable section

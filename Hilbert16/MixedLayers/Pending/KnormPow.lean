@@ -1,7 +1,5 @@
-import Hilbert16.MixedLayers.FastJointNorm
-import Hilbert16.MixedLayers.FastSeries
-import Hilbert16.MixedLayers.Pending.KnormC
 import Hilbert16.MixedLayers.Pending.KnormMul
+import Hilbert16.MixedLayers.Pending.KnormC
 /-!
 # Powers in the joint fiber norm
 -/

@@ -1,35 +1,11 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.ReverseTaylor
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Comparison
 import Hilbert16.CleanRoom.BoundedSums
 import Hilbert16.CleanRoom.Calculus.PreparedRoutePhysicalJetLimits
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBounds
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledEvenCenter
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledStoredFormula
-import Hilbert16.CleanRoom.Calculus.RetestPositive
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedProducts
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Comparison
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.LogRemainder
-import Hilbert16.CleanRoom.PacketFormula
-import Hilbert16.CleanRoom.ReverseTaylor
-import Hilbert16.CleanRoom.Room
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-! # Boundedness of ambient Taylor operands on the selected product -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -93,8 +69,5 @@ theorem scheduled_bound_after_store {v : Space (n + k) → ℝ}
     (Fin.append t (packetFreeInput (read.storedMap.anchors.point a)))| ≤ M
   rw [read.replayed_formula_value f (room a t (ball_subset_ball (min_le_right r r₀) ht)), anchors]
   exact ha t (ball_subset_ball (min_le_left r r₀) ht)
-
-#print axioms scheduled_reverseTaylor_bounded
-#print axioms scheduled_bound_after_store
 
 end Hilbert16.CleanRoom.Route

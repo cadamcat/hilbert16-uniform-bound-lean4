@@ -1,20 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.DefinableComposition
-import Hilbert16.ScalarSubdivision.DefinableOperations
-import Hilbert16.ScalarSubdivision.DefinableRational
-import Hilbert16.ScalarSubdivision.DefinableRationalPowers
-import Hilbert16.ScalarSubdivision.DefinableTuples
-import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
-import Hilbert16.ScalarSubdivision.PreparedClock
 import Hilbert16.ScalarSubdivision.PreparedClockContinuity
-import Hilbert16.ScalarSubdivision.PreparedPureScales
-import Hilbert16.ScalarSubdivision.PreparedStateScaling
-import Hilbert16.ScalarSubdivision.StateScaling
+import Hilbert16.ScalarSubdivision.PhysicalRadiusCuts
 /-! # Definable continuous leading factors in a prepared Euler clock -/
 
 noncomputable section
@@ -95,9 +80,5 @@ theorem preparedEulerLeading_continuous (P : ScalarIdentityPiece A)
   intro z _
   simp only [preparedEulerLeading, preparedEulerMultiplier, preparedScaleValue,
     Fin.append_left, Pi.mul_apply, Pi.sub_apply, Pi.div_apply, Pi.pow_apply]
-
-#print axioms preparedEulerLeading_definable
-#print axioms preparedEulerLeading_nonzero
-#print axioms preparedEulerLeading_continuous
 
 end Hilbert16.ScalarSubdivision

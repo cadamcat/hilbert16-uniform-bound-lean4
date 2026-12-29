@@ -1,26 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ChartDataRoomOpen
+import Hilbert16.OneRateLayers.Pending.LayerRoomOpen
+import Hilbert16.OneRateLayers.Pending.TruncationWeightSmooth
 import Hilbert16.OneRateLayers.Pending.LayerExponentPos
 import Hilbert16.OneRateLayers.Pending.LayerFactorAnalytic
-import Hilbert16.OneRateLayers.Pending.LayerRoomOpen
 import Hilbert16.OneRateLayers.Pending.LayerValueAnalytic
-import Hilbert16.OneRateLayers.Pending.OrdinaryPreimageOpen
-import Hilbert16.OneRateLayers.Pending.TruncationWeightSmooth
 /-!
 # The flag presentation of a layer primitive and its prefix functions
 

@@ -1,31 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.EntireFreePath
-import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.CleanRoom.Calculus.WideReads
-import Hilbert16.CleanRoom.Room
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
 /-! # Real columns up to the prescribed start
 
 A target may lie at the prescribed start of its member. The free path and its logarithms are defined there, so
@@ -33,7 +9,6 @@ the far region is reached there too. The ordinary reference is only known after 
 bounded by the derivatives on its right. So the bounds along the ray hold at the start.
 Source: `02-flags.tex:288–336`; `04-calculus.tex:40–77,675–687,847–849`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -53,11 +28,6 @@ theorem freeLog_reference_closed {Q : FreePath F} (rules : FollowsFreeRules Q) {
     fun s hs => Complex.ext (Q.free_agreement l s hs).symm (Q.freeLog_real s hs l)
   exact equal.closure ((continuous_apply l).comp rules.freeLog_contDiff.continuous)
     (Complex.continuous_ofReal.comp (Q.referenceLog_smooth _).continuous) (by rwa [closure_Ioi])
-
-theorem smallestLog_closed (Q : FreePath F) {t : ℝ} (past : Q.start ≤ t) :
-    Q.referenceLog Q.smallestNode t = Real.exp t := by
-  have equal : EqOn (Q.referenceLog Q.smallestNode) Real.exp (Ioi Q.start) := fun s hs => Q.smallest_log s hs
-  exact equal.closure (Q.referenceLog_smooth _).continuous Real.continuous_exp (by rwa [closure_Ioi])
 
 /-- A common threshold which makes all logarithms and gaps large, at every time.
 Source: `04-calculus.tex:46–77`. -/
@@ -286,9 +256,5 @@ theorem CoreSquare.exists_realColumns {S : CoreSquare P} (reads : S.RegionReads)
         (A.positive_jet_small (L + 1) i l a pos (ha.trans order) s range.1 cut'.le window')
         (A.ordinary_jet_bound i l a (ha.trans order) s range.1 cut'.le)) a pos high l).trans ?_
     exact mul_le_mul_of_nonneg_left (add_le_add (le_windowModulus _ c0 ⟨after.le, short.le⟩) clock) K0.le
-
-#print axioms controlledFamily_farFree_closed
-#print axioms norm_deriv_le_of_right
-#print axioms CoreSquare.exists_realColumns
 
 end Hilbert16.CleanRoom

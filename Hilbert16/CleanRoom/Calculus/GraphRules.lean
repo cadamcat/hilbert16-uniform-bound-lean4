@@ -1,31 +1,14 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.CoherentBandAtlas
 import Hilbert16.CleanRoom.Calculus.FirstBandRoots
-import Hilbert16.CleanRoom.Calculus.GraphProductRoom
-import Hilbert16.CleanRoom.Calculus.PathMarkedGraph
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RecordedGraph
 import Hilbert16.CleanRoom.Calculus.SolvedNode
-import Hilbert16.CleanRoom.Calculus.TerminalImplicitAtlas
+import Hilbert16.CleanRoom.Calculus.RecordedGraph
 /-! # The marks of the sheets of a graph
 
 On a graph of recorded sheets the tested sheet of a representative solves the old equations at the old determination of its mark, in
 every band. The terminal sheet is the ordinary limit, which is read at every mark over the whole ordinary room.
 Source: `04-calculus.tex:90–109,223–241,825–855,889–939,998–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -100,8 +83,5 @@ theorem solves (symbols : OwningDerivativeSymbols S.context) (A : PacketAtlas Ta
   exact same.trans hz
 
 end GraphRules
-
-#print axioms recordedGraph_rules
-#print axioms GraphRules.solves
 
 end Hilbert16.CleanRoom.Series

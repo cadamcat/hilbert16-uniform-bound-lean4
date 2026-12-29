@@ -1,11 +1,8 @@
 import Hilbert16.AdditivePrimitives.PolydiscCauchy
 import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
 import Hilbert16.MixedLayers.Pending.PolydiscTaylor
-import Hilbert16.MixedLayers.PolydiscCauchy
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.SmallTaylorCauchy
+import Hilbert16.MixedLayers.PolydiscCauchy
 /-! # Taylor expansion in the small arguments on a slot polydisc -/
 
 noncomputable section

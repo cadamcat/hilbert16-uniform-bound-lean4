@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # The finite list used in tail growth constants -/
 
 namespace Hilbert16.OwningSymbols

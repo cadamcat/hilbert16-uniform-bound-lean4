@@ -1,7 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-!
 # Ordinary rooms under a passive ordinary extension
 
@@ -65,20 +63,6 @@ def passivePushLarger {b : Space n} (r : Space q) (O : OrdinaryRoom (n + q) (Fin
     Set (ComplexSpace n) :=
   {t | ∃ x ∈ closure O.smaller, dist (passiveInsertC r t) x < O.slack / 2}
 
-/-- The working-room smaller set: points of the new smaller set over the old
-working smaller set, with passive coordinates within one eighth slack of `r`. -/
-def passiveWorkingSmaller {b : Space n} (r : Space q) (O : OrdinaryRoom (n + q) (Fin.append b r))
-    (W : OrdinaryRoom n b) : Set (ComplexSpace (n + q)) :=
-  {x | x ∈ O.smaller ∧ passiveOrdinaryProjection (𝕜 := ℂ) n q x ∈ W.smaller ∧
-    dist (passivePartC x) (fun j => (r j : ℂ)) < O.slack / 8}
-
-/-- The working-room larger set: points of the new larger set over the old
-working larger set, with passive coordinates within half the slack of `r`. -/
-def passiveWorkingLarger {b : Space n} (r : Space q) (O : OrdinaryRoom (n + q) (Fin.append b r))
-    (W : OrdinaryRoom n b) : Set (ComplexSpace (n + q)) :=
-  {x | x ∈ O.larger ∧ passiveOrdinaryProjection (𝕜 := ℂ) n q x ∈ W.larger ∧
-    dist (passivePartC x) (fun j => (r j : ℂ)) < O.slack / 2}
-
 /-- The room axioms of the auxiliary tube, and the passive thickness of its larger
 set: an old point of it, with any passive values within half the slack of `r`,
 lies in the new larger set. -/
@@ -87,17 +71,5 @@ def PassivePushRoomFacts {b : Space n} (r : Space q) (O : OrdinaryRoom (n + q) (
   RoomFacts b (passivePushSmaller r O) (passivePushLarger r O) (O.slack / 4) ∧
   ∀ t ∈ passivePushLarger r O, ∀ s : ComplexSpace q,
     dist s (fun j => (r j : ℂ)) < O.slack / 2 → Fin.append t s ∈ O.larger
-
-/-- The room axioms of the working room over any old room, and membership of an
-old point of the old larger set (inside the pushed larger set) with passive
-values within half the slack in the working larger set. -/
-def PassiveWorkingRoomFacts {b : Space n} (r : Space q)
-    (O : OrdinaryRoom (n + q) (Fin.append b r)) : Prop :=
-  (∀ W : OrdinaryRoom n b,
-    RoomFacts (Fin.append b r) (passiveWorkingSmaller r O W) (passiveWorkingLarger r O W)
-      (min W.slack (O.slack / 4))) ∧
-  ∀ W : OrdinaryRoom n b, W.larger ⊆ passivePushLarger r O →
-    ∀ t ∈ W.larger, ∀ s : ComplexSpace q, dist s (fun j => (r j : ℂ)) < O.slack / 2 →
-      Fin.append t s ∈ passiveWorkingLarger r O W
 
 end Hilbert16.OrdinaryPacketPackages

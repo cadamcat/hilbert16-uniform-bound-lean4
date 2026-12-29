@@ -1,10 +1,8 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.BandRoomCut
+import Hilbert16.FlagContours.PhaseRoot
 import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryWithRooms
 /-! # Quantitative parameters of smaller chart rooms -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates.ControlledResponse
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers.PathSupply

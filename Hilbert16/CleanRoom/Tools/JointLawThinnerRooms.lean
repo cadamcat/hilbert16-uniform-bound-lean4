@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSubRooms
-import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSubRooms
-import Hilbert16.Blueprint.Systems
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RestrictedBounds.Uniform
+import Hilbert16.CleanRoom.Tools.JointLawRetainOrdinary
 import Hilbert16.CleanRoom.Calculus.ThinnerRooms
-import Hilbert16.CleanRoom.Tools.JointLawAngularResponse
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FamilyCertificate
 /-! # Thinner rooms of a response family
 
 The angular rooms of a finite request can be thinned over their sides, and the first rooms can be cut below the real ray,
@@ -18,7 +9,6 @@ power, and the first rooms reach below the ray only to a given positive depth. A
 on the thinner rooms.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–147,276–277`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -178,9 +168,5 @@ theorem NarrowedResponse.exists_thinner (W : NarrowedResponse O) (least : ℕ) (
     change -depth i u ≤ ((G i).room sign j).lower u
     rw [(thin i).first sign j first u]
     exact (rayEdge_bounds (positive i) ((thin i).start.symm.trans_lt late)).2.trans (le_max_right _ _)
-
-#print axioms rayEdge_continuous
-#print axioms exists_thinnerFamily
-#print axioms NarrowedResponse.exists_thinner
 
 end Hilbert16.CleanRoom.JointGrowth

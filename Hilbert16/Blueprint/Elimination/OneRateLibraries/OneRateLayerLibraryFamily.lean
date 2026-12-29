@@ -1,14 +1,6 @@
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.EveryColumnPrimitiveLibrary
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
 import Hilbert16.Blueprint.Elimination.OneRateLibraries.OneRateLayerRetestableLibrary
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerNormalization
 import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateLayerRectification
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 
 /-!
 # `one_rate_layer_library_family`

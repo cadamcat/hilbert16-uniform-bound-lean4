@@ -1,16 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Operations
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.RawProductFunctions
 /-! # Transporting finite calculations between retained determinations -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -29,9 +21,6 @@ def Transfers (f : LiftedFunction T d) (x : ComplexSpace d) (a b : T) : Prop :=
     f.value r.representative =ᶠ[𝓝 x] f.value s.representative
 
 namespace Transfers
-
-theorem refl : Transfers f x a a :=
-  fun r => ⟨r,EventuallyEq.rfl⟩
 
 theorem constant (c : ℂ) : Transfers (liftedConstant T d c) x a b :=
   fun _ => ⟨⟨b,mem_univ _,rfl⟩,EventuallyEq.rfl⟩
@@ -103,11 +92,6 @@ theorem product (U V : RawCoefficientFamily T m n k c) (sign : Bool)
   apply Finset.sum_congr rfl
   intro i _
   exact congrArg₂ (· * ·) (hy i).1 (hy i).2
-
-#print axioms add
-#print axioms mul
-#print axioms jet
-#print axioms product
 
 end Transfers
 end Hilbert16.CleanRoom

@@ -1,40 +1,10 @@
 import Batteries.Tactic.OpenPrivate
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.TailBoundsData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
 import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.TailSourceMultipliers
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.MultiplierControl
+import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
 import Hilbert16.IndependentDerivatives.SourceControls.Pending.RetainedProductTerm
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.OwningSymbols.GrowthLabels
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.ProductColumns
-import Hilbert16.OwningSymbols.Pending.ProductGrowth
-import Hilbert16.OwningSymbols.Pending.ProductOccurrences
-import Hilbert16.OwningSymbols.Pending.SourceLossCut
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
 import Hilbert16.PacketCalculus.OutputEstimates
-import Hilbert16.PacketCalculus.RawProductFunctions
-import Hilbert16.PacketCalculus.RawProductTree
-import Hilbert16.Retest.JetProduct
+import Hilbert16.OwningSymbols.Pending.ProductColumns
+import Hilbert16.OwningSymbols.Pending.SourceLossCut
 /-!
 # Label bounds of product tails
 
@@ -53,47 +23,6 @@ open scoped Topology BigOperators
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
-private theorem detScale_re_ge_one {m k : ℕ} {F : FlagSignature m k} {P : FreePath F}
-    (G : AngularGeometry P) {sign : Bool} {j : Fin m} {z : ℂ}
-    (hz : z ∈ (G.room sign j).domain) {B : ℕ} (hB : G.bufferPower ≤ B)
-    (hf : ((Nat.factorial (B + 1) : ℕ) : ℝ) * (2 : ℝ) ^ B ≤ P.referenceLog j z.re) :
-    1 ≤ ((G.determination sign j).scale j z).re := by
-  set f := P.referenceLog j z.re
-  have hf1 : 1 < f := G.reference_positive sign j j z.re hz.1
-  have hf0 : 0 < f := lt_trans zero_lt_one hf1
-  have honef : (1 : ℝ) ≤ f := hf1.le
-  have hbuf := G.retained_buffer sign j j z (le_refl j) hz
-  have hfact : (0 : ℝ) < (Nat.factorial (B + 1) : ℝ) := by positivity
-  have hfac := Real.pow_div_factorial_le_exp f hf0.le (B + 1)
-  have hpow : f ^ (B + 1) = f * f ^ B := by ring
-  have hexp_ge : f * f ^ B / (Nat.factorial (B + 1) : ℝ) ≤ Real.exp f := by
-    rw [← hpow]; exact hfac
-  have htwo : (2 : ℝ) ^ B * f ^ B ≤ f * f ^ B / (Nat.factorial (B + 1) : ℝ) := by
-    have hco : (Nat.factorial (B + 1) : ℝ) * (2 : ℝ) ^ B ≤ f := hf
-    have hfB : 0 ≤ f ^ B := by positivity
-    calc (2 : ℝ) ^ B * f ^ B
-        = ((Nat.factorial (B + 1) : ℝ) * (2 : ℝ) ^ B) * f ^ B /
-            (Nat.factorial (B + 1) : ℝ) := by field_simp
-      _ ≤ f * f ^ B / (Nat.factorial (B + 1) : ℝ) := by
-          gcongr
-  have hden : (2 : ℝ) ^ B * f ^ B ≤ Real.exp f := htwo.trans hexp_ge
-  have h1f : 1 + f ≤ 2 * f := by linarith
-  have hbase : (1 : ℝ) ≤ 1 + f := by linarith
-  have hpow1 : (1 + f) ^ G.bufferPower ≤ (1 + f) ^ B := pow_le_pow_right₀ hbase hB
-  have hpow2 : (1 + f) ^ B ≤ (2 * f) ^ B :=
-    pow_le_pow_left₀ (by linarith) h1f B
-  have hmul : (2 * f) ^ B = (2 : ℝ) ^ B * f ^ B := mul_pow _ _ _
-  have hdiv : 1 ≤ Real.exp f / (1 + f) ^ G.bufferPower := by
-    rw [le_div_iff₀ (by positivity), one_mul]
-    calc (1 + f) ^ G.bufferPower ≤ (1 + f) ^ B := hpow1
-      _ ≤ (2 * f) ^ B := hpow2
-      _ = (2 : ℝ) ^ B * f ^ B := hmul
-      _ ≤ Real.exp f := hden
-  calc (1 : ℝ) ≤ P.scale j z.re / (1 + f) ^ G.bufferPower := by
-        rw [show P.scale j z.re = Real.exp f from rfl]
-        exact hdiv
-    _ ≤ ((G.determination sign j).scale j z).re := hbuf
-
 private theorem enteringExceptional_nonneg {m k : ℕ} {F : FlagSignature m k}
     (P : FreePath F) (j : Fin m) : 0 ≤ P.enteringExceptional j := by
   unfold FreePath.enteringExceptional
@@ -110,23 +39,6 @@ private theorem enteringExceptional_nonneg {m k : ℕ} {F : FlagSignature m k}
 private theorem norm_le_exp_logPlus (z : ℂ) : ‖z‖ ≤ Real.exp (logPlusNorm z) := by
   rw [logPlusNorm, Real.exp_log (lt_of_lt_of_le zero_lt_one (le_max_left (1 : ℝ) ‖z‖))]
   exact le_max_right 1 ‖z‖
-
-private theorem ready_of_superset {m k : ℕ} {F : FlagSignature m k}
-    {H H' : RateThreshold m} {P : FreePath F} {u : ℝ}
-    (hsub : ∀ e ∈ H.comparisons, e ∈ H'.comparisons) (h : H'.Ready P u) :
-    H.Ready P u :=
-  fun e he => h e (hsub e he)
-
-private theorem joinIndex_earlier {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
-    {b : Space n} {C : PacketCore Tag F n b} {j j' : Fin m}
-    {M : SourceMechanism C j} (h : M.joinIndex = some j') : j' < j := by
-  cases M with
-  | cutoff rule node earlier dependent child cosine later =>
-    simp [SourceMechanism.joinIndex] at h
-  | join node earlier =>
-    simp only [SourceMechanism.joinIndex, Option.some.injEq] at h
-    subst h
-    exact earlier
 
 private theorem packetTest_input_differentiableAt {m n k : ℕ} {F : FlagSignature m k}
     {b : Space n} {W : PacketRequest m n k b} (T : PacketTest F n b W)
@@ -325,35 +237,6 @@ private theorem wordSplits_independent_defect {d : ℕ}
         rw [hleft, hright]
     _ = _ := hsplit
 
-private theorem fin_sum_map {α : Type} (l : List α) (f : α → ℂ) :
-    ∑ q : Fin l.length, f (l.get q) = (l.map f).sum := by
-  simp [List.get_eq_getElem]
-
-private theorem sum_map_append {α : Type} (l₁ l₂ : List α) (f : α → ℂ) :
-    ((l₁ ++ l₂).map f).sum = (l₁.map f).sum + (l₂.map f).sum := by
-  simp [List.map_append, List.sum_append]
-
-private theorem sum_map_flatMap {α β : Type} (l : List α) (g : α → List β) (f : β → ℂ) :
-    ((l.flatMap g).map f).sum = (l.map fun a => ((g a).map f).sum).sum := by
-  induction l with
-  | nil => simp
-  | cons a t ih =>
-    rw [List.flatMap_cons, List.map_append, List.sum_append, List.map_cons, List.sum_cons, ih]
-
-private theorem length_flatMap_le {α β : Type} (l : List α) (g : α → List β) {N : ℕ}
-    (h : ∀ a ∈ l, (g a).length ≤ N) : (l.flatMap g).length ≤ l.length * N := by
-  induction l with
-  | nil => simp
-  | cons a t ih =>
-    rw [List.flatMap_cons, List.length_append, List.length_cons]
-    have ha : (g a).length ≤ N := h a List.mem_cons_self
-    have ht := ih (fun b hb => h b (List.mem_cons_of_mem a hb))
-    calc
-      (g a).length + (List.flatMap g t).length
-        ≤ N + t.length * N := Nat.add_le_add ha ht
-      _ = (t.length + 1) * N := by
-        rw [Nat.add_comm, ← Nat.succ_mul]
-
 private theorem ofFn_value_sum {n : ℕ} (v : Fin n → ℂ) (c : ℂ) :
     (List.ofFn fun i => v i * c).sum = (∑ i : Fin n, v i) * c := by
   induction n with
@@ -362,9 +245,6 @@ private theorem ofFn_value_sum {n : ℕ} (v : Fin n → ℂ) (c : ℂ) :
     rw [List.ofFn_succ, List.sum_cons, Fin.sum_univ_succ]
     have htail := ih (fun i => v i.succ)
     rw [htail, add_mul]
-
-private def scaleThreshold (B : ℕ) : ℝ :=
-  ((Nat.factorial (B + 1) : ℕ) : ℝ) * (2 : ℝ) ^ B
 
 open Hilbert16.Retest
 
@@ -713,9 +593,6 @@ private theorem fiber_jet_eq_all
   intro s _
   rw [h1 p s.1, h2 p s.2]
 
-private theorem logPlusNorm_zero : logPlusNorm (0 : ℂ) = 0 := by
-  simp [logPlusNorm]
-
 private theorem logPlusNorm_mul_le (a b : ℂ) :
     logPlusNorm (a * b) ≤ logPlusNorm a + logPlusNorm b := by
   have hsum : 0 ≤ logPlusNorm a + logPlusNorm b :=
@@ -873,15 +750,6 @@ private theorem card_add_length_le_extra (V₁ V₂ : PacketAtlas Tag F n b)
           ((L.derivatives.sup List.length : ℕ) : ℝ) + 1 :=
         le_add_of_nonneg_right zero_le_one
 
-private theorem absorb_scale {A1 A2 extra X : ℝ} (hA1 : 0 ≤ A1) (hA2 : 0 ≤ A2)
-    (hextra : 0 ≤ extra) (hX : 1 ≤ X) {B : ℝ}
-    (hB : B ≤ A1 * X + A2 * X + extra) :
-    B ≤ (A1 + A2 + extra) * X := by
-  have hextraX : extra ≤ extra * X := by
-    calc extra = extra * 1 := by ring
-      _ ≤ extra * X := mul_le_mul_of_nonneg_left hX hextra
-  linarith
-
 private theorem derivativePartitions_sublist {α : Type} (word : List α)
     {p : List α × List α} (hp : p ∈ derivativePartitions word) :
     p.1.Sublist word ∧ p.2.Sublist word := by
@@ -895,16 +763,6 @@ private theorem derivativePartitions_sublist {α : Type} (word : List α)
     rcases hp with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
     · exact ⟨(ih hq).1.cons_cons a, (ih hq).2.cons a⟩
     · exact ⟨(ih hq).1.cons a, (ih hq).2.cons_cons a⟩
-
-open Classical in
-private theorem factorLabel_mem (V₁ V₂ : PacketAtlas Tag F n b) (left : Bool)
-    (L : PacketRequest m n k b) (sign : Bool) (d : Fin (m + 1)) (μ : Space d.val)
-    (hμ : (sign, ⟨d, μ⟩) ∈ L.labels) (q : Space d.val × Space d.val)
-    (hq : q ∈ prodFiber V₁ V₂ sign d μ) :
-    (sign, (⟨d, if left then q.1 else q.2⟩ : PacketLabel m)) ∈
-      (factorRequest V₁ V₂ left L).labels := by
-  refine Finset.mem_biUnion.mpr ⟨(sign, ⟨d, μ⟩), hμ, ?_⟩
-  exact Finset.mem_image.mpr ⟨q, hq, rfl⟩
 
 private theorem root_jet_log_le
     {C : PacketCore Tag F n b} {p : Fin m} {π π' : Space p.val}
@@ -1079,15 +937,6 @@ private theorem wordSplits_eq_derivativePartitions {d : ℕ} (word : List (Compl
 private theorem card_fin_sum_fin (a b : ℕ) : Fintype.card (Fin a ⊕ Fin b) = a + b := by
   simp [Fintype.card_sum, Fintype.card_fin]
 
-private theorem sum_fintype_bound {α : Type*} [Fintype α] (f : α → ℕ) (c : ℕ) (h : ∀ i, f i ≤ c) :
-    (∑ i : α, f i) ≤ Fintype.card α * c := by
-  calc (∑ i : α, f i) ≤ ∑ i : α, c := Finset.sum_le_sum (fun i _ => h i)
-    _ = Fintype.card α * c := by simp
-
-private theorem sum_fin_mul {n : ℕ} (v : Fin n → ℂ) (c : ℂ) :
-    (∑ q : Fin n, v q * c) = (∑ q : Fin n, v q) * c := by
-  rw [← Finset.sum_mul]
-
 /-- The lifted defect at the product root is the Leibniz expansion of factor defects and jets. -/
 private theorem root_liftedDefect
     {C : PacketCore Tag F n b} {p : Fin m} {π π' : Space p.val}
@@ -1255,7 +1104,6 @@ private theorem sum_scale_re_nonneg {m k : ℕ} {F : FlagSignature m k} {P : Fre
   have hpos : 0 < P.scale i z.re / (1 + P.referenceLog i z.re) ^ G.bufferPower :=
     div_pos (Real.exp_pos _) (pow_pos (by linarith) _)
   exact (hpos.trans_le (G.retained_buffer sign j i z hji hz)).le
-
 
 section
 
@@ -1711,26 +1559,6 @@ theorem productLabelBounds_with_source_controls_exists (hπ : ∀ l, 0 ≤ π l)
     obtain ⟨a, hi, hs, hb, hm, hc, hp, hl, act⟩ :=
       (item i sign j α ha w hw dir q).retained theta ⟨h₁, h₂⟩
     exact ⟨a, hi, hs, hb, hm, hc, hp, hl, fun z hz => act z hz.2⟩
-
-/-- Forgetting the retained source certificates leaves the label bounds
-on exactly the same convolution. Source: 04-calculus.tex:245–313,407–429. -/
-theorem productLabelBounds_exists (hπ : ∀ l, 0 ≤ π l) (hπ' : ∀ l, 0 ≤ π' l)
-    (R : PacketRequest m n k b) {W : PacketRequest m n k b} {ι : Type}
-    (A : ControlledPacketTests F b W ι) (E : ∀ a, PacketEvaluation C (A.test a))
-    (B : DifferentiatedPacketBounds A E)
-    (L₁ : ∀ a, TailEvalOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas (E a))
-    (L₂ : ∀ a, TailEvalOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas (E a))
-    (Lp : ∀ a, TailEvalOn (tailRequested p (π + π') R) (productAtlas hN₁ hN₂) (E a))
-    (hL : ∀ a, ProductEvalSpec hN₁ hN₂ (L₁ a) (L₂ a) (Lp a))
-    (hDomains : ∀ a, ProductEvalDomains hN₁ hN₂ (L₁ a) (L₂ a) (Lp a))
-    (TB₁ : TailBoundsOn (tailRequested p π (factorRequest T₁.atlas T₂.atlas true R)) T₁.atlas A E B L₁)
-    (TB₂ : TailBoundsOn (tailRequested p π' (factorRequest T₁.atlas T₂.atlas false R)) T₂.atlas A E B L₂)
-    (paid : ProductMultiplierControl (tailRequested p (π + π') R)
-      TB₁.toTailLabelBoundsOn TB₂.toTailLabelBoundsOn) :
-    Nonempty (TailLabelBoundsOn (tailRequested p (π + π') R) (productAtlas hN₁ hN₂) A E B Lp) := by
-  obtain ⟨LB, _⟩ := productLabelBounds_with_source_controls_exists T₁ T₂ hN₁ hN₂
-    hπ hπ' R A E B L₁ L₂ Lp hL hDomains TB₁ TB₂ paid
-  exact ⟨LB⟩
 
 end
 

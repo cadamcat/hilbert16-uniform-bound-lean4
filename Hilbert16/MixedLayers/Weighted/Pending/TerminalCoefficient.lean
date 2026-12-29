@@ -1,27 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.InnerBox
+import Hilbert16.MixedLayers.Weighted.RawJet
+import Hilbert16.MixedLayers.Weighted.Plan
 import Hilbert16.MixedLayers.Weighted.Pending.TerminalLeafBall
 import Hilbert16.MixedLayers.Weighted.Pending.TerminalRealIdentity
-import Hilbert16.MixedLayers.Weighted.Pending.TerminalValue
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PlanRoom
-import Hilbert16.Retest.FormalArray
 /-! # Weighted terminal coefficients on connected plan rooms -/
 
 noncomputable section

@@ -1,27 +1,12 @@
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Tools.JointLawOverlayAdmission
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeed
 import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
+import Hilbert16.CleanRoom.Tools.JointLawPolynomialBlocks
 /-! # The determinations which one occurrence of a polynomial reads
 
 An occurrence of a polynomial in a list supplies determinations of its context and of its inputs, with the cutoffs
 which are given for this occurrence.
 Source: `04-calculus.tex:90–109,245–313,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -35,12 +20,6 @@ variable {Tag : Type} {m n k s v : ℕ} {F : FlagSignature m k} {b : Space n}
 def polyList (X : PacketTuple C s) (p : PacketPolynomial s) (Y : Fin v → FrameAtom C) : Option (Fin v) → FrameAtom C
   | none => framePolyAtom X p
   | some x => Y x
-
-/-- The growth constants of the longer list. -/
-def polyGrowths (X : PacketTuple C s) (p : PacketPolynomial s) (G : Fin v → PacketRequest m n k b → ℝ)
-    (context : Fin v) (input : Fin s → Fin v) : Option (Fin v) → PacketRequest m n k b → ℝ
-  | none => framePolyGrowthBound X p (G ∘ input) (G context)
-  | some x => G x
 
 /-- The members which an occurrence reads: the context and the inputs of a polynomial, or the member itself. -/
 def blockMember (context : Fin v) (input : Fin s → Fin v) : Option (Fin v) → Option (Fin s) → Fin v
@@ -114,7 +93,5 @@ theorem blockSeed_exists {T : PacketTest F n b (R.frameOverlay W)} (q : Option (
       exact reads e c
 
 end Seeds
-
-#print axioms blockSeed_exists
 
 end Hilbert16.CleanRoom.JointGrowth

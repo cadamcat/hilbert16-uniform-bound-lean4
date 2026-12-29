@@ -1,30 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.FiniteRequestHeld
-import Hilbert16.OwningSymbols.FiniteRequestUnion
-import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
 import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
+import Hilbert16.OwningSymbols.Pending.ArithmeticHeldWithZeros
+import Hilbert16.OwningSymbols.DerivAtlasDef
 /-! # Held preparations of the derivative coefficient fold
 
 Source: 04-calculus.tex:101–127,245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -95,8 +77,5 @@ theorem derivLeafDemand_ownedEntriesWithZeros (input : OwnedEntryPrefixesAt j L 
     | cons q qs ih => exact entriesUnionWithZeros (symbols q) ih
   have combined := entriesUnionWithZeros (entriesUnionWithZeros base tail) (folded (bandsFrom p).attach.toList)
   exact ⟨combined.1, combined.2.1, combined.2.2⟩
-
-#print axioms derivLeafDemand_heldItemsWithZeros
-#print axioms derivLeafDemand_ownedEntriesWithZeros
 
 end Hilbert16.OwningSymbols

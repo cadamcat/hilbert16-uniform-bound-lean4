@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrowChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRootMap
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedHistory
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.History
-import Hilbert16.CleanRoom.RetainedAffine
-import Hilbert16.CleanRoom.Root
 /-! # Synchronized selections in the finite retest -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -33,21 +17,6 @@ variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
 
 def ScheduledPreparedEndpoint.selectAnchors (E : ScheduledPreparedEndpoint source) (s : ℕ → ℕ) (grows : StrictMono s) : ScheduledPreparedEndpoint source :=
   (ScheduledPreparedChain.subsequence E.chain s grows).endpoint
-
-private theorem ScheduledPreparedEndpoint.selectAnchors_path (E : ScheduledPreparedEndpoint source) (s : ℕ → ℕ) (grows : StrictMono s) :
-    (E.selectAnchors s grows).path = ScheduledPreparedPosition.append E E.path .select id s grows := by
-  cases E
-  rfl
-
-/-- Every stage of a calculation remains a stage after a cofinal
-selection of its anchors. -/
-theorem ScheduledPreparedEndpoint.Earlier.selectAnchors {Q E : ScheduledPreparedEndpoint source} (h : Q.Earlier E) (s : ℕ → ℕ)
-    (grows : StrictMono s) : Q.Earlier (E.selectAnchors s grows) := by
-  unfold ScheduledPreparedEndpoint.Earlier
-  rw [E.selectAnchors_path]
-  rcases h with rfl | ⟨q,mem,rfl⟩
-  · exact Or.inr ⟨_,List.mem_append_right _ (List.mem_singleton_self _),rfl⟩
-  · exact Or.inr ⟨_,List.mem_append_left _ (List.mem_map.mpr ⟨q,mem,rfl⟩),rfl⟩
 
 namespace ScheduledPreparedRetention
 
@@ -128,15 +97,6 @@ theorem chronological_selectAnchors_of_stage {compare : SlotComparison source}
     · simp [ScheduledPreparedRetention.step]
     · exact Eventually.of_forall fun _ => Eventually.of_forall fun _ => rfl
 
-/-- Synchronized subsequences preserve the full signed comparison
-and carry their selected earlier positions.
-Source: `04-calculus.tex:1121–1133`. -/
-theorem chronological_selectAnchors (matched : p.Chronological before) (strict : StrictMono anchor)
-    (clock : ∀ᶠ a in atTop, before (new a) = old (anchor a)) :
-    (p.selectAnchors hold hnew).Chronological anchor := by
-  exact p.chronological_selectAnchors_of_stage hold hnew matched clock
-    (p.sameStage_selectAnchors hold hnew matched.1 strict clock)
-
 /-- The refined identity selection matches the old explicit selection
 on the clock which already follows its old indices.
 Source: `04-calculus.tex:1121–1133`; `05-elimination.tex:254–269`. -/
@@ -148,31 +108,6 @@ theorem reach_retested_selection_chronological_zero {s : ℕ → ℕ} (strict : 
   have stage := p.sameStage_selectAnchors hold strictMono_id prior.1 strict clock
   exact ⟨⟨HEq.rfl, HEq.rfl, prior.2.1, rfl⟩,
     p.chronological_selectAnchors_of_stage hold strictMono_id prior clock stage⟩
-
-#print axioms reach_retested_selection_chronological_zero
-
-/-- Dropping an initial segment of the refined clock makes the eventual
-anchor alignment literal on both synchronized selections.
-Source: `04-calculus.tex:1121–1135`; `05-elimination.tex:35–48,256–262`. -/
-theorem exists_literal_selection (matched : p.Chronological before) :
-    ∃ (old new : ℕ → ℕ) (ho : StrictMono old) (hn : StrictMono new),
-      (p.selectAnchors ho hn).Chronological id ∧
-        ∀ a, (p.selectAnchors ho hn).project ((D.selectAnchors new hn).anchors.point a) =
-          (E.selectAnchors old ho).anchors.point a := by
-  obtain ⟨N, aligned⟩ := eventually_atTop.mp matched.1.anchors
-  let new := fun a => a + N
-  have hn : StrictMono new := fun _ _ h => Nat.add_lt_add_right h _
-  let old := before ∘ new
-  have ho : StrictMono old := matched.1.strict.comp hn
-  refine ⟨old, new, ho, hn, p.chronological_selectAnchors ho hn matched strictMono_id ?_, ?_⟩
-  · exact Eventually.of_forall fun _ => rfl
-  · intro a
-    change p.project (D.anchors.point (new a)) = E.anchors.point (before (new a))
-    exact aligned (new a) (Nat.le_add_left _ _)
-
-#print axioms sameStage_selectAnchors
-#print axioms chronological_selectAnchors
-#print axioms exists_literal_selection
 
 end ScheduledPreparedRetention
 

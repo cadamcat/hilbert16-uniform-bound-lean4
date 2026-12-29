@@ -1,4 +1,3 @@
-import Hilbert16.ImplicitRoots.FaaDiBruno
 import Hilbert16.ImplicitRoots.ImplicitBounds
 /-!
 # Differences of two implicit graphs

@@ -189,9 +189,3 @@ theorem liftExpression_eval (more : ℕ) (f : Expression S extra)
   renameExpression_eval _ f hz hf
 
 end Hilbert16.ProjectionCount
-
-#print axioms Hilbert16.ProjectionCount.renameExpression_regularAt_eval
-#print axioms Hilbert16.ProjectionCount.renameExpression_regularAt
-#print axioms Hilbert16.ProjectionCount.renameExpression_eval
-#print axioms Hilbert16.ProjectionCount.liftExpression_regularAt
-#print axioms Hilbert16.ProjectionCount.liftExpression_eval

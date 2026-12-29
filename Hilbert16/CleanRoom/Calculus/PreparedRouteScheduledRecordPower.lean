@@ -1,8 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
-import Hilbert16.EliminationNumerics.ReplayMap
 /-! # Power estimates for the lower inverse and the record column -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -76,8 +74,5 @@ theorem scheduled_record_column_power (Y Z : E × ℝ →L[ℝ] E) (R S : E × �
     _ = _ := by
       rw [show accuracy + 4*N = accuracy + (N+N) + (N+N) by omega, pow_add, pow_add]
       field_simp [pos.ne']
-
-#print axioms scheduled_lower_inverse
-#print axioms scheduled_record_column_power
 
 end Hilbert16.CleanRoom.Route

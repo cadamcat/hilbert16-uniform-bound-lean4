@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SubJetSeriesBounds
 import Hilbert16.ExponentialMonomial.Pending.ExponentialRemainderOrder
-import Hilbert16.ExponentialMonomial.Pending.MixedExponentialRemainderWord
-import Hilbert16.ExponentialMonomial.SubJetBounds
-import Hilbert16.PacketCalculus.ExponentialTranslation
 /-! # One Taylor order for exponentially decaying sublist jets -/
 
 noncomputable section

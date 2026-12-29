@@ -1,27 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.BoundedRationalStateFields
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ComplexStrongUnits
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedClockData
-import Hilbert16.ScalarSubdivision.PreparedRatioProfiles
-import Hilbert16.ScalarSubdivision.PreparedRationalCoefficientMap
-import Hilbert16.ScalarSubdivision.PreparedRationalTimeProfiles
 import Hilbert16.ScalarSubdivision.PreparedScaledCoefficientValues
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalIdentity
-import Hilbert16.ScalarSubdivision.PreparedScaledRationalProfiles
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.RealComplexStrongUnits
-import Hilbert16.ScalarSubdivision.ScaleClockStrongUnits
-import Hilbert16.ScalarSubdivision.ScaledRationalPreparationData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.StateProfileArguments
-import Hilbert16.ScalarSubdivision.StatePureArgumentSplit
-import Hilbert16.ScalarSubdivision.TerminalStateProfiles
 /-! # Numerator margins retaining the prepared scale-to-clock unit -/
 
 noncomputable section
@@ -102,8 +79,5 @@ theorem preparedScaledSplit_numerator_margin {C : Set (Space (a + 1))}
     _ ≤ ‖(((R.numerator (clockBasePoint P x)).eval (P.coordinate x).2 : ℝ) : ℂ)‖ / ‖u‖ :=
       div_le_div_of_nonneg_left (norm_nonneg _) (norm_pos_iff.mpr hu) hb
     _ = _ := by ring
-
-#print axioms preparedScaledSplit_numerator_actual
-#print axioms preparedScaledSplit_numerator_margin
 
 end Hilbert16.ScalarSubdivision

@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.Foundations.PeriodicCurve
-import Hilbert16.Challenge
 import Hilbert16.Rotation.OrbitWitness
-import Hilbert16.Rotation.ReturnChart
 /-!
 # Local rotation charts inside prescribed neighborhoods
 

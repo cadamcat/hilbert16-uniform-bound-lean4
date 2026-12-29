@@ -1,50 +1,18 @@
-import Hilbert16.Blueprint.Subdivision.Boundary.BoundaryEvents
-import Hilbert16.Blueprint.Subdivision.Covers.Regular3
-import Hilbert16.Blueprint.Subdivision.Covers.ResonanceSubdivision
 import Hilbert16.Blueprint.Subdivision.Covers.ScalarBoundaryEvents
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCover
-import Hilbert16.Blueprint.Subdivision.Covers.ScalarCoverRefinement
-import Hilbert16.Blueprint.Subdivision.Covers.TerminalForms
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Subdivision.Templates.GeometricTemplates
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
 import Hilbert16.Blueprint.Terminal.Cases.PolynomialConnectorCatalog
-import Hilbert16.Blueprint.Terminal.Cases.Single
 import Hilbert16.Blueprint.Terminal.Cases.TerminalBoxKernels
 import Hilbert16.Blueprint.Terminal.Cases.TerminalCatalogAssembly
+import Hilbert16.Blueprint.Subdivision.Covers.Regular3
+import Hilbert16.Blueprint.Terminal.SplitRefinement
 import Hilbert16.Blueprint.Terminal.Cases.TerminalConstantState
 import Hilbert16.Blueprint.Terminal.Cases.TerminalLogarithmicAnnuli
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceCatalog
-import Hilbert16.Blueprint.Terminal.Cases.TerminalPieceSplit
 import Hilbert16.Blueprint.Terminal.Cases.TerminalPowerAnnuli
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame3
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame4
-import Hilbert16.Blueprint.Terminal.Smallness.FramedScalarCover
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame2
-import Hilbert16.Blueprint.Terminal.SplitRefinement
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
 /-! # Assembly of the fixed terminal catalog -/
 
 noncomputable section
 
 namespace Hilbert16.Blueprint
-
-/-- The selected framed alternatives are genuine terminal scalar forms. -/
-theorem FramedScalarCover.terminalForms {d a : ℕ} {A : PolynomialFieldFamily d a}
-    {S : ScalarCover A} {F : TerminalAnalyticFrame} {ε : ℝ}
-    (C : FramedScalarCover S F ε) : S.TerminalForms ε := by
-  intro j
-  cases hb : C.box j with
-  | some B => exact Or.inr (Or.inl ⟨B⟩)
-  | none =>
-    cases ha : C.annulus j with
-    | some N => exact Or.inr (Or.inr ⟨N⟩)
-    | none => exact Or.inl (C.zero j hb ha).1
 
 /-- Fix a finite analytic frame, then choose geometric smallness once for
 all scalar cases. The box and power-annulus cases refine their pieces by
@@ -101,8 +69,5 @@ theorem terminal_prepared_catalog {d a : ℕ} {A : PolynomialFieldFamily d a}
   obtain ⟨T, hcatalog⟩ := Packages.terminal_catalog_assembly S'' η hη hforms'' N
     hevents.some pieces (Packages.polynomial_connector_catalog d).some
   exact ⟨S'', ⟨href.some.trans href'⟩, T, hcatalog⟩
-
-#print axioms FramedScalarCover.terminalForms
-#print axioms terminal_prepared_catalog
 
 end Hilbert16.Blueprint

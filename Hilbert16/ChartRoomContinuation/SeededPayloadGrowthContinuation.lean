@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FrameOverlay
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FramePolynomial.ContextRequestSuccessor
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
 import Hilbert16.FramePolynomial.PayloadCore
 import Hilbert16.FramePolynomial.PayloadFromSeededFamily
-import Hilbert16.FramePolynomial.Pending.CanonicalCutJoint
 import Hilbert16.FramePolynomial.Pending.ContextNext
 import Hilbert16.FramePolynomial.Pending.FrameOverlayLaterStep
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FrameProductRuleData
-import Hilbert16.FramePolynomial.Plan
-import Hilbert16.FramePolynomial.RetainedTransitions
 import Hilbert16.OneRateLayers.PathSupply.Continuation
-import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
 /-! # Framed polynomial continuation from the selected source states -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -163,7 +137,5 @@ theorem framePolyPayload_continue_seededGrowth
       rw [before, after]
       exact collars sign j hj
   exact relation old oldRequest oldFamily oldLift
-
-#print axioms framePolyPayload_continue_seededGrowth
 
 end Hilbert16.FramePolynomial

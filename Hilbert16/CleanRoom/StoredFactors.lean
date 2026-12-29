@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
 import Hilbert16.CleanRoom.MonomialProducts
 /-! # Current monomials named by earlier scalar stores -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -59,19 +55,9 @@ def remember (known : ℕ → Option (Space m)) : Instruction → ℕ → Option
 def named (m : ℕ) (ps : List Instruction) : ℕ → Option (Space m) :=
   ps.foldl remember (fun _ => none)
 
-theorem named_append (ps qs : List Instruction) :
-    named m (ps ++ qs) = qs.foldl remember (named m ps) := by
-  simp only [named,List.foldl_append]
-
-theorem named_monomial (ps : List Instruction) (γ : Space m) :
-    named m (ps ++ [.absorb (.monomial γ : PacketFormula d n m k)]) d = some γ := by
-  simp [named_append,remember,PacketFormula.map,PacketFormula.pureExponent]
-
 end Factors
 
 def PacketFormula.exposed (ps : List Instruction) (f : PacketFormula d n m k) :=
   f.expose (Factors.named m ps)
-
-#print axioms Factors.named_monomial
 
 end Hilbert16.CleanRoom

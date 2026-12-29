@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.FramedBoxPureTimeClockedFactorAbs
 /-!
 # Clocked factor weight inside a positive box scale
@@ -33,5 +31,3 @@ theorem framed_box_pure_time_clocked_factor_weight_lt
   exact hε
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.framed_box_pure_time_clocked_factor_weight_lt

@@ -1,35 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.ListedPower
 import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ScheduledFamilyBounds
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedLaterOnCoveredRoom
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListFrame
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListPower
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListRecut
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReply
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedAnnouncements
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedReplyTransport
-import Hilbert16.CleanRoom.Calculus.ScheduledRequestAngles
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Tools.JointLawGrowthRecut
-import Hilbert16.CleanRoom.Tools.JointLawListRecut
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.PackageProofs.ZeroRootTargetFamilies.RetainedContinuation
 /-! # Announced controls on restricted prepared charts -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
 
@@ -40,35 +13,6 @@ open private recutSelectedAnswer from Hilbert16.CleanRoom.Calculus.ScheduledPrep
 variable {Tag : Type} {m n k v : ℕ} {F : FlagSignature m k} {b : Space n}
   {C D : PacketCore Tag F n b} {V : ServedChart C} {L : Fin v → FrameAtom C}
   {G : Fin v → PacketRequest m n k b → ℝ} {S : ScheduledPreparedListAnswers V L G}
-
-/-- Use the original finite classes and their literal estimates on the
-same real frame. -/
-theorem ScheduledPreparedListAnswers.AnnouncesControls.sameFrame (announced : S.AnnouncesControls)
-    (frame : SameFrame C D) : (S.sameFrame frame).AnnouncesControls where
-  initial R family := by
-    obtain ⟨cls, controls, select⟩ := announced.initial R family
-    let cls' : ScheduledInitialClass (S.sameFrame frame).toPreparedListAnswerData R :=
-      ⟨cls.ceiling, cls.ceiling_positive, cls.room, cls.room_open, cls.room_contains, cls.orderBound,
-        cls.model, cls.reserveBound, cls.reserve_nonnegative, cls.select⟩
-    refine ⟨cls', ⟨controls.sourcePrecision, controls.sourcePrecision_positive, controls.power,
-      controls.power_gt_two, controls.power_le⟩, ?_⟩
-    intro Q same below
-    obtain ⟨a, W, on, common, advance, joins, fits, jet, taylor, model, reserve, reply⟩ := select Q same below
-    exact ⟨a, W, on, common, advance, joins, fits, jet, taylor, model, reserve, reply.sameFrame frame⟩
-  held a part R nonempty on family := by
-    obtain ⟨controls, cap, positive, dominates, select⟩ := announced.held a part R nonempty on family
-    refine ⟨⟨controls.sourcePrecision, controls.sourcePrecision_positive, controls.power,
-      controls.power_gt_two, controls.power_le⟩, cap, positive, dominates, ?_⟩
-    intro Q items same below advance words
-    obtain ⟨next, selected, reply⟩ := select Q items same below advance words
-    exact ⟨next, selected, reply.sameFrame frame⟩
-  joinless a part nonempty on free R₀ T family := by
-    obtain ⟨bound, controls, select⟩ := announced.joinless a part nonempty on free R₀ T family
-    refine ⟨bound, ⟨controls.sourcePrecision, controls.sourcePrecision_positive, controls.power,
-      controls.power_gt_two, controls.power_le⟩, ?_⟩
-    intro R same items jet taylor advance
-    obtain ⟨next, selected, nextJet, nextTaylor, reply⟩ := select R same items jet taylor advance
-    exact ⟨next, selected, nextJet, nextTaylor, reply.sameFrame frame⟩
 
 /-- Keep each source floor and cap the announced power by the smaller
 chart power. -/
@@ -156,9 +100,5 @@ theorem ScheduledPreparedListAnswers.AnnouncesControls.recut (announced : S.Anno
     obtain ⟨next, selected, nextJet, nextTaylor, reply⟩ := select R same items jet taylor advance
     exact ⟨recutSelectedAnswer S.toPreparedListAnswerData context inside nonempty a some on selected,
       selected, nextJet, nextTaylor, reply.recut context inside nonempty⟩
-
-#print axioms ScheduledPreparedListAnswers.AnnouncesControls.sameFrame
-#print axioms ScheduledPreparedListAnswers.AnnouncesControls.atPower
-#print axioms ScheduledPreparedListAnswers.AnnouncesControls.recut
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

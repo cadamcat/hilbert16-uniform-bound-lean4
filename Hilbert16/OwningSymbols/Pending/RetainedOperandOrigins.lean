@@ -1,22 +1,11 @@
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.DerivDefs
+import Hilbert16.OwningSymbols.Pending.DerivRequests
 import Hilbert16.OwningSymbols.Pending.BandTerminalOrigins
 import Hilbert16.OwningSymbols.Pending.BandUseOrigins
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductDefs
 /-! # Origins of the retained derivative operand items
 
 Source: 03-separation.tex:132–147 and 04-calculus.tex:141–158,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -108,10 +97,5 @@ theorem derivSymbolRequest_terminalLabelsFrom : TerminalLabelsFrom R (derivSymbo
     obtain ⟨s, _, selected⟩ := List.mem_flatMap.mp member
     obtain rfl := List.mem_singleton.mp selected
     exact (s.band.isLt.ne terminal).elim
-
-#print axioms derivTailRequest_earlierUsesFrom
-#print axioms derivSymbolRequest_earlierUsesFrom
-#print axioms derivTailRequest_terminalLabelsFrom
-#print axioms derivSymbolRequest_terminalLabelsFrom
 
 end Hilbert16.OwningSymbols

@@ -1,24 +1,10 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolation
-import Hilbert16.Blueprint.FlagCalculus.InterpolantStripReturn
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationScheme
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
 import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.StripBackgrounds
-import Hilbert16.OneRateLayers.PathSupply.ChartContextData
+import Hilbert16.Blueprint.FlagCalculus.InterpolantStripReturn
 import Hilbert16.OneRateLayers.PathSupply.Pending.LateOrdinaryTest
 /-! # The later chart context of one selected interpolant -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.InversePackets.DatumEstimates
@@ -103,7 +89,5 @@ theorem chartInterpolant_context_of_estimates
       rw [stripWidth]
       exact him
     exact ⟨domain.symm ▸ him, near z inStrip hz.le⟩
-
-#print axioms chartInterpolant_context_of_estimates
 
 end Hilbert16.InversePackets.DatumEstimates

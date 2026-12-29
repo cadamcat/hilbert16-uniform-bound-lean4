@@ -1,42 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularLayerSourceRate
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPresentation
-import Hilbert16.OneRateLayers.LayerPresentationDefs
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.EventuallyForallList
-import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.OneRateLayers.Pending.LayerNodesPos
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus
-import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.FirstChild
-import Hilbert16.OneRateLayers.Pending.WeightedDefect
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableColumnCertificate
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.InputGrowth
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect.PathIdentity
 /-! # The request-level precision of layer path defects
 
 The derivatives of the retained inputs have logarithmic growth
@@ -47,7 +10,6 @@ and each family's growth bound changes only the threshold.
 Source: 07-regular.tex:511–526; 04-calculus.tex:42–77,101–127.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OneRateLayers
@@ -184,58 +146,5 @@ theorem layer_weightedDefect_rate_of_labels (X : LayerChargeDescription Φ) (C :
   intro R' included ι T seed E' rooms reevaluate
   exact eventuallyInThreshold_mono (read R' T seed E' rooms reevaluate) fun _ _ h i sign j α mem =>
     h i sign j α mem (included (mem_requestedMainLabels.mpr mem))
-
-/-- Each layer label has its own positive rate. The entire finite working
-request is served from one threshold while retaining these rates. -/
-theorem layer_weightedDefect_labelRates (X : LayerChargeDescription Φ) (C : LayerCertificate K S)
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a)) :
-    ∃ rate : Bool × PacketLabel m → ℝ, (∀ l, 0 < rate l) ∧
-      ∀ (R' : PacketRequest m n k b) {ι : Type}
-      (T : ControlledPacketTests F b (layerRequestPlan X C hC A word R').working ι)
-      (seed E' : ∀ i, PacketEvaluation (layerCore X C hC A word) (T.test i)),
-      (∀ i, ChartTestRooms (layerChartExtension A) (T.test i)) →
-      (∀ i, ChartReevaluation (layerJet X C hC A word) (layerMap_nodes_pos A) (T.test i)
-        (seed i) (E' i)) →
-      EventuallyInThreshold T fun K H =>
-      ∀ i sign (j : Fin m) (α : Space j.val),
-        (layerRequestPlan X C hC A word R').working.RequestedMainLabel sign ⟨j.castSucc, α⟩ →
-        layerLabelPrefix X C A word sign j α → j.val ≤ layerInverseIndex A →
-        ∀ word' ∈ (layerRequestPlan X C hC A word R').working.derivatives, ∀ direction,
-        ∀ z, z ∈ ((T.test i).geometry.room sign j).domain →
-          z ∈ (E' i).domain sign ⟨j.castSucc, α⟩ → H.Ready (T.test i).path z.re →
-          ‖liftedDefect ((E' i).raw sign ⟨j.castSucc, α⟩) word' direction z‖ ≤
-            K * Real.exp (-(rate (sign, ⟨j.castSucc, α⟩) *
-              ‖flagScales (layerChartExtension A) ((T.test i).input z) (layerLeadNode A)‖)) := by
-  classical
-  let bounds := fun l : Bool × PacketLabel m => layer_weightedDefect_rate_on_labels X C hC A word {l}
-  let rate := fun l => (bounds l).choose
-  refine ⟨rate, fun l => (bounds l).choose_spec.1, ?_⟩
-  intro R' ι T seed E' rooms reevaluate
-  let labels := (requestedMainLabels (layerRequestPlan X C hC A word R').working).toList
-  let prop (l : Bool × PacketLabel m) (prefactor : ℝ) (H : RateThreshold m) :=
-    ∀ i sign (j : Fin m) (α : Space j.val),
-      (layerRequestPlan X C hC A word R').working.RequestedMainLabel sign ⟨j.castSucc, α⟩ →
-      (sign, ⟨j.castSucc, α⟩) = l →
-      layerLabelPrefix X C A word sign j α → j.val ≤ layerInverseIndex A →
-      ∀ word' ∈ (layerRequestPlan X C hC A word R').working.derivatives, ∀ direction,
-      ∀ z, z ∈ ((T.test i).geometry.room sign j).domain →
-        z ∈ (E' i).domain sign ⟨j.castSucc, α⟩ → H.Ready (T.test i).path z.re →
-        ‖liftedDefect ((E' i).raw sign ⟨j.castSucc, α⟩) word' direction z‖ ≤
-          prefactor * Real.exp (-(rate (sign, ⟨j.castSucc, α⟩) *
-            ‖flagScales (layerChartExtension A) ((T.test i).input z) (layerLeadNode A)‖))
-  have event (l : Bool × PacketLabel m) : EventuallyInThreshold T (prop l) := by
-    apply eventuallyInThreshold_mono ((bounds l).choose_spec.2 R' T seed E' rooms reevaluate)
-    intro _ _ next i sign j α asked same
-    subst l
-    exact next i sign j α asked (Finset.mem_singleton_self _)
-  exact eventuallyInThreshold_mono
-    (eventuallyInThreshold_forall_mem T labels (fun l _ => prop l) fun l _ => event l)
-    (fun _ _ next i sign j α asked => next _ (Finset.mem_toList.mpr (mem_requestedMainLabels.mpr asked)) i sign j α asked rfl)
-
-#print axioms layer_weightedDefect_labelRates
-
-#print axioms layer_weightedDefect_rate_on_labels
-
-#print axioms layer_weightedDefect_rate_of_labels
 
 end Hilbert16.OneRateLayers

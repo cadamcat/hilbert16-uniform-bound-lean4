@@ -1,21 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.GraphLogPhase
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
-import Hilbert16.CleanRoom.Tools.JointLawScalarAnswers
+import Hilbert16.CleanRoom.Tools.JointLawPreparedScalarAnswers
 import Hilbert16.CleanRoom.Tools.JointLawWidePhase
-import Hilbert16.CleanRoom.Tools.JointLawWorkingCuts
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Phase at the literal prepared admission
 
 At an exact admission the carried Taylor estimates are already
@@ -24,7 +11,6 @@ that same family. Source: 02-flags.tex:581–630;
 04-calculus.tex:42–77,223–241.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
@@ -72,7 +58,5 @@ theorem horizontalPhase_belowSide_at_reservedAdmission
   rw [family] at result window
   exact result inside ⟨past.le, window⟩ ((A.geometry_error_bound i z.re past.le).trans (small z.re late))
     fun l le => orderedLogs_le ordered le
-
-#print axioms horizontalPhase_belowSide_at_reservedAdmission
 
 end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

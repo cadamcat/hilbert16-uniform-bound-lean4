@@ -1,8 +1,6 @@
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
-import Hilbert16.Rotation.FiniteSelection
 import Hilbert16.Rotation.LocalOrbits
 import Hilbert16.Rotation.Neighborhoods
+import Hilbert16.Rotation.FiniteSelection
 /-!
 # Reduction of finite rotation selection to local return realization
 

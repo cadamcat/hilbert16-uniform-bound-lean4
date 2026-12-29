@@ -1,18 +1,12 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OwningSymbols.AncestorsAnnounced
 import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
 import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.PacketCalculus.RawPrefixFibers
 /-! # Entering prefixes of the factors of listed product labels
 
 Source: 04-calculus.tex:245–268,280–304.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -75,8 +69,5 @@ theorem factorListedLabels_keepsEntryPrefixes (V₁ V₂ : PacketAtlas Tag F n b
     exact ⟨x, prior, q, fiber, rfl⟩
   exact factorListedLabels_mem_of_prefix V₁ V₂ left fiber deeper.le
     ((announced j joined).1 x selected fresh deeper)
-
-#print axioms factorListedLabels_mem_of_prefix
-#print axioms factorListedLabels_keepsEntryPrefixes
 
 end Hilbert16.OwningSymbols

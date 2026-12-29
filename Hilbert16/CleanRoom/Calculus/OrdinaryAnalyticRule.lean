@@ -1,52 +1,9 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PreparedBoundsOutputData
-import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OverlayRefinesRight
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MarkReads
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticBounds
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticCore
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticGrowth
-import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticMap
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ZeroPrefixPruned
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawComparisonOnlyPlan
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawListRuleAnswers
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
-import Hilbert16.IndependentDerivatives.Pending.DerivOutputFit
 import Hilbert16.OrdinaryPacketPackages.Pending.FittedSourcePlan
-import Hilbert16.Retest.FormalArray
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
+import Hilbert16.CleanRoom.Calculus.MarkReads
+import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticMap
 /-! # The law of a list with an analytic function of the ordinary coordinates
 
 An analytic function of the ordinary coordinates has the frame and the cutoffs of its operand, the scalar of the frame.
@@ -56,7 +13,6 @@ are those of the source plan of its tree. It is computed from the scalar of the 
 list (`OrdinaryAnalytic.Datum.finiteListLaw`).
 Source: `03-separation.tex:91–112,132–205,1107–1115`; `04-calculus.tex:34–77,95–158,185–285,407–452`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.OrdinaryAnalytic
@@ -128,34 +84,6 @@ def closure : DemandClosure (L.atom K inside).core where
   next_closed R room := closedDemands_plan (L.core K inside) R room
   children closed := closed.children
   next_fits closed fit := L.next_fits K inside closed fit
-
-/-- The raw functions of the function grow at most at the growth constant of the words of the request, and its
-background raw functions are those of its operand. Source: `03-separation.tex:149–172`; `04-calculus.tex:95–109,185–196`. -/
-theorem columnGrowth {R Q : PacketRequest m n k b} (paid : (L.prepare R).Refines Q) {ι : Type}
-    (A : ControlledPacketTests F b Q ι) (E : ∀ i, PacketEvaluation K (A.test i)) (c : ℝ) :
-    ∃ c' : ℝ, ∀ i z, (displayedGrowthThreshold A).Ready (A.test i).path z.re → ColumnGrowth Q (E i) c z →
-      ColumnGrowth (R.overlay Q) (L.overlayEvaluation K inside paid (E i)) c' z := by
-  have small : (R.overlay Q).Refines Q := PacketRequest.overlay_refines_right ((L.prepare_refines R).trans paid)
-  have positive := L.growthConst_nonneg R.derivatives
-  refine ⟨max c (L.growthConst R.derivatives), fun i z late grows =>
-    ⟨fun sign l α word hw here _ _ => ?_, fun sign l α node asked word hw here demand inside => ?_⟩⟩
-  · change z ∈ (((A.test i).weaken small).geometry.room sign l).belowSide at here
-    rw [(A.test i).weaken_room_of_backstep small rfl] at here
-    have one := (displayedGrowth_point A i here late).1
-    have log := L.raw_logPlusNorm_le K inside paid (E i) sign ⟨l.castSucc, α⟩ (D := R.derivatives) hw here.1
-    refine log.trans ?_
-    change _ ≤ max c (L.growthConst R.derivatives) * (((A.test i).geometry.determination sign l).scale l z).re
-    calc L.growthConst R.derivatives = L.growthConst R.derivatives * 1 := (mul_one _).symm
-      _ ≤ _ := mul_le_mul (le_max_right _ _) one zero_le_one (positive.trans (le_max_right _ _))
-  · change z ∈ (((A.test i).weaken small).geometry.room sign l).belowSide at here
-    rw [(A.test i).weaken_room_of_backstep small rfl] at here
-    obtain ⟨use, hu, hs, hb, hl⟩ := asked
-    obtain ⟨use', hu', hs', hb', hl', ho', region⟩ := demand
-    have h := grows.background sign l α node ⟨use, small.2.2.2.1 use hu, hs, hb, hl⟩ word (small.2.2.1 hw) here
-      ⟨use', small.2.2.2.1 use' hu', hs', hb', hl', ho',
-        (A.test i).ownerRegion_weaken_subset small _ _ _ region⟩ inside
-    exact h.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
-      ((A.test i).geometry.scale_re_positive le_rfl here.1).le)
 
 set_option maxHeartbeats 800000 in
 /-- The function is computed from the scalar of the frame.
@@ -284,11 +212,5 @@ theorem Datum.finiteListLaw {K : PacketCore Tag F n b} {V : ServedChart K} {near
     exact L.coherence_of_allPlans K inside order old plan
   · have f : OperandMap (Y x) (L.atom K inside) := (atom_eq_context (Y x) own).symm ▸ L.operandMap K inside
     exact ⟨_, f.growth_sameShape (shape x), ⟨f.rule G (shape x)⟩⟩
-
-#print axioms Datum.next_fits
-#print axioms Datum.columnGrowth
-#print axioms Datum.operandMap
-#print axioms Datum.coherence_of_allPlans
-#print axioms Datum.finiteListLaw
 
 end Hilbert16.CleanRoom.OrdinaryAnalytic

@@ -1,24 +1,7 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.Subdivision.Templates.PhysicalClock
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.Blueprint.Terminal.Presentations
-import Hilbert16.Challenge
 import Hilbert16.EndpointFlow.EndpointFlowGerm
-import Hilbert16.Flows.Basic
-import Hilbert16.Flows.ODEDependence
-import Hilbert16.TerminalModels.AnalyticKernels
-import Hilbert16.TerminalModels.ClockIntervals
 import Hilbert16.TerminalModels.ConnectorContinuity
-import Hilbert16.TerminalModels.ConnectorKernels
-import Hilbert16.TerminalModels.ConnectorLetters
-import Hilbert16.TerminalModels.ConnectorNormalization
-import Hilbert16.TerminalModels.ConnectorPresentations
-import Hilbert16.TerminalModels.EndpointFlows
-import Hilbert16.TerminalModels.FieldCoordinates
-import Hilbert16.TerminalModels.ScalarDependence
+import Hilbert16.Blueprint.Terminal.Cases.ConnectorCatalog
 /-! # Finite ordinary catalogs for short polynomial graph connectors
 
 A fixed degree determines one ordinary kernel for the normalized connector
@@ -267,7 +250,5 @@ theorem polynomial_connector_catalog_proof (d : ℕ) : Nonempty (ConnectorCatalo
   intro start finish hs horder hf
   refine ⟨Fintype.equivFin choice (horizontal, positive), ?_⟩
   simpa [letters] using hcomplete start finish hs horder hf
-
-#print axioms polynomial_connector_catalog_proof
 
 end Hilbert16.Blueprint.Packages

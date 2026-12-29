@@ -1,12 +1,6 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.FinalMargins
 import Hilbert16.Separation.JoinEnvelope
+import Hilbert16.Separation.FinalMargins
 import Hilbert16.Separation.WeightedCorrection
 /-!
 The angular width shrinks at least exponentially in the real coordinate,
@@ -117,9 +111,3 @@ theorem volume_proxy_cut_lt_top (B : CoupledProxyFamily G) (i : ι) (left : ℝ)
     ENNReal.ofReal_lt_top
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.volume_rightExponentialCusp
-#print axioms Hilbert16.Separation.band_mem_right_exponential_cusp_bound
-#print axioms Hilbert16.Separation.proxy_domain_exponential_width
-#print axioms Hilbert16.Separation.volume_proxy_domain_le
-#print axioms Hilbert16.Separation.volume_proxy_cut_lt_top

@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.PathSupply.Context
 import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundGlobal
+import Hilbert16.OneRateLayers.PathSupply.Context
 import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogReal
 import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogSmoothReal
-import Hilbert16.OneRateLayers.Pending.FlagLogDependent
-import Hilbert16.OneRateLayers.Pending.FlagLogFree
 /-!
 # Chart paths over explicit free paths
 

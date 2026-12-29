@@ -1,17 +1,6 @@
-import Hilbert16.Blueprint.Interfaces.SimultaneousPreparation
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ActualScalarDefinability
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockDerivatives
-import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.Definability
-import Hilbert16.ScalarSubdivision.DefinableBoxScales
-import Hilbert16.ScalarSubdivision.DefinableTuples
 import Hilbert16.ScalarSubdivision.PreparedRadii
-import Hilbert16.ScalarSubdivision.PreparedUnitBounds
+import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
+import Hilbert16.ScalarSubdivision.CoefficientScaleRadius
 /-! # Full-branch preparation before lower state jet restrictions -/
 
 noncomputable section
@@ -37,18 +26,6 @@ theorem radius_definable (C : RegularCriticalBranch P B n θ) :
     GloballySubanalyticOn C.center.base C.radius :=
   coefficientScaleRadius_definable (C.coefficient_definable (n + 1))
     (fun j => C.coefficient_definable j.val)
-
-theorem radius_eq_zero_iff (C : RegularCriticalBranch P B n θ)
-    {q : Space (a + 1)} (hq : q ∈ C.center.base) :
-    C.radius q = 0 ↔ ∀ j : Fin (n + 1), C.coefficient j.val q = 0 :=
-  coefficientScaleRadius_eq_zero_iff (C.coefficient_leading_ne_zero hq) _
-
-theorem radius_attained (C : RegularCriticalBranch P B n θ)
-    {q : Space (a + 1)} (hq : 0 < C.radius q) :
-    ∃ j : Fin (n + 1),
-      coefficientBalanceRadius (C.coefficient (n + 1) q)
-        (fun j : Fin (n + 1) => C.coefficient j.val q) j = C.radius q :=
-  coefficientScaleRadius_attained _ _ hq
 
 theorem clock_derivative_definable (C : RegularCriticalBranch P B n θ) :
     GloballySubanalyticOn C.center.base (clockDerivative C.center.center) := by
@@ -117,29 +94,6 @@ theorem prepare_of_preparation (hPrep : SimultaneousPreparation) {m : ℕ}
   rw [C.preparationData_radius earlier q] at h
   exact h (C.radius_nonneg q)
 
-theorem prepare {m : ℕ} (C : RegularCriticalBranch P B n θ)
-    (earlier : Fin m → Space (a + 1) → ℝ)
-    (hearlier : ∀ j, GloballySubanalyticOn C.center.base (earlier j)) :
-    ∃ D : AnalyticCellPartition {q ∈ C.center.base | q (Fin.last a) ≠ 0},
-      ∃ Q : ∀ c, PreparedFamily (D.cell c) (C.preparationData earlier),
-        ∃ K : ℝ, 1 ≤ K ∧ ∀ c q, q ∈ D.cell c →
-          K⁻¹ * PreparedFamily.pureRepresentative (Q c) (radiusIndex n m) q ≤ C.radius q ∧
-            C.radius q ≤ K * PreparedFamily.pureRepresentative (Q c) (radiusIndex n m) q :=
-  C.prepare_of_preparation Packages.simultaneous_preparation earlier hearlier
-
-theorem prepared_cells_cover (C : RegularCriticalBranch P B n θ)
-    (D : AnalyticCellPartition {q ∈ C.center.base | q (Fin.last a) ≠ 0})
-    (q : Space (a + 1)) : q ∈ C.center.base ↔ ∃ c, q ∈ D.cell c := by
-  rw [← D.cover]
-  exact ⟨fun hq => ⟨hq, ne_of_gt (C.base_clock_positive hq)⟩, fun hq => hq.1⟩
-
 end RegularCriticalBranch
-
-#print axioms RegularCriticalBranch.radius_definable
-#print axioms RegularCriticalBranch.radius_eq_zero_iff
-#print axioms RegularCriticalBranch.preparationData_definable
-#print axioms RegularCriticalBranch.prepare_of_preparation
-#print axioms RegularCriticalBranch.prepare
-#print axioms RegularCriticalBranch.prepared_cells_cover
 
 end Hilbert16.ScalarSubdivision

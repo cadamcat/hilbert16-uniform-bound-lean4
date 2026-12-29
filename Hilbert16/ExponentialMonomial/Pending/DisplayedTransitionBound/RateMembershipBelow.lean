@@ -1,10 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ExponentialMembershipBelow
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.SeriesMembershipBelow
-import Hilbert16.ExponentialMonomial.TaylorBounds
 import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Literal rate-difference terms from common positive increments -/
 
 noncomputable section

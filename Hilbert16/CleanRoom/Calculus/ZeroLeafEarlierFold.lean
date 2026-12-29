@@ -1,4 +1,6 @@
-import Hilbert16.Separation.FirstLeafPackage
+import Hilbert16.Blueprint.ExponentCoordinates
+import Hilbert16.ZeroTargets.Pending.FirstLeafNormalization
+import Hilbert16.ZeroTargets.PrelimPackage
 /-!
 # Simultaneously chosen earlier children
 
@@ -35,5 +37,3 @@ theorem finiteEarlierChoices {α : Type*} [LinearOrder α] (all : Finset α)
   exact build all (fun _ h => h) (fun _ _ _ h _ => h)
 
 end Hilbert16.CleanRoom.Cleanup
-
-#print axioms Hilbert16.CleanRoom.Cleanup.finiteEarlierChoices

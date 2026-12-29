@@ -1,31 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Positive.PacketFreeInput
-import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarRoom
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.PartialDerivativeSmall
-import Hilbert16.CleanRoom.Calculus.RealComparisonRoom
-import Hilbert16.CleanRoom.Calculus.RealContractionMargin
-import Hilbert16.CleanRoom.Calculus.RealLimitRadius
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.SampledPacketTimeJets
-import Hilbert16.CleanRoom.Calculus.WideCore
-import Hilbert16.CleanRoom.Calculus.WideReads
 import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ImplicitRoots.Frames
-import Hilbert16.Retest.FormalArray
+import Hilbert16.CleanRoom.Calculus.FarRoom
 /-! # The real branch of a square over a whole far region
 
 The strict contraction of a regular square holds over one ordinary neighbourhood and one whole far region.
@@ -33,7 +11,6 @@ The real branch is therefore defined and analytic there. On the common points it
 smaller real room.
 Source: `04-calculus.tex:46–77,197–241,561–586,675–687`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.CoreSquare
@@ -43,15 +20,6 @@ open scoped Topology ContDiff
 
 variable {Tag T₀ : Type} {m n n₀ k q : ℕ} {F : FlagSignature m k} {b : Space n} {b₀ : Space n₀} {u : Space q}
   {P : OrdinaryImplicitProblem Tag F n q b u} {C₀ : PacketCore T₀ F n₀ b₀}
-
-private theorem realFrame_le_one {d : ℕ} (i : Fin d) : ‖(realFrame d).vec i‖ ≤ 1 := by
-  change ‖(Pi.single i (1 : ℝ) : Space d)‖ ≤ 1
-  refine (pi_norm_le_iff_of_nonneg zero_le_one).mpr fun j => ?_
-  by_cases h : j = i
-  · subst h
-    rw [Pi.single_eq_same, norm_one]
-  · rw [Pi.single_eq_of_ne h, norm_zero]
-    exact zero_le_one
 
 /-- The strict contraction over one ordinary neighbourhood and a whole far region, on the unknown ball of the
 limiting equation. Source: `04-calculus.tex:46–77,561–586,675–687`. -/
@@ -204,8 +172,5 @@ theorem exists_regionRoom (S : CoreSquare P) (reads : S.RegionReads) {A : FlagSe
     simpa only [squareRealProjection_append] using parts.1
   · have h := admits _ (paid _ hx.2 _ hx.1)
     rwa [← eq_append x] at h
-
-#print axioms regionStrictComparison
-#print axioms exists_regionRoom
 
 end Hilbert16.CleanRoom.CoreSquare

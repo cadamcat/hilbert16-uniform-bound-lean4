@@ -1,24 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.OrdinaryDerivativeTaylorData
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
 import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ReservedWindowFrameLead
 import Hilbert16.CleanRoom.Calculus.ScheduledCommonFrame
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The finite jet orders of a window frame
 
 The tests use the given strips and hence stay inside their prescribed
@@ -26,7 +11,6 @@ compact box. We can change the request items and ordinary domain,
 keeping the numerical orders and the same served paths.
 Source: `04-calculus.tex:34–77,199–241,704–817`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -102,8 +86,5 @@ theorem JointGrowth.WindowServesRoomsAt.forRequest
   refine ⟨far, common, D, pos, fun I pick ready => ?_⟩
   obtain ⟨S, bounds, paths, exactStart⟩ := serve I pick ready
   exact ⟨S.forRequest box, ⟨bounds.weight, bounds.buffer, bounds.positive, bounds.first⟩, paths, exactStart⟩
-
-#print axioms WindowFrameServing.forRequest
-#print axioms JointGrowth.WindowServesRoomsAt.forRequest
 
 end Hilbert16.CleanRoom

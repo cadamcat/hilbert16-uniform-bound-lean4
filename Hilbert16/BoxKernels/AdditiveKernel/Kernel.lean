@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
-import Hilbert16.BoxKernels.AdditiveKernel.Field
-import Hilbert16.BoxKernels.AdditiveKernel.Layout
+import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.AdditiveKernel.Pending.RoomSolution
-import Hilbert16.BoxKernels.AdditiveKernel.Pending.RoomState
 import Hilbert16.BoxKernels.AdditiveKernel.Pending.RoomUnique
-import Hilbert16.BoxKernels.AdditiveKernel.Room
 import Hilbert16.BoxKernels.DampedMixed.Pending.FlowDeriv
-import Hilbert16.Flows.ODEDependence
-import Hilbert16.Preparation.Statements
-import Hilbert16.Separation.Cauchy
-import Hilbert16.Separation.Maximum
 /-!
 # The damped additive kernel, its certificate and its library
 

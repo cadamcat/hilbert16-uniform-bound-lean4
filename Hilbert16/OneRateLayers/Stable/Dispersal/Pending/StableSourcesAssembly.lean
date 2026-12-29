@@ -1,67 +1,13 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.SourceDefects
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.AnalyticStep
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.LayerRawLabels
-import Hilbert16.OneRateLayers.NumericalRawSourceLoss
-import Hilbert16.OneRateLayers.Pending.CentralAnalyticOuter
-import Hilbert16.OneRateLayers.Pending.ChartDefectDomain
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.DependentRowCutoffFirstJet
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
-import Hilbert16.OneRateLayers.Pending.ExtractAnalytic
-import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.LatePrefixFinite
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.PrefixDomainOpen
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.ProportionPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.CostLarge
+import Hilbert16.OneRateLayers.Pending.ChartDefectDomain
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.NormalizationLoss
+import Hilbert16.OneRateLayers.Pending.LayerSourcesAssembly
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.RawLoss
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect
+import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.CostLarge
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.RuleLoss
 import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.SourceLoss.ScaleLossAllRooms
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableCentralAnalytic
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableJetGevreyWide
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.StableNodesPos
-import Hilbert16.OneRateLayers.Stable.Dispersal.Pending.WeightedDefect
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixRaw
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentation
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePresentationDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawLabels
-import Hilbert16.OneRateLayers.Stable.Dispersal.TripleCoefficient
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
-import Hilbert16.Retest.FormalArray
 /-!
 # Raw source bounds of a one-rate stable jet
 
@@ -597,30 +543,6 @@ private theorem stable_source_firstJet_event (X : StableChargeDescription Φ) (C
   simpa only [stableTruncationWeight, stableLeadModulus, Nat.cast_zero, sub_zero, mul_assoc]
     using hslot
 
-/-- The source assembler supplies one common-threshold cutoff-jet certificate
-at the same room point. It puts this point in the existing cutoff region.
-Source: `07-regular.tex:511–526`; `04-calculus.tex:95–109,141–158`. -/
-private theorem stable_source_region (X : StableChargeDescription Φ) (C : StableCertificate K S)
-    (hC : B.Compatible C) (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    (R' : PacketRequest m n k b) {ι : Type}
-    (T : ControlledPacketTests F b (stableRequestPlan X C hC A word R').working ι)
-    (seed E' : ∀ i, PacketEvaluation (stableCore X C hC A word) (T.test i))
-    (hE : ∀ i, ChartReevaluation (stableJet X C hC A word) (stableMap_nodes_pos A) (T.test i)
-      (seed i) (E' i))
-    (i : ι) (sign : Bool) (j : Fin m) (α : Space j.val)
-    (hprefix : stableLabelPrefix X C A word sign j α) (hσ : j.val ≤ stableInverseIndex A)
-    (word' : List (ComplexDerivativeSlot (n + k)))
-    (direction : DefectDirection (n + k)) (H : RateThreshold m)
-    (hfirstJet : ∀ w ∈ ((T.test i).geometry.room sign j).domain,
-      H.Ready (T.test i).path w.re → ∃ slot : ComplexDerivativeSlot (n + k),
-        ((E' i).cutoff (stableCharge A α, 0)).jet [slot] w ≠ 0) {z : ℂ}
-    (hz : z ∈ ((T.test i).geometry.room sign j).domain)
-    (hready : H.Ready (T.test i).path z.re) :
-    liftedDefect ((E' i).raw sign ⟨j.castSucc, α⟩) word' direction z = 0 ∨
-      ∃ slot : ComplexDerivativeSlot (n + k),
-        ((E' i).cutoff (stableCharge A α, 0)).jet [slot] z ≠ 0 := by
-  exact Or.inr (hfirstJet z hz hready)
-
 /-- The single cutoff source of a weighted label: the defect itself, supported
 on the cutoff region, at the cost of the leading scale, with the defect bound as
 its estimate. -/
@@ -809,61 +731,6 @@ With the domination at hand, the arithmetic is the gap chain to the smallest
 node (`smallest_log`, gaps at readiness) and `retained_buffer`, giving
 `‖Z_i‖ ≥ exp (c exp (exp u))` against the modulus `exp (-exp u)`; the
 background is bounded through the family's background controls. -/
-
-/-- Later real parts of a band's determination are nonnegative on the band's
-room: the retained buffer of every node from the band onward is positive. -/
-private theorem stable_laterScale_nonneg {P : FreePath F} (G : AngularGeometry P) {sign : Bool}
-    {j x : Fin m} (hjx : j ≤ x) {z : ℂ} (hz : z ∈ (G.room sign j).domain) :
-    0 ≤ ((G.determination sign j).scale x z).re := by
-  have hret := G.retained_buffer sign j x z hjx hz
-  have hL := G.reference_positive sign j x z.re hz.1
-  refine le_trans ?_ hret
-  have hpos : 0 < P.scale x z.re / (1 + P.referenceLog x z.re) ^ G.bufferPower :=
-    div_pos (Real.exp_pos _) (pow_pos (by linarith) _)
-  exact hpos.le
-
-/-- Below its own side, a band's inward buffer bounds every later real part by
-the band's own real part divided by the side weight. -/
-private theorem stable_laterScale_ratio_belowSide {P : FreePath F} (G : AngularGeometry P)
-    {sign : Bool} {i l : Fin m} (hil : i < l) {z : ℂ}
-    (hz : z ∈ (G.room sign i).domain)
-    (hside : signedHeight sign z ≤ (G.room sign i).side z.re) {K : ℝ} (hK0 : 0 ≤ K)
-    (hK : K ≤ G.sideWeight) :
-    K * ((G.determination sign i).scale l z).re ≤ ((G.determination sign i).scale i z).re := by
-  have hin := G.inward_buffer sign i z hz hside
-  have hpos : ∀ x : Fin m, i < x → 0 ≤ ((G.determination sign i).scale x z).re := fun x hx =>
-    stable_laterScale_nonneg G (le_of_lt hx) hz
-  have hmem : l ∈ Finset.univ.filter (fun x => i < x) :=
-    Finset.mem_filter.mpr ⟨Finset.mem_univ l, hil⟩
-  have hsum : ((G.determination sign i).scale l z).re ≤
-      ∑ x ∈ Finset.univ.filter (fun x => i < x), ((G.determination sign i).scale x z).re :=
-    Finset.single_le_sum
-      (f := fun x => ((G.determination sign i).scale x z).re)
-      (s := Finset.univ.filter (fun x => i < x))
-      (fun x hx => hpos x (Finset.mem_filter.mp hx).2) hmem
-  have hmargin : 0 ≤ P.scale i z.re /
-      (G.constant * Real.rpow (P.referenceLog i z.re) (G.sidePower + 1)) := by
-    refine div_nonneg (Real.exp_pos _).le ?_
-    exact mul_nonneg G.constant_positive.le
-      (Real.rpow_pos_of_pos (by have := G.reference_positive sign i i z.re hz.1; linarith) _).le
-  calc K * ((G.determination sign i).scale l z).re
-      ≤ K * ∑ x ∈ Finset.univ.filter (fun x => i < x),
-          ((G.determination sign i).scale x z).re :=
-        mul_le_mul_of_nonneg_left hsum hK0
-    _ ≤ G.sideWeight * ∑ x ∈ Finset.univ.filter (fun x => i < x),
-          ((G.determination sign i).scale x z).re :=
-        mul_le_mul_of_nonneg_right hK
-          (Finset.sum_nonneg fun x hx => hpos x (Finset.mem_filter.mp hx).2)
-    _ ≤ ((G.determination sign i).scale i z).re := by linarith
-
-/-- On the fringe of an earlier band, the later-ratio field bounds every later
-real part by the vanishing-modulus multiple of the retained one. -/
-private theorem stable_laterScale_ratio_fringe {P : FreePath F} (G : AngularGeometry P)
-    {sign : Bool} {j i l : Fin m} (hji : j < i) (hil : i < l) {z : ℂ}
-    (hz : z ∈ (G.room sign j).fringe) :
-    ((G.determination sign j).scale l z).re ≤
-      G.error.value z.re * ((G.determination sign j).scale i z).re :=
-  G.later_ratio sign j i l z hji hil hz
 
 /- Proof sketch (assembly). `i := stableLeadNode A`. For every requested label, word and direction build a
 `SourceDecomposition`:

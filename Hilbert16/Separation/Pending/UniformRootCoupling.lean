@@ -1,20 +1,9 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RootTargets.RootControl
-import Hilbert16.RootTargets.RootRequest
 import Hilbert16.Separation.FirstLeafRootRequest
 import Hilbert16.Separation.Pending.FamilyFirstBandUniform
 import Hilbert16.Separation.Pending.RootFamilyCoupling
 import Hilbert16.Separation.Pending.UniformCouplingOfExact
-import Hilbert16.Separation.SuccessorFamilies
-import Hilbert16.Separation.UniformFamilies
 /-!
 # The family-level first-band coupling along an exact controlled family
 

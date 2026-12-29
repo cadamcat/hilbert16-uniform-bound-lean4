@@ -1,9 +1,5 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalModels.AnnulusZoneSeed
-import Hilbert16.TerminalModels.Pending.HolomorphicRoot
-import Hilbert16.TerminalModels.RootChartCover
 /-! # Root charts from a small value and a slope
 
 For a bounded analytic field with room around a center: at a real point near
@@ -228,7 +224,5 @@ theorem box_root_package {m : ℕ} (E : BoundedAnalyticField (m + 1))
       rw [h1]; linarith
     obtain ⟨hw1, hw2⟩ := hm w (hw.trans hvz)
     refine ⟨by rw [show 8 * ρb = 2 * (4 * ρb) by ring]; exact hw1, by linarith⟩
-
-#print axioms box_root_package
 
 end Hilbert16.TerminalModels

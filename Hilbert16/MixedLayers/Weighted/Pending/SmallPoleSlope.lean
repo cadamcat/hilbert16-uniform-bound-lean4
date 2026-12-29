@@ -1,33 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.MixedCentralFacts
 import Hilbert16.MixedLayers.SmallPreChartBase
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
-import Hilbert16.MixedLayers.Weighted.Pending.SmallSlotFactor
-import Hilbert16.MixedLayers.Weighted.PoleDefs
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.MixedLayers.Weighted.SmallSlotDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
-import Hilbert16.Retest.PrefixSupport
 /-!
 # The slope of the real lattice sweeps (small damping)
 -/
@@ -1848,17 +1819,6 @@ private theorem smallPole_small_exp (K δ μ Z : ℝ) (hK : 0 ≤ K) (hδ : 0 < 
   have h3 : K * Real.exp (-(μ / 2 * Z)) * (μ / 2 * Z) = K * (μ / 2 * Z * Real.exp (-(μ / 2 * Z))) := by ring
   linarith
 
-/-- Points of the chart ball of the fast extension lie in the restricted chart domain. -/
-private theorem smallPole_ball_mem_restrict {A : PrimitiveFlagMap (.mixed S C) D} {g : MixedUnbalancedGeometry A 0}
-    {G : MixedTreeCoefficients S} (κc : MixedSmallConstants g G) {w : ComplexSpace n}
-    (hw : w ∈ Metric.ball (fun i => (b i : ℂ)) κc.radius) :
-    w ∈ ((fastExtension D).restrict κc.radius κc.radius_pos).domain := by
-  have hw4 : w ∈ Metric.ball (fun i => (b i : ℂ)) (4 * κc.radius) :=
-    Metric.ball_subset_ball (by linarith [κc.radius_pos]) hw
-  have h := κc.ball_inside hw4
-  simp only [MixedChartData.ordinaryDomain, Set.mem_inter_iff] at h
-  exact ⟨h.1.1.1, hw⟩
-
 /-- The real ray after the common start of a controlled chart test lies in its ordinary domain, its ordinary values there
 lie in the box, and the chart backgrounds there are the real reference backgrounds. -/
 private theorem smallPole_real_column {W : PacketRequest m n k b} {E : FlagChartExtension D}
@@ -2189,6 +2149,5 @@ theorem smallPreChart_pole_slope {A : PrimitiveFlagMap (.mixed S C) D} (g : Mixe
   apply mul_le_mul_of_nonneg_right _ hrate0
   apply mul_le_mul_of_nonneg_right _ hsc0
   exact mul_le_mul_of_nonneg_right hmle hX0
-
 
 end Hilbert16.MixedLayers

@@ -1,6 +1,5 @@
 import Hilbert16.TerminalModels.AnalyticStateFactor
 import Hilbert16.TerminalModels.SimpleLinearizer
-import Hilbert16.TerminalModels.StateEuler
 /-! # Exact linearization of joint analytic scalar fields near a simple root -/
 
 noncomputable section
@@ -48,7 +47,5 @@ theorem analytic_root_linearization (f : (Fin n → ℝ) → ℝ) (j : Fin n)
   refine ⟨?_, hx.2⟩
   rw [hfx, hrx (by simp [zeroState])]
   exact hx.1
-
-#print axioms analytic_root_linearization
 
 end Hilbert16.TerminalModels

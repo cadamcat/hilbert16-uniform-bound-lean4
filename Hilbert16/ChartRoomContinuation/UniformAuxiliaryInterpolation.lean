@@ -1,21 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationAmplitude
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationEven
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationOdd
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationPoint
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.LowerJetInterpolant
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationDatum
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.OrdinaryInterpolationRequest
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolation
 import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationAssembly
-import Hilbert16.ChartRoomContinuation.AuxiliaryInterpolationResidual
-import Hilbert16.ImplicitRoots.InterpolationCoefficients
-import Hilbert16.ImplicitRoots.InterpolationFunctions
-import Hilbert16.ImplicitRoots.InterpolationScheme
 /-! # Uniform interpolation at a primary and an auxiliary height -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -143,40 +128,5 @@ theorem uniformAuxiliaryInterpolation_on_vertical_window_exists {n : ℕ} {b : S
   refine ⟨D', J', anchor, height, primary, jets, auxiliary, ?_, rows (abs_pos.mp gPositive) separated, ?_⟩
   · simpa only [max_eq_right ordered] using amplitude
   · simpa only [max_eq_right ordered, windowEq] using window
-
-/-- Choose smallness constants before the interpolation data and the two
-heights. With a cubic squared-tangent gap, the actual bounded interpolant
-attains both targets and retains the prescribed lower jets.
-Source: `04-calculus.tex:695–712,714–745,751–784,795–812`. -/
-theorem uniformAuxiliaryInterpolation_exists {n : ℕ} {b : Space n}
-    (Q : OrdinaryInterpolationRequest n b) {K η : ℝ}
-    (targetNonnegative : 0 ≤ K) (targetSlack : K < Q.targetError) (gapPositive : 0 < η)
-    (order : Q.lowerOrder + 6 < Q.errorOrder) (matched : Q.lowerOrder + 4 ≤ Q.matchOrder) :
-    ∃ δ A : ℝ, 0 < δ ∧ 0 < A ∧ ∀ (D : OrdinaryInterpolationDatum Q) (c₀ g : ℝ),
-      0 < c₀ → c₀ ≤ iScale Q → interpolationAmplitude D c₀ < δ →
-      |D.height| ≤ |g| → |g| < δ →
-      η * |g| ^ 3 ≤ |Real.tan (iScale Q * D.height) ^ 2 - Real.tan (iScale Q * g) ^ 2| →
-      ‖D.target - (fun j => ∑ a ∈ Finset.range (Q.matchOrder + 1),
-        (Complex.I * (D.height : ℂ)) ^ a / (a.factorial : ℂ) * (D.jet a j : ℂ))‖ ≤
-          K * |D.height| ^ Q.errorOrder →
-      ∀ target : ComplexSpace n,
-        (∀ j, ‖target j - ∑ a ∈ Finset.range (Q.matchOrder + 1),
-          (Complex.I * (g : ℂ)) ^ a / (a.factorial : ℂ) * (D.jet a j : ℂ)‖ ≤
-            K * |g| ^ (Q.errorOrder - 1)) →
-        ∃ (D' : OrdinaryInterpolationDatum Q) (J' : LowerJetInterpolant Q D' (iScale Q) c₀ (iConst Q)),
-          D'.anchor = D.anchor ∧ D'.height = D.height ∧ D'.target = D.target ∧
-          (∀ a, a ≤ Q.lowerOrder → D'.jet a = D.jet a) ∧
-          J'.test.value ((D.anchor : ℂ) + Complex.I * g) = target ∧
-          interpolationAmplitude D' c₀ ≤ A * (interpolationAmplitude D c₀ + |g|) := by
-  obtain ⟨δ, A, L, δPositive, APositive, _, selected⟩ :=
-    uniformAuxiliaryInterpolation_on_vertical_window_exists Q targetNonnegative targetSlack gapPositive order matched
-  refine ⟨δ, A, δPositive, APositive, ?_⟩
-  intro D c₀ g hc₀ scale small ordered short gap targetBound target auxiliaryBound
-  obtain ⟨D', J', anchor, height, primary, jets, auxiliary, amplitude, _⟩ :=
-    selected D c₀ g hc₀ scale small ordered short gap targetBound target auxiliaryBound
-  exact ⟨D', J', anchor, height, primary, jets, auxiliary, amplitude⟩
-
-#print axioms uniformAuxiliaryInterpolation_on_vertical_window_exists
-#print axioms uniformAuxiliaryInterpolation_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

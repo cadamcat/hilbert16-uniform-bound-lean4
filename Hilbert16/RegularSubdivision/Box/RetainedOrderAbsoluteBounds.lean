@@ -1,15 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
+import Hilbert16.ScalarSubdivision.StateScaling
 import Hilbert16.RegularSubdivision.Box.ReclockedUniformBoxes
 import Hilbert16.ScalarSubdivision.ActualRetainedOrderBoxes
-import Hilbert16.ScalarSubdivision.ActualSmallSlopeBoxes
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.ClockChange
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchInnerField
-import Hilbert16.ScalarSubdivision.CriticalBranchPhysicalField
-import Hilbert16.ScalarSubdivision.StateScaling
 /-! # Absolute inner-box bounds in the actual prepared Euler clock -/
 
 noncomputable section
@@ -90,8 +81,5 @@ theorem reclocked_retained_inner_absolute_bound_reg (C : RegularCriticalBranch P
   exact (hupper.trans hscaled).trans (by dsimp only [M]; linarith)
 
 end RegularCriticalBranch
-
-#print axioms weighted_leading_scale_le_reg
-#print axioms RegularCriticalBranch.reclocked_retained_inner_absolute_bound_reg
 
 end Hilbert16.ScalarSubdivision

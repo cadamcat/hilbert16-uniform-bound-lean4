@@ -1,35 +1,11 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundCoefficients
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundReachable
-import Hilbert16.IndependentDerivatives.SourceControls.BackgroundTail
 import Hilbert16.IndependentDerivatives.SourceControls.LeafTailItems
-import Hilbert16.IndependentDerivatives.SourceControls.MonomialSubtreeCore
-import Hilbert16.IndependentDerivatives.SourceControls.PrefixTail
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
 import Hilbert16.OwningSymbols.TailSideAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.BandMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
 /-! # Leaf tails whose side needs read only data before the ceiling
 
 The background tail needs no side weight, the prefix and congruent tails keep the side need of their tail, and the displayed
 monomial tail needs the side weight of its displayed plan, which reads the labels, uses, words and transitions of its request.
 Source: `04-calculus.tex:141–158,245–261,288–306,314–354`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.IndependentDerivatives
@@ -81,8 +57,5 @@ theorem displayedMonomialTailCoreOf_sideBeforeCeiling (C : PacketCore Tag F n b)
     (displayedMonomialTailCoreOf C D p hp gamma hgamma scaleCoeff scaleRep).SideBeforeCeiling := by
   intro R R' h K
   cases R; cases R'; cases h; dsimp only at *; subst_vars; rfl
-
-#print axioms backgroundSeries_sideBeforeCeiling
-#print axioms displayedMonomialTailCoreOf_sideBeforeCeiling
 
 end Hilbert16.IndependentDerivatives

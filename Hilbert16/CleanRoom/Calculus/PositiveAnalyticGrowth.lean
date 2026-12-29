@@ -1,28 +1,7 @@
-import Hilbert16.AnalyticOperations.LiftedRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedPrefixSupport
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.CompletedRawTaylorRepresentatives
-import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Analytic.AnalyticCoordinateJet
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorSources
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticJetBounds
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.FiniteProductJetBounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwning
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningAt
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticOwningFamily
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRecenterBounds
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.Retest.PrefixSupport
 /-! # Growth of the raw labels of the analytic output
 
 A raw of the output is a finite sum, over the completed colored words of its prefix, of a
@@ -33,7 +12,6 @@ longest completed word, of the jets of the members' letters. Its logarithmic gro
 a fixed multiple of the members' growth, once the scale exceeds one numerical threshold.
 Source: `04-calculus.tex:288–306,623–640`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -303,9 +281,5 @@ theorem raw_growth_family (H : RegularOperation A B) (rm : Room A H.domain)
     _ ≤ Tsc + (K₀ : ℝ) * (Kg * Tsc + Kg * X q z) := add_le_add hTlog le_rfl
     _ = (1 + (K₀ : ℝ) * Kg) * Tsc + (K₀ : ℝ) * Kg * X q z := by ring
     _ ≤ (1 + (K₀ : ℝ) * Kg) * Tsc + (1 + (K₀ : ℝ) * Kg) * X q z := add_le_add le_rfl hprod
-
-#print axioms completed_value_jet_le
-#print axioms raw_jet_le_at
-#print axioms raw_growth_family
 
 end Hilbert16.CleanRoom.PositiveAnalytic

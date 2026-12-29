@@ -2,63 +2,18 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
 import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBounds
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCleanedStep
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFrameFields
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListJoint
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticMemberTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticNarrowingThreshold
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticParentLetters
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedCleanup
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyList
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyMember
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRetag
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.Calculus.SolvedTransition
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialSeededReply
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Evaluation
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The transition inputs of the analytic reply
 
 The list pays for the children of each operand, their label growth and their terminal coefficient domains.
 Only the cleaned zero-prefix transitions below the last band are read separately.
 Source: `04-calculus.tex:95–127,245–313,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -213,35 +168,6 @@ private theorem analyticReplyAt_of_fullOperandReads
   · exact lower none
   · exact lower (some i)
 
-/-- The remaining data for the analytic reply are estimates of its members: the zero-prefix window and the cleaned
-transitions at the canonical cuts below the last band. -/
-theorem analyticReplyAtOperandSeeds_of_memberReads
-    (marks : ∀ e, TerminalMarksFree (A.core e).toPacketAtlas)
-    (backgrounds : ∀ e l, TerminalMarksFree ((A.core e).backgroundAtlas l))
-    (positive : ∀ e, (A.core e).tree.array.IsPositive)
-    (memberReads : ∀ {u : ℕ} {W : ListRequest m n k u b} {ι : Type} (Af : ControlledPacketTests F b W.controls ι),
-      Af.InAngularRooms → V.carrier.Carries Af →
-      ∀ (S : PacketRequest m n k b), (limits).side S ≤ W.controls.minimumSideWeight →
-        (∀ t ∈ S.transitions, W.controls.maximumJoinEpsilon t.band ≤ (limits).ceil S t.band) →
-        ∀ (E₀ : ∀ i, PacketEvaluation C ((memberFamily H Af S).test i))
-          (Em : ∀ i e, PacketEvaluation (A.core e) ((memberFamily H Af S).test i))
-          (Bd : ∀ e, DifferentiatedPacketBounds (memberFamily H Af S) (fun i => Em i e)),
-          (∀ i e, (Em i e).lift = (E₀ i).lift) →
-          (∀ e t ht, ((Bd e).transition t ht).truncation.terms =
-            (sourcePrefixTruncation (A.core e).tree t.sign t.band t.prefixValues t.budget).terms) →
-          (∃ (Hw : RateThreshold m) (Wz : ZeroPrefixWindow H (memberFamily H Af S) Em Hw
-            (S.derivatives.sup List.length)),
-            (∀ c ∈ Hw.comparisons, ∃ t ∈ Af.threshold.comparisons, c.1 = t.1) ∧
-              Wz.center = ordinaryLimitTuple B (fun j => (b j : ℂ)) ∧ Wz.radius = admissionBall H) ∧
-          (∀ t ∈ S.transitions, t.band.val + 1 < m → ∀ e, ∃ (Kc : ℝ) (Hc : RateThreshold m), 0 ≤ Kc ∧
-            (∀ c ∈ Hc.comparisons, ∃ d ∈ Af.threshold.comparisons, c.1 = d.1) ∧
-            Cleanup.CleanedTransition (memberFamily H Af S) (fun i => Em i e) ⟨t.sign, t.band, 0, memberBudget A t⟩
-              (sourcePrefixTruncation (A.core e).tree t.sign t.band 0 (memberBudget A t)).terms Kc Hc)) :
-    AnalyticReplyAtOperandSeeds H rm c₀ input V limits isContext isInput free G (analyticListGrowth H operand G) := by
-  intro u W ι Af angular carried S hs hc Es
-  exact analyticReplyAt_of_fullOperandReads c₀ input isContext isInput H rm free G Af S
-    ((le_max_right _ _).trans hs) marks backgrounds positive (memberReads Af angular carried S hs hc) Es
-
 /-- Use the window and the deleted-term estimates at the actual list request.
 The existing differentiated transition supplies the estimate when all of its
 terms are nonnegative.
@@ -279,101 +205,6 @@ theorem analyticReplyAt_of_operandReads
     rw [← cut]
     exact cleaned
 
-/-- The window and the cleaned reads at cuts with deleted terms supply the
-analytic reply. At the other cuts the differentiated transition of the
-member already estimates the retained sum.
-Source: `04-calculus.tex:46–77,95–109,494–537,540–605`. -/
-theorem analyticReplyAtOperandSeeds_of_windowAndDeletedCuts
-    (marks : ∀ e, TerminalMarksFree (A.core e).toPacketAtlas)
-    (backgrounds : ∀ e l, TerminalMarksFree ((A.core e).backgroundAtlas l))
-    (positive : ∀ e, (A.core e).tree.array.IsPositive)
-    (reads : ∀ {u : ℕ} {W : ListRequest m n k u b} {ι : Type} (Af : ControlledPacketTests F b W.controls ι),
-      Af.InAngularRooms → V.carrier.Carries Af →
-      ∀ (S : PacketRequest m n k b), (limits).side S ≤ W.controls.minimumSideWeight →
-        (∀ t ∈ S.transitions, W.controls.maximumJoinEpsilon t.band ≤ (limits).ceil S t.band) →
-        ∀ (E₀ : ∀ i, PacketEvaluation C ((memberFamily H Af S).test i))
-          (Em : ∀ i e, PacketEvaluation (A.core e) ((memberFamily H Af S).test i))
-          (Bd : ∀ e, DifferentiatedPacketBounds (memberFamily H Af S) (fun i => Em i e)),
-          (∀ i e, (Em i e).lift = (E₀ i).lift) →
-          (∀ e t ht, ((Bd e).transition t ht).truncation.terms =
-            (sourcePrefixTruncation (A.core e).tree t.sign t.band t.prefixValues t.budget).terms) →
-          (∃ (Hw : RateThreshold m) (Wz : ZeroPrefixWindow H (memberFamily H Af S) Em Hw
-            (S.derivatives.sup List.length)),
-            (∀ c ∈ Hw.comparisons, ∃ t ∈ Af.threshold.comparisons, c.1 = t.1) ∧
-              Wz.center = ordinaryLimitTuple B (fun j => (b j : ℂ)) ∧ Wz.radius = admissionBall H) ∧
-          (∀ t ∈ S.transitions, t.band.val + 1 < m → ∀ e,
-            let terms := (sourcePrefixTruncation (A.core e).tree t.sign t.band 0 (memberBudget A t)).terms
-            (∃ a ∈ terms, a < 0) →
-            ∃ (Kc : ℝ) (Hc : RateThreshold m), 0 ≤ Kc ∧
-              (∀ c ∈ Hc.comparisons, ∃ d ∈ Af.threshold.comparisons, c.1 = d.1) ∧
-              Cleanup.CleanedTransition (memberFamily H Af S) (fun i => Em i e) ⟨t.sign, t.band, 0, memberBudget A t⟩
-                terms Kc Hc)) :
-    AnalyticReplyAtOperandSeeds H rm c₀ input V limits isContext isInput free G (analyticListGrowth H operand G) := by
-  intro u W ι Af angular carried S hs hc Es
-  exact analyticReplyAt_of_operandReads c₀ input isContext isInput H rm free G Af S ((le_max_right _ _).trans hs)
-    marks backgrounds positive (reads Af angular carried S hs hc) Es
-
-/-- The analytic reply reads the bounded window and the matched native
-steps at cuts with deleted terms. The existing differentiated transition
-pays each cut whose terms are all nonnegative.
-Source: `04-calculus.tex:46–77,95–109,494–537,540–605`. -/
-theorem analyticReplyAtOperandSeeds_of_windowAndMatchedSteps
-    (marks : ∀ e, TerminalMarksFree (A.core e).toPacketAtlas)
-    (backgrounds : ∀ e l, TerminalMarksFree ((A.core e).backgroundAtlas l))
-    (positive : ∀ e, (A.core e).tree.array.IsPositive)
-    (reads : ∀ {u : ℕ} {W : ListRequest m n k u b} {ι : Type} (Af : ControlledPacketTests F b W.controls ι),
-      Af.InAngularRooms → V.carrier.Carries Af →
-      ∀ (S : PacketRequest m n k b), (limits).side S ≤ W.controls.minimumSideWeight →
-        (∀ t ∈ S.transitions, W.controls.maximumJoinEpsilon t.band ≤ (limits).ceil S t.band) →
-        ∀ (E₀ : ∀ i, PacketEvaluation C ((memberFamily H Af S).test i))
-          (Em : ∀ i e, PacketEvaluation (A.core e) ((memberFamily H Af S).test i)),
-          (∀ i e, (Em i e).lift = (E₀ i).lift) →
-          (∃ (Hw : RateThreshold m) (Wz : ZeroPrefixWindow H (memberFamily H Af S) Em Hw
-            (S.derivatives.sup List.length)),
-            (∀ c ∈ Hw.comparisons, ∃ t ∈ Af.threshold.comparisons, c.1 = t.1) ∧
-              Wz.center = ordinaryLimitTuple B (fun j => (b j : ℂ)) ∧ Wz.radius = admissionBall H) ∧
-          (∀ t ∈ S.transitions, t.band.val + 1 < m → ∀ e,
-            let terms := (sourcePrefixTruncation (A.core e).tree t.sign t.band 0 (memberBudget A t)).terms
-            (∃ a ∈ terms, a < 0) →
-            ∃ (Q : PacketRequest m n k b) (Kc : ℝ) (Hc : RateThreshold m), 0 ≤ Kc ∧
-              (∀ c ∈ Hc.comparisons, ∃ d ∈ Af.threshold.comparisons, c.1 = d.1) ∧
-              ∀ i, ∀ z ∈ ((memberFamily H Af S).test i).admittedRegion Hc t.sign t.band .fringe,
-                ∃ (trial : PacketTest F n b Q) (native : PacketEvaluation (A.core e) trial),
-                  z ∈ (trial.geometry.room t.sign t.band).domain ∧
-                  trial.input z = ((memberFamily H Af S).test i).input z ∧ native.lift = (Em i e).lift ∧
-                  Series.StepAt ((A.core e).raw t.sign ⟨t.band.castSucc, 0⟩)
-                    (fun a => (A.core e).raw t.sign (PacketLabel.child t.band 0 a))
-                    ((A.core e).logarithm t.sign t.band t.band) (terms.filter (0 ≤ ·))
-                    (native.lift t.sign t.band) (Series.nextLift native t.sign t.band) (trial.input z)
-                    (S.derivatives.sup List.length)
-                    (Kc * Real.exp (-(memberBudget A t) *
-                      ((trial.geometry.determination t.sign t.band).scale t.band z).re)))) :
-    AnalyticReplyAtOperandSeeds H rm c₀ input V limits isContext isInput free G (analyticListGrowth H operand G) := by
-  refine analyticReplyAtOperandSeeds_of_windowAndDeletedCuts V c₀ input isContext isInput H rm free G shape sideFloor cap cap_positive
-    marks backgrounds positive ?_
-  intro u W ι Af angular carried S side ceiling E₀ Em bounds aligned canonical
-  obtain ⟨window, readSteps⟩ := reads Af angular carried S side ceiling E₀ Em aligned
-  refine ⟨window, fun t ht next e negative => ?_⟩
-  let step : TransitionRequest m := ⟨t.sign, t.band, 0, memberBudget A t⟩
-  let hstep : step ∈ (memberDemand H W.controls S).transitions :=
-    memberDemand_transitions H W.controls S ht (zero_mem_memberTransitions t)
-  let terms := (sourcePrefixTruncation (A.core e).tree t.sign t.band 0 (memberBudget A t)).terms
-  have cut : ((bounds e).transition step hstep).truncation.terms = terms := canonical e step hstep
-  obtain ⟨Q, Kc, far, nonnegative, named, steps⟩ := readSteps t ht next e negative
-  obtain ⟨gate, common, cleaned⟩ :=
-    cleanedTransition_of_matchedSteps (memberFamily H Af S) (bounds e) hstep next named
-      (memberDemand_words_le H W.controls S) (by rwa [cut])
-  refine ⟨Kc, gate, nonnegative, common, ?_⟩
-  change Cleanup.CleanedTransition (memberFamily H Af S) (fun i => Em i e) step terms Kc gate
-  rw [← cut]
-  exact cleaned
-
 end Reply
 
 end Hilbert16.CleanRoom.PositiveAnalytic
-
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticReplyAt_of_operandReads
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.replyTransitionInputs_of_list
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticReplyAtOperandSeeds_of_memberReads
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticReplyAtOperandSeeds_of_windowAndDeletedCuts
-#print axioms Hilbert16.CleanRoom.PositiveAnalytic.analyticReplyAtOperandSeeds_of_windowAndMatchedSteps

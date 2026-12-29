@@ -1,8 +1,5 @@
 import Hilbert16.ChartRoomContinuation.PreparedChartRoomContinuation
-import Hilbert16.FramePolynomial.ChartRoomContinuationStatement
 /-! # Chart-room continuation -/
-
-set_option autoImplicit false
 
 namespace Hilbert16.FramePolynomial
 
@@ -14,7 +11,5 @@ determinations agree locally at the complex sample.
 Source: `03-separation.tex:39–43,141–147`, `04-calculus.tex:46–77,223–241,663–673,695–794`. -/
 theorem chartRoom_continuation : ChartRoomContinuation :=
   ChartRoomAssembly.chartRoom_continuation_prepared
-
-#print axioms chartRoom_continuation
 
 end Hilbert16.FramePolynomial

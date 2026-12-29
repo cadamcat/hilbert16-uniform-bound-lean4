@@ -1,48 +1,16 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.Eval
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketCentralOperation
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.CleanRoom.JointOccurrences
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.CleanRoom.RootSyntax
-import Hilbert16.LocalElimination.TestLaws
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.AtomicFrameCompiler
-import Hilbert16.RawPackets.AtomicFrameCohort
-import Hilbert16.RawPackets.AtomicFrameConcretePlanSources
-import Hilbert16.RawPackets.AtomicFrameParts
+import Hilbert16.CleanRoom.RetestLeaf
 import Hilbert16.RawPackets.AtomicPreparedSourceCertificates
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.RawPackets.Scalar
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
-import Hilbert16.TerminalAtlas.RootAdapter.JointInput
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ConstructedScalarOccurrences
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.ExactAssemblyTail
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.FixedFrameOccurrenceMetadata
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeAtomRecipes
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeRecipeReplays
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativeTerminalRetests
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.RecipePrimitiveLeaves
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedFrameSquare
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.ReplayedNormalizationRetention
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarConstruction
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedListPolynomial
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SweptPrimitiveMembers
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.RetestRecipeLeavesOnChart
+import Hilbert16.CleanRoom.Calculus.CanonicalStart
 /-! # The original native addresses of the stored scalar
 
 The residual and square operations retain the original selected
@@ -50,7 +18,6 @@ primitive indices. Their whole occurrences remain available when the
 recipe is started on a smaller common chart.
 Source: `04-calculus.tex:95–127,245–354,1107–1137`, `11-counting.tex:838–925`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas.RootAdapter
@@ -173,8 +140,5 @@ theorem LargeFrame.exists_indexedNativeSquare
   intro i j
   rw [← atoms i]
   exact replay i j
-
-#print axioms Joint.FixedFrameSquare.read_primitive
-#print axioms LargeFrame.exists_indexedNativeSquare
 
 end Hilbert16.TerminalAtlas.RootAdapter

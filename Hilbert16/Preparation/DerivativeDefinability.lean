@@ -1,13 +1,8 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
 import Hilbert16.Preparation.DefinablePolynomialPullback
 import Hilbert16.Preparation.DerivativeDefinabilityStatement
-import Hilbert16.Preparation.Statements
 /-!
 # Definability of directional derivatives
 
@@ -446,7 +441,5 @@ theorem definable_directional_derivatives_proof : DefinableDirectionalDerivative
   change GloballySubanalyticOn univ directionalDerivative
   simpa [GloballySubanalyticOn, directionalDerivative, Set.mem_univ] using
     hDerivativeGraph
-
-#print axioms Hilbert16.Preparation.definable_directional_derivatives_proof
 
 end Hilbert16.Preparation

@@ -1,21 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartCarried
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChildSelection
+import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
 import Hilbert16.CleanRoom.Calculus.ScheduledNonnegativeChildren
 import Hilbert16.CleanRoom.Calculus.ScheduledScalarGaps
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedList
-import Hilbert16.CleanRoom.JointLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
 /-! # The common geometry at the actual positive occurrences
 
 Only nonterminal negative children need the extra marked reading.
@@ -24,7 +13,6 @@ square and the operands of an analytic expression, including repeated
 uses of one occurrence.
 Source: `04-calculus.tex:197–241,494–537,623–652,795–869,927–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -77,9 +65,5 @@ theorem ScheduledSourcedChart.operandGeometry (H : ScheduledSourcedChart V near 
   rw [← eq i]
   obtain ⟨D, _, r, low, _, carried, selected⟩ := H.readChildren _ (pos i) (geometry _ (pos i))
   exact ⟨D, r, low, carried, selected⟩
-
-#print axioms ScheduledSourcedChart.readChildren
-#print axioms ScheduledSourcedOn.childrenAt
-#print axioms ScheduledSourcedChart.operandGeometry
 
 end Hilbert16.CleanRoom.Route

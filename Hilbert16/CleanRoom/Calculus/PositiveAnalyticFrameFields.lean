@@ -1,22 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticBackgrounds
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSourceFamilies
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWeaken
 /-! # The frame's part of the bounds of the analytic output
 
 The output is evaluated on a family weakened to a smaller request with the same backstep and
@@ -27,7 +10,6 @@ fringes of the backgrounds, the background transitions, and the source decomposi
 backgrounds and background raws with their counts, precisions, prefactors and lower costs.
 Source: `03-separation.tex:91–147,174–205`, `04-calculus.tex:46–77,95–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -352,72 +334,6 @@ theorem frameSources_count (i : ι) (sign : Bool) (j : Fin m) (a : PacketAtom (c
   | logarithm _ _ _ => exact (not_requested_logarithm ha).elim
   | cutoff _ => exact (not_requested_cutoff ha).elim
 
-theorem frameSources_precision (i : ι) (sign : Bool) (j : Fin m) (a : PacketAtom (core H rm))
-    (ha : RequestedSourceObject R sign j a) (hraw : ¬ IsRaw a)
-    (word : List (ComplexDerivativeSlot (n + k))) (hw : word ∈ R.derivatives)
-    (dir : DefectDirection (n + k))
-    (q : Fin (frameSources H rm h hB htay fam E Em window ready covers BE hready i sign j a ha hraw
-      word hw dir).count) :
-    BE.sourcePrecision ≤ ((frameSources H rm h hB htay fam E Em window ready covers BE hready i sign
-      j a ha hraw word hw dir).source q).precision := by
-  cases a with
-  | background sign' l l' =>
-    exact BE.source_precision i sign j _ (requested_background ha) word (h.2.2.1 hw) dir q
-  | backgroundRaw l sign' α =>
-    exact BE.source_precision i sign j _ (requested_backgroundRaw h ha) word (h.2.2.1 hw) dir q
-  | raw _ _ => exact (hraw trivial).elim
-  | logarithm _ _ _ => exact (not_requested_logarithm ha).elim
-  | cutoff _ => exact (not_requested_cutoff ha).elim
-
-theorem frameSources_costLower (i : ι) (sign : Bool) (j : Fin m) (a : PacketAtom (core H rm))
-    (ha : RequestedSourceObject R sign j a) (hraw : ¬ IsRaw a)
-    (word : List (ComplexDerivativeSlot (n + k))) (hw : word ∈ R.derivatives)
-    (dir : DefectDirection (n + k))
-    (q : Fin (frameSources H rm h hB htay fam E Em window ready covers BE hready i sign j a ha hraw
-      word hw dir).count) :
-    BE.sourcePrecision ≤ ((frameSources H rm h hB htay fam E Em window ready covers BE hready i sign
-      j a ha hraw word hw dir).source q).costLower := by
-  cases a with
-  | background sign' l l' =>
-    exact BE.source_cost_lower i sign j _ (requested_background ha) word (h.2.2.1 hw) dir q
-  | backgroundRaw l sign' α =>
-    exact BE.source_cost_lower i sign j _ (requested_backgroundRaw h ha) word (h.2.2.1 hw) dir q
-  | raw _ _ => exact (hraw trivial).elim
-  | logarithm _ _ _ => exact (not_requested_logarithm ha).elim
-  | cutoff _ => exact (not_requested_cutoff ha).elim
-
-include hK in
-theorem frameSources_prefactor (i : ι) (sign : Bool) (j : Fin m) (a : PacketAtom (core H rm))
-    (ha : RequestedSourceObject R sign j a) (hraw : ¬ IsRaw a)
-    (word : List (ComplexDerivativeSlot (n + k))) (hw : word ∈ R.derivatives)
-    (dir : DefectDirection (n + k))
-    (q : Fin (frameSources H rm h hB htay fam E Em window ready covers BE hready i sign j a ha hraw
-      word hw dir).count) :
-    ((frameSources H rm h hB htay fam E Em window ready covers BE hready i sign j a ha hraw word hw
-      dir).source q).prefactor ≤ K := by
-  cases a with
-  | background sign' l l' =>
-    exact (BE.source_prefactor i sign j _ (requested_background ha) word (h.2.2.1 hw) dir q).trans hK
-  | backgroundRaw l sign' α =>
-    exact (BE.source_prefactor i sign j _ (requested_backgroundRaw h ha) word (h.2.2.1 hw) dir
-      q).trans hK
-  | raw _ _ => exact (hraw trivial).elim
-  | logarithm _ _ _ => exact (not_requested_logarithm ha).elim
-  | cutoff _ => exact (not_requested_cutoff ha).elim
-
 end Output
-
-#print axioms formulaWeaken
-#print axioms backgroundTransitionWeaken
-#print axioms output_coverage
-#print axioms output_background_raw_growth
-#print axioms output_background_raw_side
-#print axioms output_background_jets
-#print axioms output_background_fringe
-#print axioms output_differentiated_background_join
-#print axioms outputBackgroundTransition
-#print axioms outputBackgroundLabelTransition
-#print axioms frameSources_count
-#print axioms frameSources_prefactor
 
 end Hilbert16.CleanRoom.PositiveAnalytic

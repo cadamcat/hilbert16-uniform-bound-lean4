@@ -1,29 +1,8 @@
-import Hilbert16.AdditiveA.Pending.EntryAnalytic
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.AdditiveA.Pending.RadialPartialEq
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveALateralLinearization
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveASlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.Entry
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalCoefficients
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.Series
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
 import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroPositiveArguments
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.Box
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialArguments
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialProfiles
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowPartial
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.OneRateLayers.Pending.UniformLimitAnalytic
+import Hilbert16.AdditiveA.Pending.EntryAnalytic
 /-! # Canonical infinite-anchor jets of the radial entries -/
 
 noncomputable section
@@ -305,12 +284,6 @@ private lemma complexProfileJet_sub_on {m : ℕ} {U : Set (ComplexSpace m)}
 
 private def dyadicAnchor (q w : ℝ) (n : ℕ) : ℝ :=
   (2 : ℝ) ^ n * (4 * q + w)
-
-private lemma dyadicAnchor_pos {q w : ℝ} (hq : 0 < q) (hqw : q ≤ w) (n : ℕ) :
-    0 < dyadicAnchor q w n := by
-  have : 0 < 4 * q + w := by linarith
-  dsimp [dyadicAnchor]
-  positivity
 
 private lemma dyadicAnchor_succ (q w : ℝ) (n : ℕ) :
     dyadicAnchor q w (n + 1) = 2 * dyadicAnchor q w n := by
@@ -1384,7 +1357,6 @@ private lemma infiniteValue_bounded {S : AdditiveASpec}
       exact hbound N
   have hnorm := Metric.mem_closedBall.mp hclosed
   simpa only [dist_eq_norm, sub_zero] using hnorm
-
 
 /- Proof sketch. For `q ≤ w` put `R_n = 2 ^ n * (4 q + w)` and define
 `value q e word w z` as the limit of

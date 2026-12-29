@@ -1,28 +1,12 @@
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.LooseRequestControls
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.MatchingPrefixCuts
 import Hilbert16.CleanRoom.Calculus.ScheduledCloseChildren
+import Hilbert16.CleanRoom.Calculus.ScheduledExtensionWindows
+import Hilbert16.CleanRoom.Calculus.AngularRetainedListReserve
+import Hilbert16.CleanRoom.Calculus.WordSymbolBounds
+import Hilbert16.CleanRoom.Calculus.OrdinaryAnalyticRule
+import Hilbert16.CleanRoom.Calculus.ScheduledExtensionLater
 import Hilbert16.CleanRoom.Calculus.ScheduledDerivativeCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledExtensionAnnouncements
-import Hilbert16.CleanRoom.Calculus.ScheduledFixedItems
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledMatchingClosure
-import Hilbert16.CleanRoom.Calculus.ScheduledOperandControls
-import Hilbert16.CleanRoom.Calculus.ScheduledOrdinaryBackground
-import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
 /-! # The finite receipts used by an operand preparation
 
 Separate the choice of matching children from the preparation of
@@ -32,7 +16,6 @@ bands. The remaining items are checked on each held band.
 Source: `03-separation.tex:91–112,132–147,191–205`;
 `04-calculus.tex:34–77,141–158,223–241,291–313,356–402`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -48,13 +31,6 @@ variable {Tag : Type} {m n k v : ℕ} {F : FlagSignature m k} {b : Space n}
 and label on already selected bands have been announced. -/
 def OperandMap.PreparedItems (f : OperandMap P Z) : Prop :=
   PreparationKeepsHeld P.core f.map.prepare
-
-/-- Only the preparation of the operand is involved in this room
-comparison. Both input fits include the actual generated children. -/
-def OperandMap.PreparedBackgrounds (f : OperandMap P Z) : Prop :=
-  ∀ {R Q : PacketRequest m n k b} {room : OrdinaryRoom n b}, R.Refines Q →
-    OrdinaryRoomFits Z.core (R.withRoom room) Q → BackgroundRoomFits Z.core (R.withRoom room) Q →
-    BackgroundRoomFits P.core ((f.map.prepare R).withRoom room) (f.map.prepare Q)
 
 theorem OperandMap.PreparedItems.held {f : OperandMap P Z} (paid : f.PreparedItems)
     (reads : PreparationReadsWords f.map.prepare)
@@ -82,15 +58,5 @@ theorem OperandMap.heldMatching (f : OperandMap (Y x) Z)
   have h := paid.held reads O R (closeChildren Z.core Q) closed.2.1 closed.2.2 (heldDemandsKept_closeChildren prior held)
   exact ⟨h.words, ⟨h.items.labels, h.items.uses, h.items.normalizations, h.items.transitions, h.items.earlierTransitions⟩,
       fun j hj => h.entries j hj⟩
-
-theorem OperandMap.backgroundMatching (f : OperandMap P Z)
-    (listed : ListsChildDomains Z.core) (paid : f.PreparedBackgrounds) :
-    (f.matching listed).BackgroundDomains := by
-  intro R Q room closed later main bg
-  exact paid later (ordinaryRoomFits_closeChildren listed closed main) (backgroundRoomFits_closeChildren closed bg)
-
-#print axioms OperandMap.PreparedItems.held
-#print axioms OperandMap.heldMatching
-#print axioms OperandMap.backgroundMatching
 
 end Hilbert16.CleanRoom.JointGrowth

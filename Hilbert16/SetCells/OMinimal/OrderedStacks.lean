@@ -1,7 +1,4 @@
 import Hilbert16.Preparation.CylinderPartitions
-import Hilbert16.Preparation.DefinableCells
-import Hilbert16.Preparation.GraphPartitions
-import Hilbert16.Preparation.Statements
 /-!
 # Ordered stacks of graphs and gaps
 

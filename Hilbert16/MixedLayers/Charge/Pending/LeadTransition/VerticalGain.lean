@@ -1,5 +1,7 @@
 import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.VerticalScale
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
+import Hilbert16.MixedLayers.Charge.Pending.LeadTransition.VerticalRoom
 /-! # Uniform polynomial lower bounds for the outward scale decrease -/
 
 noncomputable section
@@ -7,24 +9,6 @@ noncomputable section
 namespace Hilbert16.MixedLayers.ChargeLeadTransition
 
 open Set Filter Hilbert16.Blueprint Hilbert16.OneRateLayers
-
-/-- Angular speed cancels against the available outward width. -/
-theorem vertical_gain_eq {c E C Λ L : ℝ} {p : ℕ}
-    (hC : 0 < C) (hΛ : 0 < Λ) (hL : 0 < 1 + L) :
-    (c * E * Λ) * (1 / (C * Λ * (1 + L) ^ p)) = c * E / (C * (1 + L) ^ p) := by
-  field_simp [hC.ne', hΛ.ne', (pow_pos hL p).ne'] <;> ring
-
-/-- Common bounds for the geometry constant and the buffer exponent give one lower
-polynomial scale for every member's outward decrease. -/
-theorem vertical_gain_uniform_lower {c E C M Λ L : ℝ} {bp p : ℕ}
-    (hc : 0 ≤ c) (hE : 0 ≤ E) (hC : 0 < C) (hM : 0 < M) (hCM : C ≤ M)
-    (hΛ : 0 < Λ) (hL : 1 ≤ L) (hbp : bp ≤ p) :
-    c * E / (M * (1 + L) ^ p) ≤
-      (c * E * Λ) * (1 / (C * Λ * (1 + L) ^ bp)) := by
-  rw [vertical_gain_eq hC hΛ (by linarith)]
-  apply div_le_div_of_nonneg_left (mul_nonneg hc hE)
-    (mul_pos hC (pow_pos (by linarith) bp))
-  exact mul_le_mul hCM (pow_le_pow_right₀ (by linarith) hbp) (by positivity) hM.le
 
 /-- Every fixed polynomial loss in the outward decrease is eventually smaller than its
 reference exponential, at one threshold for the common controls. -/

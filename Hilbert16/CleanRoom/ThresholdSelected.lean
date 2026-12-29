@@ -1,15 +1,7 @@
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.StartThreshold
 import Hilbert16.CleanRoom.ThresholdBounds
 /-! # Selected histories at the original numerical threshold -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.StartThreshold
@@ -56,8 +48,5 @@ theorem selected_growth (next : ExpressionsKept A.family B.family)
   obtain ⟨H,listed,atH⟩ := h L le
   exact ⟨H,keeps A.family B.family cut back H listed,
     ⟨atH.raw_growth,atH.side_growth,atH.background_raw_growth,atH.background_raw_side⟩⟩
-
-#print axioms selected
-#print axioms selected_growth
 
 end Hilbert16.CleanRoom.StartThreshold

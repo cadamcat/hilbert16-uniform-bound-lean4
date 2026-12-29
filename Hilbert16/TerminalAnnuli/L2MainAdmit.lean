@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ArgsFrom
-import Hilbert16.TerminalAnnuli.ClockBounds
-import Hilbert16.TerminalAnnuli.L2Bridge
 import Hilbert16.TerminalAnnuli.L2MainRight
-import Hilbert16.TerminalAnnuli.L2Room
-import Hilbert16.TerminalAnnuli.L2SpecData
-import Hilbert16.TerminalAnnuli.L2TrimDecay
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.LogPathZero
-import Hilbert16.TerminalAnnuli.LogSpec
-import Hilbert16.TerminalAnnuli.MixedExistence
-import Hilbert16.TerminalAnnuli.MixedSolution
 import Hilbert16.TerminalAnnuli.Passages
 /-!
 # Main-kernel admission via decayed amplitudes
@@ -160,7 +147,5 @@ theorem main_admit (C : LogChartAtlas P) {ε : ℝ} (N : AnnulusForm P ε)
   exact l2_args_mem_domain C N kap A0c hkap hA0c hksign m hm hsep βmax hβmax
     hβ D hDσ hDa hDβ hDκ hDlower M _ _ _ _ _ _ hlenMain hnear hδ hslope
     hEbound hHbound hη
-
-#print axioms main_admit
 
 end Hilbert16.TerminalAnnuli

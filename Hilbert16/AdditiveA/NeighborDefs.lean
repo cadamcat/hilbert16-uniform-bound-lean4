@@ -1,8 +1,6 @@
 import Hilbert16.AdditiveA.FormalParts
 import Hilbert16.AdditiveA.Pending.RatioExp
 import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Definitions for the comparison of neighboring outer anchors
 

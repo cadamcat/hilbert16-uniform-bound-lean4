@@ -1,8 +1,5 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.PrimitiveModels
 
 /-!
 # `additiveImbalance`

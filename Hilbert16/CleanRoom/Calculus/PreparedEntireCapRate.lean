@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Calculus.PreparedFreeTowerBounds
 /-! # Real speed of the entire free-gap continuation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -54,8 +53,5 @@ theorem entireCap_speedBounds {y ratio v : ℝ} (yPositive : 0 < y)
     nlinarith only [mul_nonneg factor (mul_nonneg ratioPositive.le (Real.exp_pos (-ratio)).le)]
   exact ⟨mul_pos yPositive (sub_pos.mpr expSmall), mul_le_mul_of_nonneg_left lower yPositive.le,
     (mul_le_mul_of_nonneg_left upper yPositive.le).trans_eq (by dsimp only [g]; ring)⟩
-
-#print axioms entireCap_hasDerivAt
-#print axioms entireCap_speedBounds
 
 end Hilbert16.CleanRoom

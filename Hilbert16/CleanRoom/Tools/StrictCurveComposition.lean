@@ -1,7 +1,6 @@
 import Hilbert16.CleanRoom.Tools.NormalizedCurveJets
 /-! # The higher-order remainder of a strict width along a curve -/
 
-set_option autoImplicit false
 noncomputable section
 
 open Filter Set Function
@@ -75,9 +74,5 @@ theorem strict_partition_vanishes (f : A → ℝ) (g : ℕ → ℝ → A) (σ : 
     field_simp [(pos a).ne']
   rw [algebra,norm_mul,Real.norm_of_nonneg (pow_nonneg (pos a).le _)]
   simpa only [bound,D,mul_assoc] using mul_le_mul_of_nonneg_left (D.le_opNorm (normalized a)) (pow_nonneg (pos a).le (part.length-1))
-
-#print axioms OrderedFinpartition.sum_partSize_eq
-#print axioms OrderedFinpartition.partSize_lt_of_one_lt
-#print axioms strict_partition_vanishes
 
 end Hilbert16.CleanRoom

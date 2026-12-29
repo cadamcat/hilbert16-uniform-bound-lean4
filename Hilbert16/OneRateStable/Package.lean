@@ -1,18 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalArray
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableSlowPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateStable.Analytic
-import Hilbert16.OneRateStable.Arrays
-import Hilbert16.OneRateStable.FiberSum
 import Hilbert16.OneRateStable.Majorant
-import Hilbert16.OneRateStable.Recursion
+import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableRoomData2
 import Hilbert16.OneRateStable.Scalar
+import Hilbert16.OneRateStable.FiberSum
 /-!
 # The stable one-rate normalization
 

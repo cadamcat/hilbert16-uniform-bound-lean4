@@ -1,25 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.PlannedCuts
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularCore
-import Hilbert16.CleanRoom.Calculus.PositiveCleanedCut
 import Hilbert16.CleanRoom.Calculus.PositiveCutChildren
-import Hilbert16.CleanRoom.Calculus.PositiveGaps
-import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.TargetAngularEstimates
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.PacketCalculus.Arithmetic
-import Hilbert16.Retest.FormalArray
 /-! # Cleaned transitions and gaps from the deleted negative children
 
 On a reply on the family itself, the cleaned transitions of cuts chosen before the working request and the gaps of the
@@ -27,7 +6,6 @@ adjacent zero-prefix raws follow from the bound of the deleted negative children
 weight is large against the label growth of the kept children at the margin of the cuts.
 Source: `03-separation.tex:132–172`; `04-calculus.tex:291–309,494–537,561–575`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -193,58 +171,5 @@ theorem cleanedTransitions_and_gapsAfter (O : FlagPacketResponse A seed)
     nlinarith [gapMargin t ht hg hzero a ha pos])
   exact (keptGap i t ht hzero word hword z fringe target a mem pos.le).trans
     (mul_le_mul_of_nonneg_left decay hK₂)
-
-/-- Cleaned transitions and gaps on the entire forward domain. -/
-theorem cleanedTransitions_and_gaps (O : FlagPacketResponse A seed)
-    (cuts : PlannedCuts P O) (cut : CleanupTruncations C R')
-    (transitions : ∀ t ∈ R'.transitions, t ∈ P.working.transitions)
-    (contains : ∀ t ht hzero, (P.truncation t (transitions t ht)).terms ⊆ (cut t ht hzero).terms)
-    (fit : CleanupTermsFit cut P.working)
-    (wordsW : ∀ word ∈ R'.derivatives, word ∈ P.working.derivatives)
-    (labels : ∀ sign (j : Fin m), (sign, (⟨j.castSucc, 0⟩ : PacketLabel m)) ∈ P.working.labels)
-    (nextUses : ∀ sign (j : Fin m) (h : j.val + 1 < m),
-      ({sign := sign, label := ⟨(⟨j.val + 1, h⟩ : Fin m).castSucc, 0⟩,
-        backgroundNode := none, owner := j, region := .fringe} : PacketDomainUse m) ∈ P.working.domainUses)
-    (coefficients : ∀ sign, closure P.working.ordinary.larger ⊆ (C.coefficient sign 0).domain)
-    (agree : EqOn (C.coefficient true 0).value (C.coefficient false 0).value (closure P.working.ordinary.larger))
-    (forward : ∃ H : RateThreshold m, CommonFar A H ∧ ResponseAtTargets O H)
-    (gap : TransitionRequest m → Prop)
-    (gapTransitions : ∀ sign (j : Fin m), ∃ t, ∃ _ : t ∈ P.working.transitions,
-      gap t ∧ t.sign = sign ∧ t.band = j ∧ t.prefixValues = 0 ∧ 0 < t.budget)
-    (gapFit : ∀ t (ht : t ∈ P.working.transitions), gap t → t.prefixValues = 0 →
-      ∀ a ∈ (P.truncation t ht).terms, 0 < a → ∀ terminal : (PacketLabel.child t.band t.prefixValues a).1 = Fin.last m,
-        closure P.working.ordinary.larger ⊆
-          (C.coefficient t.sign ((PacketLabel.child t.band t.prefixValues a).terminalExponent terminal)).domain)
-    (negative : NegativeChildrenSmall P R' (fun t => t ∈ R'.transitions ∨ gap t) O)
-    {L : PacketRequest m n k b} {K : ℝ} {HL : RateThreshold m}
-    (growth : PacketLabelGrowthAt O.family O.evaluation L HL K)
-    (growthReady : ∃ H : RateThreshold m, CommonFar A H ∧
-      ∀ i z, ForwardTarget A H i z → HL.Ready (A.test i).path z.re)
-    (words : ∀ word ∈ R'.derivatives, word ∈ L.derivatives)
-    (uses : ∀ t (ht : t ∈ R'.transitions) (hzero : t.prefixValues = 0), ∀ a ∈ (cut t ht hzero).terms, 0 ≤ a →
-      t.band.val + 1 < m →
-      (⟨t.sign, PacketLabel.child t.band t.prefixValues a, none, t.band, .fringe⟩ : PacketDomainUse m) ∈
-        L.domainUses)
-    (gapUses : ∀ t (ht : t ∈ P.working.transitions), gap t → t.prefixValues = 0 →
-      ∀ a ∈ (P.truncation t ht).terms, 0 < a → t.band.val + 1 < m →
-      (⟨t.sign, PacketLabel.child t.band t.prefixValues a, none, t.band, .fringe⟩ : PacketDomainUse m) ∈
-        L.domainUses)
-    {η : ℝ} (hη : 0 < η)
-    (margin : ∀ t (ht : t ∈ R'.transitions) (hzero : t.prefixValues = 0), ∀ a ∈ (cut t ht hzero).terms,
-      (0 < a → 4 * η ≤ a) ∧ (t.budget < a → t.budget + 2 * η ≤ a))
-    (gapMargin : ∀ t (ht : t ∈ P.working.transitions), gap t → t.prefixValues = 0 →
-      ∀ a ∈ (P.truncation t ht).terms, 0 < a → 4 * η ≤ a)
-    (side : 2 * (K + 1) / η ≤ P.working.minimumSideWeight) :
-    TargetCleanedTransitionsAfter cut 0 O ∧ ZeroPrefixGaps R' O := by
-  obtain ⟨cleaned, gaps⟩ := cleanedTransitions_and_gapsAfter O cuts cut transitions contains fit wordsW labels
-    nextUses coefficients agree forward gap gapTransitions gapFit le_rfl (negative.after 0) growth growthReady words uses
-    gapUses hη margin gapMargin side
-  obtain ⟨M, p, far, M0, p0, common, estimate⟩ := gaps
-  refine ⟨cleaned, M, p, far, M0, p0, common, fun word hw i sign j z fringe target => ?_⟩
-  exact estimate word hw i sign j z fringe target (sub_nonneg.mpr target.1)
-
-#print axioms NegativeChildrenSmall
-#print axioms cleanedTransitions_and_gapsAfter
-#print axioms cleanedTransitions_and_gaps
 
 end Hilbert16.CleanRoom

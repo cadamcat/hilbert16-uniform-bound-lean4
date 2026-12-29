@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestSelection
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSlotLeading
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Root
 /-! # A decrease of the leading order after selection -/
 
-set_option autoImplicit false
 noncomputable section
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
@@ -37,7 +27,5 @@ theorem ScheduledBelow.select {i : Fin (D.d+1)} {p : ℕ} (h : ScheduledBelow D 
   rcases h with van | ⟨G, alt⟩
   · exact Or.inl van
   exact Or.inr ⟨⟨G.exponent, G.first, G.germ, G.analytic, G.coefficient⟩, alt⟩
-
-#print axioms ScheduledBelow.select
 
 end Hilbert16.CleanRoom.Route

@@ -1,14 +1,4 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 import Hilbert16.Separation.ChildCollarChoice
 /-!
 # A new collar beyond an earlier child's selected collar
@@ -39,10 +29,6 @@ private theorem ec_atHeight_im (sign : Bool) (u v : ℝ) :
 private theorem ec_signedHeight_atHeight (sign : Bool) (u v : ℝ) :
     signedHeight sign (atHeight sign u v) = v := by
   cases sign <;> simp [signedHeight, atHeight, lateralSign]
-
-private theorem ec_atHeight_signedHeight (sign : Bool) (z : ℂ) :
-    atHeight sign z.re (signedHeight sign z) = z := by
-  cases sign <;> apply Complex.ext <;> simp [signedHeight, atHeight, lateralSign]
 
 private theorem ec_atHeight_mem_band_iff {sign : Bool} (room : BandRoom sign) (u v : ℝ) :
     atHeight sign u v ∈ room.domain ↔
@@ -644,19 +630,6 @@ private theorem ec_leading_derivative (G : AngularGeometry P) {M : ℝ}
     _ ≤ 4 * S / c * P.rate i u := by
       rw [div_mul_eq_mul_div, le_div_iff₀ hc]
       nlinarith
-
-private theorem ec_narrow_start_le {G : AngularGeometry P} {level : Fin m}
-    (N : AngularNarrowing G level) (sign : Bool) (j : Fin m) :
-    (G.room sign j).start ≤ (N.geometry.room sign j).start := by
-  by_contra hlt
-  have hlt : (N.geometry.room sign j).start < (G.room sign j).start := lt_of_not_ge hlt
-  set u : ℝ := ((N.geometry.room sign j).start + (G.room sign j).start) / 2 with hu
-  have huN : (N.geometry.room sign j).start < u := by rw [hu]; linarith
-  have huG : u < (G.room sign j).start := by rw [hu]; linarith
-  have hmem := ec_side_height_mem_band (N.geometry.room sign j) huN
-  have hstart : (G.room sign j).start < u := by
-    simpa [ec_atHeight_re] using (N.domains sign j hmem).1
-  exact lt_irrefl u (huG.trans hstart)
 
 private theorem ec_rate_eq_of_log {P1 : FreePath F} (h : P.referenceLog = P1.referenceLog)
     (i : Fin m) (u : ℝ) : P.rate i u = P1.rate i u := by

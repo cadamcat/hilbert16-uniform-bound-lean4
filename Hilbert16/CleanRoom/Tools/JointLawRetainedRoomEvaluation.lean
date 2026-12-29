@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
 /-! # Exact packet evaluations on retained subrooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -86,8 +79,5 @@ def PacketEvaluation.onRetainedSubrooms (E : PacketEvaluation C T)
     PacketEvaluation C U :=
   PacketEvaluation.onRetainedSubroomsWithValues E input (fun _ _ => by rw [path]) start rooms owner
     (fun s j l z _ => background s j l z) (fun s j l z _ => log s j l z)
-
-#print axioms PacketEvaluation.onRetainedSubroomsWithValues
-#print axioms PacketEvaluation.onRetainedSubrooms
 
 end Hilbert16.CleanRoom

@@ -1,33 +1,11 @@
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.Weighted.Chart
 import Hilbert16.MixedLayers.Weighted.Pending.FinalTransition
 import Hilbert16.MixedLayers.Weighted.Pending.LaterTransition
-import Hilbert16.MixedLayers.Weighted.Pending.LeadTransition
-import Hilbert16.MixedLayers.Weighted.Pending.TransitionAbsent
 import Hilbert16.MixedLayers.Weighted.Pending.TransitionBeforeLead
+import Hilbert16.MixedLayers.Weighted.Pending.LeadTransition
 import Hilbert16.MixedLayers.Weighted.Pending.TransitionEvaluation
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.TransitionDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.EventuallyAnd
 import Hilbert16.OneRateLayers.Pending.EventuallyForallList
 import Hilbert16.OneRateLayers.Pending.EventuallyMap
-import Hilbert16.OneRateLayers.Pending.TransitionOfJets
 /-!
 # Differentiated transitions of a weighted charge chart
 

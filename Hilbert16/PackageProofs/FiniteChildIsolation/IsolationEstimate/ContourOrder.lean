@@ -1,7 +1,8 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.PackageProofs.FiniteChildIsolation.IsolationEstimate.VerticalPhase
+import Hilbert16.Blueprint.CoupledPackets
+import Mathlib.Analysis.Complex.Convex
+import Hilbert16.PackageProofs.FiniteChildIsolation.StateFacts
+import Hilbert16.PackageProofs.FiniteChildIsolation.PieceEvaluation
 /-!
 # ContourOrder
 

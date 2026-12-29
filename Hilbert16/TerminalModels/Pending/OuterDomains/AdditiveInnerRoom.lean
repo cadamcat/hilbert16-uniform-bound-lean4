@@ -1,5 +1,3 @@
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveARoomData2
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.BoxKernels.AdditiveKernel.Room
 /-!
 # Choosing an inner damped additive room
@@ -8,8 +6,6 @@ The bounded caps are halved and the clock threshold is increased after
 the outer room is fixed. The original action-ratio guard is retained.
 Source: 06-additive.tex:129–170; 10-terminal.tex:973–991.
 -/
-
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,8 +1,5 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.PackageProofs.RetainedContours.Construction
-import Hilbert16.PackageProofs.RetainedContours.Construction.Band
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
-import Hilbert16.PackageProofs.RetainedContours.Construction.Trig
+import Hilbert16.PackageProofs.RetainedContours.Construction.Contour
 import Hilbert16.PackageProofs.WeightedMaximum.BandAngles
 /-! # The reserve of a larger side power
 
@@ -12,7 +9,6 @@ weight, on the scale of the band up to a fixed power of its logarithm.
 Source: `02-flags.tex:597–634,659–697,729–747`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -160,8 +156,5 @@ theorem usableBand_reserve (G : AngularGeometry P) {sign : Bool} {j : Fin m} {z 
     linarith
   · change _ ≤ (D.scale j z).re + _
     linarith
-
-#print axioms sidePower_reserve
-#print axioms usableBand_reserve
 
 end Hilbert16.CleanRoom

@@ -1,17 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ComparisonDefs
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.Pending.EndpointTransformBounds
 import Hilbert16.OneRateLayers.Pending.AnalyticFixedPoint
 import Hilbert16.OneRateLayers.Pending.EndpointTransformAnalytic
-import Hilbert16.OneRateLayers.Pending.EndpointTransformBounds
-import Hilbert16.OneRateLayers.Pending.LayerBoxOpen
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # The holomorphic input inverse of the reduced system
 -/

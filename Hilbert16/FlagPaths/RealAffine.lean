@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.FlagPaths.AffineSum
-import Hilbert16.FlagPaths.LeadingDifference
-import Hilbert16.FlagPaths.RealCalc
 import Hilbert16.FlagPaths.RealCapped
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Tail
+import Hilbert16.FlagPaths.LeadingDifference
 /-!
 # Uniform affine exponential sums of the varied logarithms
 

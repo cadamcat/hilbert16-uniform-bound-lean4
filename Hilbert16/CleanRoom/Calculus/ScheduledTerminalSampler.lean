@@ -1,47 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularPreparedControls
 import Hilbert16.CleanRoom.Calculus.CertifiedBoundedInterface
-import Hilbert16.CleanRoom.Calculus.CertifiedThrough
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.AngularPreparedControls
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticFixedSeedInside
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.ReservedWindowPreparedRootRead
-import Hilbert16.CleanRoom.Calculus.RoomService
 import Hilbert16.CleanRoom.Calculus.ScheduledBoundedRecording
-import Hilbert16.CleanRoom.Calculus.ScheduledCalibratedSeeds
 import Hilbert16.CleanRoom.Calculus.ScheduledJointTerminal
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalEdge
-import Hilbert16.CleanRoom.Calculus.ScheduledTerminalFit
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowSampler
-import Hilbert16.CleanRoom.Calculus.ScheduledWindowStore
-import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideFrame
-import Hilbert16.CleanRoom.Calculus.WindowAngularControls
-import Hilbert16.CleanRoom.Calculus.WindowBackgrounds
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawWindowLiftReference
-import Hilbert16.CleanRoom.Tools.JointLawWindowReferenceService
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Separation.SuccessorFamilies
 /-! # Sampling the common working cut with its earlier reference
 
 The chosen family retains the strip of the earlier admission and
@@ -50,7 +11,6 @@ all the companions without choosing another family of columns.
 Source: `03-separation.tex:91–112,142–172,1335–1354`,
 `04-calculus.tex:34–77,223–241,356–402,505–537,561–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route.FittedTerminalMember
@@ -121,7 +81,5 @@ theorem sampler (real : RealNeighbourhood V.chart area)
   have clock0 := clockValuesAtMost_of_clockFree clock 0
   exact ⟨ψ, S, mono, ⟨earlier, exactS, stored, clock0, tracked, O, box, strip, localFit⟩, clock0,
     Hilbert16.CleanRoom.WindowTrackedPath.boundedTestStrips strip, controlled, behind, read⟩
-
-#print axioms sampler
 
 end Hilbert16.CleanRoom.Route.FittedTerminalMember

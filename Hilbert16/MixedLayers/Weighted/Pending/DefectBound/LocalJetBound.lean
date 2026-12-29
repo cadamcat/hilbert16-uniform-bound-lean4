@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.MixedLayers.Weighted.Pending.JetProductBound
-import Hilbert16.PacketCalculus.TriangularAnalytic
 /-! # Defects of a holomorphic value with two smooth corrections -/
 
 noncomputable section

@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
 import Hilbert16.Separation.CutoffGtCosines
-import Hilbert16.Separation.GoodPhase
 /-! # A common logarithmic gap floor from the original good collars -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -84,7 +79,5 @@ theorem initialFamily_original_gap_floor {m n k : ℕ} {F : FlagSignature m k} {
   have h₂ := mul_lt_mul_of_pos_right (eSmall.trans_le (min_le_right _ _))
     (Real.exp_pos (T.path.referenceLog j u))
   nlinarith only [canceled, h₁, h₂]
-
-#print axioms initialFamily_original_gap_floor
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

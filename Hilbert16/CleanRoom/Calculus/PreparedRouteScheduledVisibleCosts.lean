@@ -3,7 +3,6 @@ import Hilbert16.CleanRoom.Recursion
 import Hilbert16.CleanRoom.Threshold
 /-! # Numerical power comparisons at a visible center -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -38,23 +37,6 @@ theorem Visible.shift_ratio (h : Visible δ x) (pos : ∀ a, 0 < x a)
   exact (mul_le_mul tiny first (pow_pos (δ.positive a) _).le (half_pos one_pos).le).trans
     (((le_div_iff₀ (pos a)).mp second).trans (le_abs_self _))
 
-theorem Visible.mul_values (h : Visible δ x) (next : Visible δ y) :
-    Visible δ (fun a => x a * y a) := by
-  obtain ⟨K, hK, bound⟩ := h
-  obtain ⟨L, _, lower⟩ := next
-  refine ⟨K+L, by omega, ?_⟩
-  filter_upwards [bound, lower] with a first second
-  rw [pow_add, abs_mul]
-  exact mul_le_mul first second (pow_pos (δ.positive a) _).le (abs_nonneg _)
-
-theorem Visible.positive_power (h : Visible δ x) {p : ℕ} (high : 0 < p) :
-    Visible δ (fun a => x a ^ p) := by
-  obtain ⟨K, hK, bound⟩ := h
-  refine ⟨K*p, Nat.mul_pos hK high, ?_⟩
-  filter_upwards [bound] with a first
-  rw [pow_mul, abs_pow]
-  exact pow_le_pow_left₀ (pow_pos (δ.positive a) _).le first _
-
 /-- A bounded quotient at a power of order at least two makes
 the original value smaller than the width.
 Source: `05-elimination.tex:790–816,818–834`. -/
@@ -70,12 +52,5 @@ theorem scheduled_magnitude_bound (pos : ∀ a, 0 < x a) (small : Tendsto x atTo
   apply le_of_mul_le_mul_right _ hp
   rw [← sq]
   exact h.trans (pow_le_pow_of_le_one hp.le cap high)
-
-#print axioms Visible.of_magnitude
-#print axioms Visible.trans_width
-#print axioms Visible.shift_ratio
-#print axioms Visible.mul_values
-#print axioms Visible.positive_power
-#print axioms scheduled_magnitude_bound
 
 end Hilbert16.CleanRoom

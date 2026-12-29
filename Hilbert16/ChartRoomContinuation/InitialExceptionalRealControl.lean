@@ -1,12 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.ChartRoomContinuation.InitialExceptionalUpperSpeed
-import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.Uniform
-import Hilbert16.PackageProofs.PathEstimatesOnPath.Construction.OnPath.UniformBounds
 import Hilbert16.PackageProofs.RetainedContours.Construction.GeometryPrelude
 /-! # The real exceptional-rate bound for a sixth-power buffer -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -87,7 +83,5 @@ theorem initialExceptional_real_control_exists (B C : ℝ) (cap : 0 ≤ B) (gapC
       change (H.exceptional_error 6).value u + (uncapped.value u + capped.value u) ≤ ω.value u at error
       linarith only [error, capped.nonnegative u, (H.exceptional_error 6).nonnegative u]
     exact upper.trans (add_le_add demandBound (mul_le_mul_of_nonneg_right uncappedError bufferNonnegative))
-
-#print axioms initialExceptional_real_control_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

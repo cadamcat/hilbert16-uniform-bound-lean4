@@ -1,7 +1,6 @@
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.Basic
 import Mathlib.Data.Real.Basic
-import Mathlib.Order.Filter.Finite
 /-!
 # Statements uniform along a tail of anchors
 

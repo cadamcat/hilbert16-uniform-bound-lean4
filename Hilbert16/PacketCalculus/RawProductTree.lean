@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.LocalExponentSupport
 import Hilbert16.PacketCalculus.RawPrefixFibers
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Product trees retaining complete raw prefixes
 
@@ -120,14 +114,4 @@ def rawProductTree (T U : PacketTree m n b) : PacketTree m n b where
     rw [hcoords, hsumj] at hchild
     exact habsent hchild
 
-theorem rawProductTree_array (T U : PacketTree m n b) (sign : Bool) :
-    (rawProductTree T U).array sign = T.array sign * U.array sign := rfl
-
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.rawChildSum_left_finite
-#print axioms Hilbert16.PacketCalculus.rawProductChildren_left_finite
-#print axioms Hilbert16.PacketCalculus.rawProductChild_of_prefixFiber
-#print axioms Hilbert16.PacketCalculus.nonzero_leaf_reachable
-#print axioms Hilbert16.PacketCalculus.rawProductChildren_of_reachable
-#print axioms Hilbert16.PacketCalculus.rawProductTree

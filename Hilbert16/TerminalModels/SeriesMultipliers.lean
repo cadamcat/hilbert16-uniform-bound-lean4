@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Analytic.ChangeOrigin
-import Mathlib.Tactic.GCongr
 import Hilbert16.TerminalModels.MultilinearCoordinates
 /-! # Analytic realization of bounded coordinate coefficient multipliers -/
 
@@ -53,18 +52,5 @@ theorem coordinateSeries_radius_pos
     _ = C * B := by rw [← mul_pow, mul_inv_cancel₀ hTA.ne', one_pow, mul_one]
 
 variable [CompleteSpace 𝕜]
-
-/-- The transformed coefficients are realized by an actual analytic function
-on a nonempty open ball. -/
-theorem coordinateSeries_analyticAt_zero
-    (p : FormalMultilinearSeries 𝕜 (Fin n → 𝕜) 𝕜) (hp : 0 < p.radius)
-    (w : ∀ m : ℕ, (Fin m → Fin n) → 𝕜)
-    (C : ℝ) (hC : 0 ≤ C) (hw : ∀ m k, ‖w m k‖ ≤ C) :
-    AnalyticAt 𝕜 (coordinateSeries p w).sum 0 :=
-  ((coordinateSeries p w).hasFPowerSeriesOnBall
-    (coordinateSeries_radius_pos p hp w C hC hw)).hasFPowerSeriesAt.analyticAt
-
-#print axioms coordinateSeries_radius_pos
-#print axioms coordinateSeries_analyticAt_zero
 
 end Hilbert16.TerminalModels

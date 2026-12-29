@@ -1,11 +1,4 @@
-import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Dynamics
-import Hilbert16.Challenge
-import Hilbert16.Flows.Basic
-import Hilbert16.Rotation.Basic
-import Hilbert16.Rotation.Jacobian
 import Hilbert16.Rotation.PolynomialVariation
-import Hilbert16.Rotation.Variational
 /-!
 # The transverse variational multiplier
 

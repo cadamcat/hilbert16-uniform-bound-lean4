@@ -1,9 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Interval
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
 import Hilbert16.Flows.AnalyticImplicit
@@ -86,12 +82,6 @@ def intervalIntegralOperator (a b : ℝ) (hab : a ≤ b) :
         exact mul_le_mul_of_nonneg_left (sub_le_sub_right t.2.2 a) (norm_nonneg f)
 
 omit [CompleteSpace E] in
-theorem norm_intervalIntegralOperator_le (a b : ℝ) (hab : a ≤ b) :
-    ‖intervalIntegralOperator (E := E) a b hab‖ ≤ b - a := by
-  rw [intervalIntegralOperator]
-  exact LinearMap.mkContinuous_norm_le _ (sub_nonneg.mpr hab) _
-
-omit [CompleteSpace E] in
 @[simp]
 theorem intervalIntegralOperator_apply (a b : ℝ) (hab : a ≤ b)
     (f : C(Set.Icc a b, E)) (t : Set.Icc a b) :
@@ -105,12 +95,6 @@ theorem intervalIntegralOperator_apply (a b : ℝ) (hab : a ≤ b)
 def unitIntervalIntegral :
     C(Set.Icc (0 : ℝ) 1, E) →L[ℝ] C(Set.Icc (0 : ℝ) 1, E) :=
   intervalIntegralOperator 0 1 zero_le_one
-
-omit [CompleteSpace E] in
-theorem norm_unitIntervalIntegral_le_one :
-    ‖unitIntervalIntegral (E := E)‖ ≤ 1 := by
-  simpa only [unitIntervalIntegral, sub_zero] using
-    norm_intervalIntegralOperator_le (E := E) 0 1 zero_le_one
 
 omit [CompleteSpace E] in
 @[simp]
@@ -243,40 +227,6 @@ theorem hasDerivWithinAt_unitIntervalIntegral_extension
     congr 1
   exact ((hprimitive.congr_deriv hval).const_smul h).hasDerivWithinAt
     |>.congr_of_eventuallyEq hevent (hevent.eq_of_nhdsWithin (show s ∈ Set.Ici s by simp))
-
-/-- The Volterra integral extension has the expected left derivative at the terminal endpoint. -/
-theorem hasDerivWithinAt_unitIntervalIntegral_extension_end
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    (f u : UnitIntervalPath E) (h : ℝ)
-    (hu : u = h • unitIntervalIntegral f) :
-    HasDerivWithinAt (fun t => u (Set.projIcc 0 1 zero_le_one t))
-      (h • f ⟨1, ⟨by norm_num, le_rfl⟩⟩) (Set.Iic 1) 1 := by
-  haveI : Fact ((0 : ℝ) ≤ 1) := ⟨zero_le_one⟩
-  let F := intervalExtension 0 1 f
-  let I : ℝ → E := fun t => ∫ r in (0 : ℝ)..t, F r
-  have hprimitive : HasDerivAt I (F 1) 1 :=
-    intervalIntegral.integral_hasDerivAt_right (F.continuous.intervalIntegrable _ _)
-      F.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter F.continuous.continuousAt
-  have hval : F 1 = f ⟨1, ⟨by norm_num, le_rfl⟩⟩ := by
-    change intervalExtension 0 1 f 1 = f ⟨1, _⟩
-    rw [intervalExtension_apply]
-    rw [Set.projIcc_of_mem (a := (0 : ℝ)) (b := 1) (h := zero_le_one)
-      (show (1 : ℝ) ∈ Set.Icc 0 1 from ⟨by norm_num, le_rfl⟩)]
-  have hleft : ∀ᶠ t in 𝓝[Set.Iic (1 : ℝ)] 1, t ∈ Set.Ioi (0 : ℝ) := by
-    have hpos : ∀ᶠ t in 𝓝 (1 : ℝ), t ∈ Set.Ioi (0 : ℝ) :=
-      (show IsOpen (Set.Ioi (0 : ℝ)) from isOpen_Ioi).mem_nhds (by norm_num)
-    exact hpos.filter_mono nhdsWithin_le_nhds
-  have hevent : (fun t => u (Set.projIcc 0 1 zero_le_one t)) =ᶠ[𝓝[Set.Iic 1] 1]
-      (fun t => h • I t) := by
-    filter_upwards [hleft, self_mem_nhdsWithin] with t ht0 ht1
-    have htIcc : t ∈ Set.Icc (0 : ℝ) 1 := ⟨le_of_lt ht0, ht1⟩
-    have htproj : Set.projIcc 0 1 zero_le_one t = ⟨t, htIcc⟩ :=
-      Set.projIcc_of_mem (a := (0 : ℝ)) (b := 1) (h := zero_le_one) htIcc
-    rw [hu, htproj, ContinuousMap.smul_apply, unitIntervalIntegral_apply]
-    rfl
-  exact ((hprimitive.congr_deriv hval).const_smul h).hasDerivWithinAt
-    |>.congr_of_eventuallyEq hevent
-      (hevent.eq_of_nhdsWithin (show (1 : ℝ) ∈ Set.Iic 1 by simp))
 
 /-- The linear path of parameter, time, and state perturbations for a scaled ODE segment. -/
 def scaledPicardInputLinearMap :
@@ -543,26 +493,6 @@ theorem hasDerivWithinAt_scaledPicardSegment_start
   exact hstate.congr_deriv (congrArg (fun x => a.2 • x)
     (hactual ⟨0, ⟨le_rfl, by norm_num⟩⟩))
 
-/-- The normalized Picard trajectory has the right derivative from its terminal endpoint. -/
-theorem hasDerivWithinAt_scaledPicardSegment_end
-    {f : P × ℝ × X → X} {q₀ : P × ℝ × X}
-    (N : UnitIntervalPath (P × ℝ × X) → UnitIntervalPath X)
-    (g : ((P × X) × ℝ) → UnitIntervalPath X) (a : (P × X) × ℝ)
-    (hroot : scaledPicardResidual N (a, g a) = 0)
-    (hactual : ∀ s, N (scaledPicardInput (a, g a)) s =
-      f (q₀ + scaledPicardInput (a, g a) s)) :
-    HasDerivWithinAt
-      (fun t => (q₀.2.2 + a.1.2) + g a (Set.projIcc 0 1 zero_le_one t))
-      (a.2 • f (q₀ + scaledPicardInput (a, g a)
-        ⟨1, ⟨by norm_num, le_rfl⟩⟩)) (Set.Iic 1) 1 := by
-  have hpath : g a = a.2 • unitIntervalIntegral (N (scaledPicardInput (a, g a))) :=
-    sub_eq_zero.mp (by simpa [scaledPicardResidual] using hroot)
-  have hderiv := hasDerivWithinAt_unitIntervalIntegral_extension_end
-    (N (scaledPicardInput (a, g a))) (g a) a.2 hpath
-  have hstate := hderiv.const_add (q₀.2.2 + a.1.2)
-  exact hstate.congr_deriv (congrArg (fun x => a.2 • x)
-    (hactual ⟨1, ⟨by norm_num, le_rfl⟩⟩))
-
 /-- Reparameterizing a normalized Picard segment by a positive duration gives an ODE solution in
 actual time, including its initial right derivative. -/
 theorem hasDerivWithinAt_reparameterize_scaledPicardSegment
@@ -712,31 +642,6 @@ theorem exists_analytic_actualTime_picard_segment
     rw [Set.projIcc_of_mem (a := (0 : ℝ)) (b := 1) (h := zero_le_one)
       (show (1 : ℝ) ∈ Set.Icc 0 1 from ⟨by norm_num, le_rfl⟩)]
 
-/-- Two solutions of a joint parameter-time vector field with the same fixed parameter agree on a
-closed time interval when both paths remain in a Lipschitz neighborhood. -/
-theorem eqOn_of_jointField_solution
-    {f : P × ℝ × X → X} {S : Set (P × ℝ × X)} {K : NNReal}
-    {p : P} {t₀ T : ℝ} {γ δ : ℝ → X}
-    (hLip : LipschitzOnWith K f S)
-    (hγcontinuous : ContinuousOn γ (Set.Icc 0 T))
-    (hγderiv : ∀ t ∈ Set.Ico 0 T,
-      HasDerivWithinAt γ (f (p, t₀ + t, γ t)) (Set.Ici t) t)
-    (hγmem : ∀ t ∈ Set.Ico 0 T, (p, t₀ + t, γ t) ∈ S)
-    (hδcontinuous : ContinuousOn δ (Set.Icc 0 T))
-    (hδderiv : ∀ t ∈ Set.Ico 0 T,
-      HasDerivWithinAt δ (f (p, t₀ + t, δ t)) (Set.Ici t) t)
-    (hδmem : ∀ t ∈ Set.Ico 0 T, (p, t₀ + t, δ t) ∈ S)
-    (hstart : γ 0 = δ 0) : Set.EqOn γ δ (Set.Icc 0 T) := by
-  let Sx : ℝ → Set X := fun t => {x | (p, t₀ + t, x) ∈ S}
-  have hv : ∀ t ∈ Set.Ico 0 T,
-      LipschitzOnWith K (fun x => f (p, t₀ + t, x)) (Sx t) := by
-    intro t ht
-    intro x hx y hy
-    simpa [Sx, Prod.edist_eq] using hLip hx hy
-  exact ODE_solution_unique_of_mem_Icc_right
-    (v := fun t x => f (p, t₀ + t, x)) (s := Sx) (K := K)
-    hv hγcontinuous hγderiv hγmem hδcontinuous hδderiv hδmem hstart
-
 /-- A real-analytic map is Lipschitz on some open ball around each point. -/
 theorem exists_lipschitzOnWith_ball_of_analyticAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -748,137 +653,11 @@ theorem exists_lipschitzOnWith_ball_of_analyticAt
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hs
   exact ⟨r, hr, K, hLip.mono hball⟩
 
-/-- The endpoint of the local Picard path depends analytically on parameters, initial state, and
-duration. -/
-theorem analyticAt_scaledPicardEndpoint
-    {q₀ : P × ℝ × X} {g : ((P × X) × ℝ) → UnitIntervalPath X}
-    (hg : AnalyticAt ℝ g 0) :
-    AnalyticAt ℝ (scaledPicardEndpoint q₀ g) 0 := by
-  let s₁ : Set.Icc (0 : ℝ) 1 := ⟨1, by norm_num⟩
-  have hfst : AnalyticAt ℝ (fun a : (P × X) × ℝ => a.1) 0 := analyticAt_fst
-  have hsnd : AnalyticAt ℝ (fun a : P × X => a.2) 0 := analyticAt_snd
-  have hdx : AnalyticAt ℝ (fun a : (P × X) × ℝ => a.1.2) 0 :=
-    hsnd.comp_of_eq hfst rfl
-  have hevalCLM : AnalyticAt ℝ
-      (ContinuousMap.evalCLM ℝ s₁ : UnitIntervalPath X →L[ℝ] X) (g 0) :=
-    (ContinuousMap.evalCLM ℝ s₁ : UnitIntervalPath X →L[ℝ] X).analyticAt (g 0)
-  have heval : AnalyticAt ℝ (fun a : (P × X) × ℝ => g a s₁) 0 := by
-    exact hevalCLM.comp_of_eq hg rfl
-  change AnalyticAt ℝ
-    (fun a : (P × X) × ℝ => q₀.2.2 + a.1.2 + g a s₁) 0
-  exact ((analyticAt_const (v := q₀.2.2) (x := (0 : (P × X) × ℝ))).add hdx).add heval
-
 /-- At zero parameter, state, and duration increment, the endpoint is the initial state. -/
 theorem scaledPicardEndpoint_at_zero
     {q₀ : P × ℝ × X} {g : ((P × X) × ℝ) → UnitIntervalPath X}
     (hgzero : g 0 = 0) :
     scaledPicardEndpoint q₀ g 0 = q₀.2.2 := by
   simp [scaledPicardEndpoint, hgzero]
-
-/-- The duration slice of the analytic endpoint map has the vector field as its derivative at
-zero duration. -/
-theorem exists_analytic_picard_endpoint_derivative
-    {f : P × ℝ × X → X} {q₀ : P × ℝ × X} (hf : AnalyticAt ℝ f q₀) :
-    ∃ (N : UnitIntervalPath (P × ℝ × X) → UnitIntervalPath X)
-      (g : ((P × X) × ℝ) → UnitIntervalPath X),
-      AnalyticAt ℝ g 0 ∧ g 0 = 0 ∧
-      AnalyticAt ℝ (scaledPicardEndpoint q₀ g) 0 ∧
-      HasDerivAt (fun h => scaledPicardEndpoint q₀ g (Prod.mk (0 : P × X) h))
-        (f q₀) 0 := by
-  obtain ⟨N, g, hN, hNmap, hg, hgzero, hroot⟩ := exists_analytic_picard_path hf
-  have heEndpoint := analyticAt_scaledPicardEndpoint (q₀ := q₀) hg
-  let β : ℝ → (P × X) × ℝ := fun h => Prod.mk (0 : P × X) h
-  have hβ : ContinuousAt β 0 :=
-    continuousAt_const.prodMk continuousAt_id
-  have hβzero : β 0 = 0 := by
-    ext <;> simp [β]
-  have hβt : Tendsto β (𝓝 0) (𝓝 0) := by
-    have ht := hβ.tendsto
-    change Tendsto β (𝓝 0) (𝓝 (β 0)) at ht
-    rw [hβzero] at ht
-    exact ht
-  have hrootβ : ∀ᶠ h in 𝓝 0,
-      scaledPicardResidual N (β h, g (β h)) = 0 :=
-    hβt.eventually hroot
-  let η : ℝ → UnitIntervalPath (P × ℝ × X) := fun h =>
-    scaledPicardInput (Prod.mk (β h) (g (β h)))
-  let z₀ : (((P × X) × ℝ) × UnitIntervalPath X) :=
-    Prod.mk (0 : (P × X) × ℝ) (g 0)
-  have hpair : ContinuousAt (fun h : ℝ =>
-      Prod.mk (β h) (g (β h))) 0 := by
-    have hgβ : ContinuousAt (fun h : ℝ => g (β h)) 0 :=
-      ContinuousAt.comp_of_eq hg.continuousAt hβ hβzero
-    exact hβ.prodMk hgβ
-  have hinput : ContinuousAt scaledPicardInput z₀ :=
-    scaledPicardInput.continuous.continuousAt
-  have hηc : ContinuousAt η 0 := by
-    change ContinuousAt (fun h : ℝ => scaledPicardInput
-      (Prod.mk (β h) (g (β h)))) 0
-    exact ContinuousAt.comp_of_eq hinput hpair (by simp [z₀, hβzero, hgzero])
-  have hη0 : η 0 = 0 := by
-    change scaledPicardInput (Prod.mk (β 0) (g (β 0))) = 0
-    rw [hβzero, hgzero]
-    exact map_zero _
-  have hηt : Tendsto η (𝓝 0) (𝓝 0) := by
-    have h := hηc.tendsto
-    change Tendsto η (𝓝 0) (𝓝 (η 0)) at h
-    rw [hη0] at h
-    exact h
-  have hNmap0 : ∀ s, N 0 s = f q₀ := by
-    have h := hNmap.self_of_nhds
-    simpa using h
-  have hNzero : N 0 = ContinuousMap.const (Set.Icc (0 : ℝ) 1) (f q₀) := by
-    ext s
-    exact hNmap0 s
-  let s₁ : Set.Icc (0 : ℝ) 1 := ⟨1, by norm_num⟩
-  let L : UnitIntervalPath X →L[ℝ] X :=
-    (ContinuousMap.evalCLM ℝ s₁).comp (unitIntervalIntegral (E := X))
-  have hLzero : L (N 0) = f q₀ := by
-    rw [hNzero]
-    simp [L, s₁, unitIntervalIntegral_apply]
-  have hL : Tendsto (fun h : ℝ => L (N (η h))) (𝓝 0) (𝓝 (f q₀)) := by
-    have hNη : Tendsto (fun h : ℝ => N (η h)) (𝓝 0) (𝓝 (N 0)) :=
-      hN.continuousAt.tendsto.comp hηt
-    have hLη : Tendsto (fun h : ℝ => L (N (η h))) (𝓝 0) (𝓝 (L (N 0))) :=
-      L.continuous.continuousAt.tendsto.comp hNη
-    simpa [hLzero] using hLη
-  let E : ℝ → X := fun h => scaledPicardEndpoint q₀ g (Prod.mk (0 : P × X) h)
-  have hEzero : E 0 = q₀.2.2 := by
-    change scaledPicardEndpoint q₀ g 0 = q₀.2.2
-    exact scaledPicardEndpoint_at_zero hgzero
-  have hdelta : ∀ᶠ h in 𝓝 0,
-      E h - E 0 = h • L (N (η h)) := by
-    filter_upwards [hrootβ] with h hh
-    have hpath : g (β h) =
-        h • unitIntervalIntegral (N (η h)) := by
-      have hsub : g (β h) -
-          h • unitIntervalIntegral (N (η h)) = 0 := by
-        simpa [scaledPicardResidual, η, β] using hh
-      exact sub_eq_zero.mp hsub
-    have hE : E h = q₀.2.2 + g (β h) s₁ := by
-      simp [E, β, scaledPicardEndpoint, s₁]
-    rw [hE, hEzero, hpath]
-    simp [L, ContinuousMap.smul_apply]
-  have hslope : Tendsto (fun h : ℝ => h⁻¹ • (E h - E 0))
-      (𝓝[≠] 0) (𝓝 (f q₀)) := by
-    have hdelta' : ∀ᶠ h in 𝓝[≠] (0 : ℝ), E h - E 0 = h • L (N (η h)) :=
-      hdelta.filter_mono (nhdsWithin_le_nhds (s := {0}ᶜ))
-    have hquot : ∀ᶠ h in 𝓝[≠] (0 : ℝ),
-        h⁻¹ • (E h - E 0) = L (N (η h)) := by
-      filter_upwards [hdelta', self_mem_nhdsWithin] with h hh hne
-      have hne' : h ≠ 0 := by simpa using hne
-      rw [hh]
-      rw [smul_smul, inv_mul_cancel₀ hne', one_smul]
-    have hquot' : ∀ᶠ h in 𝓝[≠] (0 : ℝ),
-        L (N (η h)) = h⁻¹ • (E h - E 0) := by
-      filter_upwards [hquot] with h hh
-      exact hh.symm
-    exact Tendsto.congr' hquot'
-      (hL.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ)))
-  refine ⟨N, g, hg, hgzero, heEndpoint, ?_⟩
-  have hslope' : Tendsto (fun h : ℝ => h⁻¹ • (E (0 + h) - E 0))
-      (𝓝[≠] 0) (𝓝 (f q₀)) := by
-    simpa only [zero_add] using hslope
-  exact (hasDerivAt_iff_tendsto_slope_zero).2 hslope'
 
 end Hilbert16.Flows

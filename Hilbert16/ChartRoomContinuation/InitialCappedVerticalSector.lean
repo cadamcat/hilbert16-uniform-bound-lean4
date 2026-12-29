@@ -1,14 +1,7 @@
 import Hilbert16.ChartRoomContinuation.InitialCappedSectorRate
-import Hilbert16.FlagPaths.CxCapAux
 import Hilbert16.FlagPaths.CxCapped
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealFree
 /-! # Scale and sector of the entire cap on a vertical slice -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -102,7 +95,5 @@ theorem initialCap_vertical_sector_exists {J W : ℝ} (cap : 0 ≤ J) (p : ℕ) 
     apply re_ge_of_im _ (div_pos hx hτ)
     simpa only [Complex.sub_im, Complex.add_im, Complex.ofReal_im, Complex.mul_im,
       Complex.I_re, Complex.I_im, Complex.ofReal_re, zero_mul, one_mul, zero_add] using phase
-
-#print axioms initialCap_vertical_sector_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

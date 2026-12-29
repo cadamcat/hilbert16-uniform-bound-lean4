@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
 import Hilbert16.CleanRoom.Calculus.NumberCutoffGtLargePoint
-import Hilbert16.CleanRoom.Calculus.NumberGapWindows
-import Hilbert16.Separation.BackwardWindows
-import Hilbert16.Separation.BoundedJoinRatios
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffGtEngine
 import Hilbert16.Separation.CutoffGtLarge
-import Hilbert16.Separation.CutoffGtRegimes
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.LargeSlopeBackshift
-import Hilbert16.Separation.LargeSlopeLeading
-import Hilbert16.Separation.OuterLeadingRatios
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.SourceEscape
-import Hilbert16.Separation.SourceGaps
-import Hilbert16.Separation.SourceWindows
+import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
+import Hilbert16.CleanRoom.Calculus.NumberGapWindows
 /-! # The large-slope cutoff ratio beyond the outer index with a relative gap speed which is a number
 
 The ratio of a cutoff source whose leading child lies beyond the outer index to a central target of large slope
@@ -35,8 +12,6 @@ the next rate past a level `L₀`, both losses read `Ns` in place of `C`
 (`leading_scale_mul_ge_gap_of_levels`, `large_regime_cutoff_cost_of_levels`,
 `exists_large_slope_ratio_cutoff_gt_of_window_of_speed`); the threshold lifts the target past the level.
 Source: `02-flags.tex:380–497`; `03-separation.tex:544–548, 640–760`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -944,9 +919,5 @@ theorem exists_large_slope_ratio_cutoff_gt_of_window_of_speed (G : CoupledFamily
       hpositive hchildbefore hρ hcompc hD20 Ns L₀ hNs (hspeed i) hLf2 hLg2 hκ2eq hSrS hSmax1 hCpeq hαeq hβeq hαpos hcα hacoefpos
       hK5eq hTw hTls hK3' hacommon hposa hzcommon hmz hxa hx hxz hxbig hbar hcosp hcost hJ1 hfσ0
       hlevD hlogD2 ht0 htTw htTls hg0' hg0 hregime
-
-#print axioms leading_scale_mul_ge_gap_of_levels
-#print axioms large_regime_cutoff_cost_of_levels
-#print axioms exists_large_slope_ratio_cutoff_gt_of_window_of_speed
 
 end Hilbert16.CleanRoom

@@ -1,4 +1,3 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.PrefixValues
 /-! # A uniform margin between inner clock rooms -/
 

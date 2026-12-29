@@ -1,23 +1,7 @@
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.BoxKernels.StableRoom.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionCoordinates
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionFastOperation
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionInitialSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionLimits
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionStableField
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedConcreteSourceReduction.ConcreteAdditiveAResidual
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualSpec
-import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
-import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
-import Hilbert16.TerminalModels.ComplexActionField
-import Hilbert16.TerminalModels.StableCoordinates
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAActionInitialSource
 /-! # One fixed original fast cut admitted to the same residual source -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.TerminalModels
@@ -104,44 +88,5 @@ theorem additiveA_action_forward_initial_source
       stableResidualParameter (slowActionParameter p.2.2.2 p.2.1 p.1 (ratio - 1)) 0‖ < Q.room.slack
   simpa only [additiveAActionResidualArguments, ContinuousLinearEquiv.apply_symm_apply] using
     And.intro hclock (And.intro (hn.2.2.trans (half_lt_self Q.room.amp_pos)) hparam)
-
-theorem additiveA_action_concrete_initial_source
-    (working : (PrimitiveCertificate.additiveA S C).WorkingRoom)
-    (sequence : ℕ → Space a) (admitted : ∀ n, sequence n ∈ K.domain)
-    (large : Tendsto (fun n => (C.layout (sequence n)).1) atTop atTop)
-    (ratio : ℝ) (hratio : Tendsto
-      (fun n => (C.layout (sequence n)).2.1 / (C.layout (sequence n)).1) atTop (𝓝 ratio)) :
-    ∃ (σ : ℕ → ℕ), StrictMono σ ∧
-      ∃ p : ℝ × Space S.slow.count × ℝ × Space S.ordinaryDimension,
-        p ∈ additiveAActionNonclockBox C ∧
-        Tendsto (fun n => (C.layout (sequence (σ n))).2.2) atTop (𝓝 p) ∧
-        ∃ b : AdditiveAActionStableField S (slowActionParameter p.2.2.2 p.2.1 p.1 (ratio - 1)),
-          ∃ B : StableResidualField b.spec (slowActionParameter p.2.2.2 p.2.1 p.1 (ratio - 1)),
-            ∃ Q : StableResidualSource B,
-              PrimitiveLibraryConcretePlanSources Q.library ∧
-              ∃ A : ℝ, 0 < A ∧
-              ∃ op : BoundedAnalyticOperation ((S.ordinaryDimension + S.slow.count + 2) + 1 + 1),
-                op.center = (stableLayout (S.ordinaryDimension + S.slow.count + 2)).symm
-                  (0, p.2.2.1, slowActionParameter p.2.2.2 p.2.1 p.1 (ratio - 1)) ∧
-                op.value op.center = p.2.2.1 * Real.exp (-A) ∧
-                (∀ x ∈ K.domain, A ≤ additiveAActionLength C x →
-                  additiveAActionFastArguments C x ∈ Metric.ball op.center op.radius →
-                  op.value (additiveAActionFastArguments C x) =
-                    additiveAActionState C x (A / additiveAActionLength C x)) ∧
-                Tendsto (fun n => additiveAActionFastArguments C (sequence (σ n))) atTop (𝓝 op.center) ∧
-                Tendsto (fun n => additiveAActionLength C (sequence (σ n)) - A) atTop atTop ∧
-                Tendsto (fun n => stableResidualParameter
-                  (additiveAActionSlowParameters C (sequence (σ n)))
-                  (A / additiveAActionLength C (sequence (σ n)))) atTop
-                  (𝓝 (stableResidualParameter (slowActionParameter p.2.2.2 p.2.1 p.1 (ratio - 1)) 0)) ∧
-                Tendsto (fun n => additiveAActionState C (sequence (σ n))
-                  (A / additiveAActionLength C (sequence (σ n)))) atTop (𝓝 (p.2.2.1 * Real.exp (-A))) ∧
-                |p.2.2.1 * Real.exp (-A)| < Q.room.amp ∧
-                ∀ᶠ n in atTop, A < additiveAActionLength C (sequence (σ n)) ∧
-                  additiveAActionFastArguments C (sequence (σ n)) ∈ Metric.ball op.center op.radius ∧
-                  additiveAActionResidualArguments C A (sequence (σ n)) ∈ Q.room.kernel.domain := by
-  obtain ⟨σ, hσ, p, hp, htuple, b, B, Q, hQ, hrest⟩ :=
-    additiveA_action_forward_initial_source C working sequence admitted large ratio hratio
-  exact ⟨σ, hσ, p, hp, htuple, b, B, Q, hQ.concretePlans, hrest⟩
 
 end Hilbert16.RawPackets

@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.History
 import Hilbert16.CleanRoom.RegimeNear
-import Hilbert16.CleanRoom.Store
 /-! # Regimes of points approaching the tracked anchors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -52,8 +45,5 @@ theorem Tracks.select_regime {C : PacketCore Tag F n b} {B : PacketRegimeWitness
     (fun i => (tail _ (ge i)).1) (track.2.1.comp ht.tendsto_atTop)
     (E := 1) (fun i j => ((tail _ (ge i)).2.2 j).le)
   exact ⟨t ∘ u, ht.comp hu, reg, fun i => (tail _ (ge (u i))).2.1⟩
-
-#print axioms Tracks.of_sub
-#print axioms Tracks.select_regime
 
 end Hilbert16.CleanRoom

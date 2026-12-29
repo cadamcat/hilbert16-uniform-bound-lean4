@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Restriction to a smaller side power
 
 The same chart serves with its original determinations at a smaller upper side power. Estimates
@@ -20,7 +8,6 @@ and mark readings of the original chart serve every family of the restricted cha
 
 Source: `03-separation.tex:43–54,91–112`; `04-calculus.tex:34–77,128–134,223–241`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -58,24 +45,9 @@ theorem ServedChart.floorPower_lt (V : ServedChart C) : V.floorPower < V.power :
 def ServedChart.atFloor (V : ServedChart C) : ServedChart C :=
   V.atPower V.floorPower V.two_lt_floorPower V.floorPower_lt.le
 
-/-- The side powers of an input read by the restricted chart lie at or below every
-successor whose side power stays above the midpoint of the original chart. -/
-theorem ServedChart.sidePower_le_of_atFloor (V : ServedChart C) {W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} (h : V.atFloor.carrier.Carries A) {r : ℝ} (hr : V.floorPower ≤ r)
-    (i : ι) : (A.test i).geometry.sidePower ≤ r :=
-  (h.side_power i).trans hr
-
 namespace JointGrowth
 
 variable {V : ServedChart C} {p : ℝ} (low : 2 < p) (high : p ≤ V.power)
-
-/-- At the same order bound use the same neighbourhood, depth, ceiling and jets. -/
-theorem RoomServices.atPower {near : ℕ → Set (ComplexSpace n)} (h : RoomServices V near) :
-    RoomServices (V.atPower p low high) near := by
-  obtain ⟨depth, ceiling, positive, rooms⟩ := h.rooms
-  refine ⟨h.neighbourhood, h.slow, depth, ceiling, positive, fun T => ?_⟩
-  obtain ⟨jets, serve⟩ := rooms T
-  exact ⟨jets, fun r small le => serve r small (le.trans high)⟩
 
 /-- The same answers and good sets serve the restricted families. -/
 def ListAnswers.atPower {L : Fin v → FrameAtom C} {G : Fin v → PacketRequest m n k b → ℝ}
@@ -91,8 +63,5 @@ theorem ReadsAtMarks.atPower {K : PacketCore Tag F n b} (h : ReadsAtMarks V.carr
   fun A angular carried => h A angular (V.carries_of_atPower low high carried)
 
 end JointGrowth
-
-#print axioms ServedChart.atPower
-#print axioms JointGrowth.ListAnswers.atPower
 
 end Hilbert16.CleanRoom

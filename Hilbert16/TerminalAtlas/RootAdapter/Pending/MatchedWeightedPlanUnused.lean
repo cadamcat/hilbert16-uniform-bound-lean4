@@ -1,37 +1,11 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.RawCoefficientFamily
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.CleanRoom.RetestRooms
-import Hilbert16.CleanRoom.RootBasis
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.FastPresentation
-import Hilbert16.MixedLayers.Weighted.FastSlotDefs
 import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.MixedLayers.Weighted.SmallPresentation
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedMixedGeometryNodes
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedMixedUnusedRows
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedMixedFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedRawFamily
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedPlanUnused
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedRetestSupport
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedUnusedSlotExponents
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedMixedFamily
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.MatchedMixedGeometryNodes
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.WeightedRetestSupport
 /-! # Unused transitions of a retested weighted primitive
 
 Matched clock geometry retains the three cuts of the actual weighted
@@ -40,7 +14,6 @@ row support. The terminal comparison supplies the remaining formal
 support condition.
 Source: `04-calculus.tex:1107–1137`, `08-mixed.tex:1138–1225,1381–1423`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.MixedLayers
@@ -137,8 +110,5 @@ theorem MixedWeightedChart.unusedFamily_on_retest (X : MixedWeightedChart word A
     exact mem_range_self _
   · rw [same, retirement]
     exact mem_range_self _
-
-#print axioms MixedWeightedChart.unused_on_retested_plan
-#print axioms MixedWeightedChart.unusedFamily_on_retest
 
 end Hilbert16.MixedLayers

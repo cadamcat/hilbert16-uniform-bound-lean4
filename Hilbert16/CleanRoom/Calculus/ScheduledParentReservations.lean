@@ -1,14 +1,8 @@
 import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.OldEstimates
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.RawReadings
 import Hilbert16.CleanRoom.Calculus.ScheduledRawAnnouncements
 import Hilbert16.CleanRoom.Calculus.SolvedAnswers
-import Hilbert16.CleanRoom.Calculus.SolvedBandPaid
-import Hilbert16.Retest.PrefixSupport
 /-! # Reserving the factors of a listed parent on its own band
 
 A listed label announces the projected raw factors of its descendants
@@ -17,7 +11,6 @@ This reservation adds no transitions, terminal labels, or room demands.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,141–158,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -92,10 +85,5 @@ theorem parentLabels_nonterminal {y : Bool × PacketLabel m} (h : y ∈ parentLa
     exact j.isLt
   · obtain ⟨_, _, _, j, rfl⟩ := mem_factorLabels_iff.mp eq
     exact j.isLt
-
-#print axioms ItemSet.In.of_parents
-#print axioms mem_parentUses_iff
-#print axioms mem_parentLabels_iff
-#print axioms parentLabels_nonterminal
 
 end Hilbert16.CleanRoom.Series

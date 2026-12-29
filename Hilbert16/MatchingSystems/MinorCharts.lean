@@ -1,11 +1,5 @@
 import Hilbert16.Blueprint.Matching.ExpressionRegularity
-import Hilbert16.Blueprint.Matching.WordData.WordMatchingSystem
 import Hilbert16.Blueprint.Matching.WordData.WordMinorChart
-import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.MatchingSystems.Minors
-import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.MatchingSystems.WordGeometry
 /-!
 # Maximal-minor charts of open systems
@@ -135,9 +129,6 @@ def originalCLM (a n extra : ℕ) : Space (a + n + extra) →L[ℝ] Space (a + n
   ContinuousLinearMap.pi fun j =>
     ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (a + n + extra) => ℝ) (Fin.castAdd extra j)
 
-theorem originalCLM_apply {a n m extra : ℕ} (S : OpenSystem a n m) (z : Space (a + n + extra)) :
-    originalCLM a n extra z = S.original extra z := rfl
-
 theorem originalCLM_single {a n extra : ℕ} (i : Fin (a + n)) :
     originalCLM a n extra (Pi.single (Fin.castAdd extra i) 1) = Pi.single i 1 := by
   funext j
@@ -153,9 +144,6 @@ theorem original_reindexZero {a n m : ℕ} (S : OpenSystem a n m) (z : Space (a 
     S.original 0 (reindexZero z) = z := by
   funext j
   rfl
-
-theorem continuous_reindexZero {a n : ℕ} : Continuous (reindexZero (a := a) (n := n)) :=
-  continuous_pi fun j => continuous_apply _
 
 theorem analyticAt_reindexZero {a n : ℕ} (z : Space (a + n)) :
     AnalyticAt ℝ (reindexZero (a := a) (n := n)) z := by
@@ -272,11 +260,6 @@ def chartSystem : OpenSystem a n m where
     have hge : c' ≤ minorDet S c b ^ 2 :=
       ge_of_tendsto hlim (Eventually.of_forall fun k => by simpa [Fin.snoc_last] using hk k)
     linarith
-
-theorem chartSystem_equation : (chartSystem S c).equation = S.equation := rfl
-
-theorem mem_chartSystem_domain (z : Space (a + n)) :
-    z ∈ (chartSystem S c).domain ↔ z ∈ S.domain ∧ 0 < minorDet S c z ^ 2 := Iff.rfl
 
 theorem chartSystem_rowRegular (hmn : m ≤ n) : (chartSystem S c).RowRegular := by
   refine ⟨hmn, fun p x hx => ?_⟩

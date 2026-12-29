@@ -1,16 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Calculus.ScheduledBandClock
-import Hilbert16.CleanRoom.Calculus.ScheduledFringeSlope
 import Hilbert16.CleanRoom.Calculus.ScheduledScaleDefect
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.RateDefects
+import Hilbert16.CleanRoom.Calculus.ScheduledFringeSlope
 /-! # The common slope estimate from the band source bounds
 
 The weighted defect of the scale bounds the path defect of its
@@ -19,7 +9,6 @@ to the whole family, including moving anchors.
 Source: `02-flags.tex:355–364,581–597`, `03-separation.tex:270–294`,
 `04-calculus.tex:101–127,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -67,7 +56,5 @@ theorem fringeSlopes (B : DifferentiatedPacketBounds A E) (rates : CommonFar A A
   have log := (le_mul_of_one_le_left (norm_nonneg _) big).trans small
   have cost := log.trans (mul_le_of_le_one_right pos.le (Real.exp_le_one_iff.mpr (neg_nonpos.mpr now.nonnegative)))
   exact cost.trans (by linarith)
-
-#print axioms fringeSlopes
 
 end Hilbert16.CleanRoom.Route

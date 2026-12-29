@@ -1,9 +1,6 @@
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealTower
 import Hilbert16.FlagPaths.TowerCompare
 /-! # Bounds for a boundary tower and its first derivative -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -74,7 +71,5 @@ theorem initialBoundary_level_bounds (C : ℝ) (cap : 0 ≤ C) (p n : ℕ) :
       _ ≤ K * (1 + L) ^ ⌈K⌉₊ :=
         mul_le_mul coeff (pow_le_pow_right₀ baseOne power) (by positivity) (by linarith)
       _ ≤ _ := bound
-
-#print axioms initialBoundary_level_bounds
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,39 +1,7 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.ImplicitFormal
 import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPairs
-import Hilbert16.CleanRoom.Calculus.ArrayRules
-import Hilbert16.CleanRoom.Calculus.FormalRules
-import Hilbert16.CleanRoom.Calculus.JetFiltration
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.RawAdmissible
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RawRules
 import Hilbert16.CleanRoom.Calculus.RawTerminal
-import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
 import Hilbert16.CleanRoom.Calculus.SolvedMarkGerms
-import Hilbert16.CleanRoom.ListedLawDefs.MarkReads
-import Hilbert16.CleanRoom.OwningArrays
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
 /-! # The re-expanded raw functions at two marks
 
 A re-expanded raw function is made from the raw functions of its sources by the coefficient rules, which act on each
@@ -46,7 +14,6 @@ a band the labels of an old scalar are read at two marks where the scalar is and
 derivative symbols in the unknowns of the earlier nodes are.
 Source: `04-calculus.tex:90–109,356–402,968–977,1018–1049,1086–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -83,9 +50,6 @@ def germPair (y : ComplexSpace (N + k)) (ρ ρ' : Reading At sign p) :
     (show f.1 ρ =ᶠ[𝓝 y] f.2 ρ' from hf).add (show g.1 ρ =ᶠ[𝓝 y] g.2 ρ' from hg)
   zero_mem' := EventuallyEq.rfl
   neg_mem' {f} hf := show (-f).1 ρ =ᶠ[𝓝 y] (-f).2 ρ' from (show f.1 ρ =ᶠ[𝓝 y] f.2 ρ' from hf).neg
-
-theorem mem_germPair {y : ComplexSpace (N + k)} {ρ ρ' : Reading At sign p} {f f' : Readings At sign p} :
-    (f, f') ∈ germPair y ρ ρ' ↔ f ρ =ᶠ[𝓝 y] f' ρ' := Iff.rfl
 
 /-- The arrays of raw functions of two readings whose raw functions have the same germs at a point are related. -/
 theorem rawArray_germ {y : ComplexSpace (N + k)} {ρ ρ' : Reading At sign p}
@@ -322,12 +286,5 @@ theorem scalarLabels_readAt {S : RealSquarePacketSystem P} {R : PacketRealImplic
       (fun α hα => scalar.raw α hα) equations owning α hα,
     fun l α hα => labelRaw_band (retainedSymbols S.context S.contextData) (C.backgroundAtlas l) true
       (fun _ => C.background_positive l) sign j (fun α hα => scalar.backgroundRaw l α hα) equations owning α hα⟩
-
-#print axioms wirt_germ
-#print axioms rawRules_germ
-#print axioms seriesValue_germ
-#print axioms seriesLift_sameGermAt
-#print axioms labelRaw_band
-#print axioms scalarLabels_readAt
 
 end Hilbert16.CleanRoom.Series

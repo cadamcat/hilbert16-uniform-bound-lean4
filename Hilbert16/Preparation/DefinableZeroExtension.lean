@@ -1,7 +1,5 @@
 import Hilbert16.Preparation.DefinableCoordinates
-import Hilbert16.Preparation.DefinableLogic
 import Hilbert16.Preparation.DefinablePolynomialPullback
-import Hilbert16.Preparation.Statements
 import Hilbert16.Preparation.ZeroExtensionStatement
 /-!
 # Definable extension by zero
@@ -53,7 +51,5 @@ theorem definable_zero_extension_proof : DefinableZeroExtension := by
     simp [g, hx]
 
 example : DefinableZeroExtension := definable_zero_extension_proof
-
-#print axioms definable_zero_extension_proof
 
 end Hilbert16.Preparation

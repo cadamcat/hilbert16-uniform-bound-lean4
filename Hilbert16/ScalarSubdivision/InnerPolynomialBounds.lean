@@ -1,6 +1,5 @@
-import Hilbert16.ScalarSubdivision.FiniteCoefficientPolynomials
-import Hilbert16.ScalarSubdivision.PolynomialJetDrop
 import Hilbert16.ScalarSubdivision.RationalJetContinuity
+import Hilbert16.ScalarSubdivision.PolynomialJetDrop
 /-! # Compact coefficient bounds for the inner polynomial -/
 
 noncomputable section
@@ -83,13 +82,5 @@ theorem inner_polynomial_jet_lower_bound (n : ℕ) (B κ H : ℝ) (hκ : 0 < κ)
     (fun x hx => innerMonicPolynomial_ne_top hκ hx.1)
     (Complex.continuous_ofReal.comp continuous_snd)
   exact ⟨c, hc, fun d hd t ht => hbound (d, t) ⟨hd, ht⟩⟩
-
-#print axioms innerMonicPolynomial_degree
-#print axioms innerMonicPolynomial_top
-#print axioms innerMonicPolynomial_lower_coeff
-#print axioms innerMonicPolynomial_coefficients_continuous
-#print axioms centeredCoefficientSet_isCompact
-#print axioms innerMonicPolynomial_ne_top
-#print axioms inner_polynomial_jet_lower_bound
 
 end Hilbert16.ScalarSubdivision

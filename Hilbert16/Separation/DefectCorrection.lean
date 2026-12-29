@@ -1,8 +1,6 @@
 import Hilbert16.Separation.Cauchy
 import Hilbert16.Separation.ComplexCorrectionPackage
-import Hilbert16.Separation.Continuity
 import Hilbert16.Separation.Decay
-import Hilbert16.Separation.Envelope
 import Hilbert16.Separation.RateDefects
 /-!
 Measurable zero extensions of continuously differentiable defects and their
@@ -99,8 +97,3 @@ theorem exists_zeroExtendedPathDefect_correction_bound :
         (Complex.I / 2)
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.continuousOn_pathDefect
-#print axioms Hilbert16.Separation.aestronglyMeasurable_zeroExtendedPathDefect
-#print axioms Hilbert16.Separation.norm_zeroExtendedPathDefect_le
-#print axioms Hilbert16.Separation.exists_zeroExtendedPathDefect_correction_bound

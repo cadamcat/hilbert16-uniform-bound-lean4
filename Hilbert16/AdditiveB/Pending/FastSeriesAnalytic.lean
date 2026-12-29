@@ -1,8 +1,5 @@
 import Hilbert16.AdditivePrimitives.Holomorphy
-import Hilbert16.AdditivePrimitives.PolydiscCauchy
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # Fixed-side fast series of analytic coefficients are analytic -/
 
 noncomputable section

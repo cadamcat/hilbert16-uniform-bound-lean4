@@ -1,7 +1,5 @@
 import Mathlib.Data.Finset.Sort
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Order.Fin.Basic
 import Hilbert16.Preparation.Statements
 import Hilbert16.SetCells.OMinimal.Definability
 /-!

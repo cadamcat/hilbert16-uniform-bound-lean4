@@ -1,14 +1,5 @@
 import Hilbert16.CleanRoom.Calculus.EntireCapColumn
 import Hilbert16.PackageProofs.PathEstimates.Construction.CapVerticalBounds
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxCapAux
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxFree
-import Hilbert16.PackageProofs.PathEstimates.Construction.CxGood
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.EntireCapDefs
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCalc
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealCap
-import Hilbert16.PackageProofs.PathEstimates.Construction.RealClasses
-import Hilbert16.PackageProofs.PathEstimates.Construction.VertCalc
 /-! # The vertical jets of a capped gap from its real jets
 
 At one column the two real jets of a capped gap bound the cost of the cap in either regime:
@@ -18,7 +9,6 @@ the bounds of its real jets, with constants which do not see the tuning.
 Source: `02-flags.tex:305–322,426–447,519–552`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -354,9 +344,5 @@ theorem capGap_vertical {Q : ℝ} (hQ : 1 ≤ Q) (p : ℕ) :
       _ ≤ (small + e) * g * plog (p + p * 8) g :=
         mul_le_mul (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left smallNonneg) gpos.le) wide
           (plog_nonneg g1 _) (by positivity)
-
-#print axioms smallCap_rate_cost
-#print axioms largeCap_rate
-#print axioms capGap_vertical
 
 end Hilbert16.CleanRoom

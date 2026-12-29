@@ -1,10 +1,7 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Elimination.MixedConvolution.NormalizedCircleIntegral
-import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MixedLayers.Pending.NormalizedCircle
+import Hilbert16.Blueprint.Elimination.MixedTrees.ExponentialConvolution
 /-!
 # Contour representation of the ordered exponential convolution
 -/

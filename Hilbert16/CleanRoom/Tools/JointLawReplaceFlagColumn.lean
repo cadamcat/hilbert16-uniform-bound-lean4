@@ -1,10 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
-import Hilbert16.Blueprint.Systems
 /-! # Replacing one real column of a flag sequence -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
@@ -63,9 +60,5 @@ theorem FlagSequence.replaceColumn_capOwner (A : FlagSequence F) (q : ℕ) (scal
     (positive : ∀ i, 0 < scale i) (i d : Fin m) (child : Fin k) :
     CapOwner (A.replaceColumn q scale positive) i d child ↔ CapOwner A i d child := by
   simp only [CapOwner, A.replaceColumn_sameHeight q scale positive]
-
-#print axioms FlagSequence.replaceColumn
-#print axioms FlagSequence.replaceColumn_sameHeight
-#print axioms FlagSequence.replaceColumn_capOwner
 
 end Hilbert16.Blueprint

@@ -1,8 +1,4 @@
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.UniformForwardData
 import Hilbert16.CleanRoom.RetestHistories
 import Hilbert16.CleanRoom.RetestRooms
@@ -14,7 +10,6 @@ germs are compared by `Terminal` on the whole signed array. Reads at an
 intermediate band and the choice of a cutoff belong to the refined packet
 alone. Source: `04-calculus.tex:1107–1144`, `05-elimination.tex:1038–1051`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -46,8 +41,5 @@ def MatchedRooms (node : Fin m ↪o Fin M) (B : PacketRegimeWitness K) : Prop :=
 theorem MatchedRooms.uniform {node : Fin m ↪o Fin M}
     {B : PacketRegimeWitness K} (h : MatchedRooms node B) : UniformDatumLaw K :=
   ⟨h.choose, h.choose_spec.1⟩
-
-#print axioms MatchedRooms.uniform
-#print axioms RetestSelection
 
 end Hilbert16.CleanRoom.Refinement

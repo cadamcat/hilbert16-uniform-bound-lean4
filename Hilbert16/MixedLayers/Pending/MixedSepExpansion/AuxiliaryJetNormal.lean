@@ -1,24 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryAnalytic
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryDerivative
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.AuxiliaryTerms
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ChargeTerms
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.JetCoefficientAnalytic
-import Hilbert16.MixedLayers.Pending.MixedSepExpansion.JetInvariants
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.NormalFamily
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
 /-! # Normal convergence of all auxiliary recipe jets from the seed family -/
 
 noncomputable section

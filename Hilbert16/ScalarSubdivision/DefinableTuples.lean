@@ -116,7 +116,4 @@ theorem globallySubanalytic_tuple_preimage {n m : ℕ} {B : Set (Space n)}
     have heq : v = fun j => f j p := funext (fun j => (hv j).2)
     exact ⟨hp, by simpa only [heq] using hT⟩
 
-#print axioms globallySubanalytic_exists_tuple
-#print axioms globallySubanalytic_tuple_preimage
-
 end Hilbert16.ScalarSubdivision

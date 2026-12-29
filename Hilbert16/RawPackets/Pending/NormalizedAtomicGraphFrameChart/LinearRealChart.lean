@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
 import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.FlagOperations
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LinearLogLift
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.LogarithmicGraph
 import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.TriangularRealization
 /-! # Real charts for saturated flags with ordinary linear backgrounds -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RawPackets

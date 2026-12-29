@@ -1,30 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.Restriction
+import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
 import Hilbert16.OneRateLayers.Pending.ChartBoundsOfRaw
 import Hilbert16.OneRateLayers.Pending.ChartCoveredStartRestriction
 import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
-import Hilbert16.OneRateLayers.Pending.ChartSeedWindow
-import Hilbert16.OneRateLayers.Pending.RefinesTrans
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.RawEvaluation
-import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.Restriction
 /-!
 # Planned responses of a raw jet from flag seeds, from a jet order
 

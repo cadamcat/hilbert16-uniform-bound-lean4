@@ -2,68 +2,11 @@ import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.ComplexTubes.ComplexTubeEquation
 import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagCalculus.PiecewiseTaylor.ResidualCurveJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagCalculus.TubeComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
-import Hilbert16.CleanRoom.Calculus.AngularOrderBound
-import Hilbert16.CleanRoom.Calculus.AngularReadLeads
-import Hilbert16.CleanRoom.Calculus.AngularRooms
 import Hilbert16.CleanRoom.Calculus.BranchPointReads
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.BranchTestJets
-import Hilbert16.CleanRoom.Calculus.BroadTaylorFit
-import Hilbert16.CleanRoom.Calculus.ChartBarrier
-import Hilbert16.CleanRoom.Calculus.ColumnJets
-import Hilbert16.CleanRoom.Calculus.ColumnResidual
-import Hilbert16.CleanRoom.Calculus.ComparisonGraph
-import Hilbert16.CleanRoom.Calculus.CoreFirstBand
-import Hilbert16.CleanRoom.Calculus.CoreSquare
-import Hilbert16.CleanRoom.Calculus.FarSequence
 import Hilbert16.CleanRoom.Calculus.FiberTube
-import Hilbert16.CleanRoom.Calculus.GapDemands
-import Hilbert16.CleanRoom.Calculus.LeftSlackFree
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.LimitingComplexJacobian
-import Hilbert16.CleanRoom.Calculus.OldTubeEquation
-import Hilbert16.CleanRoom.Calculus.OneRoomReads
-import Hilbert16.CleanRoom.Calculus.OrderCeilings
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RealPacketRoom
-import Hilbert16.CleanRoom.Calculus.RequestCeiling
-import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.CoreFirstBand
 import Hilbert16.CleanRoom.Calculus.TestColumns
-import Hilbert16.CleanRoom.Calculus.TrialBandReads
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.ExactZeroCharts.PacketRequestWitness
-import Hilbert16.ExponentialMonomial.SeriesTail
-import Hilbert16.FlagContours.Slice
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
-import Hilbert16.RequestRooms.AngularRooms
-import Hilbert16.Retest.FormalArray
 /-! # The comparison tubes around the branch of a square
 
 At every far target of a tuned family of the new chart the equations of the square form a tube chart at the
@@ -71,7 +14,6 @@ determination of the free path, on an open convex tube around a ball of the size
 Taylor polynomial of the branch of the working order solves them up to the same power of the height.
 Source: `02-flags.tex:581–634`; `03-separation.tex:91–147`; `04-calculus.tex:46–77,663–709,795–939`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -111,23 +53,6 @@ theorem wordRequest_gaps {d N : ℕ} {c : Space d} {β : ℝ} {held : Finset (Fi
   refine ⟨⟨sign, j, 0, 1⟩, List.mem_flatMap.mpr ⟨j, Finset.mem_toList.mpr hj, ?_⟩, rfl, rfl, rfl, one_pos⟩
   cases sign <;> simp
 
-/-- The word requests through one order with the same retained joins agree before the ceiling: they differ at most in
-the angles and the backstep. -/
-theorem wordRequest_sameBeforeCeiling {d N : ℕ} {c : Space d} (β β' : ℝ) (held : Finset (Fin m))
-    {ceiling ceiling' : Fin m → ℝ} (ceiling0 : ∀ j, 0 < ceiling j) (ceiling0' : ∀ j, 0 < ceiling' j) :
-    (wordRequest m k c N β held ceiling0).SameBeforeCeiling (wordRequest m k c N β' held ceiling0') :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-/-- One bound of the orders and of the lengths of the words of the word requests through one order. -/
-def branchWordOrderBound (m k : ℕ) {d : ℕ} (c : Space d) (N : ℕ) : ℕ :=
-  max N (max (ExactZeroCharts.packet_request_nonempty m d k c).some.jetOrder
-    (ExactZeroCharts.packet_request_nonempty m d k c).some.taylorOrder)
-
-theorem wordRequest_ordersBelow {d N : ℕ} {c : Space d} {β : ℝ} {held : Finset (Fin m)} {ceiling : Fin m → ℝ}
-    (ceiling0 : ∀ j, 0 < ceiling j) : (wordRequest m k c N β held ceiling0).OrdersBelow (branchWordOrderBound m k c N) :=
-  ⟨(le_max_left _ _).trans (le_max_right _ _), (le_max_right _ _).trans (le_max_right _ _),
-    fun _ hw => (Hilbert16.OrdinaryPacketPackages.mem_wordsUpTo.mp hw).trans (le_max_left _ _)⟩
-
 /-- The comparison tube at one target: the jets of the branch along the test, the tube chart at one determination
 around the Taylor centre, and the residual at the working centre.
 Source: `04-calculus.tex:825–912`. -/
@@ -140,42 +65,6 @@ structure BranchTube (P : OrdinaryImplicitProblem Tag F n q b u) (branch : Space
     E.linearization = (limitingComplexJacobian (squareRealLinearization P)).restrictScalars ℝ ∧
     (∀ x, ‖x - branchTaylor branch T (J + 2) z‖ ≤ e * |z.im| ^ (J + 3) → (T.input z, x) ∈ E.tube) ∧
     ‖E.equation (T.input z, branchTaylor branch T (N - 1) z)‖ < slope * |z.im| ^ N
-
-/-- Requests for every independent word through growing orders, with given retained joins, keep the labels.
-Source: `03-separation.tex:91–98`; `04-calculus.tex:46–52,223–231`. -/
-theorem wordRequest_keeps {d : ℕ} {c : Space d} {N N' : ℕ} (le : N ≤ N') {β β' : ℝ} {held : Finset (Fin m)}
-    {ceiling ceiling' : Fin m → ℝ} (ceiling0 : ∀ j, 0 < ceiling j) (ceiling0' : ∀ j, 0 < ceiling' j) :
-    KeepsLabels (wordRequest m k c N β held ceiling0) (wordRequest m k c N' β' held ceiling0') :=
-  ⟨rfl, rfl, rfl, fun _ h => mem_wordRequest ((Hilbert16.OrdinaryPacketPackages.mem_wordsUpTo.mp h).trans le), rfl, rfl,
-    le_rfl, le_rfl, rfl, rfl, rfl, rfl, rfl⟩
-
-/-- The comparison tubes of the equations of a square around the branch at all far targets of a tuned family over
-real points of `V`, after the side weight, the join ceilings, the orders and the backstep of the family.
-Source: `02-flags.tex:581–634`; `03-separation.tex:91–147`; `04-calculus.tex:46–77,663–709,795–939`. -/
-def BranchTubesIn {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) (mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag) (power : ℝ) (J N d : ℕ)
-    (ρ₀ weight₀ power₀ outer β : ℝ) (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ) (lead : ℝ) : Prop :=
-      ∀ {R : PacketRequest m n k b} {ι : Type} (A : ControlledPacketTests F b R ι),
-        side ≤ R.minimumSideWeight → (∀ j, R.maximumJoinEpsilon j ≤ join j) → jets ≤ R.jetOrder →
-        jets ≤ R.taylorOrder → R.backstep ≤ β → A.InAngularRooms → (∀ i, TunedFreeRules (A.test i).path) →
-        (∀ i, ExplicitPath (A.test i).path ((A.test i).workingAnchor - R.backstep)) → SlowForward A →
-        (∀ i u, (A.test i).geometry.commonStart < u → (LeftSlack.consecutiveFloor m).Ready (A.test i).path u) →
-        Nonempty (OrdinaryTaylorControl A R.taylorOrder) →
-        ∀ inner : ℝ, inner < power → (∀ i, (A.test i).geometry.sidePower ≤ inner) →
-          ∃ C : ℝ, 0 < C ∧ ∀ e : ℝ, 0 ≤ e → ∃ (slope : ℝ) (far : RateThreshold m), 0 < slope ∧
-            CommonFar A far ∧
-            ∀ i sign j z, z ∈ usablePacketBand (A.test i) sign j → 0 < signedHeight sign z →
-              far.Ready (A.test i).path z.re → (A.test i).workingAnchor - R.backstep + lead ≤ z.re →
-              BranchColumn W.chart room B V (A.test i) z.re →
-              ‖B.value (packetRealSourcePath (A.test i) z.re) - u‖ < ρ₀ ∧
-              (∀ sign, mark (A.test i).path.freeLog sign W.chart.firstBand =
-                W.chart.realLift (realOrdinaryGraphInput (packetRealSourcePath (A.test i) z.re)
-                  (B.value (packetRealSourcePath (A.test i) z.re)))) ∧
-              BranchTube P B.value (A.test i) sign j (mark (A.test i).path.freeLog sign j) z J N d C e slope ∧
-              (weight₀ ≤ (A.test i).geometry.sideWeight → (A.test i).geometry.sidePower ≤ outer →
-                ∀ x, ‖x - branchTaylor B.value (A.test i) (J + 2) z‖ ≤ e * |z.im| ^ (J + 3) →
-                  InsideSide W.chart weight₀ power₀ sign j (mark (A.test i).path.freeLog sign j)
-                    (ordinaryGraphInput ((A.test i).input z) x))
 
 /-- Common comparison tubes for one already chosen branch family. -/
 def BranchTubesForFamily {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
@@ -504,130 +393,5 @@ theorem exists_branchTubesForFamily {S : RealSquarePacketSystem P} {W : WideChar
   · rw [(inside _ (mem_closedBall_iff_norm.mpr ((working rfl unit).trans
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left e0) (by positivity))))).2]
     exact strict
-
-/-- The comparison tubes around the branch from the reads of the equations at one word request, the margin of the
-square within a radius and the jets of the branch in a neighbourhood.
-Source: `02-flags.tex:581–634`; `03-separation.tex:91–147`; `04-calculus.tex:46–77,663–709,795–939`. -/
-theorem exists_branchTubes_at {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square) (B : RealOrdinaryBranch room.problem)
-    {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ} {J : ℕ} (orders : order ≤ J)
-    {N d : ℕ} (deep : J + 3 ≤ N) (more : N ≤ d) {ρ₀ : ℝ} (ρ₀0 : 0 < ρ₀) {weight₀ power₀ outer : ℝ} (β : ℝ)
-    (held : Finset (Fin m)) {ceiling : Fin m → ℝ} (ceiling0 : ∀ j, 0 < ceiling j) {r η : ℝ} (r0 : 0 < r) (η0 : 0 < η)
-    (margin : SquareMarginAt P r η) {V₁ : Set (Space n)} {side : ℝ} {join : Fin m → ℝ} {jets₁ : ℕ} {lead : ℝ}
-    (join0 : ∀ j, 0 < join j ∧ (j ∈ held → 16 * ceiling j ≤ 16 * join j))
-    (reads : BranchReadsIn X room B mark power
-      (wordRequest m k (Fin.append b u) N β held fun j => mul_pos (by norm_num : (0 : ℝ) < 16) (ceiling0 j)) J weight₀ power₀ outer
-      V₁ side join jets₁ lead)
-    {V₂ : Set (Space n)} {jets₂ : ℕ} (branch : X.square.BranchTestJetsIn room B d V₂ jets₂ (min ρ₀ (r / 4))) :
-    BranchTubesIn X room B mark power J N d ρ₀ weight₀ power₀ outer β (V₁ ∩ (V₂ ∩ ball b (r / 4))) side join
-      (max (max jets₁ jets₂) d) lead := by
-  intro R ι A weight joins jet taylor back angular tuned explicit slowA floor control inner less powers
-  have parts {x : ℕ} (h : max (max jets₁ jets₂) d ≤ x) : jets₁ ≤ x ∧ jets₂ ≤ x ∧ d ≤ x :=
-    ⟨((le_max_left _ _).trans (le_max_left _ _)).trans h, ((le_max_right _ _).trans (le_max_left _ _)).trans h,
-      (le_max_right _ _).trans h⟩
-  exact exists_branchTubesForFamily X room B deep more ρ₀0 r0 η0 margin
-    (fun _ short => mem_wordRequest short) branch A (parts jet).2.1 (parts taylor).2.1 (parts jet).2.2 (parts taylor).2.2
-    tuned (reads A weight joins (parts jet).1 (parts taylor).1
-      (back.trans_lt ((lt_add_one β).trans_le (le_max_right _ _))) angular tuned explicit slowA floor control inner less powers)
-
-/-- The equations of a square form comparison tubes around the branch at all far targets of a tuned family, with one
-lead for every backstep and every join ceilings below a cap: the word requests through one order form one class.
-Source: `02-flags.tex:581–634`; `03-separation.tex:91–147,191–204`; `04-calculus.tex:46–77,663–709,795–939`. -/
-theorem exists_branchTubes {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    {power : ℝ} (leads : ∀ c, ChartReadLeads (S.tuple.core c) W.chart power mark) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem)
-    {order : ℕ} (serve : ServesFrame W.chart mark order power) {J : ℕ} (orders : order ≤ J)
-    {N d : ℕ} (deep : J + 3 ≤ N) (more : N ≤ d) {ρ₀ : ℝ} (ρ₀0 : 0 < ρ₀) (sharp : 7 ≤ order) {weight₀ power₀ outer : ℝ}
-    (weight0 : 0 ≤ weight₀) (strict : outer < power₀) (top : power₀ ≤ 4) (lowPower : 2 ≤ power₀)
-    (held : Finset (Fin m)) :
-    ∃ cap : Fin m → ℝ, (∀ j, 0 < cap j) ∧ ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (β : ℝ) {ceiling : Fin m → ℝ}
-    (ceiling0 : ∀ j, 0 < ceiling j), (∀ j, 4 * ceiling j ≤ cap j) →
-    ∃ (V : Set (Space n)) (side : ℝ) (join : Fin m → ℝ) (jets : ℕ), IsOpen V ∧ b ∈ V ∧
-      (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧
-      BranchTubesIn X room B mark power J N d ρ₀ weight₀ power₀ outer β V side join jets lead := by
-  classical
-  obtain ⟨r, η, r0, η0, margin⟩ := squareMargin P
-  let Q₀ := wordRequest m k (Fin.append b u) 0 0 held fun _ => (one_pos : (0 : ℝ) < 1)
-  obtain ⟨cap, cap0, readsAll⟩ := exists_branchReads X leads anchors room B serve orders Q₀
-    (fun U hU => absurd hU (List.not_mem_nil)) (branchWordOrderBound m k (Fin.append b u) N) sharp weight0 strict top lowPower
-  -- one lead for the class of the word requests through the order
-  obtain ⟨lead, lead0, readsQ⟩ := readsAll (wordRequest m k (Fin.append b u) N 0 held fun _ => (one_pos : (0 : ℝ) < 1))
-    (wordRequest_keeps (Nat.zero_le N) _ _) (wordRequest_ordersBelow _)
-  refine ⟨fun j => cap j / 4, fun j => div_pos (cap0 j) four_pos, lead, lead0, fun β ceiling ceiling0 capped => ?_⟩
-  obtain ⟨V₁, side, join, jets₁, openV₁, inV₁, join0, reads⟩ := readsQ _
-    (wordRequest_sameBeforeCeiling 0 β held _ fun j => mul_pos (by norm_num : (0 : ℝ) < 16) (ceiling0 j))
-    (fun j => by have h : 4 * ceiling j ≤ cap j / 4 := capped j; show 16 * ceiling j ≤ cap j; linarith)
-    (wordRequest_gaps _)
-  have region : farFree F X.level ⊆ X.square.context.freeDomain := by rw [X.context]; exact subset_rfl
-  obtain ⟨V₂, jets₂, openV₂, inV₂, branch⟩ := X.square.branchTestJets X.reads anchors X.level_nonneg region room B d
-    (lt_min ρ₀0 (by positivity) : (0 : ℝ) < min ρ₀ (r / 4))
-  exact ⟨V₁ ∩ (V₂ ∩ ball b (r / 4)), side, join, _, openV₁.inter (openV₂.inter isOpen_ball),
-    ⟨inV₁, inV₂, mem_ball_self (by positivity)⟩,
-    fun j => ⟨(join0 j).1, fun h => le_of_mul_le_mul_left ((join0 j).2 h) (by norm_num : (0 : ℝ) < 16)⟩,
-    (exists_branchTubes_at X anchors room B orders deep more ρ₀0 β held ceiling0 r0 η0 margin join0 reads branch)⟩
-
-/-- Over a square read in one room up to each order and a chart which serves every request in one neighbourhood with
-the starts of the trials and one lead per class, with angular laws of one room, the equations form comparison tubes
-around the branch, below one cap of the join ceilings fixed before the orders and a floor of the ceilings of the service,
-for each bound of the orders in one neighbourhood for every order up to the bound, with one lead for every backstep.
-Source: `02-flags.tex:581–634`; `03-separation.tex:91–147,191–204`; `04-calculus.tex:46–77,663–709,795–939`. -/
-theorem exists_roomBranchTubes {S : RealSquarePacketSystem P} {W : WideChart S.context} (X : WideSquare S W)
-    (oneRoom : X.square.OneRoomReads) (anchors : PacketRegimeWitness C₀) (room : CoreRoom X.square)
-    (B : RealOrdinaryBranch room.problem) {mark : (ℂ → Fin k → ℂ) → Bool → Fin m → Tag} {order : ℕ} {power : ℝ}
-    {near₀ : Set (ComplexSpace (n + q))}
-    (serves : OrderJetCeilings (JointGrowth.ServesStartsLed W.chart mark order power near₀))
-    (opened₀ : IsOpen near₀) (inside₀ : complexify (Fin.append b u) ∈ near₀)
-    (leads : ∀ c, RoomReadLeads (S.tuple.core c) W.chart power mark) {ρ₀ : ℝ} (ρ₀0 : 0 < ρ₀) (sharp : 7 ≤ order)
-    {weight₀ power₀ outer : ℝ} (weight0 : 0 ≤ weight₀) (strict : outer < power₀) (top : power₀ ≤ 4)
-    (lowPower : 2 ≤ power₀) (held : Finset (Fin m)) {floor : Fin m → ℝ} (floor0 : ∀ j, 0 < floor j)
-    (floorServes : ∀ T : ℕ, ∃ jets : ℕ, ∀ Wf : PacketRequest m (n + q) k (Fin.append b u), Wf.jetOrder ≤ T →
-      Wf.taylorOrder ≤ T → (∀ j, Wf.maximumJoinEpsilon j ≤ floor j) →
-      JointGrowth.ServesStartsLed W.chart mark order power near₀ jets Wf) :
-    ∃ cap : Fin m → ℝ, (∀ j, 0 < cap j) ∧
-    ∀ T : ℕ, ∃ V : Set (Space n), IsOpen V ∧ b ∈ V ∧ ∀ {J N d : ℕ}, order ≤ J → J + 3 ≤ N → N ≤ d → d ≤ T →
-      ∃ jets : ℕ, ∃ lead : ℝ, 0 ≤ lead ∧ ∀ (β : ℝ)
-      {ceiling : Fin m → ℝ} (ceiling0 : ∀ j, 0 < ceiling j), (∀ j, 4 * ceiling j ≤ cap j) →
-      ∃ (side : ℝ) (join : Fin m → ℝ), (∀ j, 0 < join j ∧ (j ∈ held → ceiling j ≤ join j)) ∧
-      BranchTubesIn X room B mark power J N d ρ₀ weight₀ power₀ outer β V side join jets lead := by
-  classical
-  obtain ⟨r, η, r0, η0, margin⟩ := squareMargin P
-  let Q₀ := wordRequest m k (Fin.append b u) 0 0 held fun _ => (one_pos : (0 : ℝ) < 1)
-  have region : farFree F X.level ⊆ X.square.context.freeDomain := by rw [X.context]; exact subset_rfl
-  obtain ⟨cap, cap0, readsAllT⟩ := exists_roomBranchReads X oneRoom anchors room B serves opened₀ inside₀ leads Q₀
-    (fun U hU => absurd hU (List.not_mem_nil)) sharp weight0 strict top lowPower floor0 floorServes
-  refine ⟨fun j => cap j / 4, fun j => div_pos (cap0 j) four_pos, fun T => ?_⟩
-  obtain ⟨V₁, openV₁, inV₁, readsAll⟩ := readsAllT (branchWordOrderBound m k (Fin.append b u) T)
-  obtain ⟨V₂, openV₂, inV₂, every⟩ := X.square.roomBranchTestJets oneRoom anchors X.level_nonneg region room B
-    (lt_min ρ₀0 (by positivity) : (0 : ℝ) < min ρ₀ (r / 4)) T
-  refine ⟨V₁ ∩ (V₂ ∩ ball b (r / 4)), openV₁.inter (openV₂.inter isOpen_ball),
-    ⟨inV₁, inV₂, mem_ball_self (by positivity)⟩, fun {J N d} orders deep more belowT => ?_⟩
-  have topBound : T ≤ branchWordOrderBound m k (Fin.append b u) T := le_max_left _ _
-  have bound : branchWordOrderBound m k (Fin.append b u) N ≤ branchWordOrderBound m k (Fin.append b u) T :=
-    max_le_max (by omega) le_rfl
-  obtain ⟨jets₁, readsT⟩ := readsAll J orders (by omega)
-  obtain ⟨jets₂, branch⟩ := every d belowT
-  have words := wordRequest_ordersBelow (m := m) (k := k) (c := Fin.append b u) (N := N) (β := 0) (held := held)
-    fun _ => (one_pos : (0 : ℝ) < 1)
-  -- one lead for the class of the word requests through the order
-  obtain ⟨lead, lead0, readsQ⟩ := readsT (wordRequest m k (Fin.append b u) N 0 held fun _ => (one_pos : (0 : ℝ) < 1))
-    (wordRequest_keeps (Nat.zero_le N) _ _)
-    ⟨words.1.trans bound, words.2.1.trans bound, fun w hw => (words.2.2 w hw).trans bound⟩
-  refine ⟨max (max jets₁ jets₂) d, lead, lead0, fun β ceiling ceiling0 capped => ?_⟩
-  obtain ⟨side, join, join0, reads⟩ := readsQ _
-    (wordRequest_sameBeforeCeiling 0 β held _ fun j => mul_pos (by norm_num : (0 : ℝ) < 16) (ceiling0 j))
-    (fun j => by have h : 4 * ceiling j ≤ cap j / 4 := capped j; show 16 * ceiling j ≤ cap j; linarith)
-    (wordRequest_gaps _)
-  exact ⟨side, join,
-    fun j => ⟨(join0 j).1, fun h => le_of_mul_le_mul_left ((join0 j).2 h) (by norm_num : (0 : ℝ) < 16)⟩,
-    (exists_branchTubes_at X anchors room B orders deep more ρ₀0 β held ceiling0 r0 η0 margin join0 reads branch)⟩
-
-#print axioms wordRequest_gaps
-#print axioms wordRequest_ordersBelow
-#print axioms wordRequest_keeps
-#print axioms exists_branchTubesForFamily
-#print axioms exists_branchTubes_at
-#print axioms wordRequest_sameBeforeCeiling
-#print axioms exists_branchTubes
-#print axioms exists_roomBranchTubes
 
 end Hilbert16.CleanRoom

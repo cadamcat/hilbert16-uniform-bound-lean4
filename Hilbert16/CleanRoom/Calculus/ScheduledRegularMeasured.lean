@@ -1,40 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ListedPower
-import Hilbert16.CleanRoom.Calculus.PreparedSquareSelectedSolve
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledCommonEquations
-import Hilbert16.CleanRoom.Calculus.ScheduledDirectSlot
 import Hilbert16.CleanRoom.Calculus.ScheduledMeasureBelow
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredInstance
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredSlots
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedEvaluation
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedStores
-import Hilbert16.CleanRoom.Calculus.ScheduledRegularCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedRoute
-import Hilbert16.CleanRoom.Calculus.ScheduledStoredBelow
-import Hilbert16.CleanRoom.Calculus.ScheduledSuccessorWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledSymbolPayment
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.ServedRestrictRefl
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Square
-import Hilbert16.CleanRoom.Store
 /-! # The measured graph for the stored and evaluated lists
 
 Select one graph from the stored equations. Its estimates use
@@ -43,7 +7,6 @@ their actual restrictions. The original equation indices remain
 in the first part of each evaluated list.
 Source: `04-calculus.tex:197–241,663–694,927–953,1068–1105`. -/
 
-set_option autoImplicit false
 open scoped Hilbert16.CleanRoom.MeasuredCalculation
 noncomputable section
 
@@ -90,7 +53,5 @@ theorem ScheduledPreparedEvaluationService.Sourced.measured (sources : service.S
     (sources.evaluated s fs valid) (close _) (operands _) (evolution _)
     (fun r => ⟨Fin.castAdd s (idx r), ev.evaluation.stored_core (idx r)⟩)
     ⟨Fin.castAdd s 0, ev.evaluation.stored_core 0⟩ symbols evolution close operands
-
-#print axioms ScheduledPreparedEvaluationService.Sourced.measured
 
 end Hilbert16.CleanRoom.Route

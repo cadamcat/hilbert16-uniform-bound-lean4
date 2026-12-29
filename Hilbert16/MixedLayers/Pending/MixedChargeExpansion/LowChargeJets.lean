@@ -1,18 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.ComplexRecipe
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ChargeJetCalculus
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.ClusterAnalytic
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.FunctionJetLinear
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.FunctionJets
 import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.LowCharges
-import Hilbert16.MixedLayers.Pending.MixedChargeExpansion.Nonpositive
-import Hilbert16.MixedLayers.Pending.TreeCountable
-import Hilbert16.MixedLayers.SeparatedEstimate
 /-! # Word jets of the finite low-charge sum -/
 
 noncomputable section

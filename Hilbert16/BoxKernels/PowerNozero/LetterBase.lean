@@ -1,15 +1,8 @@
 import Hilbert16.Blueprint.Subdivision.LiteralCharts
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Presentations
 import Hilbert16.BoxKernels.PowerNozero.ClockPath
-import Hilbert16.BoxKernels.Ties.TieBase
-import Hilbert16.BoxKernels.Ties.TieData
 import Hilbert16.BoxKernels.Ties.TieLetter
-import Hilbert16.Challenge
 import Hilbert16.TerminalAnnuli.LBAvoid
-import Hilbert16.TerminalAnnuli.LitStage
-import Hilbert16.TerminalAnnuli.LogAtlas
 /-!
 # Letter bases of nozero box letters over literal charts
 
@@ -221,8 +214,5 @@ theorem boxTie_lgv (i j : Fin L0.count) (logClock : Bool) (x : Space (lpDim L0 r
         stageInv (if logClock then some 1 else none) (rdClockR L0 r k j x), rdStateR L0 r k j x] := by
   funext t
   fin_cases t <;> simp [tgLgv, tgTie_val, boxTie, rdClockL, rdStateL, rdClockR, rdStateR, stageInv]
-
-#print axioms boxTie_lgv
-#print axioms rdClockL_letter
 
 end Hilbert16.BoxKernels

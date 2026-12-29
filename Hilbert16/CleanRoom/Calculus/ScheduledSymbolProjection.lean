@@ -1,27 +1,5 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.ArrayInverse
-import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.AtlasReads
-import Hilbert16.CleanRoom.Calculus.NodeDemands
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.ScheduledEarlierFactors
-import Hilbert16.CleanRoom.Calculus.ScheduledNestedCuts
-import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.ScheduledProjectedParents
-import Hilbert16.CleanRoom.Calculus.ScheduledRawAnnouncements
 import Hilbert16.CleanRoom.Calculus.ScheduledSymbolParent
-import Hilbert16.CleanRoom.Calculus.SheetPlaceReads
-import Hilbert16.CleanRoom.Calculus.SolvedMemberAsks
-import Hilbert16.CleanRoom.Calculus.SolvedOldDemand
-import Hilbert16.CleanRoom.Calculus.SolvedTailRequests
-import Hilbert16.Retest.PrefixSupport
 /-! # Projecting a symbol factor to an earlier announcement
 
 The prefix of a symbol at the depth of its own band is zero.
@@ -30,7 +8,6 @@ also be projected directly, without changing its old item.
 Source: `03-separation.tex:132–147,1207–1255`,
 `04-calculus.tex:95–109,356–402,1010–1075`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -120,10 +97,5 @@ theorem symbol_label_earlier {y : Bool × PacketLabel m}
     rcases step.label one (Or.inl small) with base | parent
     · exact itemLabels_mono Finset.subset_union_left _ base
     · exact itemLabels_mono Finset.subset_union_right _ parent
-
-#print axioms symbolParent_projection
-#print axioms symbolParent_zero_projection
-#print axioms symbol_label_origin
-#print axioms symbol_label_earlier
 
 end Hilbert16.CleanRoom.Series

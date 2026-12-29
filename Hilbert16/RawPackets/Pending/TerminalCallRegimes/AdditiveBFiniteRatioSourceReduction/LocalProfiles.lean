@@ -1,8 +1,4 @@
-import Hilbert16.TerminalModels.BoundedActionInverse
-import Hilbert16.TerminalModels.BoundedActionProfiles
-import Hilbert16.TerminalModels.BoundedActionTime
 import Hilbert16.TerminalModels.ComplexActionProfiles
-import Hilbert16.TerminalModels.ComplexActionTime
 /-! # Physical endpoint powers in local additive action coordinates
 
 Right powers use the physical endpoint of the same local positive inverse.
@@ -11,7 +7,6 @@ exact speed coefficient are retained. Source: 10-terminal.tex:521–555;
 11-counting.tex:734–767.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Set Filter Hilbert16.TerminalModels

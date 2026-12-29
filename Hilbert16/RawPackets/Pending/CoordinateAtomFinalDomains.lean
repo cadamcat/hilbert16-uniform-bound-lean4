@@ -1,49 +1,23 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PolynomialPacket
+import Hilbert16.Blueprint.Matching.ContextSources
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagCalculus.Symbols.MonomialPacket
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
 import Hilbert16.Blueprint.OrdinaryFunctionSources.OrdinaryFunctionSourceConstruction
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.DisplayedCore
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
 import Hilbert16.ExponentialMonomial.DisplayedPreparedEvaluationMap
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.Pending.PolynomialScaleLossTransport
-import Hilbert16.PacketCalculus.PolyPacket
 import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
 import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
 import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.MonomialFieldDomains
 import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.OrdinaryFieldDomains
-import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.PolynomialField
 import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.PolynomialFieldDomains
-import Hilbert16.RawPackets.Pending.CoordinateAtomFrame.PolynomialRoom
-import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
 /-! # Coordinate atoms retaining every chosen leaf preparation domain
 
 Source: 11-counting.tex:838–871; 02-flags.tex:109–118,159–188;
 03-separation.tex:91–112; 04-calculus.tex:95–158,245–354,623–652.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Filter Hilbert16.Blueprint Hilbert16.RawPacketCovers

@@ -1,23 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.DerivativeConstruction
-import Hilbert16.CleanRoom.FactorAtoms
-import Hilbert16.CleanRoom.FactorDatum
 import Hilbert16.CleanRoom.FactorPayment
-import Hilbert16.CleanRoom.Operations
-import Hilbert16.IndependentDerivatives.Construction
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffSamples
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
-import Hilbert16.LocalElimination.TestLaws
 /-! # The single source evaluation used by every derivative sample -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -83,8 +68,5 @@ def derivativeAdmission : DatumEvaluationRooms (derivativeConstruction C law i).
       (factorEvaluations C law i).accepts (derivativeDemand C law i R) ι tests source ∧
       A = tests.weaken (derivative_inputs C law i R) rfl ∧
       ∀ a, paidAt C law i (source a) (E a)
-
-#print axioms derivativeAdmission
-#print axioms sources_covered
 
 end Hilbert16.CleanRoom.Calculation

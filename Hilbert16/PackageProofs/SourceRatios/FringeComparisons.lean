@@ -1,24 +1,8 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.ComparisonThresholds
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.OuterPhase
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.SignedPhase
 import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.CutoffFringe
-import Hilbert16.PackageProofs.SourceEnvelope.Top.JoinEnvelope
-import Hilbert16.PackageProofs.SourceEnvelope.Top.SecondaryCosine
 import Hilbert16.PackageProofs.SourceRatios.BandComparisons
 import Hilbert16.PackageProofs.SourceRatios.CentralComparisons
 import Hilbert16.PackageProofs.SourceRatios.PrecedingTargets
-import Hilbert16.PackageProofs.SourceRatios.ProxyLogarithms
 import Hilbert16.PackageProofs.SourceRatios.ScalarThresholds
 /-!
 Target comparisons on the preceding fringe: there the positive proxy barrier

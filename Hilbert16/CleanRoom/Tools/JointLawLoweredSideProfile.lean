@@ -1,23 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
 import Hilbert16.CleanRoom.Tools.JointLawContinuousShiftedSide
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideAtGoodContour
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideContinuous
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBarrier
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSidePhase
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideRooms
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSlope
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideWidth
 import Hilbert16.CleanRoom.Tools.JointLawShiftedSideBuffer
-import Hilbert16.CleanRoom.Tools.JointLawSideBarrierAtPaidSide
-import Hilbert16.FlagContours.Band
-import Hilbert16.FlagContours.Slice
-import Hilbert16.OneRateLayers.PathSupply.Pending.RealTaylorJet
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
 /-! # The angular profile selected at a smaller side power -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -203,7 +189,5 @@ theorem loweredSideProfile (G : AngularGeometry P) {start w c K ratio : ℝ}
         exact zero.ge
     exact shiftedSide_pays_buffer G low high inside (large sign j z.re late) N.error
       (by simpa only [atHeight_signedHeight] using phase) constant nonnegative N.bufferResidue
-
-#print axioms loweredSideProfile
 
 end Hilbert16.CleanRoom.JointGrowth

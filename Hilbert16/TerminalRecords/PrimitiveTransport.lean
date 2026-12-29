@@ -1,8 +1,5 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.TerminalRecords.FlagPacketStatements
 /-!
 # Primitive flag-map transport along shifted coordinates (helpers)
@@ -320,7 +317,5 @@ theorem primitiveMapTransport_proof {a m n k : ℕ} {K : ScalarKernel a}
         intro rows p₀ p₁ l₀ l₁ i h₀ h₁
         exact rows p₀ p₁ l₀ l₁ i (transportClock_eq_primary hOrd prim' h₀)
           (transportClock_eq_primary hOrd prim' h₁)
-
-#print axioms transportPrimary
 
 end Hilbert16.TerminalRecords

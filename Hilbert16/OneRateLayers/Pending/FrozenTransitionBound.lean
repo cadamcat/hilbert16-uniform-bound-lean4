@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OneRateLayers.FlagPresentation
 import Hilbert16.OneRateLayers.Pending.ExtractSum
 import Hilbert16.OneRateLayers.Pending.FlagTransition
 import Hilbert16.OneRateLayers.Pending.LaterTransitionJets.SmallTaylorCoeffFreeze
-import Hilbert16.OneRateLayers.Pending.MatchesFinite
 /-!
 # The transition of an extraction with the later arguments held fixed
 
@@ -58,10 +51,6 @@ theorem analyticAt_freezeArgs {p : ℕ} (S : Fin p → Prop) (c : Fin p → ℂ)
     rw [hf]
     exact ContinuousLinearMap.analyticAt _ y
   exact h1.prod h2
-
-theorem continuous_freezeArgs {p : ℕ} (S : Fin p → Prop) (c : Fin p → ℂ) :
-    Continuous (freezeArgs (n := n) S c) :=
-  continuous_iff_continuousAt.mpr fun y => (analyticAt_freezeArgs S c y).continuousAt
 
 /-- The presentation with the same arguments and factors on another open room, with the zero
 value; only its arguments, factors and room enter the constant of the transition bound. -/

@@ -1,12 +1,4 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FreeRules
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.PreparedFreeClockOrder
 /-! # Carried families on the same inputs
 
@@ -14,23 +6,11 @@ A family on the same free paths, reference backgrounds and ordinary references, 
 rays, is carried by the chart which carries the given family. Its request asks its own ordinary Taylor control.
 Source: `02-flags.tex:305–336,659–697`; `03-separation.tex:91–112`; `04-calculus.tex:46–77,663–694`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.Blueprint
 
 variable {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {W W' : PacketRequest m n k b} {ι : Type}
-
-/-- The free rules read the free logarithms, the anchor, the marks and the real scales of the path. -/
-theorem TunedFreeRules.on_same_path {P Q : FreePath F} (h : TunedFreeRules P) (free : Q.freeLog = P.freeLog)
-    (anchor : Q.anchor = P.anchor) (marks : Q.uncappedAnchor = P.uncappedAnchor)
-    (real : Q.referenceLog = P.referenceLog) : TunedFreeRules Q := by
-  obtain ⟨A, q, B, tuning, rules, small⟩ := h
-  have scale : Q.scale = P.scale := by
-    funext j u
-    simp only [FreePath.scale, real]
-  refine ⟨A, q, B, tuning, fun l => ?_, small⟩
-  simpa only [GlobalFreeNodeRule, free, anchor, marks, scale] using rules l
 
 section
 
@@ -103,35 +83,5 @@ end
 
 variable {room : Set (Space (n + k))} {background : Space (n + k) → Space m} {sidePower : ℝ}
   {A : ControlledPacketTests F b W ι} {B : ControlledPacketTests F b W' ι}
-
-/-- A family on the same inputs with later rays is carried by the same chart. -/
-theorem CarriedFamily.on_inputs (h : CarriedFamily room background sidePower A)
-    (same : ∀ i, (A.test i).SameInputs (B.test i))
-    (reference : ∀ i, (B.test i).ordinary.real_reference = (A.test i).ordinary.real_reference)
-    (side : ∀ i, (B.test i).geometry.sidePower = (A.test i).geometry.sidePower)
-    (later : ∀ i, (A.test i).workingAnchor - W.backstep ≤ (B.test i).workingAnchor - W'.backstep)
-    (taylor : Nonempty (OrdinaryTaylorControl B W'.taylorOrder)) : CarriedFamily room background sidePower B where
-  tuned i := ((h.tuned i).mono (later i)).of_sameRaised (same i).1.symm (same i).2.2.2.2.1.symm
-    (same i).2.2.2.1.symm (same i).2.1.symm (fun l => Hilbert16.CleanRoom.FreePath.monotoneOn_freeReferenceLog _ (h.tuned i).tuned.follows l)
-    ((A.test i).path_backstep.trans (later i))
-  side_power i := (side i).trans_le (h.side_power i)
-  references i t past := by
-    have old := h.references i t ((later i).trans_lt past)
-    rw [reference i, ← (same i).1, ← (same i).2.2.1]
-    exact old
-  taylor := taylor
-
-/-- The members of a carried family are carried. -/
-theorem CarriedFamily.reindex {κ : Type} (h : CarriedFamily room background sidePower A) (index : κ → ι)
-    (taylor : Nonempty (OrdinaryTaylorControl (A.reindex index) W.taylorOrder)) :
-    CarriedFamily room background sidePower (A.reindex index) where
-  tuned a := h.tuned (index a)
-  side_power a := h.side_power (index a)
-  references a := h.references (index a)
-  taylor := taylor
-
-#print axioms ExplicitRulesTo.of_sameRaised
-#print axioms CarriedFamily.on_inputs
-#print axioms CarriedFamily.reindex
 
 end Hilbert16.Blueprint

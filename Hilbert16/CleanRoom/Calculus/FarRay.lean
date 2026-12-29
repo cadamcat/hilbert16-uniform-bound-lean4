@@ -1,25 +1,12 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.BranchRayJets
 import Hilbert16.CleanRoom.Calculus.FarPoints
-import Hilbert16.CleanRoom.Calculus.FarRegion
-import Hilbert16.CleanRoom.Calculus.FarSequence
-import Hilbert16.CleanRoom.Calculus.ReadyRay
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TunedFreePath
-import Hilbert16.FlagPaths.ConstructionDefs
-import Hilbert16.FlagPaths.RealGood
-import Hilbert16.FlagPaths.Rules
 /-! # The forward rays of far columns
 
 The free points of a tuned family stay in a far region on the forward ray of a column which passes one common
 threshold.
 Source: `02-flags.tex:289–336,409–419`; `04-calculus.tex:46–77`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -56,7 +43,5 @@ theorem controlledFamily_farRay {S : FlagSequence F} (sat : Saturated S) (A : Co
   rcases lt_or_ge t u with before | after
   · exact sub ⟨(le_max_left _ _).trans_lt ht, before.trans hit.2⟩
   · exact later t after
-
-#print axioms controlledFamily_farRay
 
 end Hilbert16.CleanRoom

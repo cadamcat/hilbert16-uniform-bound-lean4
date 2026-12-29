@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.NumberSpeedPremise
-import Hilbert16.CleanRoom.Calculus.PreparedAdjacentFreeGap
-import Hilbert16.CleanRoom.Calculus.PreparedDependentRelativeGap
-import Hilbert16.CleanRoom.Calculus.PreparedFreeBoundaryFloor
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceTail
-import Hilbert16.CleanRoom.Calculus.PreparedSaturatedBoundary
 import Hilbert16.CleanRoom.Calculus.ReferenceBackgroundChange
+import Hilbert16.CleanRoom.Calculus.NumberSpeedPremise
+import Hilbert16.CleanRoom.Calculus.PreparedReferenceFloor
 import Hilbert16.CleanRoom.Calculus.ReferenceValuesAt
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Relative speeds of consecutive flag gaps
 
 The four kinds of adjacent nodes have a uniform relative speed after
@@ -23,7 +9,6 @@ rate and gap thresholds. The thresholds account for the ordinary
 background and the later scales. Source: `02-flags.tex:409–505`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -32,17 +17,6 @@ open Filter Set Hilbert16.Blueprint Hilbert16.Separation
 
 variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
   {C : PacketCore Tag F n b} {R : PacketRequest m n k b} {ι : Type}
-
-/-- The angular controls already give a relative speed on the whole room. -/
-theorem gapSpeedBelow_of_geometry (A : ControlledPacketTests F b R ι) (L : ℝ) :
-    GapSpeedBelow A A.commonBound L := by
-  intro a i next t past _ _
-  let T := A.test a
-  have atRoom : (T.geometry.room true i).start < t := by
-    rwa [T.geometry.common_start]
-  exact (T.geometry.relative_gap_speed true i i next t atRoom).trans
-    (mul_le_mul_of_nonneg_right (A.geometry_bound a)
-      (T.geometry.rates_positive true ⟨i.val + 1, next⟩ t (by rwa [T.geometry.common_start])).le)
 
 /-- Along the real ray the Taylor controls bound the ordinary reference
 background and its first derivative by the common bound of the family. -/
@@ -217,9 +191,5 @@ theorem exists_relativeGapSpeed_on_tail (anchors : PacketRegimeWitness C)
   refine ⟨N, fun q i next t past _ _ => ?_⟩
   have cut := (A.test (q + N)).geometry_backstep ▸ past
   exact speed (q + N) t past (ready _ (Nat.le_add_left _ _) t (by linarith)) i next
-
-#print axioms gapSpeedBelow_of_geometry
-#print axioms exists_relativeGapSpeed_far
-#print axioms exists_relativeGapSpeed_on_tail
 
 end Hilbert16.CleanRoom

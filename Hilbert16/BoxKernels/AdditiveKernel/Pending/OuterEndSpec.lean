@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.BoxKernels.AdditiveKernel.Endpoint
 noncomputable section
 

@@ -8,7 +8,6 @@ permitted side power, while its cost on the good collar is smaller
 than any fixed fraction of the join cost.
 Source: `02-flags.tex:581–630`, `03-separation.tex:435–481,799–899`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -63,7 +62,5 @@ theorem sideGaugeBounds (S : ℂ) (pos : 0 < S.re) (high : 2 ≤ (Complex.log S)
 theorem sideGauge_positive (S : ℂ) (pos : 0 < S.re) (high : 2 ≤ (Complex.log S).re) :
     0 ≤ (S / Complex.log S).re :=
   (div_nonneg (norm_nonneg S) (by positivity)).trans (sideGaugeBounds S pos high).1
-
-#print axioms sideGaugeBounds
 
 end Hilbert16.CleanRoom.Route

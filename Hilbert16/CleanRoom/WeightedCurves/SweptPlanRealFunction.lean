@@ -1,34 +1,17 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
 import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.NumericalChartFrameControl
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.RoomService
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.ColumnLaw
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
 import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
 import Hilbert16.CleanRoom.Tools.JointLawOwnMember
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
 import Hilbert16.RawPackets.Pending.ChartDispersalPrimitiveIdentificationTrace
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
 /-! # Swept replies under an identification of the real jet
 
 Changing the represented real function by agreement on its room keeps
 its raw atlas, finite plans, sweeps and the estimates on those sweeps.
 Source: `04-calculus.tex:95–127,223–241`; `10-terminal.tex:1031–1043`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -93,7 +76,5 @@ def SweptOwnPlans.traceRealFunction (own : SweptOwnPlans V Z g) (f : Space (n + 
       exact (sourceMechanism_trace_indices Z.core f same original.term.mechanism).2.trans (sources original)
     · intro i x start ready good
       exact SafeColumn.traceFunction Z.core f same (columns i x start ready good)
-
-#print axioms SweptOwnPlans.traceRealFunction
 
 end Hilbert16.CleanRoom.JointGrowth

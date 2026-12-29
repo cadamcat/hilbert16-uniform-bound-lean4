@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.TerminalAnnuli.LayerArgsFrom
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
-import Hilbert16.TerminalAnnuli.LayerRoom
-import Hilbert16.TerminalAnnuli.LogLayerField
 import Hilbert16.TerminalAnnuli.LogLayerRecovery
-import Hilbert16.TerminalAnnuli.LogLayerSpec
-import Hilbert16.TerminalAnnuli.LogRecovery
 /-!
 # One-rate passages end at the normalized displacement
 
@@ -110,8 +102,5 @@ theorem layerArgsFrom_transfer (L : LogLayerData nL nR ns r k) (M : LayerRoom L.
     (by rw [layerArgsFrom_param L a ord p χ θL (W θL) θR, kappaW_eq L.I.κ p (θR - θL) hκ])
     (layerArgsFrom_input L a ord p χ θL (W θL) θR)
   rw [h, hθ]
-
-#print axioms layer_transfer_eq
-#print axioms layerArgsFrom_transfer
 
 end Hilbert16.TerminalAnnuli

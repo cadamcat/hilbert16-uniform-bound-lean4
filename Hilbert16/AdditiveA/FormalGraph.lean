@@ -1,10 +1,6 @@
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Hilbert16.AdditiveA.FormalParts
 import Hilbert16.AdditiveA.Pending.PolyMajorant
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveSlowCoefficients.AdditiveAFormalStateSlope
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # The formal slow graph of the damped additive model
 

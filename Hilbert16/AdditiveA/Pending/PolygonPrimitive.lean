@@ -1,8 +1,5 @@
-import Hilbert16.AdditiveA.NeighborDefs
 import Hilbert16.AdditiveA.Pending.PolygonStar
 import Hilbert16.AdditiveA.Pending.StarPrimitive
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditiveLateralGeometry
-import Hilbert16.Blueprint.Elimination.AdditiveLinearization.AdditivePolygon
 /-! # Primitives on a lateral polygon -/
 
 noncomputable section

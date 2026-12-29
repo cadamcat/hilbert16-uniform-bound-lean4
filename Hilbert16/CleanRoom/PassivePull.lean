@@ -1,30 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.Move
-import Hilbert16.CleanRoom.OrdinaryPull
-import Hilbert16.CleanRoom.RawInvariant
-import Hilbert16.CleanRoom.RawMove
-import Hilbert16.CleanRoom.RawStack
-import Hilbert16.CleanRoom.Realization
-import Hilbert16.CleanRoom.Room
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Store
-import Hilbert16.CleanRoom.Transport
-import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
 import Hilbert16.OrdinaryPacketPackages.Passive.Core
+import Hilbert16.CleanRoom.RawMove
+import Hilbert16.CleanRoom.OrdinaryPull
 /-! # Adjoining passive ordinary inputs to a retained raw list -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -59,32 +38,5 @@ theorem Move.passive_pull (X : RealPacketField Tag F n b) (law : ComplexDatumLaw
 variable {T : Type} {M K l : ℕ} {G : FlagSignature M K} {y : Space l}
   {P : RealPacketField T G l y} {A : PacketRegimeWitness P.core}
   {source : RootCertificate P A} (H : RawStack source Y B)
-
-/-- The passive pullback claim from separate laws on the returned cores. -/
-def RawStack.PassiveOfLaws : Prop :=
-  (∀ i, ComplexDatumLaw (passiveCore (prepare (Y i) (H.ready.1.complex i)) q r)) →
-    (Move.passive b r u conv).RawPull Y
-
-theorem RawStack.passive_of_listed
-    (joint : JointGrowth.Recorded (passiveCore (prepare (Y 0) (H.ready.1.complex 0)) q r)
-      (fun i => passiveCore (prepare (Y i) (H.ready.1.complex i)) q r)) :
-    (Move.passive b r u conv).RawPull Y := by
-  let Z := fun i => passiveCore (prepare (Y i) (H.ready.1.complex i)) q r
-  have domain (i) : (Z i).realDomain = (Z 0).realDomain :=
-    congrArg (fun D => passiveInputProjection (𝕜 := ℝ) n q k ⁻¹' D) (H.ready.2.2.2 i)
-  refine ⟨Z,?_,domain,(passiveTree_positive_iff r _).mp H.ready.2.1,
-    joint, fun i => Move.passive_pull r u conv (Y i) (H.ready.1.complex i)⟩
-  intro i
-  have compat := H.ready.2.2.1 i
-  refine ⟨?_,?_,?_,?_,(domain i).subset,
-    fun R => ⟨R,R.refines_refl,fun X => Eventually.of_forall fun j => ?_⟩⟩
-  · exact congrArg (fun g => fun j => passiveAtlas r (g j)) compat.backgroundAtlas
-  · exact congrArg (fun g => fun s j l => passivePull n q k (g s j l)) compat.background
-  · exact congrArg (fun g => fun s j l => passivePull n q k (g s j l)) compat.logarithm
-  · exact congrArg (fun g => g ∘ passiveInputProjection (𝕜 := ℝ) n q k) compat.lift
-  · exact (domain i).symm ▸ X.point_admissible j
-
-#print axioms Move.passive_pull
-#print axioms RawStack.passive_of_listed
 
 end Hilbert16.CleanRoom

@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
 import Hilbert16.EliminationCharts.AdjustedPacketBackgrounds
-import Hilbert16.EliminationCharts.PacketPerturbations
 import Hilbert16.FlagSequences.BackgroundStability
-import Hilbert16.FlagSequences.HeightDecisions
 /-!
 # Actual dependent-scale hierarchy under vanishing perturbations
 
@@ -139,9 +131,3 @@ theorem packet_perturbation_selected_flag (A : PacketRegimeWitness C)
   exact ⟨s ∘ t, hs.comp ht, B.reindex t ht, hheight, fun _ _ => rfl, fun _ _ => rfl⟩
 
 end Hilbert16.EliminationCharts
-
-#print axioms Hilbert16.EliminationCharts.backgroundSequence_tendsto
-#print axioms Hilbert16.EliminationCharts.packetHybridScale_hierarchy
-#print axioms Hilbert16.EliminationCharts.packet_scale_over_hybrid
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_hierarchy
-#print axioms Hilbert16.EliminationCharts.packet_perturbation_selected_flag

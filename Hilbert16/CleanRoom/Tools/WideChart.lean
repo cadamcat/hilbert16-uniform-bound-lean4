@@ -1,13 +1,5 @@
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
-import Hilbert16.Blueprint.FlagCalculus.Sequences
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.RefinedRoot
-import Hilbert16.CleanRoom.RefinementBase
-import Hilbert16.EliminationCharts.PacketOrdinaryFlags
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.BackgroundTailCoordinates
 /-! # A wide chart for every eligible extension
 
@@ -15,7 +7,6 @@ The added dependent rows and the retained backgrounds depend on ordinary
 inputs only, so the producer may choose the chart whose free domain is all
 positive inputs, whatever the domain of the chart that came with the extension.
 Source: `02-flags.tex:25–49,94–130`, `04-calculus.tex:1107–1125`, `11-counting.tex:881–894`. -/
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.CleanRoom
 open Filter Set
@@ -107,5 +98,3 @@ theorem wide_slice (S : FlagSaturation (packetOrdinaryFlag P.core A)) (free : Fi
   change 1 < ref j at this
   linarith [close.1]
 end Hilbert16.CleanRoom
-#print axioms Hilbert16.CleanRoom.wide_chart
-#print axioms Hilbert16.CleanRoom.wide_slice

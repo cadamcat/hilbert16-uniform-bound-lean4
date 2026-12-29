@@ -1,20 +1,6 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CriticalBranchCoefficients
-import Hilbert16.ScalarSubdivision.CriticalBranchExtensions
-import Hilbert16.ScalarSubdivision.CriticalBranchOuterFields
-import Hilbert16.ScalarSubdivision.CriticalBranchPreparation
-import Hilbert16.ScalarSubdivision.CriticalNumeratorNonvanishing
 import Hilbert16.ScalarSubdivision.CriticalRationalCircleIdentity
-import Hilbert16.ScalarSubdivision.RationalAnalytic
-import Hilbert16.ScalarSubdivision.RationalCoefficientNormalization
-import Hilbert16.ScalarSubdivision.RationalDiskData
+import Hilbert16.ScalarSubdivision.CriticalBranchOuterFields
 import Hilbert16.ScalarSubdivision.RationalMonomialCircle
-import Hilbert16.ScalarSubdivision.RationalScalarData
-import Hilbert16.ScalarSubdivision.ScaledRationalScalarData
-import Hilbert16.ScalarSubdivision.SignedNearCenterPieces
-import Hilbert16.ScalarSubdivision.SignedNearRationalDisks
 /-! # Actual signed numerator activity and outer coefficient ratios -/
 
 noncomputable section
@@ -154,7 +140,5 @@ theorem RegularCriticalBranch.exists_signed_outer_coefficient_ratios
     have hb : |Q.coeff k| * r ^ k ≤ K₀ * r :=
       mul_le_mul ((hcoeff k hkq).trans hKK) hpow (pow_nonneg hr.le _) hK₀
     exact hb.trans_lt (hKr.trans_le (by linarith))
-
-#print axioms RegularCriticalBranch.exists_signed_outer_coefficient_ratios
 
 end Hilbert16.ScalarSubdivision

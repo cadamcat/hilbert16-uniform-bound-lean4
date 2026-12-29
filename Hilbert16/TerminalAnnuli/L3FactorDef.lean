@@ -1,8 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3StraightData
 /-!
 # The straightened factor: definition and flatness
 
@@ -34,13 +32,6 @@ def wy (w : ComplexSpace (k + r + 1)) : ComplexSpace r := fun j => w (Fin.castAd
 /-- Slow coordinates of a profile vector. -/
 def slowRestrict (Y : ComplexSpace r) : ComplexSpace S0.card :=
   fun i => Y ((S0.orderIsoOfFin rfl i).1)
-
-theorem slowRestrict_slowEmbed (Xs : ComplexSpace S0.card) : slowRestrict S0 (slowEmbed S0 Xs) = Xs := by
-  funext i
-  have hi : ((S0.orderIsoOfFin rfl i).1) ∈ S0 := (S0.orderIsoOfFin rfl i).2
-  simp only [slowRestrict, slowEmbed, hi, dite_true]
-  have e : (⟨(S0.orderIsoOfFin rfl i).1, hi⟩ : S0) = S0.orderIsoOfFin rfl i := rfl
-  rw [e, OrderIso.symm_apply_apply]
 
 @[simp] theorem wo_append (o : ComplexSpace k) (Y : ComplexSpace r) (z : ℂ) :
     wo (Fin.append (Fin.append o Y) (fun _ : Fin 1 => z)) = o := by
@@ -100,7 +91,5 @@ theorem l3Value_fast_zero (w : ComplexSpace (k + r + 1)) (hY : ∀ j ∉ S0, wy 
   rw [this, mul_inv_cancel₀ hne]
 
 end
-
-#print axioms l3Value_fast_zero
 
 end Hilbert16.TerminalAnnuli

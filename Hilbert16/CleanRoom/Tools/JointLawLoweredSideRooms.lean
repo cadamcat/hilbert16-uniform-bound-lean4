@@ -1,29 +1,9 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.RateFamilyPreparation
-import Hilbert16.CleanRoom.Calculus.RetainedSourceRoomPreparation
-import Hilbert16.CleanRoom.Calculus.SharedRoomTests
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawFirstVertical
-import Hilbert16.CleanRoom.Tools.JointLawLoweredSideAfterCommonDelay
-import Hilbert16.CleanRoom.Tools.JointLawLoweredSideProfile
-import Hilbert16.CleanRoom.Tools.JointLawLoweredSideThreshold
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideGeometry
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideRooms
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSelectedFamily
 import Hilbert16.CleanRoom.Tools.JointLawRaisedSideSelectedRooms
+import Hilbert16.CleanRoom.Tools.JointLawLoweredSideAfterCommonDelay
 import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
 import Hilbert16.CleanRoom.Tools.JointLawSideMargin
-import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Rooms with lower sides on a whole family
 
 A sequence of controlled tests with common forward thresholds and common join angles has rooms with a larger side weight
@@ -31,7 +11,6 @@ and a smaller side power after one common delay. The good contours, the determin
 When the power decreases by a fixed amount, the new rooms lie below the earlier sides.
 Source: `02-flags.tex:581–634,659–697`; `03-separation.tex:43–54,91–112,142–147,191–205`; `04-calculus.tex:34–77,95–158`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -263,7 +242,5 @@ theorem loweredSideRooms_after_common_delay (A : ControlledPacketTests F b R ℕ
       rw [read i (fun g => g.commonStart), start i] at past
       rw [read i (fun g => (g.room sign j).good u)]
       exact (rooms i).good sign j u past
-
-#print axioms loweredSideRooms_after_common_delay
 
 end Hilbert16.CleanRoom.JointGrowth

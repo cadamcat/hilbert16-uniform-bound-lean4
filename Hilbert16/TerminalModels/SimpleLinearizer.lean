@@ -103,6 +103,4 @@ theorem analytic_simple_root_linearizer (u : (Fin n → ℝ) → ℝ)
       have hHx : H x = 0 := by simpa only [hz] using hHslice x
       simp [hd, hxzero, hHx]
 
-#print axioms analytic_simple_root_linearizer
-
 end Hilbert16.TerminalModels

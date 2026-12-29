@@ -1,13 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Changes
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.FormulaSyntax
-import Hilbert16.CleanRoom.MonomialProducts
 import Hilbert16.CleanRoom.StoredFactors
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Monomial factors in differentiated formulas
 
@@ -18,7 +12,6 @@ generator, even when the number of powers occurring in an expression
 depends on its Taylor depth.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -45,12 +38,6 @@ of a bounded background in the scale formula. Source:
 def rows (F : FlagSignature m k) (γ : Space m) : List (Space m) :=
   ((List.finRange m).filter fun j => decide (used F γ j)).map F.coefficient
 
-theorem own_row {F : FlagSignature m k} {γ : Space m} {i : Fin m}
-    (dep : i ∉ range F.freeNode) (active : γ i ≠ 0) : F.coefficient i ∈ rows F γ := by
-  classical
-  exact List.mem_map.mpr ⟨i, List.mem_filter.mpr
-    ⟨List.mem_finRange _, decide_eq_true ⟨dep, i, active, .refl⟩⟩, rfl⟩
-
 open Classical in
 /-- Relative comparisons are made only for inverted divisors.
 A nonnegative-order monomial and its independent jets are kept
@@ -60,46 +47,7 @@ Source: `05-elimination.tex:178–182,283–306,452–461,523–525`. -/
 def costs (F : FlagSignature m k) (γ : Space m) : List (Space m) :=
   if exponentOfCoordinates m γ < 0 then -γ :: rows F γ else []
 
-/-- Collect opposing exponential factors before charging a
-generator, also inside analytic arguments and jets. -/
-def factors (F : FlagSignature m k) (f : PacketFormula d n m k) : List (Space m) :=
-  f.exponents.flatMap (costs F)
-
 open PacketFormula
-
-theorem whole_jet {d : ℕ} {F : FlagSignature m k} {γ : Space m}
-    (order : 0 ≤ exponentOfCoordinates m γ) (j : Fin n) :
-    factors F (PacketFormula.deriv j (.monomial γ) : PacketFormula d n m k) = [] := by
-  simp [factors,exponents,products,innerExponents,costs,exponentOfCoordinates_zero,
-    not_lt.mpr order]
-
-theorem inverted_jet {d : ℕ} {F : FlagSignature m k} {γ : Space m} {i : Fin m}
-    (neg : exponentOfCoordinates m γ < 0)
-    (dep : i ∉ range F.freeNode) (active : γ i ≠ 0) (j : Fin n) :
-    F.coefficient i ∈ factors F
-      (PacketFormula.deriv j (.monomial γ) : PacketFormula d n m k) := by
-  apply List.mem_flatMap.mpr
-  refine ⟨γ, by simp [exponents,products,innerExponents], ?_⟩
-  rw [costs,ite_eq_left neg]
-  exact List.mem_cons_of_mem _ (own_row dep active)
-
-/-- A signed exponential with a regular ordinary prefactor.
-The growing factor in its expanded derivative is absorbed in
-the net nonnegative monomial.
-Source: `05-elimination.tex:178–182,283–293,523–525`. -/
-theorem expanded_jet {F : FlagSignature m k} {γ ν : Space m}
-    (order : 0 ≤ exponentOfCoordinates m (γ + ν)) (j : Fin n) :
-    let b : PacketFormula d n m k :=
-      .analytic 1 (fun z => Complex.exp (z 0)) Set.univ (fun _ => .ordinary j)
-    let f := PacketFormula.mul (.mul (.mul (.const (-1)) b) (.monomial γ)) (.monomial ν)
-    factors F f = [] ∧ ∀ a ∈ f.exponents, 0 ≤ exponentOfCoordinates m a := by
-  simp [factors,exponents,products,joinTerm,innerExponents,costs,List.ofFn_succ,
-    exponentOfCoordinates_zero,not_lt.mpr order,order]
-
-theorem opposite {F : FlagSignature m k} (γ : Space m) :
-    factors F (PacketFormula.mul (.monomial γ) (.monomial (-γ)) :
-      PacketFormula d n m k) = [] := by
-  simp [factors,exponents,products,joinTerm,innerExponents,costs,exponentOfCoordinates_zero]
 
 /-- A width contributes its monomial and the factors of every
 triangular derivative. Unit operations have their own lists. -/
@@ -140,12 +88,6 @@ def inventory (F : FlagSignature m k) (ps : List Instruction) :
   | [] => []
   | c :: cs => change F ps c ++ inventory F (ps ++ c.instructions) cs
 
-/-- Multiplicities in an individual flattened expression can grow
-without changing the family of generators.
-Source: `05-elimination.tex:419–423,668–671`. -/
-def generated (generators : Finset (Space m)) (γ : Space m) : Prop :=
-  γ ∈ AddSubmonoid.closure (generators : Set (Space m))
-
 /-- Both sides are tested at current backgrounds.
 Source: `05-elimination.tex:69–82,118–131,283–293`. -/
 def moderate (γ : Space m) (scale : ℕ → Space m) (r : ℕ → ℝ) : Prop :=
@@ -154,10 +96,5 @@ def moderate (γ : Space m) (scale : ℕ → Space m) (r : ℕ → ℝ) : Prop :
     r a ^ N ≤ g ∧ r a ^ N ≤ g⁻¹
 
 end Factors
-
-#print axioms Factors.whole_jet
-#print axioms Factors.inverted_jet
-#print axioms Factors.expanded_jet
-#print axioms Factors.opposite
 
 end Hilbert16.CleanRoom

@@ -1,40 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularMeasuredChartReply
-import Hilbert16.CleanRoom.Calculus.ChartLeaf
-import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredChart
-import Hilbert16.CleanRoom.Calculus.ScheduledSweptOwnExtension
-import Hilbert16.CleanRoom.Calculus.ScheduledWeightedRate
-import Hilbert16.CleanRoom.Calculus.ShrinkChartPlans
-import Hilbert16.CleanRoom.CurveSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.GoodSweeps
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
 import Hilbert16.CleanRoom.WeightedCurves.SweepPlanRequests
-import Hilbert16.CleanRoom.WeightedCurves.SweptOwnPlans
-import Hilbert16.CleanRoom.WeightedCurves.WeightedChartCertificate
-import Hilbert16.MixedLayers.Weighted.Chart
-import Hilbert16.MixedLayers.Weighted.ColumnSweeps
-import Hilbert16.MixedLayers.Weighted.Dispersal
-import Hilbert16.MixedLayers.Weighted.Plan
-import Hilbert16.MixedLayers.Weighted.RawJet
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartFrame
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
-import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
-import Hilbert16.OneRateLayers.Pending.InitialUses
-import Hilbert16.RawPackets.ChartFrameCohortPlanTrace
+import Hilbert16.CleanRoom.Calculus.ScheduledMeasuredChart
+import Hilbert16.CleanRoom.Calculus.ScheduledWeightedRate
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedWeightedColumns
 /-! # Finite source classes on the selected weighted member
 
@@ -44,7 +10,6 @@ fitting the chart plan, and its own ordinary box fits the sweeps.
 Source: `03-separation.tex:91–112,149–172`; `04-calculus.tex:95–127,223–241`;
 `08-mixed.tex:1138–1225`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Refinement
@@ -126,7 +91,5 @@ theorem measuredWeightedOwnPlans {K : PacketCore (FlagLift F) F n b} (chart : Se
       exact PlannedBoundsWithinAtPrecision.onShrink (X := X.dispersal X.array rfl)
         (serve (E.fitChartRequest (requestTaylorFloor R 2)) labelsPaid wordsPaid δ hδ) trace.shrink
     exact transfer Q.core Q.data.plan trace.core trace.plan limited bounded
-
-#print axioms measuredWeightedOwnPlans
 
 end Hilbert16.CleanRoom.Refinement

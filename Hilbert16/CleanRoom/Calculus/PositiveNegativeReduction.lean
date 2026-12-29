@@ -1,21 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
 import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveAngularPresence
-import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
-import Hilbert16.CleanRoom.Calculus.PositiveChildren
-import Hilbert16.CleanRoom.Calculus.PositiveFringeCost
-import Hilbert16.CleanRoom.Calculus.PositiveInsideGap
-import Hilbert16.CleanRoom.Calculus.PositiveInsideSequences
 import Hilbert16.CleanRoom.Calculus.PositiveNegativeWeight
-import Hilbert16.CleanRoom.Calculus.PositiveSequential
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ActualInputs.CleanupCorrection
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.CleanRoom.Calculus.PositiveCeilingCore
+import Hilbert16.CleanRoom.Calculus.PositiveInsideGap
 /-! # The deleted children from their normalized jets
 
 The weight step of the deleted children is done for each configuration. When along a sequence of configurations and
@@ -26,7 +12,6 @@ the constant `1`. The normalized jets along sequences are the named premise `Neg
 the chain on a certified family through the points, the words and the germs.
 Source: `03-separation.tex:1335–1354`; `04-calculus.tex:301–309,494–558`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,8 +54,6 @@ theorem exists_level_scale (c : CoreConfiguration D continuation room words) :
     ⟨target.1, target.2.1, hq₁ q (le_of_max_le_left hqr) _ _ target.2.2⟩
   exact scale p.i p.t.sign p.t.band p.z p.hz (window p.i p.z fwd)
     ((c.O.ready_iff p.i Hs p.z.re).mpr (hq₂ q (le_of_max_le_right hqr) _ _ target.2.2))
-
-#print axioms exists_level_scale
 
 /-- The deleted children at a point have normalized jets: along every subword of the word of the point, the jet of the
 deleted child `a` is at most `exp (-(budget + 2 - a) Re Z_j)`. -/
@@ -141,41 +124,6 @@ theorem exists_level_bound (c : CoreConfiguration D continuation room words) :
         congr 1
         ring
 
-#print axioms exists_level_bound
-
 end CoreConfiguration
-
-/-- The named premise of the deleted children: along every sequence of configurations with angles below `1 / (q + 1)`
-and of their points ready at the levels `q`, the deleted children eventually have normalized jets. It is paid by the
-chain on a certified family through the points, the induction on the words and the germs.
-Source: `03-separation.tex:1211–1287,1335–1354`; `04-calculus.tex:494–534`. -/
-def NegativeChildSequences (D : PacketData C) (continuation : RoomComplexPathSupply C D) (room : Set (ComplexSpace n))
-    (words : PacketRequest m n k b) : Prop :=
-  ∀ (c : ℕ → CoreConfiguration D continuation room words) (p : ∀ q, (c q).Point),
-    (∀ q : ℕ, (c q).AnglesBelow (1 / ((q : ℝ) + 1))) →
-    (∀ q : ℕ, ForwardTarget (c q).A (rateGapLevelThreshold m (q : ℝ)) (p q).i (p q).z) →
-    (∀ q : ℕ, (c q).scaleAt (p q) ≤ 2 * (c q).epsAt (p q) * (c q).joinAt (p q)) →
-    ∀ᶠ q in atTop, (c q).ChildrenNormalized (p q)
-
-/-- The sequence statement of the deleted children from normalized deleted children along sequences: the level of a
-configuration is the larger of `q` and its own level of the weight step. Source: `04-calculus.tex:494–558`. -/
-theorem negativeSequences_of_children {D : PacketData C} {continuation : RoomComplexPathSupply C D}
-    {room : Set (ComplexSpace n)} {words : PacketRequest m n k b}
-    (children : NegativeChildSequences D continuation room words) :
-    NegativeSequences D continuation room words := by
-  classical
-  choose q₀ hq₀ using fun c : CoreConfiguration D continuation room words => c.exists_level_bound
-  choose q₁ hq₁ using fun c : CoreConfiguration D continuation room words => c.exists_level_scale
-  refine ⟨fun c q => max q (max (q₀ c) (q₁ c)), fun c p angles targets => ⟨1, ?_⟩⟩
-  have targets' : ∀ q : ℕ, ForwardTarget (c q).A (rateGapLevelThreshold m (q : ℝ)) (p q).i
-      (p q).z := fun q =>
-    ⟨(targets q).1, (targets q).2.1,
-      rateGapLevelThreshold_ready_mono (by exact_mod_cast le_max_left q (max (q₀ (c q)) (q₁ (c q)))) (targets q).2.2⟩
-  have scale : ∀ q : ℕ, (c q).scaleAt (p q) ≤ 2 * (c q).epsAt (p q) * (c q).joinAt (p q) := fun q =>
-    hq₁ (c q) _ ((le_max_right _ _).trans (le_max_right _ _)) (p q) (targets q)
-  filter_upwards [children c p angles targets' scale] with q normalized
-  exact hq₀ (c q) _ ((le_max_left _ _).trans (le_max_right _ _)) (p q) (targets q) normalized
-
-#print axioms negativeSequences_of_children
 
 end Hilbert16.CleanRoom

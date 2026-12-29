@@ -2,9 +2,8 @@ import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
 import Hilbert16.FlagPaths.EntireCapDefs
-import Hilbert16.FlagPaths.Pending.CapPhiBound
 import Hilbert16.FlagPaths.Pending.CapPhiDifferentiable
-import Hilbert16.FlagPaths.VertCalc
+import Hilbert16.FlagPaths.Pending.CapPhiBound
 noncomputable section
 
 namespace Hilbert16.FlagPaths

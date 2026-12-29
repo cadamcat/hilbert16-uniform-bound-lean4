@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.CorrectedStrips
-import Hilbert16.CleanRoom.Calculus.EnteringCorrectedFrame
+import Hilbert16.CleanRoom.Calculus.EnteringCorrectionReads
 import Hilbert16.CleanRoom.Calculus.EnteringHorizontalTaylor
-import Hilbert16.CleanRoom.Calculus.FlatTwoPointStrips
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
 /-! # Corrected frame trials through two prescribed columns
 
 Each old frame trial already reads its complex sheet and the high real
@@ -19,7 +8,6 @@ flat correction at a second real input, in one compact ordinary range.
 Source: `03-separation.tex:149–172`;
 `04-calculus.tex:101–127,695–786,839–869,1077–1086`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -90,40 +78,5 @@ theorem StripTests.exists_two_column_corrections (O : StripTests n b ι)
     change O'.value i (u (pick i)) = fun j => (curve (pick i) (u (pick i)) j : ℂ) at eq
     rw [O'.real_value i (u (pick i))] at eq
     exact funext fun j => Complex.ofReal_injective (congrFun eq j)
-
-/-- Every sufficiently late selection of matched trial columns has
-corrected strips which keep the complex inputs, the starts, and the
-frame jets, and hit the prescribed real inputs. -/
-theorem FrameTrials.exists_match_two_columns (X : FrameTrials C near order A)
-    (opened : IsOpen near') (fit : X.box ⊆ near')
-    (ordinary : ∀ x ∈ near', (fun j => (x j).re) ∈ C.ordinaryDomain)
-    (narrow : X.tests.width ≤ 1) (u : ι → ℝ) (curve : ι → ℝ → Space n)
-    (height : ∀ i, |(X.point i).im| ≤ 1) (close : ∀ i, |u i - (X.point i).re| ≤ 1)
-    (modulus : VanishingModulus) (short : ∀ i, |u i - (X.point i).re| ≤ modulus.value (X.point i).re)
-    {B : ℝ} (B0 : 0 ≤ B)
-    (smooth : ∀ i j t, t ∈ uIcc (X.point i).re (u i) → ContDiffAt ℝ (order + 4 : ℕ) (fun s => curve i s j) t)
-    (jets : ∀ i j e, e ≤ order + 3 →
-      realJet e (fun s => (curve i s j : ℂ)) (X.point i).re =
-        realJet e (fun s => (X.tests.reference i s j : ℂ)) (X.point i).re)
-    (bounds : ∀ i j t, t ∈ uIcc (X.point i).re (u i) →
-      ‖realJet (order + 4) (fun s => (curve i s j : ℂ)) t‖ ≤ B) :
-    ∃ U : ℝ, ∀ {κ : Type} (pick : κ → ι), (∀ i, U ≤ (X.point (pick i)).re) →
-      ∃ Y : FrameTrials C near' order (A.reindex pick),
-        Y.start = (fun i => X.start (pick i)) ∧ Y.sign = (fun i => X.sign (pick i)) ∧
-        Y.band = (fun i => X.band (pick i)) ∧ Y.point = (fun i => X.point (pick i)) ∧
-        (∀ i, Y.input i = X.input (pick i)) ∧ ∀ i, Y.tests.reference i (u (pick i)) = curve (pick i) (u (pick i)) := by
-  obtain ⟨U, box, compact, inside, correct⟩ := X.tests.exists_two_column_corrections X.box_compact opened fit
-    X.range narrow (order + 1) X.point u curve height close modulus short B0 smooth jets bounds
-  refine ⟨U, fun {κ} pick big => ?_⟩
-  let X₀ := X.reindex pick
-  obtain ⟨ψ, μ, size, range, exactTarget, exactColumn, preserved⟩ := correct pick big
-  let Y := X₀.corrected ψ narrow ⟨μ, size⟩ compact inside range (fun x hx => ordinary _ (inside hx))
-    (fun i e he j => preserved i j e (Nat.lt_succ_iff.mpr he))
-  refine ⟨Y, rfl, rfl, rfl, rfl, fun i => ?_, exactColumn⟩
-  exact congrArg (fun x => Fin.append x (fun l => Complex.exp ((A.test (pick i)).path.freeLog (X.point (pick i)) l)))
-    (exactTarget i)
-
-#print axioms StripTests.exists_two_column_corrections
-#print axioms FrameTrials.exists_match_two_columns
 
 end Hilbert16.CleanRoom

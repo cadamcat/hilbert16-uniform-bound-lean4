@@ -1,39 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealOrdinaryBranch
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.PacketRealImplicitRoom
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealOrdinaryGraphInput
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.CostLoss
-import Hilbert16.CleanRoom.Calculus.LabelPull
-import Hilbert16.CleanRoom.Calculus.MarkEvaluation
-import Hilbert16.CleanRoom.Calculus.NodeDemands
 import Hilbert16.CleanRoom.Calculus.OwnSize
-import Hilbert16.CleanRoom.Calculus.PaidBounds
-import Hilbert16.CleanRoom.Calculus.PulledCore
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.RoomPulledCore
-import Hilbert16.CleanRoom.Calculus.ScheduledGrowthExponents
 import Hilbert16.CleanRoom.Calculus.ScheduledOldPrefixes
-import Hilbert16.CleanRoom.Calculus.SeriesCore
-import Hilbert16.CleanRoom.Calculus.SeriesLabels
-import Hilbert16.CleanRoom.Calculus.SheetCoverage
-import Hilbert16.CleanRoom.Calculus.SolvedBounds
-import Hilbert16.CleanRoom.Calculus.SolvedCores
-import Hilbert16.CleanRoom.Calculus.SolvedReads
-import Hilbert16.OrdinaryPacketPackages.Sharp.Core
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.MarkEvaluation
 /-! # The estimates of a solved member on the bands
 
 On one controlled family let the sheets of the graph over all points at or below the sides be read, at finitely many old labels
@@ -42,7 +13,6 @@ requested occurrences. Its raw functions, those of its backgrounds and the backg
 which the differentiated bounds ask.
 Source: `03-separation.tex:78–112,149–205`; `04-calculus.tex:46–77,90–158,905–1004,1018–1105`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -73,13 +43,6 @@ def bandSize {W : PacketRequest m n k b} {ι : Type} (T : ControlledPacketTests 
 
 def bandMass {W : PacketRequest m n k b} {ι : Type} (T : ControlledPacketTests F b W ι) (K p : ℝ) (i : ι) (sign : Bool) (j : Fin m) (z : ℂ) : ℝ :=
   K * defectSize ((T.test i).geometry.determination sign j) j p z
-
-/-- Two finite families of finite sets have a common finite bound. -/
-theorem exists_common_finset {α β : Type*} (Y : Finset α) (f g : α → Finset β) :
-    ∃ t : Finset β, (∀ y ∈ Y, f y ⊆ t) ∧ ∀ y ∈ Y, g y ⊆ t := by
-  classical
-  exact ⟨Y.biUnion f ∪ Y.biUnion g, fun y hy => (Finset.subset_biUnion_of_mem f hy).trans Finset.subset_union_left,
-    fun y hy => (Finset.subset_biUnion_of_mem g hy).trans Finset.subset_union_right⟩
 
 section Labels
 
@@ -128,14 +91,6 @@ theorem labelInventory_growth {c : ℝ} (c0 : 0 < c) (Y : Finset (Bool × Packet
   exact bounds y g U hU same D input V z hz C size mass Λ
     (read.mono (sub y hy) le le_rfl le_rfl le_rfl) mass0 (le'.trans far) (hC.trans up) (hs.trans up)
 
-/-- Finitely many labels of the solved core at one set of old labels.
-Source: `03-separation.tex:91–112`, `04-calculus.tex:46–77,95–127`. -/
-theorem exists_label_growth {c : ℝ} (c0 : 0 < c) (Y : Finset (Bool × PacketLabel m)) :
-    ∃ t : Finset (OldItem m q), (∀ y ∈ Y, coverItems (contextSymbols S) A clean hA y.1 y.2 ⊆ t) ∧
-      ∀ N, ∃ N', LabelsGrow A clean hA G c Y t N N' :=
-  ⟨_, fun y hy => Finset.subset_union_left.trans (Finset.subset_biUnion_of_mem
-    (labelInventory (S := S) A clean hA c0) hy), labelInventory_growth A clean hA c0 Y⟩
-
 theorem labelInventory_finite {c : ℝ} (c0 : 0 < c) :
     FiniteFactors (labelInventory (S := S) A clean hA c0) := by
   classical
@@ -175,36 +130,6 @@ theorem exists_label_items {c : ℝ} (c0 : 0 < c) :
   obtain ⟨N', grow⟩ := labelInventory_growth (G := G) A clean hA c0 Y N
   refine ⟨N', grow.mono (Finset.biUnion_subset.mpr fun y hy => ?_) le_rfl⟩
   exact (finite.contains y).trans (Finset.subset_biUnion_of_mem _ hy)
-
-#print axioms labelInventory_finite
-#print axioms exists_label_items
-
-variable {A clean hA} in
-/-- The order which pays label growth can increase with the finite label set and the length of the words, while
-reading the same old labels. Source: `03-separation.tex:91–112`; `04-calculus.tex:95–127,288–304`. -/
-theorem exists_monotoneLabelOrders {c : ℝ} (τ : Bool × PacketLabel m → Finset (OldItem m q))
-    (reads : ∀ (Y : Finset (Bool × PacketLabel m)) (N : ℕ),
-      ∃ M, LabelsGrow A clean hA G c Y (Y.biUnion τ) N M) :
-    ∃ order : Finset (Bool × PacketLabel m) → ℕ → ℕ,
-      (∀ {Y Z N N'}, Y ⊆ Z → N ≤ N' → order Y N ≤ order Z N') ∧
-      ∀ Y N, LabelsGrow A clean hA G c Y (Y.biUnion τ) N (order Y N) := by
-  classical
-  choose order pays using fun y : Bool × PacketLabel m => reads {y}
-  let bound (Y : Finset (Bool × PacketLabel m)) (N : ℕ) :=
-    Y.sup fun y => (Finset.range (N + 1)).sup (order y)
-  refine ⟨bound, ?_, ?_⟩
-  · intro Y Z N N' sub le
-    change Y.sup (fun y => (Finset.range (N + 1)).sup (order y)) ≤
-      Z.sup (fun y => (Finset.range (N' + 1)).sup (order y))
-    exact Finset.sup_le fun y hy => (Finset.sup_mono (Finset.range_mono (Nat.succ_le_succ le))).trans
-      (Finset.le_sup (f := fun z => (Finset.range (N' + 1)).sup (order z)) (sub hy))
-  · intro Y N y hy
-    have read : LabelsGrow A clean hA G c {y} (τ y) N (order y N) := by
-      simpa only [Finset.singleton_biUnion] using pays y N
-    have index : N ∈ Finset.range (N + 1) := Finset.mem_range.mpr (Nat.lt_succ_self N)
-    have order_le : order y N ≤ bound Y N :=
-      (Finset.le_sup (f := order y) index).trans (Finset.le_sup (f := fun z => (Finset.range (N + 1)).sup (order z)) hy)
-    exact (read.mono (Finset.subset_biUnion_of_mem τ hy) order_le) y (Finset.mem_singleton_self y)
 
 end Labels
 
@@ -365,9 +290,5 @@ theorem marked_of_reads {Y Y' : Finset (Bool × PacketLabel m)} (labels : Labels
       hz.2 (fun j e => owned_below owned region e) (ownerRegion_below _ region)
 
 end Core
-
-#print axioms exists_label_growth
-#print axioms exists_monotoneLabelOrders
-#print axioms marked_of_reads
 
 end Hilbert16.CleanRoom.Series

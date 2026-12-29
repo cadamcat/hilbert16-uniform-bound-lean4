@@ -1,20 +1,7 @@
-import Hilbert16.Blueprint.Elimination.MixedLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibraryFamilyExplicit
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.BoxKernels.DampedMixed.Passage
-import Hilbert16.BoxKernels.DampedMixed.Room
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.MixFamily
 import Hilbert16.BoxKernels.SimpleZero.MixedSpec
+import Hilbert16.BoxKernels.SimpleZero.MixFamily
+import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedDampedLibraryFamilyExplicit
 /-!
 # Damped mixed rooms with explicit lower bounds
 
@@ -156,14 +143,6 @@ def zeroRoomData (k n : ℕ) (r : Fin n → ℚ) (fb R : ℝ) : MixedRoomData wh
   stateRadius := R / 2
   parameterRadius := R / 2
   profileRadius := R / 4
-
-theorem mixedRoomData_simpleZeroSpec (Fm : SimpleZeroForm N) (κ : ℝ)
-    (ω0 : Space N.factor.ordinaryCount)
-    (hω0 : ∃ x ∈ Fm.supp,
-      ‖ω0 - N.factor.ordinary (fun i => x (Fin.castAdd 2 i))‖ < Fm.radius / 4) :
-    mixedRoomData (simpleZeroSpec Fm κ ω0 hω0) =
-      zeroRoomData N.factor.ordinaryCount N.profiles.count N.profiles.clockPower
-        ((|κ| + 1) * Fm.rem.bound) Fm.radius := rfl
 
 /-- A finite family of explicit damped rooms with libraries covering the
 realized ordinary blocks; every room is bounded below by the explicit lower

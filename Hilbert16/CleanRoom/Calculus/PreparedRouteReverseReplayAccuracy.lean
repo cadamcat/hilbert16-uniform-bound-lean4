@@ -1,23 +1,8 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.QuantitativeInverse.NumericalWidth
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.AmbientJet
-import Hilbert16.Blueprint.Elimination.TaylorAtoms.TransverseCenter
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
-import Hilbert16.CleanRoom.CutRoom
-import Hilbert16.CleanRoom.TrackedRegime
-import Hilbert16.EliminationBounds.TaylorAtoms
-import Hilbert16.EliminationCharts.FullReplayJets
-import Hilbert16.EliminationCharts.SegmentTaylor
-import Hilbert16.EliminationCharts.TaylorErrors
 import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.CleanRoom.Calculus.PreparedRouteOrdinarySegment
+import Hilbert16.EliminationBounds.TaylorAtoms
 /-! # Finite differentiated accuracy of the selected reverse Taylor replay -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -105,7 +90,5 @@ theorem prepared_reverseTaylor_accuracy
       exact mul_le_mul dim (mul_le_mul two (mul_le_mul_of_nonneg_left scale hM.le)
         (by positivity) (by positivity)) (by positivity) (by positivity)
     _ = K * ρ.value a ^ accuracy := by unfold K; rw [mul_pow]; ring
-
-#print axioms prepared_reverseTaylor_accuracy
 
 end Hilbert16.CleanRoom.Route

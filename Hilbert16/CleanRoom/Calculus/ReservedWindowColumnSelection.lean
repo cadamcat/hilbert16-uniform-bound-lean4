@@ -1,33 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.BranchReads
-import Hilbert16.CleanRoom.Calculus.EnteringPreparedTargets
-import Hilbert16.CleanRoom.Calculus.ExpensiveColumnWindow
-import Hilbert16.CleanRoom.Calculus.LeftSlackBlocks
-import Hilbert16.CleanRoom.Calculus.LevelThreshold
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.PreparedBeforeData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceData
-import Hilbert16.CleanRoom.Calculus.PreparedReferenceWindowTrials
-import Hilbert16.CleanRoom.Calculus.PreparedServedColumnTrials
-import Hilbert16.CleanRoom.Calculus.PreparedServedColumnTrialsReserve
 import Hilbert16.CleanRoom.Calculus.PreparedSheetColumnSelection
-import Hilbert16.CleanRoom.Calculus.TargetTrials
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.WindowFrame
-import Hilbert16.CleanRoom.Calculus.WindowRoomService
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.CleanRoom.ListedLawDefs.RoomService
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.OwningSymbols.ColumnPoints
-import Hilbert16.RequestRooms.AngularRooms
+import Hilbert16.CleanRoom.Calculus.PreparedServedColumnTrialsReserve
 /-! # The prepared family at expensive sheet columns
 
 A complex Taylor target may be read from several safe columns.
@@ -38,7 +10,6 @@ Source: `03-separation.tex:91–124,149–172`;
 `04-calculus.tex:46–77,101–127,795–855,1077–1086`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -131,7 +102,6 @@ private theorem exists_preparedExpensivePairs_onRoom (chart : WideChart C) {Seq 
   · intro a u pair ready
     exact ⟨⟨(a, u), pair, ready⟩, rfl, rfl⟩
 
-
 /-- Serve all ready expensive pairs on the selected earlier interval
 using a fitted ordinary probe. The correction stays in the open service
 room and both exact inputs are kept at the old reading cut.
@@ -192,59 +162,5 @@ theorem exists_prepared_expensive_column_trials_reserved_onRoom (chart : WideCha
   obtain ⟨b, sourceEq, columnEq⟩ := selected a u pair initial
   obtain ⟨j, eq⟩ := covers b (by simpa only [TargetData.reindex, Function.comp_apply, sourceEq] using later)
   exact ⟨j, (congrArg source eq).trans sourceEq, (congrArg column eq).trans columnEq⟩
-
-/-- Serve all ready expensive pairs on the selected earlier interval
-and keep the exact two inputs at the old reading cut. -/
-theorem exists_prepared_expensive_column_trials_reserved (chart : WideChart C) {Seq : FlagSequence F} (sat : Saturated Seq)
-    {T : TargetData chart.chart (order + 3) J M E N A κ}
-    {oldReserve span : ℝ} (old0 : 0 ≤ oldReserve)
-    (fitBack : W.Refines (W.withBackstep (W.backstep + oldReserve) (le_add_of_nonneg_right old0)))
-    {depth : RayDepth chart.chart}
-    (service : WindowServesRoomsAt chart.chart mark order power near depth jets
-      (W.withBackstep (W.backstep + oldReserve) (le_add_of_nonneg_right old0)) side lead)
-    (weight : side ≤ R.minimumSideWeight) (joins : ∀ j, 4 * R.maximumJoinEpsilon j ≤ W.maximumJoinEpsilon j)
-    (jet : jets ≤ R.jetOrder) (taylor : jets ≤ R.taylorOrder) (backstep : R.backstep + span ≤ W.backstep)
-    (rooms : A.InAngularRooms) (angular : D.reference.InAngularRooms) (shape : LeftSlack.BlockShape F)
-    {inner : ℝ} (less : inner < power) (powers : ∀ i, (D.reference.test i).geometry.sidePower ≤ inner)
-    (paths : ∀ i, (D.reference.test i).path = (A.test i).path)
-    (opened : IsOpen near') (ordinary : ∀ x ∈ near', (fun j => (x j).re) ∈ chart.chart.ordinaryDomain)
-    (fit : near' ⊆ near) (oldRoom : near' ⊆ W.ordinary.larger)
-    {step radius : ℝ} (span0 : 0 < span) (step0 : 0 ≤ step) (stepLead : lead ≤ step) (early : span + oldReserve + step + 3 ≤ reserve)
-    (radius0 : 0 < radius) (ballFit : ball (Blueprint.complexify b) radius ⊆ near')
-    (orders : order + 3 ≤ J) (M0 : 0 < M) (E0 : 0 ≤ E)
-    {Hcurve : RateThreshold m} (commonCurve : CommonFar A Hcurve) {B : ℝ} (B0 : 0 ≤ B)
-    (curve : ∀ a u, T.ExpensivePair a u → Hcurve.Ready (A.test (T.member a)).path (T.point a).re →
-      |u - (T.point a).re| ≤ 1 → ∀ t ∈ uIcc (T.point a).re u, ∀ j,
-        ContDiffAt ℝ (order + 4 : ℕ) (fun s => T.curve a s j) t ∧
-        ‖realJet (order + 4) (fun s => (T.curve a s j : ℂ)) t‖ ≤ B)
-    (slow : T.Slow) (centre : ∀ a, Blueprint.complexify (T.curve a (T.point a).re) ∈ ball (Blueprint.complexify b) (radius / 3)) :
-    ∃ (H : RateThreshold m), CommonFar A H ∧
-      ∃ (ν : Type) (pick : ν → κ) (u : ν → ℝ)
-        (Y : WindowFrameTrials chart.chart near' order (D.reference.reindex (T.member ∘ pick)))
-        (S : WindowFrameServing chart.chart mark power W Y)
-        (long : WindowFrameServing chart.chart mark power
-          (W.withBackstep (W.backstep + oldReserve) (le_add_of_nonneg_right old0)) Y),
-        FloorAfterStarts long.actual ∧ S.actual = long.actual.weaken fitBack rfl ∧
-        (∀ a, (S.actual.test a).geometry.commonStart = (T.point (pick a)).re - span) ∧
-        (∀ a, Y.sign a = T.sign (pick a) ∧ Y.band a = T.band (pick a) ∧ Y.point a = T.point (pick a)) ∧
-        (∀ a, Y.input a = Fin.append (T.target (pick a))
-          (fun l => Complex.exp ((A.test (T.member (pick a))).path.freeLog (T.point (pick a)) l))) ∧
-        (∀ a, Y.tests.reference a (u a) = T.curve (pick a) (u a)) ∧
-        (∀ a, T.ExpensivePair (pick a) (u a) ∧ |u a - (T.point (pick a)).re| ≤ W.safeIntervalLength ∧
-          |u a - (T.point (pick a)).re| ≤ 1) ∧
-        ∀ a u₀, T.ExpensivePair a u₀ → H.Ready (A.test (T.member a)).path (T.point a).re →
-          ∃ j, pick j = a ∧ u j = u₀ := by
-  have small : 0 < radius / 3 := by linarith
-  let probe := concentricRoom b small
-  have boxed : closure probe.larger ⊆ closedBall (Blueprint.complexify b) (2 * (radius / 3)) :=
-    closure_ball_subset_closedBall
-  have probeFit : closure probe.larger ⊆ near' :=
-    boxed.trans ((closedBall_subset_ball (by linarith)).trans ballFit)
-  exact exists_prepared_expensive_column_trials_reserved_onRoom (T := T) (D := D) chart sat old0
-    fitBack service weight joins jet taylor backstep rooms angular shape less powers paths opened ordinary
-    fit oldRoom span0 step0 stepLead early probe probeFit orders M0 E0 commonCurve B0 curve slow centre
-
-#print axioms exists_prepared_expensive_column_trials_reserved_onRoom
-#print axioms exists_prepared_expensive_column_trials_reserved
 
 end Hilbert16.CleanRoom

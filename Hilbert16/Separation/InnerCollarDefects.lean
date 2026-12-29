@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BandComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.CutoffEnvelope
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.InnerBackgroundDecay
 import Hilbert16.Separation.InnerProxyData
-import Hilbert16.Separation.InnerSourceCosts
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.RateDefects
-import Hilbert16.Separation.SecondaryCosine
+import Hilbert16.Separation.InnerBackgroundDecay
 /-!
 # Adjacent determinations and join damping at an inner level
 
@@ -252,9 +236,3 @@ theorem combineCoupledFarThresholds_ready {base : CoupledFarThreshold G}
     h e (List.mem_append_right _ (List.mem_flatMap.mpr ⟨q, List.mem_finRange q, he⟩))⟩
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_adjacent_band_join_estimate_at
-#print axioms Hilbert16.Separation.join_cutoff_defect_le_inputs
-#print axioms Hilbert16.Separation.exists_join_damping_threshold_at
-#print axioms Hilbert16.Separation.combineCoupledFarThresholds_ready
-#print axioms Hilbert16.Separation.exists_adjacent_logarithm_decay_at

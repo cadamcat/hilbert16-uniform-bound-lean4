@@ -1,9 +1,6 @@
 import Mathlib.Logic.Equiv.Fin.Basic
 import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ComplexRecipe
 import Hilbert16.MixedLayers.Pending.MixedSepExpansion.ChargeTerms
-import Hilbert16.MixedLayers.SeparatedComplexRecipe
 /-! # Regrouping the numbered slots of a derivative recipe -/
 
 noncomputable section

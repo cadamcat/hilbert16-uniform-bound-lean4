@@ -1,18 +1,6 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
 import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.LiftedDerivatives
-import Hilbert16.PacketCalculus.LiftedEvaluation
-import Hilbert16.PacketCalculus.MonomialFormula
 import Hilbert16.PacketCalculus.OwningScaleFunctions
 /-!
 # Actual owning-band logarithmic derivative symbols
@@ -111,48 +99,4 @@ def owningDerivativeEvaluation (E : PacketEvaluation C T) (sign : Bool)
   evaluationOfLocalCoverage _ _ _ (E.lift sign i)
     (owningDerivative_local_coverage E sign i slot)
 
-/-- Every ambient jet realizes the exact owning-band formula, on the
-entire original band. Source: 04-calculus.tex:95–109,356–402. -/
-def owningDerivativeFormulaEvaluation (E : PacketEvaluation C T) (sign : Bool)
-    (i : Fin m) (slot : ComplexDerivativeSlot (n + k)) :
-    FormulaEvaluation E (owningSymbolFormula C sign i slot)
-      (T.geometry.room sign i).domain where
-  atom_domains := by
-    intro a ha
-    have ha' : a = PacketAtom.logarithm sign i i := by
-      simpa [owningSymbolFormula, PacketFormula.atoms] using ha
-    subst a
-    exact Subset.rfl
-  jet := (owningDerivativeEvaluation E sign i slot).jet
-  local_formula := by
-    intro z hz
-    obtain ⟨W, room, _, hWz, htag, hcoverage⟩ :=
-      owningDerivative_local_coverage E sign i slot z hz
-    have hroom : T.input z ∈ room.domain := hcoverage z ⟨hWz, hz⟩
-    refine ⟨room.domain, room.atomValues, room.domain_open, hroom, ?_, ?_, ?_⟩
-    · intro a ha
-      have ha' : a = PacketAtom.logarithm sign i i := by
-        simpa [owningSymbolFormula, PacketFormula.atoms] using ha
-      subst a
-      refine ⟨room.logarithm i,
-        (room.logarithm_lift i).trans (htag.trans (E.logarithm_lift sign i i).symm),
-        fun y hy => ((room.mem_domain y).mp hy).1 i, ?_⟩
-      intro y _
-      simp [CurrentRoom.atomValues, PacketAtom.function]
-    · intro y _
-      simp [owningSymbolFormula, PacketFormula.RegularAt]
-    · intro word
-      rw [owningDerivative_formula room slot]
-      exact evaluation_jet_at_representative (owningDerivativeEvaluation E sign i slot) hz
-        ⟨room, hroom, htag⟩ word
-
 end Hilbert16.PacketCalculus
-
-#print axioms Hilbert16.PacketCalculus.owningDerivative_smooth
-#print axioms Hilbert16.PacketCalculus.owningDerivative_overlap
-#print axioms Hilbert16.PacketCalculus.owningDerivativeFunction
-#print axioms Hilbert16.PacketCalculus.owningDerivative_formula
-#print axioms Hilbert16.PacketCalculus.owningDerivative_local_formula
-#print axioms Hilbert16.PacketCalculus.owningDerivative_local_coverage
-#print axioms Hilbert16.PacketCalculus.owningDerivativeEvaluation
-#print axioms Hilbert16.PacketCalculus.owningDerivativeFormulaEvaluation

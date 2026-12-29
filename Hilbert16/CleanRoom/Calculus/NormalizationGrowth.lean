@@ -1,13 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.JetFiltration
 import Hilbert16.CleanRoom.Calculus.SegmentTaylor
 import Hilbert16.OrdinaryProducers.SectionBackgroundTransition
 /-! # The derivatives of the normalizations of a frame
@@ -18,7 +10,6 @@ derivatives of the retained backgrounds are bounded. The multiple depends on the
 alone.
 Source: `02-flags.tex:17–49`; `03-separation.tex:187–204`; `04-calculus.tex:95–109,407–429`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -289,8 +280,5 @@ theorem exists_normalization_growth (F : FlagSignature m k) (n N : ℕ) (M : ℝ
   have up : 0 ≤ C r.band * (s + 1) := mul_nonneg (C0 _) (by linarith)
   refine le_trans (Real.log_le_iff_le_exp (zero_lt_one.trans_le (le_max_left _ _)) |>.mpr (max_le (Real.one_le_exp up) bound))
     (mul_le_mul_of_nonneg_right total (by linarith))
-
-#print axioms exists_germ_growth
-#print axioms exists_normalization_growth
 
 end Hilbert16.CleanRoom.Series

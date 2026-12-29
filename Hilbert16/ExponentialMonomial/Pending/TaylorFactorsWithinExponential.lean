@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
 import Hilbert16.ExponentialMonomial.Pending.TaylorFactorsWithinBasic
-import Hilbert16.ExponentialMonomial.TaylorTerms
 /-! # Finite Taylor powers and exponentials keep the original factor set -/
 
 noncomputable section

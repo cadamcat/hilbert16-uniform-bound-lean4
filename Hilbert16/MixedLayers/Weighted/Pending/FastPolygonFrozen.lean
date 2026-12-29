@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedRoomData2
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastCentralPassage.Polygon
-import Hilbert16.MixedLayers.FastCentralPassage.Room
+import Hilbert16.MixedLayers.Weighted.Pending.FastSideSolution
 import Hilbert16.MixedLayers.Pending.MixedCoefficientBoxOpen
 import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonOKOpen
 import Hilbert16.MixedLayers.Weighted.Pending.FastPolygonSides
-import Hilbert16.MixedLayers.Weighted.Pending.FastSideSolution
 noncomputable section
 
 namespace Hilbert16.MixedLayers

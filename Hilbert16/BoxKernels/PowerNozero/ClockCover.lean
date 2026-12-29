@@ -1,14 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.ClockSet
 import Hilbert16.BoxKernels.PowerNozero.Pending.ClockSetBounded
-import Hilbert16.BoxKernels.PowerNozero.ShortPres
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # The compact set of power-clock passage arguments of a nozero box
 
@@ -218,8 +208,5 @@ theorem clockSet_sub_inputs (hlam : N.clockPower ≠ 0)
   have hB := N.factor.field.bound_positive
   have hl : 0 < |(N.clockPower : ℝ)| := abs_pos.mpr (by exact_mod_cast hlam)
   exact state_room_margin N.factor.radius_positive him (by positivity) hsmall hy.2.2.2
-
-#print axioms clockSet_slack
-#print axioms clockSet_sub_inputs
 
 end Hilbert16.BoxKernels

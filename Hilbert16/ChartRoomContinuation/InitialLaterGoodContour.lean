@@ -1,11 +1,6 @@
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.PackageProofs.RetainedContours.Construction.Nesting
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomEstPart1
-import Hilbert16.PackageProofs.RetainedContours.Construction.RoomPart1
 /-! # The later good contours above an earlier upper boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -44,7 +39,5 @@ theorem initialSetup_upper_le_later_good
             (T.lroot_lt sign prev (show (0 : Fin 4) < 3 by decide) late).le
           exact previousGood.trans (prevRoom.trans adjacent)
   exact byIndex i.val i.isLt order
-
-#print axioms initialSetup_upper_le_later_good
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

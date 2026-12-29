@@ -1,30 +1,10 @@
 import Hilbert16.Blueprint.Kernels
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.BoxKernels.DampedMixed.Kernel
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AppendedSourceCall
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.ExpressionStateGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.FiniteBlockLinearMaps
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAdmission
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleAnchors
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedMiddleSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedDampedPreparedSource
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedFirstTransferGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleAnchorExpressions
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedMiddleCallGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedRecenteredSpec
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalArgumentExpressions
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedReciprocalCut
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceArgumentGraph
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.SourceArgumentGraphRegimes
-import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
-import Hilbert16.RawPackets.TerminalRegimeGraphDefs
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-! # Same-source values and independent regimes on the actual middle call graph -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Set Hilbert16.Blueprint Hilbert16.Graphs
@@ -58,11 +38,6 @@ theorem mixedMiddleCallGraph_branch_actual (swapped : Bool) (R : KernelJetRewrit
     (fun j => (mixedMiddleCallExpressions C V.cut swapped R j).eval
       (Fin.append x ((mixedFirstTransferGraph C V.cut R hzero).branch x))) = _
   rw [mixedMiddleCallExpressions_eval,mixedMiddleAnchorExpressions_eval C V.cut V.cut_positive.le swapped R hzero hx hcut]
-
-theorem mixedMiddleCallCalls_sources (R : KernelJetRewriting K words)
-    (sources : ∀ j, PrimitiveLibraryChartCohortSources (mixedFirstTransferCalls R j).primitive.library) :
-    ∀ j, PrimitiveLibraryChartCohortSources (mixedMiddleCallCalls C V R j).primitive.library :=
-  terminalSourceArgumentGraph_sources (mixedFirstTransferCalls R) V.middleCall sources V.source.sources
 
 /-- The full original middle anchor is the literal new coordinate block,
 so the SAME independent chamber, auxiliary guard and canonical library

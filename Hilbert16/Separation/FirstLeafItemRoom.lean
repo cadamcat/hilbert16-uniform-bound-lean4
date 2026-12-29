@@ -1,18 +1,8 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
-import Hilbert16.Blueprint.FlagCalculus.Isolation
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Separation.ChildRequestAt
 import Hilbert16.Separation.FirstLeafRootRequest
-import Hilbert16.Separation.TerminalRequestAt
+import Hilbert16.CleanRoom.Calculus.FirstLeafBackgroundDomains
 /-!
 # A room inside the item domains of the first-leaf chain
 

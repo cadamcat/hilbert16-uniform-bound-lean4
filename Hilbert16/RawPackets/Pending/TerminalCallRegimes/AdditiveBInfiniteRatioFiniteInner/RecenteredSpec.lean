@@ -1,6 +1,5 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.RawPackets.AdditiveBWorkingRoom
 /-! # Smaller additive source boxes around interior reference values
 
@@ -9,7 +8,6 @@ state and ordinary centers and their radii change.
 Source: 06-additive.tex:62–86; 10-terminal.tex:973–989.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets.AdditiveBActionNormalization
 open Hilbert16.Blueprint

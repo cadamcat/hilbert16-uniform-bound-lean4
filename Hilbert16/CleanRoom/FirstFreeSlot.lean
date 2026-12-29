@@ -1,11 +1,7 @@
 import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
 import Hilbert16.CleanRoom.History
 /-! # The first free scale differentiated by an independent word -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Calculation
@@ -33,7 +29,5 @@ theorem first_free_slot {m n k : ℕ} (F : FlagSignature m k)
   obtain ⟨l,hl,minimal⟩ := Finset.exists_min_image S F.freeNode member
   exact ⟨l,(Finset.mem_filter.mp hl).2,fun j b mem =>
     minimal j (Finset.mem_filter.mpr ⟨Finset.mem_univ _,b,mem⟩)⟩
-
-#print axioms first_free_slot
 
 end Hilbert16.CleanRoom.Calculation

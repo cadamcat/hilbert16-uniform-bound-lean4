@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ScheduledFringeMass
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialLogPerturbation
-import Hilbert16.Separation.SmallReferenceTaylor
 /-! # Cutoff logarithms of moderate size
 
 When the earlier reference is at most the fourth power of the
@@ -12,7 +6,6 @@ present one, the polylogarithmic factor in the gap speed is
 absorbed by the present speed.
 Source: `02-flags.tex:305–336`, `03-separation.tex:959–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -79,7 +72,5 @@ theorem fringeModerate (A : ControlledPacketTests F b R ι) (pos : 0 < K) :
   change K / P.rate j u * (P.rate r u - P.rate j u) ≤ P.referenceLog r u - P.referenceLog j u at bd
   rw [mul_sub, div_mul_cancel₀ _ speed.ne'] at bd
   linarith
-
-#print axioms fringeModerate
 
 end Hilbert16.CleanRoom.Route

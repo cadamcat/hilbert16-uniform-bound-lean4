@@ -1,19 +1,8 @@
 import Hilbert16.Blueprint.Dynamics
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
 import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
 /-! # The real gap at a free-to-dependent boundary -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -182,7 +171,5 @@ theorem interpolatedPath_free_dependent_boundary_limits
           (div_le_div_of_nonneg_left (epos.le.trans upper)
             (div_pos (pow_pos (zero_lt_one.trans_le hH) 2) Cpos) lower)
       _ = _ := by field_simp
-
-#print axioms interpolatedPath_free_dependent_boundary_limits
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

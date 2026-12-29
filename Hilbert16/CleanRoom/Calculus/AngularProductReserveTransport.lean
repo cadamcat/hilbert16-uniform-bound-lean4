@@ -1,37 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
 import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
 import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularProductReserveLabels
 import Hilbert16.CleanRoom.Calculus.AngularTailReserveTransport
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.CongruenceSourceFactors
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.MultiplierControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalTailFactors
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.TailFactorMonotone
-import Hilbert16.IndependentDerivatives.SourceControls.ProductTail
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.NeedCeiling
-import Hilbert16.OwningSymbols.NormalTails
-import Hilbert16.OwningSymbols.Pending.FactorRequests
-import Hilbert16.OwningSymbols.Pending.ProductEvaluation
-import Hilbert16.OwningSymbols.Pending.ProductTransitions
-import Hilbert16.OwningSymbols.Pending.TailCongr
-import Hilbert16.OwningSymbols.Pending.TailNormal
-import Hilbert16.OwningSymbols.PrefixLabels
-import Hilbert16.OwningSymbols.ProductAtlasDef
-import Hilbert16.OwningSymbols.ProductDefs
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.PolyAssemblyBase
 /-! # The source reserve of the original product tail
 
 The label estimates and transition estimates use the same selected
@@ -40,7 +11,6 @@ one multiplication to the finite input demands.
 Source: 03-separation.tex:91–112,174–205; 04-calculus.tex:245–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -215,11 +185,5 @@ theorem congrTail_reserveTransport {g' : Bool → LiftedFunction Tag (n + k)} (h
   exact ⟨congrTailBoundsFromInput T₁ hp hg hind hform hR hW A E B TB,
     (congrTailBoundsFromInput_source_controls T₁ hp hg hind hform hR hW A E B TB _ measured).1⟩
 
-
-#print axioms normalProductTailBoundsFromInputs_with_reserve
-#print axioms normalTail_reserveTransport
-#print axioms normalProductTail_reserveTransport
-#print axioms productTail_reserveTransport
-#print axioms congrTail_reserveTransport
 
 end Hilbert16.CleanRoom

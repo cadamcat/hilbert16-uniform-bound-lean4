@@ -1,15 +1,4 @@
 import Hilbert16.Preparation.CloseReducedWritings
-import Hilbert16.Preparation.DefinableArithmetic
-import Hilbert16.Preparation.DefinableFunctions
-import Hilbert16.Preparation.DefinableLogic
-import Hilbert16.Preparation.DefinablePolynomialFamilies
-import Hilbert16.Preparation.DefinableRationalPowers
-import Hilbert16.Preparation.DefinableReciprocal
-import Hilbert16.Preparation.DefinableReducedWritings
-import Hilbert16.Preparation.DerivativeDefinability
-import Hilbert16.Preparation.DistinctCenterRecenterCovers
-import Hilbert16.Preparation.SetCellRefinement
-import Hilbert16.Preparation.Statements
 /-!
 # Steps 2 and 3: Box localization and normalization into `CubeReducedWriting`
 

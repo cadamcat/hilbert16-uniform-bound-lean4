@@ -3,7 +3,6 @@ import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.FlagPaths.DerivBounds
 /-! # Horizontal free jets from vertical logarithm jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -79,7 +78,5 @@ theorem initialFreeJets_of_vertical_log_exists (B : ℝ) (BNonnegative : 0 ≤ B
     Real.exp (h z).re * ((r.factorial : ℝ) * 4 ^ r * (1 + M) ^ r) ≤ Real.exp (f + 1) * Real.exp f :=
       mul_le_mul (Real.exp_le_exp.mpr real) power (by positivity) (Real.exp_pos _).le
     _ ≤ Real.exp (3 * f) := by rw [← Real.exp_add]; exact Real.exp_le_exp.mpr (by linarith only [one])
-
-#print axioms initialFreeJets_of_vertical_log_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

@@ -1,28 +1,10 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Interpolation.InterpolationStrip
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.ChartFrame
-import Hilbert16.CleanRoom.Calculus.GraphFrameTrials
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetStrips
-import Hilbert16.CleanRoom.Calculus.HigherJetTargetTrials
-import Hilbert16.CleanRoom.Calculus.JetTargetStrips
-import Hilbert16.CleanRoom.Calculus.PointStrips
-import Hilbert16.CleanRoom.Calculus.SlowBranch
-import Hilbert16.CleanRoom.Calculus.StripFamily
-import Hilbert16.CleanRoom.Calculus.TargetTrials
 import Hilbert16.CleanRoom.Calculus.WindowFrame
 import Hilbert16.CleanRoom.Calculus.WindowHigherJetTargetStrips
-import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
-import Hilbert16.ImplicitRoots.RealJetBridge
 /-! # Anchor-window trials with prescribed vertical jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -169,8 +151,5 @@ theorem exists_windowHigherJetTargetTrials (D : PacketCore Tag F n b) {near room
   have continuous : Continuous (Blueprint.complexify : Space n → ComplexSpace n) :=
     continuous_pi fun j => Complex.continuous_ofReal.comp (continuous_apply j)
   exact ⟨_, isOpen_ball.preimage continuous, mem_ball_self (by positivity), exists_windowHigherJetTargetTrials_ball D R0 inBall⟩
-
-#print axioms exists_windowHigherJetTargetTrials_ball
-#print axioms exists_windowHigherJetTargetTrials
 
 end Hilbert16.CleanRoom

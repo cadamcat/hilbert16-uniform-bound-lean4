@@ -1,18 +1,6 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledPrefixHistory
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetention
-import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
 import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetestNarrowChronology
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
-import Hilbert16.CleanRoom.Chronology
-import Hilbert16.CleanRoom.Root
 /-! # Appending a selected matched continuation -/
-
-set_option autoImplicit false
 
 variable [Hilbert16.CleanRoom.ScheduledRecords]
 
@@ -95,8 +83,5 @@ theorem chronological_append_at_hits
     · exact ⟨p, before, prior.1,
         ⟨insertion.1.symm, insertion.2.1.symm, prior.2.1, insertion.2.2.2.symm⟩,
         matched, clock, prior.earlier, current⟩
-
-#print axioms positionMatch_append_at_hits
-#print axioms chronological_append_at_hits
 
 end Hilbert16.CleanRoom.ScheduledPreparedRetention

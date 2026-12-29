@@ -1,27 +1,7 @@
 import Hilbert16.AdditiveB.FormalDefs
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastPower
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveRightCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowState
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
 import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowWeight
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ProfileTaylorCoefficient
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveBRoomData2
 /-! # Gevrey bounds of whole fixed-side tails of the formal residual coefficients -/
 
 noncomputable section
@@ -192,18 +172,6 @@ private lemma residualFormalCoeffs_support_private (S : AdditiveBSpec) :
 @[simp] private lemma additiveFastDegree_zero {n : ℕ} :
     additiveFastDegree (0 : Fin n → ℕ) = 0 := by
   simp [additiveFastDegree]
-
-private lemma additiveFastDegree_eq_zero_iff {n : ℕ} (μ : Fin n → ℕ) :
-    additiveFastDegree μ = 0 ↔ μ = 0 := by
-  constructor
-  · intro h
-    funext i
-    have hi : μ i ≤ additiveFastDegree μ :=
-      Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
-    simp only [Pi.zero_apply]
-    omega
-  · rintro rfl
-    simp [additiveFastDegree]
 
 private lemma residualFormalCoeffs_zero (S : AdditiveBSpec) (kind : Bool) (j : ℕ)
     (x : AdditiveBSlowArguments S) :
@@ -2270,12 +2238,6 @@ private lemma mvPolyAnalyticOn_C {E : Type*} [NormedAddCommGroup E] [NormedSpace
     rw [hEq]
     exact polyAnalyticOn_zero U
 
-private lemma mvPolyAnalyticOn_X {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    {n : ℕ} (U : Set E) (i : Fin n) :
-    MvPolyAnalyticOn (n := n) U (fun _ => MvPolynomial.X i) := by
-  intro m j
-  exact analyticOnNhd_const
-
 private lemma mvPolyAnalyticOn_monomial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {n : ℕ} {U : Set E} (m₀ : Fin n →₀ ℕ) {P : E → Polynomial ℂ}
     (hP : PolyAnalyticOn U P) :
@@ -3391,16 +3353,6 @@ private lemma formalMajorantInner_ne_order (S : AdditiveBSpec) (K j : ℕ)
   | N + 1, kind, μ, i, hi => by
       simp [formalMajorantInner, formalMajorantStep, hi,
         formalMajorantInner_ne_order S K j b N kind μ i hi]
-
-private lemma formalMajorantInner_gt_deg (S : AdditiveBSpec) (K j : ℕ)
-    (b : Bool → AdditiveFastIndex S → ℕ → ℝ) :
-    ∀ N kind μ i, N ≤ additiveFastDegree μ →
-      formalMajorantInner S K j b N kind μ i = b kind μ i
-  | 0, _, _, _, _ => rfl
-  | N + 1, kind, μ, i, hN => by
-      have hne : additiveFastDegree μ ≠ N := by omega
-      simp [formalMajorantInner, formalMajorantStep, hne,
-        formalMajorantInner_gt_deg S K j b N kind μ i (by omega)]
 
 private lemma formalMajorantInner_le_deg (S : AdditiveBSpec) (K j : ℕ)
     (b : Bool → AdditiveFastIndex S → ℕ → ℝ) :
@@ -4992,10 +4944,6 @@ private lemma β_formal_nonneg (S : AdditiveBSpec) (K J : ℕ)
     0 ≤ β_formal S K J kind μ :=
   Finset.sum_nonneg fun j _ => mul_nonneg (formalMajorantCoeffs_nonneg S K j kind μ)
     (pow_nonneg (θ_formal_pos S K).le j)
-
-private lemma β_formal_zero (S : AdditiveBSpec) (K J : ℕ) (kind : Bool) :
-    β_formal S K J kind 0 = 0 := by
-  simp [β_formal, formalMajorantCoeffs_zero]
 
 private lemma β_formal_support_true (S : AdditiveBSpec) (K J : ℕ)
     (μ : AdditiveFastIndex S) (himb : additiveImbalance S μ = 0) :
@@ -9409,7 +9357,6 @@ private lemma pow_succ_self_le_exp_mul_factorial (j : ℕ) :
   rw [hexp_pow] at hseries
   have hfac_pos : (0 : ℝ) < (j.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos j)
   exact (div_le_iff₀ hfac_pos).mp hseries
-
 
 /- Proof sketch (06-additive.tex:416–560). Write `P := min 1 S.profileRadius`,
 `O := min S.parameterRadius S.stateRadius`, `ρ := c D · S.profileRadius` (the fast radius) and

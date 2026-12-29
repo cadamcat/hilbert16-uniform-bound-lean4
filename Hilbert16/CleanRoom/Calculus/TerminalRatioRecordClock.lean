@@ -1,28 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AbsoluteCentralComparisons
-import Hilbert16.CleanRoom.Calculus.AbsoluteFringeComparisons
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberBoundedSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
-import Hilbert16.CleanRoom.Calculus.NumberLargeSlopePackage
-import Hilbert16.CleanRoom.Calculus.NumberSlopeSourceRatios
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalWeightedComparisons
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.SourceRatiosPackage
+import Hilbert16.CleanRoom.Calculus.NumberExplicitRatios
 /-! # A bounded-clock gate for the source-ratio geometry
 
 Source: `03-separation.tex:521–795,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,7 +76,5 @@ theorem exists_explicit_source_ratios_clockWithin (G : CoupledFamily A E p ell)
       subst hM1
       exact ⟨H, hH, h⟩
     escape := exists_source_escape G Q S B growth far }, clockValuesAtMost_combine fClock₁ fClock₂, rfl, fun _ _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩
-
-#print axioms exists_explicit_source_ratios_clockWithin
 
 end Hilbert16.CleanRoom

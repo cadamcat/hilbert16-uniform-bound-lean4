@@ -1,16 +1,7 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
 import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
-import Hilbert16.Blueprint.Systems
 import Hilbert16.FramePolynomial.ItemGuardCopy
-import Hilbert16.FramePolynomial.ItemGuardCore
+import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
 /-! # Anchor tests and histories on one more layer of fixed item domains
 
 The tests, their geometry and every history choice of a core are kept when fixed item
@@ -19,7 +10,6 @@ domains are added to it. The core is a variable, so a copy compares one layer on
 Source: 03-separation.tex:78–112,1211–1287; 04-calculus.tex:34–77,95–127,245–313,704–794.
 -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.FramePolynomial.ItemGuard
 open Hilbert16.Blueprint Hilbert16.PacketCalculus
@@ -53,12 +43,6 @@ def anchorCopy (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
   anchors_far := I.anchors_far
   threshold_clockFree := I.threshold_clockFree
 
-theorem anchorCopy_subsequence (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {T : PacketTargets (itemGuardCore C X) R}
-    {expressions : List (RateExpression m)}
-    (I : IndependentAnchorTests (sourceTargets C X T) expressions) :
-    (anchorCopy C X I).subsequence = I.subsequence := rfl
-
 theorem anchorCopy_family (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
     {R : PacketRequest m n k b} {T : PacketTargets (itemGuardCore C X) R}
     {expressions : List (RateExpression m)}
@@ -70,16 +54,6 @@ theorem anchorCopy_lift (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
     {expressions : List (RateExpression m)}
     (I : IndependentAnchorTests (sourceTargets C X T) expressions) (q : ℕ) :
     ((anchorCopy C X I).evaluation q).lift = (I.evaluation q).lift := rfl
-
-/-- After two layers the evaluations are the doubly copied evaluations of the original tests. -/
-theorem anchorCopyTwice_evaluation (C : PacketCore Tag F n b) (X Y : ItemDomainLists m n b)
-    {R : PacketRequest m n k b} {T : PacketTargets (itemGuardCore (itemGuardCore C X) Y) R}
-    {expressions : List (RateExpression m)}
-    (I : IndependentAnchorTests (sourceTargets C X (sourceTargets (itemGuardCore C X) Y T)) expressions) :
-    HEq (anchorCopy (itemGuardCore C X) Y (anchorCopy C X I)).evaluation
-      (fun q => itemGuardEvaluation (itemGuardCore C X) Y (itemGuardEvaluation C X (I.evaluation q))) := by
-  change HEq (fun q => itemGuardEvaluation (itemGuardCore C X) Y ((anchorCopy C X I).evaluation q)) _
-  exact HEq.rfl
 
 def anchorCopy_geometry (C : PacketCore Tag F n b) (X : ItemDomainLists m n b)
     {R : PacketRequest m n k b} {T : PacketTargets (itemGuardCore C X) R}
@@ -204,29 +178,6 @@ theorem availabilityTwice_member (C : PacketCore Tag F n b) (X Y : ItemDomainLis
         (itemGuardEvaluation (itemGuardCore C X) Y (itemGuardEvaluation C X E)).lift :=
   availabilityWith_member (itemGuardCore C X) Y (availability C X V) (fun h => bounds (V.state h)) h
     (itemGuardEvaluation C X E) (availability_member C X V h E hq)
-
-/-- The doubly copied availability keeps every history and every later choice of the copy
-with one layer. -/
-theorem availabilityTwice_retains (C : PacketCore Tag F n b) (X Y : ItemDomainLists m n b)
-    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R} (V : PacketAvailability C plan)
-    (bounds : ∀ S : PacketPathState C, DifferentiatedPacketBounds S.family
-      (fun i => itemGuardEvaluation (itemGuardCore C X) Y (itemGuardEvaluation C X (S.evaluation i)))) :
-    let V' := availabilityTwice C X Y V bounds
-    let V₀ := availability C X V
-    V'.History = V₀.History ∧
-      ∃ projection : V'.History → V₀.History,
-        Function.Bijective projection ∧
-        (∀ h, (V'.state h).request = (V₀.state (projection h)).request ∧
-          HEq (V'.state h).family (V₀.state (projection h)).family ∧
-          HEq (V'.state h).evaluation
-            (fun u => itemGuardEvaluation (itemGuardCore C X) Y ((V₀.state (projection h)).evaluation u))) ∧
-        ∀ h (R' : PacketRequest m n k b)
-          (hr : LaterRequestExtension (V'.state h).request R')
-          (hr₀ : LaterRequestExtension (V₀.state (projection h)).request R')
-          (held : HeldDemandsKept (V'.state h).request R')
-          (held₀ : HeldDemandsKept (V₀.state (projection h)).request R'),
-          projection (V'.next h R' hr held) = V₀.next (projection h) R' hr₀ held₀ :=
-  ⟨rfl, fun h => h, Function.bijective_id, fun _ => ⟨rfl, HEq.rfl, HEq.rfl⟩, fun _ _ _ _ _ _ => rfl⟩
 
 /-- The chart of a core, read on the core with one more layer of item domains: the real domain,
 scales and backgrounds are the same. Source: 04-calculus.tex:36–57,223–241. -/

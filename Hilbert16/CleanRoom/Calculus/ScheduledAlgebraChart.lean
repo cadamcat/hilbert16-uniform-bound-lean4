@@ -1,42 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.Context
 import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularOperandFormationPrecision
-import Hilbert16.CleanRoom.Calculus.AngularOperandPrecisionTransport
 import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraAtoms
-import Hilbert16.CleanRoom.Calculus.ScheduledAlgebraNumerical
-import Hilbert16.CleanRoom.Calculus.ScheduledAppendChart
-import Hilbert16.CleanRoom.Calculus.ScheduledChartInduction
-import Hilbert16.CleanRoom.Calculus.ScheduledChartPaid
-import Hilbert16.CleanRoom.Calculus.ScheduledGatherHeld
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
-import Hilbert16.CleanRoom.Calculus.ScheduledSourcedChart
-import Hilbert16.CleanRoom.Calculus.ScheduledUniformTransfers
-import Hilbert16.CleanRoom.Calculus.ScheduledWordSelection
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawCoordinateRule
-import Hilbert16.CleanRoom.Tools.JointLawGrowthMonomial
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMonomialRule
-import Hilbert16.CleanRoom.Tools.JointLawOperandMap
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialRule
-import Hilbert16.FramePolynomial.Atom
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
 /-! # The elementary algebra on a scheduled chart
 
 A coordinate keeps the old precision. A displayed monomial takes
@@ -45,7 +12,6 @@ actual operand slots including the context. In each case the same
 product, marks, coherence order and native recording are retained.
 Source: `04-calculus.tex:34–77,95–158,185–241,245–354,407–432`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -114,10 +80,6 @@ theorem polynomial (H : ScheduledSourcedChart V near order Y)
     (fun _ _ agrees => framePolyGrowthBound_sameShape X p _ (fun i => H.shape (pick i)) _ (H.shape c) agrees)
     (polynomialRule X p c context pick selected H.growth)
     (polynomialRule_transfersFloors X p c context pick selected _ finSuccEquivLast) items
-
-#print axioms coordinate
-#print axioms monomial
-#print axioms polynomial
 
 end Route.ScheduledSourcedChart
 

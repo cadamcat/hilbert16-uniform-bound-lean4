@@ -1,10 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
 import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PacketCalculus.ExponentialTranslation
 import Hilbert16.PacketCalculus.MonomialFormula
 /-! # Finite formulas and the germs of their atoms
@@ -14,7 +8,6 @@ are those of the formula in any functions which have the germs of the atoms at t
 the raw functions, of the backgrounds and of the raw functions of the background trees are one such formula.
 Source: `04-calculus.tex:95–109,141–158,280–304,1068–1076`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -116,19 +109,6 @@ def remainderTerm (L : PacketAtom C) (c : ℝ → PacketAtom C) (a : ℝ) : Pack
 def remainderFormula (p L : PacketAtom C) (c : ℝ → PacketAtom C) (terms : Finset ℝ) : PacketFormula C :=
   .sub (.atom p) (.sum (terms.toList.map (remainderTerm L c)))
 
-theorem transition_eq (sign : Bool) (j : Fin m) (α : Space j.val) (terms : Finset ℝ) :
-    PacketFormula.transition (C := C) sign j α terms.toList = remainderFormula (.raw sign ⟨j.castSucc, α⟩) (.logarithm sign j j)
-      (fun a => .raw sign (PacketLabel.child j α a)) terms := rfl
-
-theorem backgroundTransition_eq (l : Fin m) (sign : Bool) (j : Fin m) (terms : Finset ℝ) :
-    PacketFormula.backgroundTransition (C := C) l sign j terms.toList = remainderFormula (.background sign j l)
-      (.logarithm sign j j) (fun a => .backgroundRaw l sign (PacketLabel.child j 0 a)) terms := rfl
-
-theorem backgroundLabelTransition_eq (l : Fin m) (sign : Bool) (j : Fin m) (α : Space j.val) (terms : Finset ℝ) :
-    PacketFormula.backgroundLabelTransition (C := C) l sign j α terms.toList = remainderFormula
-      (.backgroundRaw l sign ⟨j.castSucc, α⟩) (.logarithm sign j j) (fun a => .backgroundRaw l sign (PacketLabel.child j α a)) terms :=
-  rfl
-
 variable {p L : PacketAtom C} {c : ℝ → PacketAtom C} {terms : Finset ℝ}
 
 theorem remainder_atoms {a : PacketAtom C} (h : a ∈ (remainderFormula p L c terms).atoms) :
@@ -211,9 +191,5 @@ theorem remainder_jet (V : FormulaEvaluation E (remainderFormula p L c terms) D)
     exact a.function.overlap r.representative r'.representative (r.same_lift.trans r'.same_lift.symm) hy
 
 end Remainder
-
-#print axioms formula_jet
-#print axioms formulaEvaluation
-#print axioms remainder_jet
 
 end Hilbert16.CleanRoom.Series

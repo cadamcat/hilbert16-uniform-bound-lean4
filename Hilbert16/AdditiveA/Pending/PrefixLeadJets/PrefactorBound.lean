@@ -1,4 +1,3 @@
-import Hilbert16.AdditiveA.ChargeData
 import Hilbert16.AdditiveA.Pending.PrefixLeadJets.OuterBins
 /-! # Polynomial bounds of the explicit charge prefactors -/
 

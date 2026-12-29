@@ -1,21 +1,5 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.FringeTransfer
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.RectangleComponent
-import Hilbert16.Separation.RectanglePayment
 import Hilbert16.Separation.RectangleSourceCosts
-import Hilbert16.Separation.StripWeight
-import Hilbert16.Separation.WeightedHeights
+import Hilbert16.Separation.FringeTransfer
 /-!
 All actual sources are paid in the finite rectangle transfer to a raw
 dependent preceding fringe. One positive weight amplitude and one common
@@ -134,5 +118,3 @@ theorem exists_dependent_precedingFringe_paid_rectangle_transfer
     hboundary hsource hfrontier
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.exists_dependent_precedingFringe_paid_rectangle_transfer

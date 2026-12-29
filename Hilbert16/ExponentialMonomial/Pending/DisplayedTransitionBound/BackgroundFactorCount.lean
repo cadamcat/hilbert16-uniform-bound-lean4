@@ -1,12 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.BackgroundSeedOccurrence
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CountedPositiveArgument
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.ExponentialPowerOccurrence
-import Hilbert16.ExponentialMonomial.TaylorCoefficientData
-import Hilbert16.ExponentialMonomial.TaylorFormal
-import Hilbert16.ExponentialMonomial.TaylorOnPath
-import Hilbert16.ExponentialMonomial.TaylorTerms
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CountedPositiveArgument
 /-! # Retained source counts for scalar background exponentials -/
 
 noncomputable section
@@ -88,26 +82,6 @@ theorem background_boundary_factor_count_le (l : Fin m) (hl : τ.background l �
     (hc : p.2.coeff ≠ 0) : τ.factors.length + p.2.factors.length ≤ 2 * N0 + 1 := by
   apply TaylorSeries.power_boundary_factor_count_of_prefix _ M τ.factors.length N0
     (background_power_factor_count_le F K M τ N0 hparent hbound l hl hM) ?_ N p hp hc
-  intro q hq _
-  rw [background_argument_seed_factor_count K l (τ.background l : ℂ) q hq]
-  omega
-
-/-- Above the paid cutoff loss, every nonzero scalar seed has strictly
-more exponent than its raw factor cost. -/
-theorem background_argument_factor_cost_lt (l : Fin m) (hl : τ.background l ≠ 0)
-    (eta : ℝ) (heta : 0 < eta)
-    (hM : (2 * (N0 : ℝ) + 1 - (τ.factors.length : ℝ)) * eta < M)
-    (p : ℝ × TaylorTerm m (d + 1))
-    (hp : p ∈ TaylorSeries.smul (τ.background l : ℂ) (backgroundIncrement K l))
-    (hc : p.2.coeff ≠ 0) : (p.2.factors.length : ℝ) * eta < p.1 := by
-  have hcost : 0 ≤ (2 * (N0 : ℝ) + 1 - (τ.factors.length : ℝ)) * eta := by
-    have hp : (τ.factors.length : ℝ) ≤ (N0 : ℝ) := Nat.cast_le.mpr hparent
-    apply mul_nonneg _ heta.le
-    linarith [show (0 : ℝ) ≤ (N0 : ℝ) from Nat.cast_nonneg N0]
-  apply TaylorSeries.factor_cost_lt_of_retained_powers _
-    (TaylorSeries.positive_smul _ (backgroundIncrement_positive K l)) M τ.factors.length N0 hparent
-    (background_power_factor_count_le F K M τ N0 hparent hbound l hl (hcost.trans_lt hM))
-    ?_ eta heta hM p hp hc
   intro q hq _
   rw [background_argument_seed_factor_count K l (τ.background l : ℂ) q hq]
   omega

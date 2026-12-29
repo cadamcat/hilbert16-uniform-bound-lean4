@@ -1,58 +1,7 @@
-import Hilbert16.AdditiveA.ChargeChart
-import Hilbert16.AdditiveA.ChargeData
-import Hilbert16.AdditiveA.ComplexPassage
-import Hilbert16.AdditiveA.DispersalEstimates
 import Hilbert16.AdditiveA.Pending.PrefixGeomLeftFinite
+import Hilbert16.OneRateLayers.Pending.TransitionWindow
 import Hilbert16.AdditiveA.Pending.PrefixShiftLeftFinite
 import Hilbert16.AdditiveA.Pending.PrefixShiftsBeforeLead
-import Hilbert16.AdditiveA.PrefixShifts
-import Hilbert16.AdditiveA.PrefixShiftsBase
-import Hilbert16.AdditiveA.TerminalArray
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.GrowthDemand
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketFormulas
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Pending.AngularControlsDomainRestriction
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartResponse
-import Hilbert16.OneRateLayers.ChartRoomGeometry
-import Hilbert16.OneRateLayers.ChartRoomThresholds
-import Hilbert16.OneRateLayers.FlagAtlas
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.FlagExtraction
-import Hilbert16.OneRateLayers.FlagPresentation
-import Hilbert16.OneRateLayers.Pending.BackgroundJetsBounded
-import Hilbert16.OneRateLayers.Pending.ChartPrimaryNorm
-import Hilbert16.OneRateLayers.Pending.FlagBackgroundGerm
-import Hilbert16.OneRateLayers.Pending.FlagConstantZero
-import Hilbert16.OneRateLayers.Pending.FlagScalesInput
-import Hilbert16.OneRateLayers.Pending.GapComparisons
-import Hilbert16.OneRateLayers.Pending.NextRoomAboveSide
-import Hilbert16.OneRateLayers.Pending.PresentationArgumentSmall
-import Hilbert16.OneRateLayers.Pending.TransitionWindow
-import Hilbert16.PackageProofs.CoupledGrowth.Top.Raw
-import Hilbert16.PackageProofs.FiniteChildIsolation.PieceFormula
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.MonomialShift
-import Hilbert16.Retest.PrefixSupport
-import Hilbert16.Retest.SupportAlgebra
-import Hilbert16.Retest.TaylorGerm
-import Hilbert16.Separation.GoodPhase
 /-!
 # Prefix data of an additive charge dispersal: values, raws and proved estimates
 
@@ -4345,21 +4294,5 @@ def holomorphic_sourceDecomposition_zero_on_region
       (Ev.domain_open sign ⟨j.castSucc, α⟩) (Ev.raw sign ⟨j.castSucc, α⟩) hz.1.1.1
       (hatom hz) w dir
   root_count := fun _ => rfl
-
-/-- Specialization of the holomorphic decomposition to a listed raw label. -/
-def holomorphic_sourceDecomposition_zero_local
-    {C : PacketCore (FlagLift F) F n b} {R : PacketRequest m n k b}
-    {T : PacketTest F n b R} (Ev : PacketEvaluation C T)
-    (sign : Bool) (j : Fin m) (α : Space j.val)
-    (_hα : (sign, ⟨j.castSucc, α⟩) ∈ R.labels)
-    {h : LiftedFunction (FlagLift F) (n + k)}
-    (heq : C.raw sign ⟨j.castSucc, α⟩ = h)
-    (hana : ∀ r', AnalyticOnNhd ℂ (h.value r') (h.domain r'))
-    (w : List (ComplexDerivativeSlot (n + k)))
-    (dir : DefectDirection (n + k)) (H : RateThreshold m)
-    (hatom : T.sourceRegion H sign j (.raw sign ⟨j.castSucc, α⟩ : PacketAtom C) ⊆
-      Ev.domain sign ⟨j.castSucc, α⟩) :
-    SourceDecomposition Ev sign j (.raw sign ⟨j.castSucc, α⟩) w dir H :=
-  holomorphic_sourceDecomposition_zero_on_region Ev sign j α heq hana w dir H hatom
 
 end Hilbert16.AdditiveA

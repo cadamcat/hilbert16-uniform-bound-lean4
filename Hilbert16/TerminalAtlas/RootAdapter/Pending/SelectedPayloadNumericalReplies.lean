@@ -1,29 +1,8 @@
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
 import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
-import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Realization
-import Hilbert16.FramePolynomial.ContextSourceCut
-import Hilbert16.FramePolynomial.CutoffCore
-import Hilbert16.FramePolynomial.PayloadCore
 import Hilbert16.FramePolynomial.Pending.CutPayloadData
-import Hilbert16.FramePolynomial.Pending.CutPayloadRebase
-import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
-import Hilbert16.FramePolynomial.Pending.FramePolyPlanned
-import Hilbert16.FramePolynomial.Plan
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.OrdinaryDerivativeTaylor
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PrimitiveAngularForwardDatum
 /-! # Numerical replies for the fitted polynomial payload
 
 The payload copies the context's numerical comparisons and reads its
@@ -31,7 +10,6 @@ chart-room predicate on the retyped tests. The original constructor
 then supplies numerical replies at the same finite growth constants.
 Source: `03-separation.tex:91–112,149–172`, `04-calculus.tex:46–77,110–122,245–313`. -/
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
 
@@ -79,7 +57,5 @@ theorem framePolyCutPayload_numericalReplies {chart : RealFlagCoordinates F n b}
   change D.familyRooms (base R) κ (frameTestsRetype
     (S := (framePolyControlPlan A p D R).working) (Q := (D.plan (base R)).working) B) ↔ _
   exact admission (base R) κ _
-
-#print axioms framePolyCutPayload_numericalReplies
 
 end Hilbert16.FramePolynomial

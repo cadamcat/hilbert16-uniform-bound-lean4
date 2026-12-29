@@ -1,10 +1,7 @@
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Comparison readback on fitted angular rooms -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -32,7 +29,5 @@ theorem RoomComparisonReadback.trans {A : ControlledPacketTests F b R ι}
   ⟨hBT.threshold.trans hAB.threshold, fun i sign j => (hBT.domains i sign j).trans (hAB.domains i sign j),
     fun i sign j z here => (hBT.logarithm i sign j z here).trans (hAB.logarithm i sign j z (hBT.domains i sign j here)),
     fun i => (hBT.side_power i).trans (hAB.side_power i)⟩
-
-#print axioms RoomComparisonReadback.trans
 
 end Hilbert16.CleanRoom.JointGrowth

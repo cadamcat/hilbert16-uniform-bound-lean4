@@ -3,7 +3,6 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Positivity
 /-! # Multiplicity drop for the limiting polynomial at a visible center -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -69,8 +68,6 @@ theorem smaller_order (m : ℕ) (hm : 1 < m) (g : ℝ) (hg : g ≠ 0)
     rw [coefficient, ite_eq_left hi, ite_eq_right (by omega), add_zero]
     exact div_ne_zero (mul_ne_zero hγ (pow_ne_zero _ (inv_ne_zero hg)))
       (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero i))
-
-#print axioms smaller_order
 
 end VisibleCenter
 end Hilbert16.CleanRoom

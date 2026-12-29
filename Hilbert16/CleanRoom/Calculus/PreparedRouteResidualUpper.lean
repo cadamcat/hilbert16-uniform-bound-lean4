@@ -1,10 +1,6 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Tools.DirectChainNumeric
-import Hilbert16.CleanRoom.Tools.ResidualGraphTrace
 /-! # The finite loss along a normalized residual chain -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Route
@@ -63,7 +59,5 @@ theorem prepared_fresh_partial_upper {m k : ℕ} {F : FlagSignature m k} {S : Se
         z i * |g i| ≤ z i := mul_le_of_le_one_right (scale i fresh).1 (terminal i fresh independent max)
         _ ≤ M := (scale i fresh).2
         _ ≤ M ^ (N + 1) := by simpa only [pow_one] using pow_le_pow_right₀ hM (by omega : 1 ≤ N + 1)
-
-#print axioms prepared_fresh_partial_upper
 
 end Hilbert16.CleanRoom.Route

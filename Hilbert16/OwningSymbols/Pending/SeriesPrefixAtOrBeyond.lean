@@ -1,22 +1,10 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.ConstantProductControl
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.Pending.ArithmeticPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.CoefficientTailPrefixes
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
 import Hilbert16.OwningSymbols.Pending.SeriesRequestPrefixes
-import Hilbert16.OwningSymbols.Pending.TailConst
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.TailSeries
+import Hilbert16.OwningSymbols.Pending.ArithmeticPrefixAtOrBeyond
 /-! # The common prefixes of the finite coefficient preparations of a band series
 
 Source: 04-calculus.tex:245–268,280–304,356–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -158,9 +146,6 @@ theorem exp_preservesZeroRequestPrefixAtOrBeyond (earlier : j ≤ i) {x : TailSe
     (control : ∀ d, x.PowerControl d) : (x.exp positive control).PreservesZeroRequestPrefixAtOrBeyond j :=
   locSum_preservesZeroRequestPrefixAtOrBeyond earlier _ (fun d => scale_preservesZeroRequestPrefixAtOrBeyond earlier _
     (pow_preservesZeroRequestPrefixAtOrBeyond earlier kept d (control d))) _ _ _
-
-#print axioms geom_preservesZeroRequestPrefixAtOrBeyond
-#print axioms exp_preservesZeroRequestPrefixAtOrBeyond
 
 end TailSeries
 end Hilbert16.OwningSymbols

@@ -1,30 +1,7 @@
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.Assembly
-import Hilbert16.ChartRoomContinuation.ChartClock
-import Hilbert16.ChartRoomContinuation.DependentLeadingLimits
 import Hilbert16.ChartRoomContinuation.FreeGapGrowth
-import Hilbert16.FlagPaths.Blocks
-import Hilbert16.FlagPaths.CxBoundary
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.RealCap
-import Hilbert16.FlagPaths.RealClasses
-import Hilbert16.FlagPaths.RealPaths
-import Hilbert16.FlagPaths.RealTower
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.TowerCompare
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
-import Hilbert16.Separation.BlockBoundary
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.FreeGapPaths
+import Hilbert16.ChartRoomContinuation.ChartClock
 /-! # The real logarithm before an entering chart band -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -188,8 +165,5 @@ theorem interpolatedPath_entering_value
       (by dsimp [B]; linarith), ordered] with u hu hord
     exact ((div_lt_iff₀ (Real.exp_pos _)).mp hu).le.trans
       (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hord) (zero_le_one.trans B₁))
-
-#print axioms interpolatedPath_chain_lower_tower
-#print axioms interpolatedPath_entering_value
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

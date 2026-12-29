@@ -1,15 +1,6 @@
 import Mathlib.Analysis.Complex.RealDeriv
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.CoupledSlices
-import Hilbert16.Separation.CutoffFringe
 import Hilbert16.Separation.FreeScaleDisks
-import Hilbert16.Separation.JoinEnvelope
 /-!
 Quadratic Taylor estimates for the original free exponentials retain each
 free child's own rate. Exact real reference values identify the linear
@@ -187,41 +178,4 @@ theorem exists_free_exp_quadratic_taylor_threshold (Q : CoupledQuantitativeContr
   rw [hdiff, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, one_mul, sq_abs] at h
   exact h.trans_eq (by ring)
 
-/-- The arbitrary actual retained free proxy has the same quadratic
-Taylor bound, with only its absolute correction added at the endpoint. -/
-theorem exists_proxy_free_scale_quadratic_taylor_threshold (B : CoupledProxyFamily G)
-    (Q : CoupledQuantitativeControl G) (base : CoupledFarThreshold G) :
-    ∃ far : CoupledFarThreshold G,
-      (∀ i u, far.threshold.Ready (A.test i).path u → base.threshold.Ready (A.test i).path u) ∧
-      ∀ (i : ι) (t : Fin k) (z : ℂ), p ≤ F.freeNode t → z ∈ B.domain i →
-        (A.test i).geometry.commonStart < z.re → far.threshold.Ready (A.test i).path z.re →
-        (A.test i).geometry.commonStart + 1 / (32 * (A.test i).path.rate (F.freeNode t) z.re) < z.re →
-        |z.im| ≤ 1 / (32 * (A.test i).path.rate (F.freeNode t) z.re) →
-        ‖B.scale i (F.freeNode t) z - ((A.test i).path.scale (F.freeNode t) z.re : ℂ) -
-          Complex.I * (z.im : ℂ) *
-            (((A.test i).path.scale (F.freeNode t) z.re * (A.test i).path.rate (F.freeNode t) z.re : ℝ) : ℂ)‖ ≤
-          (2048 * Real.exp 2) * z.im ^ 2 * (A.test i).path.scale (F.freeNode t) z.re *
-            (A.test i).path.rate (F.freeNode t) z.re ^ 2 + B.error.value z.re := by
-  obtain ⟨far, hbase, htaylor⟩ := exists_free_exp_quadratic_taylor_threshold Q base
-  refine ⟨far, hbase, ?_⟩
-  intro i t z hindex hz hstart hready hmargin hheight
-  have hfree := htaylor i t z hstart hready hmargin hheight
-  have hproxy := norm_proxy_free_scale_sub_free_exp B Q t hindex hz
-  have heq : B.scale i (F.freeNode t) z - ((A.test i).path.scale (F.freeNode t) z.re : ℂ) -
-      Complex.I * (z.im : ℂ) *
-        (((A.test i).path.scale (F.freeNode t) z.re * (A.test i).path.rate (F.freeNode t) z.re : ℝ) : ℂ) =
-      (B.scale i (F.freeNode t) z - Complex.exp ((A.test i).path.freeLog z t)) +
-        (Complex.exp ((A.test i).path.freeLog z t) - ((A.test i).path.scale (F.freeNode t) z.re : ℂ) -
-          Complex.I * (z.im : ℂ) *
-            (((A.test i).path.scale (F.freeNode t) z.re * (A.test i).path.rate (F.freeNode t) z.re : ℝ) : ℂ)) := by ring
-  rw [heq]
-  exact (norm_add_le _ _).trans ((add_le_add hproxy hfree).trans_eq (add_comm _ _))
-
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.norm_complex_linear_remainder_le
-#print axioms Hilbert16.Separation.vertical_segment_bounds
-#print axioms Hilbert16.Separation.free_exp_eq_reference_on_real
-#print axioms Hilbert16.Separation.hasDerivAt_free_exp_on_real
-#print axioms Hilbert16.Separation.exists_free_exp_quadratic_taylor_threshold
-#print axioms Hilbert16.Separation.exists_proxy_free_scale_quadratic_taylor_threshold

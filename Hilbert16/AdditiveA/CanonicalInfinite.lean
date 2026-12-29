@@ -1,26 +1,6 @@
-import Hilbert16.AdditiveA.InfiniteConstruction
-import Hilbert16.AdditiveA.InfiniteData
 import Hilbert16.AdditiveA.InfiniteReplacement
-import Hilbert16.AdditiveA.Pending.InfiniteFields
-import Hilbert16.AdditiveA.Pending.InfiniteSoft
 import Hilbert16.AdditiveA.Pending.InnerOfReplacement
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.AdditiveSlowSeries
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.ComplexProfileJet
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.FormalSlowPrimitives
-import Hilbert16.Blueprint.Elimination.FormalPrimitives.SlowWordDegree
 import Hilbert16.Blueprint.Elimination.InfinitePrimitives.CanonicalInfinitePrimitives
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.FormalRadialWordJet
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteRadialCoefficientJets
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteResidualOrder
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.InfiniteWordDerivative
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroPositiveArguments
-import Hilbert16.Blueprint.Elimination.InfinitePrimitives.ZeroProfileBox
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.NormalizedRadialPrimitives
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialJetWeight
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialPower
-import Hilbert16.Blueprint.Elimination.RadialPrimitives.RadialSlowCoefficients
-import Hilbert16.Blueprint.PrimitiveModels
 /-!
 # Canonical infinite-anchor primitive jets
 
@@ -90,7 +70,5 @@ theorem additive_canonical_infinite_primitives_proof {S : SlowProfileList} {p le
       subst this
       rw [hconst]
       exact analyticOnNhd_const
-
-#print axioms additive_canonical_infinite_primitives_proof
 
 end Hilbert16.Blueprint.Packages

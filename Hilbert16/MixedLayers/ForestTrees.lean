@@ -1,7 +1,6 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.MixedLayers.ForestCosts
 import Hilbert16.MixedLayers.Forests
+import Hilbert16.MixedLayers.ForestCosts
+import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
 import Hilbert16.MixedLayers.Pending.ForestRootsOne
 /-!
 # Ordered trees as forests with one root slot

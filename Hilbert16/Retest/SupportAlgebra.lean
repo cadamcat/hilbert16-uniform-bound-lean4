@@ -139,10 +139,4 @@ theorem PrefixLeftFinite.add {A B : Set (FlagExponent n)}
         ⟨⟨v, hv, rfl⟩, ⟨w, hw, rfl⟩, hhead⟩
       exact Set.mem_biUnion hp ⟨(ofLex v).2, hv, (ofLex w).2, hw, htail⟩
 
-#print axioms PrefixLeftFinite.mono
-#print axioms PrefixLeftFinite.of_finite
-#print axioms PrefixLeftFinite.union
-#print axioms PrefixLeftFinite.biUnion
-#print axioms PrefixLeftFinite.add
-
 end Hilbert16.Retest

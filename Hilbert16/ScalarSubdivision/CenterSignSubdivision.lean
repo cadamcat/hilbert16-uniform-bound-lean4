@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.ClockBandCharts
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.FiberInteriors
 import Hilbert16.ScalarSubdivision.NearestCharts
-import Hilbert16.ScalarSubdivision.NearestRegions
+import Hilbert16.ScalarSubdivision.CoverAssembly
 import Hilbert16.ScalarSubdivision.ScalarRestrictions
 /-! # Actual signed center subdivisions including the center graph frontiers -/
 
@@ -65,26 +58,5 @@ def centerSignSubdivision (P : ScalarIdentityPiece A) (C : ClockBandCenter a) :
       change z ∈ closure {w : Plane | Fin.append p (planeCoordinates w) ∈
         (clockBandPiece P C (Or.inl rfl)).region}
       simpa only [hbool, stateSign, ↓reduceIte] using hclock
-
-/-- Every represented point on the center graph lies on an actual
-frontier of one of the two signed pieces.
-Source: 09-subdivision.tex:472–474. -/
-theorem center_graph_frontier (P : ScalarIdentityPiece A) (C : ClockBandCenter a)
-    (p : Space a) (z : Plane)
-    (hz : Fin.append p (planeCoordinates z) ∈ (centerClockPiece P C).region)
-    (hcenter : (P.coordinate (Fin.append p (planeCoordinates z))).2 =
-      C.center (clockBasePoint P (Fin.append p (planeCoordinates z)))) :
-    ∃ j, z ∈ frontier {w : Plane | Fin.append p (planeCoordinates w) ∈
-      ((centerSignSubdivision P C).piece j).region} := by
-  obtain ⟨j, hj⟩ := (centerSignSubdivision P C).covers p z hz
-  refine ⟨j, ?_⟩
-  rcases hj with hpoint | hfrontier
-  · fin_cases j <;> have hp := hpoint.2.2 <;>
-      rw [hcenter, sub_self, mul_zero] at hp <;> exact (lt_irrefl 0 hp).elim
-  · exact hfrontier
-
-#print axioms centerClockPiece
-#print axioms centerSignSubdivision
-#print axioms center_graph_frontier
 
 end Hilbert16.ScalarSubdivision

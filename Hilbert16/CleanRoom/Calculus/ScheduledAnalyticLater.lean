@@ -1,42 +1,8 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.RequestShape
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
-import Hilbert16.CleanRoom.Calculus.FiniteListLaw
-import Hilbert16.CleanRoom.Calculus.MarkedContinuation
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedAppend
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyInputs
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticSettledContour
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticAnswer
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticData
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticInitial
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticRooms
+import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticGather
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticSelected
 import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticWindowList
-import Hilbert16.CleanRoom.Calculus.ScheduledAnalyticWindows
-import Hilbert16.CleanRoom.Calculus.ScheduledFloorData
 import Hilbert16.CleanRoom.Calculus.ScheduledFullLater
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedListAnswers
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledFloors
-import Hilbert16.CleanRoom.Calculus.ScheduledSettledSelection
-import Hilbert16.CleanRoom.Calculus.ScheduledTrackedWindows
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.ListedLawDefs.Requests
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.CleanRoom.Tools.JointLawListRule
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawOwnMember
 /-! # The later analytic selector at a fixed inventory
 
 The probe order and the list of Taylor factors bound the old
@@ -46,7 +12,6 @@ and settle its free angles without moving its retained joins.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,223–241,407–432,494–537,623–652`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -159,40 +124,5 @@ theorem scheduledAnalyticLaterTracked (floors : S.UniformFloors)
     change good (((settled).working B.inner).controls.withItems (B.items e))
     rw [inner, item e h]
     exact (admission e he h).2
-
-#print axioms scheduledAnalyticLaterTracked
-
-set_option maxHeartbeats 4800000 in
-theorem scheduledAnalyticLater (floors : S.UniformFloors)
-    (windows : AnalyticWindows c₀ input H rm V G) (injective : Function.Injective place)
-    (preserves : SourcePlanPreserves (core H rm))
-    (A : ScheduledAnalyticAnswer (settled) w) (P : Set (Fin w))
-    (some : P.Nonempty) (on : ScheduledAnalyticAnswer.On c₀ input H rm (settled) place A P)
-    (R₀ : ListRequest m n k w b) (limit : ℕ) :
-    ∃ (B : ℕ) (r : ℝ) (pos : 0 < r) (zone : Set (ComplexSpace n)) (cap : Fin m → ℝ),
-      IsOpen zone ∧ Blueprint.complexify b ∈ zone ∧ (∀ j, 0 < cap j) ∧
-      ∀ R : ListRequest m n k w b, R.controls.retainedJoins = R₀.controls.retainedJoins →
-        (∀ e ∈ P, R.items e = R₀.items e) → R.controls.jetOrder ≤ limit → R.controls.taylorOrder ≤ limit →
-        (∀ e ∈ P, LaterRequestExtension ((A.working (settled)).member e) (R.member e)) →
-        (∀ e ∈ P, HeldItemsCovered ((A.working (settled)).member e) (R.member e)) →
-        (∀ e ∈ P, HeldEntryPrefixes ((A.working (settled)).member e) (R.member e)) →
-        (∀ j ∈ (A.working (settled)).controls.retainedJoins, (A.working (settled)).controls.maximumJoinEpsilon j ≤ cap j) →
-        (AnalyticCallerFits H rm free (settled) place A P R → closure R.controls.ordinary.larger ⊆ zone) →
-        ∃ next, (dataAt).FittedLater A P R next ∧ (dataAt).FullFloor next P r pos ∧
-          (((dataAt).working next).controls.jetOrder ≤ B ∧ ((dataAt).working next).controls.taylorOrder ≤ B) := by
-  obtain ⟨zone, cap, level, reserve, reserve0, opened, centre, low, read⟩ :=
-    windows.forList injective P (S.working A.inner.inner).controls R₀
-  have serve : TrackedListWindow c₀ input H rm V G place P (fun _ => True) R₀ zone cap level reserve reserve0 := by
-    intro R joins same O retained held jet taylor fit
-    obtain ⟨side, angle, pos, paid⟩ := read R joins same O retained held jet taylor fit
-    exact ⟨side, angle, pos, fun e he h => ⟨paid e he h, trivial⟩⟩
-  obtain ⟨B, r, pos, chooseAt⟩ := scheduledAnalyticLaterTracked c₀ input H rm free S shape place
-    isContext isInput ordinary marks backgrounds positive floors preserves A P some on R₀ limit opened centre low serve
-  refine ⟨B, r, pos, zone, cap, opened, centre, low, ?_⟩
-  intro R joins same jet taylor advance held entries angles covers
-  obtain ⟨next, fitted, paid, bounds, _⟩ := chooseAt R joins same jet taylor advance held entries angles covers
-  exact ⟨next, fitted, paid, bounds⟩
-
-#print axioms scheduledAnalyticLater
 
 end Hilbert16.CleanRoom.PositiveAnalytic

@@ -1,27 +1,8 @@
-import Hilbert16.AdditiveB.FormalDefs
 import Hilbert16.AdditiveB.FormalParts
 import Hilbert16.AdditiveB.Pending.FastSeriesAnalytic
-import Hilbert16.AdditiveB.Pending.FastSeriesBound
 import Hilbert16.AdditiveB.Pending.FormalCoeffsAnalytic
-import Hilbert16.AdditiveB.Pending.FormalDerivAnalytic
+import Hilbert16.AdditiveB.Pending.FastSeriesBound
 import Hilbert16.AdditiveB.Pending.FormalEntryAnalytic
-import Hilbert16.AdditiveB.Pending.FormalSupport
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastIndex
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveImbalance
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveLeftCharge
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalArray
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalBox
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBFormalEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowArguments
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowCenter
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBSlowEntry
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.AdditiveBTailRequest
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Dimension
-import Hilbert16.Blueprint.Elimination.AdditiveResidualSlow.Index
-import Hilbert16.Blueprint.PrimitiveModels
 /-! # The formal series record from the fixed-side tail bounds -/
 
 noncomputable section

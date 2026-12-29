@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.TerminalAnnuli.MixedExistence
 /-!
 # Rooms with state room to spare

@@ -1,9 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.Separation.InnerProxyData
 /-!
 # A quantitative control from its inner-proxy inputs
@@ -64,11 +58,5 @@ def CoupledQuantitativeControl.ofInputs {G : CoupledFamily A E p ell} (I : Inner
   gap_comparisons := I.gap_comparisons
   forward_ready := I.forward_ready
   inner_proxies := proxies
-
-/-- The inputs of the assembled control are the given ones. -/
-theorem CoupledQuantitativeControl.ofInputs_innerProxyInputs {G : CoupledFamily A E p ell}
-    (I : InnerProxyInputs G) (proxies : 0 < p.val → CoupledInnerProxies G) :
-    CoupledQuantitativeControl.innerProxyInputs (CoupledQuantitativeControl.ofInputs I proxies) = I :=
-  rfl
 
 end Hilbert16.Separation

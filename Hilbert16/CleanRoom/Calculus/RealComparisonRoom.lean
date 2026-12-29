@@ -1,11 +1,9 @@
 import Mathlib.Topology.Compactness.Compact
 import Hilbert16.Blueprint.FlagCalculus.RealImplicit.RealRegularImplicitProblem
-import Hilbert16.Blueprint.Systems
 import Hilbert16.ImplicitRoots.Contraction
 import Hilbert16.ImplicitRoots.RealBranch
 /-! # Open real contraction rooms for a fixed equation -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -110,7 +108,5 @@ theorem real_room_from_strict_comparisons {p q : ℕ} (equation : Space (p + q) 
     have old := hy.1 x hx
     have small : ‖defect (y, x)‖ < (1 / 2 : ℝ) := old.2
     simpa only [fiber_eq y x old.1] using small.le
-
-#print axioms real_room_from_strict_comparisons
 
 end Hilbert16.CleanRoom

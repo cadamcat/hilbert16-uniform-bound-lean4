@@ -1,15 +1,5 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.PowerNozero.ClockCover
-import Hilbert16.BoxKernels.PowerNozero.ClockFlow
-import Hilbert16.BoxKernels.PowerNozero.ClockSet
-import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.BoxKernels.ZeroNozero.LogFlow
 import Hilbert16.BoxKernels.ZeroNozero.ZShortPres
-import Hilbert16.TerminalAnnuli.LogAtlas
-import Hilbert16.TerminalAnnuli.SubarcClock
 /-!
 # The compact set of logarithmic-clock passage arguments of a nozero box
 
@@ -225,9 +215,5 @@ theorem logSet_sub_inputs (him : |(N.factor.center (Fin.last _)).im| < N.factor.
   refine ⟨⟨lt_of_le_of_lt hy.1 hb0, fun s hs => hslack y hy s hs⟩, ?_⟩
   have hB := N.factor.field.bound_positive
   exact state_room_margin N.factor.radius_positive him (by positivity) hsmall hy.2.2.2
-
-#print axioms logSet_isCompact
-#print axioms logSet_slack
-#print axioms logSet_sub_inputs
 
 end Hilbert16.BoxKernels

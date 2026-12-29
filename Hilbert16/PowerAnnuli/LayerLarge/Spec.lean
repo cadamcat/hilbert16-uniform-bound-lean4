@@ -1,14 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.PowerAnnuli.Additive.AdditiveSpec
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.LayerLarge.Field
-import Hilbert16.PowerAnnuli.LayerLarge.FieldDefs
 import Hilbert16.PowerAnnuli.LayerLarge.Pending.LyLargerRoom
-import Hilbert16.PowerAnnuli.LayerLarge.RoomDefs
-import Hilbert16.TerminalAnnuli.LayerCoordinates
-import Hilbert16.TerminalAnnuli.LayerField
 import Hilbert16.TerminalAnnuli.LayerRoom
 import Hilbert16.TerminalAnnuli.ZeroBase
 /-!

@@ -1,52 +1,12 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedLibraryBounds
-import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientBox
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedTreeCoefficients
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.FlagSequences.SuffixAffine
-import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
-import Hilbert16.LocalElimination.Source.ParentChamberForward
-import Hilbert16.LocalElimination.Source.ParentChamberRoom
-import Hilbert16.MixedLayers.Charge.Chart
-import Hilbert16.MixedLayers.Charge.Dispersal
-import Hilbert16.MixedLayers.ComparableChart
 import Hilbert16.MixedLayers.ComparableDomain
-import Hilbert16.MixedLayers.ComparablePassage
-import Hilbert16.MixedLayers.ComparablePresentation
-import Hilbert16.MixedLayers.ComparableRaw
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.Pending.MixedRawJetFacts
-import Hilbert16.MixedLayers.Rooms
-import Hilbert16.MixedLayers.SmallCentralDefs
-import Hilbert16.MixedLayers.SmallCentralPassage.Defs
-import Hilbert16.MixedLayers.SmallPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
+import Hilbert16.Blueprint.Elimination.MixedLibraries.MixedTreeLibrarySize
+import Hilbert16.FlagSequences.SuffixAffine
+import Hilbert16.LocalElimination.Source.ParentChamberRoom
+import Hilbert16.MixedLayers.Charge.Dispersal
 import Hilbert16.MixedLayers.Weighted.Pending.SmallCentralAnalytic.ClocksMargin
-import Hilbert16.OneRateLayers.ChartDispersalDefs
-import Hilbert16.OneRateLayers.ChartRestriction
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerRawDefs
-import Hilbert16.OneRateLayers.PassageSetup
-import Hilbert16.OneRateLayers.Pending.ComplexifyBall
-import Hilbert16.OneRateLayers.Pending.ExpFlagLogarithms
-import Hilbert16.OneRateLayers.Pending.FlagRealLogDomain
-import Hilbert16.OneRateLayers.Pending.FlagRealLogValue
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.NormalizedAtomicGraphFrameChart.ChartUniformScales
-import Hilbert16.Separation.Flags
 /-! # Forward free inputs of the mixed passages -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.LocalElimination
@@ -400,9 +360,5 @@ theorem chargeMixed_forwardFreeSet {m n k a : ℕ} {F : FlagSignature m k} {b : 
   rcases lt_or_eq_of_le hj with earlier | rfl
   · rw [X.clock_lead 1 _ earlier, X.clock_lead 0 _ earlier, mul_zero]
   · exact X.clock_ratio
-
-#print axioms fastMixed_forwardFreeSet
-#print axioms smallMixed_forwardFreeSet
-#print axioms chargeMixed_forwardFreeSet
 
 end Hilbert16.LocalElimination

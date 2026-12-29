@@ -1,7 +1,4 @@
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Preparation.Statements
 import Hilbert16.RegularSubdivision.WSplit.PolyFamily
-import Hilbert16.ScalarSubdivision.FactorizationStrata
 import Hilbert16.ScalarSubdivision.RegularPoles
 /-! # Analytic pole tuples with exact multiplicities on regular bases -/
 
@@ -43,7 +40,5 @@ theorem RegularPolynomialFactorizations_w.eval {n : ℕ}
   simp only [Polynomial.eval_mul, Polynomial.eval_C]
   congr 1
   exact (map_prod (Polynomial.evalRingHom z) _ _).trans (by simp)
-
-#print axioms RegularPolynomialFactorizations_w.eval
 
 end Hilbert16.ScalarSubdivision

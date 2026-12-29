@@ -2,9 +2,7 @@ import Hilbert16.Blueprint.ExponentCoordinates
 import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.PrimitiveFlags
 import Hilbert16.Blueprint.RetestCoordinates
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OneRateLayers.Pending.FlagBoundedCombination
-import Hilbert16.Retest.FlagInsertion
 /-!
 # Dependent nodes along a retest
 -/

@@ -1,4 +1,3 @@
-import Hilbert16.Preparation.Statements
 import Hilbert16.ScalarSubdivision.DefinableCoefficients
 /-! # Definability of finite complex products by real coordinates -/
 

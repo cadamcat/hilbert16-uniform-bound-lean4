@@ -1,19 +1,4 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.Pending.NormalProductControl
-import Hilbert16.OwningSymbols.LiftedConstants
-import Hilbert16.OwningSymbols.TailAlgebra
 import Hilbert16.OwningSymbols.TailSeries
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.PacketCalculus.ArithmeticCore
-import Hilbert16.Retest.ArrayAlgebra
-import Hilbert16.Retest.FormalArray
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedCoefficients
 /-! # Coefficient functions preserved by band-series operations -/
 
@@ -118,20 +103,6 @@ theorem scale (c : ℂ) {x y : TailSeries C D i hi} (h : SameFunctions x y) :
     rw [h.coefficient]
   · have hb : a ∉ y.support := h.support ▸ ha
     simp only [TailSeries.scale, dif_neg ha, dif_neg hb]
-
-theorem euler {x y : TailSeries C D i hi} (h : SameFunctions x y) :
-    SameFunctions x.euler y.euler := by
-  classical
-  refine ⟨congrArg (· \ {0}) h.support, fun a => ?_⟩
-  by_cases ha : a ∈ x.support \ {0}
-  · have hb : a ∈ y.support \ {0} := by simpa only [h.support] using ha
-    simp only [TailSeries.euler, dif_pos ha, dif_pos hb, CoefTail.cast_fn]
-    change (fun sign => liftedMul (liftedConstant Tag (n + k) (a : ℂ))
-      ((x.coef a).fn sign)) =
-      (fun sign => liftedMul (liftedConstant Tag (n + k) (a : ℂ)) ((y.coef a).fn sign))
-    rw [h.coefficient]
-  · have hb : a ∉ y.support \ {0} := by simpa only [h.support] using ha
-    simp only [TailSeries.euler, dif_neg ha, dif_neg hb]
 
 /-- The factor estimates enable the two products without changing their
 coefficient functions. Source: 04-calculus.tex:245–313,407–429. -/

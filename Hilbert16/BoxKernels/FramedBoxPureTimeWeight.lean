@@ -1,7 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 /-!
 # Pure-time profile weight of a terminal box
 
@@ -34,5 +32,3 @@ theorem framed_box_pure_time_profile_weight
   rw [hzero, zero_mul, zero_mul]
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.framed_box_pure_time_profile_weight

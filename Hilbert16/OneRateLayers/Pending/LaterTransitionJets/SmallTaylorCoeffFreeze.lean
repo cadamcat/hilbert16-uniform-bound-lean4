@@ -1,4 +1,3 @@
-import Hilbert16.Blueprint.Controls
 import Hilbert16.OneRateLayers.FlagPresentation
 /-!
 # Small Taylor coefficients after freezing undifferentiated arguments

@@ -1,27 +1,6 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Positive.EarliestFreeDerivative
-import Hilbert16.Blueprint.FlagCalculus.Positive.NextZeroPrefixJet
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryCoefficientExtension
-import Hilbert16.Blueprint.FlagCalculus.Positive.OrdinaryDerivativeWord
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.AngularAccuracyLead
-import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.PositiveTargetsAfter
-import Hilbert16.CleanRoom.Calculus.TargetEstimatesFrom
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.Retest.FormalArray
 /-! # Band reads of the angular response for a selected family -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -172,24 +151,5 @@ theorem bandReads_of_selectedAngularBoundsUsing {R W : PacketRequest m n k b} {�
       rwa [nextZeroPrefixJet, dif_pos h, read, read', scale] at h'
     · have h' := gap word mem
       rwa [nextZeroPrefixJet, dif_neg (by omega), read, input, scale] at h'
-
-theorem bandReads_of_selectedAngularBounds {R W : PacketRequest m n k b} {ι : Type}
-    {A : ControlledPacketTests F b W ι} {seed : ∀ i, PacketFlagEvaluation K (A.test i)}
-    {O : FlagPacketResponse A seed} {leadBound : ℝ} (keeps : O.KeepsJoins)
-    (bounds : TargetAngularPacketBoundsAfter R leadBound O) :
-    ∃ M p : ℝ, 0 < M ∧ 0 < p ∧
-      ∀ weight ε : ℝ, 0 < ε → ∃ (far : RateThreshold m) (lead : ℝ), 0 ≤ lead ∧ CommonFar A far ∧
-        ∀ i sign (j : Fin m) (z : ℂ), ClearPoint (A.test i) sign j z →
-          (A.test i).workingAnchor - (W.backstep - lead) < z.re →
-          ForwardTargetFrom A (W.backstep - lead) far i z →
-          ∃ r : RepresentativeAt (K.raw sign ⟨j.castSucc, 0⟩) ((seed i).lift sign j) ((A.test i).input z),
-            BandRead K R M weight ε (fun l => (A.test i).path.referenceLog (F.freeNode l) z.re) r ∧
-            (((A.test i).geometry.room sign j).good z.re < signedHeight sign z →
-              BandSeam K R (M * Real.exp (-p * (((A.test i).geometry.determination sign j).scale j z).re))
-                (seed i).lift r) :=
-  bandReads_of_selectedAngularBoundsUsing (fixed := false) keeps bounds
-
-#print axioms bandReads_of_selectedAngularBoundsUsing
-#print axioms bandReads_of_selectedAngularBounds
 
 end Hilbert16.CleanRoom

@@ -1,15 +1,9 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ChartRoomContinuation.InitialOldBarrierSlope
-import Hilbert16.PackageProofs.RetainedContours.Construction.Slice
 import Hilbert16.Separation.GoodPhase
+import Hilbert16.ChartRoomContinuation.InitialOldBarrierSlope
 /-! # The barrier deficit just beyond an original chart side -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -80,45 +74,5 @@ theorem initialOldRoom_barrier_re_ge_of_displacement
   have h := (abs_le.mp var).1
   have h' := (abs_le.mp small).1
   linarith only [h, h']
-
-/-- Above the original side, the barrier can lose at most the side
-approximation error plus two side widths times its vertical speed.
-Source `02-flags.tex:602–630,659–697` and `04-calculus.tex:795–812`. -/
-theorem initialOldRoom_barrier_re_ge_aboveSide
-    {m n k : ℕ} {F : FlagSignature m k} {b : Space n} {C : RealFlagCoordinates F n b}
-    (E : FlagChartExtension C) {R : PacketRequest m n k b}
-    (T : PacketTest F n b R) (rooms : ChartTestRooms E T)
-    {sign : Bool} {j : Fin m} {z : ℂ} (inside : z ∈ (T.geometry.room sign j).domain)
-    (above : (T.geometry.room sign j).side z.re ≤ signedHeight sign z)
-    (error : T.geometry.error.value z.re ≤ 1 / 100) (refLarge : 5 ≤ T.path.referenceLog j z.re)
-    (referenceOrder : ∀ i, j ≤ i → T.path.referenceLog i z.re ≤ T.path.referenceLog j z.re) :
-    -(T.geometry.error.value z.re + 2 * (T.geometry.room sign j).sideWidth z.re *
-      ((3 + T.geometry.sideWeight * (m : ℝ)) *
-        (Real.exp (T.path.referenceLog j z.re + T.geometry.error.value z.re) *
-          ((1 + 2 * T.geometry.error.value z.re) * T.path.rate j z.re)))) ≤
-      ((T.geometry.determination sign j).barrier j T.geometry.sideWeight T.geometry.sidePower z).re := by
-  let G := T.geometry
-  let B := G.room sign j
-  let u := z.re
-  let speed := (3 + G.sideWeight * (m : ℝ)) *
-    (Real.exp (T.path.referenceLog j u + G.error.value u) *
-      ((1 + 2 * G.error.value u) * T.path.rate j u))
-  have raw := initialOldRoom_barrier_re_ge_of_displacement T inside above
-    (speed := speed) (fun _ h => initialOldRoom_barrier_derivative_bound G h error refLarge referenceOrder)
-  have slack : signedHeight sign z - B.side u ≤ 2 * B.sideWidth u := by
-    have cap := (rooms.2.1 sign j u inside.1).1
-    have top : signedHeight sign z < B.upper u := inside.2.2
-    change B.upper u ≤ B.side u + 2 * B.sideWidth u at cap
-    linarith only [cap, top]
-  have speedNonnegative : 0 ≤ speed := by
-    have rate := G.rates_positive sign j u inside.1
-    have w := G.sideWeight_positive
-    have err := G.error.nonnegative u
-    dsimp only [speed]
-    positivity
-  exact (neg_le_neg (add_le_add (le_refl _) (mul_le_mul_of_nonneg_right slack speedNonnegative))).trans raw
-
-#print axioms initialOldRoom_barrier_re_ge_of_displacement
-#print axioms initialOldRoom_barrier_re_ge_aboveSide
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

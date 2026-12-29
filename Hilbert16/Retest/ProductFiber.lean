@@ -1,8 +1,5 @@
 import Hilbert16.Retest.CoefficientFiber
-import Hilbert16.Retest.PrefixSupport
 import Hilbert16.Retest.SemigroupSupport
-import Hilbert16.Retest.Support
-import Hilbert16.Retest.SupportAlgebra
 import Hilbert16.Retest.WordRegrouping
 /-!
 # Finite product coefficient fibers
@@ -153,9 +150,5 @@ theorem sum_productCoefficientFiber_grouped {R : Type u} [AddCommMonoid R]
       exact ⟨⟨hl.1, hl.2.1, hr.1, hr.2.1, by rw [hl.2.2, hr.2.2, hkg]⟩,
         Prod.ext hl.2.2 hr.2.2⟩
   rw [hfilter, Finset.sum_product]
-
-#print axioms extractTaylorCoefficient_grouped
-#print axioms finite_productCoefficientFiber
-#print axioms sum_productCoefficientFiber_grouped
 
 end Hilbert16.Retest

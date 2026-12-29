@@ -1,10 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.Pending.InnerBallLipschitz
 import Hilbert16.BoxKernels.SmallFieldFlow
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Power-clock passages of a nozero box
 
@@ -134,16 +131,6 @@ def params : Set (ClockPar r k) :=
 /-- The normalized power-clock field. -/
 def fieldFn (w : ClockPar r k × ℝ × ℝ) : ℝ :=
   cpInc w.1 / C.lam * C.field.realValue (C.args w.1 w.2.1 w.2.2)
-
-theorem stateRadius_pos : 0 < C.stateRadius := by
-  have h := C.imag_small
-  have hr := C.radius_pos
-  unfold stateRadius
-  apply Real.sqrt_pos.mpr
-  have h1 : (C.center (Fin.last _)).im ^ 2 < C.radius ^ 2 := by
-    have := abs_lt.mp h
-    nlinarith
-  nlinarith
 
 theorem state_norm_lt {z : ℝ} (hz : |z - C.stateCenter| < C.stateRadius) :
     ‖(z : ℂ) - C.center (Fin.last _)‖ < 3 / 2 * C.radius := by
@@ -398,21 +385,6 @@ theorem clockProfiles_rev {p : ClockPar r k} (hp : p ∈ C.params) {s : ℝ}
     Real.mul_rpow (inv_nonneg.mpr hc.le) hs.le, Real.inv_rpow hc.le]
   field_simp
 
-theorem rev_mem {p : ClockPar r k} (hp : p ∈ C.params) : C.rev p ∈ C.params := by
-  have hc := C.ratio_pos hp
-  refine ⟨?_, fun s hs => ?_⟩
-  · simp only [rev, cpInc_clockPar, abs_neg]; exact hp.1
-  · have hs' : 1 - s ∈ Icc (-C.slack) (1 + C.slack) := ⟨by linarith [hs.2], by linarith [hs.1]⟩
-    have h := hp.2 (1 - s) hs'
-    refine ⟨?_, ?_⟩
-    · show 0 < 1 + (cpRatio (C.rev p) - 1) * s
-      simp only [rev, cpRatio_clockPar]
-      rw [rev_base hc]
-      exact mul_pos (inv_pos.mpr hc) h.1
-    · rw [C.clockProfiles_rev hp h.1]
-      simp only [rev, cpOrd_clockPar]
-      exact h.2
-
 theorem fieldFn_rev {p : ClockPar r k} (hp : p ∈ C.params) {s : ℝ} (z : ℝ)
     (hs : 0 < 1 + (cpRatio p - 1) * (1 - s)) :
     C.fieldFn (C.rev p, s, z) = -C.fieldFn (p, 1 - s, z) := by
@@ -493,9 +465,5 @@ theorem transfer_hasDerivAt_ne {p : ClockPar r k} {z₀ : ℝ} (h : (p, z₀) �
   exact zero_ne_one this
 
 end ClockFlowData
-
-#print axioms ClockFlowData.transfer_analytic
-#print axioms ClockFlowData.transfer_rev
-#print axioms ClockFlowData.transfer_hasDerivAt_ne
 
 end Hilbert16.BoxKernels

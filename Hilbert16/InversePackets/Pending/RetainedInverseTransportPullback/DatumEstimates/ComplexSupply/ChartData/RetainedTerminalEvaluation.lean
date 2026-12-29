@@ -1,40 +1,10 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.Compatible2
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.StableLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.StableFormalNormalization
-import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PrimitiveRawBranches
-import Hilbert16.OneRateLayers.ChargeDefs
-import Hilbert16.OneRateLayers.ExtractedArray
-import Hilbert16.OneRateLayers.FlagChart
-import Hilbert16.OneRateLayers.LayerChartDefs
-import Hilbert16.OneRateLayers.LayerPlan
-import Hilbert16.OneRateLayers.LayerPrefixSmooth
-import Hilbert16.OneRateLayers.LayerRawJet
-import Hilbert16.OneRateLayers.PassageSetup
 import Hilbert16.OneRateLayers.Stable.ChargeDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableChartDefs
-import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
 import Hilbert16.OneRateLayers.Stable.Dispersal.StablePrefixSmooth
-import Hilbert16.OneRateLayers.Stable.Dispersal.StableRawJet
-import Hilbert16.OneRateLayers.Stable.ExtractedArray
-import Hilbert16.OneRateLayers.Stable.PassageSetup
+import Hilbert16.OneRateLayers.Stable.Dispersal.StablePlan
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PrimitiveRawBranches
 /-! # Retained terminal determinations in primitive evaluations -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.InversePackets.DatumEstimates
 open Set Filter Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.OneRateLayers
@@ -78,22 +48,6 @@ structure RetainedTerminalEvaluation {C : PacketCore Tag F n b}
   logarithms : ∀ sign j l, evaluation.logarithm sign j l = base.logarithm sign j l
   cutoff_domains : evaluation.cutoffDomain = base.cutoffDomain
   cutoffs : ∀ c, HEq (evaluation.cutoff c) (base.cutoff c)
-
-/-- Terminal main and background raw atoms retain the original primitive
-lift, even when the band determinations of the two tests differ. -/
-theorem RetainedTerminalEvaluation.primitive_lifts {C : PacketCore Tag F n b}
-    {R S : PacketRequest m n k b} {old : PacketTest F n b R} {next : PacketTest F n b S}
-    {original : PacketEvaluation C old} {base : PacketEvaluation C next}
-    (v : RetainedTerminalEvaluation original base) (sign : Bool) (ν : Space m) :
-    C.primitiveLift ((original.raw sign (PacketLabel.leaf m ν)).lift) =
-        C.primitiveLift ((v.evaluation.raw sign (PacketLabel.leaf m ν)).lift) ∧
-      ∀ l, C.primitiveLift ((original.backgroundRaw l sign (PacketLabel.leaf m ν)).lift) =
-        C.primitiveLift ((v.evaluation.backgroundRaw l sign (PacketLabel.leaf m ν)).lift) := by
-  rw [original.raw_terminal_lift, v.evaluation.raw_terminal_lift, v.terminal_lifts]
-  refine ⟨rfl, ?_⟩
-  intro l
-  rw [original.backgroundRaw_terminal_lift, v.evaluation.backgroundRaw_terminal_lift,
-    v.terminal_lifts]
 
 /-- Actual terminal representative transport changes the terminal tags of
 a full evaluation without changing its independent jets or domains. It is
@@ -183,46 +137,12 @@ section Layer
 variable {S : LayerSpec} {R₀ : LayerRectification S} {N : LayerFormalNormalization R₀}
   {B : LayerLibrarySize N} {Φ : LayerComplexPassage B}
 
-/-- The original layer formulas supply terminal retention in a full
-evaluation; no representative-transport hypothesis is needed.
-Source: 04-calculus.tex:93–100,223–241; 07-regular.tex:449–509. -/
-theorem layerPacketEvaluation_retaining_terminalLifts
-    (X : LayerChargeDescription Φ) (C : LayerCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.layer S C) D) (word : List (Fin a))
-    {R S' : PacketRequest m n k b} {old : PacketTest F n b R} {next : PacketTest F n b S'}
-    (original : PacketEvaluation (layerCore X C hC A word) old)
-    (base : PacketEvaluation (layerCore X C hC A word) next) :
-    Nonempty (RetainedTerminalEvaluation original base) := by
-  apply packetEvaluation_retaining_terminalLifts original base
-  · intro sign ν r
-    exact (layerRawJet_representations X C hC A word (layerChartExtension A)
-      (layerChartData A) (layerPrefixSmooth_chartData X C word A) sign
-      (PacketLabel.leaf m ν)).2 (original.terminalLift sign) r
-  · intro l sign ν r
-    exact ⟨original.terminalLift sign, rfl, rfl, rfl⟩
 end Layer
 
 section Stable
 variable {S : StableSpec} {N : StableFormalNormalization S}
   {B : StableLibrarySize N} {Φ : StableComplexPassage B}
 
-/-- The original stable formulas supply terminal retention in a full
-evaluation, with the band determinations and every independent jet fixed.
-Source: 04-calculus.tex:93–100,223–241; 07-regular.tex:449–509. -/
-theorem stablePacketEvaluation_retaining_terminalLifts
-    (X : StableChargeDescription Φ) (C : StableCertificate K S) (hC : B.Compatible C)
-    (A : PrimitiveFlagMap (.stable S C) D) (word : List (Fin a))
-    {R S' : PacketRequest m n k b} {old : PacketTest F n b R} {next : PacketTest F n b S'}
-    (original : PacketEvaluation (stableCore X C hC A word) old)
-    (base : PacketEvaluation (stableCore X C hC A word) next) :
-    Nonempty (RetainedTerminalEvaluation original base) := by
-  apply packetEvaluation_retaining_terminalLifts original base
-  · intro sign ν r
-    exact (stableRawJet_representations X C hC A word (stableChartExtension A)
-      (stableChartData A) (stablePrefixSmooth_chartData X C word A) sign
-      (PacketLabel.leaf m ν)).2 (original.terminalLift sign) r
-  · intro l sign ν r
-    exact ⟨original.terminalLift sign, rfl, rfl, rfl⟩
 end Stable
 
 end Hilbert16.InversePackets.DatumEstimates

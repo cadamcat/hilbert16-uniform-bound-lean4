@@ -1,14 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
+import Hilbert16.RequestRooms.AngularRooms
 import Hilbert16.CleanRoom.Calculus.CostLoss
 import Hilbert16.CleanRoom.Calculus.PaidBounds
 import Hilbert16.CleanRoom.Calculus.PointBounds
-import Hilbert16.CleanRoom.Calculus.ScaleDisplacement
-import Hilbert16.CleanRoom.Calculus.ScaleLoss
-import Hilbert16.RequestRooms.AngularRooms
 /-! # The size of a band at a point
 
 The size of a band at a point is its own scale, with the exceptional constant off the fringe. Far out it is at least one, and it
@@ -16,7 +9,6 @@ is small against the cost of every cutoff which the band admits. So an exponenti
 defects of the band, at half of their precision.
 Source: `03-separation.tex:149–158,174–205`; `04-calculus.tex:46–77,95–127,407–489`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.ScaleLoss
@@ -151,8 +143,5 @@ theorem exists_absorption {p c : ℝ} (hp : 0 < p) (hc : 0 ≤ c) :
   have := mul_le_mul_of_nonneg_left own hc
   have := mul_le_mul_of_nonneg_right small cost0
   linarith
-
-#print axioms exists_ownSize_large
-#print axioms exists_absorption
 
 end Hilbert16.CleanRoom.ScaleLoss

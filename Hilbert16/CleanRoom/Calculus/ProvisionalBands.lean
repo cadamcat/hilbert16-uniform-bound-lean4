@@ -1,38 +1,6 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
-import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagCalculus.TrialAccess
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
-import Hilbert16.CleanRoom.Calculus.BandEstimates
-import Hilbert16.CleanRoom.Calculus.CloseBandsSupply
-import Hilbert16.CleanRoom.Calculus.CloseColumns
-import Hilbert16.CleanRoom.Calculus.ColumnContours
-import Hilbert16.CleanRoom.Calculus.ColumnDetermination
-import Hilbert16.CleanRoom.Calculus.CurvePath
-import Hilbert16.CleanRoom.Calculus.FirstBandDepth
-import Hilbert16.CleanRoom.Calculus.FirstBandSlack
-import Hilbert16.CleanRoom.Calculus.FirstBandTube
-import Hilbert16.CleanRoom.Calculus.GapBoundBands
-import Hilbert16.CleanRoom.Calculus.NestedContours
-import Hilbert16.CleanRoom.Calculus.ProvisionalFirstTube
-import Hilbert16.CleanRoom.Calculus.ProvisionalMember
-import Hilbert16.CleanRoom.Calculus.SheetGraph
-import Hilbert16.CleanRoom.Calculus.SolvedBandJets
 import Hilbert16.CleanRoom.Calculus.SolvedBands
-import Hilbert16.CleanRoom.Calculus.SolvedFarPoints
-import Hilbert16.CleanRoom.Calculus.TagValue
-import Hilbert16.CleanRoom.Calculus.TestSheets
-import Hilbert16.CleanRoom.Calculus.WideSquare
-import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
-import Hilbert16.PackageProofs.RetainedContours.Construction.PhaseRoot
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.Compat
-import Hilbert16.PackageProofs.UniformContours.SourceInputs.UniformRows
+import Hilbert16.CleanRoom.Calculus.ProvisionalFirstTube
+import Hilbert16.CleanRoom.Calculus.BoundedRows
 /-! # Close bands of the solved determinations of a provisional test
 
 The solved determinations of a provisional test carry close bands to its Taylor determination, in its chart cut and
@@ -45,7 +13,6 @@ inverse rate and that depth.
 Source: `02-flags.tex:288–407,581–697,729–774`; `03-separation.tex:114–147,276–277`;
 `04-calculus.tex:46–77,675–687,795–855,905–1004`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -339,8 +306,5 @@ theorem exists_provisionalBandLevels {c : ContourSettings m} (cPos : 0 < c.const
     (le_min (Pm.goods u late true _).1 (Pm.goods u late false _).1)
 
 end SheetGraph
-
-#print axioms firstDepthConstant_mul_le
-#print axioms SheetGraph.exists_provisionalBandLevels
 
 end Hilbert16.CleanRoom

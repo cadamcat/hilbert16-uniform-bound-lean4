@@ -1,16 +1,9 @@
 import Hilbert16.Blueprint.ComplexGerms
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.Differentiation
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Retest.ArrayDerivation
-import Hilbert16.Retest.DerivativeSupport
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.IndependentDerivatives.Data
+import Hilbert16.IndependentDerivatives.RetainedTailHeld
+import Hilbert16.IndependentDerivatives.CapturedDerivativeWords
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedOwningWordBounds
 /-! # Triangular owning support in recursive exponent coordinates -/
 
 namespace Hilbert16.Blueprint
@@ -51,9 +44,5 @@ theorem OwningDerivativeSymbol.logRateSupport
       Retest.FlagExponent.LogRateExponent i ν := by
   intro ν hν
   exact logRateExponent_of_coordinates i ν (S.support sign ν hν).1 (S.support sign ν hν).2
-
-#print axioms exponentCoordinates_eq_coordinateHom
-#print axioms logRateExponent_of_coordinates
-#print axioms OwningDerivativeSymbol.logRateSupport
 
 end Hilbert16.Blueprint

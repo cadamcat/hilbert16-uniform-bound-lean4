@@ -1,41 +1,8 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.PathsData
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockFreeFarThreshold
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.NumberTubeGeometry
-import Hilbert16.CleanRoom.Calculus.TerminalCutoffClock
-import Hilbert16.CleanRoom.Calculus.TerminalInnerComparisonClock
 import Hilbert16.CleanRoom.Calculus.TerminalTubeInputsClock
-import Hilbert16.CleanRoom.Calculus.TerminalTubeTaylorClock
-import Hilbert16.Separation.BoundaryFreeIdentity
-import Hilbert16.Separation.BoundedWeights
-import Hilbert16.Separation.CappedFreeTube
-import Hilbert16.Separation.CollarDefects
-import Hilbert16.Separation.DependentTube
-import Hilbert16.Separation.DomainArea
-import Hilbert16.Separation.EntireCapDefs
-import Hilbert16.Separation.FreeGapPaths
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.Pending.EntireCapInputs
-import Hilbert16.Separation.Pending.EntireCapReferenceRate
-import Hilbert16.Separation.Pending.EntireCapTaylor
-import Hilbert16.Separation.PrecedingTubeAdmissible
-import Hilbert16.Separation.ProxyIdentities
-import Hilbert16.Separation.RawScaleTaylor
-import Hilbert16.Separation.TubeGeometry
-import Hilbert16.Separation.UncappedFreeTube
 /-! # A bounded clock for the geometry of the preceding tube
 
 Source: `03-separation.tex:957–1004,1335–1427`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -639,16 +606,5 @@ theorem exists_preceding_tube_geometry_of_admissible_displayed_clockWithin (B : 
     · exact hdep i hp z hdependent hstart hboth.1 hmargin (hDepM.trans hslope) hheight
     · exact hfree i hp t seq q backstep tuning ht hrule z hstart hboth.2 hmargin
         (hFreeM.trans hslope) hheight
-
-#print axioms exists_proxy_closed_tube_central_threshold_displayed_clockWithin
-#print axioms exists_dependent_preceding_tube_approximation_displayed_clockWithin
-#print axioms exists_dependent_preceding_tube_geometry_displayed_clockWithin
-#print axioms exists_uncapped_preceding_free_tube_geometry_displayed_clockWithin
-#print axioms exists_entire_capped_preceding_free_tube_bound_displayed_clockWithin
-#print axioms exists_entire_capped_preceding_free_tube_approximation_displayed_clockWithin
-#print axioms exists_entire_capped_preceding_free_tube_geometry_displayed_clockWithin
-#print axioms exists_boundary_preceding_free_tube_geometry_displayed_clockWithin
-#print axioms exists_preceding_free_tube_geometry_of_rule_displayed_clockWithin
-#print axioms exists_preceding_tube_geometry_of_admissible_displayed_clockWithin
 
 end Hilbert16.CleanRoom

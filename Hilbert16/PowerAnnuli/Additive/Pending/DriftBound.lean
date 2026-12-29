@@ -1,29 +1,6 @@
 import Hilbert16.AdditiveA.Pending.FiberRemainderAnalytic
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.FitsFrame
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
-import Hilbert16.Challenge
 import Hilbert16.PowerAnnuli.Additive.DriftConstants
-import Hilbert16.PowerAnnuli.Additive.Pending.ActionDeriv
 import Hilbert16.PowerAnnuli.Additive.Pending.ResidualDeriv
-import Hilbert16.PowerAnnuli.Additive.ResidualBase
-import Hilbert16.PowerAnnuli.Additive.ResidualLemmas
-import Hilbert16.PowerAnnuli.Additive.ResidualPath
-import Hilbert16.PowerAnnuli.AnnularDiagonal
-import Hilbert16.PowerAnnuli.ClassCovers
-import Hilbert16.PowerAnnuli.Engines
-import Hilbert16.PowerAnnuli.LogBase
-import Hilbert16.PowerAnnuli.Pending.LogPowerDynamics
-import Hilbert16.TerminalAnnuli.AnnulusData
-import Hilbert16.TerminalAnnuli.ChartDynamics
-import Hilbert16.TerminalAnnuli.L3Cell
-import Hilbert16.TerminalAnnuli.L3Schwarz
-import Hilbert16.TerminalAnnuli.MixedField
 /-!
 # Integration of the residual drift
 -/
@@ -35,13 +12,6 @@ namespace Hilbert16.PowerAnnuli
 open Set Metric Filter Hilbert16.Blueprint Hilbert16.TerminalAnnuli
 open Hilbert16.BoxKernels (argOrdC argProfC baseBoxC mkArg mkArgC)
 open scoped Topology
-
-private theorem nzSign_mul {x : ℝ} (hx : x ≠ 0) :
-    (if 0 < x then (1 : ℝ) else -1) * x = |x| := by
-  by_cases hp : 0 < x
-  · simp [hp, abs_of_pos hp]
-  · have hlt : x < 0 := lt_of_le_of_ne (le_of_not_gt hp) hx
-    simp [hp, abs_of_neg hlt]
 
 private theorem exists_gt_on_right {f : ℝ → ℝ} {f' a b : ℝ}
     (hf : HasDerivAt f f' a) (hp : 0 < f') (hab : a < b) :

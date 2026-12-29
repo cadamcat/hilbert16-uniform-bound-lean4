@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.ProductDefs
 import Hilbert16.OwningSymbols.RequestUnion
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.ArithmeticCore
+import Hilbert16.OwningSymbols.ProductDefs
 /-!
 # Sums of tails: requests
 
@@ -89,8 +80,6 @@ theorem summandRequest_heldDemandsKept (V₁ V₂ : PacketAtlas Tag F n b)
     simp only [summandRequest, List.mem_map] at mem ⊢
     obtain ⟨old, mem, rfl⟩ := mem
     exact ⟨old, kept.2.earlierTransitions j hj old mem before, rfl⟩
-
-#print axioms summandRequest_heldDemandsKept
 
 /-- An evaluation of a sum atlas is the sum of the summand evaluations: on the
 intersection of their domains, with added jets. -/

@@ -2,7 +2,6 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import Hilbert16.CleanRoom.Tools.NormalizedCurveJets
 /-! # Power-small changes of the nondirectional curve jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -70,7 +69,5 @@ theorem normalized_composite_comparison (f : A → ℝ) (g h : ℕ → ℝ → A
   apply Finset.sum_congr rfl
   intro part _
   simp [term,base a]
-
-#print axioms normalized_composite_comparison
 
 end Hilbert16.CleanRoom

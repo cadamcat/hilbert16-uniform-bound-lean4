@@ -1,17 +1,4 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Separation.AngularControls
-import Hilbert16.Separation.InwardDefining
-import Hilbert16.Separation.InwardNarrowing
-import Hilbert16.Separation.InwardReplacementRooms
-import Hilbert16.Separation.InwardRoomWidths
-import Hilbert16.Separation.InwardRooms
 import Hilbert16.Separation.InwardSideInstantiation
-import Hilbert16.Separation.NarrowedDomains
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TailNarrowing
 /-!
 # The inward side narrowing with its constant and polylogarithmic power
 

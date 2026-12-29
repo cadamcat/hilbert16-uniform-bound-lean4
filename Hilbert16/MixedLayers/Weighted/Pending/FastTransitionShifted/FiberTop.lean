@@ -1,13 +1,6 @@
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FiniteFastPolynomial
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFiberPolynomial
+import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedCoefficientProduct
 import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateComposition
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedStateTaylorPolynomial
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Terminal.Expressions
 /-!
 # The top fiber in a fiber composition
 -/
@@ -54,11 +47,6 @@ private lemma ftOrd_add {σ : Type*} {w : (σ →₀ ℕ) → ℕ} {K : ℕ} {p 
     (hp : ftOrd w K p) (hq : ftOrd w K q) : ftOrd w K (p + q) := by
   intro β hβ
   rw [MvPolynomial.coeff_add, hp β hβ, hq β hβ, add_zero]
-
-private lemma ftOrd_sub {σ : Type*} {w : (σ →₀ ℕ) → ℕ} {K : ℕ} {p q : MvPolynomial σ ℂ}
-    (hp : ftOrd w K p) (hq : ftOrd w K q) : ftOrd w K (p - q) := by
-  intro β hβ
-  rw [ftCoeff_sub, hp β hβ, hq β hβ, sub_zero]
 
 private lemma ftOrd_of_le {σ : Type*} {w : (σ →₀ ℕ) → ℕ} {K L : ℕ} {p : MvPolynomial σ ℂ}
     (hKL : K ≤ L) (hp : ftOrd w L p) : ftOrd w K p :=

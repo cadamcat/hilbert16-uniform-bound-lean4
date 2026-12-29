@@ -1,14 +1,9 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.BoxKernels.SimpleZero.Form
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearization
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Defs
+import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.StateDerivBound
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.LinearizerReal
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.ScaledIntegralAnalytic
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.ScaledIntegralDeriv
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.StateDerivAnalytic
-import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.StateDerivBound
 import Hilbert16.BoxKernels.SimpleZero.FormProof.Linearizer.Pending.TaylorTwo
 /-!
 # Uniform linearization step: `exists_linearizer`

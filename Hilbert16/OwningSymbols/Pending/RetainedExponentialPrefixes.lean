@@ -1,29 +1,13 @@
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.IndependentDerivatives.SourceControls.BackstepStable
-import Hilbert16.IndependentDerivatives.SourceControls.TailFactors
-import Hilbert16.OwningSymbols.BackgroundSeries
-import Hilbert16.OwningSymbols.ExpBackgroundDefs
-import Hilbert16.OwningSymbols.LiftedConstants
 import Hilbert16.OwningSymbols.Pending.ArithmeticDemandUnderPrefix
-import Hilbert16.OwningSymbols.Pending.BackgroundExponentialBandLaws
-import Hilbert16.OwningSymbols.Pending.ExpBackgroundLast
-import Hilbert16.OwningSymbols.Pending.LastExponentialRequestPrefixes
-import Hilbert16.OwningSymbols.Pending.RequestUnderPrefix
-import Hilbert16.OwningSymbols.TailAlgebra
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
+import Hilbert16.OwningSymbols.ExpBackgroundDefs
 import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedExponential
+import Hilbert16.OwningSymbols.Pending.BackgroundExponentialBandLaws
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
 /-! # Common zero prefixes of the retained background exponential
 
 Source: 04-calculus.tex:141–158,280–304,315–390.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.RetestCompatibility.DerivativePassive
@@ -49,7 +33,5 @@ termination_by m - p.val
 decreasing_by
   have := p.isLt
   omega
-
-#print axioms retainedExpCoef_preservesZeroRequestPrefix
 
 end Hilbert16.RetestCompatibility.DerivativePassive

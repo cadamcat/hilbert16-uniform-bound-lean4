@@ -1,40 +1,9 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.ClockValues
-import Hilbert16.CleanRoom.Calculus.TerminalNonfinalDerivativeClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterBandClock
-import Hilbert16.CleanRoom.Calculus.TerminalOuterCutsClock
 import Hilbert16.CleanRoom.Calculus.TerminalOuterShapeClock
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.BiasDomination
-import Hilbert16.Separation.FinalDerivative
-import Hilbert16.Separation.FinalTerminal
-import Hilbert16.Separation.FinalZeroMargins
-import Hilbert16.Separation.FirstLeafFamiliesPackage
-import Hilbert16.Separation.InwardBandPositivity
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.InwardDefining
-import Hilbert16.Separation.LateralGluing
-import Hilbert16.Separation.NarrowedDomains
-import Hilbert16.Separation.Pending.FinalSideNarrowingControls
-import Hilbert16.Separation.Pending.InwardSideNarrowingControls
-import Hilbert16.Separation.Pending.NonfinalProxyAssembly
-import Hilbert16.Separation.Pending.ProxyNarrowingControlsOfMembers
-import Hilbert16.Separation.ProxyNarrowingControls
-import Hilbert16.Separation.RawLogGluing
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.TerminalBarrier
-import Hilbert16.Separation.TransverseZeroGraphs
-import Hilbert16.Separation.VerticalZeros
-import Hilbert16.Separation.ZeroGraphs
+import Hilbert16.Separation.Pending.FirstLeafTargetPlanExists
+import Hilbert16.Separation.Pending.FirstLeafProbeSupplyExists
+import Hilbert16.CleanRoom.Calculus.TerminalNonfinalDerivativeClock
+import Hilbert16.CleanRoom.Calculus.TerminalOuterCutsClock
+import Hilbert16.Separation.Pending.PacketSuccessorClauses
 /-! # The coupled holomorphic proxy on a bounded clock
 
 At either kind of outer band the holomorphic proxy is built on a cut
@@ -42,7 +11,6 @@ that retains the clock allowance and has the displayed comparison factor.
 Source: `03-separation.tex:91–112,372–433,1335–1427`.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -1784,20 +1752,6 @@ theorem exists_final_coupled_proxy_family_controls_explicit_clockWithin_withSide
     rw [hNstart i]
     exact hstartBound i hp
 
-set_option maxHeartbeats 4000000 in
-theorem exists_final_coupled_proxy_family_controls_explicit_clockWithin_withSides (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (hlast : p.val + 1 = m)
-    {vClock : ℝ} (clock : ClockValuesAtMost Q.far.threshold vClock) :
-    ∃ (B : CoupledProxyFamily G) (rawError : VanishingModulus),
-      B.comparison = (2 + |Q.sideWeight| * (m : ℝ)) * (Real.exp 1 + 1) ∧ ClockValuesAtMost B.far.threshold vClock ∧ (∀ i,
-      NarrowingControlledBy (B.narrowing i) rawError
-        (max A.commonBound (max (4 * (8 * Real.exp 2)) (4 * (8 * Real.exp 2) / Q.epsilon p)))
-        (Q.bufferPower + 1)) ∧
-      (∀ i, (B.narrowing i).geometry.sideWeight = (A.test i).geometry.sideWeight ∧
-        (B.narrowing i).geometry.sidePower = (A.test i).geometry.sidePower) ∧ (0 < p.val → ∃ K : ℝ, ∀ i,
-        (B.narrowing i).geometry.commonStart ≤ (A.test i).workingAnchor + K) :=
-  exists_final_coupled_proxy_family_controls_explicit_clockWithin_withSidesAtComparison G Q hlast clock false
-
 theorem exists_controlled_coupled_proxy_family_explicit_clockWithin_withSidesAtComparison (G : CoupledFamily A E p ell)
     (Q : CoupledQuantitativeControl G) (S : CoupledSourceEnvelope G) (hpos : 0 < p.val)
     {vClock : ℝ} (clock : ClockValuesAtMost Q.far.threshold vClock) (absorbWeight : Bool) :
@@ -1824,23 +1778,5 @@ theorem exists_controlled_coupled_proxy_family_explicit_clockWithin_withSidesAtC
     obtain ⟨B, hcmp, farClock, hB, sides, hK⟩ := exists_coupled_proxy_family_of_vertical_barrier_deriv_margin_controls_explicit_clockWithin_withSides G Q
       hpos base error rawError bias cutFloor D M hfloor hD hM hQ hnumeric hcorrection derivativeFar derivativeClock hbase hvertical
     exact ⟨B, farClock, proxyNarrowingControls_of_members Q B rawError _ _ hB, hK, hcmp.trans hDeq, sides⟩
-
-theorem exists_controlled_coupled_proxy_family_explicit_clockWithin_withSides (G : CoupledFamily A E p ell)
-    (Q : CoupledQuantitativeControl G) (S : CoupledSourceEnvelope G) (hpos : 0 < p.val)
-    {vClock : ℝ} (clock : ClockValuesAtMost Q.far.threshold vClock) :
-    ∃ B : CoupledProxyFamily G, ClockValuesAtMost B.far.threshold vClock ∧ ProxyNarrowingControls B ∧
-      (∃ K : ℝ, ∀ i, (B.narrowing i).geometry.commonStart ≤ (A.test i).workingAnchor + K) ∧
-      B.comparison = (2 + |Q.sideWeight| * (m : ℝ)) * (Real.exp 1 + 1) ∧
-      (∀ i, (B.narrowing i).geometry.sideWeight = (A.test i).geometry.sideWeight ∧
-        (B.narrowing i).geometry.sidePower = (A.test i).geometry.sidePower) :=
-  exists_controlled_coupled_proxy_family_explicit_clockWithin_withSidesAtComparison G Q S hpos clock false
-
-#print axioms exists_coupled_proxy_family_of_vertical_barrier_deriv_margin_controls_explicit_clockWithin_withSides
-#print axioms exists_final_coupled_proxy_family_controls_explicit_clockWithin_withSides
-#print axioms exists_controlled_coupled_proxy_family_explicit_clockWithin_withSides
-
-#print axioms exists_coupled_proxy_family_of_vertical_barrier_deriv_margin_controls_explicit_clockWithin
-#print axioms exists_final_coupled_proxy_family_controls_explicit_clockWithin
-#print axioms exists_controlled_coupled_proxy_family_explicit_clockWithin
 
 end Hilbert16.CleanRoom

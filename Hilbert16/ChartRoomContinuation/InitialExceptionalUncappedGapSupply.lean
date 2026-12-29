@@ -1,12 +1,7 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
-import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryGap
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundarySupply
-import Hilbert16.FlagPaths.RealCalc
+import Hilbert16.ChartRoomContinuation.InitialAdjacentFreeGap
 /-! # The common logarithmic gap bound at uncapped predecessors -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -65,7 +60,5 @@ theorem initialPath_uncapped_log_gap_exists {m k : ℕ} (F : FlagSignature m k)
           (by linarith only [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)])))
   · have bound := (boundary P rules u late references gaps backgrounds rates clock l j adjacent nextFree).2
     simpa only [index] using bound
-
-#print axioms initialPath_uncapped_log_gap_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

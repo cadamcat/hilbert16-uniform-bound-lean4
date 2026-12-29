@@ -1,28 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.AdditiveFastDegree
-import Hilbert16.Blueprint.Elimination.AdditiveResidual.FastMonomial
-import Hilbert16.Blueprint.Elimination.OneRateLibraries.LayerLibrarySize
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Dimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.Index
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastDimension
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFastIndex
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalEquations
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerFormalNormalization
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerImbalance
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerLeftCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRectification
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerRightCharge
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.LayerTailRequest
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRateBox
-import Hilbert16.Blueprint.Elimination.OneRateNormalization.OneRatePoint
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.OneRateLayers.ChargeStripBasics
-import Hilbert16.OneRateLayers.ComparisonDefs
 import Hilbert16.OneRateLayers.EndpointTransformBasics
-import Hilbert16.OneRateLayers.PassageSetup
+import Hilbert16.OneRateLayers.ChargeStripBasics
 import Hilbert16.OneRateLayers.Pending.ChargeTransformAnalytic
 import Hilbert16.OneRateLayers.Pending.DriftBounds
-import Hilbert16.OneRateLayers.ReducedSystemDefs
 /-!
 # The reduced transform at the endpoint layers
 -/
@@ -159,11 +138,6 @@ private theorem mem_boundedSideIndices {n K : ℕ} {m : Fin n → ℕ}
   change m ∈ (finite_sideIndices n K).toFinset
   exact (finite_sideIndices n K).mem_toFinset.mpr hm
 
-private def layerIndexSideEquiv {S : LayerSpec} :
-    LayerFastIndex S ≃ (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ) := by
-  dsimp [LayerFastIndex, layerFastDimension]
-  exact (Fin.appendEquiv S.left.count S.right.count).symm
-
 private theorem tsum_layerIndex_eq_tsum_sidePair {S : LayerSpec}
     (f : LayerFastIndex S → ℝ) :
     ∑' μ, f μ = ∑' p : (Fin S.left.count → ℕ) × (Fin S.right.count → ℕ),
@@ -207,14 +181,6 @@ private def layerTailFixedDegree {S : LayerSpec} : LayerTailRequest S → ℕ
   | .left m => additiveFastDegree m
   | .right n => additiveFastDegree n
 
-private theorem additiveFastDegree_tailIndex {S : LayerSpec} (r : LayerTailRequest S)
-    (ν : Fin r.dimension → ℕ) :
-    additiveFastDegree (r.index ν) = layerTailFixedDegree r + additiveFastDegree ν := by
-  cases r with
-  | left m => exact additiveFastDegree_append m ν
-  | right n =>
-    exact (additiveFastDegree_append ν n).trans (Nat.add_comm _ _)
-
 private theorem layerLeftCharge_append {S : LayerSpec}
     (m : Fin S.left.count → ℕ) (n : Fin S.right.count → ℕ) :
     layerLeftCharge S (Fin.append m n) = ∑ i, S.left.weight i * m i := by
@@ -224,164 +190,6 @@ private theorem layerRightCharge_append {S : LayerSpec}
     (m : Fin S.left.count → ℕ) (n : Fin S.right.count → ℕ) :
     layerRightCharge S (Fin.append m n) = ∑ i, S.right.weight i * n i := by
   simp [layerRightCharge, Fin.append_right]
-
-private theorem chargeRetained_append_iff {S : LayerSpec} (K : ℕ)
-    (m : Fin S.left.count → ℕ) (n : Fin S.right.count → ℕ) :
-    chargeRetained S K (Fin.append m n) ↔
-      layerLeftCharge S (Fin.append m n) ≤ K ∨
-        layerRightCharge S (Fin.append m n) ≤ K := by
-  rfl
-
-private theorem summable_fixedTail_transform
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (B : LayerLibrarySize N) (r : LayerTailRequest S) (j : ℕ)
-    {x : OneRatePoint S.ordinaryDimension}
-    (hx : x ∈ oneRateBox S.base.stateCenter S.base.parameterCenter
-      (4 * N.timeRadius) (4 * N.stateRadius) (4 * N.parameterRadius))
-    {w : LayerBoundedPoint S}
-    (hw : w ∈ layerBoundedBox S (2 * B.amplitude) (2 * B.inputRadius)
-      (2 * B.parameterRadius)) :
-    Summable (fun ν : Fin r.dimension → ℕ =>
-      N.transform j (r.index ν) x *
-        fastMonomial (Fin.append w.1 w.2.1) (r.index ν)) := by
-  let c : ℝ := N.fastRadius ^ layerTailFixedDegree r
-  have hsum := (N.summable true r j).mul_left c
-  apply hsum.of_norm_bounded
-  intro ν
-  have hcoef : ‖N.transform j (r.index ν) x‖ ≤ N.majorant true r j ν := by
-    simpa using N.majorizes true r j ν x hx
-  have hmon := norm_layerAmplitude_fastMonomial_le_radius B hw (r.index ν)
-  have hdegree := additiveFastDegree_tailIndex r ν
-  calc
-    ‖N.transform j (r.index ν) x * fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖
-        ≤ ‖N.transform j (r.index ν) x‖ *
-          ‖fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ := norm_mul_le _ _
-    _ ≤ N.majorant true r j ν * N.fastRadius ^ additiveFastDegree (r.index ν) :=
-      mul_le_mul hcoef hmon (norm_nonneg _) (N.majorant_nonnegative true r j ν)
-    _ = c * (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν) := by
-      dsimp [c]
-      rw [hdegree, pow_add]
-      ring
-
-private theorem norm_fixedTail_term_le
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (B : LayerLibrarySize N) (r : LayerTailRequest S) (j : ℕ)
-    {x : OneRatePoint S.ordinaryDimension}
-    (hx : x ∈ oneRateBox S.base.stateCenter S.base.parameterCenter
-      (4 * N.timeRadius) (4 * N.stateRadius) (4 * N.parameterRadius))
-    {w : LayerBoundedPoint S}
-    (hw : w ∈ layerBoundedBox S (2 * B.amplitude) (2 * B.inputRadius)
-      (2 * B.parameterRadius)) (ν : Fin r.dimension → ℕ) :
-    ‖N.transform j (r.index ν) x *
-        fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ ≤
-      N.fastRadius ^ layerTailFixedDegree r *
-        (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν) := by
-  have hcoef : ‖N.transform j (r.index ν) x‖ ≤ N.majorant true r j ν := by
-    simpa using N.majorizes true r j ν x hx
-  have hmon := norm_layerAmplitude_fastMonomial_le_radius B hw (r.index ν)
-  have hdegree := additiveFastDegree_tailIndex r ν
-  calc
-    ‖N.transform j (r.index ν) x * fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖
-        ≤ ‖N.transform j (r.index ν) x‖ *
-          ‖fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ := norm_mul_le _ _
-    _ ≤ N.majorant true r j ν * N.fastRadius ^ additiveFastDegree (r.index ν) :=
-      mul_le_mul hcoef hmon (norm_nonneg _) (N.majorant_nonnegative true r j ν)
-    _ = N.fastRadius ^ layerTailFixedDegree r *
-        (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν) := by
-      rw [hdegree, pow_add]
-      ring
-
-private theorem norm_fixedTail_tsum_le_gevery
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (B : LayerLibrarySize N) (r : LayerTailRequest S) (j : ℕ)
-    {x : OneRatePoint S.ordinaryDimension}
-    (hx : x ∈ oneRateBox S.base.stateCenter S.base.parameterCenter
-      (4 * N.timeRadius) (4 * N.stateRadius) (4 * N.parameterRadius))
-    {w : LayerBoundedPoint S}
-    (hw : w ∈ layerBoundedBox S (2 * B.amplitude) (2 * B.inputRadius)
-      (2 * B.parameterRadius)) :
-    ‖∑' ν : Fin r.dimension → ℕ,
-      N.transform j (r.index ν) x *
-        fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ ≤
-      N.fastRadius ^ layerTailFixedDegree r *
-        (N.constant true r ^ (j + 1) * (j.factorial : ℝ)) := by
-  let f : (Fin r.dimension → ℕ) → ℂ := fun ν =>
-    N.transform j (r.index ν) x * fastMonomial (Fin.append w.1 w.2.1) (r.index ν)
-  let c : ℝ := N.fastRadius ^ layerTailFixedDegree r
-  have hf : Summable f := by
-    simpa [f] using summable_fixedTail_transform B r j hx hw
-  have hg : Summable (fun ν : Fin r.dimension → ℕ =>
-      c * (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν)) :=
-    (N.summable true r j).mul_left c
-  have hc : 0 ≤ c := by
-    dsimp [c]
-    exact pow_nonneg N.fast_positive.le _
-  have hpoint : ∀ ν : Fin r.dimension → ℕ, ‖f ν‖ ≤
-      c * (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν) := by
-    intro ν
-    simpa [f, c] using norm_fixedTail_term_le B r j hx hw ν
-  calc
-    ‖∑' ν, f ν‖ ≤ ∑' ν, ‖f ν‖ := norm_tsum_le_tsum_norm hf.norm
-    _ ≤ ∑' ν, c * (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν) :=
-      hf.norm.tsum_le_tsum hpoint hg
-    _ = c * ∑' ν, N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν := by
-      rw [tsum_mul_left]
-    _ ≤ c * (N.constant true r ^ (j + 1) * (j.factorial : ℝ)) :=
-      mul_le_mul_of_nonneg_left (N.gevrey true r j) hc
-    _ = N.fastRadius ^ layerTailFixedDegree r *
-        (N.constant true r ^ (j + 1) * (j.factorial : ℝ)) := by rfl
-
-private theorem summable_leftSideMajorantFamily
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (K j : ℕ) :
-    Summable (fun p : ({m : Fin S.left.count → ℕ // ∀ i, m i ≤ K} ×
-        (Fin S.right.count → ℕ)) =>
-      N.majorant true (.left p.1.1) j p.2 *
-        N.fastRadius ^ (additiveFastDegree p.1.1 + additiveFastDegree p.2)) := by
-  classical
-  letI : Fintype {m : Fin S.left.count → ℕ // ∀ i, m i ≤ K} :=
-    (finite_sideIndices S.left.count K).fintype
-  let f : ({m : Fin S.left.count → ℕ // ∀ i, m i ≤ K} ×
-      (Fin S.right.count → ℕ)) → ℝ := fun p =>
-    N.majorant true (.left p.1.1) j p.2 *
-      N.fastRadius ^ (additiveFastDegree p.1.1 + additiveFastDegree p.2)
-  have hf0 : ∀ p, 0 ≤ f p := by
-    intro p
-    exact mul_nonneg (N.majorant_nonnegative true (.left p.1.1) j p.2)
-      (pow_nonneg N.fast_positive.le _)
-  rw [summable_prod_of_nonneg hf0]
-  constructor
-  · intro m
-    have hs := (N.summable true (.left m.1) j).mul_left
-      (N.fastRadius ^ additiveFastDegree m.1)
-    simpa [f, LayerTailRequest.dimension, pow_add, mul_assoc, mul_comm, mul_left_comm] using hs
-  · exact Summable.of_finite
-
-private theorem summable_rightSideMajorantFamily
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (K j : ℕ) :
-    Summable (fun p : ({n : Fin S.right.count → ℕ // ∀ i, n i ≤ K} ×
-        (Fin S.left.count → ℕ)) =>
-      N.majorant true (.right p.1.1) j p.2 *
-        N.fastRadius ^ (additiveFastDegree p.1.1 + additiveFastDegree p.2)) := by
-  classical
-  letI : Fintype {n : Fin S.right.count → ℕ // ∀ i, n i ≤ K} :=
-    (finite_sideIndices S.right.count K).fintype
-  let f : ({n : Fin S.right.count → ℕ // ∀ i, n i ≤ K} ×
-      (Fin S.left.count → ℕ)) → ℝ := fun p =>
-    N.majorant true (.right p.1.1) j p.2 *
-      N.fastRadius ^ (additiveFastDegree p.1.1 + additiveFastDegree p.2)
-  have hf0 : ∀ p, 0 ≤ f p := by
-    intro p
-    exact mul_nonneg (N.majorant_nonnegative true (.right p.1.1) j p.2)
-      (pow_nonneg N.fast_positive.le _)
-  rw [summable_prod_of_nonneg hf0]
-  constructor
-  · intro n
-    have hs := (N.summable true (.right n.1) j).mul_left
-      (N.fastRadius ^ additiveFastDegree n.1)
-    simpa [f, LayerTailRequest.dimension, pow_add, mul_assoc, mul_comm, mul_left_comm] using hs
-  · exact Summable.of_finite
 
 private theorem norm_pow_le_norm_of_pos {z : ℂ} {n : ℕ} (hn : 1 ≤ n)
     (hz : ‖z‖ ≤ 1) : ‖z‖ ^ n ≤ ‖z‖ := by
@@ -589,15 +397,6 @@ private theorem pure_side_clock_le
     _ = N.stateRadius * C / (64 * den) := hrewrite
     _ ≤ N.stateRadius / 64 := hfinal
 
-private theorem fin_append_zero {a b : ℕ} :
-    Fin.append (0 : Fin a → ℕ) (0 : Fin b → ℕ) = 0 := by
-  funext i
-  refine Fin.addCases ?_ ?_ i
-  · intro j
-    simp [Fin.append_left]
-  · intro j
-    simp [Fin.append_right]
-
 private theorem transform_zero_index
     {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R} (j : ℕ)
     {x : OneRatePoint S.ordinaryDimension}
@@ -619,21 +418,6 @@ private theorem additiveFastDegree_pos_of_ne_zero {n : ℕ} {μ : Fin n → ℕ}
     rw [hsum] at hi
     exact Nat.eq_zero_of_le_zero hi
   exact hμ (funext hcoord)
-
-private theorem fastMonomial_append_right_zero {S : LayerSpec} (w : LayerBoundedPoint S)
-    (m : Fin S.left.count → ℕ) :
-    fastMonomial (Fin.append w.1 w.2.1) (Fin.append m (0 : Fin S.right.count → ℕ)) =
-      fastMonomial w.1 m := by
-  simp only [fastMonomial, Fin.prod_univ_add, Fin.append_left, Fin.append_right, Pi.zero_apply,
-    pow_zero, Finset.prod_const_one, mul_one]
-
-private theorem fastMonomial_append_left_zero {S : LayerSpec} (w : LayerBoundedPoint S)
-    (n : Fin S.right.count → ℕ) :
-    fastMonomial (Fin.append w.1 w.2.1)
-        (Fin.append (0 : Fin S.left.count → ℕ) n) =
-      fastMonomial w.2.1 n := by
-  simp only [fastMonomial, Fin.prod_univ_add, Fin.append_left, Fin.append_right, Pi.zero_apply,
-    pow_zero, Finset.prod_const_one, one_mul]
 
 private theorem zero_mem_boundedSideIndices (n K : ℕ) :
     (0 : Fin n → ℕ) ∈ boundedSideIndices n K :=
@@ -681,105 +465,6 @@ private theorem index_zero_of_fixedDegree {S : LayerSpec} (r : LayerTailRequest 
           (Fin.natAdd S.left.count k) = 0
         rw [Fin.append_right]
         rfl
-
-private theorem transform_fixedDegree_zero
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (r : LayerTailRequest S) (hr : layerTailFixedDegree r = 0) (j : ℕ)
-    {x : OneRatePoint S.ordinaryDimension}
-    (hx : x ∈ oneRateBox S.base.stateCenter S.base.parameterCenter
-      (4 * N.timeRadius) (4 * N.stateRadius) (4 * N.parameterRadius)) :
-    N.transform j (r.index 0) x = 0 := by
-  rw [index_zero_of_fixedDegree r hr]
-  exact transform_zero_index j hx
-
-private theorem norm_fixedDegreeZero_tail_le
-    {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}
-    (B : LayerLibrarySize N) (r : LayerTailRequest S) (hr : layerTailFixedDegree r = 0)
-    (j : ℕ) {x : OneRatePoint S.ordinaryDimension}
-    (hx : x ∈ oneRateBox S.base.stateCenter S.base.parameterCenter
-      (4 * N.timeRadius) (4 * N.stateRadius) (4 * N.parameterRadius))
-    {w : LayerBoundedPoint S}
-    (hw : w ∈ layerBoundedBox S (2 * B.amplitude) (2 * B.inputRadius)
-      (2 * B.parameterRadius)) :
-    ‖∑' ν : Fin r.dimension → ℕ,
-        N.transform j (r.index ν) x *
-          fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ ≤
-      (2 * B.amplitude / N.fastRadius) *
-        (N.constant true r ^ (j + 1) * (j.factorial : ℝ)) := by
-  classical
-  rcases hw with ⟨he, hd, hz, hη⟩
-  let ρA : ℝ := 2 * B.amplitude / N.fastRadius
-  let f : (Fin r.dimension → ℕ) → ℂ := fun ν =>
-    N.transform j (r.index ν) x * fastMonomial (Fin.append w.1 w.2.1) (r.index ν)
-  let g : (Fin r.dimension → ℕ) → ℝ := fun ν =>
-    ρA * (N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν)
-  have hρ0 : 0 ≤ ρA := by
-    dsimp [ρA]
-    exact div_nonneg (mul_nonneg (by norm_num) B.amplitude_positive.le) N.fast_positive.le
-  have hρ1 : ρA ≤ 1 := by simpa [ρA] using amplitude_ratio_le_one B
-  have hfast : 0 < N.fastRadius := N.fast_positive
-  have hρR : ρA * N.fastRadius = 2 * B.amplitude := by
-    dsimp [ρA]
-    exact div_mul_cancel₀ _ hfast.ne'
-  have hbox : w ∈ layerBoundedBox S (2 * B.amplitude) (2 * B.inputRadius)
-      (2 * B.parameterRadius) := ⟨he, hd, hz, hη⟩
-  have hf : Summable f := by
-    simpa [f] using summable_fixedTail_transform B r j hx hbox
-  have hg : Summable g := (N.summable true r j).mul_left ρA
-  have hzero : f 0 = 0 := by
-    simp only [f]
-    rw [transform_fixedDegree_zero r hr j hx]
-    simp
-  have hpoint : ∀ ν, ‖f ν‖ ≤ g ν := by
-    intro ν
-    by_cases hν : ν = 0
-    · subst hν
-      rw [hzero]
-      simp only [norm_zero, g]
-      exact mul_nonneg hρ0 (mul_nonneg (N.majorant_nonnegative true r j 0)
-        (pow_nonneg hfast.le _))
-    · have hdegν : 1 ≤ additiveFastDegree ν := additiveFastDegree_pos_of_ne_zero hν
-      have hdegIdx : additiveFastDegree (r.index ν) = additiveFastDegree ν := by
-        rw [additiveFastDegree_tailIndex, hr, Nat.zero_add]
-      have hcoef : ‖N.transform j (r.index ν) x‖ ≤ N.majorant true r j ν := by
-        simpa using N.majorizes true r j ν x hx
-      have hmon : ‖fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ ≤
-          (2 * B.amplitude) ^ additiveFastDegree (r.index ν) := by
-        apply norm_fastMonomial_le_radius
-        intro i
-        refine Fin.addCases ?_ ?_ i
-        · intro k
-          simpa [Fin.append_left] using (norm_le_pi_norm w.1 k).trans he.le
-        · intro k
-          simpa [Fin.append_right] using (norm_le_pi_norm w.2.1 k).trans hd.le
-      have hpow : (2 * B.amplitude) ^ additiveFastDegree ν ≤
-          ρA * N.fastRadius ^ additiveFastDegree ν := by
-        rw [← hρR, mul_pow]
-        exact mul_le_mul_of_nonneg_right (ratio_pow_le_ratio hρ0 hρ1 hdegν)
-          (pow_nonneg hfast.le _)
-      calc
-        ‖f ν‖ ≤ ‖N.transform j (r.index ν) x‖ *
-            ‖fastMonomial (Fin.append w.1 w.2.1) (r.index ν)‖ := norm_mul_le _ _
-        _ ≤ N.majorant true r j ν * (2 * B.amplitude) ^ additiveFastDegree (r.index ν) :=
-          mul_le_mul hcoef hmon (norm_nonneg _) (N.majorant_nonnegative true r j ν)
-        _ = N.majorant true r j ν * (2 * B.amplitude) ^ additiveFastDegree ν := by
-          rw [hdegIdx]
-        _ ≤ N.majorant true r j ν * (ρA * N.fastRadius ^ additiveFastDegree ν) :=
-          mul_le_mul_of_nonneg_left hpow (N.majorant_nonnegative true r j ν)
-        _ = g ν := by
-          simp only [g]
-          ring
-  calc
-    ‖∑' ν, f ν‖ ≤ ∑' ν, ‖f ν‖ := norm_tsum_le_tsum_norm hf.norm
-    _ ≤ ∑' ν, g ν := hf.norm.tsum_le_tsum hpoint hg
-    _ = ρA * ∑' ν, N.majorant true r j ν * N.fastRadius ^ additiveFastDegree ν := by
-      simp only [g]
-      rw [tsum_mul_left]
-    _ ≤ ρA * (N.constant true r ^ (j + 1) * (j.factorial : ℝ)) :=
-      mul_le_mul_of_nonneg_left (N.gevrey true r j) hρ0
-    _ = (2 * B.amplitude / N.fastRadius) *
-        (N.constant true r ^ (j + 1) * (j.factorial : ℝ)) := by
-      simp [ρA]
 
 private theorem norm_transform_slice_sub
     {S : LayerSpec} {R : LayerRectification S} {N : LayerFormalNormalization R}

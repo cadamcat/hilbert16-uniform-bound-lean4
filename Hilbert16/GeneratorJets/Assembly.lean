@@ -1,15 +1,6 @@
 import Lean
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Matching.Clearing.AnalyticQuotientData
-import Hilbert16.Blueprint.Matching.Clearing.DemandOrder
 import Hilbert16.Blueprint.Matching.Clearing.LiftedGeneratorJets
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedGeneratorJetLift
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.GeneratorJets.Compiler
-import Hilbert16.GeneratorJets.CoreDefs
-import Hilbert16.GeneratorJets.SplitStatements
 /-!
 # Assembly of bounded terminal generator jets
 

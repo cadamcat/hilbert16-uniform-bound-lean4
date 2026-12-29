@@ -1,18 +1,4 @@
-import Hilbert16.AdditivePrimitives.TorusAveraging
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalAnnuli.ConjAnalytic
-import Hilbert16.TerminalAnnuli.L3Factor
 import Hilbert16.TerminalAnnuli.L3FactorAnalytic
-import Hilbert16.TerminalAnnuli.L3FactorDef
-import Hilbert16.TerminalAnnuli.L3Inverse
-import Hilbert16.TerminalAnnuli.L3InverseUse
-import Hilbert16.TerminalAnnuli.L3Real
-import Hilbert16.TerminalAnnuli.L3Slow
-import Hilbert16.TerminalAnnuli.L3SlowStraight
-import Hilbert16.TerminalAnnuli.L3StraightData
-import Hilbert16.TerminalAnnuli.L3Straighten
 /-!
 # The straightened factor is a real-symmetric bounded analytic field
 
@@ -170,9 +156,5 @@ theorem field_value (w : ComplexSpace (k + r + 1)) :
     T.field.value w = l3Value S0 T.F T.D T.Ws T.β T.Ψ w := rfl
 
 end L3Setup
-
-#print axioms L3Setup.Ψ_conj
-#print axioms L3Setup.l3Value_conj
-#print axioms L3Setup.field
 
 end Hilbert16.TerminalAnnuli

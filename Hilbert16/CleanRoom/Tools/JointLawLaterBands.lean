@@ -1,34 +1,16 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
 import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.CleanRoom.Calculus.PositiveBelowVertical
-import Hilbert16.CleanRoom.Calculus.Targets
 import Hilbert16.CleanRoom.Tools.JointLawActualOrdinaryTaylor
-import Hilbert16.CleanRoom.Tools.JointLawContextStartRecut
-import Hilbert16.CleanRoom.Tools.JointLawEarlierBandInduction
-import Hilbert16.CleanRoom.Tools.JointLawEarlierSideComparisonThreshold
+import Hilbert16.CleanRoom.Tools.JointLawLoweredSideAtBoundedAnchors
 import Hilbert16.CleanRoom.Tools.JointLawFinalSideIntervalClearance
+import Hilbert16.CleanRoom.Tools.JointLawRetainedBandFamily
+import Hilbert16.CleanRoom.Tools.JointLawEarlierSideComparisonThreshold
+import Hilbert16.CleanRoom.Tools.JointLawPaidCommonJoinSupports
+import Hilbert16.CleanRoom.Tools.JointLawRetainedFlagValues
+import Hilbert16.CleanRoom.Tools.JointLawSideBarrierOnMatchedFlags
+import Hilbert16.CleanRoom.Tools.JointLawEarlierBandInduction
 import Hilbert16.CleanRoom.Tools.JointLawFrameTransfer
 import Hilbert16.CleanRoom.Tools.JointLawLowerEdgeAtNewJoin
 import Hilbert16.CleanRoom.Tools.JointLawLowerPowerOnMatchedFlags
-import Hilbert16.CleanRoom.Tools.JointLawLoweredSideAtBoundedAnchors
-import Hilbert16.CleanRoom.Tools.JointLawPaidCommonJoinSupports
-import Hilbert16.CleanRoom.Tools.JointLawPolynomialHistoryAdvance
-import Hilbert16.CleanRoom.Tools.JointLawRaisedSideInwardBuffer
-import Hilbert16.CleanRoom.Tools.JointLawRetainedBandBoundaries
-import Hilbert16.CleanRoom.Tools.JointLawRetainedBandFamily
-import Hilbert16.CleanRoom.Tools.JointLawRetainedFlagValues
-import Hilbert16.CleanRoom.Tools.JointLawRoomComparisonReadback
-import Hilbert16.CleanRoom.Tools.JointLawSideBarrierOnMatchedFlags
-import Hilbert16.CleanRoom.Tools.JointLawSideClearanceAtEarlierSide
-import Hilbert16.CleanRoom.Tools.JointLawUniformNativeRoomDrift
-import Hilbert16.PackageProofs.FirstLeafTargetFamilies.Top.ComparisonGoodsRooms
-import Hilbert16.RequestRooms.AngularRooms
 /-! # Later tests of the context inside the earlier bands of a scalar
 
 A later family of the context on the paths of an earlier family of another scalar of the frame has bands inside
@@ -37,7 +19,6 @@ are the earlier ones. At every other join the later angle is at most half the ea
 Source: `02-flags.tex:581–630,659–697`; `03-separation.tex:43–54,91–112,142–147,191–205`;
 `04-calculus.tex:34–77,95–109`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -435,10 +416,5 @@ theorem laterTests_inside_earlier (same : SameFrame C Out) (old : ControlledPack
     (keptB i).2.2.1.trans (kept i).2.2.2.2.1, (keptB i).2.2.2.1.trans (kept i).2.2.2.2.2.1,
     fun sign j u past => (congrFun ((keptB i).2.2.2.2 sign j) u).trans
       ((kept i).2.2.2.2.2.2 sign j u (startB.trans_lt past))⟩
-
-#print axioms LaterTests.entering
-#print axioms LaterTests.sides
-#print axioms LaterTests.exists_cut_inside
-#print axioms laterTests_inside_earlier
 
 end Hilbert16.CleanRoom.JointGrowth

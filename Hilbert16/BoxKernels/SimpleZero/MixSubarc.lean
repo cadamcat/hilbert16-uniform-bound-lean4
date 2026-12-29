@@ -1,18 +1,8 @@
-import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.TerminalAnnuli.MixedCoordinates
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
 import Hilbert16.BoxKernels.DampedMixed.StateDeriv
 import Hilbert16.BoxKernels.Pending.LiteralChartRegular
-import Hilbert16.BoxKernels.SimpleZero.Form
 import Hilbert16.BoxKernels.SimpleZero.MixActual
-import Hilbert16.BoxKernels.SimpleZero.MixLetter
-import Hilbert16.BoxKernels.SimpleZero.MixRaw
-import Hilbert16.BoxKernels.SimpleZero.MixedPath
-import Hilbert16.BoxKernels.SimpleZero.MixedSpec
-import Hilbert16.TerminalAnnuli.GenericSubarc
-import Hilbert16.TerminalAnnuli.MixedCoordinates
-import Hilbert16.TerminalAnnuli.MixedLayout
-import Hilbert16.TerminalAnnuli.MixedSolution
 /-!
 # Actual subarcs represented by damped mixed letters
 

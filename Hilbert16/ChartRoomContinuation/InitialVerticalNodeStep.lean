@@ -1,18 +1,9 @@
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.FreeRuleData
-import Hilbert16.Blueprint.Pending.GlobalFreeRuleRestriction
-import Hilbert16.ChartRoomContinuation.InitialChartVerticalSegments
-import Hilbert16.ChartRoomContinuation.InitialDependentVerticalJets
-import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentVerticalJets
 import Hilbert16.ChartRoomContinuation.InitialFreeBoundaryVerticalJets
+import Hilbert16.ChartRoomContinuation.InitialFreeAdjacentVerticalJets
+import Hilbert16.ChartRoomContinuation.InitialDependentVerticalJets
 import Hilbert16.ChartRoomContinuation.InitialVerticalJetColumns
-import Hilbert16.FlagPaths.CxFree
-import Hilbert16.FlagPaths.RealCalc
-import Hilbert16.FlagPaths.Rules
-import Hilbert16.FlagPaths.VertCalc
 /-! # The descending step for vertical logarithm jets -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial.ChartRoomAssembly
@@ -91,7 +82,5 @@ theorem initialVerticalNode_step_exists {m k : ℕ} {F : FlagSignature m k} (i :
     intro l after w hw
     have err := (abs_le.mp (closeness l after w hw).1).2
     linarith only [err]
-
-#print axioms initialVerticalNode_step_exists
 
 end Hilbert16.FramePolynomial.ChartRoomAssembly

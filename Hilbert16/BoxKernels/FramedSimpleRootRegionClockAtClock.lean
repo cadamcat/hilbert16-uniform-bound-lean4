@@ -1,8 +1,3 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Smallness.TerminalAnalyticFrame
 import Hilbert16.BoxKernels.FramedSimpleRootRegionClockAtProfile
 /-!
 # Clock linearizer at the region time
@@ -133,5 +128,3 @@ theorem exists_framed_simple_root_region_clock_at_clock
   exact ⟨chartRoot, ψ, hAroot, hAψ, hroot, hvanish, hone, hne, hdiv, hscale τ⟩
 
 end Hilbert16.BoxKernels
-
-#print axioms Hilbert16.BoxKernels.exists_framed_simple_root_region_clock_at_clock

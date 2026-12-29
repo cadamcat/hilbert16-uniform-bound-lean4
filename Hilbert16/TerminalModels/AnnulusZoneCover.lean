@@ -1,16 +1,7 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.TerminalModels.AnnulusCellBin
-import Hilbert16.TerminalModels.AnnulusDefs
-import Hilbert16.TerminalModels.AnnulusMasterField
-import Hilbert16.TerminalModels.AnnulusZoneChart
-import Hilbert16.TerminalModels.AnnulusZoneField
 import Hilbert16.TerminalModels.AnnulusZonePoint
-import Hilbert16.TerminalModels.AnnulusZoneSlope
-import Hilbert16.TerminalModels.RpowLipschitz
-import Hilbert16.TerminalModels.SeedRootBox
 /-! # A compact set of box arguments for the resonance zone
 
 The realized box arguments of the resonance zone, the ordinary arguments, the
@@ -232,7 +223,5 @@ theorem zone_args_mem_zK {P : ScalarIdentityPiece A} {ε : ℝ} (hε4 : ε ≤ 1
       simp
     rw [harg]
     exact ball_subset_closedBall (ball_subset_ball (by linarith) hball)
-
-#print axioms zone_args_mem_zK
 
 end Hilbert16.TerminalModels

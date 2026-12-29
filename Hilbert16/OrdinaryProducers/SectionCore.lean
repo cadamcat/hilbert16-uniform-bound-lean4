@@ -1,16 +1,5 @@
-import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.CommonDomains.SourceBlock
-import Hilbert16.Blueprint.Elimination.CommonDomains.UnknownBlock
-import Hilbert16.Blueprint.FlagGeometry
 import Hilbert16.Blueprint.OrdinaryInputs
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 import Hilbert16.OrdinaryProducers.SectionPullback
-import Hilbert16.Retest.FormalArray
-import Hilbert16.Retest.PrefixSupport
 /-!
 # Zero-section pullback of an ordinary packet core
 
@@ -318,29 +307,6 @@ def pullbackCore (C : PacketCore Tag F (n + 1) 0) : PacketCore Tag F n 0 where
     obtain ⟨U, hU, rfl⟩ := List.mem_map.mp hV
     exact List.mem_map_of_mem (C.transitionDomains_budget t B U hB hU)
 
-theorem pullbackCore_transitionDomains (C : PacketCore Tag F (n + 1) 0)
-    (t : TransitionRequest m) :
-    (pullbackCore C).transitionDomains t =
-      (C.transitionDomains t).map fun U => complexOrdinarySection n ⁻¹' interior U :=
-  rfl
-
-theorem pullbackCore_labelDomains (C : PacketCore Tag F (n + 1) 0) (x : Bool × PacketLabel m) :
-    (pullbackCore C).labelDomains x =
-      (C.labelDomains x).map fun U => complexOrdinarySection n ⁻¹' interior U :=
-  rfl
-
-theorem pullbackCore_useDomains (C : PacketCore Tag F (n + 1) 0) (u : PacketDomainUse m) :
-    (pullbackCore C).useDomains u =
-      (C.useDomains u).map fun U => complexOrdinarySection n ⁻¹' interior U :=
-  rfl
-
-theorem pullbackCore_freeDomain (C : PacketCore Tag F (n + 1) 0) :
-    (pullbackCore C).freeDomain = C.freeDomain := rfl
-
-theorem pullbackCore_realDomain (C : PacketCore Tag F (n + 1) 0) :
-    (pullbackCore C).realDomain =
-      sectionInputMap (n := n) (k := k) ⁻¹' C.realDomain := rfl
-
 theorem pullbackCore_coeff (C : PacketCore Tag F (n + 1) 0) (sign : Bool)
     (ν : Retest.FlagExponent m) :
     ((pullbackCore C).tree.array sign).coeff ν =
@@ -348,12 +314,5 @@ theorem pullbackCore_coeff (C : PacketCore Tag F (n + 1) 0) (sign : Bool)
         ((ordinaryZeroSection n).analyticAt 0) (ordinaryZeroSection_zero n)
         ((C.tree.array sign).coeff ν) :=
   pullbackTree_coeff C.tree sign ν
-
-#print axioms sectionInputMap_ordinary
-#print axioms sectionInputMap_free
-#print axioms complexZeroSection_free
-#print axioms pullbackCore
-#print axioms pullbackCore_coeff
-#print axioms complexOrdinarySection_preimage_interior_mem_nhds
 
 end Hilbert16.OrdinaryProducers

@@ -1,12 +1,5 @@
-import Hilbert16.Blueprint.Subdivision.ScalarForms
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Challenge
-import Hilbert16.Preparation.Statements
-import Hilbert16.ScalarSubdivision.CoverAssembly
-import Hilbert16.ScalarSubdivision.PreparedClock
-import Hilbert16.ScalarSubdivision.PreparedContactSubdivision
-import Hilbert16.ScalarSubdivision.PureTimeContactCharts
 import Hilbert16.ScalarSubdivision.SmallTimeArguments
+import Hilbert16.ScalarSubdivision.PreparedContactSubdivision
 /-! # Finite index of the pure-time children -/
 
 noncomputable section
@@ -78,7 +71,5 @@ theorem exists_preparedContact_slot_family
       exact hpiece
   · intro s
     exact ⟨idx s, (hheight s).2.2⟩
-
-#print axioms exists_preparedContact_slot_family
 
 end Hilbert16.ScalarSubdivision

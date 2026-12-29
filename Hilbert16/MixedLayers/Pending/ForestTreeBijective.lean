@@ -1,9 +1,4 @@
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedFastIndex
-import Hilbert16.Blueprint.Elimination.MixedTrees.OrderedMixedTree
-import Hilbert16.Blueprint.PrimitiveModels
 import Hilbert16.MixedLayers.ForestTrees
-import Hilbert16.MixedLayers.Forests
-import Hilbert16.MixedLayers.Pending.ForestRootsOne
 /-!
 # Ordered trees correspond to forests with one root slot
 -/
@@ -80,4 +75,3 @@ theorem mixedForest_toTree_bijective (S : MixedSpec) :
       · rfl
 
 end Hilbert16.MixedLayers
-

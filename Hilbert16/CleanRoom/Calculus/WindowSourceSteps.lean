@@ -1,27 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.ExponentCoordinates
-import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
 import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
-import Hilbert16.Blueprint.FlagCalculus.RealPacketEquation.RealSquarePacketSystem
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.TestedSheets
 import Hilbert16.CleanRoom.Calculus.AngularBandReads
 import Hilbert16.CleanRoom.Calculus.ArrayPrefixes
-import Hilbert16.CleanRoom.Calculus.FilledAtlas
-import Hilbert16.CleanRoom.Calculus.FringeReads
-import Hilbert16.CleanRoom.Calculus.OldReads
-import Hilbert16.CleanRoom.Calculus.OldTransitions
-import Hilbert16.CleanRoom.Calculus.RawReadings
-import Hilbert16.CleanRoom.Calculus.SourceSteps
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.Calculus.TrialPointSteps
 import Hilbert16.CleanRoom.Calculus.WindowFringeReads
-import Hilbert16.ExponentialMonomial.Raw
-import Hilbert16.Retest.PrefixSupport
+import Hilbert16.CleanRoom.Calculus.SourceSteps
+import Hilbert16.CleanRoom.Calculus.TrialPointSteps
 /-! # The old reads of the sources from those of their packets
 
 In the bands a source is read as its packet, so the raw functions which a packet pays are those of the source. A transition of a
@@ -31,7 +15,6 @@ coefficients of the packet, which are read at every determination over the rooms
 of the packet there.
 Source: `04-calculus.tex:90–109,280–306,356–402,494–537`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.Series
@@ -139,9 +122,6 @@ theorem pointStepsRead_of_steps {point : ι → ℂ} {owner : ι → Bool × Fin
     rw [h]
     exact hν.2
   exact ⟨_, Zt, next', mem, fun T' => readTerms_kept clean reached at' T'.terms, steps, follows, rooms⟩
-
-#print axioms pointStepsRead_of_steps
-#print axioms pointStepsRead_of_paid
 
 end Sources
 

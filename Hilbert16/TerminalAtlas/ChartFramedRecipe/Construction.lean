@@ -1,33 +1,10 @@
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
-import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
-import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.RawPackets.Pending.FieldPropertyTransport
 import Hilbert16.Blueprint.Matching.ContextSources
-import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.MapSamples
 import Hilbert16.LocalElimination.Source.AtomicRawMapSamples
 import Hilbert16.LocalElimination.Source.ScalarNormalizationWithSamples
-import Hilbert16.RawPacketCovers.AtomicCompiler
-import Hilbert16.RawPacketCovers.LiteralCover
 import Hilbert16.RawPackets.AtomicFrameParts
-import Hilbert16.RawPackets.FrameChartDefs
-import Hilbert16.RawPackets.Pending.FieldPropertyTransport
-import Hilbert16.RawPackets.Scalar
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
-import Hilbert16.TerminalAtlas.ChartFramedRecipe.Recipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.AtomicRawCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSelection
 import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSourceSelection
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps.SquaresPoly
 /-!
 # Retaining chart sources through terminal scalar compilation
 
@@ -36,7 +13,6 @@ selected together. The resulting recipe belongs to that same scalar.
 Source: 04-calculus.tex:245–354; 11-counting.tex:838–894,911–923.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.TerminalAtlas
@@ -121,18 +97,6 @@ def ChartFramedRawData.constructCommonSystem
       C.assembly.signature C.assembly.point C.assembly.tag C.assembly.scalar ⟨scalarSource⟩
   exact { compilation := C, scalar_recipe := hscalar.some }
 
-/-- Bounded-clock atoms produce actual raw residuals with retained chart
-sources before normalization or assembly.
-Source: 04-calculus.tex:90–158,245–354; 11-counting.tex:838–879. -/
-theorem exists_mappedChartFramedRawData
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (hsmall : ∀ i j word, A.atom i = .primitive j word → (H.input j).IsOrdinary) :
-    Nonempty (ChartFramedRawData T) := by
-  exact ⟨(chartFramedAtomSelection H hsmall).toRawData⟩
-
 /-- Select the actual raw residuals, their normalized maps and their square
 sum together on the same initial chart.
 Source: `04-calculus.tex:95–109,223–241,245–354`,
@@ -171,16 +135,5 @@ def mappedChartFramedCommonSystemWithSquares
       P.2.compilation.normalization.MappedSquares} :=
   let selected := mappedChartFramedSquaresWithSamples H hsmall hzero
   ⟨selected.val, selected.property.1⟩
-
-/-- Retain the chart-framed construction of the mapped scalar. -/
-def mappedChartFramedCommonSystem
-    {a n m extra : ℕ} {S : OpenSystem a n m}
-    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
-    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
-    (H : AtomicFrameChart A)
-    (hsmall : ∀ i j word, A.atom i = .primitive j word → (H.input j).IsOrdinary)
-    (hzero : ∀ q, sequence q ∈ G.zeros) :
-    Σ raw : ChartFramedRawData T, ChartFramedCommonSystemSource raw :=
-  (mappedChartFramedCommonSystemWithSquares H hsmall hzero).1
 
 end Hilbert16.TerminalAtlas

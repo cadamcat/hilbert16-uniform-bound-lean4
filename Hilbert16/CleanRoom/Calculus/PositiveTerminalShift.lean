@@ -1,15 +1,6 @@
 import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.IsolationData
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
 import Hilbert16.Blueprint.FlagCalculus.Terminal
 import Hilbert16.Blueprint.FlagCalculus.TerminalComparison
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
 /-! # Controlled terminal families along subsequences
 
 A controlled terminal family read along indices tending to infinity (a subsequence, or the tail from the member `N`
@@ -18,7 +9,6 @@ anchors still tend to infinity. So finitely many terminal
 families anchored at tails or subsequences of one sequence of points can be read at the same points. Source:
 `03-separation.tex:1128–1147,1335–1374`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom
@@ -95,8 +85,5 @@ def ControlledTerminalFamily.shift (T : ControlledTerminalFamily V p ell a last)
 @[simp] theorem ControlledTerminalFamily.reindex_anchor (T : ControlledTerminalFamily V p ell a last) (ψ : ℕ → ℕ)
     (hψ : Tendsto ψ atTop atTop) (q : ℕ) :
     (ControlledTerminalFamily.reindex T ψ hψ).anchor q = T.anchor (ψ q) := rfl
-
-#print axioms ControlledTerminalFamily.reindex
-#print axioms ControlledTerminalFamily.shift
 
 end Hilbert16.CleanRoom

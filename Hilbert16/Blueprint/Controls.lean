@@ -31,23 +31,6 @@ def realTaylor (N : ℕ) (reference : ℝ → ℂ) (u v : ℝ) : ℂ :=
   ∑ h ∈ Finset.range (N + 1),
     (Complex.I * (v : ℂ)) ^ h / (h.factorial : ℂ) * realJet h reference u
 
-/-- One finite control request, with explicit spare ordinary room. -/
-structure ControlRequest (n : ℕ) where
-  jetOrder : ℕ
-  derivativeWords : Finset (List (Fin n))
-  ordinaryBox : Set (Space n)
-  largerBox : Set (Space n)
-  box_compact : IsCompact (closure ordinaryBox)
-  larger_open : IsOpen largerBox
-  box_inside : closure ordinaryBox ⊆ largerBox
-  slack : ℝ
-  slack_positive : 0 < slack
-  slack_ball : ∀ x ∈ closure ordinaryBox, Metric.ball x slack ⊆ largerBox
-  backstep : ℝ
-  backstep_nonnegative : 0 ≤ backstep
-  angularBuffer : ℝ
-  angularBuffer_positive : 0 < angularBuffer
-
 /-- A selected background determination and its independently specified real
 reference jets. This records Taylor comparison, not an exponential bound on
 an antiholomorphic defect. -/

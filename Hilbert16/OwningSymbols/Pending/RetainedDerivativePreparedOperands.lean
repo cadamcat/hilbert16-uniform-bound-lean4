@@ -1,40 +1,17 @@
 import Hilbert16.Blueprint.FlagCalculus.DifferentiationData
-import Hilbert16.Blueprint.FlagCalculus.FixedZeroItems
-import Hilbert16.Blueprint.FlagCalculus.TailEvaluationData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.OwningSymbols.AncestorsAnnounced
-import Hilbert16.OwningSymbols.ChildAncestorProjectionCheck
-import Hilbert16.OwningSymbols.DerivAtlasDef
-import Hilbert16.OwningSymbols.DerivDefs
-import Hilbert16.OwningSymbols.Pending.BandHeldRead
-import Hilbert16.OwningSymbols.Pending.BandOwnedEntryPrefixes
-import Hilbert16.OwningSymbols.Pending.BandTailCore
-import Hilbert16.OwningSymbols.Pending.BandTailHeldWithZeros
-import Hilbert16.OwningSymbols.Pending.DerivRequests
-import Hilbert16.OwningSymbols.Pending.DerivTailHeld
-import Hilbert16.OwningSymbols.Pending.PreparedPrefixAtOrBeyond
-import Hilbert16.OwningSymbols.Pending.PreparedRootPaddingTransfer
 import Hilbert16.OwningSymbols.Pending.PreparedZeroEntry
-import Hilbert16.OwningSymbols.Pending.RetainedDerivativeInputPrefixes
-import Hilbert16.OwningSymbols.Pending.RetainedOperandControls
+import Hilbert16.OwningSymbols.Pending.PreparedRootPaddingTransfer
 import Hilbert16.OwningSymbols.Pending.RetainedRawOperandCoverage
-import Hilbert16.OwningSymbols.Pending.RetainedSymbolRequestEntries
-import Hilbert16.OwningSymbols.Pending.RetainedTailRequestEntries
+import Hilbert16.OwningSymbols.DerivAtlasDef
 import Hilbert16.OwningSymbols.SymbolConversion
-import Hilbert16.OwningSymbols.Tails
-import Hilbert16.OwningSymbols.WordsItemsKept
-import Hilbert16.PacketCalculus.OwningDerivativeFunctions
+import Hilbert16.OwningSymbols.Pending.DerivTailHeld
+import Hilbert16.OwningSymbols.Pending.RetainedDerivativeInputPrefixes
+import Hilbert16.OwningSymbols.Pending.RetainedTailRequestEntries
 /-! # Held preparations of derivative operands
 
 Source: 04-calculus.tex:101–127,245–268,280–304,356–402.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.OwningSymbols
@@ -166,10 +143,5 @@ theorem symbolDemandAt_ownedEntriesWithZeros
     exact agrees.ownedEntriesWithFixedZeros before
 
 end Symbol
-
-#print axioms derivTailDemand_heldItemsWithZeros
-#print axioms derivTailDemand_ownedEntriesWithZeros
-#print axioms symbolDemandAt_heldItemsWithZeros
-#print axioms symbolDemandAt_ownedEntriesWithZeros
 
 end Hilbert16.OwningSymbols

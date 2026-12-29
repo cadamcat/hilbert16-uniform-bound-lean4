@@ -1,15 +1,3 @@
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourceRatios.Part1
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Separation.BranchAvoidance
-import Hilbert16.Separation.CutoffFringe
-import Hilbert16.Separation.ForwardDomains
-import Hilbert16.Separation.JoinEnvelope
-import Hilbert16.Separation.SourceEscape
 import Hilbert16.Separation.TargetComparisons
 /-! # Target comparisons at central targets, with the comparison displayed
 
@@ -17,8 +5,6 @@ At central targets the positive proxy barrier is comparable with the outer refer
 `proxyCentralComparison B.comparison = max B.comparison (8 e²)` (`exists_proxy_central_comparisons_explicit`), the
 form of `exists_proxy_central_comparisons` with its comparison displayed: it reads the barrier comparison and a number.
 Source: `03-separation.tex:529–534, 556–573`. -/
-
-set_option autoImplicit false
 
 open Set Filter Hilbert16.Blueprint Hilbert16.Separation
 open scoped BigOperators
@@ -196,7 +182,5 @@ theorem exists_proxy_central_comparisons_explicit (B : CoupledProxyFamily G) :
     exact (div_le_div_of_nonneg_left (Real.exp_pos fp).le (by positivity) hcomp).trans hxlow
   · exact (B.barrier_bound i a (subset_closure hdom)).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)
-
-#print axioms exists_proxy_central_comparisons_explicit
 
 end Hilbert16.CleanRoom

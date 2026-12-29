@@ -1,24 +1,7 @@
 import Mathlib.Analysis.Real.Pi.Bounds
-import Hilbert16.Blueprint.CoupledPackets
-import Hilbert16.Blueprint.FlagCalculus.SourcesData
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.PackageProofs.HolomorphicProxies.Top.LaterScaleSpeeds
-import Hilbert16.Separation.AngularClosure
-import Hilbert16.Separation.BarrierDerivative
-import Hilbert16.Separation.BiasCorrections
-import Hilbert16.Separation.CompatibleRates
-import Hilbert16.Separation.FreeBias
-import Hilbert16.Separation.GoodPhase
-import Hilbert16.Separation.InwardBias
-import Hilbert16.Separation.OuterPhase
 import Hilbert16.Separation.OuterZeros
-import Hilbert16.Separation.ProxyCorrections
-import Hilbert16.Separation.RootNarrowing
-import Hilbert16.Separation.SmallestLog
-import Hilbert16.Separation.TerminalBarrier
+import Hilbert16.Separation.BarrierDerivative
+import Hilbert16.Separation.OuterPhase
 /-!
 The actual final retained barrier decreases strictly along every outer
 vertical interval after quantitative logarithmic and speed floors.
@@ -205,8 +188,3 @@ theorem inwardBiasedCoupledBarrier_smallest_strictAntiOn (Q : CoupledQuantitativ
   exact hanti ha hb hab
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.terminalInwardBarrier_eq_on_outer_piece
-#print axioms Hilbert16.Separation.hasDerivAt_re_terminalInwardBarrier_smallest_neg
-#print axioms Hilbert16.Separation.terminalInwardBarrier_smallest_strictAntiOn
-#print axioms Hilbert16.Separation.inwardBiasedCoupledBarrier_smallest_strictAntiOn

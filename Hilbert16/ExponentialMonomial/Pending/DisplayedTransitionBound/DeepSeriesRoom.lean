@@ -1,32 +1,7 @@
 import Hilbert16.Blueprint.ComplexGerms
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.Systems
-import Hilbert16.ExponentialMonomial.CoefficientExpansionData
-import Hilbert16.ExponentialMonomial.DisplayedFactorTransitionData
-import Hilbert16.ExponentialMonomial.DisplayedItems
-import Hilbert16.ExponentialMonomial.DisplayedPlanData
-import Hilbert16.ExponentialMonomial.DisplayedTermConst
-import Hilbert16.ExponentialMonomial.Pending.DisplayedDeepBackgroundChildRequest
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CombinedChildRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepChildFactorSet
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepExpansionSupport
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorCutoffError
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.FactorProductError
 import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.MasterChildRoom
-import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.TerminalBackgroundSupport
-import Hilbert16.ExponentialMonomial.Pending.TaylorRoomSeriesValue
-import Hilbert16.ExponentialMonomial.TaylorRaws
-import Hilbert16.ExponentialMonomial.TaylorTerms
-import Hilbert16.ExponentialMonomial.TaylorValues
-import Hilbert16.PacketCalculus.CurrentMonomial
-import Hilbert16.PacketCalculus.FormalRateTranslation
-import Hilbert16.PacketCalculus.OwningScaleFunctions
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.DeepExpansionSupport
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.CombinedChildRoom
 /-! # Original domains for finite nonterminal deep series -/
 
 noncomputable section
@@ -54,35 +29,6 @@ theorem deepChildFactorSet_subset_common {d : ℕ} (K : BandChildren m d)
   · obtain ⟨g, hg, hf⟩ := Finset.mem_biUnion.mp hf
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hf
     exact hparent g hg a ha
-
-/-- Every allowed deep factor has its actual requested next-band label;
-the proof retains its original atlas and prefix. -/
-theorem displayedDeepSeries_factor_requested
-    (C : PacketCore Tag F n b) (γ : Space m)
-    (scaleCoeff : Bool → (j : Fin m) → LaterRate j → ComplexOrdinaryGerm b)
-    (scaleRep : ∀ sign j i, OrdinaryCoefficient n b (scaleCoeff sign j i))
-    {R Q : PacketRequest m n k b}
-    (h_src : (displayedSourceRequest F C γ scaleCoeff scaleRep R).Refines Q)
-    {ι : Type} (A : ControlledPacketTests F b Q ι)
-    (E : ∀ i, PacketEvaluation C (A.test i)) (B : DifferentiatedPacketBounds A E)
-    (t : TransitionRequest m) (ht : t ∈ R.transitions) (hnext : t.band.val + 1 < m)
-    (f : Fin m × Space (t.band.val + 1))
-    (hf : f ∈ deepChildFactorSet (deepChildren C γ scaleCoeff scaleRep h_src A E B t ht)
-      (displayedTerms C γ t.sign t.band t.prefixValues)) :
-    RequestedBackgroundLabel (displayedSourceRequest F C γ scaleCoeff scaleRep R)
-      t.sign ⟨t.band.val + 1, hnext⟩ f.2 f.1 := by
-  rcases Finset.mem_union.mp hf with hf | hf
-  · obtain ⟨l, _, hf⟩ := Finset.mem_biUnion.mp hf
-    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hf
-    have hk : (deepChildren C γ scaleCoeff scaleRep h_src A E B t ht).kids l 0 =
-        (displayedBackgroundDeepTransition C γ scaleCoeff scaleRep h_src A E B t ht l).truncation.terms := by
-      dsimp [deepChildren]
-      rw [dite_eq_right (not_not.mpr rfl)]
-    rw [hk] at ha
-    exact displayedDeepBackgroundChild_requested C γ scaleCoeff scaleRep h_src A E B t ht l hnext ha
-  · obtain ⟨g, hg, hf⟩ := Finset.mem_biUnion.mp hf
-    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hf
-    exact displayedDeepFactorChild_requested C γ scaleCoeff scaleRep h_src A E B t ht hnext g hg ha
 
 /-- All complete finite deep series are smooth in any room containing
 their original child factors. No quantitative growth assumption is needed. -/

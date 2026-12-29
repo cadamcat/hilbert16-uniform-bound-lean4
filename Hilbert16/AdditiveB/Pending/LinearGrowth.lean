@@ -1,6 +1,5 @@
 import Mathlib.Data.Pi.Interval
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Algebra.InfiniteSum.Real
 /-! # Geometric growth of a linear recursion with a convergent kernel -/
 
 noncomputable section

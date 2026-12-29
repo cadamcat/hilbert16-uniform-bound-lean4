@@ -1,31 +1,11 @@
 import Hilbert16.Blueprint.Controls
 import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketTuple
 import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.CompletedRawTaylorTree
-import Hilbert16.CleanRoom.Calculus.AnalyticCompiler.OperationData
 import Hilbert16.CleanRoom.Calculus.CleanedTransitions
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticCore
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEarlierWindow
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticEvaluate
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticListRule
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedCleanup
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticReplyPremises
+import Hilbert16.CleanRoom.Calculus.PositiveAnalyticPreparedCleanup
 import Hilbert16.CleanRoom.Calculus.PositiveAnalyticRuleReply
-import Hilbert16.CleanRoom.Calculus.PositiveAnalyticWindow
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawMemberDemands
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
-import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Loss
-import Hilbert16.OrdinaryPacketPackages.Affine.Words
 /-! # A zero-prefix window determined by the words
 
 The zero-prefix part of an operand reading is independent of every
@@ -35,7 +15,6 @@ the original jets on exactly the same raw domains.
 Source: `03-separation.tex:91–112,142–147,191–205`,
 `04-calculus.tex:34–77,407–432,494–537,540–605`. -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.PositiveAnalytic
@@ -112,9 +91,5 @@ theorem window_of_wordInventory (H : RegularOperation A B) (family : ControlledP
   · intro i sign d z inside here e word lower upper
     rw [← jet e i]
     exact window.base i sign d z inside (readAt i sign d z here) e word lower upper
-
-#print axioms wordInventory_refines
-#print axioms readAtFewerItems
-#print axioms window_of_wordInventory
 
 end Hilbert16.CleanRoom.PositiveAnalytic

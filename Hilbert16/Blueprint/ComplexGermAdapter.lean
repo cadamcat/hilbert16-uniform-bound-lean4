@@ -89,8 +89,4 @@ theorem imagPart_derivative (v : E) (f : ComplexOrdinaryGerm x) :
   exact (congrArg (fun L : E →L[ℝ] ℝ => L v)
     (Complex.imCLM.hasFDerivAt.comp y hy.differentiableAt.hasFDerivAt).fderiv).symm
 
-#print axioms ext_parts
-#print axioms realPart_derivative
-#print axioms imagPart_derivative
-
 end Hilbert16.Blueprint.ComplexOrdinaryGerm

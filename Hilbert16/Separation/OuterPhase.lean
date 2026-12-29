@@ -103,7 +103,3 @@ theorem signed_scale_im_ge_half_norm_of_ge_good (geometry : AngularGeometry P)
     div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm, one_mul] using h
 
 end Hilbert16.Separation
-
-#print axioms Hilbert16.Separation.scale_re_pos_on_band
-#print axioms Hilbert16.Separation.signedPhase_mem_first_quadrant_of_ge_good
-#print axioms Hilbert16.Separation.signed_scale_im_ge_half_norm_of_ge_good

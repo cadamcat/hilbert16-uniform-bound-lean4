@@ -1,21 +1,4 @@
-import Hilbert16.Blueprint.FamilyThresholdEvents
-import Hilbert16.Blueprint.FlagCalculus.FrameInputs
-import Hilbert16.Blueprint.FlagCalculus.NumericalLossFactors
-import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.PacketBounds
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.SourceControlledBounds
-import Hilbert16.Blueprint.Systems
 import Hilbert16.CleanRoom.Calculus.AngularRestrictionPrecision
-import Hilbert16.CleanRoom.Calculus.FrameRateLosses
-import Hilbert16.CleanRoom.Calculus.Targets
-import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
-import Hilbert16.CleanRoom.Tools.JointLawListMembers
-import Hilbert16.CleanRoom.Tools.JointLawNumericalCrossLossAt
-import Hilbert16.CleanRoom.Tools.JointLawSmallerItems
 /-! # The rates of restricted operand blocks
 
 Passing to the common demands of an operand block preserves the two
@@ -23,7 +6,6 @@ rates at each occurrence.
 Source: 03-separation.tex:91–112,149–205; 04-calculus.tex:95–127,291–313,407–429.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.CleanRoom.JointGrowth
@@ -98,7 +80,5 @@ theorem OwnEstimates.block_withRates (B : OwnEstimates W A Z) (index : Fin r →
     · exact h d (sub d hd)
   · obtain ⟨v, inside, safe⟩ := B.safe_columns i a after far
     exact ⟨v, inside, fun e => (reads e).column i v (safe (index e))⟩
-
-#print axioms OwnEstimates.block_withRates
 
 end Hilbert16.CleanRoom.JointGrowth

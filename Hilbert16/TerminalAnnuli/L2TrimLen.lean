@@ -49,6 +49,4 @@ theorem trim_length_exists (m B₀ C₁ : ℝ) (hm : 0 < m)
       _ = B₀ * (C₁ / B₀) := by rw [hval]
       _ = C₁ := by field_simp
 
-#print axioms trim_length_exists
-
 end Hilbert16.TerminalAnnuli

@@ -1,52 +1,46 @@
-import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
 import Hilbert16.Blueprint.Elimination.ExactZeroCharts.ExistsTrackingPerturbationInNeighborhoods
-import Hilbert16.Blueprint.Elimination.ExactZeroCharts.ValueZeroOfActualValueZero
-import Hilbert16.Blueprint.Elimination.Normalization.ExistsTailTargets
-import Hilbert16.Blueprint.Elimination.Normalization.Nonempty
-import Hilbert16.Blueprint.Elimination.PacketCharts
-import Hilbert16.Blueprint.Elimination.SourceData
-import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.HeightSelection
-import Hilbert16.Blueprint.Matching.AbsoluteZeros
-import Hilbert16.Blueprint.Matching.Clearing.ClearedAnalyticGraphSystem
-import Hilbert16.Blueprint.Matching.ExpressionRegularity
 import Hilbert16.Blueprint.Matching.FreeRecovery
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedGeneratorJetLift
-import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
-import Hilbert16.Blueprint.Matching.UnboundedRecords.CommonFlagPacketSystem
-import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
-import Hilbert16.Blueprint.PacketCoefficients
-import Hilbert16.Blueprint.PacketData
-import Hilbert16.Blueprint.PacketRealizations
-import Hilbert16.Blueprint.PacketTests
-import Hilbert16.Blueprint.RetestableFields
-import Hilbert16.Blueprint.SeparationResults
-import Hilbert16.Blueprint.Systems
-import Hilbert16.Blueprint.Terminal.Expressions
-import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValuesProof
-import Hilbert16.CleanRoom.Calculus.PreparedRecorded
-import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
+import Hilbert16.CleanRoom.Calculus.PreparedNegativePrefixValues
+import Hilbert16.CleanRoom.Calculus.PreparedRouteCanonicalRecord
+import Hilbert16.CleanRoom.Calculus.CanonicalPositive
+import Hilbert16.CleanRoom.Calculus.AngularMarkedScheduleData
 import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
-import Hilbert16.CleanRoom.Calculus.ScheduledRootRecords
-import Hilbert16.CleanRoom.Calculus.ZeroTargets
-import Hilbert16.CleanRoom.ListedLawDefs.Recorded
-import Hilbert16.CleanRoom.RetestLeaf
-import Hilbert16.CleanRoom.Root
-import Hilbert16.CleanRoom.Tools.ExactChartPullback
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.UnusedListPolynomial
+import Hilbert16.CleanRoom.Tools.RawChainFloor
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine
+import Hilbert16.CleanRoom.Tools.RestrictionPairAdvance
+import Hilbert16.CleanRoom.Tools.PhysicalRegularTaylor
+import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
+import Hilbert16.CleanRoom.Tools.BoundedJetLimits
 import Hilbert16.DifferentialClearing.Clearing
 import Hilbert16.GeneratorJets.LimitGraph
-import Hilbert16.RetestCompatibility.Ordinary.SourceRecipe
 import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
 import Hilbert16.TerminalAtlas.RootAdapter.Pending.NativePreparedStart
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PreparedNativeRecipeCertificate
-import Hilbert16.TerminalAtlas.RootAdapter.Pending.PreparedTerminalRegime
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSelection
-import Hilbert16.TerminalModels.Pending.TerminalRecipe.ConstructedSourceSelection
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.IndexedNativeSquare
+import Hilbert16.CleanRoom.Tools.ComposedRecipeStart
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.SelectedUniformLargeCandidate
+import Hilbert16.CleanRoom.Tools.PrimitiveFlagRebase
+import Hilbert16.TerminalAtlas.RootAdapter.Pending.OriginalBoundedScalarUniform
+import Hilbert16.CleanRoom.Tools.ImplicitWidthCurve
+import Hilbert16.CleanRoom.Tools.OrdinaryRegularTaylorBound
+import Hilbert16.Blueprint.Elimination.ExactZeroCharts.ValueZeroOfActualValueZero
+import Hilbert16.CleanRoom.Tools.ExactChartPullback
+import Hilbert16.CleanRoom.Tools.CompletedLayoutAssembly
+import Hilbert16.CleanRoom.ZeroDimensional
+import Hilbert16.CleanRoom.Tools.ScalingRegrouping
+import Hilbert16.CleanRoom.Tools.DirectChainNumeric
+import Hilbert16.CleanRoom.Tools.ClosedStartCore
+import Hilbert16.CleanRoom.Tools.RetestedLogUnit
+import Hilbert16.CleanRoom.Tools.PassiveResidualPermutation
+import Hilbert16.CleanRoom.Tools.BlockLiteralFactors
+import Hilbert16.CleanRoom.Tools.ComposedSquare
+import Hilbert16.CleanRoom.Tools.LiftedMemberLayout
+import Hilbert16.CleanRoom.Tools.ShiftedHistoryReplay
+import Hilbert16.CleanRoom.Tools.RowSplitEquiv
+import Hilbert16.CleanRoom.Tools.PlaceShiftedReplay
+import Hilbert16.CleanRoom.Tools.Sel.StartSlices
 /-! # The prepared calculus obligations for terminal sequential resolution -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace Hilbert16.FramePolynomial
@@ -83,19 +77,6 @@ structure PreparedTerminalStart {a n m extra : ℕ} {S : OpenSystem a n m}
   raw : ChartFramedRawData graph
   constructed : ChartFramedCommonSystemSource raw
   root : PreparedNativeRootOn constructed.erase.erase.packet.scalar constructed.erase.erase.packet.anchors
-
-/-- Select the prepared start on the actual divergent terminal sequence. -/
-noncomputable def preparedTerminalStart {a n m extra : ℕ} {S : OpenSystem a n m}
-    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
-    (sequence : ℕ → Space (a + n + extra)) (zero : ∀ q, sequence q ∈ G.zeros)
-    (divergent : ¬ Nonempty (BoundedTerminalJetCorner E G sequence)) :
-    PreparedTerminalStart G sequence :=
-  Classical.choice (by
-    obtain ⟨graph, raw, constructed, root⟩ :=
-      terminalRegime_hasPreparedNativeStart E G sequence zero divergent
-    obtain ⟨X, B, recipe, uniform, tested, positive, record, prepared, room, value, scale, offset, hit⟩ := root
-    exact ⟨⟨graph, raw, constructed,
-      ⟨X, B, recipe, uniform, tested, positive, record, prepared, room, value, scale, offset, hit⟩⟩⟩)
 
 /-- The selected scalar vanishes at its prepared anchors because they are
 a tail of the anchors of the original scalar. -/
@@ -214,8 +195,6 @@ theorem terminal_sequential_resolution_of_route_ledger
     exact Or.inr (original_nonisolated_of_packet_variation P zero variation)
 
 #check terminal_sequential_resolution_of_route_ledger
-#print axioms preparedTerminalStart
-#print axioms terminal_sequential_resolution_of_route_ledger
 
 end Hilbert16.FramePolynomial
 

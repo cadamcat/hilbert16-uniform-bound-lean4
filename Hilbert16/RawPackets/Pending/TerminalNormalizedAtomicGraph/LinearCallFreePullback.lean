@@ -3,10 +3,8 @@ import Hilbert16.Blueprint.Terminal.Expressions
 import Hilbert16.MatchingSystems.TerminalCalculus
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.CallFreeLift
 import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.MixedSmallExponential
-import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.StableResidualExpressions
 /-! # Linear changes of coordinates in finite expressions without coordinate powers -/
 
-set_option autoImplicit false
 noncomputable section
 namespace Hilbert16.RawPackets
 open Hilbert16.Blueprint Hilbert16.MatchingSystems

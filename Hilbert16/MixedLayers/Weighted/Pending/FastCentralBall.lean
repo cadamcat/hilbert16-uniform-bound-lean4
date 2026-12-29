@@ -1,22 +1,7 @@
-import Hilbert16.Blueprint.Controls
-import Hilbert16.Blueprint.Elimination.MixedFastCharts.MixedFastChartLibrary
-import Hilbert16.Blueprint.Elimination.MixedTrees.MixedCoefficientPoint
-import Hilbert16.Blueprint.FlagChartFrame
-import Hilbert16.Blueprint.FlagGeometry
-import Hilbert16.Blueprint.Kernels
-import Hilbert16.Blueprint.PrimitiveFlags
-import Hilbert16.Blueprint.PrimitiveModels
-import Hilbert16.Blueprint.Systems
-import Hilbert16.MixedLayers.ComparableChart
-import Hilbert16.MixedLayers.FastCentralPassage.Defs
-import Hilbert16.MixedLayers.FastPreChartData
-import Hilbert16.MixedLayers.UnbalancedGeometryDefs
-import Hilbert16.MixedLayers.Weighted.FastPresentationValues
 import Hilbert16.MixedLayers.Weighted.Pending.FastCentralBallMotion
+import Hilbert16.MixedLayers.Weighted.Pending.FastOutputJetBound
 import Hilbert16.MixedLayers.Weighted.Pending.FastChartPointAnalytic
 import Hilbert16.MixedLayers.Weighted.Pending.FastClocksMargin
-import Hilbert16.MixedLayers.Weighted.Pending.FastClocksOpen
-import Hilbert16.MixedLayers.Weighted.Pending.FastOutputJetBound
 noncomputable section
 
 namespace Hilbert16.MixedLayers
